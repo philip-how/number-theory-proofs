@@ -1,0 +1,154 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\hypersetup{pdftitle={A five-function Pade bound for polynomial-factorial equations}}
+\pdfmapfile{+cm.map}
+\pdfmapfile{+cmextra.map}
+\pdfmapfile{+symbols.map}
+\newtheorem{theorem}{Theorem}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\e}{\mathrm e}
+\title{\bf A five-function Pad\'e bound for\\polynomial--factorial equations}
+\author{}
+\date{13 December 2026}
+\begin{document}
+\maketitle
+\vspace{-2em}
+
+\begin{theorem}\label{thm}
+Let $F\in\Z[T]$ be nonzero and let $P\in\Z[T,Y]$ have degree $r\ge 2$ in $Y$. Then
+\[
+ \#\{n\le X:\ F(n)n!=P(n,x)\text{ for some }x\in\Z\}
+ \ll_{F,P} X^{5/6}.
+\]
+In particular, $n!+1$ is a square for at most $O(X^{5/6})$ indices $n\le X$.
+\end{theorem}
+
+For $F=1$ and $P$ independent of $T$, Bui, Pratt and Zaharescu \cite{BPZ} prove the exponent $33/34$, with a refinement to $12\sqrt{2}-16+\varepsilon$ in Remark 1.4. The proof below uses five functions, counts the Pad\'e coefficient box with a degree-dependent weight, and uses higher derivative rows at zeros of the Wronskian. The estimate does not show that Brocard's equation has only finitely many solutions, nor does it settle squarefreeness in Erd\H{o}s \#1102.
+
+\section{Reduction and short tuples}
+A polynomial in $Y$ with leading coefficients $a(T)Y^r+b(T)Y^{r-1}$ can be depressed by setting $y=r a(n)x+b(n)$ and multiplying the equation by $(r a(n))^r$. The new equation still has polynomial coefficients and a nonzero polynomial multiplier of $n!$. Zeros of $a(n)$ affect only finitely many indices. We can count positive and negative $y$ separately, replacing $y$ by $-y$ for the latter; $y=0$ gives only finitely many solutions. Thus assume the coefficient of $Y^{r-1}$ is zero and count positive solutions $x_n$. Fix one such solution per $n$.
+
+Write $B(T)=F(T)/a(T)$ for the ratio of the factorial multiplier to the leading coefficient in the resulting equation. Every solution $x_n$ eventually exceeds every fixed power of $n$, by comparing $n!$ with the polynomial on the right. The leading term then dominates, so there are no large solutions unless $B$ is eventually positive. For a solution with $N\le n\le (1+\delta)N$, where $\delta=1/100$, we have
+\begin{equation}\label{growth}
+ x_n^r=B(n)n!\left(1+O\left(N^C x_n^{-2}\right)\right),
+ \qquad \log x_n=\frac{n}{r}\log N+O(N).
+\end{equation}
+Here and below constants may depend on the fixed input polynomials and $r$.
+
+Set $H=\lfloor N^{1/6}\rfloor$. Keep a residue class modulo $r$ containing at least a $1/r$ fraction of the solution indices in the interval. From its ordered list, keep every $K$-th entry, for a sufficiently large fixed $K$ depending on $B$. The retained gaps are multiples of $r$ and at least $K$. In the retained list, take successive five-tuples and write their terminal index as $n$ and the five backward distances as
+\[
+ 0=h_0<h_1<h_2<h_3<h_4.
+\]
+The sum of the spans $h_4$ over all five-tuples is at most $4\delta N$. Consequently at most $O(N/H)$ tuples have span exceeding $H$. There are $O(H^4)$ short gap patterns. It will suffice to prove an $O(H)$ bound on the distinct terminal indices $n$ for each such pattern.
+
+\section{Functions for one gap pattern}
+Fix the short gap pattern. Take a sufficiently divisible positive integer $L$ depending only on $B,r$, and put $t(z)=(Lz)^{-1}$. Let $g_i$ be the analytic root at zero determined by
+\begin{equation}\label{functions}
+ g_i(z)^r=\frac{B(t(z)-h_i)}{B(t(z))}
+                 \prod_{j=0}^{h_i-1}(1-jLz)^{-1},
+ \qquad g_i(0)=1.
+\end{equation}
+In particular $g_0=1$. The rational ratio in \eqref{functions} is a quotient of a bounded number of polynomial factors of bounded degree, all normalized to constant term $1$. Before inserting $L$, their denominators divide fixed leading coefficients of the numerator and denominator of $B$. After inserting $L$, each polynomial factor has its degree-$m$ coefficient divisible by $(r^2)^m$. This also holds for the linear factors in \eqref{functions}. The denominators of $\binom{\pm 1/r}{j}$ divide $r^{2j}$: for a prime not dividing $r$, the numerator arithmetic progression has at least $\lfloor j/p^v\rfloor$ multiples of $p^v$ for every $v$, and for a prime dividing $r$ the denominator exponent is at most $j(v_p(r)+1)$. The binomial expansions therefore show that $g_i\in\Z[[z]]$.
+
+On $|z|\le c/(H+1)$, with $c>0$ sufficiently small and fixed, the normalized factors are bounded and bounded away from zero. Their product gives $|g_i(z)|\le \exp(O(H))$, so Cauchy's estimate gives
+\begin{equation}\label{height}
+ |[z^\ell]g_i| \le \exp(O(H))\,[C(H+1)]^\ell .
+\end{equation}
+The $g_i$ are linearly independent over $\C(z)$. Indeed, in the Kummer extension formed by adjoining all the roots in \eqref{functions}, they transform by characters. For $h_i<h_j$, the $r$-th power of $g_j/g_i$, in the variable $t$, is
+\[
+ \frac{B(t-h_j)}{B(t-h_i)}
+ \frac{t^{h_j-h_i}}{\prod_{u=h_i}^{h_j-1}(t-u)}.
+\]
+The interval of denominator roots contains a nonzero integer avoiding all zeros and poles of the two shifted copies of $B$, by the choice of $K$. There is a simple pole there, so this rational function is not an $r$-th power in $\C(z)$. Thus the characters are pairwise distinct, which implies the claimed independence.
+
+At a genuine tuple, set $\alpha=1/(Ln)$, $q=x_n$, and $p_i=n^{h_i/r}x_{n-h_i}\in\Z_{>0}$. The comparisons in \eqref{growth} give
+\begin{equation}\label{approx}
+ p_0/q=1,\qquad
+ |p_i/q-g_i(\alpha)|\le q^{-2}\exp(O((H+1)\log N)).
+\end{equation}
+For this, divide the leading-term approximations at $n-h_i$ and $n$. The ratio of factorials gives precisely the product in \eqref{functions} after normalization by $n^{h_i}$, and $x_{n-h_i}/x_n=\exp(O((H+1)\log N))$. Also $g_i(\alpha)$ is bounded above and away from zero, since $H^2/N=o(1)$.
+
+\section{A weighted coefficient box}
+Put $D=\lfloor 4N/(5r)\rfloor$ and $M=3D$. We construct integer polynomials $P_i(z)=\sum_{j=0}^D p_{i,j}z^j$, not all zero, such that
+\[
+ R(z)=\sum_{i=0}^4 P_i(z)g_i(z)
+ \quad\text{has order at least }M\text{ at zero}.
+\]
+To see the height gain, apply the pigeonhole principle to boxes in which the $j$-th coefficient of each $P_i$ ranges over the integers $0,\ldots,\lfloor U H^j\rfloor$. The logarithm of the number of inputs is at least
+\[
+ 5(D+1)\log U+\frac{5D(D+1)}{2}\log H .
+\]
+By \eqref{height}, each output coefficient of degree $0\le\ell<M$ is an integer of magnitude at most
+\[
+ UH^\ell\exp(O(M+H+\log(D+2))).
+\]
+Thus the logarithm of the number of output vectors is at most
+\[
+ M\log U+\frac{M(M-1)}{2}\log H+O\big(M(M+H+\log(D+2))\big).
+\]
+With $M=3D$ the difference is positive for $\log U=D\log H+C_0D$ and a sufficiently large fixed $C_0$. Subtract two distinct inputs with the same output. The resulting $P_i$ have $|p_{i,j}|\le UH^j$, and $\log U=(D/6+o(N))\log N$. For all $\ell\ge M$ this gives
+\begin{equation}\label{remainder}
+ |[z^\ell]R|\le U\exp(O(H+\log(D+2)))\, [C(H+1)]^\ell .
+\end{equation}
+
+\section{Derivatives and the integer contradiction}
+Write $A_i=g_i'/g_i\in\C(z)$. Choose a polynomial $T\in\Z[z]$ with $T(0)\ne 0$ and $TA_i\in\Z[z]$ for every $i$, for example $r$ times the product of the polynomial factors in \eqref{functions}, using integral representations. Its degree and the degrees of $TA_i$ are $O(H+1)$, and the logarithms of their coefficient $\ell^1$ norms are $O((H+1)\log(H+2))$. The roots of these factors avoid all the evaluation points $\alpha$ for large $N$. Set
+\[
+ Q_{i,0}=P_i,\qquad
+ Q_{i,j+1}=T Q_{i,j}'+(TA_i-jT')Q_{i,j}.
+\]
+These have integer coefficients and $Q_{i,j}=T^j (P_i g_i)^{(j)}/g_i$. Their degrees are at most $D+j d_T$, with $d_T=O(H+1)$ fixed for the pattern.
+
+For bounds on values, use the weighted coefficient norm $\|Q\|_\rho=\sum_v |[z^v]Q|\rho^v$ at $\rho=c/(H+1)$ with $c<1/2$. Initially $\|P_i\|_\rho\le 2U$, and $\|Q'\|_\rho\le \deg(Q)\rho^{-1}\|Q\|_\rho$. The recurrence therefore gives, uniformly for $j\le J=\lfloor\eta N/H\rfloor$ and $|\alpha|\le\rho$,
+\begin{equation}\label{qbound}
+ \log|Q_{i,j}(\alpha)|\le \log U+O(j(H+1)\log N+1).
+\end{equation}
+The constant is uniform for $0<\eta\le1$. By \eqref{remainder}, on these points
+\begin{equation}\label{rbound}
+ \log|R^{(j)}(\alpha)|
+ \le \left(D/6-(5/6)M+o(N)\right)\log N .
+\end{equation}
+In detail, when differentiating the series use $\ell^j\le M^j\exp(j(\ell-M)/M)$ for $\ell\ge M$ and then sum a geometric series. The differentiation costs $O(j\log N)=o(N\log N)$. Bounds with a zero left-hand quantity mean the corresponding upper bound on its absolute value.
+
+Discard any identically zero $P_i$. If $s'$ columns remain, the Wronskian of their $P_i g_i$ is nonzero by independence. Equivalently,
+\[
+ W(z)=\det(Q_{i,j}(z))_{\substack{0\le j<s'\\i\ \mathrm{active}}}
+\]
+is a nonzero polynomial of degree at most $5D+O(H)$. The analytic Wronskian differs by factors that are nonvanishing at the tested $\alpha$. Except at $O_\eta(N/J)=O_\eta(H)$ distinct values of $\alpha$, the multiplicity of $W$ is at most $J-4$. At such a point, differentiating the ordinary Wronskian exactly its multiplicity many times shows that some minor using derivative orders at most $J$ is nonzero there: the derivative expands as a sum of just such minors by the Leibniz rule. Thus the rows $(Q_{i,j}(\alpha))_i$, $0\le j\le J$, have full column rank on the active columns.
+
+Suppose a genuine tuple occurs at a point of full column rank. Since the active $p_i$ are positive, some row produces a nonzero integer
+\[
+ I=(Ln)^{D+j d_T}\sum_i Q_{i,j}(\alpha)p_i,\qquad 0\le j\le J.
+\]
+On inserting \eqref{approx}, the main part involves $\sum_i Q_{i,j}(\alpha)g_i(\alpha)=T(\alpha)^j R^{(j)}(\alpha)$. Its absolute value has logarithm bounded by
+\[
+ \left(\frac{n}{r}-\frac{4D}{3}+O(\eta N)+o(N)\right)\log N .
+\]
+Indeed, its exponent includes $+D$ from clearing denominators, $D/6-(5/6)M$ from \eqref{rbound}, $n/r$ from $q$, and $O(J(H+1))$ from higher derivatives and denominators. The approximation-error part, by \eqref{qbound}, has logarithm bounded by
+\[
+ \left(-\frac{n}{r}+\frac{7D}{6}+O(\eta N)+o(N)\right)\log N .
+\]
+With $D=\lfloor 4N/(5r)\rfloor$, the main threshold $4D/3$ is $(16/15)N/r+O(1)$ and the error threshold $7D/6$ is $(14/15)N/r+O(1)$. Since $N\le n\le 1.01N$, choosing $\eta>0$ sufficiently small makes both exponents negative of order $N$. This gives $|I|<1$, a contradiction.
+
+Each gap pattern therefore contributes only the $O(H)$ exceptional terminal indices. Reinstating the long tuples and the fixed losses from congruence and thinning gives
+\[
+ O(N/H+H^5)=O(N^{5/6})
+\]
+solutions on the short interval. A geometric decomposition of $[1,X]$ proves Theorem~\ref{thm}.
+
+\subsection*{A shifted-factorial consequence}
+For fixed $f\in\Z[T]$ eventually positive, if $(n!+f(n))/f(n)$ is a rational square, then $f(n)n!+f(n)^2$ is an integer square: multiply by $f(n)^2$ and use that a rational square root of an integer is integral. The theorem bounds this exceptional family by $O_f(X^{5/6})$.
+
+\begin{thebibliography}{1}
+\bibitem{BPZ} H.~M. Bui, K.~Pratt and A.~Zaharescu,
+\emph{Power savings for counting solutions to polynomial-factorial equations},
+Adv. Math. \textbf{422} (2023), 109021.
+\href{https://doi.org/10.1016/j.aim.2023.109021}{DOI}
+\enspace\href{https://arxiv.org/abs/2204.08423}{arXiv:2204.08423}.
+\end{thebibliography}
+\end{document}

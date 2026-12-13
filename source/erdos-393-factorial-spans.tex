@@ -1,0 +1,131 @@
+\documentclass[10pt]{article}
+\usepackage[a4paper,margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!55!black,citecolor=blue!55!black,urlcolor=blue!55!black]{hyperref}
+\hypersetup{pdftitle={The minimum span of a factorial factorization on a density-one set}}
+\pdfmapfile{+cm.map}
+\pdfmapfile{+cmextra.map}
+\pdfmapfile{+symbols.map}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\ord}{\operatorname{ord}}
+\title{\bf The minimum span of a factorial\\factorization on a density-one set}
+\author{}
+\date{13 December 2026}
+\begin{document}
+\maketitle
+\vspace{-1.05em}
+For $n\ge3$, let $f(n)$ be the least span $a_r-a_1$ of a factorization
+\[
+ n!=a_1a_2\cdots a_r,\qquad 1\le a_1<\cdots<a_r,\qquad r\ge2.
+\]
+This is Erd\H{o}s problem \#393 \cite{EG}. The factors $2,3,\ldots,n$ give $f(n)\le n-2$.
+
+\begin{theorem}
+Apart from $O(X^{5/6}(\log(2X))^{4/3})$ indices $n\le X$,
+\[
+ f(n)\ge n-\log_2 n-O(\log\log n).
+\]
+In particular, $f(n)=n-O(\log n)$ on a set of natural density one.
+\end{theorem}
+
+Earlier counting results for fixed polynomials \cite{BPZ} control fixed spans, while a recent preprint \cite{Yu} gives a growing lower bound of order $(\log n/\log\log n)^5$ on a density-one set. The conclusion here determines the first-order asymptotic on a density-one set, not whether $f(n)\to\infty$ on all indices.
+
+\section{If there are many factors, the span is nearly $n$}
+We first establish a deterministic implication. Suppose the factorization has $r>4\log_2 n$ and span $m\le n-2$. Its largest factor $b$ satisfies
+\[
+ b\le m+(n!)^{1/r}\le n+2^{n/4}.
+\]
+In any interval of span $m$, at most $1+\lfloor m/2^j\rfloor$ integers are divisible by $2^j$. Summing over $j$ and splitting at $\lfloor\log_2(n/r)\rfloor$ gives
+\[
+ n-s_2(n)=v_2(n!)\le r(\log_2(n/r)+2)+\log_2 b.
+\]
+Here $r\le m+1<n$. If $r\le n/8$, the right side is at most $5n/8+n/4+O(1)$, a contradiction for large $n$. Thus $r>n/8$ and $b\le n+n^8$. Bounding the full interval's valuation by $m+\log_2 b$ now gives $m\ge n-O(\log n)$.
+
+To sharpen this, put $z=\lfloor n^{1/8}\rfloor$. For any prime $p\le z$, the valuation of the full interval product is at most $m/(p-1)+\log_p b$. Legendre's formula gives $v_p(n!)\ge n/(p-1)-1-\log_p n$. Thus at most $O(1+\log_p n)$ of the omitted integers in that interval are multiples of $p$. Altogether only $O(z\log n)$ omitted integers have a prime factor at most $z$. An elementary upper-bound sieve gives $O(n/\log n)$ other omissions, uniformly in the position of the interval. Here is a short proof. Set
+\[
+ G=\sum_{t\le z}\frac{\mu(t)^2}{\varphi(t)}\gg\log z,\qquad
+ y_t=\frac{\mu(t)}{\varphi(t)G},\qquad
+ \lambda_d=d\sum_{\substack{t\le z\\d\mid t}}\mu(t/d)y_t.
+\]
+The first inequality follows by partial summation from the positive lower density of squarefree integers. Inversion gives $\lambda_1=1$, $\sum_{d:t\mid d}\lambda_d/d=y_t$, and
+\[
+ \sum_{d,e\le z}\frac{\lambda_d\lambda_e}{[d,e]}
+ =\sum_{t\le z}\varphi(t)y_t^2=1/G .
+\]
+An integer with no prime factor at most $z$ contributes $1$ to $(\sum_{d\mid a,\ d\le z}\lambda_d)^2$. Summing that square over the interval gives at most $(m+1)/G+O(z^4)$, since $|\lambda_d|\le z$. This proves the desired bound. Consequently $r\ge n-O(n/\log n)$ and $b\le n+(n!)^{1/r}=O(n)$.
+
+Finally write $\ell=m+1$ and $d=n-\ell=O(\log n)$. The exact interval valuation is $\ell+s_2(b-\ell)-s_2(b)$. In adding $(b-\ell)+\ell=b$, there are at most $\lfloor\log_2 b\rfloor$ binary carries, so this valuation is at most $\ell+\log_2 b-s_2(\ell)$. Subtraction of $d$ from $n$ can lower the digit sum by at most $O(\log(d+2))$: split off the lowest $k$ bits with $2^k>d$; the high part either stays the same or decreases by one, which lowers its digit sum by at most one. Comparing to $n-s_2(n)$ proves $d\le\log_2 b+O(\log\log n)=\log_2 n+O(\log\log n)$. It remains to bound the indices with a factorization of span at most $n$ and $2\le r\le4\log_2 n$.
+
+\section{Close factors give rational approximations}
+Fix a short interval $[N,(1+\delta)N]$, where $\delta>0$ will be a sufficiently small absolute constant, and a degree $2\le r\le C\log N$. The bound on $r$ covers all the small-factor factorizations above with an absolute $C$. Suppose a row $n$ has $r$ positive factors with span $m\le n$ and let $x_n$ be their sum. Put $y_n=r(n!)^{1/r}$. With mean $\mu=x_n/r$, the deviations $a_i-\mu$ sum to zero and are bounded by $m$. Also $\mu\ge(n!)^{1/r}\ge \exp(cN)$ for some fixed $c>0$ depending on $C$. Expanding the logarithm of the product about $\mu$ gives
+\begin{equation}\label{near}
+ |x_n-y_n|\ll r^2m^2/y_n .
+\end{equation}
+In particular $\log x_n=(n/r)\log N+O(N/r+\log r)$.
+
+Within each residue class modulo $r$, consider consecutive five-tuples of successful rows. Put $H=\lfloor N^{1/6}r^{2/3}\rfloor$. At most $O(N/H)$ five-tuples in a class have span greater than $H$, since the sum of their spans is $O(N)$. For each short tuple let $n$ be its terminal index, with backwards gaps $0=h_0<h_1<\cdots<h_4\le H$ all divisible by $r$. To count the possible terminal indices for one fixed pattern define
+\[
+ L=r^2,\qquad \alpha=\frac1{Ln},\qquad
+ g_i(z)=\prod_{u=0}^{h_i-1}(1-uLz)^{-1/r}.
+\]
+Take the analytic branches at $z=0$ with value $1$. If $q=x_n$ and $p_i=n^{h_i/r}x_{n-h_i}$, then \eqref{near} gives
+\begin{equation}\label{approx}
+ \big|p_i/q-g_i(\alpha)\big|\le q^{-2}\exp(O(H\log N)).
+\end{equation}
+The factor $n^{h_i/r}$ is integral, and normalization of the factorial ratio gives exactly $g_i(\alpha)$.
+
+\section{Weighted auxiliary forms and the integer contradiction}
+All constants in this section are independent of $2\le r\le C\log N$. The Taylor coefficients of $g_i$ are integers: the denominator of $\binom{-1/r}{j}$ divides $r^{2j}$. Indeed at $p\mid r$ its denominator exponent is at most $jv_p(r)+v_p(j!)\le2jv_p(r)$; at $p\nmid r$ the binomial coefficient is $p$-integral. Cauchy's bound on $|z|\le c_0/(LH)$ gives coefficient bounds $\exp(O(H))(C_0LH)^\ell$ in degree $\ell$. Over $\C(z)$ the $g_i$ are independent: in the Kummer extension obtained by adjoining the roots, they have distinct characters, since the $r$th power of a ratio of two has a simple pole at $z=(uL)^{-1}$ for some positive $u$ between their gaps. Such a $u$ exists because the gaps differ by a positive multiple of $r$.
+
+Put $D=\lfloor4N/(5r)\rfloor$ and $M=3D$. There are integer polynomials $P_i$ of degree at most $D$, not all zero, with coefficients bounded by $U(LH)^j$ at degree $j$, such that $R(z)=\sum_i P_i(z)g_i(z)$ vanishes to order at least $M$. For this take $\log U=D\log(LH)+C_1D$. The input coefficient boxes have log cardinality at least
+\[
+ 5(D+1)\log U+\frac{5D(D+1)}2\log(LH).
+\]
+The $M$ output Taylor coefficients have log cardinality at most
+\[
+ M\log U+\frac{M(M-1)}2\log(LH)+O\bigl(M(M+H+\log(D+2))\bigr).
+\]
+For large fixed $C_1$ the input is larger, so subtract two inputs with equal output. In particular, since $r$ is logarithmic and $\log H=(1/6+o(1))\log N$, $\log U=(D/6+o(D))\log N$ uniformly.
+
+For completeness we give the rank argument needed to handle zeros of the form. Let $T(z)=\prod_{u=1}^{h_4-1}(1-uLz)$ so $A_i= T g_i'/g_i$ is integral polynomial ($r\mid L$). Set $Q_{i,0}=P_i$ and
+\[
+ Q_{i,j+1}=TQ_{i,j}'+(A_i-jT')Q_{i,j}.
+\]
+Thus $Q_{i,j}=T^j(P_i g_i)^{(j)}/g_i$, with integral coefficients and degree at most $D+jH$. At $\alpha$, $T$ is nonzero. Discard columns with $P_i=0$. The determinant of the first $s$ rows on the $s$ active columns is a nonzero polynomial of degree $O(D+H)$ by independence and the Wronskian criterion. Let $J=\lfloor\eta D/H\rfloor$ with $\eta>0$ small and fixed. Apart from $O_\eta(H)$ points, the determinant has multiplicity at most $J-4$. At those low-multiplicity points, differentiating the analytic Wronskian by its vanishing multiplicity gives a nonzero minor using derivative orders at most $J$. Multiplication by the nonzero factors relating derivative rows to the $Q$ rows preserves rank. In particular, some row $j\le J$ gives a nonzero integer
+\[
+ I=(Ln)^{D+jH}\sum_i Q_{i,j}(\alpha)p_i.
+\]
+
+We record the bounds making this impossible. On the coefficient norm with radius $c_0/(LH)$, differentiation has norm at most degree times $LH/c_0$, and the recurrence gives
+\[
+ \log|Q_{i,j}(\alpha)|\le \log U+O(jH\log N+1).
+\]
+Indeed the initial norm is $O(U)$; the norms of $T,A_i,T'$ are at most $\exp(O(H+\log N))$, and the degrees of the iterates are $O(D)$. The Taylor coefficient bound for $R$ gives, for $j\le J$,
+\[
+ \log|R^{(j)}(\alpha)|
+ \le \log U+M\log(H/n)+o(D\log N).
+\]
+Here $LH$ in the coefficient growth cancels $L$ in $\alpha$, differentiating costs $O(J\log N)=o(D\log N)$, and the tail is geometric. Substituting \eqref{approx} into $I$, the contribution from the $g_i$ is governed by $T(\alpha)^j R^{(j)}(\alpha)q$; the contribution from the errors is governed by $q^{-1}\exp(O(H\log N))$. After clearing denominators their log bounds, divided by $\log N$, are respectively
+\[
+ n/r-4D/3+O(\eta D)+o(D),\qquad
+ -n/r+7D/6+O(\eta D)+o(D).
+\]
+Here $H=o(D)$ and $\log L=o(\log N)$ uniformly. The thresholds are $16N/(15r)+O(1)$ and $14N/(15r)+O(1)$. For small enough $\eta,\delta$ both contributions tend to zero, contradicting $|I|\ge1$.
+
+Thus each gap pattern contributes $O(H)$ terminal indices. There are $O((H/r)^4)$ short patterns and $r$ residue classes. Including long tuples and endpoints gives
+\[
+ O\left(\frac{rN}{H}+\frac{H^5}{r^3}\right)=O(N^{5/6}r^{1/3})
+\]
+indices for fixed $r$. Summing over $r\le C\log N$ yields $O(N^{5/6}(\log N)^{4/3})$. Finitely many short intervals cover a dyadic shell; summing the resulting estimates proves the theorem.
+
+\begin{thebibliography}{1}
+\bibitem{EG} P.~Erd\H{o}s and R.~L. Graham, \emph{Old and new problems and results in combinatorial number theory}, L'Enseignement Math\'ematique, Monographie 28 (1980), p.~76.
+\bibitem{BPZ} H.~M. Bui, K.~Pratt and A.~Zaharescu, \emph{Power savings for counting solutions to polynomial-factorial equations}, Adv. Math. \textbf{422} (2023), 109021. \href{https://doi.org/10.1016/j.aim.2023.109021}{DOI}.
+\bibitem{Yu} Y.~Yu, \emph{Erdos Problem 393: A Density-One Lower Bound for Factorial Spans at the Fifth-Power Logarithmic Scale}, preprint (2026), \href{https://aixiv.online/abs/2612.00126}{aiXiv:2612.00126}.
+\end{thebibliography}
+\end{document}
+

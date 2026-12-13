@@ -1,0 +1,20 @@
+'ObstructionWork.buildBlockCover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ObstructionWork.combineBlockCovers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ObstructionWork.squarefreeCRTRepresentative' depends on axioms: [propext, Classical.choice, Quot.sound]
+../ObstructionWork.lean:220:40: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+'ObstructionWork.sumInverseSquaresOfFinset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ObstructionWork.squarefreeBlockCoverOfProd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ObstructionWork.packBlocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ObstructionWork.packClosedBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ObstructionWork.coverScale' depends on axioms: [propext, Classical.choice, Quot.sound]
+../ObstructionWork.lean:590:66: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+'_private.ObstructionWork.0.ObstructionWork.cutoffPrimorialLower' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ObstructionWork.obstructionTarget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquarefreeThreshold.squarefreeRangeAdmissible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquarefreeThreshold.sharpThreshold' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,216 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=27mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{15pt}
+\newtheorem{theorem}{Theorem}
+\newcommand{\vTwo}{v_2}
+\newcommand{\Ztwo}{\mathbb Z_2}
+\newcommand{\Ord}{\mathcal O}
+\newcommand{\e}{\mathrm e}
+\title{\textbf{An explicit lower density\\ of non-Wieferich primes}}
+\author{}
+\date{12 December 2026}
+\begin{document}
+\maketitle
+\vspace{-1.8em}
+\begin{abstract}
+Base-\(2\) non-Wieferich primes have lower relative natural density at least \(0.2945983198\ldots\). The proof refines Bachmann's matrix argument in three steps: a quadratic \(2\)-adic saving, additional rank loss from symmetric blocks at smaller odd primes, and high-prime pivot reductions. A multiscale count extracts the explicit proportion.
+\end{abstract}
+
+\begin{theorem}
+Let \(\Ord=\{p>2:2^{p-1}\not\equiv1\pmod{p^2}\}\), and put
+\[
+H=\frac{13}{8}+\frac34\log 3,\qquad \Delta=\frac{50}{11}-H .
+\]
+If \(z_\ast\) is the smaller positive root of
+\(\frac56z-\frac{25}{72}z^2-\frac1{175}=\Delta/10\), then
+\[
+\liminf_{X\to\infty}\frac{\#\{p\in\Ord:p\le X\}}{\pi(X)}
+  \ge z_\ast = 0.2945983198\ldots .
+\]
+\end{theorem}
+
+\section{The matrix and its nonvanishing}
+
+We use the Wieferich case of Bachmann's matrix \cite{bachmann}. Write \(n=2m\) for its dimension and set \(\alpha=1/3,\ \beta=1/2\). For \(a\ge 1\) put
+\[
+ F_{a,j}(x)=\sum_{\substack{i=2-a,\,4-a,\,\ldots,\,a}}
+                 |i-x|^{-j},\qquad
+ J_j(a)=F_{a,j}(\beta)-F_{a,j}(\alpha),
+\]
+and set \(J_j(0)=0\). Here absolute values are taken in the usual real sense to define rational numbers. Partial fractions in Bachmann's definition give
+\[
+ K_{aa}=J_2(a),\qquad
+ K_{ab}=-2a\,\frac{J_1(a)-J_1(b)}{a^2-b^2}\quad(a\ne b).
+ \tag{1}
+\]
+Indeed, for \(a\ne b\) the product of the even and odd rational functions is
+\(-4at/[(t^2-a^2)(t^2-b^2)]\), and for \(a=b\) it is
+\((t+a)^{-2}-(t-a)^{-2}\). In particular \(L_{ab}=K_{ab}/(-2a)\) is symmetric. Bachmann's Lemma 4 gives an integral matrix \(A_n=D_nK_nD_n\), with \(D_n\) an integral diagonal scaling matrix and
+\[
+ \log|\det A_n|\le \left(\frac{13}{4}+o(1)\right)n^2
+ \tag{2}
+\]
+whenever the determinant is nonzero.
+
+Here the real matrix is nonsingular for every \(n\). Define
+\[
+ f_x(a)=\frac{1}{a+x}+\frac{1}{a+2-x}
+       =\frac{2(a+1)}{(a+1)^2-(1-x)^2}.
+\]
+Then \(J_1(a+2)-J_1(a)=f_\beta(a)-f_\alpha(a)\), and for \(a\ge1\),
+\[
+ |f_\beta(a)-f_\alpha(a)|
+ =\frac{7(a+1)/18}{((a+1)^2-4/9)((a+1)^2-1/4)}
+ \le \frac{7}{15(a+1)^3}.
+\]
+Summing along a fixed parity gives \(|J_1(a)-J_1(b)|\le 7/[20(\min(a,b)+1)^2]\) for \(a,b\) of the same parity. For a fixed \(a\), the same-parity off-diagonal row sum in \(L\) is therefore at most \(7/(32a)\): the part with \(b<a\) is at most \(7/(40a)\), using \(|a^2-b^2|\ge2a\) and \(\sum_{b\ge1}(b+1)^{-2}\le1\); the part with \(b>a\) is at most \(7/(160a)\), using \(|a^2-b^2|\ge(b-a)^2\), \(\sum_{j\ge1}(2j)^{-2}\le1/2\), and \((a+1)^2\ge4a\).
+
+The values \(J_2(a)\) decrease along each parity, since \(x\mapsto(a+x)^{-2}+(a+2-x)^{-2}\) decreases for \(0<x<1\). At even indices \(a\ge2\) we have \(J_2(a)\le J_2(2)<-4\). At odd indices they tend to \(\pi^2/6>1\), by the identity \(\sum_{i\ {\rm odd}}(i-x)^{-2}=\pi^2/[4\cos^2(\pi x/2)]\). Thus the even principal block of \(L\) is positive definite by symmetric strict diagonal dominance, and its odd block is negative definite. The Schur complement is negative definite after eliminating the even block, so \(L\) and \(K\) are nonsingular.
+
+\section{A quadratic \(2\)-adic saving}
+
+Put \(S(k)=J_1(2k)\) for integer \(k\ge0\). Its first difference is
+\(f(k)=f_\beta(2k)-f_\alpha(2k)=\sum_{i\ge0}b_i k^i\), where
+\(\vTwo(b_i)\ge i+1\). At \(\alpha\) the two denominator constants
+\(1/3,5/3\) are odd units in \(\Ztwo\): their inverse powers have even sum, in addition to the factor \(2^i\) in a Taylor coefficient. At \(\beta\) the two constants have valuation \(-1\), giving the same bound or better.
+
+Summing the first difference by the Bernoulli power-sum identity gives
+\[
+ S(k)=\sum_{i\ge0} b_i \frac{B_{i+1}(k)-B_{i+1}}{i+1}
+     =\sum_{d\ge1}s_d k^d.
+ \tag{3}
+\]
+For \(d\le i+1\), the coefficient of \(k^d\) in the \(i\)-th summand is
+\[
+ \frac{b_i}{d}\binom{i}{d-1}B_{i+1-d}.
+\]
+The bound \(\vTwo(B_j)\ge -1\) (von Staudt--Clausen) shows that this coefficient has valuation at least \(i-\vTwo(d)\). This proves convergence as a restricted series on \(\Ztwo\) and \(\vTwo(s_d)\ge d-1-\vTwo(d)\). Its values agree with the original sums because its first difference is \(f\) and \(S(0)=0\).
+
+Since \(f(-k-1)=-f(k)\), the functions \(S(-k)\) and \(S(k)\) have the same first difference and initial value. They agree at all nonnegative integers, hence on \(\Ztwo\); thus \(S\) is even. Differentiating the first-difference identity shows that \(-S'(k)/2\) has exactly the same first differences as \(J_2(2k)\). Both vanish at \(0\), so
+\[
+ J_2(2k)=-\tfrac12 S'(k).
+ \tag{4}
+\]
+This eliminates the separate diagonal term in the even \(2\)-adic block: by (1), (3), and (4), including \(k=l\), we obtain
+\[
+ L_{2k,2l}=\frac14\sum_{u,v\ge0}s_{2(u+v+1)}k^{2u}l^{2v}.
+ \tag{5}
+\]
+Define \(h(u)=2u-\lceil\log_2(u+1)\rceil\). The coefficient in (5) has valuation at least \(h(u)+h(v)-2\), since
+\(u+v+1\le(u+1)(v+1)\). With \(b\) odd, the mixed entry
+\[
+ L_{2k,b}=\frac{S(k)-J_1(b)}{4k^2-b^2}
+\]
+expands geometrically in \(4k^2/b^2\). Its \(k^{2u}\) coefficient has valuation at least \(h(u)-O(\log n)\), by the bound on \(s_{2d}\) and \(\vTwo(J_1(b))\ge-O(\log n)\). The latter follows from the sizes of the rational denominators in \(J_1\); the entire odd--odd block also has valuation at least \(-O(\log n)\) entrywise.
+
+Write these expansions as \(L=VCV^{\mathsf T}\) in the \(2\)-adic limit: an odd row of \(V\) selects just its own coordinate, and an even row \(2k\) has features \(k^{2u}\), \(u\ge0\). Apply Cauchy--Binet twice to finite truncations. In any nonzero term, each \(V\)-minor includes all \(m\) odd coordinates and \(m\) distinct even modes, say \(I\) on the left and \(J\) on the right. The corresponding \(C\)-minor has valuation at least
+\[
+ \sum_{u\in I}h(u)+\sum_{v\in J}h(v)-O(n\log n)
+ \ \ge\ 2m^2-O(n\log n),
+ \tag{6}
+\]
+since \(h\) is nondecreasing. Moreover, each \(V\)-minor is, up to sign, a determinant of powers of the nodes \(1^2,\dots,m^2\). As an alternating integer polynomial it is divisible by \(\prod_{i<j}(j^2-i^2)\). Its valuation is at least
+\[
+ \vTwo\!\left(\prod_{i<j}(j^2-i^2)\right)=m^2+O(m\log m).
+ \tag{7}
+\]
+To see (7), expand \(\vTwo(j-i)\) and \(\vTwo(j+i)\) into divisibility indicators at \(2^\ell\). For either sign the number of pairs \(i<j\) with the required congruence is \(m^2/(2\cdot2^\ell)+O(m+2^\ell)\), by balancing the class sizes; only \(\ell\le\log_2(2m)\) contribute. Summing gives \(m^2/2+O(m\log m)\) for each sign.
+
+Combining (6) with both instances of (7), and passing to the limit, yields
+\[
+ \vTwo(\det A_n)\ \ge\ \vTwo(\det K_n)\
+ \ge\ \vTwo(\det L_n)\ \ge\ n^2-O(n\log n).
+\]
+Here the row factors relating \(L_n\) to \(K_n\) and the integral scalers relating \(K_n\) to \(A_n\) cannot reduce the valuation. These \(2\)-adic factors may therefore be removed from the determinant's height budget. The low-prime scalers will remain unchanged below.
+
+\section{Symmetric blocks at the smaller odd primes}
+
+Fix \(\epsilon>0\) and an odd prime \(\epsilon n<p\le n\). For large \(n\), each row and column scaler contains exactly one factor \(p\): the least common multiple cutoff is between \(n\) and \(3n\), and \(p^2>3n\). The reduction of the integral matrix is therefore \(p^2K_n\) up to invertible diagonal scalers. Outside the residue class \(0\bmod p\) we may normalize rows by \(-2a\), replacing \(K_n\) by the symmetric \(L_n\). Formula (1) then breaks the matrix into blocks \(a\equiv\pm b\bmod p\): an entry outside the blocks vanishes because its denominator is a unit and \(J_1(a),J_1(b)\) have valuation at least \(-1\). The zero-residue block does not couple to any other block.
+
+A nonzero block contains \(x\) with \(0<x<p/2\) and a selection from the pairs \(jp-x,jp+x\), \(j\ge1\). Write \(u=p/n\), \(y=x/p\), and let \(\lambda_x=1/3\) for even \(x\), \(1/2\) for odd \(x\). If \(y<\min(\lambda_x,\operatorname{dist}(1/u,\mathbb Z))\), each pair is either included in full or excluded in full. We claim its block has rank deficiency at least one.
+
+For \(\xi=1/d\), \(d=2,3\), reduction of \(p^r F_{a,r}(\xi)\) retains only \(di-1=kp\) with \(|k|p<da\) and \(kp+1\equiv da\bmod 2d\); the contribution is \((d/|k|)^r\). For \(d=2\), each positive odd magnitude \(|k|\) has precisely one admissible sign. For \(d=3\), each positive magnitude not divisible by \(3\) and of parity opposite to \(a\) has precisely one. Hence the two values \(pJ_1(a),p^2J_2(a)\) agree between \(jp-x\) and \(jp+x\): the threshold \(|k|/2\) is a half-integer, while the only possible thirds within \(1/2\) of \(j\) are \(j\pm1/3\). If \(x\) is even, the \(1/3\) cap prevents crossing them. If \(x\) is odd, they are excluded by the parity of \(k\). Both values at \(a=x\) are zero under the cap.
+
+Let \(R\) reverse signs within all pairs and fix \(x\). For \(a=jp+s x\), \(b=lp+t x\), the reduced denominator \((a^2-b^2)/p\) is \(2x(sj-tl)\) modulo \(p\), which changes sign under reversal. The numerator \(pJ_1(a)-pJ_1(b)\) is unchanged. A diagonal entry \(p^2J_2(a)/(-2a)\) changes sign too, including the zero diagonal at \(x\). Hence for this normalized block \(M\), \(RMR=-M\). Its size is odd, so \(\det M=0\) in \(\mathbb F_p\).
+
+The disjoint blocks therefore contribute at least \(nL(u)+O(1)\) rank loss, where
+\[
+ L(u)=\frac{u}{2}\left(\min\!\left(\tfrac13,\operatorname{dist}(1/u,\mathbb Z)\right)
+                   +\min\!\left(\tfrac12,\operatorname{dist}(1/u,\mathbb Z)\right)\right).
+\]
+Rank loss gives the same lower bound on \(v_p(\det A_n)\). By the prime number theorem on fixed scaled intervals and then \(\epsilon\to0\), this accounts for at least \((G-o(1))n^2\) in the logarithmic height, \(G=\int_0^1 L(u)\,du\).
+
+The constant is explicit. Substitute \(t=1/u\) and integrate on each \([k,k+1]\). The function \(\min(b,\operatorname{dist}(t,\mathbb Z))\), \(b=1/3,1/2\), has derivative \(1,0,-1\) on its three successive pieces. Integration by parts gives
+\[
+ G=\frac14\sum_{b\in\{1/3,1/2\}}\sum_{k\ge1}
+       \left(\frac{1}{k}+\frac1{k+1}-\frac1{k+b}-\frac1{k+1-b}\right)
+   =\frac{13}{8}-\log 2-\frac34\log 3.
+\]
+For \(b=1/3\) the inner partial sum equals \(3H_N-3H_{3N+2}+7/2+1/(N+1)\); for \(b=1/2\) it is \(4H_N-4H_{2N+1}+3+1/(N+1)\).
+
+\section{Pivots above the matrix dimension}
+
+We now change the diagonal scalers only at odd primes \(p>n\). Every high index \(b>p/2\) has an included partner \(a=p-b<p/2\). Let \(S_p=(p/3,p/2)\cap2\mathbb Z\). Scale both members by \(p\) when \(a\in S_p\); otherwise use scales \(1,p^2\), respectively. Scale each unpaired \(a\in S_p\) by \(p\); call all other unpaired indices safe. These scalers make the matrix integral: among \(a<p/2\) only the even indices in \(S_p\) have endpoint poles, and the only off-diagonal residue-square aliases are the pairs just listed.
+
+The height remains at most \((13/4+o(1))n^2\). The original scalers below \(n\) contribute \(2n^2+o(n^2)\). The high pairs, at \(u=p/n\in(1,2)\), contribute \(4(1-u/2)n\log p+O(\log p)\) per prime. Unpaired even \(S_p\) indices have \(p/3<a<\min(p/2,n,p-n)\); their integrated cost is
+\[
+ \int_{3/2}^{2}(2u/3-1)\,du+\int_{2}^{3}(1-u/3)\,du=\frac14.
+\]
+The pairs cost \(4\int_1^2(1-u/2)\,du=1\). Here the absolute value of the unscaled real determinant has logarithm \(O(n\log n)\) as an upper bound. Removing the \(2\)-adic factor and the entire low odd-prime loss from the preceding sections leaves normalized budget
+\[
+ H=\frac{13}{4}-\log 2-G=\frac{13}{8}+\frac34\log 3 .
+ \tag{10}
+\]
+
+On safe indices the Bachmann modular summation \cite{bachmann} writes the principal block as a sum of rank-one terms \(E_a(t)O_b(t)\), \(t\in S_p\), plus an opposite-parity correction. Here \(E_c(t)=-2c/(t^2-c^2)\) and \(O_c(t)=2t/(t^2-c^2)\). For safe even indices \(a<p/3\) the summation is exactly Bachmann's; for safe odd \(p/3<a<p/2\), the term \(t-a\) may be negative but remains nonzero odd, with \(-p<t-a\) and \(t+a<p\). The same shifts of finite parity sums work across zero, since no pole is present, and give the same endpoint and parity terms. Distinct safe indices have unit \(a\pm b\) denominators. The correction vanishes at Wieferich primes and has rank at most twice the number of safe even indices otherwise.
+
+For clarity, we list the actual pivot reductions over \(\mathbb F_p\); the valuations here use the scalers above.
+\begin{enumerate}
+\item For a pair of scales \(1,p^2\), the high row and column couple only to their low partner, and the high diagonal is zero. The cross entries are nonzero: \(pJ_1(a)=0\), and \(pJ_1(b)\) is one of \(-1,1/2,2\), by the pole rule. The pair therefore has an invertible two-by-two pivot whose inverse has zero low--low entry. Exterior coupling is only through that entry, so there is no Schur correction.
+\item For a pair \(a\in S_p,\ b=p-a\), \(pJ_1(a)=-3,\ p^2J_2(a)=-9,\ pJ_1(b)=2,\ p^2J_2(b)=4\). The pivot has rows \((-9,5)\), \((-5,4)\), with determinant \(-11\). Its exterior row and column coefficients at a safe index \(c\) are \((3,2)O_c(a)\) and \((-3,2)E_c(a)\). Eliminating the pair only changes the coefficient of its existing Gram summand at \(a\). Distinct such blocks and unpaired scaled indices have no coupling after reduction.
+\item An unpaired \(z\in S_p\) has pivot \(-9\), exterior row \(3O_c(z)\) and column \(-3E_c(z)\). Its Schur correction removes precisely its own original Gram summand, so it costs no additional rank after that cancellation.
+\end{enumerate}
+
+The full rank is thus at most \(|S_p|\) plus two per pair and the parity-correction rank. Write \(u=p/n\). At Wieferich primes the resulting normalized nullity bound \(w(u)\) is \(11u/12-1\) on \((12/11,2)\), \(1-u/12\) on \([2,12)\), and zero otherwise. At all primes the safe even count is at most \(\min(n,p/3,p-n)/2+O(1)\), so an unconditional normalized nullity \(o(u)\) is \(7u/12-1\) on \((12/7,2)\), \(1-5u/12\) on \([2,12/5)\), and zero elsewhere. Thus the actual contribution is at least
+\[
+ n\,o(u)+n\,\mathbf{1}_{p\not\in\Ord}\left(w(u)-o(u)\right)-O(1).
+\]
+These high valuations have no overlap with the low losses in (10). The integrals of \(w,o\) are \(50/11,2/35\), respectively.
+
+\section{Counting across sixfold scales}
+
+The prime number theorem and (10) now yield
+\[
+ \sum_{p\in\Ord} \left(w(p/n)-o(p/n)\right)\log p
+       \ge (\Delta+o(1))n.
+ \tag{11}
+\]
+Let \(v(t)=w(12t)-o(12t)\): it is \(11t-1,4t,1-t\), successively on the intervals with boundaries \(1/11,1/7,1/5,1\), and zero outside. Define \(V(t)=\sum_{j\ge0}v(6^j t)\). Apply (11) at the even sizes \(n_j=2\lfloor X/(24\cdot6^j)\rfloor\), first for finitely many \(j\), divide by \(X\), and then let the number of sizes grow. The nonnegative weights and \(\sum_{j\ge0}6^{-j}=6/5\) show that the leading ordinary-prime mass with weight \(V\) is at least \(\Delta/10\).
+
+On the outer cell \(t\in[1/6,1]\), \(V\) is \(4t\) up to \(1/5\) and \(1-t\) thereafter. On an inner cell use \(x=6^j t\in[1/6,1]\); the four successive formulas are \(4x,1-x,5x/6,1-x/3\) with breakpoints \(1/5,6/11,6/7\). The sum of the inner cell lengths relative to a normalized cell is \(1/5\). From these formulas the lengths of the level sets of \(V\), in decreasing order of level \(h\), are
+\[
+ \begin{aligned}
+ 6/5-(3/2)h      &\quad(5/7\le h\le4/5),\\
+ 9/5-(117/50)h   &\quad(2/3\le h\le5/7),\\
+ 6/5-(36/25)h    &\quad(5/11\le h\le2/3).
+ \end{aligned}
+\]
+The maximum mass of a measurable subset of length \(z\) is the integral of the inverse level curve from \(0\) to \(z\). The first two break fractions are \(9/70,6/25\); integrating gives the masses \(477/4900,61/350\) there. On the third branch the resulting capacity is
+\[
+ C(z)=\frac56z-\frac{25}{72}z^2-\frac1{175}.
+\]
+By the prime number theorem this is also the asymptotic upper capacity for any selected subset of primes with relative cardinality fraction \(z\): apply the theorem to each fixed level interval after omitting \(t<\epsilon\), approximate by a finite mesh, then let \(\epsilon\to0\). A smaller \(z\) in the earlier branches gives still smaller capacity. Since the leading mass is at least \(\Delta/10\), the smaller root in the theorem proves the claimed lower density.
+
+\paragraph{A fixed-shift consequence under GRH.}
+In any prime set of known natural relative density \(\rho>(H-2/35)/(50/11-2/35)=0.53289889\ldots\), the same weighted estimate forces a positive lower relative density of ordinary primes. The GRH density formula of Moree and Stevenhagen \cite{moree} gives approximately \(0.55029\) for the primes with \(-3\in\langle2\rangle\bmod p\). Thus under GRH a positive proportion of primes admit a recurring exponent class with \(p^2\mid 2^n+3\): at an ordinary prime the order lifts by the factor \(p\), so every lift of a tame subgroup element belongs to the lifted subgroup. This does \emph{not} bound isolated early witnesses or prove the existence of infinitely many whole-squarefree terms. The fixed-shift cases of Erdős \#1102 remain open.
+
+\begin{thebibliography}{9}
+\bibitem{bachmann} H. Bachmann, \emph{There are infinitely many non-Wolstenholme and non-Wieferich primes}, \href{https://arxiv.org/abs/2612.09531}{arXiv:2612.09531} (2026), especially Lemmas 2 and 4.
+\bibitem{moree} P. Moree and P. Stevenhagen, \emph{A two-variable Artin conjecture}, J. Number Theory 85 (2000), 291--304, \href{https://arxiv.org/abs/math/9912250}{arXiv:math/9912250}.
+\end{thebibliography}
+
+\end{document}

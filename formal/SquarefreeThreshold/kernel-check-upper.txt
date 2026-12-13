@@ -1,0 +1,6 @@
+'SquarefreeThreshold.intervalTwoClasses' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquarefreeThreshold.uniformSecondCondition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquarefreeThreshold.splitFiniteSieve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquarefreeThreshold.finiteShiftAboveThreshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquarefreeThreshold.finiteShiftSieve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquarefreeThreshold.sharpUpper' depends on axioms: [propext, Classical.choice, Quot.sound]

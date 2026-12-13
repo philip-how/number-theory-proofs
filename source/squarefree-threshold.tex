@@ -1,0 +1,213 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.92in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\SF}{\mathcal S}
+\title{The sharp square-root growth scale for Erd\H{o}s's property \(Q\)}
+\author{}
+\date{6 December 2026}
+\begin{document}
+\maketitle
+\vspace{-1.7em}
+Write \(\SF\) for the positive squarefree integers. A set of positive
+integers is \emph{admissible} if it misses a residue class modulo \(p^2\)
+for every prime \(p\). For \(A=\{a_1<a_2<\cdots\}\), property \(Q\)
+means there are infinitely many positive integers \(t\) such that
+\(t+a\in\SF\) for every \(a\in A\) with \(a<t\).
+This property appears in \href{https://www.erdosproblems.com/1102}{Erd\H{o}s Problem 1102}.
+
+\begin{theorem}
+There are absolute constants \(C,c>0\) with the following properties.
+\begin{enumerate}
+\item If \(A\) is admissible and \(a_j\ge \exp(C\sqrt j)\) for infinitely
+many \(j\), then \(A\) has property \(Q\).
+\item There is an infinite \(A\subseteq\SF\) without property \(Q\) such
+that \(a_j\ge \exp(c\sqrt j)\) for all sufficiently large \(j\).
+\end{enumerate}
+Consequently \(\exp(\Theta(\sqrt j))\) is the sharp growth scale in this
+sense; the constants in the exponent are not determined.
+\end{theorem}
+
+For comparison, \href{https://arxiv.org/html/2512.01087v2}{van Doorn and
+Tao, Theorems 4 and 6} give a sufficient scale
+\(\exp(Cj/\log j)\) and a counterexample at scale
+\(\exp(c\sqrt{j/\log j})\). We first prove a short uniform sieve lemma.
+All constants below are absolute. Prime counts use only the classical
+Chebyshev upper bounds except for a use of the prime number theorem in
+the construction of the counterexample.
+
+\section*{1. Uniform sieve lemma}
+\begin{lemma}
+Let \(s\) be a sufficiently large integer and \(H\ge \exp(K\sqrt s)\)
+for a sufficiently large absolute \(K\). Let \(I\subseteq[1,H]\) be a
+real interval of length at least \(H/(s+1)^2\).
+For each prime \(p\le\sqrt{2H}\) forbid a set \(B_p\) of residues modulo
+\(p^2\). For \(p\le\sqrt{2s}\) assume at least one residue is allowed;
+for \(p>\sqrt{2s}\) assume \(|B_p|\le s\).
+Then some integer in \(I\) avoids every forbidden residue.
+\end{lemma}
+
+\begin{proof}
+Impose one allowed residue for each \(p\le\sqrt{2s}\) by CRT. This
+restricts the sought integer to \(t=b+Pm\), where
+\(P=\prod_{p\le\sqrt{2s}}p^2\) and \(\log P=O(\sqrt s)\).
+The integers \(m\) with \(b+Pm\in I\) form a consecutive interval
+of \(X\) integers with
+\(X\gg H/(P(s+1)^2)\). For \(p>\sqrt{2s}\), the transformed
+forbidden conditions are still at most \(s\) classes modulo \(p^2\).
+
+For the sieve primes \(\mathcal P=\{p:\sqrt{2s}<p\le s\}\), let
+\(\alpha_p=|B_p|/p^2\), and write
+\[
+ \lambda=\sum_{p\in\mathcal P}\alpha_p,\qquad
+ D=\prod_{p\in\mathcal P}(1-\alpha_p),\qquad
+ L=1+A\sqrt s/\log s.
+\]
+Chebyshev's bound \(\pi(u)\ll u/\log u\), by dyadic summation, gives
+\(\sum_{p>u}p^{-2}\ll (u\log u)^{-1}\), so fix \(A\) large enough
+that \(\lambda\le L\). As \(\alpha_p\le1/2\), we have \(D\ge e^{-2L}\).
+Take \(R\) to be the smallest even integer at least \(100L\),
+\(\delta=e^{-100L}\), and \(E=(R+1)s^{2R}\); in particular
+\(\log E=O(\sqrt s)\).
+
+For any \(q\) coprime to all primes in \(\mathcal P\) and any residue
+class \(m\equiv d\pmod q\), the count \(S_q(d)\) of \(m\)'s in this class
+surviving the sieve satisfies
+\[
+ \big|S_q(d)-(X/q)D\big|\le (X/q)\delta+E. \tag{1}
+\]
+To see this, for \(J\subseteq\mathcal P\) the intersection of the
+forbidden events and the class modulo \(q\) is
+\(\prod_{p\in J}|B_p|\) CRT classes modulo \(q\prod_{p\in J}p^2\).
+It has count \((X/q)\prod_{p\in J}\alpha_p\) with error at most
+\(\prod_{p\in J}|B_p|\). The sum of the absolute errors through
+inclusion--exclusion degree \(R\) is at most
+\(\sum_{j\le R}\binom{|\mathcal P|}{j}s^j\le E\).
+The Bonferroni truncations at degrees \(R-1\) and \(R\) bracket both
+the count and, in the independent model, \(D\). The model bracket has
+width at most \(\lambda^R/R!\le(e/100)^R\le\delta\), proving (1).
+
+Now choose \(Y=\exp(20L)\). It exceeds \(s\) for large \(s\).
+With \(K\) large enough the first sieve leaves \((1+o(1))XD\) integers,
+by (1) with \(q=1\). For \(s<p\le Y\), apply (1) separately to each
+of the at most \(s\) excluded classes modulo \(p^2\).
+The total loss from the first-sieve survivors is bounded by
+\[
+ sX(D+\delta)\sum_{p>s}p^{-2}+sYE=o(XD).
+\]
+Here \(s\sum_{p>s}p^{-2}=O(1/\log s)\), and \(sYE/(XD)=o(1)\)
+because \(\log(Y/D)=O(L)=o(\sqrt s)\) and \(K\) dominates the constants
+in \(\log P\) and \(\log E\).
+For \(Y<p\le\sqrt{2H}\), ignore the first sieve and count at most
+\(X/p^2+1\) integers per excluded class. The loss is at most
+\[
+ \frac{sX}{Y-1}+s\sqrt{2H}=o(XD).
+\]
+The first ratio to \(XD\) is \(O(s e^{-18L})\); the second is
+\(O(s(s+1)^2 P/(D\sqrt H))=o(1)\) on taking \(K\) large, uniformly
+for \(H\ge e^{K\sqrt s}\). Thus some integer survives all the conditions.
+\end{proof}
+
+\section*{2. The two directions for property \(Q\)}
+\noindent\textbf{Sufficiency.}
+For an index \(j\) with \(H=a_j\ge\exp(K\sqrt j)\), take \(s=j\) and
+\(I=[H/2,H)\). Forbid \(B_p=\{-a_i\bmod p^2:i<j\}\).
+At small primes the classes do not exhaust the modulus by admissibility;
+at all primes there are at most \(s\) forbidden classes.
+Every \(t+a_i\) in question is at most \(2H\), so the lemma ensures
+that all \(t+a_i\) with \(i<j\) are squarefree. Since \(t<a_j\), this
+covers every \(a\in A\) below \(t\). Taking the infinitely many such
+\(j\) yields unbounded choices of \(t\).
+
+\medskip
+\noindent\textbf{Counterexample.}
+Let \(x_i=2^{2^i}\) for sufficiently large starting \(i\).
+Then \(x_{i+1}=x_i^2\). For \(x=x_i\), take the primes \(p\le2\log x\).
+By the prime number theorem their squared product \(W\) exceeds \(x^2\)
+for all large \(x\), and \(\log W=O(\log x)\).
+
+Partition the primes into a bounded number of blocks, each with squared
+product \(Q\le x^{1/4}\). For example, pack them greedily by adding
+weights \(2\log p\) while their sum stays at most \((\log x)/4\).
+Every completed block except the last has weight at least
+\((\log x)/8\) for all large \(x\), since the largest single weight is
+\(O(\log\log x)\), and the total weight is \(O(\log x)\).
+
+For each block produce at most \(\lceil(2\log x)^2\rceil\) squarefree
+integers in \((x/2,x)\) whose residue classes together include every
+nonzero class modulo \(p^2\) for every prime in the block.
+For this, list the nonzero classes for each prime and cycle through its
+list, one class per column. Each column is one CRT class modulo \(Q\).
+It contains \(x/(2Q)+O(1)\) integers in \((x/2,x)\), none divisible
+by \(p^2\) for \(p\mid Q\). For other primes \(\ell\le\sqrt x\) the count
+in this class divisible by \(\ell^2\) is at most \(x/(2Q\ell^2)+1\).
+Their union thus removes at most
+\[
+ \frac{x}{2Q}\sum_{n\ge2}\frac1{n^2}+\sqrt x .
+\]
+Since the sum is less than \(1\) and \(Q\le x^{1/4}\), a squarefree
+representative exists in every column. Let \(A\) be the union of all
+the resulting representatives, over all blocks and all scales. This is
+an infinite subset of \(\SF\), hence admissible.
+
+For any integer \(t\in[x_i,x_{i+1})\), all representatives at scale
+\(x_i\) lie in \(A\cap[1,t)\). If every \(t+a\) with \(a\) in that set
+were squarefree, then \(t\) would be zero modulo \(p^2\) for every
+\(p\le2\log x_i\): otherwise \(-t\bmod p^2\) is nonzero and was covered
+by some representative \(a\). Thus \(W\mid t\), impossible since
+\(0<t<x_{i+1}<W\). Consequently \(A\) fails property \(Q\).
+
+At scale \(x_i\) there are \(O((\log x_i)^2)\) representatives.
+Up to \(z\), only scales with \(x_i<2z\) can contribute, and
+\((\log x_i)^2\) grows geometrically. Hence
+\(|A\cap[1,z]|=O((\log z)^2)\), which gives \(a_j\ge\exp(c\sqrt j)\)
+for sufficiently large \(j\). In fact each completed scale supplies
+\(\gg(\log x_i)^2\) distinct terms from the block of the largest prime:
+its nonzero residue classes are all covered, and that prime is
+\(\asymp\log x_i\) by the prime number theorem. Completing a scale
+changes \(\log x_i\) by only a factor of two, so
+\(|A\cap[1,z]|\asymp(\log z)^2\).
+
+\section*{3. Two consequences of the same sieve}
+\noindent\textbf{Squarefree prefix recurrence (Erd\H{o}s 675).}
+Set \(s=N\), \(H=\lceil e^{K\sqrt N}\rceil\), and \(I=[1,H]\).
+For \(p\le\sqrt{2N}\) require \(t\equiv0\pmod{p^2}\).
+At all larger primes forbid the classes \(-a\bmod p^2\) for
+\(a\in\SF\cap[1,N]\), at most \(N\) classes.
+The small-prime requirements preserve nonsquarefreeness of each
+nonsquarefree \(a\le N\) and do not obstruct any squarefree \(a\).
+The lemma takes care of the larger prime squares, since \(t+a\le2H\).
+Thus
+\[
+ \log T(N)=O(\sqrt N),
+\]
+where \(T(N)\) is the least positive shift preserving the entire
+squarefree pattern on \([1,N]\). This improves the upper bound
+\(O(N/\log N)\) of
+\href{https://boonsuan.github.io/erdos675_squarefree.pdf}{the October 2026
+note on squarefree translates}, Proposition 1.3. It does not determine
+the true order.
+
+\medskip
+\noindent\textbf{An infinite sequence with squarefree sums (Erd\H{o}s 1103).}
+Maintain \(a_i\equiv1\pmod4\) and \(a_i\not\equiv0,-1\pmod{p^2}\)
+for every odd prime \(p\). To add \(t=a_j\), impose \(t\equiv1\pmod4\)
+and at each odd prime forbid \(0,-1,-a_1,\dots,-a_{j-1}\) modulo
+\(p^2\). The class \(1\) is allowed at each odd prime by the invariant.
+There are at most \(j+1\) forbidden classes at the large primes.
+Choose \(s=j+s_0\) with \(s_0\) a sufficiently large fixed integer,
+\(H_j=e^{K\sqrt{j+s_0}}\), \(H=H_j\), and \(I=[H_{j-1},H_j)\).
+This interval has length \(\gg H_j/\sqrt s\), so the lemma applies.
+All earlier \(a_i\) are less than \(t\), and the numbers
+\(t,t+1,t+a_i\) are positive and at most \(2H_j\); hence no further
+prime squares matter. All sums \(t+a_i\) are \(2\pmod4\), and \(2t\)
+is squarefree because \(t\) is odd and squarefree. This constructs
+an increasing sequence, with all its elements and all pairwise sums
+squarefree, satisfying \(a_j\le\exp(O(\sqrt j))\).
+This improves the constructive \(\exp(O(j/\log j))\) bound
+noted in \href{https://arxiv.org/html/2512.01087v2}{van Doorn and Tao,
+Section 1.3}; no matching lower bound is asserted.
+\end{document}
+

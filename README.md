@@ -1,2 +1,23 @@
-# number-theory-proofs
-A collection of number theory proofs.
+# Number theory proofs
+
+Proofs, LaTeX sources, and Lean formalizations collected in December 2026.
+
+## Selected results
+
+- **Erdős #393.** For every sufficiently large `n`, the minimum span in a distinct-factor factorization of `n!` is at least `n − log₂ n − O(log log n)`, using classical abc. The same bound holds on a density-one set without abc. [Pointwise proof](proofs/erdos-393-pointwise.pdf) · [Density-one proof](proofs/erdos-393-factorial-spans.pdf)
+- **Base-2 non-Wieferich primes.** An explicit lower relative natural density of **29.45%**, via a refinement of Bachmann’s matrix argument. [Proof](proofs/non-wieferich-density.pdf)
+- **Sharp squarefree translation threshold.** Both directions of the `exp(Θ(√j))` growth threshold for property Q, checked in Lean. This does not settle the remaining fixed-shift cases of Erdős #1102. [Proof](proofs/squarefree-threshold.pdf) · [Lean](formal/SquarefreeThreshold/)
+
+## Proof index
+
+| Result | What it proves | Files |
+| --- | --- | --- |
+| Erdős #393: factorial factorization spans | The minimum span is at least `n − log₂ n − O(log log n)` for all sufficiently large `n`, using classical abc. Independent derivation, not a priority claim. | [PDF](proofs/erdos-393-pointwise.pdf) · [TeX](source/erdos-393-pointwise.tex) |
+| Erdős #393: density-one bound | The same lower bound outside an exceptional set of size `O(X⁵⁄⁶ (log(2X))⁴⁄³)` up to `X`, without using abc. | [PDF](proofs/erdos-393-factorial-spans.pdf) · [TeX](source/erdos-393-factorial-spans.tex) |
+| Property Q: sharp growth scale | Both directions of the `exp(Θ(√j))` threshold for admissible sets. The Lean proof checks this theorem, not the remaining fixed-shift cases of Erdős #1102. | [PDF](proofs/squarefree-threshold.pdf) · [TeX](source/squarefree-threshold.tex) · [Lean](formal/SquarefreeThreshold/) |
+| Base-2 non-Wieferich primes | An explicit lower relative natural density of at least 29.45%, using a refinement of Bachmann’s matrix argument. | [PDF](proofs/non-wieferich-density.pdf) · [TeX](source/non-wieferich-density.tex) |
+| Large prime factors of shifted factorials | Raises the limsup lower bound for `P(n! + f(n))/n` to `1 + 16 log 2` for fixed nonzero integer polynomials `f`, with a density bound along the way. | [PDF](proofs/factorial-prime-divisor-bound.pdf) · [TeX](source/factorial-prime-divisor-bound.tex) |
+| Factorial valuations and Frobenius classes | Weighted equidistribution of prime valuations in fixed power bands, with a finiteness consequence for Berend–Harmse Example 6.1. | [PDF](proofs/factorial-frobenius.pdf) · [TeX](source/factorial-frobenius.tex) |
+| Fixed polynomial–factorial equations | A polylogarithmic counting bound for `F(n)n! = P(x)`. The Brocard–Ramanujan application bounds the number of solutions; it does not prove finiteness. | [PDF](proofs/factorial-polylog-bound.pdf) · [TeX](source/factorial-polylog-bound.tex) |
+| Varying polynomial–factorial equations | A five-function Padé argument gives `O(X⁵⁄⁶)` solutions counted by index up to `X` for `F(n)n! = P(n,x)`, allowing the coefficients to depend on `n`. | [PDF](proofs/brocard-pade-bound.pdf) · [TeX](source/brocard-pade-bound.tex) |
+

@@ -1,0 +1,135 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,hmargin=24mm,vmargin=22mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\vp}{v_p}
+\newcommand{\Res}{\operatorname{Res}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\raggedbottom
+\title{\vspace{-1.7em}A larger prime divisor of shifted factorials}
+\author{Proof note}
+\date{13 December 2026}
+\pdfmapfile{=cm.map}
+\pdfmapfile{+cmextra.map}
+\pdfmapfile{+symbols.map}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries A larger prime divisor of shifted factorials}\\[5pt]
+{\small Proof note \quad 13 December 2026}
+\end{center}
+\vspace{4pt}
+Write \(P(m)\) for the largest prime divisor of an integer \(m>1\), and use natural logarithms. Lai proved a constant of \(1+9\log 2\) for the following problem. Controlling the aggregate contribution of high ranks in his argument raises it to \(1+16\log 2\).
+
+\begin{theorem}
+Let \(f\in\mathbb Z[X]\) be nonzero. For every real \(1<\lambda<1+16\log 2\), the integers \(n\) with \(n!+f(n)>1\) and
+\[
+P(n!+f(n))>\lambda n
+\]
+have lower asymptotic density at least
+\[
+1-\frac{\lambda-1}{16\log 2}.
+\]
+In particular,
+\[
+\limsup_{n\to\infty}\frac{P(n!+f(n))}{n}\ \ge\ 1+16\log 2 = 12.09035\ldots.
+\]
+\end{theorem}
+
+\section{A weighted bound for close triples}
+
+Write \(F(n)=n!+f(n)\). For positive integers \(h,\ell\), put
+\[
+R_h(X)=\prod_{j=1}^{h}(X+j),\qquad E_h(X)=f(X)R_h(X)-f(X+h).
+\]
+If \(n,n+h,n+h+\ell<p\) are all divisible sites for \(F\) at the prime \(p\), set \(s\) to the minimum of their three positive valuations. Then
+\[
+E_h(n)\equiv E_\ell(n+h)\equiv 0\pmod{p^s}.
+\]
+Indeed \(R_h(n)F(n)-F(n+h)=E_h(n)\), with the corresponding identity for the second gap. Moreover \(f(n+h)\not\equiv0\pmod p\), since \((n+h)!\not\equiv0\pmod p\).
+
+\begin{lemma}
+Apart from finitely many pairs of bounded positive gaps, one can use coprime integer polynomials \(A_{h,\ell},B_{h,\ell}\) in the two congruences above. Their resultant satisfies
+\[
+\log|\Res(A_{h,\ell},B_{h,\ell})|
+  \ll_f (h+1)(\ell+1)\log(2+h+\ell).
+\]
+The congruences hold at the same precision \(p^s\) for every triple as above.
+\end{lemma}
+
+\begin{proof}
+Fix a sufficiently small disk radius \(\rho>0\). Choose it so that disks centered at distinct integer translates of roots of \(f\), or at integers, are disjoint. This is possible because there are only finitely many differences of fixed roots to compare modulo \(\mathbb Z\).
+
+For all large \(h\), the roots of \(E_h\) lie in the disks at \(-1,\ldots,-h\) and at the roots of \(f\), with the same count in each disk as for \(f R_h\). To see this, on the circle at \(-j\) the product \(|R_h|\) is at least
+\[
+\rho\,2^{-h}(j-1)!(h-j)!\ \ge\ \rho\,2^{-2h}(h-1)!.
+\]
+On a circle at a fixed root of \(f\) that is not one of these integers, the factors of sufficiently large index \(k\) have size at least \(k/2\), and the finitely many others are bounded away from zero. On every circle \(|f|\) is bounded below and \(|f(X+h)|\ll_f (1+h)^{\deg f}\). Rouch\'e's theorem gives the stated root counts. In particular, the roots in the disks at large negative integer centers are simple.
+
+For both \(h,\ell\) sufficiently large, the disks for \(E_h(X)\) and \(E_\ell(X+h)\) can intersect only at coincident centers \(y-h\), where \(y\ge0\) is an integer root of \(f\). At such a center \(E_h\) has exactly its one simple root \(y-h\), and \(E_\ell(y)=-f(y+\ell)\ne0\) for large \(\ell\). Thus the polynomials are coprime.
+
+For fixed \(h\) and growing \(\ell\), evaluate \(E_\ell\) at \(y=w+h\) for each fixed root \(w\) of \(E_h\). If \(f(y)=0\) or \(y\) is a negative integer, the evaluation is \(-f(y+\ell)\ne0\) eventually. Otherwise the product \(f(y)R_\ell(y)\) grows faster than any polynomial in \(\ell\) and dominates. For fixed \(\ell\) and growing \(h\), evaluate \(E_h(y-h)=f(y-h)\prod_{j=0}^{h-1}(y-j)-f(y)\) at each fixed root \(y\) of \(E_\ell\). The product again dominates unless \(y\) is a nonnegative integer. In that case a common root requires \(f(y)=f(y+\ell)=0\). The factor \(X+h-y\) is simple in \(E_h\). Remove it from \(E_h\): it is a \(p\)-unit on a triple because \(f(n+h)\) is a \(p\)-unit. This leaves only finitely many pairs with both gaps bounded to treat separately.
+
+Finally, the logarithmic Mahler measures of the two polynomials before removal are \(O_f((h+1)\log(2+h+\ell))\) and \(O_f((\ell+1)\log(2+h+\ell))\), by their coefficient norms. Removing integer factors does not increase Mahler measure. The root product formula for the resultant gives the claimed bound.
+\end{proof}
+
+For a fixed nonexceptional gap pair, suppose \(n_1,\ldots,n_r\) are distinct triple starts at \(p\), with respective minimum depths \(s_1,\ldots,s_r\). The \(p\)-part of the resultant is divisible by \(p^{\sum s_i}\). To prove this, take the Sylvester map into the integer polynomials of degree \(<\deg A+\deg B\). Evaluation at the starts onto \(\prod_i\mathbb Z/p^{s_i}\mathbb Z\) is surjective by the Vandermonde matrix, first at the maximum precision and then by coordinate reduction. The degree range contains the first \(r\) monomials because the distinct starts are roots modulo \(p\) of a polynomial with nonzero leading coefficient there, for all sufficiently large \(p\). The Sylvester image vanishes under evaluation. The order of the target therefore divides the index of the Sylvester image, which is the absolute resultant.
+
+Summing \(s\log p\) over primes \(p\in[Y,2Y]\) and triples of spread \(h+\ell\le H\) now gives
+\[
+\sum_{p\in[Y,2Y]}\ \sum_{\substack{\text{triples}\\h+\ell\le H}}s\log p
+ \ll_f H^4\log(2H)+Y.                                      \tag{1}
+\]
+For the finitely many exceptional gap pairs, the number of starts at each \(p\) is bounded by the degree of \(E_h\). At sufficiently large \(n\) the fixed polynomial \(E_h(n)\) is nonzero, and its logarithm is \(O_f(\log Y)\); this bounds the weight of each such triple. The bounded small \(n\) with \(F(n)>0\) contribute nothing once \(p\) is large. This gives the \(O_f(Y)\) term.
+
+\section{Truncating the valuation ranks}
+
+At each \(p\) let \(w_{p,t}\) be the \(t\)th largest value of \((\log p)v_p(F(n))\) among an arbitrary chosen subset of indices \(0\le n<p\) with \(F(n)>0\). Set missing ranks to zero. A list of \(t\) indices in \([0,2Y]\) contains \(\gg t\) disjoint triples of spread at most \(C Y/t+1\), for sufficiently large constant \(C\) and \(t\): partition the interval into bins of that length and group points into triples in each bin, losing at most two per bin. Apply this to the top \(t\) indices. Each of these triples carries weight at least \(w_{p,t}\). By (1),
+\[
+\sum_{Y\le p\le2Y} w_{p,t}
+   \ll_f \frac{Y^4\log(2Y)}{t^5}+\frac{Y}{t}.
+\]
+In particular, summing the ranks \(t>\sqrt{x}\log x\) over any fixed range \(\epsilon x\le p\le \lambda x\) gives \(o(x^2\log x)\), by splitting the primes into a bounded number of dyadic bands. This is a bound on the omitted valuation mass, not just the number of primes with a large fibre.
+
+\section{The prime-factor comparison}
+
+Fix \(1<\lambda<1+16\log 2\) and fixed \(0<u<v\). Multiply the \(F(n)\) for \(u x<n\le v x\) with \(P(F(n))\le\lambda n\) to obtain \(Z\). All its prime divisors are at most \(\lambda v x\). For each \(p\), indices \(n\ge p\) contribute \(O_f(x\log x)\) to \((\log p)v_p(Z)\), as in Lai's equations (3.3)--(3.4). Briefly, for \(p\le n<C_f p\) the condition \(p\mid F(n)\) implies \(f(n)\equiv0\bmod p\), giving \(O_f(1)\) indices. For \(n\ge C_f p\) with \(C_f\) large, \(v_p(n!)>v_p(f(n))\), so each such index contributes only \(O_f(\log x)\).
+
+For \(n<p\), all relevant indices lie in
+\[
+J_p=[\max(ux,p/\lambda),\,\min(p-1,vx)].
+\]
+Keep only the largest \(T\le\sqrt{x}\log x\) valuations. The previous section bounds the total omitted mass by \(o(x^2\log x)\). Apply Lai's Lemma 2.7 with scale \(vx\) to the kept indices exactly as in his (3.8)--(3.11). For any fixed sufficiently small \(\epsilon>0\), the bound at each geometric stage with rank length \(t\) is
+\(\tfrac12 |J_p|\log t+O_{f,v}(x)+O_v(x\log x)\,t^{-0.98}\); the ratio is \((1+\epsilon)/2\), stopping at a fixed threshold. Summing gives
+\begin{align*}
+\sum_{t\le T}w_{p,t}
+ &\le \frac{|J_p|(\log T)^2}{4\log(2/(1+\epsilon))}+O_{f,u,v,\epsilon}(x\log x)\\
+ &\le \left(\frac1{16\log(2/(1+\epsilon))}+o(1)\right)
+       |J_p|\log^2 x+O_{f,u,v,\epsilon}(x\log x).
+\end{align*}
+For empty lists the bound is automatic. We choose \(\epsilon<u/v\), and the lemma's upper rank limit \(O_f(x^{2/3})\) is respected.
+
+The prime number theorem, integrating over the possible index instead of over the primes, gives
+\[
+\sum_p |J_p|
+ = \int_{ux}^{vx}\big(\pi(\lambda t)-\pi(t)\big)\,dt + O(x)
+ = \left(\lambda-1+o(1)\right)\frac{1}{\log x}\int_{ux}^{vx} t\,dt .
+\]
+The first equality permits the endpoint error in replacing \(p-1\) by \(p\). The second is uniform since \(t\) is between positive fixed multiples of \(x\). Sum the valuation bounds, apply Stirling's formula to the factors of \(Z\), and then let \(\epsilon\downarrow0\). This gives
+\[
+\sum_{\substack{ux<n\le vx\\P(F(n))\le\lambda n}}n
+   \ \le\ \left(\frac{\lambda-1}{16\log2}+o(1)\right)
+                \sum_{ux<n\le vx}n .
+\]
+Precisely, the limiting upper bound for the ratio of the two sums holds for every fixed interval \([u,v]\) as above. On a short multiplicative interval with \(v/u\le1+\eta\), the count of bad indices is therefore at most
+\(\big((\lambda-1)(1+\eta/2)/(16\log2)+o(1)\big)\) times the interval length. Partition any fixed fraction \([\delta x,x]\) into finitely many such intervals, then let \(\eta,\delta\downarrow0\). This gives the asserted lower density; the limsup follows by letting \(\lambda\) increase to \(1+16\log2\).
+
+\paragraph{Reference.}
+Li Lai, \emph{On the largest prime divisor of \(n!+1\)}, Bulletin of the Australian Mathematical Society 113 (2026), 390--403, \href{https://doi.org/10.1017/S0004972725100543}{doi:10.1017/S0004972725100543}.
+
+\smallskip
+The conclusion concerns the size of at least one prime divisor. It does not show that the prime appears exactly once or settle the squarefree-value question in Erd\H{o}s \#1102.
+\end{document}
+

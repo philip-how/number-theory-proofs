@@ -1,0 +1,124 @@
+\documentclass[10pt]{article}
+\usepackage[a4paper,margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!55!black,citecolor=blue!55!black,urlcolor=blue!55!black]{hyperref}
+\hypersetup{pdftitle={The minimum span of a factorial factorization: a pointwise bound}}
+\pdfmapfile{+cm.map}
+\pdfmapfile{+cmextra.map}
+\pdfmapfile{+symbols.map}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\ord}{\operatorname{ord}}
+\title{\bf Erd\H{o}s \#393: a pointwise bound\\for factorial spans}
+\author{}
+\date{13 December 2026}
+\begin{document}
+\maketitle
+\vspace{-1.05em}
+For $n\ge3$, let $f(n)$ be the least span $a_r-a_1$ of a factorization
+\[
+ n!=a_1a_2\cdots a_r,\qquad 1\le a_1<\cdots<a_r,\qquad r\ge2.
+\]
+This is Erd\H{o}s problem \#393 \cite{EG}. The factors $2,3,\ldots,n$ give $f(n)\le n-2$.
+
+\begin{theorem}
+For every sufficiently large \(n\),
+\[
+   n-\log_2 n-O(\log\log n)\ \le\ f(n)\ \le\ n-2.
+\]
+In particular, \(f(n)\to\infty\), and \(n!\) is a product of two
+consecutive positive integers for only finitely many \(n\).
+\end{theorem}
+
+The classical \(abc\) inequality used below is the exact statement
+in OpenAI's Lean release \cite{ABC}. Andrew Sutherland independently
+checked it against the classical statement and replayed it in several
+kernels; it uses only the standard Lean axioms \cite{check}.
+Luca previously reduced \(f(n)\to\infty\) to \(abc\) \cite{Luca}.
+Peilin Liu's same-day formalization also proves \(f(n)=n-O(\log n)\)
+\cite{Liu}. This note gives a direct reduction that retains the
+coefficient \(1\) in front of \(\log_2 n\) from the earlier
+density-one argument.
+
+\section{Ruling out the small-factor-count case}
+Let \(a_1<\cdots<a_r=b\) be positive integers with product \(n!\)
+and span \(m\le n-2\). Suppose \(r\le4\log_2 n\). Put
+\(G=(n!)^{1/r}\); then \(a_i\ge G-m\ge G/2\) for every \(i\) and all
+sufficiently large \(n\), since \(G\ge\exp(cn)\) for an absolute
+\(c>0\).
+
+Let \(W=\sum_i\log\operatorname{rad}(a_i)\), where
+\(\operatorname{rad}(a)\) is the product of its distinct prime divisors.
+Every prime dividing an \(a_i\) is at most \(n\). In an interval of
+span \(m\), the number of multiples of \(p\) is at most
+\(1+\lfloor m/p\rfloor\), and at most \(r\) can be among the factors.
+Thus, writing \(\vartheta(n)=\sum_{p\le n}\log p\),
+\[
+  W\le\vartheta(n)+\sum_{p\le m}\min\{r-1,\lfloor m/p\rfloor\}\log p
+   \ll n+m\log(2r).
+\]
+For the last bound split at \(m/r\), use \(\vartheta(t)\ll t\)
+below it, and use
+\(\sum_{p\le t}(\log p)/p=\log t+O(1)\) above it. If \(m/r<2\),
+use \(2\) instead; since \(m/r\ge 1/2\), the bound is unchanged.
+
+Choose two factors \(a<b'\) whose log radicals have sum at most
+\(2W/r\). Set \(d'=b'-a\) and \(g=\gcd(a,b')\le d'\). The positive
+integers \(a/g,d'/g,b'/g\) are pairwise coprime, with the first two
+summing to the third. The \(abc\) inequality at exponent increment
+\(1\), with a fixed multiplier, gives
+\[
+  b'/g \ll \bigl(\operatorname{rad}(a)\operatorname{rad}(b')d'\bigr)^2.
+\]
+Since \(d'\le n\), taking logs and multiplying by \(r\) yields
+\[
+  \log(n!)\le r\log(2b')\ll r\log n+W
+                  \ll n\log\log n.
+\]
+This contradicts Stirling's formula for all sufficiently large \(n\).
+Hence every candidate for a minimal span at such \(n\) lies in the
+large-factor-count case.
+
+\section{The large-factor-count case}
+It remains to use the deterministic argument from the earlier density-one proof. Suppose $r>4\log_2 n$ and $m\le n-2$. The largest factor $b$ satisfies
+\[
+ b\le m+(n!)^{1/r}\le n+2^{n/4}.
+\]
+In any interval of span $m$, at most $1+\lfloor m/2^j\rfloor$ integers are divisible by $2^j$. Summing over $j$ and splitting at $\lfloor\log_2(n/r)\rfloor$ gives
+\[
+ n-s_2(n)=v_2(n!)\le r(\log_2(n/r)+2)+\log_2 b.
+\]
+Here $r\le m+1<n$. If $r\le n/8$, the right side is at most $5n/8+n/4+O(1)$, a contradiction for large $n$. Thus $r>n/8$ and $b\le n+n^8$. Bounding the full interval's valuation by $m+\log_2 b$ now gives $m\ge n-O(\log n)$.
+
+To sharpen this, put $z=\lfloor n^{1/8}\rfloor$. For any prime $p\le z$, the valuation of the full interval product is at most $m/(p-1)+\log_p b$. Legendre's formula gives $v_p(n!)\ge n/(p-1)-1-\log_p n$. Thus at most $O(1+\log_p n)$ of the omitted integers in that interval are multiples of $p$. Altogether only $O(z\log n)$ omitted integers have a prime factor at most $z$. An elementary upper-bound sieve gives $O(n/\log n)$ other omissions, uniformly in the position of the interval. Here is a short proof. Set
+\[
+ G=\sum_{t\le z}\frac{\mu(t)^2}{\varphi(t)}\gg\log z,\qquad
+ y_t=\frac{\mu(t)}{\varphi(t)G},\qquad
+ \lambda_d=d\sum_{\substack{t\le z\\d\mid t}}\mu(t/d)y_t.
+\]
+The first inequality follows by partial summation from the positive lower density of squarefree integers. Inversion gives $\lambda_1=1$, $\sum_{d:t\mid d}\lambda_d/d=y_t$, and
+\[
+ \sum_{d,e\le z}\frac{\lambda_d\lambda_e}{[d,e]}
+ =\sum_{t\le z}\varphi(t)y_t^2=1/G .
+\]
+An integer with no prime factor at most $z$ contributes $1$ to $(\sum_{d\mid a,\ d\le z}\lambda_d)^2$. Summing that square over the interval gives at most $(m+1)/G+O(z^4)$, since $|\lambda_d|\le z$. This proves the desired bound. Consequently $r\ge n-O(n/\log n)$ and $b\le n+(n!)^{1/r}=O(n)$.
+
+Finally write $\ell=m+1$ and $d=n-\ell=O(\log n)$. The exact interval valuation is $\ell+s_2(b-\ell)-s_2(b)$. In adding $(b-\ell)+\ell=b$, there are at most $\lfloor\log_2 b\rfloor$ binary carries, so this valuation is at most $\ell+\log_2 b-s_2(\ell)$. The inequality $s_2(n)\le s_2(\ell)+s_2(d)$ follows by adding $\ell+d$. Comparing to $n-s_2(n)$ gives $d\le\log_2 b+s_2(d)=\log_2 n+O(\log\log n)$. Since $m=n-d-1$, this proves the theorem.
+
+\begin{thebibliography}{9}
+\bibitem{ABC} OpenAI, \emph{The abc conjecture}, December 11, 2026 edition.
+\href{https://github.com/openai/math/blob/main/preprints/The-abc-conjecture-December-11-2026/README.md}{Manuscript and theorem statement}.
+\bibitem{check} A. Sutherland, \emph{The abc conjecture: verification status}, December 12, 2026.
+\href{https://math.mit.edu/~drew/abc/#classicalabc}{Independent verification of ClassicalABC}.
+\bibitem{Luca} F. Luca, \emph{The Diophantine equation \(P(x)=n!\) and a result of M. Overholt},
+Glasnik Matemati\v{c}ki \textbf{37} (2002), 269--273.
+\href{https://web.math.pmf.unizg.hr/glasnik/vol_37/no2_04.html}{Journal record}.
+\bibitem{Liu} P. Liu, \emph{Erd\H{o}s \#393} (Lean formalization), December 12, 2026.
+\href{https://github.com/peilinliu66-dev/jsp-000324-lean}{Lean repository}.
+\bibitem{EG} P. Erd\H{o}s and R. L. Graham, \emph{Old and new problems and results in combinatorial number theory}, L'Enseignement Math\'ematique, Monographie 28 (1980), p.~76.
+\end{thebibliography}
+\end{document}
+

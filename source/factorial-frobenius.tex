@@ -1,0 +1,294 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=28mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
+\hypersetup{pdftitle={Prime valuations in factorials and Frobenius classes}}
+\pdfmapfile{+cm.map}
+\pdfmapfile{+cmextra.map}
+\pdfmapfile{+symbols.map}
+\pdfmapfile{+euler.map}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+\newtheorem{lemma}{Lemma}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Frob}{\operatorname{Frob}}
+\newcommand{\Norm}{\operatorname N}
+\title{\bf Prime valuations in factorials and Frobenius classes}
+\author{}
+\date{13 December 2026}
+\begin{document}
+\maketitle
+\vspace{-2.3em}
+\begin{abstract}
+The valuation \(\nu_p(n!)\), viewed modulo a fixed integer and weighted by
+its contribution to \(\log(n!)\), is asymptotically independent of any fixed
+Frobenius condition on \(p\). We prove the independence in every fixed
+power band. It gives a joint capacity criterion for polynomial--factorial
+equations and, in particular, proves the finiteness prediction in
+Berend and Harmse's Example~6.1.
+\end{abstract}
+\begin{theorem}\label{main}
+Let \(L/\Q\) be finite Galois with group \(G\), and let \(C\subseteq G\)
+be invariant under conjugation. Fix integers \(h\geq 1\) and \(v\),
+and real numbers \(0\leq a<b\leq 1\). Then
+\[
+ \sum_{\substack{n^a<p\le n^b,\ p\ {\rm unramified}\\
+    \Frob_p\in C,\ \nu_p(n!)\equiv v\pmod h}}\nu_p(n!)\log p
+ =\left(\frac{(b-a)|C|}{h|G|}+o(1)\right)\log(n!).
+\]
+\end{theorem}
+\begin{corollary}\label{example}
+If \(Q\in\Z[X]\) is nonzero, relatively prime to \(X^2+1\) over
+\(\Q\), and \(\deg Q<12\), then
+\[
+   Q(x)(x^2+1)^2=n!
+\]
+has finitely many solutions \((x,n)\in\Z\times\Z_{>0}\).
+The same holds with \(n!\) replaced by \(F(n)n!\) for any fixed
+nonzero \(F\in\Z[T]\).
+\end{corollary}
+The unrestricted valuation asymptotic is established by Ma~\cite{Ma},
+who proves a conjecture of Berend and Harmse~\cite{BH}. For the
+Frobenius restriction we use the induction and ideal Vaughan
+framework of Kane and Ji--Kazdan--McDonald~\cite{Kane,JKM}, adapting
+the inner estimates to reciprocal phases at factorial scales. No
+Artin holomorphy assumption is used.
+
+\section{A reciprocal phase estimate}
+Write \(e(t)=\exp(2\pi i t)\). Work first in a fixed band
+\[
+    \frac1{r+1}<a<b<\frac1r,\qquad
+    f(z)=\frac n h\sum_{j=1}^r \frac{t_j}{z^j},
+    \quad (t_1,\ldots,t_r)\in\Z^r\setminus\{0\}.
+\]
+Put \(j_0=\min\{j:t_j\ne0\}\). For each dyadic container
+\((P,2P]\) meeting \((n^a,n^b]\), the scale \(T=nP^{-j_0}\)
+satisfies \(P^{c_0}\ll T\ll P^{C_0}\) for suitable fixed positive
+\(c_0,C_0\). We show that for every subinterval \(I\) of the
+intersection,
+\begin{equation}\label{prime-phase}
+  \sum_{\substack{p\in I,\ p\ {\rm unramified}\\ \Frob_p\in C}}
+  (\log p)e(f(p))\ll P^{1-\eta}
+\end{equation}
+for some positive \(\eta\) depending only on the fixed data.
+
+For a single conjugacy class \(C=[g]\), take \(H=\langle g\rangle\)
+and \(K=L^H\). If \(1_g\) denotes the indicator of \(g\) in \(H\),
+then \(1_C=(|H|/|C_G(g)|)\operatorname{Ind}_H^G 1_g\).
+Expand \(1_g\) in the characters of the cyclic group \(H\).
+For a character \(\chi\) of \(H\), the inducing formula at
+\(\Frob_p\) is the sum of \(\chi(\Frob_{\mathfrak p})\) over the
+degree-one prime ideals \(\mathfrak p\) of \(K\) above \(p\):
+these correspond to its fixed cosets on \(G/H\). By class field
+theory \(\chi\) is a finite-order Hecke character of \(K\). Extend
+it by zero on ideals not prime to its conductor. It is therefore
+enough to estimate
+\begin{equation}\label{ideal-phase}
+  \sum_{\Norm\mathfrak a\in I}\Lambda_K(\mathfrak a)
+        \chi(\mathfrak a)e(f(\Norm\mathfrak a)).
+\end{equation}
+Prime ideals of norm \(p^k\), \(k>1\), the additional prime powers
+in \(\Lambda_K\), and the ramified rational primes contribute
+\(O_K(P^{1/2}\log^2 P)\). We may sum across classes.
+
+\begin{lemma}\label{inner}
+Suppose \(P^{1/4}\ll M\ll P\), and all ideal norms being summed
+lie in a subinterval of \([M,cM]\), with \(c\) fixed. For a
+fixed finite-order Hecke character (or the trivial weight), the
+inner sum of \(e(f(q\Norm\mathfrak a))\) with \(qM\asymp P\)
+is \(O(MP^{-\eta_0})\). The same holds for the phase
+\(f(l_1\Norm\mathfrak a)-f(l_2\Norm\mathfrak a)\) when
+\(l_1,l_2\asymp R\), \(MR\asymp P\) and
+\(\lvert l_1-l_2\rvert/R\geq P^{-c_0/2}\). The estimate is uniform
+in the subinterval and these scale parameters.
+\end{lemma}
+\begin{proof}
+Let \(d=[K:\Q]\), \(B=M^{1/d}\). In each ideal class choose a fixed
+integral ideal \(\mathfrak c\) representing its inverse and prime
+to the conductor. Write \(\mathfrak a\mathfrak c=(\alpha)\) with
+\(\alpha\in\mathfrak c\). Use a half-open bounded fundamental
+parallelepiped for the logarithms of the absolute values of units
+after projection to the unit hyperplane. Then each ideal has
+exactly \(w_K\) representatives (the number of roots of unity);
+each \(|\sigma(\alpha)|\asymp B\), so the coefficients of
+\(\alpha\) in a fixed integral basis of \(\mathfrak c\) are \(O(B)\).
+For the character weight, split by the finitely many real sign and
+residue classes modulo the conductor; \(\chi((\alpha))\)
+is constant on each coprime class, and
+\(\chi(\mathfrak a)=\chi((\alpha))/\chi(\mathfrak c)\).
+
+Freeze all but one integral coordinate \(t\). The allowable
+real \(t\) form \(O_K(1)\) intervals, intersected with a
+fixed-step progression if a residue class was imposed. In fact
+the norm and sign conditions are polynomial inequalities. Each
+face condition of the log-unit parallelepiped is an inequality
+in a fixed linear combination of logs of absolute real linear
+forms or of square roots of complex norm quadratics. On the
+line its derivative is a rational function of bounded degree.
+Splitting at the zeroes of its numerator and the embedding zeroes
+gives boundedly many monotonic pieces; a constant face function
+imposes either no condition or excludes the entire piece.
+
+In the variable \(u=t/B\), the positive normalized ideal norm
+\(Q(u)=|\Norm_{K/\Q}\alpha|/(M\Norm\mathfrak c)\) is, on each
+norm-sign piece, a degree \(d\) polynomial. Its coefficients are
+bounded uniformly, its leading coefficient has fixed nonzero
+absolute value, and \(Q(u)\asymp 1\) throughout the domain.
+The phase is \(\sum_j A_j Q(u)^{-j}\), with
+\(|A_j|\ll S\), \(|A_{j_0}|\gg S\) and
+\[
+  S=T\quad\hbox{or}\quad S=T|l_1-l_2|/R.
+\]
+Here \(P^{c_0/2}\ll S\ll P^{C_0}\); the assertions in the
+difference case follow by the mean value theorem for \(z^{-j}\).
+After \(s\geq 3\) derivatives in \(u\), put this phase over
+\(Q(u)^{r+s}\). The numerator divided by \(S\) is a bounded-degree
+polynomial with leading coefficient bounded away from zero.
+Indeed, the expansion at infinity shows that the \(j_0\) term
+has exact numerator degree \(d(r+s-j_0)-s\) and nonzero leading
+coefficient, while later terms have lower degrees.
+
+Fix a sufficiently small \(\kappa>0\). The set where this
+numerator has absolute value less than \(P^{-\kappa}\) after
+division by \(S\) has \(O(1)\) components and measure
+\(O(P^{-\kappa/D_0})\) for some fixed \(D_0\). This follows by
+factoring the polynomial over \(\mathbb C\) (the constant case
+is immediate). Delete it at a cost \(O(BP^{-\kappa/D_0}+1)\)
+per line. On the remaining boundedly many intervals the
+\(s\)-th derivative in \(t\) has constant sign and absolute value
+between fixed multiples of \(SP^{-\kappa}B^{-s}\) and \(SB^{-s}\).
+Using the high-derivative bound in \cite[eq.~(2.1)]{Ma} on each
+subinterval of length \(Y\ll B\) gives, after division by \(B\),
+\[
+  \ll\max\left\{
+      (P^\kappa/B)^{2/2^s},\
+      (SP^\kappa/B^s)^{1/(2^s-2)},\
+      (SP^{-\kappa})^{-2/2^s}
+  \right\}.
+\]
+To see uniformity in \(Y\), multiply the normalized bound by \(Y\);
+the powers of \(Y\) in its three terms are nonnegative for \(s\ge3\).
+Boundedly short intervals are trivial. The same bound holds on a
+fixed-step progression, with constants changed. Take
+\(s/(4d)>C_0\) with margin, then take \(\kappa\) small enough.
+All contributions have a fixed power saving. Summing over
+\(O(B^{d-1})\) lines proves the lemma.
+\end{proof}
+
+For completeness, apply Vaughan's identity on the monoid of
+integral ideals to \eqref{ideal-phase}, using cutoffs
+\(U=V=P^{1/4}\) on norms. The usual four-term form follows from
+\(\mu_K*1=\delta\) and \(\Lambda_K*1=\log\Norm\); multiplication
+by the completely multiplicative \(\chi\) distributes through
+each convolution. Type I has outer norm at most \(UV\) and
+inner norm \(\gg P^{1/2}\). Lemma~\ref{inner} applies, with
+partial summation if there is an inner log. The number of ideals
+of norm \(m\) is \(O_{K,\varepsilon}(m^\varepsilon)\), by
+factoring into prime ideals. Summing the Type I estimates thus
+costs \(P^{O(\varepsilon)}\log^{O(1)}P\), which is absorbed.
+
+Type II has both factors of norm \(\gg P^{1/4}\). After dyadic
+partitioning, apply Cauchy--Schwarz in the first ideal variable,
+removing its coefficients and character. Expanding the square
+leaves an unweighted inner sum over ideals whose norms lie in
+the intersection of the two intervals imposed by the outer
+pair. Pairs of outer norms \(l_1,l_2\asymp R\) with
+\(|l_1-l_2|\leq RP^{-c_0/2}\) have count at most
+\(O(P^{O(\varepsilon)}(R^2P^{-c_0/2}+R))\), including equal norms.
+Use the trivial inner bound for these and Lemma~\ref{inner} for
+the others. Coefficients in Vaughan's identity are bounded by
+\(O(\log P)\) on each ideal. After taking the square root and
+absorbing dyadic and divisor losses, this proves
+\eqref{ideal-phase} with \(O(P^{1-\eta})\), and hence
+\eqref{prime-phase}.
+
+\section{Weighted valuations}
+In the fixed band, Legendre's formula is
+\(\nu_p(n!)=\sum_{j=1}^r\lfloor n/p^j\rfloor\). For a
+nonzero additive frequency \(z\bmod h\),
+\(e(z\nu_p(n!)/h)\) is the product of the one-periodic step
+functions \(e(z\lfloor ht\rfloor/h)\) at
+\(t=n/(hp^j)\); the product has integral zero on the torus.
+Approximate it by finite trigonometric polynomials, with an
+arbitrarily small nonnegative integral majorant for the pointwise
+error. Such an approximation follows by bounding the function
+on small neighborhoods of its finitely many jump hyperplanes
+and uniformly approximating off them, as in \cite[Section 4]{Ma}.
+Nonconstant terms are handled by \eqref{prime-phase}, constant
+terms by Chebotarev. Partial summation in each dyadic container
+gives the same estimate with weight \(\log p/p\), relative to
+the total mass \(O(\log n)\). The approximation error can be
+made arbitrarily small after normalization by \(\log n\).
+
+Replacing \(\nu_p(n!)\) by \(n/p\) in the outside weight costs
+\(O(n)\) in total, since
+\(\nu_p(n!)=n/p+O(1+n/[p(p-1)])\). Fourier inversion proves
+Theorem~\ref{main} in the fixed band. The constant frequency uses
+\(\sum_{p\leq x,\ \Frob_p\in C}(\log p)/p=
+(|C|/|G|+o(1))\log x\), from the Chebotarev prime number theorem.
+For general bands discard intervals of arbitrarily small total
+logarithmic width near \(0,1\), and the boundaries \(1/j\).
+Their total weight is bounded by \(O(n)\) plus a constant times
+their width times \(\log(n!)\), by Legendre's formula and the
+prime Mertens estimate. The rest is covered by finitely many
+fixed bands. Letting the discarded width go to zero concludes
+the proof. The case \(h=1\) only uses the constant frequency.
+
+\section{A joint capacity criterion}
+Suppose \(P=c\prod_i f_i^{m_i}\) is nonconstant with distinct
+irreducible \(f_i\in\Z[X]\). Put \(d_i=\deg f_i\),
+\(d_P=\sum_i m_id_i\), and \(D=\operatorname{lcm}_i m_i\).
+Let \(L\) be the compositum of the splitting fields of the
+\(f_i\). If \(P(x)=F(n)n!\) has infinitely many solutions, then
+for every subset of indices \(J\),
+\[
+  \frac{\sum_{i\in J}m_i d_i}{d_P}
+   \ \leq\ \frac{1}{|G|D}\sum_{g\in G}
+      \#\{v\bmod D:\exists i\in J,\ m_i\mid v,\
+                          g\text{ fixes a root of }f_i\}.
+\]
+Indeed, along unbounded solution indices the logarithmic weight of
+\(\prod_{i\in J}|f_i(x)|^{m_i}\) is its degree share times
+\(\log(n!)\), with error \(O(\log n)\).
+Outside a fixed finite set of primes dividing leading coefficients,
+discriminants, resultants or \(c\), any prime in the product has a
+unique owner \(f_i\). If the prime does not divide \(F(n)\), it
+must have factorial valuation divisible by \(m_i\), and \(f_i\)
+must have a residue root. The latter is equivalent to fixing a
+root under Frobenius. The fixed excluded primes have total
+weight \(O(n)\). The factorial weight of \(p\mid F(n)\) is
+\(O(n\log\log(2n))\): split at \(\log n\), use the prime Mertens
+bound below it, and use
+\(\sum_{p\mid F(n),\ p>\log n}(\log p)/p=O_F(1)\)
+above it. The additional weight from \(F(n)\) is \(O_F(\log n)\).
+Apply Theorem~\ref{main} to the finitely many allowed type pairs.
+
+To prove Corollary~\ref{example}, the owner \(X^2+1\) has
+degree share \(4/(4+\deg Q)\). Its primes must be \(1\bmod4\)
+and have even factorial valuation. Their total capacity is
+\(1/4\), whereas the degree share is strictly larger than \(1/4\)
+when \(\deg Q<12\). This is the threshold predicted in
+\cite[Example~6.1]{BH}. The argument proves finiteness, not an
+enumeration, and makes no claim at the threshold \(\deg Q=12\).
+
+\begin{thebibliography}{9}
+\bibitem{BH} D. Berend and J. E. Harmse,
+\emph{On polynomial-factorial Diophantine equations},
+Trans. Amer. Math. Soc. \textbf{358} (2006), 1741--1779,
+\href{https://doi.org/10.1090/S0002-9947-05-03780-3}{DOI}.
+\bibitem{Ma} Y. Ma,
+\emph{Weighted equidistribution of factorial prime valuations in fixed power bands},
+\href{https://arxiv.org/abs/2609.37460}{arXiv:2609.37460}.
+\bibitem{Kane} D. M. Kane, \emph{An asymptotic for the number of solutions to
+linear equations in prime numbers from specified Chebotarev classes},
+Int. J. Number Theory \textbf{9} (2013), 1073--1111,
+\href{https://arxiv.org/abs/1009.1368}{arXiv:1009.1368}.
+\bibitem{JKM} C. Ji, J. Kazdan and V. McDonald,
+\emph{Primes with Beatty and Chebotarev conditions},
+J. Number Theory \textbf{216} (2020),
+\href{https://arxiv.org/abs/1907.12529}{arXiv:1907.12529}.
+\end{thebibliography}
+\end{document}
+

@@ -1,0 +1,93 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!55!black,urlcolor=blue!55!black]{hyperref}
+\hypersetup{pdftitle={A polylogarithmic bound for polynomial-factorial equations}}
+\pdfmapfile{+cm.map}
+\pdfmapfile{+cmextra.map}
+\pdfmapfile{+symbols.map}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\title{\bf A polylogarithmic bound for\\polynomial--factorial equations}
+\author{}
+\date{13 December 2026}
+\begin{document}
+\maketitle
+\vspace{-2em}
+
+\begin{theorem}\label{main}
+Let $F\in\Z[T]$ be nonzero and let $P\in\Z[Y]$ have degree $r\ge2$. Then
+\[
+ \#\{n\le X:\ F(n)n!=P(x)\ \text{for some }x\in\Z\}
+ \ll_{F,P}(\log(2X))^3.
+\]
+If $P$ does not split completely over $\Q$, the upper bound improves to $O_{F,P}(\log(2X))$.
+\end{theorem}
+
+Taking $F=1$ and $P(Y)=Y^2-1$ gives $O((\log(2X))^3)$ for the number of solutions to Brocard's equation $n!+1=x^2$ up to $X$. For a constant multiplier, Bui, Pratt and Zaharescu \cite{BPZ} proved the power bound $O(X^{33/34})$, with a slightly smaller power in Remark 1.4. The argument here counts weighted agreements between local root labels. It does not show that Brocard's equation has finitely many solutions.
+
+\section{Local root labels}
+Write $P(Y)=a\prod_\alpha(Y-\alpha)^{m_\alpha}$ over $\overline{\Q}_p$, with distinct roots $\alpha$ indexed separately at each prime. Write $v_p(p)=1$. There are nonnegative integers $C_p$, zero except at finitely many $p$, with the following property: if $x\in\Q_p$ and $v_p(P(x))\ge e>C_p$, it can be assigned a root label $\alpha$ with
+\begin{equation}\label{local}
+  v_p(x-\alpha)\ \ge\ (e-C_p)/m_\alpha .
+\end{equation}
+Indeed, choose $\alpha$ maximizing $v_p(x-\alpha)$. Each other root $\beta$ has $v_p(x-\beta)\le v_p(\alpha-\beta)$ if the maximum is larger than $v_p(\alpha-\beta)$, and otherwise has $v_p(x-\beta)\le v_p(\alpha-\beta)$ by maximality. Thus one may take
+\[
+ C_p=\max\!\left(0,\left\lceil v_p(a)+r
+ \max\bigl(\{0\}\cup\{v_p(\alpha-\beta):\alpha\ne\beta\}\bigr)\right\rceil\right).
+\]
+Outside the primes dividing $a$ and the leading coefficient or discriminant of the squarefree part of $P$, the roots are integral and have distinct reductions, so $C_p=0$. For $e>C_p$, the chosen root is uniquely determined, although uniqueness is not needed. If two integers have the same label, the ultrametric inequality gives \eqref{local} for their difference.
+
+\section{Counting agreements in a short interval}
+If $P$ has only one distinct root, it is rational and $P$ is a constant times a power of a rational linear polynomial. For all large $n$, there is a prime $n/2<p\le n$ dividing neither the fixed constants nor $F(n)$: the prime number theorem gives many such primes and at most $O_F(1)$ in this interval can divide nonzero $F(n)$. The valuation of $F(n)n!$ is $1$, which cannot be the valuation of $P(x)$ at such a prime. Hence assume $P$ has at least two distinct roots, so all $m_\alpha\le r-1$.
+
+Take solutions with distinct $n$ in $[N,N+H]$ for $0\le H\le N$. Choose one integer $x_i$ for each solution index. These $x_i$ are distinct for large $N$, since $|F(n)|n!$ is eventually strictly increasing, and
+\[
+ \log|x_i-x_j|\le L:=\frac1r\log((N+H)!)+O_{F,P}(\log N)
+ \qquad (i\ne j).
+\]
+The implicit constant may be fixed uniformly for all $H\le N$, by the leading term of $P$ and the polynomial growth of $F$.
+
+Put $e_p=v_p(N!)$, $w_p=\max(e_p-C_p,0)\log p$ and $W=\sum_p w_p=\log(N!)-O_P(1)$. At each prime with $w_p>0$, label the $x_i$ using \eqref{local}, since $N!\mid P(x_i)$. For any subset of $k$ solutions, define the weighted agreement
+\[
+ U_{ij}=\sum_{\substack{p:\ w_p>0\\ i,j\text{ have the same label }\alpha\text{ at }p}}
+             \frac{w_p}{m_\alpha}.
+\]
+The valuation bound for $x_i-x_j$ gives $U_{ij}\le L$ for $i\ne j$; also $U_{ii}\le W$.
+If $k_{p,\alpha}$ solutions carry label $\alpha$ at $p$, Cauchy--Schwarz gives
+\[
+ \sum_{i,j=1}^k U_{ij}
+  =\sum_p w_p\sum_\alpha \frac{k_{p,\alpha}^2}{m_\alpha},
+ \qquad
+ \sum_\alpha\frac{k_{p,\alpha}^2}{m_\alpha}
+ \ge \frac{k^2}{\sum_{\alpha:\ k_{p,\alpha}>0}m_\alpha}
+ \ge \frac{k^2}{r}.
+\]
+Fix one prime $\ell$; for all large $N$, $w_\ell\gg_\ell N$. From the original set retain a largest class at $\ell$, losing at most a factor of $r$. If there are $k$ retained solutions, the contribution at $\ell$ has denominator $m_\alpha\le r-1$ and hence improves the lower bound by at least $k^2 w_\ell/[r(r-1)]$. We obtain
+\begin{equation}\label{compare}
+ kW+k(k-1)L\ \ge\ k^2\left(\frac{W}{r}+\frac{w_\ell}{r(r-1)}\right).
+\end{equation}
+For $H\le cN/\log(2N)$ with sufficiently small fixed $c>0$, the parenthesized expression exceeds $L$ by $\gg_{P,\ell}N$, since $\log((N+H)!/N!)\le H\log(2N)$. Thus \eqref{compare} gives $k\ll_{F,P}\log N$. The original set has size at most $rk$. Covering $[N,2N]$ by $O(\log N)$ such intervals gives $O_{F,P}((\log N)^2)$ solutions there. Summing over dyadic $N$ proves the first claim.
+
+\section{Nonsplit polynomials}
+If $P$ does not split over $\Q$, the Chebotarev density theorem in its splitting field gives a positive-density set of good primes whose Frobenius moves at least one distinct root. At every such prime the total multiplicity of roots of the reduction in $\mathbb F_p$ is at most $r-1$. A label in \eqref{local} with $e>0$ at a good prime has reduction in $\mathbb F_p$, since $x$ is integral. Thus each such prime gives the improved Cauchy--Schwarz denominator $r-1$ without selecting a subset. If a fixed good prime has no possible label then there are simply no large solutions. Otherwise the sum of $w_p$ over the indicated primes $p\le\sqrt N$ is $\gg_P N\log N$, using $e_p\ge N/(2p)$ and partial summation in the prime number theorem for Frobenius classes. The gain over $W/r$ in \eqref{compare} is now $\gg_P N\log N$. Taking $H\le cN$ with fixed small $c$ gives $O_{F,P}(1)$ solutions per interval, and summing proves the second claim.
+
+\paragraph{A shifted-factorial consequence.}
+For fixed $f\in\Z[T]$ eventually positive, there are only $O_f((\log(2X))^3)$ indices $n\le X$ for which $(n!+f(n))/f(n)$ is a rational square. Indeed, multiplying by $f(n)^2$ gives an integer square $y^2=f(n)n!+f(n)^2$. Apply the proof above with $P(U)=U^2-1$ and the rational arguments $u_i=y_i/f(n_i)$. At each $p$, \eqref{local} holds with $e$ reduced by $2v_p(f(n_i))$. In a pair, this subtracts at most $2\log|f(n_i)f(n_j)|=O_f(\log N)$ from the total agreement weight, also covering primes at which the reduced exponent is nonpositive. For such primes arbitrary labels may be assigned. At other primes use
+\[
+ (u_i-u_j)f(n_i)f(n_j)\in\Z\setminus\{0\}.
+\]
+Its absolute value is at most $N^{O_f(1)}((N+H)!)^{1/2}$, and it is nonzero because $n!/f(n)$ is eventually strictly increasing. This gives the same bound on the off-diagonal agreements, with an additional $O_f(\log N)$ already permitted in $L$. The subset and covering argument is unchanged. This excludes whole-square ratios, not individual prime-square divisors, and does not settle Erd\H{o}s \#1102.
+
+\begin{thebibliography}{1}
+\bibitem{BPZ} H.~M. Bui, K.~Pratt and A.~Zaharescu,
+\emph{Power savings for counting solutions to polynomial-factorial equations},
+Adv. Math. \textbf{422} (2023), 109021.
+\href{https://doi.org/10.1016/j.aim.2023.109021}{DOI};
+\href{https://arxiv.org/abs/2204.08423}{arXiv:2204.08423}.
+\end{thebibliography}
+\end{document}
+
