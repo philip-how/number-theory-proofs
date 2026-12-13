@@ -1,0 +1,107 @@
+\documentclass[10pt]{article}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!55!black,urlcolor=blue!55!black,citecolor=blue!55!black]{hyperref}
+\pdfmapfile{+cm.map}
+\pdfmapfile{+cmextra.map}
+\pdfmapfile{+symbols.map}
+\pdfmapfile{+euler.map}
+\newtheorem{theorem}{Theorem}
+\newcommand{\F}{\mathbb F}
+\newcommand{\OO}{O_s}
+\title{\bf Distinct values of harmonic power sums modulo a prime}
+\author{}
+\date{December 2026\\[3pt]\small Reconstructed proof note, not the original PDF}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove a uniform lower bound \(N^{6/11}\) for the number of distinct generalized harmonic sums in a block of \(N\) consecutive indices modulo a prime, with a constant depending only on the fixed power. This answers Conjecture 8 of Garaev, Luca and Shparlinski. We prove the needed incidence estimate directly for the relevant algebraic curves; it is not a point--line incidence estimate applied to those curves.
+\end{abstract}
+
+\begin{theorem}
+Fix an integer \(s\ge1\). Set \(H_s(n)=\sum_{j=1}^{n}j^{-s}\) in \(\F_p\) for \(0\le n<p\). If \(I\subseteq\{0,\ldots,p-1\}\) is an interval of \(N\) consecutive indices, then
+\[
+ \bigl|\{H_s(n):n\in I\}\bigr|\gg_s N^{6/11}.
+\]
+\end{theorem}
+
+Write \(A=\{H_s(n):n\in I\}\) and \(K=|A|\). It suffices to assume \(N\ge3\), \(p\) sufficiently large depending on \(s\), and \(K\le N^{6/11}\); the remaining cases follow by adjusting the constant. In particular, any degree \(\OO(K^{4/3})\) below is \(<p\). The argument adapts the polynomial and multiplicity method of Lewko \cite{Lewko} to the specific family that arises here.
+
+\section{Folding by Cauchy--Schwarz}
+Put
+\[
+ f(t)=t^{-s},\qquad g(t)=(t+1)^{-s},\qquad W(t)=f(t)+g(t).
+\]
+Consecutive triples of harmonic values have the form
+\((a,b,x)=(b-f(t),b,b+g(t))\), with \(N-2\) distinct regular parameters \(t\in\F_p\setminus\{0,-1\}\). Cauchy--Schwarz gives at least \((N-2)^2/K\) ordered pairs of triples sharing the first coordinate. The pairs also sharing the middle coordinate number at most \(s(N-2)\). A remaining pair with middle coordinates \(b,b'\) gives the incidence of \(q=(x,y)\in A^2\) with the curve
+\[
+ \gamma_{b,b'}:\quad (x,y)=(b+g(t),b'+g(u)),\qquad
+               f(u)-f(t)=b'-b .
+\]
+Only genuine incidences, with finite regular \(t,u\) giving these expressions, are counted. Each incidence has at most \(s^2\) lifts to an ordered pair of triples. It remains to show that this family, indexed by \(b,b'\in A\) with \(b\ne b'\), has \(O_s(K^{8/3})\) genuine incidences with \(A^2\).
+
+\section{The dual curves}
+At \(q=(x,y)\), write \(\Delta=y-x\). The possible parameter pairs lie on the image of
+\[
+ C_q:\ W(u)-W(t)=\Delta,\qquad
+ (t,u)\longmapsto (b,b')=(x-g(t),y-g(u)).
+\]
+Degrees in this section are bounded in terms of \(s\). The rational map \(W:\mathbb P^1\to\mathbb P^1\) has degree \(2s\). For all but \(O_s(1)\) values of \(\Delta\), the finite branch values of \(W\) and of \(W+\Delta\) are disjoint. Over the algebraic closure, their Galois closures are tame because \(p>2s\), and their common subextension would be a tame cover of \(\mathbb P^1\) branched only at infinity. Riemann--Hurwitz rules out a nontrivial such cover. The Galois closures are therefore linearly disjoint, and \(C_q\) is irreducible with dominant projections. Call these points \(q\) good. Each bad difference accounts for at most \(K\) grid points. At any one point and fixed \(b\), the equations for \(t,u\) allow at most \(2s^2\) lifts. The bad points contribute \(O_s(K^2)\) incidences in total.
+
+Different good points have different irreducible dual images. Indeed, at \(b=\infty\) one has \(t=-1\) in the limiting fibre, so \(u=0\) or \(u=-1\). On the first branch \(b'\) has the finite limit \(y-1\); on the second it tends to infinity. The branch with \((t,u)=(-1,0)\) occurs: the fibre product of the two finite maps contains this point, and its normalization maps onto it. Thus \(y-1\) is the only finite value of \(b'\) above \(b=\infty\). Reversing the roles likewise recovers \(x-1\). B\'ezout in the dual parameter plane now gives two facts: distinct good points share \(O_s(1)\) original parameter pairs; and at \(b=z\) transcendental over \(\F_p\), no two of their dual images can have the same \(b'\).
+
+\section{Interpolation and vanishing of jets}
+Choose integers \(d\asymp K^{4/3}\) and \(e\asymp_s K^2/d\), with the implied constant in \(e\) sufficiently large. A polynomial \(S(X,Y,Z)\) of total degree at most \(d\) in \(X,Y\) and degree at most \(e\) in \(Z\) can be chosen nonzero so that \(S(X,Y,b)\) vanishes on every \(\gamma_{b,b'}\). To see this, substitute \(X=b+g(t),Y=b'+g(u),Z=b\), and clear denominators. Requiring divisibility by the bounded-degree cleared equation \(f(u)-f(t)=b'-b\) costs \(O_s(d)\) homogeneous linear constraints for each pair: the dimension of polynomials in \(t,u\) of degree \(O_s(d)\) modulo multiples of the cleared equation is \(O_s(d)\). There are at most \(K^2\) pairs and \((e+1)\binom{d+2}{2}\) unknown coefficients. Replace \(S\) by its squarefree part; vanishing along each irreducible component of each specialized curve persists.
+
+Let \(q=(x,y)\) be good with \(r\) genuine incidences. Along \(C_q\) put \(b=x-g(t),b'=y-g(u)\). Holding \(b,b'\) fixed on the corresponding original curve, shift \(t\) to \(t+\tau\). The associated formal parameter on the other coordinate is
+\[
+ u(\tau)
+ =u\,\bigl[1+u^s(f(t+\tau)-f(t))\bigr]^{-1/s}.
+\]
+For orders \(j<p\), the binomial series is well defined over the local coefficient field. Let \(c_j(t,u)\) be the coefficient of \(\tau^j\) in
+\[
+ S\bigl(x+g(t+\tau)-g(t),\,
+        y+g(u(\tau))-g(u),\,x-g(t)\bigr).
+\]
+On the normalization of \(C_q\) this coefficient is a rational function with pole divisor of degree \(O_s(e+j)\). Indeed, expanding \(f,g,u(\tau)\) shows that a positive-order increment coefficient of order \(i\) has numerator and denominator degrees \(O_s(i)\). For any product contributing to order \(j\), the orders of the increments add to at most \(j\). The third input contributes only \(O_s(e)\) additional degree. Finite poles and possible poles at infinity are covered by this degree bound, since the parameter projections have bounded degrees.
+
+Each genuine incidence gives a regular finite lift at which all these coefficients vanish, and distinct parameter pairs give distinct lifts. If \(r\) exceeds the pole-degree bound, \(c_j\) must vanish identically. No order \(j\ge p\) is needed: the fixed-\(b\) fibre bound gives \(r=O_s(K)\). At a lift above \(b=z\) transcendental, the corresponding auxiliary curve thus has order of vanishing
+\[
+ \mu \gg_s r-O_s(e+1)
+\]
+for the specialized polynomial \(S(X,Y,z)\), where infinite order is allowed at this point in the argument. The two parameters \(t,u\) are both nonconstant on \(C_q\), so such lifts avoid all boundary values and any derivative zeros over the constant field.
+
+\section{Bounding the sum of auxiliary multiplicities}
+Over an algebraic closure of \(\F_p(z)\), pull back the plane polynomial \(S(X,Y,z)\) via
+\[
+ \Phi_z(t,u)=(z+g(t),\,z+W(u)-f(t)).
+\]
+The auxiliary curves now lie on the level sets of \(\ell=f(u)-f(t)\). Away from poles and the zeros of \(W'(u)\), \(\Phi_z\) has finite fibres and nonzero Jacobian \(g'(t)W'(u)\), hence is \'etale. Specialization at a transcendental \(z\) means viewing \(S\) over the field \(\F_p(z)\); factors depending only on \(z\) become units. Its squarefree part stays reduced over the algebraic closure, since a purely inseparable repetition would have multiplicity at least \(p\), exceeding the total spatial degree. The \'etale pullback therefore gives a nonzero squarefree polynomial \(G(t,u)\) of degree \(O_s(d)\) after clearing denominators and removing boundary factors. These operations do not change vanishing orders at the chosen lifts.
+
+The polynomial vector field
+\[
+ \mathcal D=t^{s+1}\partial_t+u^{s+1}\partial_u
+\]
+is tangent to every level set of \(\ell\). Write \(G=G_0G_1\), where \(G_0\) consists of irreducible factors invariant under \(\mathcal D\) and \(G_1\) of the others. Every invariant irreducible component lies on a single level of \(\ell\). To justify this, on its function field the induced derivation is nonzero and annihilates \(\ell\); the kernel of a nonzero constant-field derivation of a one-variable function field over a perfect field is the field of \(p\)th powers. If \(\ell\) were nonconstant it would have degree at least \(p\), whereas intersecting the component with a generic level of \(\ell\) gives degree \(O_s(d)<p\) by B\'ezout. Hence \(\ell\) is constant on the component.
+
+There are \(O_s(d)\) invariant levels, and each can contain a chosen lift of at most one distinct good \(q\), by the dual uniqueness of \(b'=z+\ell\). The incidences of these exceptional points number \(O_s(K^2+d^2)\): allow one incidence per original parameter pair, and charge additional ones to pairs of exceptional points, each sharing only \(O_s(1)\) parameter pairs.
+
+At every remaining chosen lift \(G_0\) is a unit and the order \(\mu\) applies to \(G_1\). Since \(G_1\) is squarefree with no invariant factors, \(G_1,\mathcal DG_1\) are coprime. Their local intersection multiplicity at a lift is at least \(\mu-1\): on the smooth auxiliary branch with parameter \(\tau\), the restrictions vanish to orders at least \(\mu\) and \(\mu-1\), respectively, and the local quotient surjects onto its further quotient by the branch. The lifts for distinct points \(q\) differ. B\'ezout therefore bounds the sum of the \(\mu-1\) by \(O_s(d^2)\). With the jet estimate and the exceptional points included, the genuine incidence count is
+\[
+ O_s\bigl(K^2(e+1)+d^2+K^2\bigr)=O_s(K^{8/3}).
+\]
+This and Cauchy--Schwarz give \(N^2/K\ll_s K^{8/3}+N\); either term on the right implies \(K\gg_s N^{6/11}\).
+
+\paragraph{An additive consequence.} Every residue is a sum of six values with indices at most \(p^{33/34+\varepsilon}\), for any fixed \(\varepsilon>0\) and all sufficiently large primes. Put \(A=\{H_s(1),\ldots,H_s(N)\}\), \(K=|A|\), and let \(T(\xi)\) sum \(e_p(\xi H_s(n))\) over \(1\le n\le N\), while \(U(\xi)\) sums \(e_p(\xi a)\) over \(a\in A\). Orthogonality counts representations with four unrestricted indices and two distinct-value choices. The zero frequency gives \(N^4K^2/p\), and the absolute error is at most
+\[
+ \frac{1}{p}\max_{\xi\ne0}|T(\xi)|^4
+      \sum_{\xi\in\F_p}|U(\xi)|^2
+ \ll_s N^3p^{1/2}(\log p)K .
+\]
+The last step uses Parseval and \cite[Theorem~1]{GLS}. Thus \(NK\gg p^{3/2}\log p\) suffices, and the theorem gives positivity upon taking \(N\) of order \(p^{33/34+\varepsilon}\) (decreasing \(\varepsilon\) if needed to keep \(N<p\)).
+
+\begin{thebibliography}{2}
+\bibitem{GLS} M. Z. Garaev, F. Luca and I. E. Shparlinski, \emph{Distribution of harmonic sums and Bernoulli polynomials modulo a prime}, Math. Z. \textbf{253} (2006), 855--865. \href{https://doi.org/10.1007/s00209-006-0939-5}{DOI:10.1007/s00209-006-0939-5}.
+\bibitem{Lewko} M. Lewko, \emph{A Szemer\'edi--Trotter theorem in arbitrary fields}, \href{https://arxiv.org/abs/2609.27023}{arXiv:2609.27023}, version 3, Sections 2--4.
+\end{thebibliography}
+\end{document}

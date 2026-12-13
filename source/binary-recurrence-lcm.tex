@@ -1,0 +1,116 @@
+\documentclass[10pt]{article}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!55!black,urlcolor=blue!55!black,citecolor=blue!55!black]{hyperref}
+\pdfmapfile{+cm.map}
+\pdfmapfile{+cmextra.map}
+\pdfmapfile{+symbols.map}
+\pdfmapfile{+euler.map}
+\newtheorem{theorem}{Theorem}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\Nm}{\operatorname{N}}
+\title{\bf Least common multiples of binary recurrences}
+\author{}
+\date{December 2026 \\[3pt]\small Reconstructed proof note, not the original PDF}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give a limit for the ratio of the logarithm of the product of the first \(N\) terms to the logarithm of their least common multiple, as asked by Bousla. The limit is one in the multiplicatively independent case and is given by totient sums in the dependent case. We also derive the nondivisibility conclusion asked about by Luca in the independent case.
+\end{abstract}
+
+\section{Statement}
+Let \(R_n=P R_{n-1}-Q R_{n-2}=A\alpha^n+B\beta^n\) be an integer binary recurrence, with initial terms \(R_0,R_1\). Assume \(PQ\ne0\), \(\gcd(P,Q)=\gcd(R_1,Q)=1\), and that \(A B\ne0\) and \(R_n\ne0\) for \(n\ge1\). Assume \(\alpha,\beta\) are distinct nonzero roots with \(|\alpha|\ge|\beta|\) and \(\alpha/\beta\) is not a root of unity. This is the nondegenerate two-root setting of Bousla's question \cite{Bousla}. Write \(x=\alpha/\beta\), \(w=-B/A\), and
+\[
+ P_N=\sum_{n=1}^N \log|R_n|,\qquad
+ L_N=\log\lcm(|R_1|,\ldots,|R_N|).
+\]
+Use a fixed number field \(K\) containing the data, and write \(h\) for the absolute logarithmic Weil height. Dominance, or a lower bound for a nonzero linear form in logarithms when the root moduli are equal \cite{Baker,Bousla}, gives
+\[
+ \log |R_n| = n\log|\alpha|+O(\log(n+2)),\qquad
+ P_N=\tfrac12\log|\alpha|\,N^2+o(N^2).
+\]
+Here \(|\alpha|>1\): otherwise both algebraic integer roots have modulus at most one and Kronecker's theorem makes their quotient a root of unity.
+
+\begin{theorem}
+If \(x,w\) are multiplicatively independent, then \(P_N/L_N\to1\). Moreover, the number of indices \(n\le N\) with \(R_n\mid\prod_{i<n}R_i\) is \(o(N)\). If they are dependent, write \(x=\zeta^u z^a\) and \(w=\zeta^v z^b\) with \(a>0\), \(\zeta\) a root of unity of order \(M\), and \(z\) not a root of unity. The constant \(C>0\) calculated in Section 4 satisfies
+\[
+ L_N=C h(z)N^2+o(N^2),\qquad \lim_{N\to\infty}\frac{P_N}{L_N}
+ =\frac{\log|\alpha|}{2 C h(z)} .
+\]
+\end{theorem}
+
+\section{Independent ratios}
+Take a finite set \(S\) of primes of \(K\) outside which all the scalar data are units. For \(\mathfrak p\notin S\), the condition \(\mathfrak p^j\mid R_n\) is \(x^n\equiv w\pmod{\mathfrak p^j}\). Its solution set, when nonempty, is one class modulo \(k=\operatorname{ord}_{\mathfrak p^j}(x)\). The number of occurrences after the first among \(1,\ldots,N\) is at most \(N/k\), and is zero for \(k\ge N\). If a layer with period \(k\) repeats, then \(\mathfrak p^j\) divides both \(x^k-1\) and \(w^k-1\). Summing repeats with weight \(\log\Nm\mathfrak p\) gives a bound on the logarithmic product-to-LCM loss away from \(S\):
+\[
+ \sum_{k\le N}\frac Nk\,
+   \log\Nm\gcd_{S^c}(x^k-1,w^k-1).
+\]
+The gcd uses the minimum valuation at each \(\mathfrak p\notin S\). Its logarithmic norm is \(o(k)\) by the \(S\)-unit gcd theorem of Corvaja and Zannier \cite{CZ}; thus the sum is \(o(N^2)\), by first removing a fixed finite initial segment.
+
+Primes over divisors of \(Q\) never divide \(R_n\) for \(n\ge1\): reducing the recurrence modulo such a prime gives \(R_n\equiv P^{n-1}R_1\), a unit at the rational prime in question. At any other fixed exceptional prime, \(\alpha,\beta\) are units. Unequal valuations of \(A,B\) give a constant valuation, while equal ones reduce to a fixed offset plus the congruence \(x^n\equiv w\). The order of the non-torsion local unit \(x\) modulo \(\mathfrak p^j\) grows geometrically in \(j\) after a fixed threshold by local lifting. Hence each fixed exceptional prime contributes \(O(N)\) to the repeat loss, by summing \(N/\operatorname{ord}_{\mathfrak p^j}(x)\). The rational log loss is the log ideal loss divided by \([K:\mathbb Q]\). We obtain \(P_N-L_N=o(N^2)\) and the limit is one.
+
+For Luca's question \cite{Luca}, select the rows \(n\) with \(R_n\mid\prod_{i<n}R_i\). For each rational prime \(p\), choose one row attaining the maximum of \(v_p(R_n)\) in the prefix. The sum of valuations outside it is the repeat loss at \(p\). If the chosen row is selected, its valuation is at most the sum of the earlier ones, hence at most this repeat loss as well. Consequently the sum of \(\log|R_n|\) over selected rows is at most \(2(P_N-L_N)=o(N^2)\). The linear growth of \(\log|R_n|\) implies there are \(o(N)\) selected rows. This conclusion does not claim almost every row has a primitive prime divisor.
+
+\section{Dependent ratios and the union polynomial}
+Choose \(z,\zeta,a,b,u,v,M\) as in the theorem by taking a generator of the rank-one group modulo torsion. Ignore finitely many rows so \(an-b>0\). Let \(E_N\) be the union of all roots of unity \(\xi\) for which
+\[
+ \xi^{an-b}=\zeta^{v-un}
+\]
+for at least one row \(n\le N\). Put \(F_N(T)=\prod_{\xi\in E_N}(T-\xi)\) and \(D_N=|E_N|\). This polynomial is in \(K[T]\) by Galois invariance.
+
+Enlarge \(S\) to exclude primes dividing \(M\) or at which the fixed scalar data or \(z\) are not units. At a good prime \(\mathfrak p\) of residue characteristic \(\ell\), extend its valuation to the roots involved. If \(z-\xi\) has positive valuation, the prime-to-\(\ell\) component of \(\xi\) must reduce to \(z\). Among the roots under consideration there is at most one such tame component \(\xi_0\), since reduction is injective on roots of unity of prime-to-\(\ell\) order. For a specified row the roots with this tame component are either absent or exactly
+\[
+ \xi_0\,\mu_{\ell^{v_\ell(an-b)}} ,
+\]
+because the prescribed phase on the right is prime to \(\ell\). These sets are nested, so one row covers the entire union of roots contributing positive valuation. The sum of their valuations is thus the maximum over the rows. Since
+\[
+ R_n=A\beta^n w\bigl(\zeta^{un-v}z^{an-b}-1\bigr)
+\]
+and the prefactor is a good-prime unit, the ideal of the LCM agrees with \((F_N(z))\) outside \(S\), at the level of valuations, not merely at the level of radicals.
+
+At an archimedean embedding \(\sigma\), angular equidistribution from Section 4 gives
+\[
+ \log|F_N^\sigma(z_\sigma)| =
+   D_N \log\max(1,|z_\sigma|)+o(N^2).
+\]
+For the only singular case, \(|z_\sigma|=1\), a root \(\xi\) of order \(d\) satisfies \(|z_\sigma-\xi|\gg d^{-C_0}\) by the lower bound for the nonzero number \(z_\sigma^d-1\) and the factorization of the difference of \(d\)th powers. The orders are \(O(N)\); an arc of relative length \(\delta\) contains \(O(\delta N^2+N)\) roots because the roots of each order lie on its uniform grid. Summing dyadic shells to the lower-bound cutoff makes the logarithmic singularity uniformly negligible as \(\delta\to0\), with error \(O(\delta N^2(1+|\log\delta|)+N\log N)\). Thus one can use the mean of \(\log|z_\sigma-e^{2\pi i t}|\), which is \(\log\max(1,|z_\sigma|)\).
+
+At a finite bad place where \(|z|_{\mathfrak p}\ne1\), each factor has magnitude \(\max(1,|z|_{\mathfrak p})\). When \(|z|_{\mathfrak p}=1\), the valuation of \(F_N(z)\) is at most that of the product of the full cyclotomic polynomials of orders up to \(O(N)\), since all the factors are locally integral. This in turn is at most \(\sum_{d\ll N}v_{\mathfrak p}(z^d-1)=O(N\log N)\) by local lifting. Applying the product formula, with the usual local weights divided by \([K:\mathbb Q]\), now gives \(L_N=D_N h(z)+o(N^2)\). The finitely many excluded primes have total contribution \(O(N)\) to the original LCM, since \(\max_{n\le N}\log|R_n|=O(N)\). Removing the finite initial segment changes its log by at most a constant.
+
+\section{The degree constant}
+Choose the reference embedding with \(\zeta=e^{2\pi i/M}\). Factor a possible order as \(d=gk\), \(g=\gcd(d,M)\); then \(g\mid M\) and \(\gcd(k,M/g)=1\). A primitive root of order \(d\) is \(e^{2\pi i r/(gk)}\) with \(\gcd(r,gk)=1\). Membership in a row forces \(k\mid an-b\). Put \(j=(an-b)/k>0\). Rewriting the defining equation gives
+\[
+ k j\equiv-b\pmod a,\qquad
+ a M r j \equiv g(av-ub-ukj)\pmod{a g M}.
+\]
+With \(T=aM^2\), these conditions only depend on \(k,j\bmod T\) and \(r\bmod g\). Fix \(g\mid M\), a class \(\kappa\bmod T\) with \(\gcd(\kappa,M/g)=1\), and a unit class \(r_0\bmod g\). If the conditions with \(k=\kappa,r=r_0\) have a positive solution in \(j\), write \(j_*\) for the least one; otherwise omit the triple. Except for bounded orders arising from the finite initial cutoff, the permissible \(k\) in this class are exactly
+\[
+ k\equiv\kappa\pmod T,\qquad k\le (aN-b)/j_*.
+\]
+The number of primitive \(r\) in the chosen class is \(\varphi(gk)/\varphi(g)\), by surjectivity of reduction of units. It follows that \(D_N\sim C N^2\), where
+\[
+ C=\sum_{(g,\kappa,r_0)}
+       \frac{(a/j_*)^2}{\varphi(g)}
+       \left(\lim_{Y\to\infty}Y^{-2}
+          \sum_{\substack{k\le Y\\k\equiv\kappa\;(\mathrm{mod}\,T)}}\varphi(gk)\right).
+\]
+For clarity, with \(e'=e/\gcd(e,g)\) the limit in parentheses is
+\[
+ \frac{g}{2}
+    \sum_{\substack{e\ge1\\\gcd(e',T)\mid\kappa}}
+       \frac{\mu(e)}{e\,\lcm(T,e')}.
+\]
+Indeed, expand \(\varphi(gk)=gk\sum_{e\mid gk}\mu(e)/e\); the condition is \(e'\mid k\), and CRT reduces the inner sum of \(k\) to one progression. The error summed up to \(gY\) is \(O(Y\log Y)\); absolute convergence follows because \(e'\ge e/g\). Positivity follows, for example, by fixing one residue class of rows modulo \(M\) so the phase has fixed order \(g_0\). With \(m=an-b\) each row there contributes \(\varphi(g_0m)/\varphi(g_0)\) roots of exact order \(g_0m\). These orders differ across rows, and the elementary totient mean on that progression is positive.
+
+For equidistribution, fix a nonzero integer frequency \(t\). Expand \(\mathbf 1_{(r,gk)=1}\) by M\"obius inversion in the exponential sum over \(r\equiv r_0\bmod g\). For each divisor \(e\mid gk\), the extra condition \(r\equiv0\bmod e\) leaves either no points or one progression with step \(\lcm(e,g)\) dividing \(gk\). Its character sum vanishes unless its number of elements divides \(t\), in which case it is bounded by \(|t|\). Thus each order contributes \(O_t(\tau(gk))\) after summing over the finitely many classes of \(r_0\), and the total Fourier sum is \(o(N^2)\). This proves the asserted equidistribution; conjugate embeddings merely change the fixed classes. Since \(h(z)>0\) for the non-torsion algebraic number \(z\), the ratio is well defined in the stated case.
+
+\medskip
+\noindent\textit{Scope.} The note treats genuine two-root nondegenerate recurrences. A one-root recurrence is geometric and should be evaluated separately; the ratio can diverge, or be undefined when both logarithms vanish.
+
+\begin{thebibliography}{4}
+\bibitem{Bousla} S. A. Bousla, \emph{On the least common multiple of binary linear recurrence sequences}, \href{https://arxiv.org/abs/2011.03858}{arXiv:2011.03858}, Section 4, Question 4.
+\bibitem{Luca} F. Luca, \emph{Arithmetic properties of members of a binary recurrent sequence}, \href{https://www.impan.pl/shop/publication/transaction/download/product/82508\#page=5}{source article}, question at the end.
+\bibitem{CZ} P. Corvaja and U. Zannier, \emph{A lower bound for the height of a rational function at \(S\)-unit points}, Monatshefte f\"ur Mathematik \textbf{144} (2005), 203--224.
+\bibitem{Baker} A. Baker and G. W\"ustholz, \emph{Logarithmic forms and group varieties}, Journal f\"ur die reine und angewandte Mathematik \textbf{442} (1993), 19--62.
+\end{thebibliography}
+\end{document}
