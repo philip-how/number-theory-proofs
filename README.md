@@ -5,7 +5,7 @@ Proofs, LaTeX sources, and Lean formalizations collected in December 2026.
 ## Selected results
 
 - **Harmonic power sums modulo a prime.** Every block of `N` values takes at least a constant times `N^(6/11)` distinct residues, for every fixed power. This proves Garaev, Luca and Shparlinski’s Conjecture 8. [Reconstructed proof](proofs/harmonic-power-sums.pdf)
-- **Erdős #393.** For every sufficiently large `n`, the minimum span in a distinct-factor factorization of `n!` is at least `n − log₂ n − O(log log n)`, using classical abc. The same bound holds on a density-one set without abc. [Pointwise proof](proofs/erdos-393-pointwise.pdf) · [Density-one proof](proofs/erdos-393-factorial-spans.pdf)
+- **Erdős #393.** For every sufficiently large `n`, the minimum span in a distinct-factor factorization of `n!` is at least `n − log₂ n − O(log log n)`, using classical abc. The same bound holds on a density-one set without abc. [Pointwise proof](proofs/erdos-393-pointwise.pdf) · [Lean formalization](formal/Erdos393/BUILDING.md) · [Density-one proof](proofs/erdos-393-factorial-spans.pdf)
 - **Base-2 non-Wieferich primes.** An explicit lower relative natural density of **29.45%**, via a refinement of Bachmann’s matrix argument. [Proof](proofs/non-wieferich-density.pdf)
 - **Sharp squarefree translation threshold.** Both directions of the `exp(Θ(√j))` growth threshold for property Q, checked in Lean. This does not settle the remaining fixed-shift cases of Erdős #1102. [Proof](proofs/squarefree-threshold.pdf) · [Lean](formal/SquarefreeThreshold/)
 
@@ -13,7 +13,7 @@ Proofs, LaTeX sources, and Lean formalizations collected in December 2026.
 
 | Result | What it proves | Files |
 | --- | --- | --- |
-| Erdős #393: factorial factorization spans | The minimum span is at least `n − log₂ n − O(log log n)` for all sufficiently large `n`, using classical abc. Independent derivation, not a priority claim; [Liu’s write-up](https://github.com/peilinliu66-dev/number-theory-notes/blob/2409db4e768b599d7ddb98489daafa2c778f8679/JSP-000324.md) gives a sharper secondary term. | [PDF](proofs/erdos-393-pointwise.pdf) · [TeX](source/erdos-393-pointwise.tex) |
+| Erdős #393: factorial factorization spans | The minimum span is at least `n − log₂ n − O(log log n)` for all sufficiently large `n`, using classical abc. Independent derivation, not a priority claim; [Liu’s write-up](https://github.com/peilinliu66-dev/number-theory-notes/blob/2409db4e768b599d7ddb98489daafa2c778f8679/JSP-000324.md) gives a sharper secondary term. | [PDF](proofs/erdos-393-pointwise.pdf) · [TeX](source/erdos-393-pointwise.tex) · [Lean](formal/Erdos393/BUILDING.md) |
 | Erdős #393: density-one bound | The same lower bound outside an exceptional set of size `O(X⁵⁄⁶ (log(2X))⁴⁄³)` up to `X`, without using abc. | [PDF](proofs/erdos-393-factorial-spans.pdf) · [TeX](source/erdos-393-factorial-spans.tex) |
 | Property Q: sharp growth scale | Both directions of the `exp(Θ(√j))` threshold for admissible sets. The Lean proof checks this theorem, not the remaining fixed-shift cases of Erdős #1102. | [PDF](proofs/squarefree-threshold.pdf) · [TeX](source/squarefree-threshold.tex) · [Lean](formal/SquarefreeThreshold/) |
 | Base-2 non-Wieferich primes | An explicit lower relative natural density of at least 29.45%, using a refinement of Bachmann’s matrix argument. | [PDF](proofs/non-wieferich-density.pdf) · [TeX](source/non-wieferich-density.tex) |
