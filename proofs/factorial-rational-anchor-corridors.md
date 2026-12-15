@@ -1,34 +1,34 @@
 # Prime divisors near rational factorial indices
 
 Fix integers $k\ge3$ and $1\le j<k$ with $2j\ne k$, and a fixed polynomial $P\in\mathbb Z[T]$. Write $D=\varphi(k)$. For primes $p\asymp X$, $p\equiv1\bmod k$, put $m=(p-1)/k$. For $0\le H=o(X)$, the number of pairs $(p,h)$ such that
-$
+$$
 |h|\le H,\qquad p\mid (jm+h)!+P(jm+h)
-$
+$$
 is $O_{k,P}(X^{1-1/D}(H+1)^2)$. In particular, if $H=o(X^{1/(2D)})$, almost every row $n\asymp X$ has no such prime divisor with $n=j(p-1)/k+h$, and hence no prime-square divisor of this form. The split-prime condition and the nonmiddle condition matter. This is a restricted corridor bound, not a solution to the shifted-factorial cases of Erdős #1102.
 
 ## Eliminating the first factorial
 
 Let $K=\mathbb Q(\zeta_k)$, and fix a prime $\mathfrak p$ over $p$. Let $\chi$ be the character of order $k$ on $\mathbb F_p^\times$ whose reduction at $\mathfrak p$ is $x^m$. Put
-$
+$$
  f_i=(im)!,\qquad U_i=J(\bar\chi^i,\bar\chi)\quad(1\le i\le k-2),\qquad
  C_l=\prod_{i<l}U_i .
-$
+$$
 Each $U_i$ is an algebraic integer and $U_i\bar U_i=p$, by the usual Gauss-sum identity for Jacobi sums (see, for example, [Koblitz, §2](https://www.cambridge.org/core/services/aop-cambridge-core/content/view/800A4343A2955C7D446B69063EB07BFC/S0008439500005786a.pdf/jacobi-sums-irreducible-zeta-polynomials-and-cryptography.pdf)) (all three multiplicative characters involved are nontrivial).
 
 At $\mathfrak p$, expand $x^{(k-i)m}(1-x)^{(k-1)m}$. Only the exponent $p-1$ contributes to the sum over $x$; its binomial index is $im$. Since $\binom{p-1-m}{im}\equiv(-1)^{im}\binom{(i+1)m}{im}$, this gives
-$
+$$
  U_i\equiv-\frac{f_{i+1}}{f_i f_1},\qquad
  f_j\equiv(-1)^{j-1}f_1^j C_j.
-$
+$$
 Complementary Wilson gives $f_1f_{k-1}\equiv(-1)^{m+1}$. Eliminate $f_1^k$ to get
-$
+$$
  f_j^k C_{k-1}^j\equiv\epsilon C_j^k,\qquad \epsilon\in\{1,-1\}.
-$
+$$
 For $h\ge0$, put $S_h=\prod_{a=1}^h(a-j/k)$; for $h<0$ take the reciprocal of $\prod_{a=h+1}^0(a-j/k)$. Since $n=jm+h$ lies strictly between $0$ and $p$ when $X$ is large, these factors are $p$-units in the stated range, and $n!\equiv f_j S_h\bmod p$. At a hit, $P(h-j/k)$ is nonzero modulo $p$, and
-$
+$$
  f_j\equiv\lambda=-P(h-j/k)/S_h,\qquad
  \lambda^k C_{k-1}^j-\epsilon C_j^k\equiv0\pmod{\mathfrak p}.
-$
+$$
 The numerator and denominator of $\lambda$ have log heights $O_{k,P}((|h|+1)\log(|h|+2))$.
 
 ## A polynomial from the split Jacobi ideals
@@ -46,15 +46,15 @@ Clear denominators and take the polynomial norm from $K$ to $\mathbb Q$, obtaini
 ## Counting by a resultant
 
 The choice of the first basis vector makes $F(x)$ monic in $x_1$. The resultant
-$
+$$
  R(x_2,\ldots,x_D)=\operatorname{Res}_{x_1}(F,G)
-$
+$$
 is nonzero, has bounded degree, and has the same order of log height by its determinant expression. Write $B\asymp_k X^{1/D}$ for the coordinate bound. If $R(x_2,\ldots,x_D)\ne0$, it has at most $O_{k,P}(1+(|h|+1)\log(|h|+2)/\log X)$ prime divisors $p\asymp X$. For any such $p$, monicity of $F$ gives at most $D$ possible $x_1\bmod p$, with at most one representative of each residue in the coordinate interval for large $X$. If $R=0$, the bounded-degree zero count gives $O_k(B^{D-2})$ tuples of the last $D-1$ coordinates. For these tuples there are $O_k(B)$ choices of $x_1$, and at most $O_k(1)$ prime divisors $p\asymp X$ of nonzero $F(x)$. The zero element $\alpha=0$ does not occur in an authentic hit.
 
 Consequently for each fixed offset the count is
-$
+$$
 O_{k,P}\left(X^{1-1/D}\left[1+\frac{(|h|+1)\log(|h|+2)}{\log X}\right]\right).
-$
+$$
 Summing over $h$ gives the claimed bound. A finite list of rational slopes or fixed polynomials can be handled by adding the respective bounds, with the appropriate split congruence for each slope.
 
 There is no control here of primes outside these bands or of the extra $p$-adic digit that decides square divisibility at a tame hit.
