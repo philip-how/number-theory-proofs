@@ -50,8 +50,8 @@ Keep the larger class of indices with the same label at \(2\), losing at most ha
 
 If the parity kernel of \(n!+f(n)\) is at most \(Y\), then \(|D_n|\le |f(n)|Y\). Both choices of \(Q\) above accommodate this factor (take any \(A>C+r\) for the polynomial cutoff). Multiply the candidate count by the uniform multiplicity bound and sum dyadic intervals. This gives \(O_{f,C}((\log X)^3)\) in the polynomial case, and the asserted estimates for growing cutoffs.
 
-In particular, for almost all \(n\), there is no prime-square divisor \(p^2\mid n!+f(n)\) with
+In particular, for almost all \(n\), there is no square divisor \(a^2\mid n!+f(n)\) with
 \[
-p\ge \sqrt{n!+f(n)}\exp\!\left(-\frac{(\log n)^2}{4\log\log n}\right).
+a\ge \sqrt{n!+f(n)}\exp\!\left(-\frac{(\log n)^2}{4\log\log n}\right).
 \]
-Such a divisor would bound the parity kernel by \((n!+f(n))/p^2\), putting \(n\) in the exceptional set at \(\eta=1/2\). No bound on isolated square divisors of moderate size is implied.
+Such a divisor would bound the parity kernel by \((n!+f(n))/a^2\), putting \(n\) in the exceptional set at \(\eta=1/2\). No bound on isolated square divisors of moderate size is implied.
