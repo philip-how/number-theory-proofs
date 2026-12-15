@@ -6,7 +6,7 @@ $$
 $$
 For a sufficiently small fixed $c=c(M,h)>0$, a positive lower relative density of prime $r$ have no such prime below $cMr^h\log r$. This rules out every prime divisor of the indicated rank in that range, including potential Wieferich square witnesses.
 
-For $h=1$ and $8\mid M$, there is a stronger *conditional* statement: under Dedekind GRH the cutoff is $Mr^{1+o(1)}$ on a relative density-one set, or $Mr^{1+\eta}$ on a positive lower relative density set for some fixed $\eta>0$. None of the cutoffs excludes all primes at the indicated rank.
+For $h=1$ and $8\mid M$, there is a stronger *conditional* statement: under Dedekind GRH the cutoff is $MrK(r)$ for any $K(r)ge1$ with $\log K(r)=o(\log r)$ on a relative density-one set, or $Mr^{1+\eta}$ on a positive lower relative density set for some fixed $\eta>0$. None of the cutoffs excludes all primes at the indicated rank.
 
 ## Unconditional proof
 
@@ -14,7 +14,7 @@ Write $p=Ma r^h+1$. For $X\le r\le2X$ it suffices to count the prime pairs $r,Ma
 $$
  O_{M,h}\!\left(\frac{KX}{(\log X)^2}\right)+o(X/\log X). \tag{1}
 $$
-For $h=1$ this also follows directly by the two-linear-form Selberg sieve, since the correction $\prod_{q\mid Ma,\ q>2}(q-1)/(q-2)$ has bounded average over $a$ (expand it over squarefree divisors). The following argument applies to every fixed $h$.
+For $h=1$ this also follows directly by the two-linear-form Selberg sieve, since the correction $\prod_{q\mid Ma,\ q>2}(q-1)/(q-2)$ has bounded average over $a$ (expand it over squarefree divisors). The following argument treats the remaining case $h\ge2$.
 
 For a prime $q$ not dividing $M$, let $\rho_a(q)$ count the nonzero roots of $MaT^h+1$ modulo $q$. Remove the fixed primes $q\le h+1$ and $q\mid M$ from the sieve. Use the residue $r=0\bmod q$ for all other small primes and also the $\rho_a(q)$ roots for primes in two ranges: $q\le y=K^{1/40}$ and $U<q\le z$, where $U=(\log X)^C$ for a sufficiently large fixed $C$ and $z$ is a sufficiently small fixed power of $X$ depending on $h$. The local sieve product factors into
 $$
