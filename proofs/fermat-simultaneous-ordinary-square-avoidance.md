@@ -74,3 +74,24 @@ assert F(128, 255) * (1 - F(both, S) - tail) > F(474, 1000)
 ## Other fixed bases and multiplier sets
 
 More generally, take a finite set $S$ of primes containing $2$, and finitely many fixed bases each divisible by every prime of $S$. There is a positive relative natural density of $S$-coprime $m$ avoiding all ordinary prime squares in both signs, in every base, at **every** $S$-smooth multiplier of $m$. For each eligible $p$, decompose its order as $Ad$ with $A$ supported on $S$ and $d$ coprime to $S$. The exact ordinary modulus for the union of tests is $pd$: the minus sign at multiplier $A$ realizes it, and a multiplier supported on $S$ cannot introduce any prime dividing $pd$. For fixed $A>1$, $p\equiv1\bmod A$. The preceding dyadic argument with $\varphi(A)\asymp_S A$ and the product-height bound for the fixed base gives weight $O((1+\log A)/A)$, with $A=1$ separately summable from $d\gg\log p$. The sum over $S$-smooth $A$ converges, as do the sums over the finite bases. In each finite sieve the prime-adic valuations of the input are independent and the events of avoiding divisibility are decreasing, so Harris's inequality gives a lower bound by the product of their individual probabilities. This product stays positive as more moduli are included, and the summable tail gives natural density. This argument makes no assertion about the Wieferich obstruction.
+
+## Almost all fixed-order almost primes work simultaneously
+
+Write $\Omega(m)$ for the number of prime factors with multiplicity, and let $B_k(X)$ count odd $m\le X$ with $\Omega(m)=k$ that fail at least one of the ordinary-square tests over both signs and all dyadic levels. Put
+$
+ \mathcal F=\{p>2:p \text{ is base-2 non-Wieferich, and }\operatorname{ord}_p(2)
+                        \text{ is a power of }2\}.
+$
+Then $B_1(X)=O(\sqrt X/\log X)$, and for each fixed $k\ge2$,
+$
+ B_k(X)\sim
+ \left(\sum_{p\in\mathcal F}\frac1p\right)
+ \frac{X(\log\log X)^{k-2}}{(k-2)!\log X}.
+$
+Thus a relative density-one set of the $k$-almost-prime odd parts works, with the leading exceptional term arising only from ordinary powers of two in the order.
+
+For $k=1$ an offending modulus $pd$ must be prime, so $d=1$ and $p\in\mathcal F$. Count all primes of such an order, including Wieferich primes as an upper bound. On $P<p\le2P$, put $C=\operatorname{ord}_p(2)$, a power of two. For $C\le\sqrt P$, the product of possible primes divides $2^{C/2}+1$, so summing the resulting $O(C/\log P)$ over these $C$'s gives $O(\sqrt P/\log P)$. For $\sqrt P<C\le P^{3/4}$, use the Brun–Titchmarsh count in $1\bmod C$ and sum $O(P/(C\log P))$ instead. For the remaining $C\le2P$, count all numbers in $1\bmod C$, giving $O(P^{1/4}+\log P)$. Dyadic summation proves the bound.
+
+For fixed $k\ge2$, first discard all moduli $b=pd>\sqrt X$. Since $d<p$, these have $p>X^{1/4}$. The earlier tail argument at general $Y$, splitting the dyadic levels at $C=\sqrt Y$, gives $\sum_{p>Y}1/(pd)\ll (\log Y)/\sqrt Y$ over both signs. Counting all odd multiples gives $O(X^{7/8}\log X)$ exceptional inputs from the discarded moduli. For the remaining $b\le\sqrt X$, write $m=b u$ and apply [Landau's fixed-order almost-prime estimate](https://www.cambridge.org/core/services/aop-cambridge-core/content/view/912EC9C6F7F0978E0E40B93FB418934E/S0013091500021349a.pdf/div-class-title-a-simple-proof-of-a-theorem-of-landau-div.pdf) to $\Omega(u)=k-\Omega(b)$. Moduli with $\Omega(b)=k$ give at most $\sqrt X$ rows. Those with $2\le\Omega(b)<k$ contribute only $O_k(X(\log\log X)^{k-3}/\log X)$ for $k\ge3$, using the summable reciprocal weights. This leaves only the prime moduli in $\mathcal F$.
+
+For each fixed $p\in\mathcal F$, the odd multiples of $p$ with $\Omega(m)=k$ have leading term $X(\log\log X)^{k-2}/(p(k-2)!\log X)$. Restricting the quotient to odd integers does not change the Landau leading term, since even inputs have one fewer prime factor after division by two. Intersections for finitely many different $p$'s are lower order, by that same loss of one more factor. The sum over $p$ beyond any fixed threshold up to $\sqrt X$ is bounded by a constant times its reciprocal tail times this common scale. Taking the threshold to infinity gives the stated coefficient, which is positive since $3\in\mathcal F$. No part of the estimate rules out Wieferich square divisors.
