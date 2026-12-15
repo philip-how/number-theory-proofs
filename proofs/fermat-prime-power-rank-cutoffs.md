@@ -86,3 +86,25 @@ $$
 For $K=X^{o(1)}$ this is $o(X/\log X)$. For $K=X^\eta$ with a sufficiently small fixed $\eta>0$ it is less than a fixed fraction of the available prime $r$ on each large dyadic interval. This proves the conditional cutoffs.
 
 For example, at $n=16r$ any odd divisor of $2^n+1$ has exact order $32$ or $32r$. The first layer is the single squarefree factor $2^{16}+1=65537$, which remains valuation one for prime $r\ne 65537$ by the lifting-the-exponent formula. Thus for this sequence the results really do exclude square divisors with $p$ below the respective cutoffs, but leave larger primes at rank $32r$ uncontrolled. More generally the unconditional bounds apply separately to each fixed rank layer $2^{s+1}r^j$ for $1\le j\le h$ on the ray $n=2^s r^h$.
+
+## A cofactor progression excluded throughout composite ranks
+
+Fix any $z\ge3$. There is a reduced arithmetic progression of primes such that, for every integer $m>1$ composed entirely of primes from this progression, the following holds simultaneously for every $s\ge0$. Put $C=2^{s+1}$. For **every** divisor $d>1$ of $m$, no prime of exact order $Cd$ has residual index $k=(p-1)/(Cd)$ when either:
+
+1. $1+Ck$ has a prime divisor at most $z$, which includes all $1\le k\le(z-1)/C$; or
+2. $k$ is sufficiently large and lies in a specific reduced class modulo a fixed $M$. The modulus is independent of $s$; the class can depend on $s$.
+
+This excludes whole classes of actual prime divisors, not just square witnesses. The second condition includes infinitely many prime residual indices. The integer class has counting function $\asymp X(\log X)^{1/\varphi(D)-1}$, where $D$ is its prime progression modulus. This gives a large but density-zero family of composite rows. No assertion is made for the complementary residual indices.
+
+Let $P_z$ be the product of the odd primes up to $z$. Choose a prime $q_0>z$ with $q_0\equiv1\bmod P_z$, $q_0\equiv7\bmod8$. The progression of prime factors will refine these two congruences. Then $d\equiv1\bmod P_z$, and every prime $p=1+Cdk$ is larger than $z$, since $d>z$. An odd prime at most $z$ dividing $1+Ck$ would also divide $p$; the prime $2$ cannot divide $1+Ck$. This proves the first exclusion.
+
+For the second use the following covering of all integers $t$ by residues $t\equiv a\bmod h$:
+$
+ (a,h)=(0,3),(0,4),(0,5),(1,6),(6,8),(3,10),(5,12),
+ (11,15),(7,20),(10,24),(2,30),(34,40),(59,60),(98,120).
+$
+The covering is checked by the 120 residues modulo $120$. For each distinct $h$ choose a primitive prime divisor $\ell_h$ of $q_0^h-1$ by Bang–Zsigmondy; the exceptional cases do not occur at $q_0>z\ge3$, $h\ge3$ with $q_0\ne2$. The $\ell_h$ are distinct (their orders are distinct) and larger than $z$ (all odd primes up to $z$ have order one). Set $M=\prod_h\ell_h$ and $D=8P_z M$, and restrict the prime factors of $m$ to $q\equiv q_0\bmod D$, a reduced class. The stated count of $m$'s is the usual Wirsing mean-value estimate, using prime number asymptotics in this fixed progression with density $1/\varphi(D)$. Omitting finitely many small primes from the progression does not change this order of magnitude.
+
+For each $s$, choose the reduced class $k\bmod M$ defined by $k\equiv-(Cq_0^a)^{-1}\bmod\ell_h$ for each $(a,h)$. A divisor $d$ with $t=\Omega(d)$, counting multiplicity, satisfies $d\equiv q_0^t\bmod\ell_h$. Taking a covering congruence for $t$ makes $1+Cdk$ divisible by the corresponding $\ell_h$, a proper factor for $k\ge\max_h\ell_h$. The residue class for $s$ recurs when $s$ is increased by a multiple of $\operatorname{lcm}_h\operatorname{ord}_{\ell_h}(2)$.
+
+Finally, if $2^{2^s}+1$ is squarefree, every square witness in $2^{2^s m}+1$ must be genuinely base-2 Wieferich, with exact order $Cd$ for some $d>1$ dividing $m$. Indeed each prime $q\mid m$ is $7\bmod8$, so the order of $2\bmod q$ is odd and $q$ cannot divide this value. The valuation formula for $2^{2^s m}+1$ then shows that ordinary prime divisors have valuation one and all prime divisors of the squarefree anchor retain valuation one. The cofactor exclusions therefore constrain every remaining square witness in all layers of these composite rows.
