@@ -25,6 +25,26 @@ where the symbols denote logarithmic survival densities among odd $u$. Thus posi
 
 Over all $n$, the logarithmic density of squarefree values also exists, with value $\sum_{s\ge0}2^{-s-1}\delta_s$, assigning zero to a nonsquarefree seed. The lower asymptotic density of the bad set is at least the same weighted sum of bad slice densities, by retaining finitely many slices and using their individual lower bounds. Partial summation gives the opposite inequality. Thus the full logarithmic density of good exponents is again their upper asymptotic density.
 
+### Ordinary square witnesses become negligible in high dyadic slices
+
+Uniformly for $s\ge2$, the contribution of ordinary square witnesses satisfies
+$
+ \sum_{p\ {\rm ordinary}}\frac{1}{p d_p}
+      \ll \frac{\log(s+2)}{2^s},
+ \qquad
+ \left(1-O\left(\frac{\log(s+2)}{2^s}\right)\right)\delta_{\rm W}
+      \le\delta_{\rm squarefree}\le\delta_{\rm W}.
+$
+The density statement is for squarefree seed slices, and applies to both logarithmic survival density and upper asymptotic survival density by the preceding argument. It gives no lower bound on $\delta_{\rm W}$ itself.
+
+To prove the sum bound, set $q=2^{s+2}$. Each prime in the slice is $1\bmod 2^{s+1}$ and hence $1\bmod8$, so 2 is a quadratic residue and the order divides $(p-1)/2$. Thus $p\equiv1\bmod q$. The contribution for $p\le q^2$ is bounded using $d_p\ge1$: there is at most one $p$ in $(q,2q]$, and the [Brun–Titchmarsh inequality](https://doi.org/10.1112/S0025579300004708) and partial summation give
+$
+ \sum_{\substack{2q<p\le q^2\\p\equiv1\bmod q}}\frac1p
+ \ll \frac1q\left(1+\int_{2q}^{q^2}\frac{dt}{t\log(t/q)}\right)
+ \ll\frac{1+\log\log q}{q}.
+$
+For a dyadic interval $(P,2P]$ with $P\ge q^2$ put $D=\sqrt P/q$. For each odd $d\le D$ the primes of rank $d$ divide $2^{2^s d}+1$, so at most $O(qd/\log P)$ of them lie in that interval. Their total weight is $O(qD/(P\log P))$. For $d>D$ the weight is at most $1/(PD)$ per prime, and Brun–Titchmarsh gives total $O(1/(qD\log(P/q)))$. Both bounds are $O(1/(\sqrt P\log P))$, which sum to $O(1/(q\log q))$ over the dyadic tail. Finally the union bound gives $\delta_{\rm ordinary}\ge1-\sum_p1/(pd_p)$, and the Harris product inequality above gives the relative bound.
+
 ## Infinitude
 
 Infinitude can instead be tested on prime-power rays. In each slice the good odd integers $u$ form a set closed under divisors, since $2^{2^s d}+1$ divides $2^{2^s u}+1$ for $d\mid u$ odd. Such a set is infinite only if it contains infinitely many primes or contains every power of at least one prime: if the prime set were finite and all exponents bounded, it would be finite. Therefore $2^n+1$ is squarefree infinitely often if and only if good exponents of the form $2^s$ or $2^s r^a$ (an odd prime $r$, $a\ge1$) occur infinitely often.
@@ -94,3 +114,9 @@ The primes for which $2$ has odd order have natural prime density $7/24$. One ca
 The ordinary primes have lower prime density greater than $0.3293$. Remove the odd-order primes and the primes of order divisible by $128$, the latter contained in $1\bmod128$ of density $1/64$. More than $0.02$ lower prime density remains, with $1\le v_2(\operatorname{ord}_p(2))\le6$. Consequently infinitely many dyadic intervals $(Y,2Y]$ contain $\gg Y/\log Y$ such primes: otherwise summing the dyadic interval counts would contradict their positive lower density. Passing to one of the six order slices and to a subsequence leaves $\gg Y/\log Y$ ordinary primes $p$ in each of those intervals with exact order $2^{s+1}d_p$, $d_p$ odd.
 
 For one such interval put $u=\operatorname{lcm}_p d_p$ over the selected primes. Each $d_p<Y$, so none of the selected $p>Y$ divides $u$. The lifting formula at the start of this note gives valuation exactly one at every selected prime in $2^{2^s u}+1$. Finally $\log u\le\log\operatorname{lcm}(1,\ldots,\lfloor Y\rfloor)=(1+o(1))Y$; the resulting exponents tend to infinity because their number of distinct prime factors does. This proves the stated bound. The product of the selected prime factors alone is at least a fixed positive power of $n$, since each is bigger than $Y$.
+
+## Logarithmic densities of finite squarefree patterns
+
+For any fixed finite list of tests $2^{n+j}+\sigma$ with $\sigma\in\{-1,1\}$, their squarefree indicators jointly have logarithmic densities for every Boolean pattern, also relative to any fixed arithmetic progression of $n$. These densities equal the limits from sieving by finitely many prime squares. This is an equality of logarithmic densities, not a claim of natural density.
+
+For the minus sign, nonsquarefreeness is a union of multiples of $\operatorname{ord}_{p^2}(2)$, so Davenport–Erdős says that its finite-prime approximants exhaust it in logarithmic density. For the plus sign, use the same theorem in each dyadic slice, including slices eliminated by a seed square. The omitted slices $s\ge S$ lie in the multiples of $2^S$, whose density tends to zero. In both signs the nonsquarefree set therefore differs from the finite-prime approximant by a set of logarithmic density tending to zero. Fixed shifts of the exponent preserve this bound, as is seen by replacing $1/n$ by $1/(n+j)$ at cost $O_j(1)$ over all sufficiently large $n$. Restriction to a fixed progression can only decrease the unnormalized error, and relative normalization divides by the positive density of that progression. The symmetric difference for any Boolean pattern is contained in the union of the finitely many individual errors. The periodic finite-pattern densities consequently converge to the asserted logarithmic density.
