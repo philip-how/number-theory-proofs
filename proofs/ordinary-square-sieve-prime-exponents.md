@@ -197,3 +197,41 @@ For $p>y$ put $t=\operatorname{ord}_p(2)$ and $s=t/\gcd(t,M)$. At an ordinary pr
 For prime rows the starting count is asymptotic to $X/(2\varphi(M)\log X)$ by Siegel–Walfisz. If $p\le X^{2/5}$, the modulus $Mps$ is at most $M X^{4/5}$. A nonreduced class contains no prime row in the interval because each prime factor of its modulus is at most $X^{2/5}$. For a reduced class, Brun–Titchmarsh bounds the loss relative to the starting count by $O(1/\varphi(ps))$ per prime. This increases the previous dyadic weight by at most $O(\log\log P)$, still giving $o(1)$ in total. For $p>X^{2/5}$ use the integer count $X/(Mps)+1$ instead. The first terms have total relative cost $O(X^{-1/5}\log X)$; the floor loss is $O(c_0)$ by the eligible count through $Y_p$. Taking $c_0$ sufficiently small proves the two majority assertions.
 
 For integer rows one may take $y$ as large as $(\log X)/20$ and use only the primes $q\le y_0=\min(y,(\log\log X)/100)$ in the Kummer count. The same proof gives $Y_i=c_0(X/M)\log X\log y_0$ and still removes all square hits at $p\le y$. Neither version bounds the remaining high-order ordinary hits or the Wieferich tail.
+
+## 9. Sparse shifted primes and narrow resonances
+
+Write $\omega_{>y}(p-1)$ for the number of distinct prime divisors of $p-1$ greater than $y$. Fix $0<\alpha<1$, put $L=\log\log Y$, and set $E_\alpha=2-\alpha+\alpha\log\alpha>1$. For $2\le y\le(\log Y)^{2-\epsilon}$, with fixed $\epsilon>0$, the number of $p\le Y$ with $\omega_{>y}(p-1)\le\alpha L$ is
+$$
+ \ll_{\alpha,\epsilon}\frac{Y(\log y)^{1-\alpha}}{(\log Y)^{E_\alpha}\sqrt L}. \tag{3}
+$$
+Here is a derivation from [Ford's Hardy–Ramanujan inequality for sifted sets](https://arxiv.org/abs/2101.03440), Theorem 1. Write $p-1=a m$, where $a$ is $y$-smooth and $m$ is $y$-rough. The contribution from $a>Y^{1/4}$ is at most
+$$
+ Y\sum_{\substack{a>Y^{1/4}\\a\ \mathrm{smooth}}}a^{-1}
+ \le Y^{7/8}\prod_{\ell\le y}(1-\ell^{-1/2})^{-1}=Y^{7/8+o(1)}
+$$
+with the product over primes. For each remaining $a$, apply Ford's theorem with $x=Y/a$, $s=1$ and sifted set $\{m:m\text{ is }y\text{-rough},\,am+1\text{ is prime}\}$. The two-form sieve on $q,arq+1$ bounds its prime-multiple counts by
+$$
+ O\!\left(\frac{a}{\varphi(a)}\frac{x}{\varphi(r)\log^2(2x/r)}\right),
+$$
+uniformly in the rough integer $r$; use the weight $1/\varphi(r)$ there and zero otherwise. For $\omega(m)=j\ge1$, Ford gives an upper bound
+$$
+ \ll \frac{Y}{\varphi(a)(\log Y)^2}
+       \frac{(L-\log\log y+O(1))^{j-1}}{(j-1)!}.
+$$
+The case $m=1$ contributes at most $Y^{1/4}$. Sum over $a$ using $\sum_{a\ \mathrm{smooth}}1/\varphi(a)\ll\log y$. For $j\le\alpha L$ the factorial terms are bounded by a constant times the last one, and Stirling gives (3). For a fixed upper bound $s\ge1$ on $j$ the same argument gives $O_s(Y\log y\,(1+L-\log\log y)^{s-1}/(\log Y)^2)$.
+
+At an ordinary prime $p\ge X$ there is at most one square-hit row $n\le X$. With $y=2$, (3) therefore removes from a density-one set of integer rows every ordinary square witness with
+$$
+ X\le p\le X(\log X)^{E_\alpha-\eta},\qquad \omega_{>2}(p-1)\le\alpha\log\log p
+$$
+for each fixed $\eta>0$. For prime exponent rows the analogous upper cutoff is $X(\log X)^{E_\alpha-1-\eta}$, whenever the exponent is positive. This can be intersected with the earlier lower-cutoff survivor sets. It is a restriction to the sparse-factor branch of $p-1$, not a bound for all witnesses. Independently, for any $p\ge P\ge X$ with $\operatorname{ord}_p(-3)\le D$, the prime divides the nonzero product $\prod_{1\le d\le D}((-3)^d-1)$. This gives $O(D^2/\log P)$ possible primes without an upper cutoff on $p$, and hence at most that many ordinary hit rows. On composite exponent rows this can remove witnesses even if $\operatorname{ord}_p(2)$ is large.
+
+There is also a uniform bound near rational resonances. Suppose $p\ge X$, $n\le X$, and
+$$
+ a n=b(p-1)+h,\qquad 1\le a\le A,\quad |h|\le H.
+$$
+For any fixed odd shift $c$ with $|c|>1$, a hit $p\mid 2^n+c$ forces $p$ to divide the nonzero numerator of $(-c)^a-2^h$, of logarithmic size $O_c(a+|h|)$. Thus ordinary **square** hits across all these resonances affect at most $O_c(A(H+1)(A+H)/\log X)$ rows, by the one-hit-per-prime property. For Wieferich primes, the same argument costs at most $O(\gcd(a,h))$ rows per possible prime, since $an\equiv h\bmod(p-1)$ and $n\le X\le p$. In particular the ordinary bound also holds for Wieferich primes if one only counts coprime $(a,h)$. In general the loss is bounded by
+$$
+ O_c\!\left(\frac{AH(A+H)(1+\log(1+\min(A,H)))+A^3}{\log X}\right),
+$$
+using $\gcd(a,h)=\sum_{d\mid a,h}\varphi(d)$ and the separate $h=0$ term. None of these counts handles the unrestricted high-order tail.
