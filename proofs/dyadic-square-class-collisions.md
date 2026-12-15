@@ -43,3 +43,50 @@ $
  R_j=\frac{2^{2^s q^j}+1}{2^{2^s q^{j-1}}+1}
 $
 is nonsquare by the distinct kernels of the two plus terms. Every prime $p\mid R_j$ has exact order $2^{s+1}q^j$: lower orders cancel by lifting, with $p=q$ unavailable since $q$ cannot have an order divisible by $q$ and does not divide the anchor. At least one exact-rank prime therefore occurs to odd valuation. It is either ordinary, with valuation one, or a prime with $p^3\mid R_j$ (in particular a base-2 Wieferich prime). Hence a square witness at a layer with no cubed divisor must coexist with a distinct ordinary prime of exactly the same rank. Also every square witness $p^2\mid R_j$ leaves $R_j/p^2>1$, so $p^2\le R_j/(2^{s+1}q^j+1)$. None of these deductions excludes a square witness coexisting with the required odd valuation.
+
+## Two odd valuations at every nontrivial prime-power rank $4q^j$
+
+For odd $m$ put $A_\sigma(m)=2^m+1+\sigma 2^{(m+1)/2}$ for $\sigma=\pm1$. These coprime factors give the classical [Aurifeuillian split](https://www.ams.org/mcom/2010-79-271/S0025-5718-10-02324-0/S0025-5718-10-02324-0.pdf) of $4^m+1$. Let $q$ be an odd prime, $m=q^{j-1}$, and $\chi=(2/q)$. Form the two quotients
+$
+ C_\sigma=\frac{A_{\sigma\chi}(qm)}{A_\sigma(m)}.
+$
+If $q=5$, divide out the single factor 5 from the quotient it divides. Call the resulting pair the **primitive factors**. They are coprime, and every prime in them has order exactly $4q^j$. **Both primitive factors are nonsquares** for every odd prime $q$ and $j\ge1$ except at $(q,j)=(3,1),(5,1)$; there the pairs are $(13,1)$ and $(41,1)$, respectively. Thus the two odd valuations can be required at each prescribed nonexceptional prime-power rank. For related work on paired odd valuations at a divisor selected from an odd exponent, see [Yi Yu's preprint on Erdős #936](https://zenodo.org/records/24739586).
+
+**Divisibility and ranks.** For odd $m$, $\operatorname{Re}((1+i)^m)=(2/m)2^{(m-1)/2}$, with $(2/m)$ the Jacobi symbol. Consequently $N((1+i)^m-\epsilon)=A_{-\epsilon(2/m)}(m)$ for $\epsilon=\pm1$. Since $X-\epsilon$ divides $X^q-\epsilon$ for odd $q$, the branch norms divide as asserted. The two numerators are odd and differ by a power of two, giving coprimality. Their quotient product is $(4^{q^j}+1)/(4^{q^{j-1}}+1)$. An odd prime $p$ in this quotient has order $4q^\ell$ for some $0\le\ell\le j$; if $\ell<j$ then lifting shows $p=q$. This can happen only for $q=5$, since $4^{q^j}+1\equiv5\pmod q$. For $q=5$, lifting at 5 gives exactly one 5 in the quotient.
+
+**The residue class $q\equiv1\bmod8$.** Write $d=(q+1)/2$, so $d>1$ is odd and $d\equiv1\bmod4$. We show there is a prime $p$ with $2^d\equiv-1\pmod p$ and $(10/p)=-1$. Choose $D\mid d$ as follows:
+
+- If some prime $r\mid d$ has $r\equiv1\bmod4$, choose $D=r$.
+- Otherwise, if $d$ has two distinct prime divisors $r_1,r_2$, choose $D=r_1r_2$.
+- Otherwise $d$ is an even power of a prime $r\equiv3\bmod4$; choose $D=r^2$.
+
+Put $B=\Phi_{2D}(2)=\Phi_D(-2)$, where $\Phi$ denotes the cyclotomic polynomial. Then $B$ is a positive odd divisor of $2^d+1$, and $5\nmid B$ because $2^d\not\equiv-1\pmod5$ for odd $d$. The identity
+$
+ B=\prod_{e\mid D}(1+2^e)^{\mu(D/e)}
+$
+gives $B\equiv3\pmod8$ in the first two cases and $B\equiv1\pmod8$ in the last. Indeed only $e=1$ can contribute nontrivially modulo eight and $3^{-1}\equiv3\bmod8$. Thus $(2/B)$ is $-1,-1,1$, respectively.
+
+For $(5/B)=(B/5)$, use the same product modulo 5. For odd $e$, $1+2^e\equiv1-3^e\pmod5$ is a nonresidue exactly when $e\equiv1\bmod4$. The parity of the number of such divisors with $\mu(D/e)\ne0$ is even, even, odd in the three cases: the relevant divisors are respectively $1,r$; $1,r_1r_2$; and $r^2$. Hence $(5/B)$ is $1,1,-1$, respectively, and always $(10/B)=-1$. Some prime $p\mid B$ therefore has the required two properties.
+
+Now $q=2d-1$ and $q^2\equiv1\pmod{4d}$. Since $2^{2d}\equiv1\pmod p$, the residue of $A_\sigma(k)$ depends only on $k\bmod4d$. At even powers $k=q^{2a}$ it is $3+2\sigma$; at odd powers $k=q^{2a+1}$ it is $3/2-\sigma$, using $2^q\equiv1/2$ and $2^{(q+1)/2}\equiv-1$. Here $\chi=1$. The product of the two consecutive branch values is therefore $5/2\bmod p$ in either branch. It is a nonresidue, as $\left(\frac{5\cdot2^{-1}}p\right)=(10/p)=-1$. This proves $C_\sigma$ is not a square because that product equals $C_\sigma A_\sigma(m)^2$.
+
+**The other residue classes.** The small auxiliary primes below prove nonsquareness by the same product test. If the order of 2 modulo an auxiliary prime is $t$, then $A_\sigma(k)$ depends only on $k\bmod 2t$.
+
+| Condition | Auxiliary prime | Product residues in the two branches |
+|---|---:|---|
+| $q\equiv5,7\bmod8$ | $3$ | Both $2$ |
+| $q\equiv11\bmod24$ | $7$ | Both $6$ |
+| $q\equiv19\bmod24$ | $7$ | Both $5$ |
+
+For the first row evaluate at $k=1,q\bmod8$; for the last two evaluate at $k=1,q\bmod24$. In each row $q^2\equiv1$ modulo the indicated modulus, so the adjacent exponents alternate. Reversing the order of the exponents only interchanges the branch labels when $\chi=-1$. The residues listed are nonresidues and cover all remaining primes $q\ge5$ before removal of 5.
+
+For $q=5,j\ge2$, both $A_\sigma(m)$ and $A_{\sigma\chi}(qm)$ are $1\bmod8$, so the branch quotient after division by 5 is $5\bmod8$ and still nonsquare. The other branch uses the first row of the table.
+
+For $q=3,j\ge2$, the consecutive exponents $3^{j-1},3^j$ alternate between classes $3,1$ modulo 8 and $3,9$ modulo 24. The reference pair of exponents $3,9$ gives
+$
+ A_+(3)A_-(9)=13\cdot481\equiv3\pmod5,\qquad
+ A_-(3)A_+(9)=5\cdot545\equiv8\pmod{13}.
+$
+Both residues are nonresidues, and the classes of the consecutive exponents keep the certificates valid, with branch labels swapped as needed.
+
+**Consequence for square witnesses.** At every nonexceptional rank each primitive factor contains a prime to odd valuation. If an exact-rank prime $p$ is repeated and the layer contains no cubed exact-rank prime, then there are at least **three distinct primes of order $4q^j$**: the Wieferich prime $p$, an ordinary prime in its own factor, and an ordinary prime in the other factor. Even without the no-cube assumption, if $C$ is the primitive factor containing $p$, nonsquareness implies $C/p^2>1$, so $p^2\le C/(4q^j+1)$. This restricts cooccurrence but does not rule it out and does not prove squarefreeness.
