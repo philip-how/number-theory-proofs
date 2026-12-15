@@ -63,3 +63,22 @@ $$
  \ll_{B,a,b}\frac{X}{\log X}+\sqrt{\frac X{\log X}}\,w^{3/2}.
 $$
 This is $o(X)$ when $w=o((X\log X)^{1/3})$, uniformly over all shifts in the menu.
+
+## Power-sized, row-dependent shifts
+
+The arguments also give a uniform statement with a growing menu. On $[X,2X]$, let $B\le X^\tau$ and $w\le X^\beta$, with fixed $\tau,\beta\ge0$. The exceptional set is still $o(X)$ when
+$$
+ 4\beta+3\tau<1
+ \quad\text{for any fixed real slope},\qquad
+ 3\beta+2\tau<1
+ \quad\text{for any fixed rational slope}.
+$$
+In particular, any $B=X^{o(1)}$ is allowed with fixed $\beta<1/4$ or $\beta<1/3$, respectively.
+
+For a real slope, pick a power cutoff $D_0=X^d$ with $\beta<d<(1-3\tau)/4$. The separation threshold can be chosen $L=O(1+\log(2B)/\log\log(3B))=O(\log X/\log\log X)$, by Stirling. The resultant count picks up a factor $O(B^3)$ for the possible shift triples. The general absolute bound
+$$
+ |R_{a,b;\mathbf c}|\le B^{a+b}(a+b+B+1)^{ab}
+$$
+from the preceding note has logarithm $O(D^2\log X)$ at scales $a+b\le D\le 2D_0$. The exceptional dyadic classes therefore give $O_\lambda(L B^3(D_0^4+wD_0^3))=o(X)$ pairs. The large-scale classes give $O_\lambda((LX/\log X)(1+w/D_0))=o(X)$.
+
+For rational $\lambda=a/b$, instead choose $\beta<d<(1-2\tau-\beta)/2$. Now $L'=O_a(1+\log(2B)/\log\log(3B))$ suffices to exclude exact zeros, and the two-hit count picks up a factor $O(B^2)$. The exceptional dyadic classes give $O_{a,b}(L' B^2(w D_0^2+w^2 D_0))=o(X)$, and the large-scale classes give $O_{a,b}((L'X/\log X)(1+w/D_0))=o(X)$. This permits a different choice of nonzero shift at every row without assuming independence or randomness.
