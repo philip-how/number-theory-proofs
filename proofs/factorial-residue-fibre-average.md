@@ -37,3 +37,25 @@ $$
  I\ll M+MX/H+\frac{H^4\log(H+2)}{e\log X}.
 $$
 Choose $H$ comparable to $(eMX)^{1/5}$ if this is at most $X$, and $H$ comparable to $X$ otherwise. This yields $I\ll M+(MX)^{4/5}e^{-1/5}$. Select the largest fibre at each prime and use the prime number theorem to get the displayed mean bound. For fixed $e$ it also gives $F_e(p)\le p^{3/5+\eta}$ on density-one primes for every fixed $\eta>0$, by Markov's inequality.
+
+## Polynomially normalized factorials
+
+The same mean bound, with a constant depending on $P$, holds when the fibre at $p$ consists of $1\le n<p$, $p\nmid P(n)$, for which $n!/P(n)$ equals a prescribed unit modulo $p^e$, for any fixed nonzero $P\in\mathbb Z[z]$. In particular this includes the unit hits at $n!+P(n)$.
+
+Equal normalized factorials at two indices with gap $h$ give the transfer polynomial
+$$
+T_h(z)=P(z)\prod_{i=1}^h(z+i)-P(z+h).
+$$
+For large $h$, let $J$ be the set of nonnegative integer roots of $P$, and divide $T_h$ by the common monic factor $\prod_{b\in J}(z+h-b)$ of both terms. At an authentic unit hit these cancelled factors are units modulo $p$, since they divide $P(n+h)$. The reduced polynomial is
+$$
+P(z)\!\!\prod_{\substack{1\le i\le h\\h-i\notin J}}\!\!(z+i)
+-P_0(z+h),
+\qquad
+P_0(z)=P(z)/\prod_{b\in J}(z-b).
+$$
+
+Fix a small radius $\delta>0$, less than $1/4$ and less than one third the distance from any noninteger root of $P$ to the integers. For all sufficiently large $h$, every root of this reduced polynomial is in a $\delta$-disk about a remaining integer centre $-i$ or a root of $P$. Indeed, outside the disks, for $|z|\le2h$ each surviving product factor has modulus at least $\delta$, and at least $h/2-O_P(1)$ factors have modulus at least $h/4$. Also $P(z)$ is bounded away from zero, whereas $P_0(z+h)=O_P(h^{\deg P})$. For $|z|>2h$, every factor has modulus at least $|z|/2$, and the ratio $P_0(z+h)/P(z)$ is bounded for large $h$. Both cases exclude a root.
+
+For sufficiently large $h,l$, the disks of the reduced $T_h(z)$ and reduced $T_l(z+h)$ are disjoint. Their integer centres are on opposite sides of $-h$. The fixed roots of $P$ are separated from all the shifted centres for large $h$. A shifted root $b-h$ of $P$ is separated from the remaining integer centres: noninteger $b$ by the choice of radius, negative integer $b$ by lying strictly to the left, and nonnegative integer $b$ because that centre was cancelled. Thus the two reduced transfer polynomials have nonzero resultant, with log size $O_P((h+1)(l+1)\log(H+2))$ for $h+l\le H$, by the same root bound and product formula as before. Their leading coefficients are $p$-units for all sufficiently large $p$, so the same resultant valuation argument works after making the first polynomial monic over $\mathbb Z_p$.
+
+Any gap below the fixed threshold for this argument costs $O_P(1)$ consecutive pairs per prime by its bounded-degree transfer polynomial modulo $p$. Each such pair can appear in only two of the consecutive triples. The other short triples are bounded by (1), now with a $P$-dependent constant. This proves the asserted polynomially normalized mean bound.
