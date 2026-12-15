@@ -3,7 +3,7 @@
 Call an odd prime $p$ **Wieferich** if $2^{p-1}\equiv1\bmod p^2$. The assertions below concern *actual* $p^2$ witnesses, not just the size or number of prime factors of odd valuation.
 
 1. For every $\epsilon>0$ and fixed $D$, there is a set of even exponents $n$ of positive natural density on which every prime-square divisor $p^2\mid2^n+1$, if there is one, has $p$ Wieferich, $\operatorname{ord}_p(2)=4d$ with $d>D$, and $p\le2^{\epsilon n}$.
-2. Fix $1/2\le\beta<1$. For each large $X$ there are $X^{1-\beta-o(1)}$ explicitly described exponents $n\in[X,2X]$ on which all possible square witnesses are Wieferich and satisfy
+2. Fix $0<\beta<1$. For each large $X$ there are $X^{1-\beta-o(1)}$ explicitly described exponents $n\in[X,2X]$ on which all possible square witnesses are Wieferich and satisfy
 $$
 p\gg X^\beta,\qquad
 p\le\exp\!\left((e^{-\gamma}\log 2+o(1))\,\frac{n}{\log\log n}\right),
@@ -48,7 +48,7 @@ On that set, every prime-square witness is Wieferich, and its rank parameter $d\
 
 ## 3. Many exponents with growing lower and upper cutoffs
 
-Fix $1/2\le\beta<1$, take $s=\lfloor\beta\log_2 X\rfloor$, and let $B$ be the product of the odd primes up to $y=(\log X)/(\log\log X)$. Use every odd positive $t$ such that $n=2^s Bt\in[X,2X]$. Since $B=X^{o(1)}$, there are $X^{1-\beta-o(1)}$ such exponents. The prime factors of $u=Bt$ are all at most $\max(y,t)<2^{s+1}$ for large $X$, since $t\le 2X/(2^sB)$, $\beta\ge1/2$, and $B$ tends to infinity.
+Fix $0<\beta<1$, take $s=\lfloor\beta\log_2 X\rfloor$, and let $B$ be the product of the odd primes up to $y=(\log X)/(\log\log X)$. Write $T=X/(2^s B)$, so $B=X^{o(1)}$ and $T=X^{1-\beta-o(1)}$. If $\beta\ge1/2$, use every odd $t\in[T,2T]$; then $t<2^{s+1}$ for large $X$ because $B$ tends to infinity. If $\beta<1/2$, fix an integer $k>(1-\beta)/\beta$ and take $t$ to be products of $k$ distinct primes in $[T^{1/k},(2T)^{1/k}]$. These products lie in $[T,2T]$ and the prime number theorem gives $\gg_k T/(\log T)^k$ distinct choices. Their prime factors are all less than $2^{s+1}$ for large $X$. In either case there are $X^{1-\beta-o(1)}$ exponents $n=2^s Bt\in[X,2X]$ in the sense of a lower bound, and every prime factor of $u=Bt$ is less than $2^{s+1}$.
 
 Every prime divisor of $2^n+1$ has $p\equiv1\bmod 2^{s+1}$, so none divides $u$; in particular any square witness must be Wieferich. In addition $p\equiv1\bmod8$ for large $s$, so $2$ is a quadratic residue at $p$ and the order divides $(p-1)/2$. Thus $p\ge2^{s+2}+1\gg X^\beta$. Finally Mertens's product gives
 $$
