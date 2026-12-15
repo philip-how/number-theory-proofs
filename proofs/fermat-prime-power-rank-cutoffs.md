@@ -6,7 +6,7 @@ $$
 $$
 For a sufficiently small fixed $c=c(M,h)>0$, a positive lower relative density of prime $r$ have no such prime below $cMr^h\log r$. This rules out every prime divisor of the indicated rank in that range, including potential Wieferich square witnesses.
 
-For $h=1$ and $8\mid M$, there is a stronger *conditional* statement: under Dedekind GRH the cutoff is $MrK(r)$ for any $K(r)ge1$ with $\log K(r)=o(\log r)$ on a relative density-one set, or $Mr^{1+\eta}$ on a positive lower relative density set for some fixed $\eta>0$. None of the cutoffs excludes all primes at the indicated rank.
+For $h=1$ and any fixed $M$, there is a stronger *conditional* statement: under Dedekind GRH the cutoff is $MrK(r)$ for any $K(r)\ge1$ with $\log K(r)=o(\log r)$ on a relative density-one set, or $Mr^{1+\eta}$ on a positive lower relative density set for some fixed $\eta>0$. None of the cutoffs excludes all primes at the indicated rank.
 
 ## Unconditional proof
 
@@ -57,11 +57,18 @@ The ordinary prime product in $V_a(z)$ costs $1/\log X$, and the large-prime pro
 
 ## A polynomial cutoff under Dedekind GRH when $h=1$
 
-Assume $8\mid M$ and write $p=Ma r+1$. Exact order $Mr$ makes 2 an $a$-th power modulo $p$. For a squarefree divisor $d$ of $r$, these primes split completely in
+Write $p=Ma r+1$ with arbitrary fixed $M$. Exact order $Mr$ makes 2 an $a$-th power modulo $p$. For odd squarefree sieve divisors $d$ of $r$, these primes split completely in
 $$
  L_{a,d}=\mathbb Q(\zeta_{Mad},2^{1/a}).
 $$
-The degree is $\delta_a\varphi(Mad)$ with $\delta_a=a/\gcd(a,2)$. Indeed the radical extension over the cyclotomic base is cyclic of degree $\delta_a$ dividing $a$; its base contains $2^{1/(a/\delta_a)}$. An abelian extension of $\mathbb Q$ cannot contain $\mathbb Q(2^{1/j})$ for $j>2$, since this latter field is real and not normal. And $\sqrt2$ is present in the cyclotomic base, giving the degree in the even case.
+The degree is $\delta_a\varphi(Mad)$ with
+$
+ \delta_a=\begin{cases}
+ a/2,&2\mid a\text{ and }8\mid Ma,\\
+ a,&\text{otherwise}.
+ \end{cases}
+$
+Indeed the radical extension over the cyclotomic base is cyclic of degree $\delta_a$ dividing $a$; its base contains $2^{1/(a/\delta_a)}$. An abelian extension of $\mathbb Q$ cannot contain $\mathbb Q(2^{1/j})$ for $j>2$, since this latter field is real and not normal. The quadratic field $\mathbb Q(\sqrt2)$ has conductor 8, so it is present in the cyclotomic base exactly when $8\mid Mad$, equivalent to $8\mid Ma$ for odd $d$. Thus the radical degree is independent of $d$ in this sieve and is always at least $a/2$. Omitting the single sieve prime 2 changes only an absolute factor in the estimates below. This treatment includes the two smallest dyadic ranks $M=2,4$.
 
 The GRH prime ideal theorem, divided by the degree, counts split primes in $[MaX+1,2MaX+1]$ with main term the logarithmic-integral difference divided by $\delta_a\varphi(Mad)$ and error $O_M(\sqrt{aX}\log^2X)$, uniformly for $d,a$ up to fixed powers of $X$. In detail, prime ideals of higher residue degree contribute $O(\sqrt{aX}\log^2X)$ after division, and the logarithm of the root discriminant is $O_M(\log(2ad))$ by the cyclotomic and radical discriminant bounds. The relative local sieve density is $\varphi(Ma)/\varphi(Mad)$, of dimension one. For a prime $q$, it is $1/q$ when $q\mid Ma$ and $1/(q-1)$ otherwise. Accordingly $(1-g(q))/(1-1/q)=1+O(q^{-2})$ at the primes outside $Ma$, uniformly in $a$.
 
