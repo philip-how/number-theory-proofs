@@ -216,3 +216,23 @@ $$
 Indeed $F_0,\ldots,F_{11}$ are squarefree by their [known complete factorizations](https://maths-people.anu.edu.au/~brent/pd/rpb161.pdf), so their counts in (3) are disjoint by dyadic rank. In addition, all sufficiently large Fermat seeds themselves would have repeated prime factors, each of a different exact dyadic rank $2^{s+1}$. When $s\le(\log\log X)/\log2-O(1)$ these primes are at most $X$ by $p\le\sqrt{F_s}$, giving the last summand, disjoint from the twelve prime-odd-rank counts. No known unconditional upper bound of the needed size is used.
 
 There is also a branching obstruction without a counting limit. If the full sequence is eventually nonsquarefree, every sufficiently large Wieferich prime $q$ has, for each squarefree seed $F_s$, a distinct larger Wieferich child of order $2^{s+1}q$ by the same prime-row argument. The exact order determines both the parent prime and the label $s$. Thus the exact-order graph on the Wieferich primes contains a full infinite rooted tree with at least twelve children per vertex. This implication is about Wieferich vertices and does not follow from, or contradict, ordinary prime-chain estimates. It is a necessary condition for eventual nonsquarefreeness, not a proof that it cannot occur.
+
+## A direct Wieferich-count obstruction at scale $\log X/\log\log X$
+
+The prime rows themselves give a stronger numerical consequence than the nested source count above. Let $W(X)$ count all base-2 Wieferich primes up to $X$. If $2^n+1$ is squarefree only finitely often, then
+$
+ \liminf_{X\to\infty}\frac{W(X)\log\log X}{\log X}
+ \ \ge\ \frac{5-2^{-10}}{\log 2}.
+$
+In particular a subsequence of $X$'s with a strictly smaller normalized count suffices for infinitely many squarefree values. This is an implication, not a claimed lower bound for the actual Wieferich count without the hypothesis.
+
+Fix a squarefree $F_s=2^{2^s}+1$ and an odd prime $q\nmid F_s$. For an odd prime $p\mid2^{2^s q}+1$, its order is either $2^{s+1}$ or $2^{s+1}q$. In the first case $p\mid F_s$, and lifting the exponent gives valuation $v_p(F_s)+v_p(q)=1$. In the second case $p\ne q$ and any repeated factor is base-2 Wieferich: the order divides $p-1$, and modulo $p^2$ the same power of $2$ is $1$, so $2^{p-1}\equiv1\bmod p^2$. Thus each sufficiently large prime parameter $q$ supplies a distinct $p$ of exact order $2^{s+1}q$ under the eventual nonsquarefreeness hypothesis. The size bound $p\le\sqrt{2^{2^s q}+1}$ places this witness at most $X$ for $q\le2^{1-s}\log X/\log 2-O_s(1)$.
+
+At $s=1$ use instead the coprime odd factors
+$
+ 2^{2q}+1=
+ (2^q+1-2^{(q+1)/2})(2^q+1+2^{(q+1)/2}).
+$
+Their difference is a power of two, so a square witness divides one factor to depth two and is at most $2^{q/2+O(1)}$. This improves the $s=1$ range for $q$ by a factor of two. The prime number theorem counts these $q$'s, and the exact order distinguishes all pairs $(s,q)$. Summing over the twelve known squarefree anchors $s=0,\ldots,11$ gives $\sum_{s=0}^{11}2^{1-s}+1=5-2^{-10}$.
+
+There is a further conditional consequence: assuming the $abc$ conjecture, eventual nonsquarefreeness would force the normalized count above to tend to infinity. Indeed, for $N=2^{2^s q}+1$, $abc$ applied to $2^{2^s q}+1=N$ gives $N\ll_\tau (2\operatorname{rad}(N))^{1+\tau}$ for every fixed $\tau>0$. A squared factor $p$ obeys $\operatorname{rad}(N)\le N/p$, so $p\ll_\tau N^{\tau/(1+\tau)}$. With a single fixed squarefree anchor, taking $\tau$ arbitrarily small puts all witnesses for $q\le A\log X$ below $X$ for any prescribed fixed $A$. Neither estimate supplies an unconditional upper bound on Wieferich primes.
