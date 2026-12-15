@@ -1,0 +1,60 @@
+# Prime divisors near rational factorial indices
+
+Fix integers $k\ge3$ and $1\le j<k$ with $2j\ne k$, and a fixed polynomial $P\in\mathbb Z[T]$. Write $D=\varphi(k)$. For primes $p\asymp X$, $p\equiv1\bmod k$, put $m=(p-1)/k$. For $0\le H=o(X)$, the number of pairs $(p,h)$ such that
+$
+|h|\le H,\qquad p\mid (jm+h)!+P(jm+h)
+$
+is $O_{k,P}(X^{1-1/D}(H+1)^2)$. In particular, if $H=o(X^{1/(2D)})$, almost every row $n\asymp X$ has no such prime divisor with $n=j(p-1)/k+h$, and hence no prime-square divisor of this form. The split-prime condition and the nonmiddle condition matter. This is a restricted corridor bound, not a solution to the shifted-factorial cases of Erdős #1102.
+
+## Eliminating the first factorial
+
+Let $K=\mathbb Q(\zeta_k)$, and fix a prime $\mathfrak p$ over $p$. Let $\chi$ be the character of order $k$ on $\mathbb F_p^\times$ whose reduction at $\mathfrak p$ is $x^m$. Put
+$
+ f_i=(im)!,\qquad U_i=J(\bar\chi^i,\bar\chi)\quad(1\le i\le k-2),\qquad
+ C_l=\prod_{i<l}U_i .
+$
+Each $U_i$ is an algebraic integer and $U_i\bar U_i=p$, by the usual Gauss-sum identity for Jacobi sums (see, for example, [Koblitz, §2](https://www.cambridge.org/core/services/aop-cambridge-core/content/view/800A4343A2955C7D446B69063EB07BFC/S0008439500005786a.pdf/jacobi-sums-irreducible-zeta-polynomials-and-cryptography.pdf)) (all three multiplicative characters involved are nontrivial).
+
+At $\mathfrak p$, expand $x^{(k-i)m}(1-x)^{(k-1)m}$. Only the exponent $p-1$ contributes to the sum over $x$; its binomial index is $im$. Since $\binom{p-1-m}{im}\equiv(-1)^{im}\binom{(i+1)m}{im}$, this gives
+$
+ U_i\equiv-\frac{f_{i+1}}{f_i f_1},\qquad
+ f_j\equiv(-1)^{j-1}f_1^j C_j.
+$
+Complementary Wilson gives $f_1f_{k-1}\equiv(-1)^{m+1}$. Eliminate $f_1^k$ to get
+$
+ f_j^k C_{k-1}^j\equiv\epsilon C_j^k,\qquad \epsilon\in\{1,-1\}.
+$
+For $h\ge0$, put $S_h=\prod_{a=1}^h(a-j/k)$; for $h<0$ take the reciprocal of $\prod_{a=h+1}^0(a-j/k)$. Since $n=jm+h$ lies strictly between $0$ and $p$ when $X$ is large, these factors are $p$-units in the stated range, and $n!\equiv f_j S_h\bmod p$. At a hit, $P(h-j/k)$ is nonzero modulo $p$, and
+$
+ f_j\equiv\lambda=-P(h-j/k)/S_h,\qquad
+ \lambda^k C_{k-1}^j-\epsilon C_j^k\equiv0\pmod{\mathfrak p}.
+$
+The numerator and denominator of $\lambda$ have log heights $O_{k,P}((|h|+1)\log(|h|+2))$.
+
+## A polynomial from the split Jacobi ideals
+
+Each $U_i$ has valuation $0$ or $1$ at each prime over $p$, and its support relative to $\mathfrak p$ depends only on $k,i$. Indeed for $\sigma_a(\zeta_k)=\zeta_k^a$, take $a\in[1,k-1]$ coprime to $k$ and let $r\in[1,k-1]$ be the residue of $ai$. The same sum now uses exponents $(k-r)m,(k-a)m$ and is nonzero modulo $\mathfrak p$ exactly when $r+a<k$. Equality is impossible since $i+1<k$. The nonzero coefficient is a binomial coefficient with top below $p$. The support has $D/2$ places by complex conjugation, and excludes $\mathfrak p$ itself.
+
+Choose an integral ideal $\mathfrak a$ from a fixed finite set of ideal-class representatives so that $\mathfrak p\mathfrak a=(\alpha)$. Discard the finitely many primes dividing the norms of these representatives. By multiplying $\alpha$ by a unit using a fundamental domain of the logarithmic unit lattice, arrange that each $|\sigma(\alpha)|\asymp_k p^{1/D}$. Use a fixed integral basis containing $1$ first, and write the coordinates of $\alpha$ as $x=(x_1,\ldots,x_D)$, with $|x_i|\ll_k X^{1/D}$.
+
+For each $U_i$, divide by the monomial in the conjugates of $\alpha$ corresponding to its $D/2$ ideal factors. The quotient has a fixed fractional ideal, the inverse of the product of the corresponding conjugates of $\mathfrak a$. This ideal is principal whenever the class representative occurs, because this quotient is an actual element. After choosing its generator once, the remaining unit ranges over a finite set: compare all the absolute values $|\sigma(U_i)|=\sqrt p$ with the balanced monomial. Thus there are finitely many possible coefficients in these monomial representations of the $U_i$, depending only on $k$.
+
+For each of those finite choices, replace the $U_i$ in $\lambda^k C_{k-1}^j-\epsilon C_j^k$ by their conjugate-coordinate monomials. Cancel their common monomial, which is a unit at $\mathfrak p$ because none of the Jacobi supports contains $\mathfrak p$. The difference of the two total degrees is $(D/2)(2j-k)$, up to the order of subtraction, so it is nonzero. After cancellation the binomial does not vanish identically on any of the hyperplanes $\sigma(\alpha)=0$: at least one monomial survives, and if both survive their degrees are different. This uses that the conjugate linear forms are independent, as given by the nonsingular embedding matrix of the basis.
+
+Clear denominators and take the polynomial norm from $K$ to $\mathbb Q$, obtaining $G(x)\in\mathbb Z[x]$. Every conjugate permutes the coordinate hyperplanes, so $G$ is coprime over $\overline{\mathbb Q}$ to $F(x)=N_{K/\mathbb Q}(\alpha)=\prod_\sigma\sigma(\alpha)$. At a hit both $F(x)$ and $G(x)$ are divisible by $p$. The degrees are bounded in terms of $k$, and coefficient log heights are $O_{k,P}((|h|+1)\log(|h|+2))$.
+
+## Counting by a resultant
+
+The choice of the first basis vector makes $F(x)$ monic in $x_1$. The resultant
+$
+ R(x_2,\ldots,x_D)=\operatorname{Res}_{x_1}(F,G)
+$
+is nonzero, has bounded degree, and has the same order of log height by its determinant expression. Write $B\asymp_k X^{1/D}$ for the coordinate bound. If $R(x_2,\ldots,x_D)\ne0$, it has at most $O_{k,P}(1+(|h|+1)\log(|h|+2)/\log X)$ prime divisors $p\asymp X$. For any such $p$, monicity of $F$ gives at most $D$ possible $x_1\bmod p$, with at most one representative of each residue in the coordinate interval for large $X$. If $R=0$, the bounded-degree zero count gives $O_k(B^{D-2})$ tuples of the last $D-1$ coordinates. For these tuples there are $O_k(B)$ choices of $x_1$, and at most $O_k(1)$ prime divisors $p\asymp X$ of nonzero $F(x)$. The zero element $\alpha=0$ does not occur in an authentic hit.
+
+Consequently for each fixed offset the count is
+$
+O_{k,P}\left(X^{1-1/D}\left[1+\frac{(|h|+1)\log(|h|+2)}{\log X}\right]\right).
+$
+Summing over $h$ gives the claimed bound. A finite list of rational slopes or fixed polynomials can be handled by adding the respective bounds, with the appropriate split congruence for each slope.
+
+There is no control here of primes outside these bands or of the extra $p$-adic digit that decides square divisibility at a tame hit.
