@@ -1,0 +1,83 @@
+# A growing square-divisor sieve around a squarefree anchor
+
+Fix an integer base $b\ge2$ and a nonempty finite menu of positive shifts $c$ coprime to $b$. Suppose $b^{n_0}+c$ is squarefree for every shift at one fixed positive exponent $n_0$. Let
+$$
+ Y=o\bigl((\log X)^2(\log\log X)^2\bigr).
+$$
+There are $X^{1-o(1)}$ exponents $X/2<n\le X$ with both properties:
+- For each shift, no prime $p\le Y$ divides $b^n+c$ except for the fixed primes dividing its anchor $b^{n_0}+c$. These fixed primes continue to have valuation one.
+- For each shift, no ordinary prime $p\le X^{1-o(1)}$ has $p^2\mid b^n+c$. Here ordinary means $p\nmid b$ and $b^{p-1}\not\equiv1\bmod p^2$. The cutoff is a single number depending on $X$ and the fixed menu, not on the selected row.
+
+For example, the anchor for $2^n+3$ is $n_0=1$ and the sole allowed small prime is $5$. The first assertion excludes small Wieferich square witnesses too. A larger Wieferich or ordinary witness can still occur.
+
+## Compressing the tame congruences
+
+By padding $Y$ upward, assume $Y\ge(\log X)^{1.9}$. Set
+$$
+ g=\frac{Y}{(\log X)^2(\log\log X)^2},\qquad
+ y=g^{1/3}\log X,\qquad
+ M=\prod_{q\le y}q^{\lfloor\log Y/\log q\rfloor}
+$$
+where $q$ is prime. Then $\log y\asymp\log\log X$, $Y<y^3$, and $\log M=o(\log X)$: the first and second powers cost at most $2\vartheta(y)$, and higher powers cost $O(Y^{1/3}\log Y)$. Work on $n=n_0+Mk$ in the target interval. The interval of integers $k$ has length $L\asymp X/M$.
+
+For $p\le Y$ with $p\nmid b$, write $t=\operatorname{ord}_p(b)$ and $s=t/(t,M)$. If $s=1$, then $b^n\equiv b^{n_0}\bmod p$. For primes dividing an anchor, $M$ also contains their fixed orders modulo $p^2$ once $X$ is sufficiently large. Thus they keep exactly their prescribed small-prime valuation, and we may omit them from the sieving conditions. If $p\mid b$, none of the shifted values is divisible by $p$.
+
+Every possible tame hit $p\mid b^n+c$ with $s>1$ gives one residue of $k\bmod s$ and satisfies
+$$
+ p\mid b^{n_0s}-(-c)^s.
+$$
+The bad residues of $k\bmod s$ may be replaced by the weaker conditions modulo just one of the prime factors of $s$. All of those prime factors exceed $y$, and $s\le Y<y^3$. Thus the labels to which we assign each bad residue have three cases:
+1. $s=q$, label $q$;
+2. $s=q^2$, label $q$;
+3. $s=qr$ for distinct $q>r>y$, label the larger prime $q$.
+
+For each prime label $q$ let $r_q$ be the number of distinct forbidden residues produced across the menu and write $w_q=r_q/q$. We prove
+$$
+ \max_q w_q=o(1),\qquad
+ \Lambda:=\sum_q w_q
+ =O\left(\frac{\sqrt Y}{(\log y)^2}+\frac{Y}{y(\log y)^3}
+               +\frac{Y}{y^2\log y}\right)+o(1).
+ \tag{1}
+$$
+
+In the single-factor case the nonzero integer $b^{n_0q}-(-c)^q$ has logarithmic absolute value $O(q)$, and its relevant prime factors exceed $q$. Hence this label receives $O(q/\log y)$ residues. It also receives at most $O(Y/(q\log Y))$ residues for $q\le Y^{3/4}$, by Brun–Titchmarsh for $p\equiv1\bmod q$. This gives a per-label bound $w_q\ll\min(1/\log y,Y/(q^2\log Y))$ in that range. Summing over prime $q$ split at $\sqrt Y$ gives $O(\sqrt Y/(\log y)^2)$. Above $Y^{3/4}$ use $w_q\ll Y/q^2$, which gives the smaller contribution $O(Y^{1/4}/\log Y)$. This last contribution is not needed if one instead notes that $s=q$ and $q>Y^{3/4}$ imply $p=kq+1$ with $k\le Y^{1/4}$; for (1) it may simply be absorbed in its first term. The square-label case gives $w_q\ll Y/q^3$ and the third term of (1).
+
+In the two-distinct-factor case $p=kqr+1$, with $r$ prime and
+$$
+ k\le \frac{Y}{qy},\qquad y<r\le \min(q,Y/(kq)).
+$$
+The two-linear-form upper sieve gives $O(f(kq)\min(q,Y/(kq))/\log^2 y)$ choices for each $k$, where $f(v)=\prod_{\ell\mid v,\,\ell>2}(\ell-1)/(\ell-2)$. This estimate is uniform: for an even multiplier, one sieves the two linear forms with two local roots away from primes dividing the multiplier and one there; the standard Selberg upper sieve at a fixed power of the interval length yields the stated singular factor. For an odd multiplier, the target is even for odd $r$ and there are no large prime pairs. Since $\sum_{k\le T} f(k)\ll T$ by expansion over squarefree divisors, splitting at $k=Y/q^2$ and partial summation give
+$$
+ r_q\ll \frac{Y}{q\log^2 y}(1+\log(q/y)).
+$$
+The factor $f(q)$ is bounded and has been absorbed. Summing $w_q$ over prime labels via dyadic intervals gives $O(Y/(y\log^3y))$. The maximum in the distinct-factor case is $O(Y/(y^2\log^2y))$; the two other maxima tend to zero as well. Summing over a fixed shift menu changes only the constants. This proves (1), and in particular $\Lambda\log Y=o(\log X)$.
+
+## Many rows survive the small-prime test
+
+Let $\rho=\prod_q(1-w_q)\ge\exp(-2\Lambda)$ for sufficiently large $X$. The CRT gives the expected product main term for simultaneous forbidden conditions at distinct labels, with absolute interval-count error at most $\prod r_q$ in an intersection. Use an odd lower Bonferroni truncation of depth $R=O(\Lambda+\log\log X)$, with a sufficiently large implied constant. By the elementary symmetric sum bound $e_j(w)\le\Lambda^j/j!$, the missing main-term tail is at most $\rho/4$. The sum of the absolute CRT errors is at most $(1+\sum r_q)^{O(R)}=X^{o(1)}$: each prime and shift contributes at most one forbidden residue, so $\sum r_q=O(Y)$. Thus at least $(3/4)L\rho-X^{o(1)}$ rows survive, a quantity of order $X^{1-o(1)}$.
+
+## Keeping a nearly linear ordinary cutoff
+
+For an ordinary prime $p>Y$, the period modulo $p^2$ is $pt$. Since $p\nmid M$, an actual square hit would select one $k$ class modulo $ps$. When this class is intersected with the small-prime sieve, a label $q$ dividing $s$ either makes the class impossible, or drops one factor $(1-w_q)$ from the sieve product; no label equals $p$. The inflated product is at most
+$$
+ \rho\prod_{q\mid s}(1-w_q)^{-1}\le \rho\,s^\zeta,\qquad
+ \zeta=O(1/\log y).
+$$
+Use the corresponding even upper Bonferroni truncation: its errors are bounded by the same $X^{o(1)}$, uniformly in the imposed residue class modulo $ps$. Thus the number of already surviving rows with such a square hit is
+$$
+ O(L\rho\,s^\zeta/(ps))+X^{o(1)}. \tag{2}
+$$
+
+For primes in a dyadic interval $[P,2P]$ and $s\in[S,2S]$, the number of eligible primes is
+$$
+ O\left(\frac{\min(P,S^2)}{\log P}\right).
+$$
+Indeed they divide the product of the nonzero integers $b^{n_0s}-(-c)^s$ for those $s$, whose logarithmic absolute value is $O(S^2)$, and there are only $O(P/\log P)$ primes in the interval. Summing the weight $1/(ps^{1-\zeta})$, first on either side of $S=\sqrt P$ and then over $P>Y$, gives
+$$
+ O\left(Y^{-(1-\zeta)/2}/\log Y\right)=o(1).
+$$
+Apply (2) for $p\le X^{1/4}$: its summed main term is $o(L\rho)$ and the summed absolute error is $X^{1/4+o(1)}=o(L\rho)$. For larger primes the unrestricted progression count is at most $L/(ps)+1$ per hit class. The same eligible-prime bound with $\zeta=0$ makes the sum of these main terms $o(L\rho)$, since $\rho=X^{-o(1)}$. The floors cost $O(\pi(Z))=o(L\rho)$ if
+$$
+ Z=\frac{X}{M\,e^{3\Lambda}(\log X)^2}=X^{1-o(1)}.
+$$
+This leaves order $L\rho=X^{1-o(1)}$ rows with both claimed properties.
