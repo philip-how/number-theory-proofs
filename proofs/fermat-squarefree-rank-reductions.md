@@ -250,3 +250,43 @@ Apply the [Vahlen–Capelli binomial criterion](https://doi.org/10.1017/S0004972
 In that case set $U=2^{(a-1)/2}X^{L/2}$. Then $P=(2U^2-2U+1)(2U^2+2U+1)$. Every root $u$ of either quadratic generates $\mathbb Q(i)$ and has $v_{1+i}(u)=-1$. A root $x$ of the corresponding factor in $X$ satisfies $x^{L/2}=u/2^{(a-1)/2}$, so its valuation in a local extension of $\mathbb Q(i)$ has denominator $L/2$, since $(a,L)=1$. Its local ramification index is therefore at least $L/2$. As $\mathbb Q(x)$ contains $u$, its degree is at least $L$, which proves irreducibility of each factor.
 
 Distinct reduced triples $(s,a,L)$ also give pairwise coprime polynomials in the same variable $X$. A shared root would have modulus $2^{-a/L}$, forcing the reduced fractions $a/L$ to agree, and hence $a,L$ to agree. Dividing the root by this modulus would then make two powers of distinct dyadic orders equal to $-1$, impossible since one exponent is an even multiple of the other. Thus taking a product of finitely many distinct progression polynomials cannot create additional splitting. The fixed Fermat anchor is a constant divisor upon specialization and does not change this polynomial statement.
+
+## A fixed r-adic law for the complete residual profile
+
+Fix a dyadic color $s\ge0$ and an odd prime $r\nmid F_s$, where $F_s=2^{2^s}+1$. Put $A=-2^{2^s}$ and consider the pure-rank layers $B_j=\Phi_{r^j}(A)$, $j\ge1$. All prime factors $p_i$ of $B_j$ have order $2^{s+1}r^j$ for the base $2$. In fact $\operatorname{ord}_{p_i}(A)=r^j$: a cyclotomic prime could fail this only if it were $r$, excluded by $r\nmid A-1$. This gives the stated order for $2$ by taking the odd $r^j$-th power of $A$ and using minimality. Write
+$$
+ B_j=\prod_i p_i^{e_i},\qquad p_i=1+r^j h_i,
+ \qquad \omega=\operatorname{Teich}_r(A),\quad K=\frac{\omega}{\omega-1}.
+$$
+Here $\omega$ is the $(r-1)$-st root of unity congruent to $A$ modulo $r$, and $\omega\ne1$. At every level,
+$$
+ \sum_i e_i h_i\equiv K\,\frac{\log(A^{r-1})}{r}\pmod{r^j},
+$$
+where $\log$ is the $r$-adic logarithm. In particular if $r$ is base-2 non-Wieferich, every pure-rank layer contains a factor with $v_r(p_i-1)=j$ and $r\nmid e_i$.
+
+**Proof.** Put $z=r^j$ and $\lambda=\log(A/\omega)/r\in\mathbb Z_r$. With $U=A^{r^{j-1}}=\omega\exp(\lambda z)$ one has
+$$
+ B_j=\frac{U^r-1}{U-1},\qquad
+ B_j-1=\frac{U(U^{r-1}-1)}{U-1}.
+$$
+Since $U\equiv\omega\bmod z$, and $(U^{r-1}-1)/z\equiv (r-1)\lambda\bmod z$, this gives $(B_j-1)/z\equiv K\log(A^{r-1})/r\bmod z$. The product factorization gives $(B_j-1)/z\equiv\sum_i e_i h_i$ modulo $z$. Its residue modulo $r$ is nonzero for ordinary $r$ because $A^{r-1}=2^{2^s(r-1)}$.
+
+Equivalently, put $h_i=2^{s+1}k_i$ to use the normalized residuals $k_i=(p_i-1)/(2^{s+1}r^j)$. Their weighted sum is congruent to
+$$
+ \sum_i e_i k_i\equiv K\,\frac{\log(2^{r-1})}{2r}\pmod{r^j}.
+$$
+For two colors with distinct $\omega$ values, the two constants on the right have difference of valuation exactly $v_r(2^{r-1}-1)-1$: the difference of the two $K$ values is a unit. Consequently above that level the full normalized residual profiles, with multiplicities, cannot agree. This says nothing about equality of a selected square witness alone, because its companions also contribute.
+
+For a second-order version write $S_d=\sum_i e_i h_i^d$. Taking logarithms gives the exact convergent identity
+$$
+ \sum_{d\ge1}\frac{(-1)^{d-1}}{d}z^d S_d
+ =\log(1+K(\exp(r\lambda z)-1))
+       -\log(1+K(\exp(\lambda z)-1)).
+$$
+For $r\ge5$, keeping the first two powers and dividing by $z$ yields
+$$
+ S_1-\frac{z}{2}S_2
+ \equiv (r-1)K\lambda+\frac{z}{2}(r^2-1)K(1-K)\lambda^2
+ \pmod{z^2}.
+$$
+The discarded log and exponential terms are divisible by $z^3$ before division (use the standard valuations of $d$ and $d!$ for $d\ge3$). These moment identities restrict the complete prime factor profile, not the squarefreeness of the layer.
