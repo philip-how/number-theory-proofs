@@ -35,16 +35,19 @@ Suppose an odd prime $\ell$ divides $L/d$. After absorbing a unit power into an 
 $$
 \gamma^\ell=\eta\alpha^{-r},\qquad 0\le r<\ell.
 $$
-Put $t=2^{L/\ell}$, $T=t^\ell=2^L$, and $\sigma=(-1)^r$. The two dyadic embeddings send $y\sqrt K$ to $\pm s_0$, with
-$s_0=\sqrt{1+4T^2}=1+2T^2+O(T^4)$ in $\mathbb Z_2$, where the error is divisible by $T^4$. For instance this follows by writing $s_0=1+2z$ and solving $z+z^2=T^2$ with $z$ even. As $x=2T$, the two embeddings give
+Put $t=2^{L/\ell}$, $T=t^\ell=2^L$, and $\sigma=(-1)^r$. Let $B=\operatorname{Tr}\gamma$ and $N=\mathrm N\gamma=\sigma t$. Write $U_j(B,N)$ for the power-sum polynomials given by $U_0=2$, $U_1=B$, and $U_j=BU_{j-1}-NU_{j-2}$. Then $U_\ell(B,N)=\operatorname{Tr}(\eta\alpha^{-r})$.
+
+The trace and norm of $\alpha^{-1}$ are $-4T$ and $-1$. Its even power traces are $2\bmod 2T^2$ and the odd power trace at exponent $i$ is $-4iT\bmod 2T^2$, by the recurrence. For $r\ge1$ take half the sum of its traces at exponents $r,r-1$; for $r=0$ use $\operatorname{Tr}\eta$ directly. This yields
 $$
-\gamma_+^\ell\equiv1+(1-2r)T\pmod{T^2},\qquad
-(\gamma_-/t)^\ell\equiv\sigma\big(1+(2r-1)T\big)\pmod{T^2}.
+U_\ell(B,N)\equiv1+(1-2r+\sigma)T\pmod{T^2}.
 $$
-Here the second embedding has valuation $v_2(\gamma_-)=v_2(t)$, since $\eta_-/T=1-T+O(T^3)$. Taking a power coprime to $2$ is an automorphism of the units modulo $T^2$. Taking the two roots and adding yields the integer congruence
+On the other hand, for $B_0=1+\sigma t$ the two roots defining the power sum are $1,\sigma t$, so $U_\ell(B_0,N)=1+\sigma T$. Since $N$ is even, $U_\ell(B,N)\equiv B^\ell\bmod2$, so $B$ is odd. The divided difference of $U_\ell$ in its first variable at the odd integers $B,B_0$ is also odd, reducing to the divided difference of $B^\ell$. Hence $T\mid B-B_0$. Taylor expansion modulo $T^2$ uses the derivative at $B_0$,
 $$
-\ell\operatorname{Tr}\gamma\equiv
-Y:=\ell(1+\sigma t)+(1-2r)(1-\sigma t)T\pmod{T^2}. \tag{1}
+\frac{\partial U_\ell}{\partial B}(B_0,N)=\ell\frac{1-\sigma T}{1-\sigma t},
+$$
+as follows by differentiating the two roots at fixed norm. Multiplying by $1-\sigma t$ gives the integer congruence
+$$
+\ell B\equiv Y:=\ell(1+\sigma t)+(1-2r)(1-\sigma t)T\pmod{T^2}. \tag{1}
 $$
 
 At the real embeddings, $|\operatorname{Tr}\gamma|<6t^{\max(1,r)}$. For $r=0$ the two roots are positive and have magnitudes less than $2t,1$. For $r\ge1$ the first has magnitude less than $1$, and the second is bounded by $(5T)^{r/\ell}\le5t^r$, using $4T<\alpha<5T$. For $L\ge7$, this makes (1) an equality: dividing $|\ell\operatorname{Tr}\gamma-Y|$ by $T^2$ gives an upper bound
@@ -80,4 +83,4 @@ m^2\ll h_F\log\alpha\ll \sqrt K\log(2K).
 $$
 If $K\ge m^5$ the asserted lower bound is immediate; otherwise use $\log(2K)\ll\log m$. This gives the upper bound on every square-divisor root.
 
-[Yi Yu's December 2026 preprint](https://doi.org/10.5281/zenodo.24804037) studies the same ideal and proves the 2-primary conclusion and a conditional bound when an odd-order defect occurs. The odd-primary congruence above rules out that defect. This proof note makes no claim about the priority of results beyond that comparison.
+[Mollin (1999)](https://geodesic.mathdoc.fr/articles/10.1017/S0017089599970799/) gives related cyclic class-group results for real quadratic orders; the order in a nonmaximal order need not survive in the maximal order. [Yi Yu's December 2026 preprint](https://doi.org/10.5281/zenodo.24804037) studies the same ideal and proves the 2-primary conclusion and a conditional bound when an odd-order defect occurs. The odd-primary congruence above rules out that defect. This proof note makes no claim about the priority of results beyond that comparison.
