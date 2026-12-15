@@ -58,3 +58,22 @@ $$
 \log y\sim\log\log n.
 $$
 Insert this into the primitive layer bound from Section 1 to obtain the asserted upper cutoff.
+
+## 4. Nearly linear many exponents with a growing rank cutoff
+
+There is also a version where the number of retained exponents is $X/(\log X)^{o(1)+c\delta}$ from below, with fixed $\delta=31/32$ and any $0<c<1/(2\delta)$. Put $y=c\log\log X$, and let $D\to\infty$ with $\log D=o(\log y)$. The retained exponents $n\in[X,2X]$ have the form $n=16u$. All possible square witnesses have $\operatorname{ord}_p(2)=32d$ with $d>D$, are Wieferich, and satisfy
+$$
+ p\le \exp\!\left(O\!\left(n\left(\frac{\log D}{\log y}\right)^\delta\right)\right).
+$$
+
+To prove this, let $B$ be the product of primes $D<q\le y$ with $q\not\equiv1\bmod64$, and take $u=Bt$, $t$ odd. Every divisor $p$ of $2^{16u}+1$ has rank $32d$; as $2$ is a square modulo such a prime, $p\equiv1\bmod64$. Therefore $p\nmid B$. For every prime $p$ of rank $32d$, sieve out multiples of $p d/\gcd(d,B)$ among the $t$. The surviving $u$ have $\gcd(u,2^{16u}+1)=1$, so no non-Wieferich square can occur. Also require $t$ to be coprime to the odd primes up to $D$. A remaining square's rank parameter is then $d>D$, since the rank-$32$ layer $2^{16}+1=65537$ is prime.
+
+Here are uniform bounds for the growing sieve. At each fixed $d$, the product of the primes of rank $32d$ divides $2^{16d}+1$. They are $1\bmod64d$. Their number is $O(d/\log(2d))$, and in increasing order the $j$-th is at least $64dj+1$. Thus their sum of reciprocals with weight $1/d$ is $O(\log(2d)/d^2)$. Using $\gcd(d,B)=\sum_{b\mid d,\,b\mid B}\varphi(b)$, the sum of reciprocals of the sieve moduli is at most
+$$
+ O\left(\sum_{b\mid B}\frac{\varphi(b)(1+\log b)}{b^2}\right)
+ \ \ll\ \prod_{q\mid B}(1+1/q)\left(1+\sum_{q\mid B}\frac{\log q}{q}\right)
+ \ \ll\ (\log y)^{1+\delta}.
+$$
+The last step uses the prime number theorem and Mertens in the fixed residue classes modulo $64$. By Harris's inequality the finite sieve has Haar survival at least $\exp(-C(\log y)^{1+\delta})$, including the extra small-prime exclusions.
+
+Keep first the ranks $d\le R=c_0\sqrt{\log X}$ for a sufficiently small fixed $c_0>0$. The logarithm of the product of these moduli is $O(R^2+D)$, since each $d$ contributes $O(d)$ by the same prime-product and count bounds. The period is at most $X^{1/4}$ with this choice. Hence the Haar estimate counts actual $t$ in the required interval of length $X/(16B)$, up to a negligible period error. The ranks $d>R$ cost at most $O(B\log R/R)$ in relative count by the reciprocal bound and the floor bound for multiples. This tends to zero faster than the Haar lower bound, since $B=(\log X)^{c\delta+o(1)}$ and $c\delta<1/2$. The resulting count is at least $X/(\log X)^{c\delta+o(1)}$. Finally $\varphi(u)/u\le\varphi(B)/B\ll(\log D/\log y)^\delta$ by Mertens in the same classes. The layer estimate gives the claimed square-witness upper bound.
