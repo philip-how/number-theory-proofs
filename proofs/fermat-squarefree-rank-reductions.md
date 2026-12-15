@@ -290,3 +290,32 @@ $$
  \pmod{z^2}.
 $$
 The discarded log and exponential terms are divisible by $z^3$ before division (use the standard valuations of $d$ and $d!$ for $d\ge3$). These moment identities restrict the complete prime factor profile, not the squarefreeness of the layer.
+
+## More exact-one factors from smooth predecessor primes
+
+Using the [Poisson–Dirichlet prime-predecessor theorem](https://github.com/openai/math/tree/main/preprints/The-Poisson-Dirichlet-Law-for-Prime-Predecessors-September-24-2026) and the [asymmetric ordinary-prime estimate](non-wieferich-density-asymmetric.md), the preceding valuation-one conclusion can be strengthened. For any fixed $\epsilon>0$ and all sufficiently large $X$, there are $\gg_\epsilon X^{1-\epsilon}$ rows $n\in[X,2X]$ with $v_2(n)\le8$ on which $2^n+1$ has
+$$
+ \gg_\epsilon \frac{(\log X)^{200/167}}{\log\log X}
+$$
+distinct prime factors of valuation precisely one. If restricted to $v_2(n)\in\{0,1\}$ the exponent $200/167$ can be replaced by $11/10$. For the auxiliary sequence $2^n-1$, with no restriction on $v_2(n)$, the same argument gives exponent $8/5$. Each assertion allows other primes to occur at higher valuation.
+
+**Choosing the primes.** For $p$ odd write its dyadic color as $s$ when the order of $2$ has $2$-part $2^{s+1}$. The combined natural prime density of colors $0$ through $S$, for $S\ge1$, is
+$$
+ \rho_S=\frac{17}{24}-\frac{2^{-S-1}}3.
+$$
+For completeness, $p\equiv3,5\bmod8$ supply $1/4$ each to colors $0,1$ respectively. For $t=v_2(p-1)\ge3$, the dyadic logarithm coordinate of $2$ is uniform on the even classes, by the same finite Kummer calculation as above. For color $s$ with $t\ge s+2$, its required valuation $t-s-1$ then has probability $2^{-(t-s-1)}$. Multiplying by the mass $2^{-t}$ and summing gives $7/24$ and $1/3$ in the first two colors and $2^{-s-1}/3$ for $s\ge2$. The infinite sums follow from finite Chebotarev and the shrinking tail in $p\equiv1\bmod 2^t$.
+
+For $\beta>1/2$, the prime-predecessor theorem gives relative natural density $1+\log\beta$ to $P^+(p-1)\le(p-1)^\beta$. Indeed at most one part exceeds $\beta$ in the limiting distribution and its factorial intensity is $dt/t$. Require both this smoothness and the prescribed color menu. Even without independence, the two complementary weighted prime masses are bounded separately by their natural densities times the integral of the nonnegative determinant weight. The asymmetric bound therefore leaves $\gg Q/\log Q$ ordinary primes in this intersection at scale $Q$ whenever
+$$
+ \rho_S+\log\beta>0.52683.
+$$
+The pairs $(S,\beta)=(8,167/200)$ and $(1,10/11)$ both satisfy this strict inequality. The ordinary-prime weight is bounded and supported in a fixed compact subinterval of $(0,\infty)$ in the scaled variable $p/Q$. Pigeonhole a bounded number of dyadic intervals and the finite color menu to obtain $\gg Q/\log Q$ primes in a single $(Y,2Y]$ with $Y\asymp Q$ and common color. For the minus sequence only the smoothness requirement is needed; $\beta=5/8$ gives $1+\log\beta>0.52683$.
+
+**Building the exponents.** In the plus case let $u$ be the least common multiple of the odd parts of the orders of the chosen primes, and put $n_0=2^s u$. In the minus case let $n_0$ be the least common multiple of their full orders. These orders all divide the corresponding $p-1$, so prime factors of the least common multiples are at most $Q^\beta$ after changing a fixed scale constant, and
+$$
+ \log n_0\ll Q^\beta+\sum_{k\ge2,\ 2^k\le C Q}\theta((C Q)^{1/k})
+          \ll Q^\beta.
+$$
+Here $\theta$ is the prime Chebyshev function; the extra sum costs $O(\sqrt Q\log Q)$ and $\beta>1/2$. A selected prime cannot divide any of the selected predecessors $p'-1$: $p'-1<2p$ in the dyadic band and $p'-1$ is even while $p$ is odd. It follows that $p\nmid n_0$. The order, the common color in the plus case, and ordinary lifting (non-Wieferich at base 2) give valuation one at $n_0$ for every selected prime.
+
+Take $Q=C_\epsilon(\log X)^{1/\beta}$ with $C_\epsilon$ small enough that $n_0\le X^\epsilon$ (it suffices to take $0<\epsilon<1$). Multiply $n_0$ by odd $m$ in $[X/n_0,2X/n_0]$ not divisible by any selected prime. By the lift formula, all the exact valuations stay one. The selected primes have reciprocal sum $O(1/\log Q)$, and the endpoint losses in excluding their classes are $O(Q)$, negligible compared with the length of the interval of multipliers. Thus $\gg X/n_0$ multipliers work and each supplies $\gg Q/\log Q$ markers. This proves the claims. In particular on these constructed rows any square-divisor root of $2^n+1$ is at most $\sqrt{2^n+1}\exp(-c_\epsilon(\log X)^{1/\beta})$, by taking the product of the exact-once factors. That only limits the terminal size range; a much smaller square root divisor is still possible.
