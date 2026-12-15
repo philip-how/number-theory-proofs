@@ -55,3 +55,32 @@ $$
 \log p=O\!\left(\frac{n}{(\log\log n)^{(1-\rho)/2}}\right).
 $$
 Likewise one can make the largest squarefree label itself pass the modular test by taking all large primes in the four specified classes and deleting at most one each from classes $11,23$, then at most two from class $3$, to achieve the parities and congruence. These results supply distinct odd-valuation markers in both halves and rule out some very large actual square divisors. They do not rule out an isolated intermediate prime of valuation $2$.
+
+## 4. A bound for each unfactored Gaussian sibling
+
+For odd $u$, write the two coprime integers
+$$
+H_\pm=2^u+1\pm2^{(u+1)/2}=K_\pm y_\pm^2
+$$
+with $K_\pm$ squarefree. Each satisfies $K_\pm\gg u^2/(\log u)^2$. Consequently every square-divisor root in either sibling is $\ll 2^{u/2}\log u/u$, uniformly in odd $u$.
+
+To see this, put $m=(u+1)/2$, $x=2^m\pm1$, and $K=K_\pm,\ y=y_\pm$ with matching sign. Then $x^2+1=2Ky^2$, so $\alpha=x+y\sqrt{2K}$ is a unit of norm $-1$ in the real quadratic field of $\sqrt{2K}$. Write $\alpha=\varepsilon^j$ for its positive fundamental unit and put $R=\log\varepsilon$. The nonzero form
+$$
+\Lambda=j\log\varepsilon-(m+1)\log 2
+$$
+has magnitude $O(2^{-m})$, since $\alpha=x+\sqrt{x^2+1}$. The two bases are multiplicatively independent because the first is a unit and the second is not. In [Laurent's two-logarithm bound, Corollary 1](https://www.impan.pl/en/publishing-house/journals-and-series/acta-arithmetica/all/133/4/82485/linear-forms-in-two-logarithms-and-interpolation-determinants-ii), the height parameters are $O(R)$ and $O(1)$, and the normalized exponent parameter is $O(1+m/R)$, since $jR\asymp m$. It follows that
+$$
+m\ll R\big(\max\{1,\log(2+m/R)\}\big)^2.
+$$
+This forces $m/R\ll1$, because $z/(\log(2+z))^2\to\infty$. The quadratic class number formula gives $R\ll\sqrt K\log(2K)$; rearranging yields the stated lower bound and hence the square-divisor bound.
+
+In fact $\alpha$ is the fundamental unit for all sufficiently large $m$, separately for both signs. The bound already shows $j$ is bounded; it is odd since the norm is negative. If a fixed odd $j>1$ recurred infinitely, write $a=(\operatorname{Tr}\varepsilon)/2\in\mathbb Z_{>0}$ (the squarefree radicand $2K$ is $2\bmod4$, so both coordinates of the unit are integral). The half-trace $x$ is the polynomial
+$$
+\sinh(j\,\operatorname{arsinh} a)
+=2^{j-1}a^j+O_j(a^{j-2}).
+$$
+The lower coefficients are nonnegative with the $a^{j-2}$ coefficient positive. These properties follow by expanding $(a+\sqrt{a^2+1})^j$ and taking its rational part. On one residue class $m=jk+r$, this gives
+$$
+\left|a/2^k-2^{(r-j+1)/j}\right|=O_j(2^{-2k}).
+$$
+If the proposed limit is irrational, [Ridout's theorem](https://doi.org/10.1112/S0025579300001182) excludes infinitely many such approximations with denominators powers of $2$. If it is rational, then $r=j-1$ and $a=2^k$ eventually; the strictly positive next coefficient then contradicts $x=2^m\pm1$. Thus $j=1$ eventually. In particular the large-row sibling kernels are pairwise distinct even across signs: the field fixes the fundamental unit, hence its half-trace $2^m\pm1$.
