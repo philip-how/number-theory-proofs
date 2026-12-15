@@ -56,3 +56,16 @@ Every $j\ge z$ has $j!$ divisible by all the auxiliary primes used. The initial 
 ## Infinitude of the support
 
 At each fixed prime $p\mid b$, the valuation of $b^{j!}+c$ eventually equals $v_p(c)$. At a prime $p\nmid b$, for any fixed $k$ the order of $b\bmod p^k$ eventually divides $j!$. Taking $k=1+v_p(c+1)$ shows that the valuation eventually equals $v_p(c+1)$, since $c+1\ne0$. If the support were finite, all its valuations would therefore be constant for sufficiently large $j$, contradicting the unbounded values of $b^{j!}+c$.
+
+## The exceptional shifts $+1$ and $-1$
+
+The shift $+1$ has a stronger sparsity estimate by an elementary argument:
+$$
+ \#\{p\le X:p\mid b^{j!}+1\text{ for some }j\}
+ \le X\exp\!\left(-(\log2+o(1))\,\frac{\log X}{\log\log X}\right).
+$$
+If an odd $p$ divides such a term, write $s=v_2(j!)$. The order of $b$ modulo $p$ has 2-adic valuation $s+1$, so $p\equiv1\bmod2^{s+1}$. Put $J=\lfloor\log X/\log\log X\rfloor$. All rows $j\ge J$ therefore draw primes from a single progression of modulus $2^{v_2(J!)+1}$, whose logarithm is $(\log2)J+O(\log J)$ by Legendre's formula. There are at most $1+X/2^{v_2(J!)+1}$ integers of this progression through $X$. The earlier rows have $O_b(JJ!)$ prime divisors by product size, negligible in comparison since $J\log J\le\log X-J\log\log\log X+O(\log\log X)$. The possible prime 2 changes the count by at most one. This support is still infinite by the same fixed-prime valuation argument.
+
+Moreover $2^{v_2(j!)+1}>j$ for every $j\ge2$, so an odd prime dividing $b^{j!}+1$ always satisfies $p>j$ and cannot divide $j!$. Its valuation in the term thus equals $v_p(b^{p-1}-1)$ by the order and the lifting-the-exponent formula. In particular every odd square witness in this sequence must be base-$b$ Wieferich. For large $j$, the prime 2 is either absent or has valuation one. Since $v_2(j!)$ increases at each even $j$, an odd prime can divide terms from at most one adjacent block $\{2k,2k+1\}$. This isolates the witness for each block but does not prove it is absent.
+
+For the shift $-1$, the behavior is opposite: for each $p\nmid b$ and each fixed $e\ge1$, the order of $b$ modulo $p^e$ eventually divides $j!$. Hence $p^e$ divides every sufficiently late $b^{j!}-1$. The union of the prime support is all primes not dividing $b$.
