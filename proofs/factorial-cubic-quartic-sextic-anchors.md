@@ -1,14 +1,13 @@
-# Jacobi-sum tests at the cubic, quartic, and sextic factorial indices
+# Jacobi-sum tests at cubic, quartic, sextic, and eighth factorial indices
 
 For a prime $p\equiv1\bmod d$, consider the two indices $m=(p-1)/d$ and $n=(d-1)(p-1)/d$, related by $m+n=p-1$. An ordinary hit at an index means that its factorial is $1$ or $-1$ modulo $p$; a square hit uses the same sign modulo $p^2$.
 
 - For $d=4$, neither exact index has an ordinary hit for any prime $p>5$. In growing windows around the exact indices there are pointwise exclusions, apart from one specified offset and prime form on each side. Those two exceptional offsets cannot both have square hits.
 - For $d=3$, any ordinary hit forces the trace of a cubic Jacobi sum to be one; in particular the possible primes are $O(\sqrt X)$ up to $X$. The only possible factorial signs are $+1$ at $m$ and $-1$ at $n$. The two indices cannot both have square hits.
 - For $d=6$, ordinary hits are again confined to $O(\sqrt X)$ primes up to $X$, and the two indices cannot both have square hits. If $p\equiv13\bmod24$ neither exact index has an ordinary hit.
-
-These are results about fixed rational indices, not a general exclusion of singleton square witnesses. Ordinary hit conditions at either reflected index imply the ordinary condition at the other by Wilson's theorem.
-
 - For $d=8$, simultaneous hits near the two upper indices are excluded in growing offset windows. The exact three-eighths and five-eighths indices have only $X^{1/4+o(1)}$ possible hit primes up to $X$.
+
+These are results about fixed rational indices and their neighbors, not a general exclusion of singleton square witnesses. Wilson reflects ordinary signed hits to the complementary index.
 
 ## The ordinary cubic and quartic tests
 
@@ -177,3 +176,15 @@ $$
  (u-x)(u+x)=2v^2(8v^2-1).
 $$
 For each $v$ the divisor bound gives $O_\eta(X^\eta)$ choices of $(u,x)$, hence of $p$. This proves the individual estimate and, together with the preceding band argument, makes the simultaneous exclusion pointwise with no exceptional pair for all sufficiently large $p$.
+
+### Fixed offsets from five-eighths
+
+For each fixed integer $h$, ordinary signed hits at $5a+h$, or at its reflected index $3a-h$, are confined to $O_h(\sqrt X)$ primes $p\le X$. To see this, write $R_5(h)=A/B$ in reduced form. An ordinary hit gives $U_3^4\equiv(B/A)^4$, so the octic identities give $2A^4u^2\equiv\pm B^4y$. Thus 
+$$
+ 2A^4u^2=k p\pm B^4y,
+$$
+where $k$ is even and, for sufficiently large $p$, $0\le k\le2A^4$. For each interior $k$, the equation implies
+$$
+ |(2A^4-k)u^2-2kv^2|\ll_h\sqrt X
+$$
+on $X\le p\le2X$. Both $|u|$ and $|v|$ are then comparable to $\sqrt X$ with constants depending on $h$, so there are $O_h(1)$ values of $|v|$ per $|u|$. At $k=0$ there are $O_h(X^{1/4})$ possible $u$; each fixes $|y|$, and $x^2-2v^2=u^2-y^2$ has $X^{o(1)}$ solutions of size $O(\sqrt X)$ by the ideal-divisor and unit count in $\mathbb Q(\sqrt2)$. Its zero norm case is impossible for prime $p$. At $k=2A^4$ there are instead $O_h(X^{1/4})$ possible $v$, and the same bound follows by factoring $u^2-x^2=y^2-2v^2\ne0$. Summing dyadic ranges proves the claim.
