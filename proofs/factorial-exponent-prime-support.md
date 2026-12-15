@@ -208,3 +208,18 @@ $
  \ge (\epsilon A-2+o(1))j.
 $
 The small prime bound follows from $Y=j^2(\log j)^2$. For the fixed-window version, hold a sufficiently large $j$ with $Y\ge Y_*$ constant and let $M\to\infty$. Then $Z\gg_j n\log n$, and each sufficiently long dyadic interval contains $\gg_j M$ survivors. The claim for arbitrary $g$ follows by applying this fixed-window result successively with $Y_*\to\infty$. The argument does not bound common-base Wieferich square witnesses beyond the small prime cutoff or ordinary witnesses outside both ranges.
+
+## Excluding prime divisors in superlinear corridors
+
+For $X<n\le2X$, let $\mathcal R$ be a finite set of positive integer multipliers and $0\le H\le X/2$. The number of these $n$ with a prime divisor $p\mid2^n+3$ satisfying
+$
+ |p-1-rn|\le H\qquad\text{for some }r\in\mathcal R
+$
+is at most
+$
+ O\!\left(\frac{(H+1)\sum_{r\in\mathcal R}r
+          +(H+1)^2|\mathcal R|}{\log X}\right).
+$
+This bounds ordinary divisibility, so also excludes square witnesses in the corridors irrespective of Wieferich status. For example, $r\le X^{1/4}$ and $H=X^{1/4}$ cost only $O(X^{3/4}/\log X)$ rows, even though the corridors reach primes of order $X^{5/4}$. In the superlinear structured sieve above, the prescribed interval of surviving multipliers gives $X^{1-o(1)}$ exponents of size comparable to $X$, so these corridor exclusions can be imposed simultaneously. For lacunary multipliers $r=2^i\le X^\beta$, $H=X^\gamma$ likewise costs a power-saving exceptional set whenever $\beta+\gamma<1$ and $2\gamma<1$.
+
+Indeed put $h=rn-(p-1)$. Fermat's theorem gives $2^h\equiv(-3)^r\bmod p$, clearing the power of $2$ from the denominator if $h<0$. Thus for fixed $r,h$ every possible $p$ divides one nonzero integer of logarithm $O(r+|h|)$; it is nonzero since $r>0$ and $2,3$ are multiplicatively independent. Each such $p$ is at least $X/2$ and determines at most one $n$. Taking the product of the distinct primes for each $r,h$, then summing over the permitted $r,h$, proves the bound. The same argument works for $b^n+c$ if $b$ and $|c|$ are multiplicatively independent. This leaves the prime divisors outside the stated corridors unrestricted.
