@@ -68,3 +68,23 @@ $$
 since $|A|,|B|\le\exp((1+o(1))|h|\log |h|)$. Wilson transfers this exclusion to the mirrored band.
 
 There is also an averaged statement for either the cubic or sextic index. For each fixed $C$, at most $O_C(\sqrt X\log X)$ pairs $(p,h)$ with $X\le p\le2X$ and $|h|\le C\log X/\log\log X$ can give an ordinary hit in either band. In the sextic case the offset test generalizes to $A^6 T^4+\phi(-1)B^6\equiv0\bmod p$. For each $h,T$ the test integer (in either case) has size $X^{O_C(1)}$, so if nonzero it has only $O_C(1)$ prime divisors at least $X$. If zero, it fixes at most two values of $T$ for that offset and sign, and $4p=T^2+3B_0^2$ again allows only $O(\sqrt X)$ primes. This gives the claim on summing over offsets.
+
+## Fixed offsets from the quarter index
+
+At $m=(p-1)/4$, let $(m+h)!/m!\equiv A/B\bmod p$ in reduced integers. A signed hit at $m+h$ implies
+$$
+ 4x^2 B^4+A^4=k p,\qquad p=x^2+y^2,
+$$
+with the same Gaussian coordinates as before. Whenever $p>A^4$, one has $1\le k\le4B^4$. Thus
+$$
+ k y^2-(4B^4-k)x^2=A^4.
+$$
+The degenerate value $k=4B^4$ forces $B=1$ by coprimality and then forces $A$ even. For the quarter index, if $h>0$ the denominator is $4^h$ and the numerator is odd; if $h<0$ the numerator has absolute value $4^{|h|}$ and the denominator is a product of $4j+1$ for $0\le j<|h|$. Consequently degeneracy can occur only for $h=-1$, where it forces $|y|=8$ and $p=x^2+64$. This necessary condition gives $O(\sqrt X)$ prime possibilities.
+
+For each other fixed $h$ there are $O_h(\log X)$ possible primes up to $X$. Indeed for each $k<4B^4$ the equation is
+$$
+ (ky)^2-D x^2=kA^4,\qquad D=k(4B^4-k)>0.
+$$
+If $D$ is a square, factor the left-hand side. Otherwise view it as a norm equation in the real quadratic field $\mathbb Q(\sqrt D)$. There are at most $\tau(kA^4)^2$ ideals of that norm, and the generators of each principal ideal differ by units. Fundamental units in real quadratic fields are uniformly bounded away from one. Since the two conjugate values of $ky+x\sqrt D$ have absolute size $O_h(\sqrt X)$ and fixed nonzero product, each unit orbit contributes $O_h(\log X)$ solutions. No classification of which candidate primes give hits is needed.
+
+More uniformly, on $X\le p\le2X$ and $|h|\le c\log X/\log\log X$ with fixed $0<c<1/4$, one has $|A|,B\le X^{c+o(1)}$ and $p>A^4$ for all sufficiently large $X$. There are at most $X^{4c+o(1)}$ choices of $k$ per offset, and each of the nondegenerate norm equations contributes $X^{o(1)}$ solutions by the same ideal count and unit argument, uniformly as $D$ varies. Thus there are $O(X^{4c+o(1)})$ nondegenerate prime-offset possibilities and $O(\sqrt X)$ additional possibilities from $h=-1$. The three-quarter results follow by reflection, with offset sign reversed.
