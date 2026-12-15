@@ -93,3 +93,48 @@ $$
  \ll \frac{W(1+W)}{\log X}\sum_{a\le A}a^2\tau(a),
 $$
 which proves (1). The argument works for any fixed positive shift in place of 3 that has an odd prime divisor, with a constant depending on that shift.
+
+## A weaker conditional criterion via the anchor quotient
+
+For an odd prime \(p\ge5\), say \(p\) is ordinary if \(2^{p-1}\not\equiv1\pmod{p^2}\). Define
+\[
+ U(H)=\#\{p\le H:\ p\text{ ordinary},\quad p^2\mid 2^n+3
+                  \text{ for at least one }1\le n<p\},
+\]
+as above.
+Let \(\mathcal W\) be the set of primes \(p\ge5\) Wieferich to both bases \(2\) and \(3\), write \(W(H)=\#\{p\in\mathcal W:p\le H\}\), and set \(r_p=\operatorname{ord}_p(-3/2)\).
+
+**Proposition.** Suppose
+\[
+ \liminf_{H\to\infty}\frac{U(H)+W(H)}{\log H}=0,
+ \qquad \sum_{p\in\mathcal W}\frac1{r_p}<\infty .
+\]
+Then \(2^n+3\) is squarefree on a set of positive upper natural density. In particular it is enough to assume \(\liminf_{H\to\infty} U(H)/\log H=0\) and \(\sum_{p\in\mathcal W}1/\log p<\infty\). The common-Wieferich set need not be finite under either formulation.
+
+**Proof.** Since \(p\mid(-3)^{r_p}-2^{r_p}\), a nonzero integer of absolute value at most \(2\cdot3^{r_p}\), we have \(r_p\gg\log p\). Hence \(\sum_{p\ge5}1/(p r_p)\) converges by the prime number theorem. Choose a fixed \(Y\ge5\) such that the tails in this series and in \(\sum_{p\in\mathcal W}1/r_p\) beyond \(Y\) are each at most \(1/16\). Let \(L\) be the least common multiple of \(\operatorname{ord}_{p^2}(2)\) over the odd primes \(p\le Y\). The terms with \(n=1+Lm\) are congruent to \(5\) modulo \(p^2\) for every such odd \(p\), and are odd. Thus no prime up to \(Y\) divides these terms to second order. Moreover every prime factor of \(L\) is at most \(Y\), since each order divides \(p(p-1)\).
+
+For \(p>Y\), a square hit in \(m\) solves
+\[
+ (2^L)^m\equiv-3/2\pmod{p^2}.
+\]
+If this equation is soluble, it specifies one class modulo \(t_p=\operatorname{ord}_{p^2}(2^L)\), with \(r_p\mid t_p\) after reduction modulo \(p\). At an ordinary prime, \(p\mid t_p\) because \(p\nmid L\) and the order of \(2\) lifts by a factor \(p\). Since \(p\nmid r_p\), the period is divisible by \(p r_p\). At a nonordinary prime, a square hit forces \(p\in\mathcal W\): raise the original equation \(2^n\equiv-3\pmod{p^2}\) to the power \(p-1\).
+
+Choose \(H_j\to\infty\) along the *shared* liminf in the proposition, and put \(X_j=\lfloor(2\log_2 H_j-3)/L\rfloor\), with \(X=X_j\) below. Then \(n=1+Lm\le 2\log_2 H_j-2\) for \(1\le m\le X\), so \(2^n+3<H_j^2\) for large \(j\). Thus every squared prime factor in this multiplier block is less than \(H_j\). For \(Y<p\le b X\log X\) ordinary, the total number of rows hit is at most
+\[
+ X\sum_{p>Y}\frac1{p r_p}+\pi(bX\log X)\le X/16+X/16
+\]
+for a sufficiently small fixed \(b>0\) and all large \(X\), using the prime number theorem. For larger ordinary \(p\), we eventually have \(p>bX\log X>1+LX\), since \(L\) is fixed. Each such prime hitting the block is counted by \(U(H_j)\); it hits at most one row because its period in \(m\) is divisible by \(p>X\). Thus this loss is \(o(\log H_j)=o(X)\).
+
+The loss from nonordinary primes is at most
+\[
+ X\sum_{\substack{p>Y\\p\in\mathcal W}}\frac1{r_p}+W(H_j)
+ \le X/16+o(X).
+\]
+Here the \(o(X)\) terms for ordinary and nonordinary primes use the same sequence \(H_j\), and \(X_j\asymp_L\log H_j\). At least \(X/2\) multipliers survive for all sufficiently large \(j\), so the upper natural density in the exponent variable is at least \(1/(2L)>0\).
+
+Finally, under the simpler sufficient hypothesis \(\sum_{p\in\mathcal W}1/\log p<\infty\), the order lower bound gives the required reciprocal-order convergence. Also \(W(H)=o(\log H)\): for fixed \(Y\),
+\[
+ \frac{W(H)-W(Y)}{\log H}\le
+ \sum_{\substack{Y<p\le H\\p\in\mathcal W}}\frac1{\log p},
+\]
+and first taking \(H\to\infty\) and then \(Y\to\infty\) gives the claim. Hence one can choose \(H_j\) along the liminf for \(U\) alone in that formulation. Neither sparsity hypothesis follows from the finite early-hit census. \(\square\)
