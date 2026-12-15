@@ -62,3 +62,17 @@ For a quartic signature write \(B_d=D Y^2\) with \(D\) its parity kernel. Compat
 A quotient of \(-1\) detects at least one selected prime with valuation \(2\) **or** \(3\bmod4\). If instead one removes the **full valuations** of the odd-depth primes from \(S_2(B_d)\), a remaining phase of \(-1\) forces a selected prime of even depth \(2\bmod4\). These are one-way tests; repeated factors can be invisible or cancel each other.
 
 For example, if \(d=q^a\) with \(a\ge2\), \(q\) odd prime, and \(q>(k+1)/2\), then the higher signature is one, since the only retained divisor is \(e=1\) and \(\mu(q^a)=0\). This cancellation and the seed relation are exact even at primes which are imprimitive for the cyclotomic index. They do not constrain the total number or size of square witnesses.
+
+## A lower bound from the unique odd-depth profile
+
+Suppose \(s\ge3\), \(d>1\) is odd and squarefree, and \(m=2^s\). If \(B_d\) has just one prime \(p\) of odd valuation, then
+\[
+ p\ge 2m^2+8m+1.
+\]
+In fact the same lower bound holds for the squarefree kernel of \(B_d\), without assuming that it has just one prime factor.
+
+To prove the unique-prime assertion, put \(H=\langle z_p\rangle\) of order \(m\) and let \(\chi\) be the quadratic character modulo \(p\). The quadratic seed identity for every odd \(j\) gives \(\chi(1-h)=-1\) on \(H\setminus H^2\). Pairing \(h\) with \(-h\), via \((1-h)(1+h)=1-h^2\), first gives \(+1\) on the generators of \(H^2\). Repeating in each smaller subgroup gives \(+1\) on \(H^2\setminus\{1\}\). Thus, with \(\epsilon:H\to\{\pm1\}\) the character with kernel \(H^2\), we have \(\chi(1-h)=\epsilon(h)\) for \(h\ne1\). Every element of \(H\) is a square modulo \(p\), so \(\chi(x-y)=\epsilon(x)\epsilon(y)\) for distinct \(x,y\in H\).
+
+Invert after translating by 1: for distinct \(x,y\in H\setminus\{1\}\), the difference \(1/(x-1)-1/(y-1)\) is a nonzero square, because the three sign factors \(\epsilon(x)\epsilon(y)\), \(\epsilon(x)\), and \(\epsilon(y)\) cancel. Hence the \(m-1\) images form a Paley clique. [Hanson–Petridis, Corollary 1.5](https://arxiv.org/abs/1905.09134) gives \(p\ge2(m-1)(m-2)+1\).
+
+To round this bound, first \(p\equiv1\bmod 4m\) since \(v_2(\operatorname{ord}_p(2))=s+1\) and 2 is a quadratic residue at \(p\equiv1\bmod 8\). The product of \(1-\zeta^j\) over the \(m/4\) positive odd \(j<m/2\) equals \(\pm\sqrt2\) or \(\pm i\sqrt2\): multiplying conjugate pairs shows that its square is \(2\zeta^{(m/4)^2}\). There are an even number of these \(j\)'s, so the all-minus profile makes the character of this product \(+1\); signs and \(i\) are squares modulo \(p\). Thus \(\chi(\sqrt2)=+1\). But \(\chi(\sqrt2)=2^{(p-1)/4}=4^{(p-1)/8}=-1\) if \(v_2(p-1)=s+2\), since the order of 4 has 2-part \(m\). Therefore \(p\equiv1\bmod 8m\). The clique bound lies strictly above \(2m^2-8m+1\), and \(2m^2+1\) is divisible by 3, proving the asserted prime bound. If there are two or more odd-depth primes, each is \(1\bmod 4m\), and their product exceeds the bound anyway. This does not restrict even-depth Wieferich factors.
