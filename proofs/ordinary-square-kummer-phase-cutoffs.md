@@ -99,3 +99,39 @@ assert ambient-Q(12,5)*mass(1) > Q(328,100000)
 assert ambient-Q(12,5)*mass(1)-Q(128,100000) > Q(2,1000)
 assert Q(79239,10**5)-Q(14,5)*mass(2) > Q(66,10000)
 ~~~
+
+## Even and unrestricted rows, and stronger numerical bounds
+
+The same calculation gives the following strengthened results for the original shift $c=3$:
+- With odd exponents, cutoff **$1.21n\log n$** leaves more than $0.24\%$ relative lower density, or more than $0.11\%$ if the earlier low-order exclusion is also imposed everywhere.
+- With even exponents, cutoff **$1.57n\log n$** leaves more than $0.48\%$ relative lower density.
+- With unrestricted integer exponents, cutoff **$1.615n\log n$** leaves more than $0.017\%$ lower density; at **$1.61n\log n$** the lower density exceeds $0.29\%$ without the extra order condition and $0.22\%$ with it.
+- With prime exponents, cutoff **$2.83n$** leaves more than $0.15\%$ relative lower density.
+
+### Improving the aggregate period loss
+
+In a dyadic block $L\le p<2L$, $L\ge2^{21}$, let $N_L(U)$ count eligible primes of order $t=\operatorname{ord}_p(2)\le U$. The rank-two product of [the original sieve](ordinary-square-sieve-prime-exponents.md#7-an-order-restriction-across-the-whole-ordinary-tail) is available because both $2,-3$ lie in the subgroup of size $t$. Here $t>21$. Put $h=\lceil\sqrt U\rceil$. Summing logarithms of the differences over one representative per opposite pair in the box gives the upper bound
+$$
+ \tfrac12(2h+1)h(h+1)\log6+2h(h+1)\log2<5 U^{3/2}\qquad(U\ge21).
+$$
+Combining with the earlier prime-counting bound gives $N_L(U)\le\min(5U^{3/2},2.51012L)/\log L$. Integrating $aN_L(U)U^{-a-1}$ through the point where these two bounds meet, then multiplying by $2/L$ at $a=1$ or $2.5/(L-1)$ at $a=7/8$, gives block weights at most $23.844 L^{-2/3}/\log L$ for the parity classes and $22.513 L^{-7/12}/\log L$ for prime rows. Summing the dyadic geometric majorants gives total tails $<0.000271$ and $<0.000956$ respectively.
+
+For even rows the finite sum through $2^{21}$ is less than $0.070266089$: take all $p$ for which $(-3)^t=1\bmod p$ and, when $t$ is even, $(-3)^{t/2}=1\bmod p$. Weight by $1/(pt)$ for odd $t$ and $2/(pt)$ for even $t$. It is harmless here to include Wieferich primes artificially in the upper sum. The upward-rounded exact sum is $70266088532/10^{12}$ from 45,680 primes. Bonferroni pair-minus-triple correction for the first 30 actual even hit classes, through 607, exceeds $0.00050424$. For prime rows, use the first 25 actual unit classes through 439, with each compatible intersection measured by the inverse totient of its period; their net correction exceeds $0.01101654$. This replaces the isolated $5,7$ overlap in the old prime-row ambient count. The resulting ambient lower bounds are $0.8336696$ for odd rows, $0.92996714$ for even rows, and $0.7943402$ for prime rows.
+
+### Further phase deductions
+
+Use the notation $R$ and $u$ from above. In class $p\equiv1\bmod24$ let $a=\min(v_2(p-1),6)$ and require the square-root logs to have a common valuation $j\le a-3$ and equal odd normalized bits modulo four. This gives $4\mid t$ and forces $n\equiv1\bmod4$. The probability is $\frac12\sum_{j=0}^{a-3}4^{-j-1}$, whose average using the same weights as for $R$ is $S=0.142822265625$. Combining with the earlier fifth-power phase test produces an additional $5^2$ cell of mass
+$$
+ \frac S8(1-2uF_3)\frac1{25}\prod_{\ell\ne5}(1-uF_\ell).
+$$
+A $7^2$ phase cell can also be added in class $1$ with $p\not\equiv1\bmod5$ to avoid overlap, giving mass
+$$
+ \frac R8\frac29\frac1{49}\frac34\prod_{\ell\ne5,7}(1-uF_\ell).
+$$
+Another cell, on odd integer rows only, is $p\equiv11\bmod24$, $p\equiv1\bmod55$, with $2$ neither a fifth nor an eleventh power and $(-3)/2^{33}$ a $55$-th power. This forces $n\equiv33\bmod110$, hence a row already excluded by $11^2$. Its mass is $\frac1{8\cdot25\cdot121}\prod_{\ell\ne5,11}(1-F_\ell)$. This cell fails the equal-order test at $11$ and is not deducted for prime rows. Together with the original two cells the eligible densities are less than $0.34347905$ and $0.28014187$ for odd and prime rows.
+
+For even-only rows the eligible classes modulo 24 are $1,7,13,19$. In class $1$ the two truncated square-root log valuations $U,V$ are allowed if $V>U$ or both have maximal truncated value; this has probability $R$ as before. The other classes need no further dyadic test and all four classes require the active cubic condition. Thus the density is bounded by $((3+R)/8)(1-2F_3)\prod_{\ell\ge5}(1-F_\ell)<0.294469$.
+
+For the unrestricted case, count primes of odd order only once, rather than adding separate parity floor losses. Now the classes are $1,5,7,11,13,19$; in class $1$ the one-way dyadic probability is $J=(1+R)/2$. The initial candidate density is $[1/4+(3+J)(1-2F_3)/8]\prod_{\ell\ge5}(1-F_\ell)$. Subtract the two $5^2$ cells and the $11^2$ cell as before. The main $7^2$ cell now covers classes $7,13,19$, and in the additional class-$1$ cell use $J$ instead of $R$. This gives candidate density less than $0.54590850$.
+
+Subtract the floor terms using these bounds from the ambient proportions above. For the unrestricted rows average the odd and even ambient bounds. For the prime rows the arbitrarily small discarded initial fraction can be sent to zero, as above. The prior low-order tail costs less than $0.00128$ relative to only odd rows, or less than $0.00064$ relative to all rows. These calculations give the quoted cutoffs. Common-Wieferich and unrestricted higher-square witnesses remain uncontrolled.
