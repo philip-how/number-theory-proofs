@@ -32,3 +32,51 @@ Infinitude can instead be tested on prime-power rays. In each slice the good odd
 For a squarefree seed and an odd prime $r$, if $r\mid F_s$ then the ray fails starting at $a=1$, by the extra $r$ in the exponent. Otherwise an ordinary prime witness is impossible on the ray: any such modulus $p d_p$ dividing $r^a$ would force $p=r$, $d_p=1$ and $r\mid F_s$. The first bad exponent is exactly the smallest $b\ge1$ for which some base-$2$ Wieferich prime has order $2^{s+1}r^b$, if such a prime exists. This isolates a different obstruction from the density criterion; zero logarithmic density does not imply finiteness.
 
 Neither criterion proves infinitude. If it were established, the two base-two families in Erdős #1102 would both fail property P: the translate by $2$ of $2^n-1$ gives $2^n+1$, and the translate by $1$ of $2^n+1$ gives $2(2^{n-1}+1)$.
+
+## Pruning a possible Wieferich rank cover
+
+Equivalently sample each odd prime valuation independently, with $\Pr(v_p\ge e)=p^{-e}$. A positive-probability event $H$ is hereditary if reducing any of the valuations preserves membership. Write $H_{\mathbb Z}$ for the integers that belong to $H$. For every rank set $B$,
+$$
+\Pr(\mathrm{avoid}\ B)\ \ge\ \Pr(H)\Pr(\mathrm{avoid}\ (B\cap H_{\mathbb Z})).
+$$
+Indeed if a vector in $H$ is divisible by a rank, the rank itself belongs to $H_{\mathbb Z}$. Then [Harris's inequality](https://doi.org/10.1017/S0305004100034241) applies to the two decreasing events. Infinite conditions follow by monotone approximation. Thus $B$ is Behrend precisely when its hereditary pruning is Behrend.
+
+For example one can keep only squarefree ranks coprime to any given finite set, since the corresponding hereditary event has positive Euler product. More generally, for weights $w_p\ge0$ with $\sum w_p/p<\infty$, one can impose $\sum_{p\mid u}w_p<\epsilon$ for any $\epsilon>0$. After omitting finitely many primes, Markov's inequality gives positive probability for this restriction. These conditions can all be combined using Harris.
+
+### A largest-prime restriction with a sharp leading constant
+
+For random valuations put $S_z=\sum_{p\le z,\ v_p\ge1}\log p/\log z$ and let $\log_j$ denote the $j$-fold iterated natural logarithm. We have
+$$
+\limsup_{z\to\infty}\frac{S_z}{\log_3 z/\log_4 z}=1\quad\text{almost surely}. \tag{2}
+$$
+For the upper bound, independence and $\sum_{p\le z}\log p/p\ll\log z$ give $\log\mathbb E e^{\lambda S_z}\ll\lambda e^\lambda$ for $\lambda\ge1$. Taking $\lambda=\log x-2\log\log x$ gives $\Pr(S_z\ge x)\le\exp(-(1+o(1))x\log x)$, uniformly in $z$. Apply Borel–Cantelli at $z_j=\exp(\exp(\eta j))$ with $x_j=(1+\delta)\log j/\log\log j$. Between adjacent mesh points the numerator is increasing and the denominator changes by a factor $e^\eta$. Taking $\delta,\eta\downarrow0$ proves the upper bound.
+
+For the lower bound, the disjoint prime windows $z_{j-1}<p\le z_j$ give independent counts with mean $\eta+o(1)$ by Mertens. [Le Cam's inequality](https://msp.org/pjm/1960/10-4/pjm-v10-n4-p11-p.pdf) approximates each count by the corresponding Poisson law with error $O(\sum_{p>z_{j-1}}p^{-2})$. By Stirling the probability of at least $(1-\delta)\log j/\log\log j$ selections is at least $j^{-(1-\delta)+o(1)}$. Infinitely many windows achieve this almost surely, and each selected prime contributes at least $e^{-\eta}$ to $S_{z_j}$. Again take $\delta,\eta\downarrow0$.
+
+For large deterministic $Y$, the event $S_z\le(1+\epsilon)\log_3 z/\log_4 z$ for every $z\ge Y$ is hereditary and has positive probability. Every squarefree divisor $d$ of a vector in this event satisfies, for $P=P^+(d)\ge Y$,
+$$
+\log d/\log P\le(1+\epsilon)\log_3 P/\log_4 P .
+$$
+The leading constant cannot be reduced below one in a positive-probability bound imposed on all large squarefree divisors: take the products of the selected primes in the lower-bound windows. This describes a restriction on any putative rank cover; it does not assert that the restricted arithmetic ranks are rare.
+
+### A count criterion weaker than reciprocal summability
+
+Suppose that, after discarding nonsquarefree ranks and a reciprocal-summable subfamily, $B$ has at most $O(X(\log\log X)^b/\log X)$ ranks up to $X$, where $b\ge0$. Suppose also that each remaining sufficiently large rank $d$ has
+$$
+\omega(d)\ge K_0\sqrt{(\log\log d)\log\log\log d},\qquad K_0>\sqrt{2(b+1)} .
+$$
+Then $B$ is not Behrend.
+
+Write $L_z=\log\log z$. For any $\epsilon>0$, the event that the number of selected primes through $z$ is at most $L_z+\epsilon\sqrt{L_z\log L_z}$ for all $z\ge Y$ is hereditary and has positive probability for sufficiently large $Y$. To see this, apply the exponential maximal inequality for sums of centered independent Bernoulli variables on blocks $2^{j-1}\le L_z\le2^j$. The total variance through the block endpoint is at most $2^j+O(1)$ by Mertens. The probability of an excess $\gg\epsilon\sqrt{2^{j-1}\log 2^{j-1}}$ anywhere in the block is at most $\exp(-c\epsilon^2 j)$ by the maximal Bernstein bound (apply the exponential submartingale inequality to the partial sums). These probabilities are summable.
+
+Call this event $H$. Conditional on $d$ dividing the sampled vector, all remaining prime selections through $d$ are still independent, with mean $L_d-O(\log L_d)$. In fact $\sum_{p\mid d}1/p=O(\log L_d)$ by splitting the sum at $\log d$. In $H$ the remaining count must undershoot its mean by at least $(K_0-\epsilon-o(1))\sqrt{L_d\log L_d}$. The Bernoulli Chernoff lower-tail bound gives
+$$
+\Pr(H,\ d\mid u)\ll\frac{1}{d L_d^a}\quad\text{for every }a<(K_0-\epsilon)^2/2.
+$$
+Take $\epsilon$ small enough to choose $a>b+1$. Dyadic summation using the rank count shows that these intersection probabilities are summable, as are those of the reciprocal-summable exceptional family. For a sufficiently long finite prefix, the union of all later ranks costs less than $\Pr(H)/2$ inside $H$. The resulting tail-avoidance event inside $H$ is still hereditary with positive probability; intersect it with finite-prefix avoidance using Harris. This proves positive full survival.
+
+## Finite patterns of forced square divisibility
+
+Any finite collection of signed shifts $(j,\sigma)$ with $\sigma\in\{1,-1\}$ admits a progression of $n$ on which every $2^{n+j}+\sigma$ is nonsquarefree. In fact the square primes can be chosen distinct.
+
+Fix an initial integer $n_0$ with every $n_0+j>0$. For a plus sign let $s=v_2(n_0+j)$, and for each pair choose a new odd prime $r>7$, larger than every prime used for earlier pairs. For a plus pair use a [primitive prime divisor](https://zenodo.org/records/2131326) $p$ with order $2^{s+1}r$ for base 2; for a minus pair use one with order $r$. Such a prime satisfies $p>r$, so all the odd moduli $rp$ are coprime. Prescribe $n+j\equiv0\bmod rp$ on each pair and keep $n\equiv n_0$ modulo a power of two large enough to fix all the plus valuations $s$. The Chinese remainder theorem gives the progression. The plus exponent is an odd multiple of $2^s r$ with quotient divisible by $p$, and the minus exponent is a multiple of $r$ with quotient divisible by $p$. The respective lifting formulas give the required squares. This allows arbitrary finite nonsquarefree runs, but the progression depends on the pattern.
