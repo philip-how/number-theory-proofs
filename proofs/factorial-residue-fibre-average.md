@@ -87,3 +87,38 @@ For the proof, two hits with gap \(h\) and labels \(c,c'\) impose \(P_h(n)=c'/c\
 For \(h\ge D\), \(qP_h-b\) has one simple root in each disk of radius \(1/4\) centred at \(-1,\ldots,-h\). On each disk boundary, every factor has modulus at least \(1/4\), and at least \(h/2-O(1)\) factors have modulus \(\gg h\). Thus \(|P_h(z)|>Y^2\) there when \(C_0\) is large, and Rouché gives the assertion. In a consecutive triple with gaps \(h,l\ge D\), the root disks for the first transfer polynomial and the translated second are disjoint. Hence their resultant is nonzero. For \(h+l\le H\) its logarithmic size is \(O(hl\log(2H))\): the root-distance factor has this bound, and the leading coefficients cost \(O((h+l)\log(2Y))\), absorbed using \(\log(2Y)\ll D\log(2D)\). Normalize the leading coefficients over \(\mathbb Z_p\) and apply the evaluation argument from (1) to charge \(e\) in the resultant valuation per preceding residue. Summing over the \(U\) ordered ratio pairs gives the last term of (2). Long triples are counted as before by their total span; each consecutive gap below \(D\) occurs in at most two consecutive triples. This gives the other terms of (2).
 
 For (3), the additional harmonic equality gives \(P_h'(n)=0\pmod{p^e}\). At \(h\ge D\), the transfer polynomial has nonzero discriminant by separability above, of logarithmic size \(O(h^2\log(2H))\), including its leading coefficient. A charged root costs \(e\) in its valuation, by evaluation against the derivative. Sum over \(R\) ratios and \(h\le H\), and account for short and long consecutive pairs as before. These estimates still allow isolated prime-square witnesses; the freedom to choose labels at each row does not turn a joint incidence bound into an exclusion of singletons.
+
+## Excluding prime sets sparse on the logarithmic height scale
+
+Let \(\mathcal P\) be a fixed set of primes and \(f\in\mathbb Z[X]\) a fixed nonzero polynomial. Only **unit hits** are counted: \(p\mid n!+f(n)\) and \(p\nmid f(n)\). If
+\[
+ M(T)=\#\{p\in\mathcal P:\log p\le T\}\ll T^s,\qquad 0\le s<1,
+\]
+then the number of rows \(N<n\le2N\) with a hit from \(\mathcal P\), with no prime-size cutoff, is
+\[
+ O_{f,\mathcal P,s}\!\left(N^{(2+s)/3}(\log N)^s\right)=o(N).
+\]
+The global \(o(N)\) conclusion also holds if either
+\[
+ M(T)=o\!\left(\frac{T}{(\log(2T))^2}\right)
+ \qquad\text{or}\qquad
+ \sum_{p\in\mathcal P,\ p\ge3}\frac{\log\log p}{\log p}<\infty .
+\]
+For instance the entire class of Fermat primes is excluded as a divisor of \(n!+1\) on density-one rows. For a larger class with \(M(T)\ll T^s\), \(s\ge1\), one can still exclude every unit hit from \(p\le\exp(N^\beta)\) on density-one rows, for any fixed \(\beta<1/(3s)\). This applies to primes with \(p-1\) supported on an alphabet of \(s\) fixed primes, by counting their exponent vectors.
+
+Here are two elementary gap bounds yielding these statements without the triple resultant. At every unit hit \(p>n\). A consecutive pair \(n,n+h\) in \((N,2N]\) imposes
+\[
+ p\mid f(n)P_h(n)-f(n+h),\qquad P_h(X)=\prod_{i=1}^h(X+i).
+\]
+For large \(N\), this transfer value is nonzero: \(|f(n+h)/f(n)|=O_f(1)\) uniformly in the interval, whereas \(P_h(n)>N\). Its logarithmic size is \(O_f(h\log N)\). Thus for a prime with \(\log p\ge T\), consecutive hits are spaced by \(\gg_f T/\log N\), giving \(O_f(1+N\log N/T)\) hits per prime.
+
+Independently, for a fixed prime, the polynomial \(f(X)P_h(X)-f(X+h)\) has degree \(h+\deg f\) and fixed leading coefficient, a unit for the large primes under consideration. Thus for each small gap \(h\le H\) there are at most \(h+\deg f\) preceding hits (distinct as residues modulo \(p\)). The other gaps contribute \(O(1+N/H)\), giving the familiar bound \(O_f(N^{2/3})\) on taking \(H\asymp N^{1/3}\). This immediately gives the bounded-cutoff claim and works regardless of how large \(p\) is.
+
+For the power-growth global claim, use this last bound for \(\log p\le T_0=N^{1/3}\log N\), contributing \(O_f(N^{2/3}T_0^s)\). Above \(T_0\), split into dyadic logarithmic shells and use spacing. The sum of the terms \(N\log N\,T^{s-1}\) over these shells is \(O_s(N\log N\,T_0^{s-1})\). The constant-one contribution from spacing, summed over all primes under consideration, is \(O((N\log N)^s)\) since \(\log|n!+f(n)|\ll_f N\log N\). These terms give the displayed estimate.
+
+For the first endpoint condition, split at \(T_0=N^\eta\) with any fixed \(0<\eta<1/3\). The low prime count times the pointwise fibre bound is \(o(N)\). Above \(T_0\) the constant-one contribution is \(o(N)\), while each dyadic shell gives \(o(N/\log N)\) in the spacing term, since \(\log T\gg_\eta\log N\). There are \(O(\log N)\) shells. For the summability condition use the same split: below \(T_0\) the number of primes with \(p>N\) is \(O(T_0)\) by summability and monotonicity of \(u\mapsto(\log u)/u\) for large \(u\). Above \(T_0\), for actual prime factors we have
+\[
+ 1+N\log N/\log p \ll_{f,\eta}
+                      N\,\frac{\log\log p}{\log p},
+\]
+using both \(\log p\ll_f N\log N\) and \(\log\log p\gg_\eta\log N\). Sum the convergent-series tail to get \(o(N)\). The result excludes the specified classes, not the full set of potential square divisors.
