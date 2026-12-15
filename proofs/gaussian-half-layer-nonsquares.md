@@ -84,3 +84,18 @@ $$
 \left|a/2^k-2^{(r-j+1)/j}\right|=O_j(2^{-2k}).
 $$
 If the proposed limit is irrational, [Ridout's theorem](https://doi.org/10.1112/S0025579300001182) excludes infinitely many such approximations with denominators powers of $2$. If it is rational, then $r=j-1$ and $a=2^k$ eventually; the strictly positive next coefficient then contradicts $x=2^m\pm1$. Thus $j=1$ eventually. In particular the large-row sibling kernels are pairwise distinct even across signs: the field fixes the fundamental unit, hence its half-trace $2^m\pm1$.
+
+## 5. Confinement for other fixed positive shifts
+
+The same factoring argument also confines actual squares for some fixed shifts other than $1$. Fix positive odd integers $a,k$, take $c=a^{4k}$, and use $n=2ku$ with $u$ odd. For $p\nmid2ak$,
+$$
+p^2\mid 2^n+c\quad\Longrightarrow\quad
+p\ll_{a,k}2^{\varphi(k)n/(4k)}.
+$$
+Indeed the homogeneous cyclotomic factors are $\Phi_{2d}(2^{2u},a^4)$, $d\mid k$. With $z=w^u$, each is
+$$
+\operatorname N\Phi_d(z,a)\,\operatorname N\Phi_{2d}(z,a),
+$$
+since $z^2=\pm i2^u$. Here $\Phi_j(X,Y)=Y^{\varphi(j)}\Phi_j(X/Y)$; the identity follows by the odd-index squaring formula and conjugation, with $d=1$ also directly. The two groups of norms divide the two raw norms $\operatorname N(z^k\pm a^k)$. Those are odd and coprime: their difference is a power of $2$ times $a^k$, and no prime dividing $a$ divides either. A prime away from $2ak$ can lie in only one rational layer, by the order of $2^{2u}/a^4\bmod p$. Its entire square thus lies in one norm, and each norm at label $d$ is $O_{a,k}(2^{u\varphi(d)})$.
+
+For any prescribed $\epsilon>0$, choose a fixed odd $k$ with $\varphi(k)/(4k)<\epsilon$, and choose $a$ divisible by the primes of $k$ and by any other prescribed finite set of odd primes. Those primes cannot divide $2^n+c$. This gives a fixed positive shift and an infinite progression on which every remaining square witness is below $2^{\epsilon n}$ eventually. In addition, raising the square congruence to $p-1$ gives $u q_p(2)\equiv2q_p(a)\bmod p$, where $q_p(b)=(b^{p-1}-1)/p\bmod p$. Thus a base-$2$ Wieferich witness in this construction must also be Wieferich to base $a$. This still leaves intermediate squares, and the choice of shift depends on $\epsilon$.
