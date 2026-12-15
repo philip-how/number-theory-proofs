@@ -92,30 +92,32 @@ def area(j, sign, side, K0):
         square = sign*(1/(j+sign*a)-1/(j+sign*b))
     return (square-(b-a)/K0**2)/2
 
-K0 = 8
-total = Q(0)
-for P in (1,5):
-    for X0 in (1,3,5):
-        for side in (0,1):
-            rows, cols = [], []
-            base = old = 0
-            for i in range(2*K0):
-                j, sign = (i+1)//2, 1 if i % 2 == 0 else -1
-                A = (2*j*P+sign*X0) % 6
-                upper = ((2*A+3)*P) % 6
-                lower = min(((A+2)*P) % 6, ((A-2)*P) % 6)
-                z = j+sign*Q(2*side+1, 8)
-                pole = 4*z > upper or 2*z > lower
-                if A != 5:
-                    rows.append((i,pole))
-                    base += pole
-                if A != 1:
-                    cols.append((i,pole))
-                    base += pole
-                cost = base + cover(rows,cols)
-                total += (cost-old)*area(j,sign,side,K0)
-                old = cost
-assert total/6 + Q(4,3*K0) == Q(11,6)
+def height(K0):
+    total = Q(0)
+    for P in (1,5):
+        for X0 in (1,3,5):
+            for side in (0,1):
+                rows, cols = [], []
+                base = old = 0
+                for i in range(int(2*K0)):
+                    j, sign = (i+1)//2, 1 if i % 2 == 0 else -1
+                    A = (2*j*P+sign*X0) % 6
+                    upper = ((2*A+3)*P) % 6
+                    lower = min(((A+2)*P) % 6, ((A-2)*P) % 6)
+                    z = j+sign*Q(2*side+1, 8)
+                    pole = 4*z > upper or 2*z > lower
+                    if A != 5:
+                        rows.append((i,pole))
+                        base += pole
+                    if A != 1:
+                        cols.append((i,pole))
+                        base += pole
+                    cost = base + cover(rows,cols)
+                    total += (cost-old)*area(j,sign,side,K0)
+                    old = cost
+    return total/6 + Q(4)/(3*K0)
+assert height(8) == Q(11,6)
+assert height(Q(3,2)) == Q(50,27)
 ~~~
 
 The rational entries themselves have polynomial real size since the offset sums are harmonic sums on fixed lattices and distinct half-integers are separated by at least one. Hadamard therefore adds only $O(N\log N)$ to the logarithmic height of the cleared determinant.
@@ -134,3 +136,45 @@ $$
 Since $\max w=1/2$ and $8N=q+O(1)$, the lower bound at such a $q$ is $(1/288-o(1))q/\log q$ ordinary primes up to $q$.
 
 Finally fix $h=1/289$. If $((1-h)X,X]$ contains no base-3 Wieferich prime, it contributes $(h+o(1))X/\log X$ ordinary primes. Otherwise choose one such $q$ there and use the preceding lower bound, which contributes at least $((1-h)/288-o(1))X/\log X$. The two constants agree, proving the theorem.
+
+## 6. Unconditional low-prime rank raises the bound to \(1/61\)
+
+Use full $p$ scaling up to $2N/3$ instead of $N/8$. The same height computation, now with $K_0=3/2$, gives $50/27$ as certified by the second assertion in the code above. We can deduct a new valuation contribution at these small primes, regardless of their Fermat quotients.
+
+For $N/32\le p\le2N/3$ the matrix scaled by $p$ on every row and column decomposes modulo $p$ into the residue-square blocks: the offblock denominators $a^2-b^2$ are units, while $J_1$ has pole depth at most one. In a nonzero block with $R$ rows and $C$ columns its rank is at most $\min(R,C)$. Since the whole matrix is square, the rank defect is at least half the sum of $|R-C|$ over the nonzero blocks. As before, zero-residue blocks can be ignored in a lower bound. One shared deletion changes neither difference.
+
+On $1/32\le u=p/N\le1/2$ integrate this defect by admitting the same indices $j\pm y$ in their fixed order. A row-only class $A=1$ increments $R-C$ by $1$ and a column-only class $A=5$ decrements it by $1$. The activation formula in §3 applies to the increments of $|R-C|$ (which may be negative), now with upper cap $1/2$ on $u$ and lower endpoint $1/32$. The normalization is $1/12$ instead of $1/6$, including the extra factor one half. This gives integrated rank loss
+$$
+ \frac{696586547623787}{27725482155571200}>0.02512 .
+$$
+For $1/2<u<2/3$ the first three ordered indices $y,1-y,1+y$ are present, and the fourth $2-y$ is optional. In either case $\sum_{P,X_0}|R-C|=8$, directly from their four residues. Here the integrated contribution is $\int_{1/2}^{2/3}u/3\,du=7/216$. An exact certificate for the first range is:
+
+~~~python
+from fractions import Fraction as Q
+
+def low_defect(K0):
+    total = Q(0)
+    for P in (1,5):
+        for X0 in (1,3,5):
+            d = 0
+            for i in range(2*K0):
+                j, sign = (i+1)//2, 1 if i % 2 == 0 else -1
+                A = (2*j*P+sign*X0) % 6
+                old = abs(d)
+                d += 1 if A == 1 else -1 if A == 5 else 0
+                if j+Q(sign,4) < 2:
+                    square = Q(1,8)
+                else:
+                    square = sign*(Q(1,j)-Q(2,2*j+sign))
+                total += (abs(d)-old)*(square-Q(1,2*K0**2))/2
+    return total/12
+
+assert low_defect(32) == Q(696586547623787,27725482155571200)
+assert low_defect(32) > Q(2512,100000)
+~~~
+
+Subtracting the unconditional low contribution before applying the Wieferich-prime weights, the resulting ordinary-prime inequality has right side at least $(\Delta+o(1))N$, with
+$$
+ \Delta=\frac{133}{72}+0.02512+\frac7{216}-\frac{50}{27}>0.05289.
+$$
+Use the same disjoint-gap and combined-weight argument as §5, now with three scales $(1,0.217,0.0444)$ and $h=1/61$. The consecutive ratios are again strictly greater than $9/2$ and the combined weight is at most $1/2$. If all the intervals contain Wieferich primes, the inequality now gives $D_X\ge\Delta\sum s_i/(4+\Delta)+o(1)>1/61+o(1)$, by rational comparison; otherwise the missing interval supplies the result directly.
