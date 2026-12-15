@@ -166,3 +166,53 @@ $$
  v_p(\alpha^4-1)=\tfrac12 v_p(F_s).
 $$
 Thus when $v_p(F_s)=2$, the prime is unramified in $\mathbb Q(\sqrt D)$ and the unit $\alpha$ does not lift its residual order unchanged modulo the square of that place, even though 2 is Wieferich modulo $p^2$. At an unramified place the unit's order lifts unchanged modulo the square precisely when $v_p(F_s)\ge4$. The identity is local and does not imply any bound on the number of repeated divisors as $s$ varies.
+
+## Necessary Wieferich counts and branching
+
+Let $W_s(X)$ count the base-2 Wieferich primes $p\le X$ whose order has the form $2^{s+1}q$ with $q$ an odd prime. Define
+$$
+ C_{\rm odd}=\frac{\zeta(2)\zeta(3)}{3\zeta(6)}.
+$$
+If $F_s$ is squarefree and the slice $2^{2^s u}+1$ is nonsquarefree for all sufficiently large odd $u$, then
+$$
+ \liminf_{X\to\infty}\frac{W_s(X)}{\log\log X}
+     \ge \frac{7C_{\rm odd}}{2\log 2}. \tag{3}
+$$
+The proof in fact counts witnesses with controlled two-layer rank growth.
+
+Fix a nonnegative source level $m$. For each sufficiently large odd integer $r$, choose a prime $q$ of exact order $2^{m+1}r$ for base 2. Such a prime exists by the [primitive divisor theorem of Bang and Zsigmondy](https://doi.org/10.1007/BF01692444), and divides $\Phi_{2^{m+1}r}(2)$. In particular $q\nmid F_s$, even if $m=s$, since $r>1$. The odd prime exponent parameter $u=q$ has no ordinary square witness: it would have to come from $q$ dividing $F_s$. By the assumed eventual nonsquarefreeness there must be a base-2 Wieferich prime $p$ of exact order $2^{s+1}q$, as its odd rank cannot be one in a squarefree seed slice. The orders recover the two source labels $m,r$ from $p$, so different choices of $q$ give distinct $p$ and different pairs $(m,r)$ cannot collide.
+
+The cyclotomic product formula gives $\log\Phi_N(2)=\varphi(N)\log2+O(1)$ uniformly in $N$, since the series $\sum_{d\ge1}|\log(1-2^{-d})|$ converges. As $p^2\mid2^{2^s q}+1$, this gives
+$$
+ \log\log p\le \log q+O_s(1)
+      \le 2^m\varphi(r)\log2+O_s(1). \tag{4}
+$$
+Thus all eligible sources with the last expression at most $\log\log X$ contribute a distinct witness by $X$.
+
+### Two smaller source choices when $m=1$
+
+For odd $r>1$ put $\gamma=1+i$. The Gaussian norm identity is
+$$
+ \Phi_{4r}(2)=N(\Phi_r(\gamma))\,N(\Phi_r(-\gamma)),
+$$
+since $\Phi_r(\gamma)\Phi_r(-\gamma)=\Phi_r(2i)$ and $\Phi_r(2i)\Phi_r(-2i)=\Phi_r(-4)=\Phi_{4r}(2)$. The two norms are coprime: they divide the odd numbers $N(\gamma^r-1)$ and $N(\gamma^r+1)$ respectively, and their raw difference is $4\operatorname{Re}(\gamma^r)$, a signed power of two. Each half has logarithm $\varphi(r)\log2+O(1)$ by the cyclotomic product formula at $\pm\gamma$, with a uniformly convergent error series.
+
+The imprimitive part of $\Phi_{4r}(2)$ divides $\operatorname{rad}(r)$. Indeed for an odd prime $\ell$ of order $f$ for base 2, apply the cyclotomic Möbius formula and lifting the exponent: if the index is $f k$ with $k>1$, the constant valuation contribution cancels and the remaining sum is $\sum_{v\mid k}\mu(k/v)v_\ell(v)$. This is one when $k$ is a positive power of $\ell$, zero otherwise. Thus an imprimitive prime divides the index and occurs only to the first power. As $\varphi(r)\gg\sqrt r$ on odd $r$, both coprime halves contain exact-order primes for all sufficiently large $r$. They give two separate choices of $q$ in (4) with the smaller bound $\varphi(r)\log2+O_s(1)$.
+
+### Counting the sources
+
+By [Bateman's asymptotic for inverse totient counts](https://doi.org/10.4064/aa-21-1-329-345), the number $A(T)$ of positive integers with $\varphi(r)\le T$ is asymptotic to $\zeta(2)\zeta(3)T/\zeta(6)$. If $B(T)$ counts the odd ones, decomposing by the power of 2 gives
+$$
+ A(T)-A(T/2)=2B(T)-B(T/2).
+$$
+Iterating this identity (with $B(T)\le A(T)=O(T)$) yields $B(T)\sim C_{\rm odd}T$. For fixed $m\ne1$, equation (4) therefore contributes at least $(C_{\rm odd}2^{-m}/\log2-o(1))\log\log X$ distinct $p$. For $m=1$, the two halves instead contribute $(2C_{\rm odd}/\log2-o(1))\log\log X$. Sum any finite collection of source levels, then take its supremum. The sum of the weights is $\sum_{m\ge0}2^{-m}-2^{-1}+2=7/2$, proving (3).
+
+Consequently, if $2^n+1$ itself is eventually nonsquarefree, the total count $W(X)$ of base-2 Wieferich primes satisfies
+$$
+ \liminf_{X\to\infty}\frac{W(X)}{\log\log X}
+ \ \ge\ 12\frac{7C_{\rm odd}}{2\log2}+\frac1{\log2}
+ \ >\ 40.69.
+$$
+Indeed $F_0,\ldots,F_{11}$ are squarefree by their [known complete factorizations](https://maths-people.anu.edu.au/~brent/pd/rpb161.pdf), so their counts in (3) are disjoint by dyadic rank. In addition, all sufficiently large Fermat seeds themselves would have repeated prime factors, each of a different exact dyadic rank $2^{s+1}$. When $s\le(\log\log X)/\log2-O(1)$ these primes are at most $X$ by $p\le\sqrt{F_s}$, giving the last summand, disjoint from the twelve prime-odd-rank counts. No known unconditional upper bound of the needed size is used.
+
+There is also a branching obstruction without a counting limit. If the full sequence is eventually nonsquarefree, every sufficiently large Wieferich prime $q$ has, for each squarefree seed $F_s$, a distinct larger Wieferich child of order $2^{s+1}q$ by the same prime-row argument. The exact order determines both the parent prime and the label $s$. Thus the exact-order graph on the Wieferich primes contains a full infinite rooted tree with at least twelve children per vertex. This implication is about Wieferich vertices and does not follow from, or contradict, ordinary prime-chain estimates. It is a necessary condition for eventual nonsquarefreeness, not a proof that it cannot occur.
