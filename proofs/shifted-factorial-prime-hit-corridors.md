@@ -69,7 +69,11 @@ Indeed a fixed prime belongs to either of these lists on an interval of rows: fo
 $
  O_{\lambda,B,e,K}\!\left(\frac{X}{\log X}+\frac{K_0 X}{H}\right).
 $
-More generally, if a prime selector produces a total of $J$ membership intervals of total integer length $T$ (summing over primes), the same proof gives $O(L(J+T/H))$ witness rows. The lists can be chosen without regard to whether primes happen to fall inside a predetermined narrow tube.
+More generally, if a prime selector produces a total of $J$ membership intervals of total integer length $T$ (summing over primes), the same proof gives $O(L(J+T/H))$ witness incidences $(n,p)$, and hence at most as many witness rows. The lists can be chosen without regard to whether primes happen to fall inside a predetermined narrow tube.
+
+Two consequences:
+- In the ordinary linear tube $|p-\lambda n|\le w$, with $1\le w\le X$, each prime has a row interval of length $O_\lambda(w+1)$. Combining the multiplicity cap with the prime number theorem now gives $O_{\lambda,B,e,K}((X/\log X)(1+w/H))$ witness incidences. Thus almost all rows avoid **every** prime in the tube for $w=o(H\log X)$, beyond the bound from injectivity alone. If the eligible primes are a prescribed sparse subset with $A_X$ primes in the full ambient range, replace $X/\log X$ by $A_X$; this can give polynomial-width exclusions for that subset.
+- For fixed $\lambda\ge1$, even $K_0$ as large as $X^\delta$ with fixed $0<\delta<1$ is allowed in the successor list (the ambient range remains $O_\lambda(X)$). The same incidence bound shows that, outside $O_{\lambda,B,e,K}(X/\sqrt H)$ rows, at most $K_0/\sqrt H$ of their $K_0$ successors are witnesses. This is a statement about the fraction of selected primes, not a row-wise guarantee of no square witnesses.
 
 ## Slowly growing shift menus
 
