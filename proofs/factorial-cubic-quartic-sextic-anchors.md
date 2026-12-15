@@ -18,7 +18,7 @@ There is only one term in the binomial expansion whose exponent is a positive mu
 
 For $d=3$, $m$ is even and the sum is $-\binom{2m}{m}\equiv-((2m)!)^3\bmod p$, using $m!(2m)!\equiv-1\bmod p$. Also $J\equiv-1\bmod3$ in $\mathbb Z[\zeta_3]$: expand each character value $\zeta_3^e$ modulo $(1-\zeta_3)^2$, and note that the product of the values $\psi(t(1-t))$ for $t\ne0,1$ is $1$, so the exponents sum to a multiple of three. If $n!\equiv\pm1$, the unit $J$ reduces to $\mp1$. Its conjugate then reduces to zero by the norm identity. The integer trace $T=J+\bar J$ satisfies $|T|\le2\sqrt p$ and reduces to that same sign; for $p\ge7$ it must be exactly that sign. Since $T\equiv1\bmod3$, only $T=1$ is possible. Writing $J=(T+B\sqrt{-3})/2$ gives $4p=T^2+3B^2$, with $3\mid B$ from $J\equiv-1\bmod3$. This proves the count and the ordinary signs.
 
-For $d=4$, the reduction is $-(-1)^m\binom{3m}{m}=-\binom{2m}{m}\bmod p$, since the factors $2m+j$, $1\le j\le m$, reduce to the negatives of $2m+1-j$. Write $J=x+iy$, so $p=x^2+y^2$. This Jacobi sum is a unit at the chosen prime because the binomial coefficient is nonzero modulo $p$; hence it reduces to its trace $2x$. If $m!\equiv\pm1$, Wilson gives $((2m)!)^2\equiv-1$, and consequently $4x^2\equiv-1\bmod p$. The integer $4x^2+1$ is $k p$ for $1\le k\le4$ and $k\equiv1\bmod4$, so $k=1$. It follows that $y^2-3x^2=1$ and
+For $d=4$, the reduction is $-(-1)^m\binom{3m}{m}=-\binom{2m}{m}\bmod p$, since the factors $2m+j$, $1\le j\le m$, reduce to the negatives of $2m+1-j$. Write $J=x+iy$, so $p=x^2+y^2$. This Jacobi sum is a unit at the chosen prime because the binomial coefficient is nonzero modulo $p$; hence it reduces to its trace $2x$. If $(m!)^4\equiv1$, Wilson gives $((2m)!)^2\equiv-1$, and consequently $4x^2\equiv-1\bmod p$. The integer $4x^2+1$ is $k p$ for $1\le k\le4$ and $k\equiv1\bmod4$, so $k=1$. It follows that $y^2-3x^2=1$ and
 $$
  p=4x^2+1=\frac{(2|y|-1)(2|y|+1)}3.
 $$
@@ -64,6 +64,16 @@ $$
 A cubic hit forces $V\equiv1\bmod p$ and $T=1$, as shown above. If $p\equiv1\bmod4$ then $Q^2=-1$; multiplying an element of order four by a cube root of unity cannot give $1$ or $-1$. If $p\equiv3\bmod4$, then $Q^2=1$. In that case a simultaneous sextic hit would require $\overline\chi(4)=1$, equivalently $\psi(2)=1$.
 
 But pairing $t$ with $1-t$ in $J(\psi,\psi)$ shows $J\equiv\psi(1/4)=\psi(2)\pmod{2}$ in the Eisenstein integers: the unique fixed term is $t=1/2$ and the other terms occur twice. If $\psi(2)=1$, this makes the trace even, contrary to $T=1$. This proves mutual exclusion, including for the mirrored indices by Wilson's theorem.
+
+## Mutual exclusion at the eighth indices
+
+For $p\equiv1\bmod8$, put $m=(p-1)/8$. The group of indices $\{m,7m\}$ and the group $\{3m,5m\}$ cannot both contain an ordinary hit.
+
+To see this, put $U_j=\Gamma_p(j/8)$ and $\chi=\omega^{-m}$. Quadratic duplication and Gross–Koblitz give
+$$
+ U_1U_5=\overline\chi(4)\,U_2U_4.
+$$
+The reflection identity gives $U_3U_5=\pm1$, and $\Gamma_p(1/2)^4=1$. If both hit groups are present, then $U_1,U_3$ reduce to signs modulo $p$, so the fourth power of the displayed identity forces $U_2^4\equiv1\bmod p$: the character factor satisfies $\overline\chi(4)^4=1$. But $U_2=\Gamma_p(1/4)$ reduces to the three-quarter factorial up to a sign, and the quartic argument excludes fourth power one at either quartic index. This proves the claimed exclusion.
 
 ## Narrow bands around the cubic index
 
