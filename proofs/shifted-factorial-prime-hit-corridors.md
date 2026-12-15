@@ -1,6 +1,6 @@
 # Large prime divisors of nearby shifted factorials
 
-This note proves a short-interval multiplicity bound for the same prime or prime power dividing several shifted factorials. It also rules out isolated large prime divisors near any fixed linear slope on a density-one set, not just at special rational anchors. It does not show that any fixed shifted factorial is squarefree infinitely often.
+This note proves a short-interval multiplicity bound for the same prime or prime power dividing several shifted factorials. It controls isolated large prime divisors even in an adversarially chosen short list of primes, or around a center that stays nearly constant within each short block. It does not show that any fixed shifted factorial is squarefree infinitely often.
 
 ## A resultant obstruction to three hits
 
@@ -50,18 +50,16 @@ $$
 $$
 Indeed the first polynomial has leading coefficient of modulus at most $B$ and its roots are within distance $B$ of a negative index; the second polynomial evaluated at any such root has modulus at most $B(a+b+B+1)^b$. The resulting extra term $H\log B$ is $o(\log X)$. With $2L+1$ hits, use hits numbered $1,L+1,2L+1$ to make both gaps at least $L$.
 
-## Exclusion around a general slope
+## Adaptive short lists and narrow bands
 
-Fix $\lambda\ge1$ and the finite shift menu above. Let $w=w(X)\ge1$, and consider $n\in[X,2X]$ for which there is a prime $p>n$ with
-$$
- |p-\lambda n|\le w,\qquad p^e\mid n!+c
-$$
-for some allowed $c$. Partition the exponent interval into blocks of length $\lfloor H\rfloor$. In each block all such primes lie in an interval of length $O_\lambda(H+w)$. The uniform short-interval upper bound $\pi(u+v)-\pi(u)\ll v/\log v$ (the $q=1$ case of [Montgomery–Vaughan's Brun–Titchmarsh inequality](https://doi.org/10.1112/S0025579300004708)) and the hit cap give
+Partition $[X,2X]$ into blocks of length $\lfloor H\rfloor$ and assign each block any list of at most $S$ primes, independent of the lists in other blocks. The number of rows with a witness $p>n$ from their block's list is $O(XLS/H)$, where $L$ is the finite-menu constant. In particular, even adversarially selected lists of $o(H/L)$ primes per block can only account for $o(X)$ rows.
+
+If the assigned list comprises all primes in a band of width $2w$ around a prescribed center at each row, and that center oscillates by at most $V$ in each length-$H$ block, the whole candidate band in a block has length $O(V+w+1)$. The uniform short-interval upper bound $\pi(u+v)-\pi(u)\ll v/\log v$ (the $q=1$ case of [Montgomery–Vaughan's Brun–Titchmarsh inequality](https://doi.org/10.1112/S0025579300004708)) and the hit cap give
 $$
  \#\{n\in[X,2X]:\text{a hit}\}
- \ll_{\lambda,B,e,K}\frac{X}{H}\frac{H+w}{\log(H+w)}.
+ \ll_{B,e,K}\frac{X}{H}\frac{V+w+2}{\log(V+w+2)}.
 $$
-Thus there are $O(X/\log\log X)$ exceptions when $w=O(H)$, and $o(X)$ exceptions whenever $w=o(\sqrt{\log X\,\log\log X})$. The argument uses neither integrality nor rationality of $\lambda$. It also works for a different center function in each dyadic interval, provided its oscillation in each length-$H$ block is at most $DH$ and $DH+w=o(H\log H)$, where $D$ bounds the center's local slope. These are exclusions along prescribed narrow regions, not control of all primes $p>n$.
+For instance, if $V=0$ the centers can be arbitrary and unrelated between blocks. Width $w=O(H)$ gives $O(X/\log\log X)$ exceptions, and $w=o(\sqrt{\log X\,\log\log X})$ gives $o(X)$. The same bounds hold when $V=O(H)$, but for a fixed center $\lambda n$ with $\lambda\ge1$ there is a simpler and stronger bound: each integral offset from $\lfloor\lambda n\rfloor$ is injective in $n$, so the prime number theorem alone gives $O_\lambda(X(w+1)/\log X)$ candidate rows. The new conclusion is useful without that injectivity, notably for bands constant on each block. It does not control all primes $p>n$.
 
 ## Slowly growing shift menus
 
@@ -69,4 +67,4 @@ The bound also holds simultaneously over all nonzero integer shifts of absolute 
 $$
  \log(2B)=o(\log\log X\,\log\log\log X).
 $$
-Use $H=k\sqrt{\log X/(\log\log X+\log(2B))}$ with a sufficiently small positive fixed $k$. Then $\log H\sim\frac12\log\log X$; the resultant estimate is less than $\log X$ on taking logarithms, since the $H\log B$ term is $o(\log X)$ and the other term is bounded by $(H^2/4)\log(H+B+1)$. By Stirling one can take $L\ll 1+\log(2B)/\log\log(3B)=o(\log H)$. With width $w=O(H)$, the prime-counting argument now gives $O(XL/\log H)=o(X)$ exceptional rows, uniformly over the whole growing menu. For instance, $B=(\log X)^C$ for any fixed $C>0$ gives $O_C(X/\log\log\log X)$ exceptions for width $O(\sqrt{\log X/\log\log X})$. As before, the assertion concerns $p>n$; it also applies without change to a shift chosen separately at every row within the allowed range.
+Use $H=k\sqrt{\log X/(\log\log X+\log(2B))}$ with a sufficiently small positive fixed $k$. Then $\log H\sim\frac12\log\log X$; the resultant estimate is less than $\log X$ on taking logarithms, since the $H\log B$ term is $o(\log X)$ and the other term is bounded by $(H^2/4)\log(H+B+1)$. By Stirling one can take $L\ll 1+\log(2B)/\log\log(3B)=o(\log H)$. With block oscillation and width both $O(H)$, the prime-counting argument now gives $O(XL/\log H)=o(X)$ exceptional rows, uniformly over the whole growing menu. For instance, $B=(\log X)^C$ for any fixed $C>0$ gives $O_C(X/\log\log\log X)$ exceptions for width $O(\sqrt{\log X/\log\log X})$. As before, the assertion concerns $p>n$; it also applies without change to a shift chosen separately at every row within the allowed range.
