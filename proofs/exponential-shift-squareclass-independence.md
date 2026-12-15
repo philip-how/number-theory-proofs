@@ -59,43 +59,29 @@ To rule this out, fix a radius of roots of $P$ and choose the largest exponent $
 
 As in the short-block result, deleting all coordinates up to a sufficiently small constant times $\sqrt X\log X$ retains a matching for any prescribed fraction strictly less than one of the selected grid rows and labels.
 
-## A growing menu and arbitrary fixed power classes
+## Growing shift menus and general power classes
 
-Fix $A\ge2$ and an integer $\ell\ge2$. For some sufficiently small constant $\delta>0$ depending on $A,\ell$, set
+Fix $A\ge2$ and an integer $\ell\ge2$. Let $I$ be an interval of $B$ consecutive exponent rows in $[X,2X)$, and take the positive shifts $r+1,\ldots,2r$. For a sufficiently small constant $\delta_{A,\ell}>0$, the condition
 $$
- r=\left\lfloor\frac{\delta X}{(\log X)^2}\right\rfloor,\qquad
- I=[X,X+\log X]\cap\mathbb Z,\qquad c\in\{r+1,\ldots,2r\}.
+ r B\bigl(B+\log(2r)\bigr)\le\delta_{A,\ell} X
 $$
-The roughly $\delta X/\log X$ normalized values $1+c A^{-n}$ are independent in $\mathbb Q^\times/(\mathbb Q^\times)^\ell$ in the sense that the map from their exponent vectors in $(\mathbb Z/\ell)^{r|I|}$ is injective. They can consequently be matched, except for any prescribed positive fraction of the labels, to distinct primes $p>bX$ whose valuation in the corresponding $A^n+c$ is not divisible by $\ell$, for a sufficiently small $b>0$. This uses growing shifts and does not assert a fixed-translate squarefree subsequence.
+guarantees that these $rB$ normalized values are independent in $\mathbb Q^\times/(\mathbb Q^\times)^\ell$, meaning that the map from $(\mathbb Z/\ell)^{rB}$ is injective. In particular one may take $B=\lfloor\log X\rfloor$ and $r=\lfloor\delta X/(\log X)^2\rfloor$, or use $B=1$ and $r=\lfloor\delta X/\log X\rfloor$, with $\delta>0$ small. Both give on the order of $X/\log X$ independent labels.
 
-Suppose otherwise and let $a_i\in\{1,\ldots,\ell-1\}$ be the nonzero exponents of a relation, with $K$ active labels, and $s_i=a_i/\ell$. Write $m,M$ for the first and last active rows and $T=\sum s_i$. Consider
+For the proof, take a nonzero relation with active exponents $1\le a_i<\ell$, and write
 $$
-F(z)=\prod_i (1+c_i z/A^{n_i})^{s_i}.
+ P(z)=\prod_i(1+c_i A^{-n_i}z)^{a_i},\qquad F(z)=P(z)^{1/\ell},
+ \qquad H=\deg P=\sum_i a_i .
 $$
-The proposed rational $\ell$-th root $F(1)$ has denominator dividing $A^{M\lceil T\rceil}$. The Taylor sum through degree $d$ clears with denominator $\ell^{2d}A^{Md}$: the denominator of $\binom{a/\ell}{j}$ divides $\ell^{2j}$. For primes not dividing $\ell$, this is $p$-adic integrality of the binomial coefficient at a $p$-adic integer; for $p\mid\ell$, the additional factorial denominator has valuation at most $j$. On the Cauchy circle of radius $A^m/(4r)$, the sum of the factor magnitudes $|c_i z/A^{n_i}|$ is $O_A(r)$ by the geometric decay across rows. Therefore for $d\ge\lceil T\rceil$ the tail at $1$ after clearing denominators is at most
-$$
- \exp\bigl((d(M-m)-m)\log A+O_{A,\ell}((d+1)\log(2r)+r)\bigr). \tag{1}
-$$
+Let $m,M$ be the first and last active rows. The positive rational $F(1)$ would have denominator dividing $A^{M\lceil H/\ell\rceil}$. The Taylor sums through degree $d\ge\lceil H/\ell\rceil$ clear with denominator $\ell^{2d}A^{Md}$: the denominator of $\binom{a_i/\ell}{j}$ divides $\ell^{2j}$. Away from primes dividing $\ell$ this follows by $p$-adic integrality of binomial coefficients at $p$-adic integers; at primes dividing $\ell$ the additional factorial denominator has valuation at most $j$.
 
-We next find a nonzero coefficient at an integer degree $q$ bounded by $O_{A,\ell}(K+r\log(2r))$. Scale and reverse the variable so that the series is $G(w)=\prod_i(1-t_i w)^{s_i}$, where $t_i$ is $c_i A^{-n_i}$ divided by its maximum. This maximum occurs uniquely at the first active row and its largest selected shift, since $2r/A<r+1$. Index it by $i=1$, so $t_1=1$. Put $B_1=\prod_{i>1}(1-t_i)^{s_i}$. The following estimates are uniform in the selection:
+On the Cauchy circle of radius $A^m/(4r)$ the sum of the factor magnitudes $|c_i z/A^{n_i}|$ is $O_A(r)$ by geometric decay across rows. Thus for each $d$ between $\lceil H/\ell\rceil$ and $H+\ell$, the tail at one after clearing denominators is bounded by
 $$
- \sum_i t_i\ll_A r,\qquad
- S=\sum_{i>1}\frac{t_i}{1-t_i}\ll_A r\log(2r),\qquad
- B_1\ge e^{-S},\qquad 1-t_i\gg_A r^{-1}\ (i>1).
+ \exp\bigl((d(M-m)-m)\log A+O_{A,\ell}((d+1)\log(2r)+r)\bigr).
 $$
-Indeed in the first row the deficits from the maximum have distinct integral numerators and denominator at most $2r$. In the next row they have denominator at most $2Ar$, again with distinct positive integral numerators. Both reciprocal deficit sums are bounded by harmonic sums. From the third row onward the ratios are bounded away from one and have geometric total.
+Here $d=O_\ell(rB)$ and $M-m<B$, so the displayed hypothesis makes this less than one. All these rational truncations equal $F(1)$. The Taylor polynomial through $\lceil H/\ell\rceil$, raised to the $\ell$-th power, therefore agrees with $P$ through degree $H+\ell$ and has degree at most $H+\ell$. It would be identical to $P$. But the linear factors are distinct: the ratio of any two shifts is strictly between $1/2$ and $2$, so it cannot be a nontrivial power of $A$; at the same row the labels are distinct. Each root has multiplicity $a_i$ not divisible by $\ell$, a contradiction.
 
-Choose $q\ge\lceil T\rceil+2$ and $q\ge C_{A,\ell}r\log(2r)$ with the constant sufficiently large. Deforming the coefficient integral to the cut $[1,\infty)$ expresses the coefficient, up to a fixed sign, as $\pi^{-1}\int_1^\infty\operatorname{Im} G(x+i0)x^{-q-1}\,dx$. The outer circle tends to zero because $G(w)=O(|w|^T)$ at infinity and $q>T$. On the first cut segment, before the next root radius, the imaginary part has constant sign. The portion $x=1+u$, $0\le u\le1/q$, contributes in absolute value $\gg_\ell B_1 q^{-1-s_1}$. Indeed the first factor gives $\sin(\pi s_1)u^{s_1}$, and for the other factors the product differs from $B_1$ by at most a constant factor there because $S u=O(1)$ and every $u t_i/(1-t_i)$ is small.
+For the matching, deleting $D$ prime coordinates reduces the number of distinct images of the exponent vectors on any $k$ labels by at most a factor $\ell^D$. Their remaining support therefore uses at least $k-D$ distinct coordinates. This argument works even if $\ell$ is composite. Delete the primes through $bX$, including the primes of $A$ so normalization no longer changes a retained coordinate. Hall's theorem with dummy vertices matches all but $\pi(bX)$ labels to actual prime coordinates. For the two choices above, the prime number theorem and a sufficiently small $b>0$ make this loss less than any prescribed positive fraction. A matched prime has valuation not divisible by $\ell$.
 
-All subsequent cut portions below $2$ start at $u\gg_A1/r$. On these portions
-$$
- |G(1+u)|\le B_1 u^{s_1}e^{S u},
- \qquad (1+u)^{-q-1}\le e^{-q u/2}.
-$$
-With $q\ge4S$, their total absolute contribution is at most $O_\ell(B_1 q^{-1-s_1}e^{-c_A q/r})$. For $x\ge2$, the bound $|G(x+i0)|\le (x/2)^T e^{O_A(r)}$ follows from $|1-t_i x|\le (x/2)(1+2t_i)$. This tail is $O(2^{-q}e^{O_A(r)}/(q-T))$, negligible relative to the first contribution by $B_1\ge e^{-S}$ and the choice of $q$. Thus the coefficient at degree $q$ is nonzero.
+For a **fixed** menu, the original short-block proof also works with $\ell$ in place of $2$, if $\lambda<\sqrt{\ell/((\ell-1)r)}$. In the two consecutive truncations take even $q$ just above $\lceil H/\ell\rceil$, up to the fixed threshold needed for coefficient asymptotics. A largest normalized factor at either sign has exponent $a_i/\ell\in(0,1)$. Its leading coefficient contribution has size comparable to $q^{-1-a_i/\ell}$, by the same binomial convolution at its singular point. If both signs occur, the smaller exponent dominates; for equal exponents their contributions at even $q$ have the same sign and positive analytic factors. There are only finitely many possible exponents. This replaces the square-root coefficient estimate and the rest is unchanged.
 
-Choose the smallest integer meeting the two lower bounds on $q$. Since $K\le r(1+\log X)$, we have $q=O_{A,\ell}(\delta X/\log X)$, and the exponent in (1) at $d=q-1,q$ is negative of order $X$ after selecting a sufficiently small $\delta$. Both truncations would then equal the proposed rational root, contradicting the nonzero coefficient.
-
-For the matching, deleting $D$ prime coordinates reduces the number of distinct images of the exponent vectors on any $k$ labels by at most a factor $\ell^D$. Their remaining support therefore uses at least $k-D$ distinct prime coordinates. This argument works even if $\ell$ is composite. Delete the primes through $bX$, including the primes of $A$ so that normalization no longer changes any retained coordinate. Hall's theorem with dummy vertices matches all but $\pi(bX)$ labels to actual prime coordinates. The prime number theorem and small enough $b$ give the claimed fraction.
-
-The same fixed-$\ell$ independence and matching hold on the spread-out grid above for fixed labels, with the constant in $g$ allowed to depend on $\ell$. In that proof put the selected binomials in $P$ to exponents $a_i\in\{1,\ldots,\ell-1\}$, truncate its $\ell$-th root from $\lceil H/\ell\rceil$ through $H+\ell$, and use denominator $\ell^{2\lfloor T/e_{\min}\rfloor}B^T$. The argument now makes $P$ an $\ell$-th power polynomial, whereas the isolated root has multiplicity $a_i$ not divisible by $\ell$. Independence modulo several powers does not guarantee a prime of valuation exactly one: for example, a vector with entries $2$ and $3$ has full additive order modulo every $\ell$ but neither entry equals one.
+The spread-out grid likewise works for fixed $\ell$ with a larger constant in $g$. Put the selected binomials in $P$ to exponents $a_i\in\{1,\ldots,\ell-1\}$, truncate its $\ell$-th root from $\lceil H/\ell\rceil$ through $H+\ell$, and use denominator $\ell^{2\lfloor T/e_{\min}\rfloor}B^T$ in the weighted argument. The isolated root then has multiplicity $a_i$ rather than one, still not divisible by $\ell$. Independence modulo several powers does not guarantee a prime of valuation exactly one: a vector with entries $2$ and $3$ has full additive order modulo every $\ell$ but neither entry equals one.
