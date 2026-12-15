@@ -235,3 +235,25 @@ $$
  O_c\!\left(\frac{AH(A+H)(1+\log(1+\min(A,H)))+A^3}{\log X}\right),
 $$
 using $\gcd(a,h)=\sum_{d\mid a,h}\varphi(d)$ and the separate $h=0$ term. None of these counts handles the unrestricted high-order tail.
+
+The factorial bound from Ford also controls the upper deviation in the **distinct** factor count. For fixed $\beta>1$, summing the factorial terms with $j\ge\beta L$ gives
+$$
+ \#\{p\le Y:\omega_{>y}(p-1)\ge\beta L\}
+ \ll_{\beta,\epsilon}
+ \frac{Y(\log y)^{1-\beta}}{(\log Y)^{\,2-\beta+\beta\log\beta}\sqrt L}.
+$$
+The factorial ratio now decreases geometrically above the threshold; Stirling gives the displayed exponent. The same one-hit transfer applies to these primes.
+
+For comparison, an upper deviation counting **multiplicities** gives a useful independent bound. Write $\Omega_{>y}$ for that count and fix $1<\beta<3$. First discard $p$ for which $p-1$ is $Z$-smooth, where $Z=Y^{1/L}$. For each fixed $B_0$, Rankin's bound at $\sigma=1-(B_0+2)/\log Z$ gives
+$$
+ \#\{m\le Y:m\text{ is }Z\text{-smooth}\}
+ \le Y^\sigma\prod_{\ell\le Z}(1-\ell^{-\sigma})^{-1}
+ \ll_{B_0}Y/(\log Y)^{B_0+1}.
+$$
+In fact the Euler product is $O_{B_0}(\log Z)$, because $\sum_{\ell\le Z}(\ell^{-\sigma}-1/\ell)=O_{B_0}(1)$ by partial summation. Otherwise write $p-1=k q$ with $q$ the largest prime factor, so $q>Z>y$. The pair sieve costs $O(Y L^2/(\varphi(k)\log^2 Y))$ for each $k$. Since $\Omega_{>y}(p-1)=1+\Omega_{>y}(k)$, multiply this upper bound by $\beta^{1+\Omega_{>y}(k)-\beta L}$ on the indicated upper tail. The sum of $\beta^{\Omega_{>y}(k)}/\varphi(k)$ over $k\le Y$ is at most the corresponding Euler product, of size $O_\beta((\log Y)^\beta(\log y)^{1-\beta})$. The local factors are $1+\beta/\ell+O_\beta(\ell^{-2})$ above $y$ and $1+1/\ell+O(\ell^{-2})$ below it; $\beta<3$ ensures convergence even at the smallest possible rough prime. Consequently
+$$
+ \#\{p\le Y:\Omega_{>y}(p-1)\ge\beta L\}
+ \ll_{\beta,\epsilon}
+ \frac{Y L^2(\log y)^{1-\beta}}{(\log Y)^{\,2-\beta+\beta\log\beta}} .
+$$
+For fixed $y$, both upper-tail bounds give density-one exclusions through $X(\log X)^{2-\beta+\beta\log\beta-\eta}$ on integer exponent rows, and one power of $\log X$ less on prime rows, for ordinary witnesses with the respective factor count at least $\beta\log\log p$. These do not exclude ordinary witnesses whose shifted-prime factorization has a typical count.
