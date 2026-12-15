@@ -43,7 +43,7 @@ For signs $\pm1$ and depth two, it is possible to control reflected pairs across
 $$
  |p-\lambda n|\le w(n),\qquad w(n)=o(n^{1/3}\log n).
 $$
-For Lebesgue-almost every fixed real $\lambda\ge1$, the same assertion holds with $w(n)=n^{1/2}/(\log n)^{1/4+\epsilon}$, for every $\epsilon>0$. These statements require a square hit at both $n$ and $p-1-n$; they do not exclude a singleton.
+For Lebesgue-almost every fixed real $\lambda\ge1$, the same assertion holds with $w(n)=n^{1/2}/[(\log n)^{1/4}(\log\log n)^{1+\epsilon}]$, for every $\epsilon>0$. These statements require a square hit at both $n$ and $p-1-n$; they do not exclude a singleton.
 
 Write $H_n=\sum_{j=1}^n1/j\bmod p$ and $W_p=((p-1)!+1)/p\bmod p$. The Wilson reflection identity in the first section, expanded modulo $p^2$, implies $H_n=W_p$ at a reflected square pair, because the signs force $n!(p-1-n)!\equiv(-1)^{n+1}\bmod p^2$. If two starts are $n,n+h$ for the same prime, both inequalities $n,n+h<p$ hold and
 $$
@@ -70,7 +70,7 @@ $$
 $$
 This is $o(X)$ at the stated fixed-slope widths, uniformly on dyadic intervals.
 
-For the metric assertion, the same argument on the entire length-$X$ interval gives $O_C(X^{3/2}/(\log X)^{3/4})$ incidences in $n<p\le (2C+1)X$, for fixed $C$. An incidence lies in the band for a set of slopes $\lambda\in[1,C]$ of measure at most $2w/X$. The integral in $\lambda$ of the fraction of exceptional rows is therefore $O_C(w X^{-1/2}/(\log X)^{3/4})$. Take $w=X^{1/2}/(\log X)^{1/4+\epsilon}$ and sum over dyadic $X$. Tonelli's theorem gives the assertion for almost every slope, first on each compact interval and then for all $\lambda\ge1$. Taking a countable set of positive $\epsilon$ tending to zero gives the stated simultaneous form.
+For the metric assertion, the same argument on the entire length-$X$ interval gives $O_C(X^{3/2}/(\log X)^{3/4})$ incidences in $n<p\le (2C+1)X$, for fixed $C$. An incidence lies in the band for a set of slopes $\lambda\in[1,C]$ of measure at most $2w/X$. The integral in $\lambda$ of the fraction of exceptional rows is therefore $O_C(w X^{-1/2}/(\log X)^{3/4})$. Take $w=X^{1/2}/[(\log X)^{1/4}(\log\log X)^{1+\epsilon}]$ and sum over dyadic $X$. Tonelli's theorem gives the assertion for almost every slope, first on each compact interval and then for all $\lambda\ge1$. Taking a countable set of positive $\epsilon$ tending to zero gives the stated simultaneous form.
 
 ## Pointwise spacing, with one exceptional gap
 
@@ -81,3 +81,22 @@ $$
  P_4(z)+1=(z^2+5z+5)^2.
 $$
 Thus the two starts can occur at gap four only when $n^2+5n+5\equiv0\bmod p$. In particular $5$ must be a square modulo $p$. Three starts in the short interval would give a gap other than four. No assertion is made that the exceptional gap is realized for infinitely many primes.
+
+## A bound for single hits with a prescribed reflected phase
+
+Fix a real slope $\lambda\ge1$. For each prime $p$ in the ambient range, assign any list of at most $K$ elements of $\mathbb F_p$, the same list for every row at that prime. Count square hits at $n$ for which the reflected factorial satisfies
+$$
+ q_p((p-1-n)!)\ \text{belongs to the assigned list}.
+$$
+The previous incidence bound extends to
+$$
+ O_\lambda\left(\frac{KX}{\log X}
+      +\left(\frac{K w X}{\log X}\right)^{3/4}\right)
+$$
+on $X\le n\le2X$, with $1\le w\le X$ and, for example, $1\le K\le\log X$. Thus even actual singleton square hits are excluded on density-one rows in the prescribed band and phases when $K=o(\log X)$ and $K w=o(X^{1/3}\log X)$. The special phase zero gives the reflected-pair result, because ordinary Wilson reflection already gives $(p-1-n)!\equiv\pm1\pmod p$ at any signed square hit.
+
+In fact the Fermat quotient of the exact Wilson reflection identity gives
+$$
+ q_p(n!)+q_p((p-1-n)!)=W_p-H_n.
+$$
+Hence two square hits at the same prime with the same reflected phase still satisfy $H_n=H_{n+h}$ and the tame product condition. Subdivide each prime's list by its reflected phase and then into five sublists as before. This costs only a factor $K$ in first hits and long gaps, not in the bound on short gaps: a given starting row and gap at a prime lies in at most one phase sublist. Optimizing at $D\asymp(K w X/\log X)^{1/4}$ gives the claim. It does not exclude singleton hits with unrestricted reflected phase.
