@@ -1,0 +1,105 @@
+# Choosing fixed shifts with larger ordinary-square cutoffs
+
+An odd prime $p$ is called ordinary if $2^{p-1}\not\equiv1\bmod p^2$. The shifts below are **fixed integers**, not functions of the exponent.
+
+1. There is a fixed positive $c>1$ for which more than $0.020\%$ of all integers $n$, in lower density, have no ordinary square divisor $p^2\mid 2^n+c$ with $p\le4.09n\log n$.
+2. Another fixed positive shift gives a positive relative density of rows $n=4m$ with cutoff $3.72n\log n$, and a positive relative density of rows $n=4r$, $r$ prime, with cutoff $9.4n$.
+3. For any prescribed finite $C>0$ and any $\epsilon>0$, one can choose a single $c=c(C,\epsilon)>1$ for which ordinary squares through $Cr$ are absent on a set of prime exponents $r$ of lower relative density at least $1-\epsilon$.
+
+All statements also clear a fixed small-prime range, including Wieferich primes there. They give positive translates of both sets $\{2^n-1\}$ and $\{2^n+1\}$, via the translation amounts $c+1$ and $c-1$. They do not exclude larger ordinary squares or unrestricted Wieferich squares.
+
+## The uniform small-prime clearance
+
+For the first two statements let $P=2^{40}$ and $B=\prod_{3\le p\le P}p$, the product over odd primes. Both shifts are odd and divisible by every odd $p\le P$, so no such prime divides a term. Write $t_p=\operatorname{ord}_p(2)$. The all-prime period bound in the [ordinary-square sieve](ordinary-square-sieve-prime-exponents.md), Section 1, gives
+$$
+ T_P=\sum_{p>P}\frac1{(p-1)\varphi(t_p)}
+ \le \frac{8.1P^{-7/15}}{(1-2^{-7/15})\log P}<0.00000255.
+$$
+For integers $n\le X$, an ordinary prime excludes at most one class modulo $p t_p$, so its period contribution is at most $X/(p t_p)$, with one additional row for each eligible prime through the cutoff. The total period contribution divided by $X$ is at most $T_P$. For $n=4m$ the relative loss in the multiples of four is at most $4T_P$.
+
+For prime parameters $r$ in $n=kr$, $k=1$ or $4$, the corresponding period is $p t_p/\gcd(k,t_p)$. A unit class has asymptotic prime density its inverse totient, which is at most $k/((p-1)\varphi(t_p))$. Apply the prime number theorem in progressions first up to a fixed cutoff and Brun–Titchmarsh up to $X^\eta$ for a fixed $0<\eta<1/2$, then let the fixed cutoff grow. Nonunit classes in this range only affect primes $r\le X^\eta$. For larger $p$ the sum of the integer-period contributions is $o(X/\log X)$ by the same tail bound. Thus the relative period loss is at most $kT_P$, on top of the prime-candidate floor loss.
+
+For reference, for an odd prime $\ell$ let $F_\ell$ be the one-way failure probability when comparing the $\ell$-primary log valuations of two independent bases to depth three:
+$$
+ F_\ell=\frac{\sum_{\nu=1}^2\ell^{-\nu}(1-\ell^{-2\nu})+
+             (1-\ell^{-6})/(\ell^2(\ell-1))}{\ell+1}.
+$$
+This is the [higher Kummer test](ordinary-square-kummer-phase-cutoffs.md); use $1-F_\ell$ when only inclusion is required, and $1-2F_\ell$ when the two orders must agree at $\ell$.
+
+## The \(4.09n\log n\) cutoff
+
+Take $c=(3B^{64})^{2\cdot3^8}$ and select the exponents $n\equiv2\bmod4$ with $3\nmid n$. They have density $1/6$. Since $n$ is even and $c$ is a square, a candidate prime must have $p\equiv1,5\bmod8$.
+
+For $p\equiv5\bmod8$, the discrete logarithm of $2$ is odd and $v_2(p-1)=2$. The equation $2^n=-c$ modulo $p$ requires the log of $-c$ to be $2\bmod4$, which holds only when the log of $3$ is even. This forces $p\equiv1\bmod3$ in this class. For $p\equiv1\bmod8$, take square-root logs of $2$ and $-c$. The latter is the log of $i(3B^{64})^{3^8}$, so its parity equals that of the log of $3$: the other terms are even. The square-root log relation from $n\equiv2\bmod4$ requires it to be even, again forcing $p\equiv1\bmod3$. Once even, divide this target log by two and compare its truncated valuation to that of the square-root log of $2$, since $n/2$ is odd. The two coordinates are uniform and independent; if $a=\min(v_2(p-1),6)$, the comparison has depth $a-2$. Its matching probability is $1/3+(2/3)4^{-(a-2)}$. Averaging over class $p\equiv1\bmod24$ gives $R'=0.4287109375$ (weights $2^{2-a}$ at $a=3,4,5$ and $1/8$ at $a=6$).
+
+All surviving candidates are therefore in $p\equiv1\bmod3$. Because $3\nmid n$ and $-c$ is a $3^8$-th power, $2$ must be a $3^{\min(v_3(p-1),8)}$-th power. Its conditional probability on this class is
+$$
+ G=2\sum_{\nu=1}^{7}3^{-2\nu}+3^{-15}.
+$$
+For odd $\ell\ge5$ apply the ordinary one-way tests. Hence the candidate density is at most
+$$
+ \Delta=\frac{1+R'}8\,G\prod_{\substack{5\le\ell\le4999\\\ell\ \mathrm{prime}}}(1-F_\ell)
+ <0.040697660.
+$$
+
+The independence here is over a fixed cyclotomic field containing the necessary roots of unity, with $3$-part of conductor $3^8$. At odd $\ell\ge5$, the rational bases $2$ and $-c$ have independent Kummer classes: use valuations at $2$ and an odd prime larger than $4999$ dividing $B$ once, whose valuation in $c$ is prime to $\ell$. The square classes of $\sqrt2,\sqrt3$ are also independent in this field: the second has odd valuation at $3$, and a fourth root of $2$ cannot lie in an abelian field. Higher powers follow by reducing first modulo the prime and absorbing roots of unity. At $3$ only the radical of $2$ is needed. Coprime Kummer degrees over the cyclotomic base and fixed-field Chebotarev justify the fibre probabilities.
+
+Apply the floor bound with $Y=4.09X\log X$. The surviving proportion among all integers up to $X$ is at least $1/6-T_P-4.09\Delta+o(1)>0.00020$.
+
+## The \(3.72n\log n\) and \(9.4n\) cutoffs
+
+Take instead $c=B^{4\cdot2^{16}}$ and write $n=4m$. For $p\mid 2^n+c$, $p\nmid 2B$, the ratio $2^m/B^{2^{16}}$ has order exactly eight. Write $v_2(p-1)=2+b$, $b\ge1$. For $1\le b\le16$, the cyclic logarithm relation gives
+$$
+ m e_2\equiv 2^{16}e_B+(p-1)/8\pmod{(p-1)/4},
+$$
+so $v_2(m e_2)=b-1$. Since $p\equiv1\bmod8$, the log $e_2$ is even, and the log of $\sqrt2$ is uniform at the required lower depth. Conditional on $p\equiv1\bmod8$, the frequency at $b$ is $2^{-b}$. For unrestricted $m$ the acceptance at $b\le16$ is at most $1-2^{-(b-1)}$; for an odd prime parameter $m=r$ it is exactly $2^{-(b-1)}$ (zero for $b=1$). Ignore $b>16$. The resulting dyadic factors, conditional on the class $p\equiv1\bmod8$, are
+$$
+ \frac13+\frac23\,4^{-16},\qquad
+ \frac16+2^{-16}-\frac23\,4^{-16},
+$$
+respectively.
+
+For the odd tests the bases $2,-c$ are independent at every selected odd $\ell$, because the exponent $4\cdot2^{16}$ is odd-prime-to and $B$ contains an odd prime outside the cyclotomic conductor to the first power. Use the one-way factors for unrestricted $m$. For prime $r>4999$, its multiplication cannot change any of the tested odd primary orders, so use the two-way factors without any assumption on the other prime divisors of the order. This gives respective candidate densities at most $\kappa_i/4,\kappa_p/4$, where
+$$
+ \kappa_i=\left(\tfrac13+\tfrac23\,4^{-16}\right)\prod_{3\le\ell\le4999}(1-F_\ell)
+ <0.26878878,
+ \qquad
+ \kappa_p=\left(\tfrac16+2^{-16}-\tfrac23\,4^{-16}\right)
+          \prod_{3\le\ell\le4999}(1-2F_\ell)<0.10628870 .
+$$
+The products are over primes. The relative surviving proportions are bounded below by $1-4T_P-3.72\kappa_i>0.00009$ and $1-4T_P-9.4\kappa_p>0.00087$, respectively.
+
+## Any finite linear cutoff on prime rows
+
+Choose $P$ large enough that $T_P<\epsilon/2$, and let $B$ again be the odd prime product through $P$. Take $c=B^{h}$ with $h$ the product of the odd primes $\ell\le L$, for a sufficiently large fixed $L$. For a prime exponent $r>L$, if a candidate $p$ satisfies $p\equiv1\bmod\ell$ at one of these $\ell$, then $-c$ is an $\ell$-th power. Since $\ell\nmid r$, the congruence $2^r=-c\bmod p$ forces $2$ to be an $\ell$-th power as well. Conditional on $p\equiv1\bmod\ell$, the latter probability is $1/\ell$. The radical extensions for base $2$ are independent over the cyclotomic base and the activations are independent by CRT. The candidate density at most $\prod_{3\le\ell\le L}(1-1/\ell)$ tends to zero. Choose $L$ so that $C$ times the product is less than $\epsilon/2$, and use the prime-row bound through $CX$. This proves the assertion for one fixed shift depending on $C,\epsilon$.
+
+## Numerical certificate
+
+The following code rounds the products upward on a fixed-point scale. It uses no package.
+~~~python
+from fractions import Fraction as Q
+from math import isqrt
+S=10**30
+def ceilq(x):
+    return -(-x.numerator//x.denominator)
+def prime(p):
+    return p>1 and all(p%d for d in range(2,isqrt(p)+1))
+def F(l):
+    return (sum(Q(1,l**v)*(1-Q(1,l**(2*v))) for v in (1,2))
+            +Q(1,l*l*(l-1))*(1-Q(1,l**6)))/(l+1)
+one=two=omit3=S
+for l in range(3,5000):
+    if not prime(l):
+        continue
+    f=int(S*F(l))
+    one=ceilq(Q(one*(S-f),S))
+    two=ceilq(Q(two*(S-2*f),S))
+    if l!=3:
+        omit3=ceilq(Q(omit3*(S-f),S))
+G=sum(Q(2,3**(2*v)) for v in range(1,8))+Q(1,3**15)
+Rp=Q(439,1024)
+assert Rp==Q(4287109375,10**10)
+assert Q(omit3,S)*(1+Rp)*G/8 < Q(40697660,10**9)
+assert Q(one,S)*(Q(1,3)+Q(2,3*4**16)) < Q(26878878,10**8)
+assert Q(two,S)*(Q(1,6)+Q(1,2**16)-Q(2,3*4**16)) < Q(10628870,10**8)
+~~~
