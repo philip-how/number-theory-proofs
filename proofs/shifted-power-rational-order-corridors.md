@@ -42,3 +42,30 @@ Finally, for nonzero \(h\) use \(\gcd(k,h)=\sum_{d\mid k,\,d\mid h}\varphi(d)\) 
  \ll K H(K+H)\log(2\min(K,H)).
 \]
 This gives (1). A corridor with \(h=0\) can always be reduced by dividing \(j,k\) by their gcd, without changing its applicability. The estimates do not control primes or orders outside these corridors, and they do not supply whole-squarefree values.
+
+## Appendix: short rational residues at every lifted order
+
+Allow any order $T=\operatorname{ord}_{p^e}(a)\ge D\ge 2$, without putting $T$ in a fixed multiple of the row length. Count distinct incidences $(n,p)$ with $X<n\le 2X$ and some $e\ge1$ for which $p^e\mid a^n+c$ and
+$$
+ tn\equiv h\pmod T,\qquad 1\le t\le S,\quad 1\le |h|\le H.
+$$
+There are at most
+$$
+ \ll_{a,c}
+ \frac{SH(S+H)}{\log D}
+ \left(1+\frac XD\log(2\min(S,H))\right)
+$$
+such incidences. The logarithm inside the parentheses can be replaced by $1$ if the pairs $(t,h)$ are coprime, if $H=1$, or if $\gcd(t,T)$ at the witnessing depth has all its prime factors in a fixed finite set. In the last case the implied constant may depend on that set.
+
+If $n$ is restricted to primes and $D\le T\le X^{1-\epsilon}$, the proportion of prime rows in $(X,2X]$ meeting any such incidence is at most
+$$
+ \ll_{a,c,\epsilon}
+ \frac{SH(S+H)\log(2\min(S,H))\log\log(3X)}{D\log D}.
+$$
+The same logarithm omission applies. For example, with $H=1$ and $D=X^\alpha$ for $0<\alpha<1-\epsilon$, short signed inverses up to $S=o\big(\sqrt{D\log X/\log\log X}\big)$ are simultaneously excluded at every depth on almost all prime rows in this order window. This excludes actual singleton witnesses in that range, including prime squares; it does not control long inverses.
+
+**Proof.** The integer marker is $(-c)^t-a^h$ if $h>0$, and $a^{|h|}(-c)^t-1$ if $h<0$. It is nonzero by multiplicative independence, and its absolute logarithmic height is $O_{a,c}(t+|h|)$. The same prime power $p^e$ divides the marker. For each fixed $(p,t,h)$ retain the least depth satisfying marker divisibility, the order restrictions, and solvability of the congruence (and the fixed-prime-alphabet restriction, if used). Any qualifying witness at a larger depth reduces to this one because the orders form a divisibility chain. The retained power $p^e\ge T\ge D$ consumes at least $\log D$ of the marker's logarithmic height, giving $O((t+|h|)/\log D)$ choices of $p$.
+
+Put $g=\gcd(t,T)$. The row congruence imposes a single class modulo $T/g$, so the number of integer rows is at most $1+Xg/T$ and $g\mid\gcd(t,h)$. Sum over the pairs using the gcd identity in the main proof. If $g$ is supported on a fixed prime set, expand only over divisors with primes in that set; the sum of $\varphi(d)/d^2$ over those divisors is the product of the corresponding factors $1+1/p$, so no growing logarithm is needed. For prime rows in the stated window the class modulo $T/g$ must be reduced, since a prime $n>X$ cannot divide that smaller modulus. Brun–Titchmarsh gives at most $O_\epsilon(X/(\varphi(T/g)\log X))$ primes in the class. Use $\varphi(m)\gg m/\log\log(3X)$ for $1\le m\le X$ and divide by the number of prime rows.
+
+The zero offset $h=0$ also has a separate prime-row bound for $S<D$: at most $O_{a,c}(S^2/\log D)$ incidences, without an upper order cutoff. Indeed the nonzero marker is then $(-c)^t-1$, and the selected least order has $T/g>1$, so a prime row in the class $0\bmod T/g$ must equal $T/g$. With $T\le X^{1-\epsilon}$ this zero-offset case is empty. Finally, when $T>2SH$, two admissible short pairs at the same order must be rationally proportional: $T$ divides their cross determinant, whose absolute value is at most $2SH$.
