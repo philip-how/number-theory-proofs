@@ -143,3 +143,26 @@ $$
  \ge \tfrac12(\log2)m^2-O(m).
 $$
 Indeed each sufficiently large $s$ contributes a distinct repeated prime exceeding $2^{s+2}$. These conditions do not exclude repeated factors at individual seeds.
+
+## Nested rank restrictions with no ordinary squares
+
+Fix two distinct nonnegative integers $s,m$, with $F_s$ squarefree. For odd primes $r\nmid F_m$, put
+$$
+ U_r=\frac{2^{2^m r}+1}{F_m},\qquad
+ V_r=\frac{2^{2^s U_r}+1}{F_s}.
+$$
+Every prime $q\mid U_r$ has order $2^{m+1}r$ for base 2. In fact the numerator allows only ranks $2^{m+1}$ and $2^{m+1}r$, and lifting the exponent at primes dividing $F_m$ shows that they cancel exactly in the quotient, since $r\nmid F_m$. In particular the $U_r$ are pairwise coprime.
+
+Every odd prime $p$ dividing $2^{2^s U_r}+1$ has rank $2^{s+1}d$ with $d\mid U_r$. The primes of rank $2^{s+1}$ occur precisely in $F_s$, and their valuations do not increase because $p\mid U_r$ would contradict the distinct dyadic order levels $s+1,m+1$. Thus each $p\mid V_r$ has $d>1$. This proves that the $V_r$ are pairwise coprime. An ordinary square witness would have $p\mid U_r$ by lifting the exponent, which again contradicts the two dyadic order levels. Consequently any square witness in $V_r$ is Wieferich, and every prime $q$ in the odd part of its rank has prescribed order $2^{m+1}r$. These conditions can be imposed while keeping the same squarefree seed $F_s$ for all $r$. They do not show that larger Wieferich witnesses are absent.
+
+## A unit-lift identity at a Fermat seed
+
+For $s\ge1$, write $F_s=x^2+1=D y^2$ with $x=2^{2^{s-1}}$ and $D$ squarefree, and set $\alpha=x+y\sqrt D$. Its norm is $-1$, so $\alpha-\alpha^{-1}=2x$ and $\alpha+\alpha^{-1}=2y\sqrt D$. In particular
+$$
+ \alpha^4-1=4xy\sqrt D\,\alpha^2.
+$$
+For every odd prime $p\mid F_s$, at every local place above $p$ the reduction of $\alpha$ has order four: it reduces to $x$, whose square is $-1$. With the local valuation normalized by $v_p(p)=1$, the identity gives
+$$
+ v_p(\alpha^4-1)=\tfrac12 v_p(F_s).
+$$
+Thus when $v_p(F_s)=2$, the prime is unramified in $\mathbb Q(\sqrt D)$ and the unit $\alpha$ does not lift its residual order unchanged modulo the square of that place, even though 2 is Wieferich modulo $p^2$. At an unramified place the unit's order lifts unchanged modulo the square precisely when $v_p(F_s)\ge4$. The identity is local and does not imply any bound on the number of repeated divisors as $s$ varies.
