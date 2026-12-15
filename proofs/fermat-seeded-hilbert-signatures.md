@@ -76,3 +76,29 @@ To prove the unique-prime assertion, put \(H=\langle z_p\rangle\) of order \(m\)
 Invert after translating by 1: for distinct \(x,y\in H\setminus\{1\}\), the difference \(1/(x-1)-1/(y-1)\) is a nonzero square, because the three sign factors \(\epsilon(x)\epsilon(y)\), \(\epsilon(x)\), and \(\epsilon(y)\) cancel. Hence the \(m-1\) images form a Paley clique. [Hanson–Petridis, Corollary 1.5](https://arxiv.org/abs/1905.09134) gives \(p\ge2(m-1)(m-2)+1\).
 
 To round this bound, first \(p\equiv1\bmod 4m\) since \(v_2(\operatorname{ord}_p(2))=s+1\) and 2 is a quadratic residue at \(p\equiv1\bmod 8\). The product of \(1-\zeta^j\) over the \(m/4\) positive odd \(j<m/2\) equals \(\pm\sqrt2\) or \(\pm i\sqrt2\): multiplying conjugate pairs shows that its square is \(2\zeta^{(m/4)^2}\). There are an even number of these \(j\)'s, so the all-minus profile makes the character of this product \(+1\); signs and \(i\) are squares modulo \(p\). Thus \(\chi(\sqrt2)=+1\). But \(\chi(\sqrt2)=2^{(p-1)/4}=4^{(p-1)/8}=-1\) if \(v_2(p-1)=s+2\), since the order of 4 has 2-part \(m\). Therefore \(p\equiv1\bmod 8m\). The clique bound lies strictly above \(2m^2-8m+1\), and \(2m^2+1\) is divisible by 3, proving the asserted prime bound. If there are two or more odd-depth primes, each is \(1\bmod 4m\), and their product exceeds the bound anyway. This does not restrict even-depth Wieferich factors.
+
+## Higher characters pulled back from smaller cyclotomic fields
+
+Fix \(a\ge1\) and \(1\le k\le\min(s-a,2^{a+1}-2)\), and put \(\eta=\zeta^{2^a}\) and \(F_a=\mathbb Q(\eta)\). If the radicand \(\pi_j\) is replaced by \(1-\eta^j\) for odd \(j\), the corresponding \(2^k\)-signature is **one**, on both \(B_d\) for every odd \(d>1\) and the seed \(F_s\) defined above. Indeed at the dyadic place the norm projection formula for the Hilbert symbol gives
+\[
+ (1-\eta^j,Y_e)_{2^k,F}=(1-\eta^j,N_{F/F_a}Y_e)_{2^k,F_a},
+ \qquad N_{F/F_a}Y_e=1-(4^{2^a}\eta)^e .
+\]
+The latter identity uses \(e\) odd. The norm differs from one by an element of dyadic valuation \(2^{a+1}e\), so the same logarithm and exponential test shows it is a \(2^k\)-th power in \(F_a\). This works for every divisor \(e\) in the original product.
+
+Suppose precisely one prime \(p\) dividing \(B_d\) has valuation not divisible by \(2^k\). Set \(\lambda=v_2(v_p(B_d))\) and \(r=k-\lambda\ge1\). The trivial subfield signatures show that \(1-h\) is a \(2^r\)-th power modulo \(p\) for every generator \(h\) of the subgroup \(H_a=\langle z_p^{2^a}\rangle\). Pairing \(h,-h\) as in the quadratic case propagates this to every \(h\in H_a\setminus\{1\}\), including \(h=-1\). In particular \(2\) is a \(2^r\)-th power modulo \(p\), so
+\[
+ v_2(p-1)\ge s+1+r
+\]
+by the exact \(2\)-part of the order of \(2\). Hence all elements of \(H_a\) are themselves \(2^r\)-th powers, and so are all nonzero differences \(x-y=x(1-y/x)\) with \(x,y\in H_a\). The general form of [Hanson–Petridis, Corollary 1.5](https://arxiv.org/abs/1905.09134), now for the subgroup of \(2^r\)-th powers, gives
+\[
+ p\ge 1+2^r\,2^{s-a}(2^{s-a}-1).
+\]
+
+When \(s\ge2a+1\), this rounds further to
+\[
+ p\ge 2^{r+2(s-a)}+2^{s+r+1}+1 .
+\]
+Indeed \(2^{r+2(s-a)}\) is divisible by \(2^{s+r+1}\), and the preceding congruent candidate is smaller than the clique bound. At the first candidate \(p=2^u+1\), with \(u=r+2(s-a)\), primality would require \(u\) to be a power of two. Then \(\operatorname{ord}_p(2)=2u\), inconsistent with its required \(2\)-part since \(u\le3(s-a)<2^s\) in this range. This proves the rounding claim.
+
+For example \(k=6\), \(a=2\), \(s\ge8\), and \(\lambda=0\) give a leading threshold \(4\cdot 2^{2s}\). The assertion assumes only one valuation is nonzero modulo \(2^k\). It does not exclude many even-depth factors contributing different phases.
