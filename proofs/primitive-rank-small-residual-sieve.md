@@ -47,3 +47,30 @@ $$
 since the sum over a full period is at most 1 and the weights are nonnegative. These are ordinary sieve moments on an auxiliary probability space: for each $h$, activate the prime $\ell$ independently with probability $w_\ell(h)$. The mass surviving all activations is $\sum W(h)$. The dimension-one upper sieve, with level $H^{1/4}$ and $c'$ sufficiently small, gives $\sum_{h\le H} W(h)\ll_{B,j}H/\log H$.
 
 For exceptional $h$, first suppose $g\ge U$. The bound $H/g$ on the number of multiples of $g$ absorbs $U+f\ll_{B,j}g$, even with $W(h)\le1$. If $g<U$, write $h=gv$ and run the same auxiliary sieve up to $(H/g)^{c'}$, omitting primes dividing $g$. The map $v\mapsto gv$ preserves the local residue averages at the remaining primes. The bound is $O_{B,j}((H/g)(g/\varphi(g))/\log(H/g))$ for the sum of weights on these multiples. Omitting factors increases the weights, so this bounds the original sum. Since $\log(H/g)\asymp U$ and $U+f=O_{B,j}(U)$, this contribution, after multiplication by $U+f$, is $O_{B,j}(H/\varphi(g))$. The ordinary weighted sum has the same $O_{B,j}(H)$ bound because $\log H\asymp U$. Summing the fixed-$h$ estimate proves the asserted pair bound. By enlarging smaller $H$ to $\sqrt{\log X}$ and applying the prime number theorem (also within a fixed reduced progression), one obtains the density statements.
+
+## Correlated witness multipliers and polynomial templates
+
+The following joint bound allows a much larger range for several correlated multipliers than separate one-color sieves. Fix $m,d\ge1$ and a template of $m$ affine forms
+$$
+ L_i(r;\mathbf u)=A_i(\mathbf u)r+B_i(\mathbf u),\qquad 1\le i\le m,
+$$
+where the coefficients are fixed integer polynomials in $\mathbf u\in[1,H]^d\cap\mathbb Z^d$. Include $L_0(r)=r$ and only consider parameter points with $A_i\ge1$, $B_i\ge0$ and nonzero pairwise determinants $A_iB_j-A_jB_i$ for $0\le i<j\le m$. Then the number of primes $r\in[X,2X]$ for which *any* allowed parameter point makes every $L_i(r;\mathbf u)$ prime is
+$$
+ \ll_{\text{template}}\frac{H^d X}{(\log X)^{m+1}}.
+$$
+In particular it is negligible on prime rows when $H=o((\log X)^{m/d})$.
+
+For instance, prescribe $m$ distinct dyadic colors with slopes $a_i h$ and a shared residual $1\le h\le H$, where the $a_i$ are distinct fixed positive powers of 2. Almost all prime parents have no such simultaneous witnesses if $H=o((\log X)^m)$, whether Wieferich or ordinary. More generally allow $h_i$ to be polynomial in the $d$ parameters, with $a_i h_i$ distinct at the parameter points counted. The heights of the $h_i$ can be higher powers of $H$. The theorem also covers fixed-length nested paths $p_0=r,\ p_i=h_i(\mathbf u)p_{i-1}+1$ with positive $h_i$. Indeed each $p_i$ is an affine form in $r$, and for $i<j$ the later form equals a positive integer multiple of the earlier form plus a strictly positive intercept; its determinant with the earlier form is therefore nonzero.
+
+**Uniform sieve.** For a fixed allowed point, let
+$$
+ F(\mathbf u)=\left(\prod_{i=0}^m A_i(\mathbf u)\right)
+               \prod_{0\le i<j\le m}(A_iB_j-A_jB_i)(\mathbf u).
+$$
+If there are no allowed points the claim is empty; otherwise $F$ is a nonzero polynomial. Outside $p\mid F$, all $m+1$ forms have distinct roots modulo $p$. At every prime there are at most $m+1$ excluded residues, since the condition on the determinants plus primitivity of each evaluated form can be used as follows: if all coefficients of some form are divisible by $p\le z=X^{c_m}$, no tuple of primes exceeding $z$ is possible and we discard that parameter point. If the roots cover every residue we can also discard the point. For the other points the local sieve dimension is at most $m+1$, uniformly: for $p>2(m+1)$ the local inverse factor is bounded by $(1-1/p)^{-(m+1)}(1+O_m(p^{-2}))$, and smaller primes cost a bounded constant. The remainder at a squarefree modulus $q$ is at most $(m+1)^{\omega(q)}$ by CRT and the integer interval count. The upper-bound fundamental lemma (for example [Lemma 2.5 of *On Gaussian primes in sparse sets*](https://www.cambridge.org/core/journals/compositio-mathematica/article/on-gaussian-primes-in-sparse-sets/A0778B21557539003BAFE5D2908444E6)) gives a constant times $X$ times the product of local surviving fractions, plus $O_m(X^{1/3})$ by taking the level $X^{1/4}$ and $c_m$ sufficiently small. All the prime values exceed $z$. Thus the tuple count is
+$$
+ \ll_m\frac{X}{(\log X)^{m+1}}
+      \prod_{p\mid F(\mathbf u)}(1-1/p)^{-(m+1)}.
+$$
+
+**Average over the parameters.** Put $y=\kappa\log(2H)$ with sufficiently small absolute $\kappa>0$, so that the primorial through $y$ is at most $H$ for large $H$. On the allowed points, $0<|F(\mathbf u)|\ll H^{D_0}$ for some fixed $D_0$. The primes exceeding $y$ contribute a bounded factor to the product, because their number is $O(\log H/\log y)$ and each contributes $O_m(1/y)$ to its logarithm. The finitely many primes at which $F$ reduces to the zero polynomial can be charged a constant. For the other small primes the elementary polynomial zero bound gives at most $D_0p^{d-1}$ zero vectors modulo $p$ (increase $D_0$ to at least the degree). Expand the remaining local product using the nonnegative coefficients $g(p)=(1-1/p)^{-(m+1)}-1=O_m(1/p)$. For any squarefree divisor $q$ of the primorial, CRT and $q\le H$ bound the fraction of box points with $q\mid F(\mathbf u)$ by $2^d D_0^{\omega(q)}/q$. Consequently the average weight is at most a constant times $\prod_p(1+D_0g(p)/p)$, which converges. This argument also shows uniformity for varying templates of bounded degree with coefficient heights bounded by a fixed power of $H$, if $F$ is primitive; more generally the primes dividing its content may be kept as an explicit prefactor. Summing the tuple estimate proves the bound. No argument here requires actual witnesses to follow one of these templates.
