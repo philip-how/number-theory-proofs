@@ -41,3 +41,20 @@ The same proof rules out any square relation with $K$ retained labels between ro
 Let $J$ be the set of retained labels. Modulo squares the normalized value differs from the corresponding actual value $A^n+c_j$ only at primes dividing $A$. Deleting all prime coordinates up to $Y$, for $Y\ge A$, therefore leaves rank at least $|J|-\pi(Y)$ in the parity vectors of the actual values. Choose that many independent vectors. Any subset of them needs at least its own cardinality of different prime coordinates, so Hall's theorem assigns distinct primes of odd valuation above $Y$.
 
 The number retained is at least $|I|$, by considering any one fixed shift. With $Y=b\sqrt X\log X$, the prime number theorem gives $\pi(Y)\sim 2b\sqrt X$. Taking $b$ small in terms of $\lambda,\eta$ yields the stated matching fraction.
+
+## A spaced matching across a whole dyadic interval
+
+For each sufficiently large $X$, one can instead take **all multiples of a suitable $g\asymp_{A,c}\sqrt X$** in $[X,2X)$ and retain every distinct label there. Their normalized squareclasses are independent, giving a matching spread across the whole interval. The same proof works on $[X,RX)$ for any fixed $R>1$ if the shifts are all of the same sign.
+
+Write $B=A^g$ and $e=n/g$ on these rows. If a nonempty selection of $K$ labels has square product, put
+$$
+ P(w)=\prod_{(n,j)\ \mathrm{selected}}(1+c_j w^{e}),\qquad
+ H=\deg P=\sum_{\mathrm{selected}} e,\qquad F(w)=\sqrt{P(w)}
+$$
+with the series branch equal to one at zero. Then $F(1/B)$ is rational of denominator dividing $B^{\lceil H/2\rceil}$. The Taylor sum through the **weighted degree** $T$ in $w$ at $1/B$ has denominator dividing $4^{\lfloor T/e_{\min}\rfloor}B^T$, where $e_{\min}$ is the smallest selected exponent. This clears the proposed rational root for $T\ge\lceil H/2\rceil$.
+
+On the Cauchy circle of radius $(2C)^{-1/e_{\min}}$, all factors of $F$ have modulus at most $\sqrt{3/2}$. For $T\le H+1$ we have $T/e_{\min}=O_R(K+1)$, so the omitted tail after clearing the denominator is $B^{-1}\exp(O_{R,c}(K+1))$. Here $K\le r(RX/g+1)$. Choose the constant in $g\asymp\sqrt X$ large enough that the cleared tail is less than one. The truncations are all equal at $1/B$ for $\lceil H/2\rceil\le T\le H+1$. Subtracting consecutive truncations makes all coefficients of those intervening degrees vanish. If $P_0$ is the truncation of $F$ through $\lceil H/2\rceil$, the polynomial $P-P_0^2$ has degree at most $H+1$ and vanishes through degree $H+1$. It would follow that $P=P_0^2$.
+
+To rule this out, fix a radius of roots of $P$ and choose the largest exponent $e$ among factors at that radius. When some such factor at exponent $e$ has positive coefficient, the root on that circle whose angle is a primitive $2e$-th root of unity belongs to it but to no lower exponent. If the coefficient is negative, use instead a primitive $e$-th root of unity. The only possible collision from a positive factor at a lower exponent would be exponent $e/2$, excluded by $e_{\max}<2e_{\min}$ on the dyadic interval (or by all coefficients having the same sign). Equal exponent and equal sign at a given radius would mean equal labels. Thus $P$ has a simple root, a contradiction.
+
+As in the short-block result, deleting all coordinates up to a sufficiently small constant times $\sqrt X\log X$ retains a matching for any prescribed fraction strictly less than one of the selected grid rows and labels.
