@@ -137,7 +137,7 @@ Since $\max w=1/2$ and $8N=q+O(1)$, the lower bound at such a $q$ is $(1/288-o(1
 
 Finally fix $h=1/289$. If $((1-h)X,X]$ contains no base-3 Wieferich prime, it contributes $(h+o(1))X/\log X$ ordinary primes. Otherwise choose one such $q$ there and use the preceding lower bound, which contributes at least $((1-h)/288-o(1))X/\log X$. The two constants agree, proving the theorem.
 
-## 6. Unconditional low-prime rank raises the bound to \(1/61\)
+## 6. Unconditional low-prime rank raises the bound to 1.67%
 
 Use full $p$ scaling up to $2N/3$ instead of $N/8$. The same height computation, now with $K_0=3/2$, gives $50/27$ as certified by the second assertion in the code above. We can deduct a new valuation contribution at these small primes, regardless of their Fermat quotients.
 
@@ -177,4 +177,13 @@ Subtracting the unconditional low contribution before applying the Wieferich-pri
 $$
  \Delta=\frac{133}{72}+0.02512+\frac7{216}-\frac{50}{27}>0.05289.
 $$
-Use the same disjoint-gap and combined-weight argument as §5, now with three scales $(1,0.217,0.0444)$ and $h=1/61$. The consecutive ratios are again strictly greater than $9/2$ and the combined weight is at most $1/2$. If all the intervals contain Wieferich primes, the inequality now gives $D_X\ge\Delta\sum s_i/(4+\Delta)+o(1)>1/61+o(1)$, by rational comparison; otherwise the missing interval supplies the result directly.
+Now take scales $(1,0.2185,0.0448)$ and $h=0.0167$. Consecutive ratios are again strictly larger than $9/2$. As in §5, if any interval has no Wieferich prime we already obtain the desired mass $h$. Otherwise use the largest Wieferich prime in each interval and its gap $g_i$. Except for $O(1)$ endpoint primes, on the gap $(q_i,s_iX]$ the cone from that scale and the inner cones are zero. At most one outer cone can be nonzero there, and its argument is at most $s_i/(s_{i-1}-h)<2/9$, so its weight is at most $4/9$. The outermost gap has zero weight. The combined weight remains at most $1/2$ elsewhere. Since all primes in the gaps are ordinary, summing the three determinant inequalities gives
+$$
+ \tfrac12 D_X-\tfrac1{18}\sum_i g_i
+     \ \ge\ \frac{\Delta}{8}\sum_i(s_i-g_i)+o(1).
+$$
+We may use the rational lower value $\Delta=1/36+0.02512$, for which $1/18-\Delta/8>0$. Dropping the remaining nonnegative gap term yields
+$$
+ D_X\ge \frac{\Delta}4\sum_i s_i+o(1)>0.0167+o(1).
+$$
+This proves the stated lower density.
