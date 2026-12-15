@@ -67,3 +67,21 @@ One can insist that the largest available primes in this matching lie a little f
 The increment argument also works across the whole fixed menu: the correction vector $f_n$ is reused for all $r$ labels at a given row, so the rank of the actual classes after deleting the finitely many small prime coordinates is at least $(r-1)|I|+S-\pi(\sqrt X)-O_c(1)$. Hence in almost all such intervals at least $(r-\log 2-o(1))|I|$ labels can be matched simultaneously.
 
 There is also an unconditional guarantee for **every** interval of length a sufficiently large constant times $\sqrt X$ for a single fixed shift. By [Croot's theorem on smooth numbers in short intervals](https://ecroot.math.gatech.edu/smooth.pdf), such an interval contains at least $\sqrt X/(\log X)^{\log 4+o(1)}$ integers with no prime factor above $X^{1/5}$. Partition into boundedly many subintervals of the admissible width, choose one containing at least a constant fraction of these smooth integers, and use $\pi(X^{1/5})$ in the rank bound there. Boundary losses of bounded size and the prime-count term are negligible. This gives $\sqrt X/(\log X)^{\log 4+o(1)}$ distinct odd-valuation matched primes, with an absolute factor absorbed by the $o(1)$.
+
+## A growing menu across several factorial rows
+
+Fix an integer $\ell\ge2$. There is a constant $\delta_\ell>0$ such that the following holds. Take $B$ consecutive integer rows in $[X,2X)$ and the shifts $r+1,\ldots,2r$. If
+$$
+ rB\left(B+\frac{\log(2r)}{\log X}\right)\le\delta_\ell X,
+$$
+the normalized values $1+c/n!$ are independent modulo rational $\ell$-th powers. All but at most $B+\pi(2r)$ labels can be matched to distinct primes $p>n$ whose valuation in the actual value $n!+c$ is not divisible by $\ell$.
+
+To see this, use the polynomial truncation argument for [exponential shifts](exponential-shift-squareclass-independence.md), now with the distinct linear factors $1+(c/n!)z$. Distinctness across rows holds because the ratio of any two shifts in the menu is less than two, while consecutive factorials have a ratio tending to infinity. A relation gives $P(z)=\prod_i(1+(c_i/n_i!)z)^{a_i}$ with $1\le a_i<\ell$; write $D=\deg P$ and $m,M$ for the active row endpoints. The hypothetical rational root $P(1)^{1/\ell}$ and the degree-$d$ truncation of $P(z)^{1/\ell}$ both clear with denominator $\ell^{2d}(M!)^d$ for $d\ge\lceil D/\ell\rceil$. On the circle of radius $m!/(4r)$ the geometric sum of the factor magnitudes is $O(r)$. The cleared tail is therefore bounded by
+$$
+ \exp\bigl(-\log(m!)+d\log(M!/m!)+O_\ell((d+1)\log(2r)+r)\bigr).
+$$
+For $\lceil D/\ell\rceil\le d\le D+\ell$ the bound is less than one by the stated hypothesis, since $d=O_\ell(rB)$ and $\log(M!/m!)\le B\log(2X)$. These truncations all agree, making $P$ an $\ell$-th power polynomial. This contradicts its root multiplicities $a_i$.
+
+To pass to actual values, the correction to a normalized valuation vector depends only on its row, namely the vector of $n!$. In any set of $k$ labels the normalized homomorphism from $(\mathbb Z/\ell)^k$ is injective. The correcting homomorphism has image size at most $\ell^B$, so the actual kernel has size at most $\ell^B$. Projecting away the primes up through $2r$ costs at most another $\ell^{\pi(2r)}$ in image size. The remaining support therefore has at least $k-B-\pi(2r)$ prime coordinates. Hall's theorem matches the asserted number of labels. For a prime $p\le n$ to divide $n!+c$ it must divide $c$, hence $p\le2r$, so every retained coordinate really lies above its own row.
+
+For example, taking $r$ a small constant times $X/B^2$ gives on the order of $X/B$ matched labels in a block of $B$ rows whenever $B\to\infty$ slowly. This is a growing-shift result and gives no guarantee about a single prescribed translate.
