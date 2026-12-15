@@ -2,7 +2,7 @@
 
 For a prime $p\equiv1\bmod d$, consider the two indices $m=(p-1)/d$ and $n=(d-1)(p-1)/d$, related by $m+n=p-1$. An ordinary hit at an index means that its factorial is $1$ or $-1$ modulo $p$; a square hit uses the same sign modulo $p^2$.
 
-- For $d=4$, neither exact index has an ordinary hit for any prime $p>5$.
+- For $d=4$, neither exact index has an ordinary hit for any prime $p>5$. In growing windows around the exact indices there are pointwise exclusions, apart from one specified offset and prime form on each side. Those two exceptional offsets cannot both have square hits.
 - For $d=3$, any ordinary hit forces the trace of a cubic Jacobi sum to be one; in particular the possible primes are $O(\sqrt X)$ up to $X$. The only possible factorial signs are $+1$ at $m$ and $-1$ at $n$. The two indices cannot both have square hits.
 - For $d=6$, ordinary hits are again confined to $O(\sqrt X)$ primes up to $X$, and the two indices cannot both have square hits. If $p\equiv13\bmod24$ neither exact index has an ordinary hit.
 
@@ -81,30 +81,74 @@ For the upper cubic index $n_0=2(p-1)/3$ and a fixed offset $h$, write $(n_0+h)!
 $$
  A^3T+\epsilon B^3\equiv0\bmod p
 $$
-for its sign $\epsilon$. For $h>0$ one has $A=\prod_{j=1}^h(3j-2)$ and $B=3^h$. For $h=-k<0$ one has $|A|=3^k$, with denominator the product of $3j+2$ for $0\le j<k$ and the appropriate sign. If $2\sqrt p\,|A|^3+|B|^3<p$, the congruence is an integer equality, forcing $|A|=1$ by coprimality. For $h\ne0$ the sole remaining possibility is $h=1$, when $T=\pm27$ would contradict $T\equiv1\bmod3$. Thus, for every fixed $\epsilon'>0$, all sufficiently large $p\equiv1\bmod3$ exclude even ordinary hits at nonzero offsets
+for its sign $\epsilon$. For $h>0$ one has $A=\prod_{j=1}^h(3j-2)$ and $B=3^h$. For $h=-k<0$ one has $|A|=3^k$, with denominator the product of $3j+2$ for $0\le j<k$ and the appropriate sign. If $2\sqrt p\,|A|^3+|B|^3<p$, the congruence is an integer equality, forcing $|A|=1$ by coprimality. For $h\ne0$ the sole remaining possibility is $h=1$, when $T=\pm27$ would contradict $T\equiv1\bmod3$. Thus, for every fixed $\epsilon>0$, all sufficiently large $p\equiv1\bmod3$ exclude even ordinary hits at nonzero offsets
 $$
- |h|\le(1/6-\epsilon')\log p/\log\log p,
+-(1/3-\epsilon)\frac{\log p}{\log\log p}\le h
+  \le(1/6-\epsilon)\frac{\log p}{\log\log p}.
 $$
-since $|A|,|B|\le\exp((1+o(1))|h|\log |h|)$. Wilson transfers this exclusion to the mirrored band.
+For $h>0$, the product numerator may grow like $\exp((1+o(1))h\log h)$ and the denominator is only $3^h$. For $h<0$, these roles reverse, which permits the larger window on the negative side. Wilson transfers the exclusion to the reflected window.
 
 There is also an averaged statement for either the cubic or sextic index. For each fixed $C$, at most $O_C(\sqrt X\log X)$ pairs $(p,h)$ with $X\le p\le2X$ and $|h|\le C\log X/\log\log X$ can give an ordinary hit in either band. In the sextic case the offset test generalizes to $A^6 T^4+\phi(-1)B^6\equiv0\bmod p$. For each $h,T$ the test integer (in either case) has size $X^{O_C(1)}$, so if nonzero it has only $O_C(1)$ prime divisors at least $X$. If zero, it fixes at most two values of $T$ for that offset and sign, and $4p=T^2+3B_0^2$ again allows only $O(\sqrt X)$ primes. This gives the claim on summing over offsets.
 
-## Fixed offsets from the quarter index
+## Pointwise bands around the quartic indices
 
-At $m=(p-1)/4$, let $(m+h)!/m!\equiv A/B\bmod p$ in reduced integers. A signed hit at $m+h$ implies
+There is a stronger quartic test for any small rational fourth power. Keep $p=x^2+y^2$, $m=(p-1)/4$, and the Jacobi sum chosen above. Suppose
 $$
- 4x^2 B^4+A^4=k p,\qquad p=x^2+y^2,
+ (m!)^4\equiv (A/B)^4\bmod p,\qquad \gcd(A,B)=1,\quad p\nmid AB.
 $$
-with the same Gaussian coordinates as before. Whenever $p>A^4$, one has $1\le k\le4B^4$. Thus
+Then $4A^4x^2+B^4\equiv0\bmod p$, by the binomial congruence and Wilson. Replacing $x^2$ by $-y^2$ gives
 $$
- k y^2-(4B^4-k)x^2=A^4.
+ p\mid (2A^2y-B^2)(2A^2y+B^2).
 $$
-The degenerate value $k=4B^4$ forces $B=1$ by coprimality and then forces $A$ even. For the quarter index, if $h>0$ the denominator is $4^h$ and the numerator is odd; if $h<0$ the numerator has absolute value $4^{|h|}$ and the denominator is a product of $4j+1$ for $0\le j<|h|$. Consequently degeneracy can occur only for $h=-1$, where it forces $|y|=8$ and $p=x^2+64$. This necessary condition gives $O(\sqrt X)$ prime possibilities.
+If $2A^2\sqrt p+B^2<p$, one of the two factors is literally zero. Coprimality forces $|A|=1$ and $B$ even, and $2|y|=B^2$. This uses the factorization of the integer, rather than counting primes by the associated Pell equations.
 
-For each other fixed $h$ there are $O_h(\log X)$ possible primes up to $X$. Indeed for each $k<4B^4$ the equation is
-$$
- (ky)^2-D x^2=kA^4,\qquad D=k(4B^4-k)>0.
-$$
-If $D$ is a square, factor the left-hand side. Otherwise view it as a norm equation in the real quadratic field $\mathbb Q(\sqrt D)$. There are at most $\tau(kA^4)^2$ ideals of that norm, and the generators of each principal ideal differ by units. Fundamental units in real quadratic fields are uniformly bounded away from one. Since the two conjugate values of $ky+x\sqrt D$ have absolute size $O_h(\sqrt X)$ and fixed nonzero product, each unit orbit contributes $O_h(\log X)$ solutions. No classification of which candidate primes give hits is needed.
+For an ordinary signed hit at $m+h$, take the rational residue $A/B$ of $m!/(m+h)!$ at $p=0$ in the factorial product. For $h>0$, the numerator is $4^h$ and the denominator is $\prod_{j=1}^{h}(4j-1)$; for $h=-k<0$, the numerator is $\prod_{j=0}^{k-1}(4j+1)$ and the denominator is $4^k$, ignoring an irrelevant sign. These fractions are already reduced. Only $h=-1$ can have $|A|=1$ and even $B$; then $B=4$, $|y|=8$, and $p=x^2+64$.
 
-More uniformly, on $X\le p\le2X$ and $|h|\le c\log X/\log\log X$ with fixed $0<c<1/4$, one has $|A|,B\le X^{c+o(1)}$ and $p>A^4$ for all sufficiently large $X$. There are at most $X^{4c+o(1)}$ choices of $k$ per offset, and each of the nondegenerate norm equations contributes $X^{o(1)}$ solutions by the same ideal count and unit argument, uniformly as $D$ varies. Thus there are $O(X^{4c+o(1)})$ nondegenerate prime-offset possibilities and $O(\sqrt X)$ additional possibilities from $h=-1$. The three-quarter results follow by reflection, with offset sign reversed.
+Consequently, for every fixed $\epsilon>0$ and all sufficiently large $p\equiv1\bmod4$, there are **no ordinary signed hits** in the lower quartic window
+$$
+ -(1/4-\epsilon)\frac{\log p}{\log\log p}\le h
+   \le(1/2-\epsilon)\frac{\log p}{\log\log p}
+$$
+except possibly at $h=-1$ for primes of that form. The bounds follow since the product has size at most $\exp((1+o(1))|h|\log|h|)$ and the pure power of four is $p^{o(1)}$. For the upper quartic window, Wilson reflects offsets and the sole possible offset is $+1$. The same rational test applies to any fixed nonzero signed shift by replacing the target $1$ at the tested index by that shift, or by its reciprocal when reflecting. The stated exceptional offset and prime form concern the target $\pm1$.
+
+### Square lifts of the exceptional reflected quartic pair
+
+In the same embedding, put $U=\Gamma_p(1/4)$ and $J=J(\psi,\psi)$, with $\psi=\omega^{-m}$. By Gross–Koblitz and the Gauss sum quotient, $J=-U^2/\Gamma_p(1/2)$; since $\Gamma_p(1/2)^2=-1$, we have $U^4=-J^2$. The conjugate $\bar J$ is divisible by $p$, so if $2|y|=B^2$,
+$$
+  -J^2\equiv B^4-2p\pmod{p^2},
+  \qquad
+  -J^{-2}\equiv B^{-4}(1+2p/B^4)\pmod{p^2}.
+$$
+The first identity follows from $(J-\bar J)^2=-4y^2$ and $J\bar J=p$.
+
+Put $r=m-1$, $r'=p-1-r=3m+1$, and use $B=4$ for the exceptional signed pair. Morita's recurrence gives $\Gamma_p(-1/4)=4\Gamma_p(3/4)$ and $\Gamma_p(5/4)=-\Gamma_p(1/4)/4$. The two arguments are respectively $r+1-p/4$ and $r'+1-3p/4$. Thus (1), reflection, and the two identities above give the following exact lifts at an ordinary hit, with its sign fixed by its residue:
+$$
+ \begin{aligned}
+ r!\equiv\pm1\bmod p^2 &\quad\Longleftrightarrow\quad H_r-W_p=-2/B^4\bmod p,\\
+ r'!\equiv\pm1\bmod p^2 &\quad\Longleftrightarrow\quad H_{r'}-W_p=2/(3B^4)\bmod p.
+ \end{aligned}
+$$
+Here the fourth-power test is equivalent to lifting the already known sign, since 4 is a unit at $p$. Since $H_{r'}=H_r\bmod p$, the two square hits cannot occur together.
+
+## Pointwise simultaneous bands around the eighth indices
+
+For $p\equiv1\bmod8$, put $a=(p-1)/8$ and let $R_u(h)$ be the rational reduction of $(ua+h)!/(ua)!$ obtained by replacing $ua$ by $-u/8$ in its factors. In particular,
+$$
+ R_u(h)=8^{-h}\prod_{j=1}^h(8j-u)\quad(h\ge0),\qquad
+ R_u(-k)=\frac{(-1)^k8^k}{\prod_{j=0}^{k-1}(8j+u)}\quad(k>0).
+$$
+As in the eighth-index argument above, $(U_1/U_3)^4=U_2^4$. If both $7a+h_1$ and $5a+h_3$ have ordinary signed hits, this and gamma reflection give
+$$
+ \left(\left(\frac{p-1}{4}\right)!\right)^4
+     \equiv\left(\frac{R_7(h_1)}{R_5(h_3)}\right)^4\bmod p.
+$$
+Write $h^+=\max(h,0)$, $h^-=\max(-h,0)$, and $L=\log p/\log\log p$. If
+$
+ h_1^++h_3^-\le(1/4-\epsilon)L,\qquad
+ h_3^++h_1^-\le(1/2-\epsilon)L,
+$
+the reduced numerator and denominator have sizes at most $p^{1/4-\epsilon+o(1)}$ and $p^{1/2-\epsilon+o(1)}$, respectively. Indeed, the pure powers of eight are $p^{o(1)}$, and the product lengths are bounded by the two displayed sums. These inequalities include the symmetric rectangle $|h_1|,|h_3|\le(1/8-\epsilon)L$. Thus the quartic factorization applies. Its degenerate case requires that the reduced ratio have numerator $\pm1$ and an even denominator. The 2-adic valuation of the ratio is $-3(h_1-h_3)$, so $h_1>h_3$.
+
+If both offsets are nonnegative, pair the numerator's factors from $j=2$ onward with the denominator's from $j=1$ onward: each matched numerator factor is larger, and the remaining first numerator factor is 1. Thus the odd numerator product is larger unless $(h_1,h_3)=(1,0)$. When both are negative, the odd numerator product has more factors, and after removing its first factor 5, each matched numerator factor is larger. When $h_1\ge0>h_3$, the odd numerator is a product with a factor at least 5 and the denominator is a power of two. Hence a simultaneous hit is possible only for $(h_1,h_3)=(1,0)$, ratio $1/8$, $|y|=32$, and $p=x^2+1024$.
+
+In the same-offset case $h_1=h_3$, the powers of eight cancel, and each side has only one product. This rules out both hits for the wider range $|h_1|=|h_3|\le(1/4-\epsilon)\log p/\log\log p$: the quartic test applies and the denominator is odd. Wilson gives the corresponding statements for the lower eighth indices with reflected offsets. These are simultaneous exclusions, not bounds on individual hits at an octic anchor.
