@@ -1,0 +1,52 @@
+# A prime-support criterion for $r$-free shifted factorials
+
+*Research note for [Erdős #1102](https://www.erdosproblems.com/1102), December 2026. AI-assisted derivation; no priority claim.*
+
+Fix an integer $r\ge2$ and a nonempty finite set $C$ of distinct nonzero $r$-free integers (so no prime $r$th power divides any $c\in C$). Define the counting function for the **union** of the prime supports:
+$$
+ B_{C,r}(x)=\#\{p\le x:\ p\text{ prime and }p^r\mid n!+c
+       \text{ for some sufficiently large }n\text{ and some }c\in C\}.
+$$
+Here one may impose any fixed lower cutoff on $n$ so that every $n!+c$ is positive. Changing this cutoff changes the count by at most a fixed constant. Put
+$$
+ \beta_{C,r}=\limsup_{x\to\infty}
+       B_{C,r}(x)\frac{(\log\log x)^2}{\log x}.
+$$
+
+**Theorem.** The number of pairs $(n,c)$ with $N\le n<2N$, $c\in C$ and $n!+c$ not $r$-free is at most
+$$
+ \left(\frac{2\beta_{C,r}}r+o(1)\right)N
+$$
+when $\beta_{C,r}<\infty$. The same upper bound on the normalized pair count holds for $1\le n\le N$, ignoring the finitely many nonpositive values as needed.
+
+For a single shift and $r=2$, this proves that the lower density of squarefree rows is at least $1-\beta_{\{c\},2}$. In particular, $\beta_{\{c\},2}<1$ would prove infinitely many squarefree rows, **including control of exponentially large square witnesses**. More generally, if every shift in $C$ has only finitely many $r$-free rows, then the union support necessarily satisfies $\beta_{C,r}\ge r|C|/2$. This is a lower bound for the number of distinct primes in the union, not a claim that supports for different shifts are disjoint. Conversely, if $\beta_{C,r}<r|C|/2$, at least one fixed shift in $C$ has a set of $r$-free rows with positive upper density.
+
+## Proof
+
+Take $N$ sufficiently large in terms of $C,r$. Every witness $p^r\mid n!+c$ in the block has $p>n$. Indeed, if $p\le n$ then $p\mid c$; such primes belong to a fixed finite set. For large $n$ one has $v_p(n!)\ge r>v_p(c)$ for those primes, a contradiction. For fixed $n,p$ at most one $c\in C$ can occur, since otherwise $p^r$ divides a nonzero fixed difference $c-c'$.
+
+For one prime $p$, sort the hit rows with their associated shifts. Two consecutive hits at $n$ and $n+h$ imply
+$$
+ p^r\mid c_1\prod_{j=1}^h(n+j)-c_2.
+$$
+The integer on the right is nonzero for large $N$ and has absolute value at most $2\max_{c\in C}|c|\,(2N)^h$. For a fixed $h$, and one ordered pair $(c_1,c_2)$, the congruence modulo $p$ is a nonzero polynomial of degree $h$ in $n$. It gives at most $h$ possible starts since all eligible starts satisfy $N\le n<p$. Hence gaps at most $H$ account for $O_C(H^2)$ pairs of consecutive hits, and longer gaps account for at most $N/H$. Taking $H=\lfloor N^{1/3}\rfloor$ bounds the total occupancy of one prime by $O_C(N^{2/3})$.
+
+The size inequality also bounds occupancy by
+$$
+ 1+\frac{N\log(2N)}{r\log p-O_C(1)}
+$$
+whenever the denominator is positive. Let $L_0=N^{1/3}\log N$ and $L_1=r^{-1}\log((2N)!+\max_{c\in C}|c|)$. Every possible witness has $\log p\le L_1$. Write $K(L)=B_{C,r}(e^L)$ and $\beta=\beta_{C,r}$. For any $\epsilon>0$, for sufficiently large $L$,
+$$
+ K(L)\le(\beta+\epsilon)\frac{L}{(\log L)^2}.
+$$
+The primes with $\log p\le L_0$ contribute at most $O_C(N^{2/3}K(L_0))=O_{C,r,\beta,\epsilon}(N/\log N)$ pairs. Above $L_0$, the sum of the constant terms in the second occupancy bound is at most $K(L_1)=O_{C,r,\beta,\epsilon}(N/\log N)$. Partial summation gives
+$$
+ \sum_{L_0<\log p\le L_1,\ p\text{ in the support}}\frac1{\log p}
+ \le\frac{K(L_1)}{L_1}+\int_{L_0}^{L_1}\frac{K(L)}{L^2}\,dL
+ \le(\beta+\epsilon)\frac{2+o(1)}{\log N}.
+$$
+Here the integral of $1/(L(\log L)^2)$ is $1/\log L_0-1/\log L_1$, and $\log L_0\sim(\log N)/3$, $\log L_1\sim\log N$. The remaining factor in the occupancy bound is $(1+o(1))N\log(2N)/r$ uniformly in this range. Summing over primes can overcount pairs but is a valid upper bound. Taking the limsup and then $\epsilon\downarrow0$ proves the block assertion. Summing geometric blocks gives the initial-interval assertion, since all sufficiently large blocks have the same upper bound per row. The finite-set conclusion follows by summing the individual good-row counts.
+
+## Relation to the composite-divisor problem
+
+If $A(x)$ counts composite divisors of at least one $n!+1$ as in [Erdős #1073](https://www.erdosproblems.com/1073), then $B_{\{1\},2}(x)\le A(x^2)$. A subpolynomial bound on $A$ would be enough for the same gap argument to exclude square witnesses $p\le N^a$ on a density-one set for each fixed $a$, but would not by itself reach the exponential range. The theorem instead isolates the square-prime support at a logarithmic threshold. See [Bhav Jain's preprint](https://aixiv.online/abs/2612.04324) for finite data and a model of the broader composite-divisor count. Neither those data nor that model establishes the needed bound for $B_{\{1\},2}$. In particular, this note does not settle the factorial cases of Erdős #1102.
