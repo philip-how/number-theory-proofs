@@ -65,3 +65,34 @@ OMP_NUM_THREADS=4 /tmp/prime-square-support 1000000
 ```
 
 Seven supported primes in this finite interval do not establish an asymptotic support bound.
+
+## The critical constant, to second order
+
+There is a refinement when the first-order threshold is attained. Put \(\beta_0=r|C|/2\). Suppose that, for some fixed \(A<2\), the actual prime-support count eventually satisfies
+\[
+ B_{C,r}(t)\le
+ \beta_0\frac{\log t}{(\log\log t)^2}
+ \left(1+A\frac{\log\log\log t}{\log\log t}\right).
+\]
+Then every sufficiently large block \(N\le n<2N\) contains at least
+\[
+ (4-2A+o(1))\,|C|\,N\frac{\log\log N}{\log N}
+\]
+good pairs \((n,c)\), meaning \(n!+c\) is \(r\)-free. Thus at least one fixed member of the menu has infinitely many good rows. This is still conditional on a bound for the **actual** prime support.
+
+For the proof use the same two occupancy estimates. Put \(X=\log N,\ \lambda=\log X,\ L_0=N^{1/3}X\), and \(L_1=r^{-1}\log((2N)!+\max|c|)\). The low-prime term \(O_C(N^{2/3}B_{C,r}(e^{L_0}))\) and the high-prime constant terms \(O_C(B_{C,r}(e^{L_1}))\) are both \(O_{C,r,A}(N/X)\). After partial summation, the high-prime sum of reciprocals of \(\log p\) is bounded by \(O_{C,r,A}(X^{-2})\) from the boundary, plus
+\[
+ \beta_0\int_{L_0}^{L_1}
+ \left(1+A\frac{\log\log L}{\log L}\right)\frac{dL}{L(\log L)^2}.
+\]
+The comparison is with the full positive envelope for the support count, so it also applies for negative \(A\). With \(u=\log L\) the endpoints are \(u_0=X/3+\lambda\) and \(u_1=X+\lambda+O_r(1)\). Hence
+\[
+ \frac1{u_0}-\frac1{u_1}
+  =\frac2X-\frac{8\lambda}{X^2}+O_r(X^{-2}),
+ \qquad
+ \int_{u_0}^{u_1}\frac{\log u}{u^3}\,du
+   =(4+o(1))\frac{\lambda}{X^2}.
+\]
+Multiplying the reciprocal sum by \(N\log(2N)/r\) and using \(\beta_0=r|C|/2\) gives the claimed bound after subtraction from \(|C|N\). The \(O_C(1)\) correction to \(r\log p\) in the occupancy denominator is negligible uniformly for \(\log p\ge L_0\).
+
+If one deletes some witnesses from the support, the deleted families must cost \(o(N\log\log N/\log N)\) rows per block for this refinement. Exact affine graphs at the Wilson endpoints and midpoints cost \(O(N/\log N)\) and are harmless. The [marker bounds for strips](factorial-square-hits-small-shifts.md) also suffice if their widths are \(o(\sqrt{N\log\log N/\log N})\). The wider \(o(\sqrt N)\) strips in that note were only asserted for the first-order threshold.
