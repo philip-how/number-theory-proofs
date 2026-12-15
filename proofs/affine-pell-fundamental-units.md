@@ -67,3 +67,44 @@ This bound applies to a rank \(4q\) limb at prime \(m=q\), where removal of the 
 For \(2^n\pm1\) itself, if \(n\) is even take \(X=2^{n/2}\) and the corresponding sign. If \(n\) is odd take \(X=2^{n+1}\pm1\) and \(\delta=-1\), using \(X^2-1=2^{n+2}(2^n\pm1)\); the square exception does not apply since \(2^{n+2}\) is nonsquare. Thus for all sufficiently large \(n\), \(\operatorname{sf}(2^n\pm1)\gg n^2/\log^2(2n)\). The exact regulators are \((n/2+1)\log2+O(2^{-n})\) in the even-row field \(\mathbb Q(\sqrt{\operatorname{sf}(2^n\pm1)})\), and \((n+2)\log2+O(2^{-n})\) in the odd-row field with twice that squarefree part. The [exact class-order theorem](dyadic-class-order-certificates.md) gives a stronger kernel bound in the even plus case.
 
 These are exclusions near the largest square-divisor sizes. They do not exclude intermediate Wieferich witnesses or prove squarefree infinitude.
+
+## 4. Sharp smooth-part thresholds
+
+The affine-power condition can be relaxed. For a fixed finite set of rational primes \(S\) write \([z]_S=\prod_{p\in S}p^{v_p(z)}\) for the \(S\)-part of a nonzero integer or rational \(z\). Fix \(C\in\mathbb Z\) and \(\eta>0\), and let \(X\) tend to infinity through integers for which \([X-C]_S\ge X^{\theta+\eta}\). The theorem's conclusion about the fundamental unit still holds with
+\[
+\theta=\begin{cases}
+1/3 & \delta=1,\\
+1/2 & \delta=-1,\ |C|\ne1,\\
+2/3 & \delta=-1,\ |C|=1.
+\end{cases}
+\]
+In the last case the same square exception is \(2(X-C)\) being a square. The regulator is \((\log(2X)+O(X^{-2}))/r\).
+
+Indeed, some prime in the fixed set \(S\) has \(v_p(X-C)\gg_{S,\theta,\eta}\log X\). Accordingly the local comparison in §1, with \(t\) replaced by \(\log X\), again bounds \(r\) by an absolute constant for the fixed data. To eliminate each fixed power, use the following consequence of the [\(p\)-adic Subspace Theorem](https://doi.org/10.1017/S144678870003336X). If \(f\in\mathbb Q[U]\) has degree \(r\) and largest root multiplicity \(m\), then, for every \(\epsilon>0\) and all large positive integers \(U\) with nonzero \(f(U)\),
+\[
+[f(U)]_S\ll_{f,S,\epsilon} U^{m+\epsilon}.
+\]
+To prove this, for each \(p\in S\) choose a nearest root \(\beta_p\) among the distinct roots in \(\overline{\mathbb Q}_p\). All other root differences from \(U\) have valuations bounded above by the corresponding differences from \(\beta_p\), so
+\[
+v_p(f(U))\le m\, v_p(U-\beta_p)+O_{f,p}(1);
+\]
+negative root-distance valuations are bounded because \(U\) is integral. On the primitive vector \((U,1)\), use the forms \((Z,Y)\) at the real place and \((Z-\beta_pY,Y)\) at \(p\). The unnormalized product is \(U\prod_{p\in S}|U-\beta_p|_p\). The Subspace Theorem bounds it below by \(\gg U^{-\epsilon/m}\): for each fixed choice of roots any exceptions lie on finitely many proper rational lines, each giving at most one vector \((U,1)\). There are only finitely many choices of the roots, so the bound is uniform. This proves the claim.
+
+Apply this with \(U=2u\), \(f(U)=F_{r,\nu}(U/2)-C\), and \(f(U)=X-C\asymp U^r\) for each fixed power. In the negative Pell case all roots are simple and the first possible proper power is \(r=3\). In the positive Pell case with \(|C|\ne1\) all roots remain simple and \(r\ge2\). For \(|C|=1\), the roots of a Chebyshev polynomial at a critical value have multiplicity at most two; the \(r=2\) one-root cases are exactly the stated square exceptions. For all other proper powers the ratio \(m/r\) is at most \(2/3\). Comparing with the hypothesized \(S\)-part eliminates those powers.
+
+Each displayed exponent is sharp as a universal threshold, in the sense that a smaller exponent does not suffice uniformly over choices of \(C,S\). For example:
+- For \(\delta=1\), take \(u=1+2^j,\ X=P_3(u),\ C=7,\ S=\{2\}\). The factorization \(P_3(u)-7=(u-1)(4u^2+4u+7)\) gives an \(S\)-part of order \(X^{1/3}\), but the Pell solution is the cube of the unit \(u+\sqrt{u^2+1}\).
+- For \(\delta=-1,\ |C|\ne1\), take \(u=2+3^j,\ X=T_2(u),\ C=7,\ S=\{3\}\). Here \(T_2(u)-7=2(u-2)(u+2)\) has \(S\)-part of order \(X^{1/2}\), but the solution is a square of a unit and \(|C|\ne1\).
+- For \(\delta=-1,\ |C|=1\), take \(u=(3^j-1)/2,\ X=T_3(u),\ C=1,\ S=\{3\}\). Here \(T_3(u)-1=(u-1)(2u+1)^2\) has \(S\)-part of order \(X^{2/3}\). The solution is a cube of a unit, not the specified square: \(v_3(2(X-1))=2j+1\) for \(j\ge2\).
+
+## 5. Fixed norms other than one
+
+For any fixed nonzero integer \(d\), the same method gives a pointwise bound, though no fundamental-unit classification, for the squarefree part \(D=\operatorname{sf}(X^2+d)\). Fix \(C\in\mathbb Z\) (including \(C=0\)), a finite prime set \(S\), and a positive exponent \(\theta\), and suppose \([X-C]_S\ge X^\theta\). Then for large \(X\)
+\[
+ R\big(\mathbb Q(\sqrt D)\big)\gg \sqrt{\frac{\log X}{\log\log X}},
+ \qquad
+ D\gg\frac{\log X}{(\log\log X)^3},
+\]
+with constants depending on the fixed data. In fact, let \(\alpha=X+y\sqrt D\) of norm \(-d\), and reduce it by the fundamental unit as \(\alpha=\beta\varepsilon^k\) with \(1\le\beta<\varepsilon\). The integral \(\beta\) has \(h(\beta)=O_d(R+1)\) because its other real embedding has absolute value at most \(|d|\). Also \(k=O_d(\log X)\). For a suitable \(p\in S\), the argument in §1 gives \(v_p(\alpha-\eta)\gg\log X\) with \(\eta=C\pm\sqrt{C^2+d}\). The nonzero number \(\eta\) need not be a global unit, but sufficiently good approximation gives \(v_p(\alpha)=v_p(\eta)\), making \(\beta/\eta\) a local unit. Apply Yu to \(\varepsilon^k(\beta/\eta)-1\) with height factors \(O_{d,C,S}(R+1)\). This gives \(\log X\ll(R+1)^2\log\log X\), and the class number upper bound on \(R\) gives the second assertion.
+
+In particular, for every fixed nonzero integer \(c\), \(\operatorname{sf}(2^n+c)\gg_c n/(\log n)^3\) pointwise for large \(n\). Take \(C=0,S=\{2\}\), \(X=2^{n/2},d=c\) on even rows; on odd rows use \(X=2^{(n+1)/2},d=2c\) and \(X^2+d=2(2^n+c)\). The squarefree part of the last value differs from that of \(2^n+c\) by at most a factor of two. This gives a uniform large-square cutoff, not control of generic middle-size square factors.
