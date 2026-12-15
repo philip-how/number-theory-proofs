@@ -86,6 +86,6 @@ For a real slope, pick a power cutoff $D_0=X^d$ with $\beta<d<(1-3\tau)/4$. The 
 $$
  |R_{a,b;\mathbf c}|\le B^{a+b}(a+b+B+1)^{ab}
 $$
-from the preceding note has logarithm $O(D^2\log X)$ at scales $a+b\le D\le 2D_0$. The exceptional dyadic classes therefore give $O_\lambda(L B^3(D_0^4+wD_0^3))=o(X)$ pairs. The large-scale classes give $O_\lambda((LX/\log X)(1+w/D_0))=o(X)$.
+from the preceding note has logarithm $O(D^2\log X)$ at scales $a+b\le D\le 2D_0$. The short triples therefore give $O(B^3D_0^4)=o(X)$ pairs. The first hits and long triples give $O_\lambda((LX/\log X)(1+w/D_0))=o(X)$.
 
-For rational $\lambda=a/b$, instead choose $\beta<d<(1-2\tau-\beta)/2$. Now $L'=O_a(1+\log(2B)/\log\log(3B))$ suffices to exclude exact zeros, and the two-hit count picks up a factor $O(B^2)$. The exceptional dyadic classes give $O_{a,b}(L' B^2(w D_0^2+w^2 D_0))=o(X)$, and the large-scale classes give $O_{a,b}((L'X/\log X)(1+w/D_0))=o(X)$. This permits a different choice of nonzero shift at every row without assuming independence or randomness.
+For rational $\lambda=a/b$, instead choose $\beta<d<(1-2\tau-\beta)/2$. Now $L'=O_a(1+\log(2B)/\log\log(3B))$ suffices to exclude exact zeros, and the two-hit count picks up a factor $O(B^2)$. The short pairs give $O_{a,b}(B^2(w+1)D_0^2)=o(X)$, and the first hits and long gaps give $O_{a,b}((L'X/\log X)(1+w/D_0))=o(X)$. This permits a different choice of nonzero shift at every row without assuming independence or randomness.
