@@ -188,3 +188,37 @@ $$
  |(2A^4-k)u^2-2kv^2|\ll_h\sqrt X
 $$
 on $X\le p\le2X$. Both $|u|$ and $|v|$ are then comparable to $\sqrt X$ with constants depending on $h$, so there are $O_h(1)$ values of $|v|$ per $|u|$. At $k=0$ there are $O_h(X^{1/4})$ possible $u$; each fixes $|y|$, and $x^2-2v^2=u^2-y^2$ has $X^{o(1)}$ solutions of size $O(\sqrt X)$ by the ideal-divisor and unit count in $\mathbb Q(\sqrt2)$. Its zero norm case is impossible for prime $p$. At $k=2A^4$ there are instead $O_h(X^{1/4})$ possible $v$, and the same bound follows by factoring $u^2-x^2=y^2-2v^2\ne0$. Summing dyadic ranges proves the claim.
+
+## Elementary exclusions around the midpoint
+
+Let $m=(p-1)/2$, and fix a positive integer $c$. For all sufficiently large odd primes $p$, there are no ordinary hits $(m+h)!\equiv\pm c\bmod p$ in the following windows, with the two stated exceptions. Write $L=\log p/\log\log p$.
+
+- If $p\equiv1\bmod4$: $|h|\le(1/2-\epsilon)L$, without exceptions.
+- If $p\equiv3\bmod4$: $|h|\le(1-\epsilon)L$, except for $(h,c)=(0,1),(-1,2)$. Both exceptions always give an ordinary hit in one of the two signs. At either exception the sign lifts modulo $p^2$ exactly when $H_{m+h}=W_p\bmod p$.
+
+In fact Wilson's theorem gives $(m!)^2\equiv(-1)^{m+1}\bmod p$, and the rational reduction $R(h)=A/B$ of $(m+h)!/m!$ comes from substituting $m=-1/2$ in the factorial product. For $h>0$, $A/B=\prod_{j=1}^h(2j-1)/2^h$; for $h=-k<0$, it is $(-2)^k/\prod_{j=0}^{k-1}(2j+1)$. A hit forces $A^2\equiv(-1)^{m+1}c^2B^2\bmod p$. For $p\equiv1\bmod4$, $0<A^2+c^2B^2<p$ in the stated window. For $p\equiv3\bmod4$, use the factors $A\pm cB$ instead; they have absolute size less than $p$ in the larger window. Hence $R(h)=\pm c$ identically, which for integer $c$ gives exactly $(h,c)=(0,1),(-1,2)$ by coprimality of the odd product and the power of two.
+
+For the first lift, pairing $j$ with $p-j$ in Wilson's product gives
+$$
+ (m!)^2\equiv(-1)^{m+1}\bigl(1+p(H_m-W_p)\bigr)\pmod{p^2}.
+$$
+For the second, divide by $m^2=(p-1)^2/4$ and use $H_{m-1}=H_m+2\bmod p$. In both cases the squared test fixes the sign already known modulo $p$. In particular the two lifted exceptions cannot occur at the same prime.
+
+## A duplication test at arbitrary indices
+
+Put $M=(p-1)/2$, $U_j=\Gamma_p(j/(p-1))$, and choose $1\le j<M$. If $j!$, $(M-j)!$ and $(2j)!$ all have ordinary signed hits, then $2^{8j}\equiv1\bmod p$. This confines simultaneous hits to $O(p/\log p)$ choices of $j$ per prime. If all three signs lift modulo $p^2$, a further necessary condition is
+$$
+ H_{M-j}-W_p\equiv4j q_p(2)\bmod p,\qquad
+ q_p(2)=\frac{2^{p-1}-1}{p}\bmod p .
+$$
+For a base-2 non-Wieferich prime, the Wilson reflection $(M+j)!$ thus cannot also have a square hit.
+
+Indeed quadratic Hasse–Davenport and gamma reflection give
+$$
+ (U_j/U_{M-j})^4=\omega(2)^{8j}U_{2j}^4
+$$
+exactly: duplication gives $U_jU_{j+M}=\omega^{j}(4)U_{2j}U_M$, and reflection makes both $U_{j+M}U_{M-j}$ and $U_M$ fourth roots of unity. By (1) and reflection,
+$$
+ U_k^4\equiv(k!)^{-4}\bigl(1-4pk(H_k-W_p)\bigr)\pmod{p^2}.
+$$
+Under the ordinary three-hit hypothesis, $2^{8j}=1\bmod p$ and its Teichmüller lift is exactly one. The order of 2 is at least $\log_2(p+1)$, proving the count. Under the square hypotheses, writing $D_k=H_k-W_p$ and comparing the order-$p$ terms gives $jD_j=(M-j)D_{M-j}+2jD_{2j}$. Separating even and odd denominators gives $2H_{2j}=H_j+H_{M-j}-H_M$, with $H_M=-2q_p(2)\bmod p$ from the binomial expansion of $2^p$. Substitution gives $MD_{M-j}=jH_M$. Finally the Wilson reflection identity modulo $p^2$ gives $H_{M-j}=W_p$ if both factorials of that complementary pair lift: their product is the same sign as its residue and also equals that sign times $1+p(H_{M-j}-W_p)$. This proves the incompatibility. The test imposes no bound on single hits at a general index.
