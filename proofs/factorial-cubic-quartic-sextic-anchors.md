@@ -55,6 +55,16 @@ $$
 $$
 This last equation has no nontrivial integer solution: $T$ is odd and the two consecutive coprime integers $(T^2-1)/2,(T^2+1)/2$ have product $(Z+p)^2/2$, twice a square. The first is even and hence twice a square, so $T^2-1$ is a square, forcing $T^2=1$. This would give $p=1$, a contradiction.
 
+## A prime cannot hit both the cubic and sextic indices
+
+For $p\equiv1\bmod6$, the cubic and sextic ordinary hits are mutually exclusive. In fact, in the notation above put $V=\Gamma_p(1/3)$. The same Gauss sum duplication formula before taking powers gives the exact relation
+$$
+ U=\overline\chi(4)\,V^2Q.
+$$
+A cubic hit forces $V\equiv1\bmod p$ and $T=1$, as shown above. If $p\equiv1\bmod4$ then $Q^2=-1$; multiplying an element of order four by a cube root of unity cannot give $1$ or $-1$. If $p\equiv3\bmod4$, then $Q^2=1$. In that case a simultaneous sextic hit would require $\overline\chi(4)=1$, equivalently $\psi(2)=1$.
+
+But pairing $t$ with $1-t$ in $J(\psi,\psi)$ shows $J\equiv\psi(1/4)=\psi(2)\pmod{2}$ in the Eisenstein integers: the unique fixed term is $t=1/2$ and the other terms occur twice. If $\psi(2)=1$, this makes the trace even, contrary to $T=1$. This proves mutual exclusion, including for the mirrored indices by Wilson's theorem.
+
 ## Narrow bands around the cubic index
 
 For the upper cubic index $n_0=2(p-1)/3$ and a fixed offset $h$, write $(n_0+h)!/n_0!\equiv A/B\bmod p$ in reduced signed integers. A signed factorial hit implies
