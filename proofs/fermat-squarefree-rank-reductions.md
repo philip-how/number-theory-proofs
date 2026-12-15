@@ -236,3 +236,17 @@ $
 Their difference is a power of two, so a square witness divides one factor to depth two and is at most $2^{q/2+O(1)}$. This improves the $s=1$ range for $q$ by a factor of two. The prime number theorem counts these $q$'s, and the exact order distinguishes all pairs $(s,q)$. Summing over the twelve known squarefree anchors $s=0,\ldots,11$ gives $\sum_{s=0}^{11}2^{1-s}+1=5-2^{-10}$.
 
 There is a further conditional consequence: assuming the $abc$ conjecture, eventual nonsquarefreeness would force the normalized count above to tend to infinity. Indeed, for $N=2^{2^s q}+1$, $abc$ applied to $2^{2^s q}+1=N$ gives $N\ll_\tau (2\operatorname{rad}(N))^{1+\tau}$ for every fixed $\tau>0$. A squared factor $p$ obeys $\operatorname{rad}(N)\le N/p$, so $p\ll_\tau N^{\tau/(1+\tau)}$. With a single fixed squarefree anchor, taking $\tau$ arbitrarily small puts all witnesses for $q\le A\log X$ below $X$ for any prescribed fixed $A$. Neither estimate supplies an unconditional upper bound on Wieferich primes.
+
+### Why fixed prime progressions do not give more polynomial splitting
+
+Let $q=a+Lt$, with $a,L\ge1$ and $(a,L)=1$, and set $X=2^t$. For fixed $s\ge0$, the polynomial
+$
+ P_{s,a,L}(X)=1+2^{2^s a}X^{2^s L}
+$
+is irreducible over $\mathbb Q$, except at $s=1$ with $L$ even. In that case its only irreducible factors are the two Sophie Germain factors, both of degree $L$. Thus further fixed arithmetic-progression refinements of the prime parameter cannot sharpen the preceding height bound **by rational polynomial factorization**. This does not rule out other estimates for the sizes of prime divisors.
+
+Apply the [Vahlen–Capelli binomial criterion](https://doi.org/10.1017/S0004972717000648), Theorem 2.2, to $X^{2^sL}-b$ with $b=-2^{-2^s a}$. No odd prime $r\mid2^s L$ makes $b$ a rational $r$-th power: $r\mid L$ whereas $r\nmid a$. Also $b$ is negative, hence not a square. The exceptional condition $4\mid2^s L$ and $b\in-4\mathbb Q^4$ requires $2^s a\equiv2\bmod4$. When $s=0$ this contradicts $(a,L)=1$; when $s\ge2$ it is impossible; when $s=1$ it holds exactly for even $L$, with $a$ odd.
+
+In that case set $U=2^{(a-1)/2}X^{L/2}$. Then $P=(2U^2-2U+1)(2U^2+2U+1)$. Every root $u$ of either quadratic generates $\mathbb Q(i)$ and has $v_{1+i}(u)=-1$. A root $x$ of the corresponding factor in $X$ satisfies $x^{L/2}=u/2^{(a-1)/2}$, so its valuation in a local extension of $\mathbb Q(i)$ has denominator $L/2$, since $(a,L)=1$. Its local ramification index is therefore at least $L/2$. As $\mathbb Q(x)$ contains $u$, its degree is at least $L$, which proves irreducibility of each factor.
+
+Distinct reduced triples $(s,a,L)$ also give pairwise coprime polynomials in the same variable $X$. A shared root would have modulus $2^{-a/L}$, forcing the reduced fractions $a/L$ to agree, and hence $a,L$ to agree. Dividing the root by this modulus would then make two powers of distinct dyadic orders equal to $-1$, impossible since one exponent is an even multiple of the other. Thus taking a product of finitely many distinct progression polynomials cannot create additional splitting. The fixed Fermat anchor is a constant divisor upon specialization and does not change this polynomial statement.
