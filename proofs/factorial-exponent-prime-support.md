@@ -69,3 +69,76 @@ If an odd $p$ divides such a term, write $s=v_2(j!)$. The order of $b$ modulo $p
 Moreover $2^{v_2(j!)+1}>j$ for every $j\ge2$, so an odd prime dividing $b^{j!}+1$ always satisfies $p>j$ and cannot divide $j!$. Its valuation in the term thus equals $v_p(b^{p-1}-1)$ by the order and the lifting-the-exponent formula. In particular every odd square witness in this sequence must be base-$b$ Wieferich. For large $j$, the prime 2 is either absent or has valuation one. Since $v_2(j!)$ increases at each even $j$, an odd prime can divide terms from at most one adjacent block $\{2k,2k+1\}$. This isolates the witness for each block but does not prove it is absent.
 
 For the shift $-1$, the behavior is opposite: for each $p\nmid b$ and each fixed $e\ge1$, the order of $b$ modulo $p^e$ eventually divides $j!$. Hence $p^e$ divides every sufficiently late $b^{j!}-1$. The union of the prime support is all primes not dividing $b$.
+
+## Prime factors through a quadratic range for the shift $+3$
+
+For all sufficiently large $j$, if $p\le6j^2$ divides $2^{j!}+3$, then $p\equiv1\bmod6$ and
+$$
+ \operatorname{ord}_p(-3)=q
+$$
+is a single prime $q>j/2$. If $p\le(3/2)j^2$, then $q>j$. Here is the exact reason. Since $j!$ is even, $-3$ is a square at $p$, so $p\equiv1\bmod3$ by quadratic reciprocity; $p=2,3$ are excluded directly. If $t=\operatorname{ord}_p(2)$, then
+$$
+ \operatorname{ord}_p(-3)=t/(t,j!).
+$$
+For any prime $\ell\le j^{2/3}$ the exponent $v_\ell(j!)$ eventually exceeds $v_\ell(p-1)$, by $\lfloor j/\ell\rfloor\ge j^{1/3}-1$ and $p\le6j^2$. For $j^{2/3}<\ell\le j$, the bound on $p-1$ and its fixed factor 6 rule out $\ell^3\mid p-1$. A deficit can thus occur only at a prime $q\in(j/2,j]$ with $q^2\mid p-1$, or at a prime $q>j$ dividing $p-1$. Each leaves at most exponent one in $t/(t,j!)$. Two unabsorbed factors (including repetition of a prime $>j$) would force a product in $(p-1)/6$ exceeding $j^2$. Also the square of a prime $>j/2$ is already $>j^2/4$, excluding the first branch in the smaller range. The residual order cannot be one because then $-3\equiv1\bmod p$.
+
+This rules out factors $p\le6j+1$ for large $j$. There is also a small pointwise extension: for any fixed $\epsilon>0$, put $H=\lfloor(1-\epsilon)\log\log j/\log\log\log j\rfloor$. If $p\le6(j+H)$ and $p$ divides the term, the smaller-range result gives $p=6q+1$ with $q=j+h$, $1\le h\le H$. By Wilson at $q$, $j!(h-1)!\equiv(-1)^h\bmod q$. Raising $2^{j!}\equiv-3$ to the exponent $6(h-1)!$ forces
+$$
+ (-3)^{6(h-1)!}\equiv 2^{6(-1)^h}\bmod p.
+$$
+After clearing the possible denominator, the difference is nonzero and has absolute value $\exp(O((h-1)!))=j^{o(1)}$, less than $p$. Thus no such factor exists.
+
+## Repulsion between factorial-exponent rows
+
+If $p^2\mid2^{j!}+3$, then $p>j+1$ (otherwise $p-1\mid j!$) and the Fermat quotients satisfy $Q_p(3)=j!Q_p(2)\bmod p$. Thus $p$ is either Wieferich in both bases 2 and 3 or in neither. In the latter case, for any $k>j$ with the same square witness, the order of $2^{j!}$ modulo $p^2$ contains a factor $p$, giving
+$$
+ p\mid k!/j!-1.
+$$
+Such an ordinary witness cannot occur at both $j$ and $j+1$, since the difference on the right is then $j$. Nor can it occur at $j$ and $k=j+2$: then $D=k!/j!-1<k^2$, so $p\le k^2$ and the smaller quadratic-range result at the later row gives $q=\operatorname{ord}_p(-3)>k$. Since $q\mid D$ as well, $pq\mid D$, impossible since $p\ge6q+1$. Thus each three consecutive rows have pairwise disjoint ordinary square-witness sets. This does not exclude common-base Wieferich witnesses.
+
+Even for ordinary divisibility rather than squares, any prime shared by the adjacent rows $j$ and $j+1$ must exceed $6j^2$. If $p\le6j^2$, apply the quadratic-range result at $j+1$; its prime $q>(j+1)/2$ divides $j$, so $q=j$. This requires $q^2\mid p-1$, a contradiction. More generally, for every fixed $C>0$, only $O_C(X/\log X)$ indices $j\le X$ can share a prime $p\le j^C$ with the next row. Indeed the order at the later row divides $j$, and every prime $q$ dividing that order must have $v_q(p-1)>v_q((j+1)!)$. Primes $q\le\sqrt{j+1}$ cannot have this deficit, by the factorial bound, and for $\sqrt{j+1}<q\le(j+1)/(2C+1)$ the factorial valuation exceeds $2C$, whereas $v_q(p-1)<2C$. Thus $q>(j+1)/(2C+1)$ and $j=dq$ with bounded $d$. For large $j$ there is only one such $q$ and $6q^{d+1}\mid p-1$. Counting $j=dq$ proves the estimate.
+
+## An all-prime cutoff on structured multiples
+
+For all sufficiently large $j$, put $Y=j^2(\log j)^2$. There are explicit integers $L_j$ and $M_j$ with $\log L_j=2j+o(j)$ and $\log M_j=O(j)$, for which a proportion at least $\exp(-O(j/\log j))$ of the $m\le M_j$ give $2^{mL_j}+3$ with no prime divisor through $Y$. In particular infinitely many $n=mL_j$ with this prescribed divisibility structure have least prime divisor
+$$
+ P^-(2^n+3)\gg(\log n)^2(\log\log n)^2.
+$$
+No exception for Wieferich primes is made. This is still only a finite cutoff.
+
+Take $L_j$ to be the least common multiple of all prime powers at most $Y$ whose prime is at most $j$. The prime number theorem gives
+$$
+ \log L_j=2\vartheta(j)+O(Y^{1/3}\log Y)=2j+o(j),
+$$
+the first two layers of prime powers contributing equally. For each odd $p\le Y$ let $t=\operatorname{ord}_p(2^{L_j})$. Each nontrivial prime factor of $t$ exceeds $j$, so since $t\le Y<j^3$ the only possibilities are $t=q$ or $t=q_1q_2$ with primes $q,q_1,q_2>j$. If $t=1$, the shifted value is $4\bmod p$ and there is no hit. Otherwise a hit at $p$ specifies one residue of $m\bmod t$, if any. The prime 2 is excluded directly.
+
+### One-prime orders
+
+For each $q$, let $b_q$ be the number of distinct forbidden classes from primes with $t=q$, and put $B=\sum b_q$ and $\mu=\sum b_q/q$. The total $B$ is at most $\pi(Y)$. A prime contributing to $b_q$ divides $(-3)^q-1$ and exceeds $q$, so $b_q\ll q/\log q$. In particular $\max b_q/q\ll1/\log j$. The sum for $q\le\sqrt Y$ is $O(\sqrt Y/(\log j)^2)$ by this bound and the prime counting upper bound. For $\sqrt Y<q\le Y^{3/4}$, [Brun–Titchmarsh](https://doi.org/10.1112/S0025579300004708) gives $b_q\ll Y/(q\log j)$, and summing over prime $q$ gives the same estimate. For $q>Y^{3/4}$, $b_q\le Y/q$ gives $O(Y^{1/4})$ even summing over all integers. Hence $\mu=O(j/\log j)$.
+
+### Two-prime orders
+
+If $t=q_1q_2$ then $p=1+kq_1q_2$ for $k\le(\log j)^2$. Repeated factors $q_1=q_2$ contribute $O(Y/j)$ candidate primes even summing over all integers $q_1>j$. For distinct primes, fix $k$ and $j<q_1\le Y/(kj)$, and write $T=Y/(kq_1)\ge j$. The standard two-linear-form Selberg sieve bounds the number of $j<q_2\le T$ with $q_2$ and $1+kq_1q_2$ both prime by
+$$
+ \ll \left(\frac{k}{\varphi(k)}\right)^2\frac{T}{(\log T)^2}. \tag{2}
+$$
+Here uniformity can be seen directly: sieve by odd primes $r\le z$ not dividing $k$, with weight support $d\le D=T^{1/16}$ and $z=D^\eta$ for a small absolute $\eta$. Then $z<j<q_1$, and the product of the forms has two roots modulo each sieve prime. In the Selberg denominator, the multiplicative weight is $2/(r-2)$ for $r\mid d$. Without $d\le D$, its total weight is $\prod_{r\le z,\ r\nmid2k}(1-2/r)^{-1}$. Under the normalized weights each prime is included independently with probability $2/r$. Since the expected $\log d$ is $O(\log z)$, choosing $\eta$ small and using Markov retains at least half the weight at $d\le D$. Mertens's estimate shows that the retained weight is $\gg(\varphi(k)/k)^2(\log T)^2$. In the usual Selberg quadratic form the optimizing weights satisfy $|\lambda_d|\le\prod_{r\mid d}(1-2/r)^{-1}\le d$; the residue-count errors are at most $[d,e]\le D^2$ per pair of weights, hence $O(D^6)$ in all. This proves (2) uniformly. The primes being counted exceed the sieve cutoff.
+
+Summing (2) first over prime $q_1$, then over $k$, uses the bounds
+$$
+ \sum_{j<q_1\le j(\log j)^2}\frac1{q_1}\ll\frac{\log\log j}{\log j},
+ \qquad
+ \sum_{k\le(\log j)^2}\frac1k\left(\frac{k}{\varphi(k)}\right)^2\ll\log\log j.
+$$
+The latter follows by expanding $(k/\varphi(k))^2$ as a divisor sum with nonnegative squarefree weights $a(r)=(1-1/r)^{-2}-1\ll 1/r$, so $\sum a(d)/d<\infty$. The number $P_2$ of candidate two-prime orders is therefore
+$$
+ P_2\ll Y/j+Y\,\frac{(\log\log j)^2}{(\log j)^3}=o(j^2). \tag{3}
+$$
+
+### Keeping the two types of constraints together
+
+Under independent residues, avoiding all one-prime constraints has proportion $\delta=\prod_q(1-b_q/q)\ge e^{-2\mu}$. Choose an odd $K\asymp\mu+1$ with a sufficiently large absolute constant. The Bonferroni lower sum through $K$ differs from $\delta$ by at most $\mu^{K+1}/(K+1)!\le\delta/2$. In the integer interval $m\le M$, the Chinese remainder theorem gives that lower bound times $M$ with error at most $(1+B)^K$, by summing the numbers of residue classes in the truncated expansion.
+
+For a fixed bad residue modulo $t=q_1q_2$, drop the at most two one-prime groups whose prime divides $t$. The remaining groups act independently of this residue, and their product of survival factors is $(1+o(1))\delta$ uniformly, since each dropped density is $o(1)$. Use the even Bonferroni upper sum through $K+1$ for those groups while enforcing the given residue. Its main term is $O(M\delta/t)$ and its CRT error is at most $(1+B)^{K+1}$. The same argument holds when $t=q^2$, dropping just one group. As $t>j^2$, (3) makes the total main term $o(M\delta)$.
+
+Finally take $M_j$ to be the ceiling of $16(1+\pi(Y))(1+B)^{K+1}/\delta$. Then the summed CRT errors cost at most $M_j\delta/8$, leaving at least $M_j\delta/4$ choices of $m$ for large $j$. The bounds for $\mu$ and $B$ give $\log M_j=O(j)$. Since $\log n$ lies between $\log L_j$ and $\log L_j+\log M_j$, this proves the displayed cutoff.
