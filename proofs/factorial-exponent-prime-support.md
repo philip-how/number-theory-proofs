@@ -246,3 +246,23 @@ $
              \frac{P/k}{\log^2(P/k)}\right),
 $
 with the possible single even-prime exception absorbed. For $P=M(\log M)^{O(1)}$ and polylogarithmic $K$, the denominator is of order $(\log M)^2$, and $\sum_{k\le K}(k/\varphi(k))^2/k\ll\log(2K)$. The last bound follows by expanding $(k/\varphi(k))^2$ as a divisor sum supported on squarefree divisors with prime coefficient $O(1/\ell)$. Thus the additional floor count is $O(P\log(2K)/(\log M)^2)$; the main terms are still negligible by (4). Take $P$ a small constant times $M\delta_0(\log M)^2/\log(2K)$. With $\log M\sim e^{Aj}$ and $A>2/\epsilon$, this eventually exceeds $N(\log N)^{2-\epsilon}$, while costing only a small fixed fraction of the surviving multipliers.
+
+## Prime multipliers and an exact two-branch order restriction
+
+Fix a sufficiently large $j$, keeping $Y=j^2(\log j)^2$ and $L=L_j$ constant. A positive lower proportion of prime multipliers $m$ have the following properties for $2^{Lm}+3$:
+
+- No prime $p\le Y$ divides the value, and no ordinary prime $p\le c_j m$ divides it to depth two.
+- For every prime divisor $p$, put $t=\operatorname{ord}_p(2^L)$ and $Q=\operatorname{ord}_p(-3)$. Either $t=Q$, or $t=mQ$ and $p\gg_j m^{3/2}$. The second branch restriction is for **ordinary divisibility by a prime**, regardless of its Wieferich status or valuation.
+- For the $t=Q$ branch, an ordinary square witness must have $Q>\sqrt m\,\omega_j(m)$, with some $\omega_j(m)\to\infty$.
+
+This separates two different remaining obstructions without assuming a bound on $p$. Common-base Wieferich witnesses in the $t=Q$ branch above $Y$ are not controlled by the ordinary-square sieve.
+
+First run the finite residue calculation for $p\le Y$ among **units** modulo the common modulus. Classes with a nonunit residue have no effect. The singleton forbidden fractions now have denominators $q-1$ in place of $q$; they are still $O(1/\log q)$ and their total is $O(j/\log j)$. The singleton survival product $\delta_*$ is positive. Conditioning on a two-prime-order unit residue removes at most two of the singleton groups, giving total forbidden mass $O(\delta_*/\varphi(q_1q_2))=O(\delta_*/(q_1q_2))$ per class, including the case $q_1=q_2$. The earlier estimate (3) thus deletes only $o_j(\delta_*)$ in total. 
+
+Any ordinary square witness $p>Y$ specifies at most one class modulo $pQ$, as before. Among units, its mass together with singleton survival is $O(\delta_* Q^\theta/\varphi(pQ))$, where $\theta=O((\log j)^{-2})$: only the singleton groups dividing $Q$ can overlap the new modulus. Since $Q/\varphi(Q)\ll_\kappa Q^\kappa$ for each $\kappa>0$, (4) bounds the total for any finite family of such primes by $o_j(\delta_*)$ (choose $\kappa$ with $\theta+\kappa\le1/2$). In particular we may include all $Y<p\le P_0$ in the finite sieve, for any fixed $P_0>Y$, retaining reduced classes of total density $\gg\delta_*$. The prime number theorem in these fixed progressions gives $\gg_j M/\log M$ admissible prime $m$ in $M/2<m\le M$, with the implied lower constant independent of $P_0$.
+
+For $P_0<p\le Z=c_j M$, when $pQ\le M^{1/2}$ use Brun–Titchmarsh on the class modulo $pQ$, summing $O(M/(\varphi(pQ)\log M))$. By (4) this costs a small fraction of the survivors when $P_0$ is fixed large enough. When $pQ>M^{1/2}$, necessarily $p>M^{1/4}$. Count each class by $M/(pQ)+1$: (4) makes the main terms negligible, and the floor terms cost $O(c_j M/\log M)$. Choose $c_j>0$ small enough.
+
+The order identity $Q=t/\gcd(t,m)$ gives $t/Q\in\{1,m\}$ because $m$ is prime. In the second branch $p\equiv1\bmod mQ$, so $p>mQ$. For fixed $Q$, such primes divide $(-3)^Q-1$, and those above $M/2$ number $O(Q/\log M)$ by the product-size bound. Each $p$ fixes the multiplier $m=t/Q$. Thus removing all multipliers with a divisor in this branch of order $Q\le c'_j\sqrt M$ costs $O((c'_j)^2 M/\log M)$; take $c'_j$ small. The survivors satisfy the stated $p\gg_j m^{3/2}$ bound.
+
+In the first branch $p\mid\gcd((2^L)^Q-1,9^Q-1)$. By the [Bugeaud–Corvaja–Zannier gcd theorem](https://doi.org/10.1007/s00209-002-0449-z) for the fixed multiplicatively independent bases $2^L,9$, the logarithm of this gcd is $o_j(Q)$. For the still untreated ordinary squares with $p>Z$, the floors therefore cost $o_j(R^2/\log M)$ when $Q\le R$, while the main terms remain negligible by (4). Taking $R=\sqrt M\,\omega(M)$ for a sufficiently slowly divergent $\omega$ keeps this cost $o_j(M/\log M)$. One may take a nondecreasing such function and adjust fixed constants to express the result in $m$ rather than the block endpoint $M$. A positive lower proportion among prime multipliers therefore survives all deletions.
