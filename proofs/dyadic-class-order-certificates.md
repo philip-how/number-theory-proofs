@@ -38,7 +38,15 @@ $$
 $$
 This ring identifies with $\mathcal O_F/529\mathcal O_F$ since $23\nmid 2y$. For $m=23^j+1,\ j\ge1$, the congruence holds because $23^j\equiv23\bmod(23\cdot22)$. It follows that $d=23^j$ exactly. The class number formula $h_F\log\alpha\ll\sqrt K\log(2K)$ then gives $K\gg m^4/(\log m)^2$ on these families.
 
-There is also an elementary $2$-power family. At $q=47$ one has $\operatorname{ord}_{47}(2)=23$; choose $\sqrt{17}\equiv8\pmod{47}$. If $m\equiv2\bmod23$, then $\alpha\equiv12$ is a square and $\eta\equiv30$ is a nonsquare at the chosen prime over $47$. If $L/d$ were even, the generator relation would express $\eta$ as $\beta^{L/d}\alpha^a$, with no minus sign since $\eta,\alpha>0$ at the chosen real embedding. This contradicts the reduction. Taking $m=2^j+1$ with $j>0$ divisible by $11$ makes $m\equiv2\bmod23$ and $d=L=2^j$.
+## The full 2-primary part
+
+If $L/d$ is even, the generator relation for $\eta$ has a positive unit factor at the chosen real embedding. Its norm is positive because the power of the generator is even and $\mathrm N(\eta)>0$. The unit factor is therefore an even power of $\alpha$, so $\eta$ itself is a square, say $\gamma^2$ with $\gamma$ integral. Put $t=2^{L/2}$. The norm of $\gamma$ is $\pm t$ and the trace of $\eta$ is $x+1=2t^2+1$. Therefore
+$$
+(\operatorname{Tr}\gamma)^2=\operatorname{Tr}(\gamma^2)+2\mathrm N(\gamma)=t^2+(t\pm1)^2.
+$$
+This is a primitive Pythagorean triangle with even leg $t$, a power of two. In the usual parametrization its coprime parameters have product $t/2$, so the odd one is $1$ and the even one is $t/2$. The case $t=2$ is impossible; otherwise the odd leg is $t^2/4-1$. Equating it to $t\pm1$ leaves only $t=4$, hence $m=5$. In that case $K=41$ and $(7+\sqrt{41})/2$ has norm $2$, so both dyadic prime ideals are principal.
+
+Thus $v_2(d)=v_2(m-1)$ for every $m\ne5$. Combined with the mod-nine test, this gives the exact order $d=m-1$ whenever $m-1$ is supported on $\{2,3\}$, except at $m=5$. In particular there are $\gg(\log X)^2$ such $m\le X$, each with $K\gg m^4/(\log m)^2$.
 
 ## Combining the class order with odd-valuation layers
 
