@@ -40,7 +40,7 @@ $$
  \tag{1}
 $$
 
-In the single-factor case the nonzero integer $b^{n_0q}-(-c)^q$ has logarithmic absolute value $O(q)$, and its relevant prime factors exceed $q$. Hence this label receives $O(q/\log y)$ residues. It also receives at most $O(Y/(q\log Y))$ residues for $q\le Y^{3/4}$, by Brun–Titchmarsh for $p\equiv1\bmod q$. This gives a per-label bound $w_q\ll\min(1/\log y,Y/(q^2\log Y))$ in that range. Summing over prime $q$ split at $\sqrt Y$ gives $O(\sqrt Y/(\log y)^2)$. Above $Y^{3/4}$ use $w_q\ll Y/q^2$, which gives the smaller contribution $O(Y^{1/4}/\log Y)$. This last contribution is not needed if one instead notes that $s=q$ and $q>Y^{3/4}$ imply $p=kq+1$ with $k\le Y^{1/4}$; for (1) it may simply be absorbed in its first term. The square-label case gives $w_q\ll Y/q^3$ and the third term of (1).
+In the single-factor case the nonzero integer $b^{n_0q}-(-c)^q$ has logarithmic absolute value $O(q)$, and its relevant prime factors exceed $q$. Hence this label receives $O(q/\log y)$ residues. It also receives at most $O(Y/(q\log Y))$ residues for $q\le Y^{3/4}$, by Brun–Titchmarsh for $p\equiv1\bmod q$. This gives a per-label bound $w_q\ll\min(1/\log y,Y/(q^2\log Y))$ in that range. Summing over prime $q$ split at $\sqrt Y$ gives $O(\sqrt Y/(\log y)^2)$. Above $Y^{3/4}$ use $w_q\ll Y/q^2$, which gives the smaller contribution $O(Y^{1/4}/\log Y)$. This is absorbed in the first term of (1). The square-label case gives $w_q\ll Y/q^3$ and the third term of (1).
 
 In the two-distinct-factor case $p=kqr+1$, with $r$ prime and
 $$
@@ -81,3 +81,12 @@ $$
  Z=\frac{X}{M\,e^{3\Lambda}(\log X)^2}=X^{1-o(1)}.
 $$
 This leaves order $L\rho=X^{1-o(1)}$ rows with both claimed properties.
+
+### A fixed-constant version
+
+For any fixed $\eta>0$, one can instead take $Y=c_\eta(\log X)^2(\log\log X)^2$ for a sufficiently small constant $c_\eta>0$, retain at least $X^{1-\eta}$ exponents, and exclude ordinary squares through $X^{1-\eta}$ on those exponents. To check this, use the same choices with $g=c_\eta$ fixed. Then
+$$
+ \log M\le (2+o(1))c_\eta^{1/3}\log X,\qquad
+ \Lambda\log Y=O((c_\eta^{1/2}+c_\eta^{2/3})\log X),
+$$
+and the maximum $w_q$ in the double-label case is $O(c_\eta^{1/3})$. Thus $\rho=X^{-o(1)}$ as before, while the accumulated CRT error is $X^{O(c_\eta^{1/2}+c_\eta^{2/3})}$ rather than $X^{o(1)}$. Choose $c_\eta$ small enough that the error after summing over $p\le X^{1/4}$ is negligible and $M\le X^{\eta/2}$ for large $X$. The same argument then gives both fixed-constant claims.
