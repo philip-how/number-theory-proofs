@@ -44,7 +44,7 @@ $$
  &p^2\mid b^n+c\quad\Longrightarrow\quad p<b^{\varepsilon n}.
  \end{split}
 $$
-Both cutoffs hold for the **same** shift, chosen once. This does not give a single shift working for unbounded $A$.
+Both cutoffs hold for the **same** shift, chosen once. The shifts here are $c>1$ coprime to $b$ (in particular odd, non-Fermat shifts in base two). The separate [Fermat confinement argument](fermat-square-witness-confinement.md) uses the special shift $c=1$ to remove every ordinary square on some rows. The fixed-menu argument here does not give a single non-Fermat shift working for unbounded $A$.
 
 Choose $M$ as before, then choose $C$ as before using a sufficiently large $P$ that
 $$
