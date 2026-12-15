@@ -50,3 +50,18 @@ Here the integral of $1/(L(\log L)^2)$ is $1/\log L_0-1/\log L_1$, and $\log L_0
 ## Relation to the composite-divisor problem
 
 If $A(x)$ counts composite divisors of at least one $n!+1$ as in [Erdős #1073](https://www.erdosproblems.com/1073), then $B_{\{1\},2}(x)\le A(x^2)$. A subpolynomial bound on $A$ would be enough for the same gap argument to exclude square witnesses $p\le N^a$ on a density-one set for each fixed $a$, but would not by itself reach the exponential range. The theorem instead isolates the square-prime support at a logarithmic threshold. See [Bhav Jain's preprint](https://aixiv.online/abs/2612.04324) for finite data and a model of the broader composite-divisor count. Neither those data nor that model establishes the needed bound for $B_{\{1\},2}$. In particular, this note does not settle the factorial cases of Erdős #1102.
+
+## Exact example: the support for $n!+1$ through one million
+
+An independent [exhaustive scan](../code/prime-square-support.cpp) of the 78,498 primes $p\le10^6$ checks the factorial recurrence modulo $p^2$ for every $1\le n<p$. For this shift no $n\ge p$ can be a hit, since $n!+1\equiv1\pmod p$. The 37,550,323,525 updates give exactly seven pairs $(p,n)$:
+$$
+ (5,4),\ (11,5),\ (13,12),\ (47,23),\ (71,7),\ (563,562),\ (613,229).
+$$
+This agrees with the prime squares extracted from [Jain's finite composite-divisor data through $10^{12}$](https://github.com/BhavJain07/open-problems-results/blob/main/results/erdos-1073/data/a256519_upto_1e12.txt). In the scan, $m=p^2$ and the product to be reduced is $x<m p\le10^{18}<2^{64}$. Using $q=\lfloor x\lfloor 2^{64}/m\rfloor/2^{64}\rfloor$ underestimates $\lfloor x/m\rfloor$ by at most one, so one subtraction after forming $x-qm$ gives the exact remainder.
+
+```sh
+g++ -O3 -std=c++17 -fopenmp code/prime-square-support.cpp -o /tmp/prime-square-support
+OMP_NUM_THREADS=4 /tmp/prime-square-support 1000000
+```
+
+Seven supported primes in this finite interval do not establish an asymptotic support bound.
