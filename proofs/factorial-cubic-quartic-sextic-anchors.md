@@ -8,6 +8,8 @@ For a prime $p\equiv1\bmod d$, consider the two indices $m=(p-1)/d$ and $n=(d-1)
 
 These are results about fixed rational indices, not a general exclusion of singleton square witnesses. Ordinary hit conditions at either reflected index imply the ordinary condition at the other by Wilson's theorem.
 
+- For $d=8$, simultaneous hits near the two upper indices are excluded in growing offset windows. The exact three-eighths and five-eighths indices have only $X^{1/4+o(1)}$ possible hit primes up to $X$.
+
 ## The ordinary cubic and quartic tests
 
 Write $\omega$ for the Teichmüller character at a chosen prime above $p$. If $\psi=\omega^{-(p-1)/d}$ for $d=3,4$, its Jacobi sum $J=J(\psi,\psi)$ has norm $p$ in the corresponding quadratic field. This follows from $g(\psi)^2=Jg(\psi^2)$ and the absolute values $\sqrt p$ of the nontrivial Gauss sums. Reducing the character values at the chosen prime gives
@@ -149,6 +151,29 @@ $
 $
 the reduced numerator and denominator have sizes at most $p^{1/4-\epsilon+o(1)}$ and $p^{1/2-\epsilon+o(1)}$, respectively. Indeed, the pure powers of eight are $p^{o(1)}$, and the product lengths are bounded by the two displayed sums. These inequalities include the symmetric rectangle $|h_1|,|h_3|\le(1/8-\epsilon)L$. Thus the quartic factorization applies. Its degenerate case requires that the reduced ratio have numerator $\pm1$ and an even denominator. The 2-adic valuation of the ratio is $-3(h_1-h_3)$, so $h_1>h_3$.
 
-If both offsets are nonnegative, pair the numerator's factors from $j=2$ onward with the denominator's from $j=1$ onward: each matched numerator factor is larger, and the remaining first numerator factor is 1. Thus the odd numerator product is larger unless $(h_1,h_3)=(1,0)$. When both are negative, the odd numerator product has more factors, and after removing its first factor 5, each matched numerator factor is larger. When $h_1\ge0>h_3$, the odd numerator is a product with a factor at least 5 and the denominator is a power of two. Hence a simultaneous hit is possible only for $(h_1,h_3)=(1,0)$, ratio $1/8$, $|y|=32$, and $p=x^2+1024$.
+If both offsets are nonnegative, pair the numerator's factors from $j=2$ onward with the denominator's from $j=1$ onward: each matched numerator factor is larger, and the remaining first numerator factor is 1. Thus the odd numerator product is larger unless $(h_1,h_3)=(1,0)$. When both are negative, the odd numerator product has more factors, and after removing its first factor 5, each matched numerator factor is larger. When $h_1\ge0>h_3$, the odd numerator is a product with a factor at least 5 and the denominator is a power of two. Hence a simultaneous hit is possible only for $(h_1,h_3)=(1,0)$, ratio $1/8$, and $|y|=32$. The next argument eliminates even this pair.
 
 In the same-offset case $h_1=h_3$, the powers of eight cancel, and each side has only one product. This rules out both hits for the wider range $|h_1|=|h_3|\le(1/4-\epsilon)\log p/\log\log p$: the quartic test applies and the denominator is odd. Wilson gives the corresponding statements for the lower eighth indices with reflected offsets. These are simultaneous exclusions, not bounds on individual hits at an octic anchor.
+
+### The individual three-eighths and five-eighths indices
+
+The exact five-eighths index $5a$, and hence its reflected index $3a$, can have an ordinary signed hit for at most $O_\eta(X^{1/4+\eta})$ primes $p\le X$ for every $\eta>0$. In fact the two quadratic representations at a hit can be written
+$$
+ p=u^2+2v^2=x^2+16v^4.
+$$
+This also removes the last case of the simultaneous band argument: $|y|=32$ would require $4v^2=32$.
+
+For the proof, let $\chi=\omega^{-a}$ and put $K=J(\chi,\chi^3)$. The automorphism $\zeta_8\mapsto\zeta_8^3$ swaps the two characters, so symmetry of the Jacobi sum puts $K$ in $\mathbb Z[\sqrt{-2}]$. Its norm is $p$, because $g(\chi)g(\chi^3)=Kg(\chi^4)$; write $K=u+v\sqrt{-2}$. Gross–Koblitz in the same embedding gives
+$$
+ K=-U_1U_3/U_4,\qquad U_4^2=-1,\qquad (U_1/U_3)^4=U_2^4=-J_4^2,
+$$
+where $J_4=x+iy=J(\chi^2,\chi^2)$ is the quartic Jacobi sum above. If $(5a)!\equiv\pm1\bmod p$ then $U_3^4\equiv1$, so $K^4\equiv-J_4^2\bmod p$. Both $K$ and $J_4$ are units at the chosen place; their conjugates reduce to zero there. Hence $K\equiv2u$, $J_4\equiv2x$, and $x\equiv iy\bmod p$. It follows that
+$$
+  2u^2\equiv\pm y\bmod p.
+$$
+
+Pairing $t$ and $1-t$ in $J_4$ shows $J_4\equiv\chi^2(1/4)\equiv1\bmod2$. Thus $x$ is odd and $y$ is even; $p\equiv1\bmod8$ then gives $4\mid y$. Also $u$ is odd. The even integer $2u^2\pm y$ divisible by $p$ lies strictly between $-p$ and $3p$, so it is 0 or $2p$. The zero case would give $|y|=2u^2$, impossible modulo 4. The other case gives $|y|=2(p-u^2)=4v^2$. In particular $0<|v|\le X^{1/4}/2$ and
+$$
+ (u-x)(u+x)=2v^2(8v^2-1).
+$$
+For each $v$ the divisor bound gives $O_\eta(X^\eta)$ choices of $(u,x)$, hence of $p$. This proves the individual estimate and, together with the preceding band argument, makes the simultaneous exclusion pointwise with no exceptional pair for all sufficiently large $p$.
