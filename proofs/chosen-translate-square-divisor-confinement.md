@@ -34,3 +34,38 @@ $$
 With $\kappa=1/(16M)$, this leaves a lower density at least $5/(16M)$ from the original density $1/(2M)$ progression. A surviving row has no ordinary square at $p\le\kappa n\log n$. The stronger large-prime exclusion already holds on that progression.
 
 For base two, $c>1$ makes this a positive fixed translate of each of $2^n-1$ and $2^n+1$. The two bounds only confine possible square witnesses; they do not establish squarefree values.
+
+## Arbitrarily large lower cutoffs by repulsion between fixed shifts
+
+The constant in the lower cutoff can be prescribed if we use upper rather than lower density. More precisely, fix $A,\varepsilon>0$ and $0<\delta<1$. There are a positive fixed shift $c$, a fixed progression $2M\mid n$, and a subset of that progression of upper relative natural density at least $1-\delta$ such that, for all sufficiently large $n$ in the subset,
+$$
+ \begin{split}
+ &p^2\mid b^n+c,\ p\text{ ordinary}\quad\Longrightarrow\quad p>A n\log n,\\
+ &p^2\mid b^n+c\quad\Longrightarrow\quad p<b^{\varepsilon n}.
+ \end{split}
+$$
+Both cutoffs hold for the **same** shift, chosen once. This does not give a single shift working for unbounded $A$.
+
+Choose $M$ as before, then choose $C$ as before using a sufficiently large $P$ that
+$$
+ \sum_{p>P,\,p\nmid b}\frac1{p\operatorname{ord}_p(b)}<\frac{\delta}{16M}.
+$$
+Choose $m$ distinct odd primes $\ell_j>8/\delta$, none dividing $2M$, and form the fixed shifts
+$$
+ c_j=C^{2M\ell_j}.
+$$
+In the row set for shift $j$ require $2M\mid n$ and $\ell_j\nmid n$. This discards a relative $1/\ell_j$ from that progression. The cyclotomic proof applies with $C^{\ell_j}$ in place of $C$, so it gives the asserted upper cutoff for every one of these shifts on the whole progression.
+
+For $n\le X$, ordinary primes $p\le X$ remove at most
+$$
+ X\sum_{p>P,\,p\nmid b}\frac1{p\operatorname{ord}_p(b)}+\pi(X)
+$$
+rows for each shift, since $p\le P$ cannot divide any term. It remains to handle $X<p\le AX\log X$. Each such ordinary prime can remove **at most one row across the whole menu**. Indeed $p\nmid bC$, and two witnesses at rows $n_i,n_j\le X$ for distinct shifts would give
+$$
+ b^{\ell_j n_i}\equiv b^{\ell_i n_j}\pmod {p^2}.
+$$
+Here the two signs agree because both $\ell_i,\ell_j$ are odd. The order modulo $p^2$ is $p\operatorname{ord}_p(b)$, which exceeds $2(\max_j\ell_j)X$ for sufficiently large $X$, since $\operatorname{ord}_p(b)\ge\log_b(p+1)$. Therefore $\ell_jn_i=\ell_i n_j$ as integers, contradicting $\ell_i\nmid n_i$. Two rows for the same shift are likewise impossible because the period is greater than $X$.
+
+The total number of removals from all shifts due to these large primes is at most $(A+o(1))X$ by the prime number theorem. Taking $m>8MA/\delta+1$ makes the average loss per shift from those primes less than $\delta X/(8M)$ for sufficiently large $X$. Combining with the small-prime loss and the omitted multiples of $\ell_j$, the average number of survivors is greater than $(1-\delta)X/(2M)$ for all large $X$. The finite menu does not depend on $X$, so at least one fixed shift has upper relative natural density at least $1-\delta$ of survivors. Passing from $AX\log X$ to the claimed $An\log n$ only weakens the removal criterion.
+
+The same repulsion counts nonordinary square witnesses whenever their order modulo $p^2$ exceeds $2(\max_j\ell_j)X$. Thus, if the counting is run on $X/2\le n\le X$ and the finite menu is enlarged by a constant factor to cover the smaller row count, it also excludes nonordinary witnesses below $An\log n$ that have order greater than $4(\max_j\ell_j)n$. Nonordinary primes with smaller order are not covered by this argument.
