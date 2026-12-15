@@ -61,6 +61,16 @@ $$
 $$
 For instance, if $V=0$ the centers can be arbitrary and unrelated between blocks. Width $w=O(H)$ gives $O(X/\log\log X)$ exceptions, and $w=o(\sqrt{\log X\,\log\log X})$ gives $o(X)$. The same bounds hold when $V=O(H)$, but for a fixed center $\lambda n$ with $\lambda\ge1$ there is a simpler and stronger bound: each integral offset from $\lfloor\lambda n\rfloor$ is injective in $n$, so the prime number theorem alone gives $O_\lambda(X(w+1)/\log X)$ candidate rows. The new conclusion is useful without that injectivity, notably for bands constant on each block. It does not control all primes $p>n$.
 
+## The nearest actual primes
+
+The same cap provides a conclusion that does not require a bound on individual prime gaps. Let $K_0=K_0(X)\ge1$. For each $n\in[X,2X]$, select the first $K_0$ actual primes above $\lambda n$, and optionally the first $K_0$ below it, with $\lambda\ge1$ fixed. Only selected primes $p>n$ are counted as witnesses. If $K_0=o(H)$, all selected primes are safe on all but $o(X)$ rows, even for $e=1$ and any fixed finite shift menu.
+
+Indeed a fixed prime belongs to either of these lists on an interval of rows: for example the $K_0$-successor list selects $p_j$ precisely when the center lies in $[p_{j-K_0},p_j)$, up to the harmless convention at endpoints. Over the relevant primes, there are $O_\lambda(X/\log X)$ such intervals, by the prime number theorem: the first $K_0$ primes beyond all the centers are still $O_\lambda(X)$. The sum of lengths (number of integer rows) of the membership intervals is at most $2K_0(X+1)$. Applying the hit cap on consecutive $H$-blocks separately to each membership interval gives the bound
+$
+ O_{\lambda,B,e,K}\!\left(\frac{X}{\log X}+\frac{K_0 X}{H}\right).
+$
+More generally, if a prime selector produces a total of $J$ membership intervals of total integer length $T$ (summing over primes), the same proof gives $O(L(J+T/H))$ witness rows. The lists can be chosen without regard to whether primes happen to fall inside a predetermined narrow tube.
+
 ## Slowly growing shift menus
 
 The bound also holds simultaneously over all nonzero integer shifts of absolute value at most $B=B(X)$ when
