@@ -1,4 +1,4 @@
-# An ordinary-prime square sieve for $2^r+c$ at prime exponents
+# An ordinary-prime square sieve for $2^n+c$
 
 Call an odd prime $p$ **ordinary** if $2^{p-1}\not\equiv1\bmod p^2$. For every odd integer $c$, a positive relative proportion of prime exponents $r$ avoid every ordinary prime square up to a fixed positive multiple of $r$, with constants independent of $c$.
 
@@ -107,3 +107,45 @@ For completeness, all these power-residue tests use Chebotarev over the cyclotom
 For $X<r\le2X$ prime and $p\le2X$, the exceptional condition $r\mid p-1$ is impossible: a positive multiple of $r$ that is even must be at least $2r>2X$. For $p>X^\delta$, the total $X/(p d_p)$ part of the count is $o(\pi(X))$ by (1), as before. The $+1$ terms now cost at most $(2\kappa+o(1))\pi(X)$, by (2). Subtracting from the surviving proportion $\rho$ proves the first numerical claim.
 
 For the second claim, take $10^{-3}X<r\le X$ and $p\le 27X/10$. If $r\mid p-1$, then $p=a r+1$ for an integer $a\le2700$; the two-linear-form upper-bound sieve gives $O_a(X/\log^2 X)$ such pairs for each fixed $a$, negligible after summation. The nonexceptional $+1$ terms cost at most $((27/10)\kappa+o(1))\pi(X)$. The initial surviving mass is at least $(1-10^{-3})\rho\,\pi(X)+o(\pi(X))$, because the prime number theorems also hold in this fixed proportional interval. The difference exceeds $0.0116\,\pi(X)$ in the limit inferior. These surviving rows avoid ordinary squares through $27X/10$, hence through $27r/10$, as asserted.
+
+## 5. Integer exponents: superlinear cutoffs and a growing Wieferich-safe core
+
+Without requiring the exponent to be prime, the basic sieve gives a positive lower density of $n$ avoiding all ordinary $p\le c_0 n\log n$ for any odd shift, for an absolute $c_0>0$. On the profinite integers the finite product lower bound is now $\prod_{p\le P}(1-1/p)$, by the same independence of the lift coordinate modulo $p$. On $1\le n\le X$ subtract at most
+$$
+ X\sum_{p>P}\frac1{p d_p}+\pi(c_0 X\log X)
+$$
+for the other ordinary primes through $c_0 X\log X$. Choose $P$ large using (1), then choose $c_0$ small using the prime number theorem. This works uniformly in the odd shift.
+
+For $c=3$, a different construction also excludes **all** prime-square witnesses below a growing cutoff, not just ordinary ones. Let $y=y(X)\to\infty$ with $y\le c\log X$ for a fixed $c<1$, and put $M=\operatorname{lcm}(1,\dots,\lfloor y\rfloor)$. Then $\log M\sim y$ and $M\le X^{c+o(1)}$. Among the integers $X<n\le2X$ with $n\equiv1\bmod M$, all are safe at primes $p\le y$, and a proportion $1-o(1)$ also avoid every ordinary prime through
+$$
+Y=\frac{X\log X}{M}. \tag{3}
+$$
+The first assertion holds since the $p^2$ order divides $p(p-1)$, which divides $M$ for odd $p\le y$ because $p,p-1$ are coprime, and $2^n+3\equiv5\bmod p^2$. If $p$ is Wieferich, the same safety holds at any size whenever its tame order divides $M$. For example, $y=\sqrt{\log\log X}$ gives $X/(\log X)^{o(1)}$ exponent rows in the progression, with ordinary cutoff $X(\log X)^{1-o(1)}$.
+
+Here is the progression-uniform tail. For $p>y$ write $s_p=d_p/\gcd(d_p,M)$. If $p\mid 2^n+3$ on the progression, then $p\mid(-3)^{s_p}-2^{s_p}$, since $d_p\mid(n-1)s_p$. For fixed $s$ that nonzero integer has $O(s/\log L)$ prime divisors in $L\le p<2L$. These estimates give
+$$
+ \sum_{\substack{p>T,\ p\nmid M\\p\mid(-3)^{s_p}-2^{s_p}}}
+ \frac1{(p-1)\varphi(s_p)}\ll T^{-7/15}
+ \tag{4}
+$$
+uniformly in $M$: repeat the dyadic split in (1) at $s=L^{8/15}$ using the product bound just given and the same sum of $s/\varphi(s)$. It also bounds the sum with weight $1/(p s_p)$. An ordinary prime excludes at most one class modulo $\operatorname{lcm}(M,p d_p)=M p s_p$. Its total loss on the progression is at most $X/(M p s_p)+1$. The weighted terms in (4) contribute $o(X/M)$ for $p>y$.
+
+The number of primes contributing the $+1$ term is $o(\pi(Y))$. In fact, for any fixed finite set of odd primes $\ell$, eventually every $\ell$ in the set divides $M$. If $v_\ell(p-1)=1$, then $-3/2$ must be an $\ell$-th power for $p$ to be eligible. For each $\ell$ this removes a proportion $(1-1/\ell)/\ell$ of primes. To justify the joint comparison, take $E$ cyclotomic containing the $\ell^2$-th roots of unity for the finite set. The Kummer extension by an $\ell$-th root of $-3/2$ has degree $\ell$ over $E$: its splitting field over $\mathbb Q$ has a nontrivial cyclotomic action on the group of order $\ell$, so is not abelian (the valuation at $2$ already shows irreducibility over $\mathbb Q(\zeta_\ell)$). The extensions have coprime degrees over $E$, and the cyclotomic tests $v_\ell(p-1)=1$ are independent by the Chinese remainder theorem. Chebotarev then bounds the eligible upper proportion by the finite product of $1-(1-1/\ell)/\ell$. This tends to zero as the finite set increases. The order of limits is to fix the set first and let $X$ grow; no uniform effective Chebotarev estimate is needed. In (3), $\log Y\asymp\log X$ so $\pi(Y)\ll X/M$, proving the assertion.
+
+There is a corresponding prime-row form. If $y\le A\log\log X$ for a fixed $A>0$, then $M$ is polylogarithmic and Siegel–Walfisz gives $(1+o(1))X/(\varphi(M)\log X)$ prime exponents in the progression. A proportion $1-o(1)$ avoid all ordinary primes through $X/\varphi(M)$, in addition to every prime through $y$. For $y<p\le X^\delta$, $\delta<1/2$, apply Brun–Titchmarsh in the surviving class modulo $M p s_p$: its totient is at least $\varphi(M)(p-1)\varphi(s_p)$. A nonunit class contains no prime exponent in the interval because all its prime divisors are below $X$. The loss is negligible by (4). Above $X^\delta$ use the integer counts and the same $o(\pi(Y))$ bound with $Y=X/\varphi(M)$. The progression $n\equiv-1\bmod M$ works as well, replacing the base $-3/2$ by $-6$ in the eligibility argument; the small-prime seed is then $7/2$, whose numerator is squarefree.
+
+A separate observation simplifies the order condition used earlier: for prime $r$, an actual order drop at $p\mid 2^r+3$ requires $d_p=r s$ and $\operatorname{ord}_p(-3)=s$. Then $p\le 3^s+1$ and $r s\le p-1$, so $p-1\ge r\log_3(p-1)$, impossible in any fixed linear range for all large $r$. For $X<r\le2X$, order-drop primes through $Y\le X^{3/2-\eta}$ are confined to divisors $p>X$ of the product of $(-3)^s-1$ over $s\le Y/X$. Its logarithm is $O((Y/X)^2)$, and each $p\le X^2$ can have only one prime $r>X$ dividing $p-1$. Hence this branch by itself occupies no more than $O(X^{1-2\eta}/\log X)$ prime rows at that scale; the equal-order branch is not bounded by this argument.
+
+## 6. An explicit integer-density cutoff for $2^n+3$
+
+More than **2% of odd integers $n$**, in lower relative density, avoid all ordinary prime squares with $p\le(23/20)n\log n$. This is a different statement from the progression result: it gives positive density and the larger cutoff $1.15n\log n$, but does not have a growing all-prime safety cutoff.
+
+On odd exponent rows an ordinary prime with order $d_p$ has mass $1/(p d_p)$ when $d_p$ is odd, and $2/(p d_p)$ when $d_p$ is even and its residue class is odd. It contributes if $(-3)^{d_p}=1\bmod p$ and, for even $d_p$, $(-3)^{d_p/2}=-1\bmod p$. For $p\le2^{21}$ the upward-rounded sum is $172176976482/10^{12}$ from 53,982 primes. To reproduce it with the earlier certificate, replace the order-equality test by these two power tests, remove the base-$3$ Wieferich test, and use denominator $p d_p$ and numerator $Q$ for odd $d_p$ or $2Q$ for even $d_p$ in the rounding. The remaining tail is less than $2\cdot0.0023$ by (1). The same intersection at $5,7$ has relative mass $1/210$ among odd exponents. Thus the ambient survival lower bound exceeds $0.82798$.
+
+For large candidate primes, use the same even-primary comparison as in (2), since $n$ is odd. At an odd $\ell$ only a one-way test is needed: if $2$ is an $\ell$-th power modulo $p$, then so must $-3$ be. Conditional on $p\equiv1\bmod\ell$, failure has mass $(\ell-1)/\ell^2$, half the mismatch mass previously used. The cubic correction is therefore $(11/64)(2/9)$, and the upper relative density of eligible primes is
+$$
+\left(\frac{27}{64}-\frac{11}{64}\frac29\right)
+ \prod_{\ell=5,7,11,13,17,19,23,29,31,37,41,43,47}(1-\ell^{-2})
+ <0.351235.
+$$
+Count odd $n\le X$, sieve exactly through any fixed cutoff $P_1$, and charge larger primes by their period term and one extra row each. The summed period terms relative to $X/2$ tend to zero as $P_1\to\infty$ by (1). Taking $Y=(23/20)X\log X$, the extra rows cost at most $(2\cdot(23/20)\cdot0.351235+o(1))X/2$, by the candidate density. The remaining fraction is greater than $0.02$, and $Y\ge(23/20)n\log n$ for every surviving $n\le X$.
