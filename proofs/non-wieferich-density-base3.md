@@ -187,3 +187,27 @@ $$
  D_X\ge \frac{\Delta}4\sum_i s_i+o(1)>0.0167+o(1).
 $$
 This proves the stated lower density.
+
+## 7. Two low-block symmetries sharpen the density to 1.945%
+
+In the fully scaled range of §6, write $A=jp+\sigma g$ with $0<g<p/2$ an integer and define the signed index $k=\sigma j$ (equivalently $A=|kp+g|$). Put $x=g/p$ and $t=2N/p$. Write $S_\nu(A)$ for $p^\nu J_\nu(A/2)\bmod p$; its terms are exactly the upper and lower poles from the height computation, with weights $(4/l)^\nu$ and $-(2/l)^\nu$ for the respective positive odd $l$. After division of a row by $-2\sigma$, its off-diagonal entry inside a block is
+$$
+ \frac{S_1(A)-S_1(B)}{k-k'},
+$$
+where $k'$ is the signed column index. Its diagonal, when present, is $S_2(A)/(-2\sigma)$. The different sign families below have their row and column sets preserved by the indicated involutions.
+
+- If $g\equiv3\bmod6$, then $j$ is even. Within a completed pair $A=jp\pm g$, the pole profiles agree: the lengths $j-x$ and $j+x$ cross neither an eligible upper threshold (a half integer in $A/p$) nor a lower one (an odd integer). Reflection $k\mapsto-k$ therefore negates the normalized block. The center has zero diagonal. If the last completed pair is $j\equiv0,4\bmod6$ with $j\ge4$, the two index counts agree and are odd: in increasing even $j$, the paired color types cycle through column-only, row-only, shared (or the transpose cycle). On the interval $j+x<t<j+2-x$, the block thus has at least one extra lost rank beyond its row–column imbalance.
+- If $p\equiv1,\ g\equiv4\bmod6$, the signed indices are odd and the reflection is $k\mapsto-k-2$. For positive odd $k$, the two partners have the same index class modulo $6$ and sizes $k+x$ and $k+2-x$ in $A/p$. The two crossed upper thresholds have odd numerators $2k+1,2k+3$, neither congruent to the required $2k+5\bmod6$. The crossed lower integer $k+1$ is even. Hence both pole profiles are invariant. The fixed center $k=-1$ has zero diagonal, and reflection again negates the normalized block. For odd $j\equiv1,5\bmod6$, $j\ge5$, the interval $j-x<t<j+x$ contains all pairs through positive $k=j-2$ and the center, giving equal odd counts. The same reasoning with the row/column types interchanged applies when $p\equiv5,\ g\equiv2\bmod6$.
+
+In both situations an odd square matrix conjugate to its negative by the row and column involutions has zero determinant: the reversal permutations on the two sides have product of signs $+1$, since the types exchanged between row-only and column-only occur in equal numbers and shared pairs occur on both sides. Therefore each such block gives the additional rank loss asserted above. All intervals used below are contained in $1/32\le u=p/N\le2/3$. Integrate the first kind through $j=60$, and the second through $j=63$. Using $u=2/t$, and the factor $1/6$ for each of the two combined congruence-class families, the extra lower bound is
+$$
+ \begin{aligned}
+ G_1&=\frac13\sum_{\substack{4\le j\le60\\j\equiv0,4\ (6)}}
+   \left(\frac1j-\frac1{j+\tfrac12}-\frac1{j+\tfrac32}+\frac1{j+2}\right),\\
+ G_2&=\frac13\sum_{\substack{5\le j\le63\\j\equiv1,5\ (6)}}
+   \left(\frac1{j-\tfrac12}-\frac2j+\frac1{j+\tfrac12}\right).
+ \end{aligned}
+$$
+For example the first integrand before integration in $x$ is $2((j+x)^{-2}-(j+2-x)^{-2})$. The second uses $2((j-x)^{-2}-(j+x)^{-2})$. The families are disjoint. Exact rational summation gives $G_1+G_2>0.00880458$.
+
+Consequently in §6 we may instead take $\Delta=1/36+0.02512+0.00880458$. Use scales $(1,0.2178,0.044)$ and $h=0.01945$ in its transfer. Both consecutive scale ratios remain strictly greater than $9/2$ even at their worst allowed endpoints. The same weighted-gap inequality gives $\Delta(1+0.2178+0.044)/4>0.01945$, proving the stated bound.
