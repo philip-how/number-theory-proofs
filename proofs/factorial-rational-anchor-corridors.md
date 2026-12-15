@@ -58,3 +58,33 @@ $$
 Summing over $h$ gives the claimed bound. A finite list of rational slopes or fixed polynomials can be handled by adding the respective bounds, with the appropriate split congruence for each slope.
 
 There is no control here of primes outside these bands or of the extra $p$-adic digit that decides square divisibility at a tame hit.
+
+## Endpoint and midpoint corridors
+
+There are elementary bounds for the two degenerate slopes not covered above. Fix a nonzero $P\in\mathbb Z[T]$ and $2\le H\le X$. The number of $X\le n\le2X$ with a prime $p>n$ dividing $n!+P(n)$ and satisfying either
+$$
+0\le p-n-1\le H,\qquad \text{or}\qquad |n-(p-1)/2|\le H
+$$
+is $O_P((H^2\log(H+2)+X)/\log X)$. Hence both corridors of width $o(\sqrt X)$ are empty of prime factors for a density-one set of rows. For prime $n$ the corresponding relative density-one conclusion holds if $H=o(\sqrt{X/\log X})$.
+
+At the endpoint put $h=p-n-1$. Wilson's theorem gives $n!h!\equiv-(-1)^h\bmod p$, and hence
+$$
+p\mid P(-h-1)h!-(-1)^h.
+$$
+This integer is nonzero except at finitely many fixed $h$. For a constant shift $c$ the only identities are $(c,h)=(1,0),(-1,1)$.
+
+At the midpoint put $m=(p-1)/2$, $s_p=(-1)^{m+1}$, and $D_h=(2h-1)!!$ with $D_0=1$. Wilson gives $(m!)^2\equiv s_p\bmod p$. The factors from $m$ to $m+h$ have product $D_h/2^h$ for the upward step (excluding $m$), and those from $m-h+1$ to $m$ have product $(-1)^h D_h/2^h$. It follows, respectively for $n=m+h$ and $n=m-h$, that $p$ divides the numerator of
+$$
+4^h P(h-1/2)^2-s_pD_h^2
+\quad\text{or}\quad
+P(-h-1/2)^2D_h^2-s_p4^h.
+$$
+Multiplication by $2^{2\deg P}$ clears all denominators. Since $D_h/2^h$ grows faster than any polynomial, these expressions can vanish identically only for finitely many fixed offsets. For constant $c$, the identities are $n=m,\,|c|=1,\,s_p=1$ and $n=m-1,\,|c|=2,\,s_p=1$: for $h>0$ the upward expression cannot be zero by parity, and for $h\ge2$ the odd integer $D_h>1$ prevents a downward identity.
+
+Each nonzero integer collected at offset $h$ has logarithmic size $O_P((h+1)\log(h+2))$. Its prime divisors $p>X$ each cost at least $\log X$, and $p$ determines $n$ once the offset and side are fixed. Summing gives the $H^2\log(H+2)/\log X$ term. Identity offsets prescribe finitely many affine prime forms $p=n+h+1$ or $p=2n+1\pm2h$, giving $O_P(X/\log X)$ rows. On prime rows those forms have nonzero constant terms, so the two-linear-form Brun sieve reduces the identity loss to $O_P(X/\log^2 X)$. Combining with the nonidentity count proves the stated relative prime-row bound.
+
+The identity offsets for constant shifts admit exact square-lift criteria. Write $W_p=((p-1)!+1)/p$. The endpoint cases $n=p-1,\ c=1$ and $n=p-2,\ c=-1$ require respectively $W_p\equiv0$ and $W_p\equiv1\bmod p$. For the midpoint identities $p\equiv3\bmod4$, put $H_m=\sum_{j=1}^m j^{-1}\bmod p$. Pairing the terms of $(p-1)!$ gives
+$$
+(p-1)!\equiv(-1)^m(m!)^2(1-pH_m)\pmod{p^2}.
+$$
+Hence $(m!)^2\equiv1+p(H_m-W_p)$ and $((m-1)!)^2\equiv4[1+p(H_m-W_p+2)]\bmod p^2$. At $n=m,\ c=\pm1$ the lift holds exactly when $m!\equiv-c\bmod p$ and $W_p\equiv H_m\bmod p$. At $n=m-1,\ c=\pm2$ it holds exactly when $(m-1)!\equiv-c\bmod p$ and $W_p\equiv H_m+2\bmod p$. Here $H_m\equiv-2(2^{p-1}-1)/p\bmod p$ by expanding $2^p$ modulo $p^2$. These are exact conditions, not rarity estimates for Wilson quotients.
