@@ -91,6 +91,10 @@ $$
 $$
 and the maximum $w_q$ in the double-label case is $O(c_\eta^{1/3})$. Thus $\rho=X^{-o(1)}$ as before, while the accumulated CRT error is $X^{O(c_\eta^{1/2}+c_\eta^{2/3})}$ rather than $X^{o(1)}$. Choose $c_\eta$ small enough that the error after summing over $p\le X^{1/4}$ is negligible and $M\le X^{\eta/2}$ for large $X$. The same argument then gives both fixed-constant claims.
 
+### Uniformity in short exponent intervals
+
+For any fixed $0<\sigma<1$, the integer construction works in every subinterval of $(X/2,X]$ of length at least $X^\sigma$. If its length is $H$, it retains $H X^{-o(1)}$ integer rows, with the same $Y$ cutoff and with ordinary cutoff $H X^{-o(1)}$. Indeed the CRT errors are absolute and independent of the interval location, while $L\asymp H/M$. In the moderate-prime step use $p\le X^{\sigma/4}$ instead of $X^{1/4}$; in the floor bound take $Z=H/(M e^{3\Lambda}(\log X)^2)$. The rest of the proof is unchanged. In particular the small-prime-only construction needs merely length $X^{o(1)}$: an interval of length at least $C M E/\rho$ suffices, with $E$ a bound for the CRT errors and $C$ a fixed sufficiently large constant.
+
 ## A prime-exponent version
 
 When $n_0=1$, there is a prime-exponent version for any
