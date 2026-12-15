@@ -92,3 +92,32 @@ Both residues are nonresidues, and the classes of the consecutive exponents keep
 **Consequence for square witnesses.** At every nonexceptional rank each primitive factor contains a prime to odd valuation. If an exact-rank prime $p$ is repeated and the layer contains no cubed exact-rank prime, then there are at least **three distinct primes of order $4q^j$**: the Wieferich prime $p$, an ordinary prime in its own factor, and an ordinary prime in the other factor. Even without the no-cube assumption, if $C$ is the primitive factor containing $p$, nonsquareness implies $C/p^2>1$, so $p^2\le C/(4q^j+1)$. This restricts cooccurrence but does not rule it out and does not prove squarefreeness.
 
 **Survival in mixed exponents.** Let $m>1$ be odd, let $P$ be its largest prime factor, and choose a nonexceptional $q^j\mid m$ with $4q^j\ge P$. Each odd-valuation prime above exceeds $4q^j$ and hence cannot divide $m$. Lifting from $4^{q^j}+1$ to $4^m+1$ preserves its valuation, while divisibility of the paired Gaussian norms puts one such prime in each branch at $m$. In particular, if $4^m+1$ is powerful, each of those two primes has odd valuation at least three and order $4q^j$. Here $205\mid m$ is necessary: $v_5(4^m+1)=1+v_5(m)$ forces $5\mid m$, and then $4^5+1=25\cdot41$ and lifting at 41 force $41\mid m$. Thus the largest prime-power part of a powerful row, and every other prime power meeting $4q^j\ge P$, gives two distinct cubed primes at an exact prescribed order. This is a necessary condition for powerfulness, not a finiteness theorem.
+
+### Extending prescribed ranks by a fixed odd part
+
+There is also a simultaneous extension beyond pure prime powers. Choose any finite set of fixed odd integers $k>1$ for which $N_k=\Phi_{2k}(4)$ is nonsquare. This includes every odd squarefree $k$ (the linear term gives $N_k\equiv5\bmod8$) and every odd prime power (by the earlier nonsquare layer result for prime powers of $q\ne5$, and $v_5(\Phi_{2\cdot5^j}(4))=1$ for $j\ge1$). There is a single reduced residue class of primes $q$ such that for all sufficiently large primes $q$ in it, every selected $k$ and every $j\ge1$ give **an odd-valuation prime in each primitive branch of order $4kq^j$**. This is a branchwise version of a prime-extension condition; compare [Yi Yu's odd-valuation prime-extension preprint](https://zenodo.org/records/24739573).
+
+For clarity, put $\alpha=1+i$ and let $H_+(n)=N(\Phi_n(\alpha))$, $H_-(n)=N(\Phi_{2n}(\alpha))$ for odd $n$. Thus $H_\epsilon(n)$ is the cyclotomic piece of the Gaussian norm $N(\alpha^n-\epsilon)$, and $H_+(n)H_-(n)=\Phi_{2n}(4)$ by Möbius inversion on odd $n$. For $q\nmid k$ and $j\ge1$,
+$
+ H_\epsilon(kq^j)=
+ \prod_{d\mid k}
+ \left(\frac{N(\alpha^{dq^j}-\epsilon)}
+ {N(\alpha^{dq^{j-1}}-\epsilon)}\right)^{\mu(k/d)} .
+$
+
+Fix a selected $k$. Choose an auxiliary prime $\ell\equiv3\bmod8$ with $(N_k/\ell)=-1$. Such primes exist by Dirichlet and quadratic reciprocity: the nontrivial squarefree kernel of $N_k$ is odd, and its nontrivial character can be prescribed independently of the residue modulo eight. As $\ell\equiv3\bmod8$, the order of $2$ modulo $\ell$ is $2D$ with $D$ odd. In particular $\ell$ divides none of the $4^d+1$ for odd $d$. Require $q\equiv1\bmod8$ and $q\equiv-1\bmod D$; then $q\equiv2D-1\bmod4D$ and $q^2\equiv1\bmod4D$. For odd $d$,
+$
+ A_\sigma(qd)\equiv 2^{-d}+1-\sigma\,2^{(1-d)/2}
+ =\frac{A_{-\sigma}(d)}{2^d}\pmod\ell.
+$
+The sign corresponding to a fixed $\epsilon$ stays the same along the tower because $(2/q)=1$. The adjacent exponents $dq^{j-1},dq^j$ alternate between $d$ and $qd\bmod4D$. In either order, the quadratic character of the branch ratio is therefore the character of $(4^d+1)/2^d$. Taking the Möbius product shows
+$
+ \left(\frac{H_\epsilon(kq^j)}\ell\right)=
+ \left(\frac{\Phi_{2k}(4)}\ell\right)
+ \left(\frac2\ell\right)^{\varphi(k)}=-1 ,
+$
+because $k>1$ is odd. This proves nonsquareness for both branches.
+
+For sufficiently large $q$, $q$ is larger than every prime dividing $k$ and does not divide $4^k+1$. The standard cyclotomic valuation formula then makes all prime divisors of $\Phi_{2kq^j}(4)$ primitive: an imprimitive prime would have to be the largest prime divisor $q$ of $2kq^j$, with order of 4 equal to $2k$, contradicting $q\nmid4^k+1$. Exact order $2kq^j$ for 4 is equivalent here to exact order $4kq^j$ for 2. The branches are coprime because they divide the two original Aurifeuillian branches. Finally the congruences for different $k$ are compatible: take $q\equiv-1$ modulo the least common multiple of the odd numbers $D$ and $q\equiv1\bmod8$.
+
+For example, $k=3,5,7$ can all use $\ell=11$, with $D=5$ and $N_k=13,205,3277$ respectively, all nonresidues modulo 11. Every prime $q\equiv9\bmod40$ then gives paired odd valuations at all three ranks $12q^j,20q^j,28q^j$ for every $j\ge1$ (none of the excluded divisors of $4^k+1$ lie in the class). These are odd valuations at prescribed orders, not exclusions of other square factors.
