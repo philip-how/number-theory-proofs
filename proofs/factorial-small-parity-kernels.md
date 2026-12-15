@@ -55,3 +55,19 @@ In particular, for almost all \(n\), simultaneously for every integer shift \(0<
 a\ge \sqrt{n!+c_n}\exp\!\left(-\frac{(\log n)^2}{4\log\log n}\right).
 \]
 Such a divisor would bound the parity kernel by \((n!+c_n)/a^2\), putting \(n\) in the exceptional set at \(\eta=1/2\). No bound on isolated square divisors of moderate size is implied.
+
+## 3. A pointwise cutoff using the least quadratic nonresidue
+
+There is also a weaker-in-size but **pointwise** restriction. Fix \(A\ge0\) and \(\epsilon>0\). For every sufficiently large \(n\), uniformly for \(0<|c|\le n^A\), let \(D\) be the signed squarefree representative of the rational square class \(1+n!/c\), as above. Then
+\[
+ D=1\quad\text{or}\quad |D|\gg_{A,\epsilon}n^{4\sqrt e-\epsilon}.
+\]
+The exceptional \(D=1\) is impossible for negative \(c\). If \(K=\operatorname{sf}(n!+c)\) and \(K_c=\operatorname{sf}(|c|)\), the exact relation is \(|D|=KK_c/\gcd(K,K_c)^2\), so \(K\ge |D|/K_c\). For fixed \(c\) this improves to \(K=|D|K_c\), since \(1+n!/c\) is integral and prime to \(c\) for all sufficiently large \(n\). In particular, for any fixed negative \(c\), every square divisor \(a^2\) of \(n!+c\) obeys
+\[
+ a\ll_{c,\epsilon}\frac{\sqrt{n!+c}}{n^{2\sqrt e-\epsilon}} .
+\]
+For fixed positive \(c\) this bound holds away from the exceptional equation \(n!/c+1=y^2\).
+
+Indeed the local argument in Section 1 gives \(D\equiv1\bmod 8\) and \(\chi_D(m)=1\) for all positive integers \(m\le n/(2A+3)\). If \(D\ne1\), then \(D\) is an odd fundamental discriminant, and the nonprincipal primitive character has cubefree conductor \(|D|\). The Burgess–Vinogradov bound for the least character nonresidue is \(O_\eta(|D|^{1/(4\sqrt e)+\eta})\) for any \(\eta>0\) (see [Lau and Wu, *On the least quadratic non-residue*](https://hkumath.hku.hk/~yklau/p/34.pdf), introduction, immediately after (1.5)). Since that nonresidue must exceed \(n/(2A+3)\), inversion proves the claim. Under GRH for these Dirichlet characters, Ankeny's least-nonresidue bound \(O((\log|D|)^2)\) gives \(|D|\ge\exp(\kappa_A\sqrt n)\) for some \(\kappa_A>0\), still excepting \(D=1\). The estimates do not control intermediate prime-square divisors of the factorial translate.
+
+For fixed positive \(c\), the square exception can be excluded on an explicit infinite subsequence. Take \(n=p-2\) with \(p\) prime and \((c(c+1)/p)=-1\). Such primes have relative density \(1/2\), because \(c(c+1)\) is not a square. Wilson's theorem gives \(n!\equiv1\bmod p\), so \(1+n!/c\) is a nonresidue modulo \(p\).
