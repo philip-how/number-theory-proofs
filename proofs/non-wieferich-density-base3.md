@@ -65,7 +65,7 @@ In particular $\max w=1/2$ and $\int w=133/72$.
 
 We give the allocation since the strict height margin is small. At $p\le\sqrt{4N}$ one can clear all denominators with row and column exponents $O(\log N/\log p)$, costing $o(N^2)$ in total. Fix $K_0=8$. For $\sqrt{4N}<p<N/K_0$ scale all rows and columns by $p$, costing $(4/(3K_0)+o(1))N^2$. This clears both endpoint depths and aliases: $a+b,a-b$ each have valuation at most one unless zero, and if both are nonzero and divisible by $p$, then the prefactor $-2a$ cancels one factor. Diagonal endpoint depths are at most two.
 
-For $p\ge N/K_0$ start by scaling each row and column having any endpoint pole by $p$. Nonalias entries are now integral, as are the present diagonals. Use residue blocks of $a\equiv\pm x\bmod p$ with $0<x<p/2$ a half-integer. The residual block $a\equiv0\bmod p$ has $O(K_0)$ indices and can be cleared at $O_{K_0}(1)$ extra exponents per $p$, negligible in the height. In a nonzero block, an off-diagonal alias needs an extra factor of $p$ exactly in the following sufficient allocation rule: cover every cross row–column pair of **distinct indices** except pairs whose two endpoints already have pole scalers. With no pole one extra factor clears the alias, and with one pole one extra makes the total two. Pairs with two poles are already cleared. Each selected vertex in a vertex cover adds a factor of $p$ to its row or column; König's theorem allows the minimum number of additions to be computed by maximum bipartite matching.
+For $p\ge N/K_0$ start by scaling each row and column having any endpoint pole by $p$. Nonalias entries are now integral, as are the present diagonals. Use residue blocks of $a\equiv\pm x\bmod p$ with $0<x<p/2$ a half-integer. The residual block $a\equiv0\bmod p$ has $O(K_0)$ indices and can be cleared at $O_{K_0}(1)$ extra exponents per $p$, negligible in the height. In a nonzero block, an off-diagonal alias needs an extra factor of $p$ exactly in the following sufficient allocation rule: cover every cross row–column pair of **distinct indices** except pairs whose two endpoints already have pole scalers. With no pole one extra factor clears the alias, and with one pole one extra makes the total two. Pairs with two poles are already cleared. Each selected vertex in a vertex cover adds one factor of $p$ to its row or column. There are three immediate covers: all rows, all columns, or the union of the rows and columns without pole scalers, since pairs with two poles are already cleared. Use the cheapest of these three. If there is just one row and one column and they are the same index, no extra scale is needed.
 
 Here is a finite rational calculation of the cost averaged over primes, which avoids estimating it by sampled real arithmetic. Put $y=x/p$, $u=p/N$. The potential block indices are $a/p=j\pm y$, for $j\ge1$, together with the center $y$. The inclusion test is $u(j\pm y)<1$. Fix $P=p\bmod6\in\{1,5\}$ and $X_0=2x\bmod6\in\{1,3,5\}$. Then $A\bmod6=2jP\pm X_0$. The least positive odd $k$ with $kp\equiv2A+3\bmod6$ gives the first upper pole at $4a>kp$; the least positive odd $k$ with $kp\equiv A\pm2\bmod6$ gives the first lower pole at $2a>kp$. The markers follow from $4v\equiv2A\pm9\bmod12$ and $2v\equiv A\pm2\bmod6$. Pole flags are consequently constant as $y$ varies in each of $(0,1/4)$ and $(1/4,1/2)$ for a fixed index. The order in which indices are admitted as $u$ decreases is also constant there.
 
@@ -78,19 +78,11 @@ to the center-and-prime integral. Only indices $j\pm y<K_0$ occur; the cap $4$ m
 ~~~python
 from fractions import Fraction as Q
 
-def matching(rows, cols):
-    match = [-1] * len(cols)
-    def augment(i, seen):
-        for j, (b, pb) in enumerate(cols):
-            a, pa = rows[i]
-            if j in seen or a == b or (pa and pb):
-                continue
-            seen.add(j)
-            if match[j] < 0 or augment(match[j], seen):
-                match[j] = i
-                return True
-        return False
-    return sum(augment(i, set()) for i in range(len(rows)))
+def cover(rows, cols):
+    if len(rows) == len(cols) == 1 and rows[0][0] == cols[0][0]:
+        return 0
+    return min(len(rows), len(cols),
+               sum(not pole for _, pole in rows+cols))
 
 def area(j, sign, side, K0):
     a, b = Q(side, 4), Q(side+1, 4)
@@ -120,7 +112,7 @@ for P in (1,5):
                 if A != 1:
                     cols.append((i,pole))
                     base += pole
-                cost = base + matching(rows,cols)
+                cost = base + cover(rows,cols)
                 total += (cost-old)*area(j,sign,side,K0)
                 old = cost
 assert total/6 + Q(4,3*K0) == Q(11,6)
