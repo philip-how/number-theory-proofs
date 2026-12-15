@@ -71,3 +71,13 @@ $$
 This is $o(X)$ at the stated fixed-slope widths, uniformly on dyadic intervals.
 
 For the metric assertion, the same argument on the entire length-$X$ interval gives $O_C(X^{3/2}/(\log X)^{3/4})$ incidences in $n<p\le (2C+1)X$, for fixed $C$. An incidence lies in the band for a set of slopes $\lambda\in[1,C]$ of measure at most $2w/X$. The integral in $\lambda$ of the fraction of exceptional rows is therefore $O_C(w X^{-1/2}/(\log X)^{3/4})$. Take $w=X^{1/2}/(\log X)^{1/4+\epsilon}$ and sum over dyadic $X$. Tonelli's theorem gives the assertion for almost every slope, first on each compact interval and then for all $\lambda\ge1$. Taking a countable set of positive $\epsilon$ tending to zero gives the stated simultaneous form.
+
+## Pointwise spacing, with one exceptional gap
+
+For every sufficiently large prime $p$, any interval of row length $c\sqrt{\log p/\log\log p}$, for a sufficiently small absolute $c>0$, contains at most two starts of reflected square pairs. If it contains two, their gap is four.
+
+For $h\ge5$ within that length the nonzero resultant above has absolute value less than $p$ and cannot be divisible by $p$. For $h\le4$, the same argument uses fixed nonzero resultants, except when $h=4$ and $\epsilon_0=-1$: direct inspection gives simple roots for the other polynomials, whereas
+$$
+ P_4(z)+1=(z^2+5z+5)^2.
+$$
+Thus the two starts can occur at gap four only when $n^2+5n+5\equiv0\bmod p$. In particular $5$ must be a square modulo $p$. Three starts in the short interval would give a gap other than four. No assertion is made that the exceptional gap is realized for infinitely many primes.
