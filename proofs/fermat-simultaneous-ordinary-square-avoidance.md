@@ -1,0 +1,76 @@
+# Simultaneous avoidance of ordinary prime squares at all dyadic levels
+
+*Research note for [Erdős #1102](https://www.erdosproblems.com/1102), December 2026. AI-assisted derivation; no priority claim.*
+
+**Theorem.** A set of odd positive integers $m$ of relative natural density greater than $0.474$ has the following property: for every $s\ge0$, neither $2^{2^s m}+1$ nor $2^{2^s m}-1$ is divisible by the square of a base-2 non-Wieferich prime. This does not exclude squares from Wieferich primes.
+
+## The exact ordinary moduli
+
+For $p>2$, write $\operatorname{ord}_p(2)=2^r d$ with $d$ odd. If $r\ge1$, $p$ can divide the plus term only for $s=r-1$, and then precisely when $d\mid m$. For the minus term it can divide precisely when $s\ge r$ and $d\mid m$. If $r=0$, only the minus term is possible. At an ordinary prime, lifting the exponent adds exactly $v_p(m)$ to the initial valuation one. Thus over **both** signs and **all** levels, the square-divisor condition at $p$ is exactly $pd\mid m$. In particular the moduli are odd.
+
+For the density lower bound we may forbid $pd\mid m$ even when $p$ is Wieferich: removing these extra moduli only makes the admissible set smaller. This is not the true criterion for Wieferich square factors, which can occur even when $p\nmid m$.
+
+## Summable tail
+
+For each $r\ge1$ put $C=2^r$. Then $p\equiv1\bmod C$. In a dyadic interval $P<p\le2P$ with $P\ge C^2$, split at $d=4\sqrt P/C$. For each smaller $d$, the relevant primes divide $2^{Cd/2}+1$, so they number at most $(Cd\log 3)/(2\log P)$. Their total reciprocal weight $1/(pd)$ is at most $2\log 3/(\sqrt P\log P)$. For the larger $d$'s, the interval form of [Brun–Titchmarsh](https://doi.org/10.1112/S0025579300004708) bounds the number of primes by $8P/(C\log P)$, giving weight at most $2/(\sqrt P\log P)$. Therefore for each $C$ the tail above $R\ge C^2$ is at most
+$
+ \frac{15}{\sqrt R\log R},
+$
+by summing the geometric series. This estimate also applies to the separate $r=0$ group, using $C=2$ just for the progression bound and counting prime divisors of $2^d-1$ in the small-order step.
+
+Take $Y=10^6$. For the nine dyadic levels $2\le C\le1000$, and the extra $r=0$ group, the sum above $Y$ is at most $150/(1000\log Y)$. For $C\ge1024$, above $C^2$ use the same dyadic tail, and below $C^2$ bound by the harmonic sum over all integers $1+Ck$ to get $(1+\log C)/C$. Thus the total tail weight above $Y$, in both signs, is at most
+$
+ T=\frac{150}{1000\log(10^6)}
+    +\frac{2+22\log 2}{1024}
+    +\frac{15}{1024\log(1024)}
+ <0.029847 .
+$
+In particular the sum of reciprocal moduli converges. Finite sets of forbidden moduli have a relative density among odd integers by the Chinese remainder theorem, and the relative upper density of the remainder is bounded by the remaining reciprocal tail: the number of odd multiples of any odd $b\le X$ is at most $X/(2b)+1/2$, and $\#\{b\le X\text{ in a fixed summable family}\}=o(X)$. The latter follows by separating finitely many $b$ and using $\#\{b\le X\}\le X\sum_{b\le X}1/b$ on the tail. This proves existence of the natural density for the exact ordinary moduli as well.
+
+## Explicit density certificate
+
+Restrict to odd $m$ coprime to $255=3\cdot5\cdot17$, a relative density $128/255$. A forbidden modulus $pd$ intersecting $255$ cannot hit these $m$. Each of the others still has conditional density $1/(pd)$. Summing a rational upper approximation for $p\le10^6$ gives a head weight at most $0.029185917300$. Adding $T$ and taking the union bound leaves density at least
+$
+ \frac{128}{255}(1-0.029185917300-0.029847)>0.474.
+$
+If only the plus sign is tested, the same certificate omits the odd-order group: its head is $0.021467332053$ and its tail is less than $0.028760$, giving density greater than $0.478$.
+
+~~~python
+from fractions import Fraction as F
+from math import gcd
+
+Y, S = 10**6, 10**12
+spf = [0] * (Y + 1)
+plus = both = 0
+for p in range(2, Y + 1):
+    if spf[p]:
+        continue
+    spf[p] = p
+    for v in range(p * p, Y + 1, p):
+        if not spf[v]:
+            spf[v] = p
+    if p == 2:
+        continue
+    o = r = p - 1
+    while r > 1:
+        ell = spf[r]
+        while r % ell == 0:
+            r //= ell
+        while o % ell == 0 and pow(2, o // ell, p) == 1:
+            o //= ell
+    d = o // (o & -o)
+    b = p * d
+    if gcd(b, 255) == 1:
+        u = (S + b - 1) // b
+        both += u
+        if o % 2 == 0:
+            plus += u
+assert (plus, both) == (21467332053, 29185917300)
+tail = F(150, 13800) + (2 + 22 * F(694, 1000)) / 1024 + F(15, 1024) / F(693, 100)
+assert tail < F(29847, 10**6)
+assert F(128, 255) * (1 - F(both, S) - tail) > F(474, 1000)
+~~~
+
+## Other fixed bases and multiplier sets
+
+More generally, take a finite set $S$ of primes containing $2$, and finitely many fixed bases each divisible by every prime of $S$. There is a positive relative natural density of $S$-coprime $m$ avoiding all ordinary prime squares in both signs, in every base, at **every** $S$-smooth multiplier of $m$. For each eligible $p$, decompose its order as $Ad$ with $A$ supported on $S$ and $d$ coprime to $S$. The exact ordinary modulus for the union of tests is $pd$: the minus sign at multiplier $A$ realizes it, and a multiplier supported on $S$ cannot introduce any prime dividing $pd$. For fixed $A>1$, $p\equiv1\bmod A$. The preceding dyadic argument with $\varphi(A)\asymp_S A$ and the product-height bound for the fixed base gives weight $O((1+\log A)/A)$, with $A=1$ separately summable from $d\gg\log p$. The sum over $S$-smooth $A$ converges, as do the sums over the finite bases. In each finite sieve the prime-adic valuations of the input are independent and the events of avoiding divisibility are decreasing, so Harris's inequality gives a lower bound by the product of their individual probabilities. This product stays positive as more moduli are included, and the summable tail gives natural density. This argument makes no assertion about the Wieferich obstruction.
