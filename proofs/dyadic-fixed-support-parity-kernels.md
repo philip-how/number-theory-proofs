@@ -72,3 +72,17 @@ The errors can be taken uniformly in the interval position. To see this set \(Y=
  2^{-s-1}\left(\prod_{r\in R}(1+r^{-1})-1\right)=O_s(1/\log Y).
 \]
 The prime number theorem gives \(\log B=(1+o(1))Y\) and \(|R|=(1+o(1))Y/\log Y\). Our exponent interval supplies \(M=H^{1-\theta+o(1)}\) odd multipliers, while \(2^{|R|}=H^{o(1)}\). Almost all these multipliers survive. Summing the retained prime logs gives \(\log\operatorname{sf}(2^n+1)\ge2^{|R|-1}\log B\), as claimed.
+
+
+## 5. Simultaneously excluding every ordinary prime square
+
+There is a simple choice of support that makes the preceding large-kernel bound compatible with removal of **every** square from a non-Wieferich prime. For each fixed \(s\ge0\) and \(0<\theta<1\), at least \(X^{1-\theta+o(1)}\) exponents in \([X,2X]\) have \(v_2(n)=s\), obey
+\[
+ \log\log\operatorname{sf}(2^n+1)
+ \ \ge\ (\theta\log2+o(1))\frac{\log X}{\log\log X},
+\]
+and have no square factor from a non-Wieferich prime to base 2. If \(F_s\) is squarefree, these rows also exclude Wieferich-square witnesses of every prescribed bounded odd order component, for all sufficiently large \(X\).
+
+Take \(Y=4\theta\log X\) and let \(B\) be the product of the primes \(r\equiv7\bmod8\) in \((Y,2Y]\). Set \(n=2^s Bt\), where \(t\) ranges over primes \(t\equiv7\bmod8\) with \(n\in[X,2X]\). The prime number theorem in this fixed class gives \(\log B=(1+o(1))Y/4\), \(|R|=(1+o(1))Y/(4\log Y)\), and \(X^{1-\theta+o(1)}\) such multipliers. Every prime \(r\equiv7\bmod8\) has odd order of 2, since 2 is a quadratic residue modulo \(r\) and \(v_2(r-1)=1\). No such prime can divide any \(2^n+1\). Thus \(\gcd(n,2^n+1)=1\). If \(p\mid2^n+1\) is non-Wieferich, its initial valuation at exponent \(\operatorname{ord}_p(2)/2\) is one, and lifting to \(n\) does not change it, as \(p\nmid n\).
+
+For each \(d>1\) dividing \(B\) the same squarefree-layer argument as in §4 provides an odd-valuation prime \(p_d\), now without any need to sieve multipliers: no \(p_d\) can equal \(t\) or divide \(B\). This proves the claimed kernel estimate. The odd part of the order of any prime factor divides \(Bt\), so it is either 1 or \(>Y\) for large \(X\). In the former case the prime comes from \(F_s\) and its valuation is unchanged. Hence a squarefree seed removes the remaining bounded-order case. Wieferich primes of larger odd order component are not excluded.
