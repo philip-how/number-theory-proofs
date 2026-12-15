@@ -56,3 +56,13 @@ Finally, $h(F)\ge d\gg L$ and the elementary bound $h(F)\ll\sqrt K\log(2K)$ give
 - J. H. E. Cohn, [On the Class Number of Certain Imaginary Quadratic Fields](https://www.researchgate.net/publication/261744334_On_the_Class_Number_of_Certain_Imaginary_Quadratic_Fields), 2001.
 - A. Baker and G. Wüstholz, [Logarithmic forms and group varieties](https://geodesic.mathdoc.fr/item/JRAM_1993__442_153550/), J. Reine Angew. Math. 442 (1993), 19–62.
 - D. Ridout, [Rational approximations to algebraic numbers](https://www.cambridge.org/core/journals/mathematika/article/abs/rational-approximations-to-algebraic-numbers/9B22B10EFDE4FFC405FCAAFB12C67D3C), Mathematika 4 (1957), 125–131.
+
+### Repeated kernels across different exponents
+
+For fixed $A,C,\theta$ as in the theorem, restrict to positive $c$ in the indicated interval. A single kernel $K$ occurs for at most
+$$
+2^{\omega(A)-1}\left\lfloor(1-2\theta)^{-1}\right\rfloor
+$$
+pairs $(L,c)$ with $L$ sufficiently large. To see this, work in the one field $\mathbb Q(\sqrt{-K})$. The oriented ideal $I$ has at most $2^{\omega(A)-1}$ choices up to conjugation. For any one choice its class order $d$ is fixed, so $L$ is one of at most $\lfloor(1-2\theta)^{-1}\rfloor$ multiples of $d$. For each such $L$, $(\alpha)=I^L$ fixes the generator up to units. For large $L$ the fields $\mathbb Q(i)$ and $\mathbb Q(\sqrt{-3})$ are excluded by $d\gg_\theta L$, so the generator is unique up to sign, and conjugation does not affect the trace. The trace $c>0$ is thus fixed.
+
+In particular, for $A=2$ and $\theta<1/4$ the map $(L,c)\mapsto\operatorname{sf}(4\cdot2^L-c^2)$ is injective once $L$ is large. At any fixed $L$ only $O_A(D)$ shifts in the theorem's range have kernel at most $D$. For $\theta>0$, this implies that all but $o(A^{\theta L})$ shifts in the range have no square divisor $m^2$ with $m>A^{(1-\theta)L/2}\sqrt{g(L)}$, where $g(L)\to\infty$ is arbitrary, up to changing the threshold by an absolute constant. This is a moving-shift count, not a claim about any single shift.
