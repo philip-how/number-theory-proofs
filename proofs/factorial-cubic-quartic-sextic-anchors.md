@@ -222,3 +222,26 @@ $$
  U_k^4\equiv(k!)^{-4}\bigl(1-4pk(H_k-W_p)\bigr)\pmod{p^2}.
 $$
 Under the ordinary three-hit hypothesis, $2^{8j}=1\bmod p$ and its Teichmüller lift is exactly one. The order of 2 is at least $\log_2(p+1)$, proving the count. Under the square hypotheses, writing $D_k=H_k-W_p$ and comparing the order-$p$ terms gives $jD_j=(M-j)D_{M-j}+2jD_{2j}$. Separating even and odd denominators gives $2H_{2j}=H_j+H_{M-j}-H_M$, with $H_M=-2q_p(2)\bmod p$ from the binomial expansion of $2^p$. Substitution gives $MD_{M-j}=jH_M$. Finally the Wilson reflection identity modulo $p^2$ gives $H_{M-j}=W_p$ if both factorials of that complementary pair lift: their product is the same sign as its residue and also equals that sign times $1+p(H_{M-j}-W_p)$. This proves the incompatibility. The test imposes no bound on single hits at a general index.
+
+## A short-gap exclusion for shared prime powers
+
+Fix $c\ne0$ and $k\ge2$. On a set of starting indices $n$ of natural density one, the $k+3$ integers
+$
+ n!+c,\ (n+1)!+c,\ldots,(n+k+2)!+c
+$
+have pairwise disjoint sets of prime $k$-th power divisors, after ignoring the fixed primes $p$ with $p^k\mid c$. For $k=2$, the distance-three assertion follows from the classical cubic tail; extending the distance to four uses Proposition 1.4 of the September 2026 preprint [Squarefree values of quartics and power-free values of polynomials](https://github.com/openai/math/tree/main/preprints/Squarefree-values-of-quartics-and-power-free-values-of-polynomials-September-24-2026). These are statements about a witness shared by two rows, not an exclusion of individual prime-power divisors.
+
+Write $P_h(T)=\prod_{a=1}^{h}(T+a)$. More generally, for fixed nonzero $c_1,c_2$, a prime $p$ with $p^k\nmid\gcd(c_1,c_2)$ dividing both translates to depth $k$ must exceed $n+h$ once $n$ is large. For $p\le n$, both factorials are eventually zero modulo $p^k$: this is immediate for $p\le n/k$, while for $p>n/k$ divisibility of $n!+c_1$ by $p$ would imply $p\mid c_1$, impossible for large $n$. For $n<p\le n+h$, divisibility of $(n+h)!+c_2$ implies $p\mid c_2$, also impossible. Eliminating $n!$ now gives
+$
+ p^k\mid c_1P_h(n)-c_2.
+$
+
+When $h\le k+2$ and $c_1P_h-c_2$ is separable, the number of such $n$ in $X<n\le2X$ is $o(X)$. For sufficiently large $p$, the content and pairwise resultants of distinct irreducible factors are prime to $p$, so one factor alone must be divisible by $p^k$. For degree less than $k$, size rules this out. For degree exactly $k$, size gives $p\ll X$, and the bounded number of Hensel roots per prime gives $O(X/\log X)$ possible $n$. For degree $k+1$ use the large-prime estimates of [Reuss, *Power-Free Values of Polynomials*](https://arxiv.org/abs/1307.2802), Lemma 3 and Section 6; for degree $k+2$ use the cited quartic and higher-power preprint's Proposition 1.4 and its factorwise discussion in (2.8), including its reference to Xiao for degrees at least nine. Only large-prime tails are needed, with no local admissibility assumption. For cubes in the square case, [Helfgott, *On the Square-Free Sieve*](https://arxiv.org/abs/math/0309109), Proposition 4.19, is another source for the tail. Dyadic summation gives an exceptional set of natural density zero. A finite union over each gap and each starting offset inside the block proves the block statement.
+
+For the same shift, the reduction is to $P_h-1$, always separable. For $h=1,2,3$, its critical values (if any) are different from $1$ by direct calculation. For $h=4$, $P_4=(T^2+5T+5)^2-1$ has critical values $-1,9/16$. For each $h\ge5$, the $h-1$ critical points lie one per interval between consecutive roots. In every such interval, the product of the distances from its midpoint to the five nearest roots is at least $(1/2)^2(3/2)^2(5/2)>1$; any further distance exceeds $1$. Hence the absolute value at each extremum exceeds $1$.
+
+There are simple stronger bounds in short gaps. For the same shift, if $h\le k$, then $0<P_h(n)-1<(n+h)^k<p^k$ for large $n$, so no shared witness exists. For arbitrary fixed shifts in the square case, gap one is impossible by size, and gap two has only $O_{c_1,c_2}(\log X)$ possible $n\le X$. Indeed if the quadratic $a n^2+b n+d=c_1P_2(n)-c_2$ is nondegenerate, its quotient by $p^2$ lies in a fixed finite range. For each nonzero quotient $t$, the equation
+$
+ (2an+b)^2-4atp^2=b^2-4ad
+$
+gives finitely many factorizations if $4at$ is a square, or finitely many generalized Pell orbits with $O(\log X)$ members of the required size if it is not. Here $at>0$ for all sufficiently large $n$. The repeated-root case $c_2/c_1=-1/4$ forces $p\mid2n+3$, so $p=2n+3$ and Wilson's theorem at $m=(p-1)/2=n+1$ gives $(n!)^2\equiv\pm4\pmod p$. This cannot match $c_1^2\bmod p$ for large $p$, since $4\mid c_1\ne0$. The same-shift block result does not assert the gap-four exclusion for opposite shifts: $P_4+1$ is the square of a quadratic, and the separable-polynomial argument does not apply to it.
