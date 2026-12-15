@@ -97,3 +97,15 @@ Indeed, if \(B_d\) supplies no odd-valuation prime outside \(R\), then \(B_d=b y
  \Phi_e(-2^\nu Z^2)=b y^2 .
 \]
 The polynomial on the left has degree \(2\varphi(e)\ge4\) and no multiple roots: \(\Phi_e\) has simple nonzero roots, and the derivative of \(-2^\nu Z^2\) does not vanish above any of them. Hence [Bérczes–Evertse–Győry, Theorem 2.2](https://publi.math.unideb.hu/paper/1797/download/10_5486_PMD_2013_5748.pdf) gives an effective upper bound for \(Z\), and so for \(d\). The finitely many triples give a fixed exceptional set of indices. For all others choose an odd-valuation \(p_d\notin R\). It must be primitive because every imprimitive prime divides \(d\), and its valuation again stays odd in the full row. The proof now loses only the sum of the logs of these finitely many fixed indices.
+
+
+## 7. All power-free kernels at once on a fixed support
+
+For \(k\ge2\), let \(\operatorname{pf}_k(N)=\prod_p p^{v_p(N)\bmod k}\). On every fixed support as in the theorem, the effective constant-error bound holds **uniformly for all \(k\ge2\)**:
+\[
+ \log\operatorname{pf}_k(2^{2^s u}+1)
+ \ \ge\ \tfrac12\tau(u)\log u-O_{s,R}(1).
+\]
+More precisely, for all sufficiently large \(d\) supported on \(R\), the valuations of the primitive prime factors of \(B_d\) have greatest common divisor one.
+
+To prove this, first omit the finitely many \(d\) for which any \(p\in R\) can be primitive. At every remaining \(d\), primes in \(R\) are imprimitive and have valuation at most one by the rule in §2. If the valuations outside \(R\) have a common divisor \(g\ge2\), then \(B_d=b y^g\), with \(b\) a divisor of the fixed squarefree product \(\prod_{p\in R}p\). Here \(y>1\) for large \(d\) since \(B_d\) grows while \(b\) is bounded. Use the same polynomial \(f(Z)=\Phi_e(-2^\nu Z^2)\) as in §6. The effective Schinzel–Tijdeman bound of [Bérczes–Evertse–Győry, Theorem 2.3](https://publi.math.unideb.hu/paper/1797/download/10_5486_PMD_2013_5748.pdf) bounds \(g\) for each fixed \(e,\nu,b\); their Theorems 2.1 and 2.2 then give a bound for \(Z\) for each such \(g\). Therefore all these failures are contained in one effective finite set of \(d\), independent of \(k\). Outside that set and for any \(k\), at least one primitive prime outside \(R\) has valuation not divisible by \(k\). Its valuation is unchanged in the full row, and the sum of the logs of these primes gives the bound. Greatest common divisor one does not assert that any individual valuation is one.
