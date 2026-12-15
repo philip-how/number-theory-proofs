@@ -71,3 +71,22 @@ For fixed positive \(c\) this bound holds away from the exceptional equation \(n
 Indeed the local argument in Section 1 gives \(D\equiv1\bmod 8\) and \(\chi_D(m)=1\) for all positive integers \(m\le n/(2A+3)\). If \(D\ne1\), then \(D\) is an odd fundamental discriminant, and the nonprincipal primitive character has cubefree conductor \(|D|\). The Burgess–Vinogradov bound for the least character nonresidue is \(O_\eta(|D|^{1/(4\sqrt e)+\eta})\) for any \(\eta>0\) (see [Lau and Wu, *On the least quadratic non-residue*](https://hkumath.hku.hk/~yklau/p/34.pdf), introduction, immediately after (1.5)). Since that nonresidue must exceed \(n/(2A+3)\), inversion proves the claim. Under GRH for these Dirichlet characters, Ankeny's least-nonresidue bound \(O((\log|D|)^2)\) gives \(|D|\ge\exp(\kappa_A\sqrt n)\) for some \(\kappa_A>0\), still excepting \(D=1\). The estimates do not control intermediate prime-square divisors of the factorial translate.
 
 For fixed positive \(c\), the square exception can be excluded on an explicit infinite subsequence. Take \(n=p-2\) with \(p\) prime and \((c(c+1)/p)=-1\). Such primes have relative density \(1/2\), because \(c(c+1)\) is not a square. Wilson's theorem gives \(n!\equiv1\bmod p\), so \(1+n!/c\) is a nonresidue modulo \(p\).
+
+
+## 4. Sharper conditional pointwise bounds for fixed shifts
+
+For a fixed \(c\ne0\), the character argument has no loss in the length of the interval: for every sufficiently large \(n\), \(1+n!/c\) is a square unit at every prime \(p\le n\). Indeed, outside the fixed prime factors of \(2c\) this follows from \(n!\equiv0\pmod p\); at primes dividing \(2c\) the valuation of \(n!/c\) tends to infinity. Thus all primes up to \(n\) split in \(\mathbb Q(\sqrt D)\) when \(D\ne1\). Under Dirichlet GRH, [Bach–Sorenson](https://doi.org/10.1090/S0025-5718-96-00763-6) put the first inert prime at most \((1+o(1))(\log|D|)^2\), since the absolute field discriminant is \(|D|\). It follows that \(\log|D|\ge(1-o(1))\sqrt n\), and hence every square divisor \(a^2\mid n!+c\) satisfies
+\[
+ a\le\sqrt{n!+c}\exp\!\bigl(-(\tfrac12-o(1))\sqrt n\bigr)
+\]
+outside \(D=1\). The unconditional bound in §3 implies \(|D|\to\infty\) on these rows, so its use in the asymptotic inert-prime estimate causes no exception.
+
+The pointwise restriction extends conditionally to every fixed exponent \(e\ge2\). Let \(E\) be the \(e\)-free representative of the rational \(e\)-th power class of \(1+n!/c\): its prime exponents are in \(\{0,\ldots,e-1\}\), with sign retained for even \(e\) and normalized positive for odd \(e\). Again \(1+n!/c\) is an \(e\)-th power unit in \(\mathbb Q_p\) at every prime \(p\le n\) for all large \(n\). At \(p\nmid ec\) apply Hensel's lemma at 1; at the finitely many primes dividing \(ec\), \(v_p(n!/c)>2v_p(e)\) eventually, so the stronger Hensel criterion applies. Accordingly \(E\) has no prime factors up to \(n\). For even \(e\) the possibility \(E=-1\) is excluded by the local condition at 2; thus \(E\ne1\) always has a prime factor \(q>n\).
+
+Put \(K=\mathbb Q(\zeta_e)\) and \(L=K(E^{1/e})\). The prime \(q\) is unramified in \(K\) for large \(n\), and \(0<v_q(E)<e\) proves \(E\) is not an \(e\)-th power in \(K\). So the subgroup \(\mathrm{Gal}(L/K)\) of \(\mathrm{Gal}(L/\mathbb Q)\) contains a nonidentity element. Its conjugacy class projects to identity in \(\mathrm{Gal}(K/\mathbb Q)\). Under GRH for the Dedekind zeta function of \(L\), the [Lagarias–Odlyzko least-prime bound](https://www.numdam.org/item/10.5802/aif.3274.pdf), quoted as Theorem A there, puts an unramified prime in this class at most \(O((\log |d_L|)^2)=O_e((\log|E|)^2)\). The discriminant estimate follows from the discriminant of \(X^e-E\): the monic minimal factor of \(E^{1/e}\) over \(K\) has integral coefficients and its discriminant divides the binomial discriminant in \(\mathcal O_K\), and the relative field discriminant divides the former. Any prime in this class splits in \(K\) but not in \(L\). It is therefore \(>n\): at a split prime up to \(n\) all \(e\)-th roots of unity and an \(e\)-th root of \(E\) already lie in \(\mathbb Q_p\). This gives \(|E|\ge\exp(\kappa_e\sqrt n)\) for a positive constant \(\kappa_e\).
+
+If \(a^e\mid n!+c\), let \(C=(n!+c)/a^e>0\). The integer \(c^{e-1}C\) has \(e\)-free representative \(E\), so \(C\ge |E|/|c|^{e-1}\). This yields a cutoff
+\[
+ a \ \le\ |c|^{(e-1)/e}(n!+c)^{1/e}\exp(-\kappa_e\sqrt n/e)
+\]
+away from the trivial \(e\)-th power class. It only concerns divisors near the upper endpoint, not the generic middle range.
