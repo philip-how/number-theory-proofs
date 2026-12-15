@@ -82,3 +82,63 @@ $$
  \log(2B)=o(\log\log X\,\log\log\log X).
 $$
 Use $H=k\sqrt{\log X/(\log\log X+\log(2B))}$ with a sufficiently small positive fixed $k$. Then $\log H\sim\frac12\log\log X$; the resultant estimate is less than $\log X$ on taking logarithms, since the $H\log B$ term is $o(\log X)$ and the other term is bounded by $(H^2/4)\log(H+B+1)$. By Stirling one can take $L\ll 1+\log(2B)/\log\log(3B)=o(\log H)$. With block oscillation and width both $O(H)$, the prime-counting argument now gives $O(XL/\log H)=o(X)$ exceptional rows, uniformly over the whole growing menu. For instance, $B=(\log X)^C$ for any fixed $C>0$ gives $O_C(X/\log\log\log X)$ exceptions for width $O(\sqrt{\log X/\log\log X})$. As before, the assertion concerns $p>n$; it also applies without change to a shift chosen separately at every row within the allowed range.
+
+## Exact census for the shifts $+1$ and $-1$
+
+For all $n\ge2$ and all primes $p\le100{,}000$, there are precisely 13 triples $(n,p,c)$ with $c\in\{-1,1\}$ and $p^2\mid n!+c$. They are listed below. This is exhaustive in $n$ for those primes: a prime $p\le n$ cannot divide either shift, and $p=2$ is never a divisor.
+
+| $n$ | $p$ | $c$ |
+|---:|---:|---:|
+| 4 | 5 | +1 |
+| 5 | 11 | +1 |
+| 9 | 11 | -1 |
+| 12 | 13 | +1 |
+| 15 | 31 | -1 |
+| 23 | 47 | +1 |
+| 7 | 71 | +1 |
+| 105 | 107 | -1 |
+| 562 | 563 | +1 |
+| 112 | 571 | -1 |
+| 229 | 613 | +1 |
+| 609 | 971 | -1 |
+| 4929 | 4931 | -1 |
+
+The three rows $n=p-1$ are Wilson-prime cases. There are also three rows $n=p-2$, three exact midpoints $n=(p-1)/2$, and four outside those three families. The census includes all 454,377,353 pairs with $2\le n<p$ for the 9,591 odd primes tested; it found 21,549 tame hits for $c=-1$ and 21,533 for $c=+1$. An independent modular-factorial loop using $n!\bmod p^2$ agreed exactly.
+
+This checker keeps $n!=a+pb\bmod p^2$ with $0\le a,b<p$, so the only products are below $p^2$ and every integer operation is exact in JavaScript's safe integer range.
+
+~~~javascript
+const N = 100000;
+const composite = new Uint8Array(N + 1);
+for (let p = 2; p*p <= N; ++p)
+  if (!composite[p])
+    for (let k = p*p; k <= N; k += p) composite[k] = 1;
+
+const hits = [];
+let primes = 0, pairs = 0, minus = 0, plus = 0;
+for (let p = 3; p <= N; p += 2) {
+  if (composite[p]) continue;
+  ++primes;
+  let a = 1, b = 0;
+  for (let n = 2; n < p; ++n) {
+    ++pairs;
+    const t = a*n;
+    const q = Math.floor(t/p);
+    a = t-q*p;
+    b = (b*n+q)%p;
+    if (a === 1) {
+      ++minus;
+      if (b === 0) hits.push([n,p,-1]);
+    } else if (a === p-1) {
+      ++plus;
+      if (b === p-1) hits.push([n,p,1]);
+    }
+  }
+}
+const expected = [[4,5,1],[5,11,1],[9,11,-1],[12,13,1],
+  [15,31,-1],[23,47,1],[7,71,1],[105,107,-1],[562,563,1],
+  [112,571,-1],[229,613,1],[609,971,-1],[4929,4931,-1]];
+if (primes !== 9591 || pairs !== 454377353 ||
+    minus !== 21549 || plus !== 21533 ||
+    JSON.stringify(hits) !== JSON.stringify(expected)) throw new Error("mismatch");
+~~~
