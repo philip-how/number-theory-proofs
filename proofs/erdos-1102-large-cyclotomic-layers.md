@@ -2,7 +2,7 @@
 
 *Research note, December 2026. An unconditional partial result related to [Erdős problem #1102](https://www.erdosproblems.com/1102), not a solution. AI-assisted derivation; no priority claim.*
 
-**Theorem.** Fix \(0<\delta<1\). For a density-one set of odd integers \(u\), simultaneously for every \(s\ge 0\) and every divisor \(d\mid u\) with \(d\ge u^\delta\), each prime divisor \(p\) of
+**Theorem.** Fix \(0<\delta<1\). With at most \(O_\delta(X^{1-\delta/3})\) exceptional odd \(u\in[X,2X]\), simultaneously for every \(s\ge 0\) and every divisor \(d\mid u\) with \(d\ge u^\delta\), each prime divisor \(p\) of
 \[
 \Phi_{2d}\!\left(2^{2^s}\right)
 \]
@@ -16,7 +16,7 @@ v_p(A^w+1)=v_p(A^t+1)+v_p(w/t).
 \]
 Taking successive differences over divisors (Möbius inversion) shows that the only possible layers divisible by \(p\) are \(d=t\) and \(d=tp^v\) for \(v\ge1\). Indeed, the divisor sum of the proposed contributions, \(v_p(A^t+1)\) at \(t\) and one at each \(tp^v\), is exactly the displayed valuation for every odd \(w\). We call the latter occurrences imprimitive. The relation between the orders of \(2\) and \(A\) gives \(\operatorname{ord}_p(2)=Dt\), so \(p\equiv1\pmod{Dt}\) and \(t<p\).
 
-Count bad odd \(u\in[X,2X]\). Fix \(0<\epsilon<\delta/2\) and a constant \(R\ge2\). If an imprimitive \(p\le X^\epsilon\) occurs in \(d\ge X^\delta\), then \(d=tp^v<p^2\le X^{2\epsilon}\) would be impossible for \(v=1\). For \(R<p\le X^\epsilon\) we can therefore charge the row to \(p^2\mid u\), at a total cost \(O(X/R)\). For each \(p\le R\), we have \(p^v\ge X^\delta/p\), which costs \(O_R(X^{1-\delta})\) rows altogether. This argument is independent of \(s\).
+Count bad odd \(u\in[X,2X]\), and put \(\epsilon=\delta/3\). If an imprimitive \(p\le X^\epsilon\) occurs in \(d\ge X^\delta\), then \(p^v=d/t\ge X^\delta/p\). Hence \(u\) is divisible by the least \(p\)-power at least \(X^\delta/p\). Summing the bound \(O(X^{1-\delta}p)\) for such rows over \(p\le X^\epsilon\) gives \(O(X^{1-\delta+2\epsilon})\), independently of \(s\). The least power in question is at most \(X^\delta<X\), so the bound needs no additional large rounding term.
 
 For \(p>X^\epsilon\), first discard all \(u\) divisible by the square of any such prime; this costs \(O(X^{1-\epsilon})\). The remaining imprimitive case is \(d=tp\). Fix the cofactor \(j=u/d\), put \(Z=X/j\), and note \(tp\in[Z,2Z]\) and \(p\equiv1\pmod{Dt}\). For \(t\le T\), primes \(p>X^\epsilon\) dividing the fixed integer \(A^t+1\) number \(O_\epsilon(Dt/\log X)\), by its logarithmic size. Their sum is \(O_\epsilon(DT^2/\log X)\) for \(T\ge1\). For \(t>T\), the congruence and \(p\le2Z/t\) give \(O(Z/(Dt^2))\) possibilities per \(t\): write \(p=1+mDt\) with \(m\ge1\). The total is \(O(Z/(DT))\).
 
