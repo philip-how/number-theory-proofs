@@ -59,7 +59,7 @@ $$
 $$
 respectively.
 
-For the odd tests the bases $2,-c$ are independent at every selected odd $\ell$, because the exponent $4\cdot2^{16}$ is odd-prime-to and $B$ contains an odd prime outside the cyclotomic conductor to the first power. Use the one-way factors for unrestricted $m$. For prime $r>4999$, its multiplication cannot change any of the tested odd primary orders, so use the two-way factors without any assumption on the other prime divisors of the order. This gives respective candidate densities at most $\kappa_i/4,\kappa_p/4$, where
+For the odd tests the bases $2,-c$ are independent at every selected odd $\ell$, because the exponent $4\cdot2^{16}$ is a power of two and $B$ contains an odd prime outside the cyclotomic conductor to the first power. Use the one-way factors for unrestricted $m$. For prime $r>4999$, its multiplication cannot change any of the tested odd primary orders, so use the two-way factors without any assumption on the other prime divisors of the order. This gives respective candidate densities at most $\kappa_i/4,\kappa_p/4$, where
 $$
  \kappa_i=\left(\tfrac13+\tfrac23\,4^{-16}\right)\prod_{3\le\ell\le4999}(1-F_\ell)
  <0.26878878,
@@ -103,3 +103,30 @@ assert Q(omit3,S)*(1+Rp)*G/8 < Q(40697660,10**9)
 assert Q(one,S)*(Q(1,3)+Q(2,3*4**16)) < Q(26878878,10**8)
 assert Q(two,S)*(Q(1,6)+Q(1,2**16)-Q(2,3*4**16)) < Q(10628870,10**8)
 ~~~
+
+## A moving-shift cutoff of order \(r\log\log r\) on prime rows
+
+There is an absolute $\beta>0$ such that for every large $X$ one can choose an odd shift $c_X$ with $\log c_X=o(X)$ for which at least half the primes $X/2<r\le X$ have no ordinary square divisor through $\beta r\log\log r$. The construction also clears **all** primes through $X^{1-o(1)}$ on those rows. This is a moving shift, unlike the assertions above.
+
+Put $Z=(\log X)^{1/40}$, let $h$ be the product of the odd primes through $Z$, and let $B_X$ be the product of odd primes through $y=\lfloor X/h^2\rfloor$. Use $c_X=B_X^h$. Here $h=X^{o(1)}$ and $h\to\infty$, so $y=X^{1-o(1)}$ and $\log c_X=O(X/h)=o(X)$. No prime through $y$ divides any term. As above, a prime $p$ dividing $2^r+c_X$ cannot be bad for any odd $\ell\le Z$, where “bad” means $p\equiv1\bmod\ell$ but $2$ is not an $\ell$-th power modulo $p$.
+
+We bound the primes surviving these tests without taking one enormous compositum. For odd squarefree $d\le Z^2$, the primes bad at every $\ell\mid d$ have density $1/d$ in
+$$
+ E_d=\mathbb Q(\zeta_d,2^{1/d}).
+$$
+Indeed the relative degree is $d$ by Eisenstein at the unramified prime over $2$, and the permitted Frobenius elements over the identity cyclotomic element have all their prime-order coordinates nonzero. The field has degree $d\varphi(d)$ and logarithmic discriminant $O(d\varphi(d)\log(2d))$; the relative polynomial discriminant of $x^d-2$ gives root discriminant at most $2d^2$. Consequently, for $Y\asymp X\log\log X$, the [unconditional effective Chebotarev estimate of Lagarias–Odlyzko](https://www.cambridge.org/core/services/aop-cambridge-core/content/view/25D6EF9E08627D9EC8BE29188F4B84D8/S0008414X00025438a.pdf/div-class-title-the-square-sieve-and-the-lang-trotter-conjecture-div.pdf) in the form of Theorem 2.4 there gives a count $\operatorname{Li}(Y)/d+O_A(Y/(\log Y)^A)$ for each fixed $A$, uniformly in $d$. In fact $[E_d:\mathbb Q]\ll(\log Y)^{1/10}$, the root-discriminant term is $O((\log Y)^{1/10})$, and the theorem's threshold and exponential error terms are all sufficient. For $d=1$ use the prime number theorem.
+
+For completeness, set
+$$
+ G=\sum_{\substack{k\le Z\\k\ \mathrm{odd}}}\frac{\mu(k)^2}{\varphi(k)}\gg\log Z,\qquad
+ u_k=\frac{\mu(k)}{G\varphi(k)}
+$$
+on odd squarefree $k\le Z$, zero otherwise. Define $\lambda_d/d=\sum_{d\mid k}\mu(k/d)u_k$. Then $\lambda_1=1$, $\lambda_d=0$ off odd squarefree $d\le Z$, and $|\lambda_d|\le d$. For a prime surviving all tests the square of the sum of $\lambda_d$ over $d$ consisting of bad primes is one; for other primes that square is nonnegative. On expansion its main term divided by $\operatorname{Li}(Y)$ is
+$$
+ \sum_{d,e}\frac{\lambda_d\lambda_e}{[d,e]}
+ =\sum_k\varphi(k)\left(\sum_{k\mid d}\frac{\lambda_d}{d}\right)^2
+ =\sum_k\varphi(k)u_k^2=\frac1G .
+$$
+The uniform Chebotarev errors are negligible after summing, since $\sum |\lambda_d|\ll Z^2$. Thus only $O(Y/(\log Y\log Z))$ primes can give an additional floor loss.
+
+Use $Y=\beta X\log\log X$. For $p>y$, the total ordinary period contribution is $O(Xy^{-7/15}/\log y)=o(X/\log X)$ from the earlier sieve, even without restricting to prime rows in that part of the count. The floor contribution is $O(\beta X/\log X)$ because $\log Z\asymp\log\log X$. Choosing a sufficiently small absolute $\beta$ leaves the claimed fraction of prime rows. Larger ordinary squares and Wieferich squares beyond $y$ remain open.
