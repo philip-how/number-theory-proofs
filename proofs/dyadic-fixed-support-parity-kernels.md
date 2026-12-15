@@ -58,3 +58,17 @@ Truncating the first binomial factor at index \(m\) gives
  T(X)=\sum_{h=0}^m(-1)^h\binom{2h}{h}X^{m-h}/4^h .
 \]
 All its nonconstant terms are integral because \(v_2(X)\ge2m+1\). Its constant has absolute value \(C=\binom{2m}{m}/4^m\in[4^{-m},1/2]\), hence distance \(C\) from the nearest integer. The alternating-series remainder before the final factor is at most \(C/X\); the contribution of that factor is at most \(1/(2X^{m+1})\). Their sum is less than \(C\) for \(X\ge2^{2m+1}\). Thus every layer with \(i\ge2\) is nonsquare. For \(i=1\), use the nonsquare theorem for [squarefree odd indices](odd-valuations-dyadic-cyclotomic-layers.md). The common-band argument for \(R=\{r\}\), \(r\nmid F_s\), applies to these layers with no omissions and proves the explicit product bound.
+
+
+## 4. Larger kernels on selected rows in every long interval
+
+A related use of the squarefree-index theorem gives many large kernels even in a translated exponent interval. Fix \(s\) and \(0<\theta<1\). In any interval of positive exponents of length \(H\), at least \(H^{1-\theta+o(1)}\) exponents \(n\) have \(v_2(n)=s\) and
+\[
+ \log\log\operatorname{sf}(2^n+1)
+ \ \ge\ (\theta\log2+o(1))\,\frac{\log H}{\log\log H}.
+\]
+The errors can be taken uniformly in the interval position. To see this set \(Y=\theta\log H\) and use all primes \(R\) in \((Y,2Y]\), with product \(B\). For large \(H\) the band is disjoint from prime divisors of \(F_s\). For every \(d>1\) dividing \(B\), the squarefree-index theorem and common-band argument supply distinct \(p_d>2^{s+1}d\) outside \(R\), of odd valuation in \(B_d\). These valuations stay odd in \(2^{2^sBt}+1\) for odd \(t\) such that no \(p_d\mid t\). Within any interval of \(M\) consecutive odd \(t\)'s, the excluded count is at most \(M\sum_{d>1}1/p_d+2^{|R|}\). The reciprocal sum is at most
+\[
+ 2^{-s-1}\left(\prod_{r\in R}(1+r^{-1})-1\right)=O_s(1/\log Y).
+\]
+The prime number theorem gives \(\log B=(1+o(1))Y\) and \(|R|=(1+o(1))Y/\log Y\). Our exponent interval supplies \(M=H^{1-\theta+o(1)}\) odd multipliers, while \(2^{|R|}=H^{o(1)}\). Almost all these multipliers survive. Summing the retained prime logs gives \(\log\operatorname{sf}(2^n+1)\ge2^{|R|-1}\log B\), as claimed.
