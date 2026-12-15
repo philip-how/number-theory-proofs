@@ -4,7 +4,7 @@ Fix $B\ge1$ and a real slope $\lambda\ge1$. For almost every positive integer $n
 $$
  |p-\lambda n|\le w(n)
 $$
-whenever $w(n)=o(n^{1/4}(\log n)^{3/4})$. For rational $\lambda$, the width can be $o((n\log n)^{1/3})$. These statements exclude prime divisors, not merely squared prime divisors, and hold even if the shift is chosen separately at every row from the finite menu.
+whenever $w(n)=o(n^{1/4}\log n)$. For rational $\lambda$, the width can be $o(n^{1/3}(\log n)^{2/3})$. These statements exclude prime divisors, not merely squared prime divisors, and hold even if the shift is chosen separately at every row from the finite menu.
 
 No conclusion is drawn about primes away from the band. In particular this does not prove squarefree infinitude for any fixed shift.
 
@@ -18,27 +18,22 @@ $$
 $$
 for their three shifts $\mathbf c=(c_0,c_1,c_2)$. This resultant has logarithmic absolute value $O_B((a+b)^2\log(2+a+b))$.
 
-Define $d(p)$ as the least $a+b$ for which such a resultant is divisible by $p$, with $d(p)=\infty$ if none does. In any interval of row indices of span less than $d(p)$, the prime $p$ hits at most $2L$ rows smaller than $p$. Indeed among $2L+1$ hits, rows numbered $1,L+1,2L+1$ would give successive gaps at least $L$.
+Use the [resultant valuation bound](factorial-residue-fibre-average.md): for fixed $a,b,\mathbf c$, the number of distinct authentic starting rows modulo $p$ is at most $v_p(R_{a,b;\mathbf c})$. One proof makes the first transfer polynomial monic over $\mathbb Z_p$ (its leading coefficient is a unit at an authentic hit). Multiplication by the second polynomial on its quotient module has determinant equal to the resultant up to a unit. Evaluation at the distinct common roots gives a surjection of its cokernel onto one copy of $\mathbb F_p$ per root. The starting rows are distinct modulo $p$ because they are smaller than $p$. Summing valuations times $\log p$ over $p>X$ therefore gives a total of at most $O_B(D^4\log(2D)/\log X)$ authentic triples of span at most $D$: there are $O_B(D^2)$ choices of the two gaps and shifts.
 
-For $D\ge2$, there are $O_B(D^2)$ resultants at scales $a+b\le D$. A nonzero integer $R$ has at most $\log|R|/\log X$ prime divisors exceeding $X$, so
-$$
- \#\{p>X: d(p)\le D\}
- \ll_B D^4\log(2D)/\log X. \tag{1}
-$$
+For each prime the set of eligible row indices in $[X,2X]$ is an interval of length $O_\lambda(w+1)$. Assign one allowable shift to each hit, list its hits in increasing order, and split the list into $L$ sublists according to list position modulo $L$. Consecutive rows in each sublist are separated by at least $L$. Apart from the first two hits in a sublist, each hit completes a consecutive triple. In a sublist the sum of the triple spans is at most twice its interval length, so $O_\lambda(w/D)$ triples per sublist can be longer than $D$. The same short triple cannot be counted in two sublists.
 
-To count witness pairs $(n,p)$ with $X\le n\le2X$, take $1\le w\le X$ to bound the width on that interval, and set $D_0=\lfloor(X/\log X)^{1/4}\rfloor$. Each prime appears in the band on an interval of at most $O_\lambda(w+1)$ rows. Those with $d(p)>D_0$ contribute $O_{B,\lambda}((X/\log X)(1+w/D_0))$ pairs: there are $O_\lambda(X/\log X)$ primes in the full ambient range, and each prime's row interval can be partitioned into blocks of span less than $D_0$.
-
-For a dyadic class $D/2<d(p)\le D\le 2D_0$, the same cap on blocks of span less than $D/2$ gives $O_{B,\lambda}(1+w/D)$ pairs per prime. By (1), summing these classes contributes
-$$
- \ll_{B,\lambda}\frac{D_0^4+wD_0^3}{\log X}\log(2D_0).
-$$
-This is within the preceding bound because $D_0^4\log(2D_0)=O(X)$. Altogether,
+There are $O_\lambda(X/\log X)$ relevant primes for $1\le w\le X$. Summing their first hits and long triples, and adding the short-triple count, gives
 $$
  \#\{(n,p):\text{witness in the band}\}
- \ll_{B,\lambda} \frac{X}{\log X}
-      +\frac{wX^{3/4}}{(\log X)^{3/4}}. \tag{2}
+ \ll_{B,\lambda}\frac{X}{\log X}(1+w/D)
+       +\frac{D^4\log(2D)}{\log X}.
 $$
-This is $o(X)$ at the stated widths. Applying the bound on dyadic intervals gives an exceptional set of natural density zero.
+Taking $D$ comparable to $(wX/\log X)^{1/5}$ gives the bound
+$$
+ \ll_{B,\lambda}\frac{X}{\log X}
+       +\left(\frac{wX}{\log X}\right)^{4/5}.
+$$
+At the stated widths this is $o(X)$. Applying the estimate on dyadic intervals gives an exceptional set of natural density zero. The valuation argument is useful here because bounding only the number of exceptional primes would lose the possible number of starting rows at each prime.
 
 ## Rational slopes: a two-hit argument
 
@@ -51,18 +46,30 @@ This follows by cancelling $n!$ modulo $p$ and reducing $an$ to $s$ modulo $p$.
 
 There is a fixed $L'=L'(B,a)$ such that no $F_{s,h;c_0,c_1}$ vanishes for $h\ge L'$. Indeed a zero would give a rising product at the rational argument $s/a$ equal to $c_1/c_0\ne0$. The [nearest-root bound](shifted-factorial-prime-hit-corridors.md) puts $s/a$ within $B4^{h-1}/(h-1)!$ of a negative integer index of the product. Once this is less than $1/a$, it would force exact coincidence and a zero product, which is impossible.
 
-For each prime $p$ define $\delta(p)$ to be the least distance between two of its hit rows in the band that are separated by at least $L'$, or infinity when there is no such pair. Hence $p$ has at most $L'$ hits in every interval of row-span less than $\delta(p)$. For $D\ge2$, all primes with $\delta(p)\le D$ divide at least one of the nonzero integers above with $L'\le h\le D$. These integers have logarithmic absolute value $O_{B,a,b}(h\log(2+w+D))$. Summing over the $O_b(w+1)$ possible $s$, the finite menu and $h\le D$ gives
+Assign one shift to each hit and split each prime's increasing list of hits into $L'$ sublists by their list positions modulo $L'$. Each consecutive pair within a sublist has gap $h\ge L'$. If $h\le D$, use the nonzero $F_{s,h;c_0,c_1}$. Its logarithmic absolute value is $O_{B,a,b}(h\log(2+w+D))$. Each tuple $(s,h,c_0,c_1,p)$ determines at most one starting row $n=(s+bp)/a$. Summing over the $O_b(w+1)$ possible $s$, the finite menu and $h\le D$ gives
 $$
- \#\{p>X:\delta(p)\le D\}
- \ll_{B,a,b} \frac{(w+1)D^2\log(2+w+D)}{\log X}.
+ O_{B,a,b}\!\left(\frac{(w+1)D^2\log(2+w+D)}{\log X}\right)
 $$
-
-Set $D_0=\lfloor\sqrt{X/(w\log X)}\rfloor$; it tends to infinity throughout the widths considered. Those with $\delta(p)>D_0$ contribute $O_{B,a,b}((X/\log X)(1+w/D_0))$ pairs. For a dyadic class $D/2<\delta(p)\le D$ below this cutoff, apply the block cap at scale $D/2$, multiply the prime count by $O_{B,a,b}(1+w/D)$, and sum geometrically. Since $\log(2+w+D_0)=O(\log X)$, the total from these classes is $O_{B,a,b}(wD_0^2+w^2D_0)$. Altogether
+short pairs. Each prime has at most $O_{B,\lambda}(1+w/D)$ first hits and long gaps among its sublists. Taking $D$ comparable to $(X/\log X)^{1/3}$ therefore gives
 $$
  \#\{(n,p):\text{witness in the band}\}
- \ll_{B,a,b}\frac{X}{\log X}+\sqrt{\frac X{\log X}}\,w^{3/2}.
+ \ll_{B,a,b}\frac{X}{\log X}
+      +\frac{wX^{2/3}}{(\log X)^{2/3}}.
 $$
-This is $o(X)$ when $w=o((X\log X)^{1/3})$, uniformly over all shifts in the menu.
+This is $o(X)$ at the claimed widths, uniformly over the shift menu.
+
+## A metric bound for almost every slope
+
+For Lebesgue-almost every real $\lambda\ge1$, the same density-one conclusion holds for the wider band
+$$
+ w(n)=n^{2/5}/(\log n)^{1/5+\epsilon}
+ \qquad(\epsilon>0).
+$$
+Indeed, on any fixed compact range $1\le\lambda\le C$, the total number of possible witness pairs $(n,p)$ with $X\le n\le2X$ and $n<p\le(2C+1)X$ is $O_{B,C}(X^{8/5}/(\log X)^{4/5})$. This follows by the same short-triple count and sublists over the entire length-$X$ row interval at each prime, taking $D$ comparable to $(X^2/\log X)^{1/5}$. A given witness pair lies in a width-$w$ band for a set of slopes of measure at most $2w/X$. Thus the integral of the exceptional-row proportion over that compact range is
+$$
+ \ll_{B,C} w X^{-2/5}/(\log X)^{4/5}.
+$$
+With the indicated width this is summable on dyadic intervals. Tonelli's theorem implies the exceptional-row proportion tends to zero for almost every slope on the compact range. Taking a countable union of compact ranges and a countable sequence of positive $\epsilon$ tending to zero proves the assertion.
 
 ## Power-sized, row-dependent shifts
 
