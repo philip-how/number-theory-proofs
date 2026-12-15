@@ -104,3 +104,30 @@ Hence two square hits at the same prime with the same reflected phase still sati
 The same conclusion extends to any fixed finite menu $0<|c|\le B$ of shifts, even with $c$ chosen separately at every row. In that case use the list on the **compensated phase** $q_p((p-1-n)!)+q_p(c)$, which equals $W_p-H_n$ at a square hit. For a short repeat at compensated phase equality the polynomial becomes $c_0P_h-c_1$ for the two shifts $c_0,c_1$. Its derivative is $c_0P_h'$. Once the smallest midpoint magnitude from the earlier argument exceeds $B$, the two polynomials are coprime. This holds for every $h\ge L_B$, with $L_B=O(1+\log(2B)/\log\log(3B))$ by Stirling. Split into $L_B$ sublists instead of five. The resultant has logarithmic size $O(h^2\log(2+h+B))$ and at most $O(B^2)$ shift pairs occur. At an authentic hit $p\nmid c_0$, allowing the first polynomial to be made monic over $\mathbb Z_p$ in the valuation argument.
 
 In particular for a fixed number $K$ of phases per prime, if $B\le X^\tau$, $w\le X^\beta$ and $3\beta+2\tau<1$ for fixed $\beta,\tau\ge0$, this gives $o(X)$ incidences uniformly over the growing menu. To see this, choose $D=X^d$ with $\beta<d<(1-2\tau)/3$. The short gaps cost $O(B^2D^3)$, while first hits and long gaps cost $O_{K,\lambda}(L_B(X/\log X)(1+w/D))$. Both are $o(X)$. No assumption is made on the distribution of the phases of unrestricted singleton hits.
+
+## Fixed-gap coincidences away from any prescribed prime band
+
+Let $c,d$ be fixed signed nonzero squarefree integers, $h\ge1$ fixed, and $e\ge2$. On density-one integer rows $n$ there is no prime $p$ with
+$$
+ p^e\mid n!+c,\qquad p^e\mid(n+h)!+d
+$$
+in each of the following cases:
+
+- $e=2$ and $h\le4$, except $h=4$ with $d=-c$;
+- $e\ge3$ and $h\le e+2$.
+
+One may impose any fixed finite menu of the covered conditions simultaneously. More generally the same conclusion holds whenever, for each irreducible factor $g$ of $F=cP_h-d$ of multiplicity $m_g$,
+$$
+ \left\lceil e/m_g\right\rceil\ge\max(2,\deg g-2).
+$$
+This uses the fixed-polynomial large-prime tails, including the unconditional quartic tail in [Proposition 1.4 and the proof of Corollary 1.3 of *Squarefree values of quartics and power-free values of polynomials*](https://github.com/openai/math/tree/main/preprints/Squarefree-values-of-quartics-and-power-free-values-of-polynomials-September-24-2026).
+
+Indeed, for sufficiently large $n$ any witness to the first congruence has $p>n$: for the finitely many primes dividing $c$ its valuation is eventually exactly one, while the other primes at most $n$ do not divide $n!+c$. If $n<p\le n+h$, the second congruence would force $p\mid d$, also impossible for large $n$. Subtraction or direct substitution now gives $p^e\mid cP_h(n)-d$. Factor this polynomial over the rationals, clearing contents and choosing primitive irreducible factors. Outside the fixed set of primes dividing the contents or pairwise resultants, each such witness belongs to just one factor $g$, with
+$$
+ p^{\lceil e/m_g\rceil}\mid g(n).
+$$
+For $X<n\le2X$ all these primes exceed $X$. The cited factorwise tail estimate gives $o(X)$ inputs for each fixed irreducible factor of degree at most $k+2$ and required power $k\ge2$; its large-prime inputs, unlike the final positive-density conclusion for squarefree values, do not require local admissibility. The degree-$4$ case at $k=2$ is precisely the new quartic input. A finite union and dyadic summation give the assertion.
+
+Every critical point of $P_h$ is simple, by strict interlacing of its derivative and its $h$ consecutive simple real roots. Hence the multiplicities in $cP_h-d$ are at most two. If $h\le e+2$ and $e\ge3$, the displayed factor criterion follows: a simple factor has degree at most $h$, and a double factor has degree at most $h/2$. At depth two and $h\le4$ it remains to check separability. The exceptional critical value at $h=2$ is $-1/4$, which is not a quotient of signed squarefree integers. At $h=3$ the two critical values of $x^3-x$ after centering are irrational. At $h=4$ use $P_4(n)=(n^2+5n+5)^2-1$; its critical values are $-1$ and $9/16$, and only $-1$ can be a quotient of signed squarefree integers. This accounts for the stated exception.
+
+The factor test can cover longer gaps in specific cases. For instance at $h=6$ put $Q=(2n+7)^2$. Then $64P_6=(Q-1)(Q-9)(Q-25)$, and subtracting $64\cdot5$ gives a factor $Q-5$ and a quadratic cofactor in $Q$. The factors in $n$ have degree at most four and are simple: the cofactor is $Q^2-30Q+101$, with distinct nonzero roots, neither equal to $5$. Thus no same-prime squares in $n!+1$ and $(n+6)!+5$ on density-one rows. These results remove shared witnesses at short fixed gaps; they do not remove isolated square factors.
