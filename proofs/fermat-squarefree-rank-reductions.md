@@ -1,6 +1,6 @@
 # Squarefree values of \(2^n+1\): exact order-rank reductions
 
-Put $F_s=2^{2^s}+1$. On the slice $n=2^s u$ with $u$ odd, $F_s$ always divides $2^n+1$. Thus a nonsquarefree $F_s$ eliminates the slice. Suppose for the rest of the slice argument that $F_s$ is squarefree.
+Put $F_s=2^{2^s}+1$. A repeated prime factor of a Fermat seed is a base-2 Wieferich prime, as in [Warren and Bray (1967)](https://msp.org/pjm/1967/22-3/pjm-v22-n3-p15-p.pdf). On the slice $n=2^s u$ with $u$ odd, $F_s$ always divides $2^n+1$. Thus a nonsquarefree $F_s$ eliminates the slice. Suppose for the rest of the slice argument that $F_s$ is squarefree.
 
 For an odd prime $p$ dividing some term in the slice, write $\operatorname{ord}_p(2)=2^{s+1}d_p$ with $d_p$ odd. Then $p\mid2^n+1$ precisely when $d_p\mid u$. In that case the lifting-the-exponent formula gives
 $$
@@ -51,7 +51,9 @@ Infinitude can instead be tested on prime-power rays. In each slice the good odd
 
 For a squarefree seed and an odd prime $r$, if $r\mid F_s$ then the ray fails starting at $a=1$, by the extra $r$ in the exponent. Otherwise an ordinary prime witness is impossible on the ray: any such modulus $p d_p$ dividing $r^a$ would force $p=r$, $d_p=1$ and $r\mid F_s$. The first bad exponent is exactly the smallest $b\ge1$ for which some base-$2$ Wieferich prime has order $2^{s+1}r^b$, if such a prime exists. This isolates a different obstruction from the density criterion; zero logarithmic density does not imply finiteness.
 
-Neither criterion proves infinitude. If it were established, the two base-two families in Erdős #1102 would both fail property P: the translate by $2$ of $2^n-1$ gives $2^n+1$, and the translate by $1$ of $2^n+1$ gives $2(2^{n-1}+1)$.
+Neither criterion proves infinitude. If it were established, the two base-two families in [Erdős #1102](https://www.erdosproblems.com/1102) would both fail property P: the translate by $2$ of $2^n-1$ gives $2^n+1$, and the translate by $1$ of $2^n+1$ gives $2(2^{n-1}+1)$.
+
+In fact the two property P questions for base two are equivalent. For every positive shift of $2^n+1$, adding two to that shift gives the corresponding translate of $2^n-1$. Conversely, the shifts $a\ge3$ of $2^n-1$ are translates of $2^n+1$, the shift $a=1$ gives powers of two which are eventually nonsquarefree, and the shift $a=2$ is equivalent to the shift $a=1$ for the plus family by the doubling identity. The same relabeling for $n!\pm1$ leaves one additional condition: the minus family has property P exactly when the plus family does and $n!+1$ is eventually nonsquarefree. There is no corresponding doubling identity for factorials.
 
 ## Pruning a possible Wieferich rank cover
 
@@ -122,3 +124,22 @@ For any fixed finite list of tests $2^{n+j}+\sigma$ with $\sigma\in\{-1,1\}$, th
 For the minus sign, nonsquarefreeness is a union of multiples of $\operatorname{ord}_{p^2}(2)$, so Davenport–Erdős says that its finite-prime approximants exhaust it in logarithmic density. For the plus sign, use the same theorem in each dyadic slice, including slices eliminated by a seed square. The omitted slices $s\ge S$ lie in the multiples of $2^S$, whose density tends to zero. In both signs the nonsquarefree set therefore differs from the finite-prime approximant by a set of logarithmic density tending to zero. Fixed shifts of the exponent preserve this bound, as is seen by replacing $1/n$ by $1/(n+j)$ at cost $O_j(1)$ over all sufficiently large $n$. Restriction to a fixed progression can only decrease the unnormalized error, and relative normalization divides by the positive density of that progression. The symmetric difference for any Boolean pattern is contained in the union of the finitely many individual errors. The periodic finite-pattern densities consequently converge to the asserted logarithmic density.
 
 If one tests for ordinary square divisors only, the same fixed-shift patterns in fact have natural densities, with a uniform truncation bound. For an ordinary prime $p$ and $t=\operatorname{ord}_p(2)$, an ordinary minus witness has $pt\mid n$. A plus witness is possible only for even $t$, and then $n$ must be an odd multiple of $pt/2$. In either case the number of positive exponents through $N$ affected by $p$ is at most $2N/(pt)$. For primes $p\in(P,2P]$ with an exact order $t\le\sqrt P$, the product budget from $2^t-1$ gives $O(t/\log P)$ primes per $t$, so their sum of $1/(pt)$ is $O(1/(\sqrt P\log P))$. For $t>\sqrt P$ the same bound follows from the prime counting upper bound. Summing over $p>Y$ changes the count by at most $O(N/(\sqrt Y\log Y))$. Fixed exponent shifts, a fixed progression, and a fixed Boolean combination preserve this uniform density bound, with constants allowed to depend on the pattern and progression. This controls the limit of the periodic ordinary-prime sieves; no equivalent uniform natural-density estimate is claimed for the Wieferich witnesses.
+
+## What a repeated Fermat-seed divisor would imply
+
+Let $s\ge2$ and suppose $p^2\mid F_s$. Write $p=1+2^t k$ with $k$ odd. The exact order of 2 is $2^{s+1}$, and 2 is a quadratic residue, so $t\ge s+2$. Also $p\le\sqrt{F_s}$, hence $t<2^s$. Put $Q_p(a)=(a^{p-1}-1)/p\bmod p$ for integers $a$ coprime to $p$. The repeated factor gives $Q_p(2)=0$, whereas $Q_p(1-p)=1$. By the multiplicative additivity of $Q_p$ and $-2^tk=1-p$, one gets
+$$
+ Q_p(k)=1,\qquad
+ \operatorname{ord}_p(k)=2^{s+1-v_2(t)},\qquad
+ \operatorname{ord}_{p^2}(k)=p\,\operatorname{ord}_p(k).
+$$
+For the middle equality, $k\equiv -2^{-t}=2^{2^s-t}\bmod p$, and $v_2(2^s-t)=v_2(t)$. The last equality follows from the nonzero Fermat quotient. In particular $k$ cannot be 1; it is an ordinary base even though 2 is Wieferich at this prime.
+
+There is a separate exact constraint on the two parts of the seed. Write $F_s=D S^2$ with $D$ squarefree and $S>1$. Since $p\equiv1\bmod 2^{s+2}$ for every prime divisor of $F_s$, we have $D,S\equiv1\bmod 2^{s+2}$. Here $D\ne1$ since $F_s$ lies immediately above a square. Also $v_2(S^2-1)=v_2(S-1)+1<2^s$ by $S\le\sqrt{F_s}$. From $DS^2=1+2^{2^s}$ it follows that $v_2(D-1)=v_2(S-1)+1$. For example, if a seed has the form $p^2q$ with two distinct primes, $v_2(q-1)$ is exactly one greater than $v_2(p-1)$.
+
+Finally, if all sufficiently large seeds were nonsquarefree, their pairwise coprimality would give, for $M_m=\prod_{s<m}F_s=2^{2^m}-1$,
+$$
+ \log\frac{M_m}{\operatorname{rad}(M_m)}
+ \ge \tfrac12(\log2)m^2-O(m).
+$$
+Indeed each sufficiently large $s$ contributes a distinct repeated prime exceeding $2^{s+2}$. These conditions do not exclude repeated factors at individual seeds.
