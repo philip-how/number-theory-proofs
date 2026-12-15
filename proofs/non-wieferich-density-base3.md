@@ -2,7 +2,7 @@
 
 *AI-assisted proof note. This adapts the determinant method of [Bachmann](https://arxiv.org/abs/2612.09531), using a different set of harmonic sums and a rectangular choice of index sets. No priority claim is made.*
 
-**Theorem.** The primes $p>3$ for which $3^{p-1}\not\equiv1\bmod p^2$ have lower relative natural density at least $1/289$. In particular there are infinitely many such primes. No unproved hypothesis is used.
+**Theorem.** The primes $p>3$ for which $3^{p-1}\not\equiv1\bmod p^2$ have lower relative natural density at least $1983/100000=1.983\%$. In particular there are infinitely many such primes. No unproved hypothesis is used.
 
 ## 1. Matrix and harmonic correction
 
@@ -135,7 +135,13 @@ $$
 $$
 Since $\max w=1/2$ and $8N=q+O(1)$, the lower bound at such a $q$ is $(1/288-o(1))q/\log q$ ordinary primes up to $q$.
 
-Finally fix $h=1/289$. If $((1-h)X,X]$ contains no base-3 Wieferich prime, it contributes $(h+o(1))X/\log X$ ordinary primes. Otherwise choose one such $q$ there and use the preceding lower bound, which contributes at least $((1-h)/288-o(1))X/\log X$. The two constants agree, proving the theorem.
+Finally fix $h=1/289$. If $((1-h)X,X]$ contains no base-3 Wieferich prime, it contributes $(h+o(1))X/\log X$ ordinary primes. Otherwise choose one such $q$ there and use the preceding lower bound, which contributes at least $((1-h)/288-o(1))X/\log X$. The two constants agree, proving the first lower bound $1/289$.
+
+## 5. Combining separated scales
+
+Put \(D_X=\#\{p\le X:p>3,\ q_p(3)\ne0\}/(X/\log X)\). For a nonvanishing scale attached to a Wieferich prime \(q\), write the rank weight as \(v(p/q)\), where, up to bounded rounding errors at the endpoints, \(v(t)=w(8t)\). Its three pieces are \(6t-2/3,\ 2t,\ 2(1-t)/3\), with breakpoints \(1/8,\ 1/6,\ 1/4,\ 1\) and zero outside. If two consecutive scales have ratio \(R>9/2\), at most two cones can overlap at a given prime, since the support ratio is \(8\). In the overlap the outer argument \(t\) is at most \(1/R<2/9\), and the inner argument \(Rt\) is greater than \(1/4\). Their sum is bounded by \(3t\le1/2\) for \(t\le1/6\), and by \(2/3-t\le1/2\) otherwise. Thus the combined weight is at most \(1/2\). The bounded changes from replacing \(q/8\) by its rounded matrix parameter contribute only \(o(1)\) in the normalized inequalities.
+
+For fixed target endpoints \(s_0=1>s_1>\cdots\), and a candidate lower bound \(h>0\), seek the greatest Wieferich prime \(q_i\) in each \(((s_i-h)X,s_i X]\). If an interval contains none, it already supplies \(h+o(1)\) ordinary-prime mass. Otherwise the normalized gap is \(g_i=s_i-q_i/X\). In the applications below the endpoints satisfy \((s_{i-1}-h)/s_i>9/2\), even for the smallest permissible outer scale. On the gap \((q_i,s_iX]\) only its immediately preceding cone can contribute, and it contributes at most \(4/9+o(1)\) because the argument is at most \(2/9\). For the first gap there is no preceding cone. The prime number theorem gives ordinary mass \(\sum_i g_i+o(1)\) on the disjoint gaps, uniformly in their endpoints.
 
 ## 6. Unconditional low-prime rank raises the bound to 1.67%
 
