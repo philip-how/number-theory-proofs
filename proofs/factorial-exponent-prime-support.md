@@ -223,3 +223,26 @@ $
 This bounds ordinary divisibility, so also excludes square witnesses in the corridors irrespective of Wieferich status. For example, $r\le X^{1/4}$ and $H=X^{1/4}$ cost only $O(X^{3/4}/\log X)$ rows, even though the corridors reach primes of order $X^{5/4}$. In the superlinear structured sieve above, the prescribed interval of surviving multipliers gives $X^{1-o(1)}$ exponents of size comparable to $X$, so these corridor exclusions can be imposed simultaneously. For lacunary multipliers $r=2^i\le X^\beta$, $H=X^\gamma$ likewise costs a power-saving exceptional set whenever $\beta+\gamma<1$ and $2\gamma<1$.
 
 Indeed put $h=rn-(p-1)$. Fermat's theorem gives $2^h\equiv(-3)^r\bmod p$, clearing the power of $2$ from the denominator if $h<0$. Thus for fixed $r,h$ every possible $p$ divides one nonzero integer of logarithm $O(r+|h|)$; it is nonzero since $r>0$ and $2,3$ are multiplicatively independent. Each such $p$ is at least $X/2$ and determines at most one $n$. Taking the product of the distinct primes for each $r,h$, then summing over the permitted $r,h$, proves the bound. The same argument works for $b^n+c$ if $b$ and $|c|$ are multiplicatively independent. This leaves the prime divisors outside the stated corridors unrestricted.
+
+## High witnesses with restricted order spectra
+
+The structured superlinear cutoff also admits two refinements for ordinary square witnesses $p^2\mid2^n+3$. Write $Q=\operatorname{ord}_p(-3)$.
+
+1. Fix $\beta>0$, $\eta\ge0$ with $\beta+\eta<1$. On the same type of structured sequence there is no ordinary square witness, even at arbitrarily large $p$, with $Q\le n^\beta$ whose part supported on primes greater than $\log n$ is at most $n^\eta$. In particular $(\log n)$-smooth orders can be excluded up to $n^{1-\epsilon}$ for every fixed $0<\epsilon<1$.
+2. Fix $C>0$ and $0<\epsilon<1$. For prime $Q$ with residual index $(p-1)/Q\le(\log n)^C$, one can additionally exclude $p\le n(\log n)^{2-\epsilon}$.
+
+Both apply simultaneously with the preceding ordinary square and small prime exclusions (with the freedom to take a longer multiplier interval). They do not exclude unrestricted large rough orders.
+
+For the first assertion use the high-prime floor count in the superlinear proof, and put $N=M L_j$, $z=\log N$. It suffices to overcount all orders $Q\le N^\beta$ having $z$-rough part at most $N^\eta$. For any fixed $\sigma>0$ the number of $z$-smooth integers up to $N^\beta$ is at most
+$
+ N^{\beta\sigma}\prod_{\ell\le z}(1-\ell^{-\sigma})^{-1}
+ =N^{\beta\sigma+o(1)}.
+$
+Here the logarithm of the product is $o(\log N)$, since $\sigma>0$ is fixed. There are at most $N^\eta$ choices for the rough part, so for any fixed slack $\xi>0$ there are $O_\xi(N^{\eta+\xi})$ possible orders. For each exact $Q$, all $p>Z$ divide $(-3)^Q-1$, hence number $O(Q/\log Z)$. Summing the floor terms costs $O_\xi(N^{\beta+\eta+\xi}/\log Z)$, which is $o(M\delta)$ because $M\delta=N^{1-o(1)}$ in this regime. The sum of main terms is still covered by (4). The ordinary witnesses below $Z$ were already excluded.
+
+For the second assertion restrict the extra deletion above $Z$ to $p\le P$ with prime $Q$ and $k=(p-1)/Q\le K=(\log N)^C$. Apply the uniform two-linear-form Selberg upper-bound sieve to $q,kq+1$, as in the small-factor proof above. For each $k$ the count is
+$
+ O\!\left(\left(\frac{k}{\varphi(k)}\right)^2
+             \frac{P/k}{\log^2(P/k)}\right),
+$
+with the possible single even-prime exception absorbed. For $P=M(\log M)^{O(1)}$ and polylogarithmic $K$, the denominator is of order $(\log M)^2$, and $\sum_{k\le K}(k/\varphi(k))^2/k\ll\log(2K)$. The last bound follows by expanding $(k/\varphi(k))^2$ as a divisor sum supported on squarefree divisors with prime coefficient $O(1/\ell)$. Thus the additional floor count is $O(P\log(2K)/(\log M)^2)$; the main terms are still negligible by (4). Take $P$ a small constant times $M\delta_0(\log M)^2/\log(2K)$. With $\log M\sim e^{Aj}$ and $A>2/\epsilon$, this eventually exceeds $N(\log N)^{2-\epsilon}$, while costing only a small fixed fraction of the surviving multipliers.
