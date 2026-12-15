@@ -27,3 +27,27 @@ $$
 If $d>N$ the Hall inequality already holds. The grid and phase discard at most $2\epsilon N+o_{\epsilon,K,\eta}(N)$ rows, so the maximum Hall deficiency is at most $(2\epsilon+1/(K+1)+o(1))N$, uniformly over the shifts. Let $\epsilon$ decrease and $K$ increase after taking the upper limit in $N$. Hall's theorem with dummy vertices gives the claimed matching.
 
 Finally take $c_n$ to minimize $P^+(n!+c_n)$ over the admissible shifts. For rows with minimum at most $a n\log n$, every matched prime lies below $aN\log N$. The prime number theorem bounds the number of such primes by $(a+o(1))N$. The unmatched rows contribute $o(N)$, giving the simultaneous estimate.
+
+## Multiplicative bands and all polynomially bounded shifts
+
+The matching continues to hold for assignments on an arbitrary subset of the rows when the shifts lie in a common band
+$$
+T_N\le |c_n|\le T_N N^{1-\eta},\qquad T_N\ge1,\qquad \log T_N=o(N\log N).
+$$
+Here uniformity is for a prescribed sequence of bounds on $\log T_N$. The ratio estimate after isolating order $q$ is unchanged. To justify exact truncation, put $L_0=\log N$ and
+$$
+ U_N=2+\log(1/\epsilon)+\frac{\log T_N+L_0}{\epsilon N},\qquad
+ w=N\sqrt{U_N/L_0}.
+$$
+Then $U_N=o(L_0)$, $w=o(N)$, and $wL_0/(N U_N)\to\infty$. On the retained rows $|x_n|\le\exp[-n(L_0-U_N)]$. Use the wider deletion radius $w$ in the phase and grid argument, which still removes only $o(N)$ additional rows. At each supplied level cutoff $u\le qN$ there is no active level in $(u,u+qw]$. Its rational partial sum has denominator dividing $\lfloor u\rfloor!\operatorname{lcm}(1,\ldots,H)$, where $H$ bounds the retained Taylor orders, since $(n!)^k\mid(kn)!$. Upon clearing it, the omitted tail is bounded by
+$$
+ O_{\epsilon,q}(N^{K+1})\exp[-qwL_0+u\log q+(u+qw)U_N]=o(1).
+$$
+So the two partial sums still vanish exactly. The numerator logarithms on $n\ge\epsilon N$ remain $O(N\log N)$, so the valuation counting and Hall argument are unaffected. Smaller rows may be discarded, also avoiding out-of-range values $n!+c_n\le1$.
+
+Fix now $A>0$ and an integer $J>A$. For $n\le N$, partition the shifts $1\le|c|\le n^A$ into $J$ such bands of common ratio $N^{A/J}$. In each band choose the worst shift row by row and run the matching on the rows for which that band is nonempty. The same prime-number-theorem count gives at most $(a+o(1))N$ bad rows per band for the threshold $a n\log n$. Thus
+$$
+\limsup_{N\to\infty}\frac1N\#\left\{n\le N:
+           \min_{0<|c|\le n^A}P^+(n!+c)\le a n\log n\right\}\le Ja.
+$$
+In particular the minimum divided by $n$ tends to infinity in natural density for every fixed $A$. There is still no conclusion that the large matched prime is a simple factor.
