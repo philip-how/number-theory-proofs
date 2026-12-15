@@ -36,3 +36,38 @@ $$
 All the discarded terms contain $p^2$, since the Taylor coefficients have denominators that are powers of two after centering. Thus $P'_h(n-p/2)\equiv0\bmod p^2$. For any fixed gap $h$ this congruence excludes two distinct reflected pairs with $|n-p/2|\le c_h p^{2/(h-1)}$, for sufficiently small $c_h>0$: the cleared integer $2^{h-1}P'_h(n-p/2)$ has absolute value less than $p^2$ and would have to vanish. The only half-integral root is the center $-(h+1)/2$ for even $h$. Indeed away from a pole a root of $P'_h$ makes the sum of the reciprocals of $z+j$ zero. For a strict half-integer $z$ the positive and negative magnitudes on the two sides are consecutive half-integers starting at $1/2$, so their reciprocal sums agree only when there are equally many. The center again corresponds to the same reflected pair. For even $h>2$ one may first factor out this center (a $p$-unit away from reflection), giving the wider window $c_h p^{2/(h-2)}$ by the same size argument.
 
 For three starting rows $n,n+h,n+h+l$, these derivative constraints give a common root of $P'_h(z)$ and $P'_l(z+h)$ modulo $p^2$. The case $h=1$ or $l=1$ is already excluded. These polynomials are coprime over $\mathbb C$: their derivative roots are real and lie between consecutive roots of their respective linear factors, in disjoint intervals. Their resultant is nonzero and has logarithmic size $O(hl\log(h+l+2))$ by the Sylvester determinant. Distinct starting values modulo $p$ each contribute at least two to its $p$-adic valuation: evaluating the image of the Sylvester map at the common roots gives independent coordinates by Vandermonde, all divisible by $p^2$. This gives a prime-averaged restriction on short clusters of reflected cube hits, not on singleton hits.
+
+## Averaged exclusion for reflected square pairs
+
+For signs $\pm1$ and depth two, it is possible to control reflected pairs across all primes in a wider band than the generic bound for isolated prime divides. For every fixed real $\lambda\ge1$, a density-one set of $n$ has no reflected square pair at any $p>n$ with
+$$
+ |p-\lambda n|\le w(n),\qquad w(n)=o(n^{1/3}\log n).
+$$
+For Lebesgue-almost every fixed real $\lambda\ge1$, the same assertion holds with $w(n)=n^{1/2}/(\log n)^{1/4+\epsilon}$, for every $\epsilon>0$. These statements require a square hit at both $n$ and $p-1-n$; they do not exclude a singleton.
+
+Write $H_n=\sum_{j=1}^n1/j\bmod p$ and $W_p=((p-1)!+1)/p\bmod p$. The Wilson reflection identity in the first section, expanded modulo $p^2$, implies $H_n=W_p$ at a reflected square pair, because the signs force $n!(p-1-n)!\equiv(-1)^{n+1}\bmod p^2$. If two starts are $n,n+h$ for the same prime, both inequalities $n,n+h<p$ hold and
+$$
+ P_h(n)\equiv\epsilon_0\bmod p,\qquad P'_h(n)\equiv0\bmod p,\qquad
+ \epsilon_0\in\{-1,1\}.
+$$
+The first congruence follows from the two tame signs, and the second from $P'_h(n)/P_h(n)=H_{n+h}-H_n=0\bmod p$.
+
+For $h\ge5$ the polynomial $P_h-\epsilon_0$ is squarefree. All critical points of $P_h$ are real, exactly one between each pair of its consecutive integer roots. At the midpoint of such a gap, with $j$ roots to one side, its absolute value is
+$$
+ \prod_{i=0}^{j-1}(i+1/2)\prod_{i=0}^{h-j-1}(i+1/2).
+$$
+The minimum over $j$ is at the most balanced split: replacing a larger count by one less and the smaller count by one more can only decrease the product. This minimum is greater than one at $h=5$ and increases thereafter. The absolute extremum in the gap is at least the midpoint value; in particular no critical point has value $1$ or $-1$.
+
+It follows that $R_{h,\epsilon_0}=\operatorname{Res}(P_h-\epsilon_0,P'_h)$ is a nonzero integer. Its logarithmic absolute value is $O(h^2\log(2h))$: a root of $P_h-\epsilon_0$ lies within distance one of some negative integer root of $P_h$, hence at distance at most $h+1$ from all the other roots, and the bound follows by evaluating the derivative at all $h$ roots. For a fixed $p$, every distinct starting value modulo $p$ satisfying both congruences contributes at least one to $v_p(R_{h,\epsilon_0})$. One way to see this is to take the determinant of multiplication by $P'_h$ modulo the monic polynomial $P_h-\epsilon_0$. Evaluating the cokernel at distinct common roots modulo $p$ gives a quotient with one copy of $\mathbb F_p$ per root. Summing over gaps $5\le h\le D$, signs, and primes $p>X$, the total number of such short-gap pairs is therefore
+$$
+ O\left(\frac{D^3\log(2D)}{\log X}\right).
+$$
+
+For $X\le n\le2X$, take $w\ge1$ to bound the width of the band on that interval. Each prime is eligible on a row interval of length $O_\lambda(w+1)$. Split its increasing list of starts by their list positions modulo five. Every consecutive gap in a sublist is at least five, so one need not assume that the exceptional small-gap polynomials are squarefree. The first hit in each sublist and the gaps exceeding $D$ give $O_\lambda(1+w/D)$ hits per prime. The others contribute to the preceding short-gap bound. With $D\asymp(wX/\log X)^{1/4}$, the total number of incidences $(n,p)$ is
+$$
+ O_\lambda\left(\frac{X}{\log X}
+       +\left(\frac{wX}{\log X}\right)^{3/4}\right).
+$$
+This is $o(X)$ at the stated fixed-slope widths, uniformly on dyadic intervals.
+
+For the metric assertion, the same argument on the entire length-$X$ interval gives $O_C(X^{3/2}/(\log X)^{3/4})$ incidences in $n<p\le (2C+1)X$, for fixed $C$. An incidence lies in the band for a set of slopes $\lambda\in[1,C]$ of measure at most $2w/X$. The integral in $\lambda$ of the fraction of exceptional rows is therefore $O_C(w X^{-1/2}/(\log X)^{3/4})$. Take $w=X^{1/2}/(\log X)^{1/4+\epsilon}$ and sum over dyadic $X$. Tonelli's theorem gives the assertion for almost every slope, first on each compact interval and then for all $\lambda\ge1$. Taking a countable set of positive $\epsilon$ tending to zero gives the stated simultaneous form.
