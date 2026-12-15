@@ -1,0 +1,53 @@
+# Independent factorial squareclasses on short intervals
+
+Fix distinct nonzero integers $c_1,\ldots,c_r$. For all sufficiently large $X$, let
+$$
+ I=[X,X+\sqrt X/(10r)]\cap\mathbb Z.
+$$
+The $r|I|$ rationals $1+c_j/n!$, indexed by $(n,j)$ with $n\in I$, are independent in $\mathbb Q^\times/(\mathbb Q^\times)^2$.
+
+As a consequence there is a matching of all but $O_c(1)$ pairs $(n,j)$, $n\in I$, $2\le j\le r$, to distinct primes $p_{n,j}>n$ that occur to odd exponent in $(n!+c_1)(n!+c_j)$. For $c_1=1,c_2=-1$ there is no exceptional pair: **every row** in the interval can be assigned its own distinct prime $p_n>n$ occurring to odd exponent in $(n!)^2-1$. Odd exponent is not the same as exponent one.
+
+## Exact truncation by total degree
+
+Suppose a nonempty subset of $K$ labelled rationals has square product. Let $m,M$ be the least and greatest rows in the subset, and consider
+$$
+F(z)=\prod_{(n,j)\ \mathrm{selected}}(1+c_j z/n!)^{1/2},
+$$
+where each power series is the branch equal to one at zero. The number $F(1)$ is positive rational under the supposition and its denominator divides $(M!)^{\lceil K/2\rceil}$. The Taylor truncation of degree $d$ has denominator at most $4^d(M!)^d$ in the divisibility sense: the denominator of the coefficient $\binom{1/2}{a}$ divides $4^a$ and total degree is at most $d$. The same integer clears the denominator of $F(1)$ when $d\ge\lceil K/2\rceil$.
+
+With $C=\max_j|c_j|$, on the circle $|z|=m!/(2C)$ every binomial factor has absolute value at most $\sqrt{3/2}$. Cauchy's estimate bounds the omitted tail at $z=1$ after multiplication by the common denominator by
+$$
+ \exp\bigl[-\log(m!)+d\log(M!/m!)+O_c(d+K+1)\bigr]. \tag{1}
+$$
+Take any even $q$ in a fixed bounded distance above $K+q_0$, with $q_0$ a sufficiently large fixed constant specified below. At both $d=q-1$ and $d=q$ the bound in (1) is less than one: $\log(M!/m!)\le (M-m)\log(2X)$ and $d(M-m)\le r|I|(M-m)+O_c(M-m)<X/4$. Therefore both rational truncations equal $F(1)$, and the degree-$q$ coefficient would be zero.
+
+## The intervening coefficient is not zero
+
+Let $C_0$ be the largest $|c_j|$ selected in row $m$. Rescale $z=(m!/C_0)w$ and write the rescaled product as $F_0(w)G(w)$, using the row $m$ factors in $F_0$. The rescaled magnitudes of all the later coefficients have sum
+$$
+ \sum_{n>m,j}\frac{|c_j|m!}{C_0 n!}=O_c(1/X).
+$$
+It follows by the absolutely summable binomial series that $\|G-1\|_1=O_c(1/X)$, where the norm is the sum of absolute Taylor coefficients. Also $\|F_0\|_1\le2^r$.
+
+If only one sign of magnitude $C_0$ occurs in row $m$, then $F_0(w)=(1\pm w)^{1/2}B(w)$ with $B$ analytic in a circle of radius greater than one and positive at the corresponding singular point $\mp1$. Its coefficient at sufficiently large even $q$ has magnitude $\gg_c q^{-3/2}$. Indeed $\binom{1/2}{q}$ has this size, and convolution with the exponentially decaying coefficients of $B$ multiplies the leading term by $B(\mp1)$: split the convolution at $q/2$ and use the binomial coefficient ratios for fixed offsets on the first half. If both signs occur, use $F_0(w)=(1-w^2)^{1/2}B(w)$. In even degrees the same convolution in $w^2$ multiplies the leading term by $(B(1)+B(-1))/2>0$. There are only finitely many possible selected submenus at $m$, so a uniform $q_0$ and lower constant work.
+
+The later rows change that coefficient by at most $O_c(X^{-1})$, whereas $q=O_c(\sqrt X)$ gives a lower bound $\gg_c X^{-3/4}$. The degree-$q$ coefficient is nonzero, contradicting exact truncation.
+
+## Matching primes of odd valuation
+
+The actual products $(n!+c_1)(n!+c_j)$, $j\ge2$, are independent squareclasses: normalizing each product divides it by $(n!)^2$; in any nonempty product of pairs the distinct labels $j\ge2$ give a nonempty subset of the normalized independent family. Prime parity vectors of any subset of the products are therefore independent and their coordinate union has size at least the subset size.
+
+For $p\le n$ the parity vector of an actual product can have a nonzero coordinate only at a prime dividing the fixed shifts. Once $n$ is large, the valuation of $n!+c_j$ there is $v_p(c_j)$, since $v_p(n!)>v_p(c_j)$. Removing the finitely many fixed primes loses at most their number in the Hall inequalities. Hall's theorem with dummy vertices, removed after matching, proves the claim. With shifts $\pm1$ there are no such primes to remove.
+
+## Moving paired shifts
+
+A similar bound holds with arbitrary moving shifts inside a polynomial range, at the cost of spacing the rows. Fix $A\ge0$ and choose an integer $h>A+2$. Take any set of rows in $[X,X+\sqrt X/10]$ separated by at least $h$, with arbitrary integers $0<|c_n|\le X^A$. Then the values $(n!)^2-c_n^2$ form independent squareclasses. They admit a matching to distinct primes $p>X/(2A+2)$ occurring to odd valuation.
+
+For a nonempty proposed square product of $K$ rows, normalize by the square $\prod (n!)^2$ and use $F(z)=\prod(1-t_n z)^{1/2}$, $t_n=c_n^2/(n!)^2$. In the proof of (1), now the common denominator is $4^d(M!)^{2d}$ and the radius can be taken as $(m!)^2/(2X^{2A})$. The tail exponent becomes
+$$
+ -2\log(m!)+2d\log(M!/m!)+O_A((d+K+1)\log X).
+$$
+It is negative and tends to minus infinity at $d=K,K+1$, since $K\le\sqrt X/10+1$. Both cutoffs clear the denominator of the proposed rational root, which divides $(M!)^K$. But after rescaling by $t_m$, the first factor is $(1-w)^{1/2}$ and the remaining magnitudes sum to $O(X^{2A-2h})$ by a geometric series in the row gaps. This error is too small to cancel the degree-$(K+1)$ binomial coefficient, giving the contradiction. Finally, for every prime $p\le X/(2A+2)$ we have $v_p(n!)>v_p(c_n)$ for sufficiently large $X$. For $p\le\sqrt X$ the lower bound $\lfloor X/p\rfloor\log p$ already exceeds $A\log X$; for larger $p$ the lower bound is at least $(2A+1)\log p>A\log X$. Thus these primes all have even valuations in $(n!)^2-c_n^2$, and Hall's theorem applies with the indicated cutoff.
+
+The matching controls existence of odd prime factors on a short block. It does not exclude additional square divisors, and in particular does not close the factorial case of Erdős #1102.
