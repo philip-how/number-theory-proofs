@@ -9,7 +9,7 @@ Let \(\operatorname{sf}(N)\) be the product of primes having odd valuation in \(
  \log\operatorname{sf}(2^{2^s u}+1)
  \ \ge\ \tfrac12\tau(u)\log u-O_{s,R}((1+\log u)^2).
 \]
-If \(R\) lies in one dyadic band \((Y,2Y]\) and is disjoint from the prime divisors of \(F_s=2^{2^s}+1\), the error is \(O_{s,R}(1)\). In particular, on the equal-power grid \(u=(\prod_{r\in R} r)^j\) with \(|R|=k\ge2\), the lower bound is \(\gg_{s,R}(\log u)^{k+1}\). On a pure ray of an odd prime \(r\nmid F_s\) one has the explicit estimate
+Section 6 improves the error to an effectively computable \(O_{s,R}(1)\) for arbitrary fixed supports using hyperelliptic bounds. If \(R\) lies in one dyadic band \((Y,2Y]\) and is disjoint from the prime divisors of \(F_s=2^{2^s}+1\), the same constant-order error has an elementary proof. In particular, on the equal-power grid \(u=(\prod_{r\in R} r)^j\) with \(|R|=k\ge2\), the lower bound is \(\gg_{s,R}(\log u)^{k+1}\). On a pure ray of an odd prime \(r\nmid F_s\) one has the explicit estimate
 \[
  \operatorname{sf}(2^{2^s r^j}+1)
  \ \ge\ \prod_{i=1}^{j}(2^{s+1}r^i+1).
@@ -86,3 +86,14 @@ and have no square factor from a non-Wieferich prime to base 2. If \(F_s\) is sq
 Take \(Y=4\theta\log X\) and let \(B\) be the product of the primes \(r\equiv7\bmod8\) in \((Y,2Y]\). Set \(n=2^s Bt\), where \(t\) ranges over primes \(t\equiv7\bmod8\) with \(n\in[X,2X]\). The prime number theorem in this fixed class gives \(\log B=(1+o(1))Y/4\), \(|R|=(1+o(1))Y/(4\log Y)\), and \(X^{1-\theta+o(1)}\) such multipliers. Every prime \(r\equiv7\bmod8\) has odd order of 2, since 2 is a quadratic residue modulo \(r\) and \(v_2(r-1)=1\). No such prime can divide any \(2^n+1\). Thus \(\gcd(n,2^n+1)=1\). If \(p\mid2^n+1\) is non-Wieferich, its initial valuation at exponent \(\operatorname{ord}_p(2)/2\) is one, and lifting to \(n\) does not change it, as \(p\nmid n\).
 
 For each \(d>1\) dividing \(B\) the same squarefree-layer argument as in §4 provides an odd-valuation prime \(p_d\), now without any need to sieve multipliers: no \(p_d\) can equal \(t\) or divide \(B\). This proves the claimed kernel estimate. The odd part of the order of any prime factor divides \(Bt\), so it is either 1 or \(>Y\) for large \(X\). In the former case the prime comes from \(F_s\) and its valuation is unchanged. Hence a squarefree seed removes the remaining bounded-order case. Wieferich primes of larger odd order component are not excluded.
+
+
+## 6. An effective constant error for arbitrary fixed supports
+
+The \(O_{s,R}((1+\log u)^2)\) loss in §2 comes from an elementary proof. Using effective hyperelliptic estimates it can be replaced by an effectively computable \(O_{s,R}(1)\) for every fixed \(R\), with no common-band condition.
+
+Indeed, if \(B_d\) supplies no odd-valuation prime outside \(R\), then \(B_d=b y^2\) for one of the finitely many squarefree \(b\) supported on \(R\). For \(d>1\), write \(X=2^{2^s d/e}=2^\nu Z^2\), where \(\nu\in\{0,1\}\) and \(Z\) is an integer power of two. For fixed \(e=\operatorname{rad}(d),b,\nu\), we get
+\[
+ \Phi_e(-2^\nu Z^2)=b y^2 .
+\]
+The polynomial on the left has degree \(2\varphi(e)\ge4\) and no multiple roots: \(\Phi_e\) has simple nonzero roots, and the derivative of \(-2^\nu Z^2\) does not vanish above any of them. Hence [Bérczes–Evertse–Győry, Theorem 2.2](https://publi.math.unideb.hu/paper/1797/download/10_5486_PMD_2013_5748.pdf) gives an effective upper bound for \(Z\), and so for \(d\). The finitely many triples give a fixed exceptional set of indices. For all others choose an odd-valuation \(p_d\notin R\). It must be primitive because every imprimitive prime divides \(d\), and its valuation again stays odd in the full row. The proof now loses only the sum of the logs of these finitely many fixed indices.
