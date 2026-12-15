@@ -142,3 +142,40 @@ Under independent residues, avoiding all one-prime constraints has proportion $\
 For a fixed bad residue modulo $t=q_1q_2$, drop the at most two one-prime groups whose prime divides $t$. The remaining groups act independently of this residue, and their product of survival factors is $(1+o(1))\delta$ uniformly, since each dropped density is $o(1)$. Use the even Bonferroni upper sum through $K+1$ for those groups while enforcing the given residue. Its main term is $O(M\delta/t)$ and its CRT error is at most $(1+B)^{K+1}$. The same argument holds when $t=q^2$, dropping just one group. As $t>j^2$, (3) makes the total main term $o(M\delta)$.
 
 Finally take $M_j$ to be the ceiling of $16(1+\pi(Y))(1+B)^{K+1}/\delta$. Then the summed CRT errors cost at most $M_j\delta/8$, leaving at least $M_j\delta/4$ choices of $m$ for large $j$. The bounds for $\mu$ and $B$ give $\log M_j=O(j)$. Since $\log n$ lies between $\log L_j$ and $\log L_j+\log M_j$, this proves the displayed cutoff.
+
+## Simultaneous exclusion of ordinary squares at much larger primes
+
+Fix any $0<\alpha<1$. Infinitely many of the same structured exponents $n=mL_j$ avoid **both** all prime factors up to $c_\alpha(\log n)^2(\log\log n)^2$ and all base-2 non-Wieferich square factors $p^2$ with $p\le n^\alpha$. The first bound also excludes Wieferich primes. Beyond that first range the assertion is only for ordinary primes.
+
+Keep $Y,L_j,b_q,B,\mu,\delta$ from the preceding construction. Consider an ordinary square witness $p>Y$, so $p\nmid L_j$. If $t=\operatorname{ord}_p(2^{L_j})$, then $\operatorname{ord}_{p^2}(2^{L_j})=pt$. Put $Q=\operatorname{ord}_p(-3)$. A hit requires $Q\mid t$, and specifies one class modulo $pt$, hence at most one class modulo the weaker modulus $pQ$. No singleton group has modulus $p$, since its prime is at most $Y$. Remove only singleton groups with moduli dividing $Q$ to estimate this necessary event. The surviving independent product is at most
+$$
+ \delta\prod_{q\mid Q}(1-b_q/q)^{-1}\le \delta Q^\theta,
+ \qquad \theta=O((\log j)^{-2}).
+$$
+Indeed $q>j$ and $b_q/q\ll1/\log q$, so the sum of the omitted logarithmic factors is $O(\log Q/(\log j)^2)$. The even Bonferroni truncation used earlier thus bounds the independent mass of this event together with singleton survival by $O(\delta/(pQ^{1-\theta}))$. Its interval CRT error is at most $(1+B)^{K+1}$, uniformly in $p$. Removing some groups only weakens the bound.
+
+The weighted tail for these masses is
+$$
+ \sum_{p>R}\frac1{p\,\operatorname{ord}_p(-3)^{1-\theta}}
+ \ll \frac{R^{-(1-\theta)/2}}{\log R},\qquad 0\le\theta\le\tfrac12. \tag{4}
+$$
+To prove this, split a block $P<p\le2P$ at $Q=\sqrt P$. For each exact $Q\le\sqrt P$, the product-size bound on $(-3)^Q-1$ gives $O(Q/\log P)$ possible primes. Summing their weighted counts yields $O(P^{-(1-\theta)/2}/\log P)$. For $Q>\sqrt P$ the same bound follows directly from the prime counting upper bound. The dyadic sum is uniform in the stated interval of $\theta$.
+
+Choose $M=\lfloor e^{Aj}\rfloor$ with $A$ a sufficiently large fixed constant, and work on $M/2<m\le M$. Write $\delta\ge e^{-C_0j/\log j}$ for a fixed absolute $C_0$. Set
+$$
+ P_0=e^{(2C_0+10)j/\log j},\qquad
+ Z=M e^{-(C_0+10)j/\log j}.
+$$
+The two-prime-order constraints from $p\le Y$ still cost $o(M\delta)$ in main terms. For ordinary square events with $Y<p\le P_0$, (4) shows that the sum of conditional main terms is $o(M\delta)$ as well. Their combined CRT errors and those from the earlier sieve are at most
+$$
+ (1+P_0+\pi(Y))(1+B)^{K+1}=\exp(O(j)).
+$$
+The constant in this error does not depend on $A$, so taking $A$ large makes it $o(M\delta)$. For $P_0<p\le Z$ count without conditioning: each such $p$ contributes at most $M/(pQ)+1$. By (4) with $\theta=0$ and the bound on $Z$, the total is $o(M\delta)$. The singleton lower bound consequently leaves at least a fixed positive multiple of $M\delta$ admissible multipliers in this interval.
+
+One may also remove all ordinary witnesses $p>Z$ whose order $Q$ is at most
+$
+ R=M^{1/2} e^{-(C_0+10)j/\log j}.
+$
+For each fixed $Q\le R$, such primes divide $(-3)^Q-1$ and exceed $Z$, so there are $O(Q/\log Z)$ of them. Their aggregate floor error is $O(R^2/\log Z)=o(M\delta)$, and the main term is $o(M\delta)$ by (4) above $Z$. This excludes even arbitrarily large primes if their order is in this range.
+
+Uniformly on the surviving interval, $\log n=(A+2+o(1))j$, $\log Z=(A-o(1))j$ and $\log R=(A/2-o(1))j$. We may choose $A$ with $A/(A+2)>\alpha$. Thus any remaining ordinary square witness has both $p>n^\alpha$ and $\operatorname{ord}_p(-3)>n^{\alpha/2}$. This does not control witnesses with both quantities large, or any common-base Wieferich witness above $Y$.
