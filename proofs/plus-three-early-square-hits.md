@@ -68,3 +68,28 @@ rows up to $X$. The order tail is $O(P^{-1/3})$ by the dyadic product argument i
 Along a subsequence where $U(Y)=o(\log Y)$ put $X=\lfloor 2\log_2Y\rfloor-1$. Every squared prime on rows up to $X$ is less than $Y$. A remaining ordinary squared prime has $p>\kappa X\log X>X$, so it is early, and each such prime removes at most one row. There are only $o(X)$ of them by hypothesis.
 
 Finally, a nonordinary $p^2$ witness forces $q_p(3)=0$ as well. If the common-Wieferich primes are finite, put all their orders modulo $p^2$ into the starting $M_0$. This removes those primes for the same reason that $2^1+3=5$ is squarefree. A squarefree subsequence here would answer the two base-two families in Erdős #1102 by a fixed positive translate. The high-prime hypothesis remains open.
+
+## Unconditional exclusion around many rational slopes
+
+There is a separate unconditional bound that includes Wieferich primes and in fact counts prime divisibility, not only square hits. Given $A,W\ge1$, count $(n,p)$ with $1\le n\le X<p$, $p\mid 2^n+3$ and
+$$
+ \left|n-\frac ba(p-1)\right|\le W
+ \quad\text{for some integers }1\le a\le A,\ b.
+$$
+Their number is
+$$
+ \ll \frac{A^3W(1+W)\log(2A)}{\log X}. \tag{1}
+$$
+Thus if $A\le X^\eta$ and $W\le X^\alpha$ with $3\eta+2\alpha<1$, the union of all these rational bands accounts for $o(X/\log X)$ rows, even before restricting to prime exponents. The numerators do not enter the bound. This concerns the union of specified bands, not generic ratios $n/(p-1)$.
+
+For the proof set $s=an-b(p-1)$; then $|s|\le aW$ and $p$ divides the nonzero integer
+$$
+ 2^{s_+}-(-3)^a2^{s_-},\qquad s_+=\max(s,0),\quad s_-=\max(-s,0).
+$$
+Here we use $2^{p-1}\equiv1\bmod p$ and the multiplicative independence of 2 and 3. This integer has logarithmic absolute value $O(a(1+W))$, so for each $a,s$ it has $O(a(1+W)/\log X)$ prime divisors above $X$.
+
+For each such prime put $g=\gcd(a,p-1)$. Necessarily $g\mid s$, and the congruence $an\equiv s\bmod p-1$ allows $O(g)$ rows up to $X$ because $p>X$. For each divisor $g\mid a$, there are $O(aW/g)$ allowable $s$. The factor $g$ in the row count cancels with this saving in the number of $s$. Summing over the divisors of $a$ and then over $a$ yields
+$$
+ \ll \frac{W(1+W)}{\log X}\sum_{a\le A}a^2\tau(a),
+$$
+which proves (1). The argument works for any fixed positive shift in place of 3 that has an odd prime divisor, with a constant depending on that shift.
