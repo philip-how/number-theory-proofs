@@ -68,7 +68,11 @@ Here the two signs agree because both $\ell_i,\ell_j$ are odd. The order modulo 
 
 The total number of removals from all shifts due to these large primes is at most $(A+o(1))X$ by the prime number theorem. Taking $m>8MA/\delta+1$ makes the average loss per shift from those primes less than $\delta X/(8M)$ for sufficiently large $X$. Combining with the small-prime loss and the omitted multiples of $\ell_j$, the average number of survivors is greater than $(1-\delta)X/(2M)$ for all large $X$. The finite menu does not depend on $X$, so at least one fixed shift has upper relative natural density at least $1-\delta$ of survivors. Passing from $AX\log X$ to the claimed $An\log n$ only weakens the removal criterion.
 
-The same repulsion counts nonordinary square witnesses whenever their order modulo $p^2$ exceeds $2(\max_j\ell_j)X$. Thus, if the counting is run on $X/2\le n\le X$ and the finite menu is enlarged by a constant factor to cover the smaller row count, it also excludes nonordinary witnesses below $An\log n$ that have order greater than $4(\max_j\ell_j)n$. Nonordinary primes with smaller order are not covered by this argument.
+### A cofinite family for each prescribed cutoff
+
+One can fix $M,C$ as above for prescribed $\varepsilon,\delta$ and take an *infinite* sequence of distinct odd primes $\ell_j>8/\delta$ with $\ell_j\nmid 2M$. For every fixed $A$, at most finitely many of these shifts have upper relative density of surviving rows less than $1-\delta$. Indeed the proof works for any finite subfamily of size $m>8MA/\delta+1$ and its constants for the small-prime deletion are uniform in the indices; only the threshold for the high-period repulsion depends on the maximum selected $\ell_j$. A finite subfamily consisting entirely of counterexamples would contradict the summed bound. Thus for each $A$ there is even a cofinite set of choices within one family independent of $A$. The exceptional sets can grow with $A$ and may exhaust the family, so this is not a fixed shift valid for all cutoffs.
+
+The same repulsion counts nonordinary square witnesses whenever their order modulo $p^2$ exceeds $2(\max_j\ell_j)X$. Thus, if the counting is run on $X/2\le n\le X$ and the finite menu is enlarged by a constant factor to cover the smaller row count, the finite-menu conclusion also excludes nonordinary witnesses below $An\log n$ that have order greater than $4(\max_j\ell_j)n$. Nonordinary primes with smaller order are not covered by this argument.
 
 ## The fixed shift can be a pure power of 3
 
