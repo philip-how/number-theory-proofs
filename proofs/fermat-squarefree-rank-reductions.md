@@ -80,3 +80,17 @@ Take $\epsilon$ small enough to choose $a>b+1$. Dyadic summation using the rank 
 Any finite collection of signed shifts $(j,\sigma)$ with $\sigma\in\{1,-1\}$ admits a progression of $n$ on which every $2^{n+j}+\sigma$ is nonsquarefree. In fact the square primes can be chosen distinct.
 
 Fix an initial integer $n_0$ with every $n_0+j>0$. For a plus sign let $s=v_2(n_0+j)$, and for each pair choose a new odd prime $r>7$, larger than every prime used for earlier pairs. For a plus pair use a [primitive prime divisor](https://zenodo.org/records/2131326) $p$ with order $2^{s+1}r$ for base 2; for a minus pair use one with order $r$. Such a prime satisfies $p>r$, so all the odd moduli $rp$ are coprime. Prescribe $n+j\equiv0\bmod rp$ on each pair and keep $n\equiv n_0$ modulo a power of two large enough to fix all the plus valuations $s$. The Chinese remainder theorem gives the progression. The plus exponent is an odd multiple of $2^s r$ with quotient divisible by $p$, and the minus exponent is a multiple of $r$ with quotient divisible by $p$. The respective lifting formulas give the required squares. This allows arbitrary finite nonsquarefree runs, but the progression depends on the pattern.
+
+## Unconditionally many valuation-one markers in one seed slice
+
+The [non-Wieferich density bound](non-wieferich-density-tail-certificate.md) also gives an unconditional complementary result. In at least one fixed slice $n=2^s u$, $u$ odd, with $0\le s\le5$, infinitely many rows have
+$$
+ \gg\frac{\log n}{\log\log n}
+$$
+distinct prime factors of valuation exactly one in $2^n+1$. These six Fermat seeds are squarefree. The result still permits other prime squares.
+
+The primes for which $2$ has odd order have natural prime density $7/24$. One can see the number directly: $v_2(p-1)=1$ contributes $1/4$ from $p\equiv7\bmod8$, and $v_2(p-1)=2$ contributes nothing. For exact $v_2(p-1)=a\ge3$, $2$ is a square and the logarithm of its square root is uniform modulo $2^{a-1}$ by the dyadic Kummer test, since a fourth root of $2$ cannot enter a cyclotomic field. Odd order requires its logarithm zero, so these classes contribute $\sum_{a\ge3}2^{-a}2^{1-a}=1/24$. The finite Chebotarev computations pass to the infinite sum by the bound on primes in $1\bmod 2^a$.
+
+The ordinary primes have lower prime density greater than $0.3293$. Remove the odd-order primes and the primes of order divisible by $128$, the latter contained in $1\bmod128$ of density $1/64$. More than $0.02$ lower prime density remains, with $1\le v_2(\operatorname{ord}_p(2))\le6$. Consequently infinitely many dyadic intervals $(Y,2Y]$ contain $\gg Y/\log Y$ such primes: otherwise summing the dyadic interval counts would contradict their positive lower density. Passing to one of the six order slices and to a subsequence leaves $\gg Y/\log Y$ ordinary primes $p$ in each of those intervals with exact order $2^{s+1}d_p$, $d_p$ odd.
+
+For one such interval put $u=\operatorname{lcm}_p d_p$ over the selected primes. Each $d_p<Y$, so none of the selected $p>Y$ divides $u$. The lifting formula at the start of this note gives valuation exactly one at every selected prime in $2^{2^s u}+1$. Finally $\log u\le\log\operatorname{lcm}(1,\ldots,\lfloor Y\rfloor)=(1+o(1))Y$; the resulting exponents tend to infinity because their number of distinct prime factors does. This proves the stated bound. The product of the selected prime factors alone is at least a fixed positive power of $n$, since each is bigger than $Y$.
