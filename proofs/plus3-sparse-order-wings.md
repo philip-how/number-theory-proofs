@@ -2,7 +2,7 @@
 
 *December 2026. AI-assisted proof note; no priority claim.*
 
-Write \(Q_p=\operatorname{ord}_p(-3)\) for odd primes \(p\ne3\), and let \(Y_*\) be any fixed cutoff. The conclusions below hold on positive-lower-density sets of positive integers \(n\) for which \(2^n+3\) has no prime factor up to \(Y_*\). All the exclusions are of prime divisibility, not merely square divisibility. In particular they do not require that \(p\) be non-Wieferich. Their restrictions on \(Q_p\) or on \(p-1\) are essential.
+Write \(Q_p=\operatorname{ord}_p(-3)\) for odd primes \(p\ne3\), and let \(Y_*\) be any fixed cutoff. The conclusions below hold on positive-lower-density sets of positive integers \(n\) for which \(2^n+3\) has no prime factor up to \(Y_*\). The first-order exclusions are of prime divisibility, not merely square divisibility; the higher-depth exclusions concern the specified prime-power divisors. Neither requires that \(p\) be non-Wieferich. Their restrictions on \(Q_p\) or on \(p-1\) are essential.
 
 ## Polynomially sparse ranks
 
@@ -40,24 +40,91 @@ Let \(A(T)=\#\{Q\le T:Q\in\mathcal A\}\). Choose a positive nondecreasing functi
  A(T)\ll T/g(T)^2,\qquad
  \sum_{Q\in\mathcal A} g(Q)^3/Q^2<\infty. \tag{1}
 \]
-There is a constant \(D_0\) and a positive-lower-density set of \(n\), avoiding all primes through \(Y_*\), on which **no prime divisor at any height** satisfies
+There is a constant \(D_0\) and a positive-lower-density set of \(n\), avoiding all primes through \(Y_*\), on which **no prime power divisor at any height** satisfies
 \[
- Q_p\in\mathcal A,\qquad \log p\ge D_0 Q_p/g(Q_p). \tag{2}
+ p^e\mid2^n+3,\qquad Q=\operatorname{ord}_{p^e}(-3)\in\mathcal A,\qquad
+ \log(p^e)\ge D_0 Q/g(Q). \tag{2}
 \]
-For any zero-natural-density \(\mathcal A\) one can choose \(g\to\infty\) in (1): take \(g(T)\) to be the smaller of \(\log(2T)\) and \((\sup_{U\ge T} A(U)/U)^{-1/2}\), interpreting the latter as infinite when the supremum is zero. For \(A(T)\ll T^\sigma\), the choice \(g(T)=T^{(1-\sigma)/2}\) is admissible, which provides the exact power endpoint \(\log p\ge D_0 Q_p^{(1+\sigma)/2}\) of the high wing above. For ranks with a fixed number \(h\) of prime factors counted with multiplicity, [Landau's estimate](https://www.cambridge.org/core/services/aop-cambridge-core/content/view/912EC9C6F7F0978E0E40B93FB418934E/S0013091500021349a.pdf/div-class-title-a-simple-proof-of-a-theorem-of-landau-div.pdf) lets one take \(g(T)=\sqrt{\log(2T)}/(\log\log(10T))^{(h-1)/2}\), with harmless adjustments at small \(T\) to make it nondecreasing.
+For any zero-natural-density \(\mathcal A\) one can choose \(g\to\infty\) in (1): take \(g(T)\) to be the smaller of \(\log(2T)\) and \((\sup_{U\ge T} A(U)/U)^{-1/2}\), interpreting the latter as infinite when the supremum is zero. For \(A(T)\ll T^\sigma\), the choice \(g(T)=T^{(1-\sigma)/2}\) is admissible, which provides the exact power endpoint \(\log(p^e)\ge D_0 Q^{(1+\sigma)/2}\). For ranks with a fixed number \(h\) of prime factors counted with multiplicity, [Landau's estimate](https://www.cambridge.org/core/services/aop-cambridge-core/content/view/912EC9C6F7F0978E0E40B93FB418934E/S0013091500021349a.pdf/div-class-title-a-simple-proof-of-a-theorem-of-landau-div.pdf) lets one take \(g(T)=\sqrt{\log(2T)}/(\log\log(10T))^{(h-1)/2}\), with harmless adjustments at small \(T\) to make it nondecreasing.
 
-Fix \(L\) first, clearing the odd primes up to \(Y_*\). For every possible qualifying prime of order \(Q\), the product bound gives at most \(O(g(Q)/D_0)\) primes of that order satisfying (2). To estimate their periodic contribution one needs the full order \(t_p=\operatorname{ord}_p(2^L)\). At a possible hit, \(2^L\) and \(-3\) generate a group of size \(t_p\) modulo \(p\). Among the more than \(t_p\) products \((2^L)^i(-3)^j\) with \(0\le i,j\le\lceil\sqrt{t_p}\rceil\), two coincide. After clearing denominators the difference is a nonzero integer divisible by \(p\), of logarithmic size \(O_L(\sqrt{t_p})\); nonvanishing follows from multiplicative independence. This uses the [rank-two short relation](factorial-exponent-prime-support.md) in the periodic rather than just the floor term. Thus \(t_p\gg_L(\log p)^2\). The sum of \(1/t_p\) at each order \(Q\) is consequently
+Fix \(L\) first, clearing the odd primes up to \(Y_*\). At a given \(Q\), for each underlying prime \(p\) keep only the smallest exponent \(e\) satisfying the order and size requirements in (2). Any hit at a larger retained-order exponent gives a hit at this smallest exponent. These prime powers are pairwise coprime at fixed \(Q\), and their product divides \((-3)^Q-1\), so there are at most \(O(g(Q)/D_0)\) of them. A nonempty hit condition in \(m\) gives a single class modulo \(t_{p,e}=\operatorname{ord}_{p^e}(2^L)\). The group of that order contains \(-3\) modulo \(p^e\). Among the more than \(t_{p,e}\) products \((2^L)^i(-3)^j\) with \(0\le i,j\le\lceil\sqrt{t_{p,e}}\rceil\), two coincide there. Their difference is a nonzero integer divisible by \(p^e\), of logarithmic size \(O_L(\sqrt{t_{p,e}})\); nonvanishing follows from multiplicative independence. This uses the [rank-two short relation](factorial-exponent-prime-support.md) in the periodic rather than just the floor term. Consequently \(t_{p,e}\gg_L(\log(p^e))^2\). The sum of reciprocal periods at each order \(Q\) is
 \[
  \ll_L \frac{g(Q)^3}{D_0^3 Q^2}.
 \]
 Condition (1) allows the combined reciprocal cost to be made as small as desired by increasing \(D_0\).
 
-For the floor errors let \(T\) be the largest qualifying order occurring at an actual prime factor of \(2^{Lm}+3\) for \(m\le M\); if there are none the bound is automatic. By (2) and the size of the value, \(T/g(T)\ll_L M/D_0\). Since \(g\) is nondecreasing, the number of all candidates with \(Q\le T\) is
+For the floor errors let \(T\) be the largest qualifying order occurring at an actual prime power divisor of \(2^{Lm}+3\) for \(m\le M\); if there are none the bound is automatic. By (2) and the size of the value, \(T/g(T)\ll_L M/D_0\). Since \(g\) is nondecreasing, the number of all candidates with \(Q\le T\) is
 \[
  \ll D_0^{-1} A(T)g(T)
  \ll D_0^{-1} T/g(T) \ll_L M/D_0^2 .
 \]
-Counting the single possible class modulo \(t_p\) for each candidate now costs less than a fixed fraction of the block \(M/2<m\le M\), after choosing \(D_0\) large. This proves the assertion. The estimates are uniform over \(M\) for each menu \((\mathcal A,g)\); one can enforce countably many such menus at once by choosing the constants \(D_0\) so that the sum of their reciprocal and floor cost bounds is small. Each menu then retains its own constant in (2).
+Combining that with the periodic cost proves the assertion on every sufficiently long block \(M/2<m\le M\). The estimates are uniform over \(M\) for each menu \((\mathcal A,g)\); one can enforce countably many such menus at once by choosing the constants \(D_0\) so that the sum of their reciprocal and floor cost bounds is small. Each menu then retains its own constant in (2).
+
+## The unrestricted extremal wing, at every depth
+
+Even without any rank restriction, take a sufficiently small fixed \(\delta>0\). For any fixed \(L\ge1\), among \(n=Lm\) the set for which there exist an odd prime \(p\) and an integer \(e\ge1\) with
+\[
+ p^e\mid2^n+3,\qquad
+ e\log p\ge(\log 3-\delta)\operatorname{ord}_{p^e}(-3)
+ \tag{3}
+\]
+has upper relative density \(O_L(1/\log(1/\delta))\). The same threshold applies at all depths, and \(L=1\) gives the unconditional density statement for unrestricted exponents. Taking \(L\) to clear primes through any fixed \(Y_*\) gives the corresponding result on that progression. At depth \(e=2\), this includes all common-Wieferich candidates in the extremal wing.
+
+Let \(q=\operatorname{ord}_p(-3)\) and \(w=v_p((-3)^q-1)\), with \(p\ge5\), since \(p=3\) cannot divide the value. The order at depth \(e>w\) is \(q p^u\), \(u=e-w\). The odd part of \(|(-3)^q-1|\) is less than \(3^q\), so \(w\log p<q\log3\). Thus in that case
+\[
+ \frac{e\log p}{\operatorname{ord}_{p^e}(-3)}
+ < \frac{\log3}{p^u}+\frac{u\log p}{q p^u}
+ \le \frac{\log3+\log p}{p}
+ \le\frac{\log15}{5}<\frac{\log3}{2}.
+\]
+So (3) forces \(e\le w\), and \(Q=\operatorname{ord}_{p^e}(-3)=q\). Since \(p\nmid q\), \(p^e\) divides the exact cyclotomic factor \(\Phi_q(-3)\). The Möbius product gives \(\log|\Phi_q(-3)|=\varphi(q)\log3+O(1)\) uniformly.
+
+First, \(|(-3)^q-1|/2\le (2/3)3^q\), so (3) forces \(q\ge\log(3/2)/\delta\). Next \((\log3-\delta)q\le\varphi(q)\log3+O(1)\). If \(\ell\mid q\) is prime, then \(\varphi(q)/q\le1-1/\ell\); the two inequalities give \(\ell\gg1/\delta\) uniformly. Thus \(q\) is coprime to the product of all primes through \(c/\delta\) for some absolute \(c>0\). Moreover there is at most one underlying \(p\) at each such rank: the product of two distinct qualifying prime powers would exceed \(3^q\), whereas both would divide the odd part of \((-3)^q-1\), which is less than \(3^q\). For that \(p\) it again suffices to use its smallest qualifying depth.
+
+The preceding period argument modulo the prime power gives \(t_{p,e}\gg_L(e\log p)^2\gg_L q^2\). The reciprocal costs at actual ranks sum to \(O_L(\delta)\). For the floor term, an actual divisor with \(m\le M\) has \(q\ll_L M\) by (3) and the size of \(2^{Lm}+3\). The density of integers coprime to the primorial through \(c/\delta\) is \(O(1/\log(1/\delta))\) by Mertens's estimate, so there are \(O_L(M/\log(1/\delta))+O_\delta(1)\) possible ranks. Counting one class per rank proves the upper density bound. This restricts only the near-maximal height relative to the order, not the many smaller possible square divisors.
+
+## An explicit half-height bound for square witnesses
+
+For every fixed \(0<a<0.13\), a set of \(n\) of lower density at least \(0.13-a\) simultaneously satisfies:
+
+1. No base-2 non-Wieferich prime \(p\le a n\log n\) divides \(2^n+3\) to depth two.
+2. There is no \(p^e\mid2^n+3\) with \(e\ge2\) and \(2e\log p\ge Q\log3\), where \(Q=\operatorname{ord}_{p^e}(-3)\).
+
+Here the height threshold is **half** the maximal order-height constant, and there is no restriction on ranks. For (2), the strict lifted-order inequality in (3)'s proof shows that \(Q=\operatorname{ord}_p(-3)\). At each \(Q\) there is at most one underlying prime, because the product of two qualifying prime powers is at least \(3^Q\), larger than the odd part of \((-3)^Q-1\). The error in \(\log|\Phi_Q(-3)|=\varphi(Q)\log3+O(1)\) is at most
+\[
+ \sum_{d\ge1}-\log(1-3^{-d})\le \tfrac32\sum_{d\ge1}3^{-d}=\tfrac34<\log3 .
+\]
+As a result, even ranks other than powers of two are impossible: their totient is at most \(Q/2-1\). Also \(Q\le(2\log2/\log3)X+O(1)\) at an actual hit in \(n\le X\). Thus the floor count for these ranks is at most \((\log2/\log3)X+O(\log X)<0.631X+O(\log X)\).
+
+The rectangle of signed products \(2^i(-3)^j\) with \(i\le\log(p^e/2)/(2\log 2)\) and \(j\le\log(p^e/2)/(2\log3)\) consists of distinct residues modulo \(p^e\), since their absolute values are smaller than \(p^e/2\). For any possible hit they belong to the group generated by \(2\bmod p^e\). Thus its order has reciprocal at most \(4\log2\log3/(\log(p^e/2))^2\), or at most \(10.6/Q^2\) for \(Q\ge67\) in (2). Over odd \(Q\ge67\) and powers of two starting at 128, the reciprocal sum is bounded by
+\[
+ 10.6\left(\frac1{67^2}+\frac1{2\cdot67}+\frac4{3\cdot128^2}\right)<0.083.
+\]
+For \(Q\le66\), the condition \(p^e\mid(-3)^Q-1\) and \(e\ge2\) imply \(p<3^{33}<6.7\cdot10^{15}\). In that range the [Dorais–Klyve computation](https://digitalcommons.cwu.edu/math/66/) gives only 1093 and 3511 as base-2 Wieferich primes, and neither is base-3 Wieferich (see the certificate below). An actual square hit here must therefore be ordinary, since a base-2 Wieferich square hit also forces the base-3 congruence. All those bounded primes are already covered by (1) once \(n\) is sufficiently large.
+
+For (1), its reciprocal periods are bounded by \(\sum_p1/(p\,\operatorname{ord}_p(2))\) over those primes admitting a hit modulo \(p\): \(p\,\operatorname{ord}_p(2)\) is the square-level order at an ordinary prime. Through \(10^4\), the certificate below bounds the sum by \(0.122\). Beyond \(10^4\) the signed-product rectangle at depth one gives \(t_p\ge(\log(p/2))^2/(4\log2\log3)\). By partial summation and [Rosser–Schoenfeld's bound](https://projecteuclid.org/journals/illinois-journal-of-mathematics/volume-6/issue-1/Approximate-formulas-for-some-functions-of-prime-numbers/10.1215/ijm/1255631807.pdf#page=6), \(\pi(x)<1.256 x/\log x\), this tail is at most
+\[
+ 4(1.256)\log2\log3\left(\frac1{2A^2}+\frac2{3A^3}\right)<0.031,
+ \qquad A=\log 5000.
+\]
+The formula integrates the negative derivative of \(1/(x\log^2(x/2))\) against the prime-count bound, dropping the negative lower endpoint term and replacing \(\log x\) by the smaller \(\log(x/2)\). The floor cost of (1) is at most \(\pi(a X\log X)=(a+o(1))X\). Summing the bounds discards at most \((0.631+0.083+0.122+0.031+a+o(1))X\), which proves the asserted lower density.
+
+~~~python
+from math import isqrt
+scale, bound = 10**12, 10000
+total = 0
+for p in range(5, bound + 1):
+    if any(p % d == 0 for d in range(2, isqrt(p) + 1)):
+        continue
+    t, u = 1, 2
+    while u != 1:
+        t += 1
+        u = 2*u % p
+    if pow(-3, t, p) == 1:
+        total += (scale + p*t - 1) // (p*t)
+assert total == 121212188251
+assert [pow(3, p-1, p*p) for p in (1093, 3511)] == [341017, 24578]
+~~~
 
 ## Two facts for smooth shifted primes
 
