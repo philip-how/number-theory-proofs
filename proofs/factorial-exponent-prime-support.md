@@ -181,3 +181,30 @@ For each fixed $Q\le R$, such primes divide $(-3)^Q-1$ and exceed $Z$, so there 
 Uniformly on the surviving interval, $\log n=(A+2+o(1))j$, $\log Z=(A-o(1))j$ and $\log R=(A/2-o(1))j$. We may choose $A$ with $A/(A+2)>\alpha$. Thus any remaining ordinary square witness has both $p>n^\alpha$ and $\operatorname{ord}_p(-3)>n^{\alpha/2}$. This does not control witnesses with both quantities large, or any common-base Wieferich witness above $Y$.
 
 The same simultaneous cutoffs hold for a fixed finite list of pairs $(b,c)$ with $b\ge2$, $|c|\ge2$, $(b,c)=1$, and every prime divisor of $c+1$ dividing $b$. This includes $2^n+3$ and $2^n-3$ on the same exponents. Primes dividing $b$ or $c$ never hit, and an order-one residue gives $1+c$, with no permitted prime divisor. The singleton, pair, and ordinary-square counts above may then be summed over the fixed list, using $(-c)^Q-1$ in the order count and base-$b$ non-Wieferich primes for the square condition. The implied constants are allowed to depend on the finite list.
+
+## A superlinear cutoff for ordinary squares
+
+The preceding argument has a second useful regime: take the multiplier interval much longer, while retaining the $\log Z$ saving in the prime count. Fix $0<\epsilon<1$. There are infinitely many $n$ such that $2^n+3$ has no prime divisor through
+$
+ c_\epsilon(\log\log n)^2(\log\log\log n)^2,
+$
+and any remaining base-2 non-Wieferich square witness $p^2\mid 2^n+3$ satisfies **both**
+$
+ p>n(\log n)^{1-\epsilon},
+ \qquad
+ \operatorname{ord}_p(-3)>\sqrt{n(\log n)^{1-\epsilon}}.
+$
+There is a fixed-window version: for each prescribed finite $Y_*$, a positive lower density of $n$ has no prime divisor through $Y_*$ and satisfies the two ordinary exclusions with $n(\log n)^{1-\epsilon}$ replaced by $a_{Y_*}n\log n$ for some $a_{Y_*}>0$. Consequently, for any prescribed $g(n)\to\infty$ there is a sequence with the least prime factor tending to infinity and both ordinary exclusions at scale $n\log n/g(n)$. All versions extend to the same fixed finite menu of pairs $(b,c)$ as above.
+
+To verify the change of scale, put $\delta_0=\exp(-C_0j/\log j)\le\delta$. Keep $P_0$ and the conditional CRT estimate unchanged, and instead take
+$
+ Z=\kappa M\delta_0\log M,\qquad R=\sqrt{Z},
+$
+where $\kappa>0$ is a sufficiently small constant. The sum of unconditional main terms from all relevant $p>P_0$ is $o_j(M\delta)$ by (4), uniformly in $M$. The floor terms from $P_0<p\le Z$ cost $O(\pi(Z))=O(\kappa M\delta_0)$. For $p>Z$ with $Q\le R$, the product-size bound summed over $Q$ costs $O(R^2/\log Z)=O(\kappa M\delta_0)$. Here $\log Z\sim\log M$ holds uniformly once $M\ge e^{Aj}$ for a sufficiently large fixed $A$. The conditional estimates for the small primes and for $Y<p\le P_0$ have the same $o_j(M\delta)$ main terms and an $\exp(O(j))$ absolute error, independent of $M$. Thus a fixed positive multiple of $M\delta$ multipliers survives in $M/2<m\le M$.
+
+For the explicit growing cutoff choose $\log M\sim e^{Aj}$ with $A>2/\epsilon$. On the entire interval $n=mL_j$ one has $\log\log n=Aj+o(1)$, $\log L_j=(2+o(1))j$, and
+$
+ \log\frac{Z}{n(\log n)^{1-\epsilon}}
+ \ge (\epsilon A-2+o(1))j.
+$
+The small prime bound follows from $Y=j^2(\log j)^2$. For the fixed-window version, hold a sufficiently large $j$ with $Y\ge Y_*$ constant and let $M\to\infty$. Then $Z\gg_j n\log n$, and each sufficiently long dyadic interval contains $\gg_j M$ survivors. The claim for arbitrary $g$ follows by applying this fixed-window result successively with $Y_*\to\infty$. The argument does not bound common-base Wieferich square witnesses beyond the small prime cutoff or ordinary witnesses outside both ranges.
