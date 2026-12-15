@@ -1,0 +1,70 @@
+# Early ordinary square hits for $2^n+3$
+
+Call an odd prime $p$ ordinary when $2^{p-1}\not\equiv1\pmod{p^2}$. An **early hit** is an ordinary prime $p$ with $p^2\mid2^n+3$ for some $1\le n<p$. There is at most one such $n$ per prime, and it can be found without a discrete logarithm.
+
+For $p\ge5$ define the Fermat quotient $q_p(b)=(b^{p-1}-1)/p\bmod p$. Raising a square hit to the power $p-1$ gives
+$$
+ n q_p(2)\equiv q_p(3)\pmod p.
+$$
+For an ordinary prime this gives one candidate $n$ in $[0,p-1]$. Reject $n=0$ and test the original congruence at the remaining candidate. The tests do not claim that the Fermat-quotient equality alone suffices. Also neither 2 nor 3 divides any positive-row term.
+
+## Exact finite census
+
+Through $20{,}000{,}000$ the only early hit is $(n,p)=(395,937)$, with valuation exactly two. Of the 1,270,605 tested primes $p\ge5$, only 1093 and 3511 are nonordinary, and neither has $q_p(3)=0$. The computation below was cross-checked with an independent exact-integer implementation. It is a finite search on the **prime** variable, not an assertion ruling out larger square divisors of any row.
+
+~~~python
+from math import isqrt
+
+limit = 20_000_000
+prime = bytearray(b"\x01") * (limit + 1)
+prime[0:2] = b"\x00\x00"
+for i in range(2, isqrt(limit) + 1):
+    if prime[i]:
+        prime[i*i:limit+1:i] = bytes((limit - i*i)//i + 1)
+
+ordinary_hits = []
+wieferich, common = [], []
+tested = 0
+for p in range(5, limit + 1, 2):
+    if not prime[p]:
+        continue
+    tested += 1
+    p2 = p*p
+    q2 = (pow(2, p-1, p2) - 1) // p
+    q3 = (pow(3, p-1, p2) - 1) // p
+    if not q2:
+        wieferich.append(p)
+        if not q3:
+            common.append(p)
+        continue
+    n = q3 * pow(q2, -1, p) % p
+    if n and pow(2, n, p2) == p2 - 3:
+        ordinary_hits.append((n, p))
+
+assert tested == 1_270_605
+assert wieferich == [1093, 3511] and common == []
+assert ordinary_hits == [(395, 937)]
+assert (pow(2, 395, 937**3) + 3) % (937**3) == 434 * 937**2
+~~~
+
+## A conditional way this could close the high tail
+
+Let $U(Y)$ count early-hit primes through $Y$. If
+$$
+ \liminf_{Y\to\infty} \frac{U(Y)}{\log Y}=0,
+$$
+a positive upper density of exponents avoids **all ordinary squares**. If, in addition, only finitely many primes are Wieferich to both bases 2 and 3, then a positive upper density of exponents has $2^n+3$ squarefree. Neither hypothesis follows from the census.
+
+Here are the details, including how to preserve the small-prime sieve on a chosen progression. Begin with any fixed modulus $M_0$ and take $n\equiv1\bmod M$. Enlarge $M_0$ to a fixed multiple $M$ such that $\operatorname{ord}_{p^2}(2)\mid M$ for every odd prime $p\mid M$. This closure is finite: new prime factors introduced by the orders are strictly smaller than the odd prime being processed, and after collecting this finite set it suffices to take one least common multiple of $M_0$ and their orders. Thus every prime divisor of $M$ is already square-safe; at odd $p\mid M$ the term is congruent to $5$ modulo $p^2$, and the term is odd.
+
+For ordinary $p$ not dividing $M$, an excluded class has period $p\operatorname{ord}_{p}(2)$. Process the ordinary primes through a fixed threshold $P$ in increasing order. The residue coordinate modulo $p$ is unconstrained by $M$ or by the smaller primes' periods; conditioning on the tame factor $\operatorname{ord}_{p}(2)\mid p-1$ does not affect that coordinate. The relative survival factor is at least $1-1/p$ at each step. Mertens's theorem therefore bounds the finite surviving density from below by $\gg 1/(M\log P)$.
+
+For $P<p\le\kappa X\log X$, the ordinary squares remove at most
+$$
+ X\sum_{p>P}\frac1{p\operatorname{ord}_{p}(2)}+\pi(\kappa X\log X)
+$$
+rows up to $X$. The order tail is $O(P^{-1/3})$ by the dyadic product argument in [the fixed-translate note](chosen-translate-square-divisor-confinement.md). Choose $P$ large (with $M$ fixed), then $\kappa>0$ small, so the sum of these losses is less than the finite surviving density. This leaves $\gg_M X$ rows.
+
+Along a subsequence where $U(Y)=o(\log Y)$ put $X=\lfloor 2\log_2Y\rfloor-1$. Every squared prime on rows up to $X$ is less than $Y$. A remaining ordinary squared prime has $p>\kappa X\log X>X$, so it is early, and each such prime removes at most one row. There are only $o(X)$ of them by hypothesis.
+
+Finally, a nonordinary $p^2$ witness forces $q_p(3)=0$ as well. If the common-Wieferich primes are finite, put all their orders modulo $p^2$ into the starting $M_0$. This removes those primes for the same reason that $2^1+3=5$ is squarefree. A squarefree subsequence here would answer the two base-two families in Erdős #1102 by a fixed positive translate. The high-prime hypothesis remains open.
