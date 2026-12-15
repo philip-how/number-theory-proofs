@@ -211,3 +211,18 @@ $$
 For example the first integrand before integration in $x$ is $2((j+x)^{-2}-(j+2-x)^{-2})$. The second uses $2((j-x)^{-2}-(j+x)^{-2})$. The families are disjoint. Exact rational summation gives $G_1+G_2>0.00880458$.
 
 Consequently in §6 we may instead take $\Delta=1/36+0.02512+0.00880458$. Use scales $(1,0.2178,0.044)$ and $h=0.01945$ in its transfer. Both consecutive scale ratios remain strictly greater than $9/2$ even at their worst allowed endpoints. The same weighted-gap inequality gives $\Delta(1+0.2178+0.044)/4>0.01945$, proving the stated bound.
+
+## 8. Choosing the scales recursively
+
+The same gap argument yields the final bound $1983/100000$ with no fixed list of scales. Fix $r>9/2$ and a small constant $\epsilon>0$. Take the greatest Wieferich prime $q_0\le X$ above $\epsilon X$, then the greatest $q_1\le q_0/r$ above $\epsilon X$, and continue until no such prime exists. Set the final missing $q_{J+1}=0$. If there is no $q_0$, the result is immediate. Write $s=\sum_{i=0}^J q_i/X$ and
+$$
+ g=(1-q_0/X)+\sum_{i=1}^{J+1}(q_{i-1}/r-q_i)/X.
+$$
+These are lengths of disjoint Wieferich-free gaps, except possibly below $\epsilon X$ in the terminal one. Telescoping gives $s=(1-g)/(1-1/r)$.
+
+Use the rank cones attached to the $q_i$ as before. There are at most $O_r(\log(1/\epsilon))$ of them. Their combined weight is at most $1/2$, since consecutive scale ratios are greater than $9/2$ up to the harmless rounding of $q_i/8$. On the outermost gap it is zero except for bounded endpoint effects. On any other gap at most its immediately preceding cone contributes, and its argument is at most $1/r+o(1)<2/9$, so the gap weight is at most $4/9+o(1)$. With the same rational lower value $\Delta=1/36+0.02512+0.00880458$, the ordinary prime count therefore satisfies
+$$
+ \frac12 D_X-\frac1{18}g\ \ge\
+ \frac{\Delta}{8}\frac{1-g}{1-1/r}-O(\epsilon)+o(1).
+$$
+The coefficient of $g$ after rearranging is nonnegative. Let $X$ tend to infinity, then $\epsilon\to0$ and $r\downarrow9/2$. This gives $\liminf D_X\ge 9\Delta/28>0.01983$.
