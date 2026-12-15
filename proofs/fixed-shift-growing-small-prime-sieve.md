@@ -90,3 +90,28 @@ $$
  \Lambda\log Y=O((c_\eta^{1/2}+c_\eta^{2/3})\log X),
 $$
 and the maximum $w_q$ in the double-label case is $O(c_\eta^{1/3})$. Thus $\rho=X^{-o(1)}$ as before, while the accumulated CRT error is $X^{O(c_\eta^{1/2}+c_\eta^{2/3})}$ rather than $X^{o(1)}$. Choose $c_\eta$ small enough that the error after summing over $p\le X^{1/4}$ is negligible and $M\le X^{\eta/2}$ for large $X$. The same argument then gives both fixed-constant claims.
+
+## A prime-exponent version
+
+When $n_0=1$, there is a prime-exponent version for any
+$$
+ Y=o\bigl((\log\log X)^2(\log\log\log X)^2\bigr).
+$$
+There are $X/(\log X)^{1+o(1)}$ prime exponents in $(X/2,X]$ satisfying the small-prime conclusion and avoiding ordinary squares through a cutoff $X/(\log X)^{o(1)}$. The small-prime bound is weaker than for unrestricted integer exponents.
+
+For the small sieve, use the parameters of the integer proof with auxiliary scale $\log X$ in place of $X$. Then $M$ and all CRT products of at most $R+1$ labels are $(\log X)^{o(1)}$, where $R$ is the truncation depth. The number of residue classes in the truncated sum is also $(\log X)^{o(1)}$, by the same bound with $\sum r_q$. Translate the forbidden classes of $k$ into classes of $n\bmod q$; discard the class zero when it occurs, since a prime $n$ under consideration is larger than $Y$. Let $w_q^*$ be the number of remaining forbidden classes divided by $q-1$, and use $\rho^*=\prod_q(1-w_q^*)=(\log X)^{-o(1)}$. The estimates for $\Lambda$ also hold for $\sum_q w_q^*$, up to harmless constants. The anchor progression $n\equiv1\bmod M$ is a reduced class. By the Siegel–Walfisz theorem and Bonferroni, after the small sieve at least a fixed positive multiple of
+$$
+ B_X=\frac{(\pi(X)-\pi(X/2))\rho^*}{\varphi(M)}
+$$
+prime rows survive. The total error is negligible because both the moduli and the numbers of classes are polylogarithmic, and the logarithmic saving in Siegel–Walfisz can be chosen arbitrarily large.
+
+For an eligible ordinary prime $Y<p\le X^{1/5}$, a square hit imposes one class modulo $Q_p=Mps$. If it is not reduced there are no relevant prime rows. Otherwise, apply the upper Bonferroni truncation to the compatible classes as in (2), omitting the constraints with $q\mid s$ after checking compatibility. The combined moduli are $Q_p d$, with $d$ a product of distinct labels coprime to $Q_p$, so they are at most $X^{2/5}(\log X)^{o(1)}$. For a fixed combined modulus $Q$, there are at most $\omega(Q)$ choices of $p$ since $p\mid Q$, and for each choice of $p$, the product $d=Q/Q_p$ is determined. Its residue-class multiplicity is $(\log X)^{o(1)}$. The total weighted prime-counting error over all these moduli and classes is $o(B_X)$ by Bombieri–Vinogradov with sufficiently large logarithmic saving, using the maximum error over reduced classes and over the two interval endpoints.
+
+The main term for a single eligible prime, relative to $B_X$, is
+$$
+ O\left(\frac{s^\zeta}{(p-1)\varphi(s)}\right),
+ \qquad \zeta=O(1/\log y),
+$$
+since $\varphi(M)/\varphi(Mps)\le1/((p-1)\varphi(s))$ and omitting compatible fixed labels inflates the sieve product by at most $s^\zeta$. The eligible-prime count in the integer proof, with $\varphi(s)\gg s/\log\log(3s)$, makes the sum of these main terms $o(B_X)$.
+
+For $p>X^{1/5}$ use the integer progression bound $O(X/(Mps)+1)$; it also bounds the prime rows. The summable eligible weights show that the summed $X/(Mps)$ term is $o(B_X)$. Take $Z=\epsilon X\rho^*/\varphi(M)$ for a sufficiently small fixed $\epsilon>0$. Then the remaining floors through $p\le Z$ remove at most $O(\pi(Z))=O(\epsilon B_X)$ rows, with the finite menu size included in the constant. This proves the asserted joint cutoffs for the surviving prime exponents.
