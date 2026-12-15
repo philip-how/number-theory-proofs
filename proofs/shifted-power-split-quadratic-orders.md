@@ -52,3 +52,28 @@ $$
        =o(X/\log X).
 $$
 The nonreduced classes in that range have no prime rows. For $D>\sqrt X$ use the integer count; its $X$-term is $o(X/\log X)$ and its upper endpoint is $o(X/\log X)$ for the stated prime cutoff. Neither argument removes ordinary primes of fixed tiny order or the Wieferich-prime tail.
+
+## 3. The logarithmic endpoint, higher fixed depths, and fixed \(+3\)
+
+Keeping the $\log\log$ gain in Ford's theorem strengthens §2 and treats every fixed depth $e\ge2$. Write $E=e-1$, $d=2E+1$, $\gamma=3/2-\kappa$. Now $T=p^E t_p$ at an ordinary prime. If $Z=\log D$ and $Z_2=\log\log D$, place the two cutoffs at
+$$
+ D^{2/d}Z^{-2E\kappa/d}Z_2^{-2E\gamma/d}
+ \qquad\text{and}\qquad
+ D^{2/d}Z^{\kappa/d}Z_2^{\gamma/d}.
+$$
+The low wing is bounded by the number of primes below its cutoff. In the high wing, $t_p\le 2D^{1/d}Z^{-E\kappa/d}Z_2^{-E\gamma/d}$; again charge distinct primes to the product of $a^j-1$ through that order. In the middle, use Theorems 1(v) and 6 of Ford with the upper prime cutoff as $x$. His normalized divisor-window parameter is of order $Z_2/Z$, giving a factor $Z^{-\kappa}Z_2^{-\gamma}$ in the proportion. All three wings therefore give
+$$
+ \#\{p\text{ ordinary}: D\le p^E t_p<2D\}
+   \ll_{a,e} D^{2/d} Z^{-1-2E\kappa/d} Z_2^{-2E\gamma/d}.
+$$
+Summing classes as in §2 now excludes ordinary $p^e$ hits from growing lower cutoff $L(X)$ through
+$$
+ X^{d/2}(\log X)^{E\kappa}(\log\log X)^b,\qquad b<E\gamma,
+$$
+on density-one prime rows. On integer rows add $d/2$ to the displayed exponent of $\log X$. This holds for fixed $e$; no uniform claim in $e$ is needed.
+
+For the actual fixed offset $2^n+3$ one can dispense with the growing lower cutoff on a fixed progression. Fix a large $Y$ and choose $L$ a common multiple of the $\varphi(p^e)$ for odd primes $p\le Y$, with no prime factors beyond $Y$ (their least common multiple works). Write $n=Lm$. No prime $p\le Y$ can obstruct at depth $e$: at odd $p\ne2$ the residue is $1+3=4\bmod p^e$, and at $2$ the term is odd. For $p>Y$ at an ordinary hit let $Q_p=\operatorname{ord}_p(-3)$. The exponent class for $m$ has modulus
+$$
+ p^E\operatorname{ord}_p(2^L),
+$$
+because $p\nmid L$, and it lies in one class modulo $p^E Q_p$. The sums $\sum_{p>Y}1/(p^E Q_p)$ and $\sum_{p>Y}1/\varphi(p^E Q_p)$ tend to zero independently of $L$: $Q_p\gg\log p$ by size of $(-3)^{Q_p}-1$, and $p\nmid Q_p$. For $T\le\sqrt M$ on $m\in(M,2M]$, the small-period main terms or Brun–Titchmarsh therefore cost an arbitrarily small proportion once $Y$ is fixed large. For larger $T$ the raw term for each $p$ is at most $LM/T+1$ and the preceding band bound applies; $L$ is fixed. Thus a positive proportion of integer multipliers, and a positive relative proportion of prime multipliers, avoid **all ordinary** $p^e$ with actual order below the respective cutoff in $n$, for any fixed $b<E\gamma$. The prime-power factors at Wieferich primes remain uncontrolled.
