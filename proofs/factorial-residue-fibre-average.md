@@ -59,3 +59,31 @@ Fix a small radius $\delta>0$, less than $1/4$ and less than one third the dista
 For sufficiently large $h,l$, the disks of the reduced $T_h(z)$ and reduced $T_l(z+h)$ are disjoint. Their integer centres are on opposite sides of $-h$. The fixed roots of $P$ are separated from all the shifted centres for large $h$. A shifted root $b-h$ of $P$ is separated from the remaining integer centres: noninteger $b$ by the choice of radius, negative integer $b$ by lying strictly to the left, and nonnegative integer $b$ because that centre was cancelled. Thus the two reduced transfer polynomials have nonzero resultant, with log size $O_P((h+1)(l+1)\log(H+2))$ for $h+l\le H$, by the same root bound and product formula as before. Their leading coefficients are $p$-units for all sufficiently large $p$, so the same resultant valuation argument works after making the first polynomial monic over $\mathbb Z_p$.
 
 Any gap below the fixed threshold for this argument costs $O_P(1)$ consecutive pairs per prime by its bounded-degree transfer polynomial modulo $p$. Each such pair can appear in only two of the consecutive triples. The other short triples are bounded by (1), now with a $P$-dependent constant. This proves the asserted polynomially normalized mean bound.
+
+## Finite menus of rational targets
+
+The short-gap argument also allows the target to vary from row to row and prime to prime within a finite multiplicative menu. Let \(C\subset\mathbb Q^\times\) be finite; in reduced form each label has numerator and denominator of absolute value at most \(Y\ge2\). Put
+\[
+ R=|C/C|,\qquad
+ U=|\{(c_2/c_1,c_3/c_2):c_1,c_2,c_3\in C\}|,
+ \qquad D=C_0\left(1+\frac{\log(2Y)}{\log\log(3Y)}\right)
+\]
+with a sufficiently large absolute \(C_0\) (round \(D\) up to an integer). For each of \(M\) selected primes \(P<p\le2P\), choose a nonzero scale \(u_p\in\mathbb Q_p\). Count \(1\le n<p\) in a common interval of length \(L\le P\) for which
+\(n!\equiv u_p c\pmod{p^e}\) for at least one label \(c\in C\) with \(u_pc\) a \(p\)-adic unit. Fix one witnessing label at every hit. For \(D\le H\le P\), the total count \(I\) satisfies
+\[
+ I\ll M(1+R D^2)+ML/H+
+             \frac{U H^4\log(2H)}{e\log P}. \tag{2}
+\]
+If one also prescribes \(H_n=\sum_{j\le n}1/j\equiv b_p\pmod{p^e}\) at every hit for each prime (as in the [stationary fibre calculation](factorial-stationary-congruences.md)), then
+\[
+ I_{\mathrm{stat}}\ll M(1+R D^2)+ML/H+
+             \frac{R H^3\log(2H)}{e\log P}. \tag{3}
+\]
+When the balancing values \(H\asymp(eML/U)^{1/5}\) and \(H\asymp(eML/R)^{1/4}\) lie in the allowed range, the main terms are respectively
+\((ML)^{4/5}(U/e)^{1/5}\) and \((ML)^{3/4}(R/e)^{1/4}\). For a menu of \(m\) successive powers of a fixed rational number the menu factors are at most \(O(m^{2/5})\) and \(O(m^{1/4})\), because \(R\le 2m-1\) and \(U\le R^2\).
+
+For the proof, two hits with gap \(h\) and labels \(c,c'\) impose \(P_h(n)=c'/c\pmod{p^e}\). Write this ratio in reduced form \(b/q\), with \(q>0\). Its height is at most \(Y^2\), and both \(b,q\) are units at the prime of an authentic hit. For each \(h<D\) the degree of \(qP_h-b\) bounds the number of preceding hit indices for the ratio by \(h\); summed over all such gaps and ratios this costs \(O(R D^2)\) per prime.
+
+For \(h\ge D\), \(qP_h-b\) has one simple root in each disk of radius \(1/4\) centred at \(-1,\ldots,-h\). On each disk boundary, every factor has modulus at least \(1/4\), and at least \(h/2-O(1)\) factors have modulus \(\gg h\). Thus \(|P_h(z)|>Y^2\) there when \(C_0\) is large, and Rouché gives the assertion. In a consecutive triple with gaps \(h,l\ge D\), the root disks for the first transfer polynomial and the translated second are disjoint. Hence their resultant is nonzero. For \(h+l\le H\) its logarithmic size is \(O(hl\log(2H))\): the root-distance factor has this bound, and the leading coefficients cost \(O((h+l)\log(2Y))\), absorbed using \(\log(2Y)\ll D\log(2D)\). Normalize the leading coefficients over \(\mathbb Z_p\) and apply the evaluation argument from (1) to charge \(e\) in the resultant valuation per preceding residue. Summing over the \(U\) ordered ratio pairs gives the last term of (2). Long triples are counted as before by their total span; each consecutive gap below \(D\) occurs in at most two consecutive triples. This gives the other terms of (2).
+
+For (3), the additional harmonic equality gives \(P_h'(n)=0\pmod{p^e}\). At \(h\ge D\), the transfer polynomial has nonzero discriminant by separability above, of logarithmic size \(O(h^2\log(2H))\), including its leading coefficient. A charged root costs \(e\) in its valuation, by evaluation against the derivative. Sum over \(R\) ratios and \(h\le H\), and account for short and long consecutive pairs as before. These estimates still allow isolated prime-square witnesses; the freedom to choose labels at each row does not turn a joint incidence bound into an exclusion of singletons.
