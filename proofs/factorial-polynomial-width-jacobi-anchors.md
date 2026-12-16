@@ -14,7 +14,7 @@ with integer \(s\) and prime \(X<p\le2X\) for which the nominal anchor is integr
 \]
 The same holds for a fixed finite menu of such polynomials and anchors. In particular the whole signed window \(|s|\le n^{1/4-\varepsilon}\) is free of these primes for a density-one set of rows. The result excludes the underlying primes, so it bounds actual square contacts as well, without any assumption about Wilson quotients. It does not count generic square contacts away from the six anchors.
 
-This extends the offset windows in the [classical-coefficient Jacobi tests](factorial-cubic-quartic-sextic-anchors.md) and the [earlier polynomial-shift tests](factorial-polynomial-jacobi-anchor-repulsion.md). The useful change is to sum over one bounded norm coordinate **before** bounding prime divisors of the marker. The marker itself need not be smaller than \(p\).
+This extends the offset windows in the [classical-coefficient Jacobi tests](factorial-cubic-quartic-sextic-anchors.md) and the [earlier polynomial-shift tests](factorial-polynomial-jacobi-anchor-repulsion.md). The useful change is to sum over one bounded norm coordinate **before** bounding prime divisors of the marker. The marker itself need not be smaller than \(p\). The [general rational-width theorem](factorial-polynomial-width-prime-gaps.md) already reaches wider density-one windows for bounded constant shifts; the gain here is a power-saving incidence count without its first-hit \(X/\log X\) term, and it also applies to fixed polynomial shifts.
 
 ## Lower anchors
 
