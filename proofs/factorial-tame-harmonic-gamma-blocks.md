@@ -65,6 +65,17 @@ There is also uniform mixing on many **restricted** sets of block indices. For \
 \]
 even with bounded complex row weights and any added digit depending only on \(n\). To prove it, split \(u\bmod p^s\) as \(a+p^{s-1}t\), and let \(w_{a,t}\) count the lifts from \(U\). The analytic digit there is \(L_n(a)/p+p^{s-1}t(H_n-W_p)\bmod p^s\). For each \(a\), Cauchy–Schwarz over the harmonic fibers, followed by Parseval on \(t\bmod p\), bounds the inner sum by \(\sqrt{p E_H}\,(\sum_t w_{a,t}^2)^{1/2}\). There are \(p^{s-1}\) choices of \(a\), and \(\sum w^2\le p^{m-s}T\). This gives the bound. For any fixed \(m\), restricting to prime block indices \(u<p^m\) leaves power-saving coarse discrepancy.
 
+The critical normal form also counts lifts exactly. Write \(M=J-2\ge1\), with target \(y\) for \(G=L_n/p^2\bmod p^M\), and put \(\Delta=y-G(u_0)\). A simple root modulo \(p\) supplies \(p\) representatives modulo \(p^{J-1}\). On the critical disk \(a w^2=\Delta\), \(w\in p\mathbb Z_p\); it gives \(p^{1+\lfloor M/2\rfloor}\) representatives if \(\Delta=0\bmod p^M\). Otherwise it gives \(2p^{1+\ell/2}\) representatives precisely when \(\ell=v_p(\Delta)<M\) is even and at least two, and \(\Delta/(a p^\ell)\) is a square unit. The other cases give zero. When \(B=C=0\bmod p\) and \(p\ge7\), the next polynomial is
+\[
+ L_n(u)/p^3\equiv
+ \left(\frac{H_n-W_p-pW_p^2/2}{p^2}-\frac{W_p^3}{3}
+       +\frac{H_{p-1}^{(2)}}{6p}\right)u
+ -\frac{H_n^{(2)}}{2p}u^2+
+ \left(\frac{H_n^{(3)}}3-\frac{H_{p-1}^{(2)}}{6p}\right)u^3
+ \pmod p.
+\]
+Indeed pairing \(j\) and \(p-j\) gives \(H_{p-1}^{(1)}/p^2\equiv-H_{p-1}^{(2)}/(2p)\), and the block polynomials combine as \(S_1+S_2=(u^3-u)/3\). There is no nondegeneracy assertion for this cubic.
+
 ## Why this does not control the actual factorial phase
 
 In the complementary square problem the required label is exactly
@@ -74,4 +85,4 @@ In the complementary square problem the required label is exactly
 \]
 and one must still test \(q_p(n!)=q_p(c)\) at that label. Indeed \(q_p(n!)+q_p((p-1-n)!)=W_p-H_n\) by Wilson reflection. Neither the joint discrepancy nor the exact energy bound decides the labeled singleton. The \(p\)-free block law gives all \(p\)-adic digits only **as \(u\) varies**, while the actual row for a prime \(p>n\) always has \(u=0\).
 
-One striking example is the positive midpoint or adjacent-midpoint branch for \(p\equiv3\bmod4\). Put \(n_0=(p-1)/2\) and \(\sigma=n_0!\bmod p\in\{\pm1\}\). If \(\sigma=-1\), the positive target is \(-1\) at \(n=n_0\); if \(\sigma=1\), it is \(-2\) at \(n=n_0-1\). The analytic signed product reaches the target exactly at \(u=-1/2\), by the reflection and functional equations of [Morita's \(p\)-adic gamma function](https://doi.org/10.15083/00039492): \(\Gamma_p(1/2)=\sigma\) and \(\Gamma_p(-1/2)=2\sigma\), and the block product equals \((-1)^{n+1}\Gamma_p(n+1+pu)\). Whenever the branch is unramified this is the unique root modulo \(p^{J-1}\) at **every** depth. It is never the actual index \(u=0\). Thus even exact all-depth lifts at other block indices leave the fixed-shift question unresolved.
+One striking example is the positive midpoint or adjacent-midpoint branch for \(p\equiv3\bmod4\). Put \(n_0=(p-1)/2\) and \(\sigma=n_0!\bmod p\in\{\pm1\}\). If \(\sigma=-1\), the positive target is \(-1\) at \(n=n_0\); if \(\sigma=1\), it is \(-2\) at \(n=n_0-1\). The analytic signed product reaches the target exactly at \(u=-1/2\), by the reflection and functional equations of [Morita's \(p\)-adic gamma function](https://doi.org/10.15083/00039754): \(\Gamma_p(1/2)=\sigma\) and \(\Gamma_p(-1/2)=2\sigma\), and the block product equals \((-1)^{n+1}\Gamma_p(n+1+pu)\). Whenever the branch is unramified this is the unique root modulo \(p^{J-1}\) at **every** depth. It is never the actual index \(u=0\). Thus even exact all-depth lifts at other block indices leave the fixed-shift question unresolved.
