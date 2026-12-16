@@ -80,3 +80,33 @@ For an individual tame hit at sixths with fixed offset and shift one already get
 These local equations restrict actual candidates but do not bound the prime squares at other positions. In particular they do not prove either fixed-shift property in Erdős #1102.
 
 As an arithmetic check, exact modular arithmetic through (p=2900) verified 613 anchor identities, 310 tame lower lift comparisons, and 34 reflected lift comparisons for small offsets and shifts. These checks are not used in the proofs.
+
+## Asymmetric third windows and sparse quarter contacts
+
+At thirds one can take the positive-offset window twice as wide as the negative-offset window in the preceding classification. For \(p\asymp X\), take
+\[
+ -(1/6-\epsilon)\frac{\log X}{\log\log X}
+ \ \le s\le\
+ (1/3-\epsilon)\frac{\log X}{\log\log X}.
+\]
+For \(s\ge0\), write \(U_s=\prod_{j=1}^s(3j-1)\), so \(\gamma_s(0)=U_s/3^s\). For any fixed nonzero rational lower shift \(c\), the tame numerator, up to fixed denominator clearing, is \(A(-c)^3 3^{3s}-U_s^3\). Its trace term has size \(X^{1/2+o(1)}\) and its other term is \(X^{1-3\epsilon+o(1)}\). Thus the congruence is an integer equality, as it is in the smaller negative-offset window already proved. In either direction \(K=0\) and \(v_3(c)+s=0\) at a contact. An integer lower shift therefore has no new positive-offset contacts; the only lower possibilities are still \((s,c)=(0,-1),(-1,3)\).
+
+For the reflected row \(2r-s\) at integer shift \(c_+\), \(r\) is even and the effective lower shift is \(c=(-1)^{s+1}/c_+\). Hence \(s=v_3(c_+)\ge0\), and the trace is necessarily
+\[
+ A=\left((-1)^s(c_+/3^s)U_s\right)^3.
+\]
+These are necessary tame tests; the trace must in particular satisfy \(A\equiv1\bmod3\). A fixed \(c_+\) fixes both \(s\) and \(A\), giving \(O_{c_+}(\sqrt X)\) candidates. Upon actual tame divisibility its exact square gate is \(W-H_r=-A^{-2}/2+3S\). No reflected pair in this asymmetric window can be a square hit on both sides, since such a pair forces \(C=0\) but here \(C=A^{-2}\).
+
+At quarters, fix a nonzero **integer lower shift** and let \(0\le s\le\alpha\log X/\log\log X\) for fixed \(\alpha<1/2\). Across all these offsets, the number of tame contacts with \(p\asymp X\) is
+\[
+ \ll_{c,\alpha,\epsilon} X^{\max(0,4\alpha-1)+\epsilon}.
+\]
+In particular it is \(X^{o(1)}\) at and below \(\alpha=1/4\), in the sense of an upper bound \(O_\epsilon(X^\epsilon)\) for each \(\epsilon>0\).
+
+Indeed write \(-c/\gamma_s(0)=u/v\) in lowest terms. Here \(|u|\le |c|4^s=X^{o(1)}\) and \(v\) is odd, with \(v\le \prod_{j=1}^s(4j-1)=X^{\alpha+o(1)}\). A tame contact implies \(4u^4a^2+v^4=k p\), where \(p=a^2+b^2\) and \(k=O(X^{\max(0,4\alpha-1)+o(1)})\). Write \(D_1=4u^4-k\). The case \(D_1=0\) would give \(4u^4 b^2=v^4\), impossible by oddness. Otherwise
+\[
+ (D_1a)^2-D_1 k\, b^2=-D_1 v^4.
+\]
+For fixed \(s,k\) this has \(X^{o(1)}\) solutions with \(p\asymp X\), uniformly in these parameters. If \(D_1 k\) is a square, factor the left side; the nonzero right side has polynomially bounded magnitude. Otherwise embed the solution as an algebraic integer in a quadratic field. Its principal ideal divides the ideal of the nonzero rational norm. The number of possible ideals is at most a fixed power of the divisor count of the norm, hence \(X^{o(1)}\) uniformly. Generators of the same ideal differ by a unit. In a real quadratic field the least positive regulator is bounded absolutely away from zero, and the allowable embeddings lie in an interval of ratio \(X^{O(1)}\), using the nonzero norm and the polynomially bounded conjugate. This costs \(O(\log X)\) generators. In an imaginary quadratic field there are at most six. Sum over \(s,k\).
+
+There is also a larger no-pair window at quarters. Suppose both reflected rows at offset \(s\) are actual square hits for fixed integer shifts. Their tame reflection forces both shifts to have absolute value one, and the simultaneous square gate gives \(K\equiv2u^4\bmod p\). For positive offsets \(s\le(1/2-\epsilon)\log X/\log\log X\), the bounds just used make both \(K=(4u^4a^2+v^4)/p\) and \(2u^4\) less than \(p\), so \(K=2u^4\). This would give \(2u^4(b^2-a^2)=v^4\), impossible for odd \(v\). For \(s=-t<0\) with \(t\le(1/4-\epsilon)\log X/\log\log X\), one instead has \(|u|=\prod_{i=0}^{t-1}(4i+1)\) and \(v=4^t\), again making \(K,2u^4<p\). The same equality forces \(|u|=1\) by coprimality, hence \(t=1\). Then \(b^2-a^2=128\) has only finitely many solutions. This excludes every such reflected square pair for sufficiently large \(p\).
