@@ -47,3 +47,19 @@ shifts. For each \(p>n/2\) the congruences for \(c\) and \(n!+c\) each occupy at
 shifts (with \(2\le N\le M\)). In particular, when \(N\to\infty,\ \log M\sim\log N,\ M!\le X^{2-\delta}\) for fixed \(\delta>0\), the fractions of shifts giving all squarefree rows and no squarefree rows tend to \(6/\pi^2\) and \(1-6/\pi^2\), respectively.
 
 These are moving-shift averages. The graph bound does not prove divergence of the full residue-weight sum over the primes, and none of these statements determines infinitely many squarefree values for a single fixed shift. For \(p\le n<2p\), the extra congruences involve only shifts divisible by \(p\), so that window alone does not supply unbounded prime witnesses to a fixed nonzero shift.
+
+
+## Extension using the short-interval squarefree theorem
+
+Put \(\theta_0=1/5-2/90935\). For any fixed \(1\le\kappa<1/\theta_0\), allow the \(X\) shifts to run through \((C_0,C_0+X]\), where \(C_0\ge0\) and \(C_0+M!\le X^\kappa\). Then the all-row disagreement bound improves to
+\[
+ O_\kappa\!\left(X\left(\log\frac{\log M}{\log N}+\frac1{N\log N}\right)
+                   +M X^{1-\eta_\kappa}\right)
+\]
+for some \(\eta_\kappa>0\). This replaces the elementary factorial-size threshold near \(X^2\) by any fixed power below \(X^{5.0005499\ldots}\).
+
+Indeed, choose a fixed \(\theta=\theta_0+\varepsilon\), \(0<\varepsilon\le1/90935\), with \(\kappa\theta<1\). [Pandey's explicit short-interval estimate](https://arxiv.org/abs/2608.06682) gives a power-saving squarefree count at length \(y^\theta\) starting at \(y\). Uniformly for \(0\le y\le X^\kappa\), the squarefree count in \((y,y+X]\) is \(X/\zeta(2)+O_\kappa(X^{1-\eta})\) for some \(\eta>0\). If \(y\le X\), use the ordinary squarefree count with square-root error. Otherwise tile by successive half-open intervals of length \(z^\theta\), with starting points \(z\ge y>X\); the total power-saving error is \(O(X^{1-\varepsilon/10^{25}})\). The switch to half-open endpoints costs \(O(X^{1-\theta})\), and the final remainder is \(O(X^{\kappa\theta})\).
+
+On row \(n\), the small-prime squarefree tests \(p\le n/2\) for \(c\) and \(n!+c\) are the same. Their common passing count is \(T_n=X\prod_{p\le n/2}(1-p^{-2})+O(\prod_{p\le n/2}p^2)\), exactly by periodic counting. The last error is \(e^{O(n)}=X^{o(1)}\) uniformly here since \(M=O_\kappa(\log X/\log\log X)\). Each of the two true squarefree sets is contained in the passing set, so their symmetric difference has size at most \(2T_n\) minus the sum of the two true squarefree counts. The Euler-product tail through \(n/2\) is \(O(1/(n\log n))\); use the uniform interval counts at \(C_0\) and \(C_0+n!\) and sum over the rows.
+
+For example take \(C_0=0\), \(M=\lfloor\kappa'\log X/\log\log X\rfloor\) for \(1\le\kappa'<\kappa\), and \(N=\lfloor M\exp(-\sqrt{\log M})\rfloor\). Then almost every shift agrees with each row, the all-squarefree fraction tends to \(6/\pi^2\), and the no-squarefree fraction tends to \(1-6/\pi^2\). This remains an average over changing shifts.
