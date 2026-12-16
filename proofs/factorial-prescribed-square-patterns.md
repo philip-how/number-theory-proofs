@@ -42,3 +42,34 @@ If every row is marked and other square divisors are allowed, there is no need t
 Let \(B\) be a fixed finite set of integers, with \(\nu_B(\ell)=|\{b\bmod\ell^2:b\in B\}|<\ell^2\) for every prime \(\ell\). There is a common \(c\) for which all \(c+b\) are squarefree and all \(K|B|\) entries \(n!+c+b\) follow an arbitrary prescribed binary pattern, with exactly one squared prime to valuation two at each designated nonsquarefree entry. The witness primes are distinct. The uniform bound is \(\log c\le ((16/3)|B|+o(1))K\log K\). For instance \(B=\{-1,0,1\}\) makes the two neighboring translates available simultaneously, and one can omit the factorial pattern for \(b=0\) if only \(c\) itself is required to be squarefree.
 
 Choose the witness for a bad entry \(n!+c+b\) to avoid dividing the difference between its constant \(n!+b\) and any other constant in the factorial table or in \(B\) itself. All these constants are distinct for large \(K\). There are \(O_B(K)\) differences of logarithmic size \(O_B(K\log K)\); the same prime pool is therefore sufficient. Apply the one-form sieve to \(c+b\), to all good entries, and to the divided bad entries. Every marginal small-prime condition for an entry with offset \(b\) is exactly \(\ell^2\nmid c+b\) for \(\ell\le K/2\). The intersection of all the small conditions has density \(\prod_{\ell\le K/2}(1-\nu_B(\ell)/\ell^2)\) in the progression, with an inclusion–exclusion error at most \((1+|B|)^{\pi(K/2)}\). A failure of a marginal condition at a large prime within this intersection is bounded by the difference between *its own* small-sieved and fully sieved counts. Summing those differences over \(O_B(K)\) forms, and excluding higher valuations on the marked witnesses, still costs \(o(L)\). The limiting fraction is the positive convergent product \(\prod_\ell (1-\nu_B(\ell)/\ell^2)\).
+
+## Smaller shifts when few rows are marked
+
+Let \(b\) be the number of marked rows and \(F=(2K)!\). The same witness construction gives an elementary alternative bound
+\[
+ c\le K^{O(1)}2^{O(b)}\max\{q F^{1/3},q^{3/2}\},
+ \qquad \log q\le (4+o(1))b\log K .
+\]
+In particular if \(b=o(K)\), one can take \(\log c\le(2/3+o(1))K\log K\). This improves the height in the sparse-mark regime. It does not improve the uniform bound for every pattern.
+
+Use the same normalized forms in \((C,2C]\), with interval \((x,x+V]\), modulus \(m\) and unit residue \(u_0\); here \(x\ge V\), \(V/m=L=C/q\), and \(x+V\le F+2C\). Put \(z=(F+2C)^{1/3}\). Once the common small squares up to \(K/2\) are removed, primes up to \(z\) cause at most \(L\sum_{p>K/2}p^{-2}+O(z)\) losses per form: primes dividing \(m\) give none and the others give one progression each. For primes \(p>z\), write the value as \(d p^2\), so \(d\le 2x/z^2\). The unit residue forces \(d\) and \(p\) to be coprime to \(m\); for fixed \(d\) there are at most \(2^b\) classes of \(p\bmod m\) solving \(d p^2\equiv u_0\bmod m\). The admissible real interval for \(p\) has length at most \(V/\sqrt{xd}\). Consequently this tail costs at most
+\[
+ O\!\left(2^b\left(\frac{V}{m z}+\frac{x}{z^2}\right)\right)
+ \ =\ O\!\left(2^b(L/z+z)\right).
+\]
+Take \(C=\lceil K^6 2^{2b}\max(qF^{1/3},q^{3/2})\rceil\). With this choice \(K2^b z=o(L)\), by bounding \(z\ll F^{1/3}+C^{1/3}\) and using the two terms in the maximum for the two contributions. Also \(K 2^b/z=o(1)\) because \(b\le K\) and \(F^{1/3}\) grows faster than any fixed exponential in \(K\). Thus the union of large-square failures over the \(K+1\) marginal forms has size \(o(L)\), and the higher-valuation exclusions and small-prime count proceed as before.
+
+## A finite example
+
+For the eight rows \(9,\ldots,16\), the squarefree shift \(c=59815497953=53\cdot101\cdot11174201\) marks precisely rows \(9,11,14,16\). Their only squared primes are \(17,19,23,29\), respectively, each to exact valuation two:
+
+| \(n\) | Prime factorization of \(n!+c\) |
+| --- | --- |
+| 9 | \(17^2\cdot43\cdot173\cdot27823\) |
+| 10 | \(181\cdot330492413\) |
+| 11 | \(19^2\cdot131\cdot229\cdot5527\) |
+| 12 | \(37\cdot127\cdot12831347\) |
+| 13 | \(757\cdot87242429\) |
+| 14 | \(23^2\cdot2731\cdot101747\) |
+| 15 | \(571\cdot2394903443\) |
+| 16 | \(29^2\cdot32533\cdot766901\) |
