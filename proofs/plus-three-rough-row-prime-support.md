@@ -36,3 +36,27 @@ Indeed \(q^s\le e\), and for large \(B\) the ratio \(q^{s-1}\) stays uniformly b
 Call \(p\ge5\) ordinary if \(2^{p-1}\not\equiv1\bmod p^2\). Then \(\operatorname{ord}_{p^2}(2)=pd\). For \(p>B\) we have \(p\nmid M\), so an ordinary prime square has frequency at most \(1/(pm)+O(M/X)\) on the sampled rows, and only primes with a first-level hit class can contribute. The main terms total \(O(1/B)\), because each is at most \(1/\log B\) times the corresponding term in the log-weighted bound just proved. For primes \(p\le Y\), the endpoints cost \(O((M/X)\pi(Y))\). Hence a fraction \(1-o(1)\) of the sampled rows avoids **ordinary** prime squares through any \(Y=o((X/M)\log(X/M))\). This does not control primes above the stated cutoff, nor common base-2/base-3 Wieferich primes at square depth.
 
 References: [Montgomery–Vaughan, *The large sieve*](https://doi.org/10.1112/S0025579300004708) for Brun–Titchmarsh; [Pappalardi, *On the Order of Finitely Generated Subgroups of \(\mathbb Q^*\) (mod \(p\))*](https://www.sciencedirect.com/science/article/pii/S0022314X9690044X) for the general rank context.
+
+## Large ordinary square divisors with short rank relations
+
+A separate argument controls some actual square divisors above the size of the exponent. Fix \(n\in[X/2,X]\), let \(p>X\) be ordinary with \(p^2\mid A_n\), and write \(d=\operatorname{ord}_p(2)\). Each such \(p\) can be assigned to at most one \(n\) in this interval, since its square-depth hit class has period \(pd>X\). The following bounds control the number of affected rows by controlling candidate primes.
+
+1. **Short rational relations with the order.** For integers \(1\le a\le A\), \(b\in\mathbb Z\) and \(u=an-bd\) with \(|u|\le H\), the prime divides the nonzero numerator of \(2^u-(-3)^a\). Its log magnitude is \(O(a+|u|+1)\). Multiplying over the \(O(A(H+1))\) possibilities for \((a,u)\) shows that the number of rows with such a square divisor is
+   \[
+   O\!\left(\frac{A(H+1)(A+H+1)}{\log X}\right).
+   \]
+   There is no upper restriction on \(p\) in this bound.
+
+2. **Short rational relations with the prime.** Suppose \(bp=an+c\) with \(1\le b\le B_0\), \(a\ge1\), \(|c|\le H\), and \(p\le P\). Writing \(Q_p(2)=(2^{p-1}-1)/p\), the true square hit gives, for the indicated rational number with denominator prime to \(p\),
+   \[
+   2^{c-b}(-3)^a-1\equiv b p Q_p(2)\pmod{p^2}.
+   \]
+   This follows by comparing \(2^{an+c}\) with \(2^{bp}=2^b(1+pQ_p(2))^b\). In particular \(p\) divides the nonzero numerator on the left and, if \(b<p\), divides it exactly once. With \(A=\lceil2(B_0P+H)/X\rceil\), these numerators run over at most \(A(2H+B_0+1)\) choices, each of log magnitude \(O(A+H+B_0+1)\). Thus they account for
+   \[
+   O\!\left(\frac{A(H+B_0+1)(A+H+B_0+1)}{\log X}\right)
+   \]
+   rows. In particular for bounded \(B_0,H\) and \(P=o(X^{3/2})\), this excludes all such squares on all but \(o(X/\log X)\) rows, including on a relative density-one set of prime-exponent rows.
+
+3. **Large drops of order.** At any hit \(\operatorname{ord}_p(-3)=d/\gcd(n,d)\). If \(\gcd(n,d)\ge G\) and \(p\le P\), then \(p\) divides the product of the nonzero integers \((-3)^e-1\) for \(1\le e\le P/G\). Its log magnitude is \(O((P/G)^2)\) when the range is nonempty. Such primes therefore account for \(O((P/G)^2/\log X)\) rows. For prime \(n=r\) and \(P=o(X^{3/2})\), this removes the branch \(r\mid d\) on a relative density-one set; it does not remove the equal-order branch \(r\nmid d\).
+
+These three bounds constrain structured witnesses, not generic large square divisors.
