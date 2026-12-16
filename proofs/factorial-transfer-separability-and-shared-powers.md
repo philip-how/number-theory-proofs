@@ -53,3 +53,21 @@ This exact cancellation is only a necessary condition for a shared witness, not 
 * More generally at fixed \(h\ge3\), common \(p^k\) with \(k\ge h-1\) have a power-saving count unconditionally. A simple factor of degree \(h\) at exponent \(h-1\) is the Reuss range. When degree equals exponent \(\ge3\), the cofactor is bounded and \(F(n)=b p^{\deg F}\) gives finitely many integer solutions for each fixed \(b\) by Siegel on the corresponding smooth positive-genus curve. Smaller degrees are too small; the degree-two boundary is the preceding Pell argument. A repeated factor has degree at most two by the critical-value analysis. It reduces to that Pell case or is too small, since \(k\ge h-1\) and the odd gap three is separable.
 
 These estimates do not show that either shifted factorial in a pair is itself squarefree.
+
+## Eventual irreducibility and denominator constraints
+
+Write \(\lambda=u/v\) reduced with \(v>0\). In fact \(vP_h-u\) is **irreducible** for all sufficiently large \(h\), with a cutoff depending only on \(|u|\), not on \(v\). This is a consecutive-root variant of the [classical Schur and Pólya irreducibility arguments](https://link.springer.com/content/pdf/10.1007/s00605-010-0241-9.pdf).
+
+Suppose it factors over \(\mathbb Q\). It is primitive, so take an integer factor \(G\) of degree \(d\le h/2\) and positive leading coefficient \(\alpha\mid v\). At each \(a_i=-i\), \(G(a_i)\) is a nonzero integer divisor of \(u\). For every complex root \(\rho\) of \(G\), \(P_h(\rho)=u/v\). Therefore
+\[
+ \left|\prod_{i=1}^hG(a_i)\right|=\alpha^h(|u|/v)^d.
+\]
+The left side is coprime to \(v\), and \(\alpha\mid v\), so \(\alpha^h=v^d\) exactly. In particular a prime exponent in \(v\) coprime to \(h\) forbids reducibility at once.
+
+Delete from \(\{a_i\}\) one nearest integer to the real part of each of the \(d\) roots. At least \(M=h-d\) integers remain (or more if deletions coincide). For each root, the first remaining distance is at least \(1/2\), and the \(j\)-th distance is at least \((j-1)/2\), since a real interval of length \(2R\) contains at most \(2R+1\) distinct integers. Thus the product of distances over the retained set is at least \(2^{-M}(M-1)!\), using the actual retained count for \(M\). Multiply this over the roots; the deleted \(G(a_i)\) are nonzero integers of absolute value at least one. The resultant identity gives
+\[
+ |u|\ge 2^{-M}(M-1)!,\qquad M\ge h/2.
+\]
+This is an explicit irreducibility criterion, and for large \(|u|\) reducibility requires \(h\le(2+o(1))\log |u|/\log\log |u|\).
+
+For \(|u|=1\) there is an exact list. In a factorization \(vP_h-u=GH\) as above, \(G(a_i)=\pm1\), so \(G^2-1\) has all \(h\) roots and \(2d\ge h\). Thus \(2d=h\), \(G^2-1=\alpha^2P_h\), and \(H(a_i)=-uG(a_i)\) at all these points, giving \(H=-uG\). Comparing leading coefficients forces \(u=-1\) and \(v=\alpha^2\). The two groups of integers where \(G=1\) and \(G=-1\) each have size \(d\) and are the full roots of \(G-1,G+1\), respectively. For opposite-group points \(a,b\), evaluating \(G-1\) or \(G+1\) gives \(|a-b|\le2/\alpha\). If the extremes are in opposite groups, their distance is at most 2; if they are in the same group, either group-opposite point lies within 2 of both extremes. Hence \(h\le4\). The only cases are \((h,v)=(2,4)\), giving \((2T+3)^2\), and \((4,1)\), giving the known quartic square. The \(\lambda=\pm1\) classification therefore also follows from a factorization argument; the critical-point argument above gives the additional separability restrictions at general rational levels.
