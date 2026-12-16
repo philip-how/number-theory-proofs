@@ -79,3 +79,7 @@ For the lower bound it suffices to consider the nearest powers, with \(|A|=|y^h-
        +(\tau+1/h)\log g-\vartheta(n)-O_\varepsilon(1).
 \]
 Let \(\tau\to0\) after the large-\(n\) limit. The matching upper bound follows from the spacing of consecutive \(h\)-th powers near \(F\). Thus the arbitrary-shift exponent \(1/2\) for excluding negligible squarefree kernels cannot be improved: an \(A=O(\sqrt{F})\) chosen using the next square makes \(Z\) a square.
+
+## A simple large prime private to each row in a short block
+
+Fix a finite set of nonzero shifts and a block of \(H=o(\sqrt N)\) consecutive indices near \(N\). Every term \(n!+c\) in the corresponding list has a valuation-one prime \(p\ge(1-o(1))n\log n\) dividing no other term in that entire list. For two distinct rows and \(m>n\), a shared prime divides \(d-c(m!/n!)\). For fixed shifts this integer is nonzero for large \(N\), and has logarithmic magnitude \(O((m-n)\log N+1)\); at equal indices use the nonzero difference of shifts. Therefore the total logarithmic mass of primes shared by a single term with any other is \(O(H^2\log N)=o(n\log n)\), uniformly in the block. Subtract it from the valuation-one mass proved above and apply the prime number theorem. This supplements the [exact-once prime matching](factorial-exact-once-matchings.md): in the shorter range each chosen prime is absent from every other term, not merely distinct from the other assigned primes.
