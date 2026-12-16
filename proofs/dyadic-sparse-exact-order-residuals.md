@@ -78,3 +78,25 @@ The same norm proof works for \(B+A P(b_1,\ldots,b_K)\equiv0\bmod q\), where \(P
 For example, if the normalized residual of a prime \(p\ge\exp(\delta d)\) is a product of \(k\) factors \(2^{u_i}\pm1\), use \(P=\prod_i(X_i\pm1)\), so \(K=m=k\) and \(\|P\|_1=2^k\). Taking \(Q\) of order \(k\) with a sufficiently large constant depending on \(s,\delta\), the second term is at most \(\delta d/2\). For \(k\le\log d\), the first term then forces \(k\log(2k)\gg_{s,\delta}\log d\); for \(k>\log d\) the same conclusion holds directly. Hence such a product needs \(\gg_{s,\delta}\log d/\log\log d\) factors.
 
 A direct consequence of the one-block estimate concerns a square witness \(p^2\mid 2^{2^s}+1\). Write \(p-1=2^t k\) with \(k\) odd. Here \(k>1\): otherwise primality makes \(p\) a Fermat number, and pairwise coprimality of the Fermat numbers would give \(p=2^{2^s}+1\), which cannot be its own square divisor. Thus at \(\log p\ge\delta 2^s\), the one-block bound forces \(\log k\gg_\delta 2^s\). The odd part of the predecessor cannot be subexponential on this scale. For related effective restrictions on individual odd multipliers by a different method, see [Fernando, *Morehead-like restrictions on Fermat divisors*](https://ravif.web.illinois.edu/fermat_divisors.pdf).
+
+
+## A polynomial bound in logarithmic neighborhoods of rational grids
+
+The previous norm bound can be sharpened when the bit positions of the residual are already known to follow a short rational grid. Fix a color \(s\ge0\) and a constant \(C>0\), and let \(d>1\) be odd. Suppose
+\[
+ k=\sum_{j=1}^J a_j2^{u_j},\qquad
+ |u_j-v_j d/h|\le H,\quad 0\le v_j\le Ch,\quad |a_j|\le B ,
+\]
+where \(u_j,v_j,a_j\) are integers. Then
+\[
+ \log p\ \ll_{s,C}\ h(1+H+\log(2dBJ)).
+\]
+For fixed grid denominator and polynomially bounded coefficients and term count, this gives \(p\le d^{O(1)}\) when the positions are within \(O(\log d)\) of the grid. In particular it excludes every exponentially large prime in those moving families at first-power divisibility, not only Wieferich squares.
+
+Let \(\alpha=2^{1/h}\), \(E=\mathbb Q(\alpha)\), and use the monic \(G(U)=U^{2^s h}+1\) and the polynomial
+\[
+ F(U)=1+2^{s+1}d\sum_j a_j\alpha^{h u_j-v_j d}U^{v_j}.
+\]
+At \(U=\alpha^d\) their values are \(2^{2^s d}+1\) and \(p\). Their resultant \(R\) is nonzero: at any prime ideal above an odd prime dividing \(d\), the coefficients of \(F\) are integral and \(F\) reduces to 1, so the resultant reduces to 1. Clearing \(F\) by the scalar \(2^{\lceil H\rceil}\) makes it integral everywhere, since the nontrivial exponents of \(\alpha\) have absolute value at most \(hH\). The resultant of the cleared \(F\) and \(G\) is divisible by \(p\) in \(\mathcal O_E\): the usual integral resultant identity evaluated at the algebraic integer \(\alpha^d\) has both terms divisible by the rational integer \(p\). Its nonzero norm therefore has magnitude at least \(p^{[E:\mathbb Q]}\). At every complex embedding the roots of \(G\) have modulus one, while the coefficients of the cleared \(F\) have total absolute value at most \(2^{\lceil H\rceil}(1+2^{s+1}dJB2^H)\). Multiplying over the \(2^s h\) roots and the embeddings gives the asserted bound.
+
+The convention \(u_j=v_j\lfloor d/h\rfloor+w_j\), \(|w_j|\le H\), is covered by replacing \(H\) above by \(H+C(d\bmod h)\). For a fixed \(h\) this costs only \(O(1)\).
