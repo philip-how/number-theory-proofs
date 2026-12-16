@@ -4,7 +4,7 @@
 
 For odd \(u\), let \(L_s(u)\) count the divisors \(d\mid u\) for which \(\Phi_{2d}(2^{2^s})\) supplies a prime \(p\) with \(\operatorname{ord}_p(2)=2^{s+1}d\) and odd valuation in the **whole** number \(2^{2^s u}+1\). Different such layers supply different primes. Let \(D_s(u)\) be the product of all primes of odd valuation in that number.
 
-**Theorem.** For every \(\epsilon>0\), on a density-one subset of odd \(u\), simultaneously for every \(s\ge0\),
+**Theorem.** For every \(0<\epsilon<1\), on a density-one subset of odd \(u\), simultaneously for every \(s\ge0\), at least \((\log u)^{\log 2-\epsilon}\) of the counted layers have \(d\ge u^{1-\epsilon}\). In particular each gives a different odd-valuation prime \(p>2^{s+1}u^{1-\epsilon}\), and
 \[
 (\log u)^{\log 2-\epsilon}\le L_s(u)\le(\log u)^{\log 2+\epsilon},
 \qquad
@@ -54,14 +54,17 @@ Take any \(Y=Y(X)\to\infty\). For odd \(u\in[X,2X]\) the proportion divisible by
 
 ## 3. Density-one and extremal estimates
 
-For an arbitrary fixed \(B\), choose \(\ell\equiv3\pmod4\) and \(\ell\equiv2\pmod r\) for every odd prime \(r\le B\), using Dirichlet's theorem. Then every prime factor of \(m\) exceeds \(B\), so \(e_0>B\).
+Fix \(\epsilon>0\) and an arbitrarily small error tolerance \(\xi>0\). For any fixed \(B\) choose \(\ell\equiv3\pmod4\) and \(\ell\equiv2\pmod r\) for every odd prime \(r\le B\), using Dirichlet's theorem. Then all prime factors of \(m\) exceed \(B\), so \(e_0>B\). Take \(B\) large and a fixed \(\kappa\in(0,1/3)\) small; both can depend on \(\epsilon,\xi\).
 
-On a density-one subset of odd \(u\in[X,2X]\), the number of distinct usable prime divisors is \((\rho+o(1))\log\log X\). There are enough primes in the chosen reserve class, and there is a usable divisor \(r_*>Y=\exp((\log X)^{1-\delta})\) for any fixed \(0<\delta<1\). For the last assertion count usable prime divisors between \(Y\) and \(X^{1/3}\): the mean is \((\rho\delta+o(1))\log\log X\) by Mertens in fixed progressions, and the variance is \(O(\log\log X)\) by the second moment for prime divisibility (or Turán–Kubilius). The same estimates give the claimed normal order and reserve supply; primes above \(X^{1/3}\) add at most a bounded number. Choose the reserve to exclude \(r_*\). Insist on \(r_*\) in each initial subset. This produces at least \(2^{t-m}\) qualifying distinct layers, each of size at least \(Y\). Section 2 supplies the primes, so
+On a density-one subset of odd \(u\in[X,2X]\), the number \(t\) of distinct usable prime divisors is \((\rho+o(1))\log\log X\), and there are at least \(m-1\) distinct reserve-class prime divisors \(\le X^\kappa\). This is the standard normal order of the number of prime divisors in fixed progression classes: the reciprocal prime sum gives the mean, and the second moment of divisibility gives variance \(O(\log\log X)\) on primes up to \(X^{1/3}\). Larger primes add only a bounded number.
+
+Let \(R(u)\) be the product of **all** usable prime divisors of \(u\) exceeding \(X^\kappa\). The mean of \(\log(u/R(u))\) over odd \(u\) in the interval is at most
 \[
-L_s(u)\ge(\log X)^{\rho\log2+o(1)},\qquad
-\log D_s(u)\ge(\log X)^{1-\delta+\rho\log2+o(1)}.
+(\kappa+1/e_0+o(1))\log X.
 \]
-Choose \(B\) large and \(\delta\) small relative to \(\epsilon\), then combine dyadic intervals. The upper bound for \(L_s(u)\) follows from the standard normal order of \(\log\tau(u)\); one can also derive it from that of \(\omega(u)\), since the average of \(\sum_{p^k\mid u,k\ge2}1\) is bounded.
+Indeed, the mean logarithmic contribution from small distinct primes is at most \(\kappa\log X+O(1)\) by the weighted prime harmonic sum. The corresponding sum for unusable reduced classes up to \(2X\) is \((1/e_0+o(1))\log X\) by the prime number theorem in fixed progressions and partial summation. Repeated factors add only \(O(1)\) in mean, from the convergent sum \(\sum_p\sum_{k\ge2}(\log p)/p^k\); the interval rounding errors are \(O(1)\). Fix \(0<\eta<\epsilon\). Choose \(1/B\) and \(\kappa\) sufficiently small compared with \(\xi\eta\). Markov's inequality then gives \(R(u)\ge u^{1-\eta}\) off a set of relative measure at most \(\xi+o(1)\).
+
+Insist on all prime divisors of \(R(u)\) in the initial subsets of Section 1. There are \(O(1/\kappa)\) of them and the whole reserve can be chosen among primes \(\le X^\kappa\). Each initial subset, of which there are at least \(2^{t-m-O(1/\kappa)}\), gives a distinct nonsquare layer with \(d\ge u^{1-\eta}\). Use \(Y=X^{1-\eta}\) in Section 2. If \(B\) is also sufficiently large compared with \(1/\epsilon\), the number of layers is \((\log X)^{\rho\log 2+o(1)}\) or larger, with exponent strictly above \(\log 2-\epsilon\). Each associated \(p>2^{s+1}u^{1-\eta}\), in particular contributing at least \((1-\eta)\log u\) to \(\log D_s(u)\). Since \(\xi\) was arbitrary, the assertions hold on a density-one set. All these estimates are uniform in \(s\); no prime number theorem uniform in the auxiliary moduli is needed. For the upper bound for \(L_s(u)\), use the normal order of \(\log\tau(u)\), which also follows from that of \(\omega(u)\) since the mean contribution from repeated exponents is bounded. Combining dyadic intervals proves the first part of the theorem.
 
 For the extremal claim, fix \((\ell,q)=(7,127)\) and let \(u\) be the product of all usable odd primes up to \(y\). There are \(t\sim \rho y/\log y\), and \(\log u\sim \rho y\). Reserve the fixed number of generator-class primes as before. At least half the subsets of the remaining primes have product at least the square root of their total product. Such \(d\) exceed \(y^2\) and hence cannot have an imprimitive prime: that would require a prime \(p\mid d\) with \(p>\sqrt{2d}>y\). A primitive prime cannot divide \(u\) either. Thus these at least \(2^{t-m}\) layers supply odd-valuation primitive primes, each contributing \(\gg\log u\) to \(\log D_s(u)\). The prime number theorem in the fixed usable classes gives the claimed constant \(\log 2\).
 
