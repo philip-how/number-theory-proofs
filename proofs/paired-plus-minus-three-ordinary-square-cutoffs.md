@@ -1,6 +1,6 @@
 # Ordinary square-divisor cutoffs for the pair \(2^n\pm3\)
 
-For a positive lower natural density of integers \(n\), at least one of \(2^n+3,2^n-3\) has no ordinary prime-square divisor with \(p\le2.695n\log n\). Both are clear through \(1.19n\log n\) on a possibly different positive lower density set. On prime exponents \(r\), the corresponding paired cutoffs are \(3.645r\) and \(1.41r\), and the fixed term \(2^r-3\) is clear through \(2.95r\) on a positive lower relative density of primes. A prime is **ordinary** here if \(2^{p-1}\not\equiv1\bmod p^2\). The conclusions do not exclude Wieferich squares or square divisors beyond the cutoffs.
+For a positive lower natural density of integers \(n\), at least one of \(2^n+3,2^n-3\) has no ordinary prime-square divisor with \(p\le2.699n\log n\). Both are clear through \(1.20n\log n\) on a possibly different positive lower density set. On prime exponents \(r\), the corresponding paired cutoffs are \(3.685r\) and \(1.445r\), and the fixed term \(2^r-3\) is clear through \(3.01r\) on a positive lower relative density of primes. A prime is **ordinary** here if \(2^{p-1}\not\equiv1\bmod p^2\). The conclusions do not exclude Wieferich squares or square divisors beyond the cutoffs.
 
 ## Signed hit count
 
@@ -27,7 +27,7 @@ Use q<=199, with valuation levels up to 20; larger levels have combined excluded
 ## Reproduce the modular-tame signed cost
 
 Use SPF sieve through U=10^7. For each p>=5, begin t=p-1. For each distinct prime r dividing p-1, repeatedly set t=t/r while r|t and powmod(2,t/r,p)=1. Then for a=3,p-3 separately add ceil(10^15/(p*t)) as an integer when powmod(a,t,p)=1. Exact arithmetic ranges: modular products <10^14, pt<10^14, integer ceiling and accumulators use arbitrary precision. Integer signed check sums (scale 10^15): +3 121221614848369; -3 78518034416032. To reproduce support product, start numerator 41 and denominator 56, multiply each by q^3-1-q and q^3-1 respectively for 5<=q<=199; compare or round the rational directly. 
-## Same-sign low-prime overlap and improved tail (final numerical update)
+## Same-sign low-prime overlap and a first tail refinement
 
 The pairs of exact ordinary-square classes for +3 are p=5 and p=7, respectively n=17 mod20 and n=17 mod21, intersecting at n=17 mod420. For -3 use p=5 and p=19, respectively n=7 mod20 and n=139 mod342, intersecting at n=1507 mod3420. Direct checks are 2^17=22 mod25, 2^17=46 mod49, 2^7=3 mod25, 2^139=3 mod361; corresponding ordinary orders 20,21,342 follow by prime-order factor checks. Count distinct signed bad rows instead of raw incidences, subtracting these overlaps from the low signed count (one edge per sign, so pointwise safe). The asymptotic numerical saving is 1/420+1/3420 over all integer rows. Upgrade the tail by Dusart's explicit pi(x)<=x/(ln x-1.1) for x>=60184 (primary https://arxiv.org/pdf/1002.0442, Theorem 6.9). For x>=U=10^7 this replaces Rosser numerical 1.25506 by (1-1.1/lnU)^(-1), multiplying the previous tail by <.855135. The corrected low signed loss is <.199546. With unchanged D=.667863, this proves paired **2.695 n ln n** (both signs cutoff 1.19 unchanged when using only these two simple overlaps). All scope limits above remain.
 
@@ -54,7 +54,7 @@ For p>U=10^7, active t>200 by hexagon, and Rosser–Schoenfeld Theorem 15 (3.41�
 In the odd q local field of the main note, equality rather than inequality of the capped valuations is required, so at level s>=1 the local eligibility probability is (q-1)/(q+1)+2q^(-2s)/(q+1). Summing by exact s gives exclusion mass 2q/(q³-1); conditional on p=1 mod3 this is 6/13 at q=3 and zero on p=2 mod3. For a=v2(p-1), the sign toggles only the top bit, so eligibility for either sign means equality of the two log valuations capped at a-1. This is automatic at a=1; there is a density 1/2 sector evenly split over p mod3, yielding (1/2)*(1-3/13)=5/13 after the q=3 gate. At a=2, p=5 mod8, 2 is nonsquare, so 3 must be nonsquare, equivalently p=2 mod3. This contributes 1/8. At a>=3, 3 must be square, hence p=1 mod3. Using the same uniform divided logs modulo 2^(a-2) as in the main note, equality probability conditional on this restriction is 1/3+(2/3)4^(-(a-2)). Sum the probabilities against 2^(-a-1) over a>=3 to obtain 3/56, then multiply by 7/13 to obtain 3/104. Hence joint 2,3 support proportion <= 5/13+1/8+3/104=7/13.
 
 By the same ascending independence and finite level truncation, multiply 7/13 by product_{5<=q<=199, q prime}(1-2q/(q³-1)), about .447014076936, and add <.000001 for levels >20. An explicit safe coefficient is .447016. For exact arithmetic replace q^3−1−q by q^3−1−2q in the integer product described in the main note. 
-### Final quantitative refinement and fixed minus sign
+### Overlap refinement and fixed minus sign
 
 Use the same-sign overlaps n=17 mod420 (+3) and n=1507 mod3420 (-3) from the integer-row note. Both are unit CRT classes, so the PNT in fixed progressions gives savings 1/phi(420)+1/phi(3420)=1/96+1/864 from the signed loss (first restrict to r>=epsilon X; equivalently subtract using full range and allow O(epsilon X/log X), or apply all fixed-progression asymptotics on [epsilon X,X]). The same Dusart replacement pi(x)<=x/(ln x-1.1) at x>=10^7 gives a factor <.855135 on the tail. Thus corrected aggregate signed loss <.368728, and fixed -3 signed loss <.163427. With D'<.447016, safe paired cutoff **3.645r**, both signs **1.41r**, for a positive lower relative density of prime exponents, choosing fixed epsilon sufficiently small.
 
@@ -118,3 +118,30 @@ console.log({
   primeSingle: support(71n, 208n, 2n),
 });
 ```
+
+
+## Stronger tail by counting small multiplicative orders
+
+The strongest cutoffs in the introduction use the following sharper tail. Fix \(U=10^7\) and a dyadic block \(V<p\le2V\), \(V\ge U\). Among active primes let \(N_V(T)\) count those with \(t=\operatorname{ord}_p(2)\le T\). The hexagon argument above gives \(t>200\) throughout this range. Each such prime divides \(\prod_{1\le j\le T}(2^j-1)\), so
+\[
+ N_V(T)\le A T^2,\qquad A=\frac{0.35}{\log V}.
+\]
+For \(T<200\) this is trivial, and otherwise the product's logarithm is at most \((\log2)T(T+1)/2\le0.35T^2\). The total number of primes is at most \(B=2.06V/\log V\) by the explicit Dusart bound cited above. Integrating the two bounds gives
+\[
+ \sum_{\substack{V<p\le2V\\p\ {\rm active}}}\frac1t
+ =\int_0^\infty\frac{N_V(T)}{T^2}\,dT
+ \le2\sqrt{AB}.
+\]
+Using \(m_p\le2\), \(p>V\), and summing blocks gives
+\[
+ \sum_{p>U}\frac{m_p}{pt}
+ \le\frac{4\sqrt{0.35\cdot2.06}}{(1-2^{-1/2})\sqrt U\log U}
+ <0.000228.
+\]
+For the prime-row tail, use the totient bound above with \(\log\log(2V)\) in each block. The ratio
+\[
+ \frac{1.000001(1.782\log\log(2V)+1.51)}{\log V}
+\]
+decreases for \(V\ge U\), so the block sum gives a prime-row tail less than \(0.001488\). This also bounds the tail of either sign separately.
+
+After the same-sign overlap deductions, the low signed losses are less than \(0.197295\) on all integer rows, \(0.352037\) on prime rows, and \(0.146733\) for the fixed minus sign on prime rows. Using the same endpoint coefficients \(0.667863,\ 0.447016,\ 0.283377\), respectively, gives the cutoffs in the introduction. For prime rows the strict inequalities leave room to choose the fixed \(\epsilon\) in the interval \([\epsilon X,X]\) sufficiently small.
