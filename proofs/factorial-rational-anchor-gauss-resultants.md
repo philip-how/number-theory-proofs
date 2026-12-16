@@ -103,3 +103,19 @@ $$
  P^{1-1/d}(T+1)^2\exp(O_c(e\log e))\,e^{O_c(1)} .
 $$
 Now $\log P/d\ge\log P/E$, $2\log T=(\log P)/(2E)$, and, with a small enough $c_0$, the remaining $O(e\log e)$ is below a fixed small fraction of $\log P/E$. Summing over $e,a$ proves the bound. This concerns a growing collection of structured rational corridors, not all rows in the factorial table.
+
+## An individual nonsplit quarter anchor
+
+Let $p\equiv3\bmod8$, $n_0=(p-3)/4$, and fix an integer offset $t$ and nonzero integer shift $c$. For **half of these primes**, in relative density, one has $p\nmid(n_0+t)!+c$ by a quadratic-character obstruction. For instance at $t=0$, $c=1$ cannot hit when $p\equiv3\bmod16$, and $c=-1$ cannot hit when $p\equiv11\bmod16$. Neither of these exclusions says that the other half actually has a hit.
+
+Write $p=8j+3$, $\chi=(\cdot/p)$, $A=\sum_{i\le2j}\chi(i)$, and $S=\sum_{i\le4j+1}\chi(i)$. The even part of $S$ is $-A$ because $\chi(2)=-1$. On the odd part the map $i\mapsto(p-i)/2$ visits exactly $2j+1,\ldots,4j+1$, and $\chi(-2)=1$, so that part is $S-A$. Hence $A=0$, and $\chi(n_0!)=(-1)^j$. With $\gamma_t=(n_0+t)!/n_0!\bmod p$ replaced by its fixed rational value using $n_0\equiv-3/4\bmod p$, a hit requires
+$$
+ \left(\frac{-c/\gamma_t}{p}\right)=(-1)^{(p-3)/8}.
+$$
+The quadratic character on the left has conductor with 2-part dividing 8. In each fixed compatible odd congruence class, its value is the same at the two lifts $3,11\bmod16$, whereas the right side changes sign. The prime number theorem in these fixed classes gives the half exclusion.
+
+This proportion even holds uniformly for each $|t|\le C\sqrt{\log P}/\log\log P$ on $P\le p\le2P$, with fixed $C,c$. In this range the conductor of the left character is at most $\exp(O_{C,c}(\sqrt{\log P}))$. On primes $3\bmod8$ the sign on the right equals $\psi(p)/i$ for a character of order four modulo 16 chosen with $\psi(3)=i$. Restricting to that class via characters modulo 8, the imbalance is a linear combination of prime sums of characters of order four: their squares are the same nonprincipal quadratic character. The primitive inducing characters are nonreal, so the classical Dirichlet zero-free region and prime number theorem with the possible exceptional term omitted give $o(P/\log P)$ uniformly in this conductor range. This is an individual-offset estimate, not a simultaneous half for all offsets.
+
+### Why orbit products alone do not isolate a nonsplit value
+
+There is a formal obstruction to turning the nonsplit product theorem into an individual anchor theorem solely by multiplying fixed-denominator Gross–Koblitz formulas and applying reflection and distribution. For fractions whose denominators divide a common $M$, send a formal symbol $[x]$ to the vector $(B_1(\{gx\}))_{g\in(\mathbb Z/M)^\times}$, where $B_1(u)=u-1/2$ for $0<u<1$ and $B_1(0)=0$. This respects reflection and distribution. For distribution, multiplication by a unit $g$ permutes the translates in the sum $\sum_{j=0}^{m-1}[(x+j)/m]$, and the centered Bernoulli identity sends it to the vector of $[x]$; the additional constant fractions $j/m$ in normalized gamma multiplication cancel in pairs. The vectors of all Frobenius orbit sums are invariant under multiplication by the prime residue $p\bmod M$. The vector for one reduced $a/e$, $p\not\equiv1\bmod e$, is not invariant, as its components at $1$ and $p\bmod M$ differ. This only limits deductions from these multiplicative identities; a method using other arithmetic, such as the quarter-anchor character argument, can still give individual exclusions.
