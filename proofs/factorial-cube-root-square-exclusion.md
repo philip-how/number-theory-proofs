@@ -2,7 +2,16 @@
 
 *AI-assisted proof note.* An unconditional pointwise exclusion of genuine singleton p² factors in a polynomial-width interval around each fixed rational cube-root scale, outside a clearly described constant fully split menu. This is a separate regime from near sqrt(n!) small-kernel bounds. The full fixed-shift squarefree-infinitude problem remains open.
 
-## The theorem
+
+## Stronger unconditional cube-root width: \(C n^{2/3}\)
+
+The polynomial width in the cube-root theorem improves from \(C n^{1/3}\) to \(C n^{2/3}\), with the same reducible cases and the same fixed-parameter scope. The point is that the strong Hensel argument permits a ramified auxiliary prime.
+
+For a cyclic cubic field \(K\), some finite prime ramifies by the discriminant bound of Minkowski. Its inertia is all of \(C_3\); hence the cubic has no root over \(\mathbb Q_\ell\). A tame such prime satisfies \(\ell^2\mid \Delta_K\), and the wild prime is at most 3. For an \(S_3\) cubic, let \(L\) be its splitting field and \(E\) its quadratic resolvent. If \(L/E\) ramifies at a finite prime above \(\ell\), rational inertia contains \(C_3\), so acts transitively on the three roots and again the cubic has no \(\mathbb Q_\ell\)-root. For \(\ell\ge5\) this inertia is tame cyclic of order 3 and gives \(\ell^2\mid\Delta_K\); smaller \(\ell\) cost only an absolute constant. If \(L/E\) is unramified, the Hilbert class character and Minkowski ideal argument below give an unramified rational 3-cycle prime of size \(O(\sqrt{|\Delta_E|})\). In every case the auxiliary prime is \(O(\sqrt{|\Delta_K|})\).
+
+In the cube-root window of width \(C n^{2/3}\), the moving coefficient has \(B=O(1+C n^{2/3})\). Therefore \(|\Delta_B|<n^2\) and \(\ell\le n/8\) for sufficiently small fixed \(C\) and large \(n\). For \(\ell>\sqrt n\), \(v_\ell(\Delta_B)\le3\) while \(v_\ell(n!)\ge 8\). For \(\ell\le\sqrt n\), factorial valuations exceed \(2v_\ell(\Delta_B)\) as before. The same resultant identity and strong Hensel test therefore contradict the absence of a local root. The larger checked-ERH window below is unchanged.
+
+## Earlier formulation and setup
 
 Fix a nonzero integer c and coprime positive integers a,b. There is C>0 depending only on a,b,c such that all sufficiently large n satisfy the following. An actual prime p with p²|n!+c and
   |p−(a n!/b)^(1/3)|≤C n^(1/3)
