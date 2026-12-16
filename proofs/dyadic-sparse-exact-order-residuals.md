@@ -21,3 +21,17 @@ Comments: the coordinate count and degrees may change at transition, but are fix
 ## Macroscopic digit-block refinement
 
 The same theorem permits summands \(a_{i,n}y_{i,n}\) in place of \(y_{i,n}\), where \(h(a_{i,n})=o(n)\) and \(a_{i,n}\in\mathbb Z_{(\ell_n)}\). The coefficient height estimate still holds, and every term in \(G-B_n\) still vanishes modulo \(\ell_n\), since all subsequently produced monomial coefficients are \(S\)-units. Zero coefficients simply remove terms. It follows by diagonal contradiction that for fixed \(s,K,C,\delta,S\) there is some \(\eta>0\) such that, for all sufficiently large eligible \(d\), the exact-order residual of a prime \(p\ge\exp(\delta d)\) cannot be written as a sum of \(K\) terms \(a_i y_i\) with integers \(|a_i|\le\exp(\eta d)\) and \(S\)-units \(h(y_i)\le Cd\). If no such \(\eta\) existed, use \(1/j\) and choose increasing failing ranks \(d_j\), so the coefficient heights along this sequence are \(o(d_j)\), a contradiction to the strengthened theorem. For \(S=\{2\}\), this excludes a binary residual supported on \(K\) blocks of length at most a fixed positive constant times \(d\), with arbitrary contents and block locations of order \(d\). This also permits signed blocks. For unsigned binary blocks no artificial location restriction is needed when \(p\) is a genuine divisor, since \(p\le 2^{2^sd}+1\) bounds the length of its residual by \(O_s(d)\).
+
+
+## One block: an elementary quantitative estimate
+
+For one binary block the bound can be made explicit. If \(p\mid 2^N+1\) and \(p=1+D2^k\) with \(k\ge0\) and a positive integer \(D\) having an odd prime factor, then
+\[
+ \log p\ll\sqrt{N\log(2D)}+\log(2D).
+\]
+For any integer \(Q\ge1\), pigeonhole the fractional parts of \(jk/N\) for \(0\le j\le Q\). This gives \(1\le j\le Q\) and \(i\in\mathbb Z\) with \(|\Delta|=|jk+iN|\le N/Q\). Modulo \(p\), use \(D2^k\equiv-1\) and \(2^N\equiv-1\). Then
+\[
+ p\mid D^j2^{\max(\Delta,0)}
+       -(-1)^{i+j}2^{\max(-\Delta,0)}.
+\]
+The right side is nonzero because \(D\) has an odd prime factor. Its log size is at most \(Q\log D+(N/Q)\log2+\log2\). Optimizing \(Q\) proves the claim. For the exact-order residual of an odd rank \(d>1\) written as \(a_0 2^k\) with a positive integer \(a_0\le d^C\), take \(N=2^s d\) and \(D=2^{s+1}d\,a_0\). This yields the explicit scale \(p\le\exp(O_{s,C}(\sqrt{d\log d}))\), at first-power divisibility.
