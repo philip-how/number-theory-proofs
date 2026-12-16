@@ -90,3 +90,29 @@ In particular, at the top primitive layer of \(2^{2^s r^b}+1\) or \(2^{r^b}-1\),
 Use the elementary Rankin parameters \(y,z,L\) above. For all odd \(q\le z\) preassign \(r\equiv-2\bmod q\); for \(z<q\le y\) preassign \(r\equiv-1\bmod q\), omitting any fixed prescribed-modulus primes. For each \(b\), set \(\tau_b=(-1)^{b+1}\) and \(m=2k-\tau_b\). The medium assignment eliminates \(m=0\bmod q\). The small assignment eliminates \(2^bm+\tau_b(2^b-1)=0\bmod q\). Thus a surviving positive \(m\) is smooth or \(sP\), \(P>y\), \(s\ll L/y\), with the second linear form \(2^b sP+\tau_b(2^b-1)\) sifted at the small primes. The same two-form upper sieve gives \(O_{\mathcal B}(c_0 y/\log y)+o(y/\log y)\) exceptional pairs \((b,k)\) in total. The only new fixed singular primes divide \(2(2^b-1)\), and the varying factor from \(s\) still has bounded reciprocal-weighted average as above.
 
 For each exceptional pair choose its own fresh prime \(q>y\) at which \(-2k\) is a nonzero \(b\)-th power. This can be done with \(q\le y^{A_{\mathcal B}}\) uniformly. Indeed choose a completely split prime of the splitting field of \(T^b+2k\). Its degree is bounded in terms of \(\mathcal B\), and its discriminant is bounded by a fixed power of \(y\) (use the binomial discriminant and the fixed cyclotomic base). The [Thorner–Zaman effective Chebotarev estimate, Theorem 1.1 and (1-7)](https://msp.org/ant/2019/13-5/ant-v13-n5-p02-s.pdf) gives, at a sufficiently large fixed power of \(y\), more than \(y^2\) completely split primes, uniformly in these fields. In this use the relative error can be made less than \(1/2\) and the main term is at least a negative fixed power of the field discriminant times \(x/\log x\), even in the exceptional-zero case. Exclude primes dividing \(2k\), earlier moduli, and the earlier repairs. At a chosen \(q\) impose \(r^b\equiv(-2k)^{-1}\bmod q\) via one reduced root class. The repairs cost \(O_{\mathcal B}(y)\) in the log of the CRT modulus because their number is \(O_{\mathcal B}(y/\log y)\). A large auxiliary prime and Linnik now give \(\log r\asymp y\), and the forcing divisors \(q\le y^{A_{\mathcal B}}\) are smaller than their targets. Varying the auxiliary prime again gives polynomially many distinct ranks up to the corresponding exponential scale. This proves the claimed primitive factor windows without GRH.
+
+### Quantified growing menus
+
+The elementary prime-power argument also permits a growing set of layers. For fixed \(0<\eta<1/3\) and \(0<\epsilon<1-3\eta\), there are infinitely many prime ranks \(r\) for which all
+\[
+ 2r^b k+1,\qquad
+ 1\le b\le \tfrac12(\log_2 r)^\eta,\qquad
+ 1\le k\le \log r\,(\log_2 r)^{1-3\eta-\epsilon}
+\]
+are composite. For **odd** \(b\) alone one may instead take any \(0<\eta<1\), with window \(\log r(\log_2 r)^{1-\eta-\epsilon}\) for \(0<\epsilon<1-\eta\).
+
+To make the constants uniform, set \(B=\lfloor(\log y)^\eta\rfloor\), and use the same \(z\) as in the elementary Rankin construction. The additional singular factor in the two-form sieve for a layer \(b\le B\) comes only from the odd primes dividing \(2^b-1\). Its product is \(O(\log(2B))\): \(\prod_{q\mid h,q>2}(q-1)/(q-2)\ll h/\varphi(h)\ll\log\log(3h)\). Thus for the entire menu the nonsmooth exceptions number
+\[
+ \ll B\log(2B)\frac{L\log_2 y}{\log y\log z} + B(L/y)y^{1/2}.
+\]
+The smooth bound also remains uniform on making \(C\) large, since one only multiplies the preceding contribution by \(B\).
+
+For all layers up to \(B\) choose
+\[
+ L=\left\lfloor c\,\frac{y\log z}{B^3\log(2B)\log_2 y}\right\rfloor .
+\]
+Then the exceptional pairs number \(O(y/(B^2\log y))\). For \(T^b+2k\) the splitting field has degree at most \(b\varphi(b)\) and log discriminant \(O(b^2\log(2bk))\). This follows by passing through \(\mathbb Q(\zeta_b)\) and bounding the relative discriminant by that of the binomial (its monic minimal factor is integral). In the same effective Chebotarev estimate, at \(x=y^{A B^2}\) with large absolute \(A\) the relative error is bounded by \(1/2\), and its lower main term supplies more than \(y^2\) splitting primes. Indeed \(\log(D_K n_K^{n_K})=O(B^2\log y)\) and the possible exceptional loss in (1-7) is at worst \(\exp(-O(B^2\log y))\). Each repair then costs \(O(B^2\log y)\) in the log modulus, and all the repairs cost \(O(y)\).
+
+For the odd-only menu take \(L=\lfloor c\,y\log z/[B\log(2B)\log_2 y]\rfloor\), giving \(O(y/\log y)\) repairs. For an exceptional pair with odd \(b\), choose a fresh prime \(q\equiv2\bmod\operatorname{rad}(b)\); this makes the \(b\)-th power map bijective modulo \(q\). To make these primes fresh and larger than \(L\), choose a common auxiliary prime \(J>2L+2y\) of comparable size and prescribe distinct \(q\)-residues in \((L,J)\bmod J\). There are enough such residues, all are nonzero, and \(J\) is coprime to \(\operatorname{rad}(b)\). Linnik yields these \(q\)'s with \(\log q=O(\log y)\), so the repairs again cost \(O(y)\). The case \(b=1\) has no condition from \(\operatorname{rad}(b)\).
+
+In both cases choose \(r\) by the reduced CRT class and auxiliary prime as before, so \(\log r\asymp y\). The target \(2r^b k+1\) is larger than every forcing prime, since their logarithms are \(O(B^2\log y)=o(y)\). The displayed choices of \(L\) imply the two stated windows after absorbing the smaller iterated logarithms into \((\log_2 r)^\epsilon\). These are simultaneous primitive-layer cutoffs; the lowest order layer still limits the unconditional cutoff for the whole term.
