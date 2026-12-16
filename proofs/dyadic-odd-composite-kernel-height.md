@@ -4,9 +4,9 @@
 
 For every odd composite \(n\), in either sign,
 \[
- \operatorname{sf}(2^n\pm1)\gg n^{8/3},
+ \operatorname{sf}(2^n\pm1)\gg n^3,
 \]
-with an absolute constant; here \(\operatorname{sf}\) is the product of the primes with **odd valuation**. If \(n\) is not a product of two distinct primes, the stronger lower bound \(\gg n^3\) holds. In particular every square divisor \(b^2\) leaves a cofactor at least as large as this parity kernel. Neither bound excludes a prime square of intermediate size.
+with an absolute constant; here \(\operatorname{sf}\) is the product of the primes with **odd valuation**. In particular every square divisor \(b^2\) leaves a cofactor at least as large as this parity kernel. The bound does not exclude a prime square of intermediate size.
 
 We use the [quadratic parity-kernel bound for individual prime-power layers](dyadic-layer-jacobi-kernel-height.md), [Granville's primitive odd-valuation theorem](https://arxiv.org/pdf/1212.6306#page=2), and the elementary LTE transfer between a layer and the whole term. Write \(C_d=\Phi_d(2)\) in the minus case and \(C_d=\Phi_{2d}(2)\) in the plus case, for odd \(d\).
 
@@ -48,10 +48,17 @@ In both cases the raw correlation has magnitude \(\gg rt\). If the layer has two
 
 For \(n=rt\), the prime layer at \(t\) supplies \(\gg t^2\), all of which transfers, since primitive primes there exceed \(t\); any exceptional imprimitive factor at a small prime layer costs at most a fixed factor. The layer at \(r\) supplies \(\gg r^2\), and the only nonconstant loss can occur when its odd-valuation prime \(t\) is canceled in the whole term. If there is no such loss, Granville's primitive top coordinate supplies another factor \(>n\), giving \(\gg n^3\).
 
-If \(r\) is bounded, the \(t\)-layer and the top primitive coordinate alone give \(\gg n^3\) with a constant uniform over that bounded range. Otherwise the loss of \(t\) implies the rank of \(t\) is \(r\) or \(2r\) as appropriate, so \(t=kr+1\). When \(t/r\) is large use the separated estimate above; when bounded use the affine estimate over the resulting finite set of \(k\). The top layer supplies \(\gg n^2/t\) after removing its imprimitive \(t\), and the small layer still contributes at least \(\max(1,c r^2/t)\). These remaining coordinates have distinct primitive ranks and are not lost to LTE. Thus
+If \(r\) is bounded, the \(t\)-layer and the top primitive coordinate alone give \(\gg n^3\) with a constant uniform over that bounded range. Otherwise the loss of \(t\) implies its order is \(r\) or \(2r\) as appropriate, so \(t=kr+1\). When \(t/r\) is large use the separated correlation above; when bounded use the affine correlation over the resulting finite set of \(k\)'s. Both give raw correlation \(\gg n\).
+
+In this loss case one needs a **primitive** kernel bound, not just the whole top-layer kernel bound, because its imprimitive \(t\) cancels. If there are two primitive odd-valuation primes, their product is already \(>n^2\). Otherwise the top parity kernel is \(tq\), where \(q\) is the unique primitive odd-valuation prime. Write the testing exponents as \(a=1+2i\), \(i\bmod n\), including in the minus sign since \(n\) is odd. On this progression the \(t\)-character
 \[
- \operatorname{sf}(2^{rt}\pm1)\gg
- n^2 t\max(1,r^2/t)=\max(n^2t,n^4/t^2)\ge n^{8/3}.
+ i\longmapsto \chi_t\!\left(P_m(2^{1+2i})\right)
+\]
+has period \(r\), because \(2^2\) has order \(r\) modulo \(t\) in either sign. Expand it on \(\mathbb Z/r\mathbb Z\) with normalized Fourier coefficients. Their absolute sum is at most \(\sqrt r\) by Parseval and Cauchy–Schwarz, since the function has modulus at most one. Each Fourier mode defines a multiplicative twist on the order-\(n\) orbit of \(2^2\bmod q\). Removing nonunits of \(a\bmod n\) by inclusion–exclusion divides the sums into at most four subgroup cosets; on each, complete the twist to the multiplicative characters modulo \(q\) as in the layer proof. Weil's bound is \(O_m(\sqrt q)\) for each completed sum. Consequently the raw correlation is \(O_m(\sqrt{rq})\), and \(q\gg n^2/r\).
+
+The \(t\) layer contributes \(\gg t^2\), and the surviving part of the \(r\) layer contributes \(\gg r^2/t\), whether or not this lower bound is less than one. The distinct remaining primitive ranks transfer unchanged. Their product is
+\[
+ \gg (n^2/r)\,t^2\,(r^2/t)=n^3.
 \]
 
 For \(n=r^j\), \(j\ge2\), use the largest two prime-power layers. Remove any imprimitive \(3\) in the plus sign at a fixed cost per layer; primitive primes there cannot divide \(n\). The product is \(\gg n^2(n/r)^2\ge n^3\).
