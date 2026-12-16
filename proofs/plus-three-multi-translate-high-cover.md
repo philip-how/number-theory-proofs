@@ -67,3 +67,49 @@ For the scan, compute \(q_p(b)=(b^{p-1}-1)/p\bmod p\) via modular exponentiation
 The multi-translate proof actually gives a uniform positive upper density, for all except finitely many good choice primes \(j\), under the finite-liminf hypothesis. For example take \(1/(4L)\). The low sieve retains at least \(X/2\) rows per fixed good \(j\). If its squarefree rows have upper density less than \(1/(4L)\) in all exponents, there are at most \(X/4+o(X)\) squarefree rows among the first \(X\) multipliers. The remaining rows produce at least \(X/4-o(X)\) distinct high witnesses per such \(j\), still with global injection across \(K\) fixed \(j\). A finite liminf therefore allows only finitely many good \(j\) below that upper-density threshold.
 
 Separately, classical abc improves the individual-shift anchor criterion already published in [the early-hit note](plus-three-early-square-hits.md). Keep the original single-shift notation \(U(H)\) for ordinary early-hit primes and \(W(H)\) for common Wieferich primes. Assume \(\sum_{p\in\mathcal W}1/r_p<\infty\) and \(\liminf (U(H)+W(H))/\log H<\infty\), replacing the prior zero liminf by finite liminf. Under abc one still gets positive upper density of squarefree \(2^n+3\), and positive lower density if the limsup is finite. Indeed abc for \((2^n,3,2^n+3)\), using \(\operatorname{rad}(6(2^n+3))\le6(2^n+3)/p\) at a squared prime, gives \(\log p=o(n)\) uniformly over all squared primes. After fixing the same finite anchor \(n=1+Lm\) and reciprocal tails, choose a fixed \(\epsilon>0\) as small as needed. All witnesses at \(m\le X\) then satisfy \(p\le\exp(\epsilon X)\) for large \(X\); the finitely many initial exponents only contribute bounded primes. At \(X=\lfloor\log H/\epsilon\rfloor\) along the subsequence where the count is at most \(C\log H\), high-hit floors contribute at most \(C\epsilon(X+1)\), arbitrarily small by choice of \(\epsilon\). Low ordinary and common reciprocal losses are unchanged. For finite limsup take \(H=\exp(\epsilon X)\) for all large \(X\). The abc input here is available in the [December 12 proof release](https://github.com/openai/math/tree/0a7d702ba75d/preprints/The-abc-conjecture-December-11-2026), whose Lean proof passed [independent verification](https://klein.mit.edu/~drew/abc/). The required support hypotheses remain open.
+
+
+## Rank-two order and a finite duplicate certificate
+
+For $p\ge5$ let $d=|\langle 2,-3\rangle\bmod p|$. There is an elementary bound $\log p\ll\sqrt d$, and in fact
+$$
+ \log p=o(\sqrt d)\qquad(p\to\infty).
+ \tag{5}
+$$
+The exponent vectors $(a,b)$ with $2^a(-3)^b=1\bmod p$ form a lattice of index $d$ in $\mathbb Z^2$. A nonzero vector of length $O(\sqrt d)$ follows from a box with more than $d$ elements, and supplies a nonzero integer marker divisible by $p$ after clearing denominators. Its logarithmic size is $O(\sqrt d)$. For the little-oh bound, if $\log p\ge\epsilon\sqrt d$, every nonzero relation vector has norm $\gg_\epsilon\sqrt d$ by the same integer-size comparison. Minkowski's second theorem on successive minima then gives two independent relations of norm $O_\epsilon(\sqrt d)$. The associated multiplicatively independent rational $S$-units $u,v$ have heights $O_\epsilon(\sqrt d)$ and both reduce to $1\bmod p$. [Corvaja–Zannier, Corollary 1 and (1.3)](https://arxiv.org/abs/math/0311030) bounds the logarithm of the common divisibility by an arbitrarily small constant times the maximum height, outside finitely many translated proper subtori. A fixed translate $u^a v^b=C$ with $C=1$ is impossible by independence. If $C\ne1$, any such $p$ must divide the fixed numerator of $C-1$, so it cannot occur for arbitrarily large $p$. The common divisibility has logarithm at least $\log p$, giving (5).
+
+Now suppose $p$ is ordinary and has two distinct primitive actual early hits for $j,j'\in\{1\}\cup\{\text{odd primes}\le J\}$, with $n,n'<p$. The same $j$ cannot occur twice because the order modulo $p^2$ is at least $p$. Thus $\gcd(j,j')=1$, and Bézout applied to the two hit equations gives $-3\in\langle2\rangle\bmod p$. The determinant $j'n-jn'$ is nonzero by primitivity, smaller than $pJ$ in absolute value, and divisible by $p\operatorname{ord}_p(2)$. Therefore $d=\operatorname{ord}_p(2)<J$; (5) restricts all duplicates in this prime-menu case to $p\le\exp(o(\sqrt J))$ as $J\to\infty$, with an elementary effective bound $\exp(O(\sqrt J))$.
+
+For $J=31$ one can certify uniqueness at every ordinary prime for the census convention $j<p$, independently of the upper prime cutoff. Factor the integers $\gcd(2^d-1,(-3)^d-1)$ for $1\le d<31$ and retain only primes for which the order of 2 is exactly $d$. The candidate $(p,d)$ pairs are $(5,4),(7,3),(11,10),(13,12),(19,18),(29,28)$. Direct testing of $1\le n<p$ for the indicated $j<p$ gives only the single hit $(p,j,n)=(7,5,1)$ at 7 and $(13,7,10)$ at 13. Thus no duplicate survives. An exact short check is:
+
+~~~python
+from math import gcd
+
+def prime_factors(v):
+    out = set()
+    a = 2
+    while a * a <= v:
+        while v % a == 0:
+            out.add(a)
+            v //= a
+        a += 1
+    if v > 1:
+        out.add(v)
+    return out
+
+cand = {(p, d) for d in range(1, 31)
+        for p in prime_factors(gcd(2**d - 1, (-3)**d - 1))
+        if p >= 5 and all(pow(2, r, p) != 1 for r in range(1, d))}
+assert cand == {(5,4),(7,3),(11,10),(13,12),(19,18),(29,28)}
+menu = [1,3,5,7,11,13,17,19,23,29,31]
+hits = {(p, j, n) for p, d in cand for j in menu if j < p
+        for n in range(1, p) if gcd(n, j) == 1
+        and (pow(2, n, p*p) + pow(3, j, p*p)) % (p*p) == 0}
+assert hits == {(7,5,1),(13,7,10)}
+~~~
+
+Finally the same rank-two mechanism bounds *cross-row* prime repetitions for the individual translate $2^n+3$. Write $h_p=\#\{1\le n\le X:p\mid2^n+3\}$. A repeated prime has $d=\operatorname{ord}_p(2)\le X$ and $-3\in\langle2\rangle\bmod p$. All such primes with $d\le D$ divide a product of nonzero integer markers from $O(D)$ vectors of size $O(\sqrt D)$, so their summed $\log p$ is $O(D^{3/2})$. Since $h_p-1\le X/d$ when $h_p>0$, grouping by dyadic $d$ gives
+$$
+ \sum_p\max(h_p-1,0)\log p=O(X^{3/2}).
+$$
+No repeated prime exceeds $\exp(o(\sqrt X))$ by (5). Conversely, under Dedekind ERH, Hooley's positive density of primes with 2 a primitive root implies the left side is $\gg X\log X$: sum $(X/(p-1)-2)\log p$ over those primes up to $\sqrt X$, omitting 2 and 3. Thus simply applying a radical estimate to $\prod_{n\le X}(2^n+3)$ must first account for cross-row repetitions even if every individual term were squarefree. Neither other rows nor rank-two repetitions constrain a large prime that hits just one row.
