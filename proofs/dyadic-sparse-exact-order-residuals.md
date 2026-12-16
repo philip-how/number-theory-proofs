@@ -35,3 +35,39 @@ For any integer \(Q\ge1\), pigeonhole the fractional parts of \(jk/N\) for \(0\l
        -(-1)^{i+j}2^{\max(-\Delta,0)}.
 \]
 The right side is nonzero because \(D\) has an odd prime factor. Its log size is at most \(Q\log D+(N/Q)\log2+\log2\). Optimizing \(Q\) proves the claim. For the exact-order residual of an odd rank \(d>1\) written as \(a_0 2^k\) with a positive integer \(a_0\le d^C\), take \(N=2^s d\) and \(D=2^{s+1}d\,a_0\). This yields the explicit scale \(p\le\exp(O_{s,C}(\sqrt{d\log d}))\), at first-power divisibility.
+
+
+## A quantitative norm bound for any number of binary terms
+
+The elementary argument extends to any \(K\) and to composite moduli. Let \(q>1\) be odd, \(D=\operatorname{ord}_q(2)\), and \(b_i\in\langle2\bmod q\rangle\) for \(1\le i\le K\). Suppose
+\[
+ B+A\sum_i a_i b_i\equiv0\pmod q ,
+\]
+where \(A,B,a_i\) are integers, \(AB\ne0\), and some odd prime \(\ell\) divides \(A\) but not \(B\). Put \(H=\log(|B|+|A|\sum_i|a_i|)\). For every integer \(Q\ge1\),
+\[
+ \log q\ \le\ Q^K H+\frac{2D\log2}{Q}.
+\]
+Signs may be absorbed in the \(a_i\); the \(b_i\) need only be subgroup residues, with no height bound on their original representatives.
+
+Choose \(t_i\) such that \(b_i=2^{t_i}\bmod q\). Simultaneous pigeonholing of \(Q^K+1\) vectors of fractional parts gives \(1\le j\le Q^K\) and integers \(\Delta_i\equiv jt_i\bmod D\) with \(|\Delta_i|\le D/Q\). Set \(g=\gcd(j,D)\), \(j_0=j/g\), \(D_0=D/g\), and \(\Delta'_i=\Delta_i/g\). Choose \(u\) with \(u j_0\equiv1\bmod D_0\) (take \(u=0\) if \(D_0=1\)). Both \(\alpha=(uj_0-1)/D_0\) and \(h_i=(t_i-u\Delta'_i)/D_0\) are integers. Work in the free integral algebra with generators \(V,T\) and monic relations
+\[
+ V^g=1,\qquad T^{j_0}=2V^\alpha ,
+\]
+where powers of \(V\) can be reduced modulo \(g\). Its rank is \(g j_0=j\). It maps to \(\mathbb Z/q\mathbb Z\) by \(V\mapsto 2^{D_0},\ T\mapsto 2^u\). At this evaluation \(T^{\Delta'_i}V^{h_i}\) becomes \(b_i\). With \(B_0=\max(0,-\min_i\Delta'_i)\), the integral element
+\[
+ T^{B_0}\left(B+A\sum_i a_i T^{\Delta'_i}V^{h_i}\right)
+\]
+therefore vanishes under evaluation. Its multiplication determinant is divisible by \(q\): the evaluation row functional has coefficient 1 on the constant basis element, so adding its other coefficients times the corresponding rows to the first row makes that row zero modulo \(q\).
+
+The determinant is nonzero. Over an algebraic closure at \(\ell\), in every branch \(T\) and \(V\) are units, and the parenthesized term is \(B\) modulo the maximal ideal since \(\ell\mid A\) and \(\ell\nmid B\). At the complex branches \(|T|=2^{1/j_0}\), \(|V|=1\). Multiplying the bounds over the \(j\) branches bounds the logarithmic absolute determinant by
+\[
+ jH+g\bigl(B_0+\max_i|\Delta'_i|\bigr)\log2
+ \ \le\ Q^K H+2D\log2/Q.
+\]
+This proves the estimate.
+
+For fixed \(K\) and \(1\le H\le D\), choosing \(Q\) of order \((D/H)^{1/(K+1)}\) gives \(\log q\ll_K D^{K/(K+1)}H^{1/(K+1)}\). For an exact rank \(D=2^{s+1}d\) with odd \(d>1\), take \(q=p\), \(B=1\), \(A=D\) and a signed binary-block representation of \((p-1)/D\). Polynomially bounded integer coefficients give
+\[
+ p\le\exp\!\Bigl(O_{s,K,C}\bigl(d^{K/(K+1)}(\log d)^{1/(K+1)}\bigr)\Bigr).
+\]
+For growing \(K\) consisting of individual binary digits, \(p\mid2^{2^s d}+1\) bounds \(K=O_s(d)\) and gives \(H=O_s(\log d)\). Fixing \(Q\) large enough in terms of \(s,\delta\), any prime \(p\ge\exp(\delta d)\) must have at least \(\gg_{s,\delta}\log d\) nonzero binary digits in its normalized residual. These bounds do not assume \(d\) is prime, and still impose no restriction on an arbitrary residual without a suitable short representation.
