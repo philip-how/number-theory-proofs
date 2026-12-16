@@ -97,3 +97,16 @@ For \(p>Z\) write \((a+c)/|c|=d p^2\), with \(d\le 2X/(|c|Z^2)\). The quotient b
 for each \(c\). Each pair \((p,d)\) accounts for at most one integer \(t\). Since \(2^{\omega(q_c)+1}\le\exp(O(n/\log n))\), even after summing over all the shifts this loss is \(o(L)\), by the above estimates for \(L,D,Z\). The earlier medium-prime loss is also \(o(L)\), so some \(t\) protects every quotient in the menu. Each quotient is also coprime to \(c\), since all primes dividing \(c\) are at most \(n\).
 
 For the opposite construction let \(r_n=\lfloor\log n\rfloor\). For each shift with \(0<|c|\le n/(10\log n)\) choose a distinct prime \(p_c\in(n,2n]\). These are prime to \(D\). The exact-depth constraints \(X+Dt+c\equiv p_c^{r_n}\bmod p_c^{r_n+1}\) have product modulus of logarithm at most \((1/5+o(1))n\log n\), whereas \(\log L\sim n\log n/3\). The interval therefore contains a simultaneous solution. This strengthened version still concerns comparison sequences only: it isolates how much information about the exact factorial is lost by working only with finitely truncated local congruences, even when the truncation depths grow.
+
+
+## 6. An analytic version beyond three quarters
+
+The smooth-modulus estimate of [Mangerel, Theorem 1.5 and §6.3](https://doi.org/10.1017/fms.2021.67) allows the factorial divisor in §5 to be increased to \(m_n!=\lfloor\alpha n\rfloor!\) for some fixed \(\alpha>3/4\). Choose \(\alpha<4/5\) and strictly inside the range \(3/4+\lambda\) of the power-saving estimate for ultrasmooth moduli in §6.3. Keep the other factors in \(D\) and the interval for \(t\) unchanged. Then \(D=X^{\alpha+o(1)}\) and every prime-power factor of \(D\) is \(X^{o(1)}\); for the latter, Legendre's formula bounds \(v_p(n!)\log p=O(n)\) uniformly. The same is true of \(q_c=D/|c|\).
+
+For each \(0<|c|\le n/3\), the numbers \(B=(X+Dt+c)/|c|\) occupy one unit class modulo \(q_c\) in an interval of relative length \(X^{-o(1)}\) at size \(X^{1-o(1)}\). Apply the power-saving ultrasmooth-modulus estimate at both endpoints. Expanding the squarefree and coprimality indicators by Möbius inversion in its main term gives \(L\prod_{p\nmid q_c}(1-p^{-2})\), with additional error \(O(\sqrt{X/|c|}\,2^{\omega(q_c)}/\phi(q_c))\). This is \(L X^{-1/2+o(1)}\). The progression estimate contributes \(L X^{-\delta_0+o(1)}\) for some fixed \(\delta_0>0\), uniformly over these shifts, because the interval is only subpolynomially short relative to its endpoint. Since \(q_c\) contains all primes through \(n\), the main term's proportion lost to squares is \(O(1/(n\log n))\). Summing over all shifts still leaves a survivor. The opposite construction remains valid as \(\log L\sim(1-\alpha)n\log n>(1/5)n\log n\), larger than the required CRT modulus bound.
+
+Neither comparison has the exact factorial recurrence. Indeed if a positive integer sequence \(w_n\) in the displayed relative interval also satisfied \(w_n\mid w_{n+1}\) eventually, its integer ratio would be
+\[
+ w_{n+1}/w_n=n+1+O(n2^{-n/4})=n+1
+\]
+eventually. Then \(w_n/n!\) would eventually be constant, and proximity forces that constant to be one.
