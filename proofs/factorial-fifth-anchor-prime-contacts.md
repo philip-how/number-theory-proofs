@@ -85,3 +85,34 @@ Fix one of the finitely many possible \(\gamma\), and put \(E=\mathbb Q(\gamma)\
        =\big(D\operatorname{Norm}_E(d_0u_0)\big)^2 .
 \]
 In both cases the right square is integral and the left is a fixed polynomial in \(p\) of degree \(e\ge3\) with distinct roots \(-C/\sigma(\gamma)\). Siegel's theorem on integral points of this nonsingular hyperelliptic curve gives finitely many \(p\), with no effective cutoff asserted. This proves the simultaneous-contact claim. In particular it also prevents simultaneous square contacts at all these anchor rows, without addressing isolated square divisors.
+
+
+### Effectivity for the integer-shift and independent-sign claims
+
+The two claims in the opening paragraph of this section in fact have an elementary effective cutoff. In the notation of the proof, suppose \([F:\mathbb Q(\gamma)]=2\). Its involution would send \(L\) to \(u+v-L\). For a fixed integer shift with \(|c|>1\), the sum \(u+v=1/c-1/c^3\) is not an integer, whereas the sum of these two integral traces would be a rational algebraic integer. In the sign case (including \(c=\pm1\)), the involution would send \(L\) to \(-L\). A lift \(\sigma_h\) to \(K\) would then send \(J\) to either \(-J\) or \(-\bar J\), by the quadratic equation with norm \(p\). In the latter case apply complex conjugation to get \(\sigma_{-h}J=-J\). In either case the corresponding multiplier preserves the lower-half support, so is the identity, impossible for a nontrivial action on \(F\). Thus \(\gamma\) generates \(F\) in both cases.
+
+Set \(T=d(u-v)\), \(C=T^2\), \(f=[F:\mathbb Q]\). For large \(p\), the trace \(\tau=\operatorname{Tr}_F(y)\) is exactly one of the finitely many integers \(T\sum_i \epsilon_i\), since these are its possible residues modulo \(p\) and it has size \(O(\sqrt p)\). Let \(\gamma_i\) be the distinct nonzero conjugates of \(\gamma\). The polynomial
+\[
+ \mathcal P_{\gamma,\tau}(Z)=
+    \prod_{\epsilon_i=\pm1}
+        \left(\tau-\sum_{i=1}^f\epsilon_i\sqrt{C+Z\gamma_i}\right)
+\]
+lies in \(\mathbb Z[Z]\) by sign symmetry and Galois invariance. It is nonzero: the linear radicands have distinct roots and independent squareclasses in \(\overline{\mathbb Q}(Z)^\times/(\overline{\mathbb Q}(Z)^\times)^2\), by valuations at these roots, so flipping one sign prevents a factor from being identically zero. The relation \(y_i^2=C+p\gamma_i\) makes \(p\) a root. This proves finiteness effectively without Siegel for these targets. For example, with \(G=(4d+|d(u+v)|)^2+C\) bounding \(|\gamma_i|\), Cauchy's coefficient bound and then the root bound give
+\[
+ p\le 1+\left(f|T|+f\sqrt{C+G}\right)^{2^f}
+\]
+after the initial trace comparison holds. This is deliberately coarse.
+
+### A short exact seventh-denominator calculation
+
+For \(\ell=7\) and the independent-sign case the exceptional set is empty. For \(p\ge289\), \(\operatorname{Tr}(L)\) equals the sum of the three signs, since \(|\operatorname{Tr}(L)|\le6\sqrt p\). All signs equal would force \(L=\pm1\), as \(L\mp1\in p\mathcal O_F\) and each embedding is smaller in magnitude than \(p\). Negate \(L\) if necessary to leave trace \(1\).
+
+Let \(t=\operatorname{Tr}(\gamma)\), \(u=\sigma_2(\gamma)\), \(s=\sigma_2(L)\) and \(z=\operatorname{Norm}(L)\), with \(\gamma=(L^2-1)/p\) and \(\sigma_2\) denoting the second elementary symmetric function in this paragraph. The identities for the symmetric functions of the squares give
+\[
+ s=-1-pt/2,\qquad z=s+\frac{p^2}{2}(t^2/4-u).
+\]
+In particular \(t\) is even, \(0\le t\le12\), and \(t^2/4-u\) is integral. If it is nonzero,
+\[
+ |z|\ge p^2/2-6p-1>8p^{3/2}\qquad(p\ge289),
+\]
+contrary to \(|L_i|\le2\sqrt p\). Otherwise \(z=s\), and the irreducible cubic of \(L\) would factor as \((X-1)(X^2+s)\). The remaining primes are \(29,43,71,113,127,197,211,239,281\); direct modular multiplication gives no simultaneous signs at \((p-1)/7,2(p-1)/7,3(p-1)/7\) for any of them.
