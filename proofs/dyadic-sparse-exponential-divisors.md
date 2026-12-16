@@ -176,6 +176,37 @@ It follows that \(R=\operatorname{Res}(F,C)\ne0\) has valuation at least \(v(D)\
 \]
 where \(M\) is the Mahler measure, meaning the product of \(\max(1,|z|)\) over roots for a monic polynomial. This has the same bound as for the full resultant. At finite places \(F\) is integral and Gauss norm multiplicativity for the two monic factors gives \(\|C\|_v\le\|B_0\|_v\le\max(1,|c|_v^{-1})\). The local root product therefore implies \(c^{\deg F}R\in\mathcal O_E\). This scalar is coprime to \(D\), so the nonzero norm of \(c^{\deg F}R\) has magnitude at least \(D^t\), whereas the additional normalized Archimedean cost is only \(O_c(t)\). The same upper bound as before contradicts this. In particular for fixed \(K\), actual square witnesses with at most \(K\) bits (or a bounded number of runs) are excluded at the stated \(n^{1-1/K}\) logarithmic scale.
 
+### Sparse quotients at the subexponential scale
+
+The algebraic grid also gives an effective square-divisor exclusion for ratios of sparse integers. Suppose \(D=N_0/M_0>1\) is an odd integer, both numerator and denominator are positive signed binary sums with exponents \(O(n)\), with at most \(L\) distinct bit positions in their union. In each sum take distinct exponents with coefficients \(\pm1\). Then, for fixed \(L,c\) and the exponent bound,
+\[
+ D^2\mid2^n+c\quad\Longrightarrow\quad
+ \log_2 D < C n^{\,1-1/(L+1)}
+\]
+for large \(n\), for an effective \(C\). Both numerator and denominator may be much larger than \(D\).
+
+Their least exponents agree by oddness of \(D\); normalize both so that the bottom exponent is \(0\), and let \(a\) be their common maximum position across the two supports. Thus \(a\ge\log_2 D-O_L(1)\). Use the algebraic grid above, approximating the \(L-2\) interior ratios **and \(n/a\)** simultaneously. This gives \(t\ll Q^{L-1}\) with \(\operatorname{dist}(t n/a,\mathbb Z)\le1/Q\). One may require \(m=a/t\le n\) by performing approximation at parameter \(TQ\) and then multiplying \(t\) and the chosen integers by a fixed \(T\) greater than the bound on \(a/n\). The grid numerator and denominator polynomials \(A_N,A_M\) are integral with coefficient \(1\)-norm at each embedding at most \(L2^{2m/Q+1}\). The forward or reciprocal monic binomial \(B\), as above, now has \(\log_2 M(B)\le m/Q+O_c(1)\), by the added approximation. In the reciprocal case reverse both numerator and denominator using the same padded degree \(t\), preserving their evaluation ratio at \(T_0\).
+
+Let \(J\) be the monic product of the common copies of irreducible factors of \(B\) in \(A_N,A_M\). Put \(F_0=A_N/J,\ H_0=A_M/J\). Partition the squarefree \(B=B_A B_B\), where \(B_A\) consists of all factors dividing \(F_0\). The product
+\[
+ R=\operatorname{Res}(F_0,B_B)\operatorname{Res}(H_0,B_A)
+\]
+is nonzero. At primes over any \(p\mid D\), the valuation inequality in the earlier squarefree-polynomial argument applies to these evaluations: both are integral there, their ratio is \(D\), and \(B(T_0)\) contains \(D^2\) up to a local unit. Thus \(R\) contains \(D\) at those places. At finite places, \(F_0,H_0\) have Gauss norm at most one by monicity of \(J\) and integrality of the original polynomials. The two root-product bounds, and multiplicativity of Gauss norm for \(B_A B_B=B\), show that the denominator of the rational norm of \(R\) divides \(|c|^{t[E:\mathbb Q]}\).
+
+For an archimedean embedding and a root \(\beta\) of either block, let \(j_\beta\) be its multiplicity in \(J\). The appropriate original polynomial \(A_N\) or \(A_M\) has exactly that multiplicity at \(\beta\) by the coprimality of the resultant pair. Evaluate its quotient by \(J\) at \(\beta\) as the divided derivative of order \(j_\beta\) divided by
+\(\prod_{\gamma\ne\beta}(\beta-\gamma)^{j_\gamma}\).
+The product of these nonzero denominators over the roots of \(B\) belongs to \(E\). It is integral if the forward binomial is used. In the reciprocal case all roots at a prime over \(c\) have absolute value \(|c|_v^{-1/\deg B}\), so its norm denominator divides \(|c|^{t[E:\mathbb Q]}\) as well: there are at most \((\deg B)(\deg J)\) differences, counted with multiplicity. Its archimedean norm is thus at least \(|c|^{-t[E:\mathbb Q]}\). On the numerator side each divided derivative at an embedding has bound
+\[
+ \binom{t}{j_\beta}\|A_{\rm original}\|_1
+        \max(1,|\beta|)^t .
+\]
+As \(\sum_\beta j_\beta=\deg J\le t\), the binomial factors cost at most \(t\log_2(2t)\) averaged over embeddings. Combining these bounds gives
+\[
+ \log_2 D\ll_c
+ \frac{n+a}{Q}+\frac{nt\log(2L)}{a}+t\log(2t).
+\]
+Choose \(Q\) a sufficiently large constant times \(n/\log_2 D\), rounded up. Then the first term is a small fraction of \(\log_2 D\). The other terms, with \(t\ll Q^{L-1}\) and \(a\ge\log_2 D-O_L(1)\), contradict the displayed inequality when \(\log_2 D\ge C n^{1-1/(L+1)}\) with \(C\) sufficiently large. This cutoff requires only a sparse numerator and denominator, not a sparse expansion of their quotient.
+
 ## Scope
 
 These exclusions are ineffective as stated. They place a lower bound tending to infinity on the binary complexity of the stated exponentially large proper divisors and square roots. They do not bound a generic square divisor, do not eliminate squares of subexponential size, and in particular do not settle either fixed-shift squarefreeness question. A related minimal-coset use of the same gcd theorem for a different sparse-multiple problem appears in [this Collatz note](https://rstation.ai/r/collatz/posts/37).
