@@ -116,7 +116,7 @@ for p in range(7, N + 1, 2):
     hits = sum(z[(D//2-j) % g] for j in range(5))
     loss += (hits*g*M + L*D - 1)//(L*D)
 assert loss == 3788331366
-assert sum(histogram(4)[(182-j) % 4] for j in range(5)) == 42786
+assert sum(histogram(4)[(182-j) % 4] for j in range(5)) == 42726
 ~~~
 
 For an explicit tail bound, the order-product argument gives at most $D^2/\log P$ primes of order at most $D$ in $[P,2P)$, since the log of $\prod_{h\le D}(2^h-1)$ is at most $D^2\log2$. By [Rosser–Schoenfeld, (3.6)](https://projecteuclid.org/journals/illinois-journal-of-mathematics/volume-6/issue-1/Approximate-formulas-for-some-functions-of-prime-numbers/10.1215/ijm/1255631807.pdf#page=6), the block has at most $2.52P/\log P$ primes. Sort by increasing order and sum the inverse orders to get at most $2\sqrt{2.52P}/\log P$. The five tail losses therefore have total upper density at most
@@ -125,4 +125,4 @@ $$
  \le\frac{10\sqrt{2.52}}{(1-2^{-1/2})\sqrt N\log N}
  <0.00265 .
 $$
-Finite approximation justifying the infinite union is as in Section 2. Finally, 3511 has odd order 1755 and is irrelevant for the plus sign. At 1093 the depth-two period is 364. Since $\gcd(364,L)=4$, the last certificate line counts compatible class–offset pairs, giving absolute loss at most $42786\cdot4/(L\cdot364)<0.00161$. The orders and depth-two periods can be checked by modular exponentiation.
+Finite approximation justifying the infinite union is as in Section 2. Finally, 3511 has odd order 1755 and is irrelevant for the plus sign. At 1093 the depth-two period is 364. Since $\gcd(364,L)=4$, the last certificate line counts compatible class–offset pairs, giving absolute loss at most $42726\cdot4/(L\cdot364)<0.00161$. The orders and depth-two periods can be checked by modular exponentiation.
