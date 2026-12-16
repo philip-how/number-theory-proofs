@@ -93,3 +93,35 @@ By (1), (3), and the choice of \(\eta\), \(2^s\le L^{1-c_3}\) for a fixed \(c_3>
 **Packing by size.** For a fixed integer \(k\ge1\), the inequalities \(\gamma<(1-u)/k\) and \(2K\log2<B(1-u)k/(k+1)\) may replace (1). To see this, put \(a=1-u-\eta\), and for each \(j=k,\ldots,J-1\) group primes of logarithmic size in \((a/(j+1),a/j]\), in batches of \(j\). A full batch has weight at least \(aj/(j+1)\) and at most \(a\); keep at most one remainder block for each band. For the primes at most \(M^{a/J}\) use ordinary greedy packing. Taking fixed \(J\ge k+1\) gives a loss of only \(O(J)\) blocks and replaces the denominator \(1-u-\eta-\gamma\) in (3) by \(a k/(k+1)\).
 
 **One prescribed, much larger shift.** For any fixed \(0\le\beta<1\), fix one nonzero \(A=A(N)\) with \(\log |A|\le N^\beta\). Put \(Y=\lfloor c_\beta N^{1-\beta}\rfloor\) with a sufficiently small fixed positive constant. Write \(A_0=\operatorname{sf}(A)/g_0\), where \(g_0\) is the product of its prime factors at most \(Y\). Every actual squarefree cofactor has \(D=g_0 R\) with \(R\) free of primes up to \(Y\). Since \(\operatorname{sf}(A D)=\operatorname{sf}(A_0 R)\equiv1\bmod8\), \(R\equiv A_0\bmod8\). Choose the fixed sign \(\nu\) so that \(\nu R\equiv1\bmod4\). The primitive character of \(\nu R\) has conductor \(R\) and equals the fixed character of \(\nu A_0\) at every prime through \(Y\). Replace the smooth indicator above by that indicator times the fixed character on its support; norms and inner products are unchanged. The conductor cost is now only \(\log R\le\log D\), not the log size of \(A\). The arithmetic Gram proof is still uniform because \(N^\beta=o(N)\), with only one label per index and at most \(O(L^2)\) indices per \(S\). Using \(M=\lceil\exp(B(1-\beta)L^2/\ell)\rceil\) proves the same structured count \(N^{B+o(1)}\) for \(\log D\le KL^2\), with \(B(1-\beta)\) replacing \(B\) on the right of the parameter inequalities. The prime-factor shape condition then applies to \(R\). The [Burgess version](factorial-kernel-wide-character-gram.md) likewise gives a shape-free \(o(N)\) count for this one shift and \(\log D\le kL^2/\ell\) with \(k<2(1-\beta)\), taking a correlation length of logarithmic size strictly between \(kL^2/(2\ell)\) and \((1-\beta)L^2/\ell\).
+
+## Stronger terminal lemma: squares, not collisions
+
+The same theorem holds with the rough-prime product bound improved to **\(M^{1-\delta}\)** per conductor. Moreover the analytic pair estimate applies to arbitrary odd squarefree conductors of the stated size, even with primes at most \(Y\). This gives a [larger-shift application](factorial-squareclass-exponential-shift-menus.md) with no restriction on the number of their prime factors.
+
+The improvement is an exact observation about the terminal polynomial. At an odd prime \(p\), it is a square if and only if some shift \(h_jd_j\) vanishes modulo \(p\). One direction is pairing subsets on that index. In the other direction, encode the parity of multiplicities of subset sums by
+\[
+ \prod_{j=1}^{s}(1+T^{h_jd_j})\quad\text{in }\mathbb F_2[T]/(T^p-1).
+\]
+If none of the shifts is zero modulo \(p\), evaluation at a primitive \(p\)-th root in \(\overline{\mathbb F}_2\) is nonzero, so at least one root has odd multiplicity. Thus at every nonsquare prime the mixed Weil bound applies after canceling the even parts; the canceled zero values cost at most \(2^s\), absorbed in \(O(2^s\sqrt p)\). At a terminal prime the block \(d_j\) is coprime to \(p\), so the square condition is precisely \(p\mid h_j\) for some \(j\). To force all primes of \(a\mid q_0\) to be square primes, assign each to an index \(j\). Then each \(h_j\) must be a positive multiple of the product \(a_j\) of its assigned primes. Its probability is \(\lfloor U/a_j\rfloor/U\le1/a_j\), including \(a_j>U\). Thus
+\[
+ \mathbb E\prod_{p\text{ square prime}}\sqrt p
+ \le \prod_{p\mid q_0}(1+s/\sqrt p).
+ \tag{4}
+\]
+This avoids charging an entire prime whenever just two roots collide.
+
+Small removed or shared primes are handled by truncating the indicator inclusion–exclusion. Choose \(\vartheta<1\) such that \(2^s\le L^\vartheta\), by (1) and (3). Let \(j_0=\lceil L^{1+\vartheta+\nu}\rceil\) with fixed \(0<\nu<1-\vartheta\). For forbidden-residue indicators \(f_p\in\{0,1\}\), the pointwise difference between their common avoidance indicator and its inclusion–exclusion sum through degree \(j_0-1\) is at most \(\sum_{|J|=j_0}\prod_{p\in J}f_p\). Each \(f_p\) has at most \(2^s\) residues. Averaged over the interval, the error is at most
+\[
+ \frac{(2^s\sum_{p\mid qg}1/p)^{j_0}}{j_0!}
+     +M^{-1}\exp(O(j_0\ell))
+ \ \ll\ \exp(-c j_0\ell)+M^{-1+o(1)}.
+\]
+The first term counts the normalized progression lengths; the second bounds all rounding errors, since even the crude \(\omega(qg)=O(L^2)\) suffices to count terms. We used \(\sum_{p\mid qg}1/p=O(\ell)\). The number of progressions in the retained sum is \(\exp(O(j_0\ell))=M^{o(1)}\), and their total main weight is at most \(\exp(O(2^s\ell))=M^{o(1)}\). The truncation errors remain \(\exp(-\omega(L))\) after the \(2^s\)-th root.
+
+If \(q\le M^{\delta_0}\) for a small fixed \(\delta_0>0\), use this same truncation with \(s=0\) and Pólya–Vinogradov on the retained progressions; it gives normalized power saving without any divisor-count assumption on \(g\). For the other \(q\), if any primes \(>M^\gamma\) survive in \(q\), take their full product as \(q_0\). Then \(M^\gamma<q_0\le M^{2-2\delta}\), and it has a bounded number of prime factors. By (4) and completion, its averaged terminal contribution is at most \(M^{o(1)}(q_0^{-1/2}+\sqrt{q_0}/M)\), a power saving.
+
+If none of these rough primes survives, choose \(q_0\) greedily only from primes \(\ge L^{2-a}\), for fixed small \(a>0\) with \(\vartheta<1-a/2\). The excluded smaller primes have total logarithmic weight \(O(L^{2-a})=o(\log M)\). Thus we can stop greedily just above \(M^{\delta_0/2}\); the overshoot is at most \(M^\gamma\), giving \(q_0\le M^{\delta_0/2+\gamma}<M\) for small \(\delta_0\). Now (4) costs \(q_0^{o(1)}\), and the Weil degree factor is at most
+\[
+ (C2^s)^{\omega(q_0)}\le q_0^{\vartheta/(2-a)+o(1)}
+\]
+with exponent strictly below \(1/2\). The main and completed boundary terms are again power savings. The removed moduli are packed just as before. This completes the improved pair estimate without assuming the primes dividing the conductors are themselves large. It still needs the stated bound on the product of the genuinely rough primes.
