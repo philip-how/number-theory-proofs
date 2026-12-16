@@ -160,3 +160,45 @@ $$
 Here the hypothesis uses the order of $-3$ itself, not the order of $-3/2$ used earlier. Fix the initial modulus $L$ to contain the small-prime periods $\operatorname{ord}_{p^2}(2)$ through a large fixed cutoff $Y$, and use $n=Lm$ for each shift on a list. The small primes are safe by the same anchor $2^n=1$, for $j>Y^2$. For $p>Y$, a possible congruence in $m$ has period $t$ divisible by $r_p'/\gcd(r_p',j)$; if $p$ is ordinary it has the extra coprime factor $p$. If $p$ is base-2 Wieferich and $p\ne j$, a square hit forces it to be common Wieferich. The exceptional prime $p=j$ is harmless at density scale: if compatible its period is at least $r_j'$, which tends to infinity with $j$, since $\lvert(-3)^{r_j'}-1\rvert\ge j$.
 
 The reciprocal tails for ordinary primes are uniformly small for large prime $j$, by the same Brun–Titchmarsh average used earlier (now $r_p'\gg\log p$). The common-prime tails are small on a relative density-one set of prime $j$, by the same average with (6). Choose the base tails sufficiently small for a union over $k$ members. For each fixed finite group of lists, on $m\in[X,2X]$ remove common periods $t\le X$ by the reciprocal tail, and remove $X<t\le d\le C X$ as $o(X)$, where $d=\operatorname{ord}_{p^2}(2)$ and $C$ is a sufficiently large constant for the fixed union. Indeed $p>d>X$ in that common-prime range and $1+X/t\le(1+C)X/t$. The remaining common primes with $d>CX$ inject along with the high ordinary primes by the exact lifted determinant, not necessarily its divisibility by $p$. Counting only primes through $Bn\log n$ gives the same disjoint-edge argument and finite deletion, now within the density-one set of eligible primes and with constants depending on $k,L$. This conditional conclusion still leaves open all witnesses beyond the stated cutoff.
+
+
+### A budget for the loss from the exact local density
+
+Let $\delta_T$ denote the limit of finite-prime survival densities for the ordinary sieve on a finite tuple $T$ of prime exponents $j$. This is the density in the periodic limit, not an assertion of a natural density after removing every ordinary prime. Let $U_T(B)$ be the upper natural density of rows surviving the actual cutoff $p\le Bn\log n$ jointly. Then $U_T(B)\le\delta_T$, because every fixed finite sieve is eventually included. For any finite collection of pairwise disjoint tuples,
+$$
+ \sum_T\left(\delta_T-U_T(B)-\sum_{j\in T}\frac1j\right)_+\le B .
+ \tag{7}
+$$
+Indeed, for any $\epsilon>0$, the periodic finite-prime approximation and summable reciprocal-period tail give at least $(\delta_T-\epsilon)X$ low survivors through $bX\log X$ among $n\le X$, by choosing a sufficiently large fixed finite cutoff and then a sufficiently small $b>0$, common to this finite collection. Remove up to $(U_T(B)+\epsilon)X$ surviving the full cutoff, and at most $X\sum_{j\in T}1/j$ nonprimitive rows. All remaining deficits are witnessed by distinct ordinary primes in $(bX\log X,BX\log X]$, using the primitive determinant injection across the disjoint tuples. The prime number theorem bounds their total by $(B+o(1))X$. Let $\epsilon\downarrow0$. Thus deleting $O(B/\epsilon+1)$ vertices (the constant may depend on tuple size) from sufficiently large prime indices makes **every** remaining tuple of that fixed size have $U_T(B)\ge\delta_T-\epsilon$.
+
+For singletons write $\delta_j,U_j(B)$. The baseline for large prime $j$ is the one for the fixed shift $+3$:
+$$
+ |\delta_j-\delta_1|\ll\frac{\log\log j}{j\log j}.
+ \tag{8}
+$$
+At every prime $p$ with $j\nmid p(p-1)$, multiplication of the exponent by $j$ conjugates the two forbidden congruences for $2^n+3$ and $2^n+3^j$, since the $j$-th power map is an automorphism of the entire unit group modulo $p^2$. On these primes the finite periodic densities agree exactly, as the periods are also prime to $j$. The cost of restoring $p=j$ or $p\equiv1\bmod j$ in either sieve is at most the sum of $1/(p d_p)$ over these primes. The bound $d_p\gg\log p$ and Brun–Titchmarsh in the bands $[2^h j,2^{h+1}j]$ give (8), by summing $O(1/[j(h+1)(\log j+h)])$ over $h\ge0$.
+
+In particular for every fixed $B>0$,
+$$
+ \lim_{j\to\infty,\ j\ {\rm prime}}U_j(B)=\delta_1 .
+$$
+The positive deficits in (7) are summable over singletons. On a relative density-one set of prime $j$ they are $o(\log j/j)$: in a dyadic prime interval use Markov's inequality with threshold $\epsilon\log J/J$ and the tail of the convergent sum, then use a diagonal choice of $\epsilon\downarrow0$. Together with (8) this gives $\delta_1-U_j(B)=o(\log j/j)$ on such a set. These statements concern each fixed coefficient $B$ and upper natural density only.
+
+An explicit baseline bound is $0.877<\delta_1<0.887$. For the lower bound, sum $1/(p d_p)$ over $5\le p\le10^6$ satisfying $(-3)^{d_p}=1\bmod p$ (including nonordinary primes pessimistically). The sum is at most $121221575236/10^{12}$ by rounding each contribution upwards. It can be checked with the sieve and order loop in [the ordinary-run certificate](dyadic-ordinary-prime-runs.md#5-explicit-density-bounds-at-square-depth), keeping a prime exactly when the modular-power test passes. The one-offset tail from that same explicit bound is less than $0.000785$. For the upper bound the five ordinary primes $5,7,11,13,19$ alone have forbidden residue and period pairs
+$$
+ (17,20),\ (17,21),\ (33,110),\ (46,156),\ (310,342).
+$$
+Finite enumeration gives $3036170$ surviving classes modulo $3423420$. All these numerical computations only concern the ordinary baseline; none asserts full squarefreeness.
+
+### Weaker common-Wieferich summability for the existence transfer
+
+The single-shift existence transfer at the beginning can use the weaker assumption
+$$
+ \sum_{p\in\mathcal W}1/r_p<\infty,\qquad r_p=\operatorname{ord}_p(-3/2),
+ \tag{9}
+$$
+in place of its logarithmically weighted hypothesis, if the conclusion about the set of eligible prime shifts is weakened from full relative natural density to full reciprocal-prime density. Here full reciprocal-prime density means the omitted primes have reciprocal sum of size $o(\sum_{j\le X,\ j\ {\rm prime}}1/j)$, and in fact the omitted sufficiently large primes in this argument have convergent reciprocal sum.
+
+Keep the original anchor $n=j+Lm$ and delete $j\mid n$. For a common Wieferich prime let $g_p$ be the order of the coset of $-3/2$ modulo the subgroup generated by $2$ in the units modulo $p^2$. If $g_p=1$ and $j\mid r_p$, then $j\mid d_p=\operatorname{ord}_{p^2}(2)$ and the hit congruence forces $j\mid n$; it does not hit the surviving rows. If $g_p=1$ and $j\nmid r_p$, the same period bound $t_p\ge r_p$ holds. If $g_p>1$, a hit for prime $j$ forces $g_p=j$, and only this one shift can suffer the reduced period $r_p/j$ at this prime. Consequently the one possible excess is bounded by $E_j=j\sum_{p\in\mathcal W,\ g_p=j}1/r_p$, and $\sum_{j\ {\rm prime}}E_j/j<\infty$ under (9). The shifts with $E_j$ exceeding a fixed small constant have convergent reciprocal sum. The prime $p=j$ is still handled separately as before.
+
+Thus one may still choose arbitrarily many fixed good prime shifts with one common $L$ in the original proof. Its distinct-prime counting, and the [effective abc refinement](effective-abc-high-square-witnesses.md#3-weaker-early-hit-hypotheses-for-3), are unchanged. In particular the corresponding finite-liminf support assumption still yields infinitely many fixed shifts with positive upper density of wholly squarefree rows; neither support assumption is proved here.
