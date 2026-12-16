@@ -96,3 +96,45 @@ $$
 This is the elementary symmetric estimate in [Jiang, §§2–4](https://arxiv.org/html/2609.09221v4), with the same normalizing prime sum but variable $j$. To verify its uniform range here, use the exact saddle $s>0$ satisfying $\sum_{p>Y}(1+(p/s)^r)^{-1}=j$. Partial summation and the prime number theorem give $s=(1+o(1))j\log j/J_r$; the omitted small primes cost at most $\pi(Y)=o(j)$ in this equation. The sum $\sum_p\log(1+(s/p)^r)\sim rJ_r s/\log s$ loses only $O(\pi(Y)\log s)=O(H^{1/r})=o(j)$ from the omitted primes. The Bernoulli coefficient comparison at integer mean in Jiang's Lemma 2.4 loses $O(\log j)$. These estimates give (5).
 
 Replacing $M$ by $U$ and $j$ by $m$ affects the explicit logarithms of the falling factorial, factorial, and (5) by $O_r((D+1)\log H)=o(m)$. The modulus cost $O_r(H^{1/r})$ and the product loss in (4) are also $o(m)$. Apply Stirling to $m!e_m$ and use $(U)_m=m!\binom{U}{K}$ to obtain (1). No estimate here is a uniform relative count of such rare windows with starting points bounded in terms of $H$; natural density first lets the starting-point range tend to infinity for each fixed window length.
+
+
+## 4. A right-tail lower bound at the covering scale
+
+Recall the pointwise surplus construction in [the maximal admissible-set note](maximal-prime-power-admissible-sets.md). In fact it also gives a right-tail **frequency** estimate. Fix $0<\kappa<1/(rq)$ and $0<\epsilon<1$. Uniformly for integers $1\le k\le\kappa\log H/\log\log H$, set
+$$
+ b_{H,k}=\frac{H^{1/r}k^{1-1/r}}{\log H}.
+$$
+Windows with at least $qH+(1-\epsilon)\frac{rq}{r-1}b_{H,k}$ $r$-free positions have density at least
+$$
+ \exp\!\bigl(-O_{r,\kappa,\epsilon}(b_{H,k}\log(k+2))\bigr).
+\tag{6}
+$$
+At the upper end of the $k$ range, the exponent on the right has scale $(H\log\log H/\log H)^{1/r}$. This is a lower bound on frequency, not a matching large-deviation upper bound.
+
+For the proof put $y=(H/k)^{1/r}$ and first sieve only with $q'\le y$ (here $q'$ denotes a prime, not the constant $q$). The number $M_y$ of surviving positions has
+$$
+ \mathbb E M_y=qH+\left(\frac{rq}{r-1}+o(1)\right)b_{H,k},\qquad
+ \operatorname{Var}(M_y)\ll_r H^{1/r}.
+\tag{7}
+$$
+The mean is the Euler product and prime tail used in the earlier note. For the variance, Fourier-expand the survivor indicator on $\mathbb Z/\prod_{q'\le y}q'^{\,r}\mathbb Z$. A frequency with nonzero prime support $d$ (squarefree) is of the form $a/d^r\ne0\bmod1$, has coefficient of magnitude at most $d^{-r}$, and occurs once. For a modulus $Q=d^r$, discrete Parseval gives
+$$
+ \sum_{a\bmod Q,\ a\ne0}\left|\sum_{j\le H}e^{2\pi i aj/Q}\right|^2
+   =Q(H\bmod Q)-(H\bmod Q)^2\le Q\min(H,Q).
+$$
+This follows by discarding the complete periods in the exponential sums at nonzero frequencies. Multiplying by $d^{-2r}$ and summing over all $d\ge2$ bounds the variance by $O_r(\sum_d\min(1,H/d^r))=O_r(H^{1/r})$. Thus the lower threshold in (6) already holds for a proportion $1-o(1)$ of phases of the sieve through $y$.
+
+Fix any such phase. For each prime $p$ satisfying $y<p\le H^{1/r}$, let $k_p=\lceil H/p^r\rceil\le k$. Use the CRT covering construction for the indices $0,\ldots,k_p-1$, whose modulus $C_p$ satisfies
+$$
+ \log C_p\le(rq+o(1))k_p\log k_p,\qquad
+ \log C_p\ll_r k_p\log(k_p+2).
+$$
+The first inequality is for large $k_p$, and a fixed choice covers each bounded $k_p$. It uses only primes $O_r(k_p\log(k_p+2))<y$. Because $\kappa<1/(rq)$, these choices have $C_p\le p^r$ uniformly for large $H$. If the small deleted classes are $a_{q'}$, impose $a+i_{q'}p^r\equiv a_{q'}\bmod q'^{\,r}$ over the covering primes and their covering indices $i_{q'}$. Every representative $1\le a\le p^r$ in the resulting class modulo $C_p$ yields a redundant deletion modulo $p^r$: all its possible window indices $0\le i<k_p$ were covered already. There are at least $\lfloor p^r/C_p\rfloor\ge p^r/(2C_p)$ such representatives, so the independent choice of the deleted class at $p$ is harmless with probability at least $1/(2C_p)$.
+
+The total logarithmic cost of preserving the survivors at these primes is bounded by
+$$
+ \ll_r \sum_{y<p\le H^{1/r}} k_p\log(k_p+2)
+ \ll_r H\log(k+2)\sum_{p>y}p^{-r}
+ \ll_r b_{H,k}\log(k+2).
+$$
+For $p>H^{1/r}$ the probability of avoiding the eligible set is $1-M_y/p^r$ and the product costs only $O_r(H^{1/r}/\log H)$ in logarithmic size; use $M_y\le(1-2^{-r})H+O(1)$ from the prime 2. All choices of large-prime residues are independent conditional on the small phase. This proves (6) by averaging over the good small phases and transferring the product probability to natural density as above.
