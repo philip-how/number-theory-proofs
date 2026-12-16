@@ -143,3 +143,28 @@ This certified run also yields infinitely many starts with runs of length 17 avo
 Fix \(e\ge3\). The maximal run length for the truncated **ordinary** \(p^e\)-sieve is \(k=4\cdot5^{e-1}-1\). More precisely, the cutoff \(Y(X)\to\infty\), \(Y(X)=o(X\log X)\) gives a positive limiting proportion of starts of that length, and the cutoff through \(c_e m\log m\) gives a positive lower proportion for some \(c_e>0\). No larger run can pass any cutoff including 5.
 
 At 5 and 7 the orders lift to \(4\cdot5^{e-1}\) and \(3\cdot7^{e-1}\), respectively. In each case a hit exists in exactly one residue class, because \(-3\) is already in the subgroup modulo the prime and the ordinary lift supplies the full principal-unit kernel. The two periods are coprime and the latter exceeds \(k\). Use CRT to place the predecessor on the bad class at both, so the next \(k\) rows avoid them. For \(p\ge11\), the new coordinate modulo \(p^{e-1}\) is independent of all previous smaller-prime periods and the tame factor \(d_p\). At most \(k\) digits are excluded, and \(p^{e-1}>k\). The product \(\prod_{p\ge11}(1-k/p^{e-1})\) converges positively. The same fixed-sieve / tail argument as for squares applies, now with reciprocal periods \(1/(p^{e-1}d_p)\), even bounded above by \(p^{1-e}\). The period at 5 forbids a longer run. This is not a result for all untruncated prime powers.
+
+
+## 5. Refinement: \(1.615n\log n\) by omitting two already-bad exponent classes
+
+The same conclusion for ordinary squares holds with \(1.615\) instead of \(1.60\), on a set of lower natural density greater than \(0.00036\). The refinement uses the [residual-candidate argument for prime exponents](plus-three-prime-exponent-cutoff.md), but here only one-way compatibility is required, not equality of the two orders.
+
+Write \(a=2,b=-3\), and \(A_o=\prod_{\ell\ge5}(1-\ell/(\ell^3-1))\). In the notation of that argument, put \(f_\ell=1-\ell/(\ell^3-1)\), \(D_5=5/124,\ D_7=7/342\) and \(D_{3|1}=3/13\). For odd \(\ell\), the one-way compatible probability is \(f_\ell\) (subtract just one direction of unequal index), and fixing a **unit ratio** \(17\) modulo \(\ell\) has the same \(D_\ell\) as before. For \(p\equiv1\bmod3\), the one-way 3-adic compatible probability is \(10/13\).
+
+The 2-adic compatibility mass is \(1/4\) from \(p\equiv5,11\bmod24\) (both nonsquare and no 3-adic condition), plus
+\[
+                    M=\frac38+\frac{19}{224}
+\]
+from \(p\equiv1\bmod3\). Here classes \(7,13,19\bmod24\) cost nothing further. In class 1, with \(s=v_2(p-1)\ge3\), both logarithms are even, and one-way compatibility has conditional probability \(2/3+(1/3)4^{-(s-1)}\), whose average over \(s\) is \(19/28\); the class contributes \(19/224\). Thus the full compatible Haar measure is \(E=(1/4+M(10/13))A_o\), agreeing with the independently calculated \(\Delta\) in §1.
+
+For a high prime, remove the gate forcing \(n\equiv17\bmod20\), an already-bad class at 5, and the one forcing \(n\equiv17\bmod21\), already bad at 7. The gate densities and their intersection are just as in the prime-exponent proof, replacing the untouched equality factors by the untouched one-way factors:
+\[
+ \begin{aligned}
+ E_5&=\left(\frac1{16}+\frac1{56}\frac{10}{13}\right)D_5 A_o/f_5,\\
+ E_7&=M D_{3|1}D_7 A_o/f_7,\\
+ E_{5,7}&=\frac1{56}D_{3|1}D_5D_7 A_o/(f_5 f_7).
+ \end{aligned}
+\]
+In particular forcing the unit ratio at a local place imposes precisely the same condition as before, regardless of whether the untouched places use equality or just compatibility. Finite Chebotarev tests bound the actual residual upper density by \(E-E_5-E_7+E_{5,7}<0.54550\), even using only the Euler factors of \(A_o\) through \(10^4\) for the upper bound (their total coefficient is positive).
+
+The argument of §1 now charges the one-per-prime error only for candidates outside the two gates. With the same finite union and reciprocal-period loss, the total excluded fraction is at most \(0.121221575236+0.000353-0.00292631+1.615(0.54550)+o(1)<0.99964\). This refinement too is only for ordinary squares in the stated range.
