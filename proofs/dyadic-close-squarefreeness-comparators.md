@@ -38,3 +38,14 @@ For \(v_n\), choose \(K=\lfloor n^{1/3}\rfloor\) and \(e_n=\lfloor n^{1/3}\rfloo
  X+Mt+c\equiv p_c^{e_n}\pmod{p_c^{e_n+1}} .
 \]
 These impose one class of \(t\) modulo the product of the indicated prime powers, since \(M\) is a unit modulo each. Its logarithm is \(O(n^{2/3}\log n)=o(n)\), but \(\log L\gg n\). Thus choose a \(t\) in the interval satisfying the whole system. The congruences give the prescribed exact valuation at every selected shift. For the finitely many small indices, take \(u_n=v_n=2^n\); the permitted intervals are disjoint and ordered for large \(n\).
+
+
+## Agreement at small multiplicative orders as well
+
+The comparators can also agree with \(2^n\) modulo \(p^2\) for every odd prime with \(\operatorname{ord}_p(2)\le \nu\sqrt n\), for any sufficiently small fixed \(\nu>0\) satisfying
+\[
+ \alpha+\theta+2\kappa/\log 2+\nu^2<1/2.
+\]
+Multiply \(M\) by the square of \(\operatorname{lcm}\{2^d-1:1\le d\le\lfloor\nu\sqrt n\rfloor\}\). Its log is at most \((\nu^2+o(1))n\log 2\), by bounding the lcm by the product. Thus \(L\) still beats \(X^{1/2}\) by a fixed power. In the survivor count only primes outside the enlarged support need be excluded; the same error bound applies. For prime exponents \(n\), the possible order \(2n\) of a nonseed divisor of \(2^n+1\) is beyond this cutoff, so \(u_n+1\) is still squarefree.
+
+For the nonsquarefree comparison choose primes in \((A n,2A n]\) for a fixed \(A>\max(\kappa,\nu^2\log2+1)\). The log of the unsquared lcm above is bounded by \((\nu^2/2+o(1))n\log2\), so it rules out only \((\nu^2\log2/2+o(1))n/\log n\) primes in the new band. The prime number theorem leaves far more than the required growing menu size. The same CRT argument applies. This extra agreement concerns the complete set of low-order primes, not only those below a bound on their size.
