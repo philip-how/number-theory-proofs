@@ -50,3 +50,26 @@ For \(p>|v|\), the latter term is zero, since \(e\le p-1\). Thus at genuine firs
  (B^e-1)/p\equiv z Q_p(2)\pmod p.
 \]
 If \(p\) is ordinary and \(0<|z|<p\), a square hit therefore forces \(v_p(B^e-1)=1\), rather than allowing the affine unit to lift trivially at that exact order multiple. The cofactor estimates above use actual first-level divisibility; this identity does not establish distribution for the remaining digit congruence.
+
+## A vanishing margin below the quadratic scale
+
+Set \(L=\log X,\ \ell=\log L\) and fix \(a\ge0\), \(b>0\), and \(c>0\). With the same log-smooth cofactor condition, put
+\[
+ G=cX\exp(-aL/\ell),\qquad P=X^2\exp(-bL/\ell).
+\]
+The general bound excludes all such first-level hits on a density-one set of rows if \(b>2a+2\log2\). It excludes the ordinary squared hits under the weaker \(b>a+2\log2\). In fact the affected row counts are at most
+\[
+ X\exp\!\left((2a-b+2\log2+o(1))\,L/\ell\right)
+ \quad\text{and}\quad
+ X\exp\!\left((a-b+2\log2+o(1))\,L/\ell\right),
+\]
+respectively. These also give relative density one among prime rows under the strict inequalities.
+
+Here the relevant smooth-number estimate is
+\[
+ \log\Psi(E,L)=(2\log2+o(1))L/\ell
+ \qquad\text{if }\log E=(1+o(1))L .
+\]
+For the upper bound use Rankin with \(\alpha=(\log2)/\ell\). For primes \(q\in[L/\ell^2,L]\), \(q^{-\alpha}=1/2+o(1)\) uniformly, and there are \((1+o(1))L/\ell\) such primes. The smaller primes contribute \(o(L/\ell)\) to the log Euler product: their number is \(O(L/\ell^3)\) by the prime number theorem upper bound and each term is \(O(\log\ell)\) by \(q\ge2\). Thus the Euler product contributes \((\log2+o(1))L/\ell\) to the logarithm, as does \(E^\alpha\). For the lower bound, use products of primes in \([L/\ell^2,L]\) with total exponent at most \(\lfloor\log E/\log L\rfloor\). Unique factorization gives \(\binom{k+j}{j}\) distinct products for \(k=\lfloor\log E/\log L\rfloor\), \(j=\#\{q\in[L/\ell^2,L]\}\), both \((1+o(1))L/\ell\). Stirling gives the same log main term.
+
+Apply the upper bound at \(E=P/G=c^{-1}X\exp((a-b)L/\ell)\), so \(S\le E\Psi(E,L)\), and include the \(1+X/G\) multiplier only for first-level hits. The excluded subfamily still requires the affine divisor gate and smoothness; the shrinking margin does not remove those conditions.
