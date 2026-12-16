@@ -72,3 +72,19 @@ Modulo \(L=4D^2-p=3D^2-C^2\) substitute \(p=4D^2\), and divide by \(D\), which i
  L\mid 16(2U+\mu)D^3-4wVD^2+2V.
 \]
 The right side is nonzero because \(D\) is even and \(V\) odd. Also \(L\ne0\) for prime \(p\). The exact equation gives \(|\mu|\ll X^{\max(0,\theta+4\alpha-1/2)+o(1)}\). Each choice of \(D,w,\mu,s\) and sign gives \(X^{o(1)}\) possible divisors \(L\), each determining \(p\). This proves the wild count; when \(w=0\) we have \(\mu=X^{o(1)}\) regardless of \(\alpha\). As a pointwise variant, if \(|D|\le X^\delta\) with \(\delta<1/3\) and \(\theta+4\alpha+2\delta<1\), then \(\mu=X^{o(1)}\), the nonzero dividend is \(o(X)\), and \(|L|\asymp X\), impossible.
+
+## Small neighborhoods of rational phases
+
+The wild count also works near any rational target for \(w/p\), without summing the target numerators. Let \(d\) be any integer with \(1\le d\le X^\rho\), and assume there is some integer \(a\) such that \(t=dw-ap\) satisfies \(|t|\le X^\theta\). Multiplying the exact identity by \(d\) and absorbing the \(a\)-term into \(\mu'=d\mu-aVD\) gives
+\[
+ 4A^2 L dU=8pD^2dU+2dVD-ptVD+\mu'p^2 .
+\]
+Thus \(|\mu'|\ll X^{\max(\rho,\theta+4\alpha-1/2)+o(1)}\), and
+\[
+ L\mid 16(2dU+\mu')D^3-4tVD^2+2dV.
+\]
+For nonzero dividends, the number of contacts is
+\[
+ O_\epsilon\bigl(X^{1/2+\rho+\theta+\max(\rho,\theta+4\alpha-1/2)+\epsilon}\bigr),
+\]
+by counting \((D,d,t,\mu',s,\mathrm{sign})\) and divisors. There is no count over \(a\). A zero dividend would force \(D^2\mid 2dV\), placing it in the tame sector with at most \(O_\epsilon(X^{\rho+4\alpha+\epsilon})\) contacts when \(\rho+4\alpha<1\). If \(v_2(d)\le2\), there is no zero dividend at all, since \(p\equiv1\bmod8\) gives \(4\mid D\) and \(V\) is odd. In particular, at each fixed rational target the count has a power saving for \(\theta<1/2-2\alpha\).
