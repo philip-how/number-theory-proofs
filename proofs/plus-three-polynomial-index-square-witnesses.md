@@ -65,3 +65,34 @@ Claim the density of roots of this normalized polynomial mod m is ≤C_f m^(−1
 * If q|M_B and s<D, the reduction is a unit times T^s minus constant (because terms in higher degree have extra M_B factor); root multiplicity at most D−1. If q∤M_B, the polynomial is a unit affine input/output transform of f minus a constant. Unless f is a pure power translate A(T−t)^D+C over Q, such polynomials cannot have root of multiplicity D for all but finitely many q: t would be fixed by the top two coefficients and the remaining coefficient identities for f=A(T−t)^D+C fail over Q and thus over large q. The multiplicity interpolation bound is therefore ≤D² q^(−k/(D−1))≤q^(−k/D) for large q.
 * For s=D and q|M_B (f monomial), or f a pure power translate and q∤M_B, the good-q congruence reduces via a unit affine change to z^D=R mod q^k. If R=0, density ≤q^(−k/D). Otherwise let v_q(R)=D r<k (nondivisible valuations give no roots). Because q∤D, ≤D unit roots lift, #roots fraction ≤D q^(−k/D) q^(−(k−D r)(1−1/D))≤q^(−k/D) for sufficiently large q. For the finitely many bad q invoke the fixed-coefficient first interpolation bound, paying only an absolute constant per q. CRT proves claim.
 As in the earlier full-index criterion, b=ord_p(−3) divides m by g|ell, so p divides (−3)^m−1 and m≫log p. Every fixed supporting prime eventually becomes incompatible since d|M_B^s while ell≠0. Thus conditional C mass tends zero by dominated convergence with weight (log p)^(-1/D). Conditional ordinary mass is ≤C∑_{p>B}1/(p m^(1/D))≪∑_{p>B}1/(p(log p)^(1/D))→0 since p∤M_B and at most D wild roots modp. Empirical fixed-progression densities equal CRT densities by the tail proof, so a sufficiently large fixed B gives positive global density. No claim the intrinsic weighted early-index set is known to be this sparse.
+
+
+## An actual square transfer at a balanced index
+
+Suppose $n=m^2+c$, with fixed integer $c$, $m=a j+b\asymp X$ for fixed $a>0,b$, and $p\asymp P\ge X$. Write
+$$
+ g=\gcd(m,2p-1),\qquad v=m/g,\qquad t=(2p-1)/g .
+$$
+The integer $t$ is coprime to $p(p-1)$, and $(2p-1)^2=1\bmod p(p-1)$. Raising to the $t^2$-th power therefore gives the exact square-depth equivalence
+$$
+ p^2\mid 2^{m^2+c}+3
+ \quad\Longleftrightarrow\quad
+ p^2\mid {\rm num}\big(2^{v^2+ct^2}-(-3)^{t^2}\big).
+ \tag{4}
+$$
+Here ${\rm num}$ denotes the numerator after reducing the rational expression to lowest terms. The numerator is nonzero by multiplicative independence. On $m\mid2p-1,\ c=0$, both $m,t$ are odd, so (4) becomes the symmetric equivalence with $p^2\mid 3^{t^2}+2$. This identity involves a single actual square witness, not two rows sharing one prime.
+
+In a prime band $p\asymp P$, requiring $t\le T$ gives at most
+$$
+ O_{a,b,c}\!\left(\frac{X T^4}{P\log P\,L_4(P)}\right)
+ \qquad
+ \left(L_4(P)=\max(1,\log\log\log\log P)\right)
+ \tag{5}
+$$
+actual row–prime incidences using [checked effective abc](https://math.mit.edu/~drew/abc/#effectiveabc). Indeed for each $t$ there are $O(Xt/P)$ positive $v$'s, and the fixed pair determines $m$ from $p$. Its numerator has log height $O_c(t^2+v^2)=O_c(t^2)$. If it has a square divisor from this band, its radical deficit includes $\log p$; the effective estimate bounds this deficit by $O_c(t^2/L_4(P))$. Sum over the pairs and divide by $\log P$. The elementary estimate omits $L_4(P)$. In particular the bound is $o(X)$ on a dyadic band with $g\ge X^{1-\beta}$ and $X\le P\le X^{4(1-\beta)/3}$, for any fixed $0\le\beta<1/4$. When $v$ is fixed the count instead is $O((P/X)^3/(\log P\,L_4(P)))$, hence $o(X)$ through $P=o(X^{4/3}(\log X\,L_4(X))^{1/3})$. The identity also gives the necessary inequality $t^2+v^2\gg_c\log P\,L_4(P)$.
+
+The exact mechanism is the agreement of a polynomial at two evaluations. If $t j=u p+v$ and $G(Z)=t^D f((uZ+v)/t)$ for $\deg f=D$, then
+$$
+ G(p)\equiv G(0)+p(G(1)-G(0))\pmod{p(p-1)}.
+$$
+Indeed $p^j\equiv p\bmod p(p-1)$ for every $j\ge1$. At an ordinary supporting prime the actual period is $pd$, so $d\mid G(1)-G(0)$ suffices to remove the correction term. No such balance is known in the generic early-hit tail. Even allowing all sign choices in the square transform, if $tj=\rho v\bmod pd$ with $\rho^2=1\bmod pd$ and $0<|t|,|v|\le T<j\le X$, then reduction modulo $p$ gives $tj=\pm v\bmod p$. Thus $p\le TX+T$, since otherwise the congruence is a nonzero integer equality. In polynomial far bands the needed parameters cannot in general be bounded by powers of $\log p$ by this compression alone.
