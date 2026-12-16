@@ -77,3 +77,18 @@ For any finite lists of bases, the Chinese remainder model gives independent geo
 There is also an exact, weaker infinitude criterion in the plus color. Put \(F_s=2^{2^s}+1\); if it has a square then no exponent in this color is good, since \(F_s\mid2^{2^s u}+1\). When it is squarefree, consider odd Wieferich-clean \(u\) coprime to \(F_s\). This is a downward-closed family under divisibility. If infinite, it either contains infinitely many distinct prime exponents or contains every power of one odd prime. Each of these rows is automatically ordinary-clean: \(pd_p\) can divide such a pure prime power only if \(d_p=1\), making \(p\mid F_s\), which was forbidden. Conversely any squarefree row is in that family, because if \(p\mid F_s\) then \(p\mid u\) would add a valuation. Thus even the infinitude problem reduces exactly to the remaining Wieferich ranks after this seed restriction, without claiming those ranks leave infinitely many exponents.
 
 Finally the named positive-translate cases \(2^j+1\) and \(2^j-1\) stand or fall together. A translate of the latter gives a shift \(c\ge0\) of \(2^j\); \(c=0\) cannot work for infinitely many exponents. Every \(c\ge2\) is accessible in both families. For \(c=1\), every squarefree odd \(2^j+1\) gives the squarefree even value \(2(2^j+1)=2^{j+1}+2\), now also a translate of \(2^j+1\). Conversely a positive translate of \(2^j+1\) is already accessible in the minus family. Even \(c\) divisible by \(4\) cannot give late squarefree rows, and \(c=2c'\) with \(c'\) odd reduces to the odd shift \(c'\) by factoring out \(2\). Hence the two named powers cases are equivalent to finding some fixed positive odd \(c\) with infinitely many squarefree \(2^j+c\). This equivalence does not select such a shift.
+
+
+## Why sparseness measured by witness primes cannot test a cover
+
+For each color \(s\ge0\) and each odd prime-power rank \(r^b\), select at most one **actual** prime \(p\) with \(\operatorname{ord}_p(2)=2^{s+1}r^b\), in any way and without assuming which ranks are representable. The selected primes have counting function \(O(Y\log\log Y/(\log Y)^2)\) through \(Y\). In particular their reciprocal sum, and more generally their sum weighted by \((\log p)^\alpha/p\) for fixed \(\alpha<1\), converges. This does not bound all Wieferich primes, only one selection per rank, as would suffice to record a putative square-witness cover.
+
+Write \(A=2^{s+1}\), so \(p=1+Akr^b\). For \(b\ge2\) the number of candidate ranks is \(O((Y/A)^{1/2}\log^2 Y)\), giving \(O(\sqrt Y\log^2 Y)\) after summing \(A^{-1/2}\). For \(b=1,\ A>\sqrt Y\), the number of ranks is at most \(\sum_{A>\sqrt Y}Y/A=O(\sqrt Y)\). For \(A\le\sqrt Y\), discard the selected ranks with \(r\le Y/(A\log Y)\): the prime number theorem and \(\log(Y/(A\log Y))\gg\log Y\) give \(O(Y/(\log Y)^2)\) after summing \(A^{-1}\). All surviving primes have \(k\le\log Y\).
+
+At fixed \(A,k\), the dimension-two upper sieve for \(r,Akr+1\) prime and \(r\le Y/(Ak)\) gives
+\[
+ \ll \frac{Y}{Ak(\log Y)^2}
+       \prod_{\substack{\ell\mid k\\\ell>2}}\frac{\ell-1}{\ell-2}
+       +O\big((Y/(Ak))^{1/2+o(1)}\big).
+\]
+Indeed there are two forbidden classes at odd \(\ell\) unless \(\ell\mid k\), since \(A\) is a power of two. Also \(\log(Y/(Ak))\gg\log Y\) uniformly in this range. Expanding the singular factor into a divisor sum gives the reciprocal-weighted average \(O(\log\log Y)\) over \(k\le\log Y\). Summing \(A^{-1}\) and the errors proves the count, and dyadic summation gives the weighted convergence. Thus a complete cover needs to be tested by the represented rows or ranks, not by the thinness of selected witness primes.
