@@ -67,3 +67,33 @@ Indeed the fractional arguments are $a_j/e$, and the base-$p$ digit sum of $a(q-
 More generally, take a product of finitely many such orbit products raised to fixed integer weights $w_a$, where negative weights mean inverses. Replace $A_a$ by $\prod_a A_a^{w_a}$ and the orbit valuations by $\sum_a w_a S_{ga}$. The joint conclusion holds if this sum is nonconstant in $g$. The exponent pattern can now contain negative numbers, but only the differences from the chosen-place exponent are used, and after clearing them the two monomials still have disjoint support. The conjugate absolute values are again all equal, so the finite-unit argument applies unchanged.
 
 For prime-power $e$, restricting the orbit representatives to units gives a simple criterion: when $-1\notin H$, this weighted sum is nonconstant exactly when the weight vector on the quotient is not invariant under multiplication by $-1$. To see this, the profile $g\mapsto S_g$ plus its translate by $-1$ is the constant $ef$; every nontrivial even Fourier coefficient vanishes. For an odd character $\psi$ of the quotient, its Fourier coefficient is proportional to $\sum_{u\in(\mathbb Z/e)^\times}u\overline{\psi(u)}=-e\,L(0,\overline\psi)$, which is nonzero. An odd character modulo a prime power induces an odd primitive character of the same conductor prime, with no extra Euler factors; its value at zero is nonzero by the functional equation and nonvanishing at 1. Fourier convolution now gives the criterion. When $-1\in H$, each individual orbit profile is constant and this proof supplies no exclusion.
+
+## Uniform growing denominators in the split case
+
+One can also let the denominator grow. Fix an integer polynomial $c$, set
+$$
+ E=\left(\frac{\log P}{(\log\log P)^2}\right)^{2/5},
+ \qquad T=P^{1/(4E)} .
+$$
+The total number of quadruples $(p,e,a,t)$ with $P\le p\le2P$, $3\le e\le E$, $p\equiv1\bmod e$, $0<a<e$, $(a,e)=1$, and $|t|\le T$ for which $p\mid (a(p-1)/e+t)!+c(a(p-1)/e+t)$, is
+$$
+ O_c\bigl(P\exp(-c_1\log P/E)\bigr)
+$$
+for an absolute $c_1>0$ and sufficiently large $P$. In particular this bounds actual squares as well. Here are the uniform estimates behind the exponent.
+
+**Balancing the generators.** In the cyclotomic field of degree $d\le e$, use the integral power basis of $\zeta_e$. There are enough units with log coordinates $O(\log e)$ to span the real log hyperplane. For each divisor $f\mid e$ take the units $(1-\zeta_f^j)/(1-\zeta_f)$, $j$ a unit modulo $f$, and their conjugates. They are integral units, and their log bound follows from the sine formula. To see the span, for every nontrivial even character use the units at its primitive conductor $f$; the corresponding Fourier coefficient of $\log|1-\zeta_f^j|$ is nonzero by the primitive Gauss-sum Fourier calculation and $L(1,\chi)\ne0$. This calculation follows by expanding $-\sum_{m\ge1}r^m\cos(2\pi jm/f)/m$ then letting $r\uparrow1$; a difference of translates gives a unit vector with nonzero coefficient. The log vectors are stable under the Galois group, hence span all nonconstant even eigenspaces. Select an independent real basis from the listed vectors.
+
+To translate a log vector into a bounded region about its mean, write the negative of its centered log vector in this basis, and independently round each real coefficient up or down with its original mean. Each coordinate of the rounding error is a sum of $O(e)$ independent mean-zero terms bounded by $O(\log e)$. Hoeffding's inequality and a union bound over embeddings give a choice with maximum error $O(\sqrt e(\log e)^{3/2})$. Minkowski's class bound gives inverse class ideals of norm $\exp(O(e\log e))$. The number of these ideals is at most $\exp(O(e\log e))$, by counting all ideals up to the norm bound at $s=2$ and using $\zeta_K(2)\le\zeta(2)^d$.
+
+The power-basis inversion costs at most $\exp(O(2^{\omega(e)}\log e))$. Indeed the Lagrange polynomials at primitive $e$-th roots have numerator $\Phi_e(z)/(z-\zeta_e^u)$, bounded coefficientwise by $d$ times the maximum coefficient of $\Phi_e$. The product formula for $\Phi_e$, on the circle $1-1/e$, bounds that coefficient by $\exp(O(2^{\omega(e)}\log e))$ through Cauchy's formula. The same product formula at a primitive root, after differentiating the single vanishing factor, bounds $1/|\Phi'_e(\zeta_e^u)|$ by the same quantity. Since $2^{\omega(e)}\ll\sqrt e$, the final coordinate bound for $\pi$ is
+$$
+ |x_j|\le P^{1/d}\exp(O(\sqrt e(\log e)^{3/2})).
+$$
+
+**Counting the finitely many patterns.** The ideal of the correction factor $A/\prod_g g(\pi)^{a_g}$ only depends on the class ideal and the ordered valuation pattern. In fact its every conjugate has absolute value $N(\mathfrak a)^{-e/2}$ exactly: $a_g+a_{g\bar{\phantom{g}}}=e$ for conjugate embeddings, so the product's absolute value is $N(\pi)^{e/2}$. Thus two corrections of the same ideal differ by a root of unity, giving at most $O(d^2)$ choices. Even allowing every possible vector of exponents in $\{1,\ldots,e-1\}^d$ costs only $\exp(O(e\log e))$. Clearing a correction's denominator with the norm of its fixed denominator ideal costs $O(e^3\log e)$ in logarithmic height. The bound is independent of $P$; these fixed denominator primes are smaller than $P$ throughout the stated range.
+
+**Resultant sizes.** The stripped polynomial $B_t$ has degree $O(e^2)$, so its norm $F_t$ has degree $O(e^3)$, and logarithmic coefficient sum $O(e^4\log e+e^2(T+1)\log(e(T+2)))$. This follows by bounding each embedding form's coefficient sum by $d$, using the preceding correction bound, and taking the power $e$ of the rational factorial ratio of height $O_c((T+1)\log(e(T+2)))$. The norm polynomial $G$ has degree $d$ and logarithmic coefficient sum $O(e\log e)$. A Sylvester determinant gives resultant degree $O(e^4)$ in the sliced variables. Its logarithmic value in the box, when nonzero, is bounded by $O_c(e^7\log e+e^5(T+1)\log(e(T+2))+e^4\log P)$, so it has only $O_c(e^{O(1)}(T+1))$ prime divisors of the required size. Zero slices cost at most the same order by the polynomial zero bound. After summing offsets, classes and exponents, the cost at each $e$ is
+$$
+ P^{1-1/d}(T+1)^2\exp(O_c(e^{3/2}(\log e)^{3/2}))\,e^{O_c(1)} .
+$$
+The displayed $E,T$ work because $E^{5/2}(\log E)^{3/2}=o(\log P)$, $\log P/d\ge\log P/E$, and $2\log T=(\log P)/(2E)$. This concerns a growing collection of structured anchor corridors, not all factorial rows.
