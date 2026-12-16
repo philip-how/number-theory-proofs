@@ -185,3 +185,33 @@ def removed(i, a, m):
 assert (removed(0,0,1)*10**12).__floor__() == 8942495235
 assert upper*Fraction(920,879) < Fraction(57597,100000)
 ~~~
+
+## Prime exponents: ordinary cutoff \(2.841r\)
+
+A positive lower relative density of prime exponents \(r\) have no ordinary square divisor \(p^2\mid 2^r+3\) with \(p\le2.841r\). Here the gain comes from using equal multiplicative orders rather than first-level support alone.
+
+For \(r\in[X/\log^2X,X]\), an actual hit with \(p\le cX\) has \(\operatorname{ord}_p(-3)=d_p/\gcd(d_p,r)\). If \(r\mid d_p\), then \(p>r\), and \(p\) divides the nonzero product of \((-3)^e-1\) over \(1\le e\le c\log^2X\). Its log magnitude is \(O(\log^4X)\), and each such ordinary \(p\) has square depth period \(pd_p>X\), so the affected rows are negligible relative to \(\pi(X)\). Discarding primes \(r<X/\log^2X\) is also negligible. In the remaining case both orders are equal.
+
+The relative density of prime exponents surviving the 20 congruences through 149 is
+\[
+ \rho'_{149}=\frac{2959108617541589637278206761596878848000}
+ {3717370291813959579984701486530560000000}.
+\]
+One obtains this by the same CRT inclusion–exclusion, omitting intersections whose combined residue is nonunit; each other combined progression has prime density \(1/\varphi(M')\) at modulus \(M'\). There are 295 nonempty compatible unit intersections. For \(149<p\le30{,}000{,}000\) count only ordinary primes of equal order. There are 525,628, and the sum of the upward-rounded weights \(\lceil10^{12}/\varphi(pd_p)\rceil/10^{12}\) is \(0.000818563797\). To reproduce this with the earlier finite calculation, increase the sieve limit, and after computing \(d_p\), additionally require \((-3)^{d_p/q}\not\equiv1\bmod p\) for every prime divisor \(q\mid d_p\); compute \(\varphi(pd_p)=(p-1)d_p\prod_{q\mid d_p}(1-1/q)\) by integer arithmetic. In the CRT recursion, start from \(\varphi(M)\) instead of \(M\), replace \(M/M'\) with \(\varphi(M)/\varphi(M')\), and skip if \(\gcd(t,M')>1\).
+
+For \(p>U=30{,}000{,}000\), the remainder of the reciprocal sum is \(<0.000564\). Put \(C_0=3(8\log12)^{2/3}(8\log2)^{1/3}\), \(\lambda=2^{-2/3}\). The rank bound above and the [Rosser–Schoenfeld totient estimate](https://doi.org/10.1215/ijm/1255631807) in the relaxed form \(d/\varphi(d)\le3+2\log\log(2P)\) for \(d\le2P\), \(P\ge U\), give the upper bound
+\[
+ \frac{(1+1/(U-1))C_0}{U^{2/3}\log U}
+ \left(\frac{3+2\log\log(2U)}{1-\lambda}
+       +\frac{2\log 2}{\log(2U)}\frac{\lambda}{(1-\lambda)^2}\right)
+ <0.000564 .
+\]
+This uses \(\log\log(2^{j+1}U)\le\log\log(2U)+j\log2/\log(2U)\). Thus the limiting finite-period survival among prime exponents under the equal-order restrictions exceeds \(0.7946394\), even if every original small class is retained for \(p\le149\).
+
+In the formal Galois model of the preceding section, the equal-order support mass is \(T=(71/208)\prod_{q\ge5}(1-2q/(q^3-1))\). For odd \(q\) the equality factor is by symmetry \(2s_q-1\); at 3 the factor is \(7/13\) conditional on \(p\equiv1\bmod3\), and one otherwise. At 2 the equality factor is \(1/2\) when the log of \(-3\) is odd, and \(19/56\) when it is even: the latter comprises \(1/4\) from \(v_2(p-1)=1\) and \(1/12+1/168\) from summing instances with \(v_2(p-1)\ge3\). Thus the coupled factor is \(1/4+(7/26)(19/56)\). For \(q\) dividing a forbidden period \(L\) with unit residue \(t\), the local formula from the preceding section enforces equality automatically there; use equality factors at all other primes. Just the forbidden periods 20 and 21 with \(t=17\) give relative deletions \(75/8094\) and \(399/163016\) from \(T\). Their relative overlap is
+\[
+  \frac{(1/28)(3/26)}{71/208}\,\frac5{114}\,\frac7{328}<0.000011301.
+\]
+These follow by using the \(Q_0,Q_1,D_q\) factors above at the constrained primes. The prime product for \(T\) through \(10^5\) is \(<0.282951935684\). Consequently the eligible equal-order prime set has upper relative density \(<0.279642\), again via finite necessary Chebotarev conditions and not an assertion of unconditional density equality.
+
+Finally, beyond a fixed cutoff \(U_0\) and up to \(X^\gamma\), \(0<\gamma<1/2\), Brun–Titchmarsh bounds the prime row loss relative to \(\pi(X)\) by \(O_\gamma(\sum_{p>U_0}1/\varphi(pd_p))\) over eligible equal-order ordinary primes. Nonunit classes can be counted by one each, hence \(o(\pi(X))\) in this range. Above \(X^\gamma\) use the integer count \(X/(pd_p)+1\). Its main term summed over primes is \(o(\pi(X))\) by the rank bound, and its endpoints cost at most \((0.279642+o(1))c\pi(X)\) in the upper limsup. Taking \(U_0\to\infty\) proves the claim, since \(0.7946394-2.841(0.279642)>0\). This remains a cutoff for ordinary squares, not a theorem about whole-term squarefreeness.
