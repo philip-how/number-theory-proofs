@@ -2,46 +2,39 @@
 
 *Research note, 16 December 2026. AI-assisted derivation; no priority claim. This result is about valuation parity, not squarefree infinitude.*
 
-**Theorem.** For every \(\epsilon>0\) and all sufficiently large \(X\), uniformly for every \(s\ge0\), there are
+**Theorem.** For all sufficiently large \(X\), uniformly for every \(s\ge0\), there are
 \[
-\gg_\epsilon \frac{X}{(\log\log X)^{4+\epsilon}}
+\gg \frac{X}{(\log\log\log X)^2}
 \]
 odd squarefree \(d\in(X/2,X]\) such that \(2^{2^s d}+1\) has a prime \(p\) of odd valuation and exact order \(\operatorname{ord}_p(2)=2^{s+1}d\). The qualifying \(d\) can depend on \(s\). Such a prime is absent from every other \(2^{2^s u}+1\) for odd \(u\le X\), and from every plus value of a different dyadic color. Thus the corresponding rational squareclasses are independent, even in the presence of all the other plus values in this range.
 
 For \(s=0,1\) an elementary residue modulo 8 already gives a positive density of qualifying ranks; the significance is the uniformity in **all** \(s\), and the composite ranks. The analogous prime-rank existence for almost every odd prime \(d\), simultaneously for every \(s\), follows from [Ljunggren's negative-base square theorem, p. 18](https://msleziak.com/temp/Ljunggren.pdf#page=2) and the imprimitive estimate below.
 
-## 1. A small modulus with only high-order components
+## 1. A family of small auxiliary moduli
 
-Put \(B=\log\log X\) and fix \(A>4\). There is a prime \(\ell\in[B^A,2B^A]\) with \(\ell\equiv3\bmod4\) and \(m=(\ell-1)/2\) having no prime divisor \(\le B\). Here is the standard sieve argument. Set \(Y=B^A\) and take primes \(\ell\in[Y,2Y]\) in the class \(3\bmod4\). For each odd squarefree \(b\) the condition \(b\mid(\ell-1)/2\) is a single reduced class modulo \(4b\). The local sieve density is \(1/\varphi(b)\), of dimension one. Bombieri–Vinogradov gives a sum of remainder terms \(O(Y/\log^K Y)\), with \(K\) as large as needed, up to \(D=Y^{1/2}/\log^{K'}Y\). Since \(\log D/\log B>2\) by a fixed margin, the lower linear sieve gives \(\gg_A Y/(\log Y\log B)\) survivors. See [Bombieri, *Le grand crible*](https://www.numdam.org/item/AST_1987__18__1_0.pdf) for Bombieri–Vinogradov, and [Iwaniec, *Rosser's sieve*](https://www.impan.pl/shop/publication/transaction/download/product/102606) for the lower linear sieve.
+Put \(L=\log\log X\), \(B=L^2\), and fix constants \(K>A>4\). Use auxiliary primes \(\ell\in[B^A,B^K]\) with \(\ell\equiv3\bmod4\) and \(m_\ell=(\ell-1)/2\) having no prime divisor \(\le B\). In each dyadic interval \([Y,2Y]\) within this range the lower linear sieve gives \(\gg Y/(\log Y\log B)\) such primes. Indeed, start with primes in the class \(3\bmod4\). For each odd squarefree \(b\), the condition \(b\mid(\ell-1)/2\) is a single reduced class modulo \(4b\). The local density is \(1/\varphi(b)\), of sieve dimension one. Bombieri–Vinogradov bounds the sum of remainders by \(O(Y/\log^C Y)\), with \(C\) as large as needed, up to \(D=Y^{1/2}/\log^{C'}Y\). Since \(\log D/\log B>2\) by a fixed margin, the sieve gives the stated lower bound. See [Bombieri, *Le grand crible*](https://www.numdam.org/item/AST_1987__18__1_0.pdf) and [Iwaniec, *Rosser's sieve*](https://www.impan.pl/shop/publication/transaction/download/product/102606). In particular the auxiliary reciprocal mass satisfies
+\[
+\frac{1}{\log B}\ll \eta:=\sum_{\ell\ {\rm auxiliary}}\frac1{\ell-1}\ll1.
+\]
+The lower bound is the sum of the dyadic bounds; the upper bound follows by summing over all primes between two fixed powers of \(B\).
 
-As in the [odd-valuation layer proof](dyadic-odd-valuation-primitive-layers.md), choose \(q\mid 2^\ell-1\) with \((3/q)=-1\), and let \(F\) be the quadratic nonresidue bit for \(1+2^a\bmod q\) on \(G=(\mathbf Z/\ell\mathbf Z)^\times/\{\pm1\}\). The group has odd order \(m\), and \(F\) is nonconstant since \(F(1)=1\), \(F(3)=0\). Choose a nontrivial translation character with nonzero component of \(F\), of order \(e_0\mid m\). Then \(e_0>B\). A reduced residue class is *usable* if it is outside this character's kernel, so the proportion of usable classes is \(\rho=1-1/e_0\).
+For each auxiliary \(\ell\), choose \(q_\ell\mid 2^\ell-1\) with \((3/q_\ell)=-1\), and let \(F_\ell\) be the quadratic nonresidue bit for \(1+2^a\bmod q_\ell\) on \(G_\ell=(\mathbf Z/\ell\mathbf Z)^\times/\{\pm1\}\), as in the [odd-valuation layer proof](dyadic-odd-valuation-primitive-layers.md). It is nonconstant. Choose a nontrivial translation character with nonzero component of \(F_\ell\), of order \(e_\ell>1\) dividing \(m_\ell\); thus \(e_\ell>B\). Call a reduced class usable for \(\ell\) if it is outside that character's kernel. The fraction of unusable classes is \(1/e_\ell\).
 
 ## 2. Choose the last prime after choosing the small factors
 
-Let \(z\) run over squarefree products of usable odd primes at most \(X^{1/16}\), with \(z\le X^{1/4}\). On the chosen nontrivial component the vector
-\[
-V_z=\prod_{r\mid z\ {\rm prime}}(I+T_r)F
-\]
-is still nonzero. In particular \(V_z\) is nonconstant. For the given \(s\), let \(a=2^s\) in \(G\) and choose \(b\in G\) with \(V_z(ab)\ne V_z(a)\). Pick a prime
-\[
-P\in(X/(2z),X/z]
-\]
-in one reduced class representing \(b\). The last class need **not** be usable. By Siegel–Walfisz there are \(\gg X/(z\ell\log X)\) such primes uniformly in \(z,b\); here the lower endpoint is at least \(X^{3/4}/2\) and \(\ell\) is a fixed power of \(\log\log X\). Then \(d=zP\) is odd and squarefree, and
-\[
-((I+T_P)V_z)(a)=1.
-\]
-By the cyclotomic character identity, \(\Phi_{2d}(2^{2^s})\) is a nonresidue modulo \(q\), hence nonsquare. Distinct pairs \((z,P)\) give distinct \(d\), since \(P\) is its unique largest prime.
+Take squarefree products \(z\) of all primes \(B^{2K}<p\le X^{1/16}\), initially without any residue restriction. Give each \(z\) weight \(1/z\). The total weight is \(\asymp\log X/\log B\) by Mertens' theorem. Normalize these weights to a probability measure: choices of prime factors are independent, with inclusion probabilities \(1/(p+1)\). The mean of \(\log z\) is at most \((1/16+o(1))\log X\), so more than half the weight has \(z\le X^{1/4}\).
 
-To bound the number of pairs, fix \(K>0\) and let \(T=\exp(\ell^{1/K})\). For \(t\ge T\) the condition \(\ell\le(\log t)^K\) allows Siegel–Walfisz. Partial summation over the usable classes gives
+For any fixed auxiliary \(\ell\), the probability that \(z\) contains a prime in an unusable class is \(O(L/e_\ell)=O(1/L)\). To see this, sum \(1/(p+1)\) over the unusable classes. There are \((\ell-1)/e_\ell\) of them, and Brun–Titchmarsh followed by partial summation, starting at \(B^{2K}\ge\ell^2\), gives \(O(L/e_\ell)\). Explicitly the summed counting bound up to \(t\) is \(O(t/(e_\ell\log(t/\ell)))\), whose reciprocal integral up to \(X^{1/16}\) is \(O(L/e_\ell)\). The expected auxiliary mass lost is therefore \(O(\eta/L)\). By Markov's inequality, a total weight \(\gg\log X/\log B\) is on \(z\le X^{1/4}\) with good auxiliary mass \(\eta_z\ge\eta/2\), where good means that all prime factors of \(z\) are usable for that auxiliary.
+
+For each good \(\ell\) the vector
 \[
-\sum_{\substack{T<p\le X^{1/16}\\p\ {\rm usable}}}\frac1p
-\ge \rho\log\log X-K^{-1}\log\ell-O_K(1).
+V_{\ell,z}=\prod_{r\mid z\ {\rm prime}}(I+T_r)F_\ell
 \]
-Indeed the main term is \(\rho(\log\log(X^{1/16})-\log\log T)\), and summing the per-class exponentially small errors over at most \(\ell\) classes gives a bounded error, tending to zero as \(\ell\to\infty\). For the Euler-product weight \(\prod_{p\le X^{1/16},\,p\ {\rm usable},\,p>2}(1+1/p)\), normalize the weights \(1/z\) to a probability. The mean of \(\log z\) is \(\sum_p(\log p)/(p+1)\le(1/16+o(1))\log X\), so at least half the weight lies at \(z\le X^{1/4}\). As \(\sum_p 1/p^2<\infty\), this truncated weight is
-\[
-\gg_K (\log X)^\rho\ell^{-1/K}.
-\]
-Summing the last-prime counts therefore gives \(\gg_{A,K} X(\log X)^{-1/e_0}\ell^{-1-1/K}\) candidate ranks. The factor \((\log X)^{-1/e_0}\) is bounded below by an absolute positive constant since \(e_0>B\). Choose \(A>4\) and then \(K\) so that \(A(1+1/K)<4+\epsilon\).
+is nonconstant, since the selected nontrivial component survives. Given \(s\), write \(a=2^s\) in \(G_\ell\) and choose one reduced class \(b_\ell\bmod\ell\) with \(V_{\ell,z}(a b_\ell)\ne V_{\ell,z}(a)\). For any prime \(P\in(X/(2z),X/z]\) in this class, \(d=zP\) has \(\Phi_{2d}(2^{2^s})\) nonsquare by the cyclotomic character identity. The last class need not be usable.
+
+Count the union of these prime conditions for a fixed \(z\), to avoid counting the same \(P\) repeatedly. With \(M_z=X/(z\log X)\), Siegel–Walfisz gives a sum of single-class counts \(\gg M_z\eta_z\) and a sum over pairwise intersections \(\ll M_z\eta_z^2\), up to negligible errors. Indeed, two different auxiliary primes give a single reduced CRT class modulo their product, at most \(B^{2K}\), and the lower endpoint is at least \(X^{3/4}/2\). The summed errors remain negligible even over all pairs. By Cauchy–Schwarz the union has size \(\gg M_z\eta_z/(1+\eta_z)\gg M_z/\log B\).
+
+The pair \((z,P)\) is identifiable from \(d\), since \(P\) is the unique largest prime. Summing \(X/(z\log X\log B)\) over the retained \(z\) gives \(\gg X/(\log B)^2\) distinct candidate ranks in \((X/2,X]\), uniformly in \(s\).
 
 ## 3. Remove the imprimitive possibilities
 
