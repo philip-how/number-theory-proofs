@@ -58,3 +58,11 @@ Use \(a=1,\ b=q^3,\ r=2q^4\) in the quartic. Its coefficients are small powers o
  B=3q^9/u^3-2q^7/u-u .
 \]
 The magnitude is of order \(q^9\) at \(j=0\) and at most \(O(q^5)\) for \(j\ge2\). Hence only \(u=\pm q\) remains. Its cubic cofactor is \(X^3\pm q^6X^2+3q^7X\pm3q^8\); the plus version at \(q,-q\) takes values \(q^3+7q^8,q^8-q^3\), checking irreducibility by the same root menu. Direct substitution gives discriminant \(-3q^{16}(9-q^5)^2\), again with fixed sign field \(\mathbb Q(\sqrt{-3})\). The uniform three-cycle argument on the same interval applies with \(\kappa_0\) small, and gives the identical contradiction.
+
+## A whole interval of digits on the same annulus
+
+In the last annulus, one may instead allow **every** integer \(r\) with \(q^{9/2}\le |r|\le2q^{9/2}\), imposing \((n!+3)/p^2\equiv r\bmod p\). Keep \(b=q^3\) and \(a=1\). Again \(|B|\) is of order \(q^6\) and the coefficients have sufficiently small polynomial height. The only possible integer roots are \(u=\pm q^j\) with \(0\le j\le4\). In
+\[
+ B=3q^9/u^3-q^3r/u-u
+\]
+the largest term has a unique exponent, respectively \(9,13/2,11/2,9/2,4\) as \(j=0,1,2,3,4\). Its coefficient is bounded away from zero uniformly on either signed digit interval. None has exponent \(6\), so no integer root can occur. The no-linear-factor proof alone gives the exclusion, without using a prime-distribution estimate for the cubic.
