@@ -68,3 +68,16 @@ Here \(\varphi(km)\ge\varphi(k)\varphi(m)\), and the same elementary divisor exp
 ## 4. Transfer to actual exponent rows
 
 A base-2 Wieferich \(p\) that square-divides a term supports \(-3\) modulo \(p\) and is also base-3 Wieferich. Its square-hit phase is at most one class \(a_p\bmod d\). On \(n=M_B u\) with \(M_B=\operatorname{lcm}(1,\ldots,B)\), any compatible phase has period \(d/\gcd(d,M_B)\ge e\): the tame relation gives \(\gcd(a_p,d)=d/e\), and compatibility forces \(\gcd(d,M_B)\mid a_p\). A supporting phase is not zero, so \(d\le B\) is already impossible. Among \(u\le X\), a compatible prime costs at most \(X/e+1\) rows. The \(X/e\) part is \(o_B(X)\) in either branch by summability and \(d>B\). The cardinality bounds make the endpoint errors \(o(X)\) for all \(p\le Y=o(X(\log X)^{1+2A})\) in branch 1, or \(Y=o(X(\log X)^{1+\delta})\) in branch 2. These are bounds on the **actual** square hits through the stated cutoffs; the order of limits is large \(X\) for a fixed \(B\), then large \(B\). Other indices, more complicated ranks and primes above the cutoff still remain.
+
+### Transfer on prime exponent rows
+
+Fix \(0<c<1\), \(0<\alpha<1/4\), and let \(\Delta=1-c+c\log c\). On prime exponents \(X/2<n\le X\), consider actual common-Wieferich square factors with
+\[
+ B<p\le Y=o(X(\log X)^\Delta),\qquad j\le p^\alpha,\qquad
+ \omega(e)\le c\log\log p.
+\]
+The proportion of rows hit by this branch is \(o_B(1)+o(1)\), in the order of limits above. In fact \(g=d/e=\gcd(a_p,d)\) divides a compatible exponent \(n\). Since \(g\le j\le Y^\alpha<X/2\) for large \(X\), primality of \(n\) forces \(g=1\). Thus \(e=d\), \(j=k\), and \(a_p\) is a reduced class modulo \(d\).
+
+There is a useful count by the size of \(d\), not just \(p\). On \(d\asymp D_*\), apply (1) with \(j=k\) and \(P\asymp kD_*\); the possible \(k\)'s are at most \(O(D_*^{\alpha/(1-\alpha)})\). Summing its main terms costs \(O(D_*/(\log D_*)^{1+\Delta})\), since \(\sum_k(k/\varphi(k))^\theta/(k\varphi(k))<\infty\). The summed remainder is smaller by a power of \(D_*\): \(\alpha/(1-\alpha)<1/3\), so \(\sum_{k\le C D_*^{\alpha/(1-\alpha)}}(kD_*)^{1/2+2\beta}(\log D_*)^C=o(D_*/(\log D_*)^{1+\Delta})\) when the sieve level exponent \(\beta\) is chosen sufficiently small. It follows also that \(\sum 1/\varphi(d)\) converges in this branch, using \(d/\varphi(d)\ll\log\log(3d)\).
+
+For \(d\le\sqrt X\), Brun–Titchmarsh in the reduced hit class contributes at most \(O(X/\log X)\sum_{p>B}1/\varphi(d)\). For \(\sqrt X<d\le X/2\), group into \(D_*\le d<2D_*\) and combine the \(d\)-count with the bound \(O(X/(\varphi(d)\log(X/d)))\) per prime. The factor \(\log(X/d)^{-1}\) sums to \(O(\log\log X)\) over these dyadic shells, and \(d/\varphi(d)\ll\log\log X\); the total is \(O(X(\log\log X)^2/(\log X)^{1+\Delta})=o(X/\log X)\). Finally \(d>X/2\) costs at most three exponents per prime. On \(p\le Y\) the count from (1) with \(j=k\) is \(O(Y/(\log Y)^{1+\Delta})\), again by summability of its unweighted coefficients, so this last loss is \(o(X/\log X)\). This proves the relative result without an assumption on Wieferich sparsity; typical-rank primes and the exponential tail are not controlled.
