@@ -52,3 +52,18 @@ There is also an all-order estimate for first-stream rows with independent suppo
  \ll \frac{L^{1/(r+1)}(\log(2Z))^{r/(r+1)}}{\log P}.
 \]
 For \(L<\log(2Z)\) one can use the simpler \(O(L/\log P)\). So all base-2 Wieferich primes combined hit at most the latter optimized bound times \(O(N)\), plus \(O(L/\log P)\) rows. For fixed independent shifts and \(P,N\asymp X\), it is \(o(X)\) if \(H=o((\log X)^{(r+1)/2})\). These are overlap estimates only; a square at one shift need not occur at any other shift.
+
+
+## 3. Cyclotomic refinement for structured divisor meshes
+
+In §1, divide a certificate \((a,b,s)\) by its common gcd and put \(g=\gcd(a,s)\). Then \(\gcd(g,b)=1\) and \(g\mid p-1\). On a true hit, for \(a_0=a/g,\ s_0=s/g\), the rational \(R=2^{s_0}/(-3)^{a_0}\) reduces to \(2^{-b(p-1)/g}\bmod p\). With residual index \(k=(p-1)/d_p\), its exact order is \(g/\gcd(g,k)\). Therefore \(p\) belongs to that cyclotomic factor of \(R^g-1\) after homogenizing. An ordinary true square with \(p\nmid b\) makes the valuation at that cyclotomic factor exactly one, by the companion identity and \(p\nmid g\). Restricting to \(s\ne0\) and \(g\ge G_0\) already saves a factor of order \(G_0\) in the raw log budget, since the lattice counts are \(O(TS/g^2)\) for each \(g\le\min(T,S)\).
+
+A stronger submesh writes \(p-1=a m\), \(n=b m+s_0\), with \(a\le T\) and \(|s_0|\le H\); here \(a\) varies over a selected set \(\mathcal A\) of positive integers. Modulo a genuine prime factor, \(R=2^{s_0}/(-3)\) then has order dividing \(a\). Let \(\mathcal E\) consist of all positive divisors of members of \(\mathcal A\). The candidate primes divide the nonzero numerators of \(R^e-1\) for \(|s_0|\le H,\ e\in\mathcal E\), whose total log budget is
+\[
+ O\left((H+1)^2\sum_{e\in\mathcal E}e\right).
+\]
+The row and interval consequences of §1 apply with this budget. For all \(a\le T\) it is \(O((H+1)^2T^2)\). For \(a\) composed of primes in a fixed finite set, \(\sum e\ll T(\log(2T))^{O(1)}\), so for small enough \(H\) the prime-size endpoint \(p\ll TX\) reaches nearly \(X^2\). For \(a\) restricted to perfect \(j\)-th powers, \(j\ge2\) fixed, the divisor sum is at most \(\sum_{a\in\mathcal A}\sigma(a)\ll T^{1+1/j+o(1)}\); for fixed \(H\) this reaches \(X^{2-1/(j+1)-\epsilon}\) for any \(\epsilon>0\). These are cutoffs inside the stated shapes, with no smoothness condition on \(k\).
+
+For two genuine shifted hits in the same divisor mesh at the same prime, use \(R_i=2^{s_i}/(-c_i)\). If these two rational numbers are multiplicatively independent, their reductions lie in a subgroup of size at most \(a\le T\). The rank-two short-relation product from §2 gives the smaller log budget \(O(T^{3/2}(H+1)^2(H+\log(2Z)))\), summing over the two residual offsets for fixed shifts. The independence condition holds, for example, when \(2,|c_1|,|c_2|\) are multiplicatively independent. This gain cannot be applied to a lone hit.
+ 
+Finally, primitive directions in the original mesh do not automatically share factors. At a true supported prime, if two independent integer vectors \((a_i,s_i)\) give companion congruences, then \(d_p\) divides \(|a_1s_2-a_2s_1|\), by eliminating each base in the cyclic group. If \(d_p>2TS\), distinct primitive vectors \(a_i>0,\ \gcd(a_i,s_i)=1\) cannot both occur. Thus naive sharing of prime factors between different primitive directions offers no saving in this high-order branch.
