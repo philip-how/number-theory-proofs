@@ -70,4 +70,9 @@ For the extremal claim, fix \((\ell,q)=(7,127)\) and let \(u\) be the product of
 
 The density estimate applies in particular to almost all exponents \(n\) after writing \(n=2^s u\): handle bounded \(s\) and then let the bound on \(s\) increase. These certificates improve the size of the parity kernel on those rows. They do not distinguish valuation one from odd valuations at least three and give no bound eliminating an additional isolated square factor.
 
+
+### Private primes in short exponent intervals
+
+For a good exponent \(n=2^s u\), each selected prime has order \(2^{s+1}d\), with half-order \(2^s d\ge n^{1-\epsilon}\). If it divides another plus value, the difference of the exponents is a multiple of the full order. If it divides a minus value, the difference is an odd multiple of the half-order. Thus it occurs in no other plus value and in no minus value in an interval of exponent diameter \(<n^{1-\epsilon}\) around that row. In particular the good plus rows in any such common interval have independent squareclasses, even modulo the span of the minus rows in the interval. This is a private-coordinate statement for the good rows, not a claim of a uniform count of good rows in every short interval.
+
 Related: [pointwise and selected-row kernel bounds](dyadic-kernels-golden-layer-certificates.md); [cyclotomic valuation rule in Jaswal, Lemma 2.1](https://hexagonmath.org/pdf/2612.00638v1).
