@@ -7,7 +7,7 @@ Fix a nonzero integer \(c\). For any fixed \(C>0\),
  \#\{n\le X:\exists p,\ n<p\le n+C\sqrt n,\ p\mid n!+c\}
  \le (C^2/4+o(1))X .
 \]
-In particular any fixed \(C<2\) leaves a positive lower density of rows with no actual prime, hence no prime square, in this window. For \(c=1\) the classical almost-all result at \(o(\sqrt n)\) is due to [Erdős and Stewart](https://www.renyi.hu/~p_erdos/1976-27.pdf); we use the same Wilson reflection and keep the boundary coefficient. Sparse shapes of the gap allow larger windows, even close to linear, as below. No unrestricted larger-prime exclusion is claimed.
+In particular any fixed \(C<2\) leaves a positive lower density of rows with no actual prime, hence no prime square, in this window. For \(c=1\) the classical almost-all result at \(o(\sqrt n)\) is due to [Erdős and Stewart](https://www.renyi.hu/~p_erdos/1976-27.pdf); the [earlier boundary-band note](factorial-reflected-boundary-bands.md) also records the integer-row boundary coefficient. We include it for context and extend the marker count to prime parameters and sparse reflected gaps. Sparse shapes of the gap allow larger windows, even close to linear, as below. No unrestricted larger-prime exclusion is claimed.
 
 ## The fixed-reflection bound
 
