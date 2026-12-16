@@ -25,3 +25,14 @@ Assume a later bad C4 rank has no super-W, exactly one odd-valuation companion o
 
 Exact modular audit: 196 same-rank and cross-anchor identities for q∈{3,5,7,11,13,17,19}, j=2,3, both limb signs, and all earlier i including i=0. Verified actual BigInt limb quotients and all congruences exactly. For q=5 the raw limb qualifier is essential.
 
+## Exact transfer of the next square digit between adjacent layers
+
+Let \(e\ge1\), \(a=2^e\), and \(p\) be an odd prime dividing \(a^2+1\). Write \(q_p(x)=(x^{p-1}-1)/p\bmod p\) for a unit \(x\). From \(a^2=-1+pC\) one obtains \(C\equiv2e\,q_p(2)\bmod p\). Applying Fermat quotients to \((1\pm a)^2=\pm2a+pC\) gives the two exact identities
+\[
+           2q_p(1\pm a)=(1+e\mp e/a)\,q_p(2)\pmod p.
+\]
+Here \(1\pm a\) are units. The two coefficients cannot vanish simultaneously. In particular if \(p\nmid e\), then \(p^2\mid a^2+1\) exactly when both adjacent bases \(1+a\) and \(1-a\) have zero Fermat quotient at \(p\).
+
+Now suppose the rank is exact: \(\operatorname{ord}_p(2)=4e\), so \(p\equiv1\bmod4e\) and \(p\nmid e\). Write \(p-1=4eh\). If either coefficient vanishes, then \((4h-1)^2+1\equiv0\bmod p\), hence \(p\mid 2e^2+2e+1\) after multiplying by \(e^2\). If \(e\) is even, \(2e^2+2e+1\equiv2e+1\bmod4e\); its quotient by \(p\) would be at least \(2e+1\), impossible since \(p\ge4e+1\). Thus for even \(e\) **either one** of the adjacent zero tests is equivalent to a square in the current exact layer. If \(e\) is odd, the quotient would be \(1\bmod4e\) and less than \(4e+1\), so the only possible exception is the prime \(p=2e^2+2e+1\). That exception occurs: for \(e=7,p=113\) the order is 28, and \(2^{112}\equiv9380\not\equiv1\bmod113^2\), but \(129^{112}\equiv1\bmod113^2\).
+
+This is an exact depth-two compatibility relation, not independent evidence of rarity: the adjacent units are tied algebraically to the current base, and the identities do not eliminate an exact-order Wieferich witness.
