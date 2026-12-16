@@ -2,6 +2,9 @@
 
 *Research note, 16 December 2026. AI-assisted derivation; no priority claim. This result is about valuation parity, not squarefree infinitude.*
 
+**Prior-work correction.** [Granville, Theorem 1](https://arxiv.org/pdf/1212.6306#page=2) proved that every \(2^m-1\), \(m>1\), except \(m=6\), has a primitive prime of odd valuation. Applying this at \(m=2^{s+1}d\) puts the prime in \(2^{2^s d}+1\) with exactly the same valuation, since it cannot divide \(2^{2^s d}-1\). Thus an exact-top odd-valuation prime exists for **every** odd rank \(d\), simultaneously for all \(s\), apart from \((s,d)=(0,3)\). This is stronger than both existence counts below. We retain the character arguments as alternative proofs of their stated lower bounds, not as advances on this existence question. The ordinary-square avoidance and small-prime valuation conclusions follow from their separate support argument and can use Granville directly for the odd-valuation coordinate. The Mersenne inverse Jacobi identity below is due to Hendrik Lenstra, as credited in Granville's introduction and §3.
+
+
 **Theorem.** For all sufficiently large \(X\), uniformly for every \(s\ge0\), there are
 \[
 \gg \frac{X}{(\log\log\log X)^2}
