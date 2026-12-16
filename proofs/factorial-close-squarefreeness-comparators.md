@@ -165,3 +165,20 @@ For the lower bound, if $W_p=0\bmod p$ and the recurrence was exact from $p-1$ t
 
 
 More generally, the square hits define the exact local reset condition for the positive comparison. For a squarefree menu shift, any actual witness $p^2\mid n!+c$ with $p>n$ gives the integer interval $[n,p-1]$ of possible recurrence breaks. If a full-depth comparator stayed exact on all those steps, its agreement at index $p$ modulo $p^3$ would give agreement at $n$ modulo $p^2$: the propagation factor from $n$ to $p$ contains $p$ exactly once. Thus a reset must meet each witness interval whose initial row is to be protected. Conversely, take any set of resets meeting those intervals and subdivide further to keep the block ratio at most $4/3$. Within a block there is then no locked early square witness: any $n<p\le E$ with a square would have an unhit interval. The same unit-quotient sieve constructs the positive comparator on the remaining blocks, for the menu of size $O(\sqrt{\log N})$. In a fixed finite window the smallest number of points that meet all the integer intervals equals the largest number of pairwise disjoint intervals (greedily choose successive earliest right endpoints). This isolates the actual interval obstruction; it does not bound its size.
+
+
+### The depleted orbit lifts at every depth
+
+The distinction in Section 4 continues at all depths. For $p\ge5$, $h\ge1$, and $L=2p^{h-1}$ one has
+$$
+ \frac{F_p(p(j+L)+r)}{F_p(pj+r)}
+ \equiv1+2p^h(H_r-W_p)\pmod{p^{h+1}}
+ \qquad(0\le r<p).
+$$
+To prove it write $B(a)=\prod_{k=1}^{p-1}(1+ap/k)$ for the normalized complete-block factor. All its nonconstant coefficients are divisible by $p^3$: the first uses $\sum k^{-1}=0\bmod p^2$ by pairing $k,p-k$ and $\sum k^{-2}=0\bmod p$, the second uses the same square sum, and higher ones have $p^3$ from their degree. The product of $B(a)$ over any $p$ consecutive integers is $1\bmod p^4$, because only the polynomial correction of degree at most three can contribute and its sum over a full period is zero modulo $p$. Inductively, suppose the product over any $p^t$ consecutive integers is $1\bmod p^{t+3}$. Group the next block into its $p$ translates by $i p^t$. Taylor expansion
+$$
+ B(a+i p^t)\equiv B(a)+i p^t B'(a)\pmod{p^{t+4}}
+$$
+is valid for $t\ge1$ since higher terms have depth at least $2t+3$. In the product over translates the first-order term vanishes because $\sum_{i=0}^{p-1}i=0\bmod p$, and the old product raised to the $p$-th power is $1\bmod p^{t+4}$. Thus the normalized factors over length $L$ are $1\bmod p^{h+2}$. The unnormalized factor $((p-1)!)^L$ gives $1-2p^hW_p$, and the short tail ratio gives $1+2p^hH_r$, both at the required depth.
+
+When $H_r\ne W_p\bmod p$, at each stage the $p$ lifts of the current $j$-class in a fixed parity give all $p$ possible deeper residues. In particular for a target $-c=\pm1$, choose $r=0$ or $1$ to make the derivative nonzero (their harmonic sums are $0$ and $1$), then choose parity for the target sign. There are infinitely many positive depleted indices attaining every fixed exact depth, for every $p\ge5$. For ordinary $n!$ and $p\nmid c$, the restriction $n<p$ removes all but the initial $j=0$ block, so the lifted orbit cannot supply recurring witnesses in the original factorial sequence.
