@@ -340,3 +340,48 @@ For \(k\ge1\), let \(W_k(Y)\) count base-2 Wieferich primes \(p\le Y\) with \(p\
 then the upper asymptotic density of **squarefree actual Fermat numbers** by seed index is at least \(1-(\log2)L_k^-\); the lower asymptotic density is at least \(1-(\log2)L_k^+\). Negative lower bounds are of course vacuous. In particular, if \(\lim_{k\to\infty}L_k^+=0\), the actual Fermat numbers are squarefree on a density-one set of indices. This last hypothesis would follow, for example, from bounded total Wieferich mass on the \(\log\log Y\) scale and asymptotic equidistribution of that mass over every fixed odd \(2\)-adic progression. Neither of those two estimates is assumed true here.
 
 Indeed a repeated prime of \(F_s\) is Wieferich, is at most \(\sqrt{F_s}\), and has order \(2^{s+1}\), so it is \(1\bmod 2^k\) for every sufficiently large \(s\) at fixed \(k\). Distinct seeds are coprime. Consequently the number of nonsquarefree \(F_s\) with \(s\le S\) is at most \(W_k(\sqrt{F_S})+O_k(1)\). Since \(\log\log\sqrt{F_S}=S\log2+O(1)\), the limsup upper bound for bad density follows. To use the liminf at unrestricted real \(Y\), take the largest \(S\) with \(\sqrt{F_S}\le Y\); then again \(S=(\log\log Y)/\log2+O(1)\), giving the other inequality. In particular, the unconditioned-in-progression global criterion \(\liminf W_1(Y)/\log\log Y<1/\log2\) would already prove squarefree infinitude along the true Fermat seeds without abc. Existing order-distribution results for all primes do not give the needed progression estimate for the Wieferich subset.
+
+## Effective abc: explicit prime-rank witness rates
+
+The [independently checked effective abc statement](https://math.mit.edu/~drew/abc/#effectiveabc) upgrades the nonquantitative abc implication above. Write \(L_j\) for the iterated natural logarithms and define
+\[
+ K_s=3\,200\,000\cdot 2^s(\log 2)^2.
+\]
+Suppose \(F_s\) is squarefree, and among the odd prime exponents \(r\) the set of squarefree values \(2^{2^s r}+1\) has upper relative density zero. Let \(\mathcal W_s\) be the primes counted by \(W_s\), namely the base-2 Wieferich primes of order \(2^{s+1}r\) for an odd prime \(r\). Then
+\[
+\begin{aligned}
+ \liminf_{Y\to\infty}
+  \frac{W_s(Y)\log\log Y}{\log Y\,L_4(Y)}
+    &\ge \frac1{K_s},\\
+ \liminf_{Y\to\infty}
+  \frac{1}{L_3(Y)}
+    \sum_{\substack{p\le Y\\p\in\mathcal W_s}}
+        \frac1{\log p\,L_4(p)}
+    &\ge \frac1{K_s},\\
+ \liminf_{Y\to\infty}
+  \frac{1}{L_3(Y)L_4(Y)}
+    \sum_{\substack{p\le Y\\p\in\mathcal W_s}}
+        \frac1{\log p}
+    &\ge \frac1{K_s}.
+\end{aligned}
+\]
+For eventual nonsquarefreeness of the full sequence, the three lower bounds can be summed over \(s=0,\ldots,11\), with constant \(\sum_s1/K_s=(2-2^{-11})/(3\,200\,000(\log 2)^2)\). The primes for different \(s\) are disjoint. These bounds are necessary conditions only.
+
+Indeed let \(N=2^{2^s r}+1\) and \(x=\log N\). If \(\log_2^{\circ3}\) means three successive logarithms to base 2, the verified \(\mathrm{heightThreshold}(\eta)\) has
+\[
+ \log_2^{\circ3}\bigl(\mathrm{heightThreshold}(\eta)\bigr)
+   =\log_2 3+50\lceil64000/\eta\rceil .
+\]
+Taking \(\eta=3\,200\,000/(\log_2^{\circ3}x-\log_2 3-51)\) for large \(x\) therefore makes the threshold admissible. The log radical of the triple \((1,2^{2^s r},N)\) is \(\log2+\log\operatorname{rad}(N)\). If \(p^2\mid N\), it follows that
+\[
+ \log p\le\eta x+\log2=(K_s+o(1))\,\frac{r}{L_3(r)}.
+\]
+Here \(x\sim2^s r\log2\) and \(\log_2^{\circ3}x\sim L_3(r)/\log2\), explaining both factors of \(\log 2\) in the constant.
+
+Exclude the finitely many prime \(r\) dividing the seed. Each remaining nonsquarefree row supplies an exact-rank Wieferich witness as above, with different \(r\) giving different primes. For any fixed \(\epsilon>0\) and all large \(Y\), all witnesses selected for \(r\le R=(1-\epsilon)\log Y\,L_4(Y)/K_s\) are at most \(Y\), since \(L_3(R)\sim L_4(Y)\). The prime number theorem, the zero upper relative density of omitted squarefree rows and then \(\epsilon\downarrow0\) give the count. The selected prime also satisfies
+\[
+ (\log p\,L_4(p))^{-1}\ge(1-o(1))/(K_s r),\qquad
+ (\log p)^{-1}\ge(1-o(1))L_3(r)/(K_s r).
+\]
+Partial summation on the density-one subset of prime exponents gives weighted sums asymptotic to \(\log\log R\) and \((\log\log R)L_3(R)\), respectively, before the factor \(1/K_s\). This gives the stated weighted lower bounds. The same counting argument gives a quantitative converse: if the first normalized liminf is \(\lambda<1/K_s\), then the squarefree rows in this seed class have upper relative density at least \(1-K_s\lambda\) among its odd prime exponents.
+ For finitely many certified seeds, write \(B=\sum_s1/K_s\). If \(D\) is the normalized liminf of the global Wieferich count with the count normalization above and \(D<B\), at least one seed has upper relative squarefree density at least \(1-D/B\). To see this, apply the preceding count to each seed along the same liminf subsequence for \(Y\) and take the weighted average of the surviving proportions at the corresponding \(R_s(Y)\), then let \(\epsilon\) tend to zero.
