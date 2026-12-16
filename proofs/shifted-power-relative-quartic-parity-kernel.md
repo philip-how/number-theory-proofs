@@ -102,3 +102,22 @@ This order also gives the more tailored estimate
 Indeed if \(\theta\) generates \((\mathfrak U/\tau\mathfrak U)^w\), its norm to \(L\) is an ordinary unit, and \(\theta^2/\operatorname N_{K/L}\theta\) has norm one and finite exponent \(2w\). The restricted relative unit lattice therefore has covolume \(O(wR_K/R_L)\), and the same real two-logarithm proof applies. If \(M_0-2\) is a prime or twice an odd prime, either \(R_K/R_L\gg n\) or the large prime divides \(h_K/h_L\), since this class is in the kernel of the surjective ideal-class norm.
 
 For even \(n\) and polynomial-size \(Q\), choose \(r=1\) for \(n\equiv0\bmod4\) and \(r=2\) for \(n\equiv2\bmod4\). Then \(t\le2\), so both \(\mathfrak P^2\) and \(\mathfrak r\) are principal. They have generators of norms \(+4\) and \(-3\), respectively. The first sign follows by reducing the unit norm at the ramified prime above 3. For the second, the discriminant kernel satisfies \(v_3(D)=1\) and \(D/3\equiv1\bmod3\), by reducing \((B^2+12\cdot4^r)/3\) and removing a square. Writing a generator of \(\mathfrak r\) as \((x+y\sqrt D)/2\), one has \(3\mid x\) and \(3\nmid y\). Dividing the norm equation by 3 and reducing modulo 3 forces the negative sign. These are necessary class and norm restrictions on the auxiliary fields, not an exclusion of square owners.
+
+## A genus-theoretic factor in the adaptive bound
+
+For every fixed positive odd \(c\) and the adaptive choice \(r\ge1\) above, the bound strengthens to
+\[
+ n\,2^{\omega(D)}\ll_c \sqrt D\,\log(2D),
+ \qquad D=\operatorname{sf}\bigl((4^rJ-Q^2)^2+4c\cdot4^r\bigr).
+\]
+Under the separately stated GRH hypothesis one may replace \(\log(2D)\) by \((\log\log(9D))^2\). This restriction is on the auxiliary kernel of a genuine square owner.
+
+Let \(T\) be the \(D_4\) splitting field. Write \(\sigma\) for the involution fixing \(u\) and negating \(v\), \(\tau\) for the one negating \(u\) and fixing \(v\), and \(\rho\) for the swap. Thus \(K=T^{\langle\sigma\rangle}\), \(M=T^{\langle\rho\rangle}\), and \(\sigma\rho=\rho\tau\). The fixed base \(F\) of \(M/F\) is imaginary quadratic. The relative regulators satisfy \(R_K/R_L\asymp_c R_M\). Explicitly, a norm-one ordinary unit \(\theta\) of \(K/L\) maps to \(\theta\rho(\theta)\) in \(M\), with relative norm one to \(F\). At the chosen embedding \(u\) is real and \(v\) imaginary, so complex conjugation is \(\sigma\) and the equality \(\sigma\rho\theta=\rho\tau\theta=(\rho\theta)^{-1}\) gives \(|\rho\theta|=1\). Conversely a norm-one unit \(\psi\) of \(M/F\) maps to \(\psi\sigma(\psi)\) in \(K\), of norm one to \(L\), since \(\sigma\tau\) is the nontrivial involution of \(M/F\). Its log is twice \(\log|\psi|\) at the chosen embedding. These two maps compare the rank-one log lattices by bounded factors; the unit norm from \(K/L\) contains squares of base units, and the base \(F\) has finite unit group.
+
+Let \(A=[\mathfrak U/\tau\mathfrak U]\) in \(\operatorname{Cl}(K)\), of order \(w\). Here \(2\) splits in \(L\), and its active prime splits in \(K\) as in the preceding section; those local statements use only that \(c\) is odd. The bound \(n\ll wR_K/R_L\) likewise holds unchanged. Extend the class \(A\) to \(T\), and set
+\[
+ f=N_{T/M}j_{T/K},\qquad g=N_{T/K}j_{T/M},
+\]
+where \(j\) denotes extension of ideals. In additive class notation the extension of \(gf(A)\) is \((1+\sigma)(1+\rho)j(A)=2j(A)\), since \(\sigma j(A)=j(A)\) and \(\tau j(A)=-j(A)\). The extension kernel from \(K\) to \(T\) is killed by 2, so \(2gf(A)=4A\), and \(w\le4\operatorname{ord}f(A)\).
+
+If \(t_F\) is the number of primes of \(F\) ramified in \(M/F\), [Chevalley's ambiguous class number formula](https://arxiv.org/abs/1309.1071) gives at least a constant times \(2^{t_F}\) ambiguous classes, since \(F\) is fixed with finite units. The square of each such class lies in the image of \(\operatorname{Cl}(F)\), by extension of its norm. Hence \(|\operatorname{Cl}(M)[2]|\gg_c2^{t_F}\). The common conductor \(|D_M|/|D_F|=|D_K|/|D_L|\) has every prime dividing \(D\) outside the fixed support of \(2c\), so \(t_F\ge \omega(D)-O_c(1)\). Any cyclic subgroup meets this 2-torsion in at most two elements; consequently \(w\ll_c h_M/2^{\omega(D)}\). Finally \(h_MR_M\ll_c\sqrt D\log(2D)\) by the fixed-base Hecke bound, giving the result.
