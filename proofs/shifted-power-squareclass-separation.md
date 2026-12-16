@@ -29,3 +29,47 @@ For large \(N\) all values are positive and all labelled parity kernels are dist
 For dyadic powers with odd \(c_0,w\), the signs can both be included by separating them: for \(n\ge2\) the positive and negative signs have kernels congruent to \(c_0\) and \(-c_0\bmod4\), respectively, which are different. Likewise for \(q\equiv3\bmod4\) the signed families cannot share a kernel, since cancellation would require the sum of two \(q\)-unit squares to vanish modulo \(q\). This last statement is about the two signs of the square-related shifts, not a claim for arbitrary pairs of shifts.
 
 The estimates only force large gaps between repeated kernels and limit the number of small kernels in structured menus. They do not require any of the kernels to equal the full term.
+
+## Exponential separation for a fixed positive dyadic menu
+
+For \(b=2\) and a fixed finite menu of positive square-related odd shifts there is a much stronger bound. Any late collision at \(m<n\) obeys
+\[
+ n\gg_{\rm menu} m\sqrt D,\qquad
+ m\ll_{\rm menu}\log n,\qquad
+ \omega(D)\ll_{\rm menu}1 .
+ \tag{2}
+\]
+In particular, among all the labelled rows with exponent at most \(X\), all but \(O_{\rm menu}(\log X)\) contribute a parity kernel not seen on any earlier labelled row. The estimate rules out a near repetition, not a square divisor within a row.
+
+Use the notation above with \(X_0=zy\), \(Y_0=wY\), \(C=c_0w^2z^2\), and \(c'=c_0w^2\); all four quantities are odd. Then
+\[
+ DX_0^2=C(1+x),\quad DY_0^2=C+w^2 2^n,\qquad x=2^m/c'.
+\]
+Over \(\mathbb Q_2\) let \(u=\sqrt{1+x}\equiv1\bmod4\), and \(v=\sqrt{1+w^2 2^n/C}\equiv1\bmod4\). They exist for late rows; \(v_2(u-1)=m-1\) and \(v_2(v-1)=n-1\). Thus \(Y_0/X_0=\sigma v/u\) for some \(\sigma\in\{1,-1\}\).
+
+For \(k=2L+1\), define the integer polynomials \(A_L,B_L\) by
+\((1+u)^k=A_L(x)+uB_L(x)\), separating even and odd powers of \(u\) and putting \(u^2=1+x\). Both have degree \(L\), and
+\[
+ A_L-uB_L=(1-u)^k,\qquad A_L^2-(1+x)B_L^2=-x^k .
+ \tag{3}
+\]
+In particular \(v_2(A_L(x))=2L\), since \(v_2(1+u)=1\) and \(v_2(1-u)=m-1>1\). The integer
+\[
+ I=(c')^L\big(Y_0 A_L(x)-\sigma X_0 B_L(x)\big)
+\]
+therefore has valuation at least
+\[
+ \min(n-1+2L,\ (2L+1)(m-1)).
+ \tag{4}
+\]
+Indeed after division by the odd unit \((c')^L\sigma X_0/u\) it is the sum \((v-1)A_L+(A_L-uB_L)\).
+
+On the real side put \(U=\sqrt{1+x}>1\). When \(k\le U\), the difference of \((U+1)^k\) and \((U-1)^k\) gives \(A_L\le k(U+1)^{k-1}\ll k x^L\), and their sum divided by \(2U\) gives \(B_L\ll x^L\). These estimates use \((1+1/U)^k\le e\) and \((1+1/x)^L\ll1\). Thus
+\[
+ |I|\ll_{\rm menu} k 2^{Lm+n/2}/\sqrt D .
+\]
+By (1) we have \(n\ge2m\) for late rows in the fixed menu. Choose \(L=\lfloor n/(2(m-2))\rfloor\ge1\). If \(r=n/2-L(m-2)\in[0,m-2)\), the two exponents in (4) exceed \(Lm+n/2\) by \(r-1\) and \(m-1-r\), respectively. Hence \(I=0\) if \(k\le\delta_{\rm menu}\sqrt D\) for a sufficiently small fixed positive constant. This condition also ensures \(k\le U\), since \(\sqrt D\le\sqrt{c'}U\).
+
+But \(I=0\) is impossible. Squaring the equality and using (3) gives \(w^2 2^n A_L^2=Cx^k\). Its 2-adic valuation requires \(n+4L=km\), so \((c')^L|A_L(x)|=2^{2L}z/w\). All coefficients in the even binomial sum defining \(A_L\) are positive, and its last summand gives \((c')^L A_L(x)\ge k 2^{Lm}\), contradicting this equality for late \(m\). Thus \(k>\delta_{\rm menu}\sqrt D\), which is the first inequality of (2).
+
+The [pointwise kernel estimate](shifted-powers-pointwise-square-kernel.md) for the later row gives \(n2^{\omega(D)}\ll_{\rm menu}\sqrt D\log(2D)\). Since \(D\ll_{\rm menu}2^m\), comparison with the first inequality in (2) bounds \(\omega(D)\). Also \(D\ll_{\rm menu}(n/m)^2\) by that first inequality, so \(\log(2D)\ll\log n\); comparing again gives \(m\ll_{\rm menu}\log n\). To count repetitions up to \(X\), pair each repeated labelled row with the immediately previous labelled row of its kernel. The predecessor indices are \(O_{\rm menu}(\log X)\), apart from bounded initial exceptions; each predecessor is used at most once. This proves the stated bound.
