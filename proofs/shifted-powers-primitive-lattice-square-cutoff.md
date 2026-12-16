@@ -2,7 +2,7 @@
 
 *Proof note, 16 December 2026. AI-assisted derivation; no priority claim.*
 
-Call a prime \(p\ge5\) common Wieferich if both \(2^{p-1}\) and \(3^{p-1}\) equal 1 modulo \(p^2\). For every constant \(C>0\), there are infinitely many **fixed** positive shifts \(c=3^k\) with \(k\) odd for which a positive upper density of \(n\) satisfy
+Call a prime \(p\ge5\) common Wieferich if both \(2^{p-1}\) and \(3^{p-1}\) equal 1 modulo \(p^2\). For every constant \(C>0\), all but finitely many choices from a fixed positive-density family of odd exponents give **fixed** positive shifts \(c=3^k\) with \(k\) odd for which a positive upper density of \(n\) satisfy
 \[
   p^2\nmid 2^n+c\qquad
   \text{for every non-common-Wieferich prime }p\le Cn\log n .
@@ -46,3 +46,19 @@ For the fixed-shift assertion, take any sufficiently large fixed \(K\) with \(K/
 Let \(X,K,Y\to\infty\) with \(Y=o(XK\log(XK))\). The number of surviving primitive odd-\(k\) pairs in the stated rectangle, divided by \(XK\), converges to a positive limit independent of the aspect ratio. Define this limit by imposing only finitely many of the local restrictions, both for coprimality and for square hits, on a uniform residue pair, and then taking the cutoff to infinity. In detail, truncating coprimality at \(R\) has a uniform error \(O(1/R)\) after dividing by \(XK\): any common prime divisor \(q\) is at most \(2\min(X,K)\), so at most \((X/q+1)(K/q+1)\ll XK/q^2\) rectangle pairs are multiples of \(q\) in both coordinates. For a fixed local cutoff the conditions are periodic and the proportions converge as both side lengths tend to infinity. The tail of the actual square exclusions is bounded by \(\pi(Y)/(XK)+8\sum_{p>B}1/(p d_p)\), which tends to zero as \(X,K\to\infty\) then \(B\to\infty\). The same finite union bound as above gives the limiting proportion at least \(4/\pi^2-0.485/2>0\).
 
 For a larger explicit moving cutoff one may instead compute directly \(\sum_{5\le p\le1000}1/(p d_p)<0.150054\) (successive modular doublings suffice). The same Rosser–Schoenfeld tail starting at 1000 is below \(0.135053\). Thus \(Y=0.20\,XK\log(XK)\) still leaves a positive proportion, by taking the cutoff \(B\) in the proof large enough. The fixed-shift assertion only needs a positive constant and does not depend on this refinement.
+
+## Almost all choices in a fixed positive-density family of shifts
+
+There is a single positive-lower-density set \(\mathcal K\) of odd exponents \(k\) with the following stronger property. For **each fixed \(C>0\)**, all but at most \(\lceil20(C+1)\rceil\) choices \(k\in\mathcal K\) have upper natural density at least \(0.15\) of rows avoiding the claimed non-common-Wieferich square divisors through \(Cn\log n\).
+
+To construct the family, take \(b_0\ge3\) large and require \(\gcd(k,\prod_{p\le b_0}p)=1\) and
+\[
+ \sum_{p\mid k,\ p>b_0}\big(1/p+1/d_p\big)\le1/8.
+\]
+On the coprime progression union the limiting mean of the sum is \(\sum_{p>b_0}(p^{-2}+1/(p d_p))\): each fixed \(p>b_0\) has conditional divisibility density \(1/p\), and passage to the limit follows by dominated convergence, since its finite proportion is at most a fixed constant times \(1/p\). The series is convergent by the preceding estimate; take \(b_0\) so its tail is less than \(1/16\). Markov's inequality leaves a positive lower density in \(\mathcal K\). It gives \(\varphi(k)/k\ge7/8\) there.
+
+Fix any finite menu \(F\subset\mathcal K\) with \(m=|F|>20(C+1)\), and \(K_*=\max F\). In \(X<n\le2X\) there are at least \((7/8-o(1))mX\) primitive pairs with \(k\in F\). For base-2 ordinary primes up to a fixed \(B\), count directly for each fixed \(k\): either the target is unsupported or exactly one exponent class modulo \(p d_p\) hits the square. The total loss is at most \(0.286mX+o(X)\) by the sharpened sum above. At a non-common prime which **is** base-2 Wieferich the square condition forces \(p\mid k\): the image of 2 has order prime to \(p\), whereas \(-3\) has order divisible by \(p\). Any supported exponent class then has period \(d_p\), so over all such primes the loss is at most \((1/8)mX+o(X)\) by construction of \(\mathcal K\).
+
+For the remaining ordinary primes \(B<p\le C(2X)\log(2X)\), the same primitive triangle argument in \([0,2X]\times[0,K_*]\) loses at most \((2C+o(1))X+4XK_*\sum_{p>B}1/(p d_p)\) pairs. Although \(F\) need not fill this rectangle, \(B\) is free to depend on the finite menu, so choose the second term at most \(0.01mX\). Combining the bounds leaves more than \(0.30mX\) good pairs for every sufficiently large \(X\). If all \(k\in F\) had upper natural density below \(0.15\), their combined counts up to \(2X\), and therefore on \((X,2X]\), would eventually be less than \(0.30mX\), a contradiction. This yields the exceptional-count bound.
+
+In particular the same finite-menu proof applies directly to powers \(k=3^j\), \(j\ge1\), using \(\varphi(k)/k=2/3\) and no base-2 Wieferich, base-3 non-Wieferich prime divisor of \(k\). For every fixed \(C\), all but finitely many of the explicit shifts \(3^{3^j}\) have upper natural density at least \(0.10\) of good rows. In both statements the exceptional set can grow with \(C\); neither provides a single shift clearing every cutoff.
