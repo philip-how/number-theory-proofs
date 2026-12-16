@@ -138,3 +138,23 @@ $$
  \ll_r b_{H,k}\log(k+2).
 $$
 For $p>H^{1/r}$ the probability of avoiding the eligible set is $1-M_y/p^r$ and the product costs only $O_r(H^{1/r}/\log H)$ in logarithmic size; use $M_y\le(1-2^{-r})H+O(1)$ from the prime 2. All choices of large-prime residues are independent conditional on the small phase. This proves (6) by averaging over the good small phases and transferring the product probability to natural density as above.
+
+
+If $k\to\infty$ in the same range, the right-tail rate constant can also be bounded explicitly. For each fixed $0<\theta<rq/(r-1)$, write $\Pi(H,k,\theta)$ for the density of windows with at least $qH+\theta b_{H,k}$ survivors. Then
+$$
+ \liminf_{H\to\infty}\frac{\log\Pi(H,k,\theta)}{b_{H,k}\log k}
+ \ \ge -(r-1)\theta .
+\tag{8}
+$$
+Indeed, for a fixed $C>1$ force redundant classes only at primes $y<p\le Cy$. In the covering construction for $k_p$ offsets, first cover the zero classes for very small primes, leaving $m_p=(q+o(1))k_p$ offsets. Take a fixed list of $m_p$ fresh primes $q'$ with $q'^r>k_p$, each $O_r(k_p\log k_p)$. Every bijection of those primes with the $m_p$ offsets gives a *distinct* CRT class in the same covering modulus $C_p\le p^r$. Thus the probability of redundancy at $p$ is at least $m_p!/(2C_p)$, with negative logarithm at most $((r-1)q+o(1))k_p\log k_p$. For fixed $C$, the estimate is uniform since $\min_{y<p\le Cy}k_p\to\infty$.
+
+By partial summation,
+$$
+ \sum_{y<p\le Cy} k_p\log k_p
+ =\left(\frac{r}{r-1}(1-C^{1-r})+o(1)\right)b_{H,k}\log k.
+$$
+Leave all primes $p>Cy$ unrestricted. Conditional on the small-prime phase and the forced redundant deletions, the numbers of eligible slots hit by each remaining prime are independent, with means $M_y/p^r$ and each bounded by $\lceil H/p^r\rceil=O(k)$. Their sum, which overcounts the number of distinct slots removed, has mean at most $((rq/(r-1))C^{1-r}+o(1))b_{H,k}$ and variance $O_r(kb_{H,k})=o(b_{H,k}^2)$. For the mean, one may restrict the small phases to $M_y=qH+(\frac{rq}{r-1}+o(1))b_{H,k}$, by the two-sided Chebyshev estimate in (7). It follows that on a conditional proportion $1-o(1)$ the survivors have surplus at least
+$$
+ \left(\frac{rq}{r-1}(1-C^{1-r})-o(1)\right)b_{H,k}.
+$$
+Choose $C$ with $\frac{rq}{r-1}(1-C^{1-r})$ strictly above $\theta$, then let it decrease to the value giving $\theta$. The cost bound is $(r-1)$ times this surplus coefficient, giving (8).
