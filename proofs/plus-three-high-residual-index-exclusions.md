@@ -52,6 +52,16 @@ Consequently, on density-one unrestricted integer rows \(n\le X\), no ordinary p
 \[
  X<p\le Y=o\!\left(X(\log X)^{1+2A}\right),\qquad k\ge(\log p)^A
 \]
-has \(p^2\mid2^n+3\), for any fixed \(A>0\). The conclusion holds on a relative-density-one subset of prime \(n\le X\) if \(Y=o(X(\log X)^{2A})\). Apply (1) on dyadic scales with \(L=(\log P)^A\), and use the one-row bound for the genuine ordinary square phase at \(p>X\). More generally, for any desired fixed \(C>1\), take \(\eta>0\) with \(2\eta>C-1\); for \(Y\le X^C\), (1) alone clears the part with \(k\ge p^\eta\) provided both the main power \(C(1-2\eta)\) and the error power are less than one. For larger \(C\), part 1 supplies the alternate unconditional cutoff in a sufficiently high index range.
+has \(p^2\mid2^n+3\), for any fixed \(A>0\). The conclusion holds on a relative-density-one subset of prime \(n\le X\) if \(Y=o(X(\log X)^{2A})\). Apply (1) on dyadic scales with \(L=(\log P)^A\), and use the one-row bound for the genuine ordinary square phase at \(p>X\). In particular, for \(1<C<10/9\) this clears \(k\ge p^\eta\) through \(Y=X^C\) if \(2\eta>1-1/C\); for larger \(C\) the last assertion of part 1 applies in a sufficiently high index range.
+
+There is a wider polynomial cutoff in individual index bands. Fix \(0<a\le b<1/2\) and consider \(p^a\le k\le p^b\). Sum the same split-prime estimate over the **exact** values of \(k\), rather than over divisors: the count on \(p\asymp P\) is
+\[
+ O\left(P^{1-2a}/\log P+P^{1/2+b}(\log P)^{O(1)}\right).
+\]
+This can be combined with (1) and with the unconditional two-base group bound \(O(P^{3(1-a)/2}/\log P)\). Thus for any \(C>1\) satisfying
+\[
+ C\min\!\left\{\max(1-2a,1/2+b),\ 9/10,\ 3(1-a)/2\right\}<1
+\]
+the ordinary square branch in this band is absent for \(X<p\le X^C\) on a density-one set of integer exponents \(n\le X\), also of relative density one on prime exponents. For sufficiently narrow bands around \(a=b=1/6\), this allows \(C\) arbitrarily close to \(3/2\).
 
 The transfer counts **actual** square hits; it is not a prime heuristic. A common-Wieferich hit has period \(d\) rather than \(pd\), so the one-row argument does not apply to it. Small indices and primes above the cutoffs remain untreated.
