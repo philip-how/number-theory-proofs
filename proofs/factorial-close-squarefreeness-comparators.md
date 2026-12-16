@@ -141,3 +141,24 @@ $$
 Use $X_j\le X^{4/3+o(1)}$, $Y_j/q=2X/(DQ)$, and $Z_j\le X^{4/9+o(1)}$. Over $O(NC)$ row–shift pairs all terms except the reciprocal-square main loss are power-saving relative to $L'$; for $Y_j/(qZ_j)$ use also $Z_j\ge X^{1/3}$. The reciprocal-square loss sums to $O(CL'/\log N)=o(L')$. A surviving $z$ yields squarefree $a_n+c$ for every squarefree $|c|\le C$. More generally the normalized value after removing $|c|$ is squarefree and prime to $c$ for this menu.
 
 For the negative comparator use the original $t$-interval. At $n=N$ assign distinct primes $p_c\in(E,2E]$ to all $0<|c|\le C$ and require $a_N+c\equiv p_c^r\bmod p_c^{r+1}$, $r=\lfloor\log N\rfloor$. They are coprime to $D$ and the joint CRT modulus has logarithm $O((\log N)^{5/2})=o(\log L)$. Every fixed shift is eventually covered at all block starts. There are only $O(\log Y)$ block boundaries up to $Y$. This recurrence-preserving comparator strengthens the limitations of local data, but it does not show either behavior for exact factorials. If consecutive divisibility holds eventually at *every* index in the same proximity interval, the ratio is an integer within $o(1)$ of $n+1$, so it is exactly $n+1$; proximity then forces the actual factorial sequence eventually.
+
+
+### Full local depth: the exceptional Wilson digits dictate some resets
+
+There is a second tradeoff. Both sequences can have agreement modulo $p^{k(n)}$ at **every** prime $p\le n$, with $k(n)\to\infty$, and retain opposite behavior on **every sufficiently large row** for each fixed squarefree shift. The number of recurrence breaks up to $Y$ can be bounded by
+$$
+ O\!\left(Y^{2/3}(\log Y)^{1/6}\right)
+ +\#\{p\le Y: W_p\equiv0\text{ or }1\bmod p\}+O(1).
+ \tag{6}
+$$
+If the positive comparator need not protect $c=\pm1$, the Wilson-digit term is not required. For a positive comparator protecting both of those shifts, with full local depth at least 3, the Wilson-digit count is also a lower bound up to finitely many initial primes.
+
+To construct the blocks, subdivide each dyadic range of size $M$ into intervals of length at most $H=\lfloor M^{1/3}(\log M)^{-1/6}\rfloor$. Use the shift menu $0<|c|\le C=\lfloor\sqrt{\log M}\rfloor$ and mark a prime $p$ as an additional block start if $p^2\mid n!+c$ at an earlier row in its coarse block for a squarefree menu shift meant to be protected. With $h=p-1-n\ge0$, Wilson gives
+$$
+ p\mid c h!-(-1)^h .
+$$
+The only zero integers here occur at $(h,c)=(0,1),(1,-1)$, where the square conditions are precisely $W_p=0,1\bmod p$ respectively. For all nonzero integers in this list, the count of their prime divisors in the dyadic range is bounded by the total log of their absolute values divided by $\log M$. Summing over $h<H$ and the menu costs $O(CH^2\log(2H)/\log M)=O(CH^2)$. Together with $O(M/H)$ coarse blocks, this proves (6) on summation over dyadic ranges. Each exceptional Wilson-digit prime creates at most one cut.
+
+On a resulting block $[N,E]$ use $X=N!$, $P_j=(N+j)!/X$ as above and now $D=\lfloor N/2\rfloor!\prod_{p\le E}p^k$ with $k=\lfloor\sqrt{\log M}\rfloor$. The interval $0\le t\le 2^{-E/4}X/D$ still has length $X^{1/2-o(1)}$. The full local agreement is immediate because $D$ has depth $k$ for every $p$ in the block's local range. Early $n<p\le E$ are locked to the actual factorial residue, but the marked cuts ensure they have no square hit for any protected shift. Remove their exact-once factors $b$ as in the previous construction, now using $q=P_jD/(|c|b)$ instead of $P_jDQ/(|c|b)$. The same two-range sieve works, with $E=N+O(H)$ and even fewer pairs. For the negative comparator, assign distinct primes in $(E,2E]$ to **all** pairs $(n,c)$ in the block and impose valuation exactly $\lfloor\log N\rfloor$ at the associated prime. There are $O(HC)=o(N/\log N)$ pairs, each assigned prime is coprime to $P_jD$, and the logarithm of the joint CRT modulus is $O(HC(\log N)^2)=o(\log X)$.
+
+For the lower bound, if $W_p=0\bmod p$ and the recurrence was exact from $p-1$ to $p$, then $a_p\equiv p!\bmod p^3$ implies $a_{p-1}\equiv(p-1)!\bmod p^2$, so $p^2\mid a_{p-1}+1$. If $W_p=1\bmod p$, the two consecutive steps from $p-2$ to $p$ would similarly force $a_{p-2}\equiv(p-2)!\bmod p^2$, so $p^2\mid a_{p-2}-1$. Thus each sufficiently large prime in the count requires at least one break at $p-2$ or $p-1$, and those pairs of indices are disjoint for distinct odd primes. This is a statement about allowable comparator resets, not an upper bound for the actual Wilson digits.
