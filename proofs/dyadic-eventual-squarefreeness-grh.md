@@ -1,14 +1,17 @@
-# Under GRH, no positive dyadic translate is eventually squarefree
+# No positive dyadic translate is eventually squarefree
 
 *Research note related to [Erdős #1102](https://www.erdosproblems.com/1102), December 2026. AI-assisted derivation; no priority claim.*
 
-**Theorem, conditional on Dedekind GRH.** For every fixed positive integer \(c\), a positive lower relative density of primes \(p\) satisfy
+
+**Update, 16 December 2026.** The Dedekind GRH input is the statement proved in OpenAI’s [12 December all-number-fields ERH release](https://github.com/openai/math/blob/0a7d702ba75d/lean/docs/384.md). Its Lean proof passed [Andrew Sutherland’s independent checks](https://math.mit.edu/~drew/erh/) and [Michael Rubinstein’s independent checks](https://math.uwaterloo.ca/~mrubinst/openai_erh/). Applying that result, neither dyadic sequence has either complementary property: **every fixed positive translate has infinitely many nonsquarefree terms**. This is an application of the checked ERH proof, not a claim that this note is formalized in Lean. The separate squarefree-infinitude direction remains open. Section 5 gives a uniform bound for a recurrent witness prime.
+
+**Theorem (original conditional formulation).** Assume Dedekind GRH. For every fixed positive integer \(c\), a positive lower relative density of primes \(p\) satisfy
 \[
 p^a\mid 2^n+c\quad\text{for infinitely many }n,\quad\text{for each }a\ge2.
 \]
 For each such prime and depth the exponents form one residue class. The lower-density margin can be taken independent of \(c\), although the asymptotic threshold need not be. This uses the weighted non-Wieferich estimate in [this collection](non-wieferich-density.pdf).
 
-Thus neither \(\{2^j+1\}\) nor \(\{2^j-1\}\) has \(\overline P_\infty\) (or \(\overline P\)) under GRH, in the notation of [van Doorn and Tao, §1.6](https://arxiv.org/html/2512.01087v2#S1.SS6). The case of the shift that gives \(2^j\) is immediate. No extra assumption on non-Wieferich primitive roots is made. This does **not** establish the unconditional claim or show that a fixed shift has infinitely many squarefree values, the separate property \(P\) question.
+Thus neither \(\{2^j+1\}\) nor \(\{2^j-1\}\) has \(\overline P_\infty\) (or \(\overline P\)) under GRH, in the notation of [van Doorn and Tao, §1.6](https://arxiv.org/html/2512.01087v2#S1.SS6). The case of the shift that gives \(2^j\) is immediate. No extra assumption on non-Wieferich primitive roots is made. This does **not** show that a fixed shift has infinitely many squarefree values, the separate property \(P\) question.
 
 ## 1. Sharp uniform density of the subgroup condition
 
@@ -110,3 +113,24 @@ It follows, after \(B\to\infty\), that the loss from uncapped prime index diviso
 More precisely, each fixed interval of scaled length \(b-a\) has limiting upper loss at most \(\tau(b-a)\) in units of \(X/\log X\), after taking the limsup in \(X\) and then \(B\to\infty\). For the determinant weight \(W\), first use fixed step majorants on its compact support away from zero, then take the large-\(X\) limit on the mesh, let \(L\to\infty\) for each fixed \(B\), let \(B\to\infty\), and finally refine the mesh. The resulting weighted contribution from the true subgroup set is at least \((0.53521-\tau+o(1))\int W\) in the normalized liminf. For this comparison use the [second-digit improvement](non-wieferich-density-second-digit.md), which keeps the same high-prime weight and replaces \(H\) by \(H_2=7/4+\log 2\). The resulting threshold \((H_2-2/35)/(50/11-2/35)\) is below \(0.531604\), whereas \(0.53521-0.003507>0.531604\). Section 2 now proves the claimed prime-power divisibility, with the chosen zero-free hypothesis only for the one-base fields. In general this argument works for any width \(\delta>\tfrac12\exp(\rho_*-\rho_0)\), where \(\rho_*=(H_2-2/35)/(50/11-2/35)\) and \(\rho_0=(1197/1288)\mathcal S\): choose \(\epsilon<\delta\) with \(\rho_0-\log(1/(2\epsilon))>\rho_*\).
 
 **Improved numerical threshold.** The [asymmetric determinant](non-wieferich-density-asymmetric.md) reduces the weighted intersection threshold to less than $0.52683$, without using GRH. In the preceding one-base argument one may therefore use $\epsilon=0.49585$ and $\delta=0.4959$: $\log(1/(2\epsilon))<0.008335$ and $0.53521-0.008335>0.52683$. It suffices for all sufficiently large $\ell$ that the one-base fields have no zeros in $\Re s>0.5041$. The exact density assertion in §1 still has its original GRH hypothesis. The separate [unconditional almost-all-shifts result](dyadic-recurring-squares-most-shifts.md) does not imply the fixed-shift conclusion here.
+
+
+## 5. A recurrent prime bounded in terms of the shift
+
+In fact, for an absolute implied constant and every positive integer \(c\), a prime giving recurring squares may be chosen with
+\[
+ p\ll \log^2(2c).
+\]
+The same prime gives recurring divisibility to every fixed depth. There are \(\gg X/\log X\) such primes up to \(X\) once \(X\) exceeds a sufficiently large absolute multiple of the displayed bound. The argument uses the Dedekind ERH input as above; it is uniform in the moving integer \(c\).
+
+For this, use the capped subgroup tests of §4 with the truncation parameters \(B,L\) fixed once and for all, sufficiently large. They are a finite Frobenius condition in
+\[
+ K_c=\mathbb Q(\zeta_M,2^{1/M},(-c)^{1/M}),
+\]
+where \(M\) is fixed and can be taken divisible by every capped prime power being tested: a given prime-power index condition is the splitting test for the associated subfield with that root degree. The field is Galois and its degree is bounded in terms of \(M\). Its log discriminant is \(O_M(1+\log c)\). For example use the discriminant bounds for the fixed cyclotomic field and the integral binomials \(T^M-2,T^M+c\); the compositum discriminant inequality bounds the absolute discriminant of the resulting field. All excluded coefficient and ramified primes are among the prime divisors of \(2Mc\).
+
+The capped condition has Frobenius density at least the Haar lower bound \(0.53521\), uniformly in \(c\), because it contains the uncapped condition in the full radical group. For any fixed smooth compactly supported weight \(f\) on \((0,\infty)\), the corresponding log-weighted Chebotarev sum has main term \(\rho_{c,\mathrm{cap}}X\int f\) and error \(O_{M,f}(\sqrt X\log(2c))\). To use [Zywina's smoothed theorem, Theorem 2.2](https://pi.math.cornell.edu/~zywina/papers/LTMurty.pdf) without assuming Artin holomorphy for a nonabelian extension, treat each conjugacy class of a representative \(g\) in \(G=\mathrm{Gal}(K_c/\mathbb Q)\) separately. The induction of the point indicator at \(g\) from the cyclic subgroup \(H=\langle g\rangle\) is \((|Z_G(g)|/|H|)\) times the class indicator in \(G\). At unramified rational primes its value counts the degree-one primes of the fixed field \(K_c^H\) having Frobenius \(g\) in \(K_c/K_c^H\). That extension is cyclic, so the needed holomorphy holds for its nontrivial Hecke characters. The relative ramification product and the discriminant of \(K_c^H\) are bounded in terms of the discriminant of \(K_c\). Higher-degree primes contribute \(O_{M,f}(\sqrt X)\) by the prime number theorem, since their underlying rational primes are at most a fixed constant times \(\sqrt X\) and the field degree is bounded. Omitting the ramified rational primes costs \(O_{M,f}(\log(2c))\) logarithmically. The degree and the number of conjugacy classes are bounded, giving the asserted uniform error.
+
+Choose such a nonnegative smooth \(f\le W\) with integral arbitrarily close to \(\int W\), where \(W=w-o\) is the determinant weight. This is possible since \(W\) is nonnegative and piecewise affine with fixed compact support away from zero. For \(X\) greater than a sufficiently large absolute multiple of \(\log^2(2c)\), the error is an arbitrarily small fixed fraction of \(X\), so this controls the capped subgroup contribution from below with the required precision.
+
+The loss from capped to true subgroup membership is independent of \(c\). It is contained in the union of primes for which \(I_2(p)\) has a prime factor \(>B\) and primes \(p\equiv1\bmod\ell^{L+1}\) for some \(\ell\le B\). Under the full Dedekind hypothesis the four-range estimate in §4 may use \(\epsilon\) as close to \(1/2\) as desired, so its uncapped-tail loss can be made arbitrarily small on each fixed scaled interval, by choosing \(B,L\) large and the interval scale above a fixed threshold. The same step approximation works for this loss. The original weighted threshold \(0.532899\) in §2 is strictly below \(0.53521\). Choose the total errors smaller than their difference. Combining with the ordinary-prime estimate gives positive logarithmically weighted mass from ordinary primes in the true subgroup set, uniformly once \(X\) exceeds the displayed bound times an absolute constant. Lifting to every prime-power depth then works exactly as in §2.
