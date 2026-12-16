@@ -1,6 +1,8 @@
 """Exact reference for the remainder-tree factorial corridor algorithm."""
 from math import gcd, isqrt
 
+big = int
+
 def primes_through(x):
     sieve = bytearray(b"\1") * (x+1)
     sieve[:2] = b"\0" * min(2, x+1)
@@ -10,7 +12,7 @@ def primes_through(x):
     return [p for p in range(3, x+1) if sieve[p]]
 
 def tree(values):
-    levels=[list(values)]
+    levels=[list(map(big, values))]
     while len(levels[-1])>1:
         level=levels[-1]
         levels.append([level[i]*(level[i+1] if i+1<len(level) else 1)
@@ -44,7 +46,7 @@ def corridor_hits(x, hmax, shifts):
     ps=primes_through(x)
     pt=tree(ps)
     meta=[]
-    f=o=b=1                           # h!, (2h-1)!!, 4**h
+    f=o=b=big(1)                           # h!, (2h-1)!!, 4**h
     for h in range(hmax+1):
         if h:
             f*=h
@@ -126,7 +128,12 @@ if __name__=="__main__":
     pa.add_argument("h",type=int)
     pa.add_argument("c",type=int,nargs="+")
     pa.add_argument("--check",action="store_true")
+    pa.add_argument("--flint",action="store_true",help="use python-flint big integers")
     a=pa.parse_args()
+    if a.flint:
+        from flint import fmpz
+        big=fmpz
+        gcd=lambda a,b: fmpz(a).gcd(b)
     hits=corridor_hits(a.x,a.h,a.c)
     if a.check:
         assert hits==direct(a.x,a.h,a.c)
