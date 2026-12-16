@@ -35,3 +35,20 @@ For the count, put \(D(p)=\#\{q\le y:q \text{ odd prime},\ p\equiv1\bmod q\}\). 
 The factor two covers a possible exceptional-zero term without any zero hypothesis. Summing the main terms uses \(\sum_q1/(q(q-1))<\infty\), and summing the errors still gives \(o(X/\log X)\). Chebyshev for \(D(p)\) and Markov for the failures now give the stated exceptional bound.
 
 *AI-assisted proof note. The [ordinary dyadic modulus sieve](ordinary-dyadic-modulus-tail-and-strata.md) treats ordinary witnesses without choosing a common supporting prime set. Neither approach shows squarefreeness against the remaining Wieferich primes.*
+
+## Quantitative multipliers that also preserve the first Wieferich valuations
+
+Fix an integer \(J\ge1\), let \(L=\log\log X\), and put \(H=\exp(L^J)\). There are
+\[
+\gg_J X/(\log\log X)^{C_J}
+\]
+odd squarefree multipliers \(v\in(X/2,X]\), for a constant \(C_J\), with the following simultaneous properties for every \(s\ge0\):
+
+- Neither \(2^{2^s v}-1\) nor \(2^{2^s v}+1\) has an ordinary prime-square divisor.
+- For either sign and every prime \(p\le H\), the valuation in \(2^{2^s v}\pm1\) equals its valuation in the corresponding anchor \(2^{2^s}\pm1\). This includes genuine Wieferich primes, rather than just ordinary ones.
+
+For the proof, let the forbidden small order primes be the odd primes \(\ell\le(\log X)^{1/40}\). Allow a prime \(p>H\) if \(p\equiv1\bmod\ell\) and 2 is not an \(\ell\)-th power modulo \(p\) for at least one of those \(\ell\). Every allowed prime has such an \(\ell\) dividing \(\operatorname{ord}_p(2)\). In a dyadic prime interval \([y,2y]\) above \(H\), one may use just the auxiliary primes up to \((\log y)^{1/40}\). The [Kummer and Selberg estimate for factorial exponents](factorial-exponent-prime-support.md), applied to the same local events with radical 2, bounds primes that fail all these gates by \(O(y/(\log y\log\log y))\). The simultaneous prime-event density is \(1/d\) for squarefree products \(d\) of auxiliary primes: the field is \(\mathbb Q(\zeta_d,2^{1/d})\), and the prime 2 is unramified in \(\mathbb Q(\zeta_d)\), so the radical degree is \(d\). The discriminant and Chebotarev estimates in that argument apply unchanged.
+
+By partial summation, the failed gates above \(H\) contribute at most \(O(\log\log\log X)\) to prime reciprocal mass. The primes at most \(H\) contribute \(O_J(\log\log\log X)\). Thus the Euler weight of squarefree \(z\) supported on allowed primes below \(X^{1/16}\) is \(\gg_J \log X/L^{C_J}\). Normalize its weights \(1/z\); as usual the mean of \(\log z\) is at most \((1/16+o(1))\log X\). At least half the weight therefore has \(z\le X^{1/4}\). For each such \(z\) append an allowed prime \(P\in(X/(2z),X/z]\). The dyadic failure bound and the prime number theorem give \(\gg X/(z\log X)\) choices; \(P\) is the unique largest prime. The resulting \(v=zP\) are distinct, with the asserted count.
+
+An ordinary square in either sign would force \(p\mid v\), but any such \(p\) has an odd forbidden order prime \(\ell\) which does not divide \(v\). This contradicts the order condition even for \(p\) to divide the value. For \(p\le H\), \(p\nmid v\) and every prime dividing the odd part of \(\operatorname{ord}_p(2)\) is at most \(H\). Since \(v\) is \(H\)-rough, divisibility of the value forces that odd part to be one. In that case the sign condition is already satisfied by the anchor, and LTE leaves its valuation unchanged. If the anchor does not satisfy the condition, neither does the multiplied row. This does not address new Wieferich squares above the cutoff.
