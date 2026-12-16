@@ -43,3 +43,18 @@ At first order this gives, with \(q_p(U)=(U^{p-1}-1)/p\bmod p\) on integral \(p\
  +d^{-1}\sum_r r(H_{a_r+j}-H_{a_r})\pmod p.
 \]
 Both signs of \(p\) allow reflection of the baseline endpoints because \(a_r+a_{d-r}=p-1\) for \(r>0\). At generic \(j\), however, the shifted endpoints do not all coincide with reflected or baseline endpoints, so multiplication does not pin all the remaining companion digits.
+
+
+## 3. A first-moment gain for shifted factorial powers
+
+Fix an integer \(q\ge1\). On a collection of signed rows \((p,n,c)\), \(c=\pm1\), \(0\le n<p\), with primes \(P\le p\le 2P\), count \(T_q\) contacts modulo \(p\) and \(S_q\) contacts modulo \(p^2\) of \((n!)^q+c\). Assume the collection is invariant under the reciprocal involution \(n\mapsto p-1-n,\ c\mapsto \sigma^q c\). Then
+\[
+ S_q\le \tfrac12 T_q+O_q(P^{3/2}/(\log P)^{3/4}).
+\]
+For even \(q\), one may use either sign alone in an arbitrary symmetric collection of rows. The reciprocal formula gives the bound orbit by orbit away from stationary squares \(\Delta=0\); the fixed points cost \(O(P/\log P)\). Here is why the stationary exceptional estimate extends to all fixed \(q\), despite the quartic resonance.
+
+At each prime \(p\nmid q\) and fixed sign, consecutive stationary square rows a distance \(h\) apart force \(P_h(n)^q=1\bmod p^2\) and \(P_h'(n)=0\bmod p\), with \(P_h(X)=\prod_{j=1}^h(X+j)\). Put \(B_h=P_h^q-1\). A critical point with \(B_h=0\) must be real (all zeros of \(P_h'\) are real) and \(P_h=\pm1\). For \(h\ge5\), in each gap between roots the midpoint product has absolute value at least \(45/32\). To see this, the factors on each side of the gap are successive positive half-integers, and their product for fixed total count is smallest at the balanced split. The absolute value at the unique extremum in the gap is no smaller. For \(h\le4\) direct differentiation leaves just \(h=4, P_4=-1\), and \(P_4+1=(X^2+5X+5)^2\).
+
+For \(q\) even and \(h=4\), use the squarefree polynomial \(B_4/(P_4+1)\) at the nonexceptional gaps (those with \(P_4(n)\not\equiv-1\bmod p\)). The canceled factor is a unit at the starting row so both congruences persist for the quotient. For exceptional gaps \(P_4(n)\equiv-1\bmod p\), two consecutive such gaps would give \(p\mid n^2+5n+5\) and \(p\mid(n+4)^2+5(n+4)+5\); their difference and resultant force \(p\mid 22\). Thus for \(p>11\) at most every other consecutive gap can be exceptional. Discarding them loses only a factor two in the final stationary count, plus \(O(1)\) rows per prime and sign.
+
+In all other cases \(B_h\) itself is squarefree. Its roots (and those of the quotient just used) have modulus at most \(h+1\), since otherwise \(|P_h|>1\). The log absolute discriminant is therefore \(O_q(h^2\log(2h))\). Each distinct starting residue at a short nonexceptional gap contributes at least two to its prime valuation, by the monic local-factor argument in the [factorial reflection proof](factorial-square-reflection-first-moment.md#2-stationary-contacts-have-small-average-incidence). Summing over \(h\le H\) costs \(O_q(H^3\log(2H)/\log P)\); summing long gaps costs \(O(P^2/(H\log P))\). Take \(H=P^{1/2}/(\log P)^{1/4}\), and then use the reciprocal orbit bound. This proves the claimed inequality; it does not show whether \(T_q\) itself has the size predicted by a random residue model.
