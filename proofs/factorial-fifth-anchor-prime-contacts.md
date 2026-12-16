@@ -116,3 +116,16 @@ In particular \(t\) is even, \(0\le t\le12\), and \(t^2/4-u\) is integral. If it
  |z|\ge p^2/2-6p-1>8p^{3/2}\qquad(p\ge289),
 \]
 contrary to \(|L_i|\le2\sqrt p\). Otherwise \(z=s\), and the irreducible cubic of \(L\) would factor as \((X-1)(X^2+s)\). The remaining primes are \(29,43,71,113,127,197,211,239,281\); direct modular multiplication gives no simultaneous signs at \((p-1)/7,2(p-1)/7,3(p-1)/7\) for any of them.
+
+
+## Composite denominators
+
+The effective argument in fact works for **every odd denominator \(D\ge5\)**, testing only the lower *reduced* anchors \(jm\) with \(1\le j<D/2\), \((j,D)=1\), where \(p=Dm+1\). The lower-half support of \(J(\omega^{-m},\omega^{-m})\) is now
+\[
+ S=\{a\bmod D:(a,D)=1,\ 1\le a<D/2\}.
+\]
+Its multiplicative stabilizer is still trivial: if \(h>1\) in \(S\) stabilizes it, let \(b\) be the first power of two with \(bh>D/2\). Then \(b<D/2\), \(bh<D\), and \(b\) is a unit because \(D\) is odd. This contradicts stability. The same binomial proof gives the lower-half nonzero residues \(-F_{2a}/F_a^2\); to read them only the reduced lower anchors are needed, since both \(2a\) and \(D-2a\) are units. Thus the trace again generates the full real subfield. Its degree is at least two, and the effective argument applies without change to independent signs and to one fixed integer shift.
+
+In particular, at **every fixed denominator \(D\ge4\)** there are only finitely many primes \(p\equiv1\bmod D\) for which *all* the lower anchors \(jm\), \(1\le j<D/2\), give the same fixed integer shift contact. The analogous statement holds for independent signs. Denominators with an odd divisor at least five inherit its reduced anchors. If \(4\mid D\), use the exact quarter: the quartic test with \(R=1\) forces \(1\pm2c^2h\equiv0\bmod p\), impossible for large \(p\) since the integer has size \(O_c(\sqrt p)\) and cannot be zero. The remaining denominator \(D=6\) includes both the third and sixth. A fixed integer contact at the exact third forces \(|c|=1\) for large \(p\) by \(1+c^3 T\equiv0\bmod p\) and the trace bound, and the [third–sixth incompatibility](factorial-cubic-quartic-sextic-anchors.md#a-prime-cannot-hit-both-the-cubic-and-sextic-indices) then applies.
+
+For denominator \(9\), the reduced lower anchors are \(m,2m,4m\). Its real trace also has degree three, so the explicit \(p\ge289\) septic argument applies verbatim to independent signs. The split primes below 289 are \(19,37,73,109,127,163,181,199,271\), and direct modular multiplication at the three reduced anchors excludes each. Thus the denominator-nine sign obstruction, like the seventh, has no exceptional split prime.
