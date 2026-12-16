@@ -41,12 +41,12 @@ Reduce the prescribed congruence for $A/p^a$ at $\mathfrak p$, cancelling the co
 
 The forms $L_g$ are independent coordinates over $\mathbb C$, since the embedding matrix of a field basis is invertible. Hence none of them divides $B_t$, and this holds for all conjugates. Thus $F_t=N(B_t)$, after clearing denominators, and $G=N(\sum x_j\omega_j)=\prod_g L_g(x)$ are coprime polynomials. Necessarily $p\mid F_t(x)$ and $G(x)=pN(\mathfrak a)$.
 
-Eliminate $x_d$ with the nonzero resultant $R_t=\operatorname{Res}_{x_d}(F_t,G)$. Both original degrees are bounded just in terms of $e$; resultant coefficient heights reflect those of $R_t$'s input, so at $|x_j|\ll P^{1/d}$ one has
+Eliminate $x_d$ with the nonzero resultant $\mathcal R_t=\operatorname{Res}_{x_d}(F_t,G)$. Both original degrees are bounded just in terms of $e$; resultant coefficient heights reflect those of $R_t$'s input, so at $|x_j|\ll P^{1/d}$ one has
 $$
- \log \max(1,|R_t(x_1,\ldots,x_{d-1})|)
+ \log \max(1,|\mathcal R_t(x_1,\ldots,x_{d-1})|)
  \ll_{e,c}\log P+(|t|+1)\log(|t|+2).
 $$
-For each slice with nonzero value, $p\in[P,2P]$ must divide that integer and hence has $O_{e,c}(1+(|t|+1)\log(|t|+2)/\log P)$ choices. For each such $p$, $G=pN(\mathfrak a)$ is a univariate equation of degree $d$ with nonzero leading coefficient $N(\omega_d)$. The zero slices of $R_t$ number $O_e(P^{(d-2)/d})$, by the elementary polynomial zero bound on a grid, and even counting every $x_d$ on those slices costs $O_e(P^{1-1/d})$. The finitely many cases and summation over $t$ give the bounds.
+For each slice with nonzero value, $p\in[P,2P]$ must divide that integer and hence has $O_{e,c}(1+(|t|+1)\log(|t|+2)/\log P)$ choices. For each such $p$, $G=pN(\mathfrak a)$ is a univariate equation of degree $d$ with nonzero leading coefficient $N(\omega_d)$. The zero slices of $\mathcal R_t$ number $O_e(P^{(d-2)/d})$, by the elementary polynomial zero bound on a grid, and even counting every $x_d$ on those slices costs $O_e(P^{1-1/d})$. The finitely many cases and summation over $t$ give the bounds.
 
 This method uses only the first congruence $p\mid n!+c$. It does not give a distribution result for the second $p$-adic digit at the remaining positions.
 
@@ -135,3 +135,5 @@ $$
  S(x)=\frac{\sqrt p}{\pi}\sum_{m\ge1}\frac{\chi_p(m)}m(1-\cos(2\pi m x)).
 $$
 Thus $S(1/2)=3H$ since $\chi_p(2)=-1$, and $S(1/5)+S(2/5)=(5-\chi_p(5))H/2=3H$, by the sum of the two fifth-root cosines. The same series gives $S(x/2)+S((x+1)/2)=S(1/2)-S(x)$. Together with $S(1-x)=S(x)$, this forces $S(1/10)=S(3/10)=0$ and the reflected identities. Hence $\chi_p(\lfloor ap/10\rfloor!)=(-1)^{\lfloor ap/10\rfloor/2}$ for each $a=1,3,7,9$. In both prime classes, $\lfloor3p/10\rfloor\equiv0\bmod4$, excluding the positive shift $+1$ at that raw anchor; reflection excludes the shift $-1$ at the $7/10$ anchor. As with the quarter, fixed offsets are handled by a fixed rational transfer factor. These are necessary-condition exclusions in specified nonsplitting classes, not a distribution theorem for arbitrary nonsplit anchors.
+
+The [averaged higher-character argument](factorial-character-distribution-over-primes.md) gives simultaneous power-residue distribution on wider windows, while the explicit quarter and tenth identities here identify individual excluded classes without such averaging.
