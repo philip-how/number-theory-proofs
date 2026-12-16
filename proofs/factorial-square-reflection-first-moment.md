@@ -45,3 +45,20 @@ For a chosen subfamily of \(M\) primes in \([N,2N]\), one can count stationary c
 In particular for \(1\le L\le2N\), take \(H\) of order \((ML)^{1/4}\) to get \(B\ll MR+(ML)^{3/4}\). For mirror-invariant nonnegative weights, pair the weights orbit-by-orbit; one may bound the stationary contribution by integrating the same bound over mirror-invariant superlevel sets with the specified interval and length constraints. In particular, if \(M=o(N^{1/3})\) and \(R\) is bounded, stationary square contacts on all these primes affect only \(o(N)\) rows, even allowing an interval of length comparable to \(N\).
 
 The argument leaves nonstationary singleton square divisors open. Its gain comes from an exact transfer of their reflected occurrences to simple prime divisors, not from treating factorial residues as independent.
+
+
+## 4. A family of exact-once midpoint primes
+
+If \(p\equiv3\bmod4\), put \(m=(p-1)/2\) and let \(\sigma\in\{1,-1\}\) be \(m!\bmod p\) (Wilson's theorem guarantees it is a sign). The reflection identity at the midpoint gives
+\[
+ m!\equiv \sigma\big(1+p(H_m-W_p)/2\big)\pmod{p^2}.
+\]
+Write \(T_t=(2t-1)!!\) and \(S_t=\sum_{1\le j\le t}(2j-1)^{-1}\), including \(T_0=1,S_0=0\). Expanding the factors \(m,m-1,\ldots,m-t+1\) gives
+\[
+ T_t(m-t)!\equiv(-1)^t2^t m!\,(1+pS_t)\pmod{p^2}.
+\]
+Thus for the parity satisfying \((-1)^t\sigma=-1\), the positive form \(T_t(m-t)!+2^t\) is divisible by \(p\); it has exact valuation one unless \(W_p=H_m+2S_t\bmod p\).
+
+For \(T\le m\) and \(t_1<t_2\le T\), the numerator of \(S_{t_2}-S_{t_1}\) before reduction is positive and at most \(h(2T)^{h-1}\), with \(h=t_2-t_1\). If both offsets are exceptional, this numerator is divisible by \(p\). Hence consecutive exceptions are separated by \(\gg\log p/\log(2T)\) unless the bound is already below one, and there are \(O(1+T\log(2T)/\log p)\) exceptions. For growing \(T=p^{o(1)}\), almost all permitted offsets give exact-once primes, but the coefficients of the factorials vary.
+
+In particular, take \(t=0,2\) if \(\sigma=-1\) and \(t=1,3\) if \(\sigma=1\). The two gates in each pair are unequal for large \(p\), so at least one of the four fixed positive forms \(n!+1,3n!+4,n!+2,15n!+8\) supplies an exact-once prime \(p\sim2n\) for every sufficiently large \(p\equiv3\bmod4\). Consequently one of the four forms does so on \(\gg X/\log X\) distinct rows \(n\le X\) along infinitely many \(X\). This does not assert a corresponding result for a fixed unit-coefficient form alone.
