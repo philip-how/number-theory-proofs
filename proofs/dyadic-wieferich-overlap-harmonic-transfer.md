@@ -40,3 +40,40 @@ To pass to harmonic counts, let \(H_S(X)=\sum_{n\le X,\ n\ S\text{-supported}}1/
 For example, if the reciprocal sum of the **distinct admissible ranks** converges, \(\theta>0\): the decreasing events of avoiding individual ranks are positively associated under independent coordinates, so their finite intersections have probability at least \(\prod_{d\in\mathcal B}(1-1/d)>0\), and the infinite intersection follows by continuity. Positive \(\theta\) also gives infinitely many \(X\) with \(\gg A_S(X)\) genuinely good exponents, by partial summation. This is a different input from finite-reciprocal deletion: many overlapping ranks can have divergent reciprocal sum while one inexpensive vertex set meets them all. Neither criterion has been established for the actual ranks.
 
 *AI-assisted proof note. Under the [matching-scale GRH ordinary support](dyadic-greedy-marker-grh.md), a finite-reciprocal cover would give a genuinely squarefree subsemigroup of order \(X/\log\log X\), the unconditional hereditary ceiling. That cover remains open.*
+
+## 3. No supporting restriction is needed for upper and logarithmic densities
+
+Fix a color \(s\ge0\) and consider odd \(u\) in \(2^{2^s u}+1\). For each odd \(p\) with
+\(\operatorname{ord}_p(2)=2^{s+1} d_p\), \(d_p\) odd, define the forbidden base
+\[
+ b_p=\begin{cases}
+ d_p,&p\text{ Wieferich to base }2,\\
+ p d_p,&p\text{ ordinary}.
+ \end{cases}
+\]
+Then \(p^2\) divides the actual term exactly when \(b_p\mid u\). Indeed \(p\) divides the term precisely if \(d_p\mid u\), and in that case lifting the exponent gives
+\[
+ v_p(2^{2^s u}+1)=v_p(2^{2^s d_p}+1)+v_p(u).
+\]
+Here \(p\nmid d_p\), and the first valuation exceeds one precisely for a Wieferich prime. The same description for \(2^{2^s u}-1\) uses all orders with 2-adic valuation at most \(s\).
+
+Let \(\delta_W\) denote the upper natural density, relative to odd \(u\), of exponents avoiding all the Wieferich bases in the chosen color. Let \(\delta\) denote the same density of exponents with fully squarefree actual terms, and let \(\delta_O\) be the natural density of the ordinary-clean set. Then
+\[
+ \boxed{\ \delta_O\delta_W\ \le\ \delta\ \le\ \delta_W,\qquad \delta_O>0.\ }
+\]
+Both upper densities are also the respective logarithmic densities. In particular, **positive upper natural or logarithmic density of genuine squarefree exponents is equivalent to that of the Wieferich-clean exponents**. This needs no summability of the Wieferich bases. If the Wieferich-clean set has natural density, so does the actual squarefree set.
+
+The ordinary bases have summable reciprocals by the [ordinary modulus sieve](ordinary-dyadic-modulus-tail-and-strata.md). For completeness one can give a simple fixed-color estimate with decay in the plus color. Write \(q=2^{s+1}d\). Each prime of exact order \(q\) is \(1\bmod q\) and divides \(2^q-1\); there are \(O(q/\log(2q))\) of them. For \(p>q^2\) their reciprocal mass is \(O(1/(q\log(2q)))\). For \(p\le q^2\), sum over dyadic intervals \(q2^j<p\le q2^{j+1}\): Brun–Titchmarsh gives \(O(1/(\varphi(q)j))\) reciprocal weight per interval for \(j\ge1\), and \(q<p\le2q\) contributes at most \(1/q\). Summing these bounds and then weighting by \(1/d\) gives
+\[
+ \sum_{\substack{p\ \mathrm{ordinary}\\v_2(\operatorname{ord}_p(2))=s+1}}
+ \frac1{p d_p}
+ \ll 2^{-s}\log(s+2).
+\]
+Here \(\varphi(2^{s+1}d)=2^s\varphi(d)\), and \(\sum_{d\ {\rm odd}} (1+\log\log(3d))/(d\varphi(d))<\infty\). For order levels \(q=d\) or \(2d\) the same fixed-level argument proves convergence; this also treats the minus colors by summing over the allowed levels. In particular \(\delta_O=1-O(2^{-s}\log(s+2))\) in the plus color.
+
+For any finite lists of bases, the Chinese remainder model gives independent geometric valuations at the odd primes. Avoiding divisibility by any list is a decreasing event, so positive association gives the product lower bound for the intersection, and in particular
+\(\delta_O\ge\prod_{p\ {\rm ordinary}}(1-1/(pd_p))>0\) in the color. To pass to infinite lists use the [Davenport–Erdős theorem](https://www.renyi.hu/~p_erdos/1936-04.pdf), §2: a set of multiples has lower natural density and logarithmic density equal to the supremum of the natural densities of its finite truncations. To restrict to odd arguments, include \(2\) in the forbidden list and normalize by the density \(1/2\) of the odds. For the complements the theorem identifies upper natural and logarithmic densities, both given by finite-truncation limits, so the finite product inequality passes to the limit. If the Wieferich complement has natural density, its finite truncations differ from it by sets of natural density tending to zero. The same is true of the ordinary complement by absolute summability. Intersecting the finite truncations proves the natural-density assertion. The argument still works when a fixed finite list of additional odd divisibilities is forbidden.
+
+There is also an exact, weaker infinitude criterion in the plus color. Put \(F_s=2^{2^s}+1\); if it has a square then no exponent in this color is good, since \(F_s\mid2^{2^s u}+1\). When it is squarefree, consider odd Wieferich-clean \(u\) coprime to \(F_s\). This is a downward-closed family under divisibility. If infinite, it either contains infinitely many distinct prime exponents or contains every power of one odd prime. Each of these rows is automatically ordinary-clean: \(pd_p\) can divide such a pure prime power only if \(d_p=1\), making \(p\mid F_s\), which was forbidden. Conversely any squarefree row is in that family, because if \(p\mid F_s\) then \(p\mid u\) would add a valuation. Thus even the infinitude problem reduces exactly to the remaining Wieferich ranks after this seed restriction, without claiming those ranks leave infinitely many exponents.
+
+Finally the named positive-translate cases \(2^j+1\) and \(2^j-1\) stand or fall together. A translate of the latter gives a shift \(c\ge0\) of \(2^j\); \(c=0\) cannot work for infinitely many exponents. Every \(c\ge2\) is accessible in both families. For \(c=1\), every squarefree odd \(2^j+1\) gives the squarefree even value \(2(2^j+1)=2^{j+1}+2\), now also a translate of \(2^j+1\). Conversely a positive translate of \(2^j+1\) is already accessible in the minus family. Even \(c\) divisible by \(4\) cannot give late squarefree rows, and \(c=2c'\) with \(c'\) odd reduces to the odd shift \(c'\) by factoring out \(2\). Hence the two named powers cases are equivalent to finding some fixed positive odd \(c\) with infinitely many squarefree \(2^j+c\). This equivalence does not select such a shift.
