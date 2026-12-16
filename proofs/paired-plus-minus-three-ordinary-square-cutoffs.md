@@ -1,6 +1,6 @@
 # Ordinary square-divisor cutoffs for the pair \(2^n\pm3\)
 
-For a positive lower natural density of integers \(n\), at least one of \(2^n+3,2^n-3\) has no ordinary prime-square divisor with \(p\le2.699n\log n\). Both are clear through \(1.20n\log n\) on a possibly different positive lower density set. On prime exponents \(r\), the corresponding paired cutoffs are \(3.685r\) and \(1.445r\), and the fixed term \(2^r-3\) is clear through \(3.01r\) on a positive lower relative density of primes. A prime is **ordinary** here if \(2^{p-1}\not\equiv1\bmod p^2\). The conclusions do not exclude Wieferich squares or square divisors beyond the cutoffs.
+For a positive lower natural density of integers \(n\), at least one of \(2^n+3,2^n-3\) has no ordinary prime-square divisor with \(p\le2.70n\log n\). Both are clear through \(1.20n\log n\) on a possibly different positive lower density set. On prime exponents \(r\), the corresponding paired cutoffs are \(3.688r\) and \(1.45r\), and the fixed term \(2^r-3\) is clear through \(3.01r\) on a positive lower relative density of primes. A prime is **ordinary** here if \(2^{p-1}\not\equiv1\bmod p^2\). The conclusions do not exclude Wieferich squares or square divisors beyond the cutoffs.
 
 ## Signed hit count
 
@@ -126,7 +126,7 @@ The strongest cutoffs in the introduction use the following sharper tail. Fix \(
 \[
  N_V(T)\le A T^2,\qquad A=\frac{0.35}{\log V}.
 \]
-For \(T<200\) this is trivial, and otherwise the product's logarithm is at most \((\log2)T(T+1)/2\le0.35T^2\). The total number of primes is at most \(B=2.06V/\log V\) by the explicit Dusart bound cited above. Integrating the two bounds gives
+For \(T<200\) this is trivial, and otherwise the product's logarithm is at most \((\log2)T(T+1)/2\le0.35T^2\). The total number in the block is at most \(B=V/\log V\). In fact both inequalities in Dusart (6.6) give, with \(L=\log V\) and \(a=1.1-\log 2<1/2\), the count at most \(2V/(L-a)-V/(L-1)\le V/L\), since \(2a/(L-a)\le1/(L-1)\). Integrating the two bounds gives
 \[
  \sum_{\substack{V<p\le2V\\p\ {\rm active}}}\frac1t
  =\int_0^\infty\frac{N_V(T)}{T^2}\,dT
@@ -135,13 +135,15 @@ For \(T<200\) this is trivial, and otherwise the product's logarithm is at most 
 Using \(m_p\le2\), \(p>V\), and summing blocks gives
 \[
  \sum_{p>U}\frac{m_p}{pt}
- \le\frac{4\sqrt{0.35\cdot2.06}}{(1-2^{-1/2})\sqrt U\log U}
- <0.000228.
+ \le\frac{4\sqrt{0.35}}{(1-2^{-1/2})\sqrt U\log U}
+ <0.000159.
 \]
 For the prime-row tail, use the totient bound above with \(\log\log(2V)\) in each block. The ratio
 \[
  \frac{1.000001(1.782\log\log(2V)+1.51)}{\log V}
 \]
-decreases for \(V\ge U\), so the block sum gives a prime-row tail less than \(0.001488\). This also bounds the tail of either sign separately.
+decreases for \(V\ge U\), so the block sum gives a prime-row tail less than \(0.001037\). This also bounds the tail of either sign separately.
 
-After the same-sign overlap deductions, the low signed losses are less than \(0.197295\) on all integer rows, \(0.352037\) on prime rows, and \(0.146733\) for the fixed minus sign on prime rows. Using the same endpoint coefficients \(0.667863,\ 0.447016,\ 0.283377\), respectively, gives the cutoffs in the introduction. For prime rows the strict inequalities leave room to choose the fixed \(\epsilon\) in the interval \([\epsilon X,X]\) sufficiently small.
+Two more exact overlap edges are useful. For the plus sign, the prime 11 has progression \(n\equiv33\bmod110\), intersecting the prime 7 progression in one class modulo \(2310\). For the minus sign, the prime 23 has progression \(n\equiv162\bmod253\), intersecting the prime 5 progression in one class modulo \(5060\); this is a unit class since both component classes are units. These phases follow by modular exponentiation, using \(2^{33}\equiv118\bmod121\) and \(2^{162}\equiv3\bmod529\) and the ordinary orders \(110,253\). The two edges for each sign form a tree, so subtracting all four intersection weights is pointwise valid: a set of \(j\) hit events induces at most \(j-1\) tree edges. For prime exponents use only the unit intersections, omitting the edge involving 11.
+
+The low signed losses are thus less than \(0.196595\) on all integer rows, \(0.351017\) on prime rows, and \(0.145714\) for the fixed minus sign on prime rows. Using the same endpoint coefficients \(0.667863,\ 0.447016,\ 0.283377\), respectively, gives the cutoffs in the introduction. For prime rows the strict inequalities leave room to choose the fixed \(\epsilon\) in the interval \([\epsilon X,X]\) sufficiently small.
