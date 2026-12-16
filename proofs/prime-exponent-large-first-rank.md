@@ -24,7 +24,7 @@ Any such \(r>x\) makes every \(kr+1\), \(1\le k\le Y\), composite: a class cover
 
 Choose a prime \(q_0\) between \(2e^x\) and \(4e^x\). For each integer \(u\in[e^x,2e^x)\), additionally impose \(r\equiv u\bmod q_0\). These are distinct reduced classes modulo \(Qq_0\). The prime number theorem gives \(\log Q=O(x)\); [Linnik's theorem](https://arxiv.org/abs/0906.2749) applied to each class gives a prime \(e^x\le r\le e^{C x}\) for a fixed \(C\). The lower bound follows because the representative \(u\) modulo \(q_0\) is at least \(e^x\). Distinct \(u\)'s give distinct primes. Taking \(x=(\log X)/C\) yields the asserted power-sized family, and \(\log r\asymp x\) gives the stated bound for \(p(r,1)\).
 
-This deduction concerns a specified residue for many prime moduli, rather than a maximum over all reduced residues of each modulus. It uses the covering theorem for its covering, not merely the existence of large gaps between actual primes.
+This deduction concerns a specified residue for many prime moduli, rather than a maximum over all reduced residues of each modulus. It uses the covering theorem for its covering, not merely the existence of large gaps between actual primes. This is in the fixed-residue line of Prachar and Schinzel, and of [Wagstaff for prime differences](https://doi.org/10.1515/CRLL.1978.301.114); see also the historical discussion in [Li–Pratt–Shakan, p. 2](https://jligit.github.io/paper/PrimesAps.pdf). The argument here takes the later FGKMT covering bound as input.
 
 ## Prime orders
 
