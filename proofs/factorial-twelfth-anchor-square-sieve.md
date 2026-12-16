@@ -50,7 +50,7 @@ In the remaining sector \(\lambda\asymp Ub^3/p\) is positive and between constan
 \[
  f(b)=b\sqrt{z-1}.
 \]
-One has \(z-1\gg H^{-.02},\ z\ll H^{.02}\), and \(|a-f(b)|\ll H^{.04}\), by the tame equation. Thus \(a=\lfloor f(b)\rfloor+j\) with \(O(H^{.04})\) possible indices \(j\). For fixed \(\lambda\), work on the enlarged interval where these bounds and \(f(b)\asymp_H [H^{.99},H]\) hold (here this means \(H^{.99}/2\le f(b)\le C H\)); monotonicity permits taking an interval. Discard \(|3z-4|\le H^{-.06}\). Its length is \(O(H^{.94})\), so its total contribution is \(O(H^{1.98})\). On the remainder,
+One has \(z-1\gg H^{-.02},\ z\ll H^{.02}\), and \(|a-f(b)|\ll H^{.04}\), by the tame equation. Thus \(a=\lfloor f(b)\rfloor+j\) with \(O(H^{.04})\) possible indices \(j\). For fixed \(\lambda\), work on the enlarged interval where these bounds and \(H^{.99}/2\le f(b)\le C H\) hold; monotonicity permits taking an interval. Discard \(|3z-4|\le H^{-.06}\). Its length is \(O(H^{.94})\), so its total contribution is \(O(H^{1.98})\). On the remainder,
 \[
  f''(b)=(U/\lambda)(3z-4)/(4(z-1)^{3/2})
 \]
@@ -70,3 +70,34 @@ Indeed, the phase-sum bound on a curvature scale \(\Lambda\) is \(O((H/q_0)\sqrt
 For a prime not dividing \(\lambda\), the complete character sum over the two residue coordinates is \(O(\ell)\): the quadratic sum in the second variable is bounded by one except at the at most two roots of \(b^2(Ub-\lambda)\). If \(\ell\mid\lambda\), the complete sum vanishes since \(\chi_\ell(b^3)=\chi_\ell(b)\). CRT therefore bounds the main term of the two-prime character sum by \(O(H/q_0)\). The square sieve now gives \(O(H^{.92+\epsilon})\) candidates per \(\lambda,j\), including the diagonal \(O(H\log H/Q_0)\). A nonzero square of polynomial height is divisible by only boundedly many sieve primes, so its character sum over the sieve primes is at least half the number of primes; expanding the square of that sum gives the stated diagonal and off-diagonal bounds. Multiply by the \(O(H^{1.04})\) pairs \(\lambda,j\); the earlier small-\(a\) sector gives the final \(O(X^{.995+\epsilon})\).
 
 For the small moving tube specified at the start, \(U,|V|\le H^{.024+o(1)}\). On the positive side \(U=H^{o(1)}\), and on the negative side \(|V|=H^{o(1)}\). Small \(b\) now costs \(O(H^{1.984+\epsilon})\), using \(|\lambda|\ll |V|+Ub^3/H^2\). On the large sector \(\lambda/U\asymp b^3/p\), so \(z\) and the upper curvature have the same bounds, and there are at most \(H^{1.064+o(1)}\) pairs \(\lambda,j\), using \(|j|\ll1+(|V|/U)H^{.04}\) and the one-sided bounds on \(U,V\). Remove \(|3z-4|\le H^{-.08}\); its cost is then \(H^{1.984+o(1)}\), and the lower curvature exponent changes only to \(-1-.11\), leaving the discrepancy exponent .92 unchanged. Only boundedly many sieve-range primes divide the moving \(2UV\). Summing over the logarithmically many offsets preserves the claimed estimate; reflection replaces the shift by one of two fixed reciprocals and reverses the offset.
+
+
+## A sharper fixed-offset count
+
+For fixed \(s,c\) the bound improves to \(O_{c,s,\epsilon}(X^{.96+\epsilon})\) at \(5/12\) and \(7/12\). Keep \(U,V\) fixed. If \(a\le H^{.96}\), then \(b\asymp H\) and \(\lambda=Ub-Uba^2/p-VT^2/p\); for each \(b\) the integer \(\lambda\) is in an interval of length \(O(H^{.92})\). The earlier quadratic norm argument gives \(O(H^{1.92+\epsilon})\). The other small sector \(b\le H^{.98}\) costs the same by summing \(1+b^3/H^2\).
+
+For the remaining \(b\ge H/10\), use dyadic \(a\asymp A_0\), \(H^{.96}\le A_0\ll H\). Since \(\lambda\asymp H\), \(f\asymp A_0\) and \(f'\asymp H/A_0\) on an enlarged interval of possible \(b\), the interval length is \(L\ll A_0^2/H\) and there are \(O(H/A_0)\) floor shifts \(j\) per \(\lambda\). Delete \(|3z-4|\le H^{-.09}\), where \(f\asymp H\) and \(j=O(1)\), at total cost \(O(H^{1.91})\). Elsewhere the curvature is \(O(H^2/A_0^3)\) with comparable lower bound unless \(A_0\asymp H\), when the lower bound is \(\gg H^{-1-.09}\). Use \(Q_0=H^{.085}\), \(q_0\asymp H^{.17}\), \(K=H^{.255}\) in the same graph-sieve calculation. The three total discrepancy terms over \(\lambda,j\), now with interval length \(L\), are
+\[
+ O(H^2 q_0/K),\quad O(H^2 A_0^{-1/2}q_0^{3/2}\sqrt K),\quad O(H^{1.545}q_0^{3/2})
+\]
+(up to logarithms); the last uses the weaker lower curvature only at \(A_0\asymp H\). These are \(O(H^{1.915})\), \(O(H^{1.9025})\), and \(O(H^{1.8})\). The square-sieve diagonal is \(O(H A_0\log H/Q_0)\), and the complete character main term and the residue rounding are smaller.
+
+For dyadic \(b\asymp B_0\le H/10\), one has \(a\asymp H\), \(\lambda\asymp B_0^3/H^2\), and \(O(H^3/B_0^3)\) floor shifts, thus \(O(H)\) pairs \(\lambda,j\). Here \(L\ll B_0\) and \(|f''|\asymp H/B_0^2\). The three discrepancy contributions per pair are \(O(B_0q_0/K+H^{1/2}q_0^{3/2}\sqrt K+B_0H^{-1/2}q_0^{3/2})\), and the diagonal summed over the pairs is \(O(H B_0\log H/Q_0)\). All total costs are bounded by \(H^{1.92+\epsilon}\); sum over the logarithmically many dyadic and curvature intervals. Unlike the original .995 estimate, this refinement is only asserted at fixed offsets.
+
+## Restricted wild phases
+
+At an actual square hit the exact square-root lift at \(5/12\) gives the linear gate
+\[
+ 4\lambda\equiv 3Ub-10wVT^2-8V\bmod p .
+\]
+To obtain it, multiply the first correction of the square root by \(4b^2\), use \(VT^2\equiv U b^3\bmod p\), and cancel the common unit \(b^2\). At \(7/12\) the coefficient \(-10\) is replaced by \(+14\).
+
+At fixed offsets a stationary contact (\(w=0\)) forces the linear gate as an equality, since its terms are \(O(H)\), and hence
+\[
+ Ub(b^2-3a^2)=4V(T^2-2p).
+\]
+If \(b\) is larger than a sufficiently large fixed constant this gives \(b^2/p=3/4+O(1/b)\), so \(b,a\asymp H\) and \(a=\lfloor b/\sqrt3\rfloor+j\) for finitely many \(j\). Bounded \(b\) costs \(O(H^\epsilon)\) by the earlier norm argument. The integer
+\[
+ (8V^2-3UVb)a^2+(8V^2+UVb)b^2=(2VT)^2
+\]
+is a nonzero square. Apply the same square sieve with sieve primes of size \(Q_0=H^{1/5}\). In each class \(b=b_0+q_0 x\), specifying the other residue class is an interval for the fractional part of \(b_0/(q_0\sqrt3)+x/\sqrt3\). A quadratic irrational rotation has interval discrepancy \(O(\log H)\) in these counts: bounded continued-fraction digits partition the segment into \(O(\log H)\) blocks of convergent lengths, and on each block comparison with the rational grid costs \(O(1)\). Thus all class errors are \(O(q_0^2\log H)\), with \(q_0\asymp Q_0^2\). The complete Legendre sums are \(O(\ell)\) by the quadratic sum in \(a\), apart from boundedly many exceptional \(b\)'s; omit primes dividing \(6UV\). The off-diagonal terms are therefore \(O(H/q_0+q_0^2\log H)\), and the diagonal is \(O(H\log H/Q_0)\). This proves \(O_\epsilon(X^{2/5+\epsilon})\) **stationary square** contacts in the two fixed-offset families, not the same bound for generic square contacts.
