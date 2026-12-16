@@ -28,7 +28,7 @@ Write \(F(t)=ct^h(1+s_2/t^2+s_4/t^4+\cdots)-dq^h\); the product's coefficients o
 
 We may assume \(|t|\to\infty\) along any hypothetical sequence of contacts, except for a possible rational critical root \(F(t)=F'(t)=0\). For a fixed bounded \(t\), (1) forces \(b=0\) for large \(p\) and then the critical root equations. When \(|t|\) grows in either displayed tube, \(F/F'\sim t/h=o(p)\), so \(b=0\) is again impossible.
 
-Here is a direct treatment of rational critical roots. A rational root \(x=u/v\) of \(P_h'\) is not a root of \(P_h\); use reduced integers \(u,v>0\) for the denominator convention, with \(u\) allowed negative. If \(v\) is odd, there is a unique term of largest \(2\)-adic valuation among \(u+jv\), \(1\le j\le h\): between two terms of the same maximal valuation \(k\) there would be a term of valuation \(\ge k+1\), by looking at the halfway offset \(2^k\). Thus the sum of their reciprocals is nonzero. If \(v\) is even, the rational root theorem makes \(h=2m\) even. Pairing terms shows that the reciprocal sum equals
+Here is a direct treatment of rational critical roots. A rational root \(x=u/v\) of \(P_h'\) is not a root of \(P_h\); write \(x=u/v\) in lowest terms with \(v>0\). If \(v\) is odd, there is a unique term of largest \(2\)-adic valuation among \(u+jv\), \(1\le j\le h\): between two terms of the same maximal valuation \(k\) there would be a term of valuation \(\ge k+1\), by looking at the halfway offset \(2^k\). Thus the sum of their reciprocals is nonzero. If \(v\) is even, the rational root theorem makes \(h=2m\) even. Pairing terms shows that the reciprocal sum equals
 \[
  (2u+v(h+1))\sum_{j=1}^{m}
        \frac{1}{u(u+v(h+1))+v^2 j(h+1-j)} .
@@ -59,3 +59,39 @@ In the wider tube for \(h\ge8\), \(|b|\le\epsilon t^2\), and use the rational
  A+\frac{2b}{a}R(t),\qquad R(t)=t/h+\frac{2s_2}{h^2 t}.
 \]
 Its denominator divides a fixed integer times \(|2t|\). Since \(F/F'=R(t)+O(|t|^{-3})\), the error times \(|t|\) is \(O(|b|/t^2+b^2/|t|^{h-4})\), again small enough to force exact equality. Now \(4b(F-F'R)=(2bR/a)^2\). The leading coefficient of the bracket at degree \(h-4\) is \(c(4h s_4-2(h-2)s_2^2)/h^2\), which is nonzero: for the centered roots with power sums \(S_2,S_4\), the numerator is \(S_2^2-hS_4<0\) by strict Cauchy–Schwarz. Hence \(|t|^{h-4}\ll |b| t^2\) is impossible for \(h>8\) at large \(|t|\), and for \(h=8\) after taking \(\epsilon\) sufficiently small. This proves the wider exclusion.
+
+
+## 3. Uniform widths for growing gaps
+
+Fix \(a/q,c,d\) as above and \(0<\epsilon<2/3\). There is a constant \(C>0\) such that for sufficiently large primes \(p>n+h\), the same two contacts are impossible throughout
+\[
+ 5\le h\le (2/3-\epsilon)\frac{\log p}{\log\log p},
+ \qquad |t|\le\left(\frac{p}{C h^3}\right)^{1/(h-2)}.
+\]
+In particular, for each fixed \(1<\gamma<1/(2/3-\epsilon)\) this excludes the entire region \(|n-(a/q)p|\le(\log p)^\gamma\), uniformly over these gaps: the logarithm of the displayed radius is at least \((1/(2/3-\epsilon)+o(1))\log\log p\), and the recentering of \(t\) adds only \(O_q(h)\).
+
+Write \(G(t)=\prod_{j=1}^h(t+\lambda_j)\) with \(\lambda_j=q(j-(h+1)/2)\), so \(F=cG-dq^h\). For \(|t|\le C_0 q h^{3/2}\) with \(C_0\) fixed, bounding the products and their derivatives term by term gives \(|F|+|F'|\ll (C_1 h^{3/2})^h\ll p^{1-\delta}\) for some \(\delta>0\), uniformly in the stated range. Thus (1) gives \(b=0\); integrality and \(|F|<p\) then imply \(F'=F=0\). The rational-critical-root argument above applies for each \(h\), giving the midpoint of an even gap. The Wilson congruence there is impossible uniformly: both \(c^2[(h-1)!!]^2\) and \(2^h\) are \(o(p)\), by the bound \(\exp(h\log h+O_c(h))\), and their difference and sum are nonzero.
+
+Take \(|t|\ge C_0 q h^{3/2}\), with \(C_0\) sufficiently large depending only on the fixed parameters. Pairing the factors gives \(|G|\asymp |t|^h\), as \(\sum_j\lambda_j^2=q^2 h(h^2-1)/12\). Logarithmic differentiation gives
+\[
+ tG'/G=h+\Delta,\qquad
+ \Delta=\sum_{\lambda_j>0}\frac{2\lambda_j^2}{t^2-\lambda_j^2}
+       \asymp_q \frac{h^3}{t^2}.
+\]
+It follows that
+\[
+ F/F'=t/h+O(h/|t|),\quad |aF'|\asymp h|t|^{h-1},\quad
+ |F-tF'/h|\gg h^2|t|^{h-2}.
+\]
+For the last bound, the bracket is \(-cG\Delta/h-dq^h\), and the first term dominates the constant uniformly. The same bounds imply \(b\ne0\): otherwise \(F/F'=-ap\), yet \(|t|=O(p^{1/3})\). Equation (1) gives \(|b|\ll h|t|^{h-1}/p\) and hence \(|b|/|t|\le\kappa/h^2\) for arbitrarily small fixed \(\kappa>0\) upon increasing \(C\).
+
+With \(A=aF'\), take the integer square root in (1) with the sign of \(A\). The relative perturbation \(4bF/A^2\) is uniformly small; Taylor expansion gives the root as
+\[
+ A+\frac{2b}{a}\frac{F}{F'}+
+          O\!\left(\frac{b^2}{h^3 |t|^{h-3}}\right).
+\]
+Its distance from \(A+2bt/(ah)\) is \(O(|b|h/|t|+b^2/(h^3 |t|^{h-3}))<1/(ah)\) by the bound on \(\kappa\) and \(h\ge5\). Since \(A\) and \(2t\) are integers, this forces exact equality. Squaring and canceling the nonzero \(b\) would give
+\[
+ h^2|t|^{h-2}\ll |b|t^2/h^2\ll \kappa |t|^3/h^4,
+\]
+which is impossible for \(h\ge5\) and sufficiently small \(\kappa\). This excludes pairs of contacts, not an isolated squared prime.
