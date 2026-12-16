@@ -65,3 +65,21 @@ To see the formula, use the Gross–Koblitz expansion from the eighth-anchor not
 Use \(J_8\equiv2A-p/(2A)\), \(J_4/i\equiv2D-p/(2D)\), and the offset correction for \((3m+s)!\). This yields the displayed gate; injectivity of the fourth power on a fixed nonzero residue class modulo \(p\) gives sufficiency at a known tame contact. The identity before substituting a contact was checked independently at the 117 eligible primes below 3500.
  
 Clearing reciprocals at a square contact gives \(p\mid 6wVD^2+(4\lambda-2U)D+V\). When \(w=0\), the latter integer is odd and therefore nonzero. For the stated nonnegative offsets it has size \(O(X^{1/2+o(1)}+X^{4\alpha+o(1)})=o(p)\) by the bound on \(\lambda\). This proves the stationary exclusion. Reflection gives the same exclusion at \(5m-s\) when the reflected lower shift has odd denominator (in particular for odd integer upper shifts); it replaces the wild term \(-3w/2\) by \(+5w/2\) for its reciprocal target. None of these gates bounds generic off-anchor witnesses.
+
+## Finiteness near a fixed rational wild phase
+
+Fix the offset on the outward side (nonnegative at \(3m\), nonpositive at \(5m\)), and require the reduced denominator \(v\) of the lower target to be odd. For \(5m\) the target means the reflected reciprocal one. Fix an odd positive denominator \(d\) and a bound for \(|t|\), where \(t=dw-ap\) for an integer \(a\). There are only finitely many actual square hits in these neighborhoods, with no prescribed bound on the primes. This is ineffective.
+
+In the reflected gate the factor from Wilson reflection is \(1-pw\) in the lower factorial target; its fourth power changes the \(-3w/2\) coefficient to \(+5w/2\) when moved to the right. In either orientation the divisibility gate can therefore be written
+\[
+ \mu p=P(D):=\kappa t V D^2+d(4\lambda-2U)D+dV,
+ \qquad \kappa=6\ \text{at }3m,\quad \kappa=-10\ \text{at }5m .
+\]
+Here \(U,V\) and the offset are fixed, \(\lambda\) ranges over a finite set, and \(\mu\) is a bounded odd integer because \(D^2\le p\) and \(dV\) is odd. For \(t=0\), \(P(D)\) is nonzero and \(O(\sqrt p)\), so there are no large solutions.
+
+Fix the remaining parameters with \(t\ne0\), put \(K=U-\lambda\), and use
+\[
+ U\mu A^2=Q_A(D):=\lambda P(D)+\mu V D,\qquad
+ 2U\mu B^2=Q_B(D):=K P(D)-\mu V D.
+\]
+If \(\lambda K\ne0\), both quadratics have nonzero constant coefficients and odd linear coefficients, hence nonzero discriminants. A common root would force \(P(D)=D=0\) by adding the equations, contrary to \(P(0)=dV\). Thus \((2U\mu AB)^2=2Q_A(D)Q_B(D)\) is a separable genus-one quartic, with finitely many integral points by [Siegel's theorem](https://link.springer.com/book/10.1007/978-88-7642-520-2). If \(\lambda=0\), substitute \(D=(U/V)A^2\) in \(Q_B\); if \(K=0\), substitute \(D=-(2U/V)B^2\) in \(Q_A\). The surviving separable quadratic has two nonzero roots, so the substitution gives a separable quartic. Clearing fixed denominators and applying the same theorem proves finiteness in both cases.
