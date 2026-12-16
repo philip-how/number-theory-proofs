@@ -13,7 +13,7 @@ If \(\sum_{p\in\mathcal H}w(p)<\infty\), the actual integers \(n\) for which \(2
  \sum_{\substack{p\le Y\\p\in\mathcal H}}w(p)\gg \log^*Y .
  \tag{1}
 \]
-The quantitative conclusion (1) is stated only for eventual nonsquarefreeness, not for a noneffective density-one assumption.
+The quantitative conclusion (1) is stated only for eventual nonsquarefreeness, not for a noneffective density-one assumption. Verifying either sufficient criterion here would disprove property P in [Erdős #1102](https://www.erdosproblems.com/1102) for both signed dyadic sequences: use shift 2 for \(2^n+1\) and shift 4 for \(2^n-1\).
 
 ## Ordinary and common-Wieferich witnesses
 
