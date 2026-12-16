@@ -60,3 +60,18 @@ Iterating disjoint intervals, raising \(B\) to this triple exponential at each s
 ## Finite blocks with a squarefree anchor
 
 Under the same summability criterion, let \(I\) be any fixed finite set of positive offsets for which each \(2^i+3\), \(i\in I\), is squarefree. The actual set of \(n\) for which every \(2^{n+i}+3\) is squarefree has positive density, again with relative density tending to one along the multiples of \(M_B\). For a fixed \(i\), primes through \(B\) give no square hits on this shifted progression because \(M_B\) is divisible by the orders of 2 modulo their squares. For a compatible first-level class the previous order argument now gives \(p\mid(-3)^m-2^{im}\) with \(m=d_p/\gcd(d_p,M_B)\), so \(m\gg_i\log p\). For a compatible common-Wieferich class the same divisibility holds at depth two, giving \(1/m\ll_i w(p)\) by size or effective abc. Each fixed compatible square class eventually disappears because the anchor is squarefree. The same tail proof applies, with  \(n+i\) as the early-hit exponent for the set \(\mathcal H\); summing over the finite \(I\) preserves all limits. Trial division by squares up to \(2^{16}+3\) verifies the anchor \(I=\{1,\ldots,16\}\). Therefore the criterion also suffices for positive density of sixteen-term squarefree runs.
+
+## A criterion stated directly in exponent space
+
+The prime-size weighting can be replaced by weaker hypotheses which do not require abc. For \(p\in\mathcal H\), let \(h(p)\) be its least actual early square exponent and set
+\[
+ E(X)=\#\{p\in\mathcal H:h(p)\le X\}.
+\]
+For a supporting common-Wieferich prime let \(b(p)=\operatorname{ord}_p(-3)\). If
+\[
+ E(X)=o(X),\qquad \sum_{p\ {\rm supporting\ common\text{-}Wieferich}}\frac1{b(p)}<\infty,
+ \tag{3}
+\]
+then the same positive natural density and full sieve limit hold. For example it suffices that \(\sum_{p\in\mathcal H}1/h(p)\) and the reciprocal-order sum in (3) converge. These are conditions on the actual least phases.
+
+Indeed every ordinary early witness through row \(X\) has \(h(p)\le X\) and contributes at most one row. Every common-Wieferich witness through \(X\) has \(\ell=h(p)\le X\), even if its witness is late, so the endpoint cost from all of those primes is at most \(E(X)\). The main term for any compatible common-Wieferich class on a fixed progression of multiples is controlled by \(1/b(p)\), because the compressed period \(m_p\) is divisible by \(b(p)\). Along anchored progressions use instead the order of \((-3)2^{-i}\). For a fixed offset \(i\) this last reciprocal sum is also finite under (3) **if** it is assumed for that ratio; without this additional hypothesis the asserted exponent-space criterion is for the individual terms and their full sieve density only. The anchored conclusions above apply without extra hypotheses under either of the original weighted summability conditions. For the individual terms dominated convergence removes all common-Wieferich main terms on the growing progression moduli. Ordinary late witnesses are unchanged. This proves the claimed density for individual terms under (3).
