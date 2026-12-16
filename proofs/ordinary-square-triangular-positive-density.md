@@ -48,3 +48,71 @@ Keep a fixed initial set \(p\le U\). For integer exponents its survivor density 
 The sum tends to zero by \(t_p\gg_A\log p\). In particular the exact Haar law transfers with uniform \(o(X)\) error when \(Y\to\infty,\ Y=o(X\log X)\), and its strictly positive lower bound survives if \(Y=c_A X\log X\) for a sufficiently small \(c_A>0\).
 
 For prime exponents, take any \(0<\eta<1/2\). Brun–Titchmarsh for \(U<p\le X^\eta\) gives \(O(X/\log X)\sum_{p>U}1/\varphi(p t_p)\) potential hits in reduced phases. A nonreduced phase contains at most one prime, costing at most \(\pi(X^\eta)\) in total. For \(X^\eta<p\le Y\) the trivial integer count again gives at most \(X\sum_{p>X^\eta}(p t_p)^{-1}+\pi(Y)\). The sum here has a power-saving tail: on \(P<p\le2P\), primes with \(t_p\le P^{1/3}\) number \(O_A(P^{2/3}/\log P)\) by the log of \(\prod_{d\le P^{1/3}}(A^d-1)\), and the remaining summands are \(O(P^{-4/3})\) each. Summing dyadically gives \(O_A(X^{-\eta/3})\). Thus the Haar law transfers uniformly to prime exponents at \(Y=o(X)\), and a positive proportion survives at \(Y=c_A X\) by decreasing \(c_A\) if necessary. The term \(\pi(Y)\) is precisely why this elementary transfer does not exclude the generic large singleton square witnesses.
+
+
+## Explicit uniform constants for base 2
+
+For \(A=2\) the limiting survivor measure is greater than \(0.681\) on profinite integers and greater than \(0.295\) on profinite units, uniformly in the target integer \(c\). Consequently, at the actual cutoffs \(p\le0.66X\log X\) on integer rows and \(p\le0.28X\) on prime rows, the lower proportions are at least \(0.021\) and \(0.015\), respectively. These constants still screen only ordinary odd squares.
+
+For integer rows use the unconditional union bound \(\sum_{p>2}1/(p t_p)\), even including the Wieferich primes in this majorant. For the unit sampler let
+\[
+ T(t)=\min\left(1,\frac{2^{\mathbf 1_{2\mid t}}}{t}
+                  \prod_{\substack{q\mid t\\q>2}}\frac{q}{q-2}\right),
+ \qquad u=p-1.
+\]
+This bounds the conditional tame activation probability. The expected logarithmic loss at \(p\) is at most \(T(t_p)\log(u/(u-1))\), because an activated gate removes at most one unit coordinate. For \(p=3\) use \(\log2<0.693148\); otherwise use
+\[
+ \log\frac{u}{u-1}\le\frac{6u^2-3u-1}{6u^2(u-1)}
+\]
+by bounding the terms of degree at least three in the logarithm series by their geometric tail divided by three.
+
+For primes through \(B=2^{20}\), this exact rational certificate rounds each term upward on denominator \(10^9\).
+~~~python
+from math import isqrt
+B = 1 << 20
+spf = list(range(B+1))
+for p in range(2, isqrt(B)+1):
+    if spf[p] == p:
+        for m in range(p*p, B+1, p):
+            if spf[m] == m:
+                spf[m] = p
+def factors(n):
+    while n > 1:
+        q = spf[n]
+        yield q
+        while n % q == 0:
+            n //= q
+def ceildiv(a,b):
+    return (a+b-1)//b
+S_int = S_unit = 0
+for p in range(3, B+1):
+    if spf[p] != p:
+        continue
+    t = p-1
+    for q in factors(p-1):
+        while t % q == 0 and pow(2,t//q,p) == 1:
+            t //= q
+    S_int += ceildiv(10**9,p*t)
+    if p == 3:
+        S_unit += 693148000
+        continue
+    a,b = 1,t
+    for q in factors(t):
+        if q == 2:
+            a *= 2
+        else:
+            a *= q
+            b *= q-2
+    a = min(a,b)
+    u = p-1
+    S_unit += ceildiv(10**9*a*(6*u*u-3*u-1), b*6*u*u*(u-1))
+assert (S_int,S_unit) == (317411172,1204511635)
+~~~
+
+For the tails use blocks \(P<p\le2P\), \(P=B2^\ell\). For each \(t\le\sqrt P\) there are at most \(t\log2/\log P\) possible primes of order \(t\), by the size of \(2^t-1\). For the large-order part use \(\pi(2P)\le2.52P/\log P\) from [Rosser and Schoenfeld, (3.6)](https://doi.org/10.1215/ijm/1255631807). The integer block sum is at most \((\log2+2.52)P^{-1/2}/\log P\), splitting at \(\sqrt P\).
+
+For units, \(T(t)\le (14/210^{1/10})t^{-9/10}\): the only prime factors \(q\) where the distortion factor can exceed \(q^{1/10}\) are \(2,3,5,7\). For \(q\ge11\), \(q/(q-2)\le q^{1/10}\) by monotonicity and the check at 11. The log loss factor for \(p>B\) is at most \(1/(p-2)\le1.001/P\). Summing \(t^{1/10}\) up to \(\sqrt P\) for the small orders gives a unit block bound
+\[
+ \frac{1.001\,(14/210^{1/10})(\log2+2.52)}{P^{9/20}\log P}.
+\]
+Replace \(\log P\) by \(\log B\) in the denominators and sum the geometric series. The integer and unit tails are \(<0.0008\) and \(<0.014\), respectively. Thus the integer survivor measure is at least \(1-0.317411172-0.0008>0.681\), and Jensen gives a unit survivor measure at least \(\exp(-1.204511635-0.014)>0.295\). Apply the actual linear transfer with additive costs \(0.66\) and \(0.28\), respectively, for the asserted real-row proportions.
