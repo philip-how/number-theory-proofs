@@ -51,3 +51,18 @@ The stated \(X^{1/4}\) range is not a restriction of the coordinate count: it ho
  \sum_{s\in\mathcal S}\left(1+|s|\log(2+|s|)/\log X\right).
 \]
 For example, if \(|s|\) runs through the values of a fixed positive-leading polynomial of degree \(k\), the tested square contacts are \(o(X)\) whenever \(S=o(X^{k/(2(k+1))})\), since the sum of those values through \(S\) is \(O(S^{1+1/k})\). Degree two therefore extends the density-one strip for those sampled offsets to \(o(n^{1/3})\), not for all offsets. None of these estimates controls a prime square at an unrestricted ratio \(n/p\).
+
+
+## The midpoint has a larger window except for its zero markers
+
+For \(m=(p-1)/2,\ n=m+s\), Wilson gives \((m!)^2\equiv\sigma=(-1)^{m+1}\bmod p\). With the same definitions at \(e=2\), an actual contact forces
+\[
+ p\mid c_s^2B_s^2-\sigma A_s^2
+\]
+after clearing denominators. No norm coordinate needs to be summed. Thus, after removing the fixed offsets at which \(|R_s|=|F(s-1/2)|\), the actual contact count for \(|s|\le S=o(X)\) is
+\[
+ O_F\left(S+1+\frac{S^2\log(2+S)}{\log X}\right).
+\]
+The excluded equality has at most finitely many offsets for a fixed nonzero polynomial: \(|R_s|\) grows faster than any fixed polynomial as \(s\to+\infty\) and decays faster than any negative power as \(s\to-\infty\).
+
+For a nonzero integer constant \(c\), the only possible zero markers are \(s=0,\ |c|=1\) and \(s=-1,\ |c|=2\), and only when \(\sigma=1\). Indeed for positive \(s\) the reduced denominator of \(R_s\) is \(2^s\); for \(s=-h\le-2\) the reduced denominator includes the factor \(3\). Thus if \(|c|\notin\{1,2\}\), almost every row avoids all actual prime contacts in \(|n-(p-1)/2|\le o(\sqrt n)\). If the shift has a zero marker, no claim is made at that fixed exceptional offset.
