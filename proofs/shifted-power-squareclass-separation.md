@@ -87,3 +87,35 @@ For odd \(r\), the valuation at 2 of the difference of \(r\)th powers of odd arg
 For an odd prime-power base the argument also works if \(\gcd(r,q-1)=1\): either argument is a \(q\)-unit, equality of their \(r\)th powers modulo \(q\) forces equality modulo \(q\), and lifting loses at most \(v_q(r)\).
 
 For fixed shifts the \(r\)-free kernels tend to infinity. To see this for bounded \(D\), fix \(D\) and reduce \(n\) modulo \(r\); the equation \(D y^r=b^a X^r+c\) for any fixed residue \(a\) factors over a fixed field containing the \(r\)-th roots of \(D,b^a\) and unity. Its nonzero linear factors are \(S\)-units since their product is \(c\), with \(S\) fixed. After scaling by the fixed denominator, \(X\) is an \(S\)-unit as well, since \(X=b^{(n-a)/r}\). Two distinct linear factors differ by a nonzero constant times \(X\), giving a two-term \(S\)-unit equation for their ratios to that difference. Finiteness of the ratios forces finitely many \(y/X\), each of which fixes \(X\) in the original equation. Thus a fixed finite menu of shifts in one rational \(r\)-power class has distinct \(r\)-free kernels throughout every sufficiently late block \([N,rN]\) in the bases just specified.
+
+### Completing the fixed-menu Padé argument
+
+The preceding Padé calculation gives an alternative proof of the [eventual fixed-menu distinctness theorem](shifted-powers-pointwise-square-kernel.md#distinct-kernels-at-large-exponents), not just a gap bound. The pointwise estimate and \(D\ll_{\rm menu}2^m\) give \(k\ll_{\rm menu}\sqrt D\), hence \(k/U\ll_{\rm menu}1\), for the choices \(k\asymp n/m\). The real estimates above remain valid with constants under this bounded ratio (the factor \((1+1/U)^k\) is still bounded). For odd \(k\), the ratio of the Archimedean bound to \(2^{Lm+n/2}\) is then bounded by a fixed constant. Choose a fixed \(R\) exceeding the logarithm of that constant by several units. If \(R\le r\le m-2-R\), the margins \(r-1,m-1-r\) force \(I=0\), the same contradiction as above.
+
+At either boundary instead take \(k=2L'\) even, with \(L'=L\) near \(r=0\) and \(L'=L+1\) near \(r=m-2\). The same definitions give \(v_2(A)=2L'-1\), and the lower valuation margin over \(L'm+n/2\) is now \(\min(r'-2,-r')\), where \(r'=n/2-L'(m-2)\) and \(|r'|\le R\). It is bounded below. On the real side the half **sum** gives \(A\ll x^{L'}\), with no factor \(k\), and \(B\ll x^{L'}/U\); this follows directly from \(k/U\ll1\). The ratio of the Archimedean bound to \(2^{L'm+n/2}\) is therefore \(O(D^{-1/2})\), tending to zero. Again \(I=0\). But now \(A^2-(1+x)B^2=x^k>0\), so equality would imply \(w^2 2^n A^2=-C x^k<0\), impossible. This completes an independent Padé proof for the fixed positive dyadic menu.
+
+## Unbounded exponent ranges with exponentially growing square menus
+
+A stronger moving-menu result follows by combining the local separation with the norm-one lattice used in the [uniform moving-shift kernel bound](shifted-powers-pointwise-square-kernel.md#growing-square-multipliers-in-the-shift). Fix a prime-power base \(b=q^e\), a squarefree \(c_0>0\) coprime to \(q\), a sign, and \(0<\epsilon<1/2\). For sufficiently large \(M\), all labels
+\[
+ n\ge M,\qquad 1\le w\le b^{(1/2-\epsilon)M},\qquad q\nmid w
+\]
+give **distinct** parity kernels of \(b^n\pm c_0 w^2\), for the chosen sign. There is no upper bound on \(n\) here. The restriction on \(w\) is measured at the earliest allowed exponent \(M\), not the later exponent of a particular label.
+
+Suppose two labels \((m,w),(n,z)\), \(M\le m\le n\), have the same kernel. Work in their common quadratic field. The construction in the cited note gives norm-one elements with signed dyadic valuation exponents proportional to \(\pm(j-\delta)\) for \(j=m,n\), where \(\delta=2/e\) at \(q=2\) and \(0\) otherwise. Their small real logarithms, or principal angles in the imaginary case, have the same sign under a consistent choice of the radical. Their absolute values are
+\[
+ 2\operatorname{arsinh}(\sqrt{c_0}\,w_j b^{-j/2})
+ \quad\text{or}\quad
+ 2\arcsin(\sqrt{c_0}\,w_j b^{-j/2}),
+\]
+respectively, where \(w_m=w,\ w_n=z\). Their size is \(O_{c_0}(b^{-\epsilon m})\). In the real case the lattice determinant of the two elements is \(O(n b^{-\epsilon m})\) in fixed base coordinates, whereas the same uniform moving-shift height estimate bounds \(n\) by a constant times the lattice covolume. It must therefore vanish. In the imaginary case the valuation step divides the earlier valuation, while the uniform height estimate bounds \(n\) by a constant times that step. Hence \(n\ll m\); the combination with valuation zero is a root of unity whose angle combination is \(O(m b^{-\epsilon m})\). It must have zero angle combination for late \(m\). These are the same determinant and root-of-unity arguments as in the fixed-menu result, with the uniform bound \(O(b^{-\epsilon m})\) replacing the fixed-shift archimedean estimate.
+
+Thus the signed logarithm-to-valuation ratios are equal. If \(n=m\), strict monotonicity of the displayed functions gives \(z=w\). If \(n>m\), the signs must agree and strict monotonicity gives
+\[
+ z b^{-n/2}>w b^{-m/2}.
+\]
+In the local subtraction proving (1), the maximum size of the two linear factors is now \(O_{c_0}(z b^{m/2}/\sqrt D)\), since \(w b^{n/2}<z b^{m/2}\). But one factor has magnitude at least \(b^m/q\). Hence \(z\gg_{b,c_0} b^{m/2}\sqrt D\), contradicting \(z\le b^{(1/2-\epsilon)M}\) for large \(M\).
+
+For fixed odd composite bases coprime to \(c_0\), the same argument gives multiplicity at most \(2^{\omega(b)-1}\) per kernel, grouping the orientations of the split primes up to simultaneous reversal. Indeed the valuation direction is one-dimensional for odd bases, as in the cited lattice bound; exact proportionality works within an orientation class. Equivalently orient a reference root of \(c_0/D\) (or \(-c_0/D\)) modulo each \(q\mid b\). Within one orientation class the units \(y/w\) and \(Y/z\) have the same relative sign at all those primes. Therefore the *same* one of \(wY\pm zy\) is divisible by all the powers \(q^{v_q(b)m}\), and the local lower bound improves to \(b^m\). No analogous claim about arbitrary orientation pairs or even composite bases is needed.
+
+This is a wider distinctness result for actual parity kernels, not a squarefreeness theorem.
