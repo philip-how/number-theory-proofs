@@ -4,6 +4,7 @@ Proofs, LaTeX sources, and Lean formalizations collected in December 2026.
 
 ## Selected results
 
+- **Non-Wall–Sun–Sun primes.** The lower relative natural density is **at least 15.24%**, unconditionally. This strengthens the infinitude theorem in [Nishibuchi’s preprint](https://arxiv.org/abs/2612.24870) with a quantitative bound. [Proof](proofs/non-wall-sun-sun-density.md)
 - **Non-Pell-Wieferich primes.** A determinant proof gives an unconditional lower relative natural density of **at least 10.69%** for primes `p` with `p² ∤ P_(p−(2/p))`, where `P` is the Pell recurrence. [Proof](proofs/non-pell-wieferich-density.md)
 - **Squares and small parity kernels near factorials.** An unconditional polylogarithmic count for any fixed polynomial bounds on both the shift and the kernel. For each fixed nonzero shift, almost all rows have parity kernel above `exp(b log²N/loglogN)` for every `b<2`. The independent proof uses no abc. The single-shift Brocard count also follows from earlier work of Yi Yu; the proof note links separate classification results. [Proof](proofs/factorial-squares-polylogarithmic-count.md)
 - **Harmonic power sums modulo a prime.** Every block of `N` values takes at least a constant times `N^(6/11)` distinct residues, for every fixed power. This proves Garaev, Luca and Shparlinski’s Conjecture 8. [Reconstructed proof](proofs/harmonic-power-sums.pdf)
@@ -29,6 +30,9 @@ Proofs, LaTeX sources, and Lean formalizations collected in December 2026.
 
 | Result | What it proves | Files |
 | --- | --- | --- |
+| Boosted-primorial ordinary and common-Wieferich sieve (GRH) | On the same growing stride, a positive proportion of rows clear every ordinary square and three specified common-Wieferich branches through the stated parameter cutoff. | [Proof note](proofs/plus-three-boosted-primorial-common-wieferich.md) |
+| Sparse factoradic divisors in polynomial factorial layers | The large-index sparse digit obstruction transfers to fixed separable polynomial and cyclotomic families, and some moving polynomials. | [Proof note](proofs/polynomial-factorial-sparse-factoradic-divisors.md) |
+| Simultaneous polynomial-centered factorial prime gaps | Constructs rows clearing whole growing prime windows near fixed polynomial centers. A forced prime `n+a` is itself excluded by Wilson's theorem. | [Proof note](proofs/polynomial-centered-factorial-prime-gaps.md) |
 | Summable common-Wieferich periods for `2^n+3` (GRH) | Mixed Kummer fields and a randomized upper sieve control polynomial-index branches, including ranks with fewer than the usual number of prime factors. The result also bounds actual square hits through stated cutoffs. | [Proof note](proofs/plus-three-mixed-index-period-summability.md) |
 | Unique ordinary squares on primitive rays (abc) | For fixed base and exact depth `e≥2`, both signs have infinitely many rows with a unique odd ordinary squared prime of size at least a constant times `n^(2/(2e−1))`. | [Proof note](proofs/unique-ordinary-square-divisor-primitive-rays.md) |
 | Least ordinary square divisor of `2^n+3` (GRH) | For each exact depth `e≥2`, infinitely many exponents have their first ordinary square-dividing prime above `n^κ` for every fixed `κ<1/(e+1)`. This constructs nonsquarefree terms. | [Proof note](proofs/plus-three-large-ordinary-squares-clean-screen.md) |
