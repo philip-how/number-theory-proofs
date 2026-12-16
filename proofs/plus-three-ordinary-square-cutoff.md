@@ -215,3 +215,35 @@ In the formal Galois model of the preceding section, the equal-order support mas
 These follow by using the \(Q_0,Q_1,D_q\) factors above at the constrained primes. The prime product for \(T\) through \(10^5\) is \(<0.282951935684\). Consequently the eligible equal-order prime set has upper relative density \(<0.279642\), again via finite necessary Chebotarev conditions and not an assertion of unconditional density equality.
 
 Finally, beyond a fixed cutoff \(U_0\) and up to \(X^\gamma\), \(0<\gamma<1/2\), Brun–Titchmarsh bounds the prime row loss relative to \(\pi(X)\) by \(O_\gamma(\sum_{p>U_0}1/\varphi(pd_p))\) over eligible equal-order ordinary primes. Nonunit classes can be counted by one each, hence \(o(\pi(X))\) in this range. Above \(X^\gamma\) use the integer count \(X/(pd_p)+1\). Its main term summed over primes is \(o(\pi(X))\) by the rank bound, and its endpoints cost at most \((0.279642+o(1))c\pi(X)\) in the upper limsup. Taking \(U_0\to\infty\) proves the claim, since \(0.7946394-2.841(0.279642)>0\). This remains a cutoff for ordinary squares, not a theorem about whole-term squarefreeness.
+
+## A conditional extension using only the wild residue
+
+For an ordinary prime $p\ge5$, put $q_p(u)=(u^{p-1}-1)/p\bmod p$ and let
+$$
+ t_p\in\{0,\ldots,p-1\},\qquad
+ t_p=q_p(-3)/q_p(2)\bmod p .
+$$
+Any actual square hit $p^2\mid 2^n+3$ satisfies $n\equiv t_p\bmod p$, by taking the $(p-1)$-st power modulo $p^2$. If $p>X$ and $1\le n\le X$, then $n=t_p$. This necessary condition does not use the tame discrete logarithm at all. For completeness, if $d_p=\operatorname{ord}_p(2)$, $I_p=(p-1)/d_p$ and $\ell_p$ is the least tame logarithm of $-3$ to base 2 when it exists, the canonical square phase divided by its period is
+$$
+  \left\{\ell_p/d_p-I_p t_p/p\right\};
+$$
+the numerator $p\ell_p-(p-1)t_p$ has residues $\ell_p\bmod d_p$ and $t_p\bmod p$. A bound for the wild coordinate alone suffices for the following extensions; there is no assumption of independence between the two coordinates.
+
+The elementary upper bound $\sum_{p\ge5}1/(p\,d_p)<0.182$ is enough for the low-prime contribution. One reproducible way to get it is to sum through 1000 by modular doubling: upward rounding the 166 terms on denominator $10^9$ gives numerator $150053374$. For $P<p\le2P$, the number with $d_p\le t$ is at most the smaller of $(\log 2)t(t+1)/(2\log P)$ (use the product of $2^j-1$ for $j\le t$) and $2.512P/\log P$ ([Rosser–Schoenfeld](https://doi.org/10.1215/ijm/1255631807)). Integrate this minimum against $dt/(Pt^2)$, splitting at $3\sqrt P$: for $P\ge1000$ the bound is $1.916/(\sqrt P\log P)$. The tail over dyads is less than $0.030$. In particular the ordinary primes up to $X\sqrt{\log X}$ remove at most $(0.182+o(1))X$ rows, using one congruence modulo $p d_p$ at each supported prime and $\pi(X\sqrt{\log X})=o(X)$.
+
+Suppose the prime-counting distributions of $t_p/p$ have **no atom at zero** in this one-sided sense:
+$$
+ \lim_{u\downarrow0}\limsup_{V\to\infty}
+ \frac{\#\{p\le V:\ p\text{ ordinary},\ t_p/p\le u\}}{\pi(V)}=0 .
+$$
+Let $\varepsilon_X$ be the supremum of that fraction over $V\ge X$ with $u=(\log X)^{-1/2}$. Then $\varepsilon_X\to0$. Choose $g(X)\to\infty$, $g(X)\le\log X$, with $\varepsilon_X g(X)\to0$. For the remaining $p>X\sqrt{\log X}$, any early hit $n\le X$ forces $t_p/p\le u$, and each prime removes at most one row. There are $o(X)$ such primes up to $Y=X\log X\,g(X)$. Thus this qualitative hypothesis alone gives at least $(0.818-o(1))X$ ordinary-square-free rows through a cutoff exceeding every fixed multiple of $X\log X$.
+
+With the stronger uniform discrepancy hypothesis
+$$
+ \#\{p\le V:\ p\text{ ordinary},\ t_p/p\le u\}
+ =u\,\#\{p\le V:\ p\text{ ordinary}\}+O(V^{1-\delta})
+ \quad(0\le u\le1,\ 0<\delta<1),
+$$
+one can instead take $Y=X^{1+\eta}$ whenever $\eta<\delta/(1-\delta)$, and obtains a lower surviving proportion $0.818-\log(1+\eta)$ when this is positive. Partition $(X,Y]$ into intervals with multiplicative ratio $1+\kappa$. In a block starting at $P$ use $u=X/P$ and subtract the two distribution counts; replacing the ordinary prime count by all primes costs only an upper bound. The sum of the main terms is at most $(1+\kappa)X\sum_{X<p\le Y}1/p$, while the geometric sum of errors is $O_\kappa(Y^{1-\delta})=o(X)$. Mertens' prime reciprocal estimate and then $\kappa\downarrow0$ give the stated bound. A fixed dyadic-interval version of the same uniform discrepancy implies the displayed cumulative version by summation.
+
+These hypotheses concern a **ratio in $\mathbb F_p$**, followed by its least real representative. Real equidistribution statements for the separate normalized Fermat quotients do not imply them. Neither hypothesis is established here, and the common-Wieferich and larger-square tails would still need separate control.
