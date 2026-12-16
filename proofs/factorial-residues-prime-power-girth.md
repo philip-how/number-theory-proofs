@@ -15,7 +15,7 @@ The implied constant is absolute, even if $e$ varies with $p$. The same lower bo
 
 ## An elementary labeled-graph lemma
 
-Let $M$ be a modulus, let $I$ be an interval of factorial indices all below the smallest prime factor of $M$, and put $A=\{n!\bmod M:n\in I\}$. Let $\mathcal R$ be any set of ordinary integer primes $r$ such that both $r-1$ and $r$ lie in $I$. Suppose $\prod_{r\in S}r<M$ for every subset $S$ of $\mathcal R$ of size at most $t$. Then
+Let $M\ge2$ be a modulus, let $I$ be an interval of factorial indices all below the smallest prime factor of $M$, and put $A=\{n!\bmod M:n\in I\}$. Let $\mathcal R$ be any set of ordinary integer primes $r$ such that both $r-1$ and $r$ lie in $I$. Suppose $\prod_{r\in S}r<M$ for every subset $S$ of $\mathcal R$ of size at most $t$. Then
 $$
  |A|\ge c\,|\mathcal R|^{t/(t+1)}
  \tag{2}
@@ -35,3 +35,26 @@ $$
  p^2\mid n!+c,\qquad \lceil p/2\rceil\le n<p,
 $$
 is $1-\prod_p(1-|A_{p,2}^{\rm late}|/p^2)$ by CRT. If one could show $\sum_p|A_{p,2}^{\rm late}|/p^2=\infty$, then for each fixed $K$ almost every shift, in natural density, would have at least $K$ distinct late witness rows and primes. To see the distinctness, use $K$ disjoint finite prime blocks with each block's smallest prime more than twice the preceding block's largest prime, and use divergence to make the missed fraction in each block arbitrarily small. The row ranges are then disjoint. This conditional density statement for every fixed $K$ would still not by itself give infinitely many witnesses for any **prescribed** shift. The lower bound (1) at $e=2$ does not prove the required divergent series.
+
+
+## A count of squarefree shifts with several late witnesses
+
+For every fixed integer $K\ge1$, if $N$ tends to infinity and $N^{2(K+1)}\ll_K\sqrt X$, then
+$$
+ \#\{c\in[X,2X]\text{ squarefree}:\text{at least }K
+       \text{ distinct late rows with distinct square-prime witnesses}\}
+ \gg_K \frac{X}{N^{K/3}(\log N)^{5K/3}}.
+$$
+Here all witness primes lie in $[N,2N]$ and all their rows satisfy $\lceil p/2\rceil\le n<p$. In particular all the rows tend to infinity with $N$. The shift $c$ is varying.
+
+At each $p\in[N,2N]$ choose $R\asymp(N/\log N)^{2/3}$ distinct residues from (1) at depth 2, with one late representative row for each residue. For any collection of $K$ distinct primes, at least $R(R-1)\cdots(R-K+1)\gg_K R^K$ assignments have distinct representative rows. Each assignment specifies a distinct unit congruence for $c$ modulo $Q=\prod p^2$. The squarefree count in this class in $[X,2X]$ is
+$$
+ \frac{X}{Q}\prod_{\ell\nmid Q}(1-\ell^{-2})+O(\sqrt X)
+$$
+by elementary Möbius inversion; the main term dominates uniformly under the given size condition as $N\to\infty$ since $Q\ll_K\sqrt X/N^2$. Summing gives a first moment of order at least $X[N^{-1/3}(\log N)^{-5/3}]^K$ for the number $u(c)$ of suitable $K$-prime assignments.
+
+To remove multiplicity, let $m(c)$ count how many of the primes selected through this construction have any chosen residue matched by $c$. The representative is unique for each prime, and $u(c)\le\binom{m(c)}K$. Pointwise
+$$
+ \mathbf 1_{u(c)>0}\ \ge\ u(c)-K\binom{m(c)}{K+1}.
+$$
+This is immediate for $m(c)\le K$, and for $m(c)\ge K+1$ follows from $\binom mK-K\binom m{K+1}\le1$. The second sum over $c$ is $O_K(X[N^{-1/3}(\log N)^{-5/3}]^{K+1})$: for $K+1$ primes there are at most $R^{K+1}$ compatible CRT classes modulo their product of squares, and each contains $O(X/Q)$ integers, without any squarefree requirement. This is smaller than the first moment by a factor tending to zero. The argument counts many large shifts but cannot make a single shift recur indefinitely.
