@@ -67,18 +67,20 @@ function order(a,p,qs) {
   return d;
 }
 function gcd(a,b) { while (b) [a,b]=[b,a%b]; return a; }
-let sum=0n;
+let sum=0n, all=0n;
 for (let p=5; p<=N; p++) if (sp[p]===p) {
   const qs=factors(p-1), d=order(2,p,qs), e=order(3,p,qs);
   const t=d/gcd(d,e)*e;
   if (t%2) continue;
+  const M=BigInt(p)*BigInt(t);
+  all+=(10n**12n+M-1n)/M;
   let num=BigInt(t%4===2 ? 4 : 2), den=3n*BigInt(p)*BigInt(t);
   for (const q of [p,...qs.filter(q=>q!==2 && t%q===0)]) {
     num*=BigInt(q); den*=BigInt(q+1);
   }
   sum+=(10n**12n*num+den-1n)/den;
 }
-console.log(sum.toString()); // 71695167710
+console.log(sum.toString(), all.toString()); // 71695167710 104165752149
 ~~~
 
 A planar Minkowski estimate improves the tail. The congruence lattice \(2^h3^k=1\bmod p\) has determinant \(t_p\). In the coordinates \((x,y)=(h\log2,k\log3)\) the symmetric hexagon \(\max(|x|,|y|,|x+y|)\le R\) has area \(3R^2\), so its area in the integer coordinates is \(3R^2/(\log2\log3)\). A nonzero point in this hexagon would give a nonzero numerator \(2^{h^+}3^{k^+}-2^{h^-}3^{k^-}\) of absolute size less than \(e^R\), divisible by \(p\). Minkowski's theorem therefore forces \(t_p\ge3(\log p)^2/(4\log2\log3)\), by letting \(R\) approach the threshold for area \(4t_p\).
@@ -120,3 +122,11 @@ To see it, take a nonzero relation from the same Minkowski hexagon with \(R\ll\s
        \ll 1+ R/\log_2^{(3)}R .
 \]
 The original Minkowski restriction gives \(\sqrt{t_p}\gg\log p\); inserting this in the iterated logarithm of the increasing bound above gives the claim. It gives a sufficient replacement for the common-prime summability assumption, namely convergence of \(\sum_{\rm common}(\log p)^{-2}(\log_2^{(4)}p)^{-2}\), but no unconditional bound on the number of common primes is asserted.
+
+## 5. All exponent pairs if only their primitive layer is tested
+
+Let \(d=\gcd(n,j)\), \(u=2^{n/d}\), \(v=3^{j/d}\), and now test the factor \(\Phi_{2d}(u,v)\) rather than the whole term \(2^n+3^j\). With **no coprimality restriction on the exponents**, more than \(0.01717\) of all pairs in the box, in lower limiting proportion, have this layer free of every non-common-Wieferich prime square up to \(2X^2\log X\).
+
+Here the triangle argument still counts at most one hit per positive ray. For an odd \(p\nmid uv\), let \(r=\operatorname{ord}_p(u/v)\). For \(m>0\), the only cases of a nonzero \(v_p(\Phi_m(u,v))\) are \(m=r\), when the valuation is \(v_p(u^r-v^r)\), and \(m=rp^k\) for \(k\ge1\), when it is 1. Indeed Möbius inversion of \(v_p(u^h-v^h)\), using lifting of the exponent for \(r\mid h\), gives these cases by convolving \(k\mapsto v_p(k)\) with Möbius. Thus if \(p^2\mid\Phi_{2d}(u,v)\), then \(r=2d\). Also \(p^2\mid u^d+v^d\), so the order modulo \(p^2\) is exactly \(2d\) (it divides \(2d\) and is a multiple of the order modulo \(p\)). The vector \((n,j)\) is therefore the first positive lattice point on its ray in the depth-two squared lattice of §1. This gives the same triangle bound without restricting \(\gcd(n,j)\).
+
+For small primes, bound the excluded density by the full-term coset density \(1/(p\,t_p)\) when \(t_p\) is even, zero otherwise. The second accumulator above and the Minkowski tail give total \(<0.104165752149+0.003660344<0.1078261\). In fact the lower bound on the density left after the small primes is \(>0.89217\). At \(2X^2\log X\) the one-per-prime term in the large-prime bound costs at most \(7/8\). The reciprocal-order tail tends to zero as its fixed lower cutoff grows, proving the claimed positive fraction. This version does **not** test the other factors of \(2^n+3^j\).
