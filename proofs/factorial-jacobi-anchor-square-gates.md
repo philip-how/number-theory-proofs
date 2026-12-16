@@ -110,3 +110,24 @@ Indeed write \(-c/\gamma_s(0)=u/v\) in lowest terms. Here \(|u|\le |c|4^s=X^{o(1
 For fixed \(s,k\) this has \(X^{o(1)}\) solutions with \(p\asymp X\), uniformly in these parameters. If \(D_1 k\) is a square, factor the left side; the nonzero right side has polynomially bounded magnitude. Otherwise embed the solution as an algebraic integer in a quadratic field. Its principal ideal divides the ideal of the nonzero rational norm. The number of possible ideals is at most a fixed power of the divisor count of the norm, hence \(X^{o(1)}\) uniformly. Generators of the same ideal differ by a unit. In a real quadratic field the least positive regulator is bounded absolutely away from zero, and the allowable embeddings lie in an interval of ratio \(X^{O(1)}\), using the nonzero norm and the polynomially bounded conjugate. This costs \(O(\log X)\) generators. In an imaginary quadratic field there are at most six. Sum over \(s,k\).
 
 There is also a larger no-pair window at quarters. Suppose both reflected rows at offset \(s\) are actual square hits for fixed integer shifts. Their tame reflection forces both shifts to have absolute value one, and the simultaneous square gate gives \(K\equiv2u^4\bmod p\). For positive offsets \(s\le(1/2-\epsilon)\log X/\log\log X\), the bounds just used make both \(K=(4u^4a^2+v^4)/p\) and \(2u^4\) less than \(p\), so \(K=2u^4\). This would give \(2u^4(b^2-a^2)=v^4\), impossible for odd \(v\). For \(s=-t<0\) with \(t\le(1/4-\epsilon)\log X/\log\log X\), one instead has \(|u|=\prod_{i=0}^{t-1}(4i+1)\) and \(v=4^t\), again making \(K,2u^4<p\). The same equality forces \(|u|=1\) by coprimality, hence \(t=1\). Then \(b^2-a^2=128\) has only finitely many solutions. This excludes every such reflected square pair for sufficiently large \(p\).
+
+
+## Sharper quarter classification by taking the complementary square root
+
+Let \(p\asymp X\), \(p\equiv1\bmod4\), \(r=(p-1)/4\). In the following asymmetric window there is a sharper tame test than the upper bound above:
+\[
+ -(1/4-\epsilon)\frac{\log X}{\log\log X}
+ \ \le s\le\
+ (1/2-\epsilon)\frac{\log X}{\log\log X}.
+\]
+Let \(c\) be a fixed nonzero rational lower shift, with divisibility understood after clearing its fixed denominator, and put \(u/v=-c/\gamma_s(0)\) in lowest terms, \(v>0\). For any actual tame lower contact, \(p=a^2+b^2\) and \(4a^2u^4\equiv-v^4\bmod p\). Replace \(a^2\) by \(-b^2\). Taking a square root **in the congruence** gives \(2b u^2\equiv\pm v^2\bmod p\), so in this window it forces the integer equality
+\[
+ 2|b|u^2=v^2 .
+\]
+Indeed for \(s\ge0\), \(u=X^{o(1)}\) and \(v\le X^{1/2-\epsilon+o(1)}\); for \(s<0\), \(u\le X^{1/4-\epsilon+o(1)}\) and \(v=X^{o(1)}\). Thus the sum of the two sides' magnitudes is \(o(p)\). In particular \(|u|=1\), \(v\) is even and \(|b|=v^2/2\).
+
+For a fixed nonzero **integer** lower shift, this excludes every tame contact with \(s\ge0\), since \(v\) is odd. In the negative window the numerator before reduction is, up to sign, \(c\prod_{i=0}^{-s-1}(4i+1)\), and the denominator is \(4^{-s}\). The equality therefore leaves only \(s=-1\), with \(|c|=1\) and \(|b|=8\), or \(|c|=2\) and \(|b|=2\). These are necessary tests, not existence claims. In either special case the number of prime candidates is \(O(\sqrt X)\).
+
+For a fixed integer upper shift at the mirrored quarter, use its fixed reciprocal lower shift \(\pm1/c_+\). On the forward lower side \(v\) even forces \(2s<v_2(c_+)\). On the backward side \(|u|=1\) forces the increasing odd product \(\prod_{i=0}^{-s-1}(4i+1)\) to divide the odd part of \(c_+\). Thus only finitely many offsets and fixed values \(|b|=v^2/2\) can occur in the mirrored window too.
+
+Finally the equality implies \(K=4u^4\) in the quarter gate above, hence \(C=(2a^2)^{-1}+K/v^4=(2b^2)^{-1}\bmod p\). On any lower square contact the centered Wilson–harmonic phase \(W-H_{r+s}\) is \((2b^2)^{-1}\bmod p\), and on its reciprocal upper contact the phase \(W-H_{n_+}\) is \(-(6b^2)^{-1}\bmod p\). In particular no contact in either window is stationary, and no reflected pair has square hits on both sides.
