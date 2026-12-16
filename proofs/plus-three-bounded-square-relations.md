@@ -12,7 +12,7 @@ The integer \(Y\) is odd. Thus \(y\) is a rational \(\{2\}\)-integer with \(|y|_
 \[
  y=\prod_{i=1}^k(1+3x_i)^{1/2}.
 \]
-Pick a fixed integer \(L>k\Lambda\). Truncate the real Taylor series in the \(x_i\)'s at total degree \(L\). Its coefficients are rational, and the error is \(O_{k,L}(2^{-(L+1)N_0})\).
+The Taylor truncation follows the method of [Corvaja and Zannier, p. 328](https://doi.org/10.1023/A:1015594913393), in a multivariable setting. Pick a fixed integer \(L>k\Lambda\). Truncate the real Taylor series in the \(x_i\)'s at total degree \(L\). Its coefficients are rational, and the error is \(O_{k,L}(2^{-(L+1)N_0})\).
 
 On an affine lattice of tuples (initially all of \(\mathbb Z^k\)), combine Taylor monomials proportional on that lattice; their proportionality factors are fixed powers of 2. Retain one original dyadic monomial \(M_\alpha=2^{-\alpha\cdot\mathbf n}\) for each distinct type, keeping the constant monomial even if its combined coefficient vanishes. Let \(\mathbf z=(y,(M_\alpha)_\alpha)\). Apply the [\(S\)-adic Subspace Theorem of Schlickewei](https://www.sciencedirect.com/science/article/pii/0022314X77900737) with the places \(2,\infty\). At infinity, replace the \(y\)-coordinate by the Taylor error as a linear form; all the other forms are coordinate forms. At 2, use only the coordinate forms. By the product formula the factors for the dyadic monomials cancel. The product of these form values is therefore bounded by
 \[
