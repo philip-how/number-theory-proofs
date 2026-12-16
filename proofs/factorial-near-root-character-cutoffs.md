@@ -1,0 +1,45 @@
+# Near-root square divisors of shifted factorials
+
+*Proof note, 16 December 2026. AI-assisted derivation; no priority claim.*
+
+Write $1+n!/c=D u^2$ with $D$ signed squarefree. For $0<|c|\le n/2$, outside the exact-square case $D=1$, the following hold uniformly as $n\to\infty$.
+
+- Unconditionally, $|D|>n^{4\sqrt e-\epsilon}$ for every fixed $\epsilon>0$.
+- Unconditionally, $|D|$ cannot be a product of distinct primes $p_0p_1\cdots p_r$ with $p_0\le n^{2\sqrt e-\epsilon}$, $p_i\le n^{\sqrt e-\epsilon}$ for $i\ge1$, and $2^r=o(\log n)$. This excludes some profiles with $|D|$ as large as $\exp(C\log n\log\log n)$.
+- Under Dedekind GRH, $|D|\ge \exp(\Omega(\sqrt n))$. For a fixed prime $\ell$, the corresponding statement holds for the radical of the $\ell$-free kernel if $1+n!/c$ is not an exact $\ell$-th power.
+
+Every square divisor $z^2$ of $n!+c$ leaves a cofactor divisible by $|D|$. These are near-root or specified cofactor exclusions; they do not resolve the generic prime-square witnesses in Erdős #1102. The bounds here are separate from the one-sign simple-prime estimates of [Goel's spectral preprint](https://hexagonmath.org/pdf/2612.02373v1), which, using its deeper input, imply much larger kernels.
+
+## Quadratic normalization and the uniform bound
+
+For each $p\mid c$ with $p^a\|c$, both $p^a$ and $2p^a$ occur in $n!$, giving $v_p(n!)\ge2a$. Thus $1+n!/c\equiv1$ modulo every prime $p\le n$. At $2$, $v_2(n!)\ge\lfloor n/2\rfloor$ while $v_2(c)\le\log_2 n$, so $1+n!/c\equiv1\pmod8$ for large $n$. It follows that $D\equiv1\pmod8$ and that all primes of $|D|$ exceed $n$. When $D\ne1$, its primitive quadratic character $\chi_D$ has odd squarefree conductor $|D|$ and satisfies $\chi_D(m)=1$ for $1\le m\le n$.
+
+For fixed $1<t<\sqrt e$, take $H=\lfloor n^t\rfloor$. Since $H<n^2$, the count of integers up to $H$ with a prime factor exceeding $n$ is exactly $\sum_{n<p\le H}\lfloor H/p\rfloor=(\log t+o(1))H$. The sum of $\chi_D$ to $H$ is therefore at least $(1-2\log t-o(1))H$. If $|D|\le n^A$ for a fixed $A<4\sqrt e$, choose $t>A/4$. The [Burgess bound](https://arxiv.org/abs/1203.5219) for squarefree conductor gives $o(H)$ on taking its moment parameter a sufficiently large fixed integer. This is a contradiction. Every prime of $D$ is coprime to $c$ and occurs to odd valuation in $n!+c$, which proves the assertion about the cofactor.
+
+## Differencing on a factored conductor
+
+Here is a direct $q$-van der Corput argument; see [Irving, Sections 3–4](https://arxiv.org/abs/1503.07156) for the general method. Suppose the factorization in the second bullet exists. Take $t$ just below $\sqrt e$ with $t>\sqrt e-\epsilon/3$, and put $H=\lfloor n^t\rfloor$, $L=\lfloor n^\eta\rfloor$ for small fixed $\eta>0$ such that $Lp_i\le H$ for $i\ge1$ and $L<n$. Write $\chi_{p_i}$ for the Legendre symbol; $\chi_D$ is the product of these characters.
+
+At step $i$ average over $h_1,\dots,h_i\in[1,L]$, with $b_j=h_jp_j$. The remaining function is the product of $\chi_{p_v}(x+\sum_{j\in S}b_j)$ over $S\subseteq\{1,\dots,i\}$ and $v\in\{0,i+1,\dots,r\}$. It is summed on the interval where every shifted argument lies in $[1,H]$. Let $U_i$ be the average absolute sum divided by $H$. Extend by zero and average $L$ translates at spacing $p_{i+1}$. The new support is of length at most $H+Lp_{i+1}\le2H$. Cauchy and expansion bound the normalized square by $O(L^{-1})$ plus $O(L^{-1})$ times the sum over $1\le h\le L$ of the absolute shifted correlations divided by $H$. In each correlation the factors at $p_{i+1}$ square to one, except on at most $2^i$ residue classes, costing $O(2^i(H/p_{i+1}+1))$. The support intersection is precisely the next interval. Averaging and applying Jensen gives
+$$
+U_i^2\le C\bigl(U_{i+1}+L^{-1}+2^i(n^{-1}+H^{-1})\bigr)
+$$
+with an absolute $C$.
+
+At the last step the product at $p_0$ has $2^r$ distinct roots modulo $p_0$ except for $O(4^r/L)$ of the tuples. Indeed any collision of distinct subset sums imposes one nontrivial linear constraint on an $h_j$ with coefficient $\pm p_j$, and $L<p_0$. Weil's bound and interval completion therefore give
+$$
+U_r\ll 4^r/L+2^r/\sqrt{p_0}+2^r\sqrt{p_0}\log(2p_0)/H.
+$$
+All errors are $O(n^{-\kappa})$ for some fixed $\kappa>0$, since $H/\sqrt{p_0}\gg n^{\epsilon/6}$ and $2^r=o(\log n)$. The recurrence implies $U_0\ll n^{-\kappa/2^r}=o(1)$. For instance the bounds $U_i\le M n^{-\kappa/2^{r-i}}$ propagate backwards with a fixed $M$ chosen to satisfy $M^2\ge C(M+1)$. This contradicts the smooth-number lower bound.
+
+## Prime anchors that exclude exact powers
+
+Fix distinct positive shifts $c_1,\dots,c_s$. Choose a fixed odd $h\ge5$ with $h-1\ge\max_i c_i$, put $M=(h-1)!$, and take $n=p-h$ for large primes $p$. Wilson's theorem gives $n!\equiv-1/M\pmod p$. Consequently $1+n!/c_i\equiv R_i=(c_iM-1)/(c_iM)\pmod p$. Each numerator is $3\bmod 4$ and all its prime factors exceed $h-1$. The numerators are pairwise coprime: a shared prime would divide $c_i-c_j$ and hence $M$. Each $R_i$ thus has a private odd valuation, so the $R_i$ are independent rational squareclasses. The all-nonsquare sign vector occurs on a proportion $2^{-s}$ of the anchor primes by Chebotarev. The exceptional class is absent simultaneously on those rows.
+
+For any fixed finite set of prime exponents take their product $k$ and choose $h$ large enough that a prime $q\in((h-1)/2,h-1]$ exceeds $k$ and the shifts. Then $v_q(R_i)=-1$ for all $i$. The same valuation at a place over $q$ of $\mathbb Q(\zeta_k)$ defines a functional on the span of their Kummer classes. By Kummer duality an automorphism of $\mathbb Q(\zeta_k,R_i^{1/k}:1\le i\le s)$ acts over $\mathbb Q(\zeta_k)$ on each root by the same multiplier $\zeta_k^{-1}$. Its rational conjugacy class has positive Chebotarev density; its conjugates give common primitive multipliers, so at those $p\equiv1\bmod k$ none of the $R_i$ is an $\ell$-th power modulo $p$ for any $\ell\mid k$. This simultaneously removes the exact-power exceptions.
+
+## The GRH bound
+
+For each fixed prime $\ell$ write $1+n!/c=D_\ell u^\ell$ with $D_\ell$ $\ell$-free, incorporating the sign in $u$ for odd $\ell$. If it is not an exact power, adjoining $D_\ell^{1/\ell}$ to $\mathbb Q(\zeta_\ell)$ gives a degree-$\ell$ extension. The nontrivial rational power class cannot disappear in the base extension of coprime degree $\ell-1$, by taking norms. Here one uses positive $D_\ell$ for odd $\ell$ and signed $D_2=D$.
+
+Every base prime ideal of norm at most $n$ splits: the local rational number $1+n!/c$ is an $\ell$-th power by Hensel's lemma, including at $\ell$ since the valuation of $n!/c$ there tends uniformly to infinity. The absolute discriminant of the extension has log $O_\ell(1+\log\operatorname{rad}(|D_\ell|))$ by the polynomial discriminant and the compositum bound. The [GRH least-prime Chebotarev bound](https://www.numdam.org/item/10.5802/aif.3274.pdf) now gives $\log\operatorname{rad}(|D_\ell|)\gg_\ell\sqrt n$. All primes of $D_\ell$ exceed $n$, so the radical divides the cofactor of any $\ell$-th-power divisor. For positive $c$, the anchor construction removes the exact-power exceptions on its positive proportion of prime-indexed rows.
