@@ -8,7 +8,9 @@ Let \(P_0=0,P_1=1,P_{m+1}=2P_m+P_{m-1}\) be the Pell sequence. For an odd prime 
 \]
 The lower relative natural density of primes with \(Q_P(p)\ne0\) is at least
 \[
- \frac{187}{1792}=0.1043526785\ldots .
+ z_\ast=0.1069524099\ldots ,
+ \qquad \frac23z_\ast-\frac{5}{33}z_\ast^2=\frac{187}{2688},
+\quad z_\ast\text{ the smaller root}.
 \]
 More generally, if \(p=4Q_4+\varepsilon_4\), \(\varepsilon_4\in\{1,-1\}\), and \(\lambda=Q_4\bmod2\), the same lower bound holds for \((-1)^\lambda Q_P(p)\ne c\bmod p\) for each fixed rational \(c\). We ignore primes dividing its denominator. For the arithmetic input we use [Sun, *Five congruences for primes*, (1.1) and Corollary 1(a)](https://www.fq.math.ca/Scanned/40-4/sun.pdf), which gives
 \[
@@ -106,4 +108,10 @@ Since \(\int_1^\infty w(u)\,du=18/7\), (2) and the prime number theorem imply
         v(p/n)\log p\ge(\Delta+o(1))n,\qquad
  \Delta=18/7-(H_0-G)=17/42,\qquad v=w-o .
 \]
-With support \([8/7,8]\), \(v\) has successive pieces \(7u/8-1,\ u/4,\ 1-u/8\), at breakpoints \(8/7,8/5,8/3,8\). Sum the last inequality at even sizes approaching \((X/8)(3/11)^i\), first for a fixed finite number of sizes and then letting the number grow. For any argument at most two geometric terms are nonzero, and if two overlap they have sum at most \(2/3\): putting \(r=11/3\), \(v(ru)=1-ru/8\) in the overlap, and \(v(u)+v(ru)\) increases to \(2/3\) at \(u=8/5\), then decreases. Thus the total weight on each prime \(p\le X\) is at most \(2/3+o(1)\) for each fixed number of sizes. Since \(\log p\le\log X\), the liminf relative density is at least \(\Delta(1-3/11)^{-1}\cdot3/16=33\Delta/128\), as claimed.
+With support \([8/7,8]\), \(v\) has successive pieces \(7u/8-1,\ u/4,\ 1-u/8\), at breakpoints \(8/7,8/5,8/3,8\). Sum the last inequality at even sizes approaching \((X/8)(3/11)^i\), first for a fixed finite number of sizes and then letting the number grow. For any argument at most two geometric terms are nonzero, and if two overlap they have sum at most \(2/3\): putting \(r=11/3\), \(v(ru)=1-ru/8\) in the overlap, and \(v(u)+v(ru)\) increases to \(2/3\) at \(u=8/5\), then decreases.
+
+For a sharper count put \(V(t)=\sum_{i\ge0}v(8r^i t)\), \(0<t\le1\), \(r=11/3\). On the outer cell \(y=8t\in[8/r,8]\) the weight is \(v(y)\), and on each interior cell, with \(y=8r^i t\in[8/r,8]\), it is \(v(y)+v(y/r)\). At levels \(h\in[6/11,2/3]\) the first peak contributes \(12(2/3-h)\) in the \(y\) coordinate (flank slopes \(1/4,-1/8\)). The interior cells add a disjoint second peak at \(y=88/15\), with flank slopes \(5/44,-5/88\), contributing \((132/5)(2/3-h)\). Summing the cell lengths in \(t\), including the factors \(1/(8r^i)\), gives
+\[
+ |\{t:V(t)>h\}|=\frac{33}{10}(2/3-h).
+\]
+For any \(z\le2/5\), the integral of the top \(z\) measure of this weight is \((2/3)z-5z^2/33\). The same bound applies asymptotically to a subset of primes of relative proportion at most \(z\): use the level \(h=2/3-10z/33\), bound weights by \(h+(V-h)_+\), and apply the prime number theorem to the bounded piecewise linear excess (first truncate the cells away from zero). On the other hand the geometric sum of the determinant inequalities gives at least \(\Delta(11/8)/8=187/2688\) weighted mass after division by \(X\). Since \(\log p\le\log X\), a liminf below the smaller root would contradict the weight bound. This proves the stated density.
