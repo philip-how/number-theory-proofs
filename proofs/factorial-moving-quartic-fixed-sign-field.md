@@ -66,3 +66,19 @@ In the last annulus, one may instead allow **every** integer \(r\) with \(q^{9/2
  B=3q^9/u^3-q^3r/u-u
 \]
 the largest term has a unique exponent, respectively \(9,13/2,11/2,9/2,4\) as \(j=0,1,2,3,4\). Its coefficient is bounded away from zero uniformly on either signed digit interval. None has exponent \(6\), so no integer root can occur. The no-linear-factor proof alone gives the exclusion, without using a prime-distribution estimate for the cubic.
+
+### An explicit exponent for the interval
+
+The whole-interval result holds for every fixed \(0<\kappa<4/51\). To see this, the integral polynomial for the three pair partitions, obtained by scaling the classical monic cubic resolvent variable by \(b\), is
+\[
+ Z^3-r Z^2+12b Z+3B^2-12br .
+\]
+Its discriminant is \(O(q^{51/2})\) by the cubic discriminant formula: \(|r|=O(q^{9/2})\), \(b=q^3\), and the constant term is \(O(q^{12})\). In the irreducible case the partition field discriminant divides this resolvent discriminant. Hence the inert obstruction from Minkowski has rational prime at most \(O(q^{51/4})=O(n^{1-\epsilon})\) for some \(\epsilon>0\).
+
+For relative ramification in the block-swap extension, away from \(6q\) a reduction with at most one double root and no triple root has trivial or transposition inertia (all its simple roots lift over the maximal unramified extension). Transpositions cannot swap both blocks. Two double roots or a triple root force respectively \(r^2+12b=0\) or \(r^2-36b=0\) modulo the prime, by writing the reduced quartic as a square or as \((X-u)^3(X-v)\) and using its zero linear coefficient. Both integers are nonzero of size \(O(q^9)\) in this digit interval, so every potentially relative-ramified rational prime is itself \(O(n^{1-\epsilon})\). The monic quartic discriminant equals \(b^6\) times the resolvent discriminant, still polynomial in \(n\); strong Hensel is valid at all these primes and the Minkowski obstruction.
+
+For two distinct irreducible quadratic factors write them \(X^2+sX+d\) and \(X^2+tX+e\), with \(de=-3q^9\), \(se+td=0\), \(st=br-(d+e)\), and \(s+t=B\). Put \(S=d+e\). The identity \((d-e)^2st=-de B^2\) gives
+\[
+ |S|\ll |br|+\sqrt{|de|}+(|de|B^2)^{1/3}=O(q^{15/2}).
+\]
+Indeed if \(|S|\) dominates the first two terms, \(|st|\) and \(|d-e|\) are both bounded below by constant multiples of \(|S|\). With \(\Delta_1=s^2-4d\) and \(\Delta_2=t^2-4e\), the product is \((st)^2+4Sst+16de=O(q^{15})\). Thus the simultaneous-sign field \(K\) has \(\sqrt{|D_K|}=O(q^{15/2})\). The only possible relative ramification is at rational primes ramified in both quadratic factors. These divide \(4de(e-d)=d^2\Delta_2-e^2\Delta_1\), with \(|e-d|=O(q^{15/2})\) and \(e\ne d\), so again the relevant primes are \(O(n^{1-\epsilon})\). Apply the same Hensel and class field argument. This proves the claimed explicit range for the entire interval.
