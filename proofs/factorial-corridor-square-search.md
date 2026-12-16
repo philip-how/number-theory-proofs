@@ -37,6 +37,6 @@ This step uses the accumulating-remainder-tree method of Costa, Gerbicz and Harv
 
 ## Reproduction
 
-The [Python reference implementation](../code/factorial_corridor_square_hits.py) implements both the tree algorithm and the direct modular recurrence for comparison. Run the script with arguments `--check 5000 70 -5 -3 -2 -1 1 2 3 5`. This case and 74 seeded smaller cases were checked against the direct recurrence. The code uses Python big integers for clarity, rather than the fast-arithmetic backend in the complexity claim. It reports literal divisibility, including rows such as \(2!+(-2)=0\).
+The [Python reference implementation](../code/factorial_corridor_square_hits.py) implements both the tree algorithm and the direct modular recurrence for comparison. Run the script with arguments `--check 5000 70 -5 -3 -2 -1 1 2 3 5`. This case and 74 seeded smaller cases were checked against the direct recurrence. The code reports literal divisibility, including rows such as \(2!+(-2)=0\). For the larger run, install `python-flint==0.9.0` and use `--flint 1000000 1000 -5 -3 -2 -1 1 2 3 5`. The 20 hits for \(p\ge7, n\ge3\) in these corridors agreed with an independent direct scan of the entire triangle. Each reported hit, including the small and zero-valued cases, was also checked by direct factorial arithmetic.
 
 *AI-assisted proof and implementation. The [whole-triangle factorial square census](factorial-square-hits-small-shifts.md) is a separate computation.*
