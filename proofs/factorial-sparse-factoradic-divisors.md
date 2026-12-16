@@ -70,3 +70,15 @@ The same conclusion applies uniformly on sequences of nonzero integer shifts \(c
 Here one must normalize before taking the grid. If \(i_0\) is the lowest occupied position, \(i_0!\mid c_n\). Divide both \(D\) and the target by \(i_0!\). Write \(D_0=D/i_0!\), \(N_0=n!/i_0!\), and \(c_0=c_n/i_0!\). The lowest digit now contributes just its original coefficient. Use the same simultaneous approximation on the relative positions \(i-i_0\) with top endpoint \(a'=a-i_0\). The coefficient ratios become \((i!/i_0!)/(m!)^{j_i}\), and the valuation proof of (1) uses \(|i-i_0-j_i m|\le\Delta\); subtracting the additional factorial costs only one more Legendre error. For the target use \(h\) nearest to \((n-i_0)/m\), comparing \(N_0\) with \((m!)^h\) exactly as in (2). Since \(\log(i_0!)\le\log|c_n|=o(n)\), we have \(i_0=o(n/\log n)=o(a)\) and \(\log D_0\ge\log(a!)-o(n)\). The change \(a\mapsto a'\) leaves the strictly smaller resultant bound intact if the cutoff constant is taken large enough. The only extra target coefficient cost is \(\log|c_0|=o(n)\), which is absorbed by the existing \(O(nt(1+\log(n/m)))\) error after taking the resultant.
 
 If \(h\ge2\), the Eisenstein prime can be chosen in \((3n/4,n]\) exceeding both \(m\) and \(i_0\) and not dividing \(c_0\): the log product of primes in this interval is \(\asymp n\), while \(\log|c_0|=o(n)\). Localization then forces the part above \(n\) to divide \(D_0\), and hence \(D\). In particular an actual squared prime \(p^2\mid n!+c_n\) with \(p>n\) cannot itself have the sparse-factoradic expansion in the theorem: the part supported on primes \(>n\) would contain \(p^2\) and could not divide \(p\).
+
+## The complementary quotient for an intermediate square
+
+There is an elementary restriction in the opposite direction as well. Suppose \(M\mid n!+c\), \(M>|c|\), and \(D=(n!+c)/M\). If the factoradic digits of \(D\) at \(i,\ldots,i+h-1\) are all zero, with \(i+h\le n\), then
+\[
+ (i+1)(i+2)\cdots(i+h)\le M+|c|/i!.
+\]
+Indeed \(S=D\bmod i!\) lies in \([0,i!)\) and is also congruent to \(D\bmod(i+h)!\). Consequently \((i+h)!\mid MS-c\), which is nonzero because \(c\ne0\) and \(M>|c|\), and its absolute value is at most \(Mi!+|c|\). A run of maximal digits \(d_j=j\) has the same bound, using the representative \(S-i!\) since \(\sum_{j=i}^{i+h-1}j\,j!=(i+h)!-i!\).
+
+More generally put \(X=D\bmod j!\) for \(j\le n\). For integers \(a,b\), \(b>0\), if \(|bX-a j!|\le i!\) and \(M>b|c|\), the same argument applied to \(M(bX-a j!)-bc\) gives \(j!/i!\le M+b|c|/i!\). This bounds how closely these complementary residues can approach a fixed rational within a long factoradic block.
+
+In particular, for an actual \(p^2\mid n!+c\) with \(n<p\le n^C\), use \(M=p^2\). Runs of zero or maximal digits starting above \(n/2\) have bounded length \(O_C(1)\), and the quotient \((n!+c)/p^2\) has \(\gg_C n\) nonzero factoradic digits there. These are necessary conditions on the actual quotient, not a proof that the square cannot occur.
