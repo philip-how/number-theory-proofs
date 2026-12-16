@@ -64,3 +64,30 @@ console.log(bins, failures, h1, h2);
 ~~~
 
 The local classes are specified deterministically by choosing the least nonforbidden lift under the order tests just described; there is no need to construct the enormous CRT integer or to find a prime in its class to verify the existence claim. The code certifies all the input primes and ordinary conditions. This proof uses a **finite** safe-prime family; extending it to unbounded independent witness count by the same method would require infinitely many suitable safe primes, which is not known. In particular these progressions do not preclude squarefree rows elsewhere.
+
+## A limitation of extending the independent construction by reciprocal mass
+
+Even an infinite family of suitable safe primes would not give a divergent sum of their reciprocal activation periods: the classical two-linear-form upper sieve makes the reciprocal sum of safe primes finite. There is a broader unconditional obstruction. Let \(\mathcal S\) be any family of odd primes such that the odd parts \(m_p\) of \(d_p=\operatorname{ord}_p(2)\) are pairwise coprime. If for some \(\eta>0\)
+\[
+ h_p=\frac{p-1}{d_p}\ \ll\
+ \frac{\log p}{(\log\log p)^{1+\eta}},
+\]
+then
+\[
+ \sum_{p\in\mathcal S}\frac1{d_p}<\infty .
+\]
+Thus independent odd-period choices at low index cannot supply divergent first-level activation probabilities, even without requiring any Wieferich conditions, any particular sign, or any particular tame phases. This is a statement about the sum of the class measures, not a pointwise exclusion of individual hits.
+
+For composite \(m_p\), let \(r_p\) be its least prime factor. These least primes are distinct and \(d_p\ge m_p\ge r_p^2\), giving a finite sum. For \(m_p=1\), write \(p=1+2^s h\); in a dyadic band \(X<p\le2X\), with \(h\le H\), the sum is \(O(H^2/X)\) by summing the geometric powers \(2^{-s}\ge0\) with \(2^s\gg X/h\).
+
+For \(m_p\) prime write \(p=A m_p+1\), \(A=2^s h\). When \(A\le\sqrt X\), the dimension-two [Selberg upper sieve for two linear forms](https://arxiv.org/abs/2211.11012) bounds the number by
+\[
+ \ll \frac{X}{A\log^2 X}\,F(A),\qquad
+ F(A)=\prod_{\substack{\ell\mid A\\\ell>2}}\frac{\ell-1}{\ell-2}.
+\]
+Uniformity in \(A\) here is straightforward: for odd \(\ell\) the two forms forbid two residues except when \(\ell\mid A\), when they forbid one; the CRT error on an interval is \(O(2^{\omega(d)})\) at squarefree modulus \(d\). Upper-bound sieve at a small fixed power of \(X/A\) therefore has dimension constants independent of \(A\), with the missing local factors contributing \(F(A)\). The prime terms below the sifting threshold are absorbed in the bound. If \(A\) is odd, only the exceptional case \(m_p=2\) could give an odd prime, and \(m_p\) here is odd. Weighting by \(1/d_p=h/(p-1)\) and summing over \(s,h\) costs
+\[
+ \ll \frac{\sum_{h\le H}F(h)}{\log^2 X}
+ \ll \frac{H}{\log^2 X}.
+\]
+The last bound follows by expanding \(F(h)=\sum_{d\mid h}f(d)\) with squarefree multiplicative \(f(\ell)=1/(\ell-2)\) for \(\ell>2\), since \(\sum_d f(d)/d<\infty\). The range \(A>\sqrt X\) costs \(O(H^2/\sqrt X)\) by the trivial count \(2X/A\) for each \(s,h\). Now take \(H\ll\log X/(\log\log X)^{1+\eta}\) and sum dyadic bands. This gives the claimed convergence. The safe-prime case is the special case \(h\) bounded and \(m_p\) prime.
