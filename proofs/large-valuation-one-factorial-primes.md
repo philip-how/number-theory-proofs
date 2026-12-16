@@ -49,3 +49,22 @@ For \(n,n+h\) both prime, the standard two-prime Selberg upper-bound sieve gives
 For a fixed finite menu of shifts, a fixed row \(n,c\), and \(1\le |h|\le L=o(\sqrt n)\), each prime shared with \(n+h,c'\) divides the corresponding nonzero difference from §2 with the earlier index as base. Summing the log marker sizes over offsets and the menu gives \(O(L^2\log n)\) with a menu-dependent constant. Nonzero fixed differences also handle distinct shifts at the same index, except for a bounded set of primes. Thus the result for density-one rows still has almost the entire log mass on valuation-one primes that occur in **no other** row of that local window for that fixed menu.
 
 The proof does not exclude an additional isolated square divisor. It is a different statement from, for example, [the distinct-prime matching and largest-factor bounds of Convariance](https://hexagonmath.org/2612.01395v1) and [the earlier shifted-factorial estimates of Luca and Shparlinski](https://doi.org/10.1112/S0024609305004923). No priority claim is made.
+
+
+## Short intervals and sparse subsamples for fixed shifts
+
+There is a stronger local cutoff when the shifts come from one fixed finite menu (or are values of one fixed polynomial), using the [triple-resultant bound](factorial-residue-fibre-average.md) rather than the preceding two-row argument. Let $I_X\subseteq[X,2X]$ be any integer interval of length $1\le L\le X$, and let $S_X\subseteq I_X$ have cardinality $M\ge1$. Fix either a finite set of nonzero integer shifts, with one shift chosen independently in each row, or one nonzero integer polynomial as the shift. With checked rational abc, if
+$$
+Y=o\bigl(\min(XM,(XM)^{5/4}/L)\log X\bigr),
+$$
+then all but $o(M)$ selected rows put $(1-o(1))n\log n$ of logarithmic mass on valuation-one primes above $Y$, uniformly over the sample and, in the finite-menu version, over the choices. For a full interval with $L\asymp X^\theta$, $0<\theta<1$, the cutoff is any smaller-order function than
+$$
+X^{\min(1+\theta,\,(5+\theta)/4)}\log X .
+$$
+The corresponding fixed-fraction conclusion from the [30-fold spectral estimate](repeated-prime-mass-30-fold-cover.md) holds with at least $0.3239509977\ldots-o(1)$ of the row's logarithmic mass.
+
+To prove this, count only unit hits at $p>X$; nonunit prime logs and primes at most $X$ cost $O(\log X)$ per row, as every such prime dividing a term divides its polynomially bounded shift. Discard any zero polynomial shifts, of which there are none for all sufficiently large $X$. Let $P_0=\#\{X<p\le Y\}$. Sort the selected unit hits for each prime. Apart from the first two, each hit completes a consecutive triple of span summing to at most $2L$ per prime. Triples of span greater than $H$ thus number $O(P_0 L/H)$. For the others, use the triple-resultant proof in the cited note, which bounds their total number across all primes $>X$ by $O(H^4\log(2H)/\log X)$; in the menu and polynomial versions, bounded short gaps contribute only $O(P_0)$ and the implied constant depends on the fixed menu or polynomial. The proof is unchanged after restricting to a common interval and an arbitrary subset: the valuations are charged at distinct starting residues, since the hits have $n<p$. Thus for $Y\ge X$, weighting by $\log Y\asymp\log X$ in the stated cutoff range and choosing $H\asymp\max(1,(YL/\log X)^{1/5})$, the total small distinct-prime mass is
+$$
+O\!\left(M\log X+Y+(YL)^{4/5}(\log X)^{1/5}\right)=o(MX\log X).
+$$
+The balancing choice is $O(X^{3/5})$, and if it exceeds $L$ there are simply no long triples. For $Y<X$, the per-row $O(\log X)$ bound suffices. Applying Markov's inequality and the pointwise simple-prime mass yields the result. No part of the argument rules out an isolated square divisor.
