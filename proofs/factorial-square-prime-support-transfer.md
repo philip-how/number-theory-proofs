@@ -141,3 +141,29 @@ Thus if
   \left(\frac{\log\log p}{\log p}\right)^{3\sigma-2}<\infty,
 \]
 the pairs with any \(r\)th-power witness from \(\mathcal P\) have finite total \(n^{-\sigma}\) weight, so there are \(o(N^\sigma)\) of them up to \(N\). For example any fixed family with counting function \(O((\log X)^\beta)\), \(0\le\beta<1\), has this unconditional conclusion for every \(\sigma>(\beta+2)/3\) with \(\sigma<1\), by dyadic summation in \(\log p\). On the other hand, if every menu row is eventually bad and \(\mathcal P\) denotes the actual full support, then its truncated weighted prime sum through \(X\) is \(\gg_{C,r,\sigma}(\log X/\log\log X)^{1-\sigma}\): count pairs up to a suitably small constant times \(\log X/\log\log X\), so all their witnesses are at most \(X\). No such upper bound or summability is asserted for the full support. The gain is control of an explicit restricted family of genuine isolated witnesses, not proof of squarefree infinitude.
+
+
+
+## At the critical second coefficient using the checked effective abc bound
+
+Let \(\beta_0=r|C|/2\). The effective-abc witness cutoff permits the second coefficient \(A=2\), and some further slack. Suppose that for a fixed \(B<1/4\) the **actual union support** eventually satisfies
+\[
+ B_{C,r}(t)\le \beta_0\frac{\log t}{(\log\log t)^2}
+ \left(1+2\frac{\log u}{u}+B\frac{\log\log\log u}{u}\right),
+ \qquad u=\log\log t .
+\]
+Then every sufficiently large block \([N,2N)\) has at least
+\[
+ \left(\frac{|C|}{2}(1-4B)+o(1)\right)\frac{N\log_4N}{\log N}
+\]
+good pairs. Here \(\log_4\) is the fourth iterated natural logarithm. In particular \(B=0\) handles the exact second coefficient \(A=2\). The support assumption is not proved.
+
+Indeed, the [checked effective-abc argument](effective-abc-high-square-witnesses.md) gives \(\log p\ll_{C,r}N\log N/\log_3 N\) for every actual witness in the block, since \(p^r\mid n!+c\) implies \(p^2\mid n!+c\). Let \(X=\log N\), \(\lambda=\log X\), \(\mu=\log_4 N\). Repeat the two occupancy estimates and the partial summation above. The low reciprocal endpoint remains \(u_0=X/3+\lambda\), and the high endpoint can be taken as \(u_1=X+\lambda-\mu+O(1)\). The low-occupancy and high constant terms are still \(O_{C,r,B}(N/X)\), as is the reciprocal boundary after scaling. The three integrals in the envelope respectively contribute
+\[
+ \begin{aligned}
+ \frac1{u_0}-\frac1{u_1}&=\frac2X-\frac{8\lambda+\mu}{X^2}+O(X^{-2}),\\
+ \int_{u_0}^{u_1}\frac{2\log u}{u^3}\,du&=\frac{8\lambda}{X^2}+O(X^{-2}),\\
+ \int_{u_0}^{u_1}\frac{B\log\log\log u}{u^3}\,du&=\frac{4B\mu}{X^2}+O(X^{-2}).
+ \end{aligned}
+\]
+Use \(u/X\) bounded away from zero and infinity for the last two expansions; their endpoint shifts \(O(\lambda)\) cost \(O(X^{-2})\). Multiplying by \(\beta_0 N\log(2N)/r\) gives the stated saving, which dominates \(O(N/X)\) since \(\mu\to\infty\). This change uses the smaller height cap, not an improved frequency estimate for isolated factorial square hits.
