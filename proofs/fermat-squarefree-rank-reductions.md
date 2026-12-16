@@ -319,3 +319,12 @@ $$
 Here $\theta$ is the prime Chebyshev function; the extra sum costs $O(\sqrt Q\log Q)$ and $\beta>1/2$. A selected prime cannot divide any of the selected predecessors $p'-1$: $p'-1<2p$ in the dyadic band and $p'-1$ is even while $p$ is odd. It follows that $p\nmid n_0$. The order, the common color in the plus case, and ordinary lifting (non-Wieferich at base 2) give valuation one at $n_0$ for every selected prime.
 
 Take $Q=C_\epsilon(\log X)^{1/\beta}$ with $C_\epsilon$ small enough that $n_0\le X^\epsilon$ (it suffices to take $0<\epsilon<1$). Multiply $n_0$ by odd $m$ in $[X/n_0,2X/n_0]$ not divisible by any selected prime. By the lift formula, all the exact valuations stay one. The selected primes have reciprocal sum $O(1/\log Q)$, and the endpoint losses in excluding their classes are $O(Q)$, negligible compared with the length of the interval of multipliers. Thus $\gg X/n_0$ multipliers work and each supplies $\gg Q/\log Q$ markers. This proves the claims. In particular on these constructed rows any square-divisor root of $2^n+1$ is at most $\sqrt{2^n+1}\exp(-c_\epsilon(\log X)^{1/\beta})$, by taking the product of the exact-once factors. That only limits the terminal size range; a much smaller square root divisor is still possible.
+
+
+## Simultaneous exact depths in one ordinary-prime band
+
+The band construction of the valuation-one section also works for arbitrarily prescribed bounded depths, without using ERH. In each chosen band \((Y,2Y]\), let \(\mathcal P\) consist of the \(\gg Y/\log Y\) ordinary primes in the same dyadic order color \(2^{s+1}\). Assign each \(p\in\mathcal P\) any integer depth \(1\le e_p\le E\), with \(E\) fixed. Write \(\operatorname{ord}_p(2)=2^{s+1}d_p\) and put
+\[
+ u=\operatorname{lcm}_{p\in\mathcal P} d_p\,\prod_{p\in\mathcal P}p^{e_p-1}.
+\]
+All \(d_p\) are odd and \(d_p<Y\), so no selected prime divides the lcm. Lifting the exponent gives \(v_p(2^{2^s u}+1)=e_p\) simultaneously at every selected prime. Also \(\log u=O_E(Y)\), by bounding the lcm by \(\operatorname{lcm}(1,\ldots,\lfloor Y\rfloor)\) and using the prime number theorem for the product. These exponents tend to infinity since their values have selected prime factors larger than \(Y\). Thus infinitely many rows in the same fixed dyadic color admit \(\gg_E\log n/\log\log n\) simultaneous selected factors, all of a prescribed exact depth or with mixed prescribed depths. This construction gives nonsquarefree rows when any chosen depth exceeds one; it does not produce wholly squarefree rows when all depths are one.
