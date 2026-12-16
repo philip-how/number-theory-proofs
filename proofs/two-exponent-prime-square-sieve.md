@@ -106,3 +106,17 @@ No prime \(p\equiv23\bmod24\) can hit: both 2 and 3 are squares modulo \(p\) by 
 where harmless endpoint errors can also be removed by normalizing by the exact rectangle size. The series converges. For subcritical \(Y\) the first term is \(o(1)\), and for \(Y=CX^2\log X\) it tends to \(7C/16\) by the prime number theorem in progressions. Take \(X\to\infty\) then \(K\to\infty\) to prove the two conclusions.
 
 For common Wieferich primes the reduction kernel instead has size one, so the lattice count becomes \(1+8X^2/t_p\). The stated additional summability condition makes the same tail argument work with them included. The same calculation gives lower limiting density \(>0.12387-(8/\pi^2)\sum_{\rm common}1/t_p\) at the cutoff \(X^2\log X\) with all primes included, positive, for example, if that sum is \(<0.15\). Neither this conditional step nor the unconditional result excludes all primes above the tested cutoff, or supplies an estimate for one fixed value of \(j\).
+
+
+## 4. A stronger order bound for the excluded common primes
+
+Effective rational abc gives an additional individual restriction on common Wieferich primes:
+\[
+                 t_p\gg (\log p)^2\bigl(\log_2^{(4)}p\bigr)^2 .
+\]
+To see it, take a nonzero relation from the same Minkowski hexagon with \(R\ll\sqrt{t_p}\). At a common Wieferich prime the reduction from \(G\bmod p^2\) to \(G\bmod p\) is injective, so **every** such relation already holds modulo \(p^2\). The two positive products \(U=2^{h^+}3^{k^+}\) and \(V=2^{h^-}3^{k^-}\) are coprime and \(p^2\mid |U-V|\). The [effective abc deficit estimate](effective-abc-high-square-witnesses.md) for the primitive triple with summands from \(U,V,|U-V|\) bounds
+\[
+ \log p\le \log\max(U,V)-\log\operatorname{rad}(UV|U-V|)+\log 6
+       \ll 1+ R/\log_2^{(3)}R .
+\]
+The original Minkowski restriction gives \(\sqrt{t_p}\gg\log p\); inserting this in the iterated logarithm of the increasing bound above gives the claim. It gives a sufficient replacement for the common-prime summability assumption, namely convergence of \(\sum_{\rm common}(\log p)^{-2}(\log_2^{(4)}p)^{-2}\), but no unconditional bound on the number of common primes is asserted.
