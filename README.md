@@ -36,6 +36,7 @@ Proofs, LaTeX sources, and Lean formalizations collected in December 2026.
 
 | Result | What it proves | Files |
 | --- | --- | --- |
+| Prescribed quotient digits at factorial roots | Exact prime squares, not only higher powers, are excluded in nearly quadratic windows on density-one rows when the next quotient digit is specified. | [Proof note](proofs/factorial-higher-digit-square-windows.md) |
 | Block rotations in factorial quotient fields | Forces full symmetric Galois group in actual irreducible fixed-coefficient rows and uses an unramified class extension for explicit prime-power windows. | [Proof note](proofs/factorial-root-block-rotation.md) |
 | Moving factorial cube-root windows | Binary cubic orders and inert-prime estimates handle moving rational centres. Stronger pointwise exponents use published subconvexity or a separately labeled preprint. | [Proof note](proofs/factorial-moving-cube-root-windows.md) |
 | Root windows for shifted powers | An S-unit argument excludes actual `p^(m−1)` in a small polynomial window around each prescribed scaled `m`-th root. | [Proof note](proofs/shifted-power-root-window-exclusion.md) |
