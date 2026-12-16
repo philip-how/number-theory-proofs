@@ -8,7 +8,15 @@ $$
 $$
 For an ordinary prime this gives one candidate $n$ in $[0,p-1]$. Reject $n=0$ and test the original congruence at the remaining candidate. The tests do not claim that the Fermat-quotient equality alone suffices. Also neither 2 nor 3 divides any positive-row term.
 
-## Exact finite census
+## Extended exact census: prime bound \(10^9\)
+
+Both [the direct implementation](../scripts/early-square-census.cpp) and [an independent segmented implementation](../scripts/early-square-census-independent.cpp) tested **all 50,847,532 primes \(p\ge5\) through \(10^9\)**. The only ordinary early pair was still \((395,937)\); the only nonordinary primes were \(1093,3511\) and neither is Wieferich to base 3. All modular arithmetic used exact integers.
+
+The direct pass computes \(q_p(2),q_p(3)\) at exponent \(p-1\), obtains the unique candidate \(n<p\) using extended Euclid, and checks the original equation modulo \(p^2\). The independent pass uses a separate segmented sieve, the residues \(2^p,3^p\bmod p^2\), and a modular inverse computed by Fermat's theorem. It checks the remaining candidate modulo \(p\) only: the quotient equality ensures the lift because \(2^n/(-3)\) is already \(1\bmod p\), and on \(1+p\mathbb Z/p^2\mathbb Z\) the Fermat quotient has trivial kernel. The two counts and remaining pairs coincide.
+
+This tests the **prime bound** \(10^9\), not a billion different primes and not all possible primes. It supplies no asymptotic high-tail estimate.
+
+## Original exact finite census
 
 Through $20{,}000{,}000$ the only early hit is $(n,p)=(395,937)$, with valuation exactly two. Of the 1,270,605 tested primes $p\ge5$, only 1093 and 3511 are nonordinary, and neither has $q_p(3)=0$. The computation below was cross-checked with an independent exact-integer implementation. It is a finite search on the **prime** variable, not an assertion ruling out larger square divisors of any row.
 
