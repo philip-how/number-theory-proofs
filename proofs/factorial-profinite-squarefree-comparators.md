@@ -1,0 +1,68 @@
+# Opposite squarefreeness outcomes with the same factorial first digits
+
+Work in the profinite integers \(\widehat{\mathbb Z}=\prod_p\mathbb Z_p\). Let \(U\) have components \(U_p\in1+p\mathbb Z_p\), and put \(F_n=Un!\). Every such sequence satisfies the exact factorial recurrence and
+\[
+ F_n\equiv n!\pmod p\quad\text{for every prime }p,\qquad
+ F_n\equiv n!\pmod{p^2}\quad\text{if }p\le n.
+\]
+Call \(F_n+c\) squarefree if none of its local components is divisible by the corresponding \(p^2\). The normalization \(F_0=1\), which would force the true factorials, is **not** imposed.
+
+There are two opposite outcomes even under these constraints:
+
+1. For independent Haar-uniform \(U_p\) in \(1+p\mathbb Z_p\), with probability one each fixed nonzero squarefree shift \(c\) has only \(O_c(X^{2/3})\) square-witness incidences on the first \(X\) rows with \(p>n\). In particular, a density-one set of its rows is squarefree. Nevertheless each of \(c=\pm1\) has infinitely many nonsquarefree rows, eventually with an exact depth-two witness at those endpoint primes.
+2. There is a single deterministic choice of \(U\) for which **every fixed nonzero integer shift** has a prime-square witness \(p>n\) on a density-one set of rows.
+
+This is a comparison theorem, not a claim about actual squarefreeness of \(n!+c\). The two choices preserve all of the actual first-digit prime factor data, including the incidences at arbitrarily large primes.
+
+## 1. A bound on weighted actual ordinary incidences
+
+Fix \(c\ne0\) and a large block \([N,2N)\). At \(p>N\) let \(I_p\) consist of rows in the block with \(n<p\) and \(p\mid n!+c\). Write \(m_p=|I_p|\). For any consecutive pair \(n,n+h\) in \(I_p\), the prime divides
+\[
+ P_h(n)-1,\qquad P_h(n)=\prod_{j=1}^{h}(n+j).
+\]
+Indeed both endpoint factorials are the same nonzero residue modulo \(p\).
+
+On a dyadic shell \(P\le p<2P\), with \(N\le P\le N^2\), charge a row with outgoing gap \(h\le H\) to its pair \((n,h)\). Distinct primes charged to this pair divide \(P_h(n)-1\) and have total reciprocal weight \(O(h\log N/(P\log P))\). All other rows, including the last row for each prime, number at most \(1+N/H\) per prime. Hence the total shell weight is
+\[
+ \sum_{p\sim P}\frac{m_p}{p}
+ \ll \frac{NH^2\log N}{P\log P}
+       + \frac{1+N/H}{\log P}.
+\]
+Here the reciprocal sum of primes on one shell is \(O(1/\log P)\). Choose \(H\asymp(P/\log N)^{1/3}\). The main term is \(O(N(\log N/P)^{1/3}/\log P)\). For \(p>N^2\), use \(\sum_p m_p\log p\le\sum_{N\le n<2N}\log|n!+c|=O(N^2\log N)\), giving \(O(1)\) for the reciprocal-weight tail. Thus
+\[
+                 \sum_{p>N}m_p/p\ll (N/\log N)^{2/3}.
+\tag{1}
+\]
+Individually \(m_p\ll N^{2/3}\). For \(H=\lfloor N^{1/3}\rfloor\), at each fixed \(h\le H\) a short gap starts at one of at most \(h\) roots of the monic polynomial \(P_h(T)-1\bmod p\). The starting rows are distinct residues; long gaps and the last row contribute only \(1+N/H\).
+
+## 2. Uniform second digits
+
+Write \(U_p\equiv1+pA_p\bmod p^2\). At an ordinary incidence the exact criterion for a square is
+\[
+         A_p=a_{n,p,c}:=c^{-1}(n!+c)/p\bmod p.
+\]
+Thus the expected number in a block is (1), even though all rows at one prime share the same \(A_p\). The random counts \(Z_p\) at distinct primes are independent, bounded by \(M=C N^{2/3}\) for an absolute \(C\). For \(Y=\sum_p Z_p/M\) and \(\mu=\mathbb EY\), convexity gives \(\mathbb E e^{sY}\le \exp((e^s-1)\mu)\). Since \(\mu\ll(\log N)^{-2/3}\), for fixed \(K>3/2\) the probability of \(Y\ge K\) is at most \((e\mu/K)^K\) when \(N\) is large (or zero if \(\mu=0\)). It is summable over \(N=2^j\), proving the claimed almost-sure bound by Borel–Cantelli and a geometric summation. Cubes at ordinary incidences have probability \(1/p^2\), so (1) bounds their expected number in a block by \(O(N^{-1}(N/\log N)^{2/3})\). The dyadic sums converge. A fixed squarefree shift has no witness at \(p\le n\) on sufficiently late rows, since \(p\mid c\) then implies \(p^2\mid n!\). The results apply simultaneously to all fixed squarefree shifts by a countable intersection.
+
+Wilson gives the ordinary incidences at \(n=p-1,c=1\) and \(n=p-2,c=-1\). Each endpoint gives a square with probability \(1/p\), independently over primes; the reciprocal prime sum diverges. The cube bound shows there are infinitely many exact depth-two endpoints for each sign. More generally, infinitely many primes give a square for a fixed shift almost surely exactly when \(\sum_p\nu_{p,c}/p\) diverges, where \(\nu_{p,c}\) counts distinct atoms \(a_{n,p,c}\) over \(2\le n<p\) with \(p\nmid c\) and \(p\mid n!+c\).
+
+## 3. One assignment forcing square divisibility for almost every row
+
+Use the [simultaneous factorial prime matching theorem](sublinear-factorial-shift-largest-primes.md#one-matching-for-several-shifts-at-each-row), which is based on the Taylor-order method of the [factorial prime divisor preprint](https://hexagonmath.org/2612.01395v1). For a fixed finite menu, in the first \(N\) rows all but \(o(N)\) labelled pairs \((n,c)\) can be matched to distinct primes \(p>N\) with \(p\mid n!+c\).
+
+Here is how to pass from those finite statements to one assignment. Enumerate the nonzero integer shifts. At row \(n\), include the first \(r(n)\) shifts, with \(r(n)\) nondecreasing and tending to infinity sufficiently slowly. Indeed, for each fixed \(j\) choose a threshold \(N_j\) such that the full menu of \(j\) shifts has matching deficiency at most \(N/j\) for every \(N\ge N_j\). Choose the thresholds strictly increasing and large enough that each included pair has \(|c|<n\) and \(n!+c>1\), and let \(r(n)\) increase by one at these thresholds. The pairs included through \(N\) are a subset of the first \(r(N)\) shifts through \(N\), so their total matching deficiency remains \(o(N)\) by restricting any matching of that full block. We may use any prime \(p>n\) dividing \(n!+c\) as a neighbor; the finite bound only used \(p>N\).
+
+Process these pairs in row order. Retain a pair if it and all previously retained pairs can be matched. Matchable subsets in a finite prefix are the independent sets of a transversal matroid: augmenting along an alternating path between two matchings proves that a smaller matchable set can be extended by a member of a larger one. Thus in every prefix the retained set has maximum cardinality, and only \(o(N)\) pairs in the first \(N\) rows are rejected. Each pair has finitely many available prime neighbors. The tree of matchings of initial segments of retained pairs is finitely branching with a vertex at every depth, and König's lemma gives a single matching on the infinite retained set.
+
+At each matched prime \(p\) take \(A_p=a_{n,p,c}\) for its unique assigned pair, and lift to a unit \(U_p\in1+p\mathbb Z_p\). No conflict is possible. Every retained pair now has a prime-square witness, and each fixed shift is included on all sufficiently late rows and rejected on only \(o(N)\) of the first \(N\).
+
+## The true factorial phase
+
+For the actual factorial, \(A_p=0\) at every prime. If \(m_{p,N}(0)\) counts occurrences of this atom in \(I_p\), the remaining problem is to bound its aggregate anchored excess over the model mean \(m_p/p\). For example, a bound
+\[
+ \sum_{p\sim P}m_{p,N}(0)
+       \ll P^\delta\sum_{p\sim P}m_p/p
+       \quad\text{uniformly in each shell, for some }0\le\delta<1/3,
+\]
+would already give \(o(N)\) actual incidences. For \(P\le N^2\) sum the shell estimate above, giving \(O(N^{2/3+\delta}/(\log N)^{2/3}+N^{2\delta}\log N)\). For \(p>N^2\) the factorial size bound gives \(O(N^{2\delta})\) after weighting by \(p^{\delta-1}\). This is only a sufficient condition, not a bound established for the true phase. The opposite constructions demonstrate why first digits and the recurrence alone cannot give such a bound without using the normalization at prime-square depth.
+
+*AI-assisted proof note. Compare the [nearby integer constructions](factorial-close-squarefreeness-comparators.md), which impose a different collection of constraints.*
