@@ -8,8 +8,7 @@ Let \(P_0=0,P_1=1,P_{m+1}=2P_m+P_{m-1}\) be the Pell sequence. For an odd prime 
 \]
 The lower relative natural density of primes with \(Q_P(p)\ne0\) is at least
 \[
- \frac{33}{128}\left(\frac{18}{7}-\frac{11}{3}+2\log2\right)
- =0.0750379435\ldots .
+ \frac{187}{1792}=0.1043526785\ldots .
 \]
 More generally, if \(p=4Q_4+\varepsilon_4\), \(\varepsilon_4\in\{1,-1\}\), and \(\lambda=Q_4\bmod2\), the same lower bound holds for \((-1)^\lambda Q_P(p)\ne c\bmod p\) for each fixed rational \(c\). We ignore primes dividing its denominator. For the arithmetic input we use [Sun, *Five congruences for primes*, (1.1) and Corollary 1(a)](https://www.fq.math.ca/Scanned/40-4/sun.pdf), which gives
 \[
@@ -81,12 +80,30 @@ For other primes the correction on the surviving safe block is supported on the 
 \]
 The two bounds count only valuations above \(n\), and are disjoint from (1).
 
-## 4. Density
+## 4. A second digit at the smaller odd primes
+
+The low-prime rank method of the [second-digit supplement](non-wieferich-density-second-digit.md) also applies here, but the choice of center parity depends on \(p\). Fix \(0<\xi<1\) and \(\xi n<p\le n\), so the common scaler has \(p\)-valuation one. Put \(u=p/n\), \(J=\lfloor n/p\rfloor\). Take every \(0<x<p\,\operatorname{dist}(1/u,\mathbb Z)\) of parity opposite to \(\lambda\). The block of residues \(\pm x\bmod p\) is complete, consisting of \(x\) and \(jp\pm x\) for \(1\le j\le J\). Work with \(p^2L\) in these nonzero residue blocks; first-digit entries connecting them to other blocks are zero.
+
+For the \(d=4\) endpoint, among the poles \(4i-1=kp\) the possible changes near \(jp\) with \(|k|=4j\pm1\) have index \(i\equiv j+\lambda\bmod2\). They are both absent in these blocks, where the indices at the two endpoints have parity \(j+x\). The \(d=2\) poles only change at offsets \(p/2\). Thus reflected pairs retain identical pole profiles, which are constant across all chosen centers as well. There is no pole at the center \(x\). For the second digit of \(p\widehat J_1\), compare \(\widehat J_1(jp-x)\) and \(\widehat J_1(jp+x)\) by summing the first differences with step two. The parity shift cancels. The \(d=2\) increment denominators are units, as after subtracting the integral multiple of \(p\) the relevant numerators have magnitude \(<p\). For \(d=4\) those numerators have magnitude \(<2p\) and residues \(1-4x\) or \(7-4x\bmod8\); the possible exceptions \(\pm p\) have residues \(1+4\lambda,7+4\lambda\bmod8\), disjoint from these. The two summands in each increment pair with opposite denominators modulo \(p\) by reversing the increment index. Hence the first difference of the *sum* between the reflected nodes is zero modulo \(p\).
+
+Index a block by \(a_k=s_k(x+kp)\) with \(-J\le k\le J\), \(s_k=\operatorname{sgn}(k)\) except \(s_0=1\). Write \(U_k=p\widehat J_1(a_k),V_k=p^2J_2(a_k)\). We have \(U_{-k}=U_k,\ V_{-k}=V_k\bmod p^2\) and \(V_0=0\bmod p^2\). Multiplying its row and column \(k\) by \(1+kp/(2x)\) changes the entries modulo \(p^2\) to
+\[
+ (U_k-U_l)/(2x(k-l))\ (k\ne l),\qquad -s_k V_k/(2x)\ (k=l).
+\]
+Thus reflection negates the block modulo \(p^2\). The common first-digit profile has a symmetric kernel vector, since the symmetric eigenspace of reflection has dimension \(J+1\) and the antisymmetric one has dimension \(J\). Lift the same vector in each selected block. Its within-block second pairing is zero by reflection. Between centers \(x,y\), the entry after dividing by \(p\) is \((U_k^{(0)}-U_l^{(0)})/(x^2-y^2)\bmod p\), and the same vector on both sides cancels by antisymmetry of the numerator.
+
+If there are \(N\) such vectors and total first-digit nullity \(\nu\ge N\), the pairing on the second digit has rank at most \(2(\nu-N)\): eliminate an invertible first-digit complement, and note that the correction between lifted first-digit kernel vectors is divisible by \(p^2\). Therefore \(v_p(\det A_n)\ge\nu+\max(0,2N-\nu)\ge 2N\). Integrating the bound \(2N=p\,\operatorname{dist}(n/p,\mathbb Z)+O(1)\) over smaller primes by the prime number theorem and then \(\xi\downarrow0\) saves an additional
+\[
+  G=\int_0^1 u\,\operatorname{dist}(1/u,\mathbb Z)\,du=\frac32-2\log2
+\]
+in the height budget. The integral follows by substituting \(t=1/u\) and integrating separately on both halves of each unit interval. With (2), the budget left for the high primes is now \(H_0-G=13/6\).
+
+## 5. Density
 
 Since \(\int_1^\infty w(u)\,du=18/7\), (2) and the prime number theorem imply
 \[
  \sum_{\substack{p\\(-1)^{\lambda(p)}Q_P(p)\ne c}}
         v(p/n)\log p\ge(\Delta+o(1))n,\qquad
- \Delta=18/7-H_0,\qquad v=w-o .
+ \Delta=18/7-(H_0-G)=17/42,\qquad v=w-o .
 \]
 With support \([8/7,8]\), \(v\) has successive pieces \(7u/8-1,\ u/4,\ 1-u/8\), at breakpoints \(8/7,8/5,8/3,8\). Sum the last inequality at even sizes approaching \((X/8)(3/11)^i\), first for a fixed finite number of sizes and then letting the number grow. For any argument at most two geometric terms are nonzero, and if two overlap they have sum at most \(2/3\): putting \(r=11/3\), \(v(ru)=1-ru/8\) in the overlap, and \(v(u)+v(ru)\) increases to \(2/3\) at \(u=8/5\), then decreases. Thus the total weight on each prime \(p\le X\) is at most \(2/3+o(1)\) for each fixed number of sizes. Since \(\log p\le\log X\), the liminf relative density is at least \(\Delta(1-3/11)^{-1}\cdot3/16=33\Delta/128\), as claimed.
