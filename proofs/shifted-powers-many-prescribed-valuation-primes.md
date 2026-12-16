@@ -46,3 +46,24 @@ For the desired \(X\), choose \(Y=(\log X)^{2/\theta}\), and retain only the req
 ## Uniformity in the shift
 
 For each fixed \(A_0>0\), the same conclusion holds uniformly for all positive integers \(c\le\exp((\log X)^{A_0})\), with \(b\) depending only on \(A_0,B,\rho\). Indeed, [the uniform prime count in §5](dyadic-eventual-squarefreeness-grh.md#5-a-recurrent-prime-bounded-in-terms-of-the-shift) gives an absolute positive-density lower bound in \([aY,Y]\) once \(Y\gg\log^2(2c)\). The compatibility proof only requires the corresponding single-scale lower bound with absolute \(a,\delta\), so \(\theta\) can be chosen independently of \(c\). Take \(Y=(\log X)^K\) with fixed \(K>\max(2/\theta,2A_0)\) and choose \(b\) smaller in the bound \((B+1)k\log Y\). This gives the same uniform period and interval count.
+
+
+## Unconditional result for almost every shift on short shift intervals
+
+For fixed \(B\), \(0<\rho<1\), and any fixed \(A_1>0\), there are constants \(K,b>0\) with the following unconditional conclusion. For each sufficiently large \(X\) and every interval of \(Z\ge(\log X)^{2K}\) consecutive integer shifts \(c\), all but \(O(Z(\log X)^{-A_1})\) shifts satisfy the theorem of this note with \(k=\lfloor b\log X/\log\log X\rfloor\) and modulus at most \(X^\rho\). Here all positive exponent intervals and all prescribed lists of length \(k\) are permitted for each good shift. In contrast to the fixed-shift statement, this uses no Dedekind ERH result.
+
+Start with an ordinary pool in \([aQ,Q]\) of cardinality \(\gg Q/\log Q\), via the [unconditional determinant bound](non-wieferich-density-asymmetric.md). Discard primes for which \(d_p=\operatorname{ord}_p(2)\le \sqrt Q/\log Q\): these divide the product of \(2^j-1\) for \(j\le\sqrt Q/\log Q\), whose logarithm is \(O(Q/\log^2Q)\), so their count in this interval is \(O(Q/\log^3Q)\). Apply §1 to the remaining pool at size \(Q\) (it requires only the single-scale cardinality lower bound). Choose a successful smooth-part threshold \(T\) and then a single dyadic order band \(D\le d_p<2D\). The pool left has \(\gg Q/\log^2Q\) primes, \(D\gg\sqrt Q/\log Q\), \(T\ge Q^{\tau_0}\) for a fixed \(\tau_0>0\), and \(T\le Q^\kappa\). Form the graph of §2 before imposing any particular offset \(c\); its edges number \(O(Q^2/(T\log^2Q))\).
+
+For each shift, retain precisely its eligible vertices, those with \(-c\bmod p\in\langle2\bmod p\rangle\). The mean count on a complete set of residues is \(\mu=\sum_p d_p/p\gg D/\log^2Q\). Apply the dual additive large sieve to the centered indicators, as in [the recurrence proof](dyadic-recurring-squares-most-shifts.md#2-counting-shifts-with-the-large-sieve): the frequencies with denominators \(p\le Q\) are distinct and \(Q^{-2}\)-spaced, and the squared norm of the coefficients is at most \(\mu\). For \(Z\ge Q^2\), at most \(O(Z/\mu)\) shifts have fewer than \(\mu/2\) eligible vertices.
+
+For any two distinct primes the eligibility events have exactly product density over a full period \(pq\) in \(c\). Since \(Z\ge pq\), their intersection on the given interval of shifts has relative size at most twice that product, regardless of the offset. Thus the mean number of eligible edges is at most
+\[
+ O\left((D/Q)^2\frac{Q^2}{T\log^2Q}\right)
+ =O(D^2/(T\log^2Q)).
+\]
+For all but \(O(ZQ^{-\gamma})\) shifts, there are at most \(O(Q^\gamma D^2/(T\log^2Q))\) such edges, by Markov, for any small fixed \(\gamma>0\). On a shift satisfying both bounds, choose the smooth-part congruence class for its compatible first-depth residues by the same averaging as §2. At least \(\gg D/(T^\eta\log^2Q)\) vertices survive, with no added edges. The independent-set bound now gives a pool of size at least a constant times
+\[
+ \min\left(\frac{D}{T^\eta\log^2Q},
+             \frac{T^{1-2\eta}}{Q^\gamma\log^2Q}\right).
+\]
+Choose \(\gamma<\tau_0(1-2\eta)/2\); this minimum exceeds \(Q^{\theta_1}\) for some fixed \(\theta_1>0\) and all large \(Q\). The same exact-depth lifting works for all prescribed lists using these vertices. Set \(Q=(\log X)^K\) with \(K\) sufficiently large that this pool exceeds \((\log X)^2\) and the exceptional proportion \(O(\mu^{-1}+Q^{-\gamma})\) is \(O((\log X)^{-A_1})\). Taking \(b\) small in \(\log M\le(B+1)k\log Q\) gives the uniform period assertion. No phase distribution in \(p\) or \(c\) beyond the elementary complete-period eligibility densities is used.
