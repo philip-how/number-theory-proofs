@@ -29,3 +29,16 @@ This deduction concerns a specified residue for many prime moduli, rather than a
 ## Prime orders
 
 For prime \(r\), every prime divisor of \(2^r-1\) has order \(r\), since order 1 is impossible. For prime \(p\mid 2^{2^s r}+1\), its order is either \(2^{s+1}\) or \(2^{s+1}r\): it divides \(2^{s+1}r\) but does not divide \(2^s r\). The first alternative is precisely a divisor of the Fermat seed \(2^{2^s}+1\); the second implies \(p\equiv1\bmod r\). This order argument also works for any integer base \(a\ge2\), with the factors of \(a-1\) excluded on the minus side and the factors of \(a^{2^s}+1\) excluded on the plus side.
+
+
+## Positive density at the first logarithmic scale
+
+A smaller bound holds on a much larger set. For every \(\epsilon>0\) there is \(c_\epsilon>0\) such that a relative lower density at least \(1-\epsilon\) of primes \(r\) have no prime \(p\equiv1\bmod r\) below \(c_\epsilon r\log r\). This is a direct upper-bound sieve, independent of the covering argument.
+
+Indeed, for \(X\le r\le2X\), it suffices to exclude primes of the form \(kr+1\) for \(k\le c_\epsilon\log(2X)\). Odd \(k\) yield even numbers above 2; for even \(k\), the dimension-two Selberg upper-bound sieve for the two affine forms \(r\) and \(kr+1\) gives
+\[
+ \#\{X\le r\le2X:r,\ kr+1\ \text{prime}\}
+ \ll \frac{k}{\varphi(k)}\frac{X}{(\log X)^2},
+ \qquad k\le\log(2X).
+\]
+The usual bound is uniform here: sieve the variable \(r\) up to a fixed small power of \(X\); each odd prime forbids two residue classes unless it divides \(k\), in which case it forbids one. Counting any squarefree modulus has bounded error per forbidden residue, with at most \(2^{\omega(d)}\) residues modulo \(d\). The local product relative to the dimension-two model is bounded by a constant times \(\prod_{\ell\mid k}(1-1/\ell)^{-1}=k/\varphi(k)\). Using \(k/\varphi(k)=\sum_{d\mid k}\mu^2(d)/\varphi(d)\) and the convergence of \(\sum_d\mu^2(d)/(d\varphi(d))\), the sum over \(k\le K\) is \(O(K)\). Thus at most \(O(c_\epsilon X/\log X)\) prime exponents in the dyadic interval fail, and dyadic summation and the prime number theorem give the claim. The conclusions about dyadic ranks again hold simultaneously in every seed color.
