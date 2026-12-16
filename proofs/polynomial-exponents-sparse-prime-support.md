@@ -78,3 +78,54 @@ Under the same Dedekind ERH input, consider $2^{j^2}+3$. Call an odd prime ordin
 $j^2\equiv q_p(3)/q_p(2)\bmod p$, where $q_p$ is the Fermat quotient, by multiplicativity of that quotient. Thus at most two residue classes of $j\bmod p$ can give the hit.
 
 The anchor $j=1$ gives the squarefree value 5. Choose $Y$ so large that the sum of $2/p$ over all supporting primes $p>Y$ is less than $1/2$. Let $T$ be the least common multiple of the periods of $2^n\bmod p^2$ at odd $p\le Y$. Then $j=1\bmod T$ is safe from every $p\le Y$, and no prime $p>Y$ divides $T$. On this progression the union of the ordinary square-hit rows $j\le X$ from $Y<p\le X(\log X)^{3/2-\epsilon}$ has size bounded by $X/(2T)+O(\pi_{\rm supp}(X(\log X)^{3/2-\epsilon}))=X/(2T)+o(X)$ for each fixed $0<\epsilon<3/2$. So a positive proportion of the $j$-rows avoid all these ordinary squares. Primes beyond the cutoff, and nonordinary primes, are not excluded.
+
+## Exponential and iterated-exponential exponents
+
+The same tame sieve gives different exponents on power orbits. In particular, for \(\mathcal N=\{2^j:j\ge0\}\), the support of \(2^{2^j}+3\) is an infinite set of relative prime density zero. With the checked Dedekind ERH input its counting bound is
+\[
+ O\!\left(\frac{P}{(\log P)^{\,2-(159/160)\mathfrak S}}\right),
+ \qquad \mathfrak S=\prod_{\ell\ {\rm prime}}\left(1-\frac{\ell}{\ell^3-1}\right).
+\]
+This follows from \(|S_q|=\operatorname{ord}_q(2)\) at odd \(q\). The unconditional divergence of the exclusion sum already follows using only \(q\equiv1,7\bmod8\), when \(|S_q|\le(q-1)/2\). Under Dedekind GRH, [Kurlberg and Pomerance, Theorem 2 and the \(g=2\) evaluation](https://msp.org/ant/2013/7-4/ant-v7-n4-p08-p.pdf), give by partial summation
+\[
+ \sum_{q\le y}\frac{\operatorname{ord}_q(2)}{q^2}
+    =\frac{159}{160}\mathfrak S\,\log\log y+O(1).
+\]
+Their estimate for the unweighted sum of orders has main term \((159/160)\mathfrak S\,\operatorname{Li}(y^2)\) and error \(O(y^2/\log^{2-o(1)}y)\), which is integrable after partial summation with weight \(y^{-2}\).
+
+One further iteration gives the full exponent of this sieve. For fixed integers \(B,C\ge2\), \(A\ge1\) and \(D\), let \(\mathcal N=\{A B^{C^j}+D:j\ge0,\ A B^{C^j}+D\ge0\}\). For any fixed \(a,b\) satisfying the independence assumption of this note, the primes dividing at least one \(a^n-b\) for this family have relative density zero unconditionally, and with checked Dedekind ERH they number \(O(P/\log^2 P)\). In particular this holds for \(2^{2^{2^j}}+3\). Their reciprocals converge with this ERH input.
+
+To prove the full sieve exponent, ignore the finitely many \(q\mid B\), and put \(m=\operatorname{ord}_q(B)\mid q-1\). The sequence \(C^j\bmod m\) has a preperiod of at most \(O(\log q)\): on the prime-power factors with prime dividing \(C\) it is eventually zero. Its remaining period divides the Carmichael function \(\lambda(q-1)\), by taking the order of \(C\) on the part prime to \(C\). The Carmichael function is monotone under divisibility, and the least common multiple of the values \(\varphi(\ell^e)\) at the odd prime-power factors of \(q-1\) is bounded by their product divided by \(2^{\omega_{\rm odd}(q-1)-1}\), where \(\omega_{\rm odd}\) counts distinct odd prime factors. Thus
+\[
+ |S_q|\ll \log q+q\,2^{-\omega((q-1)/2)} .
+\]
+Here the possible extra prime \(2\) in \(\omega((q-1)/2)\) changes the bound only by a factor of two. [Ford's shifted-prime Hardy–Ramanujan inequality, Corollary 1 with shift \(-1\)](https://www.ford126.web.illinois.edu/wwwpapers/HR_shift.pdf), summed with weights \(2^{-k}\), gives
+\(\sum_{q\le y}2^{-\omega((q-1)/2)}\ll\pi(y)/\sqrt{\log y}\).
+Consequently \(\sum_q |S_q|/q^2<\infty\) unconditionally by partial summation. The local exclusion mass is then \(\sum_{q\le y}\beta(q)=\log\log y+O(1)\); the preceding sieve applies with \(\kappa=1\).
+
+The support is infinite in both results: finite support would give infinitely many distinct solutions to the fixed [rational \(S\)-unit equation](https://www.numdam.org/item/?id=CM_1984__53_2_225_0) \(a^n/b+(b-a^n)/b=1\), taking \(S\) to include the support and primes dividing \(ab\). These support estimates concern primes, not the distribution or least phases of their prime-square hits in the exponential parameter. In particular, reciprocal convergence of these primes does not by itself imply squarefreeness of any infinite subfamily.
+
+## Power-polynomial samples with a sieve exponent arbitrarily close to one
+
+For \(n=j^e\) with fixed squarefree \(e\) a product of odd primes, the monomial calculation above simplifies to
+\[
+ \kappa_e=1-\prod_{\ell\mid e}(1-1/\ell).
+\]
+Indeed for uniform \(t\) in \((\mathbb Z/e)^\times\), each odd \(\ell\mid e\) divides \(\gcd(e,t-1)\) with probability \(1/(\ell-1)\), independently by CRT. The average local factor in its reciprocal is \(1-1/\ell\). Thus by choosing \(e\) with enough distinct prime factors, any prescribed \(\kappa<1\) is exceeded.
+
+With the same Dedekind ERH input, this gives a genuinely growing ordinary-square cutoff for a high power sample of the fixed shift \(2^n+3\). For any \(\epsilon>0\), some fixed \(e\) admits a positive proportion of \(j\le J\) on which no odd ordinary square with \(p\le J(\log J)^{2-\epsilon}\) divides \(2^{j^e}+3\). To see this, take \(\kappa_e>1-\epsilon\). For each supporting ordinary \(p\), a square hit gives the Fermat-quotient phase \(j^e=q_p(3)/q_p(2)\bmod p\), so there are at most \(e\) residue classes modulo \(p\). Fix the squarefree anchor \(j=1\) through all \(p\le U\) by taking \(j\equiv1\bmod T\), where \(T\) is the least common multiple of their odd-prime square periods. For \(p>U\) these periods have no factor \(p\), so the tail contributes at most
+\[
+ \frac{eJ}{T}\sum_{\substack{p>U\\p\ {\rm supporting}}}\frac1p
+  +O(e\,\#\{p\le J(\log J)^{2-\epsilon}:p\ {\rm supporting}\}).
+\]
+The first term is made \(<J/(2T)\) by convergence for the supporting primes, and the second is \(o(J)\) by the support bound with exponent \(1+\kappa_e\). This is an ordinary-square cutoff measured in the sample parameter \(J\), not in \(n=j^e\). It does not exclude larger or common-Wieferich squares.
+
+## Actual ordinary squares with long cycles, and new valuation-one factors
+
+For the geometric or doubly exponential main examples with \(a=2,b=-3\), let \(L_p\) be the eventual period of the exponent sequence \(n_j\bmod p\). For \(n_j=2^j\) this is \(\operatorname{ord}_p(2)\); for \(n_j=2^{2^j}\) it is \(\operatorname{ord}_{m_p}(2)\), where \(m_p\) is the odd part of \(\operatorname{ord}_p(2)\). The cycle has distinct values and the preperiod is \(O(\log p)\). For an ordinary square at \(p\), the exponent must lie in the single Fermat-quotient phase \(n_j=q_p(3)/q_p(2)\bmod p\). In a dyadic row block \(J/2<j\le J\), such a prime therefore hits at most \(J/L_p+1\) rows, whenever \(p\) is at most polynomial in \(J\).
+
+Write \(1+\kappa\) for the log exponent in the corresponding checked-ERH support bound. For fixed \(\alpha<\kappa\) restrict to \(L_p\ge p/(\log p)^\alpha\). The reciprocal periods of these supporting primes are summable by dyadic summation. Thus for sufficiently large fixed \(U\), a positive fraction of each such block avoids all these ordinary squares for \(U<p\le J(\log J)^{1+\kappa-\epsilon}\) for every fixed \(\epsilon>0\). The main losses \(J\sum_{p>U}1/L_p\) are small and the endpoint cost is \(o(J)\) by the support bound. This excludes neither the primes at most \(U\), the short cycles, nor the nonordinary primes. In particular, a finite initial exponent is not automatically an anchor in the eventually periodic power orbit.
+
+Separately, the [independently checked effective abc bound](https://math.mit.edu/~drew/abc/#effectiveabc) gives actual **new primes of valuation exactly one** on each sufficiently late geometric or doubly exponential row for any fixed independent \(a,b\) as above. Set \(N_j=|a^{n_j}-b|\), and call a prime new at \(j\) if it divides none of \(N_i\) for \(i<j\). After discarding the bounded common prime factors of \(a,b\), the checked bound gives \(\log(N_j/\operatorname{rad}N_j)=O(n_j/L_3(n_j))\). Thus the log mass of the primes occurring exactly once is \(\log N_j-O(n_j/L_3(n_j))\), since losing a factor with valuation \(v\ge2\) costs at most \(2(v-1)\log p\).
+
+For \(n_j=B^j\), \(B\ge2\), a prime shared between rows \(i<j\) and prime to \(ab\) must also divide \(b^{B^{j-i}-1}-1\), a nonzero integer by \(|b|>1\). Its log mass, summed over the shared primes of those two rows, is bounded by the smaller of \(O(B^i)\) and \(O(B^{j-i})\). Summing over all \(i<j\) gives \(O(B^{j/2})\). This is effective even for \(B=2\), where bounding by the sum of the sizes of the earlier rows would lose the main term. For \(n_j=B^{C^j}\), the earlier rows themselves have total logarithmic size \(O(n_{j-1})=O(n_j^{1/C})\). In both cases the new primes that occur exactly once therefore carry \((1-o(1))\log N_j\) in every late row, including a new prime at least \((1-o(1))\log N_j\) by the prime number theorem. This gives no exclusion of a simultaneous square factor of the same row.
