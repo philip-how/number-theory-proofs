@@ -55,7 +55,7 @@ There are 13,120 positive contributions below the cutoff, and the exact upward-r
  \sum_{p<4{,}000{,}000}\left\lceil \frac{10^{18}N_p}{pd}\right\rceil
  =15762558749163756 .
 \]
-This was independently computed with a direct baby-step giant-step logarithm and with prime-power logarithms assembled by Pohlig–Hellman. For example \(p=19,61,83\) give respectively \((d,N_p)=(18,4),(60,8),(82,4)\).
+The [reproducible integer census](../data/quadratic-exponent-ordinary-square-mass.py) uses a direct baby-step giant-step logarithm. A second computation used prime-power logarithms assembled by Pohlig–Hellman. For example \(p=19,61,83\) give respectively \((d,N_p)=(18,4),(60,8),(82,4)\).
 
 For completeness, for \(P\ge4{,}000{,}000\) the log weight in the order count can be bounded by \(3T^{3/2}\). With \(L=\lfloor\sqrt T\rfloor\), identify \((u,v)\) with its negative and bound the log product over \(u>0\) or \(u=0,v>0\) by
 \[
