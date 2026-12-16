@@ -61,3 +61,26 @@ Let \(S(H)\) count all primes \(5\le p\le H\) that genuinely satisfy \(p^2\mid2^
 to obtain positive upper density of squarefree values. To see this, keep the fixed anchor \(n=1+Lm\), the ordinary cutoff \(bX\log X\), and \(1\le m\le X\) from that proof. Choose \(X=\lfloor c_0(\log H)L_4(H)\rfloor\) with small fixed \(c_0>0\); the effective cap puts all square witnesses below \(H\). Ordinary witnesses beyond the cutoff are genuinely early and hit at most once. For common primes with multiplier period at most \(X\), use the convergent reciprocal tail as before, bounding the floor error by the period term. For common primes with period greater than \(X\), each hits at most once; those with \(p>1+LX\) are genuinely early, while those up to that bound are only \(O_L(X/\log X)\) in number. Thus on the stated subsequence all remaining hit losses are \(o(X)\). No bound on the raw number of common Wieferich primes is needed if the actual-hit count is used.
 
 The [multi-translate criterion](plus-three-multi-translate-high-cover.md) likewise only needs a finite liminf of \(V_J(H)/((\log H)L_4(H))\), where \(V_J\) is its genuine primitive early-witness count. In its proof take the same larger \(X=\lfloor c_0(\log H)L_4(H)\rfloor\), with \(c_0\) chosen for the fixed anchor modulus; the additive term \(3^j\) has no effect on the leading cap for each fixed finite list of prime \(j\)'s. The high-witness injection gives order \(KX\) distinct primes for any fixed cohort of \(K\) failing good shifts, so bounded liminf permits only finitely many such failures. The multi-translate reciprocal condition \(\sum_{p\,\mathrm{common}}\log(2r_p)/r_p<\infty\) is implied by the corresponding sum of \(\log\log p/((\log p)L_4(p))\), using the lower bound on \(r_p\). These are weaker requirements than before, but they are not proved by abc.
+
+
+## 4. Exact-once mass at individual cyclotomic orders
+
+There is also a positive consequence of the checked bound that does not require a Wieferich count. For \(m>1\), let
+\[
+ R_m=\prod_{\substack{p:\ \operatorname{ord}_p(2)=m\\v_p(\Phi_m(2))=1}}p .
+\]
+Then, with an absolute implied constant,
+\[
+ \log R_m\ \ge\ \varphi(m)\log2
+       -O\!\left(\frac{m}{L_3(m)}+\log m\right).
+\]
+In particular \(\log R_m=(1-o(1))\varphi(m)\log2\) on a density-one set of orders, and on every sequence of orders with \(\varphi(m)/m\) bounded away from zero. Thus every sufficiently large order on a fixed prime-support grid has a primitive factor to valuation one. This is a statement about exact orders and their individual layers, not squarefreeness of those layers.
+
+To prove it let \(V=2^m-1\). The abc bound for \(1+V=2^m\) gives
+\[
+ \log V-\log\operatorname{rad}(V)\ll m/L_3(m).
+\]
+The full sum \(\sum_{p:\,v_p(V)\ge2}v_p(V)\log p\) is at most twice that defect. Every prime dividing \(\Phi_m(2)\) either has exact order \(m\) or divides \(m\) and occurs at depth one in the layer, by the order and lifting formula for cyclotomic factors. The latter primes contribute at most \(\log m\); repeated primitive factors contribute at most the full sum above. Finally
+\(\log\Phi_m(2)=\varphi(m)\log2+O(1)\) by its Möbius product and the convergent sum of \(|\log(1-2^{-d})|\). This proves the estimate. The density-one assertion follows from \(\sum_{m\le X}m/\varphi(m)=O(X)\) by the divisor expansion of \(m/\varphi(m)\). In particular the fraction with \(\varphi(m)/m<L_3(X)^{-1/2}\) tends to zero, and one may discard \(m\le\sqrt X\). For fixed support, the ratio is bounded below by the product of \(1-1/p\) over its support primes.
+
+As a concrete recurrence consequence, arbitrary finite assignments of positive exact valuations to exponent translates \(2^{n+j}\pm1\) can be realized simultaneously on one progression, using distinct primes. Fix \(n_0\) so every \(n_0+j>0\), and fix the dyadic valuations of these exponents by prescribing the residue of \(n\) modulo a sufficiently high power of two. For each assignment choose a new large odd prime \(r\), larger than all primes chosen previously. For a plus sign with \(s=v_2(n_0+j)\), choose an exact-once prime \(p\) from order \(2^{s+1}r\); for a minus sign use order \(r\). These primes exist for all large \(r\) by the estimate just proved and satisfy \(p>r\). If the desired valuation is \(e\), impose \(r\mid n+j\) and \(n+j\equiv p^{e-1}\bmod p^e\), so the exponent's \(p\)-valuation is exactly \(e-1\). The odd moduli \(r p^e\) are pairwise coprime and independent of the dyadic prescription. Lifting from each exact-once prime now gives exactly the assigned valuation. This extends the [finite forced-square patterns](fermat-squarefree-rank-reductions.md) to exact depths even when different assignments use the same exponent.
