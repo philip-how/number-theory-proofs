@@ -19,6 +19,9 @@ Proofs, LaTeX sources, and Lean formalizations collected in December 2026.
 
 | Result | What it proves | Files |
 | --- | --- | --- |
+| Wieferich residual indices on quadratic slices | On many actual rows, every repeated factor has residual index greater than a constant times `log X`; larger residuals still remain. | [Proof note](proofs/dyadic-quadratic-almost-prime-residual-cutoff.md) |
+| Repeated square divisors of shifted factorials | Rational-anchor and resultant bounds rule out short clusters sharing one square divisor. An exact Wilson normalization also constrains complementary cutoffs. | [Contact patterns](proofs/factorial-repeated-square-contact-patterns.md) · [Wilson atoms](proofs/factorial-rational-cutoff-wilson-atoms.md) |
+| Actual square hits on polynomial `2^n+3` rows | Controls repeated hits, certain balanced singleton hits, and gives a conditional squarefree density criterion. | [Proof note](proofs/plus-three-polynomial-index-square-witnesses.md) |
 | Quadratic almost-prime exponent slices | A relative density-one subset of quadratic almost-prime rows avoids every ordinary prime square for both signs; Wieferich squares remain. | [Proof note](proofs/quadratic-almost-prime-ordinary-squarefree-powers.md) |
 | Prime support of polynomial exponents | Independent Kummer tests give an infinite prime set of density zero; with Dedekind ERH its counting bound saves the polynomial monodromy derangement fraction in the log exponent. | [Proof note](proofs/polynomial-exponents-sparse-prime-support.md) |
 | Power-residue symbols in dyadic layers | Exact odd prime-power identities, exceptional cases, and even-order restrictions on isolated square factors in composite layers. | [Proof note](proofs/dyadic-prime-rank-power-residue-identities.md) |
