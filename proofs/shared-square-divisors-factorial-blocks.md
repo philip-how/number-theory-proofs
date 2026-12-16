@@ -37,3 +37,29 @@ The quotient contains \(p^{r-1}\) whenever \(p^r\) divides two factorial rows. W
 In fact, for fixed \(H\), a natural-density-one set of starting positions has **no** prime \(p>n\) whose square divides two terms. It suffices to count \(n\) with \(p^2\mid F(n)\) for some \(p>n\). Choose an integer \(L\) larger than the absolute difference between any two roots of \(F\). For any fixed positive multiple \(h\) of \(L\), \(F(x),F(x+h)\) are coprime, and their product is separable. If both \(n\) and \(n+h\) are bad, their large square primes are distinct for large \(n\) because a shared prime would divide the fixed nonzero resultant of the two polynomials. Applying the same radical bound to \(F(x)F(x+h)\) then gives a quotient \(\ll_{H,h,\varepsilon}n^{1+\varepsilon}\) containing both primes, a contradiction. Thus inside each residue class modulo \(L\), sufficiently late bad positions are separated by more than any prescribed fixed number of steps. Their density is zero.
 
 A diagonal argument also yields some unbounded block length \(H(n)\) for which the last conclusion persists on a set of density one: increase \(H\) arbitrarily slowly using the fixed-\(H\) density bounds for \(1,2,\ldots\). No specific rate is asserted. None of the arguments rules out a different square prime for each factorial row.
+
+## 4. A uniform bound on repeated contacts at one prime
+
+For any prime \(p\), integer \(e\ge2\), and interval of length \(H\) inside \(1\le n<p\), let \(L\) count the rows where \(p^e\) divides at least one of \(n!+1,n!-1\). The same bound holds for a single fixed nonzero shift \(c\) if \(p\nmid c\). If \(B_e(p)>0\) is the unique real solution of
+\[
+ \frac{B_e(p)^2}{4}\log\bigl(B_e(p)+2\bigr)=e\log p,
+\]
+then \(L\le 2+2H/B_e(p)\). For fixed \(e\) and large \(p\) this is
+\[
+ L\le 2+\left(\frac1{\sqrt{2e}}+o(1)\right)
+ H\sqrt{\frac{\log\log p}{\log p}}.
+\]
+This is a bound on multiplicity for **one** prime, not on the number of rows with any square divisor.
+
+To prove it, attach a sign to each hit and take three consecutive hit indices \(m,m+h,m+h+k\). The transfer polynomials are \(A(T)=P_h(T)-s\) and \(B(T)=P_k(T+h)-t\), with \(s,t\in\{1,-1\}\) (both \(1\) for a single shift). Both vanish at \(m\bmod p^e\) by cancellation. Neither gap is one: rival signs would require \(m+2\equiv0\bmod p^e\), and equal signs \(m\equiv0\bmod p^e\); the relevant indices are strictly below \(p\). This applies at either gap.
+
+The polynomials are coprime. For \(h,k\ge2\), every \(P_j\pm1\) is irreducible except \(P_4+1=(T^2+5T+5)^2\), by the [unit-numerator argument](factorial-transfer-separability-and-shared-powers.md#eventual-irreducibility-and-denominator-constraints). In every case the mean of the roots of each monic irreducible factor, counted with multiplicity, is the center of the corresponding consecutive block of integer roots of \(P_j\). For an irreducible transfer this follows from the coefficient of \(T^{j-1}\); for the exceptional quadratic it is \(-5/2\). After the translation by \(h\) the two centers are distinct. A common irreducible factor would have both means.
+
+Every complex root of \(A\) is within distance \(1\) of some \(-i\), \(1\le i\le h\), because the product of all its distances to those points is \(1\). Its distance to any of \(-h-1,\ldots,-h-k\) is then at most \(h+k+1\). The nonzero resultant satisfies
+\[
+ p^e\mid\operatorname{Res}(A,B),\qquad
+ |\operatorname{Res}(A,B)|
+ \le \bigl((h+k+1)^k+1\bigr)^h
+ \le (h+k+2)^{hk}.
+\]
+The divisibility follows by evaluating the integral resultant identity at \(m\); the upper bound follows by multiplying the values of \(B\) over the roots of \(A\). Consequently every consecutive triple spans \(b=h+k\) with \(e\log p\le (b^2/4)\log(b+2)\). If \(L\ge3\), there are \(L-2\) such spans and their sum is at most \(2H\), since each gap enters at most twice. This proves the bound. For same-sign collisions the proof also works at exponent \(e=1\), where gap one cannot occur.
