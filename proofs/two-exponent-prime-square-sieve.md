@@ -4,8 +4,8 @@
 
 For \(p\ge5\) put \(t_p=|\langle2,3\rangle\bmod p|\). Call \(p\) common Wieferich if \(2^{p-1}\equiv3^{p-1}\equiv1\bmod p^2\). Use the rectangle \(X\le n\le2X,\ 1\le j\le X\), normalized by its \(X^2+O(X)\) pairs. Consider the pairs with \(\gcd(n,j)=1\) for which \(2^n+3^j\) is not divisible by \(p^2\) for any **non-common-Wieferich** prime \(p\le Y\).
 
-* For every \(Y=Y(X)\to\infty\) with \(Y=o(X^2\log X)\), their proportion tends to a local limit \(\delta>0.321\), independent of \(Y\).
-* At \(Y=CX^2\log X\) the lower limiting proportion is at least \(\delta-7C/16\), in particular still positive at \(C=0.7\).
+* For every \(Y=Y(X)\to\infty\) with \(Y=o(X^2\log X)\), their proportion tends to a local limit \(\delta>0.51145\), independent of \(Y\).
+* At \(Y=CX^2\log X\) the lower limiting proportion is at least \(\delta-7C/16\), in particular exceeding \(0.07395\) at \(C=1\).
 * Under \(\sum_{p\ {\rm common\ Wieferich}}1/t_p<\infty\), the analogous local limit exists for **all** prime squares through any such subcritical \(Y\). Its positivity would require additional information.
 
 ## 1. A square hit imposes a lattice of larger determinant
@@ -41,6 +41,53 @@ For the remainder, partial summation and [Rosser–Schoenfeld, Corollary 1 (3.6)
 \]
 Consequently \(\delta>0.321\).
 
+### A tighter finite sum
+
+For \(5\le p\le10^6\), use the exact per-prime relative primitive weight from the congruence calculation, taking \(M=p\,t_p\) even for any common Wieferich prime. This overbounds the sum for the tested set of non-common-Wieferich primes. The following integer-rounded census, with \(t=\operatorname{lcm}(\operatorname{ord}_p(2),\operatorname{ord}_p(3))\), gives an upper bound \(71695167710/10^{12}\) on the total relative primitive weight in this finite range. Each modular multiplication is an exact integer below \(10^{12}<2^{53}\), and all rational-weight ceilings are evaluated with BigInt.
+
+~~~js
+const N = 1_000_000, sp = new Int32Array(N + 1);
+for (let p=2; p<=N; p++) if (!sp[p]) {
+  sp[p]=p;
+  for (let k=p*p; k<=N; k+=p) if (!sp[k]) sp[k]=p;
+}
+function factors(m) {
+  const qs=[];
+  while (m>1) { const q=sp[m]; qs.push(q); while (m%q===0) m/=q; }
+  return qs;
+}
+function pow(a,n,p) {
+  let z=1;
+  while (n) { if (n%2) z=z*a%p; a=a*a%p; n=Math.floor(n/2); }
+  return z;
+}
+function order(a,p,qs) {
+  let d=p-1;
+  for (const q of qs) while (d%q===0 && pow(a,d/q,p)===1) d/=q;
+  return d;
+}
+function gcd(a,b) { while (b) [a,b]=[b,a%b]; return a; }
+let sum=0n;
+for (let p=5; p<=N; p++) if (sp[p]===p) {
+  const qs=factors(p-1), d=order(2,p,qs), e=order(3,p,qs);
+  const t=d/gcd(d,e)*e;
+  if (t%2) continue;
+  let num=BigInt(t%4===2 ? 4 : 2), den=3n*BigInt(p)*BigInt(t);
+  for (const q of [p,...qs.filter(q=>q!==2 && t%q===0)]) {
+    num*=BigInt(q); den*=BigInt(q+1);
+  }
+  sum+=(10n**12n*num+den-1n)/den;
+}
+console.log(sum.toString()); // 71695167710
+~~~
+
+The same Rosser–Schoenfeld tail bound at \(10^6\) gives \(\sum_{p>10^6}1/(p\,t_p)<0.065247356\). Its relative primitive weight is at most \(4/3\) times that. Consequently
+\[
+ \delta\ \ge\ \frac6{\pi^2}
+ \left(1-\frac{71695167710}{10^{12}}-\frac43(0.065247356)\right)
+ >0.51145.
+\]
+
 ## 3. Growing prime cutoffs
 
 No prime \(p\equiv23\bmod24\) can hit: both 2 and 3 are squares modulo \(p\) by quadratic reciprocity, whereas \(-1\) is not. Thus for primes \(K<p\le Y\) the lattice bound in §1 gives total additional discarded density at most
@@ -49,4 +96,4 @@ No prime \(p\equiv23\bmod24\) can hit: both 2 and 3 are squares modulo \(p\) by 
 \]
 where harmless endpoint errors can also be removed by normalizing by the exact rectangle size. The series converges. For subcritical \(Y\) the first term is \(o(1)\), and for \(Y=CX^2\log X\) it tends to \(7C/16\) by the prime number theorem in progressions. Take \(X\to\infty\) then \(K\to\infty\) to prove the two conclusions.
 
-For common Wieferich primes the reduction kernel instead has size one, so the lattice count becomes \(1+8X^2/t_p\). The stated additional summability condition makes the same tail argument work with them included. Neither this conditional step nor the unconditional result excludes all primes above the tested cutoff, or supplies an estimate for one fixed value of \(j\).
+For common Wieferich primes the reduction kernel instead has size one, so the lattice count becomes \(1+8X^2/t_p\). The stated additional summability condition makes the same tail argument work with them included. The same calculation gives lower limiting density \(>0.07395-(8/\pi^2)\sum_{\rm common}1/t_p\) at the cutoff \(X^2\log X\) with all primes included, positive, for example, if that sum is \(<0.09\). Neither this conditional step nor the unconditional result excludes all primes above the tested cutoff, or supplies an estimate for one fixed value of \(j\).
