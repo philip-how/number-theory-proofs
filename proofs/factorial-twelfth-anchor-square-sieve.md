@@ -101,3 +101,28 @@ If \(b\) is larger than a sufficiently large fixed constant this gives \(b^2/p=3
  (8V^2-3UVb)a^2+(8V^2+UVb)b^2=(2VT)^2
 \]
 is a nonzero square. Apply the same square sieve with sieve primes of size \(Q_0=H^{1/5}\). In each class \(b=b_0+q_0 x\), specifying the other residue class is an interval for the fractional part of \(b_0/(q_0\sqrt3)+x/\sqrt3\). A quadratic irrational rotation has interval discrepancy \(O(\log H)\) in these counts: bounded continued-fraction digits partition the segment into \(O(\log H)\) blocks of convergent lengths, and on each block comparison with the rational grid costs \(O(1)\). Thus all class errors are \(O(q_0^2\log H)\), with \(q_0\asymp Q_0^2\). The complete Legendre sums are \(O(\ell)\) by the quadratic sum in \(a\), apart from boundedly many exceptional \(b\)'s; omit primes dividing \(6UV\). The off-diagonal terms are therefore \(O(H/q_0+q_0^2\log H)\), and the diagonal is \(O(H\log H/Q_0)\). This proves \(O_\epsilon(X^{2/5+\epsilon})\) **stationary square** contacts in the two fixed-offset families, not the same bound for generic square contacts.
+
+
+### A growing tube about a fixed rational phase
+
+Fix a positive denominator \(d\), and at a fixed offset suppose \(t=dw-ep\) satisfies \(|t|\le X^\beta\) for some integer \(e\), with \(0\le\beta<1/2\). The number of actual square contacts at \(5/12\) and \(7/12\) in this tube is \(O_\epsilon(X^{1/2+\beta+\epsilon})\). The case \(t=0\) is stationary, since \(p>d\), so use the preceding bound. Otherwise the exact gate is
+\[
+ 4d\lambda=3dUb+\kappa tVT^2-8dV+\mu p,\qquad \kappa=-10\text{ or }14 .
+\]
+For fixed nonzero \(t\), \(z=T^2/(4p)\in[0,1]\) lies within \(O(1/(|t|H))\) of the grid with spacing \(1/(4|\kappa Vt|)\). On the interior grid points the total length in the angle with \(\cos^2\phi=z\) is \(O(1/H)\), by summing \(1/\sqrt{j(M_0-j)}\) over a grid of \(M_0=4|\kappa Vt|\) subintervals. Distinct primes have distinct slopes \(|T/B|\), since proportional vectors would have prime norms \(4p\) in a square ratio. Their angular spacing is \(\gg1/X\) by the integer determinant. The resulting interior count over all \(t\) is \(O(H X^\beta+X^{2\beta})\).
+
+At the endpoint \(\mu=0\), \(|T|=O(\sqrt{H/|t|})\). Write \(k=V(\kappa tT^2-8d)\) and \(L=3dUb+k\). The tame equation gives \(Lp=4d(Ub^3-VT^2)\), so
+\[
+ L\mid R=4d[-Uk^3-(3dU)^3VT^2].
+\]
+If \(R\ne0\) there are \(O_\epsilon(X^\epsilon)\) candidates \(b\) for fixed \(t,T\), and the equation determines \(p\). If \(R=0\), since \(U=(2u^2)^3,\ V=(\pm v^2)^3\), the equation implies \(T=z_0^3\) and
+\[
+ \kappa t v^4 z_0^6=8d v^4-12d u^4z_0^2.
+\]
+Thus \(z_0^2\mid8d v^4\), leaving only a finite menu of \((t,T)\) and at most \(O(H)\) eligible \(b\) in that menu. If \(L=0\) as well, \(b\) is fixed and the nonzero quadratic norm equation \(4a^2-3B^2=T^2-4b^2\) suffices.
+
+At the endpoint \(\mu=-4\kappa t V\), instead \(|B|=O(\sqrt{H/|t|})\). Put \(k=V(-3\kappa t B^2+8d)\), \(L=3dUb+k\); using \(T^2=4p-3B^2\) gives \(Lp=4d(Ub^3+3VB^2)\). The remainder is now \(R=4d[-Uk^3+3(3dU)^3VB^2]\). Zero remainder forces \(B=3z_0^3\) and
+\[
+ -27\kappa t v^4 z_0^6+8d v^4=36d u^4z_0^2 ,
+\]
+again a finite menu. If \(L=0\), \(b\) is fixed and the nonzero difference of squares \(T^2-4a^2=4b^2-3B^2\) applies. Nonzero remainders at both endpoints total \(O_\epsilon(X^\epsilon\sum_{1\le |t|\le X^\beta}(1+H^{1/2}/\sqrt{|t|}))\). These bounds and the stationary estimate prove the claim. This tube does not cover arbitrary phases.
