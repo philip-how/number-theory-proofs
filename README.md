@@ -39,6 +39,9 @@ Proofs, LaTeX sources, and Lean formalizations collected in December 2026.
 
 | Result | What it proves | Files |
 | --- | --- | --- |
+| Quantitative early square-hit mass for fixed `+3` | Under the stated common-Wieferich reciprocal-order assumptions, density-zero squarefree rows would force explicit rates of growth of distinct actual square owners, for integer and prime exponents. | [Integer rows](proofs/plus-three-dyadic-early-hit-mass.md) · [Prime rows](proofs/plus-three-prime-row-early-hit-mass.md) |
+| Local factorial lift fibres | Exact linear and quadratic forms and a uniform bound in degenerate discs, plus critical spacing. Does not control the actual unshifted factorial index. | [Proof note](proofs/factorial-padic-lift-fibres.md) |
+| Cross-layer dyadic multiplicities | Two later layers record the exact valuation of an earlier primitive factor; a three-detector gcd gives the converse. It excludes no possible square owner. | [Proof note](proofs/dyadic-cross-layer-multiplicity.md) |
 | Signed-digit complexity of actual repeated factors | Short signed radix representations bound the height of the actual squarepart or intermediate prime mass; a three-term primitive square-witness shape is excluded on a positive proportion of prime-rank rows. | [Proof note](proofs/repeated-factor-signed-digit-complexity.md) |
 | Positive-rank twists from actual square owners | Every adaptive squareclass gives an explicit non-torsion point in a prescribed descent class. This is a necessary condition, not an upper bound on square owners. | [Proof note](proofs/shifted-power-square-owner-positive-rank-twists.md) |
 | Factorial twelfth-anchor square sieve | Power-saving counts for all actual contacts at (5/12) and (7/12), including fixed and short moving offsets, and sharper bounds for small wild phases. | [Proof note](proofs/factorial-twelfth-anchor-square-sieve.md) |
