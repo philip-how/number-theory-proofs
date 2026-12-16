@@ -4,8 +4,8 @@
 
 For \(p\ge5\) put \(t_p=|\langle2,3\rangle\bmod p|\). Call \(p\) common Wieferich if \(2^{p-1}\equiv3^{p-1}\equiv1\bmod p^2\). Use the rectangle \(X\le n\le2X,\ 1\le j\le X\), normalized by its \(X^2+O(X)\) pairs. Consider the pairs with \(\gcd(n,j)=1\) for which \(2^n+3^j\) is not divisible by \(p^2\) for any **non-common-Wieferich** prime \(p\le Y\).
 
-* For every \(Y=Y(X)\to\infty\) with \(Y=o(X^2\log X)\), their proportion tends to a local limit \(\delta>0.254\), independent of \(Y\).
-* At \(Y=0.1X^2\log X\) the lower limiting proportion is at least \(\delta-0.05>0.204\).
+* For every \(Y=Y(X)\to\infty\) with \(Y=o(X^2\log X)\), their proportion tends to a local limit \(\delta>0.321\), independent of \(Y\).
+* At \(Y=CX^2\log X\) the lower limiting proportion is at least \(\delta-7C/16\), in particular still positive at \(C=0.7\).
 * Under \(\sum_{p\ {\rm common\ Wieferich}}1/t_p<\infty\), the analogous local limit exists for **all** prime squares through any such subcritical \(Y\). Its positivity would require additional information.
 
 ## 1. A square hit imposes a lattice of larger determinant
@@ -20,10 +20,12 @@ primitive pairs. This is the depth-two version of the area estimate for [valuati
 
 ## 2. Small primes and the limiting density
 
-For finitely many tested primes, the density \(\delta_K\) of primitive pairs avoiding the chosen squares through \(K\) exists. To see this, approximate \(\gcd(n,j)=1\) by excluding simultaneous divisibility by each prime through a fixed bound \(B\). That approximation and the square conditions are periodic on the index grid. The density error tends to zero with \(B\), since pairs divisible in both coordinates by some prime \(>B\) number \(O(X^2\sum_{d>B}d^{-2})\). The usual primitive-pair density is \(6/\pi^2\), so the union bound gives
+For finitely many tested primes, the density \(\delta_K\) of primitive pairs avoiding the chosen squares through \(K\) exists. To see this, approximate \(\gcd(n,j)=1\) by excluding simultaneous divisibility by each prime through a fixed bound \(B\). That approximation and the square conditions are periodic on the index grid. The density error tends to zero with \(B\), since pairs divisible in both coordinates by some prime \(>B\) number \(O(X^2\sum_{d>B}d^{-2})\). The usual primitive-pair density is \(6/\pi^2\). A fixed prime square has an even smaller cost than its all-pair coset density implies.
+
+Indeed, when \(M=|G|=p\,t_p\) is odd the hit coset is empty; otherwise the hit is encoded by \(u n-vj\equiv M/2\bmod M\) with \(\gcd(u,v,M)=1\) using a generator of \(G\). For a prime \(\ell\nmid M\), the primitive-pair factor \(1-1/\ell^2\) is unchanged by this congruence. For odd \(\ell\mid M\), the reduced line is homogeneous and excluding the origin retains \(1-1/\ell\) of its points. This costs an extra factor \(\ell/(\ell+1)\) relative to the primitive density. For \(\ell=2\mid M\), the same homogeneous-line argument applies if \(4\mid M\); otherwise the line is affine away from the origin, so primitivity costs nothing at 2. The extra factor at 2 is therefore at most \(4/3\). CRT and the same truncation of the primitive condition prove that this prime's hit density among primitive pairs, normalized by **all** pairs, is at most \(8/(\pi^2 p\,t_p)\). The union bound gives
 \[
  \lim_{K\to\infty}\delta_K=\delta\ \ge\
- 6/\pi^2-\sum_{p\ge5}\frac1{p\,t_p}.
+ 6/\pi^2-\frac8{\pi^2}\sum_{p\ge5}\frac1{p\,t_p}.
 \]
 Neither \(2\) nor \(3\) divides \(2^n+3^j\).
 
@@ -37,14 +39,14 @@ For the remainder, partial summation and [Rosser–Schoenfeld, Corollary 1 (3.6)
  \le 1.25506\log 2\left(\frac1{\log 100}+\frac1{2(\log100)^2}\right)
  <0.209416.
 \]
-Consequently \(\delta>0.254\).
+Consequently \(\delta>0.321\).
 
 ## 3. Growing prime cutoffs
 
-For primes \(K<p\le Y\) the lattice bound in §1 gives total additional discarded density at most
+No prime \(p\equiv23\bmod24\) can hit: both 2 and 3 are squares modulo \(p\) by quadratic reciprocity, whereas \(-1\) is not. Thus for primes \(K<p\le Y\) the lattice bound in §1 gives total additional discarded density at most
 \[
-                  \frac{\pi(Y)}{X^2}+8\sum_{p>K}\frac1{p\,t_p}+o(1)
+                  \frac{\pi(Y)-\pi(Y;24,23)}{X^2}+8\sum_{p>K}\frac1{p\,t_p}+o(1)
 \]
-where harmless endpoint errors can also be removed by normalizing by the exact rectangle size. The series converges. For subcritical \(Y\) the first term is \(o(1)\), and for \(Y=0.1 X^2\log X\) it tends to \(0.05\) by the prime number theorem. Take \(X\to\infty\) then \(K\to\infty\) to prove the two conclusions.
+where harmless endpoint errors can also be removed by normalizing by the exact rectangle size. The series converges. For subcritical \(Y\) the first term is \(o(1)\), and for \(Y=CX^2\log X\) it tends to \(7C/16\) by the prime number theorem in progressions. Take \(X\to\infty\) then \(K\to\infty\) to prove the two conclusions.
 
 For common Wieferich primes the reduction kernel instead has size one, so the lattice count becomes \(1+8X^2/t_p\). The stated additional summability condition makes the same tail argument work with them included. Neither this conditional step nor the unconditional result excludes all primes above the tested cutoff, or supplies an estimate for one fixed value of \(j\).
