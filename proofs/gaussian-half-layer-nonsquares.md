@@ -99,3 +99,19 @@ $$
 since $z^2=\pm i2^u$. Here $\Phi_j(X,Y)=Y^{\varphi(j)}\Phi_j(X/Y)$; the identity follows by the odd-index squaring formula and conjugation, with $d=1$ also directly. The two groups of norms divide the two raw norms $\operatorname N(z^k\pm a^k)$. Those are odd and coprime: their difference is a power of $2$ times $a^k$, and no prime dividing $a$ divides either. A prime away from $2ak$ can lie in only one rational layer, by the order of $2^{2u}/a^4\bmod p$. Its entire square thus lies in one norm, and each norm at label $d$ is $O_{a,k}(2^{u\varphi(d)})$.
 
 For any prescribed $\epsilon>0$, choose a fixed odd $k$ with $\varphi(k)/(4k)<\epsilon$, and choose $a$ divisible by the primes of $k$ and by any other prescribed finite set of odd primes. Those primes cannot divide $2^n+c$. This gives a fixed positive shift and an infinite progression on which every remaining square witness is below $2^{\epsilon n}$ eventually. In addition, raising the square congruence to $p-1$ gives $u q_p(2)\equiv2q_p(a)\bmod p$, where $q_p(b)=(b^{p-1}-1)/p\bmod p$. Thus a base-$2$ Wieferich witness in this construction must also be Wieferich to base $a$. This still leaves intermediate squares, and the choice of shift depends on $\epsilon$.
+
+## A residue-class constraint in both Aurifeuilian halves
+
+Let \(r\equiv11\) or \(19\bmod20\) be prime, and write \(a=2^{(r-1)/2}\). Then **each** half \(F_\pm=2a^2\pm2a+1\) of \(4^r+1\) contains an odd number of primes that have exact base-2 order \(4r\), are quadratic nonresidues modulo \(5\), and occur to odd valuation.
+
+In fact \(F_+F_-=4^r+1\), the halves are coprime, and every prime dividing them is \(1\bmod4\). Write \(D_\pm=\operatorname{sf}(F_\pm)\). For \(q\mid D_\pm\), reducing the opposite half modulo \(q\) gives \(\pm4a\), where the sign does not affect the Legendre symbol. Hence
+\[
+ \left(\frac{D_\mp}{q}\right)=\left(\frac{2}{q}\right)^{(r-1)/2}.
+\]
+In particular \(v_5(4^r+1)=1\) by expanding \((-1+5)^r+1\), so the half opposite to 5 contributes a negative symbol modulo 5. But \((4^r+1)/5\equiv r\bmod5\), a square under the hypothesis. Therefore the half containing 5 must also contribute a negative symbol after 5 is omitted. Each remaining prime has order \(4r\), since the only possibilities are \(4\) and \(4r\) and the sole prime of order \(4\) is \(5\). The negative symbols yield the claimed odd counts. This certifies odd valuation, not valuation one.
+
+There is also an exact ideal identity for every odd \(m\ge3\). Use \(a=2^{(m-1)/2}\), \(D=\operatorname{sf}(4^m+1)\), and write \(4^m+1=Dy^2\). In \(\mathbb Q(\sqrt D)\), put \(\xi=(2^m+y\sqrt D+1)/2\). Its norm is \(2^{m-1}\) and its trace is odd, so its ideal is \(\mathfrak P^{m-1}\) for one of the two primes above \(2\). Using \((\xi\pm a)^2=\xi F_\pm\) and discarding the principal rational prime powers gives
+\[
+ [\mathfrak P]^{(m-1)/2}=\left[\prod_{q\mid D_\pm}\mathfrak q\right],
+\]
+where \(\mathfrak q\) is the ramified ideal above \(q\). The sign of the exponent is immaterial: each class on the right has order dividing two. This identifies the same dyadic ambiguous class from either limb.
