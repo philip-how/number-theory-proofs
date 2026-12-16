@@ -28,7 +28,7 @@ Proofs, LaTeX sources, and Lean formalizations collected in December 2026.
 
 | Result | What it proves | Files |
 | --- | --- | --- |
-| Separation across square-related shifts | Actual parity kernels cannot repeat inside the stated exponent blocks, even for exponentially wide menus of square-related shifts. | [Proof note](proofs/shifted-power-squareclass-separation.md) |
+| Separation across square-related shifts | Actual parity kernels are distinct across unbounded exponent ranges for the stated exponentially wide square-related menus. | [Proof note](proofs/shifted-power-squareclass-separation.md) |
 | Early-prime support criterion for `2^n+3` | Bounds on actual early ordinary witnesses and common Wieferich primes would give a positive natural density, including control above the period cutoff. Estimates remain open. | [Proof note](proofs/plus-three-exponential-support-density.md) |
 | Sparse divisors of shifted powers | Elementary restrictions on actual bounded-complexity divisors, including an effective subexponential cutoff and a unique moving-trinomial square exception. Unrestricted witnesses remain possible. | [Proof note](proofs/dyadic-sparse-exponential-divisors.md) |
 | Balanced dyadic products | Infinitely many ordinary-square-free rows with superlinear primitive-factor cutoffs on every divisor layer. Wieferich squares remain possible. | [Proof note](proofs/dyadic-balanced-products-ordinary-squarefree.md) |
