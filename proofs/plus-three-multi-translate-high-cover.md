@@ -113,3 +113,14 @@ $$
  \sum_p\max(h_p-1,0)\log p=O(X^{3/2}).
 $$
 No repeated prime exceeds $\exp(o(\sqrt X))$ by (5). Conversely, under Dedekind ERH, Hooley's positive density of primes with 2 a primitive root implies the left side is $\gg X\log X$: sum $(X/(p-1)-2)\log p$ over those primes up to $\sqrt X$, omitting 2 and 3. Thus simply applying a radical estimate to $\prod_{n\le X}(2^n+3)$ must first account for cross-row repetitions even if every individual term were squarefree. Neither other rows nor rank-two repetitions constrain a large prime that hits just one row.
+
+
+The same argument gives a total multiplicity bound as the early-hit menu grows. For each ordinary prime with multiple primitive hits in the prime menu, $\gcd(j,j')=1$ gives $-3\in\langle2\rangle\bmod p^2$. Set $D=pd$, and write $a\in[0,D)$ for its discrete logarithm. A hit satisfies $ja=kD+n$, $0<n<p$, and $\gcd(k,j)=1$ by primitivity. The reduced fraction $k/j$ lies below $a/D$ within $1/(jd)$. For $B\le j<2B$ distinct such fractions are separated by at least $1/(4B^2)$, and so there are at most $1+4B/d$ hits. The group of denominators $j<d$ contributes at most one by the determinant argument. Dyadically summing the rest gives $O(1+J/d)$ hits at this prime.
+
+For $U\le d<2U$, the integer-marker product used in (5) bounds the summed $\log p$ over possible primes by $O(U^{3/2})$, and $p>d$. The total surplus of primitive ordinary hit pairs over their count of distinct primes, across the menu and with $n<p$, is therefore
+$$
+ O\!\left(\sum_{\substack{U\le J\\ U\ {\rm dyadic}}}
+ \frac{J}{U}\frac{U^{3/2}}{\log(2U)}\right)
+ =O\!\left(\frac{J^{3/2}}{\log(2J)}\right).
+$$
+There is no upper prime cutoff in this estimate (duplicates require $d<J$); restricting to $p>Y$ also permits replacing the denominator by $\log(2Y)$. In a rectangle $n,n'\le X$ with $p>X$, a duplicate instead requires $pd<JX$; the rank-two lower bound $d\gg(\log p)^2$ makes all primes $p>CJX/(\log p)^2$ injective on that early rectangle. These are controls on duplicates, not upper bounds for the total number of early-hit primes.
