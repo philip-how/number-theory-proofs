@@ -9,7 +9,7 @@ with \(D_-,D_+\) squarefree and positive. In the biquadratic field
 \[
                            2(n-2)(n-1).
 \]
-The sole exception is (n=6), when the exact order is 20. The result is unconditional. Neither sign is assumed squarefree. The class order therefore cannot by itself distinguish an isolated Wieferich square from a squarefree row.
+The sole exception is \(n=6\), when the exact order is 20. The result is unconditional. Neither sign is assumed squarefree. The class order therefore cannot by itself distinguish an isolated Wieferich square from a squarefree row.
 
 ## Subfields and the possible orders
 
@@ -21,7 +21,7 @@ Put \(u=s_-\sqrt{-D_-}\), \(v=s_+\sqrt{D_+}\), and
 \]
 The two imaginary subfields have exactly the parity kernels of \(2^n-1\) and \(2^{2n}-1\), respectively. The [unconditional imaginary dyadic order theorem](dyadic-kernels-golden-layer-certificates.md#exact-imaginary-dyadic-order-for-the-minus-rows) gives their orders \(n-2\) and \(2n-2\), except that the first is 1 at \(n=6\). The displayed elements generate the selected subfield prime to the candidate exponents by their norms and odd traces. We treat \(n=6\) separately below.
 
-When \(n\) is even, put \(A=2^{n/2}\), \(m=n/2-1\), and \(\alpha_2=(A+1-v)/2\) in the real subfield. Its dyadic order is \(m\) by the [real dyadic class-order theorem](dyadic-class-order-certificates.md). When \(n\) is odd use \(\alpha_2=(1-v)/2\) of norm \(-2^{n-2}\), which shows that the real order divides \(n-2\).
+When \(n\) is even, put \(A=2^{n/2}\), \(m=n/2-1\), and \(\alpha_2=(A+1-v)/2\) in the real subfield. Its norm is \(2^m\), so the real dyadic order divides \(m\). The [exact real order](dyadic-class-order-certificates.md) is not needed here. When \(n\) is odd use \(\alpha_2=(1-v)/2\) of norm \(-2^{n-2}\), which shows that the real order divides \(n-2\).
 
 Fix one prime \(\mathfrak P\) above 2 in \(K\), and align the signs of \(u,v\) so that \(u\equiv-1\) and \(v\equiv1\bmod4\) at this prime. Each \(\alpha_i\) then selects the prime below \(\mathfrak P\) in its subfield: its reduction is zero whereas its conjugate's odd trace makes the other reduction a unit. Let \(L\) be the least common multiple of the three subfield orders. It equals \((n-2)(n-1)\) for even \(n\), and \(2(n-2)(n-1)\) for odd \(n\). The order of \(\mathfrak P\) is a multiple of \(L\) by norms down. It divides \(2L\): the three extended subfield norm ideals have product \((2)\mathfrak P^2\), and each raised to \(L\) is principal in \(K\).
 
@@ -29,13 +29,13 @@ Fix one prime \(\mathfrak P\) above 2 in \(K\), and align the signs of \(u,v\) s
 
 A generator of \(\mathfrak P^{2L}\) is the product of the appropriate powers of the \(\alpha_i\) divided by \(2^L\). For a quadratic element \(\alpha\) of positive norm \(w^2\), the identity \((\alpha+w)^2=\alpha(\operatorname{Tr}\alpha+2w)\) determines its square class whenever the displayed factors are nonzero. Thus \(\alpha_3\) is already a square in \(K\), because its trace plus twice the square root of its norm is \(1+2^n=v^2\).
 
-For odd \(n\), the exponents on \(\alpha_1,\alpha_2\) are \(L/(n-2)=2(n-1)\), which is even. The power \(2^L\) is also a square. The generator is therefore square, which forces \(\mathfrak P^L\) to be principal. Its order is \(L=2(n-2)(n-1)\).
+For odd \(n\), the exponents on \(\alpha_1,\alpha_2\) are \(L/(n-2)=2(n-1)\), which is even. The denominator \(2^L\) is also a square. The generator is therefore square, which forces \(\mathfrak P^L\) to be principal. Its order is \(L=2(n-2)(n-1)\).
 
 For even \(n\), the exponent on \(\alpha_1\) is \(n-1\), odd, and the exponent on \(\alpha_2\) is \(2(n-1)\), even. The square class of the generator is consequently that of \(\alpha_1\), namely \(A+1\) by the same norm identity. This class is not a square even up to a unit of \(K\), as follows.
 
 The only roots of unity in \(K\) are \(\pm1\). Indeed its imaginary quadratic subfields have radicands congruent to 1 modulo 8, so neither contains \(i\) or \(\sqrt{-3}\); the only other possible quartic cyclotomic field without those quadratic subfields would be cyclic, not biquadratic. For any unit \(\epsilon\), \(\epsilon/\bar\epsilon\) is a root of unity by Kronecker, since all of its conjugates have absolute value 1. If this ratio were \(-1\), then \(\epsilon^2\) would be a totally negative real unit. The real subfield has a [fundamental unit of norm \(-1\)](dyadic-squarefree-kernel-class-order.md), so its totally negative units are negative squares of units. This would put \(i\) in \(K\), impossible. Thus all units of \(K\) are real.
 
-If \(A+1\) were a square up to such a unit, an odd power of the real fundamental unit would give mixed signs in the real subfield. But the square of an element of this CM field, if real, is either totally positive or totally negative: the element is fixed or negated by conjugation. Thus the unit's exponent must be even and one of \(\pm(A+1)\) would have to be a square in \(K\). The squarefree core of \(A+1\) is a nontrivial proper divisor of \(D_-\), since \(A-1,A+1\) are coprime nonsquares for powers of two (Age4) other than (A=8), \(A\). The only square case follows from \((x-1)(x+1)=A\) and gives \(A=8\). The core is not supported on \(D_+\). Neither sign of this rational square class is among the three quadratic subfields of \(K\), so neither is a square there. Hence \(\mathfrak P^L\) is nonprincipal, and the order is \(2L=2(n-2)(n-1)\).
+If \(A+1\) were a square up to such a unit, an odd power of the real fundamental unit would give mixed signs in the real subfield. But the square of an element of this CM field, if real, is either totally positive or totally negative: the element is fixed or negated by conjugation. Thus the unit's exponent must be even and one of \(\pm(A+1)\) would have to be a square in \(K\). The squarefree core of \(A+1\) is a nontrivial proper divisor of \(D_-\), since \(A-1,A+1\) are coprime nonsquares for powers of two \(A\ge4\) other than \(A=8\). The only square case follows from \((x-1)(x+1)=A\) and gives \(A=8\). The core is not supported on \(D_+\). Neither sign of this rational square class is among the three quadratic subfields of \(K\), so neither is a square there. Hence \(\mathfrak P^L\) is nonprincipal, and the order is \(2L=2(n-2)(n-1)\).
 
 ## The small exception
 
