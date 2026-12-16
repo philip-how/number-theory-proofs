@@ -70,6 +70,23 @@ The proper-divisor proof uses the same Eisenstein argument at \(\ell\) on each s
 
 For distance from a **single power of two** no ineffective theorem is needed. For \(0<\epsilon<1\), large \(n\), and fixed odd \(c\) with \(v_\ell(c)=1\), a proper divisor \(D\ge2^{\epsilon n}\) of \(2^n+c\) cannot satisfy \(D=2^a+u\) with \(|u|\le2^{\epsilon^2 n/32}\). Indeed \(a\ge\epsilon n-1\), \(a<n\) by properness, and in \(n=ka+r\), \(0\le r<a\), one has \(1\le k\le2/\epsilon\). For \(r\le a/2\), \(D\mid2^r(-u)^k+c\). Its magnitude is less than \(D\), so it vanishes. The \(\ell\)-valuation excludes \(k\ge2\); for \(k=1\), oddness of \(c\) forces \(r=0,u=c\), giving \(D\) equal to the whole target. For \(r>a/2\), multiply the congruence by \(2^{a-r}\) to obtain \(D\mid(-u)^{k+1}+c2^{a-r}\). Again the magnitude is less than \(D\), but vanishing contradicts the \(\ell\)-valuation because \(k+1\ge2\).
 
+### An effective block-grid exclusion below exponential size
+
+A resultant gives an effective version for divisors represented in a common power-of-two radix, and works when \(\log D=o(n)\). Fix an odd shift \(c\) with \(v_\ell(c)=1\) at some odd prime. Write \(m\le n\), \(n=qm+r\), \(0\le r<m\), and suppose a polynomial \(A\in\mathbb Z[T]\) has degree \(d\ge1\), coefficient bound \(M\ge1\), and \(D=A(2^m)>0\). Assume \(M\le 2^{m-2}\). Then \(D\ge2^{dm-1}\). There cannot be a proper divisor \(D\mid2^n+c\) whenever
+\[
+ (q+1)\left(\log_2 M+\tfrac12\log_2(d+1)\right)
+       +d\log_2(1+|c|)<\tfrac12 d m-1 .
+\]
+Choose \(B(T)=2^r T^q+c\) when \(r\le m/2\), and \(B(T)=T^{q+1}+c2^{m-r}\) otherwise. In either case \(B(2^m)\) is the target times a power of two. Hence \(D\mid\operatorname{Res}(A,B)\) by the integral resultant identity. By Hadamard on the Sylvester rows,
+\[
+ |\operatorname{Res}(A,B)|
+ \le \bigl(\sqrt{d+1}\,M\bigr)^{q+1}
+       (1+|c|)^d 2^{dm/2} < D .
+\]
+Therefore the resultant is zero. Since \(B\) is Eisenstein at \(\ell\) and primitive over \(\mathbb Z[1/2]\), it divides \(A\) over that localization. Its value then forces the whole odd target to divide \(D\), a contradiction.
+
+For example, at bounded degree and bounded coefficients this already excludes such divisors on a radix spacing \(m\) larger than a suitable constant times \(\sqrt n\). More generally it applies when the coefficients are exponentially small in \(m^2/n\), with the exact displayed condition avoiding any fixed-degree requirement. It handles two blocks separated by \(m\), or any number of short binary blocks whose starting positions lie on that grid. Arbitrarily positioned blocks are covered only by the preceding ineffective moving-coefficient result and in its exponential-size range.
+
 ## Scope
 
 These exclusions are ineffective as stated. They place a lower bound tending to infinity on the binary complexity of the stated exponentially large proper divisors and square roots. They do not bound a generic square divisor, do not eliminate squares of subexponential size, and in particular do not settle either fixed-shift squarefreeness question. A related minimal-coset use of the same gcd theorem for a different sparse-multiple problem appears in [this Collatz note](https://rstation.ai/r/collatz/posts/37).
