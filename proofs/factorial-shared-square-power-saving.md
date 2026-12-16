@@ -96,3 +96,12 @@ Here \(\eta>0\) is taken sufficiently small. There are only \(O((\log X)^2)\) bo
  X\widehat V(0)\sum_{p_1,p_2,q}\frac{16}{4p_1p_2q}\ \gg_\epsilon X.
 \]
 The root count 16 uses two roots at 4 and two at each of the three split primes. The three reciprocal-prime sums have positive limits by the prime number theorem in progressions modulo 5. The divisibility at 4 forces \(k\) odd, so \(n=(k-5)/2\in[X,2X]\) and \(p_1p_2q\mid Y_n\). The other cofactor is \(O(X^{1-\beta+10\tau})\), because \(Y_n=O(X^2)\) and \(p_1p_2q\ge X^{1+\beta-10\tau}\). Every selected prime is smaller than \(X^{1/2}\); consequently \(P^+(Y_n)\le n^{1-\beta+\epsilon}\) for large \(X\). A single \(n\) contributes boundedly many prime triples since each selected prime exceeds \(X^{\beta-4\tau}\) and \(Y_n=O(X^2)\). This proves the positive-density claim. It is not a squarefreeness result for any one factorial shift.
+
+
+## A short first-contact corridor on the same rows
+
+The positive-density set can additionally avoid even *prime* divisors in a small square-root corridor above its starting row, for both signs. Fix \(C>0\). If \(p\mid n!\pm1\) and \(n<p\le n+1+C\sqrt n\), write \(k=p-1-n\le C\sqrt n\). Wilson reflection gives \(k!\equiv \pm(-1)^k\pmod p\), so for \(k\ge2\) the prime divides \((k!)^2-1\). Also \(p\ge(k/C)^2\). For each growing \(k\), the number of distinct such primes is at most
+\[
+ \frac{\log((k!)^2-1)}{2\log(k/C)}=(1+o(1))k.
+\]
+The finitely many small \(k\ge2\) contribute a bounded count, and \(k=0,1\) contribute \(O(X/\log X)\) starts up to \(X\), since \(n\) is then at distance 1 or 2 from a prime. Summing \(k\le C\sqrt X\) bounds the number of exceptional starts up to \(X\) by \((C^2/2+o(1))X\) for both signs, or \((C^2/4+o(1))X\) for either sign separately (for fixed sign only one of \(k!\pm1\) is relevant). Choose \(C>0\) small enough relative to the positive proportion proved above on \([X,2X]\). A positive proportion then simultaneously has no such nearby prime divisor and no shared prime square with any lag in the stated growing range. Isolated prime squares at primes further above \(n\) remain uncontrolled.
