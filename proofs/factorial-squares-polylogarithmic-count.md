@@ -129,3 +129,35 @@ Gallagher's estimate sums these zeros over all primitive characters of conductor
 The preceding common-class Gram argument applies to this range without a power-dependent constant. In each window $H=\lfloor\delta_0N/\log(2N)\rfloor$, all shifts, cofactors, and the factors $m_i$ cost $O(\log X)=o(N)$ in the logarithmic heights and omitted prime-power mass. The agreeing and disagreeing weights are still bounded by half the total plus $O(H\log N+\log X)$; take the absolute window constant $\delta_0$ small. The split prime 2 then bounds the number of representatives by $O(\log N)$ per class per window as before. The nonvanishing arguments compare an $\exp(-\Omega(N\log N))$ error with a rational spacing at least $X^{-1/2}$, or compare $\exp(\Omega(N\log N))$ to $\exp(O(H\log N+\log X))$ in the irrational case. A normalized label can repeat at most $1+\log X/\log N$ times, because distinct indices at distance $h$ have factorial ratio at least $N^h$. The $O(\log N)$ windows and this multiplicity cost only a fixed power of $\log N$, proving the count.
 
 This is a frequency bound on **very small residual kernels**. It does not rule out an isolated prime square far below the square root of a factorial.
+
+## An explicit exponent from Burgess packing
+
+Let \(L_N=(\log N)^2/\log\log N\). For fixed \(a,b\ge0\) and every \(\epsilon>0\), the number of triples in
+\[
+ N\le n\le 2N,\qquad
+ 0<|A|\le\exp(aL_N),\qquad
+ 1\le D\le\exp(bL_N),\qquad D\ \text{squarefree},\qquad n!+A=D Y^2
+\]
+is \(O_{a,b,\epsilon}(N^{(a+b)/2+\epsilon})\). In the fixed-shift case one may use \(a=0\) in the exponent: multiplying the shift cutoff by any fixed constant does not change the proof. In particular, for every fixed \(b<2\), almost all factorials with a given nonzero shift have parity kernel larger than \(\exp(bL_N)\). For **any fixed polynomial bounds** on both \(|A|\) and \(D\), the number of triples is \(O((\log N)^2)\), with constant depending on the two bounds' exponents.
+
+Here is a different bound for the number of common classes in the preceding proof. Take \(y=\lfloor N/(\log N)^3\rfloor\) and let \(Q\) be the product of the two cutoffs. For \(p\le y\) the factorial valuation exceeds the shift valuation by at least three, uniformly: for \(p\le\sqrt{N}\) the factorial has at least \(\lfloor\sqrt{N}\rfloor\) powers of \(p\), and for \(\sqrt N<p\le y\) it has at least \(\lfloor(\log N)^3\rfloor\) powers, while \(v_p(A)\le O(\log N)\) there. Hence each signed squarefree core \(S\) of \(AD\) is \(1\bmod8\), all primes dividing \(|S|\) exceed \(y\), and the primitive quadratic character \(\chi_S\) is one on every \(y\)-smooth positive integer. The principal character for \(S=1\) is included.
+
+Let \(\mathcal B\) be the set of such classes actually occurring, \(B=|\mathcal B|\), and \(M=\lfloor Q^{1/2+\delta}\rfloor\) for a fixed small \(\delta>0\). For distinct classes \(S_i,S_j\), with \(g=\gcd(|S_i|,|S_j|)\), the product character is \(\chi_q(n)\mathbf1_{(n,g)=1}\), where \(\chi_q\) is nonprincipal primitive of odd squarefree conductor \(q=|S_i S_j|/g^2\le Q^2\). The sign of its discriminant is the sign of \(S_iS_j\). This also covers a prime common to both \(g\) and the test integer; it contributes a zero, not a unit value. Inclusion–exclusion and [Burgess's squarefree-conductor bound](https://doi.org/10.1112/plms/s3-13.1.524) give, for fixed \(r\ge2\),
+\[
+ \left|\sum_{m\le M}\chi_{S_i}(m)\chi_{S_j}(m)\right|
+ \ll_{r,\nu} M^{1-1/r}Q^{(r+1)/(2r^2)+2\nu}
+      \prod_{p\mid g}(1+p^{-1+1/r}).
+\]
+Indeed the term for \(d\mid g\) is \(\mu(d)\chi_q(d)\sum_{k\le M/d}\chi_q(k)\). The product is \(1+o(1)\), since its log is at most \(y^{-1+1/r}\log Q/\log y\). Choose \(r>1/\delta\) and then \(\nu>0\) sufficiently small. The bound is \(O_\delta(MQ^{-\gamma_\delta})\) for some \(\gamma_\delta>0\).
+
+The squared sum of all \(B\) characters is \(B^2\) at each of the \(\Psi(M,y)\) smooth integers. On summing over all integers through \(M\), diagonal terms contribute at most \(MB\); the remaining terms are bounded in absolute value by \(O_\delta(MQ^{-\gamma_\delta}B^2)\). Thus
+\[
+ \Psi(M,y)B^2\le MB+O_\delta(MQ^{-\gamma_\delta}B^2).
+\]
+For a fixed positive \(a+b\), [Hildebrand's smooth-number estimate](https://doi.org/10.1016/0022-314X(86)90013-2) gives \(\Psi(M,y)\sim M\rho(u)\) with \(u=\log M/\log y\), and the Dickman–de Bruijn estimate \(-\log\rho(u)=(1+o(1))u\log u\) gives
+\[
+ M/\Psi(M,y)=N^{(1/2+\delta)(a+b)+o(1)}=Q^{o(1)}.
+\]
+The required smooth-number range holds because \(\log y\asymp\log N\) exceeds every fixed power of \(\log\log M\). Absorb the off-diagonal error, then take \(\delta\) small relative to \(\epsilon\). For polynomial cutoffs, \(u\) stays bounded, giving \(B=O(1)\); the case of bounded \(Q\) follows directly. If \(M<y\), every test integer is smooth.
+
+Finally use the preceding common-class Gram argument. In the superpolynomial range its height costs are \(O(\log Q)=o(N)\), and the number of labels with one normalized value \(n!/A\) is at most \(1+\log Q/\log N\). The resulting fixed power of \(\log N\) fits inside the arbitrary \(\epsilon\). In the polynomial range that multiplicity is bounded and the per-class count is \(O((\log N)^2)\). This still excludes only near-root square divisors; an isolated square with a much larger cofactor is not counted.
