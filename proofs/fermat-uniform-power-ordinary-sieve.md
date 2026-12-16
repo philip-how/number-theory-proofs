@@ -37,3 +37,16 @@ For the first range use \(u^{1+\sigma}\le X^{(1+\sigma)/2}\); for the second use
 The finite residue model has independent prime-adic valuation coordinates, and exclusion of divisibility by a modulus is decreasing in those coordinates. Harris's inequality bounds simultaneous ordinary and Wieferich survival below by the Wieferich-only survival probability times the ordinary product \(\prod_p(1-1/(p\operatorname{rad}(d_p)))>0\), with a uniform bound by the reciprocal tail. Thus the ordinary natural density is positive.
 
 The [Davenport–Erdős theorem on sets of multiples](https://www.renyi.hu/~p_erdos/1936-04.pdf) identifies the logarithmic density of either survivor set with the limit of its finite model densities and with its upper natural density (the bad multiples have **lower** natural density equal to their logarithmic density). The relative statement on odd \(j\) follows by adding modulus 2 to the deleted set and doubling complement densities. The same inequality applied across colors gives positivity for any finite family of seeds exactly when the Wieferich-core survivor density is positive for each seed. Nothing here proves that latter condition for any one seed.
+
+## High dyadic colors and large odd ranks
+
+For the all-powers ordinary sieve, the relative natural density of odd parameters lost in all colors \(s\ge S\) is at most \(O(2^{-S}\log(S+2))\). The same estimate holds for any subfamily of these colors. In particular it is uniform even when \(k\) is allowed to depend on \(j\).
+
+For a fixed full order \(u\), every prime of that order divides \(2^u-1\) and is \(1\bmod u\), so there are \(O(u/\log(2u))\) candidates. Those above \(u^2\) contribute \(O(1/(u\log(2u)))\) to their reciprocal sum. For the remainder, in \(2^i u<p\le 2^{i+1}u\) Brun–Titchmarsh bounds the reciprocal contribution by \(O(1/(i\varphi(u)))\) for \(i\ge1\), and the initial interval is elementary. Thus the reciprocal sum for an exact order is \(O(\log\log(3u)/\varphi(u))\). Set \(u=2^{s+1}d\), \(d\) odd, and divide by \(\operatorname{rad}(d)\). Both sums over \(d\) with or without the factor \(\log\log(3d)\) converge, since \(\sum_{d\ {\rm odd}}d^\eta/(\operatorname{rad}(d)\varphi(d))\) converges for \(0<\eta<1\). Use \(\varphi(u)=2^s\varphi(d)\) and sum over \(s\ge S\).
+
+If only odd ranks \(d>D\) are charged, the estimate improves to
+\[
+ O(2^{-S}\log(S+2))\,
+ D^{-1}\exp\!\left((2\sqrt2+o(1))\sqrt{\log D/\log\log D}\right).
+\]
+Indeed \(\sum_{d\ {\rm odd}}d^{1-\sigma}/(\operatorname{rad}(d)\varphi(d))\) has Euler product \(\prod_{\ell\ {\rm odd}}(1+1/[(\ell-1)(\ell^\sigma-1)])\). Its logarithm is asymptotic to \(1/(\sigma\log(1/\sigma))\) by the same split used for \(A(\sigma)\). Bounding each dyadic rank interval using this series and choosing \(\sigma=\sqrt{2/(\log D\log\log D)}\) gives the sharper rank tail; the \(\log\log(3d)\) factors are absorbed in the \(o(1)\). This estimate is still only for ordinary primes, since it crucially uses the extra factor \(p\) in each forbidden modulus.
