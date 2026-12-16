@@ -39,6 +39,7 @@ Proofs, LaTeX sources, and Lean formalizations collected in December 2026.
 
 | Result | What it proves | Files |
 | --- | --- | --- |
+| Growing Fermat rank heights and cofactor characters | Compresses the small-cofactor exclusion progression for growing pure ranks, and excludes unbounded cubic, quartic, octic and sixteenth-power cofactor shapes. Does not clear a whole ray. | [Proof note](proofs/fermat-growing-height-cofactor-exclusions.md) |
 | Sharp smooth-core sieve | A sharp smoothness threshold gives positive natural-density avoidance even for families with divergent reciprocal sum. Applied to Fermat ranks, it leaves cores with relatively large prime factors. | [Proof note](proofs/fermat-sharp-smooth-core-threshold.md) |
 | CRT projection for fixed `+3` | A thin exponent family separates smooth and rough order components, proving a growing all-square cutoff and eventual exclusion of every fixed prime. | [Proof note](proofs/plus-three-smooth-rough-crt-projection.md) |
 | Uniform ordinary-square sieve on Fermat powers | Across every exponent power `j^k` and any family of squarefree seeds, the ordinary-prime tail is `P^(−1/2+o(1))`; exact logarithmic positivity reduces to the Wieferich cores. | [Proof note](proofs/fermat-uniform-power-ordinary-sieve.md) |
