@@ -71,3 +71,39 @@ Since \(U_{d-1}\) is even, the squared factor is rational with denominators supp
  |t|\le c_d\, n^{2/(d+2)}/(\log(2n))^{6/(d+2)}
 \]
 with sufficiently small \(c_d>0\). These explicit polynomial offsets reach order \(n^{2d/(d+2)}/(\log(2n))^{6d/(d+2)}\), whose power tends to 2. They are sparse offsets, not an entire interval.
+
+## Higher odd degrees for actual squares, without demanding higher divisor powers
+
+Suppose \(Q^2\mid 2^n+3\) and write \(J=(2^n+3)/Q^2\). Fix any odd \(d\ge3\). The integers \(Q,J\) are units modulo 3, so there is a unique \(\varepsilon\in\{-1,1\}\) for which \(B=\varepsilon J-Q^{d-2}\) is divisible by 3. With \(C=3\varepsilon\), set
+\[
+ P(T)=T^d+BT^2-C,\qquad E_d=d^d C^{d-2}-4(d-2)^{d-2}B^d .
+\]
+Then \(P\) is 3-Eisenstein and \(P(Q)=\varepsilon 2^n\). Its field \(K\) has degree \(d\). The parity kernel of \(E_d\) away from primes dividing \(2d(d-2)C\) is \(\gg_d n^2/(\log(2n))^{2d}\), uniformly in \(Q\). In contrast to the preceding \(m\)-th-degree construction, this statement requires only a square divisor in every degree.
+
+For large \(|B|\), Rouché on a circle of radius \(K_d|B|^{-1/2}\), taking a fixed large \(K_d\), gives exactly two roots of that magnitude or smaller. For bounded \(|B|\) all roots are bounded. In the range \(Q\le \eta 2^{n/d}\) for small fixed \(\eta>0\), one has \(|B|\ge J/2\) since \(Q^d\le\eta^d 2^n\). The ratio \((Q-\alpha_1)/(Q-\alpha_2)\) for the two small roots thus differs from 1 by \(O_d(2^{-n/2})\); in the complementary range the bounded pair gives \(O_d(2^{-n/d})\). These are distinct roots in characteristic zero. The ratio is a ratio of conjugates of a unit supported at the primes above 2, and the heights are \(O_d(n)\). The reduced lattice and logarithmic-form argument already used above yields \(n\ll_d h_K R_K\log(2n)\).
+
+The nonzero critical roots satisfy \(u^{d-2}=-2B/d\) and \(P(u)=(d-2)Bu^2/d-C\). Since \(d-2\) is odd, the squares of the critical roots run through all roots of \(Y^{d-2}=4B^2/d^2\). This gives \(\operatorname{Disc}(P)=\pm C E_d\) by the resultant, with the formula extending also to \(B=0\). Away from \(2d(d-2)C\), a multiple root \(u\) must satisfy both the stated \((d-2)\)-power relation and \(u^2=dC/((d-2)B)\). These two coprime powers determine at most one \(u\) over the algebraic closure, so that root is rational over the residue field. It is exactly double because the corresponding critical root is simple and the residue characteristic is odd. As before, the ramified part is at most a tame quadratic, and the field discriminant exponent is the parity of the polynomial one. At the fixed excluded primes the field discriminant exponents are bounded. Apply the class number and regulator estimate as above.
+
+## A quadratic constraint for polynomial-size prime square witnesses
+
+More generally, let \(x\) be any positive divisor of \(2^n+3\) with at most a fixed number of distinct prime factors. Put
+\[
+ B=\frac{2^n+3}{x}-x,\qquad D=\operatorname{sf}(B^2+12).
+\]
+For all large \(n\),
+\[
+ n\ll \sqrt D\,\log(2D)\,\log(2n)\prod_{p\mid x}\log(2p).
+\]
+In particular, if \(p^2\mid2^n+3\) and \(p\le n^A\), this gives \(D\gg_A n^2/\log^6(2n)\) independently for each of \(x=p,p^2\).
+
+Take \(\alpha\) a smaller-modulus root of \(T^2+BT-3\), and \(\beta=x-\alpha\). Then \(\operatorname N_{\mathbb Q(\alpha)/\mathbb Q}\beta=2^n\) and \(|\beta/x-1|\ll2^{-n/2}\). Indeed \(|\alpha|\le\sqrt3\), and when \(x\le\eta 2^{n/2}\) one has \(B\gg2^n/x\), giving the sharper \(|\alpha|/x\ll2^{-n}\). The quadratic splits only if \(|B|=2\); then its two integer roots differ by four and the two positive shifts of \(x\) are powers of 2 differing by four. They must be 4 and 8, so \(n=5\).
+
+Apply the same logarithmic-form method to \(\beta/x\), keeping the dyadic \(S\)-unit basis for \(\beta\) and including each rational prime dividing \(x\) as one separate generator. The product of the extra heights is \(O(\prod_{p\mid x}\log(2p))\); all exponents are \(O(n)\). There is no enlargement of the dyadic lattice required. The discriminant of the quadratic field is at most \(4D\), giving the conclusion.
+
+## Optional conditional logarithmic improvement
+
+Assume GRH for the Dedekind zeta functions of the fields in question and for the rational zeta function. In fixed degree \(d\), one has
+\[
+ h_KR_K\ll_d \sqrt{|D_K|}\bigl(\log\log(9|D_K|)\bigr)^{d-1}.
+\]
+For completeness, let \(\kappa_K=\operatorname{Res}_{s=1}\zeta_K(s)\). By the [prime ideal estimate of Grenié and Molteni](https://sites.unimi.it/molteni/research/papers-pdf/33-molteni-Explicit_versions_of_the_prime_ideal_theorem_for_Dedekind_zeta_functions_under_GRH.pdf), \(|\psi_K(t)-\psi_{\mathbb Q}(t)|\ll_d\sqrt t\log t(\log |D_K|+\log t)\). Expand \(\log(\zeta_K(s)/\zeta(s))\) for \(s>1\) and partial-sum the prime-power terms above \(y=(\log(9|D_K|))^4\). Their total stays \(O_d(1)\) as \(s\downarrow1\): integrate the bound on the Chebyshev-function difference against the derivative of \(1/(t\log t)\), and include the lower endpoint. The higher prime powers below \(y\) contribute \(O_d(1)\), and the first-prime coefficients are at most \(d-1\). Thus \(\log\kappa_K\le(d-1)\log\log y+O_d(1)\); the analytic class-number formula gives the displayed estimate. For example, the higher odd-degree parity-kernel bound improves conditionally to \(n^2/((\log(2n))^2(\log\log(9n))^{2d-2})\). This changes logarithms only and does not exclude general singleton square hits.
