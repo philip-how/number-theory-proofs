@@ -51,3 +51,24 @@ The threshold in all fifth-power conclusions above can be increased to
  \nu_5=\frac{\exp(4/5)}{(103/256)\cdot4}=1.3828\ldots .
 \]
 Average the \(m-1\) nontrivial characters \(\chi^j\) of the same prime-degree Kummer extension. They have the same conductor, and each smoothed sum satisfies the same subconvex bound. At an unramified ideal their average is 1 if \(\chi=1\) and \(-1/(m-1)\) otherwise, and at a ramified ideal the average is zero. A smooth ideal still contributes 1. The union bound, now without requiring uniqueness of the large prime factor, gives weighted rough proportion **at most** \(\log u+o(1)\) by the same ideal counting and Mertens estimate. Thus the averaged lower bound stays positive whenever \(\log u<1-1/m\). Taking \(u\) up to \(\exp(1-1/m)\) gives the displayed improvement for \(m=5\); it leaves the cubic threshold unchanged.
+
+## Seventh and ninth powers: a two-prime correction
+
+The same exclusion and reflected/cofactor-signature conclusions hold for \(m=7\) with admissible exponent \(1.00601017\ldots\), and for \(m=9\) with \(1.03559\ldots\): as before subtract any fixed positive margin from the exponent. Here \(\operatorname{rad}_m\) uses divisibility of valuations by \(m\), also when \(m=9\).
+
+For both exponents the fixed base \(\mathbb Q(\zeta_m)\) has degree six. The Kummer character has exact order \(m\): the valuation at the witness prime is two (one in the reflected or cross version), coprime to \(m\). Thus every nontrivial power of the character is nonprincipal and has conductor at most the original conductor. Use their average as above. The factorial congruence itself makes \(A\) an \(m\)-th power at every rational prime up to the cutoff outside the fixed support, so it works at nonsplit primes even for the composite exponent \(m=9\).
+
+For \(2<u<3\) one can improve the lower bound on the weighted smooth ideal proportion to
+\[
+ 1-\log u+\int_2^u\frac{\log(t-1)}t\,dt+o(1).
+\]
+An ideal in a fixed smooth test of size \(X\) has at most two distinct prime ideal divisors of norm greater than \(Y=X^{1/u}\). Inclusion–exclusion gives the \(\log u\) term as before and adds the pairs with product norm at most \(X\). In detail, for a fixed field ideal-count error \(O(T^{1-\kappa})\) with \(\kappa>0\), the summed pair error in counting ideals at \(X/(\mathrm N\mathfrak p\,\mathrm N\mathfrak q)\), up to the fixed support of the smoothing, is
+\[
+ \ll X^{1-\kappa}\sum_{\mathrm N\mathfrak p>Y}
+  (\mathrm N\mathfrak p)^{\kappa-1}
+  \sum_{Y<\mathrm N\mathfrak q\ll X/\mathrm N\mathfrak p}
+  (\mathrm N\mathfrak q)^{\kappa-1}=O(X/\log X).
+\]
+This uses the fixed-field prime ideal count and \(\log Y\asymp\log X\), and includes the product boundary. In the main term the reciprocal prime measures on the scaled log norms tend to \(ds/s\) by Mertens; the limiting triangle \(s,t\ge1,\ s+t\le u\) has boundary of measure zero, so a fixed multiplicative smoothing cutoff does not affect the limit. Removing the diagonal and taking unordered pairs gives half the triangle integral of \(ds\,dt/(st)\). Its derivative in \(u\) is \(\log(u-1)/u\), and it vanishes at \(u=2\).
+
+The averaged character has positive weighted mass if this smooth proportion exceeds \(1/m\). Using \(\log(1+s)\ge s-s^2/2\) in the integral gives a lower bound above \(0.14510>1/7\) at \(u=17/7\), and above \(0.12537>1/9\) at \(u=5/2\). Dividing these choices of \(u\) by \(6(103/256)\) gives the two stated admissible exponents. At the conductor stage one can apply the smoothed bound directly at \(X=n^u\) (or the corresponding power of the reflected cutoff), using the strict margin in the prime-support hypothesis.
