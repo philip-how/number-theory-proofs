@@ -110,3 +110,10 @@ Neither comparison has the exact factorial recurrence. Indeed if a positive inte
  w_{n+1}/w_n=n+1+O(n2^{-n/4})=n+1
 \]
 eventually. Then \(w_n/n!\) would eventually be constant, and proximity forces that constant to be one.
+
+
+The same analytic argument gives a tradeoff between the factorial divisor and the range of exactly matched local units. For fixed \(0<\alpha,\gamma<1\) and \(\rho\ge0\), put \(m=\lfloor\alpha n\rfloor\), \(z=n^\gamma\), and \(k_n=\lfloor\rho\log n\rfloor+\lfloor\sqrt{\log n}\rfloor\) in the definition of \(D\) in §5. By Legendre's formula and prime Mertens,
+\[
+ \frac{\log D}{\log(n!)}=\alpha+(1-\alpha)\gamma+\rho+o(1).
+\]
+Each prime-power factor still has size \(X^{o(1)}\). Whenever the expression on the right without \(o(1)\) is below the fixed ultrasmooth exponent allowed by Mangerel, both opposite behaviors follow with these parameters (using shifts \(|c|\le\min(m,n/3)\)). In the nonsquarefree comparison, choose the exact-depth coefficient small enough that the logarithmic CRT modulus remains below \(\log L\). In particular one can match the true factorial valuations and growing precision of their normalized units all the way to a polynomial range \(p\le n^\gamma\), along with a growing depth of congruence at every \(p\le n\), without determining the fixed-shift squarefreeness behavior.
