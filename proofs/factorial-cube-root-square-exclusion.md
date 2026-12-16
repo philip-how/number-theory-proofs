@@ -64,3 +64,14 @@ For completeness, checked abc eliminates every fixed reducible case. If all irre
  \qquad \deg U<\deg F_2,\quad\deg V<\deg F_1 .
 \]
 The two product terms have the same degree \(D<\deg P_B\), and \(\deg U+\deg V=2D-\deg P_B\le D-1\). At the integer \(x\), the radical of \(F_1(x)F_2(x)\) has log size \(O(n)\), since their product is a constant times \(n!\). The other factors contribute at most \((D-1)\log x+O(1)\) to the log radical. The gcd in the resulting signed abc triple divides the fixed \(R\), and its logarithmic height is \(D\log x+O(1)\). Since \(\log x\asymp n\log n\), checked abc with a fixed sufficiently small exponent increment rules it out.
+
+
+### Explicit cube-root constant and an unconditional higher-power case
+
+In the cubic proof one may use \(K_0=162^2=26244\) for the inert-prime bound \(\ell\le K_0|\Delta_K|\). In the ramified case \(M\le162f\) and an integral basis \(1,\omega\) has \(|\sigma\omega|\le\sqrt{|\Delta_E|}\); lifting each coefficient with absolute value at most \(M/2\) gives \(|N\alpha|\le M^2|\Delta_E|\). The cyclic and unramified cases fit the same constant. At scale \(a/b\), take the cube-root window coefficient
+\[
+ C=\frac1{5b}\,(32K_0|ab^2c|)^{-1/3}.
+\]
+The mean-value bound is \(|B|\le 5bC n^{1/3}\) for sufficiently large \(n\); hence \(|\Delta_B|\le n/(4K_0)\) eventually. The Hensel argument applies with the resulting \(\ell\le n/4\).
+
+For the higher-power theorem, if \(C_0=ab^r c\) has a prime divisor \(\ell\) of valuation exactly one, the fixed reducible cases are eventually impossible even without abc. When \(\ell\mid B\), \(P_B\) is Eisenstein. Otherwise its Newton polygon at \(\ell\) has slopes \(-1/r\) with length \(r\) and \(0\) with length 1. The ramification index of a field containing a root of valuation \(1/r\) is divisible by \(r\). Thus the local degree-\(r\) block is irreducible and every globally reducible \(P_B\) factors as a linear polynomial times a degree-\(r\) irreducible polynomial. For a transitive permutation group of degree \(r\), if \(F\) counts fixed points of a uniform element, then \(\mathbb EF=1\), \(\mathbb E[F(F-1)]\ge1\) from the action on ordered distinct pairs, and \(F(F-1)\le r(F-1)_+\). Hence the derangement proportion is at least \(1/r\). Fixed-field Chebotarev at those derangement primes forces the linear factor at \(x\) to carry at least \((1/r+o(1))n\log n\) of the factorial's logarithmic valuation, whereas its own log size is \((1/(r+1)+o(1))n\log n\). This contradiction removes the fixed menu in this case.
