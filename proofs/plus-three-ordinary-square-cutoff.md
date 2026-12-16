@@ -9,7 +9,7 @@ For \(p\ge5\) put \(d_p=\operatorname{ord}_p(2)\); call \(p\) **ordinary** if \(
  S=\prod_{q\ {\rm prime}}\left(1-\frac{q}{q^3-1}\right),
  \qquad 0.88127<\rho<0.88287 .
 \]
-In particular the lower density is positive at \(c=1.60\). Moreover, for any \(Y\to\infty\) with \(Y=o(X\log X)\), the fraction of \(n\le X\) avoiding all ordinary square factors with \(p\le Y\) tends to \(\rho\). Neither assertion handles common Wieferich primes or ordinary squares above the specified cutoff.
+In particular the lower density is positive at \(c=1.60\); the CRT refinement below improves this to \(c=1.616\). Moreover, for any \(Y\to\infty\) with \(Y=o(X\log X)\), the fraction of \(n\le X\) avoiding all ordinary square factors with \(p\le Y\) tends to \(\rho\). Neither assertion handles common Wieferich primes or ordinary squares above the specified cutoff.
 
 ## Finite congruences and the profinite probability
 
@@ -162,9 +162,9 @@ def deletion_ratio(L, t):
     if k == 0:
         Q0, Q1 = Fraction(103,112), Fraction(1,2)
     else:
-        w = {1:Fraction(1,2), 2:Fraction(1,8)}.get(k, 0)
+        w = {1:Fraction(1,2), 2:Fraction(1,8)}.get(k, Fraction(0))
         z = Fraction(9,112) if k == 1 else Fraction(1,7 * 2**(2*k-2))
-        Q0, Q1 = z+(w if t%2 == 0 else 0), w if t%2 == 1 else 0
+        Q0, Q1 = z+(w if t%2 == 0 else Fraction(0)), w if t%2 == 1 else Fraction(0)
     result = (gate(3,j)*Q0 if j else Q1/2+Fraction(5,13)*Q0)*Fraction(7*26,5*23)
     for q, k in e.items():
         result *= gate(q,k)*Fraction(q**3-1,q**3-q-1)
