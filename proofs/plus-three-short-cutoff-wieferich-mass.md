@@ -110,3 +110,17 @@ for w, cap, d in weights:
 else:
     raise AssertionError("insufficient capacity")
 ~~~
+
+## A finite dependency core for other fixed shifts
+
+For a general fixed squarefree integer shift \(c\), prime 2 is inactive for \(n\ge2\). For each odd square-witness prime, the hit class has period \(p d_p\) if \(p\) is ordinary and \(d_p\) if it is Wieferich; here \(d_p=\operatorname{ord}_p(2)\). In any finite collection, keep all the Wieferich classes and the ordinary classes reachable from prime factors of their periods by descending edges \(p\longrightarrow q\) for prime divisors \(q\mid d_p\). This core is a cover if and only if the original collection is a cover.
+
+To see this, delete the remaining ordinary primes in decreasing order. A prime \(p\) being deleted divides no remaining period other than its own: smaller ordinary primes have smaller tame moduli, and any dependence from a kept class would place \(p\) in the core. Thus any survivor of the other classes can freely choose its \(p\)-coordinate to avoid the deleted ordinary class. In density form, adding such a class loses at most a factor \(1-1/p\) from the surviving fraction.
+
+For example, if all the Wieferich classes under consideration come from 1093 and 3511, their periods are 364 and 1755. The closure contains only the possible ordinary primes \(3,5,7,13\) (apart from inactive 2). Even allowing every such class, their period reciprocals sum to
+\[
+ 1/6+1/20+1/21+1/156+1/364+1/1755<0.275.
+\]
+Hence this finite system cannot cover, for any squarefree \(c\). The finite statement also applies to every prime collection below the reported \(2^{64}\) search bound.
+
+If the set of relevant Wieferich primes is finite and its core leaves positive periodic density, then a positive fraction of actual rows avoid **all** square witnesses through any \(Y\to\infty\) with \(Y=o(X\log X)\). Indeed, appending ordinary primes up to \(U\) in ascending order gives finite-screen density \(\gg_c 1/\log U\). On \(P\le p<2P\) the count with \(d_p\le T\) is \(O(\min(T^2,P)/\log P)\), since the small-order primes divide \(\prod_{e\le T}(2^e-1)\). Partial summation bounds the tail of the ordinary hit densities \(\sum_{p>U}1/(p d_p)\) by \(O(U^{-1/2}/\log U)\), smaller than that finite-screen lower bound for large \(U\). Actual row counts introduce only \(O(\pi(Y))=o(X)\) extra errors. Finiteness of the relevant Wieferich set is not asserted here.
