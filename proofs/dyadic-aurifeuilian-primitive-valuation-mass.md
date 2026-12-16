@@ -15,3 +15,24 @@ Set η=1−1/M, a=Q_M, b=2−Q_M, w_v=c_v on active places, zero elsewhere. Both
 Write H=log|B_s| and W=Σ n_v w_v=(1/2)log U_M(F_s). If W<H/2, then Q_M W≤(1−1/√2)H/2<H/6 and there is nothing to show. Otherwise EMW wedge bound gives stability ρ≥W/2−h_sp−l≥H/6−O(1)>R/2 for large d (R bounded). Thus spectral theorem/frame gives Q_M W≤H/6+O(1) plus frame error O(W/M0)=O(1) (since W≤log|C_s|=H+O(1)). Multiply by 2 and use 2H=log F_s+O(1). The numerical square-prime exponent is approximately .397904314454; its exact value is 1/(12Q₂). Q_3=1−√5/3, stronger than applying Goel’s first interval unchanged. No analogous unbounded-degree extension proven; algebraic flags create simultaneous embedding alignment obstacles.
  
 Composite rank transfer. For e|d and h=d/e, let μ_j=(1+i)·2^((j−1)/2). Then μ_d=μ_e^h i^{−(h−1)/2}. At a Gaussian prime dividing C_s(d), a rational prime of order 4e sees μ_e as a fourth root of unity and μ_d=−s. Also μ_e^h=−s·i^{(h−1)/2}, so μ_e=−s·i^{h(h−1)/2}. For h≡1 mod 4 this is already ±1 in the chosen branch; for h≡3 mod 4 use the conjugate branch, where μ_e becomes −i μ_e. Evaluating h≡1,3,5,7 mod 8 shows that the lower sign is s·χ₈(h), where χ₈(h)=(2/h). The two lower factors are coprime, so this routing is exact. LTE checks v_q(F_s(d))=v_q(F_{sχ₈(h)}(e))+v_q(h); in particular an exact-once prime at the taller rank was exact once in its lower half. So full-rank exact-v1 mass in each half is at least [1−1/(6Q_2)−(σ_−1(d)−1)] d log 2−O(τ(d)). Hence both independent halves of every sufficiently rough packed d have exponentially large exact-once full-rank prime product, and this also holds on positive lower density of all odd d (e.g. threshold σ_−1(d)−1<.20). This strengthens rank localization and gives two disjoint primitive supports, but complete squarefree rows would require absence of *all* repeated primes, not just this bound.
+
+
+
+## Full rank in both halves, without a roughness assumption
+
+The powered-cyclotomic argument of the [integer-pair note](integer-cyclotomic-simple-primitive-primes.md) removes the roughness hypothesis in the primitive mass result. Put \(\lambda=1+i\) and \(m=(d-1)/2\). For each odd \(d\) and sign \(s\) choose \(\gamma=i^{-j}\lambda\) with \(i^{jd}=-s i^m\); then \(C_s(d)=1-\gamma^d\) and \(\gamma^4=-4\). At an odd split prime where \(\gamma\) has order \(d\), \(-4\) also has order \(d\). It follows that \(2\) has order \(4d\): \((-4)^d=1\) gives \(2^{2d}=-1\) and \(\operatorname{ord}(16)=d\) fixes the odd part. Hence the norm of \(\Phi_d(\gamma)\) is the primitive rank-\(4d\) part of the sign half, apart from imprimitive primes dividing \(d\).
+
+For odd \(e,b\), an odd prime dividing \(\operatorname{Norm}\Phi_e(\gamma^b)\) occurs at only one Gaussian branch. Otherwise the two residues of \(\gamma^b\) would both have odd order, but their quotient is a fourth root of unity of order four, an impossibility. At an inert prime the residues are Frobenius conjugates so neither can occur. In particular \(3\) is absent (the order of \(\gamma\) modulo \(3\) is eight); \(2\) divides \(\gamma\) and is absent as well. At odd \(q\mid e\) an imprimitive residue contributes only to valuation one by the cyclotomic lifting formula.
+
+For \(z^{12}=\zeta_e^{-1}\gamma^{-b}\), use the same real field \(F=\mathbb Q(\sqrt3)\) and the Galois ambient field \(\mathbb Q(\zeta_{\operatorname{lcm}(48,12e)},z)\). Normality follows because Gaussian conjugation changes \(\gamma\) by a fourth root of unity. The split radii are \((\sqrt2)^{\pm b/12}\). At an active prime the single cyclotomic and Gaussian branch has normalized weight \(1/(2\varphi(e))\) (the cyclotomic and Gaussian fields have coprime conductors). The local proof above is unchanged, with a rational comparison using the \(48e\)-th power of \(z\) or its inverse. Inactive losses total \(O(\log(2e))\). This gives
+\[
+ Q_M\log U_M\!\left(|N_{\mathbb Q(i)/\mathbb Q}\Phi_e(\gamma^b)|\right)
+ \le \frac{\varphi(e)b\log2}{6}+O(\varphi(e)\log(2e)).
+\]
+The field degree term is logarithmic in \(e\) and the frame error \(O(b\,2^{-b/24})\) is bounded.
+
+Now choose the factorization \(d=eb\) as in the integer-pair note, so \(b\gg(\log d)^2\) and \(\varphi(e)b/\varphi(d)=1+O(1/\log d)\). Since \(\Phi_d(\gamma)\mid\Phi_e(\gamma^b)\) and its norm has logarithm \(\varphi(d)\log2+O(1)\), the exact-once rank-\(4d\) prime mass in **each** sign half is at least
+\[
+ \left(1-\frac1{6Q_2}-O(1/\log d)\right)\varphi(d)\log2 .
+\]
+Here the logarithmic size follows from the Möbius product, since the sum of \(|\log|1-\gamma^{-k}||\) converges. Any imprimitive prime costs only \(O(\log d)\). An elementary Brun–Titchmarsh count in \(q\equiv1\bmod 4d\) gives a simple primitive prime of size \(\gg\varphi(4d)^2\) separately in each half. These are distinct primes because the halves are coprime; either half can still contain a different square-dividing prime.
