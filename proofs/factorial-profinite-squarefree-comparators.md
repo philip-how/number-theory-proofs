@@ -68,3 +68,29 @@ For the actual factorial, \(A_p=0\) at every prime. If \(m_{p,N}(0)\) counts occ
 would already give \(o(N)\) actual incidences. For \(P\le N^2\) sum the shell estimate above, giving \(O(N^{2/3+\delta}/(\log N)^{2/3}+N^{2\delta}\log N)\). For \(p>N^2\) the factorial size bound gives \(O(N^{2\delta})\) after weighting by \(p^{\delta-1}\). This is only a sufficient condition, not a bound established for the true phase. The opposite constructions demonstrate why first digits and the recurrence alone cannot give such a bound without using the normalization at prime-square depth.
 
 *AI-assisted proof note. Compare the [nearby integer constructions](factorial-close-squarefreeness-comparators.md), which impose a different collection of constraints.*
+
+
+## 4. Opposite eventual behavior, deterministically
+
+There is also a single deterministic $U$ for which **every fixed $j$-free shift is eventually $j$-free**, simultaneously for all $j\ge2$. For one prime $p$, a nonzero ordinary residue class of $n!$ on $0\le n<p$ has at most $(3/2+o(1))p^{2/3}$ occurrences. Sort the hit indices. Short successive gaps $h\le H$ each come from a root of the degree-$h$ monic polynomial $\prod_{i=1}^h(T+i)-1\bmod p$, so their number is at most $H(H+1)/2$. The long gaps number at most $p/H$. Take $H=\lfloor p^{1/3}\rfloor$.
+
+For each ordinary hit for a shift $0<|c|\le p^{1/3}/4$, one second digit $U_p\equiv1+p\lambda_p\bmod p^2$ is forbidden. The union from this menu has size at most $(3/4+o(1))p<p$, so choose an admissible digit, independently for each sufficiently large prime. For any fixed $c$ and sufficiently large $n$, all $p>n$ then avoid $p^2$. For $p\le n$, divisibility of $F_n+c$ by $p$ implies $p\mid c$; eventually $p^j\mid n!$ for each such $p$, so a $j$-free $c$ cannot yield a $p^j$ hit. Higher digits may be arbitrary.
+
+Conversely one can choose a single $U$ for which **no fixed nonzero shift is eventually $j$-free**, for any $j\ge2$, even without the density-one matching theorem above. Enumerate every pair $(c,j)$ infinitely often. At each visit take $n$ beyond all previously selected primes and large enough that the prime factors of $|c|$ occur in $n!+c$ to exactly their valuations in $c$. The positive integer $(n!+c)/|c|>1$ is then coprime to all primes at most $n$. Choose a new prime divisor $p>n$ and prescribe $U_p\equiv-c/(n!)\bmod p^j$. Its first digit is still one. Choose the next digit so that the valuation is exactly $j$. This preserves the recurrence and all first digits and guarantees infinitely many such hits for every $(c,j)$. In both constructions all phases at any preassigned finite set of primes can be left equal to the actual phases.
+
+## 5. Genuine integers with prescribed small-prime digits and arbitrary compatible squarefree statuses
+
+Fix $J\ge2$ and $\eta>0$. There exist constants $\alpha,\kappa>0$ such that for every sufficiently large $n$ the following holds. Set $x=n!$, $P=\alpha n\log n$, and specify a squarefree/nonsquarefree status for every shift $0<|c|\le\kappa n$, subject only to this rule: a shift that already has a square divisor $p^2$ with $p\le P$ in the actual $n!+c$ must be declared nonsquarefree. Every such pattern is realized by a genuine integer $A$ satisfying
+$$
+x < A \le x+O(x^{1/2+\eta}),\qquad
+A\equiv n!\pmod{p^J}\quad(p\le P).
+$$
+In particular all these integers have the **actual**, not merely modeled, prime-power digits through the prescribed range. Applying the construction at consecutive $n$ also preserves the recurrence modulo all the overlapping moduli $p^J$. It does not show anything about the squarefree outcomes for the actual integers after that range.
+
+Take $0<\eta<1/2$ without loss of generality, and choose $\alpha$ sufficiently small that $\prod_{p\le P}p^J\le x^{\eta/4}$. For every declared nonsquarefree label not already settled, assign a distinct prime in $(P,2P]$ and impose $A\equiv-c\bmod p^2$ there. The prime number theorem supplies enough primes if $\kappa$ is small in terms of $\alpha$. These constraints do not force any declared squarefree shift bad at those primes: the shifts differ by a nonzero integer of absolute value at most $2\kappa n<p^2$. The extra modulus costs at most $\exp(O(\kappa n\log n))\le x^{\eta/4}$ by decreasing $\kappa$. Let $M$ be the total coprime product modulus. In the interval of length $L=x^{1/2+\eta}$ there are $L/M+O(1)$ candidates for the required CRT residue.
+
+For each declared squarefree shift and unassigned prime $p>P$, at most $L/(M p^2)+1$ candidates fail the $p^2$ test. Only $p=O(\sqrt x)$ need testing. The total number discarded is therefore at most
+$$
+O\!\left(n\frac{L}{MP}+n\sqrt x\right)=o(L/M),
+$$
+since $M\le x^{\eta/2}$ and $n/P\to0$. The remaining candidates realize the whole pattern.
