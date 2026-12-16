@@ -16,6 +16,17 @@ The direct pass computes \(q_p(2),q_p(3)\) at exponent \(p-1\), obtains the uniq
 
 This tests the **prime bound** \(10^9\), not a billion different primes and not all possible primes. It supplies no asymptotic high-tail estimate.
 
+
+A complementary exact calculation in the exponent variable gives the following numbers for \(1\le n\le10^6\), with all squared-prime tests through the same prime bound \(10^9\):
+
+| Quantity | Count |
+| --- | ---: |
+| Exponents avoiding every tested square | 882,133 |
+| Prime exponents avoiding every tested square | 62,382 |
+| Completed runs of 19 such consecutive exponents inside the interval | 2,823 |
+
+To reproduce, for each \(5\le p\le10^6\) ordinary, compute \(w=q_p(3)/q_p(2)\bmod p\), mark each positive \(n\le10^6\) with \(n\equiv w\bmod p\) for which \(2^n\equiv-3\bmod p\), and then count unmarked rows. Their first-digit test is sufficient after the quotient filter as above. The one-billion census rules out any additional mark with \(10^6<p\le10^9\): such a hit would be early and \((395,937)\) is below this range. There are no common-Wieferich primes in the tested range. Run lengths still use a finite prime cutoff; [the unconditional truncated-run theorem](plus-three-cutoff-and-squarefree-runs.md) is separate.
+
 ## Original exact finite census
 
 Through $20{,}000{,}000$ the only early hit is $(n,p)=(395,937)$, with valuation exactly two. Of the 1,270,605 tested primes $p\ge5$, only 1093 and 3511 are nonordinary, and neither has $q_p(3)=0$. The computation below was cross-checked with an independent exact-integer implementation. It is a finite search on the **prime** variable, not an assertion ruling out larger square divisors of any row.
