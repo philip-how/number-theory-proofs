@@ -23,3 +23,6 @@ $$
 The middle terms sum geometrically to $O(\sqrt P)$. The other two terms sum to $O(P^{5/12}+P^{7/18})$, respectively, by $Z\le X^{13/12}$. No later stage can edit a prime at most $P$ because its threshold is $X^{3/2}$. This proves the square-root bound.
 
 Consequently every bounded prime-indexed statistic on this local lift data differs from its genuine counterpart by at most $O(\sqrt P)$ in its sum through $P$. Ordinary first-level statistics are not merely close; they agree identically. This exhibits a specific limitation of methods that use only first-level information or bounded prime-wise averages and do not exploit the common integer governing the local lifts.
+
+
+The same comparison also works with the **exact inhomogeneous recurrence** $F_{n+1}=2F_n-3$. Indeed take $V_p=3/c_p$ at edited primes (which exceed 3), and $V_p=1$ elsewhere. These are units in $1+p\mathbb Z_p$, and $F_n=V_p2^n+3$ on each component is the unit multiple $V_p(2^n+c_p)$. It has the same valuations as the construction and the same first digits as $2^n+3$, while satisfying the displayed recurrence exactly. What it does not impose is the exact initial normalization $F_0=4$.
