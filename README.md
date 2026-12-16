@@ -28,6 +28,7 @@ Proofs, LaTeX sources, and Lean formalizations collected in December 2026.
 
 | Result | What it proves | Files |
 | --- | --- | --- |
+| Unique ordinary squares on primitive rays (abc) | For fixed base and exact depth `e≥2`, both signs have infinitely many rows with a unique odd ordinary squared prime of size at least a constant times `n^(2/(2e−1))`. | [Proof note](proofs/unique-ordinary-square-divisor-primitive-rays.md) |
 | Least ordinary square divisor of `2^n+3` (GRH) | For each exact depth `e≥2`, infinitely many exponents have their first ordinary square-dividing prime above `n^κ` for every fixed `κ<1/(e+1)`. This constructs nonsquarefree terms. | [Proof note](proofs/plus-three-large-ordinary-squares-clean-screen.md) |
 | Normalized perfect powers near factorials | Rules out all perfect powers below a shifted normalization of `n!` in the stated range, and most higher-power classes above it. | [Proof note](proofs/shifted-factorial-normalized-perfect-powers.md) |
 | Short S-unit indices of large square divisors | Excludes fixed-dimensional smooth parameterizations of exponentially large actual square divisors and bounds prime support of sparse orders. | [Proof note](proofs/wieferich-short-s-unit-index-and-rank-support.md) |
