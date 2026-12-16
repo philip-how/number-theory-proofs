@@ -247,3 +247,26 @@ $$
 one can instead take $Y=X^{1+\eta}$ whenever $\eta<\delta/(1-\delta)$, and obtains a lower surviving proportion $0.818-\log(1+\eta)$ when this is positive. Partition $(X,Y]$ into intervals with multiplicative ratio $1+\kappa$. In a block starting at $P$ use $u=X/P$ and subtract the two distribution counts; replacing the ordinary prime count by all primes costs only an upper bound. The sum of the main terms is at most $(1+\kappa)X\sum_{X<p\le Y}1/p$, while the geometric sum of errors is $O_\kappa(Y^{1-\delta})=o(X)$. Mertens' prime reciprocal estimate and then $\kappa\downarrow0$ give the stated bound. A fixed dyadic-interval version of the same uniform discrepancy implies the displayed cumulative version by summation.
 
 These hypotheses concern a **ratio in $\mathbb F_p$**, followed by its least real representative. Real equidistribution statements for the separate normalized Fermat quotients do not imply them. Neither hypothesis is established here, and the common-Wieferich and larger-square tails would still need separate control.
+
+## A weaker joint-corner condition, with its quantitative endpoint
+
+Let \(N(V,u)\) count primes \(p\le V\) that are ordinary, admit a tame logarithm \(\ell_p\in[0,d_p)\) for \(-3\), and satisfy
+\[
+ 0<t_p/p\le u,\qquad 0<\ell_p/p\le u .
+\]
+For an actual early hit \(1\le n\le X<p\), we have \(t_p=n\) and \(0<\ell_p\le n\), regardless of the size of the tame order \(d_p\). Thus both coordinates are small. The normalization by \(p\), instead of by \(d_p\), requires no assertion about the distribution of residual indices. It also discards exact wild zero, which cannot yield a positive early exponent.
+
+If
+\[
+ \lim_{u\downarrow0}\limsup_{V\to\infty} N(V,u)/\pi(V)=0,
+\]
+then for some \(g(X)\to\infty\) the density of rows \(1\le n\le X\) free of ordinary square divisors through \(X\log X\,g(X)\) tends to the full periodic density \(\rho\) of this note, so in particular exceeds \(0.88127-o(1)\). Indeed the cutoff \(Z=X\sqrt{\log X}\) already has survival tending to \(\rho\) by the unconditional small-cutoff theorem. For remaining witnesses \(p>Z\), both normalized coordinates are at most \(1/\sqrt{\log X}\). The supremum over \(V\ge Z\) of their fraction tends to zero by the assumption; choose \(g\le\log X\) small enough that its product with this supremum tends to zero. Each such prime can cost only one row. Conversely, the survival fraction cannot exceed the limiting finite sieve upper bounds. A version along a subsequence also holds: if for arbitrarily small \(u\) the fractions have arbitrarily small liminf, take sufficiently large corresponding \(V\) and choose \(X=V/(g\log V)\) with \(g\to\infty\) slowly enough to satisfy both conditions. The same argument then gives survival tending to \(\rho\) on those scales.
+
+For a quantitative conditional refinement, suppose uniformly on dyadic bands \(P<p\le2P\) that the joint-corner count is
+\[
+ \ll u^\gamma P/\log P + P^{1-\delta}
+ \qquad(0<u\le1)
+\]
+for some fixed \(\gamma>1\), \(0<\delta<1\). Then one can replace the cutoff by \(X^{1+\eta}\) for every \(\eta<\delta/(1-\delta)\), with the **same** limiting survival \(\rho\). Use \(u=X/P\) on each band beyond \(Z\). The first contributions sum to \(O(X^\gamma Z^{1-\gamma}/\log Z)=o(X)\), by geometric decay, and the errors are \(O(X^{(1+\eta)(1-\delta)})=o(X)\). This avoids the loss of a harmonic-prime band sum in the marginal discrepancy estimate. Neither joint-corner hypothesis is known, and even the polynomial cutoff would leave larger ordinary squares and the common-Wieferich witnesses.
+
+In particular, equidistribution of real normalized Fermat quotients separately, or tame order distributions modulo fixed integers, says nothing by itself about this corner of the **least real residues** of a tame logarithm and a modular ratio.
