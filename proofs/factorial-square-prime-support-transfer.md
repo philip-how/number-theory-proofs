@@ -96,3 +96,29 @@ The comparison is with the full positive envelope for the support count, so it a
 Multiplying the reciprocal sum by \(N\log(2N)/r\) and using \(\beta_0=r|C|/2\) gives the claimed bound after subtraction from \(|C|N\). The \(O_C(1)\) correction to \(r\log p\) in the occupancy denominator is negligible uniformly for \(\log p\ge L_0\).
 
 If one deletes some witnesses from the support, the deleted families must cost \(o(N\log\log N/\log N)\) rows per block for this refinement. Exact affine graphs at the Wilson endpoints and midpoints cost \(O(N/\log N)\) and are harmless. The [marker bounds for strips](factorial-square-hits-small-shifts.md) also suffice if their widths are \(o(\sqrt{N\log\log N/\log N})\). The wider \(o(\sqrt N)\) strips in that note were only asserted for the first-order threshold.
+
+
+## A weighted criterion with only a subsequence bound
+
+There is another condition that does not require an eventual pointwise envelope for \(B_{C,r}\). Denote its actual union of prime witnesses by \(\mathcal B\). If every fixed \(c\in C\) has only finitely many \(r\)-free terms, then necessarily
+\[
+ \liminf_{X\to\infty}
+ \frac{\displaystyle\sum_{\substack{p\le X\\p\in\mathcal B\\p>e}}
+                    \frac{\log\log p}{\log p}}
+      {\log\log\log X}
+ \ \ge\ \frac{r|C|}{2}.
+\]
+In particular a finite sum of these weights suffices for infinitely many \(r\)-free values for each fixed shift in a finite menu. Under summability the pairs that are not \(r\)-free have finite total \(1/(n\log n)\) weight.
+
+For the proof write \(L=\log p\) and \(x_n=\log(n!)\). For \(p\) large all possible hits have \(n<p\), and at most one menu entry can hit at a given \(n\). The first hit has \(x_n\ge rL-O_C(1)\). The comparison of two hits from the first proof gives \(x_{n+h}-x_n\ge rL-O_C(1)\), since the integer \(c_1\prod_{j=1}^h(n+j)-c_2\) has absolute size at most \(2\max|c|\exp(x_{n+h}-x_n)\) and is nonzero. These estimates hold once the finitely many initial rows and their prime factors are omitted.
+
+For \(n\le L^3\), the last such \(x_n\) is at most \(3L^3\log L\). If \(n_j\) is the \(j\)-th hit, we have \(x_{n_j}\ge j(rL-O_C(1))\) and \(1/(n_j\log n_j)\le1/x_{n_j}\). The sum for this part of the prime's hits is therefore bounded by
+\[
+ \frac{2\log L+\log\log L+O_{C,r}(1)}{rL-O_C(1)}.
+\]
+For \(n>L^3\) use the previous \(O_C(T^{2/3})\) bound on the number of hits in each block \([T,2T]\), which still holds when the block is cut off at \(p\). The sum of the weights in all such blocks is \(O_C(1/(L\log L))\), by a geometric sum. Thus the total weight the prime can supply is at most
+\[
+ \left(\frac2r+o(1)\right)\frac{\log\log p}{\log p}.
+\]
+
+If every member of the menu has only finitely many \(r\)-free rows, the bad pairs among \(n\le N\) have weight \((|C|+o(1))\log\log N\). For arbitrary large \(X\), choose the largest \(N\) such that \(N!+\max_{c\in C}|c|\le X^r\). Every witness for those rows is at most \(X\), and \(\log\log N=(1+o(1))\log\log\log X\). Comparing the bad weight to the sum of the individual prime capacities gives the asserted liminf. The same per-prime bound shows directly that summable support weights give finite total bad weight, without any regularity assumption on the support count.
