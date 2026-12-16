@@ -43,3 +43,13 @@ The scaled truncation through \(\lfloor D/2\rfloor\) lies on the lattice \(2^{-\
 ## Distinct primes for the genuine rows
 
 For an independent collection of \(H\) rows, write their parity-of-valuation matrix over \(\mathbf F_2\). Full row rank gives Hall's condition, so the rows can be matched to distinct odd-valuation primes. After deleting the columns for primes \(\le Y\), rank falls by at most \(\pi(Y)\); select independent rows in the remaining matrix and apply Hall again. Thus at least \(H-\pi(Y)\) rows admit a matching to distinct primes \(>Y\). This need not select valuation-one primes, and it is not a large-square tail estimate.
+
+### A sparse slice with larger matched primes
+
+Let \(z=(2\log X)^{1/40}\), \(Q=\prod_{\ell\le z,\ \ell\ {\rm prime}}\ell\), and let \(M\) be the least multiple of \(Q\) above \(C\sqrt X\) for a sufficiently large constant \(C\). Since \(Q=X^{o(1)}\), \(M\sim C\sqrt X\). All \(H\asymp\sqrt X\) multiples of \(M\) in \([X,2X]\) have independent squareclasses by the dispersed theorem with \(A=0\). In applying it one may take \(R=X/M\), \(\rho=2\); the chosen constant \(C\) makes \(M\ge100(A+2)(\rho+1)H\).
+
+For \(Y\le X\), any prime \(p\le Y\) dividing a value on this slice must pass the [Kummer exclusion sieve](factorial-exponent-prime-support.md) for \(b=2,c=3\) at all auxiliary primes through \((\log Y)^{1/40}\), since those primes divide every exponent on the slice. The number of allowable prime coordinates \(\le Y\) is thus \(O(Y/(\log Y\log\log Y))\), even without requiring that each survivor occur. Delete just these columns in the valuation matrix. At least
+\[
+H-O\!\left(\frac{Y}{\log Y\log\log Y}\right)
+\]
+rows can be matched to distinct odd-valuation primes \(>Y\). In particular, this holds for almost all the slice at any threshold \(Y=o(\sqrt X\log X\log\log X)\); at \(Y\) a sufficiently small constant times that scale it holds for a positive proportion. None of these matchings detects whether another prime divides the term to even valuation.
