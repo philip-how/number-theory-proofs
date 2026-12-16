@@ -1,6 +1,6 @@
 # Fixed integer shifts with recurring squares in every small progression
 
-*AI-assisted proof note.* The results below construct actual fixed positive integer shifts which are **not eventually squarefree**, even on all exponent progressions through a growing modulus bound. They never prove infinitely many squarefree values for a fixed shift. They do not identify any globally/eventually-squarefree shift.
+*AI-assisted proof note.* The results below construct actual fixed positive integer shifts which are **not eventually squarefree**, even on all exponent progressions through a growing modulus bound. They never prove infinitely many squarefree values for a fixed shift. They do not identify any globally/eventually-squarefree shift. The strongest explicit construction below forbids all witnesses below a constant times log c, yet produces a relative density ≫1/(log c · loglog c) of recurring exact square witnesses in every exponent progression of modulus up to exp(constant · (log c)^0.310).
 
 ## 1. Unconditional CRT theorem with a logarithmic gap in witness sizes
 
@@ -59,3 +59,41 @@ by Mertens. The q>T part, also summing all powers only for q|M, is at most (4/T)
 **Uniform multiplicity and derandomization.** Set β=1−α/η>α. For every fixed (M,r) the independent compatible-phase indicators have total mean ≥Y^(β−o(1)), independent of (M,r) in the error bound. At any small fixed ε with β−ε>α, for all large Y their lower tail below (1/2)Y^(β−ε) is O(exp(−Y^(β−ε)/8)) by the usual lower-tail multiplicative Chernoff bound. The sum of these failure probabilities over fewer than exp(2Y^α) progression pairs is strictly below 1. The proof may be made deterministic without changing α: fix phases one prime at a time, choosing a value for which the conditional expected number of failed progression pairs is no larger than the current expectation (the mean over possible choices is exactly current expectation). All sets are finite; the conditional probabilities can be exactly computed from Bernoulli sums or by exhaustive counting, so this is a deterministic, though not efficient, algorithm. It is not a more economical direct phase formula. At the end the number of failures is a nonnegative integer below 1.
 
 For independent-set thinning, in p∈(θY,Y] the directed edges p→q when p|q−1 have outdegree≤1/θ and indegree at most one for large Y (two distinct primes larger than θY have product>Y). Greedy coloring or greedy maximal independent subset retains a fixed proportion. If retained p≠q, q∤L_p and q∤L_p/gcd(M,L_p). On the progression coordinate k, p's witness is one class mod D_p=L_p/gcd(M,L_p), and q's witness has period divisible by q. Any nonempty intersection then has density at most 1/(q D_p). Summing pair intersections in either ordering costs O(1/logY) times the sum of 1/D_p; use θY as smallest witness and PNT for the number of primes in the band. Hence the relative density of their finite union is at least (1−O(1/logY))Σ1/D_p≥Y^(−1−α/η−o(1)). This is a density for the specific union only, not claimed for an infinite union of all nonsquarefree witnesses.
+
+## Weighted second moment improves the explicit progression exponent to 0.310
+
+Use the 33.46% density input above, now with θ=1/10000 so the band contains at least (0.3345+o(1))Y/log Y ordinary primes. Set α=31/100=.310, γ=49999/100000=.49999, and define
+  X(p) = (log Y)^−1 Σ_{prime q≤Y^α, q|(p−1)} log q
+for every prime θY<p≤Y, not merely the ordinary ones. Normalize expectations by the total number of band primes, (1−θ+o(1))Y/logY. By BV and weighted Mertens, E[X]=α+o(1). The diagonal in E[X²] tends to α²/2, since Σ_{q≤Y^α} (log q)^2/(q−1) ∼ (α²/2)(logY)^2.
+
+For the off-diagonal first count ordered distinct q,r. Products qr≤Y^γ lie in the BV range, including the fixed interval by taking the difference of two cumulative counts; each modulus has at most two ordered factorizations and weights O(log²Y), so the total normalized weighted BV error is o(1). These products have joint probability with main term 1/φ(qr). For products qr>Y^γ use Brun–Titchmarsh over the interval of length (1−θ)Y: with s=log(qr)/logY ∈[γ,2α], their joint probability is at most (2/(1−s)+o(1))/φ(qr), with uniform o(1) since 2α<1. The baseline over all products under the weight 1/φ(qr) tends to α². More precisely the single-prime measures
+  μ_Y=(logY)^−1 Σ_{q≤Y^α} [log q/(q−1)] δ_{logq/logY}
+converge weakly to Lebesgue measure on [0,α] by Mertens, so μ_Y×μ_Y converges on all bounded functions here, including the cut at s=γ because the cut line has zero limiting planar measure. The q=r diagonal in this product tends to zero. Hence the extra contribution from Brun–Titchmarsh is at most
+  I = ∫_γ^(2α) (2/(1−s)−1)(2α−s) ds
+by the width of the high-product triangular corner. Therefore Var(X) ≤ α²/2+I+o(1).
+
+For a rational certificate let U=2α and subdivide [γ,U] into N=200 equal subintervals [l_j,r_j]. Then I is at most
+  Σ_j (2/(1−r_j)−1) ((U−l_j)^2−(U−r_j)^2)/2
+since the first factor increases. The following exact arithmetic reproduces the strict bound :
+```python
+from fractions import Fraction as F
+a, g, N = F(31,100), F(49999,100000), 200
+U, d = 2*a, (2*a-g)/N
+Iup = F(0)
+for j in range(1,N+1):
+    l, r = g+(j-1)*d, g+j*d
+    Iup += (2/(1-r)-1)*((U-l)**2-(U-r)**2)/2
+V = F(7231,100000)
+T = F(68992,100000)
+assert a*a/2 + Iup < V
+assert V/(V+(T-a)**2) < F(3338,10000)
+```
+Thus Cantelli gives at most (0.3338+o(1))Y/logY band primes with X(p)≥T=0.68992 (using (1−θ)≤1 when converting the fraction to the absolute count), strictly less than available ordinary (0.3345+o(1))Y/logY.
+
+For uniform M≤exp(Y^α), discard p|M and any p where q^j|(M,p−1) exceeds Y^.49, as in §1; count o(Y/logY), independently of M. On the remainder, log gcd(M,p−1)/logY ≤X(p)+Z(p;M), where Z contains first powers q>Y^α and all powers j≥2 in the gcd. Its mean over band primes is O(1/logY)+o(1) uniformly: use BV for q^j≤Y^.49, then the higher-power sum is bounded by Σ_q Σ_{j≥2}log q/φ(q^j)=O(1), and q>Y^α costs O(Σ_{q|M}log q/Y^α)=O(1). Markov discards o(Y/logY) more with Z≥0.00004. This leaves ≫Y/logY ordinary primes with g≤Y^b for b=T+0.00004=0.68996. For any fixed progression pair (M,r), the sum of matching probabilities is ≫Y^(1−b)/logY with 1−b=0.31004>α. Chernoff, union bound, CRT construction, conditional-expectation derandomization and conflict thinning now apply unchanged. Each progression is hit by at least Y^(0.31004−o(1)) primes in the band; their relative union density admits the lower bound Y^(−1.68996−o(1)) before the following weighted improvement. This improves the progression cutoff from exponent 1/4 to 31/100 without changing the true fixed-translate or no-small-witness constraints. The high-corner exact integral, instead of a single maximal Brun–Titchmarsh factor, makes the numerical comparison possible.
+
+### Strong uniform relative-density conclusion by weighted Chernoff
+
+For a fixed progression pair M,r use only its good-prime pool with p∤M and h_p=gcd(M,t_p)≤Y^b. Write I_p for the independent indicator of phase compatibility, of expectation 1/h_p. The genuine relative density of the p² class in the progression is d_p=I_p h_p/(p t_p); it is at least Z_p=I_p h_p/Y² (since p,t_p≤Y). Each Z_p≤Y^(b−2) and E Z_p=Y^−2, so Σ E Z_p≫1/(Y log Y). Divide all Z_p by the common upper cap Y^(b−2) and use the usual multiplicative Chernoff bound for independent variables in [0,1]. Its lower-tail probability for losing more than half the expected weight is ≤exp(−cY^(1−b)/logY), precisely suitable for the same union over progression pairs. Enforce both the original unweighted witness-count event and this weighted event (the union cost only doubles). By proper coloring of the bounded-degree conflict graph, one color contains a fixed fraction of the total weight Σ Z_p; then its actual Σ d_p is at least that. As before Bonferroni losses are O(1/logY) times Σ d_p. Thus, uniformly through the exponent .310 cutoff, a finite witness union has **relative natural density ≫1/(Y logY)** in every allowed progression. This replaces the weaker unweighted density estimate of §5.
+
+One can require exact valuation 2 for the witnessing prime without affecting the result: for ordinary p, the period grows by another p at p³. Among the compatible p² class in the progression, p∤M implies exactly one in p of the residues lifts to p³, and the other p−1 have valuation exactly 2. Replacing each class by this retained subset reduces its own density by 1−1/p; in inclusion–exclusion one may bound its pairwise intersections by those for the original full p² classes, giving the same lower bound.
