@@ -56,3 +56,35 @@ As an illustrative summable profile, suppose \(P>X\) and \(\log P\le C X/L(X)\) 
 Taking the integer part, and giving zero contribution when \(H<1\), the elementary \(O(H)\) count already sums to \(O_\eta(X/(\log L(X))^\eta)=o(X)\): integrate \(X/[t(\log(X/t))^{1+\eta}]\) over the dyadic log-scale \(t=\log P\). This applies in particular to the [existing effective rational-abc high-prime cap](plus-three-multi-translate-high-cover.md), with a suitable diverging \(L\). For a **single** band (1) can instead handle much larger errors, e.g. \(|a|\le X\) when \(\log P=o(X)\) (if \(P\le10X\), the ordinary prime count itself suffices). Neither statement handles the most numerous angular range with \(|a|\) comparable to \(p\).
 
 *AI-assisted proof note. These bounds replace one precisely specified part of the ordinary high tail; Wieferich squares and the unstructured ordinary tail remain open.*
+
+
+## A binary refinement: long signatures in a polynomial high-prime range
+
+For each actual witness let \(s=v_2(b)\) and define
+\[
+                \mathcal L=s+\lfloor\log_2(p/|a|)\rfloor .
+\]
+This is a specified forward signature of the canonical Euclidean crossing, not the longest possible such signature. For \(T,2T,\ldots,2^s T\) the crossing remainder remains \(|a|\) while its denominator is \(b,b/2,\ldots,b/2^s\), by the same numerator congruence. After that, hold the denominator \(b/2^s\) fixed and double the remainder until it exceeds \(p\). Every stated step is a convergent by the strict Legendre criterion and is the canonical crossing: after \(s\) steps the denominator is at most \(p/(2\sqrt D)\), so the preceding remainder exceeds \(p^2/(b/2^s)-p>p\). Coprimality of the convergent numerator and denominator persists.
+
+For each fixed \(K>1\), in dyadic bands \(X<P\le X^K\), witnesses satisfying
+\[
+                       2^{\mathcal L}\ \ge\ C (P/X)(\log X)^2
+\tag{2}
+\]
+occur on \(o(X)\) rows in total, for a fixed absolute \(C\). Here is the joint angular and binary sieve giving the gain. Since \(a\) is odd and \(b\) even, the integers \((p-a)/2,(p+a)/2\) are coprime and their product is \(D(b/2)^2\). Thus
+\[
+             p=Ar^2+Bs_0^2,\quad a=Bs_0^2-Ar^2,\quad b=2rs_0,
+\]
+where \(A,B\) are coprime squarefree with \(AB=D\). Write \(L=\lceil\log_2((P/X)(\log X)^2)\rceil\), and set \(J=P/2^L\asymp X/(\log X)^2\). We count the branch \(\mathcal L\ge L\), adjusting a fixed constant in (2) if necessary.
+
+If \(s\ge L-3\), one coordinate is a multiple of \(2^{L-4}\), since the coordinates are coprime. Fix it and use the one-variable upper Selberg sieve for the other coordinate in an interval of length \(O(\sqrt P)\). The quadratic form has two roots at split odd primes not dividing the fixed coordinate or \(2D\); the correction factor for the omitted primes of that coordinate is at most a constant times \(\prod_{q\mid j}(1+6/q)\), where \(j\) is the quotient by the required 2-power. This product has bounded average over positive \(j\le Y\), by expansion and \(\sum_{d}\mu^2(d)6^{\omega(d)}/d^2<\infty\). The count is \(O_K(J/\log X)\), or zero if the large 2-power exceeds the coordinate range.
+
+For a prescribed \(s<L-3\), the condition forces \(|a|\le H=2P\,2^{s-L}\). The coordinates are comparable to \(\sqrt P\), and one is divisible by \(M=2^{s-1}\). Use it as the independent coordinate, writing it \(Mj\). The strip has width \(O(H/\sqrt P)\), length \(O(\sqrt P/M)\) in \(j\), and area \(O(H/M)=O(J)\). Its rotation slope is \(M\alpha\), for one of two fixed quadratic irrationals \(\alpha\). [Ridout's theorem](https://doi.org/10.1112/S0025579300001339), with the prime 2, gives
+\[
+              \|M\alpha k\|\gg_{\eta,\alpha} M^{-\eta}k^{-1-\eta}.
+\]
+Indeed apply Ridout to the reduced fraction for the nearest integer divided by \(Mk\); if reduction cancels \(g\), the gain from reducing its square denominator more than pays for the lost 2-part. Continued-fraction block decomposition then gives rotation discrepancy \(O_{\eta,\alpha}((MN)^\eta\log(2N))\) on length \(N\): each partial quotient up to that length is \(O((MN)^\eta)\). In any odd residue pair modulo an index \(d\) the remaining rotation length satisfies \(MN\ll\sqrt P\). Thus the error per residue pair is \(O_{K,\eta}(P^\eta\log P+H/(d\sqrt P))\), including floor errors at the strip boundaries.
+
+Take a small fixed sieve parameter \(z=X^\tau\). If \(M\le\sqrt P/z^8\), sum the strip residue errors as in (1), giving \(O(z^4P^\eta(\log P)^{O(1)}+(H/\sqrt P)z^2(\log P)^{O(1)})\). Choose \(\eta,\tau>0\) sufficiently small relative to \(K\). Both errors are \(o(J/\log X)\); the dimension-one sieve main term is \(O(J/\log X)\). If \(M>\sqrt P/z^8\), fix each of the \(O(\sqrt P/M)\) divisible coordinates and apply the one-variable sieve to the other in its strip interval, of length \(O(H/\sqrt P)\) and with available bound at least a constant times \(J/z^8\). This length is polynomial in \(X\), so a sufficiently small power of \(X\) as sieve range gives a uniform \(O_K((H/\sqrt P)/\log X)\) bound times the same bounded-average prime-factor correction. The sum over fixed coordinates is again \(O_K(J/\log X)\).
+
+There are \(O_K(\log X)\) possibilities for \(s\) and \(O_K(\log X)\) prime bands, so the total is \(O_K(X/\log X)\). Each ordinary \(p>X\) can contribute only one row in \([X,2X]\). This excludes a long-signature subset of the actual high ordinary tail; typical short signatures remain unbounded.
