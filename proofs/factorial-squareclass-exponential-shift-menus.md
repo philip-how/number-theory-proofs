@@ -21,7 +21,7 @@ At an odd prime good for the triple, \(v_p(D)\equiv v_p(A)\bmod2\). If the parit
 
 Separate the \(D\)'s by \(v_2(D)\) and by the residue of their odd part \(R=D/2^{v_2(D)}\bmod4\). In one such sector put \(R^*=(-1)^{(R-1)/2}R\) and let \(\chi_D=\chi_{R^*}\), the quadratic character of odd squarefree conductor \(R\). At odd primes the change from \((D/p)\) is by a common nonzero factor for the sector. In particular good primes for two rows give equal character values, including zeros. Distinct \(D\) in the sector give distinct characters.
 
-Choose one actual \(D_0\) in the sector. Fix \(B\) with \(k/2<B<1\), put \(M=\lceil \exp(B L^2/\ell)\rceil\), and let \(t=L^{0.95}\). Let \(V_t\) be the number of \(N\)-smooth integers at most \(M\) not divisible by any prime at most \(t\). On this support use the test vector \(w(j)=\chi_{D_0}(j)\), and set it to zero elsewhere.
+Choose one actual \(D_0\) in the sector. Fix \(B\) with \(k/2<B<1\), put \(M=\lceil \exp(B L^2/\ell)\rceil\), and let \(t=L^3\). Let \(V_t\) be the number of \(N\)-smooth integers at most \(M\) not divisible by any prime at most \(t\). On this support use the test vector \(w(j)=\chi_{D_0}(j)\), and set it to zero elsewhere.
 
 ## Retaining the smooth mass after sieving
 
@@ -31,17 +31,17 @@ Let \(u=\log M/L\), let \(\xi(u)>0\) solve \(e^{\xi}=1+u\xi\), and put \(\alpha=
    =(pd)^{-\alpha}\big(1+O(\ell/L+1/u)\big)
  \tag{2}
 \]
-uniformly for \(p=1\) or a prime at most \(N\), and squarefree \(d\mid\prod_{q\le t}q\). Indeed \(\log d=O(t)\) and \(\log(pd)/L\le1+o(1)\); this is the bounded-shift range of the Dickman ratio.
+uniformly for \(p=1\) or a prime at most \(N\), and squarefree \(d\) supported on at most \(h+1\) primes through \(t\), where \(h=\lceil\ell^2\rceil\). Indeed \(\log d=O(\ell^3)\) and \(\log(pd)/L\le1+o(1)\); this is the bounded-shift range of the Dickman ratio.
 
-Inclusion–exclusion over \(d\) proves
+The upper and lower Bonferroni sums at consecutive levels \(h,h+1\) prove
 \[
  V_t=(1+o(1))\Psi(M,N)\prod_{q\le t}(1-q^{-\alpha}),\qquad
  \frac{\#\{j\ {\rm on\ the\ support}:p\mid j\}}{V_t}
   =(1+o(1))p^{-\alpha}\quad(t<p\le N).
 \]
-In fact the relative loss from the errors in (2) is at most \(O(\ell/L+1/u)\prod_{q\le t}(1+q^{-\alpha})/(1-q^{-\alpha})=o(1)\). The product here is \(O((\log t)^2)\) by Mertens' theorem and \(q^{-\alpha}=(1+O(\ell^2/L))/q\) for \(q\le t\). De Bruijn's asymptotic gives \(V_t/M=N^{-B+o(1)}\).
+In fact the relative loss from the errors in (2) is at most \(O(\ell/L+1/u)\prod_{q\le t}(1+q^{-\alpha})/(1-q^{-\alpha})=o(1)\). The product here is \(O((\log t)^2)\) by Mertens' theorem and \(q^{-\alpha}=(1+O(\ell^2/L))/q\) for \(q\le t\). The truncation of the Euler product adds a negligible error since \(\sum_{q\le t}q^{-\alpha}=O(\log\ell)\), and the degree-\(h\) elementary symmetric sum is bounded by the \(h\)-th power of this quantity divided by \(h!\). De Bruijn's asymptotic gives \(V_t/M=N^{-B+o(1)}\).
 
-Loss of support from zeros of \(\chi_{D_0}\) costs at most \((0.8+o(1))V_t\). To see this, for \(t<p\le T=L^{2.05}\) the total \(\sum p^{-\alpha}\) is \(\log(2.05/0.95)+o(1)<0.8\). For \(p>T\) dividing \(D_0\), the sum is bounded by \((\log D_0)T^{-\alpha}/\log T=o(1)\), since \(x^{-\alpha}/\log x\) decreases. On the remaining support all primes good for both rows contribute product \(+1\) to \(\chi_{D_0}(j)\chi_D(j)\). The possibly harmful part is bounded in relative mass by \(O(\eta)\): apply (1) to the two rows and use
+Loss of support from zeros of \(\chi_{D_0}\) is \(o(V_t)\): the sum of \(p^{-\alpha}\) for \(p>t\) dividing \(D_0\) is at most \((\log D_0)t^{-\alpha}/\log t=o(1)\), since \(x^{-\alpha}/\log x\) decreases. On the remaining support all primes good for both rows contribute product \(+1\) to \(\chi_{D_0}(j)\chi_D(j)\). The possibly harmful part is bounded in relative mass by \(O(\eta)\): apply (1) to the two rows and use
 \[
  \max_{2\le p\le N}\frac{p^{1-\alpha}}{\log p}=O(1).
 \]
