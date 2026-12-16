@@ -11,6 +11,9 @@ is linearly independent over \(\mathbb F_2\). Its elements up to index \(X\) num
 
 In fact for every \(0<\epsilon<1\) there are constants \(c,\lambda>0\) and a set of indices of lower natural density at least \(1-\epsilon\) on which the larger menu \(1\le j\le c n^{1/3}\) already has this independence. On this set each term has a corresponding new prime of valuation one above \(\lambda n^2\). Thus one can obtain \(\gg_\epsilon X^{4/3}\) independent squareclasses. Here “new” means the prime divides no earlier-index term in the growing menu, nor another term at its own index.
 
+
+There is a separate pair-density result with a much wider menu. Among all pairs \(n\le X,\ j\le n/(\log n)^6\), a proportion \(1-o(1)\) can be selected with mutually independent squareclasses and new valuation-one primes above \(n^3/(\log n)^7\). In a sufficiently thin **linear** cone \(j\le c n\), any prescribed lower fraction \(1-\epsilon\) of pairs can likewise be selected with mutually independent squareclasses and new primes above \(\lambda n^3\). In particular this gives \(\gg X^2\) independent classes, of full quadratic order. These results select cells, not all shifts in each good row.
+
 ## 1. The distinguished layer in each cell
 
 Work with \(X\le n\le2X\) and \(1\le j\le J=o(X)\). Let \(q=\gcd(n,j)\) and use the factor
@@ -70,5 +73,24 @@ Choose \(c,\lambda\) small enough, in terms of \(a,b,\epsilon\), to bound the ex
 If one of the selected primes for \((n,j)\) divides any \(A_{m,j'}\) in an earlier row or in a different cell in the same row, \((m,j')\) is also a point of \(\Lambda_p\). Thus \(t_p/2\) is a lower bound for the magnitude of any nonzero determinant of these two vectors. But \(m\le n\le2X\), \(j,j'\le J\), so \(|nj'-mj|\le2XJ\), while in both parameter choices \(t_p>T>4XJ\) for large \(X\). The determinant must vanish. The points then lie on the same integer direction. Say \((m,j')=q'(n/q,j/q)\). The exact order \(2q\) of \(u/v\) forces \(q'\) to be an odd positive multiple of \(q\) if \(A_{m,j'}=0\bmod p\), so \(m\le n\) gives \(q'=q\) and the same cell. Therefore the chosen prime is new, and has valuation one in the whole \(A_{n,j}\).
 
 In any finite proposed squareclass relation choose a term with maximal \(n\). Its new prime occurs exactly once in the product and does not divide any other term of that relation. The product is not a square. Counting the terms on the good rows now gives the announced dimensions.
+
+
+## 5. Pair density in nearly linear and linear menus
+
+If we only request nearly all **cells**, the aggregate error in (1) is compared with \(X^2J\), rather than \(X^2\) as in the simultaneous-row proof. This distinction permits a much wider menu. Count pairs in a dyadic interval throughout; the good subset is defined by the stated index-local cutoffs, so it is the same subset when intervals are combined.
+
+For \(j\le n/(\log n)^6\), take \(J=O(X/(\log X)^6)\) large enough to cover the menu throughout the interval. Choose
+\[
+ Y=8X^3/(\log X)^7,\qquad T=4X^2/(\log X)^5 .
+\]
+In (1) each term is \(O(X^2J/\log X)\) or smaller, taking \(J\) of order \(X/(\log X)^6\). Thus all but \(o(XJ)\) cells lose at most \(X/\sqrt{\log X}\) to the two restrictions. Exclude the \(o(X)\) atypical indices from §1, losing only \(o(XJ)\) more cells. The repeated-prime cost is then negligible relative to every remaining layer. This proves the claimed prime cutoff, and also subgroup order \(t_p>n^2/(\log n)^5\). Against any earlier menu cell, \(|nj'-mj|=O(n^2/(\log n)^6)\) (the menu is eventually increasing), so the same lattice and exact-order argument gives a new prime.
+
+For \(j\le cn\), use \(J=\lfloor2cX\rfloor\), \(T=32cX^2\), and \(Y=8\lambda X^3\). For \(c>0\) sufficiently small in terms of \(a,b\), \(u/v\ge\exp((\log a-c\log b)/c)>1\) uniformly. This ensures a uniform \(O_{a,b,c}(1)\) error in the cyclotomic log formula, and \(a^n\) dominates \(b^j\) exponentially for a uniform ABC bound. The right side of (1) is
+\[
+ O_{a,b}\bigl((c^2+c^{3/2}+\lambda+c\lambda^{1/3})X^3\bigr).
+\]
+First choose a fixed \(K\) so large that the indices with \(n/\varphi(n)>K\) account for at most an \(\epsilon/3\) fraction of cells, by the bounded mean and \(J\asymp cX\). At every other index each layer has log mass \(\gg_{a,b} X/K\). Then choose \(c\) small and \(\lambda/c\) small. The displayed error divided by \(cX^3\) can be made arbitrarily small, so Markov gives a loss of at most another \(\epsilon/3\) fraction while preserving a fixed positive share of every remaining layer's log mass. Repeated valuations cost only \(O_{a,b}(X/L_3(X))\) per term. This gives selected primes \(p>\lambda n^3\) and \(t_p>8cn^2\). Every earlier cone cell has \(m\le n\) and \(j'\le cm\), so \(|nj'-mj|\le cn^2<t_p/2\). The proof of §4 applies to the entire earlier menu, not merely to the selected good cells. Dyadic summation counts the selected pairs and proves the full quadratic conclusion.
+
+There is an identical minus-sign version for the eventually positive terms \(a^n-b^j\) in these menus. Use \(\Phi_q(u,v)\) in place of \(\Phi_{2q}(u,v)\), with the same lower bound \(\varphi(q)/q\ge\varphi(n)/n\), and the lattice \(a^x b^{-y}=1\bmod p\). Exact order \(q\) now prevents any earlier positive proportional cell. Independence is asserted separately for each sign, not for their union.
 
 This is an independence theorem, not a sieve for isolated square divisors: even a term with many new valuation-one primes could have another prime whose square divides it.
