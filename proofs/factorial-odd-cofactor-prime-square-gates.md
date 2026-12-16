@@ -30,3 +30,16 @@ Consequently the real part of the smoothed character sum is at least a positive 
  X\bigl(1-(1+\cos(\pi/m))\log u+o(1)\bigr),
 \]
 contrary to the subconvex estimate. The assumed exponent makes \(Y\le n\) by taking \(u\) sufficiently close to its allowed upper endpoint and \(\eta\) sufficiently small. The reflected statement uses \(Y\le k\). This proves both exclusions.
+
+## A cross-restriction between two reflected cofactors
+
+If an actual square hit and its reflected marker both have the indicated exact depths, write \(A_0=(n!+c)/p^2\), \(B_0=(c k!+\sigma)/p\), \(\sigma=(-1)^{k+1}\), and assume \(p\nmid A_0B_0\). Put \(T=p\,c^{m-1}\sigma A_0 B_0^{m-1}\). Then
+\[
+ T\equiv (c\sigma/p)^m \pmod \ell
+\]
+for every prime \(\ell\le\min(n,k)\) outside the fixed excluded support: substitute \(A_0\equiv c/p^2\) and \(B_0\equiv\sigma/p\). Since \(v_p(T)=1\), the Kummer character is nontrivial. The same proof therefore excludes
+\[
+ p\,\operatorname{rad}_m(c^{m-1}A_0B_0^{m-1})
+ \ \le\ \min(n,k)^{\nu_m-\epsilon}
+\]
+for sufficiently large \(\min(n,k)\). This compares the two prime-exponent signatures modulo \(m\); it does not require either individual cofactor to have small support.
