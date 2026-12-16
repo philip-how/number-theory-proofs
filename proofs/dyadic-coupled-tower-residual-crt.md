@@ -43,3 +43,19 @@ Every prime dividing \(2^n+1\) has order \(2^{s+1}d\) for some \(d\mid u\prod_i 
 For arbitrary nonzero signed polynomials, one can still cover all tuples whose index residues are pairwise cyclically separated by at least \(C\) modulo a fixed sufficiently large prime \(t\). Choose \(a^C>D\), and rotate as in §1. Distinct monomials now give distinct univariate exponents because the base-\(a\) digit blocks of the powers are disjoint. Thus no sign or constant condition is needed. In the finite specializations of §2, drop identically zero branches, and keep the same \(t\); a subtuple retains the separation property. Apply this construction across any finite list of distinct primes \(t\). A surviving index tuple must then fail separation at every selected prime \(t\); for \(L\) variables the relative density of such independent index tuples is at most the product of \(\min(1,\binom L2(2C-1)/t)\), by CRT. This is a statement about tuple indices, not the distribution of actual Wieferich primes.
 
 A finite congruence cover cannot remove the exceptional locus in general. Take \(a=b=2\), \(k=U_1/U_2-1\) with \(j_1>j_2\). For every fixed odd auxiliary prime \(q\), \(U_j\bmod q\) is eventually periodic, by the eventual periodicity of \(2^j\bmod\operatorname{ord}_q(2)\). For any finite list of odd auxiliary primes, take large distinct \(j_1,j_2\) in the same class modulo the least common multiple of their periods. Then \(k\equiv0\) at each such prime, so no one divides \(1+Adk\), regardless of \(d\). For even \(A\) the prime 2 cannot help. The separated-index cover is compatible with this obstruction and does not imply any restriction on general signed or nonsparse residuals.
+
+
+## 5. Combining the cover with a sparse numerical menu
+
+The same balanced rows can simultaneously exclude any fixed additional menu \(\mathcal L\) satisfying the full-height weighted sparseness hypothesis of the [packed-rank sieve](dyadic-positive-density-packed-rank-sieve.md#5-full-witness-height-for-lacunary-residual-menus-unconditionally): for every fixed sufficiently large \(C_0\),
+\[
+ \sum_{\substack{k\in\mathcal L\\k\le\exp(C_0Y)}}g(k)\ll(\log Y)^\rho,\quad
+ g(k)=\prod_{\ell\mid k,\ell\ge5}\left(1+\frac1{\ell-3}\right),\quad \rho<1.
+\]
+One may also include all \(k\le(\log X)^\rho\) on these rows. Unlike an argument through the natural density of arbitrary source primes, the CRT restrictions on each chosen factor \(r_i\) remain unchanged.
+
+For any specific limb \(d=c\prod_{i\in S}r_i\) with \(S\ne\varnothing\), fix all but one slot in \(S\), writing \(d=mr_i\). An actual square at the limb forces \(k\le\exp(O_s(d))\), and \(d\asymp X^{|S|}\). Apply the two-linear-forms upper-bound sieve to \(r_i\) and \(1+2^{s+1}mkr_i\) on its fixed reduced progression. The singular factor is \(\ll G(m)g(k)\), with the fixed progression modulus and \(s\) absorbed in the constant and \(G(m)=\prod_{\ell\mid m}(1+O(1/\ell))\). The fixed part of \(m\) contributes a constant, and the other factors are at least \(X\) and bounded in number, so \(G(m)\ll1\). The root-count errors do not depend on the size of \(k\), and both prime values exceed the sieve cutoff. For this slot the number of bad prime choices is consequently
+\[
+ O\left(\frac{X}{\log^2 X}(\log X)^\rho\right).
+\]
+The same bound for the additional short interval \(k\le(\log X)^\rho\) follows from the bounded mean of \(g(k)\). Sum over the other prime slots and over the finitely many limbs. This discards only \(o(X^B/(\log X)^B)\) tuples from §3, leaving the same order of distinct rows. The remaining witnesses still need to be excluded outside these menus; the argument does not show whole-row squarefreeness.
