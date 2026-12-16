@@ -57,3 +57,31 @@ For simultaneous contacts, let the two transferred rational targets be \(a,b\). 
 If \(a=b^3\) the first expression vanishes; if \(a=-b^3\) the second does. Since \(x,z\ne0\) have size \(O(\sqrt p)\), neither can vanish modulo \(p\) for large \(p\), proving the incompatibility and the sign claim.
 
 For fixed offsets and constant shifts, clear denominators of the first trace condition. The resulting integer at each possible \(x\) has log-height \(O(\log X+(|s_1|+|s_2|)\log(2+|s_1|+|s_2|))\), giving the desired divisor count if nonzero. If it is zero as an integer it fixes \(x\), and the \(O(\sqrt X)\) remaining \(z\)'s each cost \(O_\varepsilon(X^\varepsilon)\) by the nonzero norm equation above. Summing over the offset pairs proves the shared-prime bound. Wilson changes an upper target to a signed reciprocal at the reflected lower row; both possible signs may be tested without changing the estimate.
+
+
+## Exact simultaneous contacts at all lower anchors of a prime denominator
+
+For **every fixed prime denominator \(\ell\ge5\)** and every fixed nonzero integer shift \(c\), only finitely many primes \(p\equiv1\bmod\ell\) have
+\[
+ p\mid (jm)!+c\qquad\text{for every }1\le j\le(\ell-1)/2,\qquad m=(p-1)/\ell .
+\]
+Also only finitely many such \(p\) have every one of these factorials equal to a sign modulo \(p\), with the signs chosen independently. This is a simultaneous-contact theorem: it does not force a factorial row to be free of prime factors elsewhere.
+
+At \(\ell=5\) the independent signs were treated above. For one fixed integer \(c\), the trace \(x\) in the fifths calculation would be \(1/c-1/c^3\bmod p\). Its size \(O(\sqrt p)\) makes this a rational equality for large \(p\). It is not integral at \(|c|>1\) and is zero at \(|c|=1\), again impossible.
+
+For \(\ell\ge7\) use \(K=\mathbb Q(\zeta_\ell)\), its real subfield \(F\), \(\chi=\omega^{-m}\), and \(L=J(\chi,\chi)+\overline{J(\chi,\chi)}\). Write \(J_a=\sigma_a J\). At the chosen place over \(p\), expansion of the binomial sum gives \(J_a\equiv-F_{2a}/F_a^2\ne0\) for \(1\le a\le(\ell-1)/2\), where \(F_i=(im)!\); for the upper half of \(a\bmod\ell\) the sums vanish because their polynomial degrees are below \(p-1\). For the lower half, the surviving term has shift \(am\), and Wilson gives the displayed expression. Thus the conjugates of \(L\) reduce precisely to those lower-half values of \(J_a\). In the independent-sign case Wilson implies that they are signs. In the same-shift case they take just the two fixed rational values \(1/c,-1/c^3\).
+
+The trace \(L\) actually generates \(F\). Any automorphism fixing \(J\) must stabilize the set of lower-half nonzero orientations. A multiplier \(h>1\) in this half cannot stabilize it: \(b=\lceil\ell/(2h)\rceil\) also lies in the half, but \(\ell/2<hb<\ell\). As a stabilizing multiplier must be in the half by applying it to \(1\), this proves \(\mathbb Q(J)=K\). Now \(J\bar J=p\), so \(J\) solves a quadratic equation over \(\mathbb Q(L)\), forcing \(\mathbb Q(L)=F\).
+
+More generally suppose all conjugate traces reduce to one of two fixed rational targets \(u\ne v\). Clear their denominators with \(d>0\) and let \(y=2dL-d(u+v)\). Since \(p\) splits completely, the congruences at all embeddings give
+\[
+ y^2=C+p\gamma,\qquad C=d^2(u-v)^2\ne0,\qquad \gamma\in\mathcal O_F.
+\]
+All conjugates of \(\gamma\) are bounded independently of \(p\) since \(|\sigma(L)|\le2\sqrt p\). There are therefore only finitely many \(\gamma\) in this fixed integer lattice. Also \(\gamma\ne0\), since \(y\) generates \(F\), of degree at least three. If the two targets coincide, \(dL-du\) is divisible by \(p\) in \(\mathcal O_F\), and the size of every conjugate forces \(L=u\) for large \(p\), already impossible.
+
+Fix one of the finitely many possible \(\gamma\), and put \(E=\mathbb Q(\gamma)\). Because \(y\) generates \(F\) and \(y^2\in E\), \([F:E]\le2\). In either case \([E:\mathbb Q]\ge3\): \([F:\mathbb Q]=(\ell-1)/2\), and when this is even it is at least six for \(\ell\ge7\). If \(F=E\), the integer \(\operatorname{Norm}_{E/\mathbb Q}(C+p\gamma)\) is the square of \(\operatorname{Norm}(y)\). Otherwise write \(F=E(\sqrt\Delta)\) with \(\Delta\) integral and nonzero, and \(y=\sqrt\Delta\,u_0\) for \(u_0\in E\). Choose a fixed \(d_0\) with \(d_0/\sqrt\Delta\) integral, put \(D=\operatorname{Norm}_E(\Delta)\), and \(e=[E:\mathbb Q]\). Then
+\[
+ D d_0^{2e}\operatorname{Norm}_E(C+p\gamma)
+       =\big(D\operatorname{Norm}_E(d_0u_0)\big)^2 .
+\]
+In both cases the right square is integral and the left is a fixed polynomial in \(p\) of degree \(e\ge3\) with distinct roots \(-C/\sigma(\gamma)\). Siegel's theorem on integral points of this nonsingular hyperelliptic curve gives finitely many \(p\), with no effective cutoff asserted. This proves the simultaneous-contact claim. In particular it also prevents simultaneous square contacts at all these anchor rows, without addressing isolated square divisors.
