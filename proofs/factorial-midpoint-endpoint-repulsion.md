@@ -58,3 +58,13 @@ Let \(M=\max(k!,D_l)\). The valuations of \(D_l\) and \((3l)!\) differ in total 
  N\ll q\le |E|\ll M N^{-1/2+o(1)}(1+|d|).
 \]
 The cutoff makes the part without \(|d|\) negligible. Thus \(|d|\ge N^{\delta-o(1)}\), and \(d\) is three times the signed row gap up to \(O(k+l+1)\). This is again a result for specific windows; it does not exclude unrelated isolated witnesses.
+
+### Quarter anchors with small Gaussian trace
+
+There is a comparable assertion at \(q\equiv1\bmod4\) if its Gaussian representation \(q=a^2+b^2\), \(a\equiv1\bmod4\), has \(|a|\ll N^{1/3}\). Write \(r=(q-1)/4\) and \(D_l=\prod_{j=0}^{l-1}(4j+1)^4\). An actual contact at \(r-l\) or \(3r+l\) is separated from a nondegenerate endpoint contact at \(p\) by at least \(N^{\delta-o(1)}\) when \(\max(k!,D_l)\le N^{4/3-\delta}\).
+
+Indeed the necessary marker is \(A_1D_l+C4^{4l}\), with \(A_1=4a^2c^4,C=1\) at the lower row and \(A_1=4a^2,C=c^4\) at the reflected row, by the quartic identity in the Jacobi anchor note. Its nonzero size forces \(D_l\gg N^{1/3}\) and hence \(l\ge(1/12-o(1))\log N/\log\log N\). At the endpoint \(k!\gg N\), so \(k/l\le16-12\delta+o(1)\). Remove the power of 2 from \(k!\), form the reduced factors \(U,V\) against \(D_l\) as above, and set \(d=xq-4p\), with \(x=1\) or \(3\). Multiplying the marker by \(4c_E2^{v_2(k!)}U\) gives a multiple of \(q\) with value
+\[
+ E=4c_E C\,2^{v_2(k!)}U4^{4l}-A_1 V(4\sigma+d b_E),
+\]
+where \(b_E=(c_E k!+\sigma)/p\). An odd prime \(t\equiv1\bmod4\) in \((\max(l,k/4),4l-3]\) has fourth power in \(D_l\) but not in \(k!\). Thus \(E\ne0\) by reduction modulo \(V\). Comparing valuations with \((4l)!\) gives \(Vk!\le M\exp(O(l))\) for \(M=\max(k!,D_l)\). Use \(A_1\ll N^{2/3}\) and \(D_l\gg N^{1/3}\) to deduce \(N\ll|E|\ll M N^{-1/3+o(1)}(1+|d|)\), and hence the stated row gap. This conditional shape of the prime's Gaussian trace is used only to specify the window, not as a claim about how many such primes occur.
