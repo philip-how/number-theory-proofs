@@ -4,8 +4,8 @@
 
 For \(p\ge5\) put \(t_p=|\langle2,3\rangle\bmod p|\). Call \(p\) common Wieferich if \(2^{p-1}\equiv3^{p-1}\equiv1\bmod p^2\). Use the rectangle \(X\le n\le2X,\ 1\le j\le X\), normalized by its \(X^2+O(X)\) pairs. Consider the pairs with \(\gcd(n,j)=1\) for which \(2^n+3^j\) is not divisible by \(p^2\) for any **non-common-Wieferich** prime \(p\le Y\).
 
-* For every \(Y=Y(X)\to\infty\) with \(Y=o(X^2\log X)\), their proportion tends to a local limit \(\delta>0.51145\), independent of \(Y\).
-* At \(Y=CX^2\log X\) the lower limiting proportion is at least \(\delta-7C/16\), in particular exceeding \(0.07395\) at \(C=1\).
+* For every \(Y=Y(X)\to\infty\) with \(Y=o(X^2\log X)\), their proportion tends to a local limit \(\delta>0.56137\), independent of \(Y\).
+* At \(Y=CX^2\log X\) the lower limiting proportion is at least \(\delta-7C/16\), in particular exceeding \(0.01449\) at \(C=1.25\).
 * Under \(\sum_{p\ {\rm common\ Wieferich}}1/t_p<\infty\), the analogous local limit exists for **all** prime squares through any such subcritical \(Y\). Its positivity would require additional information.
 
 ## 1. A square hit imposes a lattice of larger determinant
@@ -81,11 +81,20 @@ for (let p=5; p<=N; p++) if (sp[p]===p) {
 console.log(sum.toString()); // 71695167710
 ~~~
 
-The same Rosser–Schoenfeld tail bound at \(10^6\) gives \(\sum_{p>10^6}1/(p\,t_p)<0.065247356\). Its relative primitive weight is at most \(4/3\) times that. Consequently
+A planar Minkowski estimate improves the tail. The congruence lattice \(2^h3^k=1\bmod p\) has determinant \(t_p\). In the coordinates \((x,y)=(h\log2,k\log3)\) the symmetric hexagon \(\max(|x|,|y|,|x+y|)\le R\) has area \(3R^2\), so its area in the integer coordinates is \(3R^2/(\log2\log3)\). A nonzero point in this hexagon would give a nonzero numerator \(2^{h^+}3^{k^+}-2^{h^-}3^{k^-}\) of absolute size less than \(e^R\), divisible by \(p\). Minkowski's theorem therefore forces \(t_p\ge3(\log p)^2/(4\log2\log3)\), by letting \(R\) approach the threshold for area \(4t_p\).
+
+At \(P=10^6\), writing \(L=\log P\), Rosser–Schoenfeld and partial summation give
+\[
+ \sum_{p>P}\frac1{p\,t_p}\le
+ \frac{4\log2\log3}{3}\cdot1.25506
+ \left(\frac1{2L^2}+\frac2{3L^3}\right)
+ <0.003660344 .
+\]
+Its relative primitive weight is at most \(4/3\) times that. Consequently
 \[
  \delta\ \ge\ \frac6{\pi^2}
- \left(1-\frac{71695167710}{10^{12}}-\frac43(0.065247356)\right)
- >0.51145.
+ \left(1-\frac{71695167710}{10^{12}}-\frac43(0.003660344)\right)
+ >0.56137.
 \]
 
 ## 3. Growing prime cutoffs
@@ -96,4 +105,4 @@ No prime \(p\equiv23\bmod24\) can hit: both 2 and 3 are squares modulo \(p\) by 
 \]
 where harmless endpoint errors can also be removed by normalizing by the exact rectangle size. The series converges. For subcritical \(Y\) the first term is \(o(1)\), and for \(Y=CX^2\log X\) it tends to \(7C/16\) by the prime number theorem in progressions. Take \(X\to\infty\) then \(K\to\infty\) to prove the two conclusions.
 
-For common Wieferich primes the reduction kernel instead has size one, so the lattice count becomes \(1+8X^2/t_p\). The stated additional summability condition makes the same tail argument work with them included. The same calculation gives lower limiting density \(>0.07395-(8/\pi^2)\sum_{\rm common}1/t_p\) at the cutoff \(X^2\log X\) with all primes included, positive, for example, if that sum is \(<0.09\). Neither this conditional step nor the unconditional result excludes all primes above the tested cutoff, or supplies an estimate for one fixed value of \(j\).
+For common Wieferich primes the reduction kernel instead has size one, so the lattice count becomes \(1+8X^2/t_p\). The stated additional summability condition makes the same tail argument work with them included. The same calculation gives lower limiting density \(>0.12387-(8/\pi^2)\sum_{\rm common}1/t_p\) at the cutoff \(X^2\log X\) with all primes included, positive, for example, if that sum is \(<0.15\). Neither this conditional step nor the unconditional result excludes all primes above the tested cutoff, or supplies an estimate for one fixed value of \(j\).
