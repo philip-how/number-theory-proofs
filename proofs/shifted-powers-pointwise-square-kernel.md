@@ -125,3 +125,19 @@ Choose the sign of the imaginary square root consistently for both rows. Then th
 ## Growing square multipliers in the shift
 
 If \(c=\sigma c_0 w^2\) with \(c_0\) fixed squarefree, \(q\nmid c_0w\), and \(1\le w\le q^{(1/2-\epsilon)n}\) for fixed \(\epsilon>0\), the same prime-base kernel bound (1) remains valid with constants depending on \(c_0,\epsilon\), not on \(w\) or \(q\). The norm and the valuations in the quadratic construction have the same form, and the small logarithm changes from \(O_c(q^{-n/2})\) to \(O_{c_0}(q^{-\epsilon n})\), which still suffices for the normalized logarithm argument. In the real degenerate case \(c_0D=1\), the factorization into \(y\pm w\) forces \(w\) comparable to \(q^n\) (also when \(q=2\), where the smaller factor is 2), contrary to the assumed scale. This is a moving-shift statement and does not settle any squarefree-infinitude question.
+
+## Bounded kernel multiplicity for composite bases
+
+For any fixed \(b,c\), each kernel occurs at most \(2^{\omega(b)+1}\) times among sufficiently large exponents of \(b^n+c\). For odd \(b\) coprime to \(c\), the bound can be \(2^{\omega(b)}\).
+
+Fix a kernel and choose one split prime above each \(q\mid b\). Split the exponents by the signs of their valuations at these primes. In each fixed sign pattern the valuation vectors are \(\mathbf k_j=j\mathbf e+\mathbf f\), with the fixed sign changes absorbed into the vectors. The small real logarithm (or the absolute principal angle) is \(2\operatorname{arsinh}(C b^{-j/2})\) in the real case and \(2\arcsin(C b^{-j/2})\) in the imaginary case, for a fixed \(C>0\). Both functions are strictly convex at large \(j\), and positive and decreasing.
+
+If the valuation span has rank one, the preceding same-field determinant or unit-circle ratio argument allows at most one large exponent in the pattern: the scalar valuation is a fixed nonzero multiple of \(j+\kappa\), and the ratio of the small logarithm or angle to \(j+\kappa\) is strictly decreasing eventually.
+
+Suppose the valuation rank is two and there are three exponents \(j_1<j_2<j_3\). In the real case the three logarithm-lattice vectors have nonzero determinant by strict convexity, since their valuation projections are affine in \(j\). Its magnitude is \(O_{b,c}(j_3 b^{-j_1/2})\) by expansion along the logarithm coordinate (the affine increments make the two-by-two valuation minors \(O_{b,c}(j_3)\)). Therefore \(\Delta\ll_{b,c}j_3 b^{-j_1/2}\). But the logarithm estimate gave \(j_3\ll_{b,c}\Delta\log j_3\). Since the common kernel is at most \(b^{j_1}+|c|\), equation (3) also gives \(\log j_3\ll_{b,c} j_1\). Combining leads to a contradiction as \(j_1\to\infty\).
+
+In the imaginary case, let \(T_0>0\) be the step of the valuation lattice in the \(\mathbf e\)-direction: its intersection with that line is \(\mathbb Z T_0\mathbf e\). The projection onto the \(\mathbf f\)-coordinate is a discrete subgroup of \(\mathbb Q\), with denominators bounded in terms of the fixed integer vectors, and contains 1 from every row. Thus the lattice covolume is \(\asymp_{b,c}T_0\), giving \(j_3/T_0\ll_{b,c}\log j_3\). The integers
+\[
+ (j_2-j_3)/T_0,\quad (j_3-j_1)/T_0,\quad (j_1-j_2)/T_0
+\]
+annihilate the three valuation vectors. The corresponding product of the norm-one elements is a root of unity. Its argument is congruent to the same weighted sum of their principal angles, which is nonzero by strict convexity and has absolute size \(O_{b,c}((\log j_3)b^{-j_1/2})\). As above \(\log j_3=O_{b,c}(j_1)\), making this strictly between zero and the first nonzero root-of-unity argument for large \(j_1\). This contradiction proves at most two exponents per pattern. For odd coprime bases the valuation rank is one, as asserted.
