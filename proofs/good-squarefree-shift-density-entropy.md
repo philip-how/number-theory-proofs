@@ -1,0 +1,101 @@
+# How many shifts must meet a dense set in $r$-free values?
+
+*AI-assisted proof note, December 2026. This is an extremal positive-density result related to property $P$ in Erdős #1102. It does not apply to the density-zero powers or factorial examples.*
+
+Fix an integer $r\ge2$ and put $q=1/\zeta(r)$. For $A\subseteq\mathbb N$, call a positive integer $j$ good if
+$$
+ \overline d\{a\in A:a+j\text{ is }r\text{-free}\}>0.
+$$
+For $0<\alpha<1$, define
+$$
+ T_r(\alpha)=\inf_{\overline d(A)\ge\alpha}\ 
+              \underline d\{j\ge1:j\text{ is good for }A\}.
+$$
+As $\alpha\downarrow0$, writing $Z=\log(1/\alpha)/r$, one has
+$$
+ T_r(\alpha)=q+\left(\frac{q}{r-1}+o(1)\right)
+                     \frac{Z^{1-r}}{\log Z}.
+\tag{1}
+$$
+In particular, for squarefree values the surplus over $6/\pi^2$ is asymptotic to
+$$
+ \frac{12/\pi^2}{\log(1/\alpha)\,\log\log(1/\alpha)}.
+$$
+The lower bound holds for arbitrary upper-density $A$, without a natural density assumption. A single residue class modulo the product of the first sufficiently many $p^r$ attains the upper bound to the stated precision. This gives a quantitative strengthening of the positive-density obstruction behind [van Doorn and Tao's property $P$ result](https://arxiv.org/abs/2512.01087).
+
+## 1. From an integer set to a compact-group correlation
+
+Use $G=\prod_p\mathbb Z/p^r\mathbb Z$, with product Haar measure $\mu$, and let $g$ be the indicator of $\{x:x_p\ne0\text{ for every }p\}$. The empirical measures of all natural numbers converge weakly to $\mu$, by CRT on finite quotients. For a given $A$, choose a prefix subsequence along which its proportion tends to $\alpha'=\overline d(A)\ge\alpha$, then a weakly converging subsequence of the counting measures divided by the prefix length. Their limit has density $0\le f\le1$ with respect to $\mu$ and mass $\int f=\alpha'$, because the original measures were dominated by the corresponding empirical measures of all natural numbers.
+
+Define $F(j)=\int f(x)g(x+j)\,d\mu(x)$ for $j\in G$. Replacing $g$ by the screen through primes $p\le P$ gives continuous cylinder correlations converging uniformly to $F$, since the uniform error is at most $\sum_{p>P}p^{-r}$. For fixed integer $j$, along the chosen prefix subsequence the actual $r$-free intersection density tends to $F(j)$: first use the finite CRT screen, and bound the ambient upper density removed beyond it by $\sum_{p>P}p^{-r}$. For the latter claim, at prefix length $N$ a large square-power divisor has $p\le(N+j)^{1/r}$, so the interval endpoint errors divided by $N$ tend to zero. Thus every positive integer with $F(j)>0$ is good. The positivity set is open, so equidistribution on finite quotients, applied to increasing finite unions of cylinders in it, gives lower density of good shifts at least $\mu(F>0)$.
+
+Let $\nu$ be the probability measure of density $f/\alpha'$, with marginal $\nu_p$ on the $p$-coordinate. For independent $x,y\sim\nu$, write
+$$
+ b_p=\Pr(x_p=y_p)=\sum_{u\bmod p^r}\nu_p(u)^2.
+$$
+We have $\int F=q\alpha'$. Also, by integrating first over $j$ in the second moment,
+$$
+ \int F^2=q(\alpha')^2\,\mathbb E_{x,y}
+             \prod_{p:x_p\ne y_p}\left(1-\frac{1}{p^r-1}\right).
+\tag{2}
+$$
+At a coordinate where $x_p=y_p$, there is only one excluded value of $j_p$; otherwise there are two. This gives the factor in (2). By Cauchy–Schwarz,
+$$
+ \mu(F>0)\ \ge\frac{(q\alpha')^2}{\int F^2}.
+\tag{3}
+$$
+
+## 2. How much collision mass can a dense set buy?
+
+The relative entropy of $\nu$ against $\mu$ is at most $L=\log(1/\alpha)$, since its density is at most $1/\alpha'$. Write $D_p$ for the relative entropy of $\nu_p$ against the uniform distribution on $p^r$ classes. For each finite collection of primes, the sum of marginal deficits is bounded by the joint deficit by entropy subadditivity, and the latter is bounded by the full relative entropy by Jensen. Thus $\sum_p D_p\le L$.
+
+If $u_p$ is the largest atom of $\nu_p$, then $b_p\le u_p$. Its entropy is bounded above by $\log2+(1-u_p)\log(p^r)$, by separating out the largest atom and then maximizing the entropy of the remainder. Consequently
+$$
+ b_p\le y_p+\frac{\log2}{r\log p},\qquad
+ y_p=\min\left(1,\frac{D_p}{r\log p}\right),\qquad
+ \sum_p (r\log p)y_p\le L .
+\tag{4}
+$$
+
+Fix $0<\epsilon<1/4$, and only use primes $p\ge\epsilon Z$ in (2), with $Z=L/r$. Their total weight $\sum_{p\ge\epsilon Z}(p^r-1)^{-1}$ tends to zero. Uniformly for all $x,y$, the product over those primes is at most
+$$
+ 1-(1-o(1))\sum_{\substack{p\ge\epsilon Z\\x_p\ne y_p}}\frac{1}{p^r-1},
+$$
+using $\prod(1-u)\le e^{-\sum u}$ and the uniform small total. Thus we need a lower bound for $\sum_{p\ge\epsilon Z}(1-b_p)p^{-r}$. The additive entropy error from (4) costs at most
+$$
+ O_r\!\left(\sum_{p\ge\epsilon Z}p^{-r}/\log p\right)
+ =o_{\epsilon,r}\bigl(Z^{1-r}/\log Z\bigr).
+$$
+
+The budget in (4) can save the most $p^{-r}$ weight by using the smallest primes first: the ratio of weight to cost, $p^{-r}/(r\log p)$, decreases with $p$. In fact for $T=(1+2\epsilon)Z$, the total cost of primes $\epsilon Z\le p\le T$ exceeds $L$ for large $Z$, by the prime number theorem. Any weight saved for $p>T$ can therefore be charged against unused cost at primes in $[\epsilon Z,T]$ at no better weight per cost. This proves
+$$
+ \sum_{p\ge\epsilon Z}(1-y_p)p^{-r}\ \ge\ \sum_{p>T}p^{-r}
+ \ \sim\ \frac{(1+2\epsilon)^{1-r}}{r-1}\frac{Z^{1-r}}{\log Z}.
+$$
+Combining with (2)–(4), and then letting $\epsilon\downarrow0$, gives the lower bound in (1), uniformly over the original set $A$.
+
+## 3. The matching construction
+
+Choose $z=(1-o(1))Z$ such that $Q=\prod_{p\le z}p^r\le1/\alpha$, possible by the prime number theorem. Take $A=Q\mathbb N$. A shift $j$ is good exactly when $j\ne0\bmod p^r$ for all $p\le z$: otherwise there are no $r$-free values in that translate, and if the small classes are allowed the remaining primes give a positive product density on that progression by CRT and the summable tail. The density of good shifts is therefore $\prod_{p\le z}(1-p^{-r})$, which is
+$$
+ q+\left(\frac{q}{r-1}+o(1)\right)\frac{Z^{1-r}}{\log Z}.
+$$
+This proves (1).
+
+
+## A finite-product reduction
+
+There is also an exact finite combinatorial model behind the extremal problem. On
+$$
+ G_s=\prod_{i=1}^s\mathbb Z/m_i\mathbb Z,\qquad
+ B=\prod_{i=1}^s\bigl((\mathbb Z/m_i\mathbb Z)\setminus\{0\}\bigr),
+$$
+minimize $|A+B|/|G_s|$ subject to $|A|/|G_s|\ge\alpha$. Its value equals the minimum, over hereditary families $\mathcal H\subseteq 2^{[s]}$, of
+$$
+ \mathbb P_{(1/m_i)_i}(S\in\mathcal H)
+ \quad\text{subject to}\quad
+ \mathbb P_{(1-1/m_i)_i}(S\in\mathcal H)\ge\alpha,
+$$
+where the subscript records independent coordinate inclusion probabilities. This applies in particular to $m_i=p_i^r$.
+
+Indeed compress each coordinate fiber of $A$ to the initial segment of the same cardinality, using the order $0,1,\dots,m_i-1$. For a fixed output on the other coordinates, the contributing fibers are determined independently of the compressed coordinate. The neighborhood of a contributing fiber is empty for size zero, all classes except one for size one, and all classes for size at least two. Compression aligns all holes of the singleton neighborhoods and so cannot enlarge the union. Repeated compressions reach a downset: any nontrivial compression decreases the sum of all coordinate indices over $A$. For a point $y$ the coordinatewise smallest allowed representative of an $a$ with $y-a\in B$ has coordinate 1 where $y_i=0$ and 0 elsewhere. Hence $y\in A+B$ if and only if that zero-coordinate footprint belongs to the downset. Saturating $A$ by all vectors whose support indicator is in the downset increases its cardinality without changing its neighborhood. Such saturated sets correspond exactly to hereditary support families, and the two product measures follow. This is a reduction, not a claim of an exact optimizer for every finite $\alpha$.
