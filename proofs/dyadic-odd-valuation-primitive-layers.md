@@ -2,6 +2,9 @@
 
 *Research note, 16 December 2026. AI-assisted derivation; no priority claim. This does not settle the fixed-shift squarefree question in [Erdős problem #1102](https://www.erdosproblems.com/1102).*
 
+**Prior-work correction and a pointwise simplification.** [Granville, Theorem 1](https://arxiv.org/pdf/1212.6306#page=2) supplies a primitive prime of odd valuation for every \(2^m-1\) with \(m>1\), except \(m=6\). With \(m=2^{s+1}d\) this is an odd-valuation primitive prime in the corresponding cyclotomic layer. Its valuation transfers unchanged to \(2^{2^s u}+1\) unless \(p\mid u\), by LTE. Chosen primes for different \(d\) are distinct, so at most \(\omega(u)\) ranks are lost this way, and at most one from \(m=6\). In particular \(L_s(u)\ge\tau(u)-\omega(u)-1\), uniformly in \(s\). Also every \(d\ge\sqrt u\) transfers its prime (apart from the same exception): \(p>2d\), \((p,d)=1\) and \(pd>u\). These pointwise facts imply the normal and maximal layer counts and kernel lower bounds below by standard divisor estimates. The spectral proof is an alternative route to those bounds, not a priority or improvement claim.
+
+
 For odd \(u\), let \(L_s(u)\) count the divisors \(d\mid u\) for which \(\Phi_{2d}(2^{2^s})\) supplies a prime \(p\) with \(\operatorname{ord}_p(2)=2^{s+1}d\) and odd valuation in the **whole** number \(2^{2^s u}+1\). Different such layers supply different primes. Let \(D_s(u)\) be the product of all primes of odd valuation in that number.
 
 **Theorem.** For every \(0<\epsilon<1\), on a density-one subset of odd \(u\), simultaneously for every \(s\ge0\), at least \((\log u)^{\log 2-\epsilon}\) of the counted layers have \(d\ge u^{1-\epsilon}\). In particular each gives a different odd-valuation prime \(p>2^{s+1}u^{1-\epsilon}\), and
