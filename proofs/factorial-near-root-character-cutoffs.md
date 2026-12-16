@@ -63,3 +63,23 @@ n\sum_{\substack{p\le n\\p\equiv1\bmod\ell}}\frac{\log p}{p-1}+\log\ell
 \le (1/2+o(1))n\log n
 $$
 uniformly in $\ell$: if $\ell>n$ there is no support at all. For each fixed $\ell$, the sum is $(1/(\ell-1)+o(1))\log n$ by the prime number theorem in progressions and partial summation. For the remaining $\ell\le(\log n)^2$, the part up to $\ell^2$ is $O((\log\ell)^2/\ell)=O(1)$ by summing over the integers $1\bmod\ell$. Above $\ell^2$, Brun–Titchmarsh and partial summation give $O((\log n)/(\ell-1))$ with an absolute constant. This is less than, say, $(\log n)/3$ upon excluding a sufficiently large fixed finite menu, which was covered by the first estimate. Finally for $\ell>(\log n)^2$, direct summation over integers $1\bmod\ell$ gives $O((\log n)^2/\ell)=O(1)$. This contradicts the lower bound on the cyclotomic factor. In particular the conditional $\ell$-kernel estimate above applies globally for every fixed odd $\ell$.
+
+
+## No fourth powers, and a uniform fourth-power-free cofactor
+
+For all sufficiently large $n$, $1+n!/c$ is not a fourth power, uniformly for $0<|c|\le n/2$. Only $c>0$ needs treatment. If $1+n!/c=y^4$, then $y^2+1$ divides $n!/c$; its odd prime divisors are $1\bmod4$ and its 2-adic valuation is at most one. Put $F=\prod_{p\equiv1\bmod4}p^{v_p(n!)}$. The prime number theorem in progressions yields
+$$
+\log F=\tfrac12\log(n!)+\tfrac n2(C-\log 2)+o(n),\qquad
+C=\sum_{p\ \mathrm{odd}}\frac{\chi_4(p)\log p}{p-1}
+=-\frac{L'(1,\chi_4)}{L(1,\chi_4)}
+-\sum_{p\equiv3\bmod4}\frac{2\log p}{p^2-1}<0.
+$$
+To justify the factorial asymptotic, $v_p(n!)/n$ tends to $1/(p-1)$; the contributions from powers $p^j$, $j\ge2$, have absolutely summable tails. For $j=1$ interchange the sum over odd $p>Y$ and the count $\lfloor n/p\rfloor$. The bound $|\sum_{p\le x}\chi_4(p)\log p|\ll_B x/\log^B x$ makes the tail after division by $n$ at most $O_B((\log Y)^{1-B})$, by summing up to $n/Y$. This permits passage to the limit. The Euler-product identity for $C$ follows from the same convergence; $L'(1,\chi_4)>0$ by the alternating decreasing series beginning $\log3/3-\log5/5+\cdots$. Now $\log(y^2+1)\ge \tfrac12\log(n!)-O(\log n)>\log(2F)$, a contradiction. Together with the odd-exponent argument there are no perfect powers of exponent at least three in the normalized rows.
+
+Even if the normalized row *is* a square, a large cofactor remains after removing fourth powers. Suppose $1+n!/c=y^2$, and write $y=dv^2$ with $d>1$ squarefree by the fourth-power exclusion. Every prime of $d$ exceeds $n$. Also $(d/p)=1$ for every prime $p\le n$, $p\equiv1\bmod4$, because $y\equiv\pm1\pmod p$ and both signs are quadratic residues. We claim $d>n^{2\sqrt e-\epsilon}$.
+
+Take $H=\lfloor n^{t/2}\rfloor$, $1<t<\sqrt e$, and consider the norms $a^2+b^2$ for $1\le a,b\le H$ with $a$ odd and $b$ even. For $n$-smooth norms the character $(\frac{a^2+b^2}{d})$ is one: inert odd primes of $\mathbb Q(i)$ have even exponent, and reciprocity has no sign because the norm is $1\bmod4$. A nonsmooth norm has just one prime factor $p>n$, necessarily split in $\mathbb Q(i)$ since $a,b<p$. For each such $p$, the two Gaussian prime lattices, each a rotated and scaled square lattice of determinant $p$, give at most $H^2/(2p)+O(H/\sqrt p+1)$ points altogether after imposing the parity coset. The total error for $p\le2H^2$ is $O(H^2/\log H)$, and prime Mertens in the split class bounds the nonsmooth proportion by $\log t+o(1)$. Hence the character sum over the parity box is $\gg_t H^2$.
+
+On the other hand, [Heath-Brown's binary quadratic character bound, Lemma 2](https://arxiv.org/pdf/1411.4816) gives $o(H^2)$ if $H\gg d^{1/4+\delta}$ for fixed $\delta>0$. To apply it, write $a=2u+1$, $b=2v$, absorb the inverse of 2 modulo the odd modulus $d$ as an integer translation of the $u$-box, and use the form $u^2+v^2$. For $d\le n^{2\sqrt e-\epsilon}$, choose $t$ sufficiently close to $\sqrt e$ and $\delta$ sufficiently small. This contradiction proves the claim.
+
+Thus for all the normalized rows, the fourth-power-free part of $|1+n!/c|$ exceeds $n^{4\sqrt e-\epsilon}$ for every fixed $\epsilon>0$ once $n$ is large. When $D\ne1$, it is divisible by $|D|$; in the square case it is $d^2$. Since all its prime factors exceed $n$, the same lower bound holds for the cofactor after removing any fourth-power divisor from $n!+c$. Under GRH the uniform bound strengthens to $\exp(\Omega(\sqrt n))$: the square case uses the least prime split in $\mathbb Q(i)$ and nonsplit in $\mathbb Q(\sqrt d)$, which cannot be at most $n$. This does not exclude Brocard-type squares themselves.
