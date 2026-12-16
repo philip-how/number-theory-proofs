@@ -40,3 +40,21 @@ Set \(M=\max(k!,S_l)\). We have \(2^v U S_l=V k!\le M N^{o(1)}\). If \(k\le2l\),
  N\ll q\le |E|\ll M N^{-1+o(1)}+(M/N)N^{o(1)}|d|.
 \]
 The first term is \(o(N)\) by the cutoff. Thus \(|d|\ge N^{\delta-o(1)}\); since \(d=2(n_M-n_E)-2sl-2k-1\), the row gap satisfies the same lower bound. The endpoint-only case is in the [separate endpoint note](factorial-cross-prime-endpoint-spacing.md).
+
+## Endpoint repulsion at the two third anchors
+
+The same method separates an endpoint contact at \(p\) from a contact at a prime \(q\equiv1\bmod3\) on either \(r-l\) or \(2r+l\), with \(r=(q-1)/3\). Put \(D_l=\prod_{j=0}^{l-1}(3j+1)^3\). If both markers are nonzero and \(\max(k!,D_l)\le N^{3/2-\delta}\), their row gap is at least \(N^{\delta-o(1)}\). The endpoint marker is as before; the third marker is the necessary Gauss-trace marker from the [Jacobi anchor note](factorial-jacobi-anchor-square-gates.md).
+
+In detail, the trace identity \(A(r!)^3\equiv1\bmod q\), \(|A|\le2\sqrt q\), gives a marker \(B_l=A_1D_l+C3^{3l}\) with \(|A_1|\ll\sqrt N\) and fixed-magnitude nonzero \(C\). At \(r-l\), \(A_1=(-1)^{l+1}c^3 A,\ C=-1\); at \(2r+l\), reflection gives \(A_1=A,\ C=-c^3\). The nonzero markers force \(k!\gg N\) and \(D_l\gg\sqrt N\). In particular \(k\le(3/2-\delta+o(1))\log N/\log\log N\), \(l\ge(1/6-o(1))\log N/\log\log N\), and both offsets are \(O(\log N/\log\log N)\).
+
+Write \(k!=3^v K\) with \(3\nmid K\), \(G=\gcd(K,D_l)\), \(U=K/G\), \(V=D_l/G\). Put \(d=a q-3p\) with \(a=1\) at \(r-l\) and \(a=2\) at \(2r+l\). For the endpoint shift \(c_E\), set \(\sigma=(-1)^{k+1}\) and \(b=(c_E k!+\sigma)/p\). Multiply the third marker by \(3c_E3^vU\), and substitute \(3p\equiv-d\bmod q\), to obtain
+\[
+ q\mid E=3c_E C\,3^vU3^{3l}-A_1 V(3\sigma+d b).
+\]
+This integer is nonzero. Indeed \(k/l\le9-6\delta+o(1)\), so there is a prime \(t\equiv1\bmod3\) in \((\max(l,k/3),3l-2]\) by the prime number theorem in the fixed progression. Its cube divides \(D_l\) and not \(k!\), hence \(V\) has a prime factor growing beyond the fixed \(|3c_E C|\). Since \(3\nmid V\) and \(\gcd(U,V)=1\), the first term of \(E\) is not a multiple of \(V\).
+
+Let \(M=\max(k!,D_l)\). The valuations of \(D_l\) and \((3l)!\) differ in total absolute logarithmic weight by \(O(l)\): for each prime power \(t^j\) with \(t\ne3\), the count of its multiples among \(1\bmod3\) in \([1,3l]\) differs from a third of all its multiples by at most \(2/3\). Sum the resulting weighted errors over prime powers and include the \(3\)-part of the factorial. Because \(k!\) and \((3l)!\) are nested under divisibility, this proves \(3^v U D_l=V k!\le M\exp(O(l))=M N^{o(1)}\). Using \(D_l\gg\sqrt N,\ k!\gg N\) and \(|b|\ll k!/N\), we get
+\[
+ N\ll q\le |E|\ll M N^{-1/2+o(1)}(1+|d|).
+\]
+The cutoff makes the part without \(|d|\) negligible. Thus \(|d|\ge N^{\delta-o(1)}\), and \(d\) is three times the signed row gap up to \(O(k+l+1)\). This is again a result for specific windows; it does not exclude unrelated isolated witnesses.
