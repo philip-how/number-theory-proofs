@@ -140,3 +140,23 @@ $$
  bX\log X<p\le B(2X)\log(2X).
 $$
 A prime in this region cannot serve two distinct primitive pairs in the finite menu: the Fermat-quotient congruence at depth two gives $p\mid j'n-jn'$, and this nonzero integer would have absolute value less than $2X\max j<p$ for all sufficiently large $X$. Equivalently, the same follows from the lifted order dividing the determinant. Therefore $K\delta X/4$ is at most the number of primes through $B(2X)\log(2X)$, which is $O((B+1)X)$. This bounds the size of any finite failing set and hence the entire exceptional set. Taking more than that many of the first eligible primes gives the asserted size of a successful choice.
+
+
+### Simultaneous ordinary avoidance for arbitrary fixed menu size
+
+For every fixed $k\ge1$ there are constants $\delta_k>0$ and $j_k$ such that the following holds. For every fixed $B>0$, one may delete a set of $O_k(B+1)$ odd primes from the primes $j>j_k$ so that **every** list of at most $k$ distinct remaining primes has a set of exponents of upper natural density at least $\delta_k$ avoiding ordinary squares $p^2$ with $p\le Bn\log n$ in every term $2^n+3^j$ on the list.
+
+For the low sieve, the combined constraints at ordinary $p\le k$ are jointly admissible uniformly over all such lists, without an arithmetic progression restriction on $j$. Indeed impose $2^n=1\bmod p^2$ by fixing $n$ to be $0$ modulo the least common multiple of the corresponding periods. For $p\ge5$, $(-3)^j\ne1\bmod p^2$ when $j>k^2$ is prime: the order of $-3$ is nontrivial and at most $p(p-1)<j$. The primes 2 and 3 cause no square constraints on these values. The independent-digit part of the uniform sieve above gives constants $\rho_k,b_k>0$ such that in any $[X,2X]$ at least $\rho_k X$ rows of each fixed list are free of ordinary squares through $b_k X\log X$.
+
+Take $\delta_k=\rho_k/16$, and enlarge $j_k$ so excluding the rows divisible by any of the $k$ primes on a list costs at most $\rho_kX/4+O(k)$. Consider the $k$-uniform hypergraph whose edges are lists failing the stated upper density threshold. A matching of $T$ disjoint edges has a common sufficiently large $X$ at which each edge contributes at least $\rho_k X/4$ distinct primitive row–shift witness incidences above the low cutoff. A witness prime can serve only one incidence across the matching by the determinant argument, since the union is a fixed finite prime menu. Thus $T=O_k(B+1)$. The vertices of a maximal matching, at most $kT$ primes, meet all bad edges. After deleting them all lists of size $k$ succeed; smaller lists can be extended to size $k$ among the remaining primes.
+
+There is also a simple conditional all-prime version. One sufficient hypothesis is
+$$
+ \sum_{\substack{p\ge5\\q_p(2)=q_p(3)=0}}
+ \frac{\log(2r_p')}{r_p'}<\infty,
+ \qquad r_p'=\operatorname{ord}_p(-3).
+ \tag{6}
+$$
+Here the hypothesis uses the order of $-3$ itself, not the order of $-3/2$ used earlier. Fix the initial modulus $L$ to contain the small-prime periods $\operatorname{ord}_{p^2}(2)$ through a large fixed cutoff $Y$, and use $n=Lm$ for each shift on a list. The small primes are safe by the same anchor $2^n=1$, for $j>Y^2$. For $p>Y$, a possible congruence in $m$ has period $t$ divisible by $r_p'/\gcd(r_p',j)$; if $p$ is ordinary it has the extra coprime factor $p$. If $p$ is base-2 Wieferich and $p\ne j$, a square hit forces it to be common Wieferich. The exceptional prime $p=j$ is harmless at density scale: if compatible its period is at least $r_j'$, which tends to infinity with $j$, since $\lvert(-3)^{r_j'}-1\rvert\ge j$.
+
+The reciprocal tails for ordinary primes are uniformly small for large prime $j$, by the same Brun–Titchmarsh average used earlier (now $r_p'\gg\log p$). The common-prime tails are small on a relative density-one set of prime $j$, by the same average with (6). Choose the base tails sufficiently small for a union over $k$ members. For each fixed finite group of lists, on $m\in[X,2X]$ remove common periods $t\le X$ by the reciprocal tail, and remove $X<t\le d\le C X$ as $o(X)$, where $d=\operatorname{ord}_{p^2}(2)$ and $C$ is a sufficiently large constant for the fixed union. Indeed $p>d>X$ in that common-prime range and $1+X/t\le(1+C)X/t$. The remaining common primes with $d>CX$ inject along with the high ordinary primes by the exact lifted determinant, not necessarily its divisibility by $p$. Counting only primes through $Bn\log n$ gives the same disjoint-edge argument and finite deletion, now within the density-one set of eligible primes and with constants depending on $k,L$. This conditional conclusion still leaves open all witnesses beyond the stated cutoff.
