@@ -88,3 +88,38 @@ For nonzero dividends, the number of contacts is
  O_\epsilon\bigl(X^{1/2+\rho+\theta+\max(\rho,\theta+4\alpha-1/2)+\epsilon}\bigr),
 \]
 by counting \((D,d,t,\mu',s,\mathrm{sign})\) and divisors. There is no count over \(a\). A zero dividend would force \(D^2\mid 2dV\), placing it in the tame sector with at most \(O_\epsilon(X^{\rho+4\alpha+\epsilon})\) contacts when \(\rho+4\alpha<1\). If \(v_2(d)\le2\), there is no zero dividend at all, since \(p\equiv1\bmod8\) gives \(4\mid D\) and \(V\) is odd. In particular, at each fixed rational target the count has a power saving for \(\theta<1/2-2\alpha\).
+
+## An unconditional count for each fixed offset
+
+Fix **any integer** \(s\) and \(c\ne0\). The number of primes \(X\le p\le 2X\), \(p\equiv1\bmod8\), for which \(p\mid((p-1)/8+s)!+c\) is
+\[
+ O_{c,s,\epsilon}(X^{7/8+\epsilon}).
+\]
+In particular this bounds every square-contact subfamily at that fixed offset, without a small-phase or near-axis hypothesis.
+
+The tame gate still holds for negative fixed \(s\): express \(F_1\) as the factorial at \(m+s\) times the fixed number of missing factors, whose reductions are rational constants. Thus \(F_1\equiv u/v\bmod p\) for fixed nonzero integers \(u,v\), and the gate is \(T A^2D-\lambda p=V\), where \(T=8u^4>0\) and \(V=\pm v^4\ne0\) are fixed. Orient \(D>0\) by changing the sign of \(V\) if needed. Set \(K=TD-\lambda\); then
+\[
+ K A^2-2\lambda B^2=V .
+\]
+For negative offsets the parity shortcut for \(\lambda\) or \(K\) being nonzero need not apply. When \(\lambda=0\), the equality fixes finitely many pairs \(A,D\), and \(C^2-2B^2=A^2-D^2\) is a fixed nonzero norm equation with \(O_{c,s}(\log X)\) solutions. When \(K=0\), it fixes \(B,D\), and \(C^2-A^2=2B^2-D^2\ne0\) gives finitely many divisor pairs. The same elementary exception handling applies to the version interchanging the roles of \(A,B\).
+
+The preceding small-sector counts with exponent \(7/16\) for each coordinate cost \(O(X^{7/8+\epsilon})\) in total; their norm-equation proofs apply with either parity of \(V\) after setting aside these degeneracies. For the complement,
+\[
+ \lambda\asymp D A^2/X>0,\qquad K\asymp D B^2/X>0,
+ \qquad X^{5/16}\ll \lambda,K\ll X^{1/2}.
+\]
+Cover the four-variable ranges by dyadic boxes, refined by bounded factors if necessary, with base sizes \(D_0,E_0\) for \(|A|,|B|\), coefficient sizes \(U_0,V_0\), and \(x\asymp KA^2\asymp2\lambda B^2\le O(X^{3/2})\). The boxes can satisfy \(U_0=x/D_0^2,\ V_0=x/E_0^2\) in [Reuss, Theorem 1](https://arxiv.org/pdf/1212.3150), with \(k=2,l=1,h=\pm V\): take the centres proportional to a representative solution in each sufficiently fine box, since the two products differ by the fixed \(V\). Both log products are comparable to \(\log x\), and \(D_0E_0\gg X^{7/8}\gg x^{1/2}\). The theorem's bound has the form
+\[
+ x^\epsilon\min\{(D_0E_0 M)^{1/2}+D_0+E_0,\ (U_0V_0 M)^{1/2}+U_0+V_0\},
+ \qquad
+ \log M=\tfrac98(1+o_\epsilon(1))\frac{\log(D_0E_0)\log(U_0V_0)}{\log x},
+\]
+where the arbitrarily small relative loss can be absorbed in \(\epsilon\). Write \(D_0E_0=x^\psi\), so \(U_0V_0=x^{2-2\psi}\). On \(0\le\psi\le1\),
+\[
+ \min(\psi,2-2\psi)+\tfrac98\psi(2-2\psi)\le 7/6
+\]
+by maximizing each quadratic on the two sides of \(2/3\). Thus each box contributes \(O(x^{7/12+\epsilon}+X^{1/2+\epsilon})=O(X^{7/8+\epsilon})\), and the logarithmically many boxes cost only another arbitrarily small exponent. Every tuple determines \(p=A^2+2B^2\). The use of fixed \(s\) here keeps \(V\) fixed in Reuss's theorem.
+
+## Finite verification
+
+The [exact verifier](../computations/eighth-anchor-census.js) exhausts \(317{,}477\) primes \(p\equiv1\bmod8\) up to \(20{,}000{,}000\), the four offsets \(0\le s\le3\), and the six shifts \(c=\pm1,\pm2,\pm3\). It uses the necessary tame gate to select 45 sign-blind candidates and checks each factorial directly modulo \(p^2\). There are 12 nonzero prime contacts and only one nonzero square contact: \(p=41,n=7,c=3\), since \(7!+3=3\cdot41^2\). The zero value \(2!-2\) at \(p=17\) is excluded. This is a finite check, not the argument for the asymptotic bounds.
