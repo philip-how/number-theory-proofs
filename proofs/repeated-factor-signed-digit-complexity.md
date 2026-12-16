@@ -60,3 +60,18 @@ Suppose \(G=\sum_{j=1}^k c_j a^{b_j}\), now with arbitrary nonzero integer coeff
  \log_a G_{\rm mid}\le 2n/Q+Q^{k-1}(1+\log_a L)+\log_a n .
 \]
 Indeed, for each prime of \(G_{\rm mid}\) the selected irreducible factor still cannot divide \(P\), regardless of full-depth primes in \(G\). Bound the archimedean polynomial values by \(L\) times the largest monomial modulus; all coefficient valuations at a base prime are nonnegative, so the lower local bounds are unchanged. At least one \(b_j=0\) still follows from \(G\mid N\). No mass of the full-depth factors is bounded by this refinement. For example, applied to the squarefree kernel, it bounds only the product of odd-valuation primes that occur to depth at least three, if the entire kernel has a short radix representation.
+
+
+## Independent fixed shifts, including \(2^n+3\)
+
+Let \(a\ge2\) and \(c\ne0\) be fixed with \((a,c)=1\), and replace \(N\) by \(a^n+c>0\). The digit-weight conclusions still hold (with constants allowed to depend on \(a,c\)) for either of the following:
+- \(G=p\) is a single prime with \(p^2\mid N\); no lower bound on \(p\) is required.
+- \(G\) is any strict intermediate divisor as above, all of whose supporting primes are greater than \(n\). In particular \(G\) can be the whole square-root part supported above \(n\).
+
+To check this, normalize a signed representation by cancelling opposing terms and carrying \(a\) identical terms, without increasing \(k\). At each position the coefficient then has magnitude at most \(a-1\). If the largest occupied position is \(b\), the highest coefficient must be positive and the most the other \(k-1\) positions can subtract is \(a^b-a^{b-k+1}\) when \(k-1\le b\). Thus \(b\le h+k-1\), with the same inequality immediate when \(k-1>b\). In the contrary regime of the digit lower bound (or when \(k\) is fixed), this gives \(b\le 2n\) for large \(n\).
+
+Now use \(F(T)=a^{b_0}T^d+c\) in the same construction. It is primitive with leading coefficient supported on the primes of \(a\). At those primes every root has the same valuation as before, since \(c\) is a unit. Archimedean root moduli acquire the additional factor \(|c|^{1/d}\), which costs at most \(O_{a,c}(1)\) per root in the logarithmic estimate because \(t_j/d=O(1)\) by the bound on the original positions. The resultant argument therefore bounds the mass at all represented \(p\nmid d\) by
+\[
+ 2n/Q+d(\log_a k+O_{a,c}(1)).
+\]
+No \(p\mid N\) divides \(ac\). When proving the logarithmic digit lower bound, a contrary assumption gives \(d\le h/(\log h)^2\); thus all the supporting primes in either case are greater than \(d\), because either \(p=a^h\) or all \(p>n\). The bound contradicts large \(h\) exactly as before. For the fixed-\(k\) estimate take \(Q\asymp n^{1/k}\), so \(d=O_k(n^{(k-1)/k})<n\). In the single-prime case the alternative \(p\le d\) already gives \(h=O(\log n)\); otherwise the resultant bound applies. This proves the same \(O_{a,c,k}(n^{(k-1)/k})\) logarithmic height estimate. The argument does not control arbitrarily high powers of small primes at a general independent shift, where the earlier lifting-the-exponent estimate need not hold.
