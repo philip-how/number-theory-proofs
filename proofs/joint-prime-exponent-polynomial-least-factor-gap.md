@@ -23,7 +23,7 @@ $$
  \frac{X}{\varphi(2a)(\log X)^2}\prod_{\ell\mid 2aA}(1+O(1/\ell))
  +O_A\!\big(\sqrt{aX}\,Z^4(\log X)^C\big).
 $$
-For the denominator, the local exclusion weight is $1/(\ell-1)$ on the chosen primes. Its reciprocal Euler product grows at least as $\log Z\prod_{\ell\mid2aA}((1-1/(\ell-1)))$, with factors interpreted by directly omitting the indicated primes. Restriction to products $\le Z$ loses at most a constant factor by using primes up to a small fixed power of $Z$ and Markov on the logarithm of the random product. The displayed error uses only $|\lambda_d|\le d$, at most $Z^2$ pairs, and the normalized split estimate at $[d,e]\le Z^2$. Actual prime $r>X$ passes all these tests.
+For the denominator, the local exclusion weight is $1/(\ell-1)$ on the chosen primes. Its reciprocal Euler product grows at least as $\log Z\prod_{\ell>2,\ \ell\mid2aA}(1-1/(\ell-1))$, with factors interpreted by directly omitting the indicated primes. Restriction to products $\le Z$ loses at most a constant factor by using primes up to a small fixed power of $Z$ and Markov on the logarithm of the random product. The displayed error uses only $|\lambda_d|\le d$, at most $Z^2$ pairs, and the normalized split estimate at $[d,e]\le Z^2$. Actual prime $r>X$ passes all these tests.
 
 Summing over $a\le X^\kappa$ gives $O_A(\kappa X/\log X)+o_A(X/\log X)$ for $0<\kappa\le1/10$; the constants in the first term are independent of $\kappa$. For the main term use $\sum_{a\le K}a^{-1}\prod_{\ell\mid a}(1+C/\ell)\ll_C\log(2K)$, by expanding the product into divisors and the convergent series $\sum_d\mu^2(d) C^{\omega(d)}/d^2$. For the error use $\sqrt X\,Z^4 \sum_{a\le X^\kappa}\sqrt a\ll X^{0.54+1.5\kappa}$. Thus a sufficiently small fixed $\kappa>0$, reduced further for a finite menu of bases, leaves a positive proportion of the prime exponents with no such $p$. Taking $\delta<\kappa$ gives the stated size gap.
 
@@ -34,7 +34,7 @@ For the base 2 and prime $r>3$, a primitive ordinary square would require $p\mid
 
 With the exact local factors, the preceding conclusion holds for every
 $$
- \delta<\frac{\sqrt e-1}{1+3\sqrt e}=0.10910\ldots .
+ \delta<\frac{\sqrt e-1}{1+3\sqrt e}=0.109099\ldots .
 $$
 We give the change from the [exact-order sieve already used for a single sign](fermat-prime-power-rank-cutoffs.md). Jointly, the two orders $r,2r$ are equivalent, for $p=2ar+1>3$ and prime $r$, to $A=2$ being an $a$-th power. No subtraction of the $2a$-th-power condition is needed. For an odd squarefree sieve divisor $m$, use $F_{a,m}=\mathbb Q(\zeta_{2am},2^{1/a})$. Enforcing odd $r$ contributes a relative factor $f(a)=1/2$ in the split count when $a$ is odd or $4\mid a$, and $f(a)=0$ when $v_2(a)=1$: the latter would give $p=5\bmod8$ although $2$ must be a square. In each nonempty case adjoining $\zeta_{4am}$ doubles the degree while leaving the radical degree fixed. That radical degree is $a/2$ if $4\mid a$, and $a$ if $a$ is odd, by the real-radical degree argument and the conductor 8 of $\mathbb Q(\sqrt2)$.
 
