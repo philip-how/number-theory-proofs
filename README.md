@@ -26,6 +26,9 @@ Proofs, LaTeX sources, and Lean formalizations collected in December 2026.
 
 | Result | What it proves | Files |
 | --- | --- | --- |
+| Balanced dyadic products | Infinitely many ordinary-square-free rows with superlinear primitive-factor cutoffs on every divisor layer. Wieferich squares remain possible. | [Proof note](proofs/dyadic-balanced-products-ordinary-squarefree.md) |
+| Factorial transfer polynomials | Eventual irreducibility at fixed rational levels, and bounds on shared prime powers at two distinct rows. Isolated hits are not controlled. | [Proof note](proofs/factorial-transfer-separability-and-shared-powers.md) |
+| Collision-free factorial prime classes | Positive-density prime classes forbid same-prime collisions at prescribed short gaps; the gap range grows along an unconditional prime subsequence. | [Proof note](proofs/factorial-prime-power-images-and-profinite-contacts.md) |
 | Prime-rank and prime-power factor gaps | Genuine dyadic rows with no primitive factors below superlinear cutoffs, including a quantified growing menu of layers. | [Proof note](proofs/dyadic-prime-rank-rankin-gaps.md) |
 | Growing primorial ordinary-square cutoff | On actual `2^(M f(j))+3` rows, a growing stride gives density-one avoidance through the stated cutoffs. Larger and Wieferich squares remain open. | [Proof note](proofs/plus-three-primorial-polynomial-density-one.md) |
 | Factorial images modulo prime powers | A high-girth graph bounds the number of factorial values; a separate exact series characterizes recurrence for profinite, not integer, shifts. | [Proof note](proofs/factorial-prime-power-images-and-profinite-contacts.md) |
