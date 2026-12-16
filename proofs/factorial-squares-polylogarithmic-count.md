@@ -2,9 +2,9 @@
 
 *Proof note, 16 December 2026. AI-assisted derivation; no priority claim.*
 
-For every sufficiently large $N$, there are $O((\log N)^2)$ pairs $(n,A)$ with $N\le n\le2N$, $0<|A|\le n/2$, and $n!+A$ a square. The constant is absolute. In particular the classical equation $n!+1=y^2$ has $O((\log X)^3)$ solutions with $n\le X$.
+For each fixed $K<4\sqrt e$, there are $O_K((\log N)^2)$ pairs $(n,A)$ with $N\le n\le2N$, $0<|A|\le N^K$, and $n!+A$ a square. The linear-width case has a purely elementary proof; the polynomial-width extension uses Burgess. In particular the classical equation $n!+1=y^2$ has $O((\log X)^3)$ solutions with $n\le X$.
 
-The proof is elementary and uses no abc statement or spectral height theorem. Its single-shift consequence is stronger than the $O(X^{33/34})$ bound of [Bui, Pratt and Zaharescu](https://ora.ox.ac.uk/objects/uuid%3A0df29972-974c-4109-914e-5955d4399e68/files/r9c67wn78x#page=3). Their theorem is more general in a different direction, applying to arbitrary polynomial-factorial equations. [Goel's recent preprint](https://hexagonmath.org/pdf/2612.02373v1) claims stronger conclusions for square and powerful values using spectral height inputs. The argument here is independent of that preprint. It does not classify the solutions or settle the square-divisor question of Erdős #1102.
+Both proofs are unconditional and use no abc statement or spectral height theorem. Its single-shift consequence is stronger than the $O(X^{33/34})$ bound of [Bui, Pratt and Zaharescu](https://ora.ox.ac.uk/objects/uuid%3A0df29972-974c-4109-914e-5955d4399e68/files/r9c67wn78x#page=3). Their theorem is more general in a different direction, applying to arbitrary polynomial-factorial equations. [Goel's recent preprint](https://hexagonmath.org/pdf/2612.02373v1) claims stronger conclusions for square and powerful values using spectral height inputs. The argument here is independent of that preprint. It does not classify the solutions or settle the square-divisor question of Erdős #1102.
 
 ## Reduction to normalized square rows
 
@@ -44,3 +44,36 @@ $$
 The prime number theorem gives $\log C=\psi(\lfloor\kappa(M+H)\rfloor)=\kappa M+o(M)$ uniformly in the intervals. The squared weight of the 2-adic coordinate is $w_2=e_2\log2/W$ with $e_2=M+O(\log M)$. Since $\kappa<\log2$, choose $\delta$ small enough that all off-diagonal inner products have magnitude at most $(1-\epsilon_\kappa) w_2$ with $\epsilon_\kappa>0$. Also $w_2\asymp1/\log N$.
 
 If there are $m$ square rows, their Gram matrix has largest eigenvalue at least $m w_2$: the coordinate at 2 alone contributes a positive semidefinite rank-one matrix with that eigenvalue. The diagonal is one, so the bound on row sums of absolute entries gives largest eigenvalue at most $1+(m-1)(1-\epsilon_\kappa)w_2$. Consequently $m=O_\kappa(1/w_2)=O_\kappa(\log N)$. There are $O_\kappa(\log N)$ intervals. This proves the simultaneous square count, and summing the single-shift count on dyadic blocks gives its cumulative form.
+
+
+## Polynomial-width shifts and small squarefree cofactors
+
+More generally, fix $\kappa,\lambda\ge0$ with $\kappa+\lambda<4\sqrt e$. There are
+$$
+O_{\kappa,\lambda}((\log N)^2)
+$$
+triples $(n,A,D)$ with $N\le n\le2N$, $0<|A|\le N^\kappa$, and $D$ squarefree, $0<D\le N^\lambda$, such that $n!+A=D Y^2$. Taking $\lambda=0$ gives the polynomial-width square count.
+
+To see the local reduction, choose small fixed $\delta>0$ depending on $\kappa$. For every $p\le\delta N$, $v_p(n!)>v_p(A)$: for $p\le\sqrt N$ the factorial already has $\gg\sqrt N$ powers, and otherwise $v_p(A)\le2\kappa$ while $\lfloor n/p\rfloor\ge\lfloor1/\delta\rfloor$. At $p=2$ the margin is at least three. Consequently $v_p(A)=v_p(D)+2v_p(Y)$ there. Dividing by this local power shows that the signed squarefree core $D'$ of $AD$ is a unit quadratic residue modulo each small odd prime, and $D'\equiv1\bmod8$. If $D'\ne1$, the primitive character modulo $|D'|$ is one through $\lfloor\delta N\rfloor$. The classical Burgess least-quadratic-nonresidue bound $O_\epsilon(|D'|^{1/(4\sqrt e)+\epsilon})$, or the [smooth-number proof](factorial-near-root-character-cutoffs.md#quadratic-normalization-and-the-uniform-bound), contradicts $|D'|\le N^{\kappa+\lambda}$. Thus $A=Dm^2>0$, so $D\mid n!$ and $Y^2-m^2=n!/D$.
+
+Divide into the same short windows, but now take the full baseline $M!$ with $e_p=v_p(M!)$, $W=\log M!$. For a label $i$ with data $D_i,m_i,Y_i$, one sign $a$ has
+$$
+v_p(Y_i-a m_i)\ge [e_p-v_p(D_i)-v_p(2m_i)]_+ .
+$$
+Indeed the two factors have sum of valuations at least $e_p-v_p(D_i)$, and their smaller valuation is at most $v_p(2m_i)$, the valuation of their difference. If the right side vanishes choose either sign. Use these signs to make unit vectors with the full baseline weights. Group labels with the same normalized value $n!/A$ and take one representative per group. Each group has $O_\kappa(1)$ labels: equality at $i<j$ forces $j!/i!=A_j/A_i\le N^\kappa$, hence $j-i\le\kappa$; for a fixed index the shift is unique and the squarefree cofactor of $n!+A$ is unique as well.
+
+For two representatives write $Q=(j!/i!)(D_i/D_j)$, and for each sign pair use
+$$
+E_{ab}=D_j\big((Y_j-bm_j)^2-Q(Y_i-am_i)^2\big).
+$$
+This is integral. If it vanished, $Q=s^2$ for a positive rational $s$ of denominator at most $\sqrt{D_j}$. But
+$$
+Y_j-sY_i=\frac{m_j^2-Qm_i^2}{Y_j+sY_i}
+$$
+has absolute value less than $1/\sqrt{D_j}$: the numerator is at most $\exp(O(H\log N+\log N))$, while the denominator is at least $\sqrt{M!}\,N^{-O_\lambda(1)}$. This forces $Y_j=sY_i$, hence $m_j^2=Qm_i^2$ and equal normalized labels, a contradiction.
+
+For each prime in quadrant $(a,b)$, $E_{ab}$ has valuation at least twice the baseline exponent less the local losses in the displayed sign bounds, using $D_jQ\in\mathbb Z$. The total loss in a quadrant is $O_{\kappa,\lambda}(\log N)$, because the shifts and cofactors are polynomially bounded. Also the identity $Y_j^2-QY_i^2=m_j^2-Qm_i^2$ gives
+$$
+E_{ab}=2D_j\big(m_j^2-Qm_i^2-bm_jY_j+aQm_iY_i\big).
+$$
+With $i,j\in[M,M+H]$ this has $\log|E_{ab}|\le\frac12 W+\frac32 H\log(2N)+O_{\kappa,\lambda}(\log N)$. Thus each quadrant has log mass at most $\frac14W+\frac34H\log(2N)+O_{\kappa,\lambda}(\log N)$. As before the off-diagonal absolute inner product is at most $(3H\log(2N)+O_{\kappa,\lambda}(\log N))/W$, strictly below a fixed fraction of the 2-coordinate weight when the window constant is small. The Gram argument gives $O_{\kappa,\lambda}(\log N)$ representatives per window. Restoring bounded multiplicities proves the extension.
