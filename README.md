@@ -28,6 +28,10 @@ Proofs, LaTeX sources, and Lean formalizations collected in December 2026.
 
 | Result | What it proves | Files |
 | --- | --- | --- |
+| Least ordinary square divisor of `2^n+3` (GRH) | For each exact depth `e≥2`, infinitely many exponents have their first ordinary square-dividing prime above `n^κ` for every fixed `κ<1/(e+1)`. This constructs nonsquarefree terms. | [Proof note](proofs/plus-three-large-ordinary-squares-clean-screen.md) |
+| Normalized perfect powers near factorials | Rules out all perfect powers below a shifted normalization of `n!` in the stated range, and most higher-power classes above it. | [Proof note](proofs/shifted-factorial-normalized-perfect-powers.md) |
+| Short S-unit indices of large square divisors | Excludes fixed-dimensional smooth parameterizations of exponentially large actual square divisors and bounds prime support of sparse orders. | [Proof note](proofs/wieferich-short-s-unit-index-and-rank-support.md) |
+| Square-divisor patterns on prime exponents | A certified safe-prime family assigns exact square depths in reduced prime-exponent progressions; a reciprocal-mass bound constrains low-index independent families. | [Proof note](proofs/prime-exponent-square-constellations.md) |
 | Separation across square-related shifts | Actual parity kernels are distinct across unbounded exponent ranges for the stated exponentially wide square-related menus. | [Proof note](proofs/shifted-power-squareclass-separation.md) |
 | Early-prime support criterion for `2^n+3` | Bounds on actual early ordinary witnesses and common Wieferich primes would give a positive natural density, including control above the period cutoff. Estimates remain open. | [Proof note](proofs/plus-three-exponential-support-density.md) |
 | Sparse divisors of shifted powers | Elementary restrictions on actual bounded-complexity divisors, including an effective subexponential cutoff and a unique moving-trinomial square exception. Unrestricted witnesses remain possible. | [Proof note](proofs/dyadic-sparse-exponential-divisors.md) |
