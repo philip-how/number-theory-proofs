@@ -4,7 +4,7 @@ Proofs, LaTeX sources, and Lean formalizations collected in December 2026.
 
 ## Selected results
 
-- **Squares near factorials.** An unconditional polylogarithmic count simultaneously over all shifts up to `N^K` for any fixed `K<4√e`. This gives `O((log X)^3)` Brocard solutions up to `X` and does not assert finiteness. [Proof](proofs/factorial-squares-polylogarithmic-count.md)
+- **Squares near factorials.** An unconditional polylogarithmic count simultaneously over all shifts up to `N^K` for any fixed `K<4√e`. The independent proof uses no abc. The single-shift Brocard count also follows from earlier work of Yi Yu; the proof note links separate classification results. [Proof](proofs/factorial-squares-polylogarithmic-count.md)
 - **Harmonic power sums modulo a prime.** Every block of `N` values takes at least a constant times `N^(6/11)` distinct residues, for every fixed power. This proves Garaev, Luca and Shparlinski’s Conjecture 8. [Reconstructed proof](proofs/harmonic-power-sums.pdf)
 - **Erdős #393.** For every sufficiently large `n`, the minimum span in a distinct-factor factorization of `n!` is at least `n − log₂ n − O(log log n)`, using classical abc. The same bound holds on a density-one set without abc. [Pointwise proof](proofs/erdos-393-pointwise.pdf) · [Lean formalization](formal/Erdos393/BUILDING.md) · [Density-one proof](proofs/erdos-393-factorial-spans.pdf)
 - **Base-3 non-Wieferich primes.** An unconditional lower relative density of **at least 1.983%**. A rectangular determinant and exact height bound establish infinitude for base 3. [Proof](proofs/non-wieferich-density-base3.md)
