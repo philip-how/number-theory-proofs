@@ -51,3 +51,15 @@ For fixed $r$ the power margins in the factored-conductor criterion can be repla
 Take $H=\lfloor n^{\sqrt e}\rfloor$ and $L=\lfloor(\log n)^a\rfloor$. In the recurrence above all errors are $O((\log n)^{-a+3})$. For example $4^r/L\ll (\log n)^{-a+2}$ and $2^r\sqrt{p_0}\log(2p_0)/H\ll(\log n)^{-2a}$. The remaining inverse powers of $n$ are smaller because $a\log\log n=o(\log n)$. Thus $U_0=O((\log n)^{-3})$.
 
 At this endpoint the lower estimate has a secondary term. The count of nonsmooth integers is $H\sum_{n<p\le H}p^{-1}-\sum_{n<p\le H}\{H/p\}$. The prime Mertens estimate with its classical prime-number-theorem error makes the first term $H/2+o(H/\log n)$. By the prime number theorem the second term is $(H/\log H)(\int_0^1\{1/u\}\,du+o(1))$: first sum over $u=p/H\in[\delta,1]$ and then let $\delta$ decrease to zero, using $\pi(\delta H)=O(\delta H/\log H)$ for fixed $\delta$. The integral is $1-\gamma$ by summing over reciprocal integer intervals, with $\gamma$ Euler's constant. Hence $\sum_{m\le H}\chi_D(m)\ge (2(1-\gamma)+o(1))H/\log H$, a contradiction.
+
+
+## No odd perfect powers in the normalized factorials
+
+There is no exact-power exception to the GRH conclusion for any odd prime exponent once $n$ is large. More precisely, uniformly for $0<|c|\le n/2$, $1+n!/c$ is never an integer power of exponent divisible by an odd prime. This uses only the distribution of primes in progressions, not a spectral estimate.
+
+Otherwise write $1+n!/c=\pm y^\ell$, $y\ge2$, with $\ell\ge3$ prime. According to the sign, $\Phi_\ell(y)$ or $\Phi_{2\ell}(y)$ divides $n!/|c|$. Each has log $(\ell-1)\log y+O(1)\ge(2/3-o(1))n\log n$, using the cyclotomic quotient of $y^\ell\pm1$ and $y\pm1$. Each prime divisor is $1\bmod\ell$ except possibly $\ell$, which occurs with valuation at most one by LTE. The logarithmic factorial mass supported on these primes is at most
+$$
+n\sum_{\substack{p\le n\\p\equiv1\bmod\ell}}\frac{\log p}{p-1}+\log\ell
+\le (1/2+o(1))n\log n
+$$
+uniformly in $\ell$: if $\ell>n$ there is no support at all. For each fixed $\ell$, the sum is $(1/(\ell-1)+o(1))\log n$ by the prime number theorem in progressions and partial summation. For the remaining $\ell\le(\log n)^2$, the part up to $\ell^2$ is $O((\log\ell)^2/\ell)=O(1)$ by summing over the integers $1\bmod\ell$. Above $\ell^2$, Brun–Titchmarsh and partial summation give $O((\log n)/(\ell-1))$ with an absolute constant. This is less than, say, $(\log n)/3$ upon excluding a sufficiently large fixed finite menu, which was covered by the first estimate. Finally for $\ell>(\log n)^2$, direct summation over integers $1\bmod\ell$ gives $O((\log n)^2/\ell)=O(1)$. This contradicts the lower bound on the cyclotomic factor. In particular the conditional $\ell$-kernel estimate above applies globally for every fixed odd $\ell$.
