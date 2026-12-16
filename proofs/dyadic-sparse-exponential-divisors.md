@@ -136,6 +136,28 @@ nonzero binary digits. Indeed taking any smaller fixed coefficient makes \(Q^{K-
 
 The use of Eisenstein can be replaced by the valuation irreducibility argument when \(n\) is prime, for **any** fixed odd \(c\ne0\). If \(B=2^r T^q+c\), the valuation slope has reduced denominator \(q\), because \(\gcd(r,q)=\gcd(n,q)=1\); for the alternative \(B=T^{q+1}+c2^{m-r}\) use \(\gcd(m-r,q+1)=\gcd(n,q+1)=1\). The same extension holds whenever the least prime factor of \(n\) exceeds \(q+1\). This condition can, for example, be guaranteed by \(a\) exceeding a suitable constant times \(n/P^-(n)^{1/(K-1)}\), where \(P^-(n)\) is the least prime factor, in addition to the cutoff above.
 
+### An algebraic grid removes the rounding loss
+
+One can improve the exponent for fixed \(K\) to \(1-1/K\), and the coefficient \(1/(2B)\) in the variable-digit conclusion to \(1/B\). Use the same Dirichlet choice of \(Q,t,j_i\), but retain the exact rational spacing \(m=a/t\). Let \(\alpha=2^{1/t}\), let \(E=\mathbb Q(\alpha)\) (degree \(t\)), and take \(M=\lceil a/Q\rceil\). The polynomial
+\[
+ A_*(T)=\sum_i\varepsilon_i\alpha^{M+t e_i-j_i a}T^{j_i}
+\]
+is integral over \(\mathbb Z\), since all its displayed exponents are nonnegative, and \(A_*(\alpha^a)=\alpha^M D\). In each embedding of \(E\) its row norm is at most \(K\,2^{\,2m/Q+1}\). Put \(q=\lfloor n/m\rfloor,\ r=n-qm\) and use
+\[
+ B(T)=\alpha^{tr}T^q+c\quad(r\le m/2),\qquad
+ B(T)=T^{q+1}+c\alpha^{t(m-r)}\quad(r>m/2).
+\]
+These exponents of \(\alpha\) are nonnegative integers. At \(T=\alpha^a\) the value is the target times an integral power of \(\alpha\), and \(D\) divides the integral resultant in \(\mathcal O_E\). In particular if it is nonzero its norm has absolute value at least \(D^t\). Hadamard in every embedding gives
+\[
+ \frac{1}{t}\log_2|\operatorname{N}_{E/\mathbb Q}\operatorname{Res}(A_*,B)|
+ \le \frac a2+\frac{4n}{Q}+O_c\left(\frac{nt}{a}\log(2K)\right).
+\]
+The term \(t^2\) from rounding the spacing is gone; there is no separate condition \(t\le a/2\) here. The norm cannot be that small if \(nQ^{K-2}\log(2K)/a^2\) is sufficiently small. For fixed \(K\), this follows from \(a\ge C_{K,c}n^{1-1/K}\).
+
+Irreducibility after the resultant vanishes is checked over \(\mathbb Q\), not over \(E\), whose odd ramification need not be controlled. Substitute \(T=\alpha^a U\) and strip the scalar factors. The first polynomial becomes \(\sum_i\varepsilon_i2^{e_i}U^{j_i}\), and the second becomes \(2^n U^k+c\), with \(k=q\) or \(q+1\). Both now have rational coefficients. A common root gives a nonconstant common factor over \(\mathbb Q\). The second polynomial is Eisenstein at the fixed odd prime, and primitive over \(\mathbb Z[1/2]\). Evaluating the resulting divisibility at \(U=1\) gives \(2^n+c\mid D\), impossible for a proper divisor. The rough-index extension applies as before when \(\gcd(n,k)=1\).
+
+For \(\log_2 D\ge n/(\log n)^B\), any \(K\) smaller than \((1/B-o(1))\log n/\log\log n\) by a fixed fraction gives \(Q^{K-2}\le n^{1-\delta}\) with \(\delta>0\), so the last norm error is \(o(a)\). Equivalently the binary weight has lower limit at least \(1/B\) after division by \(\log n/\log\log n\) in this range. The bound for runs again uses twice as many signed terms.
+
 ## Scope
 
 These exclusions are ineffective as stated. They place a lower bound tending to infinity on the binary complexity of the stated exponentially large proper divisors and square roots. They do not bound a generic square divisor, do not eliminate squares of subexponential size, and in particular do not settle either fixed-shift squarefreeness question. A related minimal-coset use of the same gcd theorem for a different sparse-multiple problem appears in [this Collatz note](https://rstation.ai/r/collatz/posts/37).
