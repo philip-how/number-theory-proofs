@@ -37,3 +37,16 @@ For a fixed \(r\) the resulting number of exceptional rows is
  O\!\left(\sqrt Y\,(\log X)^{3-1/(m-1)}\right).
 \]
 For the growing residue range multiply this by \(O(X^\tau)\); all coefficient heights remain polynomial and the remainder term in the normal-form coefficient \(B\) is negligible relative to the window. Substituting the displayed widths gives an exceptional count \(O(X/(\log X)^{\eta/2})\) on dyads, hence natural density one. This still does not treat arbitrary, unrestricted quotient digits.
+
+
+## Pointwise exact-square windows outside a finite quartic digit menu
+
+For fixed \(a,b,c\), the *whole* quartic-root window of width \(C_1\sqrt n\) is empty of exact-square witnesses with a specified nonzero digit \(r\), unless \(r\) belongs to the following explicit finite menu. For any two integer divisors \(u,v\) of \(C=ab^3c\) with \(D=uv\mid C\), put \(A=u+v\). The only possible exceptional values have
+\[
+ br=D+C(A^2-D)/D^2.
+\]
+Indeed the irreducible branch was excluded above. The reducible coefficients are a fixed finite set by Rouché. A linear times an irreducible cubic is impossible for large \(n\): the degree-three factor has derangement-prime density at least \(1/3\), and at those primes the linear factor must carry the full factorial valuation, exceeding its logarithmic size \((1/4+o(1))n\log n\). Two distinct irreducible quadratic factors have a common inert prime (prescribe both quadratic characters to be nontrivial in their compositum), which prevents a local root at the high factorial valuation. Identical quadratic factors would make the final value a square, contradicted by a prime in \((n/2,n]\) avoiding the fixed multiplier.
+
+Thus the only remaining shape has at least two integral roots \(u,v\), counted with multiplicities. Factor it as \((X^2-AX+D)(X^2+sX+t)\). Its constant and vanishing linear term force \(t=-C/D,\ s=-AC/D^2\), and reading off its quadratic coefficient gives the displayed menu.
+
+For \(a=b=1\) and squarefree \(c\), any such \(D\) has relatively prime roots \(u,v\), so \(\gcd(D,A^2-D)=1\). Integrality forces \(D^2\mid c\), hence \(u,v=\pm1\). Opposite signs give only \(B=0,\ r=c-1\). Equal signs give a repeated linear factor and a quadratic of discriminant \(4c(c+1)\), nonsquare unless \(c=-1\) (the zero shift is excluded). Choose an inert prime of that fixed quadratic in \((n/2,n]\) for large \(n\); its valuation in \(n!\) is one, but the repeated linear square contributes even valuation and the quadratic is a unit. For \(c=-1\) the repeated case is itself a square polynomial, as is the opposite-sign case \(r=-2\). For \(c=1\) the only opposite-sign case would have \(r=0\), not an exact-square digit. Thus all nonzero digits are cleared for the unscaled shifts \(c=\pm1\), and \(r\ne0,c-1\) are cleared for every unscaled squarefree shift. These exclusions use neither ERH nor abc.
