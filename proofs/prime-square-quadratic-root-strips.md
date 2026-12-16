@@ -97,3 +97,24 @@ On such a ball \(f(a_0+\ell^j T,1)\) is divisible by \(\ell^a\) for every intege
 Use a reduced basis of this sublattice in the same scaled coordinates \((M A-k C,C)\) as before. Its shortest length is no smaller than the original \(r_1\); both reduced coordinates of any candidate have size \(O(L_1)\). A bounded unimodular coordinate change makes the coefficient of the pure second power nonzero, unless the whole form is zero (which yields no hits). For instance, among \(d+3\) distinct integer directions \((1,j)\) at least one avoids the zero set of the form. The pure second coefficient is an integer of modulus at least one. Fixing the first coordinate, the real values of the second variable with polynomial absolute value at most \(O(B)\) lie in the union of \(d+2\) intervals of length \(O_K(B^{1/(d+2)})\): factor over the complex numbers and use the leading coefficient lower bound. Thus each sublattice contributes \(O_K((1+L_1)B^{1/3})\). Summing the intervals gives the indicated main bound.
 
 For a constant second direction, write its fixed primitive integer vector with height \(h\). The first strip argument gives \(O_D(1+B/h)\) generators for this direction, since any actual multiple only narrows the strip. If \(h\ge B\), count \(O(1)\) per interval and shell. If \(h<B\), sum over the \(O(h)\) possible directions at each height globally, giving \(O(B^2)\). This accounts for the two exceptional terms above and completes the bound without enumerating \(b\).
+
+## A subpower-width bound for fixed denominators
+
+Fix the denominator bound \(B\), and fix \(0<a<1/4\). Let \(\kappa=(\log\log P)^{-a}\). In the prime-band strip statement one may take
+\[
+ |b x-c p^2|\le P^2\exp\!\left(-\frac{\log P}{(\log\log P)^a}\right),
+ \qquad 1\le b\le B,
+\]
+and the count is at most
+\[
+ \ll_{D,B,a}P\exp\!\left(-c_1\frac{\log P}{(\log\log P)^{2a}}\right)
+\]
+for an absolute \(c_1>0\) and sufficiently large \(P\) (depending on the indicated fixed inputs). Here \(c\) is any integer.
+
+The degree-one determinant calculation permits this slow variation of its first degree \(K=\lfloor2/\kappa\rfloor\). Indeed the number of summands and the coefficient bounds in the monomial expansion contribute \(\exp(O_D(K^2\log(2K)))\). The weight margin in the displayed proof is \(\gg\kappa\) at \(\eta=1-\kappa,\ \beta=0\), so \(\kappa\log P\) absorbs these constants. A fixed \(B\) changes the archimedean constants only. Use \(M=\lceil P^{1-\kappa^2/4}\rceil\) as before.
+
+The relevant coefficient heights can be bounded after descent to each reduced first box. In an interval with longest side \(L_1\), choose the auxiliary equation anew by minors of the integer rows in the reduced generator coordinates. A change of the first homogeneous variables does not change the evaluation rank; each entry now has magnitude at most \((C L_1)^K O(P)\). Hence the auxiliary coefficient logarithmic height is \(O_D(K^2\log(2 L_1)+K\log P)\). Removing common factors costs only \(O(K+\log K)\) in the log height by the usual coefficient bound in terms of Mahler measure for factors of a polynomial. The nonzero homogeneous resultants used to bound contents have log size \(O_D(K^3\log(2 L_1)+K^2\log P)\) by the determinant bound. Exceptional first slopes contribute only \(O(K)\) points per interval.
+
+Write \(L_1=P^\lambda\) in an occupied dyadic box. The usual uniform divisor bound \(\tau(n)\le\exp(O(\log(3n)/\log\log(9n)))\) bounds the content choices by \(P^{O_D((K^3\lambda+K^2)/\log\log P)}\). For each fixed \(b\), content and interval, the nonzero binary-form level test gives at most \(O(K(1+L_1))\) points. There are \(O(P/L_1^2)\) intervals at this scale, and \(\lambda\ge\kappa^2/8+O(1/\log P)\) from the shortest-vector bound. Since \(K^3/\log\log P=o(1)\) and \(K^2/\log\log P=o(\kappa^2)\), dyadic summation has exponent at most \(1-(1/8-o(1))\kappa^2\). Polynomial factors in \(K\) and \(\log P\) are absorbed. This proves the stated count, for example with \(c_1=1/16\) for large \(P\).
+
+The strip still has a substantially shrinking width. The argument is not an equidistribution theorem for all roots modulo prime squares and does not assume the binary orbit falls into the strip.
