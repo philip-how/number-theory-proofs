@@ -45,17 +45,17 @@ When r does not divide c(c²−1), Y is a Teichmüller lift modulo r^u, the coef
 The prime-power law also gives an exact formula at composite ranks. Keep $m=r^u$ and write $z=-c$. For odd $v$ prime to $r$, define $S_v(b)$ by summing the valuation-weighted $m$-th power symbols over all primes $q\ne r$ of $\Phi_{mv}(z)$, labeling the symbols by the root $z^v\bmod q$ of order $m$. Include primes dividing $v$ if they occur: their order is $mv/q^a$ for an exponent $a\le v_q(v)$, so $z^v$ still has order $m$. Let $\lambda(c)$ denote the coefficient of $Q_m(b)$ in the three cases of the theorem.
 
 Since $\Phi_m(z^v)=\prod_{d\mid v}\Phi_{md}(z)$, the prime-power law applied to $c^v$ yields
-$
+$$
  v\lambda(c^v)Q_m(b)=\sum_{d\mid v}dS_d(b)\pmod m.
-$
+$$
 Indeed the label for a factor coming from $d$ is multiplied by $(v/d)^{-1}\bmod m$ under the change of root. The possible prime $r$ is omitted on both sides. Inverting gives
-$
+$$
  S_v(b)=\frac{Q_m(b)}{v}\sum_{d\mid v}\mu(v/d)d\lambda(c^d)\pmod m .
-$
+$$
 The seeds supported on $c^2-1$ are valid for every $c^d$. If $r\nmid c(c^2-1)$ and each prime divisor of $v$ is $1\bmod\operatorname{ord}_r(c)$, then $\lambda(c^d)=\lambda(c)$ for every $d\mid v$, since $c^{r^{u-1}}$ is the corresponding Teichmüller lift modulo $m$. Thus $S_v(b)=\lambda(c)Q_m(b)\varphi(v)/v$, and $\lambda(c)$ is a unit. For $b\ne\pm1$ and $u>w_b+v_r(\varphi(v))$, at least one $q$ on this layer satisfies
-$
+$$
  v_r(\operatorname{ord}_q b)\ \ge\ u-w_b-v_r(\varphi(v)).
-$
+$$
 For each fixed $v$ all of these $q\ne r$ are primitive for sufficiently large $u$: an imprimitive one would divide $v$ and nevertheless be $1\bmod m$.
 
 
