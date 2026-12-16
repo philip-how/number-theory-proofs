@@ -99,3 +99,24 @@ $$
 where the subscript records independent coordinate inclusion probabilities. This applies in particular to $m_i=p_i^r$.
 
 Indeed compress each coordinate fiber of $A$ to the initial segment of the same cardinality, using the order $0,1,\dots,m_i-1$. For a fixed output on the other coordinates, the contributing fibers are determined independently of the compressed coordinate. The neighborhood of a contributing fiber is empty for size zero, all classes except one for size one, and all classes for size at least two. Compression aligns all holes of the singleton neighborhoods and so cannot enlarge the union. Repeated compressions reach a downset: any nontrivial compression decreases the sum of all coordinate indices over $A$. For a point $y$ the coordinatewise smallest allowed representative of an $a$ with $y-a\in B$ has coordinate 1 where $y_i=0$ and 0 elsewhere. Hence $y\in A+B$ if and only if that zero-coordinate footprint belongs to the downset. Saturating $A$ by all vectors whose support indicator is in the downset increases its cardinality without changing its neighborhood. Such saturated sets correspond exactly to hereditary support families, and the two product measures follow. This is a reduction, not a claim of an exact optimizer for every finite $\alpha$.
+
+
+## Stability of near-extremizers
+
+Suppose $A=A_\alpha$ nearly attains (1), in the sense that the lower density of good shifts is at most $q+(1+o(1))q B_Z$, where $B_Z=Z^{1-r}/((r-1)\log Z)$. For any limiting probability measure $\nu$ constructed from density-maximizing prefixes in Section 1, and any fixed $0<a<b<1$,
+$$
+ \frac{1}{\#\{p:aZ<p\le bZ\}}
+       \sum_{aZ<p\le bZ}(1-b_p)\ \longrightarrow\ 0 .
+\tag{6}
+$$
+In each such band a $\nu$-typical point therefore agrees with the coordinatewise modal residues on a proportion $1-o(1)$ of the primes. This describes marginal concentration, not membership in one joint CRT class. Also $\sum_{p\le Z}D_p=(1-o(1))\log(1/\alpha)$.
+
+To verify (6), fix $0<\epsilon<a$ and let $x_p=(b_p-\log2/(r\log p))_+$. Then $x_p\le b_p$ and $\sum_p(r\log p)x_p\le L$ by (4). Put $w_p=p^{-r}$, $c_p=r\log p$, and let $T$ be the last prime for which the total $c_p$ on $[\epsilon Z,T]$ is at most $L$. Thus $T\sim(1+\epsilon)Z$ and the unused budget is $O_r(\log Z)$. With $\lambda=w_T/c_T$, the tail payment for $p>T$ is at most $\lambda\sum_{p>T}c_p x_p$. Rearranging the budget therefore gives
+$$
+ \sum_{p\ge\epsilon Z}w_p(1-x_p)
+ \ \ge\ \sum_{p>T}w_p-O(\lambda\log Z)
+        +\sum_{\epsilon Z\le p\le T}(w_p-\lambda c_p)(1-x_p).
+$$
+On $aZ<p\le bZ$ the last coefficient is $\gg_{b,r}w_p$, and $1-x_p\ge1-b_p$. On the full truncated set the difference between the sums weighted by $1-x_p$ and $1-b_p$ is $o_{\epsilon,r}(B_Z)$. On the other hand (2)–(3) and near-extremality bound the latter sum above by $(1+o(1)) B_Z$. Subtract the tail $\sum_{p>T}w_p\sim(1+\epsilon)^{1-r}B_Z$, then send $\epsilon\downarrow0$. This makes the weighted band deficiency $o(B_Z)$, equivalent to (6) by the prime number theorem. Since the largest atom is at least $b_p$, Markov gives the modal statement. Finally $D_p\ge b_p r\log p-\log 2$ gives total deficit at least $(b-a-o(1))L$ on the band; let $a\downarrow0$, $b\uparrow1$ and use the full entropy bound $L$.
+
+Upper **natural** density is essential throughout. For upper Banach density, CRT can make arbitrarily long whole blocks simultaneously non-$r$-free for an arbitrarily long initial list of shifts; taking the union of such blocks gives upper Banach density one but may have property $P$.
