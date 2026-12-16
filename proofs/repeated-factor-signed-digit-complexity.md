@@ -47,3 +47,16 @@ For fixed \(k\), take \(Q\) comparable to \(n^{1/k}\). For \(Q=\max(2,\lceil8n/h
 Fix \(s\ge1\) and \(n=2^s r\) with \(r\) prime. On a positive proportion of these prime rows, no prime \(p\) of exact base-2 order \(2^{s+1}r\) can be both a square witness for \(2^n+1\) and a number with at most three signed binary terms, at **any** height.
 
 By [Kurlberg–Pomerance, Lemma 20](https://math.dartmouth.edu/~carlp/PDF/par11.pdf#page=13), a positive proportion of the primes \(r\) satisfy \(\operatorname{ord}_r(2)>r^{0.677}\). Normalize a signed representation by cancelling or carrying repeated positions. A two-term positive odd prime is \(2^A\pm1\), and cannot be base-2 Wieferich: its depth in the corresponding \(2^A\pm1\) is one, and \(p\nmid A\), so lifting the exponent gives depth one also in \(2^{p-1}-1\). At three terms write \(p=2^A\pm2^B\pm1\), \(1\le B<A\), with \(A\le\log_2p+2\). Its primitive order implies \(4r\mid p-1\). If the constant digit is \(+1\), then \(r\mid 2^{A-B}\pm1\), so \(\operatorname{ord}_r(2)\le2A\). If the constant digit is \(-1\), reduction modulo 4 forces \(B=1\), and the only new case is \(p=2^A-3\). This gives \(r\mid 2^{A-2}-1\), again \(\operatorname{ord}_r(2)\le2A\) (the exponent-zero case is not prime). The fixed-weight bound gives \(A=O_s(r^{2/3})\), a contradiction for all sufficiently large primes in the indicated positive-proportion family.
+
+
+## Intermediate prime mass in a divisor with other factors
+
+The strict-depth condition need not hold at every prime of the represented integer. For any divisor \(G>1\) of \(N\), define
+\[
+ G_{\rm mid}=\prod_{\substack{p\mid G\\v_p(G)<v_p(N)}}p^{v_p(G)} .
+\]
+Suppose \(G=\sum_{j=1}^k c_j a^{b_j}\), now with arbitrary nonzero integer coefficients \(c_j\), and write \(L=\sum_j|c_j|\). For every integer \(Q\ge2\),
+\[
+ \log_a G_{\rm mid}\le 2n/Q+Q^{k-1}(1+\log_a L)+\log_a n .
+\]
+Indeed, for each prime of \(G_{\rm mid}\) the selected irreducible factor still cannot divide \(P\), regardless of full-depth primes in \(G\). Bound the archimedean polynomial values by \(L\) times the largest monomial modulus; all coefficient valuations at a base prime are nonnegative, so the lower local bounds are unchanged. At least one \(b_j=0\) still follows from \(G\mid N\). No mass of the full-depth factors is bounded by this refinement. For example, applied to the squarefree kernel, it bounds only the product of odd-valuation primes that occur to depth at least three, if the entire kernel has a short radix representation.
