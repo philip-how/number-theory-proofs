@@ -32,3 +32,22 @@ for all sufficiently large \(s\), since \(\varphi(2s)\ge s/2\) and the logarithm
 Use the exponent \(n=s p^{e-1}\). The lifting-the-exponent formula gives \(v_p(b^n\pm1)=1+(e-1)=e\) (the multiplier \(p^{e-1}\) is odd in the plus case). Any odd ordinary \(q\) whose square divides the same term must divide \(n\): its order modulo \(q^2\) is \(q\,\operatorname{ord}_q(b)\) and divides \(2n\). For the plus sign the only odd prime dividing \(n\) is \(p\). For the minus sign the other candidate \(s=r\) cannot divide \(b^n-1\) at all: its order divides \(r-1\) and \(n=r p^{e-1}\), with \(p>r\) for large \(r\), so the order would have to be one. That is impossible for \(r>b\). Finally \(s<(p/\gamma)^{1/2}\) gives the stated bound on \(p\) in terms of \(n\), and \(p\to\infty\).
 
 The use of abc is confined to the mass of exact-once primes in the seed. These examples do not constrain isolated Wieferich squares of \(b^n\pm1\), or show any fixed-shift squarefree infinitude.
+
+## 3. At least logarithmically many examples for base 2
+
+For \(b=2\), the conclusion holds on \(\gg_e\log Z\) distinct exponents \(n\le Z\), separately for each sign. In each case there is a positive lower density of seeds \(s\) at which the full value \(2^s\pm1\) has no ordinary prime square divisor and \(\varphi(s)\ge s/10\).
+
+In fact if any ordinary \(q^2\) divides the seed, then \(q\mid s\), and the square-hit exponents form at most one class modulo \(q d_q\), \(d_q=\operatorname{ord}_q(2)\). Thus at most \(S\sum_{q\ge3}1/(q d_q)+\pi(S)\) seeds \(s\le S\) are removed. The exact orders through \(q=100\) contribute less than \(0.312\) (compute successively \(2^j\bmod q\) until the first 1). In the remaining range use \(d_q\ge\log_2(q+1)\), partial summation and the [Rosser–Schoenfeld bound](https://denisevellachemla.eu/Rosser-Schoenfeld-1962.pdf) \(\pi(t)\le1.25506\,t/\log t\) to get a contribution at most
+\[
+ \log 2\cdot1.25506\left(\frac1{\log100}+\frac1{2(\log100)^2}\right)<0.210.
+\]
+Also
+\[
+ \frac1S\sum_{s\le S}\frac{s}{\varphi(s)}
+ \le\prod_q\left(1+\frac1{q(q-1)}\right)\le \exp(1),
+\]
+by expanding \(s/\varphi(s)\) into squarefree divisor weights \(1/\varphi(d)\). The proportion failing the totient cutoff is at most \(\exp(1)/10\). The two deletion bounds sum to strictly less than 1.
+
+For any such seed use \(m=s\) for the minus sign or \(m=2s\) for the plus sign. The cyclotomic layer \(\Phi_m(2)\mid 2^s\pm1\) has \(\log\Phi_m(2)=\varphi(m)\log2+O(1)\ge(s/10)\log2+O(1)\) by the cyclotomic product. The abc exact-once bound in §1 shows that the total logarithmic mass of prime powers of exponent at least two in the full value \(2^s\pm1\) is \(o(s)\). The imprimitive primes in \(\Phi_m(2)\) divide \(m\): if \(q\nmid m\), the roots of \(\Phi_m(x)\bmod q\) have order exactly \(m\) since \(x^m-1\) is separable modulo \(q\). The imprimitive primes of valuation one therefore contribute at most \(\log m\). Consequently the exact-once primitive part in this layer has logarithm \(\gg s\). Its primes lie in \(1\bmod m\), so Brun–Titchmarsh with \(\varphi(m)\ge s/10\) again gives some ordinary exact-once prime \(p\gg s^2\).
+
+Put \(n=s p^{e-1}\). If an ordinary prime square \(q^2\), \(q\ne p\), divides the output, then \(q\mid s\). Since \(p>s\) for large \(s\), raising to \(p^{e-1}\) is an automorphism on \((\mathbb Z/q^2)^\times\), fixing both 1 and \(-1\). Therefore the square was already present at the seed, a contradiction. The marker \(p\) has exact valuation \(e\) as before. Finally \(p\le2^s+1\) ensures \(n\le Z\) for every \(s\le c_e\log Z\) with a sufficiently small fixed \(c_e>0\). The outputs are distinct because the largest prime divisor of the exponent \(n\) is \(p>s\), so each output determines its seed by division by \(p^{e-1}\).
