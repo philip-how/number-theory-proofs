@@ -43,3 +43,11 @@ for every prime \(\ell\le\min(n,k)\) outside the fixed excluded support: substit
  \ \le\ \min(n,k)^{\nu_m-\epsilon}
 \]
 for sufficiently large \(\min(n,k)\). This compares the two prime-exponent signatures modulo \(m\); it does not require either individual cofactor to have small support.
+
+## Sharper fifth-power threshold by averaging the characters
+
+The threshold in all fifth-power conclusions above can be increased to
+\[
+ \nu_5=\frac{\exp(4/5)}{(103/256)\cdot4}=1.3828\ldots .
+\]
+Average the \(m-1\) nontrivial characters \(\chi^j\) of the same prime-degree Kummer extension. They have the same conductor, and each smoothed sum satisfies the same subconvex bound. At an unramified ideal their average is 1 if \(\chi=1\) and \(-1/(m-1)\) otherwise, and at a ramified ideal the average is zero. A smooth ideal still contributes 1. The union bound, now without requiring uniqueness of the large prime factor, gives weighted rough proportion **at most** \(\log u+o(1)\) by the same ideal counting and Mertens estimate. Thus the averaged lower bound stays positive whenever \(\log u<1-1/m\). Taking \(u\) up to \(\exp(1-1/m)\) gives the displayed improvement for \(m=5\); it leaves the cubic threshold unchanged.
