@@ -20,6 +20,9 @@ Proofs, LaTeX sources, and Lean formalizations collected in December 2026.
 
 | Result | What it proves | Files |
 | --- | --- | --- |
+| Square parts of individual dyadic layers | Jacobi correlations and character completion give quadratic kernel lower bounds for prime-power and rough almost-prime ranks. | [Proof note](proofs/dyadic-layer-jacobi-kernel-height.md) |
+| Exact factorial square gates at rational anchors | Classifies the lower third, determines actual square-depth tests at thirds, quarters and sixths, and excludes most reflected double-square configurations. | [Proof note](proofs/factorial-jacobi-anchor-square-gates.md) |
+| Moving positive shifts with actual factorial squares | Counts squarefree shifts giving a square witness at each row in a prime interval and constructs many distinct witnessed rows for one budget-bounded shift. The shift can move. | [Proof note](proofs/factorial-actual-moving-shift-witnesses.md) |
 | Odd-valuation factors in dyadic powers | Granville's prior theorem gives exact-top witnesses at every rank except 6; the notes give transfer to the whole term and an alternative character calculation. | [Layer counts](proofs/dyadic-odd-valuation-primitive-layers.md) · [Exact top](proofs/dyadic-exact-top-odd-valuation-ranks.md) |
 | Superlinear prime gaps for shifted factorials | Unconditional prime and square-divisor exclusions around `n log n/loglog n` and a signed count around `λ n log n`, including bounds for the first actual successor primes. | [Proof note](proofs/factorial-superlinear-prime-gaps.md) |
 | Squareclass independence for `2^n+3` | Short or dispersed progression blocks supply distinct odd-valuation primes by matching. This does not necessarily give valuation one. | [Proof note](proofs/plus-three-squareclass-independent-blocks.md) |
