@@ -161,3 +161,17 @@ by the usual divisor bound and \(\log X=\sqrt Y\). Here the divisor sum may be b
 Let \(L_*\) be the least common multiple of the \(d_p\) of this selected pool, and take a positive representative \(n_0\) of their common first-depth class modulo \(L_*\). None of the selected primes divides \(L_*\): conflicts from smaller to larger primes were removed, and a larger prime cannot divide the order of a smaller one. For each selected \(p\), \(2^{L_*}\) has principal-unit depth exactly one by ordinariness and \(p\nmid L_*\). Therefore on \(n=n_0+L_*t\) the exact valuation \(e_p\) can be imposed by a single choice of \(t\bmod p^{e_p}\): the class giving depth at least \(e_p\) has one lift giving the next depth, and we choose a different lift. The Chinese remainder theorem over the distinct primes gives the progression.
 
 A representative may be taken at most \(2 L_*\prod p^{e_p}\), with \(\log n\ll_E k\log X\). Hence \(\log\log n\le(1/2+o(1))\log Y\). Also \(n\to\infty\) because a prime at least \(Y\) divides its value. For the uniform interval assertion, take \(Y=\delta(\log Z/\log\log Z)^2\), where \(\delta>0\) is sufficiently small in terms of \(c,E,\epsilon\), and use \(k\asymp_c\log Y\) selected primes. The progression modulus has log at most \((E+1)k\sqrt Y\), so it is at most \(Z^{\epsilon/2}\) for this choice. Each interval of length \(Z\) contains at least \(Z^{1-\epsilon}\) members for large \(Z\), and \(k\gg_c\log\log Z\). The same reasoning covers the affine sequences of §3 after omitting primes dividing their fixed coefficients.
+
+
+## 7. A quantitative lower density in exponent space
+
+For each fixed \(e\ge2\), the lower natural density of exponents \(n\) for which at least one prime has valuation **exactly** \(e\) in \(2^n+c\) is
+\[
+ \gg_e \frac{1}{(\log(2c))^{2(e-1)}\log\log(4c)}
+ \qquad(c\ge1).
+\]
+In particular the lower density of nonsquarefree terms is \(\gg 1/((\log(2c))^2\log\log(4c))\), uniformly in the positive shift \(c\).
+
+To see this take \(X\) a sufficiently large absolute multiple of \(\log^2(2c)\). The proof of §5 yields \(\gg X/\log X\) ordinary liftable primes in \([aX,X]\) for one fixed \(a>0\), by the support of the determinant weight. As in §6, discard large residual indices, at a sufficiently small absolute cost in that count; the remaining \(d_p=\operatorname{ord}_p(2)\) are all \(\asymp X\). Pass to one of the bounded number of dyadic bands covering \([aX,X]\), retaining \(\gg X/\log X\) such primes. No distinct \(p,q\) in a band can satisfy \(p\mid d_q\), since \(d_q\mid q-1\) and \(q-1\) is even.
+
+For each selected \(p\), the exponent class at depth at least \(e\) has period \(p^{e-1}d_p\). Removing the next-depth class gives exact-depth density \((1-1/p)/(p^{e-1}d_p)\). The sum of these densities is \(\gg_e X^{1-e}/\log X\). The overlap between two exact-depth events is bounded by the overlap of their depth-at-least-\(e\) classes, of density at most \(\gcd(d_p,d_q)/(p^{e-1}q^{e-1}d_pd_q)\ll_e X^{1-2e}\). Summing over pairs costs \(O_e(X^{3-2e}/(\log X)^2)\), smaller than the main sum for every \(e\ge2\). The first two terms of inclusion–exclusion therefore prove the claimed bound.
