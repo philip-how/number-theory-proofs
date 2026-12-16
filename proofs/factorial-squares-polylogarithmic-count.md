@@ -1,0 +1,46 @@
+# A polylogarithmic count for squares near factorials
+
+*Proof note, 16 December 2026. AI-assisted derivation; no priority claim.*
+
+For every sufficiently large $N$, there are $O((\log N)^2)$ pairs $(n,A)$ with $N\le n\le2N$, $0<|A|\le n/2$, and $n!+A$ a square. The constant is absolute. In particular the classical equation $n!+1=y^2$ has $O((\log X)^3)$ solutions with $n\le X$.
+
+The proof is elementary and uses no abc statement or spectral height theorem. Its single-shift consequence is stronger than the $O(X^{33/34})$ bound of [Bui, Pratt and Zaharescu](https://ora.ox.ac.uk/objects/uuid%3A0df29972-974c-4109-914e-5955d4399e68/files/r9c67wn78x#page=3). Their theorem is more general in a different direction, applying to arbitrary polynomial-factorial equations. [Goel's recent preprint](https://hexagonmath.org/pdf/2612.02373v1) claims stronger conclusions for square and powerful values using spectral height inputs. The argument here is independent of that preprint. It does not classify the solutions or settle the square-divisor question of Erdős #1102.
+
+## Reduction to normalized square rows
+
+In fact for any fixed $\kappa<\log 2$ we bound the number of labels $(n,c)$ with $N\le n\le2N$, $1\le c\le\kappa n$, and $y^2=1+n!/c$ by $O_\kappa((\log N)^2)$. For the original shift $A$, $v_p(n!)>v_p(A)$ at every $p\mid A$: if $p^a\mid A$ then both $p^a$ and $2p^a$ occur in $n!$. Hence $|A|$ must itself be a square and its square root divides the proposed square root of $n!+A$. Negative $A$ are impossible since $n!/|A|-1\equiv-1\bmod4$ for large $n$. Positive $A$ therefore reduce to $c=A$ in the normalized count with $\kappa=1/2$.
+
+## A weighted sign vector for each square
+
+Split $[N,2N]$ into integer intervals $[M,M+H]$ of length at most $H=\lfloor\delta N/\log(2N)\rfloor$ with $\delta>0$ small depending on $\kappa$. In a given interval put
+$$
+C=\operatorname{lcm}(1,\dots,\lfloor\kappa(M+H)\rfloor),\qquad B=M!/C.
+$$
+Here $B$ is integral for large $N$ and divides every $n!/c$ on the interval. Use prime powers $p^{e_p}$ where $e_p=v_p(B)$ for odd $p$, and $e_2=v_2(B)-1$. Put $W=\sum_p e_p\log p=\log B-\log2$, summing over $e_p>0$. For each square row $y^2=1+n!/c$ take $y>0$. For odd $p$ there is a unique sign $a_p=\pm1$ with $p^{e_p}\mid y-a_p$. At 2 choose the sign of the factor with larger valuation; the other factor has valuation one. Thus the same divisibility holds at 2. The row vector has entries $a_p\sqrt{e_p\log p/W}$ and unit Euclidean norm.
+
+Take two distinct labels $(i,c_i),(j,c_j)$ ordered by index and, for a tie, by decreasing $c$. Put $P=(j!/i!)(c_i/c_j)>1$. If $i<j$ this inequality follows from $j!/i!\ge i+1>\kappa j$ in the short interval; for a tie it holds by our ordering. For $a,b\in\{\pm1\}$ let $G_{ab}$ be the product of the common prime powers with those signs in the two rows. Their product over all four classes is $B/2$. The number
+$$
+E_{ab}=(y_j-b)^2-P(y_i-a)^2
+       =2\big((1-P)-b y_j+aP y_i\big)
+$$
+satisfies $G_{ab}^2\mid c_j E_{ab}$, an integer. It is nonzero: otherwise $P=s^2$ for $s$ rational of denominator at most $c_j$, whereas the original equations give
+$$
+0<s y_i-y_j=\frac{P-1}{s y_i+y_j}<s/y_i<1/c_j
+$$
+for large $N$. The last inequality follows from $\log P=O(H\log N+\log N)=O(N)$ while $\log y_i\asymp N\log N$. The positive rational difference cannot be that small.
+
+Since $y_j\le P y_i$, the nonzero integer $c_j E_{ab}$ is $O(c_j P y_i)$ in absolute value. This gives
+$$
+\log G_{ab}\le \frac{W}{4}+\frac{\log C}{4}
+               +\frac34 H\log(2N)+O(\log N).
+$$
+Indeed $\log y_i=\frac12(\log i!-\log c_i)+O(1)$ and $\log P\le H\log(2N)+O(\log N)$. The same bound applies to all four sign classes. Since their log masses sum to $W$, either pair of classes (agreeing or disagreeing) has mass at most $W/2$ plus twice the displayed excess. Therefore the absolute inner product of the two row vectors is at most
+$$
+\frac{\log C+3H\log(2N)+O(\log N)}{W}.
+$$
+
+## The 2-adic coordinate bounds the number of rows
+
+The prime number theorem gives $\log C=\psi(\lfloor\kappa(M+H)\rfloor)=\kappa M+o(M)$ uniformly in the intervals. The squared weight of the 2-adic coordinate is $w_2=e_2\log2/W$ with $e_2=M+O(\log M)$. Since $\kappa<\log2$, choose $\delta$ small enough that all off-diagonal inner products have magnitude at most $(1-\epsilon_\kappa) w_2$ with $\epsilon_\kappa>0$. Also $w_2\asymp1/\log N$.
+
+If there are $m$ square rows, their Gram matrix has largest eigenvalue at least $m w_2$: the coordinate at 2 alone contributes a positive semidefinite rank-one matrix with that eigenvalue. The diagonal is one, so the bound on row sums of absolute entries gives largest eigenvalue at most $1+(m-1)(1-\epsilon_\kappa)w_2$. Consequently $m=O_\kappa(1/w_2)=O_\kappa(\log N)$. There are $O_\kappa(\log N)$ intervals. This proves the simultaneous square count, and summing the single-shift count on dyadic blocks gives its cumulative form.
