@@ -66,3 +66,19 @@ after clearing denominators. No norm coordinate needs to be summed. Thus, after 
 The excluded equality has at most finitely many offsets for a fixed nonzero polynomial: \(|R_s|\) grows faster than any fixed polynomial as \(s\to+\infty\) and decays faster than any negative power as \(s\to-\infty\).
 
 For a nonzero integer constant \(c\), the only possible zero markers are \(s=0,\ |c|=1\) and \(s=-1,\ |c|=2\), and only when \(\sigma=1\). Indeed for positive \(s\) the reduced denominator of \(R_s\) is \(2^s\); for \(s=-h\le-2\) the reduced denominator includes the factor \(3\). Thus if \(|c|\notin\{1,2\}\), almost every row avoids all actual prime contacts in \(|n-(p-1)/2|\le o(\sqrt n)\). If the shift has a zero marker, no claim is made at that fixed exceptional offset.
+
+
+At the midpoint, for a sparse menu of offsets one can use the same sum over the individual offsets as above, **without** the \(\sqrt X\) factor. Apart from the same finite fixed zero markers, a degree-\(k\) polynomial menu is therefore cleared on a density-one set through \(o(n^{k/(k+1)})\); for example square offsets to \(o(n^{2/3})\) and cubic offsets to \(o(n^{3/4})\).
+
+## Moving thin sectors at eighths and twelfths
+
+A related bound applies on the \(1/8,1/12,5/12\) anchors and their reflections \(7/8,11/12,7/12\), if one of the two relevant norm coordinates is small. For the eighth test use the two representations \(p=A^2+2B^2=C^2+D^2\), and for the twelfth tests use \(p=a^2+b^2\) and \(4p=T^2+3B^2\) (here \(B\) is the cubic coordinate). One may choose either coordinate of each representation. If either chosen coordinate has size at most \(X^\beta\), \(0\le\beta<1/2\), the contact count through \(|s|\le S=o(X)\) is
+\[
+ O_{F,\varepsilon}\left(X^{1/2+\beta+\varepsilon}
+      \left(S+1+\frac{S^2\log(2+S)}{\log X}\right)\right).
+\]
+It is power-saving at \(S\le X^\delta\) if \(\beta+2\delta<1/2\). The full sectors are not claimed here.
+
+Indeed, with the signed rational target \(u/v\) at the nominal anchor, the [eighth test](factorial-eighth-anchor-wild-gates.md) has an integer marker of the form \(8A^2D u^4\pm v^4\), and the [twelfth tests](factorial-twelfth-anchor-square-sieve.md) have markers \(8b^3T^2u^6\pm v^6\) at \(1/12\), and \(8b^3u^6\pm T^2v^6\) at \(5/12\). The signs and fixed rational denominators do not affect the count. For the first norm coordinate of the eighth test one can replace \(A^2\) by \(-2B^2\bmod p\); for the other, square first and replace \(D^2\) by \(-C^2\). For the twelfths one can replace \(T^2\) by \(-3B^2\), or switch the Gaussian coordinate by squaring and replacing \(b^6\) by \(-a^6\).
+
+In all cases a nonzero marker in a fixed coordinate pair has \(O_F(1+|s|\log(2+|s|)/\log X)\) prime factors in \((X,2X]\), and there are \(O(X^{\beta+1/2})\) pairs. A zero marker fixes the other coordinate to \(O(1)\) values for each small coordinate. For a fixed such pair, subtraction of the norm equations in the two representations leaves a split or a fixed real-quadratic norm equation in the two remaining coordinates. Its right side is nonzero, or a zero right side would force one of the original prime norms to be a square (the differing nonsquare coefficients cannot give a nontrivial rational ratio). A nonzero norm of size \(O(X)\) has \(O_\varepsilon(X^\varepsilon)\) such pairs in the \(O(\sqrt X)\) box, by the divisor bound for ideals and the logarithmic count of generators in a real quadratic unit orbit, or by the integer difference-of-squares factorization in the split case. This also treats the zero markers. The target-height argument and Wilson reflection from the preceding sections apply unchanged.
