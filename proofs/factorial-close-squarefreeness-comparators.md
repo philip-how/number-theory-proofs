@@ -68,3 +68,32 @@ One exact observation in the varying-shift direction is that every prime \(p\ge5
  \frac{(p+1)!+p}{p^2}=(p+1)W_p-1,
 \]
 so at least one of the first two rows has valuation exactly two. These are finitely many witnesses for each changing shift, not recurrence of square divisibility for any one fixed shift.
+
+
+## 5. Agreement with \(n!\) at every small prime to growing depth
+
+Both comparison sequences can in fact be chosen to satisfy the following stronger conditions, with the same relative interval as in the theorem:
+\[
+ m_n!\mid u_n,v_n,\qquad m_n/n\to 2/3,\qquad
+ u_n\equiv v_n\equiv n!\pmod{p^{k_n}}\quad(p\le n),
+ \qquad k_n=\lfloor\sqrt{\log n}\rfloor .
+\]
+For the nonsquarefree comparison, the prime witnesses can now be required to lie in \((n,2n]\). The eventual conclusions for every fixed \(c\ne0\) are unchanged.
+
+For large \(n\) take \(m_n=\lfloor 2n/3-3n/\sqrt{\log n}\rfloor\), \(X=n!\), and
+\[
+ D=m_n!\prod_{p\le n}p^{k_n},\qquad
+ a=X+Dt,\quad 0\le t\le L=2^{-n/4}X/D .
+\]
+Stirling's formula for the factorial and the prime number theorem for \(\sum_{p\le n}\log p\) give \(D\le X^{2/3}\exp(-n\sqrt{\log n})\) for large \(n\). In particular, with \(Z=X^{1/3}\), one has \(L/Z\ge\exp((1-o(1))n\sqrt{\log n})\) and \(\log L\sim (n\log n)/3\). The desired factorial divisibility and all displayed congruences hold for every choice of \(t\).
+
+Protect every squarefree \(c\) with \(0<|c|\le n/3\). The congruence to \(n!\) rules out \(p^2\mid a+c\) for every \(p\le n\): for \(p\le n/2\) one has \(p^2\mid n!\), and for \(p>n/2\) one has \(p\nmid c\). For primes \(n<p\le Z\), at most one \(t\bmod p^2\) is excluded per shift; the total loss is \(O(L/\log n+n Z)\).
+
+For \(p>Z\) write \((a+c)/|c|=d p^2\), with \(d\le 2X/(|c|Z^2)\). The quotient by \(|c|\) is integral, since \(|c|\mid X,D\). It belongs to the fixed class \(b_c=(X+c)/|c|\bmod q_c\), where \(q_c=D/|c|\). The class \(b_c\) is a unit: every prime of \(q_c\) divides \(X/|c|\), including when it divides \(c\), because \(c\) is squarefree and those primes are at most \(n/3\). Thus \(d p^2\equiv b_c\pmod{q_c}\) forces \(p\) into at most \(2^{\omega(q_c)+1}\) classes modulo \(q_c\) for each \(d\). As \(p\le\sqrt{2X/(|c|d)}\), summing these bounds over \(d\) costs
+\[
+ \ll 2^{\omega(q_c)+1}\left(\frac{X}{DZ}
+                         +\frac{X}{|c|Z^2}\right)
+\]
+for each \(c\). Each pair \((p,d)\) accounts for at most one integer \(t\). Since \(2^{\omega(q_c)+1}\le\exp(O(n/\log n))\), even after summing over all the shifts this loss is \(o(L)\), by the above estimates for \(L,D,Z\). The earlier medium-prime loss is also \(o(L)\), so some \(t\) protects the entire squarefree menu.
+
+For the opposite construction, choose \(\gg n/\log n\) distinct primes from \((n,2n]\), one per shift in a growing symmetric menu of size \(O(n/\log n)\) with sufficiently small constant. They are prime to \(D\). The exact-depth constraints \(X+Dt+c\equiv p_c^2\bmod p_c^3\) have product modulus \(\exp(O(n))\), much less than \(L\), so again the interval contains a simultaneous solution. This strengthened version still concerns comparison sequences only: it isolates how much information about the exact factorial is lost by working only with finitely truncated local congruences, even when the truncation depths grow.
