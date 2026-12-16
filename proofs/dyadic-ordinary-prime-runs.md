@@ -62,4 +62,55 @@ These factorizations can be checked by multiplication and trial division through
 
 ## 4. Logarithmic frequencies without any Wieferich hypothesis
 
-Every fixed genuine finite pattern of power-free or not-power-free requirements at exponent offsets of $2^n+1$ and $2^n-1$ has a logarithmic density, possibly zero. For the minus sign the bad set is just a set of multiples of the $D_p(e)$. For plus, split the moduli $m_p$ into sets $B_s$ according to $v_2(m_p)=s$. The bad exponents in level $s$ form $\mathcal M(B_s)\setminus\mathcal M(2B_s)$, where $\mathcal M(B)$ denotes the set of positive multiples of at least one element of $B$. By [Davenport–Erdős](https://www.impan.pl/en/publishing-house/journals-and-series/acta-arithmetica/all/2/1/93274/on-sequences-of-positive-integers), each multiples set is approximable in logarithmic density by finite unions; its logarithmic density is the limit of those finite-union densities. Levels $s\ge S$ lie in the multiples of $2^S$, giving an arbitrarily small logarithmic tail. Thus both signed bad sets admit periodic approximants with arbitrarily small upper logarithmic density of the symmetric difference. Fixed translations and finite Boolean operations preserve this property, proving the claim. No positivity of the genuine logarithmic frequency follows without further input.
+Extending the [square-depth pattern statement](fermat-squarefree-rank-reductions.md#logarithmic-densities-of-finite-squarefree-patterns), every fixed genuine finite pattern of power-free or not-power-free requirements at exponent offsets of $2^n+1$ and $2^n-1$ has a logarithmic density, possibly zero. For the minus sign the bad set is just a set of multiples of the $D_p(e)$. For plus, split the moduli $m_p$ into sets $B_s$ according to $v_2(m_p)=s$. The bad exponents in level $s$ form $\mathcal M(B_s)\setminus\mathcal M(2B_s)$, where $\mathcal M(B)$ denotes the set of positive multiples of at least one element of $B$. By [Davenport–Erdős](https://www.impan.pl/en/publishing-house/journals-and-series/acta-arithmetica/all/2/1/93274/on-sequences-of-positive-integers), each multiples set is approximable in logarithmic density by finite unions; its logarithmic density is the limit of those finite-union densities. Levels $s\ge S$ lie in the multiples of $2^S$, giving an arbitrarily small logarithmic tail. Thus both signed bad sets admit periodic approximants with arbitrarily small upper logarithmic density of the symmetric difference. Fixed translations and finite Boolean operations preserve this property, proving the claim. No positivity of the genuine logarithmic frequency follows without further input.
+
+
+## 5. An explicit density bound at square depth
+
+For $2^{n+j}+1$, $0\le j\le4$, the ordinary-square-free run-start density is **greater than $8.6\%$**. If one separately sieves the two known base-2 Wieferich primes 1093 and 3511, the remaining density is **greater than $8.4\%$**. This does not certify these proportions as wholly squarefree.
+
+After sieving at 3 and 5 the surviving classes modulo 60 are $4,16,22,34,40,52,58$. For an even order $d_p$ at an ordinary prime $p\ge7$, put $D=pd_p$ and $g=\gcd(D,60)$. For each starting class $a$ the relative loss at offset $j$ is at most $g/D$, and is zero unless $a+j\equiv D/2\bmod g$. This uses only the exact depth-two period, and a union bound within each starting class. For a conservative finite bound we apply the same synthetic test at every odd prime through $N=2,000,000$, regardless of whether it is ordinary. It covers all the genuine ordinary losses there and may exclude extra starts.
+
+The following certificate rounds each finite relative loss upwards on a common scale. The finite density lower bound it gives is $5733373066776/(60\cdot10^{12})>0.0955$.
+
+~~~python
+from math import gcd, isqrt
+
+N, M = 2_000_000, 10**12
+spf = list(range(N + 1))
+for p in range(2, isqrt(N) + 1):
+    if spf[p] == p:
+        for q in range(p*p, N + 1, p):
+            if spf[q] == q:
+                spf[q] = p
+
+A = [a for a in range(60) if a % 6 == 4
+     and all((a+j) % 20 != 10 for j in range(5))]
+V = [0] * len(A)
+for p in range(7, N + 1, 2):
+    if spf[p] != p:
+        continue
+    d = v = p - 1
+    while v > 1:
+        q = spf[v]
+        while v % q == 0:
+            v //= q
+        while d % q == 0 and pow(2, d//q, p) == 1:
+            d //= q
+    if d % 2:
+        continue
+    D = p*d
+    g = gcd(D, 60)
+    for i, a in enumerate(A):
+        m = sum((D//2-a-j) % g == 0 for j in range(5))
+        V[i] += (m*g*M + D - 1)//D
+assert A == [4,16,22,34,40,52,58]
+assert sum(M-v for v in V) == 5733373066776
+~~~
+
+For an explicit tail bound, the order-product argument gives at most $D^2/\log P$ primes of order at most $D$ in $[P,2P)$: the log of $\prod_{h\le D}(2^h-1)$ is at most $D^2\log2$. The sum of inverse orders in the block is therefore at most $2\sqrt{2P}/\sqrt{\log P}$, by sorting the orders and using at most $2P$ primes. Summing the resulting inverse-period bound up dyadic blocks gives
+$$
+ 5\sum_{p>N}\frac1{pd_p}\le
+ \frac{20(\sqrt2+1)}{\sqrt{N\log N}}<0.009.
+$$
+This controls the upper density of the union of the five tail losses by finite approximation, as in Section 2. Finally, 3511 has odd order 1755 and is irrelevant for the plus sign. At 1093 the depth-two period is 364, and among the seven classes modulo 60 there are a total of ten compatible class–offset pairs (using $\gcd(364,60)=4$ and target 182). Thus the extra union loss at that prime is at most $10\cdot4/(60\cdot364)<0.00184$. The orders and depth-two periods here can be checked by modular exponentiation.
