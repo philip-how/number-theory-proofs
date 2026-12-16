@@ -13,7 +13,7 @@ For any function \(J(H)\to\infty\), let \(V_J(H)\) count primes \(5\le p\le H\) 
 \]
 One may require \(j<p\) without affecting the conclusion.
 
-**Theorem.** If \(2^n+3^j\) is eventually nonsquarefree for every odd prime \(j\), then \(V_J(H)/\log H\to\infty\) for every such \(J\). Thus (W) together with a finite \(\liminf V_J(H)/\log H\) is sufficient for some fixed odd prime \(j\) to give infinitely many squarefree \(2^n+3^j\).
+**Theorem.** If \(2^n+3^j\) is eventually nonsquarefree for every odd prime \(j\), then \(V_J(H)/\log H\to\infty\) for every such \(J\). More strongly, (W) together with a finite \(\liminf V_J(H)/\log H\) guarantees infinitely many fixed odd primes \(j\), each giving infinitely many squarefree \(2^n+3^j\).
 
 The same prime \(j\) then gives the fixed positive translating integers \(3^j-1\) for \(\{2^n+1\}\) and \(3^j+1\) for \(\{2^n-1\}\). A sufficient single condition for (W) is \(\sum_{p\in\mathcal W}\log\log p/\log p<\infty\), since \(r_p\gg\log p\). No bound on the raw count \(W(H)\) is needed for the theorem. Neither (W) nor the upper bound on \(V_J\) is asserted unconditionally.
 
@@ -36,7 +36,7 @@ For the last bound, split \(p\) into bands \([2^h j,2^{h+1}j]\) for integers \(h
 \]
 Thus the mean excess is \(O_L(\sum_{p\in\mathcal W,\ r_p\ge Z}(\log r_p)/r_p)=o(1)\) by (W). In particular infinitely many large primes \(j\) in the progression have both reciprocal-period tails below \(1/50\). Also removing the nonprimitive pairs \(j\mid n\) costs at most \(X/j+1\) since \(j>L\).
 
-Fix any \(K\) such primes \(j\), and put \(J_0=\max j\) in the chosen list. All implied constants may now depend on this finite list. Pick a fixed \(b>0\) small enough that \(\pi(bX\log X)\le X/50\) for all large \(X\). Among the ordinary \(p\le bX\log X\), at most \(X/50+\pi(bX\log X)\le X/25\) rows are hit for each chosen \(j\). Among common-W \(p\) with \(t_p\le X\), the losses are at most \(2X\) times the reciprocal-period sum, hence at most \(X/25\). Fix \(C>2J_0(L+J_0)\). For common-W \(p\) with \(t_p>X\) and \(d_p=\operatorname{ord}_{p^2}(2)\le CX\), one has \(p>X\), since \(p>d_p\ge t_p\). Also \(t_p\le CX\), so
+Fix any \(K\) such primes \(j\) for which the corresponding translate is eventually nonsquarefree, and put \(J_0=\max j\) in the chosen list. All implied constants may now depend on this finite list. Pick a fixed \(b>0\) small enough that \(\pi(bX\log X)\le X/50\) for all large \(X\). Among the ordinary \(p\le bX\log X\), at most \(X/50+\pi(bX\log X)\le X/25\) rows are hit for each chosen \(j\). Among common-W \(p\) with \(t_p\le X\), the losses are at most \(2X\) times the reciprocal-period sum, hence at most \(X/25\). Fix \(C>2J_0(L+J_0)\). For common-W \(p\) with \(t_p>X\) and \(d_p=\operatorname{ord}_{p^2}(2)\le CX\), one has \(p>X\), since \(p>d_p\ge t_p\). Also \(t_p\le CX\), so
 \[
  \sum_{\substack{p\in\mathcal W\\X<t_p\le d_p\le CX}} (X/t_p+1)
  \le (1+C)X\sum_{p>X,\ p\in\mathcal W}\frac{j}{r_p}=o_j(X)
@@ -45,4 +45,4 @@ for each fixed \(j\). This handles the moderately long common-W periods without 
 
 After these deletions, and ignoring at most finitely many initial exponents under the hypothesized eventual nonsquarefreeness, at least \(X/2\) rows remain per chosen \(j\). Each must have a high witness \(p\): either \(p\) ordinary with \(p>bX\log X\), or common-W with \(d_p>CX\). In both cases \(n,j<p\) for large \(X\), and \(d_p>CX\) (ordinary order is divisible by \(p\)). One prime cannot serve two different surviving primitive pairs. Indeed, raising \(2^n\equiv(-3)^j\bmod p^2\) and \(2^{n'}\equiv(-3)^{j'}\bmod p^2\) to powers \(j'\) and \(j\) gives \(d_p\mid j'n-jn'\); its absolute value is smaller than \(CX\). Equality of ratios forces equality of the primitive positive pairs.
 
-For large \(H\), take \(X=\lfloor(2\log_2 H-J_0-3)/L\rfloor\). Every surviving witness is less than \(H\), since \(2^n+3^j\le H^2/8+3^{J_0}<H^2\). And \(J(H)\ge J_0\) eventually. Consequently \(V_J(H)\ge KX/2\), so \(\liminf V_J(H)/\log H\ge K/(L\log 2)\). The fixed modulus \(L\) was chosen before \(K\), which is arbitrary. This proves the result.
+For large \(H\), take \(X=\lfloor(2\log_2 H-J_0-3)/L\rfloor\). Every surviving witness is less than \(H\), since \(2^n+3^j\le H^2/8+3^{J_0}<H^2\). And \(J(H)\ge J_0\) eventually. Consequently \(V_J(H)\ge KX/2\), so \(\liminf V_J(H)/\log H\ge K/(L\log 2)\). The fixed modulus \(L\) was chosen before the cohort. A finite liminf therefore allows only finitely many eventually nonsquarefree translates among the infinite set of primes passing the reciprocal-tail tests. In particular, if every fixed odd prime were an eventual failure, the liminf would be infinite.
