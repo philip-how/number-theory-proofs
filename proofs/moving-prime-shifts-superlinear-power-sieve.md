@@ -78,3 +78,18 @@ $$
 For $D<X^{1/3}$ the elementary $D^2/\log X$ count gives a power-saving, even after summing all final bands: the exponent from the bound on each prime band is at most $1+(1+1/s)/3+1/s^2+o(1)<2$.
 
 The number of final prime bands is $O(\log\log X+u(X))$, so (1) and its effective-abc refinement make all high-prime losses $o(X^2/\log X)$. After the small-prime loss from Section 1, fewer than one eighth of the original rectangle pairs are rejected for large $X$. Hence at least three quarters of the prime shifts in the fixed progression each retain at least half of its exponent rows. This proves the stated positive proportion and count. The prime shifts here have size comparable to $X$, so neither a fixed shift nor removal of all square witnesses follows.
+
+
+## 5. Exact mean density without residue restrictions
+
+The same high-prime bounds in fact give an exact mean over the full rectangle, without restricting either variable to a progression. If $Z$ is as above and $\Pi_X=\pi(2X)-\pi(X)$, then
+$$
+ \frac{\#\{(n,c): X\le n,c\le2X,\ c\ {\rm prime},\
+       p^e\nmid a^n+c\ \text{for all }p\le Z\}}{X\Pi_X}
+ \ \longrightarrow\
+ K_{a,e}=\prod_{p\nmid a}\left(1-\frac1{\varphi(p^e)}\right)>0.
+ \tag{4}
+$$
+To see this, fix a finite cutoff $P_0$. For each $n$, the sieve at every $p\le P_0$ with $p\nmid a$ forbids exactly one **unit** shift class modulo $p^e$, and primes $p\mid a$ impose none on large prime shifts. CRT and the prime number theorem in this fixed modulus give the truncated product as the limiting fraction in the full rectangle, uniformly over $n$ (there are only finitely many residue specifications). The loss at $P_0<p\le X^{1/3}$ is at most an absolute constant times $\sum_{p>P_0}1/p^2$ relative to that rectangle, by the same Brun–Titchmarsh bound without the fixed factor $Q$. Every estimate above $X^{1/3}$ was proved even allowing every shift and exponent in the rectangle and gives $o(X\Pi_X)$. Let $P_0\to\infty$. This argument also proves (4) if the cutoff stays below the stated one but tends to infinity.
+
+One can describe the distribution across shifts, not just its mean. Independently choose for each $p\nmid a$ a uniformly random unit $C_p\bmod p^e$. For these choices, let $f(C)$ be the Haar probability, over a uniformly random profinite exponent, of avoiding all the forbidden exponent classes $a^n\equiv-C_p\bmod p^e$. This is defined by a decreasing limit of finite-prime periodic densities. The fraction of rows retained for a uniformly chosen prime shift $c\in[X,2X]$ converges in distribution to $f(C)$. Indeed the finite-prime row fractions converge in distribution to the corresponding finite periodic function by CRT and prime equidistribution in a fixed modulus. The average difference from the full-cutoff row fractions is bounded by the same tail loss used in (4) and tends to zero as $P_0\to\infty$. The finite functions decrease in $[0,1]$ to $f$, so this proves convergence against every bounded Lipschitz test function. In particular $\mathbb E f=K_{a,e}$. None of these distribution claims settles whether all the actual witnesses for a **fixed** shift can be avoided.
