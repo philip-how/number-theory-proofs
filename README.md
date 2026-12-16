@@ -39,6 +39,8 @@ Proofs, LaTeX sources, and Lean formalizations collected in December 2026.
 
 | Result | What it proves | Files |
 | --- | --- | --- |
+| Thin actual integer-shift rectangles | Transfers full truncated square screens to smaller target palettes, and keeps the same target across polynomially many cutoffs. The target may still move and high primes remain. | [Proof note](proofs/thin-integer-shift-square-sieve.md) |
+| Random profinite translates of powers and factorials | Gives an almost-sure exponent law for random targets, very small Haar failure bounds for powers, and thin, separated bad rows for factorials. No fixed-integer conclusion. | [Proof note](proofs/haar-translates-powers-factorials.md) |
 | Finite translate thresholds and rare r-free windows | Gives the three-term logarithmic density of sparse r-free windows and the sharp density obstruction for sets with few good translates. Also bounds the frequency of large positive surpluses. | [Proof note](proofs/r-free-window-lower-deviations.md) |
 | Simple primes in both Aurifeuilian factors | For fixed nonsquare bases in the split cyclotomic family, each half has its own large valuation-one primitive prime, by the spectral comparison. Also includes one-half square-witness bounds for odd fourth-power shifts. | [Proof note](proofs/aurifeuilian-sector-simple-primes.md) |
 | Large valuation-one primes on sparse exponent samples | With checked abc, quadratic exponent samples put nearly all log mass on exact-once primes above `j³/f(j)`; prime pure powers and higher-degree polynomials have separate cutoffs. | [Proof note](proofs/sparse-exponent-large-simple-primes.md) |
