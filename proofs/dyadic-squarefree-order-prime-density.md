@@ -68,3 +68,77 @@ One can also obtain a stronger logarithmic density bound directly. Integrate the
  \ge \lambda/\mu-(1-t).
 \]
 For the first three colors with squarefree odd rank this exceeds \(0.00316\); for any positive color with squarefree odd rank it exceeds \(0.03628\). The same argument without rank restriction gives a lower relative logarithmic density greater than \(0.47317\) for ordinary primes overall. These are transfers of prime distribution, not exclusions of the unresolved Wieferich rank covers.
+
+## A simultaneous result after dividing out the fixed seed
+
+For a positive proportion of all primes \(p\), simultaneously:
+- \(p\) is non-Wieferich, \(e=e(p)\in\{1,2,3,4\}\), and \(d=d(p)>1\) is squarefree;
+- the integer \((2^{2^{e-1}d}+1)/(2^{2^{e-1}}+1)\) has no square divisor from any non-Wieferich prime, and \(p\) divides it exactly once.
+
+The quotient is integral since \(d\) is odd. For a prime \(r\) of odd rank 1, it subtracts the valuation of the seed: the remaining valuation is \(v_r(d)\le1\), by lifting the exponent. A nonseed ordinary square requires \(r d(r)\mid d\). To give a uniform density lower bound, exclude this divisibility for every nonseed \(r\) of the color, whether or not it is ordinary.
+
+Conditional on squarefree \(d\), the probability that an odd prime \(\ell\) divides \(d\) is \((\ell-1)/(\ell^2-2)\). This follows by subtracting the tails \(V_\ell\ge1,2\) and dividing by \(\Pr(V_\ell\le1)\). The conditional coordinates remain independent. For nonseed \(r\) with nonsquarefree \(d(r)\) the bad event has probability zero. Otherwise its conditional probability is
+\[
+ \prod_{\ell\mid r\,d(r)}\frac{\ell-1}{\ell^2-2}
+ \le \frac1{r d(r)} .
+\]
+The uniform tail argument above justifies counting the resulting prime set by the limiting probabilities.
+
+Here is an explicit union bound, including the tail. Write \(t_e=\Pr(e(p)=e)\). For \(r\le300000\), the rounded-up sum of \(t_{e(r)}\prod_{\ell\mid r\,d(r)}(\ell-1)/(\ell^2-2)\) over all nonseed \(r\) with \(e(r)>0\) and squarefree \(d(r)\) is at most \(17749524029/10^{12}<0.0178\). This calculation uses every color, so also bounds the sum for the first four. A reproducible exact calculation is:
+
+~~~python
+from math import isqrt
+L, scale = 300000, 10**12
+spf = list(range(L+1))
+for p in range(2, isqrt(L)+1):
+    if spf[p] == p:
+        for j in range(p*p, L+1, p):
+            if spf[j] == j:
+                spf[j] = p
+
+def factors(n):
+    out = []
+    while n > 1:
+        p, e = spf[n], 0
+        while n % p == 0:
+            n //= p
+            e += 1
+        out.append((p, e))
+    return out
+
+total = count = 0
+for p in range(3, L+1, 2):
+    if spf[p] != p:
+        continue
+    d = p-1
+    for ell, _ in factors(d):
+        while d % ell == 0 and pow(2, d//ell, p) == 1:
+            d //= ell
+    e = 0
+    while d % 2 == 0:
+        d //= 2
+        e += 1
+    f = factors(d)
+    if not e or d == 1 or any(j > 1 for _, j in f):
+        continue
+    a, b = (7, 24) if e == 1 else ((1, 3) if e == 2 else (1, 3*2**e))
+    for ell in [p] + [ell for ell, _ in f]:
+        a *= ell-1
+        b *= ell*ell-2
+    total += (a*scale + b-1)//b
+    count += 1
+assert count == 14659 and total == 17749524029
+~~~
+
+For \(R<r\le2R\) of a fixed color \(e\), the count with \(d(r)\le T\) is at most \(\min(2R,2\cdot2^{e-1}T^2)/\log R\). The first bound is Brun–Titchmarsh for modulus 1; the second is the logarithm of the product of the first \(T\) dyadic values. Integrating this count against \(dT/T^2\) gives
+\[
+ \sum_{R<r\le 2R,\ e(r)=e}\frac1{r d(r)}
+ \le \frac{4\sqrt{2^{e-1}}}{\sqrt R\log R}.
+\]
+Since \(\sum_{e\ge1}t_e\sqrt{2^{e-1}}<9/8\), dyadic summation beyond \(L=300000\) costs less than \(63/(4\sqrt L\log L)<0.00244\). Therefore the natural relative density of the prime set before requiring non-Wieferich is greater than
+\[
+ C(11/16-0.0178-0.00244)>0.53045.
+\]
+The same estimate with all positive colors gives a density greater than \(0.54702\). Both exceed the weighted determinant threshold \(0.52683\). Restricting to ordinary primes now leaves positive **lower natural** relative density, not just a logarithmic one. Exclude the finitely many \(d=1\) primes in the first four colors. Each remaining \(p\) divides its own quotient exactly once by ordinary primitive lifting. One fixed color must occur infinitely often, with infinitely many distinct exponents.
+
+This result is for the seed-normalized quotient. The original term can still have squares from the seed or from nonseed Wieferich primes. In particular it does not settle the unnormalized fixed-shift case.
