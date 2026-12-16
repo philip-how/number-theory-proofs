@@ -21,7 +21,7 @@ The condition is exactly \(Tb\equiv\pm a\bmod p^2\). Indeed \(a/b\bmod p^2\) is 
     \left|\frac{T}{p^2}-\frac{k}{b}\right|
       =\frac{|a|}{bp^2}\le\frac1{2\sqrt D\,b^2}<\frac1{2b^2}.
 \]
-Thus \(k/b\) is a continued-fraction convergent. The condition singles out its exact error numerator, not merely the existence of an approximant.
+Thus \(k/b\) is a continued-fraction convergent. The condition singles out its exact error numerator, not merely the existence of an approximant. In [Cornacchia's Euclidean formulation](https://people.math.carleton.ca/~williams/papers/pdf/165.pdf), it is the first remainder \(r\le p\) of \((p^2,T\bmod p^2)\): if \(r=|a|\) is a witness with denominator \(b\), the preceding remainder exceeds \((p^2-rb)/b>p\). The last inequality follows on writing \(x=r/b\), since \(x^2+D-x-\sqrt{x^2+D}\ge D-\sqrt D-1>0\). At that crossing a witness must satisfy exactly \(r^2+Db^2=p^2\). As a quick filter, \(r\) is odd in both cases and \(b\) is divisible by \(4\) for \(D=3\) and by \(2\) for \(D=6\), from reduction modulo 8.
 
 ## Counting the narrow norm strip
 
