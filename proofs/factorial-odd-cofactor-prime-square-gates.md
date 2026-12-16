@@ -1,0 +1,32 @@
+# Odd-power cofactor restrictions at polynomial-size factorial square divisors
+
+*AI-assisted proof note.* Fix \(c\ne0\) and \(m=3\) or \(5\). Let \(\operatorname{rad}_m(B)\) be the product of primes whose valuations in a nonzero integer \(B\) are not divisible by \(m\). Define
+\[
+ \nu_m=\frac{\exp(1/(1+\cos(\pi/m)))}{(103/256)(m-1)} .
+\]
+Thus \(\nu_3=2.420485\ldots\) and \(\nu_5=1.079977\ldots\). For every fixed \(\epsilon>0\), all sufficiently large \(n\) admit no factorization
+\[
+ n!+c=p^2 b y^m,\qquad p>n,\quad p\nmid by,\quad
+ p\,\operatorname{rad}_m(b)\le n^{\nu_m-\epsilon}.
+\]
+In particular this excludes certain exact prime-square witnesses at polynomial heights when the cofactor has small cubic or quintic support. It is not a result about unrestricted cofactors.
+
+There is a companion restriction for the reflected marker. Put \(k=p-1-n>0\), where \(p>n\) is prime. There is no identity \(c k!+(-1)^{k+1}=p b y^m\) with \(p\nmid by\) and \(p\operatorname{rad}_m(b)\le k^{\nu_m-\epsilon}\) for large \(k\). The sign and the factorization are literal (allowing a signed odd power). The example of interest is a reflected marker with valuation one; the theorem does not assert that every marker has that valuation.
+
+## Fixed-base Kummer argument
+
+For the first claim let \(A=p^2 b c^{m-1}\), \(F=\mathbb Q(\zeta_m)\). At every rational prime \(\ell\le n\) away from the fixed primes dividing \(cm\), \(y\) is a unit since \(n!+c\equiv c\bmod\ell\), and \(A\equiv(c/y)^m\bmod\ell\). The order-\(m\) Kummer character \(\chi\) of \(F(\sqrt[m]{A})/F\) is nontrivial because \(v_p(A)=2\) and \(p\) is unramified in \(F\) for large \(n\). It is trivial on every prime ideal of norm at most \(n\), away from the fixed excluded support. At split rational primes use the displayed congruence; at nonsplit rational primes \(\ell\not\equiv1\bmod m\), the \(m\)-th power map on \(\mathbb F_\ell^\times\) is bijective, so the rational residue is again an \(m\)-th power in every residue field above \(\ell\). The analytic conductor \(\mathcal Q\) over this fixed field is \(O_c((p\operatorname{rad}_m(b))^{m-1})\): outside the primes dividing \(m\) a ramified local character has tame conductor exponent one, and such primes must divide the \(m\)-free support. The bounded-degree local conductor at the fixed primes is bounded.
+
+For the reflected claim take \(A=p b\), \(p>k\), and replace \(n\) by \(k\). The equality gives \(A\equiv(-1)^{k+1}/y^m\bmod\ell\) for \(\ell\le k\), which is an \(m\)-th power since \(m\) is odd. Nontriviality now follows by valuation one at \(p\). This puts the two cases in the same argument.
+
+## Smoothed ideal sums
+
+[Wu's hybrid Hecke subconvexity theorem, Theorem 1.1](https://arxiv.org/pdf/1604.08551) on the fixed field gives \(L_F(1/2+it,\chi)\ll_\eta \mathcal Q^{103/512+\eta}(1+|t|)^K\); the exponent uses \(\theta=7/64\). Choose a fixed nonnegative smooth function \(\phi\) supported in \((1/2,1)\) with positive integral. By Mellin inversion on \(\Re s=1/2\), the sum of \(\chi(\mathfrak a)\phi(\mathrm N\mathfrak a/X)\) is \(o(X)\) for \(X=\mathcal Q^{103/256+\eta}\) with sufficiently small positive \(\eta\), using a still smaller loss in the \(L\)-bound. Restrict throughout to ideals avoiding the fixed excluded primes; this only inserts bounded Euler factors in the smoothed character sum. Conductors here tend to infinity because of the nontrivial valuation at the large prime \(p\).
+
+Now choose \(1<u<\exp(1/(1+\cos(\pi/m)))<2\) and put \(Y=X^{1/u}\). If \(Y\le n\), every \(Y\)-smooth ideal in the sum has \(\chi=1\), and all other character values have real part at least \(-\cos(\pi/m)\), including zero at nonfixed ramified primes. The weighted proportion of ideals that are not \(Y\)-smooth is \(\log u+o(1)\). Indeed there is at most one prime ideal factor of norm greater than \(Y\), since \(u<2\). Sum the fixed-field weighted ideal count at \(X/\mathrm N\mathfrak p\) over those prime ideals. Its main term is the total mass times \(\sum_{Y<\mathrm N\mathfrak p\le X}1/\mathrm N\mathfrak p=\log u+o(1)\) by fixed-field Mertens. The fixed-field ideal-count power error adds to \(o(X)\) by prime ideal counting; equivalently truncate \(\mathrm N\mathfrak p\) a fixed power below \(X\), use the relative power error there and then let that power approach one. The same finite exclusions are used in the numerator and denominator of the proportion.
+
+Consequently the real part of the smoothed character sum is at least a positive constant times
+\[
+ X\bigl(1-(1+\cos(\pi/m))\log u+o(1)\bigr),
+\]
+contrary to the subconvex estimate. The assumed exponent makes \(Y\le n\) by taking \(u\) sufficiently close to its allowed upper endpoint and \(\eta\) sufficiently small. The reflected statement uses \(Y\le k\). This proves both exclusions.
