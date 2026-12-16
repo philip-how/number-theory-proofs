@@ -137,3 +137,27 @@ $$
 Thus $S(1/2)=3H$ since $\chi_p(2)=-1$, and $S(1/5)+S(2/5)=(5-\chi_p(5))H/2=3H$, by the sum of the two fifth-root cosines. The same series gives $S(x/2)+S((x+1)/2)=S(1/2)-S(x)$. Together with $S(1-x)=S(x)$, this forces $S(1/10)=S(3/10)=0$ and the reflected identities. Hence $\chi_p(\lfloor ap/10\rfloor!)=(-1)^{\lfloor ap/10\rfloor/2}$ for each $a=1,3,7,9$. In both prime classes, $\lfloor3p/10\rfloor\equiv0\bmod4$, excluding the positive shift $+1$ at that raw anchor; reflection excludes the shift $-1$ at the $7/10$ anchor. As with the quarter, fixed offsets are handled by a fixed rational transfer factor. These are necessary-condition exclusions in specified nonsplitting classes, not a distribution theorem for arbitrary nonsplit anchors.
 
 The [averaged higher-character argument](factorial-character-distribution-over-primes.md) gives simultaneous power-residue distribution on wider windows, while the explicit quarter and tenth identities here identify individual excluded classes without such averaging.
+
+
+## Non-vacuous prime-rich corridors, including growing superlinear centers
+
+Fix a finite menu of nonzero integer shifts. For sufficiently small constants \(c_0,c_2>0\), let
+\[
+ 3\le e\le c_0\sqrt{\log X/\log\log X},\qquad
+ 0<a<e,\quad \gcd(a,e)=1.
+\]
+For each such choice there are
+\[
+ \gg X\exp\!\big(-O((\log X)^{1/4}\log\log X)\big)
+\]
+distinct indices \(n\), each with a cluster of at least \(c_2\log\log X\) actual consecutive primes in a window of length \(O(\log X)\) above its rational anchor. All the primes of that cluster are \(1\bmod e\), exceed \(n\), and **none** divides \(n!+c\) for any shift in the menu. In particular one may take \(a=1\) and \(e\asymp\sqrt{\log X/\log\log X}\): these are true candidates at primes of size \(n\sqrt{\log n/\log\log n}\), not windows selected to contain no primes.
+
+Apply [Maynard, *Dense clusters of primes in subsets*, Theorem 3.3](https://compositio.nl/Content/prize2018_maynard.pdf) with progression \(1\bmod e\), fixed short-interval constant, and cluster size a small fixed multiple of \(\log\log X\). The exponent in his denominator \((2e)^{\exp(Cm)}\) can be taken at most \((\log X)^{1/4}\). Thus his lower bound gives the displayed number of cluster starts \(p_0\le X\), allowing the factors \(1/\log X\) in the exponential bound. Discard the \(O(X^{9/10})\) starts below \(X^{9/10}\). For each remaining start put \(n=a(p_0-1)/e\). A prime \(p\) in its cluster can be written
+\[
+ n=a(p-1)/e+t,\qquad t=a(p_0-p)/e \in\mathbb Z,\qquad |t|=O(\log X).
+\]
+For \(p\in[P,2P]\) in these clusters, \(P\ge X^{9/10}/2\), the uniform split Gauss bound above applies with its smaller safe denominator constant (reduce \(c_0\) if needed); its coordinate tolerance \(P^{1/(4E)}\) exceeds \(O(\log X)\). Summing the bad quadruples in the finitely many shifts and dyadic \(P\)'s costs
+\[
+ O\bigl(X\exp(-c_3\sqrt{\log X\,\log\log X})\bigr).
+\]
+Every bad cluster start gives one such quadruple, and for fixed \(p,e,a,t\) the corresponding start is uniquely \(p_0=1+en/a\). The bad bound is negligible against Maynard’s lower bound. The starts map injectively to \(n\) for fixed \(e,a\); \(n<p_0\) as \(a<e\). This proves the actual first-power exclusions and hence also excludes all squared contacts in these prime-rich corridors. Primes unrelated to the chosen cluster are not controlled.
