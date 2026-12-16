@@ -36,3 +36,9 @@ By size, the nonzero marker gives \(\log p\ll e\). At square depth the [effectiv
 ## Sparse support and finite recurrence
 
 For any auxiliary odd prime \(q\), the exponent \(n_j\bmod q\) equals \(1\) for \(q^{1/K}\le j<q\), and equals \(0\) for \(j\ge q\). Hence the set \(S_q\) of its possible values has size \(O(q^{1/K}+1)\). The [independent Kummer support sieve](polynomial-exponents-sparse-prime-support.md) has local deletion mass \((q-|S_q|)/q^2\), with harmonic sum \(\log\log y+O(1)\). It gives the density and counting bounds above. Any fixed \(p\ge5\) is eventually at most \(j\), so its whole first-level order is in the smooth component and it cannot divide a later term. For \(p=2,3\) the nondivisibility is immediate. These properties do not exclude isolated high witnesses, nor do they give a squarefree value on every late row.
+
+## A divisibility-chain subfamily
+
+One may retain all these properties on a strict divisibility chain. Having selected \(j_i\), take the next \(j_{i+1}>n_{j_i}\). Every prime power dividing \(n_{j_i}\) is then a \(j_{i+1}\)-smooth prime power below \(R_{j_{i+1}}\), so the zero side of the next projection forces \(n_{j_i}\mid n_{j_{i+1}}\). The new exponent is strictly larger because it is a multiple of \(\operatorname{lcm}(1,\ldots,j_{i+1})\). The [valuation-one result for strict divisibility chains](lcm-exponent-prime-support.md#exact-once-factors-on-any-strict-divisibility-chain) then puts asymptotically all the log mass in newly appearing simple primes on every late row of this subfamily. As before, a simultaneous square divisor is not excluded.
+
+The cutoff in this note is measured in the construction parameter \(j\); the CRT modulus can be very large. It is the exact order split (1)–(2), not a height-efficient replacement for a least-common-multiple progression, that is specific to this construction.
