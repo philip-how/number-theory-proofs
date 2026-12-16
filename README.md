@@ -39,6 +39,7 @@ Proofs, LaTeX sources, and Lean formalizations collected in December 2026.
 
 | Result | What it proves | Files |
 | --- | --- | --- |
+| Sharp density of good squarefree shifts | Uses entropy to determine how the minimum proportion of good shifts exceeds `1/ζ(r)` for sets of small positive upper density. Gives stability near the extremum. | [Proof note](proofs/good-squarefree-shift-density-entropy.md) |
 | Thin actual integer-shift rectangles | Transfers full truncated square screens to smaller target palettes, and keeps the same target across polynomially many cutoffs. The target may still move and high primes remain. | [Proof note](proofs/thin-integer-shift-square-sieve.md) |
 | Random profinite translates of powers and factorials | Gives an almost-sure exponent law for random targets, very small Haar failure bounds for powers, and thin, separated bad rows for factorials. No fixed-integer conclusion. | [Proof note](proofs/haar-translates-powers-factorials.md) |
 | Finite translate thresholds and rare r-free windows | Gives the three-term logarithmic density of sparse r-free windows and the sharp density obstruction for sets with few good translates. Also bounds the frequency of large positive surpluses. | [Proof note](proofs/r-free-window-lower-deviations.md) |
