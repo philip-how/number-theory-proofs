@@ -88,3 +88,9 @@ $$
 (p-1)!\equiv(-1)^m(m!)^2(1-pH_m)\pmod{p^2}.
 $$
 Hence $(m!)^2\equiv1+p(H_m-W_p)$ and $((m-1)!)^2\equiv4[1+p(H_m-W_p+2)]\bmod p^2$. At $n=m,\ c=\pm1$ the lift holds exactly when $m!\equiv-c\bmod p$ and $W_p\equiv H_m\bmod p$. At $n=m-1,\ c=\pm2$ it holds exactly when $(m-1)!\equiv-c\bmod p$ and $W_p\equiv H_m+2\bmod p$. Here $H_m\equiv-2(2^{p-1}-1)/p\bmod p$ by expanding $2^p$ modulo $p^2$. These are exact conditions, not rarity estimates for Wilson quotients.
+
+### Simultaneous square-root-width clearance for unit shifts
+
+Fix \(c=\pm1\) and \(0<C<2/\sqrt3\). For \(X\le n\le2X\), the fraction having no prime factor \(p>n\) of \(n!+c\) in either \(p-n\le C\sqrt X\) or \(|p-2n|\le C\sqrt X\) is at least \(1-3C^2/4-o(1)\).
+
+At the endpoint each offset \(h\le C\sqrt X\) contributes at most \(\log|c h!-(-1)^h|/\log X\) primes unless it is an identity offset; these contribute \(O(X/\log X)\) rows. Since \(\sum_{h\le L}h\log h=(1/2+o(1))L^2\log L\), the endpoint costs at most \((C^2/4+o(1))X\) rows. At the midpoint both offset sides and both signs \(s_p\) give \(p\mid D_h^4-16^h\), a nonzero integer for \(h>0\) with logarithmic size \((4+o(1))h\log h\). Each prime gives at most two rows at that offset. Here \(h\le(C\sqrt X+1)/2\), so the sum is at most \((C^2/2+o(1))X\). The offset \(h=0\) only contributes \(O(X/\log X)\) because \(p=2n+1\). Adding both costs proves the claim, excluding first powers and therefore also squares throughout these two corridors.
