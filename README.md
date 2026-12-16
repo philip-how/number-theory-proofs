@@ -4,6 +4,7 @@ Proofs, LaTeX sources, and Lean formalizations collected in December 2026.
 
 ## Selected results
 
+- **Stewart’s prime-factor bound for coprime positive integer pairs.** For every sufficiently large order `m`, uniformly in `A>B≥1`, the `m`-th cyclotomic factor of `A^m−B^m` has a primitive prime of valuation one larger than a constant times `φ(m)^2 log A`. The proof applies the December 14 spectral-height theorem and does not cover general real Lehmer pairs. It does not prove squarefreeness. [Proof](proofs/integer-cyclotomic-simple-primitive-primes.md)
 - **Non-Wall–Sun–Sun primes.** The lower relative natural density is **at least 15.24%**, unconditionally. This strengthens the infinitude theorem in [Nishibuchi’s preprint](https://arxiv.org/abs/2612.24870) with a quantitative bound. [Proof](proofs/non-wall-sun-sun-density.md)
 - **Non-Pell-Wieferich primes.** A determinant proof gives an unconditional lower relative natural density of **at least 10.69%** for primes `p` with `p² ∤ P_(p−(2/p))`, where `P` is the Pell recurrence. [Proof](proofs/non-pell-wieferich-density.md)
 - **Squares and small parity kernels near factorials.** An unconditional polylogarithmic count for any fixed polynomial bounds on both the shift and the kernel. For each fixed nonzero shift, almost all rows have parity kernel above `exp(b log²N/loglogN)` for every `b<2`. The independent proof uses no abc. The single-shift Brocard count also follows from earlier work of Yi Yu; the proof note links separate classification results. [Proof](proofs/factorial-squares-polylogarithmic-count.md)
@@ -32,6 +33,12 @@ Proofs, LaTeX sources, and Lean formalizations collected in December 2026.
 
 | Result | What it proves | Files |
 | --- | --- | --- |
+| Gaussian Aurifeuilian prime-power mass | Controls repeated-prime mass in both disjoint halves of `4^d+1`, with full-rank simple mass on rough orders. | [Proof note](proofs/dyadic-aurifeuilian-primitive-valuation-mass.md) |
+| Exponent-aligned square-divisor resultants | A bounded number of signed base digits forces a subexponential square-root divisor; applies also to short sparse multiples and periodic digits. | [Proof note](proofs/shifted-powers-exponent-aligned-resultants.md) |
+| Norm-field angular constraints | Balances the ideal generator of an actual square divisor and bounds its approximation by short lattice directions. | [Proof note](proofs/square-divisor-norm-field-angular-constraints.md) |
+| Polynomial Jacobi anchors | Finite offsets and reflected-square exclusions at factorial thirds and quarters; pure prime row repulsion across both anchors. | [Proof note](proofs/factorial-polynomial-jacobi-anchor-repulsion.md) |
+| Cross-shift factorial square sharing | Bounds reused prime squares across two factorial rows in split and near-maximal-prime ranges. | [Proof note](proofs/factorial-positive-cross-shift-square-sharing.md) |
+| Squarefree masks with sparse factorial recurrence seams | Surrogate sequences have arbitrary masks, agree on normalized small-prime digits, and follow the factorial recurrence except at sparse seams. | [Proof note](proofs/factorial-squarefree-masks-with-sparse-seams.md) |
 | Boosted-primorial ordinary and common-Wieferich sieve (GRH) | On the same growing stride, a positive proportion of rows clear every ordinary square and three specified common-Wieferich branches through the stated parameter cutoff. | [Proof note](proofs/plus-three-boosted-primorial-common-wieferich.md) |
 | Sparse factoradic divisors in polynomial factorial layers | The large-index sparse digit obstruction transfers to fixed separable polynomial and cyclotomic families, and some moving polynomials. | [Proof note](proofs/polynomial-factorial-sparse-factoradic-divisors.md) |
 | Simultaneous polynomial-centered factorial prime gaps | Constructs rows clearing whole growing prime windows near fixed polynomial centers. A forced prime `n+a` is itself excluded by Wilson's theorem. | [Proof note](proofs/polynomial-centered-factorial-prime-gaps.md) |
