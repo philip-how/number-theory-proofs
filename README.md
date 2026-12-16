@@ -39,6 +39,7 @@ Proofs, LaTeX sources, and Lean formalizations collected in December 2026.
 
 | Result | What it proves | Files |
 | --- | --- | --- |
+| Finite translate thresholds and rare r-free windows | Gives the three-term logarithmic density of sparse r-free windows and the sharp density obstruction for sets with few good translates. Also bounds the frequency of large positive surpluses. | [Proof note](proofs/r-free-window-lower-deviations.md) |
 | Simple primes in both Aurifeuilian factors | For fixed nonsquare bases in the split cyclotomic family, each half has its own large valuation-one primitive prime, by the spectral comparison. Also includes one-half square-witness bounds for odd fourth-power shifts. | [Proof note](proofs/aurifeuilian-sector-simple-primes.md) |
 | Large valuation-one primes on sparse exponent samples | With checked abc, quadratic exponent samples put nearly all log mass on exact-once primes above `j³/f(j)`; prime pure powers and higher-degree polynomials have separate cutoffs. | [Proof note](proofs/sparse-exponent-large-simple-primes.md) |
 | Maximal squarefree-admissible sets | Improves the lower and upper surplus bounds in van Doorn–Tao’s Theorem 9 to the scales `√(x/(log x loglog x))` and `(x/log² x)^(2/3)`, respectively; includes all fixed prime-power moduli. | [Proof note](proofs/maximal-prime-power-admissible-sets.md) |
