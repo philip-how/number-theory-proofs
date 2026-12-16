@@ -122,3 +122,22 @@ For \(n>L^3\) use the previous \(O_C(T^{2/3})\) bound on the number of hits in e
 \]
 
 If every member of the menu has only finitely many \(r\)-free rows, the bad pairs among \(n\le N\) have weight \((|C|+o(1))\log\log N\). For arbitrary large \(X\), choose the largest \(N\) such that \(N!+\max_{c\in C}|c|\le X^r\). Every witness for those rows is at most \(X\), and \(\log\log N=(1+o(1))\log\log\log X\). Comparing the bad weight to the sum of the individual prime capacities gives the asserted liminf. The same per-prime bound shows directly that summable support weights give finite total bad weight, without any regularity assumption on the support count.
+
+## Power moments and preassigned sparse prime families
+
+Let \(2/3<\sigma<1\). For any prime \(p\), the actual hits \(n<p\) from the fixed menu satisfy
+\[
+ \sum_{\substack{n<p,\ c\in C\\ p^r\mid n!+c}} n^{-\sigma}
+ \ll_{C,r,\sigma}
+ \left(\frac{\log\log p}{\log p}\right)^{3\sigma-2},
+\]
+omitting the finitely many initial rows as before. This strengthens the weighted criterion in a different direction when the prime-support series on the right is summable. It also applies to an arbitrary preassigned subfamily \(\mathcal P\) of primes, regardless of what the other prime witnesses do.
+
+To see the bound, put \(A_p=\log p/\log\log p\). The size of \(n!+c\) forces \(n\gg_{C,r} A_p\). For a dyadic block \([L,2L]\) below \(A_p^3\), transfer between two hits forces a gap \(\gg_{C,r}A_p\), since the transfer polynomial's value has logarithm at most \(h\log(2L)+O_C(1)\). There are \(O(1+L/A_p)\) hits, costing \(O(L^{-\sigma}+L^{1-\sigma}/A_p)\). Summing geometrically up to \(A_p^3\) gives \(O(A_p^{2-3\sigma})\). Above that scale use the earlier unconditional \(O_C(L^{2/3})\) per-prime occupancy, including in blocks cut off at \(p\); its weighted sum is again \(O(A_p^{2-3\sigma})\).
+
+Thus if
+\[
+ \sum_{p\in\mathcal P}
+  \left(\frac{\log\log p}{\log p}\right)^{3\sigma-2}<\infty,
+\]
+the pairs with any \(r\)th-power witness from \(\mathcal P\) have finite total \(n^{-\sigma}\) weight, so there are \(o(N^\sigma)\) of them up to \(N\). For example any fixed family with counting function \(O((\log X)^\beta)\), \(0\le\beta<1\), has this unconditional conclusion for every \(\sigma>(\beta+2)/3\) with \(\sigma<1\), by dyadic summation in \(\log p\). On the other hand, if every menu row is eventually bad and \(\mathcal P\) denotes the actual full support, then its truncated weighted prime sum through \(X\) is \(\gg_{C,r,\sigma}(\log X/\log\log X)^{1-\sigma}\): count pairs up to a suitably small constant times \(\log X/\log\log X\), so all their witnesses are at most \(X\). No such upper bound or summability is asserted for the full support. The gain is control of an explicit restricted family of genuine isolated witnesses, not proof of squarefree infinitude.
