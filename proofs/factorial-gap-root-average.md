@@ -19,6 +19,14 @@ Apply [Thorner–Zaman, Theorem 1.1 and Corollary 1.2](https://msp.org/ant/2019/
 
 For every good first-digit root there is exactly one lift modulo \(p^2\). The uncontrolled question is whether that lift is its representative in \([1,p-h)\). The root count above, including its conditional asymptotic, does not imply equidistribution of the vertical digit.
 
+## Any two fixed signed shifts
+
+For coprime nonzero integers \(A,B\), the primitive polynomial \(A P_h-B\) is irreducible once \(h>\max(2|B|+1,4e\sqrt{|B|})\). Otherwise take an integer factor \(g\) of degree \(1\le d\le h/2\). Each of its values at \(-1,\ldots,-h\) divides \(B\). If \(d=1\), the two endpoints force \(h-1\le 2|B|\). If \(d\ge2\), take the \(d\)-th finite difference on \(d+1\) equally spaced nodes from this set with step \(s=\lfloor(h-1)/d\rfloor\ge h/(2d)\). The leading coefficient of \(g\) is a nonzero integer, so
+\[
+ d!s^d\le 2^d|B|,\qquad |B|\ge (h/(4e))^d ,
+\]
+again a contradiction. The integral generator \(A\alpha\) for a root \(\alpha\) has polynomial \(\prod_{j=1}^h(T+Aj)-A^{h-1}B\), giving the same discriminant bound up to constants depending on \(A,B\). For \(p\nmid A\) the roots are identified by \(T=An\). The preceding average root estimates therefore hold for this fixed ratio at all sufficiently large \(h\), with only finitely many small gaps outside their irreducibility guarantee. This applies to two different fixed factorial shifts \(c,c'\) by reducing \(A/B=c/c'\), since two ordinary incidents at one prime require \(c P_h(n)\equiv c'\bmod p\). It also does not control the vertical digit at depth two.
+
 ## A few actual square-depth facts
 
 - For \(h=1,2\) both the same-sign and opposite-sign square collisions are impossible in \(1\le n<n+h<p\): the positive integers \(P_h(n)\pm1\) are below \(p^2\).
