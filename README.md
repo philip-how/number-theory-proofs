@@ -24,6 +24,10 @@ Proofs, LaTeX sources, and Lean formalizations collected in December 2026.
 
 | Result | What it proves | Files |
 | --- | --- | --- |
+| Growing rational factorial anchors | Gauss sums and norm resultants exclude prime and square witnesses in many rational corridors, uniformly for denominators up to a constant times `√(log P/loglog P)`. | [Proof note](proofs/factorial-rational-anchor-gauss-resultants.md) |
+| Factorial characters across primes | Higher power-residue values of factorial ratios are equidistributed in growing windows for almost all primes in the specified classes. | [Proof note](proofs/factorial-character-distribution-over-primes.md) |
+| Opposite factorial resonance | A prime larger than the rows gives an exact square divisor of `(n+4)!+n!` on a positive-density set; a fixed shifted recurrence does not follow. | [Proof note](proofs/factorial-opposite-quartic-resonance.md) |
+| Adjacent dyadic failures | Two failing prime-rank colors give a mixed-order Wieferich semiprime. The logarithmic counting bound needed for a solution remains open. | [Conditional reduction](proofs/dyadic-adjacent-wieferich-semiprimes.md) |
 | All-size dyadic rank exclusions | Covering congruences exclude specified residual classes at every scale on many rows that already avoid all ordinary squares. | [Proof note](proofs/dyadic-sierpinski-square-witness-cones.md) |
 | Global mirrored factorial spacing | Discriminants constrain the spacing of actual mirrored square pairs everywhere in the table, with one explicit gap-four exception. | [Proof note](proofs/factorial-global-mirrored-square-spacing.md) |
 | Uniqueness of near-endpoint factorial square hits | A single prime has at most one square witness among the stated short endpoint corridor and any fixed menu of shifts. | [Proof note](proofs/factorial-endpoint-wilson-reconstruction.md) |
