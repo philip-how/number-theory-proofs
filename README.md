@@ -19,6 +19,11 @@ Proofs, LaTeX sources, and Lean formalizations collected in December 2026.
 
 | Result | What it proves | Files |
 | --- | --- | --- |
+| Quadratic almost-prime exponent slices | A relative density-one subset of quadratic almost-prime rows avoids every ordinary prime square for both signs; Wieferich squares remain. | [Proof note](proofs/quadratic-almost-prime-ordinary-squarefree-powers.md) |
+| Prime support of polynomial exponents | Independent Kummer tests give an infinite prime set of density zero; with Dedekind ERH its counting bound saves the polynomial monodromy derangement fraction in the log exponent. | [Proof note](proofs/polynomial-exponents-sparse-prime-support.md) |
+| Power-residue symbols in dyadic layers | Exact odd prime-power identities, exceptional cases, and even-order restrictions on isolated square factors in composite layers. | [Proof note](proofs/dyadic-prime-rank-power-residue-identities.md) |
+| Multiplication and reflection for factorial lifts | Classifies compatible lifts at every prime-power depth and shows what can fail with very few omitted reflection equations. | [Proof note](proofs/factorial-lifts-multiplication-reflection.md) |
+| Common squarefree translates of factorial blocks | An unconditional singular-series asymptotic handles many prescribed offsets simultaneously; the common shift is allowed to move. | [Proof note](proofs/factorial-block-common-squarefree-translates.md) |
 | Odd-prime kernels near factorials | Hecke character bounds count small kernels for exponential shift menus in a prescribed power class. | [Proof note](proofs/factorial-odd-prime-kernels-hecke-gram.md) |
 | Common Wieferich factors of `2^n+3` | Bounds order and repeated-prime contributions; some reciprocal sums converge under Dedekind ERH. | [Order splits](proofs/plus-three-common-wieferich-order-splits.md) · [Cross-prime mass](proofs/multiplicative-rank-cross-prime-square-mass.md) |
 | Recurring dyadic prime-rank factors | Counts the later exponents inheriting a factor and determines its local lifting depth. | [Proof note](proofs/dyadic-prime-rank-shadow-depth.md) |
