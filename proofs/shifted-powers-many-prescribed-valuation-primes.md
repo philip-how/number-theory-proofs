@@ -18,7 +18,7 @@ Let \(\mathcal P\) be any prime set of positive lower relative natural density. 
 \]
 for at least one from a fixed number of thresholds \(T=Y^\tau\) with positive fixed exponents \(\tau<1/4\). Here fix \(0<\eta<1/4\).
 
-Use [Kevin Ford's shifted-prime Kubilius theorem, Theorem 1](https://arxiv.org/abs/2408.03803), with shift \(-1\). Bombieri–Vinogradov verifies its level-of-distribution hypothesis for any fixed exponent below \(1/2\). At primes \(\ell\le Y^\kappa\), the joint valuation distribution of \(p-1\) for uniform primes \(p\le Y\) is within
+Use [Kevin Ford's shifted-prime Kubilius theorem, Theorem 1](https://arxiv.org/html/2408.03803v4#Thmtheorem1), with shift \(-1\). Use the unconditional smooth-modulus input \(Z(1/2+1/42)\) of [Maynard, Corollary 1.2](https://arxiv.org/abs/2006.06572), as in Ford's proof. At primes \(\ell\le Y^\kappa\), the joint valuation distribution of \(p-1\) for uniform primes \(p\le Y\) is within
 \[
  O\big(\exp(-C\kappa^{-1}\log(1/\kappa))+(\log Y)^{-1}\big)
 \]
@@ -41,3 +41,8 @@ The elementary independent-set bound \(V^2/(V+2E)\) for \(V\) vertices and \(E\)
 For the original problem take \(\mathcal P\) to be the positive-lower-density set of ordinary primes with \(-c\in\langle 2\bmod p\rangle\); omit primes dividing \(2c\). Use \(d_p=\operatorname{ord}_p(2)\) and the unique first-depth residue \(r_p\bmod d_p\). On a common progression \(n=n_0+Lt\) with \(L\) the least common multiple of the selected \(d_p\), \(2^L\) has principal-unit depth one at each selected prime (ordinariness and \(p\nmid L\)). For valuation exactly \(a_i\), take a class of \(t\bmod p_i^{a_i}\) lifting the unique required class at depth \(a_i\), but not lifting to depth \(a_i+1\). The Chinese remainder theorem imposes these conditions simultaneously. The resulting modulus is \(M=L\prod_i p_i^{a_i}\) and satisfies \(\log M\le (B+1)k\log Y\).
 
 For the desired \(X\), choose \(Y=(\log X)^{2/\theta}\), and retain only the requested \(k\) of the available \(Y^\theta\) vertices. Taking \(b\) sufficiently small gives \(\log M\le \rho\log X\), proving the interval statement. In terms of the number \(k\) prescribed, one can equivalently choose primes all polynomially bounded in \(k\), with a period \(\exp(O_{c,B}(k\log k))\). This period scale is optimal in order of magnitude: a progression holding exact valuations at distinct ordinary primes must have period divisible by \(\prod_i p_i^{a_i}\), because otherwise a required first-depth class is missed or some deeper lift is visited. The same argument works for any fixed affine form \(A2^n+C\) with \(AC\ne0\), using the signed rational subgroup version of the ordinary-prime intersection theorem.
+
+
+## Uniformity in the shift
+
+For each fixed \(A_0>0\), the same conclusion holds uniformly for all positive integers \(c\le\exp((\log X)^{A_0})\), with \(b\) depending only on \(A_0,B,\rho\). Indeed, [the uniform prime count in §5](dyadic-eventual-squarefreeness-grh.md#5-a-recurrent-prime-bounded-in-terms-of-the-shift) gives an absolute positive-density lower bound in \([aY,Y]\) once \(Y\gg\log^2(2c)\). The compatibility proof only requires the corresponding single-scale lower bound with absolute \(a,\delta\), so \(\theta\) can be chosen independently of \(c\). Take \(Y=(\log X)^K\) with fixed \(K>\max(2/\theta,2A_0)\) and choose \(b\) smaller in the bound \((B+1)k\log Y\). This gives the same uniform period and interval count.
