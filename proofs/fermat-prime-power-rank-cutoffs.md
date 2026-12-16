@@ -180,3 +180,24 @@ C_m\int_0^\eta\frac{4\,du}{(1+u)(1-3u)}
 =C_m\log\frac{1+\eta}{1-3\eta}.
 $$
 The bound counts all pairs, so it also bounds the number of bad rows. If necessary enlarge $\eta$ slightly within the admissible range to absorb the constant when replacing $X^\eta$ by $r^\eta$.
+
+
+## Unconditional constants for the first dyadic layer
+
+For $M=2^m$ and $h=1$ one can make the unconditional logarithmic cutoff explicit. On prime rows $r\in[X,2X]$, the relative upper fraction with an exact-order prime $p=Mar+1$ for $a\le C\log X$ is at most $4C+o(1)$ if $m=1$ or $m\ge3$, and $8C+o(1)$ if $m=2$. Thus corresponding positive relative lower densities hold for any fixed $C<1/4$ or $C<1/8$, respectively. The minus rank $\operatorname{ord}_p(2)=r$, written $p=2ar+1$, has the same bound $4C+o(1)$. No Dedekind GRH is used here.
+
+Fix $a\le C\log X$ and sieve the prime variable $r$ for primality of $Mar+1$, in odd sieving primes. For $q\nmid Ma$ the forbidden fraction among prime $r$ is $1/(q-1)$; for $q\mid Ma$ it is zero. We may also restrict $r$ to a single odd class modulo 4, in which case the unsifted prime mass is halved. The Selberg level $R=X^{1/4}/(\log X)^B$, with fixed large $B$, gives an upper main term
+$$
+(8C_{\rm tw}+o(1))\frac{X}{\log^2 X}
+\prod_{\substack{q\mid a\\q>2}}\frac{q-1}{q-2},
+\qquad C_{\rm tw}=\prod_{q>2}\left(1-\frac1{(q-1)^2}\right),
+$$
+before any modulo-4 restriction. Here the Selberg denominator is
+$(2C_{\rm tw})^{-1}\prod_{q\mid a,\,q>2}(q-2)/(q-1)\cdot\log R+O((\log\log X)^{O(1)})$.
+Indeed factor the series of the sieve weights as $\zeta(1+s)$ times an Euler product. The unrestricted local factors have nonconstant coefficients $O(q^{-2})$ at $s=0$; the modified factors at $q\mid a$ have absolute sum and log-weighted sum bounded by fixed powers of $\log(2a)$. Harmonic convolution gives the uniform stated error. The singular factor and its inverse are at most polylogarithmic in $2a$.
+
+For the remainder of the upper sieve use Bombieri–Vinogradov for the least common multiples of divisors in the squared Selberg weight, with moduli at most $4R^2$. Polynomial divisor weights are harmless: Cauchy–Schwarz uses the ordinary $O(X/\log^A X)$ Bombieri–Vinogradov total at any fixed $A$ as one factor, and for the other uses the trivial $O(X/\phi(d))$ error and the usual divisor-moment bound. The Selberg coefficient bound is polylogarithmic in $X$. Taking $B,A$ sufficiently large gives $o(X/\log^2 X)$ uniformly in $a$, including the modulo-4 restriction.
+
+Now impose only the necessary 2-adic order conditions. If $m=1$ and $a$ is odd, the exact order $2r$ forces a nonsquare at $p\equiv3\bmod4$, hence $p\equiv3\bmod8$ and one class of $r\bmod4$. The class $v_2(a)=1$ is impossible, since $p\equiv5\bmod8$ would be a nonsquare with an order not containing its full 2-part. All $4\mid a$ may be counted. Thus the mean parity weight is $1/2$. If $m=2$, upper bound all classes, weight one. If $m\ge3$, odd $a$ is impossible since $p\equiv1\bmod8$ is a square but the order would contain the full 2-part; the mean weight is $1/2$. For the minus rank $r$ a square is required; the same cases as $m=1$ apply, except that the restricted class for odd $a$ is $p\equiv7\bmod8$.
+
+On each of these fixed 2-adic classes the odd-prime correction has mean $C_{\rm tw}^{-1}$. This follows by expanding its factors $1+1/(q-2)$ and summing their coefficients with the reciprocal weight $1/d$. Summing the main bound through $C\log X$ and dividing by $(1+o(1))X/\log X$ proves the fractions asserted above. This sieves actual primitive factors, regardless of whether they happen to be Wieferich; factors at much larger residual index are not addressed.
