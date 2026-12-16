@@ -104,28 +104,28 @@ The factorial terms cancel and the extra factors $D_i,D_j$ cost only $O_{\kappa,
 
 ## A superpolynomial shift and cofactor range
 
-For every \(\eta>0\) there is \(b_\eta>0\) such that, with \(X=\exp(b_\eta(\log N)^2/\log\log N)\), the number of triples
-\[
+For every $\eta>0$ there is $b_\eta>0$ such that, with $X=\exp(b_\eta(\log N)^2/\log\log N)$, the number of triples
+$$
  N\le n\le 2N,\qquad 0<|A|\le X,\qquad 1\le D\le X,\qquad
  D\text{ squarefree},\quad n!+A=DY^2
-\]
-is \(O_\eta(N^\eta)\). In particular, for each fixed nonzero shift, almost all rows have a squarefree kernel larger than \(\exp(b_\eta(\log N)^2/\log\log N)\), or equivalently every square divisor on those rows leaves a cofactor larger than that threshold.
+$$
+is $O_\eta(N^\eta)$. In particular, for each fixed nonzero shift, almost all rows have a squarefree kernel larger than $\exp(b_\eta(\log N)^2/\log\log N)$, or equivalently every square divisor on those rows leaves a cofactor larger than that threshold.
 
-Here the new input is [Gallagher's log-free zero density estimate](https://doi.org/10.1007/BF01403187), Theorem 6, in place of the quadratic large sieve. Set \(Q=X^2\) and \(y=\lfloor\sqrt N\rfloor\). For every prime \(p\le y\), \(v_p(n!)\ge\lfloor N/p\rfloor>v_p(A)\), with a margin of at least three even at 2. As above, the signed squarefree core \(S\) of \(AD\) is \(1\bmod 8\), is coprime to every prime up to \(y\), and its character \(\chi_S\) is one on every integer up to \(y\). For \(S\ne 1\), this is a primitive nonprincipal quadratic character of conductor at most \(Q\), and distinct signed \(S\) give distinct characters.
+Here the new input is [Gallagher's log-free zero density estimate](https://doi.org/10.1007/BF01403187), Theorem 6, in place of the quadratic large sieve. Set $Q=X^2$ and $y=\lfloor\sqrt N\rfloor$. For every prime $p\le y$, $v_p(n!)\ge\lfloor N/p\rfloor>v_p(A)$, with a margin of at least three even at 2. As above, the signed squarefree core $S$ of $AD$ is $1\bmod 8$, is coprime to every prime up to $y$, and its character $\chi_S$ is one on every integer up to $y$. For $S\ne 1$, this is a primitive nonprincipal quadratic character of conductor at most $Q$, and distinct signed $S$ give distinct characters.
 
-Fix a nonnegative nonzero smooth \(f\) compactly supported in \((1/2,1)\). The sum \(\sum_m\Lambda(m)\chi_S(m)f(m/y)\) equals the untwisted sum and hence is asymptotic to \(y\int f\). On the other hand, moving the Mellin integral of \(-L'/L(s,\chi_S)y^s\widehat f(s)\) to \(\Re s=-1/2\) gives
-\[
+Fix a nonnegative nonzero smooth $f$ compactly supported in $(1/2,1)$. The sum $\sum_m\Lambda(m)\chi_S(m)f(m/y)$ equals the untwisted sum and hence is asymptotic to $y\int f$. On the other hand, moving the Mellin integral of $-L'/L(s,\chi_S)y^s\widehat f(s)$ to $\Re s=-1/2$ gives
+$$
  \sum_m\Lambda(m)\chi_S(m)f(m/y)
  =-\sum_\rho y^\rho\widehat f(\rho)+O_f(1+y^{-1/2}\log(2Q)).
-\]
-There is no pole at 1, and the possible trivial zero at 0 contributes only a bounded term. The new contour bound follows from the functional equation and the absolutely convergent logarithmic derivative to its right in the reflected half-plane. In the strip \(0\le\Re s\le1\) one has \(\widehat f(s)\ll_f(1+|\Im s|)^{-3}\). The standard local zero count is \(O(\log(Q(2+|t|)))\) in a unit interval about \(t\). Thus if there were no zero with \(\Re\rho\ge 1-\delta\) and \(|\Im\rho|\le T\), the zero sum would be bounded by
-\[
+$$
+There is no pole at 1, and the possible trivial zero at 0 contributes only a bounded term. The new contour bound follows from the functional equation and the absolutely convergent logarithmic derivative to its right in the reflected half-plane. In the strip $0\le\Re s\le1$ one has $\widehat f(s)\ll_f(1+|\Im s|)^{-3}$. The standard local zero count is $O(\log(Q(2+|t|)))$ in a unit interval about $t$. Thus if there were no zero with $\Re\rho\ge 1-\delta$ and $|\Im\rho|\le T$, the zero sum would be bounded by
+$$
  O_f\big(y^{1-\delta}\log(QT)+yT^{-2}\log(QT)\big).
-\]
-Take \(T=(\log(Qy))^2\) and \(\delta=4\log\log(Qy)/\log y\). The bound is \(o(y)\), a contradiction.
+$$
+Take $T=(\log(Qy))^2$ and $\delta=4\log\log(Qy)/\log y$. The bound is $o(y)$, a contradiction.
 
-Gallagher's estimate sums these zeros over all primitive characters of conductor at most \(Q\) (one may enlarge the height to \(\max(Q,T)\) if using the same parameter for conductor and height). It gives at most \(1+\exp(O(\delta\log(Q^2\max(Q,T))))\) possible classes \(S\), with the one accounting for \(S=1\). Using twice the displayed \(\delta\) in the density bound removes any boundary convention. The exponential is \(N^{O(b_\eta)}\), with an absolute constant, so the choice of \(b_\eta\) makes this \(O_\eta(N^{\eta/2})\).
+Gallagher's estimate sums these zeros over all primitive characters of conductor at most $Q$ (one may enlarge the height to $\max(Q,T)$ if using the same parameter for conductor and height). It gives at most $1+\exp(O(\delta\log(Q^2\max(Q,T))))$ possible classes $S$, with the one accounting for $S=1$. Using twice the displayed $\delta$ in the density bound removes any boundary convention. The exponential is $N^{O(b_\eta)}$, with an absolute constant, so the choice of $b_\eta$ makes this $O_\eta(N^{\eta/2})$.
 
-The preceding common-class Gram argument applies to this range without a power-dependent constant. In each window \(H=\lfloor\delta_0N/\log(2N)\rfloor\), all shifts, cofactors, and the factors \(m_i\) cost \(O(\log X)=o(N)\) in the logarithmic heights and omitted prime-power mass. The agreeing and disagreeing weights are still bounded by half the total plus \(O(H\log N+\log X)\); take the absolute window constant \(\delta_0\) small. The split prime 2 then bounds the number of representatives by \(O(\log N)\) per class per window as before. The nonvanishing arguments compare an \(\exp(-\Omega(N\log N))\) error with a rational spacing at least \(X^{-1/2}\), or compare \(\exp(\Omega(N\log N))\) to \(\exp(O(H\log N+\log X))\) in the irrational case. A normalized label can repeat at most \(1+\log X/\log N\) times, because distinct indices at distance \(h\) have factorial ratio at least \(N^h\). The \(O(\log N)\) windows and this multiplicity cost only a fixed power of \(\log N\), proving the count.
+The preceding common-class Gram argument applies to this range without a power-dependent constant. In each window $H=\lfloor\delta_0N/\log(2N)\rfloor$, all shifts, cofactors, and the factors $m_i$ cost $O(\log X)=o(N)$ in the logarithmic heights and omitted prime-power mass. The agreeing and disagreeing weights are still bounded by half the total plus $O(H\log N+\log X)$; take the absolute window constant $\delta_0$ small. The split prime 2 then bounds the number of representatives by $O(\log N)$ per class per window as before. The nonvanishing arguments compare an $\exp(-\Omega(N\log N))$ error with a rational spacing at least $X^{-1/2}$, or compare $\exp(\Omega(N\log N))$ to $\exp(O(H\log N+\log X))$ in the irrational case. A normalized label can repeat at most $1+\log X/\log N$ times, because distinct indices at distance $h$ have factorial ratio at least $N^h$. The $O(\log N)$ windows and this multiplicity cost only a fixed power of $\log N$, proving the count.
 
 This is a frequency bound on **very small residual kernels**. It does not rule out an isolated prime square far below the square root of a factorial.
