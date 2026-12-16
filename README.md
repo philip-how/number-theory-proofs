@@ -20,6 +20,7 @@ Proofs, LaTeX sources, and Lean formalizations collected in December 2026.
 
 | Result | What it proves | Files |
 | --- | --- | --- |
+| Bounded square relations in `2^n+3` | The Subspace Theorem excludes fixed-length relations across a full dyadic-size interval; includes a Gaussian limit for completely multiplicative random signs. | [Proof note](proofs/plus-three-bounded-square-relations.md) |
 | Square parts of individual dyadic layers | Jacobi correlations and character completion give quadratic kernel lower bounds for prime-power and rough almost-prime ranks. | [Proof note](proofs/dyadic-layer-jacobi-kernel-height.md) |
 | Exact factorial square gates at rational anchors | Classifies the lower third, determines actual square-depth tests at thirds, quarters and sixths, and excludes most reflected double-square configurations. | [Proof note](proofs/factorial-jacobi-anchor-square-gates.md) |
 | Moving positive shifts with actual factorial squares | Counts squarefree shifts giving a square witness at each row in a prime interval and constructs many distinct witnessed rows for one budget-bounded shift. The shift can move. | [Proof note](proofs/factorial-actual-moving-shift-witnesses.md) |
