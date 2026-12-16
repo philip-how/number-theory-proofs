@@ -19,6 +19,11 @@ Proofs, LaTeX sources, and Lean formalizations collected in December 2026.
 
 | Result | What it proves | Files |
 | --- | --- | --- |
+| Odd-prime kernels near factorials | Hecke character bounds count small kernels for exponential shift menus in a prescribed power class. | [Proof note](proofs/factorial-odd-prime-kernels-hecke-gram.md) |
+| Common Wieferich factors of `2^n+3` | Bounds order and repeated-prime contributions; some reciprocal sums converge under Dedekind ERH. | [Order splits](proofs/plus-three-common-wieferich-order-splits.md) · [Cross-prime mass](proofs/multiplicative-rank-cross-prime-square-mass.md) |
+| Recurring dyadic prime-rank factors | Counts the later exponents inheriting a factor and determines its local lifting depth. | [Proof note](proofs/dyadic-prime-rank-shadow-depth.md) |
+| Reused square factors near factorials | Gives the exceptional opposite-sign gap-four polynomial and controls generic bounded-gap reuse; isolated hits remain. | [Proof note](proofs/factorial-mixed-reuse-quadratic-exceptions.md) |
+| Power-free density for shifted powers | A summable first-hit condition at one genuine power-free anchor suffices for positive natural density. | [Proof note](proofs/shifted-power-early-hit-powerfree-transfer.md) |
 | Pointwise radical deficit of shifted factorials | Checked abc forces a prime of exact valuation one near or above `n log n` in every late row for fixed shifts; it also gives a pointwise bound for the high repeated-prime mass. | [Proof note](proofs/factorial-radical-deficit-checked-abc.md) |
 | Exponentially wide squareclass menus near factorials | An unconditional character comparison counts small square kernels across all shifts up to `exp(ηN)` in one prescribed squareclass. Growing differencing raises the cofactor scale for the specified prime shape. | [Exponential menus](proofs/factorial-squareclass-exponential-shift-menus.md) · [Character differencing](proofs/factorial-kernels-growing-character-differencing.md) |
 | Exact signed dyadic factor multiplicities | Degree-`r` field discriminants recover every primitive `p`-adic multiplicity of `2^r±1` and introduce no other large ramification. | [Proof note](proofs/dyadic-belyi-multiplicity-discriminants.md) |
