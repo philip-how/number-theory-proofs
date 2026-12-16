@@ -108,3 +108,18 @@ The covering is checked by the 120 residues modulo $120$. For each distinct $h$ 
 For each $s$, choose the reduced class $k\bmod M$ defined by $k\equiv-(Cq_0^a)^{-1}\bmod\ell_h$ for each $(a,h)$. A divisor $d$ with $t=\Omega(d)$, counting multiplicity, satisfies $d\equiv q_0^t\bmod\ell_h$. Taking a covering congruence for $t$ makes $1+Cdk$ divisible by the corresponding $\ell_h$, a proper factor for $k\ge\max_h\ell_h$. The residue class for $s$ recurs when $s$ is increased by a multiple of $\operatorname{lcm}_h\operatorname{ord}_{\ell_h}(2)$.
 
 Finally, if $2^{2^s}+1$ is squarefree, every square witness in $2^{2^s m}+1$ must be genuinely base-2 Wieferich, with exact order $Cd$ for some $d>1$ dividing $m$. Indeed each prime $q\mid m$ is $7\bmod8$, so the order of $2\bmod q$ is odd and $q$ cannot divide this value. The valuation formula for $2^{2^s m}+1$ then shows that ordinary prime divisors have valuation one and all prime divisors of the squarefree anchor retain valuation one. The cofactor exclusions therefore constrain every remaining square witness in all layers of these composite rows.
+
+
+## A growing cutoff valid at every level of the same prime ray
+
+The polynomial cutoff above treats one fixed level. A smaller cutoff can instead be imposed simultaneously at *all* levels of the same ray. Fix a dyadic coefficient \(M=2^{s+1}\) and \(0<\kappa<1/4\). Under the checked Dedekind ERH input, for every large \(R\) there are at least \(R^{1-2\kappa-o(1)}\) primes \(r\in[R,2R]\) such that, for every \(j\ge1\), any prime \(p\) of exact order \(Mr^j\) has
+\[
+ (p-1)/(Mr^j)>\lfloor\kappa\log R\rfloor .
+\]
+This is a lower bound for actual prime factors, uniform in the unbounded level \(j\). The larger residual-index Wieferich obstructions are not excluded.
+
+Put \(H=\lfloor\kappa\log R\rfloor\), and let \(Q\) be the squarefree product of the primes up to \(\sqrt{MH+1}\) together with the primes \(1\bmod M\) up to \(MH+1\). Every number \(Mh+1\), \(1\le h\le H\), has a prime divisor in \(Q\): if composite it has one up to the square root, and if prime it qualifies in the second group. By the prime number theorem in this fixed progression, \(\log Q=(M/\varphi(M)+o(1))H=(2+o(1))H\). Impose \(r\equiv1\bmod Q\). For every \(j\ge1\), \(Mr^j h+1\equiv Mh+1\bmod Q\); the indicated divisor is proper when \(r\in[R,2R]\) and \(R\) is large. Hence none of these candidates is prime. The GRH prime number theorem for arithmetic progressions supplies \(\asymp R/(\varphi(Q)\log R)\) primes \(r\) in this class, since \(Q=R^{2\kappa+o(1)}\) lies below \(R^{1/2-\epsilon}\) for some fixed \(\epsilon>0\). This proves the first bound.
+
+Alternatively, for \(0<\kappa'<1/2\), impose \(r\equiv1\bmod\prod_{\ell\le\kappa'\log R}\ell\). The same argument gives at least \(R^{1-\kappa'-o(1)}\) prime bases \(r\), and at every level the residual \(h\) of any actual factor must make \(Mh+1\) coprime to all primes at most \(\kappa'\log R\). This is a growing roughness constraint, not just a fixed list of forbidden multipliers.
+
+There is a limitation of this divisibility-wheel proof. For fixed \(r\) and any finite auxiliary list of primes not equal to \(r\), take \(j\) divisible by all their orders for \(r\). The candidates reduce to \(Mh+1\) at every auxiliary prime; hence those particular primes can prove compositeness at all levels only for multipliers whose \(Mh+1\) has a factor in the list.
