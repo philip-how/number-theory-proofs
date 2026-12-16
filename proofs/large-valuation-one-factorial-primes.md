@@ -17,7 +17,7 @@ More generally, for any \(M\) chosen rows in \([X,2X]\), with \(1\le M\le X+1\),
 
 ## 1. Most log mass has valuation one
 
-For \(N=n!+c>0\), divide the additive identity by \(g=\gcd(n!,c)\), moving the negative term to the other side if \(c<0\). The largest entry has log \((1+o(1))\log(n!)\); \(\log g=O_A(\log n)\), and the primes in the other two terms of the primitive identity contribute \(O_A(n)\) to the log radical. Thus the [pinned rational abc theorem](https://github.com/openai/math/blob/0a7d702ba75d/lean/ComparatorChallenges/EffectiveABC.lean), covered by the [independent verification report](https://math.mit.edu/~drew/abc/), gives
+For \(N=n!+c>0\), divide the additive identity by \(g=\gcd(n!,c)\), moving the negative term to the other side if \(c<0\). The largest entry has log \((1+o(1))\log(n!)\); \(\log g=O_A(\log n)\), and the primes in the other two terms of the primitive identity contribute \(O_A(n)\) to the log radical. Thus the [pinned rational abc theorem](https://github.com/openai/math/blob/d8a83e95f278/lean/OAI/NumberTheory/ABC/Effective/Main.lean), covered by the [independent verification report](https://math.mit.edu/~drew/abc/), gives
 \[
  \log N-\log\operatorname{rad}(N)=o_A(n\log n)
 \]
