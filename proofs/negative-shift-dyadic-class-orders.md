@@ -105,6 +105,6 @@ for s in primes:
         for T in divisors(12**((s-1)//2)-sign):
             assert T < 3 or W(s,12,T) != sign
 ~~~
-The oriented ideal order is therefore exactly \(2n\) on these rows, and the multiplicity bound by orientation applies without a large-index cutoff once \(D>1\).
+The oriented ideal order is therefore exactly \(2n\) on these rows, and the multiplicity bound by orientation applies without a large-index cutoff once \(D>1\). In fact \(D=1\) cannot occur for \(n\ge2\): for \(n=2\), factor the difference of squares equal to \(3\); for \(n\ge3\) use [Cohn's resolution of \(x^2+3=y^n\)](https://doi.org/10.1017/S0017089500009757). Hence for an odd prime-power base coprime to \(3\) every parity kernel of \(A^n-3\) is distinct (including an index-one kernel equal to \(1\), when it occurs).
 
 These conclusions constrain the kernel through a class-group order. They do not force the square part to be \(1\).
