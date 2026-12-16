@@ -65,3 +65,36 @@ The established [positive lower density of base-3 ordinary primes](non-wieferich
 for both choices of sign and every \(s,j\). Some actual summand is nonzero, so its prime has the asserted nontrivial \(r\)-th residue symbol. The order of \(A\) is \(r^j\), giving the stated orders of 2. The multiplicity in the primitive layer equals that in the full signed value.
 
 For example with \(r=7,j=1,A=-4\), \(\Phi_7(-4)=29\cdot113\), each logarithm at 3 is 3 modulo 7, and the sum 6 agrees with the formula. This check and the identity are about the actual factorization; they do not assign a local symbol to an individual unknown repeated prime.
+
+
+## Extracting exact orders with additional odd factors
+
+Let \(m\) be odd, with every prime factor less than \(r\). For each \(d\mid m\), let \(G_d(A)\) denote the factor-side profile at auxiliary base 3 using only primes of exact order \(d r^j\) for \(A\), with the symbol oriented by \(A^{d r^{j-1}}\). The exact identity
+\[
+ m H_{A^m,j}(3)=\sum_{d\mid m}dG_d(A)
+\]
+follows by grouping prime factors by their order. Each prime in question is greater than \(r\), so it does not divide \(m\); lifting gives the same valuation at its primitive layer, and changing generator from \(A^{d r^{j-1}}\) to \(A^{m r^{j-1}}\) multiplies each logarithm by \(d/m\) modulo \(r\).
+
+In cases with \(3\nmid A\) and \(A^d\not\equiv1\bmod r\) for all \(d\mid m\), write \(F(X)=(X+1)/(2(X-1))\). Möbius inversion gives
+\[
+ mG_m(A)=q_r(3)\,T_m(A),\qquad
+ T_m(A)=\sum_{d\mid m}\mu(m/d)dF(A^d).
+\]
+For \(m=3^k,\ k\ge1\), putting \(x=A^{3^{k-1}}\) gives
+\[
+ G_m(A)=q_r(3)\big(F(x^3)-F(x)/3\big)
+       =q_r(3)\frac{x^2-1}{3(x^2+x+1)} .
+\]
+Therefore the dense set of base-3 ordinary ranks \(r\) for which \(\operatorname{ord}_r(2)\) has a prime factor outside \(\{2,3\}\) has the following stronger uniform property: for *every* \(e,k\ge0\) and \(j\ge1\), there is a prime \(p\) with \(\operatorname{ord}_p(2)=2^e3^k r^j\) at which 3 is not an \(r\)-th power. Use \(A=2\) for \(e=0\) and \(A=-2^{2^{e-1}}\) for \(e>0\). The \(k=0\) case uses the original formula. Excluding \(\{2,3\}\)-smooth orders costs relative density zero: a bounded order divides a fixed integer, whereas an unbounded \(\{2,3\}\)-smooth order is divisible by \(2^K\) or \(3^K\) for any fixed \(K\) once large enough.
+
+There is also a growing menu of **arbitrary odd** \(m\), with no restriction on the order of 2 modulo the rank prime. For integer \(|A|\ge2\),
+\[
+ T_m(A)=\tfrac12\varphi(m)+\sum_{d\mid m}\frac{\mu(m/d)d}{A^d-1}\ne0 .
+\]
+Indeed the second term has absolute value strictly less than \(3\): bound the \(d=1\) term by \(1\), and for \(d\ge2\) use \(d/(2^d-1)\le(4/3)d/2^d\), with strict inequality once \(d\ge3\). This proves nonvanishing for \(\varphi(m)\ge6\). The odd remaining cases are \(m=1,3,5\), for which the expressions are \(F(A)\), \((A^2-1)/\Phi_3(A)\), and \((A^2-1)(2A^2+A+2)/\Phi_5(A)\).
+
+Using the unreduced denominator \(2\prod_{d\mid m}(A^d-1)\), the absolute numerator is at most \(\sigma(m)(3/2)^{\tau(m)}|A|^{\sigma(m)}<|A|^{3\sigma(m)}\), and the denominator has the same upper bound. Here \(\sigma(m)\) is the sum of divisors and \(\tau(m)\) their number. Therefore every base-3 ordinary \(r\) with
+\[
+ 3\,\sigma(m)\,2^{\max(e-1,0)}\log2<\log r
+\]
+has, for *every* \(j\ge1\), an actual prime \(p\) of exact order \(2^e m r^j\) for base 2 with the same nontrivial symbol of 3. Use the stated choices of \(A\) again; the height bound ensures all their denominators and the nonzero numerator survive modulo \(r\). In particular at a positive lower density of ranks, the menu of allowed odd factors and power-of-two colors both grow without bound. None of these profiles selects the valuation-one part of a cyclotomic value.
