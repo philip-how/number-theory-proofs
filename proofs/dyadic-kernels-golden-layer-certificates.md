@@ -68,3 +68,14 @@ For $q\ge\log n$ the bracket is at most one. The smaller $q$ contribute logarith
 ## Fixed prime menus, including a prime in the seed
 
 There is also a fixed-menu argument without discarding any growing number of layers for contamination. Fix a finite odd prime set $S$ and restrict $u$ to $S$-supported integers. If a layer has no odd-valuation prime outside $S$, then for some squarefree $c$ supported on $S$ it takes the shape $\Phi_r(W)=c y^2$ or $\Phi_{2r}(W)=c y^2$, where $r=\operatorname{rad}(d)>1$ and $W=2^{Bd/r}$ is a power of two. For fixed $r,c$ this is an $S'$-integral problem with $S'=\{2\}$: both $W$ and $1/W$ are integral outside 2. The smooth model of the curve has two geometric points over zero and two over infinity, since the cyclotomic polynomial is squarefree, has nonzero constant, and has even degree. Thus Siegel's theorem for integral points gives only finitely many such $W$, even in the genus-zero case. There are finitely many $r,c$, so all but $O_S(1)$ divisor layers contribute an odd-valuation prime outside $S$, uniformly over $B=2^s$. For each such prime the layer is unique inside the row. Consequently $\log D_\pm(n)\ge(\tau(u)/2-O_S(1))\log u$ for $n=Bu$. In particular this also gives quadratic growth in $\log n$ for the logarithmic kernel on a fixed odd prime-power ray, even if that prime divides the lowest plus layer.
+
+
+### A stronger test by combining real and 2-adic expansions
+
+The sufficient threshold in the nonsquare certificate can be sharpened to
+$$
+Bf\ \ge\ \tfrac12\varphi(r)+C\sqrt{\varphi(r)}.
+$$
+Use the same coefficients $c_i$, put $b=Bf$, $W=2^b$ and $E_i=i+v_2(i!)$. Let $J=\lfloor(k-1)/2\rfloor$, $j=k-J>J$, $V=bj-E_j$ and $M=V+1$. The real square root lies within $W^{j-1}\exp(O(\sqrt k))$ of $P_J=\sum_{i\le J} c_iW^{k-i}$, by the same Cauchy argument. The polynomial $P_J$ is an integer divisible by $2^M$, since its smallest valuation is $bj-E_J>V$. As $E_j\le k+O(1)$, the new threshold makes the real error smaller than $2^{M-3}$. Thus an integer square root would be within that distance of zero modulo $2^M$.
+
+On the other hand the 2-adic square root is $\pm F(W)$: its series converges for $b>2$ and its square is the same cyclotomic value. Its $j$-th term has valuation $V$, hence is half the modulus $2^M$. For $i>j$ the valuation is $bi-E_i\ge(b-2)i+1\ge M$ under the threshold (use $E_j=2j-s_2(j)$ with binary digit sum $s_2(j)$). The terms $i<j$ have total real magnitude at most $W^{j-1}\exp(O(\sqrt k))<2^{M-3}$ by Cauchy. The integer root would therefore be within $2^{M-3}$ of half the modulus, incompatible with its real truncation. Changing the constant factor in this sufficient gate has no effect on the optimal leading $\log\gamma$ in the layer count.
