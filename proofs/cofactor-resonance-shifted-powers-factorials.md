@@ -40,3 +40,22 @@ Now put \(N=n!\) and fix the shift \(c\). Keep fixed positive rational \(\theta_
 Indeed the integer on the left differs from the right by at most \(n^{O(1)}N^{-\min_i\theta_i}\). A fixed power \(L\) of the right side is rational of polynomial height, as is the same power of the left side. If the two are unequal, separation of distinct rationals gives a polynomial lower bound on their difference; the mean-value theorem for the \(L\)-th power gives a polynomial lower bound before taking powers as well. The factorial error is smaller than every polynomial lower bound. This contradiction proves exact equality.
 
 For example, fix \(a>0\) and \(c\ne0\), and take prime denominators \(b\le n^H\) all coprime to \(ac\) in quartic centres \((a n!/b)^{1/4}\). Across the union of their polynomial-width windows, there is at most one distinct prime \(p\) with \(p^2\mid n!+c\), provided the permitted denominators also satisfy \(b\le n\). In fact two distinct primes near centres with denominators \(b_1,b_2\) require the integer \(\sqrt{b_1b_2}/a\). This is impossible if the denominators differ, and if they coincide then \(b_1/a\) is an integer only for \(a=1\). Exact resonance would give \(b_1\mid n!+c\), contrary to \(b_1\le n\) and \(b_1\nmid c\). There is no prescribed quotient digit in this conclusion. For polynomially bounded denominators above \(n\), the different-denominator exclusion still holds. The same exact balancing rule applies, for instance, to one square owner in a cubic-root window and another in a sixth-root window.
+
+## Effective windows at rational centres, including the cube-root boundary
+
+Fix \(q\ge2\), \(c\ne0\), integers \(d,u,e\) with \(u\ge1,\ e\ge2,\ d\ge eu\), and a positive rational \(\lambda\). Write \(n=dj+n_0\), \(0\le n_0<d\), and \(y=q^j\). Set
+\[
+ h=\left\lfloor d/u\right\rfloor-e,\qquad
+ \beta=\frac{(h+e+1)u-d}{h+1}>0.
+\]
+There is a sufficiently small effective constant \(\epsilon>0\) such that no integer \(x\) with \(|x-\lambda y^u|\le\epsilon y^\beta\) has \(x^e\mid q^n+c\), for all sufficiently large \(j\). This version does not need \(\gcd(c,q)=1\). For example, with \(d=3,u=1,e=2,\lambda=1\), the excluded radius is a constant times \(y^{1/2}\), of order \(q^{n/6}\), at the phase-specific cube-root centre \(q^{\lfloor n/3\rfloor}\). If \(3\mid n\) this centre is exactly \((q^n)^{1/3}\).
+
+Put \(w=x-\lambda y^u\). Truncating the binomial expansion of \((1+w/(\lambda y^u))^{-e}\) at degree \(h\) gives the rational polynomial part
+\[
+ T(y,w)=\frac{q^{n_0}}{\lambda^e}
+ \sum_{i=0}^h(-1)^i\binom{e+i-1}{i}
+ \left(\frac{w}{\lambda}\right)^i y^{d-(e+i)u}.
+\]
+All exponents of \(y\) are nonnegative, and \(w\) has denominator dividing the fixed denominator of \(\lambda\). Thus the values of \(T\) have bounded denominator. The difference \((q^n+c)/x^e-T(y,w)\) consists of the Taylor remainder plus \(c/x^e\). For \(|w|\le\epsilon y^\beta\) its absolute value is at most a constant times \(\epsilon^{h+1}+o(1)\); this follows from the definition of \(\beta\) and a uniform Taylor bound on \(|w/(\lambda y^u)|\le1/4\). Choose \(\epsilon\) so that this is smaller than the reciprocal of the fixed common denominator.
+
+The difference is never zero for large \(j\). If \(w=0\) this follows from \(c\ne0\). Otherwise the Taylor remainder has magnitude \(\asymp |w|^{h+1}y^{d-(h+e+1)u}\), by the real Lagrange remainder with derivative bounded away from zero in the fixed Taylor interval. Since nonzero \(|w|\) is bounded below, this dominates \(c/x^e=O(y^{-eu})\), as \(d-(h+1)u\ge u\). A nonzero difference that small prevents the quotient from being an integer. This proves the effective exclusion, without using Ridout.
