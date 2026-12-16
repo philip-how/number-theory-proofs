@@ -7,20 +7,20 @@ For an integer \(n\) and a positive lag \(h\), consider the condition
  \exists\,p>n+h\text{ prime},\ c\in\mathbb Z\text{ with }p\nmid c:
  \qquad p^2\mid n!+c,\qquad p^2\mid(n+h)!+c.
 \]
-The shift may vary between pairs. In particular, for either fixed shift \(c=\pm1\), a shared prime automatically satisfies all these prime restrictions.
+Count distinct triples \((n,h,p)\), allowing the shift to vary between pairs. In particular, for either fixed shift \(c=\pm1\), a shared prime automatically satisfies all these prime restrictions.
 
 * **Fixed lags.** For every fixed \(H\ge1\), the number of \(X\le n\le2X\) meeting the condition at some \(h\le H\) is \(O_H(X^{1-\kappa_H})\) for a \(\kappa_H>0\), using the Moving Binary Forms theorem in the December 11 abc preprint as stated. This deduction does not give an effective \(\kappa_H\).
 * **Growing lags.** Write \(\log_j X\) for the \(j\)-fold iterate of \(\log_2\), and let
 \[
  H=\lfloor(\log_6 X)^{1/3}\rfloor,\qquad L=\lfloor 2^{\sqrt{\log_5 X}}\rfloor.
 \]
-The number of such \(n\) for any \(h\le H\) is \(O(XH/L+H)\), from the independently kernel-checked rational effective abc theorem. This is an asymptotic result with a very large threshold.
+Every interval of length \(L\) inside \([X,2X]\) contains at most one such triple with \(h\le H\), so there are \(O(X/L+1)\) triples, from the independently kernel-checked rational effective abc theorem. The prime satisfies \(p\le n^{1+o(1)}\) uniformly in the range, and cannot divide both shifted factorials to exponent 3. This is an asymptotic result with a very large threshold.
 
 ## Two conditions at different starts
 
 Put \(f_h(T)=\prod_{i=1}^h(T+i)-1\). Subtracting the two shifted factorials shows \(p^2\mid f_h(n)\), since \(p\nmid n!\). The polynomial \(f_h\) is irreducible over \(\mathbb Q\): if \(f_h=AB\) with monic nonconstant integer factors, then at \(-1,\ldots,-h\) the values of \(A,B\) are opposite signs in \(\{-1,1\}\). Thus \(A+B\) would be a nonzero polynomial of degree less than \(h\) with \(h\) roots. Also every root \(z\) of \(f_h\) has \(|z|\le h+1\), since some factor \(|z+i|\) is at most 1.
 
-Suppose both \(n\) and \(n+d\) have the stated condition, with lags \(h,k\le H\), and witnesses \(p,q>X-1\) (in fact both exceed \(X\)). For \(d\ge 2H+3\), the polynomial \(F(T)=f_h(T)f_k(T+d)\) is squarefree: the root disks are disjoint. For both starts in \([X,2X]\), with \(H\le X\), the prime squares imply
+Suppose we have two triples at starts \(n,n+d\) with \(d\ge0\), with lags \(h,k\le H\) and witnesses \(p,q>X\). If the start–lag pairs differ, the polynomial \(F(T)=f_h(T)f_k(T+d)\) is squarefree. The factors are monic and irreducible and can share a root only if they are equal. Different lags give different degrees; at equal lags, positive \(d\) changes the second-leading coefficient by \(hd\). For both starts in \([X,2X]\), with \(H\le X\), the prime squares imply
 \[
  \log\operatorname{rad}(F(n))
  \le \log|f_h(n)|+\log|f_k(n+d)|-\log(pq)
@@ -35,7 +35,7 @@ Apply [Moving Binary Forms](https://github.com/openai/math/blob/main/preprints/T
  (h+k-3/2)\log X
  \le (h+k-2)\log X+O_H(\log(2+d)).
 \]
-For sufficiently small fixed \(\kappa_H>0\) this is impossible when \(2H+3\le d\le X^{\kappa_H}\) and \(X\) is large. Every interval of length \(X^{\kappa_H}\) therefore has all its exceptional starts in a span less than \(2H+3\). Counting intervals proves the result.
+For sufficiently small fixed \(\kappa_H>0\) this is impossible for \(0\le d\le X^{\kappa_H}\) and \(X\) large. Thus every interval of that length contains at most one start–lag pair. Moreover, the same moving-form bound for \(f_h\) alone, with its infinity factor, rules out two primes at the same start and lag by the identical radical saving. This application has degree at least 3: lag 1 cannot produce a witness since \(f_1(n)=n\).
 
 ## Tracking the degree for growing lags
 
@@ -61,4 +61,6 @@ for every primitive positive \(abc\) triple: above the height threshold it is st
 \]
 In fact \(n\) is beyond all affine roots of the three chart polynomials in the range used here, since their coefficient heights are \(o(n)\).
 
-Let \(t=\log_6 X\). For \(H\) and \(L\) in the claim and \(d\le L\), the exponent in the estimate for \(E\) is \(O(H^2\log(2H))=o(t)\), while \(\log(2+d)=O(2^{t/2})\). Therefore \(E=2^{(1/2+o(1))t}=o(\log_5 X)\), and \(\operatorname{tow}_4(O(E))=o(\log X)\). The lower radical estimate contradicts the upper estimate for every pair of starts at distance from \(2H+3\) through \(L\). Each length-\(L\) block has at most \(2H+3\) exceptional starts, yielding the claimed bound.
+Let \(t=\log_6 X\). For \(H\) and \(L\) in the claim and \(d\le L\), the exponent in the estimate for \(E\) is \(O(H^2\log(2H))=o(t)\), while \(\log(2+d)=O(2^{t/2})\). Therefore \(E=2^{(1/2+o(1))t}=o(\log_5 X)\), and \(\operatorname{tow}_4(O(E))=o(\log X)\). The lower radical estimate contradicts the upper estimate for every two different start–lag pairs at distance at most \(L\), including distance 0. For two distinct primes at the same start and lag, use the identical uniform lower bound with \(F=f_h\), \(r=h\), and the upper bound \(\operatorname{rad}(f_h(n))\le f_h(n)/(pq)\). Hence each length-\(L\) block contains at most one triple.
+
+For \(F=f_h\), the argument also permits \(\eta=1/(D\log_6 X)\): the extra term in \(\log(1/\eta)\) fits within \(O(E)\), so the exponent loss \(D\eta\) is \(o(1)\) and the additive log error is still \(o(\log X)\). Comparing \(\log\operatorname{rad}(f_h(n))\ge(h-1-o(1))\log n\) with \(\log f_h(n)-\log p\) gives \(p\le n^{1+o(1)}\). A common cube divisor would give \(p^3\mid f_h(n)\), yielding an upper radical bound of \(f_h(n)/p^2\) and the same contradiction as two primes.
