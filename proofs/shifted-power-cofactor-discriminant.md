@@ -52,19 +52,22 @@ For a further binary +3 example, let H(T)=T(1−G(z)(5z−23)/324), degree ten. 
 
 ## Chebyshev offsets reaching any fixed exponent below 2
 
-For the fixed shift \(+3\), take \(a=288,\ b=1,\ q=2,\ m=3\). The coefficient is \(B=288J-p\), and \(E(B)=4(B^3-18^3)\). Put \(u=-9,\ v=9\sqrt{-3}\), so
+For the fixed shift \(+3\), take an odd degree \(d\ge5\) with \(3\nmid d\) and write \(h=(d-3)/2\). Choose \(a=32\cdot3^{3h-1}, b=1, q=2, m=3\), so \(C=32\cdot3^{3h}=4(2\cdot3^h)^3\). Put \(s=6\cdot3^h,\ u=-s/2,\ v=3^{h+1}\sqrt{-3}\). Then
 \[
- B^3-18^3=(B-18)((B-u)^2-v^2).
+ E(B)=4(B^3-s^3)=4(B-s)((B-u)^2-v^2).
 \]
-For any fixed positive odd \(d\), let \(T_d,U_{d-1}\) be the Chebyshev polynomials of the first and second kind, and take \(B=F_d(t)=u+vT_d(vt)\), \(t\in\mathbb Z\). The polynomial \(F_d\) has integer coefficients, since \(T_d\) is odd and \(v^2=-243\) is integral. The Chebyshev identity gives
+Let \(T_d,U_{d-1}\) be the Chebyshev polynomials of the first and second kind, and put
 \[
- (F_d(t)-u)^2-v^2
-   =v^2(v^2t^2-1)\,U_{d-1}(vt)^2,
+ F_d(t)=u+vT_d(t\sqrt{-3}/3).
 \]
-where \(U_{d-1}(vt)\) is itself an integer polynomial because \(d-1\) is even. Therefore the parity kernel of \(|E(F_d(t))|\), when nonzero, is at most \(O_d((1+|t|)^{d+2})\).
+This is an integer polynomial: for each odd monomial degree \(k\le d\), the multiplier \(v(\sqrt{-3}/3)^k\) is a signed \(3^{(d-k)/2}\). Its leading term is a unit modulo 3, and its derivative is nonzero at both unit classes modulo 3. Taking \(t\) even and prime to 3 also gives an odd unit \(F_d(t)\), so these offsets do not have a built-in obstruction modulo 2 or 3.
 
-The theorem excludes any actual square owner with \(288J-p=F_d(t)\) for
+The Chebyshev identity \(T_d(Z)^2-1=(Z^2-1)U_{d-1}(Z)^2\), at \(Z=t\sqrt{-3}/3\), gives
 \[
- |t|\le c_d\, n^{2/(d+2)} /(\log(2n))^{6/(d+2)}
+ (F_d(t)-u)^2-v^2=v^2(-t^2/3-1)U_{d-1}(t\sqrt{-3}/3)^2.
 \]
-with sufficiently small \(c_d>0\). The excluded polynomial family reaches offsets of order \(n^{2d/(d+2)}/(\log(2n))^{6d/(d+2)}\). Thus its power tends to 2 as the fixed odd degree increases. The exclusion is for these explicit sparse offsets, not for a complete interval.
+Since \(U_{d-1}\) is even, the squared factor is rational with denominators supported at 3. The parity kernel of \(|E(F_d(t))|\) is therefore \(O_d((1+|t|)^{d+2})\) whenever nonzero, including the harmless fixed primes. The discriminator excludes an actual square owner with \(aJ-p=F_d(t)\) whenever \(t\) is even and prime to 3 and
+\[
+ |t|\le c_d\, n^{2/(d+2)}/(\log(2n))^{6/(d+2)}
+\]
+with sufficiently small \(c_d>0\). These explicit polynomial offsets reach order \(n^{2d/(d+2)}/(\log(2n))^{6d/(d+2)}\), whose power tends to 2. They are sparse offsets, not an entire interval.
