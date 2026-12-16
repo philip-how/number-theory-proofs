@@ -1,6 +1,6 @@
 # The exact dyadic ideal order in the joint square-kernel field
 
-Assume rational abc. For all sufficiently large \(n\), write
+For every \(n\ge4\), write
 \[
  2^n-1=s_-^2D_-,\qquad 2^n+1=s_+^2D_+
 \]
@@ -9,17 +9,17 @@ with \(D_-,D_+\) squarefree and positive. In the biquadratic field
 \[
                            2(n-2)(n-1).
 \]
-Neither sign is assumed squarefree. The class order therefore cannot by itself distinguish an isolated Wieferich square from a squarefree row.
+The sole exception is (n=6), when the exact order is 20. The result is unconditional. Neither sign is assumed squarefree. The class order therefore cannot by itself distinguish an isolated Wieferich square from a squarefree row.
 
 ## Subfields and the possible orders
 
-Abc in \(1+(2^n-1)=2^n\) and \(1+2^n=2^n+1\) gives \(D_\pm=2^{n-o(n)}\). Indeed the loss of logarithmic height in passing from an integer to its squarefree parity kernel is at most twice the loss in passing to its radical. The same estimate gives \(D_-D_+=2^{2n-o(n)}\); the two odd factors are coprime. For large \(n\), \(D_-\equiv7\bmod8\) and \(D_+\equiv1\bmod8\), so 2 splits in each quadratic subfield and in \(K\).
+The two odd factors \(2^n-1\) and \(2^n+1\) are coprime. We have \(D_-\equiv7\bmod8\) and \(D_+\equiv1\bmod8\), so 2 splits in each quadratic subfield and in \(K\). Both kernels exceed one for \(n\ge4\).
 
 Put \(u=s_-\sqrt{-D_-}\), \(v=s_+\sqrt{D_+}\), and
 \[
                   \alpha_1=(1+u)/2,\qquad \alpha_3=(1+uv)/2.
 \]
-In their respective imaginary quadratic subfields the norms are \(2^{n-2}\) and \(2^{2n-2}\), with odd trace. Each generates the corresponding pure power of one prime above 2. In an imaginary quadratic field \(\mathbb Q(\sqrt{-D})\) of this type, any nonrational algebraic integer has absolute norm at least \(D/4\), from its nonzero imaginary coordinate. A generator of a pure power of one prime above 2 would have to be nonrational. The abc lower bounds on \(D_-\) and \(D_-D_+\) therefore rule out any proper divisor of the two candidate orders. In particular the imaginary subfield orders are exactly \(n-2\) and \(2n-2\).
+The two imaginary subfields have exactly the parity kernels of \(2^n-1\) and \(2^{2n}-1\), respectively. The [unconditional imaginary dyadic order theorem](dyadic-kernels-golden-layer-certificates.md#exact-imaginary-dyadic-order-for-the-minus-rows) gives their orders \(n-2\) and \(2n-2\), except that the first is 1 at \(n=6\). The displayed elements generate the selected subfield prime to the candidate exponents by their norms and odd traces. We treat \(n=6\) separately below.
 
 When \(n\) is even, put \(A=2^{n/2}\), \(m=n/2-1\), and \(\alpha_2=(A+1-v)/2\) in the real subfield. Its dyadic order is \(m\) by the [real dyadic class-order theorem](dyadic-class-order-certificates.md). When \(n\) is odd use \(\alpha_2=(1-v)/2\) of norm \(-2^{n-2}\), which shows that the real order divides \(n-2\).
 
@@ -35,10 +35,14 @@ For even \(n\), the exponent on \(\alpha_1\) is \(n-1\), odd, and the exponent o
 
 The only roots of unity in \(K\) are \(\pm1\). Indeed its imaginary quadratic subfields have radicands congruent to 1 modulo 8, so neither contains \(i\) or \(\sqrt{-3}\); the only other possible quartic cyclotomic field without those quadratic subfields would be cyclic, not biquadratic. For any unit \(\epsilon\), \(\epsilon/\bar\epsilon\) is a root of unity by Kronecker, since all of its conjugates have absolute value 1. If this ratio were \(-1\), then \(\epsilon^2\) would be a totally negative real unit. The real subfield has a [fundamental unit of norm \(-1\)](dyadic-squarefree-kernel-class-order.md), so its totally negative units are negative squares of units. This would put \(i\) in \(K\), impossible. Thus all units of \(K\) are real.
 
-If \(A+1\) were a square up to such a unit, an odd power of the real fundamental unit would give mixed signs in the real subfield. But the square of an element of this CM field, if real, is either totally positive or totally negative: the element is fixed or negated by conjugation. Thus the unit's exponent must be even and one of \(\pm(A+1)\) would have to be a square in \(K\). The squarefree core of \(A+1\) is a nontrivial proper divisor of \(D_-\), since \(A-1,A+1\) are coprime nonsquares for large powers of two \(A\). The only square case follows from \((x-1)(x+1)=A\) and gives \(A=8\). The core is not supported on \(D_+\). Neither sign of this rational square class is among the three quadratic subfields of \(K\), so neither is a square there. Hence \(\mathfrak P^L\) is nonprincipal, and the order is \(2L=2(n-2)(n-1)\).
+If \(A+1\) were a square up to such a unit, an odd power of the real fundamental unit would give mixed signs in the real subfield. But the square of an element of this CM field, if real, is either totally positive or totally negative: the element is fixed or negated by conjugation. Thus the unit's exponent must be even and one of \(\pm(A+1)\) would have to be a square in \(K\). The squarefree core of \(A+1\) is a nontrivial proper divisor of \(D_-\), since \(A-1,A+1\) are coprime nonsquares for powers of two (Age4) other than (A=8), \(A\). The only square case follows from \((x-1)(x+1)=A\) and gives \(A=8\). The core is not supported on \(D_+\). Neither sign of this rational square class is among the three quadratic subfields of \(K\), so neither is a square there. Hence \(\mathfrak P^L\) is nonprincipal, and the order is \(2L=2(n-2)(n-1)\).
+
+## The small exception
+
+At \(n=6\), the squarefree kernels are \(7,65\), and the subfield ideal orders are \(1,2,10\). Thus \(L=10\). For the first subfield choose the sign of \((1+\sqrt{-7})/2\) that selects the given prime; its exponent in the product generator is 10, hence even. The \(\alpha_3\) factor is a square as before. The middle element is \(\alpha_2=(9-\sqrt{65})/2\) with norm \(4\). Its exponent is 5, and its rational square class is \(\operatorname{Tr}\alpha_2+4=13\). The same real-unit argument applies, using the real unit \(8+\sqrt{65}\) of norm \(-1\); neither \(13\) nor \(-13\) is a square in \(\mathbb Q(\sqrt{-7},\sqrt{65})\). The order is therefore \(2L=20\).
 
 ## Several successive dyadic layers
 
 For fixed \(k\), adjoining \(\sqrt{-D_-(n)}\) and all \(\sqrt{D_+(2^j n)}\), \(0\le j\le k\), produces a multiquadratic field: the underlying shifted powers in those radicals are pairwise coprime and each kernel is nontrivial for large \(n\). It contains the joint fields at \(2^j n\), since the minus side at that exponent factors into the initial minus side and the preceding plus sides. By norms, the order of a prime over 2 in the larger field is divisible by the least common multiple of the corresponding joint orders. This is \(\gg_k n^{k+2}\): it is divisible by the least common multiple of \(n-2\) and the \(k+1\) numbers \(2^j n-1\), whose pairwise gcds are bounded by nonzero constants depending only on \(k\). Again, all statements concern the parity kernels and do not presume either sign squarefree.
 
-*AI-assisted proof note. The abc hypothesis is used for the two imaginary subfield norms; the statement does not settle any fixed-shift squarefree-infinitude question.*
+*AI-assisted proof note. The earlier abc hypothesis is removed by the exact imaginary orders. This does not settle any fixed-shift squarefree-infinitude question.*
