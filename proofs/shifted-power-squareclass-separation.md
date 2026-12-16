@@ -73,3 +73,17 @@ By (1) we have \(n\ge2m\) for late rows in the fixed menu. Choose \(L=\lfloor n/
 But \(I=0\) is impossible. Squaring the equality and using (3) gives \(w^2 2^n A_L^2=Cx^k\). Its 2-adic valuation requires \(n+4L=km\), so \((c')^L|A_L(x)|=2^{2L}z/w\). All coefficients in the even binomial sum defining \(A_L\) are positive, and its last summand gives \((c')^L A_L(x)\ge k 2^{Lm}\), contradicting this equality for late \(m\). Thus \(k>\delta_{\rm menu}\sqrt D\), which is the first inequality of (2).
 
 The [pointwise kernel estimate](shifted-powers-pointwise-square-kernel.md) for the later row gives \(n2^{\omega(D)}\ll_{\rm menu}\sqrt D\log(2D)\). Since \(D\ll_{\rm menu}2^m\), comparison with the first inequality in (2) bounds \(\omega(D)\). Also \(D\ll_{\rm menu}(n/m)^2\) by that first inequality, so \(\log(2D)\ll\log n\); comparing again gives \(m\ll_{\rm menu}\log n\). To count repetitions up to \(X\), pair each repeated labelled row with the immediately previous labelled row of its kernel. The predecessor indices are \(O_{\rm menu}(\log X)\), apart from bounded initial exceptions; each predecessor is used at most once. This proves the stated bound.
+
+## Higher power classes
+
+The elementary local argument extends from parity kernels to \(r\)-free kernels for every fixed \(r\ge2\) in dyadic bases. Write the kernel of a positive integer uniquely as \(D\) in \(D y^r\), with no prime \(r\)th power dividing \(D\). For square-related shifts replace \(w^2,z^2\) by \(w^r,z^r\), and assume \(W^r\le b^n\). The same subtraction now gives
+\[
+ D\big((wY)^r-(zy)^r\big)=w^r b^n-z^r b^m.
+\]
+For odd \(r\), the valuation at 2 of the difference of \(r\)th powers of odd arguments is the valuation of their difference. For even \(r\), lifting gives the sum of the valuations of their sum and difference plus \(v_2(r)-1\); exactly one of the first two valuations is one. Thus one signed linear factor has size at least \(b^m/2^{v_2(r)}\). Its upper bound is \(O_{c_0,r}(W b^{n/r}/D^{1/r})\). Consequently
+\[
+ n\ge r m+\log_b D-r\log_b W-O_{b,c_0,r}(1).
+\]
+For an odd prime-power base the argument also works if \(\gcd(r,q-1)=1\): either argument is a \(q\)-unit, equality of their \(r\)th powers modulo \(q\) forces equality modulo \(q\), and lifting loses at most \(v_q(r)\).
+
+For fixed shifts the \(r\)-free kernels tend to infinity. To see this for bounded \(D\), fix \(D\) and reduce \(n\) modulo \(r\); the equation \(D y^r=b^a X^r+c\) for any fixed residue \(a\) factors over a fixed field containing the \(r\)-th roots of \(D,b^a\) and unity. Its nonzero linear factors are \(S\)-units since their product is \(c\), with \(S\) fixed. After scaling by the fixed denominator, \(X\) is an \(S\)-unit as well, since \(X=b^{(n-a)/r}\). Two distinct linear factors differ by a nonzero constant times \(X\), giving a two-term \(S\)-unit equation for their ratios to that difference. Finiteness of the ratios forces finitely many \(y/X\), each of which fixes \(X\) in the original equation. Thus a fixed finite menu of shifts in one rational \(r\)-power class has distinct \(r\)-free kernels throughout every sufficiently late block \([N,rN]\) in the bases just specified.
