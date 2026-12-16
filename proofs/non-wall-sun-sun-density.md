@@ -4,12 +4,12 @@
 
 Let \(F_m\) be the Fibonacci sequence. For \(p>5\) write \(Q_F(p)=F_{p-(p/5)}/p\bmod p\); the Wall–Sun–Sun condition is \(Q_F(p)=0\). The lower relative natural density of primes with \(Q_F(p)\ne0\) is at least
 \[
- z_*=0.1514612046\ldots ,
+ z_*=0.1524819058\ldots ,
  \qquad
  \frac23 z_*-\frac5{14}(z_*-13/150)^2=\frac{2\Delta}{25},
  \quad
  \Delta=\frac{59}{16}+\frac4{15}-\frac{89}{27}
-             +\frac79\log2+\frac{120517}{2594592},
+             +\frac79\log2+\frac{1359}{25000},
 \]
 where the root is taken between \(13/150\) and \(8/25\).
 
@@ -79,7 +79,7 @@ For the first class the successive pieces of \(v_1\) are \(4v/5-1,\ v/5,\ 2/3,\ 
 
 ## 4. A second digit at the low odd primes
 
-For \(N/4\le p\le2N/3\) all the scalers at \(p\) are exactly \(p\) by Nishibuchi’s rule. In \(p^2 L\) at nonzero residue centers, choose odd centers \(x\) with
+For fixed \(0<\xi<2/3\) and \(\xi N\le p\le2N/3\), all the scalers at \(p\) are exactly \(p\) by Nishibuchi’s rule when \(N\) is large. In \(p^2 L\) at nonzero residue centers, choose odd centers \(x\) with
 \[
  \frac{x}{p}<\min\left(\frac25,\operatorname{dist}\left(\frac{2N}{3p},2\mathbb N+1\right),
                           \operatorname{dist}\left(\frac{4N}{3p},2\mathbb N_{>0}\right)\right).
@@ -88,13 +88,29 @@ Then the retained positions \(jp\pm x\) occur in complete reflected pairs: odd \
 
 The step-two \(J_1\) differences along each reflected interval have unit denominators. For \(d=3\) the only possible multiple of \(p\) after removing the \(jp\) portion would have magnitude \(p\), excluded by parity. For \(d=5\), magnitudes are \(<2p\); \(p\) is excluded by parity in the first class and by the residue condition in the second. Pairing opposite incremental denominators modulo \(p\) therefore makes their sum zero. Thus \(pJ_1\) and \(p^2J_2\) agree to two digits on the reflected pairs, and there is no pole at the chosen center. The [second-digit block argument](non-pell-wieferich-density.md#4-a-second-digit-at-the-smaller-odd-primes) now applies with the possibly gapped but symmetric set of pairs: the within-block correction after unit normalization is antisymmetric under reflection, and the cross-block second digit pairs the same symmetric null vector against an antisymmetric difference of the common profile. For \(C_p\) such centers the determinant valuation is at least \(2C_p\).
 
-Consequently the integrated saving on this interval is at least
+Take the prime number theorem limit at fixed \(\xi\), then decrease \(\xi\) to zero. With \(t=2/(3v)\), the integrated saving is at least
 \[
- G=\int_{1/4}^{2/3}
- \min\big((2/5)v,\ |2/3-v|,\ |2/3-3v|,\ |4/3-4v|\big)\,dv
-   =\frac{120517}{2594592}.
+ G=\frac49\int_1^\infty
+      \min\big(2/5,\operatorname{dist}(t,2\mathbb Z+1),
+                    2\operatorname{dist}(t,\mathbb Z)\big)t^{-3}\,dt
+    >\frac{1359}{25000}.
 \]
-Here all other even-multiple cutoff distances are dominated by the displayed choices. The active affine pieces break at \(1/4,10/39,10/33,1/3,10/27,10/21,2/3\), giving the rational integral by direct integration. These low prime valuations are disjoint from the high rank bounds.
+All nearest cutoffs arise from positive \(j\) in the selected range. The minimum is 2-periodic; on \([k,k+2]\) for odd \(k\) its pieces are \(t-k,2/5,2(k+1-t),2(t-k-1),2/5,k+2-t\), with breaks \(k+2/5,k+4/5,k+1,k+6/5,k+8/5\). The displayed strict lower bound uses only the first 200 periods; this is a rational certificate:
+
+~~~python
+from fractions import Fraction as Q
+
+total = Q(0)
+for k in range(1, 400, 2):
+    points = [Q(k) + t for t in
+              [Q(0), Q(2,5), Q(4,5), Q(1), Q(6,5), Q(8,5), Q(2)]]
+    for a,b,(m,c) in zip(points, points[1:],
+          [(1,-k),(0,Q(2,5)),(-2,2*k+2),(2,-2*k-2),(0,Q(2,5)),(-1,k+2)]):
+        total += m*(1/a-1/b) + Q(c,2)*(1/a**2-1/b**2)
+assert Q(4,9)*total > Q(1359,25000)
+~~~
+
+These low prime valuations are disjoint from the high rank bounds.
 
 ## 5. Weighted density
 
