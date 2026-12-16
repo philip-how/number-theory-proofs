@@ -1,0 +1,50 @@
+# A quadratic-range prime-square sieve for \(2^n+3^j\)
+
+*AI-assisted. Both exponents vary; this does not settle any fixed-shift squarefree-infinitude case of Erdős #1102.*
+
+For \(p\ge5\) put \(t_p=|\langle2,3\rangle\bmod p|\). Call \(p\) common Wieferich if \(2^{p-1}\equiv3^{p-1}\equiv1\bmod p^2\). Use the rectangle \(X\le n\le2X,\ 1\le j\le X\), normalized by its \(X^2+O(X)\) pairs. Consider the pairs with \(\gcd(n,j)=1\) for which \(2^n+3^j\) is not divisible by \(p^2\) for any **non-common-Wieferich** prime \(p\le Y\).
+
+* For every \(Y=Y(X)\to\infty\) with \(Y=o(X^2\log X)\), their proportion tends to a local limit \(\delta>0.254\), independent of \(Y\).
+* At \(Y=0.1X^2\log X\) the lower limiting proportion is at least \(\delta-0.05>0.204\).
+* Under \(\sum_{p\ {\rm common\ Wieferich}}1/t_p<\infty\), the analogous local limit exists for **all** prime squares through any such subcritical \(Y\). Its positivity would require additional information.
+
+## 1. A square hit imposes a lattice of larger determinant
+
+For a non-common-Wieferich \(p\), the group \(G=\langle2,3\rangle\bmod p^2\) has order \(p\,t_p\). Indeed reduction has kernel contained in the cyclic group of order \(p\) of principal units. At least one base has nontrivial \((p-1)\)-st power modulo \(p^2\), giving the full kernel. The preimage of \(-1\) under \((n,j)\mapsto 2^n3^{-j}\bmod p^2\) is empty or one coset of a lattice of index \(p\,t_p\). Hence its fixed-\(p\) density among all pairs is at most \(1/(p\,t_p)\).
+
+For uniform counting, all such hit vectors lie in the origin-based lattice \(2^{2n}3^{-2j}\equiv1\bmod p^2\), of index \(|G|/\gcd(|G|,2)\ge p\,t_p/2\). Among pairs with \(\gcd(n,j)=1\) there is at most one vector on a positive ray. Order the hits by angle. Triangles of successive rays have disjoint interiors in \([0,2X]\times[0,X]\), and nonzero lattice determinants give area at least \(p\,t_p/4\) each. Therefore this prime can hit at most
+\[
+                        1+\frac{8X^2}{p\,t_p}
+\]
+primitive pairs. This is the depth-two version of the area estimate for [valuation-one layers](growing-menu-independent-squareclasses.md); it does not use abc.
+
+## 2. Small primes and the limiting density
+
+For finitely many tested primes, the density \(\delta_K\) of primitive pairs avoiding the chosen squares through \(K\) exists. To see this, approximate \(\gcd(n,j)=1\) by excluding simultaneous divisibility by each prime through a fixed bound \(B\). That approximation and the square conditions are periodic on the index grid. The density error tends to zero with \(B\), since pairs divisible in both coordinates by some prime \(>B\) number \(O(X^2\sum_{d>B}d^{-2})\). The usual primitive-pair density is \(6/\pi^2\), so the union bound gives
+\[
+ \lim_{K\to\infty}\delta_K=\delta\ \ge\
+ 6/\pi^2-\sum_{p\ge5}\frac1{p\,t_p}.
+\]
+Neither \(2\) nor \(3\) divides \(2^n+3^j\).
+
+For the numerical bound use \(t_p\ge\operatorname{ord}_p(2)\ge\log_2(p+1)\). For \(5\le p\le100\), direct enumeration of \((p,\operatorname{ord}_p(2))\) gives sum \(<0.144376\) for \(1/(p\,\operatorname{ord}_p(2))\). For reproducibility, the orders over the successive primes from \(5\) to \(97\) are
+\[
+ 4,3,10,12,8,18,11,28,5,36,20,14,23,52,58,60,66,35,9,39,82,11,48.
+\]
+For the remainder, partial summation and [Rosser–Schoenfeld, Corollary 1 (3.6)](https://doi.org/10.1215/ijm/1255631807) give
+\[
+ \sum_{p>100}\frac1{p\,t_p}
+ \le 1.25506\log 2\left(\frac1{\log 100}+\frac1{2(\log100)^2}\right)
+ <0.209416.
+\]
+Consequently \(\delta>0.254\).
+
+## 3. Growing prime cutoffs
+
+For primes \(K<p\le Y\) the lattice bound in §1 gives total additional discarded density at most
+\[
+                  \frac{\pi(Y)}{X^2}+8\sum_{p>K}\frac1{p\,t_p}+o(1)
+\]
+where harmless endpoint errors can also be removed by normalizing by the exact rectangle size. The series converges. For subcritical \(Y\) the first term is \(o(1)\), and for \(Y=0.1 X^2\log X\) it tends to \(0.05\) by the prime number theorem. Take \(X\to\infty\) then \(K\to\infty\) to prove the two conclusions.
+
+For common Wieferich primes the reduction kernel instead has size one, so the lattice count becomes \(1+8X^2/t_p\). The stated additional summability condition makes the same tail argument work with them included. Neither this conditional step nor the unconditional result excludes all primes above the tested cutoff, or supplies an estimate for one fixed value of \(j\).
