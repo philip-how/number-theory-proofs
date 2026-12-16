@@ -55,3 +55,25 @@ Choose a reduced basis with heights \(H_i\) (at least a fixed positive constant)
 A single nonzero exponent or contributions of the same sign use the elementary height lower bound for a nonzero \(\eta-1\) in degree at most four, with the same conclusion. Now \(n\ll \sqrt D\log(2D)\) proves the bound.
 
 Finally, taking \(r=0\) even for \(Q^4>2^n+3\) keeps the same \(D_4\) and conductor argument. Use a square root of the smaller-modulus quadratic root instead; for \(B<0\) the normalized \(U\) is already exponentially large, so the ratio is still exponentially close to one. Without the real rank-two argument one can use ordinary bounded-degree linear forms in complex logarithms on the relative \(S\)-unit lattice with all dyadic places, obtaining \(n\ll W\log(2n)\). This gives the unrescaled \(n^2/\log^4(2n)\) bound stated at the beginning.
+
+## Every positive odd shift, and multiple fields from one owner
+
+The adaptive bound holds for **every fixed positive odd \(c\)**. Given \(2^n+c=Q^2J\), take the least \(r\ge1\) with \(4^rJ\ge Q^2\), and set \(C=c\,4^r\), \(B=4^rJ-Q^2\). Then
+\[
+ \operatorname{sf}(B^2+4C)\gg_c n^2/\log^2(2n).
+\]
+In fact the mixed signature makes the field argument simpler. To rule out split \(L\), note again that \(B\) is odd, so the even integer root would equal \(Q^2-1\) by the positive power-of-two factors. It would have to be \(4^r d\) with \(d\) a positive divisor of \(c\), as the other root is odd. The second factor would give \(4^r(2^n-d)=1+c/d\), impossible for large \(n\). The positive and negative conjugates of \(\alpha\) give signature \((2,1)\) for \(K\), so \(K/\mathbb Q\) is not Galois and the group is again \(D_4\). The relative extension is ramified at a real place, which is enough for disjointness from the ordinary Hilbert class field and the same class norm argument. The fixed alternate quadratic base is now \(\mathbb Q(\sqrt{-c})\), and the relative discriminant is supported only at primes dividing \(2c\), with bounded local exponents. The dyadic rank, archimedean estimates and real two-logarithm proof are unchanged. For \(c=3\) the earlier \(r=0\) statement remains available below the fourth root.
+
+For fixed \(A>0\), suppose additionally \(Q\le n^A\). This **one** actual square owner forces many distinct quadratic fields satisfying related bounds. Fix \(0<\tau<1\), let \(\ell\asymp \exp(n^\tau)\) run over odd primes not dividing \(cQ\), and take \(a=(2\ell)^2\), \(B_a=aJ-Q^2\). Then all the fields
+\[
+ L_a=\mathbb Q\bigl(\sqrt{B_a^2+4ca}\bigr)
+\]
+are distinct for sufficiently large \(n\), and their parity kernels satisfy \(\operatorname{sf}(B_a^2+4ca)\gg_{c,A,\tau}n^{2-2\tau}/\log^4(2n)\). In particular their number is \(\gg \exp(n^\tau)/n^\tau\), when the prime interval is \([\exp(n^\tau),2\exp(n^\tau)]\).
+
+Here \(B_a\ge aJ/2\), so the positive quadratic root is less than \(2c/J<1\); the monic quadratic cannot split rationally. At \(\ell\), the roots reduce to \(0,Q^2\), and their valuations at the two respective places are 2 and 0. The relative square-root extension is unramified there (odd residue characteristic and even valuation). The norm of \(Q\pm u\) is now \(a2^n\), and again only one base place at each of \(2,\ell\) can contribute to the ratio's relative finite valuations: at the place with the even or \(\ell\)-divisible root, \(Q^2-\alpha\) is a unit. The fixed-base conductor argument thus gives the same class-number–regulator ratio as before. In the relative \(S\)-unit covolume one incurs at most one factor \(\log(2\ell)\): the norm-place weights over \(\ell\) occur at most twice in the numerator and once in the denominator, and their residue degrees are bounded. Apply ordinary fixed-degree logarithmic forms, of bounded rank, using \(h(\gamma)=O(n)\). This gives \(n\ll\sqrt{D_a}\log(2D_a)\log(2\ell)\log(2n)\) for \(D_a=\operatorname{sf}(B_a^2+4ca)\), implying the claimed lower bound.
+
+If \(D_a=D_{a'}=D\) for distinct \(a,a'\), write \(B_i^2+4ci=D U_i^2\) for \(i=a,a'\). Since \(\sqrt{B_i^2+4ci}-B_i=O_c(1/J)\), one has
+\[
+ \sqrt D(a'U_a-aU_{a'})=(a-a')Q^2+O_c(\max(a,a')/J).
+\]
+The norm of \((a-a')Q^2+\sqrt D(a'U_a-aU_{a'})\) is a nonzero integer, because \(D\) is nonsquare and \(a\ne a'\). Yet the last estimate makes its absolute value \(O_c(\max(a,a')^2 Q^4/(2^n+c))=o(1)\). This contradiction proves distinctness. It does not imply independence of the fields, or exclude the original square owner.
