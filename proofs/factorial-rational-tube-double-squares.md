@@ -95,3 +95,23 @@ Its distance from \(A+2bt/(ah)\) is \(O(|b|h/|t|+b^2/(h^3 |t|^{h-3}))<1/(ah)\) b
  h^2|t|^{h-2}\ll |b|t^2/h^2\ll \kappa |t|^3/h^4,
 \]
 which is impossible for \(h\ge5\) and sufficiently small \(\kappa\). This excludes pairs of contacts, not an isolated squared prime.
+
+
+### The wider tube for growing gaps
+
+In the same range, for \(h\ge8\) one can also use
+\[
+ |t|\le (p/(C h^6))^{1/(h-3)} .
+\]
+Here are the additional uniform estimates. Set \(S_2=\sum_j\lambda_j^2\), \(S_4=\sum_j\lambda_j^4\), \(R=t/h-S_2/(h^2t)\). The bounded-\(t\) branch of the preceding proof applies without change. In the large-\(t\) branch,
+\[
+ F/F'=R+O(h^3/|t|^3),\qquad |F-F'R|\gg h^4|t|^{h-4}.
+\]
+For the first estimate, \(\Delta=S_2/t^2+O(h^5/t^4)\), and expand \(t/(h+\Delta)\); the contribution of \(dq^h\) is smaller. For the second, the exact product identity is
+\[
+ 1-(h+\Delta)R/t=-\frac{1}{ht^2}
+   \sum_j\frac{\lambda_j^2(\lambda_j^2-S_2/h)}{t^2-\lambda_j^2}.
+\]
+The sum equals the unnormalized covariance of the lists \(s_j=\lambda_j^2\) and \(s_j/(t^2-s_j)\), namely \(h^{-1}\sum_{i<j}(s_i-s_j)(s_i/(t^2-s_i)-s_j/(t^2-s_j))\). The function \(s/(t^2-s)\) has derivative at least \(1/t^2\), so the sum is at least \((S_4-S_2^2/h)/t^2\). For these equally spaced centered factors, \(S_4-S_2^2/h=q^4h(h^2-1)(h^2-4)/180\). The resulting magnitude of \(cG(1-(h+\Delta)R/t)\) dominates \(dq^h\) as before.
+
+The wider radius gives \(|b|\le \kappa t^2/h^5\) since \(|b|\ll h|t|^{h-1}/p\). The integer square root now differs from \(A+2bR/a\) by \(O(|b|h^3/|t|^3+b^2/(h^3|t|^{h-3}))\). Its product with \(h^2|t|\) is \(O(\kappa+\kappa^2 |t|^{8-h}/h^{11})\), arbitrarily small for \(h\ge8\). Since \(12S_2\) and \(2t\) are integers, the rational has denominator dividing \(12ah^2|2t|\), so equality is exact. Squaring would imply \(h^4|t|^{h-4}\ll |b|t^2/h^2\ll\kappa |t|^4/h^7\), the final contradiction.
