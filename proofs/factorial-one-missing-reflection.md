@@ -62,3 +62,41 @@ For comparison, suppose a completely additive principal-digit perturbation \(f\)
  \max\bigl(0,\lfloor(p-1)/q\rfloor-k+1\bigr).
 \]
 Each multiple of \(q\) below \(p\) has nonzero value \(f(q)\), since no other support prime fits in that multiple. For each other support prime \(r\), at most one such multiple has its reflected partner divisible by \(r\), by CRT and \(qr>p\). None reflects to a multiple of \(q\). The remaining partners have value zero, and no counted pair appears twice. If \(f(n!)\ne0\) with \(n>\sqrt p\) (interpreting the perturbation additively on the factorial product), some supporting \(q\le n\), so \(D\ge p/(2n)-1\) when \(k\le p/(2n)\). This last estimate is only for the specified sparse support model.
+
+## More omitted pairs: an even-side theorem and a necessary odd-side cancellation
+
+Keep the true full factorial product, and suppose at most a fixed \(k\) reflections are omitted. If **every omitted pair has even smaller representative**, then for all sufficiently large \(p\) (depending only on \(k\)) all freedom consists of changing the lifts of the primes \(q>p/2\) whose reflections were omitted, with the product of their principal-unit factors equal to one. For \(k=2\) this even-side statement holds for every odd \(p\).
+
+At the first varying digit, let \(g\) be the lower-representative function as above. It differs from \(f\) at at most \(k\) upper odd representatives. The signed doubling equation makes \(g\) invariant under \(\langle-1,2\rangle\). For a prime \(q\le\sqrt p\) in the induction, set \(H=\langle-1,2,\ldots,q-1\rangle\), \(h=|H|\). Every \(H\)-coset has at least \(h/(2(q-1))\) centered representatives \(r<p/q\). In fact among the \(q\) circularly ordered distinct residues \(0,x,\ldots,(q-1)x\) some gap is \(<p/q\); their difference shows that one of the inverse dilations by \(1,\ldots,q-1\) covers each centered representative. Each dilation is injective on signed classes, giving the bound. If this count exceeds \(k\), choose \(r\) in each coset such that \(qr\) is not exceptional. The identity \(g(qC)=g(C)+f(q)\) holds on each coset, and cycling gives \(f(q)=0\) and enlarged invariance. For large \(q\le\sqrt p\), \(H\) contains all products of two primes less than \(q\), distinct as integers below \(p\); their count is \(\gg q^2/\log^2 q\). For bounded \(q\), use \(|H|\ge\operatorname{ord}_p(2)\ge\log_2(p+1)\). These bounds make the representative count exceed \(k\) uniformly for large \(p\). All integers through \(\lfloor\sqrt p\rfloor\) generate the signed group: the same circular-gap argument with \(\lfloor\sqrt p\rfloor+1\) multiples gives a representative of each \(x\) as a signed ratio of two such integers. Thus \(g=0\). The only varying upper points must be primes, since an upper composite is a product of two smaller nonvarying factors. Reset those upper primes to their true lifts and iterate over the digits; multiplication is unchanged at all smaller arguments, and the actual product is equivalent to the stated single unit constraint.
+
+For completeness the \(k=2\) finite repair is short. For a prime \(q\ge31\), the \(5(q-1)/2\) distinct numbers \(2^j b\), \(0\le j\le4,\ 1\le b<q\) odd, lie below \(p/2\) when \(q\le\sqrt p\) and give twice as many elements including their negatives in \(H\). Hence \(h>4(q-1)\). For odd primes \(q<31\), an even \(h\le4(q-1)\) requires \(p\mid\gcd_{b<q,\ b\ {\rm prime}}(b^h-1)\). Removing all factors at most \(q^2\) from these gcds leaves only \((q,h,p)=(3,8,17)\); here is exact code:
+
+~~~python
+from math import gcd
+Q = [2,3,5,7,11,13,17,19,23,29]
+out = []
+for q in Q[1:]:
+    for h in range(2, 4*(q-1)+1, 2):
+        a = 0
+        for b in Q:
+            if b < q:
+                a = gcd(a,b**h-1)
+        for b in range(2,q*q+1):
+            while a%b == 0:
+                a //= b
+        if a > 1:
+            out.append((q,h,a))
+assert out == [(3,8,17)]
+~~~
+
+For \(p=17\), the centered doubling cosets are \(\{1,2,4,8\}\) and \(\{3,5,6,7\}\). Only if the upper exceptions are both \(9,15\) does the \(q=3\) representative step fail. In that case \(g\) is zero on the first coset and constant \(u=f(3)=f(5)\) on the second (use \(3\cdot1\)). The actual values at 9 and 15 are both \(2u\) by multiplication, rather than their centered value zero. The Wilson sum is \(8u+4u\), so \(u=0\).
+
+There is a distinct necessary condition for arbitrary omitted parities. At any first varying digit and for large \(p\) depending on \(k\), the **sum of the defects at odd smaller representatives must vanish**. In fact let \(T\) be that sum. The signed doubling equation is \(g([2x])-g([x])=2T\), plus an individual defect when \(2r=p-s\) for an odd smaller representative \(s\). If \(T\ne0\), every doubling orbit must meet a defect, so its index is at most \(k\). The orbit of 1 has length \(\ell=(p-1)/(2r)\) for some \(r\le k\), and its jump weights sum to \(T_0=-2\ell T=T/r\) in \(\mathbb F_p\), which is nonzero. Parameterize this orbit by \(i\) in \([\! 2\!]^i\), \(0\le i<\ell\), and normalize the jump weights \(a_j\) by \(T_0\), so \(\sum a_j=1\). In terms of \(x=i/\ell\) these jumps form a step function \(F(x)=\sum_j a_j\mathbf1_{x\ge c_j}\), with a jump out of the last position represented by \(c_j=1\). For positive integers \(u\le\sqrt{(p-1)/2}\) in this orbit, both \(u,u^2\) are lower representatives. Exact squaring multiplicativity requires
+\[
+ \lfloor2x\rfloor+F(\{2x\})-2F(x)=0\bmod p
+\]
+at their indices.
+
+For fixed \(k\) that expression cannot vanish on all but intervals of total length tending to zero. Otherwise take a convergent subsequence of the threshold vectors \((c_j)\); on each open cell of the limiting breakpoint partition, the equation is eventually a fixed integral linear constraint on the weights (using \(\sum a_j=1\)). All the limiting constraints, together with the normalization, would have a solution over \(\mathbb Q\), since a rationally inconsistent integer system cannot have solutions modulo infinitely many primes. Such a solution would make the bounded, periodic function \(F(x)-x\) satisfy \(F(\{2x\})-\{2x\}=2(F(x)-x)\) almost everywhere. Iteration would make it zero almost everywhere, impossible for a finite step function minus \(x\). Hence some forbidden interval always has length bounded below in terms of \(k\). Burgess's character bound at length \(\sqrt{(p-1)/2}\), with the bounded-index orbit selected by character orthogonality, puts a positive proportion of the small integers from that orbit in every such interval for large \(p\). To see uniformity, extend the character \(e(i/\ell)\) to the signed group and expand the interval indicator on that orbit, with Fourier coefficient sum \(O(\log p)\). Every nonconstant mode has a power-saving Burgess bound, including after multiplying by the bounded set of characters that select the orbit. This contradicts squaring multiplicativity and proves \(T=0\). Summing the doubling equation on each orbit now also shows that its odd jump weights sum to zero separately.
+
+Thus any residual two-omission configuration for large \(p\), other than reciprocal changes at two upper primes, must have two odd smaller representatives with opposite defects in the same signed doubling orbit. This last case is not excluded here.
