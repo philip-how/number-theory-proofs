@@ -67,20 +67,23 @@ function order(a,p,qs) {
   return d;
 }
 function gcd(a,b) { while (b) [a,b]=[b,a%b]; return a; }
-let sum=0n, all=0n;
+let sum=0n, all=0n, top=0n;
 for (let p=5; p<=N; p++) if (sp[p]===p) {
   const qs=factors(p-1), d=order(2,p,qs), e=order(3,p,qs);
   const t=d/gcd(d,e)*e;
   if (t%2) continue;
   const M=BigInt(p)*BigInt(t);
   all+=(10n**12n+M-1n)/M;
+  const topDen=3n*BigInt(p+1)*BigInt(t);
+  top+=(4n*10n**12n+topDen-1n)/topDen;
   let num=BigInt(t%4===2 ? 4 : 2), den=3n*BigInt(p)*BigInt(t);
   for (const q of [p,...qs.filter(q=>q!==2 && t%q===0)]) {
     num*=BigInt(q); den*=BigInt(q+1);
   }
   sum+=(10n**12n*num+den-1n)/den;
 }
-console.log(sum.toString(), all.toString()); // 71695167710 104165752149
+console.log(sum.toString(), all.toString(), top.toString());
+// 71695167710 104165752149 121502610264
 ~~~
 
 A planar Minkowski estimate improves the tail. The congruence lattice \(2^h3^k=1\bmod p\) has determinant \(t_p\). In the coordinates \((x,y)=(h\log2,k\log3)\) the symmetric hexagon \(\max(|x|,|y|,|x+y|)\le R\) has area \(3R^2\), so its area in the integer coordinates is \(3R^2/(\log2\log3)\). A nonzero point in this hexagon would give a nonzero numerator \(2^{h^+}3^{k^+}-2^{h^-}3^{k^-}\) of absolute size less than \(e^R\), divisible by \(p\). Minkowski's theorem therefore forces \(t_p\ge3(\log p)^2/(4\log2\log3)\), by letting \(R\) approach the threshold for area \(4t_p\).
@@ -130,3 +133,15 @@ Let \(d=\gcd(n,j)\), \(u=2^{n/d}\), \(v=3^{j/d}\), and now test the factor \(\Ph
 Here the triangle argument still counts at most one hit per positive ray. For an odd \(p\nmid uv\), let \(r=\operatorname{ord}_p(u/v)\). For \(m>0\), the only cases of a nonzero \(v_p(\Phi_m(u,v))\) are \(m=r\), when the valuation is \(v_p(u^r-v^r)\), and \(m=rp^k\) for \(k\ge1\), when it is 1. Indeed Möbius inversion of \(v_p(u^h-v^h)\), using lifting of the exponent for \(r\mid h\), gives these cases by convolving \(k\mapsto v_p(k)\) with Möbius. Thus if \(p^2\mid\Phi_{2d}(u,v)\), then \(r=2d\). Also \(p^2\mid u^d+v^d\), so the order modulo \(p^2\) is exactly \(2d\) (it divides \(2d\) and is a multiple of the order modulo \(p\)). The vector \((n,j)\) is therefore the first positive lattice point on its ray in the depth-two squared lattice of §1. This gives the same triangle bound without restricting \(\gcd(n,j)\).
 
 For small primes, bound the excluded density by the full-term coset density \(1/(p\,t_p)\) when \(t_p\) is even, zero otherwise. The second accumulator above and the Minkowski tail give total \(<0.104165752149+0.003660344<0.1078261\). In fact the lower bound on the density left after the small primes is \(>0.89217\). At \(2X^2\log X\) the one-per-prime term in the large-prime bound costs at most \(7/8\). The reciprocal-order tail tends to zero as its fixed lower cutoff grows, proving the claimed positive fraction. This version does **not** test the other factors of \(2^n+3^j\).
+
+### Exact local density for the top layer
+
+In fact the top-layer statement holds through \(2.1X^2\log X\), with lower proportion \(>0.0044\) of all pairs. At \(2X^2\log X\) the sharper lower proportion is \(>0.0481\).
+
+For a fixed non-common-Wieferich \(p\), the exact excluded density for the top layer is zero if \(t=t_p\) is odd, and
+\[
+           \frac6{\pi^2}\frac4{3(p+1)t}
+\]
+if \(t\) is even. Write \(s=2d\). After extracting \(d=\gcd(n,j)\), the reduced exponent pair must be coprime and its ratio must have exact order \(s\mid t\) modulo \(p^2\). Conversely if it has exact order \(s\mid t\), reduction preserves that order because the kernel is a \(p\)-group and \(p\nmid s\); only the \(s\)-th cyclotomic factor can vanish modulo \(p\) among the factors of \(u^s-v^s\), so it takes the full square valuation. There are \(\varphi(s)\) eligible group targets. For a given target use the same CRT calculation as in §2, applied to reduced coprime vectors. For a prime \(\ell^e\Vert t\), the correction factor is \(\ell/(\ell+1)\) if \(v_\ell(s)<e\), and \(\ell^2/(\ell^2-1)\) if \(v_\ell(s)=e\): the line modulo \(\ell\) is homogeneous in the first case and affine away from zero in the second. The separate prime \(p\) factors into \(1/(p+1)\). Scaling the vectors back by \(d=s/2\) multiplies density by \(4/s^2\). For each \(\ell\), the sum of the correction factors with weights \(\varphi(\ell^a)/\ell^{2a}\), \(0\le a\le e\), is exactly one by the geometric series. At 2 omit \(a=0\) since \(s\) is even; this leaves \(1/3\). Multiplying yields the displayed density.
+
+The third census accumulator gives the upper relative weight \(0.121502610264\) through \(10^6\); adding the tail gives local surviving density \(1-(6/\pi^2)(0.121502610264+(4/3)\,0.003660344)>0.92316\). Subtracting the singleton capacity \(7C/16\) at \(Y=CX^2\log X\) gives the two sharper cutoffs above.
