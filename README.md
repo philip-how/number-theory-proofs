@@ -18,11 +18,14 @@ Proofs, LaTeX sources, and Lean formalizations collected in December 2026.
 
 - **Exact finite square-divisor patterns in factorials.** One squarefree shift can realize any binary pattern on `K` consecutive factorials, with exactly one squared prime of valuation two at each designated bad row. The shift may depend on the block. [Proof](proofs/factorial-prescribed-square-patterns.md)
 
+- **Arbitrary square-divisor cutoffs for fixed shifts.** For every fixed `C`, almost every exponent in a positive-density family gives a fixed shift `3^k` with many rows avoiding all non-common-Wieferich squares through `C n log n`. The choice of shift can depend on `C`. [Proof](proofs/shifted-powers-primitive-lattice-square-cutoff.md)
+
 ## Proof index
 
 | Result | What it proves | Files |
 | --- | --- | --- |
 | All-size dyadic rank exclusions | Covering congruences exclude specified residual classes at every scale on many rows that already avoid all ordinary squares. | [Proof note](proofs/dyadic-sierpinski-square-witness-cones.md) |
+| Global mirrored factorial spacing | Discriminants constrain the spacing of actual mirrored square pairs everywhere in the table, with one explicit gap-four exception. | [Proof note](proofs/factorial-global-mirrored-square-spacing.md) |
 | Uniqueness of near-endpoint factorial square hits | A single prime has at most one square witness among the stated short endpoint corridor and any fixed menu of shifts. | [Proof note](proofs/factorial-endpoint-wilson-reconstruction.md) |
 | Bounded square relations in `2^n+3` | The Subspace Theorem excludes fixed-length relations across a full dyadic-size interval; includes a Gaussian limit for completely multiplicative random signs. | [Proof note](proofs/plus-three-bounded-square-relations.md) |
 | Square parts of individual dyadic layers | Jacobi correlations and character completion give quadratic kernel lower bounds for prime-power and rough almost-prime ranks. | [Proof note](proofs/dyadic-layer-jacobi-kernel-height.md) |
