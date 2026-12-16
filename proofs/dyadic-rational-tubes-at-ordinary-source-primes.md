@@ -41,3 +41,24 @@ There is also a plus-sign version on a source set of positive lower relative pri
  j=a_0-e+1,\qquad m=(p-1)/2^j .
 \]
 Then \(1\le j\le A\), \(2^m\equiv-1\bmod p\), and \(v_p(2^m+1)=1\) by ordinariness. Any prime \(q\mid2^m+1\) also divides \(2^{p-1}-1\), as \(2m\mid p-1\); apply the tube exclusion with \(k=1\). Allowing all finitely many \(j\)'s gives positive lower relative density; at least one fixed \(j\) gives positive upper relative density. Multiplying by a fixed power of 2 yields the same odd-prime statement for the shifts \(2^{m+a}+2^a\).
+
+
+## 4. Polynomial companion tubes at genuinely higher prime scales
+
+The exclusion also holds, with the same \(H=\sqrt P(\log P)^\alpha\), in any fixed finite list of tubes
+\[
+ |q-1-F(p-1)|\le H ,
+\]
+where \(F\in\mathbb Q[X]\) has \(F(0)=0\), degree \(j\ge2\), and positive leading coefficient. In particular these tubes concern actual primes \(q\asymp P^j\), usually much larger than the row exponent. They contain no prime divisor (simple or squared) in the density-one source rows above.
+
+Choose a positive integer \(b\) with \(bF\in\mathbb Z[X]\). The same effective order \(r=\operatorname{ord}_q(2)/\gcd(\operatorname{ord}_q(2),k)\) divides \(p-1,q-1\), so it divides \(b(q-1-F(p-1))\). At exact zero residual, \((p,1+F(p-1))\) are simultaneous prime values of a fixed linear and fixed degree-\(j\) polynomial, after fixing denominator residue classes. If the second polynomial is reducible there are no large prime values (the fixed denominator cannot cancel two growing integer factors). If irreducible, the dimension-two Selberg upper bound gives \(O_F(P/\log^2P)\) such rows: the polynomials are coprime, and the mean number of roots of the second is one by the prime ideal theorem. Finitely many local exceptions only affect the constant.
+
+With nonzero residual, \(r\ll H\). The small-order argument with \(r\le T\) now costs \(O(T^2/\log P)\): the product-of-powers bound counts the possible \(q\), and each such \(q\) can be in this tube for at most one integer \(p\asymp P\), because \(F'(p-1)\asymp P^{j-1}\gg H\).
+
+For the remaining dyadic shells \(r\asymp R\), \(T<r\ll H\), put \(p=1+ru\) and fix \(w=b(q-1-F(ru))/r\), a nonzero integer of size \(O(H/R)\). Sieve the two forms on the rectangular box of side lengths \(O(R)\), \(O(P/R)\):
+\[
+ p=1+ru,\qquad bq=b+bF(ru)+rw .
+\]
+One may include points where \(bq/b\) is not an integer in the sieve majorant, ignoring all small primes dividing \(b\). At a sufficiently large prime modulus \(\ell\nmid bw\), put \(x=ru\bmod\ell\). There are \(\ell-1\) prohibited pairs from \(p=0\), since it requires \(x=-1\). For \(bq=0\), a nonzero \(r\) is prescribed as \(-b(1+F(x))/w\); it exists for all but \(O_F(1)\) values of \(x\), with \(u\) then unique. The two sets intersect in at most one pair. Hence the local sieve dimension is exactly two, with \(2\ell+O_F(1)\) forbidden pairs among \(\ell^2\), even without any equidistribution of roots in one-variable fibers.
+
+The uniform dimension-two Selberg upper bound is \(O(P(\log\log P)^{O_F(1)}/\log^2P)\) per \(w\). For the remainder estimate, at a squarefree modulus \(d\) the number of forbidden residue pairs is \(O_F(1)^{\omega(d)}d\), so counting them in the box has error \(O_F(1)^{\omega(d)}(R+P/R+d)\). Both side lengths have size \(P^{1/2}(\log P)^{O(1)}\) in the relevant shells. Sieve to a fixed sufficiently small power of \(P\); primes dividing \(bw\) and the fixed bad primes cost at most the stated factor. Summing the count over \(w\) and the dyadic shells costs \(O(PH(\log\log P)^{O_F(1)}/(T\log^2P))=o(P/\log P)\) with the same choice of \(T\) as before. All actual prime values exceed the sieve cutoff. The plus-sign families of §3 inherit the exclusion from \(2^{p-1}-1\) without a separate order estimate.
