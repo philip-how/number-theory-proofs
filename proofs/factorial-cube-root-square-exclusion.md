@@ -40,3 +40,27 @@ This is a fixed-centre, growing-width theorem about actual p² singleton witness
 Under Dedekind ERH the same conclusion holds for width \(\exp(c_1\sqrt n)\), for a sufficiently small \(c_1>0\) depending on the fixed parameters. Use the [12 December Dedekind ERH proof for all number fields](https://github.com/openai/math/blob/0a7d702ba75d/lean/docs/384.md) and its [independent verification](https://math.mit.edu/~drew/erh/); the deductions here are not Lean formalizations.
 
 Only the moving irreducible case needs another argument. Form the compositum of the splitting field \(L\) of \(P_B\) with the quadratic field \(\mathbb Q(\sqrt{\operatorname{rad}|\Delta_B|})\), omitting the quadratic field if the radical is 1. Every prime divisor of the polynomial discriminant ramifies in the added field, including 2 if it divides the radicand. The compositum has degree at most 12 and logarithmic discriminant \(O(\log(2|\Delta_B|))\) by the standard fixed-degree compositum discriminant bound. A 3-cycle in \(\operatorname{Gal}(L/\mathbb Q)\) lifts to a conjugacy class in the compositum. By [Bach–Sorenson, Theorem 5.1](https://www.ams.org/mcom/1996-65-216/S0025-5718-96-00763-6/S0025-5718-96-00763-6.pdf), there is an unramified rational prime in that class of size \(O(\log^2(2|\Delta_B|))\). The width ensures this prime is at most \(n\) for small enough \(c_1\). It does not divide the polynomial discriminant, and therefore the 3-cycle means \(P_B\) has no root modulo that prime. The integer equation \(P_B(bp)=ab^2 n!\) contradicts this. The fixed reducible cases and the separate checked-abc elimination of the fully split menu are unchanged.
+
+
+## Higher prime powers at the matching factorial root
+
+Fix \(r\ge2\), \(c\ne0\), and positive coprime integers \(a,b\). There is an unconditional exponent \(\kappa_r>0\) such that the window of width \(n^{\kappa_r}\) about \((a n!/b)^{1/(r+1)}\) contains no \(p\) with \(p^r\mid n!+c\) outside \(O_{r,a,b,c}((\log X)^3)\) rows \(n\le X\). The checked abc input removes the exceptional rows for all sufficiently large \(n\). Separately, checked Dedekind ERH gives the same statement with width \(\exp(c_r\sqrt n)\), for a small parameter-dependent \(c_r>0\). For \(r=2\), the elementary cubic argument above gives the much stronger no-ERH polynomial exponent \(1/3\).
+
+In fact this applies to integer \(p\) in the window. If there is a hit, set
+\[
+ B=a(n!+c)/p^r-bp,\qquad x=bp,\qquad C_0=ab^r c.
+\]
+Then \(B\) is an integer of size at most a constant times one plus the window width, by the mean value theorem, and
+\[
+ P_B(x)=x^{r+1}+Bx^r-C_0=ab^r n!.
+\]
+If \(|B|>1+|C_0|\), Rouché's theorem on the unit circle gives exactly \(r\) roots inside and one outside. A proper monic integer factor not containing the one outside would have nonzero integer constant term of absolute value strictly smaller than 1, impossible. Thus only finitely many \(B\) give reducible \(P_B\). These contribute \(O((\log X)^3)\) rows by the [fixed polynomial-factorial count](../source/factorial-polylog-bound.tex).
+
+For irreducible \(P_B\), its transitive Galois group has a derangement: the average fixed-point count is 1 and the identity fixes more than one root. The splitting field has degree bounded in \(r\) and discriminant at most a fixed power of \(2+|B|\), by adjoining the conjugate root fields; its polynomial discriminant also has that bound by the resultant with its derivative. Adjoin the square root of the squarefree product of the polynomial discriminant primes as in the cubic proof. The same bounds, with changed constants, hold in this enlarged field. A lifted derangement at an unramified rational prime means no polynomial root modulo that prime. The [unconditional Lagarias–Montgomery–Odlyzko bound](https://deepblue.lib.umich.edu/bitstream/handle/2027.42/46605/222_2005_Article_BF01390234.pdf?sequence=1) gives such a prime at most \(n\) for a small positive power width; the checked-ERH least-prime bound used above gives it for the stated exponential width. Either contradicts the displayed factorial equation.
+
+For completeness, checked abc eliminates every fixed reducible case. If all irreducible factors are the same, \(P_B\) is a proper power and cannot have valuation 1 at a prime in \((n/2,n]\) away from the fixed multiplier. Otherwise write \(P_B=F_1F_2\) with coprime nonconstant integer polynomials, grouping copies of each irreducible factor on the same side. Choose a polynomial Bézout identity
+\[
+ U F_1+V F_2=R\in\mathbb Z\setminus\{0\},
+ \qquad \deg U<\deg F_2,\quad\deg V<\deg F_1 .
+\]
+The two product terms have the same degree \(D<\deg P_B\), and \(\deg U+\deg V=2D-\deg P_B\le D-1\). At the integer \(x\), the radical of \(F_1(x)F_2(x)\) has log size \(O(n)\), since their product is a constant times \(n!\). The other factors contribute at most \((D-1)\log x+O(1)\) to the log radical. The gcd in the resulting signed abc triple divides the fixed \(R\), and its logarithmic height is \(D\log x+O(1)\). Since \(\log x\asymp n\log n\), checked abc with a fixed sufficiently small exponent increment rules it out.
