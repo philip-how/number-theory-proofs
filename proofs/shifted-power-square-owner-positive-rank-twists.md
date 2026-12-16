@@ -41,3 +41,11 @@ Fix \(0<\tau<1\), and take prime \(t\in[\exp(n^\tau),2\exp(n^\tau)]\). The resul
  \sqrt D(a'y_a-a y_{a'})=(a-a')Q^2+O_c(\max(a,a')/J)
 \]
 by subtracting the two small differences \(\sqrt{B_i^2+4ci}-B_i=O_c(1/J)\). The quadratic norm of \((a-a')Q^2+\sqrt D(a'y_a-a y_{a'})\) is a nonzero integer (since \(D\) is nonsquare and \((a-a')Q^2\ne0\)). Its absolute value is \(O_c(\max(a,a')^2 Q^4/N)=o(1)\), a contradiction. Thus one polynomial-size square owner forces \(\gg \exp(n^\tau)/n^\tau\) distinct squarefree twist parameters, each with the same specified non-torsion descent class. The parameters can be enormous and dependent; this construction does not contradict any known rank-distribution theorem.
+
+
+One limitation is worth making explicit. The trivial owner \(Q=1\) is available at every \(n\), so the mere abundance of positive-rank twists in this construction cannot distinguish a nontrivial prime-square hit. For free **rational** multiplier \(t\), the owner \(Q\) can even be absorbed by \(t\mapsto t/Q^2\), since
+\[
+ (Jt^2-Q^2)^2+4ct^2
+ =Q^4\bigl((N(t/Q^2)^2-1)^2+4c(t/Q^2)^2\bigr).
+\]
+What an actual prime-square owner supplies is the specified twist and non-torsion class on its own constrained multipliers, not an unconditional rank-density obstruction.
