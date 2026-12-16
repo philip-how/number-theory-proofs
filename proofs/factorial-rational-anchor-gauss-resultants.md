@@ -1,0 +1,51 @@
+# Sparse factorial congruences near rational positions
+
+*Proof note, 16 December 2026. AI-assisted derivation; no priority claim.*
+
+Let $0<a<e$, $\gcd(a,e)=1$, and $e\ge3$. Fix a nonzero integer $c$. For primes $p\in[P,2P]$ with $p\equiv1\bmod e$, write $n=a(p-1)/e+t$. For each fixed integer $t$,
+$$
+ \#\{p:p\mid n!+c\}\ll_{e,c,t} P^{1-1/\varphi(e)}.
+$$
+For $|t|\le T$ altogether, the upper bound is
+$$
+ \ll_{e,c} P^{1-1/\varphi(e)}(T+1)
+     \left(1+\frac{T\log(T+2)}{\log P}\right),
+$$
+as long as the corridor stays inside $0\le n<p$ and $T=o(P)$. In particular these are a relative density-zero set of splitting primes for $T=o(P^{1/(2\varphi(e))}/\sqrt{\log P})$. This rules out actual prime-square witnesses in the same ranges. A fixed polynomial $c=c(n)\in\mathbb Z[n]$ is allowed in place of a constant, with the implied constants depending on the polynomial. The result gives no exclusion at unrelated rows or for nonsplitting primes at an individual position.
+
+The small denominators have classical formulas in terms of quadratic forms and Jacobi sums; see [Cosgrave and Dilcher](https://johnbcosgrave.com/media/files/02-introduction-gauss-factorials-cosgrave-dilcher.pdf). The point here is a uniform argument for all fixed denominators, including higher cyclotomic degree, using a resultant.
+
+## A Gauss sum at a chosen prime
+
+Put $K=\mathbb Q(\zeta_e)$, $d=[K:\mathbb Q]=\varphi(e)$, $r=(p-1)/e$, $m=ar$. Choose a prime $\mathfrak p$ of $K$ above $p$, and the order-$e$ character $\chi:\mathbb F_p^\times\to\mu_e$ reducing to $x^r$ there. Let
+$$
+ \tau=\sum_{x=1}^{p-1}\chi(x)^{-a}\zeta_p^x,\qquad A=\tau^e.
+$$
+An automorphism of $\zeta_p$ fixing $K$ multiplies $\tau$ by an $e$-th root of unity, so $A\in\mathcal O_K$. Every complex conjugate of $A$ has absolute value $p^{e/2}$. Its ideal is therefore supported only over $p$.
+
+Locally let $\lambda=\zeta_p-1$, with valuation $v_\lambda(p)=p-1$. In the expansion of $\tau$ in powers of $\lambda$, the coefficient of $\lambda^j$ reduces to $\sum_{x\in\mathbb F_p^\times}x^{-m}\binom{x}{j}$. This is zero for $j<m$ and equals $-1/m!$ for $j=m$, by summing powers over $\mathbb F_p^\times$. Since $m<p-1$, these lower vanishing coefficients are sufficiently divisible to show $\tau/\lambda^m\equiv-1/m!\bmod\lambda$. Also $\lambda^{p-1}/p\equiv-1\bmod\lambda$ from the cyclotomic product for $p$ and Wilson's theorem. Thus
+$$
+ v_{\mathfrak p}(A)=a,\qquad A/p^a\equiv(-1)^{e+a}/(m!)^e\bmod\mathfrak p .
+$$
+At the conjugate primes the valuations $a_g$, indexed by $\operatorname{Gal}(K/\mathbb Q)$, are the least positive residues of $a$ multiplied by units modulo $e$, in the appropriate ordering. In particular $a_{\rm id}=a$, the sum is $de/2$, and they are not all equal (complex conjugation changes $a$ to $e-a$).
+
+The ratio $n!/m!\bmod p$ is a rational $R_t$ depending only on $a/e,t$: replace $m$ by $-a/e\bmod p$ in its product of consecutive factors or their inverses. Its logarithmic height is $O_e((|t|+1)\log(|t|+2))$. On a hit, $m!R_t\equiv-c\bmod p$, so $A/p^a$ is congruent to a prescribed nonzero rational of the same height scale. In the polynomial variant replace $c$ here by $c(t-a/e)$; when that rational is zero the hit is impossible. The rational factors used here are $p$-units in the stated range for sufficiently large $P$, except that a zero reduction of the shift itself simply precludes a hit.
+
+## Balanced generators and the resultant
+
+Choose an integral ideal $\mathfrak a$ from a fixed list of inverse class representatives so that $\mathfrak p\mathfrak a=(\pi)$. Omit the finitely many rational primes in the norms of this list. By the unit lattice one can take $\lvert g(\pi)\rvert\asymp_e p^{1/d}$ at every embedding $g$. Indeed the logarithms have fixed sum, up to the normalization for complex places, and can be translated by a unit into a bounded fundamental region about their mean. Write $\pi=\sum_{j=1}^d x_j\omega_j$ in a fixed integral basis. Then $|x_j|\ll_e P^{1/d}$ and $N(\pi)=pN(\mathfrak a)$.
+
+For each possible exponent pattern and ideal class, the quotient $A/\prod_g g(\pi)^{a_g}$ has a fixed fractional ideal: its ideal is the inverse of $\prod_g g(\mathfrak a)^{a_g}$. Choose a generator when this ideal occurs. The quotient divided by that generator is a unit whose conjugate sizes are bounded above and below, since $\sum_g a_g=de/2$, so only finitely many such units occur. Consequently $A$ is a fixed algebraic factor times that monomial in $g(\pi)$, in each of finitely many cases. The equality $p=N(\pi)/N(\mathfrak a)$ expresses $p^a$ as another such monomial with each exponent $a$.
+
+Reduce the prescribed congruence for $A/p^a$ at $\mathfrak p$, cancelling the common exponent $a$ at the chosen factor $\pi$. All other $g(\pi)$ are units at $\mathfrak p$ and may be cleared and cancelled. This leaves a congruence $B_t(x)\equiv0\bmod\mathfrak p$, where $B_t$ is a difference of two monomials with disjoint supports in the forms $L_g(x)=g(\sum x_j\omega_j)$. The monomials have exponents $(a_g-a)_+$ and $(a-a_g)_+$; they are distinct because the $a_g$ are not all equal. Their coefficients are nonzero and any fixed denominators can be cleared.
+
+The forms $L_g$ are independent coordinates over $\mathbb C$, since the embedding matrix of a field basis is invertible. Hence none of them divides $B_t$, and this holds for all conjugates. Thus $F_t=N(B_t)$, after clearing denominators, and $G=N(\sum x_j\omega_j)=\prod_g L_g(x)$ are coprime polynomials. Necessarily $p\mid F_t(x)$ and $G(x)=pN(\mathfrak a)$.
+
+Eliminate $x_d$ with the nonzero resultant $R_t=\operatorname{Res}_{x_d}(F_t,G)$. Both original degrees are bounded just in terms of $e$; resultant coefficient heights reflect those of $R_t$'s input, so at $|x_j|\ll P^{1/d}$ one has
+$$
+ \log \max(1,|R_t(x_1,\ldots,x_{d-1})|)
+ \ll_{e,c}\log P+(|t|+1)\log(|t|+2).
+$$
+For each slice with nonzero value, $p\in[P,2P]$ must divide that integer and hence has $O_{e,c}(1+(|t|+1)\log(|t|+2)/\log P)$ choices. For each such $p$, $G=pN(\mathfrak a)$ is a univariate equation of degree $d$ with nonzero leading coefficient $N(\omega_d)$. The zero slices of $R_t$ number $O_e(P^{(d-2)/d})$, by the elementary polynomial zero bound on a grid, and even counting every $x_d$ on those slices costs $O_e(P^{1-1/d})$. The finitely many cases and summation over $t$ give the bounds.
+
+This method uses only the first congruence $p\mid n!+c$. It does not give a distribution result for the second $p$-adic digit at the remaining positions.
