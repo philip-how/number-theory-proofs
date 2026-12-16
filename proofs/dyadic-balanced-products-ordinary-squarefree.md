@@ -48,3 +48,21 @@ would imply that almost every hierarchy row is fully squarefree for the chosen c
 Indeed the number of bad exact ranks \(d\le D\) in stratum \(j\) is then \(o(D(\log_2D)^{j-1}/\log D)\): apply the bound at \(Y=\exp(\epsilon D)\), remove the finite initial ranks, and let \(\epsilon\to0\). If a bad subset uses only small bands, its reciprocal mass is \(o((\log_2 X)^j)\) by partial summation. Sum the omitted small factors with their reciprocal weights and the final \(O(X/(m\log X))\) primes to see that such rows are negligible. If the bad subset includes the largest \(q\), fix the omitted small product \(v\); the bad rank lies in \([X/(2v),X/v]\) and uniquely recovers \(q\) and the included small prime factors. Sum the \(o((X/v)(\log_2 X)^{j-1}/\log X)\) bound over the omitted products. This is again negligible. There are finitely many subset types.
 
 If the bounds are uniform only for \(j<B\), the lower limbs are still clean on almost all hierarchy rows. For the top stratum it then suffices that the displayed normalized \(W_B\) have finite liminf: choose the row scale \(X=\log Y/\epsilon\) along a bounded subsequence, and the top-rank exceptions cost \(O(\epsilon)\) relative to the hierarchy count. Sending \(\epsilon\) to zero gives upper relative density one of fully squarefree rows along a subsequence. In particular, if all sufficiently large rows failed in this color despite the lower-stratum bounds, the normalized top-stratum count would have to tend to infinity. This is a composite-rank strengthening of the prime-rank obstruction, not a proof of the required sparsity.
+
+## An infinite hereditary family with a gap at every divisor rank
+
+For any \(0<\kappa<1\), there is also an infinite sequence of odd primes \(r_1<r_2<\cdots\) such that **every squarefree product** \(n\) of primes in this sequence has both of the following properties.
+
+* There are no ordinary prime squares in \(2^n-1\), or in the fixed-seed normalized quotients from \(2^{2^s n}\pm1\) for any \(s\ge0\).
+* Every primitive prime of odd rank \(d>1\) with \(d\mid n\) exceeds \(2d\log d(\log_2 d)^\kappa\), for either sign and any \(s\).
+
+This is an infinite hereditary family, but very sparse; it does not give a fully squarefree family.
+
+For the construction let \(Q_{j-1}=\prod_{i<j}r_i\), and choose \(r_j\equiv3\bmod4\) among the prime ranks in the [modern cover](dyadic-prime-rank-rankin-gaps.md). Choose it so large that
+\[
+ r_j>2^{2Q_{j-1}},\qquad
+ L(r_j)\ge Q_{j-1}\log(r_j Q_{j-1})(\log_2(r_j Q_{j-1}))^\kappa ,
+\]
+where \(L(r)\) is the length of the multiplier gap in \(2rk+1\). Such a choice is possible at every stage: \(Q_{j-1}\) is fixed at that stage and \(L(r)/[\log r(\log_2 r)^\kappa]\to\infty\) on the supplied prime ranks. The prescribed progression is admissible for their cover.
+
+For a nontrivial divisor \(d\) of \(n\), use its largest prime \(r_j\) and write \(d=c r_j\), \(c\mid Q_{j-1}\). A candidate primitive prime \(1+2dk=1+2r_j(ck)\) through the asserted cutoff is composite by the multiplier gap. For an ordinary square the prime \(p\) would be one of the \(r_j\) dividing \(n\) and its odd rank would divide \(Q_{j-1}\), since the order has no prime factor greater than \(p\). Moreover \(r_j\equiv3\bmod4\) bounds the 2-part of its order by 2. It would follow that \(r_j\mid 2^{2Q_{j-1}}-1\), contrary to its choice. At seed primes the normalization removes the fixed factors, and none of the selected \(r_j>3\) can be an imprimitive seed prime (its order would have to be 1 or 2). Thus the claimed ordinary clearance holds for every squarefree product, including products using arbitrarily many stages.
