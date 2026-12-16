@@ -38,9 +38,9 @@ Ordinary rational approximation alone gives no saving over an entire band: its u
 
 ## An approximate determinant for bounded or small denominators
 
-There is a stronger bound when the denominator is small and the error is large. Put \(B=P^\beta,\ H=P^\eta\), with \(\beta,\eta\ge0\) and \(\kappa=1-\eta-\beta>0\). Taking \(K=\lceil16/\kappa\rceil\), the number of primes is
+There is a stronger bound when the denominator is small and the error is large. Put \(B=P^\beta,\ H=P^\eta\), with \(\beta,\eta\ge0\) and \(\kappa=1-\eta-\beta>0\). The number of primes is
 \[
- \ll_{D,\beta,\eta,\epsilon}P^{\,1+\beta-\kappa/(8K)+\epsilon}.
+ \ll_{D,\beta,\eta,\epsilon}P^{\,1+\beta-\kappa^2/8+\epsilon}.
 \]
 In particular, for a bounded set of denominators and every fixed \(\delta>0\), the condition \(|b x-a p^2|\le P^{2-\delta}\) occurs on only \(O(P^{1-\epsilon_\delta})\) primes in the band, for some \(\epsilon_\delta>0\). The argument adapts [Heath-Brown's approximate determinant and reduced boxes](https://doi.org/10.4064/aa155-1-1), but uses degree only one in the second slope. The point of retaining that restriction is that only two families of small monomial weights are available.
 
@@ -56,11 +56,13 @@ On a shell \(\max(|u|,|v|)\asymp P^\tau\) (\(0\le\tau\le\eta+O(1/\log P)\)), cho
 \]
 where the fixed polynomials \(R,Q\) are bounded on the chart, and \(|Q|\) is bounded away from zero there.
 
-Let \(m=1-\kappa/(4K)\) and \(M=\lceil P^m\rceil\). In an interval of length \(1/M\) for \(s\), form determinants with columns \(s^i,t s^i\), \(0\le i\le K\), and \(2(K+1)\) rows. A nonzero determinant has magnitude at least a constant times \(P^{-(K+1)(K+2\tau)}\), by the rational denominators of \(s,t\). For an upper bound write \(s=s_0+z\), multiply the rows by \(Q(s)\), and substitute \(tQ(s)=R(s)+Q(s)\xi\). Each column is a polynomial in \(z,\xi\) of bounded coefficients and degree at most one in \(\xi\). Expanding gives only distinct monomials \(z^a\xi^b\) with \(b=0,1\). Their weights are \(ma+wb\). The \(2(K+1)\) baseline choices \(0\le a\le K,\ b=0,1\) have sum \((K+1)(mK+w)\). Changing to the smallest possible weights reduces this sum by at most 4: among \(a>K\), only \(b=0\) and at most the next two values of \(a\) can enter below the baseline maximum, since \(3m>w\). The weight advantage over the denominator exponent is at least
+Let \(K=\lfloor2/\kappa\rfloor\), \(m=1-\kappa^2/4\) and \(M=\lceil P^m\rceil\). In an interval of length \(1/M\) for \(s\), form determinants with columns \(s^i,t s^i\), \(0\le i\le K\), and \(2(K+1)\) rows. A nonzero determinant has magnitude at least a constant times \(P^{-(K+1)(K+2\tau)}\), by the rational denominators of \(s,t\). For an upper bound write \(s=s_0+z\), multiply the rows by \(Q(s)\), and substitute \(tQ(s)=R(s)+Q(s)\xi\). Each column is a polynomial in \(z,\xi\) of bounded coefficients and degree at most one in \(\xi\). Expanding gives only distinct monomials \(z^a\xi^b\) with \(b=0,1\). Their weights are \(ma+wb\). The \(2(K+1)\) baseline choices \(0\le a\le K,\ b=0,1\) have sum \((K+1)(mK+w)\). The only possible newcomer among the smallest weights is \(z^{K+1}\): the second outside weight \(m(K+2)\) is at least the second largest baseline weight \(\max(mK,m(K-1)+w)\) since \(3m>w\), and the outside terms with \(b=1\) exceed the largest baseline weight. Thus the loss from the baseline is at most \(\max(w-m,0)\).
+
+Put \(A_1=1-m=\kappa^2/4\). The weight advantage is minimized, up to \(O_K(1/\log P)\), on taking \(\tau=\eta\). Without a weight loss it is at least \((\kappa-A_1K)(K+1)\) up to that error, which is positive. If the loss is positive, it is at least
 \[
- (K+1)(1-\tau-\beta-\kappa/4)-4
- \ \ge\ 3\kappa(K+1)/4-4-O_K(1/\log P)>0.
+ \kappa(K+1)-(\eta-\beta)-A_1\big(K(K+1)+1\big)-O_K(1/\log P)>0.
 \]
+Indeed the first two terms exceed \(1+\kappa+2\beta\), while \(A_1(K(K+1)+1)\le1+\kappa/2+\kappa^2/4\).
 Hence all these determinants vanish for large \(P\). A nonzero auxiliary equation \(A_0(s)t+B_0(s)=0\) of degree at most \(K\) in \(s\) holds in the interval. Its integer coefficient height is \(P^{O_K(1)}\), by clearing the original rational rows and taking minors of a maximal independent set of rows.
 
 To count points, remove the common homogeneous factor in \(A_0,B_0\). Its roots specify finitely many primitive first directions and hence \(O_K(1)\) prime norms. If the remaining equation fixes a constant second direction, substitute this direction into the exact equation above. Otherwise the primitive second coordinate pair is given by the two relatively prime homogeneous forms in \((A,C)\), divided by their integer common divisor, with a possible simultaneous sign. That common divisor divides a nonzero integer of height \(P^{O_K(1)}\) by homogeneous resultant identities and primitivity of \((A,C)\); there are \(O_\epsilon(P^\epsilon)\) choices. For each, substitute into the exact equation. The result is a binary form in \((A,C)\) taking a fixed nonzero value, or an identically zero form which has no solutions. The constant second-direction case has the same conclusion.
