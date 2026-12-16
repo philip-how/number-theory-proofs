@@ -77,3 +77,40 @@ For low m_p≤X (necessarily W above p>X) take t=2. The number of incident pairs
 For high m_p>X use t=2 through Y₀, which is <X^(3/2) by δ≤1/10. The analytic contributions normalized per dyad are O(P/X²+X^−1/2+P^(1−δ/2)/X^(3/2)); small d_p exceptions use #p≪P^1/2/logP and r≪X^1/2. Thus all prime-square loss above CX through Y₀ is o(1).
 
 For the additional ordinary tail, m_p>X always for p>CX. The earlier elementary t=2 argument reaches 2 B_*^(3/2) with o(1) normalized loss. Switch thereafter to t=3 interval count. Above this, high periods with large d_p have normalized dyadic costs O(P/X²+P^(1/3)/X^(2/3)+P^(1−δ/3)/X^(5/3)); at Y₁=X^(5/3+δ/10) these decay by powers, since (5/3+δ/10)(1−δ/3)<5/3 and Y₁<X². Small d_p exceptions again have #p≪P^1/2/logP and combinatorial r≪X^1/3. Thus this extension also has zero limiting tail cost. All local Euler-product, shifted-menu empirical laws, and explicit per-shift positive fractions apply with these stronger polynomial cutoff values (or any smaller cutoffs tending to infinity). No assertion follows for a fixed q or for untruncated squares.
+
+## An explicit larger fraction of surviving rows per prime shift
+
+The finite-period union bound alone gives stronger constants than the sorted insertion bound. At \(U=10^6\), the exact rounded-up sum of \(10^{12}/m_p\) over all odd primes \(p\le U\), with \(m_p=\operatorname{ord}_{p^2}(2)\), is 320650859654. Hence \(R_U\ge0.679349140346\) for the single shift and \(R_U\ge0.358698280692\) for the simultaneous two signs, uniformly in the Haar coordinates. Given \(R_U\), the conditional mean lost after this cutoff is at most \((k/U)R_U\) for menu size \(k\). The conditional Markov bound at one-half, then the empirical limit, gives:
+
+- A lower limiting proportion at least \(1-2\cdot10^{-6}\) of growing prime shifts has more than 0.339 of rows surviving for the single shift.
+- A lower limiting proportion at least \(1-4\cdot10^{-6}\) has more than 0.179 of rows surviving both signs.
+
+One may also use thresholds 0.599 and 0.299 at the expense of exceptional proportions \(9\cdot10^{-6}\) and \(13\cdot10^{-6}\), respectively, by testing the limiting thresholds 0.600 and 0.300. These are still truncated square tests on growing shift families.
+
+The finite sum is reproducible with exact integer arithmetic:
+
+~~~js
+const U=10**6, scale=10n**12n, sp=new Int32Array(U+1);
+for(let p=2;p<=U;p++) if(!sp[p]){
+  sp[p]=p; for(let k=p*p;k<=U;k+=p) if(!sp[k]) sp[k]=p;
+}
+function power(a,e,m){
+  let r=1n;
+  for(;e;e/=2n,a=a*a%m) if(e%2n) r=r*a%m;
+  return r;
+}
+let sum=0n, W=[];
+for(let p=3;p<=U;p+=2) if(sp[p]===p){
+  const P=BigInt(p); let d=p-1, z=d;
+  while(z>1){
+    const q=sp[z];
+    while(z%q===0) z/=q;
+    while(d%q===0 && power(2n,BigInt(d/q),P)===1n) d/=q;
+  }
+  const w=power(2n,P-1n,P*P)===1n;
+  if(w) W.push([p,d]);
+  const m=BigInt(w?d:p*d);
+  sum+=(scale+m-1n)/m;
+}
+if(sum!==320650859654n||JSON.stringify(W)!=="[[1093,364],[3511,1755]]") throw Error("sum");
+~~~
