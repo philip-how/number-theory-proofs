@@ -53,6 +53,19 @@ at these $q$. The set of split $q$ has prime density $1/[K:\mathbb Q]$, so $\sum
 The prime support is infinite. Otherwise fix $j_0$ large with $a^{f(j_0)}-b\ne0$. For every supporting prime $p\nmid a$, put $v=v_p(a^{f(j_0)}-b)$, and constrain $j$ to $j_0$ modulo the order of $a$ modulo $p^{v+1}$. On the intersection of these finitely many progressions these valuations are fixed. For the remaining primes $p\mid a$, the valuation is eventually $v_p(b)$. This contradicts that the absolute term size grows without bound.
 
 
+
+### The sieve exponent from arithmetic monodromy
+
+For arbitrary fixed $f$, the harmonic coefficient of these local exclusions can be identified exactly. Let $G$ be the Galois group of $f(U)-t$ over $\mathbb Q(t)$ acting on its $D$ roots, $H$ its geometric group over $\overline{\mathbb Q}(t)$, and $K$ the constant field in the splitting field, so $G/H=\operatorname{Gal}(K/\mathbb Q)$. Over the open set of unramified fibers, consider the covers of ordered distinct $j$-tuples of roots, for $1\le j\le D$. Their geometric components correspond to the $H$-orbits on these tuples. For a good prime $q$ the number of such tuples over $\mathbb F_q$ is $q c_j(\operatorname{Frob}_q)+O_f(\sqrt q)$, where $c_j$ counts the components fixed by Frobenius. Indeed the fixed components contribute by the Weil bound; the others contribute only at intersections, or not at all on the unramified cover.
+
+Counting nonempty fibers by inclusion-exclusion gives $|f(\mathbb F_q)|/q=\sum_{j=1}^D(-1)^{j+1} c_j(\operatorname{Frob}_q)/j!+O_f(q^{-1/2})$; the omitted branch values cost $O_f(1/q)$. By Chebotarev and Burnside the mean of $c_j$ is the number of arithmetic $G$-orbits on ordered distinct $j$-tuples. Equivalently this is the mean number of such tuples fixed by an element of $G$. The same inclusion-exclusion therefore identifies
+$
+ \sum_{q\le y}\beta(q)=\kappa_f\log\log y+O_f(1),
+ \qquad
+ \kappa_f=\frac{|\{g\in G:g\text{ fixes no root}\}|}{|G|}.
+$
+This is the exponent furnished by this sieve, not a matching lower bound for the actual prime support. In particular $\kappa_f\ge1/D$: the mean number $F$ of fixed roots is 1 by transitivity, the mean $F(F-1)$ is at least 1 by Burnside on ordered pairs, and $F(F-1)\le D(F-1)_+$ with mean $(F-1)_+=\Pr(F=0)$.
+
 ### Lower counts
 
 One can quantify infinitude without any ERH. In a block of $K$ consecutive indices ending at $X$, strip the fixed prime factors dividing $ab$, which have bounded valuations. The remaining gcd of terms at $i<j$ divides $a^{f(j)-f(i)}-1$. The log of the lcm is bounded below by the sum of the logs minus the sum of the pairwise log gcds (apply this to each prime valuation). The former is $\gg KX^D$ and the latter is $O(X^{D-1}K^3)$. Taking $K$ a sufficiently small constant times $\sqrt X$ and bounding the contribution of each distinct prime by $O(X^D)$ gives at least $\gg\sqrt X$ supporting primes among the first $X$ terms. In terms of a prime-size bound $P$, this gives $\gg(\log P)^{1/(2D)}$.
