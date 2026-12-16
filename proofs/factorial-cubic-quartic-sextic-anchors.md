@@ -245,3 +245,31 @@ $
  (2an+b)^2-4atp^2=b^2-4ad
 $
 gives finitely many factorizations if $4at$ is a square, or finitely many generalized Pell orbits with $O(\log X)$ members of the required size if it is not. Here $at>0$ for all sufficiently large $n$. The repeated-root case $c_2/c_1=-1/4$ forces $p\mid2n+3$, so $p=2n+3$ and Wilson's theorem at $m=(p-1)/2=n+1$ gives $(n!)^2\equiv\pm4\pmod p$. This cannot match $c_1^2\bmod p$ for large $p$, since $4\mid c_1\ne0$. The same-shift block result does not assert the gap-four exclusion for opposite shifts: $P_4+1$ is the square of a quadratic, and the separable-polynomial argument does not apply to it.
+
+
+## A prime-uniform short-gap square exclusion for positive shifts
+
+Fix a finite menu of positive integers \(C\). Outside a set of primes of cardinality \(O_C(Y^{1-\delta})\) through \(Y\), for some \(\delta>0\), there are no contacts
+\[
+ 1\le n<n+h<p,\qquad h\in\{1,2,3,4\},\qquad
+ p^2\mid n!+c,\quad p^2\mid(n+h)!+d,\qquad c,d\in C.
+\]
+For equal shifts the assertion holds simultaneously for **every** shift modulo \(p^2\), since the controlling polynomial is independent of it. In particular the entire fiber of any unit factorial residue modulo such a prime square has minimum gap at least five. The count by actual factorial row \(n\le Y\) is also \(O_C(Y^{1-\delta})\). This does not rule out an isolated hit.
+
+Put \(P_h(T)=\prod_{j=1}^h(T+j)\). The two contacts force \(p^2\mid cP_h(n)-d\) by canceling the unit \(n!\). A separable polynomial of degree at most four yields the required power saving on \(X<n\le2X,\ p>n+h\), as follows. Above the finitely many primes dividing content or pairwise resultants, a square divisor comes from one irreducible factor. Linear factors are too small. For a separable quadratic \(AT^2+BT+D\), where \(A\ne0\), write its value \(m p^2\). Here \(m\) is a bounded integer since \(p>X\); for large \(X\), \(Am>0\). Then
+\[
+ (2An+B)^2-4Am p^2=B^2-4AD\ne0.
+\]
+For each \(m\) this is a fixed norm equation, with only \(O_{A,B,D}(\log X)\) solutions of size \(O(X)\) in the quadratic field, by the finite number of ideal divisors of the fixed norm and its rank-one unit group. If \(Am\) is a square, factor the two linear terms to get finitely many. Cubic factors have a power-saving large-square bound by [Reuss](https://arxiv.org/abs/1307.2802), the reduction in Lemma 3 and the estimates in §6; the unbalanced region in that reduction also has a power saving. For irreducible quartics use [the large-prime tail, Proposition 1.4](https://github.com/openai/math/tree/main/preprints/Squarefree-values-of-quartics-and-power-free-values-of-polynomials-September-24-2026), which does not require local squarefree admissibility for its tail bound. Summing the dyadic row counts is a power saving. At each row only \(O_C(1)\) primes \(p>n+h\) can divide any nonzero controlling polynomial of size \(O_C(n^4)\), so the same power saving counts the primes themselves, even when a bad prime is counted from a much smaller dyadic interval of rows. Fixed polynomial zeros give only \(O_C(1)\) possible rows; on those rows the actual shifted factorial integers bound the primes, except if both are zero, which cannot happen for positive shifts.
+
+For \(h=1,2,3\), \(P_h-d/c\) is separable for positive rational \(d/c\): the quadratic critical value is \(-1/4\), and the cubic critical values are irrational after centering as \(x^3-x\). For \(h=4\), \(P_4=(T^2+5T+5)^2-1\) has critical values \(-1,9/16\). At the sole positive resonance \(d/c=9/16\) the polynomial is a scalar multiple of
+\[
+ (2T+5)^2(4T^2+20T+15).
+\]
+The quadratic factor is handled as above. A prime \(p>n+4\) dividing \(2n+5\) must equal \(2n+5\). Writing \(m=(p-1)/2=n+2\), Wilson's theorem gives
+\[
+ (n!)^2\equiv(16/9)(m!)^2\equiv\pm16/9\bmod p .
+\]
+An actual contact would require \(9c^2\equiv\pm16\bmod p\), impossible for large \(p\) at fixed integer \(c\). This removes the repeated linear factor using the actual factorial congruence.
+
+The same power saving holds for certain gaps five and six: namely \(d/c=P_h(t)>0\) for a fixed rational \(t\). For gap five the rational root leaves degree at most four; for gap six reflection \(T\mapsto-7-T\) gives a second distinct rational root, since the center has negative value. These polynomials are separable at positive rational levels. For gap five, center at \(x=T+3\), so \(P_5=x(x^2-1)(x^2-4)\). A multiple root requires \(z=x^2\) to satisfy \(5z^2-15z+4=0\); the conjugates are positive irrational numbers whose critical-value squares \(z(z-1)^2(z-4)^2\) differ (reduction modulo \(5z^2-15z+4\) gives a nonconstant linear polynomial). Thus the critical value cannot be rational. For gap six, in \(z=(T+7/2)^2\) the cubic has roots \(1/4,9/4,25/4\); its derivative has nonsquare discriminant \(112\), so a repeated \(z\)-root at a rational level would force two conjugate repeated roots in a cubic. The center is already excluded. This gives, for example, gaps five and six with \(d=h!c\).
