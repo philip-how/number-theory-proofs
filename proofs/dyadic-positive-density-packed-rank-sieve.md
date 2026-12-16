@@ -68,3 +68,38 @@ The contribution of the signed Selberg expansion, with moduli at most \(Y^{2\tau
 The error after summing over \(m,k\) is \(O(Y^{1-\zeta+o(1)})\) per bad-rank shell; for the source-prime tail the \(O(X/Y)\) possible \(h\)'s give \(O(XY^{-\zeta+o(1)})\). The main terms obey the previous shell arguments with the weighted \(W(Y)\) in place of the raw \(K(Y)\); use \(G(m)/\phi(m)\) in the harmonic \(m\)-sum, which has the same Euler product exponents. The Cauchy–Schwarz average for \(h\) when \(X/Y\ge Ak\) is unchanged, and in the other case the worst \(G(h)G(|h-Ak|)\) costs only \((\log\log X)^{O(1)}\) by Mertens. The diagonal \(h=Ak\) again needs only the one-dimensional sieve and is summed geometrically. Thus the bad-rank reciprocal sum and the uniform source tail are controlled whenever the indicated strict logarithmic exponent inequalities hold. Applying §3 finishes the proof.
 
 There is a reason that exact first-digit order need not make this argument work for nonsparse \(k\). At color \(e=2\), for odd \(k,r\) and prime \(q=1+4kr\), splitting in the indicated field (with \(m=1\)) already forces \(\operatorname{ord}_q(2)=4r\), apart from the finitely many \(q\mid 2^4-1\). Indeed \(q\equiv5\bmod8\) makes 2 a quadratic nonresidue and the dyadic order part is four; losing \(r\) would force the finite exception. The full odd-\(k\) weighted sum has logarithmic size, so the proof does not yield summability in this unrestricted branch.
+
+
+## 5. Full witness height for lacunary residual menus, unconditionally
+
+There is no witness-size cutoff in the following variant. Fix \(s,A\) as above and a fixed set \(\mathcal K\) of positive residuals. Let
+\[
+ g(k)=\prod_{\ell\mid k,\ \ell\ge5}\left(1+\frac1{\ell-3}\right),
+ \qquad
+ W(Y)=\sum_{\substack{k\in\mathcal K\\ k\le\exp(C_sY)}}g(k).
+\]
+Take \(C_s\) sufficiently large for the fixed color and suppose \(W(Y)\ll(\log Y)^\rho\) for some \(\rho<1\). Then the conclusion of §3 holds with all actual Wieferich witnesses of any size excluded at divisor ranks \(d>1\), \(\omega(d)\le B\), for every residual \(k\in\mathcal K\). One can also use \(\omega(d)\le c\log\log(3d)\) provided \(\rho+c(1-\log c)<1\). This uses no Chebotarev error at moving fields or GRH.
+
+An actual \(q=1+Adk\) with \(q^2\mid2^{2^sd}+1\) satisfies \(k\le\exp(C_sY)\) for \(d\asymp Y\). Call a rank bad if even a first-power candidate prime with \(k\) in this truncated menu exists. The pair sieve of §1, with \(W(Y)\) in place of \(K(Y)\), gives the summable reciprocal bad-rank bound. Its congruence errors depend on root counts, not the size of the coefficient \(k\). It remains to count \(P=1+hmr\) in the large-rank tail, \(d=mr\asymp Y\ge X^{1/3}\), \(P\le X\), \(1\le h\le H_0=\lfloor X/Y\rfloor\).
+
+Off the diagonal \(h=Ak\), the triple sieve has singular factor
+\[
+ \ll G(m)g(k)g(h)g(|Ak-h|).
+\]
+To see the exact exponents for the last three factors, at large \(\ell\nmid Am\), a single collision of the three roots costs \((\ell-2)/(\ell-3)\). If \(\ell\mid k,h\), two roots disappear, costing \((\ell-1)/(\ell-3)\), no more than \(g(\ell)^2\). A prime dividing \(m\) is covered by \(G(m)\); the small primes contribute only fixed constants or a local obstruction.
+
+For factors of \(g(|Ak-h|)\) at \(\ell\le H_0\), the second moment over \(h\le H_0\), \(h\ne Ak\), is \(\ll H_0\) uniformly in the shift \(Ak\). Expand the square as a sum over squarefree divisors of positive coefficients with local values \(O(1/\ell)\). The main interval-count estimate sums to \(O(H_0)\), and the \(O(1)\) error per divisor sums to \((\log(2H_0))^{O(1)}=O(H_0)\). The absolute values cause at most a constant factor. Also \(\sum_{h\le H_0}g(h)^2\ll H_0\), so Cauchy–Schwarz bounds the product of these factors on average. For \(\ell>H_0\), each prime divides at most one nonzero \(|Ak-h|\), and their combined logarithmic mass is at most \(H_0\log(Ak+H_0)\). Put \(T=\max(2H_0,H_0\log(Ak+H_0))\). Mertens' estimate bounds the product of these factors up to \(T\) by \(O(\log(2T)/\log(2H_0))\), since \(g(\ell)=1+1/\ell+O(\ell^{-2})\). The log budget bounds the factors above \(T\) by a constant. Thus the average singular-factor cost in \(h\) is \(O(\log X/\log(2H_0))\) after removing \(G(m)g(k)\).
+
+Together with the three sieve logarithms, a large-rank shell consequently costs
+\[
+ \ll \frac{X W(Y)M(Y)B_Y^3}{\log^2 X\log(2H_0)}.
+\]
+The sum of \(1/\log(2H_0)\) over its dyadic shells is \(O(\log\log X)\), so this is \(o(X/\log X)\) by the strict logarithmic exponent assumptions. On the diagonal \(P=q\) use only the previous pair sieve and a geometric shell sum. The small-rank tail, ordinary exclusions and positive product now follow as before.
+
+One concrete menu is all \(k=2^{2^{2^j}}\pm1\), \(j\ge0\). Its cardinality up to \(\exp(C_sY)\) is \(O(\log\log Y)\), and \(g(k)\) is uniformly bounded. In fact the plus terms are Fermat numbers and the minus terms are products of previous Fermat numbers. A prime factor of \(F_i=2^{2^i}+1\) has spacing \(1\bmod 2^{i+1}\); the number of distinct factors is \(O(2^i)\) by the size of \(F_i\). Their reciprocals therefore sum to \(O((i+1)/2^i)\), summable over \(i\).
+
+There is also an explicit progression for a denser example. In color \(e=2\), take prime ranks \(d=r\) satisfying
+\[
+ r\equiv(2,5,6,2,2,12)\pmod{(5,7,11,13,17,19)}
+\]
+componentwise. For every \(j\ge0\), neither \(1+4r(2^{2^j}-1)\) nor \(1+4r(2^{2^j}+1)\) is prime once \(r\) is sufficiently large. For the minus sign use divisor 7 if \(j\) is even, 13 if \(j\ge3\) is odd, and 5 if \(j=1\). For the plus sign use 5, 11, and 19 respectively at \(j=0,1,2\), and 17 for \(j\ge3\). These divisibilities follow by reducing the exponent modulo the indicated multiplicative orders. All imposed residues are units, so Dirichlet gives positive relative density among prime ranks. This explicit progression concerns those ranks, not every prime divisor of the odd part of a source order.
