@@ -131,3 +131,32 @@ For a fixed nonzero **integer** lower shift, this excludes every tame contact wi
 For a fixed integer upper shift at the mirrored quarter, use its fixed reciprocal lower shift \(\pm1/c_+\). On the forward lower side \(v\) even forces \(2s<v_2(c_+)\). On the backward side \(|u|=1\) forces the increasing odd product \(\prod_{i=0}^{-s-1}(4i+1)\) to divide the odd part of \(c_+\). Thus only finitely many offsets and fixed values \(|b|=v^2/2\) can occur in the mirrored window too.
 
 Finally the equality implies \(K=4u^4\) in the quarter gate above, hence \(C=(2a^2)^{-1}+K/v^4=(2b^2)^{-1}\bmod p\). On any lower square contact the centered Wilson–harmonic phase \(W-H_{r+s}\) is \((2b^2)^{-1}\bmod p\), and on its reciprocal upper contact the phase \(W-H_{n_+}\) is \(-(6b^2)^{-1}\bmod p\). In particular no contact in either window is stationary, and no reflected pair has square hits on both sides.
+
+
+### Two more consequences of the square root
+
+In any logarithmic offset window with fixed exponent \(\alpha\), the quarter congruence is \(kp=v^2\pm2u^2b\). For \(k\ne0\), completing the square gives
+\[
+ (ka)^2+(kb\mp u^2)^2=k v^2+u^4 .
+\]
+For each fixed \(s,k\) there are \(X^{o(1)}\) possible \((a,b)\) by the Gaussian divisor bound, since the right-hand side has at most polynomial size (and a zero right-hand side cannot give nonzero \(a\)). For nonnegative \(s\le\alpha\log X/\log\log X\) we have \(|k|\ll X^{2\alpha-1+o(1)}+X^{-1/2+o(1)}\); for negative \(|s|\) in that range \(|k|\ll X^{2\alpha-1/2+o(1)}+X^{-1+o(1)}\). Thus, apart from the finite-offset \(k=0\) family classified above, the counts are \(O_\epsilon(X^{\min(1/2,\max(0,2\alpha-1))+\epsilon})\) and \(O_\epsilon(X^{\min(1/2,\max(0,2\alpha-1/2))+\epsilon})\), respectively. The \(1/2\) cap follows simply by enumerating \(b\) and the prime divisors of the nonzero \(v^2\pm2u^2b\).
+
+The same divisor argument works for polynomial offsets \(|s|\le S=o(X)\). For either thirds or quarters, the nonzero integers tested for divisibility by \(p\) are respectively \(Au^3-v^3\) or \(v^2\pm 2u^2b\); one enumerates only one coordinate \(A\) or \(b\) of size \(O(\sqrt X)\). For each fixed \(s\) and coordinate the magnitude has logarithm \(O_c(\log X+(|s|+1)\log(2+|s|))\), so the number of possible \(p\asymp X\) dividing it is \(O_c(1+(|s|+1)\log(2+|s|)/\log X)\). Zero is possible only for boundedly many offsets and fixed coordinate values, since it implies \(|u|=1\) after reduction; in the forward direction a growing power of \(e\) remains in \(u\), and in the backward direction the growing numerator product, coprime to \(e\), must divide a fixed denominator. These cases cost \(O_c(\sqrt X)\). Hence the total count in either band is
+\[
+ O_c\!\left(\sqrt X(1+S)+\sqrt X(S+1)^2\frac{\log(2+S)}{\log X}\right).
+\]
+In particular this gives a power saving for \(|s|\le X^{1/4-\epsilon}\). It provides a quantitative count in those bands; the [two-hit method](factorial-polynomial-width-prime-gaps.md) covers wider rational bands with a weaker density-one error.
+
+## A general Gross–Koblitz anchor identity
+
+The phase mechanism is not specific to the small denominators. Fix coprime integers \(1\le j<d\), let \(p=dm+1\) be prime, and choose the \(p\)-adic embedding of the \(d\)-th roots of unity using the Teichmüller character \(\omega\). For the usual Gauss sum \(G=g(\omega^{-jm})\), set \(U_{p,j}=G^d/p^j\). It belongs to \(\mathbb Q(\zeta_d)\), since the automorphisms acting on the additive \(p\)-th roots multiply \(G\) by \(d\)-th roots of unity. By [Gross–Koblitz](https://annals.math.princeton.edu/1979/109-3/p06),
+\[
+ U_{p,j}=(-1)^{d+j}\Gamma_p(j/d)^d.
+\]
+Put \(n=jm+s\) with \(0\le n<p\) and with the transfer factors invertible at \(p\), including their values at zero when viewed as rational functions of \(p\). Let \(u/v\) be the rational target for \((jm)!\) obtained from \(n!\equiv-c\) by replacing those factors by their values at \(p=0\). At every actual square contact,
+\[
+ U_{p,j}(u/v)^d\equiv\pm\big(1+pj(H_n-W_p)\big)\pmod{p^2}.
+\]
+Indeed the gamma block ratio, or reflection followed by that ratio at \(1+jm\), gives \(\Gamma_p(j/d)\equiv\pm((jm)!)^{-1}[1+p(j/d)(H_{jm}-W_p)]\). Expanding the signed offset product to first order replaces \(H_{jm}\) by \(H_n\), since \(jm+i=(jp+di-j)/d\). This calculation proves the identity without a conjecture about the distribution of the phase.
+
+For \(j=1\) and even \(d\), \(U_{p,1}\) is integral and may be replaced modulo \(p^2\) at the chosen place by its integer trace from \(\mathbb Q(\zeta_d)\). In fact the Gauss exponent at the embedding indexed by \(t\in(\mathbb Z/d)^\times\) gives valuation \(t-1\) for the corresponding conjugate, by the same formula. All other \(t\) are odd and at least 3, and thus have valuation at least two. Away from \(p\) there is no denominator. The trace is at most \(\varphi(d)p^{d/2-1}\) in modulus. For larger \(j\), integrality and trace replacement should not be assumed in general.
