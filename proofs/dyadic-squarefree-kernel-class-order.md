@@ -9,6 +9,8 @@ Let \(M_m=2^{2m+2}+1=s_m^2D_m\) with \(D_m\) squarefree, and \(K_m=\mathbb Q(\sq
 \]
 In particular \(m\) divides the class number for all sufficiently late rows, without any assumption that \(M_m\) is squarefree.
 
+The eventual dyadic class order and fundamental unit also follow unconditionally, with the small exception specified, from the [exact dyadic class-order note](dyadic-class-order-certificates.md) (replace its index by \(m+1\)). The argument here is a shorter abc-based route that also gives the extensions to general \(A\) and the split-prime subgroup bound below.
+
 ## Squarefree-kernel input
 
 More generally let \(A\) range through any sequence of positive integers tending to infinity for which \(\log\operatorname{rad}(A)=o(\log A)\). Factor \(A^2\pm1=s^2D\) with \(D\) squarefree. The [checked rational abc theorem](https://github.com/openai/math/blob/0a7d702ba75d/lean/ComparatorChallenges/EffectiveABC.lean), with [independent verification](https://math.mit.edu/~drew/abc/), applied to the primitive identity between \(A^2\), \(1\), and \(A^2\pm1\), gives
