@@ -117,3 +117,27 @@ The same analytic argument gives a tradeoff between the factorial divisor and th
  \frac{\log D}{\log(n!)}=\alpha+(1-\alpha)\gamma+\rho+o(1).
 \]
 Each prime-power factor still has size \(X^{o(1)}\). Whenever the expression on the right without \(o(1)\) is below the fixed ultrasmooth exponent allowed by Mangerel, both opposite behaviors follow with these parameters (using shifts \(|c|\le\min(m,n/3)\)). In the nonsquarefree comparison, choose the exact-depth coefficient small enough that the logarithmic CRT modulus remains below \(\log L\). In particular one can match the true factorial valuations and growing precision of their normalized units all the way to a polynomial range \(p\le n^\gamma\), along with a growing depth of congruence at every \(p\le n\), without determining the fixed-shift squarefreeness behavior.
+
+
+## Exact factorial recurrence except at logarithmically many indices
+
+The opposite behavior can persist even if both comparison sequences satisfy $a_{n+1}=(n+1)a_n$ at all but $O(\log Y)$ indices $n\le Y$. They still lie in the interval $[n!,(1+2^{-n/4})n!]$ and agree with $n!$ modulo $p^2$ at every $p\le n$. One sequence has $a_n+c$ eventually squarefree for each fixed squarefree $|c|$; the other has infinitely many rows with a prime divisor at exact depth tending to infinity for each fixed nonzero $c$. The growing-depth congruences are preserved for primes **up to the start of the block**, not necessarily to its end.
+
+Partition the indices into geometric blocks $[N,E]$, $E=\lfloor4N/3\rfloor$, with the next block starting at $E+1$. Write $X=N!$, $P_j=(N+j)!/X$, $C=k=\lfloor\sqrt{\log N}\rfloor$, and put
+$$
+ D=\lfloor N/2\rfloor!\prod_{p\le N}p^k\prod_{N<p\le E}p,\qquad
+ a_{N+j}=P_j(X+Dt),\qquad 0\le t\le L=2^{-E/4}X/D .
+$$
+Then $L=X^{1/2-o(1)}$ and every such block obeys the exact recurrence internally. Relative proximity follows from the definition of $L$; the block has the common divisor $\lfloor N/2\rfloor!$. For $p\le N$ the agreement is modulo $p^k$. For $N<p\le n=N+j$, the extra factor $p\mid P_j$ combines with the factor in $D$ to give agreement modulo $p^2$. The intervals for different $n$ are disjoint and increasing.
+
+For the positive comparator first pre-sieve each entering prime $N<p\le E$ at its early rows $n<p$. For a fixed $|c|\le C$ only rows with $p\mid n!+c$ need protection. There are $O(N^{2/3})$ such rows: matching adjacent rows in a fibre with gap $h\le H$ give roots of the degree-$h$ polynomial $\prod_{i=1}^h(Z+i)-1$ modulo $p$, for a total of $O(H^2)$; larger gaps account for $O(N/H)$. Take $H$ of order $N^{1/3}$. At an early row with a hit modulo $p$, $v_p(P_jD)=1$ and the square test forbids exactly one residue of $t\bmod p$. The entire menu forbids at most $O(CN^{2/3})<p$ residues at this prime. Choose one surviving class for every entering prime and combine to $t=t_0+Qz$ by CRT, with $Q=\prod_{N<p\le E}p=\exp(O(N))$. There are $L'=L/Q+O(1)=X^{1/2-o(1)}$ available values of $z$.
+
+At each pair $(n,c)$ put $X_j=P_jX$, and let $b$ be the product of the primes $n<p\le E$ dividing $n!+c$. The CRT makes their depth exactly one. The normalized value $B=(a_n+c)/(|c|b)$ is a unit in its fixed residue class modulo $q=P_jDQ/(|c|b)$. Indeed, $q$ contains every prime at most $E$. At $p\le n$ dividing $c$, the factorial has strictly larger valuation than $c$ and the congruence preserves that valuation of the shift; at other $p\le n$ there is no first hit. At $n<p\le E$ removal of $b$ removes exactly the possible factors. Positivity of $B$ is automatic for large $N$.
+
+For $E<p\le Z_j=X_j^{1/3}$ the loss at each pair is at most $O(L'\sum_{p>E}p^{-2}+Z_j)$, since $q$ is prime to $p$. For larger $p$ write $B=d p^2\le Y_j=2X_j/(|c|b)$. For each $d\le Y_j/Z_j^2$, the congruence for $p^2$ is a unit class modulo $q$ and hence has at most $2^{\omega(q)+1}$ roots. Sum the count in these classes over $p\le\sqrt{Y_j/d}$ to bound this loss by
+$$
+ \exp(O(N/\log N))\bigl(Y_j/Z_j^2+Y_j/(qZ_j)\bigr).
+$$
+Use $X_j\le X^{4/3+o(1)}$, $Y_j/q=2X/(DQ)$, and $Z_j\le X^{4/9+o(1)}$. Over $O(NC)$ row–shift pairs all terms except the reciprocal-square main loss are power-saving relative to $L'$; for $Y_j/(qZ_j)$ use also $Z_j\ge X^{1/3}$. The reciprocal-square loss sums to $O(CL'/\log N)=o(L')$. A surviving $z$ yields squarefree $a_n+c$ for every squarefree $|c|\le C$. More generally the normalized value after removing $|c|$ is squarefree and prime to $c$ for this menu.
+
+For the negative comparator use the original $t$-interval. At $n=N$ assign distinct primes $p_c\in(E,2E]$ to all $0<|c|\le C$ and require $a_N+c\equiv p_c^r\bmod p_c^{r+1}$, $r=\lfloor\log N\rfloor$. They are coprime to $D$ and the joint CRT modulus has logarithm $O((\log N)^{5/2})=o(\log L)$. Every fixed shift is eventually covered at all block starts. There are only $O(\log Y)$ block boundaries up to $Y$. This recurrence-preserving comparator strengthens the limitations of local data, but it does not show either behavior for exact factorials. If consecutive divisibility holds eventually at *every* index in the same proximity interval, the ratio is an integer within $o(1)$ of $n+1$, so it is exactly $n+1$; proximity then forces the actual factorial sequence eventually.
