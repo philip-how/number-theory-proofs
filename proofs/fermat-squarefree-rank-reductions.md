@@ -328,3 +328,15 @@ The band construction of the valuation-one section also works for arbitrarily pr
  u=\operatorname{lcm}_{p\in\mathcal P} d_p\,\prod_{p\in\mathcal P}p^{e_p-1}.
 \]
 All \(d_p\) are odd and \(d_p<Y\), so no selected prime divides the lcm. Lifting the exponent gives \(v_p(2^{2^s u}+1)=e_p\) simultaneously at every selected prime. Also \(\log u=O_E(Y)\), by bounding the lcm by \(\operatorname{lcm}(1,\ldots,\lfloor Y\rfloor)\) and using the prime number theorem for the product. These exponents tend to infinity since their values have selected prime factors larger than \(Y\). Thus infinitely many rows in the same fixed dyadic color admit \(\gg_E\log n/\log\log n\) simultaneous selected factors, all of a prescribed exact depth or with mixed prescribed depths. This construction gives nonsquarefree rows when any chosen depth exceeds one; it does not produce wholly squarefree rows when all depths are one.
+
+
+## A counting-only sufficient condition for true Fermat numbers
+
+For \(k\ge1\), let \(W_k(Y)\) count base-2 Wieferich primes \(p\le Y\) with \(p\equiv1\bmod 2^k\). If
+\[
+ L_k^-=\liminf_{Y\to\infty}\frac{W_k(Y)}{\log\log Y},
+ \qquad L_k^+=\limsup_{Y\to\infty}\frac{W_k(Y)}{\log\log Y},
+\]
+then the upper asymptotic density of **squarefree actual Fermat numbers** by seed index is at least \(1-(\log2)L_k^-\); the lower asymptotic density is at least \(1-(\log2)L_k^+\). Negative lower bounds are of course vacuous. In particular, if \(\lim_{k\to\infty}L_k^+=0\), the actual Fermat numbers are squarefree on a density-one set of indices. This last hypothesis would follow, for example, from bounded total Wieferich mass on the \(\log\log Y\) scale and asymptotic equidistribution of that mass over every fixed odd \(2\)-adic progression. Neither of those two estimates is assumed true here.
+
+Indeed a repeated prime of \(F_s\) is Wieferich, is at most \(\sqrt{F_s}\), and has order \(2^{s+1}\), so it is \(1\bmod 2^k\) for every sufficiently large \(s\) at fixed \(k\). Distinct seeds are coprime. Consequently the number of nonsquarefree \(F_s\) with \(s\le S\) is at most \(W_k(\sqrt{F_S})+O_k(1)\). Since \(\log\log\sqrt{F_S}=S\log2+O(1)\), the limsup upper bound for bad density follows. To use the liminf at unrestricted real \(Y\), take the largest \(S\) with \(\sqrt{F_S}\le Y\); then again \(S=(\log\log Y)/\log2+O(1)\), giving the other inequality. In particular, the unconditioned-in-progression global criterion \(\liminf W_1(Y)/\log\log Y<1/\log2\) would already prove squarefree infinitude along the true Fermat seeds without abc. Existing order-distribution results for all primes do not give the needed progression estimate for the Wieferich subset.
