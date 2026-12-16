@@ -13,15 +13,15 @@ Suppose $p^2$ divides $A^n-1$ or $A^n+1$ at an ordinary prime $p$. Then $\operat
 In particular $n$ cannot be prime or the square of a prime when an ordinary witness occurs. On the almost-prime slice we must have $n=rp$ with distinct primes, and $d=r\mid p-1$, so $r<p$. Also $p\mid A^r\pm1$, hence $p\le A^r+1$. Discard $j\le\sqrt X$, a negligible set. Then $p\gg_M\sqrt X$, giving $r\gg_A\log X$.
 
 Put $L=X/(\log X)^2$. For $r\le L$ the necessary congruence $4M^2j^2+1\equiv r\bmod r^2$ has at most two residue classes of solutions: at a root modulo $r$ the derivative is nonzero, and $r\nmid2M$. The prime reciprocal-square tail gives
-$
+$$
  \sum_{c\log X\le r\le L,\ r\ {\rm prime}} O(X/r^2+1)
  \ll \frac{X}{\log X\log\log X}+\pi(L)=o(X/\log X).
-$
+$$
 For $r>L$, write $p=tr+1$. Then $t=O_M((\log X)^4)$ and
-$
+$$
  (2Mj)^2=tr^2+r-1,\qquad
  2Mj=\sqrt t\,r+\frac{1}{2\sqrt t}+O\!\left(\frac1{\sqrt t\,r}\right).
-$
+$$
 If $t$ is a square, $r-1$ is positive and smaller than the gap from $(\sqrt t\,r)^2$ to the next integer square, so there is no solution. If $t$ is nonsquare, two distinct solutions for the same $t$ have
 $|\sqrt t\,(r_1-r_2)-2M(j_1-j_2)|\ll1/(\sqrt t\,L)$. The product with the conjugate difference is a nonzero integer. Thus $|r_1-r_2|\gg L$. Since $r=O_M(X)$, there are $O_M((\log X)^2)$ choices per $t$, and $O_M((\log X)^6)$ altogether. Consequently the number of bad indices in the almost-prime slice is $o(X/\log X)$, even after a finite union over bases and signs.
 
