@@ -61,3 +61,17 @@ This estimate allows arbitrarily large \(p\), without a prime-counting endpoint 
 The remaining ordinary primes are \(p>\epsilon_M X\). For these \(p t_p>2X\) eventually since \(t_p\gg\log p\), and every selected \(r\) is thus the least positive square-hit exponent with \(r\le (2/\epsilon_M)p\). Each of those primes can again be assigned globally only once. The assumed relative upper density zero loses only \(o(X/\log X)\) squarefree rows in each block. Taking the small fractions above, for instance, to total less than half the progression's asymptotic count, the remaining \(\gg X/\log X\) rows are covered by globally distinct owners as asserted.
 
 For any actual square owner, the [checked effective abc estimate](plus-three-early-hit-density-criterion.md#ordinary-and-common-wieferich-witnesses) gives \(\log p\ll X/L_3(X)\) in this block. Choose dyadic \(X\) up to a sufficiently small constant times \(\log Y\,L_4(Y)\), so that all selected primes lie below \(Y\). The largest block gives the count in (2). At \(X=2^k\), each block contributes \(\gg1/k\) to the smaller-weight sum and \(\gg L_2(k)/k\) to the larger. Summing up to \(k\asymp\log\log Y\) gives the remaining bounds. For the elementary version apply \(\log p\ll X\) and sum up to \(X\asymp\log Y\).
+
+## A weaker reciprocal-order hypothesis for the count alone
+
+The logarithm in (1) can be dropped if one asks only for a power-scale count. Suppose
+\[
+ \sum_{p\in\mathcal W_1}\frac1{\varphi(v_p')}<\infty
+\]
+and squarefree rows still have upper relative prime density zero. For some fixed \(K\) the set \(\mathcal P_K\cup\mathcal W_1\) then has at least \((\log Y)^{1-o(1)}\) primes through \(Y\), even using only the elementary size bound for witnesses. The claims in (2) retain the stronger hypothesis.
+
+In fact, choose \(U,M\) as in the proof to control phases with \(T\le\sqrt X\) at a small fixed fraction of the progression. On the additional range
+\[
+ \sqrt X<T\le X^{1-1/B(X)}
+\]
+use Brun–Titchmarsh modulo \(MT\), where \(B(X)\to\infty\) can grow arbitrarily slowly. Choose it so that \(B(X)=o(\log X)\) and \(B(X)\sum_{t_p>\sqrt X,\,p\in\mathcal W_1}1/\varphi(v_p')=o(1)\), possible by convergence. The denominator \(\log(X/(MT))\) is then \(\gg\log X/B(X)\), and these additional phases cost \(o(X/\log X)\) rows. Each remaining unit-phase common-Wieferich prime covers at most \(O(1+X^{1/B(X)})=X^{o(1)}\) rows in the block by its relative period. Unlike the argument for (2), some such primes need not hit at their first positive phase, which explains the union with \(\mathcal W_1\). Ordinary and nonunit-phase owners have the unchanged one-hit bounds. Hence each block still needs \(X^{1-o(1)}\) distinct owners in the stated set. Take \(X\) a sufficiently small constant multiple of \(\log Y\), so that every owner of a block row lies below \(Y\).
