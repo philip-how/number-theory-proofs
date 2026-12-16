@@ -133,3 +133,20 @@ $$
  q_W+\left(\frac{s q_W}{r-1}+o(1)\right)\frac{Z^{1-r}}{\log Z}.
 $$
 Indeed, use $g$ excluding the local pattern classes $-W$. For all sufficiently large primes, these have size $s$ and their difference set has size at most $s^2$. If $x_p-y_p$ is outside that difference set, the two forbidden sets are disjoint, so the relative correlation loss is $s/(p^r-s)$; ignore the loss otherwise. Put $b_p$ equal to the probability that $x_p-y_p$ is in that difference set. Some translate of the difference set has $\nu_p$-mass at least $b_p$, by averaging its mass with a random center. Splitting entropy by membership in that translate gives $D_p\ge b_p\log(p^r/s^2)-\log2$, so $b_p\le D_p/(r\log p)+O_s(1/\log p)$. The same knapsack argument therefore applies with $s$ times the prime-tail weight. The upper construction is the same residue class; its good-shift density is the finite Euler product with factors $1-\nu_p(W)/p^r$. If the tuple is not admissible the good-shift density is zero.
+
+
+## The opposite finite extremum: all members squarefree
+
+For comparison, minimize the natural density of shifts making *every* member of an $r$-admissible finite set of size $M$ $r$-free. The infimum, allowing the set to vary without a height bound, is exactly
+$$
+ \mathcal P_r(M)
+ =\prod_{p^r\le M+1}p^{-r}
+   \prod_{p^r>M+1}(1-M/p^r).
+$$
+Indeed the density is the local product $\prod_p(1-\nu_p(A)/p^r)$; each represented count is at most $\min(M,p^r-1)$. For any finite prime cutoff containing the primes with $p^r\le M$, use CRT on the individual members of $A$ to achieve this maximum at each of those primes, choosing distinct positive representatives. Outside the cutoff admissibility is automatic since $p^r>M$. The matching finite product bounds the density from above for this construction; let the cutoff increase to prove the infimum.
+
+Writing $y=M^{1/r}$, this also gives
+$$
+ -\log\mathcal P_r(M)=ry+\left(\int_1^\infty-\log(1-u^{-r})\,du+o(1)\right)\frac{y}{\log y}.
+$$
+Indeed $r\vartheta((M+1)^{1/r})=ry+o(y/\log y)$, and prime quantification in the other product gives the integral by the prime number theorem. To handle its endpoint, the interval from $y$ to $y(1+(\log y)^{-3})$ has at most $O(y/(\log y)^3+1)$ integer bases, each contributing $O_r(\log y)$ since $p^r-M\ge1$ when it occurs in the second product. Beyond this interval partial summation with the quantitative prime number theorem handles the logarithmic singularity; equivalently first stop at $1+\epsilon$, bound the intervening scaled integral by $O_r(\epsilon(1+\lvert\log\epsilon\rvert))$, then let $\epsilon\downarrow0$. The infinite tail is integrable. Expanding the logarithm gives the constant $\sum_{\ell\ge1}1/(\ell(r\ell-1))$. For $r=2$ this is $2\log2$, so the second term is $(4\log2+o(1))\sqrt M/\log M$. There is no claim here about the first successful shift at bounded height.
