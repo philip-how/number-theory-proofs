@@ -1,0 +1,92 @@
+# Positive lower density of non-Pell-Wieferich primes
+
+*AI-assisted proof note. The argument is unconditional, adapts Bachmann’s determinant method, and does not claim priority or resolve a fixed-shift squarefreeness question.*
+
+Let \(P_0=0,P_1=1,P_{m+1}=2P_m+P_{m-1}\) be the Pell sequence. For an odd prime \(p\), put
+\[
+ Q_P(p)=P_{p-(2/p)}/p\bmod p.
+\]
+The lower relative natural density of primes with \(Q_P(p)\ne0\) is at least
+\[
+ \frac{33}{128}\left(\frac{18}{7}-\frac{11}{3}+2\log2\right)
+ =0.0750379435\ldots .
+\]
+More generally, if \(p=4Q_4+\varepsilon_4\), \(\varepsilon_4\in\{1,-1\}\), and \(\lambda=Q_4\bmod2\), the same lower bound holds for \((-1)^\lambda Q_P(p)\ne c\bmod p\) for each fixed rational \(c\). We ignore primes dividing its denominator. For the arithmetic input we use [Sun, *Five congruences for primes*, (1.1) and Corollary 1(a)](https://www.fq.math.ca/Scanned/40-4/sun.pdf), which gives
+\[
+  \sum_{p/4<t<p/2}(-1)^{t-1}/t \equiv -2Q_P(p)\pmod p .
+\]
+
+## 1. The matrix, including the endpoint parity
+
+Set \(\alpha=1/4,\ \beta=1/2\), and write
+\[
+ F_{a,j}(x)=\sum_{i=2-a,\,4-a,\ldots,a}|i-x|^{-j},
+ \quad J_j(a)=F_{a,j}(\beta)-F_{a,j}(\alpha).
+\]
+For \(1\le a,b\le n\) let \(K_{aa}=J_2(a)\). Off the diagonal set
+\[
+ K_{ab}=-2a\frac{\widehat J_1(a)-\widehat J_1(b)}{a^2-b^2},
+ \qquad \widehat J_1(a)=J_1(a)-4c\,\mathbf 1_{a\ \mathrm{odd}}.
+\]
+These are the same partial fractions as in [Bachmann, §2](https://arxiv.org/html/2612.09531v1), with new endpoints: \(E_a(t)=-2a/(t^2-a^2)\), \(O_b(t)=2t/(t^2-b^2)\); their product is \(-2a(O_a(t)-O_b(t))/(a^2-b^2)\) if \(a\ne b\) and \((t+a)^{-2}-(t-a)^{-2}\) on the diagonal. Normalize rows by \(-2a\) to obtain a symmetric matrix \(L\).
+
+Take \(S_p=\{t\in\mathbb Z:p/4<t<p/2,\ t\equiv\lambda\bmod2\}\). Call \(a<p/2\) safe if \(a\notin S_p\). For safe \(a,b\) with \(p>n\), the Gram entry \(\sum_{t\in S_p}E_a(t)O_b(t)\) is the entry of \(K\) with \(c=(-1)^\lambda Q_P(p)\). In fact, as in Bachmann’s interval summation, in each simple pole sum shift \(t\) to \(t+a\) or \(t-a\), compare to the unshifted interval on parity \(\lambda+a\), and collect the endpoint terms. At \(p/4\) put \(t=Q_4+\varepsilon_4 i\): the endpoint correction has \(i\equiv a\bmod 2\) and uses \(|i-1/4|\). At the upper endpoint write \(p=2Q_2+\varepsilon_2\) with \(Q_2\) even. If \(\lambda\) is odd the endpoint index has the opposite parity to \(a\); reflect \(i\mapsto1-i\) to restore the correct parity without changing \(|i-1/2|\). These shifts are valid also for safe \(a>p/4\), since then \(a\) has parity opposite to \(\lambda\), so the possibly negative shifted interval has odd parity and does not contain zero; its upper end is less than \(p\). The double pole diagonal has no unshifted contribution. If \(H_\sigma\) denotes the sum of \(1/t\) over the interval of parity \(\sigma\), the simple pole difference adds \(2(H_{\lambda+a}-H_{\lambda+b})\) to \(J_1(a)-J_1(b)\). Since \(H_1-H_0=-2Q_P(p)\), this is precisely the asserted correction.
+
+The real matrix \(L\) is nonsingular. Its same-parity principal blocks are unchanged by the shift \(c\). For
+\[
+ f_x(a)=\frac1{a+x}+\frac1{a+2-x}
+       =\frac{2(a+1)}{(a+1)^2-(1-x)^2}
+\]
+we have \(|f_\beta(a)-f_\alpha(a)|\le (4/5)(a+1)^{-3}\) for \(a\ge1\). Summing along a fixed parity gives \(|J_1(a)-J_1(b)|\le (3/5)(\min(a,b)+1)^{-2}\) for \(a,b\) of the same parity. The same-parity off-diagonal row sum in \(L\) is at most \(3/(8a)\): for \(b<a\) use \(|a^2-b^2|\ge2a\) and \(\sum_{b\ge1}(b+1)^{-2}\le1\); for \(b>a\) use \(|a^2-b^2|\ge(b-a)^2\), \(\sum_{j\ge1}(2j)^{-2}\le1/2\), and \((a+1)^2\ge4a\). On even indices \(J_2(a)\le J_2(2)<-4\); on odd indices \(J_2(a)\) decreases to \((\pi^2/4)(2-\sec^2(\pi/8))>1\). The decrease follows from the second-order endpoint increment, and the limit from the usual cosecant-square sum on the odd lattice. Thus the even principal block is positive definite and the odd one negative definite by symmetric strict diagonal dominance. Eliminating the former leaves a negative definite Schur complement.
+
+## 2. A two-parity \(2\)-adic determinant saving
+
+Put \(f=f_\beta-f_\alpha\), and expand \(f(2k)=\sum_{i\ge0}b_i k^i\). Because both endpoints have even denominators, the four reciprocals give \(v_2(b_i)\ge2i+1\). The Bernoulli first-difference construction is
+\[
+ S(k)=\sum_{i\ge0} b_i\,\frac{B_{i+1}(k)-B_{i+1}}{i+1}.
+\]
+For \(d\le i+1\) the coefficient of \(k^d\) in the \(i\)-th term has valuation at least \(2i-v_2(d)\), using \(v_2(B_j)\ge-1\) and the expression \(b_i\binom{i}{d-1}B_{i+1-d}/d\). Consequently \(T(a)=S(a/2)\) is a restricted power series on all of \(\mathbb Z_2\), with coefficient of \(a^d\) of valuation at least \(d-2-v_2(d)\) for \(d\ge1\). In particular the coefficients are bounded below. The first-difference identity \(T(a+2)-T(a)=f(a)\) holds analytically (it holds first on the even integers, and a restricted power series vanishing there is zero). Since \(f(-a-2)=-f(a)\), the same identity and the value at zero imply \(T(-a)=T(a)\), first on even integers and then analytically. Write \(T(a)=H(a^2)\).
+
+From the first differences, \(J_1(a)-T(a)\) is constant on each parity. The second-order difference is \(-f'(a)\), so \(J_2(a)+T'(a)\) is also constant on each parity. It is zero on the even parity by \(J_2(0)=0\). For the odd parity extend one step to \(a=-1\): the increment to \(a=1\) is twice \(J_2(1)\), so the values at \(\pm1\) are opposite, as are those of \(T'\). Hence \(J_2(a)=-T'(a)\) on both parities.
+
+In \(L\) the common part is the divided difference of \(H(X)\) at \(X=a^2,Y=b^2\), with \(H'(X)\) on the diagonal. It is a restricted bivariate series of coefficients bounded below. For opposite parities there is an extra constant divided by \(X-Y\). Use coordinates \(a^2\) on even nodes and \(a^2-1\) on odd nodes: all coordinates lie in \(4\mathbb Z_2\), and in a mixed block the inverse denominator expands geometrically about \(\pm1\) with integral coefficients. The divided-difference series still has bounded coefficients in these coordinates. Thus each of the four blocks is a convergent bounded-coefficient expansion in powers of its respective row and column node.
+
+Cauchy–Binet, first in the rows and then the columns, gives one squared-node Vandermonde factor from each parity on each side. More explicitly, use separate power features for the two parity groups. In every nonzero evaluation minor the numbers of selected features of each group equal the group size, and a determinant of distinct power columns is alternating in that group's nodes. The coefficient minors have valuation bounded below by \(-O_c(n)\), uniformly under truncation. If a parity group has size \(m=n/2+O(1)\), its Vandermonde valuation is \(2m^2+O(m\log m)\): the squared-node differences are \(4(i-j)(i+j)\) or \(4(i-j)(i+j-1)\), and each of the two last factors contributes \(m^2/2+O(m\log m)\) by counting residue coincidences at \(2^\ell\). Passing to the limit of truncations and restoring the row factors gives
+\[
+ v_2(\det K)\ \ge\ 2n^2-O_c(n\log n). \tag{1}
+\]
+
+## 3. Integer scalers and high-prime pivots
+
+Use a diagonal scaler on each side of \(K\), denoting the resulting integer matrix by \(A_n\). At \(p\le n\) use on every row and column the \(p\)-part of \(\operatorname{lcm}(1,\ldots,4n)\). This clears the diagonal square denominators and the off-diagonal products of two denominators, since \(-2a/(a^2-b^2)=-1/(a-b)-1/(a+b)\). A fixed additional multiplier handles the denominator of \(c\). The total logarithmic height cost below \(n\) is \(2n^2+o(n^2)\).
+
+For \(p>n\) a high index \(b>p/2\) has alias partner \(a=p-b\) in the matrix. Use the scales \(p,p\) if \(a\in S_p\), and \(1,p^2\) otherwise, in order \(a,b\). Also scale every unpaired low pole \(a\in S_p\) by \(p\); leave the other indices alone. These clear exactly the possible denominators: high diagonal poles of depth at most two, simple interval poles and the one factor \(p\) in the alias denominator. The repeated pair scales cost \(4(1-u/2)_+ n\log p+O(\log p)\) per prime, \(u=p/n\); unpaired low poles cost \((3u/4-1)_+ n\log p+O(\log p)\) for \(1<u<2\), or \((1-u/4)_+ n\log p+O(\log p)\) above 2. Their integrated cost is \(1+1/6+1/2=5/3\). Hadamard gives an upper logarithmic height \(O_c(n\log n)\) for the unscaled real determinant. By the prime number theorem and (1), the logarithmic budget left after removing the factor at 2 is therefore
+\[
+ (H_0+o(1)) n^2,\qquad H_0=\frac{11}{3}-2\log2. \tag{2}
+\]
+
+Here are the rank effects of the high-prime scalers. Put \(U=pJ_1\), \(V=p^2J_2\) at each node, reduced modulo \(p\); the fixed shift does not affect these leading atoms. At a low pole \(U=-4,V=-16\); at a safe low node both are zero. At a high node the \(d=2\) endpoint contributes \(2,4\). For \(d=4\), the signed magnitude-one pole is on parity \(\lambda\) and the magnitude-three pole on the opposite parity, entering respectively at \(p/4,3p/4\). Subtract these contributions from the \(d=2\) values. In particular \(U_b\in\{-2,2,2/3\}\), all nonzero at sufficiently large \(p\).
+
+- An alias pair with a safe partner, of scales \(1,p^2\), has nonzero off-diagonal pivot entries and high diagonal zero. The high row and column meet only the low partner, so the pivot’s inverse has low-low entry zero. Thus elimination adds no exterior correction.
+- If the low partner is a pole, the high partner has opposite parity and \(p/2<b<3p/4\), giving \(U_b=2,V_b=4\). The scales \(p,p\) yield the pivot \(\left(\begin{smallmatrix}-16&6\\-6&4\end{smallmatrix}\right)\) of determinant \(-28\). Its exterior rows at a safe node \(z\) are proportional to \(O_z(a)\), with coefficient vector \((4,2)\), and its exterior columns to \(E_z(a)\), with coefficient vector \((-4,2)\). Its elimination changes only the coefficient of the existing Gram summand at \(a\).
+- An unpaired low pole has diagonal \(-16\) and exterior row \(4O_z(a)\) and column \(-4E_z(a)\). Its correction removes exactly its original Gram summand.
+
+Different pole pivots do not couple after reduction; safe-partner pivots can be eliminated first. The number of Gram summands is \(p/8+O(1)\). If the signed Pell quotient equals \(c\), the normalized nullity bound is thus
+\[
+ w(u)=\big(1-u/8-2(1-u/2)_+\big)_+,\qquad u>1.
+\]
+For other primes the correction on the surviving safe block is supported on the mixed parity positions, of rank at most twice the size of the smaller parity group. That group consists of at most \(\min(1,u/4,u-1)n/2+O(1)\) nodes when this is needed. Accordingly an unconditional normalized nullity bound is
+\[
+ o(u)=\big(1-u/8-2(1-u/2)_+-\min(1,u/4,u-1)\big)_+.
+\]
+The two bounds count only valuations above \(n\), and are disjoint from (1).
+
+## 4. Density
+
+Since \(\int_1^\infty w(u)\,du=18/7\), (2) and the prime number theorem imply
+\[
+ \sum_{\substack{p\\(-1)^{\lambda(p)}Q_P(p)\ne c}}
+        v(p/n)\log p\ge(\Delta+o(1))n,\qquad
+ \Delta=18/7-H_0,\qquad v=w-o .
+\]
+With support \([8/7,8]\), \(v\) has successive pieces \(7u/8-1,\ u/4,\ 1-u/8\), at breakpoints \(8/7,8/5,8/3,8\). Sum the last inequality at even sizes approaching \((X/8)(3/11)^i\), first for a fixed finite number of sizes and then letting the number grow. For any argument at most two geometric terms are nonzero, and if two overlap they have sum at most \(2/3\): putting \(r=11/3\), \(v(ru)=1-ru/8\) in the overlap, and \(v(u)+v(ru)\) increases to \(2/3\) at \(u=8/5\), then decreases. Thus the total weight on each prime \(p\le X\) is at most \(2/3+o(1)\) for each fixed number of sizes. Since \(\log p\le\log X\), the liminf relative density is at least \(\Delta(1-3/11)^{-1}\cdot3/16=33\Delta/128\), as claimed.
