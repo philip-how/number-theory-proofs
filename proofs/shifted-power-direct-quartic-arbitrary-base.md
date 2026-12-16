@@ -58,3 +58,20 @@ Restrict the norm-one units to those whose valuation vector belongs to \(\mathca
 The absolute-log embedding needed for real logarithmic forms is injective modulo torsion on this relative group. Indeed if \(\theta\in M\) has relative norm one and \(|\theta|=1\) in the chosen embedding, complex conjugation \(\sigma\) gives \(\sigma\theta=\theta^{-1}\), while the relative norm gives \(\sigma\tau\theta=\theta^{-1}\). Thus \(\tau\theta=\theta\); also \(\rho\theta=\theta\). These two elements generate \(D_4\), so \(\theta=\pm1\). In particular positive algebraic numbers \(\theta\sigma(\theta)\) from a lattice basis are multiplicatively independent. Their degrees are bounded and their heights are at most twice those of the corresponding units.
 
 For a reduced basis of logarithmic heights \(H_i\), the product of heights is \(O_{q,c}(W)\) and the coordinates of \(\eta\) are \(O_{q,c}(n/H_i)\). For rank at most two, use [Laurent's normalized real two-logarithm bound](https://www.impan.pl/en/publishing-house/journals-and-series/acta-arithmetica/all/133/4/82485/linear-forms-in-two-logarithms-and-interpolation-determinants-ii), applied to the positive algebraic absolute squares, with normalized coefficient size \(O(n/(H_1H_2))\). Rank one or a sum of like signs uses the elementary height bound. The exponential closeness forces \(n\ll W\). For rank three the ordinary bounded-degree logarithm estimate gives \(n\ll W\log(2n)\). The class-number and genus bounds above now give the assertion.
+
+
+## Why rational coefficient tuning is a genus-one problem
+
+One cannot remove the varying parity kernel by a nonconstant rational parametrization at fixed \(n,Q,J\). Indeed if the square multiplier can be any \(a=t^2\), prescribing squareclass \(D_0\ne0\) asks for a point on
+\[
+ D_0 z^2=(Jt^2-Q^2)^2+4ct^2 .
+\]
+This is a genus-one curve: over \(\mathbb Q(\sqrt{D_0})\) replace \(z\) by \(z\sqrt{D_0}\), so it suffices to consider \(D_0=1\). Write \(N=q^n+c=JQ^2\) and
+\[
+ X=J(z-Jt^2+Q^2)/2,\qquad Z=Jt .
+\]
+The quartic equation becomes \((X-c)Z^2=X(N-X)\). Setting \(U=c-X,\ Y=(X-c)Z\) gives a birational map to
+\[
+ Y^2=U(U-c)(U+q^n).
+\]
+The three roots are distinct. In particular a nonconstant rational parametrization would give a nonconstant map from the projective line to a smooth genus-one curve, impossible by Riemann–Hurwitz. This reformulation is independent of the choice of the actual square owner \(Q\). It does **not** rule out isolated rational coefficients or provide a count of prime-square witnesses.
