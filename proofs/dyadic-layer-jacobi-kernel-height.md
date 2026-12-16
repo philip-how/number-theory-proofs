@@ -77,3 +77,25 @@ For \(u\) of fixed odd radical \(R\), use the result in every divisor layer \(d\
  \ \ge\ \tau(u)\bigl(2s\log2+\log u-O_R(1)\bigr).
 \]
 This restricts square divisors near the square root of the whole value on these rows. It does not remove the last, smaller Wieferich square witnesses.
+
+## Rough squarefree indices and the quadratic almost-prime slice
+
+For any fixed \(\eta>0\) and integer \(t\ge1\), consider odd squarefree \(u\le X\) with at most \(t\) prime factors, all at least \(X^\eta\). Apart from \(O_{\eta,t}(X^{1-\eta}(\log X)^t)\) exceptions,
+\[
+ \operatorname{sf}(\Phi_{2^{s+1}u}(2))\gg_t (2^s u)^2
+\]
+simultaneously for all \(s\ge0\). For the actual quadratic almost-prime parameters \(u=4M^2j^2+1\), \(j\le X\), on which \(u\) is prime or a product of two primes both tending uniformly to infinity, the exceptional count can be improved to \(O_M(\log X)\), provided the roughness cutoff tends to infinity. Bounded initial parameters may be omitted. This can be imposed on the [quadratic ordinary-square-free rows](quadratic-almost-prime-ordinary-squarefree-powers.md).
+
+To see this, put \(N=2^s u\). For large \(s\) the signature correlation is \(\prod_{d\mid u} f_3(dy/N)\). Replace each \(f_3\) by a bounded Fejér polynomial of fixed degree \(K\), with \(L^1\)-error sufficiently small in terms of \(t\). The projected unit samples, before deleting those divisible by primes of \(u\), are equally spaced grids of length at least \(N/(2d)\) at each factor. Choose a fixed \(S\) sufficiently large that for \(s\ge S\) even the shortest grid gives small error from the \(L^1\)-limit, and that \(K\sum_{d\mid u}d<N/2\). This is possible since \(u\) has a bounded number of divisors. The deleted nonunit proportion is \(O(t/X^\eta)\), or \(o(1)\) on the rough quadratic slice. For \(s<S\), choose \(m=1+2^{s+1}\), cancelling the seed's signature exactly by exponent periodicity. Use \(f_m\) for the remaining factors, with \(d<u\). Here all remaining grids grow with the smallest prime factor, and \(K\sum_{d\mid u,d<u}d<N/2\) eventually. At \(s=0\) the seed is constant and any fixed odd test multiplier, such as \(3\), works.
+
+In each case, the product's mean on the full grid is its constant Fourier term: the remaining frequencies cannot be nonzero multiples of the grid length. It equals the product of the nonzero individual means, unless a nontrivial relation
+\[
+ \sum_{d\mid u} k_d d=0,\qquad |k_d|\le K
+\]
+occurs (with absent factors assigned coefficient zero). The constants and cutoff can be chosen successively: first handle \(f_3\) and large \(s\), fixing \(S\), then choose the finitely many smaller-color approximations. The relation is a nonzero multiaffine polynomial in the prime factors of \(u\). In a dyadic box for these primes it has \(O_t\) times the volume divided by the smallest side integer zeros, by induction on the variables. There are \(O((\log X)^t)\) boxes and each relevant box has volume \(O_t(X)\) and smallest side \(\gg X^\eta\). This gives the first exceptional count. Outside it, the correlation is \(\gg_t N\) in magnitude, so (2) applies with a bounded number of factors and test multiplier from a fixed finite list.
+
+On the quadratic slice with \(u=rt\), the coefficient of \(rt\) in any relation must vanish when both prime factors grow, because \(rt\) dominates bounded multiples of \(r+t+1\). A remaining relation has the form \(a r+b t=c\) with bounded integers \(a,b,c\), and both \(a,b\ne0\) for large factors. Together with \(rt=4M^2j^2+1\) it implies
+\[
+ (2ar-c)^2+16abM^2j^2=c^2-4ab .
+\]
+For \(ab>0\) there are only bounded solutions. For \(ab<0\), the right side is positive and fixed, and this is a generalized Pell equation, or a finite factorization if the discriminant is a square. It gives \(O_M(\log X)\) solutions on summing the finitely many relations. The prime case was established earlier in the note.
