@@ -116,3 +116,13 @@ Then the exceptional pairs number \(O(y/(B^2\log y))\). For \(T^b+2k\) the split
 For the odd-only menu take \(L=\lfloor c\,y\log z/[B\log(2B)\log_2 y]\rfloor\), giving \(O(y/\log y)\) repairs. For an exceptional pair with odd \(b\), choose a fresh prime \(q\equiv2\bmod\operatorname{rad}(b)\); this makes the \(b\)-th power map bijective modulo \(q\). To make these primes fresh and larger than \(L\), choose a common auxiliary prime \(J>2L+2y\) of comparable size and prescribe distinct \(q\)-residues in \((L,J)\bmod J\). There are enough such residues, all are nonzero, and \(J\) is coprime to \(\operatorname{rad}(b)\). Linnik yields these \(q\)'s with \(\log q=O(\log y)\), so the repairs again cost \(O(y)\). The case \(b=1\) has no condition from \(\operatorname{rad}(b)\).
 
 In both cases choose \(r\) by the reduced CRT class and auxiliary prime as before, so \(\log r\asymp y\). The target \(2r^b k+1\) is larger than every forcing prime, since their logarithms are \(O(B^2\log y)=o(y)\). The displayed choices of \(L\) imply the two stated windows after absorbing the smaller iterated logarithms into \((\log_2 r)^\epsilon\). These are simultaneous primitive-layer cutoffs; the lowest order layer still limits the unconditional cutoff for the whole term.
+
+### Entire normalized limbs, with no restriction on the seed level
+
+The primitive-factor conclusions are equivalently square-prefix conclusions for the full normalized quotients
+\[
+ \frac{2^{2^s r^b}+1}{2^{2^s r^{b-1}}+1}
+ \quad(s\ge0),\qquad
+ \frac{2^{r^b}-1}{2^{r^{b-1}}-1}.
+\]
+For each constructed pair \((r,b)\), these quotients have **no squared prime through the cutoff at scale \(r^b\)**, simultaneously for every \(s\), even if \(s\) grows. Indeed every prime in a lower layer has unchanged valuation when passing to the next layer, except possibly \(r\) itself. If \(r\) already divides the denominator, LTE increments its valuation by exactly one, so it is harmless in the quotient. Any other prime in the quotient has the new exact order and belongs to the excluded progression. This does not show that the denominator is squarefree or that the quotient has no larger prime squares.
