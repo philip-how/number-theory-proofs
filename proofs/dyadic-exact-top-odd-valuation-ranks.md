@@ -1,0 +1,56 @@
+# Many exact-top odd-valuation primes in dyadic powers
+
+*Research note, 16 December 2026. AI-assisted derivation; no priority claim. This result is about valuation parity, not squarefree infinitude.*
+
+**Theorem.** For every \(\epsilon>0\) and all sufficiently large \(X\), uniformly for every \(s\ge0\), there are
+\[
+\gg_\epsilon \frac{X}{(\log\log X)^{4+\epsilon}}
+\]
+odd squarefree \(d\in(X/2,X]\) such that \(2^{2^s d}+1\) has a prime \(p\) of odd valuation and exact order \(\operatorname{ord}_p(2)=2^{s+1}d\). The qualifying \(d\) can depend on \(s\). Such a prime is absent from every other \(2^{2^s u}+1\) for odd \(u\le X\), and from every plus value of a different dyadic color. Thus the corresponding rational squareclasses are independent, even in the presence of all the other plus values in this range.
+
+For \(s=0,1\) an elementary residue modulo 8 already gives a positive density of qualifying ranks; the significance is the uniformity in **all** \(s\), and the composite ranks. The analogous prime-rank existence for almost every odd prime \(d\), simultaneously for every \(s\), follows from [Ljunggren's negative-base square theorem, p. 18](https://msleziak.com/temp/Ljunggren.pdf#page=2) and the imprimitive estimate below.
+
+## 1. A small modulus with only high-order components
+
+Put \(B=\log\log X\) and fix \(A>4\). There is a prime \(\ell\in[B^A,2B^A]\) with \(\ell\equiv3\bmod4\) and \(m=(\ell-1)/2\) having no prime divisor \(\le B\). Here is the standard sieve argument. Set \(Y=B^A\) and take primes \(\ell\in[Y,2Y]\) in the class \(3\bmod4\). For each odd squarefree \(b\) the condition \(b\mid(\ell-1)/2\) is a single reduced class modulo \(4b\). The local sieve density is \(1/\varphi(b)\), of dimension one. Bombieri–Vinogradov gives a sum of remainder terms \(O(Y/\log^K Y)\), with \(K\) as large as needed, up to \(D=Y^{1/2}/\log^{K'}Y\). Since \(\log D/\log B>2\) by a fixed margin, the lower linear sieve gives \(\gg_A Y/(\log Y\log B)\) survivors. See [Bombieri, *Le grand crible*](https://www.numdam.org/item/AST_1987__18__1_0.pdf) for Bombieri–Vinogradov, and [Iwaniec, *Rosser's sieve*](https://www.impan.pl/shop/publication/transaction/download/product/102606) for the lower linear sieve.
+
+As in the [odd-valuation layer proof](dyadic-odd-valuation-primitive-layers.md), choose \(q\mid 2^\ell-1\) with \((3/q)=-1\), and let \(F\) be the quadratic nonresidue bit for \(1+2^a\bmod q\) on \(G=(\mathbf Z/\ell\mathbf Z)^\times/\{\pm1\}\). The group has odd order \(m\), and \(F\) is nonconstant since \(F(1)=1\), \(F(3)=0\). Choose a nontrivial translation character with nonzero component of \(F\), of order \(e_0\mid m\). Then \(e_0>B\). A reduced residue class is *usable* if it is outside this character's kernel, so the proportion of usable classes is \(\rho=1-1/e_0\).
+
+## 2. Choose the last prime after choosing the small factors
+
+Let \(z\) run over squarefree products of usable odd primes at most \(X^{1/16}\), with \(z\le X^{1/4}\). On the chosen nontrivial component the vector
+\[
+V_z=\prod_{r\mid z\ {\rm prime}}(I+T_r)F
+\]
+is still nonzero. In particular \(V_z\) is nonconstant. For the given \(s\), let \(a=2^s\) in \(G\) and choose \(b\in G\) with \(V_z(ab)\ne V_z(a)\). Pick a prime
+\[
+P\in(X/(2z),X/z]
+\]
+in one reduced class representing \(b\). The last class need **not** be usable. By Siegel–Walfisz there are \(\gg X/(z\ell\log X)\) such primes uniformly in \(z,b\); here the lower endpoint is at least \(X^{3/4}/2\) and \(\ell\) is a fixed power of \(\log\log X\). Then \(d=zP\) is odd and squarefree, and
+\[
+((I+T_P)V_z)(a)=1.
+\]
+By the cyclotomic character identity, \(\Phi_{2d}(2^{2^s})\) is a nonresidue modulo \(q\), hence nonsquare. Distinct pairs \((z,P)\) give distinct \(d\), since \(P\) is its unique largest prime.
+
+To bound the number of pairs, fix \(K>0\) and let \(T=\exp(\ell^{1/K})\). For \(t\ge T\) the condition \(\ell\le(\log t)^K\) allows Siegel–Walfisz. Partial summation over the usable classes gives
+\[
+\sum_{\substack{T<p\le X^{1/16}\\p\ {\rm usable}}}\frac1p
+\ge \rho\log\log X-K^{-1}\log\ell-O_K(1).
+\]
+Indeed the main term is \(\rho(\log\log(X^{1/16})-\log\log T)\), and summing the per-class exponentially small errors over at most \(\ell\) classes gives a bounded error, tending to zero as \(\ell\to\infty\). For the Euler-product weight \(\prod_{p\le X^{1/16},\,p\ {\rm usable},\,p>2}(1+1/p)\), normalize the weights \(1/z\) to a probability. The mean of \(\log z\) is \(\sum_p(\log p)/(p+1)\le(1/16+o(1))\log X\), so at least half the weight lies at \(z\le X^{1/4}\). As \(\sum_p 1/p^2<\infty\), this truncated weight is
+\[
+\gg_K (\log X)^\rho\ell^{-1/K}.
+\]
+Summing the last-prime counts therefore gives \(\gg_{A,K} X(\log X)^{-1/e_0}\ell^{-1-1/K}\) candidate ranks. The factor \((\log X)^{-1/e_0}\) is bounded below by an absolute positive constant since \(e_0>B\). Choose \(A>4\) and then \(K\) so that \(A(1+1/K)<4+\epsilon\).
+
+## 3. Remove the imprimitive possibilities
+
+Write \(H(p)=\operatorname{ord}_p(2)=2^j d_p\) with \(d_p\) odd, allowing \(j=0\). For \(Q\ge3\),
+\[
+\sum_{p>Q}\frac1{p d_p}\ll Q^{-1/2}(\log Q)^2.
+\]
+For fixed \(H\), the primes divide \(2^H-1\), are \(1\bmod H\), and number \(O(H)\). If \(H\le\sqrt Q\), the group contributes \(O(H/(Qd_p))\); summing first in \(d_p\) then \(j\) gives \(O(Q^{-1/2}\log Q)\). If \(H>\sqrt Q\), summing over the possible quotients in \(p=1+kH\) gives \(O(\log(2H)/(H d_p))\) for the group. Sum over \(d_p>\sqrt Q/2^j\) for \(2^j\le\sqrt Q\), then over all \(d_p\) for \(2^j>\sqrt Q\), to obtain the asserted bound.
+
+If a prime occurs imprimitive in \(\Phi_{2d}(2^{2^s})\) with \(d\) squarefree, then \(d=p d_p\) and \(p>\sqrt{2d}>\sqrt X\). There are at most \(X\sum_{p>\sqrt X}1/(p d_p)=O(X^{3/4}\log^2 X)\) such integers \(d\le X\), uniformly in the color. This is negligible. On each surviving nonsquare layer one prime has odd valuation, and it is primitive. Its valuation in the layer is its valuation in \(2^{2^s d}+1\); it cannot divide the rank \(d\) since \(p>2d\). At the same color the rank divisibility criterion shows that \(p\) can occur only on odd multiples of \(d\). There are no other such rows in the range, and the exact 2-part of its order prevents a hit in a different color.
+
+For the elementary low-color assertion, at \(s=0,1\) and odd squarefree \(d>1\) only the \(e=1\) factor in the cyclotomic product can differ from 1 modulo 8. The resulting residues for \(s=0\) are 3, and those for \(s=1\) are 5. The same argument at \(s=0\) gives \(\Phi_d(2)\equiv7\bmod8\) for the minus sign. Consequently, for a positive proportion of odd squarefree \(d\in(X/2,X]\), the plus and minus values at exponent \(d\) both have private odd-valuation coordinates across **both** signs at every exponent up to \(X\). In the minus case the coordinate has odd order \(d\); in the plus case it has order \(2d>X\), so it cannot hit a minus value in this range.
