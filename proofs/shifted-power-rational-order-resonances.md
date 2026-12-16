@@ -6,7 +6,7 @@ Fix integers \(A\ge2\) and \(c\) with \(|c|>1\) and \((A,c)=1\). For \(p\nmid Ac
 \[
  h=bn-at,\qquad 1\le b\le B,\quad |h|\le H,\quad (a,b)=1 .
 \]
-The bound is uniform in the index \((p-1)/t\); we make no claim about phases outside these strips.
+The bound is uniform in the index \((p-1)/t\). Compare the [earlier rational corridor estimates](shifted-power-rational-order-corridors.md), which include tests on the full lifted order. Here the strip is imposed on the *tame* order even for an actual square hit; the large-gcd refinement and the exact second digit address the remaining lift. We make no claim about phases outside these strips.
 
 ## Actual candidate primes
 
