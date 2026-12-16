@@ -77,3 +77,20 @@ $$
 E_{ab}=2D_j\big(m_j^2-Qm_i^2-bm_jY_j+aQm_iY_i\big).
 $$
 With $i,j\in[M,M+H]$ this has $\log|E_{ab}|\le\frac12 W+\frac32 H\log(2N)+O_{\kappa,\lambda}(\log N)$. Thus each quadrant has log mass at most $\frac14W+\frac34H\log(2N)+O_{\kappa,\lambda}(\log N)$. As before the off-diagonal absolute inner product is at most $(3H\log(2N)+O_{\kappa,\lambda}(\log N))/W$, strictly below a fixed fraction of the 2-coordinate weight when the window constant is small. The Gram argument gives $O_{\kappa,\lambda}(\log N)$ representatives per window. Restoring bounded multiplicities proves the extension.
+
+
+## Arbitrary fixed polynomial width
+
+For every fixed $K>0$ and every $\epsilon>0$, the number of square pairs in $N\le n\le2N$ with $0<|A|\le N^K$ is $O_{K,\epsilon}(N^\epsilon)$. This wider assertion uses the quadratic large sieve instead of requiring Burgess to remove every nonsquare shift.
+
+Write $A=Dm^2$ with $D$ signed squarefree. The same local argument forces $D\equiv1\bmod8$ and $\chi_D(p)=1$ for $p\le\delta_K N$. Put $X=N^K$ and choose a fixed integer $r>K$. Products of $r$ distinct primes in $[X^{1/r}/2,X^{1/r}]$ give $\gg_K X/(\log X)^r$ odd squarefree test integers at most $X$, all of whose prime factors are below $\delta_K N$ for large $N$. Every candidate $D$ gives a character sum on these tests equal to their full count. Applying the [quadratic large sieve of Heath-Brown](https://doi.org/10.1007/BF01388532), with both ranges at most $X$, shows that the number of candidate $D$ is $O_{K,\eta}(N^\eta)$ for every $\eta>0$. To see the exponent directly, if the number of tests is $S$, the total squared sums are $O_\nu(X^{1+\nu}S)$ while each candidate contributes $S^2$. Signed fundamental $D\equiv1\bmod8$ causes no change, by quadratic reciprocity. The class $D=1$ is also allowed.
+
+It remains to bound labels for a **single** such $D$. The case $D=1$ is the preceding quadratic argument restricted to $A=m^2$, where there is no restriction on the fixed exponent $K$ once the shifts are squares. Otherwise work in $F=\mathbb Q(\sqrt D)$. On a short window use the same factorial exponents, but retain only primes split in $F$ and let $W$ be the sum of their log masses. The omitted mass is $O_K(\log N)$ if there is any label in the window: at an inert prime $p$ the equation $Y^2=n!+Dm^2$ implies $e_p\le 2v_p(m)$, since otherwise $D$ would be a residue. At a ramified prime $e_p\le2v_p(m)+1$ by parity of valuations. Prime 2 is split since $D\equiv1\bmod8$.
+
+At each split prime select one of the two places, and choose the sign $a_p$ for which $Y-a_p m\sqrt D$ is divisible there to exponent at least $[e_p-v_p(2m)]_+$. This follows by factoring $Y^2-Dm^2=n!$ and using the difference of the two factors. For two labels put $Q=j!/i!$ and
+$$
+E_{ab}=(Y_j-bm_j\sqrt D)^2-Q(Y_i-am_i\sqrt D)^2 .
+$$
+For the agreeing-sign primes use $\mathrm N_{F/\mathbb Q}(E_{++})$: the class $++$ contributes at the selected place and $--$ at its conjugate. For the disagreeing primes use $\mathrm N_{F/\mathbb Q}(E_{+-})$. The log mass lost to $v_p(2m)$ is $O_K(\log N)$. Each conjugate of $E_{ab}$ has logarithmic size at most $W/2+(3/2)H\log(2N)+O_K(\log N)$ by expanding the squares as above. Hence each of the agreeing and disagreeing log masses is at most $W/2+(3/2)H\log(2N)+O_K(\log N)$.
+
+The norm does not vanish after keeping one representative per normalized label $n!/A$. Indeed, if $E_{ab}=0$ then $\sqrt Q\in F$. If it is rational, comparison of rational and $\sqrt D$ coefficients forces $Y_j=\sqrt Q\,Y_i$ and $m_j^2=Qm_i^2$, making the labels equivalent. Otherwise $\sqrt Q$ is a rational multiple of $\sqrt D$ (necessarily $D>0$); comparing the rational coefficients would imply $Y_j=\sqrt Q\,|m_i\sqrt D|$, much too small, since $\log Q=O(N)$ in the short window while $\log Y_j\asymp N\log N$. Thus the Gram argument still applies with the dominant split coordinate at 2. It gives $O_K((\log N)^2)$ labels per class, including bounded multiplicities. Summing the $O_{K,\eta}(N^\eta)$ classes and absorbing the logarithms proves the result.
