@@ -134,3 +134,30 @@ The capped condition has Frobenius density at least the Haar lower bound \(0.535
 Choose such a nonnegative smooth \(f\le W\) with integral arbitrarily close to \(\int W\), where \(W=w-o\) is the determinant weight. This is possible since \(W\) is nonnegative and piecewise affine with fixed compact support away from zero. For \(X\) greater than a sufficiently large absolute multiple of \(\log^2(2c)\), the error is an arbitrarily small fixed fraction of \(X\), so this controls the capped subgroup contribution from below with the required precision.
 
 The loss from capped to true subgroup membership is independent of \(c\). It is contained in the union of primes for which \(I_2(p)\) has a prime factor \(>B\) and primes \(p\equiv1\bmod\ell^{L+1}\) for some \(\ell\le B\). Under the full Dedekind hypothesis the four-range estimate in §4 may use \(\epsilon\) as close to \(1/2\) as desired, so its uncapped-tail loss can be made arbitrarily small on each fixed scaled interval, by choosing \(B,L\) large and the interval scale above a fixed threshold. The same step approximation works for this loss. The original weighted threshold \(0.532899\) in §2 is strictly below \(0.53521\). Choose the total errors smaller than their difference. Combining with the ordinary-prime estimate gives positive logarithmically weighted mass from ordinary primes in the true subgroup set, uniformly once \(X\) exceeds the displayed bound times an absolute constant. Lifting to every prime-power depth then works exactly as in §2.
+
+
+## 6. Many prime squares in the same term
+
+The recurrence can be made simultaneous. Fix a positive integer \(c\) and a bound \(E\ge1\). For every \(k\) and every list \(1\le e_1,\ldots,e_k\le E\), there is an arithmetic progression on which \(k\) distinct primes occur in \(2^n+c\) to exactly the prescribed valuations. Quantitatively, there are arbitrarily large exponents \(n\) with \(\gg_{c,E}\log\log n\) such prescribed prime factors, including all at exact valuation two if desired. This uses the checked Dedekind ERH input above; it makes no assertion that the other factors are squarefree.
+
+Start with the positive-lower-density set of ordinary primes \(p\) with \(-c\in\langle2\bmod p\rangle\). Put \(d_p=\operatorname{ord}_p(2)\). We may retain a positive-lower-density subset \(\mathcal P\) on which \((p-1)/d_p\le T\) for some fixed \(T\). Indeed, the one-base tail estimate of §4 under the full Dedekind hypothesis makes the upper density of primes having a large prime factor of the residual index arbitrarily small. For the finitely many small primes \(\ell\), large powers \(\ell^{L+1}\) in that index force \(p\equiv1\bmod\ell^{L+1}\), whose densities again tend to zero. What remains has bounded residual index.
+
+Choose \(Y\) large and \(X=\exp(\sqrt Y)\); take the primes of \(\mathcal P\) in \([Y,X]\). Choose an exponent uniformly modulo the least common multiple of their \(d_p\). The first-depth hit for \(p\) occupies one class modulo \(d_p\). Consequently the mean number of first-depth hits is
+\[
+ \sum_{p\in\mathcal P\cap[Y,X]}\frac1{d_p}
+ \ \ge\ \sum_{p\in\mathcal P\cap[Y,X]}\frac1p
+ \ \gg_c\ \log\log X-\log\log Y
+ \ \gg_c\log Y,
+\]
+by partial summation of the lower-density bound.
+
+Among the first-depth hits, mark a conflict for \(p<q\) if \(p\mid d_q\). A pair of first-depth classes has intersection probability at most \(\gcd(d_p,d_q)/(d_pd_q)\), including the possibility of an empty intersection. Use
+\(\gcd(d_p,d_q)=\sum_{h\mid d_p,\,h\mid d_q}\varphi(h)\) and \(d_p\gg_T p,\ d_q\gg_T q\). If \(h\mid d_p\), then \(p\nmid h\); the conflict forces \(q\equiv1\bmod ph\). Summing reciprocals over even all integers in this progression up to \(X\) gives at most \((1+\log X)/(ph)\). Thus the expected number of conflicts is at most
+\[
+ O_T\!\left((1+\log X)\sum_{p\ge Y}\frac{\tau(d_p)}{p^2}\right)=o(1),
+\]
+by the usual divisor bound and \(\log X=\sqrt Y\). Here the divisor sum may be bounded using \(d_p\le p\). Averaging the number of hits minus the number of conflicts, there is a residue with \(\gg_c\log Y\) hits left after deleting one endpoint of each conflict. In particular it supplies a pairwise nonconflicting pool of \(k\asymp_c\log Y\) distinct primes.
+
+Let \(L_*\) be the least common multiple of the \(d_p\) of this selected pool, and take a positive representative \(n_0\) of their common first-depth class modulo \(L_*\). None of the selected primes divides \(L_*\): conflicts from smaller to larger primes were removed, and a larger prime cannot divide the order of a smaller one. For each selected \(p\), \(2^{L_*}\) has principal-unit depth exactly one by ordinariness and \(p\nmid L_*\). Therefore on \(n=n_0+L_*t\) the exact valuation \(e_p\) can be imposed by a single choice of \(t\bmod p^{e_p}\): the class giving depth at least \(e_p\) has one lift giving the next depth, and we choose a different lift. The Chinese remainder theorem over the distinct primes gives the progression.
+
+A representative may be taken at most \(2 L_*\prod p^{e_p}\), with \(\log n\ll_E k\log X\). Hence \(\log\log n\le(1/2+o(1))\log Y\). Also \(n\to\infty\) because a prime at least \(Y\) divides its value. This gives the quantitative bound. The same reasoning covers the affine sequences of §3 after omitting primes dividing their fixed coefficients.
