@@ -115,3 +115,73 @@ for p in ps:
     upper *= Fraction(p**3-1-p, p**3-1)
 assert upper < Fraction(55030, 100000)
 ~~~
+
+## Refinement from the first twenty forbidden classes
+
+The same proof gives positive lower density at **\(c=1.616\)**. The saving comes from large primes whose first-level hit class is entirely contained in one of the 20 forbidden progressions computed above. It is a saving on the endpoint count, not control above the endpoint.
+
+For a congruence \(n\equiv s\bmod m\), a supporting prime with \(m\mid d_p\) and first-level discrete logarithm congruent to \(s\bmod m\) cannot cause a hit on a surviving row. For any finite collection of such congruences their simultaneous implication is impossible if the residues are CRT-incompatible, or is the single condition \(L\mid d_p,\ \log_2(-3)\equiv t\bmod L\) for their CRT combination \(t\bmod L\). These conditions make sense in the formal Galois model as well. Each is the union of finite Frobenius conditions by enumerating the valuations of \(p-1\) at primes dividing \(L\). Thus an unconditional upper density for usable primes is the formal supporting mass minus the formal union mass: approximate support by its decreasing finite supersets, and removals by their increasing finite subsets. No assertion about the actual lower density of any infinite Frobenius filter is needed.
+
+Here is the probability calculation for a combined pair \(t\bmod L\). Write \(j=v_q(p-1)\), and let \(x,y\) be the local logs of \(2,-3\bmod q^j\). Conditional on the cyclotomic coordinate, they are uniform and independent except for their parities at 2, which are prescribed by the quadratic characters of 2 and \(-3\). One way to see the independence is to work over the full cyclotomic field \(\mathbb Q(\mu_\infty)\). A rational \(2^u(-3)^v\) can have an \(n\)-th root in that field only if \(n/\gcd(n,u,v)\le2\). Indeed after multiplication by a root of unity its positive real root has degree \(n/\gcd(n,u,v)\): the denominators of its two rational valuations at 2 and 3 each divide the local degrees (all conjugates have the same valuation at the corresponding prime), so their least common multiple divides the total degree. If its degree exceeds 2 it has a nonreal conjugate and cannot generate a real subfield of an abelian extension. Square roots already lie in the cyclotomic field. Kummer theory now gives the full product of choices with the stated two parity restrictions. The log description follows by applying Frobenius to \(q^j\)-th roots: the ratios are the reductions of \(2^{(p-1)/q^j}\) and \((-3)^{(p-1)/q^j}\), and a simultaneous choice of log generator does not change \(y\equiv tx\).
+
+At odd \(q\) with \(k=v_q(L)>0\), write \(h=v_q(x)\) capped at \(j\). We require \(j\ge h+k\) and \(y\equiv tx\bmod q^{h+k}\). Summing the conditional probability \((1-1/q)q^{-h}q^{-h-k}\) with the cyclotomic weight \(q^{-j}\) for \(j\ge h+k\) gives the factor
+\[
+ D_q(k)=\frac{q^{3-2k}}{q^3-1}.
+\]
+At other odd primes the ordinary supporting factor is \(s_q=1-q/(q^3-1)\), except that \(q=3\) must be fused with 2 as explained below.
+
+Write \(Q_0,Q_1\) for the 2-adic conditional masses when \(y\) is even or odd. For \(k=v_2(L)=0\), summing the support condition gives \(Q_0=103/112,\ Q_1=1/2\). For \(k>0\), the part with \(x\) odd has mass \(w=1/2\) if \(k=1\), \(w=1/8\) if \(k=2\), and zero otherwise; it contributes exactly when \(y\) matches the parity of \(t\). This follows because \(x\) is odd on half the \(j=1\) classes, all the \(j=2\) classes, and none of the \(j\ge3\) classes. The part \(h\ge1\) is possible only if \(y\) is even. For \(k>0\) its mass is
+\[
+ \sum_{h\ge1}2^{1-k-2h}\sum_{j\ge\max(3,h+k)}2^{-j}
+ =\begin{cases}9/112&k=1,\\2^{2-2k}/7&k\ge2.\end{cases}
+\]
+For \(k=0\) the preceding ordinary value \(Q_0\) includes mass \(1/2\) from \(x\) odd, \(1/4\) from \(j=1,x\) even, and from \(j\ge3\) the mass \(\sum_{j\ge3}2^{-j}(2/3+4^{1-j}/3)\). When \(y\) is odd only the odd-\(x\) mass is possible for support. Finally \(y\) is even exactly when \(p\equiv1\bmod3\). The combined factor at 2 and 3 is therefore \(\frac12Q_1+\frac5{13}Q_0\) if \(3\nmid L\), since \(1/2\) is the \(v_3(p-1)=0\) part of the 3-adic mass \(23/26\). If \(3\mid L\) it is \(D_3(v_3(L))Q_0\).
+
+These factors also independently give the full supporting mass \(\delta\) by taking \(L=1\). For the 20 forbidden classes the formal union mass is \(S\,w_*\) with \(w_*>0.008942495235\), certified below by exact inclusion–exclusion (529 CRT-compatible nonempty subsets). Consequently the usable-prime upper density is at most \((879/920-w_*)S\). The already verified finite Euler product gives \(S<0.57597\), and
+\[
+ 1.616(879/920-0.008942495235)0.57597<0.88127.
+\]
+The endpoint argument then proves the refinement.
+
+~~~python
+def deletion_ratio(L, t):
+    e = {}
+    a = L
+    for q in ps:
+        if q*q > a:
+            break
+        while a % q == 0:
+            e[q] = e.get(q, 0)+1
+            a //= q
+    if a > 1:
+        e[a] = 1
+    def gate(q, k):
+        return Fraction(q, (q**3-1)*q**(2*k-2))
+    k = e.pop(2, 0)
+    j = e.pop(3, 0)
+    if k == 0:
+        Q0, Q1 = Fraction(103,112), Fraction(1,2)
+    else:
+        w = {1:Fraction(1,2), 2:Fraction(1,8)}.get(k, 0)
+        z = Fraction(9,112) if k == 1 else Fraction(1,7 * 2**(2*k-2))
+        Q0, Q1 = z+(w if t%2 == 0 else 0), w if t%2 == 1 else 0
+    result = (gate(3,j)*Q0 if j else Q1/2+Fraction(5,13)*Q0)*Fraction(7*26,5*23)
+    for q, k in e.items():
+        result *= gate(q,k)*Fraction(q**3-1,q**3-q-1)
+    return result
+
+def removed(i, a, m):
+    z = Fraction()
+    for j in range(i, len(classes)):
+        b, k = classes[j]
+        g = gcd(m, k)
+        if (b-a) % g:
+            continue
+        L = m*k//g
+        u = 0 if k == g else ((b-a)//g * pow(m//g, -1, k//g)) % (k//g)
+        t = (a+m*u) % L
+        z += deletion_ratio(L,t) - removed(j+1,t,L)
+    return z
+assert (removed(0,0,1)*10**12).__floor__() == 8942495235
+assert upper*Fraction(920,879) < Fraction(57597,100000)
+~~~
