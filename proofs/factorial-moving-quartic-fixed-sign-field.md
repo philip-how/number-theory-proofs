@@ -44,3 +44,17 @@ At an unramified 3-cycle prime, \(g_\pm\) has no root modulo the prime, so \(\el
  \log |x-u|\ \ge\ (0.32\cdot 7/8+o(1))n\log n.
 \]
 The two boundary terms in the prime partial summation are bounded and \(\sum_{\ell\le n}\log \ell=O(n)\), so neither affects the main coefficient. But \(x=bp\) is within a polynomial distance of \(bp_0\), giving \(\log |x-u|=(1/4+o(1))n\log n\). The two bounds are incompatible. This proves the claimed uniform exclusion.
+
+## An annulus with a genuinely growing quotient digit
+
+There is also an effective \(\kappa_0>0\) for the following fixed numerator and shift. For any fixed \(0<\kappa<\kappa_0\), every prime \(q\) with \(n^\kappa\le q\le2n^\kappa\) has this property: no integer \(p\) with
+\[
+ \frac{q^3}{8}\le \left|p-\left(\frac{n!}{q^3}\right)^{1/4}\right|\le\frac{q^3}{2}
+\]
+satisfies \(p^2\mid n!+3\) and \((n!+3)/p^2\equiv 2q^4\bmod p\). Here both the denominator \(q^3\) and the signed digit \(2q^4\) grow as powers of \(n\).
+
+Use \(a=1,\ b=q^3,\ r=2q^4\) in the quartic. Its coefficients are small powers of \(n\), \(f(0)<0\), and \(|B|\) lies between \((1/2+o(1))q^6\) and \((2+o(1))q^6\). Thus the no-linear-factor argument still applies for small enough \(\kappa\). A linear root has \(u^2\mid 3q^9\); for large \(q\) this gives \(u=\pm q^j\) with \(0\le j\le4\). Its necessary line is
+\[
+ B=3q^9/u^3-2q^7/u-u .
+\]
+The magnitude is of order \(q^9\) at \(j=0\) and at most \(O(q^5)\) for \(j\ge2\). Hence only \(u=\pm q\) remains. Its cubic cofactor is \(X^3\pm q^6X^2+3q^7X\pm3q^8\); the plus version at \(q,-q\) takes values \(q^3+7q^8,q^8-q^3\), checking irreducibility by the same root menu. Direct substitution gives discriminant \(-3q^{16}(9-q^5)^2\), again with fixed sign field \(\mathbb Q(\sqrt{-3})\). The uniform three-cycle argument on the same interval applies with \(\kappa_0\) small, and gives the identical contradiction.
