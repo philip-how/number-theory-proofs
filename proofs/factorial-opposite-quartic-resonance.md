@@ -82,3 +82,28 @@ $$
 Logarithmic factors can be included in $P^\epsilon$; here $\sum_{d\le D}g(d)\ll D^\epsilon$. If $\beta=\log N/\log P\ge 13/14+\tau$ for fixed $\tau>0$, take $D=P^\nu,\ H=P^{1-\beta+\nu}$ with $\nu>0$ sufficiently small in terms of $\tau$, then $\epsilon$ smaller still. All four terms are $o(N/\log P)$, uniformly in that range. Apply the dimension-one upper-bound linear sieve with level $D$ and $z=D^{1/4}$ to the moduli. Its coefficients have absolute value at most one, and $\prod_{\ell<z}(1-g(\ell))\ll1/\log z$ by Mertens in the splitting classes. Every prime modulus in the dyad survives this sieve, so the total of such prime-root pairs is $O_\tau(N/\log P)$.
 
 For the first bound sum over $O_A(\log\log N)$ prime dyads per row dyad. For the second use a fixed $\tau$ valid for all $\eta\le0.04$ and sum over $O(\eta\log N+1)$ prime dyads. Finally sum the row dyads, discarding very small rows at $o(X)$ cost. The argument bounds the occurrence of a large prime in $Q(n)$ in these specific near-linear ranges; it does not count how often either factorial is congruent to a predetermined $c$ at the larger primes.
+
+
+## Fixed-shift mirror restrictions
+
+For a prime \(p>n+4\) dividing \(Q(n)\), the other root is represented by \(n'=p-5-n\) in the same range, when both rows are positive. Wilson reflection of \((n+4)!\), and \(P_4(n)\equiv-1\bmod p\), give
+\[
+ n!\,n'!\equiv(-1)^n\pmod p .
+\]
+Thus if both roots carry the fixed-shift opposite resonance, with \(n!+c,\ (n+4)!-c\) at the first and \(n'!+d,\ (n'+4)!-d\) at the second, where \(c,d>0\) are fixed, then \(cd\equiv(-1)^n\bmod p\). For \(p>cd+1\) this is impossible except \(c=d=1\) and \(n\) even. In particular for fixed \(c>1\), and excluding finitely many primes, the fixed-\(c\) opposite-pair incidence is a matching: at most one such prime per row, and at most one such row per prime.
+
+Even in the remaining signed unit case there is an exact second-digit test. At a root of \(Q\), the identity \(P_4+1=Q^2\) gives \(H_{n+4}-H_n=P_4'(n)/P_4(n)=0\bmod p\). If \(n!\equiv-1\bmod p^2\), then \((n+4)!\equiv1\bmod p^2\), and Wilson reflection gives
+\[
+ n'!\equiv(-1)^{n+1}\{1+p(H_n-W_p)\}\pmod{p^2}.
+\]
+Thus the compatible mirror prime is exact-once unless \(H_n=W_p\bmod p\), when it is squared too. This imposes a real extra digit but no unconditional rarity of that digit is asserted here.
+
+There is a useful integer parameterization of the mirrored locations. Let \(k=Q(n)/p\) and \(h=n-k\), so \(h\ge0\) since \(p\ge n+5\) and \(Q(n)<(n+1)(n+5)\). The identity
+\[
+ Q(n)=(n-h)(n+h+5)+Q(h)
+\]
+shows that \(\ell=Q(h)/k\) is an integer and
+\[
+ n=h+k,\qquad n'=h+\ell,\qquad p=2h+k+\ell+5,\qquad k\ell=Q(h).
+\]
+Conversely any factor pair \(k\ell=Q(h)\) with this \(p\) prime yields the two roots. In particular \(h\ge\sqrt p-O(1)\) by \(k+\ell\le1+Q(h)\), and \(h\le p/4+O(1)\) by the arithmetic-geometric mean inequality. This identifies the complementary positions, not either fixed factorial value there.
