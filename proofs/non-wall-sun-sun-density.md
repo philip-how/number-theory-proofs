@@ -1,6 +1,6 @@
 # A positive lower density of non-Wall–Sun–Sun primes
 
-*AI-assisted proof note. [Nishibuchi’s preprint](https://arxiv.org/abs/2612.24870) proved unconditional infinitude first. This note uses its one-matrix construction and adds rank and determinant refinements to get a quantitative bound. The result is not a squarefree-infinitude statement.*
+*AI-assisted proof note. [Nishibuchi’s preprint](https://arxiv.org/abs/2612.24870) proved unconditional infinitude. This note uses its one-matrix construction and adds rank and determinant refinements to get a quantitative bound. The result is not a squarefree-infinitude statement.*
 
 Let \(F_m\) be the Fibonacci sequence. For \(p>5\) write \(Q_F(p)=F_{p-(p/5)}/p\bmod p\); the Wall–Sun–Sun condition is \(Q_F(p)=0\). The lower relative natural density of primes with \(Q_F(p)\ne0\) is at least
 \[
