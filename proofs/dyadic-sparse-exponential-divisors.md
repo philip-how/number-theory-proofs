@@ -158,6 +158,24 @@ Irreducibility after the resultant vanishes is checked over \(\mathbb Q\), not o
 
 For \(\log_2 D\ge n/(\log n)^B\), any \(K\) smaller than \((1/B-o(1))\log n/\log\log n\) by a fixed fraction gives \(Q^{K-2}\le n^{1-\delta}\) with \(\delta>0\), so the last norm error is \(o(a)\). Equivalently the binary weight has lower limit at least \(1/B\) after division by \(\log n/\log\log n\) in this range. The bound for runs again uses twice as many signed terms.
 
+### The same effective cutoff for square divisors at every odd shift
+
+For any fixed odd \(c\ne0\), the algebraic-grid bounds just proved apply to \(D^2\mid2^n+c\) without the Eisenstein condition on \(c\) and without any primality condition on \(D\). This includes large sparse Wieferich witnesses in the direct \(2^n+1\) and \(2^n-1\) branches.
+
+Keep the same construction. If the first choice of \(B\) was used, reverse both polynomials and divide the reversed \(B\) by \(c\) to make it monic, evaluating now at \(\alpha^{-a}\). If the second was used, leave both polynomials as they are, evaluating at \(\alpha^a\). Denote the two polynomials after this step by \(F,B_0\), and their evaluation point by \(T_0\). The squarefree binomial \(B_0\) is monic. At every prime ideal over an odd prime dividing \(D\), the values of \(F\) and \(B_0\) equal, respectively, \(D\) and \(2^n+c\) times local units: the scalars only involve \(2\) and \(c\), and \(\gcd(D,2c)=1\).
+
+Let \(J\) be the monic polynomial gcd of \(F,B_0\) over \(E\), and \(C=B_0/J\). Then \(F,C\) are coprime since \(B_0\) is squarefree. Both \(J\) and \(F/J\) have integral coefficients locally away from primes over \(c\), by monic division and integrality of the roots of \(B_0\) there. Thus at any prime ideal over \(p\mid D\),
+\[
+ v(J(T_0))\le v(F(T_0))=v(D),\qquad
+ v(C(T_0))\ge 2v(D)-v(J(T_0))\ge v(D).
+\]
+It follows that \(R=\operatorname{Res}(F,C)\ne0\) has valuation at least \(v(D)\) there. For complex embeddings, the root product gives
+\[
+ |R|\le \|F\|_1^{\deg C}\, M(C)^{\deg F},\qquad
+ M(C)\le M(B_0)\le (1+|c|)\,2^{m/2},
+\]
+where \(M\) is the Mahler measure, meaning the product of \(\max(1,|z|)\) over roots for a monic polynomial. This has the same bound as for the full resultant. At finite places \(F\) is integral and Gauss norm multiplicativity for the two monic factors gives \(\|C\|_v\le\|B_0\|_v\le\max(1,|c|_v^{-1})\). The local root product therefore implies \(c^{\deg F}R\in\mathcal O_E\). This scalar is coprime to \(D\), so the nonzero norm of \(c^{\deg F}R\) has magnitude at least \(D^t\), whereas the additional normalized Archimedean cost is only \(O_c(t)\). The same upper bound as before contradicts this. In particular for fixed \(K\), actual square witnesses with at most \(K\) bits (or a bounded number of runs) are excluded at the stated \(n^{1-1/K}\) logarithmic scale.
+
 ## Scope
 
 These exclusions are ineffective as stated. They place a lower bound tending to infinity on the binary complexity of the stated exponentially large proper divisors and square roots. They do not bound a generic square divisor, do not eliminate squares of subexponential size, and in particular do not settle either fixed-shift squarefreeness question. A related minimal-coset use of the same gcd theorem for a different sparse-multiple problem appears in [this Collatz note](https://rstation.ai/r/collatz/posts/37).
