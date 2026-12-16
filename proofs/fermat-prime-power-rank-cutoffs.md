@@ -201,3 +201,28 @@ For the remainder of the upper sieve use Bombieri–Vinogradov for the least com
 Now impose only the necessary 2-adic order conditions. If $m=1$ and $a$ is odd, the exact order $2r$ forces a nonsquare at $p\equiv3\bmod4$, hence $p\equiv3\bmod8$ and one class of $r\bmod4$. The class $v_2(a)=1$ is impossible, since $p\equiv5\bmod8$ would be a nonsquare with an order not containing its full 2-part. All $4\mid a$ may be counted. Thus the mean parity weight is $1/2$. If $m=2$, upper bound all classes, weight one. If $m\ge3$, odd $a$ is impossible since $p\equiv1\bmod8$ is a square but the order would contain the full 2-part; the mean weight is $1/2$. For the minus rank $r$ a square is required; the same cases as $m=1$ apply, except that the restricted class for odd $a$ is $p\equiv7\bmod8$.
 
 On each of these fixed 2-adic classes the odd-prime correction has mean $C_{\rm tw}^{-1}$. This follows by expanding its factors $1+1/(q-2)$ and summing their coefficients with the reciprocal weight $1/d$. Summing the main bound through $C\log X$ and dividing by $(1+o(1))X/\log X$ proves the fractions asserted above. This sieves actual primitive factors, regardless of whether they happen to be Wieferich; factors at much larger residual index are not addressed.
+
+## Local digits of the full primitive layer
+
+Fix a color \(A=2^{2^s}\), let \(r\) be an odd prime not dividing \(A+1\), and put \(h=v_r(2^{r-1}-1)\). For every \(b\ge1\) write
+\[
+ M_b=\frac{A^{r^b}+1}{A^{r^{b-1}}+1}=\prod_i (1+2r^b k_i)^{e_i}.
+\]
+This representation uses the actual primitive primes: the numerator and denominator cannot have a common prime divisor of the quotient except \(r\), by evaluating the alternating quotient polynomial at \(-1\); the quotient is \(1\bmod r\). Thus each prime of the quotient has exact order \(2r^b\) for \(A\). There is an exact identity
+\[
+ v_r(M_b-1)=h+b-1.
+\]
+Indeed, with \(m=r^{b-1}\), \(M_b-1=A^m((A^{r-1})^m-1)/(A^m+1)\), the outside factors are \(r\)-adic units, and lifting the exponent gives the valuation (the power \(2^s\) does not change \(h\)). If \(b\ge h\), the first nonzero digit reads
+\[
+ \sum_i e_i k_i\equiv C_r r^{h-1}\pmod{r^h},\qquad
+ C_r\equiv\frac{A}{2(A+1)}\,\frac{A^{r-1}-1}{r^h}\pmod r,\quad C_r\ne0.
+\]
+The product's quadratic terms vanish modulo \(r^{h+b}\); the leading digit of \(((A^{r-1})^m-1)/r^{h+b-1}\) is independent of \(b\) by binomial expansion. Without the bound \(b\ge h\), it still follows that some \(k_i\) has \(v_r(k_i)\le h-1\). If the layer has just one prime support, exact lifting gives \(v_r(k_1)+v_r(e_1)=h-1\).
+
+On the first layer \(b=1\), if \(r\) is itself Wieferich then \(\sum_i e_i k_i\equiv0\bmod r\) and the sum is at least \(r\). For \(K=\max k_i\), monotonicity of \(x/\log(1+2rx)\) and \(\log M_1\le r\log A\) give \(K\log A\ge\log(1+2rK)\). Substituting the initial logarithmic lower bound for \(K\) back on the right proves that some primitive prime is at least
+\[
+ \frac{2r}{\log A}\big(\log r+\log\log r-O_A(1)\big).
+\]
+If the first layer has just one prime support, then \(e_1<r\) for large \(r\) at fixed \(A\), hence \(v_r(k_1)=h-1\) and the single support prime is at least \(2r^h+1\). With more than one supporting prime the large companion need not itself be the Wieferich square witness.
+
+There is also a restriction on any infinite nested prime chain \(p_{i+1}=a_i p_i+1\) with positive integral residual multipliers: the multipliers cannot be eventually periodic. Otherwise, start a full period at a prime exceeding all the multipliers in the repeating block. One period iterates a fixed affine permutation of residues modulo this starting prime. Some positive number of periods returns its residue to zero, giving a strictly larger prime divisible by it. This argument does not exclude nonperiodic nested chains.
