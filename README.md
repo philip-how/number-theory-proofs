@@ -4,7 +4,7 @@ Proofs, LaTeX sources, and Lean formalizations collected in December 2026.
 
 ## Selected results
 
-- **Squares near factorials.** An unconditional polylogarithmic count simultaneously over all shifts up to `N^K` for any fixed `K<4√e`. The independent proof uses no abc. The single-shift Brocard count also follows from earlier work of Yi Yu; the proof note links separate classification results. [Proof](proofs/factorial-squares-polylogarithmic-count.md)
+- **Squares near factorials.** An unconditional polylogarithmic count simultaneously over all shifts up to `N^K` for any fixed `K<4√e`. The same note gives a superpolynomial range with few exceptions via zero density. The independent proof uses no abc. The single-shift Brocard count also follows from earlier work of Yi Yu; the proof note links separate classification results. [Proof](proofs/factorial-squares-polylogarithmic-count.md)
 - **Harmonic power sums modulo a prime.** Every block of `N` values takes at least a constant times `N^(6/11)` distinct residues, for every fixed power. This proves Garaev, Luca and Shparlinski’s Conjecture 8. [Reconstructed proof](proofs/harmonic-power-sums.pdf)
 - **Erdős #393.** For every sufficiently large `n`, the minimum span in a distinct-factor factorization of `n!` is at least `n − log₂ n − O(log log n)`, using classical abc. The same bound holds on a density-one set without abc. [Pointwise proof](proofs/erdos-393-pointwise.pdf) · [Lean formalization](formal/Erdos393/BUILDING.md) · [Density-one proof](proofs/erdos-393-factorial-spans.pdf)
 - **Base-3 non-Wieferich primes.** An unconditional lower relative density of **at least 1.983%**. A rectangular determinant and exact height bound establish infinitude for base 3. [Proof](proofs/non-wieferich-density-base3.md)
@@ -16,10 +16,14 @@ Proofs, LaTeX sources, and Lean formalizations collected in December 2026.
 - **Pointwise square-divisor bounds for shifted powers.** For every fixed nonzero shift of a prime power, the parity kernel is at least a constant times `n²/(log n)²`, uniformly in the prime base. This rules out square divisors close to the full square root. [Proof](proofs/shifted-powers-pointwise-square-kernel.md)
 - **Sharp squarefree translation threshold.** Both directions of the `exp(Θ(√j))` growth threshold for property Q, checked in Lean. This does not settle the remaining fixed-shift cases of Erdős #1102. [Proof](proofs/squarefree-threshold.pdf) · [Lean](formal/SquarefreeThreshold/)
 
+- **Exact finite square-divisor patterns in factorials.** One squarefree shift can realize any binary pattern on `K` consecutive factorials, with exactly one squared prime of valuation two at each designated bad row. The shift may depend on the block. [Proof](proofs/factorial-prescribed-square-patterns.md)
+
 ## Proof index
 
 | Result | What it proves | Files |
 | --- | --- | --- |
+| All-size dyadic rank exclusions | Covering congruences exclude specified residual classes at every scale on many rows that already avoid all ordinary squares. | [Proof note](proofs/dyadic-sierpinski-square-witness-cones.md) |
+| Uniqueness of near-endpoint factorial square hits | A single prime has at most one square witness among the stated short endpoint corridor and any fixed menu of shifts. | [Proof note](proofs/factorial-endpoint-wilson-reconstruction.md) |
 | Bounded square relations in `2^n+3` | The Subspace Theorem excludes fixed-length relations across a full dyadic-size interval; includes a Gaussian limit for completely multiplicative random signs. | [Proof note](proofs/plus-three-bounded-square-relations.md) |
 | Square parts of individual dyadic layers | Jacobi correlations and character completion give quadratic kernel lower bounds for prime-power and rough almost-prime ranks. | [Proof note](proofs/dyadic-layer-jacobi-kernel-height.md) |
 | Exact factorial square gates at rational anchors | Classifies the lower third, determines actual square-depth tests at thirds, quarters and sixths, and excludes most reflected double-square configurations. | [Proof note](proofs/factorial-jacobi-anchor-square-gates.md) |
