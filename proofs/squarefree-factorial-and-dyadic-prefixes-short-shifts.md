@@ -92,3 +92,24 @@ For each specified bad row \(n\), choose a distinct prime \(p_n\in[P,2P]\) with 
 \(\prod_{i=\min(m,n)+1}^{\max(m,n)}i-1\), a nonzero integer with logarithmic size \(O(H\log H)\). There are \(O(H)\) excluded primes in \([P,2P]\) per good row and \(O(H^2)\) per bad row. The prime number theorem supplies enough primes when \(K\) is large. Impose \(c\equiv-n!\bmod p_n^2\) for each bad row, with \(M=\prod p_n^2\). These classes do not conflict with good rows or with squarefreeness of \(c\) at the witness primes.
 
 Run (4) in the imposed progression for the remaining small primes: the main term is now \(X\mathfrak S_{H,Y}/M\), with the same endpoint bound, omitting witness primes and using only forbidden residues from good rows and \(T_0=0\). With \(Y=H^2\), in each critical block used for (2) the contribution of \(Y<p<h/U\) is at most \(h/(M Y\log Y)+O(h/U)\), by CRT since \(p\nmid M\). For \(p\ge h/U\) simply use Pandey's unweighted bound. Thus the summed large-prime loss is \(O(HX/(M Y\log Y)+HX^{1-\rho})\). Taking \(\delta\) sufficiently small ensures \(M\le X^{\rho/2}\), so all errors are negligible against \(X/(M(\log H)^2)\). For fixed \(H\) and arbitrary \(B\), the same argument as \(X\to\infty\) gives a positive density in the single imposed progression, since then \(M\) is fixed and the tail over primes is summable. The full pattern set has a natural density for fixed \(H\): truncate the tests for each good or bad row to finitely many primes and bound the discarded tail by a union bound and \(\sum_{p>Y}p^{-2}\), letting the interval endpoint tend to infinity before \(Y\). This is finite-pattern flexibility, not an infinite pattern for one ordinary integer \(c\).
+
+
+## Mixed patterns at any fixed exponent above the explicit threshold
+
+Fix \(\gamma>1/5-2/90935\), and impose \(X\ge N^\gamma\) with \(N=\max_j T_j\). The finite-pattern construction works at this exponent for factorials with \(B\le\delta_\gamma H\) and for powers of two with \(B\le\delta_\gamma H/\log H\), where \(\delta_\gamma>0\) is sufficiently small. In either case the prescribed pattern occurs in a fixed progression modulo \(M=\exp(O(B\log H))\) on
+\[
+ (1+o(1))\frac{X}{M}\,\mathfrak S_{\mathrm{good},M}
+\]
+shifts in \([X,2X]\); the product is the singular series for \(c\) and the good rows, omitting the primes dividing \(M\). At witness primes the enforced unit class is compatible with all the good rows. For powers of two choose the distinct witness primes in \([P,2P]\), \(P\asymp H^2\log H\), avoiding prime divisors of \(\prod_{d\le H}(2^d-1)\); this excludes only \(O(H^2)\) primes there. Then different dyadic rows have different residues at those primes.
+
+The useful one-row sieve estimate is uniform in the cutoff \(Y_b\). In an interval of length \(X\), the number avoiding \(p^2\) for all \(p\le Y_b\) is at most
+\[
+ X\prod_{p\le Y_b}(1-p^{-2})+O(X^{2/3}). \tag{6}
+\]
+For clarity, apply the squared Selberg upper weight with support on squarefree \(d\le R=X^{1/3}\) composed of tested primes, where \(g(d)=1/d^2\) is the intersection density and \(h(d)=\prod_{p\mid d}(p^2-1)\) is its diagonal parameter. Set \(G=\sum_{d\le R}1/h(d)\) over the support. The minimizing weight has diagonal coordinates \(u_d=\mu(d)/(G h(d))\) and \(\lambda_d g(d)=\sum_{d\mid k}\mu(k/d)u_k\). Thus \(\lambda_1=1\) and \(|\lambda_d|\le d^2/h(d)\le\zeta(2)\). The endpoint error is \(O(R^2)\), since each combined modulus squares to one residue condition. The main term is \(X/G\); the unrestricted product for \(G\) has tail \(O(1/R)\) because \(1/h(d)\ll1/d^2\). This proves (6).
+
+Take \(Y_b=X^{1/4}\) and first sieve in the prescribed progression only through \(Y_0\), with \(Y_0=H^2\) for factorials and \(Y_0=\exp(K\sqrt H)\) for powers of two. The Bonferroni main term and endpoint errors in (4) are unchanged except for the main length \(X/M\) and omission of witness primes. For \(Y_0<p\le Y_b\), CRT in the progression bounds the sum of failures, over all good rows and \(c\) itself, by
+\[
+ O\!\left(\frac{HX}{M Y_0\log Y_0}+H\pi(Y_b)\right).
+\]
+For \(p>Y_b\), restrict to candidates that already pass every prime through \(Y_b\). In each one-row window subtract the lower squarefree count from the formalized theorem from the upper bound (6). The number of escaped failures, even ignoring the progression, is \(O(X/(Y_b\log Y_b)+X^{1-\rho'})\) for a \(\rho'>0\) depending on the fixed exponent \(\gamma\). All these errors are negligible relative to the progression main term as long as \(M\le X^\mu\) for some sufficiently small fixed \(\mu>0\). The stated bounds on \(B\) ensure this, since \(\log M=O(B\log H)\), and \(\log X\) is at least of order \(H\log H\) or \(H\) for the respective lists.
