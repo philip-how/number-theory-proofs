@@ -130,3 +130,41 @@ The bounds \(0\le R_2\le R_1\le1\) are uniform for all integers \(q\ge1\). If \(
  A^2-2D=m+2R_1+R_1^2-2R_2\ge m>0 .
 \]
 Thus the normalized modulus is \(1+O(1/B)\) but never exactly one for sufficiently large \(B\). Taking logarithms in (6) at a maximum-modulus root gives a nonzero form in \(\log \rho,\log 2,\log(|c|b_m)\), of size \(O(1/B)\), with the only varying height \(O_e(\log k)\) because \(q=O(k)\). Matveev gives the same contradiction as at depth two. For \(e=2\), the conclusion agrees with the square bound for \(p=P(B)\).
+
+## Uniformity for slowly growing polynomial coefficients
+
+The higher-depth statement for \(p=P(2^k)\) remains uniform for varying monic integral \(P=P_k\) of the same degree \(d\), \(A_0\ne0\), \(\rho=\rho(P)>1\), if the coefficient bound \(M\ge2\) satisfies \(\log M=o(k/(\log k)^2)\). Here \(d,e,c,\varepsilon\) are fixed. Indeed, among monic integral polynomials of fixed degree with all roots of modulus at most \(2\) there are only finitely many coefficient vectors. Thus \(\rho>1\) is bounded away from one in fixed degree, and \(q=O_d(k)\).
+
+For the uniform remainder bound, use the generating series \((I-zC)^{-1}\) for the powers of the companion matrix \(C\) of \(P^e\). The coefficients of its adjugate numerator are \(M^{O_{d,e}(1)}\). The coefficient of degree \(h\) of the inverse determinant is bounded in modulus by \(\binom{h+de-1}{de-1}\rho^h\), by expanding the \(de\) factors \((1-\lambda z)^{-1}\) with multiplicity. Consequently the remainder of \(T^q\) modulo \(P^e\) has coefficients \(O_{d,e}(M^{O_{d,e}(1)}(q+1)^{de}\rho^q)\). All the later fixed-degree reductions and multiplications in the carry ladder also cost at most \(M^{O_{d,e}(1)}=B^{o(1)}\) per step, by ordinary division by a monic polynomial. There are only \(e\) stages, so the original power slack absorbs the losses. Also \(P(B)\asymp B^d\) uniformly.
+
+The final logarithmic form is still nonzero, uniformly. For a root \(\lambda\) of maximal modulus we have \(\rho\le1+M\). If \(\Re\lambda\ne0\), the nonzero algebraic integer \(\lambda+\bar\lambda\) has degree at most \(d^2\) and all its conjugates have absolute value at most \(2(1+M)\). Its nonzero norm gives \(|\Re\lambda|\gg_d M^{-d^2}\). Thus the linear term in the expansion of the squared modulus dominates the \(O_{d,e}(M^2/B^2)\) error. If \(\lambda\) is purely imaginary, the positive quadratic term dominates as before. The degree of \(\rho\) is bounded by \(2d^2\) and its logarithmic height by \(O_d(\log M)\). Matveev now gives a lower bound \(\exp(-O_{d,e,c}(\log M(\log k)^2))=\exp(-o(k))\), contradicting the upper bound \(O_{d,e}(M/B)\).
+
+## The cyclotomic edge case
+
+If \(P=\Phi_h\) is cyclotomic of degree \(d\ge2\), the fixed-shift conclusion for large factors is simpler and can be stronger. Take \(p\mid\Phi_h(B)\) with \(p\gg B^{d-1+\sigma}\), \(0<\sigma\le1\). Then \(2^{hk}\equiv1\bmod p\), so to test mere divisibility by \(p\) reduce \(n\bmod hk\). In this finite block range the ordinary or signed remainder uses only a bounded set of indices \(q\), and each \(R_q\) is a fixed polynomial of degree at most \(d-1\).
+
+If the ordinary remainder \(r\le \sigma k/2\), the integer \(2^r R_q(B)+c\) is \(o(p)\) and hence must vanish for a hit. Otherwise use negative remainder; \(R_{q+1}(B)+c2^{k-r}=o(p)\) and must vanish. In either case a nonconstant remainder grows at least as fast as \(B\), so cannot satisfy the equality (in negative remainder \(2^{k-r}\le B^{1-\sigma/2}\)). A constant remainder must be \(1\) or \(-1\), by evaluating at a complex root of unity. Hence no odd prime divisor \(p\) from this range can divide **any** \(2^n+c\) unless \(|c|\) is a power of two.
+
+In the latter case, write \(c=\pm2^a\). For sufficiently large \(k\) the prime \(p\) is ordinary: \(p^2>\Phi_h(B)\), and \(p\) divides none of the other factors \(\Phi_j(B)\), \(j\mid h,\ j\ne h\), since any common prime divides the fixed nonzero resultant of the two cyclotomic polynomials. Thus \(p\) occurs exactly once in \(2^{hk}-1\), excluding the Wieferich condition by order lifting. Modulo \(p^2\) the order of \(2\) therefore contains a factor of \(p\). A square hit for either sign forces \(p\mid n-a\), so outside the zero row \(n=a,c=-2^a\) (or the harmless row \(n=a,c=2^a\)) one has \(|n-a|\ge p\). This gives an exponential cutoff in \(k\) for these particular shifts.
+
+## Depth growing with the block length, for a fixed polynomial
+
+For fixed \(P\) the higher-depth result even holds uniformly for
+\(2\le e=o(k/(\log k)^2)\), with fixed \(c,\varepsilon\). If \(P\) has roots of two different moduli, it holds for \(2\le e=o(k/\log k)\). The latter condition can also be replaced by \(e\le C_{P,c,\varepsilon} k/\log k\) for a sufficiently small positive constant. These statements concern \(p=P(2^k)\) prime.
+
+Here are the uniform bounds on the preceding proof. In \(\mathbb Q[T]/P^m\) use blocks \(\sum_{i<m}P^i L_i\), where \(\deg L_i<d\), with norm the sum of the absolute coefficients in all the \(L_i\). Truncating modulo \(P^{m-1}\) is a contraction; multiplication by \(T\) has norm at most a constant \(C_P\), independent of \(m\), because multiplying a block by \(T\) passes only a constant to the next block. Thus the inverse of multiplication by \(T-B\) has norm at most \(1/(B-C_P)\) by its convergent Neumann series. The actual integral quotient used at each step represents this inverse modulo \(P^m\). Its degree is less than \(dm\), so it is precisely the indicated block representative.
+
+To bound the initial remainder, in this block basis multiplication by \(T\) has the companion matrix of \(P\) down the diagonal and a fixed bounded block connecting adjacent positions. On the complex circle \(|z|=\rho(1+1/(q+1))\), the inverse of \(z\) minus a diagonal block has norm \(O_P((q+1)^d)\), by the adjugate formula and \(\prod_\lambda|z-\lambda|\gg_P(q+1)^{-d}\). The strictly block-shifting part is nilpotent, so the full resolvent is bounded by the finite Neumann expansion through at most \(m\) factors. Cauchy's formula for the \(q\)-th power gives a bound \(\rho^q\exp(O_P(m\log(q+2)))\). In particular this bounds the block norm of the remainder of \(T^q\) modulo \(P^e\).
+
+With the same choice of signed remainder, the first bound on \(\|U_0\|\) is \((w\rho^q\exp(O_P(e\log(q+2)))+|c|u)/(B-C_P)\). The following stages satisfy
+\[
+  \|U_j\|\le
+  \frac{j C_P\|U_{j-1}\|+(q)_j|c|u}{B-C_P}.
+\]
+Here \(q=O_P(e k)\), and \((q)_j\le(q+e)^e\). Unrolling the inequality therefore bounds \(\|U_{e-1}\|\) by
+\[
+ \left(\frac{w\rho^q}{B^e}+\frac{u}{B}\right)\exp(O_{P,c}(e\log k)),
+\]
+which tends to zero under the indicated depth and exponent restrictions, using the fixed power slack in both fractions. Its integral block coefficients must vanish.
+
+Finally in the normalized polynomial of (6), the absolute coefficient of \(x^a\) is at most \(\sum_{j\le a}\binom{m-j}{a-j}=\binom{m+1}{a}\). Hence the first-order squared-modulus expansion has remainder \(O_P(e^2/B^2)\) and, on the imaginary axis, the even expansion after the positive quadratic term has remainder \(O_P(e^4/B^4)\). Nonzero real or purely imaginary roots give the same nonexactness. The logarithmic upper bound is \(O_P(e/B)\); Matveev's lower bound is \(\exp(-O_{P,c}(e(\log k)^2))\), giving the smaller stated variable-depth restriction. If there are two different root moduli, the ratio of the two right sides of (6) after removing the common leading term is \(1+O_P(e/B)\); the ratio of the two left sides is bounded away from one. This avoids Matveev altogether and gives the larger depth range.
