@@ -58,3 +58,38 @@ $$
  \mathbf 1_{u(c)>0}\ \ge\ u(c)-K\binom{m(c)}{K+1}.
 $$
 This is immediate for $m(c)\le K$, and for $m(c)\ge K+1$ follows from $\binom mK-K\binom m{K+1}\le1$. The second sum over $c$ is $O_K(X[N^{-1/3}(\log N)^{-5/3}]^{K+1})$: for $K+1$ primes there are at most $R^{K+1}$ compatible CRT classes modulo their product of squares, and each contains $O(X/Q)$ integers, without any squarefree requirement. This is smaller than the first moment by a factor tending to zero. The argument counts many large shifts but cannot make a single shift recur indefinitely.
+
+
+## Scaled expansion at every depth
+
+Let \(A\) be either the full factorial set \(A_{p,e}\) or its late subset, and let \(C\) be any nonempty subset of the units modulo \(p^e\). For \(1\le t\le e\),
+\[
+ |CA|\gg\left(\frac{|C|p}{t\log p}\right)^{t/(t+1)}
+\]
+with an absolute constant for sufficiently large \(p\). In particular at depth two, \(|AA|\) and \(|A/A|\) are \(\gg(p/\log p)^{10/9}\).
+
+For each prime label \(r\) in the late index interval and each \(c\in C\), draw the edge from \(c(r-1)!\) to \(cr!\) in two copies of \(CA\). There are \(E=|C||\mathcal R|\) distinct edges, and the edges at a given vertex have distinct labels because the ratio and assigned endpoint determine the other endpoint. Prune vertices to obtain minimum degree at least \(E/(2|CA|)\) as before. If this is at most \(2t\), the estimate is immediate; otherwise from any vertex there are at least \((E/(4|CA|))^t\) walks of length \(t\) using distinct labels.
+
+Two such walks with the same endpoint give equality of two prime products modulo \(p^e\) after cross-multiplying their alternating label ratios. Each side has \(t\) factors below \(p\), so the equality holds as integers. Internal label distinctness then implies the walks have identical positive label sets and identical negative label sets. The endpoint can therefore have at most \(\lceil t/2\rceil!\lfloor t/2\rfloor!\le t^t\) such walks, since an ordered label list fixes the walk. Comparing with the number of vertices proves the claim. This argument does not assume the scaled graph has the unscaled girth.
+
+Iterating with \(t=e\) gives
+\[
+ |A^k|\gg_e (p/(e\log p))^{\,e(1-(e/(e+1))^k)}.
+\]
+The implicit constant can be taken uniform in \(k\) for fixed \(e\), by summing the geometric series of accumulated powers of the single-step constant. These estimates improve the control on products, not on the size of a single residue set.
+
+## Five ratios of late factorials cover the units at square depth
+
+At \(e=2\), write \(G=(\mathbb Z/p^2\mathbb Z)^\times\) and \(R=\{r:\lceil p/2\rceil<r<p\}\); here the labels need not be primes. Since \(r=r!/(r-1)!\), \(R\subset A/A\) for the late set. For each nonprincipal character \(\chi\) of \(G\), the [Burgess bound at \(r=2\)](https://campus.lakeforest.edu/trevino/Explicit_Burgess_for_composite_moduli.pdf) for conductor \(p^2\), and Pólya–Vinogradov for conductor \(p\), give
+\[
+ \left|\sum_{r\in R}\chi(r)\right|\ll_\epsilon p^{7/8+\epsilon}.
+\]
+The multiplicative energy of \(R\) modulo \(p^2\) is \(O(p^2\log p)\): equality of two products modulo \(p^2\) is equality as integers, and \(ab=cd\) can be written \(a=su,c=sv,b=vw,d=uw\) with \(\gcd(u,v)=1\). For each \(j=\max(u,v)\) there are at most \(2j\) pairs \((u,v)\) and \(O((p/j)^2)\) choices of \(s,w\).
+
+By character orthogonality the number of representations of a fixed \(g\in G\) as a product of five elements of \(R\) has main term \(|R|^5/|G|\asymp p^3\). Its nonprincipal error is at most
+\[
+ \max_{\chi\ne1}|\widehat R(\chi)|\cdot
+ \frac1{|G|}\sum_\chi|\widehat R(\chi)|^4
+ \ll_\epsilon p^{23/8+\epsilon}\log p=o(p^3).
+\]
+Thus \(R^5=G\) for all sufficiently large \(p\); in particular every unit modulo \(p^2\) is a product of five ratios of late factorials. This does not force the late factorials themselves to take a positive proportion of unit residues.
