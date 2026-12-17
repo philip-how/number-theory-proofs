@@ -50,3 +50,15 @@ For any integers \(m,u,e\) with \(u\ge1,\ e\ge2,\ m\ge eu\), write \(n!=R A^m\) 
 The Taylor remainder has the sign of \((-1)^{h+1}w^{h+1}\), with zero remainder only at \(w=0\). When \(h\) is odd the window clears every positive shift in the specified budget. When \(h\) is even it clears positive shifts on the backward half and negative shifts on the forward half. These conclusions apply to integer candidates without requiring primality.
 
 A moving-parameter specialization with uniform constants fixes \(d\ge e\), takes \(m=du\), and sets \(Z=A^u\). Then \(n!=R Z^d\), \(h=d-e\), the radius is \(\kappa_{d,e}(Z/(R H^d))^{1/(d-e+1)}\), and the shift budget is \(\kappa_{d,e}Z^e/H^d\). Here \(\log R\le n\log m+O(n)\) for \(2\le m\le n\): primes \(q\le n/m\) cost at most \(m\vartheta(n/m)=O(n)\), while larger primes cost at most \(\sum n\log q/(q-1)=n\log m+O(n)\) by weighted Mertens. Thus if \(u\le n^\delta\) for fixed \(\delta<1/(d+1)\), Stirling gives \(\log(Z/R)\ge ((1-(d+1)\delta)/d+o(1))n\log n\). In particular a subpower bound \(H=Z^{o(1)}\) still allows divergent, exponentially wide windows at these moving centres.
+
+For this fixed-\(d,e\) expansion one can also bypass the parity limitation at most centres when \(x\) is prime. Put \(C=\binom{d-1}{e-1}\). Multiplying the truncated part by \(a^d\) gives
+\[
+ a^d T=R b^e\sum_{k=0}^{d-e}(-1)^k\binom{e+k-1}{k}
+         a^{d-e-k} Z^{d-e-k}(b x-aZ)^k.
+\]
+If \(\ell^j\parallel a\) and \(x>a\) is prime, then \(\ell\nmid b(bx-aZ)\). If \(j>v_\ell(C)\), the final summand in the sum has strictly smaller \(\ell\)-valuation than all the others. Integrality therefore requires
+\[
+ dj\le v_\ell(R)+v_\ell(C)
+ \quad\text{whenever }j>v_\ell(C).
+\]
+In particular for the fixed maximal \(d\)th-power decomposition (\(u=1\)), \(v_\ell(R)\le d-1\), so no such \(j\) is possible. Thus a prime-power witness in the small-error window requires \(a\mid\binom{d-1}{e-1}\). At all other numerator choices, both signs of the moving shifts are excluded throughout the window. For moving \(u\), a prime divisor of \(a\) outside the support of \(RC\) already rules out integrality; in particular a numerator having a prime factor \(>n\) suffices for large \(n\) and fixed \(d,e\). These tests do not require a nonzero Taylor error, only its strict size bound.
