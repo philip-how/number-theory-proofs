@@ -1,6 +1,6 @@
 # Near-quadratic exclusion for square witnesses with smooth residual index
 
-*AI-assisted proof note. The splitting estimate uses Dedekind GRH. This excludes a specified class of actual square divisors, not unrestricted square divisors or fixed-shift squarefreeness.*
+*AI-assisted proof note. The polynomial-height estimates use Dedekind GRH; the logarithmic-height results near the end are unconditional. This excludes a specified class of actual square divisors, not unrestricted square divisors or fixed-shift squarefreeness.*
 
 Put \(t_p=\operatorname{ord}_p(2)\) and \(k_p=(p-1)/t_p\) for \(p\ge5\). The \(y\)-smooth part of \(k_p\) is the product of its full prime-power factors with prime at most \(y\). It is a part of the **index**, not of the order. Other factors of \(k_p\) are unrestricted.
 
@@ -82,3 +82,33 @@ Small primes can be included in an ordered-limit statement on strides. Put \(M_B
  \sum_{p>B}1/u_p+O_\eta(X^{\beta(a+\eta)-1}).
 \]
 It goes to zero as \(X\to\infty\) followed by \(B\to\infty\). This extends the [mixed-index reciprocal sum](plus-three-mixed-index-period-summability.md) to larger target indices in the specific smooth-residual-divisor branch; it does not cover generic indices.
+
+## A companion target-index sieve
+
+If only the smooth part of \(j_p=(p-1)/u_p\) is large, with no smoothness assumption on \(k_p\), the same method uses \(\mathbb Q(\zeta_h,(-3)^{1/h})\) for \(h\mid j_p\). The Kummer degree is \(\gg h\varphi(h)\) (the positive radical in an abelian field has degree at most two); the root-discriminant and smoothed error estimates are unchanged. Thus the polynomial exponent \(b\) is replaced by \(\max\{\beta-(2-\sigma)\delta,\beta/2+\sigma\delta\}\). The same ordinary and large-order first-level transfers work; feasible \(\beta\) reach any fixed value below \(4/(2+\sigma)\).
+
+The fixed-alphabet endpoint \(Y=o(X^2/\log^{2s}X)\) still holds with \(D=X^{1/2}/(\log X)^{(s+1)/2}\). The count of divisors is unchanged, and the main term now is \(O(YD^{-2}(\log X)^{s-2})\). For \(y=\log X\), take \(D=X^{1/2}\exp(-S/4)\) and \(Y=X^2\exp(-(1+\epsilon)S)\): the menu size is \(\exp((1/2+o(1))S)\), giving \(o(X/\log X)\) after multiplication by either split-prime term. For these endpoints the moderate target-index condition \(j_p\le p^\theta\), \(\theta<1/2\), again gives first-level clearance. With the \(p\)-wise threshold at \(\delta=1/4-\eta\), the number of supporting primes in a dyadic block is \(O(P^{1/2+2\eta+o(1)})\), so the reciprocal target-order tail is power-saving for small \(\eta>0\). The endpoint menus on \(X<p\le X^2\) imply that weaker \(p\)-wise threshold. First powers on nonunit prime phases are again counted at most once per \(p\).
+
+## Unconditional logarithmic-height clearance
+
+Write \(L=\log X\). Let \(A>0\), \(0<\delta<1\), \(\sigma=\max(0,1-1/A)\) and \(\lambda=(3-\sigma)\delta\). Require the \((\log L)^A\)-smooth part of \(k_p\) to be at least \(L^\delta\). Without GRH, for fixed \(\epsilon>0\) in the nonempty ranges, this clears actual ordinary square witnesses for
+\[
+ X<p\le X L^{\lambda-\epsilon}
+\]
+on all but \(o(X/\log X)\) rows, or through \(X L^{1+\lambda-\epsilon}\) outside \(o(X)\) integer rows. On prime rows the first range also clears actual first-power factors with nonunit tame phase, regardless of Wieferich status.
+
+To prove this, apply [Thorner–Zaman, Theorem 1.4](https://msp.org/ant/2019/13-5/ant-v13-n5-p02-s.pdf) with the abelian Kummer subgroup over \(E=\mathbb Q(\zeta_h)\) and the identity Frobenius class. For every finite place \(w\) of \(E\), local reciprocity sends \(h\)-th powers to the identity in the Kummer group, since the latter has exponent dividing \(h\). The conductor exponent of each local character is at most \(2v_w(h)+1\): if \(v_w(z)>2v_w(h)\), Hensel's lemma at \(1\) solves \(T^h=1+z\). Outside primes dividing \(6h\) the extension is unramified by the binomial discriminants. If \(Q\) is the maximum norm of a Hecke conductor for this abelian extension, it follows that
+\[
+ \log Q\le [E:\mathbb Q](2\log h+\log\operatorname{rad}(6h)).
+\]
+Together with \(\log|\Delta_E|\le [E:\mathbb Q]\log h\), the size parameter in that theorem has log \(O(h\log(2h))\). For \(h\le c\log P/\log\log P\), sufficiently small absolute \(c>0\), the theorem therefore applies at \(2P\) with bounded relative error. Its possible exceptional term subtracts in the identity class. It gives the unconditional upper bound \(O(P/(h^2\varphi(h)\log P))\) for split primes in \([P,2P]\).
+
+The greedy divisor \(h\in[L^\delta,L^\delta(\log L)^A]\) fits this range for \(P\ge X\). Rankin applied using \(L\) in place of \(X\) gives at most \(L^{\sigma\delta+o(1)}\) possible \(h\). Summing the split-prime bound gives \(O(P L^{-1-\lambda+o(1)})\) primes per dyadic block, and \(O(Y L^{-1-\lambda+o(1)})\) through \(Y\) in the asserted ranges. Use the one-row transfers for ordinary squares or nonunit prime phases.
+
+For a fixed alphabet of \(s\) primes, choose instead \(D=c_0 L/\log L\), with \(c_0\) small enough that the greedy divisor for that alphabet fits Thorner–Zaman's range. The \(O((\log L)^{s-1})\) values of \(h\) contribute \(O(Y(\log L)^{s+2}/L^4)\) supporting primes. Thus one can take \(Y=o(XL^3/(\log L)^{s+2})\) on prime rows, or \(Y=o(XL^4/(\log L)^{s+2})\) on unrestricted integer rows for ordinary squares.
+
+There is also an unconditional first-level and common-Wieferich branch. When the smooth threshold is scaled to \(p\) instead of \(X\), require \(j_p\le(\log p)^B\) with \(B<\lambda\). Weighting the dyadic prime bound by \(1/u_p\ll(\log P)^B/P\) shows that \(\sum 1/u_p\) converges: each dyadic shell costs \(O((\log P)^{B-1-\lambda+o(1)})\). For \(X<p\le XL^{\lambda-\epsilon}\), this weighted sum is \(o(1/\log X)\) (there are \(O(\log L)\) shells), so \(1+X/u_p\) bounds actual first-power incidence by \(o(X/\log X)\). The same fixed-stride argument above controls small primes in the ordered limits \(X\to\infty\) then \(B_0\to\infty\) with stride \(\operatorname{lcm}(1,\dots,B_0)\).
+
+The \(\pm3\) rank-one target-index branch has the same unconditional proof with \(\lambda=(2-\sigma)\delta\), or the fixed-alphabet prime-row cutoff \(Y=o(XL^2/(\log L)^{s+1})\). It requires no large smooth component in \(k_p\).
+
+There is a parallel unconditional prime-rank statement for the Fermat/Mersenne side. Fix a dyadic color \(s\) and a prime exponent \(r\in[X,2X]\). For a primitive prime factor of \(2^{2^s r}+1\), the exact order is \(2^{s+1}r\); for \(2^r-1\), it is \(r\). Let \(k=(p-1)/\operatorname{ord}_p(2)\). The same rank-one estimate now uses \(\mathbb Q(\zeta_h,2^{1/h})\) with \(h\mid k\). It clears all such prime factors, not only squares, if the smooth part of \(k\) passes the rank-one threshold and \(X<p\le X(\log X)^{(2-\sigma)\delta-\epsilon}\), outside \(o(X/\log X)\) prime exponents. In the fixed-alphabet case use the preceding rank-one logarithmic endpoint. The transfer is valid because each \(p\) has one exact order and therefore selects at most one prime \(r\) in a fixed color. This differs from the [unstructured explicit logarithmic cutoffs](dyadic-kummer-unconditional-log-cutoffs.md): it reaches nearly a squared logarithm, but only for the specified smooth components.
