@@ -77,3 +77,25 @@ These arguments depend on the ordinary identity \(T_p=p^E d_p\). For square fact
 
 
 Under Dedekind GRH the [two-generator high-index bound](shifted-powers-rank-two-lifted-order-cutoffs.md#conditional-further-range) gives the candidate count \(U^{\rho_0+o(1)}\), where \(\rho_0=\max(1/(E+1),9/(10E+6))\), for the positive shift. The coarse class count per prime is \(p^{o(1)}\), and \(p\le U^{1/E}\), so this weighted endpoint cost is still \(U^{\rho_0+o(1)}\). The same transfer therefore proves the positive-shift density law through \(U=X^{\min(E+1,(10E+6)/9)-\epsilon}\) for each fixed \(\epsilon>0\) in the nonempty range, including \(X^{16/9-\epsilon}\) for squares. Only this last assertion assumes Dedekind GRH.
+
+
+
+## Sharper endpoints by combining the two support estimates
+
+One can remove the logarithmic loss in (1), and reach the larger endpoints from the fixed linear exponent problem, by switching from coarse classes to the wild class at higher primes. Write \(\delta=1-(1+\log\log2)/\log2\) and \(\gamma=3/2-\delta\). The exact density law holds when \(U\to\infty\) and
+\[
+ U=o\!\left(X^{E+2/3}(\log X)^{E\delta}
+                         (\log\log X)^{E\gamma}\right)
+\]
+on prime or fixed almost-prime parameters; on integer parameters one can insert a further factor \((\log X)^{E+2/3}\) inside the little-oh. This uses the unweighted [two-generator lifted-order count with Ford's divisor estimate](shifted-powers-rank-two-lifted-order-cutoffs.md) and, for nonlinear prime samples, the [unconditional nonlinear prime-support bound](polynomial-exponent-ordinary-square-density.md#the-unconditional-log-log-saving-in-support). The previous Hölder argument is an alternate endpoint estimate without this latter input.
+
+Here is the switch. Take \(P_* = X/(\log X)^{D+4}\). Below \(P_*\), retain the full coarse length term and use
+\[
+ \sum_{p\le P_*}D^{\omega(d_p)}
+ \ll P_* (\log(2P_*))^{D-1}
+\]
+for endpoint terms, using \(d_p\mid p-1\) and the ordinary integer divisor-weight bound. These endpoints are \(o(X/\log X)\). The length terms and small-prime treatment above remain unchanged. Above \(P_*\), use only the at most \(D\) wild classes modulo \(p\). For \(p\ge X/2\) each class yields \(O(1)\) parameters, so only the unweighted number of candidate primes of lifted order at most \(U\) is charged. This is \(o(X)\) or \(o(X/\log X)\) at the respective endpoints, by summing that rank-two count over dyadic orders.
+
+In \(P_*<p<X/2\), the integer harmonic term is \(O_f(X\log\log X/\log X)=o(X)\). When \(D\ge2\), the old unconditional support bound, valid for either sign, is \(O_f(P/(\log P\,(\log\log P)^{\kappa_f}))\) for \(\kappa_f>0\). For the fixed almost-prime parameters with \(k\ge2\), the same integer harmonic term with this restricted support is \(O_f(X(\log\log X)^{1-\kappa_f}/\log X)=o(L_k(X))\). On prime parameters use Brun–Titchmarsh modulo \(p\); the reduced classes in a band are charged \(O_f(X/[p\log(X/p)])\) per prime, and the nonreduced ones cost at most one row per supporting prime. Summing by unit intervals in \(\log(X/p)\) gives \(O_f(X\log\log\log X/(\log X\,(\log\log X)^{\kappa_f}))=o(X/\log X)\). For \(D=1\) the original coarse classes have constant weight, so no support saving is needed: use the unweighted rank bound for the endpoint and the full length term for the rest.
+
+Under Dedekind GRH the same switching proof transfers sharper unweighted conditional endpoints from the linked lifted-order note. At a fixed depth \(e\), one may likewise use any fixed class of primes with \(v_p(2^{p-1}-1)=k_0<e\): at \(p^e\) these have a genuine wild lift \(p^{e-k_0}d_p\), and the proofs apply with \(E=e-k_0\). This last extension does not include primes whose order has not begun to lift at the tested depth.
