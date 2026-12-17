@@ -13,15 +13,15 @@ $$
 $$
 Along any sequence of orders with $m/\varphi(m)=o(\log\log\log m)$, there is a prime of exact order $m$ and valuation one in $A^m-B^m$ exceeding
 $$
- \left(\frac{b_m}{4}-o(1)\right)\varphi(m)^2\log A .
+ \left(\frac{5b_m}{16}-o(1)\right)\varphi(m)^2\log A .
  \tag{1}
 $$
 More precisely, above $c\varphi(m)^2\log A$ the mass of these primes, counted with weight $\log p$, is at least
 $$
- \left(1-\frac{4c}{b_m}-o(1)\right)\varphi(m)\log A
+ \left(1-\frac{16c}{5b_m}-o(1)\right)\varphi(m)\log A
  \tag{2}
 $$
-for every fixed $c>0$. For $A=2,B=1$, the constant in (1) is $1/2$ except when $v_2(m)=2$, in which case it is $1/4$. The unnormalized base-2 cutoffs thus have constants $(\log2)/2$ and $(\log2)/4$.
+for every fixed $c>0$. For $A=2,B=1$, the constant in (1) is $5/8$ except when $v_2(m)=2$, in which case it is $5/16$. The unnormalized base-2 cutoffs thus have constants $5(\log2)/8$ and $5(\log2)/16$.
 
 There is also a simultaneous statement in the **full rows**. For every fixed $0<\delta<1$, on a density-one set of odd $u$, (1) and (2) hold for primes of valuation one in $A^{hu}+B^{hu}$ simultaneously for every power of two $h$ and every layer of order $m=2hd$, $d\mid u$, $d\ge u^\delta$. On a density-one set of all $n$, the counterpart for $A^n-B^n$ holds simultaneously at every order $m\mid n$, $m\ge n^\delta$. Each such prime is primitive at its stated order. These layerwise results refine the [individual simple-mass estimate](effective-abc-high-square-witnesses.md), rather than replace the [all-order spectral bound](integer-cyclotomic-simple-primitive-primes.md) on orders of unusually small totient.
 
@@ -48,12 +48,12 @@ this follows by writing $A/B$ in terms of a generator of $\mathbb F_p^\times$ an
 
 If $m$ is even, the right side is a nontrivial character on the kernel of reduction from the units modulo $\operatorname{lcm}(2m,D)$ to the units modulo $m$. Its kernel is exactly reduction to $1\bmod 2m$. It agrees identically with $\chi_D$ on that subgroup precisely when $D\mid2m$ but $D\nmid m$: necessity follows because agreement makes $\chi_D$ trivial on the kernel modulo $2m$, and sufficiency because the kernel from $2m$ down to $m$ has order two. Here the conductor is the least modulus through which a Dirichlet character factors. In all other even cases the two characters agree on exactly half the classes above $1\bmod m$. Thus in both parity cases, with a modulus $M=O_D(m)$, the number of eligible reduced classes divided by $\varphi(M)$ is $1/(b_m\varphi(m))$.
 
-By [Montgomery–Vaughan's Brun–Titchmarsh bound](https://doi.org/10.1112/S0025579300004708), the candidate log mass up to $Y=c\varphi(m)^2\log A$ is at most
-$$
- \frac{2Y\log Y}{b_m\varphi(m)\log(Y/M)}
- \le \left(\frac{4c}{b_m}+o(1)\right)\varphi(m)\log A.
-$$
-Indeed the standard $\varphi(m)\gg m/\log m$ bound gives $\log Y=(2+o(1))\log m$ and $\log(Y/M)=(1+o(1))\log m$. Subtract this from (3), then take any fixed $c<b_m/4$ to get (1). The same argument with the lower mass fraction from [the spectral integer-pair theorem](integer-cyclotomic-simple-primitive-primes.md) gives an all-large-order bound with constant $b_m\gamma/4-o(1)$, where $\gamma=1-1/(6(1-\sqrt{5/8}))$.
+By [Iwaniec's Brun–Titchmarsh bound, Theorem 6](https://doi.org/10.2969/jmsj/03410095), at $Y=c\varphi(m)^2\log A$ and modulus $M=Y^{1/2+o(1)}$, each reduced class has at most $(16/5+o(1))Y/(\varphi(M)\log Y)$ primes. In fact the theorem gives the constant $8/(6-7\log M/\log Y)$ up to an arbitrarily small error, in a range containing these moduli; neither primality nor squarefreeness of $M$ is required. The candidate log mass up to $Y$ is at most
+$
+ \left(\frac{16}{5}+o(1)\right)\frac{Y}{b_m\varphi(m)}
+ =\left(\frac{16c}{5b_m}+o(1)\right)\varphi(m)\log A.
+$
+Here $\varphi(m)\gg m/\log m$ gives $\log Y=(2+o(1))\log m$ and $\log M=(1+o(1))\log m$. Subtract this from (3), then take any fixed $c<5b_m/16$ to get (1). The same argument with the lower mass fraction from [the spectral integer-pair theorem](integer-cyclotomic-simple-primitive-primes.md) gives an all-large-order bound with constant $5b_m\gamma/16-o(1)$, where $\gamma=1-1/(6(1-\sqrt{5/8}))$.
 
 ## Transferring every large layer to the full row
 
