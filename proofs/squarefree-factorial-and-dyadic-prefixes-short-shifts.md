@@ -129,3 +129,36 @@ The last bound holds because only \(n<p\) gives a unit class and \(b_p^*\le\min(
 To prove this, first count with a fixed nonnegative smooth weight \(w(c/X)\) and a factor \(\log c\). The uniform zero-free strip gives the smoothed prime number theorem in a reduced residue class modulo \(q\), with main term \(X\!\int w/\varphi(q)\) and error \(O_w(X^\sigma\log^2(qX))\) for some fixed \(\sigma<1\). This follows by the smoothed explicit formula for primitive Dirichlet characters and character orthogonality; the omitted prime powers and imprimitive Euler factors are smaller. Apply the same Bonferroni truncation at \(Y_0=H^2\), now with \(b_p^*/\varphi(p^2)\) in the main term. The surviving classes are units and their moduli are at most \(M Y_0^{O(\log\log H)}\). The total error is \(X^{\sigma+o(1)}\) for these choices, which is negligible relative to the progression main term when \(M\le X^\mu\) and \(\mu\) is sufficiently small.
 
 For \(Y_0<p\le X^{1/4}\), count a violation by Brun–Titchmarsh in the resulting reduced class modulo \(Mp^2\). A nonunit class cannot contain a prime shift in this interval: its prime divisor would be at most \(X^{1/4}\) or a witness prime of size polynomial in \(H\). Thus the intermediate-prime error before the log weight is \(O(HX/(\varphi(M)\log X\,Y_0\log Y_0))\). For larger \(p\), the preceding escaped-hit argument (6) and the formalized squarefree count bound all escaped integers, hence also escaped primes; power-saving errors suffice for the mixed case, and the relative \(e^{-c\sqrt{\log H!}}\) error suffices for the all-good case after increasing \(A'\). Multiplying these rejections by \(O(\log X)\) still gives negligible error. Smooth upper and lower approximations to the indicator of \([1,2]\), with integrals tending to 1, then give the displayed unweighted asymptotic since \(\log c/\log X\to1\) uniformly on the interval.
+
+
+## Shorter prime intervals and the exact first bad factorial row
+
+The prime asymptotic holds more locally than on a doubling interval. Let \(N=H!\), \(A\ge L\), and write \(Z=A+N\). Choose a fixed zero-free-strip line \(\sigma<1\) as in the previous section, a fixed \(\delta>0\) with \(\sigma+\delta<1\), and require \(L\ge A^{\sigma+\delta}\). For all-good prime shifts it suffices to require additionally
+\[
+ L\ge Z^{\theta_0}\exp(C\sqrt{\log Z})
+\]
+with sufficiently large absolute \(C\). The count in \([A,A+L]\) is \((1+o(1))L\mathfrak S_H^*/\log A\). For mixed patterns as above one can instead assume \(L\ge Z^\gamma\), fixed \(\gamma>\theta_0\), taking \(\delta_\gamma\) small enough (depending also on the strip margin). The count in the prescribed progression is \((1+o(1))L\mathfrak S_{H,M}^*/(\varphi(M)\log A)\). Integer all-good counts hold with the same squarefree range and do not need the separate strip constraint.
+
+Here are the estimates that give this uniformity and allow subtraction at adjacent prefix lengths. In a reduced class modulo \(q\), smooth with a function \(w((t-A)/L)\) supported within a bounded enlargement of \([A,A+L]\), with support on positive \(t\) comparable to \(A\). On the moved Mellin line the transform is
+\[
+ O_{K,w}\!\left(\frac LA A^\sigma(1+|v|L/A)^{-K}\right).
+\]
+The length \(A/L\) in the integral cancels the prefactor \(L/A\); the resulting log-weighted error is \(O_w(A^\sigma\log^2(qA))\). Removing prime powers costs \(O_w(\sqrt A\log^2 A)\), which is smaller. Thus on a fixed power margin above the strip line there is a power saving relative to \(L\). This remains so after multiplying by the number of small-prime Bonferroni classes and, for mixed patterns, allowing \(M\le L^\mu\) with \(\mu\) sufficiently small. For power-saving precision in \(H\) one can take a smooth transition of width \(H^{-B}\) on the rescaled interval, with any fixed \(B\); the derivative constants in the Mellin bound grow only polynomially in \(H\) and the prime power saving absorbs them. Outside transition intervals \(\log t=\log A+O(1)\), and removing the log weight changes the relative count by \(O(1/\log A)\). For arbitrary inverse-polynomial accuracy in \(H\), one can instead use the weight \(w((t-A)/L)/\log t\) in the explicit formula: its derivatives satisfy the same bounds after a factor \(1/\log A\), and the main term is the exact integral of \(dt/\log t\).
+
+Use the previous Bonferroni and intermediate-prime estimates with length \(L\), cutoff \(Y_b=L^{1/4}\), and \(M\le L^\mu\), so Brun–Titchmarsh gives the same bound with \(\log L\asymp\log A\). The one-row explicit squarefree theorem tiles starting points of size comparable to \(A+n!\), as before. In the all-good near-threshold range take \(\epsilon\asymp1/\sqrt{\log Z}\) with sufficiently large constant. The per-row terminal tile and the explicit count errors are \(O(L\exp(-c\sqrt{\log Z}))\). This error and the power saving from (6), even summed over the \(H+1\) rows and multiplied by \(\log A\), are smaller than any fixed inverse power of \(H\). In the mixed power-margin range one obtains power savings in \(L\) instead. For all-good counts one may set \(Y_0=H^{K}\) and \(J=C_{K,B}\log\log H\) in Bonferroni, with \(K,C_{K,B}\) arbitrarily large fixed constants. This makes the finite-product and intermediate-prime errors smaller than any prescribed inverse power of \(H\) times the unrestricted interval main scale. The integer count uses the same steps with direct CRT and no prime weight.
+
+For factorials let \(\mathfrak S_H\) and \(\mathfrak S_H^*\) be the local products through row \(H\) for integer squarefree shifts and prime shifts respectively, with \(T_0=0\) included. Then in this range the exact first failure at row \(H\), with all earlier rows squarefree, occurs on asymptotically
+\[
+ L(\mathfrak S_{H-1}-\mathfrak S_H)
+ \quad\text{integer squarefree shifts},\qquad
+ \left(\int_A^{A+L}\frac{dt}{\log t}\right)(\mathfrak S_{H-1}^*-\mathfrak S_H^*)
+ \quad\text{prime shifts}.
+\]
+Indeed the two count differences have inverse-polynomial errors, whereas the relative drop for each product satisfies
+\[
+ \frac{1}{H^2(\log H)^2}\ \ll\
+ 1-\frac{\mathfrak S_H}{\mathfrak S_{H-1}}\ \ll\ \frac{1}{H\log H},
+\]
+and likewise for the starred products. For the upper bound, row \(H\) adds no new class if \(p^2\mid H!\) (integer case, in particular \(p\le H/2\)) or \(p\mid H!\) (prime case, \(p\le H\)); at all larger prime levels each possible addition has relative local cost \(O(1/p^2)\). For the lower bound, take \(p\in[P,2P]\) with \(P=K H^2\log H\). Since \(p>H\), row \(H\) is a unit and differs from row \(0\); a collision with row \(j\in[1,H-1]\) requires \(p^2\mid H!/j!-1\). The product of these positive integers has logarithm \(O(H^2\log H)\), so at most \(O(H^2)\) primes in this interval collide. For large fixed \(K\) there remain \(\gg P/\log P\) primes with a new class. Their costs are at least \(1/(4P^2)\), giving the lower bound. Using \(\mathfrak S_{H-1}\gg(\log H)^{-2}\) and \(\mathfrak S_{H-1}^*\gg(\log H)^{-1}\) justifies the relative asymptotics after subtraction.
+
+Consequently there are infinitely many prime shifts \(c\) whose factorial squarefree prefix has length at least \((1/\theta_0-o(1))\log c/\log\log c\). Set \(A=L=(H!)^{\theta_0}\exp(C'\sqrt{\log H!})\) with sufficiently large \(C'\) and apply the all-good count. This gives no fixed shift with an infinite prefix.
