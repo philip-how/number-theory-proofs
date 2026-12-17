@@ -161,3 +161,21 @@ For a fixed positive \(a+b\), [Hildebrand's smooth-number estimate](https://doi.
 The required smooth-number range holds because \(\log y\asymp\log N\) exceeds every fixed power of \(\log\log M\). Absorb the off-diagonal error, then take \(\delta\) small relative to \(\epsilon\). For polynomial cutoffs, \(u\) stays bounded, giving \(B=O(1)\); the case of bounded \(Q\) follows directly. If \(M<y\), every test integer is smooth.
 
 Finally use the preceding common-class Gram argument. In the superpolynomial range its height costs are \(O(\log Q)=o(N)\), and the number of labels with one normalized value \(n!/A\) is at most \(1+\log Q/\log N\). The resulting fixed power of \(\log N\) fits inside the arbitrary \(\epsilon\). In the polynomial range that multiplicity is bounded and the per-class count is \(O((\log N)^2)\). This still excludes only near-root square divisors; an isolated square with a much larger cofactor is not counted.
+
+### Polylogarithmic exceptions at an intermediate superpolynomial scale
+
+The same packing has a useful smaller-scale form. For fixed \(b>0\), put
+\[
+ Q=\exp\!\left(b\,\frac{\log N\,\log\log N}{\log\log\log N}\right).
+\]
+The number of triples \(N\le n\le2N,\ 0<|A|,\ D\ge1\) squarefree, \(n!+A=DY^2\), with \(|A|D\le Q\), is at most
+\[
+ (\log N)^{\,2+b/2+o(1)} .
+\]
+For this take exactly the Burgess packing above with \(y=\lfloor N/(\log N)^3\rfloor\) and \(M=\lfloor Q^{1/2+\delta}\rfloor\). The smooth-number parameter is now \(u\sim (1/2+\delta)b\log\log N/\log\log\log N\), so \(M/\Psi(M,y)=(\log N)^{(1/2+\delta)b+o(1)}\). The packing error is still negligible because a fixed negative power of \(Q\) is smaller than every fixed negative power of \(\log N\). The height costs \(O(\log Q)\) remain \(o(N)\); multiplicity of a normalized label is \(O(1+\log Q/\log N)=(\log N)^{o(1)}\). Thus the Gram count multiplies the number of classes by \((\log N)^{2+o(1)}\); let fixed \(\delta\) be arbitrarily small to obtain the displayed exponent.
+
+There is also a proof not using Burgess: apply the classical multiplicative large sieve for primitive characters of conductor at most \(Q\) to the indicator of the \(y\)-smooth integers through \(R=\lceil Q^2\rceil\). All candidate \(\chi_S\) sum there to \(\Psi(R,y)\), so if \(B\) is the number of nonprincipal candidates,
+\[
+ B\Psi(R,y)^2\ll(Q^2+R)\Psi(R,y).
+\]
+The principal class adds at most one. This again gives \(O(1)\) classes for fixed polynomial \(Q=N^K\), and \((\log N)^{2b+o(1)}\) at the intermediate scale above. Combined with the same Gram bound it gives exponent \(2+2b+o(1)\) instead of \(2+b/2+o(1)\). These remain bounds for small residual squarefree kernels, not exclusions of arbitrary square divisors.
