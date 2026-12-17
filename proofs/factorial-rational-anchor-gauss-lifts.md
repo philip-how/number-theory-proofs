@@ -88,3 +88,40 @@ In particular, at fifths \(T\equiv1\bmod5\). In a backward window \(n=r-h\), \(v
  K/5^{5h}-5\sum_{i=0}^{h-1}(5i+1)^{-1}.
 \]
 For \(h>v_5(c)\), its reduced denominator has 5-adic exponent \(5(h-v_5(c))\). For \(h\le\alpha\log p/\log\log p\), \(\alpha<1/10\), its numerator is at most \(p^{1/2+5\alpha+o(1)}\) and its denominator is \(p^{o(1)}\), using the least common multiple of the harmonic denominators. Thus the reduced denominator can be identified by short-rational comparison. It reconstructs the candidate offset from the actual corrected harmonic residue; it does not predict how often that residue occurs.
+
+
+## Local coefficient ratios at nonlowest anchors
+
+List the coprime indices in increasing order \(i_1,\ldots,i_s\), and put \(v_j=i_j-1\), \(s_j=v_1+\cdots+v_j\). Let \(E_j\) be the \(j\)-th elementary symmetric coefficient in the roots \(\Xi_i\), with \(E_0=1\). The normalized integer coefficients \(e_j=E_j/p^{s_j}\) are units: the unique term of minimum valuation is the product of the first \(j\) roots. Put
+\[
+ R_j=e_j/e_{j-1},\qquad U_j=\Xi_{i_j}/p^{v_j}.
+\]
+In particular \(U_j\equiv R_j\bmod p\). At square precision the explicit local formula is
+\[
+ U_j\equiv R_j-p^{v_{j+1}-v_j}R_{j+1}
+          +p^{v_j-v_{j-1}}\frac{R_j^2}{R_{j-1}}\pmod{p^2},
+ \tag{7}
+\]
+where a missing neighboring term is omitted. For even \(m\) all gaps are at least 2, so (7) reduces to \(U_j\equiv R_j\bmod p^2\) at **every** anchor, not only the lowest one.
+
+To see this, write \(e_j=(U_1\cdots U_j)D_j\). Each term of \(D_j-1\) is obtained by exchanging equally many small and large indices from the initial segment: it has the form \(p^\Delta\) times the ratio of the inserted units to the removed units, with \(\Delta\ge1\). Modulo \(p^2\) only the adjacent exchange \(j\mapsto j+1\) with valuation gap one can contribute. Substitute into \(U_j=R_j D_{j-1}/D_j\). More generally to compute at precision \(p^k\), omit exchanges of weight \(\Delta\ge k\), and evaluate the remaining unit ratios using precision \(p^{k-1}\); their errors are all multiplied by \(p\). This yields recursive recovery of all local roots using only integer coefficients and unit divisions. The [coefficient-ratio checker](../code/gauss-local-ratio-check.js) verifies 50 such local roots modulo \(p^6\) from exact character counts.
+
+When isolating just one root, after scaling the characteristic polynomial at valuation \(v_j\), the \(l\)-th coefficient is \((-1)^l e_l p^{w_l}\), where \(w_l=s_l-s_j+(j-l)v_j\). For \(l\ge j\), \(w_l\ge(l-j)(l-j+1)/2\); for \(l\le j-1\), \(w_l\ge(j-1-l)(j-l)/2\). This follows by summing the strictly increasing integer valuations on the appropriate side. Thus only \(O(\sqrt{k})\) consecutive normalized coefficients near \(j-1,j\) are needed to Hensel-lift the simple nonzero root modulo \(p^k\). The lower bounds on \(w_l\) double for even \(m\).
+
+For \(m>2\), the exact Gauss identity \(G_iG_{m-i}=\chi^i(-1)p\) gives \(\Xi_i\Xi_{m-i}=p^{m-2}\). It follows that \(e_j=e_{s-j}\) and that the normalized units at reciprocal anchors are inverse. One can also pair the roots in the real cyclotomic field: the degree-\(s/2\) polynomial with roots \(\Xi_i+\Xi_{m-i}\) for \(i<m/2\) has integer coefficients and strictly separated valuations at those roots. After normalizing such a root, the unique unit solution of
+\[
+ U_j+\frac{p^{m-2-2v_j}}{U_j}=\frac{\Xi_{i_j}+\Xi_{m-i_j}}{p^{v_j}}
+\]
+recovers the original unit. The elementary height bound
+\[
+ |e_j|\le \binom{s}{j}p^{j(m/2-1)-s_j}
+\]
+follows from the complex Gauss absolute values. The real polynomial obeys the same exponent bound with \(\binom{s}{j}\) replaced by \(2^j\binom{s/2}{j}\) in its lower half.
+
+There is an additional cross-denominator reduction when \(4\mid m\). Write \(\mathcal U_m(i)=\Xi_i/p^{i-1}\) for a normalized unit at denominator \(m\). For \(i<m/2\) coprime to \(m\),
+\[
+ \mathcal U_m(i)
+  =\frac{\mathcal U_m(m/2-i)}{\mathcal U_{m/2}(m/2-i)^2}.
+ \tag{8}
+\]
+To prove it, let \(A=\chi^i\) and \(\phi\) be the quadratic character. Substituting \(z=2x-1\) in the Jacobi sum gives \(J(A,A)=A(4)^{-1}J(A,\phi)\), using the vanishing full sum of \(A\). The Gauss-ratio expression for these Jacobi sums gives \(G(A)G(A\phi)=A(4)^{-1}G(A^2)G(\phi)\). Raise to \(m\): the twist disappears, \(G(\phi)^m=p^{m/2}\), and \(A^2\) is the designated character at denominator \(m/2\). After inserting valuations and using reciprocity, the result is (8). In particular the highest lower-half anchor \(i=m/2-1\) uses just the lowest-anchor units at \(m\) and \(m/2\). At depth two these are the traces, so the rational coefficient has numerator and denominator height exponents \(m/2-1\) and \(m/2-2\), respectively. At arbitrary fixed depth the triangular valuation bounds keep the required coefficient heights at \(p^{O(m\sqrt{k})}\) instead of the crude order-\(m^2\) exponents from the middle of the coefficient list. These improvements concern evaluating the gate; they do not control corrected harmonic residues at the physical cutoffs.
