@@ -154,3 +154,5 @@ Finally \(t_p=\operatorname{ord}_p(2)\) gives one residue class modulo \(pt_p\) 
  O\!\left(\frac{X}{\log X}\sum_{p>Z}\frac{1}{(p-1)\varphi(t_p)}\right)=o(X/\log X).
 \]
 For \(p>X^{1/4}\), use the integer count \(X/(pt_p)+1\) per prime, with the same convergent rank-tail bound cited above giving \(o(X/\log X)\) from the period terms. The \(+1\) terms cost \(O(bX/\log X)\) by the finite Frobenius sieve. A sufficiently small absolute \(b\) proves the result. This is still a moving translate, not a theorem for any one fixed \(3^j\) across all scales.
+
+More generally, for any prescribed bound \(H(X)\to\infty\), one can insist on \(c_X\le H(X)\). Take \(Z=\lfloor\min(\kappa\log\log H(X),(\log X)^{1/40})\rfloor\) for a sufficiently small fixed \(\kappa>0\), using \(\log c_X\le\exp(O(Z))\). This retains an unbounded multiple of \(r\), of order at least \(r\min(\log_3 H(X),\log\log X)\), in the same non-common-Wieferich conclusion. The shift may still change without bound.
