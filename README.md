@@ -46,6 +46,9 @@ Proofs, LaTeX sources, and Lean formalizations collected in December 2026.
 
 | Result | What it proves | Files |
 | --- | --- | --- |
+| Global rational labels for `2^n+3` | Two screened families of actual least square owners obey summable weights and power savings, with no upper lifted-order cutoff. Unscreened labels remain uncontrolled. | [Proof note](proofs/plus-three-global-rational-owner-budget.md) |
+| Growing cubic towers on prime ranks | Uniform Euler tails give simultaneous near-root bounds across up to logarithmically many cubic limbs. | [Proof note](proofs/dyadic-growing-cubic-tower-kernels.md) |
+| Inverse-fraction energy in shifted factorials | An exact Fourier reduction for unrestricted square contacts and a phase-free power saving in linear prime bands; the saving is too small for a density theorem. | [Proof note](proofs/factorial-inverse-fraction-energy.md) |
 | Exact ideal orders of cubic limbs | Determines exact dyadic and odd-base orders; the true primitive cubic layer has quartic kernel scale at fixed odd factor, and the whole `2^(3r)+1` gains scale `r⁶`. | [Proof note](proofs/cubic-ramified-exact-ideal-orders.md) |
 | Exact orders in quadratic power-value families | A generator reduction and a polynomial norm obstruction eliminate every defect in the stated signed quadratic families, without a squarefree coefficient assumption. | [Proof note](proofs/quadratic-power-values-exact-ideal-orders.md) |
 | Exact doubled orders in quadratic limbs | Determines when oriented ideal orders double, including explicit odd-base and dyadic congruence examples. | [Proof note](proofs/quadratic-limbs-doubled-class-orders.md) |
