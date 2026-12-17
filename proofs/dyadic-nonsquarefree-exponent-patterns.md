@@ -1,0 +1,57 @@
+# Simultaneous prime-power divisibility on arbitrary dyadic exponent patterns
+
+*AI-assisted research note, December 2026. This concerns the nonsquarefree direction around Erdős #1102, not squarefree infinitude. No priority claim.*
+
+Fix an integer base \(A\ge2\) and a depth bound \(B\ge2\). Let \(h_1,\ldots,h_L\) be any integer offsets and \(2\le b_j^+,b_j^-\le B\). There are \(2L\) distinct odd primes \(p_j^\pm\) and a residue class \(n\bmod M\) such that, whenever all exponents are positive,
+\[
+ (p_j^+)^{b_j^+}\mid A^{n+h_j}+1,\qquad
+ (p_j^-)^{b_j^-}\mid A^{n+h_j}-1 \qquad(1\le j\le L).
+\]
+One can take \(\log M\ll_{A,B} L^2\log(2L)\), **independently of the magnitudes of the offsets**. Using the [independently checked effective rational abc theorem](https://math.mit.edu/~drew/abc/), the valuations can instead all be made **exactly** \(b_j^\pm\) at the named primes. The divisibility-only conclusion uses just the prime number theorem, Bang–Zsigmondy and LTE.
+
+In particular every sufficiently large interval of \(X\) positive exponents contains a consecutive block of length \(\gg_A\sqrt{\log X/\log\log X}\) on which **both** signs are nonsquarefree throughout, with distinct squared witnesses for every sign and position. This does not give an upper bound for gaps or show that any squarefree exponents exist.
+
+## 1. Balance the dyadic classes
+
+Write \(K=1+\lfloor\log_2 L\rfloor\). Construct \(a\bmod 2^K\) bit by bit. Given the first \(s\) bits, only the offsets with \(a+h_j\equiv0\bmod 2^s\) still matter. Extending by either bit partitions those offsets into two sets; take the bit retaining the smaller set. Thus at most \(\lfloor L/2^s\rfloor\) offsets survive to level \(s\), and none survive to \(K\). For every \(n\equiv a\bmod 2^K\) each exponent \(n+h_j\) has a fixed valuation \(s_j<K\), and at most \(L/2^s\) plus positions have \(s_j=s\).
+
+## 2. Assign orders without interfering primes
+
+Take \(R=C L\log(2L)\) with absolute \(C\) sufficiently large. For a plus position of color \(s\), select a distinct odd auxiliary prime \(r\) from \((R/2^{s+1},R/2^s]\), and prescribe order \(d=2^{s+1}r\). For each minus position select another distinct prime \(r\) from \((R/2,R]\), and prescribe order \(d=r\). The minus positions share the inventory with plus positions of color zero. The dyadic prime number theorem gives enough primes in each band: its lower endpoint is \(\ge R/(2L)\to\infty\) uniformly, and \(\pi(2u)-\pi(u)\gg u/\log(2u)\). Increase \(C\) and, if necessary, the threshold on \(L\). Bounded \(L\) can be handled with a fixed larger \(R\) independent of the offsets.
+
+By Bang–Zsigmondy, each such order \(d>6\) is the exact order of \(A\) modulo some prime \(p\). All orders are distinct, and hence so are the witnesses. On the plus side \(p\ge d+1>R\). On the minus side \(d=r\) is odd and \(p\) is odd, so \(p\ge 2r+1>R\). Therefore no witness equals any auxiliary prime. Also \(p\le A^d-1\) and \(d\le2R\).
+
+A minus witness divides \(A^r-1\); a plus witness divides \(A^{2^sr}+1\), since an element of order \(2^{s+1}r\) has unique element of order two at its half exponent. In addition to the dyadic residue for \(n\), impose \(n\equiv-h_j\bmod rp^{b-1}\) for the named depth \(b\) of each sign. These odd moduli are pairwise coprime. In the minus case \(n+h_j\) is a multiple of \(r\); in the plus case it is an odd multiple of \(2^sr\). The multiplier is divisible by \(p^{b-1}\), since \(p\nmid 2r\). LTE proves divisibility at depth \(b\). The log of the period is at most \(K\log 2+\sum(\log r+(b-1)\log p)=O_{A,B}(LR)\).
+
+For the interval claim set \(h_j=j\) and fix depths \(2\). Take \(L=\lfloor c_A\sqrt{\log X/\log\log X}\rfloor\) with \(c_A>0\) sufficiently small. Then \(M\le X^{1/2}\); a residue-class representative can serve as the block start in the first half of every interval of length \(X\), leaving room for all \(L\) positions.
+
+## 3. Exact depths
+
+For fixed \(A\), effective abc gives
+\[
+ \log\frac{A^m\pm1}{\operatorname{rad}(A^m\pm1)}=o_A(m)
+\]
+as \(m\to\infty\). Indeed apply abc, for each fixed positive error parameter, to the coprime identity with terms \(A^m,1,A^m\pm1\); the support of \(A\) contributes only a fixed radical. The full log mass of repeated primes is at most twice this deficit.
+
+For a plus position let \(Y=A^{2^s}\), and use the quotient \((Y^r+1)/(Y+1)\). Its logarithm is \((1-1/r)2^sr\log A+O(1)\). Every prime dividing the quotient and not \(Y+1\) has order \(2r\) for \(Y\), and hence order \(2^{s+1}r\) for \(A\). The overlap with \(Y+1\) only contains \(r\): reduction of the alternating quotient at \(-1\) gives \(r\), and at that prime the quotient valuation is one by LTE. The same argument with \((A^r-1)/(A-1)\) works for minus positions: the non-overlap primes have order \(r\). The quotient log mass is bounded below by a positive constant times the relevant numerator exponent, and the discarded overlap mass is at most \(\log r\). The repeated prime mass is \(o_A(2^sr)\) or \(o_A(r)\), respectively. Thus at every chosen order for large \(L\) there is an exact-once primitive witness. Increasing \(R\) by a fixed amount if needed also handles small \(L\).
+
+For these simple witnesses replace the odd congruence by \(n+h_j\equiv rp^{b-1}\bmod rp^b\). It prescribes \(v_p(n+h_j)=b-1\); LTE now gives exact valuation \(b\), for either sign. The log period bound is unchanged in order.
+
+## 4. Direct check of the congruences
+
+For \(A=2\) and offsets \(1,2,3\), one example has \(n\equiv0\bmod4\). The triples below are (auxiliary prime, witness prime, exact depth).
+
+| Offset | Plus | Minus |
+| --- | --- | --- |
+| 1 | (17, 43691, 2) | (23, 47, 3) |
+| 2 | (11, 397, 4) | (29, 233, 2) |
+| 3 | (19, 174763, 3) | (31, 2147483647, 2) |
+
+The congruence system gives the following representative and period:
+\[
+ n_0=1507541355131582226716535053295317614151610218804585714563665553802581792,
+\]
+\[
+ M=1933313768616221464562827840061886727427133669076246075023196735765250084.
+\]
+Integer modular exponentiation at each \(p^{b+1}\) verifies all six exact depths. Exact-order and exact-once checks on each first contact also verify the inputs without invoking abc for this example.
