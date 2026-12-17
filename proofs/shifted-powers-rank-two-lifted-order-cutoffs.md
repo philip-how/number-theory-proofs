@@ -106,3 +106,13 @@ For squares this means one prime above \(p^{1/4}\), the remaining factor below \
 
 
 Within the remaining class for \(E=1,2\), a polynomially growing cofactor \(m\ge p^\tau\), \(0<\tau<\lambda\), gives two intermediate cutoffs. The large prime \(\ell\) lies below \(O(P^{E+1-\tau}/U)\); applying (4) to its possible values costs an error \(O(P^{E+3/2-\tau}/U)\) and main term \(O(P^{1-2\mu})\). Balancing with the rank-two bound, for which this main term is smaller at the pertinent exponent, clears the branch below order exponent \((10E+6-4\tau)/(9-6\tau)\). Alternatively, apply (4) to the possible exact \(m\), between \(p^\tau\) and \(p^\lambda\); this gives \(O(P^{1-2\tau}/\log P+P^{1/2+\lambda})\). Its balance gives cutoff exponent \(E/(1-2\tau)+2/3\). Either bound is with an arbitrary fixed power loss and the same density-one transfer. These calculations isolate the nearly-prime residual indices as the harder part of this count, rather than asserting they cannot occur.
+
+
+
+### A logarithmic improvement in the remaining index branch
+
+In the remaining \(k=\ell m\) branch, near a dyadic \(T\asymp U\), \(p\asymp P\), one has \(\ell>p^\mu\) and \(\ell\ll K=P^{E+1}/U\). In (4) count only the possible *prime* \(\ell\), not the exact composite indices \(k\): there are \(O(K/\log P)\) by the prime number theorem, since this branch gives \(K\gg P^\mu\). The total errors are therefore \(O(P^{E+3/2}/(U\log P))\); the main terms cost \(O(P^{1-2\mu}/\log P)\) and are smaller at the relevant rank balance for \(E=1,2\). Balancing the error with \(O(U^{3/2}P^{-3E/2}/\log U)\) gives \(O(U^{9/(10E+6)}/\log U)\). Combining with the other index classes improves the unconditional-in-the-index, **Dedekind-GRH** prime-row endpoint at depths \(e=2,3\) to
+\[
+ T\le U=o(X^{(10E+6)/9}),
+\]
+with growing lower cutoff or fixed anchor as above. For the subbranch \(m\ge(\log P)^\eta\), the same error gains \((\log P)^{-\eta}\), hence \(U=o(X^{(10E+6)/9}(\log X)^{2E\eta/3})\) is allowed in that subbranch. This does not change the unresolved polynomial-scale exponent for a nearly-prime index with small \(m\).
