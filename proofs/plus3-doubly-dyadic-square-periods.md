@@ -92,3 +92,27 @@ Finally let \(w=v_p(2^{p-1}-1)\) and \(w'=v_p(3^{p-1}-1)\). A hit has matching \
  p^{\max(0,e-2w)}\operatorname{lcm}(t,\operatorname{ord}_d 2).
 \]
 Indeed a hit fixes the discrete logarithm of \(b\) with respect to the odd projection of \(2\) modulo \(p^{e-w}d\). The depth classes above \(w\) have flat period through \(2w\), so the initial class can disappear before \(2w\); beyond \(2w\) the order in the wild component multiplies by \(p\) at each step, and each surviving class lifts uniquely as a class modulo a period multiplied by \(p\). This exact lift description does not imply any bound on the first physical hit.
+
+
+## 5. Two rational branches with an unsplit defect
+
+For a common-Wieferich square hit at \(k\ge a\), write \(n=2^k\), \(t=\operatorname{ord}_p2=2^a d\), and \(b=-3\), as above. Fix two rational branches \(v_i n-u_i\), with nonzero integer \(u_i\) and positive integer \(v_i\), for \(i=1,2\). Define
+\[
+ A_i=\gcd(d,v_i n-u_i),\qquad R_i=d/A_i,\qquad
+ D=\frac{d}{\operatorname{lcm}(A_1,A_2)}.
+\]
+The product \(R_1R_2=dD/\gcd(A_1,A_2)\), so at least one \(R_i\le\sqrt{dD}\). At a hit the odd projection of \(b^{v_iR_i}/2^{u_iR_i}\) is \(1\): \(R_i\) kills the remaining odd order \(d/\gcd(d,v_i n-u_i)\). Its dyadic order is \(2^{\max(a-v_2(u_i),0)}\) since \(R_i\) is odd. Thus \(p^2\) divides a nonzero marker
+\[
+ b^{v_iR_i 2^j}+2^{u_i R_i 2^j}
+ \quad\text{if }a>v_2(u_i),\quad j=a-v_2(u_i)-1,
+\]
+or the difference with \(j=0\) if \(a\le v_2(u_i)\). Clear denominators, all powers of \(2\).
+
+If \(P\le p\le 2P\) and \(D\le B=o(\log_3 P)\), the smaller \(R_i\) is at most \(\sqrt{2PB/2^a}\). The log heights summed over this one-parameter menu for each fixed \(a\) are \(O(PB)\), with constants allowed to depend on the two branches. The effective rational abc deficit from §4 bounds the sum of log repeated-prime contributions by \(O(PB/\log_3 P)\): use the deficit for \(R_i\ge P^{1/4}\) and the raw height for smaller \(R_i\). For \(a\) beyond \(2^a\asymp\log_3 P/B\), use Brun–Titchmarsh on the dyadic congruence as before. The number of common-Wieferich primes in \([P,2P]\) with any such actual square hit is therefore
+\[
+ O\left(\frac{P}{\log P}\,\frac{B}{\log_3 P}
+                 \left(1+\log\frac{\log_3 P}{B}\right)\right).
+\]
+This is \(o(P/\log P)\) for \(B=o(\log_3 P)\).
+
+The choices \(v_1=v_2=1\), \(u_1=1,u_2=-1\) give \(D=d/\gcd(d,n^2-1)\), since \(d\) is odd. This extends the half-phase result to small unsplit factors. For distinct rational branches, \(\gcd(A_1,A_2)\) divides \(|u_1v_2-u_2v_1|\), so one can instead bound the defect for the product of the two linear factors, at the cost of this fixed constant. For ordinary primes the corresponding odd order is \(pd\), and when \(p>v_i n+|u_i|\) with nonzero linear residual, its omitted part still contains \(p\). Thus this result does not reach general high ordinary singleton squares or the unrestricted common-Wieferich tail.
