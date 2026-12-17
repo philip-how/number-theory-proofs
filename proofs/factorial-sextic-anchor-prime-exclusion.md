@@ -2,7 +2,7 @@
 
 *Research note, 17 December 2026. AI-assisted derivation. This excludes prime divisors in specific ranges, not all square divisors of a fixed factorial shift.*
 
-Let \(p\equiv1\pmod6\) be prime, \(h=(p-1)/6\), and fix a rational shift \(c\ne0\) whose numerator and denominator are coprime to 3. Assume \(p\) is large enough not to divide the numerator or denominator of \(c\). For any of the anchors \(h,2h,4h,5h\), the number of primes \(X\le p\le2X\) for which \(p\mid n!+c\) at some integer within distance \(S\) of the anchor, \(1\le S\le X/12\), is
+Let \(p\equiv1\pmod6\) be prime, \(h=(p-1)/6\), and fix a fixed nonzero rational shift \(c\). Assume \(p\) is large enough not to divide the numerator or denominator of \(c\). For any of the anchors \(h,2h,4h,5h\), the number of pairs \((p,n)\) with \(X\le p\le2X\), \(p\mid n!+c\), and \(n\) within distance \(S\) of the anchor, \(1\le S\le X/12\), is
 \[
  O_c\!\left(\sqrt X\,\left(1+S+\frac{S^2\log(2S)}{\log X}\right)\right).
 \]
@@ -23,12 +23,14 @@ If \(n=h+s\), \(s>0\), write \(n!/h!\equiv v/u\) with \(u=6^s,\ v=\prod_{i=1}^s(
 \[
  c^6 u^6 L^4-(-1)^{3h+1}v^6
 \]
-to vanish modulo \(p\). For even \(h\) this is strictly positive. For odd \(h\) and \(s>0\), it is nonzero modulo 3 because exactly one of \(u,v\) is a multiple of 3. At \(s=0\), a zero marker fixes \(L\) to a finite set depending on \(c\); the Jacobi norm gives \(O_c(\sqrt X)\) possibilities for \(p\). If \(c=\pm1,\ h\) even and \(p\equiv13\pmod{24}\), the exact anchor marker would force \(L^4=-1\pmod p\), impossible since \(p\equiv5\pmod 8\).
+to vanish modulo \(p\). For even \(h\) this is strictly positive. For odd \(h\), any identically zero marker forces the signed offset \(n-h=-v_3(c)\): \(3\nmid L\), and \(v_3(v/u)=-(n-h)\). At this one fixed offset equality fixes \(|L|\); the Jacobi norm gives \(O_c(\sqrt X)\) possibilities for \(p\). If \(c=\pm1,\ h\) even and \(p\equiv13\pmod{24}\), the exact anchor marker would force \(L^4=-1\pmod p\), impossible since \(p\equiv5\pmod 8\).
 
 Each fixed \(s,L\) gives a marker of logarithmic size \(O_c(\log X+s\log(2s))\) for \(s\ge1\) and \(O_c(\log X)\) at \(s=0\). A nonzero such integer has \(O_c(1+s\log(2s)/\log X)\) distinct prime divisors in \([X,2X]\). Sum over \(|L|\le2\sqrt{2X}\) and the offsets. To reflect \(h\) to \(5h\), Wilson shows that \(p\mid n!+c\) forces the reflected factorial at \(p-1-n\) to equal \(+1/c\) or \(-1/c\) modulo \(p\). Both shifts are allowed in the same proof.
 
 ## Cubic anchors
 
-At \(2h,4h\) use instead the cubic congruences and the two linear-in-\(L\) markers from the cubic anchor note, clearing the fixed denominator for rational \(c\). Their logarithmic sizes have the same bounds and they cannot vanish at nonzero offset because precisely one of \(u,v\) is a multiple of 3, and \(L\equiv1\) there. At zero offset the marker either is nonzero or fixes \(L\), with the same \(O_c(\sqrt X)\) bound in the latter case. Counting large prime divisors of these markers gives the claimed polynomial-width bounds. The earlier cubic note still gives much lower exception counts in parts of the logarithmic-width range.
+At \(2h,4h\) use instead the cubic congruences and the two linear-in-\(L\) markers from the cubic anchor note, clearing the fixed denominator for rational \(c\). Their logarithmic sizes have the same bounds. A zero marker again forces the signed offset to be \(-v_3(c)\) and fixes \(L\), giving an \(O_c(\sqrt X)\) contribution. Counting large prime divisors of these markers gives the claimed polynomial-width bounds. The earlier cubic note still gives much lower exception counts in parts of the logarithmic-width range.
 
 A direct check of the sextic marker covered 711 primes up to 12,000, including all actual first-power hits in the tested offsets \(|s|\le4\) for shifts \(\pm1,\pm2,5,7\). The statements above use only the norm and factorial congruences and do not depend on the finite check.
+
+Since the bound counts \((p,n)\) pairs, for almost every row \(n\) it excludes first-power and square divisors in the corresponding \(O(n^{1/4-\delta})\) windows around \(6n,3n,3n/2,6n/5\), in the indicated prime residue class only.
