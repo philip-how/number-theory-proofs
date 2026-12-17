@@ -67,3 +67,15 @@ Writing \(q=(2^{p-1}-1)/p\), [Morley's congruence](https://www.jstor.org/stable/
 The tame signs are \(h!\equiv-1\) and \(h!\equiv1\bmod p\), respectively. Direct multiplication modulo \(p^3\) through \(p=25{,}000\) gives square contacts at \(p=11,47\) for the first test and \(p=71\) for the second, with no cube contacts. No infinitude of these canonical Wilson congruences is known here.
 
 The square-root-width window leaves the generic intermediate singleton outside it uncontrolled. The short rational certificate does not bound how often the actual residual belongs to the specified classes.
+
+
+## The stationary branch with the effective radical bound
+
+On the stationary branch \(E=0\bmod p\), an actual hit requires \(p^2\mid M_\sigma(t)\). The [effective radical bound independently checked by Sutherland](https://math.mit.edu/~drew/abc/#effectiveabc) makes this branch density zero throughout any width \(o(\sqrt{n\log_3 n})\), where \(\log_3\) is the three-fold natural logarithm. The claim uses the stated effective theorem, not a heuristic about Wilson quotients.
+
+Indeed \(V^2,U^2\) are coprime. Apply the log-radical bound to their sum, or to the positive difference combined with the smaller term. The prime factors of \(UV\) cost \(O(t)\) logarithmically, and \(\log|M_\sigma(t)|\asymp t\log t\). Inverting the theorem's three-level threshold on the **logarithmic** height shows
+\[
+ \log |M_\sigma(t)|-\log\operatorname{rad}(|M_\sigma(t)|)
+ \ll \frac{t\log t}{\log_3 t}.
+\]
+Concretely, the saving parameter may be chosen of order \(1/\log_4|M_\sigma(t)|\): the height threshold on \(\log |M_\sigma(t)|\) is at most a threefold exponential of a constant times the reciprocal parameter. Since \(\log |M_\sigma(t)|\asymp t\log t\), the two displayed denominator scales are comparable. Each stationary hit prime pays at least \(\log p\gg\log t\) from this deficit and can hit at most two reflected rows. The count summed through offset \(H\) is \(O(H^2/\log_3 H)\), with bounded offsets treated separately. This is \(o(X)\) in the stated growing window for \(n\le X\), and shows that the nonstationary isolated hits are the remaining density obstruction in fixed \(C\sqrt n\) windows.
