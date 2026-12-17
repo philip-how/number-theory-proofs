@@ -132,3 +132,25 @@ The uniform Chebotarev errors are negligible after summing, since $\sum |\lambda
 Use $Y=\beta X\log\log X$. For $p>y$, the total ordinary period contribution is $O(Xy^{-7/15}/\log y)=o(X/\log X)$ from the earlier sieve, even without restricting to prime rows in that part of the count. The floor contribution is $O(\beta X/\log X)$ because $\log Z\asymp\log\log X$. Choosing a sufficiently small absolute $\beta$ leaves the claimed fraction of prime rows. Larger ordinary squares and Wieferich squares beyond $y$ remain open.
 
 The point of the moving-cutoff result is the explicit perfect-power shape of $c_X$, not an optimal cutoff for unrestricted moving shifts. With unrestricted shifts, simple averaging is stronger: fix an odd primorial $B$ through a slowly growing $y$, and average $c=Bd$ over positive odd integers $d\le Y^2$. For each row the primes through $y$ are absent, and each odd $p>y$ excludes at most one residue class of $d\bmod p^2$. The mean loss from all primes through $Y$ is $O(\sum_{p>y}p^{-2}+\pi(Y)/Y^2)=o(1)$. Thus some shift in that range clears all primes through any $Y=\exp(o(X))$ on almost all rows, without the prescribed perfect-power form. Neither moving result gives a fixed translate.
+
+## Smaller moving shifts of the form \(3^j\)
+
+The same endpoint scale can be obtained with a much smaller, pure prime-power shift. Take any \(Z=Z(X)\to\infty\) with \(Z\le(\log X)^{1/40}\). Define the even exponent
+\[
+ j=\operatorname{lcm}\!\left(2,\ \prod_{3\le q\le Z,\ q\ \mathrm{prime}}q,\
+                \{\operatorname{ord}_p(3):5\le p\le Z,\ p\ \mathrm{prime}\}\right),
+ \qquad c_X=3^j.
+\]
+There is an absolute \(b>0\) such that for large \(X\), at least half the primes \(X/2<r\le X\) have no square divisor of \(2^r+c_X\) from a non-common-Wieferich prime \(p\le b r\log Z\). All prime divisibility through \(Z\), including from common Wieferich primes there, is absent. Here “common Wieferich” means Wieferich to both bases 2 and 3.
+
+The construction has \(\log j=O(Z)\): use the bound \(\operatorname{ord}_p(3)\le p-1\) and sum logarithms over the primes through \(Z\). In particular \(\log c_X\le \exp(O(Z))\). Taking \(Z=(\log X)^{1/40}\) gives \(\log c_X=X^{o(1)}\) with cutoff of order \(r\log\log r\); taking \(Z=\kappa\log\log X\) for a sufficiently small fixed \(\kappa>0\) gives \(c_X=X^{o(1)}\) with cutoff of order \(r\log\log\log r\). Compared with the preceding construction the initial range free of all prime divisors is smaller.
+
+Indeed \(p=2,3\) do not divide, and for \(5\le p\le Z\) the congruence forces \(2^r\equiv-1\bmod p\) since \(3^j\equiv1\). As \(r>p\) is prime, raising to \(r\) preserves the order of \(2\bmod p\). The implied order two is impossible for \(p\ne3\). Also each prime divisor of \(j\) is at most \(Z\). If \(p\) is Wieferich to base two but not base three, raising a square congruence \(2^r=-3^j\bmod p^2\) to the power \(p-1\) forces \(p\mid j\). That mixed case is therefore already cleared. Every other non-common-Wieferich prime to be treated is ordinary to base two.
+
+For each odd prime \(q\le Z\), \(q\mid j\) and \(q\nmid r\), so a prime \(p\equiv1\bmod q\) can divide a row only when \(2\) is a \(q\)-th power modulo \(p\). For \(Y=bX\log Z\), the same finite Frobenius–Selberg sieve as above gives \(O(Y/(\log Y\log Z))\) candidate primes through \(Y\). One can also justify the needed uniform prime counts by [Thorner–Zaman, Theorem 1.4](https://msp.org/ant/2019/13-5/ant-v13-n5-p02-s.pdf) exactly as in [the moderate-level sieve for additive packets](plus-three-unoccupied-rank-packets.md#5-a-larger-sieve-level-without-a-giant-compositum), with \(-3\) there replaced by \(2\). The simultaneous bad events for odd squarefree \(d\le Z^2\) have measure \(1/d\); the odd cyclic relative kernel over \(\mathbb Q(\zeta_d)\) has no nontrivial real character, and the same omission of at most one factor from a possible narrow exceptional Dirichlet conductor preserves the order \(\log Z\) of the sieve denominator. This argument is uniform for the stated upper bound on \(Z\).
+
+Finally \(t_p=\operatorname{ord}_p(2)\) gives one residue class modulo \(pt_p\) for each ordinary square condition. For \(Z<p\le X^{1/4}\), that modulus is at most \(X^{1/2}\) and a nonunit class contains no prime \(r>X/2\), since all prime factors of the modulus are at most \(p\). Brun–Titchmarsh bounds the total loss there by
+\[
+ O\!\left(\frac{X}{\log X}\sum_{p>Z}\frac{1}{(p-1)\varphi(t_p)}\right)=o(X/\log X).
+\]
+For \(p>X^{1/4}\), use the integer count \(X/(pt_p)+1\) per prime, with the same convergent rank-tail bound cited above giving \(o(X/\log X)\) from the period terms. The \(+1\) terms cost \(O(bX/\log X)\) by the finite Frobenius sieve. A sufficiently small absolute \(b\) proves the result. This is still a moving translate, not a theorem for any one fixed \(3^j\) across all scales.
