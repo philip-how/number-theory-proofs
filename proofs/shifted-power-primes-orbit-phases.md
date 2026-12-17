@@ -75,3 +75,29 @@ For \(x=3\) and odd prime \(m\equiv3\bmod4\), keep \(d=4r,\ R=2r,\ s=2\). Write 
  k_0 r-\nu(r-1)/m .
 \]
 Together with (5) this gives the depth bound \((k_0 e/2-o(1))m\log_2p\). These sign-sensitive statements still concern only the prescribed prime shape.
+
+## Exact disjointness and a polynomial delay when the tame order is short
+
+The first digit gives an additional all-exponent exclusion, even without the lower bounds above. More generally suppose \(Jp=x^m+2\), with \(p\) odd and \(p\nmid Jmx\nu\). Write \(q_p(u)=(u^{p-1}-1)/p\bmod p\) for \(p\nmid u\). The additivity of this digit and \(x^m=-2(1-Jp/2)\) give
+\[
+ m q_p(x)=q_p(2)+J/2\bmod p.
+\]
+If \(p\) is base-2 Wieferich, \(q_p(\pm2^n)=0\) but \(q_p(x^\nu)=\nu J/(2m)\ne0\). Therefore **no exponent** \(n\) has \(p^2\mid2^n\pm x^\nu\). This is positional disjointness for these particular prime shapes, not a statement about all Wieferich primes.
+
+Suppose, as in the two families above with \(J=1\), that \(R\equiv s\bmod m\) for a positive bounded \(s\), and \(z=x^s2^{(R-s)/m}=\varepsilon+pT\) with \(\varepsilon\in\{-1,1\}\). At a square contact take \(h=(mn-\nu)/R\) and \(k=(sh+\nu)/m\). The equality
+\[
+ 2^n/x^\nu=(-1)^k(1-Jp/2)^{-k}z^h
+\]
+then implies
+\[
+ (2mT+\varepsilon J s)h+\varepsilon J\nu\equiv0\pmod {mp}.
+\]
+Indeed the relative first digit is \(\varepsilon hT+Jk/2\), which must vanish modulo \(p\), and multiplication by \(m\) gives the displayed modulus. For fixed \(J,\nu\) and large \(m\), \(h\ge(m-\nu)/s>|J\nu|\), so the left side cannot vanish as an integer. Consequently,
+\[
+ h\ge\frac{mp-|J\nu|}{|2mT+\varepsilon Js|},
+ \qquad
+ n\ge \frac{R}{m}\frac{p-|J\nu|/m}{2|T|+|Js|/m}.
+\]
+In particular, if \(R\le\rho m\log_2p\) for fixed \(1\le\rho<2\), then \(T=O_{x,s}(p^{\rho-1})\). Combining with the tame lower bound \(R/m\gg\log p\), every actual square contact has \(n\gg p^{2-\rho}\log p\).
+
+The same argument also covers the quotient family \(J=3\), \(x\equiv7\bmod8\), \(x\equiv1\bmod3\), \(m>x+1\) an odd prime, and \(p=(x^m+2)/3\) prime. Here \(p\equiv3\bmod8\), \(R=\operatorname{ord}_p(2)/2\) is odd, and \(p-1=(x^m-1)/3\). Factor \(R=sD\), with \(s\mid x-1\) containing all prime factors from \(x-1\) and \(D\equiv1\bmod m\), since every remaining prime factor has \(x\)-order \(m\). Then \(R\equiv s\bmod m\), and \(\gcd(m,p-1)=1\) makes \(z\equiv\pm1\bmod p\), by (2) with \(1-p/2\) replaced by \(1-3p/2\). The tame comparison and the first-digit argument apply unchanged.
