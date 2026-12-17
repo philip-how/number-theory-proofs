@@ -46,3 +46,16 @@ $$
 Here $B(t)\le(\alpha+o(1))\pi(t)$ and $\int_2^X\pi(t)\,dt\sim X^2/(2\log X)$. Each bad row has $(\eta-o(1))r\log2$ simple-prime log weight, all chargeable to the failed thresholds. In the abc case this follows because the repeated mass is at most twice the radical deficit $o(r)$. In the other case use the stated 30-fold consequence. Comparing with the first-use and repeat budgets gives (2). The numerical constants follow already from the certified upper product bound through $10^4$ in the [equal-order calculation](plus-three-prime-exponent-cutoff.md).
 
 Finally, if $d_p>r$, no earlier positive row can meet the same residue class. If both bases are Wieferich, $2^r$ and $-3$ both lie in the Teichmüller subgroup modulo $p^2$, where reduction modulo $p$ is injective. This contradicts valuation one. None of these deductions controls an unrelated large singleton square witness.
+
+## Simultaneous cutoffs for both signs
+
+Require (1) for both $2^r+3$ and $2^r-3$, using $\operatorname{ord}_p(3)$ as the target order for the latter. The lower relative prime density bound is then
+$$
+ 1-\frac{2\Lambda_{\rm union} C}{\eta\log 2},\qquad
+ \Lambda_{\rm union}=\frac7{13}\prod_{\ell\ge5,\ \ell\text{ prime}}\left(1-\frac{2\ell}{\ell^3-1}\right).
+$$
+For example, $C=0.7764$ gives a strictly positive bound with checked abc. This counts a single combined first-use budget, not the sum of two separate size budgets.
+
+For the finite Chebotarev tests, odd-primary order valuations of $3$ and $-3$ agree. At $s=v_2(p-1)=1$, at least one sign always passes the two-primary order comparison, so its contribution, including the three-primary test, is $(10/13)/2$. At $s=2$ the two signs both pass exactly when $p\equiv2\bmod3$, contributing $1/8$. At $s\ge3$, passing requires $p\equiv1\bmod3$; conditional on this and the cyclotomic data, use the two uniform even power-symbol coordinates from the [equal-order calculation](plus-three-prime-exponent-cutoff.md). Divide them by two to get uniform coordinates modulo $2^{s-1}$. Changing the sign in the target adds the top bit to its coordinate. For $k=s-1$, the union of the two matching tests therefore has probability $1/3+(8/3)4^{-k}$: the single-sign probability is $1/3+(2/3)4^{-k}$, and the union adds the two cases in which the coordinates are $0,2^{k-1}$ in opposite order. The weighted sum over $s\ge3$ is $3/28$, and the three-primary factor restricted to $p\equiv1\bmod3$ is $7/26$. Thus the combined two-three factor is $(10/13)/2+1/8+(7/26)(3/28)=7/13$. As before only fixed finite tests are used, with their density tending to the displayed constant.
+
+If either sign fails on a row, charge the simple-prime mass of just one failing sign. A prime repeated across opposite signs has $2^{r-r'}\equiv-1\bmod p$, hence $d_p\le2X$ when both rows are at most $X$. All repeated uses across the two signs therefore still cost $O(X^{3/2})$ by the same order-marker summation. Target-order costs are bounded separately for $3$ and $-3$. The single-use size budget now uses the union Chebotarev factor, and the same partial summation gives the asserted density.
