@@ -2,9 +2,11 @@
 
 **Conditional on Dedekind GRH for the explicit fields below.** Fix \(s\ge0\), and let \(r\) run over primes. The lower relative density of rows whose dyadic cyclotomic layer \(\Phi_{2^{s+1}r}(2)\) has no primitive prime \(p\le r^{1+\delta}\) is at least
 \[
-1-\frac{4A_s\delta}{1-3\delta},\qquad A_s=\begin{cases}2&s=1,\\1&s\ne1.\end{cases}
+  1-A_s\log\!\left(\frac{1+\delta}{1-3\delta}\right),
+  \qquad
+  A_s=\begin{cases}2&s=1,\\1&s\ne1.\end{cases}
 \]
-In particular this is positive when \(\delta<1/7\) for \(s\ne1\), or \(\delta<1/11\) for \(s=1\). Simultaneously for **all** colors \(u\ge0\), the lower relative density with no prime \(p\le r\exp(\kappa\sqrt{\log r})\) of order \(2^u r\) is at least \(1-2\kappa^2/\log2\). These statements include actual Wieferich primes in the stated ranges, but do not control larger factors or settle fixed-shift squarefreeness.
+This is positive for \(\delta<(\exp(1/A_s)-1)/(1+3\exp(1/A_s))\), approximately 0.188 when \(s\ne1\) and 0.109 when \(s=1\). Simultaneously for **all** colors \(u\ge0\), the lower relative density with no prime \(p\le r\exp(\kappa\sqrt{\log r})\) of order \(2^u r\) is at least \(1-2\kappa^2/\log2\). These statements include actual Wieferich primes in the stated ranges, but do not control larger factors or settle fixed-shift squarefreeness.
 
 The underlying Kummer/Selberg method is due to Murata–Pomerance, [On the largest prime factor of a Mersenne number](https://math.dartmouth.edu/~carlp/PDF/murata4.pdf), Lemmas 2–5 and Theorem 3; their Theorem 3 already gives the O(ε) exception estimate for the least factor in the prime-exponent Mersenne case. The additions here are the explicit 2-adic coefficients for plus, the cancellation of local sieve factors in the density constants, and a simultaneous estimate uniform in all dyadic colors. Do not claim novelty for the general cutoff technique or the corresponding minus-order method. Warren–Bray [1967](https://msp.org/pjm/1967/22-3/pjm-v22-n3-p15-s.pdf) already explain the Fermat/Mersenne-to-Wieferich criterion.
 
@@ -82,7 +84,29 @@ Here \(B_{\ell,0}\) and \(B_{\ell,1}\) denote the nondividing and dividing cases
 
 For \(k=2^a j\) with \(j\) odd, \(B_{\ell,k}=B_{\ell,j}\). The table and \(1/\phi(2^a)=2^{1-a}\) for \(a\ge1\) therefore give logarithmic coefficient \(A_s D_S\), where \(A_s=2\) for \(s=1\) and is 1 otherwise, in the corresponding \(b_q(k)\)-weighted sum. Indeed for \(q=2\) the odd \(k\) coefficient is \(1/2\) and the \(a\ge2\) coefficient sum is \(1/2\); for \(q\ge8\) even \(k\) give coefficient 1; for \(q=4\) odd and even give 1 each. The summation errors are \(O_S(1)\) since \(\sum_{a\ge1}a2^{-a}<\infty\).
 
-With \(p\le r^{1+\delta}\) one has \(k\le(2X)^\delta\). The summed Chebotarev error is \(O_q(X^{1/2+2\theta+3\delta/2}\log^2 X)\). For any \(2\theta+3\delta/2<1/2\), take \(X\to\infty\) first, then let \(S\) exhaust the odd primes. The relative density upper bound on bad rows is \(A_s\delta/\theta\). Finally let \(\theta\uparrow(1-3\delta)/4\). Dyadic interval bounds imply the stated natural lower relative density by summing dyads. The endpoint in this optimization is a numerical bound on the density, not a claim of an error estimate at the endpoint.
+### Adaptive sieve range
+
+Keep the interval logarithm \(\operatorname{Li}(2qkX+1)-\operatorname{Li}(qkX+1)\le qkX/\log(qkX)\) and take
+\[
+ z_k=X^{1/4-\eta} k^{-3/4}
+\]
+for any fixed small \(\eta>0\), uniformly for \(k\le (2X)^\delta\) with \(\delta<1/3\) and \(1/4-\eta-3\delta/4>0\). The sum of the prime-count errors in the Selberg square form is
+\[
+ O_q\!\left(\sum_{k\le(2X)^\delta}
+         z_k^2\sqrt{kX}\log^2 X\right)
+ =O_q(X^{1-2\eta}\log^3 X)=o(X/\log X).
+\]
+For any fixed set \(S\) in the preceding local argument, partial summation using the \(A_s D_S\log Y+O_S(1)\) weighted counting law gives the relative bad density upper bound
+\[
+ \frac{A_s D_S}{C_0}
+ \int_0^\delta \frac{dt}{(1+t)(1/4-\eta-3t/4)},
+ \qquad t=\frac{\log k}{\log X}.
+\]
+Indeed the Selberg main summand has the two logarithms \(\log(qkX)\) and \(\log z_k\); their normalized reciprocals give the displayed weight. The fixed \(q\) in \(\log(qkX)\) and the factor \(2^\delta\) in the cutoff do not affect the limit. First let \(X\to\infty\), then exhaust the odd primes by \(S\) so \(D_S\to C_0\), then let \(\eta\downarrow0\). The integrand becomes
+\[
+ \frac4{(1+t)(1-3t)}=\frac1{1+t}+\frac3{1-3t},
+\]
+giving the stated logarithmic constant. For example in colors \(s\ne1\) the clean lower proportion through \(p\le r^{1.16}\) is greater than 19.7%. Dyadic interval bounds give the claimed natural lower relative density by summing dyads.
 
 For fixed s and large odd prime r, all nonseed factors of 2^(2^s r)+1 are primitive, since the order has 2-adic part 2^(s+1) and odd part 1 or r; the odd-part-1 factors are exactly from F_s, and their valuations do not change for r∤F_s by LTE. Primitive p satisfies p>r, and v_p(2^(2^s r)+1)≥2 iff p is base-2 Wieferich, again by LTE/order lifting.
 
@@ -95,3 +119,17 @@ The same fixed-\(S\) improvement applies to the odd variable \(j\) in every colo
  D_S\frac{(\log K_X)^2}{2\log2}+O_S(\log K_X),
 \]
 by summing over \(j\le K_X/2^v\). Hence taking \(X\to\infty\), \(S\) exhausting the odd primes, and \(\theta\uparrow1/4\) gives relative bad density at most \(2\kappa^2/\log2\). For example, at least half of prime \(r\) satisfy the simultaneous cutoff with \(\kappa=\sqrt{\log2}/2\). If \(\log K_X=o(\sqrt{\log X})\), almost all prime rows satisfy it. The case \(u=0\) includes the prime-exponent Mersenne layer and \(u\ge1\) the corresponding plus layers. Larger primes remain unaddressed.
+
+## Remaining high-index Wieferich branch
+
+Assume \(F_s=2^{2^s}+1\) is squarefree. If only finitely many rows \(2^{2^s r}+1\) are squarefree, then every sufficiently large prime \(r\) in the positive-density cleaned set must have an actual base-2 Wieferich divisor \(p>r^{1+\delta}\) of exact order \(2^{s+1}r\), and different \(r\)'s require distinct \(p\)'s. Its residual index is at least a constant (depending on \(s\)) times \(p^{\delta/(1+\delta)}\). In particular, for any fixed
+\[
+ \beta<\frac{1-\exp(-1/A_s)}4,
+\]
+finiteness of the Wieferich primes of this color with residual index \(>p^\beta\) would suffice under GRH to give infinitely many entirely squarefree rows. This conclusion uses no hypothesis on the small-index Wieferich primes.
+
+If one additionally assumes the usual qualitative abc inequality, this particular high-index branch under eventual failure would have to satisfy
+\[
+ \frac{W_{s,\beta}(Y)\log\log Y}{\log Y}\longrightarrow+\infty
+\]
+where \(W_{s,\beta}\) counts the indicated Wieferich primes at most \(Y\). Indeed abc applied to \(2^{2^s r}+1\) gives \(p=\exp(o(r))\) uniformly over actual square divisors \(p^2\); a square factor lowers the radical by at least \(p\). For each fixed \(\varepsilon>0\), count the cleaned prime \(r\) up to \((\log Y)/\varepsilon\) and then let \(\varepsilon\) tend to zero. These are necessary consequences of eventual failure, not upper bounds or squarefree-infinitude theorems.
