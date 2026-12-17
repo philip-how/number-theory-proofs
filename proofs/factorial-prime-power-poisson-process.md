@@ -45,3 +45,59 @@ For a rectangle \(R_i\) with horizontal length \(u_i\) and mark length \(v_i\), 
            \int_I\prod_i\bigl(|R_i|\,t^{-e}\bigr)^{r_i}\,dt .
 \]
 These are the moments of the claimed mixture of independent Poisson variables. The bounded conditional means give a moment-determinate limit (its multivariate moment generating function is finite everywhere); the method of moments proves the stated convergence. Taking the whole horizontal interval and the mark range \([-\lambda,\lambda]\) gives the unmarked formula. None of these error estimates resolves the microscopic interval corresponding to one fixed nonzero \(c\).
+
+## Growing shift windows: relative vacancy and a Gaussian count
+
+Keep the same prime scale and put \(Z_p=\#\{X<n\le2X: |c_{p,n}|\le\lambda P^e/X\}\). Write \(B=(\log P)^3/(\log((2X)!))^2\).
+
+* Uniformly for \(\lambda\ge1\), \(\lambda^2=o(X)\), and \((\lambda+\log\log X)^2\log X=o(B)\), the fraction of primes with \(Z_p=0\) is
+\[
+       (1+o(1))\int_1^2 \exp(-2\lambda t^{-e})\,dt .
+\]
+For example this allows \(\lambda=X^\gamma\) with any fixed \(\gamma<\min(1/2,3\epsilon/2)\).
+* If \(\lambda\to\infty,\ \lambda=o(X)\), and \((\lambda+(\log\log X)^2)\log X=o(B)\), then jointly with \(t=p/P\),
+\[
+       \frac{Z_p-2\lambda t^{-e}}{\sqrt{2\lambda t^{-e}}}
+\]
+converges to a standard normal independent of \(t\). This includes \(\lambda=X^\gamma\) for fixed \(0<\gamma<\min(1,3\epsilon)\).
+
+Both statements concern shift budgets growing with \(P\), not fixed shifts. The first is a relative asymptotic even when the vacancy probability tends to zero.
+
+### Uniform cluster comparison
+
+Freeze a \(t\)-bin endpoint and write \(p_0=2\lambda t^{-e}/X\) for the length of the circle test interval, and \(u=C_e\lambda/X\) with a sufficiently large fixed constant. Retain the cluster definition above with gap \(G\), but allow \(G\) to grow. For a cluster \(C\) of size \(k\), write \(\mu_C\) for its one-phase measure. The component argument gives \(\mu_C\le u^k\). In addition, for \(k\ge2\),
+\[
+                      |\mu_C-p_0^k|\ll u^k/\lambda, \tag{3}
+\]
+absorbing a fixed factor per step into \(C_e\); equality holds for singletons. At multiplier \(K_i\), intersecting any previous interval with the new test differs from \(p_0\) times its length by at most \(2p_0/K_i\): completed periods average exactly, leaving at most two partial periods. The number of previous components is at most \(C_e^{\,i}p_0^{i-2}K_{i-1}\) by the component induction, since \(p_0K_i/K_{i-1}\gg_e1\). Thus the preceding error is \(O(C_e^{\,i}p_0^i/\lambda)\) by \(K_i/K_{i-1}\ge X\). Telescoping proves (3).
+
+For all subsets of size at most \(R+1\), use the preceding Fourier proof with each cutoff on the order of \(K_j X^{C R}\) and sufficiently small ramp widths (or Fejér enlargements). Choose \(G\) a sufficiently large constant times \(R\). The sum of the spans of the clusters of any such tuple is \(O(RG)\), so \(\sum_j\log K_j=O(RG\log X)\). All Fourier coefficient costs are therefore \(\exp(O(R^2\log X))\), and the largest nonzero factorial phase still dominates the earlier clusters. When \(R^2\log X=o(B)\), the actual subset probabilities, normalized within a \(t\)-bin of width comparable to \(1/X\), differ from the products of ideal cluster measures by
+\[
+ O(X^{-10R}+\exp(-c B+O(R^2\log X))) .
+\]
+The short-interval prime number theorem supplies the bin counts, since its prime interval has length \(P/X=P^{1-o(1)}\). The normalization cost is absorbed in the stated Fourier error. The sum of these errors over all subsets of size at most \(R+1\) is negligible even relative to \(\exp(-C\lambda)\) in the vacancy argument below.
+
+### Vacancy by a signed cluster recurrence
+
+Let \(F_i\) be the ideal inclusion-exclusion sum over subsets of the first \(i\) rows, with each cluster assigned weight \(w_C=(-1)^{|C|}\mu_C\). Put \(F_i=1\) for \(i\le0\). Grouping by the last cluster gives the exact recurrence
+\[
+ F_i=F_{i-1}+\sum_{\max C=i}w_C F_{\min C-G}.
+\]
+The sum runs over connected clusters in the gap rule. A cluster of size \(k\) ending at \(i\) has at most \(G^{k-1}\) possibilities. If the weights were \((-p_0)^{|C|}\), the recurrence would give \((1-p_0)^i\), since each subset then has precisely its independent weight.
+
+Write \(b=1-p_0\) and compare successive ratios \(F_i/F_{i-1}\) to \(b\). A term of size \(k\) uses a product of at most \(Gk\) preceding inverse ratios. As long as the preceding ratios are \(1+O(u)\), this product is \(\exp(O(Gku))\); replacing those ratios by \(b\) changes the product by \(O(Gk\,\Delta_i\exp(O(Gku)))\), where \(\Delta_i=\max_{l<i}|F_l/F_{l-1}-b|\). The weight changes from (3), beginning at \(k=2\), total \(O(Gu^2/\lambda)\). The inverse-ratio changes total \(O(Gp_0\Delta_i)\) after summing the geometric series in \(Gu\). With \(R=\lceil K(1+\lambda)+\log\log X\rceil\), for a sufficiently large fixed \(K\), \(Gu=o(1)\) by \(\lambda^2=o(X)\). Induction now yields positive ratios \(b+O(Gu^2/\lambda)\). Summing logarithms gives
+\[
+ \log F_X = X\log(1-p_0)+O(G\lambda/X)
+             =-2\lambda t^{-e}+o(1).
+\]
+The absolute ideal inclusion-exclusion tail from orders at least \(R\) is at most \(\sum_{k\ge R}(Xu)^k/k!=o(e^{-2\lambda})\), by the choice of \(K\) and the added \(\log\log X\). Bonferroni brackets the actual vacancy by the adjacent finite sums; their Fourier comparison to the ideal sums is accurate to \(o(e^{-2\lambda})\). Throughout a \(1/X\)-width \(t\)-bin the target exponents differ by \(o(1)\) in the vacancy exponential. Monotone bracketing at the endpoints, the uniform bin prime counts, and a relative Riemann sum give the asserted integral.
+
+### Gaussian counts by the same recurrence
+
+At a frozen endpoint put \(\mu=Xp_0\) and for a fixed real \(v\) let \(z=e^{iv/\sqrt\mu}-1\). Use the cluster sums with complex weights \(z^{|C|}\mu_C\) and compare to the independent weights \((zp_0)^{|C|}\). Now the activity is \(u'=O_v(\sqrt\lambda/X)\). Take \(R=\lceil K\sqrt\lambda+\log\log X\rceil\), \(G\asymp R\). The same ratio induction in a complex neighborhood of 1 gives error \(O(G(u')^2/\lambda)\) per step, because (3) still contributes its extra \(1/\lambda\). Summed over \(X\) steps the error is \(O(G/X)=o(1)\), and the ideal generating function equals \((1+zp_0)^X(1+o(1))\). Its absolute truncation tail is bounded by \(\sum_{k>R}(C_v\sqrt\lambda)^k/k!=o(1)\) for sufficiently large \(K\).
+
+For the actual generating function, Taylor expansion along the segment \(1+s z,\ 0\le s\le1\), has remainder at most \(|z|^{R+1}\binom{Z_p}{R+1}\) because \(|1+s z|\le1\). The one additional factorial moment bound gives a negligible expectation for this remainder, with the same choice of \(R\); the Fourier comparison applies since \(R^2\log X=o(B)\). Therefore the centered characteristic function is
+\[
+ e^{-iv\sqrt\mu}(1+zp_0)^X+o(1)\longrightarrow e^{-v^2/2}.
+\]
+The binomial second-order error is \(O(p_0)=o(1)\). On \(t\)-bins of width comparable to \(1/X\) the frozen and actual means differ by \(o(\sqrt{\lambda})\). By the single-phase estimate the expected number of rows whose threshold test differs between bin endpoints is \(O(\lambda/X)+o(1)\), so replacing the fixed endpoint by the actual \(t\) does not change the limit. Uniform bin counts finish the joint convergence.
