@@ -55,3 +55,50 @@ A linear factorization sharpens the quartic window pointwise. Write the rational
 As \(|b_0|\le\sqrt p\), at the exact lower anchor these integers have absolute values \(<p\) for sufficiently large \(p\), so \(2C^2 b_0=\pm D^2\) is necessary. In particular for every fixed nonzero integer \(c\) the exact lower anchor is eventually free of first-power hits. At the exact upper anchor Wilson gives the reciprocal shift, so it is also eventually clear for odd integer \(c\); for even \(c\), it can only hit the thin family \(|b_0|=c^2/2\).
 
 For a fixed integer shift and forward offsets \(1\le s\le(1/2-\epsilon)\log p/\log\log p\), \(u=4^s,\ v=\prod_{i=1}^s(4i-1)\): both linear factors again have size \(<p\), and neither is zero by parity. For backward offsets \(1\le s\le(1/4-\epsilon)\log p/\log\log p\), the same size estimate holds with \(u=\prod_{i=0}^{s-1}(-4i-1), v=4^s\). Zero is impossible for \(s\ge2\), since \(|u|>1\) is odd and would divide \(v^2\); for \(s=1\) it requires \(|b_0|=8/c^2\). For a fixed rational shift, zero factor offsets in either direction form a finite set: forward equality fixes the offset by the 2-adic valuations and backward equality requires the odd product \(|u|\) to divide \(D\). This yields pointwise narrow quartic windows in addition to the wider density-one windows.
+
+
+## Exact square and cube gates at the sextic anchor
+
+Let \(W=((p-1)!+1)/p\), \(q_i=(i^{p-1}-1)/p\), \(H_j=\sum_{i=1}^j1/i\), \(H_j^{(2)}=\sum_{i=1}^j1/i^2\), and \(\sigma=(-1)^{3h+1}\). At offset \(n=h+s\), use the rational ratio \(v/u\) defined above (assume \(0\le n<p\)). Then
+\[
+ L^4(n!)^6\equiv \sigma(v/u)^6
+       \left(1+p(H_n-W+4/L^2)\right)\pmod{p^2}.
+\]
+Consequently, after verifying \(p\mid n!+c\) with \(p\nmid6c\), one has \(p^2\mid n!+c\) precisely when
+\[
+ c^6u^6L^4\equiv \sigma v^6(1+p(H_n-W+4/L^2))\pmod{p^2}.
+\]
+The initial first-power check is necessary, since raising to the sixth power is not generally injective modulo \(p\). Once \(n!\equiv-c\pmod p\), the quotient of \((n!)^6-c^6\) by \(n!+c\) is a \(p\)-unit, so the gate has the stated equivalence.
+
+Here is a derivation, including the next digit. Set \(A=(2h)!\), \(U=(3h)!\), \(M=(4h)!A\), and \(E=\prod_{i=1}^h(1+p/(2i-1))\). Direct duplication gives \(h!=UA^2E/(4^h M)\) exactly. Wilson's complementary products give
+\[
+ M=(p-1)!/\textstyle\prod_{i\le2h}(1-p/i),\qquad
+ U^2/\sigma=-(p-1)!/\textstyle\prod_{i\le3h}(1-p/i).
+\]
+With the \(p\)-adic embedding where \(J\equiv L\bmod p\), the classical [Evans–Yeung and Cosgrave–Dilcher congruences, Theorems 5 and 6](https://www.impan.pl/shop/en/publication/transaction/download/product/83968) give
+\[
+ M/A^3\equiv-J\left(1+\frac{p^2}{6}\,B_{p-2}(1/3)\right)\pmod{p^3},
+ \qquad B_{p-2}(1/3)/2\equiv H_{2h}^{(2)}\pmod p.
+\]
+Also \(J(L-J)=p\), so the truncated \(p\)-adic log of \(L/J\) is \(p/L^2+3p^2/(2L^4)\) modulo \(p^3\). Use \(4^{3h}=1+p q_2\), \(H_{3h}^{(2)}=0\bmod p\), and expand the logs of the preceding products. At the anchor this gives
+\[
+\begin{aligned}
+ \log\big(\sigma L^4(h!)^6\big)
+ &\equiv p\big(3H_{3h}+4H_{2h}-3H_h-W-2q_2+4/L^2\big)\\
+ &\quad +p^2\big(\tfrac34 H_h^{(2)}-\tfrac{16}3H_{2h}^{(2)}
+           +q_2^2-W^2/2+6/L^4\big)\pmod{p^3}.
+\end{aligned}
+\]
+Here \(\log(1+x)=x-x^2/2\bmod p^3\) for \(x\in p\mathbf Z_p\), and the first-order coefficient is retained modulo \(p^2\). For the offset, replace \((h!)^6\) inside that log by \((n!u/v)^6\) and add
+\[
+ p(H_n-H_h)+\frac{p^2}{12}(H_n^{(2)}-H_h^{(2)})
+\]
+to the right. This follows by applying the same truncated log to each factor \(1+p/(6i-1)\), or its backward reciprocal. Modulo \(p\), the first-order coefficient at the anchor reduces to \(H_h-W+4/L^2\) by [Lehmer's harmonic congruences](https://www.cambridge.org/core/services/aop-cambridge-core/content/view/2F1F63AD3ADB0C27EB6AA07015493C54/S0004972717000181a.pdf/congruences-for-truncated-hypergeometric-series-dollar2f1dollar.pdf), giving the square gate above. The cube gate follows by taking the truncated log of the two units after verifying the first-power root. The square formula was checked directly at 384 anchor primes below 6,000; the cube formula at 148 anchor primes below 2,000 and at 1,326 offsets.
+
+For a reflected pair, use \(c'=(-1)^{n+1}/c\) at \(p-1-n\). If both square divisibilities hold, Wilson's complementary product forces \(H_n=W\bmod p\). It follows that a zero integer marker \(c^6 u^6 L^4=\sigma v^6\) cannot give simultaneous reflected squares, since the square gate would then force \(H_n-W=-4/L^2\). More generally simultaneous reflected squares force
+\[
+ p^2\mid c^6u^6L^6-\sigma v^6(L^2+4p)
+\]
+after clearing any fixed denominator. When \(h\) is even this marker is positive. If \(|L|\le p^\gamma\) with \(\gamma<1/3\) and \(0\le s\le(1/6-\epsilon)\log p/\log\log p\), the marker is \(o(p^2)\) for fixed \(c\); the same holds backward for \(|s|\le\alpha\log p/\log\log p\) with \(\alpha+\gamma<1/3\). This excludes paired squares, not an isolated square.
+
+For a single hit in a smaller even-\(h\) cone, use \(p=a_0^2+b_0^2\), \(a_0\) odd and \(b_0\) even, so \(U=\pm a_0/b_0\bmod p\). Then a first-power hit forces \(c^3u^3L^2b_0=\pm a_0 v^3\bmod p\). If \(c\) is an integer, \(|b_0|\le p^\beta,\ |L|\le p^\gamma,\ \beta+2\gamma<1\), and \(0\le s\le(1/6-\epsilon)\log p/\log\log p\), both sides are \(o(p)\). Equality is impossible by parity, since the right side is odd and the left side even. This is a restricted pointwise exclusion only.
