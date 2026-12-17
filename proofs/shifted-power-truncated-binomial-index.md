@@ -50,3 +50,8 @@ This encodes each actual singleton square in the local index of many uniform mon
 The same local proof actually needs only \(p\nmid 6n\binom{n-1}{m-1}\), not \(p>n\): the identity \(m\binom n m=n\binom{n-1}{m-1}\) then guarantees the required two units. In particular at \(m=2\), the single trinomial \(F_{n,2}(T)=T^n+(3n/2)T+3(1-n)\) has local index \(p^{\lfloor v_p(2^n+3)/2\rfloor}\) at every \(p\nmid6n(n-1)\), interpreting the exponent as zero if \(p\nmid 2^n+3\). Thus outside this explicit exceptional set its index is exactly the square root of the largest square divisor of the row. This is an exact arithmetic equivalent of the tail, not a new bound.
 
 The algebraic identity works verbatim for \(b^n+c\) by expanding at \(T=b\) and taking \(t=c/b^n\), with the local version requiring \(p\nmid bcn\binom{n-1}{m-1}\). The +3 version is the intended application.
+
+
+## Exact sample
+
+For \(n=395\), the actual early square prime \(p=937\) satisfies \(2^{395}+3\equiv434\cdot 937^2\bmod 937^3\); in particular the valuation is exactly two. At \(m=2\), \(Q(0)\equiv904\bmod937\), and \(-434/904\equiv723\bmod937\) is a square, since \(723^{468}\equiv1\bmod937\). The two roots of the cluster therefore split over \(\mathbb Q_{937}\) and the local index is \(937\). At \(m=244\) the same square produces local index \(937^{122}\). This larger polynomial is Eisenstein at 3, since the leading base-3 digit of \(394\) is 1 and Lucas's congruence gives \(3\nmid\binom{394}{243}\). The square witness is the one in the [early-hit census](plus-three-early-square-hits.md); the residues here also follow by direct modular exponentiation.
