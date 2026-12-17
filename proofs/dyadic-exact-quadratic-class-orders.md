@@ -11,7 +11,7 @@ Write \(\operatorname{sf}(N)\) for the squarefree integer \(D>0\) such that \(N=
  \operatorname{sf}(2^{2m}+1)\gg
  4^{\omega(D)}\frac{m^4}{(\log(2m))^2}.
 \]
-The corresponding imaginary-minus argument gives \(D\gg4^{\omega(D)}n^2/(\log(2n))^2\). The implied constants are absolute. The imaginary class-number divisibility with its exception was proved by [J. H. E. Cohn](https://doi.org/10.1090/S0002-9939-01-06255-4); the 2-adic trace argument below gives a self-contained proof via the identified ideal. The [existing real even-plus proof](dyadic-class-order-certificates.md) uses trace recurrences and Pythagorean triples. This note gives a shorter alternative based on 2-adic traces and balancing the two real embeddings.
+The corresponding imaginary-minus argument gives \(D\gg4^{\omega(D)}n^2/(\log(2n))^2\). The implied constants are absolute. The imaginary class-number divisibility with its exception was proved by [J. H. E. Cohn](https://doi.org/10.1090/S0002-9939-01-06255-4); the 2-adic trace argument below gives a self-contained proof via the identified ideal. The [existing real even-plus proof](dyadic-class-order-certificates.md) uses trace recurrences and Pythagorean triples. This note gives a shorter alternative based on 2-adic traces and balancing the two real embeddings. [Ichimura’s 1985 construction, §4](https://doi.org/10.1017/S0027763000021498), already obtains order \(m-1\) in the order of conductor \(b\) in the same real field; the exact assertion here is about the **maximal** order, where the order can drop, as at \(m=5\). [Ichimura’s 1999 paper, Part III](https://doi.org/10.3792/pjaa.75.176), treats the maximal order eventually under abc.
 
 ## Common 2-adic step
 
@@ -107,3 +107,7 @@ If \(n\) is odd, define \(x=2^{(n+1)/2}\), \(\alpha=x+b\sqrt{2D}\), of norm \(-2
        (a^2/2)^{(k-1)/2-j}(Du^2)^j .
 \]
 The sum is odd because only its last term is odd, and is larger than 1 if \(k>1\). As the real coefficient is \(x\), this forces \(k=1\). In all cases the ordinary regulator is within a factor two of the positive norm-one regulator, so it is \(\asymp n\). The real class number formula and genus lower bound now give \(D\gg4^{\omega(D)}n^2/(\log(2n))^2\) for all these rows. None of the regulator or class calculations alone excludes every square divisor.
+
+## Every order at the split prime 2 in a maximal real quadratic order
+
+For \(d\ge1,\ d\ne4\), take \(m=d+1\) in the real-plus theorem. The one missing order \(4\) is realized in \(\mathbb Q(\sqrt{777})\), a field appearing in [Ichimura’s 1999 construction of powers of two](https://doi.org/10.3792/pjaa.75.150). Indeed \((29+\sqrt{777})/2\) has norm 16 and odd trace. A hypothetical proper generator of norm \(\pm z\), \(z=2,4\), can be balanced by the unit \(223+8\sqrt{777}\), giving \(|T|^2\le448 z\). Since \(T^2-4\tau z=777 u^2\) and \(u\ne0\), this forces \(|u|=1\); none of \(777\pm8,777\pm16\) is a square. Thus the order is exactly 4. This is the surjectivity question at \(p=2\) in Ichimura’s Remark 3, not the separate question of infinitely many real fields for each order.
