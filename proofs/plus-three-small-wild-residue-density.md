@@ -73,3 +73,10 @@ Inclusion–exclusion with the CRT gives finite densities \(0.10389621188749\ldo
  \qquad(P\le p<2P).
 \]
 In the dyadic sum the increase in \(\log\log(2P)\) from one band to the next is bounded above by \(\log2/\log(40{,}000{,}000)\). This bounds the prime tail by \(0.000284\) per digit. These give the intervals stated above. They leave uncounted all square witnesses with large wild residue, including a generic early zero carry whose exponent itself is a large wild residue.
+
+
+## A slowly growing digit window for ordinary primes
+
+There is also a limit theorem with a growing window on **ordinary** primes, meaning \(q_p(2)\ne0\). Let \(B(X)\to\infty\) with \(B(X)\le\frac14\log X\). Among \(n\le X\), count rows having at least one ordinary square witness with a representative \(m\equiv n\bmod p\) satisfying \(|m|\le B(X)\). On integer rows and on prime rows, the limiting density is the corresponding finite-CRT limit for *all* ordinary square-hit classes, without any wild-digit restriction in that finite limit.
+
+For every fixed finite prime screen the growing window eventually admits every residue. In the tail, each ordinary prime still contributes only one possible wild residue modulo \(p\), by (1), so its candidate cost does not grow with the number of integers in the window. Discard \(n\le B(X)\). If \(p>4X/\log X\), then \(n=m+kp\) implies \(1\le k\le(\frac14+o(1))\log X\). The same tame argument forces \(p\mid 2^{m+k}+3\) after clearing the denominator. Its log height is at most \((\frac12+o(1))(\log2)\log X<\log p\), an impossibility. Thus the high-prime floors still have size \(O(\pi(4X/\log X))=o(X/\log X)\), and the previous tail transfer applies. For common Wieferich primes (1) does not pick out one residue, so this growing-window statement does not include them. It does not assert the full ordinary-square density without the restriction on the actual wild residue.
