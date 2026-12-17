@@ -49,7 +49,7 @@ For \(p>J^{1/3}\), count across **all** products \(y\le2KJ\) in one class modulo
 \[
   Y=c\,JV(K)\log J,\qquad 0<c<1-\log 2,
 \]
-the one-per-prime terms cost at most \((c+o(1))JV(K)\). A positive proportion of the rough bases therefore clear **all** ordinary prime squares up through \(Y\) in every row. If \(K=o(\sqrt{\log X\,\log\log X})\), then \(M_K=X^{o(1)}\) and \(Y=X^{1-o(1)}\). This conclusion does not assert that even one row is wholly squarefree.
+the one-per-prime terms cost at most \((c+o(1))JV(K)\). A positive proportion of the rough bases therefore clear **all** ordinary prime squares up through \(Y\) in every row. If \(K=o(\sqrt{\log X\,\log\log X})\), then \(M_K=X^{o(1)}\) and \(Y=X^{1-o(1)}\). More precisely, taking \(K=\lfloor(\log\log X)^a\rfloor\) for any fixed \(0<a<1/2\) gives \(M_K=(\log X)^{o(1)}\) and \(Y=X(\log X)^{1-o(1)}\), even though the number of packet members tends to infinity. Since the largest row exponent is at most \(2KX\), this is also a cutoff of the stated scale \(N(\log N)^{1-o(1)}\) in terms of each individual packet exponent \(N\). This conclusion does not assert that even one row is wholly squarefree.
 
 ## 3. Several shifts, with fixed seed primes removed
 
