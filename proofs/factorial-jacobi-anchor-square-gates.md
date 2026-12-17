@@ -245,3 +245,33 @@ Actual reflected pairs have unit shifts for large \(p\), by Wilson. For positive
 Two other forward cones exclude pairs when \(\alpha<1/8\) and either \(|a|\le X^{1/4-\eta}\) or \(|b|\le X^{1/4-\eta}\). Write \(A=2a^2-p=p-4b^2\). If \(a\) is small, reduction modulo \(A\) gives \(A\mid4K a^4+\varepsilon d v^4\). Here \(|A|\asymp X\) and the numerator is \(o(X)\), so it vanishes. Substitution and cancellation give \(M u^4=-K(p+2a^2)\). Hence \(L=K/u^4\) is integral because \(|u|=8^s\) and \(p+2a^2\) is odd. The identity \(4d^2=(1-3L)a^2+2(1-L)b^2\) gives \(L\equiv3\bmod8\), because \(a\) is odd and \(b\) even. But \(-3<L<1\) from \(M=4d^2-p\) and \(0<d^2<p\), a contradiction. If \(b\) is small, reduce instead with \(p\equiv4b^2\bmod A\) to get \(16K b^4+\varepsilon d v^4=0\). This time \(M u^4=K(p+4b^2)\), and the integer \(L\) lies in \((-1,3)\). The equality \(4d^2=(1+L)a^2+2(1+3L)b^2\) implies \(L\equiv-1\bmod8\), again impossible.
 
 These are limited reflected-pair results and do not rule out isolated square contacts.
+
+### First-power singleton bounds in eighth-anchor coordinate cones
+
+Fix a nonzero integer lower shift, take \(p\asymp X\), and let \(0\le s\le\alpha\log X/\log\log X\), with \(\alpha>0\) fixed. In this forward range \(|u|\le |c|8^s=X^{o(1)}\) and \(v\) is odd, \(v\le X^{\alpha+o(1)}\). Every actual tame hit has
+\[
+ 8a^2d u^4-\varepsilon v^4=kp
+\]
+for integers \(k\ne0\) and \(\varepsilon=\pm1\), with the signed coordinates as above. This also gives a congruence with \(-16b^2d u^4\) in place of \(8a^2d u^4\). In particular for \(\alpha<1/4\), there are no actual contacts if \(\min(a^2,2b^2)|d|\le X^{1-\eta}\) for fixed \(\eta>0\): the required nonzero odd marker then has magnitude \(o(X)\). For \(\alpha<1/8\), the analogous exclusion holds if \(\min(a^4,4b^4)c_0^2\le X^{1-\eta}\), since squaring the tame condition and substituting \(d^2\equiv-c_0^2\) gives the nonzero marker \(64a^4c_0^2 u^8+v^8\) (or the corresponding \(b\) marker).
+
+The counts below apply even to nonzero markers much larger than \(X\). With any fixed \(0\le\beta\le1/2\) and \(\delta>0\), the numbers of actual tame contacts in the forward band are at most
+\[
+\begin{array}{ll}
+ |d|\le X^\beta:&O_{\alpha,\delta,c}(X^{\beta+\max(\beta,4\alpha-1)+\delta}),\\
+ \min(|a|,|b|)\le X^\beta:&O_{\alpha,\delta,c}(X^{\beta+\max(0,2\beta-1/2,4\alpha-1)+\delta}),\\
+ |c_0|\le X^\beta:&O_{\alpha,\delta,c}(X^{\beta+\max(1/2,4\alpha-1)+\delta}).
+\end{array}
+\]
+In particular every cone with \(\beta<1/2\) gives a power saving over \(X\) when \(\alpha\le3/8\).
+
+For the first count, fix \(s,\varepsilon,d,k\). The equation \((8du^4-k)a^2-2kb^2=\varepsilon v^4\) has both coefficients nonzero by parity. A quadratic norm argument as at sixths bounds its polynomially bounded solutions by \(X^{o(1)}\). The size bound for \(k\) is \(X^{\max(\beta,4\alpha-1)+o(1)}\). For the second count, fix \(s,\varepsilon,a,k\) and complete the Gaussian square:
+\[
+ (kc_0)^2+(kd-4a^2u^4)^2=16a^4u^8-\varepsilon k v^4.
+\]
+The right-hand side is nonzero at any actual solution since \(kc_0\ne0\). The Gaussian divisor bound gives \(X^{o(1)}\) solutions. Here \(|k|\ll a^2X^{-1/2+o(1)}+X^{4\alpha-1+o(1)}\); substituting \(-16b^2\) for \(8a^2\) gives the same bound in terms of \(b\).
+
+For the third count, fix \(s,\varepsilon,c_0,k\). Then \(d\mid k c_0^2+\varepsilon v^4\), and a nonzero right-hand side again gives \(X^{o(1)}\) solutions. If it vanishes, \(k\) is odd, \(8a^2u^4=kd\), and substitution into \(a^2+2b^2=c_0^2+d^2\) gives
+\[
+ (128u^8 a^2-k^2)^2-512u^8k^2 b^2=k^2(k^2-256u^8 c_0^2).
+\]
+The norm is nonzero by oddness of \(k\), so the quadratic norm count still applies. The unrestricted \(|k|\) bound is \(X^{\max(1/2,4\alpha-1)+o(1)}\). In all three counts the number of offsets is subpolynomial. Unlike the reflected estimates these apply to individual prime divisors, but only at eighths and in the indicated coordinate cones.
