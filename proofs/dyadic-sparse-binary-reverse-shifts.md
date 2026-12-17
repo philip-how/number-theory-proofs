@@ -2,7 +2,7 @@
 
 *AI-assisted proof note. These fixed-shift statements are about infinitely recurring prime-power divisors, the reverse direction from finding infinitely many squarefree terms. They do not cover arbitrary binary weight.*
 
-The [companion certificate](dyadic-binary-weight-eight-certificate.md) extends this conclusion to weights eight and nine.
+The [companion certificate](dyadic-binary-weight-eight-certificate.md) extends this conclusion through weight ten.
 
 Every positive shift \(c\) with at most seven nonzero binary digits has an ordinary prime \(p\) for which every positive valuation \(v_p(2^n+c)=e\) recurs for infinitely many exponents \(n\). Nine fixed primes \(3,5,11,17,41,59,101,401,1451\) suffice through four digits. The length-four through length-seven cases use the finite modular certificates below. We first give transparent smaller tests for weight at most three and for the product shape \(2^u(1+2^A)(1+2^B)\), then certify the general four-digit case.
 
