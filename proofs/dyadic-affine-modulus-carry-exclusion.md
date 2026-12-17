@@ -55,19 +55,33 @@ For \(a=\pm1\), (3) gives \(u\le(J+1)^{e-1}\), so \(\log u=O_e(\log s)\) even th
 \]
 All heights are \(O_{e,c}(\log s)\), so [Matveev's theorem](https://www.mathnet.ru/php/archive.phtml?jrnid=im&option_lang=eng&paperid=314&wshow=paper) bounds its magnitude below by \(\exp(-O_{e,c}((\log s)^3))\), contradicting \(O(1/p)\).
 
-## Beyond the depth coefficient for fixed \(u\) and unit residue
+## Beyond the depth coefficient with a varying odd multiplier
 
-Fix \(u,b,c,e\) as above and \(a=\pm1\). There is a fixed \(\eta>0\) so that the pointwise upper exponent in (1) improves to \((e+\eta)s^2/\log_2 u\). We may assume \(n\ge (e-\tfrac12)s^2/\log_2u\) by the first result, so \(J\asymp s\). Write the ordinary remainder \(n=sq+r\), \(0\le r<s\).
-
-If \(v=sJ-n\le(1-\delta)s\), use (2) and reduce modulo \(B\). This gives
+Fix the unit residue \(a=\pm1\) and \(b,c,e\). Write \(u=g^A\) with \(g>1\) an odd integer and \(A\ge1\), put \(L=\log_2 u\), \(L_0=\log_2 g\), and let \(0<\xi<1/2\) be fixed. Suppose \(L\le s\) and \(L_0\le s^{1/2-\xi}\). For an effectively computable sufficiently small constant \(\kappa>0\), uniformly in these multipliers no nonzero row has an actual divisibility by \(p^e\) whenever
 \[
- c\,2^v u^J\equiv -T_J(a/b)+m(a/b)^e\pmod B .
+ n\le s\left(\frac{e\log_2 p}{L}-1\right)
+      +\frac{\kappa s^2}{L L_0^2(1+\log L_0)^2}.
+ \tag{5}
 \]
-The numerator after clearing the fixed odd denominator \(b^e\) is divisible by \(2^v\); dividing by \(c b^e2^v\) gives a rational representative \(C\) with fixed odd denominator, \(v_2(u^J-C)\ge s-v\), and \(h(C)\le\eta s\log2+O(\log s)\). The height follows from \(|m|/2^v\ll B^\eta+(J+1)^{e-1}\), by (2).
+Here \(\log L_0\) is natural. In particular one may take \(g=u\) when \(L\le s^{1/2-\xi}\); for a perfect-power multiplier the improved coefficient depends on the smaller base \(g\), and \(u\) can be exponentially large in \(s\). Since \(\log_2 p=s+L+O_{a,b}(1)\), (5) adds both an \((e-1)s+O_{a,b,e}(s/L)\) term and the displayed positive term to \(e s^2/L\). For \(u\) at most a fixed power of \(s\), the latter grows faster than \(s\).
 
-Otherwise \(r=s-v<\delta s\); now use \(c u^q+2^r T_q(p)=m' p^e\). Reducing modulo \(B\) gives \(u^q\equiv C\) with valuation at least \(s\) and height at most \(\max(\eta,\delta)s\log2+O(\log s)\). Indeed \(|m'|\ll B^\eta+(q+1)^{e-1}\), since \(2^r\le B\), and the other term has size \(2^r(q+1)^{e-1}\). Both representatives are nonzero 2-adic units. Fix \(\delta\) small, then \(\eta\) smaller, so in either case \(h(C)<h(u^J)\) or \(h(u^q)\), respectively.
+Let \(\eta=\kappa/[L_0^2(1+\log L_0)^2]\), and \(\delta=\lambda/L_0\) for a second small constant \(\lambda>0\) chosen first. We may assume \(n\ge(e-\tfrac12)s^2/L\) by (1); hence \(J=\lceil n/s\rceil\) and \(q=\lfloor n/s\rfloor\) both have size comparable to \(s/L\), since \(L\le s\) and \(e\ge2\). In particular \(A J,A q\ll s/L_0\). The \(-1\) in the first term of (5) absorbs the ceiling and gives \(u^J/p^e\le B^\eta\), and likewise for \(q\).
 
-For multiplicatively independent \(u,C\), [Bennett–Bugeaud's two-logarithm bound, Theorem 2.1](https://personal.math.ubc.ca/~bennett/BeBu.pdf#page=4), gives \(v_2(u^j-C)\ll_u H(1+\log^+(j/H+1))^2\) for \(H\ge\max(h(C),1)\), with \(j=J\) or \(q=O(s)\). First choose \(\delta\) so that \(H=2\delta s\) gives a bound \(<s/2\) in the positive remainder. Then choose \(\eta\) so small that \(H=2\eta s\) gives \(<\delta s/2\) in the other remainder. Both contradict the true congruence. In the dependent case \(u=g^A,\ |C|=g^D\) for a fixed odd primitive integer \(g>1\) and some integer \(D=O(s)\) (including \(D=0\)). The height comparison makes \(Aj-D\ne0\). After multiplication by a 2-adic unit, the valuation is that of \(g^{Aj-D}\pm1\), which is \(O_u(\log s)\) by lifting the exponent. This is again impossible.
+In the negative remainder (2), if \(v\le(1-\delta)s\), reduce modulo \(B\), multiply by \(b^e\), and divide by \(2^v\). The congruence \(b^ec2^v u^J\equiv-b^eT_J(a/b)+ma^e\bmod B\) guarantees that this division has an integer numerator. It gives an odd rational unit \(C\), of denominator dividing \(b^e|c|\), such that
+\[
+ v_2(u^J-C)\ge s-v\ge\delta s,\qquad
+ h(C)\le \eta s\log2+O_{b,c,e}(\log s).
+\]
+The bound uses \(|m|/2^v\ll B^\eta+(J+1)^{e-1}\) from the exact equation. Otherwise write \(r=s-v<\delta s\) and use the positive remainder equation \(c u^q+2^r T_q(p)=m'p^e\). Reducing it modulo \(B\) gives \(v_2(u^q-C)\ge s\) and \(h(C)\le\max(\eta,\delta)s\log2+O_{b,c,e}(\log s)\), because \(|m'|\ll B^\eta+(q+1)^{e-1}\). In both cases \(h(u^j)=jL\log2\gg s\), so \(C\ne u^j\) for small constants, with \(j=J\) or \(q\).
+
+For multiplicatively independent \(g,C\), [Bennett–Bugeaud, Theorem 2.1](https://personal.math.ubc.ca/~bennett/BeBu.pdf#page=4) at the prime 2, with rational arguments and exponents \(Aj,1\), gives
+\[
+ v_2(g^{Aj}-C)\ll L_0H\bigl(1+\log^+(Aj/H+1)\bigr)^2
+ \qquad(H\ge\max(h(C),1)).
+\]
+The implied constant here is absolute. Our range ensures \(\log s=o(\eta s)\) uniformly. In the positive remainder take \(H=2\delta s\) with \(\eta\le\delta\). The bound is \(O_e(\lambda[1+\log(1/\lambda)]^2s)\), less than \(s\) after choosing \(\lambda\) sufficiently small. In the negative remainder take \(H=2\eta s\). Since \(Aj/H\ll_e L_0(1+\log L_0)^2/\kappa\), the bound is \(O_e(\kappa[1+\log(1/\kappa)]^2s/L_0)\), less than \(\delta s\) by choosing \(\kappa\) small relative to \(\lambda\).
+
+For dependent \(g,C\), write \(g=g_0^U, |C|=g_0^V\) for a primitive odd integer \(g_0>1\), positive integer \(U\), and integer \(V\), allowing \(V=0\). The height comparison ensures \(U A j-V\ne0\). Its absolute value is \(O_{b,c,e}(s)\). After removing an odd unit, the valuation is that of \(g_0^{|U A j-V|}\pm1\), at most \(O(L_0+\log s)=o(\delta s)\) by lifting the exponent. This also contradicts the respective congruence.
 
 ## A larger odd multiplier in the positive remainder
 
