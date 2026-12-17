@@ -2,6 +2,8 @@
 
 *AI-assisted proof note. The class-number argument excludes only square divisors near the greatest possible size. It does not count unrestricted prime-square witnesses.*
 
+**Follow-up:** The [exact cubic class-order proof](cubic-ramified-exact-ideal-orders.md) removes the remaining odd defect and upgrades the individual cubic-limb scale to quartic. The regulator result and the original bounds below are retained for reference.
+
 Put \(x=2^t\), \(\sigma\in\{-1,1\}\), and suppose \(x\equiv\sigma\bmod3\). Thus \(\sigma=-1\) on odd \(t\) and \(\sigma=1\) on even \(t\). Set
 \[
  N=x^2+\sigma x+1=D y^2,\qquad
