@@ -63,3 +63,66 @@ At a Wieferich prime an actual square witness forces the stronger **fixed numera
  a+|b|\gg \log p\,\log_4 p ,
 \]
 where the iterated logs are natural. To see this, the two terms \(U=3^a2^{\max(b,0)}\) and \(V=2^{\max(-b,0)}\) are coprime. Use the primitive positive sum or difference triple with terms \(U,V,|C|\) and largest term \(L\). Its radical is at most \(6L/p\), while \(\log L\asymp a+|b|\). The checked abc threshold is a triple exponential in \(O(1/\eta)\) for a logarithmic loss parameter \(\eta\). Choosing \(\eta\asymp1/\log_3(\log L)\) with a sufficiently large constant places the triple above the threshold. Comparing its radical bound with \((1-\eta)\log L<\log\operatorname{rad}(UV|C|)\) gives \(\log p\le\eta\log L+\log6\), which inverts to the claim. More generally the left side of this last inequality can be replaced by \((\min(w,e)-1)\log p\) when \(\min(w,e)\ge2\). This is a short-relation exclusion only.
+
+
+## Finite early-hit census for both signs
+
+For \(p\le30{,}000{,}000\) and \(1\le n<p\), the complete list of signed square hits is:
+
+| Term | \(n\) | \(p\) |
+|---|---:|---:|
+| \(2^n-3\) | 16 | 71 |
+| \(2^n+3\) | 395 | 937 |
+| \(2^n-3\) | 1463 | 11213 |
+| \(2^n-3\) | 48364 | 434977 |
+
+Each valuation is exactly 2; none of the four exponents is prime. The only base-2 Wieferich primes in the scan are \(1093,3511\), with \(q_p(3)=312,7\), respectively, so neither gives a signed hit. This is a finite census, not evidence used in the density or conditional theorems above.
+
+For verification, the ordinary-case residue \(w_p\) is the only possible early exponent. If \(q_p(2)=0\) and \(q_p(3)\ne0\) there is no hit; the program asserts that these are the only nonordinary cases encountered. The input primes below 5 cannot divide the two signed terms. Run the following with Node.js.
+
+```js
+const N = 30_000_000, composite = new Uint8Array(N + 1);
+for (let p = 2; p*p <= N; ++p)
+  if (!composite[p])
+    for (let j = p*p; j <= N; j += p) composite[j] = 1;
+function power(a, n, m) {
+  let b = 1n;
+  while (n) {
+    if (n % 2) b = b*a%m;
+    a = a*a%m;
+    n = Math.floor(n/2);
+  }
+  return b;
+}
+function inverse(a, b) {
+  let x = 1, y = 0;
+  while (b) {
+    const q = Math.floor(a/b);
+    [a,b] = [b,a%b]; [x,y] = [y,x-q*y];
+  }
+  if (a !== 1) throw Error("nonunit");
+  return x;
+}
+let checked = 0;
+const hits = [], wieferich = [];
+for (let p = 5; p <= N; p += 2) if (!composite[p]) {
+  ++checked;
+  const P = BigInt(p), Q = P*P;
+  const a = Number((power(2n,p-1,Q)-1n)/P);
+  const b = Number((power(3n,p-1,Q)-1n)/P);
+  if (!a) {
+    if (!b) throw Error("double Wieferich prime: needs separate check");
+    wieferich.push([p,b]); continue;
+  }
+  // Products in the inverse step are exact integers below 2^53.
+  const n = ((b*inverse(a,p))%p+p)%p;
+  if (!n) continue;
+  const tame = power(2n,n,P);
+  if (tame !== 3n && tame !== P-3n) continue;
+  const sign = tame === 3n ? -1 : 1;
+  const lifted = power(2n,n,Q*P) + BigInt(3*sign);
+  if (lifted%Q || lifted%(Q*P) === 0n) throw Error("unexpected lift");
+  hits.push([p,n,sign]);
+}
+console.log({checked,wieferich,hits});
+```
