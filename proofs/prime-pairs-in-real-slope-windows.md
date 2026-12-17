@@ -36,3 +36,16 @@ Write \(A=aq\), and expand the last product as \(\sum_{d\mid t}k(d)\) over odd s
  \ll T\frac{\varphi(A)}{A}+\tau(A)\log(2T).
 \]
 For \(H\ge1\), \(T\gg q\) and \(A\asymp q^2\). The divisor-function bound and \(A/\varphi(A)\ll\log\log(3A)\) show that the error is absorbed by \(O(T\varphi(A)/A)\), uniformly even for bounded \(q\). Substituting in (2) cancels the coefficient factor and proves (1). For smaller \(H\), ignoring coprimality in the divisor expansion instead gives \(O(T)\) for the summed product, leaving the stated iterated logarithm. If the bound on \(|t|\) is below 1 there are simply no pairs.
+
+## Affine offsets and curved windows
+
+A version with arbitrary affine intercept, and a curved version, hold with one extra iterated logarithm. Let \(F\) be a twice differentiable real function on the scaled prime interval, with \(|F|,|F'|,|F''|\ll1\) and \(|F'|\gg1\). The function may depend on \(X\) with these bounds uniform. Then for \(1\le H\le X\),
+\[
+ \#\{p,r\in[cX,CX]\text{ distinct primes}: |r-XF(p/X)|\le H\}
+ \ll \frac{XH\log\log(3X)}{\log^2 X}.
+\]
+This includes \(F(y)=\alpha y+\beta\) with arbitrary bounded \(\beta\) and \(|\alpha|\asymp1\). A constant graph is deliberately excluded: its strip can contain a fixed prime row for every \(p\).
+
+For the proof partition the \(p\) interval into blocks of length \(L\asymp\sqrt{XH}\), enlarging the last block if needed. On each block a tangent line \(r=\alpha p+\beta_0\) approximates the graph with error \(O(H)\), and \(|\beta_0|\ll X\). Use Dirichlet approximation with \(q\le\sqrt L\), \(\delta=|q\alpha-a|\ll L^{-1/2}\), and again \(t=qr-ap\). Since \(|(q\alpha-a)p+q\beta_0-t|\ll qH\), the admissible integers \(t\) lie in an interval of length \(O(T)\) with \(T=qH+\delta L\), though that interval may be displaced far from zero. For each \(t\), the available progression parameter has length \(O(Z)\) with \(Z=\min(L/q,H/\delta)\), hence \(TZ\ll LH\) and \(Z\gg\sqrt L\gg X^{1/4}\). The cases \(t=0\) are still impossible for distinct primes, whether \(a\) is positive or negative.
+
+For nonzero \(t\) we still have \((t,|a|q)=1\). Instead of averaging the arithmetic factor in (2) over a centred interval, bound it by \(O(\log\log(3X))\) pointwise: it is at most a constant times \(|aqt|/\varphi(|aqt|)\), thanks to coprimality and the convergent product of ratios \((\ell-1)^2/(\ell(\ell-2))\). Here \(|aqt|\) is polynomially bounded in \(X\). The same line sieve costs \(\ll Z\log\log(3X)/\log^2 X\) per \(t\). Summing in the block and over the \(O(X/L)\) blocks proves the assertion.
