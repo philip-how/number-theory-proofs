@@ -133,3 +133,29 @@ For completeness, take all primes \(5\le k\le97\) in the first branch and only t
                             \left(1-\frac1{\ell-1}\right).
 \]
 As \(q=(p-t)/4\), the additional normalized rank saving is \((5/4)(E_A/2+E_B/4)\): the two base congruence branches have densities \(1/2,1/4\). Direct rational arithmetic yields \(13/16+(5/4)(E_A/2+E_B/4)>1697/2000\). This remains a rank bound, not full rank or a pointwise exclusion of squares.
+
+## 8. Over 90% rank at one fifth, and positive rank at one sixth
+
+A divisor version of the smooth bypass gives
+\[
+ \operatorname{rank}_{\mathbb F_p}(R_{\lfloor p/5\rfloor})
+ \ \ge\ (0.9007661986\ldots-o(1))\,\pi(\lfloor p/5\rfloor).
+\]
+Here \(R_n\) uses only actual reflections with both integer entries \(n\)-smooth. To prove this, suppose \(kx=mp+v\) with \(k,x,v\) smooth and \(0<v<p\). Take a positive integer \(j\) such that \(L=1+mj\) divides \(k\) and \(jv<p\). Put \(i=kj/L,\ a=(p-jv)/L\). The latter is a positive integer since \(jv\equiv-mjp\equiv p\bmod L\). The exact equalities \(ix+a=p\) and \(jv+La=p\) give \(d(v)=d(k)+d(x)\) as soon as \(j,a\) are smooth. For the applications below \(j\) is fixed and \(L\ge5\), so \(a<p/5\).
+
+In the setting of §6, if the potentially surviving \(2q\) row is present in the quarter system, \(s=p-2q\) is composite, hence \(n\)-smooth: it is odd and less than \(3p/5\). Likewise the remaining odd \(b=(p-q)/2\), when its row is present, is composite and \(n\)-smooth. For the \(s\) row apply the bypass to \(k=2s,\ x=1,\ m=1,\ v=t\), with \(L=\ell,\ j=\ell-1\) for any fixed prime \(\ell\ge5\) dividing \(s\). It works when \(t/p<1/(\ell-1)\), proving \(d(t)=d(2s)\). For \(b\) apply it to \(k=8b,\ x=1,\ m=3,\ v=t\), with \(L=\ell\) if \(\ell\equiv1\bmod3\) and \(L=2\ell\) otherwise, and \(j=(L-1)/3\). It works when \(t/p<3/(L-1)\), proving \(d(t)=d(8b)\). Cases where the row was absent do not cost rank.
+
+Let \(T\) be the primes from 5 to 53. For \(0<u<1/5\) put
+\[
+ f_s(u)=\prod_{\ell\in T:\ u<1/(\ell-1)}\frac{\ell-2}{\ell-1},
+ \qquad
+ f_b(u)=\prod_{\ell\in T:\ u<3/(L_\ell-1)}\frac{\ell-2}{\ell-1}
+\]
+with \(L_\ell\) chosen as above. As in §7 the residue classes for divisibility by each small prime are single nonzero classes, and are independent over the fixed product of moduli. The normalized rank loss is at most \((5/8)\int_0^{1/5}(f_s(u)+f_b(u)/2)\,du+o(1)\). Exact integration of the step functions gives respectively
+\[
+ \int f_s=\frac{5137576141393}{45689258115072},\qquad
+ \int f_b=\frac{895532378938427}{9665122192588800}.
+\]
+Thus the retained rank fraction is at least \(183258141275559977849/203446956105117204480-o(1)\).
+
+This also certifies nonzero proportional rank at \(n=\lfloor p/6\rfloor\), at least \((0.0809-o(1))\pi(n)\). Starting with the fifth system, each discarded variable indexed by a prime \(q\in(p/6,p/5)\) occurs at most five times. Before discarding its column, the row at \(5q\) is an available unit pivot: its remainder \(p-5q\) is below \(p/6\). These rows are distinct and each contains only its own discarded column, so at most four further constraints are lost for each prime in that interval. The preexisting rank deficiency of the fifth system is at most \((1-0.9007661986\ldots+o(1))\pi(\lfloor p/5\rfloor)\); it is carried along unchanged. The stated constant follows from the PNT. None of these bounds proves that the remaining lift ambiguity vanishes or that the actual target seldom vanishes.
