@@ -54,3 +54,31 @@ Consequently a Wilson rational representative forced to equal \(H_s+\sigma_s B_{
 where a nonzero marker means \(B_{s,c}=c s!+\sigma_s\ne0\). Indeed the maximum marker in this corridor is \(p^{2-\epsilon+o(1)}\), and \(D_s,b\) are \(p^{o(1)}\). The absolute clear-denominator difference in (1) is therefore less than \(p\); it is zero, so \(b_s\mid b\). But \(p\mid B_{s,c}\ne0\) and \(\log|B_{s,c}|\le\alpha\log p+s\log s+O(1)\) imply \(s\ge(1-\alpha-o(1))L_p\). This contradicts \(b\ge b_s=\exp((1-o(1))s)\). The exceptional zero markers at \(s=0,1\) retain their exact Wilson residue requirements. This gives a deterministic obstruction for actual Wilson digits, not a statement about the density of primes satisfying the short-representative condition.
 
 One can also retain the uniqueness conclusion without assuming any special Wilson representative, uniformly over this varying signed menu. Let \(S=\lfloor(2-\alpha-\epsilon)L_p\rfloor\). The least absolute integer representative of \(D_S W_p\bmod p\) has to equal \(D_S(H_s+\sigma_s B_{s,c}/p)\) at a hit, since that latter integer has absolute value \(<p/2\). Its fractional part after division by \(D_S\) recovers \(s\ge2\) as in the fixed-menu proof, and equality recovers \(c\). At \(s=0,1\), \(|c|<p-1\) leaves only the respective possibilities \(c=1,-1\) passing the tame test. Their Wilson residues \(0,1\) are distinct. Thus there is at most one pair \((s,c)\) across the entire signed menu, not merely across a fixed finite menu. For \(s\ge2\), the 2-adic valuation of the same integer representative also recovers \(\lfloor\log_2s\rfloor\) by subtracting it from \(v_2(D_S)\).
+
+
+### Mean deficit and the minimal representative
+
+For comparison with the earlier denominator argument, [Shiu's leading-digit criterion](https://arxiv.org/abs/1607.02863) says precisely that, for \(q^a\le s<q^{a+1}\), the top \(q\)-power is missing from the harmonic denominator if and only if \(q\) divides the numerator of \(H_{\lfloor s/q^a\rfloor}\). This follows by separating the terms with denominator divisible by \(q^a\). We record the following mean refinement of the pointwise bound above:
+\[
+ \sum_{s\le N}(\log D_s-\log b_s)
+   \ll N^{7/5}(\log N)^{1/5}.
+\]
+In particular \(\log D_s-\log b_s=O_\epsilon(s^{2/5+\epsilon})\) on a density-one set of offsets. This need not be typical **among** actual square hits.
+
+Here is a short-root pair bound for the proof. For primes \(q\in(P,2P]\) let \(Z_q\) count \(1\le j\le K\), \(j<q\), such that \(H_j=0\bmod q\), and put \(A=\sum_q Z_q\log q\). The numerator height bound used above gives \(A\ll K^2\). Also put \(H=\lfloor(P/\log N)^{1/3}\rfloor\) when \(2\le H\le K\le N\) and the considered \(P\) is a fixed power of \(N\). Partition the \(j\)-range into \(B_0=\lceil K/H\rceil\) intervals. By Cauchy–Schwarz, the weighted number of pairs in the same interval is at least
+\[
+ \frac{A^2}{2B_0\sum_{P<q\le2P}\log q}-\frac A2.
+\]
+For such a pair \(j,j+h<q\) with \(1\le h\le H\), let \(R_h(T)=\prod_{i=1}^h(T+i)\). Then \(H_{j+h}-H_j=R'_h(j)/R_h(j)\), and the denominator is a unit, so \(q\mid R'_h(j)\). This positive integer has logarithm \(O(h\log(2K))\), and summing over the \(O(K)\) possible \(j\) at each \(h\) bounds the weighted number of pairs by \(O(KH^2\log N)\). The resulting quadratic inequality gives
+\[
+ A\ll PK/H+K\sqrt{PH\log N}
+   \ll KP^{2/3}(\log N)^{1/3}.
+\]
+
+For primes \(q\le N^{1/3}\), the total possible loss is \(O(N^{4/3})\) by counting each such prime with weight at most \(\log N\) for each \(s\). At the remaining primes the leading power \(q^a\), when present, has \(a=1\) or \(2\). Put \(K=\lfloor N/P^a\rfloor\) in a dyadic prime block. Each leading digit \(j\) accounts for at most \(q^a\le(2P)^a\) offsets, and if its top power is missing the loss is at most \(a\log q\). Thus the block contributes at most
+\[
+ O\!\left(\min\left\{\frac{N^2}{P^a},\ NP^{2/3}(\log N)^{1/3}\right\}\right)
+\]
+whenever the second bound is needed; below its crossover \(P=N^{3/(3a+2)}(\log N)^{-1/(3a+2)}\), the required \(H\le K\) holds, and above the crossover the simpler \(A\ll K^2\) suffices. Summing geometrically on either side gives \(O(N^{7/5}(\log N)^{1/5})\) for \(a=1\), and \(O(N^{5/4}(\log N)^{1/4})\) for \(a=2\). The density-one assertion follows by Markov's inequality on dyadic intervals.
+
+For a fixed nonzero \(c\), take any putative hit with \(s\le(2-\eta-\epsilon)L_p\), where \(0<\eta<1\) and \(\epsilon>0\). Among all representatives \(a/b\equiv W_p\bmod p\) with \(|a|\le p^{1-\eta}\), \(b>0\) and \(p\nmid b\), the **least** possible denominator is exactly \(b_s\). Indeed the natural rational \(H_s+\sigma_s B_{s,c}/p\) has reduced denominator \(b_s\) and numerator of absolute value \(p^{1-\eta-\epsilon+o(1)}+p^{o(1)}\), so it is allowed. Any allowed representative with denominator at most \(b_s\) must equal that rational: after cross multiplication, the integer difference is divisible by \(p\), and has magnitude \(<p\). Finally the greatest prime factor of \(b_s\) is the largest prime at most \(s\) for \(s\ge2\), since that prime is \(>s/2\) and appears in exactly one summand of \(H_s\). Thus the minimal Wilson denominator also localizes the offset to one gap between consecutive primes. These facts do not establish any distribution of minimal denominators of the actual Wilson quotients.
