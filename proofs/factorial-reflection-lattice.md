@@ -119,3 +119,17 @@ The PNT in the fixed reduced classes modulo 12 gives the extra redundancy for \(
    =(3/16+o(1))\pi(n).
 \]
 This also bounds the dimension of the ambiguity for the inhomogeneous first Fermat digit, but it does not give any upper bound on isolated factorial square witnesses.
+
+## 7. A residue-class refinement of the one-fifth rank
+
+The lower bound of §6 improves to \((0.8485-o(1))\pi(n)\). Keep the notation \(b,s,t\) there. In the branch \(q\equiv p\bmod3\), the only remaining potential constraint is the \(2q\) row. If an odd prime \(k\ge5\) divides \(s\), set \(e=s/k\). Then \(2ke=p+t\); whenever \(t<p/(2k-1)\), the one-wrap identity gives \(d(t)=d(2k)+d(e)=d(2)+d(s)\). This removes the remaining row.
+
+In the branch \(q\equiv2p\bmod3,\ q\not\equiv p\bmod4\), the remaining potential constraint is the \(q\) row. If \(k\ge5\) is prime with \(k\equiv2\bmod3\) and \(k\mid b\), put \(e=b/k\), \(m=8k\), and \(\ell=(m-1)/3\). Then \(me=3p+t\). Under \(t<p/\ell\), the positive integer \(a=(p-\ell t)/m\) satisfies \(\ell e+a=p\) and \(ma+\ell t=p\). The two smooth reflections give \(d(t)=d(m)+d(e)=d(8)+d(b)\). For any fixed finite prime menu all constants are retained for sufficiently large \(p\); in both branches the individual arguments \(e,a,t\) that occur are at most \(n\).
+
+For completeness, take all primes \(5\le k\le97\) in the first branch and only those \(k\equiv2\bmod3\) in the second. At each fixed \(u=t/p\), the eligible primes have \(u<T_{A,k}=1/(2k-1)\) or \(u<T_{B,k}=3/(8k-1)\). In their respective branches the divisibility condition is one nonzero residue mod \(k\). The prime number theorem in the fixed product modulus applies uniformly as \(p\) varies over the finitely many reduced residues. By CRT the probability of at least one eligible condition is \(1-\prod_{k:\,u<T_{i,k}}(1-1/(k-1))\). Its integral on \(0<u<1/5\) equals
+\[
+ E_i=\sum_{k\ \mathrm{in\ menu}\ i}
+       \frac{T_{i,k}}{k-1}\prod_{\ell<k\ \mathrm{in\ menu}\ i}
+                            \left(1-\frac1{\ell-1}\right).
+\]
+As \(q=(p-t)/4\), the additional normalized rank saving is \((5/4)(E_A/2+E_B/4)\): the two base congruence branches have densities \(1/2,1/4\). Direct rational arithmetic yields \(13/16+(5/4)(E_A/2+E_B/4)>1697/2000\). This remains a rank bound, not full rank or a pointwise exclusion of squares.
