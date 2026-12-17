@@ -89,3 +89,28 @@ $$
 from the preceding note has logarithm $O(D^2\log X)$ at scales $a+b\le D\le 2D_0$. The short triples therefore give $O(B^3D_0^4)=o(X)$ pairs. The first hits and long triples give $O_\lambda((LX/\log X)(1+w/D_0))=o(X)$.
 
 For rational $\lambda=a/b$, instead choose $\beta<d<(1-2\tau-\beta)/2$. Now $L'=O_a(1+\log(2B)/\log\log(3B))$ suffices to exclude exact zeros, and the two-hit count picks up a factor $O(B^2)$. The short pairs give $O_{a,b}(B^2(w+1)D_0^2)=o(X)$, and the first hits and long gaps give $O_{a,b}((L'X/\log X)(1+w/D_0))=o(X)$. This permits a different choice of nonzero shift at every row without assuming independence or randomness.
+
+
+## Superlinear centres
+
+The same method excludes actual first-power divisors, hence also square divisors, in the following growing bands. None covers every prime in the intermediate range.
+
+**Smooth centres.** For fixed \(\lambda\ge1\), \(0\le a<1\), and \(F(n)=\lambda n(\log n)^a\), for almost every \(n\) there is no divisor \(p>n\) of any \(n!+c\), \(0<|c|\le B\), with \(|p-F(n)|\le w(n)=o(n^{1/4}\log n)\). On \(n\in[X,2X]\) the inverse image of \([p-w,p+w]\) has length \(O(w/(\log X)^a)\), since \(F'(n)\asymp(\log X)^a\). There are \(O(X(\log X)^{a-1})\) eligible primes. Thus the first and long triples together cost \(O(X(\log X)^{a-1}+Xw/(D\log X))\) by the earlier sublist argument. The aggregate short-triple bound is unchanged at \(O_B(D^4\log(2D)/\log X)\). With \(D\asymp((w+1)X/\log X)^{1/5}\), the witness bound is
+\[
+ O_{B,\lambda,a}\!\left(X(\log X)^{a-1}
+                +((w+1)X/\log X)^{4/5}\right)=o(X).
+\]
+
+**Varying rational centres for the two unit shifts.** Restrict the shifts to \(+1,-1\). Allow a possibly different rational slope \(\lambda=A/Q\ge1\) on each block \([X,2X]\), where \(1\le Q\le X/\log X\) and \(\lambda=o(\log X)\). Uniformly in \(w\le X\), the witness count in \(|p-\lambda n|\le w\) is
+\[
+ O\!\left(\frac{\lambda X}{\log X}
+  + (Q^{1/3}w+Q^{-2/3})\frac{X^{2/3}}{(\log X)^{2/3}}\right).
+\]
+For consecutive witnesses at distance \(h\) within a prime's sublist, the transfer numerator with \(s=An-Qp\) is \(\prod_{i=1}^h(s+Ai)-\tau A^h\), \(\tau\in\{-1,1\}\). At \(h\ge2\) this never vanishes: a rational root \(s/A\) of the monic rising product minus \(\tau\) would be integral, and a nonzero product of at least two consecutive integers has absolute value at least two. Splitting into two sublists by position ensures \(h\ge2\). There are \(O(Qw+1)\) possibilities for \(s\); the numerator has logarithmic size \(O(h\log X)\), so short pairs contribute \(O((Qw+1)D^2)\). The first and long pairs cost \(O(\lambda X/\log X+Xw/(D\log X))\): the prime range has upper endpoint \(O(\lambda X)\) and the inverse interval length is \(O(w/\lambda)\). Choose \(D\asymp(X/(Q\log X))^{1/3}\), with rounding up to at least two. This proves the estimate. In particular for integer \(J=o(\log X)\), width \(o(X^{1/3}(\log X)^{2/3})\) is allowed uniformly. One may take \(J=\lfloor(\log n)^a\rfloor\) for any fixed \(0<a<1\), since at most two successive values occur on a dyadic block eventually. Summing the integer-slope bounds gives simultaneous exclusion for \(1\le J\le K=o(\sqrt{\log X})\) and width \(o(X^{1/3}(\log X)^{2/3}/K)\).
+
+**Metric centres with a subpower factor.** Let \(L(n)\) be eventually at least one and nondecreasing, \(L(2n)\asymp L(n)\), \(L(n)=n^{o(1)}\). For almost every fixed \(\lambda\ge1\), the density-one exclusion for any fixed menu \(0<|c|\le B\) holds in
+\[
+ |p-\lambda nL(n)|\le \frac{n^{2/5}L(n)^{1/5}}{(\log n)^{1/5+\epsilon}}
+ \qquad(\epsilon>0).
+\]
+On \(\lambda\in[1,C]\) all eligible primes lie below \(O_C(XL(X))\), and each has the whole length-\(X\) interval of potentially eligible rows. The short-triple estimate with \(D\asymp(X^2L(X)/\log X)^{1/5}\) gives \(O_{B,C}((X^2L(X)/\log X)^{4/5})\) authentic witness pairs before restricting \(\lambda\). A given pair occupies slope measure at most \(2w/(XL(X))\), where \(w\) bounds the width on the block. Integrating the exceptional fraction gives \(O(w X^{-2/5}L(X)^{-1/5}(\log X)^{-4/5})\), summable over dyadic \(X\) with the displayed width. Tonelli and dyadic summation give the assertion. Examples include \(L(n)=(\log n)^a\) for \(a\ge0\), and \(L(n)=\exp((\log n)^a)\) for \(0<a<1\).
