@@ -21,3 +21,5 @@ Fix a shift c≠0 and a fixed integer offset t. If p|n!+c and n=jm+t or its refl
 Thus the actual count O_{c,t,ε}(X^ε(B+B⁴/X)) is power-saving whenever B≤X^(1/2−δ), δ>0 fixed. It counts square owners as well.
 
 At the 1/12 or 11/12 line, p|24E⁶ b³v²±G⁶. If |b|≤X^α, |v|≤X^β and 3α+2β<1, fixed E,G, either sign gives an integer of absolute value <p for large X and so forces exact equality. This gives finitely many fixed (b,v); then (U−2a)(U+2a)=4b²−3v²≠0 gives only finitely many p. More directly if n=m+t forward with t≥0, G=∏(12j−1) is odd and equality is impossible by parity. None of these statements controls primes with both generic norm coordinates of size ≍√X.
+
+The [full-coordinate sequel](factorial-dodecic-full-singleton-counts.md) removes the clipping for all four split twelfth bands, by Fourier and real-quadratic-lattice estimates.
