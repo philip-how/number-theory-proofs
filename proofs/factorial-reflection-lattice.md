@@ -65,3 +65,27 @@ Start with any homogeneous solution on those coordinates and extend it to all pr
  3b+c=p,\qquad 3r+4c=p.
 \]
 The two reflections at \(3b\) and \(3r\) are \(n\)-smooth, since the factors \(2,3,b,r,c\) are at most \(n\). Their equations say \(d(c)=d(3)+d(b)\) and \(d(3)+d(r)=2d(2)+d(c)\), giving the required relation. Thus the extension exists and is unique. Applying §1 to the universal quotient proves the integer cokernel assertion, not merely rank modulo \(p\).
+
+## 5. The quarter cutoff
+
+The same unmodified smooth-lattice assertion holds for \(p\ge17\) and \(n\ge\lfloor p/4\rfloor\). It is enough to prove the smallest such \(n\), since extension to the full character group then gives uniqueness on every intermediate collection of primes by the same proof, which in fact works for all larger \(n\). The argument below assumes \(p\ge23\) so that \(2,3,5\) are retained. At \(p=17,n=4\) the rows \(1\leftrightarrow16,\ 8\leftrightarrow9\) have determinant \(8\) in coordinates \(2,3\); at \(p=19,n=4\) the rows \(1\leftrightarrow18,\ 3\leftrightarrow16\) have determinant of absolute value \(9\). These attain the required indices; the same explicit rows work when intermediate \(n>4\) together with the one-third argument, or one can check the one additional coordinate \(5\) with \(5\leftrightarrow12\) for \(17\) and \(4\leftrightarrow15\) for \(19\).
+
+Write \(d\) for a homogeneous smooth solution. In the following formulas all divisions by small integers specify ordinary integers, not residues. In the lower band \(p/4<x<p/3\) use
+\[
+ d(x)=d(p-3x)-d(3);
+\]
+in the upper band \(p/3<x<p/2\) use
+\[
+ d(x)=d(p-2x)-d(2).
+\]
+These define the missing values on outside primes. The first right side uses only a small argument; the second may use a prime in the lower band but never an upper one. Every composite in either band is smooth: twice an outside prime exceeds \(p/2\). We need the formulas also to hold on the already smooth entries. The lower-band formula is a smooth reflection. For the upper band put \(r=p-2x\). If \(r\) is smooth this too is a smooth reflection. Otherwise \(r\) is a lower-band prime, \(x<3p/8\), and the formula reduces to
+\[
+ d(v)=d(3)+d(x),\qquad v=3x-p>0,
+\]
+because \(p-3r=2v\). There are three cases:
+
+- If \(x=2u\), put \(a=p-5u\); then \(v=6u-p\) and \(6a+5v=p\). The reflections \(5u\leftrightarrow a\), \(6a\leftrightarrow5v\) give \(d(v)=d(6)+d(u)=d(3)+d(x)\). All the variables \(u,a,v\) are below \(p/4\).
+- If \(x\) is odd and \(b=(p-x)/2\) is smooth, put \(c=p-3b\), so \(v=2c\). The smooth reflection at \(x\) gives \(d(x)=d(2)+d(b)\); the lower-band identity for \(b\) gives \(d(c)=d(3)+d(b)\), as required.
+- If \(x\) is odd and \(b=(p-x)/2\) is not smooth, both \(b,r\) are primes exceeding \(p/4\). Neither is divisible by 3. Since \(x\equiv p\bmod3\) would force \(3\mid b\) and \(x\equiv2p\bmod3\) would force \(3\mid r\), write \(x=3u\). Put \(a=p-8u\); now \(v=9u-p\) and \(9a+8v=p\). The reflections \(8u\leftrightarrow a,\ 9a\leftrightarrow8v\) are smooth (\(u,a,v<p/4\)) and give \(d(v)=d(9)+d(u)=d(3)+d(x)\).
+
+This verifies the band formulas for all entries. For a lower-band outside prime \(q\) put \(s=p-3q\), \(w=p-2q\), \(b=(p-q)/2\). The row at \(3q\) holds by definition. The row \(q\leftrightarrow2b\) follows from the upper-band formula at \(b\). For \(2q\leftrightarrow w\), set \(t=4q-p\). Then \(t<p/3\), \(3t+4s=p\), and either the smooth reflection at \(3t\), or the lower-band formula when \(t\) is outside, gives \(d(t)=d(4s)-d(3)\). Applying the upper-band formula at \(w\) gives \(d(w)=d(t)-d(2)=d(2)+d(q)\). For an upper-band outside prime \(q\) put \(b=(p-q)/2,\ r=p-2q,\ c=p-3b\); the row at \(2q\) is built in. The same identity \(3r+4c=p\) and the smooth reflection or lower-band formula at \(r\) give \(d(r)=d(4c)-d(3)\); hence \(d(q)=d(r)-d(2)=d(2)+d(b)\), the row at \(q\). Primes above \(p/2\) use their single row with smooth even opposite side as before. These exhaust all rows. The extension to the universal group and the proof of the cyclic cokernel are unchanged.
