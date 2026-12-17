@@ -137,3 +137,25 @@ A weaker sparsity result holds for every even-sixth phase, without assuming a sh
 Here \(b=1\). From the defining equation for \(j\) and \(0\le27A(LM)^2\le4Ap^2\), the possible \(j\)'s lie in a fixed width interval near \(-mB\). Choose \(m\) so that \(j<0\) and none of the possible \(\kappa=16A-4j\) is a square. This is possible because \(4A-j\) is in a bounded-width interval translated by \(mB\), and the gaps between consecutive squares grow without bound.
 
 For each fixed \(j\) in this menu the two norms represent \(B^2a^2-4jB\) from the imaginary field \(\mathbb Q(\sqrt{3j})\), and \(4B^2a^2+4\kappa B\) from the real field \(\mathbb Q(\sqrt\kappa)\). Discard the finitely many ramified primes and those dividing the fixed coefficients. The first polynomial has two simple roots at primes with \((j/\ell)=1,\ (3j/\ell)=-1\), a set of density \(1/4\) since both negative radicands are nonsquares and their ratio is 3. The second has two simple roots at primes with \((-\kappa/\ell)=1,\ (\kappa/\ell)=-1\), again of density \(1/4\) since the positive \(\kappa\) is nonsquare and the ratio is \(-1\). At each root, the \(\ell-1\) lifts giving exact valuation one are impossible for the corresponding norm. If both tests apply at a prime, their roots are disjoint because \(4j+\kappa=16A\). Consequently the local sum has dimension \(2(1/4)+2(1/4)=1\). The same elementary Selberg argument above, now with at most \(4\ell\) forbidden classes modulo \(\ell^2\), gives the claimed \(O(X/\log(2X))\) support bound after summing over the fixed \(j\)-menu.
+
+## Counting short rational phases by angular packing
+
+For a fixed shift and offset, the count of actual square contacts at primes \(p\in[X,2X]\) with some phase representative \(|a|\le H,\ b\le Q\) is
+\[
+ O_{c,s,\varepsilon}\bigl(Q^2+HQ+H X^\varepsilon\bigr)
+\]
+at even sixths, and the same bound plus \(O_{c,s}(\sqrt X)\) at odd sixths. Here \(1\le H\le c_{c,s}X\) for a small enough constant, and \(1\le Q\le X\). This improves the earlier bound involving \(HQ^2\) in growing-denominator ranges; the two bounds and the original tame estimate can be combined by taking their minimum.
+
+Write \(L=2\sqrt p\cos\phi,\ \sqrt{27}M=2\sqrt p\sin\phi\), taking absolute values to arrange \(0\le\phi\le\pi/2\). The first exact phase equation implies
+\[
+ \left|4A\sin^2(2\phi)-\frac jb\right|
+ \le \frac{BH}{bX}+\frac{B}{X^2}
+ \le \frac1{2b}
+\]
+for large \(X\) under the stated assumptions. Thus only \(0\le j\le4Ab\) are possible. For \(0<j<4Ab\), the allowed \(\phi\)'s lie in at most two intervals, of total length
+\[
+ O\left(\frac{BH/X+bB/X^2}{\sqrt{j(4Ab-j)}}\right).
+\]
+This follows by integrating the reciprocal derivative on either side of \(\pi/4\); the distance in the \(\theta=4A\sin^2(2\phi)\) coordinate from either endpoint stays at least half its value at \(j/b\). The corresponding two-dimensional norm angles from distinct primes are separated by \(\gg1/X\), because the wedge of \((|L|,\sqrt{27}|M|)\) and the second such vector is a nonzero multiple of \(\sqrt{27}\). A zero wedge would make the rational ratio of the lengths a square root of a ratio of distinct primes. Since \(\sum_{j=1}^{4Ab-1}[j(4Ab-j)]^{-1/2}=O(1)\), summing the interval lengths and the one-point-per-interval error bounds the number for one \(b\) by \(O_{c,s}(H+b)\). Sum this over \(b\le Q\).
+
+For the endpoint ratios, \(b\mid B\) by the exact congruence \(jp\equiv\sigma aB\bmod b\). There are only finitely many possible \(b\)'s. For each \(a,b\) the nondegenerate norm argument of the first section gives \(O_{c,s,\varepsilon}(X^\varepsilon)\) primes; the odd-sixth exceptional branch costs \(O_{c,s}(\sqrt X)\) in total. This completes the bound for both signs \(\sigma\).
