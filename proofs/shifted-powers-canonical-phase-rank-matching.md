@@ -57,3 +57,20 @@ For every fixed \(\rho<1\) one can choose \(\kappa>0\) so that there is a global
                          v_p(U_n)>\kappa\,\sqrt n\,h_p/\log n.
 \]
 To see this, in \([1,X]\) remove \(n<\alpha X\), with a small fixed \(\alpha>0\), and discard low-depth maxima with \(d_p\le X\) and \(v\le\kappa\sqrt X\,h_p/\log X\). By (1) these discarded maxima carry \(O(\kappa X^2/\log X)\) mass. The secondary mass is negligible on this scale, and the superlinear prime-mass theorem supplies \(\gg\alpha X\) eligible mass at either sign on all but \(o(X/\log X)\) prime rows. Thus the proportion of unmatched prime exponents is at most \(\alpha+O(\kappa/\alpha)+o(1)\). Choose \(\alpha\) and then \(\kappa\) to make this below \(1-\rho\); the same finite-to-infinite matching applies. The earlier density-one theorem instead trades a fixed power from the depth endpoint for a larger rank cutoff.
+
+## Synchronizing a finite menu of shifts
+
+The same two-branch conclusion holds simultaneously on a relative-density-one set of prime exponents for any finite collection of distinct fixed shifts
+\[
+                        c_i=\sigma_i 2^{u_i} b^{k_i},
+                 \qquad \sigma_i=\pm1,\quad u_i\ge0,\quad k_i\ge1,
+\]
+where \(b>1\) is a fixed odd integer. The prime choices can be globally distinct across the shifts and exponents. Here the intrinsic order and depth and the first-phase statements are taken in a single common recurrence, as follows.
+
+Fix a common multiple \(L\) of the \(2k_i\), set \(s_i=L/k_i\), and map the \(i\)-th row at exponent \(n\) to
+\[
+       N=s_i(n-u_i), \qquad U_N=2^N-b^L.
+\]
+For large \(n\) and \(p\nmid 2bL\), an original contact \(p\mid 2^n+c_i\) gives \(p\mid U_N\) with **the same valuation**, by removing the factor \(2^{u_i}\) and applying LTE with the even exponent \(s_i\) to \(2^{n-u_i}\) and \(-\sigma_i b^{k_i}\). At a normalized index shared by opposite shifts of the same magnitude the odd eligible prime supports are disjoint. All other normalized-index collisions between distinct labels may be discarded on the prime sample: the equation \(s_i(n-u_i)=s_j(m-u_j)\) either gives a proportional prime pair, impossible for large distinct primes unless the two magnitudes agree, or gives two nonproportional linear forms, whose prime pairs count \(O(X/(\log X)^2)\) by the two-form upper-bound sieve. When counting collisions one discards both ends of the relevant pairs.
+
+Now give each prime its single maximal owner in the ambient recurrence \(U_N\) up to \(LX\), whether or not \(N\) is represented by an original row. Mass with its owner elsewhere is secondary mass in that ambient recurrence. The intrinsic common-weight bound and secondary estimates above use \(2,b^L\) in place of \(4,9\); they are \(O_{b,L}(D^{3/2})\) and \(O_{b,L}(X^{3/2})\). The large-prime-mass estimate applies to each original independent shift. After the same rank and depth discards, the surviving private choices yield a single global match. In the first branch the common recurrence has \(d_p=\operatorname{ord}_p(2)>n^\delta\gg N\); in the second branch the contact exceeds depth \(n^\gamma v_p(2^{d_p}-1)\), and the period for the first extra depth is \(p d_p>N\) for sufficiently large \(n\). Thus the first phases claimed are those of the common recurrence, not an assertion that every prime begins at the same exponent in the different original labels. In particular the argument is still silent on whether any whole original row is squarefree.
