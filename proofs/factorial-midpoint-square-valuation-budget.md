@@ -50,6 +50,15 @@ The denominator size can also be made explicit:
 \]
 Here the \(O(t^{2/3})\) denotes the nonnegative missing log mass from the odd least common multiple. To see it, set \(T=2t-1\). Primes at most \(T^{2/3}\) contribute \(O(T^{2/3})\) to the log of that least common multiple. For a prime \(\ell>T^{2/3}\), its only possible loss is at exponent one; it is missing precisely if \(\ell\) divides the numerator of \(\sum_{j\le T/\ell,\ j\text{ odd}}1/j\), by multiplying \(O_t\) by \(\ell\) modulo \(\ell\). For each fixed upper limit \(v\le T^{1/3}\), the log size of this numerator is \(O(v)\) from the elementary least-common-multiple bound. Summing \(O(v)\) gives the claimed loss. This is a required denominator for a hit, not a distribution theorem for the actual Wilson digit.
 
+
+### A doubled reconstruction radius when \(p\equiv3\bmod4\)
+
+Here \(\sigma=1\) and the marker splits over the integers. At a noncentral tame hit one has \(p\mid V-\delta_0U\) for one \(\delta_0=\pm1\), with the other factor \(p\)-prime. Put \(j=(V-\delta_0U)/p\), an odd integer. Then \(K=(V^2-U^2)/p\equiv2\delta_0 Uj\bmod p\), so the common residual has the shorter form
+\[
+ R_0\equiv-2O_t+\varepsilon_0\,\frac{j}{2^{t-1}}\pmod p,\qquad \varepsilon_0\in\{1,-1\}.
+\]
+The reduced denominator is exactly \(2^{t-1}D_t\): its numerator is odd and is a unit at all odd primes dividing \(D_t\). In particular the 2-adic exponent still recovers the offset. Since now \(j\) comes from a **linear** factor in \(V\), the preceding minimal-denominator and one-hit arguments extend uniformly to \(1\le t\le(2-\delta)\log p/\log\log p\) for fixed \(\delta>0\). In that range \(|j|\le p^{1-\delta+o(1)}\), and the corresponding nonzero linear factor is smaller than \(p^2\), so every noncentral square hit is nonstationary. A tame hit also requires \(t\ge(1-o(1))\log p/\log\log p\), since the nonzero factor \(V-\delta_0U\) is at least \(p\) in magnitude. The required reduced denominator therefore has log size \((2+\log2+o(1))t\), and in particular exceeds \(\exp((2+\log2-o(1))\log p/\log\log p)\) whenever such a hit exists. There is no corresponding doubled-radius assertion for the other prime class.
+
 ## Two canonical positive translates
 
 For \(h=(p-1)/2\) and \(p\equiv3\bmod4\), put \(E_p=(-1)^h\binom{p-1}{h}\). Exactly \((h!)^2=-(p-1)!/E_p\). On the correct tame signs, this gives all-depth identities
