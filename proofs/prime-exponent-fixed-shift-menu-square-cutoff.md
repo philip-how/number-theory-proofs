@@ -26,3 +26,24 @@ An elementary relation-box bound gives \(t_p\gg(\log p)^2\): among \(\ll t_p\) m
  \le \pi(2AX)+O\!\left(\frac{XJ}{\log^2 X}\right).
 \]
 For fixed \(J\) the error is \(o(X/\log X)\), and taking \(m\) large relative to \(A\) makes the singleton cost \(\pi(2AX)\) a small fraction of the \(m(1+o(1))X/\log X\) pairs. Thus many pairs remain in every large block. Since the menu is fixed, some single \(j\) occurs with at least a fixed relative proportion of good prime rows in infinitely many blocks. Averaging also allows arbitrarily many menu shifts on a positive proportion of the same prime rows by enlarging \(m\). The larger isolated squares and the common-Wieferich tail are not covered.
+
+## Fixed almost-prime exponents
+
+For every fixed \(k\ge1\) the argument also applies to exponents \(n\) with exactly \(k\) prime factors counted with multiplicity, all larger than \(K\). It gives the same conclusion at the larger cutoff \(A n(\log\log n)^{k-1}\), on a positive upper relative density within these rows. The same fixed menu can be used after enlarging \(K,m\) as functions of \(k,A,K_0\).
+
+The exact small-prime exclusion still holds because the prime factors of \(\operatorname{ord}_{p^2}(2)\) are \(\le K\) for \(p\le K\), whereas \(n\) is coprime to that order. Also \(\gcd(n,j)=1\), so the primitive triangle bound is unchanged. For ordinary \(p\) in the smaller-prime estimate, restrict to \(p\le X^{1/(4k)}\), so \(Q=p d_p\le X^{1/(2k)}\). In a residue class \(n\equiv a_0\bmod Q\), write \(n=us\) with \(s\) the largest prime factor, \(s\ge X^{1/k}>Q\), and \(u\) a product of \(k-1\) primes. For fixed \(u\), let \(g=\gcd(u,Q)\). If \(g\nmid a_0\) there is no solution. Otherwise \(s\) lies in a single class modulo \(Q/g\), necessarily a unit class for any solution because \(s>Q\). Brun–Titchmarsh applies on the interval for \(s\) of length \(X/u\ge X^{1/k}/2\), giving
+\[
+ \ll_k \frac{Xg}{u\,\varphi(Q)\log X}
+\]
+choices, using \(\varphi(Q)/\varphi(Q/g)\le g\). For each prime factor of \(u\) not dividing \(Q\), its occurrence contributes its reciprocal to \(g/u\); factors dividing \(Q\) can each be bounded by weight 1. Summing over all ordered \(k-1\) prime factors up to \(2X\) therefore costs
+\[
+ \sum_u g/u\le\big(\omega(Q)+O(\log\log X)\big)^{k-1}.
+\]
+The \(k=1\) case is interpreted as one empty product. The upper bound for small-prime contacts across the shifts is consequently
+\[
+ \ll_k m\,\frac{X(\log\log X)^{k-1}}{\log X}
+ \sum_{p>K}\frac{(1+\omega(p d_p))^{k-1}}{\varphi(p d_p)} .
+\]
+This tail converges. For fixed \(k\) the summands are bounded by \(O_k((1+\log d_p)^{k-1}\log\log(3d_p)/(p d_p))\); using \(d_p\gg\log p\) and eventual decrease of the quotient in \(d_p\) gives a summable \((\log\log p)^{O_k(1)}/(p\log p)\) over primes.
+
+The larger-prime angular error remains \(O_k(XJ/\log^2X)\). Its singleton term is \(\pi(2AX(\log\log(2X))^{k-1})\), of the same scale as the row count. Landau's fixed-almost-prime asymptotic gives \((1+o(1))X(\log\log X)^{k-1}/((k-1)!\log X)\) rows in \([X,2X]\); omitting prime factors \(\le K\) changes only a lower-order term. Choose \(K\) large and then \(m\) sufficiently large against the singleton term. The same counting and pigeonhole step proves the conclusion. This still does not handle the large-square tail for any single fixed shift.
