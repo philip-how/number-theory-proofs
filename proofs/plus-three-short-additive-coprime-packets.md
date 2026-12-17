@@ -10,11 +10,11 @@ contains \(\gg(\log X\log\log X)^{1/5}\) positive integers \(n_i\) for which the
 
 ## 1. A translated set of exponents
 
-It suffices to construct \(k\) small distinct offsets \(a_i\) such that every prime dividing two different pair differences is at most \(k\), and with \(v_p(a_i)=i\) for every \(p\le k\). Impose for each pair
+It suffices to construct \(k\) small distinct offsets \(a_i\) and a threshold \(k_0\) such that every prime dividing two different pair differences is at most \(k_0\), and the \(v_p(a_i)\) are pairwise distinct for every \(p\le k_0\). Impose for each pair
 \[
  N\equiv -a_i\pmod{|a_i-a_j|}.
 \]
-For a prime at most \(k\), all such prime-power congruences are zero, because \(v_p(a_i-a_j)=\min(i,j)\). Above \(k\), each prime occurs in at most one difference. So the congruences are consistent. Then
+For a prime at most \(k_0\), all such prime-power congruences are zero, because \(v_p(a_i-a_j)=\min(v_p(a_i),v_p(a_j))\). Above \(k_0\), each prime occurs in at most one difference. So the congruences are consistent. Then
 \[
  \gcd(N+a_i,N+a_j)=|a_i-a_j|,
 \]
