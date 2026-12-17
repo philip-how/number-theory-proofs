@@ -111,3 +111,15 @@ The five residues and $r\equiv5\bmod12$ agree on their pairwise common moduli an
 
 The exceptional set cannot be omitted for prime exponents. For example, in $2^r+1$ an odd prime with order $d_p>2$ can divide only exponents congruent to $d_p/2\bmod d_p$, which contains at most one prime exponent. For $p=3$ a square requires $r\equiv3\bmod6$, also giving only one prime exponent. So no fixed $p$ recurs to square depth on prime rows for the shift $c=1$.
 
+## Several translates or bases on the same prime rows
+
+The simultaneous theorem also works for a fixed finite menu
+$$
+ A_i a_i^r+c+h_i,\qquad 1\le i\le J,
+$$
+where $A_i\ne0$, and each fixed base $a_i$ has positive lower ordinary-prime density. For all but $O(X^{1-\epsilon})$ shifts in an interval of length $X$, one can choose $\gg X^\epsilon$ primes **for each** member of the menu, disjoint across members, and prescribe arbitrary depths at all of them on the same infinitely many prime exponents in the given reduced class. The constants may depend on the fixed menu and exponent class.
+
+For each base prepare a prime pool as above and reserve pairwise disjoint subsets of the same size $\gg Q/\log Q$ (choose the implied size small enough and allocate them successively). Thin the tame targets within each prime to a common cardinality, using the smallest of the finitely many base constants. Impose the same local unit choices for the smooth parts in every pool. The targets for the variable $c$ in pool $i$ are $-A_i a_i^t-h_i$, so the residue counts, large sieve and bad-lift deletion still apply. Each pool retains $\gg\mu$ witnesses outside an exceptional set of the same order, with one common comparable $\mu$.
+
+The graph across the pools has the previous large-order-factor edges, and also an edge whenever $p\mid q-1$ or $q\mid p-1$. The latter add only $O(Q)$ edges, since all primes have sizes comparable to $Q$. For each pair of distinct primes, CRT bounds the mean induced edge count as before, regardless of the offsets. With $v_0$ the smallest retained pool size and $E$ the total induced edge count, remove vertices of degree greater than $4E/v_0$ (none if $E=0$); at most $v_0/2$ vertices are removed. By selecting in turn from the pools, one can take $\gg_J v_0/(1+E/v_0)$ vertices from **each**: cap the total selected so that the number of neighbors removed is at most $v_0/4$. This yields the same polynomial lower bound in every pool. The extra edges ensure the exponent-period moduli still intersect only in the smooth common order parts. Exact local depths therefore combine into one reduced exponent class, as before.
+
