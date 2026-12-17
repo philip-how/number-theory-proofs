@@ -77,7 +77,7 @@ Let
 \]
 On any interval of \(N\) consecutive positive integer rows the shared wild deficit is
 \[
- N\sum_{p\in\mathcal U}\frac{\log p}{d(p-1)}+O(N^{2/3}),
+ N\sum_{p\in\mathcal U}\frac{\log p}{d(p-1)}+O(N^{3/5}),
 \]
 uniformly in the start of the interval. On prime exponent rows \(r\le X\), the same deficit, divided by \(\pi(X)\), tends to
 \[
@@ -92,3 +92,18 @@ For \(p>P\), the total reciprocal-period weight \(\sum_{p\in\mathcal U,p>P}\log 
 For prime rows a nonreduced hit class has at most one prime, hence zero excess. The class modulo \(d\) is reduced exactly when \(\operatorname{ord}_p(-3)=d\). Its exponent modulo \(p\), as found at \(j=v+1\), is nonzero exactly when \(v_p((-3)^d-1)=v\): raise the defining hit congruence to \(d\) and compare the first nonzero digit of \(2^d-1\). These conditions persist throughout the higher levels, giving precisely \(\mathcal U_*\). For a fixed reduced class the prime number theorem in arithmetic progressions gives a limiting contribution \(\log p/\varphi(M)\) after normalization by \(\pi(X)\).
 
 To justify summation, fix \(0<\xi<1/2\). Primes \(p>X^\xi\) have total excess \(O(X^{1-\xi/2})\) by the integer-row tail. For \(p\le X^\xi\) but \(M>X^{1/2}\), the geometric period sum gives excess \(O(X^{1/2}\sum_{p\le X^\xi}\log p)=O(X^{1/2+\xi})\). Both are negligible compared with \(\pi(X)\). The remaining reduced classes have \(M\le X^{1/2}\); Brun–Titchmarsh bounds their normalized contributions by a constant times \(\log p/\varphi(M)\). These weights are summable: summing the geometric levels at each \(p\) produces the displayed weight, and compared with the first series this only introduces \(d/\varphi(d)\ll\log\log(3d)\) and \(p/(p-1)\). The same dyadic estimate gives a convergent tail with that extra iterated logarithm. Apply dominated convergence to obtain the second limit. Neither limit controls singleton squares or the tame layers at common Wieferich primes.
+
+The error terms can be sharpened without changing the constants. In the dyadic band \(p\asymp P\), \(d\asymp D\), the prime logarithmic weight is \(O(\min(P,D^{3/2}))\), by Chebyshev and (1). Consequently
+\[
+ \sum_{\substack{p\in\mathcal U\\p\asymp P}}\frac{\log p}{pd}
+ \ll\sum_{D\ {\rm dyadic}}\frac{\min(P,D^{3/2})}{PD}
+ \ll P^{-2/3}.
+\]
+Both sides of the split at \(D=P^{2/3}\) are geometric. Choosing \(P=N^{3/5}\) in the integer argument gives the uniform error \(O(N^{3/5})\). Likewise the period tail satisfies
+\[
+ \sum_{\substack{p\in\mathcal U,\,k\ge1\\dp^k>Y}}\frac{\log p}{dp^k}
+ \ll Y^{-2/5} .
+\]
+Indeed split at \(p=Y^{3/5}\); above it the preceding prime tail applies, and below it the geometric period weight is \(O(1/Y)\) per prime. Inserting \(\varphi(dp^k)\) in the denominator instead gives \(O(Y^{-2/5}\log\log(3Y))\) by the uniform \(d/\varphi(d)\) bound. Partial sums through \(p=2{,}500{,}000\) are approximately \(0.28200995\) and \(0.47182269\).
+
+In particular the prime-row deficit equals its displayed constant times \(\operatorname{Li}(X)\), with error \(O_A(X/(\log X)^A)\) for every fixed \(A>0\). For periods above \(X^{1/2}\), the integer period tail gives \(O(X^{4/5})\). Between \(Y=(\log X)^B\) and \(X^{1/2}\), Brun–Titchmarsh and the totient-weighted tail bound give \(O((X/\log X)Y^{-2/5}\log\log(3Y))\); take \(B\) large enough in terms of \(A\). On periods at most \(Y\), use Siegel–Walfisz on each reduced class, choosing its power of logarithmic saving large enough to absorb the sum over periods and the subtraction of the first hit. The same tail bound adds back the missing main weights.
