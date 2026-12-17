@@ -61,3 +61,17 @@ For the screened **ordinary** primes one can additionally choose a progression w
 ## Sufficient input for the unrestricted ordinary problem
 
 If (2) held for **all** actual ordinary owners of fixed \(2^n+3\), the same last argument would clear all ordinary squares on a positive lower proportion of prime rows in a fixed progression, without a lifted-order cutoff. For comparison only, a model with each ordinary supported prime's canonical lift \(j\) marginally uniform on \(0,\ldots,p-1\) does satisfy that budget almost surely, even without independence across primes. In fact \(r=\lambda+d_pj\), where \(1\le\lambda<d_p\) is its tame phase. For \(j\ge1\) the expectation is \(O((\log T_p)^2/T_p)\); the \(j=0\) term is \(O(\log\log p/(p\log p))\), as \(p\mid2^\lambda+3\) forces \(\lambda\gg\log p\). Both expectations sum, the first by the rank-two dyadic pool \(O(T^{3/5}/\log T)\). This is a model calculation, not an assertion about the actual fixed label distribution.
+
+
+## Quantitative saving and the logarithmic denominator endpoint
+
+In either cone as first stated, the sum of \(\log(2r_p)/r_p\) in a prime dyad \(p\asymp P\) is \(O(P^{-\omega})\) for some \(\omega>0\): one may take any \(\omega<3\epsilon/2\) in (1) and \(\omega=1/2\) in (4). Since \(r_p<p^2\), it follows that \(\sum_p r_p^{-1+\delta}<\infty\) for \(0<2\delta<\omega\). Consequently the singleton count with \(r_p\le2X\) is \(O(X^{1-\delta})\). The total number of incidences from \(T_p>\sqrt X\) is \(O(X^{1-\delta/2})\), using \(\sum_{T_p>\sqrt X}1/T_p\le X^{-\delta/2}\sum_p r_p^{-1+\delta}\).
+
+At the endpoint of (1) there is also a logarithmic variant. In the winding dyad the marker depends on \(a+j\), not the individual pair \((a,j)\), so there are only \(O(B(A+J+1))\) distinct markers. Splitting the weighted dyadic sum at \(J_0=\sqrt{P/B}\) and expanding the product bound below \(J_0\) gives
+\[
+ O\!\left(
+  \frac{B^2(A+1)(A+B+1)}{P}
+  +\frac{B^2(A+B+1)\log P}{P}
+  +\frac{B^{3/2}}{\sqrt P}\right).
+\]
+For \(A=O(\log P)\) and \(B\le P^{1/3}/(\log P)^\theta\), all three terms are summable in prime dyads for any \(\theta>2/3\). Thus the qualitative unrestricted-order budget holds at this logarithmically narrowed endpoint as well; the power-saving claim above pertains to the original power ranges.
