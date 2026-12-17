@@ -286,3 +286,50 @@ In the remaining case pass to a subsequence with fixed dyadic \(R=D^{170}/A^{131
          \longrightarrow -72\cdot2^{41}3^{12}\frac{R^{1/5}}{k_0\lambda}.
 \]
 The limit must be an integer. Its fifth power in absolute value has odd part \(3^{69}/\lambda_{\mathrm{odd}}^7\), where \(\lambda_{\mathrm{odd}}\) is the odd part of \(\lambda\). Thus \(\lambda_{\mathrm{odd}}=3^s\), \(s\equiv2\bmod5\), and \(69-7s\ge0\), so \(s=2\) or \(7\). The integer limit has valuation 11 or 4 at 3, respectively. But \(v_3(Z)=12\) and \(v_3(\ell^5\lambda^6)\ge6s\ge12\), so their integer difference is always divisible by \(3^{12}\). It cannot converge to that limit. This proves the claimed extension, without a claim on the remainder of the twelfth band.
+
+## Two further dyadic carry corrections
+
+Two more terms from the same comparison raise the full upper-slice exclusion to \(D=O(A^{3371/4370})\), giving \(v_2(p-1)<2185(r-1)/12111\) for sufficiently large primitive prime-square rows. Here are the details and the error ranges; the refinement is modest and still does not close the band.
+
+Continue with the positive critical regime and put
+\[
+ M_0=\frac{2}{\sqrt3}\frac{k^{5/2}}{\sqrt A},\quad
+ u_0=\frac{12D^4}{A^3 k},\quad R_0=u_0/M_0,\quad H=\ell^5\lambda^6-Z .
+\]
+The preceding expansions say \(\lambda/M_0=1-R_0+O(\Delta)\), \(\ell^5M_0^6/Z=1+O(\Delta)\), where one can take
+\[
+       \Delta\ll \frac{D+J}{Ak}+\frac{k}{a^3}+\frac{k^2}{J^3}
+                 +\frac{|q|}{AE}+R_0\frac{D}{Ak}.
+\]
+Thus
+\[
+ H=-6 Z R_0\bigg[\frac{1-(1-R_0)^6}{6R_0}+O(\Delta/R_0)\bigg].
+\]
+The useful exact cancellation of powers of \(k\) is
+\[
+             R_0^5 M_0^7=2^{12}3^4\,D^{20}/A^{16}.
+\]
+Let \(Z_1=2^{222}3^{69}D^{170}/A^{131}\). It follows that
+\[
+ H^5\lambda^7=-Z_1 f(R_0)+O(Z_1\Delta/R_0),\qquad
+ f(x)=\left(\frac{1-(1-x)^6}{6x}\right)^5(1-x)^7
+      =1-\frac{39}{2}x+\frac{563}{3}x^2+O(x^3).             \tag{3}
+\]
+
+First take \(D=O(A^{671/870})\). Since the previous result already handles bounded \(D/A^{131/170}\), \(Z_1\) is eventually integral on remaining sequences. The bounds \(J\gg A^{1/3}\), \(k\gg A^{1/5}\) and \(Jk\asymp E\) give, uniformly here, \(\Delta=O(A^{-0.428})\), \(R_0\gg A^{-0.151}\), \(R_0=O(A^{-0.1149})\), \(Z_1=O(A^{0.115})\). Thus the errors in
+\[
+             H^5\lambda^7+Z_1=\frac{39}{2} Z_1R_0+o(1)       \tag{4}
+\]
+are \(o(1)\). If the correction tends to zero, equality \(-H^5\lambda^7=Z_1\) gives \(5v_3(H)+7s=69\), \(s=v_3(\lambda)\). Hence \(s=2\) or \(7\), but then \(v_3(H)\ge12\) from its definition, a contradiction. Otherwise pass to fixed dyadic \(D^{870}/A^{671}=R>0\), \(k/A^{1/5}\to k_0>0\); \(\lambda\) is a fixed positive integer with \(k_0^5=3\lambda^2/4\). The correction tends to \(234\cdot2^{222}3^{69}R^{1/5}/(k_0\lambda)\). For an integer limit its fifth power, whose odd part is \(3^{354}13^5/\lambda_{\rm odd}^7\), forces \(s\equiv2\bmod5\) and valuation \(71-(7s+1)/5\le68\) for the limit. But \(v_3(Z_1)=69\) and \(v_3(H^5\lambda^7)\ge74\). This contradicts an exact integer limit in (4).
+
+For the next step take \(D=O(A^{3371/4370})\) and assume \(D/A^{671/870}\to\infty\). Put \(W_1=H^5\lambda^7+Z_1\) and \(Z_2=2^{1117}3^{354}13^5 D^{870}/A^{671}\), again eventually integral. From (3),
+\[
+ W_1^5\lambda^7=Z_2\left(1-\frac{6449}{117}R_0
+                                  +O(R_0^2+\Delta/R_0^2)\right).
+\]
+Here the relative correction is \(5(563/3)/(39/2)+7=6449/117\). Throughout this last range \(Z_2=O(A^{0.115})\), \(\Delta=O(A^{-0.428})\), \(R_0\gg A^{-0.149}\) and \(R_0=O(A^{-0.114})\); hence the absolute errors after the linear term are \(o(1)\). If the linear correction tends to zero, the exact equation gives \(5v_3(W_1)+7s=354\) and \(s\equiv2\bmod5\). But \(s\ge2\) implies \(v_3(H^5\lambda^7)\ge74\), hence \(v_3(W_1)=69\), incompatible with the equation. Otherwise pass to fixed dyadic \(D^{4370}/A^{3371}=R'>0\) and fixed \(\lambda>0\) as in the preceding step. The correction in absolute value tends to
+\[
+               (4\cdot6449/39)\,2^{1117}3^{354}13^5\,
+                               (R')^{1/5}/(k_0\lambda).
+\]
+An integer limit has fifth-power \(3\)-valuation \(1764-7s\), so again \(s\equiv2\bmod5\), and its own valuation \(353-(7s+1)/5\) is at most 350. This contradicts divisibility of \(W_1^5\lambda^7-Z_2\) by \(3^{354}\) for \(s\ge2\). The extra upper slice is thus excluded.
