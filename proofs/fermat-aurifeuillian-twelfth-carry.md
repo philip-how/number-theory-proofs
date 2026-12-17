@@ -6,7 +6,7 @@ Use the notation of the [eleven-band exclusion](fermat-aurifeuillian-dyadic-carr
 - No such witness exists eventually along any sequence with \(D=O(A^{10/11})\).
 - If the integer \(J\) defined below is bounded, the range of exclusion extends to \(D\le A^\eta\) for each fixed \(\eta<272/273\).
 
-The final section excludes the full upper slice \(D=O(A^{23/30})\), including the low-prime branch. The remainder of the band is open.
+The later sections exclude the full upper slice \(D=O(A^{3371/4370})\), including the low-prime branch, and imply \(v_2(p-1)<2185(r-1)/12111\) for all sufficiently large prime rows. The remainder of the band is open.
 
 ## Two exact carries
 
