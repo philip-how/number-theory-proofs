@@ -64,3 +64,12 @@ Apply the [\(S\)-adic Subspace Theorem](https://gdz.sub.uni-goettingen.de/downlo
 ## Consequences for actual square divisors
 
 The cyclic subgroup of order \(L\asymp t\) combines with the genus quotient up to a factor two, since a cyclic subgroup has image of order at most two modulo squares. Thus \(h(D)\gg_b t\,2^{\omega(D)}\). The regulator remains \(\asymp_b t\), giving the displayed class-number inequality. For dyadic prime ranks the existing conditional-character estimates, short Euler-product tails, and distinctness of the fundamental discriminants use no change of hypotheses, so the normalized inverse \(r^4/G\) has uniformly bounded positive moments on each cubic limb. The genus-adjusted kernels multiply up to fixed factors supported at 3 in the fixed-length cubic factorizations. Thus the whole odd plus row \(2^{3^j r}+1\) has scale \(r^{4j+2}\), and the even minus row \(2^{3^j2^s r}-1\) has scale \(r^{4s+4j}\) for fixed \(j,s\ge1\). These are statements about parity-kernel size and near-root square divisors only.
+
+
+For a literal primitive-layer consequence, let \(r>3\) be prime and \(j\ge1\). Then
+\[
+ \Phi_6\bigl(2^{3^{j-1}r}\bigr)=\Phi_{2\cdot3^j}(2)\,\Phi_{2\cdot3^j r}(2).
+\]
+The left side is an odd-branch cubic limb at exponent \(3^{j-1}r\). For fixed \(j\) its fixed seed changes the kernel by at most a bounded factor, so the primitive factor has the quartic bound up to logarithms and the corresponding typical quartic scale. Even if \(j\) grows with \(3^j\le\sqrt{\log r}\), the seed is \(\exp(O(3^j))=r^{o(1)}\); the pointwise theorem still gives \(\operatorname{sf}(\Phi_{2\cdot3^j r}(2))\ge r^{4-o(1)}\) uniformly there. These restrictions apply near the root of each primitive factor, which can be far below the root of the whole value \(2^{3^jr}+1\).
+
+As a finite check separately from the proof, direct factorization and norm searches for dyadic cubic limbs at every \(3\le t\le30\) returned order \(t-2\). For each proper divisor \(d\mid t-2\), the search verified the absence of odd trace in \(\operatorname{Tr}(\gamma)^2-D B^2=\pm4\cdot2^d\) after scaling a possible generator by the explicitly given unit to balance its two embeddings. This is only finite evidence at small exponents.
