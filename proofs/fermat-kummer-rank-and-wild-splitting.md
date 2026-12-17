@@ -44,3 +44,19 @@ Take the basis \(2,q\) and put \(w=v_q(2^{q-1}-1)\), \(e=\min(j,w-1)\). The maxi
 With additional rational bases, \(s-a\ge e\) is still necessary for alignment if the basis contains 2, but is not generally sufficient. For an exact rank \(2^{b+1}q^a\) of an actual primitive Fermat-layer prime, \(s-a=v_q((p-1)/(2^{b+1}q^a))\). Thus at a Wieferich parent \(q\), a child whose residual index is prime to \(q\) does not split in the degree-\(q\) radical direction, even though that direction is split at \(q\) itself. This is a restriction at the **tame** place \(p\) of a field defined using \(q\). It gives no implication about whether \(2^{p-1}\equiv1\bmod p^2\) at the **wild** place of the different field defined using \(p\).
 
 The single-radical local ingredients and broader explicit conductor calculations are classical; see [Ichimura, §3](https://doi.org/10.2206/kyushujm.79.257) and [Viviani, §5](https://doi.org/10.5802/jtnb.470).
+
+## An actual sector crosses by the first ramified step
+
+Let \(q\ge7\), let \(w=v_q(2^{q-1}-1)\), and fix a primitive sector \(C\) of a layer of order \(Dq^a\), where \(a\ge1\) and \(D\) is the fixed power of 2 appropriate to its dyadic color. The sectors here are the whole-color layers with \(q\) not dividing their seed, or the Aurifeuilian halves at color 1. The [sector valuation identities](fermat-mixed-color-exact-valuations.md) give \(v_q(C-1)=a-1+w\). For a factor \(p\mid C\), write
+\[
+ p=1+Dq^a k_p,\qquad e_p=v_p(C),\qquad b_p=v_q(k_p).
+\]
+The normalized actual factor sum gives
+\[
+ w-1
+ =v_q\!\left(\sum_{p\mid C} e_p\,q^{-a}\log_q p\right),
+ \qquad v_q(q^{-a}\log_q p)=b_p .
+\]
+In particular some primitive factor satisfies \(v_q(e_p)+b_p\le w-1\). If the smallest value of \(v_q(e_p)+b_p\) is strictly below \(w-1\), that minimum is attained by at least two factors.
+
+For this \(p\), consider the successive steps \(\mathbb Q(\zeta_{q^s},2^{1/q^s})/\mathbb Q(\zeta_{q^s})\) for \(s\le a+b_p=v_q(p-1)\). Its first nontrivial relative Frobenius is at \(s=b_p+1\), by the same cyclic-order calculation. Independently, these steps split at the parent prime \(q\) exactly for \(s\le w-1\). Thus each sector contains an actual factor whose first nontrivial tame step is either inside the parent-split tower or at its first ramified step. No cutoff on the size of that factor is used. This is still a statement about the tame Frobenius at \(p\), not about the multiplicity-two condition at its own wild place.
