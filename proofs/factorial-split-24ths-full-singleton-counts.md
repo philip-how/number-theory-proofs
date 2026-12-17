@@ -112,3 +112,38 @@ In the exact gamma identity rotate the Gaussian generator to \(\beta_4=i\alpha_4
                            -\sum_i e_i/T_i^2\right]\right)\pmod{p^2}.
 \]
 Indeed each generator is the unit root of \(X^2-T_iX+p\), hence \(T_i-p/T_i\bmod p^2\). The difference \(hm+1-j/24=hp/24\) shifts the Morita normalization. The ratio of Morita gamma at \(x+p\) and \(x\), for \(x=hm+1\), is the signed product of the unit entries in one block, congruent to \(1+p(H_{hm}-W_p)\bmod p^2\). This gives the same first-order coefficient after a shift by \(p\) times a \(p\)-adic scalar, and the twelfth power contributes \(h/2\). This identity supplies a necessary second-digit test; the counting result does not assume that its Wilson or harmonic term is generically nonzero.
+
+## A depth-two gate at a small Wilson defect
+
+Let \(n=hm+t\), \(h=5,19\), and put \(\Delta=W_p-H_n\bmod p\). For fixed \(c,t\), there are absolute \(\zeta,\kappa'>0\) such that the true square owners with least signed \(|\Delta|\le X^\zeta\) are \(O_{c,t}(X^{1-\kappa'})\) by a direct modulo-\(p^2\) near-integer test. In the exact critical case \(\Delta=0\) this also gives power saving in wider logarithmic offset windows. This is a test on actual true squares; it does not estimate the distribution of the remaining Wilson defects.
+
+Let \(R_*\) be the exact short product of rational factors \(i-h/24\) for the shift \(t\), using its reciprocal product when \(t<0\). At unit arguments the Morita recurrence gives \(\Gamma_p(j/24+t)=\pm R_*\,\Gamma_p(j/24)\), with \(j=24-h\). Since \(n+1=j/24+t+hp/24\), the first-order block formula at the actual factorial row gives
+\[
+       \Gamma_p(j/24)^{12}\equiv(c/R_*)^{12}[1+(h/2)p\Delta]\pmod{p^2}
+\]
+at a true square contact. This is why the \(t\)-shift introduces no extra first digit at \(\Delta=0\).
+
+Use \(B_1=2b_1\), \(C_1=2z\), and define
+\[
+ L_1=B_1^3 C_1^6-p(3B_1 C_1^6+6B_1^3 C_1^4).
+\]
+Expanding each norm-\(p\) unit root as its trace minus \(p\) divided by its trace, the exact rotated identity gives
+\[
+ C U^2\equiv 2Cp\ \pm K\big[L_1+\sigma(h/2)p\Delta B_1^3C_1^6\big]\pmod{p^2},
+\]
+where \(C,K\) are the tame constants and \(\sigma=1\) for \(h=5\), \(-1\) for \(h=19\) (the latter uses the reciprocal of the gamma target). For an integer representative \(d_1\) of \(\Delta\), this forces
+\[
+        \left\|K(2L_1+\sigma h p d_1 B_1^3C_1^6)/p^2\right\|\ll C/p ,
+\]
+because \(U^2\le4p\). Thus the Eisenstein coordinate can now be omitted from the analytic test without a square sieve.
+
+In the preceding real quadratic lattice, for \(d_1=0\), the raw phase \(L_1/p^2\) is
+\[
+ 2^7Y^5\sigma_0^{-4}
+ \frac{4\sigma_0^2 B^3 Z_0^6+D_0(-3B Z_0^6-6\sigma_0^2 B^3 Z_0^4)}{D_0^2},
+\]
+where \(\sigma_0=s/Y\) denotes the lattice parameter (distinct from the sign \(\sigma\)). It is nonpolynomial, since polynomiality would imply \(D_0\mid B^3Z_0^6\), excluded above. The same compact coefficient bound, trimming and dyadic subdivision apply to its **eleventh** derivative, with central size \(Y^{-1/2}\) on the lines. Erdős–Turán for the actual interval of length \(O(C/p)\) gives a power saving after summing over lines and ideals.
+
+For \(d_1\ne0\) in a sufficiently small power-size menu, normalize by \(|d_1|Y^7\sigma_0^{-4}\). The dominant rational function is a fixed nonzero multiple of \(B^3Z_0^6/D_0\); the remaining numerator coefficients are a perturbation of relative size \(O(Y^{-2}/|d_1|)\), over denominator \(D_0^2\). The compact lower bound for the dominant fifteenth-derivative numerator survives this perturbation. Thus the fifteenth-derivative estimate and discrepancy yield a uniform power saving per \(d_1\), and the union of the small power-size menu still saves a power.
+
+For the exact \(d_1=0\) test, the only interval-length requirement is that \(C/p\) be power-small. Hence in the \(C\)-large directions the same argument allows every fixed \(\eta<1/12\) with \(|t|\le\eta\log X/\log\log X\), rather than \(1/48\) for the previous all-defects tame test. Polynomial growth of \(K\) is absorbed by an adaptive bounded derivative order. A compatible actual reflected pair for shifts in \(\{1,-1\}\) is included in \(d_1=0\), by Wilson reflection modulo \(p^2\); the [general defect-spacing result](factorial-wilson-defect-resultant-spacing.md) controls such pairs without a rational-anchor assumption, but in a different counting regime.
