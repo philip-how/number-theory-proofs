@@ -333,3 +333,28 @@ Here the relative correction is \(5(563/3)/(39/2)+7=6449/117\). Throughout this 
                                (R')^{1/5}/(k_0\lambda).
 \]
 An integer limit has fifth-power \(3\)-valuation \(1764-7s\), so again \(s\equiv2\bmod5\), and its own valuation \(353-(7s+1)/5\) is at most 350. This contradicts divisibility of \(W_1^5\lambda^7-Z_2\) by \(3^{354}\) for \(s\ge2\). The extra upper slice is thus excluded.
+
+## Negative carries throughout the enlarged slice
+
+The positive-\(k\) refinements above need a corresponding negative-\(k\) estimate. In fact the negative branch is absent for every fixed range \(D\le A^\nu\) with \(\nu<27/35\), which includes all the displayed refinements.
+
+Write \(L=-k\), \(S=4D^4/A^3\), and use the odd \(v\ge1\) and \(a\ge A^{1/4}\) from the earlier exact negative-carry identity. These facts still hold here: the initial odd-carry lower bound \(a\gg A^{2/9}\) exceeds \(S\) in this larger range. Set \(Z_-=16D^8/A^6\) and \(W_-=Z_--vL^4\). We may suppose \(D/A^{23/30}\) is unbounded along a subsequence, so \(Z_-\) is an integer tending to infinity. The exact equations above give
+\[
+ a^2 L=2E\big(1+O(D/(AL)+1/(Aa))\big),\qquad
+ W_-=\frac{10S L^4}{a}
+        +O\left(\frac{D^9}{A^7}+\frac{Z_-}{Aa}
+                           +\frac{S L^4}{A a^2}\right).
+\]
+For the second display expand
+\(v=a^{10}/p^2-SA(10p-1)/p^2\) using \(p=1+Aa\).
+If \(W_-=0\), the earlier exact \(vL^4=Z_-\) argument still gives the same contradiction. Otherwise the main term in the second display is bounded below, since the absolute errors \(D^9/A^7\) and \(Z_-/(Aa)\) are \(o(1)\) and the last error is smaller than the main term by \(O(1/(Aa))\). In particular \(W_->0\). Also
+\[
+                 a^8/(A^2v)=1+O(1/(Aa)+S/A^{1/4}).
+\]
+Raising the estimate for \(W_-\) to the eighth power, multiplying by \(v^9\), and replacing \(a^2L\) and \(a^8/(A^2v)\) by the displayed leading values therefore gives
+\[
+                          W_-^8v^9=640^8 D^{96}/A^{74}+o(1).
+\]
+The largest potentially relevant absolute error from the main scale is \(O(D^{105}/A^{81})=o(1)\); the other relative errors \(O(1/(Aa)+S/A^{1/4}+D/(AL)+Z_-/(Aa))\) also remain \(o(1)\) after multiplication by \(D^{96}/A^{74}\) for \(\nu<27/35\).
+
+The main scale is bounded away from zero because \(W_-,v\) are positive integers. Clearing a bounded dyadic denominator gives exact equality. At 5 the valuations satisfy \(8v_5(W_-)+9v_5(v)=8\), and no other odd prime occurs. Since \(v\) is odd, \(v=1\) and \(W_-=5\cdot2^b\). But \(W_-=Z_--L^4\) and \(L\equiv4\bmod8\) give \(b=8\). Dividing by \(2^8\), a power of two tending to infinity minus an odd fourth power would then equal 5, which is impossible modulo 16. This completes the negative branch needed for the enlarged full slice.
