@@ -66,3 +66,51 @@ If \(q\) itself is base-2 Wieferich, then \(w\ge2\), and the first identity on e
  \sum_{p\mid C_\sigma} v_p(C_\sigma) k_p\equiv0\pmod q.
 \]
 Indeed the exact depth is at least \(j+1\), so expand the product modulo \(q^{j+1}\). If a square witness \(p\) has \(q\nmid k_p v_p(C_\sigma)\), there must therefore be a distinct companion prime in that half with the same nonvanishing property. This includes an exact square witness with \(q\nmid k_p\) at any level, and at \(j=1\) every exponent \(v_p(C_\sigma)\) is less than \(q\) by the size of the numerator and \(p\ge4q+1\). The conclusion places an exact arithmetic obligation on the companions regardless of how large their cofactors are. It does not exclude such companions or settle an unrestricted cover.
+
+## Exact depths one through thirteen for a single menu
+
+Use the sector order \(f_+,f_-,g_0,g_2,\ldots,g_{11}\), covering colors \(0,\ldots,11\) with color 1 split in two. For \(k=1,\ldots,13\), form the square matrix of the degree \(1,\ldots,k\) log coefficients for the first \(k\) sectors. The leading determinants are nonzero modulo \(10^9+7\), as certified below. The first \(k-1\) columns therefore admit a nonzero integer annihilator on these \(k\) sectors, and that same vector cannot annihilate the last column. Consequently the depth in the preceding section is **exactly** \(j-1+kw\), outside the finite exceptional set associated with the rational coefficient and the selected sector values. No guess about the first nonzero coefficient is needed for this menu.
+
+~~~python
+from math import comb
+
+P, K = 1000000007, 13
+
+def log_coeffs(f):
+    # Coefficients of f'/f, then termwise integration.
+    h = []
+    for j in range(K):
+        h.append(((j+1)*f[j+1] -
+                  sum(f[i]*h[j-i] for i in range(1, j+1)))
+                 * pow(f[0], -1, P) % P)
+    return [x * pow(j+1, -1, P) % P for j,x in enumerate(h)]
+
+def det(a):
+    a = [r[:] for r in a]
+    result = 1
+    for i in range(len(a)):
+        j = next((j for j in range(i,len(a)) if a[j][i]), None)
+        if j is None:
+            return 0
+        if j != i:
+            a[j],a[i] = a[i],a[j]
+            result = -result
+        pivot = a[i][i]
+        result = result * pivot % P
+        for j in range(i+1, len(a)):
+            c = a[j][i] * pow(pivot, -1, P) % P
+            for t in range(i+1, len(a)):
+                a[j][t] = (a[j][t] - c*a[i][t]) % P
+    return result
+
+f = [[((j==0)+2*comb(2,j)+2*sig*comb(1,j)) % P
+      for j in range(K+1)] for sig in (1,-1)]
+for s in [0, *range(2,12)]:
+    f.append([((j==0)+pow(2,2**s,P)*comb(2**(s+1),j)) % P
+              for j in range(K+1)])
+A = [log_coeffs(g) for g in f]
+D = [det([row[:k] for row in A[:k]]) for k in range(1,K+1)]
+assert D == [400000004,480000004,522567905,592553071,21644752,
+             51420293,345538721,635035059,304451009,812970047,
+             304065019,95088533,560139625]
+~~~
