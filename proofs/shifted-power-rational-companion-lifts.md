@@ -1,0 +1,50 @@
+# Rational companions and the first-hit digit for \(2^n\pm3\)
+
+A short relation between \(n\) and \(p-1\) restricts actual divisibility, and an ordinary square hit forces an additional congruence on the multiplier in that relation. We also give a digit-level sufficient condition for extending the prime-exponent sieve beyond a linear cutoff. The sufficient condition is not proved here.
+
+## A count for short rational companions
+
+Consider positive integers \(n\) in any interval of length \(X\), primes \(p\in[P,2P]\), \(1\le a\le A<P\), and \(1\le |b|\le H\). A companion means an integer \(m\) satisfying
+\[
+ m(p-1)=an+b .
+\]
+There is no separate bound on \(m\). If \(2^n\equiv\sigma 3\bmod p\), where \(\sigma\in\{-1,1\}\), then \(p\) divides the nonzero integer
+\[
+ C=\sigma^a3^a2^{\max(b,0)}-2^{\max(-b,0)}.
+\]
+The log of its absolute value is \(O(a+|b|)\), so for each pair \((a,b)\) and sign there are \(O((a+|b|)/\log P)\) such primes. For fixed \(a,b,p\), admissible \(m\)'s lie in a single class modulo \(a/g\) where \(g=\gcd(a,p-1)\mid b\), and in an interval of length \(aX/(p-1)\).
+
+Now suppose \(p\) is ordinary, meaning \(q_p(2)\ne0\), where \(q_p(u)=(u^{p-1}-1)/p\bmod p\). If \(2^n\equiv\sigma3\bmod p^2\), expansion of \((2^{p-1})^m\) to the second digit gives
+\[
+ m \equiv \frac{C/p}{2^{\max(-b,0)}q_p(2)}\pmod p .
+\]
+This holds also for negative \(m\), by expanding the inverse in the group of units. The two congruence moduli are coprime since \(a<P\). Therefore there are \(O(1+Xg/P^2)\) possible \(m\)'s. Even counting companions separately, the number of actual ordinary square-hit incidences is at most
+\[
+ O\!\left(\frac{AH(A+H)}{\log P}
+       \left[1+\frac{X}{P^2}\log(2\min(A,H))\right]\right).
+\]
+The corresponding bound for first-power divisibility replaces \(P^2\) by \(P\); it holds even at Wieferich primes. To sum the variable term, use \(g\le\gcd(a,b)\) and
+\[
+ \sum_{a\le A}\sum_{1\le b\le H}\gcd(a,b)
+ \le AH\sum_{d\le\min(A,H)}\frac{\varphi(d)}{d^2}
+ \ll AH\log(2\min(A,H)).
+\]
+Two companions at the same \((n,p)\) have proportional \((a,b)\) when \(2AH<p-1\), since their determinant is divisible by \(p-1\) and has absolute value at most \(2AH\). For high primes this is a thin slice: approximating \((p-1)/n\) by rationals with bounded denominator to include all pairs in an early window typically only ensures \(AH\) of order \(P\), too large for this count.
+
+## A sufficient digit estimate for a superlinear prime-row cutoff
+
+For ordinary \(p\ge5\) let \(w_p\in[0,p-1]\) represent \(q_p(3)/q_p(2)\bmod p\). Since \(q_p(-3)=q_p(3)\), an actual square hit at a prime exponent \(r\le X<p\) requires \(r=w_p\), for either sign. It also requires the tame congruence, which need not be imposed in an upper bound.
+
+Here is one sufficient, **unproved** distribution estimate. Suppose there is \(0<\eta\le1/4\) such that whenever \(X\le P\le X^{1+\eta/4}\), uniformly over squarefree \(d\le P^\eta\),
+\[
+ \#\{P<p\le2P:\ p\ {\rm ordinary},\ 1\le w_p\le X,\ d\mid w_p\}
+ =\frac Xd \sum_{\substack{P<p\le2P\\p\ {\rm ordinary}}}\frac1p
+  +O_\eta(P^{1-\eta}). \tag{*}
+\]
+Use the dimension-one Selberg upper-bound sieve on these \(w_p\)'s, with weights up to \(z=X^{\eta/8}\). This counts all prime digits at least \(\epsilon X\), for any fixed \(\epsilon>0\). Expansion of the squared weights uses only squarefree moduli up to \(z^2\). The main term per shell is \(O_\eta((X/\log X)\sum_{p\ {\rm ordinary}}1/p)\), and the error is \(O_\eta(z^2(\log z)^{O(1)}P^{1-\eta})=O_\eta(X^{1-\eta/3})\). For a fixed constant \(C>1\), sum over shells between \(CX\) and \(X^{1+\delta}\), with \(0<\delta\le\eta/4\). Mertens' theorem bounds the resulting main term by \(O_\eta(\log(1+\delta))X/\log X+o(X/\log X)\). Summed errors are negligible. Taking \(C\) equal to a paired linear cutoff with positive margin in the [ordinary-square sieve](paired-plus-minus-three-ordinary-square-cutoffs.md), and then choosing \(\delta>0\) sufficiently small, would give a positive relative lower density of prime \(r\) for which at least one sign avoids ordinary squares through \(p\le r^{1+\delta}\).
+
+## Why torus equidistribution alone does not supply the estimate
+
+Fixed-base equidistribution of Fermat quotients over the primes is already a conjectural topic; see [Katz, *Wieferich past and future*](https://web.math.princeton.edu/~nmk/wieferich37.pdf). Even ordinary joint equidistribution of the pair \((q_p(2)/p,q_p(3)/p)\) on the real torus would not by itself imply (*): the operation of taking their quotient in \(\mathbb F_p\) is not a continuous torus operation.
+
+For an explicit model illustrating this distinction, choose any \(W_p\subset\mathbb F_p\) with \(|W_p|\to\infty\), however sparse. Select \(w\) uniformly in \(W_p\) and \(x\) uniformly in \(\mathbb F_p^\times\), independently, and set \(y=wx\bmod p\). For every fixed nonzero Fourier frequency \((j,k)\in\mathbb Z^2\), the mean of \(\exp(2\pi i(jx+ky)/p)\) is \(O(1/|W_p|+1/p)\): the inner sum over \(x\) has mean \(-1/(p-1)\) except when \(j+kw=0\bmod p\), which occurs for at most one \(w\) for large \(p\). The pair therefore has a Haar limit, even when every slope lies in a tiny initial interval. Independent samples over the primes also give an almost-sure equidistributed sequence by the strong law at each Fourier frequency. This is a model counterexample to the implication, not a claim about the actual Fermat quotients. The identity \(q_p(u+kp)=q_p(u)-k/u\bmod p\) likewise shows why preserving the full tame data at each prime is not enough to infer its wild digit.
