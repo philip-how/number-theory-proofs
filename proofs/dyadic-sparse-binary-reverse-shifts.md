@@ -2,7 +2,7 @@
 
 *AI-assisted proof note. These fixed-shift statements are about infinitely recurring prime-power divisors, the reverse direction from finding infinitely many squarefree terms. They do not cover arbitrary binary weight.*
 
-Every positive shift \(c\) with at most five nonzero binary digits has an ordinary prime \(p\) for which every positive valuation \(v_p(2^n+c)=e\) recurs for infinitely many exponents \(n\). Nine fixed primes \(3,5,11,17,41,59,101,401,1451\) suffice through four digits. The length-four and length-five cases use the finite modular certificates below. We first give transparent smaller tests for weight at most three and for the product shape \(2^u(1+2^A)(1+2^B)\), then certify the general four-digit case.
+Every positive shift \(c\) with at most seven nonzero binary digits has an ordinary prime \(p\) for which every positive valuation \(v_p(2^n+c)=e\) recurs for infinitely many exponents \(n\). Nine fixed primes \(3,5,11,17,41,59,101,401,1451\) suffice through four digits. The length-four through length-seven cases use the finite modular certificates below. We first give transparent smaller tests for weight at most three and for the product shape \(2^u(1+2^A)(1+2^B)\), then certify the general four-digit case.
 
 For context, an odd prime is ordinary if \(2^{p-1}\not\equiv1\bmod p^2\). If \(-c\in\langle2\bmod p\rangle\) at such a prime, the order modulo \(p^e\) is \(\operatorname{ord}_p(2)p^{e-1}\), and the subgroup modulo \(p^e\) is the full preimage of its subgroup mod \(p\). Thus one exponent class satisfies \(p^e\mid2^n+c\), and exactly one of its \(p\) lifts satisfies the next power. The other lifts have the required exact valuation. Below, “passes at \(p\)” means this subgroup test. Multiplying \(c\) by \(2^u\) does not change it.
 
@@ -181,3 +181,141 @@ There is a separate obstruction to using only full Fermat moduli. Suppose \(c\) 
 then 17 already passes. To see this, reduce the four positions modulo \(m\), keeping the corresponding signs, and add the signed target. The original four positions are distinct. A target in a new position gives a nonzero signed sum of distinct powers with magnitude below \(2^m\); a duplicate with opposite sign cancels with the same outcome. A duplicate with equal sign creates a single carry, propagating through successive occupied positions until stopping, cancelling, or reaching position \(m\).
 
 If the carry cancels and gives total zero, it must have consumed all four original positions, which are then consecutive. If it stops below position \(m\), the signed distinct-power sum is nonzero and too small. If it reaches \(m\), the only possible nonzero multiple of \(2^m+1\) has magnitude \(2^m+1\) (the original five-term sum bounds its magnitude below \(2(2^m+1)\)). The remaining signed powers must then sum to \(\pm1\); their positions must be \(0,1,\ldots,k-1\) for their count \(k\). This last fact follows inductively by removing the signed unit and dividing by 2, since a nonempty signed sum of distinct powers cannot vanish. Thus the original positions are cyclically consecutive modulo \(m\) also in this case. Since \(8\mid m\) and 2 has order 8 modulo 17, the actual four positions are cyclically consecutive mod 8 and sum to \(2^h(1+2+4+8)\equiv-2^{h+1}\bmod17\). This proves the obstruction. It applies to the full Fermat modulus, not necessarily to a proper prime factor of it.
+
+## Six and seven digits
+
+The same approach works through weight seven with two other modulus chains. At each weight, enumerate counts \((a_0,a_1,a_2,a_3)\) of exponent positions modulo 4. Simultaneous failure at 3 and 5 requires
+\[
+ a_0-a_1+a_2-a_3\equiv0\bmod3,\qquad
+ a_0+2a_1-a_2-2a_3\equiv0\bmod5.
+\]
+Multiplication by a power of 2 cyclically rotates the counts and preserves every test. Rotate to a lexicographically maximal count vector, then subtract the exponent of one of its class-zero terms to put one exponent at zero. At weight six this gives remaining class vectors \((0,0,2,2,2)\) and \((0,0,1,1,3)\); at weight seven they are \((0,0,1,1,2,2)\) and \((0,0,0,0,1,3)\).
+
+At the starting modulus, match left and right sums in the product of selected ordinary primitive-root primes. Each then imposes a necessary zero-sum condition. Test the matches against all ordinary primes up to \(200\,000\) whose orders divide the starting modulus. At each subsequent modulus, lift the survivor tuples and test the primes whose orders now divide the modulus but did not divide the previous one. Testing only new primes is sound because the lifts preserve all already-tested prime residues. Sorting independently inside each class loses no solutions.
+
+The self-contained verifier below checks both chains using exact integers. Its two survivor sequences end in zero. This is a finite certificate on exponent residues, not a bound on the positions of the digits.
+
+~~~python
+from collections import defaultdict
+from itertools import product
+from math import isqrt, prod
+
+LIMIT = 200_000
+
+def ordinary_primes():
+    prime = bytearray(b'\1') * (LIMIT + 1)
+    prime[:2] = b'\0\0'
+    for p in range(2, isqrt(LIMIT) + 1):
+        if prime[p]:
+            first = p*p
+            prime[first:LIMIT+1:p] = b'\0' * ((LIMIT-first)//p + 1)
+    for p in range(3, LIMIT + 1, 2):
+        if not prime[p] or pow(2,p-1,p*p) == 1:
+            continue
+        d = n = p-1
+        q = 2
+        while q*q <= n:
+            if n % q == 0:
+                while n % q == 0:
+                    n //= q
+                while d % q == 0 and pow(2,d//q,p) == 1:
+                    d //= q
+            q += 1
+        if n > 1:
+            while d % n == 0 and pow(2,d//n,p) == 1:
+                d //= n
+        yield p,d
+
+ordinary = dict(ordinary_primes())
+def tests(L, previous=1):
+    out = []
+    for p,d in ordinary.items():
+        if L % d == 0 and previous % d != 0:
+            v = [pow(2,j,p) for j in range(d)]
+            out.append((p,d,v,{p-a for a in v}))
+    return sorted(out,key=lambda z: -z[1]/z[0])
+
+def fails_all(row, T):
+    return all((1+sum(v[e%d] for e in row))%p not in neg
+               for p,d,v,neg in T)
+
+def pattern(w):
+    for a in range(1,w+1):
+        for b in range(w-a+1):
+            for c in range(w-a-b+1):
+                d = w-a-b-c
+                counts = (a,b,c,d)
+                if (a-b+c-d)%3 or (a+2*b-c-2*d)%5:
+                    continue
+                if counts != max(counts[j:]+counts[:j] for j in range(4)):
+                    continue
+                yield (0,)*(a-1)+(1,)*b+(2,)*c+(3,)*d
+
+def tuples(classes,L,prev=None):
+    if not classes:
+        yield ()
+        return
+    start = classes[0]
+    if prev is not None and prev%4 == start:
+        start = prev
+    for x in range(start,L,4):
+        for rest in tuples(classes[1:],L,x):
+            yield (x,)+rest
+
+def start(w,L,primitive, expected):
+    assert all(ordinary[p]==p-1 and L%(p-1)==0 for p in primitive)
+    M = prod(primitive)
+    powers = [pow(2,e,M) for e in range(L)]
+    T = tests(L)
+    rows, stats = set(), []
+    for cl in pattern(w):
+        l = len(cl)//2
+        left = defaultdict(list)
+        for a in tuples(cl[:l],L):
+            left[sum(powers[e] for e in a)%M].append(a)
+        matches = kept = 0
+        for b in tuples(cl[l:],L):
+            need = (-1-sum(powers[e] for e in b))%M
+            for a in left.get(need,()):
+                if cl[l-1] == cl[l] and a[-1] > b[0]:
+                    continue
+                matches += 1
+                if fails_all(a+b,T):
+                    rows.add(a+b)
+                    kept += 1
+        stats.append((matches,kept))
+    assert stats == expected, stats
+    return rows
+
+def extend(rows,L,k):
+    T = tests(L*k,L)
+    out = set()
+    for row in rows:
+        for v in product(*(range(e,L*k,L) for e in row)):
+            if any(row[j]==row[j+1] and v[j]>v[j+1]
+                   for j in range(len(row)-1)):
+                continue
+            if fails_all(v,T):
+                out.add(tuple(sorted(v,key=lambda e:(e%4,e))))
+    return out
+
+def verify(w,L,primitive,expected,chain,counts):
+    rows = start(w,L,primitive,expected)
+    got = []
+    for k in chain:
+        rows = extend(rows,L,k)
+        L *= k
+        got.append(len(rows))
+    assert got == counts, got
+    assert not rows
+
+verify(6,1260,[421,211,181,61,37,29,19,13],[(20,2),(4,4)],
+       [3,2,2,2,2,3,5,3],[6,37,152,85,1925,883,189,0])
+verify(7,420,[421,211,61,29,13,11],[(47,8),(18,5)],
+       [3,3,2,2,2,5,3,3,2,3,5,7],
+       [13,13,119,1021,1010,167,134,31,916,1735,45,0])
+~~~
+
+## A limitation for prime exponent rows
+
+For any fixed finite set of ordinary primes and any fixed binary shape \(c_0>0\), there is a shift \(c=2^u c_0\) of the same binary weight such that the square of no tested prime divides \(2^n+c\) at sufficiently large **prime** exponents \(n\). For each prime \(p\) that passes the first-power test, write \(r_p\) for the unique square-owner class modulo \(p\operatorname{ord}_p(2)\). Choose a common nonnegative \(u\equiv-r_p\bmod p\) by the Chinese remainder theorem. For \(n\ge u\), a square owner for \(2^n+2^u c_0\) then forces \(n\equiv u+r_p\equiv0\bmod p\), so a prime \(n\) can only equal \(p\). Primes that fail the original test still fail. A fixed finite screen can therefore certify recurrence on integer rows while missing every sufficiently large prime row for some shifts of the same weight.
