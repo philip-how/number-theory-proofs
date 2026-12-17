@@ -79,3 +79,21 @@ Two consequences:
 In particular, for \(B=2\) the latter refinement can itself be realized on \(n=f(r)+(r-1)t\) with \(r\) prime, provided the initial progression has the parity of \(f(1)\). Include 2 in its modulus \(M\) and write its final class \(n\equiv N\bmod M\). Require \(r\equiv3\bmod4\) and \(r\equiv2\bmod\ell\) at each odd prime \(\ell\mid M\). Fix these in one reduced progression modulo \(\operatorname{lcm}(4,M)\). Then \(\gcd(r-1,M)=2\), \(f(r)\equiv N\bmod2\), and one fixed nonnegative \(t\) solves \((r-1)t\equiv N-f(r)\bmod M\) throughout that prime progression. Thus no sign-specific Jacobi anchor is needed for this more general result, at the cost of the unit-equation input.
 
 For a quantitative existence bound with the shifts and initial data fixed, one may include all prime factors of the current \(M\) in \(S\). Then \(2^{|S|}\ll M\), so each stage can find a sample \(n=O(M^2)\) in its current progression. The added periods have logarithmic size \(O(n)\) for any fixed number of shifts, giving \(M_{\rm next}\le\exp(O(M^2))\). Iteration yields a lower bound \(\log^* X-O(1)\) on the number of such factors simultaneously attained at some exponent \(n\le X\). On the thickened polynomial family one first constructs the progression, and then uses Linnik's theorem to choose \(r\) of polynomial size in the resulting modulus; this changes only the additive constant in the tower estimate. This quantitative statement does not impose an arbitrarily slow prescribed bound on \(t\); the earlier qualitative assertion, with \(t\) fixed for each \(J\), does.
+
+### Additive bands and an exact prime-polynomial criterion
+
+For the drawn-out unit-equation construction, the band can be thinner still. After building the desired exponent class \(n\equiv N\bmod M\), simply take \(r\equiv1\bmod M\) and choose a fixed nonnegative \(t\equiv N-f(1)\bmod M\). Then \(n=f(r)+t\) has all the prescribed odd factors. This has no parity requirement and any given diverging **additive** allowance for \(t\) suffices, eventually. The elementary two-sign Jacobi proof earlier did not need the unit-equation input but uses the larger correction \((r-1)t\).
+
+There is an unthickened version for a useful class of polynomials. Let \(f\in\mathbb Z[T]\) be nonconstant and eventually positive, and assume there is a fixed nonzero integer \(a\) with
+\[
+                     f(a)=f(0),\qquad f'(a)\ne0.
+\]
+For \(n=f(r)\) itself, with \(r\) prime, every finite menu of fixed distinct nonzero shifts can have arbitrarily many specified odd-valuation prime divisors simultaneously, on refinements of any initial reduced progression of \(r\).
+
+At an induction step, the uniform kernel argument excludes only finitely many exponent values for the finite support set, hence only finitely many \(r\) with \(n=f(r)\) since \(f\) is nonconstant. Choose a prime sample \(r_0\) in the current reduced progression, avoiding those exceptions and the primes dividing \(a f'(a)\). Let \(M\) be the enlarged exponent modulus freezing the new exact valuations. At all primary parts of \(M\) except the \(r_0\)-part, keep \(r\equiv r_0\) as needed; it is a unit there. At the \(r_0\)-part, if present, solve
+\[
+                f(r)\equiv f(r_0)\pmod{r_0^{v_{r_0}(M)}}
+\]
+by Hensel at \(a\bmod r_0\), using \(f(a)=f(0)\equiv f(r_0)\bmod r_0\) and the nonzero derivative. This is a unit residue. The old reduced progression has no \(r_0\) in its modulus, so the new choices respect it. CRT and Dirichlet finish the induction.
+
+Examples are \(f(r)=r^K-r+c\) for \(K\ge2\), and \(f(r)=r^K+r+c\) for even \(K\ge2\). An exact symmetry \(f(a-r)=f(r)\) also suffices without requiring a nonzero derivative, by using \(r\equiv a-r_0\) at the \(r_0\)-part. The pure polynomials \(r^K+c\) lack this unit-lifting property at the zero input; the earlier lock analysis concerns that different situation.
