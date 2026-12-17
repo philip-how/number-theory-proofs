@@ -74,3 +74,39 @@ are divisible by \(p^e\). Nonvanishing follows because a rational root of unity 
  \end{aligned}
 \]
 The individual tests depend on the actual \(j\) as well as proximity to the endpoints of the block. At \(q=2\) they are the two signed elementary exponential markers. The divisor factor can sharpen the complementary two-marker test on specified blocks; these tests do not generically improve the quadratic-log lower bound (2).
+
+## A summable budget on genuine order-rational phase cones
+
+Keep \(c>1\) fixed and not a power of 2, and restrict to square divisors (\(e=2\)). For each actual owner prime \(p\), write \(r_p\) for its least positive square-owner exponent. The full set of owners is the one class \(r_p\bmod T\), and \(1\le r_p\le T\). A signed period is not itself an owner period; it is only used to define the phase condition below.
+
+Fix \(L>0\) and \(0\le\alpha<1\). Screen primes for which, for at least one label,
+\[
+  1\le b\le(\log p)^\alpha,\quad |u|\le L\log p,\qquad
+  b r_p=u+jT_\pm,\quad j\in\mathbb Z .
+  \tag{3}
+\]
+The index \(T_\pm\) here is the actual signed lifted order, not \(p\) or the tame order. This permits both ordinary and common-Wieferich square owners. From \(2^{b r_p}\equiv(-c)^b\bmod p^2\) and the definition of the signed period,
+\[
+ p^2\ \big|\ 2^{\max(u,0)}\ \pm\ c^b2^{\max(-u,0)}
+\]
+for one sign. The marker is nonzero by independence, and has logarithmic height at most \(|u|\log 2+b\log c+\log 2\). Hence \(|u|\asymp_{c,L}\log p\) for all sufficiently large screened \(p\): the upper bound is in (3) and the lower bound follows from \(b\log c=o(\log p)\).
+
+For each fixed integer \(u\), the number of \(b\)'s is \(O_{c,L}((1+|u|)^\alpha)\). For each \(b\) and sign, the marker has log-height \(O_{c,L}(1+|u|)\), and every counted prime is at least \(\exp(|u|/L)\). Thus each such marker contributes \(O_{c,L}(1)\) primes \(p\). Counting a prime more than once can only enlarge the bound. The hexagon inequality gives \(T\gg_{c,L}u^2\), so
+\[
+ \sum_{\text{screened }p} T^{-1+\eta}<\infty
+      \qquad\left(0\le\eta<\frac{1-\alpha}{2}\right).
+ \tag{4}
+\]
+
+For a screen with a nonzero-winding label \(j\ne0\), positivity of \(b r_p\) and \(T_\pm\gg u^2\) force \(j\ge1\) for large \(p\). Hence \(r_p\gg_{c,L}|u|^{2-\alpha}\). For this part of the screen we have the stronger actual least-owner budget
+\[
+ \sum_{\substack{\text{screened }p\\
+                  \text{some label has }j\ne0}}
+ r_p^{-1+\eta}<\infty
+ \quad\left(0\le\alpha<\tfrac12,\quad
+              0\le\eta<\frac{1-2\alpha}{2-\alpha}\right).
+ \tag{5}
+\]
+For example, the number of integer rows \(1\le n\le X\) receiving a witness from these primes with \(r_p>Z\) is \(O_{c,L,\alpha,\eta}(XZ^{-\eta})\) for \(\eta>0\): each contributes nothing if \(r_p>X\), and otherwise at most \(X/T+1\le2X/r_p\) actual owners. For (4) one can likewise bound *repeated* occurrences \(n\ge r_p+T\) from periods \(T>Z\) by \(O(XZ^{-\eta})\), regardless of winding.
+
+The logarithmic endpoint for (5) at \(\eta=0\) is also valid with \(b\le\sqrt{\log p}/(\log\log p)^\theta\) for any \(\theta>1/2\), since the summed weights are \(O(1/[|u|(\log |u|)^{2\theta}])\). In the zero-winding branch \(b r_p=u\) there is no comparable least-owner bound: the true first hit can be only logarithmic in the size of its prime square. Thus (4)–(5) control specific incidence cones and the repeated tail, not unconditioned squarefreeness.
