@@ -257,3 +257,35 @@ $$
  \frac{Y L^2(\log y)^{1-\beta}}{(\log Y)^{\,2-\beta+\beta\log\beta}} .
 $$
 For fixed $y$, both upper-tail bounds give density-one exclusions through $X(\log X)^{2-\beta+\beta\log\beta-\eta}$ on integer exponent rows, and one power of $\log X$ less on prime rows, for ordinary witnesses with the respective factor count at least $\beta\log\log p$. These do not exclude ordinary witnesses whose shifted-prime factorization has a typical count.
+
+## A sharper count for order drops at the \(r^{3/2}\) scale
+
+Let \(r\) be prime, \(p\mid2^r+3\), \(t=\operatorname{ord}_p(2)\), and \(u=\operatorname{ord}_p(-3)\). As noted above an order drop means \(t=ru\); it does not include \(t=u\). For any fixed \(C>0\), the proportion of prime \(X<r\le2X\) with at least one order-drop divisor \(p\le Cr\sqrt X\) is at most
+\[
+ \frac{33\log3}{64\pi^2}C^2+o(1).
+\]
+The same upper bound holds among prime \(r\le X\) with cutoff \(p\le Cr^{3/2}\). Thus a positive proportion avoid every order-drop prime divisor up to their stated cutoff when \(C<8\pi/\sqrt{33\log3}\). These are first-power exclusions on those rows, but only in the order-drop sector.
+
+Write \(p-1=a r u\). The parity of \(a\) records the quadratic character of 2, since \(a=(p-1)/t\). At an actual contact, odd \(r\) gives \((2/p)=(-3/p)\), and \((-3/p)=1\) exactly when \(p\equiv1\bmod3\). If \(a\) is odd then \(3\nmid u\), \(u\) is even, and \(v_2(u)\le2\) (otherwise \(p\equiv1\bmod8\) makes 2 a square). If \(a\) is even, then \(3\mid a u\). Thus for \(3\nmid u\) and \(v_2(u)\notin\{1,2\}\) one needs \(6\mid a\). If \(3\mid u\) then \(a\) is even; when \(v_2(u)=1\), \(a=2\) would give \(p\equiv5\bmod8\), contradicting that 2 is a square. The resulting lower bounds on \(a\), and the proportions of the totient sum occupied by their respective classes of \(u\), are
+\[
+\begin{array}{c|c|c}
+u\text{ class}&a\text{ at least}&\text{totient mass}\\\hline
+3\nmid u,\ v_2(u)=1,2&1&3/16\\
+3\mid u,\ v_2(u)\ne1&2&5/24\\
+3\mid u,\ v_2(u)=1&4&1/24\\
+3\nmid u,\ v_2(u)=0\text{ or }\ge3&6&9/16
+\end{array}
+\]
+The weights follow from \(\varphi(n)=n\sum_{d\mid n}\mu(d)/d\) by summing in each class: the local weight of \(v_q(u)=k\) is \(\varphi(q^k)q^{-2k}/(1+1/q)\), independently at the two fixed primes, with \(\varphi(1)=1\).
+
+A qualifying \(p\) divides \(\Phi_u(-3)\) and determines at most one \(r=t/u\). The cyclotomic product gives \(\log|\Phi_u(-3)|\le\varphi(u)\log3+O(1)\) uniformly: the correction is bounded by \(\sum_{d\ge1}|\log|1-(-3)^{-d}||\). In an \(a\)-class with lower bound \(a_0\) one only needs \(u\le C\sqrt X/a_0\). The range \(u\le \sqrt X/\log X\) contributes \(o(X/\log X)\) incidences by the crude product bound, since \(\log p\ge\log X\). Above it, \(\log p\ge\log(Xu)\ge(3/2-o(1))\log X\). Summing the log budgets by class using \(\sum_{u\le U}\varphi(u)\sim3U^2/\pi^2\), the weighted cutoff multiplier is
+\[
+ 3/16+(5/24)/4+(1/24)/16+(9/16)/36=33/128 .
+\]
+This proves the claimed constant after division by the number of prime rows. For all prime \(r\le X\), discard \(r\le \eta X\) first; the same estimates use \(\log p\ge\log(\eta X u)\) and \(u\le C\sqrt X/a_0\). Let \(\eta\) tend to zero.
+
+There is also a logarithmic saving for **common Wieferich** order-drop primes, meaning Wieferich to both 2 and 3. Such a prime has \(p^2\mid(-3)^u-1\). By the [independently kernel-checked effective rational abc bound](https://math.mit.edu/~drew/abc/#effectiveabc), the repeated-prime log mass of this last integer is \(O(u/\log_3 u)\) for large \(u\), where \(\log_3\) is the three-fold logarithm. Apply the radical bound to the primitive sum or difference of \(3^u\) and 1; the radical of \(3^u\) costs only \(\log 3\). Since distinct order-drop primes give at most one row each and \(u\le Y/X\) for prime \(X<r\le2X\) and \(p\le Y\), the total count is
+\[
+ O\!\left(\frac{(Y/X)^2}{\log X\,\log_3(Y/X)}\right)
+\]
+when \(Y/X\) tends to infinity. In particular these common-Wieferich order drops are absent on a density-one set of prime rows through \(Y=o(X^{3/2}\sqrt{\log_3 X})\). Equal-order singletons, ordinary or Wieferich, are not controlled by these estimates.
