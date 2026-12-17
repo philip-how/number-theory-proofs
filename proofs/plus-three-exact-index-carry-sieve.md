@@ -51,3 +51,29 @@ XU^2F(X)<p\le cX\log X/(V\log\log X),\qquad F(X)\to\infty,
 where \(c\) is a sufficiently small absolute constant. The large endpoint guarantees the same Thorner–Zaman applicability, and the dyadic main term is now \(O(X^2U^2/(P\log P))\). This includes \(j=0\) when its rank meets the displayed bounds. For example fixed \(0<a<1/2\), \(V\) fixed and \(U=(\log X)^a\) cover zero carries with \(d\le X(\log X)^a\) in the nonempty high-prime window from \(X(\log X)^{2a}F(X)\) to \(c'X\log X/\log\log X\) when \(F\) grows slowly enough. Generic \(d\asymp p\) is still not covered. Conditional GRH arithmetic replaces the upper endpoint restriction by \((V+1)Y^{3/2}(\log X)^2=o(X^2)\) with the same lower endpoint, in polynomial ranges.
 
 When \(V\) is fixed, the same moderate-rank screen includes common Wieferich primes as well. An actual hit is still in one residue class modulo \(d\); with \(d\ge X/V\), each candidate prime can hit at most \(1+V\) rows of \([X,2X]\), a bounded factor in the count. More generally if \(V\) grows, one may replace the unconditional lower endpoint by \(XU^2(1+V)F(X)\). Under the conditional estimate one also multiplies the error by \(1+V\), so \((V+1)^2Y^{3/2}(\log X)^2=o(X^2)\) suffices for that version. These extensions remain rank-band restrictions, not conditions on all common Wieferich primes.
+
+
+## Indices with a moderately large divisor
+
+A further unconditional range is available even when the exact index \(I\) is too large to use \(L_I\) directly. Suppose \(I\) has a divisor \(u\). Count complete splitting in
+\[
+ L=\mathbb Q(\mu_I,2^{1/u},(-3)^{1/u})
+ \quad\text{over the abelian base step }K=\mathbb Q(\mu_u).
+\]
+More precisely, \(L/\mathbb Q\) is Galois and \(L/K\) is abelian: it is the compositum of the Kummer extension and the cyclotomic extension over \(K\). The Kummer argument above, now over \(\mathbb Q(\mu_I)\), gives \([L:\mathbb Q]\ge u^2\varphi(I)/4\).
+
+For Thorner–Zaman the logarithm of the threshold is \(O(\varphi(u)\log(2I))\). The Kummer characters have the previous conductor estimate with \(u\) in place of \(I\). A character of \(\operatorname{Gal}(\mathbb Q(\mu_I)/K)\) extends to a character of the abelian group over \(\mathbb Q\), of conductor dividing \(I\), and pulls back by the local norm. At a place above \(\ell\) of ramification index \(e\), the norm maps \(1+\mathfrak l^{e v_\ell(I)}\) into \(1+\ell^{v_\ell(I)}\mathbb Z_\ell\) when \(\ell\mid I\); this follows by taking the product of conjugates of \(1+\ell^{v_\ell(I)}z\). Hence the logarithm of its conductor norm is at most \([K:\mathbb Q]\log I\). Finally every character of the abelian compositum extends to the product of the two groups and restricts as a product; the conductor exponent is at most the maximum of the two exponents. The other threshold factors are again bounded by \(O(\varphi(u)\log(2I))\).
+
+In particular, if \(I\) is polylogarithmic in \(P\), then \(u\le c\log P/\log\log P\), for a sufficiently small fixed \(c\) depending on the polylogarithmic exponent, permits the unconditional counting bound
+\[
+ O\!\left(\frac{P}{u^2\varphi(I)\log P}\right).
+\]
+Take exactly the possible index interval for \(1\le j\le J\) above. For an admissible divisor \(u\ge U_0\), write \(I=uv\). The bound \(\varphi(uv)\ge\varphi(u)\varphi(v)\) and the bounded average of \(v/\varphi(v)\) give a sum of reciprocals \(O(1+\log(J+1))\) over the possible \(v\), uniformly in \(u\). Summing over \(u\ge U_0\) thus bounds the entire short-carry branch with such a divisor by
+\[
+ O\!\left(\frac{P(1+\log(J+1))}{U_0^2\log P}\right).
+\]
+Consequently, for any fixed \(B,\gamma>0\) and \(0<\nu<2\), take \(J\le(\log X)^B\) and choose a fixed \(\varepsilon>0\) with \((2-\nu)(1/2+\varepsilon)<1\). On all but \(o(X/\log X)\) prime rows \(X\le r\le2X\), there is no such ordinary square witness in the range
+\[
+ X(\log X)^\gamma<p\le X(\log X)^{2-\nu}
+\]
+whose index has a divisor \(u\) between \((p/X)^{1/2+\varepsilon}\) and \(c\log p/\log\log p\). To sum over dyadic bands, use \(U_0=(P/X)^{1/2+\varepsilon}\); the losses decay geometrically in \(P/X\). This does not cover indices lacking a divisor in that interval, in particular a prime index exceeding the upper cutoff.
