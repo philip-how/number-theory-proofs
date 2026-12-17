@@ -40,3 +40,20 @@ Discard the private maximum of any prime with \(d_p\le X^\delta\) and maximizing
 By the [unconditional superlinear prime-mass theorem](shifted-powers-unconditional-superlinear-prime-mass.md), for both signs outside \(o(X/\log X)\) exceptions in the prefix, the mass at primes above the stated row cutoff is \(\gg n\). As in the [affine matching argument](shifted-powers-affine-lift-matching-barrier.md), discard \(n<X/(\log X)^2\) and use the sufficiently small fixed cutoff constant. Each remaining labeled row without an eligible retained private prime consumes \(\gg X/(\log X)^2\) of one of the two discarded masses. This yields only \(o(X/\log X)\) such rows. Choose one eligible private prime per surviving row.
 
 Every edge meets the fixed graph specified in the theorem: a retained low-depth edge has \(d_p>X^\delta\ge n^\delta\), which gives first tame contact, and a higher-depth edge has \(v>X^\gamma h_p\ge n^\gamma h_p\). Its class at depth \(h_p+1\) has period \(p d_p>n\) by LTE, so that it too is at the first representative at that depth. Since the graph uses row-dependent thresholds, the finite matchings may be joined by inserting labeled rows, augmenting maximum matchings, and diagonalizing over each row's finite degree. This makes a single global assignment without changing its prefix deficiency, and proves the same on relative density one of prime exponents. The depth and order conclusions concern selected prime divisors; they leave arbitrary square divisors in the row uncontrolled.
+
+## The exact intrinsic slope of a deep match
+
+For any selected deep contact \(p>n\), \(p\nmid n\). Thus \(v_p(4^{nd_p}-1)=h_p\) by LTE. If \(w_p\ne h_p\) then \(v_p(U_n)=\min(h_p,w_p)\), by comparing the two powers \(4^{nd_p},9^{d_p}\) and using \(p\nmid d_p\). Every deep match therefore has \(h_p=w_p\) exactly. More precisely, if \(v=v_p(U_n)>h_p\), it obeys
+\[
+ n\equiv \frac{\log_p(9^{d_p})/p^{h_p}}{\log_p(4^{d_p})/p^{h_p}}
+                    \pmod {p^{v-h_p}},
+\]
+where \(\log_p\) here is the \(p\)-adic logarithm on \(1+p\mathbb Z_p\), not the real logarithm. Indeed \(\log_p(4^{nd_p}/9^{d_p})\) has valuation \(v\) and the denominator of the displayed ratio is a unit. This identifies the genuine slope; it does not count how often its early representatives occur.
+
+## A near-square-root depth endpoint on prime rows
+
+For every fixed \(\rho<1\) one can choose \(\kappa>0\) so that there is a globally injective match on a set of lower relative prime density at least \(\rho\), with the same superlinear prime-size threshold and with either \(d_p>n\) (first tame contact) or
+\[
+                         v_p(U_n)>\kappa\,\sqrt n\,h_p/\log n.
+\]
+To see this, in \([1,X]\) remove \(n<\alpha X\), with a small fixed \(\alpha>0\), and discard low-depth maxima with \(d_p\le X\) and \(v\le\kappa\sqrt X\,h_p/\log X\). By (1) these discarded maxima carry \(O(\kappa X^2/\log X)\) mass. The secondary mass is negligible on this scale, and the superlinear prime-mass theorem supplies \(\gg\alpha X\) eligible mass at either sign on all but \(o(X/\log X)\) prime rows. Thus the proportion of unmatched prime exponents is at most \(\alpha+O(\kappa/\alpha)+o(1)\). Choose \(\alpha\) and then \(\kappa\) to make this below \(1-\rho\); the same finite-to-infinite matching applies. The earlier density-one theorem instead trades a fixed power from the depth endpoint for a larger rank cutoff.
