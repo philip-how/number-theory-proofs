@@ -87,3 +87,16 @@ Here \(J\) is an integer tending to infinity. The \(y=Kj+i\) form a single inter
 row hits through \(Y\). A hit spoils just one block. For \(Y=cJ\log J\) with \(0<c<1-\log2\), a positive proportion of blocks therefore avoid **every** ordinary prime square up to \(Y\) in all \(K\) rows. The \(o(1)\) assumes \(K\to\infty\), as in §2. At physical scale \(X\asymp K M_KJ\), this saves the roughness loss in §2.
 
 The auxiliary [exact gcd construction](plus-three-short-additive-coprime-packets.md) gives a different, base-independent property: all exponent pair differences equal their pairwise gcds. It is not needed for the stronger base-specific packet size above.
+
+## 6. A rank-resolved necessary condition for eventual failure
+
+Fix an order threshold \(U\), take \(M=M_U\), and let \(L=\lfloor X/M\rfloor\). Put \(Y=2^{X/2}+2\), an upper bound for any square-dividing prime across these rows. Let \(H_U(Y)\) count primes \(p\le Y\) with target order \(u_p>U\) for which some positive \(n<p\) satisfies \(p^2\mid2^n+3\). Write \(\mathcal W\) for the primes that are both base-2 and base-3 Wieferich and actually support a square hit. If \(S(X)\) counts the squarefree rows in \(1\le n\le X\), then
+\[
+ S(X)\ \ge\
+ L\left(1-\sum_{p:u_p>U}\frac1{p u_p}
+          -\sum_{\substack{p\le Y,\ p\in\mathcal W\\ U<u_p\le L}}\frac1{u_p}\right)
+ -\pi(X)-H_U(Y).
+\]
+To see this, restrict to \(n=My\), \(1\le y\le L\); they avoid all target ranks through \(U\). Ordinary \(p\le X\) contribute at most \(1+L/(p u_p)\) rows per prime, and \(p>X\) give at most one row at a prime counted by \(H_U(Y)\). A nonordinary supporting prime is common Wieferich by raising its square-hit equality to \(p-1\). Its square period in the original exponent is \(\operatorname{ord}_p2\le p-1\), so every such prime is also counted by \(H_U(Y)\). In the compressed exponent \(y\) it charges one endpoint, plus at most \(L/u_p\) when the compressed period is at most \(L\), in which case \(u_p\le L\). The ordinary tail is \(O(1/U)\) by §2.
+
+This is a tradeoff for actual witnesses: a shortage of early high-rank primes can only be offset by the reciprocal weight of common Wieferich primes in the specific target-rank band \((U,L]\). It is a localized version of the [global early-hit criterion](plus-three-early-hit-density-criterion.md), not an estimate on either unknown term.
