@@ -1,0 +1,77 @@
+# Primitive lift depth in normalized intrinsic cyclotomic layers
+
+*AI-assisted proof note, December 2026. These are exact local identities for actual primitive divisors. They do not bound their primitive lift depth or settle squarefree infinitude.*
+
+Let \(a\ge2\) be an integer, \(p\ge5\) a prime not dividing \(a\), and \(d=\operatorname{ord}_p(a)>2\). Write \(Q=\Phi_d\), \(D=\varphi(d)\), \(k=v_p(Q(a))=v_p(a^d-1)\), and let \(\zeta\in\mathbb Z_p^\times\) be the unique \(d\)-th root of unity congruent to \(a\bmod p\). Put
+\[
+ F(X)=XQ''(X)-(D-1)Q'(X),\qquad
+ U_h=\frac{\Phi_{p^h d}(a)}{p\,a^{\varphi(p^h d)/2}}\quad(h\ge1).
+\]
+The normalization is reciprocal, and the denominator apart from its single \(p\) is a \(p\)-adic unit. If \(d\) is not a power of 2, let \(\sigma=v_p(F(\zeta))\), which is finite. Then whenever \(k+h-1>\sigma\),
+\[
+ \boxed{\ v_p\!\left(\Phi_{p^h d}(a)-p\,a^{\varphi(p^h d)/2}\right)=k+h+\sigma.\ }
+ \tag{1}
+\]
+In particular if \(\sigma=0\), the law holds for every \(h\ge1\). If \(d=2^j\), \(j\ge2\), the formula instead is
+\[
+ \boxed{\ v_p\!\left(\Phi_{p^h d}(a)-p\,a^{\varphi(p^h d)/2}\right)=2k+2h-1.\ }
+ \tag{2}
+\]
+In the odd prime-power order and dyadic times odd prime-power order cases, \(\sigma=0\) for every primitive \(p\), with no assumption on the size of the residual index \((p-1)/d\).
+
+## Split factorization and the linear term
+
+Set \(x=a^{p^{h-1}}=\zeta(1+w)\). By lifting the exponent, \(v_p(w)=t=k+h-1\). The standard identity \(\Phi_{pd}(X)=Q(X^p)/Q(X)\) for \(p\nmid d\) gives \(\Phi_{p^h d}(a)=Q(x^p)/Q(x)\). All roots of \(Q\) are in \(\mathbb Z_p\) because \(d\mid p-1\), and they have different reductions. The root \(\zeta\) contributes
+\[
+ \frac{(1+w)^p-1}{pw}
+ =1+\frac{p-1}{2}w+O(p^{2t}).
+\]
+The term of degree \(p-1\) has coefficient \(1/p\) but still has valuation at least \(2t\), since \(p\ge5\). Every other root \(\rho\ne\zeta\) contributes
+\[
+ \frac{x^p-\rho}{x-\rho}
+ =1+\frac{(p-1)\zeta}{\zeta-\rho}w+O(p^{2t}).
+\]
+All its denominators at \(\zeta\) are \(p\)-adic units. Since \(x^{(p-1)D/2}=(1+w)^{(p-1)D/2}\), multiplying these quotients and dividing by the normalization gives
+\[
+ U_h
+ =1+\frac{p-1}{2}\frac{F(\zeta)}{Q'(\zeta)}w+O(p^{2t}).
+ \tag{3}
+\]
+Here we used \(\sum_{\rho\ne\zeta}1/(\zeta-\rho)=Q''(\zeta)/(2Q'(\zeta))\) and \(Q'(\zeta)\) is a unit. If \(t>\sigma\), the linear term has exact valuation \(t+\sigma\), proving (1).
+
+For a non-dyadic \(d\), \(F(\zeta)\ne0\): its degree is at most \(D-2\) and \(Q\) is irreducible, so a zero at \(\zeta\) would force \(F\) to vanish identically. The coefficient of \(X^{i-1}\) in \(F\) is \(i(i-D)\) times the coefficient of \(X^i\) in \(Q\), so this would give \(Q(X)=X^D+1\). Then \(d\mid2D\), impossible if \(d\) is odd or has an odd factor (in the even case with an odd factor, \(2D<d\)). The resultant \(\operatorname{Res}(Q,F)\) is thus a nonzero integer. The Möbius expression below changes sign under \(\zeta\mapsto\zeta^{-1}\), so the inverse root has the same \(\sigma\). In particular \(2\sigma\le v_p(\operatorname{Res}(Q,F))\).
+
+## Pure dyadic order
+
+Here \(Q(X)=X^D+1\) and \(p\equiv1\bmod4\). Put \(Y=-x^D\), so \(v_p(Y-1)=t\), and \(m=(p-1)/2\). The quotient is exactly
+\[
+ U_h=\frac1p\sum_{j=-m}^{m}Y^j.
+\]
+For \(z=Y-1\), the coefficient of \(z^2\) in this expression is \((p^2-1)/24\), a \(p\)-adic unit, and the \(z^3\) coefficient is its negative. For example, pair \(Y^j+Y^{-j}-2=(Y^j-1)^2/Y^j\); its first two coefficients are \(j^2,-j^2\), and \(\sum_{j=1}^m j^2=p(p^2-1)/24\). Terms of order four and higher lose at most one factor of \(p\) from division by \(p\), so have valuation at least \(4t-1\ge2t+1\). Thus \(v_p(U_h-1)=2t\), proving (2).
+
+## Odd rank and a numerical nondegeneracy test
+
+Write \(d=2^j m\) with \(m>1\) odd. For \(j\ge1\) let \(c=2^{j-1}\), \(\epsilon=1\); for \(j=0\) let \(c=1\), \(\epsilon=-1\). Put
+\[
+ H_m(B)=\sum_{\substack{v\mid m\\v<m}}
+ \mu(m/v)v\,\frac{B^v-\epsilon}{B^v+\epsilon}.
+\]
+The cyclotomic quotient at the root gives
+\[
+ F(\zeta)/Q'(\zeta)=cH_m(\zeta^c).
+ \tag{4}
+\]
+Indeed \(Q(X)=\prod_{v\mid m}(X^{cv}+\epsilon)^{\mu(m/v)}\); isolate the vanishing \(v=m\) factor and take the log derivative of the other factors. The relation \(\sum_{v\mid m}\mu(m/v)v=\varphi(m)\) combines the remaining constant term with the displayed fractions. Replacing \(\zeta\) by \(\zeta^{-1}\) negates each fraction. If \(m=r^b\) with \(r\) odd prime, the sum has just one term, \(v=r^{b-1}\). Since \(\zeta^{cv}\) has order \(r\) or \(2r\) modulo \(p\), and the sign in the fraction is as above, both numerator and denominator are units. This proves the stated \(\sigma=0\) cases.
+
+For a size test at composite odd rank, let \(B=a^c\ge2\), and put \(S=\sum_{v\mid m,\ v<m,\ \mu(m/v)\ne0}v\). Write \(N\) for the integer obtained by clearing denominators in \(H_m(B)\) with the product of \(B^v+\epsilon\) over those \(v\). Then
+\[
+ 0<|N|\le 3S B^S.
+ \tag{5}
+\]
+For nonvanishing, the constant part of the sum is \(\varphi(m)-m\). When \(\epsilon=1\) the absolute correction is at most \(2\sum_{v\ge1,\ v\ \mathrm{odd}}v/2^v=20/9\). When \(\epsilon=-1\) it is at most \(2+(16/7)(10/9-1/2)<4\). For odd composite \(m\ne9\), \(m-\varphi(m)\ge5\): the smallest prime factor of \(m\) gives \(m-\varphi(m)\ge m/q\ge5\). For \(m=9\) and for odd prime \(m\), there is one nonzero term directly. For the height bound, the product of the positive-sign denominators is at most \(eB^S\) and the corresponding fractions are less than 1 in absolute value; the negative-sign denominators have product at most \(B^S\) and each fraction is at most 3.
+
+All these denominator factors are units modulo \(p\). If \(p>3SB^S\), then (5) proves \(\sigma=0\). More generally if \(p^k>3SB^S\), then \(\zeta\equiv a\bmod p^k\) identifies \(\sigma=v_p(N)<k\), and (1) holds from \(h=1\) with this possibly nonzero offset. For \(m\) a product of two distinct odd primes \(r,s\), the exponent \(S=r+s+1\).
+
+Degeneracy can occur at actual primitive divisors. For \(a=2,\ p=330569\), the exact order is \(82642=2\cdot7\cdot5903\), and \(k=1\). For instance the proper prime-quotient powers \(2^{d/2},2^{d/7},2^{d/5903}\) modulo \(p\) are \(330568,171582,16384\). Substituting \(\zeta\equiv2^p\bmod p^2\) in (4) gives \(\sigma=1\) (the sum divided by \(p\) is \(214907\bmod p\)). Direct modular evaluation of the normalized integer differences for \(h=1,\ldots,6\) gives valuations \(3,4,5,6,7,8\), agreeing with (1) whenever its strict threshold applies. To reproduce those differences without expanding large polynomials, use the Möbius products for \(Q(x^p)/Q(x)\), dividing the numerator and denominator for the \(v=m\) factor by \(p^t\) before inversion and keeping the corresponding extra \(t\) digits.
+
+The whole tower measures the valuation at the original primitive layer. Neither the unit slope cases nor the bounded slope correction provide an upper bound on \(k\).
