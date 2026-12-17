@@ -74,3 +74,24 @@ The distinct prime witnesses now contribute their squares to \(3^q+1\), so the l
  K\gg(\log H)^{2/3}(\log\log H)^{1/3}(\log_4 H)^{1/3}.
 \]
 The contribution \(O(K^{3/2}/\log K)\) of primes \(q\le\sqrt K\) is smaller. This last iterated-log improvement uses the checked abc result; the preceding disjoint-square-support result does not. Even disjoint square support permits one separate square witness in every row.
+
+## 5. A larger sieve level without a giant compositum
+
+One can replace the logarithmic gain in §3 by
+\[
+ \log\!\big(2+\min(\sqrt K,(\log J)^{1/100})\big).
+\]
+In particular, if \(K\) is a fixed positive power of \(\log J\), this gives a full \(\log\log J\) gain in the cutoff. The key is to count intersections only for moduli needed by the Selberg weights, rather than to use one field containing every radical.
+
+Fix \(Y\), put \(z=\min(\sqrt K,(\log Y)^{1/100})\) and \(D=z^2\). For odd prime \(q\le z\), the forbidden event is \(p\equiv1\bmod q\) and \(-3\) not a \(q\)-th power. The exceptional progressions in §3 cost the same negligible amount at this larger \(z\), since \(z\le\sqrt K\) and \(z\) is polylogarithmic in \(Y\).
+
+For squarefree odd \(d\le D\) supported on test primes, let \(F_d=\mathbb Q(\zeta_d)\) and let \(L_d/F_d\) adjoin the roots \((-3)^{1/q}\) for \(q\mid d\). Every intersection of forbidden events at the primes dividing \(d\) is a union of conjugacy classes inside the kernel \(\operatorname{Gal}(L_d/F_d)\), which is abelian of odd order \(d\). Its full Frobenius measure is \(1/d\) by the same fiber calculation as in §3. The degrees and discriminants satisfy \([L_d:\mathbb Q]\le d^2\) and \(\log|\operatorname{disc} L_d|\ll d^2\log(2d)\). The maximum norm of a relative character conductor is at most the norm of the relative discriminant, by the conductor-discriminant formula. It follows that the logarithm of the conductor-size parameter \(D_{F_d}\mathcal Q^{[F_d:\mathbb Q]}\) in [Thorner–Zaman, Theorem 1.4](https://msp.org/ant/2019/13-5/ant-v13-n5-p02-s.pdf) is \(O(D^3\log(2D))\). In particular all the theorem's size conditions hold uniformly with room to spare.
+
+The odd-order kernel has only the trivial real character, so any exceptional zero in this application is a zero of \(\zeta_{F_d}\). By Dirichlet factorization this comes from a real primitive Dirichlet character of conductor dividing \(d\): nonreal characters occur in conjugate pairs and cannot contribute to a simple real exceptional zero. Landau–Page gives at most one primitive character of conductor at most \(D\) with a zero in \(1-\eta<\beta<1\) for \(\eta=c/(D^3\log(2D))\) and small absolute \(c\). If such a character exists, omit one prime factor of its conductor from the tests when it lies in the test set. If none of its conductor factors lie in the set no omission is needed. No intersection in the resulting sieve sees the narrow exceptional zero. The other exceptional terms are \(O(Y\exp(-c'\eta\log Y))\), and the effective errors are \(O(Y\exp(-(\log Y)^{c''}))\) for some \(c''>0\). Thus each tested intersection count is \(\operatorname{Li}(Y)/d\) plus a uniform error \(O(Y\exp(-(\log Y)^\kappa))\) for an absolute \(\kappa>0\); include \(d=1\) by the prime number theorem with its classical error. Primes at which any of the tests ramify may be removed at a cost \(O(z)\).
+
+Apply the dimension-one Selberg upper sieve with weight support \(d\le z\) to these intersection counts. Its normalizer is
+\[
+ G(z)=\sum_{\substack{d\le z\\d\ {\rm squarefree}\\q\mid d\Rightarrow q\ {\rm tested}}}
+          \prod_{q\mid d}\frac{1}{q-1}\gg\log z.
+\]
+For example, take the Euler product only through \(z^\epsilon\); the expected log product under its normalized weights is \(O(\epsilon\log z)\), so at least half that weight lies below \(z\). Omitting one odd prime changes the product by at most a factor \(3/2\). Weight pairs use only intersections \([d,e]\le z^2\); the total uniform error is negligible since the weights are polynomially bounded. The count of compatible primes is therefore \(O(Y/(\log Y\log(2z)))\) as claimed. Substituting in §2 gives the enlarged packet cutoff, still only for ordinary squares and only on these progressions.
