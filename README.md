@@ -47,7 +47,7 @@ Proofs, LaTeX sources, and Lean formalizations collected in December 2026.
 
 | Result | What it proves | Files |
 | --- | --- | --- |
-| Sparse binary reverse shifts | Finite ordinary-prime certificates give recurrence at every exact depth for every positive shift of binary weight at most eight. | [Through seven digits](proofs/dyadic-sparse-binary-reverse-shifts.md) · [Eight digits](proofs/dyadic-binary-weight-eight-certificate.md) |
+| Sparse binary reverse shifts | Finite ordinary-prime certificates give recurrence at every exact depth for every positive shift of binary weight at most nine. | [Through seven digits](proofs/dyadic-sparse-binary-reverse-shifts.md) · [Eight and nine digits](proofs/dyadic-binary-weight-eight-certificate.md) |
 | Primitive factors across dyadic colors, under GRH | Explicit lower proportions of prime rows with no primitive factor under the stated polynomial or simultaneous subexponential cutoff. Larger Wieferich factors remain. | [Proof note](proofs/dyadic-grh-primitive-prime-cutoffs.md) |
 | Factorial thirds, quarters and sixths | Actual prime owners counted in six interior bands, with exact trace exceptions and a square-lift criterion at one exceptional quartile offset. | [Proof note](proofs/factorial-interior-jacobi-tubes.md) |
 | Quadratic Gauss quotients at nonsplit factorial anchors | Two-row counting bounds and a three-row exclusion at denominator fourteen, with a second-digit identity. These are not singleton exclusions. | [Proof note](proofs/factorial-nonsplit-gamma-unit-packets.md) |
