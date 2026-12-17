@@ -55,3 +55,9 @@ The congruence system gives the following representative and period:
  M=1933313768616221464562827840061886727427133669076246075023196735765250084.
 \]
 Integer modular exponentiation at each \(p^{b+1}\) verifies all six exact depths. Exact-order and exact-once checks on each first contact also verify the inputs without invoking abc for this example.
+
+## 5. Several bases and high exact depths without abc
+
+The construction works simultaneously for any fixed finite list of integer bases, with distinct witnesses for all bases, offsets and signs. To check this, use the same dyadic residue and work from the highest color down, keeping the minus positions with color zero. With \(k\) bases, when choosing a color-\(s\) order there have been \(O(kL/2^s)\) previous assignments, because only \(\lfloor L/2^s\rfloor\) offsets can have color \(\ge s\). For any of the already chosen witnesses, its order for the current base, if defined, rules out at most one candidate \(r\) for the present assignment; thus avoiding all reused witnesses costs at most that many candidates. Avoiding reused auxiliary primes incurs at most the same cost. Enlarge \(C\) in the prime-band count in terms of \(k\). All assigned orders still admit witnesses throughout the bands by Bang–Zsigmondy, or simple witnesses by the argument using effective abc, and the rest of the congruence proof is unchanged.
+
+Even without abc, the constructed witnesses have initial valuation \(e\le2R\log A/\log R=O_{A,k}(L)\). Consequently one can unconditionally impose **exact** depths if all desired depths exceed a sufficiently large constant times \(L\), replacing \(v_p(n+h_j)=b-1\) by \(v_p(n+h_j)=b-e\). If \(B\) now varies with \(L\), the same proof gives \(\log M\ll_{A,k}(1+B)L^2\log(2L)\).
