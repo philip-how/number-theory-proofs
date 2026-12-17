@@ -25,3 +25,35 @@ Thus the explicit Vojta inequality bounds \(h_E\) by \(\epsilon h_H\) plus its e
 ## Scope for multiplicative orders
 
 For example, taking \(a=2,b=3,A=B=1\) gives an effective log budget for the entire common-prime layer at any prescribed order \(t\). A prime satisfying \(2^t=(-3)^t=1\bmod p\) is counted in \(G_{2t}\); a common Wieferich prime of that order contributes twice its logarithm. This is a statement about the combined mass in one order layer, not an estimate for the first exponent at which an ordinary prime square divides \(2^n+3\). A pure Fermat Wieferich provider supplies no independent second-base coincidence. The argument also does not address an isolated intermediate prime square in a shifted factorial.
+
+
+## Independent exponents and a sharper rate
+
+For the same fixed data, put \(M=\max(m,n)\). Uniformly for positive integers \(m,n\) with both gcd entries nonzero and \(M\) sufficiently large,
+\[
+\log\gcd(A_0a^m-A_1,\ B_0b^n-B_1)
+ \ll_{a,b,A,B}\frac{M}{\sqrt{\log_3 M}} .
+\]
+This improves the rate above on the diagonal too. The qualitative different-exponent estimate for targets \(1,1\) already appears in Remark 2 of [Bugeaud–Corvaja–Zannier](https://doi.org/10.1007/s00209-002-0449-z). Here the point is effectivity and the displayed rate.
+
+The same blowup and heights apply with \(mh(a)+nh(b)\) in place of the diagonal height. To handle polynomial exceptions, we use the following uniform zero estimate. For a nonzero integer polynomial \(F\) of degree \(\le L\) and log coefficient sum \(\le L\), there are constants \(C_1,C_2,C_3\) depending only on \(a,b\) such that \(F(a^m,b^n)\ne0\) if
+\[
+\min(m,n)>C_1 L,\qquad M>C_2 L^{C_3}\log(2M).
+\]
+To see this, set \(x=m\log a,\ y=n\log b\). If the sum vanishes, the second-largest term in absolute value is at least the largest divided by the number of other terms. Hence the unweighted monomial log sizes of these two terms differ by \(O(L)\). For \(\min(m,n)>C_1L\) their exponent difference must have opposite signs. Let \((u,-v)\) be the primitive direction between them, with \(u,v>0\) and \(u,v\le L\). Write \(w=ux-vy=O(L)\).
+
+Normalize the polynomial by the monomial of the largest term. For an off-line exponent difference \((i,j)\), the two expressions
+\[
+ ix+jy=(vi+uj)y/u+iw/u=(vi+uj)x/v-jw/v
+\]
+show that its magnitude is at least \(\max(x,y)/L-O(L^2)\), since \(vi+uj\) is a nonzero integer. It cannot be positive when this lower bound exceeds \(L\): even the largest possible coefficient ratio would not make that term smaller than the chosen largest term. Thus the total normalized off-line contribution is at most \(\exp(-cM/L+O(L^2))\).
+
+On the line, the normalized sum is \(Z^{k_0}Q(Z)\) for \(Z=e^w=a^{um}/b^{vn}\), integer \(|k_0|\le L\), and a nonzero integer polynomial \(Q\) with \(Q(0)\ne0\), degree \(\le L\), and log coefficient sum \(\le L\). Each root \(\rho\) has height \(O(L)\), and its modulus lies between \(\exp(-O(L))\) and \(\exp(O(L))\) by the Cauchy bounds for \(Q\) and its reverse. A nonreal root is separated from the real axis by at least \(\exp(-L^{O(1)})\) using root separation applied to the squarefree part; a negative real root is already separated from \(Z>0\). For a positive real root distinct from \(Z\), [Matveev’s three-logarithm bound](https://doi.org/10.1070/IM2000v064n06ABEH000314) for \(um\log a-vn\log b-\log\rho\) gives \(|Z-\rho|\ge \exp(-O_{a,b}(L^{O(1)}\log(2M)))\). Omit the third logarithm if \(\rho=1\). Equality \(Z=\rho\) is impossible for \(\min(m,n)>C_1L\): such a root is rational, has numerator and denominator bounded by \(e^L\), and the equations on valuations at two primes whose \((v_p(a),v_p(b))\) vectors are independent give \(um,vn=O_{a,b}(L)\). Such primes exist by multiplicative independence. Multiplying the root estimates, including multiplicities and the factor \(Z^{k_0}\), gives a lower bound \(\exp(-O_{a,b}(L^{O(1)}\log(2M)))\) for the normalized line sum. It cannot cancel the off-line terms at the stated cutoff.
+
+In Goel’s Theorem 2.3, over \(\mathbf Q\), the displayed additive error is \(2B(B+W)(\log 2)^B=O(B^2)\) with fixed presentation and bounded \(W\). Here \(B=\operatorname{tw}(3,C(\lfloor1/\epsilon\rfloor+2)^2)\) for a fixed \(C\), and the polynomial threshold is \(L=\max(G,B)\) for fixed \(G\); enlarge it to absorb the fixed exceptional polynomials. Choose \(\epsilon=C_0/\sqrt{\log_3 M}\) with sufficiently large fixed \(C_0\). Then \(L=M^{o(1)}\), the additive error is \(o(\epsilon M)\), and the zero estimate clears the exceptional set when \(\min(m,n)>C_1L\). If \(\min(m,n)\le C_1L\), the smaller-index entry bounds the gcd by size, unless that entry is zero. Zero entries occur only at fixed indices; in those cases this grid bound is not asserted. Thus the uniform estimate concerns pairs with **both entries nonzero**.
+
+As an application of the sharper diagonal rate, suppose \(n>1\) and \(p\) is an odd prime with \(p^2\) dividing both \(2^n+3\) and \(3^n+2\). The Fermat quotients satisfy \(nq_p(2)=q_p(3)\) and \(nq_p(3)=q_p(2)\) modulo \(p\). If they are not both zero, \(n=kp\pm1\), and the original congruences modulo \(p\) still hold with exponent \(h=k\pm1\), because the relevant bases have order dividing \(p-1\). The exponent \(h=0\) is impossible since \(p\) is odd. At \(h=1\) both entries equal 5; this is a bounded-prime exception. For \(p>\sqrt n\), the size bound first gives \(h\gg\log n\), and the improved diagonal estimate then implies
+\[
+p\ll \frac{n}{\log n\sqrt{\log_4 n}}.
+\]
+The same bound holds trivially for \(p\le\sqrt n\). Common Wieferich primes are not covered, and no new conclusion follows for singletons of either sequence.
