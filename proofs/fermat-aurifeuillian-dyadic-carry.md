@@ -4,12 +4,9 @@
 
 For sufficiently large odd primes \(r\), any prime \(p\) of exact base-2 order \(4r\) with \(p^2\mid2^{2r}+1\) satisfies
 \[
-                           v_2(p-1)<\frac{2r}{9}.
+                           v_2(p-1)<\frac r5.
 \]
-More precisely, put \(n=2r\), \(t=v_2(p-1)\) and \(h=\lceil n/t\rceil\). The bands \(h\le9\) are absent. If \(h=10\), one also has
-\[
-      p<2^{2t-2},\qquad t\le 7(r-1)/32+O(1).
-\]
+More precisely, put \(n=2r\), \(t=v_2(p-1)\) and \(h=\lceil n/t\rceil\). The bands \(h\le10\) are absent.
 Compare the [general affine carry note](dyadic-affine-modulus-carry-exclusion.md) and the [source-reported Fermat seed analyses](https://www.proofatlas.ai/collaboration/fermat-numbers-are-square-free/). The argument here uses the particular integer split on prime multiplier \(r\), not the general Fermat seeds.
 
 ## An odd-modulus carry
@@ -52,7 +49,7 @@ by linear inverse-square expansion. Thus \(a\equiv-(M-1)/2^{t+1}\bmod 2^{m-t}\).
 
 If \(h=9\), then \(2t\le m\), and \(L\ge4t/3-O(1)\) by (1). This gives \(M=o(2^{2t})\), since \(t\ge n/9\). Now the same linear expansion modulo \(2^{2t}\) gives \(p\ge 2^{2t-1}-(M-1)/2+1\). It contradicts (2) as \(5t/2-m\) grows linearly in \(n\). Thus \(h\ge10\), proving \(t<n/9\).
 
-## An upper part of the next band
+## Closing the tenth carry band
 
 Let \(h=10\), \(A=2^t\), and suppose \(p\ge A^2/4\). Since \(n\le10t\), the half-size bound forces \(M=O(A)\), so \(b_0=(M-1)/(2A)\) is bounded. Also \(p\le(2^{-1/2}+o(1))A^2\) by \(M\ge1+2^{t+1}\) and \(2m\le5t-1\). The linear inverse expansion shows
 \[
@@ -62,7 +59,25 @@ is a positive integer less than 2, hence 1. This forces \(a=A/2-b_0\). But expan
 \[
            J\equiv 3a^2\equiv 3b_0^2\pmod {2^{m-2t+1}},
 \]
-because \(t<n/9\), \(t\ge n/10\), and hence \(3t\ge m+1\), \(m-2t+1\le t-1\). The modulus grows exponentially and \(b_0\) is bounded, so \(J=1\) is impossible. It follows \(p<A^2/4\); positivity of the same integer \(J\) now gives \(M>A^2/2\), hence \(L\le m-t+O(1)\). Applying (1) proves \(t\le7m/16+O(1)\), as stated. The lower part of this band remains open.
+because \(t<n/9\), \(t\ge n/10\), and hence \(3t\ge m+1\), \(m-2t+1\le t-1\). The modulus grows exponentially and \(b_0\) is bounded, so \(J=1\) is impossible. It follows \(p<A^2/4\); positivity of the same integer \(J\) now gives \(M>A^2/2\), hence \(L\le m-t+O(1)\). We now exclude this remaining range as well.
+
+Put \(D=x/A^2=2^{m-2t}\), an integer power of 2 tending to infinity. We have \(D^2/A=2^{2m-5t}\le1/2\). The lower bound on \(M\) already gives \(a=O(D)=O(\sqrt A)\), and consequently
+\[
+ M/A^2=J+o(1),\qquad J a^2=(2+o(1))D^2
+\]
+by \(p^2M=L_\epsilon\). Also (1) gives \(L\ge9t/7-O(1)\), so
+\(M\ll 2^{2m-18t/7}\ll A^{17/7}\) and \(J=o(A)\). We have \(D=o(A)\) as well.
+
+Substitute \(M=1-2Aa+A^2J\) and \(p=1+Aa\) in the exact half identity, and divide by \(A^2\):
+\[
+ J-3a^2-2\epsilon D+2Aa(J-a^2)+A^2(a^2J-2D^2)=0.
+\]
+The first three terms \(J-3a^2-2\epsilon D\) together are a multiple of \(A\), but not zero. If they vanished, the remaining equation would imply \(A\mid4a(a^2+\epsilon D)\), impossible since \(a,a^2+\epsilon D\) are odd. Therefore \(3a^2\ge(1-o(1))A\) by \(J,D=o(A)\) and positivity. The same congruence gives \(J\equiv3\bmod8\), so \(J\ge3\). On the other hand
+\[
+ J\le(6+o(1)) D^2/A
+    =(3+o(1))\,2^{-(10t-n)/2}.
+\]
+As \(10t-n\) is nonnegative and even, it must be zero. But \(n=2r\) with large prime \(r\), so \(10t=n\) is impossible. This closes \(h=10\). The next band is not covered by this proof.
 
 ## Two-color consequence
 
