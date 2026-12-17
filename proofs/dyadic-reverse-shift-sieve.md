@@ -96,3 +96,17 @@ The tame condition makes the exponent class reduced modulo \(d_p\). For each suc
  \ll \frac{H+Y^2}{\log Y}.
 \]
 With \(Y=\sqrt H\), the dual sieve and Markov's inequality now show that all but \(O(H/\mu'_Y)\) shifts retain at least a fixed fraction of \(\mu'_Y\) good primes. At a good prime the class modulo \(pd_p\) is reduced. Every lift of that class to a higher period remains reduced, so Dirichlet's theorem gives infinitely many prime rows at each prescribed depth \(e\ge2\), after omitting its one deeper class. At depth one, choose a reduced lift modulo \(pd_p\) different from the unique depth-two class; at least \(p-2>0\) choices remain. This proves the prime-exponent version, without any distribution assumption on the actual lift digit of a fixed shift.
+
+
+## A Gaussian count on a shorter prime range
+
+Let \(Y=Y(H)\to\infty\) with \(\log Y=o(\log H)\). For \(c\) uniform on any interval of \(H\) integers, let \(R_Y(c)\) count the ordinary primes \(p\le Y\) giving recurring exact depths. One may count recurrence on all integer exponents or require prime exponents. In the former version put \(\theta_p=d_p/p\); in the latter put \(\theta_p=(p-1)\varphi(d_p)/p^2\), by the tame and lifted residue calculation above. For either version, with
+\[
+ m_Y=\sum_{p\le Y,\;p\ {\rm ordinary}}\theta_p,\qquad
+ v_Y=\sum_{p\le Y,\;p\ {\rm ordinary}}\theta_p(1-\theta_p),
+\]
+the normalized variable \((R_Y(c)-m_Y)/\sqrt{v_Y}\) converges in distribution, and in every fixed moment, to a standard normal.
+
+Here \(v_Y\to\infty\). In the integer-exponent case \(\theta_p\in[1/p,1-1/p]\), so its variance contribution is \(\gg1/p\). In the prime-exponent case \(\theta_p\ge(p-1)/p^2\) and \(\theta_p\le1/2\): if \(d_p<p-1\) then \(d_p\le(p-1)/2\), and otherwise \(p-1\) is even and \(\varphi(d_p)\le(p-1)/2\). Thus positive lower relative density of ordinary primes and partial summation give the claimed divergence.
+
+The moment comparison with independent Bernoulli variables of means \(\theta_p\) is exact up to a negligible error. In a fixed moment of order \(k\), a tuple of at most \(k\) distinct primes uses a modulus at most \(Y^{2k}\); for uniform residues it factors by CRT, even if some local factors repeat. Averaging over the length-\(H\) interval changes its value by \(O(Y^{2k}/H)\). The sum over all tuples is \(O(Y^{3k}/H)=o(1)\) before normalization, uniformly in the interval location. For the independent variables the cumulants of fixed order \(j\ge2\) of a Bernoulli variable are polynomials in its mean that vanish at both 0 and 1, and therefore are \(O_j(\theta_p(1-\theta_p))\). After centering and normalizing, the second cumulant is 1 and every higher fixed cumulant tends to zero. This gives Gaussian moments and convergence in law by moment determinacy. The result is for varying shifts, not a randomness assumption on a fixed \(c\).
