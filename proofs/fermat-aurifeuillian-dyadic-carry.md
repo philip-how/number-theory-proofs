@@ -4,9 +4,9 @@
 
 For sufficiently large odd primes \(r\), any prime \(p\) of exact base-2 order \(4r\) with \(p^2\mid2^{2r}+1\) satisfies
 \[
-                           v_2(p-1)<\frac r5.
+                           v_2(p-1)<\frac{2r}{11}.
 \]
-More precisely, put \(n=2r\), \(t=v_2(p-1)\) and \(h=\lceil n/t\rceil\). The bands \(h\le10\) are absent.
+More precisely, put \(n=2r\), \(t=v_2(p-1)\) and \(h=\lceil n/t\rceil\). The bands \(h\le11\) are absent. The final band combines quadratic carries with Siegel's integral-point theorem, and this proof does not give an explicit threshold.
 Compare the [general affine carry note](dyadic-affine-modulus-carry-exclusion.md) and the [source-reported Fermat seed analyses](https://www.proofatlas.ai/collaboration/fermat-numbers-are-square-free/). The argument here uses the particular integer split on prime multiplier \(r\), not the general Fermat seeds.
 
 ## An odd-modulus carry
@@ -77,7 +77,7 @@ The first three terms \(J-3a^2-2\epsilon D\) together are a multiple of \(A\), b
  J\le(6+o(1)) D^2/A
     =(3+o(1))\,2^{-(10t-n)/2}.
 \]
-As \(10t-n\) is nonnegative and even, it must be zero. But \(n=2r\) with large prime \(r\), so \(10t=n\) is impossible. This closes \(h=10\). The next band is not covered by this proof.
+As \(10t-n\) is nonnegative and even, it must be zero. But \(n=2r\) with large prime \(r\), so \(10t=n\) is impossible. This closes \(h=10\). The next band uses a further carry.
 
 ## Two-color consequence
 
@@ -102,3 +102,60 @@ If \(p<A^2/4\), then \(M\ge A^2/2\), so \(a=O(D)\), \(J a^2=(2+o(1))D^2\). By (1
 using \(a=O(D)\), \(J=O(D^2/A)\), \(D^3/A^2=o(1)\). Hence \(Jk=6E_0\). Since \(J\) is odd and \(J\equiv3\bmod8\), this forces \(J=3\); and \(k\equiv4\bmod8\) then forces \(k=4,E_0=2\). These values themselves contradict the same identity: \(a^2/A\to4/3\), \(D/\sqrt A=\sqrt2\), and division of \(3[k-2a(J-a^2)]=A J(J-2\epsilon D)\) by \(6 A^{3/2}\) would give \((4/3)^{3/2}=-\epsilon\sqrt2\).
 
 Both branches exclude divergence of \(8t-3m\). In particular the pointwise upper bound from the two halves is \(t\le3(r-1)/16+O(1)\) for sufficiently large \(r\). This still leaves lower carry bands, including part of the eleventh band, and gives no bound excluding a generic residual index.
+
+## Closing the eleventh carry band
+
+Continue with \(A=2^t\), \(D=x/A^2\), \(J=(M+2p-3)/A^2\), and now set \(E=D^2/A\). In the band \(h=11\), \(10t<n\le11t\), so \(E\) is an integral power of two and \(D\le A^{3/4}/\sqrt 2\). Also \(m+1\le3t\) and \(2D\mid A/2\) for large \(t\). The inverse expansion gives
+\[
+ J\equiv 3a^2\pmod {2D},\qquad J\equiv3\bmod 8 .
+\]
+In particular \(J\ge3\): linear inversion makes \(J\) an integer and \(M,p>1\) make it positive.
+
+### The branch \(p\ge A^2/4\)
+
+Put \(b=(M-1)/(2A)\), a positive odd integer. The size of the half gives \(b=O(E)\), and \(p=1-Ab+A^2J/2\). Because \(E=O(A^{1/2})\), \(p\sim A^2J/2\). The half identity then gives \(bJ^2\sim4E\), so \(J=O(\sqrt E)\) and \(b\le(2/9+o(1))\sqrt A\). Expanding \(Mp^2=L_\epsilon\) exactly gives
+\[
+ 1+A^2(J-3b^2)+A^3(2b^3+bJ)+A^4(J^2/4-2b^2J)+A^5bJ^2/2
+ =1+2\epsilon A^2D+2A^4D^2 .
+\]
+Thus \(A\mid J-3b^2-2\epsilon D\). Its absolute value is less than \(A\) since \(D,J=o(A)\) and \(3b^2\le(4/27+o(1))A\). It is zero. After subtracting the matching terms and dividing by \(A^3\), reduction modulo \(A/4\) would give \(b(2b^2+J)=0\bmod A/4\), impossible since \(b,J\) are odd.
+
+### The branch \(p<A^2/4\)
+
+Here \(M>A^2/2\) for large \(t\), so \(a=O(D)\) and \(a^2J=(2+o(1))D^2\). To justify positivity before making estimates on \(J\), use the original carry identity divided by \(a\): its error term \(\kappa A((h-1)p-1)\) is \(o(Rp^2)\) since \(h=11\) and \(a\to\infty\). Because \(|u|\ge R\), it gives \(a^{10}\ge(1-o(1))p^2\), hence \(a\ge(1-o(1))A^{1/4}\). This gives \(J\le(1+o(1))A\) using \(D^2\le A^{3/2}/2\). Define
+\[
+ k=(3a^2+2\epsilon D-J)/A,\quad q=a^2J-2D^2,\quad H=Jk-6E .
+\]
+The exact half expansion gives
+\[
+ k=2a(J-a^2)+Aq,\qquad
+ AH=2\epsilon JD-J^2+3q .
+\]
+In particular \(k\) is integral and \(k\equiv4\bmod8\) because \(a\) is odd and \(J\equiv3\bmod8\). Initially \(k\ge-1-o(1)\) by the upper bound on \(J\), hence \(k\ge4\). Now \(3a^2\ge(4-o(1))A\), so \(J\le(3/2+o(1))E\); this implies \(J=o(A)\), \(k=O(E/J)\), and
+\[
+                         Jk=(6+o(1))E
+\]
+by multiplying the definition of \(k\) by \(J\) and using \(J=O(E)\), \(E=O(A^{1/2})\), \(D=o(A)\).
+
+First take \(J\ge A^{31/100}\). Then \(E\to\infty\), so \(H\equiv4\bmod8\). From the two exact identities,
+\[
+ Hk=12\epsilon D^3/A^2-2JE/A+\mathcal R,\qquad
+ \mathcal R=\frac{-4\epsilon J^2D+J^3+3q(2\epsilon D-J)}{A^2}
+                   +\frac{3qk}{A}.
+\]
+The remainder is \(o(1)\): use \(J=O(E)=O(A^{1/2})\), \(a=O(D/\sqrt J)\), and \(q=O((k+aJ+a^3)/A)\). In particular the largest potentially relevant term in \(qk/A\) is \(O(D^5/(A^3J^{5/2}))=o(1)\) at this cutoff. Since \(0\le2JE/A\le3/4+o(1)\), \(Hk\) is within strictly less than 1 of \(12\epsilon\,2^{3m-8t}\). If \(3m-8t<-2\), this contradicts \(|Hk|\ge16\). Otherwise the latter expression is integral, so equality holds. Its valuation must be \(v_2(Hk)=4\), hence \(3m-8t=2\). Then \(Hk=\pm48\), so \(k\) is bounded, \(D\asymp A^{2/3}\), and \(J\asymp E\asymp A^{1/3}\). In this narrower range \(q=O(A^{1/2})\); each displayed term in \(\mathcal R\) is \(o(JE/A)\). The negative term \(-2JE/A\) now forbids equality.
+
+For \(J<A^{31/100}\), reduce \(k=2a(J-a^2)+Aq\) and \(3a^2=Ak+J-2\epsilon D\) modulo \(A\). Since \(A\mid D^2\), they give
+\[
+ 27 k^2\equiv16(J-2\epsilon D)(J+\epsilon D)^2
+       \equiv16J^3\pmod A .
+\]
+Write \(K=k/4\), a positive odd integer. If \(J\to\infty\) on a subsequence, both \(J^3\) and \(27K^2=O(E^2/J^2)\) are \(o(A)\). Hence \(27K^2=J^3\) and \(J=3b^2,\ K=b^3\) for a positive odd integer \(b\). Reduction of \(3a^2=Ak+J-2\epsilon D\) modulo \(D\) gives \(a\equiv\pm b\bmod D/2\). But \(a\asymp D/\sqrt{J}=o(D)\), \(b=o(D)\), and \(a\gg\sqrt A\gg b\), an impossibility.
+
+It remains to take \(J\) fixed on a subsequence. Then the congruence and \(K=O(\sqrt A)\) give
+\[
+             27K^2=J^3+\lambda\,2^{t-4}
+\]
+for an integer \(\lambda\) in a fixed bounded set. Fix \(\lambda\) as well. If nonzero, fix the residue \(j\) of \(t-4\) modulo 3 and let \(Y=2^{(t-4-j)/3}\). The equation \(27K^2=J^3+\lambda 2^jY^3\) is a nonsingular genus-one curve since \(J,\lambda\ne0\). [Siegel's integral-point theorem](https://www.math.ens.psl.eu/~obenoist/refs/Silverman.pdf#page=283) excludes an unbounded sequence of integral pairs. If \(\lambda=0\), \(J,k\) are fixed and \(Jk\sim6E\) forces \(E\) to stay bounded. The bounded-\(E\) case is already excluded above by the upper-band argument, since \(D^3/A^2=E^{3/2}/\sqrt A=o(1)\).
+
+Thus all of \(h=11\) is absent for sufficiently large prime \(r\); the finite-exception step uses Siegel, and the argument supplies no general bound for \(h\ge12\).
