@@ -76,3 +76,60 @@ More precisely, let \(R\) be the monic remainder after dividing \(B_k\) by the p
 For first-power contacts at a fixed nonzero integer shift \(c\) with \(|c|>1\), collisions are themselves impossible for \(p>c^2+1\). Indeed \(y=p-1-(x+h)\) is the Wilson reflection of the other endpoint and both factorials are \(-c\bmod p\); Wilson forces \(c^2\equiv(-1)^{x+h+1}\bmod p\). For \(|c|=1\), a first-power collision requires odd starts when \(h\) is even, and no general multiplicity-two assertion follows at depth one.
 
 Consequently the improved universal leading constant \((3/8)4^{2/3}\) for \(m/X^{2/3}\) holds throughout the physical prime region at depth \(e\ge2\), and also at depth \(1\) for fixed \(|c|>1\), even if \(p\) is only comparable to \(X\). The unrestricted prime interval \(U=C X^{1/3}\log X\) therefore has positive-density square-owner clearance for every fixed \(c\ne0\) as soon as \(C<4/(9\cdot4^{2/3})=0.17637\ldots\), apart from fixed primes whose square already divides \(c\).
+
+
+
+## Factorial content sharpens divided-difference gap constraints
+
+Let \(X\le x_i<x_i+h\le2X\), with all starts \(x_i\) distinct and \(x_i+h<p\). Suppose that for one fixed prime \(p\), exponent \(e\ge1\), and ratio class \(\tau\bmod p^e\),
+\[
+P_h(x_i)\equiv\tau\pmod {p^e}\quad(1\le i\le r),\qquad P_h(T)=\prod_{j=1}^h(T+j).
+\]
+For example \(\tau=1\) for physical pairs with \(p^e\mid n!+c\) at both endpoints. Let \(r\ge2\) and \(m=h-r+1\) (necessarily \(r\le h\), since starts are distinct modulo \(p\)). The positive integer divided difference \(P_h[x_1,\ldots,x_r]\) is divisible by \(p^e\) and also by the universal content
+\[
+G_{m,r}:=\gcd_{\ell_1+\cdots+\ell_r=m\atop \ell_i\ge0}\ \prod_{i=1}^r \ell_i!.
+\]
+In particular, since \(p>h\) so \(p\nmid G_{m,r}\), one has the strengthened height bound
+\[
+e\log p\le
+m\log(2X)+\log\binom h{r-1}-\log G_{m,r}
+\le m\log(2e_0 Xr/m)+O(h),
+\tag{1}
+\]
+where \(e_0\) is any fixed absolute constant at least 1 absorbed in the \(O(h)\) term, not the prime-power exponent. Equivalently the gain over the former divided-difference bound is at least \(m\log(m/r)-O(m)\), significant when the number of starts is small compared with the gap.
+
+## Proof
+
+The leading degree-\((r-1)\) coefficient of the monic-division remainder of \(P_h-\tau_0\) by \(\prod_i(T-x_i)\) is the displayed divided difference, independent of the representative \(\tau_0\) since \(r\ge2\). The Vandermonde argument makes this coefficient zero modulo \(p^e\). It is positive and at most \(\binom h{r-1}(2X)^m\) by the generalized mean-value theorem and the product derivative: both starts and every factor endpoint in the derivative lie at most \(2X\).
+
+For the factorial content, use the Leibniz identity for divided differences, \((fg)[x_0,\ldots,x_s]=\sum_{j=0}^s f[x_0,\ldots,x_j]g[x_j,\ldots,x_s]\), repeatedly on the \(h\) consecutive linear factors. Each nonzero summand differentiates \(r-1\) factors once (each such divided difference is 1), leaving \(r\) consecutive blocks of lengths \(\ell_i\), evaluated at the successive integer nodes \(x_i\). Every block product is divisible by \(\ell_i!\); hence each summand is divisible by \(G_{m,r}\). For any prime \(q\), the floor inequality and Legendre's formula show
+\[
+v_q(G_{m,r})\ge\sum_{a\ge1}
+\left(\left\lfloor m/q^a\right\rfloor-r+1\right)_+.
+\]
+Taking \(T=m/r\ge1\) and summing just \(q^a\le T\), we get
+\[
+\log G_{m,r}\ \ge\
+m\sum_{q^a\le T}\frac{\log q}{q^a}
+-r\sum_{q^a\le T}\log q
+\ \ge\ m\log T-O(m).
+\]
+The last estimates follow from Chebyshev and the factorial identity for the logarithmic Mangoldt sum. If \(T<1\) the lower bound is immediate. This proves (1).
+
+## Even gaps and extremely high prime powers
+
+For \(h=2k\), use the squared coordinate \(Z=(2x+h+1)^2\) and monic polynomial \(\prod_{j=1}^k(Z-(2j-1)^2)-4^k\tau_0\) in the preceding sections. Each evaluated linear factor equals \(4(x+k-j+1)(x+k+j)\). Thus the remaining consecutive block of length \(\ell\) in Leibniz carries content \(4^\ell(\ell!)^2\). If the squared coordinates are distinct modulo \(p\), the resulting inequality is
+\[
+e\log p\le
+2m'\log(4X+h+1)+\log\binom{k}{r-1}
+ -m'\log4-2\log G_{m',r}
+\le 2m'\log(C Xr/m')+O(h),
+\]
+where \(m'=k-r+1\) and \(C\) is absolute. If there is a reflected collision, the Hermite argument in the preceding sections allows the same inequality with \(e-1\) instead of \(e\).
+
+A particularly simple stronger fact for *two* distinct starts is obtained before interpolation: \(P_h(x)=h!\binom{x+h}{h}\) and \(p\nmid h!\), so
+\[
+p^e\mid \binom{x_2+h}{h}-\binom{x_1+h}{h},\qquad
+0<\binom{x_2+h}{h}-\binom{x_1+h}{h}<\binom{2X}{h}.
+\]
+Thus for each fixed gap \(h\) and ratio target there is at most one physical start when \(p^e\ge\binom{2X}{h}\). In particular \(p^e\ge4^X\) suffices for uniqueness for *every* \(h\le X\) and ratio, even where the raw product \(P_h\) is much larger than \(p^e\). More generally the number of starts is at most \(1+\binom{2X}{h}/p^e\) just by their distinct monotonically increasing binomial values in one residue class. For a varying target menu, one can charge this per possible ratio without knowing any least residue or quotient height. This bounds actual shared-gap multiplicity; it does not exclude an isolated owner by itself.
