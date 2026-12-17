@@ -70,3 +70,20 @@ For a fixed set of distinct positive odd integers \(h\le H\), take the shifts \(
 The numerator cannot vanish for distinct labels: at primes dividing \(h\ell\), the multiplier coprimality makes the valuations of \(hj\) and \(\ell i\) those of \(h,\ell\) alone. Thus a cross-shared prime has target order at most \(HK\) in each label. Use the small-rank modulus at one threshold \(U=C K\), with fixed \(C>H\), and use \(3^H\) as the bound on the target bases in its definition. For each label, this kills all target orders in \([2,U]\), as before. The only remaining shared primes belong to the fixed seed set. Since \(\log M_U=O_H(K^2/\log K)\), packet sizes of order \(\sqrt{\log X\,\log\log X}\) are possible here.
 
 The square sieve of §2 applies simultaneously outside the seed set. To see the constants, write \(m\) for the number of labels and choose \(C>\max(H,m\log2)\). On the rough base family, the low-prime loss is at most \((m K/U)(\log2+o(1)) J V(K)\); apply the same order sum to each fixed target \(-3^h\). In the high-prime range, for a fixed label the products of the multiplier and rough base remain unique, so charge at most \(m\pi(Y)\) and the same negligible repeated-incidence bound. Thus a fixed positive constant times \(J V(K)\log J\) is again a simultaneous cutoff. The gain in attainable packet size over §3 comes from the nonzero differences of exponents, not from a claim about independence of the different prime-square phases.
+
+## 5. Consecutive multiples: shorter packets, a simpler square sieve
+
+Instead of comparing multiples of a single selected row, take the \(K\) exponents \(M_K(t+1),\ldots,M_K(t+K)\). A shared prime would force \(\operatorname{ord}_p(2^{M_K})\) to divide a difference of two multipliers of size at most \(K-1\); this contradicts the same target-order bound \(u_p>K\). Thus **every** such packet is pairwise coprime and has diameter \((K-1)M_K\). In every additive interval of sufficiently large length \(H\), the construction supplies \((1/\sqrt{\log3}-o(1))\sqrt{\log H\,\log\log H}\) rows. Indeed the interval contains \(K\) consecutive multiples once \(KM_K\le H\), and the extra \(\log K\) cost does not change the rank constant.
+
+There is also an improvement in the square cutoff. Group the exponents into disjoint blocks
+\[
+ n_{j,i}=M_K(Kj+i),\qquad J<j\le2J,\quad 1\le i\le K .
+\]
+Here \(J\) is an integer tending to infinity. The \(y=Kj+i\) form a single interval of \(KJ\) distinct integers. Every compatible ordinary prime \(p\) has one square-hit class in \(y\) modulo \(pT\), \(T=\operatorname{ord}_p 2^{M_K}\), and \(u_p\mid T\). This holds because a divisor has \(p>K\), so \(p\nmid M_K\). Hence there are at most
+\[
+ KJ \sum_{p:u_p>K}\frac{1}{p u_p}+\pi(Y)
+   \ \le\ (\log 2+o(1))J+\pi(Y)
+\]
+row hits through \(Y\). A hit spoils just one block. For \(Y=cJ\log J\) with \(0<c<1-\log2\), a positive proportion of blocks therefore avoid **every** ordinary prime square up to \(Y\) in all \(K\) rows. The \(o(1)\) assumes \(K\to\infty\), as in §2. At physical scale \(X\asymp K M_KJ\), this saves the roughness loss in §2.
+
+The auxiliary [exact gcd construction](plus-three-short-additive-coprime-packets.md) gives a different, base-independent property: all exponent pair differences equal their pairwise gcds. It is not needed for the stronger base-specific packet size above.
