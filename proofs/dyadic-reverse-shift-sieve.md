@@ -50,3 +50,34 @@ The same proof holds for a fixed arithmetic progression of shifts, with \(H\) th
 ## Sparse polynomial families of shifts
 
 The same bounds hold with \(c=F(t)\), for \(t\) in any interval of \(H\) consecutive integer parameters, provided that \(F\in\mathbb Z[T]\) is nonconstant and the greatest common divisor of its root multiplicities over \(\overline{\mathbb Q}\) is one. In particular, any fixed polynomial with a simple root qualifies. For all but finitely many primes the multiplicity pattern persists modulo \(p\). Expand the indicator of \(-F(t)\in\langle 2\bmod p\rangle\) in the multiplicative characters trivial on that subgroup, with characters extended by zero at 0. The principal term contributes \(d_p+O_F(1)\) to the count of parameter residues; each nonprincipal complete sum is \(O_F(\sqrt p)\) by the [Weil character-sum bound](https://doi.org/10.1073/pnas.34.5.204), since \(F\) cannot be an \(m\)-th power up to scalar for any character order \(m>1\). Averaging the subgroup expansion therefore gives \(d_p+O_F(\sqrt p)\) permissible parameter classes, at least \(d_p/2\) on the selected primes for large \(p\). Center the parameter indicator by its own mean and apply the same dual large sieve. Thus the result concerns even sparse families of positive shifts, though it still says nothing about a specified exceptional integer.
+
+
+## A certified finite range for every shift
+
+If \(p\) is ordinary and 2 has order \(p-1\), then every shift not divisible by \(p\) has a recurring prime-power divisor at \(p\). For the set of such primes \(p\le100000\), the exact product has 16,260 decimal digits. Therefore **every** positive \(c<10^{16259}\) has at least one recurring prime-power prime \(p\le100000\), unconditionally. This is a finite statement, not an appeal to the infinitude of primitive-root primes. Here is a reproducible check (all arithmetic is integral).
+
+~~~python
+from math import isqrt, prod
+
+B = 100_000
+spf = list(range(B + 1))
+for p in range(2, isqrt(B) + 1):
+    if spf[p] == p:
+        for k in range(p*p, B + 1, p):
+            if spf[k] == k:
+                spf[k] = p
+
+def prime_divisors(n):
+    while n > 1:
+        q = spf[n]
+        yield q
+        while n % q == 0:
+            n //= q
+
+S = [p for p in range(3, B + 1)
+     if spf[p] == p
+     and all(pow(2, (p-1)//q, p) != 1 for q in prime_divisors(p-1))
+     and pow(2, p-1, p*p) != 1]
+assert len(S) == 3603 and S[-1] == 99989
+assert prod(S) >= 10**16259
+~~~
