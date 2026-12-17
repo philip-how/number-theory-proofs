@@ -289,3 +289,25 @@ There is also a logarithmic saving for **common Wieferich** order-drop primes, m
  O\!\left(\frac{(Y/X)^2}{\log X\,\log_3(Y/X)}\right)
 \]
 when \(Y/X\) tends to infinity. In particular these common-Wieferich order drops are absent on a density-one set of prime rows through \(Y=o(X^{3/2}\sqrt{\log_3 X})\). Equal-order singletons, ordinary or Wieferich, are not controlled by these estimates.
+
+## Both signs at the same order-drop cutoff
+
+The constant \(33\log3/(64\pi^2)\) above also bounds the **union** of the order-drop rows of \(2^r+3\) and \(2^r-3\), without doubling the bound. If only actual squares with a prime \(p\) Wieferich to base 2 are charged, the same union bound has half that constant.
+
+To see the shared divisor budget, put \(q=\operatorname{ord}_p(3)\), \(d=\operatorname{ord}_p(2)\), and \(u=\operatorname{ord}_p(t)\) where \(t=3\) for \(2^r-3\) and \(t=-3\) for \(2^r+3\). An order drop means \(d=ru\). In the minus case \(u=q\); in the plus case \(u=\tau(q)\), where \(\tau(q)=2q\) for odd \(q\), \(q/2\) for \(v_2(q)=1\), and \(q\) for \(4\mid q\). Thus a prime \(p\) can serve at most one odd prime row across both signs. Indeed, the two candidates \(d/q\) and \(d/\tau(q)\) are equal or differ by a factor of two. Equal candidates do not give contacts of both signs at the same row for \(p\ge5\); two values in ratio two cannot both be odd primes.
+
+Write \(p-1=a r u=z r q\). The number \(z\) is an integer: the only nonintegral case to check is \(u=q/2\), for which \(q\mid p-1\) and \(r\) odd force \(a\) even. The following lower bounds on \(z\) apply separately to each sign and are identical:
+\[
+\begin{array}{c|cc}
+ &3\nmid q&3\mid q\\\hline
+v_2(q)=0&2&8\\
+v_2(q)=1&3&1\\
+v_2(q)=2&1&2\\
+v_2(q)\ge3&6&2
+\end{array}
+\]
+For a direct finite check, let \(U=\{1,5,7,11,13,17,19,23\}\). Start with each \(q\bmod48\), so both \(q\) and \(\tau(q)\bmod24\) are determined. For each \(1\le a\le24\) and \(r_0\in U\), set \(P_0=1+a r_0u\bmod24\). Discard \(P_0\notin U\). The quadratic character of \(2\) at \(P_0\) is \(+1\) for \(P_0\bmod8\in\{1,7\}\), and that of \(t=3\) is \(+1\) for \(P_0\bmod12\in\{1,11\}\); for \(t=-3\) the latter test is \(P_0\equiv1\bmod3\). Keep the cases in which both characters equal \((-1)^a\), and minimize \(a u/q\). The range \(1\) through \(24\) covers every residue of \(a\), including the parity test. This yields the table. Primes \(r\in\{2,3\}\) can be omitted.
+
+The two signs share exactly the same family of budgets \(\log|\Phi_q(3)|=\varphi(q)\log3+O(1)\), because \(p\) has exact order \(q\) for base 3 modulo \(p\). Under \(p\le Cr\sqrt X\), each table class uses \(q\le C\sqrt X/z_0\), where \(z_0\) is its bound. For \(q>\sqrt X/\log X\) and \(X<r\le2X\), the cost of each such prime is at least \((3/2-o(1))\log X\), because \(p>rq\). Smaller \(q\) have negligible total cost by the product estimate. The local totient weights for the four rows of the table are \(2/3,1/6,1/12,1/12\) and those for the columns are \(3/4,1/4\), independently. Consequently the weighted reciprocal squares of the entries sum to \(33/128\), exactly as in the one-sign bound. The same argument with a negligible initial interval of \(r\) discarded proves the union bound for \(r\le X,\ p\le Cr^{3/2}\).
+
+Finally, an actual square contact with \(p\) Wieferich to base 2 has the same orders modulo \(p^2\) as modulo \(p\) for both 2 and \(t\), hence for 3 too (negation only changes the factor of 2 in the order). In this case \(p^2\mid\Phi_q(3)\): the order is \(q\) modulo both powers and \(p\nmid q\), so only the \(q\)-th cyclotomic factor can contribute. Charge twice the logarithm for these primes. The previously stated checked-abc logarithmic saving also applies to the union, using the one family \(3^q-1\). None of these estimates addresses the equal-order branch.
