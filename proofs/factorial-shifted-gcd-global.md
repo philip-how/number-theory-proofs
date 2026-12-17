@@ -63,3 +63,25 @@ If the gcd were at least a fixed power of \(M=\max(n!,A^m)\), both \(n,m\) would
 Fix one prime \(p\mid A\). Among the nonzero monomials of \(F\), choose one with minimum exponent of \(V\), and within that group minimum exponent of \(U\). Since \(v_p(A^m)\asymp_{p,A}n\log n\) whereas \(v_p(n!)\asymp_p n\), that monomial has strictly smallest \(p\)-adic valuation for large \(n\), including the fixed valuations of the coefficients. Consequently the polynomial cannot vanish. In particular the shared prime mass between the factorial and power-of-two experiments is negligible regardless of the relative growth of their indices.
 
 More generally, the grid step alone gives the following useful principle. On a family of integer pairs \(U,V\to\infty\) with \(\log\operatorname{rad}(UV)=o(\log\max(U,V))\), fix nonzero shifts \(s,t\). Pairs whose shifted common gcd **away from the primes dividing \(st\)** exceeds any fixed power of \(\max(U,V)\) eventually lie on a finite collection of bounded-height polynomial curves. Indeed \(S=\{p:p\mid UV\}\), the part of that gcd supported on \(S\) is trivial, and the same normalized product and moving-place threshold apply. To conclude the common-divisor bound requires an additional exclusion of those curves; that step above uses special properties of factorials and exponentials, respectively.
+
+## An effective decay rate and moving shifts
+
+Let \(\log_j\) denote the \(j\)-fold iterated natural logarithm, evaluated at sufficiently large arguments. For fixed shifts the theorem has the effective bound
+\[
+ \log G\ll_{s,t} \log(m!)\sqrt{\frac{\log_4 m}{\log_3 m}}.
+\]
+For any fixed \(0<\eta<1\) the same bound holds uniformly for the **radical** of the common gcd when \(0<|s|,|t|\le\exp(m^{1-\eta})\), except in the exact proportionality case \(t=s(m!/n!)\). Only nonzero shifted terms are considered. An identical valuation argument without the radical is not asserted for moving shifts.
+
+Here are the uniform estimates. Take \(L=\lfloor c\sqrt{\log_3 m/\log_4 m}\rfloor\) with a sufficiently small absolute \(c>0\). In the moving case use \(G=\operatorname{rad}\gcd(|U+s|,|V+t|)\), so its part on \(p\le m\) divides \(|t|\); the fixed case uses the full gcd as before. Assume \(\log G\ge 6\log V/L\). Thus \(n\gg m/L\) and \(\log n\asymp\log m\), since \(G\le U+|s|\). Put \(J=1+\log(2|s|)+\log(2|t|)\). In the grid estimate the log of the multiplicative constant is \(O(RLJ)\): archimedean coefficients and finite-place rational coefficient factors each cost \(O(LJ)\) per form, as does the bounded contribution of \(G\) on \(S\) (in fact \(O(J)\) per form). This is \(o(L\log V)\). It follows that the normalized inequality still holds with \(\delta=1/2\).
+
+The theorem's threshold multiplier in dimension \(R\) with at most \(2R\) available forms and fixed \(\delta=1/2\) is \(\exp(\exp(O(R\log R)))\). For the stated small \(c\) it is \(o(\log m)\), while \(1+O(LJ)+\sum_{p\le m}\log p=O(m)\). The coordinate ratio as above gives \(\log H(\mathbf X)\gg L\log V\), since \(U,V\) dwarf the shifts. The bounded-height relation then produces a nonzero polynomial \(F\) of bidegree at most \(L\) with all coefficient logarithmic heights at most \(B=\exp(O(L^2))J\). For every fixed \(K\) we have \(B=o(n/L^K)\).
+
+Two largest monomials give coprime integers \(1\le b\le a\le L\) with \(|b\log V-a\log U|=O(B+\log L)\). In particular \(m=O(Ln)\); Stirling yields
+\[
+ |bm-an|\ll \frac{L^2n\log(2L)+B}{\log n}.
+\]
+As in Section 1, \(Z=V^b/U^a\) consequently satisfies \(\log H(Z)\ll L^3 n+B\). The leading-face polynomial \(P\) evaluated at \(W=Z^{1/b}\) has \(|P(W)|\le \exp(O(LB))U^{-1/b}\). If \(P(W)\ne0\), its degree over \(\mathbb Q\) is at most \(b\), its height is bounded using \(h(W)=\log H(Z)/b\), and Liouville gives
+\[
+ -\log|P(W)|\ll L^4 n+L^3B.
+\]
+This contradicts the upper bound because \(\log n/L^5\to\infty\). Thus \(P(W)=0\), so the elementary root-height bound after clearing denominators gives \(\log H(Z)=O(L^2 B)\). If \(a>b\), the Stirling estimate implies \(m/n\ge1+1/(2L)\), and the classical prime number theorem with its effective error term gives \(\sum_{n<p\le m}\log p\gg n/L\). Each such prime divides the reduced numerator of \(Z\), contradicting \(L^2B=o(n/L)\). If \(a=b=1\), the same two-term estimate gives \(\log(V/U)=O(B+\log L)\). For fixed shifts this contradicts \(V/U\ge n+1\) since \(B+\log L=o(\log n)\). For moving shifts \(G\mid t-s(V/U)\); unless this is zero its log absolute value is \(O(B+J+\log L)=o(\log V/L)\). This contradicts the assumed lower bound on \(\log G\). The exact zero is the stated proportionality exception.
