@@ -101,3 +101,28 @@ For the actual generating function, Taylor expansion along the segment \(1+s z,\
  e^{-iv\sqrt\mu}(1+zp_0)^X+o(1)\longrightarrow e^{-v^2/2}.
 \]
 The binomial second-order error is \(O(p_0)=o(1)\). On \(t\)-bins of width comparable to \(1/X\) the frozen and actual means differ by \(o(\sqrt{\lambda})\). By the single-phase estimate the expected number of rows whose threshold test differs between bin endpoints is \(O(\lambda/X)+o(1)\), so replacing the fixed endpoint by the actual \(t\) does not change the limit. Uniform bin counts finish the joint convergence.
+
+## Exponentially rare full-block clearance at a fixed power scale
+
+There is a different method for a macroscopic window. Fix \(0<\theta<1/e\), \(0<\Delta<1/2\), and take \(P=((X+1)!)^\theta\) for integer \(X\to\infty\). The fraction of primes \(p\in[P,2P]\) for which **every** row \(X<n\le2X\) clears **every** shift \(|c|\le\Delta P^e\) is
+\[
+ (1+o(1))\int_1^2 (1-2\Delta t^{-e})^X\,dt .
+ \tag{4}
+\]
+Thus the same conclusion as an independent sequence of row tests holds even for this exponentially small vacancy probability. The shift window is still moving and the assertion concerns primes in the specified band, not all square divisors of any row.
+
+Fix \(t\in[1,2]\) momentarily, put \(\xi=\Delta t^{-e}\), \(g(y)=\mathbf1_{\{\|y\|>\xi\}}\) on the circle, and \(u=1-2\xi\). The map from a row phase to the next is multiplication by the next integer \(a=n+1\). Its transfer operator on periodic densities is
+\[
+ {\cal L}_a f(y)=a^{-1}\sum_{k=0}^{a-1} f((y+k)/a).
+\]
+It preserves the mean, and \(\operatorname{Var}({\cal L}_a f)\le a^{-1}\operatorname{Var}(f)\). Thus it takes a mean-zero function of bounded variation to a function of sup norm at most \(\operatorname{Var}(f)/a\). Start with constant density one, multiply by the next mask \(g\), normalize by the survival probability, and push forward by \({\cal L}_a\). The resulting densities just before each test have mean one and variation \(O(1/X)\): inductively the masked density has bounded variation and its mean is \(u+O(1/X)\), bounded below. The normalized mask differs from \(g/u\) by a mean-zero function of variation \(O(1/X)\), so a subsequent transfer reduces that difference to \(O(1/X^2)\) in sup norm. Consequently each survival factor after a transfer is \(u+\delta_a/u+O(X^{-2})\), where
+\[
+ \delta_a=\int g(y)g(ay)\,dy-u^2
+          =\frac{2}{\pi^2 a}\sum_{l\ge1}
+                     \frac{\sin(2\pi a l\xi)\sin(2\pi l\xi)}{l^2}.
+\]
+For consecutive \(a\asymp X\), the sum of these covariances is \(O(1/X)\), uniformly in any subblock. Indeed partial summation of the geometric series bounds \(\sum_a e^{2\pi i a x}/a\) by \(O(1/(X|\sin\pi x|))\); the factor \(|\sin2\pi x|\) cancels the possible singularity (at integers the covariance term is zero). Summing \(l^{-2}\) proves the bound. Since each \(\delta_a=O(1/X)\), expanding the logarithms shows that the Lebesgue survival measure on any subblock of \(m\) rows is \(u^m(1+O(1/X))\).
+
+It remains to approximate whole products of masks with **relative** error. Bracket \(g\) by Lipschitz ramps of transition width \(s=X^{-4}\), convolve with a Fejér kernel of degree \(H=\lceil X^{10}\rceil\), and add or subtract \(s\). The first absolute kernel moment is \(O(\log H/H)\), so these give trigonometric polynomials \(M\ge g\ge m_0\) with \(M\ge0\), \(M\le1+O(s)\), bounded variations, and \(\int(M-m_0)=O(s)\). The same transfer proof gives Lebesgue survival for \(M\) as \(u^m(1+O(1/X))\), because its mean changes by \(O(s)\) and each adjacent covariance by \(O(s)\). For a lower bound use the product of \(M\)'s minus the sum of products with one factor replaced by \(D=M-m_0\). Each error insertion costs \(O_\Delta(su^X)\): before the insertion the normalized density has bounded variation and sup norm \(O(1)\), so after multiplication by \(D\) it has mass \(O(s)\) and bounded variation. Bound the next five masks by \(1+O(s)\) and transfer over their combined integer multiplier, at least \(X^5\). The resulting density has sup norm \(O(s+X^{-5})\), and all remaining masks cost at most \(O_\Delta(u^m)\) for the appropriate remaining length. Within five rows of the end, simply omit those remaining masks. Thus the sum of insertions is \(O_\Delta(Xs\,u^X)=o(u^X)\).
+
+Finally write all phases as \(K_n y\), \(K_n=n!/(X+1)!\) and \(y=\{(X+1)!/p^e\}\). The mask polynomials have Fourier coefficient absolute sum \(O(\log H)\) by bounded variation, so each product has absolute sum \(\exp(O(X\log\log X))\). Every nonzero product frequency has amplitude \(N'=h(X+1)!\), with \((X+1)!\le |N'|\le X^{O(1)}(2X)!\). At the fixed \(\theta\) in this statement, the reciprocal-phase estimate gives an error \(P\exp(-cX\log X)\) for each such sum, uniformly on prime subintervals. This beats both the coefficient loss and the exponentially small main term. The zero frequency gives the Lebesgue integrals just estimated. On \(t\)-bins of width comparable to \(X^{-2}\), bracket \(\xi\) by its endpoint values; their survival asymptotics differ relatively by \(O(1/X)\). The uniform short-interval prime number theorem and the same relative Riemann sum prove (4).
