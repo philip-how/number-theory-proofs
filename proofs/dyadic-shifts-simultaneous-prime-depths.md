@@ -47,7 +47,7 @@ A shift meeting at most $\mu/2$ of the $H_p$ has absolute deficit at least $\mu/
 
 ## Remove one bad lift per residue and impose prime exponents
 
-Fix $p\in\mathcal P$ and $c\bmod p$ in $H_p$. The tame exponent phase is the corresponding $t\bmod d_p$. Because $p$ is ordinary, $a^{d_p}\equiv1+p u\bmod p^2$ with $p\nmid u$. Among the exponents $t+j d_p$, $j\bmod p$, exactly one is zero modulo $p$; also, as $j$ runs over these residues the values $-a^{t+j d_p}$ run over all lifts of $c\bmod p$ modulo $p^2$. Thus exactly one lift of each member of $H_p$ is bad in the sense that its unique square phase is zero modulo $p$. The total number of bad incidences across the $X$ shifts is at most
+Fix $p\in\mathcal P$ and $c\bmod p$ in $H_p$. The tame exponent phase is the corresponding $t\bmod d_p$. Because $p$ is ordinary, $a^{d_p}\equiv1+p u\bmod p^2$ with $p\nmid u$. Among the exponents $t+j d_p$, $j\bmod p$, exactly one is zero modulo $p$; also, as $j$ runs over these residues the values $-a^{t+j d_p}$ run over all lifts of $c\bmod p$ modulo $p^2$. Thus exactly one lift of each member of $H_p$ is bad in the sense that its unique square phase is zero modulo $p$. Equivalently, writing $q_p(x)=(x^{p-1}-1)/p\bmod p$ for a unit $x$, the square phase satisfies $r q_p(a)=q_p(c)\bmod p$, by raising $a^r\equiv-c\pmod{p^2}$ to the $(p-1)$-st power. The total number of bad incidences across the $X$ shifts is at most
 $$
  \sum_{p\in\mathcal P}|H_p|(1+X/p^2)
  \ll_a (Q+X/Q)\mu.
@@ -108,4 +108,6 @@ For the fixed shift $c=5$, the following rows of congruences are a direct exampl
 | 173 | 6 | 9806742454641 | 4611105573119308 |
 
 The five residues and $r\equiv5\bmod12$ agree on their pairwise common moduli and are reduced. Thus there are infinitely many prime $r\equiv5\bmod12$ realizing all five exact depths at once. This example does not enter the density proof.
+
+The exceptional set cannot be omitted for prime exponents. For example, in $2^r+1$ an odd prime with order $d_p>2$ can divide only exponents congruent to $d_p/2\bmod d_p$, which contains at most one prime exponent. For $p=3$ a square requires $r\equiv3\bmod6$, also giving only one prime exponent. So no fixed $p$ recurs to square depth on prime rows for the shift $c=1$.
 
