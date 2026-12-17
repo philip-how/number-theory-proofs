@@ -108,4 +108,21 @@ At the opposite end, if \(\ell\) exceeds a sufficiently large fixed multiple of 
 \]
 for sufficiently large prime \(r\). Substitute \(\ell\equiv-(M_0r)^{-1}\bmod p\) into the norm; the even reversed polynomial is a multiple of \(p\), and its quotient by \(p\) is less than \(r\) and is \(A_{D_0}\bmod r\). The displayed equality follows, and reduction modulo \(r^2\) gives the divisibility. This is only a necessary shape, not a complete large-residual exclusion.
 
+
+One more quotient improves the small-residual threshold to
+\[
+ r\ll_{a,j,R}\ell^{D_0-2-1/(D_0-2)}
+ \qquad(D_0\ge4)
+\]
+as a necessary condition for an exceptional slope at large \(r\). To prove it, put \(x=\ell,\ C=A_0\) and let \(K=C+u x=N(x)/p\) as above, with an integer \(u\ge0\) when \(x>C\). If \(u=0\), then \(x\mid C M_0r\) and there is no large case with \(r>x\). If \(u>0\), \(C+u x\) divides the value at \(x\) of the integer polynomial
+\[
+ T(X)=(N(X)-C)/X-u.
+\]
+Reduce \(u^{D_0-1}T(x)\) modulo \(C+u x\) by substituting \(x=-C/u\) after clearing denominators. Its residue is the negative of
+\[
+ H(u)=u^{D_0}N(-C/u)/C
+     =u^{D_0}+\sum_{i\ \mathrm{even},\,i\ge2} A_i C^{i-1}u^{D_0-i}.
+\]
+Thus \(C+ux\mid H(u)\). Put \(V=H(u)/(C+ux)>0\) and \(H_0=H(0)>0\); then \(CV\equiv H_0\bmod u\). If \(r\) exceeds a sufficiently large constant times the claimed power of \(x\), the bound \(u\ll x^{D_0-2}/r\) yields \(u^{D_0-2}\ll x\) with as small an implied factor as needed. Hence \(CV\ll u^{D_0-1}/x<u/2\). Bounded \(u\) already makes \(x\) bounded via \(C+ux\mid H(u)\). For large \(u\), also \(H_0<u/2\), and therefore \(CV=H_0\). Now \(H(u)-H_0=Vux\) is divisible by \(u^2\), so \(u/\gcd(u,V)\mid x\). The original equation moreover implies \(x\mid u+C M_0r\), since \(N(x)-C\) is divisible by \(x^2\). As \(r\) is prime and \(r>u\) in this range, this forces \(u/\gcd(u,V)\mid C M_0\). But \(V=H_0/C\) is fixed, a contradiction for large \(u\). In particular when \(\operatorname{rad}(R)=5\), exceptional slopes require \(r\ll\ell^{3/2}\) in place of \(\ell^2\). This argument concerns the slope only, not the primitive valuation \(k\).
+
 The whole tower measures the valuation at the original primitive layer. Neither the unit slope cases nor the bounded slope correction provide an upper bound on \(k\).
