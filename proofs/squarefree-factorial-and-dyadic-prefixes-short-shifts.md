@@ -1,6 +1,6 @@
 # Squarefree factorial and dyadic prefixes in short shift intervals
 
-There is an absolute \(\gamma<1/5\) with the following property. For a positive integer \(H\), take either \(T_j=j!\) or \(T_j=2^j\) for \(1\le j\le H\), and \(T_0=0\). Put
+For any fixed \(\gamma>1/5-2/90935\), the following holds. For a positive integer \(H\), take either \(T_j=j!\) or \(T_j=2^j\) for \(1\le j\le H\), and \(T_0=0\). Put
 \[
  b_p=\#\{-T_j\bmod p^2:0\le j\le H\},
  \qquad \mathfrak S_H=\prod_p(1-b_p/p^2).
@@ -44,6 +44,22 @@ The full versus truncated singular series differ by at most \(O(H/(Y\log Y))\).
 
 **Powers of two.** At \(p=2\), odd \(c\) is allowed. For odd \(p\), all \(-2^j\) are units, so the \(p-1\) nonzero multiples of \(p\) modulo \(p^2\) survive, and \(b_p\le H+1\). For \(p\le\sqrt{2(H+1)}\), bounding the factors below by \((p-1)/p^2\) costs \(O(\sqrt H)\) on the logarithmic scale. Above that point the lossy sum is \(O(\sqrt H/\log H)\). Thus \(\mathfrak S_H\ge\exp(-C\sqrt H)\). Also \(S=O(\sqrt H/\log H)\), by counting at most one per prime up to \(\sqrt{2(H+1)}\) and summing \((H+1)/p^2\) above it. Take \(Y=\exp(K\sqrt H)\) and \(J=\lceil K'\sqrt H/\log\log H\rceil\) for sufficiently large constants. The factorial bound gives \(S^J/J!\le\exp(-(K'+o(1))\sqrt H)\). The endpoint contribution in (4) is \(\exp(O(H/\log\log H))\), and (3) is \(o(X\mathfrak S_H)\). This proves (1) in both cases.
 
+
+## An explicit exponent using only the formalized squarefree count
+
+For the all-good count (1), one can take any fixed \(\gamma>1/5-2/90935\). Here is an alternative to the large-square proof of (3) that uses only [Pandey's explicit Lean-formalized count, Theorem 1.1](https://arxiv.org/abs/2608.06682). The argument does not need to infer an unconditional count of all large square divisors from a squarefree asymptotic. It only counts large square divisors on rows that have already passed the small-prime sieve.
+
+Choose a fixed \(0<\epsilon\le1/90935\) with \(\theta=1/5-2/90935+\epsilon<\gamma\). In a row window \([Z,Z+X]\), \(Z=X+T_j\), tile greedily with disjoint intervals of the explicit length \(u^\theta\) at their successive starting points \(u\) (using integer endpoints); discard the final incomplete interval. If \(X\ge(\max_jT_j)^\gamma\), then \(Z^\theta\ll X^{\theta/\gamma}=o(X)\) when \(\gamma<1\); the case \(\gamma\ge1\) is easier. The discarded piece and endpoint changes are power-small relative to \(X\). All starting points are comparable to \(Z\ge X\), so the explicit power-saving error sums to \(O(X^{1-\rho'})\) for a positive \(\rho'\) depending on \(\gamma,\epsilon\). In particular, at least \(X/\zeta(2)-O(X^{1-\rho'})\) integers in the row window are squarefree.
+
+In that same window, the number avoiding all \(p^2\) for \(p\le Y\) is
+\[
+ X\prod_{p\le Y}(1-p^{-2})+
+ O\!\left(X\frac{S_0^J}{J!}+(1+Y)^{J+1}\right),\qquad S_0=\sum_p p^{-2}<1,
+\]
+by the one-offset version of (4). The difference between this count and the fully squarefree count is exactly the number that pass all small-prime tests but fail a larger one. The two main terms differ by \(O(X/(Y\log Y))\).
+
+For factorial rows take \(Y=H^2\) and \(J\) a sufficiently large constant times \(\log H/\log\log H\). For powers of two take \(Y=\exp(K\sqrt H)\) as before and \(J\) a sufficiently large constant times \(\sqrt H/\log H\). In either case, summing the difference over all \(H+1\) row windows gives \(o(X\mathfrak S_H)\). Every shift counted by the simultaneous small-prime sieve passes the one-offset sieve in every row, so (1) follows with this explicit exponent. The mixed-pattern result below uses the separate unweighted large-square estimate (2), and keeps its absolute exponent \(\gamma<1/5\) rather than claiming the numerical value here.
+
 ## What controls the dyadic singular series
 
 For odd \(p\) the exact local count in the dyadic case is
@@ -69,4 +85,4 @@ shifts in \([X,2X]\), uniformly for \(X\ge(H!)^\gamma\), where the constructed \
 For each specified bad row \(n\), choose a distinct prime \(p_n\in[P,2P]\) with \(P=K H^2\log H\), where \(K\) is a sufficiently large absolute constant. Require that \(p_n^2\nmid m!-n!\) for each good row \(m\). All these primes exceed \(H\), so each excluded prime must divide
 \(\prod_{i=\min(m,n)+1}^{\max(m,n)}i-1\), a nonzero integer with logarithmic size \(O(H\log H)\). There are \(O(H)\) excluded primes in \([P,2P]\) per good row and \(O(H^2)\) per bad row. The prime number theorem supplies enough primes when \(K\) is large. Impose \(c\equiv-n!\bmod p_n^2\) for each bad row, with \(M=\prod p_n^2\). These classes do not conflict with good rows or with squarefreeness of \(c\) at the witness primes.
 
-Run (4) in the imposed progression for the remaining small primes: the main term is now \(X\mathfrak S_{H,Y}/M\), with the same endpoint bound, omitting witness primes and using only forbidden residues from good rows and \(T_0=0\). With \(Y=H^2\), in each critical block used for (2) the contribution of \(Y<p<h/U\) is at most \(h/(M Y\log Y)+O(h/U)\), by CRT since \(p\nmid M\). For \(p\ge h/U\) simply use Pandey's unweighted bound. Thus the summed large-prime loss is \(O(HX/(M Y\log Y)+HX^{1-\rho})\). Taking \(\delta\) sufficiently small ensures \(M\le X^{\rho/2}\), so all errors are negligible against \(X/(M(\log H)^2)\). For fixed \(H\) and arbitrary \(B\), the same argument as \(X\to\infty\) gives a positive density in the single imposed progression, since then \(M\) is fixed and the tail over primes is summable. This is finite-pattern flexibility, not an infinite pattern for one ordinary integer \(c\).
+Run (4) in the imposed progression for the remaining small primes: the main term is now \(X\mathfrak S_{H,Y}/M\), with the same endpoint bound, omitting witness primes and using only forbidden residues from good rows and \(T_0=0\). With \(Y=H^2\), in each critical block used for (2) the contribution of \(Y<p<h/U\) is at most \(h/(M Y\log Y)+O(h/U)\), by CRT since \(p\nmid M\). For \(p\ge h/U\) simply use Pandey's unweighted bound. Thus the summed large-prime loss is \(O(HX/(M Y\log Y)+HX^{1-\rho})\). Taking \(\delta\) sufficiently small ensures \(M\le X^{\rho/2}\), so all errors are negligible against \(X/(M(\log H)^2)\). For fixed \(H\) and arbitrary \(B\), the same argument as \(X\to\infty\) gives a positive density in the single imposed progression, since then \(M\) is fixed and the tail over primes is summable. The full pattern set has a natural density for fixed \(H\): truncate the tests for each good or bad row to finitely many primes and bound the discarded tail by a union bound and \(\sum_{p>Y}p^{-2}\), letting the interval endpoint tend to infinity before \(Y\). This is finite-pattern flexibility, not an infinite pattern for one ordinary integer \(c\).
