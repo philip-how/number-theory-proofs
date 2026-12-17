@@ -42,9 +42,9 @@ Let \(\phi:[1,2]\to\mathbb R\) be fixed and continuously differentiable with \(\
 1. There are \(o(X)\) owner rows if \(w=o(X^{1/4}Q^{1/4}\log X)\) and \(Q=O(X)\). At higher magnitudes \(Q>(2+\epsilon)X\) the equation is already impossible whenever \(w=o(Y)\), by \(p^e\le|n!+c|\); the stated restriction on \(Q\) discards no nontrivial prime sizes.
 2. For the explicit critical width \(w=C X^{1/4}Q^{1/4}\log X\), suppose \(Q=O(X)\) and \(\log Q/\log X\to\sigma\in[0,1]\). The limsup proportion of rows with owners is at most
 \[
-\min\!\left\{1,\ \left(\frac{10C}{(48/(1+\sigma))^{1/4}}\right)^{4/5}\right\}.
+\min\!\left\{1,\ \left(\frac{10C}{(96/(1+\sigma))^{1/4}}\right)^{4/5}\right\}.
 \]
-For fixed \(e\) and \(Y\asymp X^A\), \(A>1\), this gives the positive-density threshold \(C_0<(48eA)^{1/4}/10\) at width \(w=C_0 X^{1/4}\log X\). For \(Y=\exp(\kappa X\log X)\), fixed \(e,\kappa>0\) with \(e\kappa<1\), the little-oh aperture becomes \(o(\sqrt X\log X)\) and the critical-width result gives a positive-density aperture with explicit constant at that scale.
+For fixed \(e\) and \(Y\asymp X^A\), \(A>1\), this gives the positive-density threshold \(C_0<(96eA)^{1/4}/10\) at width \(w=C_0 X^{1/4}\log X\). For \(Y=\exp(\kappa X\log X)\), fixed \(e,\kappa>0\) with \(e\kappa<1\), the little-oh aperture becomes \(o(\sqrt X\log X)\) and the critical-width result gives a positive-density aperture with explicit constant at that scale.
 
 Proof. At all widths in question \(w=o(X)\). The full prime interval has length \(O(X)\), so interval Brun–Titchmarsh gives \(M\ll X/\log X\), even if \(Y\) is exponentially large. More precisely for the vertical diameter \(W_p\),
 \[
@@ -55,7 +55,7 @@ To see this, put \(u=(p-L_X)/X\). In the curve range \(u\in[\phi(1),\phi(2)]\), 
 
 For each prime use all sliding consecutive triples of actual \(p^e\) contacts. At most two contacts per prime are leftover, and the summed triple spans are at most \(2\sum_p W_p\). If the two gaps are \(h,k\), the triple gives a common root \(n\bmod p^e\) of \(A_h(T)\) and \(A_k(T+h)\), whose resultant \(R_{h,k}\ne0\) since they are distinct Schur irreducibles (if degrees agree, translation changes the next-leading coefficient). For any fixed \(p,h,k\), \(r\) different starts are distinct modulo \(p\), since \(0\le n<p\). Their evaluations give \(r\) rows each annihilating the Sylvester linear-map image modulo \(p^e\). They have a Vandermonde minor invertible modulo \(p\), so extend the row system to an invertible matrix modulo \(p^e\) and lift to an integral matrix of determinant prime to \(p\). The \(r\) rows of the composed Sylvester matrix are divisible by \(p^e\), proving \(er\le v_p(R_{h,k})\).
 
-For spans \(h+k\le D\), Hadamard bounds \(\log|R_{h,k}|\le 2hk\log(D+1)+(h+k)\log 2\), from the coefficient norms of the two translated product polynomials. Since \(\sum_{h+k\le D}hk=D^4/24+O(D^3)\) and \(\log p=\log Y+O(1)\), the number \(F(D)\) of short triples is
+For spans \(h+k\le D\), the monic root product gives \(\log|R_{h,k}|\le hk\log(D+1)\): each root of either polynomial is within distance one of a corresponding negative integer (translated in the second polynomial), so all cross distances are at most \(h+k+1\). Since \(\sum_{h+k\le D}hk=D^4/24+O(D^3)\) and \(\log p=\log Y+O(1)\), the number \(F(D)\) of short triples is
 \[
 \ll D^4\log(2D)/(e\log Y).
 \tag{2}
@@ -64,9 +64,9 @@ Taking threshold \(D\) comparable to \((XQ)^{1/4}\) divided by an arbitrarily sl
 
 For the scale with explicit constant, \(T=t(XQ)^{1/4}\) gives uniformly \(D\le T\)
 \[
-F(D)\le\left(\frac{1+\sigma}{48Q}+o(Q^{-1})\right)D^4+O(D^3/Q).
+F(D)\le\left(\frac{1+\sigma}{96Q}+o(Q^{-1})\right)D^4+O(D^3/Q).
 \]
-Use span weight \(\ell/T+(1-\ell/T)_+\); by (1) and integrating \(F(D)\) from \(0\) to \(T\), the owner proportion is at most \(8C/t+(1+\sigma)t^4/240+o(1)\). Optimize at \(t^5=480C/(1+\sigma)\), obtaining the claimed constant. This counts actual fixed-shift prime-power witnesses including isolated ones; nothing is asserted outside the translated windows.
+Use span weight \(\ell/T+(1-\ell/T)_+\); by (1) and integrating \(F(D)\) from \(0\) to \(T\), the owner proportion is at most \(8C/t+(1+\sigma)t^4/480+o(1)\). Optimize at \(t^5=960C/(1+\sigma)\), obtaining the claimed constant. This counts actual fixed-shift prime-power witnesses including isolated ones; nothing is asserted outside the translated windows.
 
 ## Uniform growing shift menus (even chosen separately for each prime)
 
@@ -110,12 +110,12 @@ The fraction is a fixed polynomial bounded on this disk. The product term tends 
 
 Both translated corridor theorems above extend from \(n!+c\) to \(n!+f(n)\).
 
-For nonlinear directions form sliding triples as there. Discard every triple adjacent to a fixed-bounded gap \(h<H_f\), where \(H_f\) is chosen for coprimeness. Such short pairs number \(O_f(1)\) per prime: \(F_h(T)\) has degree \(h+d\), and its leading coefficient is the leading coefficient of \(f\), nonzero modulo all sufficiently large primes. Each pair is in at most two sliding triples. Total discarded triples are \(O_f(M)\), negligible because \(M=O(X/\log X)\) in the translated nonlinear setting. For other triples use the nonzero resultant of \(F_h(T)\) and \(F_k(T+h)\). The Sylvester/Vandermonde multiplicity proof is identical. Coefficient 1-norm bounds for \(h+k\le D\) are \(O_f((D+1)^h+(D+1)^d)\) and \(O_f((D+1)^{k+d})\), respectively. For the surviving large \(h,k\ge d\), Hadamard therefore gives
+For nonlinear directions form sliding triples as there. Discard every triple adjacent to a fixed-bounded gap \(h<H_f\), where \(H_f\) is chosen for coprimeness. Such short pairs number \(O_f(1)\) per prime: \(F_h(T)\) has degree \(h+d\), and its leading coefficient is the leading coefficient of \(f\), nonzero modulo all sufficiently large primes. Each pair is in at most two sliding triples. Total discarded triples are \(O_f(M)\), negligible because \(M=O(X/\log X)\) in the translated nonlinear setting. For other triples use the nonzero resultant of \(F_h(T)\) and \(F_k(T+h)\). The Sylvester/Vandermonde multiplicity proof is identical. The root localization just proved gives cross distances \(O_f(D+1)\) for \(h+k\le D\), including the roots near the fixed roots of \(f\) or their translates. With the fixed leading coefficients in the resultant product, this gives
 \[
 \log|\operatorname{Res}(F_h(T),F_k(T+h))|
-\le \left(2hk+O_f(h+k+1)\right)\log(D+1).
+\le \big(hk+O_f(h+k+1)\big)\log(D+1)+O_f(hk+h+k+1).
 \]
-The main triangular sum is unchanged, and the error is lower order \(O_f(D^3\log(2D))\). This proves all the same nonlinear density-one and constant results.
+The main triangular sum is unchanged, and the summed errors are lower order \(O_f(D^4+D^3\log(2D))\). This proves all the same nonlinear density-one and constant results.
 
 For rational translated directions set \(m=b_Xn-ap\) as in that note, and clear the denominator by \(U_{m,h}=b_X^{h+d}F_h(m/b_X)\), an integer divisible by \(p\) for every actual pair. In the relevant gap range \(h\le T=O(X^{1/3})\) (including the menu variant below), \(m/b_X=-(a L_X)/b_X+O(w/b_X)\) is far to the left of all localization disks, since \(L_X\ge3X\), \(b_X=O(\log X)\), and \(w=o(X)\). This applies to all sufficiently large \(h\); for the finitely many smaller \(h\), the finitely many roots are also avoided. Thus \(U_{m,h}\ne0\), and \(\log|U_{m,h}|\le(h+d)(\log Y+O_f(1))\) using its product formula. This changes the short-gap sum only by lower order; same width and explicit constant follow even when gap one is possible.
 
