@@ -11,7 +11,7 @@ Write \(\operatorname{sf}(N)\) for the squarefree integer \(D>0\) such that \(N=
  \operatorname{sf}(2^{2m}+1)\gg
  4^{\omega(D)}\frac{m^4}{(\log(2m))^2}.
 \]
-The corresponding imaginary-minus argument gives \(D\gg4^{\omega(D)}n^2/(\log(2n))^2\). The implied constants are absolute. Compare the classical class-divisibility construction in [Soundararajan](https://doi.org/10.1112/S0024610700009711); here the claim is about the exact order of an identified class for these specific kernels.
+The corresponding imaginary-minus argument gives \(D\gg4^{\omega(D)}n^2/(\log(2n))^2\). The implied constants are absolute. The imaginary class-number divisibility with its exception was proved by [J. H. E. Cohn](https://doi.org/10.2307/2699583); the 2-adic trace argument below gives a self-contained proof via the identified ideal. The real even-plus result is the separate statement here.
 
 ## Common 2-adic step
 
@@ -93,6 +93,17 @@ assert [n for n in range(3,18) if bad(n-2,False,n)] == [6]
 For an ordinary quadratic class group \(G\), the genus quotient \(G/G^2\) has size at least \(2^{\omega(D)-2}\); for the imaginary field here and for the real field with a norm-minus-one unit its size is \(2^{\omega(D)-1}\). A cyclic subgroup has image of size at most two in this quotient. Thus \(h\gg(m-1)2^{\omega(D)}\) in the real plus case and \(h\gg(n-2)2^{\omega(D)}\) in the imaginary minus case, absorbing the isolated exceptions in absolute constants. In the real case the regulator is \(\log\epsilon\asymp m\); the class number formula gives
 \(\sqrt D\,L(1,\chi_D)=2h\log\epsilon\). In the imaginary case it gives
 \(\sqrt D\,L(1,\chi_{-D})=\pi h\).
-Use the elementary \(L(1,\chi)\ll\log(2D)\): if \(D>m^4\) in the real case (or \(D>n^2\) in the imaginary case), apply the same argument by distinguishing whether \(D\) already exceeds the proposed bound, or simply note
-\(\log D\ll\log(m\,2^{\omega(D)})\) when \(D\le m^4 4^{\omega(D)}\).
-For a uniform conclusion with the displayed \(\log(2m)\) denominator, use \(4^{\omega(D)}=D^{o(1)}\); for large \(D\), \(4^{\omega(D)}\ll D^{1/2}\), and therefore \(D>m^8\) already implies \(D\gg m^4 4^{\omega(D)}\). Otherwise \(\log(2D)\ll\log(2m)\). The imaginary bound follows identically with cutoff \(n^4\).
+The elementary bound \(L(1,\chi)\ll\log(2D)\) gives a denominator \((\log(2D))^2\) initially. To replace this by \((\log(2m))^2\), use \(4^{\omega(D)}\ll D^{1/2}\): if \(D>m^8\), then \(D\gg m^4 4^{\omega(D)}\) already, and otherwise \(\log(2D)\ll\log(2m)\). The imaginary bound follows identically with cutoff \(n^4\).
+
+## Real regulators for both signs and all parities
+
+The fundamental-unit argument also gives the quadratic genus-enhanced kernel bound for \(2^n+1\) at odd \(n\), and for either parity in \(2^n-1\) without using the imaginary class group. For clarity exclude \(n<4\); these are finite exceptions. Let \(Db^2=2^n+s\), \(s\in\{1,-1\}\), \(b>0\). Then \(D>1\), \(b\) is odd, and \(D\equiv1\bmod8\) if \(s=1\), \(D\equiv7\bmod8\) if \(s=-1\). For the plus sign, a square would give two positive powers of 2 differing by 2 via \(b-1,b+1\), possible only at \(n=3\); for the minus sign use \(2^n-1\equiv3\bmod4\).
+
+If \(n=2m\), \(\alpha=2^m+b\sqrt D\) has norm \(-s\). In the plus case the previous argument applies. In the minus case work with the positive norm-one generator \(\eta=a+u\sqrt D\) in \(\mathbb Z[\sqrt D]\). An even power has odd real coefficient (it is the square of a norm-one unit), so \(\alpha=\eta^k\) forces \(k\) odd. The real coefficient is \(a\) times an odd integer \(>1\) if \(k>1\), as in the plus case with \(Du^2=a^2-1\) rather than \(a^2+1\). Thus \(\alpha\) is the positive norm-one generator and \(\log\alpha\asymp n\).
+
+If \(n\) is odd, define \(x=2^{(n+1)/2}\), \(\alpha=x+b\sqrt{2D}\), of norm \(-2s\). Then \(\beta=\alpha^2/2\) is an integral norm-one unit in \(\mathbb Q(\sqrt{2D})\). Write \(\beta=\eta^k\) for the positive norm-one generator. Even \(k\) would put \(\alpha/\sqrt2\) in \(\mathbb Q(\sqrt{2D})\), impossible since \(D>1\) is odd and squarefree. For odd \(k\), set \(\gamma=\alpha\eta^{-(k-1)/2}=a+u\sqrt{2D}\); then \(\gamma^2/2=\eta\) and \(\alpha=\gamma^k/2^{(k-1)/2}\). The coefficients \(a,u\) are integers since \(2D\equiv2\bmod4\). Norm \(-2s\) implies \(u\) odd, \(a>0\), and \(a\equiv0\bmod4\) using \(D\bmod8\). The real coefficient of \(\alpha\) is
+\[
+ a\sum_{j=0}^{(k-1)/2}\binom{k}{2j}
+       (a^2/2)^{(k-1)/2-j}(Du^2)^j .
+\]
+The sum is odd because only its last term is odd, and is larger than 1 if \(k>1\). As the real coefficient is \(x\), this forces \(k=1\). In all cases the ordinary regulator is within a factor two of the positive norm-one regulator, so it is \(\asymp n\). The real class number formula and genus lower bound now give \(D\gg4^{\omega(D)}n^2/(\log(2n))^2\) for all these rows. None of the regulator or class calculations alone excludes every square divisor.
