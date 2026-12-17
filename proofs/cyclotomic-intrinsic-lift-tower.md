@@ -74,4 +74,28 @@ All these denominator factors are units modulo \(p\). If \(p>3SB^S\), then (5) p
 
 Degeneracy can occur at actual primitive divisors. For \(a=2,\ p=330569\), the exact order is \(82642=2\cdot7\cdot5903\), and \(k=1\). For instance the proper prime-quotient powers \(2^{d/2},2^{d/7},2^{d/5903}\) modulo \(p\) are \(330568,171582,16384\). Substituting \(\zeta\equiv2^p\bmod p^2\) in (4) gives \(\sigma=1\) (the sum divided by \(p\) is \(214907\bmod p\)). Direct modular evaluation of the normalized integer differences for \(h=1,\ldots,6\) gives valuations \(3,4,5,6,7,8\), agreeing with (1) whenever its strict threshold applies. To reproduce those differences without expanding large polynomials, use the Möbius products for \(Q(x^p)/Q(x)\), dividing the numerator and denominator for the \(v=m\) factor by \(p^t\) before inversion and keeping the corresponding extra \(t\) digits.
 
+
+## Fixed odd block times a new prime
+
+The exceptional slope can also be excluded at much smaller heights for some composite orders. Fix \(a,j\) and a fixed odd \(R>1\), let \(m=Rr\) for a prime \(r\nmid R\), and write \(p=1+M_0\ell r\), \(M_0=2^jR\). Use \(c,\epsilon\) as above, put \(B=a^c\), and set \(f(Z)=(Z-\epsilon)/(Z+\epsilon)\). Define
+\[
+ A_R=\sum_{v\mid R}\mu(R/v)v f(B^v),\qquad
+ J_R(X)=\sum_{v\mid R,\,v<R}\mu(R/v)v f(X^v).
+\]
+The real number \(A_R\) is positive: its constant part is \(\varphi(R)\), and the same correction bounds as in (5) suffice for \(R\ge5\). For \(R=3\), \(3f(B^3)-f(B)>0\) directly for either sign. Splitting the divisors of \(m\) according to whether they contain \(r\) yields
+\[
+ H_m(B)=rJ_R(B^r)-A_R.
+\]
+If \(\sigma>0\), this gives \(J_R(B^r)\equiv-M_0\ell A_R\bmod p\). Now \(B^r\) has exact order \(2R\) for \(\epsilon=1\), \(R\) for \(\epsilon=-1\). Clear denominators and take the norm of \(J_R(\omega)+M_0\ell A_R\) over the corresponding cyclotomic field, with \(\omega\) of that order. The result is a nonzero integer polynomial in \(\ell\) of degree at most \(\varphi(R)\): each \(J_R\) at a complex conjugate of \(\omega\) is purely imaginary, whereas the shift is real and positive. None of the cleared denominators vanishes at the relevant reduction modulo \(p\). Thus \(\sigma>0\) implies \(p\ll_{a,j,R}\ell^{\varphi(R)}\), and in particular \(r\ll_{a,j,R}\ell^{\varphi(R)-1}\). If \(R=q^b\), only \(v=R/q\) occurs in \(J_R\), so the norm can use order \(2q\) or \(q\) and the exponent \(\varphi(R)\) improves to \(q-1\).
+
+For \(R=3^b\) one can exclude slope degeneracy for **every** residual \(\ell\) once \(r\) is sufficiently large, with \(a,j,b\) fixed. Put \(w=R/3\). Since \(f(Z)^2=-1/3\) at a primitive root of order 6 for the positive denominator or order 3 for the negative denominator, the slope congruence implies
+\[
+ p\ \bigm|\ D_1\ell^2+C_1
+\]
+for fixed positive integers \(D_1,C_1\) proportional to \(3(M_0A_R)^2,w^2\), respectively. The positive quotient \(K=(D_1\ell^2+C_1)/p\) satisfies \(K\equiv C_1\bmod\ell\). Bounded \(\ell\) cannot occur for arbitrarily large \(r\). For \(\ell>C_1\) and \(r\) sufficiently large the upper bound \(K\le (D_1/M_0)\ell/r+C_1/p<\ell\) forces \(K=C_1\). Equating then gives
+\[
+ \ell/r=\frac{w^2}{3M_0A_R^2}.
+\]
+This is a fixed positive rational smaller than 1: \(A_R=w[3f(B^{3w})-f(B^w)]\ge(2/3)w\) in the positive-denominator case and \(\ge(6/7)w\) in the negative-denominator case; also \(M_0\ge3w\). Its reduced denominator is therefore greater than 1 and must divide the prime \(r\), impossible for all sufficiently large \(r\). This is an exact first-order tower law in this composite slice, not an exclusion of a primitive Wieferich lift.
+
 The whole tower measures the valuation at the original primitive layer. Neither the unit slope cases nor the bounded slope correction provide an upper bound on \(k\).
