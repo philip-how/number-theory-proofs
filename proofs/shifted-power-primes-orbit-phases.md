@@ -64,3 +64,14 @@ respectively. Thus the actual \(+3\) contact cannot occur before almost \(3d/4\)
 At every fixed depth \(e\), (5) and the least tame exponents show that first actual \(+3\) and \(-3\) contacts in this odd-prime family have lower bounds \((3e/2-o(1))(\log_2p)^2/\log_23\) and \((e/2-o(1))(\log_2p)^2/\log_23\), respectively.
 
 For example, direct reduction gives the tame pairs \((3,8)\) for \(p=11,m=2\), \((31,72)\) for \(p=83,m=4\), and \((19,5)\) for \(p=29,m=3\). These are bounds for the indicated prime shapes; ordinary high-order zero carries on arbitrary primes remain uncontrolled.
+
+
+## The sign distinguishes the first depth bound
+
+For dyadic \(m\), the congruence is in fact \(h\equiv mn-\nu\bmod 2m\), because \(R\equiv1\bmod2m\). Thus an even exponent requires \(h\ge2m-\nu\), improving (1) to \((2e-o(1))m\log_2 p\) in that sign class. An odd exponent has the original lower bound \(h\ge m-\nu\). The parity is determined by the quadratic character of the target since \(2\) is a nonresidue. For fixed odd \(x\) the character of \(x\) is \((x/p)=(-2/x)\) by quadratic reciprocity and \(p\equiv2\bmod x\). In particular for \(x=3\), all \(3^\nu\) are residues, and the targets \(-3^\nu\) and \(+3^\nu\) give odd and even exponents respectively. Their exact first tame phases are \(R-\nu(R-1)/m\) and \(2R-\nu(R-1)/m\) for large \(m\), and their depth bounds have coefficients \(e\) and \(2e\).
+
+For \(x=3\) and odd prime \(m\equiv3\bmod4\), keep \(d=4r,\ R=2r,\ s=2\). Write \(2h+\nu=k m\) at a contact. For \(2^n+3^\nu\) the sign after raising is \((-1)^{\nu+1}\), so \(h\equiv\nu+1\bmod2\); the corresponding computation for \(2^n-3^\nu\) has \(h\equiv\nu\bmod2\). Hence \(k\equiv\nu+2\bmod4\) for the plus shift and \(k\equiv\nu\bmod4\) for the minus shift. With \(k_0\in\{1,2,3,4\}\) the respective least positive representative, the exact earliest tame phase is
+\[
+ k_0 r-\nu(r-1)/m .
+\]
+Together with (5) this gives the depth bound \((k_0 e/2-o(1))m\log_2p\). These sign-sensitive statements still concern only the prescribed prime shape.
