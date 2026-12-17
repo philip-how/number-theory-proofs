@@ -113,3 +113,65 @@ The construction and cutoff arguments also apply with the alternating quotient \
  \gcd(m,p-1)=\gcd(m,2t^m-1)=1 .
 \]
 In particular one may take odd prime powers \(m=q^k\), requiring \(q\nmid b(2t-1)\): Fermat iteration gives \(q\nmid x+1\), and \(\Psi_m(x)\equiv(x+1)^{m-1}\equiv1\bmod q\). For the positive-residue Taylor nonvanishing proof, write \(s/m=a'/m'\) in lowest terms and replace \(m\) by \(m'\) in the denominator \(L\). The top coefficient is a unit at each prime factor of \(m'\), while the lower ones vanish modulo that prime. The positive signed-remainder case uses any one of those primes, since it gives the same valuation discrepancy between the two summands. For the negative residue use the original \(L\) with \(m\) in its denominator clearing, and the same exact valuation argument. All magnitude bounds remain unchanged. This is an extension of the thin prime family, not a prime-existence theorem.
+
+## 5. Opposite quotient and a quadratic cutoff on a fixed-base subfamily
+
+For \(\delta\in\{1,-1\}\), let \(T=2t^m\) and
+\[
+ x=b(T-\delta)-\delta,\qquad p=1+b\frac{x^m+\delta}{x+\delta}.
+\]
+Here \(m\) is odd, \(b\) is even, \(x\ge3\), \(p\) is prime, and assume \(\gcd(m,p-1)=\gcd(m,T-\delta)=1\). The identity is now \(x^m=(T-\delta)p-T\); use \(\lambda=(T-\delta)/T\) in the proof. For \(t\ge2\) all estimates are unchanged. If \(m=q^k\) is an odd prime power, it suffices to require \(q\nmid b(2t-\delta)\), using the quotient modulo \(q\) as above. With \(b\equiv2\bmod8\) the quotient is \(1\bmod4\): for \(\delta=1\), \(x\equiv1\bmod4\) and the geometric signs alternate; for \(\delta=-1\), \(x\equiv-1\bmod4\) and the powers alternate. Thus \(p\equiv3\bmod8\) in both signs.
+
+The endpoint \(t=1\) has \(p=x^m+2\) for \(\delta=1\) (the earlier fixed-base perfect-power family), or \(p=(x^m+2)/3\) for \(\delta=-1\), with \(x=3b+1\). We claim in this endpoint, uniformly in \(b\) for fixed \(e\),
+\[
+ N\ge em\log_2p-O_e(m\log m+\log p). \tag{6}
+\]
+Use the positive representative when it is at most \(e+\lceil\log_x(C_eL)\rceil\), otherwise the negative one. In the positive case \(t=1\), so the leading coefficient and hence \(P(p)\) is still a unit at a prime divisor of \(m\), guaranteeing non-equality, and \(|P(p)|<p^e/2\). Its short positive representative costs only \(s\log x=O_e(\log m+\log x)\). In the negative case, \(u=m-\text{(raw positive representative)}\) and \(p\ge x^m/3\), so \(x^u|P(p)|<p^e/2\) by the bound \(|P(p)|\ll_e Lp^{e-1}\). If exact equality held here, we would have \(x^u\mid K\), so \(\log x=O_e(\log m)\). With \(V=x^m\) and \(T=2\), the positive expression in Section 2 gives
+\[
+ P(p)=C_{e-1}V^{e-1}+\text{positive lower terms},\qquad
+ 0<P(p)-C_{e-1}V^{e-1}\ll_e m^{e-1}V^{e-2}.
+\]
+Writing \(y=2^j\), equality would force a strictly positive real logarithmic form
+\[
+ j\log 2-\big(m(e-1)+u\big)\log x-\log\!\left(\frac{C_{e-1}}{K2^{e-1}}\right)
+  \ll_e m^{e-1}x^{-m}.
+\]
+The rational inside the last logarithm has logarithmic height \(O_e(\log m)\), and equality bounds \(j=O_e(m\log m)\). The standard real-field bound of [Matveev (2000)](https://doi.org/10.1070/IM2000v064n06ABEH000314) bounds the negative logarithm of a nonzero such form by \(O_e(\log^3 m)\) (omit a zero logarithm). The displayed upper bound contradicts this for large \(m\). The magnitude argument gives (6). For \(e=2\) and prime \(m\), this endpoint is elementary: \(x^u\mid m\) would force \(x=m,u=1\), but then \(P(p)=2m+(2-\delta)p\) is odd whereas \(Lt^u y\) is even. Depth one follows as before with \(L=P=1\).
+
+In particular, at fixed \(b\) the new quotient family \(p=(x^m+2)/3\) requires
+\[
+ N\ge(e-o(1))(\log_2 p)^2/\log_2 x
+\]
+for depth at least \(e\). This remains a structured family, with no claim of prime infinitude. A small verified instance is \(m=5,b=18,x=55,p=167761459\), with \(p-1=2\cdot3^2\cdot211\cdot44171\). The listed distinct factors are prime by trial division; modular powering gives \(2^{p-1}\equiv1\bmod p\) and respectively \(167761458,157779303,40029547,34692685\) for \(2^{(p-1)/q}\bmod p\) in that factor order. Thus this is a Lucas primality certificate, and the order is \(p-1\). Its first plus valuation is one: the least residue of \(2^{(p-1)/2}\bmod p^2\), plus one, divided by \(p\) is \(122696688\).
+
+## 6. Fixed two-power quotients
+
+Let \(x>t\ge1\) be fixed coprime integers with \(x\) odd, and fix positive integers \(A,h\). For odd \(m\) with \(\gcd(m,hA)=1\), suppose
+\[
+ p=(x^m+2^h t^m)/A
+\]
+is prime and \(\gcd(m,p-1)=1\). Put \(\beta=\log t/\log x\). Then every first compatible plus or minus exponent \(N\) at any fixed depth \(e\ge1\) satisfies
+\[
+ N\ge\left(e-(e-1)\beta-\frac{\beta}{1+\beta}-o(1)\right)
+    \frac{(\log_2p)^2}{\log_2 x}.
+\]
+The coefficient is greater than \(1/2\), and is \(e\) for \(t=1\). The depth-two result for prime \(m\) is elementary. If \(m\) is prime and \(A\ne x+2^h t\), the condition \(\gcd(m,p-1)=1\) follows automatically for large \(m\) from Fermat's theorem. There is no claim that the quotient is prime for infinitely many \(m\).
+
+Here are the adjustments to the common proof, with \(m'\) denoting the reduced denominator of \(s/m\). Take \(T=2^h t^m\), \(\lambda=A/T\), \(hs\equiv N\bmod m\), and \(y=2^{(N-hs)/m}\). Then \(((x/t)^s y)^m=(-1)^s(1-\lambda p)^s2^N\). If \(y\) is not integral its denominator is at most \(2^h\); clear this constant in the positive-branch divisibility and height argument. It does not affect the comparisons at odd \(q\). In the negative branch \(y\) is integral. For \(e\ge2\), put \(K=m^{e-1}(e-1)!\), \(L=KT^{e-1}\). In the positive branch use the reduced denominator of \(s/m\) in the definition of \(L\), as in the composite case above, so that \(P(p)\) is a unit at every prime \(q\) of that reduced denominator. In the negative branch keep the original \(L\). Now \(|P(p)|\ll_{e} K(Ap+T)^{e-1}\ll_{e,A} Kp^{e-1}\), since \(T/(Ap)\to0\).
+
+If \(t>1\), choose the positive representative when it is at most \(m\beta/(1+\beta)\), and otherwise the negative one. These choices keep \(|t^sP(p)|<p^e/2^{h+1}\) and \(|x^uP(p)|<p^e/2\) in the respective branches, using \(t<x\), \(p\ge x^m/A\), and the fact that the split is a positive fixed proportion of \(m\). For \(t=1\), choose the positive remainder up to \(O_{e,x,A}(\log m)\), with a constant large enough that \(|x^uP(p)|<p^e/2\) otherwise; the positive branch bound is then automatic. In the positive case exact equality is impossible because the left term has \(q\)-valuation at least \((e-1)(v_q(m')+m v_q(t))>s v_q(t)\), the valuation on the right. These bounds also hold at \(e=1\) with \(P=L=1\), and equality is impossible since \(x>t\), \(x\) is odd, and \(\gcd(x,t)=1\).
+
+For negative \(s\) and \(e\ge2\), the exact positive expansion in \(V=x^m\), \(T=2^ht^m\) shows that exact equality would imply
+\[
+ y=\frac{C_{e-1}}{K2^{h(e-1)}}(x/t)^{m(e-1)+u}
+       \bigl(1+\epsilon_m\bigr),\qquad
+ 0<\epsilon_m\ll_{e,h}m^{e-1}(t/x)^m .
+\]
+As before, the logarithmic form in \(2,x/t\) and the rational coefficient is nonzero, has logarithm lower bound \(-O(\log^2 m)\) by Matveev, and cannot have this exponentially small upper bound. For \(e=2\) and prime \(m\) sufficiently large, equality would instead force \(x^u\mid m t^{m+u}\), impossible by coprimality and \(m\nmid x\). In both representative cases the magnitude of the nonzero integer multiple of \(p^e\) gives
+\[
+ \log_2 y\ \ge\ e\log_2 p-(e-1)m\log_2t
+ -\frac{\beta}{1+\beta}m\log_2 x-O_{e,x,t,A,h}(\log m).
+\]
+Indeed the last linear term is the upper bound for \(s\log_2x\) in the positive branch or \(u\log_2t\) in the negative branch; at \(t=1\) the former is absorbed by the logarithmic error. Now \(N=m\log_2y+hs\) gives the stated cutoff.
+
+As an unrelated moving-quotient variation, let \(h=1\), \(t\ge2\), \(x\ge t^m\) and \(1\le A\le x^H\), with fixed \(H\ge0\). Keep the same coprimality conditions on \(m,A,p-1\). For the cutoff choose a positive remainder at most \(e+\lceil eH+\log_x(C_e K)\rceil\) (an \(O_{e,H}(1)\) threshold), so that the negative branch satisfies \(x^u|P(p)|/p^e\ll_e Kx^{eH-\text{(raw positive remainder)}}<1/2\); the positive branch is small by \(p\ge x^{m-H}\). The exact negative equality yields \(x\le tK^{1/u}\) by the local-exponent comparison in Section 2, impossible for large \(m\). Thus \(N\ge(em-O_{e,H}(1))\log_2p\), uniformly. The explicit cyclotomic families above are instances with \(H=1\) up to an immaterial fixed factor.
