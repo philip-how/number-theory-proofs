@@ -68,3 +68,20 @@ Indeed the necessary marker is \(A_1D_l+C4^{4l}\), with \(A_1=4a^2c^4,C=1\) at t
  E=4c_E C\,2^{v_2(k!)}U4^{4l}-A_1 V(4\sigma+d b_E),
 \]
 where \(b_E=(c_E k!+\sigma)/p\). An odd prime \(t\equiv1\bmod4\) in \((\max(l,k/4),4l-3]\) has fourth power in \(D_l\) but not in \(k!\). Thus \(E\ne0\) by reduction modulo \(V\). Comparing valuations with \((4l)!\) gives \(Vk!\le M\exp(O(l))\) for \(M=\max(k!,D_l)\). Use \(A_1\ll N^{2/3}\) and \(D_l\gg N^{1/3}\) to deduce \(N\ll|E|\ll M N^{-1/3+o(1)}(1+|d|)\), and hence the stated row gap. This conditional shape of the prime's Gaussian trace is used only to specify the window, not as a claim about how many such primes occur.
+
+## Joint endpoint and midpoint avoidance with explicit constants
+
+Here the contacts are already excluded modulo \(p\), not just modulo \(p^2\). For both shifts \(n!\pm1\) simultaneously, a positive lower relative proportion of prime rows \(n\) have no divisor \(p>n\) in either window
+\[
+ p-n\le A\sqrt{n/\log n},\qquad
+ |p-2n-1|\le C\sqrt{n/\log n}
+\]
+whenever \(A^2+C^2<4\). For one fixed sign on prime rows the weaker restriction \(A^2/8+C^2/4<1\) suffices. On even rows and for either **one fixed sign**, the same positive relative proportion holds with \(\sqrt n\) in both windows whenever \(A^2+C^2<4\). These are actual exclusions of isolated witnesses in two short corridors only.
+
+For \(n\le X\), discard \(n<X/\log X\), at negligible relative cost in both populations. Then all counted primes have \(\log p\ge(1-o(1))\log X\). For the endpoint put \(k=p-n-1\). Wilson reflection makes \(p\) divide one of \(k!-1,k!+1\); for a prescribed sign and parity of \(k\), only one marker is needed. Prime rows give odd \(k\) and even rows even \(k\). Each nonzero marker has log size at most \((1/2+o(1))k\log X\) in the stated range. Since the sum of one parity of \(k\le B\) is \((1+o(1))B^2/4\), the endpoint cost on prime rows is at most \(A^2/8+o(1)\) relative for one sign and \(A^2/4+o(1)\) for both. The even-row one-sign cost is \(A^2/4+o(1)\) after normalizing by \(X/2\). A zero marker can occur only at \(k=0,1\): the even population then requires \(n+1\) prime, and the prime population requires the twin-prime pair \(n,n+2\). Both have negligible relative count, the latter by the elementary upper-bound sieve.
+
+At the midpoint let \(m=(p-1)/2\), \(h=|n-m|>0\), and \(O_h=\prod_{j=1}^h(2j-1)\). The midpoint factorial square identity and multiplication by the \(h\) nearby factors give the necessary marker
+\[
+ p\mid O_h^2-(-1)^{m+1}4^h
+\]
+for both reflected rows. Parity of \(n\) fixes \((-1)^{m+1}\) for each \(h\), and the marker is nonzero. It has log size at most \((1+o(1))h\log X\) for \(h\le B=(C/2)\sqrt{X/\log X}\) or \(B=(C/2)\sqrt X\), respectively. On prime rows each prime counted against the marker can give at most two rows \(m\pm h\); their combined bound is \((1+o(1))B^2\), or relative \(C^2/4+o(1)\). On even rows reflection flips the sign of the contact because \(n!(p-1-n)!\equiv(-1)^{n+1}\bmod p\). Thus for a fixed sign at most one of the two even rows is counted. The bound is \((1+o(1))B^2/2\), again relative \(C^2/4+o(1)\) after normalization. The center \(h=0\) cannot hit either shift on even rows, since \(m!^2\equiv-1\bmod p\); for prime rows the required pair \(n,2n+1\) has negligible count by the same upper-bound sieve. Adding the two costs proves the assertions.
