@@ -91,4 +91,18 @@ There is a useful contrast with the minus sign. For \(2^r-3\) the all-depth mark
 
 The same all-depth counting argument for the gcd of \(J\ge2\) distinct rows gives the exact limiting mean \(\sum \log p/\varphi(T_{p,k})^J\) over supported reduced classes. Its logarithmic moments converge for \(0<\alpha<2J-2\): use the \(J\)-th power of the progression count in the high-period estimate, and bound the low-period part by the first pair's lag as above.
 
+## Collapsing the depth series at each prime
+
+For \(2^r+3\), set \(d=\operatorname{ord}_p(2)\), \(\kappa=v_p(2^{p-1}-1)\), and \(\lambda=v_p(3^{p-1}-1)\). Omit the primes where the tame class does not exist or is not reduced. For \(J\ge2\), the contribution of this prime to the mean log gcd of \(J\) distinct prime rows is exactly
+\[
+ \frac{\log p}{\varphi(d)^J}
+ \left[
+   \min(\kappa,\lambda)
+   +\frac{\mathbf 1_{\kappa=\lambda}}{(p-1)^J(1-p^{-J})}
+ \right].
+\]
+Indeed on a tame hit, raising the two congruent units \(2^r\) and \(-3\) to the \((p-1)\)-st power preserves the valuation of their difference. For prime \(r\ne p\), the two principal-unit deviations then have valuations \(\kappa\) and \(\lambda\), so unequal depths give exactly the minimum. At equal depths the first higher digit imposes a unique nonzero residue for \(r\bmod p\); all subsequent lifts exist by the unit order growth from that depth. The periods at depths beyond \(\kappa\) are \(dp,dp^2,\ldots\), with reduced classes. Summing their contributions gives the geometric term.
+
+For example the terms at \(p=5,7,11\) alone give pair mean at least \(409\log(5)/1536+1777\log(7)/3456+\log(11)/16>1.07\).
+
 No assertion here concerns squarefreeness of an individual \(2^r+3\) or \(2^r-3\) value.
