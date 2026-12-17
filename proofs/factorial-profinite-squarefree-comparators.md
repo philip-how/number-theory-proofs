@@ -94,3 +94,19 @@ $$
 O\!\left(n\frac{L}{MP}+n\sqrt x\right)=o(L/M),
 $$
 since $M\le x^{\eta/2}$ and $n/P\to0$. The remaining candidates realize the whole pattern.
+
+## Completely multiplicative comparators changing just one base prime
+
+The opposite behaviors are possible even when the modification comes from a completely multiplicative map on the integers that fixes **every integer coprime to one prescribed prime** \(\ell\) exactly. Namely, for a profinite unit \(U=(U_p)_p\), with \(U_p\in1+p\mathbb Z_p\), define
+\[
+ \rho(k)=k\,U^{v_\ell(k)},\qquad F_n=\rho(n!).
+\]
+This map preserves every first prime digit of every integer, preserves all prime valuations of \(n!\), and satisfies \(F_n\equiv n!\bmod p^j\) whenever \(v_p(n!)\ge j-1\). In particular the actual second digits at all \(n\ge p\) are preserved. Choosing \(\ell\) arbitrarily large also fixes the initial factorials \(n<\ell\) exactly. The recurrence for this comparator is \(F_{n+1}=\rho(n+1)F_n\), rather than the unmodified multiplier \(n+1\); the unmodified recurrence with \(F_0=1\) would leave no freedom.
+
+At an ordinary incidence with \(p>n\ge\ell\), we have \(1\le d=v_\ell(n!)<p\). Writing \(U_p=1+p\lambda_p\bmod p^2\) shows that \(F_n+c\equiv0\bmod p^2\) forbids or prescribes just one value of \(\lambda_p\), since the changing term is \(p d n!\lambda_p\) with \(dn!\) a unit modulo \(p\). The short-gap bound from Section 4 therefore permits one deterministic choice of \(U\) avoiding every active fixed shift of size below a sufficiently small constant times \(p^{1/3}\) at each large prime. Exactly as there, for this choice every fixed \(j\)-free shift is eventually \(j\)-free, simultaneously for all \(j\ge2\).
+
+For the opposite choice use the distinct-prime matching of Section 3, ignoring the finitely many initial rows below \(\ell\). For each matched labelled pair \((n,c)\), prescribe in advance any exact depth \(j(n,c)\ge2\). At its assigned \(p>n\) choose
+\[
+ U_p^{\,v_\ell(n!)}\equiv -c/(n!) \pmod {p^{j(n,c)}} .
+\]
+This is possible because the target is 1 modulo \(p\), and raising to an exponent prime to \(p\) is an automorphism of the principal units at each finite depth. Of its possible next digits exactly one would raise the depth past \(j(n,c)\); choose any other. The matched primes are distinct, so these prescriptions coexist, yielding all the assigned exact depths on the common density-one set of retained rows for the growing menu. In both constructions only the image of the single prime \(\ell\) is modified. The comparison still concerns profinite lifts, not the true factorials.
