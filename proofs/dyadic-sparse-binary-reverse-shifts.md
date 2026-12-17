@@ -319,3 +319,11 @@ verify(7,420,[421,211,61,29,13,11],[(47,8),(18,5)],
 ## A limitation for prime exponent rows
 
 For any fixed finite set of ordinary primes and any fixed binary shape \(c_0>0\), there is a shift \(c=2^u c_0\) of the same binary weight such that the square of no tested prime divides \(2^n+c\) at sufficiently large **prime** exponents \(n\). For each prime \(p\) that passes the first-power test, write \(r_p\) for the unique square-owner class modulo \(p\operatorname{ord}_p(2)\). Choose a common nonnegative \(u\equiv-r_p\bmod p\) by the Chinese remainder theorem. For \(n\ge u\), a square owner for \(2^n+2^u c_0\) then forces \(n\equiv u+r_p\equiv0\bmod p\), so a prime \(n\) can only equal \(p\). Primes that fail the original test still fail. A fixed finite screen can therefore certify recurrence on integer rows while missing every sufficiently large prime row for some shifts of the same weight.
+
+## Binary weight versus the order's 2-adic depth
+
+The four-digit obstruction above generalizes. Fix \(k\ge1\) and any finite list of odd primes with \(v_2(\operatorname{ord}_p(2))\le k\). Let \(O\) be the least common multiple of the odd parts of these orders. Choose positive exponents \(A_i\), \(0\le i<k\), that are multiples of \(O\), satisfy \(v_2(A_i)=i\), and are superincreasing: \(A_i>\sum_{j<i}A_j\). The product
+\[
+                 c=\prod_{i=0}^{k-1}(1+2^{A_i})
+\]
+has exactly \(2^k\) binary digits equal to one, because all subset sums of the \(A_i\) are distinct. For a tested order of 2-adic depth \(e>0\), the factor with \(i=e-1\) vanishes modulo \(p\). For odd order, \(c\equiv2^k\bmod p\), so the negative of \(c\) does not lie in that odd-order subgroup. All these primes therefore fail even first-power incidence. In particular, every finite screen covering all shifts of weight at most \(2^k\) must use a prime whose base-2 order has 2-adic depth at least \(k+1\).
