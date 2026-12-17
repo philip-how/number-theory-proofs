@@ -65,3 +65,8 @@ Use the interval width \(W=\lfloor n^{1-\delta}/K\rfloor\). It still gives \(H\g
 Now \(q^{2mK}\mid n!\) because \(K\le n^\theta=o(\sqrt n)\). The smaller width guarantees \((A/b^m)^K=1+O(n^{-\delta})\); the congruence modulo \(M\) persists. All valuation changes are multiples of \(K\), and their total weighted cost is \(O(K\log n)\), rather than the \(O(\log n)\) obtained for \(K=1\).
 
 For a concrete consequence, \(K=2\) leaves the parity kernel of the perturbed integer exactly the same as that of \(n!\). If a selected \(p\) is already a tame contact \(p\mid n!+c\), one can nevertheless choose either \(p^2\mid N+c\) or \(v_p(N+c)=1\), without altering that parity kernel, the specified small-prime data, or the relative height bound. This identifies a limitation of these data for predicting square contacts, not a bound on actual factorial square contacts.
+
+
+## Blockwise recurrence
+
+The chosen rational multiplier can be held fixed on a whole block \(n\le m<2n\): put \(N_m=m!(N/n!)\). Its denominator divides \(n!\), all its factors are at most \(n\), and \(N_{m+1}=(m+1)N_m\) holds inside the block. The relative precision is \(O(m^{-\delta})\), and the same small-prime normalized data remain unchanged. If all target primes exceed \(2n\), one may prescribe the residue at any one row \(m\) in the block instead of its first row, by dividing the target by the unit \(m!/n!\) before the construction. Taking independent multipliers on dyadic blocks gives comparator sequences that obey the factorial recurrence between block boundaries and differ on designated square contacts. It does not yield independent arbitrary assignments at multiple rows of the same block, where the recurrence imposes compatibility, nor does it say other prime squares are absent.
