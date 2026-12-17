@@ -34,3 +34,10 @@ Let \(\delta_W\) be the log density of avoiding the specified Wieferich moduli a
  \delta\,\delta_W\ \le\ \delta_{\rm all}\ \le\ \delta_W .
 \]
 So positivity of the logarithmic density in any such family is exactly the positivity question for the actual Wieferich cover. This does not say that zero logarithmic density excludes infinitely many sparse squarefree values. In particular it does not prove that any specified fixed-shift family has infinitely many squarefree terms.
+
+
+## Arithmetic progressions and prime multipliers
+
+The same result is local in the following sense. In any prescribed progression of odd multipliers \(m\equiv u\bmod B\), \(B\) odd, the ordinary-clean set has positive relative natural density unless an ordinary forbidden modulus divides \(\gcd(u,B)\), in which case the whole progression is obstructed. Indeed the odd valuations at primes dividing \(B\) are fixed when \(v_q(u)<v_q(B)\); otherwise they are independent geometric variables conditioned on \(V_q\ge v_q(B)\). Outside \(B\) they are unchanged. A forbidden modulus \(h\) has divisibility probability \(0\) if \(\gcd(B,h)\nmid u\), and otherwise \(\gcd(B,h)/h\), never \(1\) under the stated condition. These probabilities are summable by (1). Correlation and the same elementary tail transfer give the positive natural density. In particular, a progression that requires \(m\) to be coprime to every odd prime up to \(Y\) retains relative density \(1-O(Y^{-1/2})\): moduli involving one of those primes are impossible, and all other moduli have their original divisibility probabilities.
+
+If the odd multiplier \(m\) itself is prime, any ordinary obstruction must have \(p=m\) and \(d_p=1\). The estimate in the proof of (1) with \(D=1\) counts at most \(O_A(\sqrt P/\log P)\) such primes in \((P,2P]\), and hence \(O_A(\sqrt X/\log(2X))\) up to \(X\). Almost every prime multiplier therefore avoids all ordinary squares even when requiring both signs and all dyadic levels simultaneously. This conclusion again leaves the actual Wieferich cover untouched.
