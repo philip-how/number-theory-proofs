@@ -45,3 +45,16 @@ The [independently checked abc input](https://math.mit.edu/~drew/abc/) makes the
 uniformly in the lag, with no shared-depth requirement. This is a lower bound on the cofactor-ratio denominator. It should not be read as a new metric improvement over rational spacing **under abc**: abc also confines the true high-power divisors, and elementary rational spacing can then be stronger on the nonzero branch. The earlier exceptional-set and simultaneous arithmetic tests do not use abc.
 
 All the conclusions require postulated paired witnesses and specified comparisons. They do not exclude generic singleton squares or prove fixed-shift squarefree infinitude.
+
+## The factorial counterpart of the cofactor obstruction
+
+The same normalized comparison works for \(M=n!+s,\ L=m!+t\), \(m\ge n\), using \(z=Q^F/(P^E(m!/n!))\). The nonzero branch gives \(|z-a/b|\gg P^E/(n!b)\) in a fixed compact ratio interval and with \(b\le c P^E\). In the exact branch \(bA=aB\) as before. For fixed shifts and sufficiently large distinct labels,
+\[
+               \gcd(M,L)\mid t-s(m!/n!),\qquad
+               \log\gcd(M,L)\le\min\{\log n!,\log(m!/n!)\}+O_{s,t}(1).
+\]
+The divisor on the right is nonzero except for the identical label. The checked abc estimate gives later exact-once prime log mass \((1-o(1))\log m!\), since the factorial has \(\log\operatorname{rad}(m!)=O(m)=o(\log m!)\) and the shift is fixed. After deleting primes in \(M\), the remaining mass is at least
+\[
+          \max\{\log n!,\log(m!/n!)\}-o(\log m!)\ \ge\ (1-o(1))\log n!.
+\]
+Every such prime must divide \(b\) on the exact branch. Thus \(b\ge(n!)^{1-o(1)}\) uniformly in the later lag. Again the main conclusion under abc is the exact denominator obstruction, not a claim to improve trivial rational spacing in every metric range.
