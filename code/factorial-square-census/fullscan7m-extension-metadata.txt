@@ -1,0 +1,6 @@
+Extension of the full physical-index arithmetic census through prime 7,000,000, all 2<=n<p and c=1,...,20, same compiler arithmetic and audit checks, 3 OpenMP threads for these extension chunks. Full domain: 476,648 primes p, 1,607,060,471,875 exact modular steps, 49 positive-shift triples (36 with squarefree c), and the same only seven historical c1 pairs. Measured chunks beyond prior 5m:
+[5000001,5500000] 61.698 seconds (169505049689 steps,32287 primes)
+[5500001,6000000] 66.322 seconds (184289095785 steps,32049 primes)
+[6000001,6500000] 71.552 seconds (199408833034 steps,31908 primes)
+[6500001,7000000] 76.773 seconds (215261497285 steps,31891 primes)
+Extension total 276.345 seconds and prior total 238.772 seconds; full sum 515.117 seconds of separate chunk wall times. The sole new triple beyond 5m is p=6075071, n=1112734, c=7, independently verified by Python direct multiplication modulo p² and p³ (exact depth 2), prime by trial division. This is the third witness with p>25000 for c7 (and the fourth p overall for c7 when p3 and n2 are included); it does not imply recurrence. Scope n=0,1 or n>=p is in README and original metadata.
