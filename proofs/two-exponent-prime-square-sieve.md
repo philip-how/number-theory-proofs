@@ -145,3 +145,32 @@ For a fixed non-common-Wieferich \(p\), the exact excluded density for the top l
 if \(t\) is even. Write \(s=2d\). After extracting \(d=\gcd(n,j)\), the reduced exponent pair must be coprime and its ratio must have exact order \(s\mid t\) modulo \(p^2\). Conversely if it has exact order \(s\mid t\), reduction preserves that order because the kernel is a \(p\)-group and \(p\nmid s\); only the \(s\)-th cyclotomic factor can vanish modulo \(p\) among the factors of \(u^s-v^s\), so it takes the full square valuation. There are \(\varphi(s)\) eligible group targets. For a given target use the same CRT calculation as in §2, applied to reduced coprime vectors. For a prime \(\ell^e\Vert t\), the correction factor is \(\ell/(\ell+1)\) if \(v_\ell(s)<e\), and \(\ell^2/(\ell^2-1)\) if \(v_\ell(s)=e\): the line modulo \(\ell\) is homogeneous in the first case and affine away from zero in the second. The separate prime \(p\) factors into \(1/(p+1)\). Scaling the vectors back by \(d=s/2\) multiplies density by \(4/s^2\). For each \(\ell\), the sum of the correction factors with weights \(\varphi(\ell^a)/\ell^{2a}\), \(0\le a\le e\), is exactly one by the geometric series. At 2 omit \(a=0\) since \(s\) is even; this leaves \(1/3\). Multiplying yields the displayed density.
 
 The third census accumulator gives the upper relative weight \(0.121502610264\) through \(10^6\); adding the tail gives local surviving density \(1-(6/\pi^2)(0.121502610264+(4/3)\,0.003660344)>0.92316\). Subtracting the singleton capacity \(7C/16\) at \(Y=CX^2\log X\) gives the two sharper cutoffs above.
+
+## Repeated prime-power log mass at small lifted rank
+
+This extension uses the [independently kernel-checked effective rational abc bound](https://math.mit.edu/~drew/abc/#effectiveabc) and applies to actual prime powers dividing at least one term \(2^n+3\). For \(p\ne2,3\), call a layer \((p,j)\) supporting if \(p^j\mid2^n+3\) for some positive \(n\), and put \(T_{p,j}=\operatorname{ord}_{p^j}(2)\). Then for large \(D\),
+\[
+ \sum_{\substack{j\ge2,\ (p,j)\ \mathrm{supporting}\\ T_{p,j}\le D}}\log p
+ \ll \frac{D^{3/2}}{\log\log\log D}.
+\]
+Without this effective abc input the argument also gives the bound \(O(D^{3/2})\).
+
+For an actual supporting row \(n\), the lattice of pairs \(x\equiv ny\bmod T_{p,j}\) has determinant \(T_{p,j}\). On it \(2^x=(-3)^y\bmod p^j\), so \(p^j\) divides the nonzero integer
+\[
+ N(x,y)=2^{x^+}3^{y^-}-(-1)^y2^{x^-}3^{y^+}
+ \qquad ((x,y)\ne(0,0)).
+\]
+The two monomials are coprime; nonvanishing follows from unique factorization. With \(U=x\log2,\ V=y\log3\), the larger monomial has logarithm \(\max(|U|,|V|,|U-V|)\). The hexagon where that maximum is at most \(R\) has area \(3R^2/(\log2\log3)\) in the original coordinates. Minkowski supplies a relation for each layer with \(R\le\sqrt{4D\log2\log3/3}+1\). There are \(O(D)\) integer pairs in this fixed hexagon.
+
+For each such pair, the two monomials and \(|N|\) form a primitive abc triple whose largest term \(C\) satisfies \(\log C\le R+\log2\). The radicals of the monomials together divide six, so
+\[
+ \log C-\log\operatorname{rad}(A B |N|)
+ \ge \log|N|-\log\operatorname{rad}(|N|)-\log6 ,
+\]
+where \(A,B\) denote the monomials. The effective bound gives \(\log C-\log\operatorname{rad}(A B |N|)\ll \log C/\log_3(\log C)\) for sufficiently large \(C\), with \(\log_3 t=\log\log\log t\). This follows from the height threshold on \(\log C\) by taking \(\eta\) a sufficiently large absolute constant times \(1/\log_3(\log C)\); bounded \(C\) is harmless. Hence each pair carries repeated log mass \(\sum_{p}(v_p(N)-1)_+\log p\ll\sqrt D/\log_3 D\). For each prime with a supporting level \(j\ge2\) through order \(D\), charge all its levels to one pair from its highest such level. The \(j-1\) copies of \(\log p\) fit in that pair's repeated mass. Summing over the \(O(D)\) pairs gives the estimate.
+
+The same argument yields the individual restriction \((j-1)\log p\ll\sqrt{T_{p,j}}/\log_3 T_{p,j}\) for large \(T_{p,j}\). At an actual \(n\) one can replace the Minkowski height by any smaller known relation height. For example, for \(k\ge1\) take \(y\) nearest to \(kT_{p,j}/n\) and \(x=ny-kT_{p,j}\). Its height is at most
+\[
+ n\|kT_{p,j}/n\|\log2+(kT_{p,j}/n+1/2)\log3 ,
+\]
+where \(\|\cdot\|\) is distance to the nearest integer. Thus a lifted order close to a multiple of the actual exponent yields a stronger bound when this expression beats the Minkowski height. These restrictions do not exclude isolated witnesses of unrestricted order.
