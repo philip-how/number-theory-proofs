@@ -6,9 +6,9 @@
 \]
 where \(p\) is prime. Then the proportion of rows with at least one \(p^e\mid n!+c\) in the window has limsup at most
 \[
-\min\left\{1,\left(\frac{5C}{(48e)^{1/4}}\right)^{4/5}\right\}.
+\min\left\{1,\left(\frac{5C}{(96e)^{1/4}}\right)^{4/5}\right\}.
 \]
-In particular there is a positive proportion of clear rows whenever \(C<(48e)^{1/4}/5\), independently of the specified curve. For \(e=1\) the threshold is about \(0.526\); for actual squares \(e=2\) it is about \(0.626\). The result is only about the chosen corridor.
+In particular there is a positive proportion of clear rows whenever \(C<(96e)^{1/4}/5\), independently of the specified curve. For \(e=1\) the threshold is about \(0.626\); for actual squares \(e=2\) it is about \(0.744\). The result is only about the chosen corridor.
 
 ## Full proof
 
@@ -35,21 +35,21 @@ Schur's simple argument shows every \(A_h\) irreducible: two nonconstant monic i
 
 For fixed \(p,h,k\), if there are \(r\) starts then they are distinct modulo \(p\) because \(0\le n<p\). Evaluation at these \(r\) points has a Vandermonde minor invertible modulo \(p\), hence also modulo \(p^e\), and its \(r\) rows can be extended to an invertible matrix modulo \(p^e\). In the Sylvester linear map \((U,V)\mapsto U A_h+V A_k(T+h)\) with degree bounds \(k,h\), these \(r\) evaluation rows annihilate the image modulo \(p^e\). Lift the extended matrix to integers; its determinant is coprime to \(p\). Its product with the Sylvester matrix has \(r\) rows divisible by \(p^e\), proving \(er\le v_p(R_{h,k})\). Summing over eligible \(p\) bounds their collective starts by \(\log |R_{h,k}|/(e(\log X+O(1)))\).
 
-When \(h+k\le D\), Hadamard gives
+For \(h+k\le D\), the root product gives
 \[
-\log |R_{h,k}|\le 2hk\log(D+1)+(h+k)\log 2.
+\log |R_{h,k}|\le hk\log(D+1).
 \]
-Indeed the coefficient 1-norms of the two rows' polynomials are at most \(2(D+1)^h\) and \(2(D+1)^k\), used \(k\) and \(h\) times respectively. Now \(\sum_{h,k\ge1,\ h+k\le D}hk=D^4/24+O(D^3)\) (the sum for \(h+k=s\) is \((s^3-s)/6\)). Let \(F(D)\) be the number of sliding triples of span at most \(D\). For fixed \(t>0\) and \(T=tX^{1/4}\) we obtain uniformly for \(1\le D\le T\),
+Indeed a root of \(A_h\) lies within distance one of some \(-j\), because its product of distances to \(-1,\ldots,-h\) has modulus one. Roots of \(A_k(T+h)\) are similarly within distance one of some \(-h-j\). Every cross distance is at most \(h+k+1\), proving the bound for the monic resultant. Now \(\sum_{h,k\ge1,\ h+k\le D}hk=D^4/24+O(D^3)\) (the sum for \(h+k=s\) is \((s^3-s)/6\)). Let \(F(D)\) be the number of sliding triples of span at most \(D\). For fixed \(t>0\) and \(T=tX^{1/4}\) we obtain uniformly for \(1\le D\le T\),
 \[
-F(D)\le \left(\frac1{48e}+o(1)\right)D^4+O_e(D^3).
+F(D)\le \left(\frac1{96e}+o(1)\right)D^4+O_e(D^3).
 \]
 Here \(\log(D+1)\le\log(T+1)=(1/4+o(1))\log X\).
 
 Finally \(1\le\ell/T+(1-\ell/T)_+\) for each span \(\ell\), and summing the second term is \(T^{-1}\int_0^T F(D)\,dD\). Consequently the count of triples, divided by \(X\), is at most
 \[
-4C/t+t^4/(240e)+o(1).
+4C/t+t^4/(480e)+o(1).
 \]
-The omitted leftovers are \(o(X)\). Minimize with \(t^5=240eC\); the minimum equals \((5C/(48e)^{1/4})^{4/5}\). The owner row count is bounded by incidences, proving the theorem.
+The omitted leftovers are \(o(X)\). Minimize with \(t^5=480eC\); the minimum equals \((5C/(96e)^{1/4})^{4/5}\). The owner row count is bounded by incidences, proving the theorem.
 
 This sharpens the [earlier little-oh-width result](factorial-moving-corridor-prime-incidences.md) to an explicit universal positive-density aperture. The count bound is not asserted to have an optimal constant for actual factorials.
 
@@ -72,7 +72,7 @@ Gap one cannot occur since it would require \(n+1\equiv1\bmod p\) for \(1\le n<p
 The same argument retains a nonnegligible leftover term instead of discarding it. In the general curve theorem replace \(X\phi(n/X)\) by \(B_X X\phi(n/X)\), where \(B_X\to\infty\), \(B_X/\log X\to\gamma<\infty\), \(\phi>0\), and \(\phi'>0\). For \(w=C X^{1/4}\log X\), the limsup proportion is at most
 \[
 \min\left\{1,\ 2\gamma\big(\phi(2)-\phi(1)\big)+
-\left(\frac{5C}{(48e)^{1/4}}\right)^{4/5}\right\}.
+\left(\frac{5C}{(96e)^{1/4}}\right)^{4/5}\right\}.
 \]
 Indeed prime count over the curve range is \((\gamma(\phi(2)-\phi(1))+o(1))X\). Its scaled PNT is valid at \(B_XX\), with \(\log(B_XX)\sim\log X\). The fiber span bound is divided by \(B_X\), exactly canceling the increased prime measure in the weighted total; edge contribution \(O(w(w+1)/B_X)\) is still negligible. Resultant denominators are again \(\log X+o(\log X)\). Thus only the two leftovers per prime change.
 
