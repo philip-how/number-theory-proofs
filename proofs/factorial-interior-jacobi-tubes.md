@@ -2,7 +2,7 @@
 
 *AI-assisted proof note. This rules out a sparse part of the prime range on almost all rows, not all square divisors of a fixed shift.*
 
-Fix nonzero integer c. For (h,d) in {(1,4),(3,4),(1,3),(2,3),(1,6),(5,6)}, count pairs X≤n<2X, p prime, p≡1 mod d, |n−h(p−1)/d|≤H≤X/10, p|n!+c. The count is O_c(√X[(H+1)+(H+1)^2 log(2+H)/log X]). This counts even ordinary owners, hence true square owners, unconditionally. It gives density zero at H=o(X^1/4) and a power saving at H≤X^(1/4−ε), the latter sufficient even among prime physical rows. This does not cover other p residue classes, most other intermediate p, or solve a fixed shift.
+Fix nonzero integer c. For (h,d) in {(1,4),(3,4),(1,3),(2,3),(1,6),(5,6)}, count pairs X≤n<2X, p prime, p≡1 mod d, |n−h(p−1)/d|≤H≤X/10, p|n!+c. The count is O_c(√X[(H+1)+(H+1)^2 log(2+H)/log X]). This counts even ordinary owners, hence true square owners, unconditionally. It gives density zero at H=o(X^1/4) and a power saving at H≤X^(1/4−ε), the latter sufficient even among prime physical rows. This does not cover other p residue classes, most other intermediate p, or solve a fixed shift. For a general polynomial-shift bound at split primes, see [rational-anchor corridors](factorial-rational-anchor-corridors.md); the argument here uses a single trace or coordinate in these six bands and retains the logarithmic factor in the count.
 
 ## Shifts
 
@@ -37,7 +37,16 @@ Hence the selected expression is zero, so \(|b|=G^2/(2E^2)\). This sharply limit
 Thus for any fixed \(c\) only a finite list of explicit offsets and Gaussian traces can support owners in the two quartile windows. In the first quartile, the list is empty when \(|c|\notin\{1,2\}\).
 
 For the two thirds bands the same proof applies with \(\eta<1/6\), since \(|E^3U-G^3|\ll_c X^{1/2+3\eta+o(1)}\). The exact condition is \(U=G^3/E^3\).
-- First third \(n=(p-1)/3+t\). For \(t>0\), \(A/B=\prod_{j=1}^t(3j-1)/3^t\), which cannot make \(G^3/E^3=(A/(-cB))^3\) integral. For \(t=-u<0\), \(A/B=(-3)^u/\prod_{j=0}^{u-1}(3j+1)\), so \(u\ge2\) is impossible because the denominator is divisible by 4. The remaining possibilities are \(t=0, |c|=1\) or \(t=-1, |c|\in\{1,3\}\).
-- Second third \(n=2(p-1)/3+t\). At \(t>0\) the exact trace requires \(\prod_{j=1}^t(3j-2)\mid c\); at \(t<0\) it requires \(v_3(c)\ge u\). At \(t=0\) it simply forces \(U=(c/E_0)^3\) where \(E_0=\pm1\) is the Wilson sign in the expression for \(F\).
+- First third \(n=(p-1)/3+t\). For \(t>0\), \(A/B=\prod_{j=1}^t(3j-1)/3^t\), which cannot make \(G^3/E^3=(A/(-cB))^3\) integral. For \(t=-u<0\), \(A/B=(-3)^u/\prod_{j=0}^{u-1}(3j+1)\), so \(u\ge2\) is impossible because the denominator is divisible by 4. The remaining possibilities are \(t=0, |c|=1\) or \(t=-1, |c|=3\): the initially possible \(|c|=1\) at \(t=-1\) would give \(|U|=27\), but \(U^2\equiv4p\equiv1\bmod3\).
+- Second third \(n=2(p-1)/3+t\). At \(t>0\) the exact trace would be divisible by 3, impossible. At \(t<0\) it requires \(v_3(c)=u\): a smaller valuation makes the required trace nonintegral and a larger one makes it divisible by 3. At \(t=0\) it requires \(3\nmid c\) and forces \(U=(c/E_0)^3\) where \(E_0=\pm1\) is the Wilson sign in the expression for \(F\).
 
 These are necessary conditions, not assertions that any of the exceptional Gaussian or Eisenstein prime families actually attain the factorial residue.
+
+On **prime physical rows**, the first-quartile exception \(|c|=2,t=-1\) cannot persist: \(|b|=2\) implies \(n=(p-5)/4=(a^2-1)/4\), composite for \(|a|>3\). At the first third, \(t=0,|c|=1\) gives \(|U|=1\), hence \(n=(b^2-1)/4\) in the Eisenstein norm representation and again composite for \(|b|>3\).
+
+At the remaining first-quartile fixed-offset exceptions, the [existing general square gate](factorial-jacobi-anchor-square-gates.md) specializes to a simple criterion. For \(m=(p-1)/4\), \(n=m-1\), \(|c|\in\{1,2\}\), \(|b|=8/c^2\), **conditional on actual first-power contact**, the square contact holds exactly when
+\[
+ W_p+3q_p(2)\equiv4+c^4/128\bmod p.
+\]
+Indeed write \(F=m!\), \(f_0=c/4\). The [Chowla–Dwork–Evans congruence](https://mathweb.ucsd.edu/~revans/ChowlaDwork.pdf) gives
+\(\binom{2m}{m}^2\equiv(1+pq_p(2))(4a^2-2p)\bmod p^2\), and Wilson reflection gives \(((2m)!)^2\equiv-1+p(W_p+2q_p(2))\). Dividing and using \(a^2+b^2=p\) and \(f_0^4=1/(4b^2)\) gives \(F^4\equiv f_0^4[1+p(2 f_0^4-W_p-3q_p(2))]\bmod p^2\). At a square contact \(F\equiv f_0(1-p)\bmod p^2\), since \(F=m(m-1)!\). The fourth-power map is injective on the given residue class modulo \(p\) when lifting to \(p^2\), giving the equivalence. Nonvanishing of this Wilson–Fermat combination has not been established.
