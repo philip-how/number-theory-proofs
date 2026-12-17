@@ -47,3 +47,20 @@ The \(k=1\) case is interpreted as one empty product. The upper bound for small-
 This tail converges. For fixed \(k\) the summands are bounded by \(O_k((1+\log d_p)^{k-1}\log\log(3d_p)/(p d_p))\); using \(d_p\gg\log p\) and eventual decrease of the quotient in \(d_p\) gives a summable \((\log\log p)^{O_k(1)}/(p\log p)\) over primes.
 
 The larger-prime angular error remains \(O_k(XJ/\log^2X)\). Its singleton term is \(\pi(2AX(\log\log(2X))^{k-1})\), of the same scale as the row count. Landau's fixed-almost-prime asymptotic gives \((1+o(1))X(\log\log X)^{k-1}/((k-1)!\log X)\) rows in \([X,2X]\); omitting prime factors \(\le K\) changes only a lower-order term. Choose \(K\) large and then \(m\) sufficiently large against the singleton term. The same counting and pigeonhole step proves the conclusion. This still does not handle the large-square tail for any single fixed shift.
+
+
+## An explicit cutoff for the single fixed shift \(+3\)
+
+Fix \(k\ge1\). Among integers with \(\Omega(n)=k\), the lower relative density of those for which no ordinary prime square \(p^2\) divides \(2^n+3\) for
+\[
+ p\le \frac{27}{10(k-1)!}\,n(\log\log n)^{k-1}
+\]
+is greater than \(1\%\). Here ordinary means that \(p\) is not Wieferich to base 2, i.e. \(2^{p-1}\not\equiv1\bmod p^2\). The omitted nonordinary square factors and larger ordinary squares remain unrestricted by this bound. No unrestricted squarefree statement follows.
+
+Use the finite local survival bound \(\rho>0.79239\) for unit classes and the candidate prime density bound \(\kappa<0.288858\) established in [the fixed-shift prime-exponent sieve, Sections 2–3](ordinary-square-sieve-prime-exponents.md). For any fixed modulus, \(\Omega(n)=k\) rows are asymptotically uniform on unit classes. One can see this directly on a proportional interval \([\eta X,X]\): up to a lower-order error, all but the largest prime factor are at most \(X^{1/(2k)}\); the excluded cases have two large factors and their count is bounded by the preceding largest-prime sum with one reciprocal prime sum restricted to \([X^{1/(2k)},X]\), which is \(O_k(1)\) instead of \(O(\log\log X)\). Nonunit classes involve one of finitely many prime factors and are lower order, by Landau's asymptotic with \(k-1\) factors (or trivial for \(k=1\)). The fixed-modulus prime number theorem in progressions now gives the same main count for each unit class of the largest prime, with uniform relative error since the relevant endpoints are \(\gg_\eta X^{1/2}\). Each admissible cofactor is invertible and permutes those classes.
+
+Thus the finite density bound \(\rho\) applies unchanged for any fixed finite cutoff on these exponent rows. For medium ordinary primes through \(X^{1/(4k)}\), the previous convergent-tail almost-prime estimate lets us pass from any finite cutoff to the growing one with arbitrarily small additional loss, just as on prime rows.
+
+For larger ordinary primes, the \(X/(p d_p)\) part of the class count costs \(O_k(X/\log^2X)\), using \(d_p=|\langle2,-3\bmod p\rangle|\gg\log^2p\) at a hitting prime. For the \(+1\) part, only primes passing the finite Kummer membership tests defining \(\kappa\) need be counted. Indeed, if \(2^n=-3\bmod p\) and \(n\) is coprime to the fixed primes used in those tests, membership of 2 and \(-3\) in each tested power subgroup must agree: raising to \(n\) is invertible on the corresponding finite cyclic quotient. The excluded exponents that have one of those fixed prime factors are lower order. Coprimality with the whole of \(p-1\) is not needed.
+
+Let \(T=X(\log\log X)^{k-1}/((k-1)!\log X)\), take \(\eta=10^{-3}\), and use \(Y=2.7T\log X\) as the prime cutoff. Then \(\pi(Y)=(2.7+o(1))T\), and the lower bound on the good rows is \(((1-\eta)\rho-2.7\kappa-o(1))T>0.0116T\) for sufficiently large \(X\) (with strict room in the constants). The fixed block cutoff \(Y\) dominates the displayed moving cutoff for every row under consideration.
