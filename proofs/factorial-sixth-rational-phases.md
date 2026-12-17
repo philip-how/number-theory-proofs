@@ -107,3 +107,25 @@ Fix the squarefree kernel \(D\) of \(t\). Since \(b\) is a square, write \(bt=Dq
  g_0=4Q-\gamma t-\sqrt{216D}\,V
 \]
 have equal norm \(C=\gamma^2t^2-16b^2\ne0\). Both small forms are \(O(t^2/Q)\), and their conjugate denominators are \(8Q+2\gamma t-f_0\) and \(8Q-2\gamma t-g_0\). Their difference is \(O(t)\) in the range of interest, so \(f_0-g_0=O(t^3/Q^2)\). The four independent forms \(f_0,f_0-g_0,Q,t\) now have product \(O(t^6/Q^2)=O(t^5/p)\). If \(t\le p^{1/5-\eta}\), apply the Subspace Theorem to \((Q,t,U,V)\) of height \(\asymp Q\). The two nonsplit fields are distinct, since the radicands have ratio 27. The leading slopes of \(U/Q,V/Q\) belong to the respective distinct fields, and the same rational-relation argument forces \(t=0\), impossible. A split radicand instead gives \(Q\ll t^2\), hence \(t\gg p^{1/3}\). This proves the final claim without asserting anything about moving endpoint squareclasses.
+
+## The possible endpoint numerators form a sparse set
+
+Uniformly over the moving squareclasses, the number of positive integers \(t\le T\) that can occur at \(j=4bA\) in the even-sixth class, for the fixed shift \(c\) and offset \(s\), is
+\[
+ O_{c,s}\!\left(\frac{T}{(\log(2T))^\delta}\right),\quad
+ \delta=\frac12+\sum_{\epsilon=\pm1}
+ \left(1-\frac{1}{[\mathbb Q(\sqrt{\epsilon 2/\gamma},\sqrt{\epsilon 6/\gamma}):\mathbb Q]}\right).
+\]
+Here \(\gamma=\pm|v/u|^3\); the sum does not depend on the sign choice. In particular \(\delta\ge7/4\), and \(\delta=2\) at the exact anchor for \(c=\pm1\). This counts allowed **phase numerators**, not primes exhibiting a phase.
+
+To see this, fix one of the finitely many possible \(b\)'s. At an endpoint the two norm representations of \(C=\gamma^2t^2-16b^2\ne0\) are over \(\mathbb Q(\sqrt{8bt})\) and \(\mathbb Q(\sqrt{216bt})\), allowing the split case as well. Away from the fixed primes needed to clear denominators, if a prime \(\ell\) is inert in either norm field then its valuation in \(C\) must be even. If \(\gamma t\equiv\epsilon 4b\bmod\ell\), the two characters of the radicands become exactly those of \(\epsilon 2/\gamma,\epsilon 6/\gamma\). Whenever either is \(-1\), the \(\ell-1\) lifts of this root modulo \(\ell^2\) having valuation exactly one in \(C\) are forbidden. The two signed roots are distinct and nonzero. At the zero root, when \(\ell\equiv3\bmod4\), all \(\ell\) lifts are forbidden by \(w^2+d^2=tp\) and coprimality of \(w,d\).
+
+For \(\ell\) outside the fixed exceptions let \(r_\ell\) be the number of these forbidden classes modulo \(\ell^2\), and \(g_\ell=r_\ell/\ell^2\). Thus \(r_\ell\le3\ell\). The prime number theorem in fixed residue classes (equivalently Mertens' theorem in those classes) gives
+\[
+ \sum_{\ell\le z}g_\ell=\delta\log\log z+O_{c,s}(1).
+\]
+Indeed each pair of characters has simultaneous positive density the reciprocal of the corresponding field degree. The radicands have ratio 3, so each degree is 2 or 4. Degree 2 holds only when one of its radicands is already a rational square; this cannot happen for both signs, since the positive and negative radicands have opposite signs as real numbers. At \(c=\pm1,s=0\), the two degrees are both 4.
+
+For completeness, the Selberg upper-bound sieve here requires no level-of-distribution result. For squarefree \(d\), the intersection of the forbidden sets has \(r_d=\prod_{\ell\mid d}r_\ell\) classes modulo \(d^2\), so its count in \([1,T]\) is \(Tg_d+O(r_d)\), with \(g_d=\prod g_\ell\). Omit any primes with \(g_\ell=0\). Let \(h_d=\prod_{\ell\mid d}g_\ell/(1-g_\ell)\) and \(G(Z)=\sum_{d\le Z}h_d\), over squarefree \(d\) supported on eligible primes up to \(Z\). Squaring the usual Selberg divisor sum with \(\lambda_1=1\) gives the bound \(T/G(Z)+O(\sum_{d\le Z^2}3^{\omega(d)}r_d)\). In this normalization the quadratic main form diagonalizes as \(\sum_h h_h^{-1}(\sum_{d:h\mid d}\lambda_dg_d)^2\). Taking the inner sums to be \(\mu(h)h_h/G(Z)\) attains \(1/G(Z)\); by Möbius inversion \(|\lambda_d|\le1\), using \(\sum_{k\mid d}h_k=\prod_{\ell\mid d}(1-g_\ell)^{-1}\). This also gives the stated error by grouping pairs of weights by their least common multiple.
+
+To lower-bound \(G(Z)\), restrict to primes \(\ell\le Z^\theta\) for a small fixed \(\theta>0\). The unrestricted product of their local \(h\)-weights has size \(\asymp(\log Z)^\delta\). Under its normalized weights, \(\log d\) has expectation \(\sum_{\ell\le Z^\theta}g_\ell\log\ell\le C\theta\log Z\), so at least half the weight has \(d\le Z\) if \(\theta\) is small. The sieve error is \(O_\varepsilon(Z^{4+\varepsilon})\), since \(r_d\le 3^{\omega(d)}d\). Taking \(Z=T^{1/10}\) proves the claimed bound. Summing over the finite set of denominators concludes the count.
