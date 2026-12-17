@@ -60,3 +60,13 @@ For distinct shifts \(c,d\) and \(1\le i,j\le K\), set \(g=(i,j)\). A shared pri
  (-c)^{j/g}-(-d)^{i/g}.
 \]
 For every prime not dividing \(A\) in those marker integers, add \(p-1\) to the least-common-multiple conditions for \(n\). The log cost is \(O(K^3)\): there are \(O(K^2)\) markers of log size \(O(K)\). At each such prime \(A^n=1\), so a shared prime would divide both \(c+1\) and \(d+1\), already ignored. Thus one obtains \(\gg(\log X)^{1/3}\) rows per shift at a base \(n\in[X,2X]\), with pairwise disjoint prime supports outside the fixed seed set. This last assertion concerns coprimality only; the extra modulus for cross-shift primes need not preserve the square-sieve periods in §2.
+
+## 4. Dependent shifts with a larger packet
+
+For a fixed set of distinct positive odd integers \(h\le H\), take the shifts \(c_h=3^h\) and restrict the multipliers \(1\le i\le K\) to those coprime to the product of the labels \(h\). This keeps a positive proportion. A cross-shared prime between labels \(h,\ell\) would force
+\[
+ \operatorname{ord}_p(-3)\mid (h j-\ell i)/\gcd(i,j).
+\]
+The numerator cannot vanish for distinct labels: at primes dividing \(h\ell\), the multiplier coprimality makes the valuations of \(hj\) and \(\ell i\) those of \(h,\ell\) alone. Thus a cross-shared prime has target order at most \(HK\) in each label. Use the small-rank modulus at one threshold \(U=C K\), with fixed \(C>H\), and use \(3^H\) as the bound on the target bases in its definition. For each label, this kills all target orders in \([2,U]\), as before. The only remaining shared primes belong to the fixed seed set. Since \(\log M_U=O_H(K^2/\log K)\), packet sizes of order \(\sqrt{\log X\,\log\log X}\) are possible here.
+
+The square sieve of §2 applies simultaneously outside the seed set. To see the constants, write \(m\) for the number of labels and choose \(C>\max(H,m\log2)\). On the rough base family, the low-prime loss is at most \((m K/U)(\log2+o(1)) J V(K)\); apply the same order sum to each fixed target \(-3^h\). In the high-prime range, for a fixed label the products of the multiplier and rough base remain unique, so charge at most \(m\pi(Y)\) and the same negligible repeated-incidence bound. Thus a fixed positive constant times \(J V(K)\log J\) is again a simultaneous cutoff. The gain in attainable packet size over §3 comes from the nonzero differences of exponents, not from a claim about independence of the different prime-square phases.
