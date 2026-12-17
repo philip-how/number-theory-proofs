@@ -112,3 +112,32 @@ There is also an unconditional first-level and common-Wieferich branch. When the
 The \(\pm3\) rank-one target-index branch has the same unconditional proof with \(\lambda=(2-\sigma)\delta\), or the fixed-alphabet prime-row cutoff \(Y=o(XL^2/(\log L)^{s+1})\). It requires no large smooth component in \(k_p\).
 
 There is a parallel unconditional prime-rank statement for the Fermat/Mersenne side. Fix a dyadic color \(s\) and a prime exponent \(r\in[X,2X]\). For a primitive prime factor of \(2^{2^s r}+1\), the exact order is \(2^{s+1}r\); for \(2^r-1\), it is \(r\). Let \(k=(p-1)/\operatorname{ord}_p(2)\). The same rank-one estimate now uses \(\mathbb Q(\zeta_h,2^{1/h})\) with \(h\mid k\). It clears all such prime factors, not only squares, if the smooth part of \(k\) passes the rank-one threshold and \(X<p\le X(\log X)^{(2-\sigma)\delta-\epsilon}\), outside \(o(X/\log X)\) prime exponents. In the fixed-alphabet case use the preceding rank-one logarithmic endpoint. The transfer is valid because each \(p\) has one exact order and therefore selects at most one prime \(r\) in a fixed color. This differs from the [unstructured explicit logarithmic cutoffs](dyadic-kummer-unconditional-log-cutoffs.md): it reaches nearly a squared logarithm, but only for the specified smooth components.
+
+## Moving prime alphabets
+
+The fixed alphabet need not be known or fixed if the smooth part is supported on at most \(s\) primes for a fixed \(s\ge1\). Let \(y=(\log X)^A\) for any fixed \(A>0\), write \(L=\log X\), and use \(D=X^{1/3}\). The greedy divisor is still supported on at most \(s\) primes. There are at most
+\[
+ M_s\ll_{A,s}\frac{L^{s(A+1)-1}}{(\log L)^{2s-1}}
+\]
+possibilities. Indeed, for a chosen list of \(k\le s\) primes \(q_i\le y\), the first \(k-1\) positive exponents have \(O(L/\log q_i)\) choices each, and the final exponent has \(O(\log y/\log q_k)\) choices because \(\log h\) lies in a window of length \(\log y\). Sum over lists using \(\sum_{q\le y}1/\log q\ll y/(\log y)^2\). The \(k=s\) bound dominates. For fixed \(s\), \(h/\varphi(h)\) is bounded. Under GRH the summed splitting estimate is
+\[
+ O\!\left(M_s\left(\frac{Y}{X\log X}+\sqrt Y\right)\right).
+\]
+Consequently the ordinary square and nonunit prime-phase clearances extend to
+\[
+ Y=o\!\left(\frac{X^2(\log\log X)^{4s-2}}{(\log X)^{2s(A+1)}}\right).
+\]
+The rank-one companion uses \(D=X^{1/2}\) and gives the same prime cutoff. The moderate-target-index condition \(j_p\le p^\theta,\ \theta<1/2\), again gives first-power clearance: the endpoint hypotheses imply the \(p\)-wise threshold \(p^{1/6}\) in rank two or \(p^{1/4}\) in rank one. At these balanced thresholds the dyadic prime count is \(\sqrt P(\log P)^{O(1)}\), so the reciprocal target-order tail above \(X\) saves a power of \(X\).
+
+For an **unconditional** companion, take \(y=(\log\log X)^A\) and \(D=cL/(\log L)^{A+1}\) with sufficiently small \(c>0\). Then \(h\le Dy=cL/\log L\) fits Thorner–Zaman's range, and the same menu count uses \(\log L\) in place of \(L\). For rank two it gives
+\[
+ Y=o\!\left(\frac{X(\log X)^3(\log_3 X)^{2s-1}}
+                   {(\log_2 X)^{(s+3)(A+1)-1}}\right)
+\]
+for the prime-row clearance, with a further factor \(\log X\) for the ordinary integer-row cutoff. The rank-one version replaces \(3\) by \(2\) in both appearances of the rank parameter (the power of \(\log X\), and \(s+3\) in the denominator). Here the prime-shell bound is the menu size times \(O(P/(D^3\log P))\) in rank two, or \(O(P/(D^2\log P))\) in rank one. It also gives the unconditional first-level transfer above \(X\) when \(j_p\le(\log p)^B\), for fixed \(B<3\) in rank two or \(B<2\) in rank one, by the same reciprocal-period argument.
+
+Finally, the allowed number of support primes can grow. For \(y=L^A\), any candidate with \(k\le s=s(X)\) support primes has total exponent \(R=O(L)\). Count first its support and then its exponent vector using
+\[
+ \sum_{k\le s}\binom{\pi(y)}{k}\binom{R+k}{k}.
+\]
+This is \(X^{o(1)}\) whenever \(s=o(L/\log L)\), for every fixed \(A\). Thus the GRH clearance reaches any fixed prime-height exponent below 2 in this branch, with \(D=X^{1/3}\) in rank two or \(D=X^{1/2}\) in rank one. For \(A>1\) and \(s=(c+o(1))L/\log L\) the count is at most \(X^{(A-1)c+o(1)}\): the exponent vectors cost only \(\exp(o(L))\), and the dominant binomial support bound is \(\exp(((A-1)c+o(1))L)\). If \(D=X^\delta\), use the smaller of this exponent and the Rankin exponent, namely \(\lambda_*=\min((A-1)c,\sigma\delta)\). The splitting transfer now requires \(\max(\beta-3\delta+\lambda_*,\beta/2+\lambda_*)<1\) in rank two, with \(3\delta\) replaced by \(2\delta\) in rank one. In particular this gives \(\beta<2-2(A-1)c\) with \(\delta>(\beta-1+(A-1)c)/3\) or \((\beta-1+(A-1)c)/2\), respectively.
