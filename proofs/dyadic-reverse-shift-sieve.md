@@ -81,3 +81,18 @@ S = [p for p in range(3, B + 1)
 assert len(S) == 3603 and S[-1] == 99989
 assert prod(S) >= 10**16259
 ~~~
+
+
+## Recurrence even on prime exponents
+
+The conclusion can be required along prime exponents \(n\), with one extra factor \(\log\log H\) in the exceptional-set bound (and its reciprocal in the witness count). At an ordinary prime \(p\), replace the tame set \(A_p\) by the \(\varphi(d_p)\) residues \(-2^a\bmod p\) with \((a,d_p)=1\). The dual sieve is unchanged, with total mean
+\[
+ \mu'_Y=\sum_{p\in\mathcal P_Y}\frac{\varphi(d_p)}p
+ \gg \frac{Y^{1/2+\delta}}{\log Y\,\log\log Y}.
+\]
+The tame condition makes the exponent class reduced modulo \(d_p\). For each such residue of \(c\bmod p\), there is exactly one lift \(c\bmod p^2\) for which its unique exponent class modulo \(pd_p\) is \(0\bmod p\): the \(p\) shifts by \(d_p\) give all \(p\) residues modulo \(p\), and 2 maps them bijectively to the \(p\) target lifts. Thus the total number of occurrences of bad lifts, over \(c\) in the interval and \(p\in\mathcal P_Y\), is at most
+\[
+ \sum_{\eta Y\le p\le Y}\varphi(d_p)\left(\frac{H}{p^2}+1\right)
+ \ll \frac{H+Y^2}{\log Y}.
+\]
+With \(Y=\sqrt H\), the dual sieve and Markov's inequality now show that all but \(O(H/\mu'_Y)\) shifts retain at least a fixed fraction of \(\mu'_Y\) good primes. At a good prime the class modulo \(pd_p\) is reduced. Every lift of that class to a higher period remains reduced, so Dirichlet's theorem gives infinitely many prime rows at each prescribed depth \(e\ge2\), after omitting its one deeper class. At depth one, choose a reduced lift modulo \(pd_p\) different from the unique depth-two class; at least \(p-2>0\) choices remain. This proves the prime-exponent version, without any distribution assumption on the actual lift digit of a fixed shift.
