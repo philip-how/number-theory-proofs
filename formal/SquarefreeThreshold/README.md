@@ -23,3 +23,5 @@ The axiom audit for the main theorem prints exactly Lean's standard
 `propext`, `Classical.choice` and `Quot.sound`. The theorem validates the
 two stated directions; it does not assert novelty or settle every form of
 Erdős Problem 1102. The [accompanying proof note](../../proofs/squarefree-threshold.pdf) gives the mathematical argument.
+
+A [companion note](../../proofs/sharp-growth-threshold-property-q.md) gives a uniform count with its singular series, an extension to longer offsets, and the analogous sharp-order threshold for higher power-free translates. These extensions are not claimed as part of the Lean formalization here.
