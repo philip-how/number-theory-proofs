@@ -60,6 +60,12 @@ by the one-offset version of (4). The difference between this count and the full
 
 For factorial rows take \(Y=H^2\) and \(J\) a sufficiently large constant times \(\log H/\log\log H\). For powers of two take \(Y=\exp(K\sqrt H)\) as before and \(J\) a sufficiently large constant times \(\sqrt H/\log H\). In either case, summing the difference over all \(H+1\) row windows gives \(o(X\mathfrak S_H)\). Every shift counted by the simultaneous small-prime sieve passes the one-offset sieve in every row, so (1) follows with this explicit exponent. The mixed-pattern result below uses the separate unweighted large-square estimate (2), and keeps its absolute exponent \(\gamma<1/5\) rather than claiming the numerical value here.
 
+In fact, putting \(\theta_0=1/5-2/90935\) and \(N=\max_j T_j\), (1) already holds for
+\[
+ X\ge N^{\theta_0}\exp(A'\sqrt{\log N})
+\]
+with a sufficiently large absolute constant \(A'\). In the explicit theorem take \(\epsilon=A/\sqrt{\log N}\) with fixed large \(A\), and \(A'=2A\). Eventually \(\epsilon\le1/90935\) and \(\log X\ge10^{27}/\epsilon^2\). For \(X\le N\) the relative terminal block length is \(O(e^{-A\sqrt{\log N}})\), and for \(X>N\) it is power-small. The relative squarefree count error is \(O(\sqrt{\log N}\exp(-A\theta_0\sqrt{\log N}/10^{25}))\), up to the fixed constant in Pandey's bound. Choose \(A\) so these errors, even after summing \(H+1\) rows, are \(o(\mathfrak S_H)\); this is possible for both lists by the stated lower bounds for \(\mathfrak S_H\).
+
 ## What controls the dyadic singular series
 
 For odd \(p\) the exact local count in the dyadic case is
