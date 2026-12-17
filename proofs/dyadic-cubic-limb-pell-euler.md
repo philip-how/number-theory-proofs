@@ -54,3 +54,18 @@ In the relevant branches the factors have greatest common divisor 3, so their \(
 
 
 For any fixed integer \(j\ge1\), this also iterates: the odd plus row \(2^{3^j r}+1\) has scale \(r^{2j+2}\), and \(2^{3^j2^s r}-1\) with fixed \(s\ge1\) has scale \(r^{4s+2j}\). Repeated cubic factorization uses a fixed finite menu of limbs, each with the required parity and quadratic kernel scale. The gcd of each new limb with the product of the previous factors divides 3, so the comparison of \(G\)-values loses only a constant depending on \(j\). No uniformity in a growing number of limb colors is needed for this corollary.
+
+
+## The dyadic class-order defect is odd
+
+The unit calculation gives a restriction on a separate, unresolved class-order question. The algebraic integer
+\[
+ E=\frac{x+\sigma+y\sqrt D}{2}=\frac{\beta+\sigma}{4}
+\]
+has norm \(\sigma2^{t-2}\) and odd trace, so it generates the \((t-2)\)-th power of one prime above 2. If \(d\) is that prime's ideal class order, then \(d\mid t-2\), and \((t-2)/d\) is odd for all sufficiently large \(t\) on these branches.
+
+Indeed, if the defect were even, there would be a generator \(\gamma\) for the prime power with exponent \((t-2)/2\), and \(E=\pm\gamma^2 U^a\) with integer \(a\), using the fundamental-unit identity. For \(\sigma=-1\) its negative norm makes this impossible. For \(\sigma=1\), at the dyadic place where \(E\) is a unit we have \(\beta\equiv3\), \(E\equiv1\), and \(U\equiv3\bmod8\) for large \(t\), by the local calculation above. The local unit \(\gamma^2\) is \(1\bmod8\), so the sign must be plus and \(a\) even. Then \(E=\delta^2\) for an integral \(\delta\). Write \(L=2^{(t-2)/2}\), so \(x=4L^2\). The trace and norm identities require
+\[
+ (\operatorname{Tr}\delta)^2=4L^2+1\pm2L.
+\]
+Each alternative lies strictly between consecutive integer squares, an impossibility. This argument does not bound the remaining odd defect, and in particular does not assert a quartic bound for the individual cubic limb.
