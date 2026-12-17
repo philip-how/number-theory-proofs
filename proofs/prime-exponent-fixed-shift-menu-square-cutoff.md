@@ -64,3 +64,33 @@ Thus the finite density bound \(\rho\) applies unchanged for any fixed finite cu
 For larger ordinary primes, the \(X/(p d_p)\) part of the class count costs \(O_k(X/\log^2X)\), using \(d_p=|\langle2,-3\bmod p\rangle|\gg\log^2p\) at a hitting prime. For the \(+1\) part, only primes passing the finite Kummer membership tests defining \(\kappa\) need be counted. Indeed, if \(2^n=-3\bmod p\) and \(n\) is coprime to the fixed primes used in those tests, membership of 2 and \(-3\) in each tested power subgroup must agree: raising to \(n\) is invertible on the corresponding finite cyclic quotient. The excluded exponents that have one of those fixed prime factors are lower order. Coprimality with the whole of \(p-1\) is not needed.
 
 Let \(T=X(\log\log X)^{k-1}/((k-1)!\log X)\), take \(\eta=10^{-3}\), and use \(Y=2.7T\log X\) as the prime cutoff. Then \(\pi(Y)=(2.7+o(1))T\), and the lower bound on the good rows is \(((1-\eta)\rho-2.7\kappa-o(1))T>0.0116T\) for sufficiently large \(X\) (with strict room in the constants). The fixed block cutoff \(Y\) dominates the displayed moving cutoff for every row under consideration.
+
+
+## Refinement of the finite Kummer tests
+
+The coefficient \(2.70\) in the fixed \(+3\) cutoff can be raised to **\(2.76\)**, still for more than one percent of every fixed almost-prime layer. This only improves the explicit constant; the exponents of the cutoff and the omitted classes of squares are unchanged.
+
+For uniform residues in a cyclic group of prime-power order \(\ell^e\), the probability that two residues agree in all their membership tests for power subgroups is
+\[
+ f_\ell(e)=\frac{\ell-1}{\ell+1}+\frac{2}{(\ell+1)\ell^{2e}}.
+\]
+This follows by squaring and summing their truncated valuation probabilities. Use tests through \(2^8\) in the class \(p\equiv1\bmod24\), comparing square roots of \(2,-3\); leave classes \(5,7,11\bmod24\) as before. For \(p\equiv1\bmod3\) use tests through \(3^6\), and use tests through \(\ell^2\) for every prime \(5\le\ell\le1000\). The refined density bound is
+\[
+ \kappa'=\left(\frac14+\frac{(1+A)B_0}{8}\right)
+ \prod_{5\le\ell\le1000\atop\ell\ {\rm prime}}
+ \left(\frac{\ell-2}{\ell-1}+\frac{f_\ell(1)}{\ell}
+              +\frac{f_\ell(2)}{\ell(\ell-1)}\right)
+ <0.283026 ,
+\]
+where
+\[
+ A=\sum_{e=3}^7 2^{2-e} f_2(e-1)+2^{-5}f_2(7),\qquad
+ B_0=\sum_{e=1}^5 (2/3^e) f_3(e)+3^{-5}f_3(6).
+\]
+These averages use the cyclotomic strata of \(p-1\). Conditional on \(p\equiv1\bmod24\), \(v_2(p-1)=e\) has weight \(2^{2-e}\) for \(e\ge3\), and the square-root tests run one step lower. Conditional on \(p\equiv1\bmod3\), the weights are \(2/3^e\). The cubic test is active in the classes \(1,7\bmod24\) only, and the 2- and 3-adic strata within those classes are independent by CRT. The displayed rational expression can be multiplied directly (\(A\) is about \(0.357143402100\), \(B_0\) about \(0.538461539653\), and the odd-prime product about \(0.829143807979\)).
+
+The requisite Kummer classes are independent over the cyclotomic field containing all roots of unity used. For the two square roots, valuation at 3 detects \(\sqrt{-3}\), since its order at a prime above 3 is \(3^5\) there. The other root \(\sqrt 2\) cannot be a square in an abelian field over \(\mathbf Q\), since a real fourth root of 2 generates a non-Galois field. For odd \(\ell\), a nontrivial rational combination \(2^u(-3)^v\) with at least one exponent not a multiple of \(\ell\) has a real \(\ell\)-th root generating a non-Galois field of degree \(\ell\); no root lies in the cyclotomic field. Independence lifts from powers \(\ell\) to the tested higher powers by reducing exponents modulo \(\ell\), then dividing them by \(\ell\) and absorbing the root-of-unity factor. The tested radicals at different prime powers have extensions of coprime degrees over the cyclotomic field, so are linearly disjoint. On cyclotomic strata where a test is active, each lifted Kummer value is uniform for the two bases; this is the same Chebotarev calculation as in the original tests. The larger finite set of testing primes can still be discarded from the exponent factorizations at lower-order cost. The same subtraction now gives \(.999\rho-2.76\kappa'>0.0104\).
+
+## A separate first-power exclusion on prime rows
+
+For almost every prime exponent \(r\), the rows have no prime divisor \(p\le r^{5/3}/g(r)\) satisfying \(r\mid p-1\) but \(r\nmid\operatorname{ord}_p(2)\), for any fixed positive function \(g(r)\to\infty\). For \(X\le r\le2X\), write \(p-1=br\). The joint tame order of \(2,-3\) at a hitting prime is \(\operatorname{ord}_p(2)\), and by the stated hypotheses this order divides \(b=o(X^{2/3})\). The [two-base relation-box estimate](large-exact-once-prime-divisors-fixed-shifts.md) bounds the total log weight of primes here by \(O(B^{3/2})\) when \(b\le B\). Also \(p<X^2\) for large \(X\), so at most one prime \(r\in[X,2X]\) divides \(p-1\). Dividing by \(\log X\) proves the claim on dyadic blocks and hence in relative natural density. This concerns only the order subclass with \(r\mid p-1\); the generic class \(r\nmid p-1\) is not covered.
