@@ -55,7 +55,7 @@ The [full-index extension through \(p=7{,}000{,}000\)](../code/factorial-square-
 \]
 Thus the full extended certificate has 49 triples (36 with squarefree \(c\)), still with exactly the same seven \(c=1\) witnesses. The new hit was checked separately modulo \(p^3\); its depth is exactly two. Every extended-certificate line was checked by the independent verifier.
 
-The [canonical extension through \(p=300{,}000{,}000\)](../code/factorial-square-census/canonical300m.txt) tested \(16{,}252{,}323\) primes \(p\ge5\) and produced the same 12 lines as the independently repeated hundred-million run. It uses the memory-reduced variant `canonical_art_reduced.c`, which retains the left-gap product reduced modulo the right child's modulus. This changes storage and multiplication costs, not the prefix residues. No additional arbitrary-index search is implied by the canonical extension.
+The [canonical extension through \(p=300{,}000{,}000\)](../code/factorial-square-census/canonical300m.txt) tested \(16{,}252{,}323\) primes \(p\ge5\) and produced the same 12 lines as the independently repeated hundred-million run. A separate rebuild at this extended bound used 10,007 primes per macro block instead of 4,096 and reproduced the same complete output and SHA-256 in 378.903 CPU seconds. It uses the memory-reduced variant `canonical_art_reduced.c`, which retains the left-gap product reduced modulo the right child's modulus. This changes storage and multiplication costs, not the prefix residues. No additional arbitrary-index search is implied by the canonical extension.
 
 To reproduce the two extensions with the same exact scopes:
 
