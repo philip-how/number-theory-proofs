@@ -36,3 +36,19 @@ The bracket is \(4\bmod8\): if \(t\ge4\), it reduces to \(h^3+3h\equiv4h\); if \
  p^4\ll |q-2^{t/2}p|^3\,2^n .
 \]
 This is a bound for the proximity of two normalized square witnesses, not a bound on the number of isolated witnesses.
+
+### Any number of normalized witnesses: the same modulo-eight obstruction
+
+Let \(0=r_0<r_1<\cdots<r_{J-1}\) with \(J\ge2\), \(a_i=2^{r_i}\), \(q_0=p\), and let \(q_i=a_ip+h_i\) be distinct odd primes for \(i>0\). Put \(h_0=0\). Assume actual contacts \(q_i^2\mid 2^{n+2r_i}-s\). At the rational nodes \(x_i=-h_i/a_i\), prescribe \(F(x_i)=\beta_i=s/a_i^2\) and \(F'(x_i)=0\). Then
+\[
+ F(p)\equiv4\bmod8
+\]
+in the 2-adic integers, regardless of the odd gaps \(h_i\). In particular \(F(p)\ne2^n\) for \(n\ge3\).
+
+To prove it, put \(\ell_i(Y)=\prod_{j\ne i}(Y-x_j)/(x_i-x_j)\). The Hermite summand is \(\beta_i[1-2(Y-x_i)\ell_i'(x_i)]\ell_i(Y)^2\), with \(\ell_i'(x_i)=\sum_{j\ne i}(x_i-x_j)^{-1}\). For \(i\ge1\), \(v_2(p-x_i)=-r_i\), and \(v_2(x_i-x_j)=-\max(r_i,r_j)\) at distinct indices. Thus the bracket is odd, and the entire \(i\)-th summand at \(Y=p\) has valuation
+\[
+ 2\left((i-1)r_i-\sum_{j<i}r_j\right)\quad (i\ge1).
+\]
+The \(i=0\) square is an odd square, so it is 1 modulo 8; adding the nodes \(j\ge2\) changes its bracket by a multiple of 8 because \(r_j\ge2\). For \(i=1\), each additional factor in \(\ell_1(p)\) is an odd unit, so its square again has no effect modulo 8. The change to its bracket is divisible by 8 unless \(r_2-r_1=1\), when the \(j=2\) term changes the whole summand by \(4\bmod8\). In that case the \(i=2\) summand has valuation exactly 2, cancelling this change modulo 8. Otherwise it vanishes modulo 8. All \(i\ge3\) have valuation at least 6. Hence the total is the two-node value modulo 8, already shown to be 4.
+
+For example fix the \(r_i\) and an odd integer gap shape \(b_i\) for \(i>0\), and set \(h_i=L b_i\) for odd \(1\le L\le p\). The Hermite polynomial is \(F_0(Y/L)\) for fixed \(F_0\); write \(m=\deg F_0\le2J-1\), and take \(E=L^m E_0\) clearing denominators. Taylor expansion at each rational node is valid modulo \(q_i^2\) because its denominator is a power of 2 and \(p-x_i=q_i/a_i\). The integer \(E(2^n-F(p))\) is therefore a nonzero multiple of \(\prod_i q_i^2\). As \(|EF(p)|\ll_{\mathbf r,\mathbf b}p^m\), whenever \(q_i\asymp a_i p\) this gives \(p^{2J}\ll_{\mathbf r,\mathbf b}L^m2^n\) for all large \(p\), without any exceptional equality branch.
