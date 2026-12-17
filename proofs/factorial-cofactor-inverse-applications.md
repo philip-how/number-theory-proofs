@@ -45,3 +45,13 @@ This fixed-progression refinement follows by inserting a fixed Dirichlet charact
 For example \(F=(T-1)^r(T^2+1)^t\), \(r\ge2,t\ge1\), has \(Q\) proportional to \(-1-rT\). In (E), all sufficiently large \(q\equiv3\bmod4\) with factorial valuation not divisible by \(r\) would have to lie completely in the linear \(Q\) factor: such \(q\) cannot divide \(p^2+1\), and common prime divisors of distinct factors lie in the fixed prime support of their resultants. By (J), their log mass is \((\tfrac12(1-1/r)+o(1))\log(n!)\), at least \(1/4\) of the total, but \(\log|Q(p)|=(1/(r+2t+1)+o(1))\log(n!)\le(1/5+o(1))\log(n!)\). Thus the exception is impossible, and full \(F(p)\mid n!\) gives exponent \(1/(r+2t+2)\); the bare bound has denominator \(\max(r+2t,4t)\), so the inverse is stronger when \(r+2>2t\). For \(r=2,t=1,c<0\), this is a useful improvement over the unconstrained capacity argument, which does not force a contradiction in that case.
 
 These are actual isolated prime-square restrictions on smooth polynomial neighbors. They do not control unstructured \(p\) and do not prove either fixed-shift squarefree infinitude or reverse recurrence.
+
+## When the inverse strictly improves a cyclotomic support cutoff
+
+For a fixed product \(F=\prod_j\Phi_j^{r_j}\) with unit constant, let \(d=\deg F\), and let \(\nu\) be the prime density of the union of the classes \(q\equiv1\bmod j\) for its indices. Any prime divisor of \(F(p)\) outside a fixed finite set belongs to this union. For the exponent-\(e\) inverse from the [general certificate](factorial-isolated-smooth-neighbor-support.md), write \(d_0=\deg Q_e\) for its quotient degree. Whenever
+\[
+ \frac{d}{d+e}<\nu<\frac{d}{d+d_0},
+\]
+the cofactor condition strictly improves the bare bound on a full smooth divisor \(F(p)\mid n!\). The right inequality removes the only normalized exception: \(n!=cF(p)Q_e(p)\) would force a \(d/(d+d_0)+o(1)\) fraction of the factorial log mass into prime classes of total density \(\nu\). The resulting inverse exponent \(1/(d+e)\) then beats the elementary support exponent \(\nu/d\) by the left inequality. This argument uses only fixed progression prime asymptotics.
+
+For example, \(F=\Phi_3\Phi_4\Phi_5\) gives \(d=8\), \(d_0=1\) at \(e=2\), and \(\nu=13/16\) by independence of the three reduced class conditions modulo \(3,4,5\). This gives exponent \(1/10\) rather than the support exponent \(13/128\), for a true square witness with this full smooth neighbor.
