@@ -23,6 +23,8 @@ $$
 $$
 for every fixed $c>0$. For $A=2,B=1$, the constant in (1) is $5/8$ except when $v_2(m)=2$, in which case it is $5/16$. The unnormalized base-2 cutoffs thus have constants $5(\log2)/8$ and $5(\log2)/16$.
 
+The constants $5/16$ for rational ratios and $5/8$ for the stated base-two orders already occur in [Pineda Montoya, Theorem A and §4.3](https://hexagonmath.org/pdf/2612.02055v1) under the varying-field height hypothesis (V), with the base-two progression restriction credited there to Xie. Pineda Montoya's Theorem 1.4 also gives a larger size threshold for almost all *individual* orders using rational abc and an additional sieve argument. The distinction here is simultaneous control across many divisor layers of each retained row, and valuation one in the full row rather than only the layer.
+
 There is also a simultaneous statement in the **full rows**. For every fixed $0<\delta<1$, on a density-one set of odd $u$, (1) and (2) hold for primes of valuation one in $A^{hu}+B^{hu}$ simultaneously for every power of two $h$ and every layer of order $m=2hd$, $d\mid u$, $d\ge u^\delta$. On a density-one set of all $n$, the counterpart for $A^n-B^n$ holds simultaneously at every order $m\mid n$, $m\ge n^\delta$. Each such prime is primitive at its stated order. These layerwise results refine the [individual simple-mass estimate](effective-abc-high-square-witnesses.md), rather than replace the [all-order spectral bound](integer-cyclotomic-simple-primitive-primes.md) on orders of unusually small totient.
 
 ## Exact-once mass before imposing the size cutoff
