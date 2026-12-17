@@ -61,6 +61,8 @@ where \(x=6^k/Y\) for an appropriate integer \(k\). The difference between the p
 \]
 Thus \(\mathcal E\) satisfies (1), with strict margin at every scale, despite its lower relative density \(0.334754\). Additional arithmetic information or a different matrix inequality could improve the bound; assembling more scales of (1) alone cannot beat this ceiling.
 
+The same observation explains why improving a global density number is not enough for the small-rank part of the Fermat problem. By the [unconditional tame small-\(\Omega\) sieve](fermat-small-omega-prime-order-upper-sieve.md), primes whose odd order has at most a fixed \(K\) prime factors form a relative-density-zero set. One can add all of those primes to \(\mathcal E\), or remove all of them, without changing its counting-density bound or either side of its limiting weighted model: their total possible contribution in a fixed scaled window is \(o(Y)\). Thus (1) alone cannot determine membership on those rank families in either direction. This is a limitation of the global weight, not of a future estimate localized to the actual rank or the wild lift.
+
 ## Reproducing the rational calculations
 
 The midpoint calculations use the same integer arithmetic as in the asymmetric certificate, merely increasing the mesh and extending its interval. The integral for \(V\) is obtained by cutting at \(s_j/11,s_j/7,s_j/5,s_j\) in \([0,1]\) and integrating the positive part of the single affine function on each piece. For the comparison model, cut at the corresponding breakpoints of \(I(A6^j x)\) and \(I(6^j x)\), then check endpoints and quadratic vertices. The following compact checker covers the new midpoint and model bounds:
