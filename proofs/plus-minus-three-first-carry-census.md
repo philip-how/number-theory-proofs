@@ -31,3 +31,9 @@ The factors on the right are prime by trial division. Base 5 at \(r\) and base 2
  (301724068,\ 170342921,\ 176619357,\ 107296172).
 \]
 Thus they certify the primalities and the full base-2 order at \(p\). Direct modular powering gives \(2^r\equiv p^2-3\bmod p^2\) and \((2^r+3)/p^2\equiv209486957\bmod p\), certifying exact depth two.
+
+## Positive-sign prime-exponent extension through \(10^9\)
+
+The same record is the exact maximum over **all** positive-sign prime exponents \(r\) and witness primes \(p\le10^9\). The preceding both-sign census still has cutoff 400 million; the extension uses only the positive sign and odd exponents in bands 1 and 2. The [exact extension checker](../code/plus-three-prime-carry-extension.js) tested 29,511,208 primes in \(400{,}000{,}000<p\le10^9\), of which 14,756,473 satisfy the necessary quadratic-character equality, and found no hits even before testing the exponent for primality.
+
+For odd \(n\), \(2^n\equiv-3\bmod p\) implies \((2/p)=(-3/p)\), equivalently \([p\equiv1,7\bmod8]=[p\equiv1\bmod3]\). This explains the prefilter. Exactly one of \(w+p,w+2p\) is odd, and the extension tests that exponent by exact modular arithmetic. The admissible extension slice contained no base-2 Wieferich primes. Band 0 through \(10^9\) was already independently checked in the [early census](plus-three-early-square-hits.md), where its only ordinary hit had composite exponent 395 and no common Wieferich case occurred. Bands \(j\ge3\) cannot challenge the record since \(p/n\le1/3\), and \(r=2\) contributes no square. This completes the finite extension, not a global extremal claim.
