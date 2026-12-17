@@ -6,7 +6,7 @@ Use the notation of the [eleven-band exclusion](fermat-aurifeuillian-dyadic-carr
 - No such witness exists eventually along any sequence with \(D=O(A^{10/11})\).
 - If the integer \(J\) defined below is bounded, the range of exclusion extends to \(D\le A^\eta\) for each fixed \(\eta<272/273\).
 
-The low-\(p\) branch of this band and the remaining large-\(D\), high-\(p\) cases are not closed.
+The final section excludes the full upper slice \(D=O(A^{23/30})\), including the low-prime branch. The remainder of the band is open.
 
 ## Two exact carries
 
@@ -156,3 +156,101 @@ The second identity gives \(v_2(3b^2-J)=t-2\) since \(JV\) is odd. But \(3b^2-J=
 which lies strictly between \(-1\) and \(0\) for each sign. This is impossible for integer \(k_0\).
 
 The bounded-\(J\) edge uses Ridout and is ineffective; the growing-\(J\) edge argument is elementary.
+
+## Full upper slice of the twelfth band, including the low-prime branch
+
+For every fixed \(C\), the twelfth band is absent eventually when \(D\le C A^{23/30}\), with **no restriction on \(p\)**. The high-prime result above covers \(p\ge A^2/4\); here we treat \(p<A^2/4\). In particular, a primitive square on a sufficiently large prime row satisfies
+\[
+                        v_2(p-1)<15(r-1)/83 .
+\]
+Indeed \(m-2t\le(23/30)t\) is equivalent to \(t\ge(30/83)m\). All earlier carry bands have already been excluded, and the later bands have \(t<n/12\).
+
+Write \(p=1+Aa\), \(M=1-2Aa+A^2J\), with \(a\) odd and \(J\equiv3\bmod8\), \(J\ge3\). Since \(p<A^2/4\), \(M\ge(5/6)A^2J\); hence \(a=O(D/\sqrt J)=o(A)\), \(a^2J\sim2D^2\). Set
+\[
+ k=(3a^2+2\epsilon D-J)/A,\qquad q=a^2J-2D^2 .
+\]
+The exact multiplication \(Mp^2=1+2\epsilon A^2D+2A^4D^2\) yields
+\[
+ k\equiv4\bmod8,\quad k=2a(J-a^2)+Aq,\quad
+ J^2+(Ak-2\epsilon D)J=6D^2+3q,\quad
+                 27k^2\equiv16J^3\bmod A.                 \tag{2}
+\]
+For the last congruence, square \(k\equiv2a(J-a^2)\bmod A\) and substitute \(3a^2\equiv J-2\epsilon D\bmod A\), using \(A\mid D^2\).
+
+### Small \(J\)
+
+In this subsection it suffices to suppose \(J=o(A^{1/3})\) and \(D=O(A^{23/30})\). If \(J\le A^{1/10}\), put
+\[
+ a_0=\sqrt{2/J}\,D,\quad y=a/a_0,\quad z=2\sqrt2\,D/(AJ^{3/2}).
+\]
+The half identity gives \(y^2(1-zy)=1+O(\Delta)\), where
+\(\Delta=(Aa_0)^{-1}+(A^2J)^{-1}+(A^2D)^{-1}\), and \(y\sim1\). Thus \(y^4=1+2z+O(z^2+\Delta)\). By (2) and \(D\mid A\), the number
+\[
+ W=\frac{(27k^2-16J^3)J^2}{D}-\frac{972D^3}{A^2}
+\]
+is an integer: \(D^3/A^2\) is a positive power of two for large \(t\), since \(D\gg A^{3/4}\). The expansion of \(k^2\) then gives
+\[
+ W=\frac{3888\sqrt2\,D^4}{A^3J^{3/2}}
+    +O\left(\frac{D^5}{A^4J^3}+\frac{D^2J}{A^2}
+             +\frac{DJ^2}{A^2}+\frac{J^5}{D}\right).
+\]
+The leading contribution to \(W\) comes from \(972 D^3(y^4-1)/A^2\); the two middle errors bound the cross terms with \(2\epsilon D-J\) in \(k\). Squaring and multiplying by \(J^3\), the stated \(D,J\) bounds give
+\[
+                     W^2J^3=2\cdot3888^2 D^8/A^6+o(1).
+\]
+For example the mixed errors are bounded by constant multiples of \(D^9/(A^7J^{3/2})\), \(D^6J^{5/2}/A^5\), \(D^5J^{7/2}/A^5\), and \(D^3J^{13/2}/A^3\); pure squares are smaller or \(O(J^{13}/D^2)\). All tend to zero. The dyadic ratio \(D^8/A^6\) is bounded away from zero, so clear a fixed dyadic denominator and take equality. Odd prime valuations give \(J^3\mid3^{10}\). Hence \(J=3\) or \(27\) by \(J\equiv3\bmod8\). In both cases the left valuation at 3 is odd, the right valuation even, a contradiction.
+
+For \(A^{1/10}<J=o(A^{1/3})\), the last congruence in (2) implies \(27(k/4)^2=J^3\): both sides are \(o(A)\), since
+\[
+                k^2\ll D^4/(A^2J^2)+D^2/A^2+J^2/A^2=o(A).
+\]
+Now \(J=3b^2\) with \(b\) positive odd. Reducing the definition of \(k\) modulo \(D\) gives \(a\equiv\pm b\bmod D/2\). But \(b=o(D)\), \(a\asymp D/b=o(D)\), and \(a/b\to\infty\), which is impossible.
+
+### Positive \(k\) below its critical scale
+
+Suppose \(k\ge4\). Then \(3a^2\ge Ak-2D\gg A\), so \(J=O(E)\), \(a^2\sim Ak/3\), \(Jk\sim6E\), and \(q/A=O(k^{3/2}/\sqrt A)\), using (2). If \(f(x)\) is the small root of \(f^2+(1-2\epsilon x)f=6x^2\), then (2) and its derivative in \(J\) give
+\[
+ J=Ak f(D/(Ak))+O(\sqrt{k/A}),\qquad
+ f(x)=6x^2+12\epsilon x^3-12x^4-168\epsilon x^5+O(x^6).
+\]
+For \(k=o(A^{1/7})\), multiply by \(2k^3\) and truncate after degree 4. The terms are integers since \(D^4/A^3\ge1/2\) is dyadic. The remainder is \(o(1)\), so
+\[
+                  k^3J=6k^2E+12\epsilon k D^3/A^2-12D^4/A^3 .
+\]
+An odd prime dividing \(k\) would divide 12, but at 3 the right side would have valuation exactly one. Thus \(k=4\). For this fixed \(k\) the omitted fifth term has magnitude \(\asymp D^5/A^4\gg A^{-1/4}\), dominates the \(O(A^{-1/2})\) perturbation, and is nonzero; therefore equality was impossible.
+
+If \(k\gg A^{1/7}\) and \(k=o(A^{1/5})\), instead multiply by \(k^2\) and truncate after degree 3. The remainder is \(O(D^4/(A^3 k)+k^{5/2}/\sqrt A)=o(1)\), since \(D^4/A^3=O(A^{1/15})\). The exact identity \(k^2J=6k E+12\epsilon D^3/A^2\) again precludes every odd divisor except 3, whose valuation gives a contradiction, and \(k=4\) is not in this range. By subsequences, these two arguments exclude all \(k=o(A^{1/5})\).
+
+### The positive critical scale
+
+Any remaining sequence with \(k>0\) must have \(J\gg A^{1/3}\), \(k\gg A^{1/5}\). Since \(Jk\sim6E=O(A^{8/15})\), both normalized ratios are bounded above. Pass to limits \(J/A^{1/3}\to j_0>0\), \(k/A^{1/5}\to k_0>0\), and \(D/A^{23/30}\to\rho>0\). The dyadic ratio \(D^{30}/A^{23}\) is then fixed on a subsequence. Equation (2) gives \(J^3=\ell A/16+27(k/4)^2\) for a fixed positive integer \(\ell\); hence \(j_0^3=\ell/16\).
+
+Consider the integer \(Q=k^2J-6kE-12\epsilon D^3/A^2\). In this regime \(q\sim2a^3/A\), and the quadratic root derivative is \(\sim Ak\), so the \(3q\) term in (2) contributes \((2/\sqrt3)k^{5/2}/\sqrt A+o(1)\) to \(Q\). The quartic contribution is \(O(D^4/(A^3 k))=o(1)\). Consequently \(Q\) equals a fixed positive integer \(\lambda\) on a subsequence, with \(k_0^5=3\lambda^2/4\). Also \(j_0 k_0=6\rho^2\). Raising the latter to the fifteenth power gives
+\[
+                  (\ell/16)^5 (3\lambda^2/4)^3=6^{15}\rho^{30}.
+\]
+Odd valuations force \(\ell=2^a\), \(\lambda=9\cdot2^b\): no odd prime except 3 can occur, and \(5v_3(\ell)+6v_3(\lambda)=12\). At 2, the equality reads \(5a+6b-41=30m-83t\). In particular \(t+a-4\equiv0\bmod3\), making \(\ell A/16\) an exact integer cube. The difference \(J^3-\ell A/16=27(k/4)^2=O(A^{2/5})\) is positive, but the gap to the next cube is \(\asymp A^{2/3}\). This is impossible.
+
+### Negative \(k\)
+
+Set \(L=-k>0\), \(L\equiv4\bmod8\). Then \(J=AL+3a^2+2\epsilon D\sim AL\). The original odd-modulus carry at \(h=12\) gives an odd \(w>0\) and a power of two \(S=2^{n-11t}=4D^4/A^3\) with
+\[
+ a^{11}=w p^2-S(11p-1).
+\]
+The same carry gives \(a\gg A^{2/9}\) by \(a^{11}\gg p^2\). Modulo \(a\), \(w\equiv10S\), so \(v=(w-10S)/a\) is odd and \(a^{10}=v p^2+SA(10p-1)\). Since \(a\gg A^{2/9}\gg S\), \(v\ge1\) and thus \(a\ge A^{1/4}\).
+
+Now (2) gives \(q=O(aL)\). Substitution in \(a^2J=2D^2+q\) gives
+\[
+                  a^2L=2E\left(1+O(D/(AL)+1/(Aa))\right).
+\]
+The equation for \(v\) then yields
+\[
+          vL^4=16D^8/A^6+O\left(D^9/A^7+
+                          D^8/(A^7a)+D^{12}/A^{37/4}\right).
+\]
+For the last error use \(S L^4/a\ll D^{12}/(A^7 a^9)\) and \(a\ge A^{1/4}\). All errors are \(o(1)\) in the stated range. Clear the bounded denominator of the pure dyadic main term; oddness of \(v\) and \(v_2(L)=2\) now force \(v=1,L=4,D^8/A^6=16\). Thus \(D=\sqrt2\,A^{3/4}\), \(S=16\), and \(a\sim A^{1/4}\). In this regime the first correction in \(a^2 L/(2E)\) is \(-2\epsilon D/(AL)\), because \(3a^2=o(D)\) and \(q/D^2\) is smaller still. The exact formula for \(v\) consequently gives
+\[
+                  v=1-(2\epsilon\sqrt2+160)A^{-1/4}
+                           +o(A^{-1/4}).
+\]
+This contradicts \(v=1\). The upper-slice exclusion follows.
