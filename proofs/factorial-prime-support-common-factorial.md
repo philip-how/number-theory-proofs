@@ -79,7 +79,9 @@ For a single fixed polynomial \(F\), a corresponding elementary comparison also 
 
 ## At the critical support coefficient
 
-For the following second-order refinement we do use the quantitative almost-all short-prime estimate. Let \(\beta_0=r|\mathcal C|/(2-\log3)\). Suppose, for a fixed \(D<2\), that the actual support eventually satisfies
+The second-order estimate can also be proved without a prime-distribution theorem. At \(t\ge N\), all the gaps under comparison have lengths \(\gg N/\log N\). If two disjoint products were equal, the binary valuation argument above would force their lengths to differ by \(O(\log N)\). Put \(h=\min(h_i,h_j)\) and let the ordered starts be \(a<b\). By disjointness, \(b-a\ge h\). The logarithm of the ratio of the two equal-length \(h\)-prefix products is at least \(h(b-a)/(2N)\ge h^2/(2N)\), by the derivative of the logarithm on the interval. This exceeds any fixed multiple of \((\log N)^2\) for large \(N\), whereas the extra \(O(\log N)\) factors contribute only \(O((\log N)^2)\). Equality is impossible. Thus the multiplicity bound in the preceding proof drops to 1 throughout the upper range \(t\ge N\). With its optimized cutoff \(H\asymp\sqrt{Nt/x}\), or \(H=N\) if this exceeds \(N\), the discarded and boundary errors summed over \(N\le t\le L_1\) are \(O(N/x)\). The earlier \(O(\log N)\) multiplicity bound and cutoff give the same total error below \(N\). This restores the full upper endpoint \(L_1\) with the needed error.
+
+Let \(\beta_0=r|\mathcal C|/(2-\log3)\). Suppose, for a fixed \(D<2\), that the actual support eventually satisfies
 \[
  K(t)\le\beta_0\,\frac{t}{(\log t)^2}
              \left(1+D\frac{\log\log t}{\log t}\right).
@@ -91,7 +93,7 @@ Then in every sufficiently large block the number of good pairs is at least
 \]
 As before the actual support envelope is not proved.
 
-Use the prime-bearing comparison with the cutoff \(H\asymp\sqrt{Nt/x}\), taking \(H\le N\), in place of \(N/\sqrt x\). Its boundary and discarded-count costs are \(O(1+\sqrt{Nx/t})\) per prime and \(O(N/x)\) after summation all the way to \(L_1\). The short-prime estimate with exceptional set \(O_A(N/(\log N)^A)\) makes the prime-free-gap cost \(O_A(N/(\log N)^A)\) after summing the reciprocal \(t\) bound. The lower belt and smooth-envelope derivative errors are \(O(N/x)\). Put \(x=\log N\), \(\ell=\log x\), \(u_0=x/3+\ell\), \(u_1=x+\ell+O(1)\); changing the harmless fixed constants in \(x\) or in these endpoints costs \(O(N/x)\). The two main integrals are then
+Indeed apply partial summation with the indicated smooth envelope. The derivative correction, the lower belt, and the \(O(1)\) terms in the main numerator cost \(O(N/x)\). Put \(x=\log N\), \(\ell=\log x\), \(u_0=x/3+\ell\), \(u_1=x+\ell+O(1)\); the fixed changes in endpoints or in \(x\) again cost \(O(N/x)\). The main integral and the first-order envelope correction are
 \[
  \int_{u_0}^{u_1}\frac{x+\ell-u}{u^2}\,du
        =2-\log3-\frac{4\ell}{x}+O(1/x),
@@ -99,6 +101,4 @@ Use the prime-bearing comparison with the cutoff \(H\asymp\sqrt{Nt/x}\), taking 
  \int_{u_0}^{u_1}\frac{(x+\ell-u)\log u}{u^3}\,du
        =(2+o(1))\ell/x.
 \]
-The second evaluates its leading coefficient through \(\int_{1/3}^1(1-v)v^{-3}\,dv=2\). Taking the positive part in the first only changes its error. Since \(\beta_0(2-\log3)/r=|\mathcal C|\), subtracting the bad-pair bound gives the assertion.
-
-For clarity, the quantitative input used here follows from the standard Huxley–Ingham density estimate and the Vinogradov–Korobov zero-free region, with ample room at length \(N^{1/4}\). Let \(H=\lfloor N^{1/4}\rfloor\) and apply the truncated explicit formula at height \(T=N^{3/4}(\log N)^B\), taking \(B\) large, to real endpoints in the middle half of their integer intervals. Its error is \(O_A(H(\log N)^{-A})\). Cauchy and Fubini bound the integrated squared zero contribution to the prime interval by \(H^2\) times the integral of \(|\sum_{|\gamma|\le T}x^{\beta-1+i\gamma}|^2\) over \([N,3N]\). The latter is at most a constant times \(N(\log T)^2\sum_\rho N^{2(\beta-1)}\): each cross kernel decays as \(1/(1+|\gamma-\gamma'|)\), and each unit ordinate interval has \(O(\log T)\) zeros. The density exponent \(12/5\) gives a strict power margin \(2-(3/4)(12/5)>0\); partial summation and the zero-free region make the residual sum smaller than every fixed negative power of \(\log N\). A prime-free integer interval then costs a constant times \(H^2\) throughout its middle half, since the number and weight of higher prime powers there are negligible. This proves the needed exceptional-set rate. See [Huxley's density estimate](https://gdz.sub.uni-goettingen.de/download/pdf/PPN356556735_0015/PPN356556735_0015.pdf#page=173) and [Harman's short-interval formulation](https://www.cambridge.org/core/services/aop-cambridge-core/content/view/C885221127FEABB68D7C7469B94E3E57/S0305004196001193a.pdf/primes_in_short_intervals.pdf).
+For the second use \(\int_{1/3}^1(1-v)v^{-3}\,dv=2\). Taking the positive part in the integrands only changes the error near the top. Since \(\beta_0(2-\log3)/r=|\mathcal C|\), subtracting the bad-pair bound gives the stated refinement.
