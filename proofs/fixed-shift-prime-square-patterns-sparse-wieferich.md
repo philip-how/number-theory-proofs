@@ -31,3 +31,14 @@ exponents. Choose \(K\) large enough that the main coefficient is less than \(1/
 Now suppose \(n_0\equiv a\bmod M\) enforces the previous positions. Apply the previous paragraph to exponents \(n_0+h_j\equiv a+h_j\bmod M\). Choose a supporting prime outside the previously selected primes and not dividing \(M\). A supporting exponent \(u\bmod\operatorname{ord}_{p^{b_j}}A\) reduces to the same class as the sampled exponent modulo \(t_p\); the new period is \(t_p\) times a power of \(p\). Because \(p\nmid M\), its gcd with \(M\) equals \(\gcd(t_p,M)\). Hence \(n_0\equiv u-h_j\bmod\operatorname{ord}_{p^{b_j}}A\) is compatible with the existing progression. This extends the pattern. At an ordinary supporting prime, there is a unique supporting class at every deeper level and there are \(p-1\) extensions of the class at depth \(b_j\) that fail at depth \(b_j+1\). Choosing one of those preserves the tame congruence and makes the requested valuation exact. Induct on the finite list.
 
 In particular, if the sparse-Wieferich hypothesis holds for base 2, actual values \(2^n+3\) have arbitrary long consecutive runs of nonsquarefree terms, using arbitrarily large, distinct ordinary square witnesses. This implication requires no Artin primitive-root density. It is consistent with infinitely many squarefree terms elsewhere.
+
+## A weaker two-part hypothesis
+
+The proof needs only
+\[
+ \sum_{p\in D_b}\frac1{t_p}<\infty,\qquad
+ \liminf_{Y\to\infty}\frac{\#\{p\le Y:p\in D_b\}}{\log Y}=0.
+\]
+Indeed along a sequence of \(Y\) witnessing the liminf, use \(X=\lfloor\log_A(Y-|c|)\rfloor\) in the count. The threshold \(K\) is still fixed before taking \(X\to\infty\). This version also works for a finite menu with separate subsequences for each pair, since the proof adds only one position at a time. For exact valuations, use the two conditions on the base-\(A\) Wieferich primes that divide at least one sequence value, rather than on \(D_b\).
+
+For multiplicatively independent \(A\) and \(|c|\), the [joint-order estimate](effective-joint-multiplicative-order.md) shows \(t_p\gg_{A,c}(\log p)^2\) on all these supporting primes: their joint order for \(A,-c\) is precisely \(t_p\). Thus, using the inputs of that theorem, the period-summability condition follows even from \(\sum_{p\in D_b}(\log p)^{-2}<\infty\), or in particular from an upper count \(O((\log Y)^{2-\eta})\) for any fixed \(\eta>0\). The separate liminf count condition is still required. These are restrictions on the unproved counting hypothesis, not consequences of the joint-order estimate alone.
