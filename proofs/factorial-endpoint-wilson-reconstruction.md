@@ -33,3 +33,24 @@ For $k\ge2$, the denominator of $H_k$ in lowest terms has 2-adic valuation $\lfl
 For uniqueness alone one can allow a larger corridor: subtract the two equations (1) and clear with $L$. If $L(2M/p+H_J)<p$, the resulting congruence is equality of the two rationals $H_k+\sigma_kB_{k,c}/p$; the same fractional-part argument proves uniqueness without reconstructing $W_p$. For a fixed menu the prime number theorem gives $\log L\sim J$, while Stirling's formula gives $\log M=J\log J-J+O(\log J)$. Thus $J\log J+o(J)<2\log p$ is sufficient with a suitable error margin.
 
 In particular, in that corridor a putative hit with $k\ge2$ forces the reduced Wilson representative to have exactly the denominator of $H_k$. A small integral representative, including $W_p\equiv0\bmod p$, rules out every such $k$ whenever the same clearing-denominator inequality holds. This is a deterministic restriction; no assumption on the distribution of Wilson quotients is made.
+
+
+## Sharp size of the required Wilson denominator
+
+Let \(D_s=\operatorname{lcm}(1,\dots,s)\) and let \(b_s\) be the reduced denominator of \(H_s\). Then
+\[
+ 0\le \log D_s-\log b_s\ll s^{2/3}.
+\]
+For this, take \(T=\lfloor s^{1/3}\rfloor\). The total logarithmic weight of powers of primes \(q\le s/T\) in \(D_s\) is \(O(s/T+\sqrt s\log s)\), by the prime number theorem upper bound for the first powers and by summing all higher powers. At \(q>s/T\) the exponent in \(D_s\) is one for large \(s\), and
+\[
+ qH_s\equiv H_{\lfloor s/q\rfloor}\pmod q
+\]
+in the local ring at \(q\). This follows by separating the terms whose denominators are multiples of \(q\). If \(q\) is absent from \(b_s\), it must divide the nonzero reduced numerator of \(H_j\) for some \(j\le T\). All these distinct primes have total logarithmic weight at most the sum of the logarithms of those numerators, \(O(\sum_{j\le T} j)=O(T^2)\), since \(H_jD_j\le (1+\log j)D_j\). The bounds give the assertion. In particular \(\log b_s\sim s\).
+
+Consequently a Wilson rational representative forced to equal \(H_s+\sigma_s B_{s,c}/p\) must have this almost-full reduced denominator. The restriction is stronger than requiring the correct power of 2 in the denominator. To quantify it uniformly over a varying menu, fix \(0\le\alpha<1\), \(\eta,\epsilon>0\), and \(0<\beta<1-\alpha\). Put \(L_p=\log p/\log\log p\). Suppose \(W_p\equiv a/b\pmod p\), \(1\le b\le\exp(\beta L_p)\) and \(|a|\le p^{1-\eta}\). Then for all large \(p\) there are **no nonzero-marker square hits** with
+\[
+ 0<|c|\le p^\alpha,\qquad 0\le s\le (2-\alpha-\epsilon)L_p ,
+\]
+where a nonzero marker means \(B_{s,c}=c s!+\sigma_s\ne0\). Indeed the maximum marker in this corridor is \(p^{2-\epsilon+o(1)}\), and \(D_s,b\) are \(p^{o(1)}\). The absolute clear-denominator difference in (1) is therefore less than \(p\); it is zero, so \(b_s\mid b\). But \(p\mid B_{s,c}\ne0\) and \(\log|B_{s,c}|\le\alpha\log p+s\log s+O(1)\) imply \(s\ge(1-\alpha-o(1))L_p\). This contradicts \(b\ge b_s=\exp((1-o(1))s)\). The exceptional zero markers at \(s=0,1\) retain their exact Wilson residue requirements. This gives a deterministic obstruction for actual Wilson digits, not a statement about the density of primes satisfying the short-representative condition.
+
+One can also retain the uniqueness conclusion without assuming any special Wilson representative, uniformly over this varying signed menu. Let \(S=\lfloor(2-\alpha-\epsilon)L_p\rfloor\). The least absolute integer representative of \(D_S W_p\bmod p\) has to equal \(D_S(H_s+\sigma_s B_{s,c}/p)\) at a hit, since that latter integer has absolute value \(<p/2\). Its fractional part after division by \(D_S\) recovers \(s\ge2\) as in the fixed-menu proof, and equality recovers \(c\). At \(s=0,1\), \(|c|<p-1\) leaves only the respective possibilities \(c=1,-1\) passing the tame test. Their Wilson residues \(0,1\) are distinct. Thus there is at most one pair \((s,c)\) across the entire signed menu, not merely across a fixed finite menu. For \(s\ge2\), the 2-adic valuation of the same integer representative also recovers \(\lfloor\log_2s\rfloor\) by subtracting it from \(v_2(D_S)\).
