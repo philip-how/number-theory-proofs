@@ -69,3 +69,6 @@ Indeed, if the defect were even, there would be a generator \(\gamma\) for the p
  (\operatorname{Tr}\delta)^2=4L^2+1\pm2L.
 \]
 Each alternative lies strictly between consecutive integer squares, an impossibility. This argument does not bound the remaining odd defect, and in particular does not assert a quartic bound for the individual cubic limb.
+
+
+In particular \(d=t-2\) exactly on the sequence \(t=2^j+2\), and \(d\gg t\) whenever the odd part of \(t-2\) is bounded. The cyclic ideal subgroup and genus quotient then give \(\sqrt{G(N)}L(1,\chi_D)\gg t^2\) on those even rows. Hence \(G(N)\gg t^4/(\log t)^2\) there, by the elementary upper bound for \(L(1,\chi_D)\) (and by trivially discarding \(D>t^5\)). This is a stronger individual-limb bound on those restricted rows only.
