@@ -1,0 +1,84 @@
+# Partial exclusion of the twelfth carry band in split prime-rank rows
+
+*AI-assisted proof note. This concerns actual squared primes, not a comparison model.*
+
+Use the notation of the [eleven-band exclusion](fermat-aurifeuillian-dyadic-carry.md): \(r\) is a large odd prime, \(n=2r=4m+2\), \(p^2\mid 2^{2r}+1\), and \(p\) has exact base-2 order \(4r\). Put \(t=v_2(p-1)\), \(A=2^t\), \(D=2^{m-2t}\), and \(E=D^2/A\). In the twelfth band \(11t<n\le12t\), suppose \(p\ge A^2/4\). Then:
+- No such witness exists eventually along any sequence with \(D=O(A^{10/11})\).
+- If the integer \(J\) defined below is bounded, the range of exclusion extends to \(D\le A^\eta\) for each fixed \(\eta<56/57\).
+
+The low-\(p\) branch of this band and the remaining large-\(D\), high-\(p\) cases are not closed.
+
+## Two exact carries
+
+The non-square Aurifeuillian half containing \(p^2\) is \(1+2\epsilon A^2D+2A^4D^2=Mp^2\), with \(\epsilon=\pm1\). The preceding note gives \(v_2(M-1)=t+1\). Set
+\[
+ b=(M-1)/(2A),\qquad J=(M+2p-3)/A^2,\qquad p=1-Ab+A^2J/2 .
+\]
+Here \(b\) is positive odd, \(J\) is a positive integer, and \(J\equiv3\bmod8\) by the quadratic inverse expansion. Indeed \(m+1\le3t\) and \(2D\mid A\) throughout this band. The half identity gives \(b=O(E)\) since \(p\ge A^2/4\). In all ranges proved below, \(D=o(A)\), so \(b=o(A)\), \(p\sim A^2J/2\), \(bJ^2\sim4E\), and \(J=O(\sqrt E)\). Also \(D\gg A^{3/4}\) and \(A\mid D^2\).
+
+The exact expansion is
+\[
+ Mp^2=1+A^2(J-3b^2)+A^3(2b^3+bJ)
+                +A^4(J^2/4-2b^2J)+A^5 bJ^2/2.
+\]
+Consequently \(k_0=(J-3b^2-2\epsilon D)/A\) is integral and
+\[
+ k_0\equiv-b(2b^2+J)\pmod{A/4}.
+\]
+If \(k_0=0\), the last congruence contradicts oddness. Squaring, substituting \(3b^2\equiv J-2\epsilon D\), and using \(A\mid D^2\), yields
+\[
+              27k_0^2\equiv25J^3-90\epsilon J^2D\pmod {A/4}.       \tag{1}
+\]
+In our range \(D\mid A/4\) eventually, so \(\ell=(27k_0^2-25J^3)/D\) is an integer.
+
+## Full high-\(p\) exclusion through \(D=O(A^{10/11})\)
+
+If \(J>A^{1/5}\), then \(b^2/A\ll D^4/(A^3J^4)=o(1)\). Also \(D,J=o(A)\), so the first carry has \(k_0=0\), already impossible. Now take \(J\le A^{1/5}\). If \(J/(D^{7/8}/A^{3/4})\to\infty\) on a subsequence, then \(k_0^2=O(1+D^8/(A^6J^8))=o(D)\) and \(J^3=o(D)\). Equation (1) modulo \(D\) must then be exact: \(27k_0^2=25J^3\). Prime valuations give \(J=3u^2\), \(k_0=\pm5u^3\), \(u\) positive odd. Reduction of the first carry modulo \(D\) gives \(b\equiv\pm u\bmod D/2\). Since \(b,u=o(D)\), this forces \(b=u\), making \(k_0=-2\epsilon D/A\) nonintegral. Thus it suffices to consider \(J\ll D^{7/8}/A^{3/4}\).
+
+In this remaining range put
+\[
+ b_0=\frac{4D^2}{AJ^2},\quad y=b/b_0,\quad z=\frac{D^2}{A^2J^3},
+ \quad Z_j=\frac{D^{7+2j}}{A^{6+2j}}\quad(j\ge0).
+\]
+Here \(y\sim1\), \(z=o(1)\), and \(Z_0\) is bounded away from zero by \(J\ge3\) and the bound on \(J\). Directly from \(Mp^2\) after division by \(2A^4D^2\),
+\[
+ y(1-8zy)^2=1+O(\Delta),\qquad
+ \Delta=\frac1{Ab_0}+\frac1{A^2J}+\frac1{A^2D}.
+\]
+The analytic inverse at \(y=1,z=0\) has nonzero derivative in \(y\), so \(y^4=1+64z+3328z^2+O(z^3+\Delta)\), with either shorter Taylor truncation permitted. For example \(y=1+16z+448z^2+O(z^3+\Delta)\), by substitution. With \(C_0=2^8\cdot3^5\), squaring the definition of \(k_0\) gives, for \(j=0,1,2\),
+\[
+ \ell J^{8+3j}
+ = C_0\left(\sum_{i=0}^{j} a_i J^{3(j-i)}Z_i\right)
+ +O\left(\frac{Z_{j+1}}{J^3}
+      +Z_0J^{3j}\Delta+\frac{D^4J^{4+3j}}{A^4}
+      +\frac{D J^{8+3j}}{A^2}
+      +\frac{J^{11+3j}}{D}\right),
+ \quad (a_0,a_1,a_2)=(1,64,3328).
+\]
+The cross terms use \(b=O(b_0)\) and \(J=o(D)\). For \(j=0,1\), every error except \(Z_{j+1}/J^3\) is \(o(1)\) uniformly for \(D\ll A^{10/11}\) and \(J\ll D^{7/8}/A^{3/4}\); for example \(D^4J^7/A^4\ll A^{-1/22}\) and \(J^{14}/D\ll A^{-3/11}\). For \(j=2\) the same errors are \(o(1)\) for bounded \(J\).
+
+If \(Z_1\to0\) along a subsequence, take \(j=0\). Because \(Z_0\) is a positive power of two with bounded denominator, clear a fixed power of two to make the asymptotic equality exact. It implies \(J^8\mid 3^5\), impossible for odd \(J\ge3\). Otherwise pass to a subsequence where \(Z_1\) is bounded below. If \(J\to\infty\), or if \(Z_2\to0\), take \(j=1\), since \(Z_2=O(1)\). Clear the bounded dyadic denominators again. For each odd prime dividing \(J\), the last term \(64Z_1\) is a unit after clearing powers of two, and the first is divisible by \(J^3\). Thus \(J^{11}\mid 3^5\), again impossible. It remains to take \(J\) bounded, \(Z_2\) bounded below. Use \(j=2\) since \(Z_3=o(1)\). The odd part of \(a_2=3328\) is 13, so for a prime dividing \(J\) the last term has valuation at most one and the earlier terms have valuation at least three. Exact equality gives \(J^{14}\mid 3^5\cdot13\), impossible.
+
+## Further bounded-\(J\) exclusion
+
+For fixed \(J\), the same computation can use an arbitrary fixed order \(j\), with all errors other than \(O(Z_{j+1})\) tending to zero for \(D\le A^\eta\), \(\eta<1\). In fact the coefficients are
+\[
+             a_0=1,\qquad a_j=\frac{8^{j+1}}{j}\binom{3j+7}{j-1}\quad(j\ge1).
+\]
+For this, put \(W=8zy\) in the exact analytic model \(y(1-8zy)^2=1\). Then \(W=8z(1-W)^{-2}\) and \(y^4=(1-W)^{-8}\); apply Lagrange inversion. The perturbation \(O(\Delta)\) retains an \(O(\Delta)\) error in \(y^4\) and causes no new large term for fixed \(J\).
+
+For \(D\le A^\eta\) with \(\eta<56/57\), \(Z_{25}\to0\). Outside the already excluded range one can choose a fixed \(0\le j\le24\) along a subsequence with \(Z_j\) bounded below and \(Z_{j+1}\to0\). Earlier \(Z_i\) are larger, since \(D/A=o(1)\). The finite arithmetic check below verifies that every \(a_j\) for \(0\le j\le24\) has cube-free odd part. Thus an odd prime dividing \(J\) has valuation at most two in the last term, whereas the earlier terms are divisible by \(J^3\). Clearing the bounded dyadic denominators and taking the exact equality contradicts \((8+3j)v_q(J)>v_q(C_0)+v_q(a_j)\).
+
+~~~python
+from math import comb, isqrt
+for j in range(1, 25):
+    numerator = 8**(j+1) * comb(3*j+7, j-1)
+    a, remainder = divmod(numerator, j)
+    assert remainder == 0
+    # All primes in this integer come from 8 and (3j+7)!.
+    for q in range(3, 3*j+8, 2):
+        if all(q % d for d in range(2, isqrt(q)+1)):
+            assert a % (q**3) != 0
+~~~
+
+The use of a bounded \(J\) in this last deduction is essential to the stated remainder estimate. It cannot be used to claim the full high branch through this larger range.
