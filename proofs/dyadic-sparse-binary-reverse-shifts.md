@@ -2,7 +2,7 @@
 
 *AI-assisted proof note. These fixed-shift statements are about infinitely recurring prime-power divisors, the reverse direction from finding infinitely many squarefree terms. They do not cover arbitrary binary weight.*
 
-Every positive shift \(c\) with at most four nonzero binary digits has an ordinary prime \(p\) for which every positive valuation \(v_p(2^n+c)=e\) recurs for infinitely many exponents \(n\). The same nine fixed primes \(3,5,11,17,41,59,101,401,1451\) suffice for all such shifts. The length-four case uses the finite modular certificate below. We first give transparent smaller tests for weight at most three and for the product shape \(2^u(1+2^A)(1+2^B)\), then certify the general four-digit case.
+Every positive shift \(c\) with at most five nonzero binary digits has an ordinary prime \(p\) for which every positive valuation \(v_p(2^n+c)=e\) recurs for infinitely many exponents \(n\). Nine fixed primes \(3,5,11,17,41,59,101,401,1451\) suffice through four digits. The length-four and length-five cases use the finite modular certificates below. We first give transparent smaller tests for weight at most three and for the product shape \(2^u(1+2^A)(1+2^B)\), then certify the general four-digit case.
 
 For context, an odd prime is ordinary if \(2^{p-1}\not\equiv1\bmod p^2\). If \(-c\in\langle2\bmod p\rangle\) at such a prime, the order modulo \(p^e\) is \(\operatorname{ord}_p(2)p^{e-1}\), and the subgroup modulo \(p^e\) is the full preimage of its subgroup mod \(p\). Thus one exponent class satisfies \(p^e\mid2^n+c\), and exactly one of its \(p\) lifts satisfies the next power. The other lifts have the required exact valuation. Below, “passes at \(p\)” means this subgroup test. Multiplying \(c\) by \(2^u\) does not change it.
 
@@ -85,6 +85,90 @@ assert remaining == [2102504, 22792, 936, 488, 240, 12, 0]
 ~~~
 
 The check is finite in the exponent residues, not a cutoff on the numerical size of the positive shift. Hence it covers every four-digit shift, however large its exponent positions.
+
+## All five-digit shifts: a meet-in-the-middle certificate
+
+Suppose the 3 and 5 tests both fail. Of the five exponent positions, there is a unique parity minority: the sum of five signs is \(0\bmod3\) precisely when one sign occurs once and the other four times. Divide by the power of 2 at that minority position; negative exponent differences are harmless modulo all odd primes since subgroup membership is invariant under multiplication by a power of 2. The remaining four positions are then odd. Modulo 5 their contributions are \(\pm2\), and for \(1\) plus four signed 2's to be \(0\bmod5\) there must be three \(+2\)'s and one \(-2\). Denote their positions by \(a,b,c'\equiv1\bmod4\) and \(d'\equiv3\bmod4\).
+
+Begin modulo \(L_0=5800\). The four ordinary primes \(11,59,101,1451\) are primitive-root tests, so a survivor must give \(1+2^a+2^b+2^{c'}+2^{d'}\equiv0\) modulo their product \(95111599\). Match the sums \(2^a+2^b\) against \(-1-2^{c'}-2^{d'}\) modulo that product. Sorting \(a\le b\le c'\) loses no possibilities. This reduces the search to 8812 tuples, of which 530 survive the first block of other primes below. Lift them to modulus \(17400\), use the next block, and only one tuple remains; all its lifts to \(34800\) pass a tested prime. The code verifies all primality, exact order and ordinariness claims independently, even for primes that are not primitive-root tests.
+
+~~~python
+from bisect import bisect_left
+from itertools import product
+from math import isqrt, prod
+
+primitive = {11:10, 59:58, 101:100, 1451:1450}
+block0 = {17:8, 41:20, 233:29, 251:50, 401:200, 1103:29, 2089:29,
+          5801:2900, 6961:1160, 9281:1160, 17401:580, 59393:232,
+          266801:2900}
+block1 = {7:3, 13:12, 1741:1740}
+block2 = {97:48, 673:48, 929:464}
+
+def setup(block, L):
+    out = []
+    for p, d in block.items():
+        assert L % d == 0
+        assert all(p % q for q in range(2, isqrt(p) + 1))
+        assert pow(2, p-1, p*p) != 1
+        assert pow(2, d, p) == 1
+        v = [pow(2, i, p) for i in range(d)]
+        assert len(set(v)) == d
+        out.append((p, d, v, {(-a) % p for a in v}))
+    return out
+
+def fails_all(row, tests):
+    return all((1 + sum(v[e % d] for e in row)) % p not in neg
+               for p, d, v, neg in tests)
+
+def lift(rows, L, multiple):
+    out = set()
+    for row in rows:
+        for shifts in product(range(multiple), repeat=4):
+            r = [u + L*j for u,j in zip(row, shifts)]
+            out.add(tuple(sorted(r[:3]) + r[3:]))
+    return out
+
+L = 5800
+assert all(d == p-1 for p,d in primitive.items())
+setup({3:2,5:4} | primitive, L)
+tests0 = setup(block0, L)
+M = prod(primitive)
+K = L*L
+I, J = range(1, L, 4), range(3, L, 4)
+v = [pow(2, j, M) for j in range(L)]
+pairs = sorted(((v[a]+v[b]) % M)*K + a*L+b
+               for a in I for b in range(a, L, 4))
+
+S = []
+candidate_count = 0
+for c in I:
+    for d in J:
+        s = (-1-v[c]-v[d]) % M
+        lo = bisect_left(pairs, s*K)
+        hi = bisect_left(pairs, (s+1)*K)
+        for k in range(lo, hi):
+            a, b = divmod(pairs[k] - s*K, L)
+            if b > c:
+                continue
+            candidate_count += 1
+            row = (a,b,c,d)
+            if fails_all(row, tests0):
+                S.append(row)
+assert (candidate_count, len(S)) == (8812, 530)
+
+S1 = lift(S, L, 3)
+assert len(S1) == 42930
+tests1 = setup(block1, 3*L)
+R = [r for r in S1 if fails_all(r, tests1)]
+assert R == [(4349,13049,15225,10875)]
+
+S2 = lift(R, 3*L, 2)
+assert len(S2) == 16
+tests2 = setup(block2, 6*L)
+assert not any(fails_all(r, tests2) for r in S2)
+~~~
+
+Thus the tested primes cover every five-digit shift, independently of the sizes of its exponent positions. The argument for three, four, and five digits uses different normalized parity patterns, so no monotonicity of the residue tests as digits are removed is assumed.
 
 ## Limits of two simple finite screens
 
