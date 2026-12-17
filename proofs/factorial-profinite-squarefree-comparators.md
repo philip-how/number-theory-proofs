@@ -110,3 +110,22 @@ For the opposite choice use the distinct-prime matching of Section 3, ignoring t
  U_p^{\,v_\ell(n!)}\equiv -c/(n!) \pmod {p^{j(n,c)}} .
 \]
 This is possible because the target is 1 modulo \(p\), and raising to an exponent prime to \(p\) is an automorphism of the principal units at each finite depth. Of its possible next digits exactly one would raise the depth past \(j(n,c)\); choose any other. The matched primes are distinct, so these prescriptions coexist, yielding all the assigned exact depths on the common density-one set of retained rows for the growing menu. In both constructions only the image of the single prime \(\ell\) is modified. The comparison still concerns profinite lifts, not the true factorials.
+
+## Opposite outcomes even with the exact midpoint and Wilson values pinned
+
+There are also two completely multiplicative profinite comparators preserving the **full** local values of both \(((p-1)/2)!\) and \((p-1)!\) at every odd prime \(p\), not merely their first digits or their square tests. In both comparators all the actual first digits are preserved. In the first, for every fixed nonzero \(c\), sufficiently late rows have no square witness in the range \(p>6n\). In the second, every fixed nonzero integer \(c\) has infinitely many witnesses in that same range, and the assigned local translate can even be made zero in \(\mathbb Z_p\). Nothing here identifies the true factorial outcome in that range.
+
+For each odd prime \(p\), let \(r=(p-1)/2\). Deform each prime \(\ell<p\) in the \(p\)-coordinate to \(\ell\exp(p t_{\ell})\), with \(t_\ell\in\mathbb Z_p\), and leave the other primes unchanged in that coordinate. The logarithm of the factorial's correcting unit divided by \(p\) is the linear form
+\[
+ L_n(t)=\sum_{\ell<p}v_\ell(n!)\,t_\ell .
+\]
+Impose \(L_r=L_{p-1}=0\) exactly; the midpoint and Wilson factorials are then pinned at all depths. For every \(2\le n<p/6\), the three rows \(L_n,L_r,L_{p-1}\) are independent even modulo \(p\). Indeed choose \(\ell_1=2\), a prime \(n<\ell_2<2n\le r\), and a prime \(r<\ell_3<2r=p-1\), using Bertrand's theorem in the nontrivial ranges. Their valuation matrix is triangular with diagonal entries in \([1,p-1]\). It follows that the pinned subspace surjects modulo \(p\) onto all values of \(L_n\bmod p\). The two constraints themselves have a unit minor, so every mod-\(p\) solution of the pinning equations lifts to an exact solution over \(\mathbb Z_p\).
+
+For avoidance, for each ordinary contact in \(2\le n<p/6\) and \(|c|\le p^{1/3}/10\), the inappropriate second digit is a single affine hyperplane in the pinned mod-\(p\) space. By the short-gap estimate the entire menu furnishes fewer than \(p\) hyperplanes for large \(p\). Each excludes only a fraction \(1/p\) of that space, so one can avoid them all and lift while retaining the pins. Choosing these coordinates simultaneously gives the asserted lack of high witnesses for every eventually included fixed \(c\).
+
+For recurrence, [Li Lai's largest-factor theorem](https://arxiv.org/abs/2103.14894) gives infinitely many \(n\) with a prime \(p>6n\) dividing \(n!+c\), for each fixed nonzero \(c\). Enumerate each shift infinitely often and take the next \(n\) larger than every previously chosen prime, ensuring distinct new \(p\)'s. At this \(p\), solve the three linear equations
+\[
+ L_r=L_{p-1}=0,\qquad
+ L_n=p^{-1}\log(-c/n!).
+\]
+The logarithm is defined since the tame contact makes its argument a principal unit. The triangular minor is invertible over \(\mathbb Z_p\), so this gives the exact prescribed value at \(n!\) and retains both pins. The product of these local constructions defines one completely multiplicative map into \(\widehat{\mathbb Z}\). Like the earlier comparator it preserves true second digits for every \(n\ge p\), because the correcting unit is \(1\bmod p\) and \(p\mid n!\) then. These constructions isolate the need for more than canonical digit data when reasoning about far-interior witnesses.
