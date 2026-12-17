@@ -35,3 +35,12 @@ In particular \(\Gamma\) is integral over \(\mathbb C[z]\) with norm \(\tau z\).
  A_1(z)^2-A_2^2 P(c_*z^k)=\tau z.
 \]
 Its top degree forces \(\deg A_1=k\). If \(A_1\) has a term of largest degree \(j\) strictly between \(0\) and \(k\), its square has a nonzero term of degree \(k+j\), which the right-side expression cannot have. Thus \(A_1\) is a linear combination of \(z^k\) and \(1\). The left side has zero coefficient of \(z\) because \(k>1\), a contradiction. This eliminates every fixed defect \(k>1\). The final kernel bound follows from the exact cyclic subgroup order, genus theory, and the regulator \(\log U\asymp_b t\).
+
+
+## Prime-power bases sharing a factor with the parameter
+
+For a fixed prime \(p\), allow \(x=p^n\) and any positive integer \(a\), subject to the same condition \(4x\equiv\sigma\bmod C\). This condition implies \(p\nmid C\). Write \(e=v_p(a)\), \(a_0=a/p^e\), and \(\delta_2=1\) for \(p=2\) and \(0\) otherwise. For large \(n\), \(v_p(P(x))=2e\) and \((Y/p^e)^2\) is close to \(a_0^2\), with precision \(\gg_{a,p}n\). Thus \(p\) splits in the quadratic field; at 2 this follows also by reducing the normalized odd radicand modulo 8. The integral element
+\[
+ \lambda=\frac{x+\sigma a+Y}{p^e\,2^{\delta_2}}
+\]
+has norm \(\sigma p^{n-2e-2\delta_2}\) and unit trace at \(p\), so it chooses one prime above \(p\). At its unit place, \(\lambda\) is close to \(2^{1-\delta_2}\sigma a_0\) and \(U\) to \(C\), with rational comparison factors prime to \(p\). Those factors have disjoint prime supports after removing a possible trivial factor: \(a_0\) is coprime to \(C\), and \(C\) is odd. The fundamental-unit proof for \(U\) is unchanged. Taking \(L=n-2e-2\delta_2\) and \(x=p^{2e+2\delta_2}z^k\) in the balanced-generator and polynomial norm arguments proves that the prime ideal has exact class order \(L\) eventually. This includes \(x=(p^f)^t\) upon putting \(n=ft\).
