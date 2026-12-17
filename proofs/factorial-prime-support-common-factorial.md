@@ -61,3 +61,44 @@ Let δ→0. Per-prime capacity is [(2−log 3)/r+o(1)] (log log p)/log p, replac
 The same estimates apply to the **high** witnesses \(p>n\) for a single fixed nonzero polynomial \(F\in\mathbb Z[X]\), without any claim about small-prime squarefreeness. A transfer marker is \(F(a_i)P_i-F(b_i)\). For sufficiently large starts such a marker is nonzero: for large gaps this follows by polynomial growth of \(F\) versus the product, and each of the remaining bounded lags gives a nonzero polynomial because its two degrees differ. The low-gap polynomial count has degree \(h+\deg F\), leaving the same \(O_F(N^{2/3})\) occupation bound.
 
 Cross multiplication gives \(F(b_j)F(a_i)P_i-F(b_i)F(a_j)P_j\), costing \(O_F(\log N)\) in (1), which is negligible when \(t\ge N^{1/3}\). Retain gaps containing more than a sufficiently large fixed number of primes \(q>N\); then one of them does not divide any of the four coefficient values, since the total coefficient logarithm is \(O_F(\log N)\). The almost-all short-interval prime count gives the required stronger retention with the same \(o(N)\) length loss. All conclusions therefore apply to the support of high witnesses for \(n!+F(n)\). For a menu of polynomials one cannot automatically combine this argument across different polynomials: an exact bounded-lag factorial transfer may be an identity.
+
+
+## An elementary proof of both first-order thresholds
+
+The almost-all short-prime input can be removed for the main coefficient and weighted liminf. Group the gaps for a prime by their ordered shift pair. Within a group the products \(P_i,P_j\) have the same prescribed residue modulo \(p^r\), so their difference is divisible by \(p^r\). It is nonzero whenever the two products differ, and division by \(\min(h_i,h_j)!\) gives (1).
+
+The multiplicity of a fixed product within the dyadic block is \(O(\log N)\). Indeed \(v_2(P_i)=h_i+O(\log N)\) by the binary digit-sum form of Legendre's formula; a given product therefore has only \(O(\log N)\) possible lengths. At fixed length the product strictly increases with its left endpoint. Let \(K_0=O(\log N)\) be an integer bounding the product multiplicity. In each ordered shift group sort the retained lengths \(h_i\le H\). For \(i>K_0\), some one of the preceding \(K_0\) products is different from \(P_i\); comparing to it in (1) gives a deduction of at least \(\ell(t)h_{i-K_0}\) from \(x h_i\). Sum within each group and then over the fixed number of groups. The total retained length is at most the original block length, and the boundary loss is now \(O(xK_0H)\). No gaps need be removed for being prime-free. Taking \(H\asymp\sqrt{Nt/(xK_0)}\), the combined discarded and boundary errors in the resulting occupancy count are
+\[
+ O_C(K_0+\sqrt{NxK_0/t}),
+\]
+with main term \(N(x-\ell(t))/(rt-O_C(1))\) as before.
+
+For the density proof apply this only for \(L_0\le t\le N\). Summing the errors against the support envelope costs \(O(N/x)\), by partial summation of \(t^{-1/2}\) and \(K_0\asymp x\). Above \(N\), the original spacing bound \(O(1+Nx/t)\) summed to \(O(Nx)\) costs \(O(N\log x/x)=o(N)\). The main integral now stops at \(\log t=\log N\), which has the same limiting endpoint \(1\). For the weighted prime capacity, use the original spacing between the first possible row \(\gg t/\log t\) and \(N=t\) in fixed-ratio blocks, at cost \(O(\log\log t/t)\). In the belt \(t\le N\le t^3\) use the elementary comparison with main length \(\delta N\) for the fixed-ratio blocks. The new errors after weighting sum to \(O_\delta(1/t)\): per block they are \(O(1/N+1/\sqrt{Nt})\). Above \(t^3\) use the same small-gap polynomial bound as before. This proves both first-order results without the short-prime theorem.
+
+For a single fixed polynomial \(F\), a corresponding elementary comparison also works. The normalized ratio \(F(a) \prod_{j=1}^h(a+j)/F(a+h)\) is strictly increasing in \(a\) for large \(N\le a<a+h\le2N\) and fixed \(h\): the product contributes at least \(h/(2N)\) to its logarithmic derivative, while the difference of the two \(F'/F\) terms is \(O_F(h/N^2)\). Its 2-adic valuation is \(h+O_F(\log N)\), since each polynomial value has logarithmic height \(O_F(\log N)\). Equal ratios have multiplicity \(O_F(\log N)\) as above, and cross multiplication followed by division by the shorter factorial gives the same main estimate. This applies to high witnesses only.
+
+## At the critical support coefficient
+
+For the following second-order refinement we do use the quantitative almost-all short-prime estimate. Let \(\beta_0=r|\mathcal C|/(2-\log3)\). Suppose, for a fixed \(D<2\), that the actual support eventually satisfies
+\[
+ K(t)\le\beta_0\,\frac{t}{(\log t)^2}
+             \left(1+D\frac{\log\log t}{\log t}\right).
+\]
+Then in every sufficiently large block the number of good pairs is at least
+\[
+ \left(\frac{\beta_0}{r}(4-2D)+o(1)\right)
+ N\frac{\log\log N}{\log N}.
+\]
+As before the actual support envelope is not proved.
+
+Use the prime-bearing comparison with the cutoff \(H\asymp\sqrt{Nt/x}\), taking \(H\le N\), in place of \(N/\sqrt x\). Its boundary and discarded-count costs are \(O(1+\sqrt{Nx/t})\) per prime and \(O(N/x)\) after summation all the way to \(L_1\). The short-prime estimate with exceptional set \(O_A(N/(\log N)^A)\) makes the prime-free-gap cost \(O_A(N/(\log N)^A)\) after summing the reciprocal \(t\) bound. The lower belt and smooth-envelope derivative errors are \(O(N/x)\). Put \(x=\log N\), \(\ell=\log x\), \(u_0=x/3+\ell\), \(u_1=x+\ell+O(1)\); changing the harmless fixed constants in \(x\) or in these endpoints costs \(O(N/x)\). The two main integrals are then
+\[
+ \int_{u_0}^{u_1}\frac{x+\ell-u}{u^2}\,du
+       =2-\log3-\frac{4\ell}{x}+O(1/x),
+ \qquad
+ \int_{u_0}^{u_1}\frac{(x+\ell-u)\log u}{u^3}\,du
+       =(2+o(1))\ell/x.
+\]
+The second evaluates its leading coefficient through \(\int_{1/3}^1(1-v)v^{-3}\,dv=2\). Taking the positive part in the first only changes its error. Since \(\beta_0(2-\log3)/r=|\mathcal C|\), subtracting the bad-pair bound gives the assertion.
+
+For clarity, the quantitative input used here follows from the standard Huxley–Ingham density estimate and the Vinogradov–Korobov zero-free region, with ample room at length \(N^{1/4}\). Let \(H=\lfloor N^{1/4}\rfloor\) and apply the truncated explicit formula at height \(T=N^{3/4}(\log N)^B\), taking \(B\) large, to real endpoints in the middle half of their integer intervals. Its error is \(O_A(H(\log N)^{-A})\). Cauchy and Fubini bound the integrated squared zero contribution to the prime interval by \(H^2\) times the integral of \(|\sum_{|\gamma|\le T}x^{\beta-1+i\gamma}|^2\) over \([N,3N]\). The latter is at most a constant times \(N(\log T)^2\sum_\rho N^{2(\beta-1)}\): each cross kernel decays as \(1/(1+|\gamma-\gamma'|)\), and each unit ordinate interval has \(O(\log T)\) zeros. The density exponent \(12/5\) gives a strict power margin \(2-(3/4)(12/5)>0\); partial summation and the zero-free region make the residual sum smaller than every fixed negative power of \(\log N\). A prime-free integer interval then costs a constant times \(H^2\) throughout its middle half, since the number and weight of higher prime powers there are negligible. This proves the needed exceptional-set rate. See [Huxley's density estimate](https://gdz.sub.uni-goettingen.de/download/pdf/PPN356556735_0015/PPN356556735_0015.pdf#page=173) and [Harman's short-interval formulation](https://www.cambridge.org/core/services/aop-cambridge-core/content/view/C885221127FEABB68D7C7469B94E3E57/S0305004196001193a.pdf/primes_in_short_intervals.pdf).
