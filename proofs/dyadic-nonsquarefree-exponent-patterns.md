@@ -95,6 +95,8 @@ The final CRT modulus is at most \(2^K(2Y)^{4L}\), of logarithm \(O_\delta(L^{1+
 
 ## 8. Effective log-scale blocks by canceling the exceptional character
 
+A [later companion proof](dyadic-nonsquarefree-logarithmic-patterns.md) reaches the effective bound \(L\gg\log X/\log\log X\) unconditionally, and gives an \(\exp(O(L\log L))\) modulus for arbitrary offset patterns. The Chebotarev pools below remain an input to that proof.
+
 The base-two interval bound improves to
 \[
  L\gg\frac{\log X}{\log\log X\,\log\log\log X}
