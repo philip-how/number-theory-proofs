@@ -73,3 +73,5 @@ For \(\tau=0\) the estimate \(O_{c,\varepsilon}(X^{1/4+\varepsilon})\) also hold
  0\le s\le \frac{1}{10}\frac{\log X}{\log\log X}.
 \]
 Indeed \(C_s=\prod_{i=1}^s(i-2/5)\), so \(|a|\le X^{1/2+o(1)}\) and \(\operatorname{den}(a)\le |c|^5 5^{5s}=X^{o(1)}\). With \(\tau=0\), the formula for \(\lambda\) bounds its two embeddings by \(O(1+|a|/\sqrt X)=X^{o(1)}\), in a lattice whose denominator divides \(\operatorname{den}(a)\). Thus there are only \(X^{o(1)}\) possible \(\lambda\)'s across these offsets, counting the offsets separately if needed. None is zero, and all preceding degree and noncylindricity arguments are uniform in the parameters. This still concerns only the specified fixed phase formula at each offset.
+
+If \(a\) is odd integral and \(\tau\in\mathcal O_F\), the exceptional branch \(\lambda=0\) is absent for every \(T\). Indeed it would give \(Q=a+2a\tau\pi\equiv1\bmod2\), which is impossible by the order-5 argument in the preceding section. This applies in particular at the exact \(c=\pm1,\ s=0\) anchor.
