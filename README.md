@@ -47,7 +47,7 @@ Proofs, LaTeX sources, and Lean formalizations collected in December 2026.
 
 | Result | What it proves | Files |
 | --- | --- | --- |
-| Sparse binary reverse shifts | Nine fixed ordinary primes certify recurring exact square depths for every positive shift of binary weight at most four. | [Proof note](proofs/dyadic-sparse-binary-reverse-shifts.md) |
+| Sparse binary reverse shifts | A finite set of ordinary primes certifies recurring exact square depths for every positive shift of binary weight at most five. | [Proof note](proofs/dyadic-sparse-binary-reverse-shifts.md) |
 | Required actual lifted orders | Independent signed S-unit relations force actual lifted orders to exceed every fixed multiple of squared logarithmic size; some signed-order rational cones have summable occurrence budgets. | [Proof note](proofs/shifted-powers-required-lifted-order.md) |
 | Conditional index-purity cutoffs for `2^n±3` | Uniform Artin pair correlation and GRH improve the actual ordinary lifted-order cutoff. Finite Kummer tests certify the `4n²` cutoff on a positive proportion for each sign. | [Proof note](proofs/shifted-powers-pcc-lifted-orders.md) |
 | Factorial owners with small neighboring kernels | Quadratic and cubic thin prime families give unrestricted-phase isolated-owner exclusions, with stronger bounds available in the cubic cases. | [Proof note](proofs/factorial-neighbor-kernel-isolated-owners.md) |
