@@ -107,3 +107,27 @@ Choose $\epsilon,\delta>0$ with $2\epsilon+2\delta<1/32$ and take $K=R^\delta$. 
 Filip Saidak, “New Erdős–Kac type theorems,” Archiv der Mathematik 85 (2005), 345–361, Theorem 1.1 (https://uncg.edu/~f_saidak/basel.pdf), already states the following Gaussian limit for squarefree fixed bases under the quasi-GRH uniform Kummer strip/split-count condition in Lemma 2.3. The checked 31/32 strip discharges the hypothesis for base 2; this is not a new law. Saidak's Lemma 5.2 also establishes stronger bounded moments of the residual index under that condition.
 
 For a short direct proof, set I(p)=(p−1)/ord_p(2). On Y<p≤2Y the event ℓ|I(p) for prime ℓ is complete splitting in E_ℓ=Q(ζ_ℓ,2^(1/ℓ)), of degree ℓ(ℓ−1). Summing the nonnegative smoothing majorant's splitting count over ℓ≤Y^ε gives O(Y/log Y) since Σ_ℓ1/(ℓ(ℓ−1)) converges and ε<1/32 makes summed strip errors o(Y/log Y). At most O_ε(1) larger primes divide any I(p), as I(p)≤2Y. Dyadic summation and Markov therefore give ω(I(p))=O_P(1). The difference between ω(p−1) and ω(ord_p(2)) is at most ω(I(p)). Halberstam’s shifted-prime Erdős–Kac law for ω(p−1) and Slutsky then give the standard Gaussian limit for (ω(ord_p(2))−log log p)/sqrt(log log p) over primes p≤X. This specifically uses prime moduli; no composite-modulus conclusion is made here.
+
+
+## Growing numbers of rank factors: a lower-tail estimate
+
+The grouped sieve also gives a bound with a growing factor threshold. Let
+\(I(u)=1-u+u\log u\) for \(0<u<1\), and let \(\omega_{\rm odd}\) count distinct odd prime factors. For fixed \(0<u<1\), the proportion of primes \(p\le X\) with
+\(\omega_{\rm odd}(\operatorname{ord}_p(2))\le u\log_3 X\) is at most
+\[
+ (\log_2 X)^{-I(u)+o(1)}
+\]
+using the unconditional polylogarithmic-depth sieve. With the cited fixed zero-free strip, the proportion with
+\(\omega_{\rm odd}(\operatorname{ord}_p(2))\le u\log_2 X\) is at most
+\[
+ (\log X)^{-I(u)+o(1)}.
+\]
+Here the iterated logarithms are natural.
+
+For uniformity when \(k\) grows, take the test bound \(Z=(\log X)^{c/(k+1)}\) in the first case and \(Z=X^{c/(k+1)}\) in the second, with an absolute sufficiently small \(c>0\). The polynomial growth of the fields and total sieve weights in \(Z^{O(k+1)}\) satisfies the same error bounds as above. For the unconditional case, all joint moduli are bounded by a fixed sufficiently small power of \(\log X\); for the strip case they are bounded by a sufficiently small power of \(X\). The exceptional ranks with all odd factors through \(Z\) can now be counted as \(O((1+Z)^k(1+\log X)^{k+1})\) possible ranks. Splitting ranks at \(\sqrt X\) as before leaves a power-saving exceptional count in both cases. Omitting the bad product \(D\) from a sieve changes its denominator by at most \(D/\varphi(D)\): decompose the squarefree summands of the full denominator into their factors dividing \(D\) and those coprime to \(D\). Thus the constants in the grouped main estimate can be taken absolute.
+
+Writing \(L=\sum_{\ell\le Z,\,\ell\ {\rm odd\ prime}}1/(\ell-1)=\log\log Z+O(1)\), the summed main estimate divided by \(\pi(X)\) is
+\[
+ \ll \frac{1}{\log Z}\sum_{j<k}\frac{L^j}{j!}.
+\]
+In the first case \(k=\lfloor u\log_3 X\rfloor\), and in the second \(k=\lfloor u\log_2 X\rfloor\); in each \(k/L\to u\). Stirling's formula bounds the expression by \(\exp(-I(u)L+o(L))\). In the smoothed strip argument, sum the bound on dyadic blocks, treating \(p\le\sqrt X\) trivially; on the remaining blocks the iterated logs in this estimate differ by \(O(1)\), so the exponent stays the same. These are bounds for the rank support, not for the high square divisors themselves.
