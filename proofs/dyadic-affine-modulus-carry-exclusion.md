@@ -57,7 +57,7 @@ All heights are \(O_{e,c}(\log s)\), so [Matveev's theorem](https://www.mathnet.
 
 ## Beyond the depth coefficient with a varying odd multiplier
 
-Fix the unit residue \(a=\pm1\) and \(b,c,e\). Write \(u=g^A\) with \(g>1\) an odd integer and \(A\ge1\), put \(L=\log_2 u\), \(L_0=\log_2 g\), and let \(0<\xi<1/2\) be fixed. Suppose \(L\le s\) and \(L_0\le s^{1/2-\xi}\). For an effectively computable sufficiently small constant \(\kappa>0\), uniformly in these multipliers no nonzero row has an actual divisibility by \(p^e\) whenever
+Fix the unit residue \(a=\pm1\) and \(b,c,e\). Write \(u=g^A\) with \(g>1\) an odd integer and \(A\ge1\), put \(L=\log_2 u\), \(L_0=\log_2 g\), with no size restriction on \(u\). For an effectively computable sufficiently small constant \(\kappa>0\), uniformly in these multipliers no nonzero row has an actual divisibility by \(p^e\) whenever
 \[
  n\le s\left(\frac{e\log_2 p}{L}-1\right)
       +\frac{\kappa s^2}{L L_0^2(1+\log L_0)^2}.
@@ -65,7 +65,7 @@ Fix the unit residue \(a=\pm1\) and \(b,c,e\). Write \(u=g^A\) with \(g>1\) an o
 \]
 Here \(\log L_0\) is natural. In particular one may take \(g=u\) when \(L\le s^{1/2-\xi}\); for a perfect-power multiplier the improved coefficient depends on the smaller base \(g\), and \(u\) can be exponentially large in \(s\). Since \(\log_2 p=s+L+O_{a,b}(1)\), (5) adds both an \((e-1)s+O_{a,b,e}(s/L)\) term and the displayed positive term to \(e s^2/L\). For \(u\) at most a fixed power of \(s\), the latter grows faster than \(s\).
 
-Let \(\eta=\kappa/[L_0^2(1+\log L_0)^2]\), and \(\delta=\lambda/L_0\) for a second small constant \(\lambda>0\) chosen first. We may assume \(n\ge(e-\tfrac12)s^2/L\) by (1); hence \(J=\lceil n/s\rceil\) and \(q=\lfloor n/s\rfloor\) both have size comparable to \(s/L\), since \(L\le s\) and \(e\ge2\). In particular \(A J,A q\ll s/L_0\). The \(-1\) in the first term of (5) absorbs the ceiling and gives \(u^J/p^e\le B^\eta\), and likewise for \(q\).
+Let \(\eta=\kappa/[L_0^2(1+\log L_0)^2]\), and \(\delta=\lambda/L_0\) for a second small constant \(\lambda>0\) chosen first. We may assume \(n\ge(e-\tfrac12)s^2/L\) by (1). First assume \(L\le s\) and \(L_0\le s^{5/12}\); the other ranges use the elementary argument below. In this range, \(J=\lceil n/s\rceil\) and \(q=\lfloor n/s\rfloor\) both have size comparable to \(s/L\), since \(L\le s\) and \(e\ge2\). In particular \(A J,A q\ll s/L_0\). The \(-1\) in the first term of (5) absorbs the ceiling and gives \(u^J/p^e\le B^\eta\), and likewise for \(q\).
 
 In the negative remainder (2), if \(v\le(1-\delta)s\), reduce modulo \(B\), multiply by \(b^e\), and divide by \(2^v\). The congruence \(b^ec2^v u^J\equiv-b^eT_J(a/b)+ma^e\bmod B\) guarantees that this division has an integer numerator. It gives an odd rational unit \(C\), of denominator dividing \(b^e|c|\), such that
 \[
@@ -90,6 +90,8 @@ One can also use \(c u^q+2^rT_q(p)=m'p^e\) alone. For fixed \(a,b,c,e\), if \(u\
  n\le \frac{s(e\log_2 p-\log_2(4|c|))}{\log_2 u},
 \]
 the assumptions hold for large \(s\); here \(q=O_e(s)\). This gains a block-length term over the cutoff \(e s^2/\log_2u\) in this range.
+
+This elementary argument proves (5) in its remaining ranges, \(L>s\) or \(L_0>s^{5/12}\). Here \(q=O_e(1+s/L)\) and \(u\) exceeds every fixed power of \(q+1\). Subtracting the elementary endpoint from the one in (5) gives \(-s+\eta s^2/L+s\log_2(4|c|)/L\). If \(L>s\), the middle term is at most \(\eta s\); if \(L_0>s^{5/12}\), it is \(O(s^{3/4})\) since \(L\ge L_0\). The difference is negative for large \(s\) in both cases.
 
 For a unit residue with \(b=1\), the first estimate also gives a necessary constraint on the actual odd part \(u\) of \(p-a\). Along growing witnesses with \(L=\log_2 p=o(n)\), one must have \(\log_2 u\ge(e-o(1))L^2/n\). If \(\log u\) is appreciable compared with \(L\) this is automatic; otherwise \(s=(1-o(1))L\) and (1) forces it. In particular, if a high square owner is near a scale \(L\asymp n/\log_3 n\), its odd part cannot have logarithm \(o(n/(\log_3 n)^2)\). This is an actual restriction at that scale, not a statement about the distribution of such owners. If \(u=1\) the affine unit equation reduces to \(p=2^s\pm1\) for \(b=1\); the simple period calculation already controls these separate cases.
 
