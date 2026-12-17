@@ -89,3 +89,33 @@ because \(p-3r=2v\). There are three cases:
 - If \(x\) is odd and \(b=(p-x)/2\) is not smooth, both \(b,r\) are primes exceeding \(p/4\). Neither is divisible by 3. Since \(x\equiv p\bmod3\) would force \(3\mid b\) and \(x\equiv2p\bmod3\) would force \(3\mid r\), write \(x=3u\). Put \(a=p-8u\); now \(v=9u-p\) and \(9a+8v=p\). The reflections \(8u\leftrightarrow a,\ 9a\leftrightarrow8v\) are smooth (\(u,a,v<p/4\)) and give \(d(v)=d(9)+d(u)=d(3)+d(x)\).
 
 This verifies the band formulas for all entries. For a lower-band outside prime \(q\) put \(s=p-3q\), \(w=p-2q\), \(b=(p-q)/2\). The row at \(3q\) holds by definition. The row \(q\leftrightarrow2b\) follows from the upper-band formula at \(b\). For \(2q\leftrightarrow w\), set \(t=4q-p\). Then \(t<p/3\), \(3t+4s=p\), and either the smooth reflection at \(3t\), or the lower-band formula when \(t\) is outside, gives \(d(t)=d(4s)-d(3)\). Applying the upper-band formula at \(w\) gives \(d(w)=d(t)-d(2)=d(2)+d(q)\). For an upper-band outside prime \(q\) put \(b=(p-q)/2,\ r=p-2q,\ c=p-3b\); the row at \(2q\) is built in. The same identity \(3r+4c=p\) and the smooth reflection or lower-band formula at \(r\) give \(d(r)=d(4c)-d(3)\); hence \(d(q)=d(r)-d(2)=d(2)+d(b)\), the row at \(q\). Primes above \(p/2\) use their single row with smooth even opposite side as before. These exhaust all rows. The extension to the universal group and the proof of the cyclic cokernel are unchanged.
+
+## 6. Quantitative rank below the quarter cutoff
+
+For \(n=\lfloor p/5\rfloor\) the rank of the unmodified \(n\)-smooth reflection matrix over \(\mathbb F_p\) is at least
+\[
+ (13/16-o(1))\,\pi(n)\qquad(p\to\infty,\ p\ \text{prime}).
+\]
+This does not give full rigidity at one fifth. It shows that a substantial proportion of independent constraints survives even when some of the original digits are no longer forced.
+
+We use this elementary identity: if \(kx=p+v\), with \(0<v<x\le n\), \(k,k-1\) smooth, and \(v\le n\), put \(a=x-v>0\). The smooth reflections
+\((k-1)x+a=p\) and \(ka+(k-1)v=p\) imply \(d(v)=d(k)+d(x)\) for any homogeneous smooth solution.
+
+Start with the full-rank smooth system at \(N=\lfloor p/4\rfloor\) from §5 and eliminate each prime \(q\in(n,N]\) using its reflection at \(4q\). Put
+\[
+ t=p-4q,\qquad b=(p-q)/2,\qquad s=p-2q,\qquad u=(p-3q)/2.
+\]
+The pivot sets \(d(q)=d(t)-d(4)\) with \(t\le n\). These rows are distinct, and a pivot contains no other eliminated prime. An eliminated prime occurs only at \(q,2q,3q,4q\) below \(p\). The reflected \(3q\) row is always redundant after substitution: set \(w=(5q-p)/2\). Both \(5u+3w=p\) and \(5t+8w=p\) are smooth reflections on the retained primes, and subtracting their equations gives \(d(t)-d(u)=d(8)-d(3)\). This is precisely what \(3q\leftrightarrow2u\) requires.
+
+At least one of the \(q\) and \(2q\) rows is also redundant:
+- If \(q\equiv p\bmod3\), write \(b=3e\). Then \(8e=p+t/3\) with \(0<t/3<e\le n\). The identity above gives \(d(t)=d(8)+d(b)\), which is the \(q\leftrightarrow2b\) row after substitution.
+- If \(q\equiv2p\bmod3\), write \(s=3e\). Then \(6e=p+t\) with \(0<t<e\le n\). The identity gives \(d(t)=d(2)+d(s)\), which is the \(2q\leftrightarrow s\) row after substitution.
+
+In the second case, when also \(q\equiv p\bmod4\), the remaining row is redundant too. Indeed \(b=2e\), so \(16e=3p+t\). With \(a=p-5e=(p-5t)/16>0\), the smooth reflections \(5e+a=p\) and \(16a+5t=p\) give \(d(t)=d(16)+d(e)=d(8)+d(b)\). Throughout, the assertions that the individual arguments are at most \(n\) follow from \(p/5<q<p/4\); the fixed small multipliers are retained for sufficiently large \(p\). Treating an absent row as imposing no constraint only improves the bound.
+
+The PNT in the fixed reduced classes modulo 12 gives the extra redundancy for \(1/4+o(1)\) of eliminated primes. Row and column elimination at the pivots leaves rank \(\pi(n)\). To reduce this new system to the unmodified \(n\)-smooth one, discard at most one remaining constraint per eliminated prime except in that extra quarter. Thus the loss is at most
+\[
+ (3/4+o(1))(\pi(N)-\pi(n))
+   =(3/16+o(1))\pi(n).
+\]
+This also bounds the dimension of the ambiguity for the inhomogeneous first Fermat digit, but it does not give any upper bound on isolated factorial square witnesses.
