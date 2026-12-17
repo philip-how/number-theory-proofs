@@ -1,4 +1,4 @@
-# Polynomial-width prime-divisor exclusion at cubic and sextic factorial anchors
+# Polynomial-width prime-divisor exclusion at factorial anchors
 
 *Research note, 17 December 2026. AI-assisted derivation. This excludes prime divisors in specific ranges, not all square divisors of a fixed factorial shift.*
 
@@ -34,3 +34,12 @@ At \(2h,4h\) use instead the cubic congruences and the two linear-in-\(L\) marke
 A direct check of the sextic marker covered 711 primes up to 12,000, including all actual first-power hits in the tested offsets \(|s|\le4\) for shifts \(\pm1,\pm2,5,7\). The statements above use only the norm and factorial congruences and do not depend on the finite check.
 
 Since the bound counts \((p,n)\) pairs, for almost every row \(n\) it excludes first-power and square divisors in the corresponding \(O(n^{1/4-\delta})\) windows around \(6n,3n,3n/2,6n/5\), in the indicated prime residue class only.
+
+
+## Quartic, midpoint and endpoint windows
+
+For \(p=4r+1=a_0^2+b_0^2\) with \(a_0\) odd and \(b_0\) even, the classical [Gauss binomial congruence](https://www.impan.pl/shop/en/publication/transaction/download/product/83968) gives \(\binom{2r}{r}^2\equiv 4a_0^2\pmod p\). Wilson yields \(((2r)!)^2\equiv-1\), hence \((r!)^4\equiv-1/(4a_0^2)\). Write \(v/u\) for the factorial ratio at a signed offset \(s\) from \(r\), using \(4\)-step products in the numerator and \(4^{|s|}\) in the denominator for positive \(s\), or the inverse arrangement for negative \(s\). Then any hit forces \(p\mid 4a_0^2c^4u^4+v^4\), clearing the fixed denominator of \(c\). The marker is positive, and the same count over \(a_0,s\) proves the polynomial-width bound at \(r,3r\) (using Wilson reflection for the latter), now for \(p\equiv1\pmod4\). For \(c=\pm1\) and the exact lower anchor, \(4a_0^2+1=kp\) with \(1\le k\le4\) and \(k\equiv1\pmod4\), hence \(k=1\). This requires \(b_0^2-3a_0^2=1\); by the Pell equation there are \(O(\log X)\) such candidates up to \(X\), and none with \(p\equiv1\pmod8\) because \(p=4a_0^2+1\) with \(a_0\) odd. The reflected center has the same conclusion.
+
+For \(c=\pm1\), the endpoint \(n=p-1-m\) is governed by \(m!\equiv\pm1\pmod p\), by Wilson. The nonzero markers \(m!\pm1\) for \(m\ge2\) give \(O(1+S+S^2\log(2S)/\log X)\) pairs with \(0\le m\le S\), apart from \(p=n+1,n+2\). At the midpoint \(u_0=(p-1)/2\), Wilson gives \((u_0!)^2=(-1)^{u_0+1}\). For \(n=u_0+s\), write \(v/u\) for the factorial ratio using odd \(2\)-step products on one side and \(2^{|s|}\) on the other. A hit forces \(u^2-(-1)^{u_0+1}v^2=0\bmod p\); the marker is nonzero for \(s\ne0\) by parity (and has just two possible forms for each offset). Its log size gives the same bound, apart from \(p=2n+1\). For the residue class \(n\equiv1\bmod6\), all three exceptional center candidates are composite for sufficiently large \(n\).
+
+Consequently for relative density one of rows \(n\equiv1\bmod6\), both \(n!\pm1\) are free even of first-power prime divisors in the endpoint and midpoint windows of width \(o(\sqrt n)\), and in the cubic, quartic and sextic windows of width \(o(n^{1/4})\) in the stated prime residue classes. These width statements use the pair counts against the number of rows, not against the number of primes; no extra logarithmic loss is required. They do not constrain primes outside these windows.
