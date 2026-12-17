@@ -92,3 +92,18 @@ At fixed \(A,k\), the dimension-two upper sieve for \(r,Akr+1\) prime and \(r\le
        +O\big((Y/(Ak))^{1/2+o(1)}\big).
 \]
 Indeed there are two forbidden classes at odd \(\ell\) unless \(\ell\mid k\), since \(A\) is a power of two. Also \(\log(Y/(Ak))\gg\log Y\) uniformly in this range. Expanding the singular factor into a divisor sum gives the reciprocal-weighted average \(O(\log\log Y)\) over \(k\le\log Y\). Summing \(A^{-1}\) and the errors proves the count, and dyadic summation gives the weighted convergence. Thus a complete cover needs to be tested by the represented rows or ranks, not by the thinness of selected witness primes.
+
+
+## One density bound for an entire tail of plus colors
+
+The fixed-color estimate above is summable, so it also gives an unconditional simultaneous statement. For every \(S\ge0\), the odd \(u\) for which some
+\[
+ 2^{2^s u}+1,\qquad s\ge S,
+\]
+has an ordinary prime square have a natural density at most \(O(2^{-S}\log(S+2))\), relative to odd \(u\). In fact there are at most \(O(X\,2^{-S}\log(S+2))\) such \(u\le X\), with an absolute constant and uniformly in \(S\). Sum the bounds \(X/b_p\) for multiples of the ordinary bases over all the colors \(s\ge S\). There is no \(+1\) error, because the conditions are divisibility rather than arbitrary residue classes. Absolute summability also gives existence of the natural density by finite truncation. This controls every color in the tail for each surviving \(u\); it is not just a separate assertion with one exceptional set per color. The number of ordinary-bad colors for any *one* odd \(u\) is at most \(\omega(u)\), since an ordinary owner must divide \(u\) and each owner has just one plus color.
+
+Let \(\Delta_{W,S}\) be the upper natural density (equivalently logarithmic density) of odd \(u\) avoiding all Wieferich squares across this entire tail; let \(\Delta_S\) be the analogous density for actual simultaneous squarefreeness. The same finite-list association and Davenport–Erdős argument, now with the union of all the ranks in the tail, gives
+\[
+ (1-O(2^{-S}\log(S+2)))\Delta_{W,S}\le \Delta_S\le\Delta_{W,S}.
+\]
+This controls the ordinary loss uniformly even for a highly constrained Wieferich survivor set. It does not show that \(\Delta_{W,S}\) is positive: a single nonsquarefree Fermat seed in the tail makes \(\Delta_{W,S}=0\).
