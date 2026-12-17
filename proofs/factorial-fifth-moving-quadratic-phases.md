@@ -38,3 +38,30 @@ The \(x_i\) are independent linear forms in the four integer coordinates of the 
 ## Exact shifts at the central specified phase
 
 For \(c=\pm1,s=0,\tau=0\) one can also identify the norm of \(\lambda\). Here \(a=\pm1\), and the integral norm lies in \(\{0,\pm1,\pm4\}\): the archimedean bound is \(4+o(1)\), and 2 and 3 are both inert in \(F\). Zero is impossible. Indeed rational \(Q=a\) would make \(\operatorname{Norm}_F(Q^2-4p)\) a rational square, but \(Q^2-4p=(S-\bar S)^2\) has norm of squareclass 5, since \(S-\bar S=(\zeta_5-\zeta_5^{-1})u_0\) for a nonzero \(u_0\in F\). If the norm were \(\pm4\), then \(\lambda\equiv0\bmod2\), and the defining equation would give \(Q\equiv1\bmod2\). In \(\mathcal O_K/(2)=\mathbb F_{16}\) conjugation is fourth power and \(S\bar S=1\bmod2\), so \(S\) has order dividing 5. But \(S+S^{-1}=1\) would force order 3. Hence \(\lambda\) is a unit. At the ramified prime over 5, \(J,J'\equiv p-2\equiv-1\), so \(Q\equiv-2\) and \(\operatorname{Norm}(\lambda)=\operatorname{Norm}(Q-a)/p\equiv(-2-a)^2\bmod5\). Thus that norm is \(-1\) for \(a=1\) and \(+1\) for \(a=-1\).
+
+## Point-count improvement from the curve at infinity
+
+The bounds above sharpen to
+\[
+ O_{c,s,\varepsilon}\left(
+ X^{17/64+\varepsilon}(1+T)^{3+\varepsilon}+X^{3/8+\varepsilon}
+ \right),
+\]
+or with exponent \(2+\varepsilon\) on \(1+T\) for rational-integer numerators. For the single phase \(\tau=0\), the second summand is absent. The gain comes from the degree and irreducibility of the two-equation surface, not from a density assumption on the phase.
+
+First suppose \(\lambda\ne0\). The two highest homogeneous forms, in a consistent numbering, have shapes
+\[
+ \begin{aligned}
+ F_1&=c_1x_2^3x_4+c_2x_3^3x_1-c_3x_1^2x_4^2-c_5x_1x_2x_3x_4,\\
+ F_2&=c'_1x_1^3x_2+c'_2x_4^3x_3-c'_3x_3^2x_2^2-c'_5x_1x_2x_3x_4 .
+ \end{aligned}
+\]
+The first three coefficients in each line are nonzero. Their common curve in \(\mathbb P^3\) meets each coordinate hyperplane only in coordinate vertices. For example with \(x_2=0\), the second equation is a nonzero multiple of \(x_4^3x_3\), and substituting either alternative in the first leaves only the vertices. The other cases follow by cyclic conjugation.
+
+At the vertex \(x_1=1\) put \(u=x_2,v=x_3,w=x_4\). The second equation has nonzero linear term in \(u\), and formally solves \(u=w^3v\) times a unit. Substituting in the first equation, the weighted initial polynomial for weights \(2,3\) on \(v,w\) is \(c_2v^3-c_3w^2\). It is irreducible and reduced, so the local curve has a unique reduced formal branch. Its intersection multiplicity with \(u=0\) is 11: the quotient is defined by \(v^3=\text{constant}\cdot w^2\) and \(w^3v=0\); in the binomial cusp parameter the respective orders of \(v,w\) are \(2,3\). The same argument applies at all four vertices by cyclic conjugation. Every projective curve component meets a coordinate hyperplane, and the unique branch at the corresponding vertex has intersection multiplicity 11 with one of the coordinate hyperplanes. Hence each component would have degree at least 11. Bézout gives total degree 16, so the common projective curve is geometrically integral of degree 16.
+
+The homogenized affine complete intersection in \(\mathbb P^4\) has that integral curve as its hyperplane section at infinity. Every surface component meets infinity in a curve of matching degree, and the total degree is 16; thus the surface is also geometrically integral of degree 16. [Pila's Theorem A](https://www.numdam.org/article/AST_1995__228__183_0.pdf), uniform in the coefficients, bounds its integer coordinates of size \(O(X^{1/4})\) by \(O_\varepsilon(X^{17/64+\varepsilon})\). For application over the reals, the two equations in integral coordinates are the paired real embeddings of the \(F\)-valued identity defining \(\lambda\).
+
+If \(\lambda=0\), the archimedean relation bounds \(\tau\) by a constant depending only on \(a\). Also \(\tau\ne0\): otherwise \(Q=a\) is rational, impossible because the nonzero norm of \(Q^2-4p\) has squareclass 5, as in the preceding section. For these bounded nonzero \(\tau\)'s, both \(c_3,c'_3\) vanish but \(c_5,c'_5\ne0\). There are exactly two projective lines common to the top forms, \(x_1=x_4=0\) and \(x_2=x_3=0\). Indeed the sections \(x_1=0\) and \(x_4=0\) respectively consist of the first line together with \(e_4\) or \(e_1\). A noncoordinate common line cannot lie in either hyperplane, and if its intersections with them were distinct, it would be the line through \(e_4,e_1\). Otherwise \(x_4\) is proportional to \(x_1\) on the line; by the other two sections, \(x_3\) is also proportional to \(x_2\). Substitution in \(F_1\) leaves a noncancellable \(x_1^2x_2^2\) term. This excludes all other lines.
+
+Neither of the two lines can be the section at infinity of an affine plane in the surface. For the first line any such plane would have constant \(x_1,x_4\) and free \(x_2,x_3\); the cubic terms in the first equation force both constants to vanish, but then its nonzero lower term \(-c_4 x_2x_3\) remains. For the second use the conjugate equation. Thus every affine surface component has degree at least two, and Pila's bound over the finitely many components is \(O_\varepsilon(X^{3/8+\varepsilon})\). Components not defined over the reals contribute only through intersection with their conjugates, of dimension at most one and bounded degree; the elementary grid bound for such curves is \(O(X^{1/4})\). This handles the bounded exceptional parameter menu and proves the improvement.
