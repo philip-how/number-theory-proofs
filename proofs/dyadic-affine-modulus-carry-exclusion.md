@@ -86,3 +86,36 @@ As finite examples with a genuine first-power hit but not a square, \(97=1+2^5\c
 For \(p=1+2^s u\), the carry split with \(a=b=1\) also gives a finite-size test. Put \(J=\lceil n/s\rceil\), \(v=sJ-n\), and \(D=\sum_{0\le j<e}\binom Jj\). It suffices that \(D/p\le1/8\) and \(|c|D u^J\le p^e/16\). If \(2^v>4D\), the congruence for \(m\) and the bound \(|m|\le 2^v/(16D)+1/8\) force equality with \(m_0\); if \(2^v\le4D\) they force \(m=0\). Hence any hit with \(J\ge e\) must satisfy (3). For \(J<e\) the exact full binomial once \(m=0\) gives a zero row. In particular if \(P^+(u)\ge J\), the small-remainder outcome (3) is impossible without invoking logarithmic forms.
 
 For example, let the exact base-2 order of a prime \(p\) be \(2^h r\) with \(h\ge1\) fixed and \(r\) an odd prime, and set \(n=2^{h-1}r\), \(c=1\). Here \(r\mid u\). If \(s\) is sufficiently large then \(J\le r\), so (3) is impossible. Thus for genuine prime-rank candidates in the indicated carry range the exclusion is elementary, and for any fixed \(\varepsilon>0\) extends to depths \(2\le e\le C_\varepsilon s/\log s\) with \(C_\varepsilon>0\) sufficiently small, still under \(n\le(e-\varepsilon)s^2/\log_2u\). Indeed \(J=O(es)\) and \(D\le e(J+1)^{e-1}=\exp(O(e\log s))\), whereas the cutoff gives \(u^J/p^e\le B^{-\varepsilon}u^{1-e}\). The same exact-order argument works when the odd part \(d\) of the order has \(P^+(d)>\sqrt d\), at \(n=2^{h-1}d\) for fixed \(h,e\) and sufficiently large \(d\): \(d\mid u\) and the carry window require \(s\gg\sqrt{d\log d}\), so \(J\ll\sqrt{d/\log d}<P^+(d)\). For a witness inherited by a larger exponent, apply this at its own exact-rank row, not at the larger exponent. These remain restrictions on the \(2\)-part of \(p-1\), not exclusions for arbitrary residuals.
+
+## A coupled odd-modulus carry and an extra block
+
+For \(p=1+Bu\), \(a=b=1\), the exact rank argument can gain one block uniformly in the remainder at depth two, and a second block for short positive remainders. The following finite form also treats other depths. Let \(n=sJ-v\) with \(0\le v<s\) and put \(D=\sum_{i<e}\binom Ji\). For any \(1\le k\le J\), the three inequalities
+\[
+ \frac{D}{p}\le\frac14,\qquad
+ 4|c|u^{J-k}\le p^e,\qquad
+ 8D\binom{e+k-2}{k-1}B^{k-1}\le 2^v u
+ \tag{4}
+\]
+exclude \(p^e\mid 2^n+c\) for odd \(c\).
+
+Indeed put \(z=Bu\), and let \(F_{<k}(z)\) be the degree-\((k-1)\) Taylor polynomial at zero of
+\[
+ F(z)=\sum_{0\le i<e}(-1)^{J-i}\binom Ji(1+z)^{i-e}.
+\]
+Its coefficients are integers. The coefficient of degree \(j<k\) has size at most \(D\binom{e+j-1}{j}\). Since \(z\ge2\), summing the resulting geometric progression bounds its value by
+\[
+ |F_{<k}(z)|\le 2D\binom{e+k-2}{k-1}(Bu)^{k-1}.
+\]
+Multiply the Taylor difference by \((1+z)^e\): the result is an integer polynomial divisible by \(z^k\). The exact carry equation therefore implies
+\[
+ m\equiv F_{<k}(Bu)\pmod{2^v u^k}.
+\]
+Here \(2^v u^k\) divides \(z^k\) and divides the original left side of (2); \(p=1+Bu\) is a unit modulo this modulus. By (4),
+\[
+ |m| \le |c|2^v u^J/p^e+D/p
+      \le (2^v u^k)/4+1/4,\qquad
+ |F_{<k}(Bu)|\le (2^v u^k)/4.
+\]
+Their difference has magnitude strictly smaller than \(2^v u^k\). They coincide as integers, which forces \(B^k\) to divide the original left side of (2). Its valuation at 2 is exactly \(v< s\), a contradiction.
+
+For fixed \(h\), exact order \(2^h\ell\) with \(\ell\) an odd prime, \(n=2^{h-1}\ell\), and \(e=2\), set \(D=J+1\). Then \(u\ge\ell\) and \(D\le 2^{h-1}\ell/s+2\). For all sufficiently large \(s\), the hypotheses for \(k=1\) reduce to \(4|c|u^{J-1}\le p^2\). The same statement for \(k=2\), with \(u^{J-2}\) instead, holds whenever \(0<n\bmod s\) and \(2^{n\bmod s}\le s/2^{h+5}\), for all sufficiently large \(s\). To see the latter, \(B/2^v=2^{n\bmod s}\), and \(16D\,2^{n\bmod s}\le\ell\) for large \(s\) (the factorization of the order also gives \(\ell\ge s/2^{h-1}\) if \(J\ge2\)). If \(J=1\), the \(k=2\) assertion is immaterial: the entire nonzero row is smaller than \(p^2\) for large \(s\). This extends the elementary carry screen by an additional block only for the stated remainders; low-\(v_2(p-1)\) witnesses are unaffected.
