@@ -73,7 +73,7 @@ Each little-o cutoff denotes any prescribed upper bound of that order. The restr
 
 ## An explicit \(3/2\) constant for the fixed \(+3\) target
 
-Under the strong uniform GRH/PCC assumption of this note, at least \(4\%\) in lower relative density of all prime exponents \(n\) have no ordinary square divisor from primes with \(p\operatorname{ord}_p(2)\le(3/2)n^2\) in \(2^n+3\). No fixed progression is needed. This explicit constant is proved only for the \(+3\) target.
+Under the strong uniform GRH/PCC assumption of this note, at least \(4\%\) in lower relative density of all prime exponents \(n\) have no ordinary square divisor from primes with \(p\operatorname{ord}_p(2)\le(3/2)n^2\) in \(2^n+3\). No fixed progression is needed. The \(+3\) calculation is given first; the corresponding \(-3\) calculation is below.
 
 Set \(s=-3\), \(d=\operatorname{ord}_p(2)\), and use the exact index \(h=(p-1)/d\) on actual support \(s\in\langle2\rangle\). First bound the density \(\mu_h\) of allowable supporting primes with this exact index and an odd exponent owner.
 
@@ -121,3 +121,10 @@ for p in primes_up_to_10_to_6:
 ```
 
 Finally take \(C=3/2\). The normalized loss from all ordinary primes with \(pd\le C X^2\) is at most \(\sqrt{3/2}\cdot0.58+0.246<0.957\) in limsup. Each retained \(n\le X\) also avoids every \(pd\le(3/2)n^2\), proving the claimed lower-density bound. Larger periods and all common Wieferich witnesses remain outside this result.
+
+
+For \(2^n-3\), use \(s=3\). The two quadratic tests for odd \(h\) now cost the factor \(1/4\) for every odd \(h\), since the three conductors \(8,12,24\) all have a factor 4 and none divides an odd \(h\) or twice that \(h\). For even \(h\) use \(c(h)=1+\mathbf1_{8\mid h}+\mathbf1_{12\mid h}+\mathbf1_{24\mid h}\), by the conductors of \(\sqrt2,\sqrt3,\sqrt6\). In the code above the odd case of the numerator is always 2, and the order test in the local sum is \(\operatorname{ord}_p(3)=d\). The upward rounded finite sums are now \(566595679240/10^{12}\) and \(146401422709/10^{12}\), respectively. The same tails give \(\mathcal A<0.568\) and local loss \(<0.177\), so at \(C=3/2\) the upper loss is \(<0.873\). Thus the \(3/2\) cutoff holds on a lower relative proportion greater than \(12\%\) for \(2^n-3\). Applying the union bound at \(C=1/5\) gives upper loss
+\[
+ \sqrt{1/5}\,(0.58+0.568)+0.246+0.177<0.937,
+\]
+so more than \(6\%\) of prime rows on the same strong PCC hypotheses avoid all ordinary square witnesses with \(pd\le n^2/5\) for **both** signs. This last comparison is entirely conditional and does not include common Wieferich witnesses.
