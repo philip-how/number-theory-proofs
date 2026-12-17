@@ -45,3 +45,18 @@ The inner sum is bounded by \((1+\log P)/b\), even over all integers of the indi
 Choose \(A\) large enough in terms of \(D\) to obtain the claim.
 
 In particular the reciprocals of these good periods are summable (take \(D=2\)). This controls repeated hits at almost all **possible primes**. It does not let one discard the exceptional primes or sum the first-contact errors over the infinite prime tail; a set of long periods can still cover all physical rows by isolated hits. No conclusion about squarefree infinitude follows.
+
+## A rare obstruction to the zero phase
+
+For an ordinary prime \(p>3\), consider large \(k\equiv0\bmod L_p\), using the same \(a,d\) as above. If \(a=0\), the exponent \(2^k\equiv1\bmod pt\) and the value \(2^{2^k}+3\equiv5\bmod p^2\), so no square occurs in this phase. If \(a\ge1\), the zero phase has a square hit if and only if
+\[
+ \operatorname{ord}_p(-3)\text{ is odd},\qquad
+ p^2\mid 2^{\,2^{a-1}}+(-3)^{\,2^{a-1}}. \tag{*}
+\]
+To see this, decompose the cyclic unit group modulo \(p^2\) into its 2-primary and odd-order parts. In this phase \(2^k\equiv0\bmod 2^a\) and \(2^k\equiv1\bmod pd\). Thus \(2^{2^k}\) is exactly the odd-order projection of \(2\) in that group. The first condition in (*) says \(-3\) belongs to the odd-order part (reduction modulo \(p\) changes the order by at most a factor \(p\)). The second says that the ratio \(-3/2\) has order exactly \(2^a\) modulo \(p^2\), since its \(2^{a-1}\)-th power is \(-1\). Together these conditions are equivalent to the required equality of odd projections. Conversely, if \(-3\) equals the odd projection of \(2\), its ratio with \(2\) is the inverse of a component of order \(2^a\), so (*) holds.
+
+The obstruction in (*) never occurs for \(1\le a\le4\): the markers are \(-1,13,97,6817=17\cdot401\). More generally the number of ordinary exceptional primes \(p\in[P,2P]\) at the zero phase is \(O(\sqrt P/\log P)\), unconditionally. For \(a\le K\), every exceptional prime divides the product of the nonzero markers in (*); its log absolute size is \(O(2^K)\), so there are \(O(2^K/\log P)\) such primes. For \(a>K\) we have \(p\equiv1\bmod2^{K+1}\) and Brun–Titchmarsh gives \(O(P/(2^K\log P))\) for \(2^K\asymp\sqrt P\).
+
+Using the [checked effective rational abc bound](https://math.mit.edu/~drew/abc/), the count improves to \(O(\sqrt{P/\log_3 P}/\log P)\), where \(\log_3\) is the third iterated logarithm. Apply the radical deficit bound \(O(H/\log_3 H)\) at \(H\asymp2^a\) to each positive marker for \(a\ge2\) (the summands have fixed prime support \(\{2,3\}\)). An exceptional square prime contributes at least \(\log p\) to this deficit. Summing the geometrically growing bounds through \(K\) gives \(O(2^K/\log_3(2^K))\). Now take \(2^K\asymp\sqrt{P\log_3 P}\).
+
+Consequently every finite set of ordinary primes outside this sparse exception can be avoided simultaneously by taking sufficiently large multiples of the least common multiple of their periods. This does not avoid the exceptional primes and does not transfer to an infinite prime tail.
