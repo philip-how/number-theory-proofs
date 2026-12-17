@@ -42,3 +42,47 @@ If the exceptional quadratic coefficient is nonzero, its conductor is at most \(
 
 Finally average the low and middle prime root fluctuations using the [same CRT second-moment calculation](shifted-primes-near-quadratic-phase-sieve.md) with \(\rho_{I f+s}(\ell)-1\), which has exact mean zero over \(s\bmod\ell\) for \(\ell\nmid I\). The large-prime input just proved gives the same full average Mertens estimate as in the quadratic case. The total harmonic cofactor cost is \((\log S)^b\), so the final total is \(o(X/\log X)\) when \(A+b\nu<1\). This proof excludes every actual factor in the specified near-\(X^k\) stratum, while saying nothing about a generic high prime whose tame phase has no such polynomial relation.
 
+
+## Wider bands at a bounded index
+
+If $f$ is irreducible and the index $I$ is bounded by a fixed constant $I_0$, there is a further unconditional conclusion. For all sufficiently small fixed $\delta>0$, the number of prime rows with an eligible factor $p\ge X^{k-\delta}$ is
+$$
+ O_{f,I_0}(\delta X/\log X)+o_{f,I_0}(X/\log X),
+$$
+with the constant independent of $\delta$. In particular any cutoff $p\ge X^{k-o(1)}$ leaves only $o(X/\log X)$ rows. The extra input is an average of the small-prime sieve products over the complementary divisor, rather than a pointwise bound for each product.
+
+### The small-prime product on average
+
+Fix one $I\le I_0$ and a dyad $U<s\le2U$. Let $L_0=(\log U)^D$ for a sufficiently large fixed $D$. The local Selberg factor, normalized by $(1-1/\ell)^2$, at a good prime $\ell$ is at most
+$$
+ (1+O_f(\ell^{-2}))(1+F_\ell(s)/\ell),
+ \qquad F_\ell(s)=1-\rho_{G_{I,s}}(\ell)
+       +O_f(1)\mathbf 1_{\ell\mid s\,G_{I,s}(0)\operatorname{disc}(G_{I,s})}.
+$$
+Here the $O_f(1)$ can be taken as one sufficiently large nonnegative fixed constant, omitting a fixed finite set of primes depending on $f,I_0$. This upper bound includes the prime factors removed from the original sieve. Each $F_\ell$ is bounded and has mean $O_f(1/\ell)$ over $s\bmod\ell$: the first two terms have exact mean zero, and the product in the indicator is a nonzero fixed-degree polynomial in $s$, outside the fixed bad prime set. Finitely many $s$ for which an entire factor vanishes can be put in the initial bounded range.
+
+Write $K$ for the fixed root field of $f$, $a_K(v)$ for the number of integral ideals of norm $v$, and remove a fixed finite set of bad primes of $f$ and $K$. For $v$ prime to these primes, $\rho_f(v)\le a_K(v)$: at good $\ell$ each root gives a degree-one prime ideal, whose every positive power supplies a distinct ideal of norm $\ell^j$. For $s=t v$ with $t$ supported on the bad primes and $v$ prime to them, the discarded factor in $\rho_f(s)$ is bounded by a constant depending on $f$ by the prime-power root bound above.
+
+We use the following elementary weighted form of ideal counting for squarefree $m$ coprime to a fixed finite set. For a product $F=\prod_{\ell\mid m}F_\ell$ of residue functions and $V\ge1$, the sum of $a_K(v)F(tv)$ on $V<v\le2V$, $(t,m)=1$, has a main term of size at most
+$$
+ O_K(V)\prod_{\ell\mid m}
+ \left|\,\mathbb E_{\alpha\in\mathcal O_K/\ell\mathcal O_K}
+            F_\ell(t u_\ell N(\alpha))\,\right|
+$$
+and an error $O_K((m V^{1-1/k}+m^k)\|F\|_\infty)$. Here the units $u_\ell$ may depend on the ideal class and sign chamber, in a finite sum over which the bound applies. To see this, choose an integral ideal $C$ in the inverse of each ideal class. Integral ideals in that class correspond to $\alpha\in C\setminus\{0\}$ modulo units, with norm $|N\alpha|/NC$. In the Minkowski embedding choose the logarithmic ratios of the archimedean absolute values in a bounded unit fundamental parallelepiped, and account for the finite roots of unity. On the shell $V<|N\alpha|/NC\le2V$ this gives finitely many bounded Lipschitz regions of scale $V^{1/k}$: the embedding coordinates stay comparable in modulus, and the norm and ratio coordinates give smooth charts on each sign chamber. Counting points of each coset of $mC$ has a common volume term divided by $m^k$ and error $O_K((V^{1/k}/m+1)^{k-1})$. Summing the errors over the cosets gives the stated error. On each sign chamber the residue of the ideal norm is the norm of $\alpha\bmod mC$ multiplied by a unit modulo $m$, after excluding primes dividing the fixed class representatives. The volume term then factors by CRT. For unramified $\ell$, the norm on the units of $\mathcal O_K/\ell\mathcal O_K$ is uniform in $\mathbb F_\ell^\times$ (use the product of the finite-field norms), and its zero mass on all residues is $O_K(1/\ell)$. Thus if $F_\ell$ is the function above, its norm-weighted mean is still $O_f(1/\ell)$, for every unit multiplier.
+
+Expand $\prod_{\ell\le L_0}(1+F_\ell(s)/\ell)$ over squarefree $m$. Truncation at $m\le U^\xi$ for a sufficiently small fixed $\xi>0$ has pointwise error smaller than any negative power of $\log U$: multiply the absolute tail by $m^\eta/U^{\xi\eta}$ with $\eta=1/\log L_0$, and the remaining Euler product is only a power of $\log L_0$. The factors $\rho_f(s)$ have total $O_f(U)$ on the dyad, by the ideal-counting estimate with $m=1$ and summing the fixed-alphabet bad part with weight $1/t$. Contributions with $t>U^{\xi_0}$, for a fixed small $0<\xi_0<1$, are negligible even after multiplying by a power of $\log U$: $\sum_{t>U^{\xi_0}}1/t\ll_f U^{-\xi_0/2}$ for this fixed alphabet. For the rest apply the weighted ideal estimate with $V=U/t$. The main terms with weight $1/m$ sum absolutely because each local expectation is $O_f(1/\ell)$. With the coefficients bounded by a fixed constant per prime, the errors sum to $o(V)$ if $k\xi<1-\xi_0$, reducing $\xi$ if necessary. Summing over $t$ now proves
+$$
+ \sum_{U<s\le2U}\frac{\rho_f(s)}s
+       \prod_{\ell\le L_0}(1+F_\ell(s)/\ell)\ll_{f,I_0}1 .
+ \tag{5}
+$$
+
+### Completing the band estimate
+
+For the primes $L_0<\ell\le U^{1/4}$ use the same CRT second moment for $\rho_{G_{I,s}}(\ell)-1$ as above. The dyadic bad set contributes a negative power of $\log U$ to the weighted harmonic sum, by Cauchy--Schwarz and the bound for $\sum\rho_f(s)^2$. Taking $D$ large absorbs even the crude normalized product bound $O_f((\log U)^2)$ on this bad set. Corrections from omitted primes beyond $L_0$ cost a bounded factor, since the omitted product has logarithm $O_f(\log U)$.
+
+For good $s$ the prime interval $U^{1/4}<\ell<U^B$ has bounded reciprocal weight for fixed $B$. Beyond $U^B$, choose $B$ large in the Thorner--Zaman estimate above, so that the relative error $O_f(e^{-c_f\log x/\log U}+e^{-c_f\sqrt{\log x}})$ is integrable against $dx/(x\log x)$ from $U^B$ onward. The potential Page term is integrable in the same way except at the one possible exceptional conductor for this dyad. The specialization exceptional rows cost $O_f(U^{-1/2+\epsilon})$ in harmonic weight, up to logarithmic factors. The possibly relevant Page conductor satisfies the same bound: $\Delta'I^2-\lambda I s=D_0u^2$ has $O_{f,I_0}(1+\sqrt U)$ possible $u$ in the dyad, each weighted by $O_{f,\epsilon}(U^{-1+\epsilon})$. Both exceptions are summably negligible by charging the first prime alone from a sufficiently large polylogarithmic cutoff. Below that cutoff use the earlier small-cofactor proof.
+
+Take $\delta$ small enough that $U^B<z=X^\kappa$ throughout the range $U\ll_{f,I_0}X^\delta$. Equation (5) and the uniform middle and upper estimates give $O_{f,I_0}(1)$ harmonic weight times singular product per dyad. Each dyad therefore costs $O_{f,I_0}(X/(\log X)^2)$ in the prime-pair sieve. There are at most $O_{f,I_0}(1+\delta\log X)$ dyads, giving the claimed bound. No assertion is made for unbounded index or for prime factors without the order relation.
+
