@@ -1,0 +1,13 @@
+Full-index audit: every prime p<=5,000,000, each physical index 2<=n<p, and output contains every positive shift 1<=c<=20 with p^2 | n!+c. (No negative shifts requested.)
+Prime count: 348,513 including prime 2 (empty physical-index range). Modulo p^2 update count: 838,595,996,082. Total exact triples including the p=3 extra representative c=16: 48. c=1: exactly p=5,11,13,47,71,563,613.
+Native compute: AMD EPYC 9V45, four OpenMP threads, eight-lane AVX-512; measured wall per complete chunk: 
+[2,2000000] 49.734 seconds (142913531056 updates, 148933 primes)
+[2000001,2500000] 20.644 seconds (76783810995 updates, 34139 primes)
+[2500001,3000000] 25.282 seconds (92773296582 updates, 33744 primes)
+[3000001,3500000] 29.411 seconds (108310917848 updates, 33334 primes)
+[3500001,4000000] 33.522 seconds (123719521488 updates, 32996 primes)
+[4000001,4500000] 38.011 seconds (139400209694 updates, 32802 primes)
+[4500001,5000000] 42.168 seconds (154694708419 updates, 32565 primes)
+Total measured chunk wall time 238.772 seconds.
+Source portable fallback matches native output through 20,000 and independent Python brute scan matches certificate through 5,000. Every reported hit was independently checked with direct Python arbitrary-precision multiplication. All additional squarefree-shift hits above the previous 250,000 prime bound independently verified exact depth 2 and prime witness by trial division: (p,n,c)=(283579,239148,10),(2798927,413894,7),(3828401,2408658,13).
+Scope exclusions: n=0,1 and n>=p; no implication about untested p. The p=2 range is empty. All omitted n=0,1 solutions in c<=20 are elementary p^2 | (1+c), none for c=1.
