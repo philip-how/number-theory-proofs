@@ -1,0 +1,5 @@
+Validated 48 witnesses; independently exhaustive for primes <= 5000.
+Sieve count 348513; exact declared step count 838595996082.
+p=283579, n=239148, c=10: n! mod p^2 = 80417049231; (n!+c) mod p^3 = 20111419427632449.
+p=2798927, n=413894, c=7: n! mod p^2 = 7833992351322; (n!+c) mod p^3 = 15847743491151595234.
+p=3828401, n=2408658, c=13: n! mod p^2 = 14656654216788; (n!+c) mod p^3 = 37948056415617057135.
