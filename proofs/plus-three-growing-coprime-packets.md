@@ -1,0 +1,62 @@
+# Growing coprime packets for \(2^n+3\)
+
+*AI-assisted. This treats actual integers and actual ordinary square divisors. It does not exclude common Wieferich witnesses or arbitrary larger ordinary squares.*
+
+For each large \(X\), one can find a base exponent \(n\in[X,2X]\) such that the
+\[
+ 2^n+3,\quad 2^{2n}+3,\quad\ldots,\quad2^{Kn}+3
+\]
+are pairwise coprime, with
+\[
+ K\ge (1/\sqrt{\log3}-o(1))\sqrt{\log X\,\log\log X}.
+\]
+There are also growing packets of this type in which **every** row is free of ordinary prime squares through \(X^{1-o(1)}\), taking \(K\to\infty\) with \(K=o(\sqrt{\log X\,\log\log X})\). Ordinary means \(2^{p-1}\not\equiv1\bmod p^2\).
+
+## 1. Remove small target ranks pointwise
+
+For every prime \(q\le K\) let
+\[
+ e_q=
+ \begin{cases}
+ \lceil\log_q(3^K+1)\rceil & q\le\sqrt K,\\
+ \lceil\log_q(3^q+1)\rceil & q>\sqrt K,
+ \end{cases}
+ \qquad M_K=\prod_{q\le K}q^{e_q}.
+\]
+If \(M_K\mid n\) and \(p\mid2^n+3\), put \(u=\operatorname{ord}_p(-3)\). The primes 2 and 3 cannot divide the row, and \(u=1\) would give \(p\mid4\). If \(2\le u\le K\), take its least prime factor \(q\). When \(q>\sqrt K\), necessarily \(u=q\). Since \(p\le3^u+1\), the chosen \(e_q\) kills the entire \(q\)-part of \(\operatorname{ord}_p(2)\) in the order of \(2^n\), contradicting \(2^n=-3\bmod p\). Thus \(u>K\). If a prime divided two packet rows, the order of \(2^n\) modulo it would divide their multiplier difference, and the order of \(-3\) would then be at most \(K-1\). This is impossible.
+
+The small \(q\)'s cost \(O(K^{3/2}/\log K)\) in \(\log M_K\). The large \(q\)'s cost \((\log3)\sum_{q\le K}q+O(K)\), hence
+\[
+ \log M_K\le(\log3/2+o(1))K^2/\log K.
+\]
+Choose \(K\) just below the stated threshold, so \(M_K\le X\); an integer multiple lies in \([X,2X]\).
+
+## 2. Cutoffs for all rows at once
+
+Put \(M=M_K\), \(J=X/M\), and let \(n=Mj\), with \(J\le j\le2J\) and \(j\) divisible by no prime at most \(K\). Write \(Q=\prod_{q\le K}q\) and \(V(K)=\prod_{q\le K}(1-1/q)\). Assume \(J\) exceeds a fixed positive power of \(X\) and \(K\) is in the range above. Then \(Q=J^{o(1)}\), and inclusion-exclusion gives \((1+o(1))JV(K)\) possible \(j\), with \(V(K)\sim e^{-\gamma}/\log K\). The product \(y=ij\), \(1\le i\le K\), determines both \(i\) and \(j\), since \(i\) is the entire part of \(y\) supported on primes at most \(K\).
+
+We use the elementary order bounds
+\[
+ \sum_{p>R}\frac1{p u_p}\ll R^{-1/2},\qquad
+ \sum_{p:u_p>K}\frac1{p u_p}\le \frac{\log2+o(1)}{K},
+ \quad u_p=\operatorname{ord}_p(-3),
+\]
+where \(p=2,3\) may be omitted. For the first bound, on \(P<p\le2P\), the sum of \(\log p\) over \(u_p\le D\) is \(O(D^2)\) by the product of all nonzero \((-3)^d-1,\ d\le D\). The same sum is \(O(P)\) trivially. Partial summation gives \(\sum\log p/u_p\ll \sqrt P\), and dyadic summation gives, more precisely, \(O(R^{-1/2}/\log R)\) in the first bound. For the second use \(K<p\le K^2\) and Mertens on primes, then that refined tail above \(K^2\).
+
+For ordinary \(p\) and a given multiplier \(i\), a square hit imposes one class of \(j\) modulo \(pT_i\), where \(T_i=\operatorname{ord}_p(2^{iM})\). In a compatible class \(u_p\mid T_i\), and \(p>K\) implies \(p\nmid iM\), so the wild factor \(p\) is present in the period. For \(p\le3^{\sqrt K}\) the chosen \(M\) also kills the \(q\)-part of \(\operatorname{ord}_p2\) for every \(q\le K\), since \(q^{e_q}\ge3^{\sqrt K}\). Thus this class is coprime in modulus to \(Q\) and its rough-row cost is at most \(JV(K)/(p u_p)+O(2^{\pi(K)})\). Summing over all \(i\) and these primes costs at most \((\log2+o(1))JV(K)\), as far as the length terms go. For \(3^{\sqrt K}<p\le J^{1/3}\) simply ignore roughness in the length term \(J/(p u_p)\); the first tail estimate makes the summed cost \(o(JV(K))\). The total residue-class error below \(J^{1/3}\) is at most \(KJ^{1/3}2^{\pi(K)}=o(JV(K))\).
+
+For \(p>J^{1/3}\), count across **all** products \(y\le2KJ\) in one class modulo \(pT\), \(T=\operatorname{ord}_p(2^M)\). Because each surviving product has at most one representation, each prime can remove at most \(1+2KJ/(p u_p)\) of the pairs, and hence at most that many bases. The repeat terms sum to \(o(JV(K))\) by the first tail. For any
+\[
+  Y=c\,JV(K)\log J,\qquad 0<c<1-\log 2,
+\]
+the one-per-prime terms cost at most \((c+o(1))JV(K)\). A positive proportion of the rough bases therefore clear **all** ordinary prime squares up through \(Y\) in every row. If \(K=o(\sqrt{\log X\,\log\log X})\), then \(M_K=X^{o(1)}\) and \(Y=X^{1-o(1)}\). This conclusion does not assert that even one row is wholly squarefree.
+
+## 3. Several shifts, with fixed seed primes removed
+
+The coprimality construction extends to a fixed integer base \(A\ge2\) and a fixed menu of nonzero shifts \(c\) with \(|c|\ge2\), whose absolute values are pairwise multiplicatively independent. Ignore the fixed primes dividing \(A\) or one of the \(c(c+1)\). For each shift, the small-target-rank argument above is unchanged with \(3\) replaced by \(|c|\); take a common multiple of the resulting moduli.
+
+For distinct shifts \(c,d\) and \(1\le i,j\le K\), set \(g=(i,j)\). A shared prime across the two rows divides the nonzero integer
+\[
+ (-c)^{j/g}-(-d)^{i/g}.
+\]
+For every prime not dividing \(A\) in those marker integers, add \(p-1\) to the least-common-multiple conditions for \(n\). The log cost is \(O(K^3)\): there are \(O(K^2)\) markers of log size \(O(K)\). At each such prime \(A^n=1\), so a shared prime would divide both \(c+1\) and \(d+1\), already ignored. Thus one obtains \(\gg(\log X)^{1/3}\) rows per shift at a base \(n\in[X,2X]\), with pairwise disjoint prime supports outside the fixed seed set. This last assertion concerns coprimality only; the extra modulus for cross-shift primes need not preserve the square-sieve periods in §2.
