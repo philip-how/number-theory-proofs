@@ -12,11 +12,11 @@ Let \(p\) be an odd prime and \(G\) an abelian group in which multiplication by 
 \]
 Then \(g=0\). More generally two truncated completely additive functions with the same prescribed differences \(f(p-n)-f(n)\) are identical, by applying the statement to their difference.
 
-The proof initially uses \(H=\{1,-1\}\subset\mathbb F_p^\times\), on whose cosets \(g\) is constant. Inductively suppose \(g\) is constant on the \(H\)-cosets, and let \(q>1\) be the smallest positive representative outside \(H\). Each coset has a least positive representative \(m<p/q\). Otherwise \(a=\lfloor p/m\rfloor<q\), hence \(a\in H\); the positive remainder \(p-am<m\) is in the same coset because \(-1\in H\), a contradiction. Equality \(m=p/q\) is impossible. Truncated additivity at \(mq<p\) gives
+In fact for an arbitrary abelian target there is a complete classification: symmetric truncated completely additive functions are exactly the homomorphisms from \(\mathbb F_p^\times/\{\pm1\}\) into that target. To see this, use \(H=\{1,-1\}\) initially, and maintain \(g(hx)=g(h)+g(x)\) for \(h\in H\) and all residues \(x\), with products evaluated at the representatives in \([1,p-1]\). Let \(q>1\) be the least positive representative outside \(H\). Each coset has a least positive representative \(m<p/q\). Otherwise \(a=\lfloor p/m\rfloor<q\), hence \(a\in H\), and the positive remainder \(p-am<m\) would be in the same coset since \(-1\in H\), a contradiction. Equality \(m=p/q\) is impossible. For any \(x=hm\bmod p\) in that coset, truncated additivity at \(mq<p\) gives
 \[
- g(qC)=g(C)+g(q)
+ g(qx)=g(h(qm))=g(h)+g(qm)=g(q)+g(x).
 \]
-on the cosets \(C\). Every cycle of multiplication by \(q\) has length dividing \(p-1\). Summing around a cycle forces \(g(q)=0\), so \(g\) is constant on cosets of \(\langle H,q\rangle\). Continuing until \(H=\mathbb F_p^\times\), and using \(g(1)=0\), proves the claim.
+The maintained identity thus extends to \(\langle H,q\rangle\), by composition (including inverses, using the finite order). At the end \(g\) is a homomorphism, trivial on \(-1\). Conversely any such homomorphism has the two required properties. The quotient has order \((p-1)/2\), so for the injective target the homomorphism must vanish.
 
 This is also constructive. With a prescribed difference table, keep offsets \(d(m)\) inside each \(H\)-coset, normalized to zero at its least positive representative, and unknown coset values \(F(C)\), so \(f(m)=F(C)+d(m)\). Start with the given reflection differences for \(H=\{1,-1\}\). For \(q\) as above, choose \(m_C<p/q\) least. Then \(F(qC)-F(C)=f(q)-d(qm_C)\). Each cycle of length \(L\) determines \(L f(q)\), hence \(f(q)\) uniquely if a solution exists. The partial sums supply offsets on the merged cosets. The group at least doubles at every step. No unknown discrete logarithms or estimates on the order of 2 are needed for this determination statement.
 
@@ -45,7 +45,7 @@ For a prime input \(\lambda\) just above \(p/b\), for \(b=a\) or \(2\), write \(
  O\big(a^2(p/a)^{21/40}+p^{21/40}\big)
      =O(p^{80/99}).
 \]
-The unchanged count \(O(p/a)\) is of the same order. The model changes many real factorial residues because its inputs are synthetic; it does not contradict uniqueness with exact reflection at every row and does not assert any synthetic hit is an actual square.
+The unchanged count \(O(p/a)\) is of the same order. The model changes many real factorial residues because its inputs are synthetic; it does not contradict uniqueness with exact reflection at every row and does not assert any synthetic hit is an actual square. At any one prescribed row outside the unchanged set, varying \(t\) lets the top digit take every value, while preserving all lower digits. In particular at a genuine first-power contact \(n!\equiv\pm1\bmod p\) outside that set, the synthetic second digit can be chosen to make the row a square contact or not. This is freedom at one chosen row; the digits at different rows are not independent.
 
 ## 3. A stronger exponent for almost all primes
 
