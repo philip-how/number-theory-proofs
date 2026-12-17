@@ -275,3 +275,46 @@ For the third count, fix \(s,\varepsilon,c_0,k\). Then \(d\mid k c_0^2+\varepsil
  (128u^8 a^2-k^2)^2-512u^8k^2 b^2=k^2(k^2-256u^8 c_0^2).
 \]
 The norm is nonzero by oddness of \(k\), so the quadratic norm count still applies. The unrestricted \(|k|\) bound is \(X^{\max(1/2,4\alpha-1)+o(1)}\). In all three counts the number of offsets is subpolynomial. Unlike the reflected estimates these apply to individual prime divisors, but only at eighths and in the indicated coordinate cones.
+
+One can further improve the first count when \(a^2/p\) is close to a fixed rational angle. Fix \(0<A_0<B_0\), and impose
+\[
+ |B_0a^2-A_0p|\le X^{1-\eta},\qquad |d|\le X^\beta .
+\]
+Then the number of actual tame contacts in the same forward band is
+\[
+ O_{\alpha,\delta,c,A_0,B_0}\bigl(X^{\beta+\max(0,\beta-\eta,4\alpha-1)+\delta}\bigr).
+\]
+Use \(k'=B_0k-8A_0du^4\), which has size \(O(X^{\beta-\eta+o(1)}+X^{4\alpha-1+o(1)})\) by the angle inequality. Now for fixed \(d,k',s,\varepsilon\) the norm equation is
+\[
+ (8(B_0-A_0)du^4-k')a^2-2(8A_0du^4+k')b^2=B_0\varepsilon v^4 .
+\]
+Both coefficients are nonzero, since otherwise \(k=8du^4\) or \(k=0\), respectively, each impossible from the original equation and odd \(v\). The same uniform quadratic norm count proves the estimate. It improves the small-\(d\) count when the angle saves more than the offset numerator costs; it does not assert that all actual angles lie in these bands.
+
+## Trace formulas for all dyadic factorial anchors
+
+Let \(e\ge4\) be a power of two, \(p\equiv1\bmod e\), and \(L=((p-1)/e)!\). Use the chosen embedding of cyclotomic roots into \(\mathbb Q_p\) and put \(w=W-H_{(p-1)/e}\). For each power of two \(4\le h\le e\), let \(\psi_h=\omega^{-(p-1)/h}\), \(\phi=\omega^{-(p-1)/2}\),
+\[
+ J_h=J(\psi_h,\phi),\quad A_h=J_h+\overline J_h,\quad
+ T_e=\prod_h A_h^{h/2},\quad C_{0,e}=\sum_h\frac{h}{2A_h^2}.
+\]
+The bar is complex conjugation on the algebraic number before evaluating at the chosen place. Then the anchor entry in (1) for \(e\) is
+\[
+ T_e L^e\equiv-\bigl[1+p(C_{0,e}-w)\bigr]\pmod{p^2}.
+\]
+The \(A_h\) are units at the chosen place. In particular the shifted and reflected formulas (2) and (3) apply verbatim using the local values of \(T_e,C_{0,e}\); \(K=(T_eu^e+v^e)/p\) lies in \(\mathbb Z_p\) at a tame contact. This gives a real-trace representation, not a claim to a new evaluation of the classical Jacobi sums.
+
+For \(h\ge8\), \(J_h\) is fixed by \(\zeta_h\mapsto\zeta_h^{h/2-1}\), using the inversion identity in the eighth-anchor proof. Hence \(A_h\) belongs to \(\mathbb Q(\zeta_{h/2})^+\): the product with complex conjugation is \(\zeta_h\mapsto-\zeta_h\), and complex conjugation itself fixes the trace. Every conjugate of \(A_h\) has magnitude at most \(2\sqrt p\). For instance \(A_{16}\in\mathbb Z[\sqrt2]\), and if \(A_{16}=x+y\sqrt2\) then \(|x|+\sqrt2|y|\le2\sqrt p\).
+
+To prove the formula, the standard duplication identity and Gauss quotient give
+\[
+ g(\psi_h)^2=\overline{\psi_h}(4)J_h\,g(\psi_{h/2}).
+\]
+Iterating with powers \(h/2\) and using \(g(\phi)^2=p\), all root-of-unity factors disappear because \(\psi_h(4)^{h/2}=\phi(4)=1\). The result is \(U_e=g(\psi_e)^e/p=\prod_h J_h^{h/2}\). The chosen valuations in [Gross–Koblitz](https://annals.math.princeton.edu/1979/109-3/p06) show each \(J_h\) is a unit; since \(J_h\overline J_h=p\), one has \(J_h\equiv A_h-p/A_h\bmod p^2\). Thus \(U_e\equiv T_e(1-p C_{0,e})\). The general gamma anchor identity above now gives the formula. For classical related evaluations at orders eight and sixteen see [Berndt–Evans](https://mathweb.ucsd.edu/~revans/GaussJacobi1979.pdf).
+
+There is also an accompanying reflected square-root test. Write \(J_4=c_0+di\) in signed coordinates as above, and let \(P_m(A,p)\) be defined by \(P_0=2,\ P_1=A,\ P_m=A P_{m-1}-p P_{m-2}\), so \(P_m(A_h,p)=J_h^m+\overline J_h^{\,m}\). If both reflected rows are actual square hits, the square gates force \(C=0\), equivalently \(U_eu^e\equiv-v^e\bmod p^2\). Taking the square root and multiplying by \(-i\) therefore gives the necessary condition
+\[
+ \left(2d-\frac{p}{2d}\right)
+ \prod_{8\le h\le e,\ h\text{ a power of two}} P_{h/4}(A_h,p)\; u^{e/2}
+ \equiv \pm v^{e/2}\pmod {p^2}.
+\]
+Here \(-iJ_4\equiv2d-p/(2d)\bmod p^2\); for \(h\ge8\) the omitted conjugate power vanishes modulo \(p^2\). This reduces to the explicit eighth condition when \(e=8\). For \(e=16\) it adds the factor \(A_{16}^4-4pA_{16}^2\) modulo \(p^2\). Exact Jacobi-sum arithmetic verified the anchor entry for all 744 pairs \((p,e)\) with \(p\le6000\), \(4\le e\le256\) a power of two dividing \(p-1\). No claim of squarefree infinitude follows.
