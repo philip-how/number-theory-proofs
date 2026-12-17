@@ -91,6 +91,16 @@ There is a useful contrast with the minus sign. For \(2^r-3\) the all-depth mark
 
 The same all-depth counting argument for the gcd of \(J\ge2\) distinct rows gives the exact limiting mean \(\sum \log p/\varphi(T_{p,k})^J\) over supported reduced classes. Its logarithmic moments converge for \(0<\alpha<2J-2\): use the \(J\)-th power of the progression count in the high-period estimate, and bound the low-period part by the first pair's lag as above.
 
+## Infinitely many atoms in the gcd distribution
+
+Fix \(J\) vertices and a prime \(r_0>\max(J,5)\). Let \(H_0\) be the part of \(2^{r_0}+3\) supported on primes \(p\) for which \(r_0\nmid\operatorname{ord}_p(2)\), keeping their exact valuations. There is positive limiting probability that **all** edge gcds are exactly \(H_0\).
+
+Adapt the padded construction with anchors \(a_i=r_0+Di\). Take \(D\) divisible by every prime at most \(J\), the periods \(\operatorname{ord}_{p^{k+1}}(2)\) for \(p^k\parallel H_0\), and \(d_p\) for all \(p\nmid6\) with \(\operatorname{ord}_p(-3\cdot2^{-r_0})\le J\). Again the last set is finite. Every prime dividing an anchor is \(>J\), and one replaces the residues there by pairwise distinct units as before. No prime divisor of a prescribed period for \(H_0\) was altered: it divides \(D\) and is not \(r_0\). Here \(r_0\nmid 2^{r_0}+3\) since \(r_0>5\). For \(B\) large, all prescribed periods divide \(M_B\), so every vertex has the required exact valuations.
+
+If \(p\le B\) is shared, then no altered prime divides \(d_p\), because the vertex exponent differences are units at those primes. Thus the two vertices reduce to their original anchors modulo \(d_p\). Now \(d_p\mid D(i-j)\) and \(\operatorname{ord}_p(-3\cdot2^{-r_0})\le |i-j|\le J\), so \(d_p\mid D\) and \(p\mid 2^{r_0}+3\). If this \(p\) were not in \(H_0\), \(r_0\mid d_p\mid D\); but then \(r_0\) divides all anchors, so it was altered and cannot divide the order of a shared prime. Thus the shared part at primes up to \(B\) is exactly \(H_0\). The bounded difference gcd and the vanishing large-prime tail give positive probability of equality in the full graph.
+
+By the [fixed-row equal-order factor result](shifted-prime-rows-equal-order-valuations.md), the integers \(H_0\) have prime divisors outside every finite list as \(r_0\) varies. In particular this exhibits infinitely many distinct atoms of the pairwise gcd law.
+
 ## Collapsing the depth series at each prime
 
 For \(2^r+3\), set \(d=\operatorname{ord}_p(2)\), \(\kappa=v_p(2^{p-1}-1)\), and \(\lambda=v_p(3^{p-1}-1)\). Omit the primes where the tame class does not exist or is not reduced. For \(J\ge2\), the contribution of this prime to the mean log gcd of \(J\) distinct prime rows is exactly
