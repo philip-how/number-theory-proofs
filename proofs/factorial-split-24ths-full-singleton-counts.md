@@ -2,7 +2,7 @@
 
 *AI-assisted proof note. This is a count of actual prime-divisor pairs, not an assertion that the fixed factorial translate is squarefree.*
 
-Fix an integer \(c\ne0\) and an integer offset \(t\). For \(p=24m+1\) prime, count the pairs \(X\le n<2X\) with \(p\mid n!+c\) and \(n=5m+t\) or \(19m+t\). There is an absolute \(\kappa>0\) for which the count is \(O_{c,t}(X^{1-\kappa})\), with no clipping of the norm coordinates. This also bounds the actual square owners. A smaller positive power saving is uniform after summing over \(|t|\le\eta\log X/\log\log X\) for a sufficiently small absolute \(\eta>0\).
+Fix an integer \(c\ne0\) and an integer offset \(t\). For \(p=24m+1\) prime, count the pairs \(X\le n<2X\) with \(p\mid n!+c\) and \(n=5m+t\) or \(19m+t\). There is an absolute \(\kappa>0\) for which the count is \(O_{c,t}(X^{1-\kappa})\), with no clipping of the norm coordinates. This also bounds the actual square owners. A smaller positive power saving is uniform in logarithmic offset windows, with the one-sided widths specified below.
 
 The calculation uses three quadratic factors, not the omission of one of them from the multiplicative identity. The useful extra ingredient is that the Eisenstein trace occurs to exponent two and its phase can be resolved. We apply a square sieve to that trace after parameterizing the other two coordinates.
 
@@ -84,3 +84,31 @@ Finally sum over all ideals and lines, using
                          \sum_s\sum_I N^2\ll_\varepsilon Y^{2+\varepsilon}.
 \]
 The derivative sublevel and large-norm losses already save powers; so does the square sieve, proving the theorem. For the indicated tiny logarithmic offset window, the multiplier constants and the number of \(j_0\) values have size at most \(Y^{O(\eta)}\). Taking \(\eta\) after these analytic margins preserves the saving. These two twenty-fourths do not cover arbitrary ratios of \(n\) and \(p\).
+
+## Normalizing the floor for wider logarithmic windows
+
+There is no need to pay a menu of size \(O(C)\) when the coefficient \(C\) of the isolated square is the large short-product constant. Use input classes modulo \(2Cq\) and keep only \(\gcd(p,C)=1\), automatic for actual primes once \(C\ll Y^{1/2}\). In each class \(k_0\equiv Kb_1^3z^6p^{-1}\bmod C\) is fixed. Write
+\[
+             k=k_0+C\left(\left\lfloor (f-k_0)/C\right\rfloor+j_0\right).
+\]
+The new \(j_0\)-menu is bounded absolutely because \(U^2/p\le4\). The square variable is now, up to sign,
+\[
+             (K b_1^3z^6-k_0p)/C
+                -\left(\left\lfloor (f-k_0)/C\right\rfloor+j_0\right)p .
+\]
+The first term is an integer with fixed residue mod \(q\) on the input class, and the same masked character cancellation works.
+
+In detail, suppose \(d=\log_Y C\) is bounded away from \(1/2\), and \(a_1=\log_Y K\) is bounded. Put \(\rho_0=1/2-d>0\). For harmonic phases of \((f-k_0)/C\) on a progression modulo \(2Cq\), choose the derivative order \(k_1=\lceil(7+a_1-d)/\rho_0+1\rceil\). Before the tiny losses from \(q,\delta,h\), its exponent of \(Y\) is \(7+a_1-d-k_1\rho_0\in[-2\rho_0,-\rho_0]\), and the progression length has exponent \(\rho_0\). The two terms of the classical bound save a power throughout this interval. The orders \(k_1\) lie in a fixed finite set, so the same nonpolynomiality and compact sublevel proof works uniformly after shrinking the margins. Summing the input classes now introduces a factor \(C\) canceled by their shorter length \(N/(Cq)\). Thus the power saving persists. The same basic uniformity argument also covers bounded \(C\) with polynomially growing \(K\).
+
+For \(5/24\) with \(t\ge0\), or \(19/24\) with \(t\le0\), the coefficient \(C\) is the large one, bounded by \(X^{12\eta+o(1)}\) if \(|t|\le\eta\log X/\log\log X\). Therefore every fixed \(\eta<1/48\) is allowed in these two directions. In the opposite directions \(C=X^{o(1)}\) and \(K\le X^{12\eta+o(1)}\), so any fixed finite \(\eta>0\) is allowed. Constants and the positive saving may depend on \(\eta\).
+
+## A companion second-digit condition
+
+In the exact gamma identity rotate the Gaussian generator to \(\beta_4=i\alpha_4\), with trace \(\pm2b_1\). The phase \(\epsilon=\pm i\) is thereby absorbed into an overall sign since its Gaussian exponent \(e_4=3\chi_4(j)\) is odd. Let \((T_3,T_4,T_{24})\) be the traces of the three unit generators after this rotation, let \(e_i\) be their exponents, and put \(h=24-j\) and \(W_p=((p-1)!+1)/p\). Then with the actual overall sign,
+\[
+ ((hm)!)^{12}\equiv
+   \pm\prod_i T_i^{e_i}
+       \left(1+p\left[\frac h2(H_{hm}-W_p)
+                           -\sum_i e_i/T_i^2\right]\right)\pmod{p^2}.
+\]
+Indeed each generator is the unit root of \(X^2-T_iX+p\), hence \(T_i-p/T_i\bmod p^2\). The difference \(hm+1-j/24=hp/24\) shifts the Morita normalization. The ratio of Morita gamma at \(x+p\) and \(x\), for \(x=hm+1\), is the signed product of the unit entries in one block, congruent to \(1+p(H_{hm}-W_p)\bmod p^2\). This gives the same first-order coefficient after a shift by \(p\) times a \(p\)-adic scalar, and the twelfth power contributes \(h/2\). This identity supplies a necessary second-digit test; the counting result does not assume that its Wilson or harmonic term is generically nonzero.
