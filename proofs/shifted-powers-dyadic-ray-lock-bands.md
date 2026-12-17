@@ -107,3 +107,24 @@ The seed phases for their own signs are n≡12 mod d; for the opposite signs the
 Fermat gives N_+≡4099 mod r and N_-≡4093 mod r, so each Jacobi symbol is −1, despite both seeds being absent. Every prime supporting the initial modulus is absent or has positive Legendre sign, so the least active prime for whichever sign is being considered is not a divisor of that modulus. Carry out the prior one-sign-at-a-time reduced CRT induction, always preserving the common initial class. Newly introduced primes of the modulus that are not already initial primes are at most the running processed bound. At the active q, its wild phase is r^(2^j)=a−11 mod q. If h=w odd, either take a square r avoiding the wild phase or preserve odd depth by Hensel when a square root exists; if a−11=0, no unit root exists and the valuation is simply h. If h=w even, activity requires a nonzero wild phase, and a genuine lock occurs exactly at v₂(ind_q(a−11))=j<e. This slope is common across both signs, so the unions of true bands across signs are pairwise disjoint in j. Simultaneous unboundedness on this unthickened common ray is not asserted.
 
 Here n is even, so q≡1 mod 3·2^(j+1) for both sign lock families (for minus, e>j≥1 puts q in the 1 mod 4 half of ±1 mod 12). Also n−12=r^(2^j)−1, so the same nested splitting fields of degree 3·2^(2j+1) apply with w=s/2^12, assuming q avoids ramified primes 2 and 3 as automatically. If a fixed q locks both signs in the same j, then the two n are each 12 mod 2^(j+2) and differ tamely by d_q/2, giving v₂(d_q)≥j+3 and e≥j+4, as in the unscaled rays. No small-prime square obstruction is built into this construction.
+
+### A Chebotarev version of the unit rescue
+
+Put \(F=f-f(0)=X^s B(X)\), \(B(0)\ne0\). Suppose some nonzero algebraic root \(a\) of \(F\) has multiplicity \(m\mid s\), and write \(F(a+X)=X^m U(X)\). Choose a fixed finite Galois field \(K\) containing \(a\) and an \(m\)-th root of \(B(0)/U(0)\). Sample primes \(p\) completely split in \(K\), outside the finitely many bad primes where these algebraic data fail to be integral units or the derivative vanishes. In an embedding into \(\mathbb Q_p\), Hensel applied to
+\[
+ z^m U(p^{s/m}z)=B(p)
+\]
+gives a solution, and \(x=a+p^{s/m}z\) is a unit with \(f(x)=f(p)\). This is the replacement at the sample prime's primary component when freezing valuations. To preserve complete splitting in \(K\) for future sampled primes, note \(K\cap\mathbb Q(\zeta_M)\) is unramified at this \(p\), hence lies in the prime-to-\(p\) cyclotomic factor, which is the fixed field of \(p\)-inertia. The new class agrees there with the original split prime. Chebotarev in the compositum therefore supplies the next positive-density set. An initial progression must be compatible with splitting in \(K\); the class 1 is always compatible. This includes all polynomials having a nonzero simple algebraic root of \(f-f(0)\).
+
+### A different obstruction on monomial prime rays
+
+Fix \(f(r)=c r^K+b\), with \(c,K\ge1\) integers, \(b\in\mathbb Z\) and \(s=\pm3\). If the number of odd-valuation primes in \(2^{f(r)}-s\) is bounded on prime \(r\) in a fixed reduced progression, then there is a reduced subprogression on which almost every sufficiently large prime \(r\) has an actual odd-valuation divisor
+\[
+                 q>r^{3/2-\epsilon},\qquad
+                 r\mid\operatorname{ord}_q2
+\]
+for any fixed \(0<\epsilon<1/2\). This is different from a Jacobi lock: an active prime in the Jacobi argument has \((q/r)=-1\), which forbids \(r\mid\operatorname{ord}_q2\).
+
+Indeed maximize the finite length of a list of odd valuations that can all be frozen on a reduced subprogression. The kernel lemma ensures an extra odd factor outside that list for every sufficiently large sampled prime \(r\). It cannot equal \(r\), since the fixed rational seed \(2^{c+b}-s\) is nonzero and gives the reduction at \(r\) for large primes. If \(r\nmid d_q=\operatorname{ord}_q2\), then freezing \(r\) at the sample residue modulo \(d_q q^{v_q+1}\) keeps a reduced progression and gives another fixed odd factor, contradicting maximality. Thus every extra factor has \(r\mid d_q\).
+
+For \(r\asymp R,\ q\asymp P\) and \(r\mid d_q\), the order of the fixed rational \(w=s/2^b\bmod q\) is at most \(2P/R\), since \(w\equiv2^{c r^K}\bmod q\). All such \(q\) divide the numerators of \(w^j-1\) for \(j\le2P/R\), whose product has logarithm \(O_{s,b}((P/R)^2)\). There are \(O((P/R)^2/\log P)\) candidate primes \(q\). Each gives at most \(O(\log P/\log R)\) possible \(r\)'s because \(r\mid q-1\). Sum over dyads \(P\le O(R^{3/2-\epsilon})\) to get \(O(R^{1-2\epsilon}/\log R)\) affected \(r\)'s. This is negligible in the fixed progression. The argument establishes a necessary high rank drop if odd-kernel counts are bounded, not a bound on high rank drops or an exclusion of square owners.
