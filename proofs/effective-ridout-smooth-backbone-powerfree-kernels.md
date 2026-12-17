@@ -35,3 +35,15 @@ For irrational \(\alpha\), its primitive minimal polynomial over the integers di
 because the sum of the logs of the designated primes is exactly \(\log\operatorname{rad}N\). In particular this is effective and uniform even as the prime set varies with \(N\). The denominator estimate gives \(\log q\gg_d\log N\) in the stated range, while the terms involving \(U\) and \(\operatorname{rad}N\) are \(o(\log N)\). This proves the conclusion.
 
 For the factorial application \(\log\operatorname{rad}(n!)=\vartheta(n)=O(n)=o(\log n!)\). Thus, for example, at \(d=2\) every nonzero shift of magnitude at most \((n!)^{1/2-\delta}\) has parity kernel at least \((n!)^{c_{2,\delta}}\). A square-dividing prime is accordingly at most a constant times \((n!)^{(1-c_{2,\delta})/2}\). This rules out part of the extreme upper range, not the general isolated square-owner range.
+
+## Private prime mass on short factorial blocks
+
+Fix a finite menu of distinct nonzero integer shifts and \(d\ge2\). On every interval \(I=[X,X+H]\cap\mathbb Z\) with \(H\le c\sqrt X\) for sufficiently small fixed \(c>0\), **every** labeled row \(n!+s\) has \(\gg X\log X\) log mass of primes whose valuations are nonzero modulo \(d\) and which divide no other labeled row of the block. This uses the effective Ridout deduction above, not abc. For \(d=2\) these are actual odd-valuation primes.
+
+In fact, for labels \((n,s),(m,t)\) with \(m\ge n\), every common prime divides
+\[
+                   t-s\prod_{j=n+1}^{m} j .
+\]
+It is nonzero for distinct labels and large \(X\), using \(t-s\ne0\) when \(m=n\), and the growing factorial multiplier otherwise. Its log size is \(O(1)+(m-n)\log(2X)\). Thus a single label loses only \(O((H+1)^2\log X)\) log weight to all common primes, with a fixed-menu constant. The \(d\)-free kernel carries \(\gg X\log X\) weight by the theorem, and each nonzero residual exponent is at most \(d-1\). Hence the remaining **unweighted** prime log mass is still \(\gg X\log X\), by taking \(c\) small. The argument also works on any selected sparse set of rows whose sum of distances from each retained row is small enough compared to \(X\).
+
+Chebyshev's bound then permits a distinct private choice \(p\gg X\log X\) for every label. Across a whole block the private prime sets are disjoint, so the total log mass of their primes up to \(Y\) is \(O(Y)\). This permits \(p>Y\) on all but \(O(Y/(X\log X))\) labels, in particular on relative density one of the labels when \(Y=o(|I|X\log X)\). Thus on blocks of length comparable to \(\sqrt X\), almost all labels have private primes above \(X^{3/2}\log X/f(X)\) for any positive \(f(X)\to\infty\), whenever this requirement is nontrivial. This complements the elementary [short-block squareclass independence and matching](factorial-short-block-squareclass-independence.md); the stronger prime-size and privacy statements here use the checked effective input. The chosen primes are not necessarily private outside the block, nor necessarily valuation one.
