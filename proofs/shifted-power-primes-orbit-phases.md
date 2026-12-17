@@ -1,0 +1,66 @@
+# Exact phases and early square exclusions at \(p=x^m+2\)
+
+*AI-assisted proof note, December 2026. These are actual first-contact and prime-power bounds on specified prime shapes. They do not assert prime infinitude in those shapes or control arbitrary providers of squares.*
+
+Fix an odd integer \(x>1\), an integer \(\nu\ge1\), and depth \(e\ge2\). Suppose \(m\) tends to infinity through powers of two, with \(p=x^m+2\) prime. Then, for either sign,
+\[
+ p^e\mid 2^n\pm x^\nu
+ \quad\Longrightarrow\quad
+ n\ge (e-o(1))\,m\log_2p
+     =(e-o(1))\,\frac{(\log_2p)^2}{\log_2x}.
+ \tag{1}
+\]
+In particular this is an actual \(2^n\pm3\) bound for \(p=3^m+2\), where \(v_2(p-1)=1\); its quadratic scale improves on a fixed-power height comparison and on the generic checked radical envelope for such a prescribed family. We also give the corresponding result when \(m\) is an odd prime and the exact tame phases for \(x=3,\nu=1\).
+
+## The short intrinsic power lifted from a contact
+
+Write \(d=\operatorname{ord}_p(2)\). For dyadic \(m\), \(p\equiv3\bmod8\), hence \(d=2R\) with \(R\) odd. Every odd prime factor of \(p-1=x^m+1\) has \(x\)-order \(2m\), so \(R\equiv1\bmod2m\). Put \(s=1\), \(B=-2^R\) and \(y=2^{(R-s)/m}\). Then \(B\equiv1\bmod p\), and
+\[
+ (x^s y)^m=(-1)^{s+1}(1-p/2)^s B.
+ \tag{2}
+\]
+Already modulo \(p\), \(x^s y\equiv\pm1\) because \(\gcd(m,p-1)=2\). As this positive integer exceeds 1, it is at least \(p-1\). In particular \(R\ge m\log_2p-O_x(m)\).
+
+If \(p^e\mid2^n\pm x^\nu\), raise the congruence to \(m\) and divide by \(2^\nu\). Its tame part forces \(mn-\nu=hR\) for a positive integer \(h\), and the sign determined modulo \(p\) gives
+\[
+ B^h\equiv(1-p/2)^\nu\pmod{p^e}.
+ \tag{3}
+\]
+For purposes of (1) it suffices to consider \(n\le C_{x,e,\nu}m^2\) with a fixed large constant; beyond that the result is immediate. Thus \(h=O_{x,e,\nu}(m)\), by the tame lower bound on \(R\), so \(p\nmid h\). Since \(B\) is in the principal unit group, (3) gives the unique lift \(B\equiv(1-p/2)^{\nu/h}\bmod p^e\). Set \(k=(sh+\nu)/m\), an integer since \(R\equiv s\bmod m\). Equation (2) now gives a Tame root \(x^sy\equiv\pm1\bmod p\) whose lift is
+\[
+ x^s y\equiv \pm(1-p/2)^{k/h}\pmod{p^e}.
+ \tag{4}
+\]
+
+The reduced denominator \(h_0=h/\gcd(k,h)\) is at least \(h/\nu\), since \(\gcd(k,h)\mid\nu\). Also \(h\equiv-\nu\bmod m\), so \(h\ge m-\nu\) for sufficiently large \(m\). In particular \(h_0>1\). Truncate (4) at degree \(e-1\) in \(p\) with \(M=(2h_0)^{e-1}(e-1)!\), and let \(P(T)\) be the resulting integer polynomial after multiplication by \(M\). For any prime \(q\mid h_0\) the top coefficient of \(P\) is a \(q\)-unit (the numerator of \(k/h\) is prime to \(q\)); all lower coefficients are multiples of \(q\). As \(q\ne p\), the multiple \(Mx^sy\mp P(p)\) of \(p^e\) cannot be zero. Since \(k/h=O_{x,\nu}(1/m)\), the error term \(|P(p)|\ll_{x,e,\nu} M p^{e-1}\) is negligible compared with \(p^e\). Therefore \(x^s y\gg p^e/M\), giving
+\[
+ R\ge e\,m\log_2p-O_{x,e,\nu}(m\log m).
+ \tag{5}
+\]
+Finally \(n=(hR+\nu)/m\ge(1-\nu/m)R\), proving (1).
+
+## Odd prime generator exponent
+
+Let instead \(m\) be an odd prime greater than \(x+1\), with \(p=x^m+2\) again prime. Put \(R=d/2\) if \(d\) is even and \(R=d\) if odd. Every odd prime factor of \(R\) either divides \(x+1\) or has \(x\)-order \(2m\); in the former case its valuation in \(p-1=x^m+1\) is just its valuation in \(x+1\) by lifting the exponent. The same holds for the 2-part of \(p-1\). Thus \(R=sD\) where \(s\mid x+1\) and \(D\equiv1\bmod2m\). Use \(y=2^{(R-s)/m}\) and \(B=-2^R\) if \(d\) is even, \(B=2^R\) if \(d\) is odd. In both cases \(B\equiv1\bmod p\). Also \(\gcd(m,p-1)=1\), since \(p-1\equiv x+1\bmod m\). The tame comparison in (2), now with the sign appropriate to \(B\), again gives \(R\ge m\log_2p-O_x(m)\).
+
+An actual hit gives \(mn-\nu=hR\) for a positive integer \(h\); if \(d\) is odd the subgroup cannot contain \(-1\), so any existing contact has the positive sign after the raising step. In either case normalization gives precisely (3). Since \(sh+\nu\) is a positive multiple of \(m\), we have \(h\ge(m-\nu)/s\) and \(h/\nu\to\infty\). Under \(n=O(m^2)\), the same truncated-root argument gives (5). More generally the tame residue of \(h\) sharpens the resulting lower bound on \(n=(hR+\nu)/m\).
+
+## Explicit phases for the paired shifts \(2^n\pm3\)
+
+Take \(x=3,\nu=1\). For dyadic \(m\), the least nonnegative tame exponents for \(+3\) and \(-3\), respectively, are
+\[
+ R-\frac{R-1}{m},\qquad 2R-\frac{R-1}{m}\qquad(d=2R).
+\]
+Indeed the only two solutions after raising to the \(m\)-th power come from \(h=m-1,2m-1\). They have opposite parity, and the smaller is odd since \(R\equiv1\bmod2m\). Because \(2\) and \(-3\) are nonresidues at these primes, the smaller is the \(+3\) target. This is an exact tame exclusion before almost \(d/2\), not merely an estimate for the lifted carry.
+
+For odd prime \(m\ge3\), primality forces \(m\equiv3\bmod4\) (otherwise \(3^m+2\) is divisible by 5). Here \(p\equiv5\bmod8\) and \(d=4r\) where \(r\equiv1\bmod2m\), so \(R=2r\) and \(s=2\). For \(+3\) the integer \(h\) must be even, and for \(-3\) odd. Solving \(2h+1\equiv0\bmod m\) with those parities gives least tame exponents
+\[
+ 3r-\frac{r-1}{m},\qquad r-\frac{r-1}{m},
+\]
+respectively. Thus the actual \(+3\) contact cannot occur before almost \(3d/4\) in this low-\(v_2(p-1)\) family. At depth two, after the correct tame phase is chosen, a hit is equivalent by (3) to
+\[
+ h\,\frac{2^R+1}{p}\equiv\frac12\pmod p,\qquad h=(mn-1)/R.
+\]
+At every fixed depth \(e\), (5) and the least tame exponents show that first actual \(+3\) and \(-3\) contacts in this odd-prime family have lower bounds \((3e/2-o(1))(\log_2p)^2/\log_23\) and \((e/2-o(1))(\log_2p)^2/\log_23\), respectively.
+
+For example, direct reduction gives the tame pairs \((3,8)\) for \(p=11,m=2\), \((31,72)\) for \(p=83,m=4\), and \((19,5)\) for \(p=29,m=3\). These are bounds for the indicated prime shapes; ordinary high-order zero carries on arbitrary primes remain uncontrolled.
