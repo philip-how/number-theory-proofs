@@ -1,19 +1,19 @@
-# Recurring prime powers for binary shifts of weights eight and nine
+# Recurring prime powers for binary shifts of weights eight through ten
 
 *AI-assisted finite certificate with exact arithmetic.*
 
-Every positive integer \(c\) whose binary expansion has eight or nine ones admits an odd prime \(p\le550000\) such that every positive exact valuation of \(2^n+c\) at \(p\) occurs infinitely often. Together with the [earlier certificates](dyadic-sparse-binary-reverse-shifts.md), this covers all positive shifts of binary weight at most nine. There is no bound on the positions of those digits. This is a result about recurring nonsquarefree terms, not fixed-shift squarefree infinitude.
+Every positive integer \(c\) whose binary expansion has eight, nine, or ten ones admits an odd prime \(p\le550000\) such that every positive exact valuation of \(2^n+c\) at \(p\) occurs infinitely often. Together with the [earlier certificates](dyadic-sparse-binary-reverse-shifts.md), this covers all positive shifts of binary weight at most ten. There is no bound on the positions of those digits. This is a result about recurring nonsquarefree terms, not fixed-shift squarefree infinitude.
 
 Call a prime ordinary if \(2^{p-1}\not\equiv1\bmod p^2\). For an ordinary prime a first-power contact, \(-c\in\langle 2\bmod p\rangle\), suffices: the order modulo \(p^e\) is \(p^{e-1}\operatorname{ord}_p(2)\) by LTE, so the subgroup lifts to the whole preimage of the subgroup modulo \(p\). A solution exponent class at depth \(e\) then has exactly one of its \(p\) lifts at depth \(e+1\). The other classes give exact depth \(e\).
 
 ## What the finite computation checks
 
-Write \(c=\sum_{i=0}^{w-1}2^{e_i}\) for \(w=8\) or \(9\). A shift of every exponent by the same integer does not change any subgroup test; negative exponents can be used modulo odd primes. The tests at 3 and 5 are primitive-root tests, so an uncovered tuple must give zero at both. If \(a_j\) counts exponent positions of class \(j\bmod 4\), this means
+Write \(c=\sum_{i=0}^{w-1}2^{e_i}\) for \(w=8,9,10\). A shift of every exponent by the same integer does not change any subgroup test; negative exponents can be used modulo odd primes. The tests at 3 and 5 are primitive-root tests, so an uncovered tuple must give zero at both. If \(a_j\) counts exponent positions of class \(j\bmod 4\), this means
 \[
  a_0-a_1+a_2-a_3=0\bmod3,\qquad
  a_0+2a_1-a_2-2a_3=0\bmod5.
 \]
-Rotate the class counts to the lexicographically largest rotation. Enumerating the nonnegative counts gives \((2,2,2,2),(4,1,0,3),(5,1,2,0),(7,0,0,1)\) at weight eight and \((4,1,2,2),(5,3,1,0),(6,0,0,3),(7,0,2,0)\) at weight nine. Subtract the exponent of one class-zero term and set it aside as the fixed leading summand 1.
+Rotate the class counts to the lexicographically largest rotation. Enumerating the nonnegative counts gives \((2,2,2,2),(4,1,0,3),(5,1,2,0),(7,0,0,1)\) at weight eight and \((4,1,2,2),(5,3,1,0),(6,0,0,3),(7,0,2,0)\) at weight nine, and \((4,1,4,1),(4,3,1,2),(5,5,0,0),(6,0,2,2),(7,2,1,0)\) at weight ten. Subtract the exponent of one class-zero term and set it aside as the fixed leading summand 1.
 
 At each modulus \(L\), an exponent tuple can be represented canonically by translating in turn by the negative of each of its positions. Re-sort the results by exponent class mod 4 then by residue, keep the lexicographically largest class-count vector, and break ties by lexicographically smallest residue tuple. In reducing a surviving tuple at a larger modulus back to \(L\), the translation giving this canonical representative can be lifted by using the actual exponent of the same term. Thus all canonical survivors at the larger modulus come from lifting the stored survivors at \(L\) and canonicalizing again. Equal residues at an intermediate modulus are allowed.
 
@@ -30,6 +30,8 @@ At each stage, all ordinary primes up to 550000 whose orders divide the stage mo
 \end{array}
 \]
 The modulus chain is not a bound on \(c\). It is a finite covering of exponent residues.
+
+At weight ten the successive counts are `1016, 1294, 1495, 115, 116, 280, 5, 4, 4, 4, 0` along the eleven moduli given in the verifier. The two stages with empty primitive-prime lists apply the ordinary tests directly; the last grows the power of 2 in the modulus and eliminates the four survivors.
 
 ~~~python
 from collections import defaultdict
@@ -151,7 +153,20 @@ chain9 = [
     (831600, [34651,14851,9901], 39),
     (10810800, [450451,300301], 0),
 ]
-for weight,chain in [(8,chain8),(9,chain9)]:
+chain10 = [
+    (180, [181,61,37,19,13,11,5,3], 1016),
+    (1260, [421,211,29], 1294),
+    (13860, [4621,661,67], 1495),
+    (41580, [757,541,379], 115),
+    (207900, [34651,14851,9901], 116),
+    (831600, [], 280),
+    (10810800, [450451,300301], 5),
+    (183783600, [504901,321301], 4),
+    (1286485200, [476477,420421], 4),
+    (14151337200, [471901,308309], 4),
+    (28302674400, [], 0),
+]
+for weight,chain in [(8,chain8),(9,chain9),(10,chain10)]:
     rows = None
     prev = 1
     for L,primes,count in chain:
@@ -160,4 +175,4 @@ for weight,chain in [(8,chain8),(9,chain9)]:
         prev = L
 ~~~
 
-The final empty sets prove that some ordinary prime passes every eight- or nine-digit tuple, and therefore supplies the stated recurring exact valuations.
+The final empty sets prove that some ordinary prime passes every eight-, nine-, or ten-digit tuple, and therefore supplies the stated recurring exact valuations.
