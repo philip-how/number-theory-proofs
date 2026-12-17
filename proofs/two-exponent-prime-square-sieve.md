@@ -174,3 +174,39 @@ The same argument yields the individual restriction \((j-1)\log p\ll\sqrt{T_{p,j
  n\|kT_{p,j}/n\|\log2+(kT_{p,j}/n+1/2)\log3 ,
 \]
 where \(\|\cdot\|\) is distance to the nearest integer. Thus a lifted order close to a multiple of the actual exponent yields a stronger bound when this expression beats the Minkowski height. These restrictions do not exclude isolated witnesses of unrestricted order.
+
+## Simultaneous rational bands for actual large-prime contacts
+
+Let \(X\le n\le2X,\ p\ge X\) be prime, and \(1\le B<X,\ 1\le D<X\). Write \(t=\operatorname{ord}_p(2)\). A band means there are integers \(1\le b\le B\), \(a\), and \(|d|\le D\) with \(bn-at=d\). The number of incidences \((n,p)\) in these simultaneous bands in either of the following two cases is
+\[
+ O_{c}\!\left(\frac{B(D+1)(B+D+1)}{\log X}\right):
+\]
+1. \(p^2\mid 2^n+3\) and \(p\) is ordinary for base two. There is no restriction on \(t\) and the implied constant is absolute.
+2. \(p\mid 2^n+3\) and \(t\ge cX\), for any fixed \(c>0\). This counts first powers as well as squares, including at Wieferich primes.
+
+In particular \(B=D=\lfloor X^{1/3}\rfloor\) gives \(o(X)\) exceptional rows in these bands. This is a restriction on actual contacts, even isolated ones, not an exclusion outside the bands.
+
+For any band contact, \(p\) divides the nonzero integer
+\[
+ N_{b,d}=(-3)^b2^{d^-}-2^{d^+},\qquad d^\pm=\max(\pm d,0).
+\]
+Indeed \(2^{bn}=2^{at+d}\equiv2^d\bmod p\). Nonvanishing follows since \(b>0\) and the bases are coprime. The magnitude has logarithm \(O(B+D+1)\), so there are \(O((B+D+1)/\log X)\) possible primes \(p\ge X\) per \((b,d)\), without an upper cutoff on \(p\).
+
+In case 1 put \(\lambda=(2^t-1)/p\bmod p\). Ordinariness gives \(\lambda\ne0\). The exact lifted congruence forces
+\[
+ a\lambda\equiv\frac{(-3)^b2^{-d}-1}{p}\pmod p,
+\]
+where the right is integral in the \(p\)-adic sense at a candidate prime. Hence \(a\) has one residue class modulo \(p\). If two solutions give the same \((b,d,p)\), their row difference is a multiple of \(pt/\gcd(b,pt)=pt/\gcd(b,t)\ge p\), since \(b<p\). There are at most two such rows in \([X,2X]\). Summing over \((b,d)\) proves the estimate.
+
+In case 2, first reduce \((a,b,d)\) by their common factor \(\gcd(a,b)\), so \(\gcd(a,b)=1\). Set \(g=\gcd(b,|d|)\), with \(g=b\) for \(d=0\), and write \(b=gb',\ d=gd'\). The band equation forces \(g\mid t\), and \(b'n-a(t/g)=d'\) fixes \(a\) modulo \(b'\): the latter modulus is coprime to \(t/g\) since \((b',d')=1\). At a true contact the same equation gives
+\[
+ (2^{t/g})^a=(-3)^{b'}2^{-d'}\pmod p .
+\]
+Since \(2^{t/g}\) has exact order \(g\), this fixes \(a\bmod g\) too. Now \(0<a=O_c(b)\) by \(D<X\le n\) and \(t\ge cX\), so there are \(O_c(\gcd(g,b'))\) possible \(a\), each fixing \(n\). For \(d\ne0\), the sum of these multiplicities over \((b,d)\) is \(O_c(BD)\), since
+\[
+ \sum_{b'\le B/g}\gcd(g,b')\le (B/g)\sum_{h\mid g}\varphi(h)/h
+ \le (B/g)\tau(g),\qquad \sum_{g\ge1}\tau(g)/g^2<\infty .
+\]
+Sum first over \(O(D/g)\) choices of \(d'\). For \(d=0\) one has \(b'=1\), so the multiplicity sum is \(O_c(B)\). The prime-divisor count for \(N_{b,d}\) completes the proof. This second argument uses the true order \(t\), not just a chosen multiple of it: the subgroup condition fixes the extra phase modulo \(g\).
+
+For a general fraction \(n/t\) with \(t\asymp X\), the usual Dirichlet size for finding \(b\le B\) is \(|bn-at|\ll X/B\); the small rectangles above do not cover that range. Therefore these bounds do not settle the high-period singleton problem.
