@@ -1,0 +1,47 @@
+# Most dyadic translates have many recurring prime-power divisors
+
+*AI-assisted proof note. This is an unconditional quantitative result for the complementary eventually-squarefree question in a varying shift. It does not rule out every exceptional fixed shift, and does not address fixed-shift squarefree infinitude.*
+
+There are constants \(\delta,c_1>0\) such that, in **any** interval of \(H\) consecutive integer shifts \(c\), outside
+\[
+ O\!\left(H^{3/4-\delta/2}\log H\right)
+ \tag{1}
+\]
+exceptions, the sequence \(2^n+c\) has at least
+\[
+ c_1\,\frac{H^{1/4+\delta/2}}{\log H}
+ \tag{2}
+\]
+distinct ordinary primes \(p\le\sqrt H\), each of which divides terms to every prescribed exact positive depth infinitely often. Here ordinary means base-2 non-Wieferich. In particular (1) bounds the number of shifts in the interval for which \(2^n+c\) is eventually squarefree, and the same estimate holds for either of the two sequences \(\{2^n+1\},\{2^n-1\}\) after shifting \(c\) by a constant. More generally the estimate bounds the number with at most any fixed \(K\) such primes for sufficiently large \(H\). It does not bound the union over unbounded \(K\) or exclude an infinite sparse exceptional set.
+
+## The local residues and their mass
+
+For an odd ordinary prime \(p\), put \(d_p=\operatorname{ord}_p(2)\) and \(A_p=-\langle2\bmod p\rangle\subset\mathbb F_p^\times\), so \(|A_p|=d_p\). If \(c\bmod p\in A_p\), ordinary lifting gives
+\[
+ \operatorname{ord}_{p^e}(2)=d_p p^{e-1}.
+\]
+The subgroup generated modulo \(p^e\) is exactly the inverse image of the subgroup modulo \(p\), by equality of their orders. Thus \(p^e\mid2^n+c\) is a nonempty single exponent class modulo \(d_p p^{e-1}\) for every \(e\ge1\). It contains \(p-1\) classes outside the one class for depth \(e+1\), proving the exact and recurring depth assertion.
+
+By the [positive lower relative density of ordinary primes](non-wieferich-density-asymmetric.md), based on [Bachmann's determinant](https://arxiv.org/abs/2612.09531), there exists a fixed \(\eta>0\) such that \([\eta Y,Y]\) contains \(\gg Y/\log Y\) ordinary primes for all sufficiently large \(Y\). Choose \(\eta\) small compared with that lower density and subtract all primes below \(\eta Y\). We may also require \(d_p\ge p^{1/2+\delta}\) for some fixed \(\delta>0\), preserving \(\gg Y/\log Y\) ordinary primes. To see this, fix a sufficiently small \(\delta>0\). The primes in the band with \(d_p\le Y^{1/2-\delta}\) divide the product of the integers \(2^d-1\) for \(d\le Y^{1/2-\delta}\), giving \(O(Y^{1-2\delta}/\log Y)\) such primes. If \(Y^{1/2-\delta}<d_p\le p^{1/2+\delta}\), then \(p-1\) has a divisor between \(Y^{1/2-\delta}\) and \(Y^{1/2+\delta}\). [Ford, Theorems 1(v) and 6](https://annals.math.princeton.edu/wp-content/uploads/annals-v168-n2-p01.pdf) bound the number of such shifted primes by
+\[
+ \ll \delta^\kappa(\log(2/\delta))^{-3/2}\frac{Y}{\log Y},
+ \qquad \kappa=1-\frac{1+\log\log 2}{\log 2}>0,
+\]
+with absolute implied constant (the shift is \(-1\)). Here the log-ratio parameter of the divisor window is \(2\delta/(1/2-\delta)\), within the \(2y\le z\le y^2\) range for fixed small \(\delta\) and large \(Y\). Choose \(\delta\) small enough that this upper bound removes less than half the ordinary primes in the band. No claim that almost all primes have order above a fixed power \(p^{1/2+\delta}\) is needed.
+
+Let \(\mathcal P_Y\) be the selected ordinary primes and set
+\[
+ \mu_Y=\sum_{p\in\mathcal P_Y}\frac{d_p}{p}
+ \gg \frac{Y^{1/2+\delta}}{\log Y}.
+\]
+
+## Dual large sieve
+
+Let \(f_p(c)=\mathbf1_{A_p}(c\bmod p)-d_p/p\). Its Fourier series has only nonzero frequencies \(a/p\), and its coefficients have total squared absolute value \((d_p/p)(1-d_p/p)\le d_p/p\) by Parseval. These nonzero frequencies, across all the selected primes, are distinct and separated modulo \(1\) by at least \(Y^{-2}\). The dual additive large sieve therefore gives, on any interval \(I\) of length \(H\),
+\[
+ \sum_{c\in I}\left|\sum_{p\in\mathcal P_Y} f_p(c)\right|^2
+ \ll (H+Y^2)\mu_Y.
+\]
+For all but \(O((H+Y^2)/\mu_Y)\) shifts, the number of ordinary witnesses in the band is at least \(\mu_Y/2\). Taking \(Y=\sqrt H\) proves (1)–(2), lowering \(c_1\) if necessary. Taking \(Y=H^{2/3}\) instead yields \(\gg H^{1/3+2\delta/3}/\log H\) distinct witnesses up to \(H^{2/3}\) for all but \(O(H^{1-2\delta/3}\log H)\) shifts.
+
+The same proof holds for a fixed arithmetic progression of shifts, with \(H\) the number of consecutive parameters: discard primes dividing the step, then multiplying the nonzero frequencies by that step permutes them at each remaining prime and preserves the spacing estimate. The use of the dual inequality here is important: direct counting of CRT boundary errors over pairs of primes would limit the shorter interval range. No independence of the residue indicators for actual integer shifts is assumed.
