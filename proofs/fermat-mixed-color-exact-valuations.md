@@ -114,3 +114,5 @@ assert D == [400000004,480000004,522567905,592553071,21644752,
              51420293,345538721,635035059,304451009,812970047,
              304065019,95088533,560139625]
 ~~~
+
+For the associated tame splitting test at exact-rank primes and its distinction from a child's own Wieferich condition, see [prime ranks and wild splitting in Kummer extensions](fermat-kummer-rank-and-wild-splitting.md).
