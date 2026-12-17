@@ -290,6 +290,12 @@ Use \(k'=B_0k-8A_0du^4\), which has size \(O(X^{\beta-\eta+o(1)}+X^{4\alpha-1+o(
 \]
 Both coefficients are nonzero, since otherwise \(k=8du^4\) or \(k=0\), respectively, each impossible from the original equation and odd \(v\). The same uniform quadratic norm count proves the estimate. It improves the small-\(d\) count when the angle saves more than the offset numerator costs; it does not assert that all actual angles lie in these bands.
 
+There is also an empty thinner angular band. If \(\alpha<1/4\) and \(|d(B_0a^2-A_0p)|\le X^{1-\eta}\), then the integer
+\[
+ 8du^4(B_0a^2-A_0p)-B_0\varepsilon v^4
+\]
+is divisible by \(p\) and has magnitude \(o(X)\). It is nonzero whenever \(v_2(B_0)<3+v_2(d)+4v_2(u)\), by the oddness of \(v\). Under this condition the band has no actual tame contact. For instance \(A_0/B_0=1/2\) and \(|a^2-2b^2|\le X^{1/2-\eta}\) excludes individual prime divisors in the stated range, even if none of the quadratic coordinates is small.
+
 ## Trace formulas for all dyadic factorial anchors
 
 Let \(e\ge4\) be a power of two, \(p\equiv1\bmod e\), and \(L=((p-1)/e)!\). Use the chosen embedding of cyclotomic roots into \(\mathbb Q_p\) and put \(w=W-H_{(p-1)/e}\). For each power of two \(4\le h\le e\), let \(\psi_h=\omega^{-(p-1)/h}\), \(\phi=\omega^{-(p-1)/2}\),
