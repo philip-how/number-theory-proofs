@@ -46,7 +46,7 @@ The main argument also works on any fixed progression of primes coprime to its m
 
 *AI-assisted deductions. The fixed strip is the cited input, not a new proof of it. Neither conclusion settles squarefree infinitude.*
 
-Use Cureton and Thorner, [A quasi-Riemann hypothesis for Dedekind zeta functions](https://hexagonmath.org/2610.00200v2), and the [pinned Lean development](https://github.com/AxiomMath/DedekindZetaZeroFree/tree/09afbb4ce6570c1615d58509dc197fc9f0956b7d): every number field's Dedekind zeta function is zero-free for $\Re s>31/32$. [Independent multi-kernel checking](https://aiproofwatch.com/updates/cureton-thorner-report-a-uniform-zero-free-half-plane-for-dedekind-zet-08a1acdc) is reported for the stated theorem. Our deductions use only this fixed strip, not GRH.
+Use Cureton and Thorner, [A quasi-Riemann hypothesis for Dedekind zeta functions](https://hexagonmath.org/2610.00200v2), and the [pinned Lean development](https://github.com/AxiomMath/DedekindZetaZeroFree/tree/09afbb4ce6570c1615d58509dc197fc9f0956b7d): every number field's Dedekind zeta function is zero-free for $\Re s>31/32$. [Palomar's independent multi-kernel record](https://palomar-registry.org/entry?id=PALOMAR-2026-10-13-000010&version=2) reports checks of the stated theorem; the proof is used here as a cited input, not rerun. Our deductions use only this fixed strip, not GRH.
 
 1. For each fixed integer $k\ge1$, the number of primes $p\le X$ for which the odd part of $\operatorname{ord}_p(2)$ has at most $k$ distinct prime factors is
 $$
