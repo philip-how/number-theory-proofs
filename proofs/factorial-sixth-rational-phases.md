@@ -49,3 +49,32 @@ Now let \(\sigma=-1\). If \(p\) is at most a fixed multiple of \(H+1\), the desi
 Then \(3Q_1(p)Q_2(p)=[9bA\, LM(L^2-27M^2)]^2\). The polynomials are coprime because \(4Q_1+Q_2=16bAP^2\) and neither vanishes at zero. The completed norm excludes any double root of \(Q_1\) when quadratic, and the discriminant of a quadratic \(Q_2\) is positive. The product has degree 3 or 4: at an endpoint \(j=0\) or \(4bA\), the only possible degree drop would have \(a=0\). Then \(j=0\) would force \(27A(LM)^2=B\), impossible since \(B/A\) is a square, and \(j=4bA\) gives \(Q_2(p)<0\).
 
 Thus \(p\) is an integral coordinate on a squarefree cubic or quartic with coefficient size \(O_{c,s}(H^2)\). Over \(\mathbb Q\) with integral coordinates, [Bérczes–Evertse–Győry, Theorem 2.2](https://arxiv.org/pdf/1301.7168) gives \(\log p\ll_{c,s}H^{25600}\) (the coefficient-height exponent is at most \(50\cdot4^4\) before substituting \(O_{c,s}(H^2)\)). This proves assertion 1, without a conjecture on how actual phases are distributed.
+
+## Stronger effective height from simultaneous quadratic norms
+
+In the even-sixth class the following sharper estimates hold:
+\[
+ H\gg_{c,s}\frac{(\log p)^{1/3}}{(\log\log p)^{4/3}},
+ \qquad
+ H\gg_{c,s}\frac{(\log p)^{2/3}}{(\log\log p)^{8/3}}\quad\text{if } b=1.
+\]
+It suffices to treat \(H\le\log p\). As before \(0\le j\le4bA\), and at \(j=0\) the split norm gives \(H^2\gg p\) because one of its nonzero factors has size \(\gg p\). Suppose first \(0<j<4bA\) and put \(\kappa=16bA-4j\). The quadratic numbers
+\[
+ \alpha=2jp+aB+\sqrt{108jbA}|LM|,\qquad
+ \beta=\kappa p-2aB+\sqrt{\kappa bA}|L^2-27M^2|
+\]
+have nonzero norms \(a^2B^2-4jbB\) and \(4a^2B^2+4\kappa bB\), of size \(O_{c,s}(H^2)\). A split radicand gives \(H^2\gg p\) as before. Otherwise
+\[
+ 0<\left|\frac{2j\beta}{\kappa\alpha}-1\right|\ll_{c,s}H/p.
+\]
+The upper estimate follows by subtracting the conjugates, which have size \(O(H^2/p)\), or directly by expanding the two square roots. Equality is impossible for distinct real quadratic fields because their intersection is rational. In the same field the difference of the normalized rational parts is proportional to \(-16bAaB\); for \(a=0\) the norms have opposite signs, which also excludes equality.
+
+The discriminants of the two quadratic fields are \(O_{c,s}(H^2)\). For a real quadratic field of discriminant \(\Delta\), the class-number formula and the elementary bound \(L(1,\chi_\Delta)\ll\log(2\Delta)\) give a norm-one unit generating the positive norm-one units with logarithm \(O(\sqrt\Delta\log(2\Delta))\). The \(L\)-bound follows by cutting off at \(\Delta\) and summing the remaining periodic character by parts. Balance each generator by a power of its unit so that its logarithmic height is \(O_{c,s}(H\log(2H))\), using its nonzero norm of polynomial size in \(H\). The two unit exponents are \(O_{c,s}(\log p)\). Apply [Matveev’s logarithmic-form bound](https://www.mathnet.ru/eng/im314) to the quotient, in the compositum of degree at most four. Its three factors are the two units and the quotient of the balanced generators times \(2j/\kappa\). Thus \(\log p\ll_{c,s}H^3(\log(2H))^3\log\log(3p)\), proving the first estimate in the interior. When \(b=1\), the discriminants are fixed within a finite menu, so the same bound gives \(\log p\ll_{c,s}\log(2H)\log\log(3p)\), stronger than either estimate here.
+
+At \(j=4bA\), necessarily \(t=-a>0\). Put \(X=|u|^3|L^2-27M^2|/(2|v|^3)\), and choose \(\gamma=\pm|v/u|^3\) to recover the signed trace. The second equation and the trace identity now give
+\[
+ X^2+1=tp/b,\qquad
+ tL^2=2bX^2+\gamma tX+2b,\qquad
+ 27tM^2=2bX^2-\gamma tX+2b .
+\]
+Consequently \(4bX+\gamma t+\sqrt{8bt}|L|\) and \(4bX-\gamma t+\sqrt{216bt}|M|\) have equal norms \(\gamma^2 t^2-16b^2\). This common norm is nonzero: if it vanished, \(tL^2\) and \(27tM^2\) would be \(2b(X+1)^2\) and \(2b(X-1)^2\) in some order, whose ratio cannot be 27 times a nonzero rational square. Fixed denominators can be cleared in both generators. A split field again gives a polynomial height bound by factoring the norm and noting \(X^2+1\ge p/H\). Otherwise the fields are distinct, since the radicands have ratio 27, and the quotient differs from 1 by a nonzero \(O_{c,s}(t/(bX))\). With \(H\le\log p\) one has \(\log X\asymp\log p\). Both discriminants are \(O_{c,s}(bt)\), so the same balancing and Matveev estimate gives the first claimed bound, or \(\log p\ll_{c,s}H^{3/2}(\log(2H))^3\log\log(3p)\) when \(b=1\). Rearrangement proves the second estimate.
