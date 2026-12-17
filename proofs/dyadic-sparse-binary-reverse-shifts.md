@@ -327,3 +327,21 @@ The four-digit obstruction above generalizes. Fix \(k\ge1\) and any finite list 
                  c=\prod_{i=0}^{k-1}(1+2^{A_i})
 \]
 has exactly \(2^k\) binary digits equal to one, because all subset sums of the \(A_i\) are distinct. For a tested order of 2-adic depth \(e>0\), the factor with \(i=e-1\) vanishes modulo \(p\). For odd order, \(c\equiv2^k\bmod p\), so the negative of \(c\) does not lie in that odd-order subgroup. All these primes therefore fail even first-power incidence. In particular, every finite screen covering all shifts of weight at most \(2^k\) must use a prime whose base-2 order has 2-adic depth at least \(k+1\).
+
+## An alternative over arbitrarily long regularly spaced digit patterns
+
+This separate result uses the [simple primitive prime theorem for integer-base cyclotomic values](integer-cyclotomic-simple-primitive-primes.md), which itself uses the December spectral-height preprint. Unlike the finite small-weight certificates, it can handle an arbitrarily large binary weight in a restricted digit geometry.
+
+Suppose \(d,u\ge1\), \(C(T)\in\mathbb Z[T]\), and
+\[
+ \Phi_d(T)\mid C(T)+2^bT^a\quad\text{in }\mathbb Q[T],
+ \qquad a\ge0,\quad b\in\mathbb Z .
+\]
+Whenever \(c=C(2^u)>0\) and \(du\) exceeds the absolute rank threshold in the cited primitive-prime theorem, an ordinary prime witnesses every exact positive valuation of \(2^n+c\) infinitely often. Indeed, take a prime \(p\) with exact order \(du\) modulo \(p\) and \(v_p(2^{du}-1)=1\). Then \(2^u\bmod p\) has exact order \(d\), so \(-c\equiv2^{au+b}\bmod p\); evaluating the divisibility is legitimate after clearing the powers of two in the denominator. The prime is ordinary by LTE, since \(du\mid p-1\) and \(p\nmid(p-1)/(du)\). The lift in the opening paragraph applies unchanged. The exponent \(au+b\) used to check subgroup membership need not itself be positive.
+
+For an explicit uniform family, start from the grid of \(k+1\) binary digits at positions \(v,v+u,\ldots,v+ku\), where \(u,k\ge1\), \(v\ge0\), and delete any one digit at position \(v+ju\). The remaining positive shift \(c\) satisfies
+\[
+ c+2^{v+ju}
+ =2^v\frac{2^{(k+1)u}-1}{2^u-1}.
+\]
+A simple primitive prime of rank \((k+1)u\) therefore supplies the recurrence when \((k+1)u\) is sufficiently large, with no restriction on which digit is deleted or how large the weight is. As another example \(c=2^u-1\) has the incidence \(c+2=2^u+1\), giving the recurrence for all sufficiently large \(u\) by a simple primitive prime of rank \(2u\). These are infinite structured families of shifts, not a covering of all fixed shifts.
