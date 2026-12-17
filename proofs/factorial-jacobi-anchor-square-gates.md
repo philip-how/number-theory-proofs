@@ -160,3 +160,32 @@ Put \(n=jm+s\) with \(0\le n<p\) and with the transfer factors invertible at \(p
 Indeed the gamma block ratio, or reflection followed by that ratio at \(1+jm\), gives \(\Gamma_p(j/d)\equiv\pm((jm)!)^{-1}[1+p(j/d)(H_{jm}-W_p)]\). Expanding the signed offset product to first order replaces \(H_{jm}\) by \(H_n\), since \(jm+i=(jp+di-j)/d\). This calculation proves the identity without a conjecture about the distribution of the phase.
 
 For \(j=1\) and even \(d\), \(U_{p,1}\) is integral and may be replaced modulo \(p^2\) at the chosen place by its integer trace from \(\mathbb Q(\zeta_d)\). In fact the Gauss exponent at the embedding indexed by \(t\in(\mathbb Z/d)^\times\) gives valuation \(t-1\) for the corresponding conjugate, by the same formula. All other \(t\) are odd and at least 3, and thus have valuation at least two. Away from \(p\) there is no denominator. The trace is at most \(\varphi(d)p^{d/2-1}\) in modulus. For larger \(j\), integrality and trace replacement should not be assumed in general.
+
+## Sharper sixth bounds at primes \(p\equiv7\bmod12\)
+
+Let \(p\asymp X\), \(r=(p-1)/6\), and let \(c\) be a fixed nonzero integer. Across the forward offsets \(1\le s\le\alpha\log X/\log\log X\), with fixed \(0<\alpha<1/2\), the number of tame contacts \(p\mid(r+s)!+c\) at these primes is
+\[
+ O_{c,\alpha,\delta}\!\left(X^{\max(0,3\alpha-1)+\delta}\right)\qquad(\delta>0).
+\]
+In particular the bound is \(O_{c,\alpha,\delta}(X^\delta)\) for every \(\delta>0\) when \(\alpha\le1/3\). It applies to the square contacts as well.
+
+Here \(r\) is odd, so \(\sigma=1\) in (1). Put \(Z=A^2u^3\). The tame condition is \(Z^2=v^6\bmod p\), and hence for some \(\varepsilon=\pm1\) and integer \(k\),
+\[
+ Z-\varepsilon v^3=kp,\qquad
+ (4u^3-k)A^2-3kb^2=4\varepsilon v^3.
+\]
+In the forward window \(6^s\mid u\), \((6,v)=1\), \(|u|=X^{o(1)}\), and \(v\le X^{\alpha+o(1)}\). Thus \(k=0\) is impossible by coprimality, and \(k=4u^3\) is impossible modulo 3. Also \(|k|\ll X^{\max(0,3\alpha-1)+o(1)}\). For each \(s,\varepsilon,k\) put \(D=4u^3-k\). The equation \((DA)^2-3Dk b^2=4D\varepsilon v^3\) has \(X^{o(1)}\) possible solutions with \(p\asymp X\): for square discriminant use factorization; otherwise use quadratic ideals and units exactly as in the quarter argument above. All sizes are bounded by fixed powers of \(X\) and the norm is nonzero. Summing proves the bound.
+
+There is also a stronger reflected-pair restriction. Suppose both \(r+s\) and \(p-1-r-s\) are square contacts for fixed integer shifts. Wilson reflection first forces their shifts to be reciprocal up to sign, so they have absolute value one for large \(p\). The simultaneous gate \(C=0\) from (2) and (3) gives
+\[
+ \frac{Z^2-v^6}{p}\equiv4u^3 Z\pmod p.
+\]
+But the left-hand side is \(k(Z+\varepsilon v^3)\equiv2kZ\), so \(k\equiv2u^3\bmod p\). For fixed \(\eta>0\) this forces the integer equality \(k=2u^3\) throughout the asymmetric window
+\[
+ -(1/3-\eta)\frac{\log X}{\log\log X}
+ \ \le s\le\
+ (2/3-\eta)\frac{\log X}{\log\log X}.
+\]
+Indeed \(|k|\ll |u|^3+v^3/X\), and \(|u|\le X^{1/3-\eta+o(1)}\) on the backward side while \(v\le X^{2/3-\eta+o(1)}\) on the forward side; the complementary quantity is \(X^{o(1)}\) on either side. Substitution gives \(u^3(A^2-3b^2)=2\varepsilon v^3\), so \(|u|=1\). No \(s>0\) satisfies this; for \(s<0\) the numerator contains the product \(1\cdot7\cdot13\cdots(6(-s)-5)\), so only \(s=-1\) is left. In that case \(v=6\), which would require \(16\mid A^2-3b^2\). This is impossible: the identity \(A^2+3b^2=4p\) forces \(A,b\) to have the same parity. If both are odd, \(A^2-3b^2\equiv6\bmod8\). If both are even, their halves have opposite parity because \(p\) is odd, giving valuation exactly two.
+
+Consequently the only possible offset is \(s=0\), and \(A^2-3b^2=-2\) by reduction modulo 3. This gives \(O(\log X)\) candidates, by the same quadratic unit bound, not a claim that any candidate is an actual square pair. None of these bounds rules out arbitrary intermediate prime-square divisors.
