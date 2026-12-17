@@ -1,0 +1,12 @@
+Wilson 5 4
+normalized-2 7 6
+normalized-0 11 120
+midpoint +1 11 5
+Wilson 13 12
+normalized-0 31 1
+normalized-0 47 2208
+midpoint +1 47 23
+normalized-0 53 500
+normalized-2 71 4971
+midpoint-back +2 71 34
+Wilson 563 562
