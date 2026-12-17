@@ -98,4 +98,14 @@ for fixed positive integers \(D_1,C_1\) proportional to \(3(M_0A_R)^2,w^2\), res
 \]
 This is a fixed positive rational smaller than 1: \(A_R=w[3f(B^{3w})-f(B^w)]\ge(2/3)w\) in the positive-denominator case and \(\ge(6/7)w\) in the negative-denominator case; also \(M_0\ge3w\). Its reduced denominator is therefore greater than 1 and must divide the prime \(r\), impossible for all sufficiently large \(r\). This is an exact first-order tower law in this composite slice, not an exclusion of a primitive Wieferich lift.
 
+
+For completeness, the same fixed-block norm improves by one power outside the central residual range. Let \(D_0=\varphi(R)\), or \(D_0=q-1\) in the prime-power reduction. The norm after clearing denominators may be taken as \(N(\ell)=\sum_{i\ \mathrm{even}} A_i\ell^i\) of degree \(D_0\), with nonnegative integer coefficients and \(A_0,A_{D_0}>0\). Each conjugate pair contributes a constant times the sum of two squares: the square of the real shift and the squared magnitude of the imaginary value of \(J_R\). This value is nonzero at all the roots by (4) and the nonvanishing argument for \(F\) at non-dyadic order. If \(D_0\ge4\) and \(r\) exceeds a sufficiently large fixed multiple of \(\ell^{D_0-2}\), then \(N(\ell)/p<\ell\), and it is congruent to \(A_0\bmod\ell\). Apart from bounded \(\ell\), this forces \(N(\ell)/p=A_0\). The resulting equation implies \(\ell\mid A_0M_0r\), and \(\ell<r\) forces \(\ell\mid A_0M_0\), reducing again to bounded \(\ell\), impossible for large \(r\). Thus the slope is nonzero already in this larger range.
+
+At the opposite end, if \(\ell\) exceeds a sufficiently large fixed multiple of \(r^{D_0-2}\), then any degeneracy forces
+\[
+ p=\frac{1}{A_{D_0}}\sum_{i\ \mathrm{even}}A_i(M_0r)^{D_0-i},
+ \qquad r\mid\ell
+\]
+for sufficiently large prime \(r\). Substitute \(\ell\equiv-(M_0r)^{-1}\bmod p\) into the norm; the even reversed polynomial is a multiple of \(p\), and its quotient by \(p\) is less than \(r\) and is \(A_{D_0}\bmod r\). The displayed equality follows, and reduction modulo \(r^2\) gives the divisibility. This is only a necessary shape, not a complete large-residual exclusion.
+
 The whole tower measures the valuation at the original primitive layer. Neither the unit slope cases nor the bounded slope correction provide an upper bound on \(k\).
