@@ -20,3 +20,23 @@ There is an exact one-coordinate version, sharper than mere double-box membershi
 ## Why this does not settle the remaining band
 
 The lattice lemma removes the increasingly skew lattice branch, not the balanced branch. The progression criterion reorganizes the same canonical carry and does not count how often the fixed short-marker quotient hits it. Neither a box-volume heuristic nor the determinant alone implies a saving: both quotient labels are on a single one-dimensional affine line modulo p. Known estimates on Fermat quotients often average bases at fixed p, the opposite of the actual prime-parametrized inputs here; see Shparlinski's primary paper (https://arxiv.org/abs/1104.3909). Next try controlling actual short-marker quotient digits simultaneously for distinct p via common reduced-basis buckets and cross-prime CRT, or use the small-modulus sparse progression of w_1 rather than a centered interval alone. The obvious marker-product log budget yields the same P^(9/10)/log P at H constant, and allowing H→∞ loses any gain on the balanced branch.
+
+
+## Fixed primorial divisibility of the tame order
+
+This is an unconditional thinning of one specified tame-order subcone. Let \(p\asymp P\), \(d=\operatorname{ord}_p(2)\asymp D\), and fix a squarefree integer \(S=S(P)\) with \(S\ll\sqrt D\). Restrict to primes \(p\) with \(S\mid d\) and actual tame support at some prime row \(n\) larger than every prime factor of \(S\), so \(2^n\equiv s\bmod p\) for the fixed target \(s=-3\) (or \(s=3\)). For any tame relation \((u,v)\), reduction gives \(d\mid u+vn\). Therefore for each \(\ell\mid S\),
+\[
+ \ell\mid u\quad\Longleftrightarrow\quad \ell\mid v .
+\]
+The fraction of allowable marker pairs modulo \(S\) is
+\[
+ \delta(S)=\prod_{\ell\mid S}\left(1-\frac{2}{\ell}+\frac{2}{\ell^2}\right),
+\]
+by CRT, since modulo \(\ell\) either both coordinates vanish or both are nonzero.
+
+Each such prime admits a nonzero tame relation in the box \(|u|,|v|\ll\sqrt D\) by pigeonholing that many monomials in a subgroup of size \(d\). For any allowable residue pair modulo \(S\), the box contains \(O((1+\sqrt D/S)^2)\) representatives. Hence the total number of allowable pairs in the box is \(O(\delta(S)(\sqrt D+S)^2)\); no choice of a separate \(S\) for each prime is being made. Multiply the nonzero integer numerators of \(2^u s^v-1\) over these pairs. Each has log-height \(O(\sqrt D)\), so the count of the candidate primes is
+\[
+ O\!\left(\frac{\delta(S)\sqrt D(\sqrt D+S)^2}{\log P}\right)
+ = O\!\left(\frac{\delta(S)D^{3/2}}{\log P}\right).
+\]
+If \(S\) is a slowly growing primorial with \(S\ll\sqrt D\), then \(\delta(S)\to0\) by divergence of the prime reciprocal sum. At \(D\asymp P^{3/5}\), \(X\asymp P^{9/10}\), an ordinary prime has lifted period \(pd\gg X\) and supplies at most one square-owner row in \([X,2X]\). Thus primes whose tame order is divisible by this specified growing primorial contribute \(o(X/\log X)\) critical-band prime rows, regardless of their wild labels. This does not control orders not divisible by \(S\).
