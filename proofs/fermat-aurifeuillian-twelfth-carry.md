@@ -124,3 +124,35 @@ for j in range(1, 133):
 ~~~
 
 The use of a bounded \(J\) in this last deduction is essential to the stated remainder estimate. It cannot be used to claim the full high branch through this larger range.
+
+## The edge \(D/A\) bounded away from zero
+
+For each fixed \(u=t-\log_2D\ge1\), write \(\rho=2^{-u}\), so \(D=\rho A\). In this edge regime every remaining sequence of high-\(p\) witnesses must have \(J\to\infty\) and \(J=O_u(A^{1/6})\).
+
+First, if \(J\) is bounded, pass to a subsequence with \(J\) fixed and put \(B=b/A\), \(Y=J/2-B\). The high-\(p\) hypothesis gives \(Y\ge1/4-o(1)\), and the exact half identity is
+\[
+ 2A^6(BY^2-\rho^2)+A^4(4BY+Y^2)+A^2J-2\epsilon\rho A^3=0 .
+\]
+Along a subsequence \(B\) approaches a positive root \(\beta\) of \(B(J/2-B)^2=\rho^2\). It is simple: the possible stationary values are 0 and \(J^3/54\ge1/2\), whereas \(0<\rho^2\le1/4\). Therefore \(|b/A-\beta|=O(A^{-2})\). The denominator of \(b/A\) in lowest terms is a power of two (indeed \(b\) is odd), so [Ridout's theorem](https://doi.org/10.1112/S0025579300001339) rules out irrational \(\beta\). For rational \(\beta\), the approximation forces \(b/A=\beta\) for large \(A\), and the \(A^4\) coefficient \(4BY+Y^2>0\) then contradicts the identity.
+
+Next suppose \(J\to\infty\). One has \(b\sim4\rho^2 A/J^2\); this follows from the half identity since \(b=O(A)\) and \(p\sim A^2J/2\) in this case. If \(J/A^{1/4}\to\infty\), then \(k_0\to-2\epsilon\rho\). This is nonintegral unless \(u=1\), when \(k_0=-\epsilon\) eventually. The latter forces \(J=3b^2\), hence \(9b^5=bJ^2\sim A\). The exact carry then requires \(5b^3\equiv\epsilon\bmod A/4\), which is impossible for positive \(b\) with \(b^3=o(A)\). We may thus take \(J=O(A^{1/4})\).
+
+Write \(V=bJ^2-4E\), an odd integer. The exact carries give
+\[
+             3V+4Jk_0+8\epsilon\rho J
+             = \frac{5J^2}{2A}
+                  -\frac{12b^3+6bJ+6k_0}{A^2}.
+\]
+If \(J/A^{1/6}\to\infty\), the right side tends to zero. The left side has bounded dyadic denominator, so both sides vanish. This implies
+\[
+        5A J^2=24b^3+12bJ+12k_0,\qquad
+        3A V=4J(3b^2-J).
+\]
+The second identity gives \(v_2(3b^2-J)=t-2\) since \(JV\) is odd. But \(3b^2-J=-Ak_0-2\epsilon D\), so \(u=3\) is necessary: for \(u=1\) the valuation is at least \(t\), and for \(u\ge2\) it is \(t-u+1\). At \(u=3\), the first identity and \(b\sim A/(16J^2)\) give \(J^8/A^2\to3/2560\). Hence
+\[
+        k_0\longrightarrow
+          -\frac{3}{256\sqrt{3/2560}}-\frac{\epsilon}{4},
+\]
+which lies strictly between \(-1\) and \(0\) for each sign. This is impossible for integer \(k_0\).
+
+The bounded-\(J\) edge uses Ridout and is ineffective; the growing-\(J\) edge argument is elementary.
