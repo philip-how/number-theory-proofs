@@ -42,3 +42,20 @@ The log LCM of the parts supported on primes \(p\le Y\) is bounded by the sum of
 Adding the overlap bound controls the logarithm of the **product** of the \(Y\)-smooth parts over all the rows as well. A row with no prime \(>Y\) contributes \(\gg X\) to this logarithm. Finally there are \(O(\exp(\tau L/\ell))\) shifts in the menu, so summing the exceptional counts proves the assertion for the multiplicatively independent shifts.
 
 If \(|c|=2^j\), then \(2^n+c=2^j(2^{n-j}\pm1)\), with \(j=O(L/\ell)\). Stewart's bound for the largest prime factor of the respective cyclotomic layers \(\Phi_{n-j}(2,1)\) and \(\Phi_{2(n-j)}(2,1)\), in [Theorem 1 of his Lucas–Lehmer paper](https://arxiv.org/abs/1008.1274), clears these shifts pointwise for large \(X\) because \(\gamma<1/104\). This handles the remaining shifts.
+
+## Larger cyclic menus without a loss for the number of shifts
+
+Let \(A,B>1\) be fixed, coprime and multiplicatively independent, and let \(0<\gamma<\kappa_0/2\). For \(J=J(X)=o(X^{1/3}/(\log X)^{2/3})\), a proportion \(1-o(1)\) of the primes \(r\in[X,2X]\) satisfy
+\[
+ P^+(A^r\pm B^j)>X\exp(\gamma L/\ell)
+       \quad\text{for every }1\le j\le J .
+\]
+The sign can vary. In particular this covers \(2^r+3^j\) simultaneously for all \(j\le X^{1/3-\epsilon}\), a much larger menu in physical shift size than the first theorem. The conclusion for integer rows holds for all coprime \(j,r\) on a density-one set if \(J=o(X^{1/3})\).
+
+For each candidate term use \(A/(q_1\cdots q_{k-2}), B,q_1,\ldots,q_{k-2}\) in the valuation argument with exponents \(2r,-2j,2r,\ldots,2r\), so the quotient is \(A^{2r}/B^{2j}\). Both base heights are now fixed, and \(\log(2j)=O(\log X)\); there is no factor counting the menu in the upper LCM bound. Thus the log LCM of the parts supported on \(p\le Y\), for any subset of the terms, is \(O(X^2\exp(-(\kappa_0-2\gamma-o(1))L/\ell))\), just as before.
+
+For the lower bound on the LCM of any selected bad terms use the [primitive-box LCM argument](shifted-power-lcm-boxes.md): it applies verbatim to the fixed independent bases \(A,B\), working modulo signs in the rank-two subgroup. Briefly, repeated hit vectors \((r,j)\) at a prime-power level lie in a lattice of index the joint order. Distinct positive primitive vectors are independent, and their consecutive triangles in the rectangle of area \(O(XJ)\) have area at least half the lattice index. The repeated-layer deficit is therefore \(O((XJ)^{3/2})\) by rank packing, uniformly for a subset selecting either or both signs. For prime rows \(r>J\), primitivity is automatic. Select one bad term for each bad row. Since \(J=o(X)\), each selected term has logarithm \(\gg X\) even for the minus sign. The number of bad rows is at most
+\[
+ O\!\left(X\exp(-(\kappa_0-2\gamma-o(1))L/\ell)+X^{1/2}J^{3/2}\right).
+\]
+The stated ranges for \(J\) make this negligible relative to the number of prime or integer rows respectively. There is no conclusion about multiplicities of the large factors.
