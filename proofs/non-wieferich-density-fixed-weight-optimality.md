@@ -114,3 +114,78 @@ for x,y in zip(cuts,cuts[1:]):
         vals.append(v0-bb*bb/(4*aa))
 assert min(vals)==Q(4753933,26858195)>hi
 ~~~
+
+
+## The same ceiling for a continuous range of odd-index cutoffs
+
+The comparison set also meets the normalized weight inequalities obtained from the asymmetric rank and scaler formulas with **any** odd-index cutoff \(5/6\le\alpha\le1\) (in place of \(7/8\)). This statement concerns those formulas; it does not preclude a sharper rank valuation or a different matrix for these or other selections.
+
+In fact put \(m=(1+\alpha)/2\). The displayed high-prime rank bounds of the asymmetric proof have difference \(m v(u/(12m))\) throughout this range. To see this, write the raw Wieferich nullity as \(m-u/12-(1-u/2)_+-(\alpha-u/2)_+\). The parity correction in the non-Wieferich bound is the minimum of \(\alpha,u/3,u-1\). Up to \(u=12m/7\), the positive Wieferich nullity is \(11u/12-m\), not exceeding this correction; here \(12m/11\ge1\) and \(2\alpha\ge12m/7\). Between \(12m/7\) and \(12m/5\), the correction is \(u/3\) and does not exceed the Wieferich nullity. Above \(12m/5\), the nullity decreases as \(m-u/12\) until it vanishes, and the correction is at least this large. These give exactly the three pieces of \(v\).
+
+Integrating the high-prime nullity and scaler formulas gives respectively
+\[
+ W_\alpha=\frac{72}{11}m^2-1-\alpha^2,\qquad
+ C_\alpha=\frac23+\frac{(2\alpha-1)^2}{4}
+                +\frac{(3\alpha/2-1)^2}{3}
+                +\alpha-\frac{\alpha^2}{2}-\frac14 .
+\]
+For example, the first follows by integrating \(m-u/12\) up to \(12m\), subtracting the two triangles \((1-u/2)_+,(\alpha-u/2)_+\), and removing the negative triangle below \(12m/11\). The second integrates the four summands of the scaler cost. Thus the normalized coefficient given by those bounds is
+\[
+ \gamma_\alpha=\frac{W_\alpha-(1+\alpha+C_\alpha-\log 2-G_\alpha)}{12m^2}.
+\]
+To compare on the whole interval, let \(c_* =4753933/26858195=\min F\), and put \(J(\alpha)=12m^2(\gamma_\alpha-c_*)\). The part of \(J\) not involving \(G_\alpha\) has derivative \((72/11-12c_*)m-(9/2)\alpha\), of magnitude less than \(1/2\) on the interval. The integrand defining \(G_\alpha\) is 1-Lipschitz in \(\alpha\), since its distance functions and caps are, so \(J\) is \(3/2\)-Lipschitz. A finite exact rational interval certificate gives \(J<0\) throughout. It suffices to integrate \(G_\alpha\) exactly over \(u\in[1/256,1]\) at the rational midpoints and add \(1/(4\cdot256^2)\) for the omitted tail. At the midpoint of a parameter interval \([l,h]\), an upper bound below \(-3(h-l)/4\) certifies the whole interval by Lipschitz continuity. Otherwise bisect. Starting at \([5/6,1]\), the certificate uses 1,373 midpoint evaluations, 687 certified leaves and maximum depth 13; each interval is covered by the leaves.
+
+Here is the interval certificate. Between breakpoints \(1/j\) and \(\alpha/j\) the nearest parity choice and its distance sign are fixed, so each of the seven affine terms in the caps can be obtained from a midpoint. Split once more at intersections of these affine lines to integrate the selected maximum of minima exactly.
+
+~~~python
+from fractions import Fraction as Q
+u0 = Q(1,256)
+def truncG(alpha):
+    cuts = sorted({u0,Q(1)} | {x/j for x in (Q(1),alpha)
+                         for j in range(1,259) if u0 < x/j < 1})
+    total = Q(0)
+    def dist_line(x,u,b):
+        j = b+2*max(0,(x//u-b)//2)
+        j = min((j,j+2), key=lambda j: abs(x-j*u))
+        return (-j,x) if x >= j*u else (j,-x)
+    def ev(L,x): return L[0]*x+L[1]
+    for l,h in zip(cuts,cuts[1:]):
+        u = (l+h)/2
+        E = [(Q(1,3),Q(0)),dist_line(Q(1),u,2),dist_line(alpha,u,1)]
+        O = [(Q(1,2),Q(0)),(Q(0),alpha),dist_line(Q(1),u,1),dist_line(alpha,u,2)]
+        lines = E+O
+        pts = {l,h}
+        for i,(a,b) in enumerate(lines):
+            for c,d in lines[:i]:
+                if a != c:
+                    x = (d-b)/(a-c)
+                    if l < x < h: pts.add(x)
+        pts = sorted(pts)
+        for x,y in zip(pts,pts[1:]):
+            z = (x+y)/2
+            L = max(min(E,key=lambda L: ev(L,z)),
+                    min(O,key=lambda L: ev(L,z)), key=lambda L: ev(L,z))
+            total += (y-x)*(ev(L,x)+ev(L,y))/2
+    return total
+def upper(alpha):
+    m = (1+alpha)/2
+    W = Q(72,11)*m*m-1-alpha*alpha
+    C = (Q(2,3)+(2*alpha-1)**2/4+(3*alpha/2-1)**2/3
+         +alpha-alpha*alpha/2-Q(1,4))
+    return (W-1-alpha-C+Q(69314718057,10**11)+truncG(alpha)
+              +u0*u0/4-12*m*m*Q(4753933,26858195))
+todo = [(Q(5,6),Q(1),0)]
+calls = leaves = depth = 0
+while todo:
+    l,h,k = todo.pop()
+    z = (l+h)/2
+    vals = upper(z)
+    calls += 1
+    if vals+3*(h-l)/4 < 0:
+        leaves += 1
+        depth = max(depth,k)
+    else:
+        assert k < 18
+        todo += [(l,z,k+1),(z,h,k+1)]
+assert (calls,leaves,depth) == (1373,687,13)
+~~~
