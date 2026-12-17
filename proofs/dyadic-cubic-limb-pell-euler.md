@@ -51,3 +51,6 @@ Thus the conditional-moment and Brun–Titchmarsh argument of the [fixed-shift E
  x^3-1=(x-1)(x^2+x+1).
 \]
 In the relevant branches the factors have greatest common divisor 3, so their \(G\)-values multiply up to a fixed factor supported at 3. Combine the limb scale \(r^2\) with the odd plus scale \(r^2\), or the even minus scale \(r^{4s}\), respectively, in the correlated Euler note. A union bound for stretched-exponential tails yields the displayed scales, with no independence assumption.
+
+
+For any fixed integer \(j\ge1\), this also iterates: the odd plus row \(2^{3^j r}+1\) has scale \(r^{2j+2}\), and \(2^{3^j2^s r}-1\) with fixed \(s\ge1\) has scale \(r^{4s+2j}\). Repeated cubic factorization uses a fixed finite menu of limbs, each with the required parity and quadratic kernel scale. The gcd of each new limb with the product of the previous factors divides 3, so the comparison of \(G\)-values loses only a constant depending on \(j\). No uniformity in a growing number of limb colors is needed for this corollary.
