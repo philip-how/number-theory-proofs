@@ -64,3 +64,40 @@ Since \(p\equiv1\bmod8\), we have \(4\mid b\) and \(2\mid v\). If \(|E|=1\) with
  k=(G^4 b\pm4v^2)/p
 \]
 is a multiple of 4 but has \(|k|\le2+o(1)\); thus \(k=0\). It follows that \(|v|\ll_G X^{1/4}\), and the nonzero factorization \((a-u)(a+u)=2v^2-b^2\) from the main count shows \(O_{G,\varepsilon}(X^{1/4+\varepsilon})\) possibilities. This includes the exact \(5/8\) row for every fixed \(c\ne0\), and the exact \(3/8\) row for \(c=\pm1\).
+
+## Wider one-sided logarithmic bounds at \(3/8\) and \(5/8\)
+
+In the forward \(3/8\) window with \(t\ge0\) and the reflected \(5/8\) window with \(t\le0\), \(E=X^{o(1)}\) when \(|t|\le\eta\log X/\log\log X\), while \(G\le X^{\eta+o(1)}\). Reducing \(E/G\) to lowest terms does not change either bound. Write \(Q=G^4\) and \(L=2k\mp4E^4\). The norm equation from the main count requires
+\[
+                         k u^2+L v^2\equiv0\pmod Q,
+ \qquad \gcd(k,L,Q)\mid4.
+\]
+In the nondegenerate case put \(d_1=\gcd(k,Q),d_2=\gcd(L,Q)\). For fixed \(v\), the admissible \(u\)'s occupy \(O(2^{\omega(G)})\) progression classes, each with step \(\gg Q/(d_1\sqrt{d_2})\). Indeed \(\gcd(u,v)=1\). At an odd prime dividing \(k,Q\), the coefficient \(L\) is a unit and division by the common power in \(k,Q\) leaves at most two unit-square roots at the remaining level. At an odd prime dividing \(Q\) but not \(k\), \(v\) must be a unit, and an even right-side valuation in the quadratic congruence for \(u\) costs at most half that valuation in the progression modulus. The residue count at powers of 2 is bounded by a fixed multiple of the same bound, after removing the common factor of at most four.
+
+On \(|u|\gg\sqrt X\), the physical inequality cuts \(u\) to intervals of length \(O(Q/|k|)\). Since \(d_1\le|k|\), this leaves \(O(2^{\omega(G)}(1+\sqrt{d_2}))\) choices. The analogous argument for \(|v|\gg\sqrt X\) gives \(O(2^{\omega(G)}(1+\sqrt{d_1}))\) choices for each \(u\). Now \(|k|,|L|\ll K=1+E^4+Q/\sqrt X\), and summing each square-root gcd over \(k\) costs \(O(K\tau(Q))\) by expanding over divisors \(d\le O(K)\) and counting the congruence in \(k\bmod{d/\gcd(d,2)}\). Hence the nondegenerate total is at most \(X^{1/2+o(1)}K=X^{\max(1/2,4\eta)+o(1)}\). The earlier degenerate bound is at most \(X^{1/4+2\eta+o(1)}\), no larger. Summing the logarithmically many \(t\)'s preserves the power, giving a true power saving for any \(\eta<1/4\) in these two directions. The opposite directions still use the symmetric \(\eta<1/8\) bound above.
+
+## Anchored depth-two octic identity
+
+Write W=W_p, q=q_p(2), H_j=Σ_{i≤j}1/i mod p. For all p=8m+1,
+F₃⁸ ≡ [−a²/(4u⁴)]·[1+p(−3W+3q+H_{2m}+3H_{3m}+u^(−2)−(2a²)^(−1))] (mod p²).
+Derivation: put B₃=binom(6m,3m), B₂=binom(4m,2m). The conjugate J(χ³,χ³) equals a fourth root times βbar, with βbar≡2u−p/(2u) mod p² from its norm p and trace 2u. Gross–Koblitz plus reflection expresses Jbar up to sign by Γ_p(1−6/8)/Γ_p(1−3/8)². Transfer each Gamma to physical Γ_p(jm+1)=(-1)^(jm+1)F_j using Γ_p(z+py)/Γ_p(z)≡1+py(H_{z−1}−W) mod p². The weighted W terms cancel in the binomial, so
+B₃⁴≡16u⁴[1−p/u²−3p(H_{3m}−H_{6m})].
+Wilson reflection F₆F₂≡−1+p(W−H_{2m}) and B₃=F₆/F₃² give B₃⁴ F₃⁸ F₂⁴≡1−4p(W−H_{2m}). The Chowla–Dwork–Evans quartile congruence gives B₂²≡(1+pq)(4a²−2p), and half-factorial reflection gives B₂² F₂⁴≡−1+p(W+2q). Substitute, then use H_{6m}≡H_{2m}. Use the original [Chowla–Dwork–Evans congruence](https://mathweb.ucsd.edu/~revans/ChowlaDwork.pdf) and [Gross–Koblitz](https://annals.math.princeton.edu/1979/109-3/p06).
+
+At exact forward n=3m and c=±1, forced b²=16v⁴; conditionally on tame contact, genuine squared owner is equivalent to
+3W ≡ 3q+H_{2m}+3H_{3m}+1/(2v²)−1/(32v⁴) (mod p).
+At exact reflected n=5m and arbitrary fixed c, forced b²=16v⁴/c⁸; conditionally on tame contact, genuine squared owner is equivalent to
+5W ≡ 5H_{3m}−3q−H_{2m}−1/(2v²)+c⁸/(32v⁴) (mod p).
+Here reflected target F₃≡((-1)^(3m)/c)[1+p(−W+H_{3m})] by Wilson. For both equivalences, after verifying tame congruence F₃ has the specified residue modulo p, eighth powering is Hensel-injective on that unit residue class. These are anchored criteria, not estimates of how often either digit is congruent. Direct checks of the general F₃⁸ identity on 101 primes p≡1 mod8 below 3,000 all passed.
+
+### Harmonic cancellation and exact-center reflected pair exclusion
+
+The full alternating harmonic sum equals 2q mod p by expanding 2^p mod p². Reflection k↦p−k preserves its summand modulo p, so its first half equals q; that half is H_{4m}−H_{2m}. With H_{4m}=−2q this proves H_{2m}=−3q. Thus the general depth-two coefficient simplifies to 3(H_{3m}−W)+u^(−2)−(2a²)^(−1). At exact 3/8 and 5/8 with independent shifts in {±1}, the respective square targets require 3(W−H_{3m})=K and 5(W−H_{3m})=−K, K=(16v²−1)/(32v⁴) mod p. They cannot both hold: they force K=0, whereas on the common exact center constraint p=a²+16v⁴ and 0<16v²−1<p. This excludes simultaneous actual square owners but neither individual one.
+
+The same Gross–Koblitz argument for B₁=binom(2m,m), with B₁⁴≡16u⁴[1−p/u²−p(H_m−H_{2m})] and F₁⁸=F₂⁴/B₁⁴, gives the companion anchored identity
+F₁⁸ ≡ [−1/(64a²u⁴)]·[1+p(H_m−W+u^(−2)+(2a²)^(−1))] (mod p²).
+Again CDE and H_{2m}=−3q cancel the base-2 quotient. Here no general absolute Wilson-digit exclusion follows.
+
+### Exact-center paired square count at 1/8 and 7/8
+
+Suppose at p=8m+1 both n=m and n=7m are true square contacts, independently for c∈{±1}. Wilson forces W=H_m and F₁⁸=1 mod p². Choose (b>0) and let L=16 b v². The tame condition gives L=s+kp with s=±1. Substituting a²=p−b², u²=p−2v² in the companion depth-two formula gives L²≡1+p(1/(2b²)+1/(2v²)), hence kb−4(b²+v²)=j p after clearing denominators and using L≡s. Since b divisible 4 and v even, j is divisible by 4; with A=b²/p∈[0,1], B=v²/p∈[0,1/2], j=16AB−4A−4B+O(p^(−3/2)), so j∈{−4,0}. The j=−4 equation becomes (16b²−4p)v²+4pa²=s b, impossible: if coefficient of v² is nonnegative the left side is ≥4p; if it is negative, using v²≤p/2 gives ≥6p²−4pa²≥2p². Therefore k b=4(b²+v²), so w=4v²/b∈Z and k=4b+w. Since k p=16b v²−s forces gcd(b,k)=1, b and w are coprime and their product is the square 4v². Write b=d², w=e². Now k=4d²+e² divides 16d⁶+s, by substituting e²≡−4d² into k p=4d⁴e²−s. For each d≪X^(1/4) there are O_ε(X^ε) choices of k by divisor count, and each determines e and p. Hence O_ε(X^(1/4+ε)) paired actual square-contact primes up to X. This is a simultaneous-contact consequence only.
