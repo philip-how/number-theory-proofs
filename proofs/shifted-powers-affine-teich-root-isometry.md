@@ -56,3 +56,11 @@ Set \(R=(27/4)^2\). If \(p^2\mid4^n-9\), then \(R\equiv4^{\,3n-2}\bmod p^2\). In
            \operatorname{ord}_p(R)=d_p/\gcd(d_p,3n-2).
 \]
 For \(X\le n<2X\), restrict to \(p>2X\) with \(\operatorname{ord}_{p^2}(4)>2X\), and suppose the displayed transformed order is at most \(D\). Every such \(p\) divides the product of the cleared numerators of \(R^j-1\) for \(1\le j\le D\), a nonzero integer of logarithmic size \(O(D^2)\). There are therefore \(O(D^2/\log X)\) candidate primes. Their lifted periods allow at most one contact per prime across both signs in the block. Thus this actual singleton range affects \(o(X)\) integer rows for \(D=o(\sqrt{X\log X})\), and \(o(X/\log X)\) prime rows for \(D=o(\sqrt X)\). Ordinary primes above \(2X\) automatically meet the lifted-period condition. The screen can allow an arbitrarily high original lifted order; it restricts the rank after the affine transformation, not the generic singleton.
+
+## Counting the high-prime tangent cone
+
+Fix a positive integer \(r\). On \(X\le n<2X\), suppose \(p^r\mid3n-2\) and there is an actual tame contact \(2^n\equiv s\bmod p\) with \(s=\pm3\). Write \(j=(3n-2)/p^r\). Since \(2^{p^r}\equiv2\bmod p\), one has \(p\mid s^3-2^{j+2}\), a nonzero integer. In a prime band \(P\le p<2P\) the quotient \(j\) is at most \(6X/P^r\). The sum of \(\log|s^3-2^{j+2}|\) up to that cutoff is \(O((X/P^r)^2)\), and each pair \((p,j)\) determines \(n\). Thus the number of these tame pairs, and hence of squares in this cone, is
+\[
+                      O\!\left(\frac{(X/P^r)^2}{\log P}\right).
+\]
+In particular \(p>X^{1/(2r)+\varepsilon}\) gives \(O_\varepsilon(X^{1-2r\varepsilon}/\log X)\) such rows after summing the dyadic bands. This is an actual density-zero shape bound, not a claim about the large majority of nontangent contacts.
