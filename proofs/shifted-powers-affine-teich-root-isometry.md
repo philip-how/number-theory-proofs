@@ -64,3 +64,15 @@ Fix a positive integer \(r\). On \(X\le n<2X\), suppose \(p^r\mid3n-2\) and ther
                       O\!\left(\frac{(X/P^r)^2}{\log P}\right).
 \]
 In particular \(p>X^{1/(2r)+\varepsilon}\) gives \(O_\varepsilon(X^{1-2r\varepsilon}/\log X)\) such rows after summing the dyadic bands. This is an actual density-zero shape bound, not a claim about the large majority of nontangent contacts.
+
+## Short affine remainders at actual isolated owners
+
+There is a second low-complexity screen that does not require the transformed order itself to be small. Fix a choice \(s=\pm3\). For an actual \(p^2\mid2^n-s\), put \(d=\operatorname{ord}_p(2)\). Suppose that for some integers \(a,b\), \(0<|a|\le H\), \(|b|\le H\),
+\[
+                         \operatorname{dist}(an+b,d\mathbb Z)\le Y .
+\]
+Modulo \(p\), \(2^{an}\equiv s^a\). Thus for some \(|j|\le Y+H\), \(p\) divides the cleared numerator of \(2^j-s^a\): take the signed nearest remainder of \(an+b\) and subtract \(b\). None of these numerators vanishes, and their combined log height over the menu is \(O(H(Y+H+1)^2)\). On \(X\le n<2X\), impose \(p\ge P_0>2X\) and \(\operatorname{ord}_{p^2}(2)>2X\). Each eligible prime gives at most one row per sign, so the total number of actual owners passing the screen is
+\[
+                            O\big(H(Y+H+1)^2/\log P_0\big).
+\]
+For a fixed menu this clears \(Y=o(\sqrt X)\) on almost all prime rows. If \(P_0\ge\exp(X^\alpha)\) for fixed \(\alpha>0\), the same estimate allows \(Y=X^{(1+\alpha)/2-\varepsilon}\) on those rows. In contrast to the transformed-order test, the affine remainder need only be short, not a divisor of the order. A generic high singleton need not satisfy a short-remainder condition.
