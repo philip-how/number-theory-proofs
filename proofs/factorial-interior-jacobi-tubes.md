@@ -23,6 +23,21 @@ In all cases |U|≤2√p; a fixed exact-zero U gives O(√X) possible p because 
 
 For fixed t the b or U menu has O(√X) integers, as p≍X. Each nonzero integer expression contributes O_c(1+(1+|t|)log(2+|t|)/log X) possible primes p≍X by the prime divisor size bound; exact-zero contributions are included by the separate norm arguments. One p determines n for fixed t. Sum over |t|≤H. Negative and positive t are both included without an effective-H assumption beyond H≤X/10. At nearby d=8, even a descended Q(√−2) Jacobi trace linking (2m)!/(m!)² still leaves a separate Gaussian trace controlling (2m)!, so this one-dimensional count does not directly extend.
 
-## Fixed-offset consequence at the first quartile
+## Logarithmic windows: exact trace constraints
 
-For fixed t, the two integers \(2E^2b\pm G^2\) have size \(O_{c,t}(\sqrt p)\). At all sufficiently large owner primes the indicated integer must therefore be zero. The resulting Gaussian norm gives \(p=a^2+b_0^2\) with one fixed absolute value \(|b_0|=G^2/(2E^2)\), and if this is not an integer there are only finitely many owners. In particular at \(t=0\) and the first quartile, \(E=-c,G=1\), so for any fixed nonzero integer \(c\) only finitely many primes \(p\equiv1\bmod4\) can satisfy \(p\mid ((p-1)/4)!+c\).
+The divisibilities become integer equalities in thinner windows. Write \(t=n-h(p-1)/d\), \(u=|t|\), and fix \(c\).
+In both quartile bands, if \(|t|\le\eta\log X/\log\log X\) for fixed \(\eta<1/4\), then
+\[
+ |2E^2 b\pm G^2|\ll_c X^{1/2+2\eta+o(1)}=o(p).
+\]
+Hence the selected expression is zero, so \(|b|=G^2/(2E^2)\). This sharply limits possible offsets:
+- First quartile \(n=(p-1)/4+t\). For \(t\ge0\), \(A/B=\prod_{j=1}^t(4j-1)/4^t\), so \(G^2/(2E^2)=A^2/(2c^2 B^2)\) is not an integer. For \(t=-u<0\), \(A/B=(-4)^u/\prod_{j=0}^{u-1}(4j+1)\). If \(u\ge2\), the denominator is divisible by 5 and again the ratio is not integral. The only remaining possibility is \(t=-1\), \(|c|\in\{1,2\}\) and \(|b|=8/c^2\).
+- Third quartile \(n=3(p-1)/4+t\). The required value is \(c^2B^2/(2A^2)\). For \(t>0\) this requires \(\prod_{j=1}^t(4j-3)\mid c\). For \(t=0\) it requires \(2\mid c\). For \(t<0\), it requires \(v_2(c)\ge 2u+1\) since \(A\) is a signed \(4^u\) and \(B\) is odd.
+
+Thus for any fixed \(c\) only a finite list of explicit offsets and Gaussian traces can support owners in the two quartile windows. In the first quartile, the list is empty when \(|c|\notin\{1,2\}\).
+
+For the two thirds bands the same proof applies with \(\eta<1/6\), since \(|E^3U-G^3|\ll_c X^{1/2+3\eta+o(1)}\). The exact condition is \(U=G^3/E^3\).
+- First third \(n=(p-1)/3+t\). For \(t>0\), \(A/B=\prod_{j=1}^t(3j-1)/3^t\), which cannot make \(G^3/E^3=(A/(-cB))^3\) integral. For \(t=-u<0\), \(A/B=(-3)^u/\prod_{j=0}^{u-1}(3j+1)\), so \(u\ge2\) is impossible because the denominator is divisible by 4. The remaining possibilities are \(t=0, |c|=1\) or \(t=-1, |c|\in\{1,3\}\).
+- Second third \(n=2(p-1)/3+t\). At \(t>0\) the exact trace requires \(\prod_{j=1}^t(3j-2)\mid c\); at \(t<0\) it requires \(v_3(c)\ge u\). At \(t=0\) it simply forces \(U=(c/E_0)^3\) where \(E_0=\pm1\) is the Wilson sign in the expression for \(F\).
+
+These are necessary conditions, not assertions that any of the exceptional Gaussian or Eisenstein prime families actually attain the factorial residue.
