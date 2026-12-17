@@ -75,3 +75,34 @@ At the endpoint of (1) there is also a logarithmic variant. In the winding dyad 
   +\frac{B^{3/2}}{\sqrt P}\right).
 \]
 For \(A=O(\log P)\) and \(B\le P^{1/3}/(\log P)^\theta\), all three terms are summable in prime dyads for any \(\theta>2/3\). Thus the qualitative unrestricted-order budget holds at this logarithmically narrowed endpoint as well; the power-saving claim above pertains to the original power ranges.
+
+
+## Gcd-compressing a rational owner label by the actual residual index
+
+Use the same notation \(r_p\) for the least positive actual owner, \(d_p=\operatorname{ord}_p(2)\), \(k_p=(p-1)/d_p\), \(r_p<T_p+1\le p^2\), and \(s=-3\). Take any integers \(a,b\), with \(b\ge1\), such that \(b r_p=a+jp\) for an integer \(j\). Put
+\[
+ g=\gcd(b,k_p),\qquad v=b/g,\qquad u=(a+j)/g .
+\]
+The last quotient is integral because \(p\equiv1\bmod g\). The exact identities are
+\[
+ u=v r_p-j(k_p/g)d_p,\qquad
+ r_p=\frac{p u-(a/g)(p-1)}{v}.
+\]
+In particular the actual tame congruence gives \(p\mid 2^u-s^v\), with negative exponents cleared. This uses the effective denominator \(v\), not the original b.
+
+Fix \(\epsilon,c>0\). The owner primes admitting at least one representation with
+\[
+ 1\le v\le p^{1/3-\epsilon},\qquad u\ne0,\qquad r_p\ge c\,p|u|/v
+\]
+satisfy the global weighted budget \(\sum_p\log(2r_p)/r_p<\infty\). For \(P\le p<2P\), take \(V\ll P^{1/3-\epsilon}\). In a dyad \(|u|\asymp U\), multiplication of the \(O(V U)\) nonzero markers of log-height \(O(U+V)\) bounds the count by \(O(\min(P,VU(U+V))/\log P)\). The noncancellation condition gives per-prime weight \(O_c(V\log P/(P U))\), since \(r_p<p^2\). Summing dyads around \(U_0=\sqrt{P/V}\) gives
+\[
+ O_c\!\left(\frac{V^3\log P}{P}+\frac{V^{3/2}}{\sqrt P}\right)
+\]
+per prime dyad, summable in P. The same lower-bound assumption in the theorem allows either sign of u. The geometric sum actually gives convergence for \(V\le P^{1/3}/(\log P)^\eta\) with \(\eta>2/3\).
+
+A transparent sufficient condition is \(u\ne0\) and \(|a|\le g/2\), since then \(u>0\) and \(r_p\ge p u/(2v)\). The zero branch must be excluded or addressed separately: \(u=0\) forces \(d_p\mid v r_p\), so it is automatically impossible whenever \(r_p\) is prime, \(r_p>d_p>v\), including the critical residual band. For other owner exponents no assertion is made about the zero branch. At critical primes with \(k_p\asymp P^{2/5}\), taking \(b=k_p v\) permits original denominators as large as \(P^{11/15-\epsilon}\) and numerators \(O(P^{2/5})\) in this sufficient condition, rather than denominators \(P^{1/3-\epsilon}\) and logarithmic numerators. This does not claim that all actual labels have such a representation.
+
+The same budget consequences as the main rational-label note follow: negligible screened early singletons and total high-period hits, and the ordinary-progression clearance via the fixed anchor. The identities use only the actual tame/exponent class and therefore are valid also for common Wieferich least owners if they meet the stated screen; the uniform progression assertion still uses ordinary lifting.
+
+
+The zero branch can also be included when \(v\le p^{1/3-\epsilon}\) and \(r_p\ge p^{2/3-\epsilon}\). Indeed \(u=0\) gives \(p\mid s^v-1\), and multiplying those markers bounds the number of such \(p\asymp P\) by \(O(P^{2/3-2\epsilon}/\log P)\). Each weight is \(O(P^{-2/3+\epsilon}\log P)\), so these dyads are summable. This covers the large owner scales even without the primality test for \(r_p\); the small-owner zero branch is not treated.
