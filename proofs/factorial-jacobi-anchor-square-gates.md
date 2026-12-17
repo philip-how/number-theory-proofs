@@ -324,3 +324,46 @@ There is also an accompanying reflected square-root test. Write \(J_4=c_0+di\) i
  \equiv \pm v^{e/2}\pmod {p^2}.
 \]
 Here \(-iJ_4\equiv2d-p/(2d)\bmod p^2\); for \(h\ge8\) the omitted conjugate power vanishes modulo \(p^2\). This reduces to the explicit eighth condition when \(e=8\). For \(e=16\) it adds the factor \(A_{16}^4-4pA_{16}^2\) modulo \(p^2\). Exact Jacobi-sum arithmetic verified the anchor entry for all 744 pairs \((p,e)\) with \(p\le6000\), \(4\le e\le256\) a power of two dividing \(p-1\). No claim of squarefree infinitude follows.
+
+## Sparse stationary squares in balanced eighth-anchor bands
+
+Call an actual square hit at \(n\) stationary when \(W-H_n=0\bmod p\). Fix a nonzero integer lower shift and \(0\le s\le\alpha\log X/\log\log X\), with \(\alpha<3/8\), at primes \(p\asymp X\). Write \(A=2a^2-p\) and \(M=4d^2-p=3d^2-c_0^2\). If either
+\[
+ |A|\le X^{1-\eta}\quad\text{or}\quad |M|\le X^{1-\eta}
+\]
+for fixed \(\eta>0\), there are only \(O_{\alpha,\eta,c,\delta}(X^\delta)\) stationary square contacts for every \(\delta>0\). The same bound applies to actual reflected square pairs for fixed integer shifts in either band. These balances can occur even when the individual coordinates are all of order \(\sqrt X\).
+
+Indeed, for a lower square contact the gate (2) and \(H_{r+s}=H_r+8S\bmod p\) give \(W-H_{r+s}=C\). Thus stationarity, just like a reflected square pair, forces \(C=0\), and the eighth square-root test gives
+\[
+ A M u^4-\varepsilon d v^4=Kp^2 .
+\]
+Here \(|u|=X^{o(1)}\), \(v\le X^{\alpha+o(1)}\), and \(|d|=O(\sqrt X)\). Either balance makes the left side \(o(X^2)\), so \(K=0\). Now \((M,d)=1\) implies \(M\mid v^4\). For each offset there are at most \(X^{o(1)}\) possible nonzero \(M\), and for each such \(M\) the nonzero norm equation \(c_0^2-3d^2=-M\) has \(X^{o(1)}\) solutions of the required sizes. This proves the count. In fact \(K=0\) forces \(v_2(d)=4v_2(u)\), because \(A,M,v\) are odd. At \(s=0\) with odd lower shift that is impossible since \(d\) is even. If \(\alpha<1/4\) and \(d^2/p\) stays bounded away from \(1/4\), \(|M|\asymp X>v^4\) rules out the \(K=0\) branch entirely. Nonstationary singletons are not treated by these conclusions.
+
+## A second-digit test at dyadic anchors
+
+Retain the notation \(e,r,T_e,C_{0,e},A_h\) from the all-dyadic formula, now taking the relevant congruences modulo \(p^3\). Write \(H_n^{(2)}=\sum_{j\le n}j^{-2}\), and put \(C_{1,e}=\sum_h h/(2A_h^4)\). On principal units use the truncated logarithm \(\log(1+z)=z-z^2/2\bmod p^3\) for \(z\in p\mathbb Z_p\). At an anchor,
+\[
+ \log(-T_e L^e)\equiv
+ p(H_r-W+C_{0,e})+
+ \frac{p^2}{2}\left(\frac{H_r^{(2)}}{e}-W^2+3C_{1,e}\right)\pmod{p^3}.
+ \tag{4}
+\]
+This yields a direct shifted cube test. At an actual tame lower contact \(n=r+s\), set \(G=-T_e(u/v)^e\equiv1\bmod p\) and set \(S_s,Q_s\) to the signed sums of \((ei-1)^{-1},(ei-1)^{-2}\) over the transfer factors in \(\gamma_s\) (negative sign for inverse factors). Then
+\[
+ e\log\!\left(\frac{n!}{-c}\right)\equiv
+ \log(-T_e L^e)-\log G+e\left(pS_s-\frac{p^2}{2}Q_s\right)\pmod{p^3}.
+\]
+An actual cube hit is equivalent to the right side vanishing modulo \(p^3\). For a reciprocal upper tame contact with \(c=(-1)^{n+1}/c_+\), its cube test instead equates that right side to
+\[
+ e\left[p(H_n-W)+\frac{p^2}{2}(H_n^{(2)}-W^2)\right]\pmod {p^3}.
+\]
+This follows by expanding the exact product expression for reflected factorials. All inverses and transfers must be \(p\)-adic units as in the square formulas; in particular \(W=((p-1)!+1)/p\) is taken to the precision required in (4), not just modulo \(p\).
+
+For (4), the defining products of [Morita's gamma function](https://link.springer.com/article/10.1007/s40879-023-00602-7) give, for \(0\le n<p\) and \(t\in\mathbb Z_p\),
+\[
+ \frac{\Gamma_p(1+n+pt)}{\Gamma_p(1+n)}
+ \equiv (1-pW)^t\prod_{j=1}^n(1+pt/j)\pmod{p^3}.
+\]
+First take a nonnegative integer \(t\) and separate full blocks and a final partial block. Each unsigned full block is congruent to \((p-1)!\) modulo \(p^3\), by \(H_{p-1}\equiv0\bmod p^2\) and \(H_{p-1}^{(2)}\equiv0\bmod p\), and the signs turn it into \(1-pW\). Extend by continuity. Set \(n=r,\ t=-1/e\), and use gamma reflection after raising to even \(e\). This and Gross–Koblitz give \(-U_e L^e\equiv(1-pW)\prod_{j=1}^r(1-p/(ej))^{-e}\). The unit-root equation \(J_h+p/J_h=A_h\) gives \(J_h/A_h\equiv1-p/A_h^2-p^2/A_h^4\bmod p^3\). Hence \(\log(U_e/T_e)\equiv-pC_{0,e}-(3/2)p^2 C_{1,e}\). Subtracting gives (4), and the shifted formula follows by taking the transfer logarithm.
+
+Direct arithmetic compared the second-digit formula at 144 anchors with primes below 900, and compared the shifted identity at 1,278 tame test instances. These higher-lift identities are local and add no squarefree-infinitude conclusion.
