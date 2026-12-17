@@ -138,3 +138,24 @@ At the exact \(3/8\) anchor with \(c=\pm1\), the only tame shape \(d=4b^2\) has 
 H_{3r}-W\equiv\frac{1-4d}{6d^2}\pmod p.
 \]
 In particular every such square hit would be noncritical (\(H_{3r}\ne W\)) since \(p>4d\) for \(p\ge17\). The shortest denominator for \(\mathcal R\) among the short-numerator representatives is then \(b^2\). These are tests on the actual wild residual of a tame prime; they do not assert how often its required rational value occurs.
+
+## Exact-anchor denominator size and examples
+
+At the exact anchor with \(c=\pm1\), the necessary \(d=4b^2\) gives
+\[
+ (a-g)(a+g)=a^2-g^2=d^2-d/2 .
+\]
+Here \(a>g\), both are odd, and \(a\ge\sqrt{p-\sqrt p/2}\). Thus \(a-g\ge2\) and \(d^2\ge 2a+d/2\). In particular an actual square hit forces the minimal denominator \(b^2\) of \(\mathcal R\), among representatives with numerator bounded by \(p^{1/2-\eta}\) for any fixed \(0<\eta<1/2\), to be a square between \((\sqrt2/4-o(1))p^{1/4}\) and \(\sqrt p/4\). Indeed, \(\mathcal R=-1/b^2\) and a competing fraction \(u/v\) with \(v\le b^2\) has cross discrepancy \(|u b^2+v|=o(p)\), which forces equality over the rationals.
+
+Neither sign can be excluded at first power. The following records ordinary integer multiplication modulo \(p^2\) for \(n=3(p-1)/8\). Every quotient is nonzero and hence none of these contacts lifts to a square divisor.
+
+| \(p\) | \(n\) | \(\sigma=n!\bmod p\), written as \(\pm1\) | \((n!-\sigma)/p\bmod p\) |
+|---:|---:|---:|---:|
+| 555097 | 208161 | -1 | 25473 |
+| 7579657 | 2842371 | -1 | 5251373 |
+| 8899441 | 3337290 | -1 | 2222213 |
+| 21764537 | 8161701 | 1 | 21325255 |
+| 28807001 | 10802625 | 1 | 5380513 |
+| 84953377 | 31857516 | 1 | 35135656 |
+
+For stronger first-power count exponents over growing windows, see the [three-eighths and five-eighths contact bounds](factorial-three-eighths-gates.md). The denominator restriction above is not a count of square hits.
