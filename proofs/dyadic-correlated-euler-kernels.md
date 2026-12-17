@@ -38,7 +38,7 @@ The exceptional primes at which \(t_\ell\le \sqrt\ell\exp(\sqrt{\log\ell})\) hav
 \[
  \left[\frac{\sqrt Y}{2(\log Y)^2},\;2\sqrt Y\exp(\sqrt{\log(2Y)})\right].
 \]
-[Ford, Theorem 1(v) and Theorem 6](https://annals.math.princeton.edu/wp-content/uploads/annals-v168-n2-p01.pdf) give \(O(Y/(\log Y)^{1+c_0})\) such primes for an absolute \(c_0>0\): the log-ratio parameter of Theorem 1(v) is \(O((\log Y)^{-1/2})\). This argument for order exceptions also occurs in [Pineda Montoya, Lemma 10.3](https://arxiv.org/pdf/2612.01618v1). The further exception \(2^{\omega(t_\ell)}>(\log\ell)^4\) has convergent reciprocal sum by \(2^{\omega(t_\ell)}\le \tau(\ell-1)\) and \(\sum_{n\le 2Y}\tau(n)\ll Y\log Y\). Removing both sets and the finite seed changes any logarithmic Euler product by a uniformly bounded absolute amount. We also keep their actual factors when defining the limiting model; their series converges uniformly.
+[Ford, Theorem 1(v) and Theorem 6](https://annals.math.princeton.edu/wp-content/uploads/annals-v168-n2-p01.pdf) give \(O(Y/(\log Y)^{1+c_0})\) such primes for an absolute \(c_0>0\): the log-ratio parameter of Theorem 1(v) is \(O((\log Y)^{-1/2})\). This argument for order exceptions also occurs in [Pineda Montoya, Lemma 10.3](https://hexagonmath.org/pdf/2612.01618v1). The further exception \(2^{\omega(t_\ell)}>(\log\ell)^4\) has convergent reciprocal sum by \(2^{\omega(t_\ell)}\le \tau(\ell-1)\) and \(\sum_{n\le 2Y}\tau(n)\ll Y\log Y\). Removing both sets and the finite seed changes any logarithmic Euler product by a uniformly bounded absolute amount. We also keep their actual factors when defining the limiting model; their series converges uniformly.
 
 ## The moment calculation
 
