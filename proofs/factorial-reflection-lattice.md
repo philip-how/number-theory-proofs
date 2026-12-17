@@ -55,3 +55,13 @@ When \(p\le2n+1\), every \(q>n\) occurs only in the integer \(q\) itself and is 
 There is also a smaller triangular subsystem **below** this range. If \(p/3\le n<p/2\), put \(T=\max(n/2,p-2n)\). For each odd prime \(q\in(T,n]\), the reflection \(q\leftrightarrow p-q=2u\), with \(u=(p-q)/2<n\), is \(n\)-smooth. If a prime factor of \(u\) exceeds \(T\), it must equal \(u\), since \(T\ge n/2\). The resulting possible dependency \(q\mapsto(p-q)/2\) is a strict contraction of distance from \(p/3\); there is no cycle, because that fixed point is nonintegral for \(p>3\). This system expresses the frontier prime digits in primes at most \(T\), with explicit logarithmic right sides. For \(2p/5\le n<p/2\) this removes all the odd frontier primes \(q>n/2\). In the small case where \(q=2\) would also be in the frontier, exclude it from the assertion.
 
 As a finite check, reductions modulo \(2,3,5,7,p\) of the full matrix for the odd primes through 540 gave the dimension dictated by the cyclic cokernel in all 490 cases. An additional 384 rank checks on eliminated matrices gave the same result. The proof does not depend on those computations. Neither the reduction nor the tests control how often the actual linear target vanishes as \(p\) varies.
+
+## 4. The unmodified smooth relations suffice down to one third
+
+For \(p\ge11\) and \(n\ge(p-1)/3\), the reflection relations with both integer entries \(n\)-smooth already have cyclic cokernel \(\mathbb F_p^\times/\{\pm1\}\) on the coordinates indexed by primes \(q\le n\).
+
+Start with any homogeneous solution on those coordinates and extend it to all primes below \(p\). For an outside prime \(q>p/2\), its only occurrence below \(p\) is in the integer \(q\); the opposite side \(p-q\) is even and no outside prime can divide it, since the cofactor would be at least two. The row at \(q\) determines \(d(q)\). Every other outside prime lies in \((p/3,p/2)\) and occurs only in \(q,2q\). Put \(b=(p-q)/2\), \(r=p-2q\), \(c=p-3b\); these are positive integers smaller than \(p/3\), hence at most \(n\). The row at \(q\) forces \(d(q)=d(2)+d(b)\), and the row at \(2q\) then requires \(d(r)=2d(2)+d(b)\). But
+\[
+ 3b+c=p,\qquad 3r+4c=p.
+\]
+The two reflections at \(3b\) and \(3r\) are \(n\)-smooth, since the factors \(2,3,b,r,c\) are at most \(n\). Their equations say \(d(c)=d(3)+d(b)\) and \(d(3)+d(r)=2d(2)+d(c)\), giving the required relation. Thus the extension exists and is unique. Applying §1 to the universal quotient proves the integer cokernel assertion, not merely rank modulo \(p\).
