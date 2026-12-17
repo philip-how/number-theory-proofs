@@ -48,3 +48,18 @@ Use the dimension-one Selberg upper-bound sieve on these \(w_p\)'s, with weights
 Fixed-base equidistribution of Fermat quotients over the primes is already a conjectural topic; see [Katz, *Wieferich past and future*](https://web.math.princeton.edu/~nmk/wieferich37.pdf). Even ordinary joint equidistribution of the pair \((q_p(2)/p,q_p(3)/p)\) on the real torus would not by itself imply (*): the operation of taking their quotient in \(\mathbb F_p\) is not a continuous torus operation.
 
 For an explicit model illustrating this distinction, choose any \(W_p\subset\mathbb F_p\) with \(|W_p|\to\infty\), however sparse. Select \(w\) uniformly in \(W_p\) and \(x\) uniformly in \(\mathbb F_p^\times\), independently, and set \(y=wx\bmod p\). For every fixed nonzero Fourier frequency \((j,k)\in\mathbb Z^2\), the mean of \(\exp(2\pi i(jx+ky)/p)\) is \(O(1/|W_p|+1/p)\): the inner sum over \(x\) has mean \(-1/(p-1)\) except when \(j+kw=0\bmod p\), which occurs for at most one \(w\) for large \(p\). The pair therefore has a Haar limit, even when every slope lies in a tiny initial interval. Independent samples over the primes also give an almost-sure equidistributed sequence by the strong law at each Fourier frequency. This is a model counterexample to the implication, not a claim about the actual Fermat quotients. The identity \(q_p(u+kp)=q_p(u)-k/u\bmod p\) likewise shows why preserving the full tame data at each prime is not enough to infer its wild digit.
+
+
+## Higher lifts and a restriction on Wieferich companions
+
+Put \(w=v_p(2^{p-1}-1)\) and suppose \(p^e\mid 2^n-\sigma3\). With \(C\) as in the first section, the exact companion congruence is
+\[
+ (2^{p-1})^m\equiv1+C\,2^{-\max(-b,0)}\pmod{p^e}.
+\]
+It first forces \(p^{\min(w,e)}\mid C\). If \(e>w\), lifting the exponent gives order \(p^{e-w}\) for \(2^{p-1}\) modulo \(p^e\). Its powers are exactly the principal units congruent to 1 modulo \(p^w\), so the equation fixes \(m\bmod p^{e-w}\). This condition and the existing integral class modulo \(a/g\) are coprime and together are equivalent to the companion congruence on \(m\). Hence the number of potential rows per \(p,a,b\) is \(O(1+Xg/P^{1+\max(e-w,0)})\), with no potential row when \(p^{\min(w,e)}\nmid C\). In particular, at ordinary primes the square bound extends to every \(e\ge2\) with \(P^e\) in place of \(P^2\). The companion congruence alone does not recover \(2^n-\sigma3\) if exponentiation by \(a\) is not injective.
+
+At a Wieferich prime an actual square witness forces the stronger **fixed numerator** condition \(p^2\mid C\), irrespective of the multiplier \(m\) or the center of the row interval. The [independently kernel-checked logarithmic abc bound](https://math.mit.edu/~drew/abc/#effectiveabc) also implies, for all sufficiently large such primes,
+\[
+ a+|b|\gg \log p\,\log_4 p ,
+\]
+where the iterated logs are natural. To see this, the two terms \(U=3^a2^{\max(b,0)}\) and \(V=2^{\max(-b,0)}\) are coprime. Use the primitive positive sum or difference triple with terms \(U,V,|C|\) and largest term \(L\). Its radical is at most \(6L/p\), while \(\log L\asymp a+|b|\). The checked abc threshold is a triple exponential in \(O(1/\eta)\) for a logarithmic loss parameter \(\eta\). Choosing \(\eta\asymp1/\log_3(\log L)\) with a sufficiently large constant places the triple above the threshold. Comparing its radical bound with \((1-\eta)\log L<\log\operatorname{rad}(UV|C|)\) gives \(\log p\le\eta\log L+\log6\), which inverts to the claim. More generally the left side of this last inequality can be replaced by \((\min(w,e)-1)\log p\) when \(\min(w,e)\ge2\). This is a short-relation exclusion only.
