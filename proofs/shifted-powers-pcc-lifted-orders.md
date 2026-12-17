@@ -128,3 +128,76 @@ For \(2^n-3\), use \(s=3\). The two quadratic tests for odd \(h\) now cost the f
  \sqrt{1/5}\,(0.58+0.568)+0.246+0.177<0.937,
 \]
 so more than \(6\%\) of prime rows on the same strong PCC hypotheses avoid all ordinary square witnesses with \(pd\le n^2/5\) for **both** signs. This last comparison is entirely conditional and does not include common Wieferich witnesses.
+
+## Upgrade of the explicit constant by four index-purity tests
+
+Keep the strong uniform GRH/PCC assumption of the note for \(K_h=\mathbb Q(\zeta_h,2^{1/h},s^{1/h})\), \(s=\pm3\). For each sign separately, there is a positive lower relative proportion of prime exponents clear of ordinary square divisors with \(p\operatorname{ord}_p2\le4n^2\). For \(2^n+3\) the proportion is at least \(1.8\%\), and for \(2^n-3\) at least \(5.1\%\). Under the assumptions for both signs, at least \(4\%\) in lower relative proportion are clear for both at the cutoff \(p\operatorname{ord}_p2\le n^2/2\). The estimate is on the ordinary part only.
+
+### Index tests
+
+On actual support, put \(d=\operatorname{ord}_p2\), \(h=(p-1)/d\). Work with \(p d\le C X^2\) and prime \(n\le X\), first discarding \(n<\eta X\) for fixed arbitrarily small \(\eta>0\). If \(n\mid d\), then \(s\equiv 2^n\bmod p\) has order \(d/n\le\sqrt C/\eta\), since \(d\le\sqrt{pd}\). Hence p divides one of finitely many \(s^j-1\), and so \(n\mid d\le p-1\) fails for all sufficiently large X. Thus \(\gcd(n,d)=1\) here, and both \(2\) and \(s\) have exact index h in the multiplicative group modulo p.
+
+Fix the four test primes \(2,3,5,7\), with product \(L=210\). Besides splitting in \(K_h\), a supporting prime cannot split in either mixed field with one radical level \(\ell h\) and the other \(h\), for any \(\ell\mid L\). By finite inclusion–exclusion its candidate density is bounded by the nonnegative number
+\[
+ \vartheta_h(s)=\sum_{u,v\mid L}
+ \frac{\mu(u)\mu(v)}
+ {[\mathbb Q(\zeta_{h\operatorname{lcm}(u,v)},2^{1/(hu)},s^{1/(hv)}):\mathbb Q]}.
+\]
+Chebotarev is used here only in finitely many fields at any fixed \((h,u,v)\); uniform PCC for these extra mixed fields is not required.
+
+The degree in the denominator is exactly
+\[
+ \frac{h^2uv\,\varphi(m)}
+ {1+\mathbf1_{2\mid hu,\,8\mid m}+
+       \mathbf1_{2\mid hv,\,D_s\mid m}+
+       \mathbf1_{2\mid hu,\,2\mid hv,\,24\mid m}},
+ \qquad m=h\operatorname{lcm}(u,v),
+\]
+where \(D_{-3}=3\) and \(D_3=12\) are the quadratic conductors of \(\sqrt s\). Indeed the Kummer dependencies among the two generators can only use half-exponents: the positive absolute radical belongs to a real abelian field of degree at most two, as proved above. The half-exponents give the respective quadratic radicals \(\sqrt2,\sqrt s,\sqrt{2s}\), and the indicator conditions are their exact cyclotomic containment criteria.
+
+### Certified bounds
+
+The sum \(\sum_{h\le1000}\sqrt h\,\vartheta_h(s)\) is at most \(366567031151/10^{12}\) for \(s=-3\), and \(384749443117/10^{12}\) for \(s=3\). The tail for either is at most \((32/5)1000^{-5/4}<0.00114\), since \(\vartheta_h(s)\le 1/[K_h:\mathbb Q]\le4/(h^2\varphi(h))\) and \(\varphi(h)\ge h^{3/4}/2\). Thus the respective full sums are \(<0.368\) and \(<0.386\).
+
+Here is an integer upward-rounding certificate for the finite sums, where the finite totient table is obtained by its elementary sieve.
+```python
+from math import gcd, isqrt, lcm
+B = 10**12
+L = 210
+divs = [u for u in range(1,L+1) if L % u == 0]
+primes = [2,3,5,7]
+mu = {u: (-1)**sum(u % ell == 0 for ell in primes) for u in divs}
+W = L**2
+for ell in primes:
+    W *= ell*(ell-1)
+phi = list(range(1001))
+for ell in range(2,1001):
+    if phi[ell] == ell:
+        for h in range(ell,1001,ell):
+            phi[h] -= phi[h]//ell
+for D_s in [3,12]:
+    ans = 0
+    for h in range(1,1001):
+        z = 0
+        for u in divs:
+            for v in divs:
+                ell_set = lcm(u,v)
+                m = h*ell_set
+                ratio = 1
+                for ell in primes:
+                    if ell_set % ell == 0:
+                        ratio *= ell if h % ell == 0 else ell-1
+                c = 1 + (h*u%2==0 and m%8==0) + (h*v%2==0 and m%D_s==0) + (h*u%2==0 and h*v%2==0 and m%24==0)
+                den = u*v*ratio
+                assert W % den == 0
+                z += mu[u]*mu[v]*c*(W//den)
+        assert z >= 0
+        den = W*h*phi[h]*isqrt(h*B*B)
+        ans += (z*B*B+den-1)//den
+    print(ans)
+# 366567031151, 384749443117
+```
+
+For the low-period ordinary local losses, the same count from the preceding section gives \(<0.246\) for \(s=-3\), and \(<0.177\) for \(s=3\): use \(\operatorname{ord}_p(3)=\operatorname{ord}_p(2)\) in its finite sum, which gives \(146401422709/10^{12}\) after omitting \(p=11\); the elementary dyadic tail is unchanged.
+
+The high-period tail over exact indices \(h\ge H\) is the same \(O(X/(H^{3/2}\log X))+o(X/\log X)\) as before, with multiplicity correction \(\sum X/(pd)\) negligible. For fixed h the singleton count is at most \(\sqrt{C h}\,\vartheta_h(s) X/\log X+o(X/\log X)\). Thus use \(C=4\) individually: losses are \(<2(0.368)+0.246=0.982\) and \(<2(0.386)+0.177=0.949\). The union bound at \(C=1/2\) gives simultaneous loss \(<(0.368+0.386)/\sqrt2+0.246+0.177<0.957\). Let \(\eta\to0\) after \(X\to\infty\). Larger orders and common Wieferich primes remain open.
