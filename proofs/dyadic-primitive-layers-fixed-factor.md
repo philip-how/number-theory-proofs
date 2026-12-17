@@ -9,13 +9,13 @@ Let \(h\) be fixed positive and odd, let \(r\) be a sufficiently large odd prime
 \]
 uniformly in \(s\), where \(\operatorname{sf}\) is the parity kernel. The same bound holds for \(\operatorname{sf}(\Phi_{hr}(2))\) with \(N=hr\). In particular, every square root \(B\) with \(B^2\mid\Phi_{2N}(2)\) satisfies \(B\ll_h\sqrt{\Phi_{2N}(2)}/N\). For \(h=3\), this controls the extreme end of the actual primitive layer at \(3r\), even though its square-root scale is exponentially below that of \(2^{3r}+1\).
 
-There is a uniform version with a growing \(R=\operatorname{rad}(h)\). For any \(\epsilon>0\), if \(r>C_\epsilon(2R)^{7+\epsilon}\) is prime, then
+There is a uniform version with a growing \(R=\operatorname{rad}(h)\). For any \(\epsilon>0\), if \(r>C_\epsilon(2R)^{6+\epsilon}\) is prime, then
 \[
  \operatorname{sf}(\Phi_{2N}(2))
-      \gg_\epsilon \frac{N^2}{(2R)^{26+\epsilon}} .
+      \gg_\epsilon \frac{N^2}{(2R)^{20+\epsilon}} .
  \tag{2}
 \]
-The odd minus assertion likewise extends. In the regime \(2^s h>C_\epsilon(2R)^{4+\epsilon}\) the denominator in (2) improves to \((2R)^{4+\epsilon}\). These conditions let the largest prime grow far faster than the rest of the radical, unlike the earlier all-factors-rough estimate.
+The odd minus assertion likewise extends. In the regime \(2^s h>C_\epsilon(2R)^{3+\epsilon}\) the denominator in (2) improves to \((2R)^{4+\epsilon}\). These conditions let the largest prime grow far faster than the rest of the radical, unlike the earlier all-factors-rough estimate.
 
 ## Jacobi signature and completion
 
@@ -53,14 +53,11 @@ Let \(B_0=2^s h=N/r\). Put \(L_0=R\) if \(N\) is odd and \(L_0=2R\) otherwise, s
 
 ## Large \(B_0\): split the two scales
 
-Choose \(m=m_0\), the least odd prime outside \(R\), so \(m_0\ll\log(2R)\). Choose a bounded Fejér polynomial \(P\) approximating \(H_{m_0}\), of degree at most \(K\), with integral \(\mu=\mu_{m_0}\), supremum at most one and \(L^1\) error at most \(\mu^2/20\). One may take
+Choose \(m=m_0\), the least odd prime outside \(R\), so \(m_0\ll\log(2R)\). Let \(\mu=\mu_{m_0}\), \(V=\operatorname{Var}(H_{m_0})\), and \(L=B_0/L_0\). On the grid of any one reduced class \(y=c+L_0j\), \(0\le j<rL\), write \(j=u+Lv\), \(0\le u<L\), \(0\le v<r\). Then \(H_{m_0}(ry/N)=H_{m_0}(y/B_0)\) depends only on \(u\), while averaging \(H_{m_0}(y/N)\) over \(v\) gives \(\mu+O(V/r)\) uniformly in \(u\), because this is a shifted grid of length \(r\). Averaging the other factor over \(u\) gives \(\mu+O(V/L)\). The correlation mean is consequently
 \[
- K\ll (m_0R)^2(m_0R\tau(R)+1)
-                 \log\!\left(2(m_0R)^2(m_0R\tau(R)+1)\right).
+ \mu^2+O\bigl(|\mu|V/L+V/r+1/r\bigr),
 \]
-Indeed the \(L^1\) error of the Fejér convolution of a bounded-variation function is \(O(\operatorname{Var}(H)\log(K+2)/(K+1))\), by integrating the translation bound \(\|H(\cdot-u)-H\|_1\le \operatorname{Var}(H)|u|\) against the Fejér kernel. Its variation does not increase under the positive convolution. Take \(B_0>C R(K+1)\) with a sufficiently large absolute \(C\), and \(r>K\) sufficiently large. The marginal grid discrepancies for \(|H_{m_0}-P|\) at \(y/N\) and at \(ry/N\) are \(O(\operatorname{Var}(H_{m_0})L_0/B_0)\), so the product replacement costs less than \(\mu^2/4\).
-
-On each \(L_0\)-class grid, the Fourier terms of \(P(y/N)P(ry/N)\) have frequencies \(j_1+r j_2\), \(|j_i|\le K\). These have absolute value less than \(N/L_0\); the only zero frequency is \(j_1=j_2=0\). Its mean is exactly \(\mu^2\). The actual average of (3), namely \(H_{m_0}(y/N)H_{m_0}(ry/N)\), is therefore \(\gg\mu^2\), allowing the \(O(1/r)\) removal of nonunits at \(r\). The unnormalized sum has magnitude at least a constant times
+including the removal of multiples of \(r\). Thus it is \(\gg\mu^2\) when \(B_0\) exceeds a sufficiently large multiple of \(R(V+1)(m_0R)\) and \(r\) exceeds a sufficiently large multiple of \((V+1)(m_0R)^2\), by (5). The unnormalized sum has magnitude at least a constant times
 \(N/(2^{\omega(Rr)}m_0^2R^2)\).
 Combining with (4) gives
 \[
@@ -81,4 +78,7 @@ Using (4) gives
  \tag{7}
 \]
 
-For fixed \(h\) all threshold constants in these two cases are fixed independently of \(s\). This proves (1). For varying radical, \(m_0,\tau(R),16^{\omega(R)}\le (2R)^{o(1)}\) up to fixed constants as \(R\to\infty\). Thus \(K\le R^{3+o(1)}\), so in the small regime \(m\le R^{4+o(1)}\), and its rank threshold is \(R^{7+o(1)}\). Equation (7) loses at most \(R^{26+o(1)}\); (6) loses at most \(R^{4+o(1)}\). Adjusting constants for bounded \(R\) proves (2).
+For fixed \(h\) all threshold constants in these two cases are fixed independently of \(s\). This proves (1). For varying radical, \(m_0,\tau(R),16^{\omega(R)}\le (2R)^{o(1)}\) up to fixed constants as \(R\to\infty\). Since \(V\ll m_0 R\tau(R)\), the large-regime threshold in \(B_0\) is \(R^{3+o(1)}\). Thus in the small regime \(m\le R^{3+o(1)}\), and its rank threshold is \(R^{6+o(1)}\). Equation (7) loses at most \(R^{20+o(1)}\); (6) loses at most \(R^{4+o(1)}\). Adjusting constants for bounded \(R\) proves (2).
+
+
+The same proof works with \(N=2^s h r^k\), \(k\ge1\) (and the corresponding odd minus rank), uniformly in \(k\) for fixed \(h\). The radical in the signature is unchanged; replace \(B_0\) by \(2^s h r^{k-1}\). In the rectangular grid the exclusion of multiples of \(r\) still removes exactly a fraction \(1/r\) before taking the mean, whether or not the short side of the grid is divisible by \(r\). When \(k\ge2\) and \(r>C_\epsilon(2R)^{3+\epsilon}\), the large-\(B_0\) criteria automatically hold, yielding \(D\gg_\epsilon N^2/(2R)^{4+\epsilon}\).
