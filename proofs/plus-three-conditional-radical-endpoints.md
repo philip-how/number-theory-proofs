@@ -52,3 +52,21 @@ One can replace the first error by O(sqrt(t g(t))) with t=log m, provided g is e
 ## Exact endpoint remark
 
 The bounded-error statement D(G_m)≤log m+O(1) is equivalent to finiteness of common W. The converse to the argument above is exact LTE: for d_p=lcm(ord_p 2,ord_p 3), the defect only receives a p contribution when d_p|m, and the contribution is [v_p(m)+min(v_p(2^(p−1)−1),v_p(3^(p−1)−1))−1]log p. The sum of v_p(m)log p is at most log m and the extra term is bounded if common W is finite. The bounded-error hypothesis by itself does not control ordinary isolated square owners, which is why the second endpoint is separate.
+## Exact first-endpoint identity on a sparse sequence
+
+The first upper bound need not hold at every \(m\). Put \(L(Y)=\operatorname{lcm}(1,\ldots,\lfloor Y\rfloor)\), \(Y\ge2\), and denote by \(Q(d)\) the largest full prime power dividing an integer \(d\ge2\). On just these inputs we have the exact excess identity
+\[
+ \begin{aligned}
+ \mathcal E(Y)&=D(3^{L(Y)}-1)-\log L(Y)
+            +v_3(L(Y))\log 3-\log 2\\
+ &=\sum_{\substack{p\ {\rm odd\ base\text{-}3\ Wieferich}\\Q(\operatorname{ord}_p(3))\le Y}}
+       (v_p(3^{p-1}-1)-1)\log p .
+ \end{aligned}
+\]
+For an odd prime \(p\ne3\), LTE contributes \(v_p(L(Y))\log p\) whenever \(d_p\mid L(Y)\), plus the Wieferich excess if present. All primes dividing \(L(Y)\) other than 3 indeed have their orders dividing it. At 2 the even exponent formula gives the additional \(\log 2\), and 3 contributes nothing. Finally \(d_p\mid L(Y)\) is equivalent to \(Q(d_p)\le Y\). The nonnegative identity follows.
+
+Consequently the sparse-sequence assumption
+\[
+ \int_2^\infty \frac{\mathcal E(Y)}{Y^2\log Y}\,dY<\infty
+\]
+suffices in place of the first endpoint. By Tonelli this integral is comparable to the sum of \((v_p(3^{p-1}-1)-1)\log p/[Q(d_p)\log Q(d_p)]\). Because \(Q(d_p)\le d_p<p\), each such summand is at least \(1/d_p\). The order of \(-3\) again differs by at most a factor of two, so the same positive-density conclusion follows with the second endpoint unchanged. There is no assertion here that this sparse excess is bounded or integrable.
