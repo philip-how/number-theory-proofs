@@ -100,3 +100,14 @@ Fix an order threshold \(U\), take \(M=M_U\), and let \(L=\lfloor X/M\rfloor\). 
 To see this, restrict to \(n=My\), \(1\le y\le L\); they avoid all target ranks through \(U\). Ordinary \(p\le X\) contribute at most \(1+L/(p u_p)\) rows per prime, and \(p>X\) give at most one row at a prime counted by \(H_U(Y)\). A nonordinary supporting prime is common Wieferich by raising its square-hit equality to \(p-1\). Its square period in the original exponent is \(\operatorname{ord}_p2\le p-1\), so every such prime is also counted by \(H_U(Y)\). In the compressed exponent \(y\) it charges one endpoint, plus at most \(L/u_p\) when the compressed period is at most \(L\), in which case \(u_p\le L\). The ordinary tail is \(O(1/U)\) by §2.
 
 This is a tradeoff for actual witnesses: a shortage of early high-rank primes can only be offset by the reciprocal weight of common Wieferich primes in the specific target-rank band \((U,L]\). It is a localized version of the [global early-hit criterion](plus-three-early-hit-density-criterion.md), not an estimate on either unknown term.
+
+## 7. The periodic loss is in fact negligible
+
+For the fixed \(+3\) packet modulus, consider only primes that can divide a row with exponent a multiple of \(M_K\). If \(p\le K^2\), then \(T=\operatorname{ord}_p(2^{M_K})\) has no prime factor at most \(K\): even the smaller prescribed powers \(q^{e_q}\) exceed \(K^2\) for large \(K\). On support \(K<u_p\mid T\le p-1<K^2\), so \(T=u_p\) is a single prime \(q>K\). Write \(p=mq+1\), with \(m\le K\). In a dyadic band \(Q<q\le2Q\), \(Q\ge K/2\), the uniform two-linear-form Selberg upper-bound sieve gives
+\[
+ \#\{q\ \mathrm{prime}: Q<q\le2Q,\ mq+1\text{ prime}\}
+ \ll \frac{m}{\varphi(m)}\frac{Q}{(\log Q)^2}.
+\]
+For odd \(m\) the band contributes nothing once \(q>2\). For even \(m\), the local root count is one at primes dividing \(m\) and two at other odd primes; these give the stated singular factor uniformly. Sieving at \(Q\) to a sufficiently small fixed power has negligible remainder, uniformly in \(m\), since each product of sieve primes has at most \(2^{\omega(d)}\) root classes. The prime values in question exceed the sieve cutoff.
+
+Since \(p u_p\ge mQ^2\), summing this estimate with the weight \(1/(p u_p)\), then using \(\sum_{m\le K}1/\varphi(m)\ll\log K\) and summing the dyadic \(Q\)-bands, gives \(O(1/(K\log K))\). For \(p>K^2\) the rank-one order tail of §2 gives the same bound. Thus the periodic contribution in §5 is \(O(J/\log K)=o(J)\). In particular, for **any fixed \(c<1\)**, a positive proportion of the additive packets simultaneously avoid all ordinary squares through \(cJ\log J\); for \(Y=o(J\log J)\) the surviving proportion tends to one. The same refinement in §2 replaces its admissible constant by any fixed \(c<1\) in the normalization \(Y=cJV(K)\log J\).
