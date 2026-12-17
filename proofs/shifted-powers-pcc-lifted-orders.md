@@ -8,7 +8,7 @@ For every \(h\ge1\), set
 \[
  K_h=\mathbb Q(\zeta_h,2^{1/h},s^{1/h}).
 \]
-The **strong assumption** below is GRH together with the hypothesis \(\mathrm{PCC}(\chi;\chi(1),\chi(1)^{-1},1)\) of [Murty–Murty–Wong, Section 3 and Corollary 5.2](https://www.math.nsysu.edu.tw/~pjwong/stuff/PCC-JRMS.pdf), for the Artin \(L\)-functions of every \(K_h/\mathbb Q\), with the constants in the pair-correlation bounds uniform over this family for each fixed range parameter. The **weak assumption** replaces it by their \(\mathrm{PCC}(\chi;\chi(1)^{1/2},1,1)\), again uniformly. These are additional hypotheses, not consequences of GRH.
+The **strong assumption** below is GRH together with the hypothesis \(\mathrm{PCC}(\chi;\chi(1),\chi(1)^{-1},1)\) of [Murty–Murty–Wong, Section 3 and Corollary 5.2](https://www-math.nsysu.edu.tw/~pjwong/stuff/PCC-JRMS.pdf), for the Artin \(L\)-functions of every \(K_h/\mathbb Q\), with the constants in the pair-correlation bounds uniform over this family for each fixed range parameter. The **weak assumption** replaces it by their \(\mathrm{PCC}(\chi;\chi(1)^{1/2},1,1)\), again uniformly. These are additional hypotheses, not consequences of GRH.
 
 ## The conjugacy-class ratio of the Kummer group
 
@@ -201,3 +201,34 @@ for D_s in [3,12]:
 For the low-period ordinary local losses, the same count from the preceding section gives \(<0.246\) for \(s=-3\), and \(<0.177\) for \(s=3\): use \(\operatorname{ord}_p(3)=\operatorname{ord}_p(2)\) in its finite sum, which gives \(146401422709/10^{12}\) after omitting \(p=11\); the elementary dyadic tail is unchanged.
 
 The high-period tail over exact indices \(h\ge H\) is the same \(O(X/(H^{3/2}\log X))+o(X/\log X)\) as before, with multiplicity correction \(\sum X/(pd)\) negligible. For fixed h the singleton count is at most \(\sqrt{C h}\,\vartheta_h(s) X/\log X+o(X/\log X)\). Thus use \(C=4\) individually: losses are \(<2(0.368)+0.246=0.982\) and \(<2(0.386)+0.177=0.949\). The union bound at \(C=1/2\) gives simultaneous loss \(<(0.368+0.386)/\sqrt2+0.246+0.177<0.957\). Let \(\eta\to0\) after \(X\to\infty\). Larger orders and common Wieferich primes remain open.
+
+## Fixed depths beyond the first nontrivial lift
+
+Retain exactly the uniform strong and weak PCC assumptions above. For an odd prime \(p>3\) write \(d=\operatorname{ord}_p2\), \(h_p=v_p(2^d-1)\), and fix an integer \(E\ge1\). Consider **actual** witnesses \(p^{h_p+E}\mid 2^n-s\). By LTE their exponent class, when nonempty, is unique modulo \(p^E d\). This is ordinary depth \(E+1\) if \(p\) is ordinary, and it includes the first step beyond the intrinsic depth of common-Wieferich primes if \(E=1\). It does **not** include common-Wieferich squares at or below \(h_p\).
+
+With \(D=|\langle 2,s\bmod p\rangle|\), put \(U=p^E D\) for the encompassing candidate pool; on actual support \(D=d\). A prime dyad \(p\asymp P\) in a \(U\)-dyad has exact residual index \(k=(p-1)/D\asymp P^{E+1}/U\). Summation of (3) gives an exact-index main term
+\[
+ O\!\left(\frac{U^2}{P^{2E+1}\log P}\right).
+\]
+The independent rank-two bound is \(O((U/P^E)^{3/2}/\log P)\): for a group of that order at most \(U/P^E\), pigeonhole on the two generator exponents produces a nonzero relation of length \(O(\sqrt{U/P^E})\); the product of the corresponding nonzero integer markers over all such exponent pairs has logarithm \(O((U/P^E)^{3/2})\).
+
+Writing \(L=\log U\), the strong-PCC error summed over those exact indices is \(O(P^{1/2}L^{3/2})\) by Cauchy and (2). The balance with the rank bound is at \(P=U^{3/(3E+1)}L^{-5/(3E+1)}\), producing an error pool
+\[
+ U^{3/[2(3E+1)]}L^{(9E-2)/[2(3E+1)]}.
+\]
+Here and below, geometrically summing either side of the balance preserves the stated order. The separate exact-index main contribution totals \(O(U^{1/(E+1)}/L)\). On \(k\ge p^\alpha\), the lower limit on \(P\) is instead \(P\gg U^{1/(E+1-\alpha)}\), and the main term is at most the balanced bound as soon as \(\alpha\ge(3E-1)/(12E+1)\). For the branch where \(k\) has a prime divisor \(\ell>p^{1/4}\), sum (3) over those prime divisors instead of exact indices. As above this gives error \(O(P^{1/2}L)\), with its main sum dominated, and the balanced value is \(U^{3/[2(3E+1)]}L^{1-2/(3E+1)}\).
+
+In the weak-PCC case, Hölder and (2) give a summed error \(O(P^{(E+2)/2}U^{-1/2}L^{5/4})\). Its rank-bound balance at \(P=U^{2/(2E+1)}L^{-9/[4(2E+1)]}\) gives
+\[
+ U^{3/[2(2E+1)]}L^{(11E-8)/[8(2E+1)]}.
+\]
+For \(E\ge2\) this has exponent strictly smaller than \(1/(E+1)\). On the restricted branch \(k\ge p^\alpha\), the exact-index main term is dominated when \(\alpha\ge(E-1)/(8E+1)\).
+
+The anchored prime-row argument applies unchanged: in \(n\equiv-1\bmod M\) the compressed period at \(p>B\) is a multiple of \(p^E\operatorname{ord}_p(2s)\). Its reciprocal-totient tail is summable (uniformly bounded by the \(E=1\) tail). Above \(U=\sqrt X\), sum \(O(1+X/U)\) per candidate over dyads. All pool exponents are below 1, so the \(X/U\) contribution is \(o(X/\log X)\); the \(+1\) contribution is also negligible at the cutoffs below. On \(n\asymp X\) a positive lower relative proportion is therefore free of the specified actual witnesses through each cutoff:
+- **Strong, all indices:** \(U=o(X^{E+1})\), or a sufficiently small fixed multiple of \(X^{E+1}\).
+- **Strong, \(k\ge p^{(3E-1)/(12E+1)}\):** \(U=o(X^{(6E+2)/3}/(\log X)^{5E})\).
+- **Strong, \(k\) has a prime divisor \(\ell>p^{1/4}\):** \(U=o(X^{(6E+2)/3}/(\log X)^{4E})\).
+- **Weak, all indices, \(E\ge2\):** \(U=o(X^{E+1})\), with the same small-constant variant.
+- **Weak, \(k\ge p^{(E-1)/(8E+1)}\):** \(U=o(X^{(4E+2)/3}/(\log X)^{9E/4})\).
+
+These are conditional finite-order cutoffs. They do not assert distribution or equidistribution of the actual nontrivial digits, and the \(E\ge2\) result does not exclude depth-one ordinary squares.
