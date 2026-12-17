@@ -311,3 +311,17 @@ For a direct finite check, let \(U=\{1,5,7,11,13,17,19,23\}\). Start with each \
 The two signs share exactly the same family of budgets \(\log|\Phi_q(3)|=\varphi(q)\log3+O(1)\), because \(p\) has exact order \(q\) for base 3 modulo \(p\). Under \(p\le Cr\sqrt X\), each table class uses \(q\le C\sqrt X/z_0\), where \(z_0\) is its bound. For \(q>\sqrt X/\log X\) and \(X<r\le2X\), the cost of each such prime is at least \((3/2-o(1))\log X\), because \(p>rq\). Smaller \(q\) have negligible total cost by the product estimate. The local totient weights for the four rows of the table are \(2/3,1/6,1/12,1/12\) and those for the columns are \(3/4,1/4\), independently. Consequently the weighted reciprocal squares of the entries sum to \(33/128\), exactly as in the one-sign bound. The same argument with a negligible initial interval of \(r\) discarded proves the union bound for \(r\le X,\ p\le Cr^{3/2}\).
 
 Finally, an actual square contact with \(p\) Wieferich to base 2 has the same orders modulo \(p^2\) as modulo \(p\) for both 2 and \(t\), hence for 3 too (negation only changes the factor of 2 in the order). In this case \(p^2\mid\Phi_q(3)\): the order is \(q\) modulo both powers and \(p\nmid q\), so only the \(q\)-th cyclotomic factor can contribute. Charge twice the logarithm for these primes. The previously stated checked-abc logarithmic saving also applies to the union, using the one family \(3^q-1\). None of these estimates addresses the equal-order branch.
+
+### Uniformity over signed odd powers of 3
+
+The same constant in fact bounds the union over **all** targets \(t=\pm3^k\) with \(k\) odd and \(r\nmid k\), allowing \(k\) and the sign to depend on the exponent and the candidate prime. Negative \(k\) denotes a rational target reduced modulo \(p\). In particular there is no extra cost for the reciprocal targets in \(3\cdot 2^r\pm1\). The assertion still requires an actual first-power contact \(2^r\equiv t\bmod p\) and the order drop \(d=r\operatorname{ord}_p(t)\).
+
+Indeed, put \(g=(q,|k|)\), which is odd, and \(q' = q\) or \(\tau(q)\) according to the sign, so \(u=q'/g\). Because \(r\nmid g\) and \(r\) is odd, \(v_r(u)=v_r(q)\). Since both \(ru\) and \(q\) divide \(p-1\), this gives \(rq\mid p-1\). Put \(a'=(p-1)/(rq')\). This too is integral: if \(q'=2q\), then \(q,r\) are odd and the extra factor 2 lies in \(p-1\); the other cases follow from \(rq\mid p-1\). Now \(a=g a'\), so the parity of \(a'\) is the same as \(a\), while the quadratic character of \(t\) agrees with that of its corresponding sign of 3. The very same finite tests above therefore constrain \(z=(p-1)/(rq)\) by the same table.
+
+There is still at most one distinct prime row per \(p\). For two purported distinct rows we would have \(r_1q'_1/g_1=r_2q'_2/g_2=d\), and hence
+\[
+ \frac{r_1}{r_2}=\frac{q'_2}{q'_1}\frac{g_1}{g_2}.
+\]
+The first factor is a power of 2, while \(r_1\nmid g_1\). Its right side cannot have positive \(r_1\)-adic valuation. This contradiction applies even for arbitrarily many choices of \(k\) on a single row. The shared \(\Phi_q(3)\) budget gives the stated bound.
+
+The half-constant and the checked-abc saving apply to actual squares from primes common Wieferich to 2 and 3. For an actual square and a prime Wieferich to base 2, it suffices that \(p\nmid k\) to infer the base-3 condition: otherwise an extra factor \(p\) in the order of 3 modulo \(p^2\) would persist in the order of \(\pm3^k\). The theorem provides no restriction on the equal-order branch for any of these targets.
