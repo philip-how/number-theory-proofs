@@ -75,3 +75,27 @@ For \(c=1\), the residue requirement \(n\equiv1\bmod m\) is automatic at the ori
  d\ge(2-o(1))\,\frac{(\log_2p)^2}{\log_2x}.
 \]
 This is an actual low-\(v_2(p-1)\) restriction; it does not require \(d\) to be prime. There is no assertion that the moving prime family is infinite.
+
+
+## The full quadratic bound for \(x^m+2\) with at most two tame roots
+
+Fix an odd integer \(x>1\) and \(e\ge2\). Let \(m\) tend to infinity through indices for which \(p=x^m+2\) is prime and \(\gcd(m,p-1)\le2\). For either sign \(\epsilon=\pm1\),
+\[
+ p^e\mid2^n+\epsilon
+ \quad\Longrightarrow\quad
+ n\ge e\,m\log_2p-O_{x,e}(m\log m).
+ \tag{3}
+\]
+This gives the full leading coefficient \(e\) at scale \((\log_2p)^2/\log_2x\) without assuming \(n\equiv1\bmod m\). For odd prime \(m>x+1\), the required coprimality is automatic by \(p-1=x^m+1\equiv x+1\bmod m\). It also holds for powers of a fixed odd prime \(q\nmid x+1\), for clean products of odd primes \(q>x+1\) with \(\gcd(m,q-1)=1\) for every \(q\mid m\), and for powers of two (where the gcd is 2).
+
+Choose a signed representative \(s\equiv n\bmod m\), \(-m<s<m\), and \(y=2^{(n-s)/m}\). The tame hit and its lift give
+\[
+ (x^s y)^m\equiv -\epsilon(-1)^s(1-p/2)^s\pmod{p^e}.
+\]
+For odd \(m\) there is a unique tame root of the indicated sign. For even \(m\), \(p\equiv3\bmod8\); the order of 2 has 2-adic valuation one, so the tame hit forces \(-\epsilon(-1)^s=1\), and the only tame roots are \(\pm1\). In either case Hensel gives \(M x^s y\equiv\pm P(p)\bmod p^e\), where \(M=(2m)^{e-1}(e-1)!\) and \(P(T)=M\sum_{i=0}^{e-1}\binom{s/m}{i}(-T/2)^i\). For negative \(s\) clear \(x^s\) to obtain an integer multiple \(My\mp x^{-s}P(p)\).
+
+These multiples are nonzero for sufficiently large \(m\). If \(s=0\), use \(y>1\). Otherwise \(P\) has degree \(e-1\) and integer coefficients \(O_e(m^{e-1})\), with nonzero \(P(2)=M(-1)^{e-1}\binom{s/m-1}{e-1}\). For \(L\) the top coefficient, \(P(Z+2)-L Z^{e-1}\) is a nonzero polynomial with coefficients of the same size bound, so at \(Z=x^m\) its highest nonzero coefficient dominates every smaller term. Thus \(|P(p)|\) differs from \(|L|x^{m(e-1)}\) by a nonzero relative \(O_e(m^{e-1}x^{-m})\). If either integer multiple were zero, the power of two \(y\) would have that same relative approximation to \((|L|/M)x^{m(e-1)-s}\). The exponent of \(y\) would be \(O_{x,e}(m)\) and the rational coefficient would have logarithmic height \(O_e(\log m)\), so [Matveev's real logarithmic bound](https://doi.org/10.1070/IM2000v064n06ABEH000314) contradicts this nonzero exponential approximation.
+
+Finally \(|P(p)|\ll_e M p^{e-1}\). Let \(s_0\) be the least nonnegative representative. If \(s_0>C_{x,e}\log m\), choose \(s=s_0-m\): then \(x^{-s}|P(p)|<p^e/2\), so \(M y\ge p^e/2\). Otherwise choose \(s=s_0\); now \(M x^s y\ge p^e/2\) for large \(m\). Taking logarithms proves (3).
+
+At actual primitive rank for \(+1\), the square case \(e=2\) of (3) has an elementary nonvanishing proof. Put \(n=\operatorname{ord}_p(2)/2\); then \(n\mid(p-1)/2\) and under the gcd hypothesis \((n,m)=1\). For positive \(s\), \(P(p)=2m-sp\) is a unit at every prime of \(m\), while \(2mx^sy\) is not. For negative \(s=-u\) and even \(m\), \(u\) is odd, so \(P(p)=2m+up\) is odd and \(2my\) even. For negative \(s=-u\) and odd \(m\), the same parity argument covers odd \(u\); even \(u\) has negative Hensel sign, so positivity prevents equality. This gives an elementary actual Wieferich constraint with the full leading coefficient 2 on the stated prime shapes.
