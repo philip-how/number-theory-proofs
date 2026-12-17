@@ -28,7 +28,7 @@ Start with \(k_0=2k\) vertices and let \(B=Ck_0^3/\log k_0\) for a sufficiently 
 \]
 Prescribe \(a_i\equiv p^i\bmod p^{k_0+1}\) for \(p\le k_0\), and \(a_i\equiv i\bmod p\) for \(k_0<p\le B\). Independently choose each \(a_i\) uniformly among the \(Q^2\) integers in its prescribed class in \([1,Q^3]\). These offsets are distinct because of their valuations at 2.
 
-For each unordered pair of distinct edges among the vertex indices \(1,\ldots,k\), let the bad event be that some prime \(p>B\) divides both corresponding differences. To estimate it at one prime, condition on one endpoint in each of the two disjoint edges, or on the shared endpoint if the edges meet. The two remaining equalities then concern independent variables, each with a prescribed residue modulo \(p\). Because \(p\nmid Q\), each has probability at most \(1/p+1/Q^2\). The prime cannot exceed \(Q^3\), so summing gives
+For each unordered pair of distinct edges among the vertex indices \(1,\ldots,k_0\), let the bad event be that some prime \(p>B\) divides both corresponding differences. To estimate it at one prime, condition on one endpoint in each of the two disjoint edges, or on the shared endpoint if the edges meet. The two remaining equalities then concern independent variables, each with a prescribed residue modulo \(p\). Because \(p\nmid Q\), each has probability at most \(1/p+1/Q^2\). The prime cannot exceed \(Q^3\), so summing gives
 \[
  \Pr(\text{bad event})\ll \frac1{B\log B}
        +\frac{\log\log(Q^3)}{Q^2}+\frac1Q.
