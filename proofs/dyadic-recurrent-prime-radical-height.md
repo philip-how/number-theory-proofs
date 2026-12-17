@@ -30,3 +30,7 @@ For clarity about the margin, §5 gives a uniform lower bound \(0.53521\) for th
 For those primes the order of \(2\) grows by a factor \(p\) at each lift from \(p^a\) to \(p^{a+1}\). The subgroup at every finite depth is the full inverse image of the subgroup modulo \(p\), so there is a residue class of exponents at each depth; the next depth removes exactly one of its \(p\) lifts. This gives infinitely many exponents with each exact valuation \(e\).
 
 Finally take \(d\) to be the product of all odd primes up to \(Y\) and \(c=d^M\). Every odd \(p\le Y\) divides \(c\) and therefore cannot divide any \(2^n+c\), and \(2^n+c\) is odd for \(n\ge1\). Since \(\log\operatorname{rad}(d)\sim Y\), the logarithmic order for this subclass is sharp. This lower example does not assert sharpness for the squared logarithm in the theorem.
+
+## Uniformity over a family of shifts
+
+The discarded set in the capped-to-actual comparison is the same for every target. Consequently, fix an odd reduced representative \(\bar u\) and any set of odd primes with finite product \(R\). The bound above with \(\log \operatorname{rad}(u)\) replaced by \(\log\operatorname{rad}(\bar u R)\) gives \(\gg X/\log X\) **common** witness primes for every shift \(c=2^j\bar u d^M\) supported on this template, where \(j\ge0\) and the prime factors of \(d\) divide \(R\). Even an infinite family of such shifts can use the same primes; omit all prime divisors of \(R\) at once. The witnessing exponent classes can differ from one shift to another.
