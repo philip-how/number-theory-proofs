@@ -163,3 +163,5 @@ for an integer \(\lambda\) in a fixed bounded set. Fix \(\lambda\) as well. If \
 The right side is asymptotically a fixed nonzero quantity, so the dyadic ratio \(E^2/A=2^{4m-11t}\) is bounded away from zero. Pass to a subsequence with \(d=11t-4m\ge2\) fixed. It follows that \(\lambda=972/(2^dJ^2)\) exactly. Since \(J\) is odd and \(972=4\cdot3^5\), \(J\in\{1,3,9\}\), and \(J\equiv3\bmod8\) forces \(J=3\). Integrality of \(108/2^d\) then forces \(d=2\). But this says \(11t=4m+2=n=2r\), impossible for a large prime \(r\). If \(\lambda=0\), \(J,k\) are fixed and \(Jk\sim6E\) forces \(E\) to stay bounded. The bounded-\(E\) case is already excluded above by the upper-band argument, since \(D^3/A^2=E^{3/2}/\sqrt A=o(1)\).
 
 Thus all of \(h=11\) is absent for sufficiently large prime \(r\); the proof is elementary and supplies no general bound for \(h\ge12\).
+
+The [twelfth-band sequel](fermat-aurifeuillian-twelfth-carry.md) excludes further ranges in its high-prime branch. The low-prime branch remains unresolved.
