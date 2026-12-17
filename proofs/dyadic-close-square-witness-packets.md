@@ -80,3 +80,56 @@ Write \(N=3\binom J2\), assume \(q_i\asymp p\) with constants allowed to depend 
 \]
 Therefore if \(H^{N-2J+1}=o(p)\), then
 \(p^{2J}\ll_{\mathbf r,J} H^N2^n\). For a triple this works for \(H=o(p^{1/4})\) and gives \(p^6\ll H^9 2^n\). This still requires multiple actual witnesses: it supplies no constraint on an isolated prime square.
+
+## Higher prime powers: a universal normalized obstruction
+
+Let \(0=r_0<r_1<\cdots<r_{J-1}\), \(J\ge2\), \(a_i=2^{r_i}\), and let \(q_i\) be distinct odd primes with \(q_0=p\). Fix an integer \(e\ge2\) and signs \(s_i\in\{s,-s\}\) for a fixed odd integer \(s\). Assume the actual contacts
+\[
+             q_i^e\mid 2^{n+e r_i}-s_i.
+\]
+Let \(x_i=p-q_i/a_i\), and let \(F\) be the degree-\(\le eJ-1\) Hermite interpolant with value \(s_i/a_i^e\) at \(x_i\) and zero derivatives of orders \(1,\ldots,e-1\) there. Then \(F(p)\) is 2-integral and has valuation at most 2, without any size or proximity hypothesis on the primes. More precisely, for \(e\) not a power of two it is odd; for a power of two \(e\ge2\) it has valuation 2 when \(s_0=s_1\) and valuation 1 when \(s_0=-s_1\).
+
+Here is the argument for \(e\ge3\). Write \(\ell_i(Y)=\prod_{j\ne i}(Y-x_j)/(x_i-x_j)\). Its cardinal Hermite polynomial is \(\ell_i(Y)^e\) times the Taylor polynomial of \(\ell_i(Y)^{-e}\) about \(x_i\), truncated at degree \(e-1\). To evaluate the Taylor part at \(p\), set \(z_{ij}=(p-x_i)/(x_i-x_j)\). It is the total-degree-\((e-1)\) truncation of \(\prod_{j\ne i}(1+z_{ij})^{-e}\). Each \(z_{ij}\) is a unit at 2 for \(j<i\), and has valuation \(r_j-r_i>0\) for \(j>i\). The scaled prefactor \(a_i^{-e}\ell_i(p)^e\) has valuation zero for \(i=0,1\), and for \(i\ge2\) it has valuation
+\[
+                     e\sum_{0<j<i}(r_i-r_j)\ge e .
+\]
+Thus modulo 2 only the terms \(i=0,1\) matter. The former is \(s_0\); the latter is \(s_1\binom{2e-1}{e-1}\) by summing the single surviving binomial series for \(j=0\). This binomial coefficient is odd precisely when \(e\) is a power of two, by the no-carry criterion for binomial coefficients modulo 2.
+
+Now suppose \(e=2^u\) with \(u\ge2\). For \(1\le k<e\),
+\[
+ v_2\binom{e+k-1}{k}=u-v_2(k),
+ \qquad
+ u-v_2(k)+k\ge3.
+\]
+The first identity follows from the product with leading factor \(e/k\), since \(1+e/j\) is odd for \(j<e\). So in either term \(i=0,1\), each positive Taylor power of a later-node variable vanishes modulo 8. The scaled prefactor is an odd unit to the power \(e\), hence 1 modulo 8. For the sole earlier variable in the \(i=1\) term, an odd factor to an even exponent is 1 modulo 8; the only odd exponents have binomial coefficient divisible by 4. Hence its odd argument has no effect modulo 8. Finally
+\[
+ \binom{2e-1}{e-1}=\prod_{k=1}^{e-1}(1+e/k)
+                  \equiv 5\cdot3\cdot5\equiv3\pmod8,
+\]
+as only \(k=e/4,e/2,3e/4\) matter. Therefore \(F(p)\equiv s_0+3s_1\bmod8\). When \(e=2\), the earlier quadratic-cardinal calculation gives the same valuation conclusion: the first two contributions for the two-node packet are \(s_0+3s_1\) if \(r_1\ge2\), or \(5s_0+7s_1\) if \(r_1=1\), modulo 8. The possible correction by node 2 cancels the (i=1) correction just as in the preceding square calculation because every \(s_i\) is odd. In both cases \(F(p)\ne2^n\) for \(n\ge3\).
+
+### Consequences for actual witness separation
+
+Put \(\Delta_{ij}=a_iq_j-a_jq_i\),
+\[
+ H=\max_{i<j}|\operatorname{oddpart}\Delta_{ij}|,\quad
+ N=(2e-1)\binom J2,\quad B=\prod_{i<j}|\operatorname{oddpart}\Delta_{ij}|^{2e-1}.
+\]
+The Hermite polynomials have odd denominators dividing \(B\), since
+\[
+ \ell_i(p)=a_i^{J-1}\prod_{j\ne i}q_j/\Delta_{ij},
+ \qquad z_{ij}=a_jq_i/\Delta_{ij},
+\]
+and any one node difference enters with exponent at most \(2e-1\). The same denominator bound follows for the whole interpolant from its cardinal formula. The exact nonzero integer \(B(2^n-F(p))\) is divisible by \(\prod q_i^e\): the Hermite Taylor congruence holds after clearing all denominators, and division back by powers of 2 is legitimate. For fixed \(\mathbf r,e,J\), with \(q_i\asymp p\) and \(H\le p\), termwise cancellation against \(B\) gives
+\[
+ |BF(p)|\ll_{s,\mathbf r,e,J} p^{eJ-1}H^{N-eJ+1}.
+\]
+Indeed a Taylor monomial of degree \(k\le e-1\) contributes at most a constant times \(p^{e(J-1)+k}H^{N-e(J-1)-k}\). In particular if \(H^{N-eJ+1}=o(p)\), then
+\[
+                  p^{eJ}\ll_{s,\mathbf r,e,J} H^N2^n.
+\]
+For two primes this even tracks growing \(a=2^{r_1}\): if \(q_1\asymp ap\) and \(p\) exceeds a sufficiently large constant times \(a^{e-1}\), then
+\[
+                   a^e p^{2e}\ll_{s,e}|q_1-ap|^{2e-1}\,2^n.
+\]
+In this case the odd denominator is \(|q_1-ap|^{2e-1}\) and the same cardinal formula bounds \(|BF(p)|\) by \(O_{s,e}((ap)^{2e-1})\). These bounds separate clustered high-multiplicity witnesses at their natural scales; they make no assertion about a singleton.
