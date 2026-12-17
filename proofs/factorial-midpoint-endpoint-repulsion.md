@@ -85,3 +85,22 @@ At the midpoint let \(m=(p-1)/2\), \(h=|n-m|>0\), and \(O_h=\prod_{j=1}^h(2j-1)\
  p\mid O_h^2-(-1)^{m+1}4^h
 \]
 for both reflected rows. Parity of \(n\) fixes \((-1)^{m+1}\) for each \(h\), and the marker is nonzero. It has log size at most \((1+o(1))h\log X\) for \(h\le B=(C/2)\sqrt{X/\log X}\) or \(B=(C/2)\sqrt X\), respectively. On prime rows each prime counted against the marker can give at most two rows \(m\pm h\); their combined bound is \((1+o(1))B^2\), or relative \(C^2/4+o(1)\). On even rows reflection flips the sign of the contact because \(n!(p-1-n)!\equiv(-1)^{n+1}\bmod p\). Thus for a fixed sign at most one of the two even rows is counted. The bound is \((1+o(1))B^2/2\), again relative \(C^2/4+o(1)\) after normalization. The center \(h=0\) cannot hit either shift on even rows, since \(m!^2\equiv-1\bmod p\); for prime rows the required pair \(n,2n+1\) has negligible count by the same upper-bound sieve. Adding the two costs proves the assertions.
+
+## Exact square gates for reciprocal midpoint rows
+
+Let \(p=2m+1\), \(n_\pm=m\pm l\) with \(1\le l\le m\), \(B=(2l-1)!!\), \(U=B^2/4^l\), and \(\epsilon=(-1)^{m+1}\). Let \(W=((p-1)!+1)/p\) and \(H_j=\sum_{i=1}^j i^{-1}\pmod p\). If either row has an actual tame contact with a unit sign \(\pm1\), Wilson reflection makes the other a tame contact with exactly one unit sign. In that case \(\epsilon U\equiv1\bmod p\); put \(\kappa=(\epsilon U-1)/p\bmod p\). For their respective tame signs, the exact square tests are
+\[
+ p^2\mid n_-!\pm1\iff H_{n_-}-W=\kappa,\qquad
+ p^2\mid n_+!\pm1\iff H_{n_+}-W=-\kappa.
+\]
+Here \(H_{n_-}=H_{n_+}\pmod p\) by pairing reciprocal terms of opposite sign. In particular simultaneous square contacts require \(p^2\mid B^2-\epsilon4^l\). If \(p^2\) does not divide that marker, every individual square hit at these rows has nonzero \(H_n-W\). For any fixed finite menu of integer shifts, a pair of tame contacts at these reflected rows must have unit signs for all sufficiently large \(p\): their shift product is congruent to a sign by Wilson and hence equals that sign as an integer.
+
+For the square test, Wilson gives \((m!)^2\equiv\epsilon[1+p(H_m-W)]\pmod{p^2}\). Write \(h=\sum_{j=1}^l1/(2j-1)\pmod p\). The squared upper transfer from \(m!\) is \(U(1+2ph)\) and the squared lower transfer is \(U^{-1}(1+2ph)\), by expanding \((p\pm(2j-1))/2\). Both harmonics are \(H_m+2h\bmod p\). Substitution and \(\epsilon U\equiv1+p\kappa\) give the tests, since squaring a number already known to equal a given sign modulo \(p\) preserves the exact divisibility test modulo \(p^2\).
+
+For \(p\equiv3\bmod4\), the marker \(B^2-4^l\) factors as two coprime odd integers \(B\pm2^l\). Thus no pair occurs through \(l\le(2-\eta)\log p/\log\log p\), with fixed \(\eta>0\), since neither factor has magnitude \(p^2\). For \(p\equiv1\bmod4\) the size of \(B^2+4^l\) gives the window \(l\le(1-\eta)\log p/\log\log p\).
+
+The [independently kernel-checked effective rational abc bound](https://math.mit.edu/~drew/abc/#effectiveabc) extends both windows to \(l\le c\log p\,\log_4 p/\log\log p\) for a sufficiently small absolute \(c>0\), where \(\log_j\) denotes the \(j\)-fold logarithm. Indeed apply it to the primitive triple with entries \(B^2,4^l,|B^2-\epsilon4^l|\), in the order giving a sum, with largest term \(C\). The primes of \(2B\) are at most \(2l\), so \(\log\operatorname{rad}(2B)=O(l)\). If \(p^2\) divides the marker, the triple radical is at most \(\operatorname{rad}(2B)C/p\). As \(\log C\asymp l\log l\) for large \(l\), the effective radical deficit through this height implies
+\[
+ \log p\ll l+\frac{l\log(2+l)}{\log_3(l\log(2+l))}.
+\]
+Bounded \(l\) have fixed nonzero markers. The right-hand side is eventually increasing, and at \(l=c\log p\,\log_4 p/\log\log p\) is \(O(c\log p)\), giving the claim by taking \(c\) small. This excludes pairs and stationary individual hits in those bands, not nonstationary individual hits.
