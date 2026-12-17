@@ -325,3 +325,11 @@ There is still at most one distinct prime row per \(p\). For two purported disti
 The first factor is a power of 2, while \(r_1\nmid g_1\). Its right side cannot have positive \(r_1\)-adic valuation. This contradiction applies even for arbitrarily many choices of \(k\) on a single row. The shared \(\Phi_q(3)\) budget gives the stated bound.
 
 The half-constant and the checked-abc saving apply to actual squares from primes common Wieferich to 2 and 3. For an actual square and a prime Wieferich to base 2, it suffices that \(p\nmid k\) to infer the base-3 condition: otherwise an extra factor \(p\) in the order of 3 modulo \(p^2\) would persist in the order of \(\pm3^k\). The theorem provides no restriction on the equal-order branch for any of these targets.
+
+### Allowing even powers
+
+If all nonzero integers \(k\) with \(r\nmid k\) are included, the unconditional coefficient for the union becomes \(57\log3/(64\pi^2)\) instead of \(33\log3/(64\pi^2)\). The shared prime-to-row argument is unchanged: \(g_i=(q,|k_i|)\) may be even, but \(q'_i/q\) is still a power of 2, now using \(u_i=\operatorname{ord}_p(\pm3^{k_i})\) and \(q'_i=g_i u_i\). The identity for \(r_1/r_2\) still rules out distinct prime rows. Also \(v_r(u)=v_r(q)\) because the removed factors divide \(2k\), so \(z=(p-1)/(rq)\) remains an integer.
+
+For even \(k\) and odd \(q\), \(g\) is odd and \((3/p)=1\), so the same first row of the table applies. For even \(k\) and \(v_2(q)=2\), \(z=1\) would give \(p\equiv5\bmod8\); the character of 2 is then \(-1\), but both signed even powers of 3 have character \(+1\) because \(p\equiv1\bmod4\). Thus the table for the union of all powers can use rows \((2,8),(1,1),(1,2),(1,1)\). The weighted reciprocal squares now sum to \(57/128\), and nothing else in the log budget changes. The same half-constant applies to the common-Wieferich square branch.
+
+More generally, the same argument with \(q=\operatorname{ord}_p(b)\) and no parity refinement bounds the union over \(t=\pm b^k\), for any fixed integer \(b>1\) and all nonzero \(k\) coprime to the prime row. Omitting the finitely many primes dividing \(2b\), it gives the coefficient \(2\log b/\pi^2\) at the \(Cr^{3/2}\) cutoff, using \(z\ge1\) and the shared values \(\Phi_q(b)\).
