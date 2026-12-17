@@ -1,6 +1,6 @@
-# Most logarithmic mass is in first-contact simple primes of large order
+# Globally distinct first-contact simple primes across shift menus
 
-*AI-assisted proof note. The valuation-one mass input comes from the independently checked December 2026 abc theorem. The counting and matching deductions are elementary apart from the usual upper-bound sieve for two linear prime forms in the finite-menu extension.*
+*AI-assisted proof note. The valuation-one mass input comes from the independently checked December 2026 abc theorem. The single-shift size and order estimate is already in [Quadratic-scale valuation-one factors, §4](large-valuation-one-shifted-power-primes.md#4-primes-private-to-a-row) and is reproduced here to make the finite-menu matching deduction self-contained. The new point is the global first-contact selection across the two signs and the prime-row matching across arbitrary finite lists of eligible shifts.*
 
 Fix a finite list of nonzero integer shifts \(c_i\) such that \(|c_i|\) is not a power of two. Here a simple prime of \(2^n+c_i\) means one occurring to **exact exponent one**, irrespective of whether it is a base-2 Wieferich prime. Fix \(B>0\) and \(0<\lambda<3B/2\). On a natural-density-one set of integer \(n\), simultaneously for every shift in the list, the simple prime divisors of actual base-2 order
 \[
