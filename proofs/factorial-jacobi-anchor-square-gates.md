@@ -219,3 +219,25 @@ For example, every actual tame lower contact \(u/v=-c/\gamma_s(0)\) satisfies \(
 For this lift \(C=0\) implies \(J_8^4J_4^2u^8\equiv-v^8\). Take the square root and multiply by \(-i\). Since the conjugate of \(J_8\) is divisible by \(p\), replace \(J_8^2\) by \(J_8^2+\overline J_8^{\,2}=4a^2-2p\) modulo \(p^2\). Write \(J_4=c_0+di\) with its signed coordinates; \(-iJ_4=d-c_0i\) is a unit of trace \(2d\) and norm \(p\), so it equals \(2d-p/(2d)\) modulo \(p^2\). This proves the reflected condition.
 
 A direct arithmetic check of the anchor identity covered all 295 primes \(p\equiv1\bmod8\) below \(10^4\). These are local tests, not general exclusions of intermediate prime-square divisors.
+
+### Counting actual eighth-anchor mirror pairs
+
+For \(p\asymp X\), fix two integer shifts and let \(l=\log X/\log\log X\). For forward offsets \(0\le s\le\alpha l\) with fixed \(\alpha>0\), the number of actual reflected square pairs is
+\[
+ O_{\alpha,\delta}\bigl(X^{1/2+\max(0,4\alpha-3/2)+\delta}\bigr)\qquad(\delta>0).
+\]
+This is \(O_{\alpha,\delta}(X^{1/2+\delta})\) through \(\alpha=3/8\) and a power saving over \(X\) for \(\alpha<1/2\). For backward offsets \(1\le -s\le\alpha l\) the analogous bound is \(O_{\alpha,\delta}(X^{1/2+4\alpha+\delta})\). In the forward range, there are no such pairs when \(\alpha<1/4\) and \(|d|\le X^{1/3-\eta}\), or when \(\alpha<1/8\) and \(|c_0|\le X^{1/6-\eta}\), for any fixed \(\eta>0\) and all sufficiently large \(X\).
+
+To see this, use the preceding reflected congruence, multiply by \(d\), and put \(M=4d^2-p=3d^2-c_0^2\). There is an integer \(K\) such that
+\[
+ (2a^2-p)M u^4-\varepsilon d v^4=Kp^2,\qquad
+ |K|\ll |u|^4+|d|v^4/X^2,\quad \varepsilon=\pm1.
+\]
+Here \(d\ne0\) and \(\gcd(d,M)=1\), since \(p=c_0^2+d^2\) is prime. Reducing modulo \(M\), using \(p\equiv4d^2\), gives
+\[
+ M\mid16K d^3+\varepsilon v^4,\qquad
+ M\mid256K^2 c_0^6-27 v^8.
+\]
+The second condition follows by squaring the first and substituting \(3d^2\equiv c_0^2\). Its right-hand side is nonzero because 27 is not a rational square. Thus for fixed \(c_0,s,\varepsilon,K\) there are \(X^{o(1)}\) divisors \(M\) and therefore possibilities for \(d^2\) and \(p\). There are \(O(\sqrt X)\) possible \(c_0\) and \(O(\log X)\) offsets.
+
+Actual reflected pairs have unit shifts for large \(p\), by Wilson. For positive offsets \(|u|=8^s=X^{o(1)}\), \(v=\prod_{j=1}^s(8j-1)\le X^{\alpha+o(1)}\); for negative offsets \(|u|=\prod_{j=0}^{-s-1}(8j+1)\le X^{\alpha+o(1)}\) and \(v=8^{-s}=X^{o(1)}\). Using these bounds for \(K\) gives the two counts. In the small-\(d\) cone \(|M|\asymp X\), but \(16K d^3+\varepsilon v^4\) is odd and \(o(X)\); the first divisibility is impossible. In the small-\(c_0\) cone again \(|M|\asymp X\), but the nonzero second numerator is \(o(X)\). These are limited reflected-pair results and do not rule out isolated square contacts.
