@@ -53,3 +53,17 @@ p\mid U_{m,h}:=\prod_{j=1}^h(m+bj)-b^h=b^h A_h(m/b).
 The irreducibility above shows \(U_{m,h}\ne0\) for every integer \(m\) and \(h\ge2\). For fixed \(m,h,p\) the starting row is unique. There are \(O(bW)\) eligible integers \(m\) and the number of prime divisors \(p\asymp X\) of each \(U_{m,h}\) is at most \(\log|U_{m,h}|/\log(\inf p)\), which is \(O(h)\) because all factors are polynomially bounded when \(D\le X\). Therefore short gaps contribute \(O(bWD^2)\), and all other incidences are \(O((X/\log X)(1+W/D))\). Choose \(D\) comparable to \((X/(b\log X))^{1/3}\) to obtain (2).
 
 For every fixed rational slope there is consequently a larger \(X^{1/3}(\log X)^{2/3}\) scale, with little-oh width. The rational line may be translated independently at every scale via \(L\). For slopes written as \(n=\theta p+L/b\), an approximation \(|\theta-a/b|\le\delta\) gains the same conclusion with \(W\) enlarged by \(O(X\delta)\). This is not claimed to improve the unrestricted irrational-direction bound for all \(\theta\).
+
+### Two optional variants
+
+The raw estimate is in the prime scale \(P\), not the row scale. If instead \(X\le n\le2X\), \(p\asymp Y\ge X\) and a lower-Lipschitz graph \(p=f_X(n)\) defines the corridor, replace \(X\) by \(Y\) in the incidence bound above. This is \(o(X)\), for example when \(Y=o(X\log X)\) and \(w=o(X^{5/4}\log Y/Y)\).
+
+If contacts require \(p^e\mid n!+c\) with a common \(e\), the resultant term in (1) improves by a factor \(e\): evaluation at the distinct starts has a Vandermonde minor invertible over \(\mathbb Z/p^e\mathbb Z\), so each of the \(r\) independent evaluation coordinates cuts the Sylvester map by \(p^e\). This refinement does not apply to the short-gap term in (2), where the substitution \(bn=m+ap\) is only modulo \(p\).
+
+### Cover each vertical fiber by multiple intervals
+
+For each prime let eligible rows be covered by \(K_p\) intervals whose diameters sum to \(V_p\), with \(K=\sum_p K_p\), \(V=\sum_p V_p\). Then (1) becomes
+\[
+O\!\left(K+V/D+\frac{D^4\log(2D)}{\log P}\right).
+\]
+Assign each hit to any one of its covering intervals and group by threes separately per interval. Long gaps collectively cost \(V/D\) and starts for the short triples remain distinct for fixed \(p,h,k\), because assignment is unique. Thus for \(P\asymp X\), each collection satisfying \(K=o(X)\) and \(V=o(X^{5/4})\) excludes owners from density-one rows (choose \(D\asymp(1+V)^{1/5}\), at least 2). This covers simultaneous moving corridors with nonuniform widths, multiple vertical branches, or completely adaptive choices of the covering intervals. For example, \(o(\log X)\) arbitrary curves with fixed uniform lower-Lipschitz constant may be combined whenever their summed widths are \(o(X^{1/4}\log X)\). This is a bound on incidences in a union, not on the entire region between its extreme slopes.
