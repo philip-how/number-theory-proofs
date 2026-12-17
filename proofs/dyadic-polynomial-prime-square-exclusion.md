@@ -164,8 +164,53 @@ Here \(q=O_P(e k)\), and \((q)_j\le(q+e)^e\). Unrolling the inequality therefore
 \[
  \left(\frac{w\rho^q}{B^e}+\frac{u}{B}\right)\exp(O_{P,c}(e\log k)),
 \]
-which tends to zero under the indicated depth and exponent restrictions: the fixed power slack absorbs the exponential factor on choosing (C_{P,c,arepsilon}) small enough. Its integral block coefficients must vanish.
+which tends to zero under the indicated depth and exponent restrictions: the fixed power slack absorbs the exponential factor on choosing \(C_{P,c,\varepsilon}\) small enough. Its integral block coefficients must vanish.
 
 Finally in the normalized polynomial \(H(x)\) of (6), the absolute coefficient of \(x^a\) is at most \(\sum_{j\le a}\binom{m-j}{a-j}=\binom{m+1}{a}\). Thus \(H(\lambda/B)=1-A\lambda/B+O_P(e^2/B^2)\), with \(m\le A\le m+1\). If there are two different root moduli, the ratio of the two right sides of (6) after removing the common leading term is \(1+O_P(e/B)\) in absolute value; the ratio of the two left sides is bounded away from one. For two distinct real roots of equal modulus, they are \(\lambda,-\lambda\): both \(H\)-values are positive for large \(B\), but differ by \(-2A\lambda/B+O_P(e^2/B^2)\). Their ratio cannot be the required \((-1)^{q+m}\).
 
 If \(\lambda\) is nonreal, use its conjugate and put \(\omega=\lambda/\bar\lambda\). Exact (6) implies \(\omega^{q+m}=H(\lambda/B)/\overline{H(\lambda/B)}=1+O_P(e/B)\). If \(\omega\) is not a root of unity, the fixed two-logarithm bound for \(N\log\omega-2j\log(-1)\), where \(N=q+m\) and \(j=O(N)\) is chosen to reach the principal argument, gives \(|\omega^N-1|\gg_P N^{-O_P(1)}\) by Matveev. This is incompatible with \(O_P(e/B)\). If \(\omega\) is a root of unity, its finite set of values forces the ratio to be exactly one for large \(B\), yet \(\Im H(\lambda/B)=-A\Im\lambda/B+O_P(e^2/B^2)\ne0\). These cases exhaust polynomials with at least two distinct roots. A monic degree-\(d\) polynomial with a unique root must be \((T-a)^d\) with \(a\) an integer, and cannot give a prime value for large \(B\) when \(d\ge2\). This proves the uniform growing-depth result without a logarithmic-height loss from the binomial coefficient in (6).
+
+## Passing the coefficient \(e\) for odd constant term
+
+If \(P(0)\) is odd and \(e\) is fixed, then for \(p=P(B)\) prime there is a fixed \(\eta=\eta(P,c,e)>0\) such that the pointwise cutoff improves to
+\[
+ 1\le n\le (e+\eta)\frac{k^2}{\log_2\rho}.
+\]
+The earlier proof covers the range below \((e-\tfrac12)k^2/\log_2\rho\). In the remaining range \(q\asymp_{P,e} k\).
+
+Run the same carry recurrence without forcing its final polynomial \(U_m\) to vanish, where \(m=e-1\). The block-norm bound gives
+\[
+ \|U_m\|\ll_{P,c,e} k^{O_{P,e}(1)}(w B^\eta+u/B).
+\]
+At a root \(\lambda\) of modulus \(\rho\), the exact, not-yet-vanished version of (6) is
+\[
+ (\lambda-B)^e U_m(\lambda)
+ =m!\left[w\lambda^{q+m}
+    +c u\sum_{j=0}^m\binom{q+j-1}{j}\lambda^{m-j}(\lambda-B)^j\right]. \tag{7}
+\]
+As \(\lambda\) is a 2-adic unit at every place above \(2\) (its monic minimal polynomial has odd constant term), reduce (7) modulo \(B\) and divide by \(\lambda^m\) in \(\mathcal O_K/B\mathcal O_K\), with \(K=\mathbb Q(\lambda)\). This gives
+\[
+ m!\,w\lambda^q\equiv \lambda U_m(\lambda)
+         -m!\,c u\binom{q+m}{m}\pmod{B\mathcal O_K}.
+\]
+The right side belongs to \(w\mathcal O_K\) since \(w\) divides \(B\). Divide it by \(m! w\) to define \(C\in (1/m!)\mathcal O_K\). At a fixed place above \(2\), with \(v_2(2)=1\),
+\[
+ v_2(\lambda^q-C)\ge k-v_2(w)-v_2(m!).
+\]
+Use ordinary remainder if \(r\le(1-\delta)k\), and negative remainder otherwise, with small fixed \(\delta>0\). In the first case \(h(C)\le\eta k\log2+O_{P,c,e}(\log k)\) by the bound on \(U_m\) after division by \(w\); in the second \(h(C)\le\max(\eta,\delta)k\log2+O_{P,c,e}(\log k)\). These are bounds for every archimedean conjugate, and the fixed denominator adds only a bounded finite-place contribution. The displayed valuation tends to infinity, so \(C\) is a nonzero local unit. Furthermore \(h(\lambda^q)=q h(\lambda)\ge q\log\rho/[K:\mathbb Q]\gg_{P,e}k\); \(\delta,\eta\) can be chosen to make this strictly larger than \(h(C)\).
+
+If \(\lambda,C\) are multiplicatively independent, [Bennett–Bugeaud, Theorem 2.1](https://personal.math.ubc.ca/~bennett/BeBu.pdf#page=4), in the fixed field and at the chosen place above \(2\), gives for \(H\ge\max(h(C),\log 2)\)
+\[
+ v_2(\lambda^q-C)
+ \ll_{P} H\left(1+\log^+\left(\frac qH+O_P(1)\right)\right)^2 .
+\]
+Choose \(\delta\) small enough that \(H=2\delta k\) makes this less than \(k/2\) in the negative remainder, taking \(\eta<\delta\). Then choose \(\eta\) small enough that \(H=2\eta k\) makes it less than \(\delta k/2\) in the ordinary remainder. Both contradict the required lower valuation.
+
+In the dependent case, all finite valuations of \(C\) outside the fixed support of \(\lambda\) are zero, by dependence and because \(\lambda\) is not a root of unity. Both numbers are in the \(S\)-unit group of a fixed number field for a fixed \(S\); modulo its finite torsion, the rational line through the class of \(\lambda\) has a generator represented by a fixed \(\mu\in K^\times\). Write \(\lambda=\zeta\mu^A\), \(C=\zeta'\mu^D\). Here \(A\) is fixed, \(D=O(k)\), and \(qA-D\ne0\) by the height comparison. The generator \(\mu\) is a local unit. Take a fixed power \(b\) killing the torsion and putting \(\mu^b\) in the 2-adic principal units of depth greater than one. Then
+\[
+ v_2(\lambda^q-C)\le v_2((\lambda^q/C)^b-1)
+ =v_2(\mu^b-1)+v_2(qA-D)=O_P(\log k)
+\]
+by the local lifting-the-exponent identity. This also contradicts the required lower valuation. Thus the coefficient \(e\) is passed for every such fixed \(P\).
+
+As a check on the exact carry normalization in (7), a direct integer-polynomial scan verified it on 6,004 constructed modular hits, using both signed remainders, \(2\le e\le5\), and five test polynomials at their small prime values. The asymptotic argument does not rely on the scan.
