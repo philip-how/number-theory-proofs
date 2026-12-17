@@ -86,3 +86,19 @@ If both squarefree seed colors \(3\) and \(5\) fail eventually, then every suffi
              (1/\log 2+o(1))\,\frac{\log Y}{\log\log Y}
 \]
 such semiprimes at most \(Y\). This is a necessary lower count, not an upper bound or a squarefreeness proof.
+
+## The upper part of the eleventh band
+
+In the band \(h=11\), one also has \(t\le3m/8+O(1)\). Suppose instead that \(8t-3m\to+\infty\); thus \(D^3/A^2=o(1)\) for \(A=2^t,D=x/A^2\). Use \(J=(M+2p-3)/A^2\), \(b_0=(M-1)/(2A)\) and set \(E_0=D^2/A\), a power of two. Here \(t<n/10\) and \(n=4m+2\) is even, so \(5t\le2m\) and \(E_0\) is integral.
+
+If \(p\ge A^2/4\), then \(M\ll D^2\), \(b_0\ll D^2/A\), and (2) gives \(J=O(D/\sqrt A+1)\). The same quadratic inverse expansion as before gives \(J\equiv3 b_0^2\bmod 2D\). Both are \(o(D)\), the second by \(D^3/A^2=o(1)\), so \(J=3b_0^2\). But \(p=A^2J/2-Ab_0+1\), \(M=2Ab_0+1\). Dividing the half identity by \(A^5/2\) yields \(b_0 J^2=4E_0+o(1)\): the relative errors in the two factors are \(O(b_0/(AJ)+1/(Ab_0))\), and \(E_0=o(A^{1/3})\), \(b_0=O(E_0)\). The two sides before the error are integers, so \(9b_0^5=4E_0\), impossible by divisibility by 3.
+
+If \(p<A^2/4\), then \(M\ge A^2/2\), so \(a=O(D)\), \(J a^2=(2+o(1))D^2\). By (1), \(L\ge 5t/4-O(1)\), and \(J=O(1+2^{2m-9t/2})=o(A)\) in this upper band. Define \(k=(3a^2+2\epsilon D-J)/A\). The exact expansion in the preceding section proves \(k>0\) (zero is impossible, and \(J,D=o(A)\)) and \(k\equiv4\bmod8\), while \(J\equiv3\bmod8\). Consequently \(a^2\gg A\), \(J=O(D^2/A)\). Substituting \(3a^2=A k+J-2\epsilon D\) back into that expansion gives
+\[
+  J k-6E_0
+    =-\frac{J(J-2\epsilon D)}{A}
+       +\frac{3[k-2a(J-a^2)]}{A^2}=o(1),
+\]
+using \(a=O(D)\), \(J=O(D^2/A)\), \(D^3/A^2=o(1)\). Hence \(Jk=6E_0\). Since \(J\) is odd and \(J\equiv3\bmod8\), this forces \(J=3\); and \(k\equiv4\bmod8\) then forces \(k=4,E_0=2\). These values themselves contradict the same identity: \(a^2/A\to4/3\), \(D/\sqrt A=\sqrt2\), and division of \(3[k-2a(J-a^2)]=A J(J-2\epsilon D)\) by \(6 A^{3/2}\) would give \((4/3)^{3/2}=-\epsilon\sqrt2\).
+
+Both branches exclude divergence of \(8t-3m\). In particular the pointwise upper bound from the two halves is \(t\le3(r-1)/16+O(1)\) for sufficiently large \(r\). This still leaves lower carry bands, including part of the eleventh band, and gives no bound excluding a generic residual index.
