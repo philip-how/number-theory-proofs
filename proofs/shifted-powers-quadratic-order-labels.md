@@ -11,7 +11,7 @@ then
 \[
   e\log p=o(n).
 \]
-In particular, an exponentially large prime divisor cannot have such a label even at the tame order \(e=1\). Exact relations covered include a tame involution \(n^2\equiv1\) and \(n^2-n+1\equiv0\). The statement does not say that a prime divisor must have any such label.
+In particular, an exponentially large prime divisor cannot have such a label even at the tame order \(e=1\). Exact relations covered include a tame involution \(n^2\equiv1\) and \(n^2-n+1\equiv0\). The statement does not say that a prime divisor must have any such label. It also follows from the [stronger general lifted-order bound](shifted-powers-required-lifted-order.md), since a short quadratic label forces the order to divide the nonzero integer \(Q(n)-j=O(n^2)\). Below is an alternative proof using only the gcd theorem.
 
 ## Proof
 
