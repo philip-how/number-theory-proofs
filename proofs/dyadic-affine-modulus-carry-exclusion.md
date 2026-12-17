@@ -13,7 +13,7 @@ For large \(s\) (uniformly in \(u\)), a nonzero row \(2^n+c\) cannot be divisibl
  n\le(1-\varepsilon)\frac{s^2}{\log_2|a|}.
  \tag{1}
 \]
-For unit residue \(a=\pm1\) the second inequality is absent. Unlike a restriction to a fixed polynomial in \(B\), this result is uniform over the coefficient \(u\), and it tests the actual lift.
+For unit residue \(a=\pm1\) the second inequality is absent. Unlike a restriction to a fixed polynomial in \(B\), this result is uniform over the coefficient \(u\), and it tests the actual lift. The later sections strengthen both coefficients by combining the exact carry with normalized real and 2-adic logarithmic bounds.
 
 ## The carry split
 
@@ -57,31 +57,61 @@ All heights are \(O_{e,c}(\log s)\), so [Matveev's theorem](https://www.mathnet.
 
 ## Beyond the depth coefficient with a varying odd multiplier
 
-Fix the unit residue \(a=\pm1\) and \(b,c,e\). Write \(u=g^A\) with \(g>1\) an odd integer and \(A\ge1\), put \(L=\log_2 u\), \(L_0=\log_2 g\), with no size restriction on \(u\). For an effectively computable sufficiently small constant \(\kappa>0\), uniformly in these multipliers no nonzero row has an actual divisibility by \(p^e\) whenever
+Fix the unit residue \(a=\pm1\) and \(b,c,e\). Write \(u=g^A\) for an odd integer \(g>1\), set \(L=\log_2u\) and \(L_0=\log_2g\), and choose
 \[
- n\le s\left(\frac{e\log_2 p}{L}-1\right)
-      +\frac{\kappa s^2}{L L_0^2(1+\log L_0)^2}.
+ \eta=\frac{\kappa}{L_0(1+\log L_0)}
+\]
+with an effectively computable sufficiently small constant \(\kappa>0\). Uniformly over \(u\), no nonzero row has an actual divisibility by \(p^e\) whenever
+\[
+ n\le s\left(\frac{e\log_2p}{L}-1\right)+\frac{\eta s^2}{L}.
  \tag{5}
 \]
-Here \(\log L_0\) is natural. In particular one may take \(g=u\) when \(L\le s^{1/2-\xi}\); for a perfect-power multiplier the improved coefficient depends on the smaller base \(g\), and \(u\) can be exponentially large in \(s\). Since \(\log_2 p=s+L+O_{a,b}(1)\), (5) adds both an \((e-1)s+O_{a,b,e}(s/L)\) term and the displayed positive term to \(e s^2/L\). For \(u\) at most a fixed power of \(s\), the latter grows faster than \(s\).
+Here \(\log L_0\) is natural. For an unrestricted \(u\), take \(g=u\); for a perfect-power multiplier the improvement is measured by its smaller base. For \(u\) at most a fixed power of \(s\), the last term alone is at least a constant times \(s^2/[(\log s)^2\log\log s]\) for large \(s\).
 
-Let \(\eta=\kappa/[L_0^2(1+\log L_0)^2]\), and \(\delta=\lambda/L_0\) for a second small constant \(\lambda>0\) chosen first. We may assume \(n\ge(e-\tfrac12)s^2/L\) by (1). First assume \(L\le s\) and \(L_0\le s^{5/12}\); the other ranges use the elementary argument below. In this range, \(J=\lceil n/s\rceil\) and \(q=\lfloor n/s\rfloor\) both have size comparable to \(s/L\), since \(L\le s\) and \(e\ge2\). In particular \(A J,A q\ll s/L_0\). The \(-1\) in the first term of (5) absorbs the ceiling and gives \(u^J/p^e\le B^\eta\), and likewise for \(q\).
+First consider \(L\le s/(16e)\) and \(L_0\le s^{2/3}\). By (1) we may assume \(n\ge(e-\tfrac18)s^2/L\). As \(p\asymp_b Bu\), the ceiling \(J=\lceil n/s\rceil\) then gives
+\(u^J/p^e\gg_b B^{-1/8}u^{-e}\gg_b B^{-3/16}\), and (5) gives \(u^J/p^e\le B^\eta\) exactly. Also \(AJ=O_e(s/L_0)\).
 
-In the negative remainder (2), if \(v\le(1-\delta)s\), reduce modulo \(B\), multiply by \(b^e\), and divide by \(2^v\). The congruence \(b^ec2^v u^J\equiv-b^eT_J(a/b)+ma^e\bmod B\) guarantees that this division has an integer numerator. It gives an odd rational unit \(C\), of denominator dividing \(b^e|c|\), such that
+* If \(v\le s/2\), reduce (2) modulo \(B\), multiply by \(b^e\), and divide by \(2^v\). This yields an odd rational unit \(C\), with denominator dividing \(b^e|c|\), such that \(v_2(u^J-C)\ge s-v\ge s/2\) and \(h(C)\le\eta s\log2+O_{b,c,e}(\log s)\). Indeed the numerator \(-b^eT_J(a/b)+ma^e\) is divisible by \(2^v\), and \(|m|/2^v\ll B^\eta+(J+1)^{e-1}\). If \(g,C\) are multiplicatively independent, [Bennett–Bugeaud, Theorem 2.1](https://personal.math.ubc.ca/~bennett/BeBu.pdf#page=4) with exponents \(AJ,1\) and height majorant \(H=2\eta s\) gives
 \[
- v_2(u^J-C)\ge s-v\ge\delta s,\qquad
- h(C)\le \eta s\log2+O_{b,c,e}(\log s).
+ v_2(g^{AJ}-C)\ll L_0 H\bigl(1+\log^+(AJ/H+1)\bigr)^2.
 \]
-The bound uses \(|m|/2^v\ll B^\eta+(J+1)^{e-1}\) from the exact equation. Otherwise write \(r=s-v<\delta s\) and use the positive remainder equation \(c u^q+2^r T_q(p)=m'p^e\). Reducing it modulo \(B\) gives \(v_2(u^q-C)\ge s\) and \(h(C)\le\max(\eta,\delta)s\log2+O_{b,c,e}(\log s)\), because \(|m'|\ll B^\eta+(q+1)^{e-1}\). In both cases \(h(u^j)=jL\log2\gg s\), so \(C\ne u^j\) for small constants, with \(j=J\) or \(q\).
-
-For multiplicatively independent \(g,C\), [Bennett–Bugeaud, Theorem 2.1](https://personal.math.ubc.ca/~bennett/BeBu.pdf#page=4) at the prime 2, with rational arguments and exponents \(Aj,1\), gives
+Here \(\eta s\gg s^{1/3}/\log s\), so \(H\) is admissible. The upper bound is \(O_e(\kappa(1+\log(1/\kappa))^2s)\), uniformly in \(L_0\): put \(x=1+\log L_0\), and use that \((1+\log x)^2/x\) is bounded. This is less than \(s/2\) for small \(\kappa\). If \(g,C\) are dependent, write both as signed powers of a primitive odd integer; their exponent difference is nonzero by \(h(u^J)\gg s>h(C)\) and is \(O_{b,c,e}(s)\). Lifting the exponent bounds the valuation by \(O(L_0+\log s)=o(s)\), again a contradiction.
+* If \(v>s/2\), set \(m_1=(m-m_0)/2^v\), an integer by the exact carry congruence in (2). Then
 \[
- v_2(g^{Aj}-C)\ll L_0H\bigl(1+\log^+(Aj/H+1)\bigr)^2
- \qquad(H\ge\max(h(C),1)).
+ m_1=c\,u^J/p^e+O_{b,e}\bigl((J+1)^{e-1}2^{-v}\bigr).
 \]
-The implied constant here is absolute. Our range ensures \(\log s=o(\eta s)\) uniformly. In the positive remainder take \(H=2\delta s\) with \(\eta\le\delta\). The bound is \(O_e(\lambda[1+\log(1/\lambda)]^2s)\), less than \(s\) after choosing \(\lambda\) sufficiently small. In the negative remainder take \(H=2\eta s\). Since \(Aj/H\ll_e L_0(1+\log L_0)^2/\kappa\), the bound is \(O_e(\kappa[1+\log(1/\kappa)]^2s/L_0)\), less than \(\delta s\) by choosing \(\kappa\) small relative to \(\lambda\).
+The error is exponentially small relative to the first term. Replacing \(p\) by \(Bu/b\) preserves exponential relative precision. Thus \(m_1\ne0\), and \(|m_1|\) is exponentially close in relative terms to \(|c|b^e g^{A(J-e)}2^{-es}\). Equality is impossible because the latter has 2-adic valuation \(-es\). Apply [Matveev, Part II, Corollary 2.3](https://doi.org/10.1070/IM2000v064n06ABEH000314), with the normalized coefficient parameter in (1.3), to the logarithms of \(g\), 2, and the positive rational \(|c|b^e/|m_1|\), in this order. The coefficients are \(A(J-e),-es,1\); the first two coefficient-height products are \(O_e(s)\), and the last height can be majorized by \(2\eta s\). The logarithm of the nonzero form's magnitude is bounded below by \(-O_e(L_0\eta s[1+\log(1/\eta)])\). For our \(\eta\) the constant multiplying \(s\) tends to zero with \(\kappa\), contradicting exponential relative precision. Corollary 2.3 allows dependent logarithms under the already verified nonvanishing condition.
 
-For dependent \(g,C\), write \(g=g_0^U, |C|=g_0^V\) for a primitive odd integer \(g_0>1\), positive integer \(U\), and integer \(V\), allowing \(V=0\). The height comparison ensures \(U A j-V\ne0\). Its absolute value is \(O_{b,c,e}(s)\). After removing an odd unit, the valuation is that of \(g_0^{|U A j-V|}\pm1\), at most \(O(L_0+\log s)=o(\delta s)\) by lifting the exponent. This also contradicts the respective congruence.
+In the remaining ranges \(L>s/(16e)\) or \(L_0>s^{2/3}\), the elementary positive-remainder bound below gives (5) directly: \(u\) exceeds every fixed power of \(q+1\), and (5) is smaller than that bound by \(s-\eta s^2/L-O_c(s/L)>0\). In the first range use \(\eta s/L\le16e\eta<1/2\); in the second use \(\eta s/L\ll s/L_0^2=o(1)\).
+
+## Beyond either coefficient for a nonunit residue
+
+Now fix \(|a|=D>1\). If \(u<D^{e-1}\), there is a fixed \(\xi>0\), uniform over this finite range of admissible \(u\), such that nonzero rows with
+\[
+ n\le(1+\xi)s^2/\log_2 D
+ \tag{6}
+\]
+have no \(p^e\) divisor of the stated form. For \(u>D^{e-1}\), put \(M=\log_2(Du)\), write \(u=g^A\), and put \(L_0=\log_2g\). The following endpoint holds uniformly:
+\[
+ n\le s\left(\frac{e\log_2p}{M}-1\right)+\frac{\eta s^2}{M},
+ \qquad
+ \eta=\frac{\kappa}{\max\{M,L_0(1+\log L_0)\}}.
+ \tag{7}
+\]
+The case \(u=D^{e-1}\) is excluded by \((a,u)=1\). For fixed \(u>D^{e-1}\), (7) increases the coefficient of \(s^2/M\) by a fixed positive amount.
+
+For (6), use (1) below \((1-\varepsilon_0)s^2/\log_2D\), for a sufficiently small fixed \(\varepsilon_0\). In the remaining band \(J\log_2D/s\) is close to 1. The leading term in \(T_J(p)/p^e\) dominates all the other terms in \(m=(T_J(p)+c2^vu^J)/p^e\). The omitted Taylor terms are smaller by \(O_{a,b,e}(1/p)\) relatively; the shifted term is smaller by \(O_{a,b,c,e}(B^{2-e}(u/D)^J)\), also exponentially small because at the center its exponent in \(B\) is \(1-e+\log_2u/\log_2D<0\). Consequently \(|m|\) is nonzero and exponentially close relatively to
+\[
+ \frac{b^e\binom J{e-1}D^{J-e+1}}{Bu}.
+\]
+This rational number is not an integer: its 2-adic valuation is \(-s+O_e(\log s)\). The normalized real Matveev estimate for \(D,2,b^e\binom J{e-1}/(u|m|)\), with coefficients \(J-e+1,-s,1\), bounds the log magnitude of the resulting nonzero form below by \(-O_{a,b,c,e}(\xi s[1+\log(1/\xi)])\), using \(h(m)\le\xi s\log2+O_{a,b,c,e}(\log s)\). Take \(\xi\) sufficiently small relative to the uniform exponential precision. This proves (6).
+
+For (7), first take \(\log_2u\le s^{2/3}\). In this range \(\eta s\gg_{a,e} s^{1/3}/\log s\) for fixed \(\kappa\). The minimum admissible \(u>D^{e-1}\) gives a uniform strict bound \(e\log_2D/M<1\). Thus (1) allows us to assume \(n\ge(e-\varepsilon_0)s^2/M\) with a fixed sufficiently small \(\varepsilon_0\), and \(J,q\asymp_e s/M\). By (7), \((Du)^J/p^e\le B^\eta\).
+
+* If \(v\le J\log_2D\), the term \(|c|2^vu^J/p^e\) is at most \(|c|B^\eta\), whereas \(|T_J(p)|/p^e\ll_{a,b,e}(J+1)^{e-1}D^J/p\) is exponentially small uniformly, by the strict bound just noted. The integer \(m\) cannot vanish, since (2) would force \(D^{J-e+1}\mid c\). Thus \(|m|\) is exponentially close relatively to \(|c|b^e\,2^{v-es}g^{A(J-e)}\), whose 2-adic valuation is negative. The normalized Matveev estimate again uses \(g,2,|c|b^e/|m|\), with first two coefficient-height products \(O_e(s)\) and the third height \(O_{b,c,e}(\eta s)\). Its lower exponent is \(O_e(L_0\eta s[1+\log(1/\eta)])=o_\kappa(s)\) uniformly. This follows by \(\eta\le\kappa/[L_0(1+\log L_0)]\) and monotonicity of \(\eta[1+\log(1/\eta)]\). It contradicts exponential precision.
+* If \(v>J\log_2D\), write \(r=s-v\), \(q=J-1\) and use \(m'=c u^q/p^e+2^rT_q(p)/p^e\). The first term is \(O_{c}(B^\eta D^{-q})=\exp(-\Omega_{a,e}(s/M))\) for sufficiently small \(\kappa\). The second is \(O_{a,b,e}((q+1)^{e-1}/u)\), by the inequality on \(v\). As \(m'\ne0\) by the same divisibility by powers of \(D\), this forces \(u\ll_{a,b,e}(q+1)^{e-1}\); hence \(M=O_{a,b,e}(\log s)\). The integer \(|m'|\) is then exponentially close relatively to \(b^e\binom q{e-1}D^{q-e+1}2^{r-s}/u\), with relative error \(\exp(-\Omega_{a,e}(s/\log s))\). The valuation of the approximant at 2 is \(-v+O_e(\log s)<0\). Its logarithmic form, now on \(D,2,b^e\binom q{e-1}/(u|m'|)\), has last height \(O_{a,b,c,e}(\log s)\). Even the unnormalized Matveev bound, with exponent cost \(O_{a,b,c,e}((\log s)^2)\), suffices.
+
+Finally, if \(\log_2u>s^{2/3}\), the elementary positive-remainder bound below applies. Indeed \(q=O_e(1+s/M)\), so \(u\) exceeds the required fixed multiple of \(D^q(q+1)^{e-1}\). Also \(e\log_2p/M\le e\log_2p/\log_2u\), and the additive correction \(\eta s^2/M=o(s)\); hence (7) lies below the elementary endpoint.
 
 ## A larger odd multiplier in the positive remainder
 
@@ -91,7 +121,6 @@ One can also use \(c u^q+2^rT_q(p)=m'p^e\) alone. For fixed \(a,b,c,e\), if \(u\
 \]
 the assumptions hold for large \(s\); here \(q=O_e(s)\). This gains a block-length term over the cutoff \(e s^2/\log_2u\) in this range.
 
-This elementary argument proves (5) in its remaining ranges, \(L>s\) or \(L_0>s^{5/12}\). Here \(q=O_e(1+s/L)\) and \(u\) exceeds every fixed power of \(q+1\). Subtracting the elementary endpoint from the one in (5) gives \(-s+\eta s^2/L+s\log_2(4|c|)/L\). If \(L>s\), the middle term is at most \(\eta s\); if \(L_0>s^{5/12}\), it is \(O(s^{3/4})\) since \(L\ge L_0\). The difference is negative for large \(s\) in both cases.
 
 For a unit residue with \(b=1\), the first estimate also gives a necessary constraint on the actual odd part \(u\) of \(p-a\). Along growing witnesses with \(L=\log_2 p=o(n)\), one must have \(\log_2 u\ge(e-o(1))L^2/n\). If \(\log u\) is appreciable compared with \(L\) this is automatic; otherwise \(s=(1-o(1))L\) and (1) forces it. In particular, if a high square owner is near a scale \(L\asymp n/\log_3 n\), its odd part cannot have logarithm \(o(n/(\log_3 n)^2)\). This is an actual restriction at that scale, not a statement about the distribution of such owners. If \(u=1\) the affine unit equation reduces to \(p=2^s\pm1\) for \(b=1\); the simple period calculation already controls these separate cases.
 
