@@ -142,3 +142,29 @@ if (primes !== 9591 || pairs !== 454377353 ||
     minus !== 21549 || plus !== 21533 ||
     JSON.stringify(hits) !== JSON.stringify(expected)) throw new Error("mismatch");
 ~~~
+
+## A smaller radical for the transfer marker
+
+For \(X\le n<n+h\le2X\), write \(R=(n+h)!/n!\). Its prime radical satisfies
+\[
+ \log\operatorname{rad}(R)\le \vartheta(h)+\log {n+h\choose h}
+ \le h\log(X/h)+O(h).
+\]
+In fact primes at most \(h\) cost at most \(\vartheta(h)=O(h)\), while each larger prime dividing \(R\) survives in \(R/h!\). This uses the logarithmic size of the binomial coefficient, not the size of the whole factorial ratio.
+
+For fixed nonzero shifts \(c,d\), put \(F=cR-d\), which is nonzero for all sufficiently large \(X\). A prime power dividing both \(n!+c\) and \((n+h)!+d\) divides \(F\). Apply the [independently kernel-checked effective rational abc bound](https://math.mit.edu/~drew/abc/#effectiveabc) to the sum or difference between \(cR\) and \(d\), after dividing by their common factor, which divides the fixed integer \(d\). The largest term has logarithm \(h\log X+O(h+1)\), and the radical of the triple is at most a fixed constant times \(\operatorname{rad}(R)\operatorname{rad}(|F|)\). Consequently the logarithmic mass of all repeated shared divisors obeys
+\[
+ \sum_p \left(v_p\!\left(\gcd(n!+c,(n+h)!+d)\right)-1\right)_+\log p
+ \le h\log(X/h)+O_{c,d}\!\left(h+\frac{h\log X}{\log_3(h\log X)}\right)
+\]
+for sufficiently large \(X\), with three-fold natural logarithm. The bound retains the leading coefficient of the binomial estimate. It is smaller than the size bound \(h\log X+O(h)\) at nearly linear gaps.
+
+For example, fix \(A\ge0\). If \(\log p\ge X/(\log X)^A\), a shared square \(p^2\) is impossible for
+\[
+ h\le c_1\,\frac{X\log_3 X}{(\log X)^{A+1}}
+\]
+with a sufficiently small constant \(c_1>0\) for the fixed shifts and \(A\). For smaller gaps \(h\le X/(\log X)^{A+2}\), the transfer marker size alone suffices. In the remaining range \(\log(X/h)=O_A(\log\log X)\), and the effective abc term dominates the bound and is less than \(\log p\) by the choice of \(c_1\). This gains a factor of \(\log_3 X\) over the direct size test. Likewise for fixed \(0<\beta<1\), a shared square with \(\log p\ge X^\beta\) requires
+\[
+ h\ge(1-o(1))\frac{X^\beta}{(1-\beta)\log X}.
+\]
+Here the binomial term is \((1-\beta+o(1))h\log X\) at the comparison scale and the abc error is \(o(h\log X)\); much smaller gaps are excluded by marker size. Both arguments are uniform over any fixed finite menu of shifts. These are shared-divisor restrictions, and do not exclude a square that only occurs at one row.
