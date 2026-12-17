@@ -4,7 +4,9 @@
 
 There is a sharp qualitative distinction between exact and approximate reflection of factorials modulo a prime power. Requiring the actual reflection at every row and imposing multiplicative prime inputs uniquely specifies the lifts. But even fixing the actual Wilson endpoint, preserving every tame residue, and imposing the actual reflection on all but a sublinear number of rows can leave almost every higher digit different.
 
-## 1. A rigidity lemma on the truncated multiplication table
+## 1. Prior exact rigidity and a constructive form
+
+The exact classification is already proved in [the one-missing-reflection note](factorial-one-missing-reflection.md) and in a related form [for Fermat-quotient digits](factorial-fermat-quotient-rigidity.md). We recall it to identify exactly which approximate condition is at issue, and give the coset reconstruction in the inhomogeneous case.
 
 Let \(p\) be an odd prime and \(G\) an abelian group in which multiplication by \(p-1\) is injective. Suppose \(g:\{1,\dots,p-1\}\to G\) satisfies
 \[
@@ -25,6 +27,9 @@ The group \(1+p\mathbb Z/p^e\mathbb Z\), written multiplicatively, satisfies the
 For the factorial formulation, a change of the input lifts by unit factors \(g(j)\) (in additive notation for the principal unit group) changes the factorial lift at \(n\) by \(h(n)=\sum_{j\le n}g(j)\), with \(h(0)=0\). The exact Wilson reflection at every row is preserved if and only if \(h(n)+h(p-1-n)=h(p-1)\) at every \(n\), by taking ratios of the synthetic and genuine formulas. Subtraction of adjacent equations yields \(g(n)=g(p-n)\). Thus exact reflection forces all perturbations to vanish, even without prescribing the Wilson endpoint separately.
 
 ## 2. Changing almost every lift while fixing the Wilson endpoint
+
+The approximate condition here differs from [omitting a few input reflection equations](factorial-lifts-multiplication-reflection.md#3-a-few-missing-reflection-equations-permit-different-square-lifts). Write \(D(n)=h(n)+h(p-1-n)-h(p-1)\) for the defect in the reflection of the **prefix factorial products**. Then \(D(n)-D(n-1)=g(n)-g(p-n)\), the defect of an individual input reflection. Few nonzero first differences do not imply few nonzero values of \(D\), since a nonzero defect can persist on a long interval. The previous constructions with only a few modified input reflections are not estimates for \(D\); the bounds below control the support of \(D\) itself.
+
 
 For every sufficiently large prime \(p\) and any depth \(e\ge2\), there exist principal-unit changes of just two prime inputs such that:
 
