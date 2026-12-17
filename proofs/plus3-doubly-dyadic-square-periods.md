@@ -60,3 +60,35 @@ The obstruction in (*) never occurs for \(1\le a\le4\): the markers are \(-1,13,
 Using the [checked effective rational abc bound](https://math.mit.edu/~drew/abc/), the count improves to \(O(\sqrt{P/\log_3 P}/\log P)\), where \(\log_3\) is the third iterated logarithm. Apply the radical deficit bound \(O(H/\log_3 H)\) at \(H\asymp2^a\) to each positive marker for \(a\ge2\) (the summands have fixed prime support \(\{2,3\}\)). An exceptional square prime contributes at least \(\log p\) to this deficit. Summing the geometrically growing bounds through \(K\) gives \(O(2^K/\log_3(2^K))\). Now take \(2^K\asymp\sqrt{P\log_3 P}\).
 
 Consequently every finite set of ordinary primes outside this sparse exception can be avoided simultaneously by taking sufficiently large multiples of the least common multiple of their periods. This does not avoid the exceptional primes and does not transfer to an infinite prime tail.
+
+
+## 4. Rational orbit phases and common-Wieferich half phases
+
+Let \(b=-3\), \(T_e=\operatorname{ord}_{p^e}(2)=2^a M_e\) with \(M_e\) odd, and work at \(k\ge a\), so the exponent \(2^k\) kills the dyadic component of \(2\). The following exact criterion works for ordinary and Wieferich primes. If \(v>0\), \(u\ne0\), \(\gcd(uv,M_e)=1\), and \(v2^k\equiv u\bmod M_e\), then \(p^e\mid 2^{2^k}+3\) if and only if \(\operatorname{ord}_{p^e}(b)=M_e\) and one of the following markers vanishes modulo \(p^e\):
+\[
+\begin{cases}
+ b^v-2^u,& a\le j,\\
+ b^{v2^{a-j-1}}+2^{u2^{a-j-1}},& a>j,
+\end{cases}
+ \qquad j=v_2(u).
+\]
+Clear powers of \(2\) from negative \(u\), which are units at \(p\). Indeed \(b^v/2^u\) must have identical odd projection to \(1\) and its dyadic component has exact order \(2^{\max(a-j,0)}\). The markers are exactly that power test, and inversion of \(v\) on the odd subgroup proves sufficiency.
+
+For example the phase \(k\equiv h\bmod\operatorname{ord}_{M_e}(2)\) for fixed \(h\ge0\) uses \(u=2^h,v=1\). For \(a>h\) it yields the marker \(2^{2^{a-1}}+b^{2^{a-h-1}}\); for \(a\le h\) the test is just the fixed row at \(h\). A fixed negative phase \(-h\) uses \(u=1,v=2^h\); for \(a\ge1\) its marker is \(2^{2^{a-1}}+b^{2^{a+h-1}}\), and for \(a=0\) it is \(b^{2^h}-2\). All these markers are nonzero. For a fixed finite menu of phases the total log height of markers for \(a\le K\) is \(O(2^K)\). Counting distinct prime factors in \([P,2P]\), and using Brun–Titchmarsh on \(p\equiv1\bmod2^{K+1}\) for \(a>K\), gives \(O(\sqrt P/\log P)\) possible providers there. For the union over **all** positive aliases \(0\le h<a\) the height is \(O(K2^K)\), giving \(O(\sqrt{P\log P}/\log P)\). This last count does not include rows simply replayed at \(h\ge a\).
+
+For common-Wieferich primes one can also control arbitrary mixed signs in a half phase. Write \(M_2=d\) and suppose \((2^k)^2\equiv1\bmod d\). Factor \(d=A_+A_-\) into the coprime parts on which \(2^k\) is \(+1\) and \(-1\), assigning whole prime powers (the modulus is odd). At a square hit the odd order of \(b/2\) is \(A_-\), and that of \(2b\) is \(A_+\). Their dyadic orders are both \(2^a\), since \(b\) itself has odd order. One of \(A_+,A_-\) is at most \(\sqrt{2P/2^a}\) for \(P\le p\le2P\), and gives a square divisor of one of the markers
+\[
+ (b/2)^{A_-2^{a-1}}+1,\qquad (2b)^{A_+2^{a-1}}+1
+\]
+for \(a\ge1\); use exponent \(A_\pm\) and subtract \(1\) if \(a=0\). In the rational marker clear denominators. The total log height over the one-coefficient menu for fixed \(a\) is \(O(P)\). The [checked effective rational abc bound](https://math.mit.edu/~drew/abc/) bounds the total logarithm of prime squares' underlying primes in this menu by \(O(P/\log_3 P)\): apply the radical deficit estimate to the coprime powers of \(2,3\) (or the power of \(6\) and \(1\)); the radical contribution from the other terms is bounded, and \(\log(\text{height})\) in the radical deficit estimate is measured on the abc triple. More explicitly, the triple's log height is comparable to \(A_\pm2^a\); for \(A_\pm\ge P^{1/4}\) its third iterated logarithm is comparable to \(\log_3 P\), and the smaller \(A_\pm\) have total log height \(O(2^K P^{1/2})\) per menu with \(a\le K\). Choose \(2^K\asymp\log_3 P\) and use Brun–Titchmarsh for the remaining \(a>K\). This gives
+\[
+ O\left(\frac{P\log_4 P}{\log P\,\log_3 P}\right)
+\]
+common-Wieferich primes in \([P,2P]\) which ever give a square hit at a phase \(k\ge a\) satisfying \((2^k)^2\equiv1\bmod d\). This is a density-zero result for the specified phases, not a count of unrestricted common-Wieferich square hits.
+
+Finally let \(w=v_p(2^{p-1}-1)\) and \(w'=v_p(3^{p-1}-1)\). A hit has matching \(p\)-parts of the orders of \(2\) and \(b\), since \(p\nmid 2^k\). By LTE these parts are \(p^{\max(0,e-w)}\) and \(p^{\max(0,e-w')}\). Thus if \(w\ne w'\) no hit exceeds depth \(\min(w,w')\). If equal, and a phase at depth \(e>w\) exists in the range \(k\ge a\), it forms a single class of period
+\[
+ \operatorname{ord}_{p^{e-w}d}(2)=
+ p^{\max(0,e-2w)}\operatorname{lcm}(t,\operatorname{ord}_d 2).
+\]
+Indeed a hit fixes the discrete logarithm of \(b\) with respect to the odd projection of \(2\) modulo \(p^{e-w}d\). The depth classes above \(w\) have flat period through \(2w\), so the initial class can disappear before \(2w\); beyond \(2w\) the order in the wild component multiplies by \(p\) at each step, and each surviving class lifts uniquely as a class modulo a period multiplied by \(p\). This exact lift description does not imply any bound on the first physical hit.
