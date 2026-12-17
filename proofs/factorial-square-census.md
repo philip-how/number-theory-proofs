@@ -46,3 +46,24 @@ From [the source directory](../code/factorial-square-census):
     sha256sum -c SHA256SUMS
 
 The scalar full scanner does not require SIMD or OpenMP. On AVX-512, the floating-point step estimates only the quotient; for \(p\le10^8\) IEEE binary64 rounding keeps its absolute error below one. The estimated integer quotient differs by at most one, so the signed tentative remainder lies in \([-p^2,2p^2)\), well inside 64-bit range. Wraparound integer arithmetic therefore recovers that tentative remainder exactly, and one correction recovers the true residue. The audit flag periodically compares the native path with the scalar modular step. Do not compile with unsafe floating-point reassociation. The canonical scanner is a GMP implementation of the [accumulating remainder tree](https://epubs.siam.org/doi/full/10.1137/25M1803139), assembling products of factorial gaps and prime-square moduli so that a prefix residue descends to each target leaf. It requires a 64-bit unsigned-long build. The provided metadata records measured runs and verification details.
+
+## Extended bounds
+
+The [full-index extension through \(p=7{,}000{,}000\)](../code/factorial-square-census/allpairs7m.txt) covered \(476{,}648\) primes and \(1{,}607{,}060{,}471{,}875\) exact updates in the same domain \(2\le n<p,\ 1\le c\le20\). It adds one hit to the independently repeated five-million baseline:
+\[
+ (n,p,c)=(1{,}112{,}734,\ 6{,}075{,}071,\ 7).
+\]
+Thus the full extended certificate has 49 triples (36 with squarefree \(c\)), still with exactly the same seven \(c=1\) witnesses. The new hit was checked separately modulo \(p^3\); its depth is exactly two. Every extended-certificate line was checked by the independent verifier.
+
+The [canonical extension through \(p=300{,}000{,}000\)](../code/factorial-square-census/canonical300m.txt) tested \(16{,}252{,}323\) primes \(p\ge5\) and produced the same 12 lines as the independently repeated hundred-million run. It uses the memory-reduced variant `canonical_art_reduced.c`, which retains the left-gap product reduced modulo the right child's modulus. This changes storage and multiplication costs, not the prefix residues. No additional arbitrary-index search is implied by the canonical extension.
+
+To reproduce the two extensions with the same exact scopes:
+
+    ./scan_native 2 7000000 4 1 | sort -k1,1n -k2,2n -k3,3n > extended.txt
+    cmp extended.txt allpairs7m.txt
+    python3 verify.py extended.txt 7000000
+    cc -std=c11 -O3 canonical_art_reduced.c -lgmp -o canonical_reduced
+    ./canonical_reduced 300000000 > canonical-extended.txt
+    cmp canonical-extended.txt canonical300m.txt
+    python3 verify_canonical.py canonical-extended.txt 300000000
+    sha256sum -c SHA256SUMS_EXTENSION
