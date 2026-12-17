@@ -145,3 +145,26 @@ annihilate the three valuation vectors. The corresponding product of the norm-on
 ### Uniformity for odd bases coprime to the shift
 
 The stronger bound (1) for odd \(b\) coprime to \(c\) is in fact uniform in \(b\). Write \(b=B^g\), with \(g\) the greatest common divisor of the exponents of its prime factors. The primitive valuation direction \((v_q B)_{q\mid B}\) has weighted length \(\sum_{q\mid B}v_q(B)\log q=\log B\); in that coordinate the actual valuation vector has scalar \(gn\). Use the norm-one \(S\)-unit group with valuations restricted to this single direction. A generator of a principal power of the corresponding split-ideal product, divided by its conjugate, again bounds the lattice step by the order of one ideal class. In the real case the log lattice has covolume \(O(tR_K\log B)\) and element length \(O_c(gn\log B)\); in the imaginary case the scalar step \(a\le t\) gives generator height \(a\log B/2\). The same normalized two-logarithm arguments give \(gn\ll_c tR_K\) or \(gn\ll_c t\), respectively, with no dependence on the number or sizes of primes in \(B\). This actually puts \(gn\) in place of \(n\) in (1). The degenerate positive kernel case is treated uniformly by \((y-w)(y+w)=b^n\): at most one of these factors can be divisible by any prime of \(b\), because \((b,c)=1\); if both are nontrivial they are coprime up to the fixed factor \(2w\), and their product is a perfect \(n\)-th power with coprime factors after removing that fixed part. Since \(b\) is odd and coprime to \(w\), the factors are odd and coprime, so each is an \(n\)-th power. The fixed difference \(2w\) then bounds \(n\).
+
+
+## A double-logarithmic loss outside a power-small exceptional set
+
+For fixed \(c\ne0\) and fixed prime \(q\) (also fixed odd \(b\) coprime to \(c\) in place of \(q\)), for every \(\epsilon>0\) all but \(O_{q,c,\epsilon}(X^\epsilon)\) exponents \(n\in[X,2X]\) satisfy
+\[
+ D_n\gg_{q,c,\epsilon}\frac{n^2}{(\log\log(3n))^2},
+ \qquad D_n=\operatorname{sf}(q^n+c).
+\]
+For these exponents every square divisor \(d^2\mid q^n+c\) has \(d\ll_{q,c,\epsilon}q^{n/2}\log\log(3n)/n\). This is an unconditional near-root result.
+
+Only \(D_n\le X^2\) need testing. The associated quadratic field discriminant then has absolute value at most a fixed multiple \(Q\) of \(X^2\). By [Granville and Soundararajan, Proposition 2.2](https://arxiv.org/pdf/math/0206031), for every fixed large \(A\) all but \(Q^{2/A+o(1)}\) primitive characters of conductor at most \(Q\) have \(L(1,\chi)\) given, up to bounded relative error, by their Euler product through \((\log Q)^A\). Mertens' product bounds the latter by \(O_A(\log\log Q)\). For a fixed base and shift each field can occur only a bounded number of times by the kernel multiplicity proved above: the fixed signed squarefree part of the shift and the normalized kernel determine one another given the field. If the base divides the shift, first perform the fixed prime-power stripping as above. Thus the exceptional field set covers only \(O_{q,c,\epsilon}(X^\epsilon)\) exponents when \(A\) is sufficiently large. On the others use \(n\,2^{\omega(D_n)}\ll_c\sqrt{D_n}L(1,\chi_K)\), established before the trivial class-number bound. The identical double-logarithmic bound follows pointwise under Dirichlet GRH by Littlewood's \(L(1,\chi)\) estimate, also recalled in the same source.
+
+## Denser parity support on many actual rows
+
+For \(c\in\{-1,1\}\), any fixed \(0<\rho<1\), and some \(b_\rho>0\), at least \(\gg_\rho X^{1-\rho}\) exponents \(n\in[X,2X]\) satisfy
+\[
+ \operatorname{sf}(2^n+c)\ge
+   X^2\exp\!\left(b_\rho\frac{\log X}{\log\log X}\right).
+\]
+This is unconditional. For any fixed positive \(c\) the identical conclusion uses the independently checked Dedekind ERH input cited in [the exact-valuation result](shifted-powers-many-prescribed-valuation-primes.md).
+
+Indeed impose valuation one at \(k\gg_\rho\log X/\log\log X\) distinct primes by the compatibility and progression construction in that note, with progression modulus at most \(X^\rho\). For \(c=-1\) every ordinary prime is eligible, since the target first residue is 1. For \(c=1\), eligible primes include the ordinary primes at which the order of 2 is even. The [base-2 ordinary lower density at least \(0.3346\)](non-wieferich-density-asymmetric.md) and the [even-order density \(17/24\)](https://arxiv.org/pdf/2003.00782#page=16) force positive lower density for their intersection (only a bound greater than \(7/24\) is needed; the established \(33.46\%\) is not required to be strict). Each prescribed prime belongs to \(D_n\), hence \(\omega(D_n)\ge k\). If \(D_n>X^3\), the stated bound already holds. Otherwise the pointwise genus-refined bound (1) gives \(D_n\gg_\rho X^2 4^k/(\log X)^2\), which suffices after decreasing \(b_\rho\). These bounds exclude a near-root band on actual rows, but do not exclude intermediate square divisors.
