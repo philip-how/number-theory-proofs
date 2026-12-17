@@ -40,3 +40,9 @@ Summing \(v_p(R)\log p\le\log|R|\) over primes \(p\ge P_0\), and then summing ov
 For each packet and each candidate prime, list its hit rows in increasing order. Charge the first two hits and any later hit for which either of the previous two gaps exceeds \(D\) to a block budget \(O(1+L/D)\): there are at most \(L/D\) large gaps and a gap can be charged at most twice. Every remaining hit terminates a short triple, counted globally in §1 irrespective of the choices of bands. There are \(O(X/L)\) blocks and each has at most \(B\) candidates, giving (1).
 
 This is distinct from a theorem controlling generic isolated prime divisors. An unrestricted single row could still have a square owner outside its assigned candidate set.
+
+## Consecutive clean runs
+
+Suppose \(1\le B=o(X^{1/4})\), and the block length is at least \(D=\lceil (XB)^{1/5}\rceil\). By (1), the number of rows hit by a candidate prime is \(O((XB)^{4/5})\), uniformly for the independently chosen menus, since \(\log(2D)/\log P_0=O(1)\). Mark the block boundaries too if the run is to use one single menu. This costs \(O(X/L)=O((XB)^{4/5})\) further rows. The longest clean run therefore contains \(\gg X^{1/5}B^{-4/5}\) consecutive rows. Also, for an integer \(r=o(X^{1/5}B^{-4/5})\), all but \(o(X)\) starting rows begin a clean \(r\)-run; each hit or marked boundary can obstruct at most \(r\) starts.
+
+For example, one arbitrary prime interval of length \(X^\alpha\) per block, \(0<\alpha<1/4\), has \(B\ll X^\alpha/\log X\) by the uniform interval sieve. It gives a clean run of length \(\gg_\alpha X^{(1-4\alpha)/5}(\log X)^{4/5}\). The runs avoid the listed divisors in both signs; they do not control unlisted primes.
