@@ -87,3 +87,46 @@ For \(d\ge3\) or \(d=2,\sigma>1/2\) use negative remainder. Then \(\rho^q\ll B^{
 For \(d=2,\ 1/3<\sigma\le1/2\) suppose \(n\le(4\sigma-1-\varepsilon)k^2/\log_2\rho\) and start with the ordinary remainder \(r\). If \(r\ge(1-2\sigma+\varepsilon/3)k\), take the negative remainder \(s=k-r\). The second term in (2) is then \(O(k B^{-\varepsilon/3})\), and the first has power slack as well. Otherwise take the positive remainder, where \(q\log_2\rho+r\le(2\sigma-2\varepsilon/3)k\), giving the needed bounds again. This includes \(\sigma=1/2\), where \(4\sigma-1=2\sigma\).
 
 This argument does not clear the gap between the signed remainder ranges for degree two at smaller \(\sigma\), nor does it handle primes without an appropriate block relation.
+
+## Higher depths when the polynomial value itself is prime
+
+For every fixed integer \(e\ge2\), if \(p=P(B)\) itself is prime then there is no \(p^e\)-hit on a nonzero row
+\[
+ 1\le n\le(e-\varepsilon)\frac{k^2}{\log_2\rho}
+\]
+for sufficiently large \(k\). This holds for the same general polynomial, including equal-modulus and repeated roots.
+
+Use the earlier notation \(F=wT^q+c u\) and \(Z=T-B\), but start with the remainder \(V_0\) of \(F\) modulo \(P^e\). Fix a small \(\tau>0\) with \(3\tau<\varepsilon\): if the ordinary remainder \(r\) is at least \(\tau k\), use negative remainder, giving \(u\le B^{1-\tau}\), \(w=1\); otherwise use positive remainder, giving \(w\le B^\tau\), \(u=1\). For \(q=0\) there is no hit by size; hence assume \(q\ge1\). The companion-matrix bound for \(P^e\) shows that the coefficients of \(V_0\) are \(O(B^{e-\delta})\) for a fixed \(\delta>0\) slightly smaller than \(\tau\). Since \(p^e\mid V_0(B)\), put
+\[
+ U_0(T)=\frac{V_0(T)-[V_0(B)/p^e]P(T)^e}{T-B}.
+\]
+This is integral. Because \(\deg V_0<de\) and \(p\asymp B^d\), the subtracted multiplier is \(O(B^{e-\delta-1})\), and upward coefficient division by \(T-B\) gives the same bound on the coefficients of \(U_0\).
+
+Put \(\Theta=T\,d/dT-q\), and \((q)_j=q(q+1)\cdots(q+j-1)\). Inductively for \(1\le j\le e-1\), one has the congruence in the rational polynomial ring
+\[
+ Z[-(\Theta-j+1)U_{j-1}]
+ \equiv jT U_{j-1}+(q)_j c u\pmod {P^{e-j}}. \tag{5}
+\]
+To start, \(Z U_0\equiv F\bmod P^e\); applying \(\Theta\) lowers the modulus exponent by at most one, and \(\Theta F=-q c u\). For the step, let \(V_j\) be the remainder of the right side of (5) modulo \(P^{e-j}\). Evaluating the integral congruence at \(B\) shows \(p^{e-j}\mid V_j(B)\). Define
+\[
+ U_j(T)=\frac{V_j(T)-[V_j(B)/p^{e-j}]P(T)^{e-j}}{Z}.
+\]
+Since \(Z\) is invertible modulo \(P^{e-j}\) over \(\mathbb Q\), (5) gives \(U_j\equiv-(\Theta-j+1)U_{j-1}\) there. Apply \(\Theta-j\) to \(ZU_j\equiv jT U_{j-1}+(q)_j c u\), lowering the modulus exponent by one. The product rule makes the differentiated right side congruent to \(-jT U_j-(q)_{j+1}c u\), giving (5) at \(j+1\). The divisibility at \(B\) uses integral polynomials: a monic \(P^{e-j}\) dividing the integral difference over \(\mathbb Q[T]\) also divides it over \(\mathbb Z[T]\).
+
+At each step the degrees involved are bounded in terms of \(P,e\). Taking a remainder modulo the fixed \(P^{e-j}\) costs only a fixed factor in coefficient size. If the coefficients of \(V_j\) are bounded by \(H\), its exact value \(V_j(B)/p^{e-j}\) is \(O(H/B)\), and coefficient division gives \(U_j=O(H/B)\) coefficientwise. The added terms \((q)_jc u\) are \(O(B^{1-\delta})\) with our choice of remainder after reducing \(\delta\) if necessary. By induction the coefficients of \(U_j\) are \(O(B^{e-j-1-\delta})\), so the integral \(U_{e-1}\) is zero.
+
+Evaluate the recurrence at a root \(\lambda\). Then \(Z(\lambda)U_j(\lambda)=j\lambda U_{j-1}(\lambda)+(q)_j c u\). Multiplying by \(Z(\lambda)^j/j!\) and summing the resulting recurrence gives, for \(m=e-1\),
+\[
+ w\lambda^{q+m}
+   =-c u\sum_{j=0}^{m}\binom{q+j-1}{j}\lambda^{m-j}(\lambda-B)^j. \tag{6}
+\]
+Here the \(j=0\) term includes the \(c u\) contribution of \(Z U_0\). Write \(b_j=\binom{q+j-1}{j}\), \(R_i=b_{m-i}/b_m\) with \(R_i=0\) for \(i>m\), and \(x=\lambda/B\). The sum in (6), divided by \(b_m(-B)^m\), is
+\[
+ 1-Ax+D x^2+O_{P,e}(B^{-3}),\qquad
+ A=m+R_1,\quad D=\binom m2+(m-1)R_1+R_2 .
+\]
+The bounds \(0\le R_2\le R_1\le1\) are uniform for all integers \(q\ge1\). If \(\Re\lambda\ne0\), the squared modulus differs from one at order \(1/B\), since \(A\ge m\). If \(\lambda\) is purely imaginary, it differs at order \(1/B^2\), because
+\[
+ A^2-2D=m+2R_1+R_1^2-2R_2\ge m>0 .
+\]
+Thus the normalized modulus is \(1+O(1/B)\) but never exactly one for sufficiently large \(B\). Taking logarithms in (6) at a maximum-modulus root gives a nonzero form in \(\log \rho,\log 2,\log(|c|b_m)\), of size \(O(1/B)\), with the only varying height \(O_e(\log k)\) because \(q=O(k)\). Matveev gives the same contradiction as at depth two. For \(e=2\), the conclusion agrees with the square bound for \(p=P(B)\).
