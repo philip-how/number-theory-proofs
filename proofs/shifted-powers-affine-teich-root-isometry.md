@@ -48,3 +48,11 @@ This follows because the expression is three times the logarithm of \((3/2^n)^{p
 ## What the affine comparison model does not preserve
 
 Combine the exact neighborhoods with the [global tame matching](shifted-powers-canonical-phase-rank-matching.md). For any finite batch of selected rows with distinct designated primes above \(3n\), one can pick a single integer \(A\) by CRT so that \(A^n+\sigma(A+1)\) has any prescribed exact positive valuation at its assigned prime, all while preserving \(A\equiv2\bmod p\) at those primes. At each prime choose a point at the prescribed exact distance from \(R_{n,\sigma}\). This recovers the earlier affine comparison with arbitrary exact depth, without requiring a nondegenerate first Teichmüller digit. But prescribing depth above \(L\) fixes the lifted intrinsic depths at \(L\) (here \(p>n\)), so it generally changes genuine higher-depth data. In particular it cannot be used to plant squares for the fixed integer base \(2\).
+
+## Actual singleton exclusion in a transformed low-order range
+
+Set \(R=(27/4)^2\). If \(p^2\mid4^n-9\), then \(R\equiv4^{\,3n-2}\bmod p^2\). In particular, if \(d_p=\operatorname{ord}_p(4)\), then
+\[
+           \operatorname{ord}_p(R)=d_p/\gcd(d_p,3n-2).
+\]
+For \(X\le n<2X\), restrict to \(p>2X\) with \(\operatorname{ord}_{p^2}(4)>2X\), and suppose the displayed transformed order is at most \(D\). Every such \(p\) divides the product of the cleared numerators of \(R^j-1\) for \(1\le j\le D\), a nonzero integer of logarithmic size \(O(D^2)\). There are therefore \(O(D^2/\log X)\) candidate primes. Their lifted periods allow at most one contact per prime across both signs in the block. Thus this actual singleton range affects \(o(X)\) integer rows for \(D=o(\sqrt{X\log X})\), and \(o(X/\log X)\) prime rows for \(D=o(\sqrt X)\). Ordinary primes above \(2X\) automatically meet the lifted-period condition. The screen can allow an arbitrarily high original lifted order; it restricts the rank after the affine transformation, not the generic singleton.
