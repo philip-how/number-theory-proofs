@@ -133,3 +133,21 @@ If one additionally assumes the usual qualitative abc inequality, this particula
  \frac{W_{s,\beta}(Y)\log\log Y}{\log Y}\longrightarrow+\infty
 \]
 where \(W_{s,\beta}\) counts the indicated Wieferich primes at most \(Y\). Indeed abc applied to \(2^{2^s r}+1\) gives \(p=\exp(o(r))\) uniformly over actual square divisors \(p^2\); a square factor lowers the radical by at least \(p\). For each fixed \(\varepsilon>0\), count the cleaned prime \(r\) up to \((\log Y)/\varepsilon\) and then let \(\varepsilon\) tend to zero. These are necessary consequences of eventual failure, not upper bounds or squarefree-infinitude theorems.
+
+## Counting possible primes rather than exponent rows
+
+Under Dedekind GRH for the same explicit cyclotomic–Kummer family, the number of primes \(p\le Y\) such that the odd part of \(\operatorname{ord}_p(2)\) is prime is \(O(Y/\log^2Y)\). This extends the prime-order count in [Murata–Pomerance, Theorem 4](https://math.dartmouth.edu/~carlp/PDF/murata4.pdf) to the union of all dyadic colors.
+
+Write \(\operatorname{ord}_p(2)=2^u r\) with \(r\) odd prime. First discard \(p\) with \(2^{v_2(p-1)}>(\log Y)^3\), which cost \(O(Y/\log^4Y)\) by Brun–Titchmarsh in the progression modulo the least power of two above the threshold. For \(r\le Y^{1/5}\), the remaining primes all divide one of \(2^{2^u r}-1\), and the logarithm of their product over these \(r\) and \(2^u\ll(\log Y)^3\) is \(O(Y^{2/5}(\log Y)^3)\); this already bounds their number. Now assume \(r>Y^{1/5}\). If an odd prime \(j\) with \(\log Y<j\le Y^{1/5}\) divides \(p-1\), then \(j\) divides the residual index and \(p\) splits in \(K(j,j)\). Its degree is \(j(j-1)\). Summing the split-prime estimates gives
+\[
+ O\!\left(\frac{Y}{\log Y}\sum_{j>\log Y}\frac1{j(j-1)}
+        +Y^{7/10}\log^2Y\right)=O(Y/\log^2Y).
+\]
+
+For the other primes, let \(m\) be the full \(\log Y\)-smooth part of \(p-1\), and \(m_o\) its odd part. The complementary factor \((p-1)/m\) has no prime divisor at most \(Y^{1/5}\). Also \(m_o\) divides the index. If \(m\le Y^{1/5}\), sieve this complementary factor through \(z=Y^{1/10}\), counting splitting in \(K(md,m_o)\) for the odd squarefree sieve moduli \(d\). Since \(m_o\) is odd, the degree is \(m_o\phi(md)\) and the local \(g(d)\) is exactly of the type above. The Selberg bound at fixed \(m\) has main term \(O(Y/(m_o\phi(m)\log^2Y))\) and error \(O(Y^{7/10}\log^2Y)\); summing gives the claim because \(\sum_m1/(m_o\phi(m))\) converges. For larger smooth \(m\), use \(O(Y/m)\) integers in the progression and the Rankin bound
+\[
+ \sum_{\substack{m>Y^{1/5}\\P^+(m)\le\log Y}}\frac1m
+ \le Y^{-1/10}\prod_{\ell\le\log Y}(1-\ell^{-1/2})^{-1}
+ =Y^{-1/10+o(1)}.
+\]
+This completes the estimate. In particular the reciprocal sum of the **primes \(p\)** in this union is finite. It is not a reciprocal sum over the prime ranks \(r\) and does not handle the outstanding Wieferich branch.
