@@ -79,26 +79,31 @@ At \(j=4bA\), necessarily \(t=-a>0\). Put \(X=|u|^3|L^2-27M^2|/(2|v|^3)\), and c
 \]
 Consequently \(4bX+\gamma t+\sqrt{8bt}|L|\) and \(4bX-\gamma t+\sqrt{216bt}|M|\) have equal norms \(\gamma^2 t^2-16b^2\). This common norm is nonzero: if it vanished, \(tL^2\) and \(27tM^2\) would be \(2b(X+1)^2\) and \(2b(X-1)^2\) in some order, whose ratio cannot be 27 times a nonzero rational square. Fixed denominators can be cleared in both generators. A split field again gives a polynomial height bound by factoring the norm and noting \(X^2+1\ge p/H\). Otherwise the fields are distinct, since the radicands have ratio 27, and the quotient differs from 1 by a nonzero \(O_{c,s}(t/(bX))\). With \(H\le\log p\) one has \(\log X\asymp\log p\). Both discriminants are \(O_{c,s}(bt)\), so the same balancing and Matveev estimate gives the first claimed bound, or \(\log p\ll_{c,s}H^{3/2}(\log(2H))^3\log\log(3p)\) when \(b=1\). Rearrangement proves the second estimate.
 
-## Polynomial phase barriers at fixed denominator
+## Polynomial phase barriers in fixed-ratio branches
 
-Fix the denominator \(b\) of the rational phase. For any \(\eta>0\), all sufficiently large even-sixth witnesses in a branch \(0\le j<4bA\) satisfy
+At an even-sixth witness in a fixed interior ratio \(j/b=\lambda\in(0,4A)\), for every \(\eta>0\) one has \(H>p^{1/4-\eta}\) for all sufficiently large \(p\). If \(b\) is fixed as well, the exponent improves to \(1/3-\eta\). The endpoint \(j=0\) already gives \(H\gg\sqrt p\). At \(j=4bA\), the reduced denominator is a square dividing \(v^6\), and the positive numerator \(t=-a\) has no prime factor \(3\bmod4\). For each fixed squarefree kernel of \(t\), the top branch satisfies \(t>p^{1/5-\eta}\) for sufficiently large \(p\). The cutoffs using the Subspace Theorem are not asserted effective or uniform in the fixed ratios or squareclasses.
+
+For the interior, put \(P=bp,\ \kappa_0=16A-4\lambda,\ W=b|LM|,\ Y=b|L^2-27M^2|\). On \((P,a,W,Y)\) write
 \[
- |a|>p^{1/5-\eta}.
+ f=2\lambda P+aB-\sqrt{108\lambda A}\,W,\qquad
+ g=\kappa_0P-2aB-\sqrt{\kappa_0 A}\,Y .
 \]
-At the upper endpoint \(j=4bA\), the phase is negative. For \(b=1\), the positive integer \(t=-a\) has no prime factor \(3\bmod4\), and for every fixed squarefree kernel \(D\) of \(t\) one has \(t>p^{1/9-\eta}\) for all sufficiently large such witnesses. The cutoff is not asserted effective in the cases using the Subspace Theorem, or uniform in \(D\).
-
-To prove the first assertion fix \(j\), which lies in the finitely many indicated branches whenever \(|a|\le p^{1/5-\eta}\). The split case \(j=0\) is immediate from its norm equation. For \(0<j<4bA\), write \(W=|LM|\), \(Y=|L^2-27M^2|\), and \(\kappa=16bA-4j\). The four independent linear forms on \((p,a,W,Y)\)
+The two quadratic identities give the respective norms \(B^2a^2-4\lambda b^2B\) and \(4B^2a^2+4\kappa_0 b^2B\), with \(f,g\) the small factors. A split norm already gives \(H^2\gg P\). Otherwise, for \(H=o(P)\),
 \[
- 2jp+aB-\sqrt{108jbA}\,W,\quad
- \kappa p-2aB-\sqrt{\kappa bA}\,Y,\quad p,\quad a
+ f=\frac{B^2a^2-4\lambda b^2B}{4\lambda P}+O(H^3/P^2),\qquad
+ g=\frac{4B^2a^2+4\kappa_0 b^2B}{2\kappa_0P}+O(H^3/P^2).
 \]
-have product in absolute value \(O((1+|a|)^5/p)\), by the two norms. The integer phase numerator \(a=0\) is already excluded for large \(p\) by the fixed phase theorem, and split radicands give \(|a|\gg\sqrt p\) by the same norm argument. For the remaining cases the [Subspace Theorem](https://link.springer.com/book/10.1007/978-3-540-38645-2), applied to these fixed forms and integral vectors of height \(\asymp p\), places any putative infinite sequence with \(|a|\le p^{1/5-\eta}\) in finitely many proper rational subspaces.
-
-If the two real quadratic fields are distinct, divide a nonzero rational relation by \(p\) along a subsequence in one subspace. The leading slopes of \(W\) and \(Y\) belong to the two fields respectively and are irrational; together with 1 they are linearly independent over \(\mathbb Q\). The relation must therefore be supported on \(a\), which is nonzero. In the same-field case the two leading slopes have rational ratio. Choose nonzero integers \(m_1,m_2\) of opposite signs cancelling them in \(m_1 W+m_2 Y\). The expansions yield \(m_1W+m_2Y=\xi a+O((1+a^2)/p)\), with \(\xi\) a nonzero quadratic irrational: the slopes of \(a\) in the two expansions are \(B/\sqrt{108jbA}\) and \(-2B/\sqrt{\kappa bA}\). The elementary quadratic irrational approximation bound \(\|a\xi\|\gg 1/|a|\) thus gives \(|a|\gg p^{1/3}\). This proves the claim in all interior branches.
-
-For the upper endpoint with \(b=1\), the quantity \(X\) in the previous section is an integer: \(X\) is rational with \(X^2=tp-1\in\mathbb Z\). The identity \(X^2+1=tp\) immediately excludes a prime \(3\bmod4\) dividing \(t\). Fix \(D\) and write \(t=Dq^2\), \(U=q|L|\), \(V=q|M|\), fixing the sign of \(\gamma\) on a subsequence if needed. On the integral vector \((X,t,U,V)\) use the independent forms
+The form \(8\lambda f-\kappa_0 g\) cancels the \(a^2/P\) term, and \(2f+g\) cancels the \(b^2/P\) term. The product of these two forms with \(P\) and \(a\) has absolute value
 \[
- X+\gamma t/4-\sqrt{D/2}\,U,\qquad
- X-\gamma t/4-\sqrt{27D/2}\,V,\qquad X,\qquad t.
+ O\left(\frac{b|a|^3}{p}+\frac{H^6}{b^2p^2}+\frac{H^7}{b^3p^3}\right).
 \]
-Their product has size \(O(t^5/X)\), by the same two completed norms. If \(t\le p^{1/9-\eta}\), then \(X\asymp\sqrt{tp}\), \(t^5/X\ll p^{-9\eta/2}\), and the vector has height \(\asymp X\). For nonsplit radicals the Subspace Theorem applies, with the two quadratic fields distinct since their radicands have ratio 27. Dividing a fixed exceptional rational relation by \(X\) gives coefficients zero on \(X,U,V\) from independence of \(1,\sqrt{2/D},\sqrt{2/(27D)}\), leaving the impossible relation \(t=0\). If either radical is split, its completed norm gives \(X\ll_{c,s,D} t^2\), hence \(t\gg_{c,s,D}p^{1/3}\). This proves the squareclass-specific endpoint barrier. A phase with a changing squareclass is not covered by this last polynomial bound.
+If \(H\le p^{1/4-\eta}\), or \(H\le p^{1/3-\eta}\) with fixed \(b\), the product is bounded by a strictly negative power of the vector height \(\asymp P\). The four forms are independent. The [Subspace Theorem](https://link.springer.com/book/10.1007/978-3-540-38645-2) puts these vectors into finitely many proper rational subspaces. When the two quadratic fields are distinct, divide a fixed exceptional relation by \(P\). The leading slopes of \(W/P\) and \(Y/P\) are fixed irrational elements of the two distinct fields; with 1 they are linearly independent over \(\mathbb Q\). The relation would then force \(a=0\), already ruled out for large \(p\) (the reduced representative of zero has \(b=1\)). If the fields coincide, take a fixed integer combination of \(W,Y\) cancelling their leading slopes. Their next coefficients, \(B/\sqrt{108\lambda A}\) and \(-2B/\sqrt{\kappa_0 A}\), have opposite signs. The combination therefore differs from \(\xi a\), for a nonzero quadratic irrational \(\xi\), by \(O(H^2/P)\). The elementary inequality \(\|a\xi\|\gg1/|a|\) gives \(H^3\gg P\). This also suffices.
+
+For the top branch, use \(X\) and \(\gamma\) from the previous section. Since \(Y_0=L^2-27M^2\) is even, the reduced denominator \(d>0\) of \(X=|u|^3|Y_0|/(2|v|^3)\) divides \(|v|^3\). If \(X=w/d\) in lowest terms, then \(X^2+1\) has reduced denominator \(d^2\). Since \(X^2+1=tp/b\), \(p\nmid b\), and \((t,b)=1\), this proves \(b=d^2\) and \(w^2+d^2=tp\). A prime \(3\bmod4\) dividing \(t\) would divide both \(w\) and \(d\), impossible.
+
+Fix the squarefree kernel \(D\) of \(t\). Since \(b\) is a square, write \(bt=Dq^2\) and use \(U=q|L|,\ V=q|M|\), \(Q=bX\in\mathbb Z\). Pass to a fixed choice of \(b,\gamma\) if an infinite sequence is alleged. The linear forms
+\[
+ f_0=4Q+\gamma t-\sqrt{8D}\,U,\qquad
+ g_0=4Q-\gamma t-\sqrt{216D}\,V
+\]
+have equal norm \(C=\gamma^2t^2-16b^2\ne0\). Both small forms are \(O(t^2/Q)\), and their conjugate denominators are \(8Q+2\gamma t-f_0\) and \(8Q-2\gamma t-g_0\). Their difference is \(O(t)\) in the range of interest, so \(f_0-g_0=O(t^3/Q^2)\). The four independent forms \(f_0,f_0-g_0,Q,t\) now have product \(O(t^6/Q^2)=O(t^5/p)\). If \(t\le p^{1/5-\eta}\), apply the Subspace Theorem to \((Q,t,U,V)\) of height \(\asymp Q\). The two nonsplit fields are distinct, since the radicands have ratio 27. The leading slopes of \(U/Q,V/Q\) belong to the respective distinct fields, and the same rational-relation argument forces \(t=0\), impossible. A split radicand instead gives \(Q\ll t^2\), hence \(t\gg p^{1/3}\). This proves the final claim without asserting anything about moving endpoint squareclasses.
