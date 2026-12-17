@@ -11,7 +11,7 @@ Write \(\operatorname{sf}(N)\) for the squarefree integer \(D>0\) such that \(N=
  \operatorname{sf}(2^{2m}+1)\gg
  4^{\omega(D)}\frac{m^4}{(\log(2m))^2}.
 \]
-The corresponding imaginary-minus argument gives \(D\gg4^{\omega(D)}n^2/(\log(2n))^2\). The implied constants are absolute. The imaginary class-number divisibility with its exception was proved by [J. H. E. Cohn](https://doi.org/10.2307/2699583); the 2-adic trace argument below gives a self-contained proof via the identified ideal. The real even-plus result is the separate statement here.
+The corresponding imaginary-minus argument gives \(D\gg4^{\omega(D)}n^2/(\log(2n))^2\). The implied constants are absolute. The imaginary class-number divisibility with its exception was proved by [J. H. E. Cohn](https://doi.org/10.1090/S0002-9939-01-06255-4); the 2-adic trace argument below gives a self-contained proof via the identified ideal. The [existing real even-plus proof](dyadic-class-order-certificates.md) uses trace recurrences and Pythagorean triples. This note gives a shorter alternative based on 2-adic traces and balancing the two real embeddings.
 
 ## Common 2-adic step
 
