@@ -69,3 +69,55 @@ Consequently there is a positive lower relative proportion of prime rows in this
 - on the branch with a prime divisor \(\ell>p^{1/4}\) of \(h\), \(U=o(X^{8/3}/(\log X)^4)\) under the strong assumption.
 
 Each little-o cutoff denotes any prescribed upper bound of that order. The restricted-branch conclusions concern only primes in their stated index range. Neither the full \(p\)-range nor the common-Wieferich squares are excluded. The improvement is in the tame candidate pool, not a distribution result about the actual wild lift labels.
+
+
+## An explicit \(3/2\) constant for the fixed \(+3\) target
+
+Under the strong uniform GRH/PCC assumption of this note, at least \(4\%\) in lower relative density of all prime exponents \(n\) have no ordinary square divisor from primes with \(p\operatorname{ord}_p(2)\le(3/2)n^2\) in \(2^n+3\). No fixed progression is needed. This explicit constant is proved only for the \(+3\) target.
+
+Set \(s=-3\), \(d=\operatorname{ord}_p(2)\), and use the exact index \(h=(p-1)/d\) on actual support \(s\in\langle2\rangle\). First bound the density \(\mu_h\) of allowable supporting primes with this exact index and an odd exponent owner.
+
+For odd \(h\), exact index forces \(2\) to be a quadratic nonresidue, so \(s\) is too. If \(3\mid h\), splitting in \(K_h\) forces \(p\equiv1\bmod3\), so \(s\) is a square, and no prime qualifies. If \(3\nmid h\), the two quadratic tests cost a factor \(1/4\) on the splitting class of \(K_h\): all quadratic subfields of \(K_h\) are in \(\mathbb Q(\zeta_h)\), since the relative degree is odd, and none of \(\mathbb Q(\sqrt2)\), \(\mathbb Q(\sqrt{-3})\), \(\mathbb Q(\sqrt{-6})\), of respective conductors \(8,3,24\), lies in this cyclotomic field. The radical-degree argument above gives \(h^2\varphi(h)\) exactly for odd \(h\). Thus \(\mu_h\le 1/(4h^2\varphi(h))\) when \(h\) is odd and coprime to 3, and zero for the other odd \(h\).
+
+For even \(h\), put \(c(h)=1+\mathbf1_{8\mid h}+\mathbf1_{3\mid h}+\mathbf1_{24\mid h}\). The degree is \(h^2\varphi(h)/c(h)\): the only potential dependencies are at the half-exponents, where the radicals are precisely the three indicated quadratic radicals. If \(2h\mid p-1\), neither \(2\) nor \(s\) can be a \((2h)\)-th power: with a fixed primitive root modulo \(p\), the exponent for \(2\) is \(h\) times an odd integer by exact index, and that for \(s\) is an odd multiple of this exponent. Hence the admissible primes split in \(K_h\) but in neither
+\(\mathbb Q(\zeta_{2h},2^{1/(2h)},s^{1/h})\) nor \(\mathbb Q(\zeta_{2h},2^{1/h},s^{1/(2h)})\). Those fields have degree \(4h^2\varphi(h)/c(2h)\). To check the degree, the mixed radical exponents range modulo \(2h\) and \(h\); the only dependencies are again the three half-exponents by the rational-square argument, now tested in \(\mathbb Q(\zeta_{2h})\). Their compositum is \(K_{2h}\), of degree \(8h^2\varphi(h)/c(2h)\). Finite Chebotarev and subtraction therefore give
+\[
+ \mu_h\le \frac{c(h)-3c(2h)/8}{h^2\varphi(h)}\qquad (h\text{ even}).
+\]
+These are upper bounds, not assertions about the wild phases.
+
+Write \(\mathcal A=\sum_{h\ge1}\sqrt h\,\mu_h\), using the displayed upper bounds for \(\mu_h\). The sum to \(1000\) is at most \(0.577664591147\) by upward rounding as below. The tail is at most \((32/5)1000^{-5/4}<0.00114\), since the numerator is at most 4 and \(\varphi(h)\ge h^{3/4}/2\). For the latter elementary inequality, the prime-power ratio \(\varphi(\ell^a)/(\ell^a)^{3/4}\) increases with \(a\), is at least 1 at \(a=1,\ell\ge5\), and the product of its possible losses at 2 and 3 is \(2/6^{3/4}>1/2\). In particular \(\mathcal A<0.58\).
+
+For fixed \(h\), \(p d\le C X^2\) implies \(p\le\sqrt{C h}\,X+O(1)\). The contribution from all fixed \(h\) to the normalized candidate count is therefore at most \(\sqrt C\,\mathcal A\). To justify passage to all \(h\), restrict to \(T=p d>\sqrt X\) and \(h\ge H\). In each \(T\)-dyad the main-term sum from (3) is now \(O(\sqrt T/(H^{3/2}\log T))\) because \(P\gg\sqrt{H T}\). Summing \(T\le C X^2\) gives \(O(X/(H^{3/2}\log X))\); the error pool totals \(O(X^{3/4}(\log X)^{7/8})\). First take \(X\to\infty\), then \(H\to\infty\). Finite Chebotarev for the extra mixed and quadratic fields above does not require uniform PCC for those fields.
+
+For \(T>\sqrt X\), each candidate causes at most \(1+X/T\) owner rows \(n\le X\). The \(X/T\) part is negligible as before. For \(T\le\sqrt X\), a reduced owner class has asymptotic prime-row mass \(1/\varphi(pd)\); at fixed \(p\) it can be reduced only if \(\operatorname{ord}_p(s)=d\). A nonreduced class contributes at most one prime exponent per prime modulus, and the number of candidate primes in this low-period range is \(o(X/\log X)\). The large-prime tail for reduced classes is dominated uniformly by Brun–Titchmarsh and the convergent totient-reciprocal sum. An explicit upper bound for the local mass is \(0.246\). The finite sum over \(p\le10^6\) with equal orders, omitting \(p=11\) (where \(q_{11}(3)=0\) and the square class is not reduced), is at most \(0.215720230397\). This may include other inadmissible primes and is used only as an upper bound. For integer dyads \(P<p\le2P\), \(P\ge10^6\), split at \(d=P^{2/5}\). Below it, counting prime factors of \(\prod_{j\le P^{2/5}}(2^j-1)\) and using \(1/\varphi(pd)\le1/P\) gives \(0.35P^{-1/5}/\log P\). Above it, use \(\varphi(d)\ge d^{3/4}/2\) and \(\#\{p:P<p\le2P\}\le P\log4/\log P\) from \(\binom{2P}{P}\) to get \(2.78P^{-3/10}/\log P\). Their dyadic sum is \(<0.03\).
+
+The finite upward sums can be reproduced using integer arithmetic (here the sieve supplies the list of primes, exact \(\varphi\), and distinct prime factors):
+```python
+from math import isqrt
+B = 10**12
+def ceildiv(a,b):
+    return (a+b-1)//b
+def c(h):
+    return 1 + (h%8==0) + (h%3==0) + (h%24==0)
+def q8(h):
+    return (2 if h%3 else 0) if h%2 else 8*c(h)-3*c(2*h)
+A_up = sum(ceildiv(q8(h)*B*B, 8*h*phi[h]*isqrt(h*B*B))
+           for h in range(1,1001)) # 577664591147
+def ordp(a,p):
+    t=p-1
+    for ell in distinct_prime_factors(p-1):
+        while t%ell==0 and pow(a,t//ell,p)==1:
+            t//=ell
+    return t
+local_up = 0
+for p in primes_up_to_10_to_6:
+    if p <= 3 or p == 11:
+        continue
+    d = ordp(2,p)
+    if ordp(p-3,p) == d:
+        local_up += ceildiv(B, (p-1)*phi[d])
+# 215720230397
+```
+
+Finally take \(C=3/2\). The normalized loss from all ordinary primes with \(pd\le C X^2\) is at most \(\sqrt{3/2}\cdot0.58+0.246<0.957\) in limsup. Each retained \(n\le X\) also avoids every \(pd\le(3/2)n^2\), proving the claimed lower-density bound. Larger periods and all common Wieferich witnesses remain outside this result.
