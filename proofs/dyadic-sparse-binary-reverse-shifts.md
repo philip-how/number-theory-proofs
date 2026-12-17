@@ -2,6 +2,8 @@
 
 *AI-assisted proof note. These fixed-shift statements are about infinitely recurring prime-power divisors, the reverse direction from finding infinitely many squarefree terms. They do not cover arbitrary binary weight.*
 
+The [companion certificate](dyadic-binary-weight-eight-certificate.md) extends this conclusion to weights eight and nine.
+
 Every positive shift \(c\) with at most seven nonzero binary digits has an ordinary prime \(p\) for which every positive valuation \(v_p(2^n+c)=e\) recurs for infinitely many exponents \(n\). Nine fixed primes \(3,5,11,17,41,59,101,401,1451\) suffice through four digits. The length-four through length-seven cases use the finite modular certificates below. We first give transparent smaller tests for weight at most three and for the product shape \(2^u(1+2^A)(1+2^B)\), then certify the general four-digit case.
 
 For context, an odd prime is ordinary if \(2^{p-1}\not\equiv1\bmod p^2\). If \(-c\in\langle2\bmod p\rangle\) at such a prime, the order modulo \(p^e\) is \(\operatorname{ord}_p(2)p^{e-1}\), and the subgroup modulo \(p^e\) is the full preimage of its subgroup mod \(p\). Thus one exponent class satisfies \(p^e\mid2^n+c\), and exactly one of its \(p\) lifts satisfies the next power. The other lifts have the required exact valuation. Below, “passes at \(p\)” means this subgroup test. Multiplying \(c\) by \(2^u\) does not change it.
