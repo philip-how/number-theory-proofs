@@ -56,3 +56,53 @@ Under Dedekind GRH, the public [actual shifted-power high-index estimate](https:
 Indeed \(D\asymp U/P^E\), so the first GRH term is at most \(O(U^{1/(E+1)})\) since \(P\gg U^{1/(E+1)}\). For the error term take the minimum with the rank bound \(U^{3/2}P^{-3E/2}\), balancing at \(P=U^{10/(10E+6)}\). For \(d\asymp p\) the trivial estimate is also \(O(U^{1/(E+1)})\). Dyadic summation loses only logarithms. Transferring to prime or integer rows as before clears the actual ordinary powers from a growing lower order cutoff through \(X^{\min(E+1,(10E+6)/9)-\epsilon}\) for each fixed \(\epsilon>0\); for \(e=2\) this is \(X^{16/9-\epsilon}\). No generic high-order exclusion follows.
 
 The unconditional argument applies with either sign of 3, replacing the target −3 by 3 in the rank-two product for the negative shift. A union bound gives the growing-lower-cutoff conclusion simultaneously for both signs. The same reduced progression from the anchor proof works simultaneously: the negative-shift anchor is −5/2, and its compatible compressed period contains the order of 6 instead of that of −6. Both reciprocal tails tend to zero.
+
+## A refined conditional endpoint and the remaining index shape
+
+Assume Dedekind GRH in this section. Write \(k=(p-1)/d\) for the residual index. The [smoothed split-prime estimate](shifted-powers-smooth-residual-index-divisors.md#proof) gives
+\[
+ O\!\left(\frac{P}{h^2\varphi(h)\log P}+\sqrt P\right)
+ \tag{4}
+\]
+primes \(p\asymp P\) with \(h\mid k\) on the actual two-generator support. Indeed, such a prime splits in \(\mathbb Q(\zeta_h,2^{1/h},(\mp3)^{1/h})\). The implied constant is uniform for \(h\) in a fixed power range of \(P\), by the bounded logarithmic root-discriminant estimate in the cited argument.
+
+For \(T\asymp U\), \(p\asymp P\), the exact \(k\) lies in a constant-ratio interval around \(K=P^{E+1}/U\) (use the trivial bound when \(K\) is bounded). Summing (4) over the exact indices, and using \(\sum_{h\ge K}1/(h^2\varphi(h))\ll K^{-2}\), gives a main term \(O(U^2P^{-(2E+1)}/\log P)\) and a remaining term \(O(P^{E+3/2}/U)\). The main terms sum to \(O(U^{1/(E+1)}/\log U)\), since \(P\gg U^{1/(E+1)}\). Combine the remaining term with the unconditional rank-two upper-wing bound \(O(U^{3/2}P^{-3E/2}/\log U)\). Balancing the two terms and summing geometrically gives
+\[
+ N(U)\ll_E
+ \frac{U^{1/(E+1)}}{\log U}
+ +\frac{U^{9/(10E+6)}}{(\log U)^{(2E+3)/(5E+3)}}.
+ \tag{5}
+\]
+In particular, for \(E=1,2\) the unrestricted conditional prime-row cutoff can be taken as any
+\[
+ U=o\!\left(\frac{X^{(10E+6)/9}}{(\log X)^{2E/3}}\right)
+\]
+with the growing lower-order cutoff or fixed anchor used earlier. For integer rows one can instead take \(U=o(X^{(10E+6)/9}(\log X)^{(4E+6)/9})\).
+
+There is a higher range once one particular residual-index shape is set aside. Put
+\[
+ \gamma=\frac{3E}{3E+1},\qquad
+ \lambda=\frac{1}{2(3E+1)},\qquad
+ \mu=\gamma-\tfrac12,\qquad
+ \theta=\frac{E+1}{3E+1}.
+\]
+Separate these three classes in a \(T\asymp U\) band:
+1. \(k\le p^\lambda\). Sum (4) over actual indices as above. The main terms are as in (5) and the errors cost \(O(P^{1/2+\lambda})\subset O(P^\gamma)\).
+2. \(k\) has a divisor in \([p^\lambda,p^\mu]\). Sum (4) over every such possible divisor. The main term is \(O(P^{1-2\lambda}/\log P)\), and the errors \(O(P^{1/2+\mu})\); both cost \(O(P^\gamma)\).
+3. \(k\ge p^\theta\). Here \(d\ll P^{1-\theta}\), giving the rank-two upper bound \(O(P^{3(1-\theta)/2}/\log P)\).
+
+For the first two classes combine \(P^\gamma\) with \(U^{3/2}P^{-3E/2}/\log U\): their balanced \(U\)-power exponent is \(1/(E+1)\), with log saving \(2/[3(E+1)]\). For the third class combine its rank bound with the same rank-two upper wing; the balanced \(U\)-power exponent is \(3(1-\theta)/(2(E+1-\theta))=1/(E+1)\) and the log saving is one. Geometric summation preserves these bounds. Thus the union of these classes causes no additional prime-row square hits above a growing lower order cutoff and through
+\[
+ U=o\!\left(\frac{X^{E+1}}{(\log X)^{E+1/3}}\right)
+\]
+on a relative-density-one set; for integer rows the upper range is \(U=o(X^{E+1}(\log X)^{2/3})\). The fixed positive-density anchor version again follows by the same local screen.
+
+If none of the three classes holds, the product \(m\) of all prime-power factors of \(k\) supported on primes below \(p^\lambda\) is below \(p^\lambda\). Otherwise take its prime factors one by one until the first product at least \(p^\lambda\); that gives a divisor at most \(p^{2\lambda}\le p^\mu\). No prime factor is in \([p^\lambda,p^\mu]\), and there is at most one factor above \(p^\mu\), counted with multiplicity, since \(2\mu\ge\theta\). Hence the only remaining shape is
+\[
+ k=\ell m<p^\theta,\qquad
+ \ell>p^\mu\text{ prime},\qquad m<p^\lambda .
+\]
+For squares this means one prime above \(p^{1/4}\), the remaining factor below \(p^{1/8}\), and \(k<\sqrt p\). For cubes the exponents are \(5/14,1/14,3/7\) respectively. For \(E\ge3\) this residual shape is empty. For squares and cubes it is not excluded, and orders beyond the displayed cutoffs and common-Wieferich squares remain uncontrolled.
+
+
+Within the remaining class for \(E=1,2\), a polynomially growing cofactor \(m\ge p^\tau\), \(0<\tau<\lambda\), gives two intermediate cutoffs. The large prime \(\ell\) lies below \(O(P^{E+1-\tau}/U)\); applying (4) to its possible values costs an error \(O(P^{E+3/2-\tau}/U)\) and main term \(O(P^{1-2\mu})\). Balancing with the rank-two bound, for which this main term is smaller at the pertinent exponent, clears the branch below order exponent \((10E+6-4\tau)/(9-6\tau)\). Alternatively, apply (4) to the possible exact \(m\), between \(p^\tau\) and \(p^\lambda\); this gives \(O(P^{1-2\tau}/\log P+P^{1/2+\lambda})\). Its balance gives cutoff exponent \(E/(1-2\tau)+2/3\). Either bound is with an arbitrary fixed power loss and the same density-one transfer. These calculations isolate the nearly-prime residual indices as the harder part of this count, rather than asserting they cannot occur.
