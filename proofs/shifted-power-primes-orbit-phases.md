@@ -101,3 +101,13 @@ Indeed the relative first digit is \(\varepsilon hT+Jk/2\), which must vanish mo
 In particular, if \(R\le\rho m\log_2p\) for fixed \(1\le\rho<2\), then \(T=O_{x,s}(p^{\rho-1})\). Combining with the tame lower bound \(R/m\gg\log p\), every actual square contact has \(n\gg p^{2-\rho}\log p\).
 
 The same argument also covers the quotient family \(J=3\), \(x\equiv7\bmod8\), \(x\equiv1\bmod3\), \(m>x+1\) an odd prime, and \(p=(x^m+2)/3\) prime. Here \(p\equiv3\bmod8\), \(R=\operatorname{ord}_p(2)/2\) is odd, and \(p-1=(x^m-1)/3\). Factor \(R=sD\), with \(s\mid x-1\) containing all prime factors from \(x-1\) and \(D\equiv1\bmod m\), since every remaining prime factor has \(x\)-order \(m\). Then \(R\equiv s\bmod m\), and \(\gcd(m,p-1)=1\) makes \(z\equiv\pm1\bmod p\), by (2) with \(1-p/2\) replaced by \(1-3p/2\). The tame comparison and the first-digit argument apply unchanged.
+
+### The cubic contact in the short-order range
+
+With the same hypotheses, put \(v=-2\varepsilon T\) and \(A=mv-Js\). In either \(J=1\) family, \(T\ge1\) and consequently \(v(J-v)<0\). For \(J=3\) the latter inequality also holds if \(T\ge2\), or if \(\varepsilon=+1\). Assume \(mT^2\le c_{J,\nu,s}p\) with a sufficiently small constant. Then at an actual contact modulo \(p^3\) the expansion of the relative principal unit through degree two gives
+\[
+ 4A^2 h\equiv 4\nu J A+\nu m J v(J-v)p\pmod{p^2}.
+\]
+Indeed the formal logarithms of \(1+\varepsilon pT\) and \(1-Jp/2\), each truncated modulo \(p^3\), first give \(Ah\equiv \nu J\bmod p\). The next digit gives \(Ah\equiv\nu J+(p/4)((J^2s-mv^2)h+J^2\nu)\bmod p^2\); substitute the first digit after multiplication by \(4A\). Here \(A\ne0\bmod p\) for sufficiently large \(m\), by boundedness of \(s,J\), \(T\ge1\), and the size restriction.
+
+The integer on the right is strictly negative for large \(p\), with magnitude less than \(p^2/2\). Since \(4A^2h>0\), we get \(h\ge p^2/(8A^2)\) and hence \(n\gg p^2\log p/(m^2T^2)\). In particular, for any fixed \(0\le\beta<1/2\), the short-order bound \(R\le(1+\beta)m\log_2p\) gives \(T=O(p^\beta)\); a cubic contact in these sign and shape ranges then requires \(n\ge p^{2-2\beta-o(1)}\). No statement for general primes or unrestricted orders is implied.
