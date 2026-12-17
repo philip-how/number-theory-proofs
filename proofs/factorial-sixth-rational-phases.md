@@ -78,3 +78,27 @@ At \(j=4bA\), necessarily \(t=-a>0\). Put \(X=|u|^3|L^2-27M^2|/(2|v|^3)\), and c
  27tM^2=2bX^2-\gamma tX+2b .
 \]
 Consequently \(4bX+\gamma t+\sqrt{8bt}|L|\) and \(4bX-\gamma t+\sqrt{216bt}|M|\) have equal norms \(\gamma^2 t^2-16b^2\). This common norm is nonzero: if it vanished, \(tL^2\) and \(27tM^2\) would be \(2b(X+1)^2\) and \(2b(X-1)^2\) in some order, whose ratio cannot be 27 times a nonzero rational square. Fixed denominators can be cleared in both generators. A split field again gives a polynomial height bound by factoring the norm and noting \(X^2+1\ge p/H\). Otherwise the fields are distinct, since the radicands have ratio 27, and the quotient differs from 1 by a nonzero \(O_{c,s}(t/(bX))\). With \(H\le\log p\) one has \(\log X\asymp\log p\). Both discriminants are \(O_{c,s}(bt)\), so the same balancing and Matveev estimate gives the first claimed bound, or \(\log p\ll_{c,s}H^{3/2}(\log(2H))^3\log\log(3p)\) when \(b=1\). Rearrangement proves the second estimate.
+
+## Polynomial phase barriers at fixed denominator
+
+Fix the denominator \(b\) of the rational phase. For any \(\eta>0\), all sufficiently large even-sixth witnesses in a branch \(0\le j<4bA\) satisfy
+\[
+ |a|>p^{1/5-\eta}.
+\]
+At the upper endpoint \(j=4bA\), the phase is negative. For \(b=1\), the positive integer \(t=-a\) has no prime factor \(3\bmod4\), and for every fixed squarefree kernel \(D\) of \(t\) one has \(t>p^{1/9-\eta}\) for all sufficiently large such witnesses. The cutoff is not asserted effective in the cases using the Subspace Theorem, or uniform in \(D\).
+
+To prove the first assertion fix \(j\), which lies in the finitely many indicated branches whenever \(|a|\le p^{1/5-\eta}\). The split case \(j=0\) is immediate from its norm equation. For \(0<j<4bA\), write \(W=|LM|\), \(Y=|L^2-27M^2|\), and \(\kappa=16bA-4j\). The four independent linear forms on \((p,a,W,Y)\)
+\[
+ 2jp+aB-\sqrt{108jbA}\,W,\quad
+ \kappa p-2aB-\sqrt{\kappa bA}\,Y,\quad p,\quad a
+\]
+have product in absolute value \(O((1+|a|)^5/p)\), by the two norms. The integer phase numerator \(a=0\) is already excluded for large \(p\) by the fixed phase theorem, and split radicands give \(|a|\gg\sqrt p\) by the same norm argument. For the remaining cases the [Subspace Theorem](https://link.springer.com/book/10.1007/978-3-540-38645-2), applied to these fixed forms and integral vectors of height \(\asymp p\), places any putative infinite sequence with \(|a|\le p^{1/5-\eta}\) in finitely many proper rational subspaces.
+
+If the two real quadratic fields are distinct, divide a nonzero rational relation by \(p\) along a subsequence in one subspace. The leading slopes of \(W\) and \(Y\) belong to the two fields respectively and are irrational; together with 1 they are linearly independent over \(\mathbb Q\). The relation must therefore be supported on \(a\), which is nonzero. In the same-field case the two leading slopes have rational ratio. Choose nonzero integers \(m_1,m_2\) of opposite signs cancelling them in \(m_1 W+m_2 Y\). The expansions yield \(m_1W+m_2Y=\xi a+O((1+a^2)/p)\), with \(\xi\) a nonzero quadratic irrational: the slopes of \(a\) in the two expansions are \(B/\sqrt{108jbA}\) and \(-2B/\sqrt{\kappa bA}\). The elementary quadratic irrational approximation bound \(\|a\xi\|\gg 1/|a|\) thus gives \(|a|\gg p^{1/3}\). This proves the claim in all interior branches.
+
+For the upper endpoint with \(b=1\), the quantity \(X\) in the previous section is an integer: \(X\) is rational with \(X^2=tp-1\in\mathbb Z\). The identity \(X^2+1=tp\) immediately excludes a prime \(3\bmod4\) dividing \(t\). Fix \(D\) and write \(t=Dq^2\), \(U=q|L|\), \(V=q|M|\), fixing the sign of \(\gamma\) on a subsequence if needed. On the integral vector \((X,t,U,V)\) use the independent forms
+\[
+ X+\gamma t/4-\sqrt{D/2}\,U,\qquad
+ X-\gamma t/4-\sqrt{27D/2}\,V,\qquad X,\qquad t.
+\]
+Their product has size \(O(t^5/X)\), by the same two completed norms. If \(t\le p^{1/9-\eta}\), then \(X\asymp\sqrt{tp}\), \(t^5/X\ll p^{-9\eta/2}\), and the vector has height \(\asymp X\). For nonsplit radicals the Subspace Theorem applies, with the two quadratic fields distinct since their radicands have ratio 27. Dividing a fixed exceptional rational relation by \(X\) gives coefficients zero on \(X,U,V\) from independence of \(1,\sqrt{2/D},\sqrt{2/(27D)}\), leaving the impossible relation \(t=0\). If either radical is split, its completed norm gives \(X\ll_{c,s,D} t^2\), hence \(t\gg_{c,s,D}p^{1/3}\). This proves the squareclass-specific endpoint barrier. A phase with a changing squareclass is not covered by this last polynomial bound.
