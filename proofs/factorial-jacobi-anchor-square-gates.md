@@ -193,3 +193,29 @@ At \(s=0\) the equation would force \(A^2-3b^2=-2\) by reduction modulo 3. Then 
 For an individual backward contact with \(|c|=1\) and \(1\le -s\le\alpha\log X/\log\log X\), the same argument counts at most \(O_{\alpha,\delta}(X^{\min(1/2,3\alpha)+\delta})\) candidates. Now \(v=6^{-s}=X^{o(1)}\) and \(|u|=\prod_{i=0}^{-s-1}(6i+1)\le X^{\alpha+o(1)}\), so the quadratic argument counts \(O_{\alpha,\delta}(X^{3\alpha+\delta})\) candidates. Each degeneracy \(k=0\) or \(k=4u^3\) forces \(|u|=1\), leaving \(s=-1\), when \(A^2=216\) or \(3b^2=216\) would be required and neither is possible. Alternatively enumerate \(O(\sqrt X)\) traces \(A\) and the large prime divisors of the nonzero \(A^2u^3\pm v^3\) at each offset, giving the \(1/2\) cap. At \(s=0\) and \(|c|=1\), an individual tame contact requires \(A^2\equiv1\bmod p\), since \(-1\) is not a square modulo \(p\). Then \(A^2=kp+1\), with \(k\in\{0,3\}\) by the trace bound and reduction modulo 3. The case \(k=3\) gives \(p=1+3b^2\), which is either even or \(1\bmod4\). Thus \(|A|=1\) is necessary.
 
 None of these bounds rules out arbitrary intermediate prime-square divisors.
+
+## An explicit eighth-anchor square gate
+
+For \(p\equiv1\bmod8\), put \(r=(p-1)/8\), \(L=r!\), \(w=W-H_r\), and write
+\[
+ p=a^2+2b^2=c_0^2+d^2.
+\]
+The signs of the coordinates do not matter here. Formula (1), and hence the shifted and reflected gates (2) and (3), extend to \(e=8\) with
+\[
+ T=(2a)^4(2c_0)^2,\qquad \sigma=-1,\qquad C_0=a^{-2}+(2c_0^2)^{-1}\pmod p.
+\]
+In particular the exact square gate at a lower row is \(w=C+8S\), and at its reciprocal upper row it is \(w=-C/7+8S\), with \(K,C,S\) computed using \(e=8\) as before. These tests assume the actual tame contact.
+
+To prove the table entry, work at the chosen \(p\)-adic embedding. Take \(\chi=\omega^{-r}\), with \(\omega\) the Teichmüller character, and \(\phi=\chi^4\). The standard Jacobi identity \(J(\psi,\psi)=\overline{\psi}(4)J(\psi,\phi)\), for \(\psi=\chi,\chi^2\), follows by counting the preimages of \(4x(1-x)\). Inversion in the Jacobi sum gives \(J(\chi^i,\phi)=J(\chi^{4-i},\phi)\), as \(\phi(-1)=1\). Thus \(J_8=J(\chi,\phi)\) is integral in the quadratic subfield of \(\mathbb Q(\zeta_8)\) fixed by \(\zeta_8\mapsto\zeta_8^3\), namely \(\mathbb Q(\sqrt{-2})\). Similarly \(J_4=J(\chi^2,\phi)\) is integral in \(\mathbb Q(i)\). Their norms are \(p\), so their traces can be taken as \(2a,2c_0\). The classical Jacobi-to-Gauss quotient and quadratic Gauss square yield
+\[
+ \frac{g(\chi)^8}{p}=J_8^4J_4^2,
+\]
+because the factors \(\overline{\chi}(4)^4\overline{\chi^2}(4)^2\) multiply to 1. By [Gross–Koblitz](https://annals.math.princeton.edu/1979/109-3/p06), the chosen valuations of \(g(\chi^i)\) are \(i/8\) for \(i=1,2,4\), so \(J_8,J_4\) are units at this place. Their conjugates are \(p/J_8,p/J_4\). Consequently \(J_8\equiv2a-p/(2a)\) and \(J_4\equiv2c_0-p/(2c_0)\) modulo \(p^2\). Thus their product of powers is \(T(1-p C_0)\) modulo \(p^2\). The general anchor identity for \(\Gamma_p(1/8)\) above gives \(g(\chi)^8 L^8/p\equiv-(1-pw)\), proving the entry. This specializes classical octic and quartic Jacobi-sum machinery to the shifted tests; no novelty is claimed for the classical ingredients.
+
+For example, every actual tame lower contact \(u/v=-c/\gamma_s(0)\) satisfies \(8a^2du^4\equiv\pm v^4\bmod p\). Indeed \(T u^8\equiv-v^8\), and \(i\) reduces to one of the roots \(\pm c_0/d\) of \(-1\); taking a square root and canceling \(c_0\) gives the displayed condition. If both reflected contacts are square hits, \(C=0\) and a stronger necessary condition is
+\[
+ (4a^2-2p)\left(2d-\frac{p}{2d}\right)u^4\equiv\pm v^4\pmod {p^2}.
+\]
+For this lift \(C=0\) implies \(J_8^4J_4^2u^8\equiv-v^8\). Take the square root and multiply by \(-i\). Since the conjugate of \(J_8\) is divisible by \(p\), replace \(J_8^2\) by \(J_8^2+\overline J_8^{\,2}=4a^2-2p\) modulo \(p^2\). Write \(J_4=c_0+di\) with its signed coordinates; \(-iJ_4=d-c_0i\) is a unit of trace \(2d\) and norm \(p\), so it equals \(2d-p/(2d)\) modulo \(p^2\). This proves the reflected condition.
+
+A direct arithmetic check of the anchor identity covered all 295 primes \(p\equiv1\bmod8\) below \(10^4\). These are local tests, not general exclusions of intermediate prime-square divisors.
