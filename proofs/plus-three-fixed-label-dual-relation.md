@@ -51,3 +51,21 @@ In the nonsplit case a uniform form reduction avoids any regulator-dependent cos
 The same congruence counts on \(\mathrm{SL}_2\) are uniform in the representative. The bad primes all divide quantities polynomially bounded in \(J,L,S\) (in the local calculation one can omit primes dividing \(2k c_0(4kIh)\)). The reciprocal sum of these excluded primes is \(o(\log\log X)\). For the nonprincipal quadratic character of \(\Delta\) with polylogarithmic conductor, the prime reciprocal sum above \(\exp((\log X)^\xi)\) is bounded uniformly by Siegel–Walfisz, for every fixed \(\xi>0\). The possible negative contribution below that point is at most \(\xi\log\log X+O(1)\). Thus the uniform Selberg denominator is \(\gg_\varepsilon(\log X)^{2-\varepsilon}\) after choosing \(\xi\) sufficiently small. This bound uses the explicit local densities, not a uniform Chebotarev assertion. The norm ball has \(T^2\ll XJS\), so multiplying this sieve bound by the number of representatives and the \(O(J^2SL)\) parameter choices gives the stated exponent.
 
 For square or zero discriminant the earlier factorization yields \(O(JS)\) possible linear relations per \(I,h,k\): the quotient of \(2kp-k\pm w\) by \(r\) is \(O(1+|k|)\) since \(p,r\asymp X\) and all other terms are polylogarithmic. Sieve \(r\) and the other linear numerator, fixing the finitely many exceptional prime factors of its coefficients and ignoring the integrality condition for \(p\) in an upper bound. The nonproportionality is guaranteed by \(k\mp w\ne0\); omitted primes have only a \((\log X)^{o(1)}\) effect, as above. This gives \(O_\varepsilon(X J^3 S^2 L/(\log X)^{2-\varepsilon})\), absorbed by the displayed estimate.
+
+## A pointwise positive-dual exclusion on selected prime rows
+
+There is also a one-sided restriction that does not require \(p\asymp r\). For an integer \(R\ge1\), take a sufficiently large prime
+\[
+ r\equiv -1\pmod {8\prod_{3\le q\le4R,\ q\ {\rm prime}}q}.
+\]
+For any ordinary square hit \(p^2\mid2^r+3\), \(p\nmid6\), and any positive dual relation \((-3)^s\equiv2^h\bmod p^2\) with \(s,h>0,\ Ih\le R\), one has
+\[
+ rs\ \ge\ h+4h\,p(p-1).
+\]
+Indeed \(rs=h+kpd\) with \(k>0\) since \(r>h\). If \(0<k<4Ih\), reduction of the exact form equation gives
+\[
+ (2kp-k)^2\equiv k(k-4Ih)\pmod r .
+\]
+The right side is negative and its absolute value is a product of primes at most \(4R\). Every such prime is a quadratic residue modulo \(r\): this follows for 2 from \(r\equiv-1\bmod8\), and for an odd \(q\) by quadratic reciprocity since \(r\equiv-1\bmod q\) and \(r\equiv3\bmod4\). But \(-1\) is a nonresidue, which is a contradiction. Hence \(k\ge4Ih\), as required. In particular \(p>r\) implies \(s>4hp\).
+
+By Linnik's theorem the least prime in the displayed progression is at most a fixed power of its modulus, while the modulus has logarithm \(O(R)\). Letting \(R\) increase gives infinitely many prime rows for which the conclusion holds simultaneously over \(Ih\le c_1\log r\), with some absolute \(c_1>0\), independently of the size of \(p\). The restriction concerns positive dual displacements only and does not imply that such rows are squarefree.
