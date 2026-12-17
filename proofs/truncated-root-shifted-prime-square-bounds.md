@@ -46,3 +46,32 @@ At depth two this has a simple finite form. Take \(M=(m/h)A_0\), so \(P(p)=M-p\)
 If \(m\) is a power of two and \(j=1\), then \(p\equiv 1+2c\pmod8\), which is 3 or 7 modulo 8. Consequently \(g=2\), and (1) has exponent \((n-1)/(me-1)\). In particular it covers \(p=x^m+2\) for fixed \(+1\), and \(p=x^m+2\cdot3^{m-1}\) for fixed \(+3\). The small actual contact \(7^2\mid2^{17}+3\) fits the latter with \(m=2,\ x=1\). More generally if \(m=2^k\) and \(1\le j<k\), then \(v_2(p-1)=j\): \(x\) is odd and \(x^m\equiv1\bmod2^{k+2}\), while \(v_2(A_0)=j\).
 
 For \(c=1,\ j=1\) and odd prime \(n\), an odd prime \(p>3\) dividing the term has exact order \(2n\) (the only smaller even order is 2). Thus (1) really does exclude primitive Wieferich providers of this shape above its displayed frontier. Generic low-\(v_2(p-1)\) providers need not have this prime shape. At fixed parameters the checked effective radical theorem gives a stronger asymptotic global height envelope; the argument here is independent and elementary.
+
+
+## Moving powers, and an automatic order constraint for \(c=1\)
+
+The same test has a uniform quantitative form when \(m\) is allowed to grow, in the low-color case \(m=2^k\), \(j=1\). Here \(g=2\), \(h=1\), and \(A_0=2c^{m-1}\). Choose
+\[
+ M=(mA_0)^{e-1}(e-1)!,\qquad
+ P(T)=M\sum_{i=0}^{e-1}\binom{1/m}{i}(-T/A_0)^i .
+\]
+These integer coefficients have a useful parity: the top coefficient is odd, since its remaining factors are \(1-qm\), and all other coefficients are even, since they retain a positive power of \(mA_0\). Thus \(P(p)\) is odd and \(Mxy\mp cP(p)\) is automatically nonzero, even for fixed \(x\) as \(m\) grows.
+
+Since \(p/A_0>1\) and \(|\binom{1/m}{i}|\le1\), we have \(|P(p)|\le e M(p/A_0)^{e-1}\). Consequently, whenever \(p\nmid 2c\) and \(2ec\,m^{e-1}(e-1)!\le p\), the argument gives the effective necessary inequality
+\[
+ n\ \ge\ 1+m\big[e\log_2p-\log_2(2Mx)\big].
+ \tag{2}
+\]
+The displayed size condition also ensures \(p>e\), so no prime-level denominators have been used improperly. For fixed odd \(x>c\) and fixed \(e\), \(\log_2 p\sim m\log_2 x\). Thus (2) gives
+\[
+ n\ \ge\
+ \left(e-(e-1)\frac{\log_2 c}{\log_2 x}-o(1)\right)
+ \frac{(\log_2 p)^2}{\log_2 x}.
+\]
+For \(x<c\) fixed it instead gives \((1-o(1))(\log_2p)^2/\log_2c\). The case \(x=c>1\) has no prime for \(m\ge2\). Unlike a fixed-exponent ceiling, these are quadratic lower bounds in \(\log p\) on the specified moving shapes. In particular they are stronger there than the general effective radical envelope.
+
+For \(c=1\), the residue requirement \(n\equiv1\bmod m\) is automatic at the original dyadic rank. Indeed \(p=x^m+2\equiv3\bmod8\), so write \(\operatorname{ord}_p(2)=2d\) with \(d\) odd. Every odd prime \(q\mid p-1=x^m+1\) satisfies \(\operatorname{ord}_q(x)=2m\), as \(m\) is a power of two, and therefore \(q\equiv1\bmod 2m\). Hence \(d\equiv1\bmod2m\). If \(p\) is Wieferich to base 2, then \(2^d\equiv-1\bmod p^2\), so (2) applies directly at \(n=d\). For fixed odd \(x>1\), along any such primes as \(m\) grows one necessarily has
+\[
+ d\ge(2-o(1))\,\frac{(\log_2p)^2}{\log_2x}.
+\]
+This is an actual low-\(v_2(p-1)\) restriction; it does not require \(d\) to be prime. There is no assertion that the moving prime family is infinite.
