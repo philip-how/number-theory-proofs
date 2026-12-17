@@ -6,7 +6,7 @@ For sufficiently large odd primes \(r\), any prime \(p\) of exact base-2 order \
 \[
                            v_2(p-1)<\frac{2r}{11}.
 \]
-More precisely, put \(n=2r\), \(t=v_2(p-1)\) and \(h=\lceil n/t\rceil\). The bands \(h\le11\) are absent. The final band combines quadratic carries with Siegel's integral-point theorem, and this proof does not give an explicit threshold.
+More precisely, put \(n=2r\), \(t=v_2(p-1)\) and \(h=\lceil n/t\rceil\). The bands \(h\le11\) are absent. The final band combines quadratic carries with the fact that the surviving scale ratio must be an exact power of two. The argument is elementary; no numerical cutoff is tabulated.
 Compare the [general affine carry note](dyadic-affine-modulus-carry-exclusion.md) and the [source-reported Fermat seed analyses](https://www.proofatlas.ai/collaboration/fermat-numbers-are-square-free/). The argument here uses the particular integer split on prime multiplier \(r\), not the general Fermat seeds.
 
 ## An odd-modulus carry
@@ -156,6 +156,10 @@ It remains to take \(J\) fixed on a subsequence. Then the congruence and \(K=O(\
 \[
              27K^2=J^3+\lambda\,2^{t-4}
 \]
-for an integer \(\lambda\) in a fixed bounded set. Fix \(\lambda\) as well. If nonzero, fix the residue \(j\) of \(t-4\) modulo 3 and let \(Y=2^{(t-4-j)/3}\). The equation \(27K^2=J^3+\lambda 2^jY^3\) is a nonsingular genus-one curve since \(J,\lambda\ne0\). [Siegel's integral-point theorem](https://www.math.ens.psl.eu/~obenoist/refs/Silverman.pdf#page=283) excludes an unbounded sequence of integral pairs. If \(\lambda=0\), \(J,k\) are fixed and \(Jk\sim6E\) forces \(E\) to stay bounded. The bounded-\(E\) case is already excluded above by the upper-band argument, since \(D^3/A^2=E^{3/2}/\sqrt A=o(1)\).
+for an integer \(\lambda\) in a fixed bounded set. Fix \(\lambda\) as well. If \(\lambda\ne0\), then \(Jk\sim6E\) and \(K=k/4\) give
+\[
+            \lambda=\left(972/J^2+o(1)\right)E^2/A.
+\]
+The right side is asymptotically a fixed nonzero quantity, so the dyadic ratio \(E^2/A=2^{4m-11t}\) is bounded away from zero. Pass to a subsequence with \(d=11t-4m\ge2\) fixed. It follows that \(\lambda=972/(2^dJ^2)\) exactly. Since \(J\) is odd and \(972=4\cdot3^5\), \(J\in\{1,3,9\}\), and \(J\equiv3\bmod8\) forces \(J=3\). Integrality of \(108/2^d\) then forces \(d=2\). But this says \(11t=4m+2=n=2r\), impossible for a large prime \(r\). If \(\lambda=0\), \(J,k\) are fixed and \(Jk\sim6E\) forces \(E\) to stay bounded. The bounded-\(E\) case is already excluded above by the upper-band argument, since \(D^3/A^2=E^{3/2}/\sqrt A=o(1)\).
 
-Thus all of \(h=11\) is absent for sufficiently large prime \(r\); the finite-exception step uses Siegel, and the argument supplies no general bound for \(h\ge12\).
+Thus all of \(h=11\) is absent for sufficiently large prime \(r\); the proof is elementary and supplies no general bound for \(h\ge12\).
