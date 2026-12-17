@@ -1,0 +1,63 @@
+# Jacobi locks on rigid power rays and odd factors on thickened rays
+
+*AI-assisted proof note.* This is an unconditional refinement of the *odd-kernel growth versus common-Wieferich* dichotomy. It neither bounds the number of common-Wieferich primes nor proves fixed-sign squarefree infinitude. A lock here means that one cannot make the Jacobi sign positive while preserving an odd valuation in the induction, not merely that an active prime has a high odd valuation.
+
+## Anchors for both signs
+
+Write N(r)=2^n-s, n=c r^K, where r is prime, K=2^j, and s=−3 or +3. For s=−3 take c=4, q0=19=2^4+3, j≥1; for s=+3 take c=10, q0=1021=2^10−3, j≥2. We construct a reduced congruence class of r, with r≡1 mod 4, such that q0 has exact valuation 2 and (q0/r)=−1. Moreover no prime p<q0 divides N(r).
+
+For p odd, p∤6, set d_p=ord_p(2), h_p=v_p(2^(p−1)−1), and w_p=v_p(3^(p−1)−1). For an owner in the tame phase, the exact valuation is
+  v_p(2^n−s) = v_p(n log(2^(p−1))−log(3^(p−1))).
+Indeed v_p(2^n−s)=v_p((2^n/s)^(p−1)−1), and the p-adic logarithm is an isometry from principal units (after subtracting 1) at odd p. The anchor values have h=w=1; the normalized wild exponent target is a/c, where a=(log(3^(p−1))/p)/(log(2^(p−1))/p) mod p. At 19, a=6, a/c=11, e=v₂(p−1)=1, and 11 has odd order. At 1021, a/c=938, e=2, and 938 has odd order. Consequently each K with j≥e has a nonsquare Kth root of a/c modulo q0. To verify all modular values and orders, see the exact arithmetic certificate below.
+
+Require r≡1 modulo M0=lcm(4, d_p : odd primes 3<p≤q0), which is coprime to q0. This ensures n≡c mod d_p for every p≤q0, so p<q0 never divides: 2^c−s=q0 (and p=2,3 do not divide). At q0 choose the nonsquare root for r modulo q0, and avoid its unique lift modulo q0² that would give valuation ≥3. The derivative K r^(K−1) is a unit, yielding exact valuation 2. The resulting reduced class contains infinitely many primes by Dirichlet. Since r≡1 mod4, (q0/r)=(r/q0)=−1. For prime r>q0, n≡c mod r−1, so N(r)≡q0 mod r. Its Jacobi product is −1, and q0 enters with even multiplicity. Hence some q>q0 has odd valuation and (q/r)=−1. Call such a q active.
+
+## True lock criterion and exact induction
+
+Inductively keep a reduced class whose modulus has prime factors at most the last processed prime, and in which no prime up to that bound is active. A growing list of protected odd-valuation primes is frozen there. Choose a prime sample r in the class larger than the old processed bound, and let q be the least active prime in that sample, which exists by the Jacobi product and exceeds the old bound. Then r≠q, r∤d_q (if r|d_q then q≡1 mod r and (q/r)=+1), and q∤c. Keep its current tame phase by freezing r modulo d_q, while freely choosing r modulo q^E; its sign equals (r/q).
+
+To ensure the updated class has no active prime p<q, freeze lower conditions with reduced congruences as follows. If p≠r and (p/r)=+1, simply keep r modulo p, preserving its positive sign; all previously protected valuations are already frozen by the old class. If p≠r and (p/r)=−1, then r∤d_p (otherwise p≡1 mod r), and the valuation in the sample is even by minimality of q. Preserve both the sign and the exact valuation by keeping the current r modulo d_p p^L with sufficiently large L. If p=r, it does not divide N(r), since N(r)≡q0 mod r and r>q0, and we preserve its tame absence by keeping r modulo d_p alone. This is a unit since d_p<p=r. All these moduli are coprime to q and the current r is a unit for each, so the modified q-adic class and lower congruences combine to a reduced class by CRT. Its prime factors are at most q. At q itself make r square, preserving its odd valuation when possible and otherwise bypassing it; Dirichlet supplies the next sample prime above q.
+
+If h_q≠w_q, odd valuation is the fixed value min(h_q,w_q), so choosing r square mod q deactivates q while preserving it. If h_q=w_q=h is odd and a square r does not solve r^K=a/c mod q, its valuation is h. If the chosen square r does solve it, Hensel permits exact h+2, also odd. Thus odd intrinsic depth is never a genuine lock.
+
+If h_q=w_q=h is even, the odd current valuation requires r^K=a/c mod q. To keep it odd after changing the Legendre sign, one needs a square Kth root of a/c, and this is sufficient by choosing exact h+1 via Hensel. It fails precisely when e=v₂(q−1)>j and the normalized slope b=a/c satisfies v₂(ind_q b)=j (equivalently v₂(ord_q(b))=e−j). Proof: write r=g^u with u odd in the current active class. When j<e, the solutions to 2^j u=ind_q b mod q−1 all have the same parity (their step is (q−1)/2^j, which is even); hence all are odd and the index has valuation j. When j≥e, the solution step is odd, so half are square and the phase is always deactivatable. The even h is at least 2, so genuine locks are actual common Wieferich primes. An even-depth owner satisfying e≤j is never a genuine lock on these rays.
+
+For any fixed sign and anchor c, genuine lock bands are pairwise disjoint across j: the prime-specific integer v₂(ind_q(a/c)) is fixed whenever it is <e. Furthermore q≡1 mod 2^(j+1). For these even n, plus ownership requires (−3/q)=+1, hence q≡1 mod3; minus ownership requires (3/q)=+1, hence q≡±1 mod12, and e>j≥2 forces the + class. Thus actual locks satisfy q≡1 mod (3·2^(j+1)) in both sign families.
+
+Induction implication after ensuring reduced congruences when freezing: if the number of distinct odd-valuation primes of N(r) is bounded over the anchored prime ray for one j, then there must be infinitely many genuine locks in its band. A genuine lock can always be bypassed by making r square, changing its valuation if necessary, and preserving lower protected primes; a nongenuine lock can be deactivated while adding another protected odd factor. After freezing all primes up to fixed Y (or bypassing any active primes there), finite further locks cannot prevent growth. Therefore uniform boundedness on finitely many rays forces at least that many pairwise-disjoint infinite common-Wieferich bands for a sign. No upper bound on such bands is presently available.
+
+## Cross-sign restriction
+
+A q that can lock both signs (not necessarily same j) has even d=d_q and the two tame exponents differ by d/2. Since an active prime satisfies r∤d, the two tame residues are those of 4 times an odd Kth power and 10 times an odd Kth power, with the roots coprime to d. If v₂(d)=1, both are even while d/2 is odd, impossible. If v₂(d)≥3, the residues differ by 2 mod4 while d/2 is 0 mod4, also impossible. Thus v₂(d)=2 exactly. Also if 5|d, the minus residue is divisible by 5 while the plus one is not, though d/2 is divisible by 5; impossible. Hence 5∤d. This does not rule out common locks across the two signs.
+
+## Certificate recipe
+
+Use modular powering through p²: Q=(2^(p−1) mod p² −1)/p, V=(3^(p−1) mod p² −1)/p, and b=V/(cQ) mod p. Check QV≠0 and b^((p−1)/2^e)=1. This uses signed s via the even exponent p−1 and is valid for both signs. All higher signed valuations use the exact p-adic logarithm identity above.
+Exact certificate rows (p, c, d, Q, V, a, b, ord_p(b), nonsquare root for minimum j) are (19, 4, 18, 3, 18, 6, 11, 3, 12) and (1021, 10, 340, 754, 53, 191, 938, 51, 242). Primality of 1021 follows by testing the primes through 31. The listed roots square/fourth-power to 11/938 modulo their respective primes and satisfy Euler's criterion. The general roots exist by the odd-order subgroup and 2-primary component argument.
+
+
+## A necessary Kummer splitting condition for a true lock
+
+For either of the above sign-and-anchor pairs, put \(m=2^{j+1}\) and \(a_0=s/2^c\). Every genuine lock splits completely in the field
+\[
+       \mathbb Q(\zeta_{3m},a_0^{1/(3m)}).
+\]
+Indeed \(q\equiv1\bmod3m\) by the lock criterion. Also \(n-c=c(r^{2^j}-1)\) is divisible by \(3m\): reduction modulo 3 uses \(r\ne3\), and LTE at 2 gives \(v_2(r^{2^j}-1)\ge j+2\). As \(2^{n-c}\equiv a_0\bmod q\), the indicated root exists modulo \(q\) together with all \(3m\)-th roots of unity.
+
+The field has degree exactly \(3m\varphi(m)=3\cdot2^{2j+1}\). Over \(\mathbb Q(\zeta_m)\), unramified at 3, the polynomial \(T^m-a_0\) is Eisenstein at any place over 3. The resulting field already contains \(\zeta_3\), since \(a_0^{1/2}\) is a rational multiple of \(\sqrt{s}\) (the anchors \(c\) are even), and \(i\in\mathbb Q(\zeta_m)\). Its normalized valuation on \(a_0\) above 3 equals \(m\), so adjoining a cube root has degree 3. Bézout combines the two radicals to the \(3m\)-th root. Thus the ambient set of possible locks has Chebotarev density \(1/(3\cdot2^{2j+1})\); this does not count the actual locks within it.
+
+## Slowly thickened rays: simultaneous odd factors with no locking hypothesis
+
+Fix any \(Y\ge19\), any positive integer \(K_0\), and a polynomial \(f\in\mathbb Z[T]\) with \(f(1)=4\) which is positive for sufficiently large positive \(T\). There is a fixed nonnegative integer \(t\), a reduced progression of primes \(r\), and \(K_0\) specified odd primes for each sign, such that for all sufficiently large \(r\) in the progression,
+\[
+ n=f(r)+(r-1)t
+\]
+has no prime divisor \(\le Y\) in either \(2^n+3\) or \(2^n-3\), while all specified primes occur to odd valuation in their respective sign. The target sets are distinct between signs. In particular for \(f(T)=4T^{2^j}\), \(t\) can lie below any prescribed diverging allowance \(F(r)\), however slowly \(F\) grows, for all sufficiently large \(r\) in the same class. This does not claim one \(t\) works for all \(K_0\).
+
+To prove this, initialize \(n\equiv0\bmod M\), with \(M\) divisible by 4 and by the orders \(d_p\) for \(3<p\le Y\), and include the primes 3, 13 and 19 in \(M\) as well. Then the small odd prime divisors are absent from both signs: the two values reduce to 4 and \(-2\), and 2 and 3 never divide either value. In every later step maintain a frozen class \(n\equiv N\bmod M\) with \(N\equiv0\bmod4\).
+
+For this fixed modulus choose \(r\equiv5\bmod8\), \(r\equiv2\bmod3\), nonsquare residues \(r\bmod13,19\), and square residues different from 1 at every other odd prime \(p\mid M\) (with \(p>3\)). These choices are units and independent by CRT. The square choice is possible because each such prime has at least two nonzero squares. Lift to one reduced residue class modulo \(\operatorname{lcm}(8,M)\). Since \(\gcd(r-1,M)=4\) and \(f(r)\equiv f(1)\equiv0\bmod4\), there is a fixed nonnegative \(t\) solving \((r-1)t\equiv N-f(r)\bmod M\) throughout this class. Dirichlet gives arbitrarily large primes \(r\) in it.
+
+For such prime \(r\), \(n\equiv4\bmod r-1\). Hence \(2^n+3\equiv19\bmod r\) and \(2^n-3\equiv13\bmod r\); both Jacobi symbols are \(-1\), by reciprocity and the prescribed nonsquares. A seed 13 or 19 is absent because it was excluded in the initial frozen class. Every other prime dividing \(M\) is either harmless (2 and 3) or has positive symbol at \(r\). Therefore the Jacobi product ensures for either chosen sign a prime \(q\nmid M\) with odd valuation and negative symbol. It is also not \(r\), since \(r\) is larger than 19 and the two values have nonzero residues at \(r\).
+
+Choose a sample \(r\) and such a \(q\), and freeze the sampled \(n\) modulo the order of 2 at \(q\) and a sufficiently high power of \(q\) to preserve this exact odd valuation. Enlarge \(M\) by these moduli, keeping the sampled class \(N\); it still refines the old one and is \(0\bmod4\). Rechoose the residue classes of \(r,t\) by the same rule. The newly frozen prime now has *positive* symbol at \(r\) while retaining its odd valuation on every row, so it cannot prevent another active prime outside the enlarged modulus. Alternating the signs constructs any finite number desired. This bypasses the rigid power-ray locks because \(t\) gives an additional congruence degree of freedom. It proves odd-factor supply, not absence of any intermediate square divisor.
