@@ -1,4 +1,4 @@
-# Sharp-order growth threshold for property Q
+# A counting refinement of the sharp growth threshold for property Q
 
 Let \(A=\{a_1<a_2<\cdots\}\) be a set of positive integers. Call \(A\) **admissible** if it misses a residue class modulo \(p^2\) for each prime \(p\). It has **property \(Q\)** if, for infinitely many positive integers \(n\), every \(n+a\) with \(a\in A,\ a<n\) is squarefree.
 
@@ -7,7 +7,7 @@ Let \(A=\{a_1<a_2<\cdots\}\) be a set of positive integers. Call \(A\) **admissi
 1. For an absolute constant \(C>0\), every admissible \(A\) such that \(a_j\ge\exp(C\sqrt j)\) for infinitely many \(j\) has property \(Q\).
 2. For an absolute constant \(c>0\), there is an admissible \(A\) consisting of squarefree integers, with \(a_j\ge\exp(c\sqrt j)\) for every sufficiently large \(j\), that fails property \(Q\).
 
-These strengthen the sufficient scale \(\exp(Cj/\log j)\) and the counterexample scale \(\exp(c\sqrt{j/\log j})\) in [van Doorn and Tao, Theorems 4 and 6](https://arxiv.org/html/2512.01087v2#S1.SS2). This determines the order of the growth scale, not its best constant. It is about a varying translate \(n\) and does not settle either named fixed-shift squarefree-infinitude question in Erdős #1102.
+Both squarefree growth directions were already proved in this repository and [checked in Lean](../formal/SquarefreeThreshold/README.md). The arguments below give a uniform relative counting refinement, a power-free extension, and a version for offsets larger than the shift interval. The established threshold strengthens the sufficient scale \(\exp(Cj/\log j)\) and the counterexample scale \(\exp(c\sqrt{j/\log j})\) in [van Doorn and Tao, Theorems 4 and 6](https://arxiv.org/html/2512.01087v2#S1.SS2). This determines the order of the growth scale, not its best constant. It is about a varying translate \(n\) and does not settle either named fixed-shift squarefree-infinitude question in Erdős #1102.
 
 ## 1. A uniform squarefree-tuple count
 
@@ -74,10 +74,33 @@ Each row admits a squarefree representative in \([x/2,x)\). Indeed, expanding th
 \]
 uniformly in the prescribed row (the tail of the Möbius series is absorbed in the error). Since \(M_G\le x^{1/4}\), the main term is \(\gg x^{3/4}\). Choose one representative per row, discarding duplicates if any. The union still covers every desired residue.
 
-Let \(A\) be the union over all levels. It is infinite (for instance, the levels are disjoint and nonempty), consists of squarefree integers, and is admissible because it avoids zero modulo every prime square. Its counting function is \(O(\log^2 t)\) for every sufficiently large \(t\): each level costs \(O(\log^2 x_k)\), those budgets form a geometric series up to the largest level with \(x_k/2\le t\), and there \(\log x_k\le\log(2t)\). This yields \(a_j\ge\exp(c\sqrt j)\) eventually.
+Let \(A\) be the union over all levels. It is infinite (for instance, the levels are disjoint and nonempty), consists of squarefree integers, and is admissible because it avoids zero modulo every prime square. Its counting function is \(O(\log^2 t)\) for every sufficiently large \(t\): each level costs \(O(\log^2 x_k)\), those budgets form a geometric series up to the largest level with \(x_k/2\le t\), and there \(\log x_k\le\log(2t)\). The group containing the largest prime at each level contributes at least \(p^2-1\gg\log^2 x_k\) distinct representatives. Including the preceding completed level also shows a corresponding lower bound for the counting function between levels. Hence the constructed sequence actually satisfies \(a_j=\exp(\Theta(\sqrt j))\).
 
 If \(x_k\le n<x_{k+1}\) were good for \(Q\), then every representative from level \(k\) lies below \(n\). For each \(p\le 2\log x_k\), the representatives cover every nonzero residue modulo \(p^2\); consequently \(p^2\mid n\), or otherwise one representative would be \(-n\bmod p^2\). But the prime number theorem gives
 \[
  \prod_{p\le 2\log x_k}p^2=x_k^{4+o(1)}>x_{k+1}>n.
 \]
 Thus there is no good \(n\) from \(x_1\) onward. This proves the claimed counterexample.
+
+## 3. Power-free extension
+
+For each fixed integer \(\ell\ge2\), call a set admissible at level \(\ell\) if it misses some class modulo every \(p^\ell\), and define property \(Q_\ell\) using \(\ell\)-free integers in place of squarefree integers. The sharp growth scale for \(Q_\ell\) is \(\exp(\Theta_\ell(j^{1/\ell}))\), with distinct constants for sufficiency and obstruction. The uniform count (1) also holds with
+\[
+ J\le c_\ell(\log H)^\ell,\qquad
+ \mathfrak S_\ell(B)=\prod_p(1-\nu_\ell(p)/p^\ell).
+\]
+Here is the dependence on \(\ell\) in the proof. The product is at least \(\exp(-C_\ell J^{1/\ell})\): split at \((2J)^{1/\ell}\), using the local lower bound \(p^{-\ell}\) before the split and \(2J\sum_{m>(2J)^{1/\ell}}m^{-\ell}\) after it. Take \(y=(\log H)/(8\ell)\), so the initial CRT modulus is still \(H^{1/8+o(1)}\). For \(p>y\) the local losses are at most \(1/2\) for sufficiently small \(c_\ell\), and the middle mass is
+\(\ll_\ell J/(y^{\ell-1}\log y)\ll_\ell c_\ell(\log H)/\log\log H\).
+Use \(z=(\log H)^{\ell+2}\) and the same Bonferroni argument. The CRT error exponent is \(1/8+O_\ell(c_\ell)+o(1)\); the final losses are \(O_\ell(J(H/D^{\ell-1}+H^{1/\ell}))\). All are negligible relative to the singular series for sufficiently small \(c_\ell\).
+
+For the counterexample, replace the powers \(p^2\) by \(p^\ell\) in the grouped CRT construction, and the Möbius sum by its \(\ell\)-free version with \(d\le x^{1/\ell}\). It is enough to keep the very same \(p\le2\log x\) cutoff and \(x^{1/4}\) group limit. Now there are \(O_\ell(\log^\ell x)\) slots per stage, at least a constant times \(\log^\ell x\) representatives in the group of the largest prime, and the forcing modulus is \(x^{2\ell+o(1)}\). This proves the matching obstruction, with \(a_j=\exp(\Theta_\ell(j^{1/\ell}))\).
+
+## 4. Longer offsets in the squarefree count
+
+The squarefree count (1) in fact holds when \(|n+b|\le H^5\), for a sufficiently small absolute \(\varepsilon_0\). Only the final large-square tail changes. We give the input explicitly because a short-interval count of all squarefree integers alone would not imply the large-divisor estimate needed here.
+
+In the proof of [Pandey, Theorem 1.1, §2.1 and equation (5)](https://arxiv.org/html/2401.13981v2#S2.SS1), there is a fixed \(\eta>0\), which may be taken sufficiently small, such that an interval starting at \(X\) of length \(L_X\asymp X^{1/5-\eta}\) meets square multiples for only \(O(L_X X^{-\eta})\) distinct denominators \(d\gg X^{1/5-3\eta}\) (the dyadic sum costs a logarithm, absorbed by the slack in the proof). Their squares exceed \(L_X\) after decreasing \(\eta\) if necessary, so the same count bounds the number of affected integers, up to endpoint constants.
+
+For a translated interval with starting magnitude \(X\gg H\) and upper magnitude at most \(H^5\), cover it by \(O(H/L+1)\) short intervals, where \(L\asymp X^{1/5-\eta}\le H\); all the starting magnitudes are comparable to \(X\). At denominators above a sufficiently large fixed multiple of \(X^{1/5-3\eta}\), the preceding estimate loses \(O(HX^{-\eta})\). Smaller denominators above \(D=H^{1/8}\) lose at most \(O(H/D+X^{1/5-3\eta})\) by the trivial progression count over the entire length \(H\). Both losses are \(O(H^{1-\delta})\) for an absolute \(\delta>0\). For starting magnitudes \(O(H)\) the elementary endpoint argument works, also for intervals meeting zero or reflected through zero. Sum this power-saving bound over the \(J\) offsets and use (2). This completes the longer-offset version.
+
+In particular, if an admissible sequence satisfies \(a_j\ge\exp(C\sqrt j)\) and \(a_{j+1}-a_j\ge 2 a_j^{1/5}\), for all sufficiently large \(j\) with sufficiently large \(C\), there is a good translate strictly between \(a_j\) and \(a_{j+1}\) for every such \(j\). Use an interval just above \(a_j\) of length \(H=\lceil(3a_j)^{1/5}\rceil\) and \(B=\{a_1,\ldots,a_j\}\); for all large \(a_j\) this interval fits inside the gap and \(n+b\le H^5\). The same count supplies, for every sufficiently large \(N\), shifts \(c\ll (N!)^{1/5}\) for which \(c\) and all \(|n!\pm c|\), \(2\le n\le N\), are nonzero and squarefree. Use \(B=\{0\}\cup\{\pm n!:2\le n\le N\}\) and \(H=\lceil(3N!)^{1/5}\rceil\). This set is admissible: modulo \(4\) its residues are even; modulo \(9\) they lie in \(\{0,2,3,6,7\}\); for \(p\ge5\) there are at most \(4p-1<p^2\) possible residues, since \(n!\equiv0\pmod{p^2}\) for \(n\ge2p\). The number of offsets is negligible compared with \((\log H)^2\). These finite prefixes allow the shift to depend on \(N\).
