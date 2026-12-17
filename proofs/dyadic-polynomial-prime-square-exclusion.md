@@ -214,3 +214,43 @@ In the dependent case, all finite valuations of \(C\) outside the fixed support 
 by the local lifting-the-exponent identity. This also contradicts the required lower valuation. Thus the coefficient \(e\) is passed for every such fixed \(P\).
 
 As a check on the exact carry normalization in (7), a direct integer-polynomial scan verified it on 6,004 constructed modular hits, using both signed remainders, \(2\le e\le5\), and five test polynomials at their small prime values. The asymptotic argument does not rely on the scan.
+
+## Prime factors within a small power of the polynomial value
+
+The last result extends to the following genuine prime-factor range. For any fixed \(P,c,e\) as in the first theorem, **even if \(P(0)\) is even**, there are fixed \(\eta,\theta>0\) such that \(p\mid P(B)\), \(p\ge B^{d-\theta}\), implies \(p^e\nmid 2^n+c\) on every nonzero row
+\[
+ 1\le n\le(e+\eta)\frac{k^2}{\log_2\rho}.
+\]
+Here \(\theta\) can be quite small. The proof is included to make the role of the prime-factor cofactor explicit.
+
+Put \(l=P(B)/p\), so \(l\ll B^\theta\), and apply the ladder to \(l^e(wT^q+c u)\): its value at \(B\) is divisible by \(P(B)^e\) at a hit. Every step of the ladder works with divisor \(P(B)\), not \(p\); its proof only uses the exact divisibility at \(B\). Thus the carry bound is
+\[
+ \|U_m\|\ll_{P,c,e} k^{O_{P,e}(1)}l^e\big(w\rho^q/B^e+u/B\big),
+\]
+and the right side of (7) is multiplied by \(l^e\). For \(n\le(e-\tfrac12)k^2/\log_2\rho\), take \(\theta\) small enough compared to the fixed power slack, then choose the same signed remainder as above. The bound again forces \(U_m=0\), and \(l^e\) cancels in the Matveev contradiction. Therefore assume \(q\asymp_{P,e} k\) in what follows. Since \(p>B^{d-1}\) by a fixed power, \(P\) must be irreducible over \(\mathbb Q\) for a putative arbitrarily large \(B\): otherwise every proper nonconstant integral factor has value \(O_P(B^{d-1})\).
+
+Take \(\lambda\) at an embedding of maximal complex modulus and \(K=\mathbb Q(\lambda)\). Fix a positive integer \(D_0\) with \(D_0/\lambda^m\in\mathcal O_K\). Reduction of the scaled (7) modulo \(B\), followed by multiplication by \(D_0/\lambda^m\), gives
+\[
+ D_0 m! l^e w\lambda^q
+ \equiv D_0\big(\lambda U_m(\lambda)-m! l^e c u\binom{q+m}{m}\big)
+     \pmod{B\mathcal O_K}.
+\]
+Set \(C=(\lambda U_m(\lambda)-m! l^e c u\binom{q+m}{m})/(m! l^e w)\). The congruence shows \(C^\ast=D_0 m! l^e C\in\mathcal O_K\). At every 2-adic place,
+\[
+ v_2(\lambda^q-C)\ge k-v_2(w)-O_{P,e}(1),
+\]
+because \(v_2(l)=v_2(P(B))=v_2(P(0))\) for large \(k\). The archimedean log-size bound on every conjugate of \(C\) is \(\eta k\log 2+O(\log k)\) in the ordinary remainder, and \(\max(\eta,\delta)k\log2+O(\log k)\) in the negative remainder \(s<\delta k\). The extra finite-place height is at most \(e\log l+O_{P,e}(1)\).
+
+If there is any place of \(K\) above 2 where \(\lambda\) is a unit, use that place for the same two-logarithm and dependence argument. Choose \(\delta\) first, then \(\eta,e\theta\) sufficiently small; their contributions to the height have exactly the same effect as in the full-prime proof.
+
+Otherwise \(v_2(\lambda)\ge\alpha>0\) at every place above 2 for a fixed \(\alpha\). If \(C^\ast\ne0\), it has valuation at least \(\min(q\alpha,k-v_2(w)-O(1))\) at all these places. Hence division by the corresponding rational power of two, rounded down to an integer exponent, leaves an algebraic integer. Choose \(\delta\) below the fixed lower bound on \(q\alpha/k\). In the ordinary remainder the exponent is at least \(\delta k-O(1)\), while the log of each archimedean absolute value, in base two, is at most \((\eta+e\theta)k+O(\log k)\). In the negative remainder the valuation exponent is at least \(\min(q\alpha,k-O(1))\), and the archimedean bound is \((\max(\eta,\delta)+e\theta)k+O(\log k)\). The parameters can be chosen so in both cases the resulting nonzero algebraic integer has every complex conjugate of absolute value less than one, contrary to its integral norm.
+
+Finally if \(C=0\), the exact scaled (7) gives, with \(Z=\lambda-B\), \(b_j=\binom{q+j-1}{j}\), \(b=\binom{q+m}{m}\), and \(S=\sum_{j=0}^m b_j\lambda^{m-j}Z^j\),
+\[
+ w\lambda^{q+e}=c u\left(bZ^e-\lambda S\right).
+\]
+Normalize the bracket by \(b(-B)^e\) and set \(x=\lambda/B\). With \(R=b_m/b\le1\), \(R'=b_{m-1}/b\ge0\), its expansion begins
+\[
+ 1-(e-R)x+\left(\binom e2-(e-1)R-R'\right)x^2+O_{P,e}(B^{-3}).
+\]
+The nonzero real-part case gives a nonzero linear term in its squared modulus. In the purely imaginary case the quadratic coefficient in the squared modulus is \(e-2R+R^2+2R'\ge e-1>0\). Thus its modulus is \(1+O(1/B)\) but differs from one, giving a nonzero real Matveev form in \(\log\rho,\log2,\log(|c|b)\) with the earlier contradiction. This completes the prime-factor proof for all parities of the constant coefficient.
