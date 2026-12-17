@@ -254,3 +254,35 @@ For the last error use \(S L^4/a\ll D^{12}/(A^7 a^9)\) and \(a\ge A^{1/4}\). All
                            +o(A^{-1/4}).
 \]
 This contradicts \(v=1\). The upper-slice exclusion follows.
+
+## Carry comparison beyond the critical slice
+
+The constant-scale comparison extends the full exclusion to \(D=O(A^{131/170})\). In particular every actual primitive square on a sufficiently large prime row satisfies
+\[
+                         v_2(p-1)<85(r-1)/471 .
+\]
+To prove the extension it suffices, by the previous section and the negative-\(k\) estimate (valid here since \(131/170<37/48\)), to treat \(k>0\), \(J\gg A^{1/3}\), \(k\gg A^{1/5}\), and \(D/A^{23/30}\to\infty\). The small-\(J\) and small-\(k\) arguments apply unchanged to \(D=O(A^{131/170})\): their error bounds still tend to zero in the stated ranges. Use the two integers
+\[
+ \ell=\frac{16}{A}\big(J^3-27(k/4)^2\big),\qquad
+ \lambda=k^2J-6kE-12\epsilon D^3/A^2 .
+\]
+Both are positive in the remaining range. We have \(\ell=16J^3/A\,(1+O(k^2/J^3))\) and
+\[
+ \lambda=\frac{2k^{5/2}}{\sqrt{3A}}\left(1+
+       O\left(\frac{D+J}{Ak}+\frac{k}{a^3}\right)\right)
+           -\frac{12D^4}{A^3 k}+O\left(\frac{D^5}{A^4 k^2}\right).
+\]
+For the latter equation, first subtract the small quadratic root \(\widetilde J\) before the \(3q\) perturbation. The difference is exactly \(3q/(Ak-2\epsilon D+J+\widetilde J)\). Use \(a^2=(Ak+J-2\epsilon D)/3\), \(q=(k-2a(J-a^2))/A\), then the Taylor coefficients of \(\widetilde J\) already computed. Also
+\[
+ Jk=6E\left(1+O\left(\frac{D+J}{Ak}+\frac{k^{3/2}}{\sqrt A\,E}\right)\right)
+\]
+by (2).
+
+Set \(Z=2^{41}3^{12}D^{30}/A^{23}\), an integer in this range since the dyadic scale \(D^{30}/A^{23}\) tends to infinity. In \(\ell^5\lambda^6\) all the relative errors above, multiplied by \(Z\), are \(o(1)\) except potentially the displayed quartic term of \(\lambda\). Indeed at the top scale \(Z=O(A^{2/17})\), \(k=O(A^{53/255})\), \(J=O(A^{29/85})\); the latter two estimates follow from \(Jk\asymp E\) and the lower bounds on \(J,k\). The quartic relative correction is \(O(D^4/(A^{5/2}k^{7/2}))\), so its square times \(Z\) is \(o(1)\). If \(D/A^{131/170}\to0\) or \(k/A^{1/5}\to\infty\) then even the linear quartic correction times \(Z\) is \(o(1)\). This gives exact \(\ell^5\lambda^6=Z\), the same odd valuation and factor-of-two identities as in the previous critical slice, and the same impossible nonzero gap between a cube and the exact cube \(\ell A/16\).
+
+In the remaining case pass to a subsequence with fixed dyadic \(R=D^{170}/A^{131}>0\) and \(k/A^{1/5}\to k_0>0\). Then \(\lambda\) is eventually a fixed positive integer with \(k_0^5=3\lambda^2/4\). Retaining the linear quartic correction, rather than absorbing it into the error, gives
+\[
+             \ell^5\lambda^6-Z
+         \longrightarrow -72\cdot2^{41}3^{12}\frac{R^{1/5}}{k_0\lambda}.
+\]
+The limit must be an integer. Its fifth power in absolute value has odd part \(3^{69}/\lambda_{\mathrm{odd}}^7\), where \(\lambda_{\mathrm{odd}}\) is the odd part of \(\lambda\). Thus \(\lambda_{\mathrm{odd}}=3^s\), \(s\equiv2\bmod5\), and \(69-7s\ge0\), so \(s=2\) or \(7\). The integer limit has valuation 11 or 4 at 3, respectively. But \(v_3(Z)=12\) and \(v_3(\ell^5\lambda^6)\ge6s\ge12\), so their integer difference is always divisible by \(3^{12}\). It cannot converge to that limit. This proves the claimed extension, without a claim on the remainder of the twelfth band.
