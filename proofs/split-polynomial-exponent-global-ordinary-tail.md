@@ -1,0 +1,51 @@
+# Full ordinary-prime-power tails on split polynomial exponents
+
+*AI-assisted proof note. The global result is for the dependent targets \(a^{P(n)}\pm1\). A separate large-prime bound applies to small residue wings of independent targets. Neither removes the unrestricted Wieferich tail.*
+
+Let \(a\ge2\) be an integer and let \(P\in\mathbb Z[T]\) be a nonconstant polynomial of degree \(D\) which splits completely over \(\mathbb Q\) into linear factors, possibly repeated, and is eventually positive. Fix \(e\ge2\). An odd \(p\nmid a\) is ordinary if \(v_p(a^{p-1}-1)=1\), and \(d_p=\operatorname{ord}_p(a)\). Then for either sign the natural density of rows avoiding **all ordinary** \(p^e\) divisors of \(a^{P(n)}\pm1\) exists and equals the limit of the finite ordinary-prime screens. This holds also for every finite Boolean combination of such tests (allow different fixed \(a,P,e\)).
+
+The corresponding relative density result on prime parameters holds when the diagonal owner \(p=n\) is omitted. For the plus sign this omission is immaterial for all sufficiently large prime parameters. For the minus sign it is immaterial among ordinary primes unless \(P(1)=0\) and the multiplicity of the root 0 is at least \(e-1\); in that exceptional case the diagonal is an actual \(p^e\) divisor at **every** sufficiently large prime parameter (including the nonordinary ones). One may include any fixed initial prime-power tests, including at 2, in the finite screens.
+
+## 1. Local class bounds and small primes
+
+For an ordinary prime, the order modulo \(p^e\) is \(p^{e-1}d_p\). Any hit implies both
+\[
+                       p\mid P(n),\qquad d_p\mid 2P(n).
+\]
+More precisely it requires \(P(n)\equiv b_p\bmod p^{e-1}d_p\), for one residue \(b_p\) if the sign is supported, since membership in the cyclic group gives a unique exponent modulo its order. We use the elementary [interpolation root bound](polynomial-exponent-lifted-order-density.md): for a degree-\(D\) polynomial with leading coefficient \(A\), roots of \(P(y)-b\) modulo \(\ell^u\) lie in at most \(D\) classes modulo \(\ell^{\max(0,\lceil(u-v_\ell(A))/D\rceil)}\). Otherwise interpolation at \(D+1\) separated roots would force the leading coefficient to have greater \(\ell\)-valuation. Combining these local classes, outside a fixed finite set of \(p\), any event is contained in \(O(D^{1+\omega(d_p)})\) classes modulo \(m_p=p^v d'_p\), with \(v\ge1,\ d'_p\mid d_p,\ d'_p\gg_P d_p^{1/D}\).
+
+The integer-proportion upper bounds \(O(D^{1+\omega(d_p)}/m_p)\), and prime-proportion upper bounds \(O(D^{1+\omega(d_p)}/\varphi(m_p))\), are summable over \(p\). Indeed \(d_p\gg_a\log p\), the factor \(p^v\) contributes at least a constant times \(p\) to its totient, and \(D^{\omega(d_p)}\ll_{D,\eta}d_p^\eta\), \(\varphi(d'_p)\gg_\eta(d'_p)^{1-\eta}\) give bounds \(O(1/(p(\log p)^\kappa))\) for some fixed \(\kappa>0\). Chebyshev and partial summation suffice for this final convergence.
+
+Fix a small \(\delta>0\). On a dyadic parameter block \(X<n\le2X\), for \(p\le X^{1-\delta}\), the integer counts have at most \(X^{1-\delta+o(1)}\) total additive errors from replacing the class count by its length-proportional term. For prime rows and \(m_p\le X^{1-\delta/2}\), apply Brun–Titchmarsh on reduced classes, with \(\log(X/m_p)\gg_\delta\log X\); nonreduced classes give at most one prime each. For larger \(m_p\), the trivial interval count, multiplied by at most \(X^{1-\delta+o(1)}\) classes, is \(O(X^{1-\delta/2+o(1)})\). Thus in both sampling modes the tail from any fixed cutoff up to \(X^{1-\delta}\) is bounded by a constant times the summable local tail, plus a vanishing error.
+
+## 2. The full large-prime range by switching to a small multiplier
+
+For all sufficiently large \(p\), \(p\mid P(n)\) implies \(p\mid A_i n+B_i\) for one of the fixed integral primitive linear factors (take \(A_i>0\) and discard their fixed bad primes). Write
+\[
+         A_i n+B_i=p u,\qquad
+         1\le u\ll X^\delta\quad\text{when }p>X^{1-\delta}.
+\]
+Since \(p\equiv1\bmod d_p\), the second congruence above implies
+\[
+           d_p\mid R_i(u),\qquad
+           R_i(U)=2A_i^D P((U-B_i)/A_i)\in\mathbb Z[U].
+\]
+There is no inversion of \(A_i\bmod d_p\): substitute \(A_i n=p u-B_i\) into the integral cleared polynomial first. If \(R_i(u)\ne0\), \(p\) divides the nonzero integer \(\prod_{d\mid |R_i(u)|}(a^d-1)\). Its logarithmic size is \(O_a(\sum_{d\mid |R_i(u)|}d)\ll_{a,P,\eta}(1+u)^{D+\eta}\). Thus all nonexceptional \(u\)'s combined yield \(O(X^{(D+1)\delta+o(1)})\) prime/row pairs (a fixed \(i,u,p\) specifies at most one row). Take \(0<\delta<1/(D+1)\). This is power-small even on prime rows. There is no need for a prime cap: the split factors already imply \(p\ll_P X\).
+
+Only finitely many fixed positive \(u\)'s can make \(R_i(u)=0\). Each gives \(O(X/\log X)\) integer rows; on prime rows the two-affine-linear-forms Brun bound gives \(O(X/(\log X)^2)\), unless the forms are proportional. In the proportional case \(B_i=0\); primality and integrality force \(u=A_i\) or at most finitely many exceptions. This is exactly \(p=n\), with \(P(0)=P(1)=0\). There \(P(n)\) is divisible by \(n(n-1)\); hence the plus term cannot be an actual square modulo \(p^2\). For minus and ordinary \(p\), \(p^{e-1}\mid P(p)\) for all sufficiently large primes \(p\) precisely when the multiplicity at 0 is at least \(e-1\); with \(P(1)=0\) the tame order divides \(P(p)\) automatically. When these two divisibilities hold the assertion even follows from Euler's theorem without ordinariness. The diagonal exceptions stated above follow.
+
+Combining the two ranges, the upper tail outside a finite ordinary-prime screen tends to zero as the screen grows. Finite screens are periodic, and on prime rows their densities are computed over reduced classes by Dirichlet's theorem. Taking finite unions of the error events gives the joint Boolean assertion.
+
+## 3. An unrestricted-prime small-residue wing for independent targets
+
+There is also a switch that makes no ordinariness assumption. Fix integers \(a\ge2\), \(c\ne0\) with \(|c|\) multiplicatively independent of \(a\), and a fixed polynomial \(P\) of degree \(D\) (it need not split; finitely many negative values can be read as rational powers). For \(X<n\le2X\), look at prime divisors \(p\ge X^{1-\delta}\) of \(a^{P(n)}+c\) for which \(n\) has a signed residue \(b\) with \(|b|\le X^\alpha<X\) modulo \(p\). Then \(n=pu+b\), \(0<u\ll X^\delta+1\). Reduction modulo \(p-1\) gives the **actual first-power** contact
+\[
+                         p\mid a^{P(u+b)}+c .
+\]
+Each of these rational target values is nonzero by independence. The product of their cleared numerators for \(|u+b|\ll X^\delta+X^\alpha\) has logarithmic size \(O((X^\delta+X^\alpha)^{D+1})\). Each supporting \(p\) can give at most \(O((1+X/p)(1+X^\alpha))\) possible rows, so a power bound follows whenever \((D+1)\max(\delta,\alpha)+\delta+\alpha<1\).
+
+For a genuine ordinary square witness of \(2^{n^2}+3\), the factor \(1+X^\alpha\) can be removed if the residue wing is expressed as follows. Let \(b_p\) be the least absolute representative of a root of the required lifted exponent class modulo \(p\) under squaring, if that class is a square. If \(b_p\le X^\alpha\) and \(X^\alpha<p/2\), \(n\equiv\pm b_p\bmod p\) gives just two possible residues. The same argument therefore bounds these genuine square-hit pairs by
+\[
+             O\!\left(\frac{(1+X^\delta)(X^\delta+X^\alpha)^{3}}{\log X}\right).
+\]
+When \(p\ge X/(b_0\sqrt{\log X})\) and \(b_p\le b_0\sqrt{\log X}\) with sufficiently small fixed \(b_0>0\), the switched integer \(2^{(u\pm b_p)^2}+3\) is strictly between zero and \(p\), so this wing is entirely empty on large rows. This does not constrain the other wild residues, but unlike an unrestricted moving cutoff it screens the specified lift classes at all prime sizes.
