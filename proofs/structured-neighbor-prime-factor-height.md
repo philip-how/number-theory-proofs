@@ -1,0 +1,47 @@
+# An effective prime-divisor bound when a neighboring integer is factored
+
+*AI-assisted written proof. The effective Subspace Theorem input was checked independently; the application below is not a Lean formalization.*
+
+This is a first-power upper height bound, hence excludes actual square owners in its range as well, but it does not exclude unrestricted singleton Wieferich witnesses.
+
+## Main effective theorem
+
+Fix a budget δ>0. Let p be an odd prime dividing 2^n+1 or 2^n−1, and suppose p−1 is not a power of 2. Write S_0 for the prime divisors of 2(p−1), and put
+    W = ∏_(ell∈S_0)(1+log ell),  s=#S_0.
+Assume W ≤ n^(1−δ) and s=o(log n) uniformly in the family (s fixed is enough; in fact W ≤ n^(1−δ) itself implies s=o(log n), by the lower bound from the first s primes or just ell_j≥j+1). Then
+    log p ≪_δ n log_3 n/log_2 n
+for large n, effectively. Iterated logs can be truncated harmlessly. The same holds replacing p−1 by p+1 if p+1 is not a power of two.
+
+At fixed Fermat color n=2^s r (here s is the color, unrelated to #S_0), p of exact order 2^(s+1)r has p−1=2^(s+1)r k and an odd prime r in its support. In particular the result holds uniformly for arbitrary k supported on any fixed finite prime set. More generally k may have any prime support for which ∏_(ell|k)(1+log ell)≪n^(1−δ) on retaining a fixed smaller δ to absorb the rank prime. This excludes p above exp(C n log_3 n/log_2 n) even at first power without any bound on the mixed order of 2 and the rank prime. Compared with the checked effective abc square-owner cap exp(O(n/log_3 n)), the upper logarithmic range has improved by the unbounded factor log_2 n/(log_3 n)^2 on this structured cone only. For one huge odd factor ell|k it allows log ell ≤n^(1−δ), which is still broad and of course allows arbitrarily large powers of small primes as well.
+
+The inputs are the independently checked [EffectiveSubspace statement](https://math.mit.edu/~drew/alpoge-anon-claude/projects/11-abc-roth-subspace-class-groups/logs/EffectiveSubspace.lean) ([verification of the proof](https://math.mit.edu/~drew/alpoge-anon-claude/), target 18) and the [classical real Matveev logarithmic form bound](https://annals.math.princeton.edu/wp-content/uploads/annals-v163-n3-p09.pdf). The note's application is an ordinary written argument, not Lean formalized. Distinguish from the previous mixed-index theorem: here the auxiliary unit is (p−1)^2, independently in the kernel, and its height is almost exactly 2 log p regardless of the tame index.
+
+## Asymmetric Subspace grid
+
+Let g=log p, u=2^(2n), v=(p−1)^2, U=log u, V=log v. Both u,v are 1 modulo p and are multiplicatively independent by an odd factor of p−1. Take g≥C n log_3 n/log_2 n contrary to the conclusion, with large C fixed. Since p≤2^n+1, g=O(n). Take a large fixed C_0 and I=ceil(C_0 V/g), J=ceil(C_0 U/g), grid dimension R=(I+1)(J+1)−1. Here I is bounded above and below by positive absolute constants and J=O(1+n/g); I,J≥2. Set X_ij=u^i v^j−1 with 0≤i≤I,0≤j≤J, excluding (0,0). Take selected places S={∞}∪S_0. At each select a minimum-norm monomial anchor A and the R independent forms X_A and X_B−X_A for B≠A. The list takes at most R² forms of height zero.
+
+At a finite selected place the difference norm is at most the larger of the two monomial norms. At infinity the same inequality holds (monomials are positive). Only the anchor can cost extra relative to the full product of monomial norms: the factor is ≤max(1,|u^a v^b|_w)/|u^a v^b|_w. Product formula for each monomial and the sum of finite penalties give the upper numerator exp(IU+JV). At p every X is divisible by p, and at all other unselected finite places it is integral. Thus the selected max norms have product at least p H(X). The normalized left side is ≤H(X)^(-R) exp(IU+JV−Rg); here IU+JV≤(2/C_0)Rg using R≥IJ and definitions. Also log H(X)≤IU+JV and log H(X)≥log(u+1) since X_20/X_10=u+1. For large fixed C_0 the left side is ≤H(X)^(-R−1/2).
+
+With theorem parameter t=1, dimension R, list length O(R²), the checked threshold factor B_R is exp(exp(O(R log(R+1)))); the theorem asks B_R(1+sum_(ell∈S_0)log ell)<log H(X). Pick C large so R log(R+1)≤c log_2 n with small c, giving B_R=n^o(1). Since 1+sum log ell≤W≤n^(1−δ) and log H(X)≥U, the height condition holds. The resulting relation has logarithmic coefficient height ≤exp(O(R)), so after collecting constants one obtains a nonzero integer F(u,v)=0 of bidegree at most (I,J) and all nonzero coefficients in [−exp(T),exp(T)], T=exp(O(R))=n^o(1). It is nonzero because the nonconstant monomial coordinates are all distinct.
+
+## Real Newton face and small-degree approximation
+
+At least two terms in F have unweighted log monomial norms within O(T+log(R+1)) of the maximum: choose the weighted maximal term and a term at least 1/(R+1) of its magnitude to permit cancellation. Their exponent differences have opposite nonzero signs, since U,V≫T+log R. Reducing the ratio of these differences shows that there exist positive coprime a≤J,b≤I with |b U−a V|=O(T+log R). Let W_*=u/v^(a/b), positive real, with |log W_*|=O(T+log R). Each monomial has weight j+(a/b)i; its actual U,V log differs from V times this weight by at most I|log W_*|. Weight gaps are multiples of 1/b. Select the maximal rational weight face of F, whether or not it is the original pair. Its nonzero polynomial P(W_*) has degree ≤I and coefficient log height ≤T. Dividing by the maximal power of v bounds
+    |P(W_*)| ≤ exp(O_I(T+log R)−V/b) ≤ exp(−c g).
+If P is constant this contradicts integrality. Otherwise some root β satisfies |W_*−β|≤exp(−c' g), by the product over ≤I roots and leading coefficient of magnitude at least 1. Its degree is bounded, height O_I(T), and it is positive real: W_*≥exp(−O(T+log R)) and nonreal conjugate pairs have distance at least exp(−O_I(T)) by integer polynomial root separation. For the latter assertion one can take the squarefree part of P, whose degree stays bounded and coefficient log bounds follow from Mahler measure, and use its nonzero integer discriminant. Normalize, raise to power b, and obtain
+    |(u^b/v^a) β^(−b)−1| ≤ exp(−c''g).
+If expression vanishes, h(u^b/v^a)=b h(β)=n^o(1), impossible because this is a nonidentity rational p-kernel unit: for a reduced positive ratio c/d≠1 with p|c−d, max(c,d)≥p. Otherwise apply Matveev's real bound on the field Q(β), of bounded degree. Bases are β and distinct ell∈S_0, exponents ≤O(n) since a=O(n/g), v exponents ≤O(g), b=O(1), and u exponent O(n). The logarithmic inverse distance is at most
+    exp(O(s+1)) (s+1)^O(1) (1+log n) (1+T) C^(s+1) W
+with absolute constants depending on bounded I. Indeed choose height parameters O_I(1+log ell) for the prime bases and O_I(1+T+log R) for β, with constant field degree. Factors other than W are n^o(1). This is n^(1−δ+o(1))=o(g), contradiction. The lower bound s=o(log n) follows because even the first s positive integers ≥2 as candidate primes imply log W≥(s/2) log log(s/2) for s sufficiently large.
+
+The p+1 proof sets v=(p+1)^2. The same argument also applies to a positive integer v≡1 mod p, multiplicatively independent of 2, of logarithmic height comparable to log p, with the corresponding support budget.
+
+## Unrestricted limitation and a failed extension
+
+The small prime-support product is needed both for the effective height threshold and the archimedean logarithm bound, and cannot be inferred just from a primitive Wieferich witness. It is tempting to select only ∞,2,p and use at p the binomial Taylor basis (u−1)^i(v−1)^j. This saves exactly the missing v-prime cancellation via v−1 divisible by p, but p now enters the threshold with cost B_R log p. In the required grid log H(X) is only polynomial in R times log p, so B_R log p overwhelms it; that does not remove the auxiliary support hypothesis. A generic congruence square owner can sit far below either structured cap, with unrelated p−1 and p+1. No fixed-shift squarefree-infinitude is established.
+
+## Factor bases need not be prime; depth when both neighboring factors are supported
+
+One can replace the prime-support product W by a product over arbitrary integer generators B_i≥2 in a chosen representation p−1=∏ B_i^(e_i) with nonnegative integral exponents. Require ∏(1+log B_i)≤n^(1−δ) and a nonpower-of-two neighbor. For the subspace threshold include all primes of the B_i, whose summed log norms are ≤∑log B_i≤∏(1+log B_i)−1; for Matveev use the B_i as bases and merge duplicates (and base 2), number of generators o(log n) provided duplicates have been removed and B_i distinct. This permits p−1=(smooth part)·C with an arbitrary composite cofactor C as large as exp(n^(1−δ')/W_smooth), including the rank prime therein; no factorization of C is needed for the quantitative logarithm bound. It also permits large-power moving bases B_i, subject to the product of logs, rather than requiring their prime supports fixed.
+
+For a true p^h|2^n±1 witness, whenever D is a positive integer congruent to 1 mod p^h, independent of 2, with log D asymptotic to a constant times h log p, and with the same generator budget, the proof bounds h log p≪ n log_3 n/log_2 n. Use v=D, replace g by h log p in the omitted-prime gain and the kernel-height bound. For example, take D=(p²−1)² when h=2; its log height is asymptotic to 4 log p. This controls the depth-weighted height when both p−1 and p+1 have a suitable joint generator budget, but does not improve depth from support of p−1 alone. In general v=(p^h−1)² is exactly 1 modulo p^h and fits if its generator support does.
