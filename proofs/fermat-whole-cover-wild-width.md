@@ -21,3 +21,38 @@ Sieve r primality on q∈[CkR,2CkR+1] splitting E_k. For squarefree a coprime to
 Both divisor mean estimates follow from expansion of the multiplicative ratios and convergence of their divisor coefficient /d sums.
 
 Taking K=exp((log R)^(1−ε)) makes the exceptional rank set reciprocal-summable. Under an eventual W-cover, for density-one u the largest prime divisor r can be taken outside those exceptions and with r≥X^η for arbitrarily small fixed η>0 at arbitrarily high probability (Dickman or standard smooth-number tail). The exceptional large rank probability tends zero by summability. Letting η small and ε a little smaller than the target yields W_s(u)≥u exp((log u)^(1−ε_target)) on density-one odd rows. More strongly, polynomial K=R^δ gives exceptional upper dyadic prime-rank proportion O_s(δ). Given target failure fraction ε choose η with smooth-number proportion <ε/2 and then δ small so total reciprocal mass of exceptional rank primes in [X^η,X] is <ε/2 by the bound O_s(δ log(1/η)). On the remaining rows u, one divisor r≥X^η contributes at least δ log r of extra wild width, while all other large prime ranks supply the rad(u) contribution. As log(u/rad u)=O_P(1), GRH gives W_s(u)≥u^(1+c_{s,ε}) on lower density at least 1−ε under a whole cover. None of these conditional statements proves the squarefree row target by itself.
+
+
+## A quantitative unconditional lower tail
+
+Put \(L=\log\log X\) and fix \(0<\tau<1/2\). Under the same whole-cover hypothesis the fraction of odd \(u\le X\) with \(\log W_s(u)-\log u\le\tau L^2\) is at most
+\[
+ (\log X)^{-I(\tau)+o(1)},\qquad
+ I(\tau)=\sup_{\lambda\ge0}\left(1-\frac{1-e^{-\lambda}}{\lambda}-\lambda\tau\right)>0,
+\]
+with the quotient interpreted continuously at zero. This is an upper bound on the probability, not an asserted asymptotic rate on both sides.
+
+Here is a direct Chernoff calculation for the additive lower envelope. Truncate \(S=\sum_{r\mid u}\log\log r\) to odd primes \(r\le Y=X^{1/L^2}\), calling the truncated sum \(S_Y\). To bound \(\mathbf E e^{-\lambda S_Y/L}\), expand the product over these primes of \(1-h_r\mathbf1_{r\mid u}\), with \(h_r=1-e^{-\lambda\log\log r/L}\in[0,1]\). Even Bonferroni truncation at \(k=O_\lambda(L)\) gives an upper bound; this weighted version follows by independent thinning with probabilities \(h_r\). Replace each divisibility probability by \(1/d+O(1/X)\), where \(d\) is the product of the selected primes. The counting error is \(X^{-1+o(1)}\) since \(Y^k=X^{o(1)}\). The completed Euler product differs by at most the elementary symmetric tail \(\sum_{j>k}(\sum h_r/r)^j/j!\), exponentially small in \(L\) with arbitrarily large rate by taking the constant in \(k\) large. Prime harmonic summation gives
+\[
+ \log\mathbf E e^{-\lambda S_Y/L}
+ \le -L\int_0^1(1-e^{-\lambda t})\,dt+o(L).
+\]
+The truncation of the sum to \(Y\) only weakens the lower bound for \(S\).
+
+The penalties in the first section are \(o(L^2)\) off a set of probability \(\exp(-\omega(L))\). For the \(\log_3 r\) penalty, impose \(\omega(u)\le L^{3/2}\) using \(\mathbf E 2^{\omega(u)}\ll e^L\), which follows by expanding over squarefree divisors. For the exceptional ranks, their reciprocal sum is bounded, so the same expansion with weight \(\exp(\tfrac12\log L)\) shows that the chance of more than \(L/\sqrt{\log L}\) exceptional prime divisors is \(\exp(-\omega(L))\). Each one contributes at most \(L\). Finally \(\log(u/\operatorname{rad}u)\) has uniformly bounded positive exponential moments of order \(\nu<1\): its exponential equals \(1*g\) with nonnegative multiplicative \(g\), \(g(p)=0\), and \(\sum_{a\ge2}g(p^a)/p^a=O_\nu(p^{\nu-2})\). Apply Markov at the threshold \(L^{3/2}\). Now Chernoff's inequality with the displayed Euler bound proves the stated estimate, optimizing over fixed \(\lambda\).
+
+## Stronger GRH consequence without a smooth-number estimate
+
+Under the Dedekind GRH assumption used in the small tame-index sieve, for every sufficiently small fixed \(t>0\) one has
+\[
+ \limsup_{X\to\infty}\mathbf P_{u\ {\rm odd}\le X}
+      [\,W_s(u)\le u^{1+t}\,]\ll_s t .
+\]
+More generally \(W_s(u)\ge u\exp(\log u/f(u))\) on a density-one set for every \(f(u)\to\infty\).
+
+Indeed, for small \(\delta>0\), call a large prime rank \(r\) bad if any actual primitive prime at that rank has tame index \(k\le r^\delta\). Apply the preceding small-index estimate on dyadic intervals with \(K=(2R)^\delta\). The cumulative bad log weight is
+\[
+ \sum_{\substack{r\le X\\r\ {\rm bad}}}\frac{\log r}{r}
+ \ll_s \delta\log X+\log\log X ,
+\]
+uniformly for \(\delta\) below a sufficiently small fixed constant. This follows by multiplying the dyadic count by \(O(\log R/R)\) and summing. Hence the total \(\log r\) of bad prime divisors of a random odd \(u\) has expectation of this order. Outside a proportion \(O_s(\delta+\log\log X/\log X)\), for \(u\ge\sqrt X\) that bad mass is at most \(\tfrac14\log u\). Apart from the bounded initial ranks and \(\log(u/\operatorname{rad}u)\), the other prime rank divisors have total log mass at least \(\tfrac34\log u\). For each good divisor the actual covering witness satisfies \(p_r\ge r^{1+\delta}\). After the rad loss is charged, the excess \(\log W_s(u)-\log u\) is at least \(\tfrac12\delta\log u\), except where the rad loss exceeds a fixed small multiple of \(\delta\log X\). Its exponential tail was proved above. For fixed \(t\) use \(\delta=4t\). For varying \(f\), replace it by a nondecreasing minorant if necessary and use \(\delta_X=\max(C\log\log X/\log X,4/f(\sqrt X))\), with \(C\) large. The exceptional proportion tends to zero. This still does not establish a contradiction to the whole-cover hypothesis.
