@@ -71,3 +71,26 @@ The theorem also holds for \(\lambda>0\) in the same compact range with \(\lambd
 Now \(u/v=L/(KU)\) approximates \(\beta=\lambda\alpha\), a root of \(bT^{e+1}-aR\). The same elementary nonzero evaluation and mean value bound give \(\log v\ge(1+\rho+o(1))\log U/(e+1)\). Its minimal-polynomial log coefficient norm is \(O_e(1+\log a+\log b+\log R)=o(\log U)\): the leading coefficient divides \(b\), and roots of the containing binomial have modulus \(\beta\). The denominator and local-factor arguments are unchanged. If \(\beta\) is rational, the denominator of \(\beta\) in lowest terms has \((e+1)\)-st power dividing \(b\); in particular \(K\lambda x=K\beta U\) is integral. Thus the same exact stationary identity holds, and nonzero \(\Delta\) has magnitude at least \(b^{-1/(e+1)}\), contradicting the permitted small shift.
 
 One can allow \(a,b\le x^\kappa\) here too for sufficiently small fixed \(\kappa>0\) depending on \(e,\epsilon,\eta\), now taking the effective theorem's constant into account. For example fix \(\gamma=1/(j+1)<\rho/4\), and let \(C_*\) be the maximum of the checked Ridout constants for degrees \(2,\dots,e+1\) at that \(\gamma\). Choose \(\kappa\) so that \((2+\gamma)\kappa<\rho-\gamma\), \(\kappa<\rho\), \(2\kappa/(e+1)<\eta\), and \(C_*\kappa<1/(4(e+1))\). Liouville evaluation gives \(\log v\ge(1+\rho-\kappa+o(1))\log U/(e+1)\), while the checked threshold is at most \(C_*(\kappa+o(1))\log U\); the rest is unchanged. Without the rational derivative ratio, this scalar argument alone does not cover an arbitrary algebraic \(\lambda\).
+
+## Balanced products and a first-power divisor result
+
+Let \(d\ge2\) be fixed and \(e_1,\dots,e_s\) be positive integers with sum \(d\). Write \(N=R U^d\) and \(x=N^{1/d}\) as before. Choose positive rationals \(\rho_i\) in a fixed compact subset of \((0,\infty)\), with logarithmic heights \(o(\log N)\), and put \(\lambda=(\prod_i\rho_i^{e_i})^{-1/d}\), \(\lambda_i=\lambda \rho_i\). Then \(\prod_i \lambda_i^{e_i}=1\). Suppose
+\[
+ N+t=\prod_{i=1}^s p_i^{e_i},\qquad p_i\in\mathbb Z_{>0},\qquad |p_i-\lambda_i x|\le x^{1/2-\epsilon}.
+\]
+If \(\lambda R^{1/d}\) is irrational, this is impossible eventually for \(0<|t|\le x^{d-1-\eta}\). Without the irrationality assumption, it is impossible for \(0<|t|\le x^{d-2-\eta}\). No primality or coprimality of factors is assumed.
+
+Take a positive integer \(K\) clearing the denominators of all \(e_i/\rho_i\), with \(\log K=o(\log N)\), and let \(L=K\sum_i(e_i/\rho_i)p_i\). Write \(p_i=\lambda_i x(1+y_i)\). The product equation gives \(\prod_i(1+y_i)^{e_i}=1+t/x^d\). Since \(\sum_i e_i y_i=O_d(\max_i |y_i|^2+|t|/x^d)\) by taking logarithms,
+\[
+ |L-Kd\lambda x|\ll K\bigl(x^{-2\epsilon}+|t|/x^{d-1}\bigr).
+\]
+Thus \(L/(KdU)\) approximates \(\beta=\lambda R^{1/d}\) and all arguments above apply: \(\beta^d\) is rational of log height \(o(\log N)\), its minimal polynomial has log coefficient norm \(o(\log N)\), and elementary evaluation in the containing binomial guarantees an exponentially large reduced denominator. If \(\beta\) is rational, then \(Kd\lambda x=Kd\beta U\) has denominator \(\exp(o(\log N))\), so the same absolute error forces exact equality despite that number not necessarily being integral. Therefore \(\sum_i e_i y_i=0\) exactly. Then
+\[
+ \log(1+t/x^d)=-\tfrac12\sum_i e_i y_i^2
+   +O_d((\max_i |y_i|)\sum_i e_i y_i^2).
+\]
+At least one \(p_i-\lambda_i x\) is nonzero (otherwise \(t=0\)) and has absolute value \(\exp(-o(\log N))\) or larger, since each \(\lambda_i x=\beta U\rho_i\) is rational with denominator \(\exp(o(\log N))\). Hence \(|t|\ge x^{d-2-o(1)}\), a contradiction.
+
+In particular with \(N=n!\), \(d=2\), there is **no divisor at all** in the \(x^{1/2-\epsilon}\)-width window at \(\lambda\sqrt{n!}\) for any fixed positive scale with \(\lambda^2\in\mathbb Q\), whenever \(0<|t|\le x^{1-\eta}\). In this case \(\beta=\lambda\sqrt R\) is irrational at all sufficiently large \(n\): any prime in \((n/2,n]\) exceeding the fixed numerator and denominator of \(\lambda^2\) has exact odd valuation in \(n!\) and hence in \(\lambda^2 R\). The same applies to moving \(\lambda^2\) of log height \(o(n)\), since primes in \((n/2,n]\) have total log mass \(\gg n\). The balanced-factor claim follows for a candidate divisor in this window, because the other factor \((N+t)/p\) is in a corresponding window at the inverse scale, with width \(O(x^{1/2-\epsilon})\), absorbed by lowering \(\epsilon\). This ordinary-divisor exclusion is not a consequence of upper bounds on repeated prime factors. Analogous irrationality by primes in \((n/2,n]\) holds for any fixed rational \(\lambda^d>0\) and any fixed \(d\ge2\), so on such factorial rows the larger shift range \(x^{d-1-\eta}\) is available.
+
+For higher unbalanced root scales and a quantitative approach to the limiting window width, see the [higher-root argument](smooth-shifted-integer-divisor-root-windows.md).
