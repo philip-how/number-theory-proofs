@@ -182,3 +182,10 @@ On the same reciprocal line with **odd** \(q\), put \(N=(3^q+4)/p\). If \(3^q\le
  4w\equiv 8+q\bigl(6n+3q_q(3)\bigr)\pmod {q^2}.
 \]
 This is an exact necessity for an actual square, not just a tame contact. The odd-\(q\) identity also excludes \(w=0\) in this range. In the even-\(q\) range of the preceding torsion reduction (take \(k=2\)), \(w=0\) is excluded because \(A\) is odd. Thus these special reciprocal lines exclude all base-2 Wieferich owners in the stated height ranges, without any assumption about their frequency.
+
+A **second divisor switch** gives a cofactor constraint without assuming any phase distribution. For odd prime \(q>3\), keep \(N=(3^q+4)/p=qj-7\). For every prime \(\ell\mid N\), set \(h=N/\ell\). The integer \(G=3^{h+7}-(-4)^j\) is nonzero, and
+\[
+ \ell\mid G,\qquad
+ G/\ell\equiv (-4)^{j-1}h\bigl(jp+4q_\ell(3)\bigr)\pmod\ell .
+\]
+Indeed \(qj=\ell h+7\), and expanding \(3^{qj}=3^{h+7}(3^{\ell-1})^h=(-4+p\ell h)^j\) modulo \(\ell^2\) gives both claims. In particular \(N\) cannot be prime when \(N>3^8+4^j\), and any square borne by \(N\) at \(\ell\) also divides \(G\). On the even reciprocal line with \(q=2a\) and \(a>3\) prime, the same argument applies to \(N=(3^a-C)/p=aj-c\), where \(C=-2E,\ c=3-C\). It gives \(G=3^{h+c}-C^j\), \(\ell\mid G\), and \(G/\ell\equiv C^{j-1}h(jp-C q_\ell(3))\bmod\ell\). These constraints are useful when the switched cofactor \(h\) and quotient \(j\) are small; they do not eliminate all large complementary factors.
