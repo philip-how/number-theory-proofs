@@ -10,7 +10,7 @@ Each such prime has a first positive witness at \(j\le mX\). The bound is unifor
 
 ## Partition by the small-prime-power part of the order
 
-Use any fixed certified \(0<\delta\le1/4\) for the lower relative natural density of base-2 non-Wieferich primes, for example the [determinant density theorem](non-wieferich-density-general-fourth-digit.md). Put \(Q=\sqrt X\), \(\kappa=\min(\epsilon/12,1/100)\), \(\lambda=\min(\epsilon/8,1/100)\), \(\beta=\delta\kappa/8\), \(\beta_0=\beta/2\), \(z=X^\beta\), \(D=X^\kappa\), and \(K=\operatorname{lcm}(1,\ldots,\lfloor z\rfloor)\). The actual size of \(K\) will not enter the large sieve.
+Use any fixed certified \(0<\delta\le1/4\) for the lower relative natural density of base-2 non-Wieferich primes, for example the [determinant density theorem](non-wieferich-density-optimized-fourth-digit.md). Put \(Q=\sqrt X\), \(\kappa=\min(\epsilon/12,1/100)\), \(\lambda=\min(\epsilon/8,1/100)\), \(\beta=\delta\kappa/8\), \(\beta_0=\beta/2\), \(z=X^\beta\), \(D=X^\kappa\), and \(K=\operatorname{lcm}(1,\ldots,\lfloor z\rfloor)\). The actual size of \(K\) will not enter the large sieve.
 
 Keep non-Wieferich primes \(p\in[(\delta/4)Q,Q]\) with \(r_p=\operatorname{ord}_p(2)\ge\sqrt Q/(\log Q)^2\). Only \(o(Q/\log Q)\) primes in this interval can have lower order, by counting the prime divisors of \(\prod_{j\le\sqrt Q/(\log Q)^2}(2^j-1)\). Let \(d_p=\gcd(r_p,K)\) and discard primes with \(d_p>D\). Indeed
 \[
@@ -45,3 +45,10 @@ The mean \(q_\ell\)-losses with \(z<q_\ell\le\sqrt Q\) sum to \(O((Q/\log Q)L/z)
 The same result holds uniformly with \(t=t_0+h u\) for \(1\le u\le X\), any integer \(t_0\), and any nonzero integer step \(|h|\le\exp(X^{1/2-\eta})\) for fixed \(\eta>0\). Before partitioning, discard \(p\mid h\), at cost \(O(\log|h|/\log Q)=o(Q/\log Q)\). The frequencies \(h k/p\) just permute the distinct nonzero fractions with denominator \(p\), so the same spacing and proof apply.
 
 For fixed \(m\), a different use of the unweighted \(I_p\), together with [Erdős–Murty's stronger typical-order bound](https://www.impan.pl/shop/en/publication/transaction/download/product/83856), gives the smaller exceptional count \(O_m(X^{3/4}\log X\exp(-c(\log X)^\gamma))\) for some absolute \(c,\gamma>0\). Use \(K=m\) for a single class, ignore \(p\mid m\), and apply the same large sieve with variance \(\le\sum_p\rho_p\) rather than \(\sum_p1/\rho_p\); union over the fixed \(m\) residues and both signs.
+
+
+## A certified lower density of bad exponents
+
+In every progression of the theorem the nonsquarefree terms have relative lower natural density \(\gg X^{-1/2-\kappa}/\log X\). To see this, join two surviving primes \(p,q\) if \(p\mid r_q\) or \(q\mid r_p\). Because all are in \([(\delta/4)Q,Q]\) and \(r_p\mid p-1\), this graph has bounded degree: a larger neighbor is \(kp+1\) with bounded \(k\), and there is at most one smaller prime divisor of \(p-1\) from this interval for large \(Q\). A color class has no joins and retains a constant fraction of the surviving \(J\)-weight.
+
+In \(j=b+m n\), the witness from \(p\) in that class specifies one residue modulo \(p r_p/g_p\), where \(g_p=\gcd(r_p,m)\) (this \(g_p\) is a gcd, not the earlier centered function). Condition on \(n\bmod\operatorname{lcm}_p(r_p/g_p)\). For the primes whose tame residues match, the remaining congruences modulo the distinct \(p\)'s are independent, since no such \(p\) divides the common tame modulus. The sum of their conditional probabilities is at most \(\sum_{p\asymp Q}1/p=O(1/\log Q)\), so their conditional union has probability at least a constant times that sum. Average over the tame modulus to get relative density \(\gg\sum_p g_p/(p r_p)\). The contribution of a selected witness is at least \(J_p/(p^2d_p)=1/(p r_p)\); summing its weight gives \(\gg1/(D Q\log Q)\). These congruences themselves define a periodic subset, so no existence of a density for all nonsquarefree exponents is assumed.
