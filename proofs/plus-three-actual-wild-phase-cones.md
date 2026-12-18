@@ -52,7 +52,7 @@ In the rational-label result, take \(P\ge X\) and allow \(1\le a\le p^\mu,\ |b|\
 \[
         3\mu+\nu<1,\qquad 2\mu+2\nu<1.
 \]
-Then density-one prime rows \(X<n\le2X\) exclude all such ordinary owners \(p\ge X\) admitting a label with \(an\ne b\), with **no imposed upper prime bound**. Indeed, apart from finitely small rows \(k=(an-b)/p\ge1\): \(b<p/2\) excludes a negative \(k\), and if \(k=0\) then \(n\le p^\nu\), and \(p\mid 2^b-(-3)^a\) with \(b=an\); in that case \(p\le X^{1/(1-\mu)+o(1)}\) is not forced merely by the label. To include these \(k=0\) cases uniformly, separate them as follows. For \(p\) so large that a \(k=0\) representation is possible with \(b=an\), the label is the literal integer \(\alpha_p=n\), not an independent short slope. The power-scale exclusion just stated is therefore for labels with \(an\ne b\); this exclusion is automatic for dyadic prime bands with \(p^\nu<X\). Under this necessary nontriviality condition, \(p\le(2X)p^\mu+p^\nu\), hence \(p\ll X^{1/(1-\mu)}\). In dyadic size \(P\), the general box estimate has
+Then density-one prime rows \(X<n\le2X\) exclude all such ordinary owners \(p\ge X\) admitting a label with \(an\ne b\), with **no imposed upper prime bound**. The nontriviality condition is automatic if \(p^\nu<X\), and necessary at larger primes because a literal label \(b=an\) yields no height ceiling. For a nontrivial label, \(k=(an-b)/p\) is positive: \(b<p/2\) rules out a negative \(k\). Hence \(p\le(2X)p^\mu+p^\nu\) and \(p\ll X^{1/(1-\mu)}\). In dyadic size \(P\), the general box estimate has
 \[
  A\asymp P^\mu,\qquad C\ll 1+P^\nu+XP^{\mu-1}.
 \]
