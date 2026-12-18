@@ -3,8 +3,9 @@
 *AI-assisted proof note.* Let \(\mathcal O_3\) be the primes \(p>3\) with \(3^{p-1}\not\equiv1\bmod p^2\). Then
 \[
  \liminf_{Y\to\infty}\frac{\#\{p\le Y:p\in\mathcal O_3\}}{\pi(Y)}
-       \ \ge\ \frac{3-2\log3}{37}
-       \ =\ 0.0216966330\ldots .
+       \ \ge\ \frac{133749}{409600}
+       \left(\frac34-\frac{\log3}{3}-\frac{4\log2}{9}\right)
+       \ =\ 0.0247287044\ldots .
  \tag{1}
 \]
 The proof is unconditional. It adapts [Bachmann's determinant method](https://arxiv.org/html/2612.09531v1) with different row and column sets. This does not improve the available bound for the union of base-2 and base-3 non-Wieferich primes, or settle Erdős #1102.
@@ -131,24 +132,71 @@ The uniform-scaler nullity surrendered in that strip is only
 \(\int_{2/3}^1u/3\,du=5/54\).
 Thus the net low improvement over the earlier uniform calculation is \(1/36\).
 
+### Extra low-prime rank loss from the paired blocks
+
+Let \(T=n/p=m+\eta\) with \(m=\lfloor T\rfloor\). Restrict first to \(m\) in any fixed bounded range. For a representative \(0<x<p/2\) with \(x\equiv0\pmod3\) and \(x/p<\min(\eta,1-\eta)\), the full block consists of the center \(x\) and the pairs \(jp\pm x\), \(1\le j\le m\). We can ignore \(O(1)\) exceptions at the omitted endpoints. If \(p\equiv2\bmod3\), transpose the block and use \(K^{\mathsf T}=D^{-1}KD\) on its unit indices to normalize the row and column class lists as in the case \(p\equiv1\bmod3\).
+
+Write \(r=p\bmod3\), \(a=jp+\epsilon x\) with \(\epsilon=\pm1\) (for the center \(j=0,\epsilon=1\)). The leading endpoint residue \(L_k(a)=p^kJ_k(a)\bmod p\) is the reduction of
+\[
+ \sum_{\substack{\ell<4a/p\\\ell>0\ {\rm odd},\ \ell\equiv a/r\ (3)}}(4/\ell)^k
+ -
+ \sum_{\substack{\ell<2a/p\\\ell>0\ {\rm odd},\ \ell\not\equiv -a/r\ (3)}}(2/\ell)^k.
+\]
+Indeed an odd denominator \(\ell p\) at the upper endpoint is on exactly one side, determined modulo \(4\), and the lower endpoint has the two residue classes \(2a-1,2a+1\bmod6\). In the paired block \(a/r\equiv j\); the two upper thresholds straddle \(4j\) inside \((4j-2,4j+2)\), where the odd numbers \(4j\pm1\) are not in class \(j\). The lower thresholds straddle \(2j\) inside \((2j-1,2j+1)\), with no odd integer strictly inside. Thus both \(L_k\) agree on the pair. The center has both \(L_k=0\).
+
+For distinct indices \(a=jp+\epsilon x,b=j'p+\epsilon' x\), the entry of \(p^2K\) reduces to
+\[
+ -\frac{L_1(a)-L_1(b)}{j-\epsilon\epsilon' j'} .
+\]
+The factor complementary to the one divisible by \(p\) is \(2\epsilon x\bmod p\), so the displayed normalization is exact. Diagonal entries are \(L_2(a)\). Swapping both pairs simultaneously leaves this block invariant off the center. The center row changes sign under swaps of column pairs, whereas the center column is unchanged under swaps of row pairs. Therefore the block intertwines row reflection with a **negative** center and column reflection with a **positive** center. If \(m\equiv0,2\bmod3\), the number of retained row pairs equals the number of retained column pairs. The two reflection eigenspaces have opposite dimension mismatches of one, so the rank loses one more than the rectangular bound. This uses only odd characteristic.
+
+The added loss at such a prime is \(p\min(\eta,1-\eta)/3+O(1)\). These bands have \(m\ge2\) and do not overlap the cheaper clearing strip \(2/3<p/n<1\). For each fixed \(m\) the integrated triangle in \(u=p/n\) has area \(1/[6m(m+1)(2m+1)]\). Sum first over a fixed menu and then enlarge it. The extra contribution is
+\[
+ \sum_{\substack{m\ge2\\m\equiv0,2\ (3)}}\frac{1}{6m(m+1)(2m+1)}
+ =\frac{9-3\log3-8\log2}{18}.
+\]
+To see the sum, use \(1/[m(m+1)(2m+1)]=1/m+1/(m+1)-4/(2m+1)\), whose full sum is \(3-4\log2\). The subseries \(m=3j+1\), through \(j=J-1\), is \(H_{3J}+H_J/3-4H_{2J}/3\), tending to \(\log3-4\log2/3\).
+
 ## 5. Density extraction
 
-Multiply the chosen diagonal scalers over primes; this gives an integer matrix with nonzero determinant. Its logarithmic height is bounded above by the real height plus all clearing costs. At a prime, rank deficiency of the reduced integral matrix gives at least that valuation of the determinant. The high Wieferich profile has integral \(67/36\), the baseline total clearing integral is \(71/36\), and the low row/column contribution just proved is \((2-\log3)/6+1/36\) net of its extra clearing saving. After subtracting the trivial allocation for base-3 Wieferich primes this yields
+Multiply the chosen diagonal scalers over primes; this gives an integer matrix with nonzero determinant. Its logarithmic height is bounded above by the real height plus all clearing costs. At a prime, rank deficiency of the reduced integral matrix gives at least that valuation of the determinant. The high Wieferich profile has integral \(67/36\), the baseline total clearing integral is \(71/36\), and the low row/column contribution just proved is \((2-\log3)/6+1/36\) net of its extra clearing saving, plus the reflection contribution above. After subtracting the trivial allocation for base-3 Wieferich primes this yields
 \[
  \sum_{p\in\mathcal O_3} w(p/n)\log p
    \ge \bigl(\delta+o(1)\bigr)n,\qquad
- \delta=\tfrac14-\tfrac16\log3>0.
+ \delta=\tfrac14-\tfrac16\log3+\tfrac{9-3\log3-8\log2}{18}
+        =\tfrac34-\tfrac13\log3-\tfrac49\log2>0.
 \]
 All sums over fixed scaled intervals here use the prime number theorem.
 
-For the natural-density bound, start at \(n\sim Y/8\) and use the weighted inequality at the smaller scales obtained by dividing by 4 or 6, with weights \(3/4\) and \(1/4\) at each step. Use a fixed finite number of levels first. The corresponding weight functions satisfy
+For natural density, use the eight scale denominators and weights
 \[
-    V_0(u)=w(u),\qquad
-    V_{j+1}(u)=w(u)+\tfrac34 V_j(4u)+\tfrac14 V_j(6u).
+\begin{array}{c|rrrrrrrr}
+d_i&1&4&6&16&24&64&96&384\\
+a_i&2&3/2&3/5&9/10&33/25&9/50&177/100&147/80 .
+\end{array}
 \]
-Every \(V_j\) is bounded by \(1/2\). For \(u<1\) this follows inductively since \(w(u)=0\) and the two coefficients add to one. For \(u\ge1\) no grandchildren can contribute, so only \(w(u)+\tfrac34w(4u)+\tfrac14w(6u)\) is needed. That expression rises to \(1/2\) on \([1,4/3]\), equals \(1/2\) on \([4/3,2]\), and never exceeds \(1/2\) after \(2\). Rounding the scale lengths changes the bound by \(o(1)\) for each fixed number of levels: away from \(u=1\) the weights are continuous piecewise linear, and at a crossing of \(u=1\) the branch of the explicit upper bound on the active side still applies.
+The function \(G(u)=\sum_i a_i w(d_i u)\) has cap 1. For a reproducible exact certificate, at its distinct right-hand breakpoints its values are:
 
-At each level the weighted lengths shrink by \((3/4)/4+(1/4)/6=11/48\), so their total after increasing the level bound is asymptotic to \(48n/37=6Y/37\). Summing the weighted inequalities, bounding \(\log p\) by \(\log Y\), and applying the prime number theorem gives \((12/37)\delta\), exactly (1). The same weighted inequality also gives lower reciprocal-prime density at least \(\delta/(67/36)\) by integration and partial summation.
+| \(u\) | \(G(u)\) | \(u\) | \(G(u)\) |
+|---:|---:|---:|---:|
+| \(1/384\) | \(49/160\) | \(1/12\) | \(1\) |
+| \(1/288\) | \(49/80\) | \(1/8\) | \(1\) |
+| \(1/192\) | \(147/160\) | \(1/6\) | \(47/50\) |
+| \(1/96\) | \(363/400\) | \(2/9\) | \(62/75\) |
+| \(1/72\) | \(599/600\) | \(1/4\) | \(199/200\) |
+| \(1/64\) | \(1\) | \(1/3\) | \(1\) |
+| \(1/48\) | \(189/200\) | \(1/2\) | \(1\) |
+| \(1/32\) | \(331/400\) | \(1\) | \(14/15\) |
+| \(1/24\) | \(89/100\) | \(4/3\) | \(1\) |
+| \(1/18\) | \(9/10\) | \(2\) | \(1\) |
+| \(1/16\) | \(1\) | \(8\) | \(0\) |
+
+The function is affine between knots and has only upward jumps. Choose \(n\le Y/8\) to be the largest multiple of \(384\); adding the weighted inequalities at the integral scales \(n/d_i\) gives
+\[
+ \sum_{\substack{p\le Y\\p\in\mathcal O_3}}\log p
+ \ \ge\ (\delta+o(1))n\sum_i a_i/d_i.
+\]
+Here \(\sum_i a_i/d_i=133749/51200\). Divide by \(\log Y\) and use the prime number theorem to get (1). Integrating the single-weight inequality also gives lower reciprocal-prime density at least \(\delta/(67/36)\).
 
 As a check on the rational clearing and high-prime rank calculations, direct exact arithmetic tested 156 medium-scale, 102 high-scale, and 40 low-scale parameter choices, subtracting the displayed first-order correction to test the ideal high-prime Gram profile. No numerical test is needed for the proof.
 
