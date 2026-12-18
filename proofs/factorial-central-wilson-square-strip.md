@@ -2,6 +2,8 @@
 
 *AI-assisted proof note. The exclusions apply to specified prime-size strips, not unrestricted squarefreeness.*
 
+The [earlier midpoint valuation budget](factorial-midpoint-square-valuation-budget.md) proves the same aggregate central estimate after rescaling its width parameter, and contains the same key reflection identity. Here the counts are organized by physical row parity and combined with the endpoint strip, giving a single simultaneous exclusion statement.
+
 ## Result, unconditional
 Fix A,C >= 0. For each parity separately, the number of n <= X for which either n!+1 or n!-1 has a prime-square divisor p^2 with |p-(2n+1)| <= C sqrt(n) is at most (C^2/8+o(1))X. For primes in the endpoint strip n<p<=n+1+A sqrt(n), the corresponding bound per parity is (A^2/4+o(1))X (even a first-order bound). Thus the number of n of either prescribed parity through X for which BOTH signs have no prime-square divisor in EITHER of these strips is at least (1/2-(2A^2+C^2)/8-o(1))X. In particular this has positive lower density for 2A^2+C^2<4. Any *fixed* sign costs only (A^2/8+o(1))X at the endpoint; its two-strip lower bound is (1/2-(A^2+C^2)/8-o(1))X.
 
