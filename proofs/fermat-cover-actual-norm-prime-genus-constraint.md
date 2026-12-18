@@ -38,3 +38,21 @@ One must use the bounded-size selected subproducts here, not all factors in ever
 Finally \(4\mid M\). The dyadic cyclic subgroup of order \(M-2\) lies in the common kernel, by the [dyadic order theorem](mersenne-kernel-dyadic-ideal-order-alternative.md), proving \(h(K)\ge(M-2)2^m\). Also its order-two component is nontrivial modulo squares even after adjoining the independent odd-depth probe directions: the constructed characters separate those directions and kill the dyadic one, which is detected by a separate genus character (see the unconditional dyadic genus calculation in the same note). This gives the asserted direct factors by dual linear functionals on the class group modulo squares.
 
 An upper bound forcing these designated norm-prime classes to have bounded rank modulo squares on a positive-upper-density set of odd multipliers would contradict the cover. No such upper bound is known here; the lower bound on \(h(K)\) by itself is not a contradiction, nor does it make an even-depth probe into a class of order two.
+
+## Quantitative density-one rank
+
+One can let the number of detected true-owner classes grow at least as \(c\log_5 X\) for a density-one set of odd \(N\le X\), where \(\log_j\) denotes the \(j\)-fold iterated natural logarithm. Take
+\[
+                   R=c_0\sqrt{\log_3 X}
+\]
+with an appropriately small absolute constant (depending on the fixed color). Of the two path-parity pools, use whichever has the larger reciprocal sum through \(R\) at this \(X\). It is independent in the graph and captures at least half the harmonic mass, \(\gg\log\log R\); no growth rate for one fixed parity class is needed. The product \(Q\) of its ranks and designated probes satisfies \(\log Q=O_s(R^2)\) by the trivial cyclotomic height of each \(p_r\). Thus \(Q\le(\log_2 X)^{1/100}\) after decreasing \(c_0\). The local success events have mean \(\gg\log\log R\) and variance bounded by their mean on the finite residue space modulo \(2Q\); passage to integers \(N\le X\) costs \(O(Q/X)\). Hence almost all odd \(N\le X\) have at least \(m=\lfloor c_1\log_5 X\rfloor\) successful ranks.
+
+For every possible \(m\)-subset of the pool, the needed auxiliary prime classes have moduli dividing \(2Q\). On
+\[
+        \exp((\log X)^{1/100}) < d \le X^{1/10},
+\]
+the [Siegel–Walfisz theorem](https://www.ams.org/notices/200701/tx070100001p.pdf) and partial summation give reciprocal mass \(\gg(\log_2 X)^{99/100}\) in each required class. For prime divisibility on odd \(N\le X\), the first and second moments agree with the independent model up to \(O(X^{-4/5})\), since the pair count is \(O(X^{1/5})\) and each rounding error costs \(O(1/X)\). Chebyshev therefore bounds the failure to meet one such class by \(O((\log_2 X)^{-99/100})\). There are at most \(2^{\pi(R)}=(\log_2 X)^{o(1)}\) subsets, so both auxiliary selections work for all of them simultaneously outside \(o(X)\) integers. The selected bounded-size character subproducts have total collision proportion at most
+\[
+   O\!\left(2^{\pi(R)}(m+1)^2\exp(-(\log X)^{1/100})\right)=o(1)
+\]
+by the same summable \(1/(d q)\) estimate, uniformly over this list of subsets. This proves the growing rank under the cover hypothesis. It gives no known contradiction to the allowable square-part sizes.
