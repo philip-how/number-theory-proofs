@@ -73,3 +73,11 @@ Without using abc, the elementary substitute for (2) is \(\sum_{r\mid M}L(r)\ll 
                   \log p\ll \frac{d\log_3 d}{\log_2 d}
 \]
 on families of the same stated abundance. Only prime distribution facts such as Mertens' theorem and the prime number theorem are used in this weaker conclusion. The checked radical inequality improves it by one factor of \(\log_3 d\).
+
+## A lower and upper cutoff when the seeds are squarefree
+
+For any fixed \(0<\gamma<1\), choose the roughness start instead as \(z=\exp((\log y)^\gamma)\). Then \(C\asymp(\log y)^{1-\gamma}\). The same own-rank estimate (3) and the proper-rank comparison give, on families of the same abundance construction,
+\[
+                 \log p \ll \frac{d}{(\log_2 d)^{1-\gamma}\log_3 d}
+\]
+for every squared prime. If a chosen sign has squarefree seed \(A\pm B\), then in that sign no prime \(p\le z\) is squared on these rows. For odd \(p\le z\) its rank divides \(d\) and is at most \(p-1\), hence can only be one because \(d\) is \(z\)-rough. It cannot lift from a squarefree seed without \(p\mid d\), by lifting the exponent. At 2, odd \(d\) preserves the seed's valuation for coprime \(A,B\). Thus this version has a genuinely growing lower cutoff as well, at the expense of some of the upper saving. The interval between them still contains possible square witnesses.
