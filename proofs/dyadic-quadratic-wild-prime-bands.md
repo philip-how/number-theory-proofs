@@ -110,3 +110,22 @@ Now choose a large fixed cutoff \(B\) and take the common period of the ordinary
            X\sum_{p>B}\frac1{p d_p}+O(\pi(2X))
 \]
 rows. Choose \(B\) so the convergent tail costs less than half the preceding main term. The positive proportion remaining avoids every ordinary square owner whose wild phase satisfies this fixed irreducible quadratic. The prime-row band result and the integer-row all-height result both leave unrestricted ordinary phases and common-Wieferich squares open.
+
+
+## Simultaneous clearance for a growing menu of shifts
+
+If \(F\) is primitive, one can clear this same quadratic phase for any prescribed menu of at most \(c_F\sqrt{\log X}\) integer shifts simultaneously, on \(\gg_F X/\log\log X\) integer rows in \((X,2X]\). The shifts may depend on \(X\); their values are unrestricted. The constant \(c_F>0\) is sufficiently small. Different quadratic conditions are not combined here.
+
+Take the odd primorial \(M=\prod_{3\le p\le B}p\), with \(B=a\log X/3\) and a sufficiently small fixed \(a>0\), so \(M\le X^a\). The preceding smooth-value argument is uniform over all residues modulo this \(M\), with a small change to the log budget. For clarity, repeat the near-diagonal proof with the test \(n\equiv b\bmod M\), the coprimality \((m,M)=1\), and only the modulus-primality sieve. Use a sufficiently small fixed power of \(X\) for weight support. The form-group level \(Q\) is \(O_F(Md)\) at a combined divisor level \(d\). The extra norm cost \(Q^3\) and the divisor-weight sum are absorbed by the power saving when \(a\) and the support exponent are small. Comparison with length \(X^{1.02}\) still has negligible Poisson errors, since \(mM\le X^{1+\delta_0+a}\) in the middle bands under use. In the root series the omitted factors at the primes of \(M\) cost \(X^{o(1)}\) in the square-root error (their absolute convolution cost is bounded by \(\prod_{p\le B}(1+O_F(p^{-1/2}))\)); their main factors cancel the omitted factors in the Selberg denominator. All these primes are below any fixed positive power of the support level. This gives per dyad \(C_F N/\log X\) plus a power-saving error uniform in \(b\), where \(N=X/M+O(1)\), as in (2). Summing the middle bands up to \(X^{1+\delta}\) costs at most \(N/4+o(N)\) on choosing a sufficiently small fixed \(\delta>0\).
+
+For the weighted estimate, subtract just the first powers of primes up to \(Z=X/M\), omitting the primes of \(M\) and the finitely many bad primes from the subtraction. Rounding now costs \(O_F(Z)=O_F(N)\). This subtracts \(N(\log X-\log M-O_F(\log B))+O_F(N)\), leaving at most \((1+a+o(1))N\log X\) weight on primes above \(2X\). As before, every pair above \(X^{1+\delta}\) pays a surcharge \(\delta\log X\), and at most \(N/4+o(N)\) pairs are in the middle range without a surcharge. Take \(a\le\delta/4\). The total number of pairs above \(2X\) is at most \((1-\delta/(2(1+\delta))+o(1))N\). Thus a fixed positive proportion of **every** residue class modulo \(M\) consists of the required \(F\)-smooth rows.
+
+Select only the residues with \((F(n),M)=1\). Since \(F\) is primitive and has degree two, it never uses all residue classes at an odd prime. These residues have fraction
+\[
+                   \prod_{3\le p\le B}(1-\rho_F(p)/p)\asymp_F1/\log B
+\]
+by the prime-root Mertens sum. The selected smooth rows therefore number \(\gg_F X/\log B\), and any phase-conditioned owner at \(p\le B\) is impossible for all shifts at once. For the remaining low owners \(B<p\le2X\), one can bound the unconditional ordinary period tail by
+\[
+                  \sum_{p>B}\frac1{p d_p}\ll\frac1{\sqrt B\log B}.
+\]
+Indeed in a dyad \(P<p\le2P\) the logarithmic weight of primes with \(d_p\le R\) is \(O(\min(R^2,P))\), by the product of \(2^j-1\) for \(j\le R\) and the Chebyshev bound. Integrating against \(dR/R^2\) gives \(\sum_{p\asymp P}(\log p)/d_p\ll\sqrt P\). Divide by \(P\log P\) and sum bands. Thus for a menu of \(m\) shifts the low owners cost at most \(O(mX/(\sqrt B\log B)+mX/\log X)\) rows, irrespective of the shifts' values. With \(m\le c_F\sqrt{\log X}\) the first term is less than half the selected main lower bound for small \(c_F\), and the second is lower order. The high owners are already absent on these same rows because \(F(n)\) has no prime factor above \(2X\). This proves simultaneous all-height clearance for the fixed phase condition, not for arbitrary square owners.
