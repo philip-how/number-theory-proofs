@@ -2,7 +2,7 @@
 
 *AI-assisted proof note. This is a separate Bernoulli-number result, not a solution of the fixed-shift questions in Erdős #1102.*
 
-The primes \(p>5\) for which \(p\) does **not** divide the numerator of \(B_{p-3}\) have lower relative natural density greater than **25.325%**, and lower relative prime-harmonic density greater than **35.79%**. We use [Bachmann's Wolstenholme matrix](https://arxiv.org/html/2612.09531v1), extending the rank estimates at primes below its original pole-free range and proving extra divisibility in both prime types. No \(abc\) or Riemann hypothesis is used.
+The primes \(p>5\) for which \(p\) does **not** divide the numerator of \(B_{p-3}\) have lower relative natural density greater than **25.37%**, and lower relative prime-harmonic density greater than **35.79%**. We use [Bachmann's Wolstenholme matrix](https://arxiv.org/html/2612.09531v1), extending the rank estimates at primes below its original pole-free range and proving extra divisibility in both prime types. No \(abc\) or Riemann hypothesis is used.
 
 
 **Application to Latin squares.** Let \(D_{2p}=[\prod_{i,j}x_{ij}]\det(X)^{2p}\) for a \(2p\times2p\) matrix of indeterminates. [Juenemann's Theorem 1.1](https://hexagonmath.org/2612.00719v2) gives \(v_p(D_{2p})=6\) exactly when \(p\ge7\) is non-Wolstenholme (among primes \(p\ge7\)). Consequently, the same lower proportions apply to the primes for which the difference between the even and odd Latin-square counts at order \(2p\) is divisible by \(p^6\) but not by \(p^7\). In particular, these orders satisfy the Alon–Tarsi conjecture.
@@ -186,6 +186,22 @@ The certificate uses exact piecewise-linear integrals on midpoint cells of width
                          -185268242906269/2463300000000000000<0,
 \]
 contradicting even the original anchor. Hence \(\delta>0.25325\). This argument uses no additional assumption on the set of Wolstenholme primes.
+
+### Three-anchor rectangles: natural density above 25.37%
+
+Set \(\alpha=.25325\) using the preceding certificate and suppose the lower density is at most \(\delta=.2537\). Use the same terminal-Wolstenholme limiting profile. For a finite union \(I\) of already forced intervals, the same \(G(t)=\max_{u\le t}(\alpha u-|I\cap[0,u]|)\) is piecewise affine. It has derivative \(\alpha\) in the gaps after the cumulative deficit catches up, and zero elsewhere. In the prefix penalty we may take the running infimum of \((\theta-V)_+\) only over earlier points outside \(I\): the minorant is integrated against the residual mass \(\rho-1_I\), which is supported off \(I\). Endpoints do not affect the integrals.
+
+The single-anchor bound with \(I=[.057,.089]\) is strictly negative, so this interval cannot be all non-Wolstenholme in the limiting profile. In particular, along the same sequence of scales there is a Wolstenholme anchor \(s\) in this interval for all sufficiently large scales. We next test three anchors in the rectangle
+\[
+(s,t)\in[.057,.089]\times[.1065,.1185].
+\]
+There cannot be a Wolstenholme pair in it: the rectangle is certified strictly infeasible. If an anchor persisted in the second interval, compactness would supply a simultaneous limiting pair, including endpoints. The second interval is therefore all non-Wolstenholme in the profile. Starting there, thirteen successive two-anchor tests force the entire interval \([.067,.1185]\); the final single-anchor bound is again strictly negative.
+
+To verify a whole cell using its vertices, apply interpolation to the **primal expression** for each feasible \(\rho\), with the same nonnegative anchor multipliers throughout the cell. Write \(z=1/s\) for one coordinate. The kernel \(v(xz)\) is a sum of hinges at \(xz=1/23,1/17,1/7,1\), with coefficients \(23,-17,-7,1\). The positive hinges lie below their vertex chords. For each negative hinge, \(0\le\rho\le1\) bounds the integrated error by the unweighted chord error. For \(c=1/17\) or \(1/7\), the integral \(\int_0^1(xz-c)_+\,dx=z/2-c+c^2/(2z)\) has second derivative \(c^2/z^3\). The benchmark term \(-A/z\) has second derivative \(-2A/z^3\). Thus the error above the chord on \([z_0,z_1]\), per unit multiplier, is at most
+\[
+\left(\frac{1/17+1/7}{8}+\frac A4\right)\frac{(z_1-z_0)^2}{z_0^3}.
+\]
+Summing over coordinates proves the rectangle bound. The [exact checker](../code/non-wolstenholme-natural-three-anchor-check.js) verifies 84 strictly negative corrected vertex bounds and both single-anchor contradictions using rational arithmetic. The prime-harmonic bound below uses a different certificate and is unchanged.
 
 ### Logarithmic density by a positive Fourier correction
 
