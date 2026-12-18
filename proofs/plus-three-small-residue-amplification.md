@@ -40,3 +40,17 @@ For \(Y\ge6\), take the unique \(j\ge0\) for each positive odd \(k\) with \(3^k\
 When \(P\asymp X\), choosing \(Y=P\) shows that \(D(P,L,P)=o(X\log X)\) would imply \(A(P,X)=o(X/\log X)\). That would clear this near-linear square-owner band on a relative density-one set of prime exponents, not all other bands. With \(Y=P^{1-\epsilon}\), a shell count \(o(X)\) would suffice by the thinner packet. A uniform-residue model suggests the desired sizes, but it is not a proof: these are fixed-base, short orbit segments in a very small arc across different prime-square moduli.
 
 For example, for \(P=800,X=1000,Y=800\) there are 112 primes in the band, 16 amplifier pairs, and one square-owner pair, \((p,n)=(937,395)\). At \(L=6094\) the full count is 524. Direct modular computation confirms the 16 distinct images in that run. This finite check illustrates the exact map and supplies no asymptotic estimate.
+
+
+## An unconditional moment bound inside a prime-square period
+
+Suppose \(k\ge2\) is fixed and \(Y^k\le p^2\). Let \(S\) be the contact exponents in any interval of length \(B\le\operatorname{ord}_{p^2}(2)\). Then
+\[
+             |S|\ll_{k,\epsilon} B^{1/k}(pY)^\epsilon
+             \quad(\epsilon>0).
+\]
+The residues \(r_m=(-2^m\bmod p^2)\) for \(m\in S\) are distinct. If two ordered \(k\)-tuples from \(S\) have equal exponent sum, the products of the corresponding residues are congruent modulo \(p^2\), since the signs \((-1)^k\) cancel. Both products are positive and at most \(Y^k\), so they are equal as integers. For a fixed product \(u\) there are at most \(d_k(u)\) ordered factorizations, where \(d_k\) is the \(k\)-fold divisor function. The classical fixed-\(k\) bound \(d_k(u)\ll_{k,\eta}u^\eta\) proves that the number of equal-sum pairs is \(\ll |S|^k(pY)^{k\epsilon}\). Cauchy–Schwarz gives a lower bound \(|S|^{2k}/(kB)\) for the same number, proving the result.
+
+For an ordinary \(p\), the prime-square period is \(p\,\operatorname{ord}_p(2)\ge p\log_2(p+1)\). If \(P\asymp X\), \(Y\le P\), and \(L\) is the amplifier length, the full exponent segment occupies only a bounded number of intervals of this length. Consequently the ordinary-prime contribution to \(D\) is \(\ll_{k,\epsilon}P^{1+1/k+\epsilon}\) when \(Y\le P^{2/k}\). Taking \(k=2\), \(Y=P\) gives \(P^{3/2+\epsilon}\); smaller arcs give any fixed exponent greater than 1.
+
+For Wieferich primes the period is \(d=\operatorname{ord}_p(2)\). Dividing into segments of this length gives a per-prime upper bound \(\ll (1+L/d)\min(d,L)^{1/k}P^\epsilon\). Among primes in the band, the number of primes with \(d\le Z\) is \(\ll Z^2/\log P\), by the logarithmic size of \(\prod_{1\le j\le Z}(2^j-1)\). For \(P\asymp X\) and \(Y\) a fixed positive power of \(P\), split at \(d=\sqrt P\) and sum geometrically below this cutoff. Above it use the prime number theorem. This gives \(\ll_{k,\epsilon}P^{3/2+1/(2k)+\epsilon}\) for the Wieferich contribution, even without restricting to the primes that are also Wieferich to base 3. Neither estimate reaches the threshold needed for the near-linear square-owner exclusion.
