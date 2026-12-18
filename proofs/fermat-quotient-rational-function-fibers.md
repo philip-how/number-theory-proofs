@@ -74,3 +74,33 @@ For a monomial \(P(T)=CT^e\), use additive translates of the target set in \(\ma
 Exclude the at most two zero arguments in the denominators. This follows from the finite-log binomial identity and the quotient shift by \(-tp\). In \(F(j,q_p(C)+e q_p(j))\) and \(F(j+a,q_p(C)+e q_p(j'))\), the latter introduces one primitive log absent from the former. Their resultant in \(q_p(j)\) is again a nonzero bounded-degree condition, now on a single affine log. Hence each pair of translates intersects in \(O_D(p/U)\) points. Using \(\lfloor U^{1/2}\rfloor\) translates and the first two inclusion-exclusion terms gives \(O_D(p/U^{1/2})\) target rows. This completes the extension.
 
 The argument also gives a joint hyperplane bound for finitely many fixed rational functions \(P_i\): any constant \(\mathbb F_p\)-linear combination of \(q_p(P_i(j))\), whose corresponding linear combination of exponent vectors on their common root/pole support is nonzero, satisfies the same algebraic-test bound. The exponent combination only changes coefficients of the fixed finite logs, not their poles or degree bounds. In the vanishing-support case the combined digit may be constant, which must be excluded.
+
+
+## Application: polynomial shifts of actual factorial rows
+
+Fix a finite menu of nonzero polynomials \(C_i\in\mathbb Q[T]\) and let their degree bound be \(D\). For each prime \(p\) allow arbitrary targets \(\tau_i\in\mathbb F_p\). Uniformly for large \(p\), only \(O_C(p/\log\log p)\) indices \(0\le n<p\) with the relevant \(C_i(n)\) a \(p\)-unit satisfy at least one of
+\[
+                         q_p(n!)-q_p(C_i(n))=\tau_i .
+\]
+In particular this bounds the number of rows surviving the first Fermat-digit test for at least one square divisor \(p^2\mid n!+C_i(n)\), by taking \(\tau_i=0\). This tests actual physical factorial rows and uses no assumption on their residues modulo \(p\). The same bound with \(p\) in the numerator replaced by \(N\) holds on any physical interval of length \(N\ge p\exp(-\tfrac12(\log p)^{0.9})\).
+
+If two occupied rows are at \(j-1,j+h-1\), with menu entries \(a,b\), there is a target test for the rational function
+\[
+ R_{h,a,b}(T)=\left(\prod_{i=0}^{h-1}(T+i)\right)
+                    \frac{C_a(T-1)}{C_b(T+h-1)},\qquad
+              q_p(R_{h,a,b}(j))=\tau_b-\tau_a.
+\]
+This function is nonconstant for \(h>D\), since its degree at infinity is \(h+\deg C_a-\deg C_b>0\). For \(h\le H=\lfloor(\log\log p)/100\rfloor\), the rational functions in these tests all split in one fixed number field (the splitting field of the menu), have \(O(h+D)\) root and pole positions, and their positions have archimedean heights \(O_C(h+1)\) in every embedding after clearing a common fixed denominator. Their multiplicities are bounded in terms of the menu. Reductions of distinct positions remain distinct for large \(p\) uniformly in this range by the norm bound.
+
+The fiber proof above is uniform in this family if one takes \(r_*=2(H+2D+2)\),
+\[
+ U=\left\lfloor\exp\!\left(\frac{\log p}{100\cdot2^{r_*+1}}\right)\right\rfloor,
+                   \qquad K=\lfloor U^{1/16}\rfloor .
+\]
+Indeed, for the two dilates there are at most \(r_*\) affine logs, and the degree of the scalar target after clearing the two fixed rational denominators is \(O_C(h+1)\). Thus the uniform auxiliary bounds in the companion factorial proof give \(O(e^{C r_*}p/U)\) roots per carry. Use distinct prime multipliers \(A,B\in[K/2,K]\). Matching exactly a rational ratio of two nonzero root shifts is impossible: a rational coordinate of either root in a fixed basis of the splitting field has numerator \(O_C(h+1)\) and bounded denominator, and a ratio between corresponding nonzero coordinates cannot be \(A/B\). Matching only modulo \(p\) is also impossible, since the norm of a nonzero cross difference is \(O_C((K(H+1))^{[L:\mathbb Q]})<p\). This checks the pole separation uniformly. With \(O(K)\) carries and \(\asymp K/\log K\) multipliers, inclusion-exclusion now bounds each edge set by
+\[
+                 O_C\bigl(p\log K/K+e^{C r_*}pK^2/U\bigr).
+\]
+A monomial is still covered by the product argument. The last display is \(O_C(p\exp(-c(\log p)^{0.95}))\) for some \(c>0\), since \(\log U\) grows faster than \((\log p)^{0.97}\) for this \(r_*\) and fixed menu.
+
+Delete an endpoint of every occupied pair with \(D<h\le H\), at a cost \(O_C(Hp\exp(-c(\log p)^{0.95}))\) after accounting for the finite menu. In each block of \(H+1\) consecutive positions the remaining occupied rows have span at most \(D\), and hence number at most \(D+1\). This gives the stated global and local bounds. For a single constant shift the reflection argument in the companion note yields a sharper spacing constant; this application instead permits nonconstant and even nonsplit polynomial shifts.
