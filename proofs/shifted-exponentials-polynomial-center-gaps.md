@@ -89,3 +89,19 @@ because \(\log A=H/\ell=O(n^{1-\delta})\), the exponent heights are polynomial i
 ### Actual intervals
 
 For fixed positive-leading \(Q\) of degree \(D_Q\ge1\), choose \(\epsilon<1\). Every prime within \(\exp(n^{\delta-\eta})\) of \(Q(U)\) is excluded as an prime divisor of \(V+t\): set \(P(T)=Q(T)+p-Q(U)\), observe \(P(U)=p\sim Q(U)\), and apply the good gcd bound. The large prime is outside the bad data since their log sizes are \(O_D(W+1+\log A)=o(H)\). This is a moving-base polynomial-center statement for actual factors, not generic isolated squarefactor control.
+
+## Optimized elementary quantitative bound and row-fleet consequence
+
+The dependent resultant estimate gives a global numerical bound by choosing
+\[
+ L=\left\lfloor\frac{M}{\sqrt{N(W+1)}}\right\rfloor
+\]
+when \(M\ge\sqrt{N(W+1)}\), and treating smaller \(M\) by the trivial size of \(P(U)\). Assume \(W\le N\). In the former range, Dirichlet gives \(|E|\le\sqrt{N(W+1)}\) and \(a,b=O(\sqrt{N/(W+1)}+1)\). Hence the log of the full good gcd supported on nonresonant factors \(f_i\nmid R\) is
+\[
+                     O_{C,D}(\sqrt{N(W+1)}).
+\]
+In the smaller-\(M\) range, \(\log|P(U)|=O_{C,D}(M+W+1)=O_{C,D}(\sqrt{N(W+1)})\), whenever it is nonzero, so all common factors are covered directly. In particular, for fixed shifts \(s,t\) coprime to \(C\), fixed \(W\), and \(P(T)=T+s\), the **full** \(\log\gcd(|C^M+s|,|C^N+t|)\) is \(O_{C,s,t}(\sqrt N)\) uniformly off exact resonance. For this linear case do not strip 2: the full gcd divides \(R(-s)=C^{E_+}(-s)^a-C^{E_-}(-t)^b\) by elementary substitution, at every prime, and this integer has the same height bound. If it vanishes, comparison at a prime dividing \(C\) gives \(E=0\) because \(s,t\) are units there. Then \(a=N/g,\ b=M/g\) with \(g=\gcd(M,N)\), and \((-s)^{N/g}=(-t)^{M/g}\), exactly the binomial resonance. Ignore zero target terms.
+
+For a fixed menu of shifts coprime to (C) and any at most \(c\sqrt X\) pairwise nonresonant labeled rows with exponents in \([X,2X]\), each row retains \(\gg X\) log mass of prime factors not dividing any other selected row and with exponents nonzero modulo a fixed depth \(d\ge2\), when pointwise exponential \(d\)-free mass is supplied by checked effective Ridout. Indeed deleting all shared primes costs \(O(cX)\) by the pairwise bound, and the [smooth-backbone Ridout argument](effective-ridout-smooth-backbone-powerfree-kernels.md) supplies \(\gg X\) log prime mass before deletion (divide the \(d\)-free log mass by at most \(d-1\) to ignore weights). Taking \(c\) small leaves at least half. If the checked abc exact-once input is used instead, the same every-row statement holds for primes occurring exactly once. All distinct labels \((n,s)\) for \(s\in\{-3,+3\}\), \(C=2\), are pairwise nonresonant, including opposite signs at the same exponent where the gcd divides 6. This is stronger than mere injective selection on those fleets, but unrelated to whether each term is fully squarefree.
+
+For the same absolute fixed shift \(|s|=|t|>1\) with \(\gcd(C,s)=1\), the full log gcd at distinct exponents also has the stronger local bound \(O_{C,s,t}(\sqrt{|N-M|})\): a common unit gives \(C^{2|N-M|}\equiv1\) modulo the common gcd, so reduce the smaller exponent modulo \(2|N-M|\), and apply the never-resonant fixed-shift quantitative bound with shifts \(s\) and \(-1\) (if the reduced exponent is zero, the gcd is bounded by \(|1+s|\), nonzero). The coprimality assumption matters; an \(s\) supported wholly on the base primes can resonate after reducing. Consequently for the base-2 \(\pm3\) labels throughout any interval \([X,X+H_0]\) with \(H_0\le c X^{2/3}\), the same private proportional masses hold at every row by summing \(O(\sqrt h)\) over lags, with the same Ridout or abc inputs. The radical-scale local corollary is also consistent with existing low-order mass bounds; the above quantitative statement directly controls the entire shared gcd.
