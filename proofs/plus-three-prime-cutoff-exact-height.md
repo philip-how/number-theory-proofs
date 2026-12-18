@@ -60,3 +60,22 @@ Its unit-ball volume is \(V=\binom{2m}{m}/(m!\prod_i c_i)\). Indeed in an orthan
        +O_{b_1,\ldots,b_m}(D),
 \]
 where the sum is over primes not dividing the bases whose generated subgroup has size at most \(D\). The exponent is the classical relation-lattice exponent; the improvement is the explicit volume constant for the true numerator height.
+
+## Third tame gate: \(2.84381r\)
+
+The ordinary prime 29 has period \(29\cdot28=812\) modulo \(29^2\), since \(2^{28}=30\bmod841\), and its square class is \(r=131\bmod812\) since \(2^{131}=838\bmod841\). This class is reduced. Thus a high prime of order divisible by 812 whose tame ratio is \(131\bmod812\) can be discarded without removing new low rows. This gate is disjoint from the old gate at 5 by the ratio modulo 4, and from the old gate at 7 by the ratio modulo 7.
+
+In the notation \(D_\ell=\ell/(\ell^3-1)\), \(f_\ell=1-2D_\ell\), \(A=\prod_{\ell\ge5}f_\ell\) of the previous proof, its Haar mass is
+\[
+ \left(\frac1{16}+\frac7{56\cdot13}\right)
+       D_7D_{29}\frac{A}{f_7f_{29}}>0.00000150.
+\]
+The ratio \(3\bmod4\) has the same 2-primary mass as \(1\bmod4\). The odd prescribed ratios at 7 and 29 are both units, so their \(D\)-factors replace the corresponding equality factors. For the strict rational lower bound use \(A>0.82\): the product through 2000 multiplied by \(1-3/2000\) is already \(>0.82\), since the omitted factor losses are bounded by the sum of \(3/j^2\) over integers \(j>2000\). These comparisons need only trial division through 2000 and integer multiplication.
+
+The previous low square union already counted 29, so its bound is unchanged. The resulting removed proportion through \(2.84381r\) is at most
+\[
+ 0.215720425965-0.011072247145312300+0.000111
+       +2.84381(0.279640280-0.00000150)+o(1)
+ =0.9999987377714878\ldots+o(1)<1.
+\]
+This gives the stated slightly larger ordinary cutoff on a positive lower proportion of prime rows. The [effective equal-order sieve](plus-three-effective-equal-order-sieve.md) supplies a one-sided logarithmic error for the high support after any such fixed gates; this refinement still does not control unrestricted high singleton primes.
