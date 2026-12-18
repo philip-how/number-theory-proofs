@@ -79,7 +79,7 @@ for fixed integers \(u,v\) with \(F(n)=n^2-un-v\) irreducible. The actual tame e
 
 ## Quadratic anchors down to the linear scale
 
-When \(F(t)=t^2-ut-v\) has nonsquare discriminant \(\Delta=u^2+4v\), the lower bound on \(p\) can be replaced by \(cX\) for any fixed \(c>0\), with the same upper bound \(X^{2-\delta}\), the same index range, and the same relative density-one conclusion. This part uses the standard congruence counting estimate for \(\mathrm{SL}_2(\mathbb Z)\); it is unconditional.
+When \(F(t)=t^2-ut-v\) has nonsquare discriminant \(\Delta=u^2+4v\), the lower bound on \(p\) can be replaced by \(cX\) for any fixed \(c>0\), with the same upper bound \(X^{2-\delta}\), the same index range, and the same relative density-one conclusion. This part uses the standard Weil bound for Kloosterman sums; it is unconditional.
 
 For \(p\asymp P\), put \(z_0=(p-1)/j\), \(A=F(n)/z_0\), \(B=2n-u\). The integral binary quadratic form \([A,B,z_0]\) has discriminant \(\Delta\). There are only finitely many proper equivalence classes of this fixed discriminant, including imprimitive forms (divide out the content). Thus for some fixed class representative \(Q\) and \(g=(v_1,v_2)\in\mathrm{SL}_2(\mathbb Z)\),
 \[
@@ -88,13 +88,44 @@ For \(p\asymp P\), put \(z_0=(p-1)/j\), \(A=F(n)/z_0\), \(B=2n-u\). The integral
 \]
 where \(B_Q\) is the middle bilinear coefficient. In the definite case the column lengths are \(O(\sqrt A)\) and \(O(\sqrt{z_0})\). In the indefinite case factor \(Q=L_+L_-\) over the reals. A fixed proper Pell automorphism lets us balance the two absolute linear factors of \(v_1\) to be comparable to \(\sqrt A\). The sum of the two mixed products with \(v_2\) is \(B=O(X)\), and their difference is a fixed nonzero multiple of \(\det g=1\); this bounds both linear factors of \(v_2\) by \(O(X/\sqrt A)=O(\sqrt{z_0})\). Each actual pair has at least one such \(g\), and each \(g,Q\) determines the pair. We need only an upper count.
 
-Let \(a=\operatorname{diag}(\sqrt{P/(jX)},\sqrt{jX/P})\). The balanced matrices satisfy \(g\in B_R a^{-1}\), where \(B_R\) is a norm ball of radius \(C_F\sqrt X\) and volume \(V\asymp X\) in \(\mathrm{SL}_2(\mathbb R)\). The standard property-\(\tau\) normalized ball averages on congruence quotients have a uniform power bound \(O(V^{-\sigma})\) on mean-zero vectors for some absolute \(\sigma>0\); see [Gorodnik–Nevo, *Counting lattice points*, Theorems 4.1, 5.1 and their proof](https://www.math.uzh.ch/gorodnik/papers/GN2-final.pdf). The ball is bi-\(\mathrm{SO}(2)\)-invariant, and right translating the averaging measure preserves the bound by unitarity. For precision about the moving translate: use the lattice-count sandwich with radius-\(\xi\) local bumps of mass one and \(L^2\)-norm \(O(\xi^{-3/2})\) at the lattice cosets (use unnormalized Haar on the quotient). The spectral error per coset is \(O(V^{1-\sigma}\xi^{-3})\). Left and right \(\xi\)-thickening of the translated ball changes the radius of \(B_R\) by a relative \(O(\xi\|a\|^2)\), by conjugation, and hence costs \(O(V\xi\|a\|^2)\). Taking \(\xi=V^{-\sigma/4}\) proves
+We use a direct congruence count for determinant-one matrices with disparate column sizes. Put \(U=C_F\sqrt{jX^2/P}\) and \(V=C_F\sqrt{P/j}\), so \(UV\asymp_F X\). Write the columns as \((a,c)\), \((b,e)\). Enlarge the region to
 \[
- \#\{g\in B_R a^{-1}:g\bmod q=g_0\}
-       =\frac{V}{|\mathrm{SL}_2(\mathbb Z/q\mathbb Z)|}
-           +O(V^{1-\sigma/8})
+ 0<|a|\le U,\quad |c|\le U,\quad |b|\le V,\quad |cb|\le2|a|V,
+ \qquad ae-cb=1 .
 \]
-uniformly in squarefree \(q\) and its cosets when \(\|a\|^2\le V^{\sigma/8}\) (Haar normalized so the lattice has covolume 1). This includes \(cX\le P\le X^{1+\eta_0}\) for small fixed \(\eta_0>0\) and every polylogarithmic \(j\). The ordered congruence class neighborhoods at lattice points have a fixed injectivity radius since the subgroups are contained in \(\mathrm{SL}_2(\mathbb Z)\).
+It contains every actual balanced matrix with \(a\ne0\). The \(a=0\) case has \(bc=-1\) and contributes \(O(V)\) actual matrices. The enlargement has the following simultaneous congruence estimate, uniformly for squarefree \(q\) and \(g_0\in\mathrm{SL}_2(\mathbb Z/q\mathbb Z)\):
+\[
+ \#\{g\text{ in the enlargement}:g\bmod q=g_0\}
+          =\frac{V_0}{|\mathrm{SL}_2(\mathbb Z/q\mathbb Z)|}
+                     +O_{F,\delta,C}(q^{C_F}X^{1-\eta_F}),
+ \quad V_0\asymp_F UV ,
+\]
+for \(P\ge cX\), \(P\le X^{2-\delta}\) and polylogarithmic \(j\). The precise volume constant is immaterial, but the error is a power saving even when \(P\) is proportional to \(X\).
+
+Here are details. Fix \(a\equiv a_0\bmod q\), put \(m=|a|\), \(q_1=(m,q)\), \(q_2=q/q_1\), and denote the other prescribed residues by \(b_0,c_0,e_0\). The admissible complete pairs \((b,c)\bmod m q\) have \(b,c\equiv b_0,c_0\bmod q\) and \(cb\equiv ae_0-1\bmod m q\). Modulo \(q_2\) the congruence is automatic from the two prescribed residues and \(\det g_0=1\). Modulo \(m q_1\) the product target is a unit. Thus there are exactly
+\[
+ H_a=\varphi(m)\prod_{\ell\mid q_1}\frac{\ell}{\ell-1}
+\]
+complete pairs: for a prime power \(\ell^r\parallel m\), there are \(\varphi(\ell^r)\) choices if \(\ell\nmid q\), and \(\ell^r\) choices at modulus \(\ell^{r+1}\) if \(\ell\mid q\), because one unit residue of the first factor is prescribed modulo \(\ell\) and the second is then forced.
+
+The standard complete Kloosterman bound gives, for an axis-aligned rectangle with side lengths at most \(O(U),O(V)\), the count
+\[
+ \frac{H_a}{m^2q^2}\operatorname{area}(\text{rectangle})+
+ O_\epsilon\!\left(q^{O(1)}m^{1/2+\epsilon}
+                         (1+(U+V)/m)\right).
+\]
+To see the uniformity, separate the \(q_2\)-component by CRT. On the modulus \(m q_1\) expand the two prescribed residue classes modulo \(q_1\) into additive characters, so a complete Fourier coefficient at \(k,l\) is an average of Kloosterman sums with frequencies of the form \(k'+mr,l'+ms\), where \(k',l'\) are \(k,l\) times a unit modulo \(m\). The Weil gcd factor is at most \(q_1^{1/2}\gcd(k,l,m)^{1/2}\). Complete the two interval sums. For a nonzero frequency their normalized magnitudes are \(O(1/\|k\|_{mq})\), and the zero modes contribute the length divided by \(mq\). The needed nonzero-frequency sum follows by \(\gcd(k,m)^{1/2}\le\sum_{r\mid(k,m)}r^{1/2}\) and harmonic summation over nonzero multiples of \(r\), giving \(m^\epsilon q^{O(1)}\). This yields the stated error and also accounts for rounding the rectangle side lengths.
+
+For each \(m\), sandwich the product constraint by rectangles using \(K_0\) equal subdivisions of each sign of the \(c\)-interval. The admissible length in \(b\) is monotone in \(|c|\), so the area error is \(O(UV/K_0)\). The total count error, summed over \(a\ne0\), is
+\[
+ O_\epsilon\!\left(
+ q^{O(1)}K_0 X^\epsilon
+     [U^{3/2}+(U+V)\sqrt U]
+ + UV\log(2U)/K_0\right).
+\]
+Since \(U\le X^{1/2}(\log X)^{O(1)}\), \(U\gg X^{\delta/2}\) and \(UV\asymp X\), a sufficiently small power \(K_0=X^\kappa\) makes this a power saving.
+
+Finally let \(F_0(m)\) be the area of the product region for fixed \(m\). The function \(F_0(m)/m\) is decreasing with size \(O(V(1+\log(U/m)))\), and its integral on \(0<m\le U\) is \(\asymp UV\). In the rectangle main term, \(H_a/m=\prod_{\ell\mid m,\ \ell\nmid q}(1-1/\ell)\). The average of this latter weight in any fixed class modulo \(q\) is \(q^{-1}\prod_{\ell\nmid q}(1-1/\ell^2)\), with partial-sum discrepancy \(O(\log(2U))\), by expanding in divisors coprime to \(q\). Partial summation for each sign of \(a\) costs \(O(V\log^2(2U))\). Thus \(V_0=2\zeta(2)^{-1}\int_0^U F_0(t)/t\,dt\), using \(|\mathrm{SL}_2(\mathbb Z/q\mathbb Z)|=q^3\prod_{\ell\mid q}(1-\ell^{-2})\). This proves the required uniform congruence estimate without a spectral counting theorem.
 
 Use the very same fair marks in this matrix sieve, excluding primes dividing \(2jv\Delta\). At a good \(\ell\), for fixed nonzero \(v_2\), its determinant-one first columns differ by multiples of \(v_2\). The condition \(n=0\bmod\ell\) means \(B_Q+u=0\); if \(Q(v_2)\ne0\) this is one of the \(\ell\) first columns, and if \(Q(v_2)=0\) it is impossible because \(B_Q^2=\Delta\) and \(v\ne0\bmod\ell\). The condition \(p=0\bmod\ell\) is \(Q(v_2)=-1/j\), a nonzero conic with \(\ell+O(1)\) vectors. Thus the two primality conditions have combined loss \(2/\ell+O(\ell^{-2})\). For the marks use the exact identity \(F(n)=Q(v_1)Q(v_2)\), interpreted modulo odd \(\ell\) even in enlarged regions where \((B_Q+u)/2\) is not an integer. There are \(\rho_F(\ell)(\ell-1)\) nonzero isotropic vectors, where \(\rho_F(\ell)=0\) or \(2\) as the discriminant is inert or split. Each column being isotropic costs \(\rho_F(\ell)/\ell+O(\ell^{-2})\). The overlap between the two isotropic events is \(O(\ell^{-2})\) by determinant one. Neither isotropic event overlaps \(n=0\), and an isotropic first column overlaps the \(p=0\) conic in \(O(\ell^{-2})\) of the matrices (at most two first columns for each conic vector); an isotropic second column cannot meet that conic. Thus the marked local loss is again \((2+\rho_F(\ell))/\ell+O(\ell^{-2})\).
 
