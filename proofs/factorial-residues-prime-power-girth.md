@@ -93,3 +93,15 @@ By character orthogonality the number of representations of a fixed \(g\in G\) a
  \ll_\epsilon p^{23/8+\epsilon}\log p=o(p^3).
 \]
 Thus \(R^5=G\) for all sufficiently large \(p\); in particular every unit modulo \(p^2\) is a product of five ratios of late factorials. This does not force the late factorials themselves to take a positive proportion of unit residues.
+
+
+## Three signed ratios when using the whole factorial interval
+
+There is a separate optimal elementary statement for the full interval of integer labels. Let \(R=\{1,\ldots,p-1\}\) modulo \(p^2\). For every odd prime \(p\), every unit modulo \(p^2\) is a product of at most three members of \(R\cup R^{-1}\), and three are necessary for \(-1\). Since \(r=r!/(r-1)!\) and \(0!=1!\), this gives at most three signed ratios of consecutive factorials if all indices below \(p\) are allowed. It is not a shortening of the preceding theorem restricted to the late half and positive labels.
+
+Write a unit as \(g=s+kp\) with \(1\le s<p\) and \(k\bmod p\). If \(k\ne-1\bmod p\), choose \(1\le b<p\) with \(b\equiv s/(1+k)\bmod p\). Then
+\[
+      (p-s)\frac{b}{p-b}
+       \equiv s+p(s/b-1)\equiv g\pmod{p^2}.
+\]
+If \(k=-1\bmod p\), apply the same argument to \(g^{-1}\), unless \(g^{-1}\equiv t-p\bmod p^2\) for \(1\le t<p\). In that exceptional case \((p-s)(p-t)\equiv1\bmod p^2\), hence equals 1 as a positive integer less than \(p^2\). This forces \(g=-1\), for which \(2(p-1)((p+1)/2)\equiv-1\bmod p^2\). No two positive labels give \(-1\) since their product is less than \(p^2-1\), and a quotient of two labels cannot be \(-1\) since their sum is less than \(p^2\); inversion covers the remaining sign choices. The argument controls the number of multiplicative factors for this representation, not the size of one factorial residue set.
