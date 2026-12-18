@@ -1,0 +1,57 @@
+# Ordinary primitive primes in shared dyadic quadratic shells
+
+*AI-assisted research note using independently kernel-checked effective \(abc\). These bounds isolate large valuation-one factors. They do not exclude a smaller square witness.*
+
+For \(N=2^s d\), \(d\) odd, write
+\[
+ C_N=\Phi_{2N}(2),\qquad F_N=\varphi(2N).
+\]
+Call a prime counted here **ordinary primitive** if its order for base 2 is exactly \(2N\) and its valuation in \(2^N+1\) is one. In particular it is non-Wieferich. Throughout the asymptotic statements assume \(N\to\infty\) and
+\[
+          \frac{F_N}{N}\log_3 N\longrightarrow\infty .
+          \tag{1}
+\]
+This includes every ray with fixed odd \(d\) as \(s\to\infty\), all prime odd parts growing to infinity, and a density-one set of all \(N\). Here \(\log_3\) denotes the threefold iterated natural logarithm, in the eventual range.
+
+For fixed \(c>0\) and \(s\ge2\), the ordinary primitive primes **above** \(cF_N^2\) have total logarithmic weight at least
+\[
+             \bigl(\log2-2c-o(1)\bigr)F_N.
+             \tag{2}
+\]
+For \(s=0,1\) one can safely replace \(2c\) by \(4c\). A stronger bound uses shared shells across consecutive colors. Let \(N_i=2^iN_0\), \(F_i=F_{N_i}=2^iF_{N_0}\), \(0\le i<k\), with \(s(N_0)\ge2\). Sum the log weights of the ordinary primitive primes of each color **above its own cutoff** \(cF_i^2\). The total is at least
+\[
+ F_{N_0}\left[(2^k-1)\log2-\left(\tfrac32\,2^k-1\right)c
+                             -o(2^k)\right].
+             \tag{3}
+\]
+In particular some color in every such large \(k\)-block has an actual valuation-one primitive prime greater than
+\[
+ \left(\frac{(2^k-1)\log2}{\tfrac32\,2^k-1}-o(1)\right)F_i^2.
+\]
+The coefficient increases to \(2\log2/3\). For each fixed odd part \(d\), the limsup over its dyadic ray is at least that constant, and for any smaller constant there is a bounded spacing between successful colors once sufficiently far out on the ray.
+
+## Ordinary log mass
+
+The [independently verified effective theorem](https://math.mit.edu/~drew/abc/#effectiveabc), specifically \(\texttt{log_radical_bound}\), gives
+\[
+ \log(2^N+1)-\log\operatorname{rad}(2^N+1)
+                   \ll N/\log_3 N .
+\]
+To see the scale, the certified threshold for \(\log(2^N+1)\) has logarithm iterated three times of size \(O(1/\eta)\) at defect ratio \(\eta\). For sufficiently large \(N\) choose \(\eta\) a large constant divided by \(\log_3 N\). Apply the theorem to \(1+2^N=2^N+1\), noting that the radical contributed by 2 only adds \(\log2\). The total log weight **with multiplicity** of the prime factors whose valuation is at least two is at most twice this defect, since \(e\le2(e-1)\) for \(e\ge2\).
+
+The exact cyclotomic product gives \(\log C_N=F_N\log2+O(1)\), uniformly: the error is bounded by the convergent series \(\sum_{j\ge1}|\log(1-2^{-j})|\). There is at most one nonprimitive prime divisor of \(C_N\), with exponent one and weight \(O(\log N)\). Indeed for odd \(p\), \(d_0=\operatorname{ord}_p(2)\) divides \(p-1\), and LTE on \(2^j-1=\prod_{e\mid j}\Phi_e(2)\) shows that a positive \(p\)-valuation can occur only at \(e=d_0\), or at \(e=d_0p^b\) with \(b\ge1\), in which latter case the valuation is one. Only the largest prime of \(e\) is eligible for the latter role. The prime 2 never divides \(C_N\). A primitive prime divides no other cyclotomic layer of \(2^N+1\), so its valuation there equals its valuation in \(C_N\). Subtracting the nonprimitive contribution and the repeated-prime bound proves total ordinary primitive log weight \(F_N\log2-o(F_N)\) under (1).
+
+For the density assertion, for any fixed \(u>0\) the mean of \((N/\varphi(N))^u\) is bounded. Expand it as a nonnegative sum over squarefree divisors and majorize the mean by \(\prod_p(1+((1-1/p)^{-u}-1)/p)<\infty\). Thus, for any fixed \(D>0\), all but \(O_D(X/(\log_3 X)^D)\) integers in \([X,2X]\) have \(F_N/N\ge(\log_3 X)^{-1/2}\), by choosing \(u\) large enough. This gives (1) on a density-one set, without assuming any frequency of Wieferich primes.
+
+## Individual and shared-shell bounds
+
+Every primitive prime \(q\) satisfies \(q\equiv1\bmod2N\). For \(s\ge2\) this implies \(q\equiv1\bmod8\), so 2 is a quadratic residue and \(2N\mid(q-1)/2\). Thus the true progression modulus is \(4N\), of Euler factor \(\varphi(4N)=2F_N\). The interval form of Brun–Titchmarsh, with log weight bounded by the logarithm of the upper endpoint, shows
+\[
+ \sum_{\substack{q\le cF_N^2\\ q\equiv1\bmod4N}}\log q
+                  \le (2c+o(1))F_N.
+\]
+Here \(\log(cF_N^2)/\log(cF_N^2/(4N))\to2\), since \(F_N=N^{1-o(1)}\). For \(s=0,1\) using only \(2N\) gives at most \((4c+o(1))F_N\). Subtracting proves (2).
+
+For (3), partition the primes at most the various cutoffs into the shells \((cF_{j-1}^2,cF_j^2]\) with initial endpoint zero. A prime counted *below its own cutoff* in shell \(j\) can only come from a color \(i\ge j\). Those colors have disjoint sets of primitive primes by their exact orders. Every such prime in this shell therefore lies in the one progression \(1\bmod4N_j\), regardless of its assigned color. The same interval bound gives log capacity at most \((2+o(1))\) times shell width divided by \(F_j\). The first shell contributes at most \((2c+o(1))F_0\); each later shell contributes \((3c/2+o(1))F_j\), because \(F_{j-1}=F_j/2\). Summing gives the subtracted term in (3). The relative errors are uniform as \(N_0\to\infty\) with (1), since the later shell widths are fixed multiples of \(F_j^2\) and the relative \(abc\) error does not increase along the dyadic block. Subtract from the total ordinary mass. For any fixed cutoff coefficient below \(2\log2/3\), a single sufficiently large fixed \(k\) then works on all overlapping blocks of each fixed odd-part ray.
+
+For prime odd \(d=r\to\infty\) one has \(F_i/N_i=1-1/r\), so these are ordinary valuation-one primes at the actual quadratic scale in \(N_i\). Even in a hypothetical cover with a true Wieferich square at a primitive rank, almost all of the layer's logarithmic size can be carried by these separate ordinary factors. That does not prevent the one repeated prime.
