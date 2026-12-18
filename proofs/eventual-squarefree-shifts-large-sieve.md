@@ -109,6 +109,43 @@ To prove this, expand the \(2k\)-th power of the centered witness count \(\sum_p
 
 If \(Y\ge\exp(2Q)\), the full product of the prime moduli is at most \(Y\) by the prime number theorem. On a full period the witness indicators are exactly independent, and the Bernoulli Chernoff lower-tail bound is \(\exp(-\mu/8)\) for fewer than \(\mu/2\). An arbitrary interval of length \(Y\) can contain at most one extra period's worth of such residue classes beyond its complete periods. Thus its exceptional proportion is at most \(2\exp(-\mu/8)\). Again this is a moving-shift statement, not a criterion deciding a given fixed shift.
 
+## Rational numerical certificate
+
+Here is a certificate for both strict numerical inequalities used in (A). The function \(U\) increases on the short strip: \(-\operatorname{logit} B_t\), \(\operatorname{logit}t\), \(B_t/A_t\), and \(1/B_t\) all increase, with \(B_t/A_t>1\). Thus the right sum bounds its integral. The log series below uses \(2\operatorname{arctanh}(z)\) and bounds the absolute tail by its first omitted numerator over the smallest remaining denominator, times the geometric factor.
+
+~~~python
+from fractions import Fraction as F
+from math import ceil
+
+def log_bounds(z):
+    s = 2 * sum(z**(2*k+1) / (2*k+1) for k in range(20))
+    error = 2*abs(z)**41 / (41*(1-z*z))
+    return s-error, s+error
+
+def upper_logit(x):
+    return log_bounds(2*x-1)[1]
+
+scale = 10**12
+total = 0
+for i in range(1, 101):
+    t = F(5000+i, 10000)
+    A, B = (5-8*t)/6, F(3,5)*(1-t)
+    upper = (1 + upper_logit(F(7,16)) + upper_logit(1-B)
+             + upper_logit(t) + (B/A-1)**3/(6*B))
+    total += ceil(scale*upper)
+assert total == 198664123526601
+assert F(total, 10000*scale) < F(1987, 100000)
+
+theta, c0, b = F(266,1000), F(163,1000), F(5254405,10**7)
+low, high = log_bounds((theta-c0)/(theta+c0))
+mu_low = c0*(1+low)
+V_upper = (c0*c0*(F(1,2)+high)
+           + (2/(1-2*theta)-1)*(c0/(F(1,2)-theta))**2
+             * (2*theta-F(1,2))**2/2)
+margin = F(1,2) - F(1993,100000) - (1-mu_low)*b
+assert margin > 0 and margin**2 > V_upper*b*(1-b)
+~~~
+
 ## An optional exponent improvement using the prime-predecessor law
 
 If one uses the claimed [Poisson–Dirichlet law for prime predecessors, Theorem 1.1](https://github.com/openai/math/tree/main/preprints/The-Poisson-Dirichlet-Law-for-Prime-Predecessors-September-24-2026) as an additional input, then for every fixed
