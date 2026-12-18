@@ -32,3 +32,36 @@ For \(p_{i,s}=1+2^{s+1}r_i k\) we must have \(k>K\): otherwise an odd prime divi
 In a single color the same bound with the appropriate fixed power-of-two constant holds for \(b(2^{2^s U}+1)/(2^sU)^2\), since all the odd multipliers are odd.
 
 Take \(K=m\) and increase \(m\). The logarithm of the lower bound is \(t m\log m-O_S(m)\). Also \(r_0\le 2^{C_0L}\) and \(r_{i+1}\le 2^{C_0Lr_i}\); after rescaling by a sufficiently large fixed multiple of \(C_0L\), the chain is bounded above by \(m\) applications of the exponential function. Since \(\log N\le O_S(\log L)+(m+1)\log r_m\), the iterated logarithm \(\ell=\log^* N\) is at most \(m+O_S(\log^*m+1)\). The ratio is therefore at least \(\exp((t-o(1))\,\ell\log\ell)\) along these exponents, whose odd parts are squarefree. This strengthens the consequence of the hypothetical covering, but gives no upper bound contradicting it.
+
+
+## A stronger consequence on squarefree-odd-part exponents
+
+In fact, with the same persistent-cover hypothesis in \(t\) colors, there are exponents \(N\) of squarefree odd part on which
+\[
+\log\frac{b(2^N-1)}{N^{t+1}}
+ \ \ge\ (t-o(1))\frac{\log N\,\log_3 N}{\log_2 N}.
+\]
+Here \(\log_j\) is the \(j\)-fold iterated natural logarithm. In one color the corresponding plus-sign bound holds with \(t=1\), for \(b(2^n+1)/n^2\). The argument uses the ordinary Chebotarev theorem for fixed fields and an upper-bound sieve, not GRH.
+
+Choose \(s_0\) from the palette. In \((X/2,X]\), there are \(\gg_{s_0}X/\log X\) primes \(q\) with \(v_2(\operatorname{ord}_q(2))=s_0+1\), with the odd part of \(q-1\) squarefree, and with \(P^+(q-1)\le X^\eta\) for a suitable fixed \(\eta<1\). To see the color condition, for \(s_0=0,1\) take \(q\equiv3,5\pmod8\), respectively. For \(s_0\ge2\), prescribe \(v_2(q-1)=s_0+2\) and that 2 is square but not fourth-power modulo \(q\). The splitting field \(\mathbb Q(i,\sqrt[4]2)\) has dihedral group of order 8 and maximal abelian subfield \(\mathbb Q(i,\sqrt2)=\mathbb Q(\zeta_8)\). Its central involution sends \(\sqrt[4]2\) to \(-\sqrt[4]2\). It agrees on the intersection with the prescribed automorphism of \(\mathbb Q(\zeta_{2^{s_0+3}})\), so Chebotarev gives a positive-density class, in a field ramified only at 2.
+
+This field is disjoint from each fixed odd cyclotomic field, since their common normal subfield is unramified at all finite primes. Excluding \(q\equiv1\pmod{\ell^2}\) for odd primes \(\ell\le B\) therefore retains the original class density times \(\prod_{3\le\ell\le B}(1-1/\varphi(\ell^2))\), bounded away from zero. For \(B<\ell\le X^{1/4}\) the Brun–Titchmarsh bound gives \(O(X/(B\log X))\) possible \(q\); for larger \(\ell\), summing at most \(X/\ell^2\) each gives \(O(X^{3/4})\). Fix \(B\) large first. Finally, a \(q\) with \(q-1=k\ell\), \(\ell>X^\eta\) prime, is counted by summing the [two-linear-form Brun bound](https://arxiv.org/pdf/0704.1327) for \(\ell,k\ell+1\):
+\[
+ \ll\sum_{k\le X^{1-\eta}}\frac{X}{\varphi(k)\log^2(X/k)}
+ \ll ((1-\eta)+1/\log X)\frac{X}{\log X}
+ \qquad (\eta\ge .9).
+\]
+Choosing \(\eta\) sufficiently close to 1 leaves the required set \(\mathcal Q\).
+
+Set \(a_q=\operatorname{ord}_q(2)/2^{s_0+1}\), and
+\[
+ U=\operatorname{lcm}_{q\in\mathcal Q}(q,a_q).
+\]
+The \(a_q\) are squarefree and their prime factors are at most \(X^\eta\), so \(U\) is odd squarefree and \(\log U=\sum_{q\in\mathcal Q}\log q+O(X^\eta)\). In the row \(2^{2^{s_0}U}+1\), each \(q\in\mathcal Q\) contributes a square by LTE from its odd rank \(a_q\) and the multiplier \(U/a_q\), which includes \(q\). Their squares also divide \(2^N-1\) for \(N=2^{1+\max S}U\). The covering hypothesis supplies \(t\) genuine square owners \(p_{q,s}=1+2^{s+1}qk\) of exact order \(2^{s+1}q\) in every such row of prime rank \(q\), for large \(X\). Here “row of prime rank” refers to the original Fermat layer at \(q\); all of these owner squares then divide the common Mersenne number. For one color they instead all divide the common plus number. Exact orders distinguish the owners, and \(p_{q,s}>X\) distinguishes them from the \(q\)'s.
+
+For each \(s\), summing the same Brun bound over \(k\le\log X/\log\log X\) shows the number of exceptional \(q\) is \(o(X/\log X)\). Indeed the per-\(k\) estimate is \(O_S((k/\varphi(k))X/\log^2 X)\) and \(k/\varphi(k)\) is bounded on average. So for all but \(o(|\mathcal Q|)\) primes \(q\), all \(t\) owners have \(\log(p_{q,s}/q)\ge(1-o(1))\log\log X\). Multiplying the squares and subtracting \((t+1)\log N\) gives
+\[
+ \log\frac{b(2^N-1)}{N^{t+1}}
+ \ge (t-o(1))|\mathcal Q|\log\log X-O_S(X^\eta).
+\]
+Now \(\log N\sim|\mathcal Q|\log X\asymp_S X\). This proves the bound stated above. In particular any upper bound \(b(2^N-1)=O(N^{13})\) on this explicit family would already imply infinitely many squarefree \(2^n+1\); such an upper bound remains unknown.
