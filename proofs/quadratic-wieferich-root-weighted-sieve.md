@@ -111,3 +111,43 @@ For any **fixed** smooth multiplier \(M\), the actual square-hit density from th
 Here the reduced phase has \(\gcd\) with the new modulus \(d_p/h\) equal to \(g_p/h\); the local root count just used proves the bound. For fixed \(M\) this is at most \(|M|\) times the \(\vartheta=0\) summable proxy, while the endpoint count is still bounded by the unweighted proxy in (1).
 
 A uniform positive-density conclusion on a suitable \(M=M_B\) does hold for the subbranch \(h\le g_p^{1-\epsilon_1}\), for any fixed \(\epsilon_1>0\), and one may simultaneously include all \(g_p\le G\) for any fixed \(G\). Choose \(0\le\vartheta<1/2\) with \(2\vartheta\ge1-\epsilon_1\); then (3) dominates the reduced fractions uniformly in \(M\) in the first subbranch, and \(h\le G\) suffices in the second. Choose \(B\) large as in Section 4 before choosing the fixed smooth \(M_B\). The reduced ordinary losses are uniformly small as there, and the unweighted proxy handles endpoint errors through the same growing cutoff. What remains uncontrolled includes phases for which the progression absorbs almost the whole unbounded \(g_p\), as well as larger indices and primes.
+
+
+## 6. Full absorption for fewer than \(0.37336\log\log p\) rank factors
+
+There is a uniform positive-density conclusion for the **entire** mixed-index branch of Section 5, including completely absorbed nonunit phases, if
+\[
+ 1-c+c\log(c/2)>0\qquad (c<0.3733646177\ldots).
+ \tag{4}
+\]
+More precisely, let \(M_B\) be any integer supported on primes at most \(B\) and divisible by all tame orders of the odd primes up to \(B\). Then the liminf proportion among \(1\le u\le X\) with no ordinary square and no mixed-index-branch square in \(2^{(M_Bu)^2}+3\) up to the cutoff of Section 4 tends to 1 as \(B\to\infty\). The qualification “in the branch” applies only to common-Wieferich primes. As before, the cutoff uses any fixed \(\delta<\Delta_c\).
+
+Here is a uniform bound for the common-prime tail. Put \(h=\gcd(d_p,M_B^2)\), and only count \(p>B\) for which \(h\mid g_p\). The root fraction is bounded by
+\[
+ \frac{4\sqrt{g_ph}\,2^{\omega(d_p/h)}}{d_p}.
+ \tag{5}
+\]
+In fact, the root count on the reduced modulus \(d_p/h\) is bounded by \(4\sqrt{g_p/h}\,2^{\omega(d_p/h)}\). This is the prime-power valuation bound from Section 5. No restriction \(h\le g_p^{1-\epsilon}\) is now made.
+
+In a dyadic block of prime size \(Y\), repeat the randomized sieve of Section 2 with a constant \(w=c/2<1/2\). In (5) multiply and divide the weight by \(w^{\omega(d_p)}\), bounding the inverse factor by \((\log(2Y))^{c\log(1/w)}\). Eligible auxiliary primes \(q\le z\) are unaffected, because \(h\mid g_p\mid i_p\). The \(q>z\) outside \(i_p\) only give factors at most 1 in this moment and can be dropped. The resulting saving is \((\log Y)^{-1-\Delta_{c,w}+o(1)}\), where
+\[
+ \Delta_{c,w}=1-w-c\log(1/w).
+\]
+It remains to track the moment at the omitted primes dividing \(i_p\).
+
+Write \(k=k_p,\ g=g_p,\ i=kg\). The density factor, with (5) and the split degree included, is at most a constant times \(\sqrt{h/g}/(k\varphi(i))\), before the moment factors and the harmless local sieve correction \((i/\varphi(i))^{O(1)}\). At primes \(q\mid g\), which necessarily divide \(d_p\), the moment factor is \(w\) or \(2w\) according as \(q\) is absent from \(d_p/h\) or present. If \(q>B\) then \(v_q(h)=0\) and the \(g\)-sum has local increment \(O(q^{-3/2})\). Likewise \(v_q(g)\ge2\) gives total increment \(O(q^{-2})\) when \(q\le B\). At primes \(q\mid k\) any extra \(g\)-factor is absorbed into the already convergent \(k\)-sum: here the joint local weight has denominator at least \(k\varphi(k)\varphi(g)\), yielding \(O(q^{-2})\). The finitely many primes \(2,3\) have bounded factors.
+
+The only first-order term is \(5\le q\le B\), \(v_q(g)=1\), \(q\nmid k\). If \(v_q(d_p)=1\), the contribution of \(\sqrt{h/g}\) times its moment is at most \(w\): it is \(w\) if \(q\mid h\) and \(2w/\sqrt q\le w\) otherwise. If \(v_q(d_p)\ge2\), impose \(p\equiv1\bmod iq\); the contribution is then at most \(2w\), with an extra \(1/q\) in split density. To justify the latter uniformly, for any product \(D\) of such exceptional \(q\)'s the extension from \(F_{k,i}\) to \(F_{k,i}(\zeta_{iD})\) has degree \(D\). Indeed the cyclotomic quotient has an element acting by a scalar not equal to 1 modulo each such odd \(q\). Its commutators with the \(q\)-primary radical group therefore fill that group, so the abelianization over \(\mathbb Q(\zeta_i)\) has no \(q\)-part. The extra cyclotomic degree over \(\mathbb Q(\zeta_i)\) is a product of distinct such \(q\)'s. The new split field is again disjoint from the auxiliary \(K_q\)'s at primes outside \(6i\), by the same commutator and ramification argument as in Section 5. Thus the ordinary \(q\)-option and the extra split option together give \(w/q+O(q^{-2})\), after the local sieve correction is included.
+
+Summing over the patterns \(D\mid i\), the main-term coefficient is bounded by
+\[
+  \prod_{q\le B}\bigl(1+w/q+O(q^{-2})\bigr)
+  \ll (\log B)^w,
+\]
+uniformly in the multiplier. Pattern subdivision costs at most \(\tau(i)=Y^{o(1)}\) in the errors. The normalized error of Section 2 is unchanged up to log powers, since \(iD\le i^2\); the outside weight costs at most \(k\sqrt{gh}/Y\le i/Y\) and so the summed errors remain power-saving for \(\beta<1/4\). Summation over dyadic \(Y\ge B/2\) bounds the total compatible root fraction by
+\[
+ O\bigl((\log B)^{w-\Delta_{c,w}+o(1)}\bigr)+O(B^{-\eta})
+\]
+for some \(\eta>0\). Since \(\Delta_{c,w}-w=1-c+c\log(c/2)\), this tends to zero by (4).
+
+For the endpoint error, each reduced root modulo \(d_p/h\) maps injectively to an original root \(t=M_Bu\bmod d_p\) when representatives \(0\le u<d_p/h\) are used: the least period of \(u\mapsto M_Bu\bmod d_p\) is \(d_p/\gcd(d_p,M_B)\ge d_p/h\). So the count bound of Section 5 applies without change. The ordinary-prime part is already uniform by Section 4. This proves the result, and leaves the larger-index, larger-\(\omega(d_p)\), and unrestricted higher-prime branches open.
