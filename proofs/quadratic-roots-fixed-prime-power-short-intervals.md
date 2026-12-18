@@ -14,7 +14,7 @@ In particular, the least nonzero absolute root of \(x^2+D\) modulo \(p^e\), for 
 
 ## 1. Geometry and sieving, as at depth two
 
-We prove the theorem for \(f(x)=x^2+D\); the substitution \(2A x+B\) for \(f(x)=Ax^2+Bx+C\) then gives the general assertion using \(D=4AC-B^2\), with at most a fixed multiplier in interval length and an enlargement by (O_f(Y^{-e})) for the translation (B/p^e). For fixed (epsilon), use the theorem with (min(epsilon,e)/2) to absorb both. We use Sections 1–2 of the [prime-square short-interval proof](quadratic-roots-prime-square-short-intervals.md). Here is the setup.
+We prove the theorem for \(f(x)=x^2+D\); the substitution \(2A x+B\) for \(f(x)=Ax^2+Bx+C\) then gives the general assertion using \(D=4AC-B^2\), with at most a fixed multiplier in interval length and an enlargement by \(O_f(Y^{-e})\) for the translation \(B/p^e\). For fixed \(\epsilon\), use the theorem with \(\min(\epsilon,e)/2\) to absorb both. We use Sections 1–2 of the [prime-square short-interval proof](quadratic-roots-prime-square-short-intervals.md). Here is the setup.
 
 Write \(H=\sqrt Y\), choose \(0<\eta<1\), put \(Q=H^\eta,\ W_0=H/Q\). Split primes have finitely many fixed class norms \(A_0^2+DB_0^2=C_0p\) with \(A_0,B_0\ll_D H\). Dirichlet rotation by a primitive pair \((u,v)\) of height \(h\ll Q\) yields \(a^2+Db^2=C_1p\) with \(C_1=C C_0\), \(C=u^2+Dv^2\asymp h^2,\ a\asymp Hh,\ w\le |b|\ll W_0\), and \(a=\lambda b+Ct\) for \(|t|\ll T=H/h\), \(T\gg W_0\). We discard \(b\) below \(w=W_0/(\log H)^4\) and sum the \(t,b\) box areas over directions, obtaining \(O(H^2)\). As proved there, \(\gcd(b,C)\mid C_0\).
 
@@ -84,7 +84,7 @@ For the dyadic application use \(x=2^{\lceil n/2\rceil}\), \(D=c\) or \(2c\). If
 
 ## 4. Uniformity in a reduced prime progression
 
-For the fixed-power window \(|I|\le Y^{-\epsilon}\), one may additionally restrict \(p\equiv c\bmod q\), \((c,q)=1\), where \(q\) lies under any prescribed subpower envelope \(q\le Y^{o(1)}\) and is coprime to the fixed bad-prime product \(2D\prod C_0\). The upper bound becomes
+For the fixed-power window \(|I|\le Y^{-\epsilon}\), one may additionally restrict \(p\equiv c\bmod q\), \((c,q)=1\), where \(q\) lies under any prescribed subpower envelope \(q\le Y^{o(1)}\) (fixed bad-prime powers are allowed). The upper bound becomes
 \[
         O\!\left(\frac{Y\log(q\log Y)}{\varphi(q)(\log Y)^2}\right).
 \]
@@ -94,7 +94,9 @@ Take \(E=(q\log H)^B\), with \(B\) sufficiently large and fixed. All factors \(q
 \[
        1-g(\ell)=(1-1/\ell)(1-\chi_D(\ell)/\ell).
 \]
-Since \(E>q\), no prime omitted here lies in the extra medium-factor avoidance interval. Combining the cell areas and the omitted sieve factors gives exactly \(1/\varphi(q)\), with main factor \(\log E/\log^2 H\).
+Since \(E>q\), no prime omitted here lies in the extra medium-factor avoidance interval. This equality is for primes outside the fixed bad-prime set; fixed primes contribute a bounded factor, explained below. Combining the good-prime cell areas and the omitted sieve factors gives \(1/\varphi(q)\), with main factor \(\log E/\log^2 H\).
+
+For a fixed bad prime \(\ell\), let \(v=v_\ell(C_0)\) and consider \(F=C_0c\bmod \ell^\alpha\) with \(\alpha>v\). Then \(\min(v_\ell(t),v_\ell(b))\le\lfloor v/2\rfloor\). The gradient matrix of \(F\) has determinant \(4D\), so at least one partial derivative has valuation at most \(v_\ell(4D)+\lfloor v/2\rfloor\). Fixing the other coordinate, the quadratic Taylor identity shows that within each class modulo one more power than this bound, all roots lie in a single class modulo \(\ell^{\alpha-v_\ell(4D)-\lfloor v/2\rfloor}\). There are therefore \(O_D(\ell^\alpha)\) cells, uniform in \(\alpha\) (small \(\alpha\) are immediate). The finitely many bad primes only change the implied constant.
 
 For the phase write \(t=t_0+qv\) with interval length \(T/q\). Enlarge the cancelled factor \(r^2v_2^2\) by the prime-square factors of \(s^2\) supported on primes dividing \(q\), an additional factor at most \(q^2\). Shifts by this enlarged modulus in \(v\) cancel those factors. On the remaining squarefree component the affine slope \(Cq\) is a unit, the stationary bound is unchanged, and its ratio to the new interval length is at most \(O(q/r)\le E^{-1+1/B}\). The real differences still save by a fixed power of \(H\). The same repeated differencing now gives an \(E^{-\nu}\) discrepancy for a fixed \(\nu>0\), and taking \(B\) large makes the phase and pruning errors negligible relative to the stated estimate. Since the shorter original interval has polynomial width, its image still fits the required \(E^{-\nu}\)-scale phase windows after reducing \(\nu\) if necessary. This proves the progression claim.
 
