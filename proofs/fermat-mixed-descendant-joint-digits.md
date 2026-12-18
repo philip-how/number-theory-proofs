@@ -116,3 +116,12 @@ The normalized parent/descendant depth calculation is developed separately in [C
 
 
 The same theorem works for any fixed integer base \(a_0\ge2\) in place of \(2\): replace \(A,B,\omega_2,w\) by \(a_0^{2^s},a_0^{2^b},\omega_{a_0},\log(a_0/\omega_{a_0})\) and use \(\operatorname{ord}_q(a_0)\) in the primitive order step. The factors \(2^b\) and \(2^{b+1}\) in the logarithm and the common step do not change; they are exponents in the construction. The constants can also depend on \(a_0\). Direct integer modular evaluation of the cyclotomic quotients and truncated logarithms checked the first and adjusted second formulas in 168 configurations. Half used base \(2\); half used integer bases with a deliberately chosen depth-two lift, not extra base-2 Wieferich primes.
+
+
+## The compatible first-digit strings
+
+For each fixed observation (fixed parent prime), the ordinary integer sums \(S_j\) also have a coherent \(p\)-adic limit:
+\[
+ S_j\equiv\frac{p-1}{pM}\,\Gamma\,\log(a/\omega)\pmod{p^j}.
+\]
+Indeed \(F_j-S_j\in p^j\mathbf Z_p\) term by term, and the error in the linear analytic approximation to \(F_j\) has valuation at least \(j+2h-2\). The limit is transcendental over \(\mathbf Q\). Under a complex embedding \(\Gamma=\omega\Phi'_r(\omega)/\Phi_r(\omega)\) has real part \((r-1)/2>0\), by summing \(\operatorname{Re}(\omega/(\omega-\xi))=1/2\) over the roots of \(\Phi_r\). In particular it is a nonzero algebraic number. The nonzero logarithm of \(a/\omega\in1+p\mathbf Z_p\) is transcendental by [Mahler's \(p\)-adic Lindemann theorem](https://ems.press/content/book-chapter-files/27406): otherwise its nonzero algebraic argument would have algebraic exponential \(a/\omega\). Thus the actual weighted residue sums recover successively longer prefixes of a nonperiodic transcendental \(p\)-adic digit string. This is a restriction on the compatible residue sums, not a statement about individual factor valuations.
