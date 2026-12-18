@@ -86,3 +86,25 @@ Here \(d=[K:\mathbb Q]\). Our stated inequalities ensure a fixed negative power 
 To see that \(P-S\) is nonzero when \(\mu\) is irrational, the coefficient of \(Z^i\) in \(P\) is \(\kappa_i\lambda^{-e-i}\alpha^{j-i}\), where \(\kappa_i\) is a nonzero integer depending only on \(e,j,i\). Indeed all contributions to that coefficient have sign \((-1)^i\). The ratio of consecutive coefficients is a nonzero rational multiple of \(\mu\). Thus an irrational \(\mu\) forbids a rational \(P\). The multiplicity of its difference from \(S\) at \(\mu\) is at most \(j\); (1) with \(D=1\) gives a rational approximation to \(\mu\) of exponent \((j+\delta_1-o(1))/m>1\), with denominator dividing \(U\). This contradicts the moving-algebraic approximation observation.
 
 If \(\mu\) is rational, \(\lambda^{e+j}=\mu^{e+j}/R\) is rational, and the coefficient formula makes \(P\) rational. Clearing its denominators, of height \(o(H)\), forces the Taylor equality exactly. For \(e\ge2\) the same first missing term then gives \(|t|\ge x^{e-1-o(1)}\) unless \(t=0\), contradicting the original small-shift range. No general first-power assertion in the enlarged shift range is made in this rational-center case.
+
+## Quantitative approach to the width exponent
+
+The loss in these width exponents need not be fixed. With \(e,j\) and the degree bound for the scale fixed, let
+\[
+ \mathcal B_N=1+\log\operatorname{rad}(N)+h(\lambda),\qquad
+ Z_N=\log\!\left(\frac{\log N}{\mathcal B_N}\right)\longrightarrow\infty,\qquad
+ \epsilon_N=C_0\,\frac{(\log Z_N)^{7/6}}{Z_N^{1/6}},
+\]
+where \(C_0\) is sufficiently large depending on the fixed parameters. For rational scales the theorem holds with width \(x^{2/(j^2+j+2)-\epsilon_N}\); for the full algebraic-scale argument it holds with \(x^{2/((j+1)(j+2))-\epsilon_N}\), with the original shift bound \(|t|\le x^{e-1-\eta}\). Here both are asymptotic bounds as \(Z_N\to\infty\). The dimension-reduced exponent also applies to bounded-degree algebraic scales satisfying \(\lambda^{e+j}\in\mathbb Q\): its top coefficient is rational, and the preceding division eliminates it (for an irrational center \(\lambda\alpha\), the next coefficient is an irrational nonzero rational multiple of that center). Coefficient denominators have height \(O_{e,j}(\mathcal B_N)\). At a rational center the exact Taylor argument is unchanged.
+
+To see the quantitative claim, in fixed field degree, dimension and form-list size the checked theorem's height multiplier for the extra exponent \(1/(\tau+1)\) is bounded by
+\[
+ \exp\!\big(O_{e,j,\deg\lambda}((\tau+1)^6(\log(\tau+2))^7)\big).
+\]
+Take \(\tau\) of order \(c Z_N^{1/6}/(\log Z_N)^{7/6}\), with a small constant \(c>0\). The resulting multiplier times the coefficient, discriminant and place-height terms \(O(\mathcal B_N)\) is \(o(H)\), since the multiplier can be made at most \(\exp(Z_N/2)\). Also \(\mathcal B_N=o(H/\tau)\). Therefore the unnormalized-product bounds give a fixed positive multiple of \(H/\tau\) in the exponent saving once \(C_0\) is large, including the \(O(\mathcal B_N)\) terms previously written as \(o(H)\). The relation obtained still has coefficient heights \(O(\mathcal B_N)\), independently of \(\tau\), by the theorem's conclusion and trace. The same local root comparison now gives approximation exponent at least \(1+c'/\tau\) for some fixed \(c'>0\). In the two-coordinate approximation argument choose a reciprocal extra exponent a sufficiently small multiple of \(1/\tau\) and shrink the constant in the choice of \(\tau\) once more to accommodate both threshold applications. Rational centers require only a Taylor remainder smaller than the reciprocal common denominator, which follows from \(H/\tau\gg\mathcal B_N\).
+
+For factorials and fixed scales, or scales of log height \(O(n)\), one may use \(\log_2 n\) in place of \(Z_N\), up to bounded additive errors, since \(\mathcal B_N=O(n)\) and \(\log(n!)\asymp n\log n\). In the stationary \(j=1\) case the reduced vector is \((q',U)\); its ratio approximates a nonzero rational multiple of the center, of height \(O(\mathcal B_N)\), so the same height and contradiction checks apply. In particular for fixed \(\lambda>0\) with \(\lambda^2\in\mathbb Q\), there is no ordinary divisor within
+\[
+ (n!)^{1/4-O((\log_3 n)^{7/6}/(\log_2 n)^{1/6})}
+\]
+of \(\lambda\sqrt{n!}\) in \(n!+t\) when \(0<|t|\le (n!)^{(1-\eta)/2}\), for any fixed \(\eta>0\). A prime in \((n/2,n]\) not dividing the numerator or denominator of \(\lambda^2\) makes this center irrational. For this \(e=j=1\) case the term from \(t\) is negligible in the stationary residual, and the conclusion concerns first-power divisors, not just square divisors.
