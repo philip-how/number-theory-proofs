@@ -1,0 +1,61 @@
+# Actual ordinary square exclusions with smooth residual index
+
+*AI-assisted proof note. The result uses the independently checked Dedekind ERH theorem, but no Artin pair-correlation assumption. It excludes genuine square owners only in the specified lifted-period and smooth-index ranges.*
+
+Let \(s\in\{-3,3\}\). At an ordinary prime \(p\nmid6\), put \(d=\operatorname{ord}_p2\) and \(h=(p-1)/d\). Fix \(\beta<1/4\). On a lower relative proportion exceeding \(0.27\%\) of prime exponents \(n\), there is **no** actual square witness \(p^2\mid2^n+3\) with
+\[
+             pd\le4.6\,n^2,\qquad P^+(h)\le p^\beta .
+\]
+Here \(P^+(1)=1\). At the cutoff \(4n^2\), the lower proportions exceed \(5.6\%\) for \(2^n+3\) and \(5.1\%\) for \(2^n-3\), separately. Simultaneous avoidance of these branches for both signs at \(n^2/2\) has lower relative proportion above \(8\%\). These are restricted-index versions of the [unrestricted PCC argument](shifted-powers-pcc-lifted-orders.md). A prime with a large factor in its residual index may remain, as may an ordinary prime above the period cutoff or a common-Wieferich prime.
+
+## Local loss and finite index
+
+On actual ordinary support a prime has one square-progression class modulo \(pd\). If \(pd\le\sqrt X\), the relative loss among prime exponents \(n\le X\) is at most \(0.208+o(1)\) for the plus sign \(2^n+3\) or \(0.177+o(1)\) for the minus sign, by the [local union and summable-tail calculation](ordinary-square-sieve-prime-exponents.md) and its [minus-sign version](shifted-powers-pcc-lifted-orders.md). In the plus case use the certified \(5,7\) overlap; in the minus case, equal-order tests and omission of the nonunit \(p=11\) progression. For clarity, first use a finite period collection, with exact prime densities from arithmetic progressions, and then use Brun–Titchmarsh uniformly for the remaining \(pd\le\sqrt X\) with the convergent reciprocal-totient tail. One may take the bound after letting the finite period collection grow.
+
+For \(pd>\sqrt X\), the \(O(1)\) term of the integer row count per prime is dominant. The multiplicity term sums to \(o(X/\log X)\): such primes have \(p>X^{1/4}\), and the two-base rank bound gives
+\[
+         \sum_{\substack{p\asymp P\\ s\ \mathrm{in}\ \langle2\bmod p\rangle}}
+                   \frac1{pd}\ll\frac1{P^{2/3}\log P}.
+\]
+Indeed for \(d\le P^{2/3}\), dyadic ranks \(d\asymp D\) have \(O(D^{3/2}/\log P)\) primes, by the [two-base product bound](plus-three-high-residual-index-exclusions.md); for larger \(d\), use \(O(P/\log P)\) primes. This estimate does not assume phase equidistribution.
+
+Discard \(n<\eta X\) initially and let \(\eta\downarrow0\) at the end. If \(n\mid d\) at an actual hit with \(pd\le CX^2\), then the order of \(s\) modulo \(p\) divides \(d/n\le\sqrt C/\eta\). This confines \(p\) to finitely many divisors of fixed \(s^i-1\), incompatible with \(n\mid d\) for large \(X\). Thus \(s\) and 2 have the same exact order in this range. For each fixed index \(h\), the candidate Chebotarev density is bounded by the finite inclusion–exclusion number \(\vartheta_h(s)\) from [the earlier exact index tests](shifted-powers-pcc-lifted-orders.md). The bound \(pd\le CX^2\) gives \(p\le\sqrt{Ch}\,X+O(1)\). Consequently the relative \(O(1)\)-term loss over \(h<H\) is at most
+\[
+                  \sqrt C\sum_{h<H}\sqrt h\,\vartheta_h(s)+o(1).
+\]
+The certified full sums are \(<0.368\) for \(s=-3\) and \(<0.386\) for \(s=3\). Only the \(h\ge H\) tail for smoothed support needs a new argument.
+
+## Split primes and a divisor of the index
+
+If \(m\mid h\), actual tame support forces complete splitting in
+\[
+                       K_m=\mathbb Q(\zeta_m,2^{1/m},s^{1/m}).
+\]
+The Kummer degree is \(\gg m^2\varphi(m)\) and \(\log\operatorname{rd}(K_m)\ll\log(2m)\), as in the [two-base index estimate](plus-three-mixed-index-period-summability.md). Here we require the log-efficient complete-split upper bound
+\[
+ \#\{p\in[P,2P]:p\text{ splits completely in }K_m\}
+       \ll\frac{P}{m^2\varphi(m)\log P}+\sqrt P,
+       \qquad m\le P^{O(1)}.                 \tag{1}
+\]
+To obtain it, take a fixed positive smooth majorant of the norm window and apply the smoothed prime-ideal explicit formula to the Dedekind zeta of \(K_m\). The weighted prime-power sum, before division by the field degree, has main term \(O(P)\) and error \(O(\sqrt P(\log D_{K_m}+[K_m:\mathbb Q]))\), by rapid Mellin decay and the standard zero count on the critical line. A completely split prime supplies \([K_m:\mathbb Q]\) distinct prime ideals of norm \(p\), each of weight \(\gg\log P\); all other terms in the upper bound are nonnegative. Divide by \([K_m:\mathbb Q]\log P\) and use the root-discriminant bound. The asserted zero line is precisely that in the [independently checked Dedekind ERH theorem](https://math.mit.edu/~drew/erh/). No angular or pair-correlation conjecture is used. We use
+\(\sum_{m\ge Z}1/(m^2\varphi(m))\ll Z^{-2}\), and its version for prime \(m\ge Z\) with the extra factor \(1/\log(2Z)\).
+
+Ignore first \(p<\epsilon X\), whose integer singleton loss is \(O(\epsilon X/\log X)\), and work on a dyad \(p\asymp P\). The period condition gives \(h\gg_C(P/X)^2\). If \(h\ge Z\) and \(P^+(h)\le O(P^\beta)\), there is a divisor \(m\ge Z\) of one of these forms: a prime at most \(O(P^\beta)\), or \(m=q u\) where \(q<Z\) is prime and \(u<Z\). This follows by taking a prime factor already at least \(Z\), if present, or multiplying prime factors until first passing \(Z\).
+
+- **Low dyads \(\epsilon X\ll P\le X^{1.1}\).** Take \(Z=\max(H^{1/2},c_C(P/X)^{0.6})\) for a suitable fixed positive factor. Sum (1) over all such divisors. The main terms are \(O(P/(Z^2\log X))\), summing geometrically to \(O(X/(H^{1/6}\log X))\). The \(\sqrt P\) errors total at most \(O(\sqrt P (P^\beta+Z^2))\) per dyad, with a fixed power saving in \(X\).
+- **Middle dyads \(X^{1.1}<P\le X^{4/3}/(\log X)^4\).** Use \(Z=\sqrt{P/X}\log X\), permitted by the lower bound on \(h\). The main terms through all these dyads cost \(O(X/(\log X)^2)\). For the errors, the prime-factor branch has a fixed power saving for \(\beta<1/4\); the other branch costs geometrically \(O(X/(\log X)^4)\) up to the highest dyad.
+- **Boundary dyads \(X^{4/3}/(\log X)^4<P\le X^{4/3}(\log X)^{0.1}\).** Set \(L=\sqrt{P/X}(\log X)^{-0.4}\) and \(Z=\sqrt{P/X}(\log X)^{0.1}\). If there is a prime factor at least \(L\), choose it and sum (1) over primes at least \(L\) with the smooth upper cutoff. The main term is \(O(P/(L^2\log L\log P))=O(X/(\log X)^{1.2})\), and the error has a power saving. Otherwise choose the first divisor \(m=q u\ge Z\) by multiplying primes, now with \(q<L\) and \(u<Z\). There are only \(O(ZL/\log X)\) possibilities; this is the crucial logarithmic saving compared with counting all integers below \(ZL\). The main term is \(O(P/(Z^2\log P))=O(X/(\log X)^{1.2})\), and the error is \(O(\sqrt P ZL/\log X)=O(X/(\log X)^{1.15})\) even at the top. There are only \(O(\log_2 X)\) boundary dyads.
+- **Higher dyads.** Now \(d\ll X^2/P\) and the two-base product bound gives \(O((X^2/P)^{3/2}/\log P)\) per dyad. Summing from the endpoint of the boundary region to infinity costs \(o(X/\log X)\).
+
+Thus the large-index singleton loss divided by \(X/\log X\) tends to zero as \(H\to\infty\) and \(\epsilon\downarrow0\); the multiplicity correction was already negligible. Combining the finite-index and local losses yields the displayed proportions, for example \(\sqrt{4.6}\cdot0.368+0.208<0.99728\). The endpoint condition \(P^+(h)\le p^{1/4}/(\log p)^v\) for any fixed \(v>0\) is also covered: use \(\pi(O(P^{1/4}/(\log P)^v))\) for the prime-divisor error and a critical upper limit \(X^{4/3}(\log X)^b\) with \(0<b<\min(0.1,4v/3)\).
+
+## Ordinary higher lifts
+
+For fixed \(E\ge2\), the same method controls actual \(p^{E+1}\mid2^n-s\) on prime rows, with \(U=p^E d\le C n^{E+1}\), provided
+\[
+                         P^+(h)\le p^\beta,\qquad
+             \beta<\frac{3E-1}{2(3E+1)}.
+\]
+The respective lower proportions are at least \(1-0.208-0.368C^{1/(E+1)}\) and \(1-0.177-0.386C^{1/(E+1)}\) when positive. The lifted-period class is unique modulo \(p^E d\) by ordinariness. The small-period loss is still upper bounded by the square loss; multiplicities at \(U>\sqrt X\) again sum to \(o(X/\log X)\), since \(p>X^{1/(2(E+1))}\) there. For a fixed index the prime upper limit is \((Ch)^{1/(E+1)}X+O(1)\), so the previous \(\sqrt h\)-weighted density sum is still an upper bound. The equal-order argument is unchanged, using \(d\le U^{1/(E+1)}\).
+
+In the tail \(h\gg_C(P/X)^{E+1}\). Above \(P=X^{1+1/(3E)+\delta}\), for sufficiently small fixed \(\delta>0\), use the rank cutoff \(d\ll X^{E+1}/P^E\). Below it choose \(Z=\max(H^{1/2},c_C(P/X)^{0.6})\), and sum (1) with the same greedy maximum \(O(P^\beta+Z^2)\). The main term still sums to \(O(X/(H^{1/6}\log X))\). The prime-factor error has a power saving by the bound on \(\beta\); the other error has a power saving because \(P^{1/2}Z^2\) at \(\delta=0\) is at most \(O_H(X^{1/2+1.7/(3E)})\), which is \(o(X)\) by a power for \(E\ge2\). No boundary dyad argument is needed at these depths. This statement is only for ordinary primes, not for all depths at a common-Wieferich prime.
