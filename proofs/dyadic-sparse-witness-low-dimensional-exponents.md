@@ -39,3 +39,23 @@ For \(w\le\kappa\log X\), the integer origin and all the projected spanning vect
 ## Deterministic polynomial-exponent families
 
 There is a direct deterministic consequence. Suppose \(n_i(y)=a_i+\sum_{j=1}^s A_{ij}y^j\), with fixed integer coefficients, eventually positive and pairwise distinct, and the \(k\times s\) nonconstant coefficient matrix has rank \(s>r_*\). Then for every actual \(p^e\) witness on such a row the joint signed digit weight is \(\gg\log y\). If it were smaller than \(\kappa\log y\), the small projected spanning matrix would have rank at most \(r_*<s\). Using a pivot minor as before, its left kernel has a rational spanning family of integer vectors of sup norm \(O(y^{\delta'})\), where \(\delta'>0\) can be made as small as desired by reducing \(\kappa\) (dimension \(k\) fixed). Since its rank exceeds the dimension of the left kernel of \(A\), one such vector \(\mathbf a\) has \(\mathbf a A\ne0\). Then \(\mathbf a\cdot\mathbf n(y)\) is an integral polynomial in \(y\) with a nonzero leading coefficient and lower coefficients \(O(y^{\delta'})\); for \(\delta'<1/2\) it has magnitude \(\gg y\). But the formal kernel relation identifies this value with the anchor value \(O(y^{\delta+\delta'})=o(y)\), contradiction. A simple example at depth two is the four-term row \(1+2^y+2^{y^2}+2^{y^2+y}\); it is not claimed squarefree and indeed factors as two binomials.
+
+
+## Composite square divisors and the comparable-exponent box
+
+The original estimate continues to hold for every integer \(D>1\) in place of \(p\), with \(D^e\mid V\). Indeed \(V\equiv\epsilon_0\bmod\ell\) for each prime \(\ell\mid b\), so every prime factor \(p\mid D\) lies outside the base support, and localization uses \(v_p(D)>0\), not irreducibility of \(D\) as an integer.
+
+There is a stronger unconditional count for the natural boxes with \(\min_i n_i\ge X^\theta\), \(0<\theta\le 1\) fixed: in that box, for any composite or prime \(D\), the exceptional count is
+\[
+                   O_{b,k,e,\eta,\theta}\!\left(X^{\lfloor t/(e+1)\rfloor+\eta}\right).
+\]
+Thus the nonprimitive alternative disappears without any additional Wieferich assumption. Let \(N_0=\min_i n_i\), \(Q=V/D^e\), so \(D^eQ\equiv\epsilon_0\bmod b^{N_0}\). In a signed \(b\)-ary expansion of \(Q\), cancel opposite terms at like positions and carry any \(b\) equal-sign terms at one position into a term at the next position. The term count does not increase, all occupied coefficient magnitudes are now \(<b\), and positions are nonnegative (a smallest negative exponent would leave a nonzero residue mod \(b\) after clearing it, contradicting integrality). Position 0 must be present because \(Q\) is coprime to \(b\). If \(j<j'\) are consecutive occupied positions before \(N_0\), using \(N_0\) as a final sentinel, the prefix \(Q_{\le j}\) satisfies
+\[
+ 0\ne D^eQ_{\le j}-\epsilon_0\equiv0\bmod b^{j'},\qquad
+ |D^eQ_{\le j}-\epsilon_0|\le D^e b^{j+1}+1 .
+\]
+The nonzero assertion holds because \(Q_{\le j}\) is integral and \(D>1\). Hence each gap is \(O_{b,e}(1+\log D)\) and \(w_\pm(Q)\gg_{b,e}N_0/(1+\log D)\). A jointly sparse presentation of total weight \(\le\kappa\log X\) therefore has \(\log D\gg X^\theta/\log X\).
+
+On the other hand, if the formal rank exceeds \(\lfloor t/(e+1)\rfloor\), then the Newton bound rules out an irreducible \(e\)-fold factor in the Laurent polynomial over \(\mathbb Q\), regardless of primitivity at any \(p\). The lifted divisor must then be a Laurent unit \(C\mathbf T^{\boldsymbol u}\), and its evaluation yields \(C=D\) times a unit in \(\mathbb Z[1/b]\). Because the lifted quotient coefficients belong to \(\mathbb Z[1/b]\), its formal product with the \(e\)-th power of this unit implies that \(D^e\) divides every grouped coefficient numerator after clearing only powers of \(b\). Those integers have magnitudes at most \(t b^{2E}\), where \(E\le X^\delta\) is the elementary anchor bound, and at least one is nonzero. This forces \(\log D\ll X^\delta\), impossible for \(\delta<\theta/2\). The affine-space count now uses the lower rank bound.
+
+Likewise, whenever there is a group of exactly two terms in this Laurent-unit branch, actual divisibility by an ordinary odd prime square \(p^2\) with \(p\nmid b\) forces \(p\mid(n_i-n_j)\): cancel the power of \(b\) and use \(p\operatorname{ord}_p(b)=\operatorname{ord}_{p^2}(b)\), regardless of the binary sign. The character coincidence fixes that nonzero difference at its anchor value of absolute size at most \(2E\). This separately excludes ordinary square primes above \(2X^\delta\) from such a branch even without comparable inputs.
