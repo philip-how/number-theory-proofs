@@ -94,3 +94,16 @@ More generally, for each root tuple take the rational span of all toric relation
 ## Individual cyclotomic residues can be sharper than the height estimate
 
 For \(A=2\), suppose \(p\mid\Phi_b(2^k)\) with \(p\nmid 2b\), and write \(d=\operatorname{ord}_p(2)\), \(g=\gcd(k,d)\), so \(b=d/g\). Choose any \(s\equiv n\bmod g\), and solve \(qk\equiv n-s\bmod d\). If \(p\mid2^n+3\), then \(-3\cdot2^{-s}\bmod p\) is a primitive root of exact order \(b'=b/\gcd(b,q)\). Consequently \(p\) divides the numerator of \(\Phi_{b'}(-3\cdot2^{-s})\), a nonzero rational value of log height \(O(\varphi(b')(|s|+1))\), uniformly in \(b'\) by the product over unit complex roots after clearing powers of 2. If \(p^v\mid2^n+3\) and the order of 2 does not lift through \(p^v\), the same conclusion holds with \(p^v\), since the distinct cyclotomic roots of \(X^{b'}-1\bmod p\) are simple and exactly one factor can vanish. In particular this includes \(v=2\) for a true base-2 Wieferich prime. Centering \(s\) modulo \(g\), or choosing a slightly larger residual to make \(b'\) small, can be sharper than the order-only collision bound. At an ordinary prime the lifted order generally changes, so one must not substitute the mod-\(p\) order into this higher-depth assertion.
+
+
+## Simple anchors: the first wild digit needs a derivative correction
+
+Even when the resultant vanishes to depth two, an actual square witness at the integer argument need not follow. For monic \(P\), let \(B=A^k\) and suppose modulo odd \(p\) the polynomials \(P,F\) have exactly one common root, namely \(B\), simple in \(P\). Write \(\Delta=\operatorname{Res}(P,F)\) and let \(C\ne0\bmod p\) be the resultant of \(P/(X-B)\) and \(F\) after reduction modulo \(p\). Hensel gives a root \(\alpha\) with
+\[
+                \alpha\equiv B-P(B)/P'(B)\pmod{p^2}.
+\]
+Dividing \(P\) by \(X-\alpha\) over \(\mathbb Z_p\), its other-factor resultant is a unit reducing to \(C\). Therefore
+\[
+             F(B)\equiv\Delta/C+F'(B)P(B)/P'(B)\pmod{p^2}.
+\]
+The units in this congruence can be lifted arbitrarily where they multiply a term already divisible by \(p\). In particular if \(v_p(P(B))=1\), \(F'(B)\) is a unit and \(p^2\mid\Delta\), then **\(v_p(F(B))=1\)**, so a square owner there is impossible even though the resultant alone has a square. For a single amplified shifted power, if the chosen multiplier \(a_1\) and the base and shift are units at \(p\), the exact \(p\)-adic valuation of \(F(B)\) equals that of \(A^{n_1}+c_1\) by LTE on the tame ratio. For several shifts, if all actual terms are divisible by \(p^2\) then necessarily \(F(B)\equiv0\bmod p^2\) regardless of the multipliers. This separates an actual anchored lift from a formal square factor of the norm; obtaining a useful distribution bound for the corrected digit is a further problem.
