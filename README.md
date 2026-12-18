@@ -4,7 +4,7 @@ Proofs, LaTeX sources, and Lean formalizations collected in December 2026. The g
 
 ## Selected results
 
-- **Positive density of base-3 non-Wieferich primes.** The lower relative natural density is above **2.5054%**, by an asymmetric determinant with reflection-rank savings. This is a separate theorem, not a solution of Erdős #1102. [Proof](proofs/non-wieferich-base-three-density.md)
+- **Positive density of base-3 non-Wieferich primes.** The lower relative natural density is above **2.6754%**, by a truncated determinant with rank cancellation. This is separate from Erdős #1102. [Proof](proofs/non-wieferich-base-three-truncated-density.md) · [Earlier bound](proofs/non-wieferich-base-three-density.md)
 
 - **Positive density of non-Wolstenholme primes.** More than **25.375%** in lower natural density and more than **35.79%** in lower reciprocal-prime density. This strengthens Bachmann’s infinitude theorem and is separate from Erdős #1102. [Proof and exact certificates](proofs/non-wolstenholme-prime-density.md)
 
@@ -198,6 +198,7 @@ Both fixed-shift squarefreeness questions remain open. The notes below constrain
 | Factorial endpoint uniqueness at higher depths | At most one contact per prime in explicit growing complement windows, with signed polynomially bounded shifts, even at growing depth. | [Proof note](proofs/factorial-endpoint-higher-depth-uniqueness.md) |
 | Balanced coordinates for the shifted-power lift | Thins the skew-lattice branch and gives an exact sparse progression test for the actual wild lift in the remaining band; no general singleton bound follows. | [Proof note](proofs/shifted-powers-balanced-labeled-lifts.md) |
 | Reciprocal logs of fixed `+3` square owners | Power savings for polynomially sparse actual reciprocal positions, including far-prime square logs and arbitrary fixed higher depth. Generic positions remain open. | [Proof](proofs/plus-three-reciprocal-logarithm-exclusions.md) |
+| Exact prime-rank Smith invariants across pure Fermat layers | Gives exact digit constraints across colors and depths, including a growing logarithmic palette on density-one ranks. Does not exclude separate square owners. | [Proof](proofs/fermat-pure-ray-cross-color-smith.md) |
 | Joint order and wild digit in Fermat layers | Almost every prime multiplier defeats a joint small-order and zero-digit test at each specified actual lower Wieferich owner. Distinct upper owners are not excluded. | [Proof](proofs/fermat-cross-color-joint-digit-order.md) |
 | Batch endpoint factorial-census algorithm | Exact whole-dyad census in quasi-linear time for windows of width `O(sqrt(X))`; 88,049 verified tame contacts with zero square lifts in the largest reference run. | [Proof and code](proofs/factorial-endpoint-batch-census.md) |
 | Split factorial square tests and octic exclusions | Exact cubic, quartic and octic lifts, plus abundant split primes with no tame contact in seven specified bands, for any fixed finite menu of shifts. | [Proof note](proofs/factorial-cubic-quartic-octic-singleton-lifts.md) |
