@@ -1,0 +1,99 @@
+# Actual divisor gaps around products of smaller factorials
+
+*AI-assisted proof note.* This excludes actual isolated prime owners at every chosen arithmetic center in a new parameter band, without distribution hypotheses. It does not prove any fixed translate squarefree infinitely often.
+
+Let \(c\ne0\) be fixed. Take integers \(t\ge2\), \(1\le e\le t\), \(W=\prod_i(m_i!)^{\nu_i}\) with \(\nu_i\ge1\), \(K=\sum_i\nu_i m_i\) and \(tK\le n\). Then \(W^t\mid n!\) by the multinomial coefficient (take \(t\nu_i\) blocks of size \(m_i\) and one remaining block). Let \(V=n!/W^t\). Since each \(m_i\le n/t\le n/2\), every prime in \((n/2,n]\) remains in \(V\), so \(V>|c|\) for sufficiently large \(n\).
+
+## Direct remainder lemma
+
+For an integer \(a\) with \(|a|\le W/4\), let \(P=W+a\). If
+\[
+ V t^{e-1}\max(1,|a|)^{t-e+1}\le W/8,
+\]
+then \(P^e\nmid n!+c\). This needs no primality. Indeed \(P\ge 3W/4\), and expanding \(n!+c=V(P-a)^t+c\) leaves the integer residue
+\[
+ R=c+V\sum_{i=0}^{e-1}\binom ti P^i(-a)^{t-i}\pmod{P^e}.
+\]
+It is nonzero modulo \(V\), hence nonzero as an integer, because \(0<|c|<V\). Since \(|a|/P\le1/3\), its absolute size is at most
+\[
+ |c|+\tfrac32 V t^{e-1}\max(1,|a|)^{t-e+1} P^{e-1}
+ \le |c|+(3/16)W P^{e-1}<P^e
+\]
+for large \(W\). (At \(a=0\) with \(e\le t\) all binomial terms in the truncated sum vanish, so the same upper bound is valid.) A nonzero integer strictly within this modulus cannot be divisible by it.
+
+The criterion allows negative offsets, \(t\) and \(e\) growing, products with arbitrarily many unrelated factorial components, and overlap of their ordinary prime factors. The working requirement is multiplicative packing \(tK\le n\) plus the real margin \(W/V\) large compared with the offset degree.
+
+## Explicit populated band with a growing repetition parameter
+
+Fix \(B\ge2\). For large \(n\), assume
+\[
+ m_i\ge \frac{n}{(\log n)^B},\qquad
+ 2\le t\le\frac{\log n}{8B\log\log n},\qquad
+ \Bigl(1-\frac1{4t}\Bigr)\frac nt \le K\le\frac nt .
+\]
+Then
+\[
+ \log(W/V)=(t+1)\log W-\log(n!)\ge \frac{n\log n}{4t}.
+\]
+Indeed \(\log W\ge K(\log n-B\log\log n-1)\) by the integral lower bound for factorial logs. Also \((t+1)K\ge n(1+5/(8t))\), and \((t+1)K\le(1+1/t)n\le3n/2\). The loss in expansion is at most \((3/2)n(B\log\log n+1)\), of which \(B\log\log n\le\log n/(8t)\); comparing with \(\log(n!)\le n\log n\) gives the asserted margin.
+
+Consequently for any \(1\le e\le t\) all offsets
+\[
+ |a|\le \exp\!\left(\frac{n\log n}{8t(t-e+1)}\right)
+\]
+are excluded for \(P^e\mid n!+c\). In fact \(t\log t=o(n\log n/t)\) uniformly here, so the real margin absorbs the factor \(t^{e-1}\) as well as the offset power, with room to spare; also the displayed offsets are \(<W/4\). These conditions are populated for every \(t\) in the range: use one \(m=\lceil n/(\log n)^B\rceil\) and \(\nu=\lfloor n/(tm)\rfloor\), so \(K=\nu m\) misses \(n/t\) by less than \(m\le n/(4t^2)\). At \(t\asymp \log n/\log\log n\) this gives actual prime-owner exclusions around \(W=\exp(\Theta(n\log\log n))\), with additive windows of width \(\exp(\Theta(n(\log\log n)^2/\log n))\) for fixed \(e=1,2\). These sizes are well below the checked effective abc general square-owner ceiling.
+
+## Comparison and scope
+
+The [factorial-offset theorem](https://github.com/philip-how/number-theory-proofs/blob/main/proofs/factorial-offset-divisor-free-intervals.md) reaches wide polynomial-centered windows using effective Subspace and includes some overlapping examples. Its first lane applies at a single base \(m!\) with \(n/m\ll(\log n/\log\log n)(\log\log\log n/\log_4 n)\) and fixed polynomial degrees; the product lanes take \(z=n/K\) up to order \(\log\log n/\log_3 n\) (and still smaller at subpolynomial bases). The elementary regime here includes \(m\sim n/(\log n)^B\) with \(B\ge2\), \(\nu\) growing, and \(z\sim t\asymp \log n/\log\log n\). Fixed-degree sparse-factoradic results also do not directly cover such \(W=(m!)^\nu\). The [cofactor-resonance note](https://github.com/philip-how/number-theory-proofs/blob/main/proofs/cofactor-resonance-shifted-powers-factorials.md) analyzes different roots and prescribed center families, and its power-side Taylor argument is conceptually related to this residue expansion. Here the packing divisibility makes \(V\) an integer with a large prime factor, and nonvanishing follows exactly modulo \(V\).
+
+No assertion about primes that are not near these very special smooth centers. In particular isolated arbitrary intermediate prime-square owners remain open.
+
+## Stronger rational packet theorem: no packing band restriction
+Fix c ≠ 0 and B ≥ 2. Let W = ∏(m_i!)^{ν_i}, K = ∑ν_i m_i, and m0 = min m_i ≥ n/(log n)^B. For 8B n log log n/log n ≤ K ≤ n/2, let t be a nearest integer to n/K, so t ≥ 2, t ≪ log n/log log n, and |tK−n| ≤ K/2. For every 1 ≤ e ≤ t and integer a with |a| ≤ W^{1/[8(t−e+1)]}, P = W+a satisfies P^e ∤ n!+c once n is sufficiently large uniformly in the packet. No primality or exact packing assumption.
+
+Proof. Reduce n!/W^t to U/D. For primes ℓ ≤ m0, Legendre yields v_ℓ(U/D) = (n−tK)/(ℓ−1) + O((1+t∑ν_i)(1+log n/log ℓ)). The weighted sum of errors over ℓ ≤ m0 is O_B(n), by the upper estimates θ(m0) ≪ m0 and π(m0) ≪ m0/log m0, log m0 ≍ log n, and t∑ν_i ≤ tK/m0 ≪ n/m0. Mertens and the positive-part Lipschitz bound give the small-prime portion of log U at most (n−tK)_+ log n+O_B(n). For m0 < ℓ ≤ n, the positive valuation is at most v_ℓ(n!) ≤ n/(ℓ−1), so Mertens gives at most n log(n/m0)+O(n) ≤ Bn log log n+O(n). Therefore log U ≤ (n−tK)_+ log n + Bn log log n + O_B(n). Since log D = log U+t log W−log(n!) and log W ≤ K log n, Stirling gives log D ≤ (tK−n)_+ log n + Bn log log n + O_B(n). Both are ≤ (5/8+o(1))K log n; meanwhile log W ≥ K(log n−B log log n−1) via the elementary lower Stirling bound. In particular U,D ≤ W^{3/4}.
+
+If P^e divides n!+c, it therefore divides R = cD + U∑_{i=0}^{e−1} binom(t,i)P^i(−a)^{t−i}. A Bertrand prime q in (n/2,n] divides U but not D, because every m_i ≤ K ≤ n/2. It does not divide the fixed c for sufficiently large n, so R is nonzero. Since |a|/P=o(1), the sum is bounded in absolute value by 2Ut^{e−1}max(1,|a|)^{t−e+1}P^{e−1}. Its normalized coefficient is at most W^{7/8+o(1)}, because t^t=W^{o(1)} uniformly. Also |cD| ≪ W^{3/4}. Thus |R|<P^e, a contradiction. This extends the factorial-product lane through t ≍ log n/log log n, with centers as low as exp(Θ_B(n log log n)) and no alignment restrictions on K. It excludes enormous but structured windows only, not arbitrary singleton owners.
+
+### Polynomial-height rational multiples of each center
+Under the stronger rational packet theorem, fix A>0. The same exclusion holds when 1≤u,v≤n^A are integers, P is an integer and |vP−uW| ≤ W^{1/[8(t−e+1)]}. Set a = vP−uW. Multiplying n!+c by Du^t gives U(vP−a)^t+cDu^t. Truncating at P^e produces the same form as before with each term P^i replaced by (vP)^i and constant cDu^t. It is nonzero modulo a prime q in (n/2,n] not dividing u, since q divides U but not cD. Such q exists: u can have at most O_A(1) prime divisors in (n/2,n], while this interval contains ≫n/log n primes. Also P≥(u/2v)W ≫ W/n^A for large n, |a|/(vP)=o(1), and every new height factor v^e or u^t is bounded by n^{At}=W^{o(1)}. Therefore the same strict residue-size inequality applies. The genuine window around uW/v has radius W^{1/[8(t−e+1)]}/v. This covers more structured windows, not unrestricted P.
+
+### Intrinsic limitation of this height proof for small packets
+For every packet as above all prime divisors of W are ≤K. Thus for p>K, every factor p^{v_p(n!)} remains in U, regardless of t or rational reduction. Since v_p(n!) ≥ floor(n/p) ≥ n/p−1, Mertens and θ(n)≪n give log U ≥ n∑_{K<p≤n}(log p)/p−θ(n) ≥ n log(n/K)−O(n) (uniform K≥2). But log W≤K log n. If K=o(n log log n/log n), then log(n/K)≥(1−o(1))log log n, so U is larger than every fixed power of W. No refinement of the componentwise numerator height can yield the displayed truncated-residue argument at those low centers. This is not a statement about actual owners.
+
+
+## A character restriction beyond the size-only window
+
+There is a further, conditional enlargement of some **even-depth** windows using the [checked Dirichlet GRH input](https://math.mit.edu/~drew/erh/index.html). In the original or rational packet setting, write \(n!/W^t=U/D\) in lowest terms. Take the depth \(e\) even with \(2\le e\le t\), \(0<|a|\le W/(8t)\), and a prime \(p=W+a>n\). Define
+\[
+ R_e=\sum_{i=0}^{e-1}\binom ti p^i(-a)^{t-i},\qquad
+ K=\frac{10Ut^{e-1}\max(1,|a|)^{t-e+1}}{W}.
+\]
+Assume \(|c|D\le U(W/2)^{e-1}/4\), as holds in the rational packet theorem for sufficiently large \(n\). Write \(\operatorname{sf}(D)\) for the positive squarefree kernel of \(D\). There is an absolute \(\kappa>0\) such that if
+\[
+   \log\!\left(4|c|\operatorname{sf}(D)\max(1,K)\right)\le\kappa\sqrt n ,
+   \tag{*}
+\]
+any actual owner \(p^e\mid n!+c\) necessarily has a nonzero reduced remainder quotient
+\[
+ k=\frac{cD+U R_e}{p^e},\qquad |k|\le K,\qquad
+ kcD\text{ is a positive integer square}.
+ \tag{1}
+\]
+In particular there is **no** owner if \(\operatorname{sign}(c)\ne\operatorname{sign}((-a)^{t-e+1})\), or if \(K<\operatorname{sf}(|cD|)\). Here the squarefree-kernel convention is \(\operatorname{sf}(m)=\prod_{\ell:\,v_\ell(m)\ {\rm odd}}\ell\).
+
+To prove this, the expansion in the preceding argument makes \(k\) integral. The top term of \(R_e\) dominates by a ratio of at least \(4\) over the adjacent lower terms, using \(t|a|/p\le1/4\). Thus \(k\) has the sign of \((-a)^{t-e+1}\); its nonzero magnitude is bounded by \(K\) from the same geometric-series estimate. Every prime \(q\in(n/2,n]\) divides \(U\) and not \(cD\) once \(n\) is large, since \(m_i\le n/2\) and \(c\) is fixed. Reducing \(kp^e=cD+UR_e\) modulo such \(q\) gives the quadratic condition \((kcD/q)=1\), since \(p>n\) and \(e\) is even.
+
+Here is why these simultaneous quadratic conditions suffice at the scale in (*). For a nonprincipal primitive quadratic character \(\chi\) of conductor \(F\), take a fixed nonnegative smooth \(w\) supported in \((1/2,1)\) with positive integral. The smoothed [Dirichlet explicit formula](https://people.math.osu.edu/hiary.1/sqrfree.pdf) under GRH gives
+\[
+ \left|\sum_{q\ {\rm prime}}\chi(q)\log q\,w(q/n)\right|
+       \ll_w \sqrt n\log(2Fn).
+\]
+Indeed the Mellin transform of \(w\) is rapidly decreasing; summing it over unit-height zero bins by the standard \(O(\log(F(|T|+2)))\) zero bound gives one log-conductor factor, and prime powers cost \(O_w(\sqrt n\log n)\). If \(\chi(q)=1\) throughout this window, the prime number theorem instead gives a main term of size \(n\int w\). Therefore such a character is impossible when \(\log(2F)\le 2\kappa\sqrt n\) for an appropriately small fixed \(\kappa\). If \(kcD\) is not a positive square, its primitive quadratic character is nonprincipal and has conductor at most \(4|kc|\operatorname{sf}(D)\); (*) applies after shrinking \(\kappa\), which proves (1). This argument needs no unweighted prime-sum estimate with a second log-conductor factor.
+
+For example, with exact packing \(D=1\), even \(t\) and \(e\), and \(c>0\), this rules out owners on the **positive** offset side up to the smaller of \(W/(8t)\) and a radius of the form
+\[
+ \left(\frac{W}{C_c U t^{e-1}}\exp(\kappa'\sqrt n)\right)^{1/(t-e+1)}
+\]
+with a sufficiently small absolute \(\kappa'>0\). For \(c<0\) and even \(t\) it rules out the negative side; for \(c<0\) and odd \(t\) it rules out both sides for even \(e\). In the rational case a factor \(\operatorname{sf}(D)\) also appears in the denominator of the radius. Hence this improvement need not persist if the denominator has a large parity kernel. On the sign-compatible side, given a uniform bound \(K_0\) on \(K\) throughout a window satisfying (*), (1) still limits the normalized quotients to \(O(\sqrt{K_0/\operatorname{sf}(|cD|)}+1)\) choices. For each nonzero \(k\) the equation \(kp^e=cD+UR_e\) has at most \(t\) integer offsets, being a polynomial equation of degree at most \(t\) that is nonzero at \(a=0\) under the stated margin. This is a restricted arithmetic alternative, not a universal exclusion of all offsets.
