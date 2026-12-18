@@ -41,3 +41,14 @@ The marker extends to \(p=a+v(n-h)\) for fixed signed \(a,h\), by replacing it w
  \qquad q_p(2)=(2^{p-1}-1)/p\bmod p.
 \]
 Thus the compressed marker has exactly first depth, not second depth, at such a prime. One cannot double its logarithmic square-divisor budget on the strength of the original square hit.
+
+## 3. Very large prime factors of a shifted prime
+
+A direct two-linear-form upper sieve gives another phase-free branch. For fixed \(a\ne0\), the primes \(p\in[P,2P]\) with \(p-a=vq\), \(q\) prime, \(v\le V=P^{o(1)}\), number
+\[
+                      O_a\!\left(\frac{P\log(2V)}{\log^2 P}\right).
+\]
+For each \(v\), sieve the linear forms \(q\) and \(vq+a\) on an interval of length \(O(P/v)\). If the two forms have a fixed common prime divisor there are at most the fixed-size exceptional prime values or no solutions. Otherwise the standard Selberg upper bound is
+\(O_a((P/v)(v/\varphi(v))/\log^2(P/v))\): away from primes dividing \(av\), the two roots are distinct, and the product of local adjustments is \(O_a(v/\varphi(v))\). Now sum \(\sum_{v\le V}1/\varphi(v)\ll\log(2V)\). This concerns \(p-a\), not the index of \(2\) at \(p\).
+
+If \(V\le(\log P)^A\) for fixed \(A\), the one-row-per-ordinary-prime argument gives clearance of this branch on density-one integer rows through \(o(X\log^2 X/\log\log X)\), and on relative-density-one prime rows through \(o(X\log X/\log\log X)\); use \(p>2X\) and sum the dyadic bounds. More generally \(V\le\exp((\log P)^\tau)\), \(0<\tau<1\), permits cutoffs \(o(X\log^{2-\tau}X)\) and \(o(X\log^{1-\tau}X)\), respectively. No conclusion for shifted primes without these very large prime factors follows.
