@@ -79,3 +79,19 @@ W_p\equiv H_s-(\epsilon s!-1)/p\pmod p.
 It follows by expanding the complementary factors \(p-j\) modulo \(p^2\). So a genuine owner with \(W_p=H_s\) also gives \(p^2\mid s!-\epsilon\), whereas a nonstationary owner gives exactly valuation one in the reflected factorial.
 
 Fix the parity of \(n\) and a constant \(C>0\). Count owner incidences with \(n\le X\) and \(0<p-n\le C\sqrt n\). If \(S\) is the number of stationary incidences (\(W_p=H_s\)) and \(T\) the nonstationary ones, then \(T+2S\le(C^2/8+o(1))X\). The indices \(s=0,1\) contribute \(O(X/\log X)\). For \(2\le s\le X^{1/2-\eta}\), the total charge is \(O(X^{1-2\eta})\) by the logarithmic size of \(s!-\epsilon\) and \(p>s\). At larger \(s\), \(\log p\ge(1-2\eta)\log X-O_C(1)\). The sum of \(\log|s!-\epsilon|\) over \(s\le C\sqrt X\) in the fixed parity is \((C^2/8+o(1))X\log X\), by Stirling's estimate and summation. Divide by the lower bound for \(\log p\) and let \(\eta\) tend to zero. Thus for \(C<2\sqrt2\) a positive proportion of either parity is free of stationary owners in the interval. The same argument cannot charge a generic square owner twice, so this does not extend the corresponding cutoff for all owners.
+
+
+## Two stationary contacts charge a discriminant
+
+For any fixed nonzero shift \(c\), a stationary square contact at physical reflected index \(s<p\) has \(H_s=W_p\) and \(c(-1)^s s!\equiv1\pmod{p^2}\), by the same reflection calculation for primes not dividing \(c\). Consequently two stationary contacts at \(s,s+h\) for the same \(p,c\) give
+\[
+ F_h(s+1)\equiv0\pmod{p^2},\qquad F_h'(s+1)\equiv0\pmod p,\qquad
+ F_h(T)=\prod_{i=0}^{h-1}(T+i)-(-1)^h.
+\]
+The derivative condition follows by subtracting the two harmonic sums and evaluating the logarithmic derivative of the product. The sign of \(F_h\) is independent of \(c\). This works even when the shift is chosen separately for each prime, provided it is fixed within that prime's window.
+
+The monic polynomial \(F_h\) is irreducible: if it factored as monic \(f g\) over the integers, then at each of the \(h\) roots of the consecutive product, \(f\) and \(g\) have values in \(\{\pm1\}\). For even \(h\), those values are opposite, so \(f+g\) vanishes at all \(h\) points, impossible. For odd \(h\), they are equal, so \(f-g\) vanishes at all \(h\) points, forcing a square of even degree. In particular its discriminant is nonzero. By the monic root bound on the product (for \(|T|>h+1\) every factor has magnitude greater than one), it has \(\log|\operatorname{disc}F_h|\ll h^2\log(2h)\).
+
+Each distinct physical start of a stationary pair costs **two** units of \(p\)-adic discriminant valuation. Factor \(F_h\) over \(\mathbb Z_p\) into Hensel blocks corresponding to coprime residual factors. The block \(F_i\) of a repeated residue \(a\) satisfies \(F_i(a)\equiv0\pmod{p^2}\) and \(F_i'(a)\equiv0\pmod p\). Subtracting \(F_i(a)\) leaves its discriminant unchanged modulo \(p^2\), and the new polynomial has a factor \(T-a\). The product-discriminant formula contains the square of its cofactor at \(a\), namely \(F_i'(a)^2\), so \(p^2\mid\operatorname{disc}(F_i)\). Cross-resultants of different blocks are units.
+
+Thus over \(p\asymp Y\) all stationary pairs at gaps \(h\le H\) total \(O(H^3\log(2H)/\log Y)\). On density-one primes there cannot be two stationary contacts in any window of width \(H=o((Y/\log Y)^{1/3})\). Also, for any \(M\) primes in the range and any corresponding windows of length at most \(N\le Y\), the total number of stationary contacts is \(O(M+(MN)^{3/4})\). Indeed the adjacent gaps greater than \(H\) cost at most \(N/H\) per window, and shorter gaps cost the discriminant budget; optimize at \(H\asymp(MN)^{1/4}\), using \(H=N\) when this is larger than \(N\). These bounds concern stationary pairs and do not exclude a generic singleton square owner.
