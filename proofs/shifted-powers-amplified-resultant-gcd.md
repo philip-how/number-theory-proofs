@@ -111,7 +111,7 @@ The units in this congruence can be lifted arbitrarily where they multiply a ter
 
 ## An exact-once anchor removes every affine exception for actual squares
 
-Let \(Q\) be a fixed primitive irreducible anchor as above. Outside a finite, effectively determined prime set, if \(p\) is an exact-once divisor of \(Q(A^k)\) and \(p^2\mid A^{n_i}+c_i\) for every \(i\), then the stronger bound (1) for \(\log p\) holds **without any exceptional affine relations**. More generally it holds whenever \(v_p(Q(A^k))<w\) and \(p^w\) divides every row, for any \(w\ge1\). This concerns the actual depth of the anchor, not a squarefree approximation.
+Let \(Q\) be a fixed primitive irreducible anchor as above. Outside a finite, effectively determined prime set, if \(p\) is an exact-once divisor of \(Q(A^k)\) and \(p^2\mid A^{n_i}+c_i\) for every \(i\), then the stronger bound (1) for \(\log p\) holds **without any exceptional affine relations**. More generally it holds whenever \(0<v_p(Q(A^k))<w\) and \(p^w\) divides every row, for any \(w\ge1\). This concerns the actual depth of the anchor, not a squarefree approximation.
 
 In fact the norm relations in the preceding argument put every candidate exponent tuple \((q,s,a_1,\ldots,a_m)\) for a zero resultant on a unique rational line (if no candidate exists there is nothing to check). Orient its primitive integral tuple so \(q>0\). At a root \(\alpha\) of \(Q\), the ratio
 \[
