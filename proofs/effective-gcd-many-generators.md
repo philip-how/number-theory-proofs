@@ -92,3 +92,9 @@ For factorials, fix \(r\) distinct shifts \(c_i\) or allow repetitions, with \(c
                       \left(\frac{\log_4 X}{\log_3 X}\right)^{(r-1)/r}.
 \]
 In fact the support mass is \(O(X)\) by Chebyshev, while the maximal logarithmic height is \(\asymp X\log X\); for the relevant monotone large range the weaker lower bound \(\rho\gg\log X\) suffices for this saving. Independence holds, for example, if the sorted rows are separated by a fixed positive fraction of \(X\), taking a prime between successive rows and one below the first row, all avoiding the fixed shifts. The valuation matrix is triangular with nonzero diagonal. Single-row factors are not bounded by this argument.
+
+There is a lag-only consequence, uniform in how large the rows themselves are. If two or more rows \(2^{n_i}+c\) share a divisor \(G\), and \(2,|c|\) are multiplicatively independent, put \(\Delta=\gcd_{i>1}|n_i-n_1|\) for distinct rows. Then \(-c\in\langle2\bmod G\rangle\), so \(|\langle2,|c|\bmod G\rangle|\le2\operatorname{ord}_G(2)\le2\Delta\). This gives the effective shared-factor bound
+\[
+             \log G \ll_c \sqrt{\Delta\,\frac{\log_3\Delta}{\log_2\Delta}}
+\]
+for large \(\Delta\), with a bounded contribution at small \(\Delta\). If \(c\) and \(-c\) are mixed, double the lags, since a sign change gives \(2^{n_i-n_j}\equiv-1\bmod G\). More generally, when several independent fixed shifts all share a factor and at least one shift is sampled twice, the order is bounded by the gcd of all nonzero same-shift lags (double an opposite-sign lag). Apply the same inversion in the rank of the independent bases to give a power \(1/r\) of that lag. These are genuine large repeated-factor exclusions; they do not assert that an isolated row has no square divisor.
