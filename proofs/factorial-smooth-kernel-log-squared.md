@@ -41,3 +41,20 @@ If T is the count of candidate classes (including principal), then summing squar
 ## Constants upgrade
 
 The safe values above can be improved to any b,d>0 with 2b log 2+2d<η. Choose B strictly between these quantities and η, and d0=d/B. Smoothness gives primes ≤M^{d0+o(1)}. Choose e>0 tiny, h>e+d0, and θ such that 2b log 2/B<θ<1−h−d0; strict feasibility follows from the displayed assumption. For primitive q_*<M^e use the same periodic argument. Otherwise greedily form final q_f∈[M^e,M^{e+d0+o(1)}] and bulk factors by closing at M^θ, of size ≤M^{θ+d0+o(1)}. Take H=M^h. Then H≫q_f and Hq_i=o(M); every completion/averaging bound remains a fixed power saving before the 2^r root (q_f≥M^e and q_f≤M^{h−c} with h<1). Also r≤(2b/(Bθ)+o(1))log L, so log M/2^r=L^{2−(2b log2)/(Bθ)+o(1)}≫L^{1+κ} for a fixed κ>0. This beats the exact same Dickman loss exp((B+o(1))L). In particular for kernels with polynomially bounded largest prime factor, density-one rows have no D≤exp(b(log N)^2) for any fixed b<1/(2log2), taking d small and η<1.
+
+
+## Fixed and moving shifts
+
+The same fixed-shift conclusion holds for every nonzero integer shift \(c\), not just \(\pm1\). Write \(c=\sigma d_0v^2\) with \(d_0>0\) squarefree. On large rows the valuation of \(n!+c\) at every fixed prime of \(c\) is the valuation of \(c\), so \(d_0\mid D\), \((d_0,D/d_0)=1\), and \(v\mid y\). The normalized equation is \(n!/|c|+\sigma=(D/d_0)(y/v)^2\). The signed class \(S=\sigma D/d_0\) has the same roughness and small-prime character conditions as above; the fixed factor \(d_0\) is harmless in the per-class Gram calculation.
+
+More generally let \(L=\log N\), and count triples with \(N\le n\le2N\),
+\[
+ 0<|A|\le \exp(aL^2),\qquad
+ D\le \exp(bL^2),\quad D\ \text{squarefree},\qquad
+ n!+A=Dy^2.
+\]
+Here \(a,b\ge0\) are fixed. Impose smoothness only on the **signed squarefree class** \(S=\operatorname{sf}(AD)\): every prime divisor of \(|S|\) is at most \(\exp(dL^2/\log L)\). Then their number is \(O_{a,b,d,\eta}(N^\eta)\) whenever \(2(a+b)\log 2+2d<\eta\).
+
+Indeed for \(p\le Z=N/(C\log N)\) with fixed \(C>2a+10\), \(v_p(n!)>v_p(A)\), with margin at least three at 2. For \(p>\sqrt N\) use \(v_p(A)\le 2a\log N\) and the first factorial term \(\lfloor n/p\rfloor\); for smaller \(p\) that term already dominates \(O((\log N)^2)\). Stripping the matching local valuation in the equation shows that \(S\) is prime to \(p\), a unit square modulo every odd \(p\le Z\), and \(1\bmod8\). Thus the same packing proof applies with roughness and smooth-test parameter \(Z\) instead of \(N\), and with upper bound \(\exp((a+b)L^2)\) for the signed class. Since \(\log Z=L-O(\log L)\), all log exponents and the Dickman cost are unchanged.
+
+The per-class bound is again the [normalized-label Gram argument](factorial-squares-polylogarithmic-count.md), applied to fixed \(S\) and \(D A=S m^2\). All shift, cofactor, and auxiliary numerator height costs are \(O_{a,b}(L^2)=o(N)\) in the short windows, so the same argument bounds the number of distinct normalized labels \(n!/A\) by \(O((\log N)^2)\) per class. The split \(2\)-adic coordinate is unchanged. If two labels with distinct exponents have equal \(n!/A\), their index gap is \(O_a(L)\) by comparing \(|A|\le\exp(aL^2)\) with the factorial ratio \(\ge N^{|n-n'|}\); at each index the ratio fixes \(A\) and the squarefree cofactor is then unique. Restoring those repetitions costs at most another logarithmic factor, absorbed by choosing the packing parameter \(B\) strictly below \(\eta\).
