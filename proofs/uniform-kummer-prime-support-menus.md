@@ -62,3 +62,32 @@ For all auxiliary primes \(\ell\le z\le L\) in the sieve, this whole progression
 Therefore for a sufficiently small absolute \(a>0\), a positive absolute proportion of these actual rows have no **ordinary** square prime through \(aJ\log J\log\log J\). The cutoff is in the progression index \(J\), not in the original exponent \(n\), and no Wieferich-tail bound is asserted.
 
 One can additionally restrict the original exponent to be prime. Use \(L=c_0\log\log J\) with a small fixed \(c_0>0\), so \(M\) is polylogarithmic in \(J\). Siegel–Walfisz gives \(N_J\sim MJ/(\phi(M)\log J)\asymp J\log L/\log J\) prime exponents. The same sieve, using \(s_\ell=1\) only for \(\ell\le L\) and ignoring other prime exclusions, bounds the candidate prime count on a dyadic interval of size \(V\ge J^{1/3}/2\) by \(O(V/(\log V\log L))\). For \(L<p\le J^{1/3}\), Brun–Titchmarsh applied in the modulus \(Mpt_p\) bounds the prime rows lost by \(O(N_J/\phi(pt_p))\); a nonreduced progression contributes at most one prime, and all such exceptions total \(o(N_J)\). Since \(\phi(t_p)\gg\sqrt{\log p}\), the sum of these proportions is \(o(1)\). For bigger \(p\), count all integer rows per period and use the restricted support bound on dyadic intervals. The weighted period loss is \(O(J/(\log J\log L))=o(N_J)\), and the number of candidate primes up to \(aJ(\log L)^2\) is \(O(aN_J)\). Hence a positive proportion of the genuine prime rows in this growing progression avoid all ordinary squares through that cutoff, again in \(J\), with the same limitations.
+
+
+## Exact joint sieving density and its limitation
+
+The preceding upper bound separately checks each auxiliary prime against the projected exponent menu. The following formula enforces the stronger condition that a **single exponent** passes all tests. Fix a finite allowed set \(\mathcal L\) of auxiliary primes, put \(D=\prod_{\ell\in\mathcal L}\ell\), and let \(S\subseteq\mathbb Z/D\mathbb Z\) be any nonempty menu, not necessarily a CRT rectangle. For \(J\subseteq\mathcal L\) write \(D_J=\prod_{\ell\in J}\ell\) and \(S_J=S\bmod D_J\).
+
+At each \(\ell\), uniformly in its local Galois group, the test either rules out the prime (probability \(1/\ell^2\)); prescribes one uniformly random residue of the exponent (total probability \(1/\ell\)); or imposes no condition. Indeed the first two alternatives occur only with cyclotomic multiplier 1 and are exactly \(u=0,v\ne0\) and \(u\ne0\), respectively. The local groups are jointly independent: the compositum has degree \(\prod_{\ell}\ell^2(\ell-1)\) as proved above. All conditions are conjugacy-invariant. Therefore the exact relative prime density passing the joint test is
+\[
+     \left(\prod_{\ell\in\mathcal L}(1-\ell^{-2})\right)
+                            \mathbb E\!\left[\frac{|S_J|}{D_J}\right],       \tag{2}
+\]
+where the auxiliary primes are put in \(J\) independently with probabilities \(\lambda_\ell=\ell/(\ell^2-1)\). These are conditional probabilities of prescribing a residue given that a prime is not ruled out. Chebotarev proves (2) for a fixed auxiliary set, not for arbitrary growing sets at a fixed prime scale.
+
+If \(\delta=|S|/D\), projection always has relative density at least \(\delta\). Thus dividing the joint-admitted prime density by the exponent density can never give a factor tending to zero, **even for correlated CRT thinning**. There is a stronger universal inequality
+\[
+           \text{density in (2)}
+                       \gg \frac1{\log(2+\log(1/\delta))}.                  \tag{3}
+\]
+For a proof, let \(X\) be uniform on \(S\) in CRT coordinates and order the coordinates. Put \(a_\ell=\log\ell-H(X_\ell\mid X_{\rm previous})\), where \(H\) denotes entropy using natural logarithms. Then \(0\le a_\ell\le\log\ell\) and \(\sum a_\ell=\log(1/\delta)\). By the chain rule and the fact that conditioning reduces entropy,
+\[
+              \log(|S_J|/D_J)\ge-\sum_{\ell\in J}a_\ell .
+\]
+The expectation in (2) is at least \(\prod_\ell(1-\lambda_\ell+\lambda_\ell e^{-a_\ell})\). For \(\ell\le y\) the individual factors are at least \(\ell/(\ell+1)\), whose product is \(\gg1/\log(2y)\). For \(\ell>y\), weighted arithmetic-geometric mean bounds their product below by \(\exp(-\sum_{\ell>y}\lambda_\ell a_\ell)\ge\exp(-2\log(1/\delta)/y)\). Take \(y=\max(2,\log(1/\delta))\); the prefactor in (2) is bounded below absolutely. This proves (3). The order in (3) is attained by menus fixing one residue at every allowed prime through \(y\) and allowing all other coordinates: their exponent density is \(\exp(-(1+o(1))y)\), and the exact tested prime density is of order \(1/\log y\).
+
+For a menu of \(m\) **consecutive** integer exponents and all allowed auxiliary primes through \(z\), the joint-tested density is of order
+\[
+                              \min\{1,\log(2m)/\log z\}.
+\]
+The upper bound follows already from the separate prime tests. For the lower bound, the projection modulo \(D_J\) of an interval of \(m\) integers has size \(\min(m,D_J)\). In (2), require that \(J\) contain no prime above \(y=\min(m,z)^\theta\) for small fixed \(\theta>0\); for bounded \(m\) require \(J=\varnothing\) instead. The probability of the no-large-prime requirement is of order \(\log(2y)/\log z\). Conditional on it, the expectation of \(\log D_J\) is at most \(O(\log y)\), by summing \(\lambda_\ell\log\ell\); for \(\theta\) small, Markov's inequality therefore gives a fixed positive probability that \(D_J\le m\). This supplies the lower bound. In particular the logarithmic menu dependence in (1) cannot be uniformly removed merely by enforcing all the joint conditions from the small Kummer characters. These tested primes need not divide any actual row, much less divide it to square depth.
