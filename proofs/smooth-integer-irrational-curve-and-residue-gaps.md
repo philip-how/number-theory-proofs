@@ -52,3 +52,21 @@ A relation independent of \(q'\) is a nonzero polynomial in \(p_0,U\), since the
  (p_0+z)^e Q_0(p_0,U)-R U^{e+j}-t=0 .
 \]
 This polynomial is not identically zero, by evaluation at \(p_0=-z\). Both alternatives contradict the moving-curve exclusion with slope \(\mu=\lambda\alpha\), since \(p_0=\mu U+O(U^{\rho+o(1)})\), \(\rho<1\), and \(U\) has smooth backbone. Thus the claimed wide residue window contains no actual divisor of the indicated depth.
+
+## Rational centers: square-divisor gaps without an irrationality assumption
+
+For \(e\ge2\), **the wide residue gap above holds without assuming \(\alpha\) irrational**. More generally the curve argument proves a parametrization statement before the irrational-slope contradiction: whenever \(F(x_0,U)=0\) along the indicated bounded-degree, small-height family and \(x_0=U^{1+o(1)}\), write \(U=R_0 V^l\) as in the proof. Then \(x_0=P_0(V)\) for a rational polynomial \(P_0\) of degree at most \(l\) and coefficient heights \(o(\log U)\). This is the conclusion of the traced relation and does not rely on the irrationality of the leading coefficient; the bounded Laurent branch and the approximation through \(w^l\) still hold. In the divisor application \(x_0=p_0\), so \(p=P_0(V)+z\) is a polynomial value of size \(U^{1+o(1)}\).
+
+Clear the denominators of \(P_0(T)+z\) to obtain an integral polynomial \(P_1\) of degree at most \(l\), of log coefficient height \(o(\log U)\), with \(P_1(V)\) an integral multiple of \(p\). The target is the value at \(V\) of the squarefree polynomial
+\[
+ M(T)=R R_0^{e+j}T^{l(e+j)}+t .
+\]
+It is squarefree over \(\mathbb Q\) because \(t\ne0\), and has coefficient heights \(o(\log U)\). Let \(G\) be the primitive common factor of \(P_1\) and \(M\) (up to constant); then \(\deg G\le l\). The polynomials \(P_1^e\) and \(M/G\) are relatively prime. Their nonzero resultant has logarithmic size \(o(\log U)\) by the bounded degrees and heights. Therefore
+\[
+ \gcd\bigl(|P_1(V)|^e,|M(V)|\bigr)
+ \le |G(V)|\,\big|\operatorname{Res}(P_1^e,M/G)\big|
+ \le U^{1+o(1)}.
+\]
+But \(p^e\) would divide that integer gcd and has size \(U^{e+o(1)}\), a contradiction. This covers rational and irrational centers uniformly for repeated divisors. For \(e=1\) the same comparison forces \(\deg G=l\), since a lower-degree factor contributes at most \(U^{1-1/l+o(1)}\). A surviving ordinary divisor in a rational-center case must therefore come from a polynomial factor of the binomial \(M\), with roots of equal complex modulus and root-of-unity ratios.
+
+A power-series argument with the Subspace Theorem is a standard Diophantine technique; compare [Corvaja–Zannier's use of expansions for integral points](https://annals.math.princeton.edu/wp-content/uploads/annals-v160-n2-p09.pdf). Here the varying curve and its coefficients are controlled by the explicit height threshold and the quantitative power-series estimates.
