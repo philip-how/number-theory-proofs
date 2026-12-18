@@ -72,3 +72,29 @@ with rational denominators cleared if the first exponent is negative. For \(p\ge
       \equiv-(-3)^{a^D}q_p(2)\big(P_a(v)-P_a(-b)\big)\pmod p .
 \]
 When \(a\mid(p-1)/d_p\), one additionally has the smaller integer \(v/a\) and \(n\equiv v/a\bmod d_p\), so raising by \(a^D\) is unnecessary in the first-depth test. Merely \(a\mid p-1\) ensures integrality but not this preservation of the base-2 order.
+
+
+For the original fixed shift \(2^n+3\) (take \(P(T)=T\)), the same switch gives a particularly simple two-parameter bound with no multiplicity loss. If \(p\ge X^{1-\delta}\) is an actual prime divisor on \(X<n\le2X\) with \(n=pu+b,\ |b|\le X^\alpha<X\), then \(v=u+b\) is of size \(O(X^\delta+X^\alpha)\), \(p\mid 2^v+3\) as a cleared rational value, and \((p,v)\) alone does not determine \(u\) for arbitrary prime contacts. For an **ordinary square** contact, however, \(b\) is uniquely determined by \(p\) as the centered wild residue, when \(|b|<p/2\); hence each \((p,v)\) gives at most one actual row. The total is
+\[
+                   O((X^\delta+X^\alpha)^2/\log X).
+\]
+In particular, among \(p\ge\sqrt X\), the exact contacts in the wing \(|n-up|\le\sqrt X\) occupy \(o(X)\) rows, taking the natural centered choice at the boundary. For a square contact the compressed tame residue has valuation exactly one unless \(p\mid u\), since \(n-v=(p-1)u\). This includes the near-diagonal \(|p-n|\le\sqrt X\) inside the large-\(n\) block. In contrast, for higher-degree \(P\) the wild-root multiplicity can be larger but remains bounded by the degree in the splits above.
+
+For the rational alignment of the preceding paragraph, if \(a\mid p-1\) then \(t=v/a\) is an integer and \(a(P(n)-P(t))\) is divisible by \(p-1\). Thus **raising to \(a\)** suffices in that case, rather than \(a^D\); for the first-depth congruence one can use \(d_p/\gcd(d_p,P(n)-P(t))\), a divisor of \(a\). The unpowered case still needs this quotient to equal 1. The second-digit formula above uses the indicated \(a^D\)-cleared exponent and remains valid independently of this simplification.
+
+## 4. Positive ordinary survival on high dyadic shells
+
+The full ordinary density is positive in many concrete split-polynomial plus cases, without a squarefree seed hypothesis. Suppose \(P\) has an integral 2-adic root, so that \(\nu_2(P(n))\) can be arbitrarily large on nonempty 2-adic progressions; for prime parameters require that the 2-adic root be odd. Fix a nonempty progression modulo a power of 2 on which \(\nu_2(P(n))=s\). On this progression, for \(L=2^{s+1}\) sufficiently large, the limiting proportion of parameters with **any** ordinary square divisor of \(a^{P(n)}+1\) is
+\[
+                              O_{P,a}(\log L/L).
+\]
+In particular the complementary limiting proportion tends to 1 across high dyadic shells. This includes prime parameters of \(P(n)=n(n+1)\), using the root \(-1\). The constants in this conditional-relative proportion do not cost the inverse density of the 2-adic progression.
+
+Indeed a supporting odd prime has \(d_p=Ld\) with \(d\) odd and \(p\equiv1\bmod L\). The square condition in that shell reduces to \(p d\mid P(n)\) in the odd coordinates. For a finite screen, the local conditional measures are \(\ll_{P,\gamma}1/(p d^\gamma)\) for some fixed \(\gamma>0\), by the same polynomial congruence argument as before, uniformly in the prescribed 2-adic progression because the relevant moduli \(p d\) are odd (use totients on the prime sample). The full law permits summing these finite upper bounds over all supporting primes. Since \(d_p\gg_a\log p\), the summand is at most a constant times \(p^{-1}\min(1,(L/\log p)^\gamma)\). Up to \(e^L\), Brun–Titchmarsh followed by partial summation gives
+\[
+                   \sum_{\substack{p\le e^L\\p\equiv1\bmod L}}\frac1p
+                         \ll \frac{1+\log L}{\varphi(L)}.
+\]
+The initial interval \(L<p\le2L\) contains at most one candidate. Beyond \(e^L\), the same estimate integrated against the extra factor \((L/\log p)^\gamma\) gives \(O(1/\varphi(L))\). Since \(L\) is a power of 2, this proves the claimed bound. The prime 2 cannot square-divide the plus target on the high shells: for odd \(a\) an even exponent gives \(a^{P(n)}+1\equiv2\bmod8\), and for even \(a\) the target is odd.
+
+In particular, if base \(a\) has no nonordinary prime of exact order \(2^{s+1}d\) with \(d\) odd at infinitely many of these attainable high \(s\), one of the high progressions gives positive relative density of **fully** squarefree values. This last hypothesis on the nonordinary primes is not presently established here. The unconditional conclusion clears the entire ordinary tail.
