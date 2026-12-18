@@ -120,3 +120,29 @@ If \(\lambda\alpha\) is irrational, the proof actually works for **every** \(e\g
  \end{cases}
 \]
 These inequalities are the exact losses in the product bound from the term \(|t|/x^e\). The residual still gives a negative power of \(x\), and the rational-relation contradiction is unchanged. The necessary irrationality is of the center divided by \(U\), not separately of \(\alpha\) or \(\lambda\). For example for \(e=j=2\) and a fixed rational scale, any \(\rho<1/4\) and \(\nu>1/4\) work at every sufficiently large factorial row. Thus shifts as large as \(x^{7/4-\eta}\), with any fixed \(\eta>0\), are allowed at the fourth-root center. This is a moving-shift range where a direct radical bound need not exclude the indicated square factors. For \(e=1,j=2\) the analogous statement excludes ordinary divisors near the cube-root center for shifts up to \(x^{3/4-\eta}\).
+
+## A wider fourth-degree center when the divisor has a smooth residue condition
+
+Take \(j=2\), \(e\ge1\), and a rational moving scale \(\lambda\) as above, with \(\alpha\) irrational. Let \(z\) be an integer of log height \(o(\log N)\). Suppose the candidate divisor \(p\) is required to satisfy \(p\equiv z\bmod W\), where all prime factors of \(W\) divide \(N\) and \(W\ge x^\omega\) for some fixed \(0\le\omega\le1\). Then the bound extends to
+\[
+ 0<\rho<(1+\omega)/4,\qquad |t|\le x^{e-\nu},\qquad \nu>\rho-\omega.
+\]
+For example \(e=2\) uses the unstripped fourth root; in the residue \(p\equiv1\bmod 2^a\) with \(2^a\ge x^\omega\) and even \(N\), the permissible width exponent rises from \(1/4\) toward \(1/2\). This concerns that residue selection only.
+
+To prove the claim write \(p_0=p-z\) and use the degree-two Taylor expansion, scaling by \(D\) and deleting the rational \(p^2\) term as before. It takes the form
+\[
+ q'=a_1\alpha U p_0+a_0\alpha^2 U^2+a_1\alpha zU
+       +O\!\left(U^{o(1)}(|\Delta|^3/U+|t|/U^e)\right),
+\]
+where \(a_1\ne0\), \(a_0,a_1\) are rational of height \(o(H)\), and \(q'\) is integral. Use the integer vector \((q',U^2,p_0U,U)\). At infinity choose the residual in this expansion, \(p_0U-\lambda\alpha U^2\), \(U^2\), and \(U\), with their usual embedding-dependent twists. These are independent. The second form is \(O(U^{1+\rho+o(1)})\), since \(z=U^{o(1)}\). At finite places dividing \(N\) the coordinate-product gain is at least \(U^{-4d}W^{-d}\), from the three smooth-power coordinates and \(W\mid p_0\). Hence the unnormalized relative product is at most
+\[
+ U^{o(1)}\big(U^{4\rho-1-\omega}+U^{\rho-\nu-\omega}\big)^d.
+\]
+It is a negative power of \(U\). As above \(h(p_0/U)\gg H\) by closeness to the irrational center parameter \(\mu=\lambda\alpha\), and the theorem and trace give a rational relation of coefficient heights \(o(H)\).
+
+A relation without \(q'\) would either compare a nonzero multiple of \(U\) with a rational of height \(o(H)\), or force \(p_0/U\) exponentially close to a rational of height \(o(H)\). Both are impossible, the latter by the algebraic height bound against \(\mu\). So write \(q'=b_1 p_0U+b_0U^2+b_2U\) with rational \(b_i\) of height \(o(H)\). The expansion and the algebraic height inequality force \((a_1\alpha-b_1)\mu+a_0\alpha^2-b_0=0\): this expression is \(U^{-\delta}\) or smaller for some fixed \(\delta>0\), and if nonzero its height would make it at least \(U^{-o(1)}\). Since \(a_1\alpha-b_1\ne0\), division gives
+\[
+ p_0=\mu U+\gamma+O(U^{-\delta'}),\qquad
+ \gamma=\frac{b_2-a_1\alpha z}{a_1\alpha-b_1},
+\]
+for a fixed \(\delta'>0\); indeed \(3\rho-2<0\) and \(-1-\nu<0\). The algebraic height of \(\gamma\) is \(o(H)\). Finally apply the same theorem to \((p_0,U,1)\), using \(p_0-\mu U-\gamma,U,1\) at infinity and coordinates at the finite places. The factor \(U\) cancels, leaving a negative power from the affine approximation. A traced rational relation of height \(o(H)\) would force \(\mu\) to be rational, by dividing by \(U\) and applying the height inequality once more. This contradiction proves the wider residue-constrained bound.
