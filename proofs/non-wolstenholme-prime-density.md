@@ -4,6 +4,9 @@
 
 The primes \(p>5\) for which \(p\) does **not** divide the numerator of \(B_{p-3}\) have lower relative natural density greater than **25.325%**, and lower relative prime-harmonic density greater than **35.79%**. We use [Bachmann's Wolstenholme matrix](https://arxiv.org/html/2612.09531v1), extending the rank estimates at primes below its original pole-free range and proving extra divisibility in both prime types. No \(abc\) or Riemann hypothesis is used.
 
+
+**Application to Latin squares.** Let \(D_{2p}=[\prod_{i,j}x_{ij}]\det(X)^{2p}\) for a \(2p\times2p\) matrix of indeterminates. [Juenemann's Theorem 1.1](https://hexagonmath.org/2612.00719v2) gives \(v_p(D_{2p})=6\) exactly when \(p\ge7\) is non-Wolstenholme (among primes \(p\ge7\)). Consequently, the same lower proportions apply to the primes for which the difference between the even and odd Latin-square counts at order \(2p\) is divisible by \(p^6\) but not by \(p^7\). In particular, these orders satisfy the Alon–Tarsi conjecture.
+
 ## Matrix, scaling, and nonvanishing
 
 Call a prime Wolstenholme if \(p\mid\operatorname{num}(B_{p-3})\). For \(1\le a,b\le m\) and \(r,s\in\{1,2\}\), Bachmann uses
