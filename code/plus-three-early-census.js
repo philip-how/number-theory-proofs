@@ -1,5 +1,5 @@
 // Reproduce pair (p,h), 1<=h<p, with p^2 | 2^h+3.
-// Usage: node plus-three-early-census.js [exclusive-from=3] [inclusive-to=900000001]
+// Usage: node plus-three-early-census.js [exclusive-from=3] [inclusive-to=1000000001]
 // The lower endpoint must be odd and at least 3. Upper endpoint must be below 2^30.
 // 32-bit modular multiply: the rounded quotient is at most one off;
 // subtract low 32-bit products and recover the signed true remainder in (-p,2p).
@@ -27,6 +27,6 @@ stats.push([hi,num,hash]);
 }
 console.log({A,N,num,samp,W,out,hash,stats});}
 
-const A=Number(process.argv[2]||3), N=Number(process.argv[3]||900000001);
+const A=Number(process.argv[2]||3), N=Number(process.argv[3]||1000000001);
 if(!Number.isInteger(A)||!Number.isInteger(N)||A<3||A%2===0||N<=A||N>=2**30) throw Error('bad range');
 run(A,N);
