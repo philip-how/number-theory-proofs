@@ -51,3 +51,36 @@ For \(H=\lfloor A\log\log X\rfloor\), \(16Q_H\) is bounded by a fixed power of \
 eligible primes in the dyad. Here \(2^{\omega(Q_H)}=(\log X)^{o(1)}\).
 
 For the longer window use the [checked Dedekind ERH input](https://math.mit.edu/~drew/erh/) in its Dirichlet specialization. Expand each odd-prime quadratic condition and the fixed modulo-16 condition by character orthogonality. The sum of absolute coefficients is one, and distinct odd conductors ensure that only the all-principal term is principal. Thus the standard GRH explicit formula for weighted prime counts gives the main term \(X/(8\cdot2^{\omega(Q_H)})\) and error \(O(\sqrt X\log^2(16XQ_H))\). Ramified primes and prime powers are absorbed into that error. When \(H=\lfloor A\log X\log\log X\rfloor\), \(\omega(Q_H)=(4A+o(1))\log X\). For \(A<1/(8\log2)\) the main term dominates, and dividing by \(\log X\) gives the same asymptotic prime count at this longer radius. The resulting logarithmic-logarithmic windows are one-prime exclusions, not claims about distribution of factorial residues modulo \(p^2\).
+
+
+## Other exact anchors: sixth, twelfth, and tenth
+
+The same reflection argument gives additional single-owner exclusions, including a full corridor near \(p/12\) for every fixed shift. Write \(S(x)=\sum_{1\le n<px}\chi(n)\) for rational \(x\in[0,1]\) whose interior endpoint is not integral. Multiplication by \(b\) and subdivision according to the fractional part of \(bn/p\) give the exact identities
+\[
+ \sum_{j=0}^{b-1}\left(S((j+x)/b)-S(j/b)\right)=\chi(b)S(x),
+ \qquad S(1-x)=-\chi(-1)S(x).
+\]
+For the first identity, reduce \(bn\bmod p\) on each subinterval and use \(\chi(bn)=\chi(b)\chi(n)\). All applications below use \(p\nmid b\). The value of the factorial character at an anchor \(m=\lfloor px\rfloor\) is \((-1)^{(m-S(x))/2}\).
+
+**Sixth anchor.** Split the interval below \(p/3\) into evens and reflected odds, giving
+\[
+ S(1/6)=(\chi(2)+\chi(-1))S(1/3)-\chi(-1)S(1/2).
+\]
+For \(p\equiv1\bmod4\), \(S(1/2)=0\). If \(\chi(2)=-1\) then \(S(1/6)=0\); otherwise it is \(2S(1/3)\) and one only needs the parity \(S(1/3)\equiv\lfloor p/3\rfloor\bmod2\). Thus
+\[
+ \chi(\lfloor p/6\rfloor!)=
+     \begin{cases}-1,&p\equiv13\bmod24;\\+1,&p\equiv1,5,17\bmod24.\end{cases}
+\]
+In particular both shifts \(\pm1\) are individually excluded at this anchor for \(p\equiv13\bmod24\), since \(\chi(-1)=1\).
+
+**Twelfth anchors and a full corridor.** Suppose \(p=24a+5\), so \(\chi(-1)=1\) and \(\chi(2)=\chi(3)=-1\). For the grid \(S_j=S(j/12)\), the \(b=2,\ x=1/6\) relation and \(S(1/6)=S(1/2)=0\) give \(S_1-S_5=0\); the \(b=3,\ x=1/4\) relation and reflection give \(S_1+S_5=0\). Thus both vanish. The anchor characters at \(m_1=(p-5)/12\) and \(m_5=(5p-1)/12\) are respectively \((-1)^a\) and \(-(-1)^a\).
+
+Prescribe \(\chi(\ell)=\chi_{12}(\ell)=(12/\ell)\) for every prime \(5\le\ell\le12H+5\) and every prime factor of \(c\) other than \(2,3\). This even character is \(-1\) on \(7\bmod12\) and \(+1\) on \(11\bmod12\). Since \(\chi(12)=-1\), the step \(m_1+j\equiv(12j-5)/12\) has character \(+1\), while \(m_5+j\equiv(12j-1)/12\) has character \(-1\). All signed numerators in the window have their prime support in the prescribed set. Choose \(p=5\) or \(29\bmod48\) so that the character of \(m_1!\) is opposite the designated target \(\chi(-c)\), which is already fixed by the odd prescriptions and \(\chi(2),\chi(3)\). Then \(p\nmid n!+c\) on the entire radius-\(H\) band around \(m_1\). At \(m_5\) the same shift is excluded at odd offsets and its opposite at even offsets.
+
+Exactly the previous counting argument, with \(48\) replacing \(16\) and the cutoff \(12H+5\), gives a radius \((1/60-o(1))\log p\) for infinitely many primes (every eligible prime avoids all odd primes from 5 to \(12H+5\), hence tends to infinity with \(H\)). There are \(X^{1/5-12\delta+o(1)}\) primes up to \(X\) guaranteed at radius \((1/60-\delta)\log X\). The Siegel–Walfisz count at \(H=A\log\log X\) is \(X/(\log X)^{1+o(1)}\). The conditional character argument gives the asymptotic at \(H=A\log X\log\log X\) for \(A<1/(24\log2)\), now with principal denominator \(16\cdot 2^{\omega(Q)}\) where \(Q\) is the product of the prescribed primes at least 5.
+
+**Tenth anchors and alternating exclusions.** Suppose \(p\equiv3\bmod8\) and \(\chi(5)=-1\), so \(p\equiv3,27\bmod40\). Use a grid of twentieths, with \(S_j=S(j/20)\) and \(E=S_{10}\). The \(b=2\) relation at \(x=1/5\) gives \(S_2+S_4+S_8=E\), and at \(x=3/5\) it gives \(S_6+S_4+S_8=E\). The \(b=5\) relation at \(x=1/2\) gives \(S_2+S_6-S_4-S_8=-E\). Hence \(S_2=S_6=0\). The character at \(m_1=\lfloor p/10\rfloor\) is \(+1,-1\) respectively in the two classes modulo 40, and that at \(m_3=\lfloor3p/10\rfloor\) is always \(+1\).
+
+Prescribe \(\chi(\ell)=\chi_4(\ell)\) for all odd primes at most \(10H+9\) other than 5 and all odd prime divisors of \(c\) other than 5. Since \(\chi(10)=+1\), the step \(m_1+j\equiv(10j-r)/10\) for \(r=p\bmod10\in\{3,7\}\) has character \((-1)^j\). Thus \(\chi((m_1+h)!)=\chi(m_1!)(-1)^{h(h+1)/2}\) for positive and negative \(h\). For every fixed shift precisely two classes of \(h\bmod4\) are excluded by the character test in each chosen prime class; switching \(3\) and \(27\bmod40\) interchanges the excluded pairs. These are alternating single-prime exclusions on a different physical scale, not squarefreeness of the factorial rows.
+
+Direct modular checks through \(p=50{,}000\) verified the sixth, twelfth-pair, and tenth-pair signs in 2,549, 647, and 644 eligible primes respectively.
