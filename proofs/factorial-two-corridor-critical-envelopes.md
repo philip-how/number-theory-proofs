@@ -59,11 +59,11 @@ Fix an eventually nondecreasing \(H(n)\) on the scale of \(\sqrt n\) and test \(
  \sum_{1\le h\le H(X)}\log|K_h|
  =H(X)^2\bigl(\log H(X)+\log 2-3/2\bigr)+O(H(X)\log H(X)+\log X).
 \]
-In the charge, \(\log n\le\log p\) for all sufficiently large rows in this corridor; the finitely many earlier rows cost at most the displayed error. The asymptotic follows from \(\log P_h=h\log h+(\log2-1)h+O(1)\). At \(H(n)=(1+\kappa/\log n)\sqrt n\), \(\kappa<1-\log2\), at least
+The asymptotic follows from \(\log P_h=h\log h+(\log2-1)h+O(1)\). Charge a contact by \(\log(2n)\), losing at most \(O(n^{-1/2})\) against \(\log p\) because \(p=2n+O(\sqrt n)\). For one selected contact per row the total error is \(O(\sqrt X)\); for \(k\) selected contacts it is \(O_k(\sqrt X)\). The available weight for one contact per even row is \((X/2)(\log X+\log2-1)+O(\log X)\). Thus at \(H(n)=(1+\kappa/\log n)\sqrt n\), \(\kappa<b_0=1-(\log2)/2\), at least
 \[
-                     (1-\log2-\kappa+o(1))\,X/\log X
+                     (b_0-\kappa+o(1))\,X/\log X
 \]
-even rows have no such contact for a fixed sign (tame), or neither sign (square level). A row with at least \(k\) contacts costs \(k\log n\); in particular if \(H(n)=C\sqrt n\) with \(C<\sqrt k\), a positive density of even rows has fewer than \(k\) contacts. With \(k=2\) both signs may be pooled at the square level, giving rows on which at least one sign is free of squares in this corridor.
+even rows have no such contact for a fixed sign (tame), or neither sign (square level). At \(H(n)=(1+b_0/\log n+\beta/\log^2 n)\sqrt n\), the same count is at least \((2a_0b_0-b_0^2/2-\beta+o(1))X/\log^2 X\) when this coefficient is positive. A row with at least \(k\) contacts can be charged \(k\log(2n)\); in particular if \(H(n)=C\sqrt n\) with \(C<\sqrt k\), a positive density of even rows has fewer than \(k\) contacts. With \(k=2\) both signs may be pooled at the square level, giving rows on which at least one sign is free of squares in this corridor.
 
 ## Simultaneous endpoint and midpoint exclusion
 
@@ -72,3 +72,33 @@ For \(n!-1\) on the even rows both arguments have no canonical exceptions. Use \
  \bigl(1-(C_E^2/4)\log C_E-C_M^2\log(2C_M)+o(1)\bigr)\,X/\log X
 \]
 even rows. The coefficient is at least \(1-\log2>0\): putting \(x=C_E^2/4\), the subtracted expression equals \(\log2+\frac12(x\log x+(1-x)\log(1-x))\). More generally replacing \(C_E,C_M\) by \(C_E+\kappa_E/\log n,\ C_M+\kappa_M/\log n\) costs \(C_E\kappa_E/4+C_M\kappa_M\) from this coefficient, by expansion of the leading ellipse. These conclusions concern just the indicated two prime corridors. Intermediate primes and all large isolated witnesses outside them are untouched.
+
+
+For a sharper simultaneous coefficient, keep the endpoint weight \(\log n\) and convert midpoint prime weights into it. Uniformly for \(n\ge\sqrt X\) with a midpoint contact, 
+\[
+ \frac{\log n}{\log p}\le 1-\frac{\log2}{\log X+\log2}+O(X^{-1/4}/\log X).
+\]
+The omitted small rows have \(o(X)\) total weight. Multiplying the midpoint budget by this bound increases the coefficient on the ellipse by \(C_M^2\log2/2\). The same improvement applies when adding the two \(1/\log n\) corrections, since they do not change the leading budgets.
+
+## Discrete critical offsets
+
+For the endpoint and shifts \(\pm1\) in their chosen parities, one can resolve the constant offset to the implicit critical curve. Let \(S\) be the last admissible parity index in the sum. Euler summation with step 2 and Stirling give
+\[
+ \sum_{\substack{s\le S\\s\text{ in the chosen parity}}}\log(s!+1)
+   =\frac{S^2}{4}(\log S-3/2)+\frac34 S\log S
+             +\frac{\log(2\pi)-3}{4}S+O(\log S).
+\]
+Take the gap cutoff \(G(n)=G_*(n)-1/2+\gamma/\log n\), so the complement cutoff on \(s=p-n-1\) is \(G_*(n)-3/2+\gamma/\log n\). In the marker budget the terminal \(S\) can be bounded above by this number at \(X\). Expanding at \(G_*(X)\) cancels the \(S\log S\) correction and leaves excess weight at most \(\big((\gamma+\log(2\pi))/2+o(1)\big)\sqrt X\) over the total available row weight.
+
+There is also a compulsory gain from the prime weights. If the number of clean rows is not \(o(X)\) there is nothing to prove at the claimed smaller scale; otherwise order the selected complements \(s_i\) and the selected row indices \(n_i\) separately in increasing order. Any charged \(s\) has \(p\gg s^2\) by the endpoint cutoff, so its marker has at most \((1+o(1))s/2\) possible selected primes. Summing over one parity implies \(s_i\ge(1-o(1))\sqrt{8i}\) away from \(i=o(X)\). The negligible clean proportion gives \(n_i\le2i+o(X)\). For each actual owner,
+\[
+ \log(p/n)\ge (p-n)/p\ge s/(n+O(\sqrt X)).
+\]
+Rearrangement minimizes the sum of these lower bounds when the smallest \(s\) is matched with the smallest \(n\). Summing only \(i\ge\delta X\) and then letting \(\delta\downarrow0\) gives total gain at least \((2-o(1))\sqrt X\). Subtracting the excess marker budget proves that the number of clean rows is at least
+\[
+ \left(2-\frac{\gamma+\log(2\pi)}2+o(1)\right)
+             \frac{\sqrt X}{\log X}
+ \quad\text{for }\gamma<4-\log(2\pi).
+\]
+
+For the midpoint, put \(F_M(H)=H^2(\log H+\log2-3/2)\), and let \(H_*(X)\sim\sqrt X\) solve \(F_M(H_*)=(X/2)(\log X+\log2-1)\). The sharper Stirling expression \(\log|K_h|=2h\log h+2(\log2-1)h+\log2+O(1/h)\) gives a sum through integer \(H\) of \(F_M(H)+H\log H+(2\log2-1)H+O(\log H)\). Take \(H(n)=H_*(n)-1/2+\gamma/\log n\). The excess marker budget is at most \((\gamma+\log2+o(1))\sqrt X\); cumulative loss from charging \(\log(2n)\) instead of \(\log p\) on one contact per bad row is at most \((1+o(1))\sqrt X\), by summing \(1/\sqrt n\) on the even rows. Thus at least \((-1-\log2-\gamma+o(1))\sqrt X/\log X\) rows are clean if \(\gamma<-1-\log2\). All these calibrated curves remain confined to the two original corridors.
