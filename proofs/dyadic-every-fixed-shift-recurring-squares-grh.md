@@ -2,6 +2,8 @@
 
 *AI-assisted proof note. This is conditional on the relevant Kummer-field GRH, and concerns the opposite direction from squarefree infinitude. In particular it does not prove that any fixed shift gives infinitely many squarefree terms. The exponent here runs through all positive integers, not just Fermat exponents.*
 
+**Update:** The [unconditional version](dyadic-every-fixed-shift-recurring-squares.md) invokes the independently checked Dedekind ERH theorem and gives a polylogarithmic bound for the least witness. The local calculation below supplies its tame support.
+
 Assume GRH for the Dedekind zeta functions in the Artin–Stephens prime-counting argument. For every fixed nonzero integer \(c\), a positive lower relative density of base-2 non-Wieferich primes \(p\) each satisfy
 \[
                           p^2\mid 2^j+c
