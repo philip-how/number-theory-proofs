@@ -78,3 +78,34 @@ For a dyad \(P\ge X^{1+\delta}\) with fixed \(\delta>0\), write \(F(n)=kp\), \(k
 per class. The product loss is \(1+O(1/\ell)\) per good prime. Multiplying \(\rho_F(k)\) by it preserves a linear upper bound for the summatory function: the correction Euler-series ratios have absolutely summable coefficients weighted by \(1/k\), since their nonconstant coefficients at a split prime are \(O(1/\ell)\). Thus the weighted sum with \(1/k\) on \(k\asymp K\) is \(O_F(1)\), and the total is \(O_{F,\delta}(X/\log^2 X)\) per dyad. This also covers bounded cofactors.
 
 For a moving interval of logarithmic width \(o(\log X)\), take any subsequence and pass to a further one on which \(\log L/\log X\) converges. If it converges to one, \(U=X^{1+o(1)}\) and the near-diagonal result applies. Otherwise the higher dyadic bound applies at some fixed \(\delta>0\), multiplied by \(o(\log X)\) dyads. This proves the stated uniform band result on prime rows, for either discriminant sign. It leaves unrestricted actual square owners open.
+
+
+## A positive proportion of integer rows clear this quadratic condition at every height
+
+For \(c=3\), there is a fixed progression of exponents on which a positive proportion of integer rows avoid **every** ordinary square owner satisfying \(F(\alpha_p)=0\bmod p\), with no restriction on \(p\). More generally this holds for any fixed nonzero \(c\) having a nonnegative anchor \(n_0\) for which \(2^{n_0}+c\) has no odd square factor and the rational number \(v=-c/2^{n_0}\) is not \(\pm1\). For \(c=3\), use \(n_0=0\), since \(2^0+3=4\). This result is about one fixed quadratic \(F\); we do not assert joint clearance for an arbitrary finite family.
+
+First fix **any** progression \(n\equiv b\bmod M\), with \(N=X/M+O(1)\) rows in \((X,2X]\). There is a constant \(\eta_F>0\) independent of \(M,b\) such that at least \((\eta_F+o_{F,M}(1))N\) of these rows have no prime factor \(p>2X\) in \(F(n)\). Here is the uniformity argument, which matters because the progression is chosen later.
+
+For \(2X\le P\le X^{1+\delta_0}\) with a sufficiently small fixed \(\delta_0>0\), the modulus-only sieve gives at most
+\[
+              C_F\frac{N}{\log P}+O_{F,M}(P^{1-\varepsilon_0})
+ \tag{2}
+\]
+pairs with \(n\) in that progression and \(P<p\le2P\) dividing \(F(n)\), where the error is \(o(X/\log X)\) throughout this range. One proof uses the uniform-level Weyl-sum estimates of [Duke–Friedlander–Iwaniec and Ngo, formulas (1.2) and (1.4)](https://arxiv.org/pdf/2107.13301), for the fixed polynomial \(F(b+MT)\), applied to its root arc of length \(O(X/(MP))\). As the modulus and arc ranges are dyadic, smooth or Selberg majorants suffice. At \(m\) coprime to \(M\) this polynomial has exactly \(\rho_F(m)\) roots, so its zero mode has the same local factors as above, except that the root-counting residue is multiplied by \(\prod_{\ell\mid M}(1-g_m(\ell))\) at good primes. The Selberg denominator loses precisely the same factors when those primes are deleted from its product. Thus the **leading** \(C_F\) is uniform in the fixed progression. Constants in the power-saving error may depend on it. For example one can take Fourier degree \(P^{0.04}\) and sieve support \(P^{0.001}\), giving an error \(O_{F,M}(P^{0.98})\), and take \(\delta_0\) small. The estimates are for roots of a fixed irreducible polynomial, so this argument does not require uniformity in a growing \(M\). The joint spectral proof earlier in this note also yields (2) for small \(\delta_0\), by keeping \(r=M\) fixed.
+
+The total log weight of the pairs \(p>2X,\ p\mid F(n)\) on this progression is at most \(N\log X+O_{F,M}(N)\). Indeed summing \(\log|F(n)|\) gives \(2N\log X+O_F(N)\), and even subtracting only the first powers of good \(p\le2X\), \(p\nmid M\), subtracts \(N\log X+O_{F,M}(N)\). For that subtraction, CRT gives \(N\rho_F(p)/p+O(\rho_F(p))\) rows, and \(\sum_{p\le2X}\rho_F(p)\log p/p=\log X+O_F(1)\) by fixed quadratic prime counts. The rounding errors have sum \(O_F(X)=O_{F,M}(N)\). Higher powers are immaterial for the upper bound. By (2), choose a fixed small \(0<\delta<\delta_0\) so that pairs with \(2X<p\le X^{1+\delta}\) number at most \(N/2+o(N)\), uniformly in any fixed progression as \(X\) tends to infinity. Every large-prime pair costs at least \(\log X\), and pairs above \(X^{1+\delta}\) cost an extra \(\delta\log X\). It follows that the total number of pairs above \(2X\) is at most
+\[
+ \left(\frac{1+\delta/2}{1+\delta}+o_{F,M}(1)\right)N.
+\]
+In particular at least a fixed \(\eta_F\) proportion of the progression has no such prime. Quadratic friability itself has earlier precedents, including [Dartyge, Martin and Tenenbaum](https://personal.math.ubc.ca/~gerg/papers/downloads/PVFLPF.pdf) and the stronger special \(n^2+1\) result of [Harman](https://doi.org/10.1007/s00605-007-0509-3). The feature used here is the positive fraction uniform in the subsequently chosen fixed progression, for the square-screen application.
+
+Now choose \(B\) sufficiently large and fix \(M\) divisible by the periods of 2 modulo \(p^2\) for all odd primes \(p\le B\), and with no prime factors above \(B\). This is possible because each such order divides \(p(p-1)\). Use the progression \(n\equiv n_0\bmod M\). Every odd square through \(B\) is excluded by the anchor. For \(p>B\), ordinary and supporting, the possible progression indices \(j=(n-n_0)/M\) form one class modulo
+\[
+    pD_p,\qquad D_p=\operatorname{ord}_p(2)/\gcd(M,\operatorname{ord}_p(2)).
+\]
+If the class exists, \(\operatorname{ord}_p(v)\mid D_p\). Because \(v\) is rational and not \(\pm1\), its order is \(\gg_v\log p\), by the size of the nonzero numerator of \(v^{\operatorname{ord}_p(v)}-1\). Thus the number of rows hit by any ordinary \(B<p\le2X\) is
+\[
+       \ll N\sum_{p>B}\frac{1}{p\operatorname{ord}_p(v)}
+                 +O(\pi(2X)) ,
+\]
+where the convergent tail tends to zero as \(B\) grows and the endpoint cost is \(o(N)\) for this fixed progression. Pick \(B\) so the first term is less than \(\eta_F N/2\) in the limit. On the remaining positive proportion, the absence of \(p>2X\mid F(n)\) excludes all high ordinary owners in the quadratic phase condition. This yields the all-height statement, without addressing unrestricted ordinary phases or common-Wieferich squares.
