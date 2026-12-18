@@ -86,3 +86,23 @@ Conditioned on \(4\nmid C\), except for Haar probability less than \(10^{-140}\)
 \(\Pr(W\ge\tau)\le(e\mu/\tau)^{\tau/a}\) for \(\tau>\mu\); the countable version follows by monotone convergence of the moment generating function. With \(a=1/41,\tau=0.66\), the ratio is \(<1/200000\) and the exponent is \(>27\), giving the stated exception. Outside it the ordinary loss is \(<1/3\), and the full loss is \(<1/3+0.0034+0.66<1-1/400\).
 
 The Haar conclusion, however strong its probability, does not imply that even one fixed ordinary positive integer has the analogous full squarefree density. The countable set of ordinary integer shifts is Haar-null.
+
+
+## A typical profinite survivor has no open cylinder
+
+There is a useful contrast with the positive density result: for Haar-almost every \(C\), every exponent progression contains a recurring ordinary-prime-square class, and the integer exponent sequence has arbitrarily long runs of rows with square witnesses. Thus even when the profinite exponent survivor has positive measure, it is closed with empty interior.
+
+Use the inequalities in §4 of [Bachmann's non-Wieferich preprint](https://arxiv.org/html/2612.09531v1). For sufficiently large \(m\) with \(24m+1\) prime, the determinant is nonzero and has log height at most \((13+o(1))m^2\). The weighted rank contribution computed on all \(6m<p<24m\) is \((27/2+o(1))m^2\); the proof guarantees that contribution at each Wieferich prime. Dropping the ordinary primes and comparing with the upper height bound therefore forces
+\[
+ \sum_{\substack{6m<p<24m\\p\ \mathrm{ordinary}}}\log p\ \ge\ m/4
+\]
+for large \(m\), using that the weight \((24m-p)/12-1\) is at most \(3m/2\). This consequence uses only the original determinant proof, not the refined density bound. The prime number theorem in the progression \(1\bmod24\) permits such \(m\) with \(4Y<24m+1<5Y\) for each large \(Y\). As \(d_p=\operatorname{ord}_p(2)\ge\log_2(p+1)\), the sum of \(d_p/p\) over the ordinary primes in \([Y,5Y]\) is then at least \(1/(96\log 2)\).
+
+Fix an exponent progression \(n\equiv r\bmod R\). The probability over \(C\) that an ordinary prime \(p\) supplies a witness in that progression equals
+\[
+ \frac{p d_p}{p^2\gcd(p d_p,R)}
+ \ge \frac{d_p}{pR}.
+\]
+Indeed \(-2^n\bmod p^2\) takes exactly \(p d_p/\gcd(p d_p,R)\) values there. The events at different \(p\) depend on distinct prime coordinates of \(C\) and are independent. The previous lower bound on disjoint octaves makes their summed probabilities divergent. Borel–Cantelli and countable intersection yield infinitely many recurring witness primes in each of the countably many progressions for almost every \(C\). The complement of the survivor is open and meets every cylinder, so the survivor is closed and nowhere dense. To force a run of \(H\) bad rows in a given starting progression, successively find ordinary witness classes for offsets \(0,\ldots,H-1\), each time refining the current progression of starting exponents. The resulting nonempty subprogression gives arbitrarily many such runs.
+
+Quantitatively, summing over the octaves up to \(Q\) gives a total witness probability at least \(\log Q/(200R)\) for large \(Q\), uniformly in the progression. Thus the chance any specified progression modulo \(R\) lacks a witness below \(Q\) is at most \(Q^{-1/(200R)}\). A union bound over all residues for \(R\le \log Q/(1000\log\log Q)\), followed by Borel–Cantelli on dyadic \(Q\), shows that almost surely every such progression is hit for all sufficiently large dyadic \(Q\). This topological conclusion concerns Haar shifts only, and is consistent with the earlier positive natural density for most of them.
