@@ -150,6 +150,11 @@ There are no additional hits for \(100{,}000<p\le200{,}000\). The extension test
 
 The digit-based checker can be repeated with \(N=200{,}000\) and first prime candidate \(100{,}001\), checking the extension counts and an empty hit list. An independent loop used \(\texttt{f=(f*n)\%(p*p)}\) with \(\texttt{f}=1\) at each prime and tested residues 1 and \(p^2-1\). This loop is exact in this range because \(fn<p^3\le8\cdot10^{15}<2^{53}\). It independently found the same empty extension.
 
+
+### Extension through 300,000
+
+The next band \(200{,}000<p\le300{,}000\) contains 8,013 odd primes and 1,999,890,275 tested pairs. The digit checker found 18,039 tame contacts for \(c=+1\), 18,001 for \(c=-1\), and no square lifts. The same thirteen triples are therefore exhaustive through \(300{,}000\), now over 25,996 odd primes and 3,709,455,120 pairs in total. To reproduce this band use the original two-digit checker, \(N=300000\), and start at \(p=200001\); unlike the direct single-residue multiplication, its products are bounded by \(p^2<2^{53}\) throughout. The computation used reciprocal multiplication in the quotient step with an exact residue correction: whenever a true quotient is not integral it is at distance at least \(1/p\) from the nearest integer, well beyond the floating-point rounding error in this range; if it is integral the correction also covers rounding to the next or previous integer.
+
 ## A smaller radical for the transfer marker
 
 For \(X\le n<n+h\le2X\), write \(R=(n+h)!/n!\). Its prime radical satisfies
