@@ -49,3 +49,22 @@ Globally the degree is \(p^j\) from the valuations of \(2^A(-3)^B\) at primes ab
 
 If \(p\) is ordinary for base 2, let
 \(\lambda=\log(3^{p-1})/\log(2^{p-1})\in\mathbb Z_p\). Among labels \(B=-1,\ A\bmod p^j\), the split label is exactly \(\lambda\bmod p^j\), and the degree \(p^t\) occurs at \(\varphi(p^t)\) labels for \(t>0\). The discriminant exponent at the unique prime above \(p\) increases strictly with \(t\). But its **unlabeled** spectrum does not reveal which index is \(\lambda\), or whether that index satisfies the separate tame condition. Indeed the [integer shift comparison](plus-three-kummer-invariant-owner-masks.md) replaces \(\lambda\) by \(t_0\lambda\) when the shift becomes \(3^{t_0}\), while preserving the pure tower and the full two-radical compositum at levels prime to \(t_0\). Even for interior labels \(p\nmid AB\) the largest ratio of global root discriminants is only \(p^{2p(1-p^{-2j})/(p^2-1)}=1+O(\log p/p)\), from the displayed exact exponent and the common global degree. A coarse height or discriminant estimate does not identify the label. Controlling that label across high primes for fixed \(c=3\) remains open.
+
+
+## Which other local data retain the label?
+
+In fact, for interior labels \(p\nmid AB\), the local completions at all primes above 2 and 3 are individually independent of the label, not just of the same tame degree. The unit \(-3\) is a \(p^j\)-th power in \(\mathbb Q_2\), since the power map is an automorphism of its unit group; similarly 2 is a \(p^j\)-th power in \(\mathbb Q_3\). The respective completions are obtained by adjoining only the radical of 2 and of \(-3\), since the remaining exponent is prime to \(p\). At any rational \(q\ne2,3,p\) with \(p\nmid q-1\), **both** rational units are \(p^j\)-th powers already in \(\mathbb Q_q\): first use the residue-field unit group, then Hensel. Such places split in every mixed label. In particular all rational primes \(q<p\) give the same completions across the interior labels; the first possible unramified rational prime revealing a difference must satisfy \(q\equiv1\bmod p\), hence \(q\ge2p+1\). At \(p\) itself the labeled local completion remains the exact diagnostic described above.
+
+## Global cyclotomic units give just the same wild logarithm
+
+In the local field \(F_j=\mathbb Q_p(\zeta_{p^j})\), use the Hilbert convention
+\((u,v)_{p^j}=\operatorname{rec}_{F_j}(u)(v^{1/p^j})/v^{1/p^j}\), with arithmetic Frobenius reciprocity. Write \(\iota\) for the involution inverting \(\zeta_{p^j}\). For any \(u\in\mathbb Q_p^\times\) and \(v\) fixed by \(\iota\), equivariance forces the symbol to equal its inverse, hence to equal 1 since \(p\) is odd. For a rational \(p\)-adic unit \(u\), norm compatibility and explicit cyclotomic reciprocity give
+\[
+ (u,\zeta_{p^j})_{p^j}
+   =\zeta_{p^j}^{-\Gamma_j(u)},\qquad
+ \Gamma_j(u)=\frac{u^{(p-1)p^{j-1}}-1}{p^j}
+     \equiv\frac{p-1}{p}\log\bigl(u/\operatorname{Teich}(u)\bigr)\pmod{p^j}.
+\]
+Indeed the \(p^j\)-th root used in the symbol is \(\zeta_{p^{2j}}\). Reciprocity over \(F_j\) restricts there as the reciprocity action of the norm \(u^{(p-1)p^{j-1}}\) over \(\mathbb Q_p\), which acts by the inverse exponent on these roots of unity. To replace this exponent by the logarithm, expand the exponential of \((p-1)p^{j-1}\log(u/\operatorname{Teich}(u))\) modulo \(p^{2j}\). See [Kedlaya, local reciprocity, Example 4.1.4](https://kskedlaya.org/cft/sec_localrecip.html) and [Sharifi, Proposition 9.2.7](https://www.math.ucla.edu/~sharifi/notes/algnum-ch09.html). The inverse reciprocity convention reverses all signs.
+
+If \(v\) is any **global unit** of \(\mathbb Q(\zeta_{p^j})\), its quotient by its complex conjugate is a root of unity: all archimedean conjugates of that algebraic integer have absolute value 1, so the elementary Kronecker torsion argument applies. Thus \(v^2=(v/\bar v)(v\bar v)\) is a root of unity times an element fixed by \(\iota\), and the prime-to-\(p\) part of the root of unity is a \(p^j\)-th power. Consequently the pairing with any such global \(v\) is a fixed power of the preceding torsion symbol. This statement does not apply to arbitrary nonreal **local** units. It shows why extra global cyclotomic-unit pairings alone supply no independent constraint on rational mixed inputs. The conductor of the map in the rational unit \(u\) at fixed torsion \(v=\zeta_{p^j}\) is \(j+1\) over \(\mathbb Q_p\); this is a different variable and base field from the relative conductors computed above for the mixed radical extension at fixed \(u\).
