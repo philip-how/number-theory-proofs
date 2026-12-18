@@ -104,3 +104,16 @@ Indeed the cutoff at the top of the band has exact \(\log_2\)-coordinate \(v=u-4
 From \(h(u)\sim u\) these increments are uniformly bounded multiples of \(\Delta u\). Hence the ratio is \(1+O(\log u/u)\), yielding \(h(u)=u+O((\log u)^2)\) on summation. Applying that increment bound over the short delay gives \(h(u)-h(v)=4\log u+O((\log u)^2/u)\), with exponentially small mesh errors. Consequently the ratio in the last display equals \(1+4\log u/u+O((\log u)^3/u^2)\). The error is integrable; summing with the exponentially shrinking dyadic-coordinate mesh gives (5).
 
 None of these asymptotics supplies a bound for all the actual Wieferich ranks on the constructed carrier. Therefore they do not prove infinitely many entirely squarefree terms at a fixed shift.
+
+## Reciprocal-summable forced primes
+
+In fact one can force an arbitrary set \(T\) of odd primes with \(\sum_{p\in T}1/p<\infty\), even without a bound on its count in individual bands. The leading constant \(1/(2D)\) for supported integers is unchanged. The second-order formula (5) is not claimed with such forcing.
+
+For this variant let \(Q_0\) be the primes that enter by the intrinsic unmarked gate, tested against the full earlier set \(Q=Q_0\cup T\). The lower bound \(H\gg u\) is unchanged. The upper count gives \(\Delta J\ll\Delta u/u+\Delta J_T\); summability of \(J_T\) gives \(J(x)-J(z_\pm)=o(1)\). It follows that the intrinsic increment is still \((1+o(1))D C_Q H^{-1}\Delta u\). The extra increments first give \(H=O(u)\): use the discrete bound \(\Delta H\ll\Delta u+H\Delta J_T\), and for all sufficiently late bands move the second term's coefficient to the left; its multiplicative corrections have bounded product. The cumulative extra increments are then \(O(\sum_{v\le u} v\,\Delta J_T)=o(u)\) by summability, splitting the sum at a fixed coordinate and then sending that coordinate to infinity. Hence (4) remains valid.
+
+There is a point about burstiness: \(T\) itself need not have natural relative prime density zero. Nevertheless the intrinsically omitted \(Q_0\) does. Apply Wirsing first to the support \(S_0=\{\text{odd primes}\}\setminus Q_0\). With \(F=T\setminus Q_0\), this gives
+\[
+ A_{S_0}(X)\sim \frac{X}{2D\log_2 X}
+                   \left(\prod_{q\in F}(1-1/q)\right)^{-1}.
+\]
+Deleting \(F\) from this support has relative natural density factor \(\prod_{q\in F}(1-1/q)\). For finite deletions this follows by inclusion–exclusion, since divisibility by any supported \(d\) has relative density \(1/d\). For the infinite tail, among \(q\le X^{1-\eta}\) the count of multiples is at most a constant times \(A_{S_0}(X)/q\), uniformly for fixed \(0<\eta<1/2\). For \(q>X^{1-\eta}\), bound by all primes: on dyadic shells with \(h=\log(X/q)\), each shell has reciprocal prime mass \(O(1/\log X)\), and the factor from \(A_{S_0}(X/q)\) is bounded by \(O(1/(1+\log(1+h)))\) after removing \(X/q\). Summing up to \(h\le\eta\log X\) yields at most \(O((\eta+o(1))X/\log_2 X)\). Let \(\eta\) tend to zero and then the small-prime deletion cutoff tend to infinity. Thus the Euler factors cancel as asserted.
