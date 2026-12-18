@@ -1,6 +1,8 @@
-# Many simultaneous prime squares in every fixed dyadic translate
+# A harmonic conflict bound for simultaneous dyadic square factors
 
 *AI-assisted proof note. This uses the independently checked Dedekind extended Riemann hypothesis through the ordinary-prime supply in the preceding fixed-shift theorem. It concerns terms with many square factors, not squarefree infinitude.*
+
+The [earlier integer-exponent theorem](shifted-powers-many-prescribed-valuation-primes.md) reaches the stronger order of `log H / log log H` for fixed depth bounds. The argument here uses a direct first-moment estimate for conflicts; it gives an explicit logarithmic coefficient and permits growing prescribed depths. The [polynomial-size compatibility lemma](shifted-prime-index-polynomial-square-pools.md#2-polynomial-sized-compatible-collections-by-bruntitchmarsh-alone) also gives a shorter route to the earlier stronger count.
 
 Let \(A>0\), \(B\ne0\) be fixed coprime integers and put \(U_n=A2^n+B\). Call an odd prime ordinary if \(2^{p-1}\not\equiv1\bmod p^2\).
 
