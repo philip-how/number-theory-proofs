@@ -97,7 +97,7 @@ The total log weight of the pairs \(p>2X,\ p\mid F(n)\) on this progression is a
 \[
  \left(\frac{1+\delta/2}{1+\delta}+o_{F,M}(1)\right)N.
 \]
-In particular at least a fixed \(\eta_F\) proportion of the progression has no such prime. Quadratic friability itself has earlier precedents, including [Dartyge, Martin and Tenenbaum](https://personal.math.ubc.ca/~gerg/papers/downloads/PVFLPF.pdf) and the stronger special \(n^2+1\) result of [Harman](https://doi.org/10.1007/s00605-007-0509-3). The feature used here is the positive fraction uniform in the subsequently chosen fixed progression, for the square-screen application.
+In particular at least a fixed \(\eta_F\) proportion of the progression has no such prime. Quadratic friability itself has earlier precedents, including [Dartyge, Martin and Tenenbaum](https://personal.math.ubc.ca/~gerg/papers/downloads/PVFLPF.pdf) and the stronger special \(n^2+1\) result of [Harman](https://doi.org/10.1007/s00013-007-2404-z). The feature used here is the positive fraction uniform in the subsequently chosen fixed progression, for the square-screen application.
 
 For the low prime squares no anchor is needed. A supporting ordinary prime \(p\) occupies just one exponent class modulo \(p d_p\), \(d_p=\operatorname{ord}_p(2)\). We have the uniform mass bound
 \[
