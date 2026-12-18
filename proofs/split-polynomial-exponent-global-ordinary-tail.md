@@ -195,3 +195,5 @@ The phase congruences on the exact reciprocal line \(p=qn-1\) can also be used *
  (2/p)^n=(-3/p)
 \]
 is equivalent to the square contact, since the quadratic character distinguishes the two possible signs. Here \((\cdot/p)\) denotes the Legendre symbol.
+
+As a finite cross-check, an exact scan of all primes \(5\le p<500000\) and all divisors \(2\le n\le(p+1)/2\) of \(p+1\) tested 883,646 pairs. The only six first-power hits \((p,n)\) were \((7,2),(11,3),(19,4),(79,10),(919,20),(419491,6766)\); none lifted. One can reproduce the scan by sieving primes and smallest prime factors up to \(500000\), listing divisors of \(p+1\), and computing \(2^n\bmod p\) and then \(2^n\bmod p^2\) by exact modular exponentiation. This does not establish a global absence of hits on the reciprocal line.
