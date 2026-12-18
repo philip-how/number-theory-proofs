@@ -112,6 +112,23 @@ At \(3m-h\), the reverse equality is
 \]
 On the infinite prime family above with \(|x|\le p^{0.119}\), the first lifts to an integer equality up to forward width \((1/8-\epsilon)\log p/\log\log p\): the larger height has logarithmic power at most \(1/2+4(1/8-\epsilon)+o(1)<1\). Its 2-adic valuation would require \(v_2(b)=1+12h\), permitting at most one offset for each prime, and never \(h=0\) since \(4\mid b\). The second lifts to an equality up to backward width \((0.1905-\epsilon)\log p/\log\log p\), because \(0.238+4\cdot0.1905=1\). It is impossible: its left side has 2-adic valuation at least \(2+12h\), and its right side exactly 1. Reflection transfers these tame exclusions to the corresponding \(5/8\) bands. Again, this only controls divisibility by the split prime used in each anchor, not every prime divisor of the shifted factorial.
 
+### Many primes with all four octic corridors clear
+
+The single possible forward \(3/8\) offset can be removed at a negligible cost on an abundant angular family. The ray-sector theorem of [Coleman, in the proof of Corollary 4](https://matwbn.icm.edu.pl/ksiazki/aa/aa65/aa6515.pdf#page=12), specialized to \(8u^2+x^2\) with sector exponent \(1/3\), gives \(\gg P^{2/3}/\log P\) primes \(P<p<2P\) with \(p=x^2+8u^2\) and \(|x|\ll P^{1/6}\). The proof works in each dyadic interval and fixes the needed ray class. The implied constant in the coordinate bound is harmless with strict width margins.
+
+At a surviving forward \(3/8\) contact the integer equality is \(bA^4=2x^2\,8^{4h}\) with \(A=\prod_{j=1}^h(8j-3)\) odd. Thus \(b=2^{1+12h}z^2\) and \(|x|=zA^2\) for an odd positive \(z\le O(P^{1/6})\). Once \(h,z\) are fixed, the remaining coordinates satisfy
+\[
+                      a^2-2y^2=x^2-b^2.
+\]
+The right side is nonzero by parity, and is \(O(P)\) for actual candidates. The analogous norm-ideal and unit count in \(\mathbb Q(\sqrt2)\) gives \(O(\tau(|x^2-b^2|)\log P)=P^{o(1)}\) candidates per \(h,z\): the number of ideals of the given norm is at most its divisor count, and the real generators are bounded by \(O(\sqrt P)\). There are only \(O(\log P)\) allowed \(h\)'s. Thus these exceptional primes number \(O(P^{1/6+o(1)})\), negligible against Coleman's lower bound.
+
+It follows that \(\gg P^{2/3}/\log P\) primes in each sufficiently large dyadic interval have complete tame exclusions for both fixed signs in the following widths, with any fixed positive epsilon subtracted from each coefficient:
+- At \(p/8\), relative to \(m=(p-1)/8\), forward width \(1/4\) and backward width \(1/24\), in units of \(\log p/\log\log p\). Here \(b x^2\ll p^{5/6}\).
+- At \(3p/8\), relative to \(3m\), forward width \(1/8\) and backward width \(1/6\). Use the count just proved and \(x^2\ll p^{1/3}\).
+- At the reflected \(7p/8\) and \(5p/8\) anchors, the corresponding reflected widths.
+
+These concern actual isolated divisors \(p\) in these bands. They do not rule out other primes dividing the same rows.
+
 ## 3. Split cubic and quartic exceptional square digits
 
 At \(p=3m+1\), write \(4p=L^2+27V^2\) with \(L\equiv1\bmod3\). The [Evans–Yeung congruence, as given by Cosgrave–Dilcher, Theorem 5](https://www.impan.pl/shop/en/publication/transaction/download/product/83968), is \(\binom{2m}{m}\equiv-L+p/L\). Wilson reflection consequently gives
