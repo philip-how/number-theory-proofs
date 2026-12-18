@@ -66,3 +66,17 @@ To prove the floor, let \(\mu\) be the empirical circle measure on the selected 
  (2^s9^t)_*\mu(f)\ge(\rho-3\delta)\int f\,dx-O(R^{-\delta/2}\|f'\|_2).
 \]
 The theorem's entropy-scale restrictions on the fixed \(\delta\) and on \(R\) hold for all sufficiently large \(M\). Here \(9=2^{2n}\bmod M\), so this push changes the empirical average of \(0\le f\le1\) by at most \(O(L/W+R/K)\): shift the start within \(I\) by \(s\), and the block index by \(t\). Smooth the indicator from below in the target interval of width \(2^{-b}\), using transition regions of relative width \(\eta=(\log M)^{-\delta/16}\). Then \(\int f\ge(1-O(\eta))2^{-b}\) and \(\|f'\|_2\le\|f'\|_\infty=O(2^b/\eta)\); the theorem's error is \(O((\log M)^{-\delta/8})=o(2^{-b})\). The two push errors are also \(o(2^{-b})\). The suffix comparison above changes at most \(O((K+L+b)/W)=o(2^{-b})\) of the starts. For the complemented odd blocks the same uniform floor follows by complementing the target word. These are aggregate digit restrictions: they do not by themselves establish an exclusion or normality of an individual cofactor.
+
+## Effective full distributions from the ordinary lift
+
+An elementary exponential-sum argument gives longer words or smaller portfolios in the ordinary case. For any \(N\) and any interval \(J\subset\mathbb R/\mathbb Z\), the reciprocal orbit modulo \(p^2\) satisfies
+\[
+ \left|\frac{\#\{0\le j<N:\{2^j/p^2\}\in J\}}{N}-|J|\right|
+       \ll \frac1p+\frac{p(\log p)^2}{N}.
+\]
+In fact put \(d=\operatorname{ord}_p(2)\) and \(2^d=1+pz\bmod p^2\), with \(p\nmid z\). For every \(1\le h<p\), split the exponential sum of frequency \(h\) into \(j=r+dt\), \(0\le r<d\). Each resulting sum is geometric in \(t\) with step \(\exp(2\pi i h z2^r/p)\), so it is bounded by \(O(p/\|h z 2^r\|_p)\), where the denominator is the distance to the nearest multiple of \(p\). The nonzero residues \(h z2^r\bmod p\) are distinct, and summing these bounds gives \(O(p\log p)\), independently of the interval lengths in \(t\). Now apply the [Erdős–Turán discrepancy inequality](https://www.renyi.hu/~p_erdos/1948-03.pdf) with frequency cutoff \(p-1\). Summing over all \(2^b\) dyadic intervals gives total variation at most
+\[
+ O_c\!\left(2^b\left[\frac1p+\frac{p(\log p)^2}{Kn}\right]
+                   +\frac{K+L+b}{n}\right)
+\]
+for the nominal cofactor portfolio at a genuine ordinary square witness, by the same suffix comparison. For example, if \(n<p\le n(\log n)^B\) and \(A>2\), choosing \(K=\lceil(\log n)^{B+A}\rceil\) gives full uniformity in total variation for \(b\le(A-2-\varepsilon)\log_2\log n\), for any fixed \(0<\varepsilon<A-2\). Choosing \(K=\lfloor n/(\log n)^D\rfloor\) instead gives uniformity through \(b=\lfloor\log_2p-(2B+D+3)\log_2\log n\rfloor\). These estimates do not require large tame order.
