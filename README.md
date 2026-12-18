@@ -4,7 +4,9 @@ Proofs, LaTeX sources, and Lean formalizations collected in December 2026. The g
 
 ## Selected results
 
-- **Positive density of non-Wolstenholme primes.** More than **25.325%** in lower natural density and more than **35.79%** in lower reciprocal-prime density. This strengthens Bachmann’s infinitude theorem and is separate from Erdős #1102. [Proof and exact certificates](proofs/non-wolstenholme-prime-density.md)
+- **Positive density of non-Wolstenholme primes.** More than **25.375%** in lower natural density and more than **35.79%** in lower reciprocal-prime density. This strengthens Bachmann’s infinitude theorem and is separate from Erdős #1102. [Proof and exact certificates](proofs/non-wolstenholme-prime-density.md)
+
+- **Large square parts from hypothetical Fermat covers.** A persistent cover across twelve seed colors would force Mersenne square-root parts above `N^13` by an unbounded factor on explicit squarefree-odd-part exponents. A stronger fixed power is conditional on Dedekind GRH. [Proof](proofs/fermat-prime-companion-chain-amplification.md)
 
 - **Private exact-once primes in fixed-shift windows.** Every row in the stated windows has primes dividing it exactly once and dividing no other tested row. This gives independent power classes, not squarefreeness. [Proof](proofs/shifted-rows-local-private-exact-once-primes.md)
 - **Prime-averaged factorial multiplicity.** For density-one primes, every actual factorial residue has at most `p^(3/5+ε)` representatives up to a factor depending on `ε`. A lift-sensitive triple resultant also gives polynomial-width windows with at most two hits. [Proof](proofs/factorial-average-residue-multiplicity-resultants.md)
