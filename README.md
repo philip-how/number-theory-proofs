@@ -4,7 +4,10 @@ Proofs, LaTeX sources, and Lean formalizations collected in December 2026. The g
 
 ## Selected results
 
-- **Positive density of non-Wolstenholme primes.** At least **25.002%** in lower natural density and more than **35.654%** in lower reciprocal-prime density. This strengthens Bachmann’s infinitude theorem and is separate from Erdős #1102. [Proof and exact certificates](proofs/non-wolstenholme-prime-density.md)
+- **Positive density of non-Wolstenholme primes.** At least **25.002%** in lower natural density and more than **35.79%** in lower reciprocal-prime density. This strengthens Bachmann’s infinitude theorem and is separate from Erdős #1102. [Proof and exact certificates](proofs/non-wolstenholme-prime-density.md)
+
+- **Private exact-once primes in fixed-shift windows.** Every row in the stated windows has primes dividing it exactly once and dividing no other tested row. This gives independent power classes, not squarefreeness. [Proof](proofs/shifted-rows-local-private-exact-once-primes.md)
+- **Actual square-divisor restrictions.** Rational dilations cap the concentration of the factorial square-modulus digit at `1/4 + o(1)`; nonlinear cofactor equations restrict actual `+3` owners; conductor class groups record actual `+1` square depths. [Factorial digits](proofs/factorial-fermat-digit-dilation-bound.md) · [Fixed +3](proofs/plus-three-cofactor-chunk-noncancellation.md) · [Fixed +1](proofs/plus-one-ring-class-square-depth.md)
 
 - **Exact prime squares for bounded positive factorial products.** Eighteen factorials cover every unit modulo a sufficiently large prime square. Twenty-two can hit any lower class and avoid a specified lift modulo the prime cube, using arguments at most `p/2 + O(p^(6/7))`. This gives infinitely many exact-square hits for any fixed shift of bounded factorial **products**, not of a single factorial. [Proof and certificate](proofs/factorial-bounded-products-prime-power-lifts.md)
 - **Simultaneous screening on fixed Fermat prime-power rays.** Across any finite list of rays, a growing initial range of primitive prime candidates is eliminated on many layers, including prime layer indices. Large Wieferich witnesses remain possible. [Proof](proofs/fermat-fixed-prime-power-ray-screening.md)
