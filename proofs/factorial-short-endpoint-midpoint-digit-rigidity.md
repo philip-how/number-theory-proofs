@@ -40,3 +40,29 @@ For the midpoint band, \(|K_h|\le p^{1-2\epsilon+o(1)}\) and a common denominato
 If a noninteger rational representative \(R\) has denominator \(A\) with \(A|R|=o(p)\), any integer representative \(w\equiv R\bmod p\) satisfies \(A|w-R|\ge p\). Hence the centered \(|w|\) is at least \((1-o(1))p/A\). Here one may take \(A=\operatorname{lcm}(1,\ldots,d)\) for the nonidentity endpoint, and \(A=4^h\operatorname{lcm}(1,3,\ldots,2h-1)\) at positive midpoint offset. In particular each indicated centered digit has magnitude at least \(p^{1-o(1)}\) in these bands. This is a pointwise constraint on genuine contacts, not a density assertion about the digit phases.
 
 Finally, if \(p\) is Wieferich to base 2, the two invariants agree, \(W_p\equiv\Delta_p\). In the same short bands the two displayed rational representatives would again have to be equal if both types of contact occurred. At positive midpoint offset, the tame marker gives \(p\le D_h^2+4^h\), hence \(h\ge(1/2-o(1))L/\log L\). Its exact 2-denominator \(2^{2h}\) cannot equal the endpoint's \(2^{\lfloor\log_2 d\rfloor}\) (or 1 for an identity). Therefore such a prime cannot own both an endpoint and a positive-offset midpoint square in these bands. For the central midpoint, coexistence requires the \(W_p=0\) endpoint identity.
+
+## A lower sixth band using a half-power Gauss correction
+
+There is a comparable uniqueness result at the **lower sixth** for \(p\equiv7\bmod12\). Write \(n_0=(p-1)/6\), \(n=n_0-h\), and fix \(\alpha<1/3\), \(\eta>0\). In \(0\le h\le\alpha\log p/\log\log p\), at most one tame row \(n!\equiv-c\bmod p\), \(c=\pm1\), can have centered digit \(|(n!+c)/p\bmod p|\le p^{1-\eta}\), for all sufficiently large primes of this class. In particular there is at most one actual square contact. A direct full sixth-power trace has size of order \(p^2\), so the half-power reduction below is useful.
+
+Use the conventions of the [Gauss lift note](factorial-rational-anchor-gauss-lifts.md). At the lower third put \(U=\Xi_1=\Gamma_p(1/3)^3\); with \(T\) the integer trace at denominator 3, the reciprocal root relation gives \(U\equiv T-p/T\bmod p^2\), \(|T|\le2\sqrt p\), and \(3\nmid T\). At the lower sixth the normalized unit is \(\Gamma_p(1/6)^6=U^4\) for \(p\equiv7\bmod12\). Indeed the quadratic Gauss duplication identity
+\[
+ G(A)G(A\phi)=A(4)^{-1}G(A^2)G(\phi),\qquad A=\omega^{-(p-1)/6}
+\]
+has \(A^2,A\phi\) the first and second characters at denominator 3; raising to six and using \(G(\phi)^2=\phi(-1)p\) yields the sixth unit \(-\phi(-1)U^4=U^4\). The signs and normalizations are as in (1) of the cited note.
+
+For the backward offset set \(v=6^h,\ u=(-1)^h\prod_{i=0}^{h-1}(6i+1)\). The physical factorial correction at depth two gives
+\[
+ \big(U^2(n!u/v)^3\big)^2\equiv1+p(H_n-W_p)\pmod{p^2}.
+\]
+Taking the square root in its actual tame sign \(\sigma\in\{\pm1\}\), then writing \(n!= -c+p d\bmod p^2\) and \(U^2\equiv T^2-2p\), gives
+\[
+ \sigma T^2(-cu/v)^3
+ \equiv1+\frac p2\left(H_n-W_p+6c d+4/T^2\right)\pmod{p^2}.
+\]
+Consequently \(K=(\sigma T^2(-cu)^3-v^3)/p\) is an integer and the fixed prime invariant \(H_{n_0}-W_p+4/T^2\) has representative
+\[
+           R-6c d,\qquad
+           R=\frac{2K}{v^3}-6\sum_{i=0}^{h-1}\frac1{6i+1}\pmod p .
+\]
+For \(h\ge1\), \(K\) is a 3-adic unit, so \(R\) has exact denominator exponent \(3h\) at 3; for \(h=0\) it is integral. Those denominators are unaffected by the integer digit term. The common denominator through the band is \(p^{o(1)}\), and \(|R|\le p^{3\alpha+o(1)}\) because \(|T|^2\le4p\) and \(\log |u|=h\log h+O(h)\). Comparison of two small-digit contacts therefore lifts to exact rational equality, which is impossible for different offsets by their denominators. Two signs cannot hit the same tame row. Direct integer Gauss-coefficient and modular factorial computations verified the identity in all 17 nontrivial tame hits at these anchors in the full backward rows tested for \(p<1700\); the size restriction above, not the finite sample, proves uniqueness.
