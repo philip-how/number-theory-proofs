@@ -67,3 +67,18 @@ If the squarefree values have density zero, the proof conversely forces at least
  \gg\left(\frac{\log Y\,L_4(Y)}{\log\log Y}\right)^{1/3}
 \]
 under density-zero squarefreeness. Neither the convergence in (6) nor a contradictory upper bound on the forced mass is established here.
+
+
+## Dominant valuations and unbounded-exponent independence on sparse comparable rows
+
+The pair bound also gives an unconditional conclusion for multiplicative relations, with no bound on the exponents in the relation. Let \(F_i=n_i!+c_i>0\) run over \(t=o(\sqrt{\log X})\) distinct labels from a fixed shift menu on \([X,UX]\); equal indices with distinct shifts are permitted. For each row,
+\[
+ \sum_p\left(v_p(F_i)-\sum_{j\ne i}v_p(F_j)\right)_+\log p
+ =\log F_i-\log\gcd\!\left(F_i,\prod_{j\ne i}F_j\right)
+ \ge \log F_i-O_{U,C}(tX\sqrt{\log X}).
+\]
+The inequality follows from the pair bound and \(\gcd(F_i,\prod_{j\ne i}F_j)\mid\prod_{j\ne i}\gcd(F_i,F_j)\). For equal indices use the fixed nonzero shift difference instead. Thus every row has almost its entire logarithmic mass at prime valuations that dominate the combined valuations of all the other rows, in the weighted sense displayed above.
+
+In any proposed relation \(\prod F_i^{u_i}=1\) with nonzero integer exponents, select \(i\) with \(|u_i|\) maximal. At a dominating prime for that row its contribution cannot cancel the others, a contradiction. This proves multiplicative independence over the integers throughout these sparse, comparable selections, regardless of their spacing.
+
+Using the [checked effective-abc exact-once mass estimate](shifted-rows-local-private-exact-once-primes.md#exact-once-mass) as an additional input, the same selections have \((1-o(1))\log F_i\) logarithmic mass at **private primes of valuation one** in each row. Indeed all repeated-prime mass costs only \(o(\log F_i)\), and all nonprivate exact-once primes cost at most the pair-gcd budget. This extends the private-factor conclusion to sparse selections across a whole fixed multiplicative block. It says nothing about a second, isolated prime square in a selected row.
