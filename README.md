@@ -54,6 +54,14 @@ Proofs, LaTeX sources, and Lean formalizations collected in December 2026.
 
 - **Arbitrary square-divisor cutoffs for fixed shifts.** For every fixed `C`, almost every exponent in a positive-density family gives a fixed shift `3^k` with many rows avoiding all non-common-Wieferich squares through `C n log n`. The choice of shift can depend on `C`. [Proof](proofs/shifted-powers-primitive-lattice-square-cutoff.md)
 
+### Erdős #1102: recent partial results
+
+Both fixed-shift squarefreeness questions remain open. The notes below constrain possible witnesses, not whole values.
+
+- **Sharp smooth-rank threshold.** A Dickman crossing test gives the exact logarithmic boundary between smooth rank families that cover density one and those with positive-density avoidance. [Threshold](proofs/dyadic-smooth-core-dickman-integral-test.md) · [Polynomial and prime samples](proofs/smooth-core-integral-test-polynomial-samples.md)
+- **Near-prime dyadic ranks.** Abundant ordinary-safe exponents force every surviving nonseed square witness to have an odd rank dominated by one prime. A separate count shows when a larger hereditary carrier would force genuine high-order Wieferich primes. [Near-prime carriers](proofs/dyadic-near-prime-rank-carrier.md) · [Wieferich forcing](proofs/dyadic-ordinary-carriers-force-wieferich.md)
+- **Actual shifted-power and factorial screens.** Fixed quadratic wild-phase conditions are excluded in moving prime-exponent bands and, on positive-density integer rows, at every prime height. Arbitrary prime-rank windows in the factorial problem have polynomial-width exclusions and sharper constants at square depth. [Dyadic phases](proofs/dyadic-quadratic-wild-prime-bands.md) · [Factorial prime ranks](proofs/factorial-prime-rank-membership-sieve.md)
+
 ## Proof index
 
 | Result | What it proves | Files |
