@@ -92,3 +92,22 @@ These anchor signs also exclude certain long-distance **pairs** without requirin
 This is \(-1\) for \(p\equiv7,11,19\bmod24\), and \(+1\) for \(p\equiv23\bmod24\). If \(p\equiv5\bmod24\), Wilson gives \((H_0!)^2=-1\bmod p\), so \(\chi(H_0!)=-1\) while \(\chi(m!)=+1\). Thus in the four classes \(5,7,11,19\bmod24\), a prime cannot divide the two half- and sixth-anchor factorial shifts with the same target. This conclusion holds already modulo \(p\), regardless of the higher \(p\)-adic digits.
 
 Direct modular checks through \(p=50{,}000\) verified the sixth, twelfth-pair, and tenth-pair signs in 2,549, 647, and 644 eligible primes respectively.
+
+
+## An odd-denominator identity and seventh/fourteenth pairs
+
+For any \(p\equiv3\bmod8\) and odd \(b=2k+1\) coprime to \(p\), write
+\[
+ B=\sum_{j=1}^{k}S(j/b),\qquad
+ U=\sum_{\substack{1\le a<b\\a\ {\rm odd}}}S(a/(2b)),\qquad E=S(1/2).
+\]
+The doubling relation is \(S(t)+S(1/2-t)+S(2t)=E\) for \(0<t<1/2\). As the odd \(a<b\) run through this sum, the second terms run through \(B\), and the third terms also sum to \(B\) by reflection \(S(x)=S(1-x)\) and the fact that each pair \(a,b-a\) has one odd member. Hence \(U+2B=kE\). The \(b\)-dilation relation at \(1/2\) instead gives \(2(U-B)+E=\chi(b)E\). Eliminating \(U\) yields the exact average
+\[
+                            B=\frac{b-\chi(b)}6\,E .
+\]
+
+At \(b=7\) and \(\chi(7)=1\) this is \(B=E\); the individual doubling relations then give
+\[
+ S(1/14)=S(2/7),\qquad S(3/14)=S(1/7),\qquad S(5/14)=S(3/7).
+\]
+For equal character sums, the two factorial characters differ by \((-1)\) to half the difference of the two floor lengths. Quadratic reciprocity gives the allowed prime classes \(p\equiv3,19,27\bmod56\). For classes \(19,27\), the floor differences for the second and third pairs are \(2\bmod4\), so the factorial characters are opposite. The first pair also has opposite characters in class \(27\bmod56\). This excludes every one of these pairs as shared \(p\)-owners of a common target without imposing auxiliary small-prime conditions. The identity gives paired restrictions, not additional claims of a determined individual factorial character at these anchors.
