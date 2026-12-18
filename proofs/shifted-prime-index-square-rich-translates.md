@@ -2,6 +2,8 @@
 
 *AI-assisted proof note, December 2026. No priority claim.*
 
+[Later strengthening](shifted-prime-index-polynomial-square-pools.md): order `log R / log log R` prescribed factors, including a uniform slowly growing offset-block variant for all signed rational targets.
+
 Let \(C\) be a nonzero integer with at least one odd prime divisor. Fix a reduced arithmetic progression \(a_0\bmod q_0\) and a finite bound \(J\ge2\) on prescribed depths. There is a constant \(B=B(C,q_0)\) with the following property. In every fixed block of \(B\) consecutive positive offsets, for all sufficiently large \(R\) one can choose an offset \(b\) in the block and a prime \(b<r\le R\), \(r\equiv a_0\bmod q_0\), so that
 \[
  2^{\,r-b}-C
