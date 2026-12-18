@@ -35,3 +35,17 @@ It is again \(p\bmod m\). For \(p>m-1\) it is \(>-p^2\), hence is positive and a
 ## The cubic prime families
 
 Write the original fixed shift as \(c\), choose \(j\in\{0,1,2\}\) so that \(3\mid n+j\), and put \(x=2^{(n+j)/3}\), \(D=2^j c\); then \(x^3+D=2^j(2^n+c)\). For \(c=\pm3\), \(|D|\) is \(3,6\), or \(12\), never a cube. Use the positive form \(a^3+D^2b^3\) with \(a\equiv5\bmod24,\ b\equiv0\bmod24\). It is irreducible, has no fixed prime divisor on this progression (take \(b=0\) and \(a=5,29\)), and gives \(p\equiv5\bmod24\), hence a bijective cube map. The positive-square version of [Heath-Brown–Moroz, Theorem 2](https://ora.ox.ac.uk/objects/uuid%3Af9bbed32-c170-427e-b683-8fd72a426827/files/m98f5c889f0f41496bdbd5f3cfca2b711) gives infinitely many primes with both coordinates positive. Thus the bound applies without any assumption on primes in shrinking angular sectors. It controls only those represented primes; it does not control an arbitrary large ordinary or Wieferich square owner.
+
+## A generic inverse filter improves the exponent to \(1/4+\epsilon\)
+
+For the cubic prime families above one can keep \(\gg_\epsilon Y^{2/3}/(\log Y)^C\) distinct represented primes in comparable ranges \(p\asymp Y\) and sharpen the bound on their actual square contacts to
+\[
+                         p\ll_\epsilon 2^{(1/4+\epsilon)n}.
+\]
+This follows from an inverse filter **before** restriction to prime values, so it requires no distribution theorem for the Fermat quotients on those primes.
+
+Indeed set \(J=L/p^2\), with \(L\) the nonzero integer above and take \(|J|\ge1\). For the first form (where \(D>0\)), \(J>0\) for large \(p\) and reduction modulo \(a\) gives \(J\equiv p^{-1}\equiv (D b^3)^{-1}\). For the second form, \(J\equiv-2p^{-1}\equiv-2(D^2b^3)^{-1}\pmod a\). Allow both signs when filtering its absolute representative. On the chosen progression \(a\equiv5\bmod24\), the constants \(\pm2\) are units, and \(p>a\) is prime in the balance box. Thus if \(|J|<Y^{(1-\eta)/3}\) for fixed \(\eta>0\), there is a positive integer \(g=|J|\ll H^{1-\eta}\), \(H\asymp a\asymp b\asymp Y^{1/3}\), such that
+\[
+                      C_1\,g\,b^3\equiv C_2\pmod a
+\]
+for one of the indicated fixed choices \(C_1=D,D^2\), \(C_2=1,\pm2\). For any such solution the coefficients in the congruence are units modulo \(a\). At fixed \(a,g\) the number of unit cube-root classes modulo \(a\) is at most \(3^{\omega(a)}\), by the structure of prime-power unit groups. Since \(b\) runs through an interval of length \(O(a)\), the total number of discarded parameter pairs is \(O(H^{2-\eta+o(1)})\). This is negligible beside the \(\gg H^2/(\log H)^C\) distinct prime values given by Theorem 2 of Heath-Brown–Moroz in its positive box. For each retained prime choose its clean representation. Any actual square then satisfies \(|J|\gg p^{(1-\eta)/3}\), whereas \(|L|\ll p(x+1)\). Consequently \(p\ll (x+1)^{3/(4-\eta)}\), yielding the stated bound by choosing \(\eta\) sufficiently small. The retained families remain sparse among all primes.
