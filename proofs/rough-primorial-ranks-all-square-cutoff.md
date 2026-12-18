@@ -81,3 +81,28 @@ For any fixed \(0<\gamma<1\), choose the roughness start instead as \(z=\exp((\l
                  \log p \ll \frac{d}{(\log_2 d)^{1-\gamma}\log_3 d}
 \]
 for every squared prime. If a chosen sign has squarefree seed \(A\pm B\), then in that sign no prime \(p\le z\) is squared on these rows. For odd \(p\le z\) its rank divides \(d\) and is at most \(p-1\), hence can only be one because \(d\) is \(z\)-rough. It cannot lift from a squarefree seed without \(p\mid d\), by lifting the exponent. At 2, odd \(d\) preserves the seed's valuation for coprime \(A,B\). Thus this version has a genuinely growing lower cutoff as well, at the expense of some of the upper saving. The interval between them still contains possible square witnesses.
+
+## A joint empty middle interval on ordinary-safe ranks
+
+For any fixed finite list of dyadic colors (and the minus sign if desired), one can impose a genuine gap in the middle prime heights as well as retain an upper bound on **all** square owners. Here we restrict the bases to dyadic powers. Write \(u=\log_2 X,\ v=\log_3 X,\ w=\log_4 X\). Use the [sharp greedy ordinary-safe carrier](dyadic-greedy-marker-exact-asymptotic.md) with all colors, take \(y=u/2,\ z=\log y\), and put \(P=\prod_{z<q\le y,\ q\in S}q\). Then \(\log P\sim y\) by prime density one. The harmonic divisor normalizer is now
+\[
+ C=\sum_{a\mid P}\frac1a
+   \sim\frac{\log y}{\log z}\frac{\log_2 z}{\log_2 y}
+   \asymp\frac{v\log w}{w^2},
+\]
+by Mertens and the precise omitted harmonic estimate \(J(x)=\log_3 x+\mathrm{constant}+o(1)\) on this carrier. The factor \(\log_2 z/\log_2 y\) accounts for the omitted greedy primes.
+
+Let the source prime \(\ell\in S\) vary in \([X/P,2X/P]\), and let
+\[
+                  K=\exp\bigl((\log X)\exp(-C_0 u/v)\bigr)
+\]
+for sufficiently large fixed \(C_0\). For every \(m\mid P\) screen actual orders \(L m\ell\) for the chosen dyadic \(L\) through normalized multipliers \(k\le K\). The [supported prime-rank sieve](dyadic-sharp-carrier-forced-rank-cutoffs.md#1-linear-rank-with-polylogarithmic-cofactor), applied before any forcing, gives an upper bound \(O((m/\varphi(m))Y\log(2K)/\log^2Y)\) per \(m\), \(Y=X/P\), plus power-saving errors. All \(m\le P\) are polylogarithmic and \(K=X^{o(1)}\); the error is still negligible after summation. Since \(P\) has at most \(\exp(O(u/v))\) divisors and \(m/\varphi(m)\ll\log y\), the total is \(o(Y/\log Y)\). Thus almost all source primes retain the stipulated exclusion at **all** ranks involving \(\ell\).
+
+For each retained \(\ell\), run (3) at \(M=P\ell\) over complements \(a\mid P\), taking \(d=M/a\) with \(a\le y^{C_1}\) for fixed \(C_1\). These give distinct ordinary-safe ranks \(d\) with \(X/y^{C_1}\le d\le2X\), at least \((\log X)^{-1-1/2-o(1)}X\) of them. Any prime factor at a divisor rank not involving \(\ell\) has log height \(O(P)\). At a rank involving \(\ell\) every factor is above \(\ell K\) by the preceding sieve. Consequently there is an empty prime interval from \(\exp((\log d)^{1/2+o(1)})\) up through \(d\exp(\tfrac12\log K)\), with the lower endpoint taken large enough to include the fixed constants. This excludes first-power factors in that middle interval.
+
+For repeated factors at the own rank the harmonic estimate is \(\log p\ll d/(C\log_3 d)\). For a proper rank \(r\le d/z\), ordinary squares are absent and a Wieferich square is already present at rank \(r\). The pointwise checked radical bound there gives \(\log p\ll r/\log_3 r\ll d/(z\log_3 d)\), interpreting the logs by the usual clipping when \(r\) is small. Thus every square owner on these same rows satisfies
+\[
+               \log p\ll \frac{d(\log_4 d)^2}
+                 {(\log_3 d)^2\,\log_5 d}.
+\]
+There are still possible squares both in the small ranks and above the empty middle interval; the two-sided comparison does not establish squarefreeness.
