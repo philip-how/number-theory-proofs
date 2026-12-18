@@ -152,3 +152,22 @@ For d=Rr use a common target P=d H with H=c log d rather than L d·c log d. Then
 This is uniform in growing colors: classical BV is at the r scale, the coefficient's odd prime factors lie in Rk independently of the dyadic size, and there are O(log X) k-tests overall. For a fully rigorous asymptotic, keep e≤E fixed first and note that the remaining main upper bound is O(H∑_(e>E)2^(−e)) by the uniform bounded average of G(k); then let E→∞. For the optional Mersenne color e=0, primitive exact odd order d can be written p=1+2a d. Its parity weighting is also 1/2, with p≡7 mod8 rather than 3 mod8 when a odd (2 must be square); v2(a)=1 impossible, and 4|a retained. This adds 4c/2=2c, for total 7c including Mersenne. With the staged full-order t-almost-prime construction, unconditional common cutoffs d·c log d hold simultaneously in all plus colors for every divisor rank d>1 when 2^(t−1)·5c<1, or simultaneously including Mersenne when 2^(t−1)·7c<1. Ordinary exponent owner removal works uniformly as before. The constants are upper-count bounds, not optimality claims.
 
 For tighter restrictions on primes shared with other sequences, see the [multiple-base support bounds](dyadic-multibase-cross-support-obstructions.md).
+
+## A growing number of selected prime factors
+
+This quantitative variant of the supported-rank argument uses the independently checked Dedekind ERH input. It is a lower count of selected exponents, not a uniform asymptotic for all t-almost-primes.
+
+Let Λ=loglog T and 2≤t≤Λ/(100 log Λ), with t integral and permitted to grow. There are constants c_0,c_1,c_2>0 such that at least
+     [c_0 T/log T] · (c_0 Λ/t)^(t−1)
+squarefree exponents u∈(T,2T] with exactly t prime factors simultaneously satisfy:
+- at any one prescribed fixed plus color e≥3, no primitive factor at any nonseed divisor rank d|u, d>1, has p≤2^e d^(1+c_1 2^(−t));
+- in **every** color e≥0, no primitive factor of any such rank has p≤d exp(c_2 2^(−t/2) √log d);
+- ordinary p-square owners are absent in every plus color whose seed is squarefree.
+
+Proof uses the same staged choices, with loglog interval [(2j−1)Λ/(4t), 2jΛ/(4t)] for prime q_j, j≤t−1. In any wholly contained dyadic block (X,2X] inside slot j, an earlier subset product R has log R/log X≤t exp(−Λ/(4t))=O(Λ^−24), and R/phi(R)=1+o(1), since each prior prime is at least exp(exp(Λ/(4t)))≥exp(Λ^25). In final slot X=T/(product earlier) we have log X∼log T and log R≤t exp(Λ/2).
+
+Choose fixed a=1/5 in the ERH sieve radius. Uniformly for 0≤theta≤0.05 the fixed-color upper bad fraction is O(theta+1/log X)+O(X^−eta log^C X): use log Z≫log X, the harmonic bound O(1+log K) with K≤(2RX)^theta, and the X^.9 geometric error sum. This remains true if K is near 1. With H=exp(c√log(2RX)) and c≤1, the all-color upper fraction is O(c²+c/√log X+1/log X)+the same power error: sum per-color harmonics O(1+log(H/2^e)) over 2^e≤H and divide by log X, including e=0,1,2 by their coarse bounds. These estimates are uniform even if c√log X is tiny.
+
+At stage j use theta=c_1 2^−t and c=c_2 2^(−t/2). There are at most 2^(j−1) earlier subsets. The main terms total O(c_1+c_2²). The remaining terms summed over subsets are o(1): in the small stages log X≥exp((2j−1)Λ/(4t))≥Λ^(25(2j−1)), hence 2^j/log X=o(1) and 2^j c/√log X≤2^(j/2)/√log X=o(1) uniformly; final stage easier. Thus choose c_1,c_2 small enough to retain a uniform positive fraction of prime choices satisfying both conditions. Remove class q_j≡1 mod any earlier prime and primes of pure dyadic order at o(1) relative cost: t log T/min q_i≪t exp(Λ−Λ^25)→0, and the dyadic-order count is O(√X).
+
+Each slot j<t contributes conditional reciprocal mass ≫Λ/t by summing dyadic blocks and the PNT, as loglog width Λ/(4t)→∞ uniformly, so boundary blocks cost negligible. The final slot contributes ≫T/(R log T), R product of earlier primes. Orders of q factors are unique, and every nontrivial divisor rank has a largest factor chosen at some stage. This yields the displayed lower count. For fixed t it matches the order of Landau's scale; for growing t it loses factors exponential in t and is only a lower bound for this particular selected family. Neither cutoff excludes arbitrarily large generic Wieferich primes.
