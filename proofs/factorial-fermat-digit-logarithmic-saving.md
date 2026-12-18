@@ -90,9 +90,12 @@ A menu of size $m_0$ multiplies this bound by at most $m_0^4$, by splitting acco
 \]
 Consequently \(|E_h|\ll p U^{-1/40}\) uniformly through \(H\) for one target; all constants are independent of \(\tau\). For menus of the stated size the factor $m_0^4$ is absorbed by weakening the bound to \(O(p U^{-1/50})\), since \(\log U\gg(\log p)^{0.95}\).
 
-Finally delete one endpoint from each occupied pair of distance \(1,\dots,H\). The cost is at most \(O(p^{7/8}+HpU^{-1/40})\), and the remaining occupied positions have spacing at least \(H+1\). If the original target count is \(m\), the occupied union has size at least \(2m-O(p^{2/3})\) by reflection. For the stated menus the double-color and adjacent errors are at most \(p^{2/3+o(1)}\) and \(p^{7/8+o(1)}\) respectively by the earlier bounds; the total deletion cost is still \(O(p\exp(-c(\log p)^{0.95}))\) for a positive absolute \(c\) and large \(p\). Thus globally
+Finally delete one endpoint from each occupied pair of distance \(1,\dots,H\). The cost is at most \(O(p^{7/8}+HpU^{-1/40})\), and the remaining occupied positions have spacing at least \(H+1\). If the original target count is \(m\), the occupied union has size at least \(2m-O(p^{2/3})\) by reflection. For the stated menus the double-color and adjacent errors are at most \(p^{2/3+o(1)}\) and \(p^{7/8+o(1)}\) respectively by the earlier bounds; the total deletion cost is still \(O(p\exp(-c(\log p)^{0.95}))\) for a positive absolute \(c\) and large \(p\). For a single target this gives explicitly
 \[
                m\le \frac{p}{2(H+1)}+
                       O(p^{7/8}+HpU^{-1/40}).
 \]
 This proves the stated saving, including for the growing target menus. In particular, simultaneously for all integers \(0<|c|\le \tfrac13\exp((\log p)^{0.85})\), only \(O(p/\log\log p)\) rows below \(p\) survive even the necessary Fermat-quotient test for one of their square divisors. Within an arbitrary physical interval of length \(N\), the same deletion and spacing applied just to \(X\)-colored positions gives \(O(N/\log\log p)\) hits whenever \(N\ge p\exp(-\tfrac12(\log p)^{0.9})\); the global edge deletion cost is \(o(N/\log\log p)\) in that range. These upper bounds do not assert equidistribution and do not rule out isolated square owners.
+
+
+The [exact arithmetic checker](../code/factorial-finite-log-identities-check.js) verifies 147,467 finite instances of the short-product quotient identities. The asymptotic bound comes from the argument above, not from the finite tests.
