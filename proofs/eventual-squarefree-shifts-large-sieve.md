@@ -12,7 +12,7 @@ A simpler estimate, using only the global ordinary-prime density and the multipl
  \exp\!\left(-\frac{\log X}{4\sqrt{\log\log X}}\right).
  \tag{1}
 \]
-In particular all but \(O(Y^{0.745}\log Y)\) of the shifts up to \(Y\) have a square divisor in every block of \(Y\) exponents. The witness can be taken to be an odd prime \(p\le\sqrt X\), depending on \(c\), which in fact recurs periodically. Consequently the same bound with \(X=Y\) applies to the count of eventually-squarefree shifts. The same estimates hold uniformly in any interval of (Y) consecutive integer shifts, because the large sieve is uniform in the initial point. This does **not** prove that there are no such shifts, or settle the different question of infinitely many squarefree values for a particular shift.
+In particular all but \(O(Y^{0.745}\log Y)\) of the shifts up to \(Y\) have a square divisor in every block of \(Y\) exponents. The witness can be taken to be an odd prime \(p\le\sqrt X\), depending on \(c\), which in fact recurs periodically. Consequently the same bound with \(X=Y\) applies to the count of eventually-squarefree shifts. The same estimates hold uniformly in any interval of \(Y\) consecutive integer shifts, because the large sieve is uniform in the initial point. This does **not** prove that there are no such shifts, or settle the different question of infinitely many squarefree values for a particular shift.
 
 ## Ordinary primes supply full congruence classes
 
@@ -87,10 +87,21 @@ The right-hand side increases on \(0\le b\le1-\delta_0\). At \(b=1-\delta_0\), i
 
 Finally, except at \(o(Q/\log Q)\) primes in the interval, the large prime \(q>p^\beta\) of \(p-1\) at a prime of \(B_\beta\) divides \(d_p\). If it does not, then \(d_p\le (p-1)/q=O(Q^{1-\beta})\), and the exceptional primes divide \(\prod_{d\le C Q^{1-\beta}}(2^d-1)\) of logarithm \(O(Q^{2-2\beta})\). Thus at least \(\gg Q/\log Q\) primes in this interval are both ordinary and have \(d_p\gg Q^\beta\). In the prime-modulus large sieve above, their contribution to the denominator is \(\gg Q^\beta/\log Q\), proving (A).
 
+## Many distinct witnesses at the same exceptional-set cost
+
+In fact, except for \(O(Y X^{-0.255}\log X)\) shifts, there are \(\gg X^{0.255}/\log X\) distinct ordinary primes \(p\) comparable to \(\sqrt X\), each of which witnesses a square in **every** block of length \(H\). Different primes may hit different exponents in the block. Use just the primes in the last paragraph of the proof of (A), let \(f_p(c)=\mathbf1_{c\bmod p\in-\langle2\rangle}-d_p/p\), and set \(\mu=\sum_p d_p/p\gg Q^{0.510}/\log Q\). The zero constant Fourier coefficient of \(f_p\) and Parseval give
+\[
+ \sum_{h=1}^{p-1}|\widehat f_p(h)|^2
+    =(d_p/p)(1-d_p/p)\le d_p/p .
+\]
+The frequencies \(h/p\) across these primes are all distinct and separated modulo 1 by at least \(1/Q^2\). Thus the dual additive large sieve bounds the sum over \(c\) in an interval of length \(Y\) of \(\lvert\sum_p f_p(c)\rvert^2\) by \(O((Y+Q^2)\mu)\). At most \(O(Y/\mu)\) shifts have fewer than \(\mu/2\) witnesses, as asserted.
+
+For a fixed progression \(n=n_0+Rt\), the same proof applies with \(d_p'=\operatorname{ord}_p(2^R)=d_p/\gcd(d_p,R)\) and the allowable witnessing residue coset \(-2^{n_0}\langle 2^R\rangle\bmod p\). For \(p\nmid R\) the order modulo \(p^2\) is \(pd_p'\) and every lift of that coset is hit. For fixed \(R\), uniformly over \(n_0\), this gives the same powers of \(X\) for blocks of \(H\) consecutive progression indices, with constants allowed to depend on \(R\). For all residue classes \(n_0\bmod R\) simultaneously use the union bound.
+
 ## An optional exponent improvement using the prime-predecessor law
 
 If one uses the claimed [Poisson–Dirichlet law for prime predecessors, Theorem 1.1](https://github.com/openai/math/tree/main/preprints/The-Poisson-Dirichlet-Law-for-Prime-Predecessors-September-24-2026) as an additional input, then for every fixed
 \[
- \tfrac12<\beta<\exp(-1+0.3359221)=0.5147479\ldots
+ \tfrac12<\beta<\exp(-(1-\delta_0))
 \]
-one obtains \(G(Y,H)\ll_\beta Y X^{-\beta/2}\log X\). Indeed the law gives relative density \(-\log\beta\) to primes whose predecessor has a prime factor \(q>p^\beta\): above \(\beta>1/2\) there is at most one such factor and the Poisson–Dirichlet intensity is \(dt/t\). For all but \(o(Q/\log Q)\) primes \(p\) in a fixed wide interval near \(Q\) with such a \(q\), that \(q\) divides \(d_p\). Otherwise \(d_p\le(p-1)/q=O(Q^{1-\beta})\), so \(p\) divides \(\prod_{d\le C Q^{1-\beta}}(2^d-1)\), whose logarithm is \(O(Q^{2-2\beta})\). Removing those primes does not affect the density. The ordinary set and this large-order set have positive lower-density intersection by \(-\log\beta+0.3359221>1\), and hence by taking a sufficiently wide fixed interval near \(Q\) the sieve denominator is \(\gg_\beta Q^\beta/\log Q\). Neither (A) nor (1) uses the prime-predecessor preprint.
+one obtains \(G(Y,H)\ll_\beta Y X^{-\beta/2}\log X\). Indeed the law gives relative density \(-\log\beta\) to the primes whose predecessor has a prime factor \(q>p^\beta\): above \(\beta>1/2\) there is at most one such factor and the Poisson–Dirichlet intensity is \(dt/t\). By partial summation this is also their limiting \((\log p)/p\)-weighted proportion on each fixed wide interval \([Q/(11R),Q]\). Choose \(R\) large enough that this fraction and the weighted ordinary-prime lower bound \(\delta_0\log R/\log(11R)\) sum to more than 1. On the intersection, discard the \(o(Q/\log Q)\) primes at which \(q\) does not divide \(d_p\), using the divisor-product argument above. The same large sieve proves the improvement (also in the many-witness conclusion). Neither (A) nor (1) uses this preprint.
