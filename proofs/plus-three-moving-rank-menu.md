@@ -47,3 +47,36 @@ A square witness of either type still lies in at most one residue class modulo \
  O\!\left(X(\log X)^{E-1-\lambda}(\log\log X)^{1-\rho}\right).
 \]
 It is \(o(X/\log X)\) for prime rows when \(E\le\lambda\), and \(o(X)\) for integer rows when \(E\le1+\lambda\). Thus in these respective high-total-order ranges the same structured menu exclusion is valid for **all** prime squares, without any Wieferich sparsity hypothesis. It still requires that some short direction have the indicated low order.
+
+
+## A general rational menu and transfer below the row scale
+
+Fix \(0<\beta<1\) and let \(\nu=(1-\beta)\delta_F\). On a prime dyad \(P\le p<2P\), put \(L=\log P\), \(y=\sqrt P\,e^{-L^\beta}\), \(z=\sqrt P\,e^{L^\beta}\). Let the menu now be any set of non-torsion rational units \(u=a/b\) in lowest terms, with total logarithmic height \(\sum_u \log\max(2,|a|,b)\le e^{L^\beta}\); the menu may vary at each \(P\). Apart from
+\[
+ N(P)\ll \frac{P}{L^{1+\nu}(\log L)^{3/2}}
+\]
+primes, all such units have order \(>z\) whenever they are defined and nonzero modulo \(p\). Below order \(y\), multiply the nonzero markers \(a^j-b^j\) over units and \(j\le y\), whose total logarithmic size is \(O(y^2 e^{L^\beta})\). At intermediate orders \((y,z]\), use the single exceptional shifted-prime divisor interval by [Ford, Theorems 1(v) and 6](https://arxiv.org/pdf/math/0401223); this gives the displayed bound without summing it over the units. This is the rank-one version with arbitrary heights, rather than a fixed generating system.
+
+For actual \(2^n+3\) square owners, apply it in particular to all \(2^b(-3)^a\) with \(1\le a\le \exp((\log p)^\beta/4)\), \(|b|\) at most the same cutoff. At a tame hit the order divides \((p-1)/\gcd(an+b,p-1)\). Thus this screen excludes owners with \(\gcd(an+b,p-1)\ge3\sqrt p\,e^{-(\log p)^\beta}\); the constant compares \(p\) with the lower endpoint of its dyad. The menu's total logarithmic height is \(O(\exp(3(\log(2P))^\beta/4))\). The screen also applies directly to the order-drop condition in the preceding sections.
+
+There is a lower-range improvement on **prime exponent rows**. For any diverging lower cutoff \(P_{\min}(X)\), these screened owners affect \(o(X/\log X)\) prime rows \(n\in[X,2X]\) throughout
+\[
+ P_{\min}(X)\le p\le X(\log X)^\nu(\log\log X)^{3/2-\varepsilon},
+\]
+for any fixed \(\varepsilon>0\), when \(p\) is ordinary. For \(p\le X^{1/3}\), Brun–Titchmarsh in the square-hit progression of modulus \(p\operatorname{ord}_p(2)\) gives \(O(X\log\log P/(P\log P\log X))\) prime rows per \(p\). A nonreduced progression cannot contain a prime \(n\) in this range since its modulus is below \(X\). Multiplying by \(N(P)\) yields a convergent dyadic tail times \(X/\log X\). From \(X^{1/3}\) up use \(O(1+X/(P\log P))\) hits per prime and sum over dyads; the first term is dominated by the upper endpoint and the second is \(O(X/(\log X)^{1+\nu})\).
+
+### Exceptional primes at the lower-range endpoint
+
+The same prime-row conclusion holds for exceptional square owners whose total tame order \(d=\operatorname{ord}_p(2)\) satisfies
+\[
+ d\ge \frac{p}{(\log p)^\nu(\log\log p)^\gamma}
+ \qquad(0\le\gamma<1/2).
+\]
+It suffices to improve the usual totient-ratio bound on all but a negligible set of primes. On the dyad write \(k=\lceil\log\log P\rceil\), \(B=k^2\), and \(S(p)=\sum_{B<q\le P^{1/(2k)},\,q\mid p-1}1/q\), with \(q\) prime. Expanding its \(k\)-th moment uses progression moduli at most \(\sqrt P\). Brun–Titchmarsh bounds each corresponding count by a fixed multiple of \(P/\log P\) times the product of \(1/(q-1)\) over the distinct factors. Thus the moment is bounded by the corresponding independent Bernoulli moment with means \(1/(q-1)\), times \(O(P/\log P)\). The Bernoulli exponential moment at tilt \(B\) is \(O(1)\), since \(\sum_{q>B}(e^{B/q}-1)/(q-1)=O(1)\). Hence the fraction with \(S(p)>1\) is \(O(k! B^{-k})=O_A(L^{-A})\) for every fixed \(A\). The primes \(q>P^{1/(2k)}\) dividing \(p-1\) contribute \(o(1)\) to the reciprocal sum, and the small primes \(q\le B\) give a Mertens factor \(O(\log B)\). Outside this negligible set, \((p-1)/\varphi(p-1)\), and hence \(d/\varphi(d)\), is \(O(1+\log\log L)\).
+
+For \(P\le X/8\), apply Brun–Titchmarsh to the tame-hit progression modulo \(d\), using the improved totient ratio for typical primes. Each dyad contributes at most
+\[
+ O\!\left(\frac{X(1+\log\log L)}
+ {L(\log L)^{3/2-\gamma}\log(X/(2P))}\right).
+\]
+For \(P\le \sqrt X\) the dyadic sum is a convergent tail times \(X/\log X\). In \([\sqrt X,X/8]\) the denominators cost \(O(\log\log X)\) on summation, again little-oh since \(\gamma<1/2\). The negligible atypical set can use the worst totient ratio. For \(P\ge X/8\), count at most \(1+X/d\) rows per prime and sum the \(O(\log\log X)\) dyads, giving the same conclusion. This extends the range of the **short-direction** exclusion, not the unrestricted high singleton cutoff.
