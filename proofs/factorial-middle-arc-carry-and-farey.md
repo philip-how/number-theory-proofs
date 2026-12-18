@@ -77,6 +77,26 @@ Indeed, the classical generators \((b-\sigma_b)\theta\) have coefficients \(C_{b
 
 These minus generator rows form a \(\mathbb Z_p[G]\)-module: translating the row of \(b\) by \(\sigma_a\) gives the row of \(ab\) minus \(b\) times the row of \(a\); reducing \(ab\bmod p\) only adds a multiple of \(p\theta\) in the minus quotient, which the row of \(p-1\) supplies. Under the odd character decomposition each row picks up the factor \((b-\chi(b))\) times the character value of \(\theta\). For \(\chi\ne\omega\) some such factor is a unit. For \(\chi=\omega\) the factors are all divisible by \(p\), with equality in valuation for \(b=p-1\); the character value of \(\theta\) has valuation \(-1\), since its numerator is \(p-1\bmod p\). This proves the assertion.
 
+## 5. A polynomial presentation away from \(p\), including at 2
+
+The same minor has a simple presentation at every other prime. Let \(g\) generate \(G\), put \(r_j=[g^{-j}]_p\) for \(0\le j<m\), and set
+\[
+ \Theta(T)=\sum_{j=0}^{m-1}(2r_j-p)T^j .
+\]
+For any prime \(\ell\ne p\), the cokernel of \(\operatorname{diag}(1,2,2A_0)\) over \(\mathbb Z_\ell\) is
+\[
+       \mathbb Z_\ell[T]/(T^m+1,\Theta(T)).
+\]
+
+For this assertion use the quotient by \(\sigma_{-1}=-1\), not the idempotent divided by 2; the quotient is free of rank \(m\) even at \(\ell=2\). The integer difference rows
+\((C_{ij}-C_{i,p-j})_{j\le m}\) span precisely the rows \(1\), \(2j\), and the low carry rows \(2A_{i,*}\). This follows from the same reflection and the row for \(i=2\) used above. Integer column operations clear the first two rows outside their two pivots to give \(\operatorname{diag}(1,2,2A_0)\). The row of \(p-1\) represents \(p\theta\) in the quotient, and \(p\) is an \(\ell\)-adic unit. The row span is an ideal: the translate identity used above reduces all translated rows to rows and multiples of \(p\theta\). It is therefore the principal ideal of \(\theta\). With \(T=\sigma_g\), the image of \(p\theta\) has polynomial \(\Theta\), proving the presentation. This statement does not identify that cokernel with a cyclotomic ideal class group.
+
+In particular for odd \(\ell\ne p\), the rank deficiency of \(A_0\bmod\ell\) is
+\[
+        \deg\gcd(T^m+1,\overline{\Theta}) \quad\text{over }\mathbf F_\ell.
+\]
+No semisimplicity assumption on \(\ell\mid p-1\) is needed. At 2, write \(U=1+T+\cdots+T^{m-1}\), \(\Theta=U+2V\), and \(W=1-(T-1)V\). Then \(T^m+1=(T-1)\Theta+2W\) exactly. Since \(\Theta\) has unit leading coefficient in \(\mathbb Z_2\), the last presentation is the cokernel of multiplication by \(2W\) on the free rank-\((m-1)\) ring \(\mathbb Z_2[T]/(\Theta)\). Comparing its elementary divisors with \(2\oplus 2A_0\) shows that multiplication by \(W\) has the 2-adic Smith factors of \(1\oplus A_0\). Consequently the rank deficiency of \(A_0\bmod2\) is \(\deg\gcd(\overline U,\overline W)\). For example, at \(p=29\) this degree is 3, and the determinant of \(A_0\) is 8, so the 2-primary cokernel of the minor is \((\mathbb Z/2\mathbb Z)^3\).
+
 ## Scope and references
 
 Even perfect rank controls independence across all columns, not the vanishing rate of the one weighted prefix statistic \(F(n)\). Neither the carry nor the Farey form alone bounds the number of actual \(n! \equiv \pm1\bmod p^2\) in the middle arc.
