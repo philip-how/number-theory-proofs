@@ -137,7 +137,7 @@ If \(F_i\) is an irreducible binomial \(x^{d_i}+c\), the additional option \(K(d
 
 Only the **large-prime tail estimates** from the cited work are needed, not its positivity assumptions or asymptotics. Outside the fixed bad primes, write \(p^k\mid F_i(n)\) as in §5. It suffices that \(k\ge K(d_i)\): replace \(k\) by the admissible smaller exponent if needed. For \(k=d-1\), use [Reuss, Lemma 3 and §§3–6](https://arxiv.org/pdf/1307.2802), which together give a power saving for \(X<n\le2X,\ p\ge X^{1-\delta},\ p^{d-1}\mid F_i(n)\) for sufficiently small fixed \(\delta>0\). In the small cofactor boxes use the bound in the proof of Lemma 3; in the remaining boxes take the squarefree divisor variable to be prime. For a nonmonic factor \(F\) with leading coefficient \(A>0\), the monic polynomial \(A^{d-1}F(T/A)\) and the substitution \(T=An\) preserve the required divisibility outside fixed primes.
 
-For \(k>3d/4\), use [Browning's surface bound](https://research-explorer.ista.ac.at/record/233), in the form of [Lapkova–Xiao, Lemma 3.3 and (3.2)](https://doi.org/10.1112/S0025579318000448); [Tomar, §6.3](https://hexagonmath.org/pdf/2612.01221v3#page=20) also gives the precise relevant form. In a dyadic box \(p\asymp X^\eta\), cofactor size \(\asymp X^{d-k\eta}\), the three terms, up to \(X^\epsilon\), are
+For \(k>3d/4\), use [Browning's surface bound](https://research-explorer.ista.ac.at/record/233), in the form of [Lapkova–Xiao, Lemma 3.3 and (3.2)](https://arxiv.org/pdf/1801.04481#page=10); [Tomar, §6.3](https://hexagonmath.org/pdf/2612.01221v3#page=20) also gives the precise relevant form. In a dyadic box \(p\asymp X^\eta\), cofactor size \(\asymp X^{d-k\eta}\), the three terms, up to \(X^\epsilon\), are
 \[
 W^2,\qquad W X^{1-k\eta},\qquad W X^{\eta/d},
 \qquad W=X^{\sqrt{\eta(1-k\eta/d)}+o(1)}.
@@ -145,3 +145,28 @@ W^2,\qquad W X^{1-k\eta},\qquad W X^{\eta/d},
 Since \(\eta\in[1-\delta,d/k+o(1)]\), the quadratic under the square root decreases in this range, and its value at \(1-\delta\) is strictly less than \(1/4\) for small fixed \(\delta\). The other two terms also save a power because \(k\ge3\) in the cases using this bound. Bounded cofactors are covered by taking a cofactor box of constant size in the same bound. In the binomial case, [Heath-Brown, Lemma 1](https://arxiv.org/pdf/1103.2028#page=4) gives the requisite power saving at \(k\ge(5d+3)/9\), with its power-sized lower threshold for the prime variable. An affine pullback only restricts the integer arguments to a fixed progression. All these are counts before restricting to prime parameters, so their error is also \(o(X/\log X)\). Linear factors still use §2.
 
 Separately, using the classical abc statement [checked by Sutherland](https://math.mit.edu/~drew/abc/) and the [Granville polynomial radical bound](https://dms.umontreal.ca/~andrew/PDF/polysq3.pdf), one can take \(K(d)=3\) for every degree \(d\ge2\) when this is stronger. Indeed, \(\operatorname{rad}(F_i(n))\gg_{F_i,\epsilon}n^{d_i-1-\epsilon}\), whereas \(p^3\mid F_i(n)\) forces \(\operatorname{rad}(F_i(n))\ll_{F_i}n^{d_i}/p^2\). Thus \(p\ll n^{1/2+\epsilon}\) and §1 applies. The separate abc input is not needed for the determinant-method ranges above. None of these transfers restricts a Wieferich prime by a power of \(p\) in the exponent unless an additional lift hypothesis is available.
+
+## 7. Reciprocal wings and an exact square-depth phase test for \(+3\)
+
+This is a separate structured restriction on actual witnesses \(p^2\mid2^n+3\). Write \(a n=(p-1)u+t\), with \(a\ge1\) and \(u,t\) integers, and let \(w\) be the centered representative of \(u q_p(2)\bmod p\), for \(q_p(2)=(2^{p-1}-1)/p\bmod p\). Raising the witness to \(a\) gives
+\[
+ 2^t(1+pw)\equiv (-3)^a\pmod {p^2}.
+\]
+For \(t<0\) read this in the localization at \(p\). At \(t\ge1\) the integer on the left minus the right is odd, hence nonzero. In particular
+\[
+ 3^a+2^t(1+p|w|)\ \ge p^2 .
+\]
+Thus, for example, if \(|w|\le p^\eta\) with \(0\le\eta<1\), one gets a square-depth exclusion at \(a\le(2-\epsilon)\log_3 p,\ 1\le t\le(1-\eta-\epsilon)\log_2 p\). The analogous tame height test at such \(t\) only reaches \(a\) close to \(\log_3 p\), not \(2\log_3 p\).
+
+An exact phase condition does not need the small-\(w\) restriction. For \(t\ge1\), put \(A=((-3)^a-2^t)/p\), an odd integer. There is an odd integer \(h\) with
+\[
+ 2^t w=A+hp,\qquad h\equiv-(-3)^a p^{-2}\pmod {2^t},
+ \qquad \left|\frac{w}{p}-\frac{h}{2^t}\right|=\frac{|A|}{2^t p}.
+\]
+For fixed \(a,p\bmod2^t\) this prescribes one dyadic center modulo 1. In particular whenever \(3^a,2^t\le p^{2-\epsilon}\), even allowing all residue classes gives a union of possible phases of total length \(O(p^{-\epsilon})\). On the reciprocal line \(p=q n-1\) one has \(a=q,u=1,t=2\) and \(h\equiv-1\bmod4\) irrespective of the odd prime. Thus \(q_p(2)\), in its centered representation, is \(-p/4+O(p^{1-\epsilon})\) if \(3^q\le p^{2-\epsilon}\). The small total length is not a distribution estimate for the actual prime phases.
+
+More generally write \(p=q n+r\), \(2\le q\le Q,\ |r|\le R\), so \(a=q,u=1,t=1-r\). The actual witness implies \(p\mid2^{1-r}-(-3)^q\). The cleared numerator is nonzero and has logarithm \(O(q+|r|+1)\), and each \((p,q,r)\) determines at most one \(n\). Multiplying these numerators gives the unconditional incidence bound
+\[
+ O\!\left(\frac{Q(R+1)(Q+R+1)}{\log P}\right)
+\]
+for \(p\ge P\). This controls both ordinary and Wieferich owners in the reciprocal wings. For \(X<n\le2X\), \(Q=X^\beta,\ R=X^\alpha,\ \alpha,\beta\ge0,\ \alpha+\beta+\max(\alpha,\beta)\le1,\ \alpha<1\), it is \(o(X)\) since \(p\gg X\). With \(q\ge2\) these wings include wild residues of order \(X\), not just the small centered residues from §3. Unrestricted singleton square witnesses remain outside the bound.
