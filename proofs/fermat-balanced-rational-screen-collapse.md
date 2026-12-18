@@ -41,3 +41,33 @@ For each \(j'\) the numerical two-prime-form count in [the prime-power rank cuto
 On the balanced ranks \(v\le Ld\), if one instead requires \(bn\equiv a\bmod p^2\) with the same numerator budget, then \(0<bn-a\ll_{C,L}B d^2\). Hence \(p^2\le bn-a\) forces \(k\ll_{C,L}\sqrt B\). In parts 1 and 2 this gives the same density-one exclusions with \(B=o(\log^2 R)\) for this **stronger** rational test. This is a size argument, not a claim that every actual owner has that congruence label.
 
 The arithmetic collapse uses only genuine rank divisibility and the screened exponent relation. The unscreened primitive Wieferich factors are still uncontrolled.
+
+
+## 4. Noncentral windows, with large cofactors allowed
+
+Retain the balanced prime products in part 1. Fix a nonzero integer \(t_0\). A second screen takes a numerator
+\[
+                  a=(Cd/2)t_0-z,\qquad 1\le z\le W ,
+\]
+where \(W\le R^{1/10}\), \(b\le B\), and \(B\log(2W)=o(\log R)\). This admits a very different branch with \(k\) as large as a power of \(R\). Nevertheless the number of eligible prime tuples is again of relative density zero for the ranks with at least half the factors.
+
+Indeed with \(w=(bn-a)/p\), direct substitution gives
+\[
+          a+w=(Cd/2)(bv-2kw).
+\]
+For a proper divisor \(d\), \(v\ge R\), so \(w>0\) on the indicated range. If \(k\ll_{C,m,t_0} B\), this divisor is counted by the same two-linear-form argument as in part 1. Otherwise choose the implied cutoff constant large enough that \(w<d/2\), using \(v\le 2^m d\). Since \(z<d/2\), the equality forces \(w=z\) and
+\[
+                        bv=2kw+t_0.                    \tag{8}
+\]
+For the full divisor \(d=u\), \(a=nt_0-z\). Here \(bn-a\ne0\) because \(0<z<n\), and a sufficiently large \(k/B\) would give \(|bn-a|<p\). Thus that divisor remains in the previously counted small-\(k\) branch.
+
+For the remaining proper-rank branch, freeze all but one prime \(q\) in \(v=v_0q\) and one prime \(r\) in \(d=d_0r\). For each \(b,w\), put \(g=\gcd(bv_0,2w)\). Solubility of (8) requires \(g\mid t_0\). The eligible \(k\)'s lie in one class modulo \(bv_0/g\); the corresponding \(q\)'s form a progression of step \(2w/g\). The weighted count in this progression satisfies
+\[
+            \sum_{\substack{R\le q\le2R\\q\ {\rm prime}\\
+                            b v_0 q=2kw+t_0}}
+               \frac{k}{\varphi(k)}
+                  \ll_{m,t_0} \frac{R}{\varphi(w)\log R}.
+\]
+To see this, expand \(k/\varphi(k)=\sum_{d'\mid k}\mu^2(d')/\varphi(d')\). Any prime dividing both \(k\) and \(bv_0/g\) divides the fixed \(t_0\), and its factor is harmless. For the remaining terms \(d'\le R^{1/10}\) the added condition \(d'\mid k\) gives a progression for \(q\) of step \((2w/g)d'\). Brun–Titchmarsh bounds its count by \(O_{t_0}(R/(\varphi(w)\varphi(d')\log R))\); sum the convergent series of squared totient reciprocals. Nonreduced progressions contribute nothing because their moduli are much smaller than \(R\). The divisor terms above \(R^{1/10}\) cost \(R^{-1/10+o(1)}\) per \(k\), since \(k\) has polynomial height, and are negligible using the same unweighted progression bound.
+
+For each \(q\), sieve \(r\) and \(1+Ckd_0r\), at cost \(O_{C,m}((k/\varphi(k))R/\log^2 R)\). The weighted estimate and \(\sum_{w\le W}1/\varphi(w)\ll\log(2W)\) bound the two-free-variable count by \(O(R^2 B\log(2W)/\log^3 R)\). Restore the frozen primes and sum the finite divisor choices to get the claimed relative bound. A fixed finite menu of nonzero \(t_0\)'s is permitted by a union bound. This is an exclusion inside these thin noncentral windows, not for the remaining wild phases.
