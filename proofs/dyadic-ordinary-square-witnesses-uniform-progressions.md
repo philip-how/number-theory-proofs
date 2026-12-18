@@ -1,52 +1,47 @@
-# Ordinary square witnesses in every exponent progression for almost all shifts
+# Square witnesses in exponent progressions with moduli as large as \(\exp(X^\beta)\)
 
-*AI-assisted proof note. The parameter here is the shift \(t\), not the exponent. This is an exceptional-set bound for eventually squarefree translates; it is not squarefree infinitude for a fixed shift.*
+*AI-assisted proof note. The exceptional set concerns the shift \(t\). The result does not give squarefree infinitude for a fixed shift.*
 
-Outside at most \(X^{3/4+o(1)}\) integers \(1\le t\le X\), the following holds simultaneously for both choices of \(s\in\{-1,1\}\). In every residue class \(b\bmod m\), for every \(1\le m\le\exp((\log X)^{3/2})\), at least \(X^{1/4-o(1)}\) distinct primes \(p\le\sqrt X\) each give infinitely many exponents \(j\equiv b\bmod m\) with
+For any \(\epsilon>0\) there is a fixed \(\beta_0>0\) such that, outside \(O_\epsilon(X^{3/4+\epsilon})\) integers \(t\) in any interval of length \(X\), the following holds simultaneously for \(s=\pm1\): for **every** \(m\le\exp(X^{\beta_0})\) and every residue class \(b\bmod m\), at least \(X^{1/4-\epsilon}\) distinct base-2 non-Wieferich primes \(p\le\sqrt X\) each produce infinitely many exponents \(j\equiv b\bmod m\) with
 \[
-                         p^2\mid 2^j+t+s .
+                               p^2\mid 2^j+t+s .
 \]
-Each prime used is base-2 non-Wieferich. For each such \(p\) a first positive solution can be taken at \(j\le mX\). In particular the shifts for which either translate is eventually squarefree form a density-zero exceptional set. More generally, any lower relative natural density bound \(d\) for the ordinary primes permits the exponent \(3/2\) above to be replaced by any \(1<B<1/(1-d)\).
+Each such prime has a first positive witness at \(j\le mX\). The bound is uniform in the interval's starting point. In particular the eventually squarefree shifts have zero upper Banach density, with a power-saving bound in every interval of shifts. This does not rule out all such shifts.
 
-## A common set of primes
+## Partition by the small-prime-power part of the order
 
-Write \(Q=\sqrt X\), \(y=\log X/\log\log X\), \(K=\operatorname{lcm}(1,\ldots,\lfloor y\rfloor)=X^{o(1)}\), and \(D=\exp((\log X)^{1/3})\). By the [positive lower density of base-2 non-Wieferich primes](non-wieferich-density-fourth-digit.md), the number of such primes in \([aQ,Q]\) is at least \((d-a-o(1))Q/\log Q\) for any fixed small \(a>0\). Discard those with \(r_p=\operatorname{ord}_p(2)\le \sqrt Q/(\log Q)^2\): each divides \(\prod_{j\le\sqrt Q/(\log Q)^2}(2^j-1)\), so their number is \(o(Q/\log Q)\). Also discard those with \(\gcd(p-1,K)>D\). Brun–Titchmarsh bounds their number by
+Use any fixed certified \(0<\delta\le1/4\) for the lower relative natural density of base-2 non-Wieferich primes, for example the [determinant density theorem](non-wieferich-density-general-fourth-digit.md). Put \(Q=\sqrt X\), \(\kappa=\min(\epsilon/12,1/100)\), \(\lambda=\min(\epsilon/8,1/100)\), \(\beta=\delta\kappa/8\), \(\beta_0=\beta/2\), \(z=X^\beta\), \(D=X^\kappa\), and \(K=\operatorname{lcm}(1,\ldots,\lfloor z\rfloor)\). The actual size of \(K\) will not enter the large sieve.
+
+Keep non-Wieferich primes \(p\in[(\delta/4)Q,Q]\) with \(r_p=\operatorname{ord}_p(2)\ge\sqrt Q/(\log Q)^2\). Only \(o(Q/\log Q)\) primes in this interval can have lower order, by counting the prime divisors of \(\prod_{j\le\sqrt Q/(\log Q)^2}(2^j-1)\). Let \(d_p=\gcd(r_p,K)\) and discard primes with \(d_p>D\). Indeed
 \[
- \ll (Q/\log Q)\sum_{d\mid K,\ d>D}\frac1{\phi(d)}
- \le (Q/\log Q)D^{-1/6}\prod_{\ell^a\parallel K}
- \left(1+\sum_{j=1}^a\frac{\ell^{j/6}}{\phi(\ell^j)}\right)
- =o(Q/\log Q).
+ \sum_{p\le Q}\log\gcd(p-1,K)
+ \le\sum_{\ell^j\le z}\log\ell\,\pi(Q;\ell^j,1)
+ \le (3+o(1))\frac Q{\log Q}\log z .
 \]
-Indeed the logarithm of the product is \(O(y^{1/6})\). The remaining fixed set \(P\) has \(|P|\ge(d-a-o(1))Q/\log Q\), and its primes do not divide \(K\).
+The second step is Brun–Titchmarsh (\(z\ll\sqrt Q\)); the sum of \(\log\ell/\varphi(\ell^j)\) through \(z\) is \(\log z+O(1)\) by prime Mertens, since the higher powers and the \(\ell\)-to-\(\ell-1\) correction cost \(O(1)\). As \(d_p\mid\gcd(p-1,K)\), Markov's inequality discards at most \((3\delta/8+o(1))Q/\log Q\) primes. The remaining fixed set \(P\) has \(\gg Q/\log Q\) elements. Partition it as \(P_d\) by \(d_p=d\), \(d\le D\). All its \(p\) exceed \(z\), so \(\gcd(pr_p,K)=d_p\).
 
-## Uniform concentration across all powers that might divide a modulus
+## A single large-sieve bound for all relevant frequencies
 
-For any \(b_0\bmod K\) and sign \(s\), write \(I_p(t)\) for membership of \(-(t+s)\) in \(2^{b_0}\langle2^K\rangle\bmod p\). It has mean \(\rho_p=r_p/(p\gcd(r_p,K))\ge Q^{-1/2-o(1)}\). Set \(J_p=I_p/\rho_p\) and \(g_p=J_p-1\). If \(I_p=1\), the exponent matches modulo \(r_p\) and \(K\); adding multiples of \(\operatorname{lcm}(r_p,K)\) runs over all lifts mod \(p^2\), because \(p\nmid K\) and \(\operatorname{ord}_{p^2}(2)=pr_p\). So \(p^2\) is an actual witness on the \(b_0\) progression.
+For each cell \(d\), residue \(b_0\bmod d\) and sign \(s\), let \(I_p(t)\) for \(p\in P_d\) indicate that \(-(t+s)\) is in the coset \(2^{b_0}\langle2^K\rangle\bmod p\). Its mean is \(\rho_p=r_p/(pd)\). Put \(J_p=I_p/\rho_p\), \(g_p=J_p-1\). A positive \(I_p\) gives a compatible exponent class mod \(r_p\) and \(K\); increasing the exponent by multiples of \(\operatorname{lcm}(r_p,K)\) traverses the \(p\) lifts, because \(\operatorname{ord}_{p^2}(2)=pr_p\) and \(p\nmid K\). Consequently there is a class mod \(pr_p\) giving square witnesses and compatible with \(b_0\bmod d\).
 
-For any \(V\subseteq P\), dual additive large sieve for the distinct \(Q^{-2}\)-separated frequencies \(h/p\), \(1\le h<p\), and Parseval give
+For an arbitrary subset \(V\subseteq P_d\), the dual additive large sieve on the distinct frequencies \(h/p\), \(1\le h<p\), spaced by at least \(Q^{-2}\), gives
 \[
- \sum_{t\le X}\left|\sum_{p\in V}g_p(t)\right|^2
- \ll X\sum_{p\in V}(1/\rho_p-1).
+ \sum_{t\text{ in interval}}\Big|\sum_{p\in V}g_p(t)\Big|^2
+ \ll X\sum_{p\in V} (1/\rho_p-1)
 \]
-Fix \(B<B'<1/(1-d)\) and put \(z=(\log X)^{B'}\). Apply the estimate to \(V=P\), to the single set \(P_*=\{p\in P:q\mid p-1\ \text{for some prime power }y<q\le z\}\), and to \(V=P_q=\{p\in P:p\equiv1\bmod q\}\) for all prime powers \(z<q\le Q\). Each \(p\) occurs in \(O(\log Q)\) of the latter sets. Thus the sum over \(t\) of the squared baseline and \(P_*\) errors plus all squared errors \(A_q(t)=\sum_{p\in P_q}g_p(t)\) is \(XQ^{3/2+o(1)}\). With threshold \(Q\exp(-(\log Q)^{3/4})=Q^{1-o(1)}\) on the square root of this total error **at one \(t\)**, the exceptional count is at most \(XQ^{-1/2+o(1)}\). Union over the two signs and \(K=X^{o(1)}\) residues \(b_0\) still costs at most \(X^{3/4+o(1)}\).
-
-## Removal of the prime powers of an arbitrary modulus
-
-Fix any good \(t\), modulus \(m\le\exp((\log X)^B)\) and representative \(b\) of any class mod \(m\). Use \(b_0=b\bmod K\). Discard primes \(p\mid m\), at weight cost \(O((\log m)Q^{1/2+o(1)})=o(Q/\log Q)\). For each prime \(\ell\mid m\) whose least power \(q_\ell>y\) divides \(m\), discard primes \(p\equiv1\bmod q_\ell\). Treat the two ranges separately.
-
-**Powers between \(y\) and \(z\).** Discard all of \(P_*\), independently of \(m\). Its \(J\)-weight is \(|P_*|+o(Q/\log Q)\) by the concentration inequality. Among all primes up to \(Q\), the count with \(q\mid p-1\) for some *proper* prime power \(y<q\le z\) is \(o(Q/\log Q)\): Siegel–Walfisz for \(q\le z\) and the convergent tail \(\sum_{y<\ell^j,\,j\ge2}1/\varphi(\ell^j)=O(y^{-1/2})\) suffice. For primes \(\ell\) between \(y,z\), fixed-order Bonferroni bounds and Siegel–Walfisz give that the relative density of the union of the residue conditions \(p\equiv1\bmod\ell\) is
+by Parseval. Use tests \(V=P_d\) and \(V=\{p\in P_d:p\equiv1\bmod q\}\) for each prime power \(z<q\le Q\). For a given \(t\), let \(E(t)\) sum the squared errors across all tests, both signs, every \(d\le D\), and \(b_0\bmod d\). A prime \(p\) appears in \(d_p\) choices of \(b_0\) and in only \(O(\log Q)\) prime-power tests, while \(1/\rho_p\le d_p\sqrt Q(\log Q)^2\). Therefore
 \[
- 1-\prod_{y<\ell\le z}\left(1-\frac1{\ell-1}\right)+o(1)
- =1-\frac1{B'}+o(1).
+ \sum_t E(t)\ll X Q^{3/2}D^2(\log Q)^{O(1)}
+              =X^{7/4+2\kappa+o(1)} .
 \]
-For details: in an intersection of \(j\) distinct conditions the modulus is at most \(z^j\), polylogarithmic for fixed \(j\), so the main relative term is the product of the \(j\) reciprocals \(1/(\ell-1)\), with negligible aggregate error at every fixed truncation. The difference between a truncation and the full independent product is controlled by \((\sum_{\ell}1/(\ell-1))^{j+1}/(j+1)!\), and the reciprocal sum tends to \(\log B'\). Let \(j\) tend to infinity after \(X\); the product evaluation is prime Mertens and \(\log y\sim\log\log X\). In particular the loss is at most \((1-1/B'+o(1))Q/\log Q\).
+In particular, except for \(X^{3/4+3\kappa+\beta_0+2\lambda+o(1)}=O_\epsilon(X^{3/4+\epsilon})\) shifts, we have \(\sqrt{E(t)}\le X^{1/2-(\kappa+\beta_0)/2-\lambda}\).
 
-**Powers above \(z\).** Only \(q_\ell\le Q\) matter, their number is at most \(\log m/\log z\), and Cauchy–Schwarz bounds the error in their total \(J\)-weight by
-\(\sqrt{\log m/\log z}\,Q\exp(-(\log Q)^{3/4})=o(Q/\log Q)\).
-Their total mean is \(o(Q/\log Q)\) as well. For \(q_\ell>\sqrt Q\), use \(|P_{q_\ell}|\le Q/q_\ell+1\); for \(z<q_\ell\le\sqrt Q\), use Brun–Titchmarsh and \(\sum_\ell1/\phi(q_\ell)\ll\log m/(z\log z)=o(1)\).
+## One sift works for an arbitrary modulus
 
-Because \(1-1/B'<d\), choose \(a>0\) small enough to leave a fixed positive proportion of the baseline \(J\)-weight. The checked lower bound \(d>1/3\) permits \(B=3/2\).
+Fix any good shift, any \(m\le\exp(X^{\beta_0})\), and any integer representative \(b\). In each \(d\)-cell select \(b_0=b\bmod d\). Discard \(p\mid m\). For each prime \(\ell\mid m\) whose least power \(q_\ell>z\) divides \(m\), discard the primes with \(p\equiv1\bmod q_\ell\). Ignore \(q_\ell>Q\), and denote the number of remaining tests by \(L\le\log m/\log z\). The difference between the baseline \(J\)-weight and \(|P|\), and all errors in the selected loss tests combined in absolute value, are at most \(\sqrt{D(1+L)}\sqrt{E(t)}=O(X^{1/2-\lambda})\). This uses Cauchy–Schwarz only over the selected entries of the common squared-error bound. It avoids a union over \(m\), \(b\), or \(K\).
 
-Since \(J_p\le Q^{1/2+o(1)}\), at least \(Q^{1/2-o(1)}\) distinct actual witness primes survive. For each, \(\gcd(pr_p,m)\mid K\): \(p\nmid m\), and any common prime power of \(r_p,m\) is at most \(y\) by construction. The witness class mod \(pr_p\), compatible with \(b\bmod K\), is therefore compatible with \(b\bmod m\). CRT gives the desired infinite exponent progression, and a first positive solution no larger than \(\operatorname{lcm}(pr_p,m)\le mX\).
+The mean \(q_\ell\)-losses with \(z<q_\ell\le\sqrt Q\) sum to \(O((Q/\log Q)L/z)=o(Q/\log Q)\) by Brun–Titchmarsh; the larger powers cost only \(O(L\sqrt Q)=o(Q/\log Q)\). The \(p\mid m\) loss is at most \(O(\log m)\max 1/\rho_p=X^{\beta_0+1/4+\kappa+o(1)}=o(Q/\log Q)\). Thus \(\gg Q/\log Q\) witness weight survives, carried by at least \(X^{1/4-\kappa-o(1)}\) distinct primes. For each, \(\gcd(pr_p,m)\mid d_p\): \(p\nmid m\), and every prime power common to \(r_p,m\) is at most \(z\), since otherwise the least power exceeding \(z\) would have triggered a discard. The square-hit class mod \(pr_p\) compatible with \(b_0\bmod d_p\) is compatible with \(b\bmod m\); CRT gives infinitely many hits and its first positive representative is at most \(\operatorname{lcm}(pr_p,m)\le mX\).
 
-For \(m=1\) alone, a sharper bound on the exceptional count follows from [Erdős–Murty's typical-order estimate](https://www.impan.pl/shop/en/publication/transaction/download/product/83856): using the unweighted \(I_p\) in large sieve gives \(O(X^{3/4}\log X\exp(-c(\log X)^\delta))\) for some \(c,\delta>0\). The uniform argument above is what avoids a union over the far larger family of moduli.
+The same result holds uniformly with \(t=t_0+h u\) for \(1\le u\le X\), any integer \(t_0\), and any nonzero integer step \(|h|\le\exp(X^{1/2-\eta})\) for fixed \(\eta>0\). Before partitioning, discard \(p\mid h\), at cost \(O(\log|h|/\log Q)=o(Q/\log Q)\). The frequencies \(h k/p\) just permute the distinct nonzero fractions with denominator \(p\), so the same spacing and proof apply.
+
+For fixed \(m\), a different use of the unweighted \(I_p\), together with [Erdős–Murty's stronger typical-order bound](https://www.impan.pl/shop/en/publication/transaction/download/product/83856), gives the smaller exceptional count \(O_m(X^{3/4}\log X\exp(-c(\log X)^\gamma))\) for some absolute \(c,\gamma>0\). Use \(K=m\) for a single class, ignore \(p\mid m\), and apply the same large sieve with variance \(\le\sum_p\rho_p\) rather than \(\sum_p1/\rho_p\); union over the fixed \(m\) residues and both signs.
