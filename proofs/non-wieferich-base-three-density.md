@@ -3,8 +3,8 @@
 *AI-assisted proof note.* Let \(\mathcal O_3\) be the primes \(p>3\) with \(3^{p-1}\not\equiv1\bmod p^2\). Then
 \[
  \liminf_{Y\to\infty}\frac{\#\{p\le Y:p\in\mathcal O_3\}}{\pi(Y)}
-       \ \ge\ \frac{9-6\log3}{112}
-       \ =\ 0.0215029131\ldots .
+       \ \ge\ \frac{3-2\log3}{37}
+       \ =\ 0.0216966330\ldots .
  \tag{1}
 \]
 The proof is unconditional. It adapts [Bachmann's determinant method](https://arxiv.org/html/2612.09531v1) with different row and column sets. This does not improve the available bound for the union of base-2 and base-3 non-Wieferich primes, or settle Erdős #1102.
@@ -141,6 +141,15 @@ Multiply the chosen diagonal scalers over primes; this gives an integer matrix w
 \]
 All sums over fixed scaled intervals here use the prime number theorem.
 
-For the natural-density bound, take \(n_j\sim Y/[8(9/2)^j]\) for finitely many \(j\ge0\). The sum of their weights at any \(p\le Y\) is at most \(1/2+o(1)\). Indeed at most two consecutive weights overlap, and for \(1\le u\le16/9\) the sum \(w(u)+w((9/2)u)\) is \(1/3+u/8\) up to \(4/3\) and \(2/3-u/8\) thereafter, both at most \(1/2\). A single weight is at most \(1/2\). Rounding the scales does not affect these bounds asymptotically. Sum the preceding inequality over these scales and then increase their number. The sum of scale lengths is asymptotic to \(9Y/56\); bounding \(\log p\) by \(\log Y\) and using the prime number theorem gives \((9/28)\delta\), exactly (1). The same weighted inequality also gives lower reciprocal-prime density at least \(\delta/(67/36)\) by integration and partial summation.
+For the natural-density bound, start at \(n\sim Y/8\) and use the weighted inequality at the smaller scales obtained by dividing by 4 or 6, with weights \(3/4\) and \(1/4\) at each step. Use a fixed finite number of levels first. The corresponding weight functions satisfy
+\[
+    V_0(u)=w(u),\qquad
+    V_{j+1}(u)=w(u)+\tfrac34 V_j(4u)+\tfrac14 V_j(6u).
+\]
+Every \(V_j\) is bounded by \(1/2\). For \(u<1\) this follows inductively since \(w(u)=0\) and the two coefficients add to one. For \(u\ge1\) no grandchildren can contribute, so only \(w(u)+\tfrac34w(4u)+\tfrac14w(6u)\) is needed. That expression rises to \(1/2\) on \([1,4/3]\), equals \(1/2\) on \([4/3,2]\), and never exceeds \(1/2\) after \(2\). Rounding the scale lengths changes the bound by \(o(1)\) for each fixed number of levels: away from \(u=1\) the weights are continuous piecewise linear, and at a crossing of \(u=1\) the branch of the explicit upper bound on the active side still applies.
+
+At each level the weighted lengths shrink by \((3/4)/4+(1/4)/6=11/48\), so their total after increasing the level bound is asymptotic to \(48n/37=6Y/37\). Summing the weighted inequalities, bounding \(\log p\) by \(\log Y\), and applying the prime number theorem gives \((12/37)\delta\), exactly (1). The same weighted inequality also gives lower reciprocal-prime density at least \(\delta/(67/36)\) by integration and partial summation.
+
+As a check on the rational clearing and high-prime rank calculations, direct exact arithmetic tested 156 medium-scale, 102 high-scale, and 40 low-scale parameter choices, subtracting the displayed first-order correction to test the ideal high-prime Gram profile. No numerical test is needed for the proof.
 
 This density pertains only to the Fermat quotient of base 3. It does not control the exact-rank support of the remaining common Wieferich primes.
