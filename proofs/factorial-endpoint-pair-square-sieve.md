@@ -31,3 +31,16 @@ For the one-dimensional fallback, the same coefficient calculation at \(h=3\) wo
 xU'/h-U+\epsilon/c = a x^2/(ch^2).
 \]
 For \(h\ge5\) its nonzero term of degree \(h-2\) rules this out. At \(h=4\) the only possible exception is \(\epsilon/c=9/16,\ a=20c\). Then the small root in the quadratic equation \(q(P'-q)=aP\) is \(q=5cx\), so \(p=P/q=x(x^2-5/2)/5\). Since \(2x\) is odd, this would express an integer prime as an odd integer divided by \(40\), impossible. This exceptional parameter can therefore be discarded rather than counted by the square sieve.
+
+
+## Polynomially moving shifts
+
+More generally let \(f_1,f_2\in\mathbf Z[X]\) be fixed, keep a fixed lag \(h\), and count actual pairs \(p^2\mid n!+f_1(n)\), \(p^2\mid(n+h)!+f_2(n+h)\). Define
+\[
+P(s)= f_1(-1-s)\prod_{i=0}^{h-1}(s-i)-(-1)^h f_2(h-1-s).
+\]
+If \(P\) has degree \(d\ge4\), or is a squarefree cubic, then for every \(\delta>0\) the number of pairs \((p,n)\) with \(p\in[Y,2Y]\) and \(p-1-n\le Y^{5/(2d)-\delta}\) is \(o(Y/\log Y)\), except for the canonical offsets specified below. For instance equal nonzero polynomial shifts \(f_1=f_2=f\) of degree \(e\) give \(d=h+e\), so the degree hypothesis holds automatically when \(h+e\ge4\).
+
+To reduce the pair, use cross multiplication, not division by either value of the shift. With \(s=p-1-n\), the actual congruence becomes \(P(s)-pP'(s)\equiv0\bmod p^2\): reflection gives \(U-pU'\), while \(f_1(n)\) is \(f_1(-1-s)\) minus \(p\) times its derivative with respect to \(s\); the second shift expands in the same way. After orienting \(P\) to have positive leading coefficient, the same positive integers satisfy \(P(s)=pq\), \(P'(s)-q=pa\). Bounded \(s\) can be dropped: if \(P=P'=0\) at such an \(s\), it gives at most a fixed number of offsets, and the following paragraph explains how to handle these separately. For \(s\) unbounded the two-dimensional square sieve applies with \(A\ll S^{d-1}/Y\); its additive rational phase has a pole of order \(d-2\) at infinity, or a simple finite pole for a squarefree cubic. The one-dimensional fallback loses at most one positive \(a\) for which \(P'^2-4aP\) is a square polynomial: center \(P\) to suppress the degree \(d-1\) coefficient. For \(d\ge4\) the same comparison gives \(xP'/d-P=a x^2/d^2\), determining \(a\). For a centered cubic \(cx^3+v x+w\), comparison of the three highest nonleading coefficients gives \(a^2=-27cv\), again at most one. Each such \(a\) contributes \(O(S)\), negligible here since \(S=o(Y/\log Y)\).
+
+Finally, at a bounded integer offset with \(P=P'=0\), the ratio condition alone loses information. The first actual factorial condition still implies \(p\mid f_1(-1-s)(-1)^s s!-1\) by Wilson reflection. If this marker is zero, its integer coefficient forces \(s=0\) or \(1\), and \(f_1(-1-s)=(-1)^s\). Thus the stated polynomial result either excludes these canonical offsets explicitly or applies as written under the condition that neither \(s=0\) nor \(s=1\) is an admissible common root of \(P,P'\) satisfying the displayed marker. No estimate for those canonical offsets is asserted.
