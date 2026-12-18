@@ -111,3 +111,22 @@ It follows that at depth \(p^{\nu_p+E}\) the plus-shift cutoffs \(U\le C n^{E+1}
 | 5 | 960 | all indices | \(>0.10\%\) |
 
 Use \(1-C^{1/(E+1)}A_E-0.218021/5^{E-1}\) in each row. Ordinary primes have \(\nu_p=1\), so these concern the actual depths \(3,4,5,6\), respectively, at ordinary primes. The cutoffs at higher intrinsic depths do not imply an ordinary or common-Wieferich squarefree-infinitude result.
+
+### General fixed shifts at unrestricted higher lift depth
+
+The qualitative unrestricted-index result holds for every fixed nonzero rational target \(s\) multiplicatively independent of \(2\). For every fixed \(E\ge3\) there is \(C_{s,E}>0\) such that a positive lower relative proportion of prime \(n\) have no prime \(p\nmid2s\) with
+\[
+                 p^{v_p(2^d-1)+E}\mid2^n-s,
+                       \qquad p^E d\le C_{s,E}n^{E+1}.
+\]
+The congruence for rational \(s\) means the corresponding numerator congruence, with its fixed denominator a unit. This includes both ordinary and nonordinary primes at the stated depths. At an ordinary prime the assertion controls depth at least four.
+
+Here are the needed changes. For fixed \(s\), write \(|s|=2^u t^v\) with rational \(t>0\) of odd numerator and denominator and primitive valuation vector, and \(v\ge1\). The Kummer fields \(\mathbb Q(\zeta_m,2^{1/m},s^{1/m})\) have degree \(\gg_s m^2\varphi(m)\). Indeed a dependency among the two radical generators over the cyclotomic field gives a pure radical of \(2^i s^j\) in an abelian field. Multiplication by its complex conjugate gives the positive rational radical \(|2^i s^j|^{2/m}\) in an abelian field. A positive pure rational radical with irreducible degree at least three generates a nonnormal real field: writing in lowest exponent denominator, irreducibility follows from the primitive valuation vector and the binomial criterion. Thus \(m\mid4(i+uj)\) and \(m\mid4vj\), leaving at most \(16v\) dependencies modulo \(m\). The root-discriminant bound \(\log\operatorname{rd}\ll_s\log(2m)\) follows by adjoining fixed-base radicals in a tower. This proves the same split count (1).
+
+For a fixed index \(h\), simply bound its density by the complete-split density \(O_s(1/(h^2\varphi(h)))\). Its \(h^{1/(E+1)}\)-weighted sum converges. Thus the fixed-index loss tends to zero as the constant \(C_{s,E}\) tends to zero, without needing any of the explicit exact-index tests. Likewise the two-base product argument still applies to \(2,s\), since their multiplicative independence makes every nonzero relation marker nonzero. At small periods the crude sum of reduced-class densities is at most
+\[
+          \sum_{p\ge3}\frac1{p^{E-1}(p-1)}
+         \ \le\ \sum_{j\ge3}\frac1{j(j-1)}=\frac12
+         \qquad (E\ge2).
+\]
+The summable tail permits the same use of prime arithmetic progressions as before. Above the small-period range, the previous smooth and nonsmooth arguments are unchanged: they remove the full index restriction for \(E\ge4\) and give a loss tending to zero with \(C_{s,3}\) for \(E=3\). This proves the qualitative claim. For any fixed finite collection of such targets one can also impose these exclusions simultaneously by taking \(E\) sufficiently large that the sum of their small-period losses is below one, and then choosing \(C\) small.
