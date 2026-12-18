@@ -75,9 +75,9 @@ For fixed positive \(c\), the square exception can be excluded on an explicit in
 
 ## 4. Sharper conditional pointwise bounds for fixed shifts
 
-For a fixed \(c\ne0\), the character argument has no loss in the length of the interval: for every sufficiently large \(n\), \(1+n!/c\) is a square unit at every prime \(p\le n\). Indeed, outside the fixed prime factors of \(2c\) this follows from \(n!\equiv0\pmod p\); at primes dividing \(2c\) the valuation of \(n!/c\) tends to infinity. Thus all primes up to \(n\) split in \(\mathbb Q(\sqrt D)\) when \(D\ne1\). Under Dirichlet GRH, [Bach–Sorenson](https://doi.org/10.1090/S0025-5718-96-00763-6) put the first inert prime at most \((1+o(1))(\log|D|)^2\), since the absolute field discriminant is \(|D|\). It follows that \(\log|D|\ge(1-o(1))\sqrt n\), and hence every square divisor \(a^2\mid n!+c\) satisfies
+For a fixed \(c\ne0\), the character argument has no loss in the length of the interval: for every sufficiently large \(n\), \(1+n!/c\) is a square unit at every prime \(p\le n\). Indeed, outside the fixed prime factors of \(2c\) this follows from \(n!\equiv0\pmod p\); at primes dividing \(2c\) the valuation of \(n!/c\) tends to infinity. Thus all primes up to \(n\) split in \(\mathbb Q(\sqrt D)\) when \(D\ne1\). Under Dirichlet GRH, [Carneiro, Milinovich, Quesada-Herrera and Ramos, Corollary 7(i)](https://arxiv.org/html/2404.08380v2) put the first nonresidue of an order-two Dirichlet character of conductor \(q\) at most \((0.7615+o(1))(\log q)^2\). It applies here to the signed fundamental discriminant \(D\) and \(q=|D|\), including composite conductors. All primes up to \(n\) have character value \(+1\), so \(|D|\to\infty\) along nontrivial signed kernels and \(\log|D|\ge (1/\sqrt{0.7615}-o(1))\sqrt n\). Hence every square divisor \(a^2\mid n!+c\) satisfies
 \[
- a\le\sqrt{n!+c}\exp\!\bigl(-(\tfrac12-o(1))\sqrt n\bigr)
+ a\le\sqrt{n!+c}\exp\!\bigl(-(1/(2\sqrt{0.7615})-o(1))\sqrt n\bigr)
 \]
 outside \(D=1\). The unconditional bound in §3 implies \(|D|\to\infty\) on these rows, so its use in the asymptotic inert-prime estimate causes no exception.
 
