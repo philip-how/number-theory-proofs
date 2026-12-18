@@ -1,6 +1,6 @@
 # Superlogarithmic factorial divisor corridors at every fixed split rational anchor
 
-*AI-assisted proof note. This gives unconditional upper bounds for actual individual prime divisors near fixed rational anchors at split primes, and for certain simultaneous contacts at nonsplit primes. It does not prove fixed-shift squarefree infinitude.*
+*AI-assisted proof note. The earlier [resultant theorem for single split rational anchors](factorial-rational-anchor-corridors.md) already gives a polynomial-width bound there. The new scope here is the decomposition-field marker for nonsplit Frobenius orbits, weighted multiplicative relations, and the exact second digit. Section 8 extends the earlier resultant counting mechanism to these new markers and is stronger than the superlogarithmic estimates stated first. It does not prove fixed-shift squarefree infinitude.*
 
 Fix reduced 0<a/q<1 with q≥3, and nonzero rational c. Put L=log X and l=log L. For each fixed B>0, by shrinking κ=κ_{B,a,q,c}>0, the number of pairs (p,h) with prime X≤p≤2X, p≡1 mod q, integer |h|≤κ L^(3/2)/l^(3/2), and
     p divides (a(p−1)/q+h)!+c
@@ -119,3 +119,31 @@ There is a concrete obstruction even without the trace sieve. For an exactly com
 \]
 (the midpoint is counted just once), then \(p\) is simultaneously Wilson and Wieferich to bases 2 and 3. Indeed [Lehmer's congruences](https://doi.org/10.2307/1968791) give the respective harmonic residues
 \(-2q_p(2)\), \(-3q_p(3)/2\), and \(-2q_p(2)-3q_p(3)/2\). Equality of all three forces both Fermat quotients and then the Wilson quotient to vanish. This constrains a specific shared pattern, not a single square owner or the distribution of the Wilson quotient.
+
+
+## 8. A stronger resultant count for all the nondegenerate trace markers
+
+The existing [single split-anchor theorem and its resultant argument](factorial-rational-anchor-corridors.md) give a faster count than the analytic proof when the marker is available and offsets have polynomial size. The same method applies to all the trace markers above, with the smaller degree of the decomposition field at nonsplit primes, to the weighted relations, and to the following single-contact subclass.
+
+Let \(d\ge2\) be the degree of the applicable CM field: \(d=\varphi(q)\) for split primes and \(d=\varphi(q)/f\) for a Frobenius orbit of size \(f\), with the nondegeneracy assumptions above. For a fixed offset tuple \(\mathbf h\), write \(T_{\mathbf h}\) for an upper bound for the log heights of the cleared marker coefficients. Then the number of actual prime contacts in \([X,2X]\) for this tuple is
+\[
+              O\!\left(X^{1-1/d}(1+T_{\mathbf h}/\log X)\right).                 \tag{*}
+\]
+For \(f\) offsets of size at most \(H=o(X)\), this gives \(O(X^{1-1/d}(H+1)^{f+1})\) in total, since \(T_{\mathbf h}\ll(1+H)\log(2+H)\). The same bound holds for a fixed \(f\)-entry weighted relation, using the actual number of offsets specified rather than the notation \(f\) if they differ. The split single-anchor bound is the \(f=1\) result already proved in the earlier note. The orbit theorem excludes a **simultaneous** pattern, not an isolated nonsplit contact.
+
+Here is the reduction for the trace marker. In integral-basis coordinates \(x_1,\ldots,x_d\) with the first basis element 1, set \(N(x)=N_{E/\mathbb Q}(\alpha)\), monic in \(x_1\), and let \(Q_{\mathbf h}(x)\) be the cleared trace marker. Both are rational-integer polynomials. Over an algebraic closure, the irreducible factors of \(N\) are precisely its distinct embedding hyperplanes. The trace marker is nonzero on the distinguished hyperplane, by its two surviving nonproportional monomials; it is therefore nonzero on every conjugate hyperplane, since its coefficients are rational and the Galois group is transitive on those hyperplanes. Consequently
+\[
+ S(x_2,\ldots,x_d)=\operatorname{Res}_{x_1}(N,Q_{\mathbf h})
+\]
+is a nonzero polynomial of fixed degree and log-coefficient height \(O(1+T_{\mathbf h})\). For admissible coordinates \(|x_i|\ll X^{1/d}\) and \(S\ne0\), \(S\) has \(O(1+T_{\mathbf h}/\log X)\) prime divisors \(p\in[X,2X]\). Each such prime gives at most \(d\) allowed first coordinates, since \(N=0\bmod p\) is monic in that coordinate and its full integer interval is shorter than \(p\). At transverse coordinates where \(S=0\), the polynomial zero bound gives only \(O(X^{(d-2)/d})\) possibilities. One may then count all first coordinates trivially, and each nonzero norm of size \(O(X)\) contributes \(O(1)\) large primes. The zero element is not a valid balanced generator. Summing gives (*).
+
+**One nonsplit contact with a small remaining rational height.** In a nondegenerate orbit fix one fractional input \(r_0/q\), and let
+\[
+ R_p=\prod_{r\in O,\ r\ne r_0}(\Gamma_p(r/q)\bmod p)^q\in\mathbb F_p^\times .
+\]
+Use the rational residue height \(\mathrm{ht}_p(v)=\min\max(|u|,|w|)\) over nonzero integers \(u,w\), \(p\nmid w\), \(v\equiv u/w\bmod p\). If \(\mathrm{ht}_p(R_p)\le U\), enumerate \(O(U^2)\) numerators and denominators. The single contact supplies the rational tame target of the remaining gamma factor; multiplying by the enumerated quotient produces exactly the nondegenerate trace marker, now with extra log height \(O(\log(2U))\). Thus with \(|h|\le H=o(X)\) the number of pairs \((p,h)\) is at most
+\[
+  O\!\left(X^{1-1/d}(H+1)U^2
+             \left[1+\frac{(H+1)\log(H+2)+\log(2U)}{\log X}\right]\right).
+\]
+In particular \(H\le X^\alpha,\ U\le X^\beta,\ \alpha+\beta<1/(2d)\) gives a power saving for this genuine single-contact subclass. The generic pigeonhole height bound is \(O(\sqrt p)\); no estimate here forces the remaining orbit product into the smaller subclass.
