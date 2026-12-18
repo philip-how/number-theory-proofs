@@ -99,3 +99,24 @@ The logarithmic length is of the correct order for representing all principal un
 [Croot's inverse-power sum theorem](https://arxiv.org/abs/math/0403360), Theorem 2, expresses every residue as a sum of boundedly many \(x^{-r}\) with \(x\le p^{1/3}\). For each fixed \(r\), take one Prouhet block \(a+2u\) and an even common multiple \(J_r'\) of its coefficients. The generators \(V_{r,a}(J_r' x)\) therefore supply every \(r\)-th digit as a bounded product. Each generator is a signed factorial monomial with no leftover sign. This proves the \(O_e(1)\)-length signed representation, including the tame correction above, without asserting bounded positive length in the higher prime powers.
 
 The higher-digit and swap identities were tested exactly for 21,120 blocks through depth 3 in three disjoint palettes at \(p=2^{256}-2^{32}-977\); the 15 digit-coding tests matched their principal-unit targets modulo \(p^4\). This checks the modular construction and its index disjointness, not a single factorial congruence.
+
+
+## Prime squares in much shorter prescribed index windows
+
+Fix \(\varepsilon>0\). For sufficiently large primes \(p\), **every unit modulo \(p^2\)** is a product of \(O_\varepsilon(1)\) pairwise distinct factorials with all indices in
+\[
+              [\,p/2-p^{1/2+\varepsilon},\ p/2+p^{1/2+\varepsilon}\,]\cap[2,p-1].
+\]
+More generally take any interval \(I\subset[2,p-2]\) of \(N\ge p^{1/2+\varepsilon}\) consecutive integers; the indices may be restricted to \(I\), its reflection \(p-I\), and the adjacent reflection \(p-1-I\). Only the constant bound on the number of factors changes with \(\varepsilon\).
+
+For \(n\in I\), the reflected pair \(F(n)\) has sign and digit as above. Van der Corput with a shift parameter of size \(N^{1/2}p^{-1/4}(\log p)^{-1/2}\), and the same incomplete simple-pole Weil bound, gives the normalized Fourier bound
+\[
+  \frac1N\left|\sum_{n\in I}(-1)^{\eta(n+1)}e_p(aH_n)\right|
+       \ll N^{-1/4}p^{1/8}(\log p)^{1/4}
+       \le p^{-\varepsilon/4+o(1)}\qquad(a\ne0).
+\]
+The sign-only frequency still has bound \(1/N\). This is the parity-twisted version of the harmonic-sum estimate of Garaev–Luca–Shparlinski. Consequently any fixed sufficiently large \(k=k(\varepsilon)\), and also \(k-1,k-2\) after enlarging it once, gives uniform counts \((1+o(1))N^j/(2p)\) of reflected-pair tuples of length \(j\) for every sign and digit. This just uses the sup Fourier bound, summing over \(2p-1\) nontrivial characters.
+
+Tame correction uses the interval \(I\) itself as a multiplicative basis modulo \(p\). The Pólya–Vinogradov bound (or Gauss-sum completion) gives normalized nonprincipal multiplicative character sums over \(I\) of size \(O(\sqrt p\log p/N)=p^{-\varepsilon+o(1)}\). Thus for fixed sufficiently large \(l=l(\varepsilon)\), and for \(l-1,l-2\), the number of ordered interval tuples of that length with any prescribed product modulo \(p\) is \((1+o(1))N^j/(p-1)\). For each chosen \(n\in I\) use the pair \(n!(p-n)!\), whose residue is \((-1)^n n\bmod p\). The sign can be absorbed by the reflected-pair correction, so take the target \(u\bmod p\) as the product of the unsigned \(n\)'s.
+
+For distinctness it is important to use these uniform counts also **after removing two entries**, not a pointwise harmonic multiplicity bound. In either product family, fixing the one member of a linked pair determines the other when their factorial indices collide (one equation among \(n_i,n_j,p-n_i,p-1-n_i\)). There are at most \(N\) choices for the linked pair, and for each such choice the remaining \(j-2\) entries represent a specified target in \(O_\varepsilon(N^{j-2}/p)\) ways. The total \(O_\varepsilon(N^{j-1}/p)\) is \(o(N^j/p)\). A self-collision or collision with a previously used index restricts one entry to a bounded list and gives the same saving using the \(j-1\) bound. First select the distinct tame tuples. Then choose reflected pairs with the required quotient, avoiding all tame indices and internal collisions. This yields the stated distinct positive product, in the prescribed windows.
