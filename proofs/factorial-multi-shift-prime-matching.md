@@ -101,3 +101,6 @@ With just the original tame primes and all primes \(p\le N\) tracked, both squar
  BT\sum_{p>R}p^{-2}+B\sqrt{O_{\mathbf c}(N!Q(T+1))}.
 \]
 The individual moduli \(p^2\) are coprime to \(Q\) here. Taking \(T\) larger than a sufficiently large constant times both \(B^2N!Q\) and \(\exp(O(R))\) leaves a surviving parameter and has the required logarithmic size. In the covering direction the same sieve, or just its squarefree-\(A\) part, leaves the already imposed square owners intact.
+
+
+For comparison, under independent uniform choices of \(\tau_p\) over the tracked primes, an incident label at \(p\) has probability \(1/p\) of lifting. The mean number of covered labels is \(O_{\mathbf c}(N\log\log N/\log N)\). Indeed for each true label split the sum of \(1/p\) over its prime divisors \(p>N\) at \(N\log N\). The first range contributes \(O(\log\log N/\log N)\) by Mertens' theorem; the second contributes \(O(1/\log N)\) using at most \(O(N)\) distinct primes from the size of \(n!+c_i\). Thus sparse coverage is typical in the pinned tame model even though near-full coverage is attainable by an exceptional choice. This expectation is over the multipliers, not an assertion of randomness for actual factorials.
