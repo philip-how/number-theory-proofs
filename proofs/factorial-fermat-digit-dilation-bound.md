@@ -49,3 +49,14 @@ With this \(K\), \(|E|=O(p^{7/8})\).
 Finally, if the target hit count is \(m\), at least \(2m-O(p^{2/3})\) positions have at least one color. A path on \(p\) positions with \(R\) occupied positions has at least \(2R-p-1\) adjacent occupied pairs, by counting the maximal runs. Every such pair is either a same-color edge or a cross-color edge. The bounds above give \(4m-p\ll p^{7/8}\), as claimed.
 
 The same proof gives a local consequence with no new arithmetic estimates. For any physical interval \(I\) of length \(L\), count occupied positions there; its two colors have total count \(\#\{F(n)=\tau:n\in I\}+\#\{F(n)=\tau:n\in p-1-I\}\). The double-color count is \(O(L^{2/3})\), and the global edge bounds still apply. For \(L\ge p^{7/8+\varepsilon}\), at least one of \(I,p-1-I\) therefore has target density at most \(1/4+o(1)\), uniformly in position and target.
+
+## Simultaneous menus of target digits
+
+Let \(T\subset\mathbb F_p\) be nonempty and use \(F(n)\in T\) instead of \(F(n)=\tau\). Put \(s=|T+T|\), \(d=|T-T|\). A reflected double color now gives one of \(s\) values of \(H_n\), for \(O(s p^{2/3})\) exceptions. A same-color adjacent edge gives one of \(d\) values of \(q(j)\), for \(O(d p^{1/2+o(1)})\) exceptions. The product-counting proof works for each fixed value of \(q\): the two products then lie in a single coset rather than in the zero subgroup.
+
+Each cross edge gives \(q(j)=W-\sigma-H_j\) or \(q(j)=H_{j-1}-W+\sigma\) for some \(\sigma\in T+T\). Fix the two values of \(\sigma\) as well as the two signs in the intersection argument. This costs \(s^2\) in the bound for \(|aE\cap bE|\), and all gap estimates are otherwise unchanged. Choose \(K\asymp p^{1/8}s^{-3/4}\) when the expression is at least 2. The union bound now gives \(|E|\ll p^{7/8}s^{3/4}\). If this choice is unavailable, the same estimate is already trivial. Thus
+\[
+ \#\{n:F(n)\in T\}\le\frac p4+
+ O\!\left(p^{7/8}s^{3/4}+s p^{2/3}+d p^{1/2+o(1)}\right).
+\]
+The error is \(o(p)\) for arbitrary menus with \(|T|\le p^{1/12-\varepsilon}\) or an additive interval of length at most \(p^{1/6-\varepsilon}\), for any fixed \(\varepsilon>0\). In particular the assertion applies at once to the square-divisor digits of every shift in a fixed finite list. It does not require those shifts to have distinct quotient digits.
