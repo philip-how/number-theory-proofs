@@ -113,3 +113,16 @@ Indeed the simultaneous conditions \(2Bx\equiv\pm A\bmod\mathfrak q\) at every r
 Moreover \(z\equiv -A^2p^{-1}\bmod 4B^2\mathcal O_{F_t}\). Let \(r_0\) be its integer residue chosen in \(0,\ldots,4B^2-1\). Every real embedding of \(z\) lies between \(-A^2/p\) and \(4B^2-A^2/p\), because \(x^2+Dy^2=p\) and \(D\) is totally positive. For \(p>A^2>0\), every conjugate of the algebraic integer \((z-r_0)/(4B^2)\) is strictly between \(-1\) and \(1\). Its integer norm forces it to vanish, so \(x^2\) is rational. Then \(p-x^2=Dy^2\) is rational and nonzero (if \(y=0\), \(\sqrt p\in F_t\), impossible for an odd prime in this field ramified only at 2). This is a contradiction: at the unique prime above 2 of \(F_t\) the valuation of a nonzero rational is a multiple of the even degree \([F_t:\mathbb Q]\), whereas \(D\) has valuation one, making \(v(Dy^2)\) odd.
 
 For exact signed-\(1\) hits \(|A/B|=1\) at every conjugate pair, so \(p>A^2\) holds automatically. At depth \(t=3\), \(F_t=\mathbb Q\); the same residue calculation at exact signed-\(1\) would give \(4x^2=p+1\), which permits only the prime \(p=3\). Thus from depth four onward an individual pair can still hit (including the Mersenne example), but the entire collection of conjugate pairs cannot hit together.
+
+
+There is also a quantitative version when some conjugate pairs miss. Keep a common reduced absolute ratio \(|A/B|\) at all pairs being tested, with \(p>A^2\) and \(p\nmid B\). Set \(f=[F_t:\mathbb Q]\), and let \(k\) be the number of the \(f\) paired conditions that do not hit. With the same \(r_0\) as above set
+\[
+ w=\frac{x^2-(A^2+p r_0)/(4B^2)}p\in p^{-1}\mathcal O_{F_t},
+ \qquad
+ \rho=\max\left(\frac{r_0+A^2/p}{4B^2},\,1-\frac{r_0+A^2/p}{4B^2}\right)<1.
+\]
+The constant subtracted from \(x^2\) before dividing by \(p\) is an integer. At every hit place \(w\) is locally integral; at the \(k\) other places it has valuation at least \(-1\). Thus \(p^k N_{F_t/\mathbb Q}(w)\) is an integer. For \(t\ge4\), \(w\ne0\) by the same rational-\(x^2\) valuation argument, and all its archimedean conjugates have absolute value at most \(\rho\). Consequently
+\[
+                          k\ \ge\ f\,\log(1/\rho)/\log p .
+\]
+At exact signed-\(1\) anchors \(r_0=1\), \(\rho\le3/4\), and at least \(\lceil f\log(4/3)/\log p\rceil\) conjugate pairs must miss. The bound is useful for deep towers even though the individual-pair count was proved only in the quartic case.
