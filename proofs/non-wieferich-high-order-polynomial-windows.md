@@ -2,7 +2,7 @@
 
 *AI-assisted proof note. This is an unconditional overlap theorem using the recent shifted-prime upper bound, followed by an application to varying shifts. It does not exclude singleton square owners for fixed shifts.*
 
-For every fixed \(0<a<b\), and every sufficiently large \(X\), there is a dyadic bin \([T/2,T]\subseteq[X^a/2,X^b]\) with \(\gg T/\log T\) base-2 non-Wieferich primes satisfying \(\operatorname{ord}_p(2)\ge p^{0.5015}\). In fact these primes have positive \(\log p/p\) weight in **every** polynomial window. Combined with the nonlinear local sieve, this gives a fixed \(\beta>0\) such that outside \(O(X^{0.7495})\) integer parameters \(u\) in any interval of length \(X\), every exponent progression of modulus \(m\le\exp(X^\beta)\) has at least \(X^{0.2505}\) distinct ordinary square-witness primes for \(Q(u)2^j+P(u)\), under the nondegeneracy assumptions of the [rational-shift theorem](dyadic-ordinary-square-witnesses-nonlinear-families.md).
+For every fixed \(0<a<b\), and every sufficiently large \(X\), there is a dyadic bin \([T/2,T]\subseteq[X^a/2,X^b]\) with \(\gg T/\log T\) base-2 non-Wieferich primes satisfying \(\operatorname{ord}_p(2)\ge p^{0.503}\). In fact these primes have positive \(\log p/p\) weight in **every** polynomial window. Combined with the nonlinear local sieve, this gives a fixed \(\beta>0\) such that outside \(O(X^{0.7487})\) integer parameters \(u\) in any interval of length \(X\), every exponent progression of modulus \(m\le\exp(X^\beta)\) has at least \(X^{0.2513}\) distinct ordinary square-witness primes for \(Q(u)2^j+P(u)\), under the nondegeneracy assumptions of the [rational-shift theorem](dyadic-ordinary-square-witnesses-nonlinear-families.md).
 
 ## A natural-density lower bound for high orders
 
@@ -11,20 +11,24 @@ Write \(N_X(t)=\pi(X)^{-1}\#\{p\le X:P^+(p-1)>X^t\}\), \(1/2\le t\le1\). The [Go
  \frac1{\pi(X)}\sum_{\substack{p\le X\\P^+(p-1)>\sqrt X}}
  \frac{\log P^+(p-1)}{\log X}\ \ge\ \frac12-o(1).
 \]
-Indeed the total \(\sum_{p\le X}\log(p-1)\) is \((1+o(1))X\). Primes \(q\le\sqrt X\) dividing \(p-1\) account for \((1/2+o(1))X\) in its single-prime contributions, by Bombieri–Vinogradov through \(\sqrt X/(\log X)^B\) and Brun–Titchmarsh over the remaining logarithmically short band. Higher powers up to \(\sqrt X\) contribute \(O(X/\log X)\) by Brun–Titchmarsh and \(\sum_{q,k\ge2}\log q/\varphi(q^k)<\infty\) (the index \(q\) ranges over primes). Higher powers above \(\sqrt X\) contribute \(o(X)\) by the trivial count \(X/q^k\) and the elementary bound \(O(\sqrt Y\log Y)\) for the number of proper prime powers through \(Y\). A prime \(q>\sqrt X\) dividing \(p-1\) is unique.
+Indeed the total \(\sum_{p\le X}\log(p-1)\) is \((1+o(1))X\). Primes \(q\le\sqrt X\) dividing \(p-1\) account for \((1/2+o(1))X\) in its single-prime contributions, by Bombieri–Vinogradov through \(\sqrt X/(\log X)^B\) and Brun–Titchmarsh over the remaining logarithmically short band. Higher powers up to \(\sqrt X\) contribute \(O(X/\log X)\) by Brun–Titchmarsh and \(\sum_{q\text{ prime},,k\ge2}\log q/\varphi(q^k)<\infty\). Higher powers above \(\sqrt X\) contribute \(o(X)\) by the trivial count \(X/q^k\) and the elementary bound \(O(\sqrt Y\log Y)\) for the number of proper prime powers through \(Y\). A prime \(q>\sqrt X\) dividing \(p-1\) is unique.
 
-Choose a subsequence along which \(N_X(1/2)\) tends to its lower limit \(L\). The [Ding–Wang upper bound](https://arxiv.org/abs/2510.04026), Theorem 1.1, gives \(\limsup N_X(t)\le(7/2)\log(1/t)\) for \(e^{-2/7}<t<1\): their cutoff is \(p^t\), and \(X^t\ge p^t\). Below this range that expression is at least 1 and harmless. Since \(N_X(t)\le N_X(1/2)\), the weighted lower bound and integration of the monotone tails give
+For \(\theta=0.503\), the weighted contribution of primes with a factor \(X^{1/2}<q\le X^\theta\) in \(p-1\) is at most
 \[
- \tfrac12 \le \tfrac12 L+\int_{1/2}^1\min(L,(7/2)\log(1/t))\,dt
-      =\tfrac72(1-\exp(-2L/7)).
+ \int_{1/2}^{\theta}\frac{2\,dt}{1-t}+o(1)
+   =2\log\!\frac{1/2}{1-\theta}+o(1)=0.01203614\ldots+o(1)
 \]
-Dominated upper limit justifies the integral along the subsequence. Thus \(L\ge(7/2)\log(7/6)>0.5395\). This deduction uses the cited upper bound, not any conjectural distribution of \(P^+(p-1)\).
+after normalizing by \(\pi(X)\log X\). Indeed Brun–Titchmarsh bounds \(\pi(X;q,1)\) by \(2X/((q-1)\log(X/q))\); summing with the weight \(\log q\) and using prime Mertens, or fixed Riemann subintervals and the prime number theorem, yields the integral. Thus the remaining primes with \(q>X^\theta\) have total normalized weight at least \(1/2-2\log((1/2)/(1-\theta))-o(1)\).
 
-For \(\theta=0.5015\), Brun–Titchmarsh bounds the loss from \(\sqrt X<q\le X^\theta\) by a relative proportion
+Choose a subsequence along which \(N_X(\theta)\) tends to its lower limit \(L\). The [Ding–Wang upper bound](https://arxiv.org/abs/2510.04026), Theorem 1.1, gives \(\limsup N_X(t)\le(7/2)\log(1/t)\) for \(e^{-2/7}<t<1\): their cutoff is \(p^t\), and \(X^t\ge p^t\). Below this range that expression is at least 1 and harmless. Since \(N_X(t)\le N_X(\theta)\) for \(t\ge\theta\), integrating the monotone tails gives
 \[
- \frac{2}{1-\theta}\log(2\theta)+o(1)<0.0121 .
+ \frac12-2\log\!\frac{1/2}{1-\theta}
+ \le \theta L+\int_{\theta}^1\min(L,(7/2)\log(1/t))\,dt
+       =\frac72(1-\exp(-2L/7)).
 \]
-This follows by summing \(1/(q-1)\) and using prime Mertens. Hence \(N_X(\theta)>0.527+o(1)\). If \(P^+(p-1)=q>X^\theta\) does not divide \(r_p=\operatorname{ord}_p(2)\), then \(r_p<X^{1-\theta}\). There are \(o(\pi(X))\) such primes: for \(p\ge X^{1/2}\), count distinct prime factors of \(\prod_{j\le X^{1-\theta}}(2^j-1)\) using its \(O(X^{2(1-\theta)})\) logarithm, and the smaller primes have negligible count. Therefore the set \(\mathcal H=\{p:r_p\ge p^\theta\}\) has lower relative natural density \(>0.527\).
+Dominated upper limit justifies the integral along the subsequence; the transition \(\exp(-2L/7)\) is above \(\theta\). This yields \(L>0.52551\). The same calculation with \(\theta=1/2\) gives the simpler \(L\ge(7/2)\log(7/6)>0.5395\); keeping the weights before removing \(q\le X^\theta\) reaches the higher cutoff used here.
+
+If \(P^+(p-1)=q>X^\theta\) does not divide \(r_p=\operatorname{ord}_p(2)\), then \(r_p<X^{1-\theta}\). There are \(o(\pi(X))\) such primes: for \(p\ge X^{1/2}\), count distinct prime factors of \(\prod_{j\le X^{1-\theta}}(2^j-1)\) using its \(O(X^{2(1-\theta)})\) logarithm, and the smaller primes have negligible count. Therefore \(\mathcal H=\{p:r_p\ge p^\theta\}\) has lower relative natural density \(>0.52550\).
 
 ## The overlap is local on polynomial windows
 
@@ -33,10 +37,10 @@ Let \(f\ge0\) be the compactly supported scaled rank weight \(w_\alpha-o_\alpha\
  \sum_{\substack{A\le p\le B\\p\in\mathcal O}}\frac{\log p}{p}
               \ge(0.4745595-o(1))\log(B/A).
 \]
-By partial summation and the lower natural density of \(\mathcal H\), the complementary set \(\mathcal H^c\) contributes at most \((0.473+o(1))\log(B/A)+O(1)\) in the same window. Thus the intersection has \(\gg\log(B/A)\) weight. Dividing the window into dyadic bins, one has \(\gg1\) weight; the number in that bin is \(\gg T/\log T\). This argument is why the overlap is available uniformly at nearby power scales even though a natural lower density for the intersection is not being asserted.
+By partial summation and the lower natural density of \(\mathcal H\), the complementary set \(\mathcal H^c\) contributes at most \((0.47450+o(1))\log(B/A)+O(1)\) in the same window. Thus the intersection has \(\gg\log(B/A)\) weight. Dividing the window into dyadic bins, one has \(\gg1\) weight; the number in that bin is \(\gg T/\log T\). This argument is why the overlap is available uniformly at nearby power scales even though a natural lower density for the intersection is not being asserted.
 
 ## Nonlinear application with larger moduli
 
 Use a bin with \(X^{(1-\nu)/2}\le T\le\sqrt X\), taking \(\nu=10^{-5}\); disregard \(O_{P,Q}(1)\) exceptional primes for the rational function. In the [partition sieve](dyadic-ordinary-square-witnesses-uniform-progressions.md), set \(D=X^\kappa\), \(\kappa=10^{-5}\), and \(z=X^{\beta_1}\) with sufficiently small fixed \(\beta_1>0\). The mean-log discard of \(d_p=\gcd(r_p,\operatorname{lcm}(1,\ldots,\lfloor z\rfloor))>D\) is \(O((\beta_1/\kappa)T/\log T)\), so retains positive mass. The size of each subgroup is \(\gg T^\theta/D\gg T^{1/2+\epsilon_0}\) for some fixed \(\epsilon_0>0\). Use the [nonlinear coset estimate](dyadic-ordinary-square-witnesses-nonlinear-families.md) to get normalized weights at most \(O(DT^{1-\theta})\).
 
-The summed squared errors in the same tests are now \(\ll X T^{2-\theta}D^2 X^{o(1)}\). The large sieve has spacing \(\ge T^{-2}\) and constant \(O(X+T^2)=O(X)\), so this is uniform over intervals of length \(X\). Take \(\lambda=10^{-5}\), \(0<\beta<\min(\beta_1,\kappa/10)\) and threshold \(T X^{-(\kappa+\beta)/2-\lambda}\) for the square-root error. By Markov the exceptions are at most \(X^{1+3\kappa+\beta+2\lambda+o(1)}T^{-\theta}=O(X^{0.7495})\). In every progression with \(m\le\exp(X^\beta)\), the selected test errors together cost \(O(T X^{-\lambda})\). The mean high-prime-power losses and primes dividing \(m\) are \(o(T/\log T)\) by precisely the same inequalities, with \(T\) in place of the old prime bound. Thus the surviving weight is \(\gg T/\log T\), carried by \(\gg T^\theta/(D\log T)>X^{0.2505}\) distinct \(p\). The same lifting and CRT argument gives the claimed periodic square hits, with a first positive \(j\le mX\) for each. This uses genuine order information for ordinary primes, but still only gives a metric result in \(u\).
+The summed squared errors in the same tests are now \(\ll X T^{2-\theta}D^2 X^{o(1)}\). The large sieve has spacing \(\ge T^{-2}\) and constant \(O(X+T^2)=O(X)\), so this is uniform over intervals of length \(X\). Take \(\lambda=10^{-5}\), \(0<\beta<\min(\beta_1,\kappa/10)\) and threshold \(T X^{-(\kappa+\beta)/2-\lambda}\) for the square-root error. By Markov the exceptions are at most \(X^{1+3\kappa+\beta+2\lambda+o(1)}T^{-\theta}=O(X^{0.7487})\). In every progression with \(m\le\exp(X^\beta)\), the selected test errors together cost \(O(T X^{-\lambda})\). The mean high-prime-power losses and primes dividing \(m\) are \(o(T/\log T)\) by precisely the same inequalities, with \(T\) in place of the old prime bound. Thus the surviving weight is \(\gg T/\log T\), carried by \(\gg T^\theta/(D\log T)>X^{0.2513}\) distinct \(p\). The same lifting and CRT argument gives the claimed periodic square hits, with a first positive \(j\le mX\) for each. This uses genuine order information for ordinary primes, but still only gives a metric result in \(u\).
