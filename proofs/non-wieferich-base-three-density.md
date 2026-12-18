@@ -8,7 +8,7 @@
        \ =\ 0.0247287044\ldots .
  \tag{1}
 \]
-The proof is unconditional. It adapts [Bachmann's determinant method](https://arxiv.org/html/2612.09531v1) with different row and column sets. This does not improve the available bound for the union of base-2 and base-3 non-Wieferich primes, or settle Erdős #1102.
+The explicit finite calculation in Section 6 further gives a bound strictly above **2.5054%**. The proof is unconditional. It adapts [Bachmann's determinant method](https://arxiv.org/html/2612.09531v1) with different row and column sets. This does not improve the available bound for the union of base-2 and base-3 non-Wieferich primes, or settle Erdős #1102.
 
 ## 1. The rational matrix and its two boundary corrections
 
@@ -201,3 +201,66 @@ Here \(\sum_i a_i/d_i=133749/51200\). Divide by \(\log Y\) and use the prime num
 As a check on the rational clearing and high-prime rank calculations, direct exact arithmetic tested 156 medium-scale, 102 high-scale, and 40 low-scale parameter choices, subtracting the displayed first-order correction to test the ideal high-prime Gram profile. No numerical test is needed for the proof.
 
 This density pertains only to the Fermat quotient of base 3. It does not control the exact-rank support of the remaining common Wieferich primes.
+
+## 6. A sharper bound above 2.5054%
+
+Keep the determinant and \(\delta=\tfrac34-\tfrac13\log3-\tfrac49\log2\) unchanged. One can use more scales by paying only for exceedances of the unit cap. For fixed positive scale denominators \(d_i\) and nonnegative weights \(a_i\), put \(G(u)=\sum_i a_i w(d_i u)\). Allow one scale \(d_i<1\). Then the lower natural density is at least
+\[
+ \frac18\left[
+   \delta\sum_i\frac{a_i}{d_i}
+   -\int_0^8(G(u)-1)_+\,du
+   -\int_8^\infty G(u)\,du
+ \right].
+\]
+To see this, use the determinant inequality at each size \(n/d_i\), with all sizes integral and \(n\sim Y/8\), and use the prime number theorem for the two explicit piecewise-linear upper bounds on the excess. On \(u\le8\) we bound \(G\) by \(1+(G-1)_+\); on \(u>8\) we pay the whole weight. With \(n\) the largest suitable common multiple below \(Y/8\), primes up to \(8n\) are among those up to \(Y\).
+
+This exact rational certificate checks the displayed lower bound with a rational lower estimate for \(\delta\). Evaluating each piece at two interior points handles the jumps without any endpoint convention.
+
+~~~python
+from fractions import Fraction as F
+
+ds = [F(50,51), F(39,10), F(4), F(23,4), F(6), F(16), F(17),
+      F(23), F(24), F(64), F(72), F(92), F(96), F(108), F(128),
+      F(384), F(512), F(1024)]
+weights = [F(i, 100000) for i in
+           [203019, 28843, 119423, 47321, 14989, 77204, 10742,
+            58659, 74648, 5251, 13884, 49761, 123913, 1438,
+            14579, 137697, 48080, 50214]]
+
+def w(u):
+    if u < 1 or u > 8:
+        return F(0)
+    if u < F(4,3):
+        return u/2 - F(1,3)
+    if u < 2:
+        return u/4
+    return F(2,3) - u/12
+
+def G(u):
+    return sum(a*w(d*u) for a,d in zip(weights,ds))
+
+knots = sorted({F(0), F(8)} | {s/d for d in ds for s in
+                              (F(1), F(4,3), F(2), F(8))})
+penalty = tail = F(0)
+for a,b in zip(knots,knots[1:]):
+    mid = (a+b)/2
+    v, q = G(mid), G((a+mid)/2)
+    if a >= 8:
+        tail += (b-a)*v
+        continue
+    lo,hi = sorted((2*q-v-1, 3*v-2*q-1))
+    if lo >= 0:
+        penalty += (b-a)*(lo+hi)/2
+    elif hi > 0:
+        penalty += (b-a)*hi**2/(2*(hi-lo))
+
+def log_upper(x):
+    z, N = F(x-1,x+1), 32
+    return (2*sum(z**(2*k+1)/F(2*k+1) for k in range(N)) +
+            2*z**(2*N+1)/(F(2*N+1)*(1-z*z)))
+
+delta_lower = F(7573048, 10**8)
+assert F(3,4)-log_upper(3)/3-4*log_upper(2)/9 > delta_lower
+bound = (delta_lower*sum(a/d for a,d in zip(weights,ds)) - penalty - tail)/8
+assert bound > F(25054,10**6)
+~~~
