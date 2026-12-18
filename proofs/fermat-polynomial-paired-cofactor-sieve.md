@@ -42,3 +42,20 @@ In particular the two distinct colors cannot both have genuine square witnesses 
 ## Sources and comparison
 
 Use [effective Chebotarev in the form discussed by Serre](https://www.numdam.org/articles/10.1007/BF02698692/) under Dedekind GRH and the usual upper-bound Selberg sieve. The [single-color cutoff](fermat-prime-power-rank-cutoffs.md) sieves one further prime form. The [earlier paired-cofactor estimates](fermat-multicolor-residual-sieve.md) give unconditional bounds for smaller cofactor windows. The present argument obtains a second logarithmic sieve factor from a prescribed pairing while keeping the actual order condition on one of the primes.
+
+
+## More colors and cofactor ranges near the endpoint
+
+The proof also applies to a fixed number \(t\ge2\) of distinct dyadic colors with first cofactor \(k\), and a prescribed list of cofactor \((t-1)\)-tuples of polynomial height for each \(k\). For each listed tuple, all slopes \(C_i k_i\) must be distinct, since otherwise two prime factors would coincide and have different exact orders. Keep the same complete-splitting requirement on the first prime. Sieve the prime rank and the \(t-1\) additional prime forms, now of dimension \(t\). At most the divisors of the product of the slopes and all their nonzero differences have exceptional local density (in addition to finitely many small primes). That product has polynomial height for fixed \(t\). The main count summed over \(k\le K\) is therefore
+\[
+ \ll \frac{R\log(2K)}{\log R\,(\log z)^t}
+       (\log\log R)^{O_t(1)}\max_k(\text{list size at }k).
+\]
+All the relative Euler products, Selberg coefficient bounds and Chebotarev errors above go through, since the local root count is at most \(t\). In particular for \(K=R^{1/3-\eta}\) and any fixed \(\epsilon>0\), lists of length at most \((\log R)^{t-1-\epsilon}\) give a relative density-zero exceptional set. If these bounds on the list size are below one, the assertion is empty.
+
+For bounded list size one can also take
+\[
+ K=R^{1/3}\exp(-(\log R)^\tau),\qquad 1/t<\tau<1,
+ \qquad z=\exp((\log R)^\tau/10).
+\]
+The normalized Chebotarev error then sums to \(O(R\exp(-c(\log R)^\tau))\) for some \(c>0\), because the factor \(R^{1/2}K^{3/2}\) supplies the exponential saving before the \(z^{2+o(1)}\) sieve cost. The main count is \(O(R(\log R)^{-t\tau}(\log\log R)^{O_t(1)})=o(R/\log R)\). This does not allow independently varying polynomial-size cofactor lists in the other colors.
