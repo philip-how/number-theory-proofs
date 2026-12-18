@@ -44,3 +44,46 @@ uniformly in \(p>Y\). Summing over \(j<e\) gives at most \((1+O(1/\log Y))H_{e-1
 For an odd positive \(c\), a prime-square hit in \(2^n+c\) always repeats infinitely often: the prime is odd and the powers of 2 are periodic modulo its square. Thus for that \(c\), eventual squarefreeness is equivalent to squarefreeness at every exponent \(n\ge1\). If \(4\mid c\), eventual squarefreeness is impossible. If \(c=2b\) with \(b\) odd, then \(2^n+c=2(2^{n-1}+b)\) for \(n\ge2\); the inner term is odd. This makes eventual squarefreeness equivalent to the same property for \(b\).
 
 Consequently, for both sequences \(\{2^n+1\}\) and \(\{2^n-1\}\), the properties \(\overline P\) and \(\overline P_\infty\) in [van Doorn–Tao's notation](https://arxiv.org/html/2512.01087v2#S1.SS6) are equivalent, as assertions about infinitely many translates, to the existence of infinitely many positive odd \(c\) with \(2^n+c\) squarefree at every \(n\ge1\). Passing between the two sequence offsets loses at most the constants 0 and 1. If infinitely many such \(c\) exist, the theorem with arbitrary fixed \(K\) gives \(W_2(X)/\log X\to\infty\), not just an unbounded limsup. Thus even a finite liminf rules out both complementary properties for both sequences. No such upper bound for \(W_2\) is proved here, and this criterion does not settle fixed-shift squarefree infinitude.
+
+
+## Sharper capacity bounds from synchronized lifts
+
+Under the same assumptions, put \(L_-=\liminf_{Y\to\infty} W_a(Y)/\log_a Y\) and \(L_+=\limsup_{Y\to\infty} W_a(Y)/\log_a Y\). Then
+\[
+ L_-\ge\frac{K}{2\min(H_{e-1},H_K)},\qquad
+ L_+\ge\frac{6K}{\pi^2\sum_{j=1}^{e-1}j^{-2}}.
+\]
+For a single affine sequence the bounds strengthen to
+\[
+ L_-\ge\frac{e+1}{2e},\qquad
+ L_+\ge \left(\int_0^\infty\max_{1\le b<e}
+        \frac{b y e^{-b y}}{1-e^{-(b+1)y}}\,dy\right)^{-1}.
+\]
+At \(e=2\) the last quantity is \(8/\pi^2\), and the [exact compact-weight certificate](../code/eventual-squarefree-compact-weight-check.js) below improves the single-sequence lower limit to \(97532824373/125000000000>0.78\). These remain **necessary conditions** for an exceptional sequence; no general upper bound for \(W_a\) is asserted.
+
+### Constant-depth progressions
+
+Discard the same finite set of primes as in the proof above, and take the remaining primes odd. For \(p\) that occurs, let \(d=\operatorname{ord}_p(a)\), \(w=v_p(a^d-1)\). On a row with coefficient primes excluded, the tame hits have one residue class modulo \(d\). If any hit reached valuation at least \(w\), multiplying \(a^n\) by powers of \(a^d\) would attain the target to **every** depth: at any fixed modulus above \(p^w\), \(a^d\) generates the full principal-unit subgroup congruent to 1 modulo \(p^w\), by LTE. That would give a depth-\(e\) hit, contrary to having discarded all primes that do so. Hence every activated row stays at a constant depth \(b<w\), with \(1\le b\le e-1\), throughout its progression. In particular \(d\ge(b+1)\ell\), where \(\ell=\log_a p\), and its first actual hit has \(n\ge b\ell-O(1)\).
+
+For the cohort, consider the active residue classes modulo \(d\), sorted by their depths \(b_1\ge b_2\ge\dots\). At a level \(b_i\), all cyclic gaps among the first \(i\) residues are at least \(b_i\ell-O(1)\), using the same cross-row identity as above; the wraparound is realized in the next period. Thus \(b_i\ell\le d/i+O(1)\), and a full period contributes at most \(dH_K+O(K)\) to the log product in base \(a\). For a partial period of length \(R\) after the full periods, use the corresponding prefix of the **first** period after a fixed starting index. Its first hit at depth \(b_i\), and its successive gaps at that depth, are likewise at least \(b_i\ell-O(1)\) in the offset coordinate. Thus the \(i\)-th largest depth among hits in the prefix has \(b_i\ell\le R/i+O(1)\). The full-plus-partial bound is \(NH_K+O(K(N/d+1))\). The error is negligible in the comparison after discarding all primes below a large fixed threshold, since \(d\ge2\ell\). Combining with the earlier \(H_{e-1}\) bound proves the improved lower limit.
+
+### Compact weights for a single sequence
+
+Put \(B=e-1\), \(c_0=(B+1)/B\), and use \(w_0(x)=\min(c_0,1/x)\) on \(0\le x\le1\), zero beyond. With any fixed arbitrarily small \(\varepsilon>0\), discard sufficiently small primes and put \(y=(1-\varepsilon)\ell/N\). The \(m\) hits, scaled by \(N\), occur no earlier than \([b+(b+1)k]y\) for \(0\le k<m\), and \(y\le1/J_0\) for \(J_0=(b+1)m-1\). By bounding the first \(m-1\) weights by \(c_0\) and the last by \(1/(J_0y)\), the normalized contribution satisfies
+\[
+ b y\sum_{k=0}^{m-1} w_0([b+(b+1)k]y)
+ \le \frac{b(m-1)c_0+b}{J_0}\le1.
+\]
+The weighted total product log in base \(a\) is \(N^2\int_0^1 xw_0(x)\,dx+o(N^2)\); every remaining prime contributes at most \(N/(1-\varepsilon)\) and is bounded by \(M a^N+M\) for a constant \(M\). Letting \(\varepsilon\) tend to zero gives \(L_-\ge1-1/(2c_0)\).
+
+At \(e=2\), try \(w_0(x)=\sum_{j=1}^{J} v_j\,1_{[0,j/J]}(x)\), where \(v_j\ge0\). Its capacity is bounded by 1 if
+\[
+ y\sum_{j=1}^J v_j\left\lfloor\frac{j/(Jy)+1}{2}\right\rfloor\le1
+\]
+for all \(0<y\le1\). For \(y\le1/E\), the floor is bounded by its argument, so it suffices to check \(\sum_j v_j(j/J+1/E)/2\le1\). For \(y\ge1/E\), the expression increases linearly between jumps, and at each jump the inclusive weight retains the incoming value. Thus it suffices to test \(y=i/(Jk)\ge1/E\) for \(1\le i\le J\), \(k\) odd. The exact checker supplies rational weights with \(J=250\), \(E=500\), checks every listed capacity, and verifies their objective \(\sum_j v_j(j/J)^2/2=97532824373/125000000000\).
+
+### Exponential weights and the upper limit
+
+Weight row \(n\) by \(e^{-n/N}\). The combined product log in base \(a\) is \(K N^2(1+o(1))\). The finitely many discarded primes contribute \(O(N)\) by summation by parts from the cumulative \(O(N)\) bounds above. At depth \(j\), the first index and gaps are at least \(j\ell-O(1)\). For \(p\) beyond a sufficiently large fixed threshold, their weighted normalized contribution is bounded by \(N y/(e^{(j-\varepsilon)y}-1)\), \(y=\ell/N\). For one affine row instead use the constant-depth progression, yielding the envelope \(\frac{N}{1-\varepsilon}\max_{1\le b<e} f_b((1-\varepsilon)y)\) with \(f_b(y)=b y e^{-b y}/(1-e^{-(b+1)y})\).
+
+All these kernels are nonincreasing and integrable. For the last one, each \(f_b(y)=\frac b2[y/\sinh((b+1)y/2)]e^{-(b-1)y/2}\) is decreasing. If the upper limit \(L_+\) is finite, the counting bound \(W_a(a^u)\le (L_++o(1))u\) and integration by parts give a total at most \((L_++o(1))N^2\) times the integral of the kernel (with the indicated rescaling). Now let \(\varepsilon\) tend to zero. The cohort integral uses \(\int_0^\infty y/(e^{jy}-1)\,dy=\pi^2/(6j^2)\), and at \(e=2\) the single-row integral is \(\int_0^\infty y/(2\sinh y)\,dy=\sum_{k\ge0}(2k+1)^{-2}=\pi^2/8\).
