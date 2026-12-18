@@ -74,3 +74,28 @@ Here \(n\bmod p\) is the reduction of the fixed rational number \(h_1-r/q\), whe
 ## Checks of the arithmetic marker
 
 The Gross–Koblitz tame formula was checked independently via exact Jacobi-sum products. There were 1,312 split cases (denominators 3 through 36 where a prime was in range, p≤230), and 262 nonsplit cases with orbit sizes 2 or 3. The latter checks used exact arithmetic in an unramified polynomial ring modulo the requisite prime powers. If ψ is the order-q character, the product used in both cases was \(G(\psi)^q=\psi(-1)p^f\prod_{i=1}^{q-2}J(\psi^i,\psi)\), with \(f=1\) at a split prime. These checks test the tame marker and reflected indexing, not the analytic estimate.
+
+
+## 6. Multiplicative relations across distinct rational factorial anchors
+
+One need not assume that the individual factorials each hit a fixed rational target. Fix \(q\ge3\), a reduced class \(u\bmod q\), \(F=\langle u\rangle\subseteq U=(\mathbb Z/q\mathbb Z)^\times\), and a finite list of integer weights \(w_O\) on the orbits \(O\in U/F\). For \(r\in O\), set \(t(r)\equiv-r u^{-1}\pmod q\), \(1\le t(r)<q\), and put \(n_r=\lfloor t(r)p/q\rfloor+h_r\). Consider the one relation
+\[
+              \prod_O\prod_{r\in O} (n_r!)^{w_O}\equiv c\pmod p
+\]
+for fixed nonzero rational \(c\), with each \(h_r\) independently allowed in the superlogarithmic window. Negative weights are allowed as all these factorials are units. Define
+\[
+ M(v)=\sum_O w_O\sum_{r\in O}\big(\langle vr\rangle-q/2\big)\qquad(v\in U/F).
+\]
+If \(M\) is not identically zero, the relation has the same \(O_B(X/(\log X)^B)\) and strict subcritical bounds as above. The constants may depend on the weights and the rational target.
+
+In fact, form the product of the algebraic \(\beta\)'s of Section 4 with powers \(w_O\), one per orbit. Its local valuation vector indexed by \(v\) is \(M(v)-M(1)\); its archimedean modulus at each embedding is \(p^{-M(1)}\). These statements remain true for negative weights. The function \(M\) is odd under multiplication by \(-1\), so it is constant only if zero. If it is nonzero the trace argument applies with the same fixed field: after multiplication by a sufficiently large fixed power of the complementary embedding product, the two surviving monomials on the distinguished norm hyperplane are distinct. This is true also if the sum of their valuation differences is zero. The single factorial-product relation supplies the tame rational target of the normalized gamma product, just by multiplying the short transfers with the stated weights and raising to the power \(q\). Its heights are \(O_{q,c,\mathbf w}(\sum_r(1+|h_r|\log(2+|h_r|)))\) on the logarithmic scale. The discrepancy argument is otherwise unchanged. If \(M=0\), the residual exact rational-root constraint of Section 5 applies instead.
+
+There is an explicit criterion for nondegeneracy. Regard the weights as a function \(w(r)=w_{rF}\) on \(U\). For any multiplicative character \(\chi\) of \(U\), character orthogonality diagonalizes the centered residue kernel:
+\[
+ \sum_{v\in U}M(v)\overline{\chi(v)}
+ =\left(\sum_{x\in U}(\langle x\rangle-q/2)\overline{\chi(x)}\right)
+   \left(\sum_{r\in U}w(r)\chi(r)\right).
+\]
+Only odd characters trivial on \(F\) can matter. For odd \(\chi\) the first factor is \(-q L(0,\bar\chi)\), from Hurwitz's value formula. For odd primitive characters this is nonzero by the [Dirichlet functional equation](https://dlmf.nist.gov/25.15) and nonvanishing at 1. For a character induced from conductor \(q_0\), it vanishes precisely if one of the omitted Euler factors at primes \(\ell\mid q,\ell\nmid q_0\) vanishes, that is, if the inducing character takes value 1 at such an \(\ell\). This is a criterion for the marker, not an assertion that the remaining rational identities give genuine hits.
+
+In particular, for prime \(q\) the only degenerate weight vectors on \(U/F\) satisfy \(w_O=w_{-O}\). This is the centered, orbit-invariant form of the prime-modulus residue-matrix kernel (compare [Bueno et al., §3](https://doi.org/10.2140/involve.2016.9.265)). If \(-1\notin F\), take just one orbit from each complementary pair. Then every nonzero fixed weight list on those representatives gives an actual exclusion. In the split case this means, for example, that factorials at distinct fractions on the lower half of a prime-denominator grid have no bounded-exponent multiplicative relation with any fixed rational target, uniformly across their independent nearby offsets, outside the stated exceptional primes. It does not give multiplicative independence for all weights at one fixed prime.
