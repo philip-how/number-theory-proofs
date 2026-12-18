@@ -48,3 +48,27 @@ Let \(m(c)\) count all primes in the interval for which \(c\) matches any one of
 For \(m(c)<T\), the multiplicity is at most \(\binom TK=\exp(O(K))=X^{o(1)}\). Hence there are at least \(X^{1-\lambda(e-1/e)-o(1)}\) distinct shifts, as claimed.
 
 This extends the [earlier fixed-number count](factorial-residues-prime-power-girth.md#a-count-of-squarefree-shifts-with-several-late-witnesses). The factorial image input is unchanged. The new part is that the number of **distinct exact-depth witnesses grows**, and the counting argument remains uniform at that scale without discarding the distinct-row requirement. None of the counted primes is forced to recur as the shift changes.
+
+
+## A common shift for several factorial sequences
+
+One can prescribe finitely many types \((b_i,e_i)\), with distinct fixed integers \(b_i\) and depths \(e_i\ge2\). Suppose \(B=\{b_i\}\) is squarefree-admissible: for every prime \(\ell\), the classes \(-b_i\bmod\ell^2\) do not fill the residue space. Choose positive \(\lambda_i\) with
+\[
+ \sum_i(e_i+1)\lambda_i\le 3/4 .
+\]
+Then at least
+\[
+ X^{\,1-\sum_i\lambda_i(e_i-1/e_i)-o(1)}
+\]
+integers \(c\in[X,2X]\) have **all** \(c+b_i\) squarefree, and for every \(i\) the sequence \(n!+c+b_i\) has at least \(\lfloor\lambda_i\log X/\log\log X\rfloor\) distinct late witness rows at exact depth \(e_i\). All selected rows and primes can be made distinct across the types as well. For example, take \(B=\{-1,0,1\}\), ask for witnesses at \(b=\pm1\) with \(e=2\), and use \(\lambda=1/8\) for each of those two types. At least \(X^{5/8-o(1)}\) common positive translates then have **all three** shifts \(c-1,c,c+1\) squarefree and at least \(\lfloor\log X/(8\log\log X)\rfloor\) late exact-square witnesses on **each** signed factorial sequence. A member of \(B\) need not have any witness condition.
+
+For the proof, use a separate prime band \([N_i,2N_i]\) for each type, with \(N_i=C_i(\log X)^{(e_i+1)/e_i}\). The positive constants \(C_i\) are spaced so that even the row ranges \([N_i/2,2N_i]\) are disjoint when the depth is the same. Different depths already give disjoint ranges for sufficiently large \(X\). At a prime \(p\) in band \(i\), discard any representative row with \(n!\equiv b_j-b_i\bmod p\) for some \(b_j\in B\); such a row would make \(c+b_j\) a nonunit in the assigned class. The [averaged bound for factorial fibres](factorial-residue-fibre-average.md) gives maximal tame fibre at most \(N_i^{5/8}\) for all but \(o(N_i/\log N_i)\) primes in the band. The discarded rows at a good prime are \(o(R_i)\), because \(R_i\asymp (N_i/\log N_i)^{e_i/(e_i+1)}\). Thus the greedy distinct-row count is unchanged up to constants.
+
+Choose a fixed large \(Z\) and a feasible class of \(c\) modulo \(\prod_{\ell\le Z}\ell^2\). This fixes \(v_\ell(c+b_j)\) to 0 or 1 for every small prime and every \(j\). The assignment and this initial class specify a class modulo \(Q\), with \(\log Q\le(3/4+o(1))\log X\) and polylogarithmic complete prime-power factors. For each \(j\), let \(d_j\) be the fixed product of small primes dividing \(c+b_j\). In the assignment class, \(w_j=(c+b_j)/d_j\) occupies a **reduced** class modulo \(Q/d_j\). Indeed the chosen small-prime digits force exact valuations, and the discarded rows ensure all the newly assigned primes are units for \(c+b_j\). The interval for \(w_j\) has length \(X/d_j+O(1)\). Mangerel's asymptotic applies at this scale and gives the squarefree proportion
+\[
+ \prod_{\ell\nmid Q/d_j}(1-\ell^{-2})+o(1)
+ = 1-O\!\left(\sum_{\ell>Z}\ell^{-2}\right)+o(1)
+\]
+within the assignment class. Since \(w_j\) is coprime to \(d_j\), this is the proportion for \(c+b_j\) itself. For fixed sufficiently large \(Z\), a union bound over \(j\) leaves a positive proportion valid for all the shifts. Subtract the exceptional lifts to \(e_i+1\) as before; the total cost relative to \(X/Q\) is \(O(\sum_i K_i/N_i)+o(1)\).
+
+Finally the first moment is the product over the bands of the previous lower moment factors, with a single initial factor \(X\). For each band separately, eliminate shifts with \(m_i(c)\ge T_i=\lceil(1+\delta)K_i\rceil\) by the higher moment in **that** band and the original moment in all other bands. A common sufficiently small \(\delta>0\) leaves the upper-count CRT moduli below \(X\). Each exceptional upper moment gains \(X^{-\delta\lambda_i(e_i-1/e_i)+o(1)}\) against the lower moment, and there are finitely many bands. The remaining multiplicity is \(X^{o(1)}\), proving the count. All translates in this result move with \(X\); no fixed translate is certified to recur.
