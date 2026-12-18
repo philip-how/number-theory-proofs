@@ -38,3 +38,10 @@ Every prime divisor \(q\) of \(M_i\) has full order \(2^{s_i+1}M_{i-1}\), not ju
 Any prime dividing \(M_i\) determines the entire starting prime and history: its order gives the last color and previous odd integer; take any prime factor of that integer and repeat. The start is distinguishable from every intermediate value, since its single prime has odd order and no intermediate value has an odd-order prime divisor. Thus the terminal integers from distinct histories, even of unequal lengths, have pairwise disjoint prime support.
 
 For an outer color \(s\ne s_k\) with \(F_s\) squarefree, the actual unnormalized test value \(2^{2^s M_k}+1\) has no ordinary square divisor. An ordinary square prime would have to divide \(M_k\) by the lifting formula, contrary to its outer order valuation \(s+1\). The seed primes retain valuation one for the same reason. Every remaining square witness \(p\) is Wieferich of exact order \(2^{s+1}d\) with \(d>1\) dividing \(M_k\); any prime factor of \(d\) recovers the whole history. For fixed \(s\), a single prime cannot witness failure on any two distinct histories. Consequently eventual nonsquarefreeness would require a different actual Wieferich witness in every sufficiently large such row, with arbitrarily long recoverable exact-order histories. This enlarges the simultaneous structural constraint, not the known best lower bound on the Wieferich count as a function of prime height. It does not by itself rule out the requisite witnesses.
+
+For a concrete depth-two example take \(r=7\), \(s_1=0\), \(s_2=1\). Then \(M_1=43\) and
+\[
+ M_2=\Phi_{172}(2)=(2^{86}+1)/5
+     =173\cdot101653\cdot500177\cdot1759217765581 .
+\]
+Each displayed prime has order \(172\): its \(86\)-th power of 2 is \(-1\) and its fourth power of 2 is \(16\ne1\) modulo the prime. The outer choice \(s=0\) shows that any square witness of \(2^{M_2}+1\) must be Wieferich with odd order part divisible by at least one of these four primes. The example illustrates the restriction rather than claiming squarefreeness.
