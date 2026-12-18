@@ -62,3 +62,30 @@ for all sufficiently large \(n\). To see this put \(X=2^n\), \(P(n)=P(0)+nm\), a
                     A X^r+B + A k X^r\Phi_q(X)H_q(X).
 \]
 For each of the finitely many \(r\), first divide \(A X^r+B\) by \(\Phi_q(X)\) as a monic polynomial. A nonzero remainder has absolute value strictly between zero and \(\Phi_q(X)\) at large \(X\), so already fails the first divisibility. In the zero-remainder cases, a primitive qth root raised to \(r\) must be rational and so equal \(1\) or \(-1\). If \(r=0\), \(B=-A\), and the quotient modulo \(\Phi_q\) is \(A k H_q\), nonzero in the polynomial quotient as \(X^q-1\) is separable. If \(q\) is even and \(r=q/2\), \(B=A\). Put \(L_q=(X^{q/2}+1)/\Phi_q\). In the polynomial quotient \(X^r=-1\) and \(H_q=(X^r-1)L_q=-2L_q\), so the relevant quotient becomes \(A(2k+1)L_q\), again nonzero because \(X^r+1\) is separable. In either case the evaluated remainder is nonzero for all large \(X\) and has absolute value \(O_{A,q}((k+1)X^{\varphi(q)-1})<\Phi_q(X)\); the polynomial-size bound on \(k\) gives the strict inequality. This excludes a square of the **whole** cyclotomic selector, not a squared individual prime factor of it.
+
+
+## 5. Uniform density-zero bound for bounded-degree selectors of growing height
+
+Here use the [independently checked Dedekind ERH theorem](https://math.mit.edu/~drew/erh/) for uniform prime counting. Fix the target \(Aa^{P(n)}+B\) of the preceding section, a progression modulus \(M\), an integer \(D\ge1\), and \(0<\delta<1\). Let \(L_2=\log\log X\), \(L_3=\log\log\log X\). For each \(X\), a different integer polynomial selector \(Q_X(n)\) of degree in \([1,D]\) may be chosen, with coefficient height at most
+\[
+                             H=\exp(\exp(L_2^\delta/10)).
+\]
+One polynomial is used on the entire block \([X,2X]\). Uniformly over these choices, when $P$ is affine the relative success proportion on the progression is
+\[
+            O\!\left(L_2^{-(1-\delta)/D}+L_2^{-\delta}L_3\right).
+\]
+The same bound holds on prime rows in a reduced progression, excluding the monomial case \(Q_X(n)=K n^j\) if \(Aa^{P(1)}+B=0\). If this latter expression is nonzero, the monomial case has no large prime successes. In particular, using \(\delta=1/(D+1)\) gives a uniform bound \(O(L_2^{-1/(D+1)}L_3)\).
+
+Choose \(Z=\exp(L_2^\delta)\) and \(T=(\log X)/100\). A nonconstant irreducible factor \(f\) of \(Q_X\) over \(\mathbb Q\) can be taken primitive of height \(H^{O_D(1)}\), by the standard factor bound from Mahler measure (or expanding factors in terms of the at most \(D\) bounded complex roots). On prime rows choose \(f\ne n\) unless in the separately treated monomial case. Its splitting field has degree at most \(D!\) and logarithmic discriminant \(O_D(\log(2H))\): multiply each root by the leading coefficient to make it integral, then adjoin the at most \(D\) roots successively, using the discriminant of their fixed-degree monic polynomial to bound each relative discriminant. Its Galois action on the roots is transitive, so the mean number of fixed roots is 1 by orbit counting; the density \(\theta_f\) of elements with at least one fixed root is therefore at least \(1/\deg f\ge1/D\).
+
+Uniform Chebotarev in bounded degree under the checked hypothesis (the [smoothed cyclic explicit formula argument for the ordinary support theorem](dyadic-every-fixed-shift-recurring-squares.md) also gives the unsmoothed bound with additional fixed log powers) gives, by partial summation,
+\[
+ \sum_{\substack{Z<p\le T\\f\text{ has a usable root mod }p}}\frac1p
+ \ \ge\ \theta_f\log(\log T/\log Z)-o(1)
+ \ \ge\ \frac{1-\delta}{D}\log L_2-O(1).
+\]
+Indeed the square-root error times any fixed powers of logarithms of the prime cutoff and the discriminant is harmless here in the usual Chebotarev bound, which is linear in \(\log|\mathrm{disc}|\) in bounded degree, with fixed extra powers of \(\log p\). At the lower endpoint we have \(\log(2H)=O(Z^{1/10})\); the partial-summation error for the bound \(O_D(\sqrt y(\log(2H)+\log y)\log^{O_D(1)} y)\) is \(o(1)\). Excluding primes dividing the leading coefficient, discriminant, and the nonzero constant term in the prime-row case costs \(O_D(\log(2H)/Z)=o(1)\). For good primes, the Frobenius fixed-root condition is exactly the residue root condition. Select one such root at each usable prime.
+
+The total CRT modulus is at most \(M\prod_{p\le T}p\le X^{1/10}\) for large \(X\), by the prime number theorem. Thus the integer avoidance count equals its periodic main proportion up to \(O(X^{-9/10})\) in relative measure. On prime rows the same holds with a power-small error by summing the checked Dirichlet GRH prime-counting error \(O(\sqrt X\log^{O(1)}X)\) over at most \(X^{1/10}\) reduced classes. In both cases the avoidance proportion is \(O(L_2^{-(1-\delta)/D})\).
+
+For the simultaneous contact term, use the root-count estimate of Section 4 with a fixed exponent loss small enough that the probability bound is \(O_{A,a,B,P,M}(1/(p(\log p)^\nu))\) for some \(\nu>0\). On \([X,2X]\) the finite sieve can be counted with power-small total error: each modulus is at most \(M p d_p\ll_M(\log X)^2\), with at most \(d_p\) selected classes, and the same elementary or prime progression count applies. This proves a uniform bound \(O(L_2^{-\delta\nu})\) for polynomial exponent samples. For affine \(P(n)=an+b\) the stronger individual bound is \(O_{a,M}(1/(p d_p))\) on integers and \(O_{a,M}(1/(p\varphi(d_p)))\) on primes, since a linear congruence has at most \(\gcd(a,d_p)\le a\) roots. In that affine case partial summation gives \(O((1+\log\log Z)/\log Z)=O(L_2^{-\delta}L_3)\), as in the displayed bound. For nonlinear \(P\) use the weaker exponent \(\delta\nu\) in its place.
