@@ -59,3 +59,25 @@ For fixed \(E\ge2\), the same method controls actual \(p^{E+1}\mid2^n-s\) on pri
 The respective lower proportions are at least \(1-0.208-0.368C^{1/(E+1)}\) and \(1-0.177-0.386C^{1/(E+1)}\) when positive. The lifted-period class is unique modulo \(p^E d\) by ordinariness. The small-period loss is still upper bounded by the square loss; multiplicities at \(U>\sqrt X\) again sum to \(o(X/\log X)\), since \(p>X^{1/(2(E+1))}\) there. For a fixed index the prime upper limit is \((Ch)^{1/(E+1)}X+O(1)\), so the previous \(\sqrt h\)-weighted density sum is still an upper bound. The equal-order argument is unchanged, using \(d\le U^{1/(E+1)}\).
 
 In the tail \(h\gg_C(P/X)^{E+1}\). Above \(P=X^{1+1/(3E)+\delta}\), for sufficiently small fixed \(\delta>0\), use the rank cutoff \(d\ll X^{E+1}/P^E\). Below it choose \(Z=\max(H^{1/2},c_C(P/X)^{0.6})\), and sum (1) with the same greedy maximum \(O(P^\beta+Z^2)\). The main term still sums to \(O(X/(H^{1/6}\log X))\). The prime-factor error has a power saving by the bound on \(\beta\); the other error has a power saving because \(P^{1/2}Z^2\) at \(\delta=0\) is at most \(O_H(X^{1/2+1.7/(3E)})\), which is \(o(X)\) by a power for \(E\ge2\). No boundary dyad argument is needed at these depths. This statement is only for ordinary primes, not for all depths at a common-Wieferich prime.
+
+## Removing the index restriction at higher lift depth
+
+For a prime \(p\nmid6\) now put \(\nu_p=v_p(2^d-1)\), including the case \(\nu_p>1\). For \(E\ge1\), the actual congruence
+\[
+                           p^{\nu_p+E}\mid2^n-s
+\]
+has an empty solution set or one class modulo \(U=p^E d\), by LTE. The tame tests and all upper bounds above on candidates and multiplicities apply unchanged. The low-period upper bounds from the ordinary square proof can still be used here. Indeed for \(p\le2^{21}\) the only base-2 Wieferich primes are \(1093,3511\), and neither has \(s^{p-1}\equiv1\bmod p^2\), by the [exact census](plus-three-early-square-census.md). Thus no nonordinary prime in that finite portion can hit the designated depth. Beyond the finite portion, the reciprocal-totient bounds use the class modulo \(p^E d\), not ordinariness. The reduced-class local loss for \(E\ge2\) is even smaller by a factor at most \(5^{1-E}\) if one uses the sum of the individual losses before correcting their overlap. For just positive proportions at \(E\ge3\), the crude summable bound \(\sum_{p\ge5}1/(p^{E-1}(p-1))<0.04\) already suffices.
+
+For every fixed \(E\ge4\), the smooth-index assumption can now be removed altogether. The stated lower proportions for \(U\le Cn^{E+1}\) remain valid. For if \(h\) has a prime divisor exceeding \(p^\beta\), then on a dyad \(p\asymp P\),
+\[
+                       d\ll\min(CX^{E+1}/P^E,\ P^{1-\beta}).
+\]
+The elementary two-base count gives the \(3/2\) power of this minimum divided by \(\log P\). Its maximum in \(P\) has power of \(X\) equal to
+\[
+          \frac{3(E+1)(1-\beta)}{2(E+1-\beta)}.
+\]
+This is strictly below one whenever \(\beta>(E+1)/(3E+1)\). There is a choice of such \(\beta\) still below the smooth threshold \((3E-1)/(2(3E+1))\) precisely when \(E>3\). Thus the entire nonsmooth tail costs \(o(X/\log X)\) in the stated range, and the smooth proof covers the rest.
+
+At \(E=3\) one can still remove the restriction for a sufficiently small fixed \(C>0\). Use the boundary \(\beta=2/5\), and put \(P_0=C^{1/4}X^{10/9}\). In the smooth branch up to \(P_0\), if a prime factor of \(h\) already reaches \(Z\), sum (1) over actual primes up to \(O(P^{2/5})\) rather than over all integers. The resulting error sums geometrically to \(O(P_0^{9/10}/\log X)=O(C^{9/40}X/\log X)\). If all factors are smaller than \(Z\), the greedy composite bound \(Z^2\) still gives a power saving. Above \(P_0\), the bound using \(CX^4/P^3\) gives total \(O(C^{3/8}X/\log X)\). In the nonsmooth branch balance \(P^{3/5}\) and \(CX^4/P^3\); the total is \(O(C^{1/4}X/\log X)\). All three constants tend to zero with \(C\). The fixed-index loss again costs \(O(C^{1/4})\), and the local loss is bounded strictly away from one, so a positive lower proportion of prime rows survives. This establishes an unrestricted-index result for ordinary fourth powers, and for the corresponding higher lift at a Wieferich prime; it makes no assertion about common-Wieferich squares below the intrinsic lift depth.
+
+In the earlier smooth restriction for any \(E\ge2\), the endpoint \(\beta=(3E-1)/(2(3E+1))\) is allowed with \(P^+(h)\le p^\beta/(\log p)^v\) for any \(v>0\). Here take the terminal rank cutoff \(X^\alpha(\log X)^b\), \(\alpha=1+1/(3E)\), \(0<b<\alpha v\). The prime-divisor errors gain the extra prime-count / logarithm factor; their total is \(O(X(\log X)^{b/\alpha-1-v})=o(X/\log X)\), while the \(Z^2\) errors still save a power. This extension is relevant at depth three, where unrestricted indices remain untreated.
