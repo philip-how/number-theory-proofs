@@ -86,3 +86,14 @@ With the [independently checked Dedekind ERH](https://math.mit.edu/~drew/erh/), 
                   m_s\gg\frac{\log N}{(\log\log N)^2}
 \]
 at every color, for absolute positive constants. For example at scale \(R\) take \(S=\lfloor (\log_2 R)/10\rfloor\), where \(\log_2 R\) in this formula denotes logarithm to base two, and include \(0\le s\le S\). Use the Galois fields \(\mathbb Q(\zeta_{27\cdot2^{s+3}},2^{1/4},2^{1/3})\), of degree \(O(2^s)\) and log absolute discriminant \(O(2^s(s+1))\) by the cyclotomic and binomial discriminant bounds. A chosen eligible conjugacy class has size bounded absolutely and relative density \(\gg2^{-s}\). The [effective Chebotarev theorem of Lagarias–Odlyzko](https://aareyanmanzoor.github.io/assets/articles/lagarias-odlyzko-dyslexic.pdf), under Dedekind ERH, gives \(\gg R/(2^s\log R)\) probes uniformly: its square-root error is at most \(O(\sqrt R\, 2^s(\log R)^2)\), which is smaller than the smallest main term throughout this range. The rank multiplicity bound then allows a common choice of \(m\asymp 2^{-S}\sqrt{R/\log R}\) at every color. In the joint guard for \(T\), each old logarithmic factor is \(O(R)\) since \(2^s u=O(p)\); thus the same polynomial-size guard works. Linnik and the inserted probes give \(\log N\asymp (S+1)m\log R\) and \(\log\log N\asymp\log R\), proving both assertions. This uniform extension is distinct from the unconditional finite-color version.
+
+There is also an **unconditional growing-color range**: for infinitely many \(N\) the splitting holds simultaneously for all \(0\le s\le c\log\log\log N\), with
+\[
+           m_s\gg \frac{\log N}{\log\log N\,\log\log\log N}.
+\]
+Indeed take \(S=\lfloor a\log(\log R)/\log 2\rfloor\) for an absolute \(a>0\) sufficiently small, with the same fields. The unconditional error of [Lagarias–Odlyzko, Theorem 1.3](https://aareyanmanzoor.github.io/assets/articles/lagarias-odlyzko-dyslexic.pdf) applies, because \(n_F(\log|\Delta_F|)^2=O(2^{3s}(s+1)^2)=o(\log R)\). Its nonexceptional error \(R\exp(-c'\sqrt{\log R/n_F})\) is smaller than \(R/(2^s\log R)\). The exceptional term, if present, is also smaller than this main term: the normal-field Stark bound in their Theorem 1.4 gives
+\[
+ 1-\beta_0\gg
+     \min\big((\log|\Delta_F|)^{-1},|\Delta_F|^{-1/n_F}\big),
+\]
+and both reciprocals exceed a fixed negative power of \(\log R\) with exponent less than \(1\) when \(a\) is sufficiently small, by the degree and root-discriminant bounds above. Thus \(R^{\beta_0}/R\) is exponentially small in a positive power of \(\log R\). Having the same uniform prime lower bound, choose the same \(m\) and run the identical lattice and CRT construction. Now \(S\asymp\log\log\log N\) and \(\log N\asymp (S+1)m\log\log N\), which gives the assertion.
