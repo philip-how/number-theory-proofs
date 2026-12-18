@@ -127,3 +127,23 @@ For example, let \(p\mid 2^r+c\) be as in the previous corollary and suppose \(p
       +\left(\frac{\log B}{r}\right)^{1/3}\right).
 \]
 Indeed \(N\asymp_c r\) and the auxiliary rational height is comparable to \(\log p\); square the two-term bound and absorb the cross term. Thus a small log radical for the main factor of a neighbor is useful even if its remaining cofactor has a much larger log radical. If \(\log B\le\varepsilon\log p\), this implies the sharper relative-tail form \(\log p\ll_c r(\log_3(r/s_A)/\log_2(r/s_A)+\sqrt{\varepsilon})\), by absorbing the cube-root term when \(\log p/r\) exceeds a sufficiently large multiple of \(\sqrt{\varepsilon}\). This is a restriction on actual \(p\) with such factorizations, not an existence assertion for appropriately factored neighbors.
+
+### Reduced face and a sharper two-scale tail bound
+
+The selected face can be used directly over the rationals. Let \(i_0\) be its least exponent of \(w\). Equality of the rational weights gives \(B_0\mid i-i_0\) for every exponent \(i\) on the face, since \((A_0,B_0)=1\). Thus \(P(w)=w^{i_0}Q_0(w^{B_0})\) for a nonzero integer polynomial \(Q_0\) of degree at most \(I/B_0\) with coefficient log height at most \(T\). Since \(|\log|w|_\ell|\le 2T/B_0\), it has
+\[
+ |Q_0(W)|_\ell\le\exp(O(IT)-V_\ell/B_0).
+\]
+The retained-place threshold rules out constant \(Q_0\). This also provides a direct replacement for the resultant in the proof above.
+
+In the second step use \(D=\deg Q_0\le I/B_0\) and preserve \(\Delta\gg m/(B_0 R)\). The ratio of the omitted logarithmic cost to \(\Delta\) is at most a constant times
+\[
+ \frac{(I/B_0)^2\,J\eta\,B_0R}{m}
+   \ll \frac{R^2\eta}{g},
+\]
+using \(IJ\asymp R\) and \(I\asymp m/g\). The condition \(R^2\eta\ll g\) also absorbs the first-grid loss: its ratio to \(Rg\) is \(O((I+J)\eta/g)\). Taking a sufficiently small constant in these inequalities, the same threshold and mass arguments prove the additional estimate
+\[
+ g\ll \sqrt{nm\,\frac{\log_3 E_{\mathcal S}}{\log_2 E_{\mathcal S}}}
+       + \bigl(\eta(nm)^2\bigr)^{1/5}.
+\]
+It gives a \(1/5\) relative tail exponent for comparable heights. One may use the smaller of the two tail bounds for unequal heights.
