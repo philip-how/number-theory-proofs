@@ -44,3 +44,14 @@ Consequently, with the [checked Dedekind ERH input](https://math.mit.edu/~drew/e
  \ll \frac{P}{Q\varphi(Q)}+\sqrt P\log(2Q).
 \]
 Apply a nonnegative smooth majorant on the dyad to the prime-ideal explicit formula, and divide the prime-ideal main term and error by \([K:\mathbb Q]\); a split prime has exactly that many prime ideals of its norm. This is effective for separated scales, but the square-root error swamps the desired \(Q^{-1}\) thinning relative to \(p\equiv1\bmod Q\) near the comparable scales. It says nothing about a singleton owner with no such neighboring witness or no rank link.
+
+
+### An unconditional near-scale gap exclusion
+
+Fix an ordinary \(q\ge5\), take \(2q\le P<q^2\), and consider \(p\le P\) with \(q\mid d_p\). Then \(q\parallel p-1\), so a character \(\chi\) of order \(q\) modulo \(p\) has \(\chi(2)\ne1\). For each such \(p\), the labeled-line condition from a square owner \(q\) at \(n+h\) and a tame hit \(p\) at \(n\) determines exactly one possible \(h\bmod q\):
+\[
+                         h=\lambda_{q,1}-\log_{\chi(2)}\chi(-3)\pmod q.
+\]
+The answer does not depend on which generator character of order \(q\) was used. By Brun–Titchmarsh the number of candidate \(p\)'s is \(O(P/((q-1)\log(P/q)))\), so at most that many distinct gap classes can arise for any \(n\). For \(P=q^{2-\eta}\), \(0<\eta<1\) fixed, this yields \(O_\eta(q^{1-\eta}/\log q)\) potentially allowed gap classes, with all others excluded unconditionally. This does not exclude a specified small gap, which can be among the exceptions.
+
+The need for a *labeled* prime above \(p\) cannot be removed by multiplying its \(q\)-th power residue symbols over all primes above a rational \(p\) split in \(\mathbb Q(\zeta_q)\). For rational input \(b\), these symbols are the conjugates of one \(\xi\in\mu_q\); their product is \(\xi^{\sum_{r=1}^{q-1}r}=1\) whether \(\xi=1\) or not. Rational norms of these symbols therefore cannot detect the line label.
