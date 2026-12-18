@@ -1,8 +1,8 @@
-# An explicit 33.57002% lower density of non-Wieferich primes
+# An explicit 33.57575% lower density of non-Wieferich primes
 
 *AI-assisted proof note. This improves the density for base 2, not the classification of squared factors at an exact order rank.*
 
-The [rank-one fourth-digit calculation](non-wieferich-density-fourth-digit.md) extends from its original main strip to four separate bands with 17 qualified affine cells. The total additional fourth-digit saving is \(263583/123318272\) in the normalized determinant height. Reproducible [exact rational arithmetic](../code/wieferich-fourth-digit-scan.js) checks the local profile identities and integrates the area. Here we give the general calculation using the notation of the [third-digit proof](non-wieferich-density-general-third-digit.md).
+The [rank-one fourth-digit calculation](non-wieferich-density-fourth-digit.md) extends from its original main strip to seven bands. The total fourth-digit saving is \(1066003522061/470516151705600\) in the normalized determinant height. The part of that area below \(p/n=1/8\) also improves the preceding third-digit bound. The lower relative prime-harmonic density exceeds \(47.43727\%\). Reproducible [exact rational arithmetic](../code/wieferich-fourth-digit-scan.js) checks the local profile identities and integrates the area. Here we give the general calculation using the notation of the [third-digit proof](non-wieferich-density-general-third-digit.md).
 
 ## Profile hypotheses and kernel bookkeeping
 
@@ -41,9 +41,32 @@ F first finite parts above. Any source first-moment terms vanish by reflection. 
 \]
 O=Σ_odd T_y. Over all z mod p, finite-part sum of derivative of z H(z²)^2 is 0: partial fraction expansion only double/triple poles with vanishing full nonzero residue sums. At odd poles the finite addition to T_x is \(v_x²/(16x⁴)-v_x(2H'_x+2x²H''_x-H_x/(4x²))\); after pairing unordered x,y this totals \(H(0)^2/8-D0/16\). At z=0 derivative H(0)^2. Therefore E+O=−5H(0)^2/8+D0/16. Also Σ v_yH_y/y²=(H(0)^2−D0)/2 by antisymmetry and pairing. Fourth form equals \((g−A²/6)H(0)^2\), rank at most 1.
 
-## Area
+## Why the survivor conditions hold exactly
 
-Fourth loss at least 2s−ν−R−1, s odd bank, ν first nullity, R noncanceling incomplete nodes. Here the second valuation is exactly (2s+O(1)) because the second cross-rank is the number of complete even kernels and these are fewer than the odd centers. The third-digit improvement on this second bound is (2s-
-u-R+O(1)); it equals the third-kernel dimension up to the bounded endpoint changes. Thus where the third improvement is positive for such a full odd bank, the fourth gain is its normalized area. Sum integral of positive normalized 2s−ν−R using exact profile scan. Seventeen eligible cells [1/8,1] give 263583/123318272. Whole odd bank is the only candidate in these cells, and prior third bound exceeds prior second bound when 2s−ν−R>0; thus area is disjoint additional height, and multiply by previous seven-scale coefficient 10991740069/49207500000. New density strictly > 0.3357002546171587. No conclusion on actual fixed-rank repeated squares.
+At an odd center the complete profile uses a symmetric set of branch indices \(j\). Its leading pole sums on positive \(j\) are \(F_{j,k}(1/2)-F_{j,k}(2/3)\) for \(k=1,2\). This follows by listing the positive eligible third-numerators \(|3i-2|\) as \(i=2-j,4-j,\ldots,j\). At a complete even center \(y<p/3\) the corresponding expression is \(F_{j,k}(1/2)-F_{j,k}(1/3)\), using \(|3i-1|\). Folding the first matrix between vectors \(e_j+e_{-j}\) and \(e_l-e_{-l}\), for \(j,l>0\), gives \(4l\) times the real symmetric divided-difference entry \(L_{jl}\) for these endpoint pairs, including diagonal \(-2V_j\). The folded square block is invertible for any positive branch subset. For \(1/3\) this is the strict same-parity dominance in the [underlying proof](../source/non-wieferich-density.tex). For \(2/3\) the absolute first-difference bound is smaller: the numerator is \(5(a+1)/18\) over \(((a+1)^2-1/4)((a+1)^2-1/9)\), instead of the larger bound in the original argument. The even diagonal has \(J_2(2)>1.63\) and increases on its parity; the odd diagonal increases to \(-\pi^2/2\). The two parity blocks are therefore definite with opposite signs by the same row-sum bound, so the full real symmetric block is invertible by a Schur complement. This also proves one-dimensional first nullity and \(w_0\ne0\) for the complete profiles.
 
-The exact extracted bound is `2845240134052204207478619484368049/8475537611066127525000000000000000`. Direct modular checks on all four profile sizes (3, 7, 11, 15) also reproduced the compressed form on sample vectors; the numerical checks are not needed for the argument.
+All surviving even profiles in the certificate have \(y>p/3\), with branch set obtained by shifting the odd one by \(-1\). Reindex as \(k=j-1\) and put \(a_j=(j-1/2)^{-1}\). Passing from \(|j+x/p|\) to \(|j-1+y/p|\) crosses exactly the half-pole at distance \(|j-1/2|\). The nearest possible third-poles crossed have forbidden parity (and the \(\pm2/3\) boundaries are outside). Hence \(U_e=U_o-a\) and \(D_e=D_o+aa^t\), including diagonals: the extra reciprocal square has the appropriate sign when \(j\ne0\), and the old \(V_0=0\). Once \(a\cdot w\ne0\), this rank-one perturbation is invertible. Since \(D_o Kw=c_o\) for the odd indexing and \(a^t(K-1/2)w=A\), the even solution is precisely \(t_e=(K-1/2)w\). In particular its Gram coefficient is \(A^2\), \(\mu=-A/2\), and \(\Gamma=g-A^2\) (use \(w^tc_o=0\) and the evenness of \(w,c_o\)). These prove the first profile identity. Moreover \(h_e=1-h_o\), \(G_e=-G_o\), and \(h_e\cdot t_e=-(A-h_w)/2\). The second profile identity reduces to \(2c_o^te+2t_e^tG_o t_e=0\), because \(c_o^te=(Kw)^tG_o w\) and the other terms in the expansion of \(t_e^tG_o t_e\) vanish by reflection. This proves both cancellations over the rationals.
+
+## Area and density
+
+In the following table \(r\) is the odd-bank radius, so its branch set is \([-r,r]\), and the area is the integrated normalized dimension of the third kernel, up to \(o(1)\). Every non-surviving even node imposes one independent condition, either through its complete first kernel or through its uncanceled rank-one term. The even and odd center counts differ by \(O(1)\), so the third-kernel dimension is the number of surviving even centers up to \(O(1)\). The fourth form has rank at most one and gives this entire area, up to \(o(1)\), as an extra logarithmic height saving.
+
+| Radius \(r\) | Range of \(u=p/n\) | Area |
+|---:|---|---:|
+| 1 | \(7/12\) to \(2/3\) | \(1/768\) |
+| 3 | \(1/4\) to \(2/7\) | \(101/197120\) |
+| 5 | \(7/44\) to \(2/11\) | \(191/765952\) |
+| 7 | \(2/17\) to \(2/15\) | \(4/29325\) |
+| 9 | \(2/21\) to \(7/68\) | \(3611/73661952\) |
+| 11 | \(2/25\) to \(1/12\) | \(331/22732800\) |
+| 13 | \(2/29\) to \(7/100\) | \(1/556800\) |
+
+The [certificate](../code/wieferich-fourth-digit-scan.js) subdivides each interval using the affine cuts \(x/n=0,u/3,u/2,\ \pm(1-ju),\ \pm(7/8-ju)\). Reduction at the auxiliary prime \(1000003\) certifies the nonzero profile determinants and charges (and verifies the primality used). For the complete singular blocks, reflection proves the kernel's existence over \(\mathbb Q\); the modular ranks and nonzero charges then certify that its dimension is exactly one and its rational charge is nonzero. The shifted-block cancellation itself is exact by the preceding identities, not an inference from a modular zero. The remaining modular **inequalities** certify that nonshifted rational Gram coefficients do not cancel. All areas and final constants are exact rationals. Independent direct computations modulo \(p^4\) on sample profiles checked the actual form; those computations are not needed for the proof.
+
+The total area is \(1066003522061/470516151705600\). The portion below \(1/8\), \(4052629579/31615709798400\), is also new at the third digit. On these full-odd-bank cells the old second-digit normalized saving is \(2s/n+O(1/n)\), since \(s\) is the entire odd bank and is at least the complete even-kernel count up to \(O(1)\). The third gain there is its third-kernel dimension. The portion above \(1/8\) was already included in the third-digit note and is not counted again at that digit.
+
+Thus the extra area relative to the old third-digit theorem is \(4786843789631/1999693644748800\). Apply the previous seven-scale coefficient \(10991740069/49207500000\) to this area to get the strict lower relative natural density
+\[
+ \frac{28020017614453840302576347514640036861}{83453134684772762009100000000000000000}>0.3357575 .
+\]
+For the prime-harmonic density, divide the extra area instead by the integral of the unchanged weight, \((15/16)^2(50/11-2/35)\), as in the third-digit proof. The strict lower bound is \(171968879243184473759/362518468650000000000>0.4743727\). Neither bound controls exact-order singleton square owners or decides the fixed-shift questions.
