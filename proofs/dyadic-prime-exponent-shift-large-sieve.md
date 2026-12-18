@@ -88,6 +88,24 @@ By Markov, outside the asserted exceptional set, the incompatible pair weight is
 
 For the selected \(p_i\), each true exponent class modulo \(p_i^{k_i}d_{p_i}\) can be chosen to give the required exact valuation. Its exponent phase agrees with \(j'\) modulo \(\gcd(M',d_{p_i})\). Every pairwise common divisor of the tame orders divides \(D\), so the chosen phases agree on all pairwise gcds. The \(p_i\)-power parts are coprime to \(M'\) and all other tame orders. The generalized CRT therefore gives one reduced exponent class in which all exact depths hold simultaneously; Dirichlet supplies the prime exponents. The relative density inside \(j'\bmod M'\) is exactly \(\prod_i(p_i^{1-k_i}/t_i)\): any prime-power portion of an order above the corresponding power in \(M'\) occurs in at most one selected order, and the independent wild choices were counted above.
 
+### Power-saving exceptional set at a smaller witness scale
+
+One can get \(\gg_M\log X\log\log X\) compatible primes outside \(O_M(X^{9/10})\) shifts by allowing the band \([X^{2/9},4X^{2/9}]\). Take \(Y=X^{2/9}\) and \(L=\lfloor\log X/1000\rfloor\); keep the same \(D,M',j'\). The initial prime-modulus sieve again makes total valid weight at least \(H/4\), outside \(O_M(X^{9/10})\) shifts, since \(w_*/H\ll_M X^{.002-1/9}\log X\). For compatibility use the weighted count
+\[
+ Z(c)=\sum_{\{p,q\}\ {\rm incompatible}} w_pw_q 1_{T_p}(c)1_{T_q}(c),
+\]
+now with tame indicators, so it bounds the valid incompatible-pair weight. For a reference measure take independent indicators \(I_p\) with probabilities \(\alpha_p\). Then \(\mathbb E Z\ll H^2/(L\log L)\) from the pair count above; the \(Y^{3/2}\) remainder is smaller. Moreover
+\[
+                    \operatorname{Var}(Z)\ll w_* H^3.
+\]
+Disjoint edges have zero covariance. For edges sharing \(p\), the sum is bounded by a constant times \(\sum_p w_p^2\alpha_p(\sum_q w_q\alpha_q)^2\le w_*H^3\). The diagonal is at most \((\sum_p w_p^2\alpha_p)^2\le w_*^2H^2\).
+
+Every monomial of at most four distinct indicators has its independent mean up to relative \(O(Y^4/X)\) when averaged over \(|c|\le X\): its Chinese remainder period is at most \((4Y)^4\), and each accepted residue count is the interval length divided by the period with error at most one. All monomial coefficients in \(Z\) and \(Z^2\) are nonnegative. It follows that the actual second moment of \(Z-\mathbb E_{\rm ind}Z\) is at most \(O(w_*H^3+(Y^4/X)H^4)\). Chebyshev shows \(Z\ll H^2/(L\log L)\) outside an exceptional proportion
+\[
+  O\!\left((L\log L)^2\left(w_*/H+Y^4/X\right)\right)=O_M(X^{-1/10}).
+\]
+The pair sampling and deletion above thus give \(r\gg_M L\log L\) mutually compatible witness primes, and the same reduced CRT gives infinitely many prime exponents for every vector of exact depths on that set. No independence assumption about the actual bases or Fermat quotients is used: the independent Bernoulli model represents only the low-order tame CRT moments.
+
 ## Finite certificate
 
 The [JavaScript certificate](../code/dyadic-prime-exponent-shift-witnesses.js) checks every signed \(c\) with \(|c|\le10^5\), and every reduced class modulo 30. Every \(c\notin\{-1,0,1\}\) has a recurring ordinary witness \(p\le277\) in each class. It does not require the same \(p\) in different classes. For \(c=\pm1\), the targets are Teichmüller lifts at every eligible prime, so no ordinary witness of this recurring prime-exponent type is possible. For \(c=0\), no odd prime divides \(2^n\). These exceptions do not preclude isolated prime exponents \(n=p\) or, for \(c=\pm1\), witnesses at Wieferich primes.
