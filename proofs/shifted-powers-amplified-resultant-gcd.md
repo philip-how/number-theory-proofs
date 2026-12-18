@@ -107,3 +107,22 @@ Dividing \(P\) by \(X-\alpha\) over \(\mathbb Z_p\), its other-factor resultant 
              F(B)\equiv\Delta/C+F'(B)P(B)/P'(B)\pmod{p^2}.
 \]
 The units in this congruence can be lifted arbitrarily where they multiply a term already divisible by \(p\). In particular if \(v_p(P(B))=1\), \(F'(B)\) is a unit and \(p^2\mid\Delta\), then **\(v_p(F(B))=1\)**, so a square owner there is impossible even though the resultant alone has a square. For a single amplified shifted power, if the chosen multiplier \(a_1\) and the base and shift are units at \(p\), the exact \(p\)-adic valuation of \(F(B)\) equals that of \(A^{n_1}+c_1\) by LTE on the tame ratio. For several shifts, if all actual terms are divisible by \(p^2\) then necessarily \(F(B)\equiv0\bmod p^2\) regardless of the multipliers. This separates an actual anchored lift from a formal square factor of the norm; obtaining a useful distribution bound for the corrected digit is a further problem.
+
+
+## An exact-once anchor removes every affine exception for actual squares
+
+Let \(Q\) be a fixed primitive irreducible anchor as above. Outside a finite, effectively determined prime set, if \(p\) is an exact-once divisor of \(Q(A^k)\) and \(p^2\mid A^{n_i}+c_i\) for every \(i\), then the stronger bound (1) for \(\log p\) holds **without any exceptional affine relations**. More generally it holds whenever \(v_p(Q(A^k))<w\) and \(p^w\) divides every row, for any \(w\ge1\). This concerns the actual depth of the anchor, not a squarefree approximation.
+
+In fact the norm relations in the preceding argument put every candidate exponent tuple \((q,s,a_1,\ldots,a_m)\) for a zero resultant on a unique rational line (if no candidate exists there is nothing to check). Orient its primitive integral tuple so \(q>0\). At a root \(\alpha\) of \(Q\), the ratio
+\[
+       \Theta=\alpha^q A^s\big/\prod_i(-c_i)^{a_i}
+\]
+is a root of unity if and only if an integer multiple of that primitive tuple gives a genuine root collision. This is a fixed and effective test; if the order is \(b\), then \(\varphi(b)\le\deg Q\). Multiply by that order to obtain a fixed tuple with \(\Theta=1\). It defines a fixed binomial \(F_0\) by clearing the powers and negative coefficients as in the exponent-compression argument. \(F_0\) has one nonzero constant term and one nonzero positive-degree term, so is squarefree over \(\mathbb Q\), and \(Q\mid F_0\). Any actual collision in the amplified argument imposes the same affine exponent relation for \(F_0\).
+
+For primes outside the fixed leading coefficients, denominators, complementary resultant and unit exceptions, a hit \(p\mid Q(A^k)\) satisfies \(v_p(F_0(A^k))=v_p(Q(A^k))\). But on the affine relation the simultaneous actual row hits imply \(p^w\mid F_0(A^k)\), by taking the signed powers of their unit congruences. So a collision is impossible under the asserted strict valuation inequality. The same pigeonhole optimization as (1) now works at every exponent pattern. For a reducible anchor, an exact-once divisor belongs to precisely one multiplicity-one factor outside the finitely many pairwise resultant primes.
+
+For the single shift \(A=2,c_1=3\), the oriented exponent \(a=a_1\) is positive when \(v_3(N_\alpha)>0\); if it is negative, one first inverts the corresponding unit congruence. In either case LTE gives the stronger equality along a colliding affine relation,
+\[
+                   v_p(Q(2^k))=v_p(2^n+3)
+\]
+at every actual tame hit outside the fixed primes (in particular exclude \(p\mid a_1\)). The proof uses the identity between the fixed binomial at \(2^k\) and the difference of the \(a_1\)-th powers of \(2^n\) and \(-3\), up to \(p\)-units. It does not imply equivalence of tame hits: a nontrivial power map may introduce extra roots. Consequently, for any fixed simple anchor an actual square divisor \(p\) still obeys \(\log p\ll_Q\sqrt{k+n}\), without exceptions. No claim is made that an unrestricted large square divisor has such a polynomial anchor.
