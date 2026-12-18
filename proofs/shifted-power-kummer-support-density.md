@@ -37,3 +37,21 @@ Outside the ramified or bad-reduction primes the root condition is equivalent to
 When entangled, solvability requires \(b\) even (because \(a\) is odd), so the normalized subgroup count is the full-group expectation of the fixed-point indicator times \(1+\chi(a)\). CRT factors the signed term. At odd primes with a nontrivial local character, the difference from the constant weight 1 is supported on \(a\equiv1\bmod\ell\), where the character is 1. This gives the signed factor \(d_{\ell,k}-1\). At 2, a conductor-4 character is negative at \(a\equiv3\bmod4\), where the weight is \(1/2\), reducing the average by \(1/2\). For conductor 8, the two negative residue classes are 5 and one of 3 or 7, with weights \(1/4\) and \(1/2\) respectively; this reduces the average by \(3/8\).
 
 Even arbitrarily small ambient density does not exclude large individual prime divisors, control their multiplicities, or prove squarefree infinitude on the progression. This is a direct Chebotarev/Kummer calculation; no priority claim.
+
+
+## Several simultaneous root conditions
+
+Let \(C_1,\ldots,C_m\) be nonzero rationals. Assume that for every \(\ell\mid R\) the valuation vectors \((v_q(C_i))_q\), \(1\le i\le m\), are independent modulo \(\ell\). Denote by \(E\) the zero subspace if \(R\) is odd; for even \(R\), let \(E\subseteq\mathbf F_2^m\) consist of \(\epsilon\) such that \(B_\epsilon=\prod_i C_i^{\epsilon_i}\) has a square root in \(F\). For \(\epsilon\ne0\), this means the absolute quadratic field discriminant \(D_\epsilon\) of \(B_\epsilon\) divides \(R\). The independence assumption ensures \(B_\epsilon\) is not a rational square. Put \(D_0=1\). Then the exact density of primes at which **all** \(X^R-C_i\) have roots is
+\[
+ \sum_{\epsilon\in E}\prod_{\ell^k\parallel R}
+ \bigl(d_{\ell,k,m}-b_{\epsilon,\ell,m}\bigr),\qquad
+ d_{\ell,k,m}=1-\sum_{i=1}^k
+    \frac{\ell^{-m(i-1)}-\ell^{-mi}}{\varphi(\ell^i)},
+\]
+where \(b_{\epsilon,\ell,m}\) is 1 at each odd \(\ell\mid D_\epsilon\), \(2^{-m}\) at \(\ell=2\) if \(v_2(D_\epsilon)=2\), \((2^{-m}+2^{-2m})/2\) at \(\ell=2\) if \(v_2(D_\epsilon)=3\), and 0 otherwise. For example \(C_1=-3,C_2=2,R=24\) gives \(17/1152\), also obtained by direct enumeration of affine pairs.
+
+To see that the prescribed quadratic characters are the only couplings, take any Kummer relation \(\prod_i C_i^{u_i}=\xi^R\) in \(F\). Set \(g=\gcd(R,u_1,\ldots,u_m)\), \(r=R/g\), and \(B=\prod_i C_i^{u_i/g}\). Multiplying \(\xi\) by a suitable \(R\)-th root of unity gives an \(r\)-th root of \(B\) in \(F\): \(\xi^r/B\) is a \(g\)-th root of unity and \(\mu_R^r=\mu_g\). For every \(\ell\mid r\) some coordinate of \((u_i/g)\) is nonzero modulo \(\ell\), so valuation independence gives an \(\ell\)-coprime valuation of \(B\). The pure-field argument above rules out every odd \(\ell\mid r\) and \(4\mid r\). Thus the only relations modulo \(R\) are \((R/2)\epsilon\) when \(R\) is even and \(\epsilon\in E\), besides the zero relation.
+
+By the Kummer pairing the translation group is the annihilator of these relations. For fixed \(a\), the image consists of all \(b\in(\mathbf Z/R)^m\) satisfying \((-1)^{\epsilon\cdot b}=\chi_\epsilon(a)\) for every \(\epsilon\in E\); these sign equations follow from the action on the square roots, and the annihilator count gives equality. If \(R\) is even and every affine component fixes a root, then \(\gcd(a-1,R)\mid b_i\) forces all \(b_i\) even. Thus the full probabilistic weight of the fixed-point event, relative to the unrestricted coordinates, is multiplied by \(\sum_{\epsilon\in E}\chi_\epsilon(a)\): this is \(2^{\dim E}\) if all prescribed signs are 1 and zero otherwise. The same formula holds in the odd case with the zero subspace. For each \(\epsilon\), CRT now factors the average of \(\chi_\epsilon(a)\gcd(a-1,R)^{-m}\). At each prime power, use the preceding signed-average calculation with the local weight raised to the \(m\)-th power. This gives the formula.
+
+For example this counts ambient support for simultaneous divisibility by one prime of several shifted powers evaluated on an exponent progression, whenever their rational constants meet the valuation independence assumption. It is not a count of actual common contacts, and does not constrain the first \(p\)-adic lift of an actual contact.
