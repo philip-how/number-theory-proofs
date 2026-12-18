@@ -1,6 +1,6 @@
 # A log-squared cutoff for smooth factorial parity kernels
 
-[The existing near-root proof](factorial-squares-polylogarithmic-count.md) already proves fixed polynomial cutoffs and, without a restriction on the largest kernel prime, the scale exp(b(log N)^2/loglog N) for every b<2 on density-one rows (and more quantitative variants). No novelty claim for the simple classical/Heath–Brown large sieve route to fixed polynomial bounds. The new result below removes the loglog loss in a structured, class: moderately smooth actual kernels. No priority claim.
+[The existing near-root proof](factorial-squares-polylogarithmic-count.md) already proves fixed polynomial cutoffs and, without a restriction on the largest kernel prime, the scale exp(b(log N)^2/loglog N) for every b<2 on density-one rows (and more quantitative variants). No novelty claim for the simple classical/Heath–Brown large sieve route to fixed polynomial bounds. The new result below removes the loglog loss in a structured class: moderately smooth actual kernels. No priority claim.
 
 For every η>0 and fixed b,d>0 with 2b log 2+2d<η, among N≤n≤2N, at most O_η(N^η) rows of either fixed sign have positive squarefree parity kernel
 D=sf(n!±1)≤exp(b(log N)^2),  P⁺(D)≤exp(d (log N)^2/loglog N).
@@ -58,3 +58,24 @@ Here \(a,b\ge0\) are fixed. Impose smoothness only on the **signed squarefree cl
 Indeed for \(p\le Z=N/(C\log N)\) with fixed \(C>2a+10\), \(v_p(n!)>v_p(A)\), with margin at least three at 2. For \(p>\sqrt N\) use \(v_p(A)\le 2a\log N\) and the first factorial term \(\lfloor n/p\rfloor\); for smaller \(p\) that term already dominates \(O((\log N)^2)\). Stripping the matching local valuation in the equation shows that \(S\) is prime to \(p\), a unit square modulo every odd \(p\le Z\), and \(1\bmod8\). Thus the same packing proof applies with roughness and smooth-test parameter \(Z\) instead of \(N\), and with upper bound \(\exp((a+b)L^2)\) for the signed class. Since \(\log Z=L-O(\log L)\), all log exponents and the Dickman cost are unchanged.
 
 The per-class bound is again the [normalized-label Gram argument](factorial-squares-polylogarithmic-count.md), applied to fixed \(S\) and \(D A=S m^2\). All shift, cofactor, and auxiliary numerator height costs are \(O_{a,b}(L^2)=o(N)\) in the short windows, so the same argument bounds the number of distinct normalized labels \(n!/A\) by \(O((\log N)^2)\) per class. The split \(2\)-adic coordinate is unchanged. If two labels with distinct exponents have equal \(n!/A\), their index gap is \(O_a(L)\) by comparing \(|A|\le\exp(aL^2)\) with the factorial ratio \(\ge N^{|n-n'|}\); at each index the ratio fixes \(A\) and the squarefree cofactor is then unique. Restoring those repetitions costs at most another logarithmic factor, absorbed by choosing the packing parameter \(B\) strictly below \(\eta\).
+
+
+## Sharper trade-offs between the cutoff and smoothness
+
+In the count above one can replace \(2b\log 2+2d<\eta\) by the stronger condition
+\[
+ 2b\log 2+d<\eta.
+\]
+Another sufficient condition, useful for some \(b,d\), is that an integer \(j\ge1\) satisfy
+\[
+ \max\bigl(jd,\;2b\log 2\,(j+1)/j\bigr)<\eta.
+\]
+For moving shifts both improvements hold with \(b\) replaced by \(a+b\) in the conditions. For example for \(\eta=1\) and \(d=0.4\), \(j=2\) allows \(b\) to approach \(1/(3\log 2)\), compared with \(0.1/\log 2\) under the first version. These improvements still require smoothness of the signed squarefree class.
+
+Here is why the differencing cost need not reserve a full largest-prime exponent for the shift average. Fix \(B<\eta\) with strict margin in the chosen sufficient condition, and let \(d_0=d/B\). In either case \(d_0<1\). Take small fixed \(e>0\), then choose a small fixed \(h>2e\), with \(H=\lfloor M^h\rfloor\). If \(q_*<M^e\), use the periodic bound as before. When there is a primitive prime divisor \(\ell\ge M^e\), choose **that single prime** for \(q_f\). A collision of a given pair of shifts at \(q_f\) forces one coordinate of \(h_1,\ldots,h_r\) into one residue modulo \(q_f\), after conditioning on all the other coordinates. The probability is \(O(1/q_f+1/H)\), regardless of the relative sizes of \(q_f\) and \(H\). If \(K=2^r\), the averaged complete sum divided by \(q_f\) is therefore
+\[
+ O\left(\frac K{\sqrt{q_f}}+K^2(1/q_f+1/H)\right).
+\]
+In the other case all primitive primes are \(<M^e\); accumulate them up to \(M^e\) to make \(q_f\) between \(M^e\) and \(M^{2e}\). Then \(H\gg q_f\) and the earlier CRT average applies. In both cases there is a fixed power saving as long as \(r=O(\log L)\); the shared-prime expansion still costs \(M^{o(1)}\), and the incomplete-period error is \(M^{o(1)}q_f/M\), also a power saving since \(q_f\le M^{\max(d_0,2e)+o(1)}\).
+
+For the additive sufficient condition choose a bulk-closing threshold \(M^\theta\) with \(2b\log2/B<\theta<1-h-d_0\); the original grouping and \(r\)-count now apply. For the second condition, put the remaining primes in descending order of \(\log \ell/\log M\), using successive bins of capacity \(\gamma<1-h\) in this log scale. Pick \(h,\gamma\) with margins so \(d_0<\gamma/j\) and \(2b\log2/B<\gamma j/(j+1)\); possible by assumption. Close a bin when the next item of size \(s\) would overflow it. A closed bin of load \(u\) containing \(k\) items has \(u+s>\gamma\), \(u\ge k s\), and \(k\ge j\) (each item, including the next, is smaller than \(\gamma/j\)). Hence \(u>\gamma k/(k+1)\ge \gamma j/(j+1)\). Apart from the final bin this gives \(r\le(2b/(B\gamma j/(j+1))+o(1))\log L\), and \(Hq_i=o(M)\) for every bin. In both regimes the \(2^r\)-th root still leaves exponent strictly larger than \(L^{1+\kappa}\) for some \(\kappa>0\), which dominates the Dickman packing cost. No other change is needed.
