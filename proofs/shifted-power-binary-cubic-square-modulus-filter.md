@@ -65,3 +65,27 @@ Since \(p\asymp H^3\), comparing with \(|p^2J|\ll p(x+1)\) gives \(p^{(5+\delta_
 The same proof works for a fixed nonzero integer \(c\), in every residue class for which \(D=2^j c\) is not a rational cube. It is not necessary to require \(p\equiv5\bmod24\); only odd \(p\equiv2\bmod3\) and fixed unit conditions on the modulus variable \(b\) were used. In the form \(a^3+D^2b^3\), take \(b\equiv1\pmod{6\operatorname{rad}(|D|)}\). Take \(a\) even if \(D\) is odd, odd if \(D\) is even, with \(a\equiv2\bmod3\) if \(3\mid D\) and \(a\equiv1\bmod3\) otherwise. At primes \(\ell\ge5\) dividing \(D\) take \(a\equiv1\bmod\ell\). These choices make the form an odd unit of value \(2\bmod3\), and nonzero at the other primes of the fixed modulus. At primes outside that modulus choose \(a\equiv1,b\equiv0\) to see that there is no fixed divisor. The prime theorem and the filters then apply unchanged, with constants depending on \(D\).
 
 In particular for \(c=1\), the two classes \(n\equiv1,2\bmod3\) have \(D=4,2\), respectively. Thus the same **unconditional sparse-family sub-one-fifth cutoff** applies to each dyadic prime-exponent slice \(n=2^s r\) with prime \(r>3\), selecting the appropriate family according to its residue class. This does not include the class \(n\equiv0\bmod3\) for \(c=1\) by this construction, nor does it control prime witnesses outside the represented families.
+
+## A single prime family for both signs of \(2^n\pm1\), at every exponent
+
+One can use the **same retained prime family** for both signs and both nonzero exponent residues by taking
+\[
+                         p=a^3+4b^3,\qquad a,b\equiv1\pmod6
+\]
+in the positive-square boxes. In selecting the medium factors, require *each* coordinate to have a prime factor in each of the two ranges \([H^{\delta_i},H^{\kappa_i}]\), \(i=1,2\), and discard large squarefull parts of either coordinate. Apply the complement sieve separately to the four failures, shrinking \(\delta_i/\kappa_i\) to absorb the union. Also apply the inverse filter twice, once with each coordinate playing the role of the square modulus; each discard is \(O(N^2/\log^2 H)\). Heath-Brown–Moroz still supplies \(\gg N^2/\log H\) retained prime values. They are odd and \(2\bmod3\).
+
+If \(n\equiv2\bmod3\), the cubic target has \(D=\pm2\) and the second binary norm form applies with this same \(p\). Its phase for either sign is
+\[
+ J\equiv p^{-1}\pmod{b^2},\qquad J\equiv-2p^{-1}\pmod a.
+\]
+If \(n\equiv1\bmod3\), the cubic target has \(D=\pm4\), and use \(p=a^3+D(b')^3\) with \(b'=b\) for \(D=4\) and \(b'=-b\) for \(D=-4\). The first-form lifting expansion is valid with that signed \(b'\); its nonzero multiple of \(p^2\) still has absolute size \(O(p(x+1))\). Its phase, for **either** sign, is
+\[
+ J\equiv p^{-1}\pmod{a^2},\qquad J\equiv-2p^{-1}\pmod b.
+\]
+For the latter phase interchange \(a,b\) in the filtering argument; with \(r'\mid b\), write \(b=r'v\), and the normalized phase is \((4r'^4)^{-1}v^{-3}/a^2-2a^{-5}/r'\bmod1\). The inverse-cube estimate is unchanged.
+
+Finally write an arbitrary positive \(n\) as \(3^t m\), \(3\nmid m\). At these primes \(p\equiv2\bmod3\) the cube map modulo \(p^2\) is bijective, so \(p^2\mid2^n\pm1\) is equivalent to \(p^2\mid2^m\pm1\). Hence **one fixed sparse family** controls both signs at all exponents, with the cutoff
+\[
+                    p\ll 2^{m/(5+\delta_2)}(m+1)^{6/(5+\delta_2)} .
+\]
+No claim that all large candidate primes lie in this family is made.
