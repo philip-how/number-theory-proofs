@@ -70,3 +70,19 @@ It is squarefree over \(\mathbb Q\) because \(t\ne0\), and has coefficient heigh
 But \(p^e\) would divide that integer gcd and has size \(U^{e+o(1)}\), a contradiction. This covers rational and irrational centers uniformly for repeated divisors. For \(e=1\) the same comparison forces \(\deg G=l\), since a lower-degree factor contributes at most \(U^{1-1/l+o(1)}\). A surviving ordinary divisor in a rational-center case must therefore come from a polynomial factor of the binomial \(M\), with roots of equal complex modulus and root-of-unity ratios.
 
 A power-series argument with the Subspace Theorem is a standard Diophantine technique; compare [Corvaja–Zannier's use of expansions for integral points](https://annals.math.princeton.edu/wp-content/uploads/annals-v160-n2-p09.pdf). Here the varying curve and its coefficients are controlled by the explicit height threshold and the quantitative power-series estimates.
+
+## A polynomial parametrization statement without a slope restriction
+
+In fact the curve proof yields the following form. Let \(U\to\infty\), \(\log\operatorname{rad}(U)=o(\log U)\), and let a nonzero moving rational polynomial \(F(X,Y)\) of fixed bounded degree have coefficient heights \(o(\log U)\). If \(F(x_0,U)=0\) with \(x_0\in\mathbb Z\), then for some bounded positive integer \(l\), on writing \(U=R_0 V^l\) with \(R_0\) \(l\)-power-free, there is a rational polynomial \(P\) of bounded degree and coefficient heights \(o(\log U)\) such that
+\[
+                      x_0=P(V),\qquad F(P(Z),R_0 Z^l)\equiv0.
+\]
+In particular no point \(x_0\) is possible if the moving curve admits no such polynomial branch. The degree bounds depend only on the initial degree bound.
+
+Indeed, \(F(X,U)\) is a nonzero polynomial for large \(U\): each nonzero coefficient polynomial in \(U\) has its highest term dominate the others. A root bound therefore gives \(|x_0|\le U^{A}\) for any fixed integer \(A>\deg F\) once \(U\) is large. In the curve proof now use \(y=x_0/U^A\), which is bounded, instead of \(x_0/U\). The chosen Puiseux branch has no pole for the same reason, and truncating its series through index \(A l\) gives
+\[
+ x_0=\sum_{i=0}^{Al} b_i V^{Al-i}+O(U^{-1/l+o(1)}).
+\]
+Apply the same effective argument using \(V^{Al},\ldots,1\); all dimensions remain bounded. Trace yields \(x_0=P(V)\) with small-height rational coefficients. Finally, if \(F(P(Z),R_0Z^l)\) were a nonzero polynomial, its degree would be bounded and its coefficient heights \(o(\log V)\), so at \(Z=V\) the leading term would strictly dominate. This proves the polynomial identity.
+
+For example, let \(G(U)\ne0\) be a value of a fixed-degree moving polynomial with coefficient heights \(o(\log U)\), and let \(g\ge2\) be fixed. If \(G\) has a nonzero root of multiplicity not divisible by \(g\), the logarithmic size of the \(g\)-free part of \(G(U)\) is bounded below by a positive multiple of \(\log U\) along any such smooth sequence. Otherwise pass to a subsequence with \(G(U)=D x_0^g\), \(D\) of log height \(o(\log U)\), and apply the parametrization to \(DX^g-G(Y)=0\). In the resulting identity \(D P(Z)^g=G(R_0 Z^l)\), every nonzero root of \(G\) retains its multiplicity under the power substitution, a contradiction. This does not bound each individual repeated prime divisor.
