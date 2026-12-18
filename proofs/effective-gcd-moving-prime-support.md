@@ -38,7 +38,7 @@ For a prime \(\ell\) in the support of \(v\), put \(V_\ell=|\log|v|_\ell|\). The
 
 Two nonzero monomials must tie at the largest weighted \(\ell\)-adic norm in \(F(u,v_*)=0\). Removing their coefficient valuations produces integers \(A_0,B_0\), \(|A_0|\le J,\ 1\le B_0\le I\), with \(|B_0 U_\ell-A_0 V_\ell|\le2T\); the difference in \(u\)-exponents cannot be zero since \(V_\ell>2T\). The sign of \(A_0\) is unrestricted. Group the places by orientation and the reduced ratio \(A_0/B_0\). There are \(O(R)\) groups. Some group \(\mathcal P\) carries \(\sum_{\ell\in\mathcal P}V_\ell\gg m/R\).
 
-Fix its common oriented \(v_*\) and \(A_0,B_0\), set \(W=u^{B_0}/v_*^{A_0}\), and choose at each \(\ell\) any root \(w\) of \(w^{B_0}=W\). We have \(|\log|w|_\ell|\le2T/B_0\). The maximal rational weight \(j+iA_0/B_0\) in the oriented polynomial is independent of the place. Dividing by the corresponding power of \(v_*\) (chosen through the same root used for \(w\)) leaves a fixed nonzero face polynomial \(P(w)\) in \(w\), with degree at most \(I\). The other weights have gaps at least \(1/B_0\), so
+Fix its common oriented \(v_*\) and coprime \(A_0,B_0\), and set \(W=u^{B_0}/v_*^{A_0}\). At each place choose a root \(z^{B_0}=v_*\) and write \(w=u/z^{A_0}\), so \(w^{B_0}=W\). We have \(|\log|w|_\ell|\le2T/B_0\). The maximal rational weight \(j+iA_0/B_0\) in the oriented polynomial is independent of the place. Dividing by the corresponding power of \(v_*\) (chosen through the same root used for \(w\)) leaves a fixed nonzero face polynomial \(P(w)\) in \(w\), with degree at most \(I\). The other weights have gaps at least \(1/B_0\), so
 \[
              |P(w)|_\ell\le \exp(O(I T)-V_\ell/B_0).
 \]
@@ -68,3 +68,20 @@ Choose \(t=\max(1,\lceil\log H(\mathbf y)/\Delta\rceil)\). Then the checked expo
 The resulting relation makes \(W\) a root of a nonzero rational polynomial with coefficient log height \(N^{o(1)}\), after primitive normalization. The rational root bound gives \(h(W)=N^{o(1)}\), contradicting \(h(W)\ge g\). This proves (1).
 
 For fixed shifts of integer \(S\)-units, apply (1) to \((A/c)^2,(B/d)^2\) after removing the fixed prime support part of the gcd, as in the fixed-support proof. For moving supports one can also apply it directly to \((2^n/c)^2\) and a rational companion \(v\equiv1\bmod G\). If \(h(v)\ll\log G\), (1) implies \(\log G\ll n\log_3n/\log_2n\) with the stated radical budget, **without a fixed local spike, real-size hypothesis on the ratio, or bound on the number of generators**. The companion still has to exist and be independent of the main unit. This does not prove an unrestricted squarefree-infinitude result.
+
+
+## A support-ratio version and factorial pairs
+
+Put
+\[
+ S_0=1+\sum_{\ell\in\operatorname{supp}(u)\cup\operatorname{supp}(v)}\log\ell,
+ \qquad E=N/S_0,
+\]
+where the intended sum is over the **union** of the supports of the two reduced rationals, including any primes that cancel in \(uv\). The same proof gives the more flexible bound
+\[
+                 g\ll\sqrt{nm\,\frac{\log_3 E}{\log_2 E}}
+ \tag{3}
+\]
+with truncated iterated logarithms and an absolute constant. For bounded \(E\) this includes the elementary minimum-height bound. For large \(E\), argue with this new right-hand side. Then \(R\log(R+1)\le c_0\log_2 E\) and \(\min(n,m)\gg N\log_3 E/\log_2 E\). At both Subspace steps the multiplier is now \(E^{o(1)}\), and the sum of selected log prime norms is at most \(S_0=N/E\), giving a threshold negligible against the point height. The coefficient bounds, the small-place cutoff \(C_1R^4(T+1)\), and the resultant coefficient heights are all \(E^{o(1)}\). Thus the discarded places have total mass at most \(N E^{-1+o(1)}=o(\min(n,m))\). The second-stage exponent parameter is still at most a fixed power of \(\log_2 E\), and the rational root-height contradiction is unchanged. This keeps track of the available support margin rather than imposing a fixed power saving in it.
+
+For fixed \(c,d\ne0\) and \(m_0>n_0\) with both indices sufficiently large, apply this to \(u=(n_0!/c)^2,\ v=(m_0!/d)^2\). They are independent: choose a prime \(q\in(m_0/2,m_0]\) avoiding \(cd\). Its valuation in the larger factorial is one, and in the smaller is zero or one. In the former case dependence is impossible; in the latter the two normalized rationals could be dependent only if equal, which is impossible for large \(n_0\) because \(m_0!/n_0!\ge n_0+1\). The support ratio satisfies \(E\gg\log m_0\). The support part of the full shifted gcd is bounded for fixed \(c,d\) (at a prime at most \(m_0\) the larger shifted factorial can have only a fixed valuation from \(d\), once \(m_0\) is large). Thus (3) recovers, in two-scale form, the [effective shifted-factorial common-divisor bound](factorial-shifted-gcd-global.md), without a real curve-exclusion or Stirling approximation argument to the top face. It also applies to the common gcd away from the support when the shifts move with \(\log(2|c|)+\log(2|d|)=O(m_0)\) and the normalized rationals are independent. A coincidence of the normalized rationals must still be treated separately; it cannot be included as a general gcd bound.
