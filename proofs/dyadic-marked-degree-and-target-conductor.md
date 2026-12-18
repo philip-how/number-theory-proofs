@@ -59,3 +59,19 @@ If \(I_q\) has no prime factor exceeding \(L\), it has a divisor \(L\le m\le L^2
 Apply (2) at \(Y=c H^2\log H/\log\log H\). For small absolute \(c>0\) its bound is less than half the full log mass, so some colliding prime exceeds \(Y\). Moreover for any \(d=o(H^2\log H/\log\log H)\), apply that argument with an arbitrarily small fixed \(c\) to see that the mass at \(q\le d\) is \(o(H^2)\). This proves the assertions.
 
 The obstruction is not conditional on an actual common factor between two integer rows. For example, when \(h\) is odd, \(2^n+1\) and \(2^{n+h}+1\) are coprime for every \(n\): a common odd prime would have even order dividing \(h\). Yet the same primes dividing \(2^h-1\) collide the two marked points. Good or bad reduction of the marking therefore cannot by itself distinguish square overlap, or even ordinary factor overlap, from this coprime case.
+
+
+## Why rational rewrites do not multiply a single square's radical gain
+
+There is a complementary degree-versus-radical estimate for arbitrary rational rewrites, not just marked Belyi maps. Let \(A,B\in\mathbb Z[T]\) be coprime, let \(C=A-B\), and suppose \(R=A/B\) is nonconstant with degree \(d\). Let \(J\ge2\) bound the coefficients of all three polynomials. Write \(s\) for the number of distinct finite nonzero geometric zeros of \(ABC\). Set \(x=2^n>2J+2\), excluding zeros of \(ABC(x)\). If \(T+3\) occurs in \(ABC\), and \(p^w\mid x+3\), then for \(0<\eta<1/2\) the checked effective \(abc\) estimate gives
+\[
+ (w-1)\log p \ \le\ (s-d)\log x+\eta d\log x
+   +O\big(d(\log J+\log(2d))+s/x\big)+{\rm heightThreshold}(\eta).
+\]
+This is uniform even when the map grows with \(n\). To see it, evaluation has raw log height \(d\log x+O(\log J)\) by geometric-series domination of the leading term. Dividing by the common divisor costs at most \(\log|{\rm Res}(A,B)|=O(d(\log J+\log(2d)))\), by integral resultant Bézout and Hadamard. Let \(Q\) be the primitive squarefree support polynomial of the finite nonzero roots. Multiplicativity of Mahler measure and \(M(F)\ge1\) for every nonzero integer polynomial show
+\(M(Q)\le M(A)M(B)M(C)\ll (d+1)^{3/2}J^3\). Hence
+\(\log|Q(x)|\le s\log(x+1)+O(\log J+\log(2d))\). The numerator \(Q(x)\) includes \(p^w\) through the single factor \(T+3\); passing to its radical subtracts at least \((w-1)\log p\). The factors from contents and from \(x=2^n\) cost only \(O(\log J+1)\). Apply [the checked log-radical statement](https://math.mit.edu/~drew/abc/#effectiveabc) to the primitive triple, using the additive threshold bound if its height is below the threshold.
+
+Riemann–Hurwitz forces at least \(d+2\) distinct preimages across the fibers of \(0,1,\infty\). Removing \(0,\infty\) from the source removes at most two, so \(s\ge d\), with equality only when the map is Belyi and both these points are marked. For a fixed map, outside finitely many resultant and content primes, no other distinct factor also vanishes at \(x\equiv-3\bmod p\). The deficit caused by that prime in the evaluated support is therefore exactly one copy of \((w-1)\log p\), no matter how often \(T+3\) occurs in the unreduced algebraic expression. The statement does not rule out additional special-value relations for a moving map or saving coming from different primes.
+
+The elementary adjacent identity \((2^n+3)^2=2^{2n}+3(2^{n+1}+3)\), corresponding to \(R=((T+3)/T)^2\), attains degree 2 for two adjacent \(+3\) marks and illustrates the distinction. It does not improve the leading radical budget for a single arbitrary high square owner. Combining several inequalities likewise cannot charge a shared evaluated radical only once while keeping the sum of all of their height lower bounds without another independence input.
