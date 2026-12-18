@@ -98,3 +98,24 @@ Indeed a supporting odd prime has \(d_p=Ld\) with \(d\) odd and \(p\equiv1\bmod 
 The initial interval \(L<p\le2L\) contains at most one candidate. Beyond \(e^L\), the same estimate integrated against the extra factor \((L/\log p)^\gamma\) gives \(O(1/\varphi(L))\). Since \(L\) is a power of 2, this proves the claimed bound. The prime 2 cannot square-divide the plus target on the high shells: for odd \(a\) an even exponent gives \(a^{P(n)}+1\equiv2\bmod8\), and for even \(a\) the target is odd.
 
 In particular, if base \(a\) has no nonordinary prime of exact order \(2^{s+1}d\) with \(d\) odd at infinitely many of these attainable high \(s\), one of the high progressions gives positive relative density of **fully** squarefree values. This last hypothesis on the nonordinary primes is not presently established here. The unconditional conclusion clears the entire ordinary tail.
+
+## 5. Full tails for nonsplit factors at sufficiently high powers
+
+There is an unconditional extension to nonsplit exponents at high depths. Write \(P=C\prod_i F_i^{m_i}\) with distinct primitive irreducible factors \(F_i\) of degrees \(d_i\) over \(\mathbb Q\). The same integer and prime-parameter ordinary sieve laws hold whenever
+\[
+e-1\ \ge\ \max_{i:\,d_i\ge2} m_i d_i
+\]
+(the maximum is zero if there are no nonlinear factors). Delete the diagonal on prime parameters before taking the local limit; the diagonal classification in the statement is unchanged.
+
+Outside finitely many primes dividing resultants or contents, a hit from \(F_i\) requires \(p^k\mid F_i(n)\) with \(k=\lceil(e-1)/m_i\rceil\). For \(k>d_i\), \(p\ll X^{d_i/k}\) on \(X<n\le2X\), so §1 already covers it. Linear factors are handled as in §2: the cleared switched polynomial can still be formed when other factors do not split. It remains to treat \(k=d_i\ge2\).
+
+Take \(B=2\). For \(X^{1-\delta}<p\le X/(\log X)^B\), with \(\delta\) small enough that \(k(1-\delta)>1\), each root modulo \(p\) lifts uniquely to a class modulo \(p^k>2X\) outside the fixed discriminant primes. Thus there are \(O(\pi(X/(\log X)^B))=o(X/\log X)\) rows. For the higher range replace \(F_i\) by its negative if necessary to give positive leading coefficient \(A\), and write
+\[
+F_i(n)=u p^k,\qquad 1\le u\ll(\log X)^{Bk}.
+\]
+If \(A'\) is the next coefficient, expansion at infinity gives
+\[
+p=\alpha_u(n+b)+O_{F_i}(X^{-1}),\quad
+\alpha_u=(A/u)^{1/k},\qquad b=A'/(kA),
+\]
+uniformly over these \(u\). For irrational \(\alpha_u\), two solutions with index difference \(h>0\) and prime difference \(j\) satisfy \(|j-\alpha_u h|\ll X^{-1}\), \(j=O_{F_i}(h)\), and \(u j^k-Ah^k\) is a nonzero integer. Factoring the difference of \(k\)-th powers gives \(1\ll_{F_i} u h^{k-1}/X\), so the indices for each \(u\) are spaced by \(\gg_{F_i}(X/u)^{1/(k-1)}\). Summing over these polylogarithmically many \(u\) costs \(o(X/\log X)\). If \(\alpha_u\) is rational, its reduced denominator divides \(u\), so the exact rational difference \(p-\alpha_u(n+b)\) must vanish for large \(X\). Then \(F_i(n)=A(n+b)^k\); the two polynomials are distinct by irreducibility and give at most \(k\) rows per \(u\). This proves that the entire remaining large-prime tail contributes \(o(X/\log X)\) rows, even before restricting to prime parameters. No finiteness theorem for integral points and no abc input is needed.
