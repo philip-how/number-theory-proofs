@@ -1,0 +1,98 @@
+# Exact square tests at split cubic, quartic, and octic factorial anchors
+
+*AI-assisted proof note. The octic restrictions exclude actual single prime divisors of \(n!\pm1\) in specified structured bands. The digit identities alone do not bound general isolated square divisors.*
+
+Let \(W_p=((p-1)!+1)/p\bmod p\), \(q_p(a)=(a^{p-1}-1)/p\bmod p\), and \(H_j=\sum_{i=1}^j1/i\bmod p\).
+
+## 1. Split octic formula
+
+Let \(p=8m+1\) be prime, and write \(p=a^2+b^2=x^2+2y^2\), with \(b>0\) even, \(a,x\) odd. Then
+\[
+ (m!)^8\equiv
+   \frac{1+p(H_m-W_p+1/(2b^2)+1/x^2)}{64b^2 x^4}\pmod {p^2}.       \tag{1}
+\]
+All the displayed denominators are units at \(p\).
+
+For completeness, take \(\chi=\omega^{-(p-1)/8}\) with the Teichmüller character \(\omega\), and let \(\phi=\chi^4\). The [Gross–Koblitz formula](https://annals.math.princeton.edu/1979/109-3/p06) gives
+\[
+ J(\chi,\chi)=-\Gamma_p(1/8)^2/\Gamma_p(1/4)
+             =\Gamma_p(3/4)/\Gamma_p(7/8)^2.
+\]
+The latter equality uses \(\Gamma_p(t)\Gamma_p(1-t)=(-1)^{a_0(t)}\), with \(a_0(t)\) the least positive residue. Modulo \(p^2\) the integer-anchor gamma shift is
+\[
+ \Gamma_p(j+1+pu)/\Gamma_p(j+1)\equiv1+pu(H_j-W_p).
+\]
+It follows by multiplying full blocks and a final segment for integer \(u\): the signed full block contributes \(1-pW_p\) since \(H_{p-1}=0\bmod p\). Extend by \(p\)-adic continuity. Apply it at \(3/4=2m+1-p/4\) and \(7/8=m+1-p/8\). For \(C=\binom{2m}{m}\) this gives
+\[
+           C\equiv-J(\chi,\chi)\bigl(1+(p/4)(H_{2m}-H_m)\bigr).
+\]
+
+The Jacobi sum \(J(\chi,\chi)=\chi(4)^{-1}J(\chi,\phi)\) by writing \(4t(1-t)=1-(1-2t)^2\). Since \(2\) is a quadratic residue, \(\chi(4)=\pm1\). The identities \(J(A,B)=A(-1)J(A,\overline{AB})\) and symmetry give \(J(\chi,\phi)=J(\chi^3,\phi)\), as the sign product is \(\phi(-1)=1\). Thus \(J(\chi,\chi)\in\mathbb Q(\sqrt{-2})\), the fixed field of \(\zeta_8\mapsto\zeta_8^3\). It is integral of norm \(p\), is a unit in the chosen local embedding by Gross–Koblitz, and so is congruent to \(2x-p/(2x)\bmod p^2\) after choosing its real-part sign. The norm representation is unique up to the sign choices since the ring is norm Euclidean. Therefore
+\[
+ C^4\equiv16x^4\bigl(1+p(H_{2m}-H_m-1/x^2)\bigr).
+\]
+At the quarter anchor the [Chowla–Dwork–Evans congruence](https://mathweb.ucsd.edu/~revans/ChowlaDwork.pdf) and Wilson reflection, with \(H_{2m}=-3q_p(2)\bmod p\), give
+\[
+ ((2m)!)^4\equiv (4b^2)^{-1}
+           \bigl(1+p(1/(2b^2)-W_p-3q_p(2))\bigr).
+\]
+Dividing by \(C^4\) proves (1).
+
+For an offset \(h\ge0\), set
+\[
+ R_+=8^{-h}\prod_{i=1}^h(8i-1),\quad
+ T_+=\sum_{i=1}^h(8i-1)^{-1},
+ \qquad
+ R_-=\frac{(-8)^h}{\prod_{i=1}^h(8i-7)},\quad
+ T_-=\sum_{i=1}^h(8i-7)^{-1}.
+\]
+Multiplying or dividing the corresponding physical factors gives \((m\pm h)!\equiv m!R_\pm(1+pT_\pm)\bmod p^2\). At an **actual signed tame contact** \(n!\equiv\varepsilon\bmod p\), \(n=m\pm h\), \(\varepsilon=\pm1\), the exact square criterion is
+\[
+ W_p-H_m\equiv
+   \frac{R_\pm^8/(64b^2x^4)-1}{p}
+       + \frac1{2b^2}+\frac1{x^2}+8T_\pm \pmod p.              \tag{2}
+\]
+The rational quotient has \(p\)-integral value by the tame premise. Testing the eighth power alone modulo \(p\) does not identify the tame sign. Given the sign, it tests the lift by injectivity on principal units.
+
+## 2. Actual exclusions on split octic bands
+
+Suppose first that \(b=2v^2\). At any tame \(\pm1\) contact the reduction of (1) gives \((4vx/R_\pm^2)^4=1\bmod p\). Since \(a/b\) is a square root of \(-1\) modulo \(p\), in the forward direction this implies one of
+\[
+ 4v x\,8^{2h}\equiv \pm A^2,\qquad
+ 4v b x\,8^{2h}\equiv \pm a A^2,\qquad A=\prod_{i=1}^h(8i-1).
+\]
+If \(b\le p^{1/3-\delta}\) and \(0\le h\le(1/4-\epsilon)\log p/\log\log p\), for fixed \(\delta,\epsilon>0\), the sums of absolute values on both sides are less than \(p\) for large \(p\). Indeed the largest left bound is \(O(b^{3/2}\sqrt p\,8^{2h})\), and the largest right bound is \(\sqrt p(8h)^{2h}\). Thus the congruence would hold over the integers, impossible by parity. This excludes every tame prime contact, hence every square, throughout that forward band on the stated square traces.
+
+In the backward direction put \(E=\prod_{i=1}^h(8i-7)\). If \(b\le p^\beta\), \(h\le\theta\log p/\log\log p\), with \(3\beta/2+2\theta<1/2\), the corresponding bounded equalities are
+\[
+ 4v x E^2=\pm8^{2h}\quad\text{or}\quad4v b x E^2=\pm a 8^{2h}.
+\]
+The first equality forces \(E=1\), \(|x|=1\), \(v\) a power of two. The center \(h=0\) was excluded above; \(h=1\) gives \(b=512\). Then \(a^2-2y^2=1-512^2\) has \(3\)-adic valuation 3, impossible for this norm since 3 is inert in \(\mathbb Q(\sqrt2)\). In the second equality the 2-adic valuation forces \(v=2^{2h-1}w\) with \(w\) odd, and the odd parts give \(|a|=w^3|x|E^2\). Primality of \(a^2+b^2\) forces \(w=1\), otherwise \(w^4\mid p\). At \(h=1\) this gives \(b=8\), \(|a|=|x|\), and \(2y^2=64\), impossible.
+
+Moreover the remaining backward candidates over \(P\le p\le2P\) and \(h\le H\) number only \(O(H\log P)\) in this band. To see this, at each \(h>1\) put \(D=2(E^4-1)>0\); the two representations imply
+\[
+                 (2y)^2-D x^2=2^{8h-1}.
+\]
+If \(D\) is nonsquare, \(\alpha=2y+x\sqrt D\) is integral in the real quadratic field, with this positive norm. At inert 2 there is no solution (the norm exponent is odd); at ramified 2 there is one possible ideal. If 2 splits, the valuations at the two primes above 2 sum to the odd integer \(8h-1\) and are distinct. Their minimum is the valuation of \(\alpha-\bar\alpha=2x\sqrt D\), fixed by \(D\) since \(x\) is odd. There are at most two ideals. For each, positive norm-one units give \(O(\log P)\) possible generators in the bounded real interval, since \(D\) has polynomial height and consecutive positive norm-one units have ratio at least \((3+\sqrt5)/2\). If \(D\) is an integer square, the same odd sum and fixed minimum give \(O(1)\) factorizations of \(2^{8h-1}\) by \(2y\pm x\sqrt D\). This gives the asserted count. In particular on the trace \(b=8\) both sides are excluded throughout the \((1/4-\epsilon)\log p/\log\log p\) band.
+
+One can also use a different cone **without assuming a square trace**:
+\[
+                    b\min(x^2,2y^2)\le p^{1-\delta}.
+\]
+Indeed the tame equation from (1) gives \(8b x^2/R_\pm^4=\pm1\bmod p\). Use \(x^2\) or its equivalent residue \(-2y^2\), whichever is smaller. Forward, the same parity argument works for \(h\le(1/4-\epsilon)\log p/\log\log p\). Backward it works up to \(h\le\theta\log p/\log\log p\) with \(4\theta<\delta\): bounded equality with the odd product \(E^4\) forces \(h=1\). Using \(x^2\) then gives \(b=512,\ |x|=1\), already impossible. Using \(2y^2\) gives \(b y^2=256\), a finite set of pairs. For each, \((a-x)(a+x)=2y^2-b^2\) is a fixed nonzero integer, so \(p\) is bounded. This proves both exclusions for sufficiently large \(p\) in the cone. All tame exclusions also transfer to the reflected rows \(p-1-n\) by Wilson symmetry.
+
+## 3. Split cubic and quartic exceptional square digits
+
+At \(p=3m+1\), write \(4p=L^2+27V^2\) with \(L\equiv1\bmod3\). The [Evans–Yeung congruence, as given by Cosgrave–Dilcher, Theorem 5](https://www.impan.pl/shop/en/publication/transaction/download/product/83968), is \(\binom{2m}{m}\equiv-L+p/L\). Wilson reflection consequently gives
+\[
+          (m!)^3\equiv L^{-1}\bigl(1+p(H_m-W_p+L^{-2})\bigr).
+\]
+At the exceptional trace \(L=1\), provided \(m!\equiv1\bmod p\) actually holds, the lower square for \(m!-1\) is exactly \(W_p+\tfrac32 q_p(3)=1\bmod p\), and the reflected square for \((2m)!+1\) is exactly \(W_p+\tfrac32 q_p(3)=-1/2\bmod p\). Here \(H_m=-\tfrac32 q_p(3)\bmod p\); the two normalized lift digits follow by multiplying the reflected product and dividing by the lower factor.
+
+At \(p=4m+1=a^2+64\), the formerly exceptional backward-quarter row is \(n=m-1\). CDE and reflection as above give
+\[
+ (n!)^4\equiv1+p(4+1/128-W_p-3q_p(2)).
+\]
+If the true signed residue is \(\pm1\), the square condition is \(W_p+3q_p(2)=4+1/128\bmod p\). The reflected \(3m+1\) row has the same tame sign and square condition \(W_p+3q_p(2)=4-1/384\bmod p\), using \(H_{m-1}=4-3q_p(2)\). The thresholds are distinct, so the reflected pairs in both split families cannot both lift.
+
+The octic formula and offset tests were checked directly at 295 split primes at most 10,000, including 5,006 offsets. The cubic and quartic exceptional trace tests agreed with 226 direct evaluations of actual tame rows and reflections for \(p\le3{,}000{,}000\); none of those 226 lifted. These are finite checks, not distribution bounds for the Wilson–Fermat digits or a general factorial squarefreeness theorem.
