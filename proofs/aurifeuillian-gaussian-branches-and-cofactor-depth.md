@@ -115,3 +115,22 @@ For example \(25\log C_{+,j}+9\log C_{-,j}-36\log C_{0,j}\) has leading cubic co
 
 
 The same high-order statements can be read without logarithms: splitting the fixed weights \(a_i\) into positive and negative parts, the difference of the corresponding two actual integer products of layer values has exact valuation \(T_0h+j-1\). For example \(C_{+,j}^{25}C_{-,j}^{9}-C_{0,j}^{36}\) has exact depth \(3h+j-1\) in the stated cubic case. The weights merely collect actual prime contributions. They do not make an argument from absolute size work: writing the rational combination as \(\log P-\log Q\) with fixed polynomial products, \(T_0\) is bounded by the degree of \(Q(1)P-P(1)Q\). At \(j=1\) the *same nonzero polynomial* is evaluated at the actual signed integer \((2/r)2^{(r-1)/2}\). The logarithm of its magnitude grows proportionally to its degree times \(r\), whereas the forced divisor has logarithm \(T_0h\log r=O(T_0r/\log_3 r)\) by the effective radical bound at \(2^{r-1}-1\). Canceling leading archimedean terms of a fixed palette therefore does not defeat the height cost.
+
+
+## Ordinary lifting does not by itself make a branch thin
+
+Let \(G_\sigma^{\rm ord}\) be the odd multipliers that avoid all ordinary squares in branch \(\sigma\), and \(G_\sigma^{\rm W}\) those that avoid the multiples of the genuine Wieferich ranks. Their intersection is the actual squarefree branch. The logarithmic density of \(G_\sigma^{\rm ord}\) among odd multipliers is at least
+\[
+                          \prod_{p\ {\rm ordinary\ in\ branch}}
+                                             (1-1/(p d_p))>0,
+             \qquad d_p=\operatorname{ord}_p(2)/4.
+\]
+Indeed \(p\le4^{d_p}+1\), so the sum of these removal probabilities is bounded by a constant times \(\sum_p1/(p\log p)<\infty\). Each finite intersection obeys the product lower bound by positive correlation of the decreasing valuation events; then pass to the logarithmic limit. The same correlation with \(G_\sigma^{\rm W}\) shows that actual positive upper squarefree density in this branch is **equivalent** to positive upper density of its Wieferich-rank-free indices. This isolates the genuinely wild obstruction in the fixed branch, not merely in the full product.
+
+For a quantitative version, conditioning on divisibility of the odd multiplier by a large prime \(r\) changes the ordinary-survival probability by at most \(O(1/\log r)\). Remove first the ordinary square periods divisible by \(r\); the remaining conditions are independent of that prime coordinate. The one possible period with owner \(p=r\) costs at most \(1/d_p=O(1/\log r)\) conditionally. If \(p\ne r\) and \(r\mid d_p\), group by \(d_p=rm\). Such primes are \(4rmk+1\) and divide \(4^{rm}+1\); there are at most \(O(rm/\log(2rm))\) of them. Therefore even summing the reciprocals of the smallest possible progression integers gives \(\sum_{p:d_p=rm}1/p\ll\log(2rm)/(rm)\). The conditional removal cost is bounded by
+\[
+                   \sum_{m\ge1}\frac1m
+                             \sum_{p:d_p=rm}\frac1p
+                       \ll \frac{\log(2r)}r .
+\]
+This stability does not apply to the unknown Wieferich ranks, where a single rank-\(r\) activation removes every multiple of \(r\) in its branch.
