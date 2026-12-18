@@ -62,9 +62,9 @@ Fix an integer \(d\ge2\) and \(s\) distinct nonzero shifts. For every fixed \(\d
 \[
             H=o(N),\qquad \bigl((1-1/d)L+O_{d,C}(1)\bigr)H\le (1-\delta)N,
 \]
-where the bounded constant in the criterion may be chosen in terms of the fixed data. Then the normalized ratios have no product relation modulo rational \(d\)-th powers. In particular the interval constant may approach \(\sqrt{d/((d-1)s)}\) at scale \(\sqrt N\). With only prime indices it may approach \(\tfrac12\sqrt{d/((d-1)s)}\) at scale \(\sqrt{N\log N}\), by the uniform short-interval prime upper bound.
+where the bounded constant in the criterion may be chosen in terms of the fixed data. Then the normalized ratios have no product relation modulo rational \(d\)-th powers. In particular the interval constant may approach \(\sqrt{2/s}\) at scale \(\sqrt N\). With only prime indices it may approach \(1/\sqrt{2s}\) at scale \(\sqrt{N\log N}\), by the uniform short-interval prime upper bound.
 
-To prove this, reduce proposed exponents modulo \(d\), discard zero exponents, and write \(a_{n,c}\in\{1,\dots,d-1\}\) for the remaining ones. Put \(M=N+H\) and
+To prove this, reduce proposed exponents modulo \(d\), discard zero exponents, and write \(a_{n,c}\in\{1,\dots,d-1\}\) for the remaining ones. Replacing every positive exponent by its complement \(d-a_{n,c}\) preserves a relation, by inversion modulo powers. Choose the version with \(\sum a_{n,c}/d\le L/2\). Put \(M=N+H\) and
 \[
                     F(z)=\prod_{(n,c)}(1+cz/n!)^{a_{n,c}/d}.
 \]
