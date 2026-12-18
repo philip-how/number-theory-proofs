@@ -126,3 +126,21 @@ for (let p = 5; p <= N; p += 2) if (!composite[p]) {
 }
 console.log({checked,wieferich,hits});
 ```
+
+
+## Narrow strips about irrational slopes at the actual prime scale
+
+The companion argument also screens some non-affine prime-index windows. Fix \(C>1\), a nonzero integer \(c\) with an odd prime divisor, and let \(\mu(C)\) be the irrationality exponent of \(C\). If \(\mu(C)>2\), then for every
+\[
+                      0<\eta<\frac{\mu(C)-2}{2(\mu(C)-1)}
+\]
+(with the right side interpreted as \(1/2\) for a Liouville number), there are arbitrarily large \(X\) such that, for all but \(o(X/\log X)\) integers \(n\in[X,2X]\), no prime divisor of \(2^n+c\) satisfies \(|p-Cn|\le X^\eta\). This concerns actual comparable primes and exponents, and is an exclusion even at depth one. It provides a relative-density-one conclusion on the prime rows along these scales.
+
+Choose \(\mu'<\mu(C)\) and \(2<\lambda<2(\mu'-1)\) such that \(\eta<1/2-1/\lambda\). Along rational approximants \(A/B\) with \(|C-A/B|<B^{-\mu'}\), take \(X=B^\lambda\). A candidate yields the integer \(h=B(p-1)-An\) with
+\[
+                  |h|\ll B X^\eta+B+X B^{1-\mu'}=o(\sqrt X),
+                  \qquad A=o(\sqrt X).
+\]
+The actual divisibility implies \(p\mid((-c)^A2^{\max(h,0)}-2^{\max(-h,0)})\). The integer is nonzero, because \(c\) has an odd prime divisor, and its log absolute value is \(O_c(A+|h|+1)\). Since \(p\asymp X\), for each \(h\) this admits only \(O_c((A+|h|+1)/\log X)\) primes; for each such prime and \(h\) the relation determines at most one \(n\). Summing over \(|h|\le H=o(\sqrt X)\) gives \(O_c((H+1)(A+H+1)/\log X)=o(X/\log X)\).
+
+An irrationality exponent strictly above 2 is not needed for every growing strip. If \(C\) has unbounded continued-fraction partial quotients, take convergents \(A/B\) with \(|C-A/B|<(LB^2)^{-1}\), where the next partial quotients \(L\) tend to infinity. At \(X=B^2 L\) the same argument gives \(H=o(\sqrt X)\) for a strip of width \(L^{1/2-\varepsilon}\), any fixed \(0<\varepsilon<1/2\). This includes well-approximated scales even for many slopes with irrationality exponent 2. None of these strip bounds covers general unscreened proportional bands.
