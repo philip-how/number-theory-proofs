@@ -54,3 +54,23 @@ The residues \(r_m=(-2^m\bmod p^2)\) for \(m\in S\) are distinct. If two ordered
 For an ordinary \(p\), the prime-square period is \(p\,\operatorname{ord}_p(2)\ge p\log_2(p+1)\). If \(P\asymp X\), \(Y\le P\), and \(L\) is the amplifier length, the full exponent segment occupies only a bounded number of intervals of this length. Consequently the ordinary-prime contribution to \(D\) is \(\ll_{k,\epsilon}P^{1+1/k+\epsilon}\) when \(Y\le P^{2/k}\). Taking \(k=2\), \(Y=P\) gives \(P^{3/2+\epsilon}\); smaller arcs give any fixed exponent greater than 1.
 
 For Wieferich primes the period is \(d=\operatorname{ord}_p(2)\). Dividing into segments of this length gives a per-prime upper bound \(\ll (1+L/d)\min(d,L)^{1/k}P^\epsilon\). Among primes in the band, the number of primes with \(d\le Z\) is \(\ll Z^2/\log P\), by the logarithmic size of \(\prod_{1\le j\le Z}(2^j-1)\). For \(P\asymp X\) and \(Y\) a fixed positive power of \(P\), split at \(d=\sqrt P\) and sum geometrically below this cutoff. Above it use the prime number theorem. This gives \(\ll_{k,\epsilon}P^{3/2+1/(2k)+\epsilon}\) for the Wieferich contribution, even without restricting to the primes that are also Wieferich to base 3. Neither estimate reaches the threshold needed for the near-linear square-owner exclusion.
+
+
+### Growing-order moments and exact run rigidity
+
+One may use the moment bound before inserting a fixed-\(k\) divisor estimate. For an interval of length \(B\) within one period, it reads
+\[
+ |S|\le\left(kB(1+Y^k/p^2)\max_{u\le Y^k}d_k(u)\right)^{1/k};
+\]
+indeed, in the modular variant at most \(1+Y^k/p^2\) distinct integer products are congruent to a given first product. Write \(H=\log P\), take \(Y=\exp(H^a)\) with fixed \(2/3<a<1\), and \(k=\lfloor2H/\log Y\rfloor\). For ordinary primes in \(P\asymp X\), the amplifier length is less than a period for large \(P\). Then uniformly
+\[
+ |S|\le \exp\!\left((1/a-1/2+o(1))H^a\right).
+\]
+To verify it, put \(Z=H^a/(\log H)^3\). For each exponent \(e_q\) in \(u\), the small primes \(q\le Z\) contribute
+\[
+ \frac1k\log\binom{k+e_q-1}{e_q}\le f(e_q/k),
+ \qquad f(t)=(1+t)\log(1+t)-t\log t .
+\]
+Since \(f\) is concave, \(\sum_q(e_q/k)\log q\le\log Y\), and there are at most \(Z\) small primes, their total is \(O(Z f(\log Y/(Z\log 2)))=o(H^a)\). The large primes contribute at most \((\log k/\log Z)\log Y=((1-a)/a+o(1))H^a\), by bounding each binomial by \(k^{e_q}\). Finally \(\log(kB)/k\le(1/2+o(1))H^a\). This saves relative to the trivial \(Y\) contacts per prime but still falls short of the needed small-arc bound.
+
+A distinct exact restriction holds for short-lag runs. If \(Y<p\), two pairs of contacts with the same lag \(h\) and the same sign ratio have the same rational ratio of their positive magnitudes: cross-multiplying shows that the determinant is a multiple of \(p^2\) of absolute value less than \(Y^2\). Thus a length-\(J\) run at a prescribed lag and constant sign ratio has an exact common reduced ratio \(a/b\), with both \(a,b\le Y^{1/(J-1)}\). The prime divides \(b2^h-\sigma a\), with \(\sigma\) the common sign ratio. Exclude the cases where this marker is the integer zero (genuine doubling runs). For \(h\le H_0\), \(a,b\le R\), summing the marker logarithmic sizes bounds the number of possible primes in \([P,2P]\) by \(O(R^2 H_0(H_0+\log(2R))/\log P)\). With \(J\gg\log P\) and \(H_0\le P^{1/2-\epsilon}\), almost all primes do not support any such unexpected run. The principal amplified packet has long lags comparable to \(X\), so this short-lag exclusion is not a proof of rarity of its owners.
