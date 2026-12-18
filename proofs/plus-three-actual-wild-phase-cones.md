@@ -44,3 +44,18 @@ Proof: set k=(an−b)/p and c=b+k. Then p divides the nonzero numerator of 2^c�
 Exact check on earlier known ordinary singleton (n,p)=(395,937): q_937(2)=591 and q_937(3)=132, with 395*591≡132 mod 937. Smallest sup-height rational witness is (a,b)=(19,9), giving k=8 and c=17; 937 divides 2^17+3^19. Direct modulo 937³ gives 2^395+3≡381038546, nonzero with valuation two. This check illustrates the certificate, not a fresh discovered hit.
 
 The ordinary class is a necessary hypothesis throughout; if the base-2 order fails to lift there is no quotient by its first nonzero Fermat digit.
+
+
+## Rational labels scaled to the prime, and square depth at a nonordinary prime
+
+In the rational-label result, take \(P\ge X\) and allow \(1\le a\le p^\mu,\ |b|\le p^\nu\), where \(\mu,\nu\ge0\) satisfy
+\[
+        3\mu+\nu<1,\qquad 2\mu+2\nu<1.
+\]
+Then density-one prime rows \(X<n\le2X\) exclude all such ordinary owners \(p\ge X\) admitting a label with \(an\ne b\), with **no imposed upper prime bound**. Indeed, apart from finitely small rows \(k=(an-b)/p\ge1\): \(b<p/2\) excludes a negative \(k\), and if \(k=0\) then \(n\le p^\nu\), and \(p\mid 2^b-(-3)^a\) with \(b=an\); in that case \(p\le X^{1/(1-\mu)+o(1)}\) is not forced merely by the label. To include these \(k=0\) cases uniformly, separate them as follows. For \(p\) so large that a \(k=0\) representation is possible with \(b=an\), the label is the literal integer \(\alpha_p=n\), not an independent short slope. The power-scale exclusion just stated is therefore for labels with \(an\ne b\); this exclusion is automatic for dyadic prime bands with \(p^\nu<X\). Under this necessary nontriviality condition, \(p\le(2X)p^\mu+p^\nu\), hence \(p\ll X^{1/(1-\mu)}\). In dyadic size \(P\), the general box estimate has
+\[
+ A\asymp P^\mu,\qquad C\ll 1+P^\nu+XP^{\mu-1}.
+\]
+Expanding \(AC(A+C)\) gives terms bounded by \(P^{2\mu+\nu}\), \(P^{\mu+2\nu}\), \(XP^{3\mu-1}\), \(XP^{2\mu+\nu-1}\), and \(X^2P^{3\mu-2}\). At the stated prime ceiling the first two save a fixed power over \(X\) under the displayed inequalities; the other terms save a power by \(P\ge X\). Summing \(O(\log X)\) dyadic sizes proves the claim. In particular the symmetric nontrivial label range extends to \(a,|b|\le p^{1/4-\epsilon}\). This natural-height formulation must exclude the identity label \(b=an\) at exponentially large \(p\); it is not a bound on all wild residues close to such an integer.
+
+More generally let \(\tau_p=v_p(2^{p-1}-1)\), \(\sigma_p=v_p(3^{p-1}-1)\), and restrict to the correct tame phase. The exact logarithmic identity gives depth \(\sigma_p\) on every such row if \(\sigma_p<\tau_p\). Otherwise the slope \(\beta_p\) is integral and the depth is precisely \(\tau_p+v_p(n-\beta_p)\). Consequently the same rational-marker argument applies above depth \(\tau_p\) at **any** prime with an integral slope, if the actual owner has depth at least \(\tau_p+1\), using \(\beta_p\bmod p\). The higher-order polynomial argument applies with \(m=h-\tau_p\) when \(m\ge2\). At ordinary primes \(\tau_p=1\), reproducing the original statements. For actual common-Wieferich squares of depth exactly two with \(\tau_p\ge2\), there is no extra wild congruence from square divisibility, so these extensions do not cover that obstruction.
