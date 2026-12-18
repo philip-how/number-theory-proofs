@@ -17,3 +17,18 @@ For several colors \(S\), build the companion chain in just one of them and choo
 b(2^N-1)>\left(\prod_{s\in S}2^{s+1}\right)^{m+1}u_m^{|S|+1}/r_0.
 \]
 The known distinct-prime factorizations of the [first twelve Fermat seeds](https://maths-people.anu.edu.au/brent/pd/rpb161.pdf) give \(t=12\). In particular, if \(2^n+1\) were squarefree only finitely often, the Mersenne ratio \(b(2^N-1)/N^{13}\) would be unbounded on this chain. No upper bound ruling out that behavior is proved here. The implication deliberately uses extremal exponent choices, not typical rows.
+
+
+## A reusable carrier and a quantitative amplification
+
+The same covering hypothesis gives a quantitative improvement without using Nagell–Ljunggren. Fix a palette \(S\) of \(t\) colors, a color \(s_0\in S\), and a large integer \(K\). Let \(L\) be the product of the odd primes up to \(1+K\max_{s\in S}2^{s+1}\); thus \(\log L=O_S(K)\) by Chebyshev's estimate. Set \(C_0=2^{s_0+1}\). By the [primitive divisor theorem](https://zenodo.org/records/2131326), choose \(r_0\) of exact order \(C_0L\), and recursively choose \(r_{i+1}\) of exact order \(C_0Lr_i\). There are no exceptional ranks for large \(K\). These are increasing primes congruent to 1 modulo \(L\). Every chain vertex has an order with composite odd part, so is distinct from every pure prime-rank owner \(p_{i,s}\).
+
+For \(p_{i,s}=1+2^{s+1}r_i k\) we must have \(k>K\): otherwise an odd prime divisor \(q\) of \(1+2^{s+1}k\) divides \(L\), and hence divides \(p_{i,s}\), which is greater than \(r_i>L\ge q\). Now put \(U=L\prod_{i=0}^m r_i\). Every vertex \(r_i\), including \(r_0\), contributes a square by LTE: its original odd rank is \(L\) or \(Lr_{i-1}\), and the multiplier to \(U\) contains \(r_i\). All selected pure owners also contribute squares. Consequently, for \(N=2^{1+\max S}U\),
+\[
+\frac{b(2^N-1)}{N^{t+1}} >
+\frac{(K^t\prod_{s\in S} 2^{s+1})^{m+1}}
+{(2^{1+\max S})^{t+1}L^{t+1}}.
+\]
+In a single color the same bound with the appropriate fixed power-of-two constant holds for \(b(2^{2^s U}+1)/(2^sU)^2\), since all the odd multipliers are odd.
+
+Take \(K=m\) and increase \(m\). The logarithm of the lower bound is \(t m\log m-O_S(m)\). Also \(r_0\le 2^{C_0L}\) and \(r_{i+1}\le 2^{C_0Lr_i}\); after rescaling by a sufficiently large fixed multiple of \(C_0L\), the chain is bounded above by \(m\) applications of the exponential function. Since \(\log N\le O_S(\log L)+(m+1)\log r_m\), the iterated logarithm \(\ell=\log^* N\) is at most \(m+O_S(\log^*m+1)\). The ratio is therefore at least \(\exp((t-o(1))\,\ell\log\ell)\) along these exponents, whose odd parts are squarefree. This strengthens the consequence of the hypothetical covering, but gives no upper bound contradicting it.
