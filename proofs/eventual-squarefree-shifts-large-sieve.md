@@ -98,6 +98,17 @@ The frequencies \(h/p\) across these primes are all distinct and separated modul
 
 For a fixed progression \(n=n_0+Rt\), the same proof applies with \(d_p'=\operatorname{ord}_p(2^R)=d_p/\gcd(d_p,R)\) and the allowable witnessing residue coset \(-2^{n_0}\langle 2^R\rangle\bmod p\). For \(p\nmid R\) the order modulo \(p^2\) is \(pd_p'\) and every lift of that coset is hit. For fixed \(R\), uniformly over \(n_0\), this gives the same powers of \(X\) for blocks of \(H\) consecutive progression indices, with constants allowed to depend on \(R\). For all residue classes \(n_0\bmod R\) simultaneously use the union bound.
 
+## Longer shift intervals: higher moments and an exponential estimate
+
+The dual large sieve is convenient when the interval length \(Y\) and block length \(H\) are comparable. For a much longer shift interval, CRT yields a stronger bound. Let \(Q\le\sqrt H\) be large and take the same ordinary prime set comparable to \(Q\), with \(\mu=\sum_p d_p/p\gg Q^{0.510}/\log Q\). For every fixed integer \(k\ge1\) the proportion of shifts for which fewer than \(\mu/2\) of these primes witness a square in every \(H\)-block is
+\[
+ \ll_k \mu^{-k}+Q^{2k}/Y.
+\]
+To prove this, expand the \(2k\)-th power of the centered witness count \(\sum_p f_p(c)\). In one term the distinct prime moduli have product \(P\le Q^{2k}\). The average over a full period is the product of its one-prime averages. Since the absolute average of each individual factor \(f_p^j\) is at most \(2d_p/p\), the average over an arbitrary interval of length \(Y\) differs from the product average by at most
+\(2(P/Y)\prod_{p\ {\rm distinct}}(2d_p/p)\): tile by full periods and bound the leftover by the absolute sum over a period. Summing the errors gives \(O_k((Q^{2k}/Y)(1+\mu)^{2k})\). The full-period contribution to the moment is that of independent centered Bernoulli variables; only terms in which every prime appears at least twice survive, giving \(O_k((1+\mu)^k)\). Markov proves the assertion. For \(Q=\lfloor\sqrt H\rfloor\) and, for example, \(Y\ge H^{(1+0.255)k}\), the resulting exceptional proportion is \(O_k(H^{-0.255k}(\log H)^k)\).
+
+If \(Y\ge\exp(2Q)\), the full product of the prime moduli is at most \(Y\) by the prime number theorem. On a full period the witness indicators are exactly independent, and the Bernoulli Chernoff lower-tail bound is \(\exp(-\mu/8)\) for fewer than \(\mu/2\). An arbitrary interval of length \(Y\) can contain at most one extra period's worth of such residue classes beyond its complete periods. Thus its exceptional proportion is at most \(2\exp(-\mu/8)\). Again this is a moving-shift statement, not a criterion deciding a given fixed shift.
+
 ## An optional exponent improvement using the prime-predecessor law
 
 If one uses the claimed [Poisson–Dirichlet law for prime predecessors, Theorem 1.1](https://github.com/openai/math/tree/main/preprints/The-Poisson-Dirichlet-Law-for-Prime-Predecessors-September-24-2026) as an additional input, then for every fixed
