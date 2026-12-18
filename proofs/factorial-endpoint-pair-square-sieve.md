@@ -21,3 +21,13 @@ If A≤q0, Fourier completion over both intervals of length at most q0 gives O_h
 From U=x⁴−(5/2)x²+9/16, D=4x³−5x and q=ax/4+O(a/x+a²/x), iterate q=a(U−ε)/D+q²/D to get q=ax/4+a(a−20)/(64x)+O((a+a²+a³)/x³). Multiply by x: xq−ax²/4−a(a−20)/64 has denominator dividing 64 (x at most half-integral) and tends to zero if a=o(x^{2/3}), so it vanishes. Set B=a(a−20)/64; substitution gives (5+a/2)B+a(9/16−ε)+B²/x²=0. An unbounded a leads positive leading cubic, contradiction. With bounded integer a, pass any repeated value to arbitrarily large x; constant part must vanish, then B=0, and ε≠9/16 gives contradiction. Thus s=o(p^{3/7}) pointwise at h=4. 
 
 The argument uses the paired ratio, so it does not bound an isolated square divisor. A true pair also satisfies a reflected condition \(p\mid s!\pm1\), which is not used here.
+
+## Two different fixed shifts
+
+The same density-one exponent holds for real pairs \(p^2\mid n!+c_1\) and \(p^2\mid(n+h)!+c_2\) with arbitrary fixed nonzero integers \(c_1,c_2\). For large \(p\), the factorial ratio is \(c_2/c_1\bmod p^2\). In the argument replace \(U-\epsilon\) by \(P=cU-\epsilon\) and \(D\) by \(P'=cU'\), where \(c=|c_1|\) and \(\epsilon=(-1)^h\operatorname{sgn}(c_1)c_2\). Bounded \(s\) cannot produce a pair for large \(p\): if \(P\ne0\) then \(p\mid P\) is impossible, and if \(P=0\) then \(p\mid P'\) is impossible as \(U'>0\) at \(s\ge h\). For growing \(s\) the positivity and size estimates are unchanged. The two-dimensional argument is unchanged as well: at \(h=3\), \(c(x^3-x)-\epsilon\) is squarefree over \(\mathbf Q\), since a repeated root would require \(27\epsilon^2=4c^2\).
+
+For the one-dimensional fallback, the same coefficient calculation at \(h=3\) would require \(a^2=27c^2\) if the discriminant were a square polynomial, impossible in integers. At \(h\ge4\), the linear difference between \(P'\) and a putative square root is \(2ax/h\), giving
+\[
+xU'/h-U+\epsilon/c = a x^2/(ch^2).
+\]
+For \(h\ge5\) its nonzero term of degree \(h-2\) rules this out. At \(h=4\) the only possible exception is \(\epsilon/c=9/16,\ a=20c\). Then the small root in the quadratic equation \(q(P'-q)=aP\) is \(q=5cx\), so \(p=P/q=x(x^2-5/2)/5\). Since \(2x\) is odd, this would express an integer prime as an odd integer divided by \(40\), impossible. This exceptional parameter can therefore be discarded rather than counted by the square sieve.
