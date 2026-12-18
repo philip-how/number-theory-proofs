@@ -62,3 +62,14 @@ by the binomial entropy bound, with \(0\log0=0\). The factor \(t^j\) cancels the
 Markov therefore gives large \(d=M/c\) with \(c\le y^K\) for fixed \(K\) and with the entire band sum of \(L(r)\) at most \(d\) times this bound. It controls the total log heights of actual repeated primes in that rank band, not just the largest one; ranks farther down are not covered by this mass bound.
 
 The method alone cannot clear all ranks: for squarefree \(M\) and fixed \(0<\nu<1\), \(\sum_{r\mid M}r^\nu=M^{\nu+o(1)}\). Thus one hypothetical repeated prime of log height \(r^\nu\) at each rank would fit under (2) by a power margin. The cutoff (1) does not establish that any chosen row is squarefree.
+
+## Many exponents in a prescribed size range, and a bound without abc
+
+A large freely varying prime can be added to the primorial. Fix \(0<\alpha<1\), let \(X\to\infty\), take \(y=(\log X)^\alpha\), and write \(P=\prod_{\log y<q\le y}q\). For each source prime \(\ell\in[X/P,2X/P]\), run the same packing with \(M=P\ell\), sampling only \(c\mid P\). Formula (3) is now an upper bound rather than an identity using all ranks, since the sampled own ranks \(d=P\ell/c\) are only a subset of the divisors of \(M\). Its upper bound is unchanged. With positive weight on \(c\le y^K\) (fixed \(K\)), one obtains at least one such \(d\) for every source prime. These exponents are distinct because \(\ell\) is their unique prime factor larger than \(y\). Their sizes lie in \([X/y^K,2X]\), and
+\(\log y\asymp_\alpha\log_2 d\), \(C\log_3 M\asymp_\alpha\log_2 d\). So (1) still holds and the prime number theorem gives \(X\exp(-O_\alpha((\log X)^\alpha))\) or more exponents in this range. The same positive-weight argument as before also allows a prescribed \(c\)-band \([y^a,y^b]\), with changed constants.
+
+Without using abc, the elementary substitute for (2) is \(\sum_{r\mid M}L(r)\ll M\), by the same disjointness and the logarithmic size of the product of the rows. Choose \(z=\log y/\log_2 y\) (in both constructions). Then \(C\asymp z\). Formula (3) without \(\log_3 M\), and the same proper-rank comparison using \(r\le d/z\), give the entirely elementary-radical cutoff
+\[
+                  \log p\ll \frac{d\log_3 d}{\log_2 d}
+\]
+on families of the same stated abundance. Only prime distribution facts such as Mertens' theorem and the prime number theorem are used in this weaker conclusion. The checked radical inequality improves it by one factor of \(\log_3 d\).
