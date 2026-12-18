@@ -25,7 +25,7 @@ On \(Y<p\le2Y\) those with a prescribed \(d\) divide \(A^d-1\), so there are at 
 \[
  0\le \Delta_P-\Delta\ll_{R,A_1,\ldots,A_k} P^{-1/2}.
 \]
-Taking fixed \(P\) sufficiently large proves \(\Delta>0\). In an interval of \(X\) indices, each omitted test with \(P<p\le Q(X)\) excludes at most its fractional contribution times \(X\) plus 1. The total relative error is \(O(P^{-1/2}+k\pi(Q(X))/X)\), uniformly in the initial point. The finite set of constraints at \(p\le P\) is periodic, so first take \(X\to\infty\) and then \(P\to\infty\). This proves the density assertion. For background on the summable order tail in a related setting see [Granville and Soundararajan, *A binary additive problem of Erdős and the order of \(2\bmod p\)*](https://doi.org/10.1016/j.jnt.2003.09.001); no priority claim for the local estimates.
+Taking fixed \(P\) sufficiently large proves \(\Delta>0\). In an interval of \(X\) indices, each omitted test with \(P<p\le Q(X)\) excludes at most its fractional contribution times \(X\) plus 1. The total relative error is \(O(P^{-1/2}+k\pi(Q(X))/X)\), uniformly in the initial point. The finite set of constraints at \(p\le P\) is periodic, so first take \(X\to\infty\) and then \(P\to\infty\). This proves the density assertion. For background on the summable order tail in a related setting see [Granville and Soundararajan, *A binary additive problem of Erdős and the order of \(2\bmod p^2\)*](https://dms.umontreal.ca/~andrew/PDF/wieferich.pdf); no priority claim for the local estimates.
 
 ## A uniform explicit bound for one dyadic shift
 
