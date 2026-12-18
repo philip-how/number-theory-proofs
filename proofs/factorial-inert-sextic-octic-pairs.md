@@ -65,3 +65,12 @@ The gamma arguments correspond modulo \(p\) to the factorial rows \(5m+1,7m+2\) 
 This gives symmetric width \((1/4-\epsilon)L\) and sharper one-sided widths. The \(p\equiv7\bmod8\) orbit is reflective and gives no analogous new paired statement here.
 
 For either of the two inert octic classes, count for each \((h,k)\) over the \(O(\sqrt X)\) possible norm coordinates \(u\) or \(y\). The nonzero linear factors \(2Bu\pm A\), or \(2A^2 y\pm B^2\), have logarithmic height \(O(\log X+H\log(2H))\) for \(|h|,|k|\le H\); nonvanishing for the signed target was proved above. This gives \(O(\sqrt X H^2[1+H\log(2H)/\log X])\) possible paired incidences, or \(O(\sqrt X H[1+H\log(2H)/\log X])\) for equal offsets. Thus all such paired contacts are absent on a density-one set of primes when \(H\le X^{1/6-\delta}\), or \(H\le X^{1/4-\delta}\) for equal offsets. These results cannot exclude either member of a pair in isolation.
+
+
+## A quadratic sign test at \(p\equiv7\bmod8\)
+
+There is an elementary partial test in this last inert octic class. Write \(p=8m+7\) and let \(\chi\) be the quadratic character. Then
+\[
+                         \chi\big((3m+2)!/m!\big)=1 .
+\]
+To see this, map \(1,\ldots,4m+3\) to itself by doubling and then replacing \(2j\) by \(p-2j\) whenever it is larger than \((p-1)/2\). This is a permutation. As \(\chi(2)=1\) and \(\chi(-1)=-1\), comparison of the character sums before and after shows that the sum on \(I=\{2m+2,\ldots,4m+3\}\) is zero, hence its character product is \((-1)^{m+1}\). The map sends the interval \(m+1,\ldots,3m+2\) onto \(I\), its first \(m+1\) entries by doubling alone and its last \(m+1\) by doubling and reflecting. The additional sign \((-1)^{m+1}\) cancels that product. So the two exact factorials cannot hit **opposite** signs of 1 at the same prime. For offsets the ratio character is multiplied by the explicit quadratic character of the two short factors. This does not exclude same-sign pairs or an individual hit. The [higher dyadic tower marker](factorial-sixteenth-inert-gamma-pair.md) treats other pairs at these primes.
