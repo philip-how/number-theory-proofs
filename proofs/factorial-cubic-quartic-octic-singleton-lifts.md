@@ -129,6 +129,29 @@ It follows that \(\gg P^{2/3}/\log P\) primes in each sufficiently large dyadic 
 
 These concern actual isolated divisors \(p\) in these bands. They do not rule out other primes dividing the same rows.
 
+### Seven simultaneous bands for a fixed finite shift menu
+
+Fix a finite set of nonzero integer shifts and any \(\theta<1/24\). In every sufficiently large dyad there are \(\gg P^{2/3}/\log P\) primes \(p=8m+1\), \(P<p<2P\), such that
+\[
+ p\nmid n!+c\qquad
+ \left(c\text{ in the fixed menu},\ 1\le j\le7,\
+ |n-jm|\le\theta\,\frac{\log p}{\log\log p}\right).
+\]
+These are seven bands at the **same prime**. Use the Coleman family just constructed with \(p=x^2+2y^2=a^2+b^2\) and \(|x|\ll P^{1/6}\). Choose \(1/3+4\theta<\beta<1/2\) and retain \(b\ge P^\beta\). Discarding \(b<P^\beta\) removes only \(O(P^{1/6+\beta+o(1)})\) primes. Indeed, each pair \((x,b)\), of which there are \(O(P^{1/6+\beta})\), fixes the nonzero norm \(a^2-2y^2=x^2-b^2\) in \(\mathbb Q(\sqrt2)\). There are \(P^{o(1)}\) ideals of this norm, and \(O(\log P)\) generators per ideal with both coordinates bounded by \(O(\sqrt P)\), by the unit theorem and the nonzero norm. The parity of \(x,b\) excludes zero norm.
+
+It is convenient to handle every nonzero shift \(u/v\) in a fixed rational menu, with \(u,v\) coprime and \(v>0\); the possible signed reciprocals from reflection enlarge the menu only finitely. If \(R=A/E\) is the tame ratio of the offset factorial to its anchor, a contact at \(m\), \(2m\), or \(3m\) displaced by the chosen offset forces, respectively,
+\[
+ v^4 A^4\equiv\pm 8b x^2 u^4 E^4,\qquad
+ v^2 A^2\equiv\pm 2b u^2 E^2,\qquad
+ b v^4 A^4\equiv\pm 2x^2 u^4 E^4
+ \quad(\bmod p).
+\]
+The displayed statements refer to the ratios at the corresponding anchors. The forward ratios at \(m,2m,3m\) are products of \(8i-1,4i-1,8i-3\), respectively, divided by \(8^h,4^h,8^h\). The backward ratios put a signed power of 8 or 4 in the numerator and the corresponding odd products in the denominator.
+
+For the three congruences the two absolute sides have sum \(<p\) throughout the claimed widths: odd products to the fourth power cost at most \(p^{4\theta+o(1)}\), to the second power at most \(p^{2\theta+o(1)}\), and \(b x^2\ll P^{5/6}\). At \(m,2m\) forward, equality of the two-adic valuations forces \(h\) bounded (the numerator is odd and the denominator grows as a power of 2), and then the side containing \(b\) is too large. Backward the \(b\)-side is at least \(P^\beta\) while the other is \(P^{o(1)}\). At \(3m\) the \(b\)-side is at least \(P^\beta\) both ways, and its opponent is at most \(P^{1/3+4\theta+o(1)}\), again excluding equality. At the midpoint \(4m\), Wilson gives \(((4m)!)^2=-1\bmod p\). The resulting numerator \(v^2 A^2+u^2 E^2\) is positive and \(<p\). Finally \(n!(p-1-n)!\equiv(-1)^{p-n}\bmod p\) transfers the three lower bands to the three upper bands with signed reciprocal targets.
+
+The bands control only the displayed prime. Even allowing such logarithmic-width bands around these fixed fractions for *every* prime would give only \(O(X/\log\log X)\) incidences with rows \(n\in[X,2X]\), by the prime number theorem. Hence this cannot alone exclude a positive-density square-divisor cover of the factorial rows.
+
 ## 3. Split cubic and quartic exceptional square digits
 
 At \(p=3m+1\), write \(4p=L^2+27V^2\) with \(L\equiv1\bmod3\). The [Evans–Yeung congruence, as given by Cosgrave–Dilcher, Theorem 5](https://www.impan.pl/shop/en/publication/transaction/download/product/83968), is \(\binom{2m}{m}\equiv-L+p/L\). Wilson reflection consequently gives
