@@ -2,6 +2,8 @@
 
 *AI-assisted proof note. The sieve tests whether an actual prime can divide any term of a polynomial exponent sample, not just whether a formal period has small representative. It does not exclude all isolated square factors.*
 
+**Relation to the earlier note.** The support bounds in Parts 1–2 are rederived here from complete-splitting tests. The [earlier polynomial-support proof](polynomial-exponents-sparse-prime-support.md) already proves those bounds and gives the general monodromy exponent. The added conclusions here are the reciprocal tame-period sums in Part 3 and the smooth-index extension below.
+
 Fix multiplicatively independent nonzero rational numbers \(A,B\), and \(P\in\mathbb Z[T]\) of degree at least two. Ignore primes dividing the numerator or denominator of \(AB\). Call \(p\) **admissible** if \(A^{P(t)}\equiv B\bmod p\) for at least one integer \(t\). In particular, take \(A=2,B=-3,P(T)=T^2\) for the quadratic sample \(2^{t^2}+3\).
 
 1. Unconditionally, the admissible primes have relative natural density zero.
