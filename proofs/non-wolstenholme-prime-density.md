@@ -2,7 +2,7 @@
 
 *AI-assisted proof note. This is a separate Bernoulli-number result, not a solution of the fixed-shift questions in Erdős #1102.*
 
-The primes \(p>5\) for which \(p\) does **not** divide the numerator of \(B_{p-3}\) have lower relative natural density at least **25.002%**, and lower relative prime-harmonic density greater than **35.654%**. We use [Bachmann's Wolstenholme matrix](https://arxiv.org/html/2612.09531v1), extending the rank estimates at primes below its original pole-free range and proving extra divisibility in both prime types. No \(abc\) or Riemann hypothesis is used.
+The primes \(p>5\) for which \(p\) does **not** divide the numerator of \(B_{p-3}\) have lower relative natural density at least **25.002%**, and lower relative prime-harmonic density greater than **35.79%**. We use [Bachmann's Wolstenholme matrix](https://arxiv.org/html/2612.09531v1), extending the rank estimates at primes below its original pole-free range and proving extra divisibility in both prime types. No \(abc\) or Riemann hypothesis is used.
 
 ## Matrix, scaling, and nonvanishing
 
@@ -177,5 +177,39 @@ Set \(m=\bar\rho\), \(V=\|g\|_2^2/L\) and \(E=\|g+g(\cdot+\tau)\|_2^2/L\). The F
  A(1-m)\le (K+\beta)m(1-m)-2\gamma m(1-2m)_+
 \]
 along any limit of \(m\). For \(0\le m\le 1/2\) divide by \(1-m\). The right side \((K+\beta)m-2\gamma m(1-2m)/(1-m)\) is strictly increasing: the derivative of the subtracted rational factor before \(2\gamma\) is at most 1. The certificate verifies exactly that this expression at \(m=0.35654\) is less than \(A\). This proves the strict **35.654%** lower bound, also for reciprocal-prime weights by partial summation.
+
+
+#### Four-shift improvement to 35.79%
+
+Define \(J_{k,t}(\omega)=\sum_{h=1}^{k-1}(k-h)\cos(ht\omega)\). A sharper [exact Fourier certificate](../code/non-wolstenholme-four-shift-fourier-check.js) gives
+\[
+ C(\omega)\ge -B+\sum_i a_iJ_{k_i,t_i}(\omega),\qquad B=0.04996,
+\]
+with the following rational constants:
+\[
+ \begin{array}{c|c|r}
+ k_i&t_i&a_i\\\hline
+ 2&55/40&0.01063594\\
+ 2&56/40&0.00520385\\
+ 2&62/40&0.00503962\\
+ 4&29/40&0.00201319\\
+ 4&30/40&0.00146108
+ \end{array}
+\]
+For \(\omega\ge18\) the earlier \(2.654/\omega^2\) tail estimate proves the bound directly. In \([0,18]\) the residual second derivative is less than \(4.3\) in absolute value: the added contribution is less than \(0.081\). The certificate verifies a margin of at least \(0.000005\) at each point of the mesh of width \(1/400\); the interpolation loss is less than \(0.00000336\). It uses 650 atanh terms for logarithms and 155 Taylor terms for sine and cosine with fixed-point scale \(10^{80}\). All trigonometric arguments have magnitude below 57; the Taylor tail is bounded by \(57^{310}/310!<10^{-94}\), the log truncation by \(10^{-50}\), and the accumulated rounding error even with \(155^2e^{57}\) amplification is below \(10^{-49}\). The combined error is below \(10^{-40}\).
+
+The extra improvement comes from applying positivity to **four translates at once**. For \(x_1,\dots,x_4\in[0,1]\),
+\[
+                          \sum_{i<j}x_ix_j\ge\sum_i x_i-1.
+\]
+The difference is affine in each variable separately, so its minimum is attained at a vertex; with \(j\) ones the difference is \(\binom{j}{2}-j+1\ge0\). Apply this pointwise to the four translates \(\rho(\cdot+jt)\), \(0\le j\le3\), taking \(\rho=0\) off the interval. For an individual pair only use nonnegativity. With \(S=\sum_i a_i\binom{k_i}{2}\), \(U=\sum_{k_i=4}a_i\), and \(m=\bar\rho\), Plancherel and the finite boundary contributions give the lower bound for the quadratic form per unit length
+\[
+           Km^2-Bm(1-m)-Sm^2+U(4m-1)-o(1).
+\]
+For example, the term from one \(k=4\) kernel is \(\sum_{i<j}\langle g(\cdot+it),g(\cdot+jt)\rangle/L\), which is at least \(4m-1-6m^2-o(1)\). Passing to a limit \(m\le1/2\) in the summed prime inequality and dividing by \(1-m\) gives
+\[
+                   A\le (K+B)m+\frac{Sm^2-U(4m-1)}{1-m}.
+\]
+The right side is strictly increasing on \([0,1/2]\), since its derivative is at least \(K+B-12U>0\). Exact rational arithmetic in the certificate shows that the right side at \(m=0.3579\) is strictly less than \(A\). Thus the lower harmonic density exceeds **35.79%**. The same window argument can be applied after translating the log-variable interval: the errors are uniform once the left endpoint and length are sufficiently large, since the double sum sees only fixed-length boundary strips and the log-bin prime number theorem is uniform past a threshold. In particular, for any \(\varepsilon>0\), all sufficiently high prime-log windows of sufficiently large log length have relative \(\log p/p\) density at least \(0.3579-\varepsilon\). The natural density bound is unchanged.
 
 The local calculations may also be compared with the [exact modular certificate](../code/non-wolstenholme-alias-rank-check.js), which evaluates Bachmann's entries directly before performing the null-direction operations.
