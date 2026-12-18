@@ -47,3 +47,30 @@ With \(U=p^\beta\) for a sufficiently small fixed \(\beta(P)>0\), the finite-log
 This proves a power saving. For the omitted monomial case \(P(T)=CT^e\), with \(e\ne0\), the target simply fixes \(q_p(j)\) for large \(p\). The product of two physical representatives in that fiber lies below \(p^2\) and in a fixed coset of the subgroup of \(p-1\) units with zero Fermat quotient. Each integer product has \(p^{o(1)}\) divisor representations, so the fiber has size \(O(p^{1/2+o(1)})\).
 
 In particular, every fixed nonzero block length \(h\) gives a power-saving fiber bound for \(q_p(j(j+1)\cdots(j+h-1))\). The theorem does not give a power saving uniform in \(h\) tending to infinity; the growing short-gap range for the factorial digit uses the bounded-complexity argument in the companion note.
+
+
+## Low-degree algebraic tests
+
+More generally, fix a degree bound \(D\). For every nonzero polynomial \(F(T,V)\in\mathbb F_p[T,V]\) of total degree at most \(D\), uniformly in its coefficients,
+\[
+ \#\{1\le j<p:P(j)\text{ is a }p\text{-unit},\quad F(j,q_p(P(j)))=0\}
+                       \ll_{P,D}p^{1-\delta_{P,D}}
+\]
+for a positive \(\delta_{P,D}\). In particular a bounded-degree polynomial or rational target can replace the constant digit.
+
+First extend the finite-log Stepanov estimate from scalar linear tests to a single nonzero polynomial condition \(G(T,Y_1,\ldots,Y_r)=0\) of fixed bounded degree. After substituting \(Z=T\) in each of the derivative constraints, reduce its polynomial numerator by \(G\) in a \(Y\)-variable in which \(G\) has positive degree. Pseudodivision, clearing powers of the leading coefficient, leaves a remainder of bounded degree in that variable. There are \(O(B_0)\) division steps, each increasing the other degrees by a bounded amount, so the number of constraints is still \(O_{r,D}(J(A+C+J+B_0)B_0^{r-1})\), in the notation of the companion proof. At evaluation points where the leading coefficient vanishes, apply the same assertion to that nonzero polynomial in fewer \(Y\)'s. Induction begins with a nonzero polynomial in \(T\), which has boundedly many roots. This proves the same \(O_{r,D}(p/U)\) bound after choosing the auxiliary constants for the fixed degrees.
+
+For the nonmonomial rational function, in a fixed carry interval let the formal unknown \(X\) stand for \(q_p(j)\). The two tested quantities are \(S(T)X+U_1\) and \(S(\kappa T)X+U_2\), where each \(U_i\) contains rational terms and its own family of affine logs as above. Take the resultant in \(X\) of
+\[
+                  F(T,S(T)X+U_1),\qquad
+                  F(\kappa T,S(\kappa T)X+U_2).
+\]
+If \(F\) has degree zero in the second argument, there are already only boundedly many \(j\). Otherwise the resultant is a nonzero polynomial in the finite-log variables after clearing fixed-degree denominators. To see this, work over the fraction field of all variables except a log of the second family that has a nonzero coefficient. The first polynomial is independent of this log and has a nonzero leading coefficient in \(X\). At every algebraic root of the first, the second is a polynomial of positive degree in the selected log, with nonzero leading coefficient. The product formula for the resultant proves nonvanishing. An actual matching pair gives a common root \(X\), so the resultant vanishes. Its degrees are bounded in terms of \(P,D\), independently of the carry, primes or coefficients of \(F\). Apply the algebraic-test Stepanov bound and the same dilation intersections as before.
+
+For a monomial \(P(T)=CT^e\), use additive translates of the target set in \(\mathbb F_p\) instead of dilations. A common point from distinct translates of difference \(a\), \(1\le a<p\), corresponds to physical \(j,j'\) with \(j'=j+a-tp\), \(t\in\{0,1\}\), and
+\[
+                 (j+a)q_p(j')=j q_p(j)+a q_p(a)-a f(-j/a)+t.
+\]
+Exclude the at most two zero arguments in the denominators. This follows from the finite-log binomial identity and the quotient shift by \(-tp\). In \(F(j,q_p(C)+e q_p(j))\) and \(F(j+a,q_p(C)+e q_p(j'))\), the latter introduces one primitive log absent from the former. Their resultant in \(q_p(j)\) is again a nonzero bounded-degree condition, now on a single affine log. Hence each pair of translates intersects in \(O_D(p/U)\) points. Using \(\lfloor U^{1/2}\rfloor\) translates and the first two inclusion-exclusion terms gives \(O_D(p/U^{1/2})\) target rows. This completes the extension.
+
+The argument also gives a joint hyperplane bound for finitely many fixed rational functions \(P_i\): any constant \(\mathbb F_p\)-linear combination of \(q_p(P_i(j))\), whose corresponding linear combination of exponent vectors on their common root/pole support is nonzero, satisfies the same algebraic-test bound. The exponent combination only changes coefficients of the fixed finite logs, not their poles or degree bounds. In the vanishing-support case the combined digit may be constant, which must be excluded.
