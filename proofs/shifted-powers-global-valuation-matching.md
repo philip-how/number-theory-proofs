@@ -70,3 +70,30 @@ The maximum-allocation and lcm argument has a number-field version. Let \(u_n=A\
      =\sum_{n\le N}\log u_n^\circ -o(N^2).
 \]
 This statement concerns the prime-to-fixed-support part, not all \(u_n\) if a fixed prime contributes linear valuation. If \(\log u_n^\circ\gg n\) outside \(o(N)\) rows through \(N\), the same proof gives a maximum-valuation matching from the nonexcluded primes. This differs from the divisibility-sequence case, and from the fixed-width lcm asymptotic in [Bousla](https://arxiv.org/abs/2011.03858).
+
+
+## Full-prefix lcm for commensurate shift menus
+
+When \((a,b)=1\), the exact-resonance obstruction for a menu \(\sigma_i b^{t_i}\) can be evaluated rather than avoided. The following gives a rational leading constant for the lcm of the entire menu through \(N\), with no width restriction. For each \(v\) dividing at least one \(t_i\), put \(g_i=t_i/v\) when \(v\mid t_i\), and define
+\[
+ \mathcal D_i(g)=
+ \begin{cases}
+   \{d:d\mid g\},&\sigma_i=-1,\\
+   \{d:d\mid 2g,\ d\nmid g\},&\sigma_i=+1.
+ \end{cases}
+\]
+Then
+\[
+ \log\operatorname{lcm}_{n\le N,i}(a^n+\sigma_i b^{t_i})
+ \ \sim\ \frac{N^2\log a}{2}
+       \sum_v\frac{\varphi(v)}{v}
+          \sum_d\varphi(d)
+              \left(\max_{\substack{i:\ v\mid t_i\\d\in\mathcal D_i(g_i)}}\frac{v}{t_i}\right)^2 .
+\]
+Omit nonpositive initial terms and empty maxima; both sums are finite.
+
+Group labels by the reduced ray \(n/t_i=u/v\), with \((u,v)=1\). Within one ray the values are \((a^u)^{g_i}+\sigma_i(b^v)^{g_i}\); the \(i\)-th label is present precisely when \(u\le vN/t_i\). Its factors are the homogeneous cyclotomic values indexed by \(\mathcal D_i(g_i)\). Distinct such cyclotomic forms evaluated at the coprime pair \((a^u,b^v)\) have gcd bounded by a constant depending only on their indices: dehomogenized Bézout identities give divisibility by a fixed resultant times a power of the denominator, and primes of that denominator do not divide these monic values. Thus the log lcm within a ray is the sum of the logarithms of its distinct layers, with \(O_{\mathbf t}(1)\) error. As \(v,d\) are bounded, each layer has logarithm \(u\varphi(d)\log a+O_{a,b,\mathbf t}(1)\).
+
+For overlap **across rays**, replace \(M_{p,k}\) in (1) by the number of rays having that level. If two different rays have it, the relation \(t_jn-t_im\ne0\) holds, hence \(d\ll N\) and the same \(G_d\) estimate applies. The number of rays is bounded by the number of labels, so the previous \(O(N/d)\) bound still holds for a repeated level. The loss from taking the lcm across rays rather than multiplying their individual lcms is therefore \(o(N^2)\). For each \(v,d\), the surviving reduced numerators \(u\) range up to \(N\max_i(v/t_i)\) over the indicated indices. Summing \(u\) over this range with \((u,v)=1\) gives the displayed formula. Its use of an exact union of layers is confined to each resonant ray; the overlap across rays is arithmetic and is controlled by the \(S\)-unit input.
+
+With checked abc, almost every present canonical layer in this description also has an exact-once prime private to that layer among all canonical layers through \(N\). The radical defect of a layer is bounded by that of a parent value, \(o(u)\), so it has simple-prime logarithmic mass \(u\varphi(d)\log a-o(u)\). Same-ray layer gcds cost only \(O(N)\) shared first-layer mass by the resultant bound. Cross-ray first-layer overlap is \(o(N^2)\) as above. This gives the claim for the \(\gg\epsilon N\) numerator range, then for almost all layers by letting \(\epsilon\) go to zero. It is a statement for layer labels; different original values can draw on the same layer.
