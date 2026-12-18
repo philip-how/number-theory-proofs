@@ -64,3 +64,25 @@ It is nonzero: the coefficient of \(Z^{j-1}\) in \(D(P-c_jZ^j)\) is an irrationa
 for a fixed \(\delta_2>0\). The denominator divides \(U\), contradicting the moving-radical observation.
 
 For \(j=1\) the simpler stationary linear combination gives a half-power width; see the [stationary root windows for exponentials](shifted-exponential-stationary-root-windows.md). At integral roots an elementary exact Taylor truncation permits the wider exponent \(1/(j+1)\) with a small constant at a fixed rational scale.
+
+## Moving algebraic scales
+
+The same conclusion holds for moving positive algebraic scales \(\lambda\) of bounded degree and height \(o(\log N)\), with the width exponent replaced by
+\[
+ 0<\rho<\frac{2}{(j+1)(j+2)}.
+\]
+Here \(j\ge1\) is allowed. The change in exponent pays for retaining the entire degree-\(j\) Taylor polynomial when its top coefficient need not be rational. In the irrational-center case \(\lambda\alpha\notin\mathbb Q\) the argument also works for \(e=1\) and larger shifts \(|t|\le x^{e-\eta}\) provided \(\eta>\rho j(j+1)/2\).
+
+Use the normal closure of \(\mathbb Q(\lambda,\alpha)\) for \(K\). It has bounded degree and logarithmic discriminant \(o(H)\): multiply \(\lambda\) by its minimal-polynomial leading coefficient to obtain an integral generator of height \(o(H)\), then use its bounded-degree polynomial discriminant and the discriminant bound for a compositum of the finitely many conjugate fields and the radical field. At each archimedean embedding select the forms with the conjugate coefficients that map to the chosen real coefficients. This is a fixed-size list. The two-coordinate approximation observation above consequently holds for any irrational moving \(\mu\) of bounded degree and height \(o(H)\), not just the special radical with rational scale: use the normal closure of \(\mathbb Q(\mu)\) and the forms with its conjugates.
+
+Use the full vector \((q,U^j,pU^{j-1},\ldots,p^j)\). The residual Taylor form now uses \(P\) as written, with no removal of the top term. The other infinite forms are \(U^{j-h}(p-\mu U)^h\) for \(0\le h\le j\), an invertible triangular system. The finite product cancels the \(U\)-powers as before; the remaining product is bounded by
+\[
+ U^{o(1)}
+ \left[\max(1,|\Delta|)^{j(j+1)/2}
+       \left(|\Delta|^{j+1}/U+|t|/U^e\right)\right]^d .
+\]
+Here \(d=[K:\mathbb Q]\). Our stated inequalities ensure a fixed negative power of \(U\). The vector height is \(\gg H\) in the irrational-center case by the ratio \(p/U\) and the same elementary algebraic height inequality. The threshold and trace descent again give a rational relation of coefficient heights \(o(H)\). A relation not involving \(q\) is excluded by the root-height bound for \(p/U\). Otherwise it asserts \(q/U^j=S(p/U)\) with \(S\) rational of degree at most \(j\).
+
+To see that \(P-S\) is nonzero when \(\mu\) is irrational, the coefficient of \(Z^i\) in \(P\) is \(\kappa_i\lambda^{-e-i}\alpha^{j-i}\), where \(\kappa_i\) is a nonzero integer depending only on \(e,j,i\). Indeed all contributions to that coefficient have sign \((-1)^i\). The ratio of consecutive coefficients is a nonzero rational multiple of \(\mu\). Thus an irrational \(\mu\) forbids a rational \(P\). The multiplicity of its difference from \(S\) at \(\mu\) is at most \(j\); (1) with \(D=1\) gives a rational approximation to \(\mu\) of exponent \((j+\delta_1-o(1))/m>1\), with denominator dividing \(U\). This contradicts the moving-algebraic approximation observation.
+
+If \(\mu\) is rational, \(\lambda^{e+j}=\mu^{e+j}/R\) is rational, and the coefficient formula makes \(P\) rational. Clearing its denominators, of height \(o(H)\), forces the Taylor equality exactly. For \(e\ge2\) the same first missing term then gives \(|t|\ge x^{e-1-o(1)}\) unless \(t=0\), contradicting the original small-shift range. No general first-power assertion in the enlarged shift range is made in this rational-center case.
