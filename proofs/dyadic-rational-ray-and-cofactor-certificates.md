@@ -66,3 +66,32 @@ Moreover the inverse-sine difference gives an angle bound
 \((P_2-P_1)/\sqrt{P_1P_2}\gg B\), not just a weak dyadic count. In particular each dyadic annulus has \(O_e(1)\) generators per cofactor, uniformly in \(B\).
 
 For fixed \(e\ge3\), the same-ray growth gives \(O_e(\log(2N))\) possible rows \(n\le N\) per cofactor, because \(\log P\ll_e N\) on any actual row and the recursion on \(\log P\) is geometric after omitting fixed small norms. There are \(O(Z^2)\) integral cofactors with \(B\le Z\). Witnesses at the omitted small primes with \(B\le Z\) can only have \(n=O_e(\log(2Z))\), by taking norms. Thus \(O_e(Z^2\log(2N))\) actual rows through \(N\) can have a depth-\(e\) witness with normalized cofactor magnitude at most \(Z\). This is a bound for a particular narrow family of very large prime powers, not for general prime squares.
+
+
+## A different continued-fraction certificate at the material small-prime scale
+
+The preceding terminal certificate concerns the generator slope and requires \(p^e\gg X\). For squares there is a separate certificate in the complementary range \(p^2\ll X\), using a real quadratic order whose radicand is the **actual cofactor**.
+
+For even \(n\), put \(Q=(X^2+3)/p^2\), \(x=X\), \(b=3\). For odd \(n\), put \(Q=2(2X^2+3)/p^2\), \(x=2X\), \(b=6\). Thus \(x^2-Qp^2=-b\). Suppose \(Q\ge2b\) and \(p\le\sqrt Q/(4b)\), which holds in particular for \(p^2\) at most a sufficiently small constant times \(X\). Then \(Q\) is nonsquare (otherwise the difference of two squares equal to \(b\) is too large once \(Q\ge2b\)). The solution \((x,p)\) is the **least positive ordinate solution** of
+\[
+                               u^2-Qv^2=-b.
+\]
+Indeed, for a different positive solution \(u,v\) with \(v<p\),
+\[
+       |xv-up|=\frac{b(p^2-v^2)}{xv+up}
+                              \le \frac{\sqrt2\, b p}{\sqrt Q\,v}<1,
+\]
+using \(x\ge p\sqrt{Q/2}\), \(u\ge v\sqrt{Q/2}\). The determinant is a nonzero integer, since proportional positive solutions of the same nonzero norm coincide. This proves minimality.
+
+In fact \(x/p\) is a convergent of \(\sqrt Q\): it is reduced since \(p>3\) and \(x\) is a power of two, and
+\[
+             0<\sqrt Q-x/p=\frac{b}{p^2(\sqrt Q+x/p)}
+                                <\frac1{2p^2}
+\]
+for large \(Q\). The complete-quotient denominator immediately after this convergent is **exactly \(b\)**, and its partial quotient is of order \(\sqrt Q/b\). To see the denominator assertion, solve the consecutive-convergent identity for the next complete quotient, then rationalize \(p\sqrt Q-x\); its \(\sqrt Q\)-coefficient is \(1/|x^2-Qp^2|\) by the determinant-one identity. Thus the usual expression \((\sqrt Q+P')/Q'\) has \(Q'=b\). The above large partial quotient is of a different real irrational and in a different range than the terminal digit of the prime generator slope.
+
+There is also a useful **strict regulator test** in the possibly nonmaximal order \(\mathbb Z[\sqrt Q]\). Write \(\xi=x+p\sqrt Q\), and let \(\varepsilon>1\) be the fundamental positive norm-one unit of that order. Since \(\xi\) is least among positive norm-\(-b\) elements above \(\sqrt b\), \(\xi/\varepsilon\) cannot lie above \(\sqrt b\); equality would require \(Qv^2=b\), impossible here. So \(b\varepsilon/\xi>\sqrt b\). It too belongs to the order and has norm \(-b\), being \(-\bar\xi\varepsilon\); minimality gives \(\varepsilon\ge \xi^2/b\). Equality is impossible since the \(\sqrt Q\)-coefficient \(2xp/b\) of \(\xi^2/b\) is not integral (its denominator contains 3). Consequently
+\[
+                        \log\varepsilon> 2\log \xi-\log b .
+\]
+These tests apply in the material range of an isolated candidate, rather than only very near the square-root height. They are necessary Pell and continued-fraction certificates, not a proof that the least ordinate is composite, or an estimate for the frequency of these radicands.
