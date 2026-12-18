@@ -1,8 +1,10 @@
-# Actual primitive-factor cutoffs on prime dyadic ranks
+# Actual primitive-factor cutoffs on supported and almost-prime dyadic ranks
 
 *AI-assisted proof note. This argument uses the Dedekind prime-ideal theorem under the [independently kernel-checked Dedekind ERH input](https://math.mit.edu/~drew/erh/index.html). The application below is not itself Lean-formalized. The cutoffs exclude actual prime factors through the stated size; larger ones are not controlled.*
 
-## Theorems
+The starting prime-rank estimates recapitulate the [single-layer polynomial cutoff](fermat-prime-power-rank-cutoffs.md) and the [simultaneous-color cutoff](dyadic-grh-primitive-prime-cutoffs.md). The extensions here keep the full residual-factor menu for a growing multiplier, rather than just [structured sparse menus](dyadic-positive-density-packed-rank-sieve.md), and use that uniformity to treat every divisor rank on large almost-prime families. The last section is unconditional.
+
+## Prime-rank input
 
 1. Fix an integer color e≥3 and let r be an odd prime. If 0<a<1/4 and 0<theta<4a/3, the limsup proportion of prime r in (X,2X] for which some actual prime p≤2^e r^(1+theta) has ord_p(2)=2^e r is at most
        I(a,theta) = log((1+theta)/(1−3theta/(4a)))/(a+3/4).
@@ -95,3 +97,50 @@ Choose t−1 small primes q_i from ordered separated ranges
 After any earlier choices, for each next q_i, every product R of an earlier subset fulfills log R/log q_i=o(1) uniformly and R/phi(R)=1+o(1). The supported theorem says the relative bad fraction for rank Rq_i in each dyadic block is at most j_a(θ)+o(1), with a fixed a<1/4 chosen sufficiently close to 1/4. There are at most 2^(t−1) constraints, so their union leaves positive density uniformly. Discard q_i≡1 mod an earlier prime at o(1) additional relative cost because every earlier prime is ≫log T by the lower ends of the ranges. Summing the dyadic fractions as above gives ≫loglog T harmonic mass of valid q_i conditional on any earlier choices.
 
 With R_all=product_(i<t) q_i, choose final prime q_t in (T/R_all,2T/R_all]. Every subset product R of earlier primes again satisfies log R/log(T/R_all)=o(1) uniformly, so corresponding q_t constraints leave ≫T/(R_all log T) choices. The same congruence exclusions have o(1) relative cost. Any nontrivial divisor d of u has a largest constituent chosen at one of these stages, so all rank cutoffs hold. If an exponent prime q_j were an ordinary owner of rank d>1 in a plus row it would require d|q_j−1; one factor of d is smaller than q_j and would violate the pair congruence exclusions. Seed factors were already squarefree and do not divide u once T is large. Distinct increasing prime choices are uniquely determined by u. Nested reciprocal sums over the small-prime slots give the stated Landau-order abundance. The optimized θ threshold is (exp(2^(−(t−1)))−1)/(3exp(2^(−(t−1)))+1), asymptotic to 1/(4·2^(t−1)) as t grows, though the theorem only asserts each fixed t separately.
+
+## Supported all-color cutoff
+
+The supported counterpart of the all-color theorem holds for target rank d=Rr, r prime in (X,2X], R odd, u=log R/log X bounded by a compact subset of [0,4a/3). Set H=exp(c√log(2RX)), and put L=2^e. The full cutoff p≤Rr exp(c√log(Rr)) implies k≤H/L, independent of R except via H. Use z=X^a(LRk)^(−3/4). The total errors for each R are O(X^(1/2+2a)log^C X/R) times Σ_(e,k)1/(Lk)=O(log H), still negligible. Uniformly log(LRkX)=(1+o(1))log(RX), log z=(a−3u/4+o(1))log X. Summing the harmonic main over e≥3 gives
+     (R/phi(R)) ((log H)^2/(2log 2)+O(log H)).
+Hence the relative upper bad count for all colors simultaneously is
+     (R/phi(R)) c²/[2(a−3u/4)log2]+o(1)
+when R/phi(R) is bounded (or make the error relative to that factor in general). The smaller colors e=0,1,2 add o(1) for bounded R/phi(R), by using splitting alone and sieving odd d, as above.
+
+In the fixed t staged construction with separated loglog ranges, every earlier subset product has u=o(1), R/phi(R)=1+o(1). Since there are at most 2^(t−1) such products at any stage, for any fixed c<√(log2/2^t) one can choose a<1/4 sufficiently near 1/4 that the **simultaneous all-color** constraints leave positive conditional proportions. Thus ≫T(loglog T)^(t−1)/log T exponents u with t distinct odd prime factors have, at **every** divisor rank d>1 and **every** dyadic color e≥0, no genuine prime of order 2^e d up through d exp(c√log d). One may impose this separately from the polynomial cutoff; a joint version follows whenever the sums of the relative bounds leave a positive margin.
+
+For removal of ordinary prime squares in all colors with squarefree seeds, discard each candidate exponent prime whose order of 2 is a pure power of two. There are only O(√X) such primes up to X: for orders 2^e≤√X their product divides a product of Fermat seeds of total log size O(√X), and for orders >√X they lie in 1 mod 2^e, giving Σ_(2^e>√X) O(X/2^e+1)=O(√X). This excludes seed primes from the exponent simultaneously, including for growing colors. Removal of pair congruences as before prevents exponent primes owning a nonseed divisor rank. Every square witness in a color with squarefree seed is therefore genuine Wieferich above the cutoff for its rank, but the square status of growing seeds is not asserted.
+
+## Unconditional logarithmic transfer
+
+An unconditional parallel application uses conventional BV and the Selberg bound in the [earlier prime-layer sieve](fermat-prime-power-rank-cutoffs.md) rather than further Kummer fields. For supported d=Rr as above with R product of at most t−1 large odd primes and R=X^o(1), fix k≤c log(2RX) and sieve prime r∈(X,2X] against primality of 1+LRk r. The local forbidden density at odd ell not dividing LRk is 1/(ell−1) and is zero when ell divides the coefficient. BV is applied to the r variable with moduli given by least common multiples of sieve divisors (and a fixed 4 when needed), not multiplied by Rk. Thus the existing exact upper constants apply uniformly: the singular-factor increase G(Rk)/G(k) is at most G(R)=1+o(1) since R has boundedly many growing prime factors. The necessary parity condition k even halves the harmonic-free k average for e≥3; at e=1 the one r class modulo 4 for k odd and the forbidden v2(k)=1 class give total weight 1/2, and e=2 may use weight one. The relative bad fraction after summing k is ≤4c+o(1) for e=1 or e≥3, and ≤8c+o(1) for e=2. Uniform BV error uses exactly the same weighted lcm sum as the published first-layer proof since max over all r residue classes is built into BV. The staged construction therefore yields the same optimal-order count with **unconditional** simultaneous logarithmic cutoffs L d·c log d on every nonseed divisor rank for a fixed color (require 2^(t−1)·4c<1 for e≠2, and 2^(t−1)·8c<1 for e=2). This counts actual p by necessary primality/parity only. Here the distribution theorem is applied at the scale of the variable r rather than at the larger scale of the candidate prime p.
+
+
+### Complete unconditional supported-rank sieve and leading constant
+
+Fix e≥3, L=2^e. Let X→∞, R odd, R=X^o(1) uniformly and R a product of at most t distinct odd primes whose minimum tends to infinity (also allow R=1). Put A=LRk, K=⌊c log(2RX)⌋. A contact p=Ar+1 of exact order LRr has k even, by the quadratic-residue argument used above. We count prime r in (X,2X] with p prime, imposing only that parity. Fix k. For odd squarefree d coprime to A the simultaneous sieve conditions d|Ar+1 mean one reduced residue class of r modulo d, with main term
+     X_0/phi(d), X_0=Li(2X)−Li(X)∼X/log X.
+Primes dividing A are omitted, since they cannot divide Ar+1. Standard Selberg square weights supported on odd squarefree d≤Z, (d,A)=1, with |lambda_d|≤1, give upper main X_0/G_A(Z), where
+     G_A(Z)=sum_(d≤Z, (d,2A)=1) mu²(d) prod_(ell|d)1/(ell−2).
+The same elementary weight formula and absolute bound as above apply. Take Z=X^(1/4)/(log X)^B for a sufficiently large fixed B.
+
+For clarity the BV normalization is the classical prime counting version:
+     sum_(q≤X^(1/2)/(log X)^B0) max_(a,q)=1 |π(2X;q,a)−π(X;q,a)−X_0/phi(q)| ≪_N X/(log X)^N,
+with B0 depending on arbitrary N. This follows from the usual maximal covered-endpoint form of Bombieri–Vinogradov by choosing cutoff at 2X and partial summation; see, for example, Theorem 0.1 in Murty–Petersen, https://www.math.fsu.edu/~aluffi/archive/paper443.pdf. Importantly the BV moduli here are only [d_1,d_2], or 4[d_1,d_2] if one fixed odd class of r modulo 4 is imposed; they are NOT multiplied by A. Consequently the estimate is uniform in R. For squarefree q≤Z² each lcm occurs at most 3^omega(q) times in the square expansion. Write E(q) for the maximum BV error above. Because trivially E(q)≪X/phi(q), Cauchy–Schwarz yields
+     sum_(q≤Z², squarefree)3^omega(q)E(q)
+       ≤ (sum_q E(q))^(1/2) (sum_q 9^omega(q) E(q))^(1/2)
+       ≪ X (log X)^((9−N)/2).
+The second factor uses the Euler product bound sum_(q≤Z²)mu²(q)9^omega(q)/phi(q)≪(log X)^9. With a mod-4 restriction use E(4q) throughout, bounded by the same measures with constants. Choosing N sufficiently large and 2B>B0 gives o(X/log² X) per k, even after summing k≤O(log X).
+
+The exact denominator asymptotic is
+     G_A(Z)= [log Z/(2 C_tw)] prod_(ell|A, ell>2)(ell−2)/(ell−1)
+           +O((loglog X)^2),
+     C_tw=prod_(ell>2)(1−1/(ell−1)^2).
+To see the uniform O-term, divide its coefficient Dirichlet series by ζ(s+1). At an ordinary odd ell not dividing A the remaining Euler factor is (1+ell^(−s)/(ell−2))(1−ell^(−1−s)), with nonconstant coefficients O(ell^−2). At ell|2A it is just (1−ell^(−1−s)). Thus the absolute sum of the remaining coefficients weighted by 1+log n is bounded by
+     O( prod_(ell|2A)(1+1/ell) · (1+sum_(ell|2A)(log ell)/ell)).
+For the bounded collection of growing primes dividing R these factors are 1+o(1) and o(1) respectively; for primes dividing k≤O(log X) they are each O(loglog X) by Mertens and partial summation. Convolve with the harmonic sequence: the truncated convolution introduces at most this log-weighted absolute sum in the error (including the omitted prefix-to-full constant tail). Evaluating the Euler product at s=0 gives the displayed main. Its size ≫log X/loglog X makes the O-term negligible uniformly. Therefore the prime pair count for fixed k is at most
+     (8 C_tw + o(1)) X/log² X · ∏_(ell|Rk,ell>2)(ell−1)/(ell−2).
+The factor from R is 1+o(1) uniformly. For the even k sum, define G(k)=∏_(ell|k,ell>2)(ell−1)/(ell−2). Then
+     sum_(k≤K,2|k) G(k) = (C_tw^−1+o(1)) K/2.
+Indeed expand by odd squarefree divisor d with local coefficients 1/(ell−2) and use dominated convergence since their series weighted by 1/d is C_tw^−1. This also gives identical means on each fixed 2-adic residue class after accounting for its natural density. Summing k through K=(c+o(1))log X proves relative upper fraction 4c+o(1).
+
+For e=1, if k is odd then p=1+2Rkr must have 2 nonsquare (its order has full 2-part); so p≡3 mod8, which fixes a single odd r class modulo 4 because Rk is odd. In that class the unsifted prime main becomes X_0/2 and local odd sieve densities are unchanged. The class v2(k)=1 is impossible for odd r because p≡5 mod8 with exact order of 2-adic valuation one, whereas nonsquare means its valuation would have to be two. All 4|k may be retained with no extra restriction. Hence total weight (1/2)(1/2)+1/4=1/2 again. At e=2 simply retain all k, yielding 8c+o(1). The staging argument under the same bounded factor and separated range conditions gives the stated unconditional optimal-order fixed-almost-prime families. The first-power count does not impose Wieferich-specific restrictions beyond the cutoff.
