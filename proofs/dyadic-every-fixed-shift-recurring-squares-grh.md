@@ -6,7 +6,9 @@ Assume GRH for the Dedekind zeta functions in the Artin–Stephens prime-countin
 \[
                           p^2\mid 2^j+c
 \]
-on an infinite arithmetic progression of exponents \(j\). Thus \(2^j+c\) is never eventually all squarefree under this hypothesis. In particular the conclusion holds separately for both signs of either positive translate of \(2^j\pm1\). The zero shift is trivially nonsquarefree for \(j\ge2\).
+on an infinite arithmetic progression of exponents \(j\). Thus \(2^j+c\) is never eventually all squarefree under this hypothesis. In particular, both sequences \(2^j+1\) and \(2^j-1\) have infinitely many nonsquarefree terms after every fixed positive translation. The zero shift is trivially nonsquarefree for \(j\ge2\).
+
+[Van Doorn and Tao, Section 1.6](https://arxiv.org/pdf/2512.01087) obtain this implication from Artin's conjecture together with the additional hypothesis of infinitely many non-Wieferich primes for which 2 is primitive. The argument here uses tame Kummer-field GRH but does not assume that additional primitive-root/Wieferich overlap. The growth-rate problem in their paper is separate from this fixed-sequence question.
 
 ## It suffices to find tame support of density \(>0.5254405\)
 
