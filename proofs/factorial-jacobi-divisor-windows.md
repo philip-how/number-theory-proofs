@@ -81,4 +81,12 @@ For clarity, the uniform elementary representation bound used here is: if \(A,B,
 
 For \(j=3,4\) the inequalities force \(h=0\) outright when \(u<1/s\) on the plus side or \(u<1/(2s)\) on the minus side. Only the center and the minus-side first neighbor need special treatment. The progression \(n\equiv7\bmod30\) removes both cubic exceptions: \(3n+1\) is even and \(3n+4\) is divisible by 5. In the quartic case \(k=0\) is impossible for large \(p\) by \(2b c^2=\pm1\); on the same progression \(4n+5\) is divisible by 3. On that progression the smaller cubic and quartic windows are therefore completely free of prime divisors at sufficiently large rows.
 
+## 5. Reflected windows
+
+The same bounds hold centered at \(n=(j-1)m\), with \(u_+\) and \(u_-\) interchanged and the same prime classes. Indeed, at a hit \(n!\equiv-c\), Wilson gives
+\[
+ (p-1-n)!\equiv (-1)^n/c\pmod p.
+\]
+Apply the proved estimates to that reflected row and either of the two fixed rational shifts \(\pm1/c\). The proof works for any fixed nonzero rational shift by clearing the fixed denominator; the deterministic small-window assertion on \(n\equiv7\bmod30\) was made only for the stated integer-shift center. The original proof actually counts pairs \((p,k)\) on dyadic prime intervals, so this reflection, which depends on \(p\), preserves the exceptional-count bound. On the prime scale these extra centers are \(p=\frac{j}{j-1}n+1\).
+
 These windows are separate from the [central Wilson square strip](factorial-central-wilson-square-strip.md), which is much wider around \(p=2n+1\) but is specific to square divisors and shifts \(\pm1\). No assertion is made about primes outside the stated classes and windows.
