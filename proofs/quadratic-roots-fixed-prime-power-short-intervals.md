@@ -1,0 +1,99 @@
+# Short-interval exclusion for quadratic roots at every fixed prime-power depth
+
+*AI-assisted proof note. The estimate is unconditional and uniform over the position of the short interval; it does not assert full equidistribution.*
+
+**Theorem.** Fix an irreducible integral quadratic \(f\), an integer \(e\ge2\), and \(\epsilon>0\). Uniformly for intervals \(I\subset[0,1]\) of length at most \(Y^{-\epsilon}\),
+\[
+ \#\{Y<p\le2Y:\ p\text{ prime},\ \exists\,0\le x<p^e,\quad x/p^e\in I,\quad
+                                  p^e\mid f(x)\}
+ \ll_{f,e,\epsilon} \frac{Y\log\log(3Y)}{(\log Y)^2}.
+\]
+For each fixed \(e\), the analogous bound \(O_{f,e}(Y(\log\log Y)^2/(\log Y)^{19/10})\) holds uniformly for intervals of length \(\exp(-5000 e^2\log Y/\log\log Y)\).
+
+In particular, the least nonzero absolute root of \(x^2+D\) modulo \(p^e\), for fixed nonzero \(D\) with \(-D\) not a square, is at least \(p^{e-\epsilon}\) except at a set of primes with convergent reciprocal sum. For a fixed nonzero dyadic shift \(c\), outside such an exceptional prime set, \(p^e\mid 2^n+c\) implies \(p\ll_{c,e,\epsilon}2^{(1/(2e)+\epsilon)n}\) at nonzero rows. These are restrictions on the prime modulus, not a theorem about squarefree exponent rows.
+
+## 1. Geometry and sieving, as at depth two
+
+We prove the theorem for \(f(x)=x^2+D\); the substitution \(2A x+B\) for \(f(x)=Ax^2+Bx+C\) then gives the general assertion using \(D=4AC-B^2\), with at most a fixed multiplier in interval length. We use Sections 1–2 of the [prime-square short-interval proof](quadratic-roots-prime-square-short-intervals.md). Here is the setup.
+
+Write \(H=\sqrt Y\), choose \(0<\eta<1\), put \(Q=H^\eta,\ W_0=H/Q\). Split primes have finitely many fixed class norms \(A_0^2+DB_0^2=C_0p\) with \(A_0,B_0\ll_D H\). Dirichlet rotation by a primitive pair \((u,v)\) of height \(h\ll Q\) yields \(a^2+Db^2=C_1p\) with \(C_1=C C_0\), \(C=u^2+Dv^2\asymp h^2,\ a\asymp Hh,\ w\le |b|\ll W_0\), and \(a=\lambda b+Ct\) for \(|t|\ll T=H/h\), \(T\gg W_0\). We discard \(b\) below \(w=W_0/(\log H)^4\) and sum the \(t,b\) box areas over directions, obtaining \(O(H^2)\). As proved there, \(\gcd(b,C)\mid C_0\).
+
+Take \(E=(\log H)^B\) for sufficiently large fixed \(B\), \(0<\kappa\ll1-\eta\). The upper-bound sieve in the same boxes deletes directions and pairs where \(b\) lacks a prime \(r\in[E,H^\kappa]\), at a total prime cost \(O(Y\log\log Y/(\log Y)^2)\). It applies to the same discriminant \(-4D\) form \((a^2+Db^2)/C\), and is unchanged by omitting any fixed extra set of primes. At cost \(O(H^2/(\log H)^4)\) discard \(b\) with squarefull part \(>E^{.01}\), or \(K_1^{\omega(b)}>E^{.01}\) for a fixed \(K_1\) chosen later. Choose \(r\) deterministically; it divides \(b\) exactly once. Let \(b_*\) be \(|b|\) with the primes dividing a fixed integer \(J_0\) removed. We will take \(J_0\) divisible by \(2DC_0\) and the nonzero fixed constants from the polynomial identity below. Then \(\gcd(C,b_*)=1\), \(r\mid b_*\), and \(|b|/b_*\ll E^{.01}\).
+
+## 2. An inverse polynomial and a genuine root identity
+
+Let \(\theta^2=-D\), and define homogeneous integer polynomials \(U,W\) by
+\[
+       (a+b\theta)^e=U(a,b)+bW(a,b)\theta .
+\]
+Thus \(U\) has degree \(e\), \(W\) has degree \(e-1\), and both are even in \(b\). Write \(m=2e-2\). There are integral homogeneous polynomials \(P,S\), of degrees \(e-2,e-1\), and a nonzero integer \(K\), such that
+\[
+                    P U+S W=K b^m.                    \tag{1}
+\]
+To see this, dehomogenize with \(b=1\). The \(e-1\) roots \(\alpha_j\) of \(W(a,1)\) are distinct: they are defined by \((\alpha_j+\theta)/(\alpha_j-\theta)=\exp(2\pi i j/e)\), \(1\le j<e\). At each, \(U(\alpha_j,1)\ne0\). Invert \(U\) modulo \(W\) over \(\mathbb Q\), choose a representative of degree at most \(e-2\), homogenize, and clear the denominators of both Bézout coefficients. The representative has the parity of \(e\) in \(a\), by uniqueness and \(U(-a,1)=(-1)^eU(a,1)\), \(W(-a,1)=(-1)^{e-1}W(a,1)\). Thus \(P(a,b)\) is even in \(b\).
+
+Crucially its leading coefficient \(P_0\) in \(a\) is nonzero. At each \(\alpha_j\), differentiation gives \(W'(\alpha_j,1)=-e U(\alpha_j,1)/(\alpha_j^2+D)\), and the norm identity gives \(U(\alpha_j,1)^2=(\alpha_j^2+D)^e\). Lagrange interpolation therefore gives
+\[
+       P_0=eK\sum_{j=1}^{e-1}\frac{1}{U(\alpha_j,1)W'(\alpha_j,1)}
+           =-K\sum_{j=1}^{e-1}(\alpha_j^2+D)^{-(e-1)}\ne0.
+\]
+In fact \(\alpha_j^2+D=D\,\csc^2(\pi j/e)\), so all summands have the same real sign even for \(D<0\).
+
+If \(p^e\mid x^2+D\), choose the sign of \(x\) so that \(a-bx\equiv0\bmod p\). Evaluating the polynomial identity for \((a-bx)^e\) modulo \(p^e\) gives \(Vx-U\equiv0\bmod p^e\), with \(V=bW\). Moreover \(p\nmid V\): the opposite evaluation is nonzero modulo \(p\), since \(p\nmid 2a\). Put \(J=(Vx-U)/p^e\). From \(U^2+D V^2=C_1^e p^e\) one obtains
+\[
+                 p^e(UJ+C_1^e)=V(Ux+DV).
+\]
+Thus \(W\mid UJ+C_1^e\), with no need to cancel a possibly nonunit \(U\) at primes of \(W\). Equation (1) now implies that
+\[
+                 k=\frac{K b^m J+C_1^eP}{W}
+\]
+is an integer.
+
+Take \(J_0\) divisible by \(eK P_0\) as well as the earlier fixed factors, and put \(M=b_*^2\). For genuine prime pairs \(a,W,C_1\) are units modulo \(M\): \(\gcd(a,b)\mid C_0,\ \gcd(C,b)\mid C_0\), and \(W\equiv e a^{e-1}\bmod M\). Since \(P\equiv P_0 a^{e-2}\bmod M\), the integer \(k\) satisfies
+\[
+       k\equiv C_1^e(P_0/e)\overline a\bmod M .
+\]
+Here \(P_0/e\) means multiplication by the inverse of \(e\bmod M\). The key normalization is multiplication by \(\Lambda_b=K b^{m+1}/M\), an integer depending only on \(b\). The resulting identity is
+\[
+ \Lambda_b\,\frac{x}{p^e}
+  =\frac{k}{M}-\frac{C_1^eP}{WM}+\frac{K b^m U}{WMp^e}.       \tag{2}
+\]
+It keeps the modular inverse at modulus \(b_*^2\), independent of the depth \(e\). The loss is only the magnification \(|\Lambda_b|\ll_{D,e} W_0^{2e-3}E^{.02}\), which a sufficiently fine original window absorbs.
+
+## 3. Completion and the interval bound
+
+For fixed \(b\) write \(b_*=r s v_2\) with \(s\) the squarefree product of primes occurring to exponent one in \(b_*/r\), and \(v_2\) squarefull. In sums over \(t\) extend by zero unless \(a\) is invertible modulo \(M\); all genuine prime pairs satisfy this. The left two terms on the right side of (2), taken modulo one, form an inverse phase modulo \(M=r^2v_2^2s^2\) plus a smooth real phase. The remaining term is
+\[
+ O_{D,e}\!\left(H^{-3-(2e-5)\eta}(\log H)^{O(1)}\right),
+\]
+since \(U/W\ll a\), \(b^m/M\ll W_0^{2e-4}E^{.02}\), and \(p^e\asymp H^{2e}\). It is negligible for all \(e\ge2\).
+
+Use the repeated differencing and square-modulus completion from Section 3 of the depth-two proof, with shifts \(r^2v_2^2 h_i\) rather than \(r^3v_2^2 h_i\). The modulus \(r^2v_2^2\) cancels and the remaining rational part is precisely the same signed sum of inverses modulo \(s^2\). Therefore the stationary phase bounds and collision-tuple count apply verbatim; important units are \(C,C_1,e,P_0\) modulo \(s\). For the real part, \(C_1^e P/(WM)\) has amplitude \(O(H^{(2e+1)\eta-3}(\log H)^{O(1)})\) on the \(a\)-interval. In fact \(P/W\ll a^{-1}\), and \(j\) derivatives in \(t\) cost \(C_e^{j+1}j!/T^j\) by the product rule or Cauchy's estimate on a fixed proportional complex disk around \(a\); \(W\)'s roots are \(O_e(|b|)\), far from this disk. Taking the fixed differencing order \(j\) large in terms of \(e,\eta\) makes the finite difference have bounded variation, since \((2e+1)\eta-3-j(1-\eta-2\kappa)<0\). For \(\rho>0\) sufficiently small depending on \(j\), the same shift range \(1\le h_i\le E^\rho\) is admissible. We obtain \(O(T/(\log H)^3)\) points in each phase interval of length at most \(2(\log H)^{-4}\), uniformly over its position.
+
+At a genuine root \(x/p^e\) in the specified interval, either sign in (2) maps it to a short circular interval at fixed \(b\), up to the negligible remainder. Choose \((2e-3)(1-\eta)<2\epsilon\), which makes the image length \(O(W_0^{2e-3}E^{.02}Y^{-\epsilon})=o((\log H)^{-4})\). Sum the same discrepancy counts over the boxes; the sieve loss dominates, proving the first assertion.
+
+For the uniform subpower assertion take \(L=\log H\), \(j=\lfloor .001\log L\rfloor,\ \delta=4e/j,\ \eta=1-\delta,\ \kappa=.01\delta,\ E=\exp(L^{1/10}),\ K_1=2^{j+4}\), and \(R=\lfloor E^{1/(100\cdot4^j)}\rfloor\). The estimates of Section 5 of the depth-two proof are uniform with these parameters: the new real part has logarithmic variation at most
+\[
+ ((2e+1)\eta-3)L+j(2\kappa-\delta)L+
+                O_{D,e}(jL^{1/10}+j\log j)\le -L .
+\]
+The stationary root degree, unit-mask factors, shift coincidences and discrepancy saving are unchanged. The sieve product is \(O_{D,e}(L^{-19/10}(\log L)^2)\). The logarithm of the magnification in (2) is at most \((2000e(2e-3)+o(1))\log Y/\log\log Y\), below the asserted \(5000e^2\) constant. The exceptional set has convergent reciprocal sum by summing dyadic estimates. For the ordinary quadratic substitution, the same margin in the magnification estimate absorbs any fixed interval-length multiplier.
+
+For the dyadic application use \(x=2^{\lceil n/2\rceil}\), \(D=c\) or \(2c\). If \(-D\) is a square and \(p\nmid2D\), then the whole \(p^e\) divides one linear factor \(x\pm\sqrt{-D}\), which gives the same asserted cutoff pointwise on nonzero rows. The estimates do not convert a sparse set of modulus primes into a sparse set of exponent rows.
+
+
+## 4. Uniformity in a reduced prime progression
+
+For the fixed-power window \(|I|\le Y^{-\epsilon}\), one may additionally restrict \(p\equiv c\bmod q\), \((c,q)=1\), where \(q\) lies under any prescribed subpower envelope \(q\le Y^{o(1)}\) and is coprime to the fixed bad-prime product \(2D\prod C_0\). The upper bound becomes
+\[
+        O\!\left(\frac{Y\log(q\log Y)}{\varphi(q)(\log Y)^2}\right).
+\]
+This is an absolute bound, not an assertion of a uniform prime number theorem in these progressions. For moduli bounded by any fixed power of \(\log Y\), Siegel–Walfisz supplies the usual relative interpretation when needed.
+
+Take \(E=(q\log H)^B\), with \(B\) sufficiently large and fixed. All factors \(q^{O(1)},E^{O(1)}\) are \(H^{o(1)}\). Prune \(|b|<W_0/E^{.01}\) at cost \(O(H^2/E^{.01}+HQ)\), along with the previous squarefull and high-\(\omega\) deletions. These costs can be made negligible even relative to \(Y/(q(\log Y)^A)\) for any desired fixed \(A\). Restrict the sieve to the residue cells \(F(t,b)\equiv C_0c\bmod q\), with side lengths \(T/q,W_0/q\); each progression cell has the same power-saving lattice remainder. If \(\ell^\alpha\Vert q\), the nonsingular nonzero fiber of this binary quadratic form has \(\ell-\chi_D(\ell)\) points modulo \(\ell\), each with \(\ell^{\alpha-1}\) lifts, where \(\chi_D(\ell)=(-D/\ell)\). Thus the cell count is \(q\prod_{\ell\mid q}(1-\chi_D(\ell)/\ell)\). At each omitted sieving prime dividing \(q\), the usual sieve survivor is exactly
+\[
+       1-g(\ell)=(1-1/\ell)(1-\chi_D(\ell)/\ell).
+\]
+Since \(E>q\), no prime omitted here lies in the extra medium-factor avoidance interval. Combining the cell areas and the omitted sieve factors gives exactly \(1/\varphi(q)\), with main factor \(\log E/\log^2 H\).
+
+For the phase write \(t=t_0+qv\) with interval length \(T/q\). Enlarge the cancelled factor \(r^2v_2^2\) by the prime-square factors of \(s^2\) supported on primes dividing \(q\), an additional factor at most \(q^2\). Shifts by this enlarged modulus in \(v\) cancel those factors. On the remaining squarefree component the affine slope \(Cq\) is a unit, the stationary bound is unchanged, and its ratio to the new interval length is at most \(O(q/r)\le E^{-1+1/B}\). The real differences still save by a fixed power of \(H\). The same repeated differencing now gives an \(E^{-\nu}\) discrepancy for a fixed \(\nu>0\), and taking \(B\) large makes the phase and pruning errors negligible relative to the stated estimate. Since the shorter original interval has polynomial width, its image still fits the required \(E^{-\nu}\)-scale phase windows after reducing \(\nu\) if necessary. This proves the progression claim.
