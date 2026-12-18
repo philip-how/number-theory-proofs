@@ -78,7 +78,7 @@ For the original fixed shift \(2^n+3\) (take \(P(T)=T\)), the same switch gives 
 \[
                    O((X^\delta+X^\alpha)^2/\log X).
 \]
-In particular, among \(p\ge\sqrt X\), the exact contacts in the wing \(|n-up|\le\sqrt X\) occupy \(o(X)\) rows, taking the natural centered choice at the boundary. For a square contact the compressed tame residue has valuation exactly one unless \(p\mid u\), since \(n-v=(p-1)u\). This includes the near-diagonal \(|p-n|\le\sqrt X\) inside the large-\(n\) block. In contrast, for higher-degree \(P\) the wild-root multiplicity can be larger but remains bounded by the degree in the splits above.
+In particular, among \(p\ge\sqrt X\), the exact contacts in the wing \(|n-up|\le\sqrt X\) occupy \(o(X)\) rows, taking the natural centered choice at the boundary. For a square contact the compressed tame residue has valuation exactly one unless \(p\mid u\), since \(n-v=(p-1)u\). Without any ordinariness assumption, each single fixed positive multiplier \(u\) gives \(O(X/\log X)\) rows for \(|n-pu|\le\sqrt X\) and \(p\gg X\): the pair \((p,v)\) determines the row once \(u\) is fixed. This includes the near-diagonal \(|p-n|\le\sqrt X\) inside the large-\(n\) block. In contrast, for higher-degree \(P\) the wild-root multiplicity can be larger but remains bounded by the degree in the splits above.
 
 For the rational alignment of the preceding paragraph, if \(a\mid p-1\) then \(t=v/a\) is an integer and \(a(P(n)-P(t))\) is divisible by \(p-1\). Thus **raising to \(a\)** suffices in that case, rather than \(a^D\); for the first-depth congruence one can use \(d_p/\gcd(d_p,P(n)-P(t))\), a divisor of \(a\). The unpowered case still needs this quotient to equal 1. The second-digit formula above uses the indicated \(a^D\)-cleared exponent and remains valid independently of this simplification.
 
@@ -103,7 +103,7 @@ In particular, if base \(a\) has no nonordinary prime of exact order \(2^{s+1}d\
 
 There is an unconditional extension to nonsplit exponents at high depths. Write \(P=C\prod_i F_i^{m_i}\) with distinct primitive irreducible factors \(F_i\) of degrees \(d_i\) over \(\mathbb Q\). The same integer and prime-parameter ordinary sieve laws hold whenever
 \[
-e-1\ \ge\ \max_{i:\,d_i\ge2} m_i d_i
+e-1\ >\ \max_{i:\,d_i\ge2} m_i(d_i-1)
 \]
 (the maximum is zero if there are no nonlinear factors). Delete the diagonal on prime parameters before taking the local limit; the diagonal classification in the statement is unchanged.
 
