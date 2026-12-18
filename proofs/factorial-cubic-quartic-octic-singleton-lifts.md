@@ -87,6 +87,31 @@ The cone argument also works for any fixed nonzero integer shift \(c\), simultan
 
 There are infinitely many actual split primes in this cone. In [Harman–Lewis, *Gaussian primes in narrow sectors*](https://doi.org/10.1112/S0025579300014388), the remarks after Theorem 2 give the analogue of their Theorem 1 for any primitive positive-definite integral binary quadratic form, with the small coordinate bounded by \(p^{0.119}\). Apply that stated extension to \(8u^2+x^2\). The resulting large primes have \(p\equiv1\bmod8\), \(p=x^2+2(2u)^2\), and \(b\min(x^2,2y^2)\le p^{0.738}\), since \(b\le\sqrt p\). Thus on infinitely many primes the forward width can be \((1/4-\epsilon)\log p/\log\log p\) and the backward width \((0.0655-\epsilon)\log p/\log\log p\), with no tame contact for any prescribed finite set of fixed shifts. This is an infinite prime family, not a density claim or a limit on other divisors of those rows.
 
+### The \(3/8\) and \(5/8\) companions on the same infinite family
+
+In the same notation, the other lower octic anchor satisfies
+\[
+ ((3m)!)^8\equiv \frac{b^2}{4x^4}
+       \bigl(1+p(3H_{3m}-3W_p+1/x^2-1/(2b^2))\bigr)\pmod{p^2}.
+ \tag{3}
+\]
+For a derivation, let \(B=\binom{4m}{m}\). Apply Gross–Koblitz to \(J(\chi,\chi^3)\), using gamma reflection and the shifts at \(7/8=m+1-p/8\), \(5/8=3m+1-3p/8\), and \(1/2=4m+1-p/2\). This gives
+\[
+ B\equiv -J(\chi,\chi^3)
+          \bigl(1+(p/8)(4H_{4m}-H_m-3H_{3m})\bigr).
+\]
+The Jacobi sum \(J(\chi,\chi^3)\) equals \(J(\chi,\chi)\) up to a sign by the same Jacobi identities. Hence its eighth power follows from the trace congruence above. Wilson reflection gives \(((4m)!)^8=1+4p(H_{4m}-W_p)\bmod p^2\). Divide this by \(B^8(m!)^8\), using (1), to obtain (3). Direct computation checked (3) at all 129 split primes up to 4,000.
+
+For the fixed signs \(\pm1\), a tame contact at \(3m+h\) would now force
+\[
+   b\left(\prod_{j=1}^h(8j-3)\right)^4 \equiv \pm 2x^2\,8^{4h}\pmod p.
+\]
+At \(3m-h\), the reverse equality is
+\[
+   b\,8^{4h}\equiv \pm 2x^2\left(\prod_{j=1}^h(8j-5)\right)^4\pmod p.
+\]
+On the infinite prime family above with \(|x|\le p^{0.119}\), the first lifts to an integer equality up to forward width \((1/8-\epsilon)\log p/\log\log p\): the larger height has logarithmic power at most \(1/2+4(1/8-\epsilon)+o(1)<1\). Its 2-adic valuation would require \(v_2(b)=1+12h\), permitting at most one offset for each prime, and never \(h=0\) since \(4\mid b\). The second lifts to an equality up to backward width \((0.1905-\epsilon)\log p/\log\log p\), because \(0.238+4\cdot0.1905=1\). It is impossible: its left side has 2-adic valuation at least \(2+12h\), and its right side exactly 1. Reflection transfers these tame exclusions to the corresponding \(5/8\) bands. Again, this only controls divisibility by the split prime used in each anchor, not every prime divisor of the shifted factorial.
+
 ## 3. Split cubic and quartic exceptional square digits
 
 At \(p=3m+1\), write \(4p=L^2+27V^2\) with \(L\equiv1\bmod3\). The [Evans–Yeung congruence, as given by Cosgrave–Dilcher, Theorem 5](https://www.impan.pl/shop/en/publication/transaction/download/product/83968), is \(\binom{2m}{m}\equiv-L+p/L\). Wilson reflection consequently gives
