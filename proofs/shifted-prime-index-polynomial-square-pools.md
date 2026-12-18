@@ -70,6 +70,10 @@ Valuations of \(U_{r-b}\) agree with those of \(2^r-t2^b\) since \(p\nmid2A\).
 
 Choose \(X=(\log R)^L\) with fixed \(L\beta>1\), and keep \(k=\lfloor\kappa\log R/\log\log R\rfloor\) of the compatible primes. Taking \(\kappa\) small in terms of \(L,J,\sigma\) gives \(D\le R^\sigma\), independent of the choices of exact depths. The offset block length needed in §1 is \(O(1+\log\log\log R)\) because \(\log\log X=\log L+\log\log\log R\). The checked Dedekind ERH implies Dirichlet GRH through the abelian factorization of the cyclotomic Dedekind zeta function. The standard prime number theorem in a reduced progression on \([R,2R]\) then has error \(O(\sqrt R\log^2(RD))\); the main term is at least a constant times \(R^{1-\sigma}/\log R\), which dominates the error. Since \(b<R\), all exponents \(r-b\) are positive.
 
+### Shorter prime intervals
+
+For every fixed \(\epsilon>0\), one can use \([R,R+H]\) with \(R^{1/2+\sigma+\epsilon}\le H\le R\) in place of \([R,2R]\), obtaining \(\gg H/(R^\sigma\log R)\) primes. The same reduced progression has modulus at most \(R^\sigma\); the Dirichlet-ERH error remains \(O(\sqrt R\log^2 R)\). For a block of offsets ending below \(R\), the exponents are again positive.
+
 ### Uniformity in height
 
 With the uniform one-scale stock of ordinary witnesses from the [fixed-shift theorem](dyadic-every-fixed-shift-recurring-squares.md#uniform-small-witnesses-by-a-fixed-smooth-scale), the growing-block theorem is uniform for \(A,B\) of height \(\max(A,|B|)\le\exp((\log R)^C)\) for any fixed \(C>0\). Choose \(L>2C\) in addition to \(L\beta>1\). To see this at the working scale, place the fixed multiplicative support interval from that theorem inside \([aX,X]\) by choosing its scale to be a fixed multiple of \(X\). Its discriminant error is \(O(\sqrt X(\log(2\max(A,|B|))+\log X))=o(X)\), and the large-index tail for base 2 is independent of the coefficients. This gives absolute positive stock on \([aX,X]\). No Kummer estimate for the moving targets \(t2^b\) is used in the growing-block argument.
