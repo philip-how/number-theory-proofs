@@ -155,3 +155,22 @@ Finally, in the omitted canonical case let \(p=2n+3=2M+1>3\) be prime and \(n\) 
               \quad q_p(2)=(2^{p-1}-1)/p .
 \]
 Indeed \(M=(p-1)/2\), hence \(n!\equiv -2M!(1+p)\bmod p^2\). The required square of the target lift is \((M!)^2\equiv1-2p\bmod p^2\). Wilson expansion gives \((M!)^2\equiv1+p(H_M-W_p)\), and the binomial expansion of \(2^p\) supplies the classical \(H_M\equiv-2q_p(2)\bmod p\). Combining them proves the exact condition. The tame sign is still the actual half-factorial sign, and no frequency estimate for this mixed Wilson–Fermat digit is asserted.
+
+
+### Equivalent classical tests for the canonical \(+2,-2\) diagonal
+
+Let \(p\equiv3\bmod4\), \(p\ge7\), \(M=(p-1)/2\), and \(n=M-1\). The one possible sign \(c\in\{2,-2\}\) is \(c\equiv2M!\bmod p\), given explicitly by \(c=2(-1)^{(h(-p)+1)/2}\) via [Mordell's congruence](https://doi.org/10.2307/2312481). For this sign \(v_p(n!+c)=v_p((n!)^2-4)\). Multiplying the latter difference by \(M^2\binom{p-1}{M}\) gives exactly \((p-1)!-(p-1)^2\binom{p-1}{M}\). Dividing by \(p-1\) and applying classical Morley shows the exact identity of truncated valuations
+\[
+ \min(3,v_p(n!+c))
+       =\min(3,v_p((p-2)!+(p-1)4^{p-1})).
+\]
+The [refined Morley congruence](https://citeseerx.ist.psu.edu/document?doi=d26bd1da8e6a8b101cd1bf8a3c36396d90128c15&repid=rep1&type=pdf) permits truncation at 4 if one adds \((p-1)p^3B_{p-3}/12\) inside the right-hand valuation.
+
+Using the classical Lerch and Glaisher congruences (see [Sauerberg–Shu–Thakur–Todd](https://www.impan.pl/shop/publication/transaction/download/product/83829)), the square condition for the chosen sign is equivalently
+\[
+       \sum_{a=1}^{M}q_p(a)\equiv1\pmod p,
+       \qquad B_{p-1}(1/2)+1/p\equiv3\pmod p,
+\]
+where the two displayed targets are equivalent to each other as well. Indeed \(q_p(p-a)\equiv q_p(a)+1/a\bmod p\), so Lerch and \(H_M\equiv-2q_p(2)\) give \(W_p+2q_p(2)\equiv2\sum_{a\le M}q_p(a)\). Glaisher and \(B_{p-1}(1/2)=(2^{2-p}-1)B_{p-1}\) give the second equality of targets, using \(pB_{p-1}\equiv-1\). These are alternative exact tests, not independent probability inputs.
+
+A direct modular computation for the 4,807 eligible primes \(7\le p\le100000\) agrees with the mixed Wilson–Fermat test at every prime. After the zero shift value \(2!-2=0\) at \(p=7\) is omitted, the only hit in that range is \(p=71,\ n=34,\ c=2\), with \(34!+2\equiv38\cdot71^2\bmod71^3\), of exact depth two. This is a finite check only.
