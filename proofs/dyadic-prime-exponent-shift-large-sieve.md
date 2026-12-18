@@ -72,39 +72,34 @@ The usual large-index tail in [Hooley's Artin sieve](https://doi.org/10.1515/crl
 
 ## Simultaneous exact valuations at many distinct ordinary primes
 
-For fixed \(M,j\), outside \(O_M(r X/(\log X\log\log X)+X^{0.8})\) shifts \(|c|\le X\), one can choose **\(r\) distinct** ordinary primes \(p_i\in[\sqrt X,4\sqrt X]\) such that **every** specified vector of exact depths \(k_i\ge2\) occurs at all \(p_i\) simultaneously for infinitely many prime \(n\equiv j\bmod M\). Here \(1\le r\le\log X\log\log X\), and both \(r\) and the depth vector may vary subject to those conditions. The bound is intended for \(r=o(\log X\log\log X)\) if a density-one conclusion is wanted.
+For fixed \(M,j\) and any \(\varepsilon>0\), outside \(O_{M,\varepsilon}(X^{0.745+\varepsilon})\) shifts \(|c|\le X\), one can choose \(\gg_{M,\varepsilon}\log X\log\log X\) distinct ordinary primes \(p_i\in[\sqrt X,C\sqrt X]\) such that **every** vector of exact depths \(k_i\ge2\) occurs at all \(p_i\) simultaneously for infinitely many prime \(n\equiv j\bmod M\). Here \(C\) is the fixed high-order band constant. If only the elementary \([Y,4Y]\) prime selection is used, the same result has exponent \(3/4+\varepsilon\) and \(C=4\).
 
-Let \(Y=\sqrt X\), \(L=\lfloor\log X/100\rfloor\), \(D=\operatorname{lcm}(1,\ldots,L)\), and use \(M'=\operatorname{lcm}(M,D)\) instead of \(M\). Choose any reduced \(j'\bmod M'\) reducing to \(j\bmod M\). The prime number theorem gives \(D\le e^{2L}\) for large \(X\), so \(M'\ll_M X^{0.02}\), and no prime in the band divides \(M'\). The sifted valid weight is at least \(H/4\) for every \(c\) outside \(O_M(X^{0.8})\) exceptions by the bound already proved. We now suppress pairs of witness primes whose tame phases might conflict.
+Let \(Y=\sqrt X\), \(L=\lfloor\gamma\log X\rfloor\) with \(\gamma>0\) small, \(D=\operatorname{lcm}(1,\ldots,L)\), and use \(M'=\operatorname{lcm}(M,D)\) instead of \(M\). Choose a reduced \(j'\bmod M'\) reducing to \(j\bmod M\). The prime number theorem gives \(D\le e^{2L}\), so \(M'\ll_M X^{2\gamma}\). Take \(2\gamma<\min(1/2,\varepsilon/2)\); then no prime in the band divides \(M'\). Let all tame indicators, weights and \(H\) now refer to \(M',j'\). The sifted valid weight is at least \(H/4\) except for \(O_{M,\varepsilon}(X^{0.745+\varepsilon})\) shifts by the preceding bound.
 
-Call a distinct pair \(p,q\in\mathcal P\) incompatible for this counting step if \(\gcd(d_p,d_q)\nmid D\). Then some prime power \(u>L\) divides both \(p-1\) and \(q-1\). For \(L<u\le\sqrt Y\), the number of ordered pairs for each such \(u\) is \(O(Y^2/(\varphi(u)^2\log^2Y))\) by Brun–Titchmarsh. For larger \(u\), summing the elementary \(O((Y/u+1)^2)\) bound over all integers \(\sqrt Y<u\le4Y\) costs \(O(Y^{3/2})\). Finally \(\sum_{u>L,\ u\text{ prime power}}1/\varphi(u)^2\ll1/(L\log L)\): for primes use the prime counting upper bound on dyadic blocks; the higher powers up to \(T\) are \(O(\sqrt T)\), giving \(O(L^{-3/2})\). Accordingly the number \(Q\) of incompatible ordered pairs is
+Call a distinct pair \(p,q\in\mathcal P\) incompatible for this counting step if \(\gcd(d_p,d_q)\nmid D\). Some prime power \(u>L\) must then divide both \(p-1\) and \(q-1\). For each such prime power put
 \[
-               Q\ll \frac{Y^2}{L\log L\log^2 Y}+Y^{3/2}.
+      S_u(c)=\sum_{p:\,u\mid p-1}w_p1_{T_p}(c\bmod p),
+      \qquad \mu_u=\sum_{p:\,u\mid p-1}\frac1{p(p-1)}.
 \]
-For each pair, CRT shows that at most \(t_pt_q(2X/(pq)+1)\) shifts pass both tame tests, hence no more pass both true tests. Since each weighted pair contributes \(w_pw_q\), and \(pq\asymp X\), the sum over shifts of incompatible valid-pair weight is
+The weight of all incompatible **ordered** valid pairs is at most \(\sum_{u>L}S_u(c)^2\). By Brun–Titchmarsh for \(u\le\sqrt Y\), and the elementary bound \(O(Y/u+1)\) for the count of primes with \(u\mid p-1\) otherwise, we have
 \[
- \ll Q/Y^2 \ll XH^2\left(\frac1{L\log L}+\frac{\log^2Y}{\sqrt Y}\right).
+ \sum_{u>L}\mu_u^2
+ \ll \frac1{Y^2\log^2Y}\sum_{u>L,\ u\text{ prime power}}\frac1{\varphi(u)^2}
+       +Y^{-5/2}
+ \ll \frac{H^2}{L\log L}.
 \]
-By Markov, outside the asserted exceptional set, the incompatible pair weight is at most \(H^2/(256r)\). Sampling a valid witness with probability proportional to \(w_p\), the chance that two independent samples are incompatible is then at most \(1/(16r)\), as the total weight is at least \(H/4\). The collision probability is at most \(4w_*/H=O_M(X^{-0.23}\log X)\), at most \(1/(16r)\) in the specified range. Sample \(2r\) times. The expected number of bad or coincident pairs is smaller than \(r\). In one sample it is at most \(r\), and deleting one endpoint per offending pair leaves at least \(r\) distinct primes.
+In the large-\(u\) term we used \(\sum_{\sqrt Y<u\le CY}(Y/u+1)^2\ll Y^{3/2}\). In the prime-power tail sum, the prime terms are \(O(1/(L\log L))\) by the prime counting upper bound on dyadic intervals, and the higher powers give \(O(L^{-3/2})\) because their number up to \(T\) is \(O(\sqrt T)\).
 
-For the selected \(p_i\), each true exponent class modulo \(p_i^{k_i}d_{p_i}\) can be chosen to give the required exact valuation. Its exponent phase agrees with \(j'\) modulo \(\gcd(M',d_{p_i})\). Every pairwise common divisor of the tame orders divides \(D\), so the chosen phases agree on all pairwise gcds. The \(p_i\)-power parts are coprime to \(M'\) and all other tame orders. The generalized CRT therefore gives one reduced exponent class in which all exact depths hold simultaneously; Dirichlet supplies the prime exponents. The relative density inside \(j'\bmod M'\) is exactly \(\prod_i(p_i^{1-k_i}/t_i)\): any prime-power portion of an order above the corresponding power in \(M'\) occurs in at most one selected order, and the independent wild choices were counted above.
-
-### Power-saving exceptional set at a smaller witness scale
-
-One can get \(\gg_M\log X\log\log X\) compatible primes outside \(O_M(X^{9/10})\) shifts by allowing the band \([X^{2/9},4X^{2/9}]\). Take \(Y=X^{2/9}\) and \(L=\lfloor\log X/1000\rfloor\); keep the same \(D,M',j'\). The initial prime-modulus sieve again makes total valid weight at least \(H/4\), outside \(O_M(X^{9/10})\) shifts, since \(w_*/H\ll_M X^{.002-1/9}\log X\). For compatibility use the weighted count
+Apply the dual additive large sieve to each \(S_u-\mu_u\), summing the bounds over \(u\). Each \(p-1\) has at most \(\log_2(CY)\) different prime-power divisors, so Parseval as above gives
 \[
- Z(c)=\sum_{\{p,q\}\ {\rm incompatible}} w_pw_q 1_{T_p}(c)1_{T_q}(c),
+ \sum_{|c|\le X}\sum_{u>L}|S_u(c)-\mu_u|^2
+      \ll (X+Y^2)w_* H\log Y.
 \]
-now with tame indicators, so it bounds the valid incompatible-pair weight. For a reference measure take independent indicators \(I_p\) with probabilities \(\alpha_p\). Then \(\mathbb E Z\ll H^2/(L\log L)\) from the pair count above; the \(Y^{3/2}\) remainder is smaller. Moreover
-\[
-                    \operatorname{Var}(Z)\ll w_* H^3.
-\]
-Disjoint edges have zero covariance. For edges sharing \(p\), the sum is bounded by a constant times \(\sum_p w_p^2\alpha_p(\sum_q w_q\alpha_q)^2\le w_*H^3\). The diagonal is at most \((\sum_p w_p^2\alpha_p)^2\le w_*^2H^2\).
+Except for \(O((X+Y^2)(w_*/H)\log Y\,L\log L)=O_{M,\varepsilon}(X^{0.745+\varepsilon})\) shifts, the inner sum is at most \(H^2/(L\log L)\). The inequality \(S_u^2\le2\mu_u^2+2|S_u-\mu_u|^2\) now gives total incompatible weight \(O(H^2/(L\log L))\).
 
-Every monomial of at most four distinct indicators has its independent mean up to relative \(O(Y^4/X)\) when averaged over \(|c|\le X\): its Chinese remainder period is at most \((4Y)^4\), and each accepted residue count is the interval length divided by the period with error at most one. All monomial coefficients in \(Z\) and \(Z^2\) are nonnegative. It follows that the actual second moment of \(Z-\mathbb E_{\rm ind}Z\) is at most \(O(w_*H^3+(Y^4/X)H^4)\). Chebyshev shows \(Z\ll H^2/(L\log L)\) outside an exceptional proportion
-\[
-  O\!\left((L\log L)^2\left(w_*/H+Y^4/X\right)\right)=O_M(X^{-1/10}).
-\]
-The pair sampling and deletion above thus give \(r\gg_M L\log L\) mutually compatible witness primes, and the same reduced CRT gives infinitely many prime exponents for every vector of exact depths on that set. No independence assumption about the actual bases or Fermat quotients is used: the independent Bernoulli model represents only the low-order tame CRT moments.
+For such a shift, sample witnesses independently with probabilities proportional to their valid weights. The chance that two samples are incompatible is \(O(1/(L\log L))\), and the collision probability is at most \(4w_*/H=O(1/(L\log L))\). Take \(2r\) samples for a sufficiently small constant times \(L\log L\) as \(r\). The expected number of pairs that are incompatible or coincident is less than \(r\). For one sample it is at most \(r\); deleting one endpoint per offending pair leaves at least \(r\) distinct compatible primes.
+
+For the selected \(p_i\), each true exponent class modulo \(p_i^{k_i}d_{p_i}\) can be chosen to give the required exact valuation. Its exponent phase agrees with \(j'\) modulo \(\gcd(M',d_{p_i})\). Every pairwise gcd of tame orders divides \(D\), so the chosen phases agree on all pairwise gcds. The \(p_i\)-power parts are coprime to \(M'\) and all other tame orders. The generalized CRT therefore gives a reduced exponent class in which all exact depths hold simultaneously, and Dirichlet supplies the prime exponents. In fact the relative density inside \(j'\bmod M'\) is exactly \(\prod_i(p_i^{1-k_i}/t_i)\): any prime-power portion of an order above the corresponding power in \(M'\) occurs in at most one selected order, and the independent wild choices were counted above.
 
 ## Finite certificate
 
