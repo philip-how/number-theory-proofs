@@ -2,7 +2,7 @@
 
 *AI-assisted proof note. This is a separate Bernoulli-number result, not a solution of the fixed-shift questions in Erdős #1102.*
 
-The primes \(p>5\) for which \(p\) does **not** divide the numerator of \(B_{p-3}\) have lower relative natural density greater than **25.37%**, and lower relative prime-harmonic density greater than **35.79%**. We use [Bachmann's Wolstenholme matrix](https://arxiv.org/html/2612.09531v1), extending the rank estimates at primes below its original pole-free range and proving extra divisibility in both prime types. No \(abc\) or Riemann hypothesis is used.
+The primes \(p>5\) for which \(p\) does **not** divide the numerator of \(B_{p-3}\) have lower relative natural density greater than **25.375%**, and lower relative prime-harmonic density greater than **35.79%**. We use [Bachmann's Wolstenholme matrix](https://arxiv.org/html/2612.09531v1), extending the rank estimates at primes below its original pole-free range and proving extra divisibility in both prime types. No \(abc\) or Riemann hypothesis is used.
 
 
 **Application to Latin squares.** Let \(D_{2p}=[\prod_{i,j}x_{ij}]\det(X)^{2p}\) for a \(2p\times2p\) matrix of indeterminates. [Juenemann's Theorem 1.1](https://hexagonmath.org/2612.00719v2) gives \(v_p(D_{2p})=6\) exactly when \(p\ge7\) is non-Wolstenholme (among primes \(p\ge7\)). Consequently, the same lower proportions apply to the primes for which the difference between the even and odd Latin-square counts at order \(2p\) is divisible by \(p^6\) but not by \(p^7\). In particular, these orders satisfy the Alon–Tarsi conjecture.
@@ -202,6 +202,8 @@ To verify a whole cell using its vertices, apply interpolation to the **primal e
 \left(\frac{1/17+1/7}{8}+\frac A4\right)\frac{(z_1-z_0)^2}{z_0^3}.
 \]
 Summing over coordinates proves the rectangle bound. The [exact checker](../code/non-wolstenholme-natural-three-anchor-check.js) verifies 84 strictly negative corrected vertex bounds and both single-anchor contradictions using rational arithmetic. The prime-harmonic bound below uses a different certificate and is unchanged.
+
+The same argument gives a slightly stronger bound of **25.375%**. Now use \(\alpha=.2537\) and \(\delta=.25375\). Single-anchor tests separately force some Wolstenholme support in each of \([.053,.079]\) and \([.061,.092]\). Their respective rectangle tests force all-ordinary intervals \([.1065,.113]\) and \([.113,.1198]\). Start the two-anchor cascade on the union of these adjacent intervals. After fifteen stages it has forced \([.066,.1198]\), where the final single-anchor test is strictly negative. The [second exact checker](../code/non-wolstenholme-natural-overlapping-seeds-check.js) verifies 172 strictly negative corrected vertices, the two required early anchors, and the final contradiction. This step uses the previously certified 25.37% bound, not the numerical result of an unconstrained optimization.
 
 ### Logarithmic density by a positive Fourier correction
 
