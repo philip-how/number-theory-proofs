@@ -2,7 +2,7 @@
 
 *AI-assisted proof note. This is a separate Bernoulli-number result, not a solution of the fixed-shift questions in Erdős #1102.*
 
-The primes \(p>5\) for which \(p\) does **not** divide the numerator of \(B_{p-3}\) have lower relative natural density greater than **24.6571%**, and lower relative prime-harmonic density greater than **29.31009%**. We use [Bachmann's Wolstenholme matrix](https://arxiv.org/html/2612.09531v1), extending the rank estimates at primes below its original pole-free range and proving extra divisibility in both prime types. No \(abc\) or Riemann hypothesis is used.
+The primes \(p>5\) for which \(p\) does **not** divide the numerator of \(B_{p-3}\) have lower relative natural density at least **25.002%**, and lower relative prime-harmonic density greater than **35.0183%**. We use [Bachmann's Wolstenholme matrix](https://arxiv.org/html/2612.09531v1), extending the rank estimates at primes below its original pole-free range and proving extra divisibility in both prime types. No \(abc\) or Riemann hypothesis is used.
 
 ## Matrix, scaling, and nonvanishing
 
@@ -114,17 +114,53 @@ Here
 \]
 Exact rational substitution gives \(\delta\ge15160944403/61486984629>0.246571\).
 
-For prime-harmonic density, multiply the weighted inequality at each Wolstenholme prime \(q\le X\) by \(\log q/q\) and sum. Interchange the sums and upper-bound the inner sum over \(q\) by the sum over all primes. The prime number theorem on the fixed-ratio range \(p\le q\le23p\) gives
+
+### A two-anchor improvement beyond one quarter
+
+The one-anchor rational bound is \(\delta\ge15160944403/61486984629>0.24657\). We next use a second Wolstenholme prime when available. The details of the finite certificate are included to keep the stronger numerical constant checkable.
+
+Suppose we have a preliminary lower bound \(\alpha\) for \(\delta\), and are testing the hypothesis \(\delta\le d\). Use the same subsequence of Wolstenholme cutoffs \(q\) attaining the lower limit and the same limiting density \(\rho\). Fix an interval \([a,b]\subset(0,1)\).
+- If there is a Wolstenholme prime \(q'\in[aq,bq]\) along a subsequence, pass to \(q'/q\to s\in[a,b]\). The determinant inequality at \(q'\) gives \(\int_0^1 v(t/s)\rho(t)\,dt\ge As\). Combine this with the inequality at \(q\) using any \(\lambda\ge0\). For \(V(t)=v(t)+\lambda v(t/s)\) and any \(\theta\ge0\) the resulting inequalities require
 \[
- \sum_{q\ge p} v(p/q)\frac{\log q}{q^2}
-                     =\frac{1}{p}\left(\int_0^1v(t)\,dt+o(1)\right).
+  0\le d\theta+\int_0^1(V-\theta)_+\,dt
+       -\alpha\int_0^1(\theta-\max_{0\le x\le t}V(x))_+\,dt
+       -A(1+\lambda s).
 \]
-Writing \(K=\int v =(\int w-\int e)/48\), this gives
+Indeed the running-maximum expression is a nonincreasing minorant of the penalty \((\theta-V)_+\), so the cumulative inequality \(\int_0^t\rho\ge\alpha t\) bounds its integral against \(\rho\) from below.
+- Otherwise, along a subsequence the entire interval \([aq,bq]\) has only non-Wolstenholme primes. Then \(\rho=1\) almost everywhere on \([a,b]\). Use \(V=v,\lambda=0\), count the exact penalty on \([a,b]\), and count the running-maximum penalty only on \([0,a]\), so the two regions are disjoint:
 \[
- A\sum_{q\le X,\ {\rm Wolstenholme}}\frac{\log q}{q}
-       \le K\sum_{p\le X,\ {\rm non-Wolstenholme}}\frac{\log p}{p}
-          +o(\log X).
+ 0\le d\theta+\int_0^1(v-\theta)_+\,dt
+      -\int_a^b(\theta-v)_+\,dt
+      -\alpha\int_0^a(\theta-\max_{0\le x\le t}v(x))_+\,dt-A.
 \]
-The resulting lower relative log-prime-harmonic density is at least \(A/(A+K)=34391/117335>0.2931009\). Partial summation gives the same lower bound with the more usual reciprocal-prime weights \(1/p\): a liminf bound for the \(\log p/p\) sum preserves its constant against the reciprocal-log kernel.
+
+The [exact rational certificate](../code/non-wolstenholme-density-two-anchor-check.js) rules out both alternatives in two successive steps:
+\[
+\begin{array}{c|c|c|c|c}
+ \alpha & d & a & b & \text{cells for the first alternative}\\ \hline
+ 0.24657&0.24950&0.08000&0.14300&6300\\
+ 0.24950&0.25002&0.08125&0.13975&5850 .
+\end{array}
+\]
+Each cell has width \(10^{-5}\). It integrates the piecewise linear functions exactly at the cell midpoint with a specified rational \((\lambda,\theta)\). For fixed coefficients the entire first-alternative right-hand side is \(7\)-Lipschitz in \(s\) on these intervals: \(\max_t t|v'(t)|=23/17\), the dilation changes the positive-part integral in \(L^1\) by at most \(\lambda(23/17)|\Delta s|\), and the running maximum changes by at most \(\lambda(23/17)|\Delta s|/0.08\) in sup norm. Use \(\lambda\le1.1,\alpha\le1/4\) and the explicit last term \(A\lambda s\). The certificate adds \(7/(2\cdot10^5)\) to every midpoint result; all are still strictly negative. The no-second-anchor alternative is integrated directly and is strictly negative in both steps. This proves the stated lower natural density.
+
+### Logarithmic density by a positive Fourier correction
+
+Write \(L=\log X\), \(k(u)=e^{-u}v(e^{-u})\) for \(u\ge0\), and \(k(u)=0\) for \(u<0\). Its support is \([0,\log23]\), and \(K=\int k=\int v=1152/2737\). At each Wolstenholme prime \(q\), multiply the weighted prime inequality by \((\log q)/q\) and sum through \(X\). In the resulting double sum, each summand at \(p\) non-Wolstenholme and \(q\) Wolstenholme has kernel \(k(\log q-\log p)\), with prime masses \((\log p)/p\) and \((\log q)/q\).
+
+Here is a precise passage to log densities. Fix a small bin width \(h>0\) and replace each log-bin's prime masses by the uniform density on that bin, keeping the two prime types separate. By the prime number theorem the combined bin density tends to 1 as the bin index tends to infinity, for fixed \(h\). Replacing the two bin densities by \(\rho\) and \(1-\rho\), with \(0\le\rho\le1\), thus changes their total mass by \(o_h(L)\) and the double sum by \(o_h(L)\), since \(k\) is bounded with fixed compact support. Moving a prime mass within its own bin changes the kernel by \(O(h)\), with total affected double mass \(O(L)\). Therefore replacement incurs \(O(hL)+o_h(L)\). The initial and final incomplete bins give only a bounded contribution. We may let \(X\to\infty\) first and then \(h\to0\).
+
+Write \(\bar\rho=L^{-1}\int_0^L\rho\) and \(g=\rho-\bar\rho\) on \([0,L]\), extended by zero. The symmetric quadratic kernel \(k(|u|)/2\) has cosine transform \(C(\omega)=\int_0^{\log23}k(u)\cos(\omega u)\,du\). The [rational Fourier certificate](../code/non-wolstenholme-kernel-fourier-check.js) gives
+\[
+                            C(\omega)\ge-\beta,\qquad \beta=0.07746.
+\]
+It checks 1,201 grid values on \([0,6]\) by elementary interval estimates and uses \(|C''|\le K(\log23)^2<4.2\) between grid points. Beyond 6, two integrations by parts give \(|C(\omega)|\le(9/4+2/7+2/17)/\omega^2<0.075\). In this estimate the three derivative jumps occur at \(\log7,\log17,\log23\); on the first segment the derivative has one turning point at \(\log4\).
+
+The constant part of the quadratic form contributes \(K\bar\rho^2L+O(1)\); its cross term with \(g\) is \(O(1)\) since \(g\) has integral zero and the kernel sees a boundary only within its fixed support distance. Plancherel bounds the remaining quadratic form below by \(-\beta\int g^2\ge-\beta L\bar\rho(1-\bar\rho)\). On the other hand the linear term obtained by allowing all primes \(q\) once \(p\) has been fixed is at most \(KL\bar\rho\). The summed Wolstenholme inequalities give, along any limit of \(\bar\rho\),
+\[
+              A(1-\bar\rho)\le (K+\beta)\bar\rho(1-\bar\rho).
+\]
+If the limit is not 1, divide by \(1-\bar\rho\). The lower relative log-prime-harmonic density is therefore at least \(A/(K+\beta)=0.35018326\ldots\). Partial summation preserves the same lower bound for the reciprocal-prime weights \(1/p\).
+
 
 The local calculations may also be compared with the [exact modular certificate](../code/non-wolstenholme-alias-rank-check.js), which evaluates Bachmann's entries directly before performing the null-direction operations.
