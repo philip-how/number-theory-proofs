@@ -38,3 +38,32 @@ These fields exactly encode square depths and the primitive rank, but their disj
 
 
 For a concrete check on a genuine owner, modular exponentiation gives \(\operatorname{ord}_{1093}(2)=364\) and \(v_{1093}(2^{182}+1)=2\). The associated relative ray degree is \(1093\), and its residue degree at 2 is \(364\). Here the odd rank is \(91\), not a prime. For \(3511\) the order of 2 is \(1755\), which is odd, so that prime does not divide a plus-one row at all despite its Wieferich depth.
+
+
+## Frobenius balance among actual descendants of a Wieferich parent
+
+Fix a true Wieferich parent \(p\), a dyadic color \(s\), and put \(C=2^{s+1}\), \(x=2^{2^s}\), \(\beta=x+\zeta_p\) in \(K=\mathbb Q(\zeta_p)\). The norm \(B=N_{K/\mathbb Q}(\beta)=\Phi_{Cp}(2)=(x^p+1)/(x+1)\) is the actual primitive layer at the child exponent \(2^s p\). In this section exclude the finitely many parent primes dividing the seed \(x+1\). Then every rational \(q\mid B\) has order \(Cp\) for 2, so write \(q=1+Cpk_q\). It splits completely in \(K\), and precisely one prime ideal \(\mathfrak q\) above \(q\) divides \(\beta\), characterized by the reduction \(\zeta_p\equiv-x\). Its valuation in \((\beta)\) is \(e_q=v_q(B)\).
+
+Since \(\beta/\zeta_p\equiv1\bmod(2)\), the principal ray-class relation gives the exact balance
+\[
+                    \sum_{q\mid B} e_q\,\mathrm{Frob}_{\mathfrak q}(L_p/K)=0
+                         \quad\text{in }C_{p^{h-1}} .
+\]
+The corresponding integral balance modulo \(p\) can also be read from the [pure cyclotomic lift formulas](cyclotomic-descendant-depth.md). Indeed, in the degree-\(p\) quotient acting on \(2^{1/p}\), the canonical coordinate of \(\mathfrak q\) is \(2k_q\bmod p\): \(2^{(q-1)/p}=x^{2k_q}\equiv\zeta_p^{2k_q}\bmod\mathfrak q\). In particular \(\mathfrak q\) generates the full cyclic parent ray group exactly when \(p\nmid k_q\), or \(p\parallel q-1\).
+
+If any generator occurs, then at least **two distinct** generators occur for large \(p\): a single one would contribute \(e_q k_q\not\equiv0\bmod p\), since \(1\le e_q\ll_s p/\log p<p\). Put \(\Lambda=\max k_q\) over generator factors and \(\mathcal D=\sum_{q\mid B}(e_q-1)\log q\). The positive generator sum in the balance is a multiple of \(p\). Brun–Titchmarsh bounds the first copies by \(O_s(\Lambda^2/\log(2\Lambda))\) and the further copies contribute at most \(\Lambda\mathcal D/\log p\). Hence
+\[
+                  \Lambda\gg_s\min\!\left(\sqrt{p\log p},
+                                             \frac{p\log p}{\mathcal D}\right),
+\]
+where the second term is infinite if \(\mathcal D=0\). The [checked logarithmic abc theorem](https://math.mit.edu/~drew/abc/#effectiveabc) applied to \(1+x^p\) gives \(\mathcal D\ll_s p/\log_3 p\) for large \(p\), using the stated height threshold with loss of order \(1/\log_3 p\). Thus if there is a generator, some generator prime is \(\gg_s p\log p\,\log_3 p\). With the stronger restriction \(\mathcal D=O_s(\log p)\), for example one repeated prime of bounded depth and polynomial height and no others, one obtains a generator prime \(\gg_s p^{3/2}\sqrt{\log p}\).
+
+If no generator occurs, all \(q\mid B\) belong to the class \(1\bmod Cp^2\). The same radical estimate gives \(\gg_s p\) log mass at factors of exact valuation one. Brun–Titchmarsh in that class up to \(a_s p^3\) gives total log mass \(O_s(a_s p)\) for fixed \(a_s>0\); choose \(a_s\) small. Thus this alternative forces a genuine valuation-one prime \(\gg_s p^3\). Neither branch requires the large companion to be a repeated prime.
+
+### Why one further norm test is dependent
+
+For the same canonical ideals \(\mathfrak q\), the Kummer coordinates in \(K(2^{1/p})\) and \(K(\zeta_{p^2})\) are \(2k_q\) and \(Ck_q\) modulo \(p\). Although those extensions are disjoint over \(K\), their Frobenius tests on these actual factors lie on a single line. Its complementary fixed field is the Kummer extension on \(u=-x/\zeta_p\); indeed \(\beta/\zeta_p=1-u\) is already the explicit norm
+\[
+                    N_{K(u^{1/p})/K}(1-u^{1/p})=1-u.
+\]
+This explains why counting the two tests as independent would be invalid. The no-generator case is instead equivalent to \(\beta\) being a global norm from \(K(\zeta_{p^2})\) itself. A nonsplit supporting prime in that extension has residue degree \(p\), incompatible with \(0<e_q<p\). Conversely if every supporting prime splits then all places away from \(p\) give local norms (units give local norms in unramified extensions); reciprocity gives the condition at the single place above \(p\), and the cyclic Hasse norm theorem gives a global norm. A solution of this norm equation need not have small height, and the explicit displayed norm was in a different field. This equivalence does not exclude that branch or an isolated large Wieferich witness.
