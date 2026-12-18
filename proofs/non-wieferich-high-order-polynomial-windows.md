@@ -4,6 +4,8 @@
 
 For every fixed \(0<a<b\), and every sufficiently large \(X\), there is a dyadic bin \([T/2,T]\subseteq[X^a/2,X^b]\) with \(\gg T/\log T\) base-2 non-Wieferich primes satisfying \(\operatorname{ord}_p(2)\ge p^{0.5038}\). In fact these primes have positive \(\log p/p\) weight in **every** polynomial window. Combined with the nonlinear local sieve, this gives a fixed \(\beta>0\) such that outside \(O(X^{0.7483})\) integer parameters \(u\) in any interval of length \(X\), every exponent progression of modulus \(m\le\exp(X^\beta)\) has at least \(X^{0.2517}\) distinct ordinary square-witness primes for \(Q(u)2^j+P(u)\), under the nondegeneracy assumptions of the [rational-shift theorem](dyadic-ordinary-square-witnesses-nonlinear-families.md).
 
+**Sharper bound.** The appendix proves the stronger exponent `0.5065` and positive abundance in every sufficiently large fixed multiplicative window, with no numerical sieve tables. It also sharpens the nonlinear exceptional-set exponent to `0.7469`.
+
 ## A natural-density lower bound for high orders
 
 Write \(N_X(t)=\pi(X)^{-1}\#\{p\le X:P^+(p-1)>X^t\}\), \(1/2\le t\le1\). The [Goldfeld weighted argument](https://www.math.columbia.edu/~goldfeld/PrimeShifts.pdf) gives
@@ -24,7 +26,7 @@ Choose a subsequence along which \(N_X(\theta)\) tends to its lower limit \(L\).
 \[
  \frac12-2\log\!\frac{1/2}{1-\theta}
  \le \theta L+\int_{\theta}^1\min(L,(16/5)\log(1/t))\,dt
-       =\frac72(1-\exp(-5L/16)).
+       =\frac{16}{5}(1-\exp(-5L/16)).
 \]
 Dominated upper limit justifies the integral along the subsequence; the transition \(\exp(-5L/16)\) is above \(\theta\). This yields \(L>0.52564\). The same calculation with \(\theta=1/2\) gives the known \(L\ge(16/5)\log(32/27)>0.5436\) from [Yang's shifted-prime lower bounds](https://arxiv.org/abs/2609.24347); keeping the weights before removing \(q\le X^\theta\) reaches the higher cutoff used here.
 
@@ -44,3 +46,25 @@ By partial summation and the lower natural density of \(\mathcal H\), the comple
 Use a bin with \(X^{(1-\nu)/2}\le T\le\sqrt X\), taking \(\nu=10^{-5}\); disregard \(O_{P,Q}(1)\) exceptional primes for the rational function. In the [partition sieve](dyadic-ordinary-square-witnesses-uniform-progressions.md), set \(D=X^\kappa\), \(\kappa=10^{-5}\), and \(z=X^{\beta_1}\) with sufficiently small fixed \(\beta_1>0\). The mean-log discard of \(d_p=\gcd(r_p,\operatorname{lcm}(1,\ldots,\lfloor z\rfloor))>D\) is \(O((\beta_1/\kappa)T/\log T)\), so retains positive mass. The size of each subgroup is \(\gg T^\theta/D\gg T^{1/2+\epsilon_0}\) for some fixed \(\epsilon_0>0\). Use the [nonlinear coset estimate](dyadic-ordinary-square-witnesses-nonlinear-families.md) to get normalized weights at most \(O(DT^{1-\theta})\).
 
 The summed squared errors in the same tests are now \(\ll X T^{2-\theta}D^2 X^{o(1)}\). The large sieve has spacing \(\ge T^{-2}\) and constant \(O(X+T^2)=O(X)\), so this is uniform over intervals of length \(X\). Take \(\lambda=10^{-5}\), \(0<\beta<\min(\beta_1,\kappa/10)\) and threshold \(T X^{-(\kappa+\beta)/2-\lambda}\) for the square-root error. By Markov the exceptions are at most \(X^{1+3\kappa+\beta+2\lambda+o(1)}T^{-\theta}=O(X^{0.7483})\). In every progression with \(m\le\exp(X^\beta)\), the selected test errors together cost \(O(T X^{-\lambda})\). The mean high-prime-power losses and primes dividing \(m\) are \(o(T/\log T)\) by precisely the same inequalities, with \(T\) in place of the old prime bound. Thus the surviving weight is \(\gg T/\log T\), carried by \(\gg T^\theta/(D\log T)>X^{0.2517}\) distinct \(p\). The same lifting and CRT argument gives the claimed periodic square hits, with a first positive \(j\le mX\) for each. This uses genuine order information for ordinary primes, but still only gives a metric result in \(u\).
+
+## Sharper exponent and fixed multiplicative windows
+
+Set \(\theta=1013/2000\). [Fouvry's average Brun–Titchmarsh theorem, pp. 417–418](https://scispace.com/pdf/sur-le-theoreme-de-brun-titchmarsh-25pbcg6d7a.pdf) gives the strip cost bounded above by
+\[
+ \kappa=\int_{1/2}^\theta
+       \left(\frac{12}{25-40t}-\log\frac{10(1-t)}{9t}\right)\,dt.
+\]
+Use its stated logarithmic-saving exceptional set on dyadic modulus blocks; classical Brun–Titchmarsh bounds the total weighted contribution of exceptional prime moduli by \(o(X)\). Let the theorem's arbitrary additive error tend to zero. Its displayed function is increasing on this interval, so we may upper bound the integral by right endpoints on 1,024 equal subintervals. At an endpoint put \(x=10(1-t)/(9t)-1\), and replace \(\log(1+x)\) by its fourth-order alternating lower sum. Rounding each resulting endpoint upper bound upwards to units of \(10^{-10}\) gives integer sum \(24293066167834\). In particular
+\[
+                       \kappa\le
+          \frac{157904930090921}{10240000000000000}.
+\]
+With \(L_*=10509/20000=0.52545\), replacing \(1-e^{-5L_*/16}\) by its fifth-order alternating upper sum shows
+\[
+              \kappa+\frac{16}{5}(1-e^{-5L_*/16})<0.49999765<\tfrac12.
+\]
+All inequalities here reduce to rational arithmetic. The weighted tail comparison above therefore gives lower relative natural density strictly exceeding \(0.52545\) for primes with a prime \(q>p^\theta\) dividing \(\operatorname{ord}_p(2)\); the removal of primes where \(q\) does not divide the order is unchanged.
+
+Furthermore, for the ordinary determinant weight \(f\) with support ratio \(u_1/u_0=11\), integrate over \([Y/u_0,CY/u_1]\) with any sufficiently large fixed \(C\). This yields ordinary log weight at least \((0.4745595-o(1))(\log C-\log11)\) in \([Y,CY]\). The complement of the high-order set has log weight at most \((0.47455+o(1))(\log C+1)\): by partial summation use the natural upper density in the integral and at the upper endpoint, dropping the negative lower endpoint. Since \(0.4745595-0.47455=0.0000095>0\), \(C=\exp(200000)\) suffices for positive intersection log weight bounded away from zero. It follows that **every** sufficiently large such window has \(\gg_C Y/\log Y\) ordinary primes with a prime factor \(q>p^{0.5065}\) in the order. No Riemann hypothesis or numerical table is used here.
+
+In the nonlinear application above replace \(\theta\) by \(0.5065\), with the other displayed choices unchanged. Then \(X^{1+3\kappa+\beta+2\lambda+o(1)}T^{-\theta}=O(X^{0.7469})\), and \(T^\theta/(D\log T)>X^{0.25315}\) for large \(X\). Here \(\kappa=10^{-5}\) in the partition sieve, not the strip cost in this appendix.
