@@ -94,3 +94,18 @@ Hence $(m!)^2\equiv1+p(H_m-W_p)$ and $((m-1)!)^2\equiv4[1+p(H_m-W_p+2)]\bmod p^2
 Fix \(c=\pm1\) and \(0<C<2/\sqrt3\). For \(X\le n\le2X\), the fraction having no prime factor \(p>n\) of \(n!+c\) in either \(p-n\le C\sqrt X\) or \(|p-2n|\le C\sqrt X\) is at least \(1-3C^2/4-o(1)\).
 
 At the endpoint each offset \(h\le C\sqrt X\) contributes at most \(\log|c h!-(-1)^h|/\log X\) primes unless it is an identity offset; these contribute \(O(X/\log X)\) rows. Since \(\sum_{h\le L}h\log h=(1/2+o(1))L^2\log L\), the endpoint costs at most \((C^2/4+o(1))X\) rows. At the midpoint both offset sides and both signs \(s_p\) give \(p\mid D_h^4-16^h\), a nonzero integer for \(h>0\) with logarithmic size \((4+o(1))h\log h\). Each prime gives at most two rows at that offset. Here \(h\le(C\sqrt X+1)/2\), so the sum is at most \((C^2/2+o(1))X\). The offset \(h=0\) only contributes \(O(X/\log X)\) because \(p=2n+1\). Adding both costs proves the claim, excluding first powers and therefore also squares throughout these two corridors.
+
+
+### Sharper unit-shift constant from midpoint pair compatibility
+
+For each fixed \(c=\pm1\), at most
+\[
+                    (3C^2/2+D^2/4+o(1))X
+\]
+rows \(1\le n\le X\) can have a prime divisor \(p>n\) of \(n!+c\) with either \(|n-(p-1)/2|\le C\sqrt n\) or \(0\le p-1-n\le D\sqrt n\). This improves the midpoint coefficient from 2 to \(3/2\) in the same offset scale, not the square-root width scale itself. In the preceding common \(p-n,\ |p-2n|\) scale on a dyadic block, the sum of the two coefficients instead becomes \(C^2/4+3C^2/8=5C^2/8\).
+
+Discard \(n<X/(\log X)^2\) at negligible total cost. At midpoint offset \(h\ge1\), both candidate rows \(m+h,m-h\), \(m=(p-1)/2\), force
+\[
+                        p\mid D_h^2-s_p4^h
+\]
+for their sign class \(s_p=(-1)^{m+1}\), since \(c^2=1\). But their factorial product is \((-1)^h s_p\bmod p\). They therefore cannot **both** hit the same fixed shift when \((-1)^h s_p=-1\). For each \(h\) the two prime buckets have row multiplicities bounded by 1 and 2, not 2 and 2. Each nonzero integer in a bucket has logarithmic height at most \(2h\log(2+h)+O(h)\). Count its prime divisors by dividing by \(\log X-O(\log\log X)\) and sum over \(h\le C\sqrt X\), which gives the midpoint constant \(3C^2/2\). The central offset costs \(O(X/\log X)\). The endpoint argument above gives \(D^2/4\) using log height \(d\log(d+2)+O(d)\) for offset \(d\). These are actual first-power exclusions and hence exclude squared prime owners as well.
