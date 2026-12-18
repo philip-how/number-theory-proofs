@@ -2,6 +2,8 @@
 
 *AI-assisted proof note. The exact-once statements use the independently checked rational \(abc\) inequality. One additional sharpening explicitly uses Dedekind ERH. The shifts move; no claim is made that any of these bounds holds with \(k=1\).*
 
+The primitive-pair lattice estimate and the integer near-cubic mechanism are in the earlier [primitive-box note](shifted-power-lcm-boxes.md). We give the moving-menu and prime-index normalizations explicitly here, including the polynomial-size shift and the checked-ERH refinement.
+
 For any function \(J(n)\to\infty\), on a set of natural density one there is a \(k=o(n)\), \(\gcd(k,n)=1\), and a sign for which \(2^n\pm3^k\) has a prime factor of valuation exactly one exceeding \(n^3/J(n)\). On a set of relative density one of prime indices \(r\), the same conclusion holds with \(k=O(r/(\log r)^2)\) and prime cutoff \(r^3/((\log r)^3J(r))\). With the additional Dedekind ERH input the prime-index cutoff improves to \(r^3/((\log r)J(r))\), still with \(k=o(r)\).
 
 There is a smaller moving-menu consequence: for fixed \(A>0\) and \(C<A\log2\), a lower relative proportion at least \(1-C/(A\log2)\) of prime indices has a valuation-one prime \(>Cr^2\) in some \(2^r\pm3^k\) with \(1\le k\le A\log r\). Thus the shift can be polynomially bounded and still give a genuine simple prime above \(r^2\).
