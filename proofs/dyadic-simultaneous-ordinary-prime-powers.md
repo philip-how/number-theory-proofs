@@ -69,3 +69,18 @@ As a reproducible small-scale check of the wild CRT, for the fixed shift \(+3\) 
 has exact valuations \(2,3,4,2,3,4\) at the primes \(25771,20071,919,751,643,181\), respectively. These were verified by modular exponentiation modulo each \(p^{h_p+1}\), without computing the power of 2 itself. This example is only a check of the congruence mechanism.
 
 The averaging argument does not assume that different tame hits are independent. It bounds the specific dependencies that would prevent independent prime-power lifts, while retaining compatibility of the tame classes from one common exponent. It does not give a fixed positive density as \(k\) grows, and does not give information about squarefree infinitude.
+
+
+## Large prime windows and nearly optimal valuation budgets
+
+A complementary argument was already available in [the smooth-part compatibility theorem](shifted-powers-many-prescribed-valuation-primes.md). Its fixed-depth application uses small primes to obtain order \(\log X/\log\log X\) prescribed valuations. The underlying pool lemma also gives a stronger count at the large prime scales used in this note, and allows growing prescribed depths.
+
+Fix \(0<b<1\), \(0\le\gamma<1-b\), and let \(Y=\exp((\log X)^b)\). By the positive lower relative density of \(\mathcal D\), there is a fixed \(v>0\) such that \([vY,Y]\) contains \(\gg Y/\log Y\) eligible primes for every sufficiently large \(Y\). Sections 1–2 of the cited compatibility theorem give at least \(Y^\theta\) pairwise compatible choices in this same interval, for some fixed \(\theta>0\). This argument, unlike the preceding elementary harmonic graph estimate, uses Ford's shifted-prime Kubilius theorem. Choose the primes from that pool, independently of the requested exact depths.
+
+For every fixed \(0<\rho<1\), any list of length
+\[
+                 k\le \frac{\rho}{3}(\log X)^{1-b-\gamma}
+\]
+and with depths \(1\le h_i\le(\log X)^\gamma\) can therefore be realized at distinct primes in \([vY,Y]\) by one progression of modulus at most \(X^\rho\). In the case \(\gamma=0\), a fixed upper bound \(H_0\) instead of 1 only changes the constant in the length bound. This follows directly from \(\log M\le\log Y\sum_i(1+h_i)\); the available polynomial-sized pool is much larger than the requested list. The same count applies in every interval of \(X\) consecutive positive exponents. One can replace \(\rho\) by \(1/\log\log X\) for an \(X^{1-o(1)}\) count with the corresponding slower growth of \(k\).
+
+The estimate is optimal up to constants for lists with all depths of size \((\log X)^\gamma\) and a single realizing progression of modulus at most \(X^\rho\): every such progression must have modulus divisible by \(\prod_i p_i^{h_i}\). To see this, exact valuation \(h_i\) first forces stability of the class modulo \(d_{p_i}\); if the step lacks the required \(p_i\)-power, iteration either leaves the desired depth or visits the excluded next-depth residue. Thus the budget \(\sum_i h_i\log p_i\le \rho\log X\) is necessary. These large-prime quantitative forms supplement, rather than replace, the earlier stronger fixed-depth count obtained using much smaller witness primes.
