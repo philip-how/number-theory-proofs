@@ -57,3 +57,41 @@ For simultaneous colors set H=exp(c√log(2X)), K_e=H/2^e, and use z(k,e)=X^a(2^
 ## Prior comparisons and limitations
 
 The FGKMT/Wagstaff residue-class construction gives infinitely many ranks with a much shorter q≡1 (mod r) exclusion; it uses no power-residue filter. Prior structured residual cones (pure powers, Pell, supported residues, local covers) do not by themselves give every residual k up through a fixed power of r on a positive relative proportion of actual prime ranks. The present Kummer–Selberg count handles all k up to that scale, retains the exact dyadic valuation of the order, and uses only Dedekind ERH, not a Wieferich distribution hypothesis. It is compatible with the opposite large p remainder. The true remaining obstacle is p larger than the cutoff and the genuine p-adic lift to p²; this first-power argument provides no control there.
+
+## Supported ranks
+
+Let R≥1 be odd, potentially growing as a small power of X, with e≥3 still fixed. Replace target rank r by Rr and p by 1+L R k r. Exact order still implies even k and lies in the difference of the k-th and (2k)-th power splitting conditions. Use cyclotomic conductor LRkd. All formulas hold with Lk in the conductor replaced by LRk. In particular the main Z becomes
+     (1+O(1/log X)) RX/[phi(Rk) log(LRkX)].
+The sieve's G uses C(Rk), since d-primes already dividing LRk have g(ell)=1/ell. The uniform harmonic identity is
+     sum_(k≤K, even) R/[phi(Rk) C(Rk)]
+       = (R/phi(R)) (log K + O(1)).
+At odd ell|R, its local factor R/phi(Rk) is [ell/(ell−1)]ell^(−v_ell(k)). There is no twin factor there, so after dividing by zeta(s+1) the geometric series cancels exactly, leaving ell/(ell−1); extract these finitely many factors first. At all other ell the original Euler factors are unchanged. This also proves the O(1) inside parentheses uniformly in R by the same absolutely convergent convolution.
+
+Set z=X^a(Rk)^(−3/4), u=log R/log X, j_a(v)=log((1+v)/(1−3v/(4a)))/(a+3/4). Uniformly when u+theta(1+u) is bounded below 4a/3, all sieve errors for a fixed R sum to O_L(X^(1/2+2a)log^C X/R). Therefore the relative upper bound among prime r∈(X,2X] with a contact p≤L(Rr)^(1+theta) is
+     (R/phi(R)) [j_a(u+theta(1+u))−j_a(u)+O(1/log X)] +o(1).
+The variable t=log k/log X adds to u because both log(LRkX) and log z see R. We need no restriction on the multiplicative shape of R for this counting argument, though interpreting the exact primitive factor as a row-owner problem requires the remaining ranks separately.
+
+## Optimal-order semiprime count by aggregating the small factor
+
+The supported-rank proof is uniform as u→0: the harmonic O(1) stays uniform after extracting R/phi(R), sieve errors are O(X^(1/2+2a)log^C X/R), and the integral denominator is uniformly positive in any compact u-range satisfying u+theta(1+u)<4a/3. Thus replace the one small-factor box by:
+     theta=1/10,  (log T)^2 ≤ q ≤ T^(1/40),  X=T/q,  X<r≤2X.
+All q,r are prime, q<r. Keep only q for which the rank-q cutoff is clean through L q^(11/10), a relative fraction at least 1−log(11/7) asymptotically in each dyadic q interval. Their reciprocal sum is ≫loglog T: summing the PNT lower bound on each dyadic block gives harmonic mass from log log(T^(1/40))−log log((log T)^2), which is of order loglog T.
+
+For each such q set R=q so u=log q/log X≤1/39 and q/phi(q)=1+o(1) uniformly. j_a'(v) is increasing for v≥0 on the interval here, so the supported difference is increasing in u. At a↑1/4 its maximum is
+     j_(1/4)(5/39)−j_(1/4)(1/39)
+       = log(11/6)−log(10/9)=log(33/20).
+The single-rank r upper fraction is log(11/7). Their sum log(363/140)<1, with uniform margin. Choose one fixed a<1/4 sufficiently close to 1/4 for the strict margin on the whole interval. Also remove r≡1 mod q at cost O(X/q+1)=o(X/log X), uniform since q≥(log T)^2. For each retained q there are ≫X/log X=≫T/(q log T) prime r with clean rank-r and rank-qr cutoffs as well. The smaller/larger factor representation is unique, so after summing q there are ≫T loglog T/log T distinct semiprime u=qr∈(T,2T] with all three actual primitive layers free of primes through their individual L d^(11/10) cutoffs. This is the order of magnitude of the full semiprime population, under the checked Dedekind ERH input. When the seed is squarefree, every remaining square witness is genuine Wieferich above the cutoff for its own rank, as in the general fixed-almost-prime argument below.
+
+
+## Full-order fixed-almost-prime families
+
+For every fixed t≥2 and every fixed θ>0 with
+     2^(t−1) log((1+θ)/(1−3θ))<1,
+there are ≫T(loglog T)^(t−1)/log T squarefree t-almost-prime exponents u∈(T,2T] such that every actual primitive layer of any odd rank d|u, d>1, has no prime factor p≤L d^(1+θ). Here squarefree applies to the exponent u. If the fixed Fermat seed F_(e−1) is squarefree, all remaining square witnesses of the corresponding power plus one are genuine W and above their rank-dependent cutoffs.
+
+Choose t−1 small primes q_i from ordered separated ranges
+     exp((log T)^(a_i)) < q_i ≤ exp((log T)^(b_i)),
+     0<a_1<b_1<a_2<b_2<...<a_(t−1)<b_(t−1)<1.
+After any earlier choices, for each next q_i, every product R of an earlier subset fulfills log R/log q_i=o(1) uniformly and R/phi(R)=1+o(1). The supported theorem says the relative bad fraction for rank Rq_i in each dyadic block is at most j_a(θ)+o(1), with a fixed a<1/4 chosen sufficiently close to 1/4. There are at most 2^(t−1) constraints, so their union leaves positive density uniformly. Discard q_i≡1 mod an earlier prime at o(1) additional relative cost because every earlier prime is ≫log T by the lower ends of the ranges. Summing the dyadic fractions as above gives ≫loglog T harmonic mass of valid q_i conditional on any earlier choices.
+
+With R_all=product_(i<t) q_i, choose final prime q_t in (T/R_all,2T/R_all]. Every subset product R of earlier primes again satisfies log R/log(T/R_all)=o(1) uniformly, so corresponding q_t constraints leave ≫T/(R_all log T) choices. The same congruence exclusions have o(1) relative cost. Any nontrivial divisor d of u has a largest constituent chosen at one of these stages, so all rank cutoffs hold. If an exponent prime q_j were an ordinary owner of rank d>1 in a plus row it would require d|q_j−1; one factor of d is smaller than q_j and would violate the pair congruence exclusions. Seed factors were already squarefree and do not divide u once T is large. Distinct increasing prime choices are uniquely determined by u. Nested reciprocal sums over the small-prime slots give the stated Landau-order abundance. The optimized θ threshold is (exp(2^(−(t−1)))−1)/(3exp(2^(−(t−1)))+1), asymptotic to 1/(4·2^(t−1)) as t grows, though the theorem only asserts each fixed t separately.
