@@ -27,11 +27,11 @@ At an odd prime \(\ell\ge5\) dividing the polynomial discriminant, put \(a_0=\ka
 \]
 The simple root lifts. Thus the local cubic algebra is a linear factor times a quadratic algebra, whose discriminant square class is the polynomial discriminant square class (the resultant contributes a square). At such primes the maximal discriminant exponent is one exactly when the parity kernel contains \(\ell\), as in the quadratic resolvent. Away from primes of the polynomial discriminant there is no ramification. At 2, both cubics reduce to \(T(T+1)^2\) and have a simple root, so the same argument applies: the cubic algebra's maximal discriminant has exactly the local quadratic discriminant exponent, zero in the first case and three in the second.
 
-At 3 the polynomial discriminant has valuation exactly three in both cases. Take \(a_0\in\{1,-1\}\) congruent to \(\kappa\bmod3\); the shifted cubic is
+At 3 the polynomial discriminant has valuation exactly three in both cases. Take \(a_0\in\{0,1,-1\}\) congruent to \(\kappa\bmod3\); the shifted cubic is
 \[
                  F(T+a_0)=T^3+3a_0T^2+3(a_0^2+1)T+F(a_0).
 \]
-The repeated-root form of Dedekind's index criterion says that 3 divides the index precisely when \(F(a_0)\equiv0\bmod9\). If it divides, its index valuation is one, since the original discriminant has valuation three. Since \(F(a_0)=4a_0-\kappa\), the condition is \(\kappa\equiv4\) or \(5\bmod9\). For \(\kappa=2z\) this is \(h\equiv1\bmod3\). For \(\kappa=4\sigma z+2\) it is \(h\equiv2\bmod3\) for either sign. Thus the maximal cubic discriminant has 3-adic valuation one in the indicated classes and three otherwise, proving the exact formulas.
+The repeated-root form of Dedekind's index criterion says that 3 divides the index precisely when \(F(a_0)\equiv0\bmod9\). If it divides, its index valuation is one, since the original discriminant has valuation three. Since \(F(a_0)=4a_0-\kappa\), the condition is \(\kappa\equiv0,4,5\bmod9\). For \(\kappa=2z\) this is \(h\equiv1\bmod3\). For \(\kappa=4\sigma z+2\) it is \(h\equiv2\bmod3\) for either sign. Thus the maximal cubic discriminant has 3-adic valuation one in the indicated classes and three otherwise, proving the exact formulas.
 
 ## Class field consequence
 
