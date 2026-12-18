@@ -42,10 +42,33 @@ There is also a switch that makes no ordinariness assumption. Fix integers \(a\g
 \[
                          p\mid a^{P(u+b)}+c .
 \]
-Each of these rational target values is nonzero by independence. The product of their cleared numerators for \(|u+b|\ll X^\delta+X^\alpha\) has logarithmic size \(O((X^\delta+X^\alpha)^{D+1})\). Each supporting \(p\) can give at most \(O((1+X/p)(1+X^\alpha))\) possible rows, so a power bound follows whenever \((D+1)\max(\delta,\alpha)+\delta+\alpha<1\).
+Each of these rational target values is nonzero by independence. The product of their cleared numerators for \(|u+b|\ll X^\delta+X^\alpha\) has logarithmic size \(O((X^\delta+X^\alpha)^{D+1})\). Count incidences \((p,u+b)\) by this product. For a fixed incidence, the integer choices of \(u\) have size \(O(1+\min(X^\delta,X^\alpha))\), since both \(u\) and \(b=(u+b)-u\) lie in their respective bounded intervals. This yields a power bound whenever \((D+1)\max(\delta,\alpha)+\min(\delta,\alpha)<1\).
 
-For a genuine ordinary square witness of \(2^{n^2}+3\), the factor \(1+X^\alpha\) can be removed if the residue wing is expressed as follows. Let \(b_p\) be the least absolute representative of a root of the required lifted exponent class modulo \(p\) under squaring, if that class is a square. If \(b_p\le X^\alpha\) and \(X^\alpha<p/2\), \(n\equiv\pm b_p\bmod p\) gives just two possible residues. The same argument therefore bounds these genuine square-hit pairs by
+For a genuine ordinary square witness of \(2^{n^2}+3\), the factor \(1+X^\alpha\) can be removed if the residue wing is expressed as follows. Let \(b_p\) be the least absolute representative of a root of the required lifted exponent class modulo \(p\) under squaring, if that class is a square. If \(b_p\le X^\alpha\) and \(X^\alpha<p/2\), \(n\equiv\pm b_p\bmod p\) gives just two possible residues. More importantly, for a fixed incidence \((p,|u\pm b_p|)\), \(b_p\) is already determined by \(p\), so there are at most four row choices. The argument therefore bounds these genuine square-hit pairs by
 \[
-             O\!\left(\frac{(1+X^\delta)(X^\delta+X^\alpha)^{3}}{\log X}\right).
+             O\!\left(\frac{(X^\delta+X^\alpha)^{3}}{\log X}\right).
 \]
 When \(p\ge X/(b_0\sqrt{\log X})\) and \(b_p\le b_0\sqrt{\log X}\) with sufficiently small fixed \(b_0>0\), the switched integer \(2^{(u\pm b_p)^2}+3\) is strictly between zero and \(p\), so this wing is entirely empty on large rows. This does not constrain the other wild residues, but unlike an unrestricted moving cutoff it screens the specified lift classes at all prime sizes.
+
+
+At the quadratic switch the second digit is exact. Write \(n=pu+\sigma b\), \(v=u+\sigma b\), \(w=u(u+2\sigma b)\), and \(q_p(2)=(2^{p-1}-1)/p\bmod p\). Then \(n^2-v^2\equiv(p-1)w\bmod p(p-1)\). An actual square hit gives
+\[
+                     \frac{2^{v^2}+3}{p}\equiv 3 q_p(2)w\bmod p .
+\]
+This follows by expanding \(2^{(p-1)w}\) modulo \(p^2\). Since \(q_p(2)\ne0\) at ordinary primes, the compressed factor has valuation **exactly one** unless \(p\mid w\); the reduction cannot usually be treated as another square hit. If \(|w|<p\), the exceptional patterns \(w=0\) are \(u=0\) and \(u=-2\sigma b\), for which an actual square does transfer to the smaller parameter \(v^2=b^2\).
+
+A rational-residue variant works for general \(P\). For an ordinary \(p\) let \(a_p\bmod p\) be the required wild exponent residue for the target \(2^{P(n)}+3\). Consider only rows arising from an integral linear relation
+\[
+         a n+b=p u,\quad 1\le a\le A,\quad |b|\le B<p/2,\quad p\nmid a,
+         \qquad P(-b/a)\equiv a_p\bmod p .
+\]
+Put \(v=u-b\) and \(P_a(T)=a^D P(T/a)\in\mathbb Z[T]\). Actual contacts imply
+\[
+                         p\mid 2^{P_a(v)}-(-3)^{a^D},
+\]
+with rational denominators cleared if the first exponent is negative. For \(p\ge P_0\) let \(V\gg AX/P_0+B+1\). The product over \(a\le A,\ |v|\le V\) has logarithmic size \(O_P(A(A+V)^{D+1})\). For fixed \(p,a,v\), at most \(D\) choices of \(b\) occur, outside a fixed set of primes, because the wild root equation has degree \(D\) and \(2B<p\). Hence the hit count in this rational wing is \(O_P(A(A+V)^{D+1}/\log P_0)\). If the original contact is a square, the compressed digit is
+\[
+ \frac{2^{P_a(v)}-(-3)^{a^D}}p
+      \equiv-(-3)^{a^D}q_p(2)\big(P_a(v)-P_a(-b)\big)\pmod p .
+\]
+When \(a\mid(p-1)/d_p\), one additionally has the smaller integer \(v/a\) and \(n\equiv v/a\bmod d_p\), so raising by \(a^D\) is unnecessary in the first-depth test. Merely \(a\mid p-1\) ensures integrality but not this preservation of the base-2 order.
