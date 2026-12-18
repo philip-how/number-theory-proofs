@@ -54,3 +54,23 @@ bad source primes, with summable reciprocals under the stated strict inequality.
 ## 3. Forcing the exceptional primes out
 
 For either assertion, collect all the bad source primes over the dyadic bands into a fixed set \(T\), and force \(T\) to be omitted in the [greedy ordinary-safe construction](dyadic-greedy-marker-exact-asymptotic.md#reciprocal-summable-forced-primes). The summable reciprocal mass does not change its leading count. If an \(S\)-supported exponent had a divisor rank violating a cutoff, its source prime \(r\) would belong both to \(S\) and \(T\), impossible. This removes these low and intermediate rank shapes from the square-owner problem without a sparsity hypothesis on the Wieferich primes themselves. It does not handle general balanced or other composite ranks at all heights.
+
+## Endpoint cutoffs with sharp order of magnitude
+
+Reciprocal summability of the forced set can be weakened when only comparability \(X/\log_2 X\), rather than an exact constant, is required. If the forced set contributes at most \((a+o(1))\,\Delta u/u\) in each dyadic band in \(u=\log_2 X\) coordinates, with \(a<1\), the same greedy recurrence still has \(H(X)=e^{J(X)}\asymp u\). The intrinsic lower bound is unchanged and the first upper estimate gives \(\Delta J=O(\Delta u/u)\), hence the moving cutoff still changes \(J\) by \(o(1)\). For the upper bound use \(\Delta H\le C\Delta u+(a+o(1))H\Delta u/u\). A barrier \(H\le M u\) for sufficiently large \(M>C/(1-a)\) proves comparability, or equivalently use discrete Grönwall. In fact, if \(D\) is the order-gate density in the greedy theorem, the intrinsic contribution is \((D C_Q+o(1))\Delta u\), so the scalar comparison gives
+\[
+ D C_Q\ \le\ \liminf\frac{H(X)}{\log_2 X}
+ \ \le\ \limsup\frac{H(X)}{\log_2 X}
+ \ \le\ \frac{D C_Q}{1-a}.
+\]
+The forced set and intrinsic omitted set both have prime density zero, so Wirsing gives supported-integer counts bounded between the constants \((1-a)/(2D)\) and \(1/(2D)\) on the scale \(X/\log_2 X\), in the corresponding liminf/limsup sense.
+
+For the linear-rank case \(m\le(\log r)^\kappa\), \(0\le\kappa<1\), take the complete multiplier range up to
+\[
+ \exp\!\left(\frac{c(\log d)^{1-\kappa}}{\log_2 d}\right)
+ \quad\text{in fixed colors,}
+ \qquad
+ \exp\!\left(c\sqrt{\frac{(\log d)^{1-\kappa}}{\log_2 d}}\right)
+ \quad\text{as a common absolute multiplier in all colors.}
+\]
+The same first moment now gives \(O(c\,Y/(\log Y\log_2 Y))\), or \(O(c^2\,Y/(\log Y\log_2 Y))\) in all colors, for the forced source primes; take \(c\) small. For \(j\)-power ranks in part 2, if \(\kappa+3\nu+\lambda(1+\nu)=1\) with \(\lambda>0\), take the common absolute multiplier \(c(\log d)^\lambda/(\log_2 d)^3\). The extra factor cancels two log-log powers in the polynomial sieve bound and leaves exactly the same \(O(c\,Y/(\log Y\log_2Y))\) forcing cost. These versions enlarge the cutoffs without requiring a summable forced set, but no longer assert the exact \(1/2\) count constant.
