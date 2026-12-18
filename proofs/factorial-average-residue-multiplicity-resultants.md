@@ -119,3 +119,22 @@ The exact depth obstruction behind these statements can be seen directly from th
  \log(-(p-1)!)+\sum_{k\ge1}\frac{p^k}{k}\sum_{j=1}^s j^{-k}.
 \]
 For any actual owner of depth at least \(e\), if the displayed difference has depth below \(e\) then the reflected contact has exactly that lower depth. A nonstationary first digit forces the reflected valuation to be one, regardless of how deep the original hit is. Even two exact evaluation congruences at arguments separated by \(p\) do not by themselves imply a discriminant charge greater than two: the polynomial \(T(T-p)\) is a local countermodel.
+
+
+#### Even-gap exceptions with nonunit shift ratios
+
+For \(h=2m\), write \(P_{2m}(x)=4^{-m}G(z^2)\), \(z=2x+2m-1\), \(G(U)=\prod_{j=1}^m(U-(2j-1)^2)\). The central critical value is
+\[
+ (-1)^m\frac{(1\cdot3\cdots(2m-1))^2}{4^m},
+\]
+of 2-adic valuation \(-2m\). Every **noncentral rational** critical value instead has 2-adic valuation zero, and can occur only when \(m\) is even. In that case its residue modulo 4 is \((-1)^{\binom{m+1}{3}}\).
+
+To prove this, the strict outward growth of critical magnitudes shows that the only other critical point with a given noncentral value is its reflection, so the corresponding squared coordinate \(u=z^2\) is rational if the value is rational. It is a root of \(G'\) and cannot be a root of \(G\). Put \(T_j=j(j-1)/2\), so \((2j-1)^2=1+8T_j\). If \(v_2(u-1)\ge3\), the largest valuation of \((u-1)/8-T_j\) among \(1\le j\le m\) occurs once. Indeed \(T_1,\ldots,T_{2^a}\) permute the residues modulo \(2^a\): the difference is \((i-j)(i+j-1)/2\), whose even factor has magnitude less than \(2^{a+1}\). If the largest valuation is \(a\), two exact-\(a\) terms would coincide at the unique nonlift residue modulo \(2^{a+1}\). They cannot both occur in that initial prefix, and any larger prefix contains the actual lift. Thus the reciprocal sum defining \(G'(u)/G(u)\) has a unique summand of least valuation, impossible.
+
+If \(v_2(u-1)\le1\), expand
+\[
+ (u-1)\frac{G'(u)}{G(u)}
+ =m+\sum_{\ell\ge1}\left(\frac8{u-1}\right)^\ell
+       \sum_{j=1}^m T_j^\ell .
+\]
+For \(v=v_2(m)\ge1\), the inner sums are divisible by \(2^{v-1}\): a full triangular period of length \(2^v\) modulo \(2^{v-1}\) contains each residue twice, and the sum of powers over all residues modulo \(2^s\) is divisible by \(2^{s-1}\) by splitting in halves. The case \(v=1\) is immediate. Thus the series after \(m\) has valuation at least \(v+1\), so cancellation is impossible. If \(m\) is odd and \(v_2(u-1)\le2\), the equal valuations of all denominators also rule out a vanishing sum by parity. The only remaining possibility is even \(m\) and \(u=5+8v_0\) with \(v_0\in\mathbb Z_2\). Then \((u-(2j-1)^2)/4=1+2(v_0-T_j)\), so \(4^{-m}G(u)\) is a unit with the stated residue, using \(\sum T_j=\binom{m+1}{3}\). In particular, two shifts of different 2-adic valuations can have an exceptional gap only if their ordered ratio equals the displayed single central value. This classifies when the discriminant obstruction can fail in that case; it does not assert the existence of a square-owner pair there.
