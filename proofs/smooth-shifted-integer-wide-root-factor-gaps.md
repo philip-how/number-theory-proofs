@@ -66,3 +66,22 @@ For \(e\ge2\) no irrationality is needed. Clear the denominators of \(P_0\) to g
  \gcd\bigl(|P_1(V)|^e,\ |F(R_0 V^\ell)|\bigr)\le U^{1+o(1)}.
 \]
 This is incompatible with \(p^e\) dividing the gcd and \(p=U^{1+o(1)}\). No primality of \(p\), p-adic distribution hypothesis, or coprimality of the divisor with the backbone is used.
+
+## Every fixed rational target exponent
+
+The same method treats centers \(\lambda N^c\) for **any fixed rational** \(0<c<1/e\), with width
+\[
+                        N^{e c^2-\epsilon}\qquad(\epsilon>0).
+\]
+Write \(c=a/d\), \(d=ea+b\) with positive integers \(a,b\), take \(N=R U^d\), and use the same hypotheses on \(\lambda,T\) and squarefreeness of \(F(Z)=RZ^d+T(Z)\). The assertion holds for \(e\ge2\), or for \(e=1\) when \(\lambda R^{a/d}\) is irrational. The special exponent \(c=1/(e+j)\) recovers the theorem above.
+
+Here \(p\asymp U^{a+o(1)}\) and \(q\asymp U^{b+o(1)}\). For \(p=\lambda x^a(1+y)\), we have \(y=O(U^{-\theta+o(1)})\) with \(\theta=ab/d+d\epsilon\). Change the monomial weight of a pair \((i,v)\) to \(w_k=ai+bv\), with \(k=i-ev\). The same representatives for positive and negative \(k\) give
+\[
+ m=(1/a+e/b)J+O_{a,b,e}(1),\qquad
+ \sum w_k=\tfrac12(1/a+e/b)J^2+O_{a,b,e}(J).
+\]
+Since \(\theta>ab/d=1/(1/a+e/b)\), one can choose \(J\) large enough that \(\theta m(m-1)/2>\sum w_k\). Use exactly the same level corrections and cancellation, now with \(\alpha^{ai+bv}\lambda^{i-ev}\) as the scale factors and \(U^{-\theta h}\) for the Taylor savings. This again yields a nonzero bounded-degree rational polynomial relation \(F_1(p,U)=0\) of coefficient heights \(o(\log U)\).
+
+The curve parametrization applies with the integer scale power \(a\) rather than 1: use \(p/U^a\) in the polynomial at \(1/U=0\), truncate the analytic Puiseux branch through index \(a l\), and use the monomials \(V^{al},V^{al-1},\ldots,1\) at the final Subspace step. This gives \(p=P_0(V)\) of degree at most \(al\) and small coefficient heights, for \(U=R_0 V^l\) as in that argument. For \(e=1\) an irrational leading slope is already impossible. For \(e\ge2\) the squarefree-binomial-style resultant argument with \(F(R_0 Z^l)\) bounds the common gcd by \(U^{a+o(1)}\), whereas \(p^e=U^{ea+o(1)}\) divides it. This gives the stated width at every fixed rational target exponent.
+
+The same parametrization gives a simple related fact: with smooth \(U\), a squarefree polynomial \(F\) of fixed degree and coefficient heights \(o(\log U)\) cannot have \(F(U)=v^g\) for any fixed \(g\ge2\) dividing \(\deg F\), along arbitrarily large \(U\) (with \(F(U)>0\)). Here the integer scale power is \(\deg F/g\), so \(v=P_0(V)\) after parametrization. A nonzero polynomial of bounded degree and coefficient height \(o(\log V)\) cannot vanish at \(V\); hence \(P_0(Z)^g=F(R_0 Z^l)\) identically. For this assertion assume \(F(0)\ne0\) so the right side stays squarefree. In the applications above \(F(0)=T(0)\ne0\).
