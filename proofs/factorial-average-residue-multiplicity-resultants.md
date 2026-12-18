@@ -1,0 +1,69 @@
+# A prime-averaged bound on factorial residue multiplicity
+
+*AI-assisted proof note. The estimates concern physical rows \(0\le n<p\), including square-modulus hits. They do not bound isolated hits sharply enough to settle fixed-shift squarefreeness.*
+
+For primes \(p\in[Y,2Y]\), let \(m_p\) be the largest number of physical rows in any interval of length at most \(N\) with \(n!\in\{u,-u\}\bmod p^e\), where \(u\) is an arbitrary unit, allowed to vary with \(p\). For \(N\le 2Y\) and any subset \(\mathcal P\) of \(M\) such primes,
+\[
+                     \sum_{p\in\mathcal P}m_p\ll M+(MN)^{4/5}.                \tag{1}
+\]
+The estimate is uniform in \(e\ge1\). In particular at \(N=2Y\) the full sum is \(O(Y^{8/5}/(\log Y)^{4/5})\). This improves the estimate \(O(Y^{5/3}/\log Y)\) obtained from the pointwise factorial multiplicity bound of [Garaev, Luca and Shparlinski, Theorem 12](https://arxiv.org/abs/math/0403422), also for a target selected separately at every prime. On a density-one set of primes the same maximum is \(O_\varepsilon(p^{3/5+\varepsilon})\).
+
+## A resultant charging actual triples
+
+For \(a\ge1\) put \(P_a(T)=\prod_{i=0}^{a-1}(T+i)\). If three physical rows \(n<n+a<n+a+b\) have factorials in one class up to sign modulo \(p^e\), then
+\[
+                     P_a(n+1)=\eta,\qquad P_b(n+1+a)=\xi\pmod{p^e},
+                     \qquad\eta,\xi\in\{1,-1\}.
+\]
+The two polynomials in this pair are coprime over \(\mathbb Q\). If \(a,b\ge3\), the roots of \(P_a(T)-\eta\) lie strictly to the right of the vertical line \(\Re T=-a+1/2\), and the roots of \(P_b(T+a)-\xi\) lie strictly to its left. On the corresponding exterior half-plane the absolute value of the relevant product is at least \(\prod_{j=0}^{h-1}(j+1/2)>1\) when \(h\ge3\). If \(a=1\), the candidate root is \(T=\eta\), and the second product starts at 0 or 2, never giving \(\pm1\). If \(b=1\), \(T=\xi-a\) makes the first product contain zero or consist entirely of factors of magnitude at least two. If \(a=2<b\), the first quadratic is irreducible, with at least one root of real part greater than \(-a+1/2\); that root cannot satisfy the second equation, so neither can its conjugate. For \(b=2<a\) use the conjugate root of the shifted second quadratic on the left of the separating line. For \(a=b=2\) the two irreducible monic quadratics are distinct.
+
+Write \(R_{a,b,\eta,\xi}\ne0\) for the integral resultant. Every root of \(P_a(T)-\eta\) has modulus at most \(a+1\), by the same exterior product argument. Therefore
+\[
+                      \log |R_{a,b,\eta,\xi}|\ll ab\log(2+a+b).
+\]
+In fact each distinct physical start for the pair at \(p^e\) costs at least \(e\) units of \(p\)-valuation in the resultant. If there are \(k\) such starts, their residues modulo \(p\) are distinct. Evaluation at them gives a surjective map from the degree-\(<a+b\) polynomials over \(\mathbb Z_p\) to \((\mathbb Z/p^e\mathbb Z)^k\) by the unit Vandermonde matrix. It annihilates the Sylvester image since both polynomials vanish at every start. The Sylvester cokernel consequently has order divisible by \(p^{ek}\), and its order is \(p^{v_p(R_{a,b,\eta,\xi})}\). This does not require simple roots.
+
+Summing over \(a+b\le H\) and the two signs for each gap proves the bound for all such triple incidences together:
+\[
+       \sum_{Y\le p\le2Y}\#\{\text{physical triples of span at most }H
+                      \text{ with one unit class up to sign mod }p^e\}
+                     \ll \frac{H^4\log(2H)}{e\log Y}, \qquad 1\le H<Y.      \tag{2}
+\]
+Each triple has a unique start and gap pattern and determines its own unit class up to sign, so there is no extra sum over targets. This also records an actual lift-sensitive factor \(1/e\), even though the unweighted conclusions hold at \(e=1\).
+
+## Consequences for prime-averaged and local multiplicity
+
+For a maximizing window and target at each prime, partition the window into \(O(1+N/H)\) blocks of span at most \(H\). A block with \(k\) hits satisfies \(k\le2+\binom{k}{3}\). Thus (2) bounds the total by
+\[
+                     O\!\left(M(1+N/H)+\frac{H^4\log(2H)}{e\log Y}\right).
+\]
+Taking \(H\) of order \(\min(N,(MN)^{1/5})\), with integer endpoints and direct handling of bounded \(Y,N\), gives (1). One can also count the exceptional primes at any threshold \(u\ge10\): take \(H\asymp N/u\) with a sufficiently large absolute multiplicative constant, capped below \(Y\) if necessary. A window with at least \(u\) hits contributes \(\gg u\) triples of span at most \(H\): the two-per-block terms use at most half the hits. It follows that
+\[
+          \#\{p\in[Y,2Y]:m_p\ge u\}
+                  \ll \frac{N^4\log(2+N/u)}{e\,u^5\log Y}
+\]
+in the nontrivial range \(u\le N\), with \(u\) above a sufficiently large absolute constant so that \(H<Y\). For \(N\asymp Y\) this gives the density-one assertion above, with a power saving in the exceptional count. The interval and the unit target need not agree across primes.
+
+In particular, except at \(O(H^4\log(2H)/\log Y)\) primes, **every** physical interval of span at most \(H\) has at most two hits to **every** unit class up to sign, even modulo \(p\). This includes polynomial width \(H=Y^{1/4-\varepsilon}\) for density-one primes. More quantitatively if \(M_p(H)\) is the maximum occupancy on this local scale, (2) directly bounds \(\sum_{p\sim Y}\binom{M_p(H)}3\). Thus for fixed \(\varepsilon>0\), outside a relative \(O(Y^{-\varepsilon})\) of primes,
+\[
+                M_p(H)\ll 1+H^{4/3}Y^{-1/3+\varepsilon/3},
+\]
+improving the spacing-derived local bound on every scale \(H\le Y^{1/2-\delta}\) with \(\varepsilon<2\delta\). Choosing one maximizing interval per prime avoids any union bound over positions or units.
+
+## An exact even-gap saving at square depth
+
+For a single fixed unit target modulo \(p^2\), a gap \(h\) between two hits requires \(P_h(j)\equiv1\pmod{p^2}\) with \(1\le j\le p-h\). For even \(h\), there are at most \(h/2\) such physical starts, rather than \(h\). The ordinary roots are invariant under the reflection \(j\mapsto p-j-h+1\), preserving multiplicities. At both physical starts of a two-point reflection orbit to lift, the congruence
+\[
+   P_h(p-j-h+1)\equiv P_h(j)\left(1-p\sum_{i=0}^{h-1}(j+i)^{-1}\right)\pmod{p^2}
+\]
+forces \(P_h'(j)\equiv0\pmod p\). Thus a simple pair contributes at most one true lift, while a multiple pair costs at least four units of tame multiplicity. A fixed point of the involution is itself a multiple root by symmetry. Summing the multiplicities gives the assertion.
+
+If \(g_h\) is the number of consecutive gaps of length \(h\) between actual hits in an \(N\)-row window, then \(\sum h g_h\le N-1\) and \(g_h\le w(h)\), where \(w(h)=h\) for odd \(h\) and \(h/2\) for even \(h\). For any \(T>0\),
+\[
+        m-1\le N/T+\sum_{h\le T}(1-h/T)w(h)=N/T+T^2/8+O(T+1).
+\]
+With \(T=(4N)^{1/3}\), the pointwise bound becomes
+\[
+                    m\le \frac{3}{2\cdot4^{1/3}}N^{2/3}+O(N^{1/3}+1).
+\]
+This is a genuine square-level saving in the spacing constant, but the exponent \(2/3\) here is unchanged.
