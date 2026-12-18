@@ -11,51 +11,6 @@ const cv=a=>Number(a[0])/Number(a[1]);
 const l=(a,b)=>[a,b],ev=(l,t)=>add(l[0],mul(l[1],t)),lc=(a,c)=>l(mul(a[0],c),mul(a[1],c)),la=(a,b)=>l(add(a[0],b[0]),add(a[1],b[1])),ls=(a,b)=>l(sub(a[0],b[0]),sub(a[1],b[1]));
 const zil=l(F(0),F(0)),lt=l(F(0),F(1,2));
 function root(a,b){const q=ls(a,b);return q[1][0]?div(neg(q[0]),q[1]):null;}
-function rref(A,n){A=A.map(row=>row.slice());let k=0,piv=[];
- for(let j=0;j<n;j++){
- let i=k;while(i<A.length&&!A[i][j][0])i++;
- if(i===A.length)continue;
- [A[i],A[k]]=[A[k],A[i]];const d=A[k][j];for(let z=j;z<n;z++)A[k][z]=div(A[k][z],d);
- for(let z=0;z<A.length;z++)if(z!==k&&A[z][j][0]){
- const c=A[z][j];for(let l=j;l<n;l++)A[z][l]=sub(A[z][l],mul(c,A[k][l]));}
- piv.push(j);k++;
- }
- return [A,piv];
-}
-function kernel(A,n){
- const [D,piv]=rref(A,n);
- let out=[];for(let j=0;j<n;j++)if(!piv.includes(j)){
- let w=Array(n).fill(F(0));w[j]=F(1);for(let i=0;i<piv.length;i++)w[piv[i]]=neg(D[i][j]);out.push(w);}
- return out;
-}
-const bankCache=new Map(), ccache=new Map();
-function form(ks,t,b){
- const uv=ks.map(k=>{
- const h=abs(add(F(k),t)),pa=(k+b)%2===0?0:1;
- let U=F(0),V=F(0);
- for(let v=1;cmp(F(v,2),h)<0;v+=2){const a=F(2,v);U=add(U,a);V=add(V,mul(a,a));}
- for(let v=1;cmp(F(v,3),h)<0;v++)if(v%3&&v%2!==pa){const a=F(3,v);U=sub(U,a);V=sub(V,mul(a,a));}
- return [U,V]
- });
- const flag=ks.every(k=>ks.includes(-k))&&(b===1||cmp(t,F(1,3))<0);
- const key=[flag,ks,uv.flat().map(sm)].toString();if(bankCache.has(key))return bankCache.get(key);
- const D=ks.map((k,i)=>ks.map((l,j)=>i===j?mul(F(k<0?1:-1),uv[i][1]):div(sub(uv[i][0],uv[j][0]),F(k-l))));
- const ker=kernel(D,ks.length),n=ks.length,nu=ker.length;
- let a=F(0),b0=F(0),good=false;
- if(flag&&nu===1&&ker[0].every((w,i)=>cmp(w,ker[0][ks.indexOf(-ks[i])])===0)){
-   good=true;for(let i=0;i<n;i++){a=add(a,ker[0][i]);b0=add(b0,mul(ker[0][i],uv[i][0]));}
- }
- const v={key,flag,D,n,nu,a,b0,good,uv,ks};bankCache.set(key,v);return v;
-}
-function cor(form,A,B){
- if(form.flag)return F(0);
- if(form.nu)return null;
- const key=[form.key,sm(A),sm(B)].toString();if(ccache.has(key))return ccache.get(key);
- const C=form.uv.map(([u])=>sub(B,mul(A,u)));
- const [DD]=rref(form.D.map((r,i)=>r.concat([C[i]])),form.n+1);
- const v=C.reduce((a,c,i)=>add(a,mul(c,DD[i][form.n])),F(0));
- ccache.set(key,v);return v;
-}
 function lines(alpha,lo,hi){
  const L=[zil,l(F(0),F(1,3)),lt],K=Math.ceil(1/cv(lo))+1;
  for(const b of [F(1),alpha])for(let j=1;j<=K;j++)for(const eps of [-1,1]){
@@ -67,112 +22,80 @@ function lines(alpha,lo,hi){
  }
  return L;
 }
-function integ(alpha,lo=F(1,8),hi=F(1)){
- const L=lines(alpha,lo,hi), map=new Map([[sm(lo),lo],[sm(hi),hi]]);const K=Math.ceil(1/cv(lo))+1;
- for(let i=0;i<L.length;i++)for(let j=i+1;j<L.length;j++){
-  const t=root(L[i],L[j]);if(t&&cmp(t,lo)>0&&cmp(t,hi)<0&&cmp(ev(L[i],t),F(0))>=0&&cmp(ev(L[i],t),ev(lt,t))<=0)map.set(sm(t),t);
- }
- const U=[...map.values()].sort(cmp);let save=F(0),pieces=[];
- for(let i=0;i<U.length-1;i++){
- const u0=U[i],u1=U[i+1],mid=mul(add(u0,u1),F(1,2));
- const strips=L.filter(a=>cmp(ev(a,mid),F(0))>=0&&cmp(ev(a,mid),ev(lt,mid))<=0).sort((a,b)=>cmp(ev(a,mid),ev(b,mid)));
- let nu=zil,comp=[zil,zil],all=[],banks=new Map();
- for(let j=0;j<strips.length-1;j++){
- const width=lc(ls(strips[j+1],strips[j]),F(1,2)),z=mul(ev(la(strips[j],strips[j+1]),mid),F(1,2));
- if(!ev(width,mid)[0])continue;
- const t=div(z,mid);
- for(let b=0;b<2;b++){
- const ks=[];for(let k=-K;k<=K;k++)if(cmp(abs(add(z,mul(F(k),mid))),((k+b)%2===0)?F(1):alpha)<=0)ks.push(k);
- if(!ks.length)continue;
- const D=form(ks,t,b);nu=la(nu,lc(width,F(D.nu)));
- if(D.flag)comp[b]=la(comp[b],width);
- if(b===1&&D.good&&D.a[0])banks.set(D.key,{D,S:la(banks.get(D.key)?.S??zil,width)});
- all.push({b,t,width,D});
- }
- }
- const basis=[lc(comp[0],F(2)),lc(comp[1],F(2))],extra=[nu,...basis];
- for(const {D,S} of banks.values()){
-   let R=zil,Asq=mul(D.a,D.a);
-   for(const z of all){
-    const raw=z.b===0&&cmp(z.t,F(1,3))>0?Asq:F(0);
-    const v=cor(z.D,D.a,D.b0);
-    if(v===null||cmp(v,raw)) R=la(R,z.width);
-   }
-   extra.push(ls(ls(lc(S,F(4)),nu),R));
- }
- const cc=new Map([[sm(u0),u0],[sm(u1),u1]]);
- for(let j=0;j<extra.length;j++)for(let k=j+1;k<extra.length;k++){const p=root(extra[j],extra[k]);if(p&&cmp(p,u0)>0&&cmp(p,u1)<0)cc.set(sm(p),p);}
- const rr=[...cc.values()].sort(cmp);
- for(let j=0;j<rr.length-1;j++){
- const x=rr[j],y=rr[j+1],t=mul(add(x,y),F(1,2));
- const mx=ls(extra.reduce((a,b)=>cmp(ev(a,t),ev(b,t))>0?a:b),cmp(ev(basis[0],t),ev(basis[1],t))>0?basis[0]:basis[1]);
- const gain=mul(ev(mx,t),sub(y,x));
- if(gain[0]){pieces.push([sm(x),sm(y),sm(gain)]);save=add(save,gain);}
- }
- }
-return {save:sm(save),a:cv(save),cells:U.length-1,pieces,cache:bankCache.size}
+
+const P=1000003;
+const ff=x=>((x%P)+P)%P;
+function invmod(a){a=ff(a);if(!a)throw Error('not unit');let r=1,d=P-2;while(d){if(d%2)r=ff(r*a);d=Math.floor(d/2);a=ff(a*a);}return r;}
+function rr(A,n){A=A.map(r=>r.slice());let i=0, piv=[];for(let j=0;j<n;j++){let q=i;while(q<A.length&&!A[q][j])q++;if(q===A.length)continue;
+[A[i],A[q]]=[A[q],A[i]];let d=invmod(A[i][j]);for(let l=j;l<n;l++)A[i][l]=ff(A[i][l]*d);
+for(let r=0;r<A.length;r++)if(r!==i&&A[r][j]){let w=A[r][j];for(let l=j;l<n;l++)A[r][l]=ff(A[r][l]-w*A[i][l]);}
+piv.push(j);i++;}
+return [A,piv];}
+function prof(ks,t,b){let uv=ks.map(k=>{
+ const h=abs(add(F(k),t)),pa=(k+b)%2===0?0:1;let U=0,V=0;
+ for(let v=1;cmp(F(v,2),h)<0;v+=2){const a=ff(2*invmod(v));U=ff(U+a);V=ff(V+a*a);}
+ for(let v=1;cmp(F(v,3),h)<0;v++)if(v%3&&v%2!==pa){const a=ff(3*invmod(v));U=ff(U-a);V=ff(V-a*a);}
+ return [U,V];
+ });
+ const flag=ks.every(k=>ks.includes(-k))&&(b===1||cmp(t,F(1,3))<0),key=[flag,ks,uv.flat()].toString();
+ const D=ks.map((k,i)=>ks.map((l,j)=>i===j?ff((k<0?1:-1)*uv[i][1]):ff((uv[i][0]-uv[j][0])*invmod(k-l))));
+ const n=D.length,[R,piv]=rr(D,n), nu=n-piv.length;
+ let w=null;if(nu===1){w=Array(n).fill(0);const j=w.findIndex((_,j)=>!piv.includes(j));w[j]=1;for(let i=0;i<piv.length;i++)w[piv[i]]=ff(-R[i][j]);}
+ return {flag,key,D,n,nu,w,uv,ks};
 }
-
-
-function integ4(alpha,lo=F(1,8),hi=F(1)){
- const L=lines(alpha,lo,hi), map=new Map([[sm(lo),lo],[sm(hi),hi]]);const K=Math.ceil(1/cv(lo))+1;
- for(let i=0;i<L.length;i++)for(let j=i+1;j<L.length;j++){
-  const t=root(L[i],L[j]);if(t&&cmp(t,lo)>0&&cmp(t,hi)<0&&cmp(ev(L[i],t),F(0))>=0&&cmp(ev(L[i],t),ev(lt,t))<=0)map.set(sm(t),t);
- }
- const U=[...map.values()].sort(cmp);let area=F(0),pieces=[];
- const dot=(u,v)=>u.reduce((s,e,i)=>add(s,mul(e,v[i])),F(0));
- const h=d=>d.ks.map(x=>F(Math.abs(x)%2));
- const G0=(d)=>d.ks.map((k,i)=>d.ks.map((l,j)=>i===j?F(0):div(sub(h(d)[i],h(d)[j]),F(k-l))));
+function compute(lo,hi){
+ const alpha=F(7,8),L=lines(alpha,lo,hi), Umap=new Map([[sm(lo),lo],[sm(hi),hi]]);const K=Math.ceil(1/cv(lo))+1;
+ for(let i=0;i<L.length;i++)for(let j=i+1;j<L.length;j++){let t=root(L[i],L[j]);if(t&&cmp(t,lo)>0&&cmp(t,hi)<0&&cmp(ev(L[i],t),F(0))>=0&&cmp(ev(L[i],t),ev(lt,t))<=0)Umap.set(sm(t),t);}
+ const U=[...Umap.values()].sort(cmp);
+ const dot=(a,b)=>ff(a.reduce((s,v,i)=>s+v*b[i],0));let area=F(0),pieces=[], bad=[];
  for(let i=0;i<U.length-1;i++){
-  const u0=U[i],u1=U[i+1],mid=mul(add(u0,u1),F(1,2));
+  let x=U[i],y=U[i+1],mid=mul(add(x,y),F(1,2));
   const strips=L.filter(a=>cmp(ev(a,mid),F(0))>=0&&cmp(ev(a,mid),ev(lt,mid))<=0).sort((a,b)=>cmp(ev(a,mid),ev(b,mid)));
-  let nu=zil,profiles=[];
+  let profs=[];
   for(let j=0;j<strips.length-1;j++){
-   const width=lc(ls(strips[j+1],strips[j]),F(1,2)),z=mul(ev(la(strips[j],strips[j+1]),mid),F(1,2));
-   if(!ev(width,mid)[0])continue;
-   const t=div(z,mid);
+   let width=lc(ls(strips[j+1],strips[j]),F(1,2));if(!ev(width,mid)[0])continue;const z=mul(ev(la(strips[j],strips[j+1]),mid),F(1,2)),t=div(z,mid);
    for(let b=0;b<2;b++){
-    const ks=[];for(let k=-K;k<=K;k++)if(cmp(abs(add(z,mul(F(k),mid))),((k+b)%2===0)?F(1):alpha)<=0)ks.push(k);
-    if(!ks.length)continue;
-    const D=form(ks,t,b);nu=la(nu,lc(width,F(D.nu)));
-    profiles.push({b,t,width,D});
+    let ks=[];for(let k=-K;k<=K;k++)if(cmp(abs(add(z,mul(F(k),mid))),((k+b)%2===0)?F(1):alpha)<=0)ks.push(k);
+    let D=prof(ks,t,b);profs.push({b,t,width,D});
    }
   }
-  const D=profiles.find(k=>k.b===1)?.D;
-  if(!D?.good||!D.a[0]||profiles.some(z=>z.b===1&&z.D.key!==D.key))continue;
-  const A=D.a,B=D.b0,w=kernel(D.D,D.n)[0],cs=(d)=>d.uv.map(([u])=>sub(B,mul(A,u)));
-  const Go=G0(D),V=Go.map(r=>dot(r,w)),idx=D.ks.indexOf(0);if(!w[idx][0])continue;
-  const subm=D.D.filter((_,i)=>i!==idx).map((r,i)=>r.filter((_,j)=>j!==idx).concat([V[i<idx?i:i+1]]));
-  const [E0]=rref(subm,subm.length+1),e=E0.map(r=>r[subm.length]);e.splice(idx,0,F(0));
-  const hW=dot(h(D),w),ae=e.reduce(add,F(0)),be=dot(D.uv.map(([u])=>u),e),kd=dot(cs(D),w.map((w,i)=>mul(F(D.ks[i]**2),w)));
-  let s=zil,R=zil;let ok=true;
-  for(const z of profiles){
-   const J=z.D;if(z.b===1){s=la(s,z.width);continue;}
-   if(J.nu){
-    const we=kernel(J.D,J.n)[0];
-    if(!J.flag||J.nu!==1||!dot(cs(J),we)[0]){ok=false;break}
-    continue;
-   }
-   const early=cmp(z.t,F(1,3))<=0,raw=early?F(0):mul(A,A),q=cor(J,A,B);
-   if(cmp(q,raw)){R=la(R,z.width);continue;}
-   if(early){ok=false;break;}
-   const c=cs(J),[M]=rref(J.D.map((l,i)=>l.concat([c[i]])),J.n+1),v=M.map(row=>row[J.n]);
-   const mu=v.reduce(add,F(0)),gam=v.reduce((s,x,i)=>add(s,mul(F(J.ks[i]),mul(x,c[i]))),F(0)),gd=dot(v,G0(J).map(row=>dot(row,v)));
-   const dd=add(sub(add(neg(raw),mul(F(2),mul(A,mu))),mul(F(2),gam)),mul(F(2),kd));
-   const cc=sub(mul(F(4),sub(mul(mu,sub(add(sub(be,div(mul(B,ae),A)),A),hW)),mul(A,dot(h(J),v)))),mul(F(2),gd));
-   if(dd[0]||cc[0]){ok=false;break}
+  let D=profs.find(k=>k.b===1)?.D;if(!D?.flag||D.nu!==1||D.w[D.ks.indexOf(0)]===0||profs.some(z=>z.b===1&&z.D.key!==D.key)){bad.push([sm(x),sm(y),'odd invalid']);continue;}
+  const A=ff(D.w.reduce((s,e)=>s+e,0)),B=dot(D.w,D.uv.map(([u])=>u));if(!A){bad.push([sm(x),sm(y),'A=0']);continue;}
+  let save=zil,why=null;const invR=D.ks.map(j=>invmod(ff(j*2-1))*2);if(!dot(invR,D.w)){bad.push([sm(x),sm(y),'rank-one dot']);continue;}
+  for(const z of profs){const J=z.D;if(z.b)continue;const c=J.uv.map(([u])=>ff(B-A*u)), shifted=cmp(z.t,F(1,3))>0&&String(J.ks)===String(D.ks.map(j=>j-1));
+   if(shifted){if(J.nu){why='shifted determinant';break;}save=la(save,z.width);continue;}
+   if(J.flag){if(J.nu!==1||!dot(J.w,c)){why='complete even charge';break;}continue;}
+   if(J.nu){why='incomplete even singular';break;}
+   const [M]=rr(J.D.map((l,i)=>l.concat([c[i]])),J.n+1),q=dot(c,M.map(row=>row[J.n]));const raw=cmp(z.t,F(1,3))>0?ff(A*A):0;
+   if(q===raw){why='unexplained cancellation';break;}
   }
-  if(!ok)continue;
-  const dim=ls(ls(lc(s,F(2)),nu),R), r=root(dim,zil);
-  let x=u0,y=u1;if(r&&cmp(r,x)>0&&cmp(r,y)<0){if(cmp(ev(dim,x),F(0))>0)y=r;else x=r;}
-  if(cmp(ev(dim,mul(add(x,y),F(1,2))),F(0))<=0)continue;
-  const gain=mul(ev(dim,mul(add(x,y),F(1,2))),sub(y,x));area=add(area,gain);pieces.push([sm(x),sm(y),sm(gain), D.ks.length]);
+  if(why){bad.push([sm(x),sm(y),why]);continue;}
+  if(!ev(save,mid)[0])continue;
+  const a=mul(ev(save,mid),sub(y,x));area=add(area,a);pieces.push([sm(x),sm(y),sm(a),D.n]);
  }
- return {area:sm(area),decimal:cv(area),pieces};
+ return {exact:sm(area),dec:cv(area),pieces,bad};
 }
 
-const r=integ4(F(7,8));
-if(r.area!=="263583/123318272" || r.pieces.length!==17) throw Error(JSON.stringify(r));
-const result=add(F("11364774058204219536474950915987821","33902150444264510100000000000000000"),mul(F(263583,123318272),F(10991740069,49207500000)));
-if(sm(result)!=="2845240134052204207478619484368049/8475537611066127525000000000000000")throw Error("wrong sum");
-console.log(JSON.stringify({...r,density:sm(result),decimal:cv(result)},null,2));
+for(let q=2;q*q<=P;q++)if(P%q===0)throw Error("auxiliary modulus not prime");
+const radii=[1,3,5,7,9,11,13];
+const alpha=F(7,8);
+function band(r){
+ const mx=(x,y)=>cmp(x,y)>0?x:y, mn=(x,y)=>cmp(x,y)<0?x:y;
+ return [div(F(1),mn(F(2*r+3,2),div(F(2*r+1,2),alpha))),div(F(1),mx(F(2*r+1,2),div(F(2*r-1,2),alpha)))];
+}
+const bands=radii.map(r=>band(r));
+const expected=["1/768","101/197120","191/765952","4/29325","3611/73661952","331/22732800","1/556800"];
+const answers=bands.map(([lo,hi],i)=>({r:radii[i],lo:sm(lo),hi:sm(hi),...compute(lo,hi)}));
+if(answers.some((o,i)=>o.bad.length||o.exact!==expected[i]))throw Error(JSON.stringify(answers));
+// The formerly published third bound already integrated precisely the area high.
+// The entire full area is new at four digits, and its low portion is also new at three.
+const high=F(263583,123318272);
+const full=expected.reduce((a,z)=>add(a,F(...z.split("/"))),F(0));
+const low=sub(full,high);
+if(sm(low)!=="4052629579/31615709798400") throw Error("wrong below-1/8 area");
+const added=add(full,low), coeff=F(10991740069,49207500000);
+const previous=F("11364774058204219536474950915987821","33902150444264510100000000000000000");
+const density=add(previous,mul(added,coeff));
+const harmonic=add(F("2250696065177129","4750650000000000"),div(added,mul(F(225,256),sub(F(50,11),F(2,35)))));
+if(sm(density)!=="28020017614453840302576347514640036861/83453134684772762009100000000000000000")throw Error("wrong density");
+console.log(JSON.stringify({bands:answers.map(({r,lo,hi,exact,pieces})=>({r,lo,hi,area:exact,cells:pieces.length})),full:sm(full),low:sm(low),added:sm(added),density:sm(density),decimal:cv(density),harmonic:sm(harmonic),harmonicDecimal:cv(harmonic)},null,2));
