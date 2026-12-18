@@ -157,3 +157,18 @@ In particular \(Q=H=X^{1/3}/(\log X)^{1/3+\varepsilon}\) clears all these bands 
 Set \(h=B(p-1)-An\). Then \(p\) divides the nonzero integer \(2^h(-3)^A-1\) for \(h\ge0\), or \((-3)^A-2^{-h}\) for \(h<0\). For fixed \(A,h\), the number of possible \(p\asymp X\) is \(O((A+|h|)/\log X)\) by the logarithm of this integer's absolute value. The congruence \((p-1)B\equiv h\pmod A\), together with \(B\asymp A\), leaves \(O(\gcd(A,p-1))\) possible denominators; each gives at most one \(n\). If \(h\ne0\), this gcd divides \(\gcd(A,|h|)\). Summing it over \(A\le Q,1\le |h|\le H\) costs \(O(QH\log(2+\min(Q,H)))\): expand the gcd as the sum of \(\varphi(d)\) over common divisors. If \(h=0\) and \(n\) is prime, \(B\mid n\) and \(B<X\) force \(B=1\), costing \(O(Q^2/\log X)\). Otherwise \(O(A)\) denominators give \(O(Q^3/\log X)\).
 
 The exclusion is already modulo \(p\), so it applies to ordinary and exceptional square owners. It remains a restriction to a thin family of slopes: at each \(n\) the union has only \(O(Q^2+QH)\) integer candidates \(p\), and Dirichlet approximation for an arbitrary proportional prime would need \(QH\) of order \(X\).
+
+
+### Refined bounds for prime rows and for ordinary square owners
+
+For prime rows one can replace the logarithmic factor in the displayed simultaneous bound by \(O((1+\log\log X)(1+\log\log(3+\min(Q,H))))\) when \(Q,H\le X\). In fact reducedness gives \(g=\gcd(A,p-1)=\gcd(A,h)\) at an actual contact. For each fixed \(A,h,p\), successive admissible \(B\)'s have step \(A/g\), and the corresponding \(n\)'s form a progression with step \(d=(p-1)/g\). For bounded \(g\) use the trivial \(O(g)\) count. For larger \(g\), \(d<X/2\), and a nonreduced class contains no primes in \([X,2X]\). Brun–Titchmarsh otherwise gives
+\[
+ \ll \frac{g(1+\log\log X)}{\log(2g)}
+\]
+prime rows in that progression, since \(X/d\asymp g\) and \(d/\varphi(d)\ll 1+\log\log X\). There are \(O(QH/g^2)\) integer pairs \(A,|h|\) with exact gcd \(g\). The weighted sum is therefore bounded using \(\sum_{g\le \min(Q,H)}1/(g\log(2g))\); the \(h=0\) bound is unchanged. In particular \(Q=H=X^{1/3}/(\log\log X)^{2/3+\varepsilon}\) now suffices on density-one prime rows, even for tame contacts.
+
+For **ordinary square owners** there is a different improvement valid on integer rows too. If \(p\) is not base-2 Wieferich, the period modulo \(p^2\) is \(p\,\operatorname{ord}_p(2)\); for \(p\asymp X\) it is greater than \(X\), as \(\operatorname{ord}_p(2)\ge\log_2(p+1)\). So any fixed \(p\) contributes at most one square-hit row in the whole interval, regardless of the number of possible denominators. Counting the prime divisors of the same markers and using this bound instead of the gcd multiplicity gives
+\[
+ O\!\left(\frac{QH(Q+H)+Q^2}{\log X}\right)
+\]
+ordinary-square-hit rows. For \(h=0\), summing the marker sizes gives \(Q^2\) even on integer rows. Thus \(Q=H=o((X\log X)^{1/3})\) gives density one among integers for ordinary squares, and \(Q=H=o(X^{1/3})\) gives relative density one among prime exponents for ordinary squares. The broader tame bound is needed to include exceptional owners. Neither argument covers unrestricted proportional slopes.
