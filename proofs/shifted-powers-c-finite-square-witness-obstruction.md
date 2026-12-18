@@ -41,3 +41,24 @@ There is also a simple pointwise obstruction for factorials, not requiring abc. 
 For a nonconstant polynomial selector on factorial rows one also gets density zero from the finite root sieve: each fixed prime root class with (p\nmid c) is forbidden once (n\ge p). This works on integer rows, and on prime rows when the polynomial has a factor other than (n). A monomial of positive degree on prime rows fails because (r!+c\equiv c\bmod r) for prime (r) outside the fixed support.
 
 A related classification of C-finite common divisors of two multiplicatively independent exponential sequences is due to [Nguyen-Dang](https://doi.org/10.1016/j.jnt.2026.08.011). The finite root sieve here is different: it controls square divisibility of a single fixed shift via a density-zero result, including sampling only prime indices.
+
+
+## 4. Polynomial-sampled exponents and a separate exponential selector
+
+The polynomial part of the finite root sieve also works for targets \(Aa^{P(n)}+B\), with a fixed nonconstant integral polynomial \(P\) of degree \(d\) and eventually positive exponents. A nonconstant integer-valued polynomial selector \(Q(n)\) has zero-density square successes on integer rows, and also on prime rows if \(Q\) has a factor other than \(n\). For the prime-row monomial \(Q(n)=K n^j\), the same conclusion holds if \(Aa^{P(1)}+B\ne0\) as a rational number, since \(P(r)\equiv P(1)\bmod(r-1)\) for prime \(r\). This statement does not claim to exclude arbitrary exponential-root C-finite selectors on polynomial-sampled exponents.
+
+To prove the finite-sieve assertion, a necessary condition for a square contact at \(p\) is \(P(n)\equiv v_p\bmod d_p\) for some tame residue \(v_p\), with \(d_p=\operatorname{ord}_p(a)\). The count of roots of \(P(x)-v_p\bmod m\) is
+\[
+                      O_{P,\varepsilon}(m^{1-1/d+\varepsilon})
+\]
+uniformly in the target. For a prime power \(\ell^j\), let \(e=v_\ell(\operatorname{lc}P)\). If \(j>e\), the roots occupy at most \(d\) distinct classes modulo \(\ell^{\lceil(j-e)/d\rceil}\). Otherwise \(d+1\) such nodes would give, by Lagrange interpolation for the leading coefficient, a sum whose terms all have valuation at least \(j-d(\lceil(j-e)/d\rceil-1)>e\), a contradiction. When \(j\le e\), the trivial bound is covered by a constant depending only on the fixed leading coefficient. The Chinese remainder theorem finishes the root estimate, using \(d^{\omega(m)}\ll_{d,\varepsilon}m^\varepsilon\). The simultaneous tame-and-selector root congruences therefore have total relative measure \(O_{P,\varepsilon,M}(1/(p d_p^{1/d-\varepsilon}))\) on integer rows, and the same bound times \(O_\varepsilon(d_p^\varepsilon)\) on prime rows. Both are summable for small enough \(\varepsilon\). The finite-primes avoidance/union argument in Section 1 now applies verbatim, without any hypothesis on wild lifting.
+
+A different argument excludes a natural exponential selector for these sampled exponents. Fix an integer polynomial \(P\) of positive degree and positive leading coefficient, and a fixed \(q\ge1\). Then
+\[
+                  \Phi_q(2^n)^2\nmid A2^{P(n)}+B
+\]
+for all sufficiently large \(n\). To see this put \(X=2^n\), \(P(n)=P(0)+nm\), and absorb the fixed rational factor \(2^{P(0)}\) into \(A\), clearing fixed denominators; clearing denominators is a sufficient test for exclusion. For large \(n\), \(m>0\) is an integer of polynomial size. Write \(m=qk+r\), \(0\le r<q\), and \(H_q(X)=(X^q-1)/\Phi_q(X)\). Modulo \(\Phi_q(X)^2\), the numerator is
+\[
+                    A X^r+B + A k X^r\Phi_q(X)H_q(X).
+\]
+For each of the finitely many \(r\), first divide \(A X^r+B\) by \(\Phi_q(X)\) as a monic polynomial. A nonzero remainder has absolute value strictly between zero and \(\Phi_q(X)\) at large \(X\), so already fails the first divisibility. In the zero-remainder cases, a primitive qth root raised to \(r\) must be rational and so equal \(1\) or \(-1\). If \(r=0\), \(B=-A\), and the quotient modulo \(\Phi_q\) is \(A k H_q\), nonzero in the polynomial quotient as \(X^q-1\) is separable. If \(q\) is even and \(r=q/2\), \(B=A\). Put \(L_q=(X^{q/2}+1)/\Phi_q\). In the polynomial quotient \(X^r=-1\) and \(H_q=(X^r-1)L_q=-2L_q\), so the relevant quotient becomes \(A(2k+1)L_q\), again nonzero because \(X^r+1\) is separable. In either case the evaluated remainder is nonzero for all large \(X\) and has absolute value \(O_{A,q}((k+1)X^{\varphi(q)-1})<\Phi_q(X)\); the polynomial-size bound on \(k\) gives the strict inequality. This excludes a square of the **whole** cyclotomic selector, not a squared individual prime factor of it.
