@@ -108,3 +108,15 @@ For factorials and fixed scales, or scales of log height \(O(n)\), one may use \
  (n!)^{1/4-O((\log_3 n)^{7/6}/(\log_2 n)^{1/6})}
 \]
 of \(\lambda\sqrt{n!}\) in \(n!+t\) when \(0<|t|\le (n!)^{(1-\eta)/2}\), for any fixed \(\eta>0\). A prime in \((n/2,n]\) not dividing the numerator or denominator of \(\lambda^2\) makes this center irrational. For this \(e=j=1\) case the term from \(t\) is negligible in the stationary residual, and the conclusion concerns first-power divisors, not just square divisors.
+
+## Larger moving shifts at an irrational center
+
+If \(\lambda\alpha\) is irrational, the proof actually works for **every** \(e\ge1\), with
+\[
+ |t|\le x^{e-\nu},\qquad
+ \nu>\begin{cases}
+  \rho\,j(j-1)/2,&\text{with the rational top coefficient removed},\\
+  \rho\,j(j+1)/2,&\text{with the full Taylor vector}.
+ \end{cases}
+\]
+These inequalities are the exact losses in the product bound from the term \(|t|/x^e\). The residual still gives a negative power of \(x\), and the rational-relation contradiction is unchanged. The necessary irrationality is of the center divided by \(U\), not separately of \(\alpha\) or \(\lambda\). For example for \(e=j=2\) and a fixed rational scale, any \(\rho<1/4\) and \(\nu>1/4\) work at every sufficiently large factorial row. Thus shifts as large as \(x^{7/4-\eta}\), with any fixed \(\eta>0\), are allowed at the fourth-root center. This is a moving-shift range where a direct radical bound need not exclude the indicated square factors. For \(e=1,j=2\) the analogous statement excludes ordinary divisors near the cube-root center for shifts up to \(x^{3/4-\eta}\).
