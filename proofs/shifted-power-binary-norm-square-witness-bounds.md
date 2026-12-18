@@ -56,3 +56,18 @@ The threshold can be written with the **literal exponent \(1/4\)** and a fixed l
  p\ll 2^{n/4}(n+1)^{3L/4};
 \]
 the final implication uses the first size bound in the note to bound \(\log p=O(n+1)\). These filters can use the exact larger moduli \(J\equiv p^{-1}\bmod a^2\) for the first cubic form and \(J\equiv p^{-1}\bmod b^2\) for the second (before taking the absolute value). The above proof only needs their reductions modulo \(a\) and \(b\), respectively. A stronger generic inverse bound at the larger modulus would improve the exponent; no such bound is assumed here.
+
+## A separate thin-family route for \(2^n+1\), conditional on a congruence refinement
+
+There is a matched thin family for the Fermat side, with a different prime-supply input. Suppose that the thin boxes \(a\asymp H,\ b\asymp H^{1-\gamma}\) for \(a^3+2b^3\) contain \(\gg H^{2-\gamma}/(\log H)^C\) distinct primes **with \(p\equiv2\bmod3\)**. Li's [thin-variable theorem](https://arxiv.org/abs/2111.05403) supplies the corresponding unrestricted prime count for \(0<\gamma<5/67\); we do not use it as a proof of this extra congruence assertion.
+
+For \(n\equiv1\bmod3\), set \(x=2^{(n+2)/3}\), so \(x^3+4=4(2^n+1)\). At an actual square contact with \(p=a^3+2b^3\) in the specified congruence class, the cube map gives \(ax\equiv 2b\bmod p\). Expanding \((ax)^3+4a^3\) about \(2b\) gives
+\[
+       p^2\mid L=p+3b^2(ax-2b),\qquad L\ne0,\qquad
+       L/p^2\equiv p^{-1}\pmod{b^2}.
+\]
+The integer \(L\) is \(p\bmod3\) and greater than \(-2p\), hence positive. Filter the low positive inverses modulo \(b\) as before, now counting \(a\) in an interval of length \(O(H)\), so each cube-root class contributes \(O(H/b)\) choices. Deleting the pairs with inverse \(\ll H^{1-\gamma}/(\log H)^A\) costs \(O(H^{2-\gamma}/(\log H)^{A-2})\), with \(A\) fixed large. On the remaining primes \(L/p^2\gg H^{1-\gamma}/(\log H)^A\). Since \(p\asymp H^3\) and \(L\ll H^{3-2\gamma}x+p\), this yields
+\[
+                       p\ll 2^{n/(4+\gamma)}(n+1)^{C'}.
+\]
+The algebra and inverse filter are unconditional. The strict improvement over exponent \(1/4\) for this thin prime family requires the stated prime-supply refinement; it is still not an exclusion for all prime families.
