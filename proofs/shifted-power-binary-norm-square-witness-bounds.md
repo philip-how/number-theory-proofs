@@ -49,3 +49,10 @@ Indeed set \(J=L/p^2\), with \(L\) the nonzero integer above and take \(|J|\ge1\
                       C_1\,g\,b^3\equiv C_2\pmod a
 \]
 for one of the indicated fixed choices \(C_1=D,D^2\), \(C_2=1,\pm2\). For any such solution the coefficients in the congruence are units modulo \(a\). At fixed \(a,g\) the number of unit cube-root classes modulo \(a\) is at most \(3^{\omega(a)}\), by the structure of prime-power unit groups. Since \(b\) runs through an interval of length \(O(a)\), the total number of discarded parameter pairs is \(O(H^{2-\eta+o(1)})\). This is negligible beside the \(\gg H^2/(\log H)^C\) distinct prime values given by Theorem 2 of Heath-Brown–Moroz in its positive box. For each retained prime choose its clean representation. Any actual square then satisfies \(|J|\gg p^{(1-\eta)/3}\), whereas \(|L|\ll p(x+1)\). Consequently \(p\ll (x+1)^{3/(4-\eta)}\), yielding the stated bound by choosing \(\eta\) sufficiently small. The retained families remain sparse among all primes.
+
+The threshold can be written with the **literal exponent \(1/4\)** and a fixed logarithmic loss in prime height. Sum the root bound \(3^{\omega(a)}\le\tau_3(a)\) over \(a\asymp H\), using \(\sum_{a\le 2H}\tau_3(a)\ll H\log^2 H\). Taking \(g\le H/(\log H)^L\), the discarded pairs are \(O(H^2/(\log H)^{L-2})\); choose fixed \(L>C+2\) compared with the prime-count loss in the parameter box. Then \(|J|\gg p^{1/3}/(\log p)^L\), and
+\[
+ p^{4/3}\ll(x+1)(\log p)^L,\qquad
+ p\ll 2^{n/4}(n+1)^{3L/4};
+\]
+the final implication uses the first size bound in the note to bound \(\log p=O(n+1)\). These filters can use the exact larger moduli \(J\equiv p^{-1}\bmod a^2\) for the first cubic form and \(J\equiv p^{-1}\bmod b^2\) for the second (before taking the absolute value). The above proof only needs their reductions modulo \(a\) and \(b\), respectively. A stronger generic inverse bound at the larger modulus would improve the exponent; no such bound is assumed here.
