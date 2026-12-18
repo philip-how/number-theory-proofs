@@ -138,3 +138,18 @@ If \(v_2(u-1)\le1\), expand
        \sum_{j=1}^m T_j^\ell .
 \]
 For \(v=v_2(m)\ge1\), the inner sums are divisible by \(2^{v-1}\): a full triangular period of length \(2^v\) modulo \(2^{v-1}\) contains each residue twice, and the sum of powers over all residues modulo \(2^s\) is divisible by \(2^{s-1}\) by splitting in halves. The case \(v=1\) is immediate. Thus the series after \(m\) has valuation at least \(v+1\), so cancellation is impossible. If \(m\) is odd and \(v_2(u-1)\le2\), the equal valuations of all denominators also rule out a vanishing sum by parity. The only remaining possibility is even \(m\) and \(u=5+8v_0\) with \(v_0\in\mathbb Z_2\). Then \((u-(2j-1)^2)/4=1+2(v_0-T_j)\), so \(4^{-m}G(u)\) is a unit with the stated residue, using \(\sum T_j=\binom{m+1}{3}\). In particular, two shifts of different 2-adic valuations can have an exceptional gap only if their ordered ratio equals the displayed single central value. This classifies when the discriminant obstruction can fail in that case; it does not assert the existence of a square-owner pair there.
+
+
+For a noncentral rational critical value \(r\), the unit test sharpens to
+\[
+ \begin{array}{ll}
+ 4\mid m: &v_2(r-1)=v_2(m)+1,\\
+ m\equiv2\bmod4,\ m>2: &v_2(r+1)=v_2(m^2-4),\\
+ m=2: &r=-1.
+ \end{array}
+\]
+Here are details of the lift. Set \(a=(u-1)/4\) (odd), \(R_m(a)=\prod_{j=1}^m(a-j(j-1))\), and \(S_m(a)=\sum_{j=1}^m(a-j(j-1))^{-1}\). Then \(S_m(a)/m\) is integral and has odd derivative on the odd 2-adics by expanding in \(2T_j/a\) and using the power-sum valuation above. The first two normalized coefficients \(2\sum T_j/m=(m^2-1)/3\) and \(4\sum T_j^2/m=(m^2-1)(3m^2-2)/15\) give \(S_m(a)/m\equiv a+3\pmod4\). Thus its unique odd 2-adic root \(a_*\) is \(1\bmod4\) and \(r=R_m(a_*)\).
+
+If \(v=v_2(m)\ge2\), a shift of an aligned block of length \(2^v\) changes its product by a factor \(1\) modulo \(2^{v+2}\): quadratic shift terms vanish, and the first-order correction sums \((2j-1)/(a-j(j-1))\), which cancels modulo 4 by reflection across the block center. For a block of length \(2^v\) itself, the same reflection modulo 8 compares its two halves for \(v\ge4\), so its product is the square of the half-block product modulo \(2^{v+2}\). The cases of length 4 and 8, checked over \(a\equiv1\bmod4\) modulo 16 and 32, give \(1+2^{v+1}\). Induction and the odd number of aligned blocks prove the first valuation. At \(a=1\) one can keep one more bit: for \(K=2^v t\) with \(t\) odd and \(v\ge3\), reflection modulo 8 for the blocks and modulo 16 for the half-block induction give \(R_K(1)\equiv1+2K\pmod{2^{v+3}}\). The initial products are \(R_8(1)\equiv17\bmod64\) and \(R_{16}(1)\equiv33\bmod128\).
+
+For \(m\equiv2\bmod4,\ m>2\), choose \(K=m\pm2\) divisible by 8, with \(v=v_2(K)\). Since \(S_K(1)/K\equiv0\bmod4\), and the added or removed pair of reciprocal terms sums to zero modulo \(2^{v+2}\), we get \(S_m(1)/m\equiv0\bmod2^{v+1}\). For clarity, at \(K+1,K+2\) those reciprocals reduce to \(1+K,-1+3K\), and at \(K-1,K\) they reduce to \(-1-3K,1-K\). The simple-root lift therefore has \(a_*\equiv1\bmod2^{v+1}\), and Taylor expansion gives \(R_m(a_*)\equiv R_m(1)\bmod2^{v+3}\). The added pair product is \(-1-2K\) modulo \(2^{v+3}\); the removed pair product is \(-1+2K\), with the same inverse. Hence \(r+1\equiv-4K\bmod2^{v+3}\), giving \(v+2=v_2(m^2-4)\). The two-factor calculation at \(m=2\) is exact. These are constraints on rational critical values, not assertions that all 2-adic candidates are rational.
