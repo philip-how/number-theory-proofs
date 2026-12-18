@@ -95,3 +95,57 @@ For $k=1$ an offending modulus $pd$ must be prime, so $d=1$ and $p\in\mathcal F$
 For fixed $k\ge2$, first discard all moduli $b=pd>\sqrt X$. Since $d<p$, these have $p>X^{1/4}$. The earlier tail argument at general $Y$, splitting the dyadic levels at $C=\sqrt Y$, gives $\sum_{p>Y}1/(pd)\ll (\log Y)/\sqrt Y$ over both signs. Counting all odd multiples gives $O(X^{7/8}\log X)$ exceptional inputs from the discarded moduli. For the remaining $b\le\sqrt X$, write $m=b u$ and apply [Landau's fixed-order almost-prime estimate](https://www.cambridge.org/core/services/aop-cambridge-core/content/view/912EC9C6F7F0978E0E40B93FB418934E/S0013091500021349a.pdf/div-class-title-a-simple-proof-of-a-theorem-of-landau-div.pdf) to $\Omega(u)=k-\Omega(b)$. Moduli with $\Omega(b)=k$ give at most $\sqrt X$ rows. Those with $2\le\Omega(b)<k$ contribute only $O_k(X(\log\log X)^{k-3}/\log X)$ for $k\ge3$, using the summable reciprocal weights. This leaves only the prime moduli in $\mathcal F$.
 
 For each fixed $p\in\mathcal F$, the odd multiples of $p$ with $\Omega(m)=k$ have leading term $X(\log\log X)^{k-2}/(p(k-2)!\log X)$. Restricting the quotient to odd integers does not change the Landau leading term, since even inputs have one fewer prime factor after division by two. Intersections for finitely many different $p$'s are lower order, by that same loss of one more factor. The sum over $p$ beyond any fixed threshold up to $\sqrt X$ is bounded by a constant times its reciprocal tail times this common scale. Taking the threshold to infinity gives the stated coefficient, which is positive since $3\in\mathcal F$. No part of the estimate rules out Wieferich square divisors.
+
+
+## Size distribution of the entire ordinary square part
+
+Let \(d_p\) be the odd part of \(\operatorname{ord}_p(2)\). For an odd input \(u\), define
+\[
+ L(u)=\prod_{\substack{p\ \mathrm{ordinary}\\d_p\mid u}}
+       p^{\lfloor(1+v_p(u))/2\rfloor}.
+\]
+For each ordinary prime the exponent in this product is its largest exponent in the square-root part across all dyadic colors and both signs. In fact the same value is realized by the minus sign at every sufficiently large color for that \(u\). This is because the valuation at an eligible ordinary \(p\) is exactly \(1+v_p(u)\), and eventually every relevant dyadic order divides the minus exponent. In particular \(L(u)\mid u\).
+
+### Upper tail, limiting law, and logarithmic moments
+
+For uniform odd \(u\le X\), uniformly in \(X\), as \(T\to\infty\) one has
+\[
+ \Pr(\log L(u)>T)\le
+ \exp\!\left(-(\tfrac12-o(1))\sqrt{T\log T}\right).
+\]
+The same holds conditional on squarefree odd \(u\), with a constant adjustment. Unlike the avoidance theorem, this bounds the size when ordinary squares do occur. It does not constrain genuine Wieferich square factors.
+
+Here is a useful tail estimate without separating the dyadic colors. On \(Y<p\le2Y\), for a given odd rank \(d\), an exact order \(m=2^r d\) supports at most \(O(\min(m/\log Y,Y/m))\) primes, by the size of \(2^m-1\) and the progression \(1\bmod m\). Sum over the geometric sequence of \(m\), splitting at \(\sqrt{Y\log Y}\), to get \(O(\sqrt{Y/\log Y})\) primes for each \(d\). Weight by \(1/(Yd)\) and sum over \(d\le2Y\). Dyadic summation gives
+\[
+ \sum_{p>Y}\frac{1}{p d_p}\ll\frac{\sqrt{\log Y}}{\sqrt Y}.
+\]
+Since an ordinary contributor requires \(p d_p\mid u\), this bounds the probability of a prime contributor above \(Y\), up to an absolute constant for the finite odd sample.
+
+On the complementary event \(L(u)\) divides the \(Y\)-smooth part \(u_{\le Y}\) of \(u\). For \(0<\theta\le1/4\), nonnegative divisor expansion, together with \(\Pr(d\mid u)\le 2/d\) for odd \(d\), gives
+\[
+ \mathbb E_X u_{\le Y}^{\theta}
+ \le 2\prod_{3\le p\le Y}\frac{1-1/p}{1-p^{\theta-1}}.
+\]
+For \(z=\theta\log Y\) the logarithm of the product is \(O(e^z)\): bound it by \(\sum_{p\le Y}(p^\theta-1)/p\) up to an absolute constant, use \(p^\theta-1\le \theta(\log p)p^\theta\), and apply Chebyshev summation. Set \(\log Y=\sqrt{T\log T}\), \(v=T/\log Y\) and \(z=\log v\). Markov's inequality bounds the smooth contribution by \(\exp(-v\log v+O(v))\). The main exponents of this bound and the large-prime bound both equal \(-(\tfrac12-o(1))\sqrt{T\log T}\). Conditioning on squarefree odd inputs costs only a bounded factor since they have positive density.
+
+Finite-prime truncations have the exact limiting CRT law, with independent geometric \(p\)-adic valuations under uniform odd sampling. Conditional on squarefreeness the limiting valuations are independent Bernoulli, with \(\Pr(p\mid u)=1/(p+1)\). Truncating high valuations at finitely many primes and then using the contributor tail proves convergence in total variation, also for the whole collection of ordinary square-root parts at all colors. The displayed bound gives convergence of every fixed logarithmic moment. In particular the limiting mean logarithm for ordinary odd sampling is
+\[
+ \mathbb E\log L=\sum_{p\ \mathrm{ordinary}}
+ \frac{\log p}{d_p}\,\frac{p}{p^2-1},
+\]
+by writing the local exponent as \(\sum_{j\ge1}1_{v_p(u)\ge2j-1}\).
+
+### Actual near-maximal ordinary parts and infinite power moments
+
+The [positive-density overlap](dyadic-squarefree-order-prime-density.md) of ordinary primes with squarefree odd rank and one of the first three positive dyadic order colors produces a fixed color with \(\gg Y/\log Y\) such primes in infinitely many dyads \((Y/2,Y]\). Fix \(\eta<1\) sufficiently close to one and discard primes with \(P^+(q-1)>Y^\eta\), by the [shifted-prime sieve above](fermat-prime-companion-chain-amplification.md#a-stronger-consequence-on-squarefree-odd-part-exponents). A positive proportion remain in these dyads; call them \(\mathcal Q\). Put \(M=\operatorname{lcm}_{q\in\mathcal Q}d_q\). Then \(M\) is squarefree, coprime to the primes in \(\mathcal Q\), and \(\log M=O(Y^\eta)\). On
+\[
+ U=M\prod_{q\in\mathcal Q}q
+\]
+each \(q\) gives an actual prime of exact depth two in the plus row of the fixed selected color. The ordinary square-root part of that row has logarithm \(\log U+O(Y^\eta)\), since it divides \(U\) and contains \(\prod_{q\in\mathcal Q}q\). Thus the typical small size does not extend to a pointwise bound.
+
+In the limiting CRT law, conditional on \(M\mid u\), the \(q\)-divisibility events for \(q\in\mathcal Q\) are independent with means \(1/q\). The ordinary square-root product contains every such \(q\). Consequently
+\[
+ \mathbb E L^\theta\ge \frac1M
+        \prod_{q\in\mathcal Q}\left(1+\frac{q^\theta-1}{q}\right).
+\]
+For every fixed \(\theta>\eta\) this tends to infinity along the selected dyads (it suffices to check \(\eta<\theta\le1\)), despite the finiteness of all logarithmic moments. The same argument holds in the limiting squarefree-odd law, replacing \(1/q\) by \(1/(q+1)\) and \(1/M\) by \(\prod_{\ell\mid M}1/(\ell+1)\), with the same size of the logarithmic error. One can also see the lower-tail mass directly: conditional on \(M\mid u\), exactly \(k=\lceil Y^\eta\rceil\) primes of \(\mathcal Q\) divide \(u\) with probability at least \((1-o(1))\binom{|\mathcal Q|}{k}Y^{-k}\) in the ordinary odd law. For \(T_Y=k\log(Y/2)\) this gives \(\Pr(\log L\ge T_Y)\ge \exp(-(\eta+o(1))T_Y)\). The upper and lower tails are not asserted to match.
