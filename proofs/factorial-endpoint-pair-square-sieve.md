@@ -20,4 +20,4 @@ If A≤q0, Fourier completion over both intervals of length at most q0 gives O_h
 
 From U=x⁴−(5/2)x²+9/16, D=4x³−5x and q=ax/4+O(a/x+a²/x), iterate q=a(U−ε)/D+q²/D to get q=ax/4+a(a−20)/(64x)+O((a+a²+a³)/x³). Multiply by x: xq−ax²/4−a(a−20)/64 has denominator dividing 64 (x at most half-integral) and tends to zero if a=o(x^{2/3}), so it vanishes. Set B=a(a−20)/64; substitution gives (5+a/2)B+a(9/16−ε)+B²/x²=0. An unbounded a leads positive leading cubic, contradiction. With bounded integer a, pass any repeated value to arbitrarily large x; constant part must vanish, then B=0, and ε≠9/16 gives contradiction. Thus s=o(p^{3/7}) pointwise at h=4. 
 
-The argument uses the paired ratio, so it does not bound an isolated square divisor. A true pair also satisfies a reflected condition (pmid s!pm1), which is not used here.
+The argument uses the paired ratio, so it does not bound an isolated square divisor. A true pair also satisfies a reflected condition \(p\mid s!\pm1\), which is not used here.
