@@ -109,3 +109,13 @@ Discard \(n<X/(\log X)^2\) at negligible total cost. At midpoint offset \(h\ge1\
                         p\mid D_h^2-s_p4^h
 \]
 for their sign class \(s_p=(-1)^{m+1}\), since \(c^2=1\). But their factorial product is \((-1)^h s_p\bmod p\). They therefore cannot **both** hit the same fixed shift when \((-1)^h s_p=-1\). For each \(h\) the two prime buckets have row multiplicities bounded by 1 and 2, not 2 and 2. Each nonzero integer in a bucket has logarithmic height at most \(2h\log(2+h)+O(h)\). Count its prime divisors by dividing by \(\log X-O(\log\log X)\) and sum over \(h\le C\sqrt X\), which gives the midpoint constant \(3C^2/2\). The central offset costs \(O(X/\log X)\). The endpoint argument above gives \(D^2/4\) using log height \(d\log(d+2)+O(d)\) for offset \(d\). These are actual first-power exclusions and hence exclude squared prime owners as well.
+
+### A sharper midpoint bound for actual squares
+
+For \(1\le n\le X\), at most \((C^2+o(1))X\) rows admit **either** unit shift \(c\in\{1,-1\}\) and an actual divisor \(p^2\mid n!+c\) with \(p>n,\ |n-(p-1)/2|\le C\sqrt n\). In particular, for either fixed sign the combined midpoint and endpoint square loss is bounded by \((C^2+D^2/4+o(1))X\) in the offset scales of the preceding result. If one wants both signs cleared, the combined bound is \((C^2+D^2/2+o(1))X\).
+
+To see the saving, fix \(h\ge1\) and \(m=(p-1)/2\). A prime hitting either midpoint row must divide \(D_h^2-s_p4^h\), as above. If **both** mirrored rows admit actual square divisors at this same \(p\), with signs not necessarily equal, then
+\[
+ \frac{(m+h)!}{(m-h)!}\equiv (-1)^h\frac{D_h^2}{4^h}\pmod {p^2}.
+\]
+This is an exact congruence from pairing the \(2h\) factors whose partners sum to \(p\). The two square contacts would make the left side a sign modulo \(p^2\), and its already known residue modulo \(p\) fixes that sign to \((-1)^h s_p\). Consequently \(p^2\mid D_h^2-s_p4^h\). A bucket prime therefore contributes at most \(v_p(D_h^2-s_p4^h)\) row incidences for the union of signs, counting one or two incidences as appropriate. Sum the logarithmic heights of the two nonzero bucket integers, now with this valuation weight rather than doubling the distinct-prime count. Since each height is at most \(2h\log(2+h)+O(h)\) and \(h\le C\sqrt X\), the resulting count is at most \((C^2+o(1))X\). Discarding \(n<X/(\log X)^2\) and central offset zero costs \(o(X)\) as before. At the endpoint each fixed sign still uses its first-power bound; summing the two separate signs gives the stated union estimate. This leaves other square owners unrestricted.
