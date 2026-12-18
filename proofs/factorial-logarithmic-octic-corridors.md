@@ -2,7 +2,7 @@
 
 *AI-assisted proof note. No priority claim.*
 
-**Theorem.** for every fixed nonzero rational shift c and every fixed 0<Cstar<1/(4 log 16)=0.09016844…, all actual prime-divisor and hence prime-square witness pairs (n,p), p≤X, p≡1 mod8, in the negative 3/8 corridor n=3(p−1)/8−h, 0≤h≤Cstar log p, number at most X exp(−κ (log X)^η) for some κ,η>0 depending on Cstar,c. The reflected positive 5/8 corridor has the same conclusion, applying Wilson to the finite shifts ±1/c. In particular all fixed coefficients times log p/loglog p are covered. No unrestricted singleton exclusion.
+**Theorem.** For every fixed nonzero rational shift c and every fixed 0<Cstar<1/(4 log 16)=0.09016844…, all actual prime-divisor and hence prime-square witness pairs (n,p), p≤X, p≡1 mod8, in the negative 3/8 corridor n=3(p−1)/8−h, 0≤h≤Cstar log p, number at most X exp(−κ (log X)^η) for some κ,η>0 depending on Cstar,c. The reflected positive 5/8 corridor has the same conclusion, applying Wilson to the finite shifts ±1/c. In particular all fixed coefficients times log p/loglog p are covered. No unrestricted singleton exclusion.
 
 ## Earlier bounds and notation
 The [three-eighths formula](factorial-three-eighths-anchor.md) and [octic singleton count](factorial-octic-singleton-owner-counts.md) provide the actual first-power marker and short-corridor bounds. In particular the latter reaches fixed positive multiples of `log p / log log p` in the directions studied here. We widen these directions by estimating the distribution of the norm-coordinate phase, with no wild-digit assumption. The two norm forms are written \(a^2+b^2=C^2+2D^2\).
