@@ -189,3 +189,9 @@ A **second divisor switch** gives a cofactor constraint without assuming any pha
  G/\ell\equiv (-4)^{j-1}h\bigl(jp+4q_\ell(3)\bigr)\pmod\ell .
 \]
 Indeed \(qj=\ell h+7\), and expanding \(3^{qj}=3^{h+7}(3^{\ell-1})^h=(-4+p\ell h)^j\) modulo \(\ell^2\) gives both claims. In particular \(N\) cannot be prime when \(N>3^8+4^j\), and any square borne by \(N\) at \(\ell\) also divides \(G\). On the even reciprocal line with \(q=2a\) and \(a>3\) prime, the same argument applies to \(N=(3^a-C)/p=aj-c\), where \(C=-2E,\ c=3-C\). It gives \(G=3^{h+c}-C^j\), \(\ell\mid G\), and \(G/\ell\equiv C^{j-1}h(jp-C q_\ell(3))\bmod\ell\). These constraints are useful when the switched cofactor \(h\) and quotient \(j\) are small; they do not eliminate all large complementary factors.
+
+The phase congruences on the exact reciprocal line \(p=qn-1\) can also be used **in reverse**, without any small-height assumption. If \(q\) is odd, \(\gcd(q,p(p-1))=1\) because \(q\mid p+1\) and \(q<p\); raising units to the \(q\)-th power modulo \(p^2\) is therefore a bijection. Thus the full congruence \(4(1+p q_p(2))\equiv(-3)^q\bmod p^2\) is equivalent to the original square contact. If \(q=2a\) and \(a\) is odd, the half-phase congruence \(2E+pE q_p(2)\equiv(-3)^a\bmod p^2\) is equivalent for the same reason. If \(a\) is even, the \(a\)-th power map has kernel \(\{1,-1\}\), and \(p\equiv3\bmod4\). In that case the half-phase congruence together with the sign test
+\[
+ (2/p)^n=(-3/p)
+\]
+is equivalent to the square contact, since the quadratic character distinguishes the two possible signs. Here \((\cdot/p)\) denotes the Legendre symbol.
