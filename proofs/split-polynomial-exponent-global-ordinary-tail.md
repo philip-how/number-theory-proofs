@@ -78,9 +78,16 @@ For the original fixed shift \(2^n+3\) (take \(P(T)=T\)), the same switch gives 
 \[
                    O((X^\delta+X^\alpha)^2/\log X).
 \]
-In particular, among \(p\ge\sqrt X\), the exact contacts in the wing \(|n-up|\le\sqrt X\) occupy \(o(X)\) rows, taking the natural centered choice at the boundary. For a square contact the compressed tame residue has valuation exactly one unless \(p\mid u\), since \(n-v=(p-1)u\). Without any ordinariness assumption, each single fixed positive multiplier \(u\) gives \(O(X/\log X)\) rows for \(|n-pu|\le\sqrt X\) and \(p\gg X\): the pair \((p,v)\) determines the row once \(u\) is fixed. This includes the near-diagonal \(|p-n|\le\sqrt X\) inside the large-\(n\) block. In contrast, for higher-degree \(P\) the wild-root multiplicity can be larger but remains bounded by the degree in the splits above.
+In particular, among \(p\ge\sqrt X\), the ordinary square contacts in the wing \(|n-up|\le\sqrt X\) occupy \(o(X)\) rows, taking the natural centered choice at the boundary. For a square contact the compressed tame residue has valuation exactly one unless \(p\mid u\), since \(n-v=(p-1)u\). Without any ordinariness assumption, each single fixed positive multiplier \(u\) gives \(O(X/\log X)\) rows for \(|n-pu|\le\sqrt X\) and \(p\gg X\): the pair \((p,v)\) determines the row once \(u\) is fixed. This includes the near-diagonal \(|p-n|\le\sqrt X\) inside the large-\(n\) block. In contrast, for higher-degree \(P\) the wild-root multiplicity can be larger but remains bounded by the degree in the splits above.
 
 For the rational alignment of the preceding paragraph, if \(a\mid p-1\) then \(t=v/a\) is an integer and \(a(P(n)-P(t))\) is divisible by \(p-1\). Thus **raising to \(a\)** suffices in that case, rather than \(a^D\); for the first-depth congruence one can use \(d_p/\gcd(d_p,P(n)-P(t))\), a divisor of \(a\). The unpowered case still needs this quotient to equal 1. The second-digit formula above uses the indicated \(a^D\)-cleared exponent and remains valid independently of this simplification.
+
+
+For a nonordinary prime, the compression actually preserves the **full square contact**: \(a^{p-1}\equiv1\bmod p^2\), so \(p^2\mid a^{P(v)}+c\) as a rational value with denominator coprime to \(p\). In a block \(X<n\le2X\) with \(p\ge P_0\), \(|b|\le B\), put \(U=X/P_0\). Counting switched square contacts by the cleared numerator product and multiplying by the \(O(\min(U+1,B+1))\) possible choices of \(u\) for each \((p,v)\) gives
+\[
+ O_{a,c,P}\!\left(\frac{(U+B+1)^{D+1}\min(U+1,B+1)}{\log P_0}\right)
+\]
+for \(P_0\ge3\) and \(B<X\). In particular, for the linear fixed \(+3\) target, \(U\ll X^\delta,\ B\ll X^\alpha,\ P_0\ge X^{1-\delta}\) gives zero-density hit rows whenever \(2\max(\delta,\alpha)+\min(\delta,\alpha)\le1\), with \(\delta<1\). This treats actual nonordinary squares, but only within the stated residue wing.
 
 ## 4. Positive ordinary survival on high dyadic shells
 
