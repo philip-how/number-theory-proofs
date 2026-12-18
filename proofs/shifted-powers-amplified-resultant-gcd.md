@@ -66,3 +66,31 @@ when there is no collision. In particular large primes \(p\mid P(2^k)\) with \(\
 There is also an entirely elementary group version when \(P\mid X^b-1\) for a fixed \(b\). The order of \(A\) modulo \(G_0\) is at most \(bk\); all \(-c_i\) belong to the same cyclic subgroup at an actual joint hit. Compare the \((U+1)^{m+1}\) products \(A^{u_0}\prod_i(-c_i)^{u_i}\) with \(0\le u_i\le U\); taking \(U=\lfloor(bk)^{1/(m+1)}\rfloor\) guarantees a collision modulo \(G_0\). Multiplicative independence means the resulting two integers are unequal, and their difference has logarithmic size \(O(U)\). Thus one gets \(\log G\ll (bk)^{1/(m+1)}\), or the same with \(bk\) replaced by the actual order modulo \(G_0\). For a power of such a \(P\) use the elementary \(\gcd(x^v,y)\mid\gcd(x,y)^v\).
 
 These estimates constrain a fixed shift only on specified polynomial layers and, in the joint version, selected simultaneous contacts; they do not constrain an arbitrary isolated high prime for fixed \(+3\). The role of multiplicative independence is indispensable for the group argument.
+
+
+## Several algebraic anchors give another power of compression
+
+There is a parallel extension replacing the single \(P(A^k)\) by \(r\) actual anchors \(P_j(A^{k_j})\). Suppose the fixed polynomials \(P_j\) are monic, separable, nonconstant, with nonzero constant terms. Let \(k_1=\max_j k_j\), assume \(n_i=O(k_1)\), and let \(G\) be the gcd of all these anchors and all \(A^{n_i}+c_i\). Assume for each tuple of complex roots \(\alpha_j\) of \(P_j\) that \((A,-c_1,\ldots,-c_m,\alpha_1,\ldots,\alpha_r)\) is multiplicatively independent modulo roots of unity. Then
+\[
+                         \log G\ll k_1^{1/(m+r)}.
+                         \tag{3}
+\]
+For example the hypothesis follows by taking independent rational prime supports for \(A,|c_i|\), and a separate designated prime for each \(P_j\) that divides the constant term of every one of its irreducible factors and none of the constants from the other polynomials. This follows by taking norms of any root relation in the common number field containing the tuple.
+
+To prove (3), apply the same pigeonhole construction modulo \(k_1\) to the \(m+r-1\) coefficients in
+\[
+             \sum_i a_i n_i-\sum_{j=2}^r q_j k_j=q_1k_1+s.
+\]
+This gives \(|s|\ll k_1/(T+1)^{m+r-1}\), not all of the box coefficients zero, and \(|q_1|=O(T)\). Clear signs to produce the multivariate binomial
+\[
+ F(\mathbf X)
+ =A^{s_+}C_-\prod_j X_j^{q_{j,+}}
+       -A^{s_-}C_+\prod_j X_j^{q_{j,-}},
+\]
+which vanishes at \((A^{k_j})_j\) modulo the base-coprime part \(G_0\) of \(G\). The monic algebra \(\mathcal A=\mathbb Z[\mathbf X]/(P_1(X_1),\ldots,P_r(X_r))\) has an integral monomial basis containing 1. Evaluation modulo \(G_0\) is a row with coordinate 1 on that monomial and annihilates the matrix of multiplication by \(F\); taking the adjugate shows \(G_0\) divides the determinant. Over \(\mathbb C\) this determinant is the product of \(F\) over all the root tuples. It is nonzero by the independence hypothesis, and has logarithmic height \(O(|s|+T)\), using the fixed polynomials. Optimize \(T\asymp k_1^{1/(m+r)}\).
+
+More generally, for each root tuple take the rational span of all toric relations and project their exponent vectors onto the \(m+r-1\) coordinates \((a_i,q_j:j\ge2)\). If every projected subspace has dimension at most \(e<m+r-1\), the same occupancy argument with fewer bins avoids these subspaces and gives \(\log G\ll k_1^{1/(m+r-e)}\) without the full independence assumption. Indeed a translate of an \(e\)-dimensional subspace meets the box in at most \((T+1)^e\) points, by an injective projection to a choice of \(e\) coordinates. If the subspaces have full dimension this argument makes no assertion. Taking powers or repetitions of a single anchor need not provide a new independent anchor.
+
+## Individual cyclotomic residues can be sharper than the height estimate
+
+For \(A=2\), suppose \(p\mid\Phi_b(2^k)\) with \(p\nmid 2b\), and write \(d=\operatorname{ord}_p(2)\), \(g=\gcd(k,d)\), so \(b=d/g\). Choose any \(s\equiv n\bmod g\), and solve \(qk\equiv n-s\bmod d\). If \(p\mid2^n+3\), then \(-3\cdot2^{-s}\bmod p\) is a primitive root of exact order \(b'=b/\gcd(b,q)\). Consequently \(p\) divides the numerator of \(\Phi_{b'}(-3\cdot2^{-s})\), a nonzero rational value of log height \(O(\varphi(b')(|s|+1))\), uniformly in \(b'\) by the product over unit complex roots after clearing powers of 2. If \(p^v\mid2^n+3\) and the order of 2 does not lift through \(p^v\), the same conclusion holds with \(p^v\), since the distinct cyclotomic roots of \(X^{b'}-1\bmod p\) are simple and exactly one factor can vanish. In particular this includes \(v=2\) for a true base-2 Wieferich prime. Centering \(s\) modulo \(g\), or choosing a slightly larger residual to make \(b'\) small, can be sharper than the order-only collision bound. At an ordinary prime the lifted order generally changes, so one must not substitute the mod-\(p\) order into this higher-depth assertion.
