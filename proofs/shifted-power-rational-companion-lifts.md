@@ -144,3 +144,16 @@ Choose \(\mu'<\mu(C)\) and \(2<\lambda<2(\mu'-1)\) such that \(\eta<1/2-1/\lambd
 The actual divisibility implies \(p\mid((-c)^A2^{\max(h,0)}-2^{\max(-h,0)})\). The integer is nonzero, because \(c\) has an odd prime divisor, and its log absolute value is \(O_c(A+|h|+1)\). Since \(p\asymp X\), for each \(h\) this admits only \(O_c((A+|h|+1)/\log X)\) primes; for each such prime and \(h\) the relation determines at most one \(n\). Summing over \(|h|\le H=o(\sqrt X)\) gives \(O_c((H+1)(A+H+1)/\log X)=o(X/\log X)\).
 
 An irrationality exponent strictly above 2 is not needed for every growing strip. If \(C\) has unbounded continued-fraction partial quotients, take convergents \(A/B\) with \(|C-A/B|<(LB^2)^{-1}\), where the next partial quotients \(L\) tend to infinity. At \(X=B^2 L\) the same argument gives \(H=o(\sqrt X)\) for a strip of width \(L^{1/2-\varepsilon}\), any fixed \(0<\varepsilon<1/2\). This includes well-approximated scales even for many slopes with irrationality exponent 2. None of these strip bounds covers general unscreened proportional bands.
+
+
+## Simultaneous rational slopes up to growing height
+
+Let \(n\in[X,2X]\) be prime and \(p\asymp X\) a prime divisor of \(2^n+3\). Consider **all** reduced \(A/B\) in a fixed compact positive range, with \(1\le A,B\le Q<X\). The number of such \(n\) for which any compatible \(p,A,B\) satisfy \(|B(p-1)-An|\le H\) is
+\[
+O\!\left(\frac{QH(Q+H)\log(2+\min(Q,H))+Q^2}{\log X}\right).
+\]
+In particular \(Q=H=X^{1/3}/(\log X)^{1/3+\varepsilon}\) clears all these bands on density-one prime rows. For integer \(n\), replace \(Q^2\) in the estimate by \(Q^3\); \(Q=H=o(X^{1/3})\) suffices for density one.
+
+Set \(h=B(p-1)-An\). Then \(p\) divides the nonzero integer \(2^h(-3)^A-1\) for \(h\ge0\), or \((-3)^A-2^{-h}\) for \(h<0\). For fixed \(A,h\), the number of possible \(p\asymp X\) is \(O((A+|h|)/\log X)\) by the logarithm of this integer's absolute value. The congruence \((p-1)B\equiv h\pmod A\), together with \(B\asymp A\), leaves \(O(\gcd(A,p-1))\) possible denominators; each gives at most one \(n\). If \(h\ne0\), this gcd divides \(\gcd(A,|h|)\). Summing it over \(A\le Q,1\le |h|\le H\) costs \(O(QH\log(2+\min(Q,H)))\): expand the gcd as the sum of \(\varphi(d)\) over common divisors. If \(h=0\) and \(n\) is prime, \(B\mid n\) and \(B<X\) force \(B=1\), costing \(O(Q^2/\log X)\). Otherwise \(O(A)\) denominators give \(O(Q^3/\log X)\).
+
+The exclusion is already modulo \(p\), so it applies to ordinary and exceptional square owners. It remains a restriction to a thin family of slopes: at each \(n\) the union has only \(O(Q^2+QH)\) integer candidates \(p\), and Dirichlet approximation for an arbitrary proportional prime would need \(QH\) of order \(X\).
