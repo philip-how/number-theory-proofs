@@ -21,3 +21,25 @@ D_k=2^{2+v_2(k)}\prod_{\substack{q\text{ odd prime}\\q-1\mid k}}q^{1+v_q(k)},\qu
 Then \(d\mid D\), \(M\mid 2^D-1\) and \(p^2\mid U:=|(-3)^{2^D-1}-1|\). This last finite prime set is independent of the multiplier \(A\). Take \(A=\operatorname{lcm}_{p^2\mid U}\operatorname{ord}_{p^2}(2)\) (or simply \(A=U!\)); since \(T\mid A\) at each candidate, all such rows have \(2^{n_{i,j}}\equiv1\pmod{p^2}\), impossible for a square owner \(p\ge5\). For odd gaps alone, instead prescribe \(C_i\equiv-1\bmod q\) at every prior odd prime marker (with \(C_i\equiv3\pmod4\)). Then at an odd later gap no odd \(q\mid d\) remains, and \(d\mid2\). Thus \(M\mid3\) and \(p^2\mid (-3)^3-1=-28\) contradict \(p\ge5\), so no multiplier is necessary. A single infinite family works eventually for each fixed bound on odd gaps by prescribing all odd \(h\le i\) at the \(i\)-th CRT step.
 
 Limit: this does not rule out different singleton owners on every one of the rows in every color. It also does not force any whole color free of all repeating owners.
+
+## The two signs can be mixed
+
+The separation also holds when every hit chooses its own sign in \(2^n\pm3\). The ratio of the targets at two hits is \(\pm1\), so the comparison uses \(T\mid2(n_{j+h}-n_j)\). This leaves the odd part condition and \(d\mid C_i^j(C_i^h-1)\) unchanged, and the two-part of \(T\) exceeds that in the earlier exponent by at most a factor of two. The order of 3 modulo \(p^2\) then divides \(2M\). Use \(U=3^{2(2^D-1)}-1\) instead, again choosing \(A\) divisible by the orders of all candidate primes. For odd gaps \(d\mid2\), \(M\mid3\), and \(3^6-1=8\cdot7\cdot13\) has no prime-square factor \(p\ge5\), so \(A=1\) still works.
+
+## Size bounds for the repeating-owner set in a fixed prime color
+
+Fix a prime \(C\), a positive integer \(A\), and \(H\ge1\). Allow the two actual square hits in a repeat to have independent signs of \(3\). At a repeat \(p\) across \(1\le h\le H\), set \(T=\operatorname{ord}_{p^2}(2)\), \(M=\operatorname{oddpart}(T/\gcd(T,A))\), \(d=\operatorname{ord}_M(2)\). Since their target ratio is \(\pm1\), \(T\mid2(n_{j+h}-n_j)\); hence \(d\mid C^j(C^h-1)\) and the order of \(3\) modulo \(p^2\) divides \(2M\). For every prime \(q\mid M\), its rank \(R=\operatorname{ord}_q(2)\) belongs to a finite union of geometric progressions \(R=e C^a\), with \(e\) dividing some \(C^h-1\) and \(a\ge0\). The radical of \(R\) belongs to a fixed alphabet, so \(\varphi(R)\gg_{C,H} R\).
+
+For \(1/2<\sigma\le3/4\), prove
+\[
+ \sum_{\operatorname{ord}_q(2)=R}q^{-\sigma}
+ \ll_{C,H}\frac{R^{1-2\sigma}}{\log(2R)}.
+\]
+Through \(R^{3/2}\), use \(q\equiv1\bmod R\), costing \(O(R^{(1-3\sigma)/2})\), absorbed uniformly. From \(R^{3/2}\) through \(R^2\), Brun–Titchmarsh gives \(O(Y/(R\log R))\) primes through any height \(Y\) in range, then partial summation. Beyond \(R^2\), the primes divide \(2^R-1\), so at most \(O(R/\log R)\), each weight at most \(R^{-2\sigma}\). This proves the claim. On summing the geometric ranks \(R=e C^a\) with \(\eta=\sigma-1/2\), the prime sum is \(O_{C,H}(1+\log(1/\eta))\). Let \(\mathcal M\) be the monoid on all these primes. Its Euler product satisfies \(\sum_{M\in\mathcal M}M^{-\sigma}\ll_{C,H}\eta^{-K}\) for finite \(K=K(C,H)\). Taking \(\eta=1/\log Y\) gives
+\[
+ |\mathcal M\cap[1,Y]|\ll_{C,H}Y^{1/2}(\log Y)^K,\qquad
+ \sum_{M\in\mathcal M,\,M>Y}M^{-1}\ll_{C,H}Y^{-1/2}(\log Y)^K.
+\]
+Also \(\varphi(M)\gg_{C,H}M\) uniformly, as the underlying prime set has convergent reciprocal sum.
+
+In a dyadic prime band \(P<p\le2P\), a base-2 Wieferich repeater has \(p\equiv1\bmod M\) and \(p^2\mid3^{2M}-1\). For \(M\le\sqrt P\) the marker \(3^{2M}-1\) costs \(O(M/\log P)\) primes per \(M\). For \(\sqrt P<M\le P^{3/4}\) Brun–Titchmarsh costs \(O(P/(M\log P))\). Larger \(M\) cost \(O(P/M)\), negligible by the tail estimate at \(P^{3/4}\). Thus the count through \(P\) is \(O_{C,H}(P^{3/4}(\log P)^{K-1})\), for every fixed prime color. A base-2 ordinary repeater outside the fixed prime factors of \(A\) has \(p\mid M\), so \(R=\operatorname{ord}_p(2)\) is itself in the geometric rank list. Sum the marker bound \(O(R/\log R)\) through \(R\le\sqrt P\), BT \(O(P/(R\log P))\) through \(P^{3/4}\), and trivial \(O(P/R)\) beyond. The result is the stronger \(O_{A,C,H}(\sqrt P/\log P)\) for ordinary repeaters.
