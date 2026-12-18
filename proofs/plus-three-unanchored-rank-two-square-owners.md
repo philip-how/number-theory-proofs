@@ -52,3 +52,28 @@ Let \(h_p\ge2\). Every tame relation \(u=2^a(-3)^b\equiv1\bmod p\) satisfies \(u
 Also \(d_p\gg(\log p)^2\) by the elementary height of the same nonzero relation, so \(\log_3 d_p\gg\log_4 p\). This proves the pointwise lower bound on the rank. The lifting implication for an actual owner follows by raising \(2^n\equiv-3\bmod p^2\) to \(p-1\).
 
 In particular the common-Wieferich bound needs no average over \(n\). It does not eliminate a prime whose actual subgroup order is large; nor can the ordinary one-owner transfer be reused at such a prime, since its period has no extra factor \(p\).
+
+
+## A short-residual alternative, without a small-order assumption
+
+There is a complementary restriction when \(n/(p-1)\) has a specified type of short rational approximation. Let \(p\ge P>X\), \(X\le n\le2X\), and suppose there are integers \(1\le a\le A\), \(b\), and \(|s|\le H\) with \(an=b(p-1)+s\). Actual tame incidence at \(2^n+3\) implies \(p\mid M_{a,s}\), where
+\[
+ M_{a,s}=\begin{cases}2^s-(-3)^a,&s\ge0,\\ 1-2^{-s}(-3)^a,&s<0.\end{cases}
+\]
+All these integers are nonzero and have log height \(O(a+|s|+1)\). Their product gives the unconditional row bound
+\[
+          O\left(\frac{A(H+1)(A+H+1)}{\log P}\right)
+\]
+for ordinary square owners in this class, since the ordinary lifted period gives at most one row per prime. For a common-Wieferich owner the square congruence forces \(p^2\mid M_{a,s}\) itself: raise \(2^n\equiv-3\bmod p^2\) to the power \(a\) and use \(2^{p-1}\equiv1\bmod p^2\). The checked radical estimate on the numerator gives the row bound
+\[
+  O\left(\frac{(1+XA/P) A(H+1)(A+H+1)}
+                {\log P\,\max(1,\log_3(A+H+10))}\right).
+\]
+Indeed each marker's repeated log mass is \(O((A+H+1)/\max(1,\log_3(A+H+10)))\). For a fixed \((p,a,s)\), the allowed rows solve a linear congruence modulo \(p-1\) and number at most \(1+O(XA/P)\). For instance these bounds apply with denominators \(a\) comparable to \(P/X\), and with \(p\) arbitrarily high as long as the displayed marking budget still gives a saving. The restriction is on the actual ratio \(n/(p-1)\); it is not implied by square ownership or by the previous order threshold.
+
+For an ordinary prime one also has the exact wild digit condition
+\[
+                (-3)^a\,2^{-s}\equiv 1+b p q_p(2)\pmod {p^2},
+                  \quad q_p(2)=(2^{p-1}-1)/p,
+\]
+interpreting negative powers as units. This is stricter than the short marker, but the row counts above do not use a frequency estimate for that digit.
