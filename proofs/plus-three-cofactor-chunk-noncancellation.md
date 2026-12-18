@@ -47,3 +47,27 @@ All the preceding exact formulas are elementary and apply to ordinary and Wiefer
 This section uses the [checked effective abc theorem](https://math.mit.edu/~drew/abc/#effectiveabc), unlike the preceding elementary results. It gives \(\log\operatorname{rad}(2^n+3)=(1-o(1))n\log2\), by applying it with summands \(2^n\) and 3. A square owner necessarily satisfies \(\log p\le\log((2^n+3)/\operatorname{rad}(2^n+3))=o(n)\), uniformly over owners. Therefore for fixed \(k,D\) and \(H=\exp(o(n))\), the nonlinear polynomial threshold \(B>1+C_{k,D}Hp^{2D}\) holds for **every** actual owner once \(n\) is large enough, not only for owners in a polynomial prime range.
 
 For a separate refinement, fix \(k,r\) and a nonconstant \(P\in\mathbb Z[T]\) of degree less than \(k\). Let \(\alpha\) be a root of \(2^rT^k+3\), and let \(G\) be the primitive integral minimal polynomial of \(P(\alpha)\). This value is irrational by the degree of \(\alpha\), and \(G\) is separable even if \(P\) identifies some conjugates. Its composition with \(P\) is divisible over \(\mathbb Q[T]\) by \(2^rT^k+3\). Clear the fixed denominators. Outside finitely many primes, the centered residue \(u\) of \(P(B)\bmod p^2\) then satisfies \(p^2\mid G(u)\ne0\). The [polynomial abc consequence via Belyi maps](https://dms.umontreal.ca/~andrew/PDF/polysq3.pdf) gives \(\operatorname{rad}(G(u))\gg_{G,\varepsilon}|u|^{\deg G-1-\varepsilon}\), while \(p^2\mid G(u)\) gives \(\operatorname{rad}(G(u))\le |G(u)|/p\). Therefore \(|u|\ge p^{1-o(1)}\) as \(p\to\infty\). For the high chunks in the first section, the actual linear combination with coefficient polynomial \(P\) is consequently at distance at least \(B p^{-1-o(1)}\) from \(B\mathbb Z\), where the rounding loss is bounded in terms of \(P\). For the low chunks use \(2^rP\) in place of \(P\). This improves the exponent \(2/k\) governing the centered residue for a **fixed** combination when \(k\ge3\); it says nothing comparable about the varying coefficient vectors supplied by Minkowski's theorem.
+
+## Affine-square separation in the actual cofactor
+
+There is a second restriction, independent of the radix chunk calculations. Let \(e=n\bmod2\), \(Z=2^{\lceil n/2\rceil}\), \(\kappa=3\cdot2^e\), and \(M=2^e(2^n+3)/p^2\); then \(Z^2+\kappa=p^2M\). For integers \(a,T\) and \(S>0\), put \(b=S(M-T^2)-aZ\). The exact identity is
+\[
+ (2SZ-a p^2)^2-(2SpT)^2=a^2p^4+4Sbp^2-4S^2\kappa .
+\]
+Equality of the two completed squares forces \(a p^2=2S(Z\mp pT)\), so \(a\ne0\) and \(v_p(S)=2+v_p(a)\). In particular equality is impossible when \(p^2\nmid S\). This valuation threshold is sharp: for \(S=p^2\), choose a centered \(h\equiv Z\bmod p\) and take \(T=(Z-h)/p,\ a=2h,\ b=\kappa-h^2\). This always gives an exact affine representation and cancellation, with \(|a|\le p\) and \(|b|=O(p^2)\).
+
+If \(p\nmid S\), \(|a|p^2\le SZ\), and \(4S^2\kappa\le p/2\), the gap \(h=|2SZ-a p^2-|2SpT||\) is positive and satisfies \(h^2\equiv-4S^2\kappa\bmod p\), hence \(h\ge\sqrt{p/2}\). The absolute difference of the completed squares is therefore \(\gg SZ\sqrt p\). If additionally \(|a|\le c_1\sqrt{SZ}\,p^{-7/4}\) and \(4S^2\kappa\le c_1 SZ\sqrt p\) for a sufficiently small absolute \(c_1\), the identity gives
+\[
+                    |M-T^2-aZ/S|\gg Z/(S p^{3/2}).
+\]
+
+For integer offsets \(S=1\) there is a stronger exact phase profile. Put \(u=Z/p-ap/2>0\) and \(d_a=\operatorname{dist}(u,\mathbb Z)\). Since \(M-aZ=u^2+\kappa/p^2-a^2p^2/4\), comparing the nearest two integer roots gives
+\[
+       \min_{T\in\mathbb Z}|M-aZ-T^2|
+          =(2Z/p)d_a+O(1+|a|p+a^2p^2).
+\]
+The two offset parities have \(d_{\rm even}+d_{\rm odd}=1/2\). Thus one whole parity stays \(\gg Z/p\) away from every square throughout \(|a|\le c_2\sqrt Z\,p^{-3/2}\) for a sufficiently small \(c_2\), once \(Z/p\to\infty\). Both parities stay \(\gg Z/(p(\log p)^{1+\eta})\) away in the correspondingly shorter range \(|a|\le c_2\sqrt Z/[p^{3/2}(\log p)^{(1+\eta)/2}]\), except at \(O(P/(\log P)^{1+\eta})\) candidate primes in \(p\asymp P\). In fact a prime violating the phase separation divides one of the positive integers \(h^2+4\kappa\) with \(|h|\ll P/(\log P)^{1+\eta}\); the logarithmic height of their product gives this bound (both possible \(\kappa\)'s are fixed). For ordinary \(p\ge X\) in a fixed linear band \(p\asymp X\), the lifted period \(p\,\operatorname{ord}_p(2)\) means each exceptional prime can own at most one row \(n\in[X,2X]\). So this two-parity conclusion applies to all such ordinary owners on a relative density-one set of prime exponent rows.
+
+For \(Z\gg p(a^2 p^4+\kappa)\), the rational \((2Z-a p^2)/(2p)\) is a principal continued-fraction convergent to \(\sqrt{M-aZ}\). Its reduced denominator is \(p\) for even \(a\), \(2p\) for odd \(a\), and the exact square identity gives a nonzero error \(O((a^2p^4+\kappa)/(p Z))\). Legendre's criterion applies, and the next partial quotient is \(\gg Z/[p(a^2p^4+\kappa)]-2\). The irrationality required here follows also from the first identity: if \(M-aZ=T^2\), either the completed squares cancel (impossible for \(S=1\)) or their positive gap is at least \(1\), forcing an absolute difference \(\gg Z\), whereas \(|a^2p^4-4\kappa|=o(Z)\) in this range.
+
+These affine and continued-fraction restrictions describe cofactors of actual owners. They do not eliminate generic owners.
