@@ -36,7 +36,7 @@ There is also a height bound independent of the exponent when both \(p\) **and**
 \[
         \log p\ \le\
        \exp(O_e(d+\log M))\,\exp(\exp(O(M\log(M+2))))
-                        (1+B_S+T_F),
+                        (1+B_S)(1+B_S+T_F),
 \]
 after increasing absolute constants, with \(B_S=\sum_{\ell\in S}\log\ell\) and \(T_F\) a bound on the coefficient log heights. No GRH or separate effective abc estimate is needed for this second assertion.
 
@@ -50,6 +50,6 @@ Varying over the corresponding homogeneous integer kernels leaves all block rati
 \[
                  P^e R=F(A\,\mathbf T^{\boldsymbol m})
 \]
-as Laurent polynomials, where \(P,R\) are the sums for the divisor and quotient. The anchor height of each summand is \(O(\exp(O_e(d))(1+B_S)L_0)\); more explicitly the sum over primes adds at most \(O((1+B_S)L_0)\) before the common exponential factor. Such polynomial factors can be absorbed into the displayed double-exponential bound, or kept separately. Here one can retain an extra factor \(1+B_S\) in the displayed height bound if tracking a moving set \(S\) without absorbing it into the constant.
+as Laurent polynomials, where \(P,R\) are the sums for the divisor and quotient. The anchor height of each summand is \(O(\exp(O_e(d))(1+B_S)L_0)\); more explicitly the sum over primes adds at most \(O((1+B_S)L_0)\) before the common exponential factor. This accounts for the displayed factor \(1+B_S\) even for moving support.
 
 If \(\boldsymbol m\ne0\), then \(F(A\mathbf T^{\boldsymbol m})\) is squarefree in the Laurent ring: a primitive lattice change yields \(F(A T_1^k)\), whose nonzero roots are simple in characteristic zero. Roots at zero contribute only Laurent units. Therefore \(P\) is a Laurent unit, a nonzero rational scalar times a monomial. At the original specialization that monomial is an \(S\)-unit, so \(p\notin S\) divides the numerator of the scalar. Its height is bounded by the sum of the anchor heights, plus \(O(\log u)\): clear denominators using valuations at each \(\ell\) and use the triangle inequality at infinity. If \(\boldsymbol m=0\), the height of \(a^n\) itself is bounded by the anchor, and \(p^e\mid F(a^n)\) gives the same type of bound using the height of a polynomial evaluation (any rational denominator is supported on \(S\)). This proves the claimed effective obstruction. None of these arguments says unrestricted cofactors admit a sparse representation.
