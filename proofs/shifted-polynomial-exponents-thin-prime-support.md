@@ -58,3 +58,20 @@ Its degree is \(\gg_{A,B} k^2\varphi(k)\). For example, a kernel relation betwee
 Omit the auxiliary primes dividing \(k\). Then \(F_k\) and their \(K_q\)-compositum are disjoint: the commutator of \(F_k\) has order supported on primes dividing \(k\), so the intersection is abelian; the maximal abelian subfield on the auxiliary side is cyclotomic at the selected \(q\)'s, while \(F_k\) is unramified at those primes. The same count therefore holds within the split primes of \(F_k\), with the main density multiplied by \(1/[F_k:\mathbb Q]\) and with the same uniform error for \(k\le (2Y)^\beta\). Omitting \(q\mid k\) raises the sieve bound by at most \(\prod_{q\mid k}(1-g(q))^{-1}\ll (k/\varphi(k))^{C_0}\) for a fixed \(C_0\).
 
 Weight the count for exact index \(k\) by \(O(k/Y)\) and sum over \(k\le(2Y)^\beta\). The main terms total \(O((\log Y)^{-1-\delta_P})\), since \(\sum_k (k/\varphi(k))^{C_0}/(k\varphi(k))\) converges. The errors total \(O(Y^{-1/2+2\beta}Z^{4+o(1)}(\log Y)^C)\), which is a power saving on taking \(a\) sufficiently small for the fixed \(\beta<1/4\). This proves part 3 by dyadic summation. It gives no uniform count of larger-index contacts or of polynomial roots inside each actual period.
+
+## A complementary larger-index range with a divisor near the square root
+
+The period sum can be extended beyond the \(1/4\) index exponent when the index has a moderately sized divisor, without any polynomial restriction. Fix \(0<b_0<b_1<1/3\). For a sufficiently small fixed \(\tau>0\) depending on \(b_1\), the sum of \(1/\operatorname{ord}_p(A)\) converges over primes with \(B\in\langle A\bmod p\rangle\),
+\[
+  p^{b_0}\le k=(p-1)/\operatorname{ord}_p(A)\le p^{b_1},
+ \qquad k^{1/2+\tau}\le a\le k^{1/2+2\tau}
+ \quad\text{for some }a\mid k .
+\]
+In particular this holds throughout that band for indices whose largest prime factor is at most \(k^\tau\), by multiplying prime factors until the lower threshold is reached. It is not a bound for all indices in the band.
+
+Indeed on \(p\asymp Y,\ k\asymp K\), assign a possible \(a\) from the indicated interval, enlarged by constant endpoint factors. Such \(p\) splits in \(F_a=\mathbb Q(\zeta_a,A^{1/a},B^{1/a})\), because \(a\mid k\). Summing the two-base splitting estimate over \(K^{1/2+\tau}\ll a\ll K^{1/2+2\tau}\) gives
+\[
+ O\!\left(\frac{Y}{K^{1+2\tau}\log Y}
+   +Y^{1/2}K^{1/2+2\tau}(\log Y)^C\right)
+\]
+candidates. Here \(\sum_{a\ge L}1/(a^2\varphi(a))\ll L^{-2}\), by the bounded mean of \(a/\varphi(a)\). Weight by \(O(K/Y)\). Both resulting terms are power-saving for \(Y^{b_0}\ll K\ll Y^{b_1}\) when \(b_1(3/2+2\tau)<1/2\); sum over dyadic \(K,Y\). This uses the split-prime method of the [high residual index estimates](plus-three-high-residual-index-exclusions.md), with the additional divisor condition allowing the errors to be summed with full period weights.
