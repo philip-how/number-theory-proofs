@@ -72,3 +72,20 @@ Choose a fixed large \(Z\) and a feasible class of \(c\) modulo \(\prod_{\ell\le
 within the assignment class. Since \(w_j\) is coprime to \(d_j\), this is the proportion for \(c+b_j\) itself. For fixed sufficiently large \(Z\), a union bound over \(j\) leaves a positive proportion valid for all the shifts. Subtract the exceptional lifts to \(e_i+1\) as before; the total cost relative to \(X/Q\) is \(O(\sum_i K_i/N_i)+o(1)\).
 
 Finally the first moment is the product over the bands of the previous lower moment factors, with a single initial factor \(X\). For each band separately, eliminate shifts with \(m_i(c)\ge T_i=\lceil(1+\delta)K_i\rceil\) by the higher moment in **that** band and the original moment in all other bands. A common sufficiently small \(\delta>0\) leaves the upper-count CRT moduli below \(X\). Each exceptional upper moment gains \(X^{-\delta\lambda_i(e_i-1/e_i)+o(1)}\) against the lower moment, and there are finitely many bands. The remaining multiplicity is \(X^{o(1)}\), proving the count. All translates in this result move with \(X\); no fixed translate is certified to recur.
+
+
+## A tradeoff that allows more witnesses
+
+Fix a depth \(e\ge2\) and nonnegative \(\alpha,\beta\), not both zero, with \(e\alpha+(e+1)\beta\le3/4\). At least
+\[
+ X^{\,1-e\alpha-(e-1/e)\beta-o(1)}
+\]
+squarefree shifts in \([X,2X]\) have
+\[
+ (\alpha+\beta)\frac{\log X}{\log\log X}-O(1)
+\]
+distinct exact-depth-\(e\) late witnesses. The first \(\lfloor\alpha\log X/\log\log X\rfloor\) witnesses lie at prime size \(\asymp\log X\); the others use the earlier larger band. For \(e=2\) this permits \(3/8\) instead of \(1/4\) in the witness coefficient, with a smaller lower bound \(X^{1/4-o(1)}\) for the number of shifts.
+
+For the smaller band take distinct primes in \([A\log X,(3/2)A\log X]\) with \(A\) sufficiently large in terms of \(\alpha\); the prime number theorem supplies enough. Prescribe one distinct row per prime in the common late interval \([0.8 A\log X,0.9 A\log X]\). Impose this **single** CRT assignment on every counted shift. Its modulus has size \(X^{e\alpha+o(1)}\), and its cost in the lower count is exactly this power of \(X\). The larger-band assignments of the first proof still range over all distinct choices and cost \(X^{(e-1/e)\beta+o(1)}\) after the same multiplicity control. The total lower-count modulus is \(X^{e\alpha+(e+1)\beta+o(1)}\), so the same squarefree asymptotic and subtraction of deeper lifts apply. The upper-count modulus also includes the fixed assignment, and the higher moment in the larger band still gains a power of \(X\). For \(\beta=0\) no moment bound is needed.
+
+This tradeoff also works for the simultaneous shifts above. For each prescribed prime in the smaller band, reserve a disjoint row block of length \(|B|^2+2\) instead of a single row. There is a nonforbidden row in it: if all factorial residues in the block belonged to the finite set \(\{b_j-b_i\bmod p\}\), their consecutive ratios, which are distinct labels \(n+1\), would lie in a quotient set of size at most \(|B|^2\). The common late interval has room for these blocks. Use distinct prime and row bands across the finitely many types. Replace the combined modulus-cost condition by \(\sum_i(e_i\alpha_i+(e_i+1)\beta_i)\le3/4\) and the count exponent loss by \(\sum_i(e_i\alpha_i+(e_i-1/e_i)\beta_i)\).
