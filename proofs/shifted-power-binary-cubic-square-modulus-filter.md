@@ -6,7 +6,7 @@ Fix \(c=3\) or \(-3\) and one residue of \(n\bmod3\). There is a positive consta
 \[
                     p\ll 2^{n/(5+\delta_2)}(n+1)^{6/(5+\delta_2)} .
 \]
-The family contains \(\gg Y^{2/3}/(\log Y)^C\) distinct primes in suitable fixed-proportional ranges \(p\asymp Y\), with \(C\) fixed. This is an arithmetic filter on a known prime-value family, not a distribution hypothesis for Fermat quotients. Its input beyond elementary estimates is the binary cubic prime theorem of Heath-Brown–Moroz and the classical upper-bound sieve.
+The family contains \(\gg Y^{2/3}/(\log Y)^C\) distinct primes in suitable fixed-proportional ranges \(p\asymp Y\), with \(C\) fixed. This is an arithmetic filter on a known prime-value family, not a distribution hypothesis for Fermat quotients. Its input beyond elementary estimates is the binary cubic prime theorem of Heath-Brown–Moroz and the classical upper-bound sieve. This is an abc-free structural bound; it does not improve the [checked effective abc asymptotic](effective-abc-high-square-witnesses.md) for unrestricted owners at sufficiently large exponents.
 
 ## 1. Two moduli in the exact lift
 
