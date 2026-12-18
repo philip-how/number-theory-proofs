@@ -82,7 +82,7 @@ For a moving interval of logarithmic width \(o(\log X)\), take any subsequence a
 
 ## A positive proportion of integer rows clear this quadratic condition at every height
 
-For \(c=3\), there is a fixed progression of exponents on which a positive proportion of integer rows avoid **every** ordinary square owner satisfying \(F(\alpha_p)=0\bmod p\), with no restriction on \(p\). More generally this holds for any fixed nonzero \(c\) having a nonnegative anchor \(n_0\) for which \(2^{n_0}+c\) has no odd square factor and the rational number \(v=-c/2^{n_0}\) is not \(\pm1\). For \(c=3\), use \(n_0=0\), since \(2^0+3=4\). This result is about one fixed quadratic \(F\); we do not assert joint clearance for an arbitrary finite family.
+For **every fixed nonzero integer shift \(c\)**, a positive lower proportion of integer exponents avoid **every** ordinary square owner satisfying \(F(\alpha_p)=0\bmod p\), with no restriction on \(p\). No known squarefree anchor is needed. This is about one fixed quadratic \(F\); we do not assert joint clearance for an arbitrary finite family.
 
 First fix **any** progression \(n\equiv b\bmod M\), with \(N=X/M+O(1)\) rows in \((X,2X]\). There is a constant \(\eta_F>0\) independent of \(M,b\) such that at least \((\eta_F+o_{F,M}(1))N\) of these rows have no prime factor \(p>2X\) in \(F(n)\). Here is the uniformity argument, which matters because the progression is chosen later.
 
@@ -99,13 +99,14 @@ The total log weight of the pairs \(p>2X,\ p\mid F(n)\) on this progression is a
 \]
 In particular at least a fixed \(\eta_F\) proportion of the progression has no such prime. Quadratic friability itself has earlier precedents, including [Dartyge, Martin and Tenenbaum](https://personal.math.ubc.ca/~gerg/papers/downloads/PVFLPF.pdf) and the stronger special \(n^2+1\) result of [Harman](https://doi.org/10.1007/s00605-007-0509-3). The feature used here is the positive fraction uniform in the subsequently chosen fixed progression, for the square-screen application.
 
-Now choose \(B\) sufficiently large and fix \(M\) divisible by the periods of 2 modulo \(p^2\) for all odd primes \(p\le B\), and with no prime factors above \(B\). This is possible because each such order divides \(p(p-1)\). Use the progression \(n\equiv n_0\bmod M\). Every odd square through \(B\) is excluded by the anchor. For \(p>B\), ordinary and supporting, the possible progression indices \(j=(n-n_0)/M\) form one class modulo
+For the low prime squares no anchor is needed. A supporting ordinary prime \(p\) occupies just one exponent class modulo \(p d_p\), \(d_p=\operatorname{ord}_p(2)\). We have the uniform mass bound
 \[
-    pD_p,\qquad D_p=\operatorname{ord}_p(2)/\gcd(M,\operatorname{ord}_p(2)).
+                  \sum_{p\ge3}\frac{1}{p d_p}<0.89.
 \]
-If the class exists, \(\operatorname{ord}_p(v)\mid D_p\). Because \(v\) is rational and not \(\pm1\), its order is \(\gg_v\log p\), by the size of the nonzero numerator of \(v^{\operatorname{ord}_p(v)}-1\). Thus the number of rows hit by any ordinary \(B<p\le2X\) is
+Indeed \(d_p\ge\lceil\log_2(p+1)\rceil\), with \(\log_2\) in this formula denoting base two. Using this bound the ten odd primes through 31 contribute less than \(0.36725\). From \(\vartheta(x)=\sum_{p\le x}\log p\le2x\), partial summation bounds the remainder by \(\log 2\,[2/\log31+2/(\log31)^2]<0.52126\). The elementary Chebyshev bound used here follows by induction from the central binomial coefficients: the primes between \(\lceil N/2\rceil\) and \(N\) larger than the former divide \(\binom{N}{\lfloor N/2\rfloor}\).
+
+Now choose a large fixed cutoff \(B\) and take the common period of the ordinary square tests through \(B\). At least \(0.11\) of its classes survive, by the union bound. By the uniform progression result above, at least \((0.11\eta_F+o(1))X\) rows both survive these tests and have no \(p>2X\) factor of \(F(n)\). All remaining ordinary square owners \(B<p\le2X\), without conditioning on \(F\), cost at most
 \[
-       \ll N\sum_{p>B}\frac{1}{p\operatorname{ord}_p(v)}
-                 +O(\pi(2X)) ,
+           X\sum_{p>B}\frac1{p d_p}+O(\pi(2X))
 \]
-where the convergent tail tends to zero as \(B\) grows and the endpoint cost is \(o(N)\) for this fixed progression. Pick \(B\) so the first term is less than \(\eta_F N/2\) in the limit. On the remaining positive proportion, the absence of \(p>2X\mid F(n)\) excludes all high ordinary owners in the quadratic phase condition. This yields the all-height statement, without addressing unrestricted ordinary phases or common-Wieferich squares.
+rows. Choose \(B\) so the convergent tail costs less than half the preceding main term. The positive proportion remaining avoids every ordinary square owner whose wild phase satisfies this fixed irreducible quadratic. The prime-row band result and the integer-row all-height result both leave unrestricted ordinary phases and common-Wieferich squares open.
