@@ -79,3 +79,13 @@ uniformly for any allowed bound \(\log(2+|A|)\le\eta(P)\log P\) with \(\eta(P)\t
  \operatorname{ord}_p(-3/2^A)=(p-1)/6,
 \]
 with a reduced prime multiplier whenever \(3\mid M\). For subpower \(B\) the same exact constant applies, uniformly over the subpower offset range, in the specified mod-72 subfamily. No estimate on the least prime parameter in this moving congruence class is implied.
+
+
+## The companion sign
+
+For \(2^{A+Mu}-3\), there is a simpler subfamily: impose \(p\equiv23\bmod24\), of density \(1/8\). This makes both 2 and \(3/2^A\) squares modulo \(p\), gives \(v_2(p-1)=1\), and removes 3 from \(p-1\). No cubic Kummer condition is needed for the initial sieve. After excluding \(p\equiv1\bmod\ell\) for \(5\le\ell\le B\), delete the remaining large index primes for base 2 by the same three ranges. This gives the uniform tame-support lower bound for every \(A\); when \(\log(2+|A|)=o(\log P)\), delete the large index primes for \(3/2^A\) as well. Both orders are then \((p-1)/2\), coprime to any \(B\)-smooth \(M\), so the multiplier class is reduced without an extra assumption on \(M\). For subpower \(B\to\infty\), the asymptotic for this specified subclass is
+\[
+    \frac{C_2e^{-\gamma_{\rm E}}}{2}\,
+        \frac{P}{\log P\log B},
+\]
+since the same Euler product is multiplied by the base density \(1/8\) instead of \(1/108\). Like its \(+3\) counterpart, this only concerns first-level support.
