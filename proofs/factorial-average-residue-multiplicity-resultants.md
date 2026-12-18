@@ -67,3 +67,15 @@ With \(T=(4N)^{1/3}\), the pointwise bound becomes
                     m\le \frac{3}{2\cdot4^{1/3}}N^{2/3}+O(N^{1/3}+1).
 \]
 This is a genuine square-level saving in the spacing constant, but the exponent \(2/3\) here is unchanged.
+
+
+## Endpoint charge for stationary Wilson reflection
+
+For \(c\in\{-1,1\}\), \(p>n\), and \(s=p-1-n\), let \(\epsilon=c(-1)^s\), \(H_s=\sum_{j=1}^s1/j\bmod p\), and \(W_p=((p-1)!+1)/p\bmod p\). The exact condition for \(p^2\mid n!+c\) is
+\[
+\epsilon s!\equiv1\pmod p,\qquad
+W_p\equiv H_s-(\epsilon s!-1)/p\pmod p.
+\]
+It follows by expanding the complementary factors \(p-j\) modulo \(p^2\). So a genuine owner with \(W_p=H_s\) also gives \(p^2\mid s!-\epsilon\), whereas a nonstationary owner gives exactly valuation one in the reflected factorial.
+
+Fix the parity of \(n\) and a constant \(C>0\). Count owner incidences with \(n\le X\) and \(0<p-n\le C\sqrt n\). If \(S\) is the number of stationary incidences (\(W_p=H_s\)) and \(T\) the nonstationary ones, then \(T+2S\le(C^2/8+o(1))X\). The indices \(s=0,1\) contribute \(O(X/\log X)\). For \(2\le s\le X^{1/2-\eta}\), the total charge is \(O(X^{1-2\eta})\) by the logarithmic size of \(s!-\epsilon\) and \(p>s\). At larger \(s\), \(\log p\ge(1-2\eta)\log X-O_C(1)\). The sum of \(\log|s!-\epsilon|\) over \(s\le C\sqrt X\) in the fixed parity is \((C^2/8+o(1))X\log X\), by Stirling's estimate and summation. Divide by the lower bound for \(\log p\) and let \(\eta\) tend to zero. Thus for \(C<2\sqrt2\) a positive proportion of either parity is free of stationary owners in the interval. The same argument cannot charge a generic square owner twice, so this does not extend the corresponding cutoff for all owners.
