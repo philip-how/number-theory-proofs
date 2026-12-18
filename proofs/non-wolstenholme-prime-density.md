@@ -2,7 +2,7 @@
 
 *AI-assisted proof note. This is a separate Bernoulli-number result, not a solution of the fixed-shift questions in Erdős #1102.*
 
-The primes \(p>5\) for which \(p\) does **not** divide the numerator of \(B_{p-3}\) have lower relative natural density at least **25.002%**, and lower relative prime-harmonic density greater than **35.79%**. We use [Bachmann's Wolstenholme matrix](https://arxiv.org/html/2612.09531v1), extending the rank estimates at primes below its original pole-free range and proving extra divisibility in both prime types. No \(abc\) or Riemann hypothesis is used.
+The primes \(p>5\) for which \(p\) does **not** divide the numerator of \(B_{p-3}\) have lower relative natural density greater than **25.325%**, and lower relative prime-harmonic density greater than **35.79%**. We use [Bachmann's Wolstenholme matrix](https://arxiv.org/html/2612.09531v1), extending the rank estimates at primes below its original pole-free range and proving extra divisibility in both prime types. No \(abc\) or Riemann hypothesis is used.
 
 ## Matrix, scaling, and nonvanishing
 
@@ -143,6 +143,46 @@ The [exact rational certificate](../code/non-wolstenholme-density-two-anchor-che
 \end{array}
 \]
 Each cell has width \(10^{-5}\). It integrates the piecewise linear functions exactly at the cell midpoint with a specified rational \((\lambda,\theta)\). For fixed coefficients the entire first-alternative right-hand side is \(7\)-Lipschitz in \(s\) on these intervals: \(\max_t t|v'(t)|=23/17\), the dilation changes the positive-part integral in \(L^1\) by at most \(\lambda(23/17)|\Delta s|\), and the running maximum changes by at most \(\lambda(23/17)|\Delta s|/0.08\) in sup norm. Use \(\lambda\le1.1,\alpha\le1/4\) and the explicit last term \(A\lambda s\). The certificate adds \(7/(2\cdot10^5)\) to every midpoint result; all are still strictly negative. The no-second-anchor alternative is integrated directly and is strictly negative in both steps. This proves the stated lower natural density.
+
+
+### Iterating forced intervals: a natural density above 25.325%
+
+A failed second-anchor test at **all** points of a compact interval gives more than a single disjunction: it forces that interval to have \(\rho=1\) almost everywhere. Indeed if Wolstenholme primes on that scaled interval occurred along infinitely many of the chosen cutoffs, a further subsequence would have location tending to some \(s\) in the compact interval. The same weak limit then obeys the anchor inequality at \(s\), contradicting the test there. Thus eventually there is no Wolstenholme prime anywhere in that compact scaled interval, and the prime number theorem gives the asserted saturation. This lets us use each newly forced interval to test the next enlargement without changing the weak limit.
+
+Use the already proved \(\alpha=0.25002\) and suppose \(\delta\le d=0.25325\). If \(I=[a,b]\) has been forced, let \(\rho_0=\rho-1_I\). Its cumulative function is at least
+\[
+ G(t)=\max_{0\le u\le t}\bigl(\alpha u-|I\cap[0,u]|\bigr).
+\]
+This uses the cumulative lower bound for \(\rho\), then monotonicity of the cumulative function for the nonnegative \(\rho_0\). The derivative of \(G\) is \(\alpha\) before \(a\) and after \(a+(b-a)/\alpha\), and is zero between; for no forced interval take \(G(t)=\alpha t\). Write \(V(t)=v(t)+\lambda v(t/s)\) with \(\lambda\ge0\), or just \(v(t)\) if no second anchor is tested. The anchor inequalities and every \(\theta\ge0\) imply
+\[
+ 0\le d\theta+\int_0^1(V-\theta)_+
+           -\int_I(\theta-V)_+
+           -\int_0^1(\theta-\max_{0\le u\le t}V(u))_+\,dG(t)
+           -A(1+\lambda s).
+\]
+Here the second penalty is exact on \(I\), and the remaining nonincreasing penalty is integrated against the lower cumulative bound of \(\rho_0\), not of \(\rho\). The formula is also valid without \(I\).
+
+The [exact saturation certificate](../code/non-wolstenholme-natural-saturation-check.js) forces the following nested intervals; the endpoints in the table are divided by \(200000\). At each step only the part added to the preceding interval is tested against a possible second anchor, including its endpoints.
+\[
+\begin{array}{c|rr}
+ &\text{left}&\text{right}\\\hline
+ 1&20650&21400\\
+ 2&19800&21800\\
+ 3&18950&22050\\
+ 4&18150&22400\\
+ 5&17500&22550\\
+ 6&16900&22600\\
+ 7&16300&22650\\
+ 8&15650&22700\\
+ 9&14850&22700\\
+ 10&13800&22700
+\end{array}
+\]
+The certificate uses exact piecewise-linear integrals on midpoint cells of width \(1/200000\). Holding the two rational test parameters fixed on a cell, the displayed right-hand side is \(10\)-Lipschitz in \(s\) on the tested range. Indeed here \(s\ge0.06\), \(\lambda\le1.1\), and \(t|v'(t)|\le23/17\). The first two integral terms each change by at most \(\lambda(23/17)|\Delta s|\) in \(L^1\); the cumulative penalty changes by at most \(\alpha\lambda(23/17)|\Delta s|/0.06\). Add \(A\lambda|\Delta s|\) to get the asserted bound. The certificate includes the allowance \(10/(2\cdot200000)\), and all tested right-hand sides remain negative. Finally, with \(\lambda=0,\theta=0.692961\), the same exact bound on the tenth forced interval is
+\[
+                         -185268242906269/2463300000000000000<0,
+\]
+contradicting even the original anchor. Hence \(\delta>0.25325\). This argument uses no additional assumption on the set of Wolstenholme primes.
 
 ### Logarithmic density by a positive Fourier correction
 
