@@ -55,3 +55,11 @@ For common-Wieferich primes, on prime exponents \(n\in[X,2X]\) one can allow the
          =o(1),
 \]
 using \(d/\varphi(d)\ll_\ell1\) and Cesàro summation. This covers unit phases, which are not subject to the order-drop argument.
+
+The last prime-power order conclusion in fact holds at **first power**, irrespective of ordinariness: replace the class for the square hit by the actual tame class and use \(p\mid G_d\). For any fixed \(0<\delta<1/2\) the order bound can be increased to
+\[
+ d\le X\exp\!\left[-\log X\,
+             \exp\left(-(\log_2X/\log_3X)^{1/2-\delta}\right)\right]
+                      =X^{1-o(1)}.
+\]
+In the previous loss bound replace the final \(\log X\) in the denominator of each summand by \(\log(X/d)\), keeping the exact Brun–Titchmarsh denominator. Orders below \(\sqrt X\) still cost \(o(1)\). Above \(\sqrt X\), \(f(d)\ll f(X)\), while on the equally spaced \(\log d=j\log\ell\) the sum of \(1/\log(X/d)\) is \(O_\ell(1+\log(\log X/u))\), where \(u\) is the lower bound on \(\log(X/d)\) displayed in the exponent. The product is \(O((\log_3X/\log_2X)^\delta)=o(1)\). Nonunit classes remain impossible for the prime rows in \([X,2X]\). One can also multiply \(d\) by a member of a fixed finite set of integers without changing the argument.
