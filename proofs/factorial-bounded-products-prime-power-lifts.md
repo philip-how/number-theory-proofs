@@ -6,7 +6,7 @@ For all sufficiently large odd primes \(p\), every unit modulo \(p^2\) is a prod
 \[
                              p/2+O(p^{11/12}).
 \]
-With **22 factorials** the representation can be chosen to hit the prescribed class modulo \(p^2\) while avoiding any specified one of its lifts modulo \(p^3\). In particular, for every fixed nonzero integer \(c\), infinitely many distinct positive products \(F\) of 22 factorials have a prime \(p\) at which \(v_p(F+c)=2\). This includes all positive shifts but only for this larger multiplicative family.
+With **22 factorials** the representation can be chosen to hit the prescribed class modulo \(p^2\) while avoiding any specified one of its lifts modulo \(p^3\), and for this exact-depth statement the argument bound improves to \(p/2+O(p^{6/7})\). In particular, for every fixed nonzero integer \(c\), infinitely many distinct positive products \(F\) of 22 factorials have a prime \(p\) at which \(v_p(F+c)=2\). This includes all positive shifts but only for this larger multiplicative family.
 
 There is also an elementary signed form at every fixed depth: for each fixed \(e\ge2\) and sufficiently large \(p\), every unit modulo \(p^e\) is a quotient of two products of \(O_e(1)\) factorials with arguments below \(p\). The two mechanisms are different.
 
@@ -46,10 +46,11 @@ Let \(S\) be the Wilson-pair values modulo \(p^3\) from the same interval, and u
 \[
  D=|U_2\setminus U|
      \ll \frac{p^2 M^4 N^{13/4}}{N^8}
-     \ll p^{5/2}N^{-7/4}
-     =O(p^{43/48})=o(p).
+     \ll p^{5/2}N^{-7/4}.
 \]
 Indeed each missing lower class contributes the square of the principal \(W^4/(2p)\) to the variance, and the nonprincipal eighth moment is bounded by the fourth moment times the fourth power of the uniform maximum. Include the bounded pure sign term in the error.
+
+For this section take \(N=\lceil C p^{6/7}\rceil\), not \(C p^{11/12}\). The same smooth Fourier and fourth-energy estimates apply. They give \(D\ll C^{-7/4}p\), so by taking the absolute constant \(C\) sufficiently large we can require \(18D<2p\) and \(|U|>p\). The seven-pair coverage result is not needed for this section.
 
 Fix any lower target \(r\in U_2\). Suppose \(9S=4S+4S+S\) has only one lift \(g\) over \(r\) (it has at least one because \(U\) has more than half the lower group). Choose a representative \(a(x)\in4S\) for every \(x\in U\). For \(s,t\in S\) and \(d=\pi(s-t)\), compare the two representations with \(y=r-\pi(s)-x\):
 \[
@@ -57,7 +58,7 @@ Fix any lower target \(r\in U_2\). Suppose \(9S=4S+4S+S\) has only one lift \(g\
 \]
 These apply except at at most \(3D\) values of \(x\) (one missing-set translate for each of \(x,y,x+d\)). Thus \(a(x+d)-a(x)=s-t\) on this common domain. In particular the lift difference depends only on \(d\), since any two pairs with the same difference can be compared away from their at most \(6D\) exclusions.
 
-The differences from consecutive indices contain the coordinates \((1,1/n)\) for all \(n,n-1\in I\), by the Wilson-pair formula. Three terms from the reciprocal interval \(\{1/n:n,n-1\in I\}\) cover \(\mathbb F_p\): the Fourier main term is \((N-1)^3/p\), and the error is \(O(N\sqrt p\log p)\) by completion of the reciprocal sum and Parseval. Consequently every principal lower digit \((0,z)\) is a sum of four of the available consecutive differences (fix one, then choose the other three). Along any such four-step path, summing the partial translation identities gives \(a(x+d)-a(x)=b_d\), with at most \(12D\) excluded starting points. Two paths can be compared on a common domain; hence \(b_d\) is independent of the path. Comparing the paths for \(d,e,d+e\), with the second starting point translated by \(d\), gives \(b_{d+e}=b_d+b_e\) because \(36D<2p\).
+The differences from consecutive indices contain the coordinates \((1,1/n)\) for all \(n,n-1\in I\), by the Wilson-pair formula. Two terms from the reciprocal interval \(\{1/n:n,n-1\in I\}\) cover \(\mathbb F_p\). For \(z\ne0\) the equation \(1/x+1/y=z\) is \((zx-1)(zy-1)=1\); completion on the two affine images of the interval gives \((N-1)^2/p+O(\sqrt p\log^2p)>0\). For zero, take \(y=p-x\) in the common central part of the interval and its reflection. Consequently every principal lower digit \((0,z)\) is a sum of two of the available consecutive differences. Along any such two-step path, summing the partial translation identities gives \(a(x+d)-a(x)=b_d\), with at most \(6D\) excluded starting points. Two paths can be compared on a common domain; hence \(b_d\) is independent of the path. Comparing the paths for \(d,e,d+e\), with the second starting point translated by \(d\), gives \(b_{d+e}=b_d+b_e\) because \(18D<2p\).
 
 We have obtained an additive section \(\{0\}\times\mathbb F_p\to U_3\) of reduction, impossible: every lift of a nonzero principal lower digit has order \(p^2\), outside the sign coordinate. Hence **every** lower target has two distinct third digits already in nine Wilson pairs. Adding the same four tame factors gives two products of 22 factorials with matching reduction modulo \(p^2\). For any sufficiently large \(p\nmid c\), use the lower class \(-c\) and discard the specified lift \(-c\bmod p^3\). The resulting products cannot form a finite set: each resulting nonzero \(F+c\) has only finitely many prime divisors.
 
