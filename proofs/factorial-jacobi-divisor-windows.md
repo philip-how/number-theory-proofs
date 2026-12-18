@@ -1,6 +1,6 @@
 # Jacobi-sum windows for prime divisors of shifted factorials
 
-*AI-assisted proof note. This is an unconditional restriction on actual prime divisors, stronger within its windows than excluding prime squares. It is not a squarefreeness theorem.*
+*AI-assisted proof note. This is an unconditional restriction on actual prime divisors, stronger within its windows than excluding prime squares. It is not a squarefreeness theorem. The [earlier interior-band proof](factorial-interior-jacobi-tubes.md) and its [polynomial-shift variant](factorial-polynomial-width-jacobi-anchors.md) already give power savings in much wider windows of all six centers, and without restricting the sixths to one class modulo 12. The complementary point here is a per-offset norm-equation count in short windows: outside the specified degenerate offsets this can improve the earlier square-root-scale count. The identity in Part 2 determines the unit sign before taking the square root.*
 
 Fix a nonzero integer \(c\). Write \(p=jm+1\) for each indicated family. The table gives constants \(u_+,u_-\) such that, for every sufficiently small fixed \(\epsilon>0\), there are only \(O_{c,\epsilon}(X^{1-\eta})\) exceptional \(n\le X\), with some \(\eta>0\), for which \(p\mid n!+c\) at either
 \[
