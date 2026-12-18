@@ -99,3 +99,23 @@ There is an explicit criterion for nondegeneracy. Regard the weights as a functi
 Only odd characters trivial on \(F\) can matter. For odd \(\chi\) the first factor is \(-q L(0,\bar\chi)\), from Hurwitz's value formula. For odd primitive characters this is nonzero by the [Dirichlet functional equation](https://dlmf.nist.gov/25.15) and nonvanishing at 1. For a character induced from conductor \(q_0\), it vanishes precisely if one of the omitted Euler factors at primes \(\ell\mid q,\ell\nmid q_0\) vanishes, that is, if the inducing character takes value 1 at such an \(\ell\). This is a criterion for the marker, not an assertion that the remaining rational identities give genuine hits.
 
 In particular, for prime \(q\) the only degenerate weight vectors on \(U/F\) satisfy \(w_O=w_{-O}\). This is the centered, orbit-invariant form of the prime-modulus residue-matrix kernel (compare [Bueno et al., §3](https://doi.org/10.2140/involve.2016.9.265)). If \(-1\notin F\), take just one orbit from each complementary pair. Then every nonzero fixed weight list on those representatives gives an actual exclusion. In the split case this means, for example, that factorials at distinct fractions on the lower half of a prime-denominator grid have no bounded-exponent multiplicative relation with any fixed rational target, uniformly across their independent nearby offsets, outside the stated exceptional primes. It does not give multiplicative independence for all weights at one fixed prime.
+
+
+## 7. Exact second digit and simultaneous Wilson–Wieferich obstructions
+
+Fix \(x=j/q\) with \(0<j<q\), and let \(v\in\{1,\ldots,p-1\}\) be its residue modulo \(p\), so \(v=(tp+j)/q\) and \(t\equiv-jp^{-1}\pmod q\). Put \(m=v-1\), \(n=m+h\), and let \(R_h\) be the signed-direction short transfer from \(m!\) to \(n!\) with \(m\) replaced by \(x-1\): it is \(\prod_{k=1}^h(x-1+k)\) for \(h>0\), 1 for \(h=0\), and the reciprocal of \(\prod_{k=h+1}^{0}(x-1+k)\) for \(h<0\). Put \(W_p=((p-1)!+1)/p\) and \(H_n=\sum_{j\le n}1/j\). For offsets in the displayed corridors and large enough \(p\), the transfer factors are units and
+\[
+ \Gamma_p(x)^q
+ \equiv
+ \left((-1)^v\frac{n!}{R_h}\right)^q
+                    \{1-pt(H_n-W_p)\}\pmod{p^2}.
+\]
+To derive it, the product of all units in one block of length \(p\) beyond \(v\) gives
+\(\Gamma_p(v+p z)=\Gamma_p(v)\{1+p z(H_m-W_p)\}\bmod p^2\) first for nonnegative integral \(z\) and then for \(z\in\mathbb Z_p\) by continuity. In the integer block, pair off the multiples of \(p\), expand the unit factors to first order, and use \(H_{p-1}=0\bmod p\); the sign from Morita's definition cancels the sign of the Wilson block. Take \(z=-t/q\). The short transfer contributes the remaining \(-(pt/q)(H_n-H_m)\) in the first-order coefficient, since each factor equals its frozen rational value plus \(pt/q\). Raising to the power \(q\) proves the formula. It was checked by exact split Jacobi products modulo \(p^{j+2}\) in a further 1,655 cases with both positive and negative offsets. For a product of anchors with weights, the first-order term is the weighted sum of \(t(H_n-W_p)\); if \(\sum w_j t_j=0\), the Wilson quotient drops out. This identity alone supplies no equidistribution for the remaining digit.
+
+There is a concrete obstruction even without the trace sieve. For an exactly complementary pair \(n,p-1-n\), if both factorials are congruent to a unit sign \(\pm1\) modulo \(p^2\), the product has the Wilson sign modulo \(p\), and reflection modulo \(p^2\) forces \(H_n=W_p\bmod p\). In particular, if unit square contacts occur at all three reflected pairs with lower indices
+\[
+             (p-1)/2,\quad\lfloor p/3\rfloor,\quad\lfloor p/6\rfloor
+\]
+(the midpoint is counted just once), then \(p\) is simultaneously Wilson and Wieferich to bases 2 and 3. Indeed [Lehmer's congruences](https://doi.org/10.2307/1968791) give the respective harmonic residues
+\(-2q_p(2)\), \(-3q_p(3)/2\), and \(-2q_p(2)-3q_p(3)/2\). Equality of all three forces both Fermat quotients and then the Wilson quotient to vanish. This constrains a specific shared pattern, not a single square owner or the distribution of the Wilson quotient.
