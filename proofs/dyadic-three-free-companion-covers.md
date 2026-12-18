@@ -121,3 +121,20 @@ The sum above \(B\), multiplied by the fixed \(M\)-dependent constant, decays fa
 ## Scope and cross-check notes
 
 Earlier pass 274 gave a calibrated cover for \(p=1+n2^a\) in fixed small-modulus progressions and an analytic cutoff for sparse geometric companions. Its explicit covers involve 3 and require the additional multiplier to be coprime to the covering modulus. The present 3-free cover and the exact two-cylinder progression remove that obstruction for the displayed 3-powers. No finite class controlling all pairs \((a,b)\) was found; an exhaustive scan of the 16-prime cover's \(b\bmod15{,}384{,}600\) found the one certified positive-exponent class \(b=1\) from that cover alone, not a theorem excluding other covers. Arbitrary ordinary primes above the lifted-period windows and generic common-Wieferich primes remain open.
+
+
+## Nested refinements with vanishing ordinary loss
+
+The preceding fixed reduced class admits nested refinements that keep both companion cylinders and have ordinary-window survival tending to one, with a slight loss in the high cutoff. Fix \(0<\rho<\tau<1\), put \(B=(\log X)^\rho\), and let \(G(X)=\exp((\log X)^\tau)\). One can choose compatible refinements modulo
+\[
+             M_B=\operatorname{lcm}\bigl(M,\{p\operatorname{ord}_p(2):p\le B,\ p\text{ ordinary}\}\bigr),
+\]
+with \(\log M_B=O_M(B)\), on which no ordinary \(p\le B\) divides either fixed shift twice. On a proportion \(1-o(1)\) of the primes in those refinements, there is also no such divisor with period up to \(X^{5/3}/G(X)\), or up to \(X^{16/9}/G(X)\) under the refined checked-ERH support bound. Prime counts in these moving refinements use checked Dirichlet ERH; the underlying \(5/3\) support estimate is unconditional.
+
+For the nested choice, use the probability space of compatible reduced residues in the original fixed class, with its normalized profinite measure. Let \(E_p\) be the local ordinary-square event for either sign. The reciprocal-totient estimate above gives a summable bound on \(\Pr(E_p)\), with tail decaying faster than \((\log B)^{-2}\). The finite-screen lower bound therefore gives positive measure to the set where no \(E_p\) occurs: subtract the tail from the finite survival lower bound for one sufficiently large \(B\). Write \(\mathcal F_B\) for the information of the residue modulo \(M_B\). The nonnegative variables
+\[
+                    Z_B=\mathbb E\!\left[\sum_{p>B}\mathbf1_{E_p}\mid\mathcal F_B\right]
+\]
+form a supermartingale as \(B\) runs through the positive integers, by the tower property and deletion of the intervening events. Their means tend to zero, so the almost-sure limit is zero (supermartingale convergence and Fatou). Choose a profinite residue in the positive-measure surviving set with \(Z_B\to0\). Its finite reductions give the claimed compatible classes. This choice does not assert that the profinite residue is an integer.
+
+Compared with the prime count \(X/(\varphi(M_B)\log X)\), the total relative loss from \(p>B\) with period \(\le\sqrt X\) is \(O(Z_B)\), by Brun–Titchmarsh in the intersecting reduced classes of modulus at most \(M_B\sqrt X\). For larger periods, the ambient support counts in a period band \([U,2U]\) are \(O(U^\beta/\log U)\), with \(\beta=3/5\) unconditionally or \(\beta=9/16\) with the refined checked-ERH argument. Each supporting prime and sign accounts for \(O(X/U+1)\) rows. Summing from \(\sqrt X\) to \(X^{1/\beta}/G(X)\) gives \(O(X^{(1+\beta)/2}+X/G(X)^\beta)\), negligible relative to the prime count because \(\log M_B=O(B)\) and \(\tau>\rho\). All companion exclusions are inherited from the original fixed class. Common-Wieferich squares and ordinary periods beyond the stated cutoff remain outside the argument.
