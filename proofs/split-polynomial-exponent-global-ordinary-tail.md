@@ -176,3 +176,9 @@ There is a further **torsion reduction on special wings**. Let \(k=2^s\) for \(s
  2^{(p-1)/k}\equiv E(1+p q_p(2)/k)\pmod {p^2}.
 \]
 Hence any actual square contact forces \(A=((-3)^a-2^s E)/p\) to be an odd integer and \(q_p(2)\equiv E A\bmod p\). In the range \(3^a+2^s<p^2/2\), this specifies the centered Fermat quotient **exactly**, as the odd integer \(EA\); in particular a prime with even centered quotient cannot be an owner there. The original even reciprocal line \(p=2an-1\) is \(k=2,s=1\): the torsion hypothesis then holds at every odd prime with \(E=(2/p)\). The higher \(k\) assertions require their stated torsion restriction; no distribution of primes satisfying it or of centered Fermat quotient parity is used.
+
+On the same reciprocal line with **odd** \(q\), put \(N=(3^q+4)/p\). If \(3^q\le p^{2-\epsilon}\), the single dyadic center above implies \(4w=-(p+N)\) exactly for all large \(p\). Since \(pN=3^q+4\equiv7\bmod8\), we have \(p+N\equiv0\bmod8\), so the centered \(w=q_p(2)\) is **even**. For odd prime \(q>3\), the same identity couples two independent-base Fermat quotients at distinct primes. Reducing \(pN=3^q+4\) first modulo \(q\) gives \(N=qj-7\). Reducing modulo \(q^2\) gives \(j+7n\equiv-3q_q(3)\bmod q\), hence
+\[
+ 4w\equiv 8+q\bigl(6n+3q_q(3)\bigr)\pmod {q^2}.
+\]
+This is an exact necessity for an actual square, not just a tame contact. The odd-\(q\) identity also excludes \(w=0\) in this range. In the even-\(q\) range of the preceding torsion reduction (take \(k=2\)), \(w=0\) is excluded because \(A\) is odd. Thus these special reciprocal lines exclude all base-2 Wieferich owners in the stated height ranges, without any assumption about their frequency.
