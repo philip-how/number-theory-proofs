@@ -49,3 +49,19 @@ In the first congruence use \((br)^k\equiv z^k\bmod p-1\) and the actual tame eq
 Let \(f_U\) avoid all true witnesses up to fixed \(U\), and add all stable true tests up to \(Z=c\log X\) to obtain \(h_{U,Z}\). The stable periods in the parameter divide \(d_p\), since the exponent is a polynomial in that parameter. Thus the initial common period is at most \(X^\theta\) for some \(\theta<1\) when \(c\) is small. Both the uniform integer-class and reduced-class means of \(f_U-h_{U,Z}\) are at most the difference between the true finite sieve means at \(U\) and \(Z\). For prime parameters this *nonnegative* difference can be bounded with Brun–Titchmarsh, while the mean of \(f_U\) uses only fixed-modulus prime asymptotics. For integer parameters just use complete periods. This is the same monotone comparison as in [the underlying screen theorem](shifted-powers-growing-rational-wild-screens.md#unconditional-logarithmic-improvement-at-every-fixed-depth).
 
 The full rational avoidance indicator is eventually no larger than \(f_U\), because the growing menu admits every residue at each fixed prime. It is no smaller than \(h_{U,Z}\) except for the moving tail above \(U\) or stable screened tail above \(Z\), both controlled in sections 1–2. Taking \(X\to\infty\), then \(U\to\infty\), proves the assertion. The proof gives no information about the unscreened digit at a genuine isolated witness.
+
+
+## Polynomial exponents beyond a pure power
+
+Let \(P(T)\in\mathbb Z[T]\) have fixed degree \(k\ge2\) and be positive for all sufficiently large positive \(T\). The same limit holds for \(2^{P(r)}\pm3\) for integer parameters, or prime parameters, with the weaker displayed range \(AB\le(\log X)^{2/(3k)-\epsilon}\). The stronger prime-parameter range also holds for a fixed \(P(T)=cT^k+c_0\), \(c>0\), \(c_0\in\mathbb Z\).
+
+For the high-prime branch, replace the exponent \(z^k\) of the marker by the homogenized value \(b^kP(z/b)\), which is an integer and is congruent to \(b^kP(r)\bmod p-1\). Its log-height bound is unchanged. In place of the pure-power root estimate, use
+\[
+ \#\{x\bmod q^a:P(x)=\lambda\bmod q^a\}
+    \le k q^{a(1-1/k)+v_q(c_k)/k}
+\]
+when \(a>v_q(c_k)\), where \(c_k\ne0\) is the leading coefficient. Indeed, write \(s=\lceil(a-v_q(c_k))/k\rceil\). If there were \(k+1\) root classes distinct modulo \(q^s\), Lagrange interpolation at representatives \(x_i\) would give
+\[
+ c_k=\sum_i\frac{P(x_i)-\lambda}{\prod_{j\ne i}(x_i-x_j)}
+\]
+with every summand of valuation at least \(a-k(s-1)>v_q(c_k)\), a contradiction. Hence at most \(k\) such classes occur. If \(a\le v_q(c_k)\) the same bound is trivial. The extra factors at primes dividing \(c_k\) have bounded product; for endpoints the first-prime root estimate similarly loses only a bounded factor at such primes. On prime parameters the same weaker tail bound works after including the factor \(d/\varphi(d)=d^{o(1)}\). For \(cT^k+c_0\), reduce each local equation to a unit \(k\)-th-power equation after removing \(v_q(c)\) digits; this costs only a bounded product and restores the stronger prime-parameter range. No density of the unrestricted square divisors is claimed.
