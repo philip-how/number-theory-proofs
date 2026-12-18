@@ -99,3 +99,23 @@ with the same truncated convention. Indeed \((p\pm1)^2\) is a unit congruent to 
          \ \gg_c\ r\exp\big(-\exp(C_c f\log(2f))\big).
 \]
 This follows by inverting \(x/\log x\ll_c f\) at \(x=\log_2(r/s)\), taking the bounded-\(x\) regime trivially. The actual first-power constraint also applies to such square owners. It does not give an effective radical hypothesis for generic neighbors.
+
+## Extension: almost all valuation mass on a small prime set
+
+One need not place the entire support in the selected set. For any finite set of primes \(\mathcal S\), define
+\[
+ E_{\mathcal S}=\frac{N}{1+\sum_{\ell\in\mathcal S}\log\ell},\qquad
+ \eta=\sum_{\ell\notin\mathcal S}
+       \bigl(|\log|u|_\ell|+|\log|v|_\ell|\bigr).
+\]
+Here only finite places enter the sum for \(\eta\). With the same clipped-log convention, the argument gives the effective bound
+\[
+ g\ll \sqrt{nm}\left(
+       \sqrt{\frac{\log_3 E_{\mathcal S}}{\log_2 E_{\mathcal S}}}
+       +(\eta/N)^{1/12}\right).
+\]
+In particular a tail of little valuation mass can contain arbitrarily many distinct primes; it need not meet a log-radical budget. The exponent \(1/12\) is not optimized.
+
+To check the bound, suppose \(g\) is larger than a sufficiently large constant times its right side, and use exactly the earlier grid. Then \(R\log(R+1)\) is a small multiple of \(\log_2 E_{\mathcal S}\), \(\min(n,m)\gg N/R\), and \(\eta\le cN/R^6\) with \(c\) arbitrarily small. Choose finite places in \(\mathcal S\) that belong to the support; primes of \(G\) are still omitted. In the first normalized product, the incomplete monomial cancellation costs at most \(\exp(O(R^2\eta))\): use absolute local exponents, both for omitted monomial norms and for the omitted vector max norms. This is absorbed in the grid saving, since \(g\gg N/R\). In the finite-place extraction discard all places outside \(\mathcal S\), at a cost of at most \(\eta\), in addition to the former small-weight loss. Thus one group still carries \(\gg m/R\) and gives \(\Delta\gg m/R^2\).
+
+In the second normalized product, omitting the tail has cost at most \(\exp(O(D^2\eta_W))\), where \(\eta_W=\sum_{\ell\notin\mathcal S}|\log|W|_\ell|\le O(R\eta)\). The cost bounds both the incomplete cancellation of coordinate products and the increase from omitted vector max norms. It is absorbed in \(\Delta/2\), since \(D\le R,\ \eta\le cN/R^6\) and \(\Delta\gg N/R^3\). The effective threshold uses only the selected prime set and the earlier subpower coefficient bound. Taking the exponent parameter with \(\Delta/2\) in place of \(\Delta\) gives the same rational root-height contradiction.
