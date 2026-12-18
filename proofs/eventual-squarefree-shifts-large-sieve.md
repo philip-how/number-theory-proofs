@@ -12,7 +12,7 @@ A simpler estimate, using only the global ordinary-prime density and the multipl
  \exp\!\left(-\frac{\log X}{4\sqrt{\log\log X}}\right).
  \tag{1}
 \]
-In particular all but \(O(Y^{0.745}\log Y)\) of the shifts up to \(Y\) have a square divisor in every block of \(Y\) exponents. The witness can be taken to be an odd prime \(p\le\sqrt X\), depending on \(c\), which in fact recurs periodically. Consequently the same bound with \(X=Y\) applies to the count of eventually-squarefree shifts. This does **not** prove that there are no such shifts, or settle the different question of infinitely many squarefree values for a particular shift.
+In particular all but \(O(Y^{0.745}\log Y)\) of the shifts up to \(Y\) have a square divisor in every block of \(Y\) exponents. The witness can be taken to be an odd prime \(p\le\sqrt X\), depending on \(c\), which in fact recurs periodically. Consequently the same bound with \(X=Y\) applies to the count of eventually-squarefree shifts. The same estimates hold uniformly in any interval of (Y) consecutive integer shifts, because the large sieve is uniform in the initial point. This does **not** prove that there are no such shifts, or settle the different question of infinitely many squarefree values for a particular shift.
 
 ## Ordinary primes supply full congruence classes
 
@@ -33,7 +33,7 @@ The [base-2 ordinary-prime density bound](non-wieferich-density-optimized-fourth
  \gg \frac{Q^{1/2}}{\log Q}
       \exp\!\left(\frac{\log Q}{2\sqrt{\log\log Q}}\right)
 \]
-for large \(Q\). Since \(Q^2\le X\le Y\), this gives (1) after weakening the exponential constant. A bound \(O(Y X^{-1/4}\log X)\) already follows from the elementary almost-all order bound \(d_p\ge p^{1/2}/\log p\) with an extra logarithmic loss, or from the fixed square-root form of the order theorem.
+for large \(Q\). Since \(Q^2\le X\le Y\), this gives (1) after weakening the exponential constant. The fixed square-root form of the order theorem alone would give \(O(Y X^{-1/4}\log X)\).
 
 
 ## The stronger unconditional exponent
@@ -59,7 +59,7 @@ apart from a negligible average exceptional set for \(x^{1/2}\le q\le x^\beta\).
  U(t)=1+\operatorname{logit}(7/16)-\operatorname{logit}(3(1-t)/5)
              +\operatorname{logit}(t)
      +\frac{(B_t/A_t-1)^3}{6B_t},
-\quad A_t=(5-8t)/6,\quad B_t=3(1-t)/5,\quad A_t=(5-8t)/6,\quad B_t=3(1-t)/5,\quad \operatorname{logit}(z)=\log(z/(1-z)).
+\quad A_t=(5-8t)/6,\quad B_t=3(1-t)/5,\quad \operatorname{logit}(z)=\log(z/(1-z)).
 \]
 For the first two integrals use Buchstab's \(w\le1\). On the support of the triple integral, \(1-t_1-t_2-t_3\ge t_3\); with \(A=A_t\), \(B=B_t\), bound its integrand by \(B^2/(t_1t_2t_3)^2\) and integrate on the ordered part of \([A,B]^3\). This gives the final term in \(U\). The increasing function \(U\) has upper right Riemann sum with mesh \(10^{-4}\) less than \(0.01987\) over \([1/2,0.510]\); equivalently the finite inequality is \(10^{-4}\sum_{i=1}^{100}U(1/2+i10^{-4})<0.01987\), verifiable by logarithm series with geometric tails. For \(q\ge\sqrt{x}\) summing Xi's estimate against \(\log q\) gives this integral by the prime number theorem. The portion \(\sqrt p<q<\sqrt{x}\) contributes \(o(x)\): on \(p\in(y/2,y]\), \(y\ge\sqrt x\), the \(\log q/q\) sum is \(O(1+\log(x/y))\), and ordinary Brun–Titchmarsh gives \(O(y(1+\log(x/y))/\log y)\); sum dyadically and discard \(p<\sqrt x\). Thus partial summation on \([Q/(11R),Q]\) bounds the strip's weighted mean by \(J(1+1/\log(11R))+o(1)\).
 
