@@ -68,3 +68,37 @@ For \(\mathcal D=\{2,3,5\}\), under the [independently checked Dedekind ERH](htt
   < 0.08636 .
 \]
 For example, after the \(\ell=3\) term, bound the rest by \((5/4)\sum_{n\ge5}n^{-4}\). The [ordinary base-2 lower density](non-wieferich-density-asymmetric.md) is greater than \(0.334745\). On these ordinary primes \(a=1\); subtracting the upper density of tame failure gives the stated endpoint result. This argument concerns reconstruction from known genuine data, not the distribution of genuine factorial lifts at a fixed target.
+
+## An actual arbitrary-row lift test from repeating digits
+
+The genuine lift can also be reconstructed without any deformation. Let \(d\ge2\) be primitive modulo \(p\), write \(t=p-1\), let \(r_j\) be the representative of \(d^j\bmod p\) in \([1,p-1]\), and write \(\lambda_{k-1}=\lfloor d r_{k-1}/p\rfloor\), for \(1\le k\le t\). These are the actual base-\(d\) period digits of \(1/p\). Define
+\[
+ u_k=\frac{\lambda_{k-1}}{d r_{k-1}},\quad
+ J_n=\sum_{\substack{0\le j<t\\r_j\le n}} j,\quad
+ C_{n,k}=\#\{j:k\le j<t,\ r_j\le n\}.
+\]
+The genuine remainder recurrence \(r_k=d r_{k-1}(1-pu_k)\) then gives the **exact** rational identity
+\[
+                    n!=d^{J_n}\prod_{k=1}^{t}(1-pu_k)^{C_{n,k}}
+       \qquad(0\le n<p).
+\]
+For any fixed \(c\) prime to \(p\), the actual \(p^2\) test is therefore the two congruences
+\[
+ d^{J_n}\equiv-c\pmod p,\qquad
+ J_n q_p(d)+\sum_k C_{n,k}\lambda_{k-1}d^{-k}
+                      \equiv q_p(-c)\pmod p .
+\]
+The second follows by applying the Fermat quotient to the exact product; \(q_p(1-pu)\equiv u\) and \(u_k\equiv\lambda_{k-1}d^{-k}\pmod p\). For an arbitrary higher depth \(e\), replace the second congruence by the application of \(p^{-1}\log\langle\,\cdot\,\rangle\) to the same product, modulo \(p^{e-1}\), where the bracket denotes the principal-unit part.
+
+At the Wilson endpoint, cycle closure \(r_t=1\) gives \(\sum_{k=1}^t\lambda_{k-1}d^{-k}\equiv q_p(d)\), and \(C_{p-1,k}=t-k\). Hence
+\[
+ W_p\equiv-z A'(z)\pmod p,\qquad
+ z=d^{-1},\quad A(Z)=\sum_{k=1}^{t}\lambda_{k-1} Z^k .
+\]
+If \(h=(p-1)/2\) and \(A_h\) is its first-half digit polynomial, then \(r_{j+h}=p-r_j\) and \(\lambda_{j+h}=d-1-\lambda_j\). Differentiate
+\(A(Z)=(1-Z^h)A_h(Z)+(d-1)Z^h\sum_{k=1}^h Z^k\) and evaluate at \(z\), using \(z^h=-1\), to get
+\[
+ q_p(d)=2A_h(z)-2,\qquad
+ W_p=q_p(d)/4+(d+1)/(d-1)-2zA_h'(z)\pmod p.
+\]
+In the doubling case this constant term is \(3\). These are re-expressions of genuine lifts away from rational anchors as well, not a scarcity theorem: cancellation in the actual digit weights \(C_{n,k}\) is not supplied by the remainder recurrence.
