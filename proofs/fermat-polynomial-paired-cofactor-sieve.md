@@ -1,0 +1,42 @@
+# Sparse polynomial-height cofactor pairings at two Fermat ranks
+
+*AI-assisted proof note. This conditional result excludes a structured pairing of actual tame prime factors. It neither bounds all paired Wieferich primes nor settles fixed-shift squarefreeness.*
+
+Assume Dedekind GRH. Fix two distinct dyadic colors \(C=2^{s+1}\), \(D=2^{t+1}\), and fix \(A>0\), \(\epsilon>0\). On prime rows \(R<r\le2R\), consider simultaneous prime divisors
+\[
+ p=1+Ckr,\qquad q=1+D\ell r,\qquad
+ \operatorname{ord}_p(2)=Cr,\qquad \operatorname{ord}_q(2)=Dr.
+\]
+Take \(k\le R^{1/1000}\). For each \(k\), let \(\ell\) range over any prescribed list of at most \((\log R)^{1-\epsilon}\) positive integers \(\ell\le R^A\). The number of eligible prime rows is \(o(R/\log R)\). In particular a fixed affine or polynomial cofactor relation is excluded on relative density-one prime rows in this range. The list must be prescribed independently of the row \(r\); this does not exclude arbitrary \(\ell\) in a polynomial-height range.
+
+If \(Ck=D\ell\) the two primes would coincide and have two different orders, so omit that case. It suffices for the remaining cases to use the true order condition on \(p\), not the one on \(q\).
+
+## Conditional upper sieve on completely split primes
+
+Fix an eligible pair \(k,\ell\). Use \(K=\mathbb Q(\zeta_{Ck},2^{1/k})\). Exact order \(Cr\) at \(p\) implies \(p\equiv1\bmod Ck\) and \(2^{(p-1)/k}\equiv1\bmod p\), so \(p\) splits completely in \(K\) outside ramification. The range has length and height comparable to \(kR\), with constants depending on \(C\).
+
+On this set sieve the two other prime requirements \(r=(p-1)/(Ck)\) and \(1+D\ell r\). For an odd sieve prime \(v\nmid Ck\), one excludes the class \(r=0\bmod v\). The other class \(r=-(D\ell)^{-1}\bmod v\) is used when \(v\nmid D\ell(Ck-D\ell)\); otherwise it is absent or would correspond to \(p=0\bmod v\) and is dropped. As a rule there are two distinct nonzero excluded classes of \(p\bmod v\). Any local exhaustion leaves no survivors in the target interval, since \(r,q\) are larger than the sieve primes.
+
+For a squarefree modulus \(d\) supported at the sieving primes, \(K\) and \(\mathbb Q(\zeta_d)\) are linearly disjoint: their ramified finite prime sets are disjoint, so their intersection is an everywhere unramified extension of \(\mathbb Q\), necessarily trivial. Each of the \(\rho(d)\) forbidden classes of \(p\bmod d\) has relative density \(1/\varphi(d)\) on the completely split prime set, via the central singleton conjugacy class in the compositum. Here \(\rho\) is multiplicative with \(\rho(v)\) either 1 or 2.
+
+Use divisor level \(z=R^{1/100}\). The standard Selberg upper bound main term for this dimension-two sieve is
+\[
+   \ll_{C,D,A} \frac{kR}{[K:\mathbb Q]\,\log^3 R}(\log\log R)^{O(1)}.
+\]
+For details on the uniform denominator, the good prime factors have local sieve densities \(2/(v-1)\). Bad factors are among those dividing the nonzero integer \(2CkD\ell(Ck-D\ell)\) of polynomial height; dropping or weakening those factors costs at most a power of \(\log\log R\) in the Euler product. The product over the primes \(v\le z^{c_0}\), with an absolute \(c_0>0\) small enough, is a lower bound of the asserted size after retaining its squarefree divisors up to \(z\): under the product weights their average log size is \(O(c_0\log z)\), so Markov's inequality retains a fixed fraction. This gives a uniform denominator \(\gg (\log R)^2/(\log\log R)^{O(1)}\).
+
+For \(d\le z^2\), effective GRH Chebotarev gives an error per residue class bounded by
+\[
+ E\ll_C \sqrt{kR}\,k^2 z^2\log R .
+\]
+Indeed the compositum has degree \(O_C(k^2d)\), and log root discriminant \(O_C(\log(kd+2))\). The latter follows by starting with the cyclotomic field and bounding the relative discriminant by that of the minimal radical binomial, whose constant has all archimedean absolute values bounded by 2. The crude effective Chebotarev error without a degree saving is sufficient; count the interval by subtracting its endpoints. Summing errors in the Selberg quadratic form costs at most \(O(z^6 E)\), using \(|\lambda_j|\le j\), at most \(z^2\) pairs of weights, and at most \(z^2\) forbidden residues of each least common multiple. The total over all listed pairs is \(R^{0.58+3.5/1000+o(1)}\), negligible here.
+
+Finally \([K:\mathbb Q]\ge k\varphi(Ck)/2\). The radical degree over the cyclotomic base is a divisor \(m\) of \(k\); if \(2^{1/(k/m)}\) belongs to the abelian base then \(k/m\le2\), since a real pure radical of higher degree is not normal over \(\mathbb Q\). Thus the sum of \(k/[K:\mathbb Q]\) over all \(k\le R^{1/1000}\) is \(O_C(\log R)\), by \(\sum_{k\le Y}1/\varphi(k)\ll \log(2Y)\). Multiplying the sieve main term by the prescribed list size gives
+\[
+  O_{C,D,A}\left(R(\log\log R)^{O(1)}/\log^{1+\epsilon} R\right)=o(R/\log R).
+\]
+In particular the two distinct colors cannot both have genuine square witnesses with matching cofactors of the stated shapes on a relative density-one set of prime ranks. This is an exclusion only under the pairing restriction.
+
+## Sources and comparison
+
+Use [effective Chebotarev in the form discussed by Serre](https://doi.org/10.1007/BF02684735) under Dedekind GRH and the usual upper-bound Selberg sieve. The [single-color cutoff](fermat-prime-power-rank-cutoffs.md) sieves one further prime form. The [earlier paired-cofactor estimates](fermat-multicolor-residual-sieve.md) give unconditional bounds for smaller cofactor windows. The present argument obtains a second logarithmic sieve factor from a prescribed pairing while keeping the actual order condition on one of the primes.
