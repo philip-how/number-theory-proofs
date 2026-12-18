@@ -84,3 +84,17 @@ for p in range(2, B + 1):
 assert a*10**9//b == 9381595
 assert d*10**9//z == 20282781
 ~~~
+
+## Requiring the shifts themselves to be prime
+
+Unconditionally, use one prime \(p\in(2H+2,4H)\) and the \(\gg(H/\log H)^{2/3}\) different unit classes supplied by the graph. For each selected class and its assigned physical row, choose one allowed unit lift modulo \(p^3\) (only one lift is forbidden). [Linnik's theorem](https://arxiv.org/abs/0906.2749) supplies a prime in each selected lift class below \(C H^{3L}\), for absolute constants \(C,L\). Shifts assigned to different classes are distinct. Thus the existence of polynomially bounded prime shifts with actual exact square witnesses does not require analytic hypotheses beyond the usual unconditional prime results.
+
+A denser count follows from the [independently checked Dedekind ERH](https://math.mit.edu/~drew/erh/). For each fixed \(\delta>0\) and \(X\ge H^{4+\delta}\), there are
+\[
+         \gg_\delta \frac{X}{H^{1/3}(\log H)^{5/3}\log X}
+\]
+prime shifts \(c\le X\) with \(p^2\parallel n!+c\) at some \(2H+2<p<4H\) and \(H\le n<p\). Use all primes in the band and keep a set \(B_p\) of at least a constant times \((p/\log p)^{2/3}\) unit classes modulo \(p^2\), one chosen row per class. Write \(S_1=\sum_p |B_p|/\varphi(p^2)\). The progression prime number theorem under ERH gives the expected number \(\operatorname{Li}(X)S_1\) of incidences, with relative error \(o_\delta(1)\): per class the error is \(O(\sqrt X\log^2 X)\), negligible uniformly compared with \(X/(H^2\log X)\) in this range. The one forbidden lift modulo \(p^3\) costs \(O_\delta(X S_1/(H\log X))\) by Brun–Titchmarsh. For \(p\ne r\), the pair intersections are bounded by the same inequality modulo \(p^2r^2\). The logarithms in both applications are \(\gg_\delta\log X\); hence the total pair correction is \(O_\delta(X S_1^2/\log X)\). Since
+\[
+ H^{-1/3}(\log H)^{-5/3}\ll S_1\ll 1/\log H ,
+\]
+Bonferroni yields the claim. Once again the shift changes across the count; there is no fixed-shift recurrence conclusion.
