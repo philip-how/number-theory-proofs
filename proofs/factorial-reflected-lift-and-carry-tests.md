@@ -47,3 +47,30 @@ If \(n,n+h,p-1-n,p-1-n+k\) all have actual signs \(\pm1\bmod p^2\), the two sign
                   p\mid R(0),\qquad R(0)/p+R'(0)\equiv0\bmod p
 \]
 by \(p^2\mid R(p)\). This is an actual square-level carry beyond the tame resultant. If the unreflected depth-two template \(n-k,n,n+h\) with the same ratios is also witnessed at that prime, then \(p^2\mid R(0)\) and \(p\mid R'(0)\). No frequency bound for the carry, or for isolated owners, is claimed.
+
+
+## Finite check of the endpoint and reflected distinctions
+
+An exact modular scan of `17 <= p <= 100000`, `4 <= n < p`, over 9586 primes and 454,358,152 rows, gives the following `(p,n)` pairs:
+- Shift `+1`: (47,23), (71,7), (563,562), (613,229).
+- Shift `-1`: (31,15), (107,105), (571,112), (971,609), (4931,4929).
+
+The midpoints at 31 and 47 really have both square-level reflected contacts, while the nontrivial isolated rows show why an endpoint test cannot handle the general problem. At 563 the reflected row is the boundary row 0 (the Wilson quotient 0 test); at 107 and 4931 it is row 1 (the Wilson quotient 1 test). Boundary rows are not counted in the displayed scan. This is finite evidence only.
+
+The following integer arithmetic is exact in the scan, since every product in the remainder chain is less than `100000^3 < 2^53`.
+
+```javascript
+const P = 100000, s = new Uint8Array(P + 1), plus = [], minus = [];
+for (let p = 2; p <= P; p++) {
+  if (s[p]) continue;
+  for (let j = p*p; j <= P; j += p) s[j] = 1;
+  if (p < 17) continue;
+  let f = 1, m = p*p;
+  for (let n = 1; n < p; n++) {
+    f = (f*n) % m;
+    if (n < 4) continue;
+    if (f === m - 1) plus.push([p,n]);
+    if (f === 1) minus.push([p,n]);
+  }
+}
+```
