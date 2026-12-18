@@ -45,3 +45,10 @@ For the progression, take \(B\) large enough to contain the finite low-order com
 For \(\alpha=1/2\), first fix \(B\) and \(M\) so that the bulk bound is sufficiently small and, for example, all low-order common Wieferich primes with \(C\le1\) are excluded. Now (1) at the ceiling for \(n\le MX\) costs \(O_J(C^2 M X)\); choose \(C\le1\) small enough. This proves the stated endpoint on the progression.
 
 Neither this result nor the [large-order lower bounds](shifted-powers-required-lifted-order.md) guarantee that one of these ratios has small order at a generic high square witness. The present estimate covers precisely the low-order alternatives given above.
+
+
+## Other fixed bases and anchors
+
+The same argument works for \(b^n+c\) with fixed \(b\ge2\), \(c\ne0\), \(\gcd(b,c)=1\), and any finite menu of shifts \(j\ge0\) for which \(-c/b^j\notin\{1,-1\}\). Count odd primes not dividing \(bc\). Replace \(N_{j,e}\) by the nonzero integer \((-c)^e-b^{je}\), and use the effective radical bound on the coprime power triples. As before, if a nonordinary base-\(b\) prime has an actual square hit, then it is also Wieferich to base \(c\): both \(b^n\) and \(-c\) have prime-to-\(p\) order modulo \(p^2\). Thus every step of the all-height density-one statement goes through.
+
+For the strong relative-density conclusion, fix a positive index \(n_0\) with \(b^{n_0}+c\ne0\) and no odd prime-square divisor. Use \(n=n_0+Mu\), where \(M\) clears the finitely many small odd primes at the anchor. If a larger compatible prime admits a hit, the order of \(-c/b^{n_0}\) divides the period of \(b^M\) and is at least a fixed positive multiple of \(\log p\), by the same cleared-numerator marker. The nonzero-anchor and coprimality assumptions ensure \(-c/b^{n_0}\ne\pm1\). The main-term tail bound is thus independent of \(M\), as in the \(+3\) proof. Neither variant controls the factor 2 without its separate parity condition, and neither controls arbitrary large-order witnesses.
