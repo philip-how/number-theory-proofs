@@ -1,0 +1,66 @@
+# Divisor gaps at irrational roots of smooth-backbone integers
+
+*AI-assisted proof note. This extends stationary root windows beyond the cube-root scale. It uses the independently checked Effective Subspace Theorem; this application has not been formalized.*
+
+Fix integers \(e,j\ge2\), \(0<\rho<2/(j^2+j+2)\), and \(\eta>0\). Along any sequence of positive integers \(N\to\infty\) with
+\[
+ \log\operatorname{rad}(N)=o(\log N),
+\]
+put \(x=N^{1/(e+j)}\). Let \(\lambda>0\) be rational, possibly moving, of absolute logarithmic height \(o(\log N)\). If \(t\) is a nonzero integer with \(|t|\le x^{e-1-\eta}\), there is, eventually, **no** positive integer \(p\) with
+\[
+ |p-\lambda x|\le x^\rho,\qquad p^e\mid N+t.
+\]
+In particular the bound is for actual divisors, whether or not \(p\) is prime. For \(N=n!\), the smoothness condition holds at every sufficiently large \(n\), and the centers at \(\lambda=1\) are irrational: a prime in \((n/2,n]\) has valuation one. For \(e=j=2\) the exclusions have width \(x^{1/4-\epsilon}\) about the fourth-root center, with no restriction on the row or on an integral remainder. These are structured gaps, not a proof of squarefree infinitude.
+
+Write \(N=R U^{e+j}\) with \(0\le v_p(R)<e+j\), set \(\alpha=R^{1/(e+j)}>0\), and put \(H=\log U\). Then \(x=\alpha U\), \(\log R=o(H)\), and \(H\sim\log N/(e+j)\). The field \(K=\mathbb Q(\alpha,\zeta_{e+j})\) has bounded degree and \(\log |\operatorname{disc}(K)|=o(H)\): the minimal polynomial of \(\alpha\) is a monic integral factor of \(T^{e+j}-R\), whose bounded degree gives coefficient and discriminant log heights \(O_{e,j}(1+\log R)\), and adjoining the fixed cyclotomic field preserves this bound. At each archimedean embedding \(\sigma\) of \(K\) choose an \((e+j)\)-th root of unity \(\zeta\) so that \(\sigma(\zeta\alpha)=\alpha\). The list of choices is bounded independently of \(N\). We use the [checked Effective Subspace statement](https://math.mit.edu/~drew/alpoge-anon-claude/projects/11-abc-roth-subspace-class-groups/logs/EffectiveSubspace.lean) and its [verification report](https://math.mit.edu/~drew/alpoge-anon-claude/release/project-11/index.html).
+
+## A moving-radical approximation observation
+
+If \(\lambda\alpha\) is irrational, there is no reduced rational \(u/v\), \(v\mid U\), with
+\[
+ |u/v-\lambda\alpha|< U^{-1-\delta}
+\]
+for any fixed \(\delta>0\), once \(N\) is large. At infinity take the two forms \(u-(\lambda\alpha\zeta)v,v\) with the above choice of \(\zeta\) at each embedding. At places above primes dividing \(U\) use the coordinate forms. Write \(d=[K:\mathbb Q]\). The product at the selected places, **before** dividing by local vector norms, is at most \(v^d U^{-d(1+\delta)}\le U^{-d\delta}\), since the finite product from \(v\) is exactly \(v^{-d}\). The selected product of local max norms is the full relative multiplicative height for coprime integers \(u,v\); its log is at most \(d(1+o(1))H\). Thus after normalization one has the required exponent \(-2-\delta'\) for a fixed smaller \(\delta'>0\) (which may be taken as a reciprocal of an integer). The absolute projective height of \((u,v)\) is \(\gg H\) by the elementary inequality \(-\log|\beta|\le [\mathbb Q(\beta):\mathbb Q]h(\beta)\) for a nonzero algebraic \(\beta\), applied to \(\beta=u/v-\lambda\alpha\). Its remaining height term \(h(\lambda\alpha)\) is \(o(H)\). All forms, the field discriminant and the sum of selected \(\log\mathrm{N}\mathfrak p\) have height budget \(o(H)\), since the latter is at most \(d\log\operatorname{rad}(N)\). The two-dimensional threshold therefore holds. The resulting bounded-height relation has projective height \(o(H)\), forcing \(h(u/v)=o(H)\), a contradiction. This argument works with moving \(\lambda\) and moving \(R\).
+
+## A homogeneous Taylor form
+
+Write \(\lambda=a/b>0\) in lowest terms, \(D=a^{e+j}\), \(\mu=\lambda\alpha\), and \(p=\lambda x+\Delta\). Put \(q=(N+t)/p^e\). With \(Z=p/U\), the degree-\(j\) Taylor polynomial for the quotient is \(U^j P(Z)\), where
+\[
+ P(Z)=\lambda^{-e}\sum_{k=0}^{j}
+      (-1)^k\binom{e+k-1}{k}\lambda^{-k}\alpha^{j-k}(Z-\mu)^k.
+\]
+The top coefficient \(c_j=(-1)^j\binom{e+j-1}{j}\lambda^{-e-j}\) satisfies \(D c_j\in\mathbb Z\). The coefficient of \(Z^{j-1}\) is a nonzero rational multiple of \(\alpha\): the \(k=j-1\) and \(k=j\) contributions have the same sign. Taylor's remainder gives
+\[
+ \big|Dq-D U^j P(p/U)\big|
+ \le U^{o(1)}\left(\frac{|\Delta|^{j+1}}{U}+\frac{|t|}{U^e}\right).
+ \tag{1}
+\]
+Our hypothesis gives \(|\Delta|\le U^{\rho+o(1)}\). If \(\alpha\) is rational, it is integer and the scaled truncated polynomial \(D U^j P(p/U)\) is an integer. The right side of (1) tends to zero, so the equality is exact. On multiplying by \(p^e\), the first missing term is a nonzero constant (depending on \(e,j\)) times \(\lambda^{-j-1} x^{e-1}\Delta^{j+1}\), with relative error \(O_{e,j}(|\Delta|/(\lambda x))\). If \(\Delta=0\), this forces \(t=0\); otherwise \(|\Delta|\ge1/b=U^{-o(1)}\), so \(|t|\ge x^{e-1-o(1)}\), a contradiction.
+
+Now suppose \(\alpha\) irrational. Set \(q'=Dq-Dc_jp^j\), and consider the integer vector of dimension \(j+1\)
+\[
+ \mathbf X=(q',\,U^j,\,pU^{j-1},\,\ldots,\,p^{j-1}U).
+\]
+At each infinite place use the residual form in (1), together with the \(j\) forms \(U^{j-h}(p-\lambda\alpha U)^h,\ 0\le h<j\), expressed linearly in the monomial coordinates. More precisely use the \(\zeta\alpha\) version of each form before applying the embedding. The matrix for the last \(j\) forms is triangular with diagonal 1, and the residual contains \(q'\) with coefficient 1. At every selected finite place (above primes dividing \(U\)) take the coordinate forms. Because \(p,q'\) are integral, the finite product contributes at most \(U^{-d j(j+1)/2}\). This cancels the \(U^{d j(j+1)/2}\) from the infinite monomial forms, giving unnormalized product at most
+\[
+ U^{o(1)}
+ \left[
+  \max(1,|\Delta|)^{j(j-1)/2}
+  \left(\frac{|\Delta|^{j+1}}{U}+\frac{|t|}{U^e}\right)
+ \right]^d.
+\]
+This is \(U^{-d\delta_0}\) for some \(\delta_0>0\): the first exponent is at most \(\rho(j^2+j+2)/2-1+o(1)<0\), and the second is at most \(\rho j(j-1)/2-1-\eta+o(1)<0\). The relative height of \(\mathbf X\) is at most \(U^{d(j+o(1))}\) and the selected product of max norms is at least that height (integrality outside the selection). Normalization gives the Effective Subspace inequality with a fixed positive extra exponent. Also \(h(\mathbf X)\ge h(p/U)\gg H\) by the elementary algebraic inequality used above, since \(|p/U-\lambda\alpha|\le U^{-1+\rho+o(1)}\). The finite log-norm sum, the form heights and the discriminant logarithm are \(o(H)\), so the threshold holds. The resulting projective relation has height \(o(H)\). Normalize one nonzero relation coefficient to 1 and take the field traces of its coefficients; the vector it annihilates is rational and the trace of 1 is \(d\ne0\). This gives a nonzero rational relation with coefficient heights \(o(H)\).
+
+## Excluding the relation
+
+If the relation does not involve \(q'\), then \(p/U\) is a rational root of a nonzero rational polynomial of bounded degree and coefficient heights \(o(H)\), so \(h(p/U)=o(H)\) by the root-height bound, contradiction. Otherwise, dividing by \(U^j\) gives \(q'/U^j=S(p/U)\) for a rational polynomial \(S\) of degree at most \(j-1\) and coefficient heights \(o(H)\). Set
+\[
+ Q(Z)=D(P(Z)-c_j Z^j)-S(Z).
+\]
+It is nonzero: the coefficient of \(Z^{j-1}\) in \(D(P-c_jZ^j)\) is an irrational nonzero rational multiple of \(\alpha\). It has degree at most \(j-1\) and algebraic coefficient heights \(o(H)\). By (1), \(|Q(p/U)|\le U^{-j-\delta_1}\) for fixed \(\delta_1>0\). An evaluation at \(\mu\) that is nonzero has absolute value \(U^{-o(1)}\) or larger, while movement from \(\mu\) to \(p/U\) changes it by at most \(U^{-1+\rho+o(1)}\). Therefore \(Q(\mu)=0\). If its multiplicity is \(m\), with \(1\le m\le j-1\), the residual factor at \(\mu\) is nonzero and of height \(o(H)\); the same estimate keeps its value at \(p/U\) at least \(U^{-o(1)}\). Consequently
+\[
+ |p/U-\mu|\le U^{-(j+\delta_1-o(1))/m}\le U^{-1-\delta_2}
+\]
+for a fixed \(\delta_2>0\). The denominator divides \(U\), contradicting the moving-radical observation.
+
+For \(j=1\) the simpler stationary linear combination gives a half-power width; see the [stationary root windows for exponentials](shifted-exponential-stationary-root-windows.md). At integral roots an elementary exact Taylor truncation permits the wider exponent \(1/(j+1)\) with a small constant at a fixed rational scale.
