@@ -43,3 +43,26 @@ By the [Rudolph–Johnson entropy rigidity theorem](https://math.huji.ac.il/~elo
 ## Growing words at near-full order
 
 For example if \(p\le n(\log n)^B\) and \(\operatorname{ord}_p(2)\ge p/(\log p)^A\) at ordinary square witnesses, choose \(K=\lfloor n/(\log n)^D\rfloor\) for fixed positive \(D\). Then \(\log\min(Kn,T)/\log M=1-O(\log\log n/\log n)\). The stationary length-\(L\) entropy bound and Pinsker's inequality show that the entire distribution of words of length \(b=o(\log n/\log\log n)\) tends in total variation to the uniform distribution on \(2^b\) words: the entropy deficit is \(O(b\log\log n/\log n)+o(1)\), and the nominal block transfer costs \(O((K+L+b)/n)=o(1)\). This last quantitative statement uses finite entropy only, not measure rigidity.
+
+## Unconditional near-linear ordinary prime range
+
+The tame-order assumption in the preceding example can be dropped. Suppose \(n<p\le n(\log n)^B\), \(M=p^2\), and \(p\) is ordinary. Keep \(K=\lfloor n/(\log n)^D\rfloor\) and \(N=Kn\). If \(T\le N/\log n\), the first \(N\) orbit points differ in total variation by at most \(T/N\) from a uniform period. Every residue of the orbit modulo \(p\) has all its \(p\) lifts modulo \(p^2\) in the full orbit: its kernel above \(1\) has order \(p\), since \(T=p\operatorname{ord}_p(2)\). Each set of lifts is a translate of the uniform \(p\)-grid, and its induced \(b\)-bit word distribution differs from uniform by at most \(2^b/p\) in total variation. If instead \(T>N/\log n\), then \(\log\min(N,T)\ge 2\log n-(D+1)\log\log n-O(1)\). This gives the same entropy deficit and Pinsker estimate as above, with no lower bound on the tame order. In both cases the discrepancy between true reciprocal blocks and nominal cofactor blocks is \(O_c((K+L+b)/n)\). Consequently the nominal portfolio has asymptotically uniform \(b\)-word distribution for \(b=o(\log n/\log\log n)\), for **every** ordinary square witness in the indicated range.
+
+## Effective word floors in shorter portfolios for the shifts \(\pm3\)
+
+Take \(c\in\{-3,3\}\), \(K=\lfloor\log M\rfloor\), and \(R=\lfloor\sqrt{\log M}\rfloor\). Let \(I\) be any interval of \(W\ge n^\alpha\) consecutive start positions in each block (\(0<\alpha\le1\)). Use only even-indexed or only odd-indexed blocks if desired. More precisely, for a fixed \(\epsilon\in\{0,1\}\) consider starts \((2k+\epsilon)n+i\), \(0\le k<K\), \(i\in I\), in the true reciprocal orbit. Define
+\[
+ \rho_I=\liminf_{n\to\infty}
+ \frac{\log(KW)-\log(1+2Kn/T)}{\log M}.
+\]
+If \(\rho_I>0\), choose constants \(0<\rho<\rho_I\), \(0<\delta\le\rho/20\). Uniformly over words of length \(b\le(\delta/16)\log_2\log M\), the frequency in the corresponding nominal cofactor blocks at these starts is at least
+\[
+                      (\rho-3\delta-o(1))\,2^{-b}.
+\]
+One may omit words crossing the edge of a block. In particular, for early ordinary witnesses with \(n<p\le n^C\), \(T\ge p>n\), so \(\rho_I\ge\alpha/(2C)\) uniformly in the location of \(I\). The result also applies when the order is Wieferich, provided the displayed entropy ratio stays positive.
+
+To prove the floor, let \(\mu\) be the empirical circle measure on the selected true orbit points. A dyadic interval of width \(2^{-L}<1/M\) meets at most one orbit residue. Since the selected exponents are distinct and lie in an interval of length at most \(2Kn\), no residue contributes more than \(1+2Kn/T\) starts. Thus the entropy at \(2^L\) satisfies the hypothesis with coefficient \(\rho\) for sufficiently large \(M\). Apply [Bourgain, Lindenstrauss, Michel and Venkatesh, Theorem 3.2](https://www.math.ias.edu/~akshay/research/blmv.pdf) with multipliers 2 and 9 and time bound \(R\). For each nonnegative \(C^1\) function \(f\), some \(s\le L,\ t\le R\) give
+\[
+ (2^s9^t)_*\mu(f)\ge(\rho-3\delta)\int f\,dx-O(R^{-\delta/2}\|f'\|_2).
+\]
+The theorem's entropy-scale restrictions on the fixed \(\delta\) and on \(R\) hold for all sufficiently large \(M\). Here \(9=2^{2n}\bmod M\), so this push changes the empirical average of \(0\le f\le1\) by at most \(O(L/W+R/K)\): shift the start within \(I\) by \(s\), and the block index by \(t\). Smooth the indicator from below in the target interval of width \(2^{-b}\), using transition regions of relative width \(\eta=(\log M)^{-\delta/16}\). Then \(\int f\ge(1-O(\eta))2^{-b}\) and \(\|f'\|_2\le\|f'\|_\infty=O(2^b/\eta)\); the theorem's error is \(O((\log M)^{-\delta/8})=o(2^{-b})\). The two push errors are also \(o(2^{-b})\). The suffix comparison above changes at most \(O((K+L+b)/W)=o(2^{-b})\) of the starts. For the complemented odd blocks the same uniform floor follows by complementing the target word. These are aggregate digit restrictions: they do not by themselves establish an exclusion or normality of an individual cofactor.
