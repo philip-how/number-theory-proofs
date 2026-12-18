@@ -4,7 +4,7 @@ Proofs, LaTeX sources, and Lean formalizations collected in December 2026. The g
 
 ## Selected results
 
-- **Positive density of base-3 non-Wieferich primes.** The lower relative natural density is at least `(3 − 2 log 3)/37`, above **2.16%**, by an asymmetric determinant. This is a separate theorem, not a solution of Erdős #1102. [Proof](proofs/non-wieferich-base-three-density.md)
+- **Positive density of base-3 non-Wieferich primes.** The lower relative natural density is above **2.47%**, by an asymmetric determinant with reflection-rank savings. This is a separate theorem, not a solution of Erdős #1102. [Proof](proofs/non-wieferich-base-three-density.md)
 
 - **Positive density of non-Wolstenholme primes.** More than **25.375%** in lower natural density and more than **35.79%** in lower reciprocal-prime density. This strengthens Bachmann’s infinitude theorem and is separate from Erdős #1102. [Proof and exact certificates](proofs/non-wolstenholme-prime-density.md)
 
