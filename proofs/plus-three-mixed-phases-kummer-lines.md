@@ -55,3 +55,19 @@ Fix an ordinary \(q\ge5\), take \(2q\le P<q^2\), and consider \(p\le P\) with \(
 The answer does not depend on which generator character of order \(q\) was used. By Brun–Titchmarsh the number of candidate \(p\)'s is \(O(P/((q-1)\log(P/q)))\), so at most that many distinct gap classes can arise for any \(n\). For \(P=q^{2-\eta}\), \(0<\eta<1\) fixed, this yields \(O_\eta(q^{1-\eta}/\log q)\) potentially allowed gap classes, with all others excluded unconditionally. This does not exclude a specified small gap, which can be among the exceptions.
 
 The need for a *labeled* prime above \(p\) cannot be removed by multiplying its \(q\)-th power residue symbols over all primes above a rational \(p\) split in \(\mathbb Q(\zeta_q)\). For rational input \(b\), these symbols are the conjugates of one \(\xi\in\mu_q\); their product is \(\xi^{\sum_{r=1}^{q-1}r}=1\) whether \(\xi=1\) or not. Rational norms of these symbols therefore cannot detect the line label.
+
+## A realized marginal obstruction with the fixed norm fields
+
+A family of actual integer powers makes the separation of quadratic-root positions from numerator phases sharp. The shift stays \(+3\). Let \(S\) be any finite set of primes \(p>3\). For each \(p\), choose one positive exponent \(n_p\), prime to \(p\), with \(2^{n_p}\equiv-3\bmod p\). Fix any desired depths \(e_p\ge2\). There is a single positive prime \(b\), with \(b\equiv1\bmod p\) at every tested prime, such that
+\[
+                         v_p((2b^2)^{n_p}+3)=e_p \qquad(p\in S).
+\]
+One can replace any of these tests by avoidance of depth two. The tame order and tame exponent class at every tested prime are unchanged.
+
+Indeed on the principal units modulo \(p^e\), exponentiation by \(2n_p\) is an automorphism. The unique residue of \(b\equiv1\bmod p\) that maps to \(-3\cdot 2^{-n_p}\) gives the hit; select any of its \(p-1\) extensions that do not lift one further step. For avoidance there is only one residue to omit. The constraints combine by CRT, and the resulting reduced class contains primes by Dirichlet. If \(q_p(-3)\ne0\), the square hit is ordinary, since the exact lift gives \(n_p q_p(2b^2)=q_p(-3)\). In the avoidance case one may also exclude the residue making \(q_p(2b^2)=0\): on \(b=1+pt\bmod p^2\) the latter Fermat quotient depends affinely on \(t\) with nonzero slope. If \(q_p(-3)=0\) a unit-exponent square hit instead forces the base to be Wieferich; no ordinary hit is asserted there.
+
+The norm data are literally fixed. At odd \(n\),
+\[
+        2((2b^2)^n+3)=(2^{(n+1)/2}b^n)^2+6,
+\]
+while at even \(n\) the unscaled expression is \((2^{n/2}b^n)^2+3\). Thus the quadratic fields, their root sets at every depth, and any marginal distribution of those roots are independent of \(b\). It is the actual numerator phase that changed, and it can be chosen at the finitely many primes independently as above. This does not vary that phase at the fixed base \(2\), nor does it invalidate joint root–numerator estimates that use the actual base and its height. It rules out deducing such joint control merely from quadratic-root marginals and the tame data, uniformly even over square dilations of the original base.
