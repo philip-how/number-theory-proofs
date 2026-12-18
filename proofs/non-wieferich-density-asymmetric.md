@@ -85,3 +85,56 @@ $$
     -\frac{121}{4080}-\frac{142294539}{6400000000}\right)>0.3346.
 $$
 Both final strict inequalities follow by rational substitution of $G_\alpha>0.14325$ and $\log 2>0.69314718055$ (the latter also follows from the first 20 positive terms of the log series).
+
+## A sharper rational extraction: 33.4745%
+
+The matrix and both rank estimates are unchanged. The same low-prime integral satisfies \(G_{7/8}>0.143445\). For this bound take \(N=2^{23}\) and retain the midpoint intervals on \([1/128,1]\). Each function \(u\,d_E(u)\), \(u\,d_O(u)\), and their maximum is 130-Lipschitz there: every active distance branch has the form \(|x-ju|\) for \(x=1,7/8\) and \(j\le130\), and minimum and maximum preserve the bound. Subtract \(130/(4N)\) from the midpoint sum and discard the nonnegative remaining interval.
+
+For the normalized kernel \(v\) in the [five-scale estimate](non-wieferich-density-tail-certificate.md), use seven scales \(s_j=(1279/1000)6^{-j}\). Set \(c_j=307/200\) for \(j<6\), \(c_6=8/5\), and \(V(t)=\sum c_j v(t/s_j)\). Take the capacity inequality \(V\le 1+(V-1)_+\) inside the target interval. The ordinary lower relative density then exceeds
+\[
+ \frac{\Delta_{7/8}}{12(15/16)^2}\sum c_j s_j
+ -c_0\frac{(s_0-1)^2}{2s_0}-\int_0^1(V(t)-1)_+\,dt.
+\]
+Here the strict bound means that one inserts the strict rational lower estimates for \(\log 2\) and \(G_{7/8}\) in \(\Delta_{7/8}\); the exact expression with the true \(\Delta_{7/8}\) is a weak lower bound. Only the largest scale crosses 1. The following exact arithmetic verifies **lower relative density \(>0.334745\)**; no hypothesis on natural-density existence is needed. The alternative [third-digit valuation saving](non-wieferich-density-third-digit.md) is a separate argument for different \(\alpha\).
+
+~~~python
+from fractions import Fraction as Q
+
+N = 2**23
+den = 48*N
+def dist(x, u, b):
+    j = b+2*max(0,(x-b*u)//(2*u))
+    return min(abs(x-j*u),abs(x-(j+2)*u))
+s = 0
+for i in range(N//128,N):
+    u = 24*(2*i+1)
+    even = min(u//3,dist(den,u,2),dist(42*N,u,1))
+    odd = min(u//2,42*N,dist(den,u,1),dist(42*N,u,2))
+    s += max(even,odd)
+assert s == 484527259395896
+assert Q(s,N*den)-Q(130,4*N) > Q(143445,10**6)
+
+scales = [Q(1279,1000*6**j) for j in range(7)]
+coeffs = [Q(307,200)]*6+[Q(8,5)]
+cuts = Q(1,11),Q(1,7),Q(1,5),Q(1)
+points = sorted({Q(0),Q(1)} | {s*t for s in scales for t in cuts if s*t<1})
+def v(t):
+    if cuts[0]<=t<cuts[1]: return 11*t-1
+    if cuts[1]<=t<cuts[2]: return 4*t
+    if cuts[2]<=t<=1: return 1-t
+    return Q(0)
+def V(t):
+    return sum(c*v(t/s) for c,s in zip(coeffs,scales))
+area = Q(0)
+for a,b in zip(points,points[1:]):
+    lo,hi = sorted((V(a)-1,V(b)-1))
+    if lo>=0: area += (b-a)*(lo+hi)/2
+    elif hi>0: area += (b-a)*hi**2/(2*(hi-lo))
+tail = coeffs[0]*(scales[0]-1)**2/(2*scales[0])
+ln2_lower = Q(69314718055,10**11)
+assert 2*sum(Q(1,(2*j+1)*3**(2*j+1)) for j in range(20)) > ln2_lower
+delta_lower = Q(2807,704) - Q(15,8) - Q(277,256) + ln2_lower + Q(143445,10**6)
+density = delta_lower*sum(c*s for c,s in zip(coeffs,scales))/(12*Q(15,16)**2)-tail-area
+assert density == Q(2073180047533727117836211891579,6193304794348650000000000000000)
+assert density > Q(334745,10**6)
+~~~
