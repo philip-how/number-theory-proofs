@@ -146,3 +146,16 @@ A relation without \(q'\) would either compare a nonzero multiple of \(U\) with 
  \gamma=\frac{b_2-a_1\alpha z}{a_1\alpha-b_1},
 \]
 for a fixed \(\delta'>0\); indeed \(3\rho-2<0\) and \(-1-\nu<0\). The algebraic height of \(\gamma\) is \(o(H)\). Finally apply the same theorem to \((p_0,U,1)\), using \(p_0-\mu U-\gamma,U,1\) at infinity and coordinates at the finite places. The factor \(U\) cancels, leaving a negative power from the affine approximation. A traced rational relation of height \(o(H)\) would force \(\mu\) to be rational, by dividing by \(U\) and applying the height inequality once more. This contradiction proves the wider residue-constrained bound.
+
+If in the preceding residue theorem \(W\mid N\) and the shift has a representative \(t_0\bmod W\) of log height \(o(\log N)\), the exponent improves further to
+\[
+ 0<\rho<\min\{2/3,(1+2\omega)/4\},\qquad
+ |t|\le x^{e-\nu},\qquad \nu>\max\{-1,\rho-2\omega\},
+\]
+provided \(z\ne0\). This includes fixed shifts and fixed nonzero residues, but the shift itself need not be small compared with \(W\). In particular this version has first-power divisor exclusions when \(e=1\).
+
+To see the second finite-place gain, let \(c_2\) be the rational coefficient of \(p^2\) in the Taylor expansion and let \(D\) clear its denominator. Replace \(q'\) by
+\[
+ q''=D z^e q-Dc_2 z^e p^2-D(t_0-c_2 z^{e+2}).
+\]
+This is integral and divisible by \(W\) because \(p^e q=N+t\), \(W\mid N\), and \(p\equiv z\bmod W\). The Taylor form for \(q''\) is the preceding form multiplied by \(z^e\), with the indicated constant removed. Use the vector \((q'',U^2,p_0 U,U,1)\) to track it. All coefficients of the constant form have height \(o(H)\), so the infinite bounds are unchanged in the exponent, while the finite gain is now \(U^{-4d}W^{-2d}\). The relation again must involve \(q''\). After identifying the leading center relation, the additional constant in the rational relation just gives a term \(O(U^{-1+o(1)})\) upon solving for \(p_0\). The same affine approximation yields a power error because \(3\rho-2<0\) and \(-1-\nu<0\). The contradiction proceeds with \((p_0,U,1)\) as before.
