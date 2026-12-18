@@ -1,6 +1,6 @@
 # Opposite squarefree covers with identical base-2 orders at every prime
 
-*AI-assisted proof note. The opposite-cover construction is unconditional; the refinement giving arbitrarily small reciprocal-prime weight uses Dedekind ERH. These are profinite bases, not ordinary integer bases.*
+*AI-assisted proof note. The opposite-cover construction is unconditional. The original sparse perturbation for the good profile uses Dedekind ERH; the final section proves much stronger unconditional sparsity for perturbations yielding the bad profile. These are profinite bases, not ordinary integer bases.*
 
 Fix finitely many colors \(s\ge0\) for which the actual Fermat seed \(F_s=2^{2^s}+1\) is squarefree. After prescribing the exact coordinate \(2\in\mathbf Z_p\) at any finite prime set, there are profinite bases \(a,b\in\widehat{\mathbf Z}\), both congruent to \(2\) modulo **every** prime, such that:
 
@@ -35,3 +35,23 @@ The bound is uniform in \(k\) (each prime not dividing \(k\) forbids two classes
 Partial summation yields \(\sum_{p\in U,p>Z}1/p\ll_S\log\log Z/\log Z\); in particular the series converges. Freeze all \(p\le Z\) as well as the initially prescribed primes. The second profile changes only a subset of \(U\cap(Z,\infty)\). The first changes that type of prime plus finitely many exceptions from larger \(k\); choose these finite exception primes as far out as necessary (their exact orders tend to infinity with \(k\)). Choosing \(Z\) and the finite exception primes sufficiently large gives the arbitrary reciprocal weight bound.
 
 This limits arguments that only use full order data, or that discard a tail of summable exceptional local perturbations. It does not rule out an argument exploiting the actual integer \(2\), the simultaneous coherence of all of its square-level digits, or the necessary archimedean heights of its factors. Finite truncations of either profile can be matched by integer CRT, but not the infinite behavior by that argument.
+
+
+## Unconditional sparse perturbations covering every color at once
+
+The perturbation producing the **bad** profile can be made unconditionally much sparser than the preceding finite-color construction. For any fixed finite set of coordinates, there is a single profinite \(a\) preserving those coordinates, every actual order modulo an odd prime, and all the actual coordinates of pure dyadic order. In this model every color has only finitely many locally squarefree rows. The changed set satisfies
+\[
+ \#\{p\le Y:a_p\ne2\}\ll Y\exp\!\left(-c\frac{\log Y}{\log\log Y}\right)
+\]
+for an absolute \(c>0\). Its tail reciprocal sum can be made arbitrarily small by retaining all actual coordinates up to a sufficiently large bound. Every fixed logarithmically weighted reciprocal sum converges as well.
+
+For each \(M=2^{s+1}r^j\), \(s\ge0\), \(r\) an odd prime, \(j\ge1\), beyond a fixed cutoff, select the largest prime factor \(p_M\) of \(\Phi_M(2)\). By [Stewart, *On divisors of Lucas and Lehmer numbers*, Theorem 1](https://arxiv.org/abs/1008.1274),
+\[
+ p_M>M\exp(\log M/(104\log\log M))
+\]
+once \(M\) is large. In particular \(p_M>M\), so the cyclotomic factor criterion forces \(\operatorname{ord}_{p_M}(2)=M\). Distinct indices have distinct selected primes. If \(p_M\le Y\), then either \(M\le\sqrt Y\) or
+\(M\le Y\exp(-\log Y/(208\log\log Y))\). Counting all possible indices already gives the claimed upper bound, without any distribution assumption on prime parameters.
+
+At each selected prime change the local lift to \(\omega_{p_M}+p_M^2\); keep the other coordinates actual. In color \(s\), any odd multiplier \(u\) with a prime power \(r^j\mid u\) such that \(M=2^{s+1}r^j\) exceeds the cutoff is now hit by that square. For fixed \(s\), only finitely many odd \(u\) avoid all these prime powers, including when \(s\) is so large that every \(r\) is selected already at \(j=1\). Raising the cutoff retains any preassigned finite set of coordinates. Partial summation proves the stated convergence for the changed-prime set. This argument does not supply an unconditional sparsity bound for the perturbations producing the **good** profile above.
+
+One may also enforce the same counting estimate on the **entire** depth-two prime support of a synthetic bad profile, not just on the changed primes of the previous construction. Keep the selected depth-two lifts, the frozen primes, and every actual pure-dyadic-order coordinate. Reset all remaining odd coordinates to \(\omega_p+p\). The other possible contributors are thus a finite set and primes of pure dyadic order. The latter count is \(O(\sqrt Y)\): for \(2^{s+1}\le\sqrt Y\) sum the logarithmic sizes of the corresponding Fermat seeds (a geometric sum \(O(\sqrt Y)\)); for \(2^{s+1}>\sqrt Y\), count \(p=1\bmod 2^{s+1}\) by spacing and sum a geometric series. This model preserves all Fermat seed valuations and all tame ranks. It need not approximate the actual \(2\) outside the frozen coordinates and pure-order primes, and its artificial square divisors need not obey the size constraints of any ordinary integer value \(2^n+1\).
