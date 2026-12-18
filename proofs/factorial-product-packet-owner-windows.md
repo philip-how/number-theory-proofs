@@ -97,3 +97,28 @@ For example, with exact packing \(D=1\), even \(t\) and \(e\), and \(c>0\), this
  \left(\frac{W}{C_c U t^{e-1}}\exp(\kappa'\sqrt n)\right)^{1/(t-e+1)}
 \]
 with a sufficiently small absolute \(\kappa'>0\). For \(c<0\) and even \(t\) it rules out the negative side; for \(c<0\) and odd \(t\) it rules out both sides for even \(e\). In the rational case a factor \(\operatorname{sf}(D)\) also appears in the denominator of the radius. Hence this improvement need not persist if the denominator has a large parity kernel. On the sign-compatible side, given a uniform bound \(K_0\) on \(K\) throughout a window satisfying (*), (1) still limits the normalized quotients to \(O(\sqrt{K_0/\operatorname{sf}(|cD|)}+1)\) choices. For each nonzero \(k\) the equation \(kp^e=cD+UR_e\) has at most \(t\) integer offsets, being a polynomial equation of degree at most \(t\) that is nonzero at \(a=0\) under the stated margin. This is a restricted arithmetic alternative, not a universal exclusion of all offsets.
+
+
+## Wider deterministic windows at depth two or more by rounding up
+
+For depths \(e\ge2\) one need not balance numerator and denominator separately below \(W\). Fix \(B\ge2\), a constant \(C>1\), and \(0<\varepsilon<1-1/C\). Keep \(m_i\ge n/(\log n)^B\), but take
+\[
+   C B\, n\log\log n/\log n\le K\le n/2,\qquad
+   t=\max(\lceil n/K\rceil,e),
+\]
+with \(e\le O(\log n/\log\log n)\). Then uniformly for large \(n\),
+\[
+   |a|\le W^{(1-1/C-\varepsilon)/(t-e+1)}
+   \quad\Longrightarrow\quad (W+a)^e\nmid n!+c .
+\]
+No primality is needed. In particular, in the earlier \(C=8\) range one can replace the exponent \(1/[8(t-e+1)]\) by any fixed constant less than \(7/8\) divided by \(t-e+1\), using this upward rounding. If \(e\ge\lceil n/K\rceil\), the exponent is simply \(1-1/C-\varepsilon\).
+
+Indeed \(tK\ge n\), so the small-prime contribution to \(\log U\) contains no positive rounding loss. The same Legendre and Mertens argument, still with \(tK=O(n)\) whenever \(t=\lceil n/K\rceil\), gives
+\[
+ \log U\le Bn\log\log n+O_B(n)\le(1/C+o(1))\log W.
+\]
+If \(e>\lceil n/K\rceil\), first apply this numerator bound at \(t_0=\lceil n/K\rceil\); increasing \(t_0\) to \(e\) cannot increase the reduced numerator. At the rounded-up \(t\) we have \(\log D\le (tK-n)\log n+Bn\log\log n+O_B(n)\). When \(t=\lceil n/K\rceil\), the overshoot is at most \(K\), so \(D\le W^{1+1/C+o(1)}=o(W^e)\). In the larger case \(t=e\), use \(\log(n!)\ge2\log W\) directly by multinomial packing at depth 2, giving \(D=UW^e/n!\le W^{e-2+1/C+o(1)}=o(W^e)\). The latter avoids multiplying a relative height error by a growing depth. Finally, the nonzero binomial remainder has top size
+\[
+ O\big(Ut^{e-1}\max(1,|a|)^{t-e+1}P^{e-1}\big)=o(P^e),\qquad P=W+a,
+\]
+and the constant term is \(o(P^e)\) by the denominator bound. A Bertrand prime still gives nonvanishing exactly as before, since all the packet components are at most \(n/2\). This enlargement is only for the specified product centers.
