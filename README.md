@@ -4,6 +4,8 @@ Proofs, LaTeX sources, and Lean formalizations collected in December 2026. The g
 
 ## Selected results
 
+- **Positive density of base-3 non-Wieferich primes.** The lower relative natural density is at least `(3 − 2 log 3)/37`, above **2.16%**, by an asymmetric determinant. This is a separate theorem, not a solution of Erdős #1102. [Proof](proofs/non-wieferich-base-three-density.md)
+
 - **Positive density of non-Wolstenholme primes.** More than **25.375%** in lower natural density and more than **35.79%** in lower reciprocal-prime density. This strengthens Bachmann’s infinitude theorem and is separate from Erdős #1102. [Proof and exact certificates](proofs/non-wolstenholme-prime-density.md)
 
 - **Large square parts from hypothetical Fermat covers.** A persistent cover across twelve seed colors would force Mersenne square-root parts above `N^13` by an unbounded factor on explicit squarefree-odd-part exponents. A stronger fixed power is conditional on Dedekind GRH. [Proof](proofs/fermat-prime-companion-chain-amplification.md)
@@ -195,6 +197,8 @@ Both fixed-shift squarefreeness questions remain open. The notes below constrain
 | Actual factorial phase clusters | Counts screened occurrences of genuine Wilson–harmonic phases near rational anchors at every fixed depth, without assuming phase equidistribution. | [Proof note](proofs/factorial-actual-phase-clusters.md) |
 | Factorial endpoint uniqueness at higher depths | At most one contact per prime in explicit growing complement windows, with signed polynomially bounded shifts, even at growing depth. | [Proof note](proofs/factorial-endpoint-higher-depth-uniqueness.md) |
 | Balanced coordinates for the shifted-power lift | Thins the skew-lattice branch and gives an exact sparse progression test for the actual wild lift in the remaining band; no general singleton bound follows. | [Proof note](proofs/shifted-powers-balanced-labeled-lifts.md) |
+| Split factorial square tests and octic exclusions | Exact cubic, quartic and octic lifts, plus abundant split primes with no tame contact in four specified corridors. | [Proof note](proofs/factorial-cubic-quartic-octic-singleton-lifts.md) |
+| The effective-ABC Wieferich threshold | Explicit four-log count criterion and rigidity of a hypothetically saturated prime-rank cover. The required Wieferich estimate remains open. | [Proof note](proofs/fermat-effective-abc-wieferich-spectrum.md) |
 | Rational phase screens for shifted powers | Unconditional local density limits for growing screens including common Wieferich primes, with uniform and typical short intervals and polynomial exponent parameters. Unscreened witnesses remain open. | [Short intervals](proofs/shifted-powers-growing-rational-wild-screens.md) · [Polynomial exponents](proofs/dyadic-rational-screens-power-exponent-parameters.md) |
 | Actual paired Fermat factors and balanced rational screens | Small-cofactor collapse and thin noncentral exclusions are unconditional on balanced ranks. A conditional sieve extends prescribed paired cofactor relations to polynomial size. Neither controls arbitrary primitive square owners. | [Balanced screens](proofs/fermat-balanced-rational-screen-collapse.md) · [Conditional paired sieve](proofs/fermat-polynomial-paired-cofactor-sieve.md) |
 | Limits of averaged factorial carry tests | Synthetic singleton edits preserve tame signs, Wilson reflection and prescribed moments. They are not integer factorials. | [Proof note](proofs/factorial-singleton-carry-diagnostic-limit.md) |
