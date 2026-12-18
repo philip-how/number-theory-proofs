@@ -122,3 +122,28 @@ If \(e>\lceil n/K\rceil\), first apply this numerator bound at \(t_0=\lceil n/K\
  O\big(Ut^{e-1}\max(1,|a|)^{t-e+1}P^{e-1}\big)=o(P^e),\qquad P=W+a,
 \]
 and the constant term is \(o(P^e)\) by the denominator bound. A Bertrand prime still gives nonvanishing exactly as before, since all the packet components are at most \(n/2\). This enlargement is only for the specified product centers.
+
+
+## Higher quotient powers, with the precise exceptional square class
+
+At a **fixed** depth \(e\ge2\) (odd or even), there is a sharper quotient classification on a slightly smaller conductor scale. Keep the same remainder, size and nonvanishing assumptions used to define \(k=(cD+U R_e)/p^e\) and \(|k|\le K\) above. Let
+\[
+ D_e=\prod_{q\mid D} q^{\,v_q(D)\bmod e}.
+\]
+Using checked Dedekind ERH, for a sufficiently small constant \(\kappa_e>0\) the condition
+\[
+       \log(2|c|D_e\max(1,K))\le \kappa_e\,\frac{\sqrt n}{\log n}
+\]
+forces
+\[
+ \frac{k}{cD}\in(\mathbb Q^\times)^e,\quad\text{or, only if } 8\mid e,
+ \qquad \frac{k}{cD}\in 2^{e/2}(\mathbb Q^\times)^e.
+ \tag{2}
+\]
+Consequently there are \(O_e(K^{1/e}+1)\), rather than \(O(\sqrt K+1)\), possible nonzero quotient integers in such a window. Each arises at no more than \(t\) offsets, by the same polynomial equation.
+
+For proof, set \(a_0=k/(cD)\). After removing a rational \(e\)-th power, it has an integral representative of log height \(O_e(\log(2|c|D_e|k|))\): reduce all prime exponents modulo \(e\), retaining the sign when necessary. Every prime \(q\in(n/2,n]\) is prime to \(p,k,c,D\), and \(kp^e\equiv cD\bmod q\) shows that \(a_0\) is an \(e\)-th power at all these primes. If \(a_0\) is not an \(e\)-th power in \(\mathbb Q(\zeta_e)\), the splitting field of \(T^e-a_0\) over \(\mathbb Q\) has a nonidentity radical automorphism fixing the roots of unity. It acts on the roots of \(T^e-a_0\) by a nontrivial translation, and has no fixed root. Its conjugacy class gives primes where the polynomial has no root. The degree is bounded in terms of \(e\); the logarithm of its discriminant is \(O_e(\log(2|c|D_e|k|))\), by adjoining the radical of the integral representative and the fixed cyclotomic field. The [effective Chebotarev prime-interval estimate](https://www.cambridge.org/core/services/aop-cambridge-core/content/view/25D6EF9E08627D9EC8BE29188F4B84D8/S0008414X00025438a.pdf/div-class-title-the-square-sieve-and-the-lang-trotter-conjecture-div.pdf), with the fixed degree and the stated conductor margin, supplies such a prime in \((n/2,n]\). This contradicts the remainder congruence.
+
+Thus \(a_0\) has an \(e\)-th root in the cyclotomic field. For odd \(e\), its real root lies in the totally real subfield and has only one possible real conjugate, hence is rational. For even \(e\), the quadratic argument above first shows \(a_0>0\) (its conductor bound is weaker, and \(\operatorname{sf}(D)\le D_e\)). Its positive \(e\)-th root in the totally real subfield has at most two possible real conjugates, so \(a_0=r^{e/2}\) for a positive rational \(r\). Write \(2^s\Vert e\). If \(\sqrt r\notin\mathbb Q(\zeta_{2^s})\), the same Chebotarev argument in \(\mathbb Q(\zeta_{2^s},\sqrt r)\) supplies a prime \(q\equiv1\bmod2^s\) in the window where \(r\) is nonsquare. Then the discrete logarithm of \(r^{e/2}\) in \(\mathbb F_q^\times\) is divisible by \(2^{s-1}\) but not \(2^s\), contrary to its being an \(e\)-th power. This second field has the same log discriminant bound: \(r\) can be stripped of the rational square coming from the removed \(e\)-th power in \(a_0\). Hence \(\sqrt r\in\mathbb Q(\zeta_{2^s})\). The real subfield has no quadratic subfield for \(s\le2\), and has just \(\mathbb Q(\sqrt2)\) for \(s\ge3\). This proves (2), including the exceptional possibility at multiples of 8.
+
+For each of the two allowed rational classes in (2), the prime valuations of \(k\) modulo \(e\) are determined by \(cD\); \(|k|\) must therefore be its fixed \(e\)-free representative times an integer \(e\)-th power. The sign is also fixed in the even case. This yields the claimed quotient count. It gives no classification when the actual normalized quotient has arbitrarily large height or the prime is outside the packet window.
