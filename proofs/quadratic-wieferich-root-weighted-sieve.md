@@ -81,3 +81,33 @@ This even excludes first-power hits by the tame branch. No square-hit distributi
 The same progression clears ordinary squares jointly through \(Y=o(X(\log X)^{1+\min(\delta,1/2)})\), with the limiting positive fraction made arbitrarily close to one by choosing \(B\) large before \(X\). Here is a uniform check of the ordinary part. For a compatible supporting prime let \(g=\gcd(d_p,M^2)\), so \(g\mid a_p\) and \(m=d_p/g\) is a multiple of \(\operatorname{ord}_p(-3)\), hence \(m\gg\log p\). The reduced congruence for \(u^2\bmod m\) has a unit leading coefficient. At each prime power it is covered by the standard square-root classes after extracting the valuation: their total reciprocal modulus is \(O(1/\sqrt m)\) after CRT, and the number is \(O(2^{\omega(m)})\). This last uniform density factor follows for each odd prime at least 5 from the gain \(2/\sqrt q<1\) at a nonzero target, and the bounded factors at 2 and 3 are harmless. The lifted component imposes at most two classes modulo \(p\), coprime to \(m\), because \(p>B\) and the prime is ordinary. Up to \(P_*=X/(\log X)^4\) the resulting tail is bounded by \(O(X\sum_{p>B}1/(p\sqrt{\log p}))+o(X)\), using \(\sum_{h\le P_*}2^{\omega(h)}\ll P_*\log P_*\) for the class-count errors. Above \(P_*\), use just the at-most-two wild classes and the [quadratic support count](polynomial-exponents-sparse-prime-support.md): the endpoint term is \(o(X)\) for \(Y=o(X(\log X)^{3/2})\), and the prime harmonic term in this band is \(o(X)\). Thus the actual loss from the ordinary tail also tends to zero uniformly in the choice of \(M\).
 
 The progression has positive density for every fixed \(M\). The result excludes all ordinary squares and the stated common-Wieferich branch within the cutoff, not generic common-Wieferich squares of larger residual index, nonunit phases, or the unrestricted large-prime tail.
+
+## 5. Nonunit phases and partial absorption of the index
+
+The weighted period bounds extend to **all** tame quadratic-supporting primes with
+\[
+ i_p=\frac{p-1}{\operatorname{ord}_p(-3)}\le p^\beta,\qquad
+ \omega(d_p)\le c\log\log p .
+\]
+Here “quadratic-supporting” means \(\rho_p>0\); it is a property of actual first-power contacts. Write \(g_p=i_p/k_p=\gcd(d_p,a_p)\). In fact, for every fixed \(0\le\vartheta<1/2\), (1) holds with the count proxy \(4\sqrt{g_p}\,2^{\omega(d_p)}\) instead of \(\rho_p\) in its first assertion, and
+\[
+ \sum_{p\ {\rm in\ this\ enlarged\ branch}}
+ \frac{g_p^{\vartheta}\,4\sqrt{g_p}\,2^{\omega(d_p)}}{d_p}<\infty .
+ \tag{3}
+\]
+For a prime power \(q^v\mid d_p\), the local square-root count is at most \(2q^{\min(v,v_q(a_p))/2}\) at odd \(q\), and at most \(4q^{\min(v,v_q(a_p))/2}\) at 2. This follows by extracting the valuation of the phase; thus the indicated proxy really bounds the root count.
+
+For the proof work in \(F_{k,i}=\mathbb Q(\zeta_i,2^{1/k},(-3)^{1/i})\), of degree \(\gg k i\varphi(i)\) by the [mixed Kummer degree estimate](plus-three-mixed-index-period-summability.md). Use auxiliary \(q\nmid6i\) rather than \(q\nmid6k\). On \(q\mid d_p\) outside \(6i\) both radical coordinates are again nonzero, so the local moment sieve is unchanged. The split field is disjoint from the auxiliary compositum for the same reason: its commutator is supported on prime divisors of \(i\), and it is unramified at the auxiliary cyclotomic primes. For \(i=kg\), the normalized period-weighted main coefficients, including \(g^\vartheta\sqrt g\), are bounded by a constant times
+\[
+ \frac{2^{\omega(kg)}(kg/\varphi(kg))^{O(1)}}
+      {k\,g^{1/2-\vartheta}\varphi(kg)} .
+\]
+Their sum is finite, by separating \(k,g\) and using \(\varphi(kg)\ge\varphi(k)\varphi(g)\). The error times \(k g^{1/2+\vartheta}/Y\) costs at most the error times \(i/Y\); summing over \(i\le(2Y)^\beta,\ k\mid i\) again gives a power saving. This proves (3) and the unweighted proxy estimate.
+
+For any **fixed** smooth multiplier \(M\), the actual square-hit density from this common-Wieferich branch through the cutoff of Section 4 equals its limiting finite-CRT density; no positivity is asserted in full generality. Indeed \(h=\gcd(d_p,M^2)\) must divide \(g_p\), and the reduced root fraction for \(u\) is at most
+\[
+    \frac{4\,2^{\omega(d_p)}\sqrt{g_p h}}{d_p}.
+\]
+Here the reduced phase has \(\gcd\) with the new modulus \(d_p/h\) equal to \(g_p/h\); the local root count just used proves the bound. For fixed \(M\) this is at most \(|M|\) times the \(\vartheta=0\) summable proxy, while the endpoint count is still bounded by the unweighted proxy in (1).
+
+A uniform positive-density conclusion on a suitable \(M=M_B\) does hold for the subbranch \(h\le g_p^{1-\epsilon_1}\), for any fixed \(\epsilon_1>0\), and one may simultaneously include all \(g_p\le G\) for any fixed \(G\). Choose \(0\le\vartheta<1/2\) with \(2\vartheta\ge1-\epsilon_1\); then (3) dominates the reduced fractions uniformly in \(M\) in the first subbranch, and \(h\le G\) suffices in the second. Choose \(B\) large as in Section 4 before choosing the fixed smooth \(M_B\). The reduced ordinary losses are uniformly small as there, and the unweighted proxy handles endpoint errors through the same growing cutoff. What remains uncontrolled includes phases for which the progression absorbs almost the whole unbounded \(g_p\), as well as larger indices and primes.
