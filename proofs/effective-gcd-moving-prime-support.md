@@ -85,3 +85,17 @@ where the intended sum is over the **union** of the supports of the two reduced 
 with truncated iterated logarithms and an absolute constant. For bounded \(E\) this includes the elementary minimum-height bound. For large \(E\), argue with this new right-hand side. Then \(R\log(R+1)\le c_0\log_2 E\) and \(\min(n,m)\gg N\log_3 E/\log_2 E\). At both Subspace steps the multiplier is now \(E^{o(1)}\), and the sum of selected log prime norms is at most \(S_0=N/E\), giving a threshold negligible against the point height. The coefficient bounds, the small-place cutoff \(C_1R^4(T+1)\), and the resultant coefficient heights are all \(E^{o(1)}\). Thus the discarded places have total mass at most \(N E^{-1+o(1)}=o(\min(n,m))\). The second-stage exponent parameter is still at most a fixed power of \(\log_2 E\), and the rational root-height contradiction is unchanged. This keeps track of the available support margin rather than imposing a fixed power saving in it.
 
 For fixed \(c,d\ne0\) and \(m_0>n_0\) with both indices sufficiently large, apply this to \(u=(n_0!/c)^2,\ v=(m_0!/d)^2\). They are independent: choose a prime \(q\in(m_0/2,m_0]\) avoiding \(cd\). Its valuation in the larger factorial is one, and in the smaller is zero or one. In the former case dependence is impossible; in the latter the two normalized rationals could be dependent only if equal, which is impossible for large \(n_0\) because \(m_0!/n_0!\ge n_0+1\). The support ratio satisfies \(E\gg\log m_0\). The support part of the full shifted gcd is bounded for fixed \(c,d\) (at a prime at most \(m_0\) the larger shifted factorial can have only a fixed valuation from \(d\), once \(m_0\) is large). Thus (3) recovers, in two-scale form, the [effective shifted-factorial common-divisor bound](factorial-shifted-gcd-global.md), without a real curve-exclusion or Stirling approximation argument to the top face. It also applies to the common gcd away from the support when the shifts move with \(\log(2|c|)+\log(2|d|)=O(m_0)\) and the normalized rationals are independent. A coincidence of the normalized rationals must still be treated separately; it cannot be included as a general gcd bound.
+
+
+## Consequence for neighboring radicals of actual dyadic factors
+
+Take \(p\mid 2^r+c\) with fixed \(c\ne0\), \(p\nmid2c\), and suppose \((2^r/c)^2\) and \((p\pm1)^2\) are independent. With \(s=1+\log\operatorname{rad}(p\pm1)\), the support-ratio form gives
+\[
+ \log p\ \ll_c\ r\,\frac{\log_3(r/s)}{\log_2(r/s)},
+\]
+with the same truncated convention. Indeed \((p\pm1)^2\) is a unit congruent to 1 at \(p\), and its height is \(O(\log p)\); the joint radical log support is \(s+O_c(1)\). In particular \(\log\operatorname{rad}(p\pm1)\le r^{1-\delta}\) implies \(\log p\ll_{c,\delta} r\log_3 r/\log_2 r\), with **no product-of-generator-heights budget**. Conversely, if \(f\ge1\) and \(\log p\ge r/f\), the same bound implies
+\[
+    1+\log\operatorname{rad}(p\pm1)
+         \ \gg_c\ r\exp\big(-\exp(C_c f\log(2f))\big).
+\]
+This follows by inverting \(x/\log x\ll_c f\) at \(x=\log_2(r/s)\), taking the bounded-\(x\) regime trivially. The actual first-power constraint also applies to such square owners. It does not give an effective radical hypothesis for generic neighbors.
