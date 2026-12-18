@@ -4,9 +4,10 @@ Proofs, LaTeX sources, and Lean formalizations collected in December 2026. The g
 
 ## Selected results
 
-- **Positive density of non-Wolstenholme primes.** At least **25.002%** in lower natural density and more than **35.79%** in lower reciprocal-prime density. This strengthens Bachmann’s infinitude theorem and is separate from Erdős #1102. [Proof and exact certificates](proofs/non-wolstenholme-prime-density.md)
+- **Positive density of non-Wolstenholme primes.** More than **25.325%** in lower natural density and more than **35.79%** in lower reciprocal-prime density. This strengthens Bachmann’s infinitude theorem and is separate from Erdős #1102. [Proof and exact certificates](proofs/non-wolstenholme-prime-density.md)
 
 - **Private exact-once primes in fixed-shift windows.** Every row in the stated windows has primes dividing it exactly once and dividing no other tested row. This gives independent power classes, not squarefreeness. [Proof](proofs/shifted-rows-local-private-exact-once-primes.md)
+- **Prime-averaged factorial multiplicity.** For density-one primes, every actual factorial residue has at most `p^(3/5+ε)` representatives up to a factor depending on `ε`. A lift-sensitive triple resultant also gives polynomial-width windows with at most two hits. [Proof](proofs/factorial-average-residue-multiplicity-resultants.md)
 - **A logarithmic saving for factorial Fermat digits.** A prescribed digit occurs in at most `O(p/loglog p)` actual factorial rows below `p`, uniformly even for the stated growing menus. This is information at the square modulus, not a solution of fixed-shift squarefreeness. [Proof](proofs/factorial-fermat-digit-logarithmic-saving.md) · [Algebraic tests for rational-function digits](proofs/fermat-quotient-rational-function-fibers.md)
 - **Prime support and actual dyadic square divisors.** An effective uniform Kummer sieve applies to whole menus of exponents; conductor and ray fields encode actual `+1` depths and ranks; the `+3` cofactor formulas constrain even very large owners. [Uniform prime support](proofs/uniform-kummer-prime-support-menus.md) · [Wieferich ray fields](proofs/wieferich-ray-fields-disjointness.md) · [Fixed +3 cofactors](proofs/plus-three-cofactor-chunk-noncancellation.md)
 
