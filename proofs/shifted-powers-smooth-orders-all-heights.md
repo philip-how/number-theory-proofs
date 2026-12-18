@@ -43,3 +43,15 @@ In particular a bounded number of prescribed ranks \(d\to\infty\) with \(d=O(X)\
 Let \(n=r\) be prime in \([X,2X]\). At a tame hit, \(e=\operatorname{ord}_p(s)=d/\gcd(d,r)\). Thus either \(e=d\) or \(d=r e\). In the latter branch the prime \(p\) itself determines the only possible prime row \(r=d/e\), and satisfies \(p>r\). Since \(p\mid s^e-1\), the number of affected prime rows with \(e\le E\) is \(O_c(E^2/\log X)\). In particular \(E=o(\sqrt X)\) gives a density-one exclusion, with no upper bound on the witness prime. This keeps the order-drop branch distinct from the equal-order case, which generally contains the hard support.
 
 For genuine common-Wieferich squares in this branch, one has \(p^2\mid s^e-1\). By the [checked effective abc bound](https://math.mit.edu/~drew/abc/), the log of the repeated-prime product of \(s^e-1\) is \(O_c(e/\log_3 e)\), giving \(O_c(E^2/(\log X\log_3 E))\) rows for large \(E\). Thus \(E=o(\sqrt{X\log_3X})\) is enough there. These are actual no-height-cap exclusions for restricted ranks, not exclusions of all ordinary or all common-Wieferich owners.
+
+### Small primes and common-Wieferich prime-power orders
+
+The ordinary conclusions also hold for all \(p>Z(X)\) with any \(Z(X)\to\infty\), not just for \(p>X\). For periods \(pd\le\sqrt X\), Brun–Titchmarsh on prime rows (or integer progression counting on integer rows) gives an \(o(1)\) relative loss from the summable reciprocal-totient tail over \(p>Z(X)\). This tail follows from the two-base rank count: on \(p\asymp P\), dyadic \(d\le P^{2/3}\) contributes at most \(O(d^{1/2}(\log_2P+1)/(P\log P))\) to \(\sum1/\varphi(pd)\); for larger \(d\) use \(O(P/\log P)\) primes. For periods exceeding \(\sqrt X\), \(p>X^{1/4}\), so the log-weight count still uses \(\log p\gg\log X\); the multiplicity term \(X/(pd)\) is negligible by the same tail argument. Fixed small primes may instead be handled by their exact residue classes.
+
+For common-Wieferich primes, on prime exponents \(n\in[X,2X]\) one can allow the entire rank to be a power \(d=\ell^j\le X^{1-\varepsilon}\) of **one fixed prime** \(\ell\). Fix any \(v>0\) and count only \(p\ge X^v\), with no upper bound on \(p\). There are \(O_c(d f(d)/\log X)\) possible square witnesses at each exact rank, by the gcd bound. If the corresponding class modulo \(d\) is nonunit, no such prime row can lie in it, since \(\ell<X\). Otherwise Brun–Titchmarsh bounds its prime-row size by \(O_\varepsilon(X/(\varphi(d)\log X))\). Thus the loss relative to \(X/\log X\) is
+\[
+ O_{c,\varepsilon,v,\ell}\left(
+        \frac1{\log X}\sum_{\ell^j\le X^{1-\varepsilon}} f(\ell^j)\right)
+         =o(1),
+\]
+using \(d/\varphi(d)\ll_\ell1\) and Cesàro summation. This covers unit phases, which are not subject to the order-drop argument.
