@@ -124,3 +124,6 @@ As a second example, fix \(0\le m<p\) and let \(G_m(j)=q_p\binom{m}{j}\) for \(0
  q_p\!\left(\frac{\prod_{i=0}^{h-1}(m-j-i)}{\prod_{i=1}^{h}(j+i)}\right)=0.
 \]
 For \(m<p-1\) and \(1\le h<p\), the numerator and denominator have simple reductions separately, and their two length-\(h\) intervals of roots coincide only if \(m=p-1\). Thus the reduced ratio is nonconstant. The uniform moving-coefficient estimate gives the same spacing argument for a prescribed binomial digit. Uniformly over \(m,\tau\), its count is \(O((m+1)/\log\log p+p\exp(-c(\log p)^{0.95}))\) for an absolute \(c>0\). In the exceptional case \(m=p-1\), expansion of \(\binom{p-1}{j}=(-1)^j\prod_{i=1}^j(1-p/i)\) gives \(G_{p-1}(j)=H_j\), whose fiber bound \(O(p^{2/3})\) follows from the short-gap argument in the factorial note.
+
+
+The [exact arithmetic checker](../code/factorial-finite-log-identities-check.js) verifies the quadratic unramified quotient identities at 31,250 sample arguments from 144 nonsplit prime/field cases through \(p=500\). The power saving is independent of these finite checks.
