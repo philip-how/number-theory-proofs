@@ -4,6 +4,8 @@ Proofs, LaTeX sources, and Lean formalizations collected in December 2026. The g
 
 ## Selected results
 
+- **Positive density of non-Wolstenholme primes.** At least **25.002%** in lower natural density and more than **35.0183%** in lower reciprocal-prime density. This strengthens Bachmann’s infinitude theorem and is separate from Erdős #1102. [Proof and exact certificates](proofs/non-wolstenholme-prime-density.md)
+
 - **Exact prime squares for bounded positive factorial products.** Eighteen factorials cover every unit modulo a sufficiently large prime square. Twenty-two can hit any lower class and avoid a specified lift modulo the prime cube, using arguments at most `p/2 + O(p^(6/7))`. This gives infinitely many exact-square hits for any fixed shift of bounded factorial **products**, not of a single factorial. [Proof and certificate](proofs/factorial-bounded-products-prime-power-lifts.md)
 - **Simultaneous screening on fixed Fermat prime-power rays.** Across any finite list of rays, a growing initial range of primitive prime candidates is eliminated on many layers, including prime layer indices. Large Wieferich witnesses remain possible. [Proof](proofs/fermat-fixed-prime-power-ray-screening.md)
 - **Fixed-shift factorial windows and near-prime bounds.** Opposite inert twelfth signs clear one entire window for any fixed factorial shift and give exact lift formulas. A sharper rank-two height and certified overlaps improve the ordinary-square cutoff for prime-exponent `2^r+3` to `2.84379r` on a positive proportion of rows. [Factorial windows](proofs/factorial-complementary-twelfth-prime-power-corridors.md) · [Fixed +3 cutoff](proofs/plus-three-prime-cutoff-exact-height.md)
