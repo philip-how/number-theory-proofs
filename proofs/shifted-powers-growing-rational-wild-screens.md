@@ -60,6 +60,61 @@ None of these arguments bounds the unscreened wild residue of an actual fixed-ba
 
 
 
-With Dirichlet GRH one can also take \(Z=c_0\log X\) in the small prime-row screen, and hence use \(AB=o((\log X)^{2/3})\) there in the all-witness assertion. Take \(c_0\) small enough that the modulus is at most \(X^{1/4}\); the prime number theorem error summed over the reduced classes is then negligible. This change is conditional, unlike the log-log prime-row range above.
+The unconditional improvement below supersedes the earlier GRH log-scale version.
 
 For \(e\ge3\), a different ordinary test admits much larger denominators if the rational approximation is required in the **higher** wild coordinate: impose \(bn\equiv u\bmod p^{e-1}\) instead of (1). If \(A<X\) and \(B=o(X^{e-2})\), a nonzero difference \(bn-u\) in the block is at most \(2BX+A\), so every qualifying prime satisfies \(p^{e-1}\le2BX+A\) and therefore \(p=o(X)\). The endpoint count is \(o(X/\log X)\) even on prime rows; the ordinary lifted-period length and the small-prime arguments are unchanged. Thus this stronger local test also has the exact ordinary finite-sieve density whenever \(\max(A,B)\to\infty\) subject to those bounds. It gives no coverage of unscreened higher wild digits.
+
+
+## Unconditional logarithmic improvement at every fixed depth
+
+For either sign and every fixed \(e\ge2\), the all-witness limit in part 2 holds **unconditionally**, on both integer and prime rows, in the larger range
+\[
+ AB=o\!\left((\log X)^{2/3}
+       \frac{(\log\log X)^{5/3}}{(\log\log\log X)^{2/3}}\right).
+ \tag{5}
+\]
+In the prime case this uses fixed-modulus prime asymptotics and a nonnegative Brun–Titchmarsh comparison, not a prime number theorem uniform over the growing initial modulus. It does not remove the rational screen.
+
+### Split according to the actual period
+
+For \(p\ge5\), let \(T_{p,e}=\operatorname{ord}_{p^e}(2)\). Lifting gives either \(T_{p,e}=d_p\), called stable here, or \(p d_p\mid T_{p,e}\). The second class has the same tail bounds as the ordinary class: every true class is contained in one class modulo \(p d_p\), and when \(p>X/L\) with \(L\le\sqrt{\log X}\), every prime supplies at most one exponent in the block. Thus the period and marker proof for ordinary witnesses applies to this moving-period class, even if a particular prime in it is Wieferich at depth two. Under (5), \(B(A+B)^2\) is only a power of \(\log X\), so the large-prime marker term is negligible.
+
+### The small modulus of stable tests
+
+For \(Z\) large,
+\[
+ \log\operatorname{lcm}_{p\le Z}(p-1)
+           \ll \frac{Z\log\log Z}{\log Z}. \tag{6}
+\]
+Indeed, the contribution of prime divisors \(q\le Z/\log Z\) at their first powers is \(O(Z/\log Z)\), and the contribution of all higher prime powers is \(O(\sqrt Z\log Z)\). For a prime divisor \(q>Z/\log Z\), write \(p=kq+1\) with \(k<\log Z\). For each \(k\) the standard two-linear-form upper sieve bounds this prime-pair count by \(O(Z/(\varphi(k)\log^2 Z))\); the singular-series correction is \(O(k/\varphi(k))\) before canceling the factor \(1/k\) from interval length. Degenerate parity cases can only remove pairs, apart from irrelevant bounded exceptions. Weight by \(\log Z\) and sum \(\sum_{k\le\log Z}1/\varphi(k)\ll\log\log Z\). This proves (6).
+
+Choose
+\[
+ Z=c\log X\frac{\log\log X}{\log\log\log X}
+\]
+with a sufficiently small fixed \(c>0\). Since stable true tests have period \(d_p\mid p-1\), one can combine all such tests up to \(Z\) with any fixed finite set of true tests into a modulus \(M\le X^\theta\) for a fixed \(\theta<1\). The rational restrictions themselves need not have small period.
+
+### A nonnegative prime-row comparison
+
+Write \(f_U\) for the indicator avoiding all true tests up to a fixed cutoff \(U\). Let \(h_{U,Z}\) additionally avoid all stable true tests up to \(Z\). In the common finite period,
+\[
+           f_{Z,\mathrm{all}}\le h_{U,Z}\le f_U .
+\]
+Write \(\delta_V\) for the true finite-screen mean up to \(V\), taking the uniform reduced-class mean for prime rows and the uniform ordinary mean for integers. Projection of either type of uniform residue class measure to a divisor of the modulus is uniform. Therefore the periodic mean of \(f_U-h_{U,Z}\) is at most \(\delta_U-\delta_Z\). On integer rows the interval mean differs by \(O(M/X)=o(1)\). On prime rows, the function being averaged is **nonnegative**. Brun–Titchmarsh in each reduced class of \(M\) consequently bounds its mean by \(O_\theta(\delta_U-\delta_Z)\), with no signed equidistribution claim. No prime exponent in \((X,2X]\) can lie in a nonreduced class, since \(M<X\). The mean of \(f_U\) itself converges to \(\delta_U\) by the fixed-modulus prime number theorem. Letting first \(X\) and then \(U\) grow gives the exact finite-sieve limit for these mixed true tests, even if that limit is zero.
+
+### A weighted tail and the squeeze for rational tests
+
+For supporting primes in a band \(P\le p\le2P\), one may remove the totient loss in (4):
+\[
+         \sum_{\text{supporting }p\asymp P}\frac1{\varphi(p d_p)}
+                 \ll \frac{P^{-2/3}}{\log P}. \tag{7}
+\]
+Here is one proof. Put \(w_p=(p-1)/\varphi(p-1)\). The fourth moment \(\sum_{p\asymp P}w_p^4\ll P/\log P\) follows by expanding \(w_p^4\) over squarefree \(b\mid p-1\) with multiplicative weight \(g(q)=(1-1/q)^{-4}-1\ll1/q\). For \(b\le\sqrt P\) use Brun–Titchmarsh and \(\sum_b g(b)/\varphi(b)<\infty\). For larger \(b\) use the integer count \(O(P/b)\), which gives \(O(P^{3/4}\sum_b g(b)/\sqrt b)=O(P^{3/4})\). For supporting primes \(p\) with \(d_p\le D\), the count is \(O(\min(D^{3/2},P)/\log P)\): the two-base marker argument takes \(O(D)\) pairs of exponents of size \(O(\sqrt D)\) because the subgroup generated by \(2\) and \(\mp3\) has size \(d_p\). Hölder bounds the corresponding \(w_p\)-weighted count by
+\[
+       O\!\left(P^{1/4}\min(D^{3/2},P)^{3/4}/\log P\right).
+\]
+Partial summation of \(1/d_p\) splits at \(D=P^{2/3}\); below the split the count exponent \(9/8\) exceeds 1, so the sum is governed by the split. Finally \(1/\varphi(p d_p)\le w_p/((p-1)d_p)\). This proves (7), and also bounds the weaker integer-row reciprocal tail.
+
+The rational avoidance indicator is at most \(f_U\) eventually, because a growing rational menu admits all residues for each fixed prime. It is at least \(h_{U,Z}\) minus the indicators for a moving-period rational witness with \(p>U\) or a stable rational witness with \(p>Z\). The moving-period tails tend to zero as \(U\to\infty\), by the ordinary transfer argument. For the stable remainder, the rational screen uses \(O(AB)\) classes modulo \(p d_p\) per prime. For \(Z<p\le X^\delta\), fixed \(0<\delta<1/2\), its relative mean is at most \(O(AB Z^{-2/3}/\log Z)=o(1)\), by (5), (7), and Brun–Titchmarsh on prime rows. Nonreduced classes at these moduli cannot contain a prime in the block. For \(X^\delta<p\le X/(AB L)\), where \(L=\log\log(3X)\), the length terms in the integer counting estimate are power-saving by (7), and the endpoints cost \(O(AB\,\pi(X/(AB L)))=o(X/\log X)\). Above \(X/(AB L)\), part 3 counts only a power of \(\log X\) possible contacts because \(A,B\) are at most polylogarithmic. These arguments also suffice on integer rows. This proves (5).
+
+The estimates and comparison also hold on prime rows inside any fixed reduced arithmetic progression, using the common multiple with its fixed modulus and the conditional reduced-class mean.
