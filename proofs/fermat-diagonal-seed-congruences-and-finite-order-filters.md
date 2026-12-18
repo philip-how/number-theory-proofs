@@ -45,3 +45,24 @@ For a concrete depth-two example take \(r=7\), \(s_1=0\), \(s_2=1\). Then \(M_1=
      =173\cdot101653\cdot500177\cdot1759217765581 .
 \]
 Each displayed prime has order \(172\): its \(86\)-th power of 2 is \(-1\) and its fourth power of 2 is \(16\ne1\) modulo the prime. The outer choice \(s=0\) shows that any square witness of \(2^{M_2}+1\) must be Wieferich with odd order part divisible by at least one of these four primes. The example illustrates the restriction rather than claiming squarefreeness.
+
+The off-color congruence admits a higher-power refinement. At \(\ell\mid F_t\), let \(s\ne t\), \(d=\operatorname{ord}_\ell(A_s)\), and \(v=v_\ell(A_s^d-1)\). For parameters in the prescribed dyadic progression, LTE gives
+\[
+ v_\ell(Q_s(r)-Q_s(r'))=v+v_\ell(r-r').
+\]
+Since \(Q_t\) is an isometry at \(\ell\), the off-color coordinate modulo \(\ell^J\) is determined by \(Q_t(r)\bmod\ell^{\max(0,J-v)}\) and ranges over all residues \(1\bmod\ell^v\) if \(J>v\) (over the single residue 1 if \(J\le v\)). Thus higher-power off-color targets on the same tester need not be independently prescribable.
+
+### Sparse supports of the deeper histories
+
+Let \(\mathcal P_{\ge2}\) be the set of primes dividing any intermediate terminal \(M_i\) at depth \(i\ge2\), allowing all colors and all retained starting primes. Then
+\[
+ \sum_{q\in \mathcal P_{\ge2}}q^{-\alpha}<\infty
+ \qquad(\alpha>1/2).
+\]
+For a fixed parent \(M\), child color \(s\), and \(H=2^{s+1}M\), its child primes are distinct \(1+Hj\). The number of distinct primes is \(O(H/\log H)\), by \(\log\Phi_H(2)\ll H\). Comparing the ordered \(j\)'s with consecutive positive integers bounds the contribution, for \(1/2<\alpha<1\), by
+\[
+ O_\alpha\!\left(H^{1-2\alpha}(\log H)^{-(1-\alpha)}\right).
+\]
+For larger \(\alpha\) use any smaller exponent in this interval. The color sum is \(O_\alpha(M^{-(2\alpha-1)})\). For each fixed \(\gamma>0\), the sum of \(M^{-\gamma}\) over parents of depth at least one converges. Indeed \(\log\Phi_H(2)=\varphi(H)\log2+O(1)\) uniformly, so the backbone grows with \(\log M_{\rm child}\gg2^s\varphi(M)\) and, for sufficiently large \(M\), \(M_{\rm child}\ge M^{2^{s+1}}\). Summing the \(\gamma\)-weights of all children gives \(O_\gamma(M^{-2\gamma})\), a contraction for large \(M\). At the first generation \(\varphi(r)=r-1\) makes the weight summable over every starting prime and color; the same exponential color growth handles any finitely many small parents. Thus the claimed sum over all depths converges.
+
+A square witness on a deep history has \(p\equiv1\bmod q\) for some such \(q\). If \(\mathcal Q\subseteq\mathcal P_{\ge2}\), Brun–Titchmarsh for \(q\le\sqrt X\) bounds the relative upper prime density of that support by \(O(\sum_{q\in\mathcal Q}1/(q-1))\). The \(q>\sqrt X\) tail costs \(O_\alpha(X^{(1+\alpha)/2})\) candidates up to \(X\) for any fixed \(1/2<\alpha<1\), by bounding the count for each \(q\) by \(X/q\). In particular the upper-density bound tends to zero if one restricts to histories with starting primes, or minimum depth, tending to infinity. This only sparsifies the permitted support; a sparse set can still contain the required Wieferich witnesses.
