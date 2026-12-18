@@ -45,38 +45,57 @@ For a unit \(u\) whose tame reduction is not \(\pm1\), choose the unique even re
 The result is a positive-product analogue, not a single-row theorem. The famous primary paper of Garaev–Luca–Shparlinski, [Character Sums and Congruences with n!](https://arxiv.org/abs/math/0403422), gives seven positive factorials for all units modulo \(p\). The checked primary papers by these authors on products use prime modulus, not \(p^2\). I did not certify exhaustive priority for the prime-square extension. The harmonic-sum estimates in the proof are the parity-twisted version of the framework of [Garaev–Luca–Shparlinski, Distribution of harmonic sums and Bernoulli polynomials modulo a prime](https://doi.org/10.1007/s00209-006-0939-5). The four additional ingredients are the factorial reflection, the parity coordinate, the distinctness count, and the two-factor tame correction. The method succeeds for bounded products because Fourier errors are suppressed by a power, but leaves even \(\#\{n<p:n!\equiv-1\bmod p^2\}>0\) unsupported at a typical prime, let alone its infinitude across primes.
 
 
-## Fixed higher powers: logarithmically many positive factors near the endpoints
+## Fixed higher powers: logarithmically many distinct positive factors
 
-**Theorem.** Fix \(e\ge2\). For every sufficiently large odd prime \(p\), every unit modulo \(p^e\) is a product of \(O_e(\log p)\) ordinary factorials with indices below \(p\), with repetitions allowed. All but at most two of the indices may be required to lie within \(O_e((\log p)^2)\) of either endpoint \(0,p-1\). If the unit is \(+1\) or \(-1\) modulo \(p\), every index may lie in those endpoint windows. There is also a bounded-length signed representation (a ratio of two products) modulo \(p^e\). The constant-length positive result above is stronger for \(e=2\).
+**Theorem.** Fix \(e\ge2\). For every sufficiently large odd prime \(p\), every unit modulo \(p^e\) is a product of \(O_e(\log p)\) **pairwise distinct** ordinary factorials with positive indices below \(p\). All but at most two indices may be restricted to endpoint windows of width \(O_e((\log p)^2)\); if the target reduces to \(+1\) or \(-1\) modulo \(p\), all indices may be so restricted. The endpoint indices may be drawn from a single fixed (target-independent) palette of size \(O_e(\log p)\). The preceding constant-length result is stronger for \(e=2\), without the endpoint restriction.
 
-**A single digit.** For \(1\le r<e\) let \(J_r=\operatorname{lcm}(1,\ldots,r)\), and define
+### Prouhet blocks lift a single digit using only swaps
+
+For an even \(m\) with \(2\le m<p/2\), put
 \[
- U(m)=1-p/m=-\frac{(p-m)!(m-1)!}{(p-m-1)!\,m!},
- \qquad
- V_r(n)=\prod_{j=1}^{r}U(n/j)^{(-1)^{r-j}\binom rj}
- \quad(J_r\mid n,\ n<p).
+ A_m=(p-m)!(m-1)!,\quad B_m=(p-m-1)!\,m!,\quad
+ U_m=1-p/m=-A_m/B_m.
 \]
-The factorials in this identity are ordinary ones with indices below \(p\); \(0!\) can be replaced by \(1!\). The \(p\)-adic logarithm or its finite geometric expansion gives
+The two pairs are disjoint, \(A_m\equiv1\bmod p\), and \(B_m\equiv-1\bmod p\), by Wilson reflection.
+
+At depth \(1\le r<e\) use a block of \(2^r\) distinct positive odd integers \(j=a+2u\), \(0\le u<2^r\), \(a\) odd, with weights \(\epsilon_u=(-1)^{s_2(u)}\). The elementary generating identity
 \[
- V_r(n)\equiv1-\frac{(r-1)!}{n^r}p^r\pmod{p^{r+1}}.
+ \sum_{u=0}^{2^r-1}\epsilon_u e^{(a+2u)z}
+          =e^{az}\prod_{j=1}^r (1-e^{2^j z})
 \]
-Indeed the alternating binomial moment at degree \(m\) vanishes for \(1\le m<r\) and equals \(r!\) at \(m=r\). The sign supplied by the displayed factorial expression for \(V_r(n)\) is \(-1\), since the sum of its integer binomial weights, omitting \(j=0\), is odd. Thus a combination of these generators with even coefficient sum is an exact **signed factorial monomial with no extra sign factor**.
-
-**A fixed menu of logarithmic size.** Choose \(Y=\lceil3\log p\rceil\) and an integer \(J\) with \(2^J\asymp Y\) and \(2^J>Y+3\). For each \(r\), \(L_r=\prod_{\ell\le Y,\ \ell\ {\rm prime}}\ell^r>p\) for large \(p\), by the prime number theorem. Given any desired residue \(\lambda\bmod p\), pick \(0\le s<p\) with \(s\equiv \lambda\, 2^{Jr} L_r \bmod p\). Ordinary CRT gives the exact rational identity
+shows that the signed moments vanish below degree \(r\), and at degree \(r\) equal \((-1)^r r!2^{r(r+1)/2}\), independent of the starting point \(a\). If every \(a+2u\) divides the even integer \(n\), form \(V_{r,a}(n)=\prod_u U_{n/(a+2u)}^{\epsilon_u}\). Expanding the \(p\)-adic logarithm to degree \(r\) gives
 \[
- \frac{s}{L_r}=c_0+\sum_{\ell\le Y,\ \ell\ {\rm prime}}\frac{c_\ell}{\ell^r},
- \qquad 0\le c_\ell<\ell^r,\quad |c_0|\le1+\pi(Y).
+       V_{r,a}(n)\equiv1+\alpha_r p^r/n^r\pmod{p^{r+1}},
+       \qquad \alpha_r=(-1)^{r+1}(r-1)!2^{r(r+1)/2}.
 \]
-Specifically choose \(c_\ell(L_r/\ell^r)\equiv s\bmod\ell^r\), so the sum differs from \(s/L_r\) by the displayed integer. Divide by \(2^{Jr}\) and expand each signed numerator in base \(2^r\). The result represents \(\lambda\bmod p\) as a linear combination of \((\ell 2^i)^{-r}\) with \(\ell=1\) or prime \(\ell\le Y\), \(1\le i\le J\), using bounded coefficients. If the total coefficient sum is odd, add the exact zero
+There is no leftover sign in the factorial quotient: \(\sum_u\epsilon_u=0\). In the baseline product put \(B_m\) at each positive-weight position and \(A_m\) at each negative-weight position. Activating a block **swaps** that pair to the other pair at every position; leaving it inactive changes nothing. This implements the quotient \(V_{r,a}(n)\) while preserving positivity and using distinct indices, provided the positions assigned to different blocks do not overlap. The tame residue of a baseline block is \((-1)^{2^{r-1}}\).
+
+### A target-independent, disjoint palette
+
+Take \(Y=\lceil3\log p\rceil\), and \(J\) with \(Y+3<2^J\le2(Y+3)\). At depth \(r\), let \(B=2^r\) and choose \(B-1\) disjoint blocks of the odd coefficients above with fixed starts, so a digit \(d\in\{0,\ldots,B-1\}\) can activate the first \(d\) blocks. Let \(J_r\) be the odd lcm of all the \(j\)'s at this depth. Assign a different fixed odd marker prime \(P_r\) at each depth and for each of three copies of the palette, avoiding every \(J_r\). Let \(\mathcal L\) contain 1 and all primes at most \(Y\) above a fixed constant larger than all markers and all prime factors of the \(J_r\). Create menu entries
 \[
-                 (2^{J-1})^{-r}-2^r(2^J)^{-r}=0.
+              n=P_rJ_r\,\ell\,2^i,\qquad \ell\in\mathcal L,\quad 1\le i\le J.
 \]
-Its coefficient sum is odd, so the adjusted sum is even and all coefficient bounds still depend only on \(r\).
+For each entry and block, \(m=n/j\asymp_e \ell 2^i\) is even, lies in \(2\le m\le O_e(Y^2)<p/2\), and determines its parameters uniquely: the marker determines the copy and depth, the other prime above the fixed cutoff determines \(\ell\) (or there is no such prime and \(\ell=1\)), and \(v_2(m)=i\). Then \(m\) determines \(j\). Thus all positions \(m\) are distinct even integers, including across copies; the four factorial indices \(\{m-1,m,p-m-1,p-m\}\) are consequently disjoint. The full palette size is
+\[
+                      O_e(|\mathcal L|J)=O_e(\log p).
+\]
+If the number of depth-one blocks in one copy is odd, add one permanently inactive \(B_m\) pair at an extra marker \(m=2P_*\), with its own fixed marker prime larger than all coefficients. Each baseline then has tame residue 1 and retains the same endpoint size and disjointness. The index \(p-1\) is never used in the menus.
 
-Apply these linear combinations to the generators \(V_r(J_r\ell 2^i)\), absorbing their nonzero common multiplier \(-(r-1)!J_r^{-r}\) into the desired digit. These generators start at depth \(r\), so selecting digits successively for \(r=1,\ldots,e-1\) represents any principal unit modulo \(p^e\). For each \(r\) there are \(O(\pi(Y)J)=O(\log p)\) generator entries on the fixed menu, and each is a signed product of \(O_e(1)\) factorials. Their indices are within \(O_e(Y^2)\) of the endpoints. Negative multiplicities are uniformly bounded **per generator entry**; no bound on multiplicity after merging identical indices is needed.
+### Coding an arbitrary digit and completing the lift
 
-**Removing all negative factorial multiplicities.** Form one fixed positive product \(C_p\) that contains, for every generator entry in the menu and every digit, enough copies of its factorials to cover the maximum possible negative multiplicities contributed by that entry. The total number of factors is \(O_e(\log p)\). If wanted, replace this product by the square of the product of it and its complementary factors \((p-1-j)!\) for each occurrence of \(j!\). By reflection the enlarged baseline is \(1\bmod p\), has the same order of size, and still clears every possible negative multiplicity. For the target \(u\), choose a tame correction \(T\): the two factors \(n!(p-n)!\) for \(n\) representing \(u/C_p\bmod p\) achieve either the desired reduction or its negative, and a factor \((p-1)!\) changes the sign if needed. For reductions \(\pm1\) one simply uses 1 or \((p-1)!\). The only possible unrestricted indices are the pair \(n,p-n\). Now \(u/(C_p T)\) is principal; represent it using the signed wild correction just proved. Multiplying by \(C_pT\) clears every negative multiplicity. This proves the positive claim. The construction was checked by exact arithmetic on all digits and direct multiplication for 45 test units, at primes 10007, 20011 and 100003 and depths \(e=2,3,4\).
+For a fixed depth \(r\), put \(L=\prod_{\ell\in\mathcal L,\ \ell>1}\ell^r\), so \(L>p\) by the prime number theorem. To express any \(\lambda\bmod p\) as a combination of the coefficients \(1/(\ell 2^i)^r\), put \(m_0=\#(\mathcal L\setminus\{1\})\). Choose the unique integer \(s\in[m_0L,m_0L+p)\) with \(s\equiv \lambda\,2^{Jr}L\bmod p\). For each prime \(\ell\) choose \(0\le c_\ell<\ell^r\) with \(c_\ell(L/\ell^r)\equiv s\bmod\ell^r\). The integer
+\[
+                  c_1=s/L-\sum_{\ell>1}c_\ell/\ell^r
+\]
+is nonnegative and at most \(m_0+1\). Each \(c_\ell\), including \(c_1\), is less than \(2^{Jr}\). Expanding these integers in the even base \(B=2^r\) and dividing by \(2^{Jr}\) represents \(\lambda\) by the desired coefficients with digits \(0,\ldots,B-1\). The common nonzero multiplier \(\alpha_r/(P_rJ_r)^r\bmod p\) in the actual generators is absorbed by choosing the scaled residue. Thus one can reach every \(r\)-th digit using swaps at depth \(r\), after all previous (shallower) digits have been fixed. Later swaps preserve the digits already fixed.
 
-**Bounded signed representation.** For each fixed \(r\), [Croot's reciprocal-power sum theorem](https://arxiv.org/abs/math/0403360), Theorem 2, represents every residue modulo \(p\) as the sum of a bounded number of \(x^{-r}\) with \(1\le x\le p^{1/3}\). Use \(V_r(J_r x)\) for those terms. If their coefficient sum has the wrong parity, the zero digit \(2^r(2)^{-r}-1=0\) changes it by the odd number \(2^r-1\). Thus the principal correction requires only \(O_e(1)\) signed factorial factors. The same tame correction completes the proof. The signed assertion and the positive assertion are distinct because clearing denominators on this larger Croot menu need not preserve bounded length.
+For target \(u\), first choose a positive tame factor product \(T\). If \(u\bmod p\notin\{\pm1\}\), two factors \(n!,(p-n)!\) for \(n\equiv u\bmod p\), \(1\le n<p\), give \((-1)^n u\bmod p\); include \((p-1)!\) when needed. The pair is distinct and neither index is \(p-1\) or 1 in this case. Choose one of the three disjoint palettes avoiding those at most two arbitrary indices. Its baseline is \(1\bmod p\), so \(u/(T\cdot\text{baseline})\) is principal; match it by the successive digit swaps. If \(u\equiv\pm1\bmod p\), choose 1 or \((p-1)!\) directly and use any palette, with no unrestricted index. All factors in the final positive product are distinct.
 
-None of these representations isolates a single factorial, even for the particular unit \(-1\). The modulus can therefore be met at every fixed depth with controlled products even though the recurring single-row square question remains open.
+The logarithmic length is of the correct order for representing all principal units with factors restricted to a fixed \(O_e(\log p)\)-size palette: choosing \(o(\log p)\) factors from such a palette gives only \(p^{o(1)}\) products, even allowing repetitions (by the binomial multiset count), whereas the principal subgroup has \(p^{e-1}\) elements.
+
+### A separate bounded signed version
+
+[Croot's inverse-power sum theorem](https://arxiv.org/abs/math/0403360), Theorem 2, expresses every residue as a sum of boundedly many \(x^{-r}\) with \(x\le p^{1/3}\). For each fixed \(r\), take one Prouhet block \(a+2u\) and an even common multiple \(J_r'\) of its coefficients. The generators \(V_{r,a}(J_r' x)\) therefore supply every \(r\)-th digit as a bounded product. Each generator is a signed factorial monomial with no leftover sign. This proves the \(O_e(1)\)-length signed representation, including the tame correction above, without asserting bounded positive length in the higher prime powers.
+
+The higher-digit and swap identities were tested exactly for 21,120 blocks through depth 3 in three disjoint palettes at \(p=2^{256}-2^{32}-977\); the 15 digit-coding tests matched their principal-unit targets modulo \(p^4\). This checks the modular construction and its index disjointness, not a single factorial congruence.
