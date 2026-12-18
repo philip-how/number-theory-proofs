@@ -83,4 +83,12 @@ Exactly the previous counting argument, with \(48\) replacing \(16\) and the cut
 
 Prescribe \(\chi(\ell)=\chi_4(\ell)\) for all odd primes at most \(10H+9\) other than 5 and all odd prime divisors of \(c\) other than 5. Since \(\chi(10)=+1\), the step \(m_1+j\equiv(10j-r)/10\) for \(r=p\bmod10\in\{3,7\}\) has character \((-1)^j\). Thus \(\chi((m_1+h)!)=\chi(m_1!)(-1)^{h(h+1)/2}\) for positive and negative \(h\). For every fixed shift precisely two classes of \(h\bmod4\) are excluded by the character test in each chosen prime class; switching \(3\) and \(27\bmod40\) interchanges the excluded pairs. These are alternating single-prime exclusions on a different physical scale, not squarefreeness of the factorial rows.
 
+
+These anchor signs also exclude certain long-distance **pairs** without requiring any small-prime prescriptions. For \(p\equiv5\bmod24\), the two twelfth anchors have opposite character, so \(p\) cannot divide shifted factorials at both for any common nonzero target. For \(p\equiv27\bmod40\), the two tenth anchors likewise have opposite character. For the half and sixth anchors, put \(m=\lfloor p/6\rfloor\) and \(H_0=(p-1)/2\). If \(\chi(-1)=-1\), the sixth relation gives
+\[
+ \frac{\chi(m!)}{\chi(H_0!)}
+    =(-1)^{(m-H_0)/2+\mathbf 1_{\chi(2)=-1}\lfloor p/3\rfloor}.
+\]
+This is \(-1\) for \(p\equiv7,11,19\bmod24\), and \(+1\) for \(p\equiv23\bmod24\). If \(p\equiv5\bmod24\), Wilson gives \((H_0!)^2=-1\bmod p\), so \(\chi(H_0!)=-1\) while \(\chi(m!)=+1\). Thus in the four classes \(5,7,11,19\bmod24\), a prime cannot divide the two half- and sixth-anchor factorial shifts with the same target. This conclusion holds already modulo \(p\), regardless of the higher \(p\)-adic digits.
+
 Direct modular checks through \(p=50{,}000\) verified the sixth, twelfth-pair, and tenth-pair signs in 2,549, 647, and 644 eligible primes respectively.
