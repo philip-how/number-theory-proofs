@@ -100,3 +100,28 @@ At a root the formula for \(L\) gives, with the same choice of sign,
 The remainder is \(O(H^{\eta-3}(\log H)^{O(1)})\), uniformly, using \(b^2/M\ll E^{2\sigma}\), \(a\ll H^{1+\eta}\), and \(b\ll a\). For fixed \(b\) the image of the specified interval under each sign is an interval of length \(O(W E^{2\sigma}Y^{-\epsilon})\); its center does not depend on \(t\). Choose \(\eta>1-2\epsilon\), \(0<\eta<1\). Each image and its enlargement by the remainder then fit in a circular interval of length \(2(\log H)^{-4}\). The discrepancy bound in Section 3 deletes \(O(T/(\log H)^3)\) pairs per \(b\) and direction, or \(O(H^2/(\log H)^3)\) in total. The leading exceptional count is the upper-bound sieve deletion in Section 2. This proves the theorem.
 
 For the dyadic consequence use \(x=2^{\lceil n/2\rceil}\) and \(D=c\) or \(2c\) according to parity. When \(-D\) is a square, \(p^2\) divides one of the two linear factors \(x\pm\sqrt{-D}\) for all unramified primes, so the same asserted bound actually holds for every sufficiently large \(p\) in that parity, apart from zero values. Finite intersections of the prime sets retain relative density one. No estimate on the exponent-row coverage of the exceptional primes is used.
+
+
+## 5. A uniform subpower window
+
+The sifting and differencing parameters can also depend slowly on \(Y\). Uniformly for every interval \(I\) of length at most
+\[
+   \exp\!\left(-2100\,\frac{\log Y}{\log\log Y}\right),
+\]
+the prime count in the theorem is
+\[
+   O_D\!\left(\frac{Y(\log\log Y)^2}{(\log Y)^{19/10}}\right).
+\]
+In particular, outside a set of primes with convergent reciprocal sum, any nonzero root satisfies
+\[
+             |x|\ \geq\ p^2\exp\!\left(-2200\,\frac{\log p}{\log\log p}\right)
+\]
+for all sufficiently large \(p\). Passing from \(Y\) to \(p\in(Y,2Y]\) only changes the constant, and using dyadic \(Y\) gives the reciprocal summability. The corresponding dyadic-shift cutoff is \(p\le 2^{n/4}\exp(O_c(n/\log n))\) off such an exceptional set.
+
+Here are the uniform estimates. Write \(L=\log H\), take \(j=\lfloor .001\log L\rfloor\), \(\delta=4/j\), \(\eta=1-\delta\), \(\kappa=.01\delta\), and now take \(E=\exp(L^{1/10})\), \(R=\lfloor E^{1/(100\cdot4^j)}\rfloor\), \(K=2^{j+4}\), \(\sigma=.01\). These are only used for sufficiently large \(Y\). The sieve level \(W^{1/4}\) has fixed logarithmic ratio \(25\) to \(H^\kappa\); its product is \(O_D(\log E/(\kappa L)^2)\). The remainder and very small \(b\) deletions are negligible as before; the mean used to delete \(K^{\omega(b)}>E^\sigma\) is \(O(W\exp(O(K\log L)))\), and \(K\log L=o(L^{1/10})\).
+
+For repeated differencing, normalize each correlation by \(T\) and average the absolute value at level \(i\) over the shifts, writing this average \(A_i\). The one-step inequality and Cauchy–Schwarz give \(A_i^2\le C(R^{-1}+A_{i+1})\) with one absolute \(C\), because \(M_0R=o(T)\) and every active interval has length \(O(T)\). Iteration bounds \(A_0\) by a fixed constant times \((R^{-1}+A_j)^{1/2^j}\). The uniform logarithm of the real-phase variation bound is at most
+\[
+ (5\eta-3)L+j(3\kappa-\delta)L+O_D(jL^{1/10}+j\log j)\le-L.
+\]
+The \(j\log j\) term covers the factorial in the derivative. The stationary numerator degree is at most \(2^{j+1}\); after the unit masks its factor is bounded by \(K^{\omega(b)}\). For distinct subsets the differences product satisfies \(\log|\Delta|\le4^j\log(jR)\le .02 L^{1/10}\) for large \(Y\). Also \(s/T\ll E^{-1}\) and \(1/s\le\exp(-.5\delta L)\). Completion therefore still gives \(O(E^{-1/2})\) on the good tuples, and the excluded proportion is \(O(4^j/R)\). Even after the \(2^j\)-th root this is a saving \(\exp(-L^{1/10-.001\log 8+o(1)})\), sufficient for the same logarithmic discrepancy. Finally \(W=\exp(\delta L)=\exp((2000+o(1))\log Y/\log\log Y)\) and the extra factors in the image interval are at most \(\exp(O(L^{1/10}))\). Thus length \(\exp(-2100\log Y/\log\log Y)\) fits in the same short phase windows. The sieve deletion dominates.
