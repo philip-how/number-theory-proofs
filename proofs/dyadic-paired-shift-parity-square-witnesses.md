@@ -173,3 +173,35 @@ If \(a=u^2\) is a square neighbor, let \(p\mid u\) be an odd prime. Modulo \(p^2
 Although the first target \(c_1=1\) has no nontrivial odd radical generator, the conclusion survives in both parities with a signed helper whose odd squarefree kernel is at least 200 (take its odd-power primitive reduction as above). For the target \(-1\), there is only a 2-local condition. In the even parity its success mass is \(5/12\), from \(v_2(\operatorname{ord}_p 2)\ge2\); in the odd parity its mass is \(7/24\), from \(v_2(\operatorname{ord}_p 2)=1\). The unnormalized mass for an independent helper to succeed in its 2-local condition **as well** is respectively \(9/56\) and \(29/224\): in the first case it is \(1/8+\sum_{s\ge3}2^{-s}\sum_{d=1}^{s-2}2^{-2d-1}\), and in the second \(1/8+\sum_{s\ge3}2^{1-3s}\). Thus one adds the helper's \(2\)-local complement mass, multiplied by \(S_1\), to the mass for \(-1\).
 
 Even before using the sign of its correction, the naïve odd-parity mass \(7/24+(65/224)S_1>0.52560\) loses at most \((65/224)200^{-3/2}<0.000103\) to the one remaining target character. It stays above \(0.5254405\); the even-parity baseline \(5/12+(29/112)S_1\) has much more slack. Therefore the union of the fixed \(+1\) shift and this helper has a positive lower relative density of ordinary witnesses for either parity. This does not say that the density can be achieved by \(+1\) without the helper.
+
+
+## Prime exponents: two variants of a target remove the zero wild digit
+
+A further actual recurrence result holds when the exponent itself must be prime. Take five pairwise coprime odd squarefree magnitudes \(a_i\), each having a prime divisor greater than 200, with arbitrary signs on the shifts \(c_i=\pm a_i\). In the ten-shift palette
+\[
+                           \{c_i,\ 4c_i:1\le i\le5\},
+\]
+a positive lower relative density of ordinary primes \(p\) each gives a true square witness at infinitely many **prime** exponents for some one member of the palette. Any prescribed exact positive valuation may instead be required. In particular at least one fixed shift in this palette has infinitely many such prime-exponent square hits.
+
+Here is the additional wild issue: a tame logarithm \(u\bmod d\), \(d=\operatorname{ord}_p(2)\), has a square lift modulo \(pd\) at ordinary \(p\), but the lift can be \(0\bmod p\), which would prevent a prime exponent progression. For each original target \(-c_i\), require that its tame logarithm \(u_i\) exists and that both \(u_i,u_i+2\) are coprime to \(d\). They are the tame logarithms of the two variants. Their square lifts are exactly two residues differing by 2 modulo \(pd\), so at least one is nonzero mod \(p\). The resulting class is reduced modulo \(pd\); Dirichlet's theorem now gives infinitely many prime exponents. For a prescribed higher valuation use the same two variants and reject the single further lift; coprimality still holds.
+
+The same character calculation gives a comfortable tame density margin for these conditions. At 2, coprimality requires an odd logarithm if the order is even, and imposes nothing if the order is odd; its mass for a conjunction of \(t\) targets is exactly \(U_t\) from the parity calculation. At odd \(l\), given \(s=v_l(p-1)\) and \(d_l<s\) the residual-index valuation of 2, each target must lie in the base-2 subgroup and avoid two logarithm classes modulo \(l\). Its chance is \(l^{-d_l}(1-2/l)\). When \(d_l=s\) it is instead \(l^{-s}\). Averaging the resulting geometric series gives the local conjunction mass
+\[
+ A'_{l,t}=1-\left(1-\frac{(l-1)(l-2)^t}{l^{t+1}-1}\right)
+                        \left(\frac1{l-1}-\frac1{l^{t+2}-1}\right).
+\]
+The odd-prime product \(S'_t\), with \(U_t\), gives the five-target naïve union by inclusion-exclusion. Its value exceeds \(0.56248\): for a short reproducible certificate multiply the factors through 10,000, rounding at each step at denominator \(10^{14}\) down when \(t\) is odd and up when \(t\) is even. In the odd cases also multiply by \(1-(2t+1)/10000\) and round down, since \(1-A'_{l,t}\le(2t+1)/(l(l-1))\). The five resulting numerators are
+\[
+ 49151139209493,\quad35365716111485,\quad29727105138996,\quad
+ 26788538568157,\quad24891892038461.
+\]
+For direct substitution the closed form of \(U_t\) is
+\[
+       \frac{3}{4\cdot2^t}
+       +\frac{2^{-t}}{4(2^{t+1}-1)}
+       +\frac{2-2/(2^{t+1}-1)}{2^{2(t+2)}(2^{t+2}-1)}.
+\]
+
+For entanglement use the same direct reset bound as for the large palette. At a chosen unique large conductor \(l>200\), the chance that at least one local target test fails is at most \(11/(l(l-1))\): residual-index valuation \(\ge1\) costs \(1/(l(l-1))\), and conditional on a nontrivial cyclotomic depth and index valuation zero the five target coordinates can each fail in at most two classes mod \(l\). Reset instead to cyclotomic depth zero, where every test succeeds. Therefore the sum of absolute corrections is at most \((1+22/(200\cdot199))^5-1<0.003\). Removing the odd truncation under Dedekind ERH uses the same large-index tail **and** a union bound for the prime-depth extra exclusions: a forbidden unit class at an odd \(l\) with index valuation zero is a split condition for the shifted target \(t_i\) or \(4t_i\) (it lies in the \(l\)-th powers when \(l\mid p-1\)). These are the Hooley large-index tails for those finitely many fixed nontrivial rational bases, again under Dedekind ERH. The resulting density is above the determinant threshold.
+
+The method also works for every fixed reduced exponent class \(j\bmod M\), with a sufficiently large palette and the two variants \(c_i,2^{2M}c_i\). In each local subgroup require the original tame logarithm to be congruent to \(j\) modulo the common part of \(M\) and the tame order, and both it and its shift by \(2M\) to be units in the tame order. For a fixed vector of cyclotomic and base-2 coordinates the per-target probability of these requirements is positive almost surely: the residual-index depths are nonzero at only finitely many odd local primes almost surely, and \(\sum_{l:\,s_l>0}1/l<\infty\) almost surely since \(\Pr(s_l>0)=1/(l-1)\). Consequently the product of the additional unit-class probabilities \(1-2/l\) is positive; the local constraints at divisors of \(2M\) are compatible because \(j\) is reduced and \(2M\) preserves them. Independent target coordinates then yield naïve union probability tending to one with the size of the palette. Choose pairwise distinct sufficiently large target primes outside \(M\) to suppress the entanglement as above. Discard \(p\mid2M\); at most one variant has zero wild digit, and CRT and Dirichlet produce prime exponents in the required class. This is a finite-palette result, not a statement for an arbitrary one of its shifts.
