@@ -197,3 +197,17 @@ The phase congruences on the exact reciprocal line \(p=qn-1\) can also be used *
 is equivalent to the square contact, since the quadratic character distinguishes the two possible signs. Here \((\cdot/p)\) denotes the Legendre symbol.
 
 As a finite cross-check, an exact scan of all primes \(5\le p<500000\) and all divisors \(2\le n\le(p+1)/2\) of \(p+1\) tested 883,646 pairs. The only six first-power hits \((p,n)\) were \((7,2),(11,3),(19,4),(79,10),(919,20),(419491,6766)\); none lifted. One can reproduce the scan by sieving primes and smallest prime factors up to \(500000\), listing divisors of \(p+1\), and computing \(2^n\bmod p\) and then \(2^n\bmod p^2\) by exact modular exponentiation. This does not establish a global absence of hits on the reciprocal line.
+
+## 8. A full sieve for any fixed rational wild phase on polynomial exponents
+
+Fix \(\xi\ne0\) with \(a\) and \(|\xi|\) multiplicatively independent, and a fixed rational phase \(\mu/\nu\), \(\nu>0\). Consider ordinary primes \(p\nmid a\xi\nu\) that are actual divisors of depth \(e\) of \(a^{P(n)}-\xi\) and satisfy
+\[
+ \xi^{\nu(p-1)}\equiv a^{\mu(p-1)}\pmod {p^e}.
+\]
+For \(e=2\) this is the exact Fermat-quotient ratio \(\mu/\nu\). If \(F=\nu P-\mu\) splits over \(\mathbb Q\), the full natural ordinary sieve law holds on both integer and prime parameters **for this phase-selected set of primes**. More generally each nonlinear irreducible factor of \(F\) can use the depth thresholds in §§5–6, with the same distinction between established determinant bounds and the additional abc input. There is no diagonal exception in this phase-selected independent-target result.
+
+Indeed combining the phase and actual congruences forces \(p^{e-1}\mid F(n)\) by the lifted order. For small primes the unique actual exponent class modulo \(p^{e-1}d_p\) gives exactly the same finite-screen transfer as in §1. For a nonlinear factor use its large-prime power-divisor estimate as in §5 or §6. For a fixed linear factor \(An+B\) of \(F\), omit its fixed bad primes and write \(An+B=p u\), \(A>0\). On \(p>X^{1-\delta}\) this forces \(u\ll X^\delta\). Clearing denominators before using \(p\equiv1\bmod p-1\) gives
+\[
+ A^D P(n)\equiv A^D P((u-B)/A)\pmod {p-1}.
+\]
+Because \(a^{P(n)}\equiv\xi\bmod p\), the prime divides the cleared numerator of \(a^{A^D P((u-B)/A)}-\xi^{A^D}\). Unlike the dependent case this marker is **never zero**, by multiplicative independence, even at a translated zero of \(F\). Its log height is \(O((1+u)^D)\). Sum over \(u\ll X^\delta\) with fixed \(\delta<1/(D+1)\); each \(u,p\) yields at most one row, so the high linear-factor tail is power-small on both samples. This also works for any finite union of fixed rational phase tests. It neither bounds the missing phases nor counts common Wieferich owners.
