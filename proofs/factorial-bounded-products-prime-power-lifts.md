@@ -8,6 +8,8 @@ For all sufficiently large odd primes \(p\), every unit modulo \(p^2\) is a prod
 \]
 With **22 factorials** the representation can be chosen to hit the prescribed class modulo \(p^2\) while avoiding any specified one of its lifts modulo \(p^3\), and for this exact-depth statement the argument bound improves to \(p/2+O(p^{6/7})\). In particular, for every fixed nonzero integer \(c\), infinitely many distinct positive products \(F\) of 22 factorials have a prime \(p\) at which \(v_p(F+c)=2\). This includes all positive shifts but only for this larger multiplicative family.
 
+Allowing arguments anywhere below \(p\) saves two factorials in both counts. For an arbitrary nonzero tame residue \(a\), take its representative \(1\le a<p\); the two factors \(a!(p-a)!\) have tame value \((-1)^a a\), and its sign is corrected by the same Wilson pairs. Thus **16** factorials represent every unit modulo \(p^2\), and **20** suffice to avoid a prescribed lift modulo \(p^3\), if the near-half bound on the tame factors is dropped. In particular one may take **20** in the infinite exact-square conclusion without the restriction near \(p/2\).
+
 There is also an elementary signed form at every fixed depth: for each fixed \(e\ge2\) and sufficiently large \(p\), every unit modulo \(p^e\) is a quotient of two products of \(O_e(1)\) factorials with arguments below \(p\). The two mechanisms are different.
 
 ## Positive products: reflected harmonic digits
