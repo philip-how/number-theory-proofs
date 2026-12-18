@@ -81,3 +81,33 @@ This is strictly below one whenever \(\beta>(E+1)/(3E+1)\). There is a choice of
 At \(E=3\) one can still remove the restriction for a sufficiently small fixed \(C>0\). Use the boundary \(\beta=2/5\), and put \(P_0=C^{1/4}X^{10/9}\). In the smooth branch up to \(P_0\), if a prime factor of \(h\) already reaches \(Z\), sum (1) over actual primes up to \(O(P^{2/5})\) rather than over all integers. The resulting error sums geometrically to \(O(P_0^{9/10}/\log X)=O(C^{9/40}X/\log X)\). If all factors are smaller than \(Z\), the greedy composite bound \(Z^2\) still gives a power saving. Above \(P_0\), the bound using \(CX^4/P^3\) gives total \(O(C^{3/8}X/\log X)\). In the nonsmooth branch balance \(P^{3/5}\) and \(CX^4/P^3\); the total is \(O(C^{1/4}X/\log X)\). All three constants tend to zero with \(C\). The fixed-index loss again costs \(O(C^{1/4})\), and the local loss is bounded strictly away from one, so a positive lower proportion of prime rows survives. This establishes an unrestricted-index result for ordinary fourth powers, and for the corresponding higher lift at a Wieferich prime; it makes no assertion about common-Wieferich squares below the intrinsic lift depth.
 
 In the earlier smooth restriction for any \(E\ge2\), the endpoint \(\beta=(3E-1)/(2(3E+1))\) is allowed with \(P^+(h)\le p^\beta/(\log p)^v\) for any \(v>0\). Here take the terminal rank cutoff \(X^\alpha(\log X)^b\), \(\alpha=1+1/(3E)\), \(0<b<\alpha v\). The prime-divisor errors gain the extra prime-count / logarithm factor; their total is \(O(X(\log X)^{b/\alpha-1-v})=o(X/\log X)\), while the \(Z^2\) errors still save a power. This extension is relevant at depth three, where unrestricted indices remain untreated.
+
+### Explicit higher-depth constants for \(2^n+3\)
+
+For \(s=-3\) the small-period union bound can be taken as \(0.218021/5^{E-1}\) before correcting overlap: a reduced class of period \(p^E d\) has mass \(p^{1-E}/\varphi(pd)\), and no additional nonordinary primes occur in the finite local computation. Refine the fixed-index sum to
+\[
+                           A_E=\sum_{h\ge1}
+                                  h^{1/(E+1)}\vartheta_h(-3).
+\]
+With the same integer certificate for \(\vartheta_h\) as in the PCC note, the upward-rounded partial sums through \(h=5000\), in units \(10^{-12}\), are:
+ 
+| \(E\) | \(s=-3\) | \(s=3\) |
+|---:|---:|---:|
+| 1 | 366582840463 | 384763674891 |
+| 2 | 338975201945 | 351122728018 |
+| 3 | 327775476649 | 336848746628 |
+| 4 | 321725458678 | 328956563128 |
+| 5 | 317940942471 | 323948667748 |
+
+For reproducibility, write \(\vartheta_h=z_h/(W h^2\varphi(h))\) using the integer numerator and common multiplier \(W\) from the linked formula. Let \(Q=10^{12}\) and \(R=\lceil(hQ^{E+1})^{1/(E+1)}\rceil\), computed by integer root and rounded up. Add \(\lceil z_hR/(W h^2\varphi(h))\rceil\) to the integer sum. For \(t=1/(E+1)\), the remainder is at most \(8\cdot5000^{t-7/4}/(7/4-t)\) from the elementary totient lower bound.
+
+It follows that at depth \(p^{\nu_p+E}\) the plus-shift cutoffs \(U\le C n^{E+1}\) have the following relative survival bounds on prime exponents:
+ 
+| \(E\) | \(C\) | Index range | Lower proportion |
+|---:|---:|---|---:|
+| 2 | 22 | \(\beta<5/14\) smooth | \(>0.64\%\) |
+| 3 | 83 | \(\beta<2/5\) smooth | \(>0.18\%\) |
+| 4 | 280 | all indices | \(>0.52\%\) |
+| 5 | 960 | all indices | \(>0.10\%\) |
+
+Use \(1-C^{1/(E+1)}A_E-0.218021/5^{E-1}\) in each row. Ordinary primes have \(\nu_p=1\), so these concern the actual depths \(3,4,5,6\), respectively, at ordinary primes. The cutoffs at higher intrinsic depths do not imply an ordinary or common-Wieferich squarefree-infinitude result.
