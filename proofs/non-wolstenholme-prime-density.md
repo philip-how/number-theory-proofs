@@ -2,7 +2,7 @@
 
 *AI-assisted proof note. This is a separate Bernoulli-number result, not a solution of the fixed-shift questions in Erdős #1102.*
 
-The primes \(p>5\) for which \(p\) does **not** divide the numerator of \(B_{p-3}\) have lower relative natural density at least **25.002%**, and lower relative prime-harmonic density greater than **35.0183%**. We use [Bachmann's Wolstenholme matrix](https://arxiv.org/html/2612.09531v1), extending the rank estimates at primes below its original pole-free range and proving extra divisibility in both prime types. No \(abc\) or Riemann hypothesis is used.
+The primes \(p>5\) for which \(p\) does **not** divide the numerator of \(B_{p-3}\) have lower relative natural density at least **25.002%**, and lower relative prime-harmonic density greater than **35.654%**. We use [Bachmann's Wolstenholme matrix](https://arxiv.org/html/2612.09531v1), extending the rank estimates at primes below its original pole-free range and proving extra divisibility in both prime types. No \(abc\) or Riemann hypothesis is used.
 
 ## Matrix, scaling, and nonvanishing
 
@@ -162,5 +162,20 @@ The constant part of the quadratic form contributes \(K\bar\rho^2L+O(1)\); its c
 \]
 If the limit is not 1, divide by \(1-\bar\rho\). The lower relative log-prime-harmonic density is therefore at least \(A/(K+\beta)=0.35018326\ldots\). Partial summation preserves the same lower bound for the reciprocal-prime weights \(1/p\).
 
+
+#### Improvement from a shifted Fourier correction
+
+The [shifted Fourier certificate](../code/non-wolstenholme-shifted-fourier-check.js) proves
+\[
+ C(\omega)\ge-\beta+\gamma(2+2\cos(\tau\omega)),
+ \qquad \gamma=0.00997,\quad \tau=73/50.
+\]
+The residual is at least \(0.000015\) at all 1,801 grid nodes from 0 to 9, allowing for rounding (the computed minimum exceeds \(0.0000204\)). The argument uses 400 terms of the atanh series for logarithms and 120 sine/cosine terms, with fixed-point scale \(10^{60}\). The log-series tail is below \(10^{-30}\); all trigonometric arguments have magnitude below 29 and the Taylor tail is below \(30^{240}/240!<10^{-100}\). Even allowing \(120^2 e^{30}\) amplification for rounding in the trigonometric recurrence, the node error is below \(10^{-25}\). The residual second derivative is bounded by \(4.2+2\gamma\tau^2<4.3\), yielding interpolation loss at most \(0.0000134375\). Beyond 9 the earlier integration-by-parts bound gives residual at least \(\beta-4\gamma-2.654/81>0\).
+
+Set \(m=\bar\rho\), \(V=\|g\|_2^2/L\) and \(E=\|g+g(\cdot+\tau)\|_2^2/L\). The Fourier bound gives the quadratic form per unit length at least \(Km^2-\beta V+\gamma E+o(1)\). The lagged product of the nonnegative \(\rho\) with its translate is nonnegative, so expanding \(g=\rho-m1_{[0,L]}\) gives \(\langle g,g(\cdot+\tau)\rangle/L\ge-m^2+O(1/L)\); only fixed-length boundary strips are lost. Thus \(E\ge 2(V-m^2)_+-o(1)\). The function \(-\beta V+2\gamma(V-m^2)_+\) is decreasing, and \(V\le m(1-m)\). The summed prime inequality now gives
+\[
+ A(1-m)\le (K+\beta)m(1-m)-2\gamma m(1-2m)_+
+\]
+along any limit of \(m\). For \(0\le m\le 1/2\) divide by \(1-m\). The right side \((K+\beta)m-2\gamma m(1-2m)/(1-m)\) is strictly increasing: the derivative of the subtracted rational factor before \(2\gamma\) is at most 1. The certificate verifies exactly that this expression at \(m=0.35654\) is less than \(A\). This proves the strict **35.654%** lower bound, also for reciprocal-prime weights by partial summation.
 
 The local calculations may also be compared with the [exact modular certificate](../code/non-wolstenholme-alias-rank-check.js), which evaluates Bachmann's entries directly before performing the null-direction operations.
