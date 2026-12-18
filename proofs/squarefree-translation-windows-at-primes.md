@@ -58,3 +58,17 @@ For the offsets \(j!\pm1\) only, take \(N\to\infty\), \(N!\le X^{5+\eta/2}\), an
 Indeed below \(J/2\) the two forbidden classes on units are exactly those from \(2q\pm1\). For \(J/2<p\le N\), the elementary bound \(u_p\le4p\) suffices. The total logarithmic loss is at most
 \(4\sum_{J/2<p\le N}p^{-1}+o(1)=4\log(1/\theta)+o(1)\);
 quadratic error terms sum to \(o(1)\) as \(J\to\infty\). Above \(N\), \(u_p\le2N\) and the loss is \(O(1/\log N)\). The fractions refer to varying primes in the prescribed interval, not to one fixed prime \(q\) as \(N\to\infty\).
+
+
+## Growing prime-parameter progressions
+
+The same result is uniform with an added reduced condition \(q\equiv u\bmod m\) for \(m\le X^\kappa\), where \(\kappa>0\) is sufficiently small in terms of \(\delta,\eta\). Multiply the main term by \(1/\varphi(m)\), and in each Euler factor use the bad fraction among units modulo \(p^2\) compatible with \(q\equiv u\bmod\gcd(m,p^2)\). Assume all of these local factors are positive.
+
+Include every prime dividing \(m\) in the finite CRT sieve, so its modulus is
+\[
+  Q'=\operatorname{lcm}\!\left(m,\prod_{p\le y\;{\rm or}\;p\mid m}p^2\right)
+         \le m^2 X^{\delta/10}.
+\]
+The proportion of all reduced \(Q'\)-classes that survive is the modified finite Euler product divided by \(\varphi(m)\). At primes dividing \(m\), the positive factors are bounded below by \(1/p\) when \(p\) divides \(m\) once, and equal to 1 when \(p^2\mid m\). Thus the main term is at least \(X^{1-2\kappa-o(1)}\). Summing the GRH progression errors over \(Q'\) gives \(O(X^{1-2\delta/5+2\kappa}\log^2 X)\). The medium-prime argument is unchanged, since those primes are coprime to \(Q'\) and \(Q'p^2<X^{4/5}\) in the prescribed range for sufficiently small \(\kappa\). The absolute large-square errors remain power-small compared with the new main term. For example \(\kappa<\min(\delta/20,\eta/4)\) suffices.
+
+As a concrete factorial application, fix \(c_0\) with \(c_0-1,c_0+1\) positive and squarefree. Let \(N!\le X^{5+\eta/2}\), \(J=\lceil N^\theta\rceil\) with fixed \(0<\theta\le1\), and take the translating shifts \(c=c_0+2(q-1)\). Impose \(q\equiv1\bmod\prod_{p\le J/2}p^2\), a modulus \(X^{o(1)}\) by the factorial bound. The shift \(c\) now agrees with \(c_0\bmod p^2\) for every \(p\le J/2\), and all the factorial-row conditions at those primes hold automatically. The remaining Euler product is at least \(\theta^4-o(1)\) by the same reciprocal-prime calculation. Thus a positive fraction of the primes in that growing progression give both true squarefree factorial windows \(j!+c\pm1\) for all \(J\le j\le N\). This furnishes genuine finite windows in increasingly fine local neighborhoods of any such fixed \(c_0\); it still does not pass to \(c=c_0\).
