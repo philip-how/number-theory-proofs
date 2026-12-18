@@ -102,3 +102,56 @@ Rearrangement minimizes the sum of these lower bounds when the smallest \(s\) is
 \]
 
 For the midpoint, put \(F_M(H)=H^2(\log H+\log2-3/2)\), and let \(H_*(X)\sim\sqrt X\) solve \(F_M(H_*)=(X/2)(\log X+\log2-1)\). The sharper Stirling expression \(\log|K_h|=2h\log h+2(\log2-1)h+\log2+O(1/h)\) gives a sum through integer \(H\) of \(F_M(H)+H\log H+(2\log2-1)H+O(\log H)\). Take \(H(n)=H_*(n)-1/2+\gamma/\log n\). The excess marker budget is at most \((\gamma+\log2+o(1))\sqrt X\); cumulative loss from charging \(\log(2n)\) instead of \(\log p\) on one contact per bad row is at most \((1+o(1))\sqrt X\), by summing \(1/\sqrt n\) on the even rows. Thus at least \((-1-\log2-\gamma+o(1))\sqrt X/\log X\) rows are clean if \(\gamma<-1-\log2\). All these calibrated curves remain confined to the two original corridors.
+
+
+## Removing forced but unusable diagonal factors
+
+Some factors in the marker budget provably cannot be charged to a physical row. In the endpoint argument for \(n!-1\) on even rows, every prime \(q=s+1\) divides \(s!+1\) by Wilson, but its putative row would be \(n=q-1-s=0\). Remove at least its weight \(\log q\) from the corresponding marker. Through \(S\sim2\sqrt X\) this gains \((2+o(1))\sqrt X\). Thus on those even rows the calibrated endpoint lower bound improves to
+\[
+    \left(4-\frac{\gamma+\log(2\pi)}2+o(1)\right)\frac{\sqrt X}{\log X},
+                            \qquad\gamma<8-\log(2\pi).
+\]
+More generally for the fixed shift \(c=-m!\), a prime \(q=s+m+1\) of the proper parity always divides its marker but corresponds only to the fixed row \(n=m\). For the positive shift \(c=1\) and odd \(s\), the candidate \(q=2s+1\) has \(s!\equiv-1\bmod q\) just when the imaginary quadratic class number is \(1\bmod4\) for \(q>3\), by [Mordell's formula](https://doi.org/10.2307/2312481). No density for that class number condition is needed or asserted.
+
+In the midpoint argument for either fixed sign, every prime \(q=2h+1\) divides \(K_h\), but would correspond to \(n=0\) or \(2h\). The latter violates \(h\le H(n)\asymp\sqrt n\) for all sufficiently large \(h\). Thus through \(H\sim\sqrt X\) remove another \((2+o(1))\sqrt X\) from the budget. The discrete midpoint bound above becomes
+\[
+               (1-\log2-\gamma+o(1))\frac{\sqrt X}{\log X},
+                                     \qquad\gamma<1-\log2.
+\]
+These improvements also hold at the tame level.
+
+The unusable diagonal has a stronger Wilson identity. At \(q=2h+1>3\) the displayed exact factorial ratio, with the rows \(0,2h\), gives
+\[
+    (q-1)!\equiv (-1)^h P_h^2/4^h\pmod{q^3},\qquad
+    (-1)^h K_h/4^h\equiv(q-1)!+1\pmod{q^3}.
+\]
+Indeed the first correction is a multiple of \(q^2\sum_{j=1}^h(2j-1)^{-2}\); the sum is \(0\bmod q\) by pairing complementary odd and even representatives and using \(\sum_{x=1}^{q-1}x^{-2}=0\bmod q\). Thus the unused diagonal weight is exactly one or two copies when the Wilson number has that depth, and has at least three copies exactly when the Wilson number does. The estimates above subtract only one copy unconditionally.
+
+## One-sided midpoint envelopes for general fixed shifts
+
+Keep even \(n\) and now any fixed nonzero integer \(c\). Away from the finitely many primes dividing \(c\), reflection sends \(n!\equiv-c\bmod p\) to the unit \(s!\equiv c^{-1}\bmod p\). The factorial quotient therefore gives necessary divisibility by the following markers, with \(h=|n-(p-1)/2|\):
+\[
+ \begin{array}{ll}
+ p<2n+1:&P_h^2-(-1)^{h+1}4^h c^2,\\
+ p>2n+1:&c^2P_h^2-(-1)^{h+1}4^h .
+ \end{array}
+\]
+The center is excluded for all large \(p\), since it would require \(c^2\equiv-1\bmod p\). The lower marker is always nonzero; the sole upper zero for integer \(c\ne0\) is \(|c|=2,h=1\), because \(P_h\) is odd and exceeds 1 once \(h\ge2\). Apply the upper envelope below with that contact omitted when \(|c|=2\).
+
+Write \(H_*\) for the midpoint critical function above and \(H(n)=H_*(n)-1/2+\gamma/\log n\). For the lower side at least
+\[
+                     (-1-\log2-\gamma+o(1))\sqrt X/\log X
+\]
+even rows \(n\le X\) are clean when the coefficient is positive. For the upper side at least
+\[
+                     (1-\log2-2\log|c|-\gamma+o(1))
+                                         \sqrt X/\log X
+\]
+are clean when its coefficient is positive. These are separate one-sided bounds. The lower log-marker asymptotic agrees with the original, and the upper adds \(2\log|c|\) per \(h\), hence \((2\log|c|+o(1))\sqrt X\) through the critical frontier. If nearly every even row is bad on the upper side, enumerate the selected \(h_i\) and \(n_i\) in increasing order. Since \(p\gg h^2\) and a marker has logarithm \(2h\log h+O_c(h)\), each \(h\) supplies at most \((1+o(1))h\) charged primes. Thus \(h_i\ge(1-o(1))\sqrt{2i}\) and \(n_i\le2i+o(X)\) on \(i\ge\delta X\). Rearranging the gain \(\log(p/(2n))\ge h/(n+O(\sqrt X))\) gives \((1-o(1))\sqrt X\), by sending \(\delta\to0\). This reverses the loss that is allowed on the lower side. If \(c=-m!\) with \(m\) even, the upper marker contains the forced unused prime \(q=2h+2m+1\) whenever prime (its row is the fixed \(m\)); removing its weight improves the upper coefficient by 2.
+
+Finally, in the omitted canonical case let \(p=2n+3=2M+1>3\) be prime and \(n\) even. Since \(n!=M!/(M)\), one has \(n!\equiv-2M!\bmod p\), and exactly one of the shifts \(+2,-2\) has a tame contact. It has a square contact precisely when
+\[
+                          W_p+2q_p(2)\equiv2\bmod p,
+              \quad q_p(2)=(2^{p-1}-1)/p .
+\]
+Indeed \(M=(p-1)/2\), hence \(n!\equiv -2M!(1+p)\bmod p^2\). The required square of the target lift is \((M!)^2\equiv1-2p\bmod p^2\). Wilson expansion gives \((M!)^2\equiv1+p(H_M-W_p)\), and the binomial expansion of \(2^p\) supplies the classical \(H_M\equiv-2q_p(2)\bmod p\). Combining them proves the exact condition. The tame sign is still the actual half-factorial sign, and no frequency estimate for this mixed Wilson–Fermat digit is asserted.
