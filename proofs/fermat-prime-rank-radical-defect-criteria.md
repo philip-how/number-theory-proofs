@@ -64,3 +64,25 @@ Take \(R\) to be the actual set of rows bad in every selected color. Put \(S=\su
 The sum is strictly positive for \(\delta>0\), so at \(C=b+1\) relative density zero follows. For \(C=b+1+\varepsilon\) close to the endpoint, the density upper bound is \(8\varepsilon/\sum_s 1/\kappa_s+O(\varepsilon^2)\). For an unrestricted \(C\), invert the displayed monotone bound, or retain the trivial cap \(\delta\le1\).
 
 The actual logarithmic radical-defect upper bounds required here are unproved. [Checked effective abc](effective-abc-high-square-witnesses.md) gives an upper bound on a much larger scale and does not verify these criteria.
+
+
+## 4. A mean-defect criterion, without a prescribed carrier
+
+The ordinary LTE contribution to the mean defect is bounded and converges:
+\[
+ \lim_{X\to\infty}\frac1X\sum_{n\le X}
+          \sum_{p:\,d_p\mid n} v_p(n)\log p
+       = \sum_{p\ {\rm odd}}\frac{\log p}{d_p(p-1)}<\infty .
+\]
+Indeed write \(v_p(n)=\sum_{j\ge1}1_{p^j\mid n}\). The periods \(d_pp^j\) have summable logarithm-weighted reciprocals. For convergence of the displayed series, at \(p\asymp T\) whose orders satisfy \(d_p\le\sqrt T/\log T\), the primes divide the product of \(2^j-1\) through \(j\le\sqrt T/\log T\), so there are \(O(T/(\log T)^3)\) such primes. Each summand is \(O(1/T)\) since \(d_p\gg\log p\). All other summands in this dyadic block together are \(O(\log^2 T/\sqrt T)\), even using the trivial prime count. Both tails sum over dyadic blocks. Dominated convergence now gives the formula.
+
+Under eventual nonsquarefreeness on the prime rows of a fixed squarefree seed, its distinct \(p_s(r)\) contribute to the mean \(D_{\rm odd}\) at least
+\[
+       \frac{1}{2^{s+1}}\log X-o(\log X).
+\]
+Use \(\log p_s(r)\ge\log r\) and the fraction of indices \(n\le X\) divisible by \(2^{s+1}r\), summing \(r\le X/2^{s+1}\). The floor errors for the **lower bound** weighted by \(\log r\) are \(O(1)\) for fixed \(s\), and \(\sum_{r\le Y}\log r/r\sim\log Y\). With the primitive-factor sieve, replace that weight by \(\log r\) times \(1+\min(t_s,\log p_s(r)/\log r-1)\) where \(t_s=(e^{1/\kappa_s}-1)/(1+3e^{1/\kappa_s})\). The weight is bounded by a fixed multiple of \(\log r\), so the same floor estimate applies. The layer-cake bound and partial summation give the stronger coefficient \(2^{-s-1}(1+J_{\kappa_s}(1))\). Summing across the twelve disjoint colors, eventual nonsquarefreeness in all of them therefore requires
+\[
+ \liminf_{X\to\infty}\frac1{X\log X}\sum_{n\le X}D_{\rm odd}(n)
+    \ \ge\ 1-2^{-12},
+\]
+or \(1.0920206869\ldots\) with the checked Dedekind ERH-dependent sieve. A smaller subsequential mean rules out that hypothetical failure on all twelve prime slices. This is a different unproved control target from a pointwise carrier bound; the ordinary LTE term contributes nothing on the normalized logarithmic scale.
