@@ -143,6 +143,13 @@ if (primes !== 9591 || pairs !== 454377353 ||
     JSON.stringify(hits) !== JSON.stringify(expected)) throw new Error("mismatch");
 ~~~
 
+
+### Extension through 200,000
+
+There are no additional hits for \(100{,}000<p\le200{,}000\). The extension tested 8,392 further odd primes and 1,255,187,492 pairs \((n,p)\), \(2\le n<p\), and found 19,006 tame contacts for \(c=+1\) and 18,638 for \(c=-1\), none lifting to a square. Thus the table above is also exhaustive through \(200{,}000\), covering 17,983 odd primes and 1,709,564,845 pairs in total.
+
+The digit-based checker can be repeated with \(N=200{,}000\) and first prime candidate \(100{,}001\), checking the extension counts and an empty hit list. An independent loop used \(\texttt{f=(f*n)\%(p*p)}\) with \(\texttt{f}=1\) at each prime and tested residues 1 and \(p^2-1\). This loop is exact in this range because \(fn<p^3\le8\cdot10^{15}<2^{53}\). It independently found the same empty extension.
+
 ## A smaller radical for the transfer marker
 
 For \(X\le n<n+h\le2X\), write \(R=(n+h)!/n!\). Its prime radical satisfies
