@@ -156,3 +156,22 @@ At the selected archimedean embedding, \(|X'(\Theta Y')|=|\Theta/C|R\). The smal
 Its prime support, normalized denominator heights and field discriminant obey the bounds of Section 3, now over \(K_0(\theta)\): the target embedding gives the fixed norm saving, while all denominator primes from \(\ell_i,C\) are fixed. Thus we obtain the same fixed higher-abc curve and its double cover, with the actual square root \((X'+\Theta Y')/(X'-\Theta Y')\) in the point field.
 
 All lifted curves have fixed coefficient fields, which may be enlarged to contain \(K_0\). In the remaining genus-zero case the Eisenstein automorphism over the fixed field leaves \(Y'/X'\in K_0\) fixed, so the quotient \(r(\zeta t_0)/r(t_0)\), for \(r=\Theta Y'/X'\), again has height at most \(2h(\Theta)\). The height descent and pole analysis of Section 3 apply unchanged: \(r(\infty)=1\), and the only alternatives to \(r=1\) would give a fixed pole at zero in \(v\) and log denominator at least \(\log(n!)-O(1)\), contrary to \(O_{Q,b_0}(1+h(\theta))\). This proves the extension.
+
+## 5. A denominator-free rational near-power test for actual owners
+
+For an actual divisor \(B\mid N=n!+c\) with \(B\le N^{1-\delta}\), let \(R=N/B\). Fix \(d_0\ge2\), and take any reduced positive rational \(a/b\), with \(1/2\le (a/b)/R^{1/d_0}\le2\). Put \(D=b^{d_0}R-a^{d_0}\). Then for every fixed \(\epsilon>0\), for all large \(n\),
+\[
+ D\ne0,\qquad \operatorname{rad}(B a b D)>(n!)^{1-\epsilon},
+ \qquad
+ \left|R^{1/d_0}-a/b\right|
+ \gg_{c,d_0,\epsilon} \frac{B}{\operatorname{rad}(B)}
+           \frac{N^{-\epsilon}}{b^{d_0+1}\operatorname{rad}(b)} .
+\]
+There is **no cap on \(b\)** in this test. If \(D=0\), integrality gives \(b^{d_0}\mid B\) since \((a,b)=1\). Hence \(N=(B/b^{d_0})a^{d_0}\) and \(\operatorname{rad}(N)\le B R^{1/d_0}\), contradicted by ordinary abc under the cap. Otherwise split \(N=B(a/b)^{d_0}+BD/b^{d_0}\) and apply denominator-free radical rigidity. The first term is comparable with \(N\), so a trivial split would have \(B(a/b)^{d_0}=n!\), impossible at a prime in \((n/2,n]\) avoiding \(c\), since that prime cannot divide \(B\). Both summands' support is among primes of \(B a b D\). The radical upper bound \(\operatorname{rad}(B)\,|a|\,\operatorname{rad}(b)\,|D|\), the bound \(|a|\le2 b R^{1/d_0}\), and the power-difference estimate \(|D|\ll_{d_0} b^{d_0}R^{1-1/d_0}|R^{1/d_0}-a/b|\) give the displayed inequality.
+
+In particular at an actual square owner \(B=p^2\), the last bound is
+\[
+ \left|\sqrt{(n!+c)/p^2}-a/b\right|
+       \gg_{c,\epsilon} \frac{p\,N^{-\epsilon}}{b^3\operatorname{rad}(b)}
+\]
+for \(d_0=2\). This restricts approximants to the square root of an actual cofactor but still does not exclude a generic isolated owner.
