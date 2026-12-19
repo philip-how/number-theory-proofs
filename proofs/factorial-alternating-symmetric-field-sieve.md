@@ -1,0 +1,38 @@
+# Sparse factorial equations and owner shapes with large arithmetic Galois group
+
+*AI-assisted proof note, unconditional.* This extends two parts of the [cubic field sieve](factorial-cubic-cofactor-field-sieve.md) to degrees \(d\ge5\), subject to an arithmetic Galois group condition at the actual specialization.
+
+1. Fix \(P\in\mathbb Z[T]\) of degree \(d\ge5\), \(A>0\), and \(\epsilon>0\). The number of tuples \((n,Z,U,V)\) with \(X\le n\le2X\), \(Z,V\) integral, \(|V|\le X^A\), and \(U\ne0\) rational of height \(\le X^A\), satisfying \(P(Z)-V=U n!\) and for which \(P(T)-V\) has arithmetic Galois group \(S_d\) or \(A_d\) in its action on the roots, is \(O_{P,A,\epsilon}(X^\epsilon)\).
+2. Fix \(c\ne0\), \(d\ge5\), \(r\ge2\) with \(d\nmid r\), and polynomial bounds for the height of \(f\in\mathbb Z[T]\) of degree \(d\) and for the owner \(p\). The number of triples \((n,p,Y)\), with \(X\le n\le2X\), \(n<p\) prime, \(Y\) integral, and \(n!+c=p^r f(Y)\), for which \(f(T)-c/p^r\) has arithmetic Galois group \(S_d\) or \(A_d\), is \(O_\epsilon(X^\epsilon)\), uniformly in \(f\) at the stated height bound. This includes squares for every \(d\ge5\), not only \(d\) odd. It also covers a rough composite owner \(M\) of polynomial size if every prime \(q\mid M\) exceeds \(n\), is coprime to \(c\) and the leading coefficient of \(f\), and satisfies \(d\nmid r v_q(M)\).
+
+## 1. Absence of derangements forces an exceptional field
+
+Use [Lemke Oliver–Thorner–Zaman, Theorem 3.10](https://arxiv.org/pdf/2012.14422), which gives Chebotarev within quotient fibers for a group \(G\) with a unique minimal nontrivial normal subgroup \(N\) satisfying their hypothesis \(\mathbf T\). Here \(A_d\) is simple, and for \(S_d\) the subgroup \(N=A_d\) has index two; the hypotheses hold by their Theorem 5.6. For discriminants up to \(Q\), the exceptional normal fields are \(O_\gamma(Q^\gamma)\). Outside them, the count of primes in a conjugacy class \(C\) at \(t\) is the quotient-fiber prime count multiplied by \(|C|/(|N|\,|[C]_{G/N}|)\), up to \(O_\gamma(t\exp(-c_\gamma\sqrt{\log t}))\), for \(t\) above the stipulated fixed power of \(\log D_K\).
+
+A \(d\)-cycle and a permutation of cycle type \((2,d-2)\) are derangements of opposite parity. Thus each parity fiber of \(S_d/A_d\) has a derangement class; \(A_d\) itself has an even derangement. Since a root modulo an unramified good prime is a Frobenius fixed point, a polynomial with a root at every test prime up to \(y=X/(\log X)^3\), except \(O(\log X)\) primes, cannot have a nonexceptional normal field of either group and of polynomial discriminant in \(X\). Indeed the missing derangement classes would make all quotient-fiber prime counts \(o(y/\log y)\); summing contradicts the prime number theorem. Polynomial discriminant is guaranteed by scaling to a monic integral polynomial with polynomially bounded coefficients, then choosing a primitive element of the splitting field as a bounded integer combination of its roots (degree is bounded). The roots modulo \(q\le y\) are supplied by the factorial equations; at those primes the factorial valuation outweighs polynomial-height denominators. Excluding primes dividing the scaled polynomial discriminants or clearing coefficients costs only \(O(\log X)\). The splitting fields of the solutions must therefore belong to a set of size \(O_\epsilon(X^\epsilon)\) for any fixed \(\epsilon>0\).
+
+## 2. A fixed field has few roots of constant-term shifts
+
+A fixed affine change of variable and rational scaling make a fixed polynomial monic and depressed with integral coefficients. Write its nonconstant part as
+\[
+ F(T)=T^d+a_{d-j}T^{d-j}+\cdots+a_1T,\quad a_{d-j}\ne0,\quad 2\le j\le d-1.
+\]
+Only the constant shift now varies. For a degree-\(d\) field \(L\), uniformly in \(L\), the number of integral \(\alpha\in L\) with \(F(\alpha)=v\in\mathbb Z\) of polynomial height and with the conjugates of \(\alpha\) equal to the full set of roots is \(X^{o(1)}\). If the nonconstant part is a pure power, a separate argument applies: the group of \(T^d-v\) is solvable and thus not \(S_d\) or \(A_d\) for \(d\ge5\).
+
+To prove the fixed-field count, observe that for \(s=|v|^{1/d}\) and a fixed sign of \(v\), a root of \(F(T)=v\) is \(\lambda s+O_F(s^{1-j})\), with \(\lambda^d=\operatorname{sgn}(v)\). This follows by rescaling \(T=s z\), applying the simple-root bound near each of the distinct roots \(z=\lambda\), and noting that the remaining coefficients perturb the scaled polynomial by \(O(s^{-j})\). Treat the finitely many bounded \(s\) separately. Group the candidates by dyadic \(s\), sign, and the assignment of embeddings to their labels \(\lambda\), using \(O_F(\log X)\) groups. Within a group fix an anchor \(\alpha\), with scale \(s_\alpha\asymp s\). For any other \(\beta\) in the group, Dirichlet approximation gives integers \(1\le m\le H,\ l=O(H)\) and
+\[
+ |m s_\beta-l s_\alpha|\le s_\alpha/H,\qquad H\asymp s^{j/2}.
+\]
+Thus \(\gamma=m\beta-l\alpha\) has every conjugate \(O_F(s^{1-j/2})\). If \(j\ge3\) and \(s\) is sufficiently large, its integral norm forces \(\gamma=0\). Newton's identities give the fixed nonzero trace \(\operatorname{Tr}(\alpha^j)=\operatorname{Tr}(\beta^j)=-j a_{d-j}\). The rational proportionality therefore allows at most \(\beta=\pm\alpha\).
+
+If \(j=2\), all conjugates of \(\gamma\) are bounded. There are uniformly boundedly many such elements of \(\mathcal O_L\): a grid of small fixed boxes in the embedding coordinates has at most one element per box, as the difference of two would have integral norm of absolute value less than one. For each \(\gamma\), put \(S=\operatorname{Tr}(\alpha^2)=\operatorname{Tr}(\beta^2)\ne0,\ T=\operatorname{Tr}(\alpha\gamma),\ W=\operatorname{Tr}(\gamma^2)\). The trace-square identity gives
+\[
+ (Sl+T)^2-(Sm)^2=T^2-SW.
+\]
+If the right is nonzero, it has polynomial height, and its integer factorizations give \(X^{o(1)}\) possible pairs \((m,l)\) by the divisor bound. Otherwise \(\beta=\pm\alpha+(S\gamma-T\alpha)/(Sm)\). If \(S\gamma-T\alpha=0\), only the two displayed values result. Otherwise \(m\) divides the nonzero integral norm of \(S\gamma-T\alpha\), again giving only \(X^{o(1)}\) possible \(m\). This proves the fixed-field assertion.
+
+Each exceptional normal field has only boundedly many degree-\(d\) subfields (the degree is at most \(d!\)). The fixed-field count and then the [uniform polynomial-factorial count](factorial-polynomial-uniform-count-and-multiplicities.md) for each \(V\) prove part 1, with exponents adjusted to absorb subpolynomial and logarithmic factors.
+
+## 3. Actual owner primes
+
+At an owner prime \(p\) not dividing \(c\) or the leading coefficient, the polynomial \(f(T)-c/p^r\) has one Newton segment from \((0,-r)\) to \((d,0)\). Thus its roots have valuation \(-r/d\notin\mathbb Z\), forcing ramification in the normal field. Irreducibility is already ensured by the assumed arithmetic group; the Newton slope need not have denominator \(d\). Every exceptional field of polynomial discriminant supplies only boundedly many such primes with \(p>n\ge X\). The primes dividing the fixed \(c\) or the polynomial-height leading coefficient and exceeding \(X\) also number only \(O(1)\) per \(f\). Each prime label yields \(O((\log X)^2)\) pairs \((n,Y)\) by the uniform polynomial-factorial bound applied to \(p^r f(Y)-c=n!\). For the rough composite version the slope argument at each supporting prime gives valuation \(-r v_q(M)/d\notin\mathbb Z\); the bounded set of ramified primes above \(X\) and the polynomial upper bound on \(M\) allow only boundedly many labels per field. This proves part 2. It does not assert that those arithmetic Galois groups occur at every specialization.
