@@ -61,3 +61,35 @@ If \(m\ge M\), the fundamental norm-two element is \(O((SP)^{1/M})\), uniformly 
 The same count with \(D\) as the starting parameter needs no imprimitive assumption. Any odd prime \(\ell\mid B\) has \((2/\ell)=1\) by \(z^2\equiv2\pmod\ell\), so all odd prime factors of \(D\) lie in the classes \(1,7\bmod8\). The [Halberstam–Richert upper bound](https://tenenb.perso.math.cnrs.fr/PPP/Eff-mean-values.pdf), applied to the indicator of squarefree integers supported on these primes and \(2\), together with Mertens' theorem in the classes modulo \(8\), counts \(O(Y/\sqrt{\log(2Y)})\) possibilities for \(D\le Y\). The \(O(1)\) orbit and prime counts per \(D\) give the claimed bound. If \(W\ge S^{1/2}/(\log S)^\beta\), then \(D\ll S(\log S)^{2\beta}\), giving the asserted logarithmic saving for \(\beta<1/4\).
 
 The method does not control large-\(D\) fundamental elements with the particular relation \(z=dp-(d^2-5)/4\). Compare the separate [fixed-rational exclusions](factorial-gap-four-rational-band-fourth-lattice.md) and [prime-averaged square sieve](factorial-endpoint-pair-square-sieve.md); neither supplies that missing bound.
+
+
+## A norm-factor restriction on the remaining quadratic band
+
+Fix a quadratic band \(p\asymp s^2\) and integers \(A_0,B_0\) with \(N_0=A_0^2-2B_0^2>0\). If a prime in that band has a norm-\(p\) representation \(p=a_0^2-2b_0^2\), then a gap-four transfer is impossible when
+\[
+                    |A_0b_0-B_0a_0|\le c_{A_0,B_0}\,p^{1/5}
+\]
+for a sufficiently small constant (also depending on the quadratic band). In particular \(p=a_0^2-2b_0^2\) with \(|b_0|\ll p^{1/5}\) and a small enough constant cannot supply a transfer. This is a cone in the norm representation, not just a hypothesis about the aspect ratio \(y/p\).
+
+To see this, use \(z^2\equiv2\bmod p^2\) to choose the orientation of \(\pi=a_0+b_0\sqrt2\) for which \(\pi^2\mid z+\sqrt2\) in \(\mathbb Z[\sqrt2]\). This follows because the two norm-\(p\) prime ideals are coprime and only one divides \(z+\sqrt2\), whose norm is a multiple of \(p^2\); if necessary conjugate both \(\pi\) and the fixed ray in the argument below. Set
+\[
+  a+b\sqrt2=\pi(A_0-B_0\sqrt2),\quad a^2-2b^2=N_0p,\quad
+  \lambda=(by+a)/p.
+\]
+Take \(a>0\) by a simultaneous sign choice. For large \(p\nmid2N_0\), \(b\ne0\) and \(p\nmid b\): otherwise \(p\mid a\), contrary to the norm being exactly \(N_0p\). Since \(\sqrt2\equiv-a/b\bmod\pi\) and \(z=dp-y\), \(\lambda\) is integral. Moreover
+\[
+ b(z+\sqrt2)=\pi\big[(bd-\lambda)\bar\pi+(A_0-B_0\sqrt2)\big].
+\]
+Multiply the bracket by \(A_0+B_0\sqrt2\) and reduce modulo \(\pi\) to get \(p\mid N_0+2a(bd-\lambda)\). Put
+\[
+ j=\frac{N_0+2a(bd-\lambda)}p,\qquad
+ \kappa=\frac{2j b^2+N_0^2}{a},\qquad v=\frac{N_0\lambda-\kappa}{N_0 b}.
+\]
+The norm gives \(\kappa\in\mathbb Z\) and \(ja-\kappa=2N_0(bd-\lambda)\). Modulo \(b\), \(a\lambda\equiv N_0\) (use \(by+a=\lambda p\) and \(a^2\equiv N_0p\)), and \(a\kappa\equiv N_0^2\). Hence \(v\) lies on the fixed lattice \((1/N_0^2)\mathbb Z\), since \(\gcd(a,b)\mid N_0\). Combining the identities gives exactly
+\[
+                y-vp=\frac{\kappa p/N_0-a}{b}
+                      =\frac{4b(bd-\lambda)}{N_0}.
+\]
+When \(b=o(p^{1/4})\), \(\lambda/b=y/p+a/(bp)=O(1)\), and \(d\asymp\sqrt p\), so the right side is positive and \(O(\sqrt p\,b^2)\). In particular \(v\) is among a fixed finite list of positive rationals. If \(|b|\le c p^{1/5}\), this puts \(y\) inside the [\(s^{9/5}\) rational hole](factorial-gap-four-rational-band-fourth-lattice.md) around each possible \(vp\), for small enough \(c\), with no opposite-sign exception for the same fixed shift. Also, if \(y/p\) stays a fixed positive distance from \((1/N_0^2)\mathbb Z\), the exact identity alone excludes \(|b|\le c' p^{1/4}\) for a suitably small constant \(c'\).
+
+This leaves norm representations outside the fixed small cones, and near-lattice aspect ratios with larger offsets; it does not resolve the general fundamental case.
