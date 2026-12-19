@@ -185,3 +185,36 @@ Define \(U=D/W\), \(G=U^3-2U\), and \(V=U^2-1\). The difference equation gives \
 using \(G(G^2-3V^2)+U(G^2+V^2)=V D_7(U)\). Although \(W\) can vary, the reduced denominator \(v\) of \(U\) satisfies \(v^7\mid |d|\), by monicity of \(D_7\) and the displayed equation.
 
 For clarity, a single Galois argument applies to this Dickson polynomial and to \(D_5\) above. Let \(k=5\) or \(7\), and write \(D_k(\lambda+\lambda^{-1})=\lambda^k+\lambda^{-k}\). For fixed target \(A=-4m/d\ne\pm2\), the distinct roots of \(D_k(U)=A\) are \(\lambda\zeta^i+\lambda^{-1}\zeta^{-i}\), \(i\in\mathbb F_k\), where \(\zeta\) is a primitive \(k\)-th root of unity and \(\lambda^k+\lambda^{-k}=A\). An automorphism sends \(\zeta\) to \(\zeta^j\) and \(\lambda\) to \(\lambda^{\pm1}\zeta^a\); thus the action on the \(k\) roots is an affine group on \(\mathbb F_k\). If it contains a nontrivial translation, a derangement prime forbids the factorial congruence. Otherwise it embeds in the multiplicative group and has a common fixed point, by averaging any orbit (its order is coprime to \(k\)). Every nonidentity element fixes only that point. The group is not trivial: two distinct rational roots would put a primitive \(k\)-th root of unity in a compositum of two fields of degree at most two, impossible for \(k=5,7\). Thus at least half of the primes, by Chebotarev, have a unique possible root on the linear factor. Its factorial valuation mass is at least \((1/2+o(1))\log F\), whereas the linear factor's logarithmic size is \((1/k+o(1))\log F\). This contradiction rules out the degree-seven equation and proves the stated stronger upper-range bound.
+
+### A further divisor step
+
+For sufficiently large fixed \(P_1\) and sufficiently small fixed \(\eta_2>0\), the pointwise estimate for \(p\ge P_1 F^{3/7}\) improves further to
+\[
+                              h>\eta_2(p^{16}/F^4)^{1/9}.
+\]
+Suppose the bound fails. We again have \(h=o(p)\); the cases \(d=0\) and \(K=0\) are excluded as above. Put \(J=(K^2+1024d^5 b^3)/D\). The preceding divisor identity puts \(J\) on the fixed lattice \((4d)^{-1}\mathbb Z\). If \(J=0\), the degree-seven identity already forbids the pair. Otherwise \(b^3/D\ll F^2/p^5=o(1)\) gives \(J\asymp K^2/D>0\).
+
+We have \(K h=16d^2(D^2+4db)\) and \(D J=K^2+1024d^5 b^3\). Squaring the latter modulo \(K\) and using the former gives
+\[
+       K\mid 64d^3 b\big((4dJ)^2+(4d)^2 2^{18}d^9 b^5\big).
+\]
+The displayed scaling clears the fixed denominator of \(J\). Also \(\gcd(K,b)=O_d(1)\). Indeed \(\gcd(D,b)\mid4d\) by \(DZ=bh^2+4d\); for any prime with \(v_\ell(b)>2v_\ell(4d)\), the \(D^2\) term controls the valuation of \(K h=16d^2(D^2+4db)\), bounding \(v_\ell(K)\le4v_\ell(4d)\). At smaller valuations the bound follows from \(v_\ell(b)\) itself. Thus the bracket, if nonzero, has size at least \(K/O_d(1)\). But
+\[
+       J^2/K\ll K^3/D^2\ll F^4h^9/p^{16}\le \eta_2^9,\qquad
+       b^5/K\ll F^3/p^7\le P_1^{-7}.
+\]
+With the stated choices this forces \(J^2=-2^{18}d^9 b^5\).
+
+Set \(W=J/(256d^4b^2)>0\) and \(U=bK/W^5\). Then \(W^2=-4db\), and the two divisor identities give
+\[
+                 D=W(U^2-1),\quad h=(W/b)(U^3-2U),\quad
+                            Z=(W/b)(U^4-3U^2+1).
+\]
+Substitution in the average equation yields
+\[
+        F+m=-\frac d4 D_9(U),\qquad
+        D_9(U)=U^9-9U^7+27U^5-30U^3+9U .
+\]
+Indeed, if \(w=U^3-2U\), \(g=U^4-3U^2+1\), then \(U^2-1=Uw-g\), and the resulting numerator divided by \(w\) is \(U(g^2+w^2)-4gw=D_9(U)\). The denominator \(v\) of \(U\) obeys \(v^9\mid |d|\), as before.
+
+The corresponding affine action is now on \(\mathbb Z/9\mathbb Z\) rather than a prime field. A nontrivial translation is a derangement. If there are no translations, the group injects into the cyclic unit group of order six. If its generator is a derangement we are done; otherwise translate a fixed point of the generator to zero so the group acts by multiplication. A subgroup of even order has at least half its elements congruent to \(-1\bmod3\), each fixing just the common point zero. An order-three subgroup has nonidentity elements fixing exactly the same three common points, at a proportion two-thirds of the primes. The trivial group is impossible: rationality of all nine roots would in particular force a primitive ninth root of unity into the compositum of two quadratic fields by taking neighboring root labels. Thus in every non-derangement case the factorial valuation mass forced into the common rational linear factors exceeds their total logarithmic size, respectively \(1/9\) or \(3/9\) of \(\log F\). This excludes the degree-nine equation and proves the bound.
