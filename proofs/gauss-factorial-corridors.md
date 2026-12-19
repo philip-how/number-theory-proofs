@@ -9,7 +9,7 @@ $$
  O_c\left(\sqrt X(H+1)\left[1+\frac{H\log(2+H)}{\log X}\right]\right).
  \tag{1}
 $$
-The conclusion holds for finitely many fixed shifts simultaneously. More generally, if the signed displacement $h$ lies in a prescribed set $\mathcal{H}$, use the bound
+The conclusion holds for finitely many fixed shifts simultaneously. The third and quarter estimates recover the counting argument in the [earlier cubic and quartic note](factorial-cubic-quartic-prime-corridors.md), whose small-offset counts were further sharpened [here](factorial-cubic-quartic-octic-singleton-counts.md). The extension here is to sixths and their reflections, with additional joint and lift statements. More generally, if the signed displacement $h$ lies in a prescribed set $\mathcal{H}$, use the bound
 $$
  O_c\left(\sqrt X\sum_{\substack{h\in\mathcal H\\|h|\le H}}
  \left[1+\frac{(|h|+1)\log(2+|h|)}{\log X}\right]\right).
@@ -66,7 +66,7 @@ For a fixed rational target $F_q=R/S\bmod p$ in lowest terms, with $R S\ne0$, a 
 $
  (4R^4-k)a^2-k b^2=-S^4.
 $
-For $k>4R^4$ the absolute-value equation is positive definite and gives finitely many pairs. For $k<4R^4$, multiply by $4R^4-k$ to obtain a fixed generalized Pell equation $x^2-D b^2=N\ne0$. If $D$ is square, factor the left side over the integers. Otherwise the algebraic integer $x+b\sqrt D$ has fixed nonzero norm, hence its principal ideal divides $(N)$ in the real quadratic field's ring of integers. There are finitely many such ideals; among the generators of each ideal, the units of that real quadratic field form a finite sign choice times powers of a fixed fundamental unit, so only $O_{R,S}(\log X)$ can have both coordinates $O(\sqrt X)$. In the remaining case $k=4R^4$, one has $4R^4 b^2=S^4$, forcing $|R|=1$ and $S$ even, with $|b|=S^2/2$. Thus this Pell bound applies except when the reduced target is a reciprocal of an even integer, in which case the additional single $b^2$ slice may contribute $O(\sqrt X)$ primes. In particular for the unreflected exact quarter $F_q\equiv-c$ the cumulative count through $X$ is $O_c(\log X)$.
+For $k>4R^4$ the absolute-value equation is positive definite and gives finitely many pairs. For $k<4R^4$, multiply by $4R^4-k$ to obtain a fixed generalized Pell equation $x^2-D b^2=N\ne0$. If $D$ is square, factor the left side over the integers. Otherwise the algebraic integer $x+b\sqrt D$ has fixed nonzero norm, hence its principal ideal divides $(N)$ in the real quadratic field's ring of integers. There are finitely many such ideals; among the generators of each ideal, the units of that real quadratic field form a finite sign choice times powers of a fixed fundamental unit, so only $O_{R,S}(\log X)$ can have both coordinates $O(\sqrt X)$. In the remaining case $k=4R^4$, one has $4R^4 b^2=S^4$, forcing $|R|=1$ and $S$ even, with $|b|=S^2/2$. Thus this Pell bound applies except when the reduced target is a reciprocal of an even integer, in which case the additional single $b^2$ slice may contribute $O(\sqrt X)$ primes. For an unreflected integer target exactly at the quarter this logarithmic bound is weaker than the pointwise no-hit theorem for sufficiently large primes from the [earlier quartic corridor note](factorial-cubic-quartic-prime-corridors.md). The argument here gives a fixed-finite-Pell reduction for any rational center target, in particular after nonzero fixed displacements and reflections.
 
 ## A shared prime cannot generally hit both a third and a sixth
 
@@ -110,10 +110,25 @@ $$
  (2m)!+1 & 2\lambda+1=0.
  \end{array}
 $$
-In particular for $p>9$ at most one of these three square hits can occur at the same prime.
+In particular for $p>9$ at most one of these three square hits can occur at the same prime. The [earlier cubic lift note](factorial-cubic-quartic-octic-singleton-lifts.md#3-split-cubic-and-quartic-exceptional-square-digits) already derives the $m$ and $2m$ tests; this states them together with the backward test at $m-1$.
 
 For the proof, the Evans–Yeung lift (Theorem 5 of [Cosgrave and Dilcher](https://johnbcosgrave.com/media/files/gauss-jacobi-mod-p3-aa-accepted.pdf)) is
 $$
  \binom{2m}{m}\equiv-L+p/L\pmod{p^2}.
 $$
 Reflection of the last $2m$ factors of $(p-1)!$ gives $m!(2m)!\equiv-1+p(W-H_{2m})\equiv-1+p\lambda\bmod p^2$. Thus when $L=1$ we have $(m!)^3\equiv1+p(1-\lambda)$. Since $m!\equiv1\pmod p$, this is equivalent to $m!\equiv1+p(1-\lambda)/3\bmod p^2$. For $(m-1)!+3$ use $-3m=1-p$; for $(2m)!+1$ divide the reflected product by this lift of $m!$. These are equivalences in the displayed slices, not a distribution estimate on $\lambda$. As a finite check, the reflected product and the Evans–Yeung expression agreed for all 330 qualifying primes $7\le p<5000$, and the three tests agreed with direct factorials on the tame slice.
+
+## Fixed sixth offsets for primes \(p\equiv7\bmod12\)
+
+For fixed $h$ and $c$, at the unreflected $n=(p-1)/6+h$ on the subclass $p\equiv7\bmod12$, the cumulative number of primes up to $X$ with $p\mid n!+c$ is $O_{h,c}(\log X)$ apart from these three possible trace families:
+$$
+ (h,|c|,L)=(0,1,1),\quad (-1,6,1),\qquad
+ (h,|c|,|M|)=(-1,2,1).
+$$
+The trace families are necessary exceptions to this bound, not assertions that they all give hits. A fixed-offset reflected target is handled by the same general rational criterion below (its exceptional constants change).
+
+To prove this, write the requisite center value as the reduced rational number $F_k=R/S\bmod p$, $S>0$. Here $k=(p-1)/6$ is odd, so $(L^2 F_k^3)^2=1$. Thus $A L^2-B=vp$ for $A=|R|^3>0$, $B=\pm S^3$ and one of finitely many integers $v$ depending on the target, since $L^2\le4p$. Substituting $4p=L^2+27M^2$ gives
+$$
+ (4A-v)L^2-27v M^2=4B .
+$$
+When $v\notin\{0,4A\}$ this is a nondegenerate quadratic norm problem: same-sign coefficients bound both coordinates, while opposite signs give a fixed nonzero-norm generalized Pell equation and hence $O_{R,S}(\log X)$ possibilities through $X$. At $v=0$ we must have $|R|=1$ and $S$ square, with $|L|=S^{3/2}$ and $L\equiv1\bmod3$. At $v=4A$ we must have $|R|=1$ and $S=3u^2$ for some positive integer $u$, with $|M|=u^3$. For an unreflected hit the target is $-c/R_6(h)$. For $h>0$ its reduced numerator is a multiple of six; for $h\le-2$ it has a factor seven. At $h=0$ or $-1$, substitution into the two degeneracies yields exactly the necessary exceptions displayed above.
