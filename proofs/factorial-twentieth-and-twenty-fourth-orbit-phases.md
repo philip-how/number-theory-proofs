@@ -72,6 +72,13 @@ There is also no such contact when \(|R|=S^2\) is an odd integer square and \(p>
 \]
 The size hypothesis gives \(x>3|R|\) and \(B>S\), so both factors exceed 3, a contradiction. These are restrictions on a small complementary residue, not a bound for an unrestricted lone contact.
 
+
+A quantitative version for \(d=24\) also allows nonintegral complementary residues. Fix the offset of the one actual contact and its nonzero shift. If the complementary gamma residue is represented by a rational with numerator and denominator at most \(U\ge2\) in absolute value, the number of these genuine single-contact incidences in \(X\le p\le2X\) is
+\[
+                                  O_\epsilon(U^{4+\epsilon}).
+\]
+For an integral representative of absolute value at most \(U\), it is \(O_\epsilon(U^{1+\epsilon}(1+U^2/X))\). Constants can depend on the fixed offset and shift. Indeed there are \(O(U^2)\) rational representatives (or \(O(U)\) integral ones). After multiplying by the fixed rational target of the actual contact, the combined target \(A/B\) has height \(O(U)\), with \(B=O(1)\) in the integral case. Use the nondegenerate \(d=24\) conic below, with \(O(1+B^2+A^2/X)\) choices of \(\kappa\). After multiplying by the first coefficient, the fixed norm for each conic has absolute value \(O(U^4)\), and there are at most \(\tau(|\mathrm{norm}|)^2=O_\epsilon(U^\epsilon)\) quadratic ideals of that norm. In the real case the relevant logarithmic shell in one embedding has width \(O(\log(2U))\), since the original coordinates have maximum comparable to \(\sqrt X\) and their rescalings have integer or square-root scale factors between 1 and \(O(U^2)\). The positive logarithmic spacing between units is bounded below uniformly over real quadratic fields (the smallest possible absolute value greater than 1 is at least the golden ratio). Imaginary fields have bounded unit groups, and split conics use integer divisors instead. Absorb the logarithm and divisor bounds into \(U^\epsilon\). This does not prove that the complement of a typical lone contact has such a small representative.
+
 ## Fixed nonzero offsets
 
 Write the rational target \(R=A/B\) in lowest terms, with \(A\ne0\). At \(d=20\), equation (1) gives one of
