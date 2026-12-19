@@ -1,0 +1,86 @@
+# Explicit quadratic rows without nearby shared factorial square divisors
+
+*AI-assisted proof note. This prevents two nearby rows from sharing a prime square, and separately excludes all prime divisors in two short endpoint/midpoint windows. It does not exclude an isolated square divisor at a remaining prime.*
+
+Let
+\[
+      t\equiv165\pmod{462},\qquad n=(t+3)^2-4=t^2+6t+5,
+\]
+with \(t\) positive. For all sufficiently large such \(t\), no two values \(n!+c,(n+h)!+e\), with \(c,e\in\{-1,1\}\) and
+\[
+         1\le h\le c_0\sqrt{\frac{\log_6 t}{\log_7 t}},
+\]
+share a prime-square divisor, for a sufficiently small absolute \(c_0>0\). Here \(\log_j\) is the \(j\)-fold iterate of \(\log_2\). In particular this holds for every fixed finite menu of positive lags. Moreover for each fixed \(\varepsilon>0\), neither \(n!+1\) nor \(n!-1\) has **even a prime divisor** in either of the bands
+\[
+  n<p\le n+1+(1-\varepsilon)\frac{\log n}{\log\log n},\qquad
+  |p-(2n+1)|\le(1-\varepsilon)\frac{\log n}{\log\log n}.
+\]
+This is a pointwise statement on every sufficiently large row of the progression, not a density inference from counting rare pairs in all rows.
+
+## 1. The polynomial transfer and its exceptional square
+
+Put \(P_h(Z)=\prod_{j=1}^h(Z+j)\). A shared prime square necessarily has \(p>n+h\), since the shifts are units, and forces
+\[
+                            p^2\mid P_h(n)-e/c.
+\]
+For \(h=1,2\) the marker is nonzero and smaller than \(p^2\) in absolute value. For \(h\ge3\), \(P_h-1\) is squarefree, and \(P_h+1\) is squarefree except for \(h=4\), when \(P_4+1=(Z^2+5Z+5)^2\). The facts used here are recorded in the [shared-square proof](factorial-shared-square-power-saving.md): \(P_h-1\) is irreducible by the evaluations at \(-1,\ldots,-h\); for \(P_h+1\), the critical points of \(P_h\) lie between its consecutive real roots, and for \(h\ge5\) the minimum absolute value at the corresponding midpoints is at least \(45/32>1\). The remaining cubic case is separable directly.
+
+Write \(Q(T)=(T+3)^2-4\). The composite \(P_h(Q(T))-e/c\) is therefore squarefree except in the one stated exceptional case: a repeated root would require a critical point of \(Q\) mapping to a root of \(P_h-e/c\), but its only critical value is \(-4\), and \(P_h(-4)\ne\pm1\) for \(h\ge2\). The composite is monic of degree \(2h\).
+
+For a fixed \(h\), the [independently checked truncated Vojta inequality](https://math.mit.edu/~drew/vojta/) on the projective line marked at infinity and the \(2h\) roots gives
+\[
+              \log\operatorname{rad}|P_h(Q(t))-e/c|
+                                      \ge (2h-1-o(1))\log t .
+\]
+Indeed the log-canonical degree is \(2h-1\), the finite contact counts are those of the integral polynomial outside finitely many primes, and the exceptional set on the line is finite. At a shared square, the opposite estimate is
+\[
+ \log\operatorname{rad}|P_h(Q(t))-e/c|
+  \le \log|P_h(Q(t))-e/c|-\log p
+  \le (2h-2)\log t+O(1),
+\]
+as \(p>n+h\sim t^2\). These bounds contradict one another.
+
+The same conclusion is uniform for the displayed growing lags. Use the degree-explicit radical estimate tracked in the [checked-effective-abc/Belyi argument](factorial-shared-square-power-saving.md#tracking-the-degree-for-growing-lags), applied now to the monic squarefree composite of degree \(2h\). Its log coefficient height is \(O(h\log(2h))\) and its roots are \(O(\sqrt{h}+1)\) in absolute value. In that argument the parameter \(E\) may be bounded by \(\exp(C h^2\log(2h))\), after increasing the absolute constant \(C\); the additive log-radical error is bounded by a four-high tower at \(O(E)\). With sufficiently small \(c_0\) in the displayed range, \(E=o(\log_5 t)\), so this error is \(o(\log t)\). Taking the fixed degree-scaled allowance from that argument gives a lower exponent \(2h-1-1/8\), still contradicting the last upper bound (whose \(O(h)\) error is \(o(\log t)\)). No uniform version of an unspecified fixed-polynomial constant is used.
+
+It remains to clear \(h=4\) and opposite signs. At the designated rows, the quadratic marker has the exact factorization
+\[
+     n^2+5n+5=(n-t)(n+t+6)
+       =(t^2+5t+5)(t^2+7t+11).
+\]
+The first factor is less than \(n\). The second is divisible by \(11\) since \(11\mid t\), and its cofactor after dividing by \(11\) is less than \(n\) for large \(t\). Thus no \(p>n+4\) divides this marker at all. This step is elementary and is why the progression is explicit.
+
+## 2. The two individual prime-divisor windows
+
+Here \(t+3\equiv0\pmod{42}\), making \(n+1,n+2,2n+1\) composite for every large \(t\): they are respectively divisible by \(3,2,7\). In the near-endpoint window set \(s=p-1-n\). The cases \(s=0,1\) are the first two excluded prime lines. For \(s\ge2\), Wilson reflection implies \(p\mid s!\pm1\). At \(s\le(1-\varepsilon)\log n/\log\log n\) this is a nonzero integer of size less than \(p\) when \(n\) is large.
+
+For the midpoint window let \(m=(p-1)/2\), \(j=|n-m|\). The case \(j=0\) is the third excluded prime line. For \(j>0\), Wilson pairing forces
+\[
+       p\mid ((2j-1)!!)^2-(-1)^{m+1}4^j
+\]
+at either signed contact. At \(2j\le(1-\varepsilon)\log n/\log\log n\), its nonzero absolute value is less than \(p\). These are the basic [endpoint and midpoint markers](factorial-rational-anchor-corridors.md#endpoint-and-midpoint-corridors); the CRT progression removes their identity lines simultaneously with the gap-four exception. Nothing in the argument prevents a square prime in the large complementary prime range.
+
+
+## 3. Polynomial neighborhoods for a fixed menu of lags
+
+For any fixed integers \(D\ge2\), \(L\ge2\), there is a fixed \(\tau_{D,L}>0\) with the following property. For all large \(t\), all integer \(|u|\le t^{\tau_{D,L}}\), and \(n=t^D+u\), there is no shared prime square at \(n,n+h\) for the unit shifts and \(1\le h\le L\), other than the excluded **opposite-sign case at \(h=4\)**. By shrinking \(\tau_{D,L}\), the same statement covers each pair of rows in a bounded neighborhood of such \(n\) for which the lag is in the fixed list (apply it to the earlier row with the new \(u\)).
+
+This version uses the [Moving Binary Forms theorem in the December 11 abc preprint](https://raw.githubusercontent.com/openai/math/main/preprints/The-abc-conjecture-December-11-2026/build/main.tex), as stated, not merely the fixed-divisor inequality. For \(h\ge2\) any integer value \(P_h(u)\) is divisible by \(h!\), so \(u\) is not a root of \(P_h\pm1\) and the nonexceptional transfer composite \(F_{h,u}(T)=P_h(T^D+u)-e/c\) is squarefree. Include infinity by homogenizing and multiplying by the infinity factor; its degree is \(Dh+1\), its coefficients are primitive because the affine polynomial is monic, and its log height is \(O_{D,L}(\log(2+|u|))\). For fixed small \(\eta>0\) the theorem gives
+\[
+ \log\operatorname{rad}|F_{h,u}(t)|\ge
+         (Dh-1-\eta)\log t-O_{D,L,\eta}\bigl(\log(2+|u|)\bigr).
+\]
+For a shared square, the upper bound is \((Dh-D)\log t+O_{D,L}(1)\) by \(p>n+h\). Taking \(\tau_{D,L}\) small relative to the fixed coefficient loss gives the contradiction. This moving-coefficient argument does not claim that \(\tau_{D,L}\) is uniform for growing \(L\).
+
+## 4. Why the same quadratic splitting cannot clear both lag-four directions
+
+No nonconstant quadratic \(Q\in\mathbb Q[T]\) can make both \(Y(Q(T))\) and \(Y(Q(T)-4)\) reducible over \(\mathbb Q\), where \(Y(Z)=Z^2+5Z+5\). This is an obstruction to the simultaneous **factorization strategy**, not to excluding a backward hit by a different method.
+
+Take \(\alpha=(-5+\sqrt5)/2\). Reducibility of \(Y(Q(T))\) is equivalent to \(Q(T)-\alpha\) splitting over \(\mathbb Q(\sqrt5)\): any root already determines its corresponding root of \(Y\), and degrees then multiply by two. For \(Q(T)=AT^2+BT+C\), simultaneous splitting would give square roots \(u+v\sqrt5,\ u'+v'\sqrt5\) of the discriminants of \(Q-\alpha\) and \(Q-(\alpha+4)\). Their \(\sqrt5\) coefficients imply \(uv=u'v'=A\), and the second discriminant exceeds the first by \(16A\). Set \(r=u'/u\ne0,\pm1\) and \(w=u/v\). Comparing rational parts shows
+\[
+          (r^2-1)w^2-16w-5(r^2-1)/r^2=0.
+\]
+Thus \(y=r((r^2-1)w-8)\) satisfies \(y^2=5r^4+54r^2+5\).
+
+Map this quartic to \(E:\ Y^2=X^3+54X^2+25X\) by \(X=5r^2,\ Y=5ry\). Its 2-isogenous partner is \(E':Y^2=X^3-108X^2+2816X=X(X-44)(X-64)\). In the standard [2-isogeny descent](https://www.imsc.res.in/~anupdixit/rankproblem.pdf#page=2), the images are represented by signed squarefree divisors \(d\) of the respective linear coefficients, with primitive equation \(w^2=d u^4+a u^2v^2+(b/d)v^4\) for the curve with coefficients \(a,b\). On \(E\), the classes \(-1,-5\) are excluded modulo 16: in each primitive parity case the right side is a nonsquare (when both entries are odd it is 12). The point \((5,40)\) gives class 5, so the image is \(\{1,5\}\). On \(E'\) the image is positive since \(X<0\) gives negative right side. This leaves \(\{1,2,11,22\}\); the classes 2 and 22 have outer coefficients 2 and 3 modulo 5 and middle coefficient 2. If one variable is zero mod 5 the right side is a nonsquare; if both are units the outer fourth-power terms cancel and the middle term is again a nonsquare. The point \((44,0)\) gives class 11, so the image is \(\{1,11\}\). The descent rank formula gives \(2^{\mathrm{rank}\,E}=2\cdot2/4=1\).
+
+At the good primes 3 and 7 the curve has respectively 4 and 8 points, as direct substitution shows. The usual torsion reduction bound gives at most four rational torsion points, and \((5,40)\) doubles to \((0,0)\), so \(E(\mathbb Q)=\{\mathcal O,(0,0),(5,40),(5,-40)\}\). Hence \(5r^2\) can only be \(0\) or \(5\), contradicting \(r\ne0,\pm1\). This shows why §1 handles one orientation of the exceptional pair rather than both by a quadratic splitting.
