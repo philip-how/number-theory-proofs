@@ -90,3 +90,35 @@ X^{3/4}\log X.
 For \(m=1\), a failed row contributes one prime witness to any failing shift; for \(m=k\), a failed row contributes one witness to each shift, for \(m\) total. In the upper buckets a prime cannot count twice in one bucket: that would put two distinct shifts at the same row and force \(p\mid c_i-c_j\). For a bucket pair at distance \(v\), sum the pair bound over the \(k^2\) possible ordered shift labels. The congruences are now \(p\mid c_j\prod_{\ell=1}^{2v}(s+\ell)-c_i\) at the complement end. The integer is nonzero in the upper buckets for sufficiently large \(X\). The pair bound becomes \((k^21+o(1))v\).
 
 For clarity, the rescaled constants in the same proof are as follows. The implicit cutoff is asymptotic to \(2\sqrt{m/k}\sqrt X\) and its derivative to \(\sqrt{m/k}/\sqrt X\). With \(J=tH\) the prime mean is bounded by \((2t\sqrt{k/m}+o(1))X^{3/4}\). The normalized bucket capacity is \(\sqrt{km}\) in units \(\sqrt X\log X\); the normalized incidence bound is \(y_t=(4t k\sqrt{k/m}\sqrt{ab})^{2/3}\), by the same quadratic optimization. The endpoint \(y_{t_0}=\sqrt{km}\) is \(t_0=(\sqrt2/(\pi))m^{5/4}/k^{3/4}\). The averaged charge saving has coefficient \(2\sqrt{km}\,t_0/5\), and the global capacity excess has coefficient \(\kappa\sqrt{km}/2\). Divide their difference by \(m\), since a failed row supplies \(m\) charges each of at least \(\log n\). This proves the stated bound. For example, two nonzero-marker shifts on the same parity admit a joint clean band with \(m=1,\ k=2\); with \(m=k\) the original implicit cutoff is retained at the cost of concluding only that some shift is clean.
+
+### Including a parity with a zero Wilson marker
+
+The parity restriction is only needed to keep the uncorrected budget. The same band extension, with the same constant, holds on either parity after an explicit adjustment for the endpoint markers that vanish identically. This also applies to the finite-menu formulation above.
+
+More precisely, keep \(k,m\) as in the menu statement and now choose either parity. A zero marker can only be \(s=0,c_i=1\) or \(s=1,c_i=-1\). Fix the depth \(e\). Let \(\Theta(x)\) sum \(\log p\) over all such shift–complement pairs of the chosen parity and all primes \(p\) with \(0\le n=p-1-s\le x\) for which \(p^e\mid n!+c_i\). Ignore finitely many primes if necessary. Smooth this monotone count from above by
+\[
+U(x)=x^{1/2},\qquad
+\overline\Theta(x)=U(x)^{-1}\int_x^{x+U(x)}\Theta(t)\,dt .
+\]
+Define \(G_{k,m,\Theta}\) by the large-root equation
+\[
+ k F(G_{k,m,\Theta}(x))=\frac{mx}{2}(\log x-1)-\overline\Theta(x).
+\tag{3}
+\]
+Then the same finite-menu clean-row bound holds with \(G_{k,m,\Theta}\) replacing \(G_{k,m}\), without requiring nonzero markers on the chosen parity. For a single shift use \(k=m=1\).
+
+Indeed, \(\overline\Theta\) is \(O(x)\), since its prime sets are subsets of the primes with at most a fixed multiplicity. Brun–Titchmarsh bounds each increment \(\Theta(x+U)-\Theta(x)\) by \(O(U)\) after weighting by \(\log p\). The smoothing is locally absolutely continuous, and almost everywhere its derivative equals
+\[
+\frac{\Theta(x+U)-\Theta(x)}{U}
++\frac{U'}{U}(\Theta(x+U)-\overline\Theta(x))=O(1).
+\]
+It is nondecreasing. The right side of (3) is therefore eventually increasing, the solution is asymptotic to \(2\sqrt{m/k}\sqrt x\), and its derivative is \((1+o(1))\sqrt{m/k}/\sqrt x\) almost everywhere. This suffices for the aperture comparison via integration of the derivative, in place of the mean-value theorem. Assign any chosen witnesses from zero markers to the separate budget \(\Theta(Y)\); all nonzero markers have total capacity \(kF(S(Y))+O(\sqrt X\log X)\). Since \(\Theta(Y)\le\overline\Theta(Y)\), the excess of these budgets together over the required row mass is at most \((\kappa\sqrt{km}/2+o(1))X^{3/4}(\log X)^2\), by (3). In the top blocks the complements grow, so none of their markers is zero; the overlap and smoothing savings are entirely unchanged. This gives the asserted lower bound.
+
+For \(e=1\), if \(b\) denotes the number of zero markers from the chosen menu and parity, then \(\overline\Theta(x)=(b+o(1))x\) by the prime number theorem and Wilson. Thus the adjusted baseline has the expansion
+\[
+G_{k,m,\Theta}(x)=2\sqrt{m/k}\sqrt x+
+2\sqrt{m/k}\left(1-\log(2\sqrt{m/k})-\frac bm\right)
+\frac{\sqrt x}{\log x}
++o(\sqrt x/\log x).
+\]
+This expansion describes the correction's scale; it cannot replace the implicit cutoff in (3) at the finer \(x^{1/4}\log x\) scale without a stronger error bound. For \(e\ge2\) the zero-marker count can be a proper subset; the formula (3) requires no claim about its frequency.
