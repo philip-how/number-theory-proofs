@@ -4,6 +4,14 @@ Proofs, LaTeX sources, and Lean formalizations collected in December 2026. The g
 
 ## Selected results
 
+- **Sharp global separation of factorial quadratic fields.** For all sufficiently large indices and all signed shifts `0 < |c| < n`, the squarefree parts of `n! (n! + c)` are pairwise distinct across the labels `(n,c)`. The boundary `|c| = n` has explicit collisions. The proof uses a pointwise balance of full factorial valuation mass and identifies the associated fundamental Pell units. This does not assert squarefreeness of `n!+c`. [Proof](proofs/factorial-valuation-mass-pell-primitivity.md)
+
+- **Power-class independence across separated factorial indices.** Every fixed-size family of indices and gaps of polynomial size has independent factorial power classes, with a positive harmonic weight of witnessing primes. This applies to the twisted products `n! (n! + c)`, not to the shifted values alone. [Proof](proofs/factorial-separated-prime-powerclass-independence.md)
+
+- **Uniform polynomial-factorial bounds and factor restrictions.** The dyadic count is uniform for polynomials of fixed degree even at small exponential coefficient height, and full valuation mass gives pointwise obstructions from factor multiplicities and splitting. [Proof](proofs/factorial-polynomial-uniform-count-and-multiplicities.md)
+
+- **Mixed-shift norm cones and moving-shift cofactor exclusions.** Gap-four transfers have unconditional restrictions in real and imaginary quadratic generator cones, including growing auxiliary norm. Small near-root square cofactors are also excluded on almost all rows uniformly for exponentially large factorial-divisor shifts under the stated conditions. [Mixed shifts](proofs/factorial-gap-four-mixed-quadratic-cones.md) · [Moving square tails](proofs/factorial-exponential-moving-square-tail.md)
+
 - **Odd-valuation factorial primes at a larger distance.** For each fixed nonzero shift, a positive proportion of rows have an odd-valuation prime above `n + 0.820 sqrt(n) log n`. Almost every short window has a positive fraction at the slightly smaller cutoff `0.806`. These bounds do not exclude other square divisors. [Proof](proofs/factorial-odd-prime-logarithmic-distance.md)
 
 - **Pell restrictions on repeated factorial square divisors.** A same-shift gap-four transfer is fundamental in its Pell order. Only `O(S^(3/7))` candidates in the quadratic band can be imprimitive in the maximal order, and fixed rational generator cones are excluded. Fundamental candidates outside those cones and isolated owners remain open. [Proof](proofs/factorial-gap-four-pell-primitivity.md)
