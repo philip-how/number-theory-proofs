@@ -63,3 +63,14 @@ At primes outside the fixed leading-coefficient and pairwise resultant primes, a
 By the [pointwise factorial valuation mass law](factorial-valuation-mass-pell-primitivity.md#1-full-valuation-mass-at-every-factorial-index), the remaining prime valuations in \(J\) thus have mass \((|J|/L_0+o(1))n\log n\). They must all be carried by one of the factors on the right. But each \(Q_i(z)^{m_i}\) has logarithmic size at most \((d_i m_i/d+o(1))n\log n\), by the leading-term estimate and polynomial multiplier height. This proves (2), and any strictly violated inequality excludes *all* sufficiently large indices.
 
 For example a factor of degree \(d_i\) and multiplicity \(m_i\) can receive at most \(1/m_i\) of the mass, so a necessary condition is \(d_i m_i^2\le d\). To deduce this directly from (2), take \(J\) to be all residues not divisible by \(m_i\), and bound its right side by \(1-d_i m_i/d\). In particular there are no large solutions for \(P=L_1 L_2^m\) with coprime distinct linear factors and \(m\ge2\). Neither (1) nor (2) excludes a generic split squarefree polynomial or an isolated prime-square divisor.
+
+
+### A quadratic-factor condition
+
+If \(Q_i\) is an irreducible quadratic over \(\mathbb Q\), the single-factor condition strengthens to
+\[
+                              4m_i^2\le d.                     \tag{3}
+\]
+At good primes only those that split in the fixed quadratic root field can divide \(Q_i(z)\). Such primes form half of the reduced residue classes modulo the field discriminant. The [pointwise refinement in fixed prime progressions](factorial-valuation-mass-pell-primitivity.md#3-fixed-prime-progressions-growing-moduli-and-several-factorial-indices) shows that the eligible primes with valuation divisible by \(m_i\) account for only \(1/(2m_i)\) of the logarithmic factorial mass, not \(1/m_i\). To use this as a capacity obstruction, note that the factor itself must carry \(2m_i/d+o(1)\) of the mass: its leading term gives \(\log |Q_i(z)^{m_i}|=(2m_i/d+o(1))n\log n\), because \(\log|z|=(1/d+o(1))n\log n\). The finitely many bad primes contribute \(O(n+\log n)\) to the total equation by the same valuation bounds and polynomial multiplier height. This gives (3).
+
+The same argument works with any irreducible factor whose root field is an abelian extension of degree \(d_i\): at good primes a root exists only on splitting completely, which occupies fraction \(1/d_i\) of the reduced classes in a fixed cyclotomic modulus for the field. The necessary inequality is then \((d_i m_i)^2\le d\). One can combine these restrictions by asking, for each prime progression and factorial valuation residue, which factors are eligible to carry its mass. None of these tests supplies a generic criterion for squarefree values of \(n!+c\).
