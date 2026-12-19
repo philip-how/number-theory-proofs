@@ -48,3 +48,23 @@ For fixed parent \(s\) and even positive gap \(h\), the shared-prime condition i
 For a menu covered simultaneously, run (1)–(2) separately for each label's witness, using the same \(T\). Each marker budget sees the full parity row mass minus the uncovered rows, so all arguments apply for every fixed shift in the menu. In contrast, if one may cover only one shift per row, the sum of the marker budgets can have leading-order slack.
 
 Neither existing lower bounds on large prime factors nor distinct-prime matchings force unused marker mass outside the required annulus. These conditions therefore do not yet contradict a near-complete cover.
+
+
+## Divisor-count consequences of a cover
+
+Let \(\Omega\) count prime factors with multiplicity, \(\omega\) count distinct primes, and \(\tau\) count positive divisors. Under the density-one cover hypothesis, for almost every eligible parent in each fixed comparable band,
+\[
+\Omega(M_s)=\omega(M_s)+o(s)=(1/2+o(1))s,\qquad
+\log \tau(M_s)=(\log 2/2+o(1))s .
+\]
+Indeed all prime factors of \(M_s\) exceed \(s\) once the fixed coefficient primes are cleared: in fact \(M_s\) is a unit at every prime dividing \(s!\). The unused log mass \(o(s\log s)\) can therefore account for only \(o(s)\) prime factors even with multiplicity. The used exact-once primes have log \(2\log s+O(1)\) and use \((1-o(1))s\log s\), giving the first assertion. Each exact-once prime doubles the divisor count, and an unused prime of multiplicity \(a\) contributes at most \(2^a\), giving the second.
+
+Under \(T(Y)=O(Y^{3/4}\log Y)\) one can state a more localized consequence. Fix \(0<\alpha<1\), and any \(\epsilon>0\) small enough in terms of \(\alpha\). For at least \(1-O(\epsilon)\) of the eligible parents in a fixed comparable band, there are
+\[
+\exp\!\big((\tfrac12\mathsf H(\alpha)-O_\alpha(\epsilon)-o(1))s\big),
+\qquad
+\mathsf H(\alpha)=-\alpha\log\alpha-(1-\alpha)\log(1-\alpha),
+\]
+distinct divisors of \(M_s\) in the interval \([M_s^\alpha s^{-C}, M_s^\alpha s^{C}]\), for a fixed \(C\) depending on the band, cover constant, and \(\epsilon\).
+
+To see this, the delay bound (2) with a sufficiently large fixed multiple of \(X^{3/4}\log X\), and the unused-weight bound, leave at least \((1-\epsilon)s\log s\) of selected exact-once log mass for all but \(O(\epsilon)\) of the eligible parents. These primes lie within \(O_\epsilon(s^{3/2}\log s)\) of the exact center \(f(s)+s+1\); its order is \(s^2\). The logarithms of the \(m=(1-O(\epsilon)-o(1))s/2\) retained primes therefore lie in a window of width \(O_\epsilon(s^{-1/2}\log s)\). Take the number \(j\) nearest to \(\alpha\log M_s\) divided by their mean log, so \(j/m=\alpha+O_\alpha(\epsilon)+o(1)\) and \(j\le m\). The mean log product of a uniform \(j\)-subset differs from \(\alpha\log M_s\) by \(O(\log s)\) due to rounding. Its variance is at most \(j\) times the squared log width (sampling without replacement only decreases this upper bound), hence is \(O_\epsilon((\log s)^2)\). Chebyshev gives at least half the subsets in the proposed interval. Their products are distinct and Stirling gives the claimed exponential count. This describes a hypothetical cover but does not rule out such a divisor pattern.
