@@ -66,6 +66,42 @@ Its integral over \(y\in[0,1]\) is \(D_{\rm int}(\tau)\). One may integrate the 
 
 The more general integer tangent \(z^2\ge(2k+1)z-k(k+1)\) gives inverse \(t_k(y)=[(d^2+2ky)^{3/2}-d^3]/[3k(k+1)]\) for the box, \(k\ge1\). Equivalently \(t_k(y)=\frac{y}{k+1}\int_0^1\sqrt{d^2+2kyu}\,du\), decreasing in \(k\ge1\), since the derivative of the integrand divided by \(k+1\) has the sign of \((1-k)yu-d^2\). Thus the tangent at occupancies 1 and 2 is actually the best integer tangent for the box at every spacing.
 
+## A uniform secondary gain above transition depth
+
+There is an actual secondary improvement when the spacing parameter grows slowly, rather than just a formal expansion at fixed \(\tau\). Suppose
+\[
+              \tau_X=e_X/X^{1/4}\longrightarrow\infty,\qquad
+                                 \tau_X=o((\log X)^{1/4}).
+\]
+For fixed \(0\le\kappa<1/3\), use the cutoff
+\[
+       n<p\le G_*(n)+n+
+                  \left(\frac{\tau_X}{4}+\frac{\kappa}{\tau_X}\right)
+                                         n^{1/4}\log n .
+\]
+Then at least
+\[
+                 \left(\frac16-\frac{\kappa}{2}-o(1)\right)
+                                            \frac{X}{e_X}\log X
+\]
+rows \(n\le X\) of the chosen parity have no such \(p\) with \(p^{e_X}\mid n!+c\). The old spacing-only main cutoff is the term \((\tau_X/4)n^{1/4}\log n\); the positive addition here survives all aperture errors.
+
+Here are the uniform estimates. Write \(L=X^{1/4}\), \(H=L\log X\), \(\tau=\tau_X\), \(\beta=\tau/4+\kappa/\tau\), and take blocks of \(B=\lfloor L\tau\sqrt{\log X}\rfloor\) buckets. The optimized width near the useful range \(0\le y\le1\) is \(w=\sqrt{(\tau/2)^2+2y}\asymp\tau\). Thus replacing \(M(B+W-1)\) by \(MB\) costs \(O(1/\sqrt{\log X})\) in normalized incidence over a \(t\)-range of length \(O(\tau)\). The right-edge block Riemann sum for the monotone capped profile costs at most its mesh \(B/H=O(\tau/\sqrt{\log X})\), including the partial initial and final blocks. These errors are \(o(1/\tau)\). The lattice truncated pair sum differs from its integral by \(O(W^2)\); after normalization and integration this costs \(O(\tau^2/L)=o(1/\tau)\).
+
+Keep the original averaging interval of length \(X/\log^2 X\). The aperture width of a block at \(J=tH=O(\tau H)\) is \(O(\tau X^{3/4}\log X)=o(X/\log^2 X)\). In the relevant rows
+\[
+ \frac{d}{dn}\bigl(G_*(n)+\beta n^{1/4}\log n\bigr)
+     =X^{-1/2}\bigl(1+O(1/\log X+\tau X^{-1/4}\log X)\bigr),
+\]
+uniformly over the necessary \(n=X+O(X/\log^2 X+\tau X^{3/4}\log X)\). This follows by differentiating the defining equation and \(G_*(X)=2\sqrt X(1+O(1/\log X))\). Hence the mean available-prime count is at most \(2(t+O(1/H))X^{3/4}(1+O(1/\log X))\), by the same endpoint averaging and the classical prime-number error term. All bucket marker capacities and pair-marker log bounds have relative errors \(O(1/\log X)\) in these blocks. Their area errors \(O(\tau/\log X)\) are negligible. Taylor expansion of the total complement budget through the new cutoff gives excess, in units \(X^{3/4}\log^2 X\), of
+\[
+                    \beta/2+
+             O\bigl(\tau/\log X+\tau^2X^{-1/4}\log X+
+                                            X^{-1/4}/\log X\bigr)
+                         =\beta/2+o(1/\tau).
+\]
+Thus integration saves \(D_{\rm int}(\tau)+o(1/\tau)\) in those units. Subtracting the excess leaves \((1/6-\kappa/2-o(1))/\tau\); division by the maximum row weight \(\log X\) gives the claimed count.
+
 ## Comparison with the continuous signed-kernel method
 
 The box occupancy bound is stronger than *every* signed one-kernel Cauchy estimate at zero spacing, since the [periodization bound](factorial-signed-endpoint-smoothing.md#upper-checks-on-what-signed-smoothing-can-gain) gives at most \(\pi/(10\sqrt3)\simeq0.18138\) there. There is also a strict comparison for \(d\ge\sqrt{2/3}\), at every \(0<y\le1\).
