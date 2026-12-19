@@ -100,3 +100,15 @@ instead of subpower height. For powerful multipliers with no cap it suffices to 
 Indeed \(N=(1+o(1))n!\), the normalization gives \(\log A\le(d-1)\eta F_0+O_d(1)\) and \(\log(2+\|R\|_\infty)\le d\eta F_0+O_d(1)\). From \(f(Y)=N/B\) we have \(\log |Y|\ge ((\delta-\eta)/d)F_0-O_d(1)\); this ensures leading-term dominance, and \(d\log |Y|\le F_0-\log B+O_d(1)\). Thus the upper bound for \(\log^+|V|\) in (4) gains an added \(d\eta F_0+O_d(1)\), and still makes \(|V|/N\) exponentially small in \(F_0\). Using \(\log T_0=\log A+F_0-\log g+o(1)\), the log radical gap in Section 2 loses at most \(2d\eta F_0+O_d(n)\) in place of the \(o(F_0)\), plus the nonnegative term \((1-1/d)\log A\). The positive gap survives. If \(V=0\), the lower bound for \(|Y|\) also makes \(|Y|\) much larger than \(\max(\|R\|_\infty,|Ac|)\); any nonconstant integral \(R\) then satisfies \(|R(Y)|>|Ac|/B\). Hence the exact shape (2) follows.
 
 For a powerful multiplier, abc on \(n!+c\) with exponent increment \(\eta\) gives \(\log\operatorname{rad}(N)\ge(1-3\eta-o(1))F_0\), accounting for \(|c|\) both in the gcd and in the radical. Therefore \(\log B\le(6\eta+o(1))F_0\), and \(\log(B\operatorname{rad}(B)^d)\le(1+d/2)\log B\le F_0/2\) for all sufficiently large \(n\).
+
+## 5. Distance from scaled powers
+
+For fixed nonzero \(c\), fixed positive integer \(a_0\), every powerful \(B\mid N=n!+c\), and any \(\epsilon>0\), the same abc inequality gives, for all sufficiently large \(n\),
+\[
+ \big|N/B-a_0 Z^d\big|>N^{\,1-1/d-\epsilon}\qquad(Z\in\mathbb Z).
+\]
+For a proof, suppose the difference \(\Delta=N/B-a_0 Z^d\) is within that bound, and set \(V=c-B\Delta\). As \(B=N^{o(1)}\) by Section 1, \(B a_0Z^d=n!+V\) is positive and \(|V|\le N^{1-1/d-\epsilon+o(1)}\) if \(0<\epsilon<1-1/d\); larger \(\epsilon\) follows by weakening the bound. For \(V\ne0\), divide the additive triple by \(g=\gcd(n!,V)\) and write \(T_0=B a_0 Z^d/g\). Its radical is at most
+\[
+ \operatorname{rad}(n! B a_0)\,\frac{|V|}{g}\,T_0^{1/d}.
+\]
+Primes outside \(n! B a_0\) retain exponents divisible by \(d\) in \(T_0\). The log of the first factor is \(o(\log N)\); the remaining factors give a radical deficit of at least \((\epsilon-o(1))\log N\) from \(\log T_0\). This violates abc. For \(V=0\), \(B\mid c\) and \(B a_0 Z^d=n!\), which is impossible for large \(n\) by a prime in \((n/2,n]\) not dividing \(a_0c\). The estimate describes cofactor gaps on the factorial scale, without making any claim that an actual powerful \(B>1\) exists.
