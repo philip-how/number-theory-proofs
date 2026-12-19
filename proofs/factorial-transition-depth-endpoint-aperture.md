@@ -26,35 +26,35 @@ The strict inequality in (1) improves both separate leading deficits, the unrest
 
 ## The truncated smoothing deficit
 
-Use either of two probability density shapes \(f\) on the real line:
+Use any bounded, compactly supported, piecewise continuous probability density \(f\) on the line. Two reference shapes are
 \[
  f_{\rm cos}(u)=\tfrac12\cos u\,1_{|u|\le\pi/2},\qquad
  f_{\rm box}(u)=1_{|u|\le1/2}.
 \]
-Write \(K_f=f*\widetilde f\), \(a_f=K_f(0)\), and
-\[
-                         b_f(z)=\int_{|u|>z}|u|K_f(u)\,du.
-\]
-For a width \(w>0\), let \(y_{f,w}(t)\) be the positive root of
+Write \(K_f=f*\widetilde f\), \(a_f=K_f(0)\), and \(b_f(z)=\int_{|u|>z}|u|K_f(u)\,du\). For a width \(w>0\), let \(y_{f,w}(t)\) be the positive root of
 \[
                     y^2=2t\left(a_f y/w+w b_f(\tau/(2w))\right)
                      \quad(t>0).
 \]
-If the second term vanishes, take the nonzero root, and put \(y_{f,w}(0)=0\). Use the best bound from either shape and any width:
+If the second term vanishes, take the nonzero root, and put \(y_{f,w}(0)=0\). Define the optimized one-kernel deficit
 \[
                          D_\tau=\int_0^\infty
                        \bigl[1-\min(1,\inf_{f,w}y_{f,w}(t))\bigr]\,dt.
                    \tag{2}
 \]
-The infimum can be taken over positive rational widths; continuity makes no difference. The deficit is finite: \(b_f(z)\to b_f(0)>0\) as \(z\to0\), so at \(y=1\) the bracket on the right of the root equation tends to infinity for widths tending to infinity, and \(a_f/w\) does the same for widths tending to zero. Thus \(t\) at which any root reaches 1 is uniformly bounded.
+A countable dense family of rational step densities and widths gives the same infimum; approximations on bounded support converge in both \(L^1\) and \(L^2\), and the truncated interaction is continuous under such approximations.
 
-For a useful equivalent description, for \(0<y\le1\) let
+Put \(d=\tau/2\), and on the physical \(X^{1/4}\) scale define
 \[
-         t_\tau(y)=\sup_{f,w}
-               \frac{y^2}{2(a_f y/w+w b_f(\tau/(2w)))} .
+ {\cal E}_{d,y}(g)=y\int g^2+
+         \iint_{|x-z|>d}|x-z|g(x)g(z)\,dx\,dz,\qquad
+               E_d(y)=\inf_g{\cal E}_{d,y}(g).
 \]
-For each fixed shape and width, \(y_{f,w}(t)\) is strictly increasing in \(t\), and its inverse is the displayed quotient for that width. The layer-cake formula yields \(D_\tau=\int_0^1t_\tau(y)\,dy\).
-
+The rescaling \(g(x)=f(x/w)/w\) turns this energy into \(a_f y/w+w b_f(d/w)\). For any \(g\), the probability of \(|x-z|\le d\) is at most \(2d\int g^2\) by Cauchy–Schwarz on translations. Thus \(E_d(y)\ge\min(y/(4d),d/2)>0\) for \(d,y>0\), making (2) finite (use \(y=1\)). Layer-cake and inversion of the increasing root give
+\[
+                        D_\tau=\int_0^1 \frac{y^2}{2E_d(y)}\,dy.
+\]
+This optimization is over the smoothing method only, not over actual prime incidence patterns.
 ## Truncated pair estimates
 
 Choose one witness per failed row, as in the fixed-depth aperture. The complement \(s=p-1-n\) forces \(p\mid c\,s!-(-1)^s\) by Wilson's theorem; for all sufficiently large \(n\) the witness is prime to fixed \(c\). A shared witness for two buckets \(v>0\) apart yields the usual first-power transfer marker \(\prod_{j=1}^{2v}(s+j)-1\), so at most \((1+o(1))v\) shared primes near \(X\) per bucket pair. But if \(2v\le e_X\), there are **no** shared witnesses: the physical rows have that same gap \(2v\), and the positive physical transfer product minus one is less than \(p^{2v}\), so it cannot be divisible by \(p^{e_X}\). Thus all the overlaps at distances \(|v|\le\tau X^{1/4}/2\), except a bucket's diagonal, can be deleted.
@@ -83,14 +83,69 @@ For the box, \(a=1\) and
 \]
 Put \(d=\tau/2\). At width \(w=d\) the inverse is \(d y/2\), whose integral is \(\tau/8\). Increasing the width slightly reduces \(y/w+w b_{\rm box}(d/w)\): at \(w=d^+\) its derivative is \(-y/d^2\), because the truncated moment term has zero first derivative there. Hence \(t_\tau(y)>d y/2\) for each \(y>0\), proving (1).
 
-For reference these arguments also give explicit one-sided end estimates:
+## The optimized constant at small spacing
+
+The optimum with no truncation has an elementary form. For a distribution function \(G\) of a density \(g\),
 \[
- \begin{split}
-   D_\tau&\ \ge\ \frac{2\sqrt2}{5\pi}
-                     +\frac{\sqrt2}{12\pi}\tau^2(1-o(1))
-                                     &&(\tau\downarrow0),\\
-   D_\tau&\ \ge\ \frac{\tau}{8}+\frac{1}{12\tau}-O(\tau^{-3})
-                                     &&(\tau\to\infty).
- \end{split}
+ \left(\int g^2\right)\left(\iint|x-z|g(x)g(z)\,dx\,dz\right)
+ =2\left(\int g^2\right)\left(\int G(1-G)\right)
+ \ge 2\left(\int_0^1\sqrt{u(1-u)}\,du\right)^2
+ =\pi^2/32.
 \]
-For the first, \(b_{\rm cos}(z)=b-a z^2+o(z^2)\) by continuity at zero. At the untruncated width \(w=\sqrt{ay/b}\), the relative reduction in the denominator is \(d^2/(2y)+o(d^2)\) uniformly for \(y\) in any compact subinterval of \((0,1]\). Integrate the gain \(d^2\sqrt y/(8\sqrt{ab})\) there, then let the lower end decrease to zero, using nonnegative gain everywhere. For the second choose the box width \(w=d+y/(2d)\); its denominator before the factor 2 equals \(y/d-y^2/(4d^3)+O(y^3/d^5)\) uniformly for \(0<y\le1\). Integrating the inverse yields the stated bound. These are lower bounds and do not assert optimality among all smoothing shapes.
+This is Cauchy–Schwarz and a change of variables; equality is attained by a translated, scaled cosine. Thus \(E_0(y)=2\sqrt{aby}\), with \(a=\pi/8,b=\pi/4\) as above. In particular \(D_0=2\sqrt2/(5\pi)\) is the optimum of the unrestricted single smoothing inequality at zero spacing.
+
+The gain from deleting distances \(|x-z|\le d\) is at most \(d^2\int g^2\), by Cauchy–Schwarz on the autocorrelation. Hence \(E_d(y)\ge E_0(y-d^2)\) for \(y>d^2\). For \(y\ge2d^2\) the resulting inverse bound is
+\[
+              \frac{y^2}{2E_d(y)}
+          \le \frac{y^{3/2}}{4\sqrt{ab}}
+                       +\frac{d^2\sqrt y}{8\sqrt{ab}}
+                       +O(d^4/\sqrt y).
+\]
+For \(0<y<2d^2\) the earlier lower energy bound gives inverse at most \(2dy\), with integral \(O(d^5)\). Conversely, use the untruncated optimal cosine width \(w=\sqrt{ay/b}\). Its autocorrelation is \(a+O(u^2)\) near zero, so \(b_{\rm cos}(z)=b-a z^2+O(z^4)\). For \(y\ge C d^2\), with fixed sufficiently large \(C\), the trial inverse is at least the same two main terms minus \(O(d^4/\sqrt y)\). The remaining region has contribution \(O(d^5)\) at the level of these main terms. Integrating proves
+\[
+             D_\tau=\frac{2\sqrt2}{5\pi}
+                       +\frac{\sqrt2}{12\pi}\tau^2+O(\tau^4)
+                                    \qquad(\tau\downarrow0).
+                  \tag{4}
+\]
+
+## The optimal large-spacing taper
+
+Uniformly for \(0<y\le1\) and large \(d\), the minimizing profile is flat in the middle and has sine tapers to first order. The optimized smoothing constant satisfies
+\[
+                D_\tau=\frac{\tau}{8}
+                         +\frac{2-\pi/2}{3\tau}
+                         +\frac{3-\pi}{\tau^3}+O(\tau^{-5})
+                                      \qquad(\tau\to\infty).
+                  \tag{5}
+\]
+Here is a variational proof including the lower bound for the energy.
+
+For each \(d,y>0\) the energy infimum over probability densities is attained by a symmetric decreasing density. Indeed [Riesz rearrangement](https://www.math.utoronto.ca/almut/rearrange.pdf#page=33), applied to each interval indicator \(1_{\{|x-z|\le r\}}\), increases all closeness probabilities. The interaction \(k_d(x-z)=|x-z|1_{\{|x-z|>d\}}\) is an increasing function of separation, hence its integral decreases, while the \(L^2\) norm is unchanged. A bounded-energy symmetric minimizing sequence has bounded first moment: for each \(x\), at least half the probability lies on the opposite half-line and \(|x-z|\ge|x|\) there, so the part \(|x|>d\) of its first moment is bounded by twice the interaction. It also has bounded \(L^2\) norm. Weak compactness gives a probability density limit; the \(L^2\) term and the interaction are lower semicontinuous (the latter by the nonnegative lower semicontinuous kernel under weak product convergence). The symmetric decreasing property is preserved. These arguments can take the infimum over all densities, since truncation and \(L^1,L^2\) approximation with bounded support recover the same infimum.
+
+For a minimizer \(g\), first variation against any bounded compactly supported probability density yields
+\[
+                g(x)=\frac{(\lambda-(k_d*g)(x))_+}{y},
+                       \qquad \lambda=E_d(y).
+\]
+Indeed \(y g+k_d*g\ge\lambda\) almost everywhere and equals \(\lambda\) where \(g>0\), by testing against arbitrary densities and integrating against \(g\). The convolution is continuous because \(g\) has finite first moment and no atoms, so take \(g\) continuous. The box of width \(d\) gives \(\lambda\le y/d\), and the strict widened-box comparison gives \(\lambda<y/d\).
+
+For \(d^2>2y\), the symmetric support half-width is less than \(d\): at any positive support point \(x\ge d\), the opposite half-line would already contribute at least \(d/2>\lambda\) to the convolution. If the half-width were exactly \(d\), the same contradiction holds by continuity at the boundary. The total width is greater than \(d\) because otherwise the tail integral vanishes and Cauchy–Schwarz gives energy at least \(y/d\). Translate the support to \([0,d+u]\), \(0<u<d\). The middle \([u,d]\) has no interaction at distance greater than \(d\), so \(g=\lambda/y\) there. On the left taper \([0,u]\) write \(g(x)=(\lambda/y)G(x/\varepsilon)\), where \(\varepsilon=y/d\), \(L=u/\varepsilon\), and \(\delta=y/d^2\). Reflection gives the equation
+\[
+         G(t)+\int_t^L (1+\delta(v-t))G(L-v)\,dv=1,\quad
+                          G(0)=0,\ G(L)=1 .
+\]
+This gives \(G'(t)=G(L-t)+\delta\int_t^L G(L-v)\,dv\) and \(G'(L)=0\). The equation at zero shows \(1/(1+\delta L)\le\int_0^L G\le1\), with \(\delta L=u/d<1\). Also \(G(L/2)\ge\int_{L/2}^L G\) by integrating the derivative inequality over the first half. Monotonicity gives \(G(L/2)>1/4\), hence \(L\le8\). Uniformly on this bounded interval, \(G''+G=O(\delta)\), \(G'(0)=1+O(\delta)\), so \(G(t)=\sin t+O(\delta)\) and \(G'(t)=\cos t+O(\delta)\). The endpoint conditions and monotonicity force \(L=\pi/2+O(\delta)\).
+
+For one more term, the exact derivative equation gives
+\[
+             G''(t)+G(t)=-\delta\left(\int_0^t G(v)\,dv+G(L-t)\right)
+                       =-\delta+O(\delta^2),
+\]
+and \(G'(0)=1+\delta+O(\delta^2)\). Thus
+\(G(t)=\sin t+\delta(\cos t+\sin t-1)+O(\delta^2)\), with the same error on its derivative. Using \(G'(L)=0\) gives \(L=\pi/2-\delta+O(\delta^2)\), and then \(I=\int_0^L G=1+(1-\pi/2)\delta+O(\delta^2)\). The exact mass relation is
+\[
+               \lambda=\frac{y}{d+(y/d)(2I-L)},\qquad
+                  2I-L=2-\pi/2+(3-\pi)\delta+O(\delta^2).
+\]
+Its inverse, integrated over \(0<y\le1\), proves (5) with uniform errors. This determines the corrections for the optimized one-kernel estimate, not for the true arithmetic aperture.
