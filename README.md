@@ -4,7 +4,7 @@ Proofs, LaTeX sources, and Lean formalizations collected in December 2026. The g
 
 ## Selected results
 
-- **Factorial exclusions across growing denominators.** The same prime avoids every smooth shift in paired logarithmic-scale windows around selected rational centers. The denominator sign vectors have a joint distribution; the result controls the specified prime, not all factors of a factorial row. [Proof](proofs/factorial-class-number-logarithmic-corridors.md)
+- **Factorial exclusions across growing denominators.** The same prime avoids every smooth shift in paired windows around a growing number of rational centers. Separately, prescribed sign vectors occur in arbitrary mesoscopic intervals at every eligible prime. Neither result controls all factors of a row. [Growing denominators](proofs/factorial-class-number-logarithmic-corridors.md) · [Generic patterns](proofs/factorial-generic-prescribed-signs.md)
 
 - **Smooth factorial comparisons with identical high cofactor digits.** At a given tame prime, arbitrarily precise nearby smooth integers can realize either square digit, even while preserving polynomially many top digits of trial quotients and the stated small-prime data. These are comparison integers, not factorials. [Proof](proofs/factorial-arbitrary-precision-smooth-comparisons.md)
 - **Factoradic restrictions for actual factorial cofactors.** A polynomial congruence controls sampled digit grids and moving recurrences, with polynomial and exponential witness ranges. Quotient digits alone cannot decide whether the factorial is a square hit. [Proof](proofs/factoradic-cofactor-grid-obstructions.md)
@@ -173,7 +173,7 @@ The recurring-square, factorial residue-walk, smooth-kernel, Fermat-cover and Ku
 Both fixed-shift squarefreeness questions remain open. The notes below constrain possible witnesses, not whole values.
 
 - **Octic factorial center counts.** Uniform quadratic norm bounds give wider first-power exclusion bands, an exact-center shift palette, and pointwise exceptions to contact in narrow sectors. [Proof](proofs/factorial-octic-center-norm-counts.md)
-- **Polynomial profiles of actual factorial cofactors.** Checked Ridout and abc inequalities exclude low-height exact and approximate polynomial profiles behind a prime-square divisor, including growing degrees. Unrestricted cofactors remain open. [Proof](proofs/factorial-polynomial-cofactor-exclusions.md)
+- **Polynomial profiles of actual factorial cofactors.** Checked Ridout and abc inequalities exclude low-height exact and approximate polynomial profiles behind an actual prime-square divisor. Sharp coefficient heights describe the first automatic representations; unrestricted cofactors remain open. [Proof](proofs/factorial-polynomial-cofactor-exclusions.md)
 
 - **Sharp smooth-rank threshold.** A Dickman crossing test gives the exact logarithmic boundary between smooth rank families that cover density one and those with positive-density avoidance. [Threshold](proofs/dyadic-smooth-core-dickman-integral-test.md) · [Polynomial and prime samples](proofs/smooth-core-integral-test-polynomial-samples.md)
 - **Near-prime dyadic ranks.** Abundant ordinary-safe exponents force every surviving nonseed square witness to have an odd rank dominated by one prime. A separate count shows when a larger hereditary carrier would force genuine high-order Wieferich primes. [Near-prime carriers](proofs/dyadic-near-prime-rank-carrier.md) · [Wieferich forcing](proofs/dyadic-ordinary-carriers-force-wieferich.md)
