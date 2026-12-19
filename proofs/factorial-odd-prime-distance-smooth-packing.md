@@ -58,3 +58,14 @@ For each fixed \(B<1/(2\log2)\) the same conclusion holds with \(n^A\) replaced 
 \exp\!\left(\gamma_B\frac{(\log n)^2}{(\log\log n)^2}\right)
 \]
 for some fixed \(\gamma_B>0\). In the packing use \(Q\) up to \(\exp(2B' L^2)\) with \(B<B'<1/(2\log2)\), and cap its prime factors by \(\exp(\gamma L^2/\ell^2)\). Its odd prime factors still all exceed \(X\), so \(\log d(q)=O_{B'}(L)\) is unchanged. In Goldmakher's estimate the additional cost is at most \(O(k^2\log P^+(q))=O_t(\gamma L^2)\) in the numerator before division by \(8K-2\). Choose \(\gamma>0\) small relative to \(at-2B'\); the same power saving and packing apply. A slightly smaller \(\gamma_B\) handles the conversion from the dyadic cutoff to \(n\). Thus any near-root square divisor with cofactor at most \(\exp(B(\log n)^2)\) must, on almost every row, leave an odd-valuation prime beyond this superpolynomial threshold.
+
+
+### Quantitative exceptional sets for shorter distances
+
+For any fixed \(B<1/(2\log2)\) with the prime bound \(P^+\le X^A\) for fixed \(A\), the packing in fact gives at most \(O_{A,B,\epsilon}(X^{2B\log2+\epsilon})\) exceptional rows in the small-kernel assertion. Choose \(a\) arbitrarily close above \(2B\log2\), and \(t\) close enough below \(1/\log2\); the polylogarithmic per-class count is absorbed by \(\epsilon\).
+
+In particular, for \(0\le G\le X\), the number of rows \(X\le n\le2X\) having no odd-valuation prime \(p>n+G\) is at most
+\[
+O_{c,\epsilon}\!\left(X^\epsilon+\frac{1+G^2\log(G+2)}{(\log X)^2}\right).
+\]
+Take a sufficiently small fixed \(B>0\) so the small-kernel exceptional set has size \(O(X^\epsilon)\). Each remaining failed row has large odd-valuation log mass and contributes all but \(O_c(\log X)\) of it to nonzero Wilson markers below \(G\). Here it is better to discard any zero-marker prime on a row directly: there are only boundedly many such primes per row, so their cost is absorbed by that row's \(\gg(\log X)^2\) mass rather than by a separate global count. Summing the nonzero marker capacities gives the bound. For \(G=n^\alpha\), fixed \(0<\alpha<1/2\), the dyadic count is \(O_{c,\alpha}(X^{2\alpha}/\log X)\) after choosing \(\epsilon<2\alpha\).
