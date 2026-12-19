@@ -85,7 +85,7 @@ Multiply the bracket by \(A_0+B_0\sqrt2\) and reduce modulo \(\pi\) to get \(p\m
  j=\frac{N_0+2a(bd-\lambda)}p,\qquad
  \kappa=\frac{2j b^2+N_0^2}{a},\qquad v=\frac{N_0\lambda-\kappa}{N_0 b}.
 \]
-The norm gives \(\kappa\in\mathbb Z\) and \(ja-\kappa=2N_0(bd-\lambda)\). Modulo \(b\), \(a\lambda\equiv N_0\) (use \(by+a=\lambda p\) and \(a^2\equiv N_0p\)), and \(a\kappa\equiv N_0^2\). Hence \(v\) lies on the fixed lattice \((1/N_0^2)\mathbb Z\), since \(\gcd(a,b)\mid N_0\). Combining the identities gives exactly
+The norm gives \(\kappa\in\mathbb Z\) and \(ja-\kappa=2N_0(bd-\lambda)\). Modulo \(b\), \(a(a\lambda-N_0)\equiv0\) (multiply \(\lambda p\equiv a\) by \(N_0\)), and \(a\kappa\equiv N_0^2\). Hence \(a^2(N_0\lambda-\kappa)\equiv0\). No cancellation of \(a\bmod b\) is needed: \(\gcd(a^2,b)\) divides \(\gcd(a,b)^2\), which divides \(N_0\) since its square-divisibility in \(N_0p\) does not involve \(p\). Thus \(v\) lies on the fixed lattice \((1/N_0^2)\mathbb Z\). Combining the identities gives exactly
 \[
                 y-vp=\frac{\kappa p/N_0-a}{b}
                       =\frac{4b(bd-\lambda)}{N_0}.
@@ -135,7 +135,7 @@ In the quadratic band \(s\asymp S,\ p\asymp S^2\), permit any fixed constant in 
 \]
 This is exactly the integer discrepancy \(j^2-16N_0v b^2-16\kappa b\) above. Its magnitude is \(O_{N_0,C}(1)\). Also \(j=O_{N_0,C}(|b|)\), \(\lambda=O_{N_0,C}(|b|)\), and \(v\) ranges over a fixed finite subset of its lattice. For each fixed \(G\ne0\) and \(b\), the congruence \(j^2\equiv G\bmod |b|\) has \(O_G(2^{\omega(|b|)})\) solutions in the required range of \(j\). This is the elementary prime-power root bound: each prime not dividing \(2G\) contributes at most two roots, and the primes dividing \(2G\) contribute only a fixed factor. Then \(\lambda\) is fixed by \(G,j,b\); after choosing \(v\), so is \(\kappa=N_0(\lambda-vb)\). If \(\kappa=0\) then \(j=-N_0^2/(2b^2)\), impossible for unbounded \(|b|\) since \(j/b\) is bounded away from zero; bounded \(|b|\) is already excluded by the small cone for large \(S\). Thus \(a=(2jb^2+N_0^2)/\kappa\), \(p\), and \(d\) are then uniquely fixed. Summing \(2^{\omega(m)}\le\tau(m)\) for \(m\le C\sqrt S\) gives the displayed count for nonzero \(G\).
 
-For \(G=0\), \(j^2=16N_0\lambda b\) and \(\gcd(\lambda,b)\mid N_0\), the latter following from \(a\lambda\equiv N_0\bmod b\). Therefore all primes outside the fixed support of \(2N_0\) occur to even valuation in each of \(|b|\) and \(|\lambda|\). There are \(O_{N_0,C}(S^{1/4})\) choices for each, as each is a square times one of finitely many squarefree kernels. Each pair gives at most two \(j\)'s and finitely many \(v\)'s, and thus at most a constant number of transfer pairs as before. This adds only \(O(S^{1/2})\).
+For \(G=0\), \(j^2=16N_0\lambda b\) and \(\gcd(\lambda,b)\mid N_0\), the latter following from \(\lambda p\equiv a\bmod b\) and \(p\nmid b\). Therefore all primes outside the fixed support of \(2N_0\) occur to even valuation in each of \(|b|\) and \(|\lambda|\). There are \(O_{N_0,C}(S^{1/4})\) choices for each, as each is a square times one of finitely many squarefree kernels. Each pair gives at most two \(j\)'s and finitely many \(v\)'s, and thus at most a constant number of transfer pairs as before. This adds only \(O(S^{1/2})\).
 
 This count is for a fixed direction and width constant, not for generic generator angles.
 
