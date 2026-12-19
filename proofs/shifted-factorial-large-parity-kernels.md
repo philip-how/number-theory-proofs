@@ -1,0 +1,82 @@
+# Large squarefree parts of fixed shifted factorials
+
+*AI-assisted proof note. The squarefree part here is the product of the primes with **odd** valuation. A large squarefree part is not the same as squarefreeness.*
+
+Fix a nonzero integer \(c\), write \(C=|c|\) and \(s=\operatorname{sgn}(c)\), and for all sufficiently large \(n\) write
+\[
+    n!/C+s=d_n u_n^2,\qquad d_n>0\ \text{squarefree},\qquad D_n=s d_n.
+\]
+Throughout, \(\log\) denotes the natural logarithm.
+
+**Theorem.** For each real \(B<(1+\log 3)/6\), outside \(O_{c,B}(X\exp(-b\log X/\log\log X))\) rows in \([X,2X]\), for some \(b>0\), one has
+\[
+ \log d_n >
+ \frac{(\log n)^2}{6\log\log n}
+ + B\,\frac{(\log n)^2}{(\log\log n)^2}.
+ \tag{1}
+\]
+For example, at the smaller threshold \(d_n\le\exp(\delta(\log n)^2/\log\log n)\) with \(0<\delta<1/6\), the number of nonsquare normalized exceptions is \(O_{c,\delta,\epsilon}(X^{2/3+2\delta+\epsilon})\). When \(c>0\), add \(O_c(X^{33/34})\) for normalized squares; for \(c<0\) they are absent once \(n\) is large. In particular (1) holds on a relative-density-one set of prime indices as well.
+
+## Local restrictions and a uniform bound for one possible kernel
+
+For all large \(n\), \(n!/C\) is divisible by every prime \(\ell\le n\), and by \(8\). For \(\ell\nmid C\) this is immediate, and the valuations at the fixed prime factors of \(C\) tend to infinity. Thus all prime factors of \(d_n u_n\) exceed \(n\), and \(D_n\equiv1\bmod8\). At every odd prime \(\ell\le n\), \(D_n u_n^2\equiv1\bmod\ell\). If \(D_n\ne1\), it is therefore a fundamental discriminant and its primitive quadratic character takes value \(1\) on every \(n\)-smooth positive integer. The squarefree part of \(n!+c\) is \(\operatorname{sf}(C)d_n\), since \(\gcd(C,d_n)=1\).
+
+For a single possible \(d>1\), choose any prime \(p\mid d\). Each row having this kernel satisfies \(n<p\) and \(n!\equiv-c\bmod p\). If consecutive rows in the sorted set are separated by \(h\), the first is a root of \(\prod_{j=1}^h(T+j)-1\) over \(\mathbb F_p\). Their starting residues are distinct, so there are at most \(h\) gaps of size \(h\). Gaps larger than \(H\) number at most \(X/H\). Taking \(H=\lfloor X^{1/3}\rfloor\) bounds each possible kernel's frequency by \(O(X^{2/3})\), uniformly in \(p,d\). If \(c<0\) then \(D_n\equiv1\bmod8\) precludes \(d_n=1\). If \(c>0\) the rows with \(d_n=1\) satisfy \(n!=C u_n^2-c\); [Bui–Pratt–Zaharescu, Theorem 1.1](https://ora.ox.ac.uk/objects/uuid%3A0df29972-974c-4109-914e-5955d4399e68/files/r9c67wn78x) bounds those rows by \(O_c(X^{33/34})\).
+
+## Counting the candidate kernels
+
+Let \(Y>1\) and take \(T=\lceil Y^2\rceil\). The [classical multiplicative large sieve](https://personal.science.psu.edu/rcv4/571s25/Class571-05.pdf#page=112) for primitive characters gives
+\[
+  \sum_{q\le Y}\frac q{\varphi(q)}
+  \sum_{\chi\bmod q}^{*}
+    \left|\sum_{m\le T}a_m\chi(m)\right|^2
+  \ll (Y^2+T)\sum_{m\le T}|a_m|^2 .
+\]
+Use the indicator of \(X\)-smooth positive integers \(m\le T\), with support size \(\Psi(T,X)\). For each possible \(1<d_n\le Y\) in our dyad, the character has sum exactly \(\Psi(T,X)\) and weight at least \(1\). It follows that the number of such possible \(d_n\) is \(O(T/\Psi(T,X))\).
+
+Put \(L=\log X,\ l=\log L\). Choose \(B<B'<(1+\log3)/6\) and set
+\[
+   \log Y=\frac{L^2}{6l}+B'\frac{L^2}{l^2}.
+\]
+For \(X\le n\le2X\) the threshold in (1) is smaller than \(Y\) for all sufficiently large \(X\), because changing \(X\) by a bounded factor costs \(O(L/l)\). Hildebrand's uniform smooth-number theorem and de Bruijn's estimate for the Dickman function (see [Hildebrand–Tenenbaum, Theorem 1.1 and Section 2](https://tenenb.perso.math.cnrs.fr/PPP/Survey_friables.pdf)) give \(\Psi(T,X)=(1+o(1))T\rho(v)\), where \(v=\log T/\log X\asymp L/l\), and
+\[
+ -\log\rho(v)= v\!\left(\log v+\log\log v-1+
+                        O\!\left(\frac{\log\log v}{\log v}\right)\right).
+\]
+This range is well inside \(v\le\exp((\log X)^{3/5-\epsilon})\). Substituting \(v=L/(3l)+2B' L/l^2+o(L/l^2)\) yields
+\[
+   -\log\rho(v)=\tfrac13 L
+          +\left(2B'-\tfrac{1+\log3}{3}\right)\frac L l
+          +o(L/l).
+\]
+The second coefficient is negative. Multiply the candidate count by the \(O(X^{2/3})\) frequency bound and add the square exceptions to get (1). Taking \(\log Y=\delta L^2/l+o(L^2/l)\) instead gives the stated \(X^{2/3+2\delta+\epsilon}\) estimate. In particular for each fixed \(A>0\), the number of nonsquare normalized rows with \(d_n\le n^A\) is \(O_{A,c,\epsilon}(X^{2/3+\epsilon})\); this follows either from the same sieve with \(T\asymp (2X)^{2A}\) and fixed \(v\), or by continuity of the same smooth-number estimate. With the fixed \(v\) approach the nonsquare bound is in fact \(O_{A,c}(X^{2/3})\).
+
+## Independent square classes in growing factorial blocks
+
+Let \(\mathcal C\) be a fixed nonempty finite set of nonzero shifts of size \(r\), and \(\xi>0\). If
+\[
+    H(n)\le\left(\frac1{\sqrt{3r}}-\xi\right)
+                          \sqrt{\frac{\log n}{\log\log n}},
+\]
+then for density one of starting rows \(n\) every label \(F_{i,c}=(n+i)!+c\), \(0\le i\le H(n)\), \(c\in\mathcal C\), has a prime of odd valuation dividing no other label. If the coefficient on the right is nonpositive, no growing block assertion is intended.
+
+Indeed the uniform dyadic exceptional bound in (1) survives a union bound over these offsets and shifts. Write \(G_{i,c}\) for the product of gcds of \(F_{i,c}\) with all other labels. At the same row the gcd divides \(|c-d|\). At \(i<j\) it divides the nonzero integer \(c\prod_{i<t\le j}(n+t)-d\), and analogously for \(i>j\). Thus
+\[
+ \log G_{i,c}\le \tfrac12 r H(H+1)\log(n+H)+O_{\mathcal C}(H+1).
+\]
+When \(H\) satisfies the hypothesis, this is strictly less than the log of the squarefree part of each label for good starts, by (1). If all its odd-valuation primes occurred at other labels, that squarefree part would divide \(G_{i,c}\), a contradiction. In fact, if \(H\le a\sqrt{\log n/\log\log n}\) for a fixed \(a<1/\sqrt{3r}\), the product of the private odd-valuation primes of each label has logarithm at least \((1/6-ra^2/2+o(1))(\log n)^2/\log\log n\), by dividing the normalized kernel by the product of the shared primes. The private primes certify independence over \(\mathbb Q^\times/\mathbb Q^{\times 2}\) and hence multiquadratic field degree \(2^{r(H+1)}\). This works for a relative-density-one set of prime starts by the same union bound. It does not imply valuation one, nor that any of these labels has no square divisor.
+
+## A pointwise bound and bounded gaps between repetitions
+
+For \(D_n\ne1\), [Lau–Wu, Theorem 1](https://hkumath.hku.hk/~yklau/p/34.pdf) applies to its odd squarefree conductor and the primitive character identified above, giving \(d_n\gg_{c,\epsilon}n^{4\sqrt e-\epsilon}\) for every fixed \(\epsilon>0\) from the least nonresidue bound. In particular any nontrivial normalized kernel cannot be repeated at distance \(1\le h\le6\) for fixed \(c\) and all sufficiently large rows: repetition forces \(d_n\mid c(\prod_{j=1}^h(n+j)-1)\), whose absolute value is \(O_c(n^6)\). These are facts about the odd part only.
+
+
+## Uniform negative shifts in polynomial windows
+
+Fix \(0\le\eta<1/2\) and \(0<\delta<(1-2\eta)/6\). On a single density-one set of rows, the inequality
+\[
+   d_n(c)>\exp\left(\delta\frac{(\log n)^2}{\log\log n}\right)
+\]
+holds simultaneously for every integer \(-n^\eta\le c\le-1\). The same argument controls all positive \(1\le c\le n^\eta\) **except** where the normalized number is a square. There is no uniform bound for that square branch here.
+
+For all \(C=|c|\le (2X)^\eta\), the normalization \(n!/C\) is still divisible by every prime up to \(n\) and by \(8\) for large \(X\), uniformly. Indeed if \(\ell\mid C\) then \(\ell\le(2X)^\eta\), so \(\lfloor n/\ell\rfloor\gg X^{1-\eta}\) exceeds \(v_\ell(C)\le O(\log X)\); the power of \(2\) has ample surplus. Thus the same primitive-character candidate count works independent of the selected shift. For a fixed possible \(d>1\), choose \(p\mid d\), sort distinct rows and choose one allowed shift per row. If a short gap \(h\) has shifts \(c_1,c_2\) at its ends, its starting row satisfies \(c_1\prod_{j=1}^h(n+j)-c_2\equiv0\bmod p\). This is a nonzero polynomial of degree \(h\) as \(0<|c_1|<p\). With \(M=(2X)^\eta\), the number of short gaps is \(O(M^2 H^2)\), while long gaps cost \(O(X/H)\). The choice \(H\asymp(X/M^2)^{1/3}\) bounds the number of such rows per \(d\) by \(O(X^{(2+2\eta)/3})\). Multiply by \(X^{2\delta+o(1)}\) candidates (enlarging \(\delta\) slightly but below the stated limit to absorb dyadic variation). The resulting power saving proves the simultaneous assertion. Negativity precludes \(d_n(c)=1\) just as in the fixed-shift theorem.
