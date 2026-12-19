@@ -4,6 +4,14 @@ Proofs, LaTeX sources, and Lean formalizations collected in December 2026. The g
 
 ## Selected results
 
+- **Odd-valuation factorial primes at a larger distance.** For each fixed nonzero shift, a positive proportion of rows have an odd-valuation prime above `n + 0.820 sqrt(n) log n`. Almost every short window has a positive fraction at the slightly smaller cutoff `0.806`. These bounds do not exclude other square divisors. [Proof](proofs/factorial-odd-prime-logarithmic-distance.md)
+
+- **Pell restrictions on repeated factorial square divisors.** A same-shift gap-four transfer is fundamental in its Pell order. Only `O(S^(3/7))` candidates in the quadratic band can be imprimitive in the maximal order, and fixed rational generator cones are excluded. Fundamental candidates outside those cones and isolated owners remain open. [Proof](proofs/factorial-gap-four-pell-primitivity.md)
+
+- **Relative parity kernels and pointwise exact-once cofactors.** Products of actual factorial parity classes obey quantitative prime-support restrictions. Small square-divisor cofactors outside the principal class contain large primes of valuation one, even pointwise up to cofactor exponent `b < 8 sqrt(e)`. [Proof](proofs/factorial-relative-parity-kernel-repulsion.md)
+
+- **More actual factorial residues modulo prime squares.** Colored semiprime steps give `≫ (p loglog p / log p)^(2/3)` distinct residues, plus a short-interval version. This does not decide fixed-shift squarefreeness. [Proof](proofs/factorial-semiprime-step-residue-count.md)
+
 - **Odd-valuation primes beyond the factorial endpoint.** For each `g(n) = o(sqrt(n log n))`, almost every row has an odd-valuation prime above `n + g(n)`. Very small prime-square cofactors also leave an exact-once prime on almost every row. Neither theorem controls arbitrary isolated squares. [Prime distance](proofs/factorial-odd-prime-distance-smooth-packing.md) · [Exact-once cofactors](proofs/factorial-small-cofactor-exact-once.md)
 
 - **Repeated factorial prime-power owners obey a stronger endpoint bound.** Formal division sharpens overlap counts at intermediate depths. At square depth, one prime cannot hit two rows three apart when the prime exceeds a constant times the complement to the power 5/3; this does not rule out an isolated hit. [Aperture](proofs/factorial-endpoint-formal-division.md) · [Fixed gaps](proofs/factorial-near-endpoint-fixed-gap-power-owners.md) · [Gap-four rational bands](proofs/factorial-gap-four-rational-band-fourth-lattice.md) · [Ratio resultants](proofs/factorial-ratio-resultant-lines.md) · [Endpoint-cover constraints](proofs/factorial-endpoint-cover-backlog-rigidity.md)
