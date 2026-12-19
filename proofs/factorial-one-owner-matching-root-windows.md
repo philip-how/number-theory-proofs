@@ -83,4 +83,15 @@ and the same latter bound for \(B'=a q'-b(p+h)\). Crucially \(b(r+1)h+B'-B=0\) e
 \]
 Take \(\eta_r\) sufficiently small to obtain \(B'=-b(r+1)h/2\). For \(r\ge3\) the cubic-in-\(h\) term dominates the fixed-shift left side \(a(c'-c)=O_{\mathcal C,r}(h)\), as \(p\to\infty\), \(b\ge1\), and \(h\ge1\). For \(r=2\) the exact relation reads \(b h^2=-4(c'-c)\), leaving a finite list of fixed \(a,b,h\). The cubic classification and the split-case prime argument already proved exclude each such pair for sufficiently large \(n\).
 
+## Uniformity over polylogarithmically many shifts
+
+For any fixed \(L>0\), both prime-owner conclusions hold simultaneously for all nonzero integer shifts \(|c|\le(\log n)^L\). In the coefficient comparisons the contributions of the shifts are still \(o(1)\), because the only nonvacuous windows have \(p\) of factorial size. For \(r\ge3\) the same main term dominates; at \(r=2\) the exact identities give \(h,a,b=(\log n)^{O_L(1)}\), whether the scale was fixed or adaptive. In the adaptive case this uses \(a=2h\) and \(b h^2=-4(c'-c)\); with fixed scale, only \(h\) grows. The first factorial equation gives \(\log p=(1/3+o(1))\log n!\).
+
+For the cubic step, set \(T=bZ\) and use the monic polynomial
+\[
+       P(T)=T^3-3b^2 h^2 T-4a b^2(c+c'),\qquad
+       P(bZ)=8a b^2n!.
+\]
+The coefficient height and discriminant are bounded by a fixed power of \(\log n\). For an irreducible cubic, the [index-safe local obstruction](factorial-cube-root-square-exclusion.md) supplies a prime \(\ell\ll\sqrt{|\operatorname{disc} P|}\) with no root over \(\mathbb Q_\ell\). In this range \(v_\ell(n!)>2v_\ell(\operatorname{disc} P)\), so the usual resultant bound and strong Hensel lemma give a contradiction. For a linear factor times an irreducible quadratic, the quadratic field discriminant and the bad-prime product are also bounded by fixed powers of \(\log n\), by the factor-height and resultant bounds. Uniformly in such quadratic discriminants, Siegel–Walfisz above \(\exp(\sqrt{\log n})\) gives half the factorial valuation mass in inert primes. Indeed partial summation gives \(\sum (\log\ell)/(\ell-1)=(1/2+o(1))\log n\) on those inert primes up to \(n\), and replacing \(n/(\ell-1)\) by \(v_\ell(n!)\) costs \(O(n)\) in weighted mass. This again exceeds the log size of the linear factor. For a completely split cubic the 3-adic proof is unchanged, since \(v_3(8a n!/b)>0\) uniformly.
+
 The proof does not impose any restriction on a single isolated \(p\) in this window. In particular, it does not upgrade these broad one-owner windows to zero-owner windows.
