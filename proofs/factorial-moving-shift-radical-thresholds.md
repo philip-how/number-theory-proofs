@@ -4,9 +4,9 @@
 
 Let \(F=\log(n!)\). For two nonzero rational numbers let \(\operatorname{rad}_{\cup}(u,v)\) be the product of the primes occurring in the numerator or denominator of either; for integers this is \(\operatorname{rad}(uv)\). A split \(u+v=n!+c\) with nonzero integer shift is called trivial when \(\{u,v\}=\{n!,c\}\).
 
-Fix \(C>0\) and suppose \(0<|c|\le e^{Cn}\), allowing \(c\) to move. For nontrivial signed splits into nonzero **integers**, uniformly as \(n\to\infty\),
+Fix \(C>0\) and suppose \(0<|c|\le e^{Cn}\), allowing \(c\) to move. For nontrivial signed splits into nonzero **rationals**, uniformly as \(n\to\infty\),
 \[
- \frac{\log\operatorname{rad}(uv)}{\log(n!)}\ \ge\ \rho(C)-o(1),
+ \frac{\log\operatorname{rad}_{\cup}(u,v)}{\log(n!)}\ \ge\ \rho(C)-o(1),
  \qquad
  \rho(C)=
  \begin{cases}
@@ -17,7 +17,7 @@ Fix \(C>0\) and suppose \(0<|c|\le e^{Cn}\), allowing \(c\) to move. For nontriv
 \]
 The bound is sharp inside each interval: the two lower exponents have examples just above the indicated shift-height transition. There is no sign or size restriction on the summands.
 
-There are two useful strengthenings. First, for every fixed \(\varepsilon>0\) the inequality with \(\rho(C)-\varepsilon\) holds for **rational** splits when \(\log\operatorname{den}(u)\le \lambda F\), for some fixed \(\lambda>0\) depending on \(C,\varepsilon\). Second, for any fixed \(\delta>2/3\), there are \(\kappa,\lambda>0\) such that even for \(0<|c|\le(n!)^\kappa\) and rational summands with \(\log\operatorname{den}(u)\le\lambda F\), the condition \(\operatorname{rad}_{\cup}(u,v)\le(n!)^{1-\delta}\) forces the trivial split for large \(n\). Here \(\operatorname{den}\) is the reduced positive denominator. These strengthen the [fixed-shift theorem](factorial-two-term-radical-rigidity.md). They do not settle squarefree infinitude for any fixed shift.
+There is no denominator cap. Moreover, for any fixed \(\delta>2/3\) there is \(\kappa>0\) such that even for \(0<|c|\le(n!)^\kappa\) and arbitrary rational summands, the condition \(\operatorname{rad}_{\cup}(u,v)\le(n!)^{1-\delta}\) forces the trivial split for large \(n\). These strengthen the [fixed-shift theorem](factorial-two-term-radical-rigidity.md). They do not settle squarefree infinitude for any fixed shift.
 
 ## 1. A fixed curve despite the moving shift
 
@@ -25,20 +25,20 @@ Fix a hypothetical radical deficit \(\log\operatorname{rad}_{\cup}(u,v)\le(1-\de
 \[
                  P(X,1,-Y)=0,\qquad X=n!/c,\qquad Y=u/c
 \]
-is **fixed**. The dehomogenization is a nonzero polynomial by homogeneity. The choice of \(P\) can be made with a fixed radical margin before further shrinking \(\kappa\) or the denominator allowance \(\lambda\).
+is **fixed**. The dehomogenization is a nonzero polynomial by homogeneity. The choice of \(P\) can be made with a fixed radical margin before further shrinking \(\kappa\).
 
-Work on the smooth projective normalization of each geometrically irreducible component over \(\mathbb Q\), discarding the finitely many rational intersection and singular points and components with constant \(X\). Off this finite set the rational point lifts rationally. Mark the union \(D\) of zeros and poles of \(X\) and poles of \(Y\). Outside fixed bad primes, reduction meets \(D\) only if \(X\) is not a unit or \(Y\) is not integral: spread the coordinate maps and the boundary over a fixed proper model. Consequently
+Work on the smooth projective normalization of each geometrically irreducible component over \(\mathbb Q\), discarding the finitely many rational intersection and singular points and components with constant \(X\). Off this finite set the rational point lifts rationally. Mark only the union \(D\) of zeros and poles of \(X\), not poles of \(Y\). Outside fixed bad primes, reduction meets \(D\) only if \(X\) is not a unit, since the map \(X\) extends over the model: spread the coordinate maps and the boundary over a fixed proper model. Consequently
 \[
-       N_D^{(1)}\ \le\ O(n)+2\log|c|+\log\operatorname{den}(u).
+       N_D^{(1)}\ \le\ O(n+\log|c|).
 \]
-If \(\deg(K_C+D)>0\), the fixed-curve truncated Vojta inequality gives \(h(X)\ll_P n+\log|c|+\log\operatorname{den}(u)\). In fact \(K_C+D\) dominates a small positive multiple of \(X^*\mathcal O(1)\) up to bounded height; choose a smaller error allowance, and omit the finite exceptional closed set. This contradicts \(h(X)\ge F-\log|c|\) for sufficiently small \(\kappa,\lambda\). All constants are from the fixed components.
+If \(\deg(K_C+D)>0\), the fixed-curve truncated Vojta inequality gives \(h(X)\ll_P n+\log|c|\). In fact \(K_C+D\) dominates a small positive multiple of \(X^*\mathcal O(1)\) up to bounded height; choose a smaller error allowance, and omit the finite exceptional closed set. This contradicts \(h(X)\ge F-\log|c|\) for sufficiently small \(\kappa\). All constants are from the fixed components.
 
 Thus only a genus-zero component with two marks can occur. There is at least one zero and one pole of \(X\); they must now be the unique zero and unique pole, both rational. With a parameter \(T\) sending them to zero and infinity,
 \[
         X=\lambda_0 T^m,\qquad Y=A(T),\qquad v/c=B(T),\qquad
         A(T)+B(T)=1+\lambda_0 T^m,                                          \tag{2}
 \]
-where \(m\ge1\), \(\lambda_0\in\mathbb Q^\times\) and \(A,B\) are fixed rational Laurent polynomials. The specialized \(T\) is rational. We do not need to discard negative exponents.
+where \(m\ge1\), \(\lambda_0\in\mathbb Q^\times\) and \(A,B\) are fixed rational functions. The specialized \(T\) is rational. Finite poles of the functions are now allowed, because they were not marked in the first curve argument.
 
 ## 2. The shift pays for the factorial's power-free part
 
@@ -54,14 +54,14 @@ Indeed the limiting lower bound is \(\sum_{j\ge1}(j\bmod m)/(j(j+1))=\log m\) by
 
 ## 3. Distinct roots and a four-term function-field bound
 
-Let \(k\) be the number of distinct nonzero roots of \(A(T)B(T)\) in (2). Apply the checked truncated Vojta inequality on the parameter line over a fixed splitting field of these roots, with marks \(0,\infty\) and these \(k\) roots. The log canonical degree is \(k\). Away from fixed bad primes, contacts with \(0,\infty\) come only from \(n!c\) by (2). A contact with any other marked root forces a nonunit in \(Y=A(T)\) or \(v/c=B(T)\), and therefore is counted by \(c,u,v\). Thus for any fixed arbitrarily small \(\eta>0\), and all large \(n\),
+Let \(k\) be the number of distinct finite nonzero zeros and poles of \(A(T)\) or \(B(T)\) in (2). Apply the checked truncated Vojta inequality on the parameter line over a fixed splitting field of these roots, with marks \(0,\infty\) and these \(k\) points. The log canonical degree is \(k\). Away from fixed bad primes, contacts with \(0,\infty\) come only from \(n!c\) by (2). A contact with any other marked point forces a nonunit in \(Y=A(T)\) or \(v/c=B(T)\), and therefore is counted by \(c,u,v\). Thus for any fixed arbitrarily small \(\eta>0\), and all large \(n\),
 \[
  (k-\eta)h(T)\le \log\operatorname{rad}_{\cup}(u,v)+\log|c|+O(n),\qquad
  h(T)\ge (F-\log|c|)/m-O(1).                                                 \tag{3}
 \]
 The field is fixed for each component; its constant root discriminant and the finitely many bad primes are absorbed. The exceptional set on the parameter line is finite, and does not recur at arbitrarily large \(X\). If \(k=0\), both Laurent polynomials are monomials, and (2) makes the split trivial.
 
-In every nontrivial case we have the stronger inequality \(m\le3k\). Here is a short function-field proof. Work over \(\mathbb C(T)\) and put \(D_T=T\,d/dT\). If \(A,B,1\) are linearly dependent over \(\mathbb C\), (2) makes each an affine polynomial in \(T^m\). Unless the split is trivial, at least one has both terms nonzero and hence has \(m\) distinct nonzero roots. Otherwise, form the nonzero Wronskian with columns \(f,D_T f,D_T^2 f\) for \(f=A,B,1\) (or its transpose). By (2) the Wronskian from \(A,B,\lambda_0 T^m\) is the same up to sign. Normalize each by the product of its three functions. In either normalized determinant the first row or column is \(1\), the logarithmic derivatives have at most simple poles at the marked nonzero roots, and the second derivative quotients have at most double poles. Both normalized determinants are regular at \(0,\infty\) because \(D_T\) preserves order there. All their poles thus have total degree at most \(3k\). Their ratio is, up to sign, \(\lambda_0 T^m\). Since both are regular at zero, one has a zero of order at least \(m\) there; its zero degree equals its pole degree, hence \(m\le3k\).
+In every nontrivial case we have the stronger inequality \(m\le3k\). Here is a short function-field proof. Work over \(\mathbb C(T)\) and put \(D_T=T\,d/dT\). If \(A,B,1\) are linearly dependent over \(\mathbb C\), (2) makes each an affine polynomial in \(T^m\). Unless the split is trivial, at least one has both terms nonzero and hence has \(m\) distinct nonzero roots. Otherwise, form the nonzero Wronskian with columns \(f,D_T f,D_T^2 f\) for \(f=A,B,1\) (or its transpose). By (2) the Wronskian from \(A,B,\lambda_0 T^m\) is the same up to sign. Normalize each by the product of its three functions. In either normalized determinant the first row or column is \(1\), the logarithmic derivatives have at most simple poles at the marked nonzero zeros or poles, and the second derivative quotients have at most double poles. Both normalized determinants are regular at \(0,\infty\) because \(D_T\) preserves order there. All their poles thus have total degree at most \(3k\). Their ratio is, up to sign, \(\lambda_0 T^m\). Since both are regular at zero, one has a zero of order at least \(m\) there; its zero degree equals its pole degree, hence \(m\le3k\).
 
 For \(\log|c|\le Cn\), (3) yields \(\log\operatorname{rad}_{\cup}(u,v)\ge(k/m-o(1))F\), taking the allowance sufficiently small for each requested error. Nontriviality gives \(k\ge1\) and \(k/m\ge1/3\); the degree bound of Section 2 now gives (1). For \(\log|c|\le\kappa F\), (3) and \(k\ge m/3\) instead give
 \[
