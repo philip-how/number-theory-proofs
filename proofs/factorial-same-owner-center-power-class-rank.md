@@ -1,0 +1,78 @@
+# Same-owner factorial center independence and the \(p\)-adic sign
+
+*AI-assisted proof note, 19 December 2026. The rank concerns residuals built from the same actual prime-power cofactor, not the squarefreeness of the shifted factorial itself.*
+
+Fix integers \(c\ne0\), \(a,b\ge1\) and even \(R\ge2\). Let \(F=n!\), \(L=a b^{R-1}\), and let \(p>n\) be an actual prime owner with \(p^R\mid F+c\). Write \(q=(F+c)/p^R\), and put
+\[
+         x_k=LF-(bp k)^R=-b^{R-1}\bigl(ac-p^R(aq-bk^R)\bigr).
+\]
+Thus \(x_k\) is the negative of the actual upper residual of the ray \(b k^R\) in the \(a q\) cofactor. In the small-center range it is positive.
+
+## Main rank bound at all owner scales
+
+There is an absolute constant \(C>1\) with the following property. Suppose \(K\ge2\) and
+\[
+                (bpK)^R\le LF/2,\qquad C^K(bK)^{RK}<LF.          \tag{1}
+\]
+Then the signed residuals \(-x_1,\ldots,-x_K\) have squareclass rank at least \(K-1\). More generally, one may replace the second condition by \(C^m(bK)^{Rm}<LF\), for \(2\le m\le K\). The relations of support at most \(m\) are then all on the negative side of a single character from the relation space to \(\{\pm1\}\). In particular at most two subsets of size at most \(\lfloor m/2\rfloor\) give any particular product squareclass. All nontrivial product classes, including arbitrary products in the full span, have signed squarefree representative bigger than \(n^\eta\) in absolute value for an absolute \(\eta>0\) (the threshold in \(n\) is allowed to depend on the fixed multipliers).
+
+This is different from the [large-ordinate neighboring residuals](factorial-near-owner-linear-residuals.md), which perturb a square part and use a small parity core of the actual cofactor. Here the centers are small and no parity condition on \(q\) is imposed. The \(p\)-adic sign is useful in the intermediate scale where neither the archimedean nor the \(p\)-adic estimate alone forces a root coincidence.
+
+### Excluding the principal branch
+
+An odd-sized set of negative residuals has negative product and cannot give a square relation. Take an even-sized subset \(I\) of size \(2u\le m\), and put
+\[
+        P_I(T)=\prod_{i\in I}(T-(bp i)^R).
+\]
+Write \(Q_I(T)\) for the polynomial part of \(\sqrt{P_I(T)}\) at positive infinity, with leading coefficient 1 and degree \(u\). The coefficient of \(T^{u-j}\) has denominator dividing \(4^j\), and contains a factor \(p^{Rj}\) in its numerator before cancellation. Indeed it is homogeneous of degree \(j\) in the roots \((bp i)^R\); the binomial series coefficients of each square-root factor have denominators dividing \(4^j\). Set \(D_0=4^u\).
+
+Write \(A=(bpK)^R\). On the circle \(|z|=3/(4A)\), the product \(\prod_{i\in I}(1-(bp i)^R z)^{1/2}\) has modulus at most \((7/4)^u\), with the branches analytic in the unit disk in each scaled variable. Cauchy's bound and \(A\le LF/2\) give
+\[
+ D_0\left|\sqrt{P_I(LF)}-Q_I(LF)\right|
+               \le C^{2u}\frac{A^{u+1}}{LF}
+               < p^{R(u+1)} ,
+                 \tag{2}
+\]
+after increasing \(C\) and using \(u+1\le2u\), \(2u\le m\). The high-degree coefficients of \(P_I-Q_I^2\) through weight \(u\) cancel. By the scaling of all the coefficients,
+\[
+              p^{R(u+1)}\mid D_0^2(P_I(LF)-Q_I(LF)^2).
+\]
+If \(P_I(LF)=w_I^2\), \(w_I>0\), then \(D_0w_I\equiv\pm D_0Q_I(LF)\bmod p^{R(u+1)}\): the two factors of their difference of squares cannot both be divisible by the odd prime \(p\), as \(Q_I(LF)\equiv(LF)^u\bmod p\ne0\). On the principal (plus) branch, (2) implies \(w_I=Q_I(LF)\).
+
+This equality is impossible. \(D_0^2(P_I(T)-Q_I(T)^2)\) is a nonzero integer polynomial since \(P_I\) has distinct roots. Its coefficient of \(T^{2u-j}\), if nonzero, is \(p^{Rj}\) times a nonzero integer of magnitude at most \(C^{2u}(bK)^{Rj}\). This follows by the same coefficient bounds with the common \(p^R\) scaling removed. Its lowest nonzero coefficient must be divisible by any nonzero integral root \(LF\), by dividing out the initial power of \(T\). Since \(p\nmid LF\) for large \(n\), \(LF\) would then divide that coefficient with its \(p\)-power removed, impossible by (1) or its \(m\)-weight version.
+
+### The branch is a character
+
+For a square relation \(I\) define
+\[
+                 \sigma(I)= w_I/(LF)^{|I|/2}\bmod p\in\{\pm1\}.
+\]
+All factors \(x_i\) are positive and congruent to \(LF\bmod p\). For two relations,
+\[
+                    w_I w_J=w_{I\triangle J}\prod_{i\in I\cap J}x_i ,
+\]
+so the signs multiply. For every nonempty \(I\) of allowed weight the preceding argument excludes \(\sigma(I)=+1\). Thus when \(m=K\) the relation space injects into the two signs, proving rank at least \(K-1\). At bounded weight, if three different subsets of size at most \(m/2\) produced the same squareclass, their pairwise differences would be nonempty relations of weight at most \(m\), all with sign \(-1\), which is incompatible with multiplicativity. Equivalently the positive-sign relation subspace has minimum nonzero weight \(>m\); disjoint Hamming balls of radius \(\lfloor m/2\rfloor\) give a rank lower bound \(\log_2\sum_{j\le m/2}\binom Kj-1\).
+
+### The norm excludes small nontrivial classes
+
+Each signed residual \(-x_k=(bp k)^R-LF\) is the norm of \((bp k)^{R/2}+\sqrt{LF}\). So any product is \(V^2-LF W^2\) for integers \(V,W\). For an odd \(\ell\in(n/2,n]\) we have \(v_\ell(LF)=1\). The two terms' valuations have opposite parity, so either the product has odd valuation (its signed squarefree class ramifies at \(\ell\)), or its normalized unit is a square. Thus no such odd prime is inert in the field of its signed squarefree class. For nontrivial signed \(T\) with \(|T|\le n^\eta\), [quadratic effective Chebotarev](factorial-cofactor-center-valuation-mass.md#half-the-factorial-mass-from-small-nontrivial-kernels) gives an inert prime in precisely that interval for sufficiently small \(\eta\), a contradiction. This applies to all products, regardless of their weight.
+
+### Full rank in the two extreme regimes
+
+At a given weight \(2u\), absolute real truncation forces the coincidence even without a sign if \(C^{2u}(bpK)^{R(u+1)}<LF\); then its error is below \(1/D_0\) and the rational lattice \(D_0^{-1}\mathbb Z\) forces equality. At the opposite scale, if \(p^{R(u+1)}>C^{2u}(LF)^u\), then both \(|D_0(w_I\pm Q_I(LF))|\) are below the modulus, so their divisibility forces equality in either branch. The same p-free lowest-coefficient argument then excludes it. In particular for \(p\le n^B\) with fixed \(B\ge1\), fixed \(R,a,b,c\), full rank holds for every \(K\le(2/[R(B+1)]-\epsilon)n\) with fixed \(\epsilon>0\). Indeed \(\log(bK)\le(1+o(1))\log n\), \(\log(bpK)\le(B+1+o(1))\log n\), and \(\log(LF)=(1+o(1))n\log n\); these yield both needed coefficient and real-error inequalities uniformly in \(u\). As a consequence any such linearly many residuals can, after losing \(O(\lambda n)\) rank, be matched to distinct primes above \(\lambda n\log n\) that occur with odd valuation. Delete the sign coordinate and columns up to the cutoff, then use a nonzero minor in the remaining parity matrix to choose distinct columns with corresponding nonzero entries.
+
+## Pairwise repulsion at the nearest centers
+
+Keep \(R\) even. For \(b=a=1\), take distinct integers \(k\) in a fixed additive width around \(q^{1/R}\), and use \(S_k=(pk)^R-F\) (possibly of either sign). If
+\[
+                              p\ge F^{(R-1)/(R(2R-1))},
+\]
+no two of these residuals share a nontrivial signed squareclass for large \(n\). With a sufficiently large fixed constant on the right of the owner threshold, no two share any signed squareclass. Indeed \(|S_k|\ll_{R,c,\mathrm{width}}p^R q^{1-1/R}\). Opposite signs already give different classes. If \(S_i=T w_i^2\), \(S_j=T w_j^2\) are same-sign representatives of a common class, \(w_i,w_j>0\), the individual norm argument gives \(|T|>n^\eta\) unless \(T=1\). Moreover \(p\nmid T w_i w_j\) since \(S_i,S_j\equiv c\bmod p^R\), and \(w_i\equiv\pm w_j\bmod p^R\). For \(T\ne1\), the size bound and \(n^\eta\) gain make both roots \(<p^R/2\), using the displayed owner threshold. For \(T=1\) the same root bound follows after multiplying the owner threshold by a sufficiently large fixed constant. In both cases equality is then forced, contradicting strict monotonicity of \(S_k\).
+
+## Odd prime power-classes
+
+A corresponding statement holds modulo \(d\)-th powers for any fixed odd prime \(d\mid R\) (evenness of \(R\) is not needed in this paragraph). Use positive \(x_i\) in the same small-center range. For a nonzero relation vector \(e_i\in\{0,\dots,d-1\}\) with \(j_0=\sum e_i\equiv0\bmod d\), use \(P(T)=\prod(T-(bp i)^R)^{e_i}\) and the polynomial part of \(P(T)^{1/d}\) of degree \(j_0/d\). Its coefficient of degree deficit \(j\) has denominator dividing \(d^{2j}\): at primes not dividing \(d\) the binomial coefficients with upper argument \(e_i/d\) are integral locally (compare with an integer congruent to the upper argument to arbitrarily high precision), and at \(d\) the denominator bound follows from \(v_d(j!)\le j/(d-1)\). The same Cauchy bound, coefficient scaling, and least-coefficient argument apply when \(C_d^{j_0}(bK)^{Rj_0}<LF\). If \(s^d=P(LF)\), then the principal residue \(s/(LF)^{j_0/d}\equiv1\bmod p\) implies that the \(p\)-adic valuation of \(s-Q(LF)\) equals that of \(s^d-Q(LF)^d\), since \(p\nmid dLF\). The latter is at least \(R(j_0/d+1)\), contradicting the real truncation bound unless equality holds, which the least-coefficient argument excludes. The branch \(s/(LF)^{j_0/d}\bmod p\) is a character to the \(d\)-torsion of \(\mathbb F_p^\times\) on the total-zero part of the relation space; carry factors when adding representative exponents are products of the \(x_i\equiv LF\bmod p\), so cancel from this normalized ratio. Thus the kernel on the total-zero hyperplane has dimension at most one (zero if \(d\nmid p-1\)). In particular the full rank is at least \(K-2\) under these bounds for every relation, or at least \(K-1\) if all raw centers share a common \(\ell_0\in(n/2,n]\) as a factor: at that prime every \(x_i\) then has valuation one, forcing every relation to be total-zero. In the latter case use the maximum raw center in place of \(K\) in size conditions.
+
+For this odd-\(d\) variant a uniform polynomial lower bound on nontrivial \(d\)-power-free cores also holds provided the chosen centers are prime to all primes in \((n/2,n]\), with at most the one common exception \(\ell_0\). For example one may take raw centers \(i\le n/2\), or \(\ell_0 i\) with \(i\le n/2\). At every other prime in that interval all \(x_i\) are nonzero \(d\)-th powers modulo \(\ell\) (the minus sign is itself a \(d\)-th power), hence so are their product cores. If a canonical positive nontrivial core \(t\) were at most \(n^{\eta_d}\), use \(\mathbb Q(\zeta_d,t^{1/d})/\mathbb Q\) and the cyclic relative subgroup over the cyclotomic field in [Thorner–Zaman, Theorem 1.4](https://arxiv.org/abs/1803.02823). The extension over the cyclotomic field has degree \(d\), by the norm and \(\gcd(d,d-1)=1\); a nonidentity translation gives the required nonroot class. The [conductor and interval argument](factorial-two-sided-power-cofactor-rays.md#finding-a-derangement-prime-within-the-factorial-interval), now at fixed degree, yields \(\gg_d n/\log n\) such primes in \((n/2,n]\) for small \(\eta_d\), a contradiction after the fixed exclusion and \(\ell_0\). In any longer interval of candidate integer centers \(1\le k\le K\), discarding those divisible by top primes removes only \(O(K/\log n)\), by \(\sum_{n/2<\ell\le n}\ell^{-1}=O(1/\log n)\).
+
+These results certify diversity of actual cofactor residuals conditional on a prime owner. They do not require any such residual to hit the small classes excluded above, and give no conclusion about unrestricted isolated owners.
