@@ -34,20 +34,24 @@ Set \(Y_0=h,\ Y_1=D,\ Y_2=K/(16d^2)\), and use the recurrence
 \]
 until the first zero. The \(i=1\) relation is the exact equation for \(K\). Each particular index \(i\) lies in a fixed lattice \(M_i^{-1}\mathbb Z\), with \(M_i\) depending only on \(i,d\), not on the row or the owners.
 
-For \(Y_3\), use \(hY_2=D^2+4db\) and \(DZ=bh^2+4d\). Squaring the former modulo \(D\) and using the latter gives
+There is a short way to see all the lattice bounds at once. Put \(m_0=16d^2\) and
 \[
-                           D\mid 4d(Y_2^2+4db^3)
+             L=\frac{Y_2+b^2 h}{D}
+               =\frac{K+m_0 b^2 h}{m_0 D}.
 \]
-after clearing the fixed denominator of \(Y_2\), so \(Y_3=(Y_2^2+4db^3)/D\) has bounded denominator. For the general step take a common fixed denominator \(M\) of the previous four entries \(Y_{i-2},\ldots,Y_{i+1}\), and put \(T_j=MY_j\). Reducing the two preceding relations modulo \(T_i\) gives
+The exact starting equations give
 \[
- T_{i-1}T_{i+1}\equiv M^2c_i,\qquad
-                  T_{i-1}^2\equiv -M^2c_{i-1}\pmod{T_i}.
+        h(K+m_0 b^2h)=m_0 D(D+bZ),\qquad \gcd(h,D)\mid4d .
 \]
-Square the first and use \(c_i^2=c_{i-1}c_{i+1}\). It follows that
+Thus the denominator of \(L\) divides \(m_0|4d|\). Generate the entries by the linear recurrence
 \[
-            T_i\mid M^2c_{i-1}(T_{i+1}^2+M^2c_{i+1}).
+                          Y_{i+1}=L Y_i-b^2Y_{i-1}.
 \]
-The fixed factor and the power of \(b\) in front can cost only a bounded factor in the eventual denominator of \(Y_{i+2}\). To see this, \(\gcd(T_i,b)\) is bounded at each fixed stage. Outside fixed primes dividing \(2d\) and the denominators, a prime dividing \(b\) sees units starting with \(D\) and \(Y_2\) by the exact initial equations, and units propagate by the recurrence. At any fixed prime dividing \(2d\) or a denominator, either the valuation of \(b\) is bounded, or it is large enough that \(DZ=bh^2+4d\) bounds \(v(D)\) and \(hY_2=D^2+4db\) bounds \(v(Y_2)\). In the latter case all subsequent valuations at fixed stages remain bounded, by the no-cancellation formula \(v(Y_{i+1})=2v(Y_i)-v(Y_{i-1})\) while the term \(c_i\) has larger valuation. This proves the lattice claim.
+It starts with the given \(Y_0,Y_1,Y_2\), and its determinant invariant is
+\[
+       Y_iY_{i+2}-Y_{i+1}^2=b^2(Y_{i-1}Y_{i+1}-Y_i^2).
+\]
+At the first index the right-hand difference is \(hY_2-D^2=4db\). Therefore the linear recurrence gives exactly the multiplicative recurrence above, up to the first zero, while denominators grow by at most one fixed factor per step. This proves every required lattice bound without making a coprimality assumption on the later entries.
 
 If no zero has yet occurred, the nonzero entries under the proposed gap hypothesis are positive and have size \(Y_i\asymp D^i/h^{i-1}\), up to fixed constants depending on the stage. Indeed the positive main term \(Y_i^2/Y_{i-1}\) has that next size. The correction obeys
 \[
