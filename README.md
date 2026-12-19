@@ -4,6 +4,8 @@ Proofs, LaTeX sources, and Lean formalizations collected in December 2026. The g
 
 ## Selected results
 
+- **Odd-power kernels of shifted factorials have large radicals.** For a fixed odd prime `ℓ`, the result bounds the entire `ℓ`-power-free kernel, without singling out a dominant prime. In particular, if `n<p≤Cn` and `p²` divides `n!+c`, its cofactor cannot lie within `n^(0.8954−ε)` of a cube for any fixed `0<ε<0.8954`. This is an unconditional restriction on the cofactor, not an exclusion of the square divisor itself. [Proof](proofs/factorial-full-power-kernel-radical.md)
+
 - **The shifted factorials themselves have globally separated power classes.** Using checked abc, the untwisted values `n!+c` have distinct squarefree parts for a fixed finite shift menu, and the complete collision rule for moving shifts is a proportional factorial-ratio exception. Arbitrarily large sparse menus are independent modulo every exponent. The abc-free whole-gcd bound has sharp exponential shift thresholds `log 2` in general and `log 3` for positive shifts. [Global separation](proofs/factorial-untwisted-power-class-separation.md)
 
 - **Nearby actual prime-power owners cannot have both a small cofactor gap and a small squared-ratio error.** Fixed lags have pointwise exclusions for positive-to-unit shifts; simultaneous polylogarithmic and density-one bounds handle all sign pairs, growing lags, and moving shifts in the specified windows. No abc is used. [Pointwise product gaps](proofs/factorial-cross-lag-product-gaps.md) · [Moving-multiplier counts](proofs/factorial-moving-multiplier-near-squares.md)
