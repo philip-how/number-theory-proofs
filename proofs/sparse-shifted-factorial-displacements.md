@@ -49,3 +49,50 @@ These are for one fixed shift and endpoints, since \(\log|c s!-(-1)^s|=\log(s!)+
 - At \(s=t^d\), \(d\ge2\) fixed, summation of \(t^d d\log t\) gives total mass \(\sim H^{1+1/d}\log H/(d+1)\), split equally by parity of t, hence of s. At \(G(n)=C n^{d/(d+1)}\) the relative upper bad density in either parity is at most \(d C^{1+1/d}/(d+1)^2\). The same as \(d=2\) holds for the union of all proper powers, since powers of exponent at least three contribute \(O(H^{4/3}\log^2 H)\).
 
 All claims rely on restrictions on the displacement and are not a bound in the full interval. For background on the smooth-integer counts and the classical saddle point, see [Hildebrand and Tenenbaum](https://tenenb.perso.math.cnrs.fr/PPP/Psi%2B.pdf).
+
+
+## A smooth core with an unrestricted power factor
+
+The full displacement need not be smooth. Fix \(d\ge2\) and suppose an offset \(j\) admits \(j=a^d b\) with \(P^+(b)\le B_0(\log j)^A\). Equivalently its canonical \(d\)-free part has this bound on its largest prime. The power factor \(a^d\) is unrestricted. Put \(\rho=1/d\), \(\kappa=A(1-\rho)\), and \(\gamma=(1+\rho)^{-1}=d/(d+1)\).
+
+- If \(A<d/(d-1)\), both actual endpoint and midpoint contacts in this class are absent on density-one rows up to
+  \[
+    G(n)=n^\gamma\exp\!\left(-D_0\frac{(\log n)^\kappa}{\log\log n}\right),
+    \qquad
+    D_0>\frac{B_0^{1-\rho}\gamma^{1+\kappa}}{A(1-\rho)} .
+  \]
+- If \(A>d/(d-1)\), the cutoff for wholly smooth offsets in the \(A>1\) case above is unchanged, even with this unrestricted power factor.
+- At \(A=d/(d-1)\), use the first formula with \(\kappa=1\). The sufficient coefficient can be sharpened by replacing \(B_0^{1-\rho}\) there with
+  \[
+      \min_{q\ge0}\big(q+B_0^{1-\rho}e^{-Aq}\big).
+  \]
+  Here \(A(1-\rho)=1\), and the minimizer is \(\max(0,A^{-1}\log(A B_0^{1-\rho}))\).
+
+For a proof put \(H=G(X)\), \(L=\log H\), \(y=B_0L^A\), and \(Z(\sigma,y)=\prod_{p\le y}(1-p^{-\sigma})^{-1}\). At \(A<d/(d-1)\), choose the exponent \(\rho\). For each eligible smooth part \(b\) the number of possible \(a\)'s is at most \((H/b)^\rho\); summing over smooth \(b\) bounds the number of labeled offsets by \(H^\rho Z(\rho,y)\). The prime number theorem and partial summation give
+\[
+   \log Z(\rho,y)
+      = \left(\frac{B_0^{1-\rho}}{A(1-\rho)}+o(1)\right)
+          \frac{L^\kappa}{\log L}.
+\]
+The higher Euler powers contribute \(o(L^\kappa/\log L)\), by bounding the sum of \(p^{-2\rho}\) over integers. The marker weight adds the factor \(H\log(2H)\); comparing with \(X\log X\) yields the stated cutoff. For \(A>d/(d-1)\), the original optimizing \(\sigma=1-1/A+O(1/\log L)\) stays above \(\rho\). Rankin applied to \(a^d b\) then adds only the bounded factor \(\sum_{a\ge1} a^{-d\sigma}\) to the wholly smooth estimate. At equality, choose \(\sigma=\rho+q/\log L\) with \(q>0\); the sum over \(a\) is \(O_q(\log L)\), and partial summation gives the displayed coefficient. For \(q=0\) use the direct count with exponent \(\rho\). Every strict margin gives exceptional counts smaller than \(X/(\log X)^C\) for every fixed \(C\), so the conclusions also hold on a relative-density-one set of prime rows. As a simple case, for any \(A<2\), offsets whose squarefree part is \(B_0(\log j)^A\)-smooth are excluded through \(n^{2/3-o(1)}\) in both corridors.
+
+## A smooth core with an arbitrary bounded-size cofactor
+
+There is a complementary tradeoff allowing a general cofactor \(a\) instead of a power. Fix \(0\le\theta<1\) and take \(j=ab\) with \(a\le j^\theta\) and \(P^+(b)\le B_0(\log j)^A\). Write \(\alpha=1-\theta>0\). For \(A\le1\), set \(\gamma=(1+\theta)^{-1}\). For \(A>1\), set \(\gamma=A/(2A-1+\theta)\). Define
+\[
+ C_\alpha(A,B_0)=
+ \begin{cases}
+ B_0(1-A)/A,&0<A<1,\\
+ (\alpha+B_0)\log(\alpha+B_0)-\alpha\log\alpha-B_0\log B_0,&A=1,\\
+ \dfrac{\alpha}{A}\left(1+\log(A/\alpha)+\dfrac{\log B_0}{A}\right),&A>1 .
+ \end{cases}
+\]
+If \(A<1\), the exclusion range is \(G(n)=n^\gamma\exp(-D_0(\log n)^A)\) for \(D_0>C_\alpha\gamma^{1+A}\). If \(A\ge1\), it is \(n^\gamma\exp(-D_0\log n/\log\log n)\) for \(D_0>C_\alpha\gamma^2\). Both apply to integer density one and relative prime density one.
+
+Indeed the count up to \(H\) is bounded by
+\[
+ \sum_{a\le H^\theta}\Psi(H/a,y)
+ \le H^\sigma Z(\sigma,y)\sum_{a\le H^\theta}a^{-\sigma}
+ \ll H^{\theta+\alpha\sigma} Z(\sigma,y),
+\]
+uniformly when \(\sigma\) stays bounded away from \(1\), as in all choices below. For \(A<1\) set \(\sigma=L^{A-1}/\log L\). Then \(\alpha\sigma L=o(L^A)\) and \(\log Z\le \pi(y)(\log(1/\sigma)+O(1))\le (C_\alpha+o(1))L^A\), using \(1-p^{-\sigma}\gg \sigma\log 2\). At \(A=1\) take \(\sigma=k/\log L\) and minimize \(\alpha k-B_0\log(1-e^{-k})\) at \(k=\log(1+B_0/\alpha)\), with the same uniform Euler-factor estimate as above. At \(A>1\) take \(\sigma=1-1/A+q/\log L\). The coefficient from partial summation is \(\alpha q+B_0^{1/A}e^{-Aq}\), minimized at \(q=(\log(A/\alpha))/A+(\log B_0)/A^2\). Adding the \(H\) in the marker budget and substituting \(H=G(X)\) gives the claimed coefficients. These extensions still require structural labels on the displacement; they do not control unrestricted singleton squares.
