@@ -72,3 +72,32 @@ In (2), the factor \(|D(dp)^k-1|\) divides \(n!\) and has the form \(|D u^2-1|\)
                         +\tfrac12\log(|D|/|c|)+O(1).
 \]
 Compare (1); since \(\log|D|\le n^\mu=o(n)\), this gives (3). There is no conclusion for owners whose cofactor is not of form (2). The reason the construction permits much larger discriminants than a pointwise prime number theorem in the discriminant modulus is that it averages the character signs above \(Y\), while fixing those below \(Y\) in a progression of modulus \(Q^{o(1)}\).
+
+## 3. All residue classes recover the secondary term and reach \(Q=e^n\)
+
+Instead of fixing one reduced class modulo \(M\), allow every class satisfying the prescribed nonresidue conditions and the same class modulo 8. Its density \(\delta_Y\) among all residues modulo \(M\) obeys
+\[
+                  \log\delta_Y=-(\log2+o(1))\,Y/\log Y.
+\]
+Indeed each odd \(q\le Y\) contributes \((q-1)/(2q)\), with a bounded factor at 2. A globally truncated squarefree sum lets the modulus be almost as large as the discriminant interval. Use the squarefree Möbius sum only through \(k\le K\), with \((k,M)=1\). The total floor error through this bound is \(O(MK)\), and the omitted contribution is \(O(Q/K)\) even without imposing any local condition: simply sum \(\lfloor Q/k^2\rfloor\) over \(k>K\). The main-term tail costs \(O(Q\delta_Y/K)\). Thus the main term is \(Q\delta_Y\prod_{q\nmid M}(1-q^{-2})\) with error \(O(MK+Q/K)\). The same estimates apply to products of up to two additional Legendre symbols at primes \(\le n\); use modulus \(Mqr\) for the truncated count, with absolute error \(O(M n^2 K+Q/K)\) even after summing the auxiliary residue classes, and the main term again cancels for distinct primes.
+
+For fixed \(0<\mu<1\), take \(Q=\exp(n^\mu)\),
+\(Y=\lfloor(1-(\log n)^{-1/2})n^\mu\rfloor\) and \(K=\lfloor\exp(n^\mu/(3\sqrt{\log n}))\rfloor\). By the prime number theorem with its classical error, \(\log M=Y+o(n^\mu/\sqrt{\log n})\). The floor and tail errors above are negligible relative to \(Q\delta_Y\), even after polynomial factors in \(n\). So (5) still holds on all but a vanishing proportion of the selected family of each sign, now with this larger \(Y\). Moreover
+\[
+ \sum_{q\le Y}w_q=n(\log Y-\gamma)+o(n)
+               =\mu n\log n-\gamma n+o(n).
+\]
+Here \(\gamma\) is Euler's constant: \(\sum_{q\le Y}\log q/(q-1)=\log Y-\gamma+o(1)\) follows from the von Mangoldt harmonic sum and the negligible higher-power tail. Thus the upper bound for the log of either gcd in (1) sharpens to
+\[
+                 \frac{1-\mu}{2}\,n\log n
+                         +\frac{\gamma-1}{2}\,n+o(n)
+\]
+throughout that family.
+
+At the endpoint take \(Q=e^n\), choose fixed \(B>2\log2\), and use \(Y=\lfloor n-Bn/\log n\rfloor\), \(K=\lfloor\exp(Bn/(2\log n))\rfloor\). Now the two errors are bounded by \(\exp(n-(B/2+o(1))n/\log n)\), whereas \(Q\delta_Y=\exp(n-(\log2+o(1))n/\log n)\). The choice of \(B\) again makes the relative error negligible. Primes remaining above \(Y\) have valuation one in \(n!\) and total log mass \((B+o(1))n/\log n\). The same second moment and ramification estimate show that on all but a vanishing proportion of the selected family, half of this remaining mass is inert up to \(o(n/\log n)\) (the variance is \(O(n(\log n)^2)\), more than sufficient at this scale). Every prime through \(Y\) was already forced inert. Thus for any fixed \(\epsilon>0\) there are \(\exp(n-o(n))\) discriminants of **each sign**, \(|D|\le e^n\), for which every such gcd is at most
+\[
+                         \exp((\log 2+\epsilon)n/\log n).
+\]
+Choose \(B/2\) between \(\log2\) and \(\log2+\epsilon\). For fixed square depth this forces the imbalance in (2) to obey
+\(\log(r/d)\ge\tfrac12\log n!+\tfrac12\log(|D|/|c|)-(\log2+\epsilon)n/\log n+O(1)\)
+on this family. Once again it constrains the displayed cofactor shape, not general square divisors.
