@@ -33,7 +33,7 @@ If \(v=0\), then \(K N=B L^d\), yielding \(\operatorname{rad}(N)\le B|L|\ll_P B 
  \qquad
  \log\operatorname{den}(u)\le O_d(\kappa)\log R+O_P(1).
 \]
-Indeed the primes occur among those of \(B,K,L,J,G(X,J)\); the exponent of \(L J G(X,J)\) is at most \(1/d+(1/d-\epsilon)+(d-2)/d+O_d(\kappa)\). Choose \(\kappa\) first to obtain a fixed radical deficit, and then smaller to meet the denominator threshold in the [moving-denominator signed rigidity theorem](factorial-algebraic-factor-spacing.md#1-two-variants-of-signed-radical-rigidity). The only possible split has \(u=n!\), \(v=c\), so
+Indeed the primes occur among those of \(B,K,L,J,G(X,J)\); the exponent of \(L J G(X,J)\) is at most \(1/d+(1/d-\epsilon)+(d-2)/d+O_d(\kappa)\). Choose \(\kappa\) to obtain a fixed radical deficit and apply the [denominator-free signed rigidity theorem](factorial-algebraic-factor-spacing.md#1-signed-radical-rigidity-over-a-fixed-field-without-a-denominator-cap). The only possible split has \(u=n!\), \(v=c\), so
 \[
                    B L^d=K n!.                                           \tag{3}
 \]
