@@ -32,7 +32,11 @@ m\le(v-e/2)_++o(X^{1/4})
 \qquad(v=O(X^{1/4})).
 \tag{2}
 \]
-At fixed square depth there is a small exact gain: if \(h=2v\le(1/(2\log 2)-\delta)\log X\) for fixed \(\delta>0\), then \(m\le v-1\) for large \(X\). Use \(j=1\) (the spacing rule handles \(h=2\)). The bound \(M\le(1+o(1))h(s+h)^{h-1}<P^v\) follows on taking logarithms, since \(s\sim2\sqrt X\), \(P\sim X\), and \(h\log2\) stays below \(\tfrac12\log X\) by a fixed multiple of \(\log X\). This gain alone does not change the leading fixed-depth bound.
+One can remove the trim in this regime. If \(e-1\) reaches the trimmed endpoint, its bound already yields \(m=O(X^{-1/8}h+h/\log X+1)=o(X^{1/4})\). Now for every \(j\le h\), \(u=O(h/\sqrt X)\), so again \(mu=o(1)\). Hence for \(j=\min(e-1,h)\) one has the sharper packet inequality
+\[
+M\le (1+o(1))E_{h-j}\le (1+o(1))\binom{h}{h-j}(s+h)^{h-j}.
+\]
+For instance \(e=h-1\) permits at most one prime in this regime: the bound with \(j=h-2\) is \(O(h^2X)=O(X^{3/2})<P^2\). At fixed square depth there is a small exact gain: if \(h=2v\le(1/(2\log 2)-\delta)\log X\) for fixed \(\delta>0\), then \(m\le v-1\) for large \(X\). Use \(j=1\) (the spacing rule handles \(h=2\)). The bound \(M\le(1+o(1))h(s+h)^{h-1}<P^v\) follows on taking logarithms, since \(s\sim2\sqrt X\), \(P\sim X\), and \(h\log2\) stays below \(\tfrac12\log X\) by a fixed multiple of \(\log X\). This gain alone does not change the leading fixed-depth bound.
 
 ## A larger aperture at intermediate depths
 
