@@ -98,3 +98,22 @@ $
 Under that condition, if $h>g$ the reduced denominator is $d^{h-g}$, so equality to an integer is impossible. For $h<g$, the quotient has numerator $d^{g-h}$, and its denominator is a product of integers $|di-1|$ coprime to $d$. It can be integral only if all of those integers are $1$. For $d\ge3$ this forces $(h,g)=(-1,0)$, making the absolute quotient $d$. Thus the only possible equality with $h\ne g$ is $d=4$, $|c|=2$, $(h,g)=(-1,0)$, and $t$ even (the sign at this offset is $4(-1)^t$). For $h=g$, equality requires $|c|=1$ and $t+g$ odd. Again this rules out shared owners, not isolated owners.
 
 The evidence for these results is the proof above. A finite check up to $p=12{,}000$ verified 2,128 center identities, 53,072 offset transfers, and 655 actual divisibility hits across both branches, offsets from $-12$ to $12$, and shifts $\pm1,\pm2,\pm3$.
+
+## Exact square divisibility in three zero-marker slices
+
+Keep $p=3m+1$ prime, $L$ as above, and let $W=( (p-1)!+1)/p$ and $H_m=\sum_{j=1}^m 1/j\bmod p$. Assume the remaining tame condition $L=1$ and $m!\equiv1\pmod p$. Put $\lambda=W-H_m\bmod p$. Then the following are exact:
+$$
+ \begin{array}{c|c}
+ \text{integer divisible by }p^2 & \text{condition modulo }p\\
+ m!-1 & \lambda=1\\
+ (m-1)!+3 & \lambda=4\\
+ (2m)!+1 & 2\lambda+1=0.
+ \end{array}
+$$
+In particular for $p>9$ at most one of these three square hits can occur at the same prime.
+
+For the proof, the Evans–Yeung lift (Theorem 5 of [Cosgrave and Dilcher](https://johnbcosgrave.com/media/files/gauss-jacobi-mod-p3-aa-accepted.pdf)) is
+$$
+ \binom{2m}{m}\equiv-L+p/L\pmod{p^2}.
+$$
+Reflection of the last $2m$ factors of $(p-1)!$ gives $m!(2m)!\equiv-1+p(W-H_{2m})\equiv-1+p\lambda\bmod p^2$. Thus when $L=1$ we have $(m!)^3\equiv1+p(1-\lambda)$. Since $m!\equiv1\pmod p$, this is equivalent to $m!\equiv1+p(1-\lambda)/3\bmod p^2$. For $(m-1)!+3$ use $-3m=1-p$; for $(2m)!+1$ divide the reflected product by this lift of $m!$. These are equivalences in the displayed slices, not a distribution estimate on $\lambda$. As a finite check, the reflected product and the Evans–Yeung expression agreed for all 330 qualifying primes $7\le p<5000$, and the three tests agreed with direct factorials on the tame slice.
