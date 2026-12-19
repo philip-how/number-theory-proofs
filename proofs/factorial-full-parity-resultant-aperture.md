@@ -2,6 +2,9 @@
 
 *AI-assisted partial proof, 19 December 2026. This excludes a band of possible prime-power divisors. It does not exclude an isolated square divisor elsewhere.*
 
+A [logarithmic endpoint average](factorial-logarithmic-resultant-averaging.md) sharpens the numerical constants below, allowing the full-parity square-depth cutoff coefficient to approach (0.8552848517ldots) under the same baseline conventions.
+
+
 The [prime-power resultant argument](factorial-prime-power-resultant-aperture.md) becomes stronger when the two parities are counted jointly. This is useful for a fixed shift \(c\) with \(|c|\ge2\), or for the alternating shift \(c(-1)^n\) with \(c=-1\), which tests \(n!+1\) on odd rows and \(n!-1\) on even rows. The only remaining cases requiring a corrected baseline are identified below.
 
 Let \(f(n)=c\) or \(f(n)=c(-1)^n\), for a fixed nonzero integer \(c\). Let
@@ -67,3 +70,5 @@ For the constant shift \(c=1\) or \(c=-1\), the zero bucket is \(s=0\) or \(s=1\
  \overline\Theta(x)=x^{-1/2}\int_x^{x+\sqrt x}\Theta(u)\,du.
 \]
 Use the exact equation \(2F(G_0(x))=x(\log x-1)-\overline\Theta(x)\) instead. This upper-smooths the actual charge in the zero buckets. The monotonicity and bounds \(\overline\Theta(x)=O(x)\), \(\overline\Theta'(x)=O(1)\) follow from the prime number theorem and Brun–Titchmarsh on intervals of length \(\sqrt x\), as in the [original zero-marker proof](factorial-endpoint-averaged-prime-aperture.md#including-a-parity-with-a-zero-wilson-marker). In particular \(G_0'(x)\sim x^{-1/2}\) almost everywhere, uniformly in the test depth. The aperture, resultant, and incidence estimates all concern large \(s\) and are unchanged; the corrected full budget controls the additional zero-marker charges. No estimate for the number of Wilson primes is presumed.
+
+Alternatively, keep the uncorrected \(G_*\), and count only nonzero-bucket witnesses in the theorem. Passing back to all witnesses then loses at most the number of rows with a zero-bucket witness, each counted at most once as a row. At fixed square depth and constant shift, these exceptional rows are \(n=p-1\) with \(W_p\equiv0\bmod p\) for \(c=1\), or \(n=p-2\) with \(W_p\equiv1\bmod p\) for \(c=-1\), where \(W_p=((p-1)!+1)/p\). The second equivalence follows by multiplying \((p-2)!\equiv1\bmod p^2\) by \(p-1\), a unit. Thus the uncorrected clean-row bound holds with the respective exceptional count subtracted; no sparsity hypothesis on these primes is needed for that inequality.
