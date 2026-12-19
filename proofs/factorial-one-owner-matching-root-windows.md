@@ -156,3 +156,31 @@ If \(U\) has reduced denominator \(v\), the monic integer polynomial \(D_5(U)\) 
 Consider the fixed polynomial \(D_5(U)+4m/d\). Its nonconstant turning values are \(\pm2\), each reached twice, as follows also from \(D_5(\lambda+\lambda^{-1})=\lambda^5+\lambda^{-5}\). Since \(c,c'\ne0\), the target \(-4m/d\) is not \(\pm2\), and the polynomial is separable with discriminant squareclass 5. It has at most one rational root: if distinct rationals \(U,V\) have equal \(D_5\)-value, write \(U=\lambda+\lambda^{-1}\) and \(V=\mu+\mu^{-1}\). The identity implies that \(\mu/\lambda\) or \(\mu\lambda\) is a nontrivial fifth root of unity. But \(\lambda,\mu\) each have degree at most two over \(\mathbb Q\); their compositum cannot contain the cyclic quartic field of fifth roots of unity, since its Galois group has exponent at most two.
 
 The [fixed-quintic argument at higher depth](factorial-higher-depth-little-omega-spacing.md#the-bounded-gap-quintic-at-depth-three) uses exactly these properties to contradict a factorial equation. An irreducible quintic has a 5-cycle; a factorization of degrees 2 and 3 has disjoint splitting fields because the discriminant squareclass is not one. In those cases a fixed simultaneous derangement prime forbids the equation. In cases with one linear factor and a quartic or two quadratics, at least a quarter of the primes avoid every root on the other factors, forcing more factorial valuation mass into the linear factor than its log size \((1/5+o(1))\log F\). The finitely many allowed denominators of \(U\) are omitted in these prime tests. All cases are impossible, proving the claimed upper-range separation.
+
+### Farther up the square-owner range
+
+For every fixed \(H>0\), there is a constant \(P_H\) such that, if \(p\ge P_H F^{2/5}\), the same argument rules out the larger gap bound
+\[
+                              h\le H L^{6/5}.
+\]
+Thus \(h/L^{6/5}\) grows without bound along any sequence of owners with \(p/F^{2/5}\to\infty\). We give the further argument because it uses a distinct fixed equation at degree seven.
+
+The preceding estimates now give a finite menu for \(K\), rather than immediately \(K=0\); the \(K=0\) branch was already settled. For any fixed nonzero \(K\) on a subsequence, \(b/h=o(1)\), hence \(D^2\asymp h\) by the ratio identity. The bound on \(D\) then forces \(h\asymp L^{6/5}\). Write
+\[
+             h=\alpha D^2+\beta,\qquad
+             \alpha=16d^2/K,\qquad \beta=64d^3b/K.
+\]
+The equation \(DZ=b h^2+4d\), after clearing a bounded denominator and reducing modulo \(D\), makes \(D\) divide the resulting integer multiple of \(b\beta^2+4d\). Its absolute value is \(O_{H,c,c'}(b^3+1)\), while
+\[
+                (b^3+1)/|D|\ \ll_{H,c,c'} F^2/p^5+o(1)
+\]
+by \(b\asymp Fh/p^3\) and \(h\asymp L^{6/5}\). Choosing \(P_H\) large forces \(b\beta^2+4d=0\). In particular \(b\) lies in a fixed finite menu.
+
+On each such branch put \(W^2=-4db\), taking \(W>0\). The equality just obtained implies \(d<0,\ \beta=-\alpha W^2,\ b\alpha W=1\) (and \(W\) is rational), since \(\alpha>0\) for large \(D\). Define \(U=D/W\), \(G=U^3-2U\), and \(V=U^2-1\). The difference equation gives \(h=(W/b)V\) and \(Z=(W/b)G\). Substitute in the average equation:
+\[
+     F+m=-\frac d4 D_7(U),\qquad
+     D_7(U)=U^7-7U^5+14U^3-7U,
+\]
+using \(G(G^2-3V^2)+U(G^2+V^2)=V D_7(U)\). Here \(U\) ranges in a rational lattice of fixed denominator; one also gets bounded denominators directly from the monic equation.
+
+For clarity, a single Galois argument applies to this Dickson polynomial and to \(D_5\) above. Let \(k=5\) or \(7\), and write \(D_k(\lambda+\lambda^{-1})=\lambda^k+\lambda^{-k}\). For fixed target \(A=-4m/d\ne\pm2\), the distinct roots of \(D_k(U)=A\) are \(\lambda\zeta^i+\lambda^{-1}\zeta^{-i}\), \(i\in\mathbb F_k\), where \(\zeta\) is a primitive \(k\)-th root of unity and \(\lambda^k+\lambda^{-k}=A\). An automorphism sends \(\zeta\) to \(\zeta^j\) and \(\lambda\) to \(\lambda^{\pm1}\zeta^a\); thus the action on the \(k\) roots is an affine group on \(\mathbb F_k\). If it contains a nontrivial translation, a derangement prime forbids the factorial congruence. Otherwise it embeds in the multiplicative group and has a common fixed point, by averaging any orbit (its order is coprime to \(k\)). Every nonidentity element fixes only that point. The group is not trivial: two distinct rational roots would put a primitive \(k\)-th root of unity in a compositum of two fields of degree at most two, impossible for \(k=5,7\). Thus at least half of the primes, by Chebotarev, have a unique possible root on the linear factor. Its factorial valuation mass is at least \((1/2+o(1))\log F\), whereas the linear factor's logarithmic size is \((1/k+o(1))\log F\). This contradiction rules out the degree-seven equation and proves the stated stronger upper-range bound.
