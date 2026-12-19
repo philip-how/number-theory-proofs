@@ -123,3 +123,28 @@ For \(t=(k+1)/d\) the exact tail after residue \(k\) is
               =\frac1d\left(t^{-1}-\zeta(2)t+O(t^2)\right).
 \]
 At the transition this differs from \((\log d)/d\) by at most one residue weight, \(O(k^{-2})\). Solving gives \(t=(\log d)^{-1}\big(1-\zeta(2)(\log d)^{-2}+O((\log d)^{-3})\big)\); the rounding error is smaller than the stated remainder. In the positive mass, the contribution from \(k\) or fewer residues in the first period is \(H_{k+1}-1\). The later periods contribute \(\zeta(2)k^2/(2d^2)+O(k^3/d^3+k/d^2)\), by expanding each denominator around its multiple of \(d\). The boundary fraction contributes \(O(1/k)\). Adding these terms proves the expansion. This asymptotic concerns the fixed-degree constants as \(d\to\infty\); it is not a uniform height theorem in moving degree.
+
+### Finite-height formula when the divisor is \(p^2\)
+
+For fixed \(d\) and any actual prime-square divisor \(p^2\mid n!+c\) with \(p>n\) and \(\log p=o(\log(n!))\), let \(a_0\) be the \(d\)-free part of \(n!\), \(B=(n!/a_0)^{1/d}\), and let \(r_*\in[-1/2,1/2]\) be the centered residue of \(B/p^2\) modulo one. For exact integer-polynomial fitting, the minimum coefficient height for sufficiently large \(n\) is
+\[
+ a_0p^{2d-2}\max_{1\le j\le d}\binom dj |r_*|^{d-j}.
+ \tag{7}
+\]
+For approximate integer fitting at tolerance \(q^\tau\), \(\tau=1-1/d-\epsilon\), the minimum height is within a factor depending only on \(d\) of \(a_0p^{d-2}\) if \(\tau\ge1/d\), and of \(a_0p^{2d-2}\) otherwise. The first range is empty for \(d=2\). The hypothesis \(\log p=o(\log(n!))\) on an actual square divisor follows from (5).
+
+The explicit upper construction with \(M=p^2\) has logarithmic height \(O_d(n+\log p)=o(\log(n!))\). Thus the Ridout zero-shift argument applies to all candidates that could minimize the height, since the height, the radical of the normalized factorial, and the \(d\)-free part of the right side all have subfactorial log height. It gives (6) and its exact or approximate polynomial classification. Put \(t=y+r\), where \(r=b_F/(d a_F)\), and write \(v_p(t)=-k\). Then \(v_p(a_F)=dk-2\). If \(F\) is integral, \(k\ge1\) and \(v_p(r)=-k\) because \(y\) is integral. If the linear coefficient is forced to be \(d a_F r^{d-1}\) (exact fitting or \(\tau<1/d\)), its valuation is \(k-2\), since \(p>d\). Hence \(k\ge2\) and \(a_F\ge a_0p^{2d-2}\); for \(\tau\ge1/d\) the leading bound alone gives \(a_F\ge a_0p^{d-2}\).
+
+For exact fitting, choosing \(a_*=a_0p^{2d-2}\) and \(r=r_*\) gives the integral polynomial \(a_*(T+r_*)^d+c/p^2\). Its constant coefficient is smaller than \(a_*\) in absolute value, and its height is at most \(a_*(3/2)^d+|c|/p^2<2^d a_*\) for large \(n\). Any strictly larger admissible integer leading coefficient is at least \(2^d a_*\), because its ratio to \(a_*\) is a positive integral \(d\)-th power. For leading coefficient \(a_*\), the translation is \(\pm B/p^2\) minus an integer (only the positive choice is needed), so the centered residue minimizes all nonconstant absolute coefficients. This proves (7). For \(\tau\ge1/d\), use \(a=a_0p^{d-2}\), split \(B/p=y+r\) with \(|r|\le1/2\), and keep the degree-\(j\) coefficients of \(a(T+r)^d+c/p^2\) for \(j\ge2\); they are integers. Round the linear and constant coefficients to the nearest integers. Their error at \(y\) is at most \((|y|+1)/2<q^{1/d}\) eventually, so this attains the smaller leading bound at the boundary as well.
+
+There is also a finite minimax formula for rational coefficient height, up to a factor depending on \(d,c\). For each factorial prime \(\ell\le n\) take \(e_\ell=r_\ell\) or \(r_\ell-d\) where \(r_\ell=v_\ell(n!)\bmod d\), with zero for residue zero, and put
+\[
+ U_0=\prod_{\ell\le n}\ell^{\max(e_\ell,0)},\qquad
+ D_0=\prod_{\ell\le n}\ell^{\max(-e_\ell,0)}.
+\]
+Let \(j_*=\max(1,\lfloor d\tau\rfloor+1)\) for approximate fitting and \(j_*=1\) for exact fitting. For \(k=0,1,2\) define
+\[
+ J_p=\max(0,\,2-kj_*),\qquad
+ \mathcal H=\max\{D_0p^{J_p},\,U_0p^{dk-2+J_p}\}.
+\]
+The optimal height is comparable to the minimum of \(\mathcal H\) over the choices. Indeed, for \(k\ge1\) the forced nonconstant coefficients of degrees \(j\ge j_*\) have \(p\)-valuation \(kj-2\), and for \(k=0\) the leading coefficient already has denominator divisible by \(p^2\). The lower bound follows by reduced valuations; \(k<0\) only increases the denominator cost over \(k=0\), and \(k>2\) only increases the numerator cost over \(k=2\). Nonminimal exponents at other primes cannot lower either cost. For attainment take \(a=(U_0/D_0)p^{dk-2}\), write the positive rational root \(t=(n!/(ap^2))^{1/d}=B'/p^k\) with \(B'\) integral, and center \(r=t-y\) as before. The forced coefficients of \(a(T+r)^d+c/p^2\) have common denominator dividing \(J=D_0p^{J_p}\). At exact fitting the constant coefficient has denominator dividing \(J\) as well, because \(F(y)=q\) is integral. At positive tolerance, round omitted coefficients to the nearest multiples of \(1/J\); when \(0\le\tau\) the omitted error is at most \((1+o(1))|y|^{j_*-1}/(2J)<q^\tau\), since \(j_*-1\le d\tau\) and \(J^{-1}\le a^\tau\). For \(\tau<0\) use exact fitting. The coefficient height is \(O_{d,c}(\max(J,Ja))=O_{d,c}(\mathcal H)\).
