@@ -48,3 +48,22 @@ If that value occurs on different rows, the corresponding factorials have ratio 
 ## Consequence for square owners
 
 Fix \(c\ne0\), \(B>0\) and odd prime \(\ell\). Outside \(O_{B,c,\ell}(\log X)\) rows up to \(X\), no actual prime-square divisor \(n<p\le n^B\) of \(n!+c\) has cofactor of the form \(aY^\ell+b\), where \(1\le a\le n^B\), \(|b|\le n^B\), and \(Y\) is integral. Indeed, put \(m=ap^2\) and multiply \(mY^\ell=n!+c-p^2 b\) by \(m^{\ell-1}\). The theorem applies to \(Z=mY\), \(U=m^{\ell-1}\), \(V=m^{\ell-1}(c-p^2 b)\), of polynomial height. For large \(n\), \(c-p^2 b\ne0\) since \(p^2>|c|\). The finite initial rows only change the implied constant. This excludes every polynomially bounded offset and scale simultaneously for this shape, not arbitrary cofactors.
+
+## Beyond polynomial height
+
+A variable smooth-support parameter proves a power-saving count even for some superpolynomial heights. Fix \(c_0>0\), put \(L=\log X\) and \(H=c_0 L^2/\log L\). With \(U,|V|\le \exp(H)\), the number of eligible indices in the dyad is at most
+\[
+ X^{\,2(\ell-1)c_0+o(1)}.
+\]
+In particular it is \(o(X)\) if \(c_0<1/(2(\ell-1))\).
+
+Use \(y=X/(\log X)^4\). The local power proof still holds as the minimum factorial depth for \(q\le y\) exceeds the loss from \(V\) by a quantity tending to infinity. There is no conductor at primes over \(\ell\). At primes dividing \(D\), the Kummer extension is tame, so the finite conductor divides \({\rm rad}(D)\mathcal O_K\). Away from these primes and \(\ell\) the equation for a root has unit discriminant. Hence \(Q\le\exp(dH)\).
+
+To produce enough test generators at this larger conductor scale, put \(\delta=(\log L)^{-1/2}\). Take all integral bins \((e^{j-1},e^j]\) with \((1-\delta)\log y\le j-1<j\le\log y\), numbering \(R\asymp\delta L\). The prime ideal theorem in the principal class, for the fixed field \(K\), supplies at least \(c_K e^j/\log y\) principal prime ideals in each bin for some \(c_K>0\) and sufficiently large \(X\). This count follows from the fixed-ratio prime ideal theorem for the identity class, or from Chebotarev in the fixed Hilbert class field. Write \(j_0\) for the smallest bin label and take \(k=\lceil(2dH+1)/j_0\rceil\). Then \(k=(2dc_0+o(1))L/\log L=o(R)\). Among the \(k\)-subsets of bins, at least \(\binom Rk/(kR+1)\) have the same sum \(S\) of labels. Choose a prime in each of the selected bins and multiply. Unique ideal factorization keeps all products distinct, including those from different bin subsets. They are principal, supported on prime norms \(\le y\), and have norm at most \(e^S\). Since \(S\ge kj_0>2dH\), their balanced generators lie in a box whose \(d\)-dimensional volume dominates \(Q^2\) up to a fixed factor. The number of generators is at least
+\[
+ e^S\,\frac{(c_K R/(k\log y))^k}{kR+1}.
+\]
+The same sieve and lift bound now give at most
+\(\exp(k(\log k+\log(1/\delta)+O_K(1))+O(\log(kR)))=X^{2dc_0+o(1)}\) classes. The unique-root prime-mass argument is unchanged except that denominator and archimedean height losses are \(O_\ell(H)=o(X\log X)\); the multiplicity of one rational value is \(O_\ell(1+H/\log X)=X^{o(1)}\). This proves the dyadic count.
+
+For example, fix \(c\ne0\). For any fixed \(b_0<1/(6\ell(\ell-1))\) with \(b_0>0\), on a density-one set of factorial rows there is no actual square owner with cofactor \(aY^\ell+b\), where \(p>n\), \(a\ge1\), and \(\max(p,a,|b|)\le\exp(b_0(\log n)^2/\log\log n)\). The substitution above gives at most \((3\ell b_0+o(1))(\log n)^2/\log\log n\) log height. This still does not cover unconstrained cofactors.
