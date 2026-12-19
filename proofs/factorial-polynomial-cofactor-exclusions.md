@@ -54,3 +54,72 @@ There are no such polynomial profiles. Indeed, write \(V=\log(n!)\) and \(\mu=\l
        + O_K\!\left(\frac{n+d\log n}{V}\right).
 \]
 The coefficient and evaluation bounds in the reduction are uniform here: \(\log C,\log(2+\lVert R\rVert_1)=O_K(d\log n)\), and \(\log |u|=(\log q)/d+O_K(\log n+\log d)\), since \(y\) eventually exceeds every fixed power of \(n\). The maximum is at most \(1-30/L\) for sufficiently large \(L\). Use the checked statement at \(t=\lfloor L/24\rfloor\), so its exponent increase is at most \(24/L\) and \(\log K_{1/(t+1)}=(\log2)2^{2^{12t+90}}\le\sqrt n\) eventually. There remains a margin of at least \(V/(2L)\), larger than the coefficient, radical and constant terms. As before, \(s=0\) is ruled out by any prime in \((n/2,n]\) not dividing \(C\). This is still a restriction on specified approximate polynomial profiles, not a bound for arbitrary cofactors.
+
+## No upper bound on the prime in the uniform small-height theorem
+
+For an actual square divisor, the checked abc inequality bounds \(p\) independently of the polynomial profile. In fact, for every fixed \(\sigma>12\) and all sufficiently large \(n\),
+\[
+ \frac{\log p}{\log(n!)}\le \frac{\sigma+o(1)}{\log_2\log_2 n}.
+ \tag{5}
+\]
+Apply abc to \(n!+c\), after dividing out the bounded gcd with \(c\) and putting the positive terms in additive order. The radical of the shifted term is at most \(|n!+c|/p\), the radical of \(n!\) has log \(O(n)\), and the fixed shift has bounded radical. Use \(t=\lfloor L/\sigma\rfloor\), \(L=\log_2\log_2 n\). Then \(\eta=1/(t+1)\le\sigma/L\) and \(\log K_\eta\le \sqrt n\) eventually, which gives (5).
+
+Consequently, for any fixed \(A_0>24\), the shrinking-margin exclusion above actually holds with **no upper bound on \(p>n\)** in the range
+\[
+ 2\le d\le L/A_0,\qquad |q-F(y)|\le q^{1-1/d-A_0/L}.
+\]
+Choose \(12<\sigma<A_0/2\) and use (5). In each of the two terms in the previous logarithmic radical maximum the saving from 1 is at least \((A_0-\sigma-o(1))/L\), since \((1-2\mu)/d-\mu\ge(A_0-\sigma-o(1))/L\) and \(A_0/L-(1+2A_0/L)\mu\) satisfies the same bound. The abc exponent costs at most \(\sigma/L\). The remaining margin dominates all coefficient and explicit-constant terms as before.
+
+## Sharp exponential height at fixed degree
+
+The first unavoidable polynomial representations occur on a different scale. Fix \(d\ge2\), nonzero integer \(c\), and \(\epsilon>0\). Allow a positive divisor \(M\mid n!+c\) with \(\log M=o(n)\), and set \(q=(n!+c)/M\). In particular one may take \(M=p^2\) for any actual square divisor with \(p\) polynomial in \(n\). The height of a rational polynomial is the maximum of the common positive denominator and the absolute numerators, using the least common denominator.
+
+Define
+\[
+ w_r=\sum_{\substack{k\ge 1\\ k\equiv r\bmod d}}\frac1{k(k+1)}
+ \quad(1\le r<d),\qquad
+ \lambda_d=\min_{0\le x_r\le1}
+  \max\left\{\sum_{r=1}^{d-1}rw_rx_r,\ \sum_{r=1}^{d-1}(d-r)w_r(1-x_r)\right\}.
+\]
+If \(F\) has degree \(d\), height \(\exp(O(n))\), and \(y\) is an integer satisfying \(|q-F(y)|\le q^{1-1/d-\epsilon}\), its height is at least \(\exp((\lambda_d+o(1))n)\). For an integer polynomial the lower bound is \(\exp((\log d+o(1))n)\). Both thresholds are attained up to \(\exp(o(n))\) for exact equality \(q=F(y)\), for every such actual \(M\). For example \(\lambda_2=(\log2)/2\), while the integer quadratic threshold has constant \(\log2\). These are statements about height, not existence of prime-square divisors.
+
+To prove this, use the same transformation with \(M\) in place of \(p^2\). At fixed degree coefficient heights \(\exp(O(n))\) still give \(\log C=O(n)\), \(\log\operatorname{rad}(Cn!)=O(n)\), and the power-free part of \(M u^d\) has log \(o(n)\). The assumed approximation and the degree-\((d-2)\) remainder give \(|s|\le (Cn!)^{1-1/d-\delta}\) for some fixed \(\delta>0\). For \(s\ne0\) the Ridout argument still applies: its denominator has log \(\gg n\log n\), its algebraic and finite-prime inputs have log \(O(n)\), and a fixed \(t\) suffices. Thus now \(s=0\), which gives, with \(a_F,b_F\) the first two coefficients,
+\[
+ \frac{n!}{M}=a_F\left(y+\frac{b_F}{d a_F}\right)^d.
+ \tag{6}
+\]
+The sign change \(y\mapsto-y\) from the earlier proof does not affect height. For exact \(q=F(y)\), more is true:
+\[
+ F(T)=a_F\left(T+\frac{b_F}{d a_F}\right)^d+\frac cM.
+\]
+After subtracting the right side, the difference has height \(\exp(O(n))\) and vanishes at \(y=\exp(\Theta(n\log n))\) in absolute value. A nonzero polynomial of such height cannot have so large a root, by the elementary coefficient root bound after clearing denominators. For an approximate fit, the same subtraction has degree at most \(\lfloor d-1-d\epsilon\rfloor\), or is identically zero, since a nonzero degree-\(j\) polynomial of such height has absolute value \(q^{j/d+o(1)}\) at \(y\).
+
+By (6), at every prime \(\ell\) the exponent of the leading coefficient is congruent to \(v_\ell(n!)-v_\ell(M)\bmod d\). The primes dividing \(M\) have total logarithmic mass \(o(n)\), so they do not affect the following leading constants. By the prime number theorem,
+\[
+ \sum_{\substack{\ell\le n\text{ prime}\\v_\ell(n!)\equiv r\bmod d}}\log \ell
+ =n w_r+o(n).
+\]
+Indeed, for fixed \(K\), primes \(\ell>n/K\) have \(v_\ell(n!)=\lfloor n/\ell\rfloor\) for large \(n\); sum the masses in intervals \(n/(k+1)<\ell\le n/k\), and then let \(K\to\infty\) to discard \(O(n/K)\) logarithmic mass. The least positive and least absolute negative exponents in residue \(r\ne0\) are \(r\) and \(r-d\). The leading coefficient alone therefore imposes the displayed rational optimization, with \(x_r\) the log-mass fraction assigned a positive exponent. For integer coefficients only the nonnegative choice is available, giving
+\[
+ \sum_{r=1}^{d-1}rw_r
+ =\sum_{k\ge1}\frac{k\bmod d}{k(k+1)}
+ =\log d.
+\]
+The last equality follows by partial summation: the sum through \(N\) equals \(H_N-H_{\lfloor N/d\rfloor}-(N\bmod d)/(N+1)\), where \(H_N\) is the \(N\)-th harmonic number.
+
+For rational attainment, assign exponents \(r\) or \(r-d\) in the optimal proportions, up to an \(O(\log n)\) cutoff error per residue class. Let \(a\) be their product over primes \(\ell\le n\), with exponent zero for residue zero. Then \(B=(n!/a)^{1/d}\) is an integer and \(F(T)=(aT^d+c)/M\) satisfies \(F(B)=q\). Its common height has log \(\lambda_d n+o(n)\), the factor \(M\) costing at most \(o(n)\). For integer attainment, let \(a_0=\prod_{\ell\le n}\ell^{v_\ell(n!)\bmod d}\) and \(B=(n!/a_0)^{1/d}\), and put \(b_0=B\bmod M,\ y=(B-b_0)/M\). The polynomial
+\[
+ F(T)=a_0M^{d-1}(T+b_0/M)^d+c/M
+\]
+has integral nonconstant coefficients by expansion and integral constant \((a_0b_0^d+c)/M\) by actual divisibility. It satisfies \(F(y)=q\) and has height \(\exp((\log d+o(1))n)\).
+
+In the rational optimization the two linear sums balance at the minimum. The first is minimized on this balance plane by assigning positive exponents to the lowest residues first, with at most one fractional residue: the negative log-mass weight must be \((\log d)/d\). This also gives
+\[
+ \lambda_d=\log d-\log\log d+\gamma-1-\frac{\zeta(2)}{2(\log d)^2}+O((\log d)^{-3})\qquad(d\to\infty).
+\]
+For \(t=(k+1)/d\) the exact tail after residue \(k\) is
+\[
+ \sum_{r>k}w_r=\frac1d\sum_{j\ge0}\left(\frac1{j+t}-\frac1{j+1}\right)
+              =\frac1d\left(t^{-1}-\zeta(2)t+O(t^2)\right).
+\]
+At the transition this differs from \((\log d)/d\) by at most one residue weight, \(O(k^{-2})\). Solving gives \(t=(\log d)^{-1}\big(1-\zeta(2)(\log d)^{-2}+O((\log d)^{-3})\big)\); the rounding error is smaller than the stated remainder. In the positive mass, the contribution from \(k\) or fewer residues in the first period is \(H_{k+1}-1\). The later periods contribute \(\zeta(2)k^2/(2d^2)+O(k^3/d^3+k/d^2)\), by expanding each denominator around its multiple of \(d\). The boundary fraction contributes \(O(1/k)\). Adding these terms proves the expansion. This asymptotic concerns the fixed-degree constants as \(d\to\infty\); it is not a uniform height theorem in moving degree.
