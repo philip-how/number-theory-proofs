@@ -141,3 +141,40 @@ p=\frac{A_0E_2}{k}-\frac BA x+u k+\frac{w k^2}{x}
 with \(u\) rational and \(w=\big(-2B^3+3ABC-A^2D\big)/(A_0^2 A^5)\ne0\). The nonvanishing follows from the centered coefficient computation in the quadratic branch, which gives \((-2B^3+3ABC-A^2D)/A^2=-A(h-2)(2h-1)(h+1)/270\). The constant correction from \(B_0\) costs at most \(O(k^{j-1}/x^{2j})\), within the error.
 
 The candidate retaining the first three terms has denominator \(O_{h,c_0,c_1}(k)\), while its error is \(O_{h,c_0,c_1}((1+k^2)/x)\). Their product is less than one for sufficiently large \(C_{h,c_0,c_1}\), forcing equality. If \(k\) is bounded along a sequence, that sequence is already excluded by the quadratic cone. If \(k\to\infty\), the nonzero term \(w k^2/x\) dominates the remaining error because \(k=O(x^{1/3})\). Thus equality is impossible also in the lower cone.
+
+
+## Square depth at gap four in thin quadratic bands
+
+Fix a positive rational \(K\) and fixed nonzero shifts with ratio as in the mixed-shift criterion. Put
+\[
+t=2s+5,\qquad y=(t^2-5)/4=s^2+5s+5 .
+\]
+For sufficiently large \(s\), there is no common square owner at gap four in
+\[
+|y-Kp|\le \epsilon_{K,A_0,B_0}s^{4/3}
+\tag{3}
+\]
+for a sufficiently small fixed \(\epsilon_{K,A_0,B_0}>0\), except possibly the opposite-shift case \(B_0=-A_0\) at the exact equality \(y=Kp\). For \(K=4\) even that exception is impossible because \(y\) is odd. This is a thin-band result; it does not cover all \(p\asymp s^2\).
+
+For the proof write \(A=A_0,\ B=B_0,\ R=y-Kp\). The identity for the transfer polynomial is
+\[
+H(p)=A\big((y-tp+p^2)^2-1\big)-B .
+\]
+Thus \(p^2\mid H(p)\) implies the two quantities
+\[
+a=\frac{A R^2-A-B}{p},\qquad
+b=\frac{a+2A R(K-t)}{p}
+\]
+belong to a fixed rational lattice: if \(K=u/v\) in lowest terms, both denominators divide \(v^2\) for \(p\nmid v\). This follows by clearing \(v^2\) in the congruence. Put \(T=2AK\) and \(\rho=K+b/T\). From the definitions,
+\[
+R(-Tt+T\rho)=\frac b4(t^2-5)-Ka .
+\tag{4}
+\]
+In (3), \(p\asymp s^2\), \(|b|\ll 1+|R|/s\) and \(a=O(1+R^2/s^2)\). Polynomial division in (4) gives
+\[
+R=-\frac{b}{4T}(t+\rho)
+   +O_{K,A,B}\!\left(\frac{1+|a|+|b|^3}{s}\right).
+\]
+The displayed main term and \(R\) have denominators bounded solely in terms of \(K,A,B\), since \(a,b\) are on fixed grids. By (3) the error is less than their lattice spacing when \(\epsilon_{K,A,B}\) is sufficiently small and \(s\) large. Thus equality with the affine expression holds. The exact remainder in (4) then says \(Ka=b(\rho^2-5)/4\). Moreover \(|R|=O(|b|s)\), so \(a=O(1+b^2)\). Since \(\rho=K+b/T\), the last exact identity forces \(b\) bounded, and therefore also \(a\) bounded.
+
+If there were arbitrarily large such \(s\), pass to fixed \(a,b\). Write \(R=u(t+\rho)\), \(u=-b/(4T)\). Inserting this into \(A R^2-A-B=a(y-R)/K\) gives a polynomial identity in \(t\). If \(u=0\), then \(b=a=R=0\) and \(B=-A\), the stated exception. Otherwise the leading and linear terms give \(a=4AKu^2\) and \(\rho=-2u\). Together with \(\rho=K-4u\) this gives \(u=K/2,\rho=-K\), so \(a=AK^3\) and \(b=-4AK^2\). The remainder condition \(Ka=b(\rho^2-5)/4\) then gives \(K^2=5/2\), impossible for rational \(K\).
