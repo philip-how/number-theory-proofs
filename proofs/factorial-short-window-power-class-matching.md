@@ -1,0 +1,60 @@
+# Power classes and distinct primes in short shifted-factorial windows
+
+All results here use actual shifted factorials. The primes in the matchings have valuation nonzero modulo a specified prime \(\ell\), not necessarily valuation one. They do not settle fixed-shift squarefreeness. This is a direct Taylor-truncation alternative to the abc and Ridout methods in the [actual valuation basis note](factorial-actual-valuation-bases.md); it makes different assertions and uses neither of those inputs.
+
+## 1. Fixed shifts: a valuation rank bound
+
+Fix a prime \(\ell\), a positive integer \(k\), nonzero fixed integers \(c_1,\ldots,c_k\) with distinct absolute values, and \(0<\varepsilon<1\). Let \(X,H\) be integers with \(1\le H\le(1-\varepsilon)\sqrt{2X/k}\), and take \(Z\ge X+H\). Put
+\[
+T=\#\{X<j\le X+H:P^+(j)>H\}.
+\]
+For all sufficiently large \(X\), among the \(kH\) pairs \((n,i)\) with \(X<n\le X+H\), all but at most
+\[
+T+\pi(H)+\pi(Z)-\pi(X)+O_{\boldsymbol c}(1)
+\tag{1}
+\]
+can be assigned distinct primes \(p>Z\) with \(v_p(n!+c_i)\not\equiv0\bmod\ell\).
+
+For example, for one fixed shift, if \(H=\lfloor X^\theta\rfloor\), \(0<\theta\le1/2\), then almost every start admits such a matching of \((\rho(1/\theta)-o(1))H\) rows at \(Z=X+H\). At \(\theta=1/2\) choose any fixed \(\varepsilon<1-1/\sqrt2\); the coefficient \(\rho(2)\) is \(1-\log2\). This uses [Matomäki–Radziwiłł, Corollary 6](https://annals.math.princeton.edu/wp-content/uploads/annals-v183-n3-p06-p.pdf), as in the [ordinary prime matching note](factorial-short-interval-prime-matchings.md#two-consequences-for-a-fixed-menu); the primes in the short threshold window cost \(o(H)\) on almost all starts by double counting, without a pointwise short-interval prime number theorem.
+
+### Simultaneous power exclusion
+
+Set \(Q_{ni}=(n!+c_i)/|c_i|\), \(F_{ni}=n!/|c_i|\). The former is an integer whose prime divisors all exceed \(n\) once the fixed menu is cleared. We show there is no nonzero vector of exponents in \(\mathbb F_\ell\) on the pairs for which both \(\prod Q_{ni}^{e_{ni}}\) and \(\prod F_{ni}^{e_{ni}}\) are \(\ell\)-th powers. If there is a relation, multiply its exponent vector by a nonzero scalar and use representatives \(e_{ni}\in\{0,\ldots,\ell-1\}\) with sum \(A\le\ell s/2\), where \(s\) is the number of nonzero entries. Indeed, the representatives of each nonzero entry average \(\ell/2\) over the scalars.
+
+Both products are integer powers, so
+\[
+P(1)=\prod_{n,i}(1+c_i/n!)^{e_{ni}/\ell}
+\]
+is rational with denominator dividing \(((X+H)!)^{\lceil A/\ell\rceil}\): the denominator before taking the root is the integer \(\prod F_{ni}^{e_{ni}}\), itself an \(\ell\)-th power dividing \(((X+H)!)^A\). Define \(P(z)\) by inserting \(z\) in the linear terms of the factors, and truncate its series at \(d=\max(d_0,\lceil A/\ell\rceil)\), where \(d_0\) is a menu-dependent constant chosen below. The truncation, and hence its difference from \(P(1)\), has denominator dividing
+\[
+D_d=\ell^d d!\,((X+H)!)^d .
+\]
+For a coefficient of order \(j\le d\) the product of the individual series-order factorials divides \(j!\), and the binomial numerator after clearing the corresponding power of \(\ell\) is integral. Using \(|\binom{\beta}{j}|\le1\) for \(0\le\beta<1\), the coefficient of order \(j\) is bounded in absolute value by \((\sum |c_i/n!|)^j\), summing over active labels. This sum is at most \(C/((X+1)!)\) with \(C\) fixed. The tail after multiplication by \(D_d\) thus has logarithm at most
+\[
+-\log((X+1)!)+dH\log(X+H)+O_{\boldsymbol c,\ell}(d\log(d+2)).
+\]
+Since \(dH\le kH^2/2+O_{\boldsymbol c,\ell}(H)\le(1-\varepsilon/2)X\) for large \(X\), this is negative. The tail must be zero, by its denominator.
+
+It is not zero. Let \(n_0\) be the earliest active row and choose the active \(c_*\) there of greatest absolute value, unique by assumption. Rescale the series variable by \(x_0=|c_*|/n_0!\) so the first-row factor is \(A_0(u)=(1+\operatorname{sgn}(c_*)u)^\beta G(u)\), with \(\beta=e_{n_0,*}/\ell\in(0,1)\), and \(G\) a finite product of binomial series with arguments of magnitude strictly less than \(|u|\). Its coefficients decay geometrically and \(G(-\operatorname{sgn}(c_*))\ne0\). Thus the coefficient of \(u^m\) of \(A_0\) is asymptotic to \(G(-\operatorname{sgn}(c_*))\binom{\beta}{m}\operatorname{sgn}(c_*)^m\). For completeness, for each fixed \(j\) the ratio of the two binomial coefficients at \(m-j,m\) tends to \((-1)^j\); for \(j\le m/2\) these ratios are bounded by a constant from \(|\binom{\beta}{m}|\asymp_\beta m^{-1-\beta}\), and the contributions \(j>m/2\) are exponentially small relative to this order. This proves the coefficient asymptotic by summing the convolution. There are only finitely many possible first-row exponent patterns, so for \(m\ge d_0\) the lower bound \(\gg_{\boldsymbol c,\ell} m^{-1-\beta}\) holds uniformly.
+
+The sum of absolute coefficients of \(A_0\) is at most \(2^k\). For the later-row factors, the absolute normalized arguments sum to \(O_{\boldsymbol c}(1/X)\), so their convolution changes a coefficient by \(O_{\boldsymbol c}(1/X)\). At \(m=d+1=O(\sqrt X)\), this is \(o(m^{-1-\beta})\) because \(\beta\le1-1/\ell\). The first omitted term is therefore of size at least a constant times \(x_0^m m^{-1-\beta}\). All subsequent terms at \(z=1\) are \(O((C' x_0)^{m+1})\) for fixed \(C'\), by the same geometric majorant; their ratio to the first omitted term tends to zero. This contradicts the zero tail.
+
+### From rank to a matching
+
+On any subset of \(s\) pairs their joint valuation vectors \((v(Q_{ni}),v(F_{ni}))\) are thus independent over \(\mathbb F_\ell\). The span of the \(F\) vectors has dimension at most \(1+\pi(H)+T+O_{\boldsymbol c}(1)\). Indeed use the common vector for \(X!\), the primes at most \(H\) as coordinate directions, one vector for each non-\(H\)-smooth increment above \(X\), and the finitely many fixed normalizing primes dividing some \(c_i\). The \(Q\) coordinates below the requested threshold have dimension at most \(\pi(Z)-\pi(X)\), since they vanish for \(p\le X\). After these vectors and coordinates are discarded, the remaining \(Q\) rank is at least \(s\) minus the bound in (1). In particular the real-prime neighborhood of the subset has at least this size. Hall's theorem with that many dummy neighbors proves (1).
+
+## 2. Products of opposite shifts: exact squareclass matching
+
+There is also an exact result without a Dickman deficiency. Fix an integer \(b\ge2\), an integer \(C\ge1\), and \(\varepsilon>0\). Assign each row a possibly different integer \(1\le c_n\le C\). If
+\[
+H\le(\sqrt{2/b}-\varepsilon)\sqrt X,
+\]
+the numbers \(M_n=(n!)^b-c_n^b\), \(X<n\le X+H\), are independent modulo rational \(b\)-th powers. If \(b\) is prime they can therefore be assigned distinct primes, each exceeding its row and having valuation not divisible by \(b\). For \(b=2\) this assigns to every row a distinct odd-valuation prime in one of \(n!-c_n,n!+c_n\).
+
+Suppose a nonzero relation has exponents \(e_n\in\{0,\ldots,b-1\}\); replace the vector by its negative if necessary so \(A=\sum e_n\le b s/2\), where \(s\) is its support size. Write \(x_n=(c_n/n!)^b\). The assumption that the product of the \(M_n^{e_n}\) is a \(b\)-th power makes \(P(1)=\prod (1-x_n)^{e_n/b}\) rational with denominator dividing \(\prod (n!)^{e_n}\). Let \(d=\lfloor A/b\rfloor\). The degree-\(d\) truncation of \(P(z)=\prod (1-x_n z)^{e_n/b}\) has denominator dividing \(b^d d!((X+H)!)^{bd}\). A common denominator with \(P(1)\) therefore divides \(b^d d!((X+H)!)^A\). After clearing this denominator the tail has log magnitude at most
+\[
+-(b(d+1)-A)\log((X+1)!)+A H\log(X+H)+O_{b,C}(d\log(d+2)).
+\]
+As \(b(d+1)-A\ge1\) and \(AH\le (b/2)H^2\), it is negative for sufficiently large \(X\). The tail would vanish. But with \(n_0\) the first active row the leading omitted coefficient has magnitude \(\gg_b (d+1)^{-1-e_{n_0}/b} x_{n_0}^{d+1}\): all later arguments relative to \(x_{n_0}\) sum to \(O_{b,C}(X^{-b})\), so the same convolution estimate gives that lower bound, and higher terms are negligible. This is a contradiction.
+
+For \(p\le n\), the valuation of \(M_n\) is either 0 or \(b v_p(c_n)\) for sufficiently large \(n\), uniformly for bounded \(c_n\). If \(b\) is prime, independence over \(\mathbb F_b\) now gives the prime matching by Hall with no dummies. When \(b=2\), no prime \(p>n\) divides both signs once \(n>2C\), since their difference is \(2c_n\).
