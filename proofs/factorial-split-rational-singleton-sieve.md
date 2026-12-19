@@ -1,6 +1,6 @@
 # Single factorial witnesses at every fixed split rational position
 
-*AI-assisted partial proof, 19 December 2026. This is an unconditional count at rational positions of a split prime. It does not bound arbitrary square witnesses outside these windows.*
+*AI-assisted partial proof, 19 December 2026. This is an alternate Gauss-sum proof of the already established [rational factorial corridor count](factorial-rational-anchor-corridors.md), whose Jacobi-sum proof also treats fixed polynomial shifts. It does not bound arbitrary square witnesses outside these windows.*
 
 Fix an integer \(d\ge3\), a reduced fraction \(0<a/d<1\), and a nonzero integer \(c\). Let \(D=\varphi(d)\). For primes \(p\equiv1\bmod d\), put \(k=a(p-1)/d\). For each sufficiently large \(X\), and each \(1\le S\le X^\delta\) with any fixed \(\delta<1\), the number of pairs \((p,h)\) with \(X\le p\le2X\), \(|h|\le S\), and
 \[
@@ -67,4 +67,4 @@ Use an integral basis containing \(1\) so that \(N\) is monic of degree \(D\) in
 At every other base tuple the resultant is a nonzero integer, after clearing denominators, of log absolute value \(O_{d,c}(\log X+(|h|+1)\log(2+|h|))\). Hence it has only
 \(O_{d,c}(1+(|h|+1)\log(2+|h|)/\log X)\) prime divisors in \([X,2X]\). Each such prime permits at most \(D\) last-coordinate residues by the monic norm polynomial, and at most one integer per residue in our \(O_d(B)\)-wide interval for large \(X\). This proves the individual-offset bound upon summing over base tuples and the finite choices in (3). Summing over offsets proves (1).
 
-This argument uses the full norm and its forced powers of \(p\); taking the norm without first removing the common monomial would make the large-prime sieve vacuous. It supplements results that make stronger bounds at special small denominators or in particular lifted phases. The bound does not cover general \(n/p\) in the absence of a fixed denominator and a short offset window.
+This argument uses the full norm and its forced powers of \(p\); taking the norm without first removing the common monomial would make the large-prime sieve vacuous. It gives a direct norm normalization for the earlier corridor theorem, not a better exponent. Separate work gives stronger bounds at special small denominators or in particular lifted phases. The bound does not cover general \(n/p\) in the absence of a fixed denominator and a short offset window.
