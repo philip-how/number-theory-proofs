@@ -38,3 +38,12 @@ Thus the absolute inner product of distinct representatives is at most
 \(O((H\log X+\delta X+1)/W)\). All constants in these bounds can be taken absolute. Choose \(\sigma,\delta\) so small that it is at most half the 2-coordinate weight \(w_2=e_2\log 2/W\), which is asymptotic to \(\log 2/\log M\). For \(m\) unit vectors their Gram matrix has top eigenvalue at least \(m w_2\) from this single coordinate, and at most \(1+(m-1)w_2/2\) by the absolute row sums. Hence \(m=O(\log X)\) per window. Restoring bounded multiplicities and \(O(\log X)\) windows gives the asserted per-kernel count. Summing over the common inventory proves the theorem.
 
 This squeezes the small-kernel cases for shifts much larger than a fixed polynomial. Residuals with large signed kernels, and actual shifted factorials with a square divisor and an unrestricted cofactor, are not excluded.
+
+
+**Cofactor consequence.** Fix a nonzero \(c\) and consider any actual \(p>n\) with \(p^2\mid n!+c\), putting \(q=(n!+c)/p^2\). For all but \(O_A((\log X)^{B_A})\) rows in \(X\le n\le2X\), uniformly over these primes and integers \(r\), the implication
+\[
+|c-p^2(q-r^2)|\le e^{\delta X}
+\quad\Longrightarrow\quad
+|\operatorname{sf}_{\pm}(c-p^2(q-r^2))|>X^A
+\]
+holds. Indeed the residual is \((pr)^2-n!\), which cannot vanish since \(p>n\). Thus the near-square cofactor with an additionally small residual kernel is excluded on almost all rows. No assertion is made for cofactors outside these simultaneous conditions.
