@@ -113,3 +113,31 @@ When \(T>1\), choose an odd prime \(\ell\mid T\) and any valuation over \(\ell\)
 \frac{Q_0(x_*+y)-Q_0(x_*-y)}{2y}
 \]
 has leading term \(h x_*^{h-1}\) as a polynomial in \(x_*\), with all lower terms integral at \(\ell\) after evaluating \(y\). Since \(h=(15T^2+1)/2\) is a unit at \(\ell\), this leading term has strictly smaller valuation than all the others. The difference quotient is nonzero, as desired. This excludes every remaining fixed ratio at depth \(h-1\) in the quadratic cone.
+
+
+## Depth \(h-1\) also below the quadratic cone
+
+For any two fixed nonzero shifts, fixed \(h\ge3\) and depth \(e=h-1\), the exclusion holds under the weaker condition \(p\ge C_{h,c_0,c_1}s^{5/3}\) for a sufficiently large constant. Thus this lower cone also applies at square depth and gap three.
+
+Use \(A_0,B_0,k,x\) from (2), with \(d=2\), \(A=\binom h2,B=\binom h3,C=\binom h4,D=\binom h5\), and nonexistent sums set to zero. Equation (2) now gives \(k=O(x^{1/3}/C_{h,c_0,c_1})\), positive, with \(p\sim A_0 E_2/k\) uniformly. Define \(Q=kp/(A_0E_2)\), \(Z=k/(A_0x)\), and
+\[
+a=\frac{E_3x}{E_2^2},\qquad b=\frac{E_4x^2}{E_2^3},\qquad f=\frac{E_5x^3}{E_2^4}.
+\]
+Then (2) gives
+\[
+Q=1-aZ/Q+b Z^2/Q^2-f Z^3/Q^3+
+O_{h,c_0,c_1}(Z^4+k^j/x^{2j+2}).
+\]
+As \(Q\to1\), substituting the cubic and comparing the derivative in \(Q\) yields
+\[
+Q=1-aZ+(b-a^2)Z^2+(-2a^3+3ab-f)Z^3+
+O_{h,c_0,c_1}(Z^4+k^j/x^{2j+2}).
+\]
+Each of \(a,b,f\) has its limiting value \(B/A^2,C/A^3,D/A^4\) plus \(O_h(x^{-2})\). Expanding \(p=A_0 E_2 Q/k\) therefore gives
+\[
+p=\frac{A_0E_2}{k}-\frac BA x+u k+\frac{w k^2}{x}
++O_{h,c_0,c_1}\!\left(\frac1x+\frac{k}{x^2}+\frac{k^3}{x^2}\right)
+\]
+with \(u\) rational and \(w=\big(-2B^3+3ABC-A^2D\big)/(A_0^2 A^5)\ne0\). The nonvanishing follows from the centered coefficient computation in the quadratic branch, which gives \((-2B^3+3ABC-A^2D)/A^2=-A(h-2)(2h-1)(h+1)/270\). The constant correction from \(B_0\) costs at most \(O(k^{j-1}/x^{2j})\), within the error.
+
+The candidate retaining the first three terms has denominator \(O_{h,c_0,c_1}(k)\), while its error is \(O_{h,c_0,c_1}((1+k^2)/x)\). Their product is less than one for sufficiently large \(C_{h,c_0,c_1}\), forcing equality. If \(k\) is bounded along a sequence, that sequence is already excluded by the quadratic cone. If \(k\to\infty\), the nonzero term \(w k^2/x\) dominates the remaining error because \(k=O(x^{1/3})\). Thus equality is impossible also in the lower cone.
