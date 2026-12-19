@@ -30,3 +30,9 @@ The same CRT condition, together with \(p\equiv3\bmod8\), fixes the sign of \(\c
 The selected class modulo \(16P_H\) is reduced. By [Linnik's theorem](https://arxiv.org/abs/0906.2749), it contains a prime \(p\ll(16P_H)^L\) for an absolute \(L\). Also \(p\ge P_H+1\) because \(p\equiv1\bmod P_H\). Hence \(p\to\infty\) with \(H\), all the rows in the window are physical, and \(\log p\le (4L+o(1))H\) by the prime number theorem. This proves the claim, for example for any fixed \(\kappa<1/(4L)\).
 
 For a fixed \(H\) the same arithmetic progression supplies a positive proportion of primes, with the proportion depending on the window. It can also screen a finite set of shifts for which the congruence forces the same quadratic sign of the target, by choosing the prime-product bound to contain all their prime factors. No simultaneous assertion is made for opposite signs of a shift.
+
+For a quantitative alternative, in a dyadic prime interval \([X,2X]\) take \(H=\lfloor \gamma\log\log X\rfloor\) for fixed \(\gamma>0\). The modulus \(16P_H\) is at most \((\log X)^{4\gamma+o(1)}\), so Siegel–Walfisz gives
+\[
+        (1+o(1))\,\frac{X}{\varphi(16P_H)\log X}
+\]
+primes in the selected reduced class in every sufficiently large dyad. In particular there are at least \(X/(\log X)^{1+4\gamma+\varepsilon}\) such primes for every fixed \(\varepsilon>0\) and all large \(X\). This is a shorter window for each prime but gives a population lower bound, as distinct from the Linnik sequence with logarithmic width.
