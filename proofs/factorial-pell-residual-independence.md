@@ -43,3 +43,20 @@ In addition \(\ell^{\min(u,v)}\) divides \(2z+1\), and \(\ell^{\max(u,v)}\le m(2
          g\log\ell\le \frac{(\log(9M))^2}{\log\varepsilon}.
 \]
 In particular if \(D<a\), the reduced exponents cannot stay bounded along large factorial rows; their sum is at least \((1/\log2+o(1))\log n\). Neither of the two auxiliary elements needs to be integral individually. No lower bound on the number of eligible squarefree-rough residuals in a given interval is needed for this statement.
+
+## Rough residuals of higher multiplicity
+
+There is also a version without squarefreeness. Retain any set of nonzero residuals in the same interval whose prime factors all exceed \(\max(2,L)\). Form a graph on the retained coordinates. Ignore primes dividing \(mM\), since they have no split valuation in the norm-one elements. Every other residual prime splits, and occurs at one or two coordinates. If it occurs at one, mark that vertex. If it occurs at two, join the two vertices by an edge, labelled with the two positive valuations of the residuals at the prime. In particular a shared prime divides the sum of the two coordinates, which are distinct and opposite modulo that prime.
+
+On a marked component no nonzero vector of rational exponents can cancel all split valuations: the marked prime forces one exponent to vanish and each edge then forces the next to vanish. On an unmarked component, the cancellation kernel has dimension at most one. It exists precisely when the ratios of edge valuations are consistent along every cycle, including two-edge cycles from different primes. In this case the kernel has a vector of positive integer weights \(w_z\), because along each edge the valuation signs are opposite and the weights must satisfy \(w_i v_i=w_j v_j\). An unmarked isolated vertex is included, with weight 1.
+
+Any such positive cancellation gives
+\[
+                       \sum_z w_z\log U_z\ \ge\ \log\varepsilon ;
+\]
+the product is again an integral totally positive unit greater than one. In particular, let a consistent unmarked component have \(k\) vertices, and assume each edge ratio in lowest terms has both entries at most \(E_0\). One can choose all \(w_z\le E_0^{k-1}\). Indeed take a spanning tree and, for each possible root \(z\), multiply the reduced edge valuation at the endpoint farther from \(z\), over all tree edges. For adjacent tree roots the quotient of the two products is exactly the ratio required on their common edge; the other edges keep the same orientation. Consistency then enforces all remaining edge conditions. The regulator therefore forces
+\[
+                    k E_0^{k-1}\log((J+1)^2 M)
+                              \ \ge\ \log\varepsilon .
+\]
+When \(M=a\) in the fixed-shift factorial normalization, this excludes components of bounded size and bounded reduced edge multiplicities for all sufficiently large \(n\); with \(E_0>1\) fixed it requires \(k\ge(1/\log E_0-o(1))\log\log n\). Equal multiplicities at both ends of every edge give \(E_0=1\), even for highly nonsquarefree residuals, and recover the logarithmic lower bound on component size. The result controls balanced shared-prime patterns, not the existence of short intervals with many rough residuals.
