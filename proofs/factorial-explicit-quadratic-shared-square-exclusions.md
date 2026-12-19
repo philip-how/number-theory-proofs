@@ -1,4 +1,4 @@
-# Explicit quadratic rows without nearby shared factorial square divisors
+# Explicit polynomial rows without nearby shared factorial square divisors
 
 *AI-assisted proof note. This prevents two nearby rows from sharing a prime square, and separately excludes all prime divisors in two short endpoint/midpoint windows. It does not exclude an isolated square divisor at a remaining prime.*
 
@@ -84,3 +84,37 @@ Thus \(y=r((r^2-1)w-8)\) satisfies \(y^2=5r^4+54r^2+5\).
 Map this quartic to \(E:\ Y^2=X^3+54X^2+25X\) by \(X=5r^2,\ Y=5ry\). Its 2-isogenous partner is \(E':Y^2=X^3-108X^2+2816X=X(X-44)(X-64)\). In the standard [2-isogeny descent](https://www.imsc.res.in/~anupdixit/rankproblem.pdf#page=2), the images are represented by signed squarefree divisors \(d\) of the respective linear coefficients, with primitive equation \(w^2=d u^4+a u^2v^2+(b/d)v^4\) for the curve with coefficients \(a,b\). On \(E\), the classes \(-1,-5\) are excluded modulo 16: in each primitive parity case the right side is a nonsquare (when both entries are odd it is 12). The point \((5,40)\) gives class 5, so the image is \(\{1,5\}\). On \(E'\) the image is positive since \(X<0\) gives negative right side. This leaves \(\{1,2,11,22\}\); the classes 2 and 22 have outer coefficients 2 and 3 modulo 5 and middle coefficient 2. If one variable is zero mod 5 the right side is a nonsquare; if both are units the outer fourth-power terms cancel and the middle term is again a nonsquare. The point \((44,0)\) gives class 11, so the image is \(\{1,11\}\). The descent rank formula gives \(2^{\mathrm{rank}\,E}=2\cdot2/4=1\).
 
 At the good primes 3 and 7 the curve has respectively 4 and 8 points, as direct substitution shows. The usual torsion reduction bound gives at most four rational torsion points, and \((5,40)\) doubles to \((0,0)\), so \(E(\mathbb Q)=\{\mathcal O,(0,0),(5,40),(5,-40)\}\). Hence \(5r^2\) can only be \(0\) or \(5\), contradicting \(r\ne0,\pm1\). This shows why §1 handles one orientation of the exceptional pair rather than both by a quadratic splitting.
+
+
+
+## 5. An explicit quartic progression clears both directions
+
+Let
+\[
+        Q(T)=\frac{T^4-110T^2+200T+225}{300},\qquad
+        T\equiv3173656640963655\pmod {3873143523549300},\qquad n=Q(T).
+\]
+For every sufficiently large positive \(T\) in this progression, neither \(n!+1\) nor \(n!-1\) shares any prime-square divisor with either sign at **any row \(n+h\) with \(0<|h|\le c_1\sqrt{\log_6 T/\log_7 T}\)**, for a sufficiently small absolute \(c_1>0\). Both individual endpoint and midpoint exclusions from §2 hold here too. The progression supplies an explicit family of order \(X^{1/4}\) up to \(n=X\). In contrast to the quadratic construction, this handles opposite signs at lag four in both directions.
+
+Set
+\[
+\begin{aligned}
+ F_1&=(T^2+5T-65)^2-5(T+10)^2,&
+ F_2&=(T^2-5T-15)^2-5T^2,\\
+ F_3&=(T^2-5T-45)^2-5(3T-30)^2,&
+ F_4&=(T^2+5T+5)^2-45T^2 .
+\end{aligned}
+\]
+Polynomial multiplication gives \(90000Y(Q)=F_1F_2\) and \(90000Y(Q-4)=F_3F_4\). The congruences
+\[
+ T\equiv255\pmod{300},\quad
+ T\equiv33\pmod{311},\quad T\equiv34\pmod{331},\quad
+ T\equiv50\pmod{349},\quad T\equiv299\pmod{359}
+\]
+make \(Q(T)\) integral and make the four distinct displayed primes divide \(F_1,F_2,F_3,F_4\), respectively. These are elementary residue substitutions, and each prime exceeds 300. Since \(F_i\sim T^4\) and \(Q(T)\sim T^4/300\), each \(F_i\) divided by its designated prime is positive and smaller than \(Q(T)-4\) for large \(T\); the designated primes are also smaller than \(Q(T)-4\). Every prime divisor of \(Y(Q)\) or \(Y(Q-4)\) is consequently below \(Q(T)-4\). This removes the exceptional transfer for both starts without trying to obtain a squarefree radical bound for its square marker. A way to find these identities is to split the quartics \(Q(T)-\alpha\) and \(Q(T)-(\alpha+4)\) into two quadratics over \(\mathbb Q(\sqrt5)\), with \(\alpha=(-5+\sqrt5)/2\), then take their norms; the displayed identities suffice for verification.
+
+For all other lags the transfer composites are squarefree for starts \(Q(T)\) and \(Q(T)-h\). Indeed the cubic \(T^3-55T+50\) of critical points of \(Q\) is irreducible modulo 3 (its reduction takes value 2 at every element of \(\mathbb F_3\)). At a root of this cubic the critical value of \(Q\) equals \((-55T^2+150T+225)/300\), of trace \(-215/12\) from the cubic field. It is not an algebraic integer, and neither is any of its integer translates. All roots of the monic transfer polynomials \(P_h\pm1\) **are** algebraic integers, so the derivative of \(Q\) introduces no repeated root in these compositions. The transfer polynomials themselves are squarefree in the nonexceptional cases already described.
+
+After clearing \(300^h\), a nonexceptional composite has degree \(4h\), log coefficient height \(O(h\log(2h))\), and roots of absolute value \(O((h+1)^{1/4}+1)\). Clearing denominators changes the radical only at primes dividing 300. The same effective estimate of §1 gives log radical at least \((4h-1-1/8)\log T-o(\log T)\) uniformly in the stated lag range. A shared square would instead give at most \((4h-4)\log T+O(h)\), since its prime is greater than both physical indices, which are asymptotic to \(T^4/300\). This is a contradiction. Lags one and two are again immediate.
+
+The remaining congruences in the displayed progression are \(T\equiv0\pmod7\), \(T\equiv0\pmod {11}\), and \(T\equiv2\pmod {13}\). Substitution gives \(7\mid n+1\), \(11\mid n+2\), and \(13\mid 2n+1\). Thus these three prime lines are composite, and the same first-power marker bounds of §2 apply. The quartic example still permits isolated square owners outside the two stated individual windows.
