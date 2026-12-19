@@ -7,9 +7,9 @@ Fix a nonzero integer \(c\) and an integer \(e\ge1\). Use odd indices if \(c=1\)
 F(S)=\tfrac14 S^2(\log S-\tfrac32),\qquad
 F(G_*(x))=\tfrac x2(\log x-1),
 \]
-taking the large positive solution for sufficiently large \(x\). Set \(\rho=\min(1,2/e)\). For each fixed \(0\le\kappa<4\sqrt2/(5\pi\sqrt\rho)\), at least
+taking the large positive solution for sufficiently large \(x\). For each fixed \(0\le\kappa<4\sqrt2/(5\pi)\), at least
 \[
-\left(\frac{2\sqrt2}{5\pi\sqrt\rho}-\frac{\kappa}{2}+o(1)\right)
+\left(\frac{2\sqrt2}{5\pi}-\frac{\kappa}{2}+o(1)\right)
 X^{3/4}\log X
 \]
 integers \(n\le X\) of the chosen parity have **no** prime \(p\) with
@@ -41,7 +41,7 @@ For two such buckets at distance \(v>0\), a common prime divides the nonzero int
 \[
 \prod_{\ell=1}^{2v}(s+\ell)-1
 \]
-where \(s\) is the smaller complement. This follows by comparing the same-parity Wilson markers and cancelling \(c\), which is nonzero modulo all the primes in question for large \(X\). The logarithm of this integer is at most \((1+o(1))v\log X\). Its prime divisors near \(X\) therefore number at most \((1+o(1))v\). Alternatively, if both contacts are chosen witnesses at depth \(e\), the ratio of the two physical factorials is a consecutive product at rows near \(X\). The product minus one is nonzero and divisible by \(p^e\), because \(p\nmid c\) and both factorials equal \(-c\) modulo \(p^e\). Its logarithm is at most \((2+o(1))v\log X\). Combining the estimates gives at most \((\rho+o(1))v\) common chosen primes per pair, uniformly.
+where \(s\) is the smaller complement. This follows by comparing the same-parity Wilson markers and cancelling \(c\), which is nonzero modulo all the primes in question for large \(X\). The logarithm of this integer is at most \((1+o(1))v\log X\). Its prime divisors near \(X\) therefore number at most \((1+o(1))v\). At depth \(e\) there is also a within-prime spacing condition: if \(2v\le e\), a repeat is impossible since the physical consecutive product minus one is positive and less than \(p^{2v}\), while it would have to be divisible by \(p^e\). This spacing condition is not used in the leading constant. For larger gaps the physical consecutive product depends on \(p\), so it does not give an improved count across the common primes.
 
 ### 3. Smoothing the incidence bound
 
@@ -53,16 +53,16 @@ K(0)=(a+o(1))/\lambda,\quad
 \sum_v |v|K(v)=(b+o(1))\lambda,\quad
 a=\pi/8,\quad b=\pi/4.
 \]
-These follow by Riemann sums: \(a=\int f_0^2\), and \(b=2\int F_0(1-F_0)\) with \(F_0=(1+\sin u)/2\) on the interval. Apply Cauchy–Schwarz to the convolution \(x_p*w_\lambda\) on \(M(B+O(\lambda))\) possible coordinates. Expanding its squared norm, the diagonal contributes \(K(0)I\); each nonzero shift \(v\) contributes at most \((\rho+o(1))B|v| K(v)\) by the pair estimate. Hence
+These follow by Riemann sums: \(a=\int f_0^2\), and \(b=2\int F_0(1-F_0)\) with \(F_0=(1+\sin u)/2\) on the interval. Apply Cauchy–Schwarz to the convolution \(x_p*w_\lambda\) on \(M(B+O(\lambda))\) possible coordinates. Expanding its squared norm, the diagonal contributes \(K(0)I\); each nonzero shift \(v\) contributes at most \((1+o(1))B|v| K(v)\) by the pair estimate. Hence
 \[
 I^2\le M(B+O(\lambda))
-\big((a+o(1))I/\lambda+(\rho b+o(1))B\lambda\big).
+\big((a+o(1))I/\lambda+(b+o(1))B\lambda\big).
 \]
 For fixed positive \(u,v\), the nonnegative root of \(z^2\le M(uz+v)\) is a concave increasing function of \(M\), since it is \((uM+\sqrt{u^2M^2+4vM})/2\). We can therefore bound the mean incidence by substituting the bound on mean \(M\) into that root. Normalized by \(B\sqrt X\), the resulting bound is the positive root, up to \(o(1)\), of
 \[
-y^2=2t(ay/w+\rho bw).
+y^2=2t(ay/w+bw).
 \]
-Choose \(y_t=(4t\sqrt{a\rho b})^{2/3}\), \(w=\sqrt{a y_t/(\rho b)}\); the root is \(y_t\). Take \(t_0=1/(4\sqrt{a\rho b})=\sqrt2/(\pi\sqrt\rho)\), so \(y_t=(t/t_0)^{2/3}\). All errors are uniform at fixed \(\delta>0\).
+Choose \(y_t=(4t\sqrt{ab})^{2/3}\), \(w=\sqrt{a y_t/(b)}\); the root is \(y_t\). Take \(t_0=1/(4\sqrt{ab})=\sqrt2/(\pi)\), so \(y_t=(t/t_0)^{2/3}\). All errors are uniform at fixed \(\delta>0\).
 
 ### 4. Recovering clean rows
 
@@ -81,12 +81,12 @@ Let \(c_1,\ldots,c_k\) be distinct fixed nonzero shifts and choose a parity on w
 \[
 k F(G_{k,m}(x))=\frac{mx}{2}(\log x-1).
 \]
-Use the cutoff \(G_{k,m}(n)+\kappa n^{1/4}\log n\) for cleanliness, and put \(d=2\sqrt2/(5\pi\sqrt\rho)\). Then for every fixed \(0\le\kappa<2d\,m^{5/4}/k^{3/4}\), the number of these rows up to \(X\) is at least
+Use the cutoff \(G_{k,m}(n)+\kappa n^{1/4}\log n\) for cleanliness, and put \(d=2\sqrt2/(5\pi)\). Then for every fixed \(0\le\kappa<2d\,m^{5/4}/k^{3/4}\), the number of these rows up to \(X\) is at least
 \[
 \left(d\frac{m^{3/4}}{k^{1/4}}-\frac{\kappa}{2}\sqrt{\frac{k}{m}}+o(1)\right)
 X^{3/4}\log X.
 \]
 
-For \(m=1\), a failed row contributes one prime witness to any failing shift; for \(m=k\), a failed row contributes one witness to each shift, for \(m\) total. In the upper buckets a prime cannot count twice in one bucket: that would put two distinct shifts at the same row and force \(p\mid c_i-c_j\). For a bucket pair at distance \(v\), sum the pair bound over the \(k^2\) possible ordered shift labels. The congruences are now \(p\mid c_j\prod_{\ell=1}^{2v}(s+\ell)-c_i\) at the complement end, and \(p^e\mid c_i\prod_{\ell=1}^{2v}(n+\ell)-c_j\) at the physical end with labels ordered by the corresponding indices. The integers are nonzero in the upper buckets for sufficiently large \(X\). The pair bound becomes \((k^2\rho+o(1))v\).
+For \(m=1\), a failed row contributes one prime witness to any failing shift; for \(m=k\), a failed row contributes one witness to each shift, for \(m\) total. In the upper buckets a prime cannot count twice in one bucket: that would put two distinct shifts at the same row and force \(p\mid c_i-c_j\). For a bucket pair at distance \(v\), sum the pair bound over the \(k^2\) possible ordered shift labels. The congruences are now \(p\mid c_j\prod_{\ell=1}^{2v}(s+\ell)-c_i\) at the complement end. The integer is nonzero in the upper buckets for sufficiently large \(X\). The pair bound becomes \((k^21+o(1))v\).
 
-For clarity, the rescaled constants in the same proof are as follows. The implicit cutoff is asymptotic to \(2\sqrt{m/k}\sqrt X\) and its derivative to \(\sqrt{m/k}/\sqrt X\). With \(J=tH\) the prime mean is bounded by \((2t\sqrt{k/m}+o(1))X^{3/4}\). The normalized bucket capacity is \(\sqrt{km}\) in units \(\sqrt X\log X\); the normalized incidence bound is \(y_t=(4t k\sqrt{k/m}\sqrt{a\rho b})^{2/3}\), by the same quadratic optimization. The endpoint \(y_{t_0}=\sqrt{km}\) is \(t_0=(\sqrt2/(\pi\sqrt\rho))m^{5/4}/k^{3/4}\). The averaged charge saving has coefficient \(2\sqrt{km}\,t_0/5\), and the global capacity excess has coefficient \(\kappa\sqrt{km}/2\). Divide their difference by \(m\), since a failed row supplies \(m\) charges each of at least \(\log n\). This proves the stated bound. For example, two nonzero-marker shifts on the same parity admit a joint clean band with \(m=1,\ k=2\); with \(m=k\) the original implicit cutoff is retained at the cost of concluding only that some shift is clean.
+For clarity, the rescaled constants in the same proof are as follows. The implicit cutoff is asymptotic to \(2\sqrt{m/k}\sqrt X\) and its derivative to \(\sqrt{m/k}/\sqrt X\). With \(J=tH\) the prime mean is bounded by \((2t\sqrt{k/m}+o(1))X^{3/4}\). The normalized bucket capacity is \(\sqrt{km}\) in units \(\sqrt X\log X\); the normalized incidence bound is \(y_t=(4t k\sqrt{k/m}\sqrt{ab})^{2/3}\), by the same quadratic optimization. The endpoint \(y_{t_0}=\sqrt{km}\) is \(t_0=(\sqrt2/(\pi))m^{5/4}/k^{3/4}\). The averaged charge saving has coefficient \(2\sqrt{km}\,t_0/5\), and the global capacity excess has coefficient \(\kappa\sqrt{km}/2\). Divide their difference by \(m\), since a failed row supplies \(m\) charges each of at least \(\log n\). This proves the stated bound. For example, two nonzero-marker shifts on the same parity admit a joint clean band with \(m=1,\ k=2\); with \(m=k\) the original implicit cutoff is retained at the cost of concluding only that some shift is clean.
