@@ -96,3 +96,18 @@ Indeed the count up to \(H\) is bounded by
  \ll H^{\theta+\alpha\sigma} Z(\sigma,y),
 \]
 uniformly when \(\sigma\) stays bounded away from \(1\), as in all choices below. For \(A<1\) set \(\sigma=L^{A-1}/\log L\). Then \(\alpha\sigma L=o(L^A)\) and \(\log Z\le \pi(y)(\log(1/\sigma)+O(1))\le (C_\alpha+o(1))L^A\), using \(1-p^{-\sigma}\gg \sigma\log 2\). At \(A=1\) take \(\sigma=k/\log L\) and minimize \(\alpha k-B_0\log(1-e^{-k})\) at \(k=\log(1+B_0/\alpha)\), with the same uniform Euler-factor estimate as above. At \(A>1\) take \(\sigma=1-1/A+q/\log L\). The coefficient from partial summation is \(\alpha q+B_0^{1/A}e^{-Aq}\), minimized at \(q=(\log(A/\alpha))/A+(\log B_0)/A^2\). Adding the \(H\) in the marker budget and substituting \(H=G(X)\) gives the claimed coefficients. These extensions still require structural labels on the displacement; they do not control unrestricted singleton squares.
+
+
+## The exceptional offsets zero and one
+
+For integer \(c\), any nonzero marker at these fixed offsets accounts for only finitely many primes. The zero markers have the following exact tests (for odd \(p>3\)), and are not covered by the sparse budget. Put
+\[
+ W_p=((p-1)!+1)/p,\qquad m=(p-1)/2,\qquad H_m=\sum_{j=1}^m j^{-1}\pmod p .
+\]
+At the endpoint \(s=0,c=1\), the square condition is \(W_p=0\bmod p\), directly from Wilson's quotient. At \(s=1,c=-1\) it is \(W_p=1\bmod p\), since \((p-2)!\equiv1+p(1-W_p)\bmod p^2\).
+
+At the midpoint \(n=m\) there is a zero marker only for \(p\equiv3\bmod4\) and \(c=\pm1\). Squaring the desired congruence and keeping its tame sign, the remaining condition is \(H_m-W_p=0\bmod p\). For the lower neighbor \(n=m-1\), the only zero marker is \(p\equiv3\bmod4,\ c=\pm2\), and the remaining condition is \(H_m-W_p+2=0\bmod p\). The upper neighbor has no zero marker for integer shifts. To see this, Wilson's complementary-product expansion gives
+\[
+ (m!)^2\equiv (-1)^{m+1}\{1+p(H_m-W_p)\}\pmod{p^2}.
+\]
+Dividing by \(m^2\) multiplies this expression by \(4(1+2p)\) modulo \(p^2\), and multiplying by \((m+1)^2\) multiplies it by \((1+2p)/4\). In each zero-marker case, the tame sign means \(n!\equiv-c\bmod p\). Since \(p\nmid 2c\), \((n!)^2\equiv c^2\bmod p^2\) then implies \(n!\equiv-c\bmod p^2\). These identities specify the remaining conditions, not a density estimate for them.
