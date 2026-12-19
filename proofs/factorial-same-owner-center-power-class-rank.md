@@ -61,6 +61,35 @@ Each signed residual \(-x_k=(bp k)^R-LF\) is the norm of \((bp k)^{R/2}+\sqrt{LF
 
 At a given weight \(2u\), absolute real truncation forces the coincidence even without a sign if \(C^{2u}(bpK)^{R(u+1)}<LF\); then its error is below \(1/D_0\) and the rational lattice \(D_0^{-1}\mathbb Z\) forces equality. At the opposite scale, if \(p^{R(u+1)}>C^{2u}(LF)^u\), then both \(|D_0(w_I\pm Q_I(LF))|\) are below the modulus, so their divisibility forces equality in either branch. The same p-free lowest-coefficient argument then excludes it. In particular for \(p\le n^B\) with fixed \(B\ge1\), fixed \(R,a,b,c\), full rank holds for every \(K\le(2/[R(B+1)]-\epsilon)n\) with fixed \(\epsilon>0\). Indeed \(\log(bK)\le(1+o(1))\log n\), \(\log(bpK)\le(B+1+o(1))\log n\), and \(\log(LF)=(1+o(1))n\log n\); these yield both needed coefficient and real-error inequalities uniformly in \(u\). As a consequence any such linearly many residuals can, after losing \(O(\lambda n)\) rank, be matched to distinct primes above \(\lambda n\log n\) that occur with odd valuation. Delete the sign coordinate and columns up to the cutoff, then use a nonzero minor in the remaining parity matrix to choose distinct columns with corresponding nonzero entries.
 
+## An exact pair obstruction using the owner congruence
+
+The general sign-character argument above needs only \(p\nmid LF\), so by itself it applies even to a trial prime that is not an owner. The following pair statement genuinely uses \(p^R\mid F+c\).
+
+Let \(x_i,x_j>0\) be two of the centers, with \(i\ne j\), and suppose \(x_i x_j=w^2\). Put \(U=LF\), \(t=p^R\), \(a_i=(b i)^R\), \(a_j=(b j)^R\), \(d=a_i-a_j\ne0\), and \(V=x_i+x_j=2U-t(a_i+a_j)\). Then
+\[
+                         (V-2w)(V+2w)=t^2 d^2 .
+\]
+The two factors are positive and at most one is divisible by \(p\) since \(p\nmid V\). Write the one divisible by \(p\) as \(t^2 m_0\) and the other as \(v_0=d^2/m_0\). Both are positive integers. Their sum and the actual owner congruence give
+\[
+    4U-2t(a_i+a_j)=t^2m_0+v_0,\qquad
+                       v_0\equiv-4Lc\bmod t.                     \tag{5}
+\]
+Moreover \(U\) is a rational norm in the same imaginary quadratic field
+\(\mathbb Q(\sqrt{-m_0})=\mathbb Q(\sqrt{-v_0})\). In fact, multiplying the equality by \(m_0\) and using \(m_0v_0=d^2\) yields
+\[
+    4m_0 U=
+       \bigl(m_0t+(\sqrt{a_i}+\sqrt{a_j})^2\bigr)
+       \bigl(m_0t+(\sqrt{a_i}-\sqrt{a_j})^2\bigr).
+\]
+The two right factors are norms, as \(t=p^R\) is square and \(\sqrt{a_i},\sqrt{a_j}\) are integers. Likewise \(4m_0\) is a norm, giving the claim. At every inert prime, a rational norm has even valuation; but each prime in \((n/2,n]\) has valuation one in \(U\) for fixed \(L\) and large \(n\). Hence the signed squarefree core of \(-v_0\), always nontrivial, has absolute size \(>n^\eta\) by the same effective quadratic Chebotarev screen as above.
+
+In particular \(v_0\) cannot be the fixed positive integer \(-4Lc\) when \(c<0\); and \(-4Lc\) is negative when \(c>0\). Thus (5) implies
+\[
+         v_0\ge t-4|Lc|,\qquad m_0>n^\eta,\qquad
+         |a_i-a_j|^2=m_0v_0>n^\eta(t-4|Lc|).
+\]
+This gives a spacing obstruction at **arbitrary** positive centers of that same owner, even if \(i,j\) grow beyond the small-center truncation range. Also \(m_0t^2<4LF\), so there can be no pair collision at all if \(n^\eta p^{2R}\ge4LF\). Neither bound requires the \(p\)-adic sign branch or a small residual kernel hypothesis.
+
 ## Pairwise repulsion at the nearest centers
 
 Keep \(R\) even. For \(b=a=1\), take distinct integers \(k\) in a fixed additive width around \(q^{1/R}\), and use \(S_k=(pk)^R-F\) (possibly of either sign). If
