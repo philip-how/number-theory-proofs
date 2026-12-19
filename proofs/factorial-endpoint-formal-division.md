@@ -68,3 +68,34 @@ C(E)=\frac{2\sqrt2}{5\pi}+\frac{E}{\pi^2}+o(E)\qquad(E\downarrow0).
 Indeed \(B(z)=b-z+o(z)\), since the two continuous weights coincide on a set of product measure zero. At \(E=0\), the root derivative is \(-2t/(3y_t)\), because \(2ta/w_t=y_t/2\). The difference quotient has an integrable majorant \(2t/y_t\) by subtracting the two quadratic equations and using \(0\le b-B(z)\le z\). Integrate \(\int_0^{t_0}2t/(3y_t)\,dt=t_0^2/2=1/\pi^2\).
 
 All these estimates use the actual prime-power contacts. The proportional and still larger growing-depth regime can also be handled by [direct physical spacing](factorial-high-depth-endpoint-packing.md); no extra squarefreeness conclusion is inferred here.
+
+
+## An explicit larger-depth smoothing profile
+
+The cosine is not required. For \(E\) large enough the same cap (2) yields another explicit constant:
+\[
+C_{\rm new}(E)=E/8+\xi/5,\qquad
+\xi=2(\tan r-r),\quad \tan r\,\tanh r=1,\quad 0<r<\pi/2,
+\tag{4}
+\]
+valid for \(E\ge4r\). Numerically \(4r\approx3.7502\) and \(\xi/5\approx0.16987\). It is a valid lower bound for the clean coefficient before subtracting \(\kappa/2\); optimality is not claimed.
+
+Use normalized bucket coordinate \(x=j/X^{1/4}\) for the smoothing kernel. Put \(a_0=E/2\) and \(K(x)=(|x|-a_0)_+\). A nonnegative normalized density \(f\) of compact support gives, in place of the previous root equation,
+\[
+Y^2=2t\left(Y\int f^2+\iint K(x-v)f(x)f(v)\,dx\,dv\right).
+\tag{5}
+\]
+This follows by the same lattice convolution, Jensen and passage to the limit; no sign-changing weights are used.
+
+For a proposed root \(0<y\le1\), set \(\ell=2r\sqrt y\le a_0\), \(L=a_0+\ell\). Construct a symmetric density supported on \([-L/2,L/2]\) with plateau on \([-(a_0-\ell)/2,(a_0-\ell)/2]\). Parameterize the right edge by \(x=L/2-u\), \(0\le u\le\ell\), and use
+\[
+g(u)=\frac{A}{2}\left[
+\cos\!\left(\frac{u-\ell/2}{\sqrt y}\right)
++\frac{\cos r}{\sinh r}\sinh\!\left(\frac{u-\ell/2}{\sqrt y}\right)
+\right].
+\]
+This is nonnegative (on the lower half compare the cosine with \(\cos r\) and the absolute hyperbolic sine with \(\sinh r\)); \(g(0)=0\), \(g(\ell)=A\cos r\), and \(g'(\ell)=0\) by the defining equation for \(r\). The plateau has height \(A\cos r\). On the edge, \(y g''(u)=-g(\ell-u)\). Since \(K''=\delta_{a_0}+\delta_{-a_0}\), this identity means \(y f+K*f\) has zero second derivative on the edge, and also on the plateau because both shifted points there lie outside the support. Symmetry and continuity of the first derivative across the plateau boundary give a constant throughout the support (including the case when the plateau has length zero). At zero that constant is \(y f(0)\), because \(L/2\le a_0\). Finally each edge has integral \(A\sqrt y\sin r\), so normalization gives
+\[
+f(0)=\frac1{a_0-\ell+2\sqrt y\tan r}=\frac1{a_0+\xi\sqrt y}.
+\]
+Integrating the constant identity against \(f\), the expression in parentheses in (5) at \(Y=y\) is \(y/(a_0+\xi\sqrt y)\). Choose the profile tuned to the unique solution \(2t=a_0 y+\xi y^{3/2}\), \(0<y\le1\). The integral of the saving \(1-y\) through \(t=(a_0+\xi)/2\) is \(a_0/4+\xi/5\), proving (4) by the same budget subtraction as in (3).
