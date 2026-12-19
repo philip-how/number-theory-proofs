@@ -59,4 +59,25 @@ when \(H+s<p/(1+2\deg C)\). The factors \(2^{-(s+h)}\) from short overlaps are s
 \]
 Together with (2)–(3) this proves the assertion.
 
-The same method without preserving the increment density handles sparse offsets. For instance, fix \(0\le a_1<\cdots<a_k\le D\), with \(D=O(\log p)\), and assume the entire pattern is physical for each \(n\in I\). Each even nonempty Walsh term uses (1) directly. Each odd term becomes an even list under one positive shift: its parity polynomial changes from \(B(x)\) to \(B(x)(1+x^h)\), which is nonzero for \(D+h<p\). Van der Corput at \(H\asymp(N/R)^{1/2}\) bounds every odd term by \(O_C(N^{3/4}R^{1/4}+\sqrt{NDR})\). Hence every prescribed sparse vector still occurs \((1+o(1))N/2^k\) times for \(k\le((2\alpha-1)/(8\log 2)-\varepsilon)\log p\). This conclusion concerns full prescribed signs, not merely existence of a same-prime clean interval, which much simpler one-target bounds already imply.
+## 3. Sparse offsets and adaptive local queries
+
+The same constant holds for arbitrary distinct offsets of sufficiently small diameter, not only consecutive offsets. Translate the first offset to zero, write \(A=\{a_1,\dots,a_k\}\) of diameter \(D\), and use the \(s=k-1\) ratios \(f(n+a_j)f(n+a_{j+1})\) for the increments. Their boundary vectors form a basis of the even subsets of \(A\) over \(\mathbb F_2\). Thus \(\sum w=N2^{-s}+O_C((D+1)R)\) by (1).
+
+For a positive lag \(h\), let \(r_h=|A\cap(A+h)|\). If the supports are disjoint, the base correlation has odd boundary parity on each of \(A\) and \(A+h\), which cannot be canceled by any pair of increment Fourier terms; every summand satisfies (1). If the supports overlap, the intersection of the two spaces of even subsets has dimension \(r_h-1\). The two sets of constraints together are either inconsistent or equivalent to \(2s-r_h+1\) independent constraints. Applying (1) again, the joint unsigned weight is at most
+\[
+ N2^{-(2s-r_h+1)}+O_C((D+h+1)R).
+\]
+There is no loss from summing these overlapping main terms. In fact
+\[
+ \sum_{h\ge1:r_h>0} 2^{-(k-r_h)}\ll 1.
+\]
+To verify this, for any \(t\le k\) distinct positive shifts their total overlap is at most \(\sum_{j=1}^k\min(t,k-j)=tk-t(t+1)/2\), by counting outgoing pairs from the sorted offsets. Thus for \(j<k/2\) there are at most \(2j-1\) shifts with \(k-r_h\le j\). The remaining at most \(k^2\) shifts contribute \(O(k^2 2^{-k/2})\). Since \(2s-r_h+1=s+(k-r_h)\), van der Corput gives
+\[
+ |S|^2\ll_C N^2 2^{-s}/H+N(D+H+1)R .
+\]
+In particular, if \(H\asymp(N2^{-s}/R)^{1/2}\ge1\) and \(D+H<p/(1+2\deg C)\), the relative pattern error is
+\[
+ O_C\left(\left(\frac{2^{3s}R}{N}\right)^{1/4}
+      +2^s\sqrt{\frac{(D+1)R}{N}}\right)
+\]
+when the displayed quantity is small. This retains the consecutive logarithmic constant throughout \(D=O(H)\), which includes logarithmic diameters and some polynomial diameters. It also permits any deterministic rule that inspects up to \(k\) distinct offsets within that diameter, choosing the next offset only from previously observed signs. Every nonzero transcript then corresponds to one fixed-offset pattern with the uniform relative estimate. Summing the errors shows that the transcript distribution has total variation \(o(1)\) from that of independent fair signs, under the same small-error condition. A rule allowed access to the full row index rather than just the queried signs is not covered.
