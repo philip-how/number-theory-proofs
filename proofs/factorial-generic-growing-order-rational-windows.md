@@ -4,10 +4,9 @@
 
 Fix a nonzero polynomial \(C\in\mathbb Z[T]\) and any integer radius \(H=H(X)\to\infty\) with \(\log H=o(\log X)\). Let
 \[
- W=\left\lfloor\min\left\{(\log(2H))\text{ replaced by its exponential bound below},
+ W=\left\lfloor\min\left\{\exp((\log(2H))^{1/3}),
                  \left(\frac{\log X}{\log(2H)}\right)^{1/2},
-                 (\log X)^{1/10}\right\}\right\rfloor ,
- \qquad\text{where the first term is }\exp((\log(2H))^{1/3}).
+                 (\log X)^{1/10}\right\}\right\rfloor .
 \]
 Thus \(W\to\infty\), \(W\le H^{1/2}\) for large \(X\), and \(\log H\gg(\log W)^3\). Choose a prime \(\ell\in[W^{1/16},2W^{1/16}]\), put \(E=\lfloor W^{1/16}\rfloor\), and consider primes \(p\in[X,2X]\) with \(p\equiv1\bmod\ell\).
 
