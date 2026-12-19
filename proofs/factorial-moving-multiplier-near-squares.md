@@ -78,3 +78,24 @@ Indeed, if the left side \(g\) were at most a sufficiently small constant times 
  |eJ|\ll Fg^2/P^2+\sqrt A\,g/P < W
 \]
 for large \(n\); the second term tends to zero because \(AW=o(F)\) throughout these ranges. Even the factor \(A\) need not be a square. The bound is potentially significant at high owner scales but very small for polynomial-size owners.
+
+
+## Single-owner cofactor windows with unrestricted moving powers
+
+At an actual contact \(p^r\mid F+c\), let
+\[
+ B=a(F+c)/p^r-b p^k
+\]
+for positive integers \(a,b\), integers \(r,k\ge1\), and a signed shift \(c\ne0\). These identities do not require \(p\) to be prime.
+
+When \(r=k\), complete the square in \(p^r\):
+\[
+ (2bp^r+B)^2=4ab F+B^2+4abc.
+\]
+For each fixed polynomial height bound on \(a,b,|c|,|B|\), there are just \(O((\log X)^2)\) exceptional factorial rows in \([X,2X]\), simultaneously for **all** \(r\), scales and shifts in those bounds. No union over coefficients or growth in \(r\) occurs. More generally there is density-one exclusion whenever \(\log(2+|B|)\le(1-\epsilon)L_X\), \(\log(2+|abc|)\le(2-\epsilon)L_X\), and \(\log(2+ab)=O(L_X)\), for fixed \(\epsilon>0\). This is a density improvement to the [abc-free matching-root results](factorial-noncoprime-matching-root.md), not a replacement for their pointwise bounds.
+
+There is a second direction, including some unequal very large powers and polynomial-size owners. If \(r+k\) is even, then
+\[
+ \big(b p^{(r+k)/2}\big)^2=ab F+b(ac-Bp^r).
+\]
+Thus on all but \(O((\log X)^2)\) rows there is no such contact with a fixed polynomial height bound on \(a,b,|c|,|B|,p^r\), even with \(k\) unbounded. More generally the same density-one conclusion holds if \(\log(2+ab)=O(L_X)\) and \(\log(2+|bc a|+b|B|p^r)\le(2-\epsilon)L_X\). This constrains cofactors that happen to be close to high powers of their owner; it places no restriction on a general cofactor outside those windows.
