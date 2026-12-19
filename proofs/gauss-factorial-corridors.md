@@ -85,4 +85,16 @@ $
 $
 The integer function $h+v_2(R_3(h))$ increases strictly on all of $\mathbb Z$: each forward step multiplies $R_3$ by $(3h+2)/3$ and hence increases the function by at least one. If $c$ is the same integer shift at both physical rows and $\gcd(c,6)=1$, the only candidate for any reflection pattern is $h=g=0$. For $|c|>1$, none of the four patterns then has $|A|=1$, so no common prime, even to the first power, can hit both corridors at these smaller widths. This does not address two unrelated primes.
 
+### Reflected pairs with nearly matching offsets
+
+The same rational-height method works even when the absolute offsets are polynomially large, provided the two offsets are close to each other. Let $d\in\{3,4,6\}$, $t=(p-1)/d$, $n=t+h$, and $n'=p-1-(t+g)$ with $|h|,|g|\le H\le p/10$ and both physical rows in $[0,p-1]$. If $p$ divides both $n!+c$ and $n'!+c$, then Wilson gives
+$
+ \frac{R_d(h)}{R_d(g)}\equiv(-1)^{t+g+1}c^2\pmod p.
+$
+The product ratio uses only $|h-g|$ factors. A sufficient size condition for this congruence to be an integer equality after clearing denominators is
+$
+ (1+c^2)\,[d(H+1)+1]^{|h-g|}<p .
+$
+Under that condition, if $h>g$ the reduced denominator is $d^{h-g}$, so equality to an integer is impossible. For $h<g$, the quotient has numerator $d^{g-h}$, and its denominator is a product of integers $|di-1|$ coprime to $d$. It can be integral only if all of those integers are $1$. For $d\ge3$ this forces $(h,g)=(-1,0)$, making the absolute quotient $d$. Thus the only possible equality with $h\ne g$ is $d=4$, $|c|=2$, $(h,g)=(-1,0)$, and $t$ even (the sign at this offset is $4(-1)^t$). For $h=g$, equality requires $|c|=1$ and $t+g$ odd. Again this rules out shared owners, not isolated owners.
+
 The evidence for these results is the proof above. A finite check up to $p=12{,}000$ verified 2,128 center identities, 53,072 offset transfers, and 655 actual divisibility hits across both branches, offsets from $-12$ to $12$, and shifts $\pm1,\pm2,\pm3$.
