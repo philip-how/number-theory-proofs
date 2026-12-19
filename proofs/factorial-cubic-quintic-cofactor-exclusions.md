@@ -117,7 +117,7 @@ Write the CRT coordinate maps as \(\lambda_i\) with residue degrees \(d_i\), \(\
  T_0\asymp p^{d/(2r_0)},\qquad
  K_0\asymp p^{1/4+\xi/2-d/(2r_0)}.
 \]
-Average translations \(x\mapsto x+t y\) over \(1\le t\le T_0\) and \(y\in[1,K_0]^d\). The relative boundary cost is \(O(T_0K_0/H)=o(1)\); removing \(y\) whose any component \(\lambda_i(y)\) is zero costs \(O(1/K_0)\). For the remaining \(y\), divide each \(\lambda_i(x)\) by \(\lambda_i(y)\), and let \(\nu(z)\) count pairs \((x,y)\) giving the resulting tuple \(z\). Then \(\sum_z\nu(z)\le O((HK_0)^d)\); Cauchy–Schwarz on the multiplicative energies and Chu's Theorem 1.8 give \(\sum_z \nu(z)^2\ll (HK_0)^d p^\epsilon\). The complete \(2r_0\)-th moment in \(z\) of \(\sum_{t\le T_0}\prod_i\psi_i(z_i+t)\) is
+Average translations \(x\mapsto x+t y\) over \(1\le t\le T_0\) and \(y\in[1,K_0]^d\). The relative boundary cost is \(O(T_0K_0/H)=o(1)\); removing \(y\) whose any component \(\lambda_i(y)\) is zero costs \(O(1/K_0)\). Likewise remove zero components of the original \(x\)'s at relative cost \(O(1/H)\). For the remaining \(y\), divide each \(\lambda_i(x)\) by \(\lambda_i(y)\), and let \(\nu(z)\) count pairs \((x,y)\) giving the resulting tuple \(z\). Then \(\sum_z\nu(z)\le O((HK_0)^d)\); Cauchy–Schwarz on the multiplicative energies and Chu's Theorem 1.8 give \(\sum_z \nu(z)^2\ll (HK_0)^d p^\epsilon\). The complete \(2r_0\)-th moment in \(z\) of \(\sum_{t\le T_0}\prod_i\psi_i(z_i+t)\) is
 \[
  \ll T_0^{2r_0}p^{d/2}+T_0^{r_0}p^d.
 \]
@@ -133,3 +133,18 @@ For the factorial application take \(T=p^{d(1/4+\xi)}\). Choose a bounded fundam
 The expression is the standard finite inclusion–exclusion form of the Dickman function (it obeys its delay equation). The sum of lattice errors is \(O_K(T/\log n+T^{1-1/d})\): for each positive \(j\), the number of prime-ideal tuples of product \(\le Y\le T\) is \(O_{K,j}(Y/\log n)\), by bounding the final prime and using the bounded reciprocal sum for the others, and one sums over dyadic products. Repeated primes have negligible reciprocal weight. If \(T<n\), all ideals counted are smooth.
 
 Every one of these smooth generators has \(\Psi=1\) by (2), regardless of its unit representative. But when \(\beta<4u_\ell/d\), choose \(\xi>0\) small enough that \(d(1/4+\xi)\beta<u_\ell\). The smooth fraction is then bounded strictly above \(1/\ell\), contradicting the box count. Throughout, the argument tests the particular local restrictions of (1); it places no condition on a cofactor that is not an exact multiple-of-\(\ell\) power.
+
+
+### A small composite kernel with a dominant prime
+
+The argument also constrains the cases where the \(\ell\)-power-free part has more than one prime. Write
+\[
+ N+s=D y^\ell,\qquad
+ D=\prod_{p\mid D}p^{e_p},\quad 1\le e_p<\ell,\qquad
+ M=\operatorname{rad}(D)>1.
+\]
+All its primes exceed \(n\). Fix \(\delta>0\) and \(1<\beta<4u_\ell/(\ell-1)\). There is no such representation with both \(M\le n^\beta\) and a prime \(p_*\mid M\) satisfying \(p_*\ge M^{1/2+\delta}\), for all sufficiently large \(n\).
+
+Indeed \(D\) is an \(\ell\)-th power locally at rational primes \(q\le n\), including \(q=\ell\) by the modulo-\(\ell^2\) unit test. In the Hilbert-symbol argument use \(D\) in place of \(p\). Its local valuation \(e_p\not\equiv0\bmod\ell\) at each prime of \(K\) over \(p\mid M\) gives the \(e_p\)-th power of the same residue character. Hence all the \(n\)-smooth ideals in the count still give value one for the global product of these characters.
+
+In the box argument replace \(p\) by \(M\) and choose \(H\asymp M^{1/4+\xi}\) with \(0<\xi<\delta/2\) sufficiently small that \(\beta(1/4+\xi)<1\) and \(d\beta(1/4+\xi)<u_\ell\). The energy of the full residue tuple is at most the energy obtained by retaining only its coordinates over \(p_*\). The latter is exactly the full-rank prime case of Chu's energy bound, available for both boxes because \(H\le\sqrt{p_*}\). The complete character moment factors over the residue fields of all primes dividing \(M\), whose sizes multiply to \(M^d\). Choose the fixed moment order large enough that \(T_0\asymp M^{d/(2r_0)}<n\); then a singleton among the shift parameters remains a singleton modulo every \(p\mid M\). Thus the moment and the resulting saving hold with \(M\) in place of \(p\). There are only boundedly many components since every \(p\mid M\) exceeds \(n\), and both box lengths are \(o(n)\), so the total loss from zero components is still negligible. The same unit-strip count now gives a smooth proportion above \(1/\ell\), contradicting the box estimate. This condition includes the single-prime case and certain uneven multi-prime kernels; it does not address a general cofactor.
