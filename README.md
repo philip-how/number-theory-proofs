@@ -4,6 +4,9 @@ Proofs, LaTeX sources, and Lean formalizations collected in December 2026. The g
 
 ## Selected results
 
+- **Actual factorial exclusions at five and seven twelfths.** Narrow Gaussian prime sectors contain enough primes to exclude every contact in logarithmically growing signed bands, accounting for either parity of the small coordinate. These are restrictions on one possible prime divisor, not fixed-shift squarefreeness. [Proof](proofs/twelfth-factorial-narrow-sector-exclusions.md)
+- **Deterministic rational corridors for shared factorial powers.** A Taylor truncation gives explicit polynomial-width no-contact bands for common prime-power divisors at fixed lags, with exact rational-root exceptions. [Proof](proofs/shared-factorial-prime-powers-rational-corridors.md) · [Additional reflected and sixth-anchor tests](proofs/gauss-factorial-corridors.md)
+
 - **Unconditional large squarefree parts of shifted factorials.** For each fixed nonzero shift, the product of odd-valuation primes exceeds `exp((1/6+o(1))(log n)^2/log log n)` on density-one rows. Growing blocks also have private odd-valuation primes. Neither claim excludes a separate square divisor. [Proof](proofs/shifted-factorial-large-parity-kernels.md)
 
 - **Smooth-core exclusions for actual factorial square divisors.** At endpoint and midpoint offsets, smooth classes can be ruled out almost to linear size on density-one rows. The bounds allow power or general cofactors, but do not cover unrestricted offsets. [Proof](proofs/sparse-shifted-factorial-displacements.md)
