@@ -123,3 +123,33 @@ The remaining congruences in the displayed progression are \(T\equiv0\pmod7\), \
 **Two full five-row blocks.** For all sufficiently large \(T\) in the quartic progression, the ten entries in each of the two blocks \(n-4,\ldots,n\) and \(n,\ldots,n+4\), taking both unit shifts on each row, are pairwise free of shared prime squares. Indeed, the nonexceptional transfer argument applies with \(Q+j\) for every fixed integer row offset \(j\): every critical value is still nonintegral. Within either block the only possible lag-four exception starts at one of \(n-4,n\), which the explicit factors clear. More generally in a symmetric block of radius \(O(\sqrt{\log_6 T/\log_7 T})\) with small fixed constant, the same effective argument clears every pair of entries except possibly opposite signs at lag four starting at other rows. Neither formulation removes a prime square that divides just one entry.
 
 **Verification artifacts.** The [Lean certificate](../formal/FactorialQuartic/ExplicitQuartic.lean) verifies the quartic identities, progression integrality, CRT constraints, factor bounds, and the absence of actual opposite-sign shared square divisors at lag four in both directions. It was kernel-checked with Lean 4.29.0 and Mathlib commit `8a178386ffc0f5fef0b77738bb5449d50efeea95`; its printed axioms are only `propext`, `Classical.choice`, and `Quot.sound`. The growing-lag radical estimate and the separate quadratic-splitting obstruction are not formalized in that file. The [Node certificate](../computations/explicit-factorial-progressions.js) separately checks the algebra, CRT, positivity, and finite local descent calculations using exact integers.
+
+
+## 6. The quartic rows can also clear four interior logarithmic bands
+
+Refine the quartic progression to
+\[
+             T\equiv22539374258710155\pmod {34858291711943700}.
+\]
+This is the subprogression obtained by taking the old progression parameter \(5\bmod9\). Its rows satisfy
+\[
+                n\equiv1\bmod9,\qquad n\equiv22\bmod25,\qquad n\ \text{odd}.
+\]
+In fact the new modulus is divisible by 2700, so the first residue follows by reducing the quartic numerator modulo 2700. For the second, write \(T=5s\) with \(s\equiv1\bmod5\), and reduce \(Q(T)=(25s^4-110s^2+40s+9)/12\) modulo 25. Odd \(T\) gives numerator \(4\bmod8\), and hence odd \(n\).
+
+For every fixed \(0<\eta<1/6\), for all sufficiently large such rows, neither \(n!+1\) nor \(n!-1\) has a prime divisor in any of the following split-prime bands:
+\[
+\begin{array}{ll}
+ p=3m+1,\quad & |n-m|\le\eta\log p/\log\log p
+                       \quad\text{or}\quad |n-2m|\le\eta\log p/\log\log p,\\
+ p=4m+1,\quad & |n-m|\le\eta\log p/\log\log p
+                       \quad\text{or}\quad |n-3m|\le\eta\log p/\log\log p .
+\end{array}
+\]
+Also the exact first- and fifth-sixth lines \(n=m,5m\) with \(p=6m+1\) have no such prime divisor.
+
+For thirds use the [classical cubic factorial identity](factorial-jacobi-anchor-square-gates.md): for \(p=3m+1\), \(L(m!)^3\equiv1\bmod p\) and \(4p=L^2+27b^2\), \(L\equiv1\bmod3\). At row \(n=m+s\), the step ratio to \(m!\) reduces to the rational \(\gamma_s(0)\) defined by the products of \(j-1/3\); its numerator and denominator have size \(p^{\eta+o(1)}\). Either signed contact forces \(L=\pm\gamma_s(0)^3\) as an integer equality: after denominator clearing, the congruence has size \(O(p^{1/2+3\eta+o(1)})<p\). For \(s>0\) the ratio has denominator divisible by 3 and numerator prime to 3; for \(s\le-2\) it has a denominator divisible by 4. For \(s=-1\), its cube is divisible by 3, impossible for \(L\). Thus only \(s=0\) remains, with \(L^2=1\), giving \(4n+1=9b^2\) at \(p=3n+1\), contrary to \(4n+1\equiv2\bmod3\). At the reflected third, reflection maps a signed contact to another signed contact at the lower third; the same analysis leaves only the exact line \(n=2m\), impossible on odd rows.
+
+For quarters, for \(p=4m+1=a^2+b^2\) the [classical quartic identity](factorial-interior-jacobi-tubes.md#quartiles) gives \(4a^2(m!)^4\equiv-1\bmod p\), hence \(4b^2(m!)^4\equiv1\bmod p\). In the same windows one has \(|b|=\gamma_s(0)^2/2\), now using steps \(j-1/4\), because the denominator-cleared signed square-root congruence has size \(p^{1/2+2\eta+o(1)}<p\). Positive and zero offsets give a noninteger value; negative offsets \(\le-2\) leave a denominator divisible by 5. The only remaining lower offset is \(s=-1\), giving \(|b|=8\) and \(a^2=4n-59\), a nonsquare modulo 3. Its reflected candidate has offset \(+1\), hence \(3a^2=4n-193\), impossible because \(n\equiv22\bmod25\) makes the right side divisible by 5 but not 25.
+
+For the exact sixths, the [sextic identity](factorial-jacobi-anchor-square-gates.md#a-single-formula-for-the-three-anchors) gives \(A^4(m!)^6\equiv(-1)^{m+1}\bmod p\), with \(4p=A^2+3b^2\) and \(A\equiv1\bmod3\). At the first sixth \(m=n\) is odd, so a signed contact gives \(A^4\equiv1\bmod p\) with \(p\equiv3\bmod4\), and therefore \(A^2\equiv1\bmod p\). As \(A^2<4p\) and \(A^2\equiv p\equiv1\bmod3\), one has \(A^2=1\) or \(A^2=1+3p\). The latter gives \(b^2=2m\), impossible for odd \(m\). The former gives \(b^2=8m+1=8n+1\), a nonsquare modulo 5 on this progression. At the fifth sixth \(n=5m\) is already impossible because \(n\equiv2\bmod5\). These are restrictions at specified interior lines and windows, not on all intermediate primes.
