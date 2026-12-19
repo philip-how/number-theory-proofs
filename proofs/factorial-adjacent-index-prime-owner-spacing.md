@@ -14,7 +14,7 @@ for positive primes \(P,Q\), where \(r\ge2\) is fixed. Let \(p=\min(P,Q)\), \(h=
 \]
 The same statement holds with any fixed positive gap between the factorial indices, using the later factorial for \(F\).
 * For \(r=2\), the same gap bound holds for all sufficiently large \(n\) whenever \(p\ge F^{1/3}n^{-\alpha}\), for any fixed \(\alpha<1/3\).
-* At square depth the bound also holds on almost every row without the last restriction on \(p\). There are \(O_{c,c'}(X/\log X)\) exceptional rows in \([X,2X]\). For \(|c|=1\), the bound is pointwise at all scales except possibly when \((c,c')=(-1,1)\), \(n+2\) is prime, and \(3\mid n\).
+* At square depth the bound also holds on almost every row without the last restriction on \(p\). There are \(O_{c,c'}(\sqrt X\log X)\) exceptional rows in \([X,2X]\). For \(|c|=1\), the bound is pointwise at all scales except possibly when \((c,c')=(-1,1)\), \(n+2\) is prime, and \(3\mid n\).
 
 When \(P=Q=p\) the two divisibilities imply \(p^r\mid c'-(n+1)c\); in particular equal owners cannot occur at the factorial sizes where the spacing bound is nontrivial.
 
@@ -75,3 +75,26 @@ The last exception can be pinned further. In the orientation \(p<p+2\) the small
         p^2(p+3)=4\frac{(q-1)!+1}{q},\qquad q=n+2 .
 \]
 Indeed \(a=4,\ b=q,\ B=\tfrac32 b h=3q\). Since \(p\equiv -1\bmod3\), the left side is \(2\bmod9\); the right side is \(4/q\bmod9\), forcing \(q\equiv2\bmod9\). The Wilson quotient on the right is odd, so \(p\equiv1\bmod8\). If \(q-1\) were three times a square, the quadratic resolvent squareclass \(3(q-1)\) would be trivial and the irreducible cubic would be cyclic. Its only possible finite ramification would be at \(q\), and tame total ramification in a cyclic cubic at a prime \(q\ne3\) requires \(q\equiv1\bmod3\) (Frobenius conjugates tame inertia by its \(q\)-th power). That contradicts \(q\equiv2\bmod9\); a cubic unramified everywhere is impossible. Thus \(q-1\) is not three times a square in the still possible exception.
+
+## Sieve for the adjacent exceptional rows
+
+The adjacent-row exceptional count improves to \(O_{c,c'}(\sqrt X\log X)\). If the local argument has an exceptional \(\ell>n+1\), then \(|d_0|=m_0\ell\) with \(m_0\) bounded, and \(\ell\mid b,\ \ell\nmid h\). Hence \(h^2\mid4m_0\), leaving a fixed finite set of positive gaps \(h\). On each sign and orientation branch put \(\kappa=\pm4/h^2\), so \(b=\kappa(c'-Ac)\) with \(A=n+1\), and put \(x=p^2(p+3h/2)\). For any test prime \(q\le X\) outside a fixed bad set, the exact first equation reduces to \(b x=a s_1\bmod q\), where \(a=2h\) and \(s_1\) is \(c'\) or \(Ac\). Thus respectively
+\[
+     A=\frac{c'(\kappa x-a)}{\kappa c x}
+     \quad\text{or}\quad
+     A=\frac{\kappa c' x}{c(\kappa x+a)}
+                       \pmod q .
+\]
+In each admissible case the denominator is nonzero by the original congruence and the nonzero fixed determinants. These are fixed Möbius maps of the value of the cubic \(p^2(p+3h/2)\). The cubic has two distinct simple critical points \(0,-h\), with distinct critical values \(0,h^3/2\). Its transitive geometric monodromy is \(S_3\), since it contains a simple transposition, and its finite-field value set therefore has size \(2q/3+O(\sqrt q)\) (the Frobenius classes with a fixed root). Each branch thus occupies at most a fixed fraction less than one of the residues for \(n\) at all large test primes. The additive large sieve with primes in \([\sqrt X/2,\sqrt X]\) gives \(O(\sqrt X\log X)\) integers \(n\in[X,2X]\), by the same [prime-test inequality](factorial-below-root-prime-owner-ratio-sieve.md#sieve-on-the-ratio-integer). Sum over the finite gap, sign and orientation menu.
+
+## A two-step extension on a fixed progression
+
+Let the later row now be \((n+2)!+c'\), put \(F=(n+2)!\), and let \(A=(n+1)(n+2)\) be the ratio to the earlier factorial \(n!\). Fix a positive integer \(M_0\) with \(M_0^2\ge12|cc'|\) and restrict to \(n+1\equiv0\bmod M_0^2\). In that progression the square-owner separation
+\[
+                    h>\eta_2(p^4/F)^{1/3}
+\]
+holds on almost every row when \(p\ge F^{1/3}n^{-\alpha}\) with fixed \(\alpha<1/6\). The exceptional count in a dyad is \(O_{c,c'}(X/\log X)\). It is pointwise for all large rows in that progression if \(|c|=1\), or if both the lower bound on \(p\) and the upper bound \(p\le F^{1/3}n^\beta\) for some fixed \(\beta<1/3\) hold.
+
+The cubic construction and irreducibility proof are unchanged with \(C=A c\). Now \(b h^2\asymp n^2\), so \(b\ll n^{2/3+2\alpha}=o(n)\), using \(b/h\ll n^{3\alpha}\). If some prime \(\ell>n+2\) divides \(h\), then \(\ell^2\) divides the linear-in-\(A\) integer \(d_0=c'-A c\); write \(d_0=k\ell^2\) with \(k=O_{c,c'}(1)\) and \(\ell\ll_{c,c'} X\). For each of the \(O_{c,c'}(X/\log X)\) primes in this range and each such \(k\), the quadratic equation determines at most two \(n\)'s, proving the density estimate. For \(|c|=1\), \(|d_0|<(n+3)^2\) at large \(n\), so this does not happen. Also, the additional upper bound on \(p\) implies \(h\ll n^{2/3}p/F^{1/3}\ll n^{2/3+\beta}=o(n)\) by the real cofactor drop and \(b h^2\asymp n^2\). Thus, under any of the stated alternatives, all prime factors of \(b h\) are at most \(n+2\), and the endpoint local argument still applies.
+
+The fixed progression ensures \(|\Delta_E|\le12|cc'|A/M_0^2\le(n+2)^2\). In the \(S_3\) case the Minkowski ideal representative has norm at most \((2/\pi)\sqrt{|\Delta_E|}\) (or \(\sqrt{|\Delta_E|}/2\) in the real case), so the unramified 3-cycle prime provided by its Artin class lies below \(n+2\). If it lies below \(\sqrt{n+2}\), strong Hensel applies. If it divides \(b h\), the endpoint local argument applies. Otherwise, a prime exceeding \(\sqrt{n+2}\) that divides \(A\) has valuation exactly one in \(A\), hence ramifies in \(E\), and cannot supply the unramified 3-cycle. All remaining primes have unit polynomial discriminant, so the actual factorial congruence gives a simple root modulo that prime. Each case contradicts a 3-cycle. This proves the two-step claim on the stated progression.
