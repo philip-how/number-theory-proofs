@@ -149,3 +149,26 @@ and \(G'(0)=1+\delta+O(\delta^2)\). Thus
                   2I-L=2-\pi/2+(3-\pi)\delta+O(\delta^2).
 \]
 Its inverse, integrated over \(0<y\le1\), proves (5) with uniform errors. This determines the corrections for the optimized one-kernel estimate, not for the true arithmetic aperture.
+
+
+### Exact one-dimensional optimizer when \(d^2>2y\)
+
+The wing equation also gives a numerical formula without optimizing over densities. Define
+\[
+ \alpha^2=\frac{\sqrt{1+4\delta^2}-1}{2},\quad
+ \beta^2=\frac{\sqrt{1+4\delta^2}+1}{2},\quad
+ U_0=\alpha+\beta,\quad V_0=\beta-\alpha,\quad S_0=\alpha^2+\beta^2.
+\]
+With \(l=L/2\), the centered wing \(h(x)=G(l+x)\) obeys \(h''(x)=-h'(-x)-\delta h(-x)\), hence \(h''''+h''-\delta^2 h=0\). Separating the even and odd parts in the reflected equation shows its solutions are linear combinations of
+\[
+ \cos(\beta x)+V_0\sin(\beta x),\qquad
+ \cosh(\alpha x)-U_0\sinh(\alpha x).
+\]
+The conditions \(h(-l)=0\) and \(h'(l)=0\) give the scalar equation
+\[
+             \tan(\beta l)=
+                  \frac{S_0+V_0\tanh(\alpha l)}
+                       {U_0+S_0\tanh(\alpha l)},\qquad
+           \arctan V_0<\beta l<\arctan U_0.                     \tag{6}
+\]
+To verify the location and uniqueness, \(G''+G\le0\) with a strict deficit gives \(L<\pi/2\): if \(L\ge\pi/2\), the integral formula for \(G'(\pi/2)\) would make it strictly negative. Since \(d^2>2y\), this implies \(\beta l<\pi/2\). The determinant of the two boundary equations has positive sign for \(\beta l\le\arctan V_0\) and negative sign for \(\beta l\ge\arctan U_0\) in that range. In between, the ratio of the trigonometric derivative at \(l\) to the value at \(-l\) is \(\beta(V_0-\tan(\beta l))/(1-V_0\tan(\beta l))\), strictly decreasing in \(l\). The corresponding hyperbolic ratio is \(\alpha(\tanh(\alpha l)-U_0)/(1+U_0\tanh(\alpha l))\), strictly increasing. Their equality is exactly (6), and there is only one solution in the stated interval. Determine the coefficients from \(h(-l)=0,h(l)=1\). Now \(I=\int_{-l}^l h(x)\,dx\) and the mass formula above give \(E_d(y)=y/[d+(y/d)(2I-2l)]\) exactly. When \(\tau>2\sqrt2\) this applies to every \(y\in(0,1]\) in the formula for \(D_\tau\).
