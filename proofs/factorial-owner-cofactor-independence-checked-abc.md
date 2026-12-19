@@ -53,3 +53,16 @@ Order the labels by decreasing \(p\), breaking ties arbitrarily. The total log w
 The log weight of primes at most \(n\) is \(O(n)\). Subtract both losses from the kernel bound to get the log mass in (3). A vector with a nonzero coordinate absent in all earlier vectors is independent of their span. For an above-\(n\) prime \(q\mid F+c\) with \(q\ne p\), \(q\mid Q_p\) and the defining identity implies \(q\nmid N_{p,d}\). Thus the original vector costs at most \(\log p\) more per transform if placed first, and itself has parity mass \(L-O_c(L/\ell_3(n))\) by the first radical argument.
 
 For (4), if \(p,q\le n^B\), each overlap costs at most \(4B\log n+O_c(1)\) even when \(p=q\). Summing over all other selected rows costs at most \((0.4+o(1))n\log n\), strictly below the kernel bound after dropping the small primes. In this case each vector has a prime private to the whole selection, with no ordering required.
+
+
+## Entire cofactor banks across all near-linear owners
+
+Fix \(0<\epsilon<1\), and put \(P_0=n(\log n)^{1-\epsilon}\). There is a second way to combine many owner families under the same checked input. For every owner \(n<p\le P_0\), set \(H=\lfloor p/4\rfloor\). Take the family with \(d=p-2U,\ H\le U<2H\), from the [unbalanced construction](factorial-superlinear-cofactor-rank.md). In this range its smooth choices number \((1-o(1))H\), since \(\log p/\log(n/2)=1+o(1)\). All are admissible and \(M_d=N_{p,d}/|c|\) has no prime factor at most \(n\).
+
+Set \(T_p=2pP_0\). Every shared prime above \(n\) between this row at \(p\) and any distinct admissible row at an owner \(q\le P_0\) divides one of \(d q-e p,\ d q+e p\), by the determinant identity; neither factor vanishes, and both have absolute size below \(2pq\le T_p\). Thus a parity prime \(>T_p\) at this row is private to it across **every** admissible transform at every owner in the band.
+
+For primes \(\ell>n\), a fixed owner's family has at most \(2(H/\ell+1)\) labels divisible by \(\ell\), by the congruence in \(d^2\). The total parity log mass from primes up to \(T_p\) in this family is at most \(O(H\log T_p+T_p)\). The squarefree part at each row has log weight \((1-o(1))n\log n\) by the checked-abc kernel estimate. Thus at most \(O(p/(\log n)^\epsilon)=o(H)\) labels fail to have a prime above \(T_p\). In total this gives at least a constant times
+\[
+ \sum_{\substack{n<p\le P_0\\ p^2\mid F+c}}p
+\]
+independent auxiliary rows, each with a private prime above \(2pP_0\). No bound on the number of actual owners is needed. The sum can be zero; this does not show on which factorial indices an owner exists.
