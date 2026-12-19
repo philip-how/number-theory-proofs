@@ -45,3 +45,21 @@ By (1), (2) applies at each fixed rational center $n/p=a/d$ within the physicall
 If $P$ factors over $\mathbb Q$, one can apply (2) factor by factor. Away from the finite primes dividing content or pairwise resultants, a prime can hit at most one irreducible factor $P_i$ of degree $r_i$ and multiplicity $e_i$; its required exponent in that factor is $\lceil k/e_i\rceil$. Apply (2) with these smaller parameters when $\lceil k/e_i\rceil\le r_i$; for a larger required exponent, $|P_i(n)|=O(p^{r_i})$ for $n=O(p)$ makes the claim immediate outside actual roots. In particular, repeated rational factors should not be silently treated as separable.
 
 A complementary endpoint for the exponent is available over the full $n=O(p)$ range: if $P$ is squarefree of degree $r\ge3$ and $p^r\mid P(n)\ne0$, then $P(n)/p^r$ is one of finitely many nonzero integers $m$. Each smooth projective model of $m y^r=P(x)$ has genus $(r-1)(r-2)/2\ge1$ by the usual ramification calculation, so Siegel's theorem gives only finitely many integral points for each $m$. This applies to separable factorial transfer polynomials at exponent equal to their degree, including unequal shifts; it gives no result at exponent two when the degree is larger.
+
+## A self-contained large-owner lag-four bound
+
+This weaker large-prime range does **not** rely on the quartic preprint. For fixed nonzero integers $c,e$ with $K=c(c+e)$ nonsquare, the number of $n\in(X,2X]$ with a shared $p^2$ at lag four for some $p>P$ is
+$$
+ O_{c,e}\left(\frac{Y}{\sqrt{\log(2Y)}}\right),\qquad Y=C_{c,e} X^4/P^2\ge1 ,
+$$
+and there are none if $Y<1$, with a suitable fixed $C_{c,e}$. In particular for the same shift, a density-one set of starts has no shared owner at $p\ge n^{3/2}(\log n)^{-1/4} w(n)$ for any $w(n)\to\infty$.
+
+In fact $F_4(n)=t^2-1$ with $t=n^2+5n+5$, so (1) implies $x^2-K=D p^2$ with $x=|c|t$, $D$ a positive integer at most $Y$ for large $X$. For each nonsquare $D$, let $\xi=x+p\sqrt D=x+\sqrt{x^2-K}$. The dyadic range of $n$ bounds the ratio of possible $\xi$ by an absolute constant for sufficiently large $X$. For two distinct possibilities $\xi_2>\xi_1$, the quotient $\gamma=\xi_2/\xi_1=(a+b\sqrt D)/K$ has norm one and $\gamma+\gamma^{-1}=2a/K\ge2+2/|K|$, since $a$ is an integer and $\gamma>1$. This gives $O_K(1)$ solutions per $D$ uniformly. If $D$ is square, factor $x^2-Dp^2=K\ne0$; no arbitrarily large solutions are possible. For any prime $\ell\mid D$ away from $2K$, the norm equation forces $(K/\ell)=1$. Thus $D$ has only split prime factors apart from fixed exceptions.
+
+For completeness, with the completely multiplicative indicator $f$ of these allowed primes, Chebyshev's estimate gives
+$$
+ \sum_{m\le Y} f(m)\log m
+ =\sum_{a\le Y} f(a)\sum_{\ell^k\le Y/a} f(\ell)^k\log\ell
+ \ll Y\sum_{a\le Y}\frac{f(a)}a\ll_K Y\sqrt{\log(2Y)} ,
+$$
+by the Euler product and Mertens' theorem in fixed progressions for the quadratic character of $K$. Separate $m\le\sqrt Y$ to obtain the count. For the same shift one can take the equation $t^2-2=Dp^2$ directly. Taking $P$ at the indicated threshold and summing dyadically gives the density conclusion; no monotonicity of $w$ is needed by replacing it with a smaller function tending slowly to infinity. When $K=0$ this argument does not apply. A nonzero square $K$ instead gives two factors of size $O(X^2)$ with fixed difference, so no $p\gg_{c,e}X$ can divide their product to depth two.
