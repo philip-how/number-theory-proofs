@@ -149,3 +149,36 @@ The calculation also works with one multiplier \(B_i=p_i^{r_i}\) per distinct ow
                   |G|^k\,\frac{\operatorname{lcm}_i g_i}{\prod_i g_i}.
 \]
 This is an exact same-row overlap calculation for all choices of distinct prime-power removals, after the fixed base extension. In particular if zero is not a branch, \(e=1\) and no translation at all is required for same-row disjointness. None of these field intersections proves existence or absence of a square owner.
+
+
+## 7. Sharp moving-shift threshold for the full discriminant law
+
+The fixed-\(c\) statement of §3 has a sharp extension with sign-dependent thresholds. Fix \(0<\delta<1\) and define
+\[
+ \begin{aligned}
+ m_+(\delta)&=\min\{m\ge3:\ m\text{ odd and }\delta<1-1/m\},\\
+ m_-(\delta)&=\min\{m\ge2:\ \delta<1-1/m\}.
+ \end{aligned}
+\]
+For shifts of sign \(\epsilon\in\{+,-\}\) with \(0<|c|\le e^{\kappa n}\), for every fixed \(\kappa<\log m_\epsilon(\delta)\), the formula of §3 holds uniformly for **arbitrary** \(B\le(n!+c)^{1-\delta}\). The exponent threshold is sharp, including the exact cap: for some fixed covers there are infinitely many shifts with \(\log|c|\le n\log m_\epsilon(\delta)\) and \(\log|c|=(\log m_\epsilon(\delta)+o(1))n\) whose discriminant is strictly deficient, even without a coincident branch. For the common range \(\delta<1/2\), the threshold is \(\log 3\) for positive shifts and \(\log 2\) for negative shifts.
+
+For \(a=0\), the argument by integer abc in §3 continues to hold because \(\log|c|=O(n)\); the gcd of \(x,c\) costs at most \(O(n)\). For \(a\ne0\), use the same fixed blown-up product with \(X=x/c\). The truncated count acquires at most \(\log\operatorname{rad}|c|=O(n)\) and \(h(X)=F-O(n)\). For each fixed Vojta allowance this gives the expected contact mass off finitely many fixed exceptional curves, as in §3. On any such curve carrying infinitely many eligible points, mark zeros and poles of \(X\) and poles of \(R\). The count is still \(O(n)\), so curve Vojta gives only two-mark genus-zero components. The [binomial reduction](factorial-cofactor-thin-set-escape.md) applies unchanged: there is a parameter \(s\) over a fixed field and fixed polynomials with
+\[
+       X=\lambda s^m,\quad R=G(s),\quad B/c=H(s),\quad G(s)H(s)=1+\lambda s^m.
+\]
+For clarity, the Laurent polynomial \(G\) cannot have a pole at zero because integrality at the primes of \(x\) would then require \(\log|c|\ge F-O(n)\). Any finite nonzero pole of \(H\) is excluded by abc on \(s-\alpha\): integrality of \(B=cH(s)\) would confine the primes of \(s-\alpha\) to the primes of \(c\) away from fixed bad places and the known primes of \(s\); these have log weight \(O(n)\), while \(h(s)\sim F/m\). A pole of \(H\) at zero likewise forces \(\log|c|\gg F\) by comparing valuations in \(x/c=\lambda s^m\). This is why the factorizations are polynomial and not arbitrary rational ones.
+
+If \(H\) is constant then \(\log B=O(n)\) and §1 gives the desired exact formula, including the resonance rule. Suppose \(H\) is nonconstant. Put \(d_G=\deg G\). Outside fixed ramified primes, valuations give \(v_q(c)\equiv v_q(x)\bmod m\), whence
+\[
+                  \log|c|\ge(\log m-o(1))n .
+\]
+Indeed for each fixed \(j\), the primes with \(v_q(n!)=j\) have total log weight \((1/(j(j+1))+o(1))n\), and
+\(\sum_{j\ge1}(j\bmod m)/(j(j+1))=\log m\) by summation by parts. Since \(G,H\) are both nonconstant, \(m\ge2\). Archimedean growth yields \(\log R=(d_G/m)(F-\log|c|)+O(1)\). The power cap therefore requires the **strict** inequality \(\delta<d_G/m\): equality would lose an unbounded \((d_G/m)\log|c|\) in the cofactor height.
+
+For an infinite subsequence put \(z=(n!/|c|)^{1/m}>0\) and select one of the finitely many phases \(s=\rho z\), \(\lambda\rho^m=\epsilon\). The polynomials \(G(\rho z)\) and \(H(\rho z)\) take real values at infinitely many real \(z\), so all their coefficients are real and their product is \(1+\epsilon z^m\). For negative shifts a proper factor leaves \(d_G\le m-1\). For positive shifts and even \(m\), \(1+z^m\) has no real root, so every positive-degree real factor has even degree and \(d_G\le m-2\). For positive shifts and odd \(m\), \(d_G\le m-1\). The bound \(1-2/m\) for an even \(m\ge4\) is no larger than \(1-1/(m-1)\) for the preceding odd exponent; \(m=2\) allows no proper positive-degree real factors. Therefore in all cases \(m\ge m_\epsilon(\delta)\), contrary to \(\kappa<\log m_\epsilon(\delta)\). This removes all nonconstant-\(H\) exceptions for each fixed Vojta allowance and proves the uniform formula on letting the allowance tend to zero.
+
+For sharpness let \(m=m_\epsilon(\delta)\) and take \(n=m\ell\). Write \(n!=k t^m\) with \(k\) its \(m\)-th-power-free kernel, and take
+\[
+ c=\epsilon k,\qquad B=k(t+\epsilon),\qquad R=\frac{t^m+\epsilon}{t+\epsilon}.
+\]
+For \(\epsilon=+\) the exponent is odd; for \(\epsilon=-\) every \(m\ge2\) is allowed. These are actual integer divisors and cofactors for large \(n\) and satisfy the power cap by the strict defining inequality. The same fixed factorial bins, with the remaining tail bounded by the primes \(q\le n/J+O(1)\) and residue weights at most \(m-1\), give \(\log k=(\log m+o(1))n\). The exact cap also holds: \((\ell!)^m\mid n!\), hence the \(m\)-th-power-free kernel \(k\) divides the multinomial coefficient \(n!/(\ell!)^m\), which is strictly less than \(m^n\) by the multinomial expansion. Thus these examples lie below the cap even with \(\kappa=\log m\). Consider the cover \(Y^2=R-1\) with unique finite branch \(a=1\), never resonant in these examples for large \(n\). Here \(R-1=t(t^{m-1}-1)/(t+\epsilon)\) is a polynomial with a simple zero at \(t=0\) and \(m-2\) distinct simple nonzero roots. Zero contributes only \(O(n)\) branch log weight because all primes of \(t\) are at most \(n\). For each nonzero root \(\alpha\), fixed-field abc on \(t-\alpha\) gives valuation-one weight \(\log t-o(F)\), because \(t\) has log prime support \(O(n)\). Thus the normalized discriminant is \(((m-2)/(2m)+o(1))F\) instead of the generic \(((m-1)/(2m)+o(1))F\). This proves sharpness in exponential scale. The sharpness examples use unrestricted divisors; powerful divisors were already covered by §1 for the much broader subfactorial range of shifts.
