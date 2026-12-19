@@ -117,3 +117,26 @@ For example, for every fixed \(\alpha<1\) the field separation is joint across *
            \ \ge\ \frac{m}{m^\alpha}\ \longrightarrow\ \infty .
 \]
 At the same index the trace fixes the magnitude and sign of the shift. Thus multiplicity remains at most three including the principal cases, and at most one outside them. For larger moving divisors with the same subpower logarithmic bound, this argument still separates pairs with different normalized factorial and sign; different original indices can then have the same normalized factorial, so injectivity in the original pairs need not hold.
+
+
+## 3. Fixed prime progressions, growing moduli, and several factorial indices
+
+Two refinements of the argument are useful. First, (1) may be restricted to \(p\equiv b\bmod q\) for fixed \((b,q)=1\), with the main coefficient further divided by \(\varphi(q)\). To prove this, use the same Fourier estimates with a fixed Dirichlet character \(\chi\bmod q\) multiplying \(\Lambda\). In the Vaughan decomposition \(\chi\) separates on each product of variables. In Type I, partition the inner variable by its classes modulo \(q\), and apply the derivative bound to each step-\(q\) progression; fixed changes of scales do not affect the saving. In Type II the character is part of the harmless coefficient in each variable. Orthogonality, and the ordinary prime number theorem in the fixed progression for the constant coefficient, now give the required smooth-band estimates.
+
+Second, for any integer modulus \(\ell=\ell(n)\ge2\) with \(\ell=n^{o(1)}\), the weighted distribution of \(v_p(n!)\bmod\ell\) tends to uniform in total variation, also in each fixed reduced prime progression. Explicitly, in the progression modulo \(q\), with normalization \(1/(n\log n)\),
+\[
+ \sum_{a\bmod\ell}
+ \left|
+ \frac{1}{n\log n}\!
+ \sum_{\substack{p\le n,\ p\equiv b\bmod q\\ v_p(n!)\equiv a\bmod\ell}}
+       v_p(n!)\log p-\frac{1}{\ell\varphi(q)}
+ \right|\longrightarrow 0 .                                   \tag{4}
+\]
+This is a total-variation assertion, not a relative asymptotic for each moving residue separately.
+
+Here are the uniform details. Fix the lower prime exponent \(\alpha\) and the band slacks \(\delta\) first, so the number \(J\) of coordinates is bounded and the oscillation margin is a fixed power. For Fourier frequencies \(|m_j|\le P^\zeta\), with a sufficiently small fixed \(\zeta>0\), the first active coefficient \(h_k=m_k/\ell\) has magnitude at least \(1/\ell\). The new oscillation parameter \(n|h_k|/P^k\) still lies in a fixed polynomial range with positive lower exponent after weakening the band margin. The ratios of higher coefficients to this first one are at most \(P^\zeta\). Their derivative contributions, including in Type II differences, are therefore smaller by \(O(P^{\zeta-1})\). The proof of (2) gives a power saving \(\sigma\) uniformly for these modes, taking fixed weakened parameter bounds first and then \(\zeta\) sufficiently small relative to \(\sigma/J\).
+
+For a uniform box estimate, smooth a box indicator from above and below in boundary strips of width \(P^{-\zeta/3}\), by Lipschitz functions of size at most one and Lipschitz constant \(O_J(P^{\zeta/3})\). Their integrals differ by \(O_J(P^{-\zeta/3})\). Convolve with the product Fejér kernel of degree \(\lfloor P^\zeta\rfloor\); its first absolute moment is \(O_J(\log(P)/P^\zeta)\), so the uniform approximation error is a negative power of \(P\). Each convolution has \(O_J(P^{J\zeta})\) Fourier terms of bounded coefficient size, and the uniform saving on its nonconstant terms gives another negative-power error. Thus every box has an absolute discrepancy bounded by a fixed negative power, uniformly in its endpoints. Summing that error over the \(\ell^J=P^{o(1)}\) residue cells costs \(o(1)\) on a dyad. Passing to the total variation across residue sums cannot increase the error. The discarded prime bands cost \(O(\alpha)+O_\alpha(\delta)\) in normalized total mass as in (1), and the floor replacement costs \(O(1/\log n)\). Send these errors to zero in that order to obtain (4). The same proof gives, for each fixed error tolerance, a sufficiently small positive power range for \(\ell\) uniformly with that tolerance.
+
+There is also a joint fixed-modulus version. Fix positive real \(\lambda_1,\ldots,\lambda_r\) which are linearly independent over \(\mathbb Q\). Then the residues of
+\(v_p(\lfloor\lambda_i n\rfloor!)\bmod\ell\), \(1\le i\le r\), are jointly uniform under prime weight \((\log p)/p\), normalized by \(\log n\); in a fixed reduced progression the total mass is \(1/\varphi(q)\). Indeed, outside the same narrow prime bands all \(\lfloor\lambda_i n\rfloor\) have the same fixed number \(J\) of active powers. A fixed Fourier vector gives coefficients \(\sum_i m_{ij}\lfloor\lambda_i n\rfloor/(\ell n)\) for \(x^{-j}\); at the first active \(j\) they tend to a nonzero constant by rational independence. Apply (2) in dimension \(rJ\). Each torus coordinate is uniform and the sums of cells for the \(r\) factorials use distinct groups of coordinates. The prime ranges between their largest endpoints differ only by a bounded ratio and have \(O(1)\) weight, so they do not affect the limit. This claim does not assert independence for rationally related factorial indices.
