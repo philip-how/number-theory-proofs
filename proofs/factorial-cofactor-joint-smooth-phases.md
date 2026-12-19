@@ -45,3 +45,28 @@ The integer rightmost sum is nonzero modulo some p_i² using its surviving term,
 ## Checks and limitations
 
 Exact BigInt tests at ten genuine n!±1 owner pairs n≤400,p≤25,000 passed 1,154 cofactor phase identities over squarefree dividing moduli and 528 two-owner gap identities in intersecting dyads. These do not prove the asymptotic estimates. The law samples many smooth denominators D far below n!. It does not upper-bound the probability that a specified prime becomes a witness in the first place. Large residue diversity is compatible with every row having a distinct owner; no unrestricted p² exclusion or fixed-shift breakthrough.
+## Polynomial spacing for actual cofactors
+
+The additive spacing statement extends to polynomial expressions, without any phase hypothesis. Take actual cofactors \(q_i=(n_i!+c_i)/p_i^2\), let \(n_0=\min_i n_i\), and put \(W=n_0!\), \(A_i=n_i!/W\). Let \(P\in\mathbb Z[T_1,\dots,T_r]\) have total degree \(d\), coordinate degrees \(d_i\), and coefficient \(\ell^1\)-norm \(\lVert P\rVert_1\). Put \(\mathcal M=\prod_i p_i^{2d_i}\). Then
+\[
+ \mathcal M\left(P(q_1,\dots,q_r)-P(c_1/p_1^2,\dots,c_r/p_r^2)\right)
+    \in W\mathbb Z .
+\]
+This follows by expanding the integer polynomial
+\[
+ G(t)=\mathcal M P\big((A_1t+c_1)/p_1^2,\ldots,(A_rt+c_r)/p_r^2\big)
+\]
+and using \(t=W\). In particular if \(P(c_i/p_i^2)\) is not an integer, its distance to the actual integer polynomial value is at least \(W/\mathcal M\). Even if it is integral, either the two values coincide or the same gap holds. This congruence needs no bound on the distances between the rows.
+
+There is full rigidity on short blocks. If \(n_0\le n_i\le n_0+H\), \(C=\max_i|c_i|\), and
+\[
+                  \mathcal M\lVert P\rVert_1(C+(n_0+H)^H)^d<W/4,
+ \tag{6}
+\]
+then any exact relation \(P(q_1,\dots,q_r)=0\) is already an identity on the rational affine line \(((A_i t+c_i)/p_i^2)_i\). More quantitatively, if \(G\) has degree \(j\ge1\), the sign of \(P(q_i)\) is its leading sign and
+\[
+                         |P(q_i)|\ge\frac{3 W^j}{4\mathcal M}.
+\]
+Indeed the sum of the absolute coefficients of \(G\) is bounded by the left side of (6); the nonzero leading coefficient is an integer of absolute value at least one and the lower terms at \(W\) have total absolute value less than \(W^j/4\). The degree-zero case is exact and gives the value \(G(0)/\mathcal M\).
+
+For example, for a multilinear \(P\) the denominator is only \(\prod_i p_i^2\), regardless of its total degree. At \(X\le n_i\le 2X\) and \(p_i\le(2X)^A\), (6) holds if \(2A r+dH\le(1-\epsilon)X\), the shifts are bounded, and \(\log \lVert P\rVert_1=o(X\log X)\), for any fixed \(\epsilon>0\). Thus the exact statements concern growing tuples of actual cofactors as well as fixed tuples. This rules out accidental low-height algebraic relations, not arbitrary isolated prime-square divisors.
