@@ -107,4 +107,14 @@ Let $P_j(Z)=\mathcal A((Q_B(Z)-Q_B(x))/(Z-x))$ (the subscript reflects the selec
 $$ \frac{a_j}{M}-\frac{P_j(j)}{Q_B(j)}=O_{B,K,H}(j^{-D-L}), $$
 using $j\asymp n$ and $H\ge D+L+2$. After clearing the fixed denominators on the polynomial side, this is smaller than the distance between unequal such rationals, because $L>K$ and $Q_B(j)\asymp j^D$. Thus equality holds. Since $p\nmid a_j$ (indeed $a_j\equiv -n!/j!\pmod p$), a fixed integral multiple of $Q_B(j)$ is divisible by $p$. This gives the endpoint count. The characteristic polynomial for an upwards recurrence can be reversed to use this statement because its extreme coefficients are nonzero.
 
+## Moving recurrences of bounded height
+
+The fixed-recurrence argument can be made uniform over a growing menu of rational recurrences. Fix $b\ge1$, $K>0$, and $0\le\eta<1$. Represent the reversed recurrence by an integral polynomial $B(W)=\sum_{i=0}^b b_i W^i$ with $b_0 b_b\ne0$ and $\max_i|b_i|\le n^\eta$. Choose a fixed integer $L$ with $(1-\eta)L>K$ and require the recurrence for the first $bL+L$ descending digits. For each such $B$, at most $bL$ top endpoints can qualify. In particular, provided $\eta<1/(b+1)$ and $M\le n^K$, the union of all these recurrences qualifies at only $O_{b,K,\eta}(n^{(b+1)\eta})=o(n)$ endpoints. A different recurrence may be chosen at each endpoint. This is a lower bound on the coefficient height of a short exact digit recurrence at almost all top positions, not a statement that the digits are random.
+
+Here are uniform bounds avoiding any issues with the sizes of characteristic roots. Write $B(W)^L=\sum_{k=0}^{D}g_k W^k$, $D=bL$, and use the integer polynomial $Q_B(T)=\sum_k g_k(T)_{\underline k}$. Its leading coefficient is $b_b^L$, coprime to $p>n$ for all sufficiently large $n$. Each $g_k=O_{b,L}(n^{\eta L})$. Multiplying $r_j/j!$ by $Q_B(j)$, splitting at $k$ in each summand as in the grid proof, and discarding all but the first $L$ following digits leaves
+$
+ \sum_{k=0}^D g_k\sum_{u=1}^L\frac{d_{j-k-u}}{(j-k)_{\underline u}}
+$
+modulo integers, with absolute error $O_{\theta,b,L}(n^{\eta L}j^{-L})$. Expand each displayed reciprocal through order $j^{-L}$; the expansion is uniform since $k,u$ are bounded. The formal orthogonality just proved makes these coefficients vanish. The error in the sum is $O_{\theta,b,L}(n^{1+\eta L}j^{-L-1})$ since digits are at most $n$, and the correction from $c/(M j!)$ is negligible. The resulting error is less than $1/M$. Thus $p\mid Q_B(j)$, and its degree controls the endpoint count. There are $O_b(n^{(b+1)\eta})$ integer coefficient vectors, establishing the union bound.
+
 Finite checks: the rescaling identity and digit-tail bound agreed with exact integer arithmetic in 18,363 test configurations on actual square witnesses. Separately, 1,920 quasipolynomial and 576 general-recurrence formal coefficient tests passed. These checks do not replace the proofs.
