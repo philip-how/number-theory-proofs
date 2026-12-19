@@ -1,0 +1,74 @@
+# Prescribed inert primes and strong bounds for factorial norm divisors
+
+*AI-assisted partial proof, 19 December 2026. These are uniform bounds on a family of quadratic norm divisors and applications to particular moving cofactors. They do not exclude unrestricted factorial square witnesses.*
+
+Fix \(0<\mu<1\), put \(Q=\exp(n^\mu)\), and take \(Y=\lfloor n^\mu/(\log n)^2\rfloor\). For **each sign separately**, there is a family of \(Q^{1-o(1)}\) signed squarefree \(D\) of that sign, \(|D|\le Q\), with the following property: uniformly for every nonzero primitive quadratic integer \(\alpha\in\mathcal O_{\mathbb Q(\sqrt D)}\),
+\[
+ \log\gcd(n!, |N(\alpha)|)
+        \le\frac12\left(\log n!-
+                       \sum_{q\le Y}v_q(n!)\log q\right)+o(n).
+ \tag{1}
+\]
+Here primitive means not divisible in the ring of integers by any rational prime. The same estimate holds for \(\gcd(n!,|D u^2-1|)\) for every integer \(u\). In particular these gcds are at most
+\((n!)^{(1-\mu)/2+o(1)}\). This works up to every fixed \(\mu<1\), with no hypothesis on character zeros.
+
+To apply this to a potential owner of a fixed shift \(c\ne0\), choose the sign of \(D\) opposite to \(c\). Suppose \(p>n\) is prime, \(k\ge2\) is fixed even and
+\[
+ n!=((rp)^k-1)\,|c|\,|D(dp)^k-1|,
+ \qquad r,d\ge1 .
+ \tag{2}
+\]
+Equivalently the tested cofactor of \(n!+c\) at depth \(k\) is
+\[
+                    |cD|r^k d^k p^k+c r^k-|cD|d^k .
+\]
+For all \(D\) in the relevant sign family, (2) forces
+\[
+                         \log(r/d)\ge (\mu/k-o(1))\log n!.
+ \tag{3}
+\]
+Thus a fixed factorial-power imbalance approaching \(1/2\) is forced when \(k=2\) and \(\mu\) is chosen close to one. This is a large family of *coefficient types*, not a bound for all \(D\) of this size or a bound on every actual cofactor. The uniform secondary-term result for individually controlled discriminants is [separate](factorial-secondary-prime-mass-cofactor-cones.md).
+
+## 1. Force the small primes, then average the remaining signs
+
+Put \(M=8\prod_{3\le q\le Y}q\), the product being over odd primes. Choose a single signed residue class \(a\bmod M\) with \(a\equiv5\bmod8\) and \((a/q)=-1\) at every odd prime through \(Y\). The Chinese remainder theorem gives a reduced class. For either chosen sign take all squarefree signed integers \(D\) of that sign in this class with \(|D|\le Q\). In particular \(D\equiv1\bmod 4\), so \(D\) itself is its fundamental discriminant and all primes \(q\le Y\), including 2, are inert. Since \(\log M=O(Y)=o(\log Q)\), the family has size
+\[
+    \frac{Q}{M}\prod_{q\nmid M}(1-q^{-2})+O(\sqrt Q)
+                            =Q^{1-o(1)}.
+ \tag{4}
+\]
+Use the standard squarefree Möbius expansion: for squarefree \(k\le\sqrt Q\) prime to the modulus, the condition \(k^2\mid D\) fixes one progression and costs \(Q/(M k^2)+O(1)\); extending the main sum past \(\sqrt Q\) is harmless. The same estimate holds with \(M\) replaced by \(M q_1\cdots q_t\) and any reduced class, for \(t\le2\) distinct primes \(Y<q_i\le n\). This is a uniform elementary count in these possibly large moduli. For the negative sign use the corresponding class for \(|D|\).
+
+Write \(w_q=v_q(n!)\log q\), and \(\chi_D(q)=(D/q)\). For distinct primes \(q,r>Y\) through \(n\), sum (4) in the reduced classes modulo \(Mqr\), weighted by \(\chi_D(q)\chi_D(r)\). The main terms cancel because the two Legendre symbol sums vanish. The omitted nonreduced classes at \(q\) or \(r\) contribute zero. The sum of errors, divided by the family size, is \(Q^{-1/2+o(1)}\), uniformly. The diagonal mean is at most one. Consequently
+\[
+ \mathbb E\left|\sum_{Y<q\le n}w_q\chi_D(q)\right|^2
+   \ll n^2\sum_{q>Y}\frac{(\log q)^2}{q^2}
+       + Q^{-1/2+o(1)}(\log n!)^2
+   \ll n^2\frac{(\log Y)^2}{Y}.
+\]
+We used \(w_q\le n\log q/(q-1)\). Likewise the expected ramified mass is \(o(n)\): only \(q>Y\) can divide \(D\), and counting \(q\mid D\) without the squarefree restriction gives family proportion \(O(1/q+M/Q)\) by CRT and (4). Markov and Chebyshev show that on all but a vanishing fraction of the family the ramified mass and the absolute signed mass above \(Y\) are both \(o(n)\), uniformly on that subfamily (for instance use a threshold \(nY^{-1/8}\)).
+
+The inert factorial log mass on this subfamily is therefore
+\[
+             \frac12\left(\log n!+\sum_{q\le Y}w_q\right)+o(n).
+ \tag{5}
+\]
+Here the signed mass through \(Y\) is exactly \(-\sum_{q\le Y}w_q\). The small-prime mass is
+\[
+       \sum_{q\le Y} w_q
+       = n\sum_{q\le Y}\frac{\log q}{q-1}+O(Y\log n)
+       = n\log Y+O(n)
+       =(\mu+o(1))\log n!
+\]
+by Legendre's formula and the prime harmonic estimate. This proves the uniform asymptotic needed for (1).
+
+## 2. Consequences for norms and actual owner cones
+
+An inert prime cannot divide the norm of a primitive quadratic integer, since the rational prime ideal remains prime and divisibility would force the element to be divisible by that rational prime. No inert prime divides \(|D u^2-1|\) either. Thus (5) can be subtracted from \(\log n!\) in either gcd, proving (1).
+
+In (2), the factor \(|D(dp)^k-1|\) divides \(n!\) and has the form \(|D u^2-1|\). Its log equals
+\[
+         \tfrac12\log n!-\tfrac k2\log(r/d)
+                        +\tfrac12\log(|D|/|c|)+O(1).
+\]
+Compare (1); since \(\log|D|\le n^\mu=o(n)\), this gives (3). There is no conclusion for owners whose cofactor is not of form (2). The reason the construction permits much larger discriminants than a pointwise prime number theorem in the discriminant modulus is that it averages the character signs above \(Y\), while fixing those below \(Y\) in a progression of modulus \(Q^{o(1)}\).
