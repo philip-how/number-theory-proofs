@@ -17,7 +17,7 @@ splits completely over \(\mathbb Q\), and \(Z=2p+h\) satisfies
 \[
                        8a n!=bZ(Z^2-3h^2)-4a(c+c').
 \]
-In particular no such pair of distinct shifts can share the window if they have the same sign, or if \(-3cc'\) is not a rational square. This includes \(\mathcal C=\{c,-c\}\). Even in the completely split exceptions there are only \(O_{\mathcal C,a,b}((\log X)^2)\) exceptional rows in \(X\le n\le2X\).
+If both owners are prime, even the completely split case is excluded at 3, so **there is at most one prime owner across the entire shift set**. For integer rather than prime owners, the completely split exceptions give only \(O_{\mathcal C,a,b}((\log X)^2)\) rows in \(X\le n\le2X\).
 
 Thus at square depth the one-owner window has radius a constant times \((n!)^{1/6}\). It complements the [larger-sieve zero-owner windows](factorial-matching-root-larger-sieve.md), which are narrower and usually empty.
 
@@ -57,5 +57,30 @@ Since both shifts are nonzero and distinct, the cubic is separable: its discrimi
                      -432h^6cc'/(c'-c)^2.
 \]
 An irreducible cubic has a fixed auxiliary prime where it has no root modulo that prime, by the derangement argument (ignore the finitely many denominator and discriminant primes). This contradicts the factorial identity for all sufficiently large \(n\). If the cubic is a linear factor times an irreducible quadratic, every inert prime away from the fixed bad primes forces its entire valuation of \(n!\) into the linear factor at \(Z\). The total logarithm of this mass is \((1/2+o(1))\log n!\), whereas the linear factor has log size \((1/3+o(1))\log n!\). This uses the same elementary factorial-mass argument as the [fixed-centre cubic exclusion](factorial-cube-root-square-exclusion.md#apply-to-the-genuine-cubic-equation). Thus the cubic splits entirely over \(\mathbb Q\). Its discriminant must be a rational square, which forces \(-3cc'\) to be a rational square. The dyadic count for the resulting fixed polynomial(s) follows from the [uniform polynomial-factorial bound](factorial-polynomial-uniform-count-and-multiplicities.md#a-uniform-dyadic-count).
+
+### The split case has no pair of prime owners
+
+If the cubic splits over \(\mathbb Q\), divide its three roots by \(h\) and call the results \(u,v,w\). Then \(u+v+w=0\) and \(u^2+uv+v^2=3\). Put \(m=\min(v_3(u),v_3(v))\), and write \(u=3^m U,\ v=3^m V\) with \(U,V\in\mathbb Z_3\) and at least one unit. The expression \((U-V)^2+3UV\) has valuation zero if \(U,V\) differ modulo 3, and valuation one if \(U=V\ne0\bmod 3\). Since its valuation plus \(2m\) equals one, we must have \(m=0\), and \(u,v,w\) all give the same nonzero residue \(\sigma\) modulo 3. In particular each rational root \(h u,h v,h w\) is 3-adically integral and congruent to \(\sigma h\bmod3\).
+
+The cubic factorial identity forces \(Z\equiv\sigma h\bmod3\) for all sufficiently large \(n\): after factoring the cubic, its product has positive 3-adic valuation, and all three differences have the same residue. Thus at least one of \(p=(Z-h)/2\) and \(p'=(Z+h)/2\) is divisible by 3. They are large, so they cannot both be prime.
+
+## Separation without any rational centre
+
+In fact the separation of prime owners admits a bound independent of any chosen scale. For fixed \(r\ge2\) and the same finite shift set, take any two distinct primes \(p<p'\) with \(p^r\mid n!+c\) and \(p'^r\mid n!+c'\). For all sufficiently large \(n\) they satisfy
+\[
+                        p'-p>\eta_r(p^{r+2}/n!)^{1/3}
+\]
+for a sufficiently small positive \(\eta_r\). In particular, throughout any fixed multiplicative band around \((n!)^{1/(r+1)}\), the separation is \(\gg (n!)^{1/(3(r+1))}\): no choice of a rational centre is needed. The bound becomes nonvacuous when \(p\) is sufficiently above \((n!)^{1/(r+2)}\).
+
+Suppose instead that \(h=p'-p\) is positive and at most the stated bound. Write \(F=n!\), \(q=(F+c)/p^r\) and \(q'=(F+c')/(p+h)^r\). The proposed upper bound and \(p^r\le F+c\) imply \(h\ll p^{2/3}\), and \(h\ge1\) forces \(p\to\infty\). The rational centre may be chosen adaptively by setting \(a=rh,\ b=q-q'\). Here \(q>q'\): if not, \(q'(p+h)^r-q p^r\) is at least \(q((p+h)^r-p^r)\to\infty\), contradicting the fixed difference \(c'-c\). Taylor expansion now gives
+\[
+ b=O_r(Fh/p^{r+1})+O_{\mathcal C}(p^{-r}),\qquad
+ B=a q-bp=O_r(Fh^2/p^{r+1})+O_{\mathcal C}(p^{1-r})
+\]
+and the same latter bound for \(B'=a q'-b(p+h)\). Crucially \(b(r+1)h+B'-B=0\) exactly by this adaptive choice of \(a\). The second integer comparison above, after division by \(h p^{r-1}\), therefore has error
+\[
+                   O_r(Fh^3/p^{r+2})+o(1).
+\]
+Take \(\eta_r\) sufficiently small to obtain \(B'=-b(r+1)h/2\). For \(r\ge3\) the cubic-in-\(h\) term dominates the fixed-shift left side \(a(c'-c)=O_{\mathcal C,r}(h)\), as \(p\to\infty\), \(b\ge1\), and \(h\ge1\). For \(r=2\) the exact relation reads \(b h^2=-4(c'-c)\), leaving a finite list of fixed \(a,b,h\). The cubic classification and the split-case prime argument already proved exclude each such pair for sufficiently large \(n\).
 
 The proof does not impose any restriction on a single isolated \(p\) in this window. In particular, it does not upgrade these broad one-owner windows to zero-owner windows.
