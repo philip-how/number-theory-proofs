@@ -67,3 +67,16 @@ There are two complementary private-prime ranges.
       \le \tfrac{k}{2}H(H+1)\log(N+H)+O_k(H+1),
   \]
   by the direct ratio determinant \(cR-d\) in the appropriate direction, and the fixed difference at equal indices. This leaves private valuation-one mass at least \((1-kH^2/(2N)-o(1))N\log N\) in each term. Thus one can assign each term a prime of valuation one, private across the entire block, exceeding \((1-kH^2/(2N)-o(1))N\log N\). This gives a constant-scale refinement of the earlier \(o(\sqrt N)\) private-block argument.
+
+
+## Independence for arbitrarily many separated labels
+
+The proof of (1) in fact gives the uniform bound
+\[
+ \log\gcd(V_{n,c},V_{m,d})
+   \ll_C \sqrt{n m(1+\log(m/n))\log m}\quad(n\le m).
+ \tag{4}
+\]
+For the short-gap case \(n\) and \(m\) are comparable, so this is equivalent to the earlier bound. For the long-gap case it is the uncollapsed optimized bound; if the optimal \(Q\) is below \(2\), then \(n\log m<2\sqrt{n m(1+\log(m/n))\log m}\), so the trivial bound suffices here as well.
+
+In particular, for each \(C\) there is a fixed \(\kappa_C>0\) such that any collection with distinct normalized shifts, sufficiently large indices, and at most \(\kappa_C\sqrt{\log(2^j)}\) labels in each dyadic interval \([2^j,2^{j+1})\) is independent modulo every exponent. There is no global bound on the number of labels; for infinite collections this means all finite relations. To see this, choose a largest-index active label \(m\) in a finite relation. The contribution to its forbidden log mass from a label \(j\) dyadic scales below it is \(O_C(m\sqrt{\log m}\,2^{-j/2}\sqrt{1+j})\) by (4), with the first two scales bounded by \(O_C(m\sqrt{\log m})\). The series of weights converges. Each scale has at most \(\kappa_C\sqrt{\log m}\) labels, up to an absolute constant for its own dyad. Thus a sufficiently small \(\kappa_C\) leaves positive private valuation-one mass at the pivot by (3). In particular, the conclusion holds for any fixed number of labels per dyadic interval beyond a large enough threshold.
