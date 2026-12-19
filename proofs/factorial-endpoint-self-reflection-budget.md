@@ -20,7 +20,7 @@ On odd \(n\), let \(T(X)\) count rows \(n\le X\) for which \(n!+1\) has no divis
 \]
 In particular the endpoint cannot cover all sufficiently large odd rows at this calibrated aperture. The improvement combines two effects: choosing a point just before a parity-lattice crossing gains two units of aperture, and charging a reflected row's *own* depth-\(e\) witness gains another \(e\) units. The latter is specific to the feedback argument; the former also applies to the earlier [critical-envelope budget](factorial-two-corridor-critical-envelopes.md). With the cutoff \(G_*(n)+K+\gamma/\log n\) for any fixed \(K<e+3/2\), the same argument gives \(T(X)\ge((e+3/2-K)/(e+1)+o(1))\sqrt X\).
 
-The same conclusion holds on even rows if a row is counted as clean whenever **at least one** of the two shifts \(n!\pm1\) has no divisor \(p^e\) in the interval. More generally, for fixed positive integers \(a,c\) and odd rows, count a row as clean whenever at least one of \(a n!+c\) and \(c n!+a\) has no such prime-power divisor. Formula (1) holds with \(C_\gamma\) replaced by \(C_\gamma-\log c\) (or by \(C_\gamma-\log a\) upon swapping the two labels), provided the resulting constant is positive.
+The same conclusion holds on even rows if a row is counted as clean whenever **at least one** of the two shifts \(n!\pm1\) has no divisor \(p^e\) in the interval. More generally, for fixed positive integers \(a,c\) and odd rows, count a row as clean whenever at least one of \(a n!+c\) and \(c n!+a\) has no such prime-power divisor. Formula (1) holds with \(C_\gamma\) replaced by \(C_\gamma-\log(c/a)\) (or by \(C_\gamma-\log(a/c)\) upon swapping the two labels), provided the resulting constant is positive.
 
 ## Reflection and feedback
 
@@ -46,13 +46,13 @@ The same formula holds for even terminal \(S\) and the even sum (omit \(s=0\) if
  =F(S)+(\tfrac34-\tfrac e2)S\log S+\tfrac{2e-3+\log(2\pi)}4S+O(\log(S+2)).
  \tag{2}
 \]
-For instance, the \(S\log S\) term of \(B(S)\) is the sum of the upper half-endpoint correction \(S\log S/2\) and the contribution \(S\log S/4\) of \((\log s)/2\) in Stirling. The missing parent charges in (2) cost at most \(e T(S)\log S+O(1)\), accounting also for the finitely many small parents. The affine marker adds \((S/2)\log c+O_{a,c}(1)\).
+For instance, the \(S\log S\) term of \(B(S)\) is the sum of the upper half-endpoint correction \(S\log S/2\) and the contribution \(S\log S/4\) of \((\log s)/2\) in Stirling. The missing parent charges in (2) cost at most \(e T(S)\log S+O(1)\), accounting also for the finitely many small parents. For the affine marker, the fixed factor \(a\) divides \(c s!+a\) for all sufficiently large \(s\), and none of it can be charged to the parent or child prime. Divide it out first. The resulting marker adds \((S/2)\log(c/a)+O_{a,c}(1)\).
 
 At the chosen endpoint \(Y\), we have \(S\le G_*(Y)+e-3/2+\gamma/\log Y+O(Y^{-1/2})\). Since the right side of (2) is eventually increasing, expansion there gives an excess over \(Y(\log Y-1)/2\) of at most
 \[
        \big((\gamma+\log(2\pi))/2+o(1)\big)\sqrt Y .
 \]
-Indeed the increment \(e-3/2\) in \(F\) cancels the \(S\log S\) term and supplies \(-(e-3/2)S/2\); the \(\gamma/\log X\) increment supplies \((\gamma+o(1))S/4\). Finally \(S\sim2\sqrt Y\). An affine marker adds \((\log c+o(1))\sqrt Y\). For a smaller fixed offset \(K<e+3/2\), the expansion lowers the budget by \(((e+3/2-K)/2+o(1))\sqrt Y\log Y\), which gives the stated stronger count even without the next gain.
+Indeed the increment \(e-3/2\) in \(F\) cancels the \(S\log S\) term and supplies \(-(e-3/2)S/2\); the \(\gamma/\log X\) increment supplies \((\gamma+o(1))S/4\). Finally \(S\sim2\sqrt Y\). An affine marker, after the fixed factor is removed, adds \((\log(c/a)+o(1))\sqrt Y\). For a smaller fixed offset \(K<e+3/2\), the expansion lowers the budget by \(((e+3/2-K)/2+o(1))\sqrt Y\log Y\), which gives the stated stronger count even without the next gain.
 
 There is also a gain \((2-o(1))\sqrt Y\) from charging each selected prime by \(\log p\), not just \(\log n\). We recall it to keep the calculation self-contained. In this paragraph write \(X=Y\); on any sequence where \(T(X)=o(X)\), sort the bad rows as \(n_i\) and their complements separately as \(s_i\). For any selected complement \(s\), \(s\le(2+o(1))\sqrt n\), hence \(p\gg s^2\) and the corresponding marker has at most \((1/2+o(1))s\) eligible prime charges. Summing over one parity gives \(s_i\ge(1-o(1))\sqrt{8i}\) for \(i\) bounded below by a positive fraction of \(X\). The sorted bad rows satisfy \(n_i\le2i+o(X)\). For each actual pair,
 \[
