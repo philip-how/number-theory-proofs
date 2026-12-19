@@ -1,10 +1,10 @@
 # Quintic cofactor shapes at actual square owners
 
-*AI-assisted proof note, unconditional.* Fix a separable quintic \(f\in\mathbb Z[T]\), a nonzero integer \(c\), and \(A>0\). The number of triples \((n,p,Y)\) with \(X\le n\le2X\), prime \(n<p\le X^A\), integral \(Y\), and
+*AI-assisted proof note, unconditional.* Fix any quintic \(f\in\mathbb Z[T]\), a nonzero integer \(c\), and \(A>0\). The number of triples \((n,p,Y)\) with \(X\le n\le2X\), prime \(n<p\le X^A\), integral \(Y\), and
 \[
  n!+c=p^2 f(Y)
 \]
-is \(O_{f,c,A,\epsilon}(X^\epsilon)\) for each \(\epsilon>0\). The conclusion also holds for nonseparable \(f\) if its geometric monodromy is affine as described below. It neither assumes that the actual specialization has full symmetric group nor rules out other cofactor shapes.
+is \(O_{f,c,A,\epsilon}(X^\epsilon)\) for each \(\epsilon>0\). It neither assumes that the actual specialization has full symmetric group nor rules out other cofactor shapes.
 
 ## 1. The arithmetic and geometric alternatives
 
@@ -21,11 +21,20 @@ Use the affine invariant, with indices in \(\mathbb F_5\),
 \]
 Indeed an affine permutation preserves the unordered pairs symmetric about an index and permutes the two summands. The formal orbit product over the six cosets of \(H\) has coefficients symmetric in the five roots of \(F(T)-t\), hence gives a polynomial \(R(U,t)\) with fixed polynomial coefficients. None of its branches in \(U\) is constant: in the expansion at \(t=\infty\), order the leading fifth roots of unity with exponents \([1,2,0,3,4]\). The ten terms have exponent multiplicities \([6,1,1,1,1]\) modulo 5, so this branch of \(W\) has leading coefficient \(6+\zeta+\zeta^2+\zeta^3+\zeta^4=5\) at order \(t^{4/5}\). All six coset branches are conjugate under \(A_5\), because \(H\) contains the odd permutation \(i\mapsto2i\). This reasoning also applies if some branches coincide as algebraic functions.
 
-In an affine arithmetic specialization, label the roots so that \(H\) contains the actual group, giving a rational value \(w\) of the invariant. It is integral away from \(p\). Its \(p\)-valuation is at least \(-8/5\), hence at least \(-1\) by rationality; consequently \(u=p w\) is an integer. Since \(F\) is separable, at \(t=0\) its roots, and hence each of the six invariant branches, are analytic. On any assignment for large \(p\),
+In an affine arithmetic specialization, label the roots so that \(H\) contains the actual group, giving a rational value \(w\) of the invariant. It is integral away from \(p\). We show that it is also integral at \(p\), using the depressed condition rather than any separability of \(F\) at \(t=0\).
+
+In a local splitting field containing \(\theta\) with \(\theta^5=C/p^2\) and the fifth roots of unity, each \(\alpha_i/\theta\) is a unit satisfying
 \[
- w=\beta+O_{f,c}(p^{-2})
+ v_p\big((\alpha_i/\theta)^5-1\big)\ge 4/5.
 \]
-for a fixed branch limit \(\beta\). If \(p\mid u\), the integer \(w\) is bounded; each of its finitely many values gives finitely many \(p\) because \(R(w,t)\) is not the zero polynomial in \(t\). Otherwise, in a dyad \(P\le p\le2P\) and for one branch, fix \(p_0\) and its \(u_0\). The integer \(E=p_0u-pu_0\) has bounded size and determines \(p\bmod p_0\), since \(p_0\nmid u_0\). This gives \(O_{f,c}(1)\) such primes per branch per dyad. Thus arithmetic affine specializations in this geometric case contribute only \(O_{f,c,A}(\log X)\) candidate primes.
+The missing \(T^4\) term makes the lowest valuation possible among the lower terms that of a coefficient times \(\theta^{-2}\). The five distinct roots of unity remain distinct modulo the maximal ideal for \(p\ne5\); thus each normalized root differs from a unique \(\zeta^{j_i}\) by valuation at least \(4/5\), and the five labels \(j_i\) are distinct.
+
+The ambient inertia group fixes \(\zeta\) but has an element sending \(\theta\) to \(\zeta^k\theta\) with \(k\ne0\), because \(\theta\) has nonintegral valuation. The approximation labels then show that this element induces a nontrivial 5-cycle on the roots. In the affine indexing that element is a translation \(i\mapsto i+h\), so \(j_{i+h}=j_i+k\). Hence \(i\mapsto j_i\) is affine. For \(\beta_i=\theta\zeta^{j_i}\) it follows that
+\[
+ W(\beta)=2\theta^4\sum_i\zeta^{4j_i}=0,\qquad
+ v_p(\alpha_i-\beta_i)\ge 2/5.
+\]
+Every term in \(W(\alpha)-W(\beta)\) contains at least one such difference and at most three factors of valuation \(-2/5\), so its valuation is at least \(-4/5\). Since \(w=W(\alpha)\) is rational, this makes \(w\) \(p\)-integral. All roots are bounded archimedeanly as \(p\to\infty\), regardless of repeated roots at \(t=0\), and \(w\) is an integer. It therefore takes only finitely many values. Each such value gives finitely many \(p\), by the absence of a constant branch of \(R(U,t)\). This bounds the affine arithmetic specializations in the geometric large-group case by a constant depending on \(f,c\).
 
 ## 3. Geometric affine group
 
