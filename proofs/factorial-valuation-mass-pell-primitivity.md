@@ -101,3 +101,19 @@ For any fixed finite menu of nonzero shifts \(c\), the squarefree part
 is injective on all large pairs \((n,c)\) outside the positive principal case \(c>0\) and \((n!+c)/c\) a square. Even including those principal pairs, each value occurs at most three times among large pairs.
 
 Indeed the displayed squarefree part is exactly \(\Delta\), as the normalization divides the product by \(C^2\). For a fixed \(\Delta\) and a fixed exponent \(e\in\{1,2,4\}\) in (3), the trace \(4n!/|c|+2\operatorname{sgn}c\) is prescribed by the same fundamental unit. If two different pairs gave this trace, then \(C'n!-Cm!\) would be bounded by a constant depending only on the finite menu. For \(m\ne n\) this is impossible once both indices are large, by the factorial ratio of the larger index to the smaller one. For \(m=n\), it forces \(C'=C\) and then equal signs. Thus at most one pair has any given field and exponent. The nonprincipal pairs all have exponent one. This is a pointwise separation of the *twisted* squarefree parts, not of \(\operatorname{sf}(n!+c)\) itself.
+
+
+### Uniformity for moving divisors of the factorial
+
+The Pell conclusions also hold uniformly if the shift \(c\) moves with \(n\), as long as \(C=|c|\mid n!\) and \(\log(2+C)\le n^{o(1)}\) uniformly in the range in question. To see this, in the parity-mass argument discard primes dividing \(C\) rather than changing each residue. Their entire factorial valuation mass is
+\[
+ O\!\left(n\big(1+\log(2+\log(2+C))\big)\right)=o(n\log n).
+\]
+Indeed split the sum \(n\sum_{p\mid C}\log p/(p-1)\) at \(\max(2,\log(2+C))\), using Mertens below it and the logarithmic budget of \(C\) above. The primes in \((n/2,n]\) outside \(C\) still give \(\log a\gg n\), since the total log mass removed there is \(o(n)\). The rest of the proof of (3), including the uniform bound \(e=O(\log n)\), is unchanged.
+
+For example, for every fixed \(\alpha<1\) the field separation is joint across **all** integer shifts \(0<|c|\le n^\alpha\), not just a fixed finite menu. Such shifts divide \(n!\) in absolute value. Equality of traces for a fixed field and unit exponent requires the two normalized factorials to be equal or differ by one. They are both even for large indices, so the latter is impossible. For indices \(n<m\), their normalization ratio obeys
+\[
+       \frac{m!/|c_m|}{n!/|c_n|}
+           \ \ge\ \frac{m}{m^\alpha}\ \longrightarrow\ \infty .
+\]
+At the same index the trace fixes the magnitude and sign of the shift. Thus multiplicity remains at most three including the principal cases, and at most one outside them. For larger moving divisors with the same subpower logarithmic bound, this argument still separates pairs with different normalized factorial and sign; different original indices can then have the same normalized factorial, so injectivity in the original pairs need not hold.
