@@ -1,0 +1,90 @@
+# Quantitative digit screens for actual factorial cofactor residuals
+
+*AI-assisted proof note, 19 December 2026. This quantifies a prior digit method and applies it to actual two-sided cofactor congruences. It does not exclude arbitrary residuals or prove squarefreeness.*
+
+Use the notation \(N=n!/|c|=a b^R\), \(N+s=D y^R\), \(s=\operatorname{sgn}(c)\), fixed \(c\ne0\), and \(R\)-power-free \(a\). A forward residual is \(r_f=D-a k^R\), and a reverse residual is \(r_b=a-D k^R\). Write \(U_p(x)=x/p^{v_p(x)}\). All density statements below refer to integer \(n\) in a dyad \([X,2X]\).
+
+## Two applications
+
+**Growing roughness of the power parameter.** For fixed \(R\ge2\), put
+\[
+ \beta_R=1-\frac1{R\varphi(R)}
+                 \sum_{u\in(\mathbb Z/R\mathbb Z)^\times}\frac1{\gcd(R,u-1)}.
+\]
+On all but \(o(X)\) rows, the number of integers \(1\le w\le W\) that can serve as parameters of actual pure residuals \(r_f=s w^R\) or \(r_b=-s w^R\), in either direction, is
+\[
+                    \ll_{c,R}
+              W(\log\log X)^{-\beta_R+o(1)}
+               \qquad\bigl(W\ge \exp(C_R\sqrt{\log X})\bigr).
+\]
+The same bound holds if the corresponding Wang-shaped offsets \(s\,2^{R/2}w^R\) and \(-s\,2^{R/2}w^R\) are included when \(8\mid R\). This is a count of allowable parameters, not a heuristic about whether a representation exists. In particular \(\beta_2=3/4\).
+
+**Growing high-precision screens at finitely many fixed primes.** Fix a nonempty finite set of odd primes \(\mathcal P\). Take \(M_p=p^{u_p}\) to be the largest power of \(p\) at most \(\exp(\kappa\sqrt{\log X})\), for sufficiently small constant \(\kappa>0\), and put \(h_p=u_p+1\). Simultaneously for every \(R\) divisible by \(\prod_{p\in\mathcal P}M_p\), the number of rows admitting a forward residual divisible by \(\prod p^{h_p}\), or a reverse residual divisible by \(\prod p^R\), is
+\[
+                        O_{c,\mathcal P}\!
+                        \left(\frac{X}{(\log X)^{|\mathcal P|/2}\prod_{p\in\mathcal P}M_p}\right).
+                    \tag{1}
+\]
+The same bound, with the constant also depending on the specified local classes, holds when the divisibility condition in either direction is replaced by all the conditions
+\[
+     r/s\equiv q_p\bmod p^{h_p},\quad p\nmid q_p,\quad q_p\ne\pm1 ,
+                    \tag{2}
+\]
+where the integers \(q_p\) are fixed. There is no bound on the size of the residual in (2). The event can include either direction and may choose its representation and depth differently at each row.
+
+## Quantifying the digit method
+
+We use the digit-window identity and carry/CRT argument of [Howe–Huffman–Kohlmeier–Kruer](https://hexagonmath.org/pdf/2611.00310v1), Theorem 1.1 and Sections 2–4. Their stated joint distribution theorem takes the primes, unit depths, and valuation moduli fixed. For the growing ranges above, the useful additions are uniform contraction at arbitrary fixed boundary digits and an explicit contraction for pure valuation characters.
+
+At a prime \(p\), let \(h\ge1\), write \(E=v_p(n!)\), and consider a character \(e(uE/M)\chi(U_p(n!))\) with \(e(x)=\exp(2\pi i x)\). By their Lemma 2.1 it is a linear phase times a unit-modulus digit function \(f(n)\). This function consists of a low-digit factor of period \(p^{h-1}\), the digit-sum phase \(e(\theta s_p(n))\), and the window products \(\chi(G(w_i(n)))\) over all length-\(h\) digit windows. Here \(G(t)=\prod_{1\le j\le t,\ p\nmid j}j\bmod p^h\). If \(\chi\) is trivial then \(\theta=-u/(M(p-1))\) and the window and low-digit factors can be dropped.
+
+Suppose first \(\chi\ne1\). In a free block of \(h\) digits, with arbitrary fixed surrounding digits, let \(z_t\) be the contribution at free value \(t\in[0,p^h)\), including any linear Fourier phase. For \(p\nmid t\), the change \(t-1\mapsto t\) touches just the lowest digit in the block. At a window starting \(j\) positions below this digit, where \(0\le j<h\), the value increases by \(p^j\) with no wrap. At \(j=0\) the factor ratio of \(G\) is \(t\). At \(j>0\), let \(A_j<p^j\) be the integer formed by the \(j\) fixed lower digits of the window. Then its ratio modulo \(p^h\) is
+\[
+          C_j(t)=\!\!\prod_{\substack{1\le d\le p^j\\p\nmid A_j+d}}
+                         (p^j(t-1)+A_j+d).
+\]
+This expression remains correct when a window does not contain the highest free digits, since their omitted contributions multiplied by \(p^j\) vanish modulo \(p^h\). Each \(C_j\) is a unit, constant modulo \(p\), and satisfies \(C_j(t+v p^i)\equiv C_j(t)\bmod p^{i+1}\) for \(i\ge1\). Hence \(t\mapsto t\prod_{j>0}C_j(t)\) permutes the units modulo \(p^h\): it permutes them modulo \(p\), and its \(p\) lifts above each unit class map bijectively onto the \(p\) lifts above its image, since the coefficient multiplying \(v p^i\) is a unit. This extends the zero-boundary ratio calculation of their Lemma 2.2 to arbitrary boundaries. The ratio \(z_t/z_{t-1}\) is a constant phase times \(\chi\) of this permutation. Consequently
+\[
+             \sum_{p\nmid t}|z_t-z_{t-1}|^2=2\varphi(p^h).
+\]
+If \(\overline z\) is the block mean, the left side is at most \(4\sum_t|z_t-\overline z|^2=4p^h(1-|\overline z|^2)\). Thus every choice of boundary digits contracts by a uniform absolute factor less than one; there is no probability cost for zero boundary digits. Separate free blocks by \(h-1\) fixed digits and fix the bottom \(h-1\) digits. No window touches two free blocks, so their averages factor. With \(B\) free low digits (fixed high prefix) this gives \(\ll\exp(-c B/(h+1))\) for every linear twist, with absolute constants. Fixing the high prefix also leaves this argument unchanged.
+
+For \(\chi=1\), a consecutive pair of digits gives the mean \(D_p(\theta+\lambda)D_p(\theta+p\lambda)\), where \(D_p(x)=p^{-1}\sum_{d=0}^{p-1}e(dx)\). One has \(1-|D_p(x)|^2\gg \min(p^2\|x\|^2,1)\): for \(\|x\|<1/p\) expand the square and retain differences up to \(p/2\), and for \(\|x\|\ge1/p\) use the geometric sum. The difference of the second argument and \(p\) times the first is \((1-p)\theta=u/M\), so at least one of the pair contracts by \(\gg \|u/M\|^2\). With \(B\) digits the bound is \(\ll\exp(-c B\|u/M\|^2)\); it uses no buffers or unit depth. In particular, for arbitrary nontrivial pairs we can use the exponent
+\[
+       \eta_p\gg\frac{1}{\max(M^2,h+1)\log p}
+\]
+in a Fourier estimate of the form \(\ll L^{-\eta_p}\) on a complete period \(L=p^B\). If some chosen pair has a nontrivial unit character it instead gives the stronger \(\eta_p\gg1/((h+1)\log p)\), regardless of its valuation character.
+
+Here are the quantitative choices in combining different primes. For \(s_0\) primes set \(H=\lfloor X^{1/(8s_0)}\rfloor\), take \(L_p\) the least power of \(p\) at least \(H^{1+\eta}\), and choose \(\eta\) below the exponent available at at least one nontrivial component, with \(0<\eta\le1/4\). The product \(\prod L_p\le H^{s_0(1+\eta)}\prod p\). When \(p^{h_p-1} H<L_p\), the usual carry replacement changes the \(j\)-shift correlation by \(O(\sum_p p^{h_p-1}j/L_p+s_0j/X)\) for \(j\le H\): discard the \(j\) positions preceding each boundary of size \(L_p/p^{h_p-1}\), and all higher windows cancel from the difference. The remaining truncated correlation averages over pairwise-coprime periods; the Chinese remainder theorem factors it, with an interval averaging error \(O(\prod L_p/X)\). For the nontrivial component, Parseval and Cauchy–Schwarz bound the average of the absolute truncated correlations over \(j\le H\) by \(O(\sqrt{L_p/H}\,L_p^{-\eta})\), which is \(O(\sqrt p\,H^{-\eta/2})\). Van der Corput now bounds the squared normalized Fourier mean by the sum of these errors, including \(O(1/H)\). These are the same carry/CRT steps as in the cited argument, but with the displayed quantitative local constants. A fixed linear twist in \(n\) has no effect on the absolute correlation bounds.
+
+## Using the estimates in the two ranges
+
+For the growing roughness assertion take all odd primes \(p\le Y=\kappa_R\sqrt{\log X}\) not dividing \(R\), with \(M=R\), \(h=1\). Then \(s_0\ll Y/\log Y\) and the log of the joint group order is \(O_R(Y)\). The bound above gives normalized Fourier error \(\exp(-c_R\log X/Y)\) uniformly at every nontrivial character, after adjusting constants; factors polynomial in \(Y\) are absorbed. Fourier inversion therefore gives total variation \(o(1)\) for \(\kappa_R\) sufficiently small. Dividing \(n!\) by fixed \(|c|\) only translates each state.
+
+For the tested primes \(p\), \(p^R\mid N\) uniformly for large \(X\), as \(p\ll_R\sqrt{\log X}\) and \(R\) is fixed. If \(p\mid w\) in any of the pure or Wang-shaped residuals, then \(p^R\mid r\) for every odd \(p\mid w\) in the tested set. The two-sided local identity requires \(v_p(N)\equiv0\bmod R\) and \(U_p(N)\in s((\mathbb Z/p)^\times)^R\). These are necessary by the [basic ray congruences](factorial-multiprime-digital-cofactor-screens.md#joint-finite-prime-screening). Call \(p\) forbidden if its state fails the test. Under the uniform joint law, allowed probabilities are exactly \(1/[R\gcd(R,p-1)]\), independently. The expected forbidden harmonic mass is \(\beta_R\log\log Y+O_R(1)\) by Mertens in fixed progressions; its variance is bounded by \(\sum_p p^{-2}\). Thus with probability \(1-o(1)\) the mass is at least \((\beta_R-o(1))\log\log Y\), also true for actual rows by total variation. Each possible \(w\) avoids all forbidden primes. Taking complete periods modulo their product (at most \(\exp(O(Y))\)), its allowed fraction is at most twice \(\prod_{p\ {\rm forbidden}}(1-1/p) \le (\log Y)^{-\beta_R+o(1)}\) up to the factor two at the period boundary. This proves the assertion for the stated \(W\).
+
+For high precision at the fixed prime set, consider mixed characters with at least one nontrivial unit character. Use \(\eta\gg1/(\kappa\sqrt{\log X})\). The carry loss \(p^{h_p-1}\) is at most \(\exp(\kappa\sqrt{\log X})\), outweighed by \(H^\eta\) for small enough \(\kappa\). The above Fourier error becomes \(\exp(-C_{\mathcal P}\sqrt{\log X}/\kappa)\). At any specified valuation-and-unit tuple, Fourier inversion therefore gives its probability as
+\[
+ \frac{\Pr[\text{specified valuation tuple}]}
+                         {\prod_{p\in\mathcal P}\varphi(p^{h_p})}
+                     + O\bigl(\exp(-C_{\mathcal P}\sqrt{\log X}/\kappa)\bigr).
+                   \tag{3}
+\]
+The main term here is exactly the contribution of the characters with all unit components trivial; full valuation equidistribution is not claimed at these large moduli. To bound that main term, now use the same carry/CRT argument just on pure valuation characters. Their functions use no windows, so the carry loss has no growing \(p^{h_p-1}\) factor. At any nonzero frequency vector take \(\eta=c_{\mathcal P}\max_p\|u_p/M_p\|^2\), using the Gaussian two-digit estimate at the maximizing base. Even for tiny \(\eta\) the bound is uniform (then its right-hand side is just \(O(1)\)). It gives the normalized Fourier bound
+\[
+                    O_{\mathcal P}\left(
+             \exp\left(-c'_{\mathcal P}\log X\,\sum_p\|u_p/M_p\|^2\right)\right),
+\]
+since the maximum dominates the average and the extra CRT and end errors decay by a fixed power of \(X\). Summing the Gaussian in each coordinate and dividing by \(\prod M_p\) bounds any valuation tuple by
+\[
+          O_{\mathcal P}\!\left(\prod_p\bigl(M_p^{-1}+(\log X)^{-1/2}\bigr)\right)
+                       =O_{\mathcal P}((\log X)^{-|\mathcal P|/2}).
+\]
+Therefore a bounded number of joint atoms has probability
+\(O_{\mathcal P}((\log X)^{-|\mathcal P|/2}/\prod M_p)\), with the mixed-character error negligible for small \(\kappa\).
+
+For the divisibility conditions in (1), at each prime the local equations force \(v_p(a)=0\) and \(U_p(N)\in s((\mathbb Z/p^{h_p})^\times)^{M_p}\), by the two-sided argument: for the reverse direction \(p^R\mid r_b\) prevents \(p\mid k\) by \(R\)-freeness. This gives \(v_p(N)\equiv0\bmod M_p\) and a unit coset with \(p-1\) elements. Therefore only a bounded number of the atoms in (3) can occur, no matter which multiple \(R\) was used.
+
+For (2), write \(H_p=((\mathbb Z/p^{h_p})^\times)^{M_p}\), the subgroup of order \(p-1\), and \(e_p=v_p(a)\). The value \(D/s\) is in \(H_p\) because \(N+s\equiv s\bmod p^{h_p}\) and every unit \(R\)-th power lies in \(H_p\). In a forward ray, \(D/s-q_p\equiv (a/s)k^R\). For each candidate \(d\in H_p\), \(w_p=v_p(d-q_p)\) is at most \(v_p(q_p^{p-1}-1)\), a fixed finite bound; this valuation is well-defined below \(h_p\) for large \(X\). Hence \(k\) is a unit (otherwise \(p^R\) divides the right side), \(e_p=w_p\), and \(U_p(N)/s\) lies in the one prescribed \(H_p\)-coset at precision \(h_p-w_p\). Its lift to precision \(h_p\) has at most \(p^{w_p}(p-1)\) elements. In a reverse ray with unit \(k\), use \(a/s=q_p+d\bmod p^{h_p}\) for some \(d\in H_p\); the identical control holds since \((-q_p)^{p-1}=q_p^{p-1}\). With nonunit \(k\) in the reverse ray one just has \(a/s\equiv q_p\bmod p^{h_p}\), giving \(e_p=0\) and at most \(p-1\) units. In all cases \(v_p(N)\equiv e_p\bmod M_p\) and the number of joint atoms is bounded in terms of \(\mathcal P\) and \(q_p\) alone, uniformly in all multiples \(R\). Equation (3) proves (1) for these classes too.
+
+All screens still concern the specified shapes or divisibilities of the residual. They impose no assertion on a generic isolated square owner.
