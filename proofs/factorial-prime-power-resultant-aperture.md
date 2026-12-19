@@ -102,3 +102,68 @@ Wilson's theorem gives \(p\mid c\,s!-(-1)^s\), so each nonzero marker has log ca
 For (3), use the original \(L_Y=Y^{1/4}\) and replace \(C_\gamma\) in (7) by \(1/(60(1-\gamma)e)\). The [integer-pair bound](factorial-integer-occupancy-endpoint-aperture.md#the-integer-inequality) has inverse \(t=B y^{3/2}\). Its mean estimate on the full relative interval uses the same averaged prime count as above, now divided by \(Y^{3/4}\). Use the smaller incidence bound on each \(t\)-interval; for increasing profiles this takes the larger inverse. This gives (3). Its integral can be checked explicitly by splitting at \(y=\min(1,(A/B)^4)\).
 
 For comparison, the lower-bound results on the existence of consecutive product-one intervals in [Distinct prime divisors of polynomially shifted factorials, §5](https://hexagonmath.org/pdf/2612.01395v1) address a different direction. Here the estimate is an upper bound on triples at specified gaps with the full prime-power multiplicity, integrated against the factorial endpoint window.
+
+## 4. A refined band across the spacing crossover
+
+Suppose \(e_X\le 2^{4/3}D^{4/3}X^{1/3}\) for a fixed \(D>0\); equivalently \(d_X=e_X/(2L_X)\le D\) with \(L_X=(e_X X)^{1/4}\). For fixed \(\gamma\), put \(\lambda=\gamma^{-1/4}\), \(K_0=4/3\), and choose any \(0<\beta\le1\) satisfying
+\[
+ \frac{K_0\lambda}{1-\gamma}
+ \left(\frac{D^2}{6}+\frac D{12}+\frac1{120}\right)\beta^2
+ \le\frac3{64}.
+ \tag{8}
+\]
+For each fixed \(0\le\kappa<\beta/10\) one can use the cutoff
+\[
+       G_*(n)+\left(\frac{e_X}{4}+
+                          \kappa(e_X n)^{1/4}\right)\log n
+ \tag{9}
+\]
+above \(n\), with at least
+\((\gamma^{3/4}(\beta/20-\kappa/2)-o(1))e_X^{1/4}X^{3/4}\log X\)
+clean rows. The first term in (9) after \(G_*\) is precisely the direct spacing threshold in the original, unnormalized units; the second is a strict gain over it at the crossover \(e_X\asymp X^{1/3}\).
+
+Here use \(d_Y=e_X/(2L_Y)\) and a block parameter \(0<y\le1\). Define \(r=\beta\sqrt y\), \(t_Y(y)=d_Y y/2+\beta y^{3/2}/8\), and \(W=\lfloor(2d_Y+r)L_Y\rfloor\). The aperture and endpoint estimates continue to hold for this smooth \(Y\)-dependent parametrization. More explicitly, a block takes normalized bucket indices between \(t_Y(y_i)\) and \(t_Y(y_{i+1})\), with mesh \(y_{i+1}-y_i\sim1/\sqrt{\log X}\). The prime count through its end is bounded in weighted endpoint mean by \(2t_Y(y_{i+1})+o(1)\) in units \(L_Y\sqrt Y\): on the \(o(X)\)-wide possible endpoint range for one prime, \(t_Y(y_{i+1})\), the block weight, and their scales can be evaluated at that prime, with a uniform error on compact \(y\)-intervals. Then use the prime number theorem by partial summation against the resulting smooth weights. For a fixed triple start, writing its normalized bucket coordinate as \(t_Y(y)\) gives
+\[
+ \frac{dY}{H_Y\sqrt Y}=(2+o(1))t'_Y(y)\,dy.
+\]
+Indeed the partial derivative of \(t_Y(y)\) in \(Y\) is \(O(1/Y)\), negligible against the derivative \((1+o(1))/(2H_Y\sqrt Y)\) of the normalized bucket coordinate.
+
+By (6) the prime-count contribution per \(dy\) has mean at most that of \(4t_Y t'_Y/(2d_Y+r)\). Relative to the desired \(y t'_Y\), its slack is exactly
+\[
+ t'_Y\frac{r y}{2(2d_Y+r)}\ \ge\ \frac{3 r y}{32}.
+ \tag{10}
+\]
+The gap between any two consecutive incidences of one prime is greater than \(e_X/2=d_X L_X\), by the actual factorial transfer (a product of \(2a\) factors below \(p\) cannot be \(1\bmod p^{e_X}\) when \(2a\le e_X\)). On a narrow \(y\)-interval the largest available box has width at most \((2d_X+r_*)L_X\) with \(r_*\) the interval maximum. The relevant weighted gap integral in (6), now with hard minimum gap \(d_X\), is
+\[
+ \begin{split}
+ J_{d_X}(2d_X+r_*)&=
+ \int_{\substack{u,v>d_X\\u+v<2d_X+r_*}}
+ uv\left(1-\frac{u+v}{2d_X+r_*}\right)\,du\,dv\\
+ &=\frac{d_X^2 r_*^3/6+d_X r_*^4/12+r_*^5/120}{2d_X+r_*}.
+ \end{split}
+\]
+By (5) and the normalized exposure bound, the averaged triple cost per \(dy\), after refining intervals, is at most \(2K_0(\sup_Y t'_Y)J_{d_X}(2d_X+r)/(1-\gamma)\). Since \(d_Y\le\lambda d_X\), \(\sup_Y t'_Y/(2d_X+r)\le\lambda/2\). Inequality (8) consequently bounds this cost by \(3 r y/64\), less than (10). This proves that integrated incidences are at most the mean of the target \(y t'_Y\,dy\). First work on a compact interval away from zero; discarding the lower end loses \(o(1)\) as it tends to zero, uniformly for bounded \(d_Y\). Integrating the deficit gives the mean of \(d_Y/4+\beta/20\). The capacity excess for (9) in the same units is \(d_Y/4+\kappa/2+o(1)\), uniformly. Subtract it before choosing the endpoint. This cancellation is important: the term \(e_X/4\) in (9) is not a consequence of applying a weaker bound at a smaller counting endpoint.
+
+## 5. A finite menu of shifts
+
+Fix \(k\) distinct nonzero shifts \(c_1,\dots,c_k\). Set \(m=1\) to count rows clean for **all** shifts, or \(m=k\) to count rows clean for **at least one** shift. Define \(G_{k,m}\) as the large root of
+\[
+ k F(G_{k,m}(n))=\frac{mn}{2}(\log n-1).
+\]
+Use a common parity on which no Wilson marker vanishes, or else the [corrected baseline](factorial-endpoint-averaged-prime-aperture.md#including-a-parity-with-a-zero-wilson-marker) \(G_{k,m,\Theta}\) from the averaged aperture proof, at the tested depth \(e_X\). With the cutoff \(n+G_{k,m}(n)+\kappa(e_X n)^{1/4}\log n\) (or the corrected baseline), the resulting count up to \(X\) is at least
+\[
+ \left(
+ \gamma^{3/4}\left(D_\gamma\frac{m^{3/4}}{k^{1/4}}
+                     -\frac{\kappa}{2}\sqrt{\frac{k}{m}}\right)-o(1)
+ \right)e_X^{1/4}X^{3/4}\log X
+ \tag{11}
+\]
+when its coefficient is positive. At fixed depth, using the cutoff increment \(K n^{1/4}\log n\), replace \(D_\gamma\) by \(D_e(\gamma)\) and omit \(e_X^{1/4}\) in (11). These are local results and do not give full simultaneous squarefreeness.
+
+Choose one failed-shift witness per bad row for \(m=1\), or one per shift on every bad row for \(m=k\). A prime cannot be charged to two labels at the same bucket since the row is then the same and the prime is larger than all fixed shift differences. At three successive complements the two product-one equations become product-equals-ratio equations. Clearing the fixed denominators gives integer polynomials whose leading coefficients are units at every prime in the relevant apertures. The Vandermonde proof of (4) applies unchanged. The proof that the resultant is nonzero applies as soon as both gaps exceed a fixed threshold: at outward distance \(1/4\) the consecutive product eventually exceeds the largest absolute shift ratio. Their resultant height has the same leading logarithmic bound, as roots stay within a fixed distance of their integer centers and clearing the denominators adds \(O_k(a+b)\) to the log bound. The \(O_k(1)\) small gap values can be discarded from the triple calculation: for each such gap the two-marker product-ratio integer is nonzero when \(s\) grows, bounds the number of pair incidences by \(O_k(1)\) per bucket, and each such consecutive pair is in at most two consecutive triples. This gives \(O_k(B_Y)\) discarded triples per block, negligible in units \(B_Y\sqrt Y\).
+
+The bucket capacity is now \(\sqrt{km}\) in units \(\sqrt Y\log Y\). The derivative of the new baseline is \((1+o(1))\sqrt{m/k}/\sqrt Y\), so both the mean aperture count and normalized exposure multiply by \(\sqrt{k/m}\). Summing over the \(k^3\) ordered lists of three shifts, (7) becomes
+\[
+ \frac{4\sqrt{k/m}\,t}{w}+C_\gamma k^3\sqrt{k/m}\,w^4 .
+\]
+At target \(y=\sqrt{km}\,z\) the optimized inverse is \(t=(m^{5/4}/k^{3/4})t_1 z^{5/4}\). The integer-pair inverse at fixed depth has the same factor \(m^{5/4}/k^{3/4}\), using the overlap cap \((k^2+o(1))v\) at separation \(v\). Integrating up to bucket capacity scales the deficit by \(m^{7/4}/k^{1/4}\). The capacity excess coefficient is \(\kappa\sqrt{km}/2\) in the same units. Divide by \(m\) because each failed row needs \(m\) selected charges, and choose an endpoint as before to get (11). The corrected baseline, when needed, separates the finitely many zero marker *buckets* rather than dropping their possible witnesses; its smoothed correction dominates the actual charge there and has derivative \(O_k(1)\) before inversion, as in the earlier proof. It does not change any top-complement estimate.
