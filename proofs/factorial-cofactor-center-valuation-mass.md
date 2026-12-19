@@ -116,4 +116,21 @@ At \(R=4\) a negative \(t\) has the following exact fixed-point proportions:
 \]
 Indeed over \(\mathbb Q(i)\) the relative degree is 4 in the first case: a relative group of order at most 2 would put \(\alpha^2\) in \(\mathbb Q(i)\), forcing \(t\) to be a negative rational square. Thus the affine group is full. In the second case \(\alpha^2\in\mathbb Q(i)\), but \(\alpha\notin\mathbb Q(i)\): for \((x+iy)^4<0\) rational with \(x,y\in\mathbb Q\), one must have \(x=\pm y\ne0\), giving the class of \(-4\). The relative order is 2, and among its two translations only the identity fixes a root. Both elements in the conjugation coset have odd translation labels (conjugation fixes no root because \(t<0\)), so neither fixes a root. In the last case the group has order 2 and precisely the identity fixes a root. These are stronger owner cutoffs for fixed quartic classes, not just for small quadratic kernels.
 
+## A cyclotomic gap for the lower ray at a perfect-power shift
+
+Fix an even depth \(R\ge2\) and a positive integer \(d_0\), and take \(c=d_0^R\), in particular \(c=1\). Let \(q=(F+c)/p^R\) for an actual prime \(p>n\), and suppose \(q=k^R-r\) with \(r>0\) and \(k\ge1\). Put \(S=(pk)^R-F=c+p^Rr\), with positive \(R\)-power-free part \(t\). There exists \(\eta_R>0\) such that, if \(t\le n^{\eta_R}\), then
+\[
+                         r\gg_{R,c} p^{\,R(R/\varphi(R)-1)} .       \tag{4}
+\]
+Thus if \(k^R\) is the first \(R\)-th power strictly above \(q\), a small power-free residual kernel forces
+\[
+                  p\ll_{R,c}
+                  F^{\frac{(R-1)\varphi(R)}{R(R^2-\varphi(R))}} .
+\]
+The exponent is \(1/6\) at square depth and \(3/28\) at quartic depth. This uses the closest upper power only for the last conclusion. There is no claim that the kernel is small for an arbitrary cofactor.
+
+To see the small-kernel reduction, use the [two-sided ray proof's derangement and conductor argument](factorial-two-sided-power-cofactor-rays.md#finding-a-derangement-prime-within-the-factorial-interval) on \(X^R-t\). If there is a derangement then, for small enough \(\eta_R\), it supplies an unramified prime in \((n/2,n]\) with no root. The general valuation congruence just proved would require \(R\mid v_\ell(F)=1\), impossible. Thus \(S=w^R\) or, only when \(8\mid R\), \(S=(\sqrt2 w)^R\). For a ray above \(k^R\) the residual \(S\) would instead be negative for large \(n\), so neither class is possible. The ordinary square case of forcing a gap from a perfect-square residual is already in the [earlier near-square note](factorial-near-square-residual-kernels.md#consequences-for-actual-square-divisor-cofactors); here the exponent comes from the degree of the one contributing cyclotomic factor, with the Wang class included.
+
+For the lower ray put \(\alpha=w\) or \(\sqrt2 w\) according to the type. We have \(\alpha^R-d_0^R=p^Rr\). Reduce \(\alpha/d_0\) modulo any prime ideal over \(p\) in \(\mathbb Q(\alpha)\); \(p>n\) is unramified and coprime to \(R d_0\) for large \(n\). The residue has some order \(h\mid R\), so the unique vanishing homogeneous cyclotomic factor is \(\Phi_h(\alpha,d_0)\), in which the valuation at that prime ideal is at least \(R\). In the pure case it is a nonzero integer of size \(O_{R,c}(w^{\varphi(h)})\), divisible by \(p^R\). In the Wang case with \(4\mid h\), \(\Phi_h(X,d_0)\) is even in \(X\) (negating a primitive \(h\)-th root preserves its order), so the factor is again such an integer. If \(4\nmid h\), use its product with the conjugate: this nonzero integer has degree \(2\varphi(h)\) in \(w\), still at most \(\varphi(R)\) since \(8\mid R\) and \(h\mid R\). In every case the contributing integer has size \(O_{R,c}(w^{\varphi(R)})\) and is divisible by \(p^R\). It follows that \(S\gg_{R,c}p^{R^2/\varphi(R)}\), hence (4). For the closest power, \(r\ll_R q^{1-1/R}\) by the ordinary gap upper bound, giving the displayed owner exponent.
+
 The divisibility in (1) uses the actual \(p^R\)-cofactor and controls its specified center only. None of these restrictions rules out a lone arbitrary square divisor of a fixed translated factorial.
