@@ -133,4 +133,40 @@ To see the small-kernel reduction, use the [two-sided ray proof's derangement an
 
 For the lower ray put \(\alpha=w\) or \(\sqrt2 w\) according to the type. We have \(\alpha^R-d_0^R=p^Rr\). Reduce \(\alpha/d_0\) modulo any prime ideal over \(p\) in \(\mathbb Q(\alpha)\); \(p>n\) is unramified and coprime to \(R d_0\) for large \(n\). The residue has some order \(h\mid R\), so the unique vanishing homogeneous cyclotomic factor is \(\Phi_h(\alpha,d_0)\), in which the valuation at that prime ideal is at least \(R\). In the pure case it is a nonzero integer of size \(O_{R,c}(w^{\varphi(h)})\), divisible by \(p^R\). In the Wang case with \(4\mid h\), \(\Phi_h(X,d_0)\) is even in \(X\) (negating a primitive \(h\)-th root preserves its order), so the factor is again such an integer. If \(4\nmid h\), use its product with the conjugate: this nonzero integer has degree \(2\varphi(h)\) in \(w\), still at most \(\varphi(R)\) since \(8\mid R\) and \(h\mid R\). In every case the contributing integer has size \(O_{R,c}(w^{\varphi(R)})\) and is divisible by \(p^R\). It follows that \(S\gg_{R,c}p^{R^2/\varphi(R)}\), hence (4). For the closest power, \(r\ll_R q^{1-1/R}\) by the ordinary gap upper bound, giving the displayed owner exponent.
 
+## A higher-power kernel inventory at fixed depth
+
+Fix \(R\ge2\), the multipliers \(a,b\), and \(c\). This paragraph also permits odd \(R\), and either sign of \(S\ne0\). Write \(t\) for the \(R\)-power-free representative of \(S\), and put
+\[
+                             A_R=(1-1/R)\tau(R),
+\]
+where \(\tau(R)\) is the number of positive divisors of \(R\). For any fixed \(0<B<A_R\) and \(\epsilon>0\), the number of possible representatives \(|t|\le n^B\) at one \(n\), over all actual centers in this note, is
+\[
+                                  O(n^{B/A_R+\epsilon}).
+\]
+In contrast to the quadratic inventory above, this concerns the full higher-power representative, even when many such representatives share the same quadratic class. It does not require the residual or the center to be small.
+
+Indeed, at every prime \(\ell\nmid a b R\) with \(R\nmid v_\ell(F)\), either \(\ell\mid t\) or \(t\) is a nonzero \(R\)-th power modulo \(\ell\). Otherwise the valuation of \((bpk)^R-tz^R\) would be divisible by \(R\), by the same no-cancellation argument as above, contradicting the valuation of \(a b^{R-1}F\). Thus the allowed residues for \(t\) number
+\[
+                         \nu_\ell=1+\frac{\ell-1}{\gcd(R,\ell-1)}.
+\]
+Use test primes \(n^\alpha<\ell\le n^\theta\) with \(0<\alpha<\theta<1\), restricted to \(R\nmid v_\ell(F)\). The [weighted factorial valuation distribution](factorial-valuation-mass-pell-primitivity.md) gives, in each fixed reduced prime progression \(u\bmod R\), log weight \((\log\ell)/\ell\) of this restriction equal to
+\[
+                      (1-1/R)\frac{\theta-\alpha}{\varphi(R)}
+                                    \log n+o(\log n).
+\]
+For this truncated form of the result one simply retains dyads in the indicated prime range before summing the same uniform per-dyad Fourier estimates; the boundary bands of total exponent length \(O(\delta)\) can again be discarded and then \(\delta\) sent to zero. Since \(1/\nu_\ell=\gcd(R,\ell-1)/\ell+O_R(\ell^{-2})\), the larger-sieve denominator sum is
+\[
+                         \sum_{\ell\ {\rm test}}\frac{\log\ell}{\nu_\ell}
+                           = A_R(\theta-\alpha)\log n+o(\log n).
+\]
+Here the mean of \(\gcd(R,u-1)\) over reduced \(u\) is \(\tau(R)\): expand \(\gcd(R,u-1)=\sum_{d\mid R,\ u\equiv1\bmod d}\varphi(d)\), and each congruence has frequency \(1/\varphi(d)\).
+
+Now take \(B/A_R<\theta<\min(1,B/A_R+\epsilon)\) and \(\alpha\) small enough for \(A_R(\theta-\alpha)>B\). If the candidate set has size \(J\), its ordered pairs in a common residue at \(\ell\), excluding the diagonal, number at least \(J^2/\nu_\ell-J\) by Cauchy–Schwarz. On the other hand the sum of \(\log\ell\) for agreeing primes for any distinct pair is at most \(\log(2n^B)\), since those primes divide its nonzero difference. Summing gives
+\[
+          J\left(\sum_{\ell\ {\rm test}}\frac{\log\ell}{\nu_\ell}
+                         -\log(2n^B)\right)
+                  \le \sum_{\ell\ {\rm test}}\log\ell-\log(2n^B).
+\]
+The denominator is \(\gg\log n\) and the numerator \(O(n^\theta)\), proving the asserted inventory. At \(R=2^j\), \(A_R=(1-2^{-j})(j+1)\).
+
 The divisibility in (1) uses the actual \(p^R\)-cofactor and controls its specified center only. None of these restrictions rules out a lone arbitrary square divisor of a fixed translated factorial.
