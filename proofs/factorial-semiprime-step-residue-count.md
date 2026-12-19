@@ -26,7 +26,7 @@ Writing \(E\) for the number of edges, one has
 \[
  E\asymp \frac{H\log\log p}{\log p}.
 \]
-Indeed for each small prime \(k\) the possible \(q\) belong to \((N/k,(N+H)/k]\). Here \(N\asymp p\), so \(\log(N/k)\asymp\log p\). The width is long enough: uniformly in \(k\leq p^\delta\), \(H/k\gg (N/k)^{17/30+\eta/2}\), after decreasing the exponent margin slightly if necessary. Use the cited short-interval theorem, or the ordinary prime number theorem for a fixed-ratio interval, and sum \(1/k\) over \(k\).
+Indeed for each small prime \(k\) the possible \(q\) belong to \((N/k,(N+H)/k]\). Here \(N\asymp p\), so \(\log(N/k)\asymp\log p\). The width is long enough: uniformly in \(k\leq p^\delta\), \(H/k\gg (N/k)^{17/30+\eta/2}\), after decreasing the exponent margin slightly if necessary. Use the cited short-interval theorem (subdividing longer intervals into admissible pieces), or the ordinary prime number theorem for a fixed-ratio interval, and sum \(1/k\) over \(k\).
 
 One large prime \(q\) can appear on at most \(R\) edges, where
 \[
