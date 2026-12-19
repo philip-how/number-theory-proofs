@@ -6,7 +6,7 @@ For every fixed \(k\ge2\) there exists \(\zeta_k>0\) with the following property
 \[
  n!+c=B(S_1+\cdots+S_k)
 \]
-with nonzero integer \(S_i\). Outside any fixed finite set of primes, suppose every prime dividing \(S_i\) has valuation at least \(d_i\), with \(\sum_i 1/d_i<\zeta_k\). There are no large solutions for which the signed tuple \((n!,c,-B S_1,\ldots,-B S_k)\) has no zero proper subsum. In particular this rules out **positive** \(S_i\) when \(c<0\) or \(B>c\). It covers actual rough square multipliers \(B>1\) in the latter case without an imposed size cap. The more precise [two-summand bound](factorial-two-term-radical-rigidity.md) needs only \(1/d_1+1/d_2<1\) and has no nondegeneracy qualification. Neither result is a squarefreeness theorem.
+with nonzero integer \(S_i\). Outside any fixed finite set of primes, suppose every prime dividing \(S_i\) has valuation at least \(d_i\), with \(\sum_i 1/d_i<\zeta_k\). There are no large solutions whenever \(B\nmid c\), **with arbitrary signs and cancellations**, or whenever the signed tuple \((n!,c,-B S_1,\ldots,-B S_k)\) has no zero proper subsum. In particular it covers all signed decompositions at actual rough square multipliers \(B>1\), without an imposed size cap. For positive summands the nondegeneracy condition is automatic also when \(c<0\). The more precise [two-summand bound](factorial-two-term-radical-rigidity.md) needs only \(1/d_1+1/d_2<1\) and has no nondegeneracy qualification. Neither result is a squarefreeness theorem.
 
 ## 1. A weak many-term radical bound
 
@@ -28,12 +28,14 @@ The removed closed sets, together with the singular locus where lifting was not 
 
 ## 2. Application to full summands
 
-Let \(N=n!+c\), \(H=\max(n!,|c|,\max_i|B S_i|)\), and \(\theta=\sum_i 1/d_i\). For the tuple of length \(m=k+2\), its integer gcd divides the fixed \(c\), so its height is \(\log H-O_c(1)\). Its log radical is bounded by the prime supports of \(n!,c,B,S_1,\dots,S_k\), giving
+If \(B\nmid c\), choose a zero subsum containing \(n!\) with the fewest terms. It is nondegenerate: a proper vanishing subsum either contains \(n!\) already or can be removed to give a smaller one containing \(n!\). It must contain \(c\), because otherwise \(B\mid n!\), which together with \(B\mid n!+c\) would give \(B\mid c\). Thus the chosen subtuple contains both fixed initial terms and a nonempty subset of the \(B S_i\); discard the other summands. If the full tuple was already nondegenerate, take it as it is.
+
+For the retained subtuple let \(N=n!+c\), \(H=\max(n!,|c|,\max_i|B S_i|)\), and \(\theta=\sum_i1/d_i\), with the index \(i\) now ranging over the retained terms. For the tuple of length \(m\le k+2\), its integer gcd divides the fixed \(c\), so its height is \(\log H-O_c(1)\). Its log radical is bounded by the prime supports of \(n!,c,B,S_1,\dots,S_k\), giving
 \[
  \mathcal R(\mathbf a)
  \le O_{c,\mathcal S}(n)+\log B+\sum_i (1/d_i)\log |S_i|
  \le O_{c,\mathcal S}(n)+\theta\log H+(1-\theta)\log B .
 \]
-Here \(\mathcal S\) is the finite set where fullness is not required. Ordinary checked abc on \(n!+c\) gives \(B=N^{o(1)}\) for powerful multipliers (see [the radical reduction](factorial-all-size-cofactor-classification-abc.md#1-a-radical-reduction-for-powerful-multipliers)), and \(H\ge n!\), so the last term and \(O(n)\) are \(o(\log H)\). Taking \(\zeta_k=\min(1,1/A_{k+2})\), (1) contradicts \(\theta<\zeta_k\) for all large \(n\). The same proof permits arbitrary \(B\) whenever \(\log B=o(\log H)\).
+Here \(\mathcal S\) is the finite set where fullness is not required. Ordinary checked abc on \(n!+c\) gives \(B=N^{o(1)}\) for powerful multipliers (see [the radical reduction](factorial-all-size-cofactor-classification-abc.md#1-a-radical-reduction-for-powerful-multipliers)), and \(H\ge n!\), so the last term and \(O(n)\) are \(o(\log H)\). Taking \(\zeta_k=\min(1,1/(2\max_{3\le m\le k+2} A_m))\), (1) contradicts \(\theta<\zeta_k\) for all large \(n\). The same proof permits arbitrary \(B\) whenever \(\log B=o(\log H)\).
 
-For positive summands and \(c<0\), \(n!\) is the only positive term, so no proper subsum vanishes. If \(c>0\) and \(B>c\), any proper zero subsum would require some positive summands to total \(c\): either they occur with \(c\) alone in the zero subsum, or they form the complementary block to the part containing \(n!\) but not \(c\). This is impossible since each \(B S_i\ge B>c\). A part containing both positive terms can only vanish if it contains all negative terms. This verifies the nondegeneracy claims.
+For positive summands and \(c<0\), \(n!\) is the only positive term, so no proper subsum vanishes. In particular no assumption on the sign of the original signed summands is needed in the rough-owner case \(B\nmid c\); only the selected block containing \(n!\) and \(c\) matters.
