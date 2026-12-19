@@ -103,4 +103,35 @@ After inverse integration as in the transition note, the optimized signed defici
                             \frac{\tau}{8}+\frac{1}{6\tau}
                                                    +O(\tau^{-3}).
 \]
-Together with the nonnegative lower estimate this gives the same leading term and brackets the \(1/\tau\) gain between \((2-\pi/2)/3\) and \(1/6\), without making any claim about arithmetic optimality.
+The lower \(1/\tau\) coefficient can itself be made strictly larger than the nonnegative value \((2-\pi/2)/3\). Here is a boundary-scale argument.
+
+Put \(\varepsilon=y/d\). A left profile \(G(v)\) that equals zero far to the left and one far to the right defines a symmetric physical density before normalization by
+\[
+                           q(x)=G(x/\varepsilon)G((d-x)/\varepsilon).
+\]
+Its two edge transitions do not overlap for large \(d\), uniformly in \(0<y\le1\). Define
+\[
+ A=\int (G(v)-1_{\{v>0\}})\,dv,\quad
+ B=\int (G(v)^2-1_{\{v>0\}})\,dv,\quad
+ J=\int_0^\infty\!\left(\int G(v)G(-u-v)\,dv\right)_+du .
+\]
+Then \(\int q=d+2\varepsilon A\), \(\int q^2=d+2\varepsilon B\), and \(K_q(d+\varepsilon u)=\varepsilon\int G(v)G(-u-v)\,dv\) for \(u\ge0\). After normalization the signed energy is
+\[
+              \frac yd-\mathcal C(G)\frac{y^2}{d^3}
+                        +O_G(y^3/d^5),\qquad
+                         \mathcal C(G)=4A-2B-2J.
+\]
+For the sine taper \(G_0(v)=\sin(v+\pi/4)\) on \([-\pi/4,\pi/4]\), zero to the left and one to the right, \(A=1-\pi/4,\ B=0,\ J=1-\pi/4\), giving the nonnegative coefficient \(\mathcal C(G_0)=2-\pi/2\).
+
+Now put \(G=G_0-\epsilon h\), where \(h\) is a fixed nonnegative unit-mass bump on \(-\pi/4-z\) with \(1/8\le z\le1/4\). The derivative of \(A\) is \(-1\) and that of \(B\) is zero. At \(u\ge\pi/2\) the unperturbed correlation is zero and its first variation is nonpositive, so the first variation of the positive part is zero there. At \(0<u<\pi/2\) the correlation is positive. Hence
+\[
+          J'(0^+)=-2\int h(v)\int_0^{\pi/2}G_0(-u-v)\,du\,dv .
+\]
+At \(v=-\pi/4-z\) the inner integral is \(z+\cos z>1\): it includes a flat piece of length \(z\) and then the truncated sine piece. Therefore \(\mathcal C'(0^+)>0\). Take any sufficiently small fixed \(\epsilon>0\) with a strict gain. This yields
+\[
+       D_\tau^{\rm signed}\ \ge\
+           \frac{\tau}{8}+\frac{\mathcal C(G)}{3\tau}
+                         +O_G(\tau^{-3}),\qquad
+              \mathcal C(G)>2-\pi/2 .
+\]
+In particular the strict signed improvement persists at the first correction scale as \(\tau\to\infty\), while the preceding periodization bound caps the coefficient by \(1/6\) after integration. These are bounds for the smoothing method, not for arithmetic optimality.
