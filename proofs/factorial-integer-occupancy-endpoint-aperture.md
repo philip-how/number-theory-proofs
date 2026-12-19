@@ -98,3 +98,20 @@ Use the periodized identity but now note that the periodized function takes **in
 To see the evaluation, for \(t\in[1/(k+1),1/k]\) one has \(t\Phi(1/t)=2k+1-k(k+1)t\); at \(a=1\) the integrals sum to \(\sum_{k\ge1}\bigl[\tfrac23(1/k-1/(k+1))-\tfrac1{3k^2}+\tfrac2{3(k+1)^2}\bigr]=\zeta(2)/3\). In addition ordinary periodization gives \(ab\ge3/\pi^2\), as in the signed argument.
 
 For \(k=1\) and \(1\le a\le5/4\), the bound \(b\ge1/3-3(a-1)/\pi^2\) is at least \((3-a)^3/24\) by expansion about \(a=1\); for \(5/4\le a<3\), use \(a(3-a)^3\le (5/4)(7/4)^3<72/\pi^2\). For \(k=2\), the first bound is at least \((5-a)^3/216\) on \([1,34/25]\): their difference decreases there but is positive at \(34/25\). On \([34/25,5)\), \(a(5-a)^3\) is decreasing and below \(648/\pi^2\). These comparisons follow already from \(3.14<\pi<22/7\). For \(k\ge3\) the maximum of \(a(2k+1-a)^3\) is \(27(2k+1)^4/256\), which is less than \(18k^2(k+1)^2/\pi^2\) at \(k=3\) and thereafter by monotonicity of \((2k+1)^2/[k(k+1)]\). These inequalities prove (2).
+
+
+## Optimal single integer stencils when \(d\ge\sqrt{2/3}\)
+
+There is also exact stencil optimality throughout this large-spacing regime, for the same class of methods (one arbitrary signed integer-valued compactly supported stencil, and a single tangent). Keep coordinates on the physical \(X^{1/4}\) scale rather than normalizing the stencil mass. If \(f\) is the stencil, let \(m=\int f>0\), \(a=\int f^2\), and \(b_d=2\int_d^\infty x K_+(x)\,dx\). With tangent index \(k\ge1\) put \(A_k=(2k+1)m-a\). The occupancy inequality bounds the inverse at a prescribed \(y\) by \((A_k y-b_d)/(2k(k+1))\) for this stencil.
+
+Periodizing the integer-valued \(f\) and applying the integer tangent in the period gives
+\[
+                  a+2\sum_{j\ge1}K_+(jt)
+                       \ \ge\ (2k+1)m-k(k+1)t .
+\]
+As in the preceding signed comparison, multiplying by \(t\) and integrating over \(d\le t\le w\le2d\) loses no more than \(b_d\) on the left. Consequently
+\[
+           A_k(w^2-d^2)/2-b_d
+                              \ \le\ k(k+1)(w^3-d^3)/3 .
+\]
+Choose \(w=\sqrt{d^2+2y}\), permissible for every \(y\le1\) if \(d\ge\sqrt{2/3}\). The inverse is then at most \((w^3-d^3)/6\), exactly the unit-box value, which is attained at that width. This proves optimality for single integer stencils here, just as the previous section does at \(d=0\). The argument does not resolve optimality for smaller positive \(d\) or when several simultaneous occupancy constraints are used.
