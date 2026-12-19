@@ -67,9 +67,9 @@ The method does not control large-\(D\) fundamental elements with the particular
 
 Fix a quadratic band \(p\asymp s^2\) and integers \(A_0,B_0\) with \(N_0=A_0^2-2B_0^2>0\). If a prime in that band has a norm-\(p\) representation \(p=a_0^2-2b_0^2\), then a gap-four transfer is impossible when
 \[
-                    |A_0b_0-B_0a_0|\le c_{A_0,B_0}\,p^{1/5}
+                    |A_0b_0-B_0a_0|\le c_{A_0,B_0}\,p^{1/4}
 \]
-for a sufficiently small constant (also depending on the quadratic band). In particular \(p=a_0^2-2b_0^2\) with \(|b_0|\ll p^{1/5}\) and a small enough constant cannot supply a transfer. This is a cone in the norm representation, not just a hypothesis about the aspect ratio \(y/p\).
+for a sufficiently small constant (also depending on the quadratic band). In particular \(p=a_0^2-2b_0^2\) with \(|b_0|\ll p^{1/4}\) and a small enough constant cannot supply a transfer. This is a cone in the norm representation, not just a hypothesis about the aspect ratio \(y/p\).
 
 To see this, use \(z^2\equiv2\bmod p^2\) to choose the orientation of \(\pi=a_0+b_0\sqrt2\) for which \(\pi^2\mid z+\sqrt2\) in \(\mathbb Z[\sqrt2]\). This follows because the two norm-\(p\) prime ideals are coprime and only one divides \(z+\sqrt2\), whose norm is a multiple of \(p^2\); if necessary conjugate both \(\pi\) and the fixed ray in the argument below. Set
 \[
@@ -90,6 +90,27 @@ The norm gives \(\kappa\in\mathbb Z\) and \(ja-\kappa=2N_0(bd-\lambda)\). Modulo
                 y-vp=\frac{\kappa p/N_0-a}{b}
                       =\frac{4b(bd-\lambda)}{N_0}.
 \]
-When \(b=o(p^{1/4})\), \(\lambda/b=y/p+a/(bp)=O(1)\), and \(d\asymp\sqrt p\), so the right side is positive and \(O(\sqrt p\,b^2)\). In particular \(v\) is among a fixed finite list of positive rationals. If \(|b|\le c p^{1/5}\), this puts \(y\) inside the [\(s^{9/5}\) rational hole](factorial-gap-four-rational-band-fourth-lattice.md) around each possible \(vp\), for small enough \(c\), with no opposite-sign exception for the same fixed shift. Also, if \(y/p\) stays a fixed positive distance from \((1/N_0^2)\mathbb Z\), the exact identity alone excludes \(|b|\le c' p^{1/4}\) for a suitably small constant \(c'\).
+While this identity alone excludes sufficiently small offsets when \(y/p\) is bounded away from the lattice, a second exact rounding removes that condition. Assume \(|b|\le c\sqrt a\) for sufficiently small fixed \(c>0\). Then \(a\asymp \sqrt p\), \(j/b\asymp1\) is positive, \(\kappa/b=O_{N_0}(b^2/a+1/a)\), and \(v\) is bounded above and below by positive constants. Indeed \(\lambda/b=y/p+a/(bp)=O(1)\), \(j/b=(N_0/b+2a(d-\lambda/b))/p\), and \(v=\lambda/b-\kappa/(N_0b)\). Put \(u=v+\kappa/(2N_0b)\), also bounded and positive. We have the exact substitutions
+\[
+ d=u+\frac{ja}{2N_0b},\qquad y=\left(v+\frac{\kappa}{N_0 b}\right)p-\frac ab .
+\]
+Substitute in \(4y=d^2-5\) and divide by \(a^2\):
+\[
+ \frac{j^2}{4N_0^2 b^2}+\frac{ju}{N_0ba}+\frac{u^2-5}{a^2}
+ =\left(\frac{4v}{N_0}+\frac{4\kappa}{N_0^2b}\right)
+            \left(1-\frac{2b^2}{a^2}\right)-\frac4{ab}.
+\]
+Consequently
+\[
+ j^2-16N_0 v b^2-16\kappa b
+       =O_{N_0}(b^2/a+b^4/a^2+|b|/a).
+\]
+The expression on the left lies on a fixed lattice of spacing at least \(1/N_0\). Choose \(c\) small enough to force equality to zero. The remaining terms then impose
+\[
+ \frac{ju}{N_0b}+\frac{u^2-5}{a}
+ +\left(\frac{8v}{N_0}+\frac{8\kappa}{N_0^2b}\right)\frac{b^2}{a}
+ +\frac4b=0.
+\]
+If \(|b|\to\infty\), the first term is positive bounded away from zero and the coefficient of \(b^2/a\) is \(8\lambda/(N_0 b)>0\). The other terms tend to zero, impossible. If \(b\) is bounded along an infinite sequence, fix \(b\) and the bounded grid value \(v\). Then \(\kappa=0\) for large \(a\), \(j=-N_0^2/(2b^2)\), and comparison of constant and \(1/a\) terms gives \(vj=-4N_0\) and \(v^2-5=-8v b^2/N_0\). This forces \(v=8b^2/N_0\) and \(2v^2=5\), impossible for rational \(v\).
 
-This leaves norm representations outside the fixed small cones, and near-lattice aspect ratios with larger offsets; it does not resolve the general fundamental case.
+The full \(p^{1/4}\) cone therefore holds no matter how close \(y/p\) is to a lattice point; this proof does not rely on the earlier fourth-lattice rational-hole calculation. Norm representations outside the fixed small cones remain uncontrolled.
