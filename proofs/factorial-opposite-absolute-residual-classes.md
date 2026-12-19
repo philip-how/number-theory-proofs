@@ -15,11 +15,11 @@ In particular an absolute-square relation has an even number of lower centers. T
 
 In contrast, upper square residuals really are forced in a substantial range at a tame contact. Fix \(c\ne0\) and \(\epsilon>0\). Uniformly for every prime \(n<p\le n^{4-\epsilon}\) with \(p\mid F+c\) and \((c/p)=1\), there is an integer center
 \[
-             k=(1+o(1))\frac{\sqrt F}{p},\qquad
-                   F-(pk)^2=-s^2,\qquad s=o(\sqrt F).
+             k=\frac{\sqrt F}{p}\left(1+O_\epsilon(n^{-2\eta_0})\right),\qquad
+        F-(pk)^2=-s^2,\qquad |s|\ll_\epsilon \sqrt F\,n^{-\eta_0}
  \tag{2}
 \]
-The residual in (2) is strictly negative. Conversely, at a tame contact \(p\mid F+c\), an upper absolute-square residual with center divisible by \(p\) requires \((c/p)=1\) for all sufficiently large \(n\). Thus the lower-side obstruction does not by itself preclude an actual square witness: the compatible upper relations already occur at first-power contacts.
+Here \(\eta_0>0\) can be chosen depending only on \(\epsilon\); the residual is strictly negative. Conversely, at a tame contact \(p\mid F+c\), an upper absolute-square residual with center divisible by \(p\) requires \((c/p)=1\) for all sufficiently large \(n\). Thus the lower-side obstruction does not by itself preclude an actual square witness: the compatible upper relations already occur at first-power contacts.
 
 ## 1. Exact parity from normalized factorial units
 
@@ -35,14 +35,16 @@ Reserve \(t\) disjoint intervals of integers around \(n/2\), each of length \(M=
 \[
                          \frac{p-1}{M} p^{-\eta_2(t-2)}=o(1).
 \]
-Thus a product \(w\) of one factor from each reserved interval can attain every residue, and every such product satisfies \(\log w=t\log(n/2)+o(1)\), uniformly. This is an existence statement for divisors of a factorial.
+In particular the residue required below has a representation by a product \(w\) using one factor from each reserved interval. These products satisfy \(\log w=t\log(n/2)+O(M/n)\), uniformly. This is an existence statement for divisors of a factorial.
 
-Now build a divisor \(u_0\) of the product of the nonreserved factorial factors with
+To balance the divisor before using \(w\), set aside disjoint consecutive pairs \((j,j+1)\) with even \(j\) in \([n/100,n/8]\), disjoint from the reserve intervals. Initially put each \(j\) in the divisor \(u_0\), and each \(j+1\) in the complement. Swapping one pair increases \(\log u_0\) by \(\log(1+1/j)=O(1/n)\), and the sum of these increments tends to \(\frac12\log(12.5)>\log 2\).
+
+Strip the powers of \(2\) from the factors outside these pairs and the reserve intervals. Keep one available \(2\) for each side. The initial smaller partners in the pairs use less than \(0.1\log F\), while the remaining stripped factors have total log size greater than \(0.8\log F\) for large \(n\). Select a prefix of the stripped factors to reach within \(\log n\) below \(\tfrac12\log F-t\log(n/2)\), accounting for the assigned partners and the first power of \(2\). Add available powers of \(2\) to come within \(\log 2\) below the target. There are \(\gg n\) such powers after the reserves, and this step uses only \(O(\log n)\) of them. Finally swap consecutive pairs until the target is reached up to \(O(1/n)\). This gives
 \[
-              \log u_0=\tfrac12\log F-t\log(n/2)+o(1).
+                 \log u_0=\tfrac12\log F-t\log(n/2)+O(1/n).
 \]
-Strip powers of \(2\) and \(3\) from those factors, leaving stripped factors of logarithm at most \(\log n\) and total log mass \((1+o(1))\log F\). Take a greedy prefix up to the desired logarithm less a growing buffer \(B_n=\sqrt{\log n}\). The remaining deficit lies between \(B_n\) and \(B_n+\log n\). It can be filled to \(o(1)\) by nonnegative powers of \(2,3\): take a power of \(3\) with exponent at most \(B_n/(4\log3)\) whose log approximates the required remainder mod \(\log2\), then add an integer power of \(2\). The maximum gap of those remainders tends to zero by irrationality of \(\log3/\log2\). The power of \(2\) used is positive, and only \(O(\log n)\) copies of either prime are used. The nonreserved factorial still has \(\gg n\) copies of each, so both the divisor and its complementary divisor retain an even factor.
+Both the divisor and its complement retain their reserved even factor. These allocations concern only the actual factorial factors, not arbitrary modular representations.
 
-Choose \(r\) with \(r^2\equiv c\bmod p\) and use the reserve product with \(w\equiv r/u_0\bmod p\). Then \(u=u_0w=(1+o(1))\sqrt F\), \(v=F/u=(1+o(1))\sqrt F\), and \(u\equiv r,\ v\equiv-r\bmod p\), because \(F\equiv-c\). Both are even. Therefore \(k=(u+v)/(2p)\) is an integer and \(F-(pk)^2=-((u-v)/2)^2\), giving (2). Since some prime in \((n/2,n]\) occurs to exponent one in \(F\), \(u\ne v\). Conversely an upper square residual gives \(F=(pk)^2-s^2\), so \(s^2\equiv c\bmod p\).
+Choose \(r\) with \(r^2\equiv c\bmod p\) and use the reserve product with \(w\equiv r/u_0\bmod p\). Then \(u=u_0w\) and \(v=F/u\) are both even, \(u\equiv r,\ v\equiv-r\bmod p\), and \(\log(u/\sqrt F)=O(M/n)\). Therefore \(k=(u+v)/(2p)\) is an integer and \(F-(pk)^2=-((u-v)/2)^2\). The bounds in (2) follow from \(\cosh(\log(u/\sqrt F))=1+O((M/n)^2)\) and \(\sinh(\log(u/\sqrt F))=O(M/n)\). Since some prime in \((n/2,n]\) occurs to exponent one in \(F\), \(u\ne v\). Conversely an upper square residual gives \(F=(pk)^2-s^2\), so \(s^2\equiv c\bmod p\).
 
 This construction uses only the tame condition \(p\mid F+c\). It cannot distinguish an actual square divisor from a first-power contact.
