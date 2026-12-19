@@ -39,3 +39,18 @@ Exact rational abc statement: https://raw.githubusercontent.com/AndrewVSutherlan
 
 If R in the exact normalization has degree ≤d−h for fixed h≥2 (more than two leading terms match a translated power), replace the exact exponent by 1−h(1−2μ)/d, and the abc threshold improves to μ<(h−1)/(d+2(h−1)). If R≡0 and E=0, the shift is Cc of polynomial size and the same abc argument rules out every fixed μ<1/2. These are restrictions on genuinely structured cofactors, not evidence that an arbitrary actual prime-square owner cannot exist.
 Uniform checked-abc improvement (exact F). For any fixed K, the same exclusion holds uniformly for moving degrees 2≤d≤(1/25) log₂ log₂ n and p≤(n!)^{1/[4(d+2)]}. Tschirnhaus coefficient norm log is O_K(d log n)=o(n), both C and R; |y| is within a polynomial-height leading scale of q^(1/d). Thus the radical bound is at most (1−1/d+(1+2/d)μ)log(n!)+O_K(n+d log n), ≤ (1−3/(4d))log(n!)+O_K(n+d log n). Choose t=2d−1 in checked abc, so η=1/(2d). This leaves a margin ≥log(n!)/(4d) against normalization, dominating O_K(n+d log n). Moreover log K_η=(log 2)·2^{2^{24d+78}}=O(√n) under the stated degree bound for n sufficiently large, so the explicit constant also fits the margin. The zero-shift avoidance prime works uniformly since log C=o(n). This gives an explicit growing-degree theorem with checked abc, substantially stronger than the optional Ridout growth condition. The two leading coefficient cancellations were also checked in 880 exact polynomial examples across degrees 2 through 12.
+
+## A shrinking approximation margin
+
+The explicit abc constant also makes the near-image exclusion uniform with a shrinking exponent. Put \(L=\log_2\log_2 n\). At fixed coefficient-height exponent \(K\), for all sufficiently large \(n\) one can simultaneously allow
+\[
+ 2\le d\le L/32,\qquad n<p\le(n!)^{1/L},\qquad
+ |q-F(y)|\le q^{1-1/d-32/L}.
+\]
+There are no such polynomial profiles. Indeed, write \(V=\log(n!)\) and \(\mu=\log p/V\le1/L\). The logarithmic radical bound divided by \(V\), before the abc exponent is applied, is at most
+\[
+ \max\left\{1-\frac1d+(1+2/d)\mu,\ 
+             1-\frac{32}{L}+(1+64/L)\mu\right\}
+       + O_K\!\left(\frac{n+d\log n}{V}\right).
+\]
+The coefficient and evaluation bounds in the reduction are uniform here: \(\log C,\log(2+\lVert R\rVert_1)=O_K(d\log n)\), and \(\log |u|=(\log q)/d+O_K(\log n+\log d)\), since \(y\) eventually exceeds every fixed power of \(n\). The maximum is at most \(1-30/L\) for sufficiently large \(L\). Use the checked statement at \(t=\lfloor L/24\rfloor\), so its exponent increase is at most \(24/L\) and \(\log K_{1/(t+1)}=(\log2)2^{2^{12t+90}}\le\sqrt n\) eventually. There remains a margin of at least \(V/(2L)\), larger than the coefficient, radical and constant terms. As before, \(s=0\) is ruled out by any prime in \((n/2,n]\) not dividing \(C\). This is still a restriction on specified approximate polynomial profiles, not a bound for arbitrary cofactors.
