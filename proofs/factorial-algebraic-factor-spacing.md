@@ -131,3 +131,28 @@ Using the lift identity gives
  v=-(x+c)\frac{(1-r)^2}{4r}.
 \]
 There are no poles of \(u\) except possibly over \(x=0,\infty\). Hence any finite zero or pole of the descended \(r(x)\) away from zero must be at \(-c\), of order at most one. Since \(r(\infty)=1\), its only possibilities are \(r=((x+c)/x)^j\) with \(j\in\{-1,0,1\}\). The case \(j=0\) is the discarded exact equality \(a=\theta b\). In either of the other two cases \(v=-c^2/(4x)\), whose log denominator is \(\log x-O_c(1)\) even after normalized extension of the field. This contradicts the \(O_{b_0}(1+h(\theta))\) log denominator bound for the actual \(v\), after shrinking \(\beta\) once more. There are finitely many fixed lifted curves and integers \(m\), so all these choices can be made uniformly. This proves (3).
+
+## 4. Moving algebraic directions for every nondegenerate quadratic form
+
+The lift in Section 3 also extends the fixed-direction result of Section 2 to **moving algebraic directions for any fixed nondegenerate binary quadratic form**. If \(Q(X,Y)=R\) and \(\theta\) is real algebraic of degree at most \(b_0\), then for sufficiently small fixed \(\beta>0\) and all large \(n\),
+\[
+        |Y-\theta X|>R^{1/2-\epsilon}\qquad
+        (h(\theta)\le\beta\log N,\quad Q(1,\theta)\ne0).
+\]
+This includes definite forms, whose factors are generally complex.
+
+Over a fixed splitting field \(K_0\), write \(Q=C\ell_1\ell_2\) with independent linear forms. Put \(X'=\ell_1(X,Y),Y'=\ell_2(X,Y)\), and
+\[
+ \Theta=\frac{\ell_1(1,\theta)}{\ell_2(1,\theta)},\qquad
+ W=X'-\Theta Y'.
+\]
+The chosen factors are nonzero at the direction and both of \(X',Y'\) are nonzero at the point. Their determinant identity gives \(W\) as a fixed nonzero multiple of \((Y-\theta X)/\ell_2(1,\theta)\). Also \(h(\Theta)\le h(\theta)+O_Q(1)\) and a nonzero \(\ell_2(1,\theta)\) has inverse absolute value \(\exp(O_{Q,b_0}(1+h(\theta)))\) at the chosen embedding. Thus the proposed small determinant gives the same fixed saving from \(R^{1/2}\) in \(W\) as before, up to an \(O(h(\theta))\) logarithmic cost. The case of exact equality \(Y=\theta X\) would give a rational slope \(P/Q_0\) and an integer vector \((X,Y)=(Q_0g,Pg)\); then \(\operatorname{rad}N\le B|Q(Q_0,P)|\,|g|\le B\sqrt R\,\exp(O_Q(1+h(\theta)))\), contradicted by ordinary abc for small \(\beta\).
+
+At the selected archimedean embedding, \(|X'(\Theta Y')|=|\Theta/C|R\). The smallness of \(W\) compared with \(\sqrt{|\Theta/C|R}\) makes both \(|X'|\) and \(|\Theta Y'|\) comparable to that square root, also when the factors are complex, and yields \(\Theta Y'/X'\to1\). Invertibility of the fixed linear map controls the integer coordinates \(X,Y\), and hence every other conjugate, by \(R^{1/2}\exp(O(1+h(\theta)))\). Use the split
+\[
+ u=\frac{BC(X'+\Theta Y')^2}{4\Theta},\qquad
+ v=-\frac{BC(X'-\Theta Y')^2}{4\Theta}.
+\]
+Its prime support, normalized denominator heights and field discriminant obey the bounds of Section 3, now over \(K_0(\theta)\): the target embedding gives the fixed norm saving, while all denominator primes from \(\ell_i,C\) are fixed. Thus we obtain the same fixed higher-abc curve and its double cover, with the actual square root \((X'+\Theta Y')/(X'-\Theta Y')\) in the point field.
+
+All lifted curves have fixed coefficient fields, which may be enlarged to contain \(K_0\). In the remaining genus-zero case the Eisenstein automorphism over the fixed field leaves \(Y'/X'\in K_0\) fixed, so the quotient \(r(\zeta t_0)/r(t_0)\), for \(r=\Theta Y'/X'\), again has height at most \(2h(\Theta)\). The height descent and pole analysis of Section 3 apply unchanged: \(r(\infty)=1\), and the only alternatives to \(r=1\) would give a fixed pole at zero in \(v\) and log denominator at least \(\log(n!)-O(1)\), contrary to \(O_{Q,b_0}(1+h(\theta))\). This proves the extension.
