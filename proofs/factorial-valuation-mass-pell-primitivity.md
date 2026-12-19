@@ -98,10 +98,19 @@ For any fixed finite menu of nonzero shifts \(c\), the squarefree part
 \[
                         \operatorname{sf}\!\left(n!(n!+c)\right)
 \]
-is injective on all large pairs \((n,c)\) outside the positive principal case \(c>0\) and \((n!+c)/c\) a square. Even including those principal pairs, each value occurs at most three times among large pairs.
+is injective on all sufficiently large pairs \((n,c)\), **including the positive principal case**.
 
-Indeed the displayed squarefree part is exactly \(\Delta\), as the normalization divides the product by \(C^2\). For a fixed \(\Delta\) and a fixed exponent \(e\in\{1,2,4\}\) in (3), the trace \(4n!/|c|+2\operatorname{sgn}c\) is prescribed by the same fundamental unit. If two different pairs gave this trace, then \(C'n!-Cm!\) would be bounded by a constant depending only on the finite menu. For \(m\ne n\) this is impossible once both indices are large, by the factorial ratio of the larger index to the smaller one. For \(m=n\), it forces \(C'=C\) and then equal signs. Thus at most one pair has any given field and exponent. The nonprincipal pairs all have exponent one. This is a pointwise separation of the *twisted* squarefree parts, not of \(\operatorname{sf}(n!+c)\) itself.
+The displayed squarefree part is exactly \(\Delta\), since the normalization divides the product by \(C^2\). If two pairs give the same \(\Delta\), they have the same fundamental unit. If their exponents in (3) agree, their traces \(4n!/|c|+2\operatorname{sgn}c\) agree. The normalization denominators are fixed, so for \(m\ne n\) the factorial ratio rules this out for large \(n,m\). At the same index the trace fixes the magnitude and sign of the shift.
 
+It remains to rule out distinct exponents in \(\{1,2,4\}\). Label the pairs by \(1,2\) in increasing exponent order, let \(j\in\{2,4\}\) be the ratio of the exponents, and write \(Z=4N_1+2s_1\) for the first trace. The larger pair is positive principal, so
+\[
+                 \frac{N_2}{N_1}=\frac{T_j(Z)-2}{Z-2s_1}.
+\]
+The quotient is an integer polynomial in \(Z\). At \(Z=2s_1\) its value is \(T_j'(2s_1)=s_1j^2\), a \(3\)-adic unit. As \(3\mid N_1\) for large \(n_1\), the displayed ratio has \(3\)-adic valuation zero. But \(T_j\) is monic of degree \(j\), so \(\log N_2\sim j\log N_1\), hence \(n_2\sim j n_1\). Legendre's formula then gives
+\[
+             v_3(N_2)-v_3(N_1)=\tfrac12(n_2-n_1)+O(\log n_1)>0,
+\]
+a contradiction. This proves the global separation of the *twisted* squarefree parts, not of \(\operatorname{sf}(n!+c)\) itself.
 
 ### Uniformity for moving divisors of the factorial
 
@@ -116,7 +125,7 @@ For example, for every fixed \(\alpha<1\) the field separation is joint across *
        \frac{m!/|c_m|}{n!/|c_n|}
            \ \ge\ \frac{m}{m^\alpha}\ \longrightarrow\ \infty .
 \]
-At the same index the trace fixes the magnitude and sign of the shift. Thus multiplicity remains at most three including the principal cases, and at most one outside them. For larger moving divisors with the same subpower logarithmic bound, this argument still separates pairs with different normalized factorial and sign; different original indices can then have the same normalized factorial, so injectivity in the original pairs need not hold.
+At the same index the trace fixes the magnitude and sign of the shift. The argument comparing different unit exponents still applies uniformly: the (3)-adic correction from the normalization denominators is (O(\log C_1+\log C_2)=o(n_1)). Thus the separation is injective even including the principal cases. For larger moving divisors with the same subpower logarithmic bound, this argument separates pairs with different normalized factorial and sign; different original indices can then have the same normalized factorial, so injectivity on the original pairs need not hold.
 
 
 ## 3. Fixed prime progressions, growing moduli, and several factorial indices
