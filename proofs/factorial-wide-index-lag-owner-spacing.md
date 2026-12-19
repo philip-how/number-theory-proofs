@@ -75,3 +75,31 @@ The lag menu can reach \(J=X^{1/3}/(\log X)^B\) in each dyad for every fixed \(B
 with a sufficiently large fixed \(K\). The omitted derivative-discriminant primes and the high-incidence primes now cost only a small fixed fraction of the tests, rather than necessarily \(o(1)\) of them. The uniform Weil error is still \(o(\ell)\) when \(J\) grows, since \(J/\sqrt{Q_0}\ll1/\sqrt{\log(2J)}\). Thus the same proof gives \(O(JQ_0\log X)=o(X)\) exceptional rows over the whole menu. Replacing \(X\) by \(n\) in the endpoint changes only fixed dyadic factors.
 
 The equal-owner case would require \(P^2\mid d_0\), so it cannot occur at the factorial scale \(p\gg F^{1/4}\) used in the argument; the theorem makes no assertion about equal owners at smaller scales. Nor does it imply that either row is free of square divisors.
+
+## Only one collision over a linear range of lags
+
+There is a complementary pointwise sparsity assertion for long lags. Fix the two shifts \(c,c'\) and \(0<\epsilon<1/12\). For any sufficiently large earlier row \(n\), among
+\[
+                     (1/6+\epsilon)n\le j\le(1/3-\epsilon)n
+\]
+there is at most one \(j\) with a distinct-prime pair violating the gap bound. In fact the same uniqueness holds for the possible pairs over any lag menu with \(A_j(n)/N^{1/6}\to\infty\) uniformly, where \(N=n!\), if the smaller prime is at least a sufficiently large fixed multiple of \(A_j(n)\).
+
+To see this, write \(A=A_j(n)\) and \(F=AN\). The integer \(D=2B'+3bh\) satisfies \(D(2p+h)=bh^2+4(s_2-s_1)\) by the exact square equations, so
+\[
+                       |D|\ll Fh^3/p^4+A/p .
+\]
+Here \(b/h=(2F/p^3)(1+O(h/p+p/(Nh)))\), by the real cofactor drop and the moving-shift error. Under the gap hypothesis and \(p\gg A\) with large constant, both terms in the bound for \(D\) are small, forcing \(D=0\). In the displayed linear lag band, \(h\ge1\) already forces \(p\gg F^{1/4}\), hence \(A/p=o(1)\) because \(A=N^{j/n+o(1)}\) there. Thus \(bh^2=4|c'-Ac|\), and the earlier owner \(P\) is the smaller prime if \(c>0\), the larger if \(c<0\).
+
+Solving the cofactor-drop relation for the integer gap gives
+\[
+       h=(2|c|/N)^{1/3}P
+                       +O_{c,c'}(h/A+h^2/p+P/N).
+\]
+Indeed \(h^3=2|c|p^3/N\) times \(1+O(1/A+h/p+p/(Nh))\), and replacing \(p\) by \(P\) introduces only an error of order \(h^2/p\). We have \(h\ll N^{1/6}\) and \(h^2/p\ll N^{-1/6}\), since \(P\le\sqrt{N+c}\). If \(A/N^{1/6}\to\infty\), the error is \(o(1)\). Thus \(P\) determines \(h\) uniquely, and the sign of \(c\) determines the later prime \(Q\).
+
+The exact cubic then determines \(A\) as well. Put \(\sigma=+1\) if \(Q\) is smaller and \(-1\) otherwise, so \(P=Q+\sigma h\). Since \(2f(U)-1=(U+1)^2(2U-1)\), the equation \(F+c'=2(c'-Ac)f(\sigma Q/h)\) simplifies to
+\[
+       A\left(\frac{N+c}{P^2}h^3+c(\sigma\,2Q-h)\right)
+                                      =c'(\sigma\,2Q-h).
+\]
+The right side is nonzero, giving uniqueness of \(A\), and also \(A\mid c'(\sigma\,2Q-h)\). The products \(A_j(n)\) are strictly increasing in \(j\). Finally, at such long lags the nonvacuous gap bound requires \(P\gg (AN)^{1/4}\), so two different eligible earlier primes would have the product of their squares larger than \(N+c\). There is at most one such earlier prime. This completes the pointwise uniqueness proof; it does not force the remaining possible pair to exist or to be absent.
