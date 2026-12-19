@@ -69,3 +69,22 @@ If \(M\) is bounded by a fixed power of \(X\) and no two chosen shifts in the in
 The bound on distances is largest at an endpoint of the interval. Thus for \(H=o(\sqrt X)\) every row retains at least \((1-o(1))n\log n\) of log mass in primes of valuation one that are absent from every other row of the interval. If \(H\le(1-\epsilon)\sqrt{2X}\) for fixed \(\epsilon>0\), each row still retains a positive proportion of \(X\log X\) privately. The noncoincidence condition holds automatically for a common nonzero shift, or for arbitrary selected shifts of magnitude at most \(X\).
 
 For comparison, [Lai's account](https://www.cambridge.org/core/journals/bulletin-of-the-london-mathematical-society/article/on-the-largest-prime-divisor-of-n-1/2919EE40454E1FFF2D9C4C18CA028EA0) records Murty–Wong's abc pointwise \(n\log n\) bound for the largest prime factor of \(n!+1\). The results above concern valuation-one factors and density, not a pointwise power improvement. They are also distinct from [Convariance's ordinary-prime matching](https://hexagonmath.org/2612.01395v1). A large prime occurring exactly once does not rule out a different prime occurring twice.
+
+
+## 3. Unconditional ordinary-prime matching for adaptive shifts
+
+There is also an ordinary-prime result without abc, via a small variation on [Convariance's Taylor truncation and matching](https://hexagonmath.org/pdf/2612.01395v1), Lemmas 2.2, 3.1 and 4.1 and Proposition 3.2. Fix \(A_0\ge0\), and let \(\ell=\lfloor A_0\rfloor+1\). For \(0<a<1/\ell\), the indices \(n\) such that
+\[
+       P^+(n!+c)>a n\log n\quad\text{for every }1\le|c|\le n^{A_0}
+\]
+have lower natural density at least \(1-\ell a\). In particular the constant is \(1-a\) for every fixed sublinear power window.
+
+To see uniformity in the shifts, select any nonzero \(c_n\), \(|c_n|\le n^{A_0}\), for each row through \(N\), omitting finitely many rows where necessary for positivity. Consider one residue class mod \(\ell\) at a time. In the cited argument write \(x_n=c_n/n!\) and \(R_n=1+x_n\). The phase/grid Lemma 2.2 depends only on the indices and the auxiliary choices, and the denominator and tail estimates in Lemma 3.1 require only integer numerators and \(\log|c_n|\le n\) on \([\epsilon N,N]\). On one residue class the ratios satisfy
+\[
+ \frac{|x_{n+\ell}|}{|x_n|}
+       \le \frac{N^{A_0}}{(\epsilon N)^\ell}
+       \le N^{-(\ell-A_0)/2}
+\]
+for all sufficiently large \(N\). Thus after isolating one Taylor order, the first nonzero summand dominates as in Proposition 3.2 if the fixed prime order \(q\) is chosen so that \(q(\ell-A_0)/2>K+2\), in addition to the cited lower bounds on \(q\). All subsequent valuation-vector bounds use only \(\log(n!+c_n)=O(N\log N)\), uniformly. The argument gives Hall deficiency \(o(N)\) on each residue class, uniformly in the adaptive shifts: hold \(\epsilon,K\) fixed, use the same deletions and valuation count, then send \(\epsilon\) to zero and \(K\) to infinity. The match uses distinct primes \(>N\) **within** each class, not necessarily across classes.
+
+For every bad index now choose an offending \(c_n\). Its prime factors are at most \(aN\log N\). Each residue class therefore contains at most \(\pi(aN\log N)+o(N)\) bad rows, proving the density bound by the prime number theorem. This ordinary-prime argument counts full valuation vectors; it does not yield a matching of exact-once primes or of square witnesses, since parity alone does not distinguish the rational products.
