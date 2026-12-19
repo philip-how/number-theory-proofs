@@ -9,7 +9,7 @@ Fix a nonzero integer \(c\). Use odd rows for \(c=1\), even rows for \(c=-1\), a
 \]
 with the large root for large \(n\). Let \(e=e_X\ge1\) be an integer, fixed for the rows counted up to \(X\), and suppose \(e_X=O(X^\alpha)\) for a fixed \(0\le\alpha<1\). Let \(0<\gamma<1\) be fixed and put
 \[
- C_\gamma=\frac{1+\alpha}{60(1-\gamma)},\qquad
+ C_\gamma=\frac{1+\alpha}{120(1-\gamma)},\qquad
  t_1=\frac{C_\gamma^{-1/4}}{5^{5/4}},\qquad
  D_\gamma=\frac49 t_1 .
 \]
@@ -28,14 +28,14 @@ One can use any fixed \(\alpha>0\) for subpolynomial \(e_X\), with the limiting 
 
 **Sharper constants for ordinary primes and squares.** At fixed \(e\), in the original units \(G_*(n)+K n^{1/4}\log n\), combine this argument with the integer-pair box bound. Define
 \[
- A=\frac{(60(1-\gamma)e)^{1/4}}{5^{5/4}},\qquad
+ A=\frac{(120(1-\gamma)e)^{1/4}}{5^{5/4}},\qquad
  B=\frac{\sqrt2}{3},\qquad
  D_e(\gamma)=\int_0^1\max\{A y^{5/4},B y^{3/2}\}\,dy.
  \tag{3}
 \]
 For \(K<2D_e(\gamma)\) there are at least
 \((\gamma^{3/4}(D_e(\gamma)-K/2)-o(1))X^{3/4}\log X\)
-clean rows, with the same prime-power criterion. Thus by choosing a sufficiently small fixed positive \(\gamma\), (3) permits any \(K\) below \(0.3810732507\ldots\) at prime depth and \(0.3994661209\ldots\) at square depth. The previous integer-pair constant was \(4\sqrt2/15=0.3771236166\ldots\). The pure triple or combined bound does not control prime powers beyond the stated band.
+clean rows, with the same prime-power criterion. Thus by choosing a sufficiently small fixed positive \(\gamma\), (3) permits any \(K\) below \(0.3994661209\ldots\) at prime depth and \(0.4679374268\ldots\) at square depth. The previous integer-pair constant was \(4\sqrt2/15=0.3771236166\ldots\). The pure triple or combined bound does not control prime powers beyond the stated band.
 
 ## 1. Each distinct common root costs the full power depth
 
@@ -60,6 +60,8 @@ In the endpoint application \(p\asymp_\gamma X\), \(0\le s=O(\sqrt X)<p\), and \
  \tag{5}
 \]
 different pairs \((p,s)\), uniformly in the gap sizes. Indeed sum (4) with weights \(\log p\) and use \(4\log(2a+2b+2)\le (1+\alpha+o(1))\log X\). The same proof gives \(1+o(1)\) whenever \(\log e_X=o(\log X)\).
+
+Reflection gives a further factor of two when summing over gap pairs with symmetric weights. The affine map \(Z\mapsto-Z-(2a+2b+1)\) interchanges the two polynomials with those for the reversed gaps \((b,a)\) in reverse order, preserving the absolute resultant. For each \(p\), a qualifying root from the reversed pair reflects to a root of the original pair modulo \(p^e\) whose residue lies near \(p\), whereas the original qualifying roots have residues near zero. The starts in each class are distinct, and the two classes are disjoint because all the complements and gap sizes are \(O(\sqrt X)\). Applying (4) to both classes together bounds the **sum** of the two counts by the right side of (5), with the same statement when \(a=b\) (two disjoint classes in one polynomial pair). Hence any symmetric weighted gap sum may use half the bound in (5).
 
 ## 2. Count consecutive triples with their full box weight
 
@@ -86,7 +88,7 @@ For each fixed \(s\) the smooth normalized bucket coordinate \((G(Y)-1-s)/(2H_Y)
 \]
 Indeed the normalized limit integral is
 \(\int_{u,v>0,u+v<1}uv(1-u-v)\,du\,dv=1/120\).
-Combine this with (5) and divide by the endpoint interval length \((1-\gamma)X\). Since \(L_X^4=e_X X\), the averaged contribution of the triple term over that \(t\)-interval is at most \(C_\gamma\,\Delta t\, w_*^4+o(1)\). By finite partitions and continuity, the total normalized incidence bound from (6) is therefore the integral of
+Combine this with the reflected version of (5) and divide by the endpoint interval length \((1-\gamma)X\). Since \(L_X^4=e_X X\), the averaged contribution of the triple term over that \(t\)-interval is at most \(C_\gamma\,\Delta t\, w_*^4+o(1)\). By finite partitions and continuity, the total normalized incidence bound from (6) is therefore the integral of
 \[
                        \frac{4t}{w(t)}+C_\gamma w(t)^4 .
  \tag{7}
@@ -99,7 +101,7 @@ Minimize (7) by \(t=C_\gamma w^5\). The resulting incidence profile \(y\) has in
 
 Wilson's theorem gives \(p\mid c\,s!-(-1)^s\), so each nonzero marker has log capacity at least the sum of its selected distinct prime logs. As in the [Wilson budget](factorial-endpoint-averaged-prime-aperture.md#1-complement-budget), the full capacity across buckets is \(F(S(Y))+O_c(\sqrt Y\log Y)\); this exceeds the row log mass by \((\kappa/2+o(1))H_Y\sqrt Y\log Y\). The Taylor expansion is valid uniformly since \(H_Y=o(\sqrt Y)\). The saved capacity minus this excess is a lower bound on the log mass of clean rows, since each chosen prime is larger than its row. Take an endpoint attaining the average normalized deficit, divide by \(\log Y\), and use \(Y\ge\gamma X\) to obtain (2).
 
-For (3), use the original \(L_Y=Y^{1/4}\) and replace \(C_\gamma\) in (7) by \(1/(60(1-\gamma)e)\). The [integer-pair bound](factorial-integer-occupancy-endpoint-aperture.md#the-integer-inequality) has inverse \(t=B y^{3/2}\). Its mean estimate on the full relative interval uses the same averaged prime count as above, now divided by \(Y^{3/4}\). Use the smaller incidence bound on each \(t\)-interval; for increasing profiles this takes the larger inverse. This gives (3). Its integral can be checked explicitly by splitting at \(y=\min(1,(A/B)^4)\).
+For (3), use the original \(L_Y=Y^{1/4}\) and replace \(C_\gamma\) in (7) by \(1/(120(1-\gamma)e)\). The [integer-pair bound](factorial-integer-occupancy-endpoint-aperture.md#the-integer-inequality) has inverse \(t=B y^{3/2}\). Its mean estimate on the full relative interval uses the same averaged prime count as above, now divided by \(Y^{3/4}\). Use the smaller incidence bound on each \(t\)-interval; for increasing profiles this takes the larger inverse. This gives (3). Its integral can be checked explicitly by splitting at \(y=\min(1,(A/B)^4)\).
 
 For comparison, the lower-bound results on the existence of consecutive product-one intervals in [Distinct prime divisors of polynomially shifted factorials, §5](https://hexagonmath.org/pdf/2612.01395v1) address a different direction. Here the estimate is an upper bound on triples at specified gaps with the full prime-power multiplicity, integrated against the factorial endpoint window.
 
@@ -107,7 +109,7 @@ For comparison, the lower-bound results on the existence of consecutive product-
 
 Suppose \(e_X\le 2^{4/3}D^{4/3}X^{1/3}\) for a fixed \(D>0\); equivalently \(d_X=e_X/(2L_X)\le D\) with \(L_X=(e_X X)^{1/4}\). For fixed \(\gamma\), put \(\lambda=\gamma^{-1/4}\), \(K_0=4/3\), and choose any \(0<\beta\le1\) satisfying
 \[
- \frac{K_0\lambda}{1-\gamma}
+ \frac{K_0\lambda}{2(1-\gamma)}
  \left(\frac{D^2}{6}+\frac D{12}+\frac1{120}\right)\beta^2
  \le\frac3{64}.
  \tag{8}
@@ -142,7 +144,7 @@ The gap between any two consecutive incidences of one prime is greater than \(e_
  &=\frac{d_X^2 r_*^3/6+d_X r_*^4/12+r_*^5/120}{2d_X+r_*}.
  \end{split}
 \]
-By (5) and the normalized exposure bound, the averaged triple cost per \(dy\), after refining intervals, is at most \(2K_0(\sup_Y t'_Y)J_{d_X}(2d_X+r)/(1-\gamma)\). Since \(d_Y\le\lambda d_X\), \(\sup_Y t'_Y/(2d_X+r)\le\lambda/2\). Inequality (8) consequently bounds this cost by \(3 r y/64\), less than (10). This proves that integrated incidences are at most the mean of the target \(y t'_Y\,dy\). First work on a compact interval away from zero; discarding the lower end loses \(o(1)\) as it tends to zero, uniformly for bounded \(d_Y\). Integrating the deficit gives the mean of \(d_Y/4+\beta/20\). The capacity excess for (9) in the same units is \(d_Y/4+\kappa/2+o(1)\), uniformly. Subtract it before choosing the endpoint. This cancellation is important: the term \(e_X/4\) in (9) is not a consequence of applying a weaker bound at a smaller counting endpoint.
+By reflected (5) and the normalized exposure bound, the averaged triple cost per \(dy\), after refining intervals, is at most \(K_0(\sup_Y t'_Y)J_{d_X}(2d_X+r)/(1-\gamma)\). Since \(d_Y\le\lambda d_X\), \(\sup_Y t'_Y/(2d_X+r)\le\lambda/2\). Inequality (8) consequently bounds this cost by \(3 r y/64\), less than (10). This proves that integrated incidences are at most the mean of the target \(y t'_Y\,dy\). First work on a compact interval away from zero; discarding the lower end loses \(o(1)\) as it tends to zero, uniformly for bounded \(d_Y\). Integrating the deficit gives the mean of \(d_Y/4+\beta/20\). The capacity excess for (9) in the same units is \(d_Y/4+\kappa/2+o(1)\), uniformly. Subtract it before choosing the endpoint. This cancellation is important: the term \(e_X/4\) in (9) is not a consequence of applying a weaker bound at a smaller counting endpoint.
 
 ## 5. A finite menu of shifts
 
@@ -158,7 +160,7 @@ Use a common parity on which no Wilson marker vanishes, or else the [corrected b
  \right)e_X^{1/4}X^{3/4}\log X
  \tag{11}
 \]
-when its coefficient is positive. At fixed depth, using the cutoff increment \(K n^{1/4}\log n\), replace \(D_\gamma\) by \(D_e(\gamma)\) and omit \(e_X^{1/4}\) in (11). These are local results and do not give full simultaneous squarefreeness.
+when its coefficient is positive. For a general finite menu take the constants \(D_\gamma,D_e(\gamma)\) from the theorem with \(120\) replaced by \(60\) in their definitions. If the menu is invariant under \(c\mapsto A_0/c\) for some fixed nonzero rational \(A_0\), the constants with \(120\) apply as stated. This includes any two-element menu by taking \(A_0=c_1c_2\). At fixed depth, using the cutoff increment \(K n^{1/4}\log n\), use the corresponding \(D_e(\gamma)\) in (11) and omit \(e_X^{1/4}\). These are local results and do not give full simultaneous squarefreeness.
 
 Choose one failed-shift witness per bad row for \(m=1\), or one per shift on every bad row for \(m=k\). A prime cannot be charged to two labels at the same bucket since the row is then the same and the prime is larger than all fixed shift differences. At three successive complements the two product-one equations become product-equals-ratio equations. Clearing the fixed denominators gives integer polynomials whose leading coefficients are units at every prime in the relevant apertures. The Vandermonde proof of (4) applies unchanged. The proof that the resultant is nonzero applies as soon as both gaps exceed a fixed threshold: at outward distance \(1/4\) the consecutive product eventually exceeds the largest absolute shift ratio. Their resultant height has the same leading logarithmic bound, as roots stay within a fixed distance of their integer centers and clearing the denominators adds \(O_k(a+b)\) to the log bound. The \(O_k(1)\) small gap values can be discarded from the triple calculation: for each such gap the two-marker product-ratio integer is nonzero when \(s\) grows, bounds the number of pair incidences by \(O_k(1)\) per bucket, and each such consecutive pair is in at most two consecutive triples. This gives \(O_k(B_Y)\) discarded triples per block, negligible in units \(B_Y\sqrt Y\).
 
@@ -166,4 +168,4 @@ The bucket capacity is now \(\sqrt{km}\) in units \(\sqrt Y\log Y\). The derivat
 \[
  \frac{4\sqrt{k/m}\,t}{w}+C_\gamma k^3\sqrt{k/m}\,w^4 .
 \]
-At target \(y=\sqrt{km}\,z\) the optimized inverse is \(t=(m^{5/4}/k^{3/4})t_1 z^{5/4}\). The integer-pair inverse at fixed depth has the same factor \(m^{5/4}/k^{3/4}\), using the overlap cap \((k^2+o(1))v\) at separation \(v\). Integrating up to bucket capacity scales the deficit by \(m^{7/4}/k^{1/4}\). The capacity excess coefficient is \(\kappa\sqrt{km}/2\) in the same units. Divide by \(m\) because each failed row needs \(m\) selected charges, and choose an endpoint as before to get (11). The corrected baseline, when needed, separates the finitely many zero marker *buckets* rather than dropping their possible witnesses; its smoothed correction dominates the actual charge there and has derivative \(O_k(1)\) before inversion, as in the earlier proof. It does not change any top-complement estimate.
+At target \(y=\sqrt{km}\,z\) the optimized inverse is \(t=(m^{5/4}/k^{3/4})t_1 z^{5/4}\). Here use the unreflected \(C_\gamma\) for a general menu. For an inversion-invariant menu, reflection reverses the gaps and replaces the three labels by \((A_0/c_2,A_0/c_1,A_0/c_0)\); this preserves the two product ratios in reverse order, so the disjoint reflected root count again gives the factor two. The integer-pair inverse at fixed depth has the same factor \(m^{5/4}/k^{3/4}\), using the overlap cap \((k^2+o(1))v\) at separation \(v\). Integrating up to bucket capacity scales the deficit by \(m^{7/4}/k^{1/4}\). The capacity excess coefficient is \(\kappa\sqrt{km}/2\) in the same units. Divide by \(m\) because each failed row needs \(m\) selected charges, and choose an endpoint as before to get (11). The corrected baseline, when needed, separates the finitely many zero marker *buckets* rather than dropping their possible witnesses; its smoothed correction dominates the actual charge there and has derivative \(O_k(1)\) before inversion, as in the earlier proof. It does not change any top-complement estimate.
