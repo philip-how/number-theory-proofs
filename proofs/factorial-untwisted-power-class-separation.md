@@ -125,3 +125,27 @@ This gives three consequences.
 3. Fix \(0<\sigma<2\). At all but \(o(X)\) base indices, every pair of polynomial-height labels in the following \(\lfloor\sigma\log X/\log\log X\rfloor+1\) rows, with distinct normalized shifts, has relative squarefree log weight \(\gg_{\sigma,B}\mathcal L_X\). Each parity class has weight at least \(b\mathcal L_X\) for any chosen \(\sigma<b<2\), whereas the log gcd from the direct determinant is at most \((\sigma+o(1))\mathcal L_X\). Subtract twice the common weight to get the assertion.
 
 These are parity and cofactor constraints. In particular, a large parity kernel still allows a single repeated prime.
+
+
+## The exact large-gcd exception at higher exponential shift heights
+
+For any fixed \(\kappa>0\), allow \(0<|c|\le e^{\kappa n}\), \(0<|d|\le e^{\kappa m}\). The determinant proof still gives \(\log\gcd(V_{n,c},V_{m,d})\ll_\kappa m\sqrt{\log m}\), **unless** there are coprime positive integers \(u,v\), bounded in terms of \(\kappa\), and a signed rational \(W\) such that
+\[
+ -F_n/c=W^u,\qquad -F_m/d=W^v.
+ \tag{5}
+\]
+Indeed if the primitive Dirichlet determinant vanishes, the two signed ratios \(X=-F_n/c\), \(Y=-F_m/d\) satisfy \(X^v=Y^u\). Take integers \(j,l\) with \(ju+lv=1\) and set \(W=X^jY^l\), proving (5), including signs. The valuation argument above bounds both exponents, since the sums \(H_{M+1}-1\) from a fixed number of bands can be made larger than any fixed \(\kappa\).
+
+In the exceptional case write \(W=a/b\) in lowest terms, \(b>0\). Then \(b^u\mid c\), \(b^v\mid d\), and the two values have the forms
+\[
+ V_{n,c}=(-c/b^u)(a^u-b^u),\qquad
+ V_{m,d}=(-d/b^v)(a^v-b^v).
+\]
+As \(u,v\) are coprime and \((a,b)=1\), the Euclidean identity gives
+\(\gcd(a^u-b^u,a^v-b^v)=|a-b|\), for either sign of \(a\). Consequently their whole gcd is bounded below by \(|a-b|\) and above by \(|c d|\,|a-b|\). Since \(|W|\to\infty\) as the indices grow, this gives the quantitative resonance formula
+\[
+ \log\gcd(V_{n,c},V_{m,d})
+      =\frac{L_n}{u}+O_\kappa(n+m)
+      =\frac{L_m}{v}+O_\kappa(n+m).
+\]
+The resonance itself forces \(n,m\) comparable for fixed \(\kappa\), by comparing the two expressions for \(\log|W|\) and the bounded exponents. Thus (5) really gives gcd of factorial logarithmic size, whereas nonresonant pairs have subfactorial logarithmic gcd. The sharp examples in the threshold result are the cases \(u=1,v=2\) or \(3\).
