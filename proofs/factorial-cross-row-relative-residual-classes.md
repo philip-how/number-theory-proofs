@@ -7,7 +7,7 @@ Fix a positive integer lag \(h\). For \(X\le n\le2X\), let \(L_1,L_2\) be positi
  Z_1=L_1n!-z_1^2,\qquad Z_2=L_2(n+h)!-z_2^2,\qquad
  D=\operatorname{sf}(|Z_1Z_2|).
 \]
-Here \(\operatorname{sf}\) is the positive squarefree representative. There is an absolute \(\eta_0>0\) with the following property. For \(0<\eta\le\eta_0\) and \(0\le\nu<1\), the number of rows \(n\in[X,2X]\) admitting some \(L_i\le X^\nu\) and some centers with \(D\le X^\eta\) and opposite signs is
+Here \(\operatorname{sf}\) is the positive squarefree representative. There is an absolute \(\eta_0>0\) with the following property. For \(0<\eta\le\eta_0\) and \(0\le\nu<1\), the number of rows \(n\in[X,2X]\) admitting some \(\operatorname{sf}(L_i)\le X^\nu\) and some centers with \(D\le X^\eta\) and opposite signs is
 \[
  \begin{cases}
         O_\varepsilon(X^{1/2+\eta+2\nu+\varepsilon}),&h=1,\\
@@ -17,13 +17,13 @@ Here \(\operatorname{sf}\) is the positive squarefree representative. There is a
 \]
 The same bound applies to equal signs with \(D>1\). Fixed multipliers can instead be prescribed in advance, without \(2\nu\) in the exponents, and one can take \(L_i=1\). Thus small relative absolute classes across opposite sides are excluded on density-one rows for small fixed \(\eta,\nu\), uniformly over all center amplitudes. The centers may, in particular, be multiples of actual factorial prime owners, but the proof needs no assumption that they are owners.
 
-At a **single** factorial row, with \(L_i\le n^\nu\) and \(\eta+\nu\) sufficiently small, opposite signs cannot have \(D\le n^\eta\) at all for large \(n\). At equal signs with \(1<D\le n^\eta\) the only remaining possibility is \(D=\operatorname{sf}(L_1L_2)\). This extends the [same-multiplier absolute obstruction](factorial-opposite-absolute-residual-classes.md).
+At a **single** factorial row, with \(\operatorname{sf}(L_i)\le n^\nu\) and \(\eta+2\nu\) sufficiently small, opposite signs cannot have \(D\le n^\eta\) at all for large \(n\). At equal signs with \(1<D\le n^\eta\) the only remaining possibility is \(D=\operatorname{sf}(L_1L_2)\). This extends the [same-multiplier absolute obstruction](factorial-opposite-absolute-residual-classes.md).
 
 ## 1. Local restriction for the relative class
 
-Set \(A=(n+h)!/n!\), \(B=\operatorname{sf}(L_1L_2 A)\), and \(\sigma=\operatorname{sgn}(Z_1 Z_2)\). Split \([X,2X]\) into a fixed number of short multiplicative subintervals, each of form \([T,(1+\delta)T]\) with \(\delta<1/4\). In each such interval work with test primes \(3T/4<q\le T\). For sufficiently large \(X\), both factorials have valuation exactly one at every such \(q\), and \(q\nmid A L_1L_2\). Also \(q\nmid D\) for the small \(D\) under consideration.
+Set \(A=(n+h)!/n!\), \(B=\operatorname{sf}(L_1L_2 A)\), and \(\sigma=\operatorname{sgn}(Z_1 Z_2)\). Split \([X,2X]\) into a fixed number of short multiplicative subintervals, each of form \([T,(1+\delta)T]\) with \(\delta<1/4\). In each such interval work with test primes \(3T/4<q\le T\). For sufficiently large \(X\), both factorials have valuation exactly one at every such \(q\), and \(q\nmid A\operatorname{sf}(L_1)\operatorname{sf}(L_2)\). Hence \(v_q(L_i n_i!)\) is odd, although the multipliers can have arbitrarily large square parts. Also \(q\nmid D\) for the small \(D\) under consideration.
 
-If \(q\nmid z_i\), then \(Z_i\bmod q\) is a negative square and its valuation is zero. If \(q\mid z_i\), then \(v_q(Z_i)=1\), and its normalized unit modulo \(q\) is \(L_i n_i!/q\), with \(n_i=n\) or \(n+h\). As \(q\nmid D\), both types must match. In the first type for both centers we have \((\sigma D/q)=1\); in the second we have \((\sigma D/q)=(B/q)\). Hence
+If \(2v_q(z_i)<v_q(L_i n_i!)\), its normalized unit is a negative square and the valuation is even. Otherwise the valuation is the odd valuation of \(L_i n_i!\), and its normalized unit is the normalized factorial unit times \(L_i/q^{v_q(L_i)}\). Equality of the two competing valuations is impossible by parity. We use \(v_q(0)=+\infty\). As \(q\nmid D\), both types must match. In the first type for both centers we have \((\sigma D/q)=1\); in the second we have \((\sigma D/q)=(B/q)\). Hence
 \[
                \left(\frac{\sigma D}{q}\right)=-1
          \quad\Longrightarrow\quad
@@ -44,7 +44,7 @@ For every possible positive squarefree \(B\le O_h(X^{h+2\nu})\) satisfying (2), 
 \]
 One can omit \(B=1\), which cannot have the prescribed inert signs. This is the standard [multiplicative large sieve](https://kskedlaya.org/ant/chapter-17.html) for primitive Dirichlet characters, valid for sequences on intervals of the given length.
 
-Now there are \(O(X^{2\nu})\) possible products \(L_1 L_2\); for every \(B\) and such product the squarefree part \(B_0=\operatorname{sf}(A)\) is fixed. If \(h=1\), \(n+1=B_0 y^2\) gives \(O(\sqrt X)\) rows. If \(h\ge2\), each \(\operatorname{sf}(n+j)\) divides \(B_0\prod_{q\le h}q\): a prime above \(h\) occurs in only one of the \(h\) consecutive factors. The possible first two individual kernels \(b_1,b_2\) thus have \(X^{o(1)}\) choices uniformly for fixed \(h\). They give
+Now there are \(O(X^{2\nu})\) possible products of the two multiplier squarefree parts; for every \(B\) and such product the squarefree part \(B_0=\operatorname{sf}(A)\) is fixed. If \(h=1\), \(n+1=B_0 y^2\) gives \(O(\sqrt X)\) rows. If \(h\ge2\), each \(\operatorname{sf}(n+j)\) divides \(B_0\prod_{q\le h}q\): a prime above \(h\) occurs in only one of the \(h\) consecutive factors. The possible first two individual kernels \(b_1,b_2\) thus have \(X^{o(1)}\) choices uniformly for fixed \(h\). They give
 \[
                          b_2 v^2-b_1 u^2=1 .
 \]
@@ -53,3 +53,16 @@ If \(b_1=b_2\), there are no large consecutive solutions. Otherwise \(b_2 v+\sqr
 ## 3. Same-row varying multipliers
 
 At \(h=0\), (2) applies with \(B=\operatorname{sf}(L_1L_2)\). If \(\sigma=-1\), the field of \(\sigma D\) is imaginary and that of \(B\) is real or trivial. A class with signs \((\sigma D/q)=-1,\ (B/q)=1\) consequently exists in their compositum. The same is true for equal signs whenever \(D>1\) and \(D\ne B\). Uniformly for \(\eta+\nu\) sufficiently small, the degree-at-most-four effective Chebotarev bound gives a prime of that class in \((n/2,n]\). In this bounded-degree abelian extension the characters have conductors at most \(O(DB)\), so the relative error is as small as needed by choosing the exponents small. If the possible exceptional correction is subtractive, the dyadic increment of \(\operatorname{Li}(x)-\operatorname{Li}(x^\beta)\) is still a fixed positive fraction of its value at \(2x\), as follows from differentiating that difference. Thus the class really occurs. This contradicts (2) and proves the stated pointwise assertion. The argument needs neither a sign restriction on the relative sizes of the multipliers nor a square congruence at any owner prime.
+
+
+## 4. Arbitrary menus with small common multiplier support
+
+At one factorial \(F=n!\), take any finite menu \(Z_i=L_iF-z_i^2\ne0\), with positive integral multipliers and arbitrary centers. Define
+\[
+ S=\operatorname{rad}\!\left(\prod_i\operatorname{sf}(L_i)\right),
+ \qquad D=\operatorname{sf}\!\left(\prod_i|Z_i|\right),\qquad
+ \sigma=(-1)^{\#\{i:Z_i>0\}} .
+\]
+If \(S,D\le n^\eta\) for a sufficiently small fixed \(\eta>0\), then the signed squareclass \(\sigma D\) belongs to the subgroup generated by the multiplier classes. In particular, **an odd number of lower centers forces \(D>n^\eta\)** whenever \(S\le n^\eta\). There is no bound on the number of members, the sizes of the centers, or the square parts of the multipliers.
+
+For a top-half prime \(q\nmid 2SD\) splitting every multiplier class, the \(L_i n!\) valuations are odd and the normalized units in the odd branch all share the same \(n!/q\) residue up to a square. Their number is even since \(q\nmid D\). The even branches contribute negative squares. Taking absolute values gives \((\sigma D/q)=1\), as in the single-multiplier argument. If \(\sigma D\) were not in the subgroup generated by the multiplier classes, a multiquadratic Frobenius class could split all those classes and be inert in \(\sigma D\). Apply the same Chebotarev estimate with abelian subgroup the whole Galois group, so the base field is \(\mathbb Q\), even when the menu or the extension degree grows. Every character conductor divides a modulus at most \(8SD\); the uniform relative bound and the dyadic argument give a top-half prime in the specified class, contradiction. All multiplier classes are positive, so their span cannot contain a negative class. For menus across several factorial indices one may rewrite each row as its integer multiple of the smallest factorial in the menu and apply this result to the resulting multiplier support.
