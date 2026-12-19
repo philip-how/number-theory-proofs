@@ -81,3 +81,27 @@ In particular, if \(H\asymp(N2^{-s}/R)^{1/2}\ge1\) and \(D+H<p/(1+2\deg C)\), th
       +2^s\sqrt{\frac{(D+1)R}{N}}\right)
 \]
 when the displayed quantity is small. This retains the consecutive logarithmic constant throughout \(D=O(H)\), which includes logarithmic diameters and some polynomial diameters. It also permits any deterministic rule that inspects up to \(k\) distinct offsets within that diameter, choosing the next offset only from previously observed signs. Every nonzero transcript then corresponds to one fixed-offset pattern with the uniform relative estimate. Summing the errors shows that the transcript distribution has total variation \(o(1)\) from that of independent fair signs, under the same small-error condition. A rule allowed access to the full row index rather than just the queried signs is not covered.
+
+## 4. Progressions and a bounded-almost-prime consequence
+
+The sparse estimate also holds with the starts restricted to a residue class \(n\equiv b\bmod m\), where \(1\le m<p\). Its main term is \(N/(m2^k)\). With \(s=k-1\), \(D\) the offset diameter and \(R=\sqrt p\log p\), the relative error is
+\[
+ O_C\left(\left(\frac{2^{3s}m^2R}{N}\right)^{1/4}
+       +2^s\sqrt{\frac{(D+1)mR}{N}}+\frac mN\right)
+\]
+in the small-error range and when \(D+\sqrt{N2^{-s}/R}<p/(1+2\deg C)\), with a harmless fixed margin in the latter inequality.
+
+Indeed, use the parameter \(j\) in \(n=b+mj\), so the number of starts is \(N'=N/m+O(1)\), and use lag \(h\) in \(j\), corresponding to physical lag \(mh\). Affine substitution preserves the nonsquare property and the usual incomplete character bound. The overlap main terms still sum to \(O(N'2^{-s})\), since physical lags now range over a subset of the positive integers, and their error and the nonoverlap correlations are bounded by \(O_C(H(D+mH+1)R)\). Thus
+\[
+ |S|^2\ll_C (N')^2 2^{-s}/H+N'(D+mH+1)R,
+ \qquad H\asymp (N'2^{-s}/(mR))^{1/2}.
+\]
+The rounding from \(N'\) to \(N/m\) gives the last term in the relative estimate.
+
+For example, take \(N\asymp p\), \(D=O(\log p)\), \(k\le(\log p)/(12\log 2)\) and \(m\le p^{1/16}\). The error is uniformly \(O_C(p^{-\eta})\) for some absolute \(\eta>0\). Fix an admissible finite set of offsets \(B_0\) from within the word, of fixed cardinality \(r\) (one can simply take \(B_0=\{0\}\) when the word starts at zero). Admissible means its negatives do not fill a residue system at any prime. Let \(A\) be the starts at which a given word occurs and for which all \(n+b>0\), \(b\in B_0\). The preceding estimate counts starts in \(A\) for which a squarefree \(m\le p^{1/16}\) divides \(\prod_{b\in B_0}(n+b)\) with main term \(N2^{-k}\omega(m)/m\), where \(\omega\) is multiplicative on squarefree integers and \(\omega(q)=|\{-b\bmod q:b\in B_0\}|\). The summed remainder is \(O(N2^{-k}p^{-\eta}(\log p)^r)\), by summing over the \(\omega(m)\) residue classes and using the Euler product for \(\sum_{m}\omega(m)/m\). Discarding \(O_r(1)\) nonpositive starts has no effect; equivalently choose the interval of positive physical starts at the outset.
+
+Apply the dimension-\(r\) fundamental lemma of the combinatorial sieve, for example [Friedlander–Iwaniec, *Opera de Cribro*, Theorem 6.9](https://bookstore.ams.org/coll-57/), at level \(p^{1/16}\) and \(z=p^{1/(16u)}\) with \(u\) a sufficiently large fixed constant depending on \(r\). The resulting number of prescribed-word starts with no prime factor \(<z\) in any \(n+b\) is
+\[
+ \asymp_{C,B_0} \frac{N2^{-k}}{(\log p)^r}.
+\]
+The local product is of order \((\log z)^{-r}\) since \(\omega(q)=r\) outside the fixed primes dividing offset differences. Each selected positive row is a product of at most \(16u+O(1)\) primes with multiplicity. Choosing all the desired factorial signs negative supplies the same-prime exclusion on these bounded-almost-prime rows as well. This sieve does not select prime rows alone, and does not screen a second independent prospective square divisor on the same rows.
