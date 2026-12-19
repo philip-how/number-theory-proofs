@@ -1,0 +1,66 @@
+# Formal division for repeated prime-power witnesses of shifted factorials
+
+This refines the [endpoint aperture argument](factorial-endpoint-averaged-prime-aperture.md) when the depth is comparable to \(X^{1/4}\). The fixed-depth square-divisor problem is not settled. Unlike a direct height argument applied to the physical ratio separately at each prime, the division below produces a common integer constraint on a whole packet of primes.
+
+## A common divisibility constraint
+
+Fix a nonzero shift \(c\). Let \(s,s+h\) be two fixed Wilson complements with \(h>0\) even. Suppose distinct primes \(p_1,\ldots,p_m\) near \(X\) witness both corresponding rows at depth \(e\). Thus for each \(p_i\) the rows are \(p_i-1-s\) and \(p_i-1-s-h\), and both factorials are \(-c\bmod p_i^e\). Comparing these two physical factorials and using even \(h\) gives
+\[
+p_i^e\mid H(p_i),\qquad H(t)=\prod_{\ell=1}^h(s+\ell-t)-1 .
+\]
+Put \(R(t)=\prod_i(p_i-t)\) and \(M=R(0)=\prod_i p_i\). The coefficients of \(H(t)/R(t)\) through degree \(e-1\) are integers. In fact, \(M\mid H(0)\), since \(p_i\mid H(p_i)\). Inductively suppose an integral polynomial \(Q(t)\) cancels coefficients of \(H-QR\) below degree \(j<e\). The polynomial \(t^{-j}(H-QR)\) takes a value divisible by \(p_i\) at \(t=p_i\), so each \(p_i\) divides its constant coefficient. Divide that coefficient by \(M\) and add it times \(t^j\) to \(Q\). This proves the claim.
+
+Write \(\alpha_\ell=s+\ell\), \(E_j\) for the elementary symmetric sum of order \(j\) in the \(\alpha_\ell\), and \(P=\min_i p_i\). For \(1\le j\le h\), the main term of \(M[t^j](H/R)\) is \((-1)^j E_{h-j}\). The absolute sum of its corrections is at most
+\[
+E_{h-j}\big((1-u)^{-m}-1\big),\qquad
+u=\frac{j(s+h)}{(h-j+1)P}<1 .
+\tag{1}
+\]
+Indeed the successive symmetric sums satisfy \(E_{k+1}/E_k\le (h-k)(s+h)/(k+1)\), by counting each term of \(E_{k+1}\) once for each of its \(k+1\) factors. In \(M/R=\prod(1-t/p_i)^{-1}\), the degree-\(a\) coefficient is at most \(\binom{m+a-1}{a}P^{-a}\). Combine these estimates; the constant coefficient \(H(0)=E_h-1\) is also bounded by \(E_h\).
+
+In the endpoint regime \(s\sim2\sqrt X\) and \(p_i\sim X\), the integrality at degree zero gives \(m=O(h)\). For \(h=O(X^{1/4})\), take
+\[
+j=\min\{e-1,\lfloor(1-X^{-1/8})h\rfloor\}.
+\]
+When \(j\ge1\) the relative error in (1) is \(o(1)\), uniformly, since \(mu\ll h/(X^{-1/8}\sqrt X)=o(1)\). Thus the integer coefficient is nonzero and \(M\le(1+o(1)) E_{h-j}\). The \(j=0\) conclusion follows directly from \(M\le H(0)\). Therefore
+\[
+m\le \frac{h-j}{2}+O(h/\log X+1)
+\]
+using \(E_{h-j}\le2^h(s+h)^{h-j}\). If \(h\le e\), the packet is empty by physical spacing: the consecutive product minus one is positive and less than \(p_i^h\). In terms of same-parity bucket distance \(v=h/2\), this gives the uniform overlap cap
+\[
+m\le(v-e/2)_++o(X^{1/4})
+\qquad(v=O(X^{1/4})).
+\tag{2}
+\]
+At fixed square depth there is a small exact gain: if \(h=2v\le(1/(2\log 2)-\delta)\log X\) for fixed \(\delta>0\), then \(m\le v-1\) for large \(X\). Use \(j=1\) (the spacing rule handles \(h=2\)). The bound \(M\le(1+o(1))h(s+h)^{h-1}<P^v\) follows on taking logarithms, since \(s\sim2\sqrt X\), \(P\sim X\), and \(h\log2\) stays below \(\tfrac12\log X\) by a fixed multiple of \(\log X\). This gain alone does not change the leading fixed-depth bound.
+
+## A larger aperture at intermediate depths
+
+Use one fixed shift and a parity without a zero marker, or the adjusted baseline in the [zero-marker section](factorial-endpoint-averaged-prime-aperture.md#including-a-parity-with-a-zero-wilson-marker). Let \(e=e_X\) with \(e_X/X^{1/4}\to E\) for a fixed \(E>0\). Retain the scale \(G_*(n)+\kappa n^{1/4}\log n\) from the fixed-depth aperture. Define
+\[
+f_0(x)=\tfrac12\cos x\ \ (|x|\le\pi/2),\qquad f_0(x)=0\ \ (|x|>\pi/2),
+\]
+\[
+a=\pi/8,\qquad B(z)=\iint (|x-y|-z)_+ f_0(x)f_0(y)\,dx\,dy,\qquad b=B(0)=\pi/4.
+\]
+Put \(t_0=\sqrt2/\pi\), \(y_t=(t/t_0)^{2/3}\) and \(w_t=\sqrt{a y_t/b}\) for \(0<t\le t_0\). Let \(Y_t(E)\) be the largest nonnegative root of
+\[
+Y^2=2t\big(aY/w_t+w_t B(E/(2w_t))\big).
+\]
+Then for every fixed \(\kappa\) with positive coefficient, the clean-row lower bound is
+\[
+\left(C(E)-\frac{\kappa}{2}+o(1)\right)X^{3/4}\log X,\qquad
+C(E)=\int_0^{t_0}(1-Y_t(E))\,dt .
+\tag{3}
+\]
+In particular \(C(E)>C(0)=2\sqrt2/(5\pi)\) for every \(E>0\).
+
+For the proof repeat the aperture averaging and the cosine convolution in the earlier note, with lattice smoothing scale \(w_tX^{1/4}\). At fixed \(t\) away from zero, the diagonal is unchanged. For nonzero shifts, (2) changes the moment in the Cauchy bound from \(b w_t\) to \(w_t B(E/(2w_t))\) after normalization; the uniform \(o(X^{1/4})\) error times the mass of the autocorrelation is negligible. Jensen on the resulting positive root gives the stated mean incidence bound. Integrate over \(t\in[\delta,t_0]\), then let \(\delta\downarrow0\); the trivial savings outside these blocks remain nonnegative. The logarithmic budget excess is still \((\kappa/2+o(1)) X^{3/4}(\log X)^2\), giving (3). Since \(B(z)<B(0)\) for all \(z>0\), \(Y_t(E)<y_t\) at every \(t>0\).
+
+There is an explicit right derivative:
+\[
+C(E)=\frac{2\sqrt2}{5\pi}+\frac{E}{\pi^2}+o(E)\qquad(E\downarrow0).
+\]
+Indeed \(B(z)=b-z+o(z)\), since the two continuous weights coincide on a set of product measure zero. At \(E=0\), the root derivative is \(-2t/(3y_t)\), because \(2ta/w_t=y_t/2\). The difference quotient has an integrable majorant \(2t/y_t\) by subtracting the two quadratic equations and using \(0\le b-B(z)\le z\). Integrate \(\int_0^{t_0}2t/(3y_t)\,dt=t_0^2/2=1/\pi^2\).
+
+All these estimates use the actual prime-power contacts. The proportional and still larger growing-depth regime can also be handled by [direct physical spacing](factorial-high-depth-endpoint-packing.md); no extra squarefreeness conclusion is inferred here.
