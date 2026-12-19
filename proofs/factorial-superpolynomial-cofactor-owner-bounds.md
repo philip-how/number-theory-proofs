@@ -50,3 +50,13 @@ In degree two, write \(f(Y)=a_2Y^2+a_1Y+a_0\). Completing the square gives
 The residual has \(\log^+\) height at most \(2aJ+O_{f,c}(1)\). The [moving square theorem](factorial-moving-multiplier-near-squares.md) (including its zero-residual case) gives a row bound \(O_{f,c,a,\eta}(X^{a+\eta})\) for any \(\eta>0\) by taking an arbitrarily small slack in the residual exponent. A negative multiplier is impossible for large \(X\). Compositions use the fixed residue-class reduction to lower-degree integral outer polynomials; no owner-label count is needed in the quadratic base.
 
 In all remaining branches, the invariant-integrality, archimedean boundedness and Siegel-finiteness parts of the all-degree proof are independent of the owner cap. The preceding field and character estimates give \(\exp(O_{f,c}(H\log L/L))X^{o(1)}\) labels in the branches that use them. For each such \(M\), the coefficients of \(M^2 f(Y)-c\) have logarithmic height \(O_{f,c}(H)=o(X)\), so the [uniform polynomial factorial bound](factorial-polynomial-uniform-count-and-multiplicities.md#a-uniform-dyadic-count) gives \(O_{f,c}((\log X)^2)\) pairs \((n,Y)\). Choosing \(a\) small enough relative to the fixed constants and \(\epsilon\), and then absorbing the logarithms, proves the row bound.
+
+## 4. An all-size corollary for repeated factors, using abc
+
+This section is separate from the abc-free bounds above. Let \(r\) be the degree of the squarefree part of the fixed polynomial \(f\) over \(\mathbb Q\). If \(r<d\), the [ClassicalABC inequality checked by Sutherland](https://math.mit.edu/~drew/abc/#classicalabc) rules out all sufficiently large rows \(n!+c=M^2 f(Y)\), with **no** owner cap, squarefreeness condition on \(M\), or roughness condition.
+
+Indeed put \(N=n!+c>0\) for large \(n\); a solution has \(f(Y)>0\). The product of the distinct fixed irreducible factors shows \(\operatorname{rad}(f(Y))\ll_f (1+|Y|)^r\ll_f f(Y)^{r/d}\); the second estimate follows from the leading term and the finitely many small inputs with \(f(Y)>0\). Therefore
+\[
+ \operatorname{rad}(N)\ll_f M(N/M^2)^{r/d}\le N^{\max(1/2,r/d)} .
+\]
+Here \(1\le M\le \sqrt N\), and the two endpoint exponents are obtained according to the sign of \(1-2r/d\). On the other hand divide the equation \(n!+c=N\) by \(\gcd(n!,c)\), fixed in size, and move the negative term if necessary. The positive coprime abc triple has largest term \(\asymp_c n!\), and radical at most \(\operatorname{rad}(n!)\operatorname{rad}(|c|)\operatorname{rad}(N)\). The first two factors are \(\exp(O_c(n))=N^{o(1)}\). Since \(\max(1/2,r/d)<1\), the abc inequality with a sufficiently small fixed exponent increment contradicts this radical bound for large \(n\). This corollary does not handle separable \(f\) at all sizes.
