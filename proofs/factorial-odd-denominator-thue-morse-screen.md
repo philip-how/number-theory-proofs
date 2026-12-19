@@ -1,4 +1,4 @@
-# A parity screen at every odd-denominator factorial anchor
+# Parity screens at all rational factorial anchors
 
 *AI-assisted proof note. Unconditional. This excludes a selected prime at many offsets, not all prime-square divisors at any row.*
 
@@ -43,3 +43,13 @@ The logarithm of the prime-product modulus for the step prescriptions is at most
 For a reduced prime class \(q\bmod e\), the least positive multiplier placing \(q\) into either signed numerator class \(r,-r\) is the smaller of the two residues \(\pm r/q\bmod e\) in \([1,e-1]\). Thus the prime cutoff in that class is \(eH\) divided by this multiplier, up to a bounded change. Summing the fixed-modulus prime number theorem yields the displayed constant. Conditions on \(e,c\) themselves have fixed cost.
 
 Choose one resulting reduced residue class, and, if necessary, an extra prime modulus \(O_e(H)\) with least residue larger than a fixed multiple of \(eH\) to ensure the rows are physical. Then [Linnik's theorem](https://arxiv.org/abs/0906.2749) gives a prime with \(\log p\le(L C_e+o(1))H\), while the extra condition or the avoidance of all sufficiently small step primes ensures an unbounded sequence. This gives the logarithmic width asserted above. The construction is a complement to the full but more anchor-specific [sixth and twelfth windows](factorial-sixth-and-twelfth-character-windows.md) and [forward tenth windows](factorial-inert-tenth-forward-corridors.md).
+
+## Even denominators
+
+The same half-offset conclusion, for both signs simultaneously, holds at **every** fixed reduced rational anchor, not only odd denominators. For even \(e\) use \(p\equiv1\bmod4\), fix its reduced residue modulo \(e\) after the selections below, and put \(r=ap\bmod e\). Now every signed step numerator \(ei-r\) is odd and coprime to \(e\).
+
+* If \(e\) is not a square, choose the class of \(p\) with \(\chi(e)=-1\), and prescribe \(\chi(q)=+1\) on all odd step primes. This choice is possible even with \(p\equiv1\bmod4\): the nontrivial even quadratic character of the positive squarefree part of \(e\) cannot factor through the classes modulo 4. Every step has sign \(-1\), so factorial signs alternate.
+* If \(e>4\) is an even square, choose an even quadratic character \(\psi\bmod e\) which is nontrivial on the primes \(p\equiv1\bmod4\). If \(8\mid e\), the character \(\chi_8\) works. Otherwise \(e\) has an odd prime factor \(q\), and the positive quadratic character of \(\mathbb Q(\sqrt q)\) works: its conductor divides \(e\), and, again, a nontrivial even character is not made trivial by restricting to \(1\bmod4\). Select the class of \(p\) with \(\psi(ap)=-1\), and prescribe \(\chi(q)=\psi(q)\) on the step primes. Then each numerator has sign \(\psi(-r)=-1\), while \(\chi(e)=1\); factorial signs again alternate.
+* For \(e=4\), prescribe \(\chi(q)=\chi_8(q)\) on the step primes. Since \(\chi_8(t+4)=-\chi_8(t)\) for odd \(t\), the signed step signs alternate, so the factorial signs have period four with two occurrences of each sign. The argument works across the anchor, not merely on each side.
+
+All the above prescriptions are compatible because step primes are coprime to \(e\) and the fixed two-adic modulus, and reciprocity gives reduced residue classes at the step primes. Same-sign targets are automatic for opposite shifts, since \(p\equiv1\bmod4\). Thus in all cases at least half the offsets in each interval, up to bounded discrepancy, exclude both shifts. The same modulus cost \(C_e\) and Linnik step apply; the extra conditions on \(p\bmod e\) and its two-adic class have fixed cost.
