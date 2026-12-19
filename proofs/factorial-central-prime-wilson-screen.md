@@ -40,3 +40,7 @@ Now keep \(c\) fixed. For each positive \(u\le H=C\sqrt X\) there are two nonzer
                            =(C^2+o(1))X\log X .
 \]
 Thus the row count at that sign is at most \((C^2+o(1))X\); adding both signs proves the claim. The finitely many nonzero center or small markers contribute no large primes. The two exact exceptional lines themselves contain only \(O(X/\log X)\) rows, by the prime number theorem upper bound. Thus adding them back does not change either the leading dyadic bounds or the density-one conclusion for \(H=o(\sqrt X)\). Since the markers depend on \(c^2\), the count also applies to either sign of a fixed \(|c|\) simultaneously.
+
+## The same budget on the prime side
+
+If one counts primes \(p\in[X,2X]\), rather than rows, the same estimate shows at most \((C^2+o(1))X/\log X\) affected primes in each class modulo 4 when \(u\le C\sqrt{X/\log X}\), omitting the exact exceptional lines. Indeed the same marker sum is \(4\sum_{u\le H}u\log u+O_c(H^2)\), now with \(H=C\sqrt{X/\log X}\); each prime costs \(\log X\), and counting a prime more than once can only increase this upper bound. Consequently, for every fixed \(C<1/\sqrt2\), a positive proportion of the primes \(p\equiv1\bmod4\) have the entire unpunctured midpoint window of that width free of first-power contacts. For \(u=o(\sqrt{X/\log X})\), the proportion tends to one in that class. The exact lines can prevent the corresponding unpunctured assertion for \(p\equiv3\bmod4\) at unit or double-unit shifts.
