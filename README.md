@@ -4,6 +4,9 @@ Proofs, LaTeX sources, and Lean formalizations collected in December 2026. The g
 
 ## Selected results
 
+- **Unconditional squarefree factorial windows at prime shifts.** An exact growing-window count now avoids GRH for sparse local exclusions, including both factorial signs under the sharp local conditions. A single shift can also have a prescribed growing number of later square failures after a clean prefix. [Proof](proofs/unconditional-factorial-windows-at-prime-shifts.md)
+- **Large valuation-one primes in shifted factorials.** An unconditional radical-mass estimate, combined with classical abc, gives a prime above `n^(3/2−ε)` occurring exactly once on density-one rows, uniformly over polynomially bounded shifts. Other primes may still occur twice. [Proof](proofs/shifted-factorial-large-exact-once-factors.md)
+
 - **Positive density of base-3 non-Wieferich primes.** The lower relative natural density is above **3.0867%**, by a truncated determinant and 2-adic minor divisibility. This is separate from Erdős #1102. [Proof](proofs/non-wieferich-base-three-analytic-density.md) · [Earlier truncation bound](proofs/non-wieferich-base-three-truncated-density.md)
 
 - **Positive density of non-Wolstenholme primes.** More than **25.375%** in lower natural density and more than **35.79%** in lower reciprocal-prime density. This strengthens Bachmann’s infinitude theorem and is separate from Erdős #1102. [Proof and exact certificates](proofs/non-wolstenholme-prime-density.md)
