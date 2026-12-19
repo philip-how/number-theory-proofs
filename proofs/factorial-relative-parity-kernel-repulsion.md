@@ -42,6 +42,8 @@ contradicting the cap for small enough \(\epsilon\). If \(w\) is prime, then \(w
 
 More quantitatively, the product of the primes \(p>n^{\sqrt e-\epsilon}\) that occur exactly once in \(Q\) exceeds \(n^{(8\sqrt e-b-5\epsilon)/2}\). In the displayed mass argument, subtract at most \((\log Q-\log q)/2\) for primes of valuation at least three; every remaining large prime of the conductor has valuation one. A prime above \(n^{2\sqrt e-\epsilon}\) in the large-prime branch must itself occur exactly once when \(b<8\sqrt e\) and \(\epsilon\) is small. In the two-prime branch both selected primes must occur exactly once when \(b<6\sqrt e\), since even one repetition would already add more than \((2\sqrt e-2\epsilon)\log n\) to \(\log q\).
 
+The pointwise claims in this section, up to but not including the count of principal exceptions, also hold uniformly for an adaptive nonzero signed shift \(|c|\le n^\alpha\) with any fixed \(\alpha<1\). For \(p\mid c\), the bound \(p\le n^\alpha\) gives \(v_p(n!)\gg n^{1-\alpha}\gg v_p(c)\), uniformly. Thus \(1+n!/c\) still has the same small-prime and \(2\)-adic residues for all sufficiently large \(n\); the conductor and all character-sum hypotheses are unchanged.
+
 The principal exception does not occur for \(c<0\). For \(c>0\) it means \(D_n=\operatorname{sf}(c)\) and is sparse by the elementary common-kernel bound below. This pointwise polynomial result is separate from the [larger, density-one cofactor bound](factorial-small-cofactor-exact-once.md).
 
 ## A common-kernel bound without character sums
