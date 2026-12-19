@@ -4,6 +4,8 @@ Proofs, LaTeX sources, and Lean formalizations collected in December 2026. The g
 
 ## Selected results
 
+- **Cubic cofactor shapes are excluded on almost every factorial row at all polynomial owner sizes.** For `p² | n!+c`, the result handles any fixed cubic shape, and simultaneously all `Y³+aY+b` with `|a|,|b|≤n^β` for fixed `β<1/2`. It also handles rough composite owners and gives sparse moving cubic factorial equations without a reducibility assumption. [Field-sieve proof](proofs/factorial-cubic-cofactor-field-sieve.md) · [Rationally scaled Morse cofactors](proofs/factorial-morse-polynomial-cofactor-owners.md)
+
 - **Odd-power kernels of shifted factorials have large radicals.** For a fixed odd prime `ℓ`, the result bounds the entire `ℓ`-power-free kernel, without singling out a dominant prime. In particular, if `n<p≤Cn` and `p²` divides `n!+c`, its cofactor cannot lie within `n^(0.8954−ε)` of a cube for any fixed `0<ε<0.8954`. This is an unconditional restriction on the cofactor, not an exclusion of the square divisor itself. [Proof](proofs/factorial-full-power-kernel-radical.md)
 
 - **Polynomially shifted odd powers occur at only boundedly many rows per dyad.** For any fixed odd prime `ℓ`, only `O(log X)` indices up to `X` have a polynomial-size square owner whose cofactor is `aY^ℓ+b` with polynomially bounded `a,b`, even when both vary by row. A separate bound handles certain superpolynomial heights on density-one rows. Both are unconditional. [Dyadic count](proofs/factorial-moving-odd-power-dyadic-count.md)
