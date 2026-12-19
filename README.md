@@ -4,7 +4,7 @@ Proofs, LaTeX sources, and Lean formalizations collected in December 2026. The g
 
 ## Selected results
 
-- **The shifted factorials themselves have globally separated power classes.** Using checked abc, the untwisted values `n!+c` have distinct squarefree parts for a fixed finite shift menu, and the complete collision rule for moving shifts is a proportional factorial-ratio exception. Arbitrarily large sparse menus are independent modulo every exponent. The underlying log-gcd bound is abc-free. [Global separation](proofs/factorial-untwisted-power-class-separation.md)
+- **The shifted factorials themselves have globally separated power classes.** Using checked abc, the untwisted values `n!+c` have distinct squarefree parts for a fixed finite shift menu, and the complete collision rule for moving shifts is a proportional factorial-ratio exception. Arbitrarily large sparse menus are independent modulo every exponent. The abc-free whole-gcd bound has sharp exponential shift thresholds `log 2` in general and `log 3` for positive shifts. [Global separation](proofs/factorial-untwisted-power-class-separation.md)
 
 - **Nearby actual prime-power owners cannot have both a small cofactor gap and a small squared-ratio error.** Fixed lags have pointwise exclusions for positive-to-unit shifts; simultaneous polylogarithmic and density-one bounds handle all sign pairs, growing lags, and moving shifts in the specified windows. No abc is used. [Pointwise product gaps](proofs/factorial-cross-lag-product-gaps.md) · [Moving-multiplier counts](proofs/factorial-moving-multiplier-near-squares.md)
 
