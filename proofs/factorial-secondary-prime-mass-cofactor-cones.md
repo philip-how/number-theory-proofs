@@ -84,3 +84,15 @@ Indeed use the positive tail at level \(\theta\log\log Q\) and \(\gamma_K=\gamma
              \log(r/d)\le(\theta\beta/k-\epsilon)n\log\log n
 \]
 with fixed \(\epsilon>0\). The cited discriminant theorem combines both field signs, so this statement does not claim the same lower count for each sign separately. These constraints concern only the displayed factorable cofactors and do not settle the general isolated-owner problem.
+
+## 3. A gcd version independent of the displayed factorization
+
+For fixed nonzero integers \(A,B\) with \(D=\operatorname{sf}(AB)\ne1\) (using the signed squarefree part), every integer \(u\) with \(Au^2\ne B\) satisfies
+\[
+ \gcd(n!,|Au^2-B|)
+ \le \sqrt{n!}\,
+      \exp\left(-n\lambda_D
+              -\sum_{\substack{q\mid u,\ q\nmid B\\\chi_D(q)=1}}
+                     v_q(n!)\log q+o(n)\right).
+\]
+This also applies with \(u\) replaced by any integer power of \(u\). No cofactor factorization or owner assumption is needed. Away from \(2AB\), all inert primes are absent. At the finitely many primes dividing \(2AB\) that are inert or ramified in \(\mathbb Q(\sqrt D)\), the valuation of \(Au^2-B\) is uniformly bounded: if its valuation exceeds \(v_q(B)\), the valuations of \(Au^2\) and \(B\) agree, and arbitrarily larger cancellation would force \(B/A\) to be a square in \(\mathbb Q_q\). This is impossible because the local quadratic algebra there is a field. Equivalently, after removing the common valuation, non-squareness of the unit is detected modulo \(q\) for odd \(q\) or modulo \(8\) for \(q=2\). The excluded split primes \(q\mid u,\ q\nmid B\) produce the additional sum. Subtract these absent masses, using (5), from \(\log n!\). In the particular case \(A=D,\ B=1\) the bounds on exceptional local valuations are uniform in \(D\), so the moving-discriminant version applies to this gcd as well.
