@@ -28,6 +28,8 @@ proves integrality, and the original formula proves positivity.
 
 ## Repetition bound from factorial valuation weights
 
+The sign-vector method adapts the earlier [weighted count of squares near factorials](factorial-squares-polylogarithmic-count.md) to the transforms of actual owners.
+
 Suppose \(m\) selected transforms have the same squarefree part \(D\). Write \(M_i=D t_i^2\), \(x_i=p_i t_i>0\), and \(A_i=p_i^2-d_i^2\). By (1),
 \[
  D x_i^2\equiv-s\pmod {F/(|c|A_i)},\qquad
@@ -96,5 +98,21 @@ If two labels have equal root magnitude, (1) gives
  \quad (n_i\le n_j).
 \]
 The right side is at most \((2X)^{4B}\), whereas the left side is at least \(X^{n_j-n_i}\). Hence all labels for a single root span \(O_B(1)\) rows, with at most one label per row by the reduced fractions argument. There are \(O(\log X)\) blocks. This gives the asserted uniform dyadic bound and involves no restriction on the size of \(D\).
+
+### Extending the squareclass count to exponential prime sizes
+
+There is an \(\varepsilon_c>0\) such that, on \(X\le n\le2X\), the same squareclass multiplicity is \(O_c(\sqrt X(\log X)^2)\) for all owners \(n<p\le \exp(\varepsilon_c X)\) and all \(0<d<p\) with \(A\mid n!\). This is uniform in the specified squareclass. In particular the count of rows having a principal transform remains of density zero even in this longer range, **provided there is an admissible \(d\)**. The theorem does not manufacture \(d\) beyond the ranges constructed above.
+
+Choose \(\varepsilon_c\) sufficiently small that \(\log A\le 2\varepsilon_c X\) again gives \(|c|A\mid n!\): at every fixed prime \(\ell\mid c\), compare the loss \(2\varepsilon_c X/\log \ell+v_\ell(c)\) with \(v_\ell(n!)\ge\lfloor X/\ell\rfloor\). The same choice ensures large common depth at \(2\). In a block \(N\le n\le N+H\) as above, put \(w_\ell=v_\ell(N!)\log\ell\). The bound \(|x_i|\ll_c\sqrt{(N+H)!}\exp(\varepsilon_c X)\) follows from (1). A pair loses at most \(\log(|c|A_i A_j)+\log2\le4\varepsilon_c X+O_c(1)\) in depth weights. Thus each inner product for distinct root magnitudes has absolute value at most
+\[
+ H\log(2X)+10\varepsilon_c X+O_c(1).
+\]
+Make \(10\varepsilon_c+1/10<\log2\), so the same common \(2\)-coordinate argument bounds the number of distinct root magnitudes by \(O_c(\log X)\) in the block.
+
+To count the labels for one fixed root magnitude, group owners by \(L\le\log p<2L\), where \(L\) runs through \(2^j\log X\). The equality of magnitudes forces \(n_j!/n_i!=d_i^2 A_j/(d_j^2 A_i)\le e^{8L}\) for any two rows \(n_i\le n_j\) in that group. Thus all its labels span \(O(L/\log X)\) rows, with at most one label per row. There are also only \(O(X\log X/L)\) different primes \(p\) in the group, as each divides the same nonzero integer \(x_i\) whose log size is \(O(X\log X)\). For a prime occurring in two rows \(n_i<n_j\), \(p^2\) divides \(n_j!/n_i!-1\): both factorials are \(-c\) modulo \(p^2\), and \(p>n_i\) makes \(n_i!\) invertible. Hence the distance between any two rows with that prime is at least \(2L/\log(2X)\), and each prime can appear only \(O(1)\) times in the group's full span. The multiplicity for a group is therefore
+\[
+ O\!\left(\min\left\{\frac{L}{\log X},\frac{X\log X}{L}\right\}\right).
+\]
+Summing over geometric \(L\) gives \(O(\sqrt X)\) labels per distinct root magnitude. Multiply by \(O_c(\log X)\) roots per block and \(O(\log X)\) blocks to obtain the claimed bound.
 
 The rank conclusions describe the cofactors **if an owner exists**. They do not exclude unrestricted isolated owners.
