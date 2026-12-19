@@ -42,6 +42,8 @@ Taking \(C_0\) sufficiently large makes this smaller than \((4L)^{-u}\). If \(P(
 
 The kernel of the map from subsets to squareclasses consequently meets the even-weight subspace only at zero. Its dimension is at most one, proving the rank bound. In the stated factorial range, \(\log y=(1/2+o(1))n\log n\), so a sufficiently small constant times \(n\log\log n/\log n\) steps meets the height condition. Removing the coordinates indexed by primes at most \(c_B n\log\log n\) loses at most the number of those primes in rank. Choosing \(c_B\) small enough leaves the asserted rank on larger primes by the prime number theorem. A nonzero square minor of the resulting parity matrix contains a nonzero permutation term, giving the claimed matching.
 
+If the actual square ordinate is a prime \(y=p\), none of these neighboring prime factors equals \(p\): each \(R_j\equiv-Dj^2-s\pmod p\), with \(0<|Dj^2+s|\le DM^4+1<p\) under the height condition. The matching therefore witnesses new primes of the neighboring residuals, distinct from the original owner.
+
 ## A pair result farther from the square root
 
 For the two steps \(j=1,4\), the squareclasses are already distinct whenever \(y\ge10D\). In fact
