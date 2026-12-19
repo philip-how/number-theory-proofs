@@ -2,7 +2,7 @@
 
 *AI-assisted partial proof, 19 December 2026. This controls a character test for one prime at a time, not the unrestricted squarefreeness of fixed shifted factorials.*
 
-Fix \(0<\alpha<1\), \(0<A<1/3\), an odd prime \(\ell\), and a nonzero polynomial \(C\in\mathbb Z[T]\). Set \(H=\lfloor X^\alpha\rfloor\) and \(E=\lfloor(\log X)^A\rfloor\). There is \(c_A>0\) such that, for all but \(o(X/\log X)\) primes \(p\in[X,2X]\) with \(p\equiv1\bmod\ell\), the following holds simultaneously. At each reduced anchor \(\lfloor ap/e\rfloor\), \(0<a/e<1,\ e\le E\), and at the initial and terminal endpoints, take its radius-\(H\) window in \([0,p-1]\). In every subinterval \(I\) of length at least \(H/(\log X)^{c_A}\), the values
+Fix \(0<\alpha<1\), \(0<A<1\), an odd prime \(\ell\), and a nonzero polynomial \(C\in\mathbb Z[T]\). Set \(H=\lfloor X^\alpha\rfloor\) and \(E=\lfloor(\log X)^A\rfloor\). Write \(c_A=(1-A)/8\). Then, for all but \(o(X/\log X)\) primes \(p\in[X,2X]\) with \(p\equiv1\bmod\ell\), the following holds simultaneously. At each reduced anchor \(\lfloor ap/e\rfloor\), \(0<a/e<1,\ e\le E\), and at the initial and terminal endpoints, take its radius-\(H\) window in \([0,p-1]\). In every subinterval \(I\) of length at least \(H/(\log X)^{c_A}\), the values
 \[
                   \chi\bigl(n!/C(n)\bigr)
 \]
@@ -12,30 +12,27 @@ As a corollary, for each fixed \(\epsilon>0\), all but at most \((\epsilon+o(1))
 
 The advance over the [fixed-anchor result](factorial-character-distribution-over-primes.md) is a simultaneous explicit growing range of denominators and moving subintervals at polynomial widths. The [subpolynomial proof with a quantitative growing order](factorial-generic-growing-order-rational-windows.md) is separate.
 
-## 1. Sparse nonseparator steps and sparse classes of ratios
+## 1. Sparse nonseparator steps and classes of moment ratios
 
-Let \(K=\mathbb Q(\zeta_\ell)\), \(M=\operatorname{lcm}(1,\ldots,E)\). Condition on a compatible rational residue class modulo \(\ell M\). For a given anchor this fixes \(r=ap\bmod e\), and the step numerator at offset \(i\) is \(ei-r\). The endpoint steps use the same formula with the relevant one-sided offsets. For two offsets \(i<i+h\) in a block, use the rational ratio
+Let \(K=\mathbb Q(\zeta_\ell)\), \(M=\operatorname{lcm}(1,\ldots,E)\). Condition on a compatible rational residue class modulo \(\ell M\). For each anchor this fixes \(r=ap\bmod e\), and its step numerator at offset \(i\) is \(ei-r\). At the endpoints use \((e,r)=(1,0)\) and \((1,1)\), respectively, with one-sided offsets of valid factorials. All step numerators used are nonzero. On the whole window \(n=m+i<p\) uniformly, since \(H=X^\alpha\ll X/E\) at the interior anchors.
+
+Put \(b=\sigma=(1-A)/4\), \(W=\lfloor(\log X)^b\rfloor\) and \(Y_0=\exp((\log X)^{1-\sigma})\). Choose a fixed positive integer \(R\) with \(b(R-1)>2A\); it will be the half-order of the moment. As in the [subpolynomial proof](factorial-generic-growing-order-rational-windows.md#1-rare-steps-without-a-large-prime-of-nonzero-exponent), call a step a separator if a prime \(q>Y_0\) occurs in \(ei-r\) with exponent nonzero modulo \(\ell\). All but \(O_B(HW^{-B})\) steps in each window are separators for any fixed \(B\). Indeed an exceptional absolute numerator has form \(u v^\ell\) with \(u\) \(Y_0\)-smooth. Rankin's bound with \(s=1-1/(2\log Y_0)\), summed over \(v\), bounds their number up to \(O(E(H+1))\) by
 \[
- U_h(i)=\prod_{i<t\le i+h}(t-r/e)
-                       \frac{C(i-r/e)}{C(i+h-r/e)}.
- \tag{1}
+ O(H E(\log Y_0)^{O(1)}\exp(-c(\log X)^\sigma)),
 \]
-It is the ratio of the two factorial character inputs modulo \(p\). Remove literal zero polynomial values, at most a fixed number per anchor; any other numerator or denominator polynomial evaluation is nonzero modulo \(p\) for large \(X\) unless an ordinary prime factor of size \(p\) occurs. The latter is possible for polynomial values of degree exceeding \(1/\alpha\). This causes at most \(\deg C\) removed offsets for each \(p\), and is handled in the averaging below by putting every imprimitive or ramified character value equal to zero. A more precise way to express the same calculation is to take the product of the character value at \(i+h\) with the conjugate of the value at \(i\), where a zero polynomial value is assigned zero. Away from primes dividing the rational numerator or denominator of (1) this is its character. For each fixed pair there are \(O_C(h+1)\) rational prime divisors of size \(X\) in these factors, by log height, so this replacement changes conditional correlations negligibly. The same statement applies to the finitely many conductors used below.
+and each magnitude occurs at most twice. Split the window into blocks of length at most \(W\). Call a block good if it has only separator steps and contains no literal zero of \(C(i-r/e)\); removing other blocks at the trivial moment cost is negligible, since there are \(O_B(HW^{-B}+\deg C)\) of them.
 
-Choose fixed numbers \(b,\sigma>0\) with \(2A<b<1-A-\sigma\), and put
+For the \(2R\)-th moment of a block sum, a tuple has \(R\) plus offsets and \(R\) minus offsets. Its rational ratio \(U\) is the signed product of the corresponding \(n!/C(n)\) expressions with the common factorial at the start of the block cancelled, all remaining steps replaced by \((ei-r)/e\), and each polynomial evaluated at \(i-r/e\). It has log height \(O_{C,R}(W\log X)\). Each prime \(q>Y_0\) divides at most one step numerator in a block. Suppose no such prime occurs in \(U\) with exponent nonzero modulo \(\ell\). For each separator step choose one witnessing \(q>Y_0\). This \(q\) cannot be cancelled by an endpoint polynomial value unless it divides \(C(i-t)\), where \(t\) is the step and \(i\) one of the \(2R\) offsets. Because \(|i-t|\le W\), that integer value has absolute value below \(Y_0\); it must therefore be an exact zero. There are at most \(K_0=2R\deg C\) steps where this can happen. At every other step the difference of the numbers of plus and minus offsets on or after the step must vanish modulo \(\ell\).
+
+Sort the distinct offsets into clusters, breaking at gaps larger than \(K_0+1\). Each gap between clusters contains an unspoiled step and the running difference is zero modulo \(\ell\) there. Therefore each cluster contains **at least two occurrences**, counting multiplicity: a single sign would give nonzero imbalance modulo \(\ell\). There are at most \(R\) clusters, each of diameter at most \((2R-1)(K_0+1)\). Choosing their minimum offsets and the bounded patterns within them gives \(O_{C,R}(W^R)\) such tuples in a good block. This argument requires no inequality between \(R\) and \(\ell\).
+
+For tuples with a new prime of exponent nonzero modulo \(\ell\), fix the relative offset pattern (there are \(O_R(W^{2R-1})\) patterns independently of the absolute initial offset \(i\)). Each rational \(\ell\)-power class of \(U(i)\) which has such a witnessing prime can occur for at most
 \[
- W=\lfloor(\log X)^b\rfloor,\qquad
- Y_0=\exp\big((\log X)^{1-\sigma}\big).
+                        O_{C,R}(W(H/Y_0+1))
+ \tag{4}
 \]
-Split each anchor's offsets into length-\(W\) blocks. As in the [subpolynomial unconditioned proof](factorial-generic-growing-order-rational-windows.md#1-rare-steps-without-a-large-prime-of-nonzero-exponent), a separator is a step with a prime \(q>Y_0\) at exponent nonzero modulo \(\ell\). Here again the number of nonseparators is \(O_B(HW^{-B})\) for every fixed \(B>0\), by Rankin's bound with \(s=1-1/(2\log Y_0)\): the factor \(\exp(-c(\log X)^\sigma)\) beats the polynomial-log scale of \(E\) and \(W\). Each such large prime can divide at most one numerator in a block. At most \(2\deg C\) separators in a pair of offsets can have their witnessing prime divide the endpoint polynomial values: modulo such a prime this means the integer \(C(i-t)\) or \(C(i+h-t)\) vanishes, and its absolute size is \(O_C(W^{\deg C})<Y_0\), so it must be a literal zero. Pairs crossing more than \(2\deg C\) separators consequently have a prime above \(Y_0\) at exponent nonzero modulo \(\ell\) in the rational number (1).
-
-For each fixed gap \(h\le W\), every rational \(\ell\)-power class with such a prime can occur for at most
-\[
-                            O_C(W(H/Y_0+1))
- \tag{2}
-\]
-offsets \(i\) in the entire window. Indeed choose one prime \(q>Y_0\) at exponent nonzero modulo \(\ell\) in a representative of the class. At any other occurrence it must divide the numerator or denominator of (1). The polynomial numerator and denominator in the single variable \(i\), after clearing the fixed denominators, have together \(O_C(W)\) roots modulo \(q\) by their degrees, with neither polynomial identically zero modulo this large prime. Count the offset interval in each such class modulo \(q\). This avoids applying the larger sieve with a growing degree.
-
+values of \(i\) in the whole window. Choose a witnessing \(q>Y_0\) from one occurrence. Every occurrence of the class must have the same nonzero residue class of exponent at \(q\), so \(q\) divides a numerator or denominator factor in its rational formula. For the fixed relative pattern these are linear step polynomials or shifted copies of \(C\), with \(O_{C,R}(W)\) roots in total modulo \(q\), and none identically zero for large \(q\). Counting this many residue classes of \(i\) proves (4).
+ 
 ## 2. Remove the few Kummer classes with bad zeros
 
 The Kummer character of an eligible \(U_h(i)\) on \(K\) is nontrivial, and its conductor has log norm \(O_{\ell,C}(W\log X)\). The same bound applies after a Dirichlet norm twist modulo \(\ell M\): \(\log M=O(E)\), and a fixed degree norm twist costs only \(O_\ell(E)\) in log conductor. Apply [Chen An's log-free zero-density theorem](https://arxiv.org/abs/2004.14410), Theorem 1.1, to all finite-order Hecke characters of this fixed field with the stated conductor bound. These are degree-one characters with the required archimedean parameter bound. With height \(T=X^{10}\), choose
@@ -44,12 +41,7 @@ The Kummer character of an eligible \(U_h(i)\) on \(K\) is nontrivial, and its c
 \]
 with \(c_{\ell,C}\) sufficiently small. The number of primitive characters in this family having a zero with real part greater than \(1-\Delta\) and height at most \(T\) is \(O_{\ell,C}(Y_0^{1/4})\). Including their possible imprimitive forms is unnecessary, since good and bad are decided by the primitive part.
 
-Each bad primitive character, even allowing all the Dirichlet norm twists, arises from at most one rational Kummer class. If two rational Kummer characters differ by a norm twist, that quotient is invariant under the Galois group of \(K/\mathbb Q\); conjugation also raises it to each unit power modulo \(\ell\). Since \(\ell\) is odd, invariance forces it to be trivial. Rational Kummer classes inject into those of \(K\), by \(\gcd(\ell,[K:\mathbb Q])=1\). This reasoning also shows a nontrivial rational class cannot become principal after a norm twist. Combining the bad-character count with (2), summing over \(h\le W\), discards only
-\[
-                  O_{\ell,C}(W^2 (H/Y_0+1)Y_0^{1/4})
-                        =O_B(HW^{-B})
-\]
-pairs for any fixed \(B\). All other ratios crossing more than \(2\deg C\) separators have good prime correlations for *every* twist.
+Each bad primitive character, even allowing all the Dirichlet norm twists, arises from at most one rational Kummer class. If two rational Kummer characters differ by a norm twist, that quotient is invariant under the Galois group of \(K/\mathbb Q\); conjugation also raises it to each unit power modulo \(\ell\). Since \(\ell\) is odd, invariance forces it to be trivial. Rational Kummer classes inject into those of \(K\), by \(\gcd(\ell,[K:\mathbb Q])=1\). This reasoning also shows a nontrivial rational class cannot become principal after a norm twist. Combining the bad-character count with (4), summing over the relative patterns, discards only \(O_{\ell,C,R}(W^{2R}(H/Y_0+1)Y_0^{1/4})=O_B(HW^{-B})\) tuples for every fixed \(B\). Every remaining tuple with a new prime of nonzero exponent has good prime correlations for *every* twist.
 
 Here are the analytic details of that correlation. Use a fixed nonnegative smooth weight on prime norms, supported in \([X/2,3X]\) and majorizing one on \([X,2X]\), with the von Mangoldt weight. A good nonprincipal twisted character gives weighted prime sum
 \[
@@ -58,8 +50,16 @@ Here are the analytic details of that correlation. Use a fixed nonnegative smoot
 \]
 This follows from the smoothed explicit formula: below height \(T\) all zeros have real part at most \(1-\Delta\), and the smooth Mellin transform decays faster than any power; the elementary zero count per unit height is logarithmic in conductor and height at fixed degree. Higher-degree prime ideals and proper prime powers are negligible, \(O_\ell(X^{1/2}(\log X)^2)\). Projection onto a rational residue class averages Dirichlet norm twists, with no extra factor for the numerator. The weighted prime mass of that class on \([X,2X]\) is at least \(X\exp(-O_\ell(E+\log\log X))\), by [Thorner–Zaman](https://msp.org/ant/2019/13-5/ant-v13-n5-p02-p.pdf) for the cyclotomic field and the effective real exceptional zero bound in a quadratic subfield, as in the [subpolynomial proof](factorial-subpolynomial-growing-order-residue-tests.md#1-uniform-conditional-frobenius-estimates). Its smooth mass on \([X/2,3X]\) is at most a fixed multiple of the sharp dyadic mass: compare the dyadic increments of \(\operatorname{Li}(x)\) and, in the suppressing case, \(\operatorname{Li}(x)-\operatorname{Li}(x^\beta)\). The exceptional sign is fixed for the given class. All these statements are uniform since \(\log M=O(E)=o(\log X)\). Now \(\Delta\log X\gg(\log X)^{1-\sigma-b}\gg E\), so (3) is smaller than any fixed inverse power of \(W\) relative to the class mass.
 
-## 3. Sum energies over blocks, then anchors
+## 3. Sum moments over blocks, then anchors
 
-Inside each block cut the offsets at separator steps. Pairs crossing at most \(2\deg C\) separators contribute at most a constant times the sum of squared segment lengths, by \(uv\le(u^2+v^2)/2\) for the finitely many adjoining segment gaps. Summed across the window this is \(O_C(H)\), since there are \(O_B(HW^{-B})\) nonseparator steps and each block has size at most \(W\). The bad ratios just disposed of likewise cost \(o(H)\); all good pairs use (3). Removing the primes dividing a numerator or denominator for any one pair of steps costs only \(O_C(W)\) primes, negligible after dividing by the conditional mass, even after summing the \(O(HW)\) pairs relative to the target energy \(O(H)\).
+When the factorial character inputs have zero polynomial denominators modulo \(p\), assign the character value zero. In expanding a block moment, the equality with the character of the rational tuple ratio holds away from prime divisors of the step and endpoint factors. Each fixed tuple has only \(O_{C,R}(W)\) such rational prime divisors of size \(X\) by log height, so replacing by the corresponding unramified prime-ideal character changes its conditional average negligibly, even after summing the tuples. Actual omitted offsets number at most \(\deg C\) for each prime.
 
-Passing from prime ideals of degree one to split rational primes averages over all their order-\(\ell\) characters. The total mean energy over blocks and all those characters at one anchor is consequently \(O_{\ell,C}(H)\). Positivity lets the smooth prime majorant control the sharp dyadic interval, and uniformity lets us sum over the compatible residue classes. Take \(\theta>0\) with \(2A<b(1-\theta)\) and use Markov with threshold \(HW^{1-\theta}\). Union over \(O(E^2)\) anchors gives an exceptional relative proportion \(O_{\ell,C}(E^2 W^{\theta-1})=o(1)\). For every other prime, every mode, and every \(I\) of length at least \(H W^{-\theta/2}\), Cauchy–Schwarz on complete blocks (and the two partial blocks) gives normalized character sum \(O(W^{-\theta/4}+W/|I|)=o(1)\). Fourier inversion at the fixed order proves the claim with \(c_A=b\theta/2\). This does not control prime-square lifts at the remaining offsets.
+Over all good blocks, the tuples with no new prime of nonzero exponent contribute \(O_{C,R}(H W^{R-1})\), by the cluster count. All the other tuples give negligible total contribution by (3) and the bad-class bound. The discarded blocks also give negligible cost even at the trivial \(W^{2R}\) bound. Thus the total mean \(2R\)-th block moment over the window, summed over the \(\ell-1\) characters, is \(O_{\ell,C,R}(H W^{R-1})\). Positivity permits using the smooth majorant to bound the sharp prime interval, and uniformity permits summation over compatible residue classes.
+
+By Markov the relative proportion of primes on which this total exceeds \(H W^{2R-2}\) is \(O_{\ell,C,R}(W^{1-R})\). Union over \(O(E^2)\) anchors gives \(o(1)\) by the choice of \(R\). On every remaining prime and for each mode, Hölder over complete blocks in \(I\) gives
+\[
+ \frac{1}{|I|}\left|\sum_{n\in I}\chi(n!/C(n))\right|
+    \ll \left(\frac{H}{|I|}\right)^{1/(2R)} W^{-1/(2R)}
+                       +\frac{W}{|I|}.
+\]
+This tends to zero uniformly when \(|I|\ge HW^{-1/2}\), which is the stated \(c_A=b/2\). Fourier inversion at the fixed order proves the claim. This still does not control prime-square lifts at the remaining offsets.
