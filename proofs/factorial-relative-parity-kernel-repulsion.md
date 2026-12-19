@@ -31,7 +31,14 @@ hold because \(k\le\beta\log\log\log X\), \(X<Q\le N^2\), and \(\beta\log2<1\). 
 
 ## Exact-once primes in polynomially small cofactors
 
-Let \(b<3\sqrt e\). For every sufficiently large \(n\), any positive integer cofactor \(Q=(n!+c)/w^2\le n^b\) with \(\operatorname{sf}_{\pm}(cQ)\ne1\) has a prime \(p>n^{\sqrt e-\epsilon}\) of valuation exactly one in \(Q\), for any fixed sufficiently small \(\epsilon>0\) so \(3(\sqrt e-\epsilon)>b\). Use the polynomial support restriction for the single class \(t_n\), taking \(X=n\) and a fixed polynomial cap on its conductor. Its largest prime is \(>n^{\sqrt e-\epsilon}\) in either branch, and divides \(Q\) to odd valuation. Cubes of such primes exceed \(Q\), so the valuation is one. If \(w\) is prime, then \(w>Q\) for large \(n\); the prime has valuation exactly one in \(n!+c\) as well. For composite \(w\), this last inference requires \(p\nmid w\).
+Let \(b<8\sqrt e\). For every sufficiently large \(n\), any positive integer cofactor \(Q=(n!+c)/w^2\le n^b\) with \(\operatorname{sf}_{\pm}(cQ)\ne1\) has a prime \(p>n^{\sqrt e-\epsilon}\) of valuation exactly one in \(Q\), for any fixed sufficiently small \(\epsilon>0\). Here the conductor \(q=|\operatorname{sf}_{\pm}(cQ)|\) divides \(Q\), since its prime support is above \(n\) and all these primes have odd valuation in \(Q\).
+
+Indeed by the first two restrictions, \(\log q>(4\sqrt e-\epsilon)\log n\), and the primes dividing \(q\) that exceed \(n^{\sqrt e-\epsilon}\) carry combined logarithmic mass greater than \((2\sqrt e-2\epsilon)\log n\): either a single prime exceeds \(n^{2\sqrt e-\epsilon}\), or two exceed \(n^{\sqrt e-\epsilon}\). If none of these primes had valuation one in \(Q\), each would have odd valuation at least three. Then
+\[
+ \log Q\ \ge\ \log q+2\sum_{\substack{p\mid q\\p>n^{\sqrt e-\epsilon}}}\log p
+              >(8\sqrt e-5\epsilon)\log n,
+\]
+contradicting the cap for small enough \(\epsilon\). If \(w\) is prime, then \(w>Q\) for large \(n\); the prime has valuation exactly one in \(n!+c\) as well. For composite \(w\), this last inference requires \(p\nmid w\). Separately, for \(b<4\sqrt e\) the Burgess restriction rules out a cofactor \(Q\le n^b\) entirely outside the principal class.
 
 The principal exception does not occur for \(c<0\). For \(c>0\) it means \(D_n=\operatorname{sf}(c)\) and is sparse by the elementary common-kernel bound below. This pointwise polynomial result is separate from the [larger, density-one cofactor bound](factorial-small-cofactor-exact-once.md).
 
