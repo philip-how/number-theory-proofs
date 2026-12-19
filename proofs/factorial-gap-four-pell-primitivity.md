@@ -138,3 +138,21 @@ This is exactly the integer discrepancy \(j^2-16N_0v b^2-16\kappa b\) above. Its
 For \(G=0\), \(j^2=16N_0\lambda b\) and \(\gcd(\lambda,b)\mid N_0\), the latter following from \(a\lambda\equiv N_0\bmod b\). Therefore all primes outside the fixed support of \(2N_0\) occur to even valuation in each of \(|b|\) and \(|\lambda|\). There are \(O_{N_0,C}(S^{1/4})\) choices for each, as each is a square times one of finitely many squarefree kernels. Each pair gives at most two \(j\)'s and finitely many \(v\)'s, and thus at most a constant number of transfer pairs as before. This adds only \(O(S^{1/2})\).
 
 This count is for a fixed direction and width constant, not for generic generator angles.
+
+
+### A sublinear count in still wider cones
+
+More generally, in the quadratic band the number of transfers for a particular fixed generator direction and \(|b|\le B\), \(\sqrt S\le B\ll S\), is
+\[
+                         O_{N_0}\!\left((B+B^7/S^3)\log(2B)\right),
+\]
+with constants also depending on the aspect-ratio and width bounds. For example the count is \(o(S)\) when \(B=S^{4/7-\epsilon}\), for any fixed \(0<\epsilon<1/14\). This is a sparsity result, not an exclusion of the whole wider cone.
+
+For this estimate \(a\asymp S,\ j/b\asymp1,\ \lambda/b=O(1)\), and \(u,v=O(1+B^2/S)\). In the exact normalized calculation above the quadratic term on the right uses the exact bounded combination \(v+\kappa/(N_0b)=\lambda/b\). Multiplying by \(4N_0^2b^2\) bounds the discrepancy by \(|G|\ll 1+B^4/S^2=:M\), while the number of possible grid values of \(v\) is \(O(1+B^2/S)\).
+
+For nonzero \(G\), the number of eligible \(j\) for \(m=|b|\) is \(O(2^{\omega(m)}\sqrt{\gcd(m,G)})\), by the prime-power root bound with the valuation of \(G\) retained. The inequality
+\[
+ \sum_{1\le |G|\le M}\sqrt{\gcd(m,G)}
+   \le 2M\sum_{d\mid m}d^{-1/2}
+\]
+follows by grouping common divisors and using \(\lfloor M/d\rfloor\le M/d\). Therefore the number of triples \((b,G,j)\) is \(O(BM\log(2B))\): bound \(2^{\omega(m)}\le\tau(m)\), write \(m=d\ell\), use \(\tau(d\ell)\le\tau(d)\tau(\ell)\), and sum \(\tau(d)/d^{3/2}\). The number of possible \(v\)'s multiplies this by \(O(1+B^2/S)\); each choice fixes the transfer as before. For \(G=0\), the same squarefree-support argument counts \(O(B)\) pairs \((b,\lambda)\), again with \(O(1+B^2/S)\) choices of \(v\). Since \(B\ge\sqrt S\), the combined estimate is the one displayed.
