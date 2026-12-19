@@ -2,6 +2,8 @@
 
 *AI-assisted proof note. Unconditional. This excludes even first-power divisibility in a thin range of actual candidate primes. It does not address primes far from that range.*
 
+The fixed-shift midpoint marker and the half-logarithmic cutoff were recorded in the [pointwise Wilson bands](factorial-pointwise-wilson-and-gauss-bands.md). The [reflected valuation budget](factorial-midpoint-square-valuation-budget.md) gives a sharper aggregate square-depth count for the two unit shifts. Here the split marker doubles the pointwise radius at \(p\equiv3\bmod4\), allows a growing shift, and gives a first-power count for each fixed shift.
+
 Let \(p\) be an odd prime near \(2n+1\), put \(\ell=(p-1)/2\) and \(u=|n-\ell|\), and let \(c\ne0\). Fix \(0\le\alpha<1/2\) and \(\epsilon>0\). For sufficiently large \(n\), simultaneously for \(0<|c|\le n^\alpha\), one has \(p\nmid n!+c\) in the following windows, apart from the two lines specified below:
 \[
  \begin{array}{ll}
