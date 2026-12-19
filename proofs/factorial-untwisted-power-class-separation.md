@@ -80,3 +80,20 @@ The proof of (1) in fact gives the uniform bound
 For the short-gap case \(n\) and \(m\) are comparable, so this is equivalent to the earlier bound. For the long-gap case it is the uncollapsed optimized bound; if the optimal \(Q\) is below \(2\), then \(n\log m<2\sqrt{n m(1+\log(m/n))\log m}\), so the trivial bound suffices here as well.
 
 In particular, for each \(C\) there is a fixed \(\kappa_C>0\) such that any collection with distinct normalized shifts, sufficiently large indices, and at most \(\kappa_C\sqrt{\log(2^j)}\) labels in each dyadic interval \([2^j,2^{j+1})\) is independent modulo every exponent. There is no global bound on the number of labels; for infinite collections this means all finite relations. To see this, choose a largest-index active label \(m\) in a finite relation. The contribution to its forbidden log mass from a label \(j\) dyadic scales below it is \(O_C(m\sqrt{\log m}\,2^{-j/2}\sqrt{1+j})\) by (4), with the first two scales bounded by \(O_C(m\sqrt{\log m})\). The series of weights converges. Each scale has at most \(\kappa_C\sqrt{\log m}\) labels, up to an absolute constant for its own dyad. Thus a sufficiently small \(\kappa_C\) leaves positive private valuation-one mass at the pivot by (3). In particular, the conclusion holds for any fixed number of labels per dyadic interval beyond a large enough threshold.
+
+
+## Exact collision rule for considerably larger shifts
+
+For the collision rule alone there is a direct argument with larger shifts; it does not give the near-full relative-kernel estimate (2). Suppose \(0<|c|\le F_n^\alpha\), \(0<|d|\le F_m^\alpha\), with a fixed
+\[
+ 0\le\alpha<\frac{5-\sqrt{17}}4.
+\]
+For unequal normalized shifts and \(m\ge n\), write \(u=L_n/L_m\le1\). The direct determinant \(cR-d\), together with the smaller value's own size, gives
+\[
+ \log\gcd(V_{n,c},V_{m,d})
+ \le\big(\min\{u,1-(1-\alpha)u\}+o(1)\big)L_m
+ \le\big(1/(2-\alpha)+o(1)\big)L_m .
+\]
+This applies also at \(m=n\). The exact-valuation bound from checked abc gives log weight \(\ge(1-2\alpha-o(1))L_m\) at primes of valuation one in the larger row. Since \(1-2\alpha>1/(2-\alpha)\), a positive proportion of this log weight is private to the larger row. The smaller row also has a valuation-one prime. Thus the two values are independent modulo every exponent as before, even with this enlarged shift allowance. Equal normalized shifts have exactly the same factorial-ratio collision rule.
+
+If \(|c|\mid F_n\) and \(|d|\mid F_m\), one can take any fixed \(0\le\alpha<(3-\sqrt5)/2\) instead. The high-prime radical of the shifts is then one. The reduced triple after dividing by the shift magnitude has log height at least \((1-\alpha-o(1))L_m\), and the exact-valuation-one bound for primes above \(m\) is at least \((1-\alpha-o(1))L_m\). The same comparison uses \(1-\alpha>1/(2-\alpha)\). These are separate two-label bounds, not growing-family rank assertions in this larger shift range.
