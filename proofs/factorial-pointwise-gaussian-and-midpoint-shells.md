@@ -156,3 +156,17 @@ A related elementary endpoint observation uses the ordinary harmonic denominator
        \qquad pz\equiv-N_s\pmod{D_s}.
 \]
 Here \(z/D_s\) is reduced. The same large-prime argument with ordinary rather than odd harmonic sums gives \(\log D_s\sim s\). Nonzero tame markers require \(s\ge(1-o(1))\mathcal L(p)\); for \(s\le(2-\epsilon)\mathcal L(p)\) the error is at most \(p^{-\epsilon+o(1)}/D_s\). Consequently the genuine normalized Wilson phase cannot be within \(p^{-\eta}\), for fixed \(\eta>0\), of a rational of denominator \(b\le \exp((1-\delta)\mathcal L(p))\): \(b<D_s\) eventually and distinct reduced fractions are separated by \(1/(bD_s)\). This is a pointwise phase restriction, not a claim about the distribution of Wilson quotients or a stronger prime count than the nonzero marker itself.
+
+## Finite checks
+
+The non-shell candidate family is nonempty beyond the smallest cases. At \(h=10\), \(D_h=654729075\), and \(D_h^2+4^h=428670161651404201\) is prime. A short Pocklington certificate uses witness 2 at all three levels:
+\[
+\begin{aligned}
+ 428670161651404201-1 &= 6600\cdot64950024492637,\\
+ 64950024492637-1 &= 12\cdot5412502041053,\\
+ 5412502041053-1 &= 4\cdot109\cdot5659\cdot2193673 .
+\end{aligned}
+\]
+The final three factors are prime by trial division. At each level the displayed prime factors (excluding the small prefactor) have product \(F>\sqrt p\); direct modular exponentiation gives \(2^{p-1}\equiv1\bmod p\) and \(\gcd(2^{(p-1)/q}-1,p)=1\) for each factor \(q\mid F\). Consequently one of the two physical offsets is a tame contact to \(c=+1\) (the signs are opposite at this even \(h\)), though this does not certify a square.
+
+For the exceptional signed midpoint condition at \(p=71\), the lower value \(34!+2\) and the upper affine companion \(2\cdot36!-1\) are both divisible by \(71^2\). Dividing by \(71^2\) gives respective residues \(38\) and \(51\bmod71\); both have exact depth two.
