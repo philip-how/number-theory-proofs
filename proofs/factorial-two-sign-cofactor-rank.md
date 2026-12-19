@@ -1,6 +1,6 @@
 # Squareclass multiplicity and rank for actual shifted-factorial square divisors
 
-Partial result for the factorial test in [Erdős #1102](https://www.erdosproblems.com/1102). This does not establish that a fixed shifted factorial has infinitely many squarefree values.
+*AI-assisted proof note.* Partial result for the factorial test in [Erdős #1102](https://www.erdosproblems.com/1102). This does not establish that a fixed shifted factorial has infinitely many squarefree values.
 
 Write \(\operatorname{sf}(m)\) for the positive squarefree part of \(m>0\). Fix a nonzero integer \(c\), put \(F=n!\) and \(s=\operatorname{sgn}(c)\). Call a prime \(p>n\) an owner if \(p^2\mid F+c\). For any owner and integer \(0<d<p\) with \(A=p^2-d^2\mid F\), define
 \[
@@ -23,7 +23,8 @@ proves integrality, and the original formula proves positivity.
    times.
 2. For each fixed \(1<\beta<\sqrt e\), every owner \(n<p\le n^\beta\) gives \(\gg_{\beta,c} n\) transforms with pairwise disjoint, nonempty supports, and hence this much rank. For every fixed \(J>0\), the version \(n<p\le n^{\sqrt e}/(\log n)^J\) gives \(\gg_{J,c}n\log\log n/\log n\) such transforms.
 3. For every fixed \(1<\beta<2\), every owner \(n<p\le n^\beta\) gives rank \(\gg_{\beta,c} n^2/p\). More precisely, an arithmetic progression of \(\gg n^2/p\) choices yields rank at least half after deleting \(o(n^2/p)\) choices. Using the [earlier signed kernel bound](factorial-automatic-transformed-cofactors.md), at least the fraction \(k/(k+1)\) survives in rank if the integer \(k\ge1\) satisfies \((k-1)\beta<4\sqrt e\); in particular, take \(k=4\).
-4. If two distinct owners lie in the range of (2), the union of their disjoint-support families has rank at least three quarters of the total number retained, again using the earlier signed kernel bound. None of the conclusions requires an exact prime-power depth or an extra residue condition on \(p\).
+4. Across a full dyad of factorial indices, each fixed squareclass occurs only \(O_{B,c}((\log X)^2)\) times among all eligible triples \((n,p,d)\), uniformly in the class.
+5. If two distinct owners lie in the range of (2), the union of their disjoint-support families has rank at least three quarters of the total number retained, again using the earlier signed kernel bound. None of the conclusions requires an exact prime-power depth or an extra residue condition on \(p\).
 
 ## Repetition bound from factorial valuation weights
 
@@ -77,5 +78,23 @@ For distinct primes \(p,p'\) and offsets \(d,e\), (1) gives
  d^2(p'^2-e^2)-e^2(p^2-d^2)=d^2p'^2-e^2p^2.
 \]
 The determinant is nonzero by the reduced fractions argument above. In two families from part (2) it has absolute size \(O(n^{2+2\sqrt e})\). This is less than \(n^\eta\) for some \(\eta<4\sqrt e\), so by the earlier kernel bound two retained squareclasses from opposite families cannot be equal. Within each family the supports are disjoint, so coordinates have weight at most two across the union and the corresponding graph is bipartite. A component without a singleton has minimum degree at least two: if a row has only one neighbor, its entire squarefree part divides the corresponding cross-owner determinant, contradicting the same bound. Its size is at least four. The same rank count gives the stated three-quarter fraction.
+
+## Uniform multiplicity across factorial indices
+
+Fix \(B>1\) and \(c\ne0\). For **any** positive squarefree \(D\), possibly depending on \(X\), the number of triples \((n,p,d)\) over the whole dyad \(X\le n\le 2X\), \(n<p\le n^B\), with \(p\) an owner, \(p^2-d^2\mid n!\), \(0<d<p\) and \(\operatorname{sf}(M_{p,d})=D\), is \(O_{B,c}((\log X)^2)\). In particular almost every row has no square transform at any such owner.
+
+To prove this, divide the dyad into blocks of consecutive rows \(N\le n\le N+H\), choosing \(H=\lfloor X/(10\log(2X))\rfloor\). In the sign-vector proof put \(F_0=N!\) and use weights \(v_\ell(F_0)\log\ell\), only at primes \(\ell\le N\). The drop in depth for a pair is again at most \(\log(|c| A_i A_j)+\log 2\), because each \(n_i!\) is divisible by \(F_0\). The root size is at most \(\sqrt{(N+H)!}\,(2X)^{O_B(1)}\). Thus for roots of distinct magnitude each signed inner product has absolute value at most
+\[
+ \log((N+H)!/N!)+O_{B,c}(\log X)
+ \le H\log(2X)+O_{B,c}(\log X).
+\]
+The common \(2\)-coordinate has weight \(v_2(N!)\log 2\ge X\log 2-O(\log X)\). Its quadratic contribution therefore exceeds the bound on the off-diagonal coefficient by \(\gg X\). The previous norm comparison bounds the number of distinct roots in this block by \(O_{B,c}(\log X)\).
+
+If two labels have equal root magnitude, (1) gives
+\[
+ n_j!/n_i!=\frac{d_i^2 A_j}{d_j^2 A_i}
+ \quad (n_i\le n_j).
+\]
+The right side is at most \((2X)^{4B}\), whereas the left side is at least \(X^{n_j-n_i}\). Hence all labels for a single root span \(O_B(1)\) rows, with at most one label per row by the reduced fractions argument. There are \(O(\log X)\) blocks. This gives the asserted uniform dyadic bound and involves no restriction on the size of \(D\).
 
 The rank conclusions describe the cofactors **if an owner exists**. They do not exclude unrestricted isolated owners.
