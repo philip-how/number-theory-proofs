@@ -100,9 +100,9 @@ The proof does not impose any restriction on a single isolated \(p\) in this win
 
 Fix a finite set of nonzero shifts and any \(\lambda>0\). For almost every \(n\), any two square-depth prime owners \(p<p'\), with \(p\ge\lambda(n!)^{1/3}\), obey
 \[
-                  p'-p> n^{1/9-\epsilon}\,(p^4/n!)^{1/3}
+                  p'-p> n^{1/3-\epsilon}\,(p^4/n!)^{1/3}
 \]
-for every fixed \(\epsilon>0\). More precisely the number of exceptional rows in \([X,2X]\) with a pair at gap at most \(C(p^4/n!)^{1/3}\) is \(O_{\lambda,\mathcal C,A}((1+C)^9(\log X)^2)\) for \(1\le C\le X^A\). This does not address anything below the stated lower threshold or forbid a single owner.
+for every fixed \(\epsilon>0\). More precisely the number of exceptional rows in \([X,2X]\) with a pair at gap at most \(C(p^4/n!)^{1/3}\) is \(O_{\lambda,\mathcal C,A}((1+C)^3(\log X)^2)\) for \(1\le C\le X^A\). This does not address anything below the stated lower threshold or forbid a single owner.
 
 To see this, keep the adaptive definitions \(a=2h,\ b=q-q'\), with \(h=p'-p\) and \(F=n!\). By the unconditional scale-free gap already proved, \(h>\eta_2 (p^4/F)^{1/3}\), so \(h\gg_\lambda F^{1/9}\). Put
 \[
@@ -124,4 +124,4 @@ Substitute \(DZ=bh^2+4d\) in the average and multiply by \(D^3\). The resulting 
  &U=bh^2+4d .
 \end{split}
 \]
-Modulo \(h\) this forces \(h\mid16d^2(4bd+D^2)\). Write \(K=16d^2(4bd+D^2)/h\). The Taylor bound \(b\ll Fh/p^3\ll_\lambda h\) gives \(|K|\ll_{\lambda,\mathcal C} D^2\) (the \(D^4/h\) term is negligible). For each \((D,K)\), \(b=K h/(64d^3)-D^2/(4d)\). Substituting this affine form annihilates the constant term on the right of the displayed identity, so division by \(h\) gives a fixed rational polynomial in \(h\), of degree nine if \(K\ne0\) and of degree five otherwise. Its coefficient height and denominator are polynomial in \(X\), after clearing denominators, and its right side is a fixed nonzero rational multiple of \(F\) after absorbing the constant \(m\). The [uniform polynomial-factorial bound](factorial-polynomial-uniform-count-and-multiplicities.md#a-uniform-dyadic-count) counts \(O_{A}((\log X)^2)\) rows for each of the \(O((1+C)^9)\) choices of \((D,K)\). For \(0<\epsilon<1/9\), taking \(C=X^{1/9-\epsilon}\) with a fixed constant factor as needed for the dyad yields the stated density-one assertion. Larger \(\epsilon\) follow from any smaller positive choice.
+Modulo \(h\) this forces \(h\mid16d^2(4bd+D^2)\). Write \(K=16d^2(4bd+D^2)/h\). The Taylor bound \(b\ll Fh/p^3\ll_\lambda h\) gives \(|K|\ll_{\lambda,\mathcal C}1\) directly from \(K=64d^3 b/h+16d^2D^2/h\), since \(D\) is polynomial in \(X\) and \(h\) is exponentially large. For each \((D,K)\), \(b=K h/(64d^3)-D^2/(4d)\). Substituting this affine form annihilates the constant term on the right of the displayed identity, so division by \(h\) gives a fixed rational polynomial in \(h\), of degree nine if \(K\ne0\) and of degree five otherwise. Its coefficient height and denominator are polynomial in \(X\), after clearing denominators, and its right side is a fixed nonzero rational multiple of \(F\) after absorbing the constant \(m\). The [uniform polynomial-factorial bound](factorial-polynomial-uniform-count-and-multiplicities.md#a-uniform-dyadic-count) counts \(O_{A}((\log X)^2)\) rows for each of the \(O((1+C)^3)\) choices of \((D,K)\). For \(0<\epsilon<1/3\), taking \(C=X^{1/3-\epsilon}\) with a fixed constant factor as needed for the dyad yields the stated density-one assertion. Larger \(\epsilon\) follow from any smaller positive choice.
