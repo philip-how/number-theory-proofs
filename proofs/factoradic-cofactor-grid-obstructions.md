@@ -122,4 +122,14 @@ Fix $A>1$, a shift $c\ne0$, $X<n\le2X$, and consider any actual $p^2\mid n!+c$ w
 
 In fact use $M=p^2$ and $a_j$ as above. The fixed expression $V_w(j)$ approximates $a_j/p^2$ within $O_{\theta,t}(X^{-t})$, by the omitted-digit bound and the $c/(p^2j!)$ correction. Different reduced fractions with denominators $p^2,p'^2$ have distance at least $1/(p^2p'^2)\ge (2X)^{-4A}$. Thus any two such fractions are equal for sufficiently large $X$; both are reduced at their indicated primes, forcing $p=p'$. For one prime $p$, successive actual rows $n<n+h$ carrying its square satisfy $\prod_{i=1}^h(n+i)=1\bmod p$ since $p\nmid c$. For each $h\le H$ there are at most $h$ such starting residues, hence as many physical starts $n<p$. Longer consecutive gaps occur at most $X/H$ times. Set $H\asymp X^{1/3}$ to get $O(X^{2/3})$ rows per prime. For example if the allowable digits at each of the $t$ positions lie in arbitrary alphabets of size at most $X^\rho$ with $\rho<1/(3t)$, these actual owners are excluded on a density-one set of rows. No conclusion concerns owners whose cofactor word is outside the menu.
 
+### Varying endpoints in one cofactor
+
+Now fix one actual $M\le n^K$ and its cofactor, and take an integer $U>K$. The number of distinct words $(d_{j-1},\ldots,d_{j-U})$ across top endpoints is at least
+$
+ \gg_{\theta,K} \frac{S}{r_{L+1}(S)},\qquad S=\lfloor n^{1/3}\rfloor,\qquad L>\frac{3K}{2}
+$
+for any such fixed integer $L$ (we may take $L\ge4$). Here $r_k(S)$ is the largest cardinality of a subset of $[1,S]$ containing no nonconstant $k$-term arithmetic progression. In particular the number of words is at least $\exp(c_K'(\log\log n)^{c_K})$ for some positive constants, by [Leng, Sah and Sawhney, Theorem 1.1](https://arxiv.org/abs/2402.17995).
+
+To see this, apply the polynomial-size sampled-grid result with $d=0$, $\alpha=1/3$, and remove all of its exceptional endpoints for $s\le S$. This removes at most $L S(S+1)/2=o(n)$ endpoints, independently of the words. In each interval of $S$ consecutive endpoints, the occurrences of a specified word among the remaining endpoints have no $(L+1)$-term arithmetic progression: its largest endpoint and common difference would precisely satisfy the constant grid condition, and would have been removed. The word therefore accounts for at most $r_{L+1}(S)$ positions per interval. There are $O(n/S)$ intervals and $\gg_\theta n$ remaining endpoints, proving the lower bound. In this argument we never compare digit words evaluated in different factorial radices.
+
 Finite checks: the rescaling identity and digit-tail bound agreed with exact integer arithmetic in 18,363 test configurations on actual square witnesses. Separately, 1,920 quasipolynomial and 576 general-recurrence formal coefficient tests passed. These checks do not replace the proofs.
