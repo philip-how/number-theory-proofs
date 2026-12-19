@@ -1,0 +1,81 @@
+# Discriminant asymptotics for covers specialized at shifted-factorial cofactors
+
+*AI-assisted proof note. The arithmetic input is the fixed-field three-term abc inequality (the projective-line case of the [checked truncated Vojta statement](https://math.mit.edu/~drew/vojta/)). The tame specialization input is [Legrand's Specialization Inertia Theorem and Theorem 3.7](https://arxiv.org/pdf/1412.7635), a refinement of Beckmann's theorem. This note is not itself formalized.*
+
+Let \(f:C\to\mathbb P^1_K\) be a fixed finite morphism of degree \(d\), with \(C/K\) a smooth projective geometrically integral curve over a fixed number field. Write \(x=n!\) and \(F=\log x\). Consider positive integral parameters
+\[
+ R=\frac{x+c}{B},\qquad B\mid x+c,\quad B\ge1,\qquad 0<|c|,\qquad
+ \log(2+|c|)+\log B=o(F).
+\]
+In particular, the bounds hold for any powerful divisor \(B\) when \(\log(2+|c|)=o(F)\), by classical integer abc as shown below.
+
+For a geometric finite branch value \(a\) let \(\sigma_a\) be a geometric inertia generator acting on the \(d\) sheets, and let
+\[
+ w_a=\frac{d-\#\operatorname{cycles}(\sigma_a)}{d}.
+\]
+Cycles here include fixed sheets. Write \(\mathcal A_R\) for the degree-\(d\) finite étale \(K\)-algebra of the fiber at \(R\), and \(\mathfrak d(\mathcal A_R/K)\) for its discriminant ideal (products of field discriminants if it is not a field). Then
+\[
+ \frac{\log N_{K/\mathbb Q}\mathfrak d(\mathcal A_R/K)}{d[K:\mathbb Q]}=
+ F\!\sum_{\substack{a\text{ finite geometric branch value}\\ c-aB\ne0}}w_a+o(F).
+ \tag{1}
+\]
+At most one branch is omitted. Infinity never contributes for these integral parameters. The same law holds for every sub-full divisor at a fixed shift, with \(\log R\) in place of \(F\), as proved in §3. The error is uniform along each family satisfying the displayed little-\(o\) hypotheses. For a fixed regular Galois cover with group \(G\), \(w_a=1-1/e_a\), where \(e_a\) is its geometric ramification order; the same normalized field formula holds for the specialization field even if the arithmetic group drops.
+
+For fixed \(c\), the [thin-set escape theorem](factorial-cofactor-thin-set-escape.md) makes the fiber a degree-\(d\) field and gives full geometric specialization of the Galois closure after base extension by its fixed constants, for all large eligible rows. In particular for a fixed polynomial \(f\) of degree \(d\ge2\), and any growing powerful \(B\mid n!+c\),
+\[
+ \log\operatorname{rd}(K(P))=\left(\frac{d-1}{d}+o(1)\right)\log(n!),\qquad f(P)=R.
+ \tag{2}
+\]
+Here \(\operatorname{rd}\) is the absolute root discriminant. Since a fixed nonzero \(c\) cannot equal \(aB\) with \(B\to\infty\), (2) includes actual square primes not forced by \(p^2\mid c\). For bounded \(B\), exact coincidence with a finite branch is a real exception: for \(f(T)=T^2+1\) and \(B=c=4\), the specialization is the square root of \(n!/4\), whose log root discriminant is \(O(n)\).
+
+## 1. Exact-once contact has full logarithmic mass
+
+Work over a fixed number field \(L\) containing the branch values and the constant field of the Galois closure. Normalize finite weights by \([L:\mathbb Q]^{-1}\log N\mathfrak p\), and discard a fixed finite set of bad rational primes as necessary. For a finite branch \(a\), put \(u=c-aB\). If \(u\ne0\) then
+\[
+ x+u=B(R-a),\qquad h(u)\le\log(2+|c|)+\log B+O_f(1)=o(F).
+\]
+The projective height of the triple is at least \(h(x/u)\ge F-h(u)\). The primes of \(x=n!\) have weight \(O(n)\), and the support of \(u\) has total weight at most \(2h(u)\), including its poles. Thus fixed-field three-term abc implies that the radical weight of places where \(v_{\mathfrak p}(R-a)>0\) is \(F-o(F)\), even after dropping fixed bad primes. More explicitly, normalize the triple to \((x/u,1,-B(R-a)/u)\); away from the primes of \(xuB\) and the fixed coefficient denominators, every truncated contact is a zero of \(R-a\). The weight of the primes of \(B\) is at most \(\log B=o(F)\). Use each fixed abc allowance \(\varepsilon>0\), then send \(\varepsilon\) to zero.
+
+The entire positive valuation mass of \(R-a\) is at most \(h(R-a)=\log R+O_f(1)=F+o(F)\). Consequently the weight of primes with valuation exactly one is at least twice the radical weight minus the entire mass, and hence is \(F-o(F)\). Its upper bound is \(F+o(F)\). This also shows that the total weight of primes where \(v_{\mathfrak p}(R-a)\ge2\) is \(o(F)\). For a coincident branch \(u=0\), one has \(R-a=x/B\) and the support is contained in that of \(xB\), of weight \(o(F)\). Different branch contact sets are disjoint outside fixed primes, because the branch values remain distinct mod those primes. Since \(R\) is integral, there is no good contact with infinity.
+
+To check the powerful-divisor claim, apply integer abc after dividing \(x+c=N\) by \(g=\gcd(x,c)\) and arranging signs. The radical of the primitive triple is at most \(\operatorname{rad}(x)\operatorname{rad}(|c|/g)\operatorname{rad}(N)\). Also \(\operatorname{rad}(N)\le N/\sqrt B\) by powerfulness. Since its height in logarithmic scale is \(F-\log g+o(1)\), any fixed abc allowance gives \(\frac12\log B\le \log(2+|c|)+O(n)+O(\varepsilon F)+O_\varepsilon(1)\). Letting \(\varepsilon\) decrease proves \(\log B=o(F)\).
+
+## 2. From contact to discriminant
+
+For good primes of \(L\), the fixed regular Galois closure has tame specialization inertia generated by a conjugate of \(\sigma_a^{v_{\mathfrak p}(R-a)}\) at a finite branch contact. If there is no contact, it is unramified. Since we use the entire finite étale fiber algebra, this statement does not require the specialization to have full group: in its permutation action on all \(d\) sheets the restricted decomposition group acts on the geometric fiber and the inertia cycle counts compute the algebra discriminant.
+
+Concretely, a local factor of ramification index \(e\) and residue degree \(s\) has \(s\) inertia orbits of length \(e\) on its embeddings. Its tame discriminant exponent is \(s(e-1)\). Thus at \(v_{\mathfrak p}(R-a)=1\) the contribution is \(d-\#\operatorname{cycles}(\sigma_a)\). Higher contact can only reduce the index of the generating permutation; their total weight is \(o(F)\). At each fixed bad prime the discriminant exponent of a degree-bounded étale algebra is bounded uniformly, by finiteness of bounded-degree extensions of a fixed nonarchimedean local field. So bad primes contribute \(O_f(1)\). The local formula for a field specialization of a regular Galois cover when its group drops is the same after dividing by its actual degree: for tame inertia order \(e\) this contribution is \(1-1/e\), independent of the decomposition group size.
+
+One can compute over \(L\) and descend the normalized discriminant to \(K\). Outside the primes ramified in \(L/K\), unramified base change preserves the exponents, and the sum of the log norm weights at primes above \(\mathfrak p\), after normalization by \([L:\mathbb Q]\), equals the normalized weight of \(\mathfrak p\) over \(K\). The finitely many remaining local contributions are bounded. This proves (1). Adding the fixed \(\log\operatorname{rd}(K)\) gives the absolute field version. For a polynomial cover the point over infinity is totally ramified, so Riemann–Hurwitz leaves a sum of finite indices \(d-1\), proving (2).
+
+This determines the discriminant size and the sources of ramification. It does not imply that an unrestricted cofactor has no square owner.
+
+
+## 3. For a fixed shift, arbitrary sub-full divisors are allowed
+
+Fix \(c\ne0\) and \(\delta>0\), and require only \(B\le(x+c)^{1-\delta}\). The exact formula (1) now holds with \(F\) replaced by \(\log R\) in its main term and error \(o(\log R)\). In particular no powerfulness or smallness beyond the fixed power saving is needed. For finite branch \(a=0\), integer abc gives \(\log\operatorname{rad}(x+c)\ge (1-o(1))F\), and \(\operatorname{rad}(x+c)\le B\operatorname{rad}(R)\). Thus the radical and the valuation-one weight of \(R\) are \(\log R-o(F)\).
+
+For a fixed \(a\ne0\), use the fixed product with coordinates \((X,T)=(x/c,R)\) and boundary \(X=0,\infty,-1\) and \(T=0,\infty,a\); over the fixed splitting field, blow up the crossing \(X=-1,T=0\) and omit the exceptional curve. The log canonical divisor is the pullback of the sum of the two degree-one factors, minus the exceptional curve, so the height is at least \(h(X)-O(1)\) since the pullback of \(T=0\) dominates that exceptional curve. At a good prime outside \(xBc\), the only contact except \(T=a\) is the simultaneous zero of \(X+1=(B/c)T\) and \(T\). Their valuations agree, so the lift meets only the omitted exceptional curve; the contact does not count. Therefore the truncated count is at most
+\[
+ O(n)+\log B+\operatorname{radweight}(R-a).
+\]
+Fix any small Vojta allowance \(\varepsilon>0\). Off a fixed exceptional closed set this proves \(\operatorname{radweight}(R-a)\ge \log R-O(\varepsilon F)-O(n)\); the ample height is \(O(F)\) by the pullback-ample-minus-exceptional construction used in the [thin-set proof](factorial-cofactor-thin-set-escape.md).
+
+The exceptional curves cannot cause a loss except at a coincident branch. Normalize each component and mark zeros and poles of \(X\) and poles of \(T\). Components with \(X\) or \(T\) constant and fixed singular points contribute only finitely many rows, since both coordinates tend to infinity. Otherwise, the truncated count of these marks is \(O(n)\) thanks to integrality of \(T\) and fixed \(c\); a positive log-canonical degree contradicts curve Vojta. On the remaining two-mark genus-zero curves we have \(X=\lambda s^m\), \(T=G(s)\) Laurent. At all but finitely many \(q\in(n/2,n]\) the valuation of \(X\) at any place above \(q\) equals one, since the component's coefficient field is fixed and the points are rational over it (outside finitely many singular images). Hence \(m=1\). Integrality of \(T\) at these same places excludes negative powers of \(s\) by the unique lowest valuation. Since \(T\le x+c\), \(\deg G\le1\); growth makes the degree one. Thus \(R=\alpha x+\gamma\). Along any infinite sequence on this component, \(B=(x+c)/(\alpha x+\gamma)\) converges to \(1/\alpha\) and is integral, so it is eventually constant and the identity is \(R=(x+c)/B\) with a fixed \(B\). Apply §1 in that case unless \(c=aB\); in the latter case its radical weight is \(O(n)\). The argument is per fixed \(\varepsilon\), with only finitely many exceptional curves, so letting \(\varepsilon\) tend to zero gives the asserted little-\(o\) uniformly. As \(\log R\ge\delta F+o(1)\), the root-discriminant computation is unchanged.
+
+## 4. Joint disjointness across all actual square owners of one row
+
+Let \(E/K(t)\) be **any** fixed regular finite Galois cover, with group \(G\). There is an integer translation of the branch values, fixed independently of \(n\), after which the following holds. Fix \(c\ne0\), and for one row list all distinct primes \(p_i\) with \(p_i^2\mid x+c\) and \(p_i^2\nmid c\). Write \(B_i=p_i^2\) in increasing order and \(R_i=(x+c)/B_i\). For all large \(n\), the specialization fields at all \(R_i\) of this translated cover are jointly linearly disjoint over \(K\), each with group \(G\). The compositum therefore has group \(G^{\,k}\), where \(k\) is the number of such primes in the row. This permits \(k\) to vary with \(n\).
+
+First choose the translation so no finite branch is zero and no ratio of two distinct finite branches is a positive rational square. For a pair of distinct finite algebraic branches not both rational, at most one rational translation \(u\) makes \((a+u)/(b+u)\) rational: if two did, solving the two linear equations with rational coefficients would force \(a,b\) rational (the distinct ratios are forced by \(a\ne b\)). For each pair of rational branches, choose a different large prime avoiding their denominators and their nonzero difference. Require \(u\) to make \(a+u\) have valuation exactly one and \(b+u\) valuation zero there. These are compatible residue conditions modulo the squares of distinct primes. The Chinese remainder theorem and exclusion of finitely many translations give the required integer \(u\).
+
+Work over a fixed field \(L\) splitting the translated branches. The thin-set result gives full group over \(L\) for every specialization for large \(n\). Moreover, \(\prod_iB_i\) itself is a powerful divisor of \(x+c\), so \(\sum_i\log B_i=o(F)\) by integer abc. Fix \(i\) and a nonzero finite branch \(a\). It has valuation-one contact at \(R_i\) of total logarithmic weight \(F-o(F)\), uniformly in \(i,a\); the excluded forced primes ensure \(B_i\to\infty\) uniformly. Drop the primes of \(x\), all \(B_j\), and the fixed bad set, at a cost \(o(F)\). If the same remaining prime of \(L\) ramifies in a specialization at \(R_j\), \(j>i\), then some finite branch \(b\) is met there. Hence it divides the fixed-denominator algebraic integer \(aB_i-bB_j\), since \(x+c=B_iR_i=B_jR_j\). This difference is nonzero by the chosen ratios and by \(B_i\ne B_j\), including if \(a=b\). Its positive valuation support has weight at most \(\log B_j+O_f(1)\): the coefficients and denominators are fixed and \(B_j>B_i\). The union over all \(j>i\) and branches \(b\) has weight \(o(F)\) by the product bound. There is thus a private good valuation-one contact of type \(a\) at \(R_i\) which is unramified in every larger-index specialization.
+
+Any intersection of the field at \(R_i\) with the compositum of all larger-index fields is Galois over \(L\). Its quotient map from \(G\) must kill the full inertia generator at every private contact, hence the conjugacy classes of all finite branch inertia. These normally generate \(G\): otherwise a nontrivial geometric quotient of the original cover would ramify only at infinity, which Riemann–Hurwitz forbids in characteristic zero. The intersection is therefore trivial. Reverse induction gives joint linear disjointness over \(L\), and hence over \(K\) by comparison of the compositum degrees. The conclusion constrains the fields attached to actual owners; it places no bound on whether such owners exist.
+
+
+There is also a discriminant asymptotic for the whole compositum, not only its group. If \(k\ge1\), write \(M_n\) for that compositum and \(W=\sum_{a\text{ finite}}(1-1/e_a)\) for the translated cover. Then
+\[
+                       \log\operatorname{rd}(M_n)=(W+o(1))\,k\log(n!).
+\]
+Indeed, for each \(i\) keep all its good valuation-one branch contacts except those ramified in any larger-index field. The preceding union bound costs \(o(F)\) uniformly in \(i\), and the retained sets for different \(i\) are disjoint. Their inertia orders in the compositum are multiples of the orders in the corresponding single fields, giving the lower bound. For the upper bound, at a good prime the inertia in the compositum is tame cyclic and has order the least common multiple of the individual inertia orders \(e_i\). Consequently \(1-1/\mathrm{lcm}(e_i)\le\sum_i(1-1/e_i)\). At fixed bad places, all individual local degrees are bounded by \(|G|\), so their compositum lies in a fixed finite local extension (there are finitely many local extensions of bounded degree). These places therefore contribute \(O(1)\) even when \(k\) grows. Computing relative to the fixed splitting field and returning to \(K\) changes the absolute log root discriminant by at most a fixed additive constant.
