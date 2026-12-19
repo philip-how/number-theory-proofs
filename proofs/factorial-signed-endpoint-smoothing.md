@@ -71,3 +71,36 @@ There is also a conceptual proof of strict improvement without finding a particu
 For \(x=\pi/2+h\) with \(1/8\le h\le1/4\), the unrestricted potential is \(x\) by symmetry. The omitted opposite-edge tail is at most \((\pi+h)h^2/4\) since \(\tfrac12\sin u\le u/2\). Hence \(V(x)>\pi/2=2b_0\), and likewise on the other band. The derivative is strictly negative.
 
 The same mechanism applies to the [nonnegative transition-depth optimum](factorial-transition-depth-endpoint-aperture.md) at any fixed positive spacing \(d=\tau/2\). Let \(f_0\) be a minimizing symmetric density for \(y\int f^2+\iint k_d(x-z)f(x)f(z)\), \(k_d(x)=|x|1_{|x|>d}\). Its continuous support is \([-A,A]\) with \(2A>d\) and \(f_0(A)=0\), as follows from the first variation in that note and the strict widened-box competitor (compact support also follows since the potential is at least \(|x|/2\) for \(|x|>d\)). On the support \(y f_0+k_d*f_0\) is its constant energy \(\lambda\). Just outside at \(A+h\) the full potential increases by at least \(h\int_{z<A-d}f_0(z)\,dz\), a positive multiple of \(h\); clipping the distances beyond \(2A\) removes only \(o(h)\), since the density vanishes continuously at the opposite endpoint. As above, perturb by moving a negative weight just outside. The right derivative of \(y\int f^2+\int_{|u|>d}|u|(K_f(u))_+\,du\) is then strictly negative. Thus signed kernels also strictly improve the optimal **nonnegative** transition deficit, though the explicit signed optimum and its end expansions are not asserted here.
+
+
+## Upper checks on what signed smoothing can gain
+
+For \(t>0\), periodization gives the exact identity
+\[
+            \sum_{m\in\mathbb Z}K_f(mt)
+              =\int_0^t\left|\sum_{m\in\mathbb Z}f(x+mt)\right|^2dx
+              \ge\frac1t
+\]
+by Cauchy–Schwarz and \(\int f=1\). Therefore \(a+2\sum_{m\ge1}(K_f(mt))_+\ge1/t\). At zero spacing, multiply by \(t\) and integrate up to \(1/a\). Changing variables \(u=mt\) on the nonnegative terms gives
+\[
+                 \frac1{2a}\le
+                   2\int_0^\infty u(K_f(u))_+
+                                  \sum_{m\ge a u}m^{-2}\,du
+                           \le \frac{\pi^2}{6}b_+ .
+\]
+Thus every such kernel has \(a b_+\ge3/\pi^2\), and the optimal signed deficit at fixed depth is at most \(\pi/(10\sqrt3)\). The certificate above gives a strict increase but does not exhaust this range.
+
+For a large hard cutoff \(d=\tau/2\), now write \(b_{+,d}=2\int_d^\infty x(K_f(x))_+dx\). Integrate the periodized inequality over \(d\le t\le d+u\) with \(0<u\le d/3\). For \(x\ge d\), the weight \(\sum_{m:\ x/m\in[d,d+u]}1/m\) is at most one. It is at most one directly when \(x<2d\), and otherwise is bounded by
+\[
+                     \frac{d+u}{x}+\frac{u}{d}\le1
+\]
+by counting integers in \([x/(d+u),x/d]\). Consequently \(a u+b_{+,d}/d\ge\log(1+u/d)\). Taking \(u=y/d\) for \(0<y\le1\) and large \(d\) shows that even the signed energy obeys
+\[
+                  y a+b_{+,d}\ge d\log(1+y/d^2).
+\]
+After inverse integration as in the transition note, the optimized signed deficit is therefore at most
+\[
+                            \frac{\tau}{8}+\frac{1}{6\tau}
+                                                   +O(\tau^{-3}).
+\]
+Together with the nonnegative lower estimate this gives the same leading term and brackets the \(1/\tau\) gain between \((2-\pi/2)/3\) and \(1/6\), without making any claim about arithmetic optimality.
