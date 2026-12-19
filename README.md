@@ -4,7 +4,11 @@ Proofs, LaTeX sources, and Lean formalizations collected in December 2026. The g
 
 ## Selected results
 
-- **Distinct nonzero-valuation primes in short factorial windows.** Match fixed shifts to distinct primes with valuation nonzero modulo a chosen prime. For opposite shifts, every row in a window just below square-root length gets an odd-valuation prime in one sign. This is not full squarefreeness. [Power-class proof](proofs/factorial-short-window-power-class-matching.md) · [Ordinary matching](proofs/factorial-short-interval-prime-matchings.md) · [Very short windows](proofs/factorial-local-prime-matchings-ratio-method.md)
+- **Repeated factorial prime-power owners obey a stronger endpoint bound.** Formal division sharpens overlap counts at intermediate depths. At square depth, one prime cannot hit two rows three apart near the quadratic complement scale; this does not rule out an isolated hit. [Aperture](proofs/factorial-endpoint-formal-division.md) · [Fixed gaps](proofs/factorial-near-endpoint-fixed-gap-power-owners.md) · [Endpoint-cover constraints](proofs/factorial-endpoint-cover-backlog-rigidity.md)
+
+- **Few small squarefree kernels in near-square factorial residuals.** Sieve and character estimates give a signed-kernel lower bound at factorial-scale residual heights, and a separate inventory describes the boundary when the multiplier may vary. [Kernel bound](proofs/factorial-near-square-residual-kernels.md) · [Inventory](proofs/factorial-residual-kernel-inventory.md)
+
+- **Distinct nonzero-valuation primes in short factorial windows.** Match fixed shifts to distinct primes with valuation nonzero modulo a chosen prime. For opposite shifts, every row in a window just below square-root length gets an odd-valuation prime in one sign. This is not full squarefreeness. [Power-class proof](proofs/factorial-short-window-power-class-matching.md) · [Ordinary matching](proofs/factorial-short-interval-prime-matchings.md) · [Very short windows](proofs/factorial-local-prime-matchings-ratio-method.md) · [Paired powers](proofs/factorial-paired-power-classes-wider-windows.md) · [Distance bounds](proofs/factorial-window-distance-entropy.md)
 
 - **Two-adic restrictions on actual square-divisor cofactors.** A sharper norm-denominator bound holds in explicit residue classes, with sharp square-root discrepancy in any translated window. [Proof](proofs/factorial-two-adic-cofactor-gates.md) · [Prime indices](proofs/factorial-two-adic-prime-indices.md)
 
