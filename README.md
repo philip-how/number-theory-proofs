@@ -172,6 +172,9 @@ The recurring-square, factorial residue-walk, smooth-kernel, Fermat-cover and Ku
 
 Both fixed-shift squarefreeness questions remain open. The notes below constrain possible witnesses, not whole values.
 
+- **Pointwise Gaussian shells for factorials.** Prime shells exclude first-power contacts at the midpoint and quarters. Signed reflection also isolates a genuine exceptional midpoint square or higher-power hit across a growing shift menu. [Proof](proofs/factorial-pointwise-gaussian-and-midpoint-shells.md)
+- **Joint factorial cofactor phases.** Arbitrary actual squared-prime cofactors have joint uniform phase laws over squarefree smooth divisors in thin real bands. This does not bound the number of actual witnesses. [Proof](proofs/factorial-cofactor-joint-smooth-phases.md)
+
 - **Octic factorial center counts.** Uniform quadratic norm bounds give wider first-power exclusion bands, an exact-center shift palette, and pointwise exceptions to contact in narrow sectors. [Proof](proofs/factorial-octic-center-norm-counts.md)
 - **Polynomial profiles of actual factorial cofactors.** Checked Ridout and abc inequalities exclude low-height exact and approximate polynomial profiles behind an actual prime-square divisor. Sharp coefficient heights describe the first automatic representations; unrestricted cofactors remain open. [Proof](proofs/factorial-polynomial-cofactor-exclusions.md)
 
