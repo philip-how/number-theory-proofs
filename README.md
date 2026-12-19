@@ -4,7 +4,7 @@ Proofs, LaTeX sources, and Lean formalizations collected in December 2026. The g
 
 ## Selected results
 
-- **Actual square owners force large relative cofactor kernels.** For every tested prime `n<p<n²`, an automatic divisor `p²−d²` of `n!` gives a transformed cofactor whose product with the original primitive cofactor has squarefree part above `n^η` for any fixed `η<4√e`. Near `n<p<2n`, many individual transforms have independent classes for positive shifts. This restricts cofactor structure, not existence of the owner. [Transformed cofactors](proofs/factorial-automatic-transformed-cofactors.md)
+- **Actual square owners force large relative cofactor kernels.** For every tested prime `n<p<n²`, an automatic divisor `p²−d²` of `n!` gives a transformed cofactor whose product with the original primitive cofactor has squarefree part above `n^η` for any fixed `η<4√e`. For positive shifts and `p≤n^(2−ε)`, the transforms force rank of order at least `n²/p` using prime coordinates above `n`. This restricts cofactor structure, not existence of the owner. [Transformed cofactors](proofs/factorial-automatic-transformed-cofactors.md)
 
 - **Secondary prime mass excludes balanced quadratic cofactor families.** Moving factorizations at the leading density threshold have an exponential size imbalance for each fixed shift. Prescribing inert primes gives much stronger factorial-power savings for large, explicitly described families of discriminants of each sign. [Secondary mass and explicit cones](proofs/factorial-secondary-prime-mass-cofactor-cones.md) · [Prescribed-prime families](proofs/factorial-prescribed-inert-prime-norm-savings.md)
 
