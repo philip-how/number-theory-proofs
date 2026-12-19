@@ -9,7 +9,7 @@ The [same-parity prime-power resultant theorem](factorial-prime-power-resultant-
                         \frac1{\log(1/\gamma)}\right\}.
  \tag{1}
 \]
-In those theorems, replace the factor \(1/(1-\gamma)\) in the triple-incidence coefficient by \(B(\gamma)\). This applies to the fixed-depth paired-box comparison as well, and to the finite-menu variant with its stated reflection convention. The row-count factor \(\gamma^{3/4}\) is unchanged. In the limit of an arbitrarily small fixed \(\gamma\), the pure triple cutoff coefficients improve by the factor \(5/4\) over their uniform-averaging versions. In particular, the following numbers are limiting allowed coefficients of \(n^{1/4}\log n\) added to the Wilson baseline (every strictly smaller fixed coefficient is allowed):
+With widths proportional to \(L_Y\), replace the factor \(1/(1-\gamma)\) in the triple-incidence coefficient by \(B(\gamma)\). This applies to the fixed-depth paired-box comparison as well, and to the finite-menu variant with its stated reflection convention. The row-count factor \(\gamma^{3/4}\) is unchanged. In the limit of an arbitrarily small fixed \(\gamma\), the pure triple cutoff coefficients improve by the factor \(5/4\) over their uniform-averaging versions. In particular, the following numbers are limiting allowed coefficients of \(n^{1/4}\log n\) added to the Wilson baseline (every strictly smaller fixed coefficient is allowed):
 \[
 \begin{array}{c|rr}
  & \text{prime depth} & \text{square depth}\\ \hline
@@ -55,7 +55,7 @@ For any normalized \(f\), evaluate the supremum in (3) at \(z=5r/4\) on \(r\in[4
 \]
 Hence logarithmic weighting attains the optimal limiting homogeneous coefficient for (2)–(3) as \(\gamma\) tends to zero. This is an optimization of the endpoint average and pointwise exposure bound, not a claim that actual factorial triples saturate their arithmetic budget.
 
-## Exact optimum on a fixed relative interval
+## Exact optimum at fixed relative interval with width proportional to \(L_Y\)
 
 There is also a closed scalar characterization of the best weight for any fixed \(\gamma\). Let \(a=\gamma^{1/4}\), and let \(\lambda_\gamma>(4/5)^4/120\) uniquely solve
 \[
@@ -81,3 +81,40 @@ For equality take the positive solution \(g_*\) of
 and scale it so that \(\int_a^1 4z^3 g_*(z)\,dz=1\). It extends continuously to the endpoints: in the \(u\) coordinate its logarithmic derivative is the bounded function \(-u^4/(24\lambda-u^4(1-u))\). At fixed \(0<r<1\), for \(z>r\) the derivative of \(g_*(z)(1-r/z)\) has the sign of \(r-zu(z)\), so its maximum is attained at \(z=z(r)\). This gives equality in the lower bound using (5); \(f_*(x)=g_*(x^{1/4})\) is an admissible continuous density for the weighted endpoint proof.
 
 For example, at \(\gamma=1/10\), \(120\lambda_\gamma\approx0.73960\) (versus \(0.84389\) for the explicit logarithmic weight and \(1.11111\) for uniform weighting). At this fixed endpoint ratio the same- and full-parity square cutoff coefficients permitted by the pure triple bound are respectively about \(0.50459\) and \(0.73782\), and the row-count factor \(\gamma^{3/4}\) is about \(0.178\). The quadratic maximum in (4) also gives \(\lambda_\gamma-(4/5)^4/120=O((\log(1/\gamma))^{-2})\) as \(\gamma\) tends to zero. The optimized coefficient concerns only the exposure method (2); it does not constrain the distribution of actual factorial roots beyond the arithmetic budget.
+
+## Exact optimum when the box width may depend on the endpoint
+
+The preceding fixed-interval optimum assumes the physical box is proportional to \(L_Y\). Allowing its scaling to vary with \(Y\) gives a simpler and strictly better exposure bound at fixed \(\gamma\). Put
+\[
+  \bar z=\frac45\,\frac{1-\gamma^{5/4}}{1-\gamma},
+  \qquad
+  B_{\rm free}(\gamma)=\frac{\bar z^4}{1-\gamma}.
+ \tag{6}
+\]
+In both theorems one can use \(B_{\rm free}(\gamma)\) in place of the factor \(1/(1-\gamma)\) in the triple coefficient. It is the best coefficient for the joint choice of endpoint weights and physical box widths in the same exposure-and-aperture argument. In particular \(B_{\rm free}(\gamma)\) has the same limit \((4/5)^4\), but with an \(O(\gamma)\) error, and at \(\gamma=1/10\) it is about \(0.55031\). At this endpoint ratio the pure triple square cutoff coefficients are about \(0.54330\) for same-parity buckets and \(0.79442\) for full-parity buckets.
+
+For the proof, use \(z=(Y/X)^{1/4}\), \(a=\gamma^{1/4}\) and \(g(z)=f(z^4)\) as above. Let the physical box be \(s(z)L_X\) for a continuous positive \(s\). Define
+\[
+ A=\int_a^1 4z^3g(z)\frac z{s(z)}\,dz,\qquad
+ B=\int_0^\infty \frac{r^3}{6}\sup_{z\in[a,1]}
+                        g(z)(1-r/s(z))_+\,dr .
+\]
+The first term in the averaged incidence profile is now \(4tA\) in same-parity buckets, or \(2tA\) in full-parity buckets. This follows by the same weighted PNT, evaluating \(s\) at \(p/X\) together with the other slowly varying weights. The arithmetic triple term has \(B\) in place of \(\mathcal J(f)\), by the same symmetric-gap and exposure argument. Multiplying \(s\) by a scalar divides \(A\) by it and multiplies \(B\) by its fourth power. Therefore after optimizing scale the effective dimensionless coefficient is \(120 A^4 B\). Uniform \(g=(1-\gamma)^{-1}\) and a constant **physical** width \(s\) give \(A=\bar z/s\), \(B=s^4/[120(1-\gamma)]\), proving achievability of (6).
+
+For the matching lower bound construct coupled variables \(Z,R\) on \([0,1]\), where \(Z\) has density \(4z^3/(1-\gamma)\) on \([a,1]\), \(R\) has density \(4r^3\) on \([0,1]\), and
+\[
+                        \mathbb E[R\mid Z]=\frac{4Z}{5\bar z}.
+ \tag{7}
+\]
+Here is an elementary construction. Put \(U=4Z/(5\bar z)\), so \(U\) has mean \(4/5\), equal to the desired mean of \(R\). Its support is an interval \([\ell,h]\subset(0,1)\), and its density on that interval is a constant multiple of \(4r^3\), with multiplier strictly above one. Keep a fixed fraction \(q\) of \(U\) unchanged as \(R\), where \(q\) equals the mass of \([\ell,h]\) under \(4r^3\,dr\); this supplies exactly the desired interior density. For the remaining fraction choose \(R\) from one of the two tail distributions of \(4r^3\,dr\), mixing them to give conditional mean \(U\). The left tail mean is below \(\ell\), the right tail mean above \(h\), so the mixture is possible for every \(U\). Their total mixing proportions are the required tail masses: the retained interior part and the discarded fractions both have mean \(4/5\) before rescaling by their masses, since the interior law is precisely the law of \(U\). Equality of total mass and first moment therefore specifies the two tail weights. This proves (7).
+
+Restrict the integral defining \(B\) to \(0\le r\le\sigma\), substitute \(r=\sigma R\), and evaluate the supremum using the coupled \(Z\). For each fixed \(Z\), convexity of the positive part then gives
+\[
+ \begin{split}
+ B &\ge \frac{\sigma^4}{24}\,
+             \mathbb E[g(Z)(1-\sigma R/s(Z))_+]\\
+   &\ge \frac{\sigma^4}{24(1-\gamma)}
+                 \left(1-\frac{4\sigma A}{5\bar z}\right).
+ \end{split}
+\]
+We used \(\mathbb E[g(Z)]=1/(1-\gamma)\) and \(\mathbb E[g(Z)Z/s(Z)]=A/(1-\gamma)\). Choose \(\sigma=\bar z/A\) to get \(120 A^4 B\ge B_{\rm free}(\gamma)\), as claimed. This optimum is for the exposure upper bound, not an optimality claim about the actual factorial cutoff.
