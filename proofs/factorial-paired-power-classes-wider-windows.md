@@ -38,3 +38,23 @@ The earliest-row coefficient at \(j=d+1\) has magnitude \(\gg_{b,C} j^{-1-\beta}
 At the smaller cutoff \(s\le rH\) makes the exclusion universal. For prime \(b\), at the wider cutoff the kernel of the valuation map modulo \(b\) has bounded dimension. Indeed its nonzero words have weight more than \(2(1-\delta)X/H\), exceeding \((1-1/b)rH\) by a fixed relative margin if \(\delta\) is chosen sufficiently small. The ordered-pair distance sum in any length-\(N\) code over \(b\) symbols is at most \(M^2N(1-1/b)\), where \(M\) is the number of words: per coordinate apply Cauchy–Schwarz to the symbol populations. It is at least \(M(M-1)\) times the minimum distance. These bounds force \(M=O_{b,\varepsilon}(1)\) here.
 
 For sufficiently large \(n\), the valuations of \(M_{ni}\) at primes \(p\le n\) are either zero or \(b\,v_p(c_{ni})\), since the shift is bounded. Thus every nonzero coordinate modulo \(b\) really represents a prime above that label's row. Choose a maximal independent set of valuation vectors, then apply Hall since every subset of those vectors has at least its size in nonzero prime coordinates. For \(b=2\), such a prime divides at most one factor of \((n!-c_{ni})(n!+c_{ni})\), since \(p>n>2C\). This proves the claimed sign selection and distinctness.
+
+## Polynomially growing moving magnitudes
+
+With \(b,r\) fixed, the same conclusions hold if the row menus instead have distinct magnitudes \(1\le c_{ni}\le X^\alpha\) for any fixed \(\alpha<1/2\). They also hold for any \(\alpha<1\) under a fixed multiplicative separation within each row (whenever \(a<a'\) in the same menu, \(a/a'\le1-\eta\) for fixed \(\eta>0\)); for one magnitude per row this separation is vacuous. These are moving-shift results, not fixed-shift squarefreeness results.
+
+It suffices to revisit coefficient dominance. With \(x_0\) the largest argument in the first active row, normalize the first-row series as
+\[
+A(z)=(1-z)^\beta G(z),\qquad
+G(z)=\prod_i(1-\rho_i z)^{\beta_i},
+\]
+where \(0<\rho_i\le 1-\Delta\), the exponents are positive multiples of \(1/b\) below 1, and \(\Delta\gg_{b,r} X^{-\alpha}\) by distinct integral magnitudes. Under multiplicative separation \(\Delta\) is bounded below. For \(m\Delta\gg(\log X)^2\), with \(m\) growing, one has uniformly
+\[
+[z^m]A(z)=(-1)^m\binom{\beta}{m}G(1)\bigl(1+O_{b,r}((m\Delta)^{-1})+o(1)\bigr).
+\tag{4}
+\]
+Here and below in the separated case, a sufficiently large fixed minimum degree suffices for uniform bounded relative error.
+
+To see (4), deform the coefficient contour to the cut \([1,\infty)\); the integral at infinity vanishes for \(m>r\) because the growth exponent of the product is at most \(r\). On \(t=1+v\) for \(0<v\le\Delta/2\), the jump of the first factor is a fixed imaginary constant times \(v^\beta\), while \(G(1+v)=G(1)(1+O_r(v/\Delta))\) by differentiating the product on this interval. The main integral is the same beta integral as for the coefficient of \((1-z)^\beta\); inserting an extra \(v\) costs \(O_b(1/m)\) relative to it. The rest of the cut contributes \(O_r((1+\Delta/2)^{-m+r}/(m-r))\), by bounding the absolute product by \((2t)^r\). This is negligible relative to \(G(1)m^{-1-\beta}\) since \(G(1)\ge \Delta^r\). This proves the uniform estimate. If there are no smaller arguments, the binomial coefficient formula is exact.
+
+In the unseparated case raise the truncation degree \(d\) to at least \(2X^\alpha(\log X)^2\); this is \(o(\sqrt X)\) and does not harm the tail exponent. The largest absolute \(x_{ni}\) is at most \(X^{b\alpha}/((X+1)!)^b\), costing \(O_{b,r}((d+1)\log X)\) in the log tail estimate, also harmless. Formula (4) gives a uniform constant bound on \(|[z^{m-j}]A/[z^m]A|\) for \(m=d+1,\ 0\le j\le m/2\), by the binomial coefficients and the same factor \(G(1)\). The later rows have normalized arguments of total size \(O_{b,r}(X^{-b(1-\alpha)})\), since each later step loses at least a factor \(X^b\) and the first active magnitude is at least one. Hence the terms of convolution with \(j\le m/2\) perturb the leading coefficient by \(O_{b,r}(X^{-b(1-\alpha)})\) relative to it. For larger \(j\), the later coefficient bounds are geometric in \(X^{-b(1-\alpha)}\) and beat the possible inverse polynomial factor in \(G(1)m^{-1-\beta}\). For separated menus the same argument uses \(G(1)\gg_{b,r,\eta}1\), so a fixed large minimum cutoff works uniformly. Subsequent terms at \(z=1\) are again negligible by the factorial smallness of \(x_0\). This replaces the only bounded-magnitude step of the proof. Finally, for every prime dividing \(c_{ni}\le X^\alpha\), \(v_p(n!)\ge\lfloor X/p\rfloor\) exceeds \(v_p(c_{ni})\) when \(\alpha<1\), so the prime witness interpretation is unchanged.
