@@ -4,6 +4,8 @@ Proofs, LaTeX sources, and Lean formalizations collected in December 2026. The g
 
 ## Selected results
 
+- **Fixed quartic cofactor shapes are sparse at every polynomial square-owner size.** For each fixed cubic or quartic `f`, only `O(X^ε)` rows in `[X,2X]` can have `(n!+c)/p²=f(Y)` with `p` polynomially bounded. The quartic result includes repeated-root polynomials. Separately, every fixed quartic admits only `O(X^ε)` factorial rows for polynomial-height moving constant shifts and multipliers. [Quartic owners](proofs/factorial-quartic-cofactor-owners.md) · [Moving quartics](proofs/factorial-moving-quartic-shifts.md) · [Higher degrees with symmetric or alternating group](proofs/factorial-alternating-symmetric-field-sieve.md)
+
 - **Cubic cofactor shapes are excluded on almost every factorial row at all polynomial owner sizes.** For `p² | n!+c`, the result handles any fixed cubic shape, and simultaneously all `Y³+aY+b` with `|a|,|b|≤n^β` for fixed `β<1/2`. It also handles rough composite owners and gives sparse moving cubic factorial equations without a reducibility assumption. [Field-sieve proof](proofs/factorial-cubic-cofactor-field-sieve.md) · [Rationally scaled Morse cofactors](proofs/factorial-morse-polynomial-cofactor-owners.md)
 
 - **Odd-power kernels of shifted factorials have large radicals.** For a fixed odd prime `ℓ`, the result bounds the entire `ℓ`-power-free kernel, without singling out a dominant prime. In particular, if `n<p≤Cn` and `p²` divides `n!+c`, its cofactor cannot lie within `n^(0.8954−ε)` of a cube for any fixed `0<ε<0.8954`. This is an unconditional restriction on the cofactor, not an exclusion of the square divisor itself. [Proof](proofs/factorial-full-power-kernel-radical.md)
