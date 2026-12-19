@@ -5,7 +5,7 @@
  n!+c=M^2 f(Y),\quad Y\in\mathbb Z,\qquad
  1<M\le \exp\!\left(a\frac{(\log X)^2}{\log\log X}\right),
 \]
-where \(M\) is squarefree and every prime dividing \(M\) exceeds \(n\). This includes a single prime owner. In particular a fixed sufficiently small \(a>0\) gives a density-zero exception set, and below any \(\exp(o((\log X)^2/\log\log X))\) cap the count is \(X^{o(1)}\). These are cofactor-shape bounds: they do not control arbitrary square divisors of a fixed shifted factorial.
+where \(M\) is squarefree and every prime dividing \(M\) exceeds \(n\). This includes a single prime owner. In particular a fixed sufficiently small \(a>0\) gives a density-zero exception set, and below any \(\exp(o((\log X)^2/\log\log X))\) cap the count is \(X^{o(1)}\). These are cofactor-shape bounds: they do not control arbitrary square divisors of a fixed shifted factorial. The separate [all-size classification using checked abc](factorial-all-size-cofactor-classification-abc.md) treats powerful multipliers without any height cap.
 
 ## 1. Exceptional fields in a shrinking rectangle
 
