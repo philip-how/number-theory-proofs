@@ -115,4 +115,14 @@ To count the labels for one fixed root magnitude, group owners by \(L\le\log p<2
 \]
 Summing over geometric \(L\) gives \(O(\sqrt X)\) labels per distinct root magnitude. Multiply by \(O_c(\log X)\) roots per block and \(O(\log X)\) blocks to obtain the claimed bound.
 
+### All actual prime-power depths at once
+
+The squareclass multiplicity arguments extend to every depth \(r\ge2\) simultaneously, although the dense families of admissible \(d\)'s above were constructed at depth two. Assume \(p>n\) prime, \(p^r\mid F+c\), \(0<d<p\), and \(A=p^r-d^r\mid F\). Count the squareclasses of the positive integer
+\[
+ Z=p^r M=\frac{d^r F}{|c|A}-s.
+\]
+Here \(|c|A\mid F\) for polynomially bounded \(p^r\) and, with a sufficiently small fixed \(\varepsilon_c\), for \(p^r\le\exp(\varepsilon_c X)\) on \(X\le n\le2X\), by the same depth argument at primes dividing \(c\). Also \(M=(d^r (F+c)/(|c|p^r)-s)/A\) is integral. When \(r\) is even this counts the squareclass of \(M\); when \(r\) is odd it counts the squareclass of \(pM\).
+
+For fixed \(B\), each specified squareclass occurs among all labels \((n,p,r,d)\) with \(p^r\le n^B\) at most \(O_{B,c}((\log X)^2)\) times on \(X\le n\le2X\). For \(p^r\le\exp(\varepsilon_c X)\) the count is \(O_c(\sqrt X(\log X)^2)\). To check this, write \(Z=D x^2\) as before. The signs, weights, pairwise depth loss, and bounds on the size of \(x\) are unchanged on replacing the bounds on \(p\) by bounds on \(p^r\). In a fixed row, equality of the positive \(x\)'s forces \((d/p)^r=(e/q)^t\). These reduced rational powers have denominators \(p^r\) and \(q^t\); their equality implies \(p=q,r=t,d=e\). On different rows, equality of magnitude gives \(n_j!/n_i!=d_i^{r_i}A_j/(d_j^{r_j}A_i)\), again bounding the row span by \(O_B(1)\) in the polynomial range. In the exponential range group instead by \(L\le\log(p^r)<2L\), where \(L\) doubles starting at \(\log X\). The same span estimate is \(O(L/\log X)\); for two occurrences of the same prime \(p\), the depth minimum gives \(p^{\min(r_i,r_j)}\mid n_j!/n_i!-1\), hence separation at least \(L/\log(2X)\). Distinct prime owners each contribute at least \(\lfloor r/2\rfloor\log p\ge (\log(p^r))/3\) to \(\log x\), because \(p^r\mid D x^2\). The same per-group multiplicity bound and geometric summation now apply.
+
 The rank conclusions describe the cofactors **if an owner exists**. They do not exclude unrestricted isolated owners.
