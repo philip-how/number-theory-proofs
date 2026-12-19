@@ -80,3 +80,34 @@ Fix \(0\le\eta<1/2\) and \(0<\delta<(1-2\eta)/6\). On a single density-one set o
 holds simultaneously for every integer \(-n^\eta\le c\le-1\). The same argument controls all positive \(1\le c\le n^\eta\) **except** where the normalized number is a square. There is no uniform bound for that square branch here.
 
 For all \(C=|c|\le (2X)^\eta\), the normalization \(n!/C\) is still divisible by every prime up to \(n\) and by \(8\) for large \(X\), uniformly. Indeed if \(\ell\mid C\) then \(\ell\le(2X)^\eta\), so \(\lfloor n/\ell\rfloor\gg X^{1-\eta}\) exceeds \(v_\ell(C)\le O(\log X)\); the power of \(2\) has ample surplus. Thus the same primitive-character candidate count works independent of the selected shift. For a fixed possible \(d>1\), choose \(p\mid d\), sort distinct rows and choose one allowed shift per row. If a short gap \(h\) has shifts \(c_1,c_2\) at its ends, its starting row satisfies \(c_1\prod_{j=1}^h(n+j)-c_2\equiv0\bmod p\). This is a nonzero polynomial of degree \(h\) as \(0<|c_1|<p\). With \(M=(2X)^\eta\), the number of short gaps is \(O(M^2 H^2)\), while long gaps cost \(O(X/H)\). The choice \(H\asymp(X/M^2)^{1/3}\) bounds the number of such rows per \(d\) by \(O(X^{(2+2\eta)/3})\). Multiply by \(X^{2\delta+o(1)}\) candidates (enlarging \(\delta\) slightly but below the stated limit to absorb dyadic variation). The resulting power saving proves the simultaneous assertion. Negativity precludes \(d_n(c)=1\) just as in the fixed-shift theorem.
+
+
+## Polynomial shifts of arbitrary fixed degree
+
+Let \(P\in\mathbb Z[t]\) be a nonzero fixed polynomial. If \(P\) is eventually negative, the entire density-one bound (1) applies to the ordinary squarefree part of \(n!+P(n)\), with \(O_{P,B}(X\exp(-b\log X/\log\log X))\) exceptional rows and some \(b>0\). If \(P\) is eventually positive, the same holds outside an additional possible branch where \(P(n)(n!+P(n))\) is a square. The theorem does not bound that branch for nonconstant \(P\).
+
+For the proof, consider the signed squarefree part \(D_n\) of \(P(n)(n!+P(n))\), for \(n\) large enough that \(P(n)\ne0\) and \(n!+P(n)>0\). Throughout a dyad \([X,2X]\) set \(y=X/(\log X)^2\). For every prime \(\ell\le y\), 
+\[
+ v_\ell(n!)\ge\lfloor n/\ell\rfloor\ge(\log X)^2-1,
+ \qquad v_\ell(P(n))=O_P(\log X).
+\]
+Consequently \(1+n!/P(n)\) is a unit congruent to \(1\bmod\ell\) (and \(1\bmod8\) at \(2\)). Since
+\(P(n)(n!+P(n))=P(n)^2(1+n!/P(n))\),
+the same square-class restriction follows as before: \(D_n\equiv1\bmod8\), and if \(D_n\ne1\) it is a fundamental discriminant splitting all primes up to \(y\). Thus the candidate count via the multiplicative large sieve applies with \(\Psi(T,y)\). Replacing \(\log X\) by \(\log y=\log X-2\log\log X\) in the Dickman parameter adds only \(O(1)\), so the previous second-order estimate is unchanged.
+
+Fix a candidate \(D\ne1\) and any prime \(p\mid D\). Since \(p>y\), the reduction of \(P\) modulo \(p\) is nonzero of its true degree for large \(X\). If \(n\ge p\) and \(p\mid D_n\), then \(p\mid P(n)\) because \(n!\equiv0\bmod p\). All rows in the dyad with \(p\mid P(n)\) number \(O_P(X/p+1)=O_P((\log X)^2)\). At any remaining row with \(D_n=D\), we have \(n<p\) and \(n!\equiv-P(n)\bmod p\). Consecutive such rows separated by \(h\) give a root of
+\[
+     P(T)\prod_{j=1}^h(T+j)-P(T+h)\pmod p.
+\]
+This polynomial is nonzero of degree \(h+\deg P\), and each starting residue occurs at most once. Splitting short and long gaps as before gives \(O_P(X^{2/3})\) rows per \(D\). When \(P\) is eventually negative, \(D_n<0\) and \(D_n=1\) is impossible. For either sign, the ordinary squarefree part of \(n!+P(n)\) is at least \(|D_n|/|P(n)|\); the lost \(O_P(\log n)\) in its logarithm is negligible relative to the margin between the two second-order coefficients in the earlier argument. This proves the claim without assuming any uniform polynomial-factorial square theorem.
+
+
+### Some positive polynomials without the square exception
+
+If \(P(n)=a\prod_{j=0}^{r-1}(n-j)\) for a fixed positive integer \(a\) and a fixed \(r\ge0\), then
+\[
+ \frac{n!+P(n)}{P(n)}=(n-r)!/a+1 .
+\]
+The signed kernel \(D_n\) therefore reduces to the fixed-shift theorem at \(n-r\); the omitted square branch is again \(O_a(X^{33/34})\).
+
+There is also a useful prime-index test for other positive polynomials. Let \(P\) have an integer root \(a\) of multiplicity \(m\), and restrict to rows \(n\) for which \(p=n-a\) is prime. For large \(p\), \(v_p(P(n))=m\), since \(P(t)=(t-a)^m R(t)\) with \(R(a)\ne0\). If \(a<0\) and \(m\) is odd, then \(p>n\) and \(v_p(n!+P(n))=0\), so \(v_p(P(n)(n!+P(n)))=m\) is odd. If \(a\ge0\) and \(m\) is even and at least two, then \(n=p+a<2p\), \(v_p(n!)=1\), and \(v_p(n!+P(n))=1\); the valuation in the product is \(m+1\), odd again. In both cases \(D_n\ne1\) in the prime sample. Since the dyadic exceptional bound is \(o(X/\log X)\), (1) follows on relative density one among those rows, for these positive polynomials as well.
