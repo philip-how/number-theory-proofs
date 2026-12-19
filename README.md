@@ -4,7 +4,11 @@ Proofs, LaTeX sources, and Lean formalizations collected in December 2026. The g
 
 ## Selected results
 
-- **A wider exclusion band for prime divisors of shifted factorials.** On at least a constant times `X^(3/4) log X` rows, no prime divides the fixed shifted factorial in an endpoint band extending the Wilson budget by order `n^(1/4) log n`. This does not exclude square divisors beyond the band. [Proof](proofs/factorial-endpoint-averaged-prime-aperture.md)
+- **Distinct nonzero-valuation primes in short factorial windows.** Match fixed shifts to distinct primes with valuation nonzero modulo a chosen prime. For opposite shifts, every row in a window just below square-root length gets an odd-valuation prime in one sign. This is not full squarefreeness. [Power-class proof](proofs/factorial-short-window-power-class-matching.md) · [Ordinary matching](proofs/factorial-short-interval-prime-matchings.md) · [Very short windows](proofs/factorial-local-prime-matchings-ratio-method.md)
+
+- **Two-adic restrictions on actual square-divisor cofactors.** A sharper norm-denominator bound holds in explicit residue classes, with sharp square-root discrepancy in any translated window. [Proof](proofs/factorial-two-adic-cofactor-gates.md)
+
+- **A wider exclusion band for prime divisors of shifted factorials.** On at least a constant times `X^(3/4) log X` rows, no prime divides the fixed shifted factorial in an endpoint band extending the Wilson budget by order `n^(1/4) log n`. This does not exclude square divisors beyond the band. [Proof](proofs/factorial-endpoint-averaged-prime-aperture.md) · [Growing depths](proofs/factorial-high-depth-endpoint-packing.md)
 
 - **Factorial exclusions across growing denominators.** The same prime avoids every smooth shift in paired windows around a growing number of rational centers. Separately, prescribed sign vectors occur in arbitrary mesoscopic intervals at every eligible prime. Neither result controls all factors of a row. [Growing denominators](proofs/factorial-class-number-logarithmic-corridors.md) · [Generic patterns](proofs/factorial-generic-prescribed-signs.md)
 
