@@ -1,6 +1,6 @@
 # Power classes and distinct primes in short shifted-factorial windows
 
-All results here use actual shifted factorials. The primes in the matchings have valuation nonzero modulo a specified prime \(\ell\), not necessarily valuation one. They do not settle fixed-shift squarefreeness. This is a direct Taylor-truncation alternative to the abc and Ridout methods in the [actual valuation basis note](factorial-actual-valuation-bases.md); it makes different assertions and uses neither of those inputs.
+All results here use actual shifted factorials. The primes in the matchings have valuation nonzero modulo a specified prime \(\ell\), not necessarily valuation one. They do not settle fixed-shift squarefreeness. The [earlier short-block note](factorial-short-block-squareclass-independence.md) gives the squareclass truncation method, the paired-sign matching, and the matching via smooth factorial increments at the original square-root cutoff. Here the extensions are prime valuation moduli, the distance-based constant with bounded extra loss, and the uniform bounded moving-shift result for powers. The abc and Ridout methods in the [actual valuation basis note](factorial-actual-valuation-bases.md) give different results; neither input is used here.
 
 ## 1. Fixed shifts: a valuation rank bound
 
