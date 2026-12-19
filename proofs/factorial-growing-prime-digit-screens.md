@@ -94,4 +94,42 @@ For the divisibility conditions in (1), at each prime the local equations force 
 
 For (2), write \(H_p=((\mathbb Z/p^{h_p})^\times)^{M_p}\), the subgroup of order \(p-1\), and \(e_p=v_p(a)\). The value \(D/s\) is in \(H_p\) because \(N+s\equiv s\bmod p^{h_p}\) and every unit \(R\)-th power lies in \(H_p\). In a forward ray, \(D/s-q_p\equiv (a/s)k^R\). For each candidate \(d\in H_p\), \(w_p=v_p(d-q_p)\) is at most \(v_p(q_p^{p-1}-1)\), a fixed finite bound; this valuation is well-defined below \(h_p\) for large \(X\). Hence \(k\) is a unit (otherwise \(p^R\) divides the right side), \(e_p=w_p\), and \(U_p(N)/s\) lies in the one prescribed \(H_p\)-coset at precision \(h_p-w_p\). Its lift to precision \(h_p\) has at most \(p^{w_p}(p-1)\) elements. In a reverse ray with unit \(k\), use \(a/s=q_p+d\bmod p^{h_p}\) for some \(d\in H_p\); the identical control holds since \((-q_p)^{p-1}=q_p^{p-1}\). With nonunit \(k\) in the reverse ray one just has \(a/s\equiv q_p\bmod p^{h_p}\), giving \(e_p=0\) and at most \(p-1\) units. In all cases \(v_p(N)\equiv e_p\bmod M_p\) and the number of joint atoms is bounded in terms of \(\mathcal P\) and \(q_p\) alone, uniformly in all multiples \(R\). Equation (3) proves (1) for these classes too.
 
+## A single roughness screen for all growing depths
+
+One can make the pure-parameter count simultaneous over **unbounded** depths. Let \(R_{\min}(X)\to\infty\) and \(W_{\min}(X)\to\infty\) be arbitrary. On all but \(o(X)\) rows, simultaneously for every \(R\ge R_{\min}(X)\) and every \(W\ge W_{\min}(X)\), the number of allowable pure or Wang parameters in \(1\le w\le W\) is
+\[
+                        \ll_c W
+                      \bigl(\log\min(\log X,W)\bigr)^{-1+o(1)}.   \tag{4}
+\]
+In fact, with \(Y=(\log X)^{1/100}\), for all \(R\ge(\log X)^{2/5}\) at most three odd primes \(p\le Y\) are allowed to divide any such parameter on these rows. This gives the exponent \(-1\) with no \(o(1)\) loss in that range. At \(R>C_c Y\log X\) there is at most one such prime. No assertion is made that an allowable parameter produces an actual residual.
+
+For the proof, a prime \(p\le Y\) dividing \(w\) necessarily satisfies \(R\mid V_p=v_p(N)\). Indeed \(p^R\) divides the pure or Wang offset; the forward equation forces \(a,k\) units, and in the reverse direction a nonunit \(k\) would imply \(p^R\mid a\), impossible. We first use just this valuation condition for large \(R\).
+
+For distinct tested primes \(p_0,p_1,p_2,p_3\), if they all are allowed, then
+\[
+    R\mid D_i=(p_i-1)V_{p_i}-(p_0-1)V_{p_0}\quad(1\le i\le3).
+\]
+By Legendre's digit-sum formula, these are differences of the adjusted digit sums \(s_p(n)+(p-1)v_p(|c|)\), so \(|D_i|\le C_cY\log X\). For a modulus \(M\ge(\log X)^{2/5}\), expand the three congruences \(D_i\equiv0\bmod M\) by Fourier. The pure valuation estimate and the preceding CRT correlation proof give, at free frequencies \(u_1,u_2,u_3\), the uniform bound
+\[
+ O\!\left(\exp\left[-c\,\frac{\log X}{\log Y}
+            \sum_{i=1}^3\|(p_i-1)u_i/M\|^2\right]\right)
+\]
+for the normalized Fourier mean. For clarity, at the active base take its period to be the greatest power of \(p_*\) at most \(X^{1/32}\), and choose \(H\) as the integer part of the \(1/(1+\eta)\) power of that period; use the least adequate powers at the other bases. This removes the rounding factor at the active base in the correlation bound, while the other rounding factors are harmless in the CRT product. The active exponent can be chosen proportional to the largest squared phase distance divided by \(\log Y\); this dominates the displayed sum up to a fixed factor. A zero active phase uses the bound one. The same proof applies to any two distinct test primes and one free frequency. Constants here are absolute for the fixed two or four bases, uniformly in the primes up to \(Y\).
+
+Summing in each free frequency, since \((p_i-1)u_i/M\) covers a grid of denominator \(M/\gcd(p_i-1,M)\) with equal multiplicities, gives probability
+\[
+       O\!\left(\prod_{i=1}^3
+          \left[\frac{\gcd(p_i-1,M)}{M}
+                 +\sqrt{\frac{\log Y}{\log X}}\right]\right)
+                   =O((\log X)^{-117/100})
+\]
+for the three congruences. The fixed adjustments from \(|c|\) give only phases of absolute value one. Union over the at most \(Y^4\) prime choices and \(O_c(Y\log X)\) moduli between \((\log X)^{2/5}\) and \(C_cY\log X\) still gives \(o(1)\), since \(117/100>105/100\). For \(R>C_cY\log X\), any pair forces \(D_1=0\). Use the one-congruence estimate at one test modulus \(M=\lceil(\log X)^{2/5}\rceil\) and union over \(Y^2\) pairs; this again gives \(o(1)\), with no union over the unbounded \(R\). This proves the asserted limits of three and one allowed primes. Sieve away all the other primes up to \(\min(Y,W^{1/32})\) as previously; omitting at most three prime factors changes the Mertens product by a bounded factor.
+
+For the remaining range \(R_{\min}(X)\le R<(\log X)^{2/5}\), use the full valuation–and–unit tuples at all odd \(p\le Y\), with \(M_p=R\), \(h_p=1\). The quantitative digit bound gives TV error \(\exp(-(\log X)^{c_0})\) for some absolute \(c_0>0\), uniformly in these \(R\): the Fourier saving has exponent \(\gg\log X/(R^2Y)\ge(\log X)^{19/100}\), while the log of the group size is \(O(Y\log\log X)\). Thus the union of these errors is still \(o(1)\). Under the product law each allowed-prime indicator \(I_{p,R}\) has probability at most \(1/R\). At any cutoff \(Z\le Y\),
+\[
+ \log\mathbb E\exp\!\left((\log R)\sum_{p\le Z} I_{p,R}/p\right)
+       \le R^{-1/2}\log R\,(\log\log Z+O(1)),
+\]
+by \(R^{1/p}-1\le R^{1/2}(\log R)/p\). Take a tolerance \(\varepsilon_X\to0\) with \(\varepsilon_X\ge R_{\min}^{-1/4}\) and \(\varepsilon_X\log\log\min(Y,W_{\min}^{1/32})\to\infty\). The allowed harmonic mass exceeds \(\varepsilon_X j\) at a cutoff \(Z=\min(Y,\exp(\exp j))\) with probability at most \(R^{-\varepsilon_X j/2}\) for integers \(j\) starting at the logarithmic-logarithmic scale of \(\min(Y,W_{\min}^{1/32})\), up to rounding. Summing this geometric tail over those \(j\) and over \(R\ge R_{\min}\) is \(o(1)\); the starting exponent \(\varepsilon_X j/2\) tends to infinity and \(1/\varepsilon_X\le R_{\min}^{1/4}\). Intermediate cutoffs follow by monotonicity. Consequently the forbidden harmonic mass is \((1-o(1))\log\log Z\) at all sieve cutoffs \(Z=\min(Y,W^{1/32})\) in the required range, simultaneously in all these \(R\). This establishes (4) by the same square-weight sieve.
+
 All screens still concern the specified shapes or divisibilities of the residual. They impose no assertion on a generic isolated square owner.
