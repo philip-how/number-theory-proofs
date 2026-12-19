@@ -4,7 +4,7 @@ Proofs, LaTeX sources, and Lean formalizations collected in December 2026. The g
 
 ## Selected results
 
-- **Exact paired factorial exclusions at twentieths and twenty-fourths.** For the specified matched rational anchors, neither unit shift can give simultaneous prime divisors in the twentieth case; the twenty-fourth case has only the prime 11 as a first-power exception, and no paired square contact at two positive rows. Fixed offsets reduce to quadratic norm equations. [Exact phases](proofs/factorial-twentieth-and-twenty-fourth-orbit-phases.md) · [Smaller fields for general orbit bounds](proofs/factorial-orbit-valuation-stabilizers.md)
+- **Exact paired factorial exclusions at twentieths and twenty-fourths.** For the specified matched rational anchors, neither unit shift can give simultaneous prime divisors in the twentieth case; the twenty-fourth case has only the prime 11 as a first-power exception, and no paired square contact at two positive rows. Fixed offsets reduce to quadratic norm equations. [Exact phases](proofs/factorial-twentieth-and-twenty-fourth-orbit-phases.md) · [Smaller fields for general orbit bounds](proofs/factorial-orbit-valuation-stabilizers.md) · [43-anchor trace test](proofs/factorial-packet-trace-exclusions.md) · [Lean-checked arithmetic](formal/FactorialOrbitPhases/BUILDING.md)
 
 - **Explicit factorial rows with no nearby shared prime square.** A quadratic progression handles all forward lags in a growing range; a quartic progression handles both directions, including the exceptional opposite signs at lag four. Two short bands also exclude individual prime divisors on these rows. Isolated squares outside those bands remain open. [Explicit progressions](proofs/factorial-explicit-quadratic-shared-square-exclusions.md)
 
