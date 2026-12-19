@@ -98,3 +98,38 @@ Finally \(\zeta_F(2)=\zeta(2)L(2,\chi_5)=2\pi^4/(75\sqrt5)\), for example by the
      \ \ge\ 1-\log u+\frac{(u-2)^2}{2u(u-1)},\qquad 2\le u<3.
 \]
 At \(u=2.136\) this lower bound times \(C_K\sqrt5/4\) is greater than \(0.2002\).
+
+## Analytic enlargement using an existing box estimate
+
+There is an unconditional stronger range, uniform in the splitting type of \(p\). For any fixed odd prime \(\ell\) define \(u_\ell>1\) by \(\rho(u_\ell)=1/\ell\), and put \(d=\ell-1\). For every fixed \(1<\beta<4u_\ell/d\), (1) is impossible for all sufficiently large \(n\) if \(n<p\le n^\beta,\ \ell\mid k,\ \ell\nmid r\). In particular this enlarges the allowed \(\beta\)'s in the geometric arguments above:
+\[
+\begin{array}{c|rrrr}
+ \ell & 3&5&7&11\\ \hline
+ 4u_\ell/(\ell-1) &3.89546\ldots&2.25710\ldots&1.63285\ldots&1.07659\ldots .
+\end{array}
+\]
+The geometric arguments remain elementary frictions on the lattice count without the analytic box estimate; the argument here instead uses the multiplicative-energy bound of [Chu, Theorem 1.8](https://arxiv.org/abs/2501.12325).
+
+The local restriction (2) applies unchanged in \(K=\mathbb Q(\zeta_\ell)\). Write \(\Psi(\alpha)=\prod_{\mathfrak P\mid p}\chi_{\mathfrak P}(\alpha)\) for elements that are units at all these primes, and extend it by zero elsewhere. In the coordinates given by a fixed integral basis of \(\mathcal O_K\), the reduction at \(p\) is the full-rank linear map onto the CRT product of residue fields. Each residue character has exact order \(\ell\), and all its nonzero powers remain nonprincipal. For every fixed small \(\xi>0\), in boxes of equal side length \(H\asymp p^{1/4+\xi}\), each nonzero power of \(\Psi\) has sum \(o(H^d)\), uniformly in translation. We spell out the specialization of the amplification in [Chu, §3.3 and Remark 3.5](https://arxiv.org/pdf/2501.12325#page=21), rather than requiring that all component characters be induced from the same prime-field character.
+
+Write the CRT coordinate maps as \(\lambda_i\) with residue degrees \(d_i\), \(\sum_i d_i=d\), and the component characters as \(\psi_i\). Fix a sufficiently large integer \(r_0\) and set
+\[
+ T_0\asymp p^{d/(2r_0)},\qquad
+ K_0\asymp p^{1/4+\xi/2-d/(2r_0)}.
+\]
+Average translations \(x\mapsto x+t y\) over \(1\le t\le T_0\) and \(y\in[1,K_0]^d\). The relative boundary cost is \(O(T_0K_0/H)=o(1)\); removing \(y\) whose any component \(\lambda_i(y)\) is zero costs \(O(1/K_0)\). For the remaining \(y\), divide each \(\lambda_i(x)\) by \(\lambda_i(y)\), and let \(\nu(z)\) count pairs \((x,y)\) giving the resulting tuple \(z\). Then \(\sum_z\nu(z)\le O((HK_0)^d)\); Cauchy–Schwarz on the multiplicative energies and Chu's Theorem 1.8 give \(\sum_z \nu(z)^2\ll (HK_0)^d p^\epsilon\). The complete \(2r_0\)-th moment in \(z\) of \(\sum_{t\le T_0}\prod_i\psi_i(z_i+t)\) is
+\[
+ \ll T_0^{2r_0}p^{d/2}+T_0^{r_0}p^d.
+\]
+Indeed a tuple of the \(2r_0\) shifts having a singleton gives a nonpower polynomial in *every* residue field, so the Weil bound gives the product \(O(p^{d/2})\). Tuples without a singleton have at most \(r_0\) distinct shifts, and are bounded trivially. Hölder, followed by division by \(T_0K_0^d\), now gives the relative main term \(\ll (HK_0)^{-d/(2r_0)}p^{d/(4r_0)+\epsilon}\). This is \(o(1)\) when \(r_0\) is sufficiently large and the exponent slack small. The argument applies to each nonzero power. Elements with any zero residue component have density \(O(1/H)\) in a box. Therefore the fraction with \(\Psi=1\) tends to \(1/\ell\).
+
+For the factorial application take \(T=p^{d(1/4+\xi)}\). Choose a bounded fundamental region for the logarithmic embedding ratios under the full unit group, giving a bounded Minkowski-coordinate region dilated by \(T^{1/d}\) for norm at most \(T\). Its boundary has measure zero. Approximate it in integral-basis coordinates by cubes of any small fixed relative side length; the box estimate and then refinement of the cubes give fraction \(1/\ell+o(1)\) with \(\Psi=1\) in this region. No primitivity is used. There are a fixed number of torsion-unit representatives per ideal. In any ideal class the number of ideals of norm at most \(Y\) is \(C_K'Y+O_K(Y^{1-1/d})\), with the same main constant in every class: represent by elements in a fixed ideal in the inverse class, using the same unit region, and its covolume and the norm scaling cancel. This lets inclusion–exclusion count the smooth *principal* ideals. For any product of the large prime ideals, the quotient is in a specified ideal class and has the same main constant. Since there are only a bounded number of large primes in an ideal of norm \(\le T\), the same Mertens integral as above gives smooth fraction
+\[
+ \rho(\log T/\log n)+o(1),\qquad
+ \rho(u)=\sum_{j\ge0}\frac{(-1)^j}{j!}
+            \int_{\substack{v_1,\ldots,v_j\ge1\\ \sum v_i\le u}}
+                  \frac{dv_1\cdots dv_j}{v_1\cdots v_j}.
+\]
+The expression is the standard finite inclusion–exclusion form of the Dickman function (it obeys its delay equation). The sum of lattice errors is \(O_K(T/\log n+T^{1-1/d})\): for each positive \(j\), the number of prime-ideal tuples of product \(\le Y\le T\) is \(O_{K,j}(Y/\log n)\), by bounding the final prime and using the bounded reciprocal sum for the others, and one sums over dyadic products. Repeated primes have negligible reciprocal weight. If \(T<n\), all ideals counted are smooth.
+
+Every one of these smooth generators has \(\Psi=1\) by (2), regardless of its unit representative. But when \(\beta<4u_\ell/d\), choose \(\xi>0\) small enough that \(d(1/4+\xi)\beta<u_\ell\). The smooth fraction is then bounded strictly above \(1/\ell\), contradicting the box count. Throughout, the argument tests the particular local restrictions of (1); it places no condition on a cofactor that is not an exact multiple-of-\(\ell\) power.
