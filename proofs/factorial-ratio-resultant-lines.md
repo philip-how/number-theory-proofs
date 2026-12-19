@@ -44,3 +44,18 @@ O\!\left(\frac{k_a k_b\log(2+h+a+b)}{e\log X}\right).
 All parameters are at most \(2X\) when the physical triples exist. Summing this over \(a+b\le H\) and the four sign choices gives (1). To get (2), partition each selected window into blocks of span at most \(H\); a block of \(m\) occupied starts has \(m\le2+\binom m3\), and count its triples with (1). 
 
 The estimates constrain repeated ratio matches or shared owners. They do not control the first ratio hit or the occurrence of any single factorial square divisor.
+
+
+## An asymmetric square-depth reflection constraint
+
+For a fixed nonzero shift \(c\) and same-prime square hits on rows \(p-1-s\) and \(p-1-s-h\), set
+\[
+H_0(T)=\prod_{i=1}^h(T+i)-(-1)^h,\qquad G_s=c\,s!-(-1)^s.
+\]
+Wilson reflection gives \(p\mid G_s,G_{s+h}\), and the physical square ratio gives \(p^2\mid H_0(s-p)\), as in the [fixed-gap note](factorial-near-endpoint-fixed-gap-power-owners.md). Hence \(H_0(s)\equiv pH_0'(s)\bmod p^2\). At every prime outside the discriminant of \(H_0\), the derivative is a unit, so
+\[
+v_p\big(G_{s+h}-(-1)^hG_s\big)=v_p(H_0(s))=1.
+\]
+Thus at most one of these chosen reflected markers can also carry a square at \(p\), and their signed first lifted digits are different. This is a statement about the paired physical heights, not a claim that every reflected marker fails square depth.
+
+The exclusion can be made uniform for all gaps \(h\le H\), outside \(O(H^3\log(2H)/\log X)\) primes \(p\asymp X\). Each \(H_0\) is separable over \(\mathbb Q\): for \(h\ge3\) it is irreducible by the [fixed-gap factor argument](factorial-near-endpoint-fixed-gap-power-owners.md#irreducibility-in-the-needed-cases), and the linear and quadratic cases are immediate. The bound on its discriminant follows from the Sylvester determinant and coefficient norm \(O((2+h)^h)\), giving \(\log|\mathrm{disc}(H_0)|=O(h^2\log(2h))\). Summing the large prime divisors over the gaps proves the exceptional count. Consequently a cluster of any size in a complement window \(H=O(X^{1/4}\log X)\) has pairwise different signed lifted digits for all but \(o(X/\log X)\) primes, so at most one reflected square, even if every physical row in the cluster is a square hit. This complements the [stationary reflection analysis](factorial-average-residue-multiplicity-resultants.md#endpoint-charge-for-stationary-wilson-reflection).
