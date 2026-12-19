@@ -2,8 +2,7 @@
 
 *AI-assisted partial proof, 19 December 2026. This excludes a band of possible prime-power divisors. It does not exclude an isolated square divisor elsewhere.*
 
-A [logarithmic endpoint average](factorial-logarithmic-resultant-averaging.md) sharpens the numerical constants below, allowing the full-parity square-depth cutoff coefficient to approach (0.8552848517ldots) under the same baseline conventions.
-
+A [logarithmic endpoint average](factorial-logarithmic-resultant-averaging.md) sharpens the numerical constants below, allowing the full-parity square-depth cutoff coefficient to approach 0.8552848517… under the same baseline conventions.
 
 The [prime-power resultant argument](factorial-prime-power-resultant-aperture.md) becomes stronger when the two parities are counted jointly. This is useful for a fixed shift \(c\) with \(|c|\ge2\), or for the alternating shift \(c(-1)^n\) with \(c=-1\), which tests \(n!+1\) on odd rows and \(n!-1\) on even rows. The only remaining cases requiring a corrected baseline are identified below.
 
