@@ -15,7 +15,7 @@ This applies to the same-parity and [full-parity](factorial-full-parity-resultan
 
 Work in one normalized endpoint interval with a fixed physical box width \(W\). This suffices because the optimal physical-width argument uses a common \(W\) at each normalized \(t\), and finite partitions of the \(t\)-range let us hold that width constant on each partition piece. For one prime, sort the incidences in a block. A triple has gaps \(a,b\) in units of \(W\), and box weight \(w(a,b)=(1-a-b)_+\). Throughout count *all* triples for the arithmetic supply, including those that are not consecutive in the sorted list. The prime-power resultant budget holds on every symmetric weighted gap shape with density bounded by a common factor times \(a b\,da\,db\). In full-parity buckets the same even-even reflection proportion applies by lattice Riemann summation; the factor includes endpoint exposure and \(W^4\). All quantities below are in units of that factor, so the weighted arithmetic cap for a shape \(g\) is \(Q_g=\iint a b g(a,b)\,da\,db\). Rounding and block ends give vanishing errors, as in the main proof.
 
-Let \(L=\sum(2-z)_+/W\) in the same normalized averaged units, where \(z\) is the occupancy of the available prime-box. It counts one for a singleton box and twice for an empty box before division by \(W\). From \(z=2+(z-2)_+-(2-z)_+\), actual incidence equals the aperture contribution plus the weighted consecutive-triple contribution minus \(L\). For symmetric weights \(g\), write \(C_g,N_g\) for consecutive and nonconsecutive triple weights. Write \(D\) for the difference between the incidence upper bound using the full \(Q_w\) and the actual incidence. For any \(0\le f\le w\),
+Use sliding boxes with continuous start coordinate, padding incidences by zero outside their block. This leaves the same identities: a point is in boxes of total start length \(W\), and a consecutive triple of scaled span \(a+b\) in boxes of start length \(W(1-a-b)_+\). Let \(L\) be the integral of \((2-z)_+/W\) in the same normalized averaged units, where \(z\) is the occupancy of the available prime-box. It counts one for a singleton box and twice for an empty box before division by \(W\). From \(z=2+(z-2)_+-(2-z)_+\), actual incidence equals the aperture contribution plus the weighted consecutive-triple contribution minus \(L\). For symmetric weights \(g\), write \(C_g,N_g\) for consecutive and nonconsecutive triple weights. Write \(D\) for the difference between the incidence upper bound using the full \(Q_w\) and the actual incidence. For any \(0\le f\le w\),
 \[
  D=Q_w-C_w+L\ \ge\ Q_f-C_f+(N_w-N_f)+L-o(1).
  \tag{1}
@@ -37,7 +37,7 @@ Also put \(g_+=(u-1)_+\). The total \(g_+\) over these triples is at most \(2L+o
 \[
  (b+\min(c,1)-1)_+ +(c-1)_+ = b+c-1 .
 \]
-A middle point can receive the singleton charge in at most two orientations, and an empty gap likewise in at most two. Lattice roundoff loses at most \(O(1/W)\) per triple; the weighted arithmetic bounds give an \(O(1)\) total normalized count on these fixed gap ranges, or the corresponding bound for long gaps by the number of box incidences. Thus its total loss is negligible.
+A middle point can receive the singleton charge in at most two orientations, and an empty gap likewise in at most two. The continuous start coordinate makes the stated window lengths exact.
 
 For \(\eta(a)>0\), the pointwise inequality
 \[
