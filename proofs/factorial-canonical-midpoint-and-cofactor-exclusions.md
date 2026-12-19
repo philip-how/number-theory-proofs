@@ -83,3 +83,24 @@ For a relative spacing variant allow \(U\) to be nonintegral, but suppose \(|r|\
                          \left(2\lfloor\log R/\log q\rfloor+1\right)
 \]
 primitive such pairs occur. This is a constraint on restricted competing residuals, not a general square-root or cofactor count.
+
+
+## An exact midpoint test for trial prime squares
+
+The earlier [convergent warning](factorial-pell-squarepart-reduction.md#why-a-nearby-convergent-cannot-distinguish-an-exact-hit) explains why mere convergent membership can persist for nonzero remainders. The midpoint, with a support condition that every actual square quotient already has, gives a sharper distinction.
+
+Fix \(p>n\), and compute the trial quotient and remainder
+\[
+ q=\left\lfloor\frac{N+s}{p^2}\right\rfloor,\qquad
+ R=N+s-p^2q.
+\]
+Assume \(q>0\), every prime factor of \(q\) is greater than \(n\), and \(q=D_0 t^2\) with \(D_0>1\) squarefree. Put \(z=p t\), \(\Delta_0=aD_0\). For an even continued-fraction period of \(\sqrt{\Delta_0}\), use the rational candidate
+\[
+                    \frac{D_0 z}{b}\quad(D_0<a),\qquad
+                    \frac{a b}{z}\quad(a<D_0).
+\]
+These fractions are reduced by disjoint prime support. If the period is odd or this candidate is not its half-period convergent, there is no hit. If it is the half-period convergent, then \(R=0\) or \(R=2\); the second option is possible only for \(s=+1\), and corresponds exactly to a square hit for the other sign. More precisely **the hit for the selected sign is equivalent to midpoint membership with norm sign \(s\operatorname{sgn}(a-D_0)\)**. This covers every nonprincipal hit under the given fixed-shift hypotheses, since an actual quotient is automatically rough.
+
+For the proof, necessity follows from (1). For sufficiency, the half-period complete denominator divides \(2\Delta_0\), by the [classical central-norm identity](https://doi.org/10.4153/CMB-2011-118-9). In the first branch the candidate norm is \(D_0(s-R)\), so \(|s-R|\mid2a\). But \(s-R=D_0 z^2-N\) is coprime to \(a\), because all primes of \(z,D_0\) exceed \(n\) and \(a\mid N\). In the second branch the norm is \(a(R-s)\), so \(|R-s|\mid2D_0\); now \(R-s=N-D_0 z^2\) is coprime to \(D_0\). In both cases \(R-s\) is odd since \(N\) is even and \(p^2 q\) odd. Therefore \(|R-s|=1\), and the indicated sign selects \(R=0\). In particular it is the *midpoint*, not an unqualified convergent, that eliminates every other remainder in this rough support class.
+
+This is an exact arithmetic test, not a complexity claim or a bound on the number of actual hits.
