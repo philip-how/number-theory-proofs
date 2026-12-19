@@ -4,7 +4,7 @@
 
 Let \(c\ne0\) be fixed and let \(G_c(K)\) be the set of \(n\) for which \(n!+c\) has a prime of odd valuation larger than \(n+K\sqrt n\log n\). Then:
 - For \(K=0.806\), almost every starting point \(X\) has a positive fixed proportion of \(G_c(K)\) in \([X,X+\lfloor2.76\sqrt X\rfloor]\).
-- The lower natural density of \(G_c(K)\) is positive for \(K=0.818\). This stronger averaged constant uses the joint Dickman law for consecutive integers.
+- The lower natural density of \(G_c(K)\) is positive for \(K=0.820\). This stronger averaged constant uses the joint Dickman law for consecutive integers.
 - If either sign \(n!\pm c\) is allowed separately at each row, the same conclusion holds for \(K=2.059\), without the joint Dickman law.
 
 Here density refers to the factorial index \(n\), not to primes. These results reach the larger \(\sqrt n\log n\) scale on a positive proportion, while the [earlier bound](factorial-odd-prime-distance-smooth-packing.md) preserves a stronger density-one assertion on a smaller scale.
@@ -63,3 +63,23 @@ Use the threshold \(Z=X+H+K\sqrt{(1+\zeta)Y+H}\log((1+\zeta)Y+H)\). By double co
 ## Opposite signs
 
 For the paired conclusion use the single product label \((n!)^2-c^2\) at every row. The [paired-power support exclusion](factorial-paired-power-classes-wider-windows.md) gives kernel relative distance \(2/h^2-o(1)\) on the full \(H\)-row window, without any factorial auxiliary. The same cutoff removes at most \(K/h+o(1)\) in rank per row on almost all starts. A prime above the cutoff cannot divide both \(n!+c\) and \(n!-c\), since it is larger than \(2|c|\). Thus an odd valuation in the product is an odd valuation in one sign. At \(h=2.15\), \(h(1-f(2/h^2))>2.0597\), proving the stated paired cutoff.
+
+
+### Two widths with the same prime budget
+
+The averaged cutoff can be raised to \(0.820\) without changing any analytic input. At each start in the same proportional bin, take the two nested widths \(h_0\sqrt Y\) and \(h\sqrt Y\), with \(h_0=2.76\) and \(h=2.906\). Use the larger window's threshold \(Z\) for both. Both give lower bounds for the number of good rows **in the larger window**, and both pay the same prime budget; their maximum therefore pays it only once.
+
+The short-window edge bound, before prime subtraction and divided by \(\sqrt Y\), is
+\[
+ A_0=h_0 e_{h_0}=0.80691435\ldots .
+\]
+The longer-window incident-vertex bound, on the same scale, is
+\[
+ A(j)=h\left(\rho-(2\rho-j)f\!\left(\frac2{h^2(2\rho-j)}\right)\right).
+\]
+It is concave, \(A(0.055)>0.80788>A_0\), and \(A(\rho)=h\rho\). Thus the affine line through \((0.055,A_0)\) and \((\rho,h\rho)\) is below \(\max(A_0,A(j))\). The averaged lower bound before the prime subtraction is
+\[
+ A_0+(h\rho-A_0)\frac{\rho^2-0.055}{\rho-0.055}
+          =0.82009923\ldots .
+\]
+Paying \(K\sqrt{1+\zeta}+o(1)\) on this scale and passing to arbitrarily small proportional bins therefore gives lower natural density at least \((0.820099-K)/2.906\) for \(K<0.820099\). This refinement still uses only the long-interval joint Dickman law.
