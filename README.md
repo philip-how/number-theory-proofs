@@ -4,7 +4,7 @@ Proofs, LaTeX sources, and Lean formalizations collected in December 2026. The g
 
 ## Selected results
 
-- **Odd-valuation primes beyond the factorial endpoint.** Almost every row has an odd-valuation prime beyond `n + o(sqrt(n log n))`, in the precise sense of the proof. Very small prime-square cofactors also leave an exact-once prime on almost every row. Neither theorem controls arbitrary isolated squares. [Prime distance](proofs/factorial-odd-prime-distance-smooth-packing.md) · [Exact-once cofactors](proofs/factorial-small-cofactor-exact-once.md)
+- **Odd-valuation primes beyond the factorial endpoint.** For each `g(n) = o(sqrt(n log n))`, almost every row has an odd-valuation prime above `n + g(n)`. Very small prime-square cofactors also leave an exact-once prime on almost every row. Neither theorem controls arbitrary isolated squares. [Prime distance](proofs/factorial-odd-prime-distance-smooth-packing.md) · [Exact-once cofactors](proofs/factorial-small-cofactor-exact-once.md)
 
 - **Repeated factorial prime-power owners obey a stronger endpoint bound.** Formal division sharpens overlap counts at intermediate depths. At square depth, one prime cannot hit two rows three apart when the prime exceeds a constant times the complement to the power 5/3; this does not rule out an isolated hit. [Aperture](proofs/factorial-endpoint-formal-division.md) · [Fixed gaps](proofs/factorial-near-endpoint-fixed-gap-power-owners.md) · [Gap-four rational bands](proofs/factorial-gap-four-rational-band-fourth-lattice.md) · [Ratio resultants](proofs/factorial-ratio-resultant-lines.md) · [Endpoint-cover constraints](proofs/factorial-endpoint-cover-backlog-rigidity.md)
 
