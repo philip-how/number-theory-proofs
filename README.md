@@ -172,6 +172,10 @@ The recurring-square, factorial residue-walk, smooth-kernel, Fermat-cover and Ku
 
 Both fixed-shift squarefreeness questions remain open. The notes below constrain possible witnesses, not whole values.
 
+- **Endpoint feedback for factorial prime powers.** A reflected row’s own witness consumes marker mass. Together with parity rounding this yields a sharper endpoint cutoff and a quadratic-scale tradeoff. [Proof](proofs/factorial-endpoint-self-reflection-budget.md)
+- **Oriented factorial cofactor lattices.** Exact norms and class comparisons restrict packets of genuine squared-prime owners; a dominant cofactor prime can force the canonical rational norm denominator. [Proof](proofs/factorial-oriented-cofactor-lattices.md)
+- **Isolation from a growing factorial seed.** A true prime-power hit near a rational center excludes other same-prime hits for polynomial-size shifts in the stated windows, without requiring squarefree shifts. [Proof](proofs/factorial-growing-rational-seed-isolation.md)
+
 - **Pointwise Gaussian shells for factorials.** Prime shells exclude first-power contacts at the midpoint and quarters. Signed reflection also isolates a genuine exceptional midpoint square or higher-power hit across a growing shift menu. [Proof](proofs/factorial-pointwise-gaussian-and-midpoint-shells.md)
 - **Joint factorial cofactor phases.** Arbitrary actual squared-prime cofactors have joint uniform phase laws over squarefree smooth divisors in thin real bands. This does not bound the number of actual witnesses. [Proof](proofs/factorial-cofactor-joint-smooth-phases.md)
 
