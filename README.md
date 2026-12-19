@@ -4,7 +4,7 @@ Proofs, LaTeX sources, and Lean formalizations collected in December 2026. The g
 
 ## Selected results
 
-- **Repeated factorial prime-power owners obey a stronger endpoint bound.** Formal division sharpens overlap counts at intermediate depths. At square depth, one prime cannot hit two rows three apart near the quadratic complement scale; this does not rule out an isolated hit. [Aperture](proofs/factorial-endpoint-formal-division.md) · [Fixed gaps](proofs/factorial-near-endpoint-fixed-gap-power-owners.md) · [Endpoint-cover constraints](proofs/factorial-endpoint-cover-backlog-rigidity.md)
+- **Repeated factorial prime-power owners obey a stronger endpoint bound.** Formal division sharpens overlap counts at intermediate depths. At square depth, one prime cannot hit two rows three apart when the prime exceeds a constant times the complement to the power 5/3; this does not rule out an isolated hit. [Aperture](proofs/factorial-endpoint-formal-division.md) · [Fixed gaps](proofs/factorial-near-endpoint-fixed-gap-power-owners.md) · [Endpoint-cover constraints](proofs/factorial-endpoint-cover-backlog-rigidity.md)
 
 - **Few small squarefree kernels in near-square factorial residuals.** Sieve and character estimates give a signed-kernel lower bound at factorial-scale residual heights, and a separate inventory describes the boundary when the multiplier may vary. [Kernel bound](proofs/factorial-near-square-residual-kernels.md) · [Inventory](proofs/factorial-residual-kernel-inventory.md)
 
