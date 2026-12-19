@@ -49,4 +49,4 @@ Finally, throughout the prime band one has \(p<n_i\) for large \(X\). If \(p\nmi
 
 The polynomial bound on the shifts can be replaced by \(\log(2+|c_i|)\le X^\gamma\) for fixed \(\gamma<\epsilon\): choose \(a>\gamma\), and then the total \(\log p/p\) weight of all primes in the band dividing some shift is at most \(O_r(X^{\gamma-a})=o(1)\).
 
-The prime-modulus statement also gives independence modulo every fixed composite power \(d\ge2\). For an exponent vector nonzero modulo \(d\), choose a prime ℓ dividing \(d\) at which some exponent has valuation below \(v_\ell\(d\)\); divide all exponents by their common minimum power of ℓ and apply the prime case. A nonzero resulting valuation modulo ℓ detects a nonzero original valuation modulo \(d\).
+The prime-modulus statement also gives independence modulo every fixed composite power \(d\ge2\). For an exponent vector nonzero modulo \(d\), choose a prime \(\ell\mid d\) at which some exponent has valuation below \(v_\ell(d)\). Divide all exponents by their common minimum power of \(\ell\) and apply the prime case. A nonzero resulting valuation modulo \(\ell\) detects a nonzero original valuation modulo \(d\).
