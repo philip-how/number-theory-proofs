@@ -2,6 +2,8 @@
 
 *AI-assisted partial proof, 19 December 2026. The bound is local in the size of the prime. In particular it does not prove that a fixed shifted factorial is squarefree infinitely often.*
 
+- A [logarithmic endpoint average](factorial-logarithmic-resultant-averaging.md) improves the leading cutoff constants in this note by using the endpoint exposure more efficiently.
+
 Fix a nonzero integer \(c\). Use odd rows for \(c=1\), even rows for \(c=-1\), and either fixed parity otherwise. Set
 \[
  F(S)=\frac14 S^2(\log S-\tfrac32),\qquad
