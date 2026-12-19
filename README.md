@@ -4,6 +4,8 @@ Proofs, LaTeX sources, and Lean formalizations collected in December 2026. The g
 
 ## Selected results
 
+- **Unconditional large squarefree parts of shifted factorials.** For each fixed nonzero shift, the product of odd-valuation primes exceeds `exp((1/6+o(1))(log n)^2/log log n)` on density-one rows. Growing blocks also have private odd-valuation primes. Neither claim excludes a separate square divisor. [Proof](proofs/shifted-factorial-large-parity-kernels.md)
+
 - **Smooth-core exclusions for actual factorial square divisors.** At endpoint and midpoint offsets, smooth classes can be ruled out almost to linear size on density-one rows. The bounds allow power or general cofactors, but do not cover unrestricted offsets. [Proof](proofs/sparse-shifted-factorial-displacements.md)
 - **Arbitrary late factorial square-divisor patterns.** A varying squarefree shift can realize any labelled short late block after a clean window, even in increasingly fine residue neighborhoods of a fixed shift. Each marked bad row has a distinct prime of exact square depth. [Proof](proofs/factorial-windows-arbitrary-late-patterns.md) · [Unconditional neighborhood count](proofs/squarefree-factorial-windows-prime-neighborhoods.md)
 
