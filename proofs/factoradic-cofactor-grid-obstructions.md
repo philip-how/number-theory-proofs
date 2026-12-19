@@ -136,4 +136,35 @@ For $K<3$ choose $L=3$ and a smaller exponent $0<\alpha<\min(1/2,1-K/3)$, and us
 
 A stronger three-term variant is available for small leading digits. Fix $0\le\nu<1$ and suppose $K<3-\nu$. Consider only words with first digit at most $n^\nu$. Put $L=2,d=0$, and choose $0<\alpha<\min(1/2,(3-\nu-K)/2)$. In the first derivative bound in (3) use $n^\nu$ in place of $n$ for the column $u=1$ (constant in $v$), and use the usual bound $n$ for $u\ge2$. The total first term in (2) is $O(n^{\nu-1}(s/n)^2)$, which is $o(n^{-K})$ uniformly for $s\le n^\alpha$. The unchanged tail is $o(n^{-K})$ with $U>K$. Remove at most $O(S^2)=o(n)$ endpoints as before. Hence a single specified small-leading word occurs at at most $O((n/S)r_3(S))$ of the retained positions. If such small-leading words occupy a fixed positive fraction of the top endpoints, there must be $\exp(c(\log n)^{c'})$ different words among them for some positive constants, by [Kelley and Meka's three-term progression bound](https://arxiv.org/abs/2302.05537). No positive density of small-leading words is assumed by the per-word bound or asserted by the arithmetic argument.
 
+## A limitation: these top digits do not determine the square hits
+
+For all trial moduli $M=p^r$ at a polynomial scale, the grid and recurrence restrictions above also apply to the trial cofactor $\lfloor n!/M\rfloor$, even if $p^r\nmid n!+c$ for the fixed shift. In the proofs replace $c$ by the actual negative remainder $c_M=M\lfloor n!/M\rfloor-n!$. We have $0<|c_M|<M$ and $p\nmid c_M$, and the factorially small error term is still harmless at the top endpoints. This is a limitation of the digit method, not evidence of a new square owner. Floor and ceiling have identical digits at all indices $k$ with $k!\ge M$: changing those digits by adding one would force the ceiling to be a multiple of $k!$, which would make $M\lceil n!/M\rceil-n!$ a positive multiple of $k!$ smaller than $M$.
+
+There is a simultaneous version for nearby comparison integers. They need not be factorials or smooth. Fix $0<\eta,\kappa,\theta<1$ with
+$
+ \eta+(1-\eta)\kappa<\theta.
+$
+Put $J=\lfloor\eta n\rfloor$, $k=\lceil\theta n\rceil$ and
+$
+ D=\operatorname{lcm}\!\left(J!,\ \prod_{\ell\le n^\kappa,\ \ell\ {\rm prime}}
+              \ell^{v_\ell(n!)+b_\ell}\right),
+ \qquad 1\le b_\ell\le B
+$
+for a fixed $B\ge1$. Let $p_i>n$ be distinct tested primes, and prescribe arbitrary residues of a comparison integer $N$ modulo $p_i^{e_i}$, for positive integers $e_i$. Write $W=\prod_i p_i^{e_i}$. If
+$ \log W\le(\theta-\eta-(1-\eta)\kappa-\delta)n\log n
+$
+for a fixed $\delta>0$, then all the prescribed residues can be realized simultaneously while preserving:
+1. $N\equiv n!\pmod {J!}$, and for all primes $\ell\le n^\kappa$ the exact valuation of $n!$ and its normalized unit modulo $\ell^{b_\ell}$;
+2. the entire factoradic block at indices at least $k$ of every trial quotient $\lfloor(N+c_i)/p_i^{a_i}\rfloor$, equal to that of $\lfloor(n!+c_i)/p_i^{a_i}\rfloor$, for $1\le a_i\le e_i$ and arbitrary fixed bounded shifts $c_i$.
+
+Indeed
+$
+ \log D=\log(J!)+\sum_{\ell\le n^\kappa}
+        (v_\ell(n!)-v_\ell(J!)+b_\ell)\log\ell
+   =\bigl(\eta+(1-\eta)\kappa+o(1)\bigr)n\log n
+$
+by Legendre's formula and the elementary logarithmic prime sum. The error from its floor functions is $O(\pi(n^\kappa)\log n)=o(n\log n)$. The Chinese remainder theorem gives $N=n!+tD$ for $0\le t<W$ in the desired residue classes. Then $0\le N-n!<DW=o(k!)$, which also gives exponentially small relative error compared with $n!$. For each $m_i=p_i^{a_i}$ the quotient's block at indices at least $k$ is determined by $\lfloor(N+c_i)/(m_i k!)\rfloor$. The distance of $n!$ to any boundary multiple of $m_i k!$ is at least $k!$, since $k!\mid n!$ and $p_i\nmid n!/k!$. Consequently neither the bounded shift nor the perturbation changes this floor. This proves both preservation assertions.
+
+For example one may prescribe exact valuation $r$ at some $p_i$ and no $r$th-power divisibility at the others by using $e_i=r+1$ and appropriate residues of $N+c_i$; if $n!+c_i\equiv0\bmod p_i$, one can keep this first digit while toggling square divisibility. For polynomially sized $p_i$ and bounded $e_i$, the budget allows a sufficiently small positive constant times $n$ independently prescribed primes if that many are available. These comparison integers show that the top-digit data and deep local agreement up to a power of $n$ do not, by themselves, determine the selected square hits. They do not provide opposite outcomes among true factorials. This complements the [previous near-factorial comparison construction](factorial-close-squarefreeness-comparators.md), which preserves long recurrence blocks but does not impose these quotient digit blocks.
+
 Finite checks: the rescaling identity and digit-tail bound agreed with exact integer arithmetic in 18,363 test configurations on actual square witnesses. Separately, 1,920 quasipolynomial and 576 general-recurrence formal coefficient tests passed. These checks do not replace the proofs.
