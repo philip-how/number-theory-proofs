@@ -167,3 +167,15 @@ assert counts==[144,180,90,180] and cycles==144
 The four-coset check also works for any intermediate subgroup containing the simple \(\operatorname{PSL}_2(9)\), by restricting to its actual quotient fibers.
 
 Combining the induction, the rational invariant counts, the primitive field bounds, and affine degree-eight finiteness leaves only \(O_\eta(X^\eta)\) owner prime labels in the primitive geometric case. Each label gives \(O((\log X)^2)\) factorial pairs by the [uniform polynomial-factorial count](factorial-polynomial-uniform-count-and-multiplicities.md) applied to \(p^2f(Y)-c=n!\). This proves the asserted row bound in every degree.
+
+## 6. Squarefree composite owners
+
+The same row bound holds for
+\[
+ n!+c=M^2 f(Y),\qquad 1<M\le X^A,\qquad M\text{ squarefree with every prime factor greater than }n .
+\]
+In particular a product of several distinct actual square-owner primes can be removed before testing the fixed cofactor shape. The odd-degree argument extends as well.
+
+In place of \(t=C/p^2\) put \(t=C/M^2\). At every \(q\mid M\) the corresponding root valuation and inertia arguments are unchanged because \(v_q(M)=1\); the unit from the other factors can be absorbed in the unramified local normalization. Every supporting prime ramifies in an exceptional normal field for \(d>2\). As the field discriminant is polynomially bounded and all such primes exceed \(X\), there are only boundedly many squarefree products \(M\) available per exceptional field. Rational subset and pair invariants are integral at **each** supporting prime by the same bounds. In the prime-degree affine arithmetic case apply the local cancellation at each supporting prime as well. Rational invariant values are bounded archimedeanly, and \(M\mapsto C/M^2\) is injective on positive integers, so the nonconstant-branch argument is unchanged. The Dickson norm counts use \(M\) in place of \(p\).
+
+For degree eight the same affine-structure curve is pulled back by \(v=C/M^2\) and its integral parameter is now \(M\); the Siegel argument is identical. In the composition induction \(M\) is coprime to the fixed clearing denominator for large \(n\), and the quadratic base still counts rows by moving squares, without counting all products at a row. Finally, for each label use the polynomial-factorial bound on \(M^2 f(Y)-c=n!\). This proves the stated row bound, not a claim of squarefree infinitude for any fixed shift.
