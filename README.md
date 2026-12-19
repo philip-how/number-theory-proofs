@@ -4,6 +4,9 @@ Proofs, LaTeX sources, and Lean formalizations collected in December 2026. The g
 
 ## Selected results
 
+- **Smooth-core exclusions for actual factorial square divisors.** At endpoint and midpoint offsets, smooth classes can be ruled out almost to linear size on density-one rows. The bounds allow power or general cofactors, but do not cover unrestricted offsets. [Proof](proofs/sparse-shifted-factorial-displacements.md)
+- **Arbitrary late factorial square-divisor patterns.** A varying squarefree shift can realize any labelled short late block after a clean window, even in increasingly fine residue neighborhoods of a fixed shift. Each marked bad row has a distinct prime of exact square depth. [Proof](proofs/factorial-windows-arbitrary-late-patterns.md) · [Unconditional neighborhood count](proofs/squarefree-factorial-windows-prime-neighborhoods.md)
+
 - **Unconditional squarefree factorial windows at prime shifts.** An exact growing-window count now avoids GRH for sparse local exclusions, including both factorial signs under the sharp local conditions. A single shift can also have a prescribed growing number of later square failures after a clean prefix. [Proof](proofs/unconditional-factorial-windows-at-prime-shifts.md)
 - **Large valuation-one primes in shifted factorials.** An unconditional radical-mass estimate, combined with classical abc, gives a prime above `n^(3/2−ε)` occurring exactly once on density-one rows, uniformly over polynomially bounded shifts. Other primes may still occur twice. [Proof](proofs/shifted-factorial-large-exact-once-factors.md)
 
