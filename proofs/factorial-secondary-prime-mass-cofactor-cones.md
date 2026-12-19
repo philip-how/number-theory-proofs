@@ -96,3 +96,35 @@ For fixed nonzero integers \(A,B\) with \(D=\operatorname{sf}(AB)\ne1\) (using t
                      v_q(n!)\log q+o(n)\right).
 \]
 This also applies with \(u\) replaced by any integer power of \(u\). No cofactor factorization or owner assumption is needed. Away from \(2AB\), all inert primes are absent. At the finitely many primes dividing \(2AB\) that are inert or ramified in \(\mathbb Q(\sqrt D)\), the valuation of \(Au^2-B\) is uniformly bounded: if its valuation exceeds \(v_q(B)\), the valuations of \(Au^2\) and \(B\) agree, and arbitrarily larger cancellation would force \(B/A\) to be a square in \(\mathbb Q_q\). This is impossible because the local quadratic algebra there is a field. Equivalently, after removing the common valuation, non-squareness of the unit is detected modulo \(q\) for odd \(q\) or modulo \(8\) for \(q=2\). The excluded split primes \(q\mid u,\ q\nmid B\) produce the additional sum. Subtract these absent masses, using (5), from \(\log n!\). In the particular case \(A=D,\ B=1\) the bounds on exceptional local valuations are uniform in \(D\), so the moving-discriminant version applies to this gcd as well.
+
+## 4. Many larger discriminants, and other fixed shifts
+
+One can obtain a factorial-power saving in the gcd theorem for a large family of moving discriminants, rather than only the earlier \(n\log\log n\) gain. Fix \(0<\mu<\delta<1/2\), let \(Q=\exp(n^\mu)\), and set \(T=n^{10}\). By the real-character density estimate of Heath–Brown, in the form quoted as [(2.2) in Lamzouri](https://arxiv.org/pdf/1410.1603#page=8), there are at most \(Q^\kappa\) signed fundamental discriminants \(|\Delta|\le Q\) whose \(L\)-function has a zero in \(\Re s>1-\delta,\ |\Im s|\le T\), for some fixed \(\kappa<1\). Indeed the conductor exponent from that estimate is \(3\delta/(1+\delta)<1\), and the height contributes only a power of \(n\). For the remaining characters (4) holds uniformly. Here is the tail estimate needed to check that uniformity.
+
+For \(n/\log n\le x\le x_0=\exp(n^{2\mu})\), the truncated explicit formula gives, uniformly at a harmless half-integer replacement of \(x\),
+\[
+ \frac1x\left|\sum_{q\le x}\chi_D(q)\log q\right|
+ \ll_\delta x^{-\delta}\big(n^\mu\log n+(\log n)^2\big)
+          + n^{4\mu-10} + x^{-1/2}(\log x)^2 .
+\]
+Indeed the good zero condition and reflection for the real character bound their real parts between \(\delta\) and \(1-\delta\) up to height \(T\); the logarithmic local zero count bounds the sum of reciprocal zero magnitudes by \(O_\delta(\log(QT)\log(T+2))\). Truncation costs \(O(x\log^2(Qx)/T)\) and proper prime powers give the last term. These errors, integrated against \(dx/x\) from \(n/\log n\) to \(x_0\), are \(o(1)\) because \(\mu<\delta\). For \(x\ge x_0\), \(\log Q\le\sqrt{\log x}\), so the usual zero-free region and height \(\exp(\sqrt{\log x})\) give an integrable relative error \(\exp(-c\sqrt{\log x})(\log x)^{O(1)}\); the potential exceptional real zero was excluded. The floor-bin argument on \(q\ge n/\log n\) also uses this uniform estimate with only logarithmic losses. Finally the ramified floor errors are \(O(\omega(\Delta)\log n)\), and the ramified primes above \(n\) contribute \(O(\log Q)\) to the scaled main term. Both are \(o(n)\). This proves (4) for the good discriminants in this range.
+
+Apply Lamzouri's positive tail again, now at level \(\theta\log\log Q=\theta\mu\log n\), with fixed \(0<\theta<1\). It leaves \(Q^{1-o(1)}\) discriminants after the removal of the \(Q^\kappa\) bad characters. On this family
+\[
+         \lambda_D\ge(\theta\mu/2+o(1))\log n,\qquad
+         \gcd(n!,|D u^2-1|)\le (n!)^{1/2-\theta\mu/2+o(1)}
+ \tag{6}
+\]
+uniformly in \(u\). Thus for square depth the exponent \(\theta\mu/2\) in the relative size constraint for \(r/d\), expressed as a power of \(n!\), can be taken arbitrarily close to \(1/4\) by varying the fixed parameters strictly within their ranges. This is a statement on the specified family, not a uniform bound over all discriminants or each sign separately.
+
+The moving cofactor test also applies to **every fixed nonzero shift \(c\)**, with a literal multiplier. Choose \(\operatorname{sgn}D=-\operatorname{sgn}c\) and replace (1) by
+\[
+ n!=\big((rp)^k-1\big)\,|c|\,\big|D(dp)^k-1\big|.
+\]
+Then \(n!+c=p^k\bigl(|cD|r^k d^k p^k +c r^k-|cD|d^k\bigr)\). The quadratic value still divides \(n!\), so the gcd bound applied to it gives
+\[
+ \frac k2\log(r/d)\ \ge\
+ n\lambda_D+\sum_{\substack{q\mid d\\\chi_D(q)=1}}v_q(n!)\log q
+                  +\tfrac12\log(|D|/|c|)+o(n).
+\]
+For the constant-coefficient consequences take \(D=5\) for any negative \(c\), and \(D=-1\) for any positive \(c\). An arbitrarily moving multiplier with \(\log|c|=o(n)\) also preserves their fixed exponential imbalance lower bounds. The larger-discriminant family in (6) is combined over both signs, as before.
