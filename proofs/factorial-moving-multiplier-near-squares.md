@@ -61,3 +61,20 @@ Here \(\log A\le h\log m\), so \(|\Delta|\le\exp((2-\eta)L_X)\) uniformly on the
 For square owners (or if at least one of \(r,k\) is even), the zero-product case is also confined to the same type of exceptional set. The ratio difference \(J=0\) is impossible for these actual primes at unequal rows. If \(e=0\), the common cofactor \(q=q'\) divides \(c'-Ac\). This determinant cannot vanish because then \(J q=0\). At the row with even depth, multiplication by \(q\) gives a square equal to \(q\) times that factorial plus \(q\) times its shift. This is again (1), with nonzero residual. It is uniform in the row at which the even depth occurs. For the growing-lag statement, translating an exceptional earlier index to any admissible later index loses at most \(O(\log X/\log\log X)\) in the bound, still a density-zero set.
 
 More generally allow moving nonzero shifts with \(\log(2+|c|+|c'|)\le\beta L_m\), \(\log A\le\alpha L_m\), and \(0<|eJ|\le\exp(\tau L_m)\), for fixed nonnegative \(\alpha,\beta,\tau\) with \(\alpha+\beta<1\), \(\tau<1\). The residual then has logarithm at most \((2\max(\alpha+\beta,\tau)+o(1))L_m\); there is no union over shift values in the counting theorem. And in the even-depth equal-cofactor case the residual has logarithm at most \((\alpha+2\beta+o(1))L_m<2L_m\). These entire parameter ranges therefore remain exceptional on a density-zero set of rows.
+
+
+At fixed \(h,c,c'\) and polynomial \(|eJ|\), this also bounds the **total number of owner pairs**, not just later rows, by \(O_{h,K,c,c',\epsilon}(X^\epsilon)\) for any \(\epsilon>0\). For the nonzero-product case the proof supplies \(O((\log X)^2)\) triples \((m,D,x)\); for each, \(\mu=(x^2-D)/m!\) is known. Since \(\mu\Delta(t)=4tD\) and \(\Delta(t)=t^2+2(Ac+c')t+(Ac-c')^2\), there are at most two \(t\)'s. For each \(t\) the integer factor pairs \(eJ=-t\) number \(X^{o(1)}\) by the divisor bound. Once \(e,J\) are known, the pre-completion equation
+\[
+ Ae(P^r)^2+(eJ+Ac-c')P^r+cJ=-J\,n!
+\]
+has at most two candidates for \(P^r\), and \(R^k=A P^r+J\) then fixes the other prime power. An integer prime power uniquely specifies the prime and depth. For \(e=0\) with at least one even depth, \(q\mid c'-Ac\) gives only \(X^{o(1)}\) choices per exceptional row, each fixing both prime powers.
+
+In the square-depth case the nonzero-product estimate also gives an irrational-ratio gap. If an owner pair survives with \(|eJ|>W\), where \(W\) is the polynomial or superpolynomial cutoff in the respective theorem, then
+\[
+ |R-\sqrt A\,P|\gg_{c,c'} \frac{P}{\sqrt{n!}}\sqrt W.
+\]
+Indeed, if the left side \(g\) were at most a sufficiently small constant times the right side without its implied constant, then \(R^2\asymp A P^2\), \(|J|\le O(\sqrt A P g)\), and the identity \(qJ+e R^2=c'-Ac\) gives
+\[
+ |eJ|\ll Fg^2/P^2+\sqrt A\,g/P < W
+\]
+for large \(n\); the second term tends to zero because \(AW=o(F)\) throughout these ranges. Even the factor \(A\) need not be a square. The bound is potentially significant at high owner scales but very small for polynomial-size owners.
