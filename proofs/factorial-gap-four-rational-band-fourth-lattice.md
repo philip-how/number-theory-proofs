@@ -108,3 +108,20 @@ More generally, for fixed gap and shifts, suppose the integer transfer polynomia
 L_0(S)=A\prod_{i=1}^h(S+i)-B
 \]
 has no repeated factors over \(\mathbb Q\) and all its irreducible factors have degree at most \(d\). Then, for \(p\to\infty\) with \(p/s\to\infty\) and \(p/s^{d-1}\to\infty\), it cannot satisfy \(p^2\mid L_0(s-p)\). Outside the fixed primes dividing leading coefficients or pairwise resultants, one integral factor \(L\) would have to carry the square. But \(L(s-p)\equiv L(s)-pL'(s)\bmod p^2\) and \(|L(s)-pL'(s)|=O(s^d+p s^{d-1})=o(p^2)\) under these hypotheses. Equality to zero would force \(p=L(s)/L'(s)\asymp s\), a contradiction. The repeated-factor case is deliberately excluded from this general statement.
+
+
+### All reducible quartic transfer ratios
+
+In gap four write \(x=s+5/2\), and let \(r_0=B/A\). The transfer polynomial divided by \(A\) is
+\[
+x^4-\tfrac52 x^2+\tfrac9{16}-r_0 .
+\]
+Its rational reducibility is completely described by the two possibilities
+\[
+1+r_0\text{ is a rational square},\qquad\text{or}\qquad
+r_0=-a^4/4+5a^2/4-1\quad(a\in\mathbb Q).
+\tag{7}
+\]
+Indeed any rational root gives its negative (or a double zero at \(x=0\)), so a reducible even quartic splits into rational quadratics. Write them as \((x^2+a x+b)(x^2-a x+d)\). If \(a=0\), the discriminant in \(x^2\) gives the first possibility. Otherwise the zero linear coefficient forces \(b=d=(a^2-5/2)/2\), giving the second. The converse follows by the same factorizations.
+
+For a separable polynomial in (7), the factor argument above excludes any common prime square when \(p/s\to\infty\). At \(r_0=9/16\), the repeated factor is \(x^2\), but \(p\) cannot divide \(2x=2s+5\) in this range, so the remaining quadratic gives the same exclusion. At \(r_0=-1\), the whole polynomial is \((x^2-5/4)^2\). In that case \(p\mid y\) is equivalent to depth-two transfer, and the transfer has **exactly** depth two when \(p/s\to\infty\): its square root is \(y-tp+p^2\), and if \(y=Kp\) then \(p\nmid K-t\) for large \(p\), because \(K=O(s^2/p)=o(s)\). There are no other repeated ratios, by differentiating the centered quartic. Thus the unresolved quadratic-scale case at \(r_0=1\) is an irreducible one, not an exception concealed by the factor test.
