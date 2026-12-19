@@ -1,0 +1,103 @@
+# Pointwise factorial valuation masses and primitive Pell units
+
+*AI-assisted proof note. Unconditional. The first result is an asymptotic for the full prime-factor logarithmic mass in each valuation class, for every sufficiently large factorial index. The application identifies a canonical fundamental unit; it does not decide whether an arbitrary prime square divides a shifted factorial.*
+
+## 1. Full valuation mass at every factorial index
+
+For any fixed integer \(\ell\ge2\) and any \(a\bmod\ell\),
+\[
+ \sum_{\substack{p\le n\\v_p(n!)\equiv a\bmod\ell}}
+          v_p(n!)\log p
+         =\left(\frac1\ell+o(1)\right)n\log n
+               \qquad(n\longrightarrow\infty).
+ \tag{1}
+\]
+The limit here is pointwise, not only on a density-one subsequence. For \(\ell=2\) the weighting by full valuation is essential: the log of the ordinary squarefree kernel of \(n!\) is of order \(n\), whereas the left side for the odd class is asymptotic to \(n\log n/2\).
+
+We first record the prime-sum input with its proof. Fix \(J\), real constants \(h_j\) not all zero, and \(k=\min\{j:h_j\ne0\}\). Suppose \(P^\gamma\le n/P^k\le P^{B_0}\) for fixed positive \(\gamma,B_0\), and let
+\[
+             f(x)=n\sum_{j=1}^J h_j x^{-j}.
+\]
+There is \(\sigma>0\) depending on these fixed data such that, uniformly in \(P\le V\le2P\),
+\[
+                  \left|\sum_{P<m\le V}\Lambda(m)e(f(m))\right|
+                          \ll P^{1-\sigma}.                    \tag{2}
+\]
+Here \(e(x)=\exp(2\pi i x)\). For clarity, this is just the Vaughan decomposition and the standard high-derivative estimate, under a polynomial upper and lower bound for the oscillation parameter.
+
+Let \(F=n/P^k\) and choose a fixed derivative order \(r>3B_0+3\), \(r\ge3\). On a dyadic inner scale \(T\gg P^{1/3}\), derivatives of size \(\lambda_r\asymp F'/T^r\), with fixed positive-power bounds \(P^{\gamma_0}\ll F'\ll P^{B_0}\), give a power saving over \(T\) on every subinterval. For an interval of length \(H<TP^{-\delta}\), use the trivial bound; otherwise choose \(\delta<\gamma_0/(2r)\), then \(H^r\lambda_r\gg P^{\gamma_0/2}\) and \(\lambda_r\ll P^{-c}\). The [Heath-Brown \(r\)-th derivative estimate, Theorem 1](https://arxiv.org/pdf/1601.04493) bounds the sum by
+\[
+ H^{1+\epsilon}\left(
+ \lambda_r^{1/(r(r-1))}+H^{-1/(r(r-1))}
+              +(H^r\lambda_r)^{-2/(r^2(r-1))}\right).
+\]
+With \(\epsilon\) sufficiently small this is \(O(TP^{-\sigma_0})\) for some fixed \(\sigma_0>0\). Reversing the sign of the phase if necessary does not change its applicability. We always have a fixed ratio between upper and lower absolute derivative bounds.
+
+Use \(\Lambda=\mu_{\le U}*\log-\mu_{\le U}*1*\Lambda_{\le U}+\Lambda_{\le U}+(\mu_{>U}*1)*\Lambda_{>U}\), with \(U=\lfloor P^{1/3}\rfloor\). This follows by splitting both factors in \(\log=1*\Lambda\) and using \(\mu*1\) equal to the convolution identity. For the two Type I sums the outer variable is at most \(U^2\). If it is \(b\), the other scale is \(T=P/b\) and \(|(d/dx)^r f(bx)|\asymp F/T^r\): the lowest active reciprocal power dominates uniformly as \(P\to\infty\). Use the derivative estimate on arbitrary subintervals, partial summation for the logarithm, and sum the outer coefficients. The outer coefficients in the second term are at most \(\sum_{d\mid b}\Lambda(d)=\log b\); the first are bounded. This gives a power saving in both terms.
+
+In the remaining Type II sums use dyadic scales \(M,L\gg P^{1/3}\) with \(ML\asymp P\). Cauchy–Schwarz in the \(M\)-variable leaves differences \(f(mt_1)-f(mt_2)\) as phases in \(m\). The product cutoffs in the two terms restrict \(m\) to the intersection of two intervals, as required by the arbitrary-subinterval estimate. If \(t_1,t_2\asymp L\), each active reciprocal term in the derivative carries a factor comparable to \(|t_1-t_2|/L\) by the mean value theorem. Thus the lowest active exponent still dominates uniformly, and the effective parameter is \(F'=F|t_1-t_2|/L\). Discard the \(O(L^2P^{-\gamma_*/2}+L)\) pairs with \(|t_1-t_2|<LP^{-\gamma_*/2}\), where \(\gamma_*=\min(\gamma,1/6)\). They cost a power saving even under the trivial inner bound. For the other pairs \(F'\gg P^{\gamma/2}\), and the same derivative test saves a power. The coefficients are at most a divisor function and a logarithm, absorbable in arbitrarily small powers of \(P\), and the number of dyadic ranges is logarithmic. This proves (2).
+
+For a fixed \(J\ge1\), keep primes in a band with fixed slack \(\delta>0\):
+\[
+                n^{1/(J+1)+\delta}\le p\le n^{1/J-\delta}.
+\]
+Then \(v_p(n!)=\sum_{j=1}^J\lfloor n/p^j\rfloor\). For any fixed nonzero integer frequency vector \((m_1,\ldots,m_J)\), take \(h_j=m_j/\ell\) in (2). The polynomial parameter bounds follow from the band, with fixed positive slack: for the smallest active \(k\le J\), \(n/P^k\ge n^{k\delta}\), and \(n\) is at most a fixed power of \(P\). Prime powers of exponent at least two cost \(O(P^{1/2}\log^2 P)\). Partial summation therefore bounds each nonzero Fourier coefficient of the prime measure on \((P,2P]\), weighted by \((\log p)/p\), by \(O(P^{-\sigma'})\). Its constant coefficient tends to \(\log2\). By the Weyl criterion the vectors
+\[
+                \big(\{n/(\ell p)\},\ldots,\{n/(\ell p^J)\}\big)
+\]
+are jointly equidistributed under this measure, uniformly on the full dyadic intervals inside the band. The residue of \(\lfloor n/p^j\rfloor\) modulo \(\ell\) is the index of the \(\ell\)-adic cell for its coordinate. The indicator that the sum of the cell indices is \(a\) is Riemann integrable and has torus integral \(1/\ell\). One can use fixed upper and lower trigonometric approximations for each accuracy; their finite frequencies give the asserted uniformity from (2).
+
+Now discard \(p<n^\alpha\) with fixed small \(\alpha>0\), and use the bands for the finitely many \(J\) above \(n^\alpha\). By Mertens' prime estimate, primes discarded by the endpoint slacks and leftover partial dyads have total \(\log p/p\) weight \(O_\alpha(\delta\log n+1)\); primes below \(n^\alpha\) cost \(\alpha\log n+O(1)\). On summing the uniform estimates over the remaining dyads, letting \(\delta\) sufficiently small for each \(\alpha\), and then \(\alpha\downarrow0\), each residue gets \((1/\ell+o(1))\log n\) of that weight. Finally
+\[
+                \sum_{p\le n}\left|v_p(n!)\log p-\frac{n\log p}{p}\right|
+                       =O(n).
+\]
+For this use Legendre's formula, \(\sum_p\log p/p^2<\infty\), and \(O(\log n)\) of floor and tail error per prime. This proves (1).
+
+## 2. The associated Pell unit is primitive outside a principal exception
+
+Fix a nonzero integer \(c\). For sufficiently large \(n\) put \(C=|c|\), \(N=n!/C\), \(s=\operatorname{sgn} c\), and write
+\[
+                  N=a b^2,\qquad N+s=D y^2
+\]
+with \(a,D\) positive squarefree. These are canonical factorizations; no prime-square divisor need be given. Since \((N,N+s)=1\), \(\Delta=aD\) is squarefree and \(\Delta>1\): every prime in \((n/2,n]\) apart from the fixed normalization has valuation one in \(N\), so \(\log a\gg n\). In the real quadratic field \(\mathbb Q(\sqrt\Delta)\),
+\[
+          \varepsilon=(y\sqrt D+b\sqrt a)^2
+                     =2N+s+2by\sqrt\Delta
+\]
+is a totally positive integral unit of norm one. Let \(u>1\) be the fundamental totally positive norm-one unit in the maximal order. Then, for all sufficiently large \(n\),
+\[
+ \varepsilon=u
+ \quad\text{if } s=-1\ \text{or }D>1;\qquad
+ \varepsilon\in\{u^2,u^4\}
+ \quad\text{if }s=+1,\ D=1.                                    \tag{3}
+\]
+In particular the statement is uniform over the possible cofactors of actual prime squares, or of composite squares, as the construction depends only on the canonical parity kernel. It does not assert which indices satisfy \(D=1\).
+
+Write \(\varepsilon=u^e\). If \(A=\operatorname{tr}u\), then \(\operatorname{tr}(u^e)=T_e(A)\), where \(T_j(u+u^{-1})=u^j+u^{-j}\) is the integral trace polynomial. Since a nontrivial unit in this field has logarithm \(\gg\log \Delta\gg n\) from its nonzero square-root coefficient, whereas \(\log\varepsilon=(1+o(1))n\log n\), one has \(e=O(\log n)\).
+
+Suppose some odd \(\ell\ge3\) divides \(e\). For \(B=\operatorname{tr}(u^{e/\ell})\),
+\[
+        4N=T_\ell(B)-2s=(B-2s)L_{\ell,s}(B)^2,
+        \qquad L_{\ell,s}(2s)=\pm\ell .
+\]
+Here \(L_{\ell,s}\) is the symmetric Laurent expression
+\(x^{-(\ell-1)/2}(x^\ell-s)/(x-s)\) in \(x+x^{-1}\), hence an integral polynomial. At \(x=s\) its value yields the indicated factor. Thus for every odd prime \(q\nmid\ell\) with \(v_q(N)\) odd, \(q\) must divide \(B-2s\), not the squared term, and it contributes the full \(q\)-valuation of \(N\). By (1), these primes carry \((1/2+o(1))n\log n\) of valuation mass: normalization by \(C\) affects finitely many primes, and the omitted primes dividing \(2\ell\) have total mass \(O(n\log\log n)\), since \(\ell=O(\log n)\). But \(\log|B-2s|\le(1/\ell+o(1))n\log n\le(1/3+o(1))n\log n\), contradiction. Hence \(e\) is a power of two.
+
+If \(e\) is even then \(T_e(A)+2=T_{e/2}(A)^2\). For \(s=+1\), this left side is \(4(N+1)=4D y^2\), so \(D=1\). For \(s=-1\), \(T_e(A)-2=T_{e/2}(A)^2-4\) has squareclass \(\Delta\), by the trace discriminant of \(u^{e/2}\), and also equals \(4(N-1)=4D y^2\). This would give \(a=1\), impossible. Therefore \(e=1\) in the first case of (3).
+
+In the positive principal case, \(y+b\sqrt a\) is already a totally positive norm-one unit and its square is \(\varepsilon\), so \(e\) is even. If \(e=2^r\ge8\), then
+\[
+ 4N=T_{2^r}(A)-2=(A^2-4)\prod_{j=0}^{r-2}T_{2^j}(A)^2 .
+\]
+At an odd prime dividing \(A^2-4\) the traces in the squared factors are units, because \(A\equiv\pm2\) and all those traces evaluate to \(\pm2\). Once again the full mass of odd-valuation primes of \(N\) must divide \(A^2-4\), of log size at most \((2/e+o(1))n\log n\le(1/4+o(1))n\log n\), contradiction. This proves (3). The genuine remaining fundamental case in (3) can still have prime-square owners; primitivity alone is not a squarefree sieve.
+
+### Distinct quadratic fields across factorial rows and shifts
+
+For any fixed finite menu of nonzero shifts \(c\), the squarefree part
+\[
+                        \operatorname{sf}\!\left(n!(n!+c)\right)
+\]
+is injective on all large pairs \((n,c)\) outside the positive principal case \(c>0\) and \((n!+c)/c\) a square. Even including those principal pairs, each value occurs at most three times among large pairs.
+
+Indeed the displayed squarefree part is exactly \(\Delta\), as the normalization divides the product by \(C^2\). For a fixed \(\Delta\) and a fixed exponent \(e\in\{1,2,4\}\) in (3), the trace \(4n!/|c|+2\operatorname{sgn}c\) is prescribed by the same fundamental unit. If two different pairs gave this trace, then \(C'n!-Cm!\) would be bounded by a constant depending only on the finite menu. For \(m\ne n\) this is impossible once both indices are large, by the factorial ratio of the larger index to the smaller one. For \(m=n\), it forces \(C'=C\) and then equal signs. Thus at most one pair has any given field and exponent. The nonprincipal pairs all have exponent one. This is a pointwise separation of the *twisted* squarefree parts, not of \(\operatorname{sf}(n!+c)\) itself.
