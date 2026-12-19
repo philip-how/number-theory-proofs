@@ -159,28 +159,29 @@ The [fixed-quintic argument at higher depth](factorial-higher-depth-little-omega
 
 ### Farther up the square-owner range
 
-For every fixed \(H>0\), there is a constant \(P_H\) such that, if \(p\ge P_H F^{2/5}\), the same argument rules out the larger gap bound
+For sufficiently large fixed \(P_0\) and sufficiently small fixed \(\eta_1>0\), if \(p\ge P_0 F^{2/5}\) then the pointwise upper-range bound strengthens to
 \[
-                              h\le H L^{6/5}.
+                              h>\eta_1(p^{12}/F^3)^{1/7}.
 \]
-Thus \(h/L^{6/5}\) grows without bound along any sequence of owners with \(p/F^{2/5}\to\infty\). We give the further argument because it uses a distinct fixed equation at degree seven.
+This improves the preceding exponent on this higher band, again only for pairs of owners.
 
-The preceding estimates now give a finite menu for \(K\), rather than immediately \(K=0\); the \(K=0\) branch was already settled. For any fixed nonzero \(K\) on a subsequence, \(b/h=o(1)\), hence \(D^2\asymp h\) by the ratio identity. The bound on \(D\) then forces \(h\asymp L^{6/5}\). Write
-\[
-             h=\alpha D^2+\beta,\qquad
-             \alpha=16d^2/K,\qquad \beta=64d^3b/K.
-\]
-The equation \(DZ=b h^2+4d\), after clearing a bounded denominator and reducing modulo \(D\), makes \(D\) divide the resulting integer multiple of \(b\beta^2+4d\). Its absolute value is \(O_{H,c,c'}(b^3+1)\), while
-\[
-                (b^3+1)/|D|\ \ll_{H,c,c'} F^2/p^5+o(1)
-\]
-by \(b\asymp Fh/p^3\) and \(h\asymp L^{6/5}\). Choosing \(P_H\) large forces \(b\beta^2+4d=0\). In particular \(b\) lies in a fixed finite menu.
+Suppose instead that \(h\le\eta_1(p^{12}/F^3)^{1/7}\). Then \(h/p=O(F^{-1/14})\), and the previously proved lower gap ensures \(h\) is of factorial size. As before \(b/h\sim2F/p^3=o(1)\), and \(DZ=bh^2+4d\) gives \(D\asymp bh^2/p\asymp Fh^3/p^4>0\). If \(d=0\), then \(h\mid2D\) as before, while \(D/h=O(Fh^2/p^4)=o(1)\), so this case is impossible. If \(K=0\), the fixed degree-five argument already applies. Otherwise \(K\asymp D^2/h>0\), by the integer ratio identity and \(b/h=o(1)\).
 
-On each such branch put \(W^2=-4db\), taking \(W>0\). The equality just obtained implies \(d<0,\ \beta=-\alpha W^2,\ b\alpha W=1\) (and \(W\) is rational), since \(\alpha>0\) for large \(D\). Define \(U=D/W\), \(G=U^3-2U\), and \(V=U^2-1\). The difference equation gives \(h=(W/b)V\) and \(Z=(W/b)G\). Substitute in the average equation:
+From \(Kh=16d^2D^2+64d^3b\) and \(DZ=bh^2+4d\), multiply the latter by \(K^2\) and reduce modulo \(D\). This shows
+\[
+                        D\mid 4096d^6 b^3+4d K^2 .
+\]
+But
+\[
+              b^3/D\ll F^2/p^5\le P_0^{-5},\qquad
+              K^2/D\ll D^3/h^2\ll F^3h^7/p^{12}\le \eta_1^7.
+\]
+Take \(P_0\) sufficiently large and \(\eta_1\) sufficiently small, in terms of the fixed shifts. The multiple of \(D\) is then smaller than \(D\) in absolute value, so it is zero. Hence \(K^2=-1024d^5 b^3\). In particular \(d<0\) and \(W=K/(16d^2b)>0\) is rational with \(W^2=-4db\).
+Define \(U=D/W\), \(G=U^3-2U\), and \(V=U^2-1\). The difference equation gives \(h=(W/b)V\) and \(Z=(W/b)G\). Substitute in the average equation:
 \[
      F+m=-\frac d4 D_7(U),\qquad
      D_7(U)=U^7-7U^5+14U^3-7U,
 \]
-using \(G(G^2-3V^2)+U(G^2+V^2)=V D_7(U)\). Here \(U\) ranges in a rational lattice of fixed denominator; one also gets bounded denominators directly from the monic equation.
+using \(G(G^2-3V^2)+U(G^2+V^2)=V D_7(U)\). Although \(W\) can vary, the reduced denominator \(v\) of \(U\) satisfies \(v^7\mid |d|\), by monicity of \(D_7\) and the displayed equation.
 
 For clarity, a single Galois argument applies to this Dickson polynomial and to \(D_5\) above. Let \(k=5\) or \(7\), and write \(D_k(\lambda+\lambda^{-1})=\lambda^k+\lambda^{-k}\). For fixed target \(A=-4m/d\ne\pm2\), the distinct roots of \(D_k(U)=A\) are \(\lambda\zeta^i+\lambda^{-1}\zeta^{-i}\), \(i\in\mathbb F_k\), where \(\zeta\) is a primitive \(k\)-th root of unity and \(\lambda^k+\lambda^{-k}=A\). An automorphism sends \(\zeta\) to \(\zeta^j\) and \(\lambda\) to \(\lambda^{\pm1}\zeta^a\); thus the action on the \(k\) roots is an affine group on \(\mathbb F_k\). If it contains a nontrivial translation, a derangement prime forbids the factorial congruence. Otherwise it embeds in the multiplicative group and has a common fixed point, by averaging any orbit (its order is coprime to \(k\)). Every nonidentity element fixes only that point. The group is not trivial: two distinct rational roots would put a primitive \(k\)-th root of unity in a compositum of two fields of degree at most two, impossible for \(k=5,7\). Thus at least half of the primes, by Chebotarev, have a unique possible root on the linear factor. Its factorial valuation mass is at least \((1/2+o(1))\log F\), whereas the linear factor's logarithmic size is \((1/k+o(1))\log F\). This contradiction rules out the degree-seven equation and proves the stated stronger upper-range bound.
