@@ -114,3 +114,14 @@ The expression on the left lies on a fixed lattice of spacing at least \(1/N_0\)
 If \(|b|\to\infty\), the first term is positive bounded away from zero and the coefficient of \(b^2/a\) is \(8\lambda/(N_0 b)>0\). The other terms tend to zero, impossible. If \(b\) is bounded along an infinite sequence, fix \(b\) and the bounded grid value \(v\). Then \(\kappa=0\) for large \(a\), \(j=-N_0^2/(2b^2)\), and comparison of constant and \(1/a\) terms gives \(vj=-4N_0\) and \(v^2-5=-8v b^2/N_0\). This forces \(v=8b^2/N_0\) and \(2v^2=5\), impossible for rational \(v\).
 
 The full \(p^{1/4}\) cone therefore holds no matter how close \(y/p\) is to a lattice point; this proof does not rely on the earlier fourth-lattice rational-hole calculation. Norm representations outside the fixed small cones remain uncontrolled.
+
+
+The same rounding also gives an endpoint-wide scaling statement. For \(s\asymp S\) and \(p\asymp P\ge C S\), a fixed rational generator direction is excluded whenever
+\[
+              |b|\le c\min\{\sqrt S,\ P/S^{3/2}\},
+\]
+for small enough \(c\) depending on the direction. When \(P\) is much larger than \(S^2\), the fixed-lattice \(v\) is \(O(S^2/P+P^{-1/2})\), by the first exact identity and the cap on \(b\). It must vanish if \(P/S^2\) is larger than a fixed constant. Then \(y=4b^2(d-\lambda/b)/N_0=O(Sb^2)\), contradicting \(y\asymp S^2\) for small \(c\). In the opposite regime \(P=o(S^2)\), one has \(a\asymp\sqrt P\), \(j/b\asymp S/\sqrt P\), and \(v,u\asymp S^2/P\), all with positive lower bounds at their stated scales; here \(\kappa/b=O(S b^2/P+P^{-1/2})\). The difference \(j^2-16N_0v b^2-16\kappa b\) is
+\[
+ O_{N_0}\!\left(S^3 b^2/P^2+S^4 b^2/P^3+S^2b^4/P^2+|b|/\sqrt P\right).
+\]
+These terms are small under the displayed cap and \(P\ge C S\), so the fixed-lattice rounding still holds. In the remaining equation the first term now tends to \(+\infty\), the third is positive, and the second is bounded below by \(-5/a\), while \(|4/b|\le4\). This is again impossible. If \(P\asymp S^2\), the previous bounded/unbounded-\(b\) argument already supplies the assertion. These regimes exhaust any hypothetical unbounded sequence by taking a subsequence.
