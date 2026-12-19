@@ -1,12 +1,16 @@
 # Moving algebraic aspect gaps for weighted factor pairs
 
-*AI-assisted proof note, using checked [higher abc](https://math.mit.edu/~drew/abc/) and [truncated Vojta](https://math.mit.edu/~drew/vojta/). This extends the [two-factor aspect theorem](factorial-algebraic-factor-spacing.md#3-a-moving-algebraic-aspect-ratio-of-bounded-degree).*
+*AI-assisted proof note. For the integer weighted statement the degree-two case is the [moving algebraic aspect theorem](factorial-algebraic-factor-spacing.md#3-a-moving-algebraic-aspect-ratio-of-bounded-degree); for degrees above two, the short ordinary-abc argument below already suffices. The lift is recorded to show the weighted form of the method, not as a stronger higher-degree result. Inputs include checked [higher abc](https://math.mit.edu/~drew/abc/) and [truncated Vojta](https://math.mit.edu/~drew/vojta/). This extends the [two-factor aspect theorem](factorial-algebraic-factor-spacing.md#3-a-moving-algebraic-aspect-ratio-of-bounded-degree).*
 
 Fix \(c\in\mathbb Z\setminus\{0\}\), integers \(d\ge2\), \(1\le k<d\), a degree bound \(b_0\), and \(0<\delta<1\), \(\epsilon>0\). Let \(N=n!+c=B R\), where \(1\le B\le N^{1-\delta}\) is an integer and \(R=X^kY^{d-k}\) with \(X,Y\) positive integers. There is a \(\beta>0\), depending only on the fixed data, such that for all large \(n\),
 \[
                   |X-\theta Y|>R^{1/d-\epsilon}
 \]
 for every positive real algebraic \(\theta\) of degree at most \(b_0\) with absolute log height \(h(\theta)\le\beta\log N\). All powerful multipliers meet the cap for large \(n\) by checked abc. This is a restriction on weighted factor representations, not arbitrary square divisors of shifted factorials.
+
+## Short ordinary-abc proof when \(d>2\)
+
+At least one exponent \(k,d-k\) is at least two. Its coordinate, say \(X\), then satisfies \(X^2\mid N\), so \(\operatorname{rad}(N)\le N/X\). Ordinary abc on \(n!+c\) gives \(X=N^{o(1)}\). But the proposed closeness, \(R\ge N^\delta\), and \(h(\theta)\le\beta\log N\) for small enough \(\beta\) give \(X,\theta Y\) comparable and \(X\asymp R^{1/d}\theta^{(d-k)/d}\), as proved below. This forces \(X\ge N^{\delta/(2d)}\) after shrinking \(\beta\), a contradiction. The case where \(d-k\ge2\) uses the same argument with \(Y\).
 
 ## 1. A tangent power and the exceptional curve
 
