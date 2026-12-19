@@ -60,3 +60,23 @@ At \(k=1\), the function \(a(n!+c)/t^r-bt\) has bounded derivative on a polynomi
 ### A pointwise depth check in these windows
 
 For fixed \(a,b,c,r,k\) with \(r+k\ge3\), every sufficiently large **prime** \(p\) meeting (1) with polynomially bounded \(W\) has valuation exactly \(r\) in \(n!+c\). In fact \(p\) is exponentially larger than \(W\), since \(a(n!+c)=bp^{r+k}+Bp^r\). If \(p^{r+1}\) divided \(n!+c\), then \(p\mid B\), hence \(B=0\). The resulting equality \(a(n!+c)=bp^{r+k}\) gives \(v_q(b)=v_q(ac)\) at every prime \(q\) dividing the fixed constants, for large \(n\), because \(q\ne p\) and the factorial valuation has by then exceeded that of \(c\). Thus \(b=a|c|\), forcing \(a=1,b=|c|\). This would make \(n!/|c|+\operatorname{sgn}c\) a perfect \((r+k)\)-th power, impossible by the [higher-power exclusion](factorial-normalized-higher-perfect-powers.md). This depth statement is pointwise and does not assert that the depth-\(r\) contacts themselves are absent on every row.
+
+## Simultaneous growing menus of rational scales
+
+The estimate also screens a growing menu at once. Fix \(c,r,k\) and a fixed \(A>0\). Let \(1\le H,W\le X^A\) satisfy \(W^{\delta_d}\log(2H)\le c_1 X\), where \(c_1>0\) is a sufficiently small constant depending only on \(c,r,k\). The total number of rows satisfying (1) for at least one coprime \(1\le a,b\le H\) is
+\[
+                         O_{c,r,k,A}\big(H^2 W^{\delta_d}(\log X)^2\big).
+\]
+For \(k=1\), the union of windows of common radius \(w\ge1\) around all matching roots \((a n!/b)^{1/(r+1)}\), \(1\le a,b\le H\), therefore has no owner on almost every row if
+\[
+                      H^{2+\delta_d}w^{\delta_d}(\log X)^2=o(X).
+\]
+In particular, at square depth one may take all scales of height at most \(X^\alpha\) and radius \(X^\beta\) whenever \(4\alpha+\beta<3/2\), with \(\alpha,\beta\ge0\).
+
+Here the mean cost of omitted test primes matters. Define \(G(m)=\prod_{q\mid m}q^{1/q}\). The point-count error summed in the larger sieve remains \(O_{r,k}(1)\), independently of \(a,b\), because the good-prime monodromy calculation is uniform. The Mertens main term loses at most \(\delta_d^{-1}\log G(ab)+O_{c,r,k}(1)\) when the primes dividing \(ab\) are omitted. For this particular pair use the cutoff \(Y=C(2W)^{\delta_d}G(ab)\), for a sufficiently large fixed \(C\), to recover a positive denominator. Indeed \(G(m)\ll\log(2m)\): up to \(T=\max(2,\log(2m))\), Mertens gives \(\sum_{q\le T}\log q/q\le\log T+O(1)\); above \(T\), the omitted sum is at most \((\log m)/T\). The hypothesis makes \(Y\le X\). The resulting coefficient count \(O(W^{\delta_d}G(ab))\) is uniform, as is the \(O_d(\log^2 X)\) row bound per coefficient and pair of scales: the degree is fixed, all coefficient heights are polynomial, and the multiplier is fixed within this count.
+
+Although \(G(m)\) is not bounded pointwise, it has bounded mean. Write \(G=1*g\) by divisor convolution, with \(g\) nonnegative, supported on squarefree numbers, and \(g(q)=q^{1/q}-1\ll\log q/q\). Then
+\[
+            \sum_{m\le H}G(m)\le H\sum_{j\ge1}g(j)/j \ll H
+\]
+by the absolutely convergent Euler product. Sum \(G(ab)\le G(a)G(b)\) over the menu. For root windows with \(k=1\), the derivative of \(a(n!+c)t^{-r}-bt\) is \(O_r(b)\) uniformly inside every such polynomial-width window, and the central value is negligible uniformly at polynomial height. Thus substitute \(W\ll H w\). The density-one hypothesis already ensures the cutoff and coefficient height bounds. This simultaneous result still concerns specified near-root windows, not generic isolated owners.
