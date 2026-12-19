@@ -97,3 +97,14 @@ Reducing \(u\) modulo \(L\) in \(Z=0\) and using (4) gives \(u\equiv R_0+E/z\), 
 Substituting \(z=2V\) forces \(9(K^2)^2-58K^2-15=0\), whose discriminant \(3904=64\cdot61\) is nonsquare. This excludes the transition.
 
 The remaining bounded case reduces to the previous \(7/4\) proof, giving \(R=0,\ B=-A\). Then \(y=Kp\) forces \(K\) an integer for sufficiently large primes, and an odd integer since \(y\) is odd. The result is still a hole around each fixed rational center, not a uniform exclusion in the quadratic range.
+
+
+## A complete near-endpoint exclusion for certain shift ratios
+
+If \((A+B)/A\) is a **nonzero rational square**, no common square owner exists at gap four with \(p/s\to\infty\), even without a thin-band assumption. Indeed write the square as \((a/b)^2\) with fixed nonzero integers \(a,b\). Tame divisibility of \(A(y^2-(a/b)^2)\) gives \(by=Jp\pm a\) for an integer \(J\), for every sufficiently large \(p\). Thus \(y=Kp+R\) where now \(K=J/b\) need not be fixed and \(R=\pm a/b\). Square depth forces \(p\mid 2AR(K-t)\) after clearing the fixed denominators. But \(K=O(s^2/p)+O(1/p)=o(s)\), while \(t=2s+5\), so \(0<|J-bt|=O_b(s)=o(p)\), impossible. If \(A+B=0\) instead, the transfer polynomial is a fixed multiple of \((y-tp+p^2)^2\): transfer at square depth is exactly \(p\mid y\). In the same-shift case \((A+B)/A=2\) is not a rational square, so this does not solve that case.
+
+More generally, for fixed gap and shifts, suppose the integer transfer polynomial
+\[
+L_0(S)=A\prod_{i=1}^h(S+i)-B
+\]
+has no repeated factors over \(\mathbb Q\) and all its irreducible factors have degree at most \(d\). Then, for \(p\to\infty\) with \(p/s\to\infty\) and \(p/s^{d-1}\to\infty\), it cannot satisfy \(p^2\mid L_0(s-p)\). Outside the fixed primes dividing leading coefficients or pairwise resultants, one integral factor \(L\) would have to carry the square. But \(L(s-p)\equiv L(s)-pL'(s)\bmod p^2\) and \(|L(s)-pL'(s)|=O(s^d+p s^{d-1})=o(p^2)\) under these hypotheses. Equality to zero would force \(p=L(s)/L'(s)\asymp s\), a contradiction. The repeated-factor case is deliberately excluded from this general statement.
