@@ -8,6 +8,7 @@ Fix an integer \(c\ne0\) and write \(F=n!\). Let \(R\ge2\) be even, \(p>n\) a pr
 \]
 Write \(T\) for the signed squarefree part of \(S\), when \(S\ne0\). All estimates below are uniform in \(R,a,b,k\). In the given owner ranges \(S<0\) for large \(n\), so \(T\ne1\).
 
+* **A multiplier obstruction at every owner size.** There are absolute \(\eta_0,c_0>0\) such that a nontrivial kernel \(1\ne T\), \(|T|\le n^{\eta_0}\), requires \(\log\operatorname{rad}(ab)\ge c_0 n\). Hence no such kernel occurs for fixed multipliers, even at small owners. For small enough \(\log\operatorname{rad}(ab)\le c_B n\), at most polylogarithmically many possible kernels of size \(n^B\) occur across a dyad. Both assertions apply to either sign of the residual.
 * For each fixed \(\epsilon>0\) there is \(\eta>0\) such that if \(p^R/a\ge F^{1/2+\epsilon}\), then \(|T|>n^\eta\). In particular even subpolynomial signed kernels are excluded. For \(R=2,a=b=1\) this works for \(p\ge F^{1/4+\epsilon}\), after rescaling \(\epsilon\).
 * For each fixed \(0<\epsilon<4\sqrt{\mathrm e}\) there is \(\lambda>0\) such that if \(p^R/a\ge F^{1-\lambda}\), then \(|T|>n^{4\sqrt{\mathrm e}-\epsilon}\).
 * For every \(\epsilon>0\) and fixed \(B>0\), there are at most \(O_{B,\epsilon}((\log n)^{C_{B,\epsilon}})\) possible \(T\)'s with \(|T|\le n^B\) among all the rays at a given \(n\) satisfying \(p^R/a\ge F^{1/2+\epsilon}\).
@@ -34,6 +35,10 @@ Thus the single integer \(bk^R\) is divisible by the full factorial valuation pr
  \tag{1}
 \]
 There is no need to divide out common factors of \(a\) and \(b\). Also, whenever \(p^R/a\) exceeds a positive power of \(F\), positivity and integrality of \(\Delta\) imply \(ac-p^R\Delta<0\) for fixed \(c\) and all sufficiently large \(n\).
+
+At an inert odd prime there is also a parity obstruction. The identity writes \(a b^{R-1}F=(bpk)^R-Tw^2\) for \(S=Tw^2\). Both summands have even \(\ell\)-valuation; if these valuations agree, their normalized leading terms cannot cancel because \(T\) is not a square modulo \(\ell\). Thus \(v_\ell(a)+(R-1)v_\ell(b)+v_\ell(F)\) is even. For \(\ell\in(n/2,n]\) this forces \(\ell\mid ab\). The same quadratic Chebotarev estimate used next gives \(\gg n/\log n\) inert primes in this interval uniformly for \(|T|\le n^{\eta_0}\), for \(\eta_0\) small enough. Indeed its relative error at \(n/2,n\) can be chosen less than any small absolute constant, and the additive exceptional-zero main term is nonnegative on the increment. Their product has logarithm \(\gg n\), proving the multiplier obstruction without any size assumption on the owner or actual residual.
+
+For the dyadic inventory at small multipliers, cover \(X\le n\le2X\) by \([X,1.5X]\) and \([1.5X,2X]\); each has a common test interval inside \((n/2,n]\), namely \((0.8X,0.95X]\) or \((1.05X,1.45X]\). For each candidate \(T\) pick one witnessing label. All but at most \(O(c_B X/\log X+\log X)\) test primes have \(\chi_T(\ell)=1\), by the multiplier obstruction at each inert prime and the conductor bound for primes with \(\chi_T(\ell)=0\). With any fixed integer \(j>2B\), take tests given by products of \(j\) distinct interval primes. Take \(c_B\) sufficiently small so that, by a union bound on prime factors for this fixed \(j\), at least \(3/4\) of the tests give character value one for each candidate. Their sum has magnitude at least half the test count. The ordinary multiplicative large sieve with length \(O(X^j)\), conductors \(O_B(X^B)\), and the indicator coefficients gives \(O_{B,j}((\log X)^j)\) possible nontrivial \(T\)'s: the test count is \(\gg_j X^j/(\log X)^j\). This argument permits different small multipliers at different labels. It counts kernels, not rows.
 
 ## Half the factorial mass from small nontrivial kernels
 
@@ -74,5 +79,36 @@ The [earlier rough-test sieve and Burgess argument](factorial-near-square-residu
 Choosing \(\lambda<\tfrac12\beta_\epsilon\rho_\epsilon\) proves the second bound.
 
 For the inventory, use the [earlier shell and larger-moment argument](factorial-residual-kernel-inventory.md#a-sparse-inventory-up-to-polynomial-height). Its only size input is an upper bound \((\kappa+o(1))\log n\) for \(\sum_{\ell\ {\rm bad}}\log\ell/\ell\) in a fixed subrange \([n^{u_0},n^{u_1}]\), with \(0<u_0<u_1<1\), \(u_1-u_0>2\kappa\), and \(\kappa<1/2\). This follows now from (1) and \(v_\ell(F)\ge(1-o(1))n/\ell\) in that subrange, taking \(\kappa=1/2-\epsilon/2\) when \(0<\epsilon<1/2\). One predetermined shell must have positive mean \(\chi_T\) bounded below by a fixed amount. A fixed high even moment of the shell character sum and the multiplicative large sieve then leave at most a fixed power of \(\log n\) candidates across the shells for \(|T|\le n^B\), as in the linked argument. If \(\epsilon\ge1/2\), the bound follows by decreasing \(\epsilon\) first.
+
+## Exact mass at fixed higher-power depth
+
+Fix \(R\ge2\), and write \(S=t z^R\) with \(t\) a fixed \(R\)-power-free representative (signed if \(R\) is even). Let \(\delta_{R,t}\) denote the proportion of derangements in the action of the splitting group of \(X^R-t\) on its \(R\) roots. This paragraph works also for odd \(R\), provided \(S\ne0\).
+
+For a prime \(\ell\nmid Rt\), if \(v_\ell(S)<v_\ell(a b^{R-1}F)\), then \(\ell\nmid t\) and the normalized unit comparison modulo \(\ell\) makes \(t\) an \(R\)-th power in its residue field. Thus primes outside \(Rt\) at which \(X^R-t\) has no root are all bad in (1). Fixed-field Chebotarev and the same factorial-mass argument as above yield
+\[
+             \frac{p^R}{a}\ \le\
+             F^{1-\delta_{R,t}}\exp(-C_{R,t}n+o_{R,t}(n)).
+\]
+There is simultaneously a multiplier constraint: at each \(\ell\in\mathcal D_{R,t}\), the valuation of \(a b^{R-1}F=(bpk)^R-tz^R\) is divisible by \(R\). If the two terms have unequal valuation this follows by taking the minimum; if equal, cancellation would give a root and is impossible. Hence \(v_\ell(a)-v_\ell(b)\equiv-v_\ell(F)\bmod R\), and \(v_\ell(ab)\) is at least the distance \(d_R(v_\ell(F))\) from \(v_\ell(F)\) to the nearest multiple of \(R\). In particular
+\[
+              \log(ab)\ \ge\ \bigl(\delta_{R,t}\Lambda_R+o_{R,t}(1)\bigr)n,\qquad
+         \Lambda_R=\sum_{m\ge1}\frac{d_R(m)}{m(m+1)}=\log R+O(1).
+\]
+For the lower bound, use the prime intervals \((n/(m+1),n/m]\) for each fixed \(m\), where \(v_\ell(F)=m\) for large \(n\), and fixed-field Chebotarev. Sum finitely many intervals and then let their number grow; the tail of the displayed convergent series has size \(O_R(1/m)\). The estimate for \(\Lambda_R\) follows by summing \(d_R(m)=m\) up to \(R/2\) and using \(d_R(m)\le R/2\) thereafter.
+
+Here \(C_{R,t}=\sum_{\ell}(1_{\ell\in\mathcal D_{R,t}}-\delta_{R,t})\log\ell/(\ell-1)\), where \(\mathcal D_{R,t}\) consists of the primes \(\ell\nmid Rt\) at which the polynomial has no root. The fixed-field prime-counting error (with a fixed exceptional term if present) gives the same convergent tail proof as for \(C_T\). The finitely many omitted primes stay omitted in this constant.
+
+If the splitting group is the full affine group on \(\mathbb Z/R\) with linear part \((\mathbb Z/R)^\times\), then \(1-\delta_{R,t}\) is the average, over \(u\in(\mathbb Z/R)^\times\), of \(1/\gcd(u-1,R)\): among translations \(b_0\), precisely that fraction makes \((u-1)i=-b_0\) soluble. The average factors over the prime powers in \(R\). Full affine action holds, for example, if \(t\) has a prime factor \(\ell\nmid R\) at valuation one: \(\mathbb Q(\zeta_R)\) is unramified at \(\ell\) while an \(R\)-th root has valuation \(1/R\) relative to the normalized valuation downstairs, forcing relative degree \(R\). For \(R=2^j\) the average is \(1/3+(2/3)4^{-j}\), by grouping \(u\) according to \(v_2(u-1)\). For squarefree \(R\) the average is \(\prod_{\ell\mid R}(1-1/\ell)=\varphi(R)/R\), as the only multiplier that is not generically solvable modulo a prime is \(u=1\), with success probability \(1/\ell\) instead of one. Along products of the first few primes this exponent can be arbitrarily small, at the cost of fixing a larger depth \(R\).
+
+At \(R=4\) a negative \(t\) has the following exact fixed-point proportions:
+\[
+ \begin{array}{c|c}
+   t\text{ in }\mathbb Q^\times\text{ modulo fourth powers} & 1-\delta_{4,t}\\ \hline
+   t\text{ not the negative of a square} & 3/8\\
+   t\text{ the negative of a square, not in the class of }-4 & 1/4\\
+   t\text{ in the class of }-4 & 1/2 .
+ \end{array}
+\]
+Indeed over \(\mathbb Q(i)\) the relative degree is 4 in the first case: a relative group of order at most 2 would put \(\alpha^2\) in \(\mathbb Q(i)\), forcing \(t\) to be a negative rational square. Thus the affine group is full. In the second case \(\alpha^2\in\mathbb Q(i)\), but \(\alpha\notin\mathbb Q(i)\): for \((x+iy)^4<0\) rational with \(x,y\in\mathbb Q\), one must have \(x=\pm y\ne0\), giving the class of \(-4\). The relative order is 2, and among its two translations only the identity fixes a root. Both elements in the conjugation coset have odd translation labels (conjugation fixes no root because \(t<0\)), so neither fixes a root. In the last case the group has order 2 and precisely the identity fixes a root. These are stronger owner cutoffs for fixed quartic classes, not just for small quadratic kernels.
 
 The divisibility in (1) uses the actual \(p^R\)-cofactor and controls its specified center only. None of these restrictions rules out a lone arbitrary square divisor of a fixed translated factorial.
