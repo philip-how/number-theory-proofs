@@ -51,3 +51,10 @@ by Stirling. A zero marker can only occur for \(c=1,s=0\) or \(c=-1,s=1\); each 
 
 
 The small-kernel packing is unchanged if the smoothness upper bound \(3X\) is replaced by \(X^A\) for any fixed \(A>1\): \(\log P^+(q)=O_A(\log X)\) still enters only the lower-order term in the character estimate. Consequently, fix \(B<1/(2\log 2)\) and any \(A>1\). On almost every row, **every** square divisor \(u^2\mid n!+c\) whose positive cofactor \((n!+c)/u^2\) is at most \(\exp(B(\log n)^2)\) leaves a prime \(>n^A\) of odd valuation in that cofactor. Indeed dividing by a square preserves valuation parity, and the cofactor size bounds the parity kernel. Apply the packing with a slightly larger fixed exponent than \(B\) to pass from dyadic \(X\) to \(n\). This excludes a near-root square divisor with both a small cofactor and smooth parity kernel, not every near-root square divisor.
+
+
+For each fixed \(B<1/(2\log2)\) the same conclusion holds with \(n^A\) replaced by
+\[
+\exp\!\left(\gamma_B\frac{(\log n)^2}{(\log\log n)^2}\right)
+\]
+for some fixed \(\gamma_B>0\). In the packing use \(Q\) up to \(\exp(2B' L^2)\) with \(B<B'<1/(2\log2)\), and cap its prime factors by \(\exp(\gamma L^2/\ell^2)\). Its odd prime factors still all exceed \(X\), so \(\log d(q)=O_{B'}(L)\) is unchanged. In Goldmakher's estimate the additional cost is at most \(O(k^2\log P^+(q))=O_t(\gamma L^2)\) in the numerator before division by \(8K-2\). Choose \(\gamma>0\) small relative to \(at-2B'\); the same power saving and packing apply. A slightly smaller \(\gamma_B\) handles the conversion from the dyadic cutoff to \(n\). Thus any near-root square divisor with cofactor at most \(\exp(B(\log n)^2)\) must, on almost every row, leave an odd-valuation prime beyond this superpolynomial threshold.
