@@ -59,3 +59,34 @@ It has no linear factor; its remainders at the three monic irreducible quadratic
 For the claimed mixed-shift range, the integer polynomial is primitive since \((A_0,B_0)=1\). By Gauss's lemma its factors, if any, can be taken in \(\mathbb Z[s]\). At each \(-i\) their nonzero values divide \(B_0\), with magnitude at most \(|B_0|\). Indices whose distance is at least \(2|B_0|+1\) therefore have the same factor value by congruence. When \(h\ge4|B_0|+2\) this graph is connected by the same endpoint argument, again contradicting any nonconstant proper factor.
 
 Depth \(e\ge h\) is already impossible for a shared owner by the physical consecutive-product height. For square depth the new quadratic-scale statement is only for gap three; for larger gaps the power \(s^{h-1}\) in the square-depth cone grows.
+
+
+## A lower cone for \(d\ge3\) for the same shift
+
+For the same fixed shift, one can take \(p\ge C_h s^{d-1}\) when \(d\ge4\), or \(p\ge C_h s^{7/3}\) when \(d=3\), for a sufficiently large fixed \(C_h\). Thus for actual square owners at gap four the last exclusion is valid above the \(s^{7/3}\) scale, but not in the entire quadratic cone.
+
+Continue with (2), \(A_0=1\), and \(x=s+(h+1)/2\). For \(d\ge4\) the weaker cone gives \(k=O_h(x/C_h)\). Put \(c_0=\binom h{d+1}/\binom hd\) and \(V=h(h^2-1)/12\). The same first substitution gives
+\[
+p=\frac{E_d}{k}-\frac{E_{d+1}}{E_d}+O_h(kx^{2-d}),\qquad
+\frac{E_{d+1}}{E_d}=c_0 x-\frac{c_0 d V}{h(h-1)x}+O_h(x^{-3}).
+\]
+The denominator of \(E_d/k-c_0x\) is \(O_h(k)\). Its difference from \(p\) has absolute value \(O_h(x^{-1}+k x^{2-d})\), less than the spacing of that rational lattice for sufficiently large \(C_h\). But the difference is nonzero: the explicit \(1/x\) term dominates \(O_h(k x^{2-d}+x^{-3})\) for such \(C_h\). This is impossible.
+
+For \(d=3\) write \(B=\binom h3,\ C=\binom h4,\ D=\binom h5,\ F=\binom h6\), with nonexistent sums treated as zero. Now \(k=O_h(x^{2/3}/C_h)\). Put \(y=x^{-2}\), \(Z=k/x^2\), \(q=k p/E_3\); equation (2) gives \(q\to1\) and
+\[
+q=1-a(y) Z/q+b(y) Z^2/q^2-f(y) Z^3/q^3
+     +O_h(Z^4+k^j/x^{3j+3}),
+\]
+where \(a(y)=E_4x^2/E_3^2\), \(b(y)=E_5x^4/E_3^3\), \(f(y)=E_6x^6/E_3^4\), analytic near zero by the centered symmetric expansions. Substituting a cubic in \(Z\) into this equation (the derivative of the difference of its two sides in \(q\) is \(1+O_h(Z)\)) gives
+\[
+q=1-aZ+(b-a^2)Z^2+(-2a^3+3ab-f)Z^3+
+ O_h(Z^4+k^j/x^{3j+3}).
+\]
+Consequently there are rational constants \(u,v,w\) depending only on \(h\) such that
+\[
+p=\frac{E_3}{k}-\frac CB x+\frac{u+vk}{x}+\frac{w k^2}{x^3}
+   +O_h\!\left(\frac{1+k}{x^3}+\frac{k^3}{x^5}\right).
+\]
+Here \(w=B(-2a(0)^3+3a(0)b(0)-f(0))\ne0\): after multiplying by \(B^5\) it is \(-2C^3+3BCD-B^2F\), which divided by \(B^3\) is \(-(h-3)(h-1)(h+1)/480\). The terminal \(B_0\) term contributes \(O_h(k^{j-1}/x^{3j})=O_h(x^{-3})\), already covered.
+
+The candidate retaining all terms through \(1/x\) has denominator \(O_h(kx)\), and the error after that truncation is \(O_h((1+k^2)/x^3)\). For sufficiently large \(C_h\), their product is below one, forcing equality with the candidate. A sequence of solutions with bounded \(k\) is already ruled out because it has \(p\asymp_h x^3\). Along a sequence with \(k\to\infty\), however, the omitted term \(w k^2/x^3\) strictly dominates the remaining error. This rules out equality and proves the \(s^{7/3}\) cutoff.
