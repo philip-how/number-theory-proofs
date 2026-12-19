@@ -4,6 +4,9 @@ Proofs, LaTeX sources, and Lean formalizations collected in December 2026. The g
 
 ## Selected results
 
+- **Smooth factorial comparisons with identical high cofactor digits.** At a given tame prime, arbitrarily precise nearby smooth integers can realize either square digit, even while preserving polynomially many top digits of trial quotients and the stated small-prime data. These are comparison integers, not factorials. [Proof](proofs/factorial-arbitrary-precision-smooth-comparisons.md)
+- **Factoradic restrictions for actual factorial cofactors.** A polynomial congruence controls sampled digit grids and moving recurrences, with polynomial and exponential witness ranges. Quotient digits alone cannot decide whether the factorial is a square hit. [Proof](proofs/factoradic-cofactor-grid-obstructions.md)
+
 - **Actual factorial exclusions at five and seven twelfths.** Narrow Gaussian prime sectors contain enough primes to exclude every contact in logarithmically growing signed bands, accounting for either parity of the small coordinate. These are restrictions on one possible prime divisor, not fixed-shift squarefreeness. [Proof](proofs/twelfth-factorial-narrow-sector-exclusions.md)
 - **Deterministic rational corridors for shared factorial powers.** A Taylor truncation gives explicit polynomial-width no-contact bands for common prime-power divisors at fixed lags, with exact rational-root exceptions. [Proof](proofs/shared-factorial-prime-powers-rational-corridors.md) · [Additional reflected and sixth-anchor tests](proofs/gauss-factorial-corridors.md)
 
