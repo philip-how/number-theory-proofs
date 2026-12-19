@@ -97,3 +97,25 @@ For unequal normalized shifts and \(m\ge n\), write \(u=L_n/L_m\le1\). The direc
 This applies also at \(m=n\). The exact-valuation bound from checked abc gives log weight \(\ge(1-2\alpha-o(1))L_m\) at primes of valuation one in the larger row. Since \(1-2\alpha>1/(2-\alpha)\), a positive proportion of this log weight is private to the larger row. The smaller row also has a valuation-one prime. Thus the two values are independent modulo every exponent as before, even with this enlarged shift allowance. Equal normalized shifts have exactly the same factorial-ratio collision rule.
 
 If \(|c|\mid F_n\) and \(|d|\mid F_m\), one can take any fixed \(0\le\alpha<(3-\sqrt5)/2\) instead. The high-prime radical of the shifts is then one. The reduced triple after dividing by the shift magnitude has log height at least \((1-\alpha-o(1))L_m\), and the exact-valuation-one bound for primes above \(m\) is at least \((1-\alpha-o(1))L_m\). The same comparison uses \(1-\alpha>1/(2-\alpha)\). These are separate two-label bounds, not growing-family rank assertions in this larger shift range.
+
+
+## Local untwisted parity independence without abc
+
+This section uses the [abc-free small-kernel count](factorial-squares-polylogarithmic-count.md#an-explicit-exponent-from-burgess-packing) instead of checked abc. Fix \(B>0\) and \(0<b<2\), and write \(\mathcal L_X=(\log X)^2/\log\log X\). Outside \(O_{B,b}(X^{1-\delta})\) rows in \([X,3X]\), for some \(\delta>0\), **every** nonzero integer shift \(|c|\le n^B\) has
+\[
+ \log\operatorname{sf}(n!+c)> b\mathcal L_X.
+ \tag{5}
+\]
+Indeed the cited count has exponent \((a+b)/2+\epsilon\), and the polynomial shift cutoff lies below \(\exp(a\mathcal L_X)\) for every fixed \(a>0\) eventually. Choose \(a,\epsilon\) small enough that the exponent is below one, applying the count in two dyads if needed. A polylogarithmic window following \(n\) consists entirely of good rows (5) for all but \(o(X)\) base indices, by summing over the possible offsets.
+
+This gives three consequences.
+1. In one good row \(n\), every polynomial-height shifted value has parity log weight \(\ge b\mathcal L_X-O_B(\log X)\) at primes \(>n\): a prime at most \(n\) dividing \(n!+c\) must divide \(c\). Hence all shifted values in *any* interval of shift width at most \(n\), or in at most \(n+1\) consecutive terms of an arithmetic progression of fixed step, have private parity primes above \(n\). A prime \(>n\) cannot divide two such values because their difference is the step times an integer of absolute value at most \(n\). Thus the untwisted parity rank can be \(n+1\) in a density-one set of rows with no use of abc.
+2. Fix \(k\ge1\) and \(0<\kappa<2\). For all but \(o(X)\) base indices, in \(H+1\) consecutive rows with \(H=\lfloor\kappa\sqrt{\log X/(k\log\log X)}\rfloor\), take any at most \(k\) polynomial-height shifts per row with pairwise distinct normalized shifts. These values have private odd-valuation primes and are linearly independent modulo squares. By the elementary ratio determinant, the union of common prime divisors of a single value with all other selected values has log weight at most
+   \[
+     \tfrac{k}{2}H(H+1)\log(3X)+O_{B,k}(H\log X)
+         =(\kappa^2/2+o(1))\mathcal L_X.
+   \]
+   Choose \(b\) in (5) larger than \(\kappa^2/2\). The difference leaves a positive multiple of \(\mathcal L_X\) of private parity weight. One may also require these primes to exceed the last index of the block: the additional primes above that row's own index but in the block have log mass at most \(H\log(3X)=o(\mathcal L_X)\).
+3. Fix \(0<\sigma<2\). At all but \(o(X)\) base indices, every pair of polynomial-height labels in the following \(\lfloor\sigma\log X/\log\log X\rfloor+1\) rows, with distinct normalized shifts, has relative squarefree log weight \(\gg_{\sigma,B}\mathcal L_X\). Each parity class has weight at least \(b\mathcal L_X\) for any chosen \(\sigma<b<2\), whereas the log gcd from the direct determinant is at most \((\sigma+o(1))\mathcal L_X\). Subtract twice the common weight to get the assertion.
+
+These are parity and cofactor constraints. In particular, a large parity kernel still allows a single repeated prime.
