@@ -68,3 +68,66 @@ Next let \(w\) be integral with \(\|w\|_\infty\le R^\kappa\) and \(Q(w)\ne0\). U
 First take \(\kappa<\epsilon/6\), to secure a fixed radical gap of at least \(\epsilon\delta/3\) relative to \(\log(n!)\) for large \(n\). Then shrink \(\kappa\) in terms of \(\lambda_\nu\) from (1) for that fixed gap. This is not circular: the fixed exceptional curves are chosen using just the first, fixed radical gap, before the denominator threshold is chosen. The rational variant forces the same trivial split, ruled out by the square-ratio valuation. If \(J=0\), the identity gives \(\operatorname{rad}(N)\le B|\mathcal L|\ll B R^{1/2+\kappa}\), again contradictory for \(\kappa<1/2\).
 
 For \(Q(X,Y)=XY\), take \(w=(\theta,1)\) for the fixed algebraic assertion, and \(w=(P,Q_0)\) for target ratio \(P/Q_0>0\) in lowest terms in the moving assertion. The determinant is respectively \(\theta Y-X\) or \(P Y-Q_0X\). In the moving case one decreases the coefficient-height exponent once more to absorb the factor \(Q_0\) in translating the determinant inequality to a bound on \(|X-(P/Q_0)Y|\).
+
+## 3. A moving algebraic aspect ratio of bounded degree
+
+The aspect-ratio corollary for products can be strengthened to **moving real algebraic targets of any fixed degree bound**. Fix \(b_0\ge1\). There is a \(\beta>0\) depending on \(b_0,c,\delta,\epsilon\) such that for all large \(n\), if \(R=ab\) with \(a,b\in\mathbb Z_{>0}\), then
+\[
+ |a-\theta b|>R^{1/2-\epsilon}
+ \quad\text{for every positive real algebraic }\theta\text{ with }
+ [\mathbb Q(\theta):\mathbb Q]\le b_0,\quad h(\theta)\le\beta\log N.             \tag{3}
+\]
+Here \(h\) is the absolute logarithmic height. We prove this separately, since the fixed-field graph conclusion of Section 1 cannot simply be transferred to varying number fields: for example \(\sqrt{n!}\) has bounded degree and relatively small discriminant.
+
+### A fixed curve and a fixed lift
+
+Suppose there is a proposed violation of (3). If \(a=\theta b\), write the necessarily rational \(\theta=P/Q_0\) in lowest positive terms. Then \(a=P k,b=Q_0 k\), and
+\(\operatorname{rad}(N)\le B P Q_0 k\le B\sqrt R\,\exp(2h(\theta))\).
+This contradicts ordinary abc for \(\beta<\delta/8\). Thus set
+\[
+ W_\pm=a\pm\theta b,\qquad
+ u=B W_+^2/(4\theta),\qquad v=-B W_-^2/(4\theta),\qquad z=W_+/W_- .
+\]
+They satisfy \(u+v=N\), \(z^2=-u/v\), and \(z\ne-1\). Put \(E=\mathbb Q(\theta)\). At the chosen real embedding \(W_+^2=W_-^2+4\theta R\), and all conjugates of \(\theta\) and their inverses are at most \(\exp(b_0 h(\theta))\) in magnitude. It follows that
+\[
+ a,b\ll \sqrt R\exp(O_{b_0}(h(\theta))),\qquad
+ \frac{\log|\operatorname{Norm}_{E/\mathbb Q}(W_+W_-)|}{[E:\mathbb Q]}
+       \le (1-\epsilon/b_0)\log R+O_{b_0}(1+h(\theta)).
+\]
+The one small factor is at the chosen embedding; the bounds at other embeddings follow from the displayed estimate for \(a,b\).
+
+The normalized log denominator ideals of \(u,v\), and the cost of the primes of \(\theta\), are \(O_{b_0}(1+h(\theta))\). For example \(v_{\mathfrak p}(W_\pm)\ge\min(0,v_{\mathfrak p}(\theta))\), and \(a,b,B\) are integers; the denominator at a prime is bounded by \(v_{\mathfrak p}(4)+|v_{\mathfrak p}(\theta)|\), summed with normalized weights. Negative valuations of \(W_+W_-\) in the norm estimate cost the same order. Finally \(\log|D_E|\ll_{b_0}1+h(\theta)\), by scaling \(\theta\) by the leading coefficient of its primitive minimal polynomial to obtain an algebraic integer and bounding the power-basis discriminant. Hence the relative ramification term over \(\mathbb Q\) is also \(O_{b_0}(1+h(\theta))\).
+
+Apply four-term SharpHigherABC to \((n!,c,-u,-v)\) over \(\mathbb Q\) with extension \(E\) of degree at most \(b_0\). Its height is at least \(\log(n!)-O_c(1)\), and the radical and ramification together have upper bound
+\[
+ \log B+(1-\epsilon/b_0)\log R+O_{b_0,c}(n+h(\theta)).
+\]
+Since \(\log R\ge\delta\log N\), choose a preliminary small \(\beta\) so that there is a fixed saving depending on \(\epsilon,\delta,b_0\). We obtain a fixed nonzero exceptional plane curve in \(x=n!,u\) as before. Over a fixed number field defining each geometric irreducible component, normalize it and also normalize the at-most-double cover given by \(z^2=-u/(x+c-u)\), retaining components with nonconstant \(x\). The points considered lift to this cover over the compositum with \(E\), away from finitely many exceptional fibers. Both the curves and the compositum's fixed part are independent of \(n,\theta\).
+
+### The two-point boundary and a height descent
+
+On the first curve let \(D_0\) be the reduced union of poles of \(x,u\) and zeros of \(x\); on its double cover use the reduced preimage \(D_1\). Outside fixed bad primes the finite morphism extends between models, and if the base point reduces off \(D_0\) its lift reduces off \(D_1\). As in Section 1, the truncated count is therefore \(O(n+h(\theta))\), since outside factorial primes and the denominator of \(u\) the coordinates \(x,x^{-1},u\) are integral. The log root discriminant of the point field is \(O(1+h(\theta))\), also after the fixed compositum (use the discriminant bound for composita). The extension degree over the field of the curve is bounded by \(b_0\). If its log canonical degree is positive, the checked bounded-degree truncated Vojta inequality on the cover gives a contradiction after shrinking \(\beta\), just as in Section 1. The exceptional closed set on a curve gives only finitely many \(x\)-values. The chosen \(D_1\) need not include any additional poles of \(z\).
+
+The remaining cover has genus zero and precisely two geometric boundary points, necessarily the unique zero and pole of \(x\). They are rational over its fixed field of definition. Thus choose a coordinate \(t\) there with
+\[
+ x=\lambda t^m,\qquad \lambda\ne0,\qquad m\ge1 .
+\]
+Enlarge this fixed field to \(K\) containing the \(m\)-th roots of unity. The rational function
+\[
+ r(t)=\frac{z(t)-1}{z(t)+1}
+\]
+takes the actual value \(\theta b/a\) at the specialization \(t=t_0\). Since
+\(z(t_0)^2=1+4\theta R/W_-^2\) grows without bound at the chosen embedding for \(b_0\beta<2\delta\epsilon\), while \(|t_0|\to\infty\) there, we have \(r(\infty)=1\).
+
+Choose a rational prime \(q\in(n/2,n]\) unramified in the **fixed** field \(K\) and avoiding the support of \(\lambda\). The polynomial \(T^m-x/\lambda\) is Eisenstein at a prime of \(K\) over \(q\). In particular \(t_0\) has degree \(m\) over \(K\), and \(t_0\mapsto\zeta t_0\) is an automorphism of \(K(t_0)\) for a primitive \(m\)-th root of unity \(\zeta\). The equality \(r(t_0)=\theta b/a\) shows \(\theta\in K(t_0)\), and therefore
+\[
+ h\!\left(\frac{r(\zeta t_0)}{r(t_0)}\right)\le2h(\theta)\le2\beta\log N.
+\]
+If the fixed rational function \(r(\zeta t)/r(t)\) were nonconstant, its value would have height at least \(h(t_0)-O(1)=(\log x)/m-O(1)\), by the fixed rational map height formula. After taking \(\beta<1/(4m)\) this is impossible. The ratio is therefore constant, and its value at infinity is \(1\). Thus \(r(t)\) is invariant under \(t\mapsto\zeta t\), i.e. it descends to a rational function of \(x=\lambda t^m\). If \(m=1\) the descent is automatic.
+
+Using the lift identity gives
+\[
+ u=(x+c)\frac{(1+r)^2}{4r},\qquad
+ v=-(x+c)\frac{(1-r)^2}{4r}.
+\]
+There are no poles of \(u\) except possibly over \(x=0,\infty\). Hence any finite zero or pole of the descended \(r(x)\) away from zero must be at \(-c\), of order at most one. Since \(r(\infty)=1\), its only possibilities are \(r=((x+c)/x)^j\) with \(j\in\{-1,0,1\}\). The case \(j=0\) is the discarded exact equality \(a=\theta b\). In either of the other two cases \(v=-c^2/(4x)\), whose log denominator is \(\log x-O_c(1)\) even after normalized extension of the field. This contradicts the \(O_{b_0}(1+h(\theta))\) log denominator bound for the actual \(v\), after shrinking \(\beta\) once more. There are finitely many fixed lifted curves and integers \(m\), so all these choices can be made uniformly. This proves (3).
