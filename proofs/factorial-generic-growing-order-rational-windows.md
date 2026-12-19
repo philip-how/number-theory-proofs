@@ -8,9 +8,9 @@ Fix a nonzero polynomial \(C\in\mathbb Z[T]\) and any integer radius \(H=H(X)\to
                  \left(\frac{\log X}{\log(2H)}\right)^{1/2},
                  (\log X)^{1/10}\right\}\right\rfloor .
 \]
-Thus \(W\to\infty\), \(W\le H^{1/2}\) for large \(X\), and \(\log H\gg(\log W)^3\). Choose a prime \(\ell\in[W^{1/16},2W^{1/16}]\), put \(E=\lfloor W^{1/16}\rfloor\), and consider primes \(p\in[X,2X]\) with \(p\equiv1\bmod\ell\).
+Thus \(W\to\infty\), \(W\le H^{1/2}\) for large \(X\), and \(\log H\gg(\log W)^3\). Choose a prime \(\ell\in[W^{1/5},2W^{1/5}]\), put \(E=\lfloor W^{1/5}\rfloor\), and consider primes \(p\in[X,2X]\) with \(p\equiv1\bmod\ell\).
 
-For all but a vanishing relative proportion of these primes the following holds simultaneously for *every* order-\(\ell\) character \(\chi\) on \(\mathbb F_p^\times\). Take all reduced rational anchors \(\lfloor ap/e\rfloor\), \(0<a/e<1,\ e\le E\), and endpoints \(0,p-1\). Around each anchor take its radius-\(H\) interval intersected with \([0,p-1]\). On every integer subinterval \(I\) of length at least \(HW^{-1/8}\), the values
+For all but a vanishing relative proportion of these primes the following holds simultaneously for *every* order-\(\ell\) character \(\chi\) on \(\mathbb F_p^\times\). Take all reduced rational anchors \(\lfloor ap/e\rfloor\), \(0<a/e<1,\ e\le E\), and endpoints \(0,p-1\). Around each anchor take its radius-\(H\) interval intersected with \([0,p-1]\). On every integer subinterval \(I\) of length at least \(HW^{-1/20}\), the values
 \[
                          \chi\bigl(n! / C(n)\bigr)
 \]
@@ -50,10 +50,9 @@ For any one such \(p\), averaging \(\chi(U)\) over its \(\ell-1\) nontrivial ord
 
 Within a block, divide the offsets into segments cut by separator steps. Pairs that cross at most \(2D\) separators contribute at most a constant depending on \(D\) times the sum of squares of segment lengths (use \(uv\le(u^2+v^2)/2\) for the finitely many neighboring segment index gaps). That segment sum is at most the number of offsets in the block plus \(W\) times the number of its nonseparator steps. All other pairs have the small joint mean from Section 2. Over all blocks of a window, Section 1 therefore bounds the expected total squared block sum, averaged over both primes and their order-\(\ell\) characters, by \(O_C(H)\). The same holds across different residue classes, even though the positions of the separator steps may depend on the class.
 
-For one prime sum these block energies over all \(\ell-1\) characters. Its expectation is \(O_C(H\ell)\). By Markov, the fraction for which this exceeds \(HW^{1/2}\) is \(O_C(\ell W^{-1/2})\). Union over \(O(E^2)\) anchors gives an exceptional relative fraction \(O_C(E^2\ell W^{-1/2})=o(1)\). On every remaining prime, the bound holds for every character individually and at every anchor. For any \(I\) of the given length, Cauchy–Schwarz on its complete blocks bounds the normalized character sum by
+For one prime sum these block energies over all \(\ell-1\) characters. Its expectation is \(O_C(H\ell)\). By Markov, the fraction for which this exceeds \(HW^{2/3}\) is \(O_C(\ell W^{-2/3})\). Union over \(O(E^2)\) anchors gives an exceptional relative fraction \(O_C(E^2\ell W^{-2/3})=o(1)\). On each other prime, Cauchy–Schwarz on the complete blocks in any \(I\) gives the sum over all nontrivial characters of squared normalized character sums bounded by \(O_C((H/|I|)W^{-1/3})\). In Fourier inversion use Cauchy–Schwarz once more, now over the characters, so the uniform frequency error from these complete blocks is
 \[
-         O_C\!\left(\sqrt{\frac{H}{|I|}}W^{-1/4}
-                         +\frac{W}{|I|}\right)
-                        =O_C(W^{-3/16})=o(1/\ell),
+ O_C\!\left(\sqrt{\frac{H}{\ell |I|}\,W^{-1/3}}\right)
+            =o(1/\ell) .
 \]
-including the two incomplete blocks. All nontrivial powers are among the tested characters. This proves uniform frequency by Fourier inversion; \(\chi(-1)=1\) for odd \(\ell\). No step infers anything about primes outside these local windows.
+The incomplete blocks can change any frequency by \(O(W/|I|)=o(1/\ell)\). This proves the claim since \(|I|\ge HW^{-1/20}\) and \(\ell\asymp W^{1/5}\). The same argument gives the tradeoff \(\ell\asymp W^a,\ E=\lfloor W^b\rfloor,\ |I|\ge HW^{-d}\) for positive fixed \(a,b,d\) with \(2a+2b+d<1\): choose an energy threshold \(HW^{1-q}\) with \(a+d<q<1-a-2b\). The conductor estimates remain valid since \(a<1/2\) and \(a+b<1/2\). Finally \(\chi(-1)=1\) for odd \(\ell\), so the same frequency estimate rejects both signs. No step infers anything about primes outside these local windows.
