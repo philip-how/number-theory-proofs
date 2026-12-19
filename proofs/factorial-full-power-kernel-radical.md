@@ -32,3 +32,20 @@ On the other hand, the [ideal-class smooth count](factorial-cubic-quintic-cofact
  \rho\!\left(\frac{d(1/4+\xi)\log M}{\log n}\right)+o(1)
 \]
 of generators in this region with all ideal factors of norm at most \(n\). When the argument of \(\rho\) is below one, all ideals are smooth. The fraction exceeds \(1/\ell\) by a fixed positive amount under the strict bound on \(\beta,\xi\), contradicting the Hilbert condition. No condition on balance of the primes of \(M\) was used.
+
+
+## Moving rational shifts and near-cubic cofactors
+
+Fix \(C>0\). Let \(U>0\) and \(V\ne0\) be rational of height at most \(n^C\) (height here is the maximum of the absolute reduced numerator and positive denominator). Set \(W=(U n!+V)/V\). The same radical lower bound \(n^\beta\), for every fixed \(\beta<4u_\ell/(\ell-1)\), holds for the \(\ell\)-power-free representative of this **relative** rational number. To define it, use the exponent in \(\{0,\dots,\ell-1\}\) congruent to \(v_p(W)\) for each prime; the sign does not matter for odd \(\ell\).
+
+In fact for each rational \(q\le y=n/(\log n)^3\) prime, \(v_q((U/V)n!)\ge2\) for all sufficiently large \(n\), by the factorial lower bound and polynomial height. Thus \(W=1+(U/V)n!\) is an \(\ell\)-th power locally at every such \(q\), including at \(\ell\). All primes of its \(\ell\)-power-free representative exceed \(y\), and the reciprocity, centered-box and friable ideal arguments apply with \(y\) replacing the smoothness cutoff \(n\). The strict exponent condition ensures the box sides and moment shifts are \(o(y)\), and \(\log y\sim\log n\), so the same Dickman comparison works.
+
+The principal case cannot occur either. If \(W=(a/b)^\ell\) with coprime integers \(a,b\), \(b>0\), the denominator \(b^\ell\) divides the reduced denominator of \(U/V\), since adding \(1\) to \((U/V)n!\) cannot enlarge its denominator. Thus \(a^\ell-b^\ell=\mu n!\) for a rational \(\mu=(U/V)b^\ell\) of polynomial height, and \(\log |a|=(1/\ell+o(1))\log(n!)\). The cyclotomic quotient \((a^\ell-b^\ell)/(a-b)\) has log magnitude \(((\ell-1)/\ell+o(1))\log(n!)\). Every prime factor other than \(\ell\) is \(1\bmod\ell\), because \(a,b\) are coprime and its ratio has exact order \(\ell\) modulo that prime. But these primes carry only \((1/(\ell-1)+o(1))\log(n!)\) of the full factorial valuation mass, by Legendre's formula and the prime number theorem in fixed progressions. The prime \(\ell\) costs \(O(n)\), and the multiplier's numerator contributes \(O_C(\log n)\). This contradicts the required size.
+
+For an actual owner \(p^r\mid n!+c\), suppose its cofactor is \(aY^\ell+B\) with positive integral \(a,Y\) and integer \(B\), and \(V=c-p^rB\) nonzero of polynomial height. Then \(W=(n!+V)/V=p^r aY^\ell/V\), whose \(\ell\)-power-free radical is at most \(p\,\operatorname{rad}(|aV|)\). (For rational \(a\), use both numerator and denominator.) Thus this proposed cofactor is impossible if that upper bound is \(\le n^\beta\).
+
+In particular, for fixed \(c\ne0\) and \(C_0>1\), no actual square owner \(n<p\le C_0 n\) for large \(n\) can have its cofactor within
+\[
+                      n^{\,2e^{2/3}-3-\epsilon}
+\]
+of an integer cube, for any fixed \(0<\epsilon<2e^{2/3}-3\). Indeed at \(r=2,a=1,\ell=3\) the upper bound is \(p|c-p^2B|\ll n^3(1+|B|)\), strictly below the exponent \(2e^{2/3}\). The residual \(V\) cannot be zero for the actual equation, since otherwise \(n!=p^r aY^\ell\) with \(p>n\). This is a near-cube exclusion at an actual individual square divisor, not a density or matching-window assertion. A general cofactor may be much farther from a cube.
