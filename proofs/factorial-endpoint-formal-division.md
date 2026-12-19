@@ -99,3 +99,22 @@ This is nonnegative (on the lower half compare the cosine with \(\cos r\) and th
 f(0)=\frac1{a_0-\ell+2\sqrt y\tan r}=\frac1{a_0+\xi\sqrt y}.
 \]
 Integrating the constant identity against \(f\), the expression in parentheses in (5) at \(Y=y\) is \(y/(a_0+\xi\sqrt y)\). Choose the profile tuned to the unique solution \(2t=a_0 y+\xi y^{3/2}\), \(0<y\le1\). The integral of the saving \(1-y\) through \(t=(a_0+\xi)/2\) is \(a_0/4+\xi/5\), proving (4) by the same budget subtraction as in (3).
+
+
+## Product budgets for one fixed pair of parent complements
+
+Fix \(s,h\ge1\), set \(U=\prod_{j=1}^{h}(s+j)\) and \(P(T)=\prod_{j=1}^{h}(s+j+T)-1\). For any set \(\mathcal P\) of distinct primes with the common transfer condition \(p^e\mid P(-p)\), put \(M=\prod_{p\in\mathcal P}p\) and \(Q(T)=\prod_{p\in\mathcal P}(p+T)\). Then the first \(e\) coefficients of the formal quotient \(P(T)/Q(T)\) at zero are integers, not merely those of a single-prime quotient.
+
+Indeed, suppose the coefficients through order \(i-1\) were matched by \(A(T)\in\mathbb Z[T]\), so \(P-QA=T^i F_i(T)\) with integral coefficients. For each selected prime, substituting \(-p\) shows \(p^{e-i}\mid F_i(-p)\). As \(i<e\), this gives \(p\mid F_i(0)\). Thus \(M\mid F_i(0)\), so the next coefficient \(F_i(0)/M\) is integral as well.
+
+Assume \(p\asymp Y\) throughout the selected primes, with \(Y\) sufficiently large compared with \(r(s+h)\), for an integer \(1\le r\le\min(e-1,\lfloor h/2\rfloor)\). Then the unused factor \(K=(U-1)/M\) satisfies
+\[
+                         K\gg r!(s/h)^r. 
+\]
+To see this put \(E_i=e_i(1/(s+1),\ldots,1/(s+h))\), the elementary symmetric sums with \(E_0=1\). The \(r\)-th coefficient of the quotient is \(K\) times the convolution of the coefficients of \(P(T)/(U-1)\) and \(\prod_{p\in\mathcal P}(1+T/p)^{-1}\). Its main coefficient before the factor \(K\) is \(U E_r/(U-1)\). Since \(M\mid U-1\) and \(Y\gg s+h\), there are \(O(h)\) selected primes. The absolute degree-\(j\) inverse coefficient, for \(j\le r\), is at most \((C h/Y)^j/j!\) for an absolute constant \(C\) (count multisets with repetition). Also
+\[
+ \frac{E_{r-j}}{E_r}\le\left(\frac{2r(s+h)}{h}\right)^j
+\]
+by extending each subset of size \(i\) with one of at least \(h-i\) omitted entries: \((i+1)E_{i+1}\ge(h-i)E_i/(s+h)\). Thus the ratio of all nonmain terms in absolute value to the main coefficient is at most \(\exp(C' r(s+h)/Y)-1<1/2\), for a sufficiently large constant. The quotient coefficient is a positive integer at most \(O(K E_r)\); use \(E_r\le(h/s)^r/r!\).
+
+For same-shift owners across an even gap, the fixed transfer is exactly of this form, by comparing the two factorial congruences and reflecting the factors. This is a product-budget constraint on multiple primes transferring between the same two parents. At square depth \(r\le1\), and there is no fixed transfer polynomial for an isolated owner; this argument gives no endpoint squarefreeness conclusion.
