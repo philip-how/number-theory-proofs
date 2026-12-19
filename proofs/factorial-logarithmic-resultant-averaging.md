@@ -54,3 +54,30 @@ For any normalized \(f\), evaluate the supremum in (3) at \(z=5r/4\) on \(r\in[4
   =\frac{(4/5)^4}{120}.
 \]
 Hence logarithmic weighting attains the optimal limiting homogeneous coefficient for (2)–(3) as \(\gamma\) tends to zero. This is an optimization of the endpoint average and pointwise exposure bound, not a claim that actual factorial triples saturate their arithmetic budget.
+
+## Exact optimum on a fixed relative interval
+
+There is also a closed scalar characterization of the best weight for any fixed \(\gamma\). Let \(a=\gamma^{1/4}\), and let \(\lambda_\gamma>(4/5)^4/120\) uniquely solve
+\[
+    \log(1/a)=\int_0^1
+        \frac{u^3(1-u)}{24\lambda_\gamma-u^4(1-u)}\,du.
+ \tag{4}
+\]
+The right-hand side decreases continuously from infinity to zero: its lower-denominator threshold occurs at the quadratic maximum \(u=4/5\) of \(u^4(1-u)\). In fact
+\(\inf_f\mathcal J(f)=\lambda_\gamma\), and (1) may be improved to \(B(\gamma)=120\lambda_\gamma\).
+
+To prove this, fix \(\lambda=\lambda_\gamma\) and define the increasing function \(u(z)\), \(a\le z\le1\), by integrating the right-hand integrand of (4) from zero to \(u(z)\) and equating the result to \(\log(z/a)\). Set \(r(z)=zu(z)\); it maps \([a,1]\) increasingly onto \([0,1]\). On the interior,
+\[
+       \frac{r(z)^3}{6}\left(1-\frac{r(z)}{z}\right)r'(z)
+                     =4\lambda z^3.
+ \tag{5}
+\]
+For any normalized \(g(z)=f(z^4)\), evaluate the supremum in (3) at \(z=z(r)\) to get, by (5), \(\mathcal J(f)\ge\int_a^1 4\lambda z^3g(z)\,dz=\lambda\).
+
+For equality take the positive solution \(g_*\) of
+\[
+         \frac{d\log g_*}{d\log z}=-\frac{u(z)}{1-u(z)}
+\]
+and scale it so that \(\int_a^1 4z^3 g_*(z)\,dz=1\). It extends continuously to the endpoints: in the \(u\) coordinate its logarithmic derivative is the bounded function \(-u^4/(24\lambda-u^4(1-u))\). At fixed \(0<r<1\), for \(z>r\) the derivative of \(g_*(z)(1-r/z)\) has the sign of \(r-zu(z)\), so its maximum is attained at \(z=z(r)\). This gives equality in the lower bound using (5); \(f_*(x)=g_*(x^{1/4})\) is an admissible continuous density for the weighted endpoint proof.
+
+For example, at \(\gamma=1/10\), \(120\lambda_\gamma\approx0.73960\) (versus \(0.84389\) for the explicit logarithmic weight and \(1.11111\) for uniform weighting). At this fixed endpoint ratio the same- and full-parity square cutoff coefficients permitted by the pure triple bound are respectively about \(0.50459\) and \(0.73782\), and the row-count factor \(\gamma^{3/4}\) is about \(0.178\). The quadratic maximum in (4) also gives \(\lambda_\gamma-(4/5)^4/120=O((\log(1/\gamma))^{-2})\) as \(\gamma\) tends to zero. The optimized coefficient concerns only the exposure method (2); it does not constrain the distribution of actual factorial roots beyond the arithmetic budget.
