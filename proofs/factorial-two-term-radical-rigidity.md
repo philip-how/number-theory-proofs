@@ -76,3 +76,26 @@ Any common root is \(-c\). In that case write \(Q=(x+c)F\), \(R=(x+c)G\), where 
  \ll (n!+c)D_0^{-1+1/d}.
 \]
 This forces \(D_0=(n!+c)^{o(1)}\), contrary to \(B\le H^{1-\eta}\). This completes the signed corollary. No claim is made about unrestricted sums of squares, where \(\theta=1\).
+
+## 5. Arbitrary sub-full multipliers for a fixed leading coefficient
+
+The same radical theorem holds for \(u+v=K(n!+c)\) with a fixed nonzero integer \(K\), with trivial split \(\{K n!,Kc\}\). Simply use the four terms \((K n!,Kc,-u,-v)\). The curve is still in \(x=n!,u\), since \(P(Kx,Kc,-u)\) is nonzero by homogeneity; the final graph polynomials sum to \(K(x+c)\). All radical and height bounds change by fixed constants.
+
+Consequently, for fixed \(d\ge2\), fixed nonzero leading coefficient \(a\), fixed nonzero \(c\), and fixed \(0<\eta<1\), there are no large solutions
+\[
+ n!+c=Bf(Y),\qquad 1\le B\le(n!+c)^{1-\eta},
+ \qquad \deg f=d,\quad {\rm lc}(f)=a,\quad
+ \|f\|_\infty\le(n!+c)^{\eta/(100d^2)}.
+\]
+There is no assumption on \(\operatorname{rad}(B)\). To see this, put \(N=n!+c\), \(W=N/B\), \(K=d^d a^{d-1}\), \(L(T)=daT+[T^{d-1}]f\), and \(R=K f-L^d\) as in the [depressed-power normalization](factorial-all-size-cofactor-classification-abc.md#2-excluding-a-nonzero-residual). For even \(d\), the leading coefficient must be positive for large \(Y\). Since \(W\ge N^\eta\), the leading term dominates, \(|Y|\asymp W^{1/d}\), and \(|L(Y)|\asymp W^{1/d}\). Write
+\[
+ K N=u+v,\qquad u=B L(Y)^d,\quad v=B R(Y),
+ \qquad \deg R\le d-2.
+\]
+For \(v\ne0\),
+\[
+ \operatorname{rad}(uv)\le B\,|L(Y) R(Y)|
+       \ll_{d,a} B\,\|f\|_\infty^d W^{1-1/d}
+       \le N^{\,1-\eta/d+\eta/(100d)}
+\]
+up to a fixed factor. By the scaled radical theorem this split must be trivial. Since \(|u|\asymp N\), it would force \(B L(Y)^d=K n!\). A prime in \((n/2,n]\) avoiding \(Kc\) cannot divide \(B\mid N\), and its valuation one in \(n!\) makes the equality impossible. If \(v=0\), then \(K N=B L(Y)^d\), giving \(\operatorname{rad}(N)\ll_{K}B|L(Y)|\ll N/W^{1-1/d}\); ordinary abc on \(n!+c\) contradicts this power deficit. The same statement holds with \(a\) in a fixed finite menu.
