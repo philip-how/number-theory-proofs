@@ -68,4 +68,21 @@ $
 $
 For $k>4R^4$ the absolute-value equation is positive definite and gives finitely many pairs. For $k<4R^4$, multiply by $4R^4-k$ to obtain a fixed generalized Pell equation $x^2-D b^2=N\ne0$. If $D$ is square, factor the left side over the integers. Otherwise the algebraic integer $x+b\sqrt D$ has fixed nonzero norm, hence its principal ideal divides $(N)$ in the real quadratic field's ring of integers. There are finitely many such ideals; among the generators of each ideal, the units of that real quadratic field form a finite sign choice times powers of a fixed fundamental unit, so only $O_{R,S}(\log X)$ can have both coordinates $O(\sqrt X)$. In the remaining case $k=4R^4$, one has $4R^4 b^2=S^4$, forcing $|R|=1$ and $S$ even, with $|b|=S^2/2$. Thus this Pell bound applies except when the reduced target is a reciprocal of an even integer, in which case the additional single $b^2$ slice may contribute $O(\sqrt X)$ primes. In particular for the unreflected exact quarter $F_q\equiv-c$ the cumulative count through $X$ is $O_c(\log X)$.
 
+## A shared prime cannot generally hit both a third and a sixth
+
+Allow fixed nonzero rational targets $\alpha,\beta$ for the factorials at $2k+h$ and $k+g$ for $p=6k+1$, respectively. This includes different integer shifts and Wilson-reflected targets (split their signs as above). Write $R_d(j)=u_j/v_j$ for the offset ratio at denominator $d$. Suppose both contacts occur with $|h|,|g|\le(1/18-\varepsilon)\log p/\log\log p$. For all sufficiently large $p$, this forces $k$ odd and
+$
+ E=\frac{\alpha^2}{\beta}\frac{R_6(g)}{R_3(h)^2}\in\{-1,1\}
+ \quad\text{as a rational identity.}
+ \tag{3}
+$
+Indeed the sixth-center product above gives $(F_{2k}^2/F_k)^6=(-1)^{k+1}$. The numerator and denominator of $E$ have log size at most $(2|h|+|g|)\log(2+\max(|h|,|g|))+O_{\alpha,\beta}(|h|+|g|+1)$. Thus the congruence after taking sixth powers and clearing denominators is an integer equality: the difference has absolute value $o(p)$. Positivity of sixth powers yields (3).
+
+For each fixed pair $\alpha,\beta$, there is at most one possible signed offset pair satisfying (3), uniformly in $p$. In fact put $A=\alpha^2/\beta$ and take $3$- and $2$-adic valuations of the rational identity. Since $v_3(R_d(j))=-j$ for $d=3,6$, and $v_2(R_6(j))=-j$, one obtains
+$
+ g=2h+v_3(A),\qquad
+ 2\big(h+v_2(R_3(h))\big)=v_2(A)-v_3(A).
+$
+The integer function $h+v_2(R_3(h))$ increases strictly on all of $\mathbb Z$: each forward step multiplies $R_3$ by $(3h+2)/3$ and hence increases the function by at least one. If $c$ is the same integer shift at both physical rows and $\gcd(c,6)=1$, the only candidate for any reflection pattern is $h=g=0$. For $|c|>1$, none of the four patterns then has $|A|=1$, so no common prime, even to the first power, can hit both corridors at these smaller widths. This does not address two unrelated primes.
+
 The evidence for these results is the proof above. A finite check up to $p=12{,}000$ verified 2,128 center identities, 53,072 offset transfers, and 655 actual divisibility hits across both branches, offsets from $-12$ to $12$, and shifts $\pm1,\pm2,\pm3$.
