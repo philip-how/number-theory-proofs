@@ -55,6 +55,14 @@ The log weight of primes at most \(n\) is \(O(n)\). Subtract both losses from th
 For (4), if \(p,q\le n^B\), each overlap costs at most \(4B\log n+O_c(1)\) even when \(p=q\). Summing over all other selected rows costs at most \((0.4+o(1))n\log n\), strictly below the kernel bound after dropping the small primes. In this case each vector has a prime private to the whole selection, with no ordering required.
 
 
+
+The same ordered sharing budget gives a quantitative bound for every product of a nonempty subfamily \(S\) in part (3):
+\[
+ \log\operatorname{sf}\!\left(\prod_{i\in S}N_i\right)
+ \ge |S|L-O_c\!\left((K+1)|S|L/\ell_3(n)\right).
+\]
+Indeed for any prime that occurs in \(j\) of the individual parity parts, the loss on multiplication is \(j-(j\bmod 2)\le 2\binom j2\). Charge it to the sum of pairwise log gcd's. Summing the bound for each row against all earlier rows charges each pair exactly once. Primes at most \(n\) may be ignored at the cost of a further \(O(n)\) in the resulting squarefree part's log mass.
+
 ## Entire cofactor banks across all near-linear owners
 
 Fix \(0<\epsilon<1\), and put \(P_0=n(\log n)^{1-\epsilon}\). There is a second way to combine many owner families under the same checked input. For every owner \(n<p\le P_0\), set \(H=\lfloor p/4\rfloor\). Take the family with \(d=p-2U,\ H\le U<2H\), from the [unbalanced construction](factorial-superlinear-cofactor-rank.md). In this range its smooth choices number \((1-o(1))H\), since \(\log p/\log(n/2)=1+o(1)\). All are admissible and \(M_d=N_{p,d}/|c|\) has no prime factor at most \(n\).
