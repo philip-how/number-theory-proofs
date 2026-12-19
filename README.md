@@ -4,6 +4,8 @@ Proofs, LaTeX sources, and Lean formalizations collected in December 2026. The g
 
 ## Selected results
 
+- **A wider exclusion band for prime divisors of shifted factorials.** On at least a constant times `X^(3/4) log X` rows, no prime divides the fixed shifted factorial in an endpoint band extending the Wilson budget by order `n^(1/4) log n`. This does not exclude square divisors beyond the band. [Proof](proofs/factorial-endpoint-averaged-prime-aperture.md)
+
 - **Factorial exclusions across growing denominators.** The same prime avoids every smooth shift in paired windows around a growing number of rational centers. Separately, prescribed sign vectors occur in arbitrary mesoscopic intervals at every eligible prime. Neither result controls all factors of a row. [Growing denominators](proofs/factorial-class-number-logarithmic-corridors.md) · [Generic patterns](proofs/factorial-generic-prescribed-signs.md)
 
 - **Smooth factorial comparisons with identical high cofactor digits.** At a given tame prime, arbitrarily precise nearby smooth integers can realize either square digit, even while preserving polynomially many top digits of trial quotients and the stated small-prime data. These are comparison integers, not factorials. [Proof](proofs/factorial-arbitrary-precision-smooth-comparisons.md)
