@@ -182,3 +182,35 @@ For sharpness let \(m=m_\epsilon(\delta)\) and take \(n=m\ell\). Write \(n!=k t^
  c=\epsilon k,\qquad B=k(t+\epsilon),\qquad R=\frac{t^m+\epsilon}{t+\epsilon}.
 \]
 For \(\epsilon=+\) the exponent is odd; for \(\epsilon=-\) every \(m\ge2\) is allowed. These are actual integer divisors and cofactors for large \(n\) and satisfy the power cap by the strict defining inequality. The same fixed factorial bins, with the remaining tail bounded by the primes \(q\le n/J+O(1)\) and residue weights at most \(m-1\), give \(\log k=(\log m+o(1))n\). The exact cap also holds: \((\ell!)^m\mid n!\), hence the \(m\)-th-power-free kernel \(k\) divides the multinomial coefficient \(n!/(\ell!)^m\), which is strictly less than \(m^n\) by the multinomial expansion. Thus these examples lie below the cap even with \(\kappa=\log m\). Consider the cover \(Y^2=R-1\) with unique finite branch \(a=1\), never resonant in these examples for large \(n\). Here \(R-1=t(t^{m-1}-1)/(t+\epsilon)\) is a polynomial with a simple zero at \(t=0\) and \(m-2\) distinct simple nonzero roots. Zero contributes only \(O(n)\) branch log weight because all primes of \(t\) are at most \(n\). For each nonzero root \(\alpha\), fixed-field abc on \(t-\alpha\) gives valuation-one weight \(\log t-o(F)\), because \(t\) has log prime support \(O(n)\). Thus the normalized discriminant is \(((m-2)/(2m)+o(1))F\) instead of the generic \(((m-1)/(2m)+o(1))F\). This proves sharpness in exponential scale. The sharpness examples use unrestricted divisors; powerful divisors were already covered by §1 for the much broader subfactorial range of shifts.
+
+
+## 8. Uniform loss bound for all subfactorial moving shifts
+
+For arbitrary moving \(0<|c|\) with \(\log(2+|c|)=o(F)\), and arbitrary \(B\le (n!+c)^{1-\delta}\) at fixed \(\delta>0\), define \(W'=\sum_{a:\,a\text{ finite},\,c\ne aB} w_a\). The normalized discriminant in (1), now denoted \(D_R\), still obeys
+\[
+       \max(0,W'-1)\log R-o(\log R)
+          \ \le\ D_R\ \le\ W'\log R+o(\log R).                           \tag{3}
+\]
+There is also a precise subsequence description of deficits. If the nominal coefficient \(W'\) fails by a fixed positive margin along an infinite sequence, a further subsequence lies on one fixed binomial model from §7. On that model write \(d_G=\deg G\). For each finite branch \(a\), let \(j_\alpha\) be the multiplicity of a root \(\alpha\) of \(G(s)-a\). Then along this subsequence
+\[
+  \frac{D_R}{\log R}
+    =\frac1{d_G}\sum_{a\ {\rm finite}}\sum_{\substack{\alpha\ne0\\G(\alpha)=a}}
+       \frac{d-\#\operatorname{cycles}(\sigma_a^{j_\alpha})}{d}
+        +o(1).                                                         \tag{4}
+\]
+Factors already covered by exact resonance can be read in the same formula if \(H\) is constant, but that case has no deficit relative to \(W'\).
+
+For the upper bound in (3), each noncoincident finite branch has total positive norm weight at most \(\log R+O(1)\), and powering inertia does not increase its permutation index. A coincident branch has \(R-a=x/B\), and \(\log B=o(F)\) since \(B=c/a\); it contributes only \(o(F)\). Infinity is again absent.
+
+For the lower bound, mark **all** the nonzero finite branches simultaneously in the surface argument of §3. With \(r\) such branches, the log canonical height after the blowup is bounded below by \(h(X)+(r-1)h(R)-O(1)\), and the contact count is at most \(O(n+\log|c|)+\log B+\sum_{a\ne0}\operatorname{radweight}(R-a)\). Off a fixed exceptional set, with each fixed small Vojta allowance the radical weights therefore sum to at least \(r\log R-O(\varepsilon F)-o(F)\). None exceeds \(\log R+O(1)\), so by comparing with the total positive valuation masses each nonzero branch then has full valuation-one weight up to \(O_f(\varepsilon F)+o(F)\). The zero branch has full weight by the same direct integer abc argument as §3. For \(r=0\) this already proves the statement without the surface. For \(r>0\), along a sequence with definite discriminant loss choose a small enough fixed allowance; the affected points must eventually lie on the fixed exceptional set. A further subsequence lies on a single component, and the binomial reduction from §7 gives \(R=G(s)\), \(B/c=H(s)\). This argument does not claim that a single finite set of models works for all possible loss margins.
+
+The \(s\)-coordinate has height \(F/m+o(F)\) and prime support \(o(F)\) in log weight, since \(x/c=\lambda s^m\). At each nonzero root \(\alpha\) of \(G-a\), three-term abc for \(s-\alpha\) gives valuation-one weight \(F/m-o(F)\), as the total positive valuation mass is at most \(h(s-\alpha)\le F/m+o(F)\). The valuation of \(R-a\) at these contacts is \(j_\alpha\). Extra weight from higher contacts is \(o(F)\) and the root \(\alpha=0\) costs only the support of \(s\), hence \(o(F)\). This proves (4) by tame inertia and \(\log R=(d_G/m)F+o(F)\). If \(H\) is constant, \(\log B=o(F)\) and §1 suffices. If \(H\) is nonconstant, a coincident branch \(c=aB\) would force \(H(s)=1/a\), impossible along an unbounded parameter sequence for any fixed nonzero \(a\).
+
+Finally, for a permutation \(\sigma\) on \(d\) letters and \(j\ge1\), the relative-index loss
+\[
+    j\frac{\operatorname{ind}(\sigma)}{d}
+          -\frac{\operatorname{ind}(\sigma^j)}{d}\le j-1
+\]
+follows cycle by cycle: on a cycle of length \(\ell\) the unnormalized loss is \((j-1)\ell-(j-\gcd(j,\ell))\). At a zero root the full loss \(j w_a\) is at most \(j-1+1\). Across all finite branches the sum of \(j-1\) is at most \(d_G-1\), because every such multiple-root contribution is a zero multiplicity of \(G'\) and the distinct fibers are disjoint; a zero root can occur in at most one fiber. The loss in (4) is thus at most one. This proves the lower bound in (3) along each putative counterexample subsequence and therefore uniformly.
+
+The constant one cannot be uniformly improved over all fixed covers and all \(\delta\). For any \(\delta<1/3\), take \(n!=k_3 t^3\), \(c=k_3>0\), \(R=t+1\), \(B=k_3(t^2-t+1)\), where \(k_3\) is the cube-free kernel. The regular cyclic cover \(Y^e=R-1\) over a fixed field containing the \(e\)-th roots of unity has noncoincident finite branch \(1\) of weight \(1-1/e\). But \(R-1=t\) is supported only at primes at most \(n\), giving \(D_R=O_e(n)=o(\log R)\). Taking arbitrarily large fixed \(e\) shows optimality of the uniform loss constant.
