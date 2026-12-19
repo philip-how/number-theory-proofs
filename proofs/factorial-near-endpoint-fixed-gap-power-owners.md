@@ -8,7 +8,7 @@ p^e\mid (p-1-s-h)!+c .
 \]
 In particular \(h=3,e=2\) excludes the same actual prime square on two rows three apart when \(p\) is at least a fixed constant times the complement squared. No condition on the rows' parity is imposed. This is a shared-owner exclusion, not a bound on isolated prime squares.
 
-The more general criterion in the proof treats different shifts. If the shift on the earlier row is \(c_0\) and that on the later row is \(c_1\), write \((-1)^h c_1/c_0=B_0/A_0\) in lowest terms, \(A_0>0\). The same exclusion holds whenever \(A_0\prod_{i=1}^h(s+i)-B_0\) has no factor of degree \(d\) over \(\mathbb Q\); in particular it holds if \(h\ge 4|B_0|+2\).
+The more general criterion in the proof treats different shifts. At the quadratic scale (d=2), the exclusion in fact holds for any two fixed nonzero shifts, without a factor-degree hypothesis (see below). If the shift on the earlier row is \(c_0\) and that on the later row is \(c_1\), write \((-1)^h c_1/c_0=B_0/A_0\) in lowest terms, \(A_0>0\). The same exclusion holds whenever \(A_0\prod_{i=1}^h(s+i)-B_0\) has no factor of degree \(d\) over \(\mathbb Q\); in particular it holds if \(h\ge 4|B_0|+2\).
 
 ## A bounded integer from the two lifts
 
@@ -90,3 +90,26 @@ p=\frac{E_3}{k}-\frac CB x+\frac{u+vk}{x}+\frac{w k^2}{x^3}
 Here \(w=B(-2a(0)^3+3a(0)b(0)-f(0))\ne0\): after multiplying by \(B^5\) it is \(-2C^3+3BCD-B^2F\), which divided by \(B^3\) is \(-(h-3)(h-1)(h+1)/480\). The terminal \(B_0\) term contributes \(O_h(k^{j-1}/x^{3j})=O_h(x^{-3})\), already covered.
 
 The candidate retaining all terms through \(1/x\) has denominator \(O_h(kx)\), and the error after that truncation is \(O_h((1+k^2)/x^3)\). For sufficiently large \(C_h\), their product is below one, forcing equality with the candidate. A sequence of solutions with bounded \(k\) is already ruled out because it has \(p\asymp_h x^3\). Along a sequence with \(k\to\infty\), however, the omitted term \(w k^2/x^3\) strictly dominates the remaining error. This rules out equality and proves the \(s^{7/3}\) cutoff.
+
+
+## Mixed shifts at the quadratic scale: no exceptional ratio
+
+For \(d=2\), no factor-degree condition is needed even when \(c_0\ne c_1\). Suppose there are infinitely many solutions and use the exact quadratic \(P(s)=T x^2+U x+W\) already obtained, with \(x=s+(h+1)/2\). The term from the fixed \(B_0\) does not enter the coefficient of \(x^{-1}\) in (2), because \(j=h-2\ge1\) and \(p\asymp x^2\). After dividing (2) by \(A_0\), compare this coefficient. With \(D=\binom h5\), the centered expansions give
+\[
+0=\frac{V(h-2)}{3T}
++\frac{-2B^3/A^2+3BC/A-D}{T^3}
+=\frac{V(h-2)}{3T}-\frac{A(h-2)(2h-1)(h+1)}{270T^3}.
+\]
+The calculation expands \(E_3/p,E_4/p^2,E_5/p^3\); absent terms have zero binomial coefficient. Thus \(T^2=(2h-1)/15\). Since \(T>0\) is rational and 15 is squarefree, \(T\) is an odd positive integer, \(h=(15T^2+1)/2\), and the quadratic in \(x\) has roots
+\[
+x_\pm=\frac{5T^2-1}{4T}\ \pm\ \frac{\sqrt{15T^2-2}}{2}.
+\]
+This follows by substituting \(U=-(h-2)/3\) and \(W=-(h+1)(T/12+(h-2)/(36T))\).
+
+Writing \(Q_0(x)=\prod_{i=1}^h(x+i-(h+1)/2)\), the necessary divisibility by \(P\) would imply \(Q_0(x_+)=Q_0(x_-)\); both values would have to be \(B_0/A_0\). When \(T=1\) one has \(h=8\), \(P(s)=s^2+7s+9\), and \(Q_0(s+(h+1)/2)\) has remainder \(-72s-423\) modulo \(P(s)\), from the four paired factors \((1,6),(2,5),(3,4),(7,8)\). No constant \(B_0/A_0\) can cancel this linear term.
+
+When \(T>1\), choose an odd prime \(\ell\mid T\) and any valuation over \(\ell\) in the field containing \(x_\pm\). The midpoint \(x_*=(5T^2-1)/(4T)\) has strictly negative valuation, while \(y=\sqrt{15T^2-2}/2\) is a unit. All coefficients of \(Q_0\) are integral at \(\ell\), since their denominators are powers of 2. The difference quotient
+\[
+\frac{Q_0(x_*+y)-Q_0(x_*-y)}{2y}
+\]
+has leading term \(h x_*^{h-1}\) as a polynomial in \(x_*\), with all lower terms integral at \(\ell\) after evaluating \(y\). Since \(h=(15T^2+1)/2\) is a unit at \(\ell\), this leading term has strictly smaller valuation than all the others. The difference quotient is nonzero, as desired. This excludes every remaining fixed ratio at depth \(h-1\) in the quadratic cone.
