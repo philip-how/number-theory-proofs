@@ -56,3 +56,14 @@ There is also a form for growing \(h\). Fix a kernel exponent \(4\sqrt{\mathrm e
  |\operatorname{sf}_{\rm signed}(\Delta)|>(n+h)^{4\sqrt{\mathrm e}-\eta}.
 \]
 Indeed \(\log A=o(n\log n)\), so \(|\Delta|\) stays within the theorem's \( (n+h)^{\kappa_0(n+h)}\) size for suitable \(\kappa\). For \(c>0,c'=\pm1\) the square branch is impossible by the same factorization, uniformly in this lag. This is a signed squareclass restriction rather than a uniform lower bound of power size for the product gap at growing lags.
+
+
+## Order reversal and quartic-scale locality
+
+The sign \(t>0\) itself does not require the small-product window. For fixed \(\epsilon>0\) and \(1\le h\le(1-\epsilon)n\), if \(e,J\) are nonzero they have opposite signs. Otherwise \(qJ+eR^k=E=c'-Ac\) would give \(q+R^k\le |E|=O(A)\) using integrality of \(|J|,|e|\). But \(qR^k=F'+c'-eR^k\ge F'-O(A)\), and hence \((q+R^k)^2\gg F'\), contradicting \(A^2=o(F')\) in this lag range by Stirling's formula. This applies whether or not the individual shifts are positive.
+
+For fixed \(h\) and nonzero \(|eJ|\le n^K\), the original equation also locates the owners at a very large scale. In terms of \(X_0=P^r\) it gives
+\[
+ X_0^2=\frac{J^2}{At}F+O(n^{C_1} X_0+n^{C_1})
+\]
+for fixed \(C_1\) depending on the polynomial window, \(h,c,c'\). The coefficient of \(F\) is positive and polynomially bounded above and below. Taking the positive root gives \(P^r=|J|\sqrt{F/(At)}+O(n^{C_2})\) for fixed \(C_2\), and \(R^k\) is determined by \(R^k=A P^r+J\). Thus for square owners a polynomial product window lies near a quartic factorial scale, not in the generic medium prime band. The [moving-multiplier count](factorial-moving-multiplier-near-squares.md) extends the pair exclusions on a density-one set without the sign restrictions or the fixed bound \(h\le3\).
