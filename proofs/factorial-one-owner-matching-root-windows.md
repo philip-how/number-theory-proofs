@@ -128,6 +128,8 @@ Modulo \(h\) this forces \(h\mid16d^2(4bd+D^2)\). Write \(K=16d^2(4bd+D^2)/h\). 
 
 ## Pointwise square spacing well above the cube-root centre
 
+The following are the first cases of the [fixed-level Dickson hierarchy](factorial-square-owner-dickson-hierarchy.md). They are included here with their low-degree calculations.
+
 Fix the finite shift set. For some constants \(R_0>0,\eta_0>0\), all sufficiently large \(n\) have the following pointwise bound. If two distinct prime-square owners \(p<p+h\) have \(p\ge R_0 F^{1/3}\), with \(F=n!\), then
 \[
                          h>\eta_0 (p^4/F)^{2/5}.
