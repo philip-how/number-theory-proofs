@@ -39,4 +39,4 @@ Now keep \(c\) fixed. For each positive \(u\le H=C\sqrt X\) there are two nonzer
                        4\sum_{u\le H}u\log u+O_c(H^2)
                            =(C^2+o(1))X\log X .
 \]
-Thus the row count at that sign is at most \((C^2+o(1))X\); adding both signs proves the claim. The finitely many nonzero center or small markers contribute no large primes. The same calculation with \(H=o(\sqrt X)\) gives the density-one conclusion.
+Thus the row count at that sign is at most \((C^2+o(1))X\); adding both signs proves the claim. The finitely many nonzero center or small markers contribute no large primes. The two exact exceptional lines themselves contain only \(O(X/\log X)\) rows, by the prime number theorem upper bound. Thus adding them back does not change either the leading dyadic bounds or the density-one conclusion for \(H=o(\sqrt X)\). Since the markers depend on \(c^2\), the count also applies to either sign of a fixed \(|c|\) simultaneously.
