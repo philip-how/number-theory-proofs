@@ -6,7 +6,7 @@ Proofs, LaTeX sources, and Lean formalizations collected in December 2026. The g
 
 - **Distinct nonzero-valuation primes in short factorial windows.** Match fixed shifts to distinct primes with valuation nonzero modulo a chosen prime. For opposite shifts, every row in a window just below square-root length gets an odd-valuation prime in one sign. This is not full squarefreeness. [Power-class proof](proofs/factorial-short-window-power-class-matching.md) · [Ordinary matching](proofs/factorial-short-interval-prime-matchings.md) · [Very short windows](proofs/factorial-local-prime-matchings-ratio-method.md)
 
-- **Two-adic restrictions on actual square-divisor cofactors.** A sharper norm-denominator bound holds in explicit residue classes, with sharp square-root discrepancy in any translated window. [Proof](proofs/factorial-two-adic-cofactor-gates.md)
+- **Two-adic restrictions on actual square-divisor cofactors.** A sharper norm-denominator bound holds in explicit residue classes, with sharp square-root discrepancy in any translated window. [Proof](proofs/factorial-two-adic-cofactor-gates.md) · [Prime indices](proofs/factorial-two-adic-prime-indices.md)
 
 - **A wider exclusion band for prime divisors of shifted factorials.** On at least a constant times `X^(3/4) log X` rows, no prime divides the fixed shifted factorial in an endpoint band extending the Wilson budget by order `n^(1/4) log n`. This does not exclude square divisors beyond the band. [Proof](proofs/factorial-endpoint-averaged-prime-aperture.md) · [Growing depths](proofs/factorial-high-depth-endpoint-packing.md)
 
