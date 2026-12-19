@@ -57,3 +57,10 @@ These sums are empty if \(2H\le n\).
 For \(q>\max(2H,n)\), the same condition shows that \(q\) can occur in at most two transforms, since each \(U\)-residue occurs at most once in the interval. If \(q\) is shared by \(d\ne e\), it divides \(d+e=2(p-U-U')\): it cannot divide \(d-e\), whose absolute value is below \(2H\). There are \(O(H)\) possible sums \(U+U'\), and \(0<p-U-U'\le p\). Since \(H^2>p\) for large \(n\) (using \(2\gamma>\beta\) on the capped branch and \(H\asymp p\) otherwise), at most one prime \(>2H\) can divide \(p-U-U'\) for each sum. The total log weight of shared high primes, summed over the rows, is therefore also \(O_\beta(H\log n)\).
 
 A transform without a private parity prime above the cutoff has all its odd-valuation weight in these two budgets. Those with squarefree part \(>W\) each cost at least \(\log W\), so there are at most \(O_{\beta,\gamma}(H\log\log n/\log n)\) of them. The remaining kernels occur on \(n^{1/2+o(1)}\) labels from the previous section, a smaller order since \(H\gg n\). This proves the exceptional count, uniformly in \(p\). A private parity coordinate proves linear independence of each of the surviving rows.
+
+
+In fact, after deleting the same order of exceptions, at least \(\tfrac12\log W\) of each remaining row's parity log weight is private and above \(\max(n,2H)\): for any nonsmall row where this fails, the low and shared budgets absorb at least \(\tfrac12\log W\). One can raise the prime cutoff too. For \(2H\le T\le n^C\) with fixed \(C\), the log weight of parity primes up to \(T\), summed over rows, is \(O_C(H\log n+T)\) by the same count of at most \(2(H/q+1)\) incidences. The shared high-prime budget is unchanged. Thus outside
+\[
+ n^{1/2+o(1)}+O_C\!\left(\frac{H\log n+T}{\log W}\right)
+\]
+labels, a parity log weight of at least \(\tfrac12\log W\) is private and supported above \(\max(n,T)\). For example \(T=H(\log n)^2/(\log\log n)^2\) gives \(O(H/\log\log n)\) exceptions.
