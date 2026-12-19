@@ -149,3 +149,12 @@ As \(u,v\) are coprime and \((a,b)=1\), the Euclidean identity gives
       =\frac{L_m}{v}+O_\kappa(n+m).
 \]
 The resonance itself forces \(n,m\) comparable for fixed \(\kappa\), by comparing the two expressions for \(\log|W|\) and the bounded exponents. Thus (5) really gives gcd of factorial logarithmic size, whereas nonresonant pairs have subfactorial logarithmic gcd. The sharp examples in the threshold result are the cases \(u=1,v=2\) or \(3\).
+
+
+The resonance requirements on the row-by-row exponential heights are themselves sharp. For fixed coprime \(1\le u<v\), take \(n=u j\), \(m=v j\) and \(W=\pm j!\). The shifts prescribed by (5) have magnitudes
+\[
+ \frac{(u j)!}{(j!)^u},\qquad \frac{(v j)!}{(j!)^v}.
+\]
+These multinomial coefficients are bounded by \(u^n\) and \(v^m\), respectively, and their logarithms are \(n\log u+o(n)\) and \(m\log v+o(m)\). The lower bounds forced by factorial valuation residues are exactly these exponential rates. Their gcd has log \((1+o(1))\log(j!)\).
+
+This gives one further sign refinement of the uniform threshold. With \(n<m\), every nontrivial resonance has \(u<v\) for large indices: the exponents are bounded, and \(L_n/u\) and \(L_m/v\) differ only by \(O(n+m)\), so \(u>v\) is impossible and \(u=v\) gives \(u=v=1\). If the earlier shift is negative and the later shift positive, (5) needs \(W<0\), \(u\) even and \(v\) odd. The smallest possible pair is \((2,3)\), so \(\log 3\) is the sharp common exponential threshold also in this sign direction. For earlier positive and later negative the smallest pair is \((1,2)\); both negative allows \((1,2)\) with \(W>0\). Between the finitely many permitted rational index ratios \(v/u\), the whole-gcd bound remains subfactorial even above the corresponding common threshold.
