@@ -153,3 +153,16 @@ For thirds use the [classical cubic factorial identity](factorial-jacobi-anchor-
 For quarters, for \(p=4m+1=a^2+b^2\) the [classical quartic identity](factorial-interior-jacobi-tubes.md#quartiles) gives \(4a^2(m!)^4\equiv-1\bmod p\), hence \(4b^2(m!)^4\equiv1\bmod p\). In the same windows one has \(|b|=\gamma_s(0)^2/2\), now using steps \(j-1/4\), because the denominator-cleared signed square-root congruence has size \(p^{1/2+2\eta+o(1)}<p\). Positive and zero offsets give a noninteger value; negative offsets \(\le-2\) leave a denominator divisible by 5. The only remaining lower offset is \(s=-1\), giving \(|b|=8\) and \(a^2=4n-59\), a nonsquare modulo 3. Its reflected candidate has offset \(+1\), hence \(3a^2=4n-193\), impossible because \(n\equiv22\bmod25\) makes the right side divisible by 5 but not 25.
 
 For the exact sixths, the [sextic identity](factorial-jacobi-anchor-square-gates.md#a-single-formula-for-the-three-anchors) gives \(A^4(m!)^6\equiv(-1)^{m+1}\bmod p\), with \(4p=A^2+3b^2\) and \(A\equiv1\bmod3\). At the first sixth \(m=n\) is odd, so a signed contact gives \(A^4\equiv1\bmod p\) with \(p\equiv3\bmod4\), and therefore \(A^2\equiv1\bmod p\). As \(A^2<4p\) and \(A^2\equiv p\equiv1\bmod3\), one has \(A^2=1\) or \(A^2=1+3p\). The latter gives \(b^2=2m\), impossible for odd \(m\). The former gives \(b^2=8m+1=8n+1\), a nonsquare modulo 5 on this progression. At the fifth sixth \(n=5m\) is already impossible because \(n\equiv2\bmod5\). These are restrictions at specified interior lines and windows, not on all intermediate primes.
+
+
+**An effective neighborhood with a growing lag menu.** In §3 one can simultaneously take
+\[
+       |u|\le 2^{(\log_5 t)^\rho},\qquad
+       h\le c_{D,\rho}\sqrt{\frac{\log_6 t}{\log_7 t}},
+       \qquad 0<\rho<1,
+\]
+for sufficiently small \(c_{D,\rho}>0\), still with the opposite-sign lag four omitted. This version uses the degree-tracked effective abc argument of §1 rather than a uniform constant in the moving binary forms theorem. For the monic composite \(P_h(T^D+u)\mp1\), its degree is \(Dh\) and its log coefficient height is \(O_D(h\log(2+h+|u|))\). The parameter in the cited Belyi construction may therefore be bounded by
+\(\exp(C_Dh^2\log(2h))(1+\log(2+|u|))\).
+The displayed restrictions bound it by a fixed constant times \((\log_5 t)^{\rho+C'_D c_{D,\rho}^2+o(1)}=o(\log_5 t)\). Thus the four-high additive error is \(o(\log t)\). The resulting log radical lower bound \((Dh-1-1/8)\log t-o(\log t)\) again contradicts the loss \(D\log t\) from a shared prime \(p^2\) with \(p>n+h\).
+
+The refined congruence \(n\equiv397\bmod450\) used in §6 is also verified in the linked Lean file; the analytic band exclusions deduced from it are proved in the text.
