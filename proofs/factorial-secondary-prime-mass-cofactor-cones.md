@@ -128,3 +128,30 @@ Then \(n!+c=p^k\bigl(|cD|r^k d^k p^k +c r^k-|cD|d^k\bigr)\). The quadratic value
                   +\tfrac12\log(|D|/|c|)+o(n).
 \]
 For the constant-coefficient consequences take \(D=5\) for any negative \(c\), and \(D=-1\) for any positive \(c\). An arbitrarily moving multiplier with \(\log|c|=o(n)\) also preserves their fixed exponential imbalance lower bounds. The larger-discriminant family in (6) is combined over both signs, as before.
+
+## 5. Primitive norm factors and a three-factor equality case
+
+The basic gcd bound applies to the norm of any primitive algebraic integer in \(\mathbb Q(\sqrt D)\), where primitive means not divisible by a rational prime in its full ring of integers. An inert prime dividing its norm would divide the element as a rational prime, and a ramified prime contributes valuation at most one: its squared prime ideal is the rational prime ideal. Thus its factorial gcd is bounded by \(\sqrt{n!}\exp(-n\lambda_D+o(n))\), with the same moving-discriminant conventions (ramified loss is at most \(\log|\Delta|\)).
+
+There is also a set version. Suppose \(n!\) factors as \(\prod_{i=1}^j A_i\), where each \(A_i\) is the absolute norm of a primitive element of a fixed quadratic field with character \(\chi_i\). One may allow some unconstrained factors. For any chosen collection of factors, if every factor *outside* the collection is a primitive norm, the chosen factors must together carry the prime powers in
+\[
+              S=\{q:\chi_i(q)\ne1\text{ for all outside }i\},
+\]
+apart from at most one copy per outside factor at each ramified prime. This is a simultaneous form of (5). Write \(\delta_S\) for the density of the corresponding unramified sign class. The log mass is
+\[
+                     \delta_S\log n!+n C_S+o(n).
+\]
+Here \(C_S=\sum_q(1_S(q)-\delta_S)\log q/(q-1)\), with the prime sum interpreted by ordinary increasing-prime limits. To see convergence and the asymptotic, expand \(1_S\) at unramified primes as \(2^{-j'}\prod_i(1-\chi_i(q))\) over the \(j'\) outside fields and group the trivial characters into \(\delta_S\). Apply (4) to each nontrivial quadratic character and add the correction for the finitely many ramified primes. Thus at exact equality of the leading logarithmic sizes, a positive secondary coefficient still forces an exponential imbalance.
+
+Here is an example on the same square-owner problem, but with **three** factors. For all sufficiently large \(n\) there are no integers \(r,d,u\ge1,\ p\ge2\) with
+\[
+       n!= (r^2p^2-1)(d^2p^2+1)(5u^4p^4-1),
+       \qquad \log\big(r^3/(d u^2)\big)\le 1.4n .
+\]
+In particular this excludes the corresponding prospective quadratic owner of \(n!-1\), since the product on the right is \(1\bmod p^2\). The last two factors are absolute values of primitive quadratic norms (from \(\mathbb Q(i)\) and \(\mathbb Q(\sqrt5)\)). Force into the first factor the primes inert or ramified in both. The unramified density is \(1/4\) and the coefficient is
+\[
+ C_S=\frac{-C_{-1}-C_5+C_{-5}}4+\frac{\log2}{2}.
+\]
+Indeed the product character has discriminant \(-20\); at 2 the unramified polynomial in character values gives \(1/2\) and the actual indicator is one, while at 5 both are zero. The preceding bounds for \(\lambda_{-1},\lambda_5\) give \(-C_{-1}>2(0.59)-\log2\), \(-C_5>2(1.02)-\log5/4\). Also \(C_{-5}>-0.663\): \(L'(1,\chi_{-5})<0\) by grouping the positive residues \(1,3,7,9\) and the negative residues \(11,13,17,19\bmod20\). The terms in each later group have the required sign by monotonicity of \((\log t)/t\) for \(t\ge3\); in the initial group the sum over positive residues exceeds that over negative residues. The first possible inert prime is at least 11, so the absolute inert correction is at most
+\(2(121/120)[(\log11)/121+(1+\log11)/11]<0.663\).
+Thus \(C_S>0.71\). On the other hand the first factor log minus \(\tfrac14\log n!\) is \(\tfrac12\log(r^3/(d u^2))-\tfrac14\log5+O(1)\). It cannot absorb the required secondary mass. This is an example of the simultaneous test, not a claim about arbitrary cofactors of \(n!-1\).
