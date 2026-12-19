@@ -47,3 +47,9 @@ Fix \(0<\delta<g\) and group the eligible complements ranging from \(\delta\sqrt
 (1-(z/g)^2+o(1))X/\log X
 \]
 uniformly at fixed \(\delta\) (an additive \(o(X/\log X)\) suffices). The spacing rule bounds the chosen incidences by at most \(2B\log X/(\tau\sqrt X)+1\) times that prime count. On the scale \(B\sqrt X\log X\) the charge is therefore at most \(\frac2\tau(1-(z/g)^2)+o(1)\); separately the actual charge is at most the Wilson budget, which gives \(z/2+o(1)\) at the same scale. The factor \(1/2\) in the integral comes from spacing two of the complement indices, so \(B\) buckets cover a normalized interval \(2B/\sqrt X\). Sum the smaller of the two bounds over the blocks. Complements below \(\delta\sqrt X\) have total Wilson capacity \(O(\delta^2 X\log X)\). Any unused terminal partial block costs \(o(X\log X)\). Let \(\delta\downarrow0\), subtract the resulting total charge from the log-row mass \((1/2+o(1))X\log X\), and divide by \(\log X\). This yields (1).
+
+## Either parity
+
+The proportional-endpoint statement (1) holds on either parity as written. The only identically zero markers are \(s=0,c=1\) and \(s=1,c=-1\); all chosen witnesses at such a complement charge at most \(\vartheta(X+2)=O(X)\), which is \(o(X\log X)\). Exclude the zero bucket from the capacity calculation and include this harmless extra charge.
+
+For the slowly growing depth statement, allow either parity by replacing \(G_*\) with the smoothed baseline from [equation (3) in the aperture note](factorial-endpoint-averaged-prime-aperture.md#including-a-parity-with-a-zero-wilson-marker), with \(k=m=1\) and the zero count at the current depth \(e_X\). The smoothed count is \(O(x)\) and its derivative is \(O(1)\) uniformly in \(e_X\) by the same Brun–Titchmarsh argument, so all narrow aperture estimates retain their leading constants. The zero bucket contributes at most its smoothed budget.
