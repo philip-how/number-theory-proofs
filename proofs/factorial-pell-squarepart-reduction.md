@@ -2,6 +2,8 @@
 
 *AI-assisted proof note, December 2026. This is an exact least-solution reduction using the checked effective radical theorem. It gives no squarefree-infinitude theorem.*
 
+**Unconditional refinement.** The [factorial valuation-mass argument](factorial-valuation-mass-pell-primitivity.md) gives maximal-order primitivity for the nonprincipal case without the radical theorem. The [canonical midpoint argument](factorial-canonical-midpoint-and-cofactor-exclusions.md) then gives the least-ordinate statement in that case unconditionally, and identifies its continued-fraction midpoint. The original conditional argument below is retained for comparison.
+
 Fix a squarefree positive integer \(c\) and a sign \(\epsilon\in\{1,-1\}\). For large \(n\), write
 \[
  N=n!/c=K T^2,\qquad N+\epsilon=J B^2
