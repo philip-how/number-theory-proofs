@@ -12,7 +12,7 @@ If \(Q(X,Y)=R\) at integers \(X,Y\), write \(z=(X,Y)\). Then for every fixed \(\
 
 In particular, for \(R=XY\) with \(X,Y>0\), the ratio \(X/Y\) cannot approach a fixed positive algebraic ratio with polynomially small relative error. The same conclusion is uniform for positive rational target ratios of sufficiently small power height, after decreasing \(\kappa\). For the form \(Q=X^2+Y^2\), the statement gives angular gaps near those same directions. Every powerful \(B\), including all actual square multipliers, lies under the cap for large \(n\) by the [checked abc size reduction](factorial-all-size-cofactor-classification-abc.md#1-a-radical-reduction-for-powerful-multipliers). These gaps do not imply that any fixed shifted factorial sequence has infinitely many squarefree terms.
 
-## 1. Two variants of signed radical rigidity
+## 1. Signed radical rigidity over a fixed field, without a denominator cap
 
 For a number field \(E\) and finitely many prime ideals \(S\), define the log support of \(u,v\in E^\times\) outside \(S\) as
 \[
@@ -22,25 +22,19 @@ For a number field \(E\) and finitely many prime ideals \(S\), define the log su
 \]
 This is a union of supports, so cancellation in \(uv\) does not remove a prime. Over \(\mathbb Q\) write \(\mathcal R\) for \(S=\varnothing\).
 
-Fix a number field \(E\), \(S\), nonzero \(c\in E\), and \(0<\nu<1\). Then for large \(n\) every nonzero \(S\)-integral pair \(u+v=n!+c\) with \(\mathcal R_{E,S}(u,v)\le(1-\nu)\log(n!)\) is the trivial pair \(\{n!,c\}\). In the rational case the same conclusion holds for \(u,v\in\mathbb Q^\times\) with
+Fix \(E,S\), nonzero \(c\in E\), and \(0<\nu<1\). Then for large \(n\) every pair \(u,v\in E^\times\) with \(u+v=n!+c\) and
 \[
-      \mathcal R(u,v)\le(1-\nu)\log(n!),\qquad
-      \log \operatorname{den}(u)\le \lambda_\nu\log(n!)                      \tag{1}
+                   \mathcal R_{E,S}(u,v)\le(1-\nu)\log(n!)
 \]
-for some \(\lambda_\nu>0\) depending also on the fixed rational shift. A fixed denominator of \(c\) only changes constants, and \(\operatorname{den}\) denotes the positive reduced denominator.
+is the trivial pair \(\{n!,c\}\). **No denominator cap is needed.**
 
-For both versions apply four-term SharpHigherABC to \((n!,c,-u,-v)\) over the fixed base field, with extension field equal to base. Its height is at least \(\log(n!)-O_c(1)\) from the first two coordinates. The logarithmic radical is at most the stipulated support bound plus \(O_{E,S,c}(n)\), counting the factorial's primes and finitely many fixed primes. The theorem thus forces a fixed affine plane curve in \(x=n!,u\), exactly as in the [integer radical theorem](factorial-two-term-radical-rigidity.md). The curve depends on the radical margin \(\nu\), not on \(\lambda_\nu\).
+Apply four-term SharpHigherABC to \((n!,c,-u,-v)\) over the fixed base field, with extension field equal to base. The height is at least \(\log(n!)-O_c(1)\); the radical is at most the stipulated support plus \(O_{E,S,c}(n)\). Thus a fixed affine plane curve in \(x=n!,u\) contains the proposed violations, just as in the [integer radical theorem](factorial-two-term-radical-rigidity.md).
 
-In the fixed-\(S\) case the graph reduction of that proof works over \(E\). For clarity, on the projective normalization let \(D\) be the union of poles of \(x,y\) and zeros of \(x\). Positive genus is excluded by Siegel. In genus zero, three points of \(D\) give the fractional linear parameter used in that proof; \(t\) and \(1-t\) are units outside fixed bad primes and those over \(p\le n\), so their three-term abc bound contradicts factorial height. With at most two points of \(D\), \(x=\alpha t^m\) with \(t\in E\), and a rational prime in \((n/2,n]\) unramified in \(E\), outside the fixed set and the support of \(\alpha\), forces \(m=1\). The other coordinate is then a Laurent polynomial in \(x\). If a negative term is present, at such large good primes its lowest exponent gives a negative valuation inconsistent with \(S\)-integrality. Thus \(u=P(n!)\), \(v=n!+c-P(n!)\) for a fixed polynomial over \(E\).
+On the smooth projective normalization of each nonvertical component, now mark **only zeros and poles of \(x\)**, not poles of \(u\). This makes denominator sizes irrelevant: outside fixed primes and the primes above \(p\le n\), the map \(x\) extends over the model, and \(x=n!\) reduces to a nonzero finite value, so the lifted point avoids the entire marked boundary. The truncated count is thus \(O_E(n)\). If \(K_C+D\) has positive degree, choose a small positive multiple of \(x^*\mathcal O(1)\) dominated by it in degree. The checked fixed-curve truncated Vojta inequality then gives \(h(x)=O(n)\) off a finite exceptional set, a contradiction. Components not defined over \(E\) have \(E\)-points only in the finite intersections with conjugates; singular affine points and vertical components contribute finitely many factorial rows.
 
-For (1), work component by component over \(\mathbb Q\), take the projective normalization \(C\), and let \(D\) be the same reduced boundary. At all good primes not dividing \(x\,\operatorname{den}(y)\), the point reduces off \(D\): the affine normalization with \(x\) inverted is finite over the model for \(\mathbb Q[x,x^{-1},y]\), and spreads out outside finitely many fixed primes. Consequently the truncated counting function is bounded by
-\[
-        N_D^{(1)}\le O(n)+\log\operatorname{den}(y).
-\]
-If \(\deg(K_C+D)>0\), choose a fixed \(\mu>0\) with \(K_C+D-\mu x^*\mathcal O(1)\) ample. Its height is bounded below, so \(h_{K_C+D}\ge\mu\log(n!)-O(1)\). The checked truncated Vojta inequality for rational points, with \(\mu/2\) as its allowance and ample height \(h_x\), gives a contradictory upper bound for sufficiently small \(\lambda_\nu\): the rational discriminant term is zero, and the proper closed exceptional set on a curve has finitely many points. There are only finitely many fixed components, so take the minimum of their allowed denominator exponents. Otherwise \(\deg(K_C+D)\le0\) implies genus zero and exactly two points of \(D\) (the zeros and poles of nonconstant \(x\) supply at least two). The same monomial argument gives \(m=1\). If \(y\) had a lowest negative exponent \(-j\), then for every prime of \(x=n!\) outside a fixed finite set one has \(v_p(y)=-jv_p(n!)\). This would give \(\log\operatorname{den}(y)\ge j\log(n!)-O(n)\), impossible after taking \(\lambda_\nu<1/2\). Hence the polynomial graph conclusion holds for (1) too.
+There must be at least one zero and one pole of \(x\). The remaining case is therefore genus zero with just these two geometric points, both rational over \(E\) by uniqueness. Parametrize by \(x=\lambda t^m\) over \(E\). A rational prime in \((n/2,n]\) unramified in this fixed field and outside the support of \(\lambda\) forces \(m=1\) by valuations. Thus \(u=Q(x)\) and \(v=x+c-Q(x)\), where the functions are rational over \(E\) and may have poles away from zero and infinity.
 
-Finally, if one graph polynomial has a nonzero root \(\alpha\), pass to a fixed field containing it and apply three-term SharpHigherABC to \((n!,-\alpha,\alpha-n!)\). As in the integer proof, primes dividing \(n!-\alpha\) outside a fixed set divide the polynomial value, and the normalized log weight of all prime ideals above a prime of the original field is at most its normalized log weight there. This gives support \((1-o(1))\log(n!)\), contradicting the respective budget. Both graph polynomials must therefore be monomials, and their sum \(x+c\) forces the trivial pair. This completes both variants.
-
+If either rational function has a finite nonzero zero **or pole** \(\alpha\), pass to a fixed field containing it and apply three-term SharpHigherABC to \((x,-\alpha,\alpha-x)\). Outside fixed bad primes, a prime of \(x-\alpha\) gives a nonzero valuation of the corresponding function, of the appropriate sign. Therefore the normalized log support of \(u,v\) is at least \((1-o(1))\log x\): the projective height of the triple is \(\ge\log x-O(1)\), the support of \(x\) has log weight \(O(n)\), and the support from \(\alpha\) is fixed. In this comparison prime ideals over one of the original field contribute total normalized weight at most that of the original prime ideal. This contradicts the assumed deficit. If neither function has a nonzero finite zero or pole, both are Laurent monomials. Their sum \(x+c\) forces the trivial pair. This completes the fixed-field theorem.
 ## 2. Binary quadratic identity
 
 For \(w=(s,t)\), \(z=(X,Y)\) put
@@ -65,9 +59,15 @@ Next let \(w\) be integral with \(\|w\|_\infty\le R^\kappa\) and \(Q(w)\ne0\). U
  \mathcal R(u,v)\le\log B+(1-\epsilon+3\kappa)\log R+O_Q(1),\qquad
  \log\operatorname{den}(u)\le 2\kappa\log R+O_Q(1).
 \]
-First take \(\kappa<\epsilon/6\), to secure a fixed radical gap of at least \(\epsilon\delta/3\) relative to \(\log(n!)\) for large \(n\). Then shrink \(\kappa\) in terms of \(\lambda_\nu\) from (1) for that fixed gap. This is not circular: the fixed exceptional curves are chosen using just the first, fixed radical gap, before the denominator threshold is chosen. The rational variant forces the same trivial split, ruled out by the square-ratio valuation. If \(J=0\), the identity gives \(\operatorname{rad}(N)\le B|\mathcal L|\ll B R^{1/2+\kappa}\), again contradictory for \(\kappa<1/2\).
+Take \(\kappa<\epsilon/6\), to secure a fixed radical gap of at least \(\epsilon\delta/3\) relative to \(\log(n!)\) for large \(n\). No further choice for the denominator is needed. The rational case of the theorem forces the same trivial split, ruled out by the square-ratio valuation. If \(J=0\), the identity gives \(\operatorname{rad}(N)\le B|\mathcal L|\ll B R^{1/2+\kappa}\), again contradictory for \(\kappa<1/2\).
 
 For \(Q(X,Y)=XY\), take \(w=(\theta,1)\) for the fixed algebraic assertion, and \(w=(P,Q_0)\) for target ratio \(P/Q_0>0\) in lowest terms in the moving assertion. The determinant is respectively \(\theta Y-X\) or \(P Y-Q_0X\). In the moving case one decreases the coefficient-height exponent once more to absorb the factor \(Q_0\) in translating the determinant inequality to a bound on \(|X-(P/Q_0)Y|\).
+
+There is also a size-free radical form of the rational ratio statement. For any positive integers \(a,b,X,Y,B\) with \(BXY=n!+c\) and \(J=bX-aY\ne0\),
+\[
+       \operatorname{rad}\!\bigl(Bab(bX+aY)J\bigr)\ge (n!)^{1-o(1)}.
+\]
+Indeed the rational split \(B(bX+aY)^2/(4ab)\), \(-BJ^2/(4ab)\) has support contained in that of the displayed product and \(2\). It cannot be trivial: if the signs permit a trivial split, \(n!/|c|\) would be the rational square \(((bX+aY)/J)^2\), impossible by a prime in \((n/2,n]\) avoiding \(c\). The fixed-field theorem gives the radical bound with no height cap on \(a,b\). Unlike the small-direction statement, this bounds the radical of the actual signed difference and its companion, not their magnitudes individually.
 
 ## 3. A moving algebraic aspect ratio of bounded degree
 
