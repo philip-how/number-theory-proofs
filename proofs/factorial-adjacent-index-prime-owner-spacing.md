@@ -89,6 +89,8 @@ In each admissible case the denominator is nonzero by the original congruence an
 
 ## A two-step extension on a fixed progression
 
+The complementary [class-count argument](factorial-two-step-class-count-spacing.md) removes the progression for a density-one result. The progression argument here also gives the stated pointwise cases.
+
 Let the later row now be \((n+2)!+c'\), put \(F=(n+2)!\), and let \(A=(n+1)(n+2)\) be the ratio to the earlier factorial \(n!\). Fix a positive integer \(M_0\) with \(M_0^2\ge12|cc'|\) and restrict to \(n+1\equiv0\bmod M_0^2\). In that progression the square-owner separation
 \[
                     h>\eta_2(p^4/F)^{1/3}
