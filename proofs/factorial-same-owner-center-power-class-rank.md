@@ -100,6 +100,28 @@ In particular \(v_0\) cannot be the fixed positive integer \(-4Lc\) when \(c<0\)
 \]
 This gives a spacing obstruction at **arbitrary** positive centers of that same owner, even if \(i,j\) grow beyond the small-center truncation range. Also \(m_0t^2<4LF\), so there can be no pair collision at all if \(n^\eta p^{2R}\ge4LF\). Neither bound requires the \(p\)-adic sign branch or a small residual kernel hypothesis.
 
+## Proportional centers at arbitrary amplitude
+
+There is a stronger exact owner separation in the previous pair calculation. The center difference \(d=(b i)^R-(b j)^R\) can be replaced there by its \(p\)-free part \(d_*=d/p^{v_p(d)}\): the \(p\)-unit branch \(v_0=d^2/m_0\) divides \(d_*^2\), since \(p\nmid4Lc\) and \(v_0\equiv-4Lc\bmod p^R\). Hence any same-class pair, on either side, requires
+\[
+                               p^R\le d_*^2+4|Lc|.
+\]
+This removes a common \(p\)-power factor in the two centers from the size test entirely. In particular, at **each** ordinate scale \(p^m\), \(m\ge0\), the centers \(k=p^m i\) for \(1\le i\le \delta_R\sqrt p/b\) have pairwise different signed classes, for a sufficiently small absolute-by-depth \(\delta_R>0\) and all sufficiently large actual owners. No amplitude bound is imposed; opposite signs are already different and the residual cannot vanish since \(p\nmid LF\). The same holds for fixed distinct \(i,j\) and centers \(p^m t i,p^m t j\) with \(t\le\delta_{a,b,c,R,i,j}\sqrt p\).
+
+There is a different separation at proportional centers which does not need actual ownership. On a dyad \(X\le n\le2X\), fix distinct positive \(i,j\), fix \(B>0\), and test centers \(ti,tj\) with \(1\le t\le X^B\). The number of \(t\le T_0\) at which a positive-side same-class pair can occur for **any** row in the dyad and **any** tested \(p>n\) is
+\[
+                    O\bigl(T_0 X^{-\eta}(\log X)^{C_B}\bigr)
+                    \qquad(1\le T_0\le X^B),
+\]
+where \(\eta\) can be chosen sufficiently small and constants can depend on the fixed data. At a hypothetical positive-side collision, the imaginary norm field above has signed squarefree representative \(-\operatorname{sf}(v_0)\) of magnitude \(>X^\eta\), supported on the prime factors of the difference \(d=b^R(i^R-j^R)t^R\). In particular its absolute size is bounded by a fixed multiple of \(X^B\). The [dyadic norm-kernel inventory](factorial-cofactor-center-valuation-mass.md#where-primes-must-go), applied to \(LF\) being a rational norm, leaves only polynomially many in \(\log X\) possible kernels in this range: the character cannot be inert on a common upper-half interval for either of two short subdyads, and the ordinary large sieve on products of a fixed number of the interval primes gives the count. The squarefree kernel after removing its fixed prime factors divides \(t\) and is at least a constant times \(X^\eta\), so the asserted count follows by summing counts of multiples, without an additive cost for a progression that has no member at most \(T_0\).
+
+There is also a uniform two-sided construction without a bound on the magnitude of \(t\). Work in a subdyad with a fixed common interval of primes in every \((n/2,n]\), fix \(B,B'>0\), and choose a prime \(\ell\) in that interval outside a set of size \(O_{B,B'}((\log X)^C)\). Then all centers
+\[
+                k_i=t\ell i,\qquad 1\le i\le X^B,\quad
+                               \operatorname{rad}(t)\le X^{B'},
+\]
+have pairwise different signed classes **for each fixed \(t\)**, for all rows in the subdyad and all tested \(p>n\), with no bound on the magnitude of \(t\). To see this, at a same-sign collision both \(x_{k_i}\) have \(\ell\)-valuation exactly one. The factors \(V\pm2w\) are both divisible by \(\ell\), their sum \(2V\) has valuation one, and their product \(p^{2R}d^2\) has even valuation. Hence both factor valuations are odd, so the quadratic kernel represented by \(-v_0\) contains \(\ell\) and cannot be trivial even on the negative side. Its prime support lies in the radical of \(d\), giving size at most \(X^{B'+RB+O(1)}\), even if \(t\) itself is huge. The same dyadic kernel inventory leaves only \((\log X)^{O(1)}\) possible cores, hence only that many possible top-half primes in their union (a polynomial-size core has only \(O_{B,B'}(1)\) such factors). Excluding these \(\ell\)'s rules out all the collisions simultaneously.
+
 ## Pairwise repulsion at the nearest centers
 
 Keep \(R\) even. For \(b=a=1\), take distinct integers \(k\) in a fixed additive width around \(q^{1/R}\), and use \(S_k=(pk)^R-F\) (possibly of either sign). If
