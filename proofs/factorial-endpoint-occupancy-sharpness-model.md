@@ -36,3 +36,54 @@ If the labels are actual distinct primes and the \(B\) buckets are consecutive c
 This is exactly the integer occupancy leading envelope. The inactive-label thinning and deletions enforce exact caps rather than merely expectation bounds.
 
 For an actual prime aperture, a block of width \(B\) centered at \(tL\log X\) loses only \(O(B\sqrt X)=o(X^{3/4}\log X)\) in the common aperture over all its buckets. A full-size set of prime labels in such a common aperture is available at some endpoint by the same long-interval averaging as the endpoint upper bound: over an endpoint interval of length \(X/\log^2 X\), the function \(Y+S(Y)+1\) differs from a translation by \(o(X^{3/4}\log X)\), and one may take an interior moving interval with length \((2t-o(1))X^{3/4}\log X\) contained in all bucket apertures. Averaging its prime count using the prime number theorem in the long containing interval gives \((2t-o(1))X^{3/4}\) labels at some endpoint. Alternatively the result applies to any given set of that many prime labels in the common aperture. In neither version are the incidences asserted to satisfy the actual Wilson marker divisibilities. This model is sharpness only for the stated per-block relaxation, not for actual shifted factorials or for constraints that couple different blocks.
+
+
+## Sharpness at every fixed transition spacing
+
+The same relaxation can attain the leading integer-box bound at **every** fixed \(\tau\ge0\), not just at fixed depth. In particular, the still stronger spacing restriction at \(\tau>0\) does not make the pair-cap and occupancy relaxation lose more than the integer box does. A weighted triangle gives the appropriate gap process.
+
+Fix \(0\le\delta<1\), and seek the gap marginal \(C_\delta x\,dx\) on \([\delta,1]\), where \(C_\delta=2/(1-\delta^2)\), with successive gaps summing to at least one. Choose a positive weight \(w(x)\) on \([\delta,1]\) so that
+\[
+               w(x)V(x)=x,\qquad
+             V(x)=\int_{\max(\delta,1-x)}^1 w(z)\,dz .
+                    \tag{1}
+\]
+If \(\delta\ge1/2\), take \(V(x)=C_0=\sqrt{(1-\delta^2)/2}\) and \(w(x)=x/C_0\). If \(0\le\delta<1/2\), set \(P(x)=x(1-x)+\delta^2/2\) and define \(V(x)\) on \((\delta,1-\delta)\) by
+\[
+              V(1/2)=\sqrt{P(1/2)},\qquad
+              \frac{V'(x)}{V(x)}=\frac{1-x}{P(x)} .
+\]
+Then \(V(x)V(1-x)=P(x)\) by differentiating their logarithms. Put \(C_0=V(1-\delta)\), \(w(x)=x/V(x)\) in the interior, and \(w(x)=x/C_0\) on \([1-\delta,1]\). At the left endpoint \(V(\delta)=P(\delta)/C_0=\int_{1-\delta}^1 z/C_0\,dz\), and in the interior \(V'(x)=w(1-x)\). This verifies (1), with continuous endpoint limits; when \(\delta=0\) simply use \(w=1\). Also \(w(x)\le1/C_0\): in the interior
+\[
+                   (\log(V(x)/x))'=-\frac{\delta^2}{2xP(x)}\le0,
+\]
+so \(V(x)/x\ge C_0/(1-\delta)\); the upper segment is immediate. The constant \(C_0\) is the total integral of \(w\).
+
+Use the reversible joint gap density \(C_\delta w(x)w(z)1_{\{x+z\ge1\}}\), whose marginal is the desired one by (1). The transition is \(w(z)/V(x)\) on the truncated interval \(z\ge\max(\delta,1-x)\), so it reverses stochastic order. Its conditional density is bounded by \(w_{\max}/V(x)\), a decreasing function of \(x\) whose stationary mean is
+\[
+          C_\delta w_{\max}\int_\delta^1 \frac{x}{V(x)}\,dx
+                         =C_\delta w_{\max} C_0\le C_\delta .
+\]
+For a sum of \(m\ge2\) gaps, conditioning on the first \(m-1\) bounds the density by \(C_\delta\). For \(m=2k+1\) and a sum \(k+u\), \(0<u<1\), the first gap must be at most \(u\). The same odd-step monotonicity as before bounds this density by
+\[
+    C_\delta\,\Pr[g_1\le u]
+       = C_\delta\max\left(0,\frac{u^2-\delta^2}{1-\delta^2}\right)
+       \le C_\delta u.
+\]
+It follows that the sum of all forward gap-sum densities is at most \(C_\delta z\) for \(z>0\), and equals it for \(\delta<z<1\). The stationary point intensity is the reciprocal of the mean gap, namely
+\[
+                         \lambda_\delta=\frac32\,
+                               \frac{1-\delta^2}{1-\delta^3}.
+\]
+Thus the ordered pair intensity is at most \(3z/(1-\delta^3)\).
+
+For the aperture block put \(d_X=e_X/2\) in bucket units, and suppose \(d_X/L\to d=\tau/2\). Use a slightly enlarged minimum physical gap \(d_X'=d_X+V_0+2\), where \(V_0\) is a fixed sufficiently large multiple of \((\log X)^{6/5}\). Choose \(W\) by \(W^3=(d_X')^3+3M\), and apply the above process on spatial scale \(W\) with \(\delta=d_X'/W\). Its pair intensity at physical displacement \(v\) is at most \(3v/(W^3(1-\delta^3))=v/M\), and its intensity is
+\[
+                       \frac{\lambda_\delta M}{W}
+                              =\frac{W^2-(d_X')^2}{2}
+\]
+after summing the \(M\) labels. Thin the labels independently with probability loss \((\log X)^{-1/10}\) as before. The enlarged gap prevents any pair in bins at distance \(\le V_0\) and enforces the hard spacing even after binning. At all larger distances the same Chernoff argument gives the exact overlap cap. Bucket capacity applies whenever \(\bigl((d^3+6t)^{2/3}-d^2\bigr)/2<1\); above that threshold use only a subset of the labels near the threshold. The physical row de-duplication costs \(o(1)\) of the total just as before. Since \(V_0=o(L)\), the resulting normalized incidence tends to
+\[
+                 \min\left(1,\frac{(d^3+6t)^{2/3}-d^2}{2}\right),
+\]
+the exact integer-box envelope. Thus every per-block bound based only on these inputs, including a bound using multiple occupancy stencils, faces this sharp relaxation at all fixed transition spacings. This does not assert that arithmetic realizes the relaxation.
