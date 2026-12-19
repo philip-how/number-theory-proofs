@@ -111,3 +111,36 @@ If \(P(n)=a\prod_{j=0}^{r-1}(n-j)\) for a fixed positive integer \(a\) and a fix
 The signed kernel \(D_n\) therefore reduces to the fixed-shift theorem at \(n-r\); the omitted square branch is again \(O_a(X^{33/34})\).
 
 There is also a useful prime-index test for other positive polynomials. Let \(P\) have an integer root \(a\) of multiplicity \(m\), and restrict to rows \(n\) for which \(p=n-a\) is prime. For large \(p\), \(v_p(P(n))=m\), since \(P(t)=(t-a)^m R(t)\) with \(R(a)\ne0\). If \(a<0\) and \(m\) is odd, then \(p>n\) and \(v_p(n!+P(n))=0\), so \(v_p(P(n)(n!+P(n)))=m\) is odd. If \(a\ge0\) and \(m\) is even and at least two, then \(n=p+a<2p\), \(v_p(n!)=1\), and \(v_p(n!+P(n))=1\); the valuation in the product is \(m+1\), odd again. In both cases \(D_n\ne1\) in the prime sample. Since the dyadic exceptional bound is \(o(X/\log X)\), (1) follows on relative density one among those rows, for these positive polynomials as well.
+
+
+## An elementary block of independent square classes at every factorial
+
+For every \(n\ge6\), the \(n+1\) consecutive integers
+\[
+                      n!-n,\ n!-n+1,\ \ldots,\ n!
+\]
+have independent classes in \(\mathbb Q^\times/\mathbb Q^{\times2}\).
+
+For \(1\le j\le n\), put \(V=n!/j-1\). Because \(v_2(n!)-\lfloor\log_2 n\rfloor\ge2\), \(V\equiv3\bmod4\), so \(V\) has an odd-valuation prime. If \(p\le n\) divides \(V\), necessarily \(v_p(j)=v_p(n!)\). The common valuation cannot be zero. If it is \(e\ge2\), both factors \(p,p^e\) are available separately in \(n!\), contradicting equality. If \(e=1\) and \(p\le n/2\), the same follows using \(p,2p\). Thus the only possible such \(p\) is \(j=p>n/2\) prime.
+
+For that exceptional label, \(n!-p\) cannot be square. If it were a square, reduction modulo \(8\) would give \(p\equiv7\bmod8\). Every prime \(\ell<p\) is a divisor of \(n!\), so \(-p\) would be a nonzero square modulo every odd \(\ell<p\), and the corresponding character also takes value \(1\) at \(2\). Quadratic reciprocity would make the nonprincipal quadratic character modulo \(p\) equal to \(1\) at every integer \(1,\ldots,p-1\), impossible. Now if all prime factors of \(V\) other than \(p\) had even valuation, its \(3\bmod4\) condition would force \(v_p(V)\) odd, making \(pV=n!-p\) square, already excluded. So in this exceptional label too, a prime \(>n\) occurs to odd valuation. Such a prime divides \(n!-j\) and no other label, by the difference bound and because it cannot divide \(n!\). These private primes establish independence of all the negative shifts even after adjoining \(n!\), which is nonsquare by Bertrand's postulate (a prime in \((n/2,n]\) occurs exactly once).
+
+## Long consecutive blocks with nearly full square-class rank
+
+There are arbitrarily large integers \(M\) and integers \(n=(1+o(1))\log M\) for which:
+- the \(n\) direct predecessors of \(M\) are independent square classes;
+- the \(n\) direct successors of \(M\) are also independent square classes;
+- the full block \([M-n,M+n]\cap\mathbb Z\) spans square-class dimension at least \(2n-(\pi(2n)-\pi(n))=(2-o(1))\log M\).
+
+Here is an elementary construction. Put \(y=n/\sqrt{\log n}\) and
+\[
+     M_0=4\operatorname{lcm}(1,2,\ldots,n)\prod_{3\le p\le y}p,
+ \qquad T=\lfloor\exp(10n/\log n)\rfloor .
+\]
+Take \(M=M_0 t,\ 1\le t\le T\). For each \(j\le n\), the quotient \(M/j\) is divisible by \(4\) and by every prime \(\le y\). For a prime \(y<p\le n\) (so \(p^2>n\)), if \(p\nmid j\), it divides \(M/j\) as well; if \(j=kp\), we exclude the at most \(2\lfloor n/p\rfloor\) residue classes of \(t\bmod p\) where \((M_0/p)t\equiv\pm k\bmod p\). The fraction of \(t\) lost is
+\[
+ O\!\left(n\sum_{p>y}p^{-2}+\frac1T\sum_{y<p\le n}\frac np\right)=o(1)
+\]
+by the prime number theorem and partial summation. After this deletion both \(M/j-1\) and \(M/j+1\) have no prime factors \(\le n\) for every \(j\).
+
+The minus quotients are never squares. To discard plus squares, set \(K=M_0/j\); a square \(z^2=Kt+1\) has \(0<z<K\) for all large \(n\) since \(T=o(K)\). The number of roots of \(z^2\equiv1\bmod K\) is at most \(2^{\pi(n)+1}\), as all its prime divisors are \(\le n\), with at most two roots at each odd prime power and at most four at the power of two. Thus the total additional loss in \(t\) is at most \(n\,2^{\pi(n)+1}=o(T)\). Choose a surviving \(t\). Every \(M\pm j=j(M/j\pm1)\) now has a prime \(>n\) of odd valuation, private inside its one-sided block. Such a prime \(>2n\) is private on the entire block; a prime in \((n,2n]\) can divide at most two of the \(2n\) off-center labels, so deleting one for each shared prime in this range makes all the survivors independent. Finally \(\log M_0=\psi(n)+O(\pi(y)\log y)=(1+o(1))n\), and \(\log T=o(n)\). This is a deterministic construction, not a claim that the lengths or ranks are optimal. For related interval square-class questions see [Granville–Selfridge](https://www.combinatorics.org/ojs/index.php/eljc/article/view/v8i1r5).
