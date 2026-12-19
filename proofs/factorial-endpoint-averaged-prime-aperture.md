@@ -74,3 +74,19 @@ X^{3/4}(\log X)^2.
 The integral tends to \(2t_0/5\) as \(\delta\downarrow0\). Subtract the global excess from section 1 and divide by \(\log X\), an upper bound for the mass of each clean row. The liminf bound follows by taking \(X\to\infty\) for each fixed \(\delta\), then \(\delta\downarrow0\), and counting all the resulting rows below \(X\).
 
 The argument does not exclude primes above the new cutoff or imply fixed-shift squarefree infinitude.
+
+### Finite-menu versions
+
+Let \(c_1,\ldots,c_k\) be distinct fixed nonzero shifts and choose a parity on which none of their Wilson markers vanish. Let \(m=1\) for the claim that **all shifts are clean** on the resulting rows, or \(m=k\) for the claim that **at least one shift is clean** on each resulting row. Define \(G_{k,m}\) by
+\[
+k F(G_{k,m}(x))=\frac{mx}{2}(\log x-1).
+\]
+Use the cutoff \(G_{k,m}(n)+\kappa n^{1/4}\log n\) for cleanliness, and put \(d=2\sqrt2/(5\pi\sqrt\rho)\). Then for every fixed \(0\le\kappa<2d\,m^{5/4}/k^{3/4}\), the number of these rows up to \(X\) is at least
+\[
+\left(d\frac{m^{3/4}}{k^{1/4}}-\frac{\kappa}{2}\sqrt{\frac{k}{m}}+o(1)\right)
+X^{3/4}\log X.
+\]
+
+For \(m=1\), a failed row contributes one prime witness to any failing shift; for \(m=k\), a failed row contributes one witness to each shift, for \(m\) total. In the upper buckets a prime cannot count twice in one bucket: that would put two distinct shifts at the same row and force \(p\mid c_i-c_j\). For a bucket pair at distance \(v\), sum the pair bound over the \(k^2\) possible ordered shift labels. The congruences are now \(p\mid c_j\prod_{\ell=1}^{2v}(s+\ell)-c_i\) at the complement end, and \(p^e\mid c_i\prod_{\ell=1}^{2v}(n+\ell)-c_j\) at the physical end with labels ordered by the corresponding indices. The integers are nonzero in the upper buckets for sufficiently large \(X\). The pair bound becomes \((k^2\rho+o(1))v\).
+
+For clarity, the rescaled constants in the same proof are as follows. The implicit cutoff is asymptotic to \(2\sqrt{m/k}\sqrt X\) and its derivative to \(\sqrt{m/k}/\sqrt X\). With \(J=tH\) the prime mean is bounded by \((2t\sqrt{k/m}+o(1))X^{3/4}\). The normalized bucket capacity is \(\sqrt{km}\) in units \(\sqrt X\log X\); the normalized incidence bound is \(y_t=(4t k\sqrt{k/m}\sqrt{a\rho b})^{2/3}\), by the same quadratic optimization. The endpoint \(y_{t_0}=\sqrt{km}\) is \(t_0=(\sqrt2/(\pi\sqrt\rho))m^{5/4}/k^{3/4}\). The averaged charge saving has coefficient \(2\sqrt{km}\,t_0/5\), and the global capacity excess has coefficient \(\kappa\sqrt{km}/2\). Divide their difference by \(m\), since a failed row supplies \(m\) charges each of at least \(\log n\). This proves the stated bound. For example, two nonzero-marker shifts on the same parity admit a joint clean band with \(m=1,\ k=2\); with \(m=k\) the original implicit cutoff is retained at the cost of concluding only that some shift is clean.
