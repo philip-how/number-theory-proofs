@@ -6,7 +6,7 @@ p^e\mid (p-1-s)!+c,\qquad
 p^e\mid (p-1-s-h)!+c .
 \tag{1}
 \]
-In particular \(h=3,e=2\) excludes the same actual prime square on two rows three apart when \(p\) is at least a fixed constant times the complement squared. No condition on the rows' parity is imposed. This is a shared-owner exclusion, not a bound on isolated prime squares.
+In particular \(h=3,e=2\) excludes the same actual prime square on two rows three apart when \(p\) is at least a fixed constant times the complement squared. No condition on the rows' parity is imposed. This is a shared-owner exclusion, not a bound on isolated prime squares. The [earlier square-sieve note](factorial-endpoint-pair-square-sieve.md) gives density-one exclusions in related ranges and already gives the (7/3) pointwise exponent at gap four with fixed slack by a separate calculation. The present formulations include fixed-constant and mixed-shift results.
 
 The more general criterion in the proof treats different shifts. At the quadratic scale (d=2), the exclusion in fact holds for any two fixed nonzero shifts, without a factor-degree hypothesis (see below). If the shift on the earlier row is \(c_0\) and that on the later row is \(c_1\), write \((-1)^h c_1/c_0=B_0/A_0\) in lowest terms, \(A_0>0\). The same exclusion holds whenever \(A_0\prod_{i=1}^h(s+i)-B_0\) has no factor of degree \(d\) over \(\mathbb Q\); in particular it holds if \(h\ge 4|B_0|+2\).
 
@@ -154,7 +154,7 @@ For sufficiently large \(s\), there is no common square owner at gap four in
 |y-Kp|\le \epsilon_{K,A_0,B_0}s^{7/4}
 \tag{3}
 \]
-for a sufficiently small fixed \(\epsilon_{K,A_0,B_0}>0\), except possibly the opposite-shift case \(B_0=-A_0\) at the exact equality \(y=Kp\). For \(K=4\) even that exception is impossible because \(y\) is odd. This is a thin-band result; it does not cover all \(p\asymp s^2\).
+for a sufficiently small fixed \(\epsilon_{K,A_0,B_0}>0\), except possibly the opposite-shift case \(B_0=-A_0\) at the exact equality \(y=Kp\). For \(K=4\) even that exception is impossible because \(y\) is odd. This is a thin-band result; it does not cover all \(p\asymp s^2\). See also the [(9/5) band extension](factorial-gap-four-rational-band-fourth-lattice.md) and its complete near-endpoint exclusion for split shift ratios.
 
 For the proof write \(A=A_0,\ B=B_0,\ R=y-Kp\). The identity for the transfer polynomial is
 \[
