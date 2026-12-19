@@ -151,7 +151,7 @@ t=2s+5,\qquad y=(t^2-5)/4=s^2+5s+5 .
 \]
 For sufficiently large \(s\), there is no common square owner at gap four in
 \[
-|y-Kp|\le \epsilon_{K,A_0,B_0}s^{4/3}
+|y-Kp|\le \epsilon_{K,A_0,B_0}s^{3/2}
 \tag{3}
 \]
 for a sufficiently small fixed \(\epsilon_{K,A_0,B_0}>0\), except possibly the opposite-shift case \(B_0=-A_0\) at the exact equality \(y=Kp\). For \(K=4\) even that exception is impossible because \(y\) is odd. This is a thin-band result; it does not cover all \(p\asymp s^2\).
@@ -170,11 +170,28 @@ belong to a fixed rational lattice: if \(K=u/v\) in lowest terms, both denominat
 R(-Tt+T\rho)=\frac b4(t^2-5)-Ka .
 \tag{4}
 \]
-In (3), \(p\asymp s^2\), \(|b|\ll 1+|R|/s\) and \(a=O(1+R^2/s^2)\). Polynomial division in (4) gives
+In (3), \(p\asymp s^2\). Set \(u=-b/(4T)\), so \(\rho=K-4u\), and \(J=R-u(t+\rho)\). Division in (4) gives the exact identities
 \[
-R=-\frac{b}{4T}(t+\rho)
-   +O_{K,A,B}\!\left(\frac{1+|a|+|b|^3}{s}\right).
+J=\frac{u(\rho^2-5)+a/(2A)}{t-\rho},
+\qquad
+a=\frac{4K(AR^2-A-B)}{t^2-5-4R}.
+\tag{4a}
 \]
-The displayed main term and \(R\) have denominators bounded solely in terms of \(K,A,B\), since \(a,b\) are on fixed grids. By (3) the error is less than their lattice spacing when \(\epsilon_{K,A,B}\) is sufficiently small and \(s\) large. Thus equality with the affine expression holds. The exact remainder in (4) then says \(Ka=b(\rho^2-5)/4\). Moreover \(|R|=O(|b|s)\), so \(a=O(1+b^2)\). Since \(\rho=K+b/T\), the last exact identity forces \(b\) bounded, and therefore also \(a\) bounded.
+Here \(|u|\ll 1+|R|/s\ll 1+\epsilon_{K,A,B}\sqrt t\), and conversely \(R=O((1+|u|)t)\) because the defining equation for \(b\) has a term of size \(\asymp |R|/t\) and a smaller error \(a/p\). Thus \(a=O(1+u^2)\) and \(J=O((1+|u|)^3/t)\). Put \(a_0=4AKu^2\). Expanding (4a) with \(R=u(t+\rho)+J\) yields
+\[
+\begin{aligned}
+a-a_0&=\frac{4AKu^2(2K-4u)}{t}
+       + O_{K,A,B}\!\left(\frac{(1+|u|)^4}{t^2}\right),\\
+J&=\frac{16u^3-6Ku^2+(K^2-5)u}{t}
+       + O_{K,A,B}\!\left(\frac{(1+|u|)^4}{t^2}\right).
+\end{aligned}
+\]
+In the first expansion use \(R/t=u+u\rho/t+J/t\) and \((1-(5+4R)/t^2)^{-1}=1+4u/t+O((1+u^2)/t^2)\); the second then follows from the first identity in (4a). The cubic terms cancel in their combination:
+\[
+a-a_0+AKJ=
+\frac{2AK^2u^2+AK(K^2-5)u}{t}
++O_{K,A,B}\!\left(\frac{(1+|u|)^4}{t^2}\right).
+\]
+The left side lies on a fixed rational lattice. Its magnitude is less than the lattice spacing if \(\epsilon_{K,A,B}\) is small enough, so it is zero. If \(|u|\) were unbounded, divide by \(u^2/t\); the nonzero constant \(2AK^2\) dominates both the lower-order term and the error \(O(u^2/t)\), again by taking \(\epsilon_{K,A,B}\) small. Consequently \(u\), \(b\), and \(a\) are bounded. Then \(J=o(1)\), and its fixed lattice forces \(J=0\), so \(R=u(t+\rho)\) and \(Ka=b(\rho^2-5)/4\) exactly.
 
 If there were arbitrarily large such \(s\), pass to fixed \(a,b\). Write \(R=u(t+\rho)\), \(u=-b/(4T)\). Inserting this into \(A R^2-A-B=a(y-R)/K\) gives a polynomial identity in \(t\). If \(u=0\), then \(b=a=R=0\) and \(B=-A\), the stated exception. Otherwise the leading and linear terms give \(a=4AKu^2\) and \(\rho=-2u\). Together with \(\rho=K-4u\) this gives \(u=K/2,\rho=-K\), so \(a=AK^3\) and \(b=-4AK^2\). The remainder condition \(Ka=b(\rho^2-5)/4\) then gives \(K^2=5/2\), impossible for rational \(K\).
