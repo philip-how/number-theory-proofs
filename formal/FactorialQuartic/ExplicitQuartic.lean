@@ -305,6 +305,21 @@ theorem no_opposite_four_at_either_start
     · right; simpa [h] using hd
   exact (not_lt_of_ge hpbig) (no_large_lag_four_factor k n p ht hn hp hw)
 
+
+/-- The sharper CRT subprogression used for the split interior prime bands. -/
+theorem refined_row_congruence (k n : ℤ) (hn : qNum (term (5+9*k)) = 300*n) :
+    n ≡ 397 [ZMOD 450] := by
+  let W : ℤ := 1911761235503538530786281071828536825648332019554312357104522 + 11826544972519010406962544461469758617514429009550642039767792 * k^1 + 27435532362029329241182261897886137882682457465674471679467760 * k^2 + 28286966602559646929407360854590878002967089638638189941636000 * k^3 + 10936809094167598426815744837347998131874867101228126508860000 * k^4
+  have he : qNum (term (5+9*k)) = 300*(397+450*W) := by
+    dsimp [qNum, term, tBase, tStep, W]
+    ring
+  have hn' : n = 397+450*W := by linarith only [hn, he]
+  have hw : 450*W ≡ 0 [ZMOD 450] :=
+    Int.modEq_zero_iff_dvd.mpr (dvd_mul_right 450 W)
+  rw [hn']
+  simpa using (Int.ModEq.refl (n := 450) (397:ℤ)).add hw
+
+#print axioms refined_row_congruence
 #print axioms integral_progression
 #print axioms progression_lines
 #print axioms no_large_lag_four_factor
