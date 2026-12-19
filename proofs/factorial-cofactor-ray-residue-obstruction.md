@@ -52,3 +52,22 @@ If the first assertion leaves \(r=s t_0^2\), actual divisibility at 2 gives
 Here \(N\equiv0\bmod8\) and \(y\) is odd. If \(t_0\) is odd, then \(a k^2\equiv0\bmod8\); since \(a\) is squarefree, this is impossible for odd \(k\). In fact \(k\) must be even, and divisible by four if \(a\) is odd. If \(t_0\) is even, the right side is \(s\) or \(5s\bmod8\), and therefore \(a,k\) must be odd and \(a\) must be in one of those two odd residue classes. Those states have total density one quarter. On the other three quarters, no even-\(t_0\) square ray exists for any \(k\), and no square ray at all exists for odd \(k\). Together with the splitting obstruction this proves the claim.
 
 The restriction concerns parity cofactors close to, or in specified squareclasses relative to, \(a k^2\). It does not assert that an unrestricted isolated prime-square witness must yield such a residual.
+
+## An odd prime in the upper residual for negative shifts
+
+For fixed \(c\), put \(r=a-Dk^2\ne0\) instead. Now \(r b^2\equiv-s\bmod D\), so \(\gcd(r,D)=1\) and the Jacobi symbol \((r/D)=(-s/D)=1\), using \(D\equiv s\bmod8\). For every positive integer \(u\) coprime to \(D\), reciprocity and the supplement at 2 give
+\[
+                              (u/D)=\chi_{sD}(u).
+\]
+Here \(sD\) is a signed fundamental discriminant, and \((2/D)=\chi_{sD}(2)=1\). Consequently
+\[
+                 \chi_{sD}(|r|)=
+                    \begin{cases}1,&r>0,\\s,&r<0.\end{cases}
+\]
+For a negative shift, every positive upper residual \(Dk^2-a\) therefore has a prime to odd valuation inert in \(\mathbb Q(\sqrt{-D})\). This prime is greater than \(n\): the congruence \(N+s=D y^2\) gives \(\chi_{sD}(\ell)=+1\) at every prime \(\ell\le n\), because all those primes divide \(N\) for fixed \(c\) and large \(n\). In particular if \(D<a\) the neighboring upper residual at \(k=\lfloor\sqrt{a/D}\rfloor+1\) has nonsmooth parity kernel. Taking \(k=1\) shows that a negative-shift cofactor never lies in the interval \(a<D\le a+n\).
+
+The same observation applies directly next to the actual square part: at a negative shift the positive residual
+\[
+                     D(y+j)^2-N=Dj(2y+j)-1\qquad(j\ge1)
+\]
+is \(-1\bmod D\), and consequently has character \(-1\) in \(\mathbb Q(\sqrt{-D})\). Each such upper residual has an inert prime greater than \(n\) to odd valuation. For the [square-step sets with the height bound used for even products](factorial-near-owner-linear-residuals.md), the upper residuals are in fact fully independent in squareclasses: the same rational square-root truncation works for their even products (the signs of the linear roots change but not the bounds), while every odd product has character \(-1\). This conclusion applies at an actual square part and does not assert that its original prime-square divisor is absent.
