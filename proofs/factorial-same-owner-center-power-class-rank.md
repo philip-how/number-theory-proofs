@@ -1,6 +1,16 @@
 # Same-owner factorial center independence and the \(p\)-adic sign
 
-*AI-assisted proof note, 19 December 2026. The rank concerns residuals built from the same actual prime-power cofactor, not the squarefreeness of the shifted factorial itself.*
+*AI-assisted proo
+
+For same-sign negative centers \(x_i,x_j<0\), the two factors \(V\pm2w\) are both negative instead. Define the signed \(m_0,v_0<0\) in the same way. The identities (5) and the norm argument remain valid, now in a real quadratic field if \(-v_0\) is not a square. The small representative \(v_0=-4Lc\) is impossible here too: it would require \(c>0\), \(m_0=d^2/v_0\), and (5) would imply
+\[
+                  0<4Lq=m_0t+2(a_i+a_j).
+\]
+Writing \(K_0=\max(i,j)\), the power gap gives \(d^2\ge b^{2R}K_0^{2R-2}\), whereas \(a_i+a_j\le2b^RK_0^R\). Thus \(t<8Lc(a_i+a_j)/d^2=O_{a,b,c,R}(K_0^{2-R})\), impossible for \(p>n\). It follows on either side that a collision requires
+\[
+                      |a_i-a_j|^2\ \ge\ p^R-4|Lc|.
+\]
+On the negative side this strengthens to the extra \(n^\eta\) factor when \(-v_0\) is not a square. Opposite-sign centers automatically have distinct signed classes. Finally, since \(|v_0|\mid d^2\), any pair of **positive** centers with \(\operatorname{rad}(d)\le n^\eta\) is separated irrespective of its size. This last observation does not require the owner congruence: it follows from the imaginary norm alone.f note, 19 December 2026. The rank concerns residuals built from the same actual prime-power cofactor, not the squarefreeness of the shifted factorial itself.*
 
 Fix integers \(c\ne0\), \(a,b\ge1\) and even \(R\ge2\). Let \(F=n!\), \(L=a b^{R-1}\), and let \(p>n\) be an actual prime owner with \(p^R\mid F+c\). Write \(q=(F+c)/p^R\), and put
 \[
