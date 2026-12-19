@@ -125,3 +125,16 @@ for small enough \(c\) depending on the direction. When \(P\) is much larger tha
  O_{N_0}\!\left(S^3 b^2/P^2+S^4 b^2/P^3+S^2b^4/P^2+|b|/\sqrt P\right).
 \]
 These terms are small under the displayed cap and \(P\ge C S\), so the fixed-lattice rounding still holds. In the remaining equation the first term now tends to \(+\infty\), the third is positive, and the second is bounded below by \(-5/a\), while \(|4/b|\le4\). This is again impossible. If \(P\asymp S^2\), the previous bounded/unbounded-\(b\) argument already supplies the assertion. These regimes exhaust any hypothetical unbounded sequence by taking a subsequence.
+
+
+### Counting a wider fixed quarter-power cone
+
+In the quadratic band \(s\asymp S,\ p\asymp S^2\), permit any fixed constant in \(|b|\le C\sqrt S\), not necessarily the small exclusion constant. The total number of transfer pairs in this cone is \(O_{N_0,C}(S^{1/2}\log S)\). Use the same notation and set
+\[
+                    G=j^2-16N_0\lambda b.
+\]
+This is exactly the integer discrepancy \(j^2-16N_0v b^2-16\kappa b\) above. Its magnitude is \(O_{N_0,C}(1)\). Also \(j=O_{N_0,C}(|b|)\), \(\lambda=O_{N_0,C}(|b|)\), and \(v\) ranges over a fixed finite subset of its lattice. For each fixed \(G\ne0\) and \(b\), the congruence \(j^2\equiv G\bmod |b|\) has \(O_G(2^{\omega(|b|)})\) solutions in the required range of \(j\). This is the elementary prime-power root bound: each prime not dividing \(2G\) contributes at most two roots, and the primes dividing \(2G\) contribute only a fixed factor. Then \(\lambda\) is fixed by \(G,j,b\); after choosing \(v\), so is \(\kappa=N_0(\lambda-vb)\). If \(\kappa=0\) then \(j=-N_0^2/(2b^2)\), impossible for unbounded \(|b|\) since \(j/b\) is bounded away from zero; bounded \(|b|\) is already excluded by the small cone for large \(S\). Thus \(a=(2jb^2+N_0^2)/\kappa\), \(p\), and \(d\) are then uniquely fixed. Summing \(2^{\omega(m)}\le\tau(m)\) for \(m\le C\sqrt S\) gives the displayed count for nonzero \(G\).
+
+For \(G=0\), \(j^2=16N_0\lambda b\) and \(\gcd(\lambda,b)\mid N_0\), the latter following from \(a\lambda\equiv N_0\bmod b\). Therefore all primes outside the fixed support of \(2N_0\) occur to even valuation in each of \(|b|\) and \(|\lambda|\). There are \(O_{N_0,C}(S^{1/4})\) choices for each, as each is a square times one of finitely many squarefree kernels. Each pair gives at most two \(j\)'s and finitely many \(v\)'s, and thus at most a constant number of transfer pairs as before. This adds only \(O(S^{1/2})\).
+
+This count is for a fixed direction and width constant, not for generic generator angles.
