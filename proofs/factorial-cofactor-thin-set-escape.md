@@ -1,6 +1,6 @@
 # Shifted-factorial cofactors escape fixed thin sets
 
-*AI-assisted proof note, using the independently checked [truncated Vojta](https://math.mit.edu/~drew/vojta/) and [three-term number-field abc](https://math.mit.edu/~drew/abc/) inequalities. This argument is not itself formalized.*
+*AI-assisted proof note, using the independently checked [truncated Vojta](https://math.mit.edu/~drew/vojta/) inequality and [classical integer abc](https://math.mit.edu/~drew/abc/). The fixed-number-field three-term abc inequality used below is the truncated Vojta statement on the projective line with boundary \(\{0,1,\infty\}\); the fixed-field discriminant is absorbed in the constant. This argument is not itself formalized.*
 
 Fix \(0<\delta<1\), a number field \(K\), a smooth projective geometrically integral curve \(C/K\), and a morphism \(f:C\to\mathbb P^1_K\) of degree \(d\ge2\). Put
 \[
