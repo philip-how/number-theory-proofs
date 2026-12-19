@@ -76,4 +76,28 @@ The total weight of the multipliers before raising them to $B$ is at most $2m\,4
 $ -2(1-\gamma)d\log n+O(\log n+d\log(d+1)). $
 This implies the claimed precision for sufficiently small fixed $a>0$. Since the cutoff factorial after removing $\lfloor a'\sqrt{\log n}\rfloor$ positions is at least the original factorial times $\exp(-(a'+o(1))(\log n)^{3/2})$, the same boundary-distance proof preserves all those quotient digits.
 
+## Polynomially many preserved high digits
+
+The increase in precision can go farther if a polynomial-sized valuation change is allowed. Fix
+$
+ 0<\delta<\frac{1/2-\gamma}{8}.
+$
+There are constants $a,a'>0$ such that one can impose the same two-sided square lift and local comparisons while achieving
+$
+ N_\pm/n!=1+O\!\left(\exp(-a n^\delta\log n)\right)
+$
+and preserving the top $\lfloor a'n^\delta\rfloor$ trial quotient digits. The total weighted valuation change is $n^{2\delta+o(1)}$; valuations can still agree modulo any fixed $B$. The same conclusions persist under the blockwise factorial recurrence described above.
+
+Here we replace the binomial weights by a bounded-coefficient moment cancellation. Put $d=\lfloor n^\delta\rfloor$ and $V=\lceil C_0 d^2\log(2d)\rceil$, with $C_0$ sufficiently large. Among all subsets of $[1,V]$ the vector of sums of $j^{2i}$ for $0\le i<d$ has at most $\exp(O(d^2\log V))$ possibilities (the exponent comes from $\sum_{i<d}(2i+1)=d^2$). For large $C_0$ two distinct subsets have identical vectors. Their difference gives nonzero weights $w_j\in\{-1,0,1\}$, which we extend by $w_{-j}=w_j$ and $w_0=0$. Then all moments $\sum_j w_j j^k$ for $0\le k<2d$ vanish. Define the same even rational $R$ and its logarithmic derivative $G$ using these weights.
+
+Choose two distinct primes $e_1,e_2$ between $C_1 V$ and $2C_1 V$, not dividing $M$, and now take $h=4M e_1 e_2$. In place of a separate auxiliary divisor per factor, require $e_1\mid z$ and $e_2\mid p-z$; each divisor applies to all factors at its center. Impose the same small-prime congruences as before. The CRT step is $O(M e_1e_2)$, of size $n^{\gamma+4\delta+o(1)}$. All factors again lie in $(0,n]$ since $Vh=n^{\gamma+6\delta+o(1)}=o(n)$. For the fixed number of ratios chosen below, splitting the denominator arguments at $e_1$ or $e_2$ costs $O_{m,B,C_1}(V^2)+O(mB n/C_1)<n$ once $C_1$ is large and then $n$ is sufficiently large. Therefore their product divides $n!$ by the same factorial argument.
+
+Choose $\eta$ with $1/2+\gamma+8\delta<\eta<1$. In the width-$n^\eta$ region on the real line around $p/2$, the zeros of $R(z)-R(p-z)$ number $O(V)$: after clearing positive denominators there is a polynomial of degree $O(V)$, and it cannot vanish identically, since an even nonconstant rational function satisfying $R(z)=R(p-z)$ identically would be periodic with period $p$. So there is an interval of length $\gg n^\eta/V$ on which the ratio has a strict constant sign relative to one, and reflection supplies an interval with the opposite sign. The CRT progression in either interval has length at least $n^{\eta-\gamma-6\delta-o(1)}$, using the reflected progression on the second interval if needed. The complete sum bound is $O(V\sqrt p)$ from the $O(V)$ distinct simple poles, as $2Vh<p$ and the pole coefficients are $\pm1$. The normalized completed additive Fourier bound is therefore $n^{-\delta_1}$ for a fixed $\delta_1>0$. A fixed sufficiently large tuple length $m$ covers every principal-unit digit as before; the choice of the fixed $C_1$ only changes constants.
+
+Finally, expand $1/(x+jh)$ as a finite geometric series in $-jh/x$. The first $2d$ terms cancel, and uniformly on the relevant real segments,
+$
+ |G(x)|\ll \frac{V}{n}\left(\frac{C Vh}{n}\right)^{2d}.
+$
+As $\gamma+6\delta<1$, the logarithm of the perturbation is $O(\exp(-a n^\delta\log n))$ for a fixed positive $a$. The weighted valuation cost is $O(mB V\log n)$. Since the cutoff factorial after removing $\lfloor a'n^\delta\rfloor$ positions is at least the original factorial times $\exp(-(a'+o(1))n^\delta\log n)$, the boundary proof gives the claimed preservation of quotient digits. None of these comparison statements changes a second digit at an actual factorial value.
+
 Finite modular sanity checks: the congruence (2) and the sign of its real ratio agreed with exact arithmetic in 22,124 cases across primes below 1000 and several steps and difference orders. These checks do not replace the argument above.
