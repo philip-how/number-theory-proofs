@@ -24,3 +24,6 @@ Combining the two length regimes, and \(\sum_{d\mid g}1/d=1+o(1)\), gives pair c
 ## Deduction for actual cofactors
 
 Dividing by \(u^2\) preserves the parity of every valuation, and \(Q_u\) bounds the magnitude of the parity kernel. On the complement of the density-zero exceptional set, uniform in \(u\), \(Q_u\) must therefore have an odd-valuation prime exceeding \(\exp(\theta\mathcal L(n))\) once \(Q_u\le\exp(b\mathcal L(n))\). The small slack between \(b,b_1\) and between \(\theta,\theta_1\) absorbs the difference between \(n\) and the dyadic parameter \(X\). This prime cannot occur to valuation at least three, because \(p^3>\exp(b\mathcal L(n))\). So its cofactor valuation is exactly one, as asserted.
+
+
+For a **prime-square** divisor \(u^2=r^2\), the conclusion is also exact valuation one in \(n!+c\) itself: \(r^2=(n!+c)/Q_u\), so \(r>Q_u\) in this cofactor range for large \(n\). The prime just found divides \(Q_u\) and cannot be \(r\). The same interpretation holds for a composite \(u\) whenever \(\gcd(u,Q_u)\) is below the stated prime threshold. Without such a condition, only the cofactor valuation is claimed.
