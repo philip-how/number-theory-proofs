@@ -125,3 +125,34 @@ Substitute \(DZ=bh^2+4d\) in the average and multiply by \(D^3\). The resulting 
 \end{split}
 \]
 Modulo \(h\) this forces \(h\mid16d^2(4bd+D^2)\). Write \(K=16d^2(4bd+D^2)/h\). The Taylor bound \(b\ll Fh/p^3\ll_\lambda h\) gives \(|K|\ll_{\lambda,\mathcal C}1\) directly from \(K=64d^3 b/h+16d^2D^2/h\), since \(D\) is polynomial in \(X\) and \(h\) is exponentially large. For each \((D,K)\), \(b=K h/(64d^3)-D^2/(4d)\). Substituting this affine form annihilates the constant term on the right of the displayed identity, so division by \(h\) gives a fixed rational polynomial in \(h\), of degree nine if \(K\ne0\) and of degree five otherwise. Its coefficient height and denominator are polynomial in \(X\), after clearing denominators, and its right side is a fixed nonzero rational multiple of \(F\) after absorbing the constant \(m\). The [uniform polynomial-factorial bound](factorial-polynomial-uniform-count-and-multiplicities.md#a-uniform-dyadic-count) counts \(O_{A}((\log X)^2)\) rows for each of the \(O((1+C)^3)\) choices of \((D,K)\). For \(0<\epsilon<1/3\), taking \(C=X^{1/3-\epsilon}\) with a fixed constant factor as needed for the dyad yields the stated density-one assertion. Larger \(\epsilon\) follow from any smaller positive choice.
+
+## Pointwise square spacing well above the cube-root centre
+
+Fix the finite shift set. For some constants \(R_0>0,\eta_0>0\), all sufficiently large \(n\) have the following pointwise bound. If two distinct prime-square owners \(p<p+h\) have \(p\ge R_0 F^{1/3}\), with \(F=n!\), then
+\[
+                         h>\eta_0 (p^4/F)^{2/5}.
+\]
+This improves the local exponent \(1/3\) to \(2/5\) in that upper range, for the two-owner problem.
+
+To prove it put \(L=(p^4/F)^{1/3}\). Suppose the new gap bound fails, so \(h\le\eta_0 L^{6/5}\). This is \(o(p)\), since \(p^2\le F+O(1)\), and the earlier spacing already gives \(h\gg L\). The same centered variables \(D,Z,d,m,b\) from the density-one argument have
+\[
+                 b/h=(2+o(1))F/p^3,\qquad |D|\ll h^3/L^3 .
+\]
+Indeed the second-coefficient comparison gives
+\(|D|\ll (b h^2+|B'|h)/p+O(1/p)\), with \(b\ll Fh/p^3\), \(B'\ll Fh^2/p^3+O(1/p)\). In the case \(d=0\) the identity \(D Z=b h^2\) gives \(h\mid2D\) by the primality of the two owners, and hence a contradiction since \(|D|/h\ll L^{-3/5}\) (and \(D=0\) would force \(b h^2=0\)). If \(d\ne0\), the integral ratio parameter satisfies
+\[
+         K=64d^3 b/h+16d^2D^2/h,\qquad
+         |D|^2/h\ll h^5/L^6\le C\eta_0^5.
+\]
+First choose \(R_0\) large and then \(\eta_0\) small, in terms of the fixed shifts, so \(|K|<1\). Thus \(K=0\).
+
+Set \(t=h/2,\ z=Z/2,\ \delta=D/2\). The last identity gives \(bd=-\delta^2\), so \(\delta\ne0\), and the difference identity gives \(\delta z=b t^2+d\). The average identity is \(4t(F+m)=b z(z^2-3t^2)+\delta(z^2+t^2)\). Substitute \(U=bt/\delta\) to obtain
+\[
+                    F+m=-\frac d4 D_5(U),\qquad
+                     D_5(U)=U^5-5U^3+5U .
+\]
+If \(U\) has reduced denominator \(v\), the monic integer polynomial \(D_5(U)\) has reduced denominator exactly \(v^5\). The displayed equation forces \(v^5\mid |d|\), giving a fixed finite menu of denominators independent of \(b,D\).
+
+Consider the fixed polynomial \(D_5(U)+4m/d\). Its nonconstant turning values are \(\pm2\), each reached twice, as follows also from \(D_5(\lambda+\lambda^{-1})=\lambda^5+\lambda^{-5}\). Since \(c,c'\ne0\), the target \(-4m/d\) is not \(\pm2\), and the polynomial is separable with discriminant squareclass 5. It has at most one rational root: if distinct rationals \(U,V\) have equal \(D_5\)-value, write \(U=\lambda+\lambda^{-1}\) and \(V=\mu+\mu^{-1}\). The identity implies that \(\mu/\lambda\) or \(\mu\lambda\) is a nontrivial fifth root of unity. But \(\lambda,\mu\) each have degree at most two over \(\mathbb Q\); their compositum cannot contain the cyclic quartic field of fifth roots of unity, since its Galois group has exponent at most two.
+
+The [fixed-quintic argument at higher depth](factorial-higher-depth-little-omega-spacing.md#the-bounded-gap-quintic-at-depth-three) uses exactly these properties to contradict a factorial equation. An irreducible quintic has a 5-cycle; a factorization of degrees 2 and 3 has disjoint splitting fields because the discriminant squareclass is not one. In those cases a fixed simultaneous derangement prime forbids the equation. In cases with one linear factor and a quartic or two quadratics, at least a quarter of the primes avoid every root on the other factors, forcing more factorial valuation mass into the linear factor than its log size \((1/5+o(1))\log F\). The finitely many allowed denominators of \(U\) are omitted in these prime tests. All cases are impossible, proving the claimed upper-range separation.
