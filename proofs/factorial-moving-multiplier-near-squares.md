@@ -99,3 +99,42 @@ There is a second direction, including some unequal very large powers and polyno
  \big(b p^{(r+k)/2}\big)^2=ab F+b(ac-Bp^r).
 \]
 Thus on all but \(O((\log X)^2)\) rows there is no such contact with a fixed polynomial height bound on \(a,b,|c|,|B|,p^r\), even with \(k\) unbounded. More generally the same density-one conclusion holds if \(\log(2+ab)=O(L_X)\) and \(\log(2+|bc a|+b|B|p^r)\le(2-\epsilon)L_X\). This constrains cofactors that happen to be close to high powers of their owner; it places no restriction on a general cofactor outside those windows.
+
+
+## Weighted cross-row ratios
+
+There is a simultaneous version for arbitrary positive rational slopes, with no square-ratio restriction. Write \(F=n!\), \(F'=m!=AF\), suppose \(P^r\mid F+c\), \(R^k\mid F'+c'\), and put \(q=(F+c)/P^r\), \(q'=(F'+c')/R^k\). For any positive integers \(a,b\), let
+\[
+ d=a q'-bq,\qquad J=bR^k-aA P^r,\qquad t=-dJ.
+\]
+The center for square owners is now \(R/P\) near \(\sqrt{aA/b}\). With \(x=P^r\), \(y=R^k\), \(E=c'-Ac\), the identities are
+\[
+ d y+qJ=aE,\qquad
+ aA d x^2+(dJ-abE)x+b cJ=-bJF.
+\]
+Completing the square in \(x\) yields
+\[
+ (2aA d x+dJ-abE)^2
+   =4ab\,t\,m!+(t+ab(Ac+c'))^2-4a^2b^2 A c c'.                     \tag{2}
+\]
+This counts genuine pairs of owners, rather than just two approximate roots.
+
+Fix \(0<\eta<1\) and use \(L_m=(\log m)^2/\log\log m\). Uniformly over all the parameters above satisfying
+\[
+ \log\!\big(2+ab(A|c|+|c'|+1)\big)\le(1-\eta)L_m,\qquad
+ 0<|t|\le\exp((1-\eta)L_m),
+\]
+such pairs exist on only \(O_\eta(X^{1-\eta/4})\) later rows \(m\in[X,2X]\). In fact a negative \(t\) is impossible by size, the multiplier \(4ab t\) is positive of bounded logarithmic height \(O(L_m)\), and the residual in (2) has absolute size at most \(\exp((2-\eta+o(1))L_X)\) (or \(\exp((2-2\eta+o(1))L_X)\) directly). Apply (1) in its superpolynomial range. When the budget \(ab(A|c|+|c'|+1)\) and \(|t|\) are polynomially bounded instead, the exceptional count is \(O((\log X)^2)\) simultaneously over all slope, shift and owner choices of that size.
+
+For \(d=0,J\ne0\), \(qJ=aE\) and \(q'J=bE\). Thus \(q,q'\) are of at most the same budget size, and if either owner has even depth, its cofactor times its factorial plus the corresponding shifted residue is a square. The same count treats this case in the indicated size ranges; transferring an earlier exceptional index to later indices costs only a polylogarithmic factor since \(\log A=O(L_m)\). The other degeneration \(J=0,d\ne0\) forces \(R^k\le a|E|\) and \(P^r\le b|E|/A\), so it cannot occur when either owner is larger than its explicit bound. If \(d=J=0\), the shifts are proportional, \(c'=Ac\), an algebraic exception left separate.
+
+For clarity about the geometric scale, put \(\lambda=\sqrt{aA/b}\) at square depth. If \(|t|>W\) for one of the surviving nondegenerate pairs, and \(W\), the budget and \(ab\) are all of the subfactorial logarithmic sizes above, then
+\[
+ |R-\lambda P|\gg \frac{P}{b\sqrt{n!}}\sqrt W .
+\]
+Indeed writing \(g=|R-\lambda P|\), failure of this gap would give \(R^2\asymp \lambda^2P^2\) and \(|J|\ll b\lambda P g\). Then
+\[
+ |t|\le(qJ^2+a|E||J|)/R^2
+   \ll b^2 Fg^2/P^2+b^2\lambda g/P,
+\]
+whose first term is a small constant times \(W\), and whose second is negligible since \(ab A W=o(F)\). The gap constrains **near matching** actual owner pairs; an isolated owner is outside the assertion.
