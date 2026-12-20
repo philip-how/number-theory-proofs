@@ -32,7 +32,7 @@ The resultant is nonzero. If both gaps are at least three, on either side of the
 \[
                   \log |R|\le ab\log(2H+1)+O(a),
 \]
-by evaluating the second monic polynomial at the roots of the first, which all have modulus at most \(a+1\). For fixed depth \(d\), if both orders occur, the upper bound \(\log |R|\ge(2d-1)\log p\) from (1) forces
+by evaluating the second monic polynomial at the roots of the first, which all have modulus at most \(a+1\). For fixed depth \(d\), if both orders occur, the lower bound \(\log |R|\ge(2d-1)\log p\) from (1) forces
 \[
                 H\ge (\sqrt{8(2d-1)}-o(1))\sqrt{\log p/\log\log p}.
 \]
