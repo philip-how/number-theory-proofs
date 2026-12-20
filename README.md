@@ -4,6 +4,8 @@ Proofs, LaTeX sources, and Lean formalizations collected in December 2026. The g
 
 ## Selected results
 
+- **More distinct factorial residues modulo prime powers.** Divisor concentration reduces the logarithmic loss in the lower bound for the actual integer residues. Modulo prime squares the power of `log p` in the denominator drops from `2 log(2)/3` to `log(2)/3`, with a smaller iterated-log factor. [Proof](proofs/factorial-prime-power-concentrated-divisors.md)
+
 - **Pointwise bounds for growing factorial endpoint packets.** Every row has a quantitative cap on prime divisors close to the Wilson endpoint, also for row-dependent polynomial-size shifts. The bound includes square divisors but does not exclude a singleton. [Proof](proofs/factorial-growing-endpoint-packets.md)
 
 - **Rigidity of formal factorial jets over prime fields.** A polylogarithmic number of coefficients separates almost all rows; at higher precision every possible collision is reflected, and a separate threshold gives injectivity. These are formal coefficients, not prime-power residues. [Proof](proofs/factorial-formal-jet-rigidity.md)
