@@ -4,7 +4,7 @@ Proofs, LaTeX sources, and Lean formalizations collected in December 2026. The g
 
 ## Selected results
 
-- **Simple prime factors of every shifted factorial, by a direct cyclic argument.** Without using the full abc theorem, primes of valuation exactly one contribute at least `0.1380135… log(n!) − O(n)` for each fixed nonzero shift. The checked-abc estimate is stronger; this proof also gives a simple prime in both unit shifts for every `n ≥ 22,000`. [Proof](proofs/factorial-simple-primes-cyclic-spectral.md)
+- **Simple prime factors of every shifted factorial, by a direct cyclic argument.** Without using the full abc theorem, primes of valuation exactly one contribute at least `0.1380135… log(n!) − O(n)` for each fixed nonzero shift. The checked-abc estimate is stronger; this proof also gives a simple prime in both unit shifts for every `n ≥ 16,302`. [Proof](proofs/factorial-simple-primes-cyclic-spectral.md)
 
 - **Actual factorial divisors in adaptive bands.** A resultant bound allows moving targets, finite shift menus, and different depths in separately chosen prime bands. A square-depth refinement handles shared quadratic factors without dropping short hits. [Proof](proofs/factorial-adaptive-moving-shift-menus.md)
 
