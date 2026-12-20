@@ -142,3 +142,18 @@ The angular integral is at most \(J_0=(241/1000)/4-(241/1000)^3/12\). Averaging 
    > 3/10000 .
 \]
 Here \(S_4<3/25\) follows from the first 100 terms plus the integral bound for the remaining cube tail; the final numerical inequalities are rational. As with the radial profile, taking sufficiently large fixed span truncations, fixed kernel cutoffs and endpoint parameters justifies any strict cutoff below the displayed improved coefficient.
+
+## An uncorrected window for the single shift \(+1\) or \(-1\)
+
+For \(n!+1\) restrict to odd \(n\); for \(n!-1\) restrict to even \(n\). These choices avoid the zero Wilson marker. With the uncorrected \(G_*(n)\) and square depth, each of these two single-shift tests therefore has \(\gg_K X^{3/4}\log X\) clean rows of its indicated parity for every
+\[
+             K<\frac89\left(3[S_4+3/10000]\right)^{1/4}
+                  =0.6885786643\ldots .
+\]
+In \(K n^{1/4}\log n\) units at general fixed depth \(e\), replace \(3\) by \(3e/2\).
+
+Indeed the [step-two endpoint setup](factorial-prime-power-resultant-aperture.md) uses bucket gaps \(a,b\) corresponding to physical gaps \(2a,2b\). The height factor becomes \(1\) instead of \(1/4\), reflection halves every ordered gap budget because both physical gaps are even, and endpoint exposure doubles. Thus the symmetric arithmetic coefficient is now \(\mathcal J_g/e\), giving the radial cap \(w^4/(24e)\). The available-prime bound is \(2t\) and the normalized bucket capacity is 1. The same span or angular argument gives inverse
+\[
+                 t(y)=\left(\tfrac32 e[S_4+3/10000]\right)^{1/4}y^{5/4}.
+\]
+Its integral up to 1 is \(4/9\) times the coefficient. The Wilson capacity excess for the physical increment \(K n^{1/4}\log n\) is \(K/2\), since only one parity of complement buckets is used. Comparing it with the saved integral gives the stated bound. This is an uncorrected-band conclusion for each single unit shift, not the two-sign union conclusion of (1).
