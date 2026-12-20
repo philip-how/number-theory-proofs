@@ -20,7 +20,7 @@ Proofs, LaTeX sources, and Lean formalizations collected in December 2026. The g
 
 - **Actual factorial divisors in adaptive bands.** A resultant bound allows moving targets, finite shift menus, and different depths in separately chosen prime bands. A square-depth refinement handles shared quadratic factors without dropping short hits. [Proof](proofs/factorial-adaptive-moving-shift-menus.md)
 
-- **An exact-recurrence comparison test for squarefreeness.** A single small seed perturbation realizes any pattern of squarefree values or exact repeated primes across a proportional factorial block, preserving first residues through a constant times `n log n`. The actual fixed-shift case remains open. [Proof](proofs/factorial-exact-recurrence-squarefree-patterns.md)
+- **Exact-GCD comparison blocks for factorial squarefreeness.** Nearby sequences with the exact factorial recurrence can preserve every selected genuine GCD and still admit arbitrary additional isolated squares. A larger block preserves bounded-lag GCDs and introduces no new common factors at any pair. This is a limitation of the comparison data, not a result about squarefreeness of the actual factorial values. [Original construction](proofs/factorial-exact-recurrence-squarefree-patterns.md) · [Exact GCD and larger blocks](proofs/factorial-comparison-block-exact-gcd-sieve.md)
 
 - **Height separation of exact shifted-factorial cofactors.** Removing factors at repeated primes still leaves private valuation-one mass in each stated family, forcing high numerators or denominators in multiplicative relations. [Proof](proofs/factorial-exact-cofactor-height-separation.md)
 
