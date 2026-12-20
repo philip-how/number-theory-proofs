@@ -8,7 +8,7 @@ Proofs, LaTeX sources, and Lean formalizations collected in December 2026. The g
 
 - **Large private primes for all shifts on most rows of short factorial blocks.** More than half the rows in the stated blocks have, for every shift in a growing menu, their own large prime of valuation one dividing no other value in the block. The stronger version gives a lower bound for their total logarithmic mass, without using the full abc theorem. [Proof](proofs/factorial-local-private-critical-primes.md)
 
-- **Wider square-divisor-free bands above factorial rows.** An inverse-fourth-power weighted triple count raises the added endpoint coefficient to `1.006224…` for one fixed shift and `1.946376…` for at least one of two opposite shifts. These are local exclusions, not full squarefreeness. [Proof](proofs/factorial-inverse-fourth-aperture.md)
+- **Wider square-divisor-free bands above factorial rows.** An inverse-fourth-power weighted triple count raises the added endpoint coefficient to any value below `1.00685` for one fixed shift and below `1.94759` for at least one of two opposite shifts. These are local exclusions, not full squarefreeness. [Proof](proofs/factorial-inverse-fourth-aperture.md)
 
 - **A stronger count for reflected factorial square triples.** Opposite even-gap orders use a common resultant; joint square hits impose a higher valuation, with a separate logarithmic exclusion at the exact midpoint. [Proof](proofs/factorial-reflected-confluent-triple-resultants.md)
 
