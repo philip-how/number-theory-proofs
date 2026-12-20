@@ -41,3 +41,25 @@ In particular, even after fixing any first-digit vector over primes \(n<p\le Bn\
 There is also a direct rigidity statement. Given a pool of at least \(\beta n\) distinct primes larger than \(n\), with constant \(\beta>1\), sample \(k=\lceil(1+\delta)n\log\log n/((\log\beta)\log n)\rceil\) of them uniformly without replacement, with fixed \(\delta>0\). With probability tending to one, \(n!\) is the only \(n\)-smooth positive integer at most \(2n!\) agreeing with its first residues at all sampled primes. An alternative \(D\ne Z\) can agree at at most \(\log(2Z)/\log n=(1+o(1))n\) primes of the pool, all dividing the nonzero difference \(D-Z\). The chance it survives is at most \((1/\beta+o(1))^k\); sum over (2). For an example with primes from real first-power contacts, the [finite-shift matching](factorial-multi-shift-prime-matching.md) at \(N=2n\), restricted to rows \(n\le j\le2n\), provides such a pool with sufficiently many fixed positive shifts. Insisting on a given matched divisor of \(D(j!/n!)+c\) pins the first residue of \(D\) there, because the true matched divisor is \(>2n\).
 
 Finally, if \(D\ne Z\) itself is \(n\)-smooth and \(D/Z=a/b\) is reduced, put \(V=\sum_q|v_q(D)-v_q(Z)|\log q=\log(ab)\). Any prime \(p>n\) retaining the base's first residue divides \(a-b\); their total log weight is at most \(\log|a-b|\le V\). When \(|D/Z-1|\le h<1/2\), the bound improves to \(V/2+\log h+O(1)\), since \(\log b=V/2+O(1)\). Thus the bounded \(O(\log n)\) valuation modifications in [one-prime smooth comparisons](factorial-arbitrary-precision-smooth-comparisons.md) cannot retain an unbounded number of actual medium first residues. None of these smoothness constraints bounds unpaired square owners of \(n!+c\).
+
+## Pinning within proportional or shrinking prime bands
+
+Fix \(0<\theta<1\) and restrict comparisons further by keeping the exact factorial valuations for every \(q\le\theta n\). Divide out their common product. Put
+\[
+ b=1-\theta,\qquad E_\theta=\sum_{j\le1/\theta}(1/j-\theta),\qquad
+ {\cal H}(E,b)=(E+b)\log(E+b)-E\log E-b\log b .
+\]
+There are \((b+o(1))n/\log n\) high primes \(\theta n<q\le n\), and the remaining part \(H_0\) of \(n!\) has \(\log H_0=(E_\theta+o(1))n\): the exponent of each high prime is \(\lfloor n/q\rfloor\), and summing by levels uses the prime number theorem. The exact logarithmic number of possible high parts \(1\le H\le2H_0\) is
+\[
+ ({\cal H}(E_\theta,b)+o(1))\,n/\log n .
+\]
+Indeed every allowed factor has log size \(\log n+O_\theta(1)\). Bounding the total exponent budget from above with \(\log(\theta n)\) and from below with \(\log n\), and counting exponent vectors by stars and bars, gives the same leading coefficient both ways.
+
+If a proportional prime band supplies a specified pool of \((c+o(1))n/\log n\) primes \(>n\), \(c>E_\theta\), each alternative can match at most \((E_\theta+o(1))n/\log n\) first digits: the matching primes divide \(H-H_0\), since the common removed factor is a unit there. Sampling \(k\ge({\cal H}(E_\theta,b)/\log(c/E_\theta)+\varepsilon)n/\log n\) pins without replacement suffices with probability tending to one, when the sample fits inside the pool. In any case selecting more than \((E_\theta+o(1))n/\log n\) possible matches suffices deterministically.
+
+For a shrinking version take \(\theta=1-\delta\) with \(\delta\to0\) and \(\delta\ge \exp(-c_1\sqrt{\log n})\), where \(c_1>0\) is smaller than the constant in the classical prime number theorem error. Then \(E_\theta=b=\delta\), the high primes occur to exponent one, and the comparison log-count is \((2\log2+o(1))\delta n/\log n\). For fixed \(0\le\gamma<1\), a pool of all primes in \((n,n+n\delta^\gamma]\) has size \((1+o(1))\delta^\gamma n/\log n\). The chance an alternative matches a sampled pin is bounded at each draw by \((1+o(1))\delta^{1-\gamma}\), using the without-replacement bound for all draws together. Consequently random pins numbering
+\[
+ \left(\frac{2\log2}{1-\gamma}+\varepsilon\right)
+ \frac{\delta n}{\log n\,\log(1/\delta)}
+\]
+are sufficient with probability tending to one. This only determines the comparison base under frozen small-prime data. It does not assert that the fixed-shift factorials have enough genuine tame contacts in those bands, or that a true contact lifts.
