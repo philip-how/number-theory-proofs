@@ -17,7 +17,7 @@ All but \(o(X/\log X)\) primes \(p\in[X,2X]\) have the following simultaneous pr
 \]
 are at most \(O_{\mathcal P}(z\exp(-2z^{1/3}))|I|\). In particular the excluded fraction tends to one uniformly, with window radius \(H=(\log X)^{1-o(1)}\). The same conclusion holds for prime-square divisibility simply by containment.
 
-The density-one assertion differs from the [exact-radix construction](factorial-exact-radix-residue-corridors.md), which has a sharper pointwise discrepancy on specially selected primes and also treats a much larger individual moving denominator. Here no particular character phase is prescribed.
+Sections 4–5 sharpen the scale by counting individual collisions, with §5 covering intervals in windows far larger than any fixed power of the logarithm. The density-one assertion differs from the [exact-radix construction](factorial-exact-radix-residue-corridors.md), which has a sharper pointwise discrepancy on specially selected primes and also treats a much larger individual moving denominator. Here no particular character phase is prescribed.
 
 ## 1. Finite menus of local ratio vectors
 
@@ -68,3 +68,55 @@ Finally almost every prime in the dyad has at least one split order \(\ell\) in 
 The second moment, using the class 1 modulo \(\ell\ell'\) for distinct orders, gives variance \(O(\mu)\). The prime number theorem in progressions in the Siegel–Walfisz range applies uniformly: all those moduli, and the number of pairs of orders, are \(L^{o(1)}\), so its power-of-\(L\) errors sum to \(o(1)\) after normalization. Chebyshev makes the primes with no split order a fraction \(O(1/\mu)\). Off these exceptions and the bad split primes, take any available good order. A hit to \(\pm c\) forces the same character color, while a hit to \(\pm P(n)\) forces the corresponding quotient color. Use both half-window bounds and \(|I|\ge H/z\) to obtain the theorem.
 
 The proof controls almost all primes, but only rows in the stated narrow windows for each prime. It leaves unrestricted singleton square witnesses to a fixed shifted factorial open.
+
+## 4. A sharper radius by counting each collision separately
+
+The preceding theorem also has a formulation that trades the number of rational centers against the radius. In particular, with \(w=\log z\), take
+\[
+ E=\lfloor\exp(w^{1/3})\rfloor,\quad
+ V=\exp(8w^{1/3}),\quad U=\exp(w^{2/3}),\quad
+ Y=\lfloor b_{\mathcal P}L/U\rfloor,\quad H=\lfloor Y/(3E)\rfloor.
+\]
+Then on a density-one set of primes, the same conclusions hold for this \(E,H\), for every subinterval of size \(|I|\ge H/w\), with hit fraction \(O_{\mathcal P}(w\exp(-2w^{1/3}))\). This gives \(H=\log X/(\log\log X)^{o(1)}\), also for the polynomial targets. These parameters give fewer simultaneous centers but a larger radius than in the first statement.
+
+The proof needs no joint Frobenius approximation for all the polynomial values. In a same-side pair of rows at distance \(h\ge Y^{2/3}\), the product of the positive step numerators has \(\gg h/\log h\) distinct prime factors **exceeding** \(h\). For common difference at least two, use \(\omega(\Delta)\ge\pi(2h)-1\) outside the single small exception in [Laishram–Shorey, Corollary 1](https://www.isid.ac.in/~shanta/PAPERS/IndagNoAP.pdf), and subtract \(\pi(h)\). For consecutive integers with first term exceeding \(h\), use [Laishram–Shorey, Corollary 1](https://www.impan.pl/shop/publication/transaction/download/product/83314), which gives \(\omega(\Delta)\ge\min(\pi(h)+\lfloor3\pi(h)/4\rfloor-1,\pi(2h)-1)\) for large \(h\) in that range. Each prime exceeding \(h\) divides at most one term and, since its square exceeds \(Y\), has valuation exactly one. If the first consecutive term is at most \(h\) and the last is \(m\), use instead the primes in \((3m/4,m]\): they all belong to the interval, each divides just one term, and every square exceeds \(Y\) since \(m\ge h\ge Y^{2/3}\). The prime number theorem supplies \(\gg h/\log h\) of them. Choose one not dividing either cleared polynomial numerator at the two ends, which together have \(O_{\mathcal P}(\log Y)\) distinct prime divisors. As before it does not divide \(e\). Consequently the rational ratio \(A\) for the two row colors has valuation \(\pm1\) at that prime. This applies to the upper endpoint using Wilson's inversion; the polynomial endpoint factors can enter with either sign without changing the argument.
+
+For each fixed pair, only use \(\mathbb Q(\zeta_\ell,A^{1/\ell})\), \(V\le\ell\le U\) prime. It has degree \(\ell(\ell-1)\) by this valuation. If the prime splits in \(\mathbb Q(\zeta_\ell)\), equality of the colors is exactly the condition that \(A\) is an \(\ell\)-th power modulo that prime, i.e. that it splits completely in the extension. All step and denominator prime factors of \(A\) are at most \(Y\); any other factors are from the two cleared polynomial values and have total log size \(O_{\mathcal P}(\log Y)\). The log conductor in Theorem 1.4 is at most \(O_{\mathcal P}(\ell Y+\ell\log\ell)\). With \(b_{\mathcal P}\) sufficiently small this gives the uniform bound
+\[
+  O_{\mathcal P}\left(\frac{X}{\ell(\ell-1)\log X}\right)
+\]
+for the pair's completely split primes in the dyad, using the upper bound at \(2X\). No exceptional-zero lower bound is needed for this upper count. It holds even when the tested \((e,r)\) is not the center realized by that prime; discarding such unused incidences can only help.
+
+Use these bounds to sum the collisions over split primes for a fixed half-window test. Dividing by the number of split primes from the ordinary prime number theorem in progressions, the mean collision count is \(O_{\mathcal P}(H^2/\ell+HY^{2/3})\), since there are \(O(HY^{2/3})\) short pairs. Here \(H\gg U Y^{2/3}\), so Markov at \(H^2/\sqrt\ell\) gives the same failure fraction \(O_{\mathcal P}(1/\sqrt\ell)\) per test. Sum the \(O_{\mathcal P}(E^2)\) tests and then the orders as before; the number of bad split primes is \(o(X/\log X)\) since \(E^2/\sqrt V\to0\). The split-order coverage calculation now has mean \(\log\log U-\log\log V+o(1)\sim\tfrac13\log w\) and still uses only Siegel–Walfisz moduli. This proves the claimed scale.
+
+## 5. Density-one exclusion in much wider windows
+
+A block average of pairwise collisions permits a radius far larger than any fixed power of \(\log X\). Fix \(0<\sigma<\tau<1\) and choose
+\[
+ E=\lfloor\exp(z^\sigma)\rfloor,\quad
+ W=\lfloor\exp(\exp(z^\sigma))\rfloor,\quad
+ V=\exp(8z^\sigma),\quad U=\exp(z^\tau).
+\]
+For almost every prime in the dyad, at all the same rational centers with denominators at most \(E\), and at both endpoints, the radius can be taken to be \(W\). For every subinterval \(I\) of length at least \(W/z\), the constant- and polynomial-target hit counts are \(O_{\mathcal P}(z\exp(-2z^\sigma))|I|\). This is a large-subinterval statement: it does not assert the same relative bound on short intervals within this larger window.
+
+To prove it, partition each half-window of length at most \(W+1\) into consecutive blocks of length
+\[
+ D=\left\lfloor\frac{b_{\mathcal P}L}{U\log(2EW)}\right\rfloor
+]
+with a possible shorter last block. Here \(\log D\sim z\). Fix \(V\le\ell\le U\) prime. In a pair within one block with gap \(h\ge\sqrt D\), apply the basic distinct-prime-factor estimate from §1 to the absolute step numerators. Among their \(\gg h/\log h\) prime factors greater than \(h/2\), pick one not dividing either boundary polynomial numerator; the latter exclude only \(O_{\mathcal P}(\log(2EW))\) primes, whereas \(h/\log h\gg\sqrt D/\log D\). The chosen prime occurs in at most two terms (and not in the denominator \(e\)), with positive total valuation
+\[
+ O\bigl(\log(2EW)/\log h\bigr)
+             \ll \exp(z^\sigma)/z < \ell.
+\]
+Thus the rational color ratio is not an \(\ell\)-th power. Its support has total log size \(O_{\mathcal P}((h+1)\log(2EW))\) by multiplying the step numerators and denominators and the two boundary polynomial values, without assuming smoothness. The one-ratio field from §4 therefore has maximum log conductor \(O_{\mathcal P}(\ell(D+1)\log(2EW))\), and the upper Chebotarev bound applies uniformly with the same degree \(\ell(\ell-1)\). No radicand prime reaches \(X\), since the polynomial degrees are fixed and \(\log(EW)=L^{o(1)}\).
+
+In a given half-window test let \(Z_j\) be the sum of squared color counts in block \(j\), and \(k\) the number of blocks. The expected value, over primes splitting at order \(\ell\) in the dyad, of \(\sum_j Z_j\) is
+\[
+ O_{\mathcal P}\bigl(k(D^2/\ell+D\sqrt D)\bigr)=O_{\mathcal P}(kD^2/\ell).
+\]
+This uses the preceding pair estimate for long gaps, and the elementary count of short pairs in each block. We do not require that every block separately meet an upper threshold. Outside a fraction \(O_{\mathcal P}(1/\sqrt\ell)\) of the split primes, Markov gives \(\sum_jZ_j\le kD^2/\sqrt\ell\), so any one color has at most
+\[
+     \sum_j\sqrt{Z_j}\le\sqrt{k\sum_j Z_j}\le kD/\ell^{1/4}
+                   =O(W/\ell^{1/4})
+\]
+rows in the whole half-window. Relative color shifts between blocks are immaterial. There are again \(O_{\mathcal P}(E^2)\) half-window tests. Summing failures over all split orders costs \(O_{\mathcal P}(E^2/\sqrt V)=o(1)\) of all primes. The split-order coverage mean is \(\sim(\tau-\sigma)\log z\) with the same variance bound, because \(U^2=L^{o(1)}\). Thus almost every prime has a good split order, which gives the claim after combining the two halves and using \(|I|\ge W/z\). The proof still concerns narrow corridors relative to \(p\), not arbitrary factorial indices.
