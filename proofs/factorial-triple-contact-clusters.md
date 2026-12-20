@@ -1,55 +1,72 @@
-# Clusters of three shifted-factorial contacts
+# Sharp height of the signed factorial triple resultant
 
-*AI-assisted proof note. This is a partial result for the factorial side of Erdős Problem #1102, not an exclusion of isolated square divisors.*
+*AI-assisted refinement of the [triple-resultant method](factorial-average-residue-multiplicity-resultants.md). This constrains three contacts sharing one prime; it does not exclude a singleton square divisor.*
 
-Fix a nonzero integer \(c\), a prime \(p\nmid c\), and \(e\ge1\). A contact is a row \(0\le n<p\) with \(p^e\mid n!+c\) or \(p^e\mid n!-c\). If three contacts have consecutive gaps \(a,k\ge1\), then
+Let \(G_m(u)=\prod_{j=0}^{m-1}(u+j)\) and, for \(s,t\in\{-1,1\}\), put
 \[
-e\log p\le ak\log(a+k)+\min(a,k)\log 2.
+ R_{a,k;s,t}=\operatorname{Res}(G_a(u)-s,G_k(1-u)-t),\qquad
+ B(a,k)=\prod_{i=0}^{a-1}\prod_{j=0}^{k-1}(1+i+j).
 \]
-In particular, for fixed \(e\) and \(\epsilon>0\), every row interval of diameter at most \((\sqrt{8e}-\epsilon)\sqrt{\log p/\log\log p}\) contains at most two contacts for sufficiently large \(p\). There is no condition on the interval location. The bound is uniform in \(c\).
-
-For \(X>1\) and positive integers \(A,K\), the total number of triples \((p,n-a,n,n+k)\) with \(p\ge X,\ a\le A,\ k\le K\), for fixed \(c\), is
+For \(a\ge k\ge2\), as \(a\) tends to infinity,
 \[
-O\!\left(\frac{A^2K^2\log(A+K)}{e\log X}\right).
+ \log |R_{a,k;s,t}|=\log B(a,k)+
+ O\!\left(\log(2k)\frac{4^{a-1}}{(a-1)!}+\frac{1}{(k-1)!}\right)
 \]
-The same bound applies when instead all three factorials are congruent up to sign to *some* common unit modulo \(p^e\), without counting the choice of unit. In particular, \(A=K=\lfloor X^{1/4-\delta}\rfloor\) gives \(O_\delta(X^{1-4\delta})\) triples for \(0<\delta<1/4\); this is \(o(X/\log X)\), so almost all primes in \([X,2X]\) have no such cluster.
-
-## The adjacent blocks have no common complex solution
-
-Define \(G_m(u)=\prod_{j=0}^{m-1}(u+j)\). The equations \(G_a(u)=s,\ G_k(1-u)=t\), with \(s,t\in\{-1,1\}\), have no common complex solution. At least one factor in each product has absolute value at most one, so a common solution would have \(0\le\operatorname{Re}u\le1\).
-
-For \(m\ge5\), all roots of \(G_m(u)-1\) and \(G_m(u)+1\) are real, one in each interval of radius \(1/2\) about \(-j,\ 0\le j<m\). At an interior separating half-integer the absolute product is \(L_rL_{m-r}\) for \(1\le r<m\), where \(L_r=\prod_{i=0}^{r-1}(i+1/2)\). The ratio of consecutive products is \((r+1/2)/(m-r-1/2)\). The minimum is therefore at the central split, equals \(45/32\) at \(m=5\), and increases with \(m\) (one half-integer factor greater than one is appended at the central split). The two exterior endpoints have absolute value \(L_m>1\) as well. Subtracting either sign preserves the alternating endpoint signs, so each interval contains a root.
-
-For \(m\le4\), any nonreal root has negative real part. This is immediate for \(m=1\), and follows by completing the square for \(m=2\). For \(m=3\), set \(v=u+1\) to get \(v^3-v=s\). If there is a conjugate pair, the one real root is in \((-3/2,3/2)\) by endpoint signs, and the \(u\)-real-part of the pair is \(-1-v/2<0\). For \(m=4\), set \(v=u+3/2\) to get \(v^2=5/4\pm\sqrt{1+s}\), so any nonreal \(u\) has real part \(-3/2\). A common solution must thus be real, and in \((0,1)\) since a product vanishes at either endpoint. Both products there are positive, so both signs are \(+1\). The unique positive root \(u_m\) of \(G_m(u_m)=1\) strictly decreases with \(m\), and direct substitution gives \(u_1=1,\ 1/2<u_2<2/3,\ u_3<1/3\). These inequalities rule out \(u_a+u_k=1\): the sum exceeds one when either index is 1 or both are 2; otherwise it is less than one.
-
-## The resultant and its multiplicity
-
-For the middle row \(n\) put \(u=-n\). The backward quotient is \((-1)^aG_a(u)\) and the forward quotient is \(G_k(1-u)\). As all factorials are units, the asserted contacts give a simultaneous root modulo \(p^e\) for \(G_a(u)-s,\ G_k(1-u)-t\) with appropriate signs. Write \(R_{a,k;s,t}\) for their resultant. It is a nonzero integer by the preceding argument. At any root of the first polynomial we can write \(u=-i+z\) with \(0\le i<a,\ |z|\le1\), so each factor of \(G_k(1-u)\) has absolute value at most \(2+i+j\le a+k\). The root product gives \(|R_{a,k;s,t}|\le 2^a(a+k)^{ak}\); swapping the two sides gives the bound with \(2^k\).
-
-Fix the gaps and signs. If \(r\) distinct middle rows occur for one prime, their negatives \(u_1,\ldots,u_r\) are distinct modulo \(p\) and \(r\le\min(a,k)\) by the polynomial root bound in the field. The Sylvester map sends \((B,C)\) of degrees \(<k,<a\) to \(B(G_a-s)+C(G_k(1-u)-t)\), in the coefficient space of degree \(<a+k\). Change codomain coordinates to evaluation at \(u_1,\ldots,u_r\), followed by the coefficients of \(u^r,\ldots,u^{a+k-1}\). The determinant of this coordinate matrix is the Vandermonde determinant on the first \(r\) columns, hence a \(p\)-adic unit. The first \(r\) rows of the resulting matrix are divisible by \(p^e\). Therefore \(p^{er}\mid R_{a,k;s,t}\), without any simple-root hypothesis.
-
-For one triple, \(p^e\mid R_{a,k;s,t}\) with the height bound proves the first displayed inequality. For a diameter \(H=C\sqrt{\log p/\log\log p}\), we have \(ak\le H^2/4\) and \(H^2\log H/4=(C^2/8+o(1))\log p\), giving the interval bound. With the first gap \(a\) fixed, it also rules out a second gap \(k\le(e/a-\epsilon)\log p/\log\log p\), for fixed \(e,a,\epsilon\) and large enough \(p\).
-
-Summing \(er\log p\le v_p(|R_{a,k;s,t}|)\log p\) over \(p\ge X\) shows that for fixed gaps and signs the number of middle rows over those primes is at most \(\log|R_{a,k;s,t}|/(e\log X)\). Sum this over the four possible sign pairs and the bounded gaps. This proves the announced count. No step uses the value of the common unit, only the two signed quotients.
-
-## A consequence for total contact counts
-
-Let \(J\) count contacts in any interval of \(N\) consecutive rows over primes \(P\le p\le2P\), using only rows \(0\le n<p\) for each prime. For one prime with \(m\) contacts, there are \(\max(0,m-2)\) consecutive-contact triples. There are at most \(N/H\) gaps greater than \(H\), and each spoils at most two triples. Summing the resulting bound for \(m\) over primes and applying the triple count gives
+uniformly in the signs and \(k\). In particular \(|R|/B\to1\) uniformly as both gaps grow. For fixed \(k\ge2\), the more precise ratio limit is
 \[
-J\ll (1+N/H)\frac{P}{\log P}+\frac{H^4\log(2H)}{e\log P}.
+ \lim_{a\to\infty}|R_{a,k;s,t}|/B(a,k)=
+ \prod_{i=0}^{\infty}\left(1-\frac{t\, i!}{(i+k)!}\right).
 \]
-For \(N\asymp P\asymp X\) and fixed \(e\), take \(H\asymp X^{2/5}(\log X)^{-1/5}\), giving
+Swapping the gaps also swaps the roles of the signs, without changing the absolute resultant, by the substitution \(u\mapsto1-u\).
+
+## Real roots and their locations
+
+For \(m\ge5\), the \(m\) roots of \(G_m(u)=s\) are real, one in each interval of radius \(1/2\) about \(-j,\ 0\le j<m\). At an interior separating half-integer the absolute product is \(L_rL_{m-r}\), where \(L_r=\prod_{i=0}^{r-1}(i+1/2)\). The ratio of consecutive products is \((r+1/2)/(m-r-1/2)\), so the minimum is at a central split. It equals \(45/32\) at \(m=5\) and increases with \(m\). The exterior endpoints have absolute value \(L_m>1\). Subtracting either sign preserves the alternating endpoint signs, giving the roots in the stated intervals.
+
+Write the roots of \(G_a(u)=s\) as \(-i+z_i\), with \(|z_i|<1/2\). At such a root the \(j\)-th factor for \(j\ne i\) has absolute value at least \(|i-j|/2\), so
 \[
-J\ll_e X^{8/5}(\log X)^{-4/5}.
+ |z_i|\le \frac{2^{a-1}}{i!(a-1-i)!},\qquad
+ \sum_i |z_i| \le \frac{4^{a-1}}{(a-1)!}.
 \]
-For comparison, an elementary one-prime estimate charges each gap \(h\le H\) to one of at most \(h\) roots of the quotient polynomial per sign. It gives \(m\ll N/H+H^2+1\), hence \(J\ll X^{5/3}/\log X\) in the same comparable range. The triple estimate improves that exponent, but remains far above the \(o(X)\) needed to infer density-one rows without any contact in a comparable prime band.
+This also gives an alternative proof that the two polynomials defining \(R\) are coprime for all positive gaps. A common root would have \(0\le \operatorname{Re}u\le1\), since on each side some factor has absolute value at most one. For \(m\le4\), all nonreal roots of \(G_m(u)=s\) have negative real part: this is immediate for \(m=1,2\); for \(m=3\), use \(v=u+1\), so \(v^3-v=s\) and, if nonreal roots exist, their real parts in the \(u\)-variable are \(-1-v_0/2<0\) for the real root \(v_0\in(-3/2,3/2)\); for \(m=4\), set \(v=u+3/2\), so \(v^2=5/4\pm\sqrt{1+s}\). Hence a common solution would be real and strictly between 0 and 1. Both products must be \(+1\). The unique positive roots \(u_m\) of \(G_m(u_m)=1\) strictly decrease, with \(u_1=1,\ 1/2<u_2<2/3,\ u_3<1/3\). Whether one index is 1, both are 2, or both are at least 2 with one at least 3, these inequalities rule out \(u_a+u_k=1\).
 
-## A sharper finite span test
+## Computing the height
 
-If \(H=a+k\ge9\), at least one gap is at least five. Use the root product from that side with root labels \(u_i=-i+z_i,\ |z_i|<1/2\) (swapping the roles by \(u\mapsto1-u\) as needed). For
+In the root product for \(R\) let \(D_i=G_k(1+i-z_i)>0\), \(b_i=G_k(1+i)=(i+k)!/i!\). For all sufficiently large \(a\), every \(|z_i|\le1/10\). The difference between \(\sum \log D_i\) and \(\log B=\sum\log b_i\) is bounded by \(2\sum_i|z_i|\sum_{j=0}^{k-1}1/(1+j)\). Also
 \[
-B(a,k)=\prod_{i=0}^{a-1}\prod_{j=0}^{k-1}(1+i+j)=\prod_{i=0}^{a-1}(i+k)!/i!,
+ D_i\ge(i+0.9)(i+1.9)(k-1)!,\qquad D_i\ge1.71,
 \]
-the sharper envelope gives \(\log|R_{a,k;s,t}|\le\log B(a,k)+(3/2)H\). Indeed the extra terms are bounded by \(a\log2+\frac12\sum_{i,j}(1+i+j)^{-1}\), or the swapped version; there are at most \(d\) pairs on the diagonal \(1+i+j=d\), so the reciprocal sum is at most \(H-1\). Since \(B(a+1,k-1)/B(a,k)=(k-1)!/a!\), the maximum at fixed \(H\) is at the balanced split. Thus if \(\log B(\lfloor H/2\rfloor,\lceil H/2\rceil)+(3/2)H<e\log p\), there is no triple of span \(H\).
+where the factorial comes from the remaining factors, and is one if \(k=2\). Thus
+\[
+ \sum_{i<a}|\log(1-t/D_i)|\ll\sum_{i<a}1/D_i\ll1/(k-1)! .
+\]
+The identity \(\log|R|=\sum_i\log D_i+\sum_i\log(1-t/D_i)\) proves the height estimate. At fixed \(k\ge2\), \(D_i\to b_i\) for every fixed \(i\); the summable bound by a constant times \((i+1)^{-2}\) in the last display proves the limit. For a gap of one, put it second by reflection; the linear polynomial instead gives the exact resultant magnitude \(|G_a(1-t)-s|\), which is one for \(t=1\) and \(|(a+1)!-s|\) for \(t=-1\).
 
-See [van Doorn and Tao](https://arxiv.org/html/2512.01087v1) for #1102 and fixed translations, and [Grebennikov, Sagdeev, Semchankau and Vasilevskii](https://arxiv.org/abs/2204.01153) for distinct first-power questions on factorial residue sets. No priority is claimed.
+## Uniform span cutoff
+
+Let \(H=a+k\). The product \(B(a,k)\) is maximum at a balanced split for fixed \(H\): \(B(a+1,k-1)/B(a,k)=(k-1)!/a!\). It follows that for some absolute constant \(C\) and every \(H\ge2\),
+\[
+ \log |R_{a,k;s,t}|\le
+ \log B(\lfloor H/2\rfloor,\lceil H/2\rceil)+C .
+\]
+For gaps both at least two this follows from the height estimate, with the finitely many smaller \(a\) absorbed in \(C\). For gap one, the bound \(|(a+1)!-s|\le H!+1\) is dominated for large \(H\) by \(B(2,H-2)=(H-2)!(H-1)!\), which is at most the balanced product. A fully explicit bound, without any unspecified constant, is
+\[
+ \log |R_{a,k;s,t}|\le
+ \log B(\lfloor H/2\rfloor,\lceil H/2\rceil)+(3/2)H,\qquad H\ge9 .
+\]
+Indeed at least one gap is at least five, so evaluate the root product on that side. The envelope at the \(i\)-th root is \(2\prod_{j<k}(1+i+j+1/2)\). Relative to \(B(a,k)\) its total log correction is at most \(a\log 2+\frac12\sum_{i,j}1/(1+i+j)<3H/2\), since the \(d\)-th diagonal has at most \(d\) terms.
+
+At a balanced split, Stirling summation of \(\log B(a,k)=\sum_{i<a}\big(\log(i+k)!-\log i!\big)\) gives
+\[
+ \log B(\lfloor H/2\rfloor,\lceil H/2\rceil)
+ =\frac{H^2}{4}(\log H+\log 2-3/2)+O(H\log H).
+\]
+For \(H=2m\), substitute \(\log j!=j\log j-j+O(\log(j+2))\) and approximate the sums by integrals, with error \(O(H\log H)\). The two integrals over \([m,2m]\) and \([0,m]\) give \(m^2(\log m+2\log 2-3/2)\). Changing \(H\) by one changes the log product by \(O(H\log H)\), giving the odd case.
+
+If three rows \(0\le n-a<n<n+k<p\) have factorials congruent up to sign to a common unit modulo \(p^e\), their two factorial ratios at \(u=-n\) give a common zero of the defining polynomials for some signs. Thus \(p^e\mid R\) by the integral resultant identity. In particular every span \(H\ge9\) with \(\log B(\lfloor H/2\rfloor,\lceil H/2\rceil)+(3/2)H<e\log p\) is excluded. More explicitly, for fixed \(e\), put \(L=\log\log p\) and \(C_e=\log(32e)-3\). For any fixed \(\epsilon>0\), the excluded spans include all
+\[
+ H\le \sqrt{\frac{8e\log p}{L}}\left[1+\frac{\log L-C_e-\epsilon}{2L}\right]
+\]
+for large enough \(p\). At the right-hand boundary the balanced main term is \(e\log p\,\{1-\epsilon/L+O((\log L)^2/L^2)\}\), and the \(O(H\log H)\) error is \(o(\log p/L)\). Monotonicity of the exact balanced product with \(H\) then covers smaller spans (the finitely many \(H<9\) use the nonzero fixed resultants). The exclusion applies at every location to the combined signed shifted-factorial contacts \(p^e\mid n!\pm c\), \(p\nmid c\).
+
+The aggregate multiplicity estimates remain those of the [earlier triple-resultant note](factorial-average-residue-multiplicity-resultants.md). The new input here is the sharp factorial-product height, its fixed-gap limit and the explicit span bound; no improved aggregate exponent or priority is claimed.
