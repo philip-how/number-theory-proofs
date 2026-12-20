@@ -48,3 +48,52 @@ Let \(L=\log p/\log\log p\), fix \(\alpha\ge0\) and \(K>0\), and suppose \(b\le 
                   1\le h\le ((1+\alpha)^{-1}-\epsilon)L ,
 \]
 except possibly the mirrored pair for \(b=2\). Indeed, the same factor and derivative estimates make \(|A|,|aC|<p\): the height from the \(h\) factors contributes at most \(h((1+\alpha+o(1))\log\log p)\) to the logarithm, and the shift contributes \(o(\log p)\). The congruence first gives \(A=0\) and then \(C=0\), reducing to the classification above. Consequently a band of radius less than half the gap bound contains at most one hit for \(b\ge3\), uniformly over subpolynomial shift menus. The midpoint has a [separate reconstruction theorem](factorial-mixed-shift-midpoint-reconstruction.md). Neither the pointwise nor the averaged statement covers a prime whose slope is outside the bands.
+
+## First-power exclusion and optimized widths
+
+The same growing families of anchors can be screened for **prime divisibility**, rather than just square divisibility, in the following cases: a single fixed nonzero shift, or a variable menu of signed \(k\)-free shifts for a fixed \(k\ge 2\). Here \(k\)-free means that no \(k\)th prime power divides the absolute shift. In the first case use \(k=1\) in the estimates below. Assume \(2B<X\) as before, so at each row and prime \(p>X\) at most one shift can give a hit.
+
+For \(1\le J\) an integer, the number of rows in \([X,2X]\) with a first-power hit satisfying the other hypotheses of (1) is
+\[
+ O_k\!\left(
+ \frac{XD^2\log(2D)}{\log X}\left(1+\frac HJ\right)
+ +\frac{B^2D^2 H J}{\log X}
+       \{J\log(2DH)+\log(2B)\}
+ \right).                                                     \tag{2}
+\]
+For a fixed shift there is only one possible ordered shift pair, so its \(B^2\) factor can be replaced by 1. Formula (2) also holds for square hits in the unrestricted signed menu of (1), with an absolute implied constant. For example, let \(B\le X^\beta\) for fixed \(0\le\beta<1/2\), and let
+\[
+ D=o\!\left(\sqrt{\log X/\log\log X}\right),\qquad
+ H=o\!\left( \frac{(X/B^2)^{1/3}(\log X)^{2/3}}
+                      {D^2(\log(2D))^{2/3}}\right).
+\]
+Then (2) is \(o(X)\). The corresponding fixed-denominator logarithmic width at first power was already obtained in the [fixed-slope note](factorial-polynomial-width-prime-gaps.md); the point here is the growing denominator family and uniform variable menus.
+
+Indeed, a pair of first-power hits still implies \(p\mid A\). Since \(r\) is coprime to \(b\), \(F(r)\) is also coprime to \(b\). With the same shift at both rows \(A=c(F(r)-b^h)\ne0\). With \(k\)-free shifts a vanishing \(A\) would require \(b^h\mid c\), impossible for \(h\ge k\). In each band sort the hits by row and split into \(k\) sublists by ordinal position modulo \(k\). Each pair of successive hits in a sublist has gap at least \(k\), so is chargeable. There are \(O_k(1+H/J)\) baseline hits and gaps exceeding \(J\) per band, because each list spans at most \(2H\). Short pairs have \(O(B^2D^2 H J)\) possible labels and marker logarithmic height \(O(J\log(2DH)+\log(2B))\), since any actual gap is also at most \(2H\). Count their prime divisors exactly as before. For square hits of arbitrary shifts no splitting is needed, since among adjacent hits in the original sorted list at most one mirrored pair is uncharged: such a pair straddles \((p-1)/2\). The optimized estimates follow by taking \(J\) of order \((X\log(2D)/(B^2\log X))^{1/3}\) and noting it is large enough that \(\log(2B)\ll J\log X\).
+
+For a separate statement about primes, let \(p\in[X,2X]\) and consider all physical rows \(0\le n<p\) in the bands. The same marker argument with \(|r|\le bH\) shows that, outside
+\[
+ O\!\left(\frac{B^2 D^2 H^2
+          \{H\log(2DH)+\log(2B)\}}{\log X}\right)
+\]
+primes, *every* reduced anchor of denominator at most \(D\) has at most \(k\) first-power hits in its band (at most one for a fixed shift). Indeed \(k+1\) distinct rows would supply a chargeable pair by taking the extreme rows. For square hits of arbitrary shifts the analogous maximum is two, or one away from the denominator \(2\). In particular \(D\le X^\delta,\ B\le X^\beta,\ H\le X^\nu\) with \(2\delta+2\beta+3\nu<1\) allows polynomially many denominators for this prime-by-prime occupancy conclusion. It does not allow the same denominators in the density-one conclusion about rows: a retained hit in each band contributes a separate baseline cost.
+
+### Unrestricted signed menus at first power
+
+For an arbitrary signed menu \(0<|c|\le B<X/2\), the bound (2) at first power holds with its baseline multiplied by
+\[
+          O\!\left(1+\frac{\log(2B)}{\log(2D+\log(2B))}\right).
+\]
+This also supplies the first-power statement for every fixed finite menu without an assumption on its exponents.
+
+In fact two hits in the same band belong to the same class if their transfer is an exact rational equality \(cF(r)=db^h\), not merely a congruence. This is an equivalence relation: rational transfer products telescope on ordered rows, and every factor is nonzero. Equivalently the class label is the shift divided by the product of rational steps from any one row of the band. Each class has span \(h\) only if \(b^h\mid c\) and \(F(r)\mid d\); use coprimality with \(b\) again. Sorting the \(h\) absolute values of the progression factors, the \(j\)th is at least \(b(j-1)/2\) for \(j\ge2\) by their spacing before taking absolute values; the first is at least 1. Hence \(|F(r)|\ge (b/2)^{h-1}(h-1)!\). Combining both bounds with \(|c|,|d|\le B\) makes each class contain at most
+\[
+ L_b=O\!\left(1+\frac{\log(2B)}{\log(2b+\log(2B))}\right)
+\]
+rows, by Stirling's bound and \(h\log b\le\log B\). Partition the band into \(O(1+H/J)\) cells of span at most \(J\). Within each cell all cross-class pairs are charged. If there are more than \(L_b\) hits, pairs from any one nonempty class to the other classes already account for at least the excess. This replaces the constant baseline with \(L_b\). Finally sum the baseline weights \(b\log(2b)L_b\) for \(b\le D\), using that \(\log(2b)/\log(2b+\log(2B))\) is increasing. The marker bound is unchanged.
+
+### Exact reconstruction of first-power contacts in short bands
+
+Let \(L=\log p/\log\log p\), \(b\ll(\log p)^\alpha\) with fixed \(\alpha\ge0\), and \(B\le p^\beta\) with fixed \(0\le\beta<1\). Inside the band \(|n-ap/b|\le KL\) for fixed \(K\), take any subinterval of diameter at most \(((1-\beta)/(1+\alpha)-\epsilon)L\), with fixed \(\epsilon>0\) and positive coefficient. All first-power hits in that subinterval lie in a single exact rational-transfer class. The reason is the same height bound as in the pointwise square theorem: for any pair in the subinterval \(|A|,|aC|<p\), since the \(h\) factors contribute at most \(h((1+\alpha+o(1))\log\log p)\) to the logarithm and the shift contributes at most \(\beta\log p\). Thus \(p\mid A\) forces \(A=0\).
+
+In particular, given one actual hit \((n,c)\), a later row \(n+h\) in the subinterval has a hit if and only if the exact rational \(cF(r)/b^h\) is an allowed integer shift. A lower row can be tested by the inverse rational transfer. This describes only neighbors of a known contact; it does not determine whether there is any contact in the subinterval. For \(b\ge3\), if the known contact has square depth, every other reconstructed contact has valuation exactly one: \(C\ne0\) by the rational critical point classification, \(p\nmid aC\) by its height, and hence the transfer does not lift to square depth.
