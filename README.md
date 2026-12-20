@@ -46,7 +46,7 @@ Proofs, LaTeX sources, and Lean formalizations collected in December 2026. The g
 
 - **Isolated factorial square divisors with small polynomial cores.** For every fixed separable polynomial of degree at least three, a small squarefree core at the prime witness restricts it to a sparse family at every prime height. This does not exclude unrestricted owners. [Proof](proofs/factorial-global-polynomial-neighbor-cores.md)
 
-- **Fixed and moving exclusion windows for actual high square divisors.** Short row cells extend the bounds to every fixed stretched-exponential height, and to prescribed windows at some subpower heights, including simultaneous polynomial shift menus. These windows do not cover a whole prime scale. [Proof](proofs/factorial-private-gap-high-prime-windows.md#elementary-short-row-cells-every-fixed-exponent-down-to-the-subpower-scale)
+- **Fixed and moving exclusion windows for actual high square divisors.** Short row cells cover prescribed windows through subpower and stretched-exponential heights, including very large menus of shifts. These windows do not cover a whole prime scale. [Short cells](proofs/factorial-private-gap-high-prime-windows.md#elementary-short-row-cells-every-fixed-exponent-down-to-the-subpower-scale) · [Large shift menus and narrower unrestricted windows](proofs/factorial-high-prime-very-large-shift-menus.md)
 
 - **Factorial collision exclusions in prescribed prime progressions.** A ramified Frobenius lift clears both short gaps and the stated off-reflection offsets for finite shift menus. At exact reflection, a separate prime-power argument widens the paired exclusion at each fixed depth. Isolated square divisors remain possible. [Proof](proofs/factorial-off-reflection-prime-progressions.md)
 
