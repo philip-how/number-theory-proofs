@@ -54,3 +54,20 @@ Here \(Y\gg X^{7/10}\), so \(\log Y\asymp\log X\), and the powers of \(Y\) are g
 On dyadic \(X\) the right sides sum. By Tonelli, for almost every slope the lost fraction tends to zero along that common sequence. A countable union of compact slope intervals gives a full-measure set in \([1,\infty)\); one may take a countable intersection over positive rational \(\epsilon\) and use monotonicity in the width for all \(\epsilon>0\). For any fixed finite subset of these slopes, the sum of the lost fractions still tends to zero. This leaves the asserted number of rows at dyadic \(X\), and then at every large \(X\) by monotonicity of the qualifying row count.
 
 For a general \(w(n)=o(n^{1/4}\log n)\), use \(\omega_X=\sup_{n\ge X^{7/10}/2} w(n)/(n^{1/4}\log n)\to0\). The same Hölder estimate gives an integrated lost fraction \(O_C(\omega_X)\) (the first sum is smaller). Choose an increasing common sequence \(X_j\) making \(\omega_{X_j}\le 2^{-j}\). The same summability and finite-union argument applies along that sequence.
+
+## Deterministic midpoint and split-prime corridors on those rows
+
+For fixed \(|c|\ge3\) the selected rows may additionally be required to have no prime divisor of either indicated shift in the entire midpoint band
+\[
+                     |p-(2n+1)|\le o(n^{3/8}\sqrt{\log n}),
+\]
+and no prime divisor in the two split-prime bands
+\[
+ \begin{array}{ll}
+ p\equiv1\bmod3,& |p-(3n+1)|\le o(n^{1/8}\sqrt{\log n}),\\
+ p\equiv1\bmod4,& |p-(4n+1)|\le o(n^{1/8}\sqrt{\log n}).
+ \end{array}
+\]
+Each little-oh can denote any fixed nonnegative width function with the stated rate; for the last two bands their prime congruence restrictions are essential.
+
+Indeed, the [midpoint screen](factorial-central-prime-wilson-screen.md) bounds the number of witnesses in a dyad with midpoint radius \(H\) by \(O_c((H+1)^2)\), directly from the sum of log marker sizes divided by \(\log X\). There are no identically zero markers for \(|c|\ge3\). At the stated midpoint width this bound is \(o(X^{3/4}\log X)\). The [split cubic and quartic marker bounds](factorial-cubic-quartic-prime-corridors.md) in a dyad are \(O_c(\sqrt X(1+H+H^2\log(2H+2)/\log X))\), also \(o(X^{3/4}\log X)\) at the stated split widths. The union over two signs costs at most twice these bounds. Summing over dyads removes only \(o(X^{3/4}\log X)\) rows in total, so these three deterministic clearances can be imposed together with the metric ones on the same positive-order family. None of these bands covers the intervening primes.
