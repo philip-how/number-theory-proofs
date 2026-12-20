@@ -1,0 +1,94 @@
+# Shared prime powers at fixed gaps of shifted factorials
+
+*AI-assisted partial proof. This rules out shared actual prime powers on almost every row at the stated fixed gaps. It cannot rule out an isolated square divisor.*
+
+Let \(C_1,C_2\in\mathbb Z[T]\) be fixed nonzero polynomial shifts, \(h\ge1\) a fixed gap, \(r\ge2\) a fixed depth, and put
+\[
+ P_h(T)=\prod_{j=1}^h(T+j),\qquad
+ F(T)=C_1(T)P_h(T)-C_2(T+h).
+\]
+Assume \(F\ne0\) and write \(F\) as a constant times \(\prod_i f_i^{m_i}\) with primitive distinct irreducible factors. Put \(k_i=\lceil r/m_i\rceil\). If, for every factor, either \(\deg f_i=1\), or \(k_i\ge2\) and \(\deg f_i\le k_i+2\), then on a density-one set of indices \(n\) there is no prime \(p>n+h\) satisfying
+\[
+           p^r\mid n!+C_1(n),\qquad
+           p^r\mid(n+h)!+C_2(n+h).
+\]
+This covers fixed nonzero constant shifts \(c_1,c_2\) at **every gap \(h\le r+2\) when \(r\ge3\)**. At square depth it covers **\(h\le4\)**, except for one ratio branch at \(h=4\), \(c_2=-c_1\). In the exceptional branch the common-owner test reduces exactly to \(p\mid n^2+5n+5\) once one true square contact is given. There is no claim of how often the first contact occurs.
+
+For \(h=3\) at square depth and any fixed integer constant shifts, there is also a power saving on the **primes**: at most \(O_{c_1,c_2}(X^{1-\delta})\) primes \(p\in[X,2X]\) can have such a shared square at any \(n<p-3\), for some \(\delta>0\). At the other gaps the main conclusion is about the density of physical rows.
+
+## 1. Extract a tail estimate from exact power-free density
+
+We use [Reuss, Power-Free Values of Polynomials](https://arxiv.org/abs/1307.2802) for irreducible cubics at exponent two, and the [closed Lean theorem \(\texttt{OAI.QuarticPowerFree.allDegrees}\)](https://github.com/openai/math/blob/fd4aeeb2ee4fc729c18d98444fed42fd0529eeeb/lean/OAI/NumberTheory/PowerFree/Main.lean#L144) for irreducible polynomials of degree \(d\ge4\) at exponent \(k=d-2\). Two independent Comparator acceptances of the latter are documented by [MathVet](https://math.vet/openai-math/index.html) and the [linked verification evidence](https://wcook04.github.io/plectis-atlas/families/020.html). The [Lean density statement](https://github.com/openai/math/blob/fd4aeeb2ee4fc729c18d98444fed42fd0529eeeb/lean/OAI/NumberTheory/PowerFree/Model.lean) gives the full Euler-product density, not just positivity. The argument here does not use any stronger large-prime proposition from the quartic manuscript or claim that this factorial corollary was formalized.
+
+An irreducible \(f\in\mathbb Z[T]\) covered by one of these density results has, even if it has fixed small prime-power divisors,
+\[
+ \limsup_{X\to\infty}\frac1X
+ \#\{1\le n\le X: f(n)\ne0,\ \exists\text{ prime }p>y
+                  \text{ with }p^k\mid f(n)\}
+          = O_f(y^{1-k})
+ \tag{1}
+\]
+for sufficiently large fixed \(y\). To see this, choose \(y\) above the finitely many bad primes of \(f\) and its degree. Fix \(K\) and split into classes \(a\bmod M\), where \(M=\prod_{q\le y}q^K\) over primes. Discard classes where \(q^K\mid f(a)\) for any such \(q\). Their total proportion tends to zero as \(K\to\infty\) at fixed \(y\): for each \(q\), the decreasing events limit to the finite root set of a nonzero polynomial in \(\mathbb Z_q\), which has measure zero. On a retained class \(D=\prod_{q\le y}q^{v_q(f(a))}\) is the exact small-prime part. The polynomial \(g(T)=f(MT+a)/D\) has integer coefficients, is irreducible over \(\mathbb Q\), and is a unit at all \(q\le y\) on every input. At \(p>y\), its root count modulo \(p^k\) equals that of \(f\), by an invertible affine change of variable and division by a unit. There are at most \(\deg f<p\) roots at such good primes, by Hensel lifting. Thus \(g\) has no fixed prime \(k\)-th power divisor, and the invoked exact theorem gives density \(\prod_{p>y}(1-\rho_f(p^k)/p^k)\) for its \(k\)-free values. Since all small-prime factors have been removed, its complementary density counts **all** large-prime witnesses, including those that in \(f\) coexist with a small square. This complementary density is \(O_f(\sum_{p>y}p^{-k})\). Let \(X\to\infty\), then \(K\to\infty\) at the chosen \(y\), proving (1). This conditioning step is necessary: simply subtracting a finite sieve count from the full squarefree count would miss rows already failing at small primes.
+
+Letting \(y\to\infty\) proves that the rows with \(p>n\) and \(p^k\mid f(n)\) have density zero. Larger exponents only reduce the event. For an irreducible quadratic \(f(n)=an^2+bn+c\), \(p>n\) and \(p^2\mid f(n)\) imply \(f(n)=t p^2\) with \(t\) in a fixed finite nonzero menu for large \(n\); then \((2an+b)^2-4atp^2=b^2-4ac\ne0\). If \(4at\) is a square, factor over the integers; otherwise the positive case has \(O_f(\log X)\) solutions by boundedly many unit orbits in the fixed real quadratic norm equation. This also proves the needed row bound for degree two. For a linear factor and merely first powers, \(f(n)=t p\) with bounded nonzero \(t\), so each prime determines at most one row for each \(t\); there are \(O_f(X/\log X)\) rows.
+
+## 2. Genuine transfer and the degree test
+
+Subtract the two actual factorial congruences after multiplying the first by \(P_h(n)\). This gives \(p^r\mid F(n)\), with no division by the shifts and no assumption that the ratio condition alone is sufficient. Discard finitely many primes dividing the constant, discriminants or pairwise resultants of the fixed factors; they cannot matter at \(p>n+h\) for large \(n\). At each remaining prime at most one \(f_i(n)\) vanishes modulo \(p\). It must have valuation at least \(k_i\), so §1 proves the degree test. The special case \(F\equiv0\) really is different: the second shift can be chosen to make the two congruences formally equivalent, and no estimate is asserted then.
+
+For constant shifts \(F=c_1 P_h-c_2\), every repeated root is at most double: the simple real roots of \(P_h\) interlace the \(h-1\) distinct roots of its derivative. If \(r\ge3\) and \(h\le r+2\), a double factor has degree at most \(\lfloor h/2\rfloor\le\lceil r/2\rceil+2\), and \(\lceil r/2\rceil\ge2\). Simple factors have degree at most \(r+2\); hence the criterion applies. In particular for any finite menu of constant shifts and every fixed \(h\ge5\), almost every row shares no depth \(h-2\) or higher with row \(n+h\). A diagonalization of these density-one statements also permits a sufficiently slowly growing upper limit on the gaps, with no quantitative claim about its rate.
+
+For a fixed-lag example beyond the elementary degree cutoff, take \(h=6\) and a ratio \(c_2/c_1=P_6(u)\ne0\) with rational \(u\) and with \(P_6(u)\) not a critical value. Reflection then gives two distinct linear factors of the transfer polynomial (the roots are \(u,-7-u\)), leaving degree at most four. The square-depth degree test applies.
+
+## 3. Exact small-gap exceptions and the cubic prime count
+
+At \(r=2\) the only potential obstruction with \(h\le4\) is a repeated factor of degree at least two. For \(h=1,2,3\) this cannot happen just by degree. At \(h=4\),
+\[
+         P_4(n)=(n^2+5n+5)^2-1.
+\]
+The only critical ratios are \(-1\) and \(9/16\). The latter gives a double linear factor at the midpoint and remaining simple factors, so it is covered by the criterion. The former gives exactly the quadratic-square transfer in the statement. The midpoint double *linear* branch can also be discarded pointwise for actual constant shifts at every fixed even gap: a prime from that branch has \(2n+h+1=p\) in the physical range \(p>n+h\), hence \(n+h=p-1-n\). Complementary Wilson gives \(c_1c_2\equiv(-1)^{n+1}\bmod p\), impossible for arbitrarily large primes unless both integers are units, in which case their ratio is \(\pm1\). The central value of \(P_h\) for even \(h\) has odd numerator and a nontrivial power of two in the reduced denominator, so is not \(\pm1\). This also handles the critical ratio \(-1/4\) at gap two.
+
+At gap four with opposite shifts, if \(p>n+4\),
+\[
+ (n+4)!\equiv-n!\pmod{p^{2j}}
+ quad\Longleftrightarrow\quad
+   p^j\mid n^2+5n+5 ,
+]
+since \(n!\) is a unit. For large primes there are precisely two possible anchor indices in the physical range when \(p\equiv\pm1\bmod5\), and none otherwise: the discriminant is 5, and the finitely many excluded boundary residues of the interval occur only at fixed primes. This is a genuine transfer if there is a first contact, not an existence statement for the first contact.
+
+For gap three, \(F(x)=c_1((x+2)^3-(x+2))-c_2\) is squarefree over \(\mathbb Q\) because the two critical levels of \(s^3-s\) are irrational. For irreducible \(F\), Reuss's determinant bound on \(N(T;A,B)\) and the small-cofactor estimate in §2 of that paper give \(O_{F}(T^{1-\delta})\) pairs with \(n\in[T,2T]\), prime \(p>n\), and \(p^2\mid F(n)\). Indeed for \(T<p\le T^{1+\epsilon}\) with \(\epsilon>0\) sufficiently small the main determinant range applies; with \(p>T^{1+\epsilon}\), the cofactor in the cubic equation is \(O(T^{1-2\epsilon})\) and the bound \(T^{o(1)}B(T/B+1)^{1/2}\) saves a fixed power for fixed small \(\epsilon\). The estimates hold in dyadic ranges, summed over powers of two in the parameters. For reducible \(F\), each relevant irreducible factor is at most quadratic, so the elementary large-prime arguments in §1 suffice. Summing over dyadic row ranges \(n\le2X\) proves the asserted bound on the primes.
+
+Finally, the repeated-root degrees in the constant-shift test have a stronger description. Center \(P_h\) by translating its roots about zero. Its unique stationary point between each two consecutive roots attains the maximum of the absolute value there. On neighboring slots on the positive side the maxima strictly increase: the shift-by-one quotient of the centered polynomial is
+\[
+                  \frac{s+(h+1)/2}{s-(h-1)/2},
+]
+whose absolute value is greater than one for \(s>-1/2\) on a slot that has a successor. Reflection gives opposite values for odd \(h\), and equal values for even \(h\). Thus any fixed nonzero critical level has at most one stationary point if \(h\) is odd and at most a reflected pair if \(h\) is even. For a rational level its repeated factors can therefore only be double linear or double quadratic (at odd lag only double linear). This can be used directly in the factor-degree test at other fixed ratios.
+
+
+## 4. Finite pairs at full degree depth
+
+For constant nonzero shifts there are only finitely many true paired contacts at any fixed \(r\ge h\ge3\). If \(r>h\) this is immediate from the size of the nonzero transfer polynomial at \(n<p-h\). For \(r=h\), write the shift ratio as \(a/b\), \(b>0\). The relation
+\[
+                 bP_h(n)-a=j p^h
+\]
+has only a fixed finite menu of positive \(j\), because \(P_h(n)<p^h\). For each \(j\) consider \(y^h=(bP_h(x)-a)/j\). Except for the quartic resonance treated below, the numerator has a simple root, so this cover is geometrically integral. Infinity is unramified, and the contribution of each finite root of multiplicity \(m\) in Riemann–Hurwitz is \(h-\gcd(h,m)\). At \(h=3\) all roots are simple, giving genus one. At \(h=4\) at most one double root gives genus at least one. At odd \(h\ge5\) there is at most one double root and at even \(h\ge6\) at most two, again giving positive genus. Siegel's theorem then gives finitely many integral solutions for each fixed curve. In the exceptional ratio \(-1\) at \(h=4\), \(p^h\) would require \(p^2\mid n^2+5n+5\), impossible because the latter is positive and less than \(p^2\) for \(p>n+4\). At \(r=h=2\), the analogous conic has \(O(\log X)\) solutions with \(n\le X\) by the fixed-norm quadratic argument (and the zero-norm midpoint branch is excluded for true constant-shift pairs).
+
+## 5. Particular larger gaps at square depth
+
+The factor-degree criterion applies beyond four at special fixed ratios. At gap five, a rational root supplied by a value \(P_5(u)\) leaves degree four, provided the ratio is nonzero and noncritical. At gap six there are the reflected-root examples in §2. There is also a gap-seven example with ratio \(6545/128\): in the centered coordinate \(s=n+4\),
+\[
+ P_7(n)-6545/128
+  =(s^3-s^2-19s/4+55/8)
+    (s^4+s^3-33s^2/4-83s/8-119/16).
+\]
+This product is separable: reduction modulo 3 is \(s^7+s^5+s^3-1\), coprime to its derivative \(s^4(s^2-1)\).
+
+At gap eight set \(t=(2n+9)^2\) and \(G(t)=t^4-84t^3+1974t^2-12916t+11025=256P_8(n)\) after this substitution. For any rational \(a\ne-42\), put
+\[
+ c=-84-a,\quad S=1974+84a+a^2,\quad
+ b=(12916+aS)/(84+2a),\quad d=S-b .
+\]
+Then \(G(t)-(11025-bd)=(t^2+at+b)(t^2+ct+d)\). This gives a ratio \((11025-bd)/256\) whose transfer polynomial factors into two quartics in \(n\). These ratios take infinitely many values as \(|a|\to\infty\); discard the zero ratio and the finitely many critical ratios. For each remaining fixed ratio choose fixed integer shifts with that ratio, and the density-one exclusion at square depth follows.
+
+These examples concern two contacts at the same prime. They leave the unrestricted isolated witness problem unchanged.
+
