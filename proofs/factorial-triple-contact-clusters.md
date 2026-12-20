@@ -56,6 +56,8 @@ For gaps both at least two this follows from the height estimate, with the finit
 \]
 Indeed at least one gap is at least five, so evaluate the root product on that side. The envelope at the \(i\)-th root is \(2\prod_{j<k}(1+i+j+1/2)\). Relative to \(B(a,k)\) its total log correction is at most \(a\log 2+\frac12\sum_{i,j}1/(1+i+j)<3H/2\), since the \(d\)-th diagonal has at most \(d\) terms.
 
+For all sufficiently large \(H\), the actual maximum of \(|R|\) over the signed gap splits occurs at a balanced split and \(s=t=-1\). The uniform \(O(1)\) error for gaps at least two makes the nearest unbalanced split lose: its \(B\)-value is smaller by a factor \(m\) if \(H=2m\), or by \(m(m+1)\) if \(H=2m+1\). All farther splits lose at least as much, and gap one was handled above. For a balanced split of large \(H\), the numbers \(D_i\) are all \(>1\); for fixed \(s\), replacing \(t=1\) by \(t=-1\) increases every factor of \(|R|\). Swapping the two sides gives the same strict comparison in \(s\). In particular, the maximum log-resultant differs from \(\log B(\lfloor H/2\rfloor,\lceil H/2\rceil)\) by \(o(1)\).
+
 At a balanced split, Stirling summation of \(\log B(a,k)=\sum_{i<a}\big(\log(i+k)!-\log i!\big)\) gives
 \[
  \log B(\lfloor H/2\rfloor,\lceil H/2\rceil)
