@@ -11,7 +11,7 @@ where \(G_*(n)\) is the large positive solution, so \(G_*(n)\sim2\sqrt n\). For 
 \[
                   K<\frac29\,384^{1/4}=0.9837172619\ldots
 \]
-and all sufficiently large \(X\), at least \(\gg_{K,c}X^{3/4}\log X\) rows \(n\le X\) have no prime square \(p^2\) dividing **at least one** of \(n!+f_0(n)\) and \(n!+f_1(n)\) with
+and all sufficiently large \(X\), at least a constant times \(X^{3/4}\log X\) rows \(n\le X\) have this property: **one of the two tested values has no prime-square divisor** \(p^2\) with
 \[
                   n<p\le n+G_*(n)+K n^{1/4}\log n .
 \]
@@ -44,3 +44,14 @@ where \(B(\gamma)\) is the logarithmic averaging factor in the earlier note, ten
 \]
 
 Both families have nonvanishing Wilson markers and the same normalized marker capacities and capacity excess \(K\) over the row mass, since \(|c|\ge2\). That part of the existing argument is linear and applies to the average. With fixed \(\gamma>0\) small enough that \(D>K\), it yields an endpoint \(Y\in[\gamma X,X]\) at which the average number of clean rows in the two families is at least \((D-K-o(1))Y^{3/4}\log Y\). The union of the two sets of clean rows has at least that size. Hence it is \(\gg X^{3/4}\log X\), as claimed. The improvement comes from sharing the odd-gap resultants across the two tests, not from an estimate excluding unpaired square divisors outside the band.
+
+
+## Unit shifts and the common corrected baseline
+
+For \(c=1\) or \(c=-1\) the same two-regime theorem holds after replacing \(G_*\) with the common corrected baseline \(G_0\). To define it, let \(\Theta_i(x)\) be the sum of \(\log p\) over all available square-owner incidences in the zero Wilson-marker buckets of family \(i\), on rows at most \(x\). As in the [full-parity zero-bucket correction](factorial-full-parity-resultant-aperture.md#3-correction-for-vanishing-markers), put
+\[
+ \overline\Theta_i(x)=\int_0^1\Theta_i(x+t\sqrt x)\,dt,\qquad
+ 2F(G_0(x))=x(\log x-1)-\frac{\overline\Theta_0(x)+\overline\Theta_1(x)}2,
+ \quad F(S)=\tfrac14 S^2(\log S-3/2).
+\]
+The smoothed mean majorizes the actual average zero-bucket charge. It is \(O(x)\), nondecreasing, and has derivative \(O(1)\) almost everywhere by the same short-interval bound as in the single-family proof. Hence \(G_0(x)\sim2\sqrt x\), with \(G_0'(x)\sim x^{-1/2}\) almost everywhere as before. Zero buckets are not in the large-complement aperture used for the triple budget. Only the **mean** capacity excess was used, so the common correction of the mean suffices; it need not majorize each family's charge separately. This gives the same coefficient \(K\) relative to \(G_0\), not relative to the uncorrected \(G_*\) for the unit shifts.
