@@ -271,10 +271,103 @@ void midpoint(int lo,int hi,int S,const std::string& path,bool audit){
     <<"; actual square hits "<<nsq<<"; direct-prefix checks "<<checks.size()
     <<"; center spot checks "<<loops<<"; absent spot checks "<<absent_checks<<"\n";
 }
+#if defined(__x86_64__)
+#include <immintrin.h>
+#endif
+
+using Contacts=std::vector<std::pair<int,int>>;
+void first_scalar(int p,Contacts& out){
+ u64 a=1, inv=UINT64_MAX/u64(p);
+ for(int n=2;n<p;++n){
+   u64 product=a*n, q=(u128(product)*inv)>>64;
+   a=product-q*p;if(a>=u64(p))a-=p;
+   if(a==1)out.emplace_back(n,-1);
+   if(a==u64(p-1))out.emplace_back(n,1);
+ }
+}
+#if defined(__x86_64__)
+__attribute__((target("avx512f,avx512dq,avx512ifma")))
+void lanes8(const std::vector<int>& ps,int l,std::vector<Contacts>& out){
+ alignas(64) u64 pp[8],re[8];int k=std::min<int>(8,ps.size()-l);
+ for(int j=0;j<8;++j){
+   pp[j]=ps[l+std::min(j,k-1)]; re[j]=(u64(1)<<52)/pp[j];
+ }
+ const __mmask8 valid=(1u<<k)-1;
+ const auto p=_mm512_load_si512(pp), v=_mm512_load_si512(re);
+ const auto z0=_mm512_setzero_si512(),o=_mm512_set1_epi64(1),p1=_mm512_sub_epi64(p,o);
+ auto a=o;
+ for(int n=2;n<static_cast<int>(pp[k-1]);++n){
+   auto n8=_mm512_set1_epi64(n);
+   auto prod=_mm512_mullo_epi64(a,n8);
+   auto q=_mm512_madd52hi_epu64(z0,prod,v);
+   a=_mm512_sub_epi64(prod,_mm512_mullo_epi64(q,p));
+   a=_mm512_mask_sub_epi64(a,_mm512_cmpge_epu64_mask(a,p),a,p);
+   unsigned neg=_mm512_cmpeq_epi64_mask(a,o),pos=_mm512_cmpeq_epi64_mask(a,p1);
+   unsigned hits=(neg|pos)&valid;
+   if(hits){
+     hits&=_mm512_cmplt_epu64_mask(n8,p);
+     while(hits){int j=__builtin_ctz(hits);hits&=hits-1;out[l+j].emplace_back(n,((pos>>j)&1)?1:-1);}
+   }
+ }
+}
+#endif
+void fullscan(int lo,int hi,const std::string& path,bool audit){
+  if(lo<5||hi>=67108864||lo>hi)throw std::invalid_argument("expected 5 <= LO <= HI < 2^26");
+  logstep("full scan started");
+  const auto P=primesiel(lo,hi);std::vector<Contacts> V(P.size());
+  bool simd=false;
+  #if defined(__x86_64__)
+  simd=__builtin_cpu_supports("avx512f")&&__builtin_cpu_supports("avx512dq")&&__builtin_cpu_supports("avx512ifma");
+  if(simd){
+    #pragma omp parallel for schedule(dynamic)
+    for(int i=0;i<(int)P.size();i+=8)lanes8(P,i,V);
+  }
+  #endif
+  if(!simd){
+    #pragma omp parallel for schedule(dynamic)
+    for(int i=0;i<(int)P.size();++i)first_scalar(P[i],V[i]);
+  }
+  std::vector<Req> request;
+  int signs[2]={};u64 physical=0;std::vector<size_t> offset(P.size());
+  for(size_t j=0;j<P.size();++j){
+    int p=P[j];physical+=p-2;offset[j]=request.size();
+    for(auto [n,c]:V[j]){++signs[c>0];request.push_back({n,p});}
+  }
+  std::cerr<<"First-degree sieve used "<<(simd?"vector":"scalar")<<".\n";
+  std::cout<<"Primes "<<P.size()<<"; signed tests "<<2*physical<<"; tame negative "<<signs[0]<<"; positive "<<signs[1]<<"\n";
+  logstep("complete first-degree");
+  auto A=batch(request,32768),B=batch(std::move(request),49157);
+  assert(A.size()==B.size());
+  std::ofstream f(path);f<<"p,n,c\n";
+  u64 hits=0;for(size_t j=0;j<A.size();++j){
+    auto [n,p,u]=A[j];assert(n==B[j].n&&p==B[j].p&&u==B[j].residue);u64 m=u64(p)*p;
+    assert(u%p==1||u%p==u64(p-1));
+    if(u==1||u==m-1){int c=u==1?-1:1;++hits;f<<p<<","<<n<<","<<c<<"\n";std::cout<<"HIT "<<p<<" "<<n<<" "<<c<<"\n";}
+  }
+  std::vector<size_t> samp;
+  for(size_t j=0;j<P.size();++j)if(audit||hash64(P[j])%3041==0)samp.push_back(j);
+  #pragma omp parallel for schedule(dynamic)
+  for(int k=0;k<(int)samp.size();++k){
+    size_t j=samp[k];int p=P[j];u64 x=1,m=u64(p)*p;
+    Contacts out;
+    for(int n=2;n<p;++n){
+      x=exactmul(x,n,m);
+      if(x%p!=1&&x%p!=u64(p-1))continue;
+      assert(out.size()<V[j].size());
+      const auto& check=A[offset[j]+out.size()];
+      assert(check.p==p&&check.n==n&&check.residue==x);
+      out.emplace_back(n,x%p==1?-1:1);
+    }
+    assert(out==V[j]);
+  }
+  std::cout<<"Exact square hits "<<hits<<"; two factorial-prefix evaluations for "<<A.size()
+    <<" candidates; independent full scans for "<<samp.size()<<" primes\n";
+}
 int main(int argc,char**argv){
-  if(argc<5||argc>7){std::cerr<<"usage: checker LO HI S PATH [--midpoint] [--audit]\n";return 2;}
-  bool mid=false,audit=false;
-  for(int j=5;j<argc;++j){std::string w=argv[j];if(w=="--midpoint")mid=true;else if(w=="--audit")audit=true;else return 2;}
+  if(argc<5||argc>7){std::cerr<<"usage: checker LO HI S PATH [--midpoint|--full-scan] [--audit]\n";return 2;}
+  bool mid=false,audit=false,full=false;
+  for(int j=5;j<argc;++j){std::string w=argv[j];if(w=="--midpoint")mid=true;else if(w=="--audit")audit=true;else if(w=="--full-scan")full=true;else return 2;}
+  if(full){if(mid)return 2;fullscan(std::atoi(argv[1]),std::atoi(argv[2]),argv[4],audit);return 0;}
   auto f=mid?midpoint:solve;
   f(std::atoi(argv[1]),std::atoi(argv[2]),std::atoi(argv[3]),argv[4],audit);
 }
