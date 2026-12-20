@@ -159,40 +159,54 @@ The mean number of available orders for a prime is now \(\tfrac12\log\log T+O(1)
 
 ## 7. Transfer to physical factorial rows without a split-prime condition
 
-There is also a statement about the indices rather than the primes. Fix \(\theta,\delta>0\) with \(\theta+2\delta<1/2\), and a fixed finite family \(\mathcal P\) of nonzero integer polynomials, including any desired fixed nonzero constant shifts. For a **density-one set of indices** \(n\) there is no prime \(p>n\) dividing \(n!\pm P(n)\) for any \(P\in\mathcal P\) for which
+Fix a finite family \(\mathcal P\) of nonzero integer polynomials, including any desired fixed nonzero constant shifts. Let \(L=\log X\), \(z=\log L\), and take \(E\ge2\) and \(R\) in the ranges \(E\le z^A\), \(L/z^A\le R\le Lz^A\) for any fixed \(A>0\). The number of rows \(X\le n\le2X\) with some prime \(p>n\) dividing \(n!\pm P(n)\) for one of these polynomials, and satisfying
 \[
-  \bigl|n-\lfloor ap/e\rfloor\bigr|
-      \le (\log n)(\log\log n)^\theta
- \quad\text{for some reduced }0<a/e<1,quad
- e\le(\log\log n)^\delta.
+ |n-\lfloor ap/e\rfloor|\le R
+ \quad\text{for some reduced }0<a/e<1,\quad e\le E,
  \tag{3}
 \]
-The same is true within that distance of \(p-1\). This excludes actual unpaired first-power contacts, and therefore actual square owners, in the simultaneous corridors. Unlike the [wider individual split-anchor bounds](factorial-rational-anchor-corridors.md), (3) imposes no splitting condition on the prime being excluded. It does not address primes whose rational offsets lie outside the listed bands.
-
-Work on \(X\le n\le2X\), with \(L=\log X\), \(z=\log L\), radius \(R=\lceil2Lz^\theta\rceil\) and denominator cutoff \(E=\lceil2z^\delta\rceil\). Use the proof of §6 with
+or within \(R\) of \(p-1\), is
 \[
- T=\left\lfloor\exp(\sqrt z/\log z)\right\rfloor,qquad
- z^5\le\ell\le T^{1/10}.
-\]
-All bounds in that section are uniform over prime dyads with size between \(X/2\) and \(O(EX)\). The separator estimate still saves arbitrary powers of \(T\), since \(\log R\asymp z\) and \(z/(\log T)^2\to\infty\). The log conductor is \(O_{\mathcal P}(\ell T\log(2ER))\), so the pairwise Chebotarev errors remain smaller than any fixed power of \(T^{-1}\). The centered energy argument and its Markov threshold \(RT^{1/3}\) give a failure fraction among split primes at most \(O_{\mathcal P}(E^2 T^{-1/3})\) for a fixed order. On each bad-free prime with an available order, every full corridor has at most \(O_{\mathcal P}(R/z^5)\) hits for the fixed polynomial family. Summing the bad split-prime fractions over orders costs \(O_{\mathcal P}(E^2 T^{-1/3}\log z)\) of the primes.
-
-We need a quantitative upper bound for the primes with no order, rather than just their vanishing density. Sieve the properties \(p\equiv1\bmod\ell\) for primes \(z^5\le\ell\le T^{1/10}\) by even upper Bonferroni to order \(K\asymp100\log z\). The possible progression moduli have logarithms \(O(K\log T)=O(\sqrt z)\). These moduli, and the number of terms, are \(\exp(O(\sqrt z))=L^{o(1)}\). Siegel–Walfisz therefore gives the independent main terms with local bad fraction \(1/(\ell-1)\), with summed normalized error smaller than any fixed negative power of \(z\). The Bonferroni tail is \(O(z^{-100})\) with a sufficiently large absolute constant in \(K\), since the sum of these fractions is \(O(\log z)\). Prime Mertens gives the bound for primes with no order, relative to the prime count in a dyad:
-\[
-          O\left(\frac{\log(z^5)}{\log(T^{1/10})}\right)
-                         =O\left(z^{-1/2}(\log z)^2\right).
+             O_{\mathcal P,A}\left(
+                X\frac{R E^2\log(2E)}{Lz}
+                              \right)+o(X).
  \tag{4}
 \]
+In particular for fixed \(\theta,\delta>0\) with \(\theta+2\delta<1\), on a density-one set of rows there is **no** such prime for radius \((\log n)(\log\log n)^\theta\) and denominators at most \((\log\log n)^\delta\). At radius \(R=bLz/(E^2\log(2E))\), sufficiently small fixed \(b>0\) gives a positive density of rows clear of every listed corridor, for any \(E\) of the stated polylogarithmic size (enlarge the fixed \(A\) for the lower bound on \(R\) if necessary). These are exclusions of actual unpaired prime contacts and therefore of prime-square owners. Unlike the [wider individual split-anchor bounds](factorial-rational-anchor-corridors.md), the statement imposes no splitting condition on the prime being excluded.
 
-Finally fix \((a,e)\). Primes able to realize (3) at a row in \([X,2X]\) lie in a bounded number of dyads at scale \(X e/a\). They number \(O(Xe/(aL))\). For the fraction in (4) and the negligible bad split fraction, bound the number of contacts per prime by \(O(R)\); for the other primes use \(O_{\mathcal P}(R/z^5)\). Summing over \((a,e)\), use
+### A uniform histogram at every available small odd order
+
+Use blocks of length \(D=\lfloor L^{4/5}\rfloor\) and all odd prime orders \(\ell\le U=L^{2/25}\). The same-side rational calculations of §§1–4 apply on every prime dyad at scale between \(X/2\) and \(O(EX)\), using the same \(L,z,R,E\) at this accuracy. For a pair at distance \(h\ge C\sqrt{ER+1}\) with sufficiently large fixed \(C\), the distinct-factor argument and the consecutive-product repair in §4 give \(\gg h/\log h\) exact-once primes in the product of step numerators. Their squares exceed the maximum step numerator \(E(R+2)\); in the consecutive case with low initial point use primes in the top quarter of the interval as in §4. At most \(O_{\mathcal P}(\log(2ER))\) primes divide the two nonzero boundary polynomial numerators; a remaining prime gives a valuation \(\pm1\) in the ratio. This is nonzero modulo **every** odd prime order, including small ones.
+
+The log conductor parameter of its one-ratio field is \(O_{\mathcal P}(\ell D\log(2ER)+\ell\log\ell)\ll L^{9/10}\), so the uniform relative Chebotarev errors are smaller than any power of \(L^{-1}\). The exceptional term is suppressive for complete splitting as before; subtraction at the two endpoints still gives an upper bound with the ordinary main term and this error. The centered block energy for a given half-window test, summed over blocks, then has mean \(O_{\mathcal P}(R\sqrt{ER+1})\) over primes splitting at any fixed order. The short pairs cost at most this amount and all other pairs admit the \(1/\ell\) main term as in §6. At threshold \(R L^{11/20}\), Markov and the \(O_{\mathcal P}(E^2)\) tests show that the fraction of primes bad at any of their available orders is \(L^{-1/20+o(1)}\), after weighting by the split-prime fractions (whose sum over \(\ell\le U\) is \(O(1+\log z)\)). For a good prime, Cauchy–Schwarz gives a full-window color frequency error
 \[
-          \sum_{e\le E}\sum_{1\le a<e}\frac ea
-                              =O(E^2\log(2E)).
+          O_{\mathcal P}\bigl(L^{-1/8}+D/R\bigr)=o(1/U).
 \]
-The endpoint corridor costs at most the same bound with \(e/a=1\). The number of prime-row incidences, and hence of affected rows, is at most
+The complete blocks use the energy bound, and the boundary cost is at most \(O(D/R)\). Thus at every available odd order a good prime has \(O_{\mathcal P}(R/\ell)\) actual hits.
+
+### The reciprocal of the largest available order
+
+For a prime \(p\), let \(M_p\) be the largest odd prime \(\ell\le U\) with \(p\equiv1\bmod\ell\), or 1 if none exists. Uniformly over the dyads in question, among the primes of the dyad,
 \[
- O_{\mathcal P}\left(
- X\frac RL E^2\log(2E)
-         \left[z^{-1/2}(\log z)^2+z^{-5}\right]
-                  \right)=o(X).
+     \Pr(M_p\le t)\ll \frac{\log(2t)}{\log U}
+       \quad(1\le t\le U),\qquad
+     \mathbb E(1/M_p)\ll1/z.
+ \tag{5}
 \]
-Summing the dyadic row bounds proves the stated natural-density result.
+Here is an upper sieve proof with no exceptional-conductor omission. Sieve the conditions \(p\equiv1\bmod\ell\) for odd primes \(t<\ell\le U\). For squarefree supported products set \(g(d)=1/\varphi(d)\), and let \(h\) be multiplicative on that support with \(h(\ell)=g(\ell)/(1-g(\ell))\). Choose fixed large \(B\) and support \(S=U^B\). The upper Selberg weights, supported on \(d\le S\) with \(\lambda_1=1\), majorize the sifted indicator by \((\sum_{d\mid p-1}\lambda_d)^2\). Their quadratic main term is minimized at \(1/G(S)\), \(G(S)=\sum_{d\le S}h(d)\) over the squarefree support. To see both this and the bound on the weights, put \(y_r=\sum_{r\mid d}\lambda_d g(d)\). The quadratic form is \(\sum_r y_r^2/h(r)\) by expanding \(1/g(\gcd(d,d'))\), and the constraint is \(\sum_r\mu(r)y_r=1\). Take \(y_r=\mu(r)h(r)/G(S)\). Inverting gives
+\[
+ \lambda_d=\frac{\mu(d)h(d)}{g(d)G(S)}\!
+               \sum_{m\le S/d,\,(m,d)=1}h(m).
+\]
+For each such \(m\) all products \(m d'\), \(d'\mid d\), occur in \(G(S)\); their summed weight is \(h(m)h(d)/g(d)\). Thus \(|\lambda_d|\le1\). Moduli in the expanded square are at most \(S^2=L^{O(1)}\), so Siegel–Walfisz controls the combined errors.
+
+The full product \(\prod_{t<\ell\le U}(1+h(\ell))\), with odd primes only, normalizes an independent random squarefree product whose inclusion probability at \(\ell\) is \(g(\ell)\). Its expected log is \(\sum g(\ell)\log\ell\ll\log U\). By Markov a fixed positive fraction of its weight is in \(G(S)\) if \(B\) is large. Therefore the sieve bound is \(O(\prod_{t<\ell\le U}(1-g(\ell)))\), giving the first inequality in (5) by prime Mertens. Integrating \(\Pr(M_p\le t)/t^2\) over \([1,\infty)\), using the trivial bound one past \(U\), gives the second.
+
+### From primes back to rows
+
+At a good prime choose its largest odd order if available, and use the trivial bound \(O(R)\) if \(M_p=1\). Including bad primes, the average number of contacts for any one center in the dyad is therefore \(O_{\mathcal P,A}(R/z)+O(R L^{-1/20+o(1)})\) by (5). For a fixed reduced \((a,e)\) with \(n\in[X,2X]\) and (3), the possible primes lie in a bounded number of dyads of scale \(Xe/a\), with \(O(Xe/(aL))\) primes altogether. These scales have \(\log(Xe/a)=L+O(\log E)\); all bounds used above are uniform there. Summing the resulting contact bound over centers uses
+\[
+           \sum_{e\le E}\sum_{1\le a<e}e/a
+                                  =O(E^2\log(2E)).
+\]
+The upper endpoint corridor is handled separately with scale \(X\). The \(L^{-1/20+o(1)}\) error is negligible in the stated ranges and we obtain (4). Dyadic summation gives the natural-density consequence. This is still a statement about a specified range of possible prime-square witnesses, not an unrestricted fixed-shift case.
