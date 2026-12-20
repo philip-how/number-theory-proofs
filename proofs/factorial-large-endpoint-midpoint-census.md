@@ -22,3 +22,13 @@ The [GMP checker](../checks/factorial-endpoint-midpoint-census.cpp) forms exact 
     OMP_NUM_THREADS=6 ./factorial-census 1200001 100000000 10000 midpoint.csv --midpoint
 
 The [endpoint candidate CSV](../data/factorial-endpoint-nondegenerate-12000-prime100m.csv) has SHA-256 `d927749ed7669e1bcaca6087c96bdb4dbef7d900215ff64a5d99dcfe48e6d84d`. The [midpoint candidate CSV](../data/factorial-midpoint-offsets-10000-prime100m.csv) has SHA-256 `78dbf3618f802d9aac0b76057607f0abb3d3602239bacc644a595f0f799fbdee`. The arithmetic extends the numerical test in the [earlier endpoint note](factorial-endpoint-batch-census.md); the midpoint marker is also used in the [physical midpoint proof](factorial-physical-midpoint-square-witnesses.md). Neither rectangle is an exhaustive set of potential square owners for its factorial rows.
+
+## Full-row supplement: primes from 7 million to 10 million
+
+Independently of the corridor restrictions, **every** \(2\le n<p\) and both \(c=\pm1\) were tested for every prime \(7{,}000{,}001\le p\le10{,}000{,}000\). There were 187,931 primes and 3,192,526,386,646 signed tests. The exact first-power filters returned 422,929 contacts for \(c=-1\) and 422,806 for \(c=+1\); neither list contained a square contact. Both canonical and noncanonical offsets are included in this supplement.
+
+    ./factorial-census 7000001 10000000 2 full.csv --full-scan
+
+This mode computes all first residues by the recurrence \(f_n=n f_{n-1}\bmod p\), without assuming any shape for the row. Its optional AVX-512 path uses exact integer reciprocals: for \(p<2^{26}\), the intermediate product is \(x<2^{52}\), so \(\lfloor x\lfloor2^{52}/p\rfloor/2^{52}\rfloor\) is either the exact quotient or one less. The high-half fused integer multiply supplies that quotient before a single remainder correction. The scalar fallback uses the same principle at 64 bits. Only the surviving 845,735 contacts then require prefix factorials modulo \(p^2\), evaluated twice with different block boundaries. A deterministic sample of 73 primes was also scanned modulo \(p^2\) by direct 128-bit remainders, and both each tame contact and its full residue agreed. An additional exhaustive audit on the 546 primes from 11 to 4,000 reproduced the 11 signed square hits in that range. The full-band output CSV contains its header only (SHA-256 `d0f9437f64d7244e23a0a67fe66c4e976df67c70a524abd56eacf03651d21f6e`).
+
+This supplement covers all physical rows only for the specified prime band. It does not test primes above 10 million at arbitrary offsets.
