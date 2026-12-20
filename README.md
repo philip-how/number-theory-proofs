@@ -46,6 +46,8 @@ Proofs, LaTeX sources, and Lean formalizations collected in December 2026. The g
 
 - **Rigidity of formal factorial jets over prime fields.** A polylogarithmic number of coefficients separates almost all rows; at higher precision every possible collision is reflected, and a separate threshold gives injectivity. These are formal coefficients, not prime-power residues. [Proof](proofs/factorial-formal-jet-rigidity.md)
 
+- **Exact block profiles and flat branches of factorials.** Full integer profiles obey depth-sensitive discriminant bounds, including target-free counts; a separate reflection cutoff rules out very high flatness and classifies the fourth digit of an actual unit-shift midpoint contact. Generic isolated square owners are not covered. [Proof](proofs/factorial-complete-block-profile-flats.md)
+
 - **Signed factorial collisions modulo prime squares.** An exact census covers 6.46 billion residues through prime 400,000. The only short double-mirror exception on almost every prime is an explicit opposite-sign gap-four pair, which cannot lift on both sides to depth three. [Proof and census](proofs/factorial-signed-residue-census.md) · [Checker](checks/factorial_signed_residue_census.cpp)
 
 - **What first residues do and do not determine.** Close nonfactorial comparisons have freely adjustable medium-prime second digits, while preserving smoothness and enough first residues can force the exact factorial base. [Proof](proofs/factorial-multi-prime-smoothness-rigidity.md)
