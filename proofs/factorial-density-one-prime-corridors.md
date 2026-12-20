@@ -17,7 +17,7 @@ All but \(o(X/\log X)\) primes \(p\in[X,2X]\) have the following simultaneous pr
 \]
 are at most \(O_{\mathcal P}(z\exp(-2z^{1/3}))|I|\). In particular the excluded fraction tends to one uniformly, with window radius \(H=(\log X)^{1-o(1)}\). The same conclusion holds for prime-square divisibility simply by containment.
 
-Sections 4–5 sharpen the scale by counting individual collisions, with §5 covering intervals in windows far larger than any fixed power of the logarithm. The density-one assertion differs from the [exact-radix construction](factorial-exact-radix-residue-corridors.md), which has a sharper pointwise discrepancy on specially selected primes and also treats a much larger individual moving denominator. Here no particular character phase is prescribed.
+Sections 4–5 give wider windows by counting individual collisions; §6 proves a nearly uniform color histogram for arbitrary subpolynomial radii on a density-one set of all primes, rather than on a prescribed split class. The density-one assertion differs from the [exact-radix construction](factorial-exact-radix-residue-corridors.md), which has a sharper pointwise discrepancy on specially selected primes and also treats a much larger individual moving denominator. Here no particular character phase is prescribed.
 
 ## 1. Finite menus of local ratio vectors
 
@@ -120,3 +120,39 @@ This uses the preceding pair estimate for long gaps, and the elementary count of
                    =O(W/\ell^{1/4})
 \]
 rows in the whole half-window. Relative color shifts between blocks are immaterial. There are again \(O_{\mathcal P}(E^2)\) half-window tests. Summing failures over all split orders costs \(O_{\mathcal P}(E^2/\sqrt V)=o(1)\) of all primes. The split-order coverage mean is \(\sim(\tau-\sigma)\log z\) with the same variance bound, because \(U^2=L^{o(1)}\). Thus almost every prime has a good split order, which gives the claim after combining the two halves and using \(|I|\ge W/z\). The proof still concerns narrow corridors relative to \(p\), not arbitrary factorial indices.
+
+## 6. Nearly uniform colors for arbitrary subpolynomial radii on almost all primes
+
+The [earlier split-prime result](factorial-generic-growing-order-rational-windows.md) already handled arbitrary subpolynomial radius on a density-one subset of primes split at a prescribed order. The following strengthens the prime quantifier to density one among **all rational primes**, keeping the nearly uniform histogram, rather than improving its width for a fixed split class.
+
+Let \(R=R(X)\to\infty\) be any integer radius with \(\log R=o(\log X)\), and put
+\[
+ T=\left\lfloor\min\left(
+        \exp((\log(2R))^{1/3}),\ (L/\log(2R))^{1/2},\ L^{1/10}
+                      \right)\right\rfloor,qquad E=\lfloor T^{1/10}\rfloor .
+\]
+There is a density-one set of primes in the dyad such that each has an order \(\ell\) in
+\([\exp(\sqrt{\log T}),T^{1/10}]\) with this simultaneous property. For every reduced rational center as before, \(e\le E\), and both endpoints, on every subinterval \(I\) of its radius-\(R\) window with \(|I|\ge RT^{-1/20}\), each order-\(\ell\) character has every color at relative frequency
+\[
+                         1/\ell+o(1/\ell)
+\]
+for \(\chi(n!)\), and for \(\chi(n!/P(n))\) for each \(P\in\mathcal P\). For the latter omit the at most \(\deg P\) zero values from the denominator of the frequency. The errors are uniform. Consequently the relative hit counts for every constant target and the fixed polynomial targets are at most \((1+o(1))/\ell\) on such subintervals.
+
+Here are the changes to the block proof. Split into blocks of length \(T\), and use the separator argument from the earlier split-prime note. For completeness, let \(d\) be the maximum degree in the fixed family (including the constant 1), let \(Y_0=T^{d+2}\), and call a step a separator if its numerator has a prime factor \(q>Y_0\) with exponent nonzero modulo \(\ell\). If a positive numerator \(m\le N=O(E(R+1))\) has no such factor, write \(m=u v^\ell\) with \(u\) \(Y_0\)-smooth. For \(s=1-1/(2\log Y_0)\), Rankin's bound gives a count at most
+\[
+    N^s \zeta(\ell s)\prod_{q\le Y_0}(1-q^{-s})^{-1}
+      \ll N^s(\log Y_0)^{O(1)}.
+\]
+Indeed \(q^{-s}\le e^{1/2}/q\) for these primes, and \(\zeta(\ell s)\) is bounded. Since \(\log N/\log Y_0\gg_{\mathcal P}(\log T)^2\), every half-window has only \(O_A(R T^{-A})\) nonseparator steps, for any fixed \(A\). Each magnitude occurs at most twice and the factor \(N/R=O(E)\) is absorbed by the power saving.
+
+For pairs in one block, a separator prime divides just one step since \(q>Y_0>T\) and \(q\nmid e\). If the step at offset \(t\) has that prime, division by \(e\) modulo it shows that a polynomial numerator at either boundary can cancel the prime only when \(P(i-t)\) or \(P(j-t)\) is zero modulo \(q\) at the relevant boundary. These integers have absolute value \(O_{\mathcal P}(T^d)<Y_0\) and so must be literal zeros. There are at most \(2d\) such separator positions per pair. Hence every pair crossing more than \(2d\) separators has a rational ratio not an \(\ell\)-th power. At the upper endpoint use the reflected polynomial as in §1. Partition a block into segments at separators. Pairs crossing at most \(2d\) separators are bounded by \(O_{\mathcal P}(\sum_j m_j^2)\), where \(m_j\) are the segment lengths, by \(2uv\le u^2+v^2\) applied to neighboring segments. The segment squares sum to at most the block length plus \(T\) times its nonseparator steps. Summed across the window, these exceptional pairs and the diagonal cost only \(O_{\mathcal P}(R)\).
+
+For every other pair use the one-ratio field as in §4. Its full log conductor parameter is \(O_{\mathcal P}(\ell T\log(2ER)+\ell\log\ell)\). Since \(T^2\log(2R)\le L\) and \(\ell\le T^{1/10}\), the two relative errors in Thorner–Zaman are smaller than any fixed inverse power of \(T\). Even with a real zero, the identity-class main term in the dyadic difference is at most the ordinary logarithmic-integral increment divided by the degree; the endpoint errors are bounded by the same scale times an arbitrarily small inverse power of \(T\). Dividing by the ordinary split-prime count, the pair collision probability is at most \(1/\ell+O_A(T^{-A})\) among split primes. As in §4 we count formal rational ratios for each fixed \((e,r)\) across **all** split primes without conditioning on the anchor remainder: the actual row colors for the realized remainder agree with these formal colors up to translation, and a union bound covers the finite menu of remainders.
+
+In a complete or partial block, if \(m\) is the number of nonzero rows and \(N_a\) its color counts, the centered energy is \(\sum_a(N_a-m/\ell)^2=\sum_aN_a^2-m^2/\ell\). By the collision bound, the expected sum of centered energies in a half-window is \(O_{\mathcal P}(R)\) among split primes. Markov gives threshold \(RT^{1/3}\) at failure probability \(O_{\mathcal P}(T^{-1/3})\). There are \(O_{\mathcal P}(E^2)\) tests; summing their failures over all split orders, weighted by the split-prime fraction, costs at most \(O_{\mathcal P}(T^{-2/15}\log\log(2T))=o(1)\) of all primes. For an interval \(I\), Cauchy–Schwarz on its complete blocks bounds the deviation of each color frequency by
+\[
+ O_{\mathcal P}\left(\sqrt{R/|I|}\,T^{-1/3}+T/|I|\right)=o(1/\ell),
+]
+where the second term allows the boundary blocks. If the interval crosses the center, sum the two half-window energies before applying Cauchy–Schwarz; this only changes the absolute constants. This gives the stronger histogram for every admissible \(I\). The statistic is unchanged under replacing an order-\(\ell\) character by another.
+
+The mean number of available orders for a prime is now \(\tfrac12\log\log T+O(1)\), and again the variance is of the same order by Siegel–Walfisz for pairs of orders. Hence almost every prime has an available good order. As before, this all-prime quantifier is limited to a subpolynomial radius around the listed rational centers. It does not establish eventual behavior at a fixed translate.
