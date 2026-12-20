@@ -12,7 +12,7 @@ Proofs, LaTeX sources, and Lean formalizations collected in December 2026. The g
 
 - **Squarefree shift choices through logarithmically wider factorial bands.** On almost every row, most shifts in a small growing squarefree menu avoid all squared primes through the stated cutoff and can also avoid selected interior bands. The choice can vary with the row. [Proof](proofs/factorial-squarefree-menus-logarithmic-bands.md)
 
-- **Wider square-divisor-free bands above factorial rows.** An inverse-fourth-power weighted triple count raises the added endpoint coefficient to any value below `1.00685` for one fixed shift and below `1.94759` for at least one of two opposite shifts. These are local exclusions, not full squarefreeness. [Proof](proofs/factorial-inverse-fourth-aperture.md)
+- **Wider square-divisor-free bands above factorial rows.** A weighted triple count with an angular constraint raises the added endpoint coefficient to any value below `1.00718` for one fixed shift and below `1.94824` for at least one of two opposite shifts. These are local exclusions, not full squarefreeness. [Proof](proofs/factorial-inverse-fourth-aperture.md#central-splits-at-several-separations-sharpen-the-angular-correction)
 
 - **Endpoint and interior prime bands cleared on the same factorial rows.** The sharper endpoint exclusion can be combined with a deterministic midpoint band and typical proportional interior bands. [Proof](proofs/factorial-endpoint-and-metric-corridors.md)
 
