@@ -103,3 +103,45 @@ Then \(G(t)-(11025-bd)=(t^2+at+b)(t^2+ct+d)\). This gives a ratio \((11025-bd)/2
 
 These examples concern two contacts at the same prime. They leave the unrestricted isolated witness problem unchanged.
 
+
+## 6. Sparsity of noncentral rational critical levels across even gaps
+
+In fact almost every even gap has no noncentral rational critical level at all. More precisely, for some absolute \(c>0\), only
+\[
+                 O(M^{1-c})
+ \tag{5}
+\]
+integers \(m\in[M,2M]\) have a rational zero of \(J_m'\), with \(J_m\) as in the triangular-number reduction above. This is a statement about varying gap polynomials, not a uniform prime-power sieve as the degree grows.
+
+Write \(u=a/b\) for such a root, \(b\in\{2,3,6\}\), \((a,b)=1\), and \(A_j=a-b j(j+1)/2\) for \(0\le j<m\). All \(A_j\) are nonzero. The derivative identity, cleared of denominators and reduced modulo \(A_j\), gives
+\[
+           A_j\mid \prod_{i\ne j} b\bigl(T_j-T_i\bigr).
+\]
+Since \(2(T_j-T_i)=(j-i)(j+i+1)\), all prime divisors of all \(A_j\) are at most \(2m\) for large \(m\). On the other hand \(\log\prod_j|A_j|\ge 2m\log m-O(m)\). Indeed write \(u=\alpha(\alpha+1)/2\), \(0<\alpha<m-1\), and remove the nearest index \(j_0\) to \(\alpha\) (its nonzero integer factor costs nothing for this lower bound). The product of the remaining first factors \(|j-\alpha|\) is at least \(2^{1-m}j_0!(m-1-j_0)!\), and the product of the corresponding factors \(j+\alpha+1\) is at least \((m-1)!\). The constant \(b/2\) per term is harmless.
+
+Put \(\Delta=b^2+8ab\), and let \(\chi\) be the quadratic character of its field. The discriminant is nonsquare: for \(b=3,6\) it has 3-adic valuation one; for \(b=2\), \(\Delta/4\equiv5\bmod8\). Its conductor is \(O(M^2)\) since \(a=O(m^2)\). For odd \(q\nmid 2b\Delta\), the identity
+\[
+                 (2bj+b)^2-\Delta=-8b A_j
+\]
+gives no valuations at inert primes, and at split primes
+\[
+                \sum_{j<m}v_q(A_j)\le 2m/(q-1)+O(\log m/\log q).
+\]
+For \(q\mid\Delta\), \(q\nmid2b\), the factor 2 in the main term may be replaced by 4. To verify this, let \(v=v_q(\Delta)\): at depth \(e\le v\) one residue class modulo \(q^{\lceil e/2\rceil}\) suffices; at greater depth there are none if \(v\) is odd and otherwise at most two classes modulo \(q^{e-v/2}\). Sum the two geometric bounds. Primes dividing \(b\) do not divide \(A_j\). At 2 if \(b\) is odd, use the complete triangular residue systems in blocks of length \(2^e\) to give total valuation \(O(m+\log m)\). All range-counting errors together contribute \(O(m)\) in log weight. Since
+\[
+ \sum_{q\le2m}\frac{\log q}{q-1}=\log m+O(1),
+ \qquad
+ \sum_{q\mid\Delta}\frac{\log q}{q-1}=O(\log\log M)
+\]
+(the latter follows by splitting at \(\log M\) and using \(\log\Delta=O(\log M)\)), comparison with the lower product size forces
+\[
+             \sum_{q\le2m:\ \chi(q)=-1}\frac{\log q}{q-1}
+                              =O(\log\log M).
+ \tag{6}
+\]
+
+Conductors \(d\le M^\delta\), for sufficiently small fixed \(\delta>0\), cannot satisfy (6) for large \(M\). Apply [Thorner–Zaman, Theorem 1.4](https://msp.org/ant/2019/13-5/ant-v13-n5-p02-p.pdf) to the inert conjugacy class of the quadratic extension (the abelian subgroup is the full order-two group and its fixed field is \(\mathbb Q\)). For prime dyads at scale \(Y\in[M^{1/10},M^{1/5}]\), the logarithmic conductor parameter in the theorem is \(\log d\), and the relative error at both endpoints is as small as needed by choosing \(\delta\) small. A possible exceptional real zero contributes \(+\operatorname{Li}(x^\beta)\) to the inert count, whose dyadic increment is nonnegative. The endpoint errors are bounded by a small constant times \(Y/\log Y\), so there are \(\gg Y/\log Y\) inert primes uniformly in each such dyad. Their total weight is \(\gg\log M\), contradicting (6).
+
+Now put the remaining conductors in dyads \(D\le d<2D\). By (6) and prime Mertens, for each such \(\chi\) at least one dyadic subinterval of \([D^{1/10},D^{1/5}]\) has \(\sum_q\chi(q)\log q/q\) larger than a fixed positive constant. Indeed the total mass is asymptotic to \((\log D)/10\), whereas the inert and ramified losses are \(O(\log\log M)=o(\log D)\), and the number of subintervals is \(O(\log D)\). On one such interval with scale \(Y\), raise the sum to the 11th power. Repeated prime terms have total absolute weight \(O(\log Y/Y)\), and distinct primes give coefficients supported on squarefree integers \(\le(2Y)^{11}\), of squared norm \(O((\log Y/Y)^{11})\). By [Heath-Brown's quadratic large sieve](https://www.impan.pl/en/publishing-house/journals-and-series/acta-arithmetica/all/72/3/108575/a-mean-value-estimate-for-real-character-sums), at most \(O_\eta(D^\eta)\) conductors in the dyad have the specified large sum, for any fixed \(\eta>0\), even after summing the intervals: \(Y^{11}\ge D^{11/10}\) dominates \(D\), and the displayed coefficient norm cancels that length up to logarithms. The finitely many 2-adic types of fundamental discriminant are handled by twisting the odd squarefree coefficients by fixed characters and, in quadratic reciprocity, splitting the odd parts into their classes modulo four.
+
+At conductor \(d\asymp D\), its squarefree field parameter times an integer square must equal \(\Delta\ll M^2\). There are \(O(M/\sqrt D)\) possible \(\Delta\) and hence pairs \((a,b)\) with \(b\in\{2,3,6\}\). Each rational \(u\) can be critical for at most one \(m\): once \(u<T_{m-1}\), every new term in \(\sum_{j<m}(u-T_j)^{-1}\) is strictly negative. Summing \(O_\eta(M D^{\eta-1/2})\) over dyads starting at \(M^\delta\), with \(\eta<1/2\), gives \(O(M^{1-\delta(1/2-\eta)})\), proving (5). This excludes noncentral rational critical levels for a density-one set of gaps; it supplies no natural-density bound for *unrestricted single* factorial square owners.
