@@ -18,6 +18,8 @@ rows \(n\le X\), for every sufficiently large \(X\), at which the same tested va
 
 More generally, for each fixed width function \(w(n)=o(n^{1/4}\log n)\), a possibly sparser common sequence of \(X\)'s works with \(w(n)\) in place of \(n^{1/4}/(\log n)^\epsilon\). For a two-sign test, a fixed sign works on an infinite subsequence by pigeonholing, but the argument need not select a prescribed sign. The conclusion about typical slopes does not establish it at any prescribed rational slope.
 
+For a squarefree fixed shift such as \(c=3\), all primes \(p\le n\) already have \(p^2\nmid n!+c\) for sufficiently large \(n\): whenever \(p\mid c\), eventually \(p^2\mid n!\) and \(v_p(c)=1\); for the remaining \(p\le n\), \(n!+c\) is a \(p\)-unit. Thus the endpoint assertion gives a full initial interval of primes clear of square divisors in that case, in addition to the separate interior intervals.
+
 ## Prime incidences on a sparse selected set
 
 Let \(S\subset[Y,2Y]\) have \(T\) indices, and assign one of a fixed finite set of shifts to each index. Fix \(C>1\). The number of pairs \((n,p)\), \(n\in S\), \(n<p\le CY\), with \(p\mid n!+c_n\), is
