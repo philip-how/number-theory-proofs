@@ -59,3 +59,36 @@ This proves (1). For each candidate p, actual ordinary visits \(p\mid n!+c\) wit
 
 
 At very large owner sizes the gap estimate permits a wider kernel threshold. If \(p\ge\exp(X^\eta)\) for fixed \(1/3<\eta<1\), then successive actual square hits for a single prime have gaps \(\gg\log p/\log X\): the nonzero interval-product difference between them is divisible by \(p^2\), while its logarithmic height is \(O(h\log X)\). Each prime therefore gives \(O(1+X^{1-\eta}\log X)\) actual hits, and a core threshold \(X^{\eta-\epsilon}\) still gives \(o(X)\) incidences after (1). If \(p\ge\exp(\eta X\log X)\) for fixed \(\eta>0\), the per-prime bound is \(O_\eta(1)\), and the core threshold can be \(X^{1-\epsilon}\).
+
+
+## Rank-free bounds, moving coefficients, and joint core conditions
+
+A different input gives a sharper statement when the relevant cover has genus at least two. The rank-free uniform point count of Alpöge–Anonymous–Claude, [independently kernel-checked by Sutherland](https://math.mit.edu/~drew/alpoge-anon-claude/projects/08-uniform-mordell-count/#uniformmordellcountproved), bounds the number of rational points on every smooth proper geometrically integral curve over \(\mathbb Q\) of genus \(g\ge2\) in terms of \(g\) alone. The distributed statement-only file is not a proof. The [separate closed theorem `UniformMordellCountProof.theoremProved`](https://github.com/AndrewVSutherland/alpoge-anon-claude/blob/main/projects/08-uniform-mordell-count/src/Statements/UniformMordellCountProved.lean) is the dependency here: [the independent comparator log](https://math.mit.edu/~drew/alpoge-anon-claude/projects/08-uniform-mordell-count/logs/UniformMordellCountProved.con-leche-compare.log) records that the solution justifies that exact target; [the axiom report](https://math.mit.edu/~drew/alpoge-anon-claude/projects/08-uniform-mordell-count/logs/axioms.log) lists only Lean's standard axioms. Its statement computes the genus using the intersection of the differential images from the local rings in the function field. On a smooth curve these images are exactly the regular stalks of \(\Omega^1\); their intersection is \(H^0(C,\Omega^1)\). Thus this is the usual genus for the smooth projective models used below. The corollaries in this section use that verified result; they were not themselves submitted as Lean proofs.
+
+For separable \(F\) of degree \(d\), the smooth projective model of \(a y^k=F(x)\) is geometrically integral for each \(a\ne0\): over \(\overline{\mathbb Q}(x)\) the simple zeros give Eisenstein places for \(Y^k-F(x)/a\). It has genus
+\[
+ g=\frac{(k-1)(d-1)-\gcd(k,d)+1}{2}.
+\]
+Indeed each simple zero has inertia order \(k\), and the inertia order at infinity is \(k/\gcd(k,d)\); Riemann–Hurwitz gives the displayed formula. When \(g\ge2\), each core \(a\) has only \(O_{d,k}(1)\) integer inputs over the **entire** range, including inputs of arbitrarily large height. Therefore
+\[
+ \#\{t\in\mathbb Z:F(t)\ne0,\ \kappa_k(F(t))\le A\}\ll_{d,k} A.
+\]
+The constant does not depend on the coefficients: it works for a different separable \(F\) of the same degree at each dyadic factorial scale. One may use signed \(a\) to absorb the sign of \(F(t)\); at most \(2A\) distinct parameters occur.
+
+For a fixed \(F\), let \(\delta_F\) be the proportion of elements of its splitting-field Galois group fixing none of its roots. Any prime dividing a represented core \(a\) divides \(F(t)\), so away from finitely many exceptional primes it is not a root-free Frobenius prime. Fixed-field Chebotarev and the usual upper-bound sieve for integers avoiding those primes bound the number of eligible \(a\) by \(O_F(A/(\log(2+A))^{\delta_F})\), using the reciprocal-prime sum \(\delta_F\log\log A+O_F(1)\) for the excluded primes. The uniform bound per \(a\) retains this full exponent with no Hölder loss. This refinement is not claimed uniformly in the splitting field if \(F\) moves. The [classical squarefree proof for every separable polynomial of degree at least three](factorial-global-polynomial-neighbor-cores.md) does not require rank-free Uniform Mordell, also handles quartics, and gives any fixed exponent smaller than \(\delta_F\) in the logarithmic saving.
+
+### Joint versions, including individually genus-zero covers
+
+Take finitely many patterns \((F_i,k_i)\) and bounds \(A_i\). For each tuple of signed cores \(a_i\), consider the common cover
+\[
+ a_i y_i^{k_i}=F_i(x)\quad(1\le i\le s).
+\]
+Away from the zeros of the polynomials the map to the \(x\)-line is finite étale. A rational point there lies on a unique Galois-stable geometric component, which consequently descends with a smooth proper geometrically integral model over \(\mathbb Q\). Suppose every geometric component has genus at least two. The component count and genus are bounded in terms of the listed degrees and exponents (the total cover degree is at most \(\prod_i k_i\), and every branch point lies among the listed zeros or infinity). Thus each tuple contributes only \(O(1)\) integer inputs. Taking the union gives \(O(\prod_i A_i)\) inputs for simultaneously small cores, with constants insensitive to moving coefficients that preserve the hypotheses. For fixed polynomials, the admissible-core sieve in each coordinate adds the saving \(\prod_i(\log(2+A_i))^{-\delta_{F_i}}\).
+
+A useful sufficient condition for a single geometrically integral joint cover is that the \(F_i\) be nonconstant and separable with pairwise disjoint zero sets over \(\overline{\mathbb Q}\). At each simple zero of \(F_i\), inertia surjects onto its individual cyclic factor of order \(k_i\) and is trivial in all other factors. Hence the geometric group is the full product. With \(M=\prod_i k_i\), \(d_i=\deg F_i\) and \(e_\infty=\operatorname{lcm}_i(k_i/\gcd(k_i,d_i))\), its genus is then given by
+\[
+ 2g-2=-2M+M\sum_i d_i(1-1/k_i)+M(1-1/e_\infty).
+\]
+For example, two distinct linear neighbors \(p-b_1,p-b_2\) with fourth-power-free cores give genus three, though each individual cover is rational. Even if the two offsets move with the dyadic scale, the number of candidate primes with both cores at most \(A_1,A_2\) is \(O(A_1A_2)\).
+
+Applying the same uniform \(O_c(X^{2/3})\) actual factorial occupancy count gives density-zero for isolated square owners meeting these conditions whenever the resulting menu count is \(o(X^{1/3})\). In particular, for the two linear neighbors just described it suffices that \(A_1A_2=o(X^{1/3})\), with no height cutoff on the prime and no restriction on the sizes of the distinct offsets. None of these restrictions is asserted for arbitrary actual square divisors.
