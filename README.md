@@ -4,6 +4,8 @@ Proofs, LaTeX sources, and Lean formalizations collected in December 2026. The g
 
 ## Selected results
 
+- **Factorial collision exclusions in prescribed prime progressions.** A ramified Frobenius lift clears both short gaps and the stated off-reflection offsets for finite shift menus. At exact reflection, a separate prime-power argument widens the paired exclusion at each fixed depth. Isolated square divisors remain possible. [Proof](proofs/factorial-off-reflection-prime-progressions.md)
+
 - **Complete prime-exclusion intervals at rational factorial anchors.** On a large family of primes, each rational anchor in the stated growing denominator range has a whole clean interval on both sides, simultaneously for many shifts. The exclusion is for the selected prime, not for every square divisor. [Proof](proofs/factorial-clean-rational-anchor-intervals.md)
 
 - **Distinct valuation-one primes across factorial intervals of ratio below `e²`.** For any fixed finite shift menu, every row in the interval can be assigned a different prime that divides its shifted factorial exactly once. The wider matching uses spacing between repeated prime contacts; it does not rule out another squared prime. [Proof](proofs/factorial-exact-once-matchings-e2.md)
