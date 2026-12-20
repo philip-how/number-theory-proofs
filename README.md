@@ -4,6 +4,10 @@ Proofs, LaTeX sources, and Lean formalizations collected in December 2026. The g
 
 ## Selected results
 
+- **Near-total factorial residue exclusions at almost every prime.** On a density-one set of primes, logarithmic-width windows around many rational centers exclude nearly all rows for every constant target and each fixed polynomial target. Exact color counts also hold on selected primes at much larger moving denominators. Neither bound treats unrestricted squares. [Density-one corridors](proofs/factorial-density-one-prime-corridors.md) · [Exact-radix and moving-center counts](proofs/factorial-exact-radix-residue-corridors.md)
+
+- **Joint square-failure laws for factorial windows at prime shifts.** The smallest square-divisor primes across an entire growing window follow the independent local model in total variation. The expected number of failed rows is `4 log log H + O(1)`, or `2 log log H + O(1)` when both base values also avoid small prime factors; the shift varies with the window. [Proof](proofs/factorial-prime-parameter-window-laws.md)
+
 - **Isolated factorial square divisors with small polynomial cores.** For every fixed separable polynomial of degree at least three, a small squarefree core at the prime witness restricts it to a sparse family at every prime height. This does not exclude unrestricted owners. [Proof](proofs/factorial-global-polynomial-neighbor-cores.md)
 
 - **Wider windows for actual high prime-power owners.** Prime factors private to individual index gaps widen both fixed and translated high-prime exclusion windows, including where the gain grows with the factorial scale. [Proof](proofs/factorial-private-gap-high-prime-windows.md)
