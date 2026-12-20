@@ -20,6 +20,8 @@ Proofs, LaTeX sources, and Lean formalizations collected in December 2026. The g
 
 - **Endpoint and interior prime bands cleared on the same factorial rows.** The sharper endpoint exclusion can be combined with a deterministic midpoint band and typical proportional interior bands. [Proof](proofs/factorial-endpoint-and-metric-corridors.md)
 
+- **Polynomial spacing for fixed-lag shared factorial squares.** The start rows of such pairs have a power-saving count; for one shift, even pairs using the same prime must be polynomially separated. This does not count isolated squares. [Proof](proofs/factorial-polynomial-spacing-shared-square-primes.md)
+
 - **At most one prime square shared by rows in a growing factorial window.** For one fixed shift, at most one pair shares a square; windows starting at sufficiently large values of any fixed nonlinear polynomial have no such pairs. Isolated divisors are not covered. [Proof](proofs/factorial-growing-window-shared-prime-packing.md)
 
 - **Sharp span cutoff for three signed factorial contacts.** An exact factorial-product asymptotic for their resultant sharpens the cutoff at every row location; it does not exclude a single square divisor. [Proof](proofs/factorial-triple-contact-clusters.md)
