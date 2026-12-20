@@ -55,6 +55,20 @@ Since \(F\mapsto A_jF+c\) is injective, dividing this bound by the candidate cou
 \]
 Both strict parameter inequalities were chosen for these terms. Summing over the labels still gives \(o(1)\). In fact, \(1-o(1)\) of the seed candidates in the pinned class have exactly the required patterns. Each bad label has just its designated repeated prime, so its simple-prime weight is exactly \(\log(A_jF+c)-d\log p\).
 
+## Preserving actual shared prime divisors
+
+For any fixed \(K\), the same conclusion can preserve the radical of the **actual** pairwise gcd at every pair of labels with row gap at most \(K\). By reducing \(\delta\) if necessary the block still has proportional length. Alternatively, a block of length \(\lfloor\delta n^{1/3}\rfloor+1\) can preserve the true pairwise gcd radicals for **every** pair of distinct labels in the block.
+
+For \(i\le j\) set \(R_{ij}=A_j/A_i\). The common prime divisors of \(A_iF+c\) and \(A_jF+c'\) must divide the nonzero marker \(R_{ij}c-c'\); this holds for every seed, including \(N\). Nonvanishing for distinct labels follows from the same large-ratio argument used above. For a selected pair pin \(F\equiv N\bmod q\) at every prime divisor \(q\) of its marker. Then the two shifted residues agree with the real ones at every possible common prime, which gives equality of gcd radicals in both directions. For these additional primes \(q>n\), choose their second lifts to avoid all squares by the same fewer-than-\(q\) roots argument, and exclude them from the separately designated owner primes. The primes \(\le n\) were already pinned more deeply.
+
+Writing \(B\) for the product of the absolute markers over selected pairs, the new log-modulus cost is at most \(2\log B\). This pinning excludes at most \(O(\log B/\log n)\) further candidate owner primes in the polynomial band. At lag \(h\), the log size of a marker is at most \(h\log(n+J)+O_C(1)\). For \(J=\lfloor\delta n\rfloor\) and fixed \(K\), the new exponent in the modulus budget is at most \(|C|^2\delta K(K+1)+o(1)\). For all pairs when \(J=\lfloor\delta n^{1/3}\rfloor\), use
+\[
+     \sum_{h=1}^J (J+1-h)h=\frac{J(J+1)(J+2)}6:
+\]
+the extra exponent is at most \(|C|^2\delta^3/3+o(1)\). In the second case the factorial-ratio and designated-owner exponents tend to zero. In either case the strict sieve inequalities still hold by choosing the positive block constant small enough. In particular \(\log B=O(\log N)\), which does not impede greedy owner selection in the wider band.
+
+Every pairwise gcd in the comparison is squarefree because each designated prime is a unit at all other labels and every other prime has valuation at most one. Thus wherever the actual pairwise gcd was squarefree, the exact gcd, not just its radical, is preserved. Examples include all same-row and all adjacent-row pairs for sufficiently large \(n\); outside the small primes the adjacent marker has size \(O_C(n)\), less than any eligible prime square. The same holds at gap two when \(c\mid c'\): any shared prime \(q>n\) is prime to \(c\), exceeds the later row, and \(q^2>|R_{ij}-c'/c|\) for sufficiently large \(n\).
+
 ## Scope
 
 The block can have all shifted values squarefree or every label assigned an exact repeated prime even when its first digits, low-prime valuations, recurrence, and near-full simple-prime mass agree with or resemble those of the true factorial problem. This shows that those constraints alone do not determine squarefree behavior over a growing finite block. The argument does not choose the prescribed pattern for \(F=N\). A positive sequence satisfying the factorial recurrence throughout a whole tail and having ratio to \(n!\) tending to one is exactly factorial on that tail; the construction works with separate seeds, not a single global recurrence.
