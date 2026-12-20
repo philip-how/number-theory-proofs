@@ -4,7 +4,11 @@ Proofs, LaTeX sources, and Lean formalizations collected in December 2026. The g
 
 ## Selected results
 
-- **More distinct factorial residues modulo prime powers.** Divisor concentration reduces the logarithmic loss in the lower bound for the actual integer residues. Modulo prime squares the power of `log p` in the denominator drops from `2 log(2)/3` to `log(2)/3`, with a smaller iterated-log factor. [Proof](proofs/factorial-prime-power-concentrated-divisors.md)
+- **Simple prime factors of every shifted factorial, by a direct cyclic argument.** Without using the full abc theorem, primes of valuation exactly one contribute at least `0.1380135… log(n!) − O(n)` for each fixed nonzero shift. The checked-abc estimate is stronger; this proof also gives all-size exact cofactor injectivity by a separate route. [Proof](proofs/factorial-simple-primes-cyclic-spectral.md)
+
+- **Endpoint and midpoint square checks through prime 100 million.** Exact testing found no squares in the two noncanonical windows across 362.77 billion signed row-prime combinations. The checks do not cover all possible prime divisors of those factorials. [Census](proofs/factorial-large-endpoint-midpoint-census.md)
+
+- **More distinct factorial residues modulo prime powers.** Divisor concentration reduces the logarithmic loss in the lower bound for the actual integer residues. Modulo prime squares the power of `log p` in the denominator drops from `2 log(2)/3` to `log(2)/3`, with a smaller iterated-log factor. The improvement now holds uniformly in short intervals. [Proof](proofs/factorial-prime-power-concentrated-divisors.md)
 
 - **Pointwise bounds for growing factorial endpoint packets.** Every row has a quantitative cap on prime divisors close to the Wilson endpoint, also for row-dependent polynomial-size shifts. The bound includes square divisors but does not exclude a singleton. [Proof](proofs/factorial-growing-endpoint-packets.md)
 
