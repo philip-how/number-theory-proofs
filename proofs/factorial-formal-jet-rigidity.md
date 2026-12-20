@@ -11,7 +11,7 @@ If \(I\subset[1,p-1]\) is an interval of \(N\) rows, let \(m\) be its number of 
  m \ \ge\ N^{k/(k+1)}
  \exp\!\left(-\frac{k h_2(1/N)+\log 2}{k+1}\right),
 \]
-where the \(\log2\) can be omitted when signs are not identified. Thus \(k\sim\log N\) already gives at least \((e^{-1}+o(1))N\) distinct classes and \(k\gg\log N\) gives \((1-o(1))N\). A variable-length argument below improves the deficit to \(O_\theta(1)\) when \(k\ge\theta N\) for any fixed \(\theta>0\). For \(k=2\), the independent incidence bound \(N-1\le3m^{4/3}+2m\) holds for unsigned classes.
+where the \(\log2\) can be omitted when signs are not identified. Thus \(k\sim\log N\) already gives at least \((e^{-1}+o(1))N\) distinct classes and \(k/\log N\to\infty\) gives \((1-o(1))N\). A variable-length argument below improves the deficit to \(O_\theta(1)\) when \(k\ge\theta N\) for any fixed \(\theta>0\). For \(k=2\), the independent incidence bound \(N-1\le3m^{4/3}+2m\) holds for unsigned classes.
 
 At large jet depth the structure is much more rigid:
 
