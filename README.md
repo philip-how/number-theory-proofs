@@ -4,6 +4,10 @@ Proofs, LaTeX sources, and Lean formalizations collected in December 2026. The g
 
 ## Selected results
 
+- **Isolated factorial square divisors with small polynomial cores.** For every fixed separable polynomial of degree at least three, a small squarefree core at the prime witness restricts it to a sparse family at every prime height. This does not exclude unrestricted owners. [Proof](proofs/factorial-global-polynomial-neighbor-cores.md)
+
+- **Wider windows for actual high prime-power owners.** Prime factors private to individual index gaps widen both fixed and translated high-prime exclusion windows, including where the gain grows with the factorial scale. [Proof](proofs/factorial-private-gap-high-prime-windows.md)
+
 - **Factorial collision exclusions in prescribed prime progressions.** A ramified Frobenius lift clears both short gaps and the stated off-reflection offsets for finite shift menus. At exact reflection, a separate prime-power argument widens the paired exclusion at each fixed depth. Isolated square divisors remain possible. [Proof](proofs/factorial-off-reflection-prime-progressions.md)
 
 - **Complete prime-exclusion intervals at rational factorial anchors.** On a large family of primes, each rational anchor in the stated growing denominator range has a whole clean interval on both sides, simultaneously for many shifts. The exclusion is for the selected prime, not for every square divisor. [Proof](proofs/factorial-clean-rational-anchor-intervals.md)
