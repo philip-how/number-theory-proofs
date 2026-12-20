@@ -55,3 +55,18 @@ For \(c=1\) or \(c=-1\) the same two-regime theorem holds after replacing \(G_*\
  \quad F(S)=\tfrac14 S^2(\log S-3/2).
 \]
 The smoothed mean majorizes the actual average zero-bucket charge. It is \(O(x)\), nondecreasing, and has derivative \(O(1)\) almost everywhere by the same short-interval bound as in the single-family proof. Hence \(G_0(x)\sim2\sqrt x\), with \(G_0'(x)\sim x^{-1/2}\) almost everywhere as before. Zero buckets are not in the large-complement aperture used for the triple budget. Only the **mean** capacity excess was used, so the common correction of the mean suffices; it need not majorize each family's charge separately. This gives the same coefficient \(K\) relative to \(G_0\), not relative to the uncorrected \(G_*\) for the unit shifts.
+
+## A fourth contact strengthens the pooled bound
+
+The coefficient \(0.9837172619\ldots\) can be replaced by
+\[
+     \frac29\,384^{1/4}(1-\varepsilon_0)^{-1/4}
+       =0.9914354604\ldots ,
+ \qquad
+ \varepsilon_0=120\left(\frac{\delta^3}{18}
+                     -\frac{\delta^4}{6}
+                     +\frac{11\delta^5}{324}\right),\quad \delta=\frac4{15}.
+\]
+Use the [optimized physical-width averaging](factorial-logarithmic-resultant-averaging.md#exact-optimum-when-the-box-width-may-depend-on-the-endpoint), with the same width for both regimes and all endpoints within a normalized \(t\)-piece. The pooled reflection proof supplies the same coefficient times \(\iint ab\,g(a,b)\,da\,db\) for every symmetric nonnegative gap shape \(g\) used in the [fourth-contact defect argument](factorial-fourth-contact-defect-aperture.md), not just the triangular box weight: the reflection reverses the two gaps and the endpoint/exposure prefactor is common. This includes the auxiliary shape reaching just beyond one box width.
+
+For each regime separately, follow a core triple to its next physical contact and charge its skipped triple and singleton/empty box lengths exactly as in that argument. Keep the regimes distinguished in these mappings, so their injectivity and multiplicity bounds hold before averaging. Average the defect inequalities and only then apply the pooled arithmetic caps to \(f\), \(h\), and \(w-f\). The guaranteed saving is \(\varepsilon_0\) times the pooled triple budget. This multiplies its coefficient by \(1-\varepsilon_0\), with no change to the available-prime term or to the common capacity budget. The inverse-profile integral therefore increases by \((1-\varepsilon_0)^{-1/4}\), giving the displayed coefficient with the same clearance and baseline conventions.
