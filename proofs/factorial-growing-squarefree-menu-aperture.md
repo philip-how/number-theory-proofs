@@ -60,3 +60,14 @@ Here \(W_X^4/X=w^4(T_X/k)^4\), the \(k^3\) ratio budget was divided by \(k\) to 
 Choose an endpoint attaining the normalized saving, subtract the capacity excess, and divide the saved charge by \(k\log Y\), because a failed row used \(k\) witnesses. This gives the stated count. Finally discard \(n\le2B_X\), negligible compared with the row count in both regimes. At every remaining row and for every shift in the menu, a prime \(p\le n\) not dividing \(c\) cannot divide \(n!+c\); a prime dividing \(c\le B_X<n/2\) has valuation exactly one because \(p^2\mid n!\) and \(c\) is squarefree. Thus for \(e=2\) the selected actual shifted value is free of square divisors from all primes through the cutoff.
 
 Neither construction selects a fixed shift for infinitely many rows, and neither excludes square divisors past the stated cutoff.
+
+## The asymptotic number of ratio lists for this menu
+
+For the positive squarefree interval menu above the two aperture constants may each be multiplied by
+\[
+           P_3^{-1/4},\qquad
+           P_3=\prod_{p}\bigl(1-(p+1)^{-3}\bigr)<1.
+\]
+Indeed an ordered ratio list \((x/y,y/z)\) is determined by its unique primitive positive triple. Dividing out the common gcd preserves squarefreeness. Conversely a primitive squarefree triple with all three entries between \(3\) and \(B_X\) occurs as a label triple. Entries 1 and 2 affect only \(O(B_X^2)\) triples. Möbius inversion over the common gcd counts the primitive triples: for fixed squarefree \(d\), the density among all integers of squarefree \(u\) coprime to \(d\) is \(\zeta(2)^{-1}\prod_{p\mid d}p/(p+1)\). The three counts for \(u\le B_X/d\), after cubing and summing with weight \(\mu(d)\), are dominated by \(B_X^3/d^3\). It follows that the number of ordered ratio lists is \((P_3+o(1))k^3\).
+
+One cannot additionally assume that all of these ratio lists have their reversed list in the same growing menu. In fact the proportion that do is negligible. For a primitive squarefree triple write \(x=a u v,\ y=b u w,\ z=c v w\), with the six displayed factors pairwise coprime; \(u,v,w\) describe primes occurring in exactly two entries. The primitive triple for the reversed ratio list is then \((ab u,ac v,bc w)\). If both primitive triples have entries at most \(B_X\), multiplying their six entries gives \((abcuvw)^3\le B_X^6\). The number of such sextuples is \(O(B_X^2(1+\log B_X)^5)=o(k^3)\), by the elementary divisor-sum bound. Thus the above refinement uses only the sharper number of ratio lists, not a reflection discount for nearly all lists.
