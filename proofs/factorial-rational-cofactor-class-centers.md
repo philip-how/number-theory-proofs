@@ -80,3 +80,13 @@ Over an algebraic closure the cover has degree \(M=k^{s-1}\): each branch at \(-
        2g-2=k^{s-1}\bigl(-2+s(1-1/k)\bigr).
 \]
 In particular \(g\ge2\) for \(k=2,s\ge5\); \(k=3,s\ge4\); or \(k\ge4,s\ge3\). The uniform rational-point theorem bounds the number of centers by \(O_{k,s}(1)\), even with moving offsets that stay fixed across the labels counted. By §1 this bounds the corresponding exact or nearby actual labels by \(O_{k,s}(1)\) in the stated ranges. For fixed offsets there are only finitely many centers (here qualitative Faltings also suffices), so no sufficiently large cofactor can meet their sublinear neighborhoods. A prescribed finite list of relative class twists \((u+b_i)/(u+b_1)\) is handled by the same covers with their rational twist constants. This argument does not require the shared class itself to have bounded height.
+
+## 5. All square-owner sizes with a logarithmic multiplicity loss
+
+There is an abc-free statement with **no height cutoff** if the denominator is a fixed power. Fix an integer \(j\ge2\). For each fixed positive integer \(D\) and each dyad \(X\le n\le2X\), there are at most \(O_{j,\mathcal C}((\log X)^2)\) labels with \(n!+c=D t^j\), \(t>0\) integral, uniformly in \(D\). For \(D\le\exp(\delta_j X)\) this is the [uniform factorial-polynomial count](factorial-polynomial-uniform-count-and-multiplicities.md) applied to \(D T^j-c\) with constant multiplier 1, decreasing \(\delta_j\) if necessary. For larger \(D\), keep one shift \(c\) fixed. Two rows \(n<m\) force \(D\mid c(m!/n!-1)\), so
+\[
+           (m-n)\log(2X)\ ge\ log D-O_c(1).
+\]
+There can then be only \(O_{j,\mathcal C}(\log X)\) such rows in the dyad. Sum over the finite shift menu; each root \(t>0\) is determined by the row and \(D\).
+
+Consequently the rational-center counts in this note also give \(O_{j,F,k,\mathcal C}(A(\log X)^2)\) actual labels **at all sizes** in a dyad if exact matching is used, or even if a center need only be within absolute distance \(1/3\) of the cofactor. Each center can match at most one integer cofactor value in that radius. Apply the same multiplicity loss to the joint or unknown shared-class center counts. The result includes every actual prime-square owner and every even owner depth simultaneously by taking \(j=2\) and putting the full square root of the divisor into \(t\). It is weaker than the large absolute approximation windows above for medium owners, but does not require any restriction on their height or an abc dependency.
