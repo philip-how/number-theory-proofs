@@ -17,7 +17,7 @@ All but \(o(X/\log X)\) primes \(p\in[X,2X]\) have the following simultaneous pr
 \]
 are at most \(O_{\mathcal P}(z\exp(-2z^{1/3}))|I|\). In particular the excluded fraction tends to one uniformly, with window radius \(H=(\log X)^{1-o(1)}\). The same conclusion holds for prime-square divisibility simply by containment.
 
-Sections 4–5 give wider windows by counting individual collisions; §6 proves a nearly uniform color histogram for arbitrary subpolynomial radii on a density-one set of all primes, rather than on a prescribed split class. The density-one assertion differs from the [exact-radix construction](factorial-exact-radix-residue-corridors.md), which has a sharper pointwise discrepancy on specially selected primes and also treats a much larger individual moving denominator. Here no particular character phase is prescribed.
+Sections 4–5 give wider windows by counting individual collisions; §6 proves a nearly uniform color histogram for arbitrary subpolynomial radii on a density-one set of all primes, rather than on a prescribed split class. Section 7 uses quantitative coverage by split orders to exclude all prime owners in the stated superlogarithmic corridors on a density-one set of physical factorial rows. The density-one assertion differs from the [exact-radix construction](factorial-exact-radix-residue-corridors.md), which has a sharper pointwise discrepancy on specially selected primes and also treats a much larger individual moving denominator. Here no particular character phase is prescribed.
 
 ## 1. Finite menus of local ratio vectors
 
@@ -156,3 +156,43 @@ In a complete or partial block, if \(m\) is the number of nonzero rows and \(N_a
 where the second term allows the boundary blocks. If the interval crosses the center, sum the two half-window energies before applying Cauchy–Schwarz; this only changes the absolute constants. This gives the stronger histogram for every admissible \(I\). The statistic is unchanged under replacing an order-\(\ell\) character by another.
 
 The mean number of available orders for a prime is now \(\tfrac12\log\log T+O(1)\), and again the variance is of the same order by Siegel–Walfisz for pairs of orders. Hence almost every prime has an available good order. As before, this all-prime quantifier is limited to a subpolynomial radius around the listed rational centers. It does not establish eventual behavior at a fixed translate.
+
+## 7. Transfer to physical factorial rows without a split-prime condition
+
+There is also a statement about the indices rather than the primes. Fix \(\theta,\delta>0\) with \(\theta+2\delta<1/2\), and a fixed finite family \(\mathcal P\) of nonzero integer polynomials, including any desired fixed nonzero constant shifts. For a **density-one set of indices** \(n\) there is no prime \(p>n\) dividing \(n!\pm P(n)\) for any \(P\in\mathcal P\) for which
+\[
+  \bigl|n-\lfloor ap/e\rfloor\bigr|
+      \le (\log n)(\log\log n)^\theta
+ \quad\text{for some reduced }0<a/e<1,quad
+ e\le(\log\log n)^\delta.
+ \tag{3}
+\]
+The same is true within that distance of \(p-1\). This excludes actual unpaired first-power contacts, and therefore actual square owners, in the simultaneous corridors. Unlike the [wider individual split-anchor bounds](factorial-rational-anchor-corridors.md), (3) imposes no splitting condition on the prime being excluded. It does not address primes whose rational offsets lie outside the listed bands.
+
+Work on \(X\le n\le2X\), with \(L=\log X\), \(z=\log L\), radius \(R=\lceil2Lz^\theta\rceil\) and denominator cutoff \(E=\lceil2z^\delta\rceil\). Use the proof of §6 with
+\[
+ T=\left\lfloor\exp(\sqrt z/\log z)\right\rfloor,qquad
+ z^5\le\ell\le T^{1/10}.
+\]
+All bounds in that section are uniform over prime dyads with size between \(X/2\) and \(O(EX)\). The separator estimate still saves arbitrary powers of \(T\), since \(\log R\asymp z\) and \(z/(\log T)^2\to\infty\). The log conductor is \(O_{\mathcal P}(\ell T\log(2ER))\), so the pairwise Chebotarev errors remain smaller than any fixed power of \(T^{-1}\). The centered energy argument and its Markov threshold \(RT^{1/3}\) give a failure fraction among split primes at most \(O_{\mathcal P}(E^2 T^{-1/3})\) for a fixed order. On each bad-free prime with an available order, every full corridor has at most \(O_{\mathcal P}(R/z^5)\) hits for the fixed polynomial family. Summing the bad split-prime fractions over orders costs \(O_{\mathcal P}(E^2 T^{-1/3}\log z)\) of the primes.
+
+We need a quantitative upper bound for the primes with no order, rather than just their vanishing density. Sieve the properties \(p\equiv1\bmod\ell\) for primes \(z^5\le\ell\le T^{1/10}\) by even upper Bonferroni to order \(K\asymp100\log z\). The possible progression moduli have logarithms \(O(K\log T)=O(\sqrt z)\). These moduli, and the number of terms, are \(\exp(O(\sqrt z))=L^{o(1)}\). Siegel–Walfisz therefore gives the independent main terms with local bad fraction \(1/(\ell-1)\), with summed normalized error smaller than any fixed negative power of \(z\). The Bonferroni tail is \(O(z^{-100})\) with a sufficiently large absolute constant in \(K\), since the sum of these fractions is \(O(\log z)\). Prime Mertens gives the bound for primes with no order, relative to the prime count in a dyad:
+\[
+          O\left(\frac{\log(z^5)}{\log(T^{1/10})}\right)
+                         =O\left(z^{-1/2}(\log z)^2\right).
+ \tag{4}
+\]
+
+Finally fix \((a,e)\). Primes able to realize (3) at a row in \([X,2X]\) lie in a bounded number of dyads at scale \(X e/a\). They number \(O(Xe/(aL))\). For the fraction in (4) and the negligible bad split fraction, bound the number of contacts per prime by \(O(R)\); for the other primes use \(O_{\mathcal P}(R/z^5)\). Summing over \((a,e)\), use
+\[
+          \sum_{e\le E}\sum_{1\le a<e}\frac ea
+                              =O(E^2\log(2E)).
+\]
+The endpoint corridor costs at most the same bound with \(e/a=1\). The number of prime-row incidences, and hence of affected rows, is at most
+\[
+ O_{\mathcal P}\left(
+ X\frac RL E^2\log(2E)
+         \left[z^{-1/2}(\log z)^2+z^{-5}\right]
+                  \right)=o(X).
+\]
+Summing the dyadic row bounds proves the stated natural-density result.
