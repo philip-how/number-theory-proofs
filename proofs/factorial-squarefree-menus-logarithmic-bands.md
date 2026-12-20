@@ -66,3 +66,26 @@ For (2) take \(u=\log X/b\to\infty\), \(Z=u^2\), and \(W=\lfloor u^{6/5}\rfloor\
 Such \(w\) exists exactly under the displayed strict bound on \(\beta\). The three leading terms of (3) tend to zero. Summing the dyadic exceptional counts proves density one.
 
 For the constant-scale version take \(W=\lfloor w_0 Z^{2/3}\rfloor\) with \(w_0\) sufficiently small depending on \(\delta\), \(Z\) sufficiently large, and \(b=\eta_\delta Z^{-1/3}\log X\). The third term of (3) is as small as desired by the choice of \(w_0\), then the first is made small by \(\eta_\delta\). The second and fourth tend to zero for fixed \(Z\), giving the claimed lower density after summation over dyads.
+
+## Arbitrary families of interior slopes on the same rows
+
+There is a simultaneous form, with no rationality or Diophantine hypothesis on the slopes. On each dyad \(X/2\le n\le X\) one may choose \(r_X\) real slopes \(\lambda_j\ge1\), possibly depending on the dyad. Test all the bands
+\[
+                   |p-\lambda_j n|\le b_X\sqrt n .
+\]
+Include the slope 1 if the initial band up to \(n+b_X\sqrt n\) is wanted. Let \(Z\ge1\), \(B=\lfloor\sqrt X/Z\rfloor\), \(k\asymp B\) be as above, and take \(W\) growing at most polylogarithmically. If \(B\) tends to infinity at least as a small fixed power of \(X\), then the upper bound for the proportion of rows where **every** menu shift has a square owner in at least one band is
+\[
+ O\!\left(
+        \frac{r_X b_X Z}{W\log X}
+       +\frac{\sum_j \lambda_j}{k\log X}
+       +\frac{W^4\log(2W)}{Z^2\log X}
+       +\frac{W^3}{Z^2}\right)+o(1).
+ \tag{4}
+\]
+In particular suppose \(1\le b_X\), \(r_Xb_X=o(\log X)\), and the slopes are bounded by a fixed power of \(\log X\). Taking \(u=\log X/(r_Xb_X)\), \(Z=u^2\) and \(W=\lfloor u^{6/5}\rfloor\) gives density-one clearance of all the bands on the **same chosen** positive squarefree shift of size \(O(\sqrt X/u^2)\). For example, one can use the first \(\lfloor(\log X)^a\rfloor\) integer slopes with widths \(\sqrt n(\log X)^b\) for any fixed \(a,b\ge0\) with \(a+b<1\). These clearances are still bands, not a clearance of the intervening primes.
+
+**Arithmetic for the interior triples.** The near-endpoint size argument for a quadratic common factor \(L\) no longer applies when \(p/n\) varies. Instead discard the sparse set of physical triples with \(p^2\mid L(n)\). As in the [adaptive-band quadratic analysis](factorial-adaptive-moving-shift-menus.md#square-depth-removing-the-rank-loss-even-at-resonant-gaps), a nonconstant common factor requires both gaps \(\le K_0=O(1+\log B/\log\log(3B))\). For fixed gaps and first ratio, each root of the first transfer polynomial determines the second ratio, giving \(O(B^2 K_0^3)\) exceptional gap-and-ratio patterns. Linears cannot be owned to square depth at physical rows. For an imaginary quadratic \(L(n)=d n^2+A n+C=\nu p^2\), \(p>n\asymp X\) implies \(1\le\nu\ll d\); also \(d\le\sqrt B\) and \(0<|\Delta|\ll B^2\).
+
+For each fixed \(\nu\), use the norm equation \((2dn+A)^2-4d\nu p^2=\Delta\). If \(4d\nu\) is a square, the difference-of-squares factorization gives \(O(\tau(|\Delta|))\) pairs. Otherwise in the real quadratic field, there are \(O(\tau(|\Delta|))\) integral ideals of norm \(|\Delta|\). Each has \(O(1)\) generators of the form \(2dn+A+p\sqrt{4d\nu}\) on the dyad: the positive real embedding is \(\asymp dX\), and real values of successive positive units are separated by at least the golden ratio. Thus each pattern gives \(O_\varepsilon(d B^\varepsilon)\) square exceptions. In total these remove \(O_\varepsilon(B^{5/2+\varepsilon} K_0^3)=o(kX)\) incidences of triples, independent of the slope choices and of \(r_X\). All other triples use the nonzero complementary resultant as before, with at least a one-unit valuation charge per distinct physical start.
+
+**Separate boxes, shared arithmetic charge.** For a failed row choose one owner, in one band, per menu shift. For each pair (prime, band) box its list separately. For slope \(\lambda_j\), the eligible row interval at a fixed prime has length \(O(b_X\sqrt X/\lambda_j+1)\); the primes to consider are \(O(\lambda_j X/\log X)\). Summing the available-prime terms in the padded box inequality yields the first two terms of (4) after division by \(kX\). There is no multiplier \(r_X\) in the arithmetic terms: for any fixed gap-and-ratio pattern a physical starting residue at \(p\) is charged at most once, since each chosen witness at its physical row was assigned to just one band and a prime cannot own two shifts of the menu at that row. The exceptional triples are pooled in the same way. Dividing the resulting incidence bound by \(k\) proves (4). All primes at most the row are again harmless for the selected squarefree shift.
