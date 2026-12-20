@@ -38,4 +38,11 @@ by evaluating the second monic polynomial at the roots of the first, which all h
 \]
 If the two evaluation residues are distinct, the constant is \(\sqrt{16d}\), in particular \(\sqrt{32}\) for squares. The latter bound also holds for a **single** equal-even-gap triple for any fixed \(c\). Its own reflection could collide only at \(x=(p-1-2a)/2\). Then \(p\) divides the nonzero integer \((2a-1)!!-2^a\) (the first term is odd and the second even), whose log size is \(O(a\log(2a))\). This is impossible on the scale under consideration. The two distinct residues then force \(p^{2d}\mid R\).
 
+
+There is a separate larger exclusion on the exact midpoint itself. A single equal-even-gap square triple cannot have its middle row at \((p-1)/2\) if \(a\le(1/2-\varepsilon)\log p\), for fixed \(\varepsilon>0\) and sufficiently large \(p\). Indeed its two reflected evaluation nodes differ by \(p\), giving \(P_a'(x)\equiv0\pmod p\). At \(x\equiv-a-\tfrac12\) and \(P_a(x)\equiv1\), logarithmic differentiation gives
+\[
+          -2\sum_{j=1}^a\frac1{2j-1}\equiv0\pmod p.
+\]
+The positive rational sum has denominator dividing \(L=\operatorname{lcm}(1,3,\ldots,2a-1)\); its numerator with denominator \(L\) is positive and \(O(L\log(2a))\). The prime number theorem gives \(\log L\le\psi(2a)=(2+o(1))a\), so the numerator is strictly between 0 and \(p\) throughout the stated range. Also \(p\nmid L\). Thus the required derivative congruence is impossible. This uses the derivative condition at the exact midpoint, rather than only the smaller product-size test used for the span bound.
+
 For distinct gaps \(a,b\), summing (1) over primes above \(P\) bounds the pooled triple count by \(\log|R|/((d-\tfrac12)\log P)\), versus \(2\log|R|/(d\log P)\) from charging to two ordered resultants. When collisions are excluded, the bound is \(\log|R|/(d\log P)\). Thus pooling improves this even-gap part of the counting budget by at least a factor \(d/(2d-1)\), or a factor \(1/2\) in the collision-free case. It leaves odd-gap triples and single square owners unrestricted.
