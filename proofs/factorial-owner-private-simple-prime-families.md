@@ -1,6 +1,6 @@
 # Private valuation-one primes in auxiliary families of actual factorial square owners
 
-*AI-assisted proof note. The main result uses the direct cyclic simple-prime estimate, not the full abc theorem. It describes consequences of an actual square owner; it does not exclude that owner.*
+*AI-assisted proof note. The main result uses the direct cyclic simple-prime estimate, not the full abc theorem. The exterior-offset extension below permits arbitrarily large polynomial-size banks even at owners just above (n). It describes consequences of an actual square owner; it does not exclude that owner.*
 
 Fix \(c\ne0\), put \(F=n!\), \(L=\log F\), \(s=\operatorname{sgn}(c)\), and suppose \(p>n\) is prime with \(p^2\mid F+c\). As in the [universal cofactor construction](factorial-universal-cofactor-families.md), put \(Q=(F+c)/(|c|p^2)\), and for integers \(a\le p/2\) with \(|c|a\mid F\) set
 \[
@@ -73,3 +73,28 @@ One can also take \(P_0=\kappa L\) for fixed \(0<\kappa<\alpha/8\) and still ret
                    =(4\kappa+o(1))pL,
 \]
 while each label with no such private prime must account for at least \((\alpha-o(1))L\) of loss. This strengthens the [checked-abc near-linear bank example](factorial-owner-cofactor-independence-checked-abc.md#entire-cofactor-banks-across-all-near-linear-owners) using only the direct cyclic input. It remains an implication conditional on which actual square owners exist.
+
+## Exterior offsets: the number of labels need not be bounded by the owner
+
+Use \(d_a=p+a\), \(k_a=2p+a\), and retain \(Q\), \(M_a=(d_a^2Q-s)/a\), and \(Y_a=d_a^2F/(|c|a)\). The identity now reads \(p^2M_a=Y_a+s k_a\). For all smooth admissible offsets the transfer for (1) applies to \(u=sY_a/k_a\) and \(v=1+u=s p^2M_a/k_a\). In fact
+\[
+ \frac{d_a^2}{a k_a}=1+\frac{p^2}{a(2p+a)}\ge 1,
+\]
+and its logarithm is \(O(\log p)\) for \(a\ge1\); the numerator radical and exceptional-prime and denominator losses in the transfer are bounded by \(O_c(n+\log(p+T))\) for \(a\le T\). Thus (1) holds with that new error.
+
+Let \(y=n/(\log n)^3\), take all \(y\)-smooth positive \(a\le T\), and put \(S=\Psi(T,y)\). Suppose that \(\log T=O((\log n)^2/\log\log n)\) and
+\[
+                    T\log(p+T)=o(SL).
+ \tag{4}
+\]
+All offsets are admissible by the factorial valuation argument above, and \(p\nmid a\) since \(y<n<p\). At \(\ell\le n\), the implication \(\ell\mid M_a\Rightarrow \ell\mid |c|a k_a\) still holds. At \(\ell>n\), there are at most two residue classes of \(a\) for each \(\ell\), by the same quadratic congruence. Primes above \(T\) shared by distinct labels divide \(2p+a+b\); there are at most \(2T\) such sums, and each prime above \(T\) occurs in at most two labels. The summed shared high-prime weight is therefore \(O(T\log(p+T))\). For instance take \(Z=\sqrt{T\log(p+T)\,SL}\). Then \(Z/T\to\infty\), \(\log Z=O(\log(p+T))\) since \(p>n\), and the summed low and shared weight is \(O_c(S\log(p+T)+T\log(p+T)+Z)=o(SL)\). By Markov's inequality, all but \(o(S)\) labels retain \((\alpha-o(1))L\) of private valuation-one prime log weight above \(Z\).
+
+This gives the following sizes, now independent of \(p\) as a cap on \(T\).
+
+- For every fixed \(J>1\), if \(\log p=o(L)\), take \(T=\lfloor n^J\rfloor\); then \(S=(\rho(J)+o(1))T\). In particular, even an owner just above \(n\) forces arbitrarily high polynomial-size families of auxiliary cofactors with distinct private valuation-one primes.
+- If \(\log p=O((\log n)^A)\) for fixed \(A\), one may take \(T\) up to the quasipolynomial upper endpoint in (2), now with \(T\) replacing \(p\) in that endpoint. The Dickman lower bound above gives \((S/T)L\gg(\log n)^B\) for every fixed \(B\), which verifies (4).
+- With the separate [checked abc owner bound](factorial-owner-cofactor-independence-checked-abc.md), \(\log p=O_c(L/\log_3 n)\), one gets a uniform superpolynomial choice for *every* actual owner. Here \(\log_j\) means the \(j\)-fold iterated logarithm. Set \(w=(1-\varepsilon)\log_4 n/\log_5 n\) for fixed \(0<\varepsilon<1\), and \(T=\lfloor n^w\rfloor\). The same uniform smooth-number estimate applies, and the Dickman asymptotic yields \(S/T=(\log_3 n)^{-1+\varepsilon+o(1)}\), enough for (4). Only this uniform owner-size corollary invokes the separate abc input.
+
+For a single family across owners \(n<p\le P_0=o(L)\), fix \(J>1\) and \(T=\lfloor n^J\rfloor\) at every owner. The determinant argument above has both nonzero factors, because \(p\nmid a\) makes \(d_a/p\) reduced. The factors now have absolute values below \(2P_0(P_0+T)\). At each owner the summed low weight through this cutoff is \(O_c(T\log n+P_0(P_0+T))=o(SL)\). Therefore all but \(o(T)\) labels per owner retain \((\alpha-o(1))L\) of valuation-one log weight private across *all* those owner families. For \(P_0=\kappa L\) and \(0<\kappa<\alpha\rho(J)/4\), the prime number theorem bounds the lost mass at each owner by \((4\kappa+o(1))TL\), so the surviving fraction with a globally private valuation-one prime is at least \(1-4\kappa/(\alpha\rho(J))-o(1)\).
+
+The exterior construction gives more distinct auxiliary cofactors from each owner. It does not rule out any owner or prove fixed-shift squarefree infinitude.
