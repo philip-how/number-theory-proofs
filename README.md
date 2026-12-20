@@ -20,6 +20,8 @@ Proofs, LaTeX sources, and Lean formalizations collected in December 2026. The g
 
 - **Endpoint and interior prime bands cleared on the same factorial rows.** The sharper endpoint exclusion can be combined with a deterministic midpoint band and typical proportional interior bands. [Proof](proofs/factorial-endpoint-and-metric-corridors.md)
 
+- **Exact repeated-prime laws for polynomial values and nearby factorial cofactors.** The full joint distribution of high valuations has a quantitative local error; near a genuine factorial square owner, cofactor and moving-shift repeated factors agree with high probability. This does not control the unperturbed value. [Proof](proofs/polynomial-radical-quotient-laws.md)
+
 - **Power-free polynomial values in short intervals.** The local count has error `O(H^(1/e+ε))` in any fixed positive-power interval of length H. The factorial application lets every fixed positive exponent of N! serve as the shift-search scale for squarefree prefixes; the shift still varies with N. [Proof](proofs/polynomial-radical-tail-and-powerfree-counts.md)
 
 - **Polynomial spacing for fixed-lag shared factorial squares.** There are `O(X^ε)` qualifying start rows for every fixed `ε>0`; for one shift, even pairs using the same prime must be polynomially separated. This does not count isolated squares. [Proof](proofs/factorial-polynomial-spacing-shared-square-primes.md)
