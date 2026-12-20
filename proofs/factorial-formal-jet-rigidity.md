@@ -6,30 +6,35 @@ For an odd prime \(p\), define
 \[
  J_n(T)=\prod_{i=1}^n(T+i)\pmod{T^k},\qquad 1\le n<p,\quad 2\le k<p .
 \]
-If \(I\subset[1,p-1]\) is an interval of \(N\) rows and \(m=|\{J_n:n\in I\}|\), then
+If \(I\subset[1,p-1]\) is an interval of \(N\) rows, let \(m\) be its number of different jets, with or without identifying signs. With \(h_2\) the binary entropy, for \(N\ge2\),
 \[
- m\ \ge\ \frac{NA}{N+A},\qquad
- A=(N^k/k!)^{1/(k+1)} .
+ m \ \ge\ N^{k/(k+1)}
+ \exp\!\left(-\frac{k h_2(1/N)+\log 2}{k+1}\right),
 \]
-For \(k=2\), the sharper incidence estimate \(N-1\le3m^{4/3}+2m\) holds. These general bounds already give \(\gg N/\log N\) values for \(k\) near \(\log N\).
+where the \(\log2\) can be omitted when signs are not identified. Thus \(k\sim\log N\) already gives at least \((e^{-1}+o(1))N\) distinct classes and \(k\gg\log N\) gives \((1-o(1))N\). A variable-length argument below improves the deficit to \(O_\theta(1)\) when \(k\ge\theta N\) for any fixed \(\theta>0\). For \(k=2\), the independent incidence bound \(N-1\le3m^{4/3}+2m\) holds for unsigned classes.
 
 At large jet depth the structure is much more rigid:
 
-- If \(6k>p+8\), any signed collision \(J_m=\pm J_n\) between distinct rows has \(m=p-1-n\). Every such fiber has size at most two; on an interval of \(N\) rows there are \(N-O(N^{2/3})\) distinct jets even after identifying both signs.
+- If \(6k>p+8\), any signed collision \(J_m=\pm J_n\) between distinct rows has \(m=p-1-n\). Every such fiber has size at most two, and its factorial coordinate satisfies \(a^2=\pm1\). Independently of the entropy bound, this limits such collisions to \(O(N^{2/3})\) rows of an \(N\)-row interval.
 - In any signed collision the circular gap \(\min(|m-n|,p-|m-n|)\) is at least \(2k-2\). In particular all jets on \(1\le n<p\) are distinct up to sign for \(k\ge\lfloor(p-1)/4\rfloor+2\).
 
-## Lower bounds via edges
+## Edge walks and entropy
 
-By Newton's identities a jet is equivalent to \((a,b_1,\ldots,b_{k-1})\), where \(a=n!\bmod p\) and \(b_s=\sum_{i=1}^n i^{-s}\bmod p\). Use as vertices the different tuples, and as directed edges the \(N-1\) consecutive changes. An edge at step \(j\) multiplies the first coordinate by \(j\) and adds \(j^{-s}\) to the remaining coordinates. Its label \(j\) identifies the edge. Given the endpoints of a length-\(k\) walk, they identify the product of its labels and the first \(k-1\) power sums of their inverses. They therefore determine the unordered multiset of all \(k\) labels, and at most \(k!\) walks.
+By Newton's identities a jet is equivalent to \((a,b_1,\ldots,b_{k-1})\), where \(a=n!\bmod p\) and \(b_s=\sum_{i=1}^n i^{-s}\bmod p\). Use the different tuples as vertices and the \(N-1\) consecutive changes as directed edges. The edge at step \(j\) multiplies the first coordinate by \(j\) and adds \(j^{-s}\) to the remaining coordinates; its label \(j\) identifies the edge. We may take the first coordinate up to sign throughout.
 
-Delete a simple directed path from the initial to the terminal vertex, obtained by loop-erasing the original trail; if these vertices coincide there is nothing to delete. The remaining directed multigraph is balanced and has \(M\ge N-m\) edges. If \(M=0\) the desired bound is immediate. Otherwise take the stationary random walk whose initial vertex has probability \(d(v)/M\) and each outgoing edge is chosen uniformly. For \(k\) steps the entropy of the edge sequence is
+No nonempty true closed walk has length less than \(k\): the reciprocal power sums through its length would all vanish, forcing the elementary product of nonzero reciprocals to be zero. Thus a true walk of length at most \(k\) is a simple path or a simple cycle. From its endpoints and its length the reciprocal power sums through order \(k-1\), together with the product if needed, determine the unordered multiset of labels. From a specified start those edges reconstruct a simple path or cycle uniquely. For a true walk of length at most \(k-1\), even the length is unnecessary: pad the reciprocal multiset with zeros up to size \(k-1\), recover it by Newton's identities, and discard zeros. For length \(k\) exactly, the product is known up to sign in the signed graph, allowing at most two true walks.
+
+Add a distinguished closing edge to balance the directed multigraph. Let \(\pi(v)=d(v)/N\), proportional to the out-degree, and \(\delta=\log N-H(\pi)\ge0\). Start a walk in stationarity and choose outgoing edges uniformly. At each position the closing edge has probability \(1/N\). For a fixed length \(k\) the entropy is \(H(\pi)+k\delta\). Specify the two endpoints and the binary mask of closing-edge positions. If the mask contains a closing edge, each true segment is shorter than \(k\) and uniquely determined. Otherwise the one entire segment is determined, with at most one extra bit in the signed case. Thus \((k+1)\delta\le\log N+k h_2(1/N)\) with the extra \(\log2\) only for signed classes, proving the first bound.
+
+For the variable-length refinement, take \(2\le k\le N\), choose the length uniformly in \(0,\ldots,k-1\), and set \(\ell=(k-1)/2\). The entropy, including the initial vertex even at length zero, is \(\log k+H(\pi)+\ell\delta\). Endpoints and the number \(R\) of closing edges determine the entire walk: the successive true segments have prescribed endpoints and length \(<k\), and the just-proved reconstruction works without specifying their lengths. Since \(\mathbb E R=\ell/N\), its entropy is at most \(g(\ell/N)\), where \(g(x)=(1+x)\log(1+x)-x\log x\); compare with the geometric distribution of that mean by nonnegativity of relative entropy. Therefore
 \[
- \log M+(k-1)\sum_v(d(v)/M)\log d(v)
- \ \ge\ \log M+(k-1)\log(M/m).
+ \delta\le\frac{\log(N/k)+g(\ell/N)}{\ell+1}.
 \]
-The inequality follows from the entropy of a distribution on at most \(m\) vertices. The support therefore contains at least \(M^k/m^{k-1}\) walks. Comparing with \(k!m^2\) yields \(m\ge A(1-m/N)^{k/(k+1)}\ge A(1-m/N)\) and the claimed estimate.
+Also \(N-m\le N\delta/(2\log2)\) because \(d\log d\ge(2\log2)(d-1)\) for positive integer \(d\). This gives the stated bounded deficit. If \(k>N\), jets are all distinct by degree, since an interval gap is \(<k\).
 
-For \(k=2\) use the points \((1/a',b')\) and the lines \(y=ax+b\) from the same state set. A true edge produces the incidence \(b'=b+a/a'\), and distinct true edges produce distinct incidences since the pair determines \(j=a'/a\). Apply [Lewko, Theorem 1(3)](https://arxiv.org/html/2609.27023v3#Thmtheorem1), in the range \(m^2\le p^2\), to get the displayed bound.
+Over the full rows \(n=0,\ldots,p-1\) with unsigned coordinates, the method sharpens further. Here \(N=p\), the closing edge adds no harmonic coordinates and multiplies the factorial coordinate by \(-1\) by Wilson's theorem. A walk of length at most \(k-1\) cannot cross this edge twice: the intervening true segment would connect the first row to the last with zero harmonic differences, so Newton's identities force an empty segment, but the endpoint factorial coordinates differ. The pair of endpoints recovers the genuine multiset from the harmonic power sums and determines whether the closing edge occurs from the sign of the factorial-coordinate ratio divided by the true product. Thus the endpoints alone reconstruct the walk, even if its length is unspecified. Applying the entropy argument to any length distribution on \(0,\ldots,k-1\), and choosing the distribution proportional to \(\exp(j\delta)\), gives \(\sum_{j=1}^k\exp(j\delta)\le p\).
+
+For \(k=2\), use the points \((1/a',b')\) and lines \(y=ax+b\) from the unsigned state set. A true edge gives \(b'=b+a/a'\); distinct edges give distinct incidences since the pair determines \(j=a'/a\). Apply [Lewko, Theorem 1(3)](https://arxiv.org/html/2609.27023v3), in the range \(m^2\le p^2\), to get \(N-1\le3m^{4/3}+2m\).
 
 ## Off-center rigidity at precision greater than \((p+8)/6\)
 
