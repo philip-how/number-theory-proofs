@@ -85,3 +85,23 @@ The complement capacity is \(y_0=\sqrt{km}\). Integrate the deficit by integrati
 The remaining Wilson-budget conversion is unchanged: choose an endpoint \(Y\in[\gamma X,X]\) with the saved charge and divide by \(m\log Y\) (each failed row uses \(m\) witnesses). This gives the asserted order \(X^{3/4}\log X\). Zero buckets are far from the exposed top aperture, so their upper-smoothed budget is handled exactly by the corrected baseline.
 
 Unlike the integer-box and fourth-contact arguments, this proof gets its lower triple count from the total spans of all fixed index separations, and spends the arithmetic budget using a different kernel and logarithmic endpoint envelope.
+
+## Growing depths and the spacing crossover
+
+There is a version with a common tested depth \(e_X\ge1\) depending on the counting endpoint \(X\). Assume \(e_X=O(X^\alpha)\) for fixed \(0\le\alpha<1\), put \(L_Y=(e_XY)^{1/4}\), and test \(p^{e_X}\) on every row counted through \(X\). In units of the extra \((e_Xn)^{1/4}\log n\) above the same baseline (with zero buckets corrected at the tested depth), the permitted coefficient becomes
+\[
+       \kappa_*=\frac49\,m^{5/4}
+                  \left(\frac{96 S_4}{(1+\alpha)R_{\rm eff}}\right)^{1/4}.
+ \tag{6}
+\]
+The number of clean rows for any strict smaller coefficient is now \(\gg e_X^{1/4}X^{3/4}\log X\). For \(\log e_X=o(\log X)\) use \(\alpha=0\) in this formula.
+
+Indeed the maximal resultant log height in the aperture now has \((1+\alpha)/4\) in place of \(1/4\). Dividing by \(e_X\) to charge each physical start is offset by the factor \(e_X\) in \(L_Y^4\). Hence (2) uses coefficient \((1+\alpha) R_{\rm eff}q/4\) in place of \(R_{\rm eff}q/(4e)\). The span argument is unchanged and \(L_Y\log Y=o(\sqrt Y)\), which suffices for the same exposure and budget conversion. The resulting inverse-profile coefficient is \(Aq^{-5/4}\), with \(A=(96S_4/((1+\alpha)R_{\rm eff}))^{1/4}\).
+
+For example, suppose \(d_X=e_X/(e_XX)^{1/4}\to d\) with \(0<d<\infty\), so \(\alpha=1/3\) can be used. Consecutive incidences of the same prime have gap at least \(e_X\) in the full-parity bucket coordinate: at a smaller gap \(h\), the cleared transfer marker is a nonzero integer with absolute value \(O_{\mathcal C}(p^h)<p^{e_X}\), impossible. Thus in a \(B_Y\)-block the occupancy per prime is at most \(1+B_Y/e_X\); since \(L_Y\le L_X\), the normalized mean density also satisfies \(y\le qt/d+o(1)\). One may therefore replace (6) by the stronger sufficient coefficient
+\[
+ \frac{1}{y_0}\int_0^{y_0}
+       \max\!\left\{Aq^{-5/4}y^{5/4},\,\frac{d}{q}y\right\}\,dy,
+          \qquad y_0=\sqrt{km},\quad q=\sqrt{k/m}.
+\]
+This combines the two inverse-profile bounds in the same mean endpoint argument. It uses the upper-end width for the spacing term and does not claim that the resulting transition constant is optimal.
