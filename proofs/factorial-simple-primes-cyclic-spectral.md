@@ -79,3 +79,18 @@ For \(22000\le n\le 10^8\), [Rosser–Schoenfeld, Theorem 18](https://denisevell
  (0.470-\tfrac13)n(\log n-1)-1.209n-0.78\sqrt n-50>0 .
 \]
 For \(n>10^8\), use the upper bound \(\vartheta(n)<1.01624n\) from their Theorem 9 and omit the positive \(\vartheta(n/2)\) term. Again (2) is positive. Thus each of these two factorial shifts has at least one simple prime above the cutoff, regardless of whether it also has square divisors.
+
+## Exact finite certificate down to 16,302
+
+The same two-index argument gives a simple prime in **each** of \(n!-1\) and \(n!+1\) for every \(n\ge16{,}302\). We need only improve (2) on \(16{,}302\le n\le22{,}000\); the preceding proof covers the entire tail.
+
+Set \(q=13/4\), and now write \(B=(A_0\sqrt q-2)/(q-1)\). Both individual flag coefficients are positive, so the local proof and the two Chebyshev weights in (2) are unchanged with this new \(B\). The explicit losses relative to the ordinary accounting are at most \(B\log2+\tfrac32 B\log3\) before doubling: the parameters are \((k-4)/2\) at 2 and \((k-5)/2\) at 3 instead of \((k-2)/2\).
+
+With all caps zero one can take \(A=\log2+\tfrac16\log(2N)\), since this already exceeds 9 in the stated finite range. The [pinned multi-point global statement](https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/lean/OAI/NumberTheory/Beal/Cyclic/Global.lean) has overhead \(\tfrac12\log3+\max(0,\log(6)+\mathrm{budget}(q))\) for the four-element hexagonal set, with \(\mathrm{budget}(q)=2(1+q/(q-1))\log q-2\log(q-1)-4.83\). Here \(\mathrm{budget}(13/4)<-0.6\), using \(\log(13/4)<1.179\) and \(\log(9/4)>0.810\). After doubling the total constant beyond \(\tfrac13\log N\) is bounded by
+\[
+ (\tfrac73+2B)\log2+(1+3B)\log3
+   +2\max(0,\log6+\mathrm{budget}(13/4))<8 .
+\]
+Thus (2) holds in the finite range with this \(B\) and with 8 in place of 50.
+
+The [integer verifier](../checks/factorial-unit-shift-spectral-cutoff.py) certifies \(0.4713460<B<0.4713461\) by interval bracketing of square and eighth roots, and evaluates conservative bounds for every row. For logarithms it uses binary normalization and the first 20 terms of \(2\sum_{j\ge0}z^{2j+1}/(2j+1)\), where \(0\le z\le1/3\); the discarded tail is less than one unit at scale \(10^{16}\). It checks all 5,699 rows without floating-point arithmetic. The minimum certified lower bound is greater than 1 and occurs at \(16{,}302\). A separate [preprint by Dave Goel](https://hexagonmath.org/2612.02373v1) gives an earlier finite cutoff with another spectral construction. This tighter cutoff on powerful unit shifts is not a cutoff on square divisors and leaves the squarefree question open.
