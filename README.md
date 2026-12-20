@@ -4,6 +4,14 @@ Proofs, LaTeX sources, and Lean formalizations collected in December 2026. The g
 
 ## Selected results
 
+- **Pointwise bounds for growing factorial endpoint packets.** Every row has a quantitative cap on prime divisors close to the Wilson endpoint, also for row-dependent polynomial-size shifts. The bound includes square divisors but does not exclude a singleton. [Proof](proofs/factorial-growing-endpoint-packets.md)
+
+- **Rigidity of formal factorial jets over prime fields.** A polylogarithmic number of coefficients separates almost all rows; at higher precision every possible collision is reflected, and a separate threshold gives injectivity. These are formal coefficients, not prime-power residues. [Proof](proofs/factorial-formal-jet-rigidity.md)
+
+- **Signed factorial collisions modulo prime squares.** An exact census covers 6.46 billion residues through prime 400,000. The only short double-mirror exception on almost every prime is an explicit opposite-sign gap-four pair, which cannot lift on both sides to depth three. [Proof and census](proofs/factorial-signed-residue-census.md) · [Checker](checks/factorial_signed_residue_census.cpp)
+
+- **What first residues do and do not determine.** Close nonfactorial comparisons have freely adjustable medium-prime second digits, while preserving smoothness and enough first residues can force the exact factorial base. [Proof](proofs/factorial-multi-prime-smoothness-rigidity.md)
+
 - **Shared prime powers at fixed factorial gaps.** For fixed shifts, almost every row has no shared prime power at any specified gap up to depth plus two, with the stated opposite-sign exception at gap four. Noncentral rational critical levels occur at a power-saving sparse set of gap parameters. [Proof](proofs/factorial-fixed-gap-shared-prime-powers.md)
 
 - **Rational screens for actual factorial cofactors.** Exact and nearby small-class centers have few matches to genuine square owners. Certain shared power-class profiles are sparse even when the common class is unrestricted. [Proof](proofs/factorial-rational-cofactor-class-centers.md)
