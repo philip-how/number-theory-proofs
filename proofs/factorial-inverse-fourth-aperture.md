@@ -1,0 +1,87 @@
+# Inverse-fourth-power smoothing for factorial prime-power apertures
+
+*AI-assisted proof note. The method widens a local band excluded to prime powers. It does not prove that a fixed shifted factorial is squarefree infinitely often.*
+
+Fix a finite set \(\mathcal C\) of \(k\) distinct nonzero integer shifts, an integer \(1\le m\le k\), and a fixed depth \(e\ge1\). Call a row clean if at least \(k-m+1\) shifts have no prime \(p\) in the tested band for which \(p^e\mid n!+c\). Use the [ratio-menu conventions and Wilson baseline](factorial-ratio-menu-endpoint-windows.md): put \(F(S)=\tfrac14S^2(\log S-\tfrac32)\), and let \(G_{k,m}(n)\) be the large root of \(2kF(G_{k,m}(n))=mn(\log n-1)\). If there are zero Wilson markers, subtract the earlier upper-smoothed total zero-bucket budget on the right, and use that corrected baseline instead. Write
+\[
+ \mathcal R=\{(x/y,y/z):x,y,z\in\mathcal C\},\qquad
+ R_{\rm eff}=|\mathcal R|-\frac18\sum_{\epsilon,\eta=\pm1}
+       |\{(u,v)\in\mathcal R:(\eta v,\epsilon u)\in\mathcal R\}|.
+\]
+Set \(S_4=\sum_{\ell\ge2}(\ell-1)/\ell^4=\zeta(3)-\zeta(4)\).
+
+For every fixed \(0\le K<K_*\), where
+\[
+                 K_*=\frac49\,m^{5/4}
+                      \left(\frac{96e S_4}{R_{\rm eff}}\right)^{1/4},
+ \tag{1}
+\]
+there are \(\gg_{\mathcal C,m,e,K} X^{3/4}\log X\) clean rows \(n\le X\) for the band
+\[
+                 n<p\le n+G_{k,m}(n)+K n^{1/4}\log n.
+\]
+For fixed \(c\) with \(|c|\ge2\) and square depth, \(k=m=1\) gives \(R_{\rm eff}=7/8\) and \(K_*=1.006224410\ldots\) for that single constant shift. For \(\mathcal C=\{c,-c\}\), \(|c|\ge2\), \(m=2\), \(e=2\), it gives \(R_{\rm eff}=2\) and \(K_*=1.946376524\ldots\) for clearance of **at least one** sign. These are above the corresponding uncorrected Wilson baselines, not clearances of every possible prime. Smaller \(m\) imposes a more simultaneous requirement with its narrower baseline as stated.
+
+## The weighted arithmetic supply
+
+Select one witness for each of \(m\) failed shifts on each nonclean row. We use the complement buckets, moving prime aperture, and arithmetic from the [full-parity](factorial-full-parity-resultant-aperture.md) and [ratio-menu](factorial-ratio-menu-endpoint-windows.md) proofs. For precision, write \(q=\sqrt{k/m}\), \(L_Y=Y^{1/4}\), and \(H_Y=L_Y\log Y\), on endpoints \(Y\in[\gamma X,X]\), with fixed \(\gamma>0\). The normalized bucket coordinate is \(t=(\lfloor G(Y)-1\rfloor-s)/H_Y\), where \(s=p-1-n\) and \(G\) is the full cutoff increment. Bucket blocks have length \(B_Y\asymp H_Y/\sqrt{\log X}\). The mean number \(M\) of available primes at right edge \(t\), in units \(L_Y\sqrt Y\), is at most \(qt+o(1)\). Exactly the same bound holds with endpoint density \(f(Y/X)/X\) for any fixed continuous normalized \(f\), by the weighted prime-aperture proof. Across a \(\Delta t\) piece each physical triple can be exposed for at most \((q+o(1))\Delta t\) in measure \(dY/(H_Y\sqrt Y)\).
+
+Use \(W_Y=wL_Y\) with fixed \(w>0\), and give a triple of bucket gaps \(a,b\) the weight \(g((a+b)/W_Y)\) for a nonnegative bounded compactly supported continuous \(g\). The arithmetic bound is for **all** triples, without imposing consecutiveness, as long as both gaps exceed a fixed constant depending on the menu. To see the constants, the common roots modulo \(p^e\) in the two transfer polynomials charge their nonzero resultant \(e\) units of valuation per distinct start. Its log height is \((1/4+o(1))ab\log X+O_{\mathcal C}(a+b)\) in this scale. Reflect compatible ordered ratios and parities as in the ratio-menu proof; their sectors are disjoint in the physical and reflected residue ranges, giving the factor \(R_{\rm eff}\). The resulting normalized mean upper bound for the weighted triples per unit of \(t\) is
+\[
+       \frac{R_{\rm eff} q}{4e}\,w^4\mathcal J_g(f)+o(1),\qquad
+ \mathcal J_g(f)=\frac16\int_0^\infty r^3
+         \sup_{\gamma^{1/4}\le z\le1} f(z^4)g(r/z)\,dr .
+ \tag{2}
+\]
+This is the [logarithmic endpoint exposure calculation](factorial-logarithmic-resultant-averaging.md) with its triangular weight replaced by \(g\). The factor \(1/6\) comes from integrating \(u(r-u)\) over \(0<u<r\); the supremum is over the width scale \(z=Y^{1/4}/X^{1/4}\). The leading-height and exposure bounds apply to any bounded span support, while the shape is symmetric under reflecting the two gaps.
+
+For \(\varepsilon>0,\ U>0\), use the convex decreasing continuous kernel
+\[
+             g_{\varepsilon,U}(r)
+             =\max\{0,(r+\varepsilon)^{-4}-(U+\varepsilon)^{-4}\}.
+\]
+With \(f(x)=1/(x\log(1/\gamma))\) let \(z_0=\gamma^{1/4}\). As \(r^4g(r)\le1\), the supremum of \(z^{-4}g(r/z)\) is at most \(r^{-4}\); for \(r<z_0\) use instead \(z_0^{-4}\|g\|_\infty\), and for \(r>U\) it is zero. Consequently, for each fixed kernel,
+\[
+             \mathcal J_g(f)\le \frac1{24}
+                           +O_{\varepsilon,U}(1/\log(1/\gamma)).
+ \tag{3}
+\]
+The arithmetic bound is thus an inverse-fourth-power bound on shape cost, rather than a bound for a single triangular box shape.
+
+## A lower bound from all index spans
+
+For a fixed prime within a bucket block, write its incidence positions in increasing order. An endpoint pair \(\ell\) positions apart in this list has exactly \(\ell-1\) interior choices for the middle of a triple, all with the same physical span. This counts each indexed triple in exactly one separation class \(\ell\). Sum over primes in the block. If \(I\) is the total incidence count, the number of such endpoint pairs is at least \(I-\ell M\), and the sum of their physical spans is at most \(\ell M B_Y\): within one prime's list each elementary adjacent gap is counted at most \(\ell\) times.
+
+Take only fixed \(2\le\ell\le J\) for now. If necessary for (2), discard endpoint spans containing any adjacent list gap below the menu's constant gap threshold. There are only \(O_{\mathcal C}(B_Y)\) short adjacent pairs in the block: for each bucket pair at bounded gap, a sharing prime divides a nonzero transfer-marker integer of log size \(O_{\mathcal C}(\log X)\), and all such primes are \(\asymp X\). Each short pair invalidates at most \(\ell\) spans of separation \(\ell\). Thus the lower count remains \(I-\ell M-O_{\mathcal C,J}(B_Y)\) and the upper span sum is unchanged. Every retained middle choice is admitted to (2).
+
+Apply Jensen's inequality to the retained spans divided by \(W_Y\), with the same averaging over endpoints and blocks and the same \(H_Y\sqrt Y\) normalization as in (2). In a fixed interval \([t,t+\Delta]\) let \(y\) be the mean normalized incidence density per unit \(t\). The mean pair count per unit \(t\) is \(y+o(1)\) for each fixed \(\ell\): the subtracted \(O(B_Y)\) is negligible, and the averaged ratio \(M/(B_Y\sqrt Y)\) tends to zero. The normalized mean span sum per unit \(t\) is at most \(\ell q(t+\Delta)/w+o(1)\), by the available-prime bound. Since \(g\) is decreasing and the perspective \(N g(A/N)\) is convex and increasing in \(N\), the mean weighted triple count per unit \(t\) is at least
+\[
+                 y\sum_{\ell=2}^J(\ell-1)
+                       g\!\left(\frac{\ell q(t+\Delta)}{w y}\right)-o(1).
+ \tag{4}
+\]
+This is also obtained directly by applying weighted Jensen to all retained spans. Terms with negligible \(y\) need not be estimated.
+
+For any fixed compact \(t\)-range away from zero and \(y\) bounded away from zero and above by the bucket capacity, the arguments of \(g\) in (4) lie in a compact interval of positive numbers. Use a sufficiently small fixed \(\varepsilon\) and large fixed \(U\) so that \(g\) there is as close as desired to \(r^{-4}\), then choose a sufficiently small fixed \(\gamma\) in (3) and let \(X\) tend to infinity. Use a finite \(t\)-partition and refine it afterwards. Since \(J\) is arbitrary, the resulting upper incidence profile satisfies, to arbitrary fixed slack away from \(t=0\),
+\[
+        w^4\,\frac{y^5}{q^4t^4}\,S_4
+                  \ \le\ \frac{R_{\rm eff}q}{96e}\,w^4 .
+ \tag{5}
+\]
+In particular the width \(w\) cancels. All parameters can be fixed at finite stages for any strict inequality in (1); the small omitted interval near zero has arbitrarily small total effect because the buckets have bounded capacity.
+
+## Integrate the saving
+
+Equation (5) gives the inverse profile
+\[
+                t(y)=q^{-5/4}
+                      \left(\frac{96e S_4}{R_{\rm eff}}\right)^{1/4}y^{5/4}.
+\]
+The complement capacity is \(y_0=\sqrt{km}\). Integrate the deficit by integrating this inverse from 0 to \(y_0\), then subtract the capacity excess \(K\sqrt{km}\) in the same units. The surplus is positive exactly when
+\[
+    K <\frac{1}{\sqrt{km}}\int_0^{\sqrt{km}}t(y)\,dy
+       =\frac49\left(\frac{96eS_4}{R_{\rm eff}}\right)^{1/4}m^{5/4}.
+\]
+The remaining Wilson-budget conversion is unchanged: choose an endpoint \(Y\in[\gamma X,X]\) with the saved charge and divide by \(m\log Y\) (each failed row uses \(m\) witnesses). This gives the asserted order \(X^{3/4}\log X\). Zero buckets are far from the exposed top aperture, so their upper-smoothed budget is handled exactly by the corrected baseline.
+
+Unlike the integer-box and fourth-contact arguments, this proof gets its lower triple count from the total spans of all fixed index separations, and spends the arithmetic budget using a different kernel and logarithmic endpoint envelope.
