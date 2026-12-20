@@ -118,3 +118,23 @@ Indeed evaluate the second polynomial at the roots of the first, all of which ar
  O\!\left(\frac{B^2D[H^3\log(2H)+H^2\log(2BD)]}{\log Y}\right).
 \]
 If the numerator is \(o(Y)\) and the zero-difference exceptional set in the preceding section is also \(o(Y/\log Y)\), then outside the combined exceptional primes every physical window of width \(H\) has only \(O(h_0(B))\) contacts whose harmonic labels lie in any one cyclic arc of diameter \(D\). Any pair separated by at least \(\max(5,h_0(B))\) would otherwise give a forbidden nonzero difference, or a forbidden zero difference with gap other than four. For a fixed shift menu the arc occupancy bound is now **constant** independently of \(D\). This still restricts pairs, not the first contact.
+
+
+### All increments at one gap are distinct outside a small prime set
+
+There is a complementary statement with no difference cutoff and even for tame (first-power) contacts. For fixed oriented shifts and \(h\ge h_0(B)\), form the polynomial
+\[
+                R_h(Z)=\operatorname{Res}_T(Q_h(T),Q_h'(T)-Z).
+\]
+Its \(h\) roots, the derivative values of \(Q_h\) at the roots of \(Q_h\), are pairwise distinct by the preceding proof. Its leading coefficient in \(Z\) is, up to sign, \(c_2^{h-1}\). Bounding the roots via the same derivative evaluations gives
+\[
+                  \log|\operatorname{disc}R_h|
+                            \ll h^3\log(2h)+h^2\log(2B).
+\]
+Outside the prime divisors of this discriminant, and for \(p>B\), no two distinct roots of \(Q_h\bmod p\) can have the same derivative: both would give the same root of \(R_h\bmod p\) with multiplicity. This follows directly by factoring \(Q_h\) over the algebraic closure of the residue field in the resultant product formula.
+
+Thus, except at
+\[
+ O\!\left(\frac{B^2[H^4\log(2H)+H^3\log(2B)]}{\log Y}\right)
+\]
+primes \(p\in[Y,2Y]\), simultaneously for every oriented shift pair and every \(h_0(B)\le h\le H<Y\), the physical pairs of tame contacts at gap \(h\) all have distinct harmonic increments modulo \(p\). A tame contact uses the first-digit Wilson reflection to get \(Q_h(s)=0\bmod p\); its increment is \(P_h'(s)/P_h(s)\), with \(P_h(s)\) a fixed nonzero residue at this gap and shift ratio. Hence equality of increments would give equality of \(Q_h'\) at the two roots. Unlike the previous small-difference result, the increments here may be anywhere in the residue field and vary with the prime.
