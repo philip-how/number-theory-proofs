@@ -39,7 +39,7 @@ in this prime class. In the other class we keep (1).
 
 Outside the canonical lines a tame hit already requires \(t\ge(1-o(1))L\) when \(\sigma=1\), or \(t\ge(1/2-o(1))L\) when \(\sigma=-1\). Indeed, in the split class the appropriate factor \(V_t\pm c U_t\) or \(c V_t\pm U_t\) is a nonzero multiple of \(p\); in the nonsplit class use \(V_t^2+c^2 U_t^2\) or \(c^2 V_t^2+U_t^2\). Apply \(\log V_t=t\log t+O(t)\) and \(\log B=o(\log p)\). In particular, \(V_t\ge p^{1-o(1)}\) in (2), and \(V_t^2\ge p^{1-o(1)}\) in (1).
 
-After cancellation of \(p\), the certificates have denominators \(p^{o(1)}\): the odd harmonic denominator divides the least common multiple of the odd integers through \(2t-1\), of log size \(O(t)\), and the other denominator divides a power of two times \(c\) or \(c^2\). The numerators are at most \(p^{1-\epsilon+o(1)}\) in (2) and \(p^{1-2\epsilon+o(1)}\) in (1). Thus any certificates for the same prime in the relevant window are **equal as rational numbers**: their cross discrepancy is a multiple of \(p\) smaller than \(p\) in absolute value.
+After cancellation of \(p\), the certificates have denominators \(p^{o(1)}\): the odd harmonic denominator divides the least common multiple of the odd integers through \(2t-1\), of log size \(O(t)\), and the other denominator divides a power of two times \(c\) or \(c^2\). The numerators are at most \(p^{1-\epsilon+o(1)}\) in (2) and \(p^{\max(0,1-2\epsilon)+o(1)}\) in (1). Thus any certificates for the same prime in the relevant window are **equal as rational numbers**: their cross discrepancy is a multiple of \(p\) smaller than \(p\) in absolute value.
 
 ## Same-side contacts and canonical offsets
 
