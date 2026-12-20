@@ -15,25 +15,27 @@ For every sufficiently large \(N\) along any such menu-size schedule, in the blo
 \]
 The primes selected at all these labels are distinct. The explicit more general tradeoff follows below.
 
+In addition, in a block of length \(\lfloor4\sqrt{\alpha/38}\,\sqrt{N/s}\rfloor\), more than half the rows have, for every tested shift, **at least \((\alpha/2)N\log N\) of log weight from private valuation-one primes exceeding \(0.005 N^{3/2}\log N/\sqrt s\)**. The latter is a bound on the product of the large private primes, not just their existence.
+
 ## Local tradeoff
 
-Take \(0<\tau<\sqrt{2\alpha}\), \(0<b\le1\), and \(k=\lfloor\tau\sqrt{N/s}\rfloor\). If
+Take \(0\le\gamma<\alpha\), \(0<\tau<\sqrt{2(\alpha-\gamma)}\), \(0<b\le1\), and \(k=\lfloor\tau\sqrt{N/s}\rfloor\). If
 \[
- 0<\Lambda<\tau\left[\alpha b-\tau^2\!
+ 0<\Lambda<\tau\left[(\alpha-\gamma)b-\tau^2\!
        \left(\frac b2-\frac{b^2}4+\frac{b^3}{12}\right)\right],
  \tag{1}
 \]
-then fewer than \(bk\) rows of the block have any shift without a private valuation-one prime above \(Y=\Lambda N^{3/2}\log N/\sqrt s\), for sufficiently large \(N\).
+then, for sufficiently large \(N\), fewer than \(bk\) rows have any shift whose private valuation-one primes above \(Y=\Lambda N^{3/2}\log N/\sqrt s\) weigh at most \(\gamma N\log N\). When \(\gamma=0\) this is the existence criterion.
 
 The [direct cyclic lower bound](factorial-simple-primes-cyclic-spectral.md) gives at least \((\alpha-o(1))N\log N\) simple-prime log weight at each label, uniformly in this block. For distinct rows \(a<b'\) a common prime divides \(c(a+1)\cdots b'-c'\), a nonzero integer because the factorial ratio exceeds \(N\). Its log size is at most \((b'-a+O(1))\log(N+k)\); at the same row use \(c-c'\). The additive error summed over competitors is \(O(sk\log N)=o(N\log N)\). Summing over all competitors of a row at position \(i\), normalized as \(u=i/k\), its remaining private simple-prime weight is at least
 \[
  \left[\alpha-\frac{\tau^2}{2}(u^2+(1-u)^2)-o(1)\right]\,N\log N .
 \]
-All errors are uniform. If there are at least \(bk\) bad rows, choose \(\lceil bk\rceil\) of them and one offending shift at each. Their private prime sets are disjoint and all these primes are at most \(Y\). The smallest sum of the displayed bounds is obtained from the positions nearest the two edges. The Riemann sum over these positions gives total at least
+All errors are uniform. If there are at least \(bk\) bad rows, choose \(\lceil bk\rceil\) of them and one offending shift at each. Their private prime sets are disjoint. For each chosen label, after subtracting at most \(\gamma N\log N\) for primes above \(Y\), its remaining private primes are at most \(Y\). The smallest sum of the resulting bounds is obtained from the positions nearest the two edges. The Riemann sum over these positions gives total at least
 \[
- \left(\tau\left[\alpha b-\tau^2(b/2-b^2/4+b^3/12)\right]-o(1)\right)\frac{N^{3/2}\log N}{\sqrt s}.
+ \left(\tau\left[(\alpha-\gamma)b-\tau^2(b/2-b^2/4+b^3/12)\right]-o(1)\right)\frac{N^{3/2}\log N}{\sqrt s}.
 \]
-But the sum over all primes at most \(Y\) is \((1+o(1))Y\), contradicting (1). For \(b=1/2\), the choice \(\tau=4\sqrt{\alpha/19}\) maximizes the right side of (1), giving \(4\alpha^{3/2}/(3\sqrt{19})>0.015\).
+But the sum over all primes at most \(Y\) is \((1+o(1))Y\), contradicting (1). For \(b=1/2\), the choice \(\tau=4\sqrt{(\alpha-\gamma)/19}\) maximizes the right side of (1), giving \(4(\alpha-\gamma)^{3/2}/(3\sqrt{19})\). This exceeds 0.015 for \(\gamma=0\) and 0.005 for \(\gamma=\alpha/2\).
 
 ## Row-dependent menus and large common multipliers
 
