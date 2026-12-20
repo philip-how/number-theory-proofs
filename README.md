@@ -4,7 +4,7 @@ Proofs, LaTeX sources, and Lean formalizations collected in December 2026. The g
 
 ## Selected results
 
-- **Near-total factorial residue exclusions at almost every prime.** On a density-one set of primes, logarithmic-width windows around many rational centers exclude nearly all rows for every constant target and each fixed polynomial target. Exact color counts also hold on selected primes at much larger moving denominators. Neither bound treats unrestricted squares. [Density-one corridors](proofs/factorial-density-one-prime-corridors.md) · [Exact-radix and moving-center counts](proofs/factorial-exact-radix-residue-corridors.md)
+- **Factorial residue exclusions on almost every prime and almost every row.** Rational-center windows of arbitrary subpolynomial radius have nearly uniform color frequencies on a density-one set of primes. A separate row bound excludes even first-power divisors in the stated superlogarithmic corridors without a split-prime assumption. Unrestricted squares remain open. [Prime and row bounds](proofs/factorial-density-one-prime-corridors.md) · [Exact-radix and moving-center counts](proofs/factorial-exact-radix-residue-corridors.md)
 
 - **Joint square-failure laws for factorial windows at prime shifts.** The smallest square-divisor primes across an entire growing window follow the independent local model in total variation. The expected number of failed rows is `4 log log H + O(1)`, or `2 log log H + O(1)` when both base values also avoid small prime factors; the shift varies with the window. [Proof](proofs/factorial-prime-parameter-window-laws.md)
 
