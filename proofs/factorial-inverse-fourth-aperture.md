@@ -105,3 +105,26 @@ For example, suppose \(d_X=e_X/(e_XX)^{1/4}\to d\) with \(0<d<\infty\), so \(\al
           \qquad y_0=\sqrt{km},\quad q=\sqrt{k/m}.
 \]
 This combines the two inverse-profile bounds in the same mean endpoint argument. It uses the upper-end width for the spacing term and does not claim that the resulting transition constant is optimal.
+
+## An angular correction makes the radial bound strictly stronger
+
+In all the displayed inverse-profile constants one may replace \(S_4\) by \(S_4+7/100000\). At square depth the uncorrected-baseline examples therefore allow \(K<1.0063714\) for one fixed \(|c|\ge2\) and \(K<1.9466609\) for at least one sign in the opposite-shift menu. This small correction shows that the radial Jensen bound cannot saturate the symmetric arithmetic cap: near equality would concentrate too much weight in near-balanced consecutive triples.
+
+Fix a positive \(t\)-slice and a positive limiting density \(y\), and scale each elementary gap in units of \(W_Y\) by dividing by \(\mu=qt/(wy)\) (using the upper endpoint of the slice before refining). In the weighted empirical distributions of consecutive gap tuples, the mean of every coordinate is at most \(1+o(1)\), by the same span and available-prime calculation. Removing the finitely many boundary starts per prime, and any forbidden bounded gaps as above, does not change normalized tuple distributions for every fixed length. Markov tightness and a diagonal subsequence give limit distributions with mean coordinate at most 1 and consistent laws for each translated finite subtuple. All of the following cap comparisons may first be made for bounded continuous kernels, and then for the inverse fourth power by truncation and monotone convergence. In particular, zero limiting spans have zero measure wherever the inverse fourth cap is finite.
+
+Let \(U_\ell\) be the normalized length of \(\ell\) consecutive gaps in such a limiting law. In the fixed-depth units set \(\mathcal B=R_{\rm eff}q^5t^4/(16e y^5)\). The radial test and endpoint envelope above give
+\[
+       \sum_{\ell\ge2}(\ell-1)\mathbb E U_\ell^{-4}
+               \le \mathcal B/6.
+\]
+To see the angular version, in polar gap coordinates \((a,b)=(ru,r(1-u))\) multiply the radial kernel by any continuous symmetric \(0\le h(u)\le1\). The same envelope bound factors as \(\tfrac14\int u(1-u)h(u)\,du\). Thus the corresponding angular test, even just on consecutive triples, has weight at most \(\mathcal B\int u(1-u)h(u)\,du\). In the growing-depth units replace \(R_{\rm eff}/e\) by \((1+\alpha)R_{\rm eff}\) in \(\mathcal B\).
+
+Put \(E=\mathcal B/6-S_4\), and \(\Delta_\ell=\mathbb E U_\ell^{-4}-\ell^{-4}\). All \(\Delta_\ell\ge0\) and \(\Delta_2+2\Delta_3\le E\). For the convex tangent defect \(d(r)=r^{-4}+4r-5\), one has \(\mathbb E d(U_\ell/\ell)\le\ell^4\Delta_\ell\), using \(\mathbb E U_\ell\le\ell\). Take \(x=8/125\) and \(z=63/500\), and consider four consecutive normalized gaps \(A,B,C,D\). With probability at least \(1-5000E\), all three consecutive two-gap spans differ from 2 by at most \(x\) and both consecutive three-gap spans differ from 3 by at most \(z\). Indeed \(d\) is monotone away from 1 and the smaller of \(d(1-v),d(1+v)\) is \(d(1+v)\) for \(0<v<1\). Apply Markov and the union bound, with \(48/d(1+x/2)<5000\) and \(81/d(1+z/3)<5000\).
+
+On this event \(A+B\le2+x\), \(A+B\ge2-x\), and \(|A-B|\le2(x+z)\): the difference of the first two single gaps equals the difference of the two three-gap spans plus the difference of the last two two-gap spans. Hence \(|A-B|/(A+B)\le2(x+z)/(2-x)<0.1963\). Choose a continuous symmetric angular cutoff that is 1 there and is supported in \(2/5<u<3/5\), equivalently imbalance \(<1/5\). The consecutive triples from the event give at least \((1-5000E)/(2+x)^4\) in this test, whereas the arithmetic cap is at most \(\mathcal B\int_{2/5}^{3/5}u(1-u)\,du=\mathcal B(37/750)\). If the former bound is negative the inequality remains valid. With \(J_0=(2+x)^4(37/750)\), it follows that
+\[
+       E\ge \frac{1-6S_4J_0}{5000+6J_0}
+          >\frac{1-(18/25)J_0}{5000+6J_0}
+          > \frac7{100000}.
+\]
+For the numerical comparisons one can bound \(S_4<3/25\) by the first 100 terms and the integral bound for \(\sum_{\ell>100}\ell^{-3}\); the remaining comparisons are rational. This proves the stricter profile, using finite truncations and endpoint parameters as in the main argument for any strict cutoff below the improved coefficient.
