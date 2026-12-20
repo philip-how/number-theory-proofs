@@ -35,6 +35,10 @@ All errors are uniform. If there are at least \(bk\) bad rows, choose \(\lceil b
 \]
 But the sum over all primes at most \(Y\) is \((1+o(1))Y\), contradicting (1). For \(b=1/2\), the choice \(\tau=4\sqrt{\alpha/19}\) maximizes the right side of (1), giving \(4\alpha^{3/2}/(3\sqrt{19})>0.015\).
 
+## Row-dependent menus and large common multipliers
+
+The local result allows a different menu of at most \(s\) nonzero multipliers \(|e|\le N\) in every row, and tests the values \(j!+D e\), where \(D=D_N\ne0\) is any integer common to the block with \(\log(2|D|)=o(N\log N)\). The same constants and block length work. Indeed, the direct simple-prime estimate is uniform in \(D e\) under this size condition. Every prime from that estimate satisfies \(p>j\), and if it divides \(j!+D e\) then it cannot divide \(D\). When estimating the weight shared with a second label, cancel \(D\) from the pairwise divisibility and use the small marker \(R_{ij}e-e'\), or \(e-e'\) at the same row. The nonvanishing and the weight calculation are unchanged. In particular, no large height of \(D\) has to be charged per competitor.
+
 ## Uniformity over a moving menu when privacy is not required
 
 Let \(P_1(m)\) denote the largest prime of valuation one, or 1 if no such prime exists. For every fixed \(\lambda>0\), the upper natural density of rows \(n\) with
