@@ -123,3 +123,19 @@ whenever (3) holds. In particular for one offset, a proportion \(6/\pi^2-o(1)\) 
 
 
 For any fixed depth \(e\ge2\), the normalization assertion also holds with the depth-\(e\) quotient from the preceding section in place of \(K\), and error \(O_{A,c,\delta,r,e}(n^{1-e}/\log n)\) in both the coupling and the Haar comparison. In the valuation argument keep \(q\le n/e\); here the possible discrepancy requires divisibility by \(q^{v_q(N)}\). The reciprocal sum is \(O_e(n^{1-e}/\log n)\): split at \(\sqrt n\) and \(n/(2e)\), using respectively a valuation of at least \(\sqrt n-1\), at least \(2e\), and at least \(e\). For larger primes replace the square threshold by \(q^e\) and split their elementary count at \(H^{1/e}\). The tail of \(q>H^{1/e}\) forces deficit \(>(1-1/e)\log H\); the local radical estimate bounds the number of such rows in the integer intervals of lengths \(H,DH\) by \(O(H^{1/e+\eta})\) for any fixed \(\eta>0\), with the same near-zero treatment by elementary multiples counting. Retain only primes \(q\le n/e\) in the Haar model and cap valuations at \(\lceil 2e\log n/\log q\rceil\). The retained CRT modulus still has size \(\exp(O_e(n))\); exceeded caps are negligible. Omitted primes contribute \(O_e(n^{1-e}/\log n)\) to Haar probability by summing \(q^{-e}\). All interval, divisor and residue-size errors are of smaller order.
+
+
+## Prime effective shifts around an actual owner
+
+One may also restrict the effective shift to be prime. Use the notation above with \(k\) now in \([H,2H)\) and no offsets. Among the prime values \(\ell=c+Dk\), a proportion \(1-o(1)\) have the exact powerful part \(D\) in \(N+\ell\).
+
+Here also use the [independently checked primitive Dirichlet GRH](https://math.mit.edu/~drew/erh/index.html), in the verified three-theorem challenge that includes the Dirichlet \(L\)-function statement. The standard GRH prime-number theorem in arithmetic progressions ([Montgomery–Vaughan, *Multiplicative Number Theory I*, Theorem 13.7 and (13.22)](https://personal.science.psu.edu/rcv4/personal/Publications/MNTI/17.0_pp_419_451_Conditional_estimates.pdf#page=8), followed by partial summation) has error \(O(\sqrt z\log^2(2zq))\) in the prime count at scale \(z\) for reduced residues modulo \(q\). Since \(D=H^{o(1)}\) and \((D,c)=1\), it gives
+\[
+ \#\{H\le k<2H:c+Dk\text{ prime}\}
+ \sim \frac{DH}{\varphi(D)\log(DH)} .
+\]
+In particular this is \(\gg H/\log H\).
+
+At a prime \(q\le n/2\), \(q^2\mid M+k\) would imply \(q^2\mid N+\ell\) and \(q^2\mid N\), impossible for prime \(\ell\). For \(n/2<q\le H^{1/8}\), the condition \(q^2\mid M+k\) places the prime \(\ell\) in one residue class modulo \(Dq^2\). If this class is not reduced, it contains at most one prime. Otherwise its GRH prime count divided by the total main term above has main contribution \(O(q^{-2})\), since \(\varphi(D)/\varphi(Dq^2)\le 2q^{-2}\). The accumulated main terms have relative size \(O(1/(n\log n))\); the accumulated absolute errors are \(O(H^{5/8+o(1)})\). For \(q>H^{1/8}\), the square gives a cofactor deficit greater than \(\tfrac18\log H\). The local radical tail on the cofactor interval thus bounds all such \(k\), even without the prime requirement, by \(O(H^{7/8+\eta})\) for any fixed \(\eta>0\). Choose \(\eta<1/8\). These are negligible compared with the prime main term.
+
+Finally impose \((D,M+k)=1\). For each \(q\mid D\) discard the corresponding one class modulo \(Dq\) for \(\ell\). Since \(D=H^{o(1)}\), the summed prime-count errors are negligible; the relative main-term loss is at most \(\sum_{q\mid D}1/q=o(1)\). Thus almost every effective prime shift has a squarefree cofactor coprime to \(D\), proving the claim. As before this is a family of moving shifts, not a conclusion for the original fixed \(c\).
