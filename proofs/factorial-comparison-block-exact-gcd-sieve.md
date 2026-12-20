@@ -11,7 +11,7 @@ for some fixed \(\varepsilon>0\), and independently give each label either no ne
 There are two versions of the GCD data.
 
 * **Exact selected GCDs:** preserve the entire GCD of the genuine values \(V_i(N),V_j(N)\) for every selected pair. In particular one may select all pairs on \(0\le j\le\lfloor\delta n^{1/3}\rfloor\), or all pairs of bounded lag on \(0\le j\le\lfloor\delta n\rfloor\), for sufficiently small fixed \(\delta>0\).
-* **No new GCD factors in a larger block:** for \(0\le j\le\lfloor n^{2/3}\rfloor\), preserve the entire genuine GCD at every pair of any fixed bounded lag, and for *every* pair make the comparison GCD divide the genuine GCD. The block may in fact have length up to a sufficiently small fixed multiple of `n^(2/3) (log n)^(1/3)`. No new common prime is introduced, even at the unselected pairs.
+* **No new GCD factors in a larger block:** for \(0\le j\le\lfloor n^{2/3}\rfloor\), preserve the entire genuine GCD at every pair of any fixed bounded lag, and for *every* pair make the comparison GCD divide the genuine GCD. The block may in fact have proportional length: see the final section for \(0\le j\le\lfloor\delta n\rfloor\). No new common prime is introduced, even at the unselected pairs.
 
 The same seed serves every row, preserving the consecutive factorial recurrence. It also preserves genuine first digits through \(\zeta n\log n\), their prescribed second digits through \(n\), and exact factorial valuations through \(n^\beta\), with fixed sufficiently small \(\zeta,\beta>0\), in the sense of the [original comparison construction](factorial-exact-recurrence-squarefree-patterns.md). The comparison need not preserve a genuine repeated prime that is not forced by pinned GCD data. When all pairs are selected, a repeated pinned prime is present at a label exactly when it was shared to repeated depth with some genuine other label. At that label its pinned exponent is the maximum of its exponents in the true pairwise GCDs.
 
@@ -77,3 +77,24 @@ The comparison sequence can therefore introduce arbitrary individual isolated sq
 
 
 For the logarithmic gain in the second version, take \(J=\lfloor\delta n^{2/3}(\log n)^{1/3}\rfloor\). The count of candidate owner primes excluded by all markers is still \(O(n^2\log n)\), and the bounded-lag and designated moduli still cost \(o(\log N)\). Now \(\mu=O_C(\delta^3 n)\) with \(\zeta\) fixed; the sum of the \(b_q\) is at most polynomial in \(n\). Choose consecutive truncation orders comparable to \(\kappa n\), with \(\kappa>0\) fixed sufficiently small that the absolute counting error \(\exp(O(\kappa n\log n))\), even after summing the square conditions up to \(R\), falls strictly below \(N^{a-m}\) by a fixed power. Then choose \(\delta\) much smaller, so that \(\mu^k/k!\ll \mathcal D\exp(-c\kappa n)\) for some fixed \(c>0\). The surviving density remains \(N^{-o(1)}\) since \(\mu=O(n)\). All the other losses stay \(o(\mathcal D V)\) by the same bounds.
+
+## A proportional block without new common factors
+
+The no-new-GCD conclusion in fact holds on \(0\le j\le\lfloor\delta n\rfloor\) for fixed sufficiently small \(\delta>0\), while still preserving exact GCDs at any fixed bounded lag and allowing independently prescribed new isolated squares.
+
+The improvement comes from separating small and large primes in the first moment of the collision sieve. Write \(J=\lfloor\delta n\rfloor\). For the unpinned primes \(T<q\le n^2\), use the per-prime bound \(b_q\le |C|(J+1)\), not the total marker height. The prime reciprocal sum on \((T,n^2]\) is \(O(1)\), by Chebyshev and partial summation, since \(T=\zeta n\log n\). For \(q>n^2\), use \(\sum b_q\log q\le\log\mathcal B=O_C(J^3\log n)\). Thus
+\[
+ \mu\ \ll_C\ (J+1)\sum_{T<q\le n^2}\frac1q
+          + \frac{J^3\log n}{n^2\log(n^2)}
+        \ \ll_C\ (\delta+\delta^3)n+1 .
+\]
+The total number of forbidden residue classes \(\sum b_q\) remains polynomial in \(n\). Pick consecutive truncation orders comparable to \(\kappa n\) for fixed sufficiently small \(\kappa>0\), then choose \(\delta\) much smaller than \(\kappa\). The Bonferroni error \(\mu^k/k!\) is again \(o(\mathcal D)\), with \(\mathcal D\ge e^{-2\mu}=N^{-o(1)}\). The counting error per application, including the square-conditioned applications, is \(\exp(O(\kappa n\log n))\).
+
+For a new designated prime at a given label, exclude the already pinned primes, previous designated primes, and only the markers *incident to that label*. The log-height sum of those markers is \(O_C(J^2\log n)\). The additional bounded-lag marker pinning has total log-height \(O_{C,K}(J\log n)\); small pinned primes lie below the designated band. Thus at most \(O_{C,K}(n^2)\) eligible-band primes are ruled out at each choice, and \(b>2\) still suffices. A chosen designated prime may divide a marker between two other labels, but its prescribed seed residue makes it a unit at both of those labels, so it introduces no common prime and does not need a graph event.
+
+For this block the modulus and height bounds are \(M\le N^{m+o(1)}\), where \(m=\beta+2\zeta+O_{C,K,b,d_0}(\delta)\), and \(A_j\le N^{\delta+o(1)}\). Choose the positive parameters to satisfy
+\[
+             m+\delta<\eta,\qquad
+                (1+\delta)(\theta-\eta)<r_0<a-m,\qquad a<\theta .
+\]
+Make \(\kappa\) small enough relative to the last strict counting margin that the accumulated CRT error over square conditions \(q\le R=N^{r_0}\) is \(o(\mathcal D V)\). This is compatible with \(\delta\ll\kappa\); for example first reserve a fixed margin by taking \(\beta,\zeta\) sufficiently small, then choose \(\kappa\), then shrink \(\delta\). For \(q>R\), the covering argument now gives the two normalized error terms \(N^{m+(1+\delta)(\theta-\eta)-a+o(1)}\) and \(N^{m+\delta-\eta+o(1)}\). They are still power-small, hence negligible relative to \(\mathcal D\). The remaining proof is unchanged. In particular the longer block has true GCD equality at the selected bounded-lag edges, and GCD divisibility by the genuine GCD at every pair.
