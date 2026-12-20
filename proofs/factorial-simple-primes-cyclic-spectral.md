@@ -60,3 +60,22 @@ Since \(\log|u|=\log N-\log|c|\) and \(\operatorname{den}(u)\) divides \(|c|\), 
 For a fixed finite shift menu, the same leading logarithmic mass can be made private to a given label within any block of \(H=o(\sqrt n)\) rows. A common prime for distinct labels \((j,c),(k,d)\), \(j\le k\), divides \(d-c\prod_{i=j+1}^k i\). This integer is nonzero for large \(j\), or is just \(d-c\) on a common row. Summing the log heights of these differences loses \(O((H+1)^2\log n)=o(\log n!)\) from the available valuation-one product.
 
 There is also a direct all-size cofactor implication, without the full abc input. A cofactor \(D=(n!+c)/Q\) with a powerful divisor denominator \(Q\) retains every valuation-one prime and hence \(D\ge(n!)^{\alpha-o(1)}\). For two distinct labels with different indices, this exceeds the [whole-gcd bound](factorial-untwisted-power-class-separation.md#whole-gcd-bound) \(\exp(O(m\sqrt{\log m}))\) at the later index \(m\), so the cofactors cannot be the same. At the same index distinct shifts have bounded gcd, and within one label the cofactor determines its denominator. Thus the [exact rational cofactor screens](factorial-rational-cofactor-class-centers.md) can use global injectivity as well as their other hypotheses. This direct proof does not exclude intermediate isolated prime squares.
+
+## An explicit cutoff for powerful unit shifts
+
+For \(c=\pm1\), the same direct argument shows that **neither shifted factorial is powerful for \(n\ge22000\)**. No calculation below that cutoff is claimed here. To get this explicit statement we retain the leading weights at 2 and 3 and set \(q=3\), writing \(B=(A_0\sqrt3-2)/2\), so \(0.470<B<0.472\).
+
+For \(k=v_2(u)\ge4\), choose the root sign \(\epsilon=\pm1\) for which \(v_2(y+\epsilon)=1\) and \(v_2(y-\epsilon)=k-1\); these valuations follow from the product \(u\) and the difference 2. Since \(y\) is a unit and \(v\) a rational unit, the square identity gives \(v_2(Dy)\ge-1\). Applying the quotient rule to \(y-\epsilon=u/(y+\epsilon)\) gives derivative valuation at least \(k-3\). Consequently \(t-\epsilon\) and \(-t+\epsilon\) have valuation \(k/2\) and derivative valuation at least \(k/2-2\). Use local jet valuation \(k/2-1\) and score parameters \((k-4)/2\); the two-index average is at least \(B(k-4)/2\). For \(p=3\) and \(k=v_3(u)\ge5\), retain parameters \((k-5)/2\) in the ordinary odd-prime argument, giving at least \(B(k-5)/2\). This changes the earlier ordinary-prime losses by less than \(2\) in total.
+
+At the other factorial primes of exponent one (exactly \(n/2<p\le n\)), the local loss from \(B k/2\) is \((B+1)/2\), and at exponent at least two it is \(B\). The archimedean bound can be taken to be \(A=9+\log2+\tfrac16\log(2n!)\). With \(q=3\), \(R\) of size four, and the hexagonal correction and budget in Proposition 2, doubling the total archimedean and exceptional-prime overhead costs less than 50. Therefore the proof above gives
+\[
+ \log{\cal P}_1(n!\pm1)\ge
+ (B-\tfrac13)\log(n!)
+ -(1+B)\vartheta(n)+(1-B)\vartheta(n/2)-50 .
+\tag{2}
+\]
+For \(22000\le n\le 10^8\), [Rosser–Schoenfeld, Theorem 18](https://denisevellachemla.eu/Rosser-Schoenfeld-1962.pdf#page=9) gives \(\vartheta(n)<n\) and \(\vartheta(n/2)>n/2-2.05282\sqrt{n/2}\). Together with \(\log(n!)\ge n(\log n-1)\), the right side of (2) is bounded below by
+\[
+ (0.470-\tfrac13)n(\log n-1)-1.209n-0.78\sqrt n-50>0 .
+\]
+For \(n>10^8\), use the upper bound \(\vartheta(n)<1.01624n\) from their Theorem 9 and omit the positive \(\vartheta(n/2)\) term. Again (2) is positive. Thus each of these two factorial shifts has at least one simple prime above the cutoff, regardless of whether it also has square divisors.
