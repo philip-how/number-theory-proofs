@@ -4,6 +4,10 @@ Proofs, LaTeX sources, and Lean formalizations collected in December 2026. The g
 
 ## Selected results
 
+- **Shared prime powers at fixed factorial gaps.** For fixed shifts, almost every row has no shared prime power at any specified gap up to depth plus two, with the stated opposite-sign exception at gap four. Noncentral rational critical levels occur at a power-saving sparse set of gap parameters. [Proof](proofs/factorial-fixed-gap-shared-prime-powers.md)
+
+- **Rational screens for actual factorial cofactors.** Exact and nearby small-class centers have few matches to genuine square owners. Certain shared power-class profiles are sparse even when the common class is unrestricted. [Proof](proofs/factorial-rational-cofactor-class-centers.md)
+
 - **Factorial residue exclusions on almost every prime and almost every row.** Rational-center windows of arbitrary subpolynomial radius have nearly uniform color frequencies on a density-one set of primes. A separate row bound excludes even first-power divisors in the stated superlogarithmic corridors without a split-prime assumption. Unrestricted squares remain open. [Prime and row bounds](proofs/factorial-density-one-prime-corridors.md) · [Exact-radix and moving-center counts](proofs/factorial-exact-radix-residue-corridors.md)
 
 - **Joint square-failure laws for factorial windows at prime shifts.** The smallest square-divisor primes across an entire growing window follow the independent local model in total variation. The expected number of failed rows is `4 log log H + O(1)`, or `2 log log H + O(1)` when both base values also avoid small prime factors; the shift varies with the window. [Proof](proofs/factorial-prime-parameter-window-laws.md)
@@ -411,7 +415,7 @@ Both fixed-shift squarefreeness questions remain open. The notes below constrain
 | Exact orbit phases at shifted-power primes | Locates the first tame exponent in several signed `2^n±3^ν` families and bounds the first higher-power contact for these structured primes. | [Proof note](proofs/shifted-power-primes-orbit-phases.md) |
 | Prime-power spacing near rational factorial anchors | Close contacts sharing a prime power are excluded near rational indices, including growing denominators and explicit exceptions. | [Proof note](proofs/factorial-rational-anchor-prime-power-repulsion.md) |
 | Rational phases at factorial sixths | Polynomial barriers in fixed-ratio branches and a sparse arithmetic support for endpoint phases, with sharper short-phase counts. | [Proof note](proofs/factorial-sixth-rational-phases.md) |
-| Finite factorial square-divisor censuses | All indices below each prime through 7 million for shifts 1–20, and separate midpoint and Wilson checks through 300 million. Includes exact outputs and reproducible source. | [Proof note](proofs/factorial-square-census.md) |
+| Finite factorial square-divisor censuses | All indices below each prime through 7 million for shifts 1–20, and separate midpoint and Wilson checks through 300 million. Includes exact outputs and reproducible source. | [Proof note](proofs/factorial-square-census.md) · [Short prefix through 100 million](proofs/factorial-square-prefix-batch-census.md) |
 | Fifth-anchor square contacts with moving phases | An individual `X^(1/4+ε)` count for the specified fifth phase via a quadratic-field trace and a noncylindrical degree-16 surface. | [Proof note](proofs/factorial-fifth-moving-quadratic-phases.md) |
 | Fixed-base square hits with short dual phases | Unconditional sieve for actual square witnesses of `2^r+3` having restricted dual order relations, including logarithmically growing indices. | [Proof note](proofs/plus-three-fixed-label-dual-relation.md) |
 | Signed cross-order phase exclusions | Explicit rank-height and density bounds for prime powers that occur on both pure-power rows and specified shifted companions. | [Proof note](proofs/dyadic-signed-cross-order-phases.md) |
