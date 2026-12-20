@@ -6,6 +6,8 @@ Proofs, LaTeX sources, and Lean formalizations collected in December 2026. The g
 
 - **Simple prime factors of every shifted factorial, by a direct cyclic argument.** Without using the full abc theorem, primes of valuation exactly one contribute at least `0.1380135… log(n!) − O(n)` for each fixed nonzero shift. The checked-abc estimate is stronger; this proof also gives a simple prime in both unit shifts for every `n ≥ 16,302`. [Proof](proofs/factorial-simple-primes-cyclic-spectral.md)
 
+- **Large auxiliary prime families from a repeated divisor of a shifted factorial.** Even a repeated prime just above `n` forces arbitrarily large polynomial-size families of auxiliary cofactors, each with its own valuation-one prime. This describes what follows from a square divisor, not whether it exists. [Proof](proofs/factorial-owner-private-simple-prime-families.md#exterior-offsets-the-number-of-labels-need-not-be-bounded-by-the-owner)
+
 - **Large private primes for all shifts on most rows of short factorial blocks.** More than half the rows in the stated blocks have, for every shift in a growing menu, their own large prime of valuation one dividing no other value in the block. The stronger version gives a lower bound for their total logarithmic mass, without using the full abc theorem. [Proof](proofs/factorial-local-private-critical-primes.md)
 
 - **Squarefree shift choices through logarithmically wider factorial bands.** On almost every row, most shifts in a small growing squarefree menu avoid all squared primes through the stated cutoff and can also avoid selected interior bands. The choice can vary with the row. [Proof](proofs/factorial-squarefree-menus-logarithmic-bands.md)
