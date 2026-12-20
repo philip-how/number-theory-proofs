@@ -65,6 +65,8 @@ Finally, the repeated-root degrees in the constant-shift test have a stronger de
 whose absolute value is greater than one for \(s>-1/2\) on a slot that has a successor. Reflection gives opposite values for odd \(h\), and equal values for even \(h\). Thus any fixed nonzero critical level has at most one stationary point if \(h\) is odd and at most a reflected pair if \(h\) is even. For a rational level its repeated factors can therefore only be double linear or double quadratic (at odd lag only double linear). This can be used directly in the factor-degree test at other fixed ratios.
 
 
+In fact the same power-saving prime count holds for each fixed constant-shift gap \(h=r+1\ge3\). If the transfer is irreducible, Reuss's estimate applies at degree \(h\) and depth \(h-1\), using the same bounded-factor and near-diagonal ranges described above. If reducible, each simple factor has degree at most \(r\): smaller degrees are excluded by size at \(p>n+h\), and equality of degree and depth reduces to finitely many fixed superelliptic equations as in §4 (or fixed-norm conics in degree two). For \(r\ge3\), any repeated factor is at most quadratic and requires depth at least two in that factor; for \(r=2,h=3\) there is no repeated factor. This argument does not give a power saving in the cases that use the checked degree-minus-two density input.
+
 ## 4. Finite pairs at full degree depth
 
 For constant nonzero shifts there are only finitely many true paired contacts at any fixed \(r\ge h\ge3\). If \(r>h\) this is immediate from the size of the nonzero transfer polynomial at \(n<p-h\). For \(r=h\), write the shift ratio as \(a/b\), \(b>0\). The relation
