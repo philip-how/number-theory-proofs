@@ -10,6 +10,8 @@ Proofs, LaTeX sources, and Lean formalizations collected in December 2026. The g
 
 - **Wider square-divisor-free bands above factorial rows.** An inverse-fourth-power weighted triple count raises the added endpoint coefficient to any value below `1.00685` for one fixed shift and below `1.94759` for at least one of two opposite shifts. These are local exclusions, not full squarefreeness. [Proof](proofs/factorial-inverse-fourth-aperture.md)
 
+- **Endpoint and interior prime bands cleared on the same factorial rows.** The sharper endpoint exclusion can be combined with a deterministic midpoint band and typical proportional interior bands. [Proof](proofs/factorial-endpoint-and-metric-corridors.md)
+
 - **A stronger count for reflected factorial square triples.** Opposite even-gap orders use a common resultant; joint square hits impose a higher valuation, with a separate logarithmic exclusion at the exact midpoint. [Proof](proofs/factorial-reflected-confluent-triple-resultants.md)
 
 - **Actual factorial divisors in adaptive bands.** A resultant bound allows moving targets, finite shift menus, and different depths in separately chosen prime bands. A square-depth refinement handles shared quadratic factors without dropping short hits. [Proof](proofs/factorial-adaptive-moving-shift-menus.md)
@@ -18,7 +20,7 @@ Proofs, LaTeX sources, and Lean formalizations collected in December 2026. The g
 
 - **Height separation of exact shifted-factorial cofactors.** Removing factors at repeated primes still leaves private valuation-one mass in each stated family, forcing high numerators or denominators in multiplicative relations. [Proof](proofs/factorial-exact-cofactor-height-separation.md)
 
-- **Endpoint and midpoint square checks through prime 100 million.** Exact testing found no squares in the two noncanonical windows across 362.77 billion signed row-prime combinations. A separate full-row scan found no unit-shift square at primes from 7 to 10 million. Widening to 200 shifts and primes from 7 to 21 million found ten exact square divisors. [Unit shifts](proofs/factorial-large-endpoint-midpoint-census.md) · [Wide signed census](proofs/factorial-wide-shift-square-census.md)
+- **Endpoint and midpoint square checks through prime 100 million.** Exact testing found no squares in the two noncanonical windows across 362.77 billion signed row-prime combinations. A separate full-row scan found no unit-shift square at primes from 7 to 10 million. Widening to 200 shifts and primes from 7 to 24 million found twelve exact square divisors. [Unit shifts](proofs/factorial-large-endpoint-midpoint-census.md) · [Wide signed census](proofs/factorial-wide-shift-square-census.md)
 
 - **More distinct factorial residues modulo prime powers.** Divisor concentration reduces the logarithmic loss in the lower bound for the actual integer residues. Modulo prime squares the power of `log p` in the denominator drops from `2 log(2)/3` to `log(2)/3`, with a smaller iterated-log factor. The improvement now holds uniformly in short intervals. [Proof](proofs/factorial-prime-power-concentrated-divisors.md)
 
