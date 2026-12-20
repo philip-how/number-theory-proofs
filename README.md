@@ -5,6 +5,7 @@ Proofs, LaTeX sources, and Lean formalizations collected in December 2026. The g
 ## Selected results
 
 - **One actual square contact per prime near the factorial midpoint.** The pointwise logarithmic window works simultaneously for all subpower-size signed shifts, not just the unit shifts. [Proof](proofs/factorial-mixed-shift-midpoint-reconstruction.md)
+- **Square-free bands at many rational factorial slopes.** On almost every row, polynomial-width bands at a growing family of rational slopes exclude square divisors for all shifts in the stated menu, with no prime splitting requirement. The result does not cover primes outside the bands. [Proof](proofs/factorial-growing-rational-anchor-square-count.md)
 
 - **Simple prime factors of every shifted factorial, by a direct cyclic argument.** Without using the full abc theorem, primes of valuation exactly one contribute at least `0.1380135… log(n!) − O(n)` for each fixed nonzero shift. The checked-abc estimate is stronger; this proof also gives a simple prime in both unit shifts for every `n ≥ 16,302`. [Proof](proofs/factorial-simple-primes-cyclic-spectral.md)
 
