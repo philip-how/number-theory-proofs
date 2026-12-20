@@ -90,3 +90,17 @@ The trivial bounds for the sum of \(d\) use \(d\le\sqrt C\) and the exceptional-
 using \(b_0^2\mid e_1,\ b_0\mid e_2\). Each ratio pair may use any one representative triple. This proves the last term of (3). If one ratio is integral, \(d=1\) and even the quadratic square exception disappears for large \(X\): the only possible \(k\) is 1, and \((2n+b-2p)(2n+b+2p)=\Delta\) has a factor \(\gg X\), whereas \(|\Delta|\ll C\) for monic \(L\).
 
 For example, take \(E\) to be all nonzero integers of magnitude at most \(X^\kappa\), with \(0<\kappa<1/3\), and \(H=\lfloor X^h\rfloor\) with \(0<h<(1-3\kappa)/4\). On each row packet of length \(H\), choose \(o(\log X)\) prime intervals of length \(H\) above \(X\) (and retain physical rows \(n<p\)). Their prime count per packet is \(o(H)\) by the interval upper-bound sieve. For small enough \(\varepsilon\), all the terms of (3) are \(o(X)\), using \(J_*\le O(C^3)\) and the \(K_0^2C^3\) bound for the additive term. Thus all shifts at the selected targets avoid actual squares in those short intervals on a density-one set of rows. The larger menu of intervals relies on removing the rank loss, and this says nothing about squares outside the selected intervals.
+
+## Counting all triples widens the critical aperture
+
+For the square-depth argument, suppose each candidate prime–interval pair already has span at most \(H\). Write \(T_H\) for the sum of the last two terms of (3), with the same short-gap and depth bounds. The proof in that section bounds **all** triples in the selected windows by \(O(T_H)\): for fixed gaps and ratios, the three rows are determined by the starting row, with no duplication on a prime, and the same Vandermonde and common-factor accounting applies. If a window has \(m\) hits, its count of triples is \(\binom m3\). For \(m\ge3\), \(m\ll\binom m3^{1/3}\); Hölder's inequality therefore improves (3) in this situation to
+\[
+                           O(M+M^{2/3}T_H^{1/3}).                     \tag{4}
+\]
+In the first-power interlacing proof the same observation works with \(M\) replaced by \(KM\) and with only the original \(H^4\) resultant term, counting all triples of each rank class separately.
+
+In the square-depth adaptive example let each row packet of span \(H\asymp X^{h+o(1)}\) have at most \(k=k(X)=o(\log X)\) prime intervals of length \(H\). The sieve gives \(M\ll_h Xk/\log X\) across all packets. For a fixed menu, (4) gives \(o(X)\) hit rows if
+\[
+                   H=o\!\left(X^{1/4}\sqrt{\log X/k}\right).
+\]
+More generally for the full menu \(0<|e|\le X^\kappa\), \(0<\kappa<1/3\), one can take \(H=o(X^{(1-3\kappa)/4}\sqrt{\log X/k})\) as long as its logarithm is comparable to \(\log X\). Indeed the exceptional term in (3) is \(o(X)\); and the resultant term is \(o(X(\log X/k)^2)\), precisely what (4) needs. This modest logarithmic gain uses the actual triple count rather than treating each triple as costing at most one extra hit.
