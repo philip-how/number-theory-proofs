@@ -70,3 +70,19 @@ The coefficient \(0.9837172619\ldots\) can be replaced by
 Use the [optimized physical-width averaging](factorial-logarithmic-resultant-averaging.md#exact-optimum-when-the-box-width-may-depend-on-the-endpoint), with the same width for both regimes and all endpoints within a normalized \(t\)-piece. The pooled reflection proof supplies the same coefficient times \(\iint ab\,g(a,b)\,da\,db\) for every symmetric nonnegative gap shape \(g\) used in the [fourth-contact defect argument](factorial-fourth-contact-defect-aperture.md), not just the triangular box weight: the reflection reverses the two gaps and the endpoint/exposure prefactor is common. This includes the auxiliary shape reaching just beyond one box width.
 
 For each regime separately, follow a core triple to its next physical contact and charge its skipped triple and singleton/empty box lengths exactly as in that argument. Keep the regimes distinguished in these mappings, so their injectivity and multiplicity bounds hold before averaging. Average the defect inequalities and only then apply the pooled arithmetic caps to \(f\), \(h\), and \(w-f\). The guaranteed saving is \(\varepsilon_0\) times the pooled triple budget. This multiplies its coefficient by \(1-\varepsilon_0\), with no change to the available-prime term or to the common capacity budget. The inverse-profile integral therefore increases by \((1-\varepsilon_0)^{-1/4}\), giving the displayed coefficient with the same clearance and baseline conventions.
+
+### Counting both short-gap orientations
+
+A small further gain is available by orienting each consecutive triple in **each** direction in which the first gap is short, rather than only toward the larger gap. Put \(\delta=m=7/24\), \(\eta(a)=m(\delta-a)_+\), and \(w(a,b)=(1-a-b)_+\). The core weight is now
+\[
+ F(a,b)=\min(w(a,b),\eta(a))+\min(w(a,b),\eta(b)).
+\]
+Here \(F\le w\): when both gaps are short, \(w\ge1-2\delta>2m\delta\); otherwise at most one summand contributes. For both orientations the mapped nonconsecutive triples still have distinct point-index patterns \((1,2)\) and \((2,1)\), and the singleton and empty-box charges have multiplicity at most two, as before.
+
+In the auxiliary inequality replace the available skip weight by \(g_-=(w(a,u)-F(a,u))_+\). If \(a,u\le\delta\), this is at least \(1-2\delta-2m\delta>m\delta\ge\eta(a)\). Thus the auxiliary recovery shape is zero there, including any newly allowed \(u<a\); off that region its formula agrees with the old one. The recovery integral is unchanged for this choice of \(\eta\). The core integral gains \(2\int_{0<b<a\le\delta}ab\eta(a)\,db\,da=\int_0^\delta a^3\eta(a)\,da\) under the common symmetric pooled cap. Adding this to the defect computation gives an absolute gain
+\[
+ m\left(\frac{\delta^3}{6}-\frac{\delta^4}{3}+\frac{\delta^5}{10}\right)
+ +m^2\left(-\frac{\delta^4}{2}+\frac{2\delta^5}{15}\right)
+ +\frac{m^3\delta^5}{15}.
+\]
+After multiplying by \(120\) the fractional gain is \(0.03404836294\ldots\), so the limiting aperture coefficient improves to \(0.9922736223\ldots\). The same two-regime coverage and baseline conventions apply.
