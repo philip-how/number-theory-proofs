@@ -13,6 +13,8 @@ $$
        B_{C,r}(x)\frac{(\log\log x)^2}{\log x}.
 $$
 
+The final section improves the first-order constant below from \(2/r\) to \((2-\log3)/r\), including in the weighted criterion.
+
 **Theorem.** The number of pairs $(n,c)$ with $N\le n<2N$, $c\in C$ and $n!+c$ not $r$-free is at most
 $$
  \left(\frac{2\beta_{C,r}}r+o(1)\right)N
@@ -167,3 +169,56 @@ Indeed, the [checked effective-abc argument](effective-abc-high-square-witnesses
  \end{aligned}
 \]
 Use \(u/X\) bounded away from zero and infinity for the last two expansions; their endpoint shifts \(O(\lambda)\) cost \(O(X^{-2})\). Multiplying by \(\beta_0 N\log(2N)/r\) gives the stated saving, which dominates \(O(N/X)\) since \(\mu\to\infty\). This change uses the smaller height cap, not an improved frequency estimate for isolated factorial square hits.
+
+## Sharper first-order thresholds from spacing several prime contacts
+
+The first-order coefficient \(2/r\) above can be replaced by \((2-\log3)/r\), using the [sorted-gap argument for distinct valuation-one primes](factorial-exact-once-matchings-e2.md). In particular the support-envelope condition improves to
+\[
+ \beta_{C,r}<\frac{r|C|}{2-\log3}.
+\]
+It still requires an unproved bound on the actual union support. The improvement is first-order only: the earlier second-order estimates were made at the earlier threshold.
+
+### Variable-height capacity
+
+Put \(x_n=\log(n!)\), \(L=\log p\), and work on \(N\le n<2N\). In a fixed compact subinterval of \(0<\alpha<1\), consider primes with \(L=N^\alpha\). Order the rows hit by \(p^r\), retaining the labels \(c\). The crude transfer argument above gives every log-factorial gap \(G_i\ge rL-O_C(1)\). For an arbitrarily small fixed \(\eta>0\), choose a sufficiently large fixed \(K\). Then every group of \(K\) chronological gaps has total log-factorial span at least
+\[
+ \frac{K r L}{1-\alpha+\eta}.
+ \tag{*}
+\]
+Indeed, if a group already has this span there is nothing to check. Otherwise its physical span is \(O_{K,C,r}(L/\log N)\). Each constituent gap length \(h_i\) is \(\gg_{C,r} L/\log N\), and has a product \(P_i\) with a prime greater than the entire physical span. For this last fact, use \(\log\binom{n+h_i}{h_i}\ge h_i\log(n/h_i)\), while primes bounded by a fixed multiple of \(h_i\) could contribute only \(O(h_i)\) to this log, since each prime contributes at most \(\log(2N)\) by Legendre's formula and \(\log h_i\gg\log N\). The binomial coefficient divides \(P_i\). This prime is absent from every other gap product in that group.
+
+Write the endpoint shifts of gap \(i\) as \(a_i,b_i\), so \(a_iP_i\equiv b_i\bmod p^r\). For two different gaps the nonzero integer \(a_i b_jP_i-a_j b_iP_j\) is divisible by \(p^r\min(h_i,h_j)!\). It is nonzero by the private prime just found, and the two divisors are coprime because \(p>n\) on all hit rows. Taking logs of its magnitude and sorting \(g_i=G_i/(rL)\) into \(g_{(1)}\le\dots\le g_{(K)}\) gives
+\[
+ g_{(1)}\ge1-o(1),\qquad
+ g_{(i+1)}\ge 1+(\alpha-o(1))g_{(i)}-o(1).
+\]
+Here \(\log(h_i!)/G_i\ge\alpha-o(1)\) uniformly on the compact range. For large fixed \(K\) the mean of the lower bounds tends uniformly to \(1/(1-\alpha)\), which proves (*). In particular the number of hits is at most
+\[
+ (1-\alpha+\eta)\frac{N\log(2N)}{rL}+O(K).
+\]
+The same estimate on a compact range can use its lower endpoint as \(\alpha\). Splitting the ordered hits into \(K\) classes also makes (*) an individual spacing bound within each class.
+
+### Applying the capacity to the support
+
+Assume \(\beta=\beta_{C,r}<\infty\). Primes with \(\log p\le N^{1/3}\log N\) give \(o(N)\) hits, by the old \(O_C(N^{2/3})\) occupancy bound and the counting envelope. Above this height, sum the new capacity using a fixed finite partition in \(\alpha=\log L/\log N\) up to \(1-\delta\). In each bin, partial summation with \(B_{C,r}(e^L)\le(\beta+\varepsilon)L/(\log L)^2\) bounds its contribution by the corresponding integral against \(dL/(L(\log L)^2)\) times \(N\log(2N)(\beta+\varepsilon)/r\) and the bin's factor \(1-\alpha_{\rm lower}+\eta\). Boundary errors are \(O(N/\log N)\) per bin. The occupancy endpoint \(O(K)\) costs \(o(N)\) in total, since size alone bounds \(L=O_r(N\log N)\) and the total number of those primes is \(O_{C,r}(N/\log N)\). On the top bin \(1-\delta\le\alpha\le1+O_r(\log\log N/\log N)\), use the crude factor \(1\); its contribution after division by \(N\) is \(O_{C,r}(\delta)\). Refining the fixed partition and then sending \(\eta,\varepsilon,\delta\) to zero gives
+\[
+ \#\{(n,c):N\le n<2N,\ n!+c\text{ not }r\text{-free}\}
+ \le \left(\frac{\beta}{r}\int_{1/3}^1\frac{1-\alpha}{\alpha^2}\,d\alpha+o(1)\right)N
+ =\left(\frac{(2-\log3)\beta}{r}+o(1)\right)N.
+\]
+Dyadic summation gives the same normalized upper bound up to \(N\). For a single shift and \(r=2\), the lower density of squarefree rows is at least \(1-(2-\log3)\beta/2\).
+
+### The weighted criterion without a counting envelope
+
+For a fixed supported prime put \(L=\log p\). For rows up to \(L^{1+\delta}\), the crude separation in \(x_n\), and \(x_n\ge rL-O_C(1)\) at the first hit, give harmonic hit weight at most \((\delta+o(1))\log L/(rL)\), using \(1/(n\log n)\le1/x_n\). The old \(O_C(Y^{2/3})\) occupancy in each dyad \(Y\le n<2Y\) gives \(O_C(1/(L\log L))\) when summed over \(Y\ge L^3\).
+
+In the middle range put \(t=\log Y/\log L\in[1+\delta,3]\), so \(\alpha=1/t\). Within each of the \(K\) residue classes of the ordered hits, integrate \(1/x\) over disjoint intervals ending at the hit coordinates \(x_n\) and having width \(KrL/(1-1/t+\eta)\). This width is \(o(Y\log Y)\) uniformly, and the integral bounds the harmonic hit weight in that dyad by
+\[
+ \frac{(1-1/t+\eta+o(1))\log2}{rL}.
+\]
+Summing over dyads integrates \(1-1/t\) in \(t\); the increment in \(t\) is \(\log2/\log L\). Sending \(\eta,\delta\) to zero gives total per-prime capacity
+\[
+ \sum_{\substack{(n,c)\\p^r\mid n!+c}}\frac1{n\log n}
+ \le \left(\frac{2-\log3}{r}+o(1)\right)\frac{\log\log p}{\log p}.
+\]
+As throughout, omit the finitely many initial rows. Applying the same truncation \(n!+\max|c|\le X^r\) as in the earlier weighted criterion therefore replaces its necessary threshold \(r|C|/2\) by \(r|C|/(2-\log3)\), with no support-envelope hypothesis.
