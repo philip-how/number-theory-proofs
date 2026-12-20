@@ -104,7 +104,9 @@ For example, suppose \(d_X=e_X/(e_XX)^{1/4}\to d\) with \(0<d<\infty\), so \(\al
        \max\!\left\{Aq^{-5/4}y^{5/4},\,\frac{d}{q}y\right\}\,dy,
           \qquad y_0=\sqrt{km},\quad q=\sqrt{k/m}.
 \]
-This combines the two inverse-profile bounds in the same mean endpoint argument. It uses the upper-end width for the spacing term and does not claim that the resulting transition constant is optimal.## An angular correction makes the radial bound strictly stronger
+This combines the two inverse-profile bounds in the same mean endpoint argument. It uses the upper-end width for the spacing term and does not claim that the resulting transition constant is optimal.
+
+## An angular correction makes the radial bound strictly stronger
 
 In all the displayed inverse-profile constants one may replace \(S_4\) by \(S_4+3/10000\). At square depth the uncorrected-baseline examples therefore allow \(K<1.00685\) for one fixed \(|c|\ge2\) and \(K<1.94759\) for at least one sign in the opposite-shift menu. This correction shows that the radial Jensen bound cannot saturate the symmetric arithmetic cap: near equality would concentrate too much weight in near-balanced consecutive triples.
 
@@ -157,3 +159,48 @@ Indeed the [step-two endpoint setup](factorial-prime-power-resultant-aperture.md
                  t(y)=\left(\tfrac32 e[S_4+3/10000]\right)^{1/4}y^{5/4}.
 \]
 Its integral up to 1 is \(4/9\) times the coefficient. The Wilson capacity excess for the physical increment \(K n^{1/4}\log n\) is \(K/2\), since only one parity of complement buckets is used. Comparing it with the saved integral gives the stated bound. This is an uncorrected-band conclusion for each single unit shift, not the two-sign union conclusion of (1).
+
+
+## Central splits at several separations sharpen the angular correction
+
+In the preceding bounds one may replace \(S_4+3/10000\) by \(S_4+9/20000\). Thus at square depth the uncorrected-baseline ranges include every \(K<1.00716\) for a single fixed \(|c|\ge2\), \(K<1.94820\) for clearance of at least one of \(c,-c\) with \(|c|\ge2\), and \(K<0.68879\) in either of the parity-restricted single-unit-shift windows. These are local bands, not complete squarefreeness.
+
+Work in the same limit gap laws, with the same \(E,\Delta_j,D\) and angular cap. Set \(\delta=119/500\), and choose the symmetric continuous test \(h\) equal to one for relative imbalance at most \(\delta\), and zero for imbalance at least \(239/1000\). For the consecutive triple use the five span ratios
+\[
+ (x,y,z,s,t)=(U_0/2,U_1/2,U_2/2,V_0/3,V_1/3)
+\]
+in the notation of (7). Put \(P=2y\), \(Q=2x-2z-3s+3t\), and let \(W_1=\sum_i w_iD(r_i)\) on those five ratios with \(w=(1/40,1/80,1/40,1/81,1/81)\). Then \(\mathbb E W_1\le \Delta_2+2\Delta_3\), since the three two-span weights sum to \(1/16\). We claim
+\[
+ P^{-4} h(B/P)+48 W_1 > \frac{59446}{10^6}.
+ \tag{8}
+\]
+Inside the flat part of \(h\), keep only the central span term. The lower bound is the minimum over \(y>0\) of \((1/16+48/80)y^{-4}+(4\cdot48/80)y-5\cdot48/80\); it is \(3[(1+5/48)^{1/5}-1]\). Outside this part, reverse the gaps if necessary to take \(Q\ge\delta P\). Thus \(b\cdot r\ge0\) for \(b=(2,-2\delta,-2,-3,3)\). For \(l=1023/200000\), minimizing each term \(w_i D(r_i)-l b_i r_i\) over positive \(r_i\) gives
+\[
+ 48 W_1\ \ge\ 240\sum_i w_i\{(1-l b_i/(4w_i))^{4/5}-1\}.
+\]
+All bases are positive. This bound uses only a necessary constraint on the five ratios, so no independence between them is required.
+
+Next, for each \(k=2,\ldots,6\), keep the middle choice that splits a \(2k\)-gap span into the two consecutive \(k\)-gap spans \(A_k,B_k\). Put \(a_k=(k-1)/k^4\), \(W_k=\tfrac12 a_k[D(A_k/k)+D(B_k/k)]\), and let \(\lambda_2=\lambda_3=1/2\), \(\lambda_k=97/2\) otherwise. The expectation of \(W_k\) is at most \((k-1)\Delta_k\). Write \(P_k=A_k+B_k\) and \(R=(1+\delta)/(1-\delta)=619/381\). Inside the flat part of \(h\), Jensen's inequality and one-variable minimization give
+\[
+ P_k^{-4}h(A_k/P_k)+\lambda_k W_k
+ \ \ge\ 5\lambda_k a_k
+ \left[\left(1+\frac{(2k)^{-4}}{\lambda_k a_k}\right)^{1/5}-1\right].
+\]
+Outside the flat part use \(h\ge0\). After reversal the constraint is \(A_k/k\ge R B_k/k\). The strictly convex objective \(D(A_k/k)+D(B_k/k)\) has its unconstrained minimum at \((1,1)\), and its constrained minimum is on the ratio boundary (its sublevel sets are compact in the positive quadrant). Minimizing there yields the lower bound
+\[
+ 5\lambda_k a_k
+ \left[\left(\frac{R^{-4}+1}{2}\left(\frac{R+1}{2}\right)^4\right)^{1/5}-1\right].
+\]
+Both bounds exceed \(10^{-6}\) times, respectively for \(k=2,\ldots,6\), the integers \(3724,752,244,99,48\).
+
+For a rational certificate of all these constants, compare fifth powers of positive quantities. For the consecutive outside bound use the respective lower bounds
+\[
+   10^{-9}(917286454,\ 1038769744,\ 1081035226,\ 1241687326,\ 742520333)
+\]
+for \((1-l b_i/(4w_i))^{4/5}\): each fifth power is less than the fourth power of the corresponding rational base. Substituting these rational lower bounds gives more than \(59446/10^6\). For all the single fifth roots in the inside and \(k\ge2\) outside cases, compare the root's base with the fifth power of one plus the target divided by its prefactor. This verifies the constants without numerical integration.
+
+The selected triples lie at distinct endpoint separations \(2,4,\ldots,12\), and each selected triple is already among the triples charged by the old angular cap. The gap laws and exposure normalization are shared; a fixed boundary trim has vanishing relative size. The combined expected energy charge is at most \((97/2)E\), since the first term uses \(48(\Delta_2+2\Delta_3)\), the next two add \(\tfrac12(\Delta_2+2\Delta_3)\), and all other terms use distinct radial deficits with multiplier \(97/2\). With \(J=(239/1000)/4-(239/1000)^3/12\), averaging the six bounds gives
+\[
+  \frac{64313}{10^6}\le 6(S_4+E)J+(97/2)E.
+\]
+Using \(S_4<3/25\) yields \(E>9/20000\) by rational arithmetic. Substitution into the earlier inverse profiles gives the claimed bands. The same substitution works for growing depths wherever the original exposure limits applied.
