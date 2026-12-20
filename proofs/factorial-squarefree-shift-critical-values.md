@@ -53,3 +53,68 @@ For clarity, after dividing by the leading coefficient the roots have magnitude 
  O\!\left(\frac{B^2[H^3\log(2H)+H^2\log(2B)]}{\log Y}\right).
 \]
 For fixed \(B\), except at \(o(Y/\log Y)\) primes, each harmonic label occurs at most twice in any physical interval of width \(H=o(Y^{1/3}/(\log Y)^{1/3})\); if twice, the gap is exactly four and the shifts are opposite. Three occurrences would force a nonexceptional gap. If the menu contains no opposite pair, the maximum is one. The same maximum of one applies, even for signed menus, to primes \(p\equiv2,3\bmod5\) outside the exceptional set: the remaining lag-four polynomial requires a root of \(T^2+5T+5\), whose discriminant is \(5\). With growing menus, one sufficient density-one condition is \(B\le Y^\tau,\ H\le Y^\nu,\ 2\tau+3\nu<1\). These are constraints on pairs of actual contacts, not a test for the presence of an isolated one.
+
+
+## Nonzero harmonic differences without a difference-dependent minimum gap
+
+There is also a uniform improvement to the pair bound for nonzero label differences. If the squarefree shift menu has \(0<|c|\le B\), the minimum gap needed for the nonzero-resultant argument can be
+\[
+                         h_0(B)=O\!\left(1+\frac{\log(2B)}
+                                                   {\log\log(3B)}\right),
+\]
+**independent** of the size of the permitted harmonic differences. The earlier argument compared derivative magnitude against the difference cutoff; here it is the distinctness of the derivative values that matters.
+
+### Distinct derivatives at all roots of a small-level transfer
+
+For \(h\ge2\), put \(D_j=P_h'(-j)=(-1)^{j-1}(j-1)!(h-j)!\), let \(M=\min_j|D_j|\), and put
+\[
+                   \delta=\frac{1}{C h^2(1+\log h)^2}
+\]
+for a sufficiently large absolute constant \(C\). If \(0<|r|\le\delta M/4\) is real, all \(h\) roots \(x_j(r)\) of \(P_h-r\) are simple and real with \(|x_j(r)+j|<\delta\); furthermore their derivatives \(P_h'(x_j(r))\) are pairwise distinct.
+
+To prove this, for \(x=-j+u\) write \(P_h(x)=uD_jQ_j(u)\) with \(Q_j(u)=\prod_{i\ne j}(1+u/(i-j))\). On \(|u|\le\delta\),
+\[
+ Q_j=1+O(\delta(1+\log h)),\qquad
+ S_j:=Q_j'/Q_j=\sum_{i\ne j}(i-j+u)^{-1}
+       =S_j(0)+O(\delta),\qquad S_j'=O(1).
+\]
+The endpoint magnitudes and opposite signs ensure one root in each interval, and degree gives exactly one, simple. The derivative there is
+\[
+                  P_h'(x)=D_j Q_j(u)(1+uS_j(u)).
+\]
+The absolute values \(|D_j|\), after identifying reflected indices, are separated by a ratio at least \(1+1/h\), by the successive factorial ratios. Thus they cannot coincide after the stated perturbation. For even \(h\) reflected indices have opposite derivative signs, so they cannot coincide either.
+
+It remains to compare reflected indices for odd \(h\). Reflection takes \(x_j(-r)\) to \(x_{h+1-j}(r)\) and preserves the derivative value. An off-center \(j\) has
+\[
+   |S_j(0)|=\left|\sum_{k=1}^{h-j}1/k-\sum_{k=1}^{j-1}1/k\right|\ge 1/h .
+\]
+On its whole neighborhood the logarithmic derivative of \(P_h'\) is
+\[
+          \frac{P_h''}{P_h'}=\frac{2S_j+u(S_j^2+S_j')}{1+uS_j}
+                     =2S_j(0)+O(\delta(1+\log h)^2).
+\]
+It is bounded away from zero there for sufficiently large \(C\), so \(P_h'\) is strictly monotone on the neighborhood. The two roots \(x_j(r)\) and \(x_j(-r)\) are distinct. Their derivative values differ, settling the remaining reflected comparison.
+
+If \(r\) is a ratio of signed squarefree integers, and one of these roots had rational derivative, it would follow from the derivative's uniqueness that the root itself is rational: all its algebraic conjugates would have the same rational level and derivative. But for a reduced rational root \(a/b\) the denominator of \(P_h(a/b)\) is exactly \(b^h\); no prime dividing \(b\) divides any numerator factor \(a+bi\). For \(h\ge2\), the shift ratio therefore forces \(b=1\). At an integer argument, every nonzero product of \(h\) consecutive integers has magnitude at least \(h!\), incompatible with the level bound. We have proved
+\[
+            \operatorname{Res}(P_h-r,\ P_h'-v)\ne0
+                          \qquad\text{for every rational }v
+\]
+in the stated level regime. Finally, \(\log(\delta M/4)=h\log h-O(h)\) as \(h\to\infty\). For \(|r|\le B\), the level regime consequently holds for all \(h\ge h_0(B)\) with the threshold stated above.
+
+### Uniform pair count and a constant occupancy bound
+
+Suppose the harmonic difference \(H_{s+h}-H_s\) is represented by a nonzero integer \(d\) with \(|d|\le D\) at a pair of genuine contacts. Use the same \(Q_h=c_2P_h-(-1)^h c_1\) as before. The ratio and logarithmic derivative congruences give
+\[
+              Q_h(s)\equiv0\pmod{p^2},\qquad
+              Q_h'(s)-(-1)^h c_1d\equiv0\pmod p .
+\]
+For \(h\ge h_0(B)\) their resultant is nonzero, by the preceding claim, with log size
+\[
+                     O(h^2\log(2h)+h\log(2BD)).
+\]
+Indeed evaluate the second polynomial at the roots of the first, all of which are within \(\delta\) of the consecutive integer roots, and include the leading coefficient factor. Actual distinct physical starts give distinct units of resultant valuation by the original evaluation argument. Summing over the two shifts, over differences in \([-D,D]\setminus\{0\}\), and over the allowed gaps through \(H<Y\), the pair count for \(p\in[Y,2Y]\) is therefore
+\[
+ O\!\left(\frac{B^2D[H^3\log(2H)+H^2\log(2BD)]}{\log Y}\right).
+\]
+If the numerator is \(o(Y)\) and the zero-difference exceptional set in the preceding section is also \(o(Y/\log Y)\), then outside the combined exceptional primes every physical window of width \(H\) has only \(O(h_0(B))\) contacts whose harmonic labels lie in any one cyclic arc of diameter \(D\). Any pair separated by at least \(\max(5,h_0(B))\) would otherwise give a forbidden nonzero difference, or a forbidden zero difference with gap other than four. For a fixed shift menu the arc occupancy bound is now **constant** independently of \(D\). This still restricts pairs, not the first contact.
