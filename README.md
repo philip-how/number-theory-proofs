@@ -8,6 +8,8 @@ Proofs, LaTeX sources, and Lean formalizations collected in December 2026. The g
 
 - **Large private primes for all shifts on most rows of short factorial blocks.** More than half the rows in the stated blocks have, for every shift in a growing menu, their own large prime of valuation one dividing no other value in the block. The stronger version gives a lower bound for their total logarithmic mass, without using the full abc theorem. [Proof](proofs/factorial-local-private-critical-primes.md)
 
+- **A wider square-divisor-free band for at least one signed factorial shift.** Pooling the constant and alternating tests raises the added endpoint coefficient to any value below `0.983717` for fixed `|c| ≥ 2`. This is local in the prime, not full squarefreeness. [Proof](proofs/factorial-constant-alternating-pooled-aperture.md)
+
 - **A stronger count for reflected factorial square triples.** Opposite even-gap orders use a common resultant; joint square hits impose a higher valuation, with a separate logarithmic exclusion at the exact midpoint. [Proof](proofs/factorial-reflected-confluent-triple-resultants.md)
 
 - **Actual factorial divisors in adaptive bands.** A resultant bound allows moving targets, finite shift menus, and different depths in separately chosen prime bands. A square-depth refinement handles shared quadratic factors without dropping short hits. [Proof](proofs/factorial-adaptive-moving-shift-menus.md)
