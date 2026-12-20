@@ -121,3 +121,16 @@ This is a polynomial of degree \(p-1\), so interpolation at \(0,\ldots,p-1\) for
 This is \(-1/30\) at \(0,p-1\), and \(7/240\) at the midpoint, by the sum-of-cubes identity. Both are nonzero for \(p>7\), contradicting the coefficient requirement. The high-flatness cutoff leaves lower-depth nonsingular roots unconstrained.
 
 The estimates are about equality or constancy of full block profiles. Even the depth-two condition \(p^2\mid n!+c\) at block index zero does not require the profile to be flat; the nonsingular digit map in the [earlier analytic lift note](factorial-tame-harmonic-gamma-blocks.md) isolates this distinction.
+
+## Actual midpoint contacts through the fourth digit
+
+At \(p\equiv3\bmod4\), \(p\ge7\), put \(n=(p-1)/2\) and suppose \(n!\equiv\sigma\bmod p^E\), where \(\sigma\in\{1,-1\}\). Any such contact with \(E\ge2\) makes the entire profile flat modulo \(p^2\); if \(E\ge3\), it is flat modulo \(p^3\). At \(E\ge4\), either the entire profile is flat modulo \(p^4\), or the congruence \(F_p(n,k)\equiv\sigma\bmod p^4\) is satisfied exactly at the three block-index residues \(k=0,-1,-1/2\bmod p\).
+
+Here is the exact fourth-digit test. Write \(H_s=\sum_{a\le n}a^{-s}\), \(B_s^*=\sum_{a<p}a^{-s}\) in \(\mathbb Z_p\), and \(L(k)=\log(F_p(n,k)/n!)\), using the restricted analytic logarithm in the earlier block note. Reflection gives \(L(k)+L(-1-k)\equiv0\bmod p^E\): the reflected product is 1, and \(n!/\sigma\equiv1\bmod p^E\). In particular \(L(0)=0\) and \(L(-1)\equiv0\bmod p^E\). The degree-one polynomial for \(L/p\bmod p\) in that note must vanish at \(-1\) and at zero, hence vanishes identically. At the next depth \(L/p^2\bmod p\) is a polynomial of degree at most two whose quadratic term is \(-H_2/2=0\bmod p\); indeed doubling the midpoint sum gives the full even harmonic sum, which vanishes mod \(p\). Again evaluation at \(-1\) kills the linear term. The polynomial expansions have coefficientwise integral divisions here, as in the analytic lift note.
+
+For \(E\ge4\), \(L/p^3\bmod p\) is a cubic or lower polynomial, antisymmetric under \(k\mapsto-1-k\), and has zeros at \(0,-1,-1/2\). Its cubic coefficient, from the full-block expansion in the earlier note, is \(H_3/3-B_2^*/(6p)\bmod p\). Thus
+\[
+ L(k)/p^3\equiv\frac12\left(\frac{H_3}{3}-\frac{B_2^*}{6p}\right)
+                         k(k+1)(2k+1)\pmod p.
+\]
+For clarity, in Bernoulli notation the coefficient in parentheses is \(-7B_{p-3}/9\). Indeed the Fermat reduction and power-sum Bernoulli polynomial at \(1/2\), with \(B_j(1/2)=(2^{1-j}-1)B_j\), give \(H_3\equiv-2B_{p-3}\pmod p\). The full inverse-square congruence gives \(B_2^*/p\equiv(2/3)B_{p-3}\pmod p\) (see [Zhao, Theorem 2.15](https://arxiv.org/pdf/math/0301252#page=10)). These Bernoulli denominators are \(p\)-units. If the displayed coefficient vanishes modulo \(p\) there is flatness at the fourth digit; otherwise the three roots are distinct and simple. The latter case has three local analytic lift branches for higher precision, by ordinary simple-root lifting. None of these implications establishes that a midpoint owner of the stipulated depth exists, nor applies to a generic unpaired square owner.
