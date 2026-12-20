@@ -20,7 +20,9 @@ Proofs, LaTeX sources, and Lean formalizations collected in December 2026. The g
 
 - **Endpoint and interior prime bands cleared on the same factorial rows.** The sharper endpoint exclusion can be combined with a deterministic midpoint band and typical proportional interior bands. [Proof](proofs/factorial-endpoint-and-metric-corridors.md)
 
-- **Polynomial spacing for fixed-lag shared factorial squares.** The start rows of such pairs have a power-saving count; for one shift, even pairs using the same prime must be polynomially separated. This does not count isolated squares. [Proof](proofs/factorial-polynomial-spacing-shared-square-primes.md)
+- **Power-free polynomial values in short intervals.** The local count has error `O(H^(1/e+ε))` in any fixed positive-power interval of length H. The factorial application lets every fixed positive exponent of N! serve as the shift-search scale for squarefree prefixes; the shift still varies with N. [Proof](proofs/polynomial-radical-tail-and-powerfree-counts.md)
+
+- **Polynomial spacing for fixed-lag shared factorial squares.** There are `O(X^ε)` qualifying start rows for every fixed `ε>0`; for one shift, even pairs using the same prime must be polynomially separated. This does not count isolated squares. [Proof](proofs/factorial-polynomial-spacing-shared-square-primes.md)
 
 - **At most one prime square shared by rows in a growing factorial window.** For one fixed shift, at most one pair shares a square; windows starting at sufficiently large values of any fixed nonlinear polynomial have no such pairs. Isolated divisors are not covered. [Proof](proofs/factorial-growing-window-shared-prime-packing.md)
 
