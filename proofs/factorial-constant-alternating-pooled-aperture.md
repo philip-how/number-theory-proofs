@@ -1,0 +1,46 @@
+# Pooling constant and alternating shifts widens a factorial square-divisor gap
+
+*AI-assisted proof note. The result excludes square divisors only in a band just above the factorial row. It does not give a fully squarefree value.*
+
+Fix an integer \(|c|\ge2\) and put
+\[
+ f_0(n)=c,\qquad f_1(n)=c(-1)^n,\qquad
+ G_*(n)^2\bigl(\log G_*(n)-3/2\bigr)=2n(\log n-1),
+\]
+where \(G_*(n)\) is the large positive solution, so \(G_*(n)\sim2\sqrt n\). For every fixed
+\[
+                  K<\frac29\,384^{1/4}=0.9837172619\ldots
+\]
+and all sufficiently large \(X\), at least \(\gg_{K,c}X^{3/4}\log X\) rows \(n\le X\) have no prime square \(p^2\) dividing **at least one** of \(n!+f_0(n)\) and \(n!+f_1(n)\) with
+\[
+                  n<p\le n+G_*(n)+K n^{1/4}\log n .
+\]
+Thus at least one of \(n!+c,n!-c\) is clear in that band on those rows. On even rows the two tested values coincide. Neither simultaneous clearance nor clearance for a preselected constant shift is claimed.
+
+## The pooled triple budget
+
+Use the complement, signed transfer, and moving box of the [full-parity endpoint theorem](factorial-full-parity-resultant-aperture.md), with square depth and both families. In an aperture the complements \(s=p-1-n\) are positive and \(\asymp\sqrt p\). At gaps \(a,b\), put \(Z=s-p\). Then the pair of transfer equations is
+\[
+ P_a(Z)=\epsilon_a,\qquad P_b(Z+a)=\epsilon_b,\qquad
+ P_h(Z)=\prod_{j=1}^h(Z+j),
+\]
+modulo \(p^2\). In family 0 one has \(\epsilon_h=(-1)^h\); in family 1 one has \(\epsilon_h=1\). Discard the \(o(1)\) normalized incidence contribution of gaps below four exactly as in the full-parity proof. The ordered resultant is then nonzero and has log height at most \(ab\log(a+b+2)\).
+
+The formal reflection \(Z\mapsto-1-a-b-Z\) interchanges the blocks and multiplies the corresponding target signs by their gap parities. It therefore pairs family 0 of order \((a,b)\) with family 1 of order \((b,a)\), and conversely. For any fixed prime the original evaluation residues are \(s\asymp\sqrt p\) whereas the reflected residues are \(p-1-s-a-b\) near \(p-\sqrt p\). They are disjoint; within either list the physical starts are distinct. Thus the Vandermonde evaluation in the existing proof charges the *sum* of both lists to one resultant, with two units of valuation per evaluation. The possible equality of tested values at an even row does not identify a low evaluation residue with a reflected high residue.
+
+For both gaps even one may simply keep the two existing separate within-family pools; they already halve the ordered budget. For a gap pair with at least one odd gap, use the new cross-family pools. The two classes \((0,a,b)\leftrightarrow(1,b,a)\) and \((1,a,b)\leftrightarrow(0,b,a)\) are counted once each. Equal gaps form a negligible diagonal of the homogeneous gap sum (or can be paired directly across families). Therefore the average of the two families has reflection factor \(1/2\) across the entire gap sum, instead of the single-family factor \(7/8\). The triangular box weight and the endpoint exposure upper bound depend only on \(a+b\), so this pooling remains valid in the [logarithmically weighted endpoint average](factorial-logarithmic-resultant-averaging.md), without changing the averaging measure.
+
+## Converting the pooled average to clean rows
+
+Keep the fixed-depth normalization \(L_Y=Y^{1/4}\), \(H_Y=L_Y\log Y\). In the average of the two normalized cumulative incidence profiles the available-prime term remains \(2t/w\): apply it separately and average. The arithmetic triple term is now at most
+\[
+                 \frac{B(\gamma)}{1920}\,w^4 ,
+\]
+where \(B(\gamma)\) is the logarithmic averaging factor in the earlier note, tending to \((4/5)^4\) as \(\gamma\downarrow0\). This replaces \(7B(\gamma)/7680\) in the single-family argument. Equivalently, the factor \(1/4\) from the resultant height at scale \(Y^{1/4}\), the factor \(1/2\) from square depth, the pooled reflection factor \(1/2\), and the integral \(1/120\) give \(1/1920\). Apply the inverse-profile integration to the **averaged** incidence profile. For a profile upper bound \(2t/w+Cw^4\), its integrated inverse up to unit capacity is \(D=\tfrac89 C^{-1/4}/5^{5/4}\). Letting \(\gamma\) decrease gives
+\[
+             D\longrightarrow
+             \frac89\,\frac{(1920/(4/5)^4)^{1/4}}{5^{5/4}}
+             =\frac29\,384^{1/4}.
+\]
+
+Both families have nonvanishing Wilson markers and the same normalized marker capacities and capacity excess \(K\) over the row mass, since \(|c|\ge2\). That part of the existing argument is linear and applies to the average. With fixed \(\gamma>0\) small enough that \(D>K\), it yields an endpoint \(Y\in[\gamma X,X]\) at which the average number of clean rows in the two families is at least \((D-K-o(1))Y^{3/4}\log Y\). The union of the two sets of clean rows has at least that size. Hence it is \(\gg X^{3/4}\log X\), as claimed. The improvement comes from sharing the odd-gap resultants across the two tests, not from an estimate excluding unpaired square divisors outside the band.
