@@ -1,6 +1,6 @@
 # Private valuation-one primes in auxiliary families of actual factorial square owners
 
-*AI-assisted proof note. The main result uses the direct cyclic simple-prime estimate, not the full abc theorem. The exterior-offset extension below permits arbitrarily large polynomial-size banks even at owners just above (n). It describes consequences of an actual square owner; it does not exclude that owner.*
+*AI-assisted proof note. The main result uses the direct cyclic simple-prime estimate, not the full abc theorem. The exterior-offset extension below permits arbitrarily large polynomial-size banks even at owners just above `n`. It describes consequences of an actual square owner; it does not exclude that owner.*
 
 Fix \(c\ne0\), put \(F=n!\), \(L=\log F\), \(s=\operatorname{sgn}(c)\), and suppose \(p>n\) is prime with \(p^2\mid F+c\). As in the [universal cofactor construction](factorial-universal-cofactor-families.md), put \(Q=(F+c)/(|c|p^2)\), and for integers \(a\le p/2\) with \(|c|a\mid F\) set
 \[
