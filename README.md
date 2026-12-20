@@ -4,6 +4,8 @@ Proofs, LaTeX sources, and Lean formalizations collected in December 2026. The g
 
 ## Selected results
 
+- **Complete prime-exclusion intervals at rational factorial anchors.** On a large family of primes, each rational anchor in the stated growing denominator range has a whole clean interval on both sides, simultaneously for many shifts. The exclusion is for the selected prime, not for every square divisor. [Proof](proofs/factorial-clean-rational-anchor-intervals.md)
+
 - **Distinct valuation-one primes across factorial intervals of ratio below `e²`.** For any fixed finite shift menu, every row in the interval can be assigned a different prime that divides its shifted factorial exactly once. The wider matching uses spacing between repeated prime contacts; it does not rule out another squared prime. [Proof](proofs/factorial-exact-once-matchings-e2.md)
 
 - **Exact paired factorial exclusions at twentieths and twenty-fourths.** For the specified matched rational anchors, neither unit shift can give simultaneous prime divisors in the twentieth case; the twenty-fourth case has only the prime 11 as a first-power exception, and no paired square contact at two positive rows. Fixed offsets reduce to quadratic norm equations. [Exact phases](proofs/factorial-twentieth-and-twenty-fourth-orbit-phases.md) · [Smaller fields for general orbit bounds](proofs/factorial-orbit-valuation-stabilizers.md) · [43-anchor trace test](proofs/factorial-packet-trace-exclusions.md) · [Lean-checked arithmetic](formal/FactorialOrbitPhases/BUILDING.md)
