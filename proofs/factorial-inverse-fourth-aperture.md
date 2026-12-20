@@ -104,27 +104,41 @@ For example, suppose \(d_X=e_X/(e_XX)^{1/4}\to d\) with \(0<d<\infty\), so \(\al
        \max\!\left\{Aq^{-5/4}y^{5/4},\,\frac{d}{q}y\right\}\,dy,
           \qquad y_0=\sqrt{km},\quad q=\sqrt{k/m}.
 \]
-This combines the two inverse-profile bounds in the same mean endpoint argument. It uses the upper-end width for the spacing term and does not claim that the resulting transition constant is optimal.
+This combines the two inverse-profile bounds in the same mean endpoint argument. It uses the upper-end width for the spacing term and does not claim that the resulting transition constant is optimal.## An angular correction makes the radial bound strictly stronger
 
-## An angular correction makes the radial bound strictly stronger
+In all the displayed inverse-profile constants one may replace \(S_4\) by \(S_4+3/10000\). At square depth the uncorrected-baseline examples therefore allow \(K<1.00685\) for one fixed \(|c|\ge2\) and \(K<1.94759\) for at least one sign in the opposite-shift menu. This correction shows that the radial Jensen bound cannot saturate the symmetric arithmetic cap: near equality would concentrate too much weight in near-balanced consecutive triples.
 
-In all the displayed inverse-profile constants one may replace \(S_4\) by \(S_4+7/100000\). At square depth the uncorrected-baseline examples therefore allow \(K<1.0063714\) for one fixed \(|c|\ge2\) and \(K<1.9466609\) for at least one sign in the opposite-shift menu. This small correction shows that the radial Jensen bound cannot saturate the symmetric arithmetic cap: near equality would concentrate too much weight in near-balanced consecutive triples.
+Fix a positive \(t\)-slice and a positive limiting density \(y\), and scale each elementary gap in units of \(W_Y\) by dividing by \(\mu=qt/(wy)\) (using the upper endpoint of the slice before refining). In the weighted empirical distributions of consecutive gap tuples, the mean of every coordinate is at most \(1+o(1)\), by the same span and available-prime calculation. Removing the finitely many boundary starts per prime, and any forbidden bounded gaps as above, does not change normalized tuple distributions for every fixed length. Markov tightness and a diagonal subsequence give limit distributions with mean coordinate at most 1 and consistent laws for each translated finite subtuple. All cap comparisons may first be made for bounded continuous kernels, then for the inverse fourth power by truncation and monotone convergence. In particular, zero spans have zero measure in any law with finite inverse fourth moment.
 
-Fix a positive \(t\)-slice and a positive limiting density \(y\), and scale each elementary gap in units of \(W_Y\) by dividing by \(\mu=qt/(wy)\) (using the upper endpoint of the slice before refining). In the weighted empirical distributions of consecutive gap tuples, the mean of every coordinate is at most \(1+o(1)\), by the same span and available-prime calculation. Removing the finitely many boundary starts per prime, and any forbidden bounded gaps as above, does not change normalized tuple distributions for every fixed length. Markov tightness and a diagonal subsequence give limit distributions with mean coordinate at most 1 and consistent laws for each translated finite subtuple. All of the following cap comparisons may first be made for bounded continuous kernels, and then for the inverse fourth power by truncation and monotone convergence. In particular, zero limiting spans have zero measure wherever the inverse fourth cap is finite.
-
-Let \(U_\ell\) be the normalized length of \(\ell\) consecutive gaps in such a limiting law. In the fixed-depth units set \(\mathcal B=R_{\rm eff}q^5t^4/(16e y^5)\). The radial test and endpoint envelope above give
+Fix the depth for notation and set \(\mathcal B=R_{\rm eff}q^5t^4/(16e y^5)\). In the variable-depth units replace \(R_{\rm eff}/e\) by \((1+\alpha)R_{\rm eff}\). Let \(U_\ell\) denote a normalized span of \(\ell\) consecutive gaps. The radial test gives
 \[
        \sum_{\ell\ge2}(\ell-1)\mathbb E U_\ell^{-4}
-               \le \mathcal B/6.
+               \le \mathcal B/6 .
 \]
-To see the angular version, in polar gap coordinates \((a,b)=(ru,r(1-u))\) multiply the radial kernel by any continuous symmetric \(0\le h(u)\le1\). The same envelope bound factors as \(\tfrac14\int u(1-u)h(u)\,du\). Thus the corresponding angular test, even just on consecutive triples, has weight at most \(\mathcal B\int u(1-u)h(u)\,du\). In the growing-depth units replace \(R_{\rm eff}/e\) by \((1+\alpha)R_{\rm eff}\) in \(\mathcal B\).
+For the angular version, multiply the radial test by any continuous symmetric \(0\le h(u)\le1\), where \(u=a/(a+b)\). The logarithmic exposure envelope factors into the radial bound and \(\int u(1-u)h(u)\,du\). In particular the normalized consecutive-triple expectation \(\mathbb E[U_2^{-4}h(u)]\) is bounded by \(\mathcal B\int u(1-u)h(u)\,du\). One can first use a continuous radial cutoff vanishing at zero to extend the product shape through the origin and then let the cutoff shrink.
 
-Put \(E=\mathcal B/6-S_4\), and \(\Delta_\ell=\mathbb E U_\ell^{-4}-\ell^{-4}\). All \(\Delta_\ell\ge0\) and \(\Delta_2+2\Delta_3\le E\). For the convex tangent defect \(d(r)=r^{-4}+4r-5\), one has \(\mathbb E d(U_\ell/\ell)\le\ell^4\Delta_\ell\), using \(\mathbb E U_\ell\le\ell\). Take \(x=8/125\) and \(z=63/500\), and consider four consecutive normalized gaps \(A,B,C,D\). With probability at least \(1-5000E\), all three consecutive two-gap spans differ from 2 by at most \(x\) and both consecutive three-gap spans differ from 3 by at most \(z\). Indeed \(d\) is monotone away from 1 and the smaller of \(d(1-v),d(1+v)\) is \(d(1+v)\) for \(0<v<1\). Apply Markov and the union bound, with \(48/d(1+x/2)<5000\) and \(81/d(1+z/3)<5000\).
-
-On this event \(A+B\le2+x\), \(A+B\ge2-x\), and \(|A-B|\le2(x+z)\): the difference of the first two single gaps equals the difference of the two three-gap spans plus the difference of the last two two-gap spans. Hence \(|A-B|/(A+B)\le2(x+z)/(2-x)<0.1963\). Choose a continuous symmetric angular cutoff that is 1 there and is supported in \(2/5<u<3/5\), equivalently imbalance \(<1/5\). The consecutive triples from the event give at least \((1-5000E)/(2+x)^4\) in this test, whereas the arithmetic cap is at most \(\mathcal B\int_{2/5}^{3/5}u(1-u)\,du=\mathcal B(37/750)\). If the former bound is negative the inequality remains valid. With \(J_0=(2+x)^4(37/750)\), it follows that
+Put \(E=\mathcal B/6-S_4\), and \(\Delta_\ell=\mathbb E U_\ell^{-4}-\ell^{-4}\). All \(\Delta_\ell\ge0\) and \(\Delta_2+2\Delta_3\le E\). For the tangent defect \(D(r)=r^{-4}+4r-5\), one has \(\mathbb E D(U_\ell/\ell)\le\ell^4\Delta_\ell\). Consider four consecutive normalized gaps \(A,B,C,D'\), and write \(U_0=A+B,\ U_1=B+C,\ U_2=C+D',\ V_0=A+B+C,\ V_1=B+C+D'\). Set
 \[
-       E\ge \frac{1-6S_4J_0}{5000+6J_0}
-          >\frac{1-(18/25)J_0}{5000+6J_0}
-          > \frac7{100000}.
+ E_{\rm loc}=\frac1{48}\sum_{i=0}^2 D(U_i/2)+
+                  \frac1{81}\sum_{i=0}^1 D(V_i/3).
 \]
-For the numerical comparisons one can bound \(S_4<3/25\) by the first 100 terms and the integral bound for \(\sum_{\ell>100}\ell^{-3}\); the remaining comparisons are rational. This proves the stricter profile, using finite truncations and endpoint parameters as in the main argument for any strict cutoff below the improved coefficient.
+Its expectation is at most \(\Delta_2+2\Delta_3\le E\).
+
+Let \(P=B+C\), \(Q=B-C=(U_0-U_2)-(V_0-V_1)\), and choose \(h\) equal to 1 at relative imbalance \(|Q|/P\le 6/25\), continuous, and zero at imbalance at least \(241/1000\). Pointwise,
+\[
+                    P^{-4}h(B/P)+61E_{\rm loc}\ge 61/1000.
+ \tag{7}
+\]
+For \(E_{\rm loc}\ge1/1000\) this is immediate. Otherwise all five span ratios are in \([0.9,1.1]\), since \(D(1.1)>81/1000\) and \(D(0.9)>D(1.1)\). On that interval \(D(r)\ge(83/10)(r-1)^2\): integrate the decreasing second derivative \(20r^{-6}\) to see that the smallest quadratic ratio is achieved at \(r=1.1\), and check that rational value. In particular Cauchy's inequality on the four span deviations other than \(U_1\) gives
+\[
+ E_{\rm loc}\ge a(P-2)^2+\frac{83}{10\cdot1842}Q^2,\qquad a=\frac{83}{10\cdot192}.
+\]
+Here \(1842=2\cdot192+2\cdot729\) is the sum of the four reciprocal quadratic weights before the common \(83/10\) factor. If \(|Q|\ge(6/25)P\), the right side is at least \(4ab/(a+b)>1/1000\), where \(b=(83/(10\cdot1842))(6/25)^2\), a contradiction. Hence \(h=1\). The convex tangent \(P^{-4}\ge1/16-(P-2)/8\) and the \(a(P-2)^2\) term give the lower bound \(1/16-(1/64)/(4\cdot61a)>61/1000\), proving (7).
+
+The angular integral is at most \(J_0=(241/1000)/4-(241/1000)^3/12\). Averaging (7) and applying the angular cap yields \(61/1000\le\mathcal B J_0+61E\), so
+\[
+ E\ge \frac{61/1000-6S_4J_0}{61+6J_0}
+   > \frac{61/1000-(18/25)J_0}{61+6J_0}
+   > 3/10000 .
+\]
+Here \(S_4<3/25\) follows from the first 100 terms plus the integral bound for the remaining cube tail; the final numerical inequalities are rational. As with the radial profile, taking sufficiently large fixed span truncations, fixed kernel cutoffs and endpoint parameters justifies any strict cutoff below the displayed improved coefficient.
