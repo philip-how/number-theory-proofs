@@ -31,3 +31,30 @@ lake env lean ../FactorialRadicalDeficit/FactorialRadicalDeficit.lean
 Alternatively use `lake env lean /path/to/FactorialRadicalDeficit.lean` from a Mathlib checkout at that pinned commit. The file depends only on Mathlib; all abc-dependent results use an explicit theorem hypothesis, and the purely elementary results require none.
 
 On 21 December 2026 the file compiled with Lean 4.29.0 and the indicated Mathlib revision. All 34 `#print axioms` checks list only the standard axioms `propext`, `Classical.choice`, and `Quot.sound`. The source contains no `sorry` or `admit`. The independently verified external rational abc theorem is used as a hypothesis, not taken as a private additional axiom. The growing-degree and matching extensions in the mathematical notes remain conventional proofs.
+
+
+## Effective polynomial radical packing and shared factorial contact
+
+Source: [FactorialContactPacking.lean](FactorialContactPacking.lean). Companion to the [explicit subpower factorial-prefix and shared-contact note](../../proofs/factorial-effective-prefix-and-contact-packing.md). This file imports the earlier elementary radical machinery. Its non-elementary input is the explicit *hypothesis* `PolynomialRadical`, the integer specialization at \(t=1\) of [CastRingHomSeparableCondition_8](https://github.com/AndrewVSutherland/alpoge-anon-claude/blob/d4095ece07abc1a29b3b774a14932f72dc158b13/projects/05-szpiro-fueter-polya-faltings-cosets/src/P/ExplicitAbcCorollaries/PowerFreeValueCounts/ArithmeticExplicitInequalities.lean) with [arithmeticVariants_18](https://github.com/AndrewVSutherland/alpoge-anon-claude/blob/d4095ece07abc1a29b3b774a14932f72dc158b13/projects/05-szpiro-fueter-polya-faltings-cosets/src/P/DiophantineApplications/PowerFreeValueDensities/IntegerAndPrimeArguments.lean). It uses the exact triple tower \(E(q)=3qT_3(4+600(q+7)^2)\); it does not declare the external theorem as an axiom or reprove it.
+
+Principal theorems in namespace `FactorialContactPacking`:
+
+- `packing_log_bound`: constructs the product of distinct linear shifts, proves separability, proves its coefficient and degree bounds, and bounds the sum of logarithmic charges of arbitrary (possibly repeated or composite) square-divisor bases by the explicit polynomial radical budget.
+- `marked_block_card_lt`, `marked_interval_card_le`: derives the finite count of marked integers in a block and then the explicit interval count \((L/D+1)(r-1)\), with natural-number division. These are the finite packing/counting steps behind the large-square tail in the prefix proof.
+- `prefix_budget_interval_count`: verifies the finite inequalities used to convert the prefix height and logarithmic parameter constraints into that interval count.
+- `polynomial_log_deficit_bound`, `two_polynomial_square_contacts`: the logarithmic inequality for arbitrary separable products and the two-square-contact charge, allowing the two square bases to coincide.
+- `shared_factorial_divisor_dvd_transfer`: proves directly, without an abc hypothesis, that any common integer divisor of two actual signed shifted factorials divides their transfer polynomial value.
+- `leading_coefficient_min`: the elementary inequality \(200(t+2)^3\ge1350(t+1)^2\) for real \(t\ge0\), which explains the leading inner tower coefficient when \(t=1\) is chosen in this packing scheme.
+
+The asymptotic choice of parameters, Bonferroni/prime-shift sieve, and transfer-factor separation and clustering applications in the proof note remain conventional mathematics, not all formalized as a single Lean theorem. There is no claim of fixed-shift squarefree infinitude.
+
+### Reproduce the companion
+
+In a Mathlib checkout at the commit and Lean version above, copy both `FactorialRadicalDeficit.lean` and `FactorialContactPacking.lean` into the project root (after obtaining the required Mathlib compiled imports), then run:
+
+```sh
+lake env lean -o .lake/build/lib/lean/FactorialRadicalDeficit.olean FactorialRadicalDeficit.lean
+lake env lean FactorialContactPacking.lean
+```
+
+On 21 December 2026 the exact published source was read back and compiled with Lean 4.29.0 and Mathlib commit `8a178386ffc0f5fef0b77738bb5449d50efeea95`. Its thirteen `#print axioms` checks list only `propext`, `Classical.choice`, and `Quot.sound`; no `sorry` or `admit` occurs in the source.
