@@ -1,0 +1,104 @@
+# Sharp odd-valuation mass for factorial intervals and primitive Pell units
+
+*AI-assisted mathematical note. Unconditional; independently AI-audited. This is a result for products of consecutive integers, not a squarefree-infinitude proof for shifted factorials or a solution of Erdős #1102.*
+
+Write \(W(A)=\sum_{p:\,v_p(A)\ {\rm odd}}v_p(A)\log p\). There is an absolute \(\kappa<1/5\) such that, uniformly for integers \(0\le m<n\), \(n-m\ge n^\kappa\),
+\[
+ \frac{W(n!/m!)}{\log(n!/m!)}\ge \log(3/2)-o(1).
+ \tag{1}
+\]
+The constant is sharp: along \(n=3m\) the ratio tends to \(\log(3/2)\). For \(\binom nm\), uniformly for \(\min(m,n-m)\ge n^\kappa\), the corresponding mass fraction tends to **one**. These statements continue to hold after division by any fixed positive integer whenever the quotient is integral.
+
+In consequence, for both of these families \(A\), and for either sign \(s\in\{-1,1\}\), put \(A=dU^2\), \(A+s=DR^2\) with \(d,D\) squarefree, and \(\Delta=dD\). For all sufficiently large \(n\), the unit
+\[
+ \epsilon=(R\sqrt D+U\sqrt d)^2=2A+s+2UR\sqrt\Delta
+\]
+is the fundamental totally positive norm-one unit in the full ring of integers of \(\mathbb Q(\sqrt\Delta)\), except possibly when \(s=1\) and \(D=1\). In that exceptional case it is the second or fourth power of the fundamental norm-one unit for the factorial interval, and exactly the second power for the binomial family. This is a pointwise, uniform primitivity theorem; it does not decide the squarefree status of \(A+s\).
+
+## 1. Prime-phase input and weights
+
+We use the reciprocal-phase prime-sum method (fixed derivative estimate and Vaughan's identity) in [Ma Yicen, arXiv:2609.37460, Theorem 3.1](https://arxiv.org/abs/2609.37460) and the [factorial valuation mass note](factorial-valuation-mass-pell-primitivity.md). Ma's Theorem 1.1 proves in his research preprint the fixed-band valuation residue distribution for a single factorial (the qualitative Berend–Harmse conjecture). Here we need the extension to two possibly rationally related indices, with their difference allowed to vary across polynomial scales.
+
+The derivative argument has the following useful uniform version. On a dyadic scale \(p\asymp P\), suppose that a finite reciprocal phase \(\sum_j C_j(n)p^{-j}\) has one term dominant in normalized magnitude by a ratio tending to infinity, and its normalized magnitude \(F=|C_{j_0}(n)|P^{-j_0}\) satisfies \(P^{c_0}\ll F\ll P^{C_0}\) for fixed positive \(c_0,C_0\). Then on every subinterval of the dyadic scale its prime sum weighted by \(\log p\) is \(O(P^{1-\sigma})\) for some fixed \(\sigma>0\). The dominant term need not be the smallest reciprocal power. To verify this version, fix a derivative order \(r>4C_0+4\). In a Type I sum, differentiation in the inner variable of scale \(M\gg P^{1/4}\) gives a constant-sign derivative of size \(F M^{-r}\). In a Type II sum, Cauchy–Schwarz leaves a difference of phases with other variables \(\ell_1,\ell_2\asymp L\gg P^{1/4}\), \(ML\asymp P\). Every normalized derivative acquires a factor comparable to \(|\ell_1-\ell_2|/L\) by the mean value theorem, with constants depending only on the fixed indices and order. The same term is still dominant. Discard pairs with \(|\ell_1-\ell_2|\le L P^{-c_0/2}\), including the diagonal, at a power-saving cost; on other pairs the new magnitude is bounded between fixed positive powers of \(P\). The fixed-order derivative estimates of Ma's Lemma 2.1 (or the estimates in the companion note) apply on every inner subinterval, giving a power saving. The remaining coefficients and number of dyadic pieces cost only logarithms. Prime powers of exponent at least two contribute \(O(P^{1/2}\log^2 P)\) to the von Mangoldt sum and can be removed. This also proves the version where smaller contributions have first been combined within the same reciprocal power. Partial summation gives equidistribution under weight \((\log p)/p\), since the zero frequency on full dyadic intervals tends to \(\log2\).
+
+Let \(h=n-m\) and \(F_{n,m}=n!/m!\). Legendre's formula gives, for \(p\le n\),
+\[
+ v_p(F_{n,m})=\sum_{j\ge1}\left(\lfloor n/p^j\rfloor-\lfloor m/p^j\rfloor\right)
+  =h/p+O(h/p^2+\log n/\log p).
+\]
+Consequently on primes \(p\le h\) the total absolute error in the weight \(v_p(F_{n,m})\log p\) versus \(h(\log p)/p\) is \(O_\kappa(h)\), using \(\pi(h)\log n=O_\kappa(h)\). If \(h\asymp n\), this error is \(O(n)\) even through \(p\le n\). Also \(\log F_{n,m}\sim h\log n\) uniformly in the stated range: for \(h=o(n)\) this follows by summing \(\log k\) over the interval, and for \(h\asymp n\) by Stirling's formula.
+
+We use logarithmic prime coordinate \(t=\log p/\log n\). Discarding finitely many intervals of total width \(o(1)\) in this coordinate costs \(o(h\log n)\) in all ranges where the above approximation is used. More precisely, first discard fixed narrow neighborhoods and \(t\) near zero, work with fixed positive slack on the remaining bands, then shrink the discarded width after taking \(n\to\infty\). The number of active reciprocal powers is then bounded. Mertens' prime estimate gives each band \((t_1,t_2)\) normalized mass \(t_2-t_1\).
+
+## 2. Long intervals: exact rational-ratio bias
+
+Pass to any subsequence with \(m/n\to\lambda<1\). On a power band strictly between \(1/(J+1)\) and \(1/J\), \(J=\lfloor1/t\rfloor\). If \(\lambda\) is irrational, the active coordinates \(n/p^j,m/p^j\) for \(1\le j\le J\) are jointly equidistributed modulo 2: in any fixed nonzero Fourier mode the first active coefficient \(u_j n+v_j m\) is asymptotically a nonzero constant times \(n\); higher reciprocal powers are smaller. Thus the parity of the valuation is uniform.
+
+If \(\lambda=a/b\in(0,1)\) is reduced rational, write \(E=bm-an=o(n)\) and pass further to a subsequence on which
+\[
+ \theta=\lim \frac{\log(2+|E|)}{\log n}\in[0,1].
+\]
+Let \(x_j=n/(bp^j)\) and \(y_j=E/(bp^j)\). The valuation parity is
+\[
+ \prod_{j=1}^J \sigma(bx_j)\,\sigma(ax_j+y_j),
+ \qquad \sigma(x)=(-1)^{\lfloor x\rfloor},
+ \tag{2}
+\]
+where the product is \(+1\) for even valuation. The \(x_j\) are all active on the band; \(y_j\) is active for \(jt<\theta\) and tends uniformly to zero for \(jt>\theta\), with fixed slack. We assert joint equidistribution modulo 2 of the \(x_j\) and the active \(y_j\). In a Fourier mode, the possible powers of \(n\) governing its normalized magnitudes are \(1-jt\) and \(\theta-kt\). Remove small neighborhoods of their finitely many crossover points and of the active/inactive endpoints. Among the remaining nonzero terms there is a dominant term separated by a power, except for two terms with the same reciprocal index when \(\theta=1\). Those combine into a coefficient with the \(n\)-term dominant by \(E=o(n)\), or consist of the \(E\)-term alone. The active exponents are all bounded away from zero, so the prime-phase estimate of Section 1 applies uniformly on dyadic pieces. By the Weyl criterion this proves joint equidistribution. Replacing inactive \(y_j=o(1)\) by zero in (2) is legitimate away from small neighborhoods of the finitely many jump hyperplanes; their torus measure can be made arbitrarily small by the same equidistribution. 
+
+If \(t<\theta\), at least \(y_1\) is active and the average of the product is zero, by integration over that independent coordinate. If \(t>\theta\), all \(y_j\) tend to zero and the product mean is \(\mu^J\), where
+\[
+ \mu=\frac12\int_0^2 \sigma(bx)\sigma(ax)\,dx
+ =\begin{cases}1/(ab),&a,b\ \text{odd},\\0,&\text{otherwise}.\end{cases}
+\]
+For the second case translation by one changes the sign of the integrand. For the first case use the \(L^2\) Fourier series \(\sigma(x)=(4/\pi)\sum_{r\ge1\ {\rm odd}}\sin(\pi r x)/r\). Orthogonality leaves \(r a=s b\); the reduced pair \(a,b\) is odd and the common multiplier runs over odd positive integers, giving \((8/\pi^2ab)\sum_{k\ {\rm odd}}1/k^2=1/(ab)\). If \(\lambda=0\), instead regard \(m\) itself as a residual index on a polynomial scale \(n^{\theta+o(1)}\); the same dominance and separated-coordinate argument gives mean zero, because the \(n/p\) coordinate is independent and the \(m/p^j\) coordinates are either independent or inactive. Floors at the inactive positive residuals are zero for large \(n\).
+
+It follows, using the weights of Section 1 and allowing the discarded band widths to shrink, that the exact limit on the specified rational subsequence is
+\[
+ \frac{W(F_{n,m})}{\log F_{n,m}}
+ \longrightarrow \frac12-\frac12\int_\theta^1 \mu^{\lfloor1/t\rfloor}\,dt.
+ \tag{3}
+\]
+For irrational \(\lambda\), or \(\lambda=0\), the limit is \(1/2\). For \(\mu>0\) we have \(\mu\le1/3\): \(1\le a<b\), odd and coprime. The most negative bias is \(\theta=0,\mu=1/3\). Indeed
+\[
+ \sum_{J\ge1}\frac{\mu^J}{J(J+1)}
+ =1+(1/\mu-1)\log(1-\mu),
+\]
+so the smallest possible odd fraction is \(\log(3/2)\); it is attained at \(n=3m\).
+
+## 3. Short intervals: exact mass predominance
+
+Here assume \(h=o(n)\) and pass to a subsequence with \(\alpha=\lim\log h/\log n\in[\kappa,1]\). For \(t<\alpha\) the difference coordinate \(h/p\) is active. Use \(x_j=n/p^j\), \(y_j=h/p^j\); on interior bands where \(x_j\) is active, the same proof of joint equidistribution as above applies after removing crossover points \(1-jt=\alpha-kt\). In particular \(y_1\) is independent and uniform modulo 2. The product \(\prod_j\sigma(x_j)\sigma(x_j-y_j)\) has mean zero. Inactive \(y_j=o(1)\) may be replaced by zero outside jump neighborhoods. Using the \(O(h)\) weighted approximation on \(p\le h\), the odd mass from these primes is \((\alpha/2+o(1))h\log n\), and their total mass is \((\alpha+o(1))h\log n\).
+
+It remains to control even valuations of primes \(p>h\). Each such prime divides at most one integer in \((m,n]\); if its valuation is positive even, \(p^2\) divides that integer and its mass is at most \(\log n\). We use a large-square tail bound explicitly proved in [Mayank Pandey, arXiv:2401.13981v2, Section 2.1, proof of Theorem 1.1](https://arxiv.org/html/2401.13981v2#S2.SS1): for some fixed \(\kappa<1/5\) and \(\delta>0\), on intervals of length \(H_0\asymp X^\kappa\) beginning at \(X\), the number of distinct \(d\gg H_0/U\), \(U\) a fixed positive power of \(X\), for which \(d^2\) divides an integer of the interval is \(O(H_0 X^{-\delta}\log X)\). Specifically, the proof bounds \(\#\mathcal D_{[D,2D]}\ll H_0/U\) on the dyadic ranges above \(H_0/U\). For \(h\ge n^\kappa\), cover \((m,n]\) by \(O(1+h/n^\kappa)\) such intervals, with their endpoints \(\asymp n\). In each, \(p>h\) is in the large-square tail, and the total number of these primes over the covering is \(o(h)\). Thus their even-valuation mass is \(o(h\log n)\). (For the weaker range \(h\ge n^{1/3+\varepsilon}\), an elementary argument suffices: if \(p>h\) and \(k p^2\in(m,n]\), then \(k\le n/h^2=o(h)\), and for each \(k\) the possible \(p\) lie in an interval of bounded length when \(h\le\sqrt n\), while \(h>\sqrt n\) precludes such primes.)
+
+The remaining mass above \(h\) is therefore odd up to an \(o(1)\) fraction. We obtain the exact short-interval limit
+\[
+ \frac{W(F_{n,m})}{\log F_{n,m}}\longrightarrow 1-\alpha/2\ \ge 1/2.
+ \tag{4}
+\]
+Every sequence of admissible intervals has a subsequence in one of Sections 2 or 3, with the further limits used there. This proves the uniform lower bound (1), including its sharpness.
+
+## 4. Binomial coefficients
+
+By symmetry set \(k=\min(m,n-m)\); write \(B=\binom nk\). Legendre's formula gives \(v_p(B)\le\lfloor\log n/\log p\rfloor\), since each floor-difference summand is 0 or 1. For \(k\ge n^{0.51}\), every prime of positive even valuation is at most \(\sqrt n\). Its total weight over those primes is \(O(\pi(\sqrt n)\log n)=O(\sqrt n)=o(\log B)\), since \(B\ge(n/k)^k\) and \(k\le n/2\).
+
+For \(n^\kappa\le k\le n^{0.51}\), the entire mass of primes \(p\le k\) is \(O(\pi(k)\log n)=O_\kappa(k)=o(k\log(n/k))\). For \(p>k\), there is no contribution from the denominator \(k!\), and at most one term of the numerator interval can be divisible by \(p\). Even valuation requires \(p^2\) to divide that term. The large-square tail bound used above, now on an interval of length \(k=o(n)\), gives \(o(k)\) such primes and their total mass \(o(k\log n)=o(\log B)\). Thus the even-valuation fraction tends uniformly to zero. Division of either \(B\) or \(F_{n,m}\) by a fixed positive integer, when integral, changes the parity mass by \(O_c(h+\log n)\) in the interval case and \(O_c(\log n)\) in the binomial case, since only finitely many primes are affected. These errors are negligible relative to their logarithms.
+
+## 5. Pell application
+
+For \(A\) one of the normalized positive integers in the theorem, the odd mass is \(>(1/3+\zeta)\log A\) for some fixed \(\zeta>0\), and each single prime contributes \(o(\log A)\) uniformly: for intervals use \(v_p\log p\ll h\log p/(p-1)+\log n\), for binomials use \(v_p\log p\le\log n\). In particular \(d>1\). The unit in the theorem is integral, totally positive, norm one. Let it be \(u^e\) where \(u\) generates the positive norm-one units in the full real quadratic order of integers, and use trace polynomials \(T_q(z+z^{-1})=z^q+z^{-q}\).
+
+If an odd prime \(q\mid e\), put \(C=\operatorname{tr}(u^{e/q})\). The polynomial identity
+\[
+ 4A=T_q(C)-2s=(C-2s)L_{q,s}(C)^2,\qquad L_{q,s}(2s)=\pm q
+\]
+follows by squaring the symmetric Laurent polynomial \(z^{-(q-1)/2}(z^q-s)/(z-s)\). Every odd-valuation prime of \(A\), other than 2 and \(q\), divides \(C-2s\) with its entire valuation: it must divide that factor by parity, and the other factor is a unit at the prime by the displayed evaluation. Their combined log mass exceeds \((1/3+\zeta/2)\log A\), whereas \(\log|C-2s|\le(1/q)\log A+O(1)\le(1/3)\log A+O(1)\), impossible. The omitted primes have negligible mass uniformly. This uses integer traces and already covers the half-integral unit case.
+
+If \(e\) is even, \(T_e(\operatorname{tr}u)+2=T_{e/2}(\operatorname{tr}u)^2\). For \(s=-1\) this forces \(4A\) square, contradicting \(d>1\); for \(s=1\) this forces \(4(A+1)\) square, i.e. \(D=1\). In the latter case \(R+U\sqrt d\) is itself a positive norm-one unit whose square is \(\epsilon\), so \(e\) is even. If \(8\mid e\), writing \(C=\operatorname{tr}(u^{e/8})\), we have
+\[
+ 4A=(C^2-4) C^2(C^2-2)^2.
+\]
+All odd-valuation primes other than 2 lie wholly in \(C^2-4\), of logarithm at most \(\tfrac14\log A+O(1)\), again impossible. For binomials, if \(4\mid e\), the identity with \(C=\operatorname{tr}(u^{e/4})\) is \(4A=(C^2-4)C^2\), and the same argument uses the odd fraction \(1-o(1)\) rather than \(>1/3\) to exclude it. These prove the exact index classifications stated at the start.
+
+The result extends the canonical Pell construction from a full factorial to thick intervals and binomial coefficients. It remains compatible with isolated prime-square divisors of their neighbors.
