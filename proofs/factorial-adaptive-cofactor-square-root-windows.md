@@ -115,3 +115,23 @@ For each K, actual integer p forces fractional distance ≤O(omega/K+1/(Kp_min^(
  O(X^(1−ρ)+X omega logX + X/p_min^(e−1) logX + X^(θ/e+(e−1)δ) + X^(1−σ+eδ)).
 Choose δ sufficiently small that eδ<σ/2 and θ/e+(e−1)δ<1, and omega=o(1/log X). Then o(X). For fixed band p∼X^A0, K bounded, omega=o(1) enough. If A0=1 the earlier h=e, p>n bounded case applies. Thus for every fixed polynomial exponent A0≥1 and fixed depth e, some explicit deterministic smooth co-divisor A_n of degree-scale e A0 gives a row-adaptive low-residue rational one-sided window of relative width omega/p that actual isolated p^e owners avoid on density-one rows throughout [X^(A0−δ),C X^A0]. Finite rational center menu allowed. Modulus is factorial itself divided by a small explicit smooth co-divisor; this uses Q, no cofactor powers or other shifted-power problem. It does not force arbitrary cofactor residues to fall in these windows.
 
+
+## 4. A quantitative nearest-power corollary
+
+The strict Laurent coefficient calculation also gives a purely Diophantine consequence for consecutive products, independent of the factorial quotient. Fix \(h=em\) with \(e\ge2\). Let \(T=T_{h,e}\) be the monic rational polynomial part of \(P_h(x)^{1/e}\). Set \(s=1\) if \(m\) is odd, and \(s=2\) if \(m\) is even. The first matching negative Laurent coefficient in the centered variable is strictly negative; translating back to \(x\) therefore gives
+\[
+                       P_h(x)^{1/e}=T(x)-a x^{-s}+O(x^{-s-1})
+                       \quad (a>0).
+\]
+In particular the polynomial \(T(x)^e-P_h(x)\) has degree exactly \(h-m-s\), with positive leading coefficient \(ea\). (This degree is nonnegative for the allowed \(e,m\).)
+
+Fix a common coefficient denominator \(B\) of \(T\). At sufficiently large integer \(n\), the fractional part of \(T(n)\) depends only on \(n\bmod B\). If \(T(n)\) is an integer, its \(e\)-th power is the nearest positive integer \(e\)-th power to \(P_h(n)\), with gap \(ea\,n^{h-m-s}(1+o(1))\). Indeed the neighboring integer powers have gaps of order \(n^{h-m}\), while the displayed gap is smaller. Otherwise let \(\tau\in(0,1)\) be the fractional part of \(T(n)\); it is bounded away from 0 and 1 for this fixed polynomial. The two adjacent integer powers around the true root have smallest gap
+\[
+                e\min(\tau,1-\tau)n^{h-m}(1+o(1)).
+\]
+For \(\tau<1/2\) the lower power is closer, and for \(\tau>1/2\) the upper is closer eventually. When \(\tau=1/2\), the true root is strictly less than the midpoint and the function \(y^e\) is strictly convex for positive \(y\); the lower power is therefore strictly closer. This gives an asymptotic nearest-power formula on every residue class modulo \(B\), and in particular
+\[
+             \min_{z\in\mathbb Z_{>0}} |P_h(n)-z^e|
+                            \gg_{h,e} n^{h-m-s}.
+\]
+It is not a claim about an arbitrary prime-power divisor of \(P_h(n)\).
