@@ -97,3 +97,42 @@ rows, by Stirling's bound and \(h\log b\le\log B\). Partition the band into \(O(
 Let \(L=\log p/\log\log p\), \(b\ll(\log p)^\alpha\) with fixed \(\alpha\ge0\), and \(B\le p^\beta\) with fixed \(0\le\beta<1\). Inside the band \(|n-ap/b|\le KL\) for fixed \(K\), take any subinterval of diameter at most \(((1-\beta)/(1+\alpha)-\epsilon)L\), with fixed \(\epsilon>0\) and positive coefficient. All first-power hits in that subinterval lie in a single exact rational-transfer class. The reason is the same height bound as in the pointwise square theorem: for any pair in the subinterval \(|A|,|aC|<p\), since the \(h\) factors contribute at most \(h((1+\alpha+o(1))\log\log p)\) to the logarithm and the shift contributes at most \(\beta\log p\). Thus \(p\mid A\) forces \(A=0\).
 
 In particular, given one actual hit \((n,c)\), a later row \(n+h\) in the subinterval has a hit if and only if the exact rational \(cF(r)/b^h\) is an allowed integer shift. A lower row can be tested by the inverse rational transfer. This describes only neighbors of a known contact; it does not determine whether there is any contact in the subinterval. For \(b\ge3\), if the known contact has square depth, every other reconstructed contact has valuation exactly one: \(C\ne0\) by the rational critical point classification, \(p\nmid aC\) by its height, and hence the transfer does not lift to square depth.
+
+## Restricting the owner primes to specified progressions
+
+There is a sharper growing-denominator row bound if the set of prime candidates has an additional progression constraint. Fix a constant \(M\). For each denominator \(b\le D\), choose at most \(M\) reduced residue classes modulo \(b\) (they may vary with \(b\) and with the dyad \(X\)). Require \(p\) in a contact at \(a/b\) to belong to the chosen classes for \(b\). Assume \(2\le D\le(\log X)^C\) for a fixed constant \(C\). Then in the fixed-shift, fixed \(k\)-free menu first-power, or unrestricted square-hit versions of the optimized count (2), its upper bound improves to
+\[
+ O_{k,C,M}\!\left(
+ \frac{XD\log(2D)}{\log X}\left(1+\frac HJ\right)
+ +\frac{B^2D^2 H J}{\log X}
+       \{J\log(2DH)+\log(2B)\}
+             \right).                                               \tag{3}
+\]
+As before for a single fixed shift replace the \(B^2\) factor by one; for a fixed finite menu all its dependence is a constant. The second term can also be bounded by \(O(B^2D^2 H J^2)\) when \(2B<X\), \(H\le X/2\) and \(J\ge1\).
+
+Only the baseline count changes. For fixed \(a/b\), Brun–Titchmarsh in each selected class bounds the number of possible primes \(X<p\le b(2X+H)/a\) by
+\[
+ \ll_{C,M}\frac{Xb}{a\varphi(b)\log X},
+\]
+because the upper limit divided by the modulus is at least \(X/D\). The reduced harmonic sum satisfies
+\[
+ \sum_{\substack{1\le a<b\\(a,b)=1}}\frac1a
+ \ll \frac{\varphi(b)}b\log(2b).
+\]
+For example, inclusion-exclusion and \(\sum_{m\le y}1/m=\log y+\gamma+O(1/y)\) express it as
+\[
+ \frac{\varphi(b)}b
+ \left(\log b+\gamma+\sum_{q\mid b}\frac{\log q}{q-1}\right)
+ +O(2^{\omega(b)}/b).
+\]
+Replacing \(a<b\) by \(a\le b\) does not change this sum for \(b>1\). The prime sum in parentheses is \(O(\log(2b))\), and \(2^{\omega(b)}\le2\varphi(b)\), proving the bound. Summing the Brun–Titchmarsh estimate over \(a,b\) now costs only \(O(XD\log(2D)/\log X)\). The charged pairs are a subset of the earlier ones and the same marker bound remains valid, yielding (3).
+
+In particular, for any fixed \(0\le\beta<1/2\) and \(B\le X^\beta\), take \(J\) of order \((X\log(2D)/(B^2D\log X))^{1/3}\). Then (3) is \(o(X)\) if
+\[
+ D\log(2D)=o(\log X),\qquad
+ H=o\left(\frac{(X/B^2)^{1/3}(\log X)^{2/3}}
+                     {D^{4/3}(\log(2D))^{2/3}}\right).
+\]
+Thus the permitted maximum denominator for such prescribed prime progressions improves to \(D=o(\log X/\log\log X)\), with the stated wider band trade-off. This applies, for example, to the base progressions in the [full directed anchor windows](factorial-general-directed-anchor-windows.md), but requires none of their additional small-prime sign prescriptions.
+
+This is an unconditional density-one exclusion of the specified prime candidates, not every prime in the bands: allowing all reduced classes restores the prior denominator cost. No assertion about unrestricted isolated square owners follows.
