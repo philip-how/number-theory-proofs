@@ -70,3 +70,37 @@ For \(1\le c\le100{,}000\), the finite survivor counts are now **109** for rows 
 ```
 
 Each line is \((c,n,p)\). All 23 primes were trial-division checked and the exact valuation \(v_p(n!+c)=2\) independently verified by arithmetic modulo \(p^3\). Six of the 23 also remove first-screen survivors: effective shifts \(1577,55741,50113,99037,14113,6365\). These are exterior witnesses \(p>100{,}000\ge c\), so \(n<p\) automatically. The screen still says nothing about primes above the stated cutoff or eventual-all-good shifts.
+
+## Completed screen for n ≥ 1 through p ≤ 10,000,000
+
+Final exact totals: 664,579 primes and 3,203,778,726,314 modular factorial rows (n≥1); 77 survivors among 1≤c≤100,000. Scalar through 4,605,000: 322,767 primes and 715,400,410,792 rows. Combine scalar through 4,000,000 with vector on 4,000,000<p≤10,000,000: the vector endpoint gave 381,433 primes and 2,658,822,968,662 rows, agreeing with independent counts from the prime list. The shared overlap c=44561,n=3239789,p=4013827 exactly matches both calculations. All columns below are ordinary integers, and the last is a nonzero quotient of the residue mod p³ by p²; exact valuation two and list deduplication were checked. These are the first-prime removals after p≤205,000 only.
+
+[[83965,90067,232751,2,194875],[56137,91182,260467,2,35248],[52789,184784,287321,2,180361],[49861,179181,307253,2,115054],[10013,251582,310433,2,11681],[5177,147303,327289,2,308149],[29665,266865,354271,2,291904],[29677,441320,481843,2,192040],[79457,111097,541141,2,228436],[47953,88187,664133,2,289256],[27289,652359,713077,2,155725],[36509,86637,719573,2,287487],[27257,703123,835441,2,807119],[81217,374067,884693,2,419307],[37333,889330,928313,2,555172],[66893,769219,970027,2,372642],[68665,897837,1058999,2,735567],[40997,503165,1435493,2,562290],[50017,1093568,1497149,2,1162394],[82441,733292,1663913,2,1466230],[97493,1528553,1782589,2,647165],[64409,1257210,1816651,2,90958],[8365,2224397,2462401,2,65416],[44561,3239789,4013827,2,1770969],[61229,1337423,4808393,2,570556],[24653,652961,5847493,2,3921987],[16157,939572,6002093,2,3057421],[7337,22752,6490717,2,5425615],[16565,8308299,8312281,2,5079645],[77981,132883,9189239,2,7772853],[84541,6401480,9202279,2,508335],[5665,740666,9305209,2,4013453]]
+
+Final n≥1 survivors, c from 1 through 100,000 (no extra squarefreeness filter on c):
+
+[209,965,1793,3857,3997,4541,4565,5933,7697,8857,9229,9713,10777,13117,13261,17365,17717,20009,20381,20777,20893,21637,22493,23261,23365,25093,26381,27137,27757,28261,28877,32161,32477,37121,37937,40133,40781,42809,43841,44861,47233,47993,51265,52465,52753,56777,60517,60565,61421,62065,62957,65441,66233,66289,67513,67897,68297,69665,70817,71797,73265,74065,74281,77765,78161,79409,80389,82337,84757,84865,85393,86329,88597,90589,90689,96313,99797]
+
+There is no separate squarefreeness filter on c because it is automatic in the screen: for p²|c and c≤100,000, p≤316 and every n≥2p would witness. To reproduce either starting-row convention with simple exact-integer code, enumerate the increasing primes up to the desired cutoff, and use the following reference recurrence. Limiting to still-live c is optional. For speed, the code used modular factorial maintenance and distinct increasing prime lanes instead of checking each c at each step.
+
+```python
+def screen(primes, cap=100_000, nmin=1):
+    eligible = bytearray([1]) * (cap+1)
+    eligible[0] = 0
+    for p in primes:
+        m = p*p
+        if p <= cap:
+            for c in range(m, cap+1, m):
+                eligible[c] = 0  # witnessed by an n >= max(nmin, 2*p)
+        r = 1
+        for n in range(1, 2*p if p <= cap else p):
+            r = (r*n) % m
+            if n >= nmin:
+                for c in range(m-r, cap+1, m):
+                    eligible[c] = 0
+    return [c for c in range(1, cap+1) if eligible[c]]
+```
+
+The minimum is already 209 at the prime cutoff 197, even when starting at row 2: running the exact reference code with `cap=209` and `nmin=2` leaves only 209 at that cutoff, and each of the 208 smaller shifts has a witness with both row and prime at most 197. The larger computation shows that 209 still survives the stronger row-1 screen through ten million. The 77-survivor count is for row 1, not row 2.
+
+Separately, all 52 values `n!+209` for `1 ≤ n ≤ 52` are squarefree with **no prime cutoff**, as certified by the [exact factorizations and primality certificates](../checks/factorial-c209-rows-52-certificate.json). Each row factors into distinct primes. A prime less than 10,000 is verified by trial division. For each larger prime, recursively verify the displayed factorization of `p−1` and, for each distinct factor `q`, check the supplied witness `a` satisfies `a^(p−1) = 1 mod p` and `gcd(a^((p−1)/q)−1,p)=1`. The order modulo any prime divisor of `p` must then be divisible by every prime power in `p−1`, forcing that divisor to be at least `p`. The factorizations and witnesses were verified separately using exact integer arithmetic. No claim is made at row 53 or beyond.
