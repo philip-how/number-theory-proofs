@@ -82,3 +82,101 @@ The inequality follows from the pair bound and \(\gcd(F_i,\prod_{j\ne i}F_j)\mid
 In any proposed relation \(\prod F_i^{u_i}=1\) with nonzero integer exponents, select \(i\) with \(|u_i|\) maximal. At a dominating prime for that row its contribution cannot cancel the others, a contradiction. This proves multiplicative independence over the integers throughout these sparse, comparable selections, regardless of their spacing.
 
 Using the [checked effective-abc exact-once mass estimate](shifted-rows-local-private-exact-once-primes.md#exact-once-mass) as an additional input, the same selections have \((1-o(1))\log F_i\) logarithmic mass at **private primes of valuation one** in each row. Indeed all repeated-prime mass costs only \(o(\log F_i)\), and all nonprivate exact-once primes cost at most the pair-gcd budget. This extends the private-factor conclusion to sparse selections across a whole fixed multiplicative block. It says nothing about a second, isolated prime square in a selected row.
+
+## A stronger cumulative witness criterion and iterated-logarithm weights
+
+The following unconditional refinement improves the previous \(\log^*Y\) cumulative necessary lower bound to a triple logarithm, with an explicit constant, and supplies weaker sufficient hypotheses for fixed-shift infinitude. The proof uses the actual factorial transfer at a prime power and elementary binomial valuations; no abc or prime-gap theorem is required. It does not prove that any of these hypotheses holds.
+
+Let \(\log_j\) denote \(j\)-fold natural logarithms, with all weights below restricted to sufficiently large arguments. Fix \(k\ge1\) and put
+\[
+ w_k(n)=\frac{1}{n\log n\log_2 n\cdots\log_k n},\qquad
+ V_k(p)=\frac{\log_2 p}{\log p\displaystyle\prod_{j=3}^{k+1}\log_j p},
+ \qquad C_*=1-\tfrac12\log3.
+\]
+An empty product is one. Fix a nonzero squarefree integer \(c\), and retain only sufficiently large indices. For every prime \(p>|c|\), one has the uniform capacity bound
+\[
+       \sum_{\substack{n<p\\p^2\mid n!+c}} w_k(n)
+                    \le(C_*+o(1)) V_k(p)\qquad(p\to\infty). \tag{7}
+\]
+More generally for a fixed higher power \(p^e\) in place of \(p^2\), the constant is \((2-\log3)/e\).
+
+Consequently:
+
+* If \(\sum_{p\in\mathcal S_c} V_k(p)<\infty\) for any one fixed \(k\), then \(n!+c\) is squarefree infinitely often, indeed the squarefree rows have upper natural density one and full limiting mass with the weights \(w_k\). For \(k\ge2\) the summability requirement is weaker than (6); it does not claim natural density one.
+* If the nonsquarefree rows have lower natural density \(\rho\), then
+\[
+ \liminf_{Y\to\infty}\frac{\displaystyle\sum_{\substack{p\in\mathcal S_c\\p\le Y}} V_k(p)}
+                             {\log_{k+2}Y}
+                         \ \ge\ \frac{\rho}{C_*}. \tag{8}
+\]
+For eventual nonsquarefreeness or density-zero squarefreeness, \(\rho=1\), and \(1/C_*=2.2188\ldots\). In particular \(k=1\) demands at least \((2.2188-o(1))\log_3Y\) in the cumulative weight from (6), a stronger growth condition than the disjoint-shell lower bound. More generally the upper natural density of the squarefree rows is at least one minus \(C_*\) times the liminf in (8).
+
+### Proof of the capacity bound
+
+Write \(L=\log p\). Any hit has \(n!\ge p^2-|c|\), and successive hits \(n<m<p\) give
+\[
+             p^2\mid A_n-1,\qquad A_n=\frac{m!}{n!}
+                          =\prod_{j=n+1}^m j.
+\]
+Indeed \(c\) is a unit, so the two factorial congruences cancel. In particular their logarithmic factorial heights \(t_n=\log(n!)\) are at least \(2L-O_c(1)\) and separated by at least \(2L\). We use this in the initial range, then improve the effective spacing of most hits for rows whose size is a power of \(L\).
+
+Fix auxiliary positive constants \(\epsilon,\eta_0\), and partition the middle range \(L^{1+\epsilon}\le n\le L^3\) into finitely many shells
+\[
+                       L^b\le n\le L^{b+\Delta},
+ \qquad 1+\epsilon\le b<b+\Delta\le3
+\]
+with a fixed suitably fine mesh (endpoints can be rounded without changing the estimates). On one shell take
+\[
+                  H=\left\lfloor\frac{(2-\eta_0)L}
+                                     {(b+\Delta-1)\log L}\right\rfloor .
+\]
+Any successive hit gap \(h=m-n\le H\) with both ends in the shell must still satisfy the crude lower bound
+\(h\ge 2L/((b+\Delta)\log L)\) by the size of \(A_n\). Thus all such gaps have \(h\asymp_{\epsilon,\eta_0}H\) and \(\log h=\log L+O(\log\log L)\).
+
+**Most gaps exceed \(H\).** Divide the allowed short gap lengths into a bounded number of multiplicative buckets, each with largest permitted length at most \(1+\eta\) times the smallest integer length \(a\), for sufficiently small fixed \(\eta>0\) depending on \(\epsilon,\eta_0\). Also divide the shell into blocks of starting rows of length \(T=\lceil K H\rceil\), where \(K=\sqrt{\log L}\).
+
+Consider two short gaps \((n_i,n_i+h_i]\) starting in one such row block and belonging to the same length bucket. Their products \(A_i\) are divisible by \(a!\), and their reduced integer values \(A_i/a!\) are congruent to \((a!)^{-1}\bmod p^2\). Moreover
+\[
+\begin{aligned}
+ \log(A_i/a!)
+ &\le h_i(b+\Delta)\log L-a\log a+O(a)\\
+ &\le H\bigl(b+\Delta-1/(1+\eta)+o(1)\bigr)\log L
+                  < 2L ,
+\end{aligned}
+\]
+by taking \(\eta\) small enough relative to \(\epsilon,\eta_0\); the strict margin is uniform in the finitely many shells. Hence congruence would give equality of the original integer products.
+
+This equality is impossible, for a stronger reason than mere distinct gap lengths. The binomial coefficient
+\(\binom{n_i+h_i}{h_i}=A_i/h_i!\) has logarithm at least \(h_i\log((n_i+h_i)/h_i)\gg_\epsilon H\log L\). If all primes dividing \(A_i\) were at most \(T+H\), Legendre's floor differences in the binomial valuations would give
+\[
+ \log\binom{n_i+h_i}{h_i}
+  \le \pi(T+H)\log(n_i+h_i)\ll_\epsilon K H=o(H\log L),
+\]
+a contradiction. Indeed the exponent of any prime \(q\) in the binomial is at most the number of its powers up to \(n_i+h_i\), namely \(\log(n_i+h_i)/\log q\). Thus \(A_i\) has a prime divisor greater than \(T+H\). The two consecutive-hit intervals are disjoint, and their union lies in an interval of diameter at most \(T+H\). Such a prime divides an integer in the first interval and cannot divide any integer of the other. The products are distinct.
+
+There is therefore at most one short gap per length bucket per row block. Remove the starting rows of all short gaps with both ends in the shell. With \(M=O_{\epsilon,\eta_0}(1)\) buckets, their total \(w_k\)-mass is bounded by
+\[
+ M\left(w_k(L^b)+T^{-1}\int_{L^b}^{L^{b+\Delta}}w_k(t)\,dt\right),
+\]
+up to harmless integer endpoint adjustments, by monotonicity of \(w_k\). This is \(o(\log L/(L P_k))\), where \(P_k=\prod_{j=3}^{k+1}\log_j p\); the growing factor \(K\) supplies the saving. The remaining hit rows within the shell are \(H\)-separated, since each retained starting row's next original hit is farther than \(H\) unless it is the final hit in the shell. Their total weight is at most
+\[
+ \begin{aligned}
+ w_k(L^b)+H^{-1}\int_{L^b}^{L^{b+\Delta}}w_k(t)\,dt
+ &\le (1+o(1))\frac{\log L}{(2-\eta_0)L P_k}
+                (b+\Delta-1)\log\frac{b+\Delta}{b}.
+ \end{aligned}
+\]
+Here the additional iterated logarithms beyond the first are asymptotically uniform across the shell. Summing this finite family of bounds and letting the mesh tend to zero gives the coefficient \((2-\eta_0)^{-1}\int_{1+\epsilon}^3(b-1)/b\,db\).
+
+**The other row scales.** On the initial range \(n<L^{1+\epsilon}\), every hit has \(t_n=\log(n!)\ge2L-O_c(1)\), with successive heights separated by at least \(2L\). By Stirling and the uniform lower bound \(n\gg L/\log L\), \(w_k(n)=(1+o(1))/(t_nP_k)\). Summing over the separated heights yields at most \((\epsilon/2+o(1))\log L/(L P_k)\). On the tail \(n\ge L^3\) use the bound \(L_p(X)\ll X^{2/3}\) proved for (6). The dyadic tail contributes \(O(1/(L\log L\,P_k))\), which is negligible. Finally let \(\eta_0,\epsilon\downarrow0\), obtaining
+\[
+           \frac12\int_1^3 \frac{b-1}{b}\,db
+                       =1-\tfrac12\log3=C_*.
+\]
+This establishes (7). For fixed \(e\) one replaces each \(2L\) by \(eL\) and uses \(e-\eta_0\) in the definition of \(H\); the same argument gives \((2-\log3)/e\). The proof never assumes that a singleton hit has another contact at the same prime; isolated hits are counted by the endpoint term in the spacing estimates.
+
+### From capacities to fixed-shift consequences
+
+Because \(c\) is squarefree, all square primes for sufficiently large rows exceed the row, and finitely many primes dividing \(c\) give no late square hits. The sum of the weights of all nonsquarefree rows is at most the sum of their actual owners' capacities, by nonnegative double counting. Thus convergence of the indicated \(V_k\)-sum gives finite nonsquarefree weight, whereas \(\sum_n w_k(n)=\infty\). The squarefree rows have full limiting weighted mass and upper natural density one: positive lower natural density of the complementary rows would force infinite complementary weight by partial summation.
+
+For the quantitative converse, all owners on rows \(n\le N\) have \(p\le\exp(O_c(N\log N))\) by the size of the factorial. Choose \(N=\lfloor \log Y/(C\log\log Y)\rfloor\) with sufficiently large fixed \(C\), so all such late-row owners are \(p\le Y\). A set of rows of lower natural density \(\rho\) has \(w_k\)-mass at least \((\rho-o(1))\log_{k+1}N\), by partial summation. For fixed \(k\), \(\log_{k+1}N\sim\log_{k+2}Y\). Summing (7) and absorbing finitely many small primes proves (8). A contradiction would now follow from a sufficiently small cumulative weight for actual squared-prime owners; no such unconditional estimate is asserted.
