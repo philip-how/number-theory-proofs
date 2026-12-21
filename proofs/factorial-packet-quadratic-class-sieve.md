@@ -10,6 +10,8 @@ Assume first that \(W\) is a product of factorials with all components of index 
 
 Write \(d=\operatorname{sf}_{\pm}(kcD)\), the signed squarefree representative of the nonzero integer \(kcD\).
 
+The Burgess packing refinement in Section 3 raises the unconditional squareclass cutoff to any fixed coefficient below 1 for the general rational packets, and below 2 for exact packings.
+
 ## 1. A large-prime numerator restriction with no GRH
 
 Fix \(0<\alpha<1/4\), and set \(Y=\exp(\alpha(\log n)^2/\log\log n)\). There is a set of only \(n^{4\alpha+o(1)}\) exceptional primes in \((n/2,n]\), independent of the packet, \(u,v,t,e\), such that the following holds: **if \(u\) is divisible by any nonexceptional prime in that interval, an actual owner must have \(|d|>Y\)**. This bounds the squareclass alone, without a bound on the potentially much larger square part of \(k\) or on \(u,v\). In particular it excludes windows having \(|k|\operatorname{sf}(D)\ll Y\) and a numerator divisible by one of these primes.
@@ -115,3 +117,56 @@ In using a growing \(t\), the second term must also be \(o(\exp(\alpha(\log n)^2
 For example the [growing exact-packing packet construction](factorial-product-packet-owner-windows.md#explicit-populated-band-with-a-growing-repetition-parameter) uses even \(t\asymp\log n/\log\log n\), \(m=\lceil n/(\log n)^B\rceil\), \(W=(m!)^{\lfloor n/(tm)\rfloor}\) with suitable constants. There \(\log(W/U)\gg n\log n/t\) and \(\log W\asymp n\log\log n\); the radius \(A_0\) is well within the relative bound, and this is not merely the very top square-root range. Compared with the strict quotient-size criterion with \(G=O_c(q_0)\), the new radius is larger by a factor of order \((Y/n)^{1/(t-1)}\). For fixed \(t=e=2\) and \(W=\lfloor n/2\rfloor!\) this factor is superpolynomial in \(n\); at the growing packet values just described it is a positive power of \(n\).
 
 The gain is an unconditional restriction on high-height rational centers with appropriate numerator factors. A generic prime owner need not be in one of the enlarged windows. In particular imposing such a numerator factor in a Dirichlet approximation introduces a lattice-spacing cost; the squareclass bound does not currently turn that approximation into full coverage of intermediate prime heights.
+
+## 3. Burgess packing improves the unconditional cutoffs to \(1\) and \(2\)
+
+The large-sieve argument above has a stronger fixed-exponent version using the character Gram method. It gives the following improvements:
+
+* For the general rational packets of Section 1, **every fixed \(\alpha<1\)** is allowed in the squareclass cutoff \(\exp(\alpha(\log n)^2/\log\log n)\), with an exceptional high-prime set of size \(o(n/\log n)\).
+* For the exact packings of Section 2, **every fixed \(\alpha<2\)** is allowed, under its same even-depth, odd-valuation and \(t\le n^{\theta_0}\) hypotheses. This is again a restriction on the squareclass only, regardless of the quotient's square part.
+
+For a precise off-diagonal estimate let \(d_i\ne d_j\) be distinct signed squarefree classes of absolute value at most \(Y\). Their character product is induced by a nonprincipal primitive real character of conductor at most \(16Y^2\), with possible additional coprimality restrictions at the shared conductor primes. The odd conductor is squarefree; any power of 2 in the conductor is bounded. By splitting into the residue classes modulo 8 if needed, applying [Burgess's cube-free-conductor character-sum bound](https://doi.org/10.1112/plms/s3-13.1.524) to the primitive odd part, and inclusion-exclusion for the additional coprimality conditions, one has, for fixed \(\delta_1>0\), some \(\kappa_{\delta_1}>0\), and any interval of length \(Z\ge Y^{1/2+\delta_1}/2\) within \([1,O(Z)]\),
+\[
+ \left|\sum_{m\ {\rm in\ interval}}\chi_{d_i}(m)\chi_{d_j}(m)\right|
+                           \ll_{\delta_1} ZY^{-\kappa_{\delta_1}}.
+\tag{7}
+\]
+Here is the height comparison used in (7). With a fixed Burgess moment \(r_0>2/\delta_1\), each term from an omitted divisor \(g\) of the common conductor is bounded by
+\[
+ (Z/g)^{1-1/r_0}
+                  Y^{(r_0+1)/(2r_0^2)+\nu}
+\]
+up to a constant and the fixed-power-of-two subdivision. Divisors \(g>O(Z)\) contribute nothing; for the others the possible unit rounding in the length is absorbed by a constant. Their sum costs at most a divisor bound \(Y^{o(1)}\). Taking \(\nu\) sufficiently small gives a negative power of \(Y\) after dividing by \(Z\), since
+\(-(1/2+\delta_1)/r_0+(r_0+1)/(2r_0^2)<0\).
+The bound also covers the case where the primitive odd part is principal but the bounded 2-adic part is nonprincipal, by its bounded interval sums.
+
+If a set \(\mathcal T\) of \(T\) test products lies in such an interval (or in \([1,Z]\) with that length), with each possible class's sum on it at least \((1-o(1))T\), write \(B\) for the number of possible signed classes. Cauchy on the test set followed by the Gram sum on the whole interval gives
+\[
+           (1-o(1)) B^2 T
+               \le O(ZB)+O_{\delta_1}(ZY^{-\kappa_{\delta_1}}B^2).
+\]
+Whenever \(Z/T=Y^{o(1)}\), absorb the second term, yielding \(B\ll Z/T\). This argument includes the principal class; its products with other characters obey the same off-diagonal bound.
+
+For the general rational packets, use the distinct products of
+\[
+ r=\left\lceil\frac{(1/2+\delta_1)\log Y}{\log n}\right\rceil
+\]
+primes of \(\mathcal Q=(n/2,n]\), with the convention \(r\ge1\). Sum the Gram over \([1,Z]\), \(Z=n^r\). Their count is \(T=\binom Pr\), and every candidate is positive on all but \(o(T)\) of them as in Section 1. Then
+\[
+ \log(Z/T)\le r(\log\log n+\log r+O(1))
+                   =((1+2\delta_1)\alpha+o(1))\log n .
+\]
+Choose \(\delta_1\) small enough that \((1+2\delta_1)\alpha<1\). The exceptional high primes dividing any of the possible nonprincipal classes are \(o(n/\log n)\), as each class has at most \(O(\log Y/\log n)\) such prime divisors.
+
+For the exact packings, replace \(r\) in the reciprocal-product construction of Section 2 by
+\[
+ r=\left\lceil\frac{(1/2+\delta_1)\log Y}{\theta\log n}\right\rceil.
+\]
+The selected bin \([Z,2Z)\) has \(Z\ge Y^{1/2+\delta_1}/2\). Its total reciprocal mass, the count and the omitted-prime estimate are proved exactly as before: \(T\gg Z S_n^r/(Jr!)\), every candidate is positive on all but \(o(T)\) of these products. Now
+\[
+ \log(Z/T)\le r\log r+O(r+\log J)
+       =\left(\frac{(1/2+\delta_1)\alpha}{\theta}+o(1)\right)\log n .
+\]
+For any \(\alpha<2\), choose fixed \(\theta>\max(\theta_0,1/2,\alpha/2)\) less than 1 and then small fixed \(\delta_1>0\) with \((1/2+\delta_1)\alpha<\theta\). The exceptional high-prime set is again density zero. Nothing in this argument bounds the square part of the actual quotient. The previous ordinary large-sieve bounds were convenient short proofs; (7) improves their constant without any generalized Riemann hypothesis.
+
+The same explicit radius consequences following (1) hold with any fixed \(\alpha<2\) in exact packing. For a comparison of the distinct problem of the squarefree part of \(n!+c\) itself, see the [Burgess packing argument for small factorial parity kernels](factorial-squares-polylogarithmic-count.md#an-explicit-exponent-from-burgess-packing); the present result instead classifies a quotient from a genuine rational packet owner, and uses the odd factorial valuation pool plus exact local parity to detect a forbidden numerator prime. It still does not show that arbitrary owners have such a small signed quotient class.
