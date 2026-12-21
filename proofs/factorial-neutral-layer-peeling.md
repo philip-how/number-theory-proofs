@@ -1,0 +1,104 @@
+# Simultaneous positive neutral-layer peeling of an actual factorial
+
+*AI-assisted proof note, checked in separate mathematical review passes. The result concerns a positive subproduct of the exact factorial, not an arbitrary smooth replacement. It does not establish a full neutral partition or exclude unrestricted square divisors.*
+
+## Theorem
+
+Fix \(c>0\). For every sufficiently large fixed \(B\), there is a fixed \(\gamma<1\), as close to 1 as needed, with the following property. Put \(P=n^B\). For all but \(o(P/\log P)\) primes \(p\in[P,2P]\), the actual factorial \(N=n!\) admits an exact factorization
+\[
+ N=R\prod_{i=1}^J b_i,\qquad b_i=1+p t_i,\quad
+ 0<t_i\le P/n,\qquad \sum_i t_i<p/(2c).
+\]
+The product of the \(b_i\) contains all but \(o(n/\log n)\) occurrences (counting valuations) of primes \(d>n^\gamma\) in \(N\). In particular,
+\[
+ \log R\le(\gamma+o(1))n\log n.
+\]
+Each block contains exactly one target prime \(d>n^\gamma\), to exponent one; all its other prime factors are at most \(n^{1/10}\).
+
+If one of these primes \(p\) is an actual square divisor witness, \(p^2\mid N+c\), there consequently exist at least
+\[
+ 2^{(1/2+o(1))n/\log n}
+\]
+distinct positive divisors \(R'\) of \(N\) with \(\log R'\le(\gamma+o(1))n\log n\) and \(v_p(R'+c)=1\). This is a descent to a family of actual divisors, not an exclusion of the square witness itself.
+
+## 1. Distribution input
+
+Use [Drappeau, Granville and Shao, Theorem 1.2](https://arxiv.org/abs/1704.04831) for smooth-supported multiplicative functions. Fix a large error exponent \(A=12\), a small positive \(\varepsilon\), and \(\eta=1/10\). Put
+\[
+ y=n^\eta,\qquad x=P^2/n^2,\qquad
+ f(a)=\mu^2(a)1_{P^+(a)\le y},\qquad F(z)=\sum_{a\le z} f(a).
+\]
+Here \(f(1)=1\). The Euler factor \(1+T\) at primes at most \(y\), and \(1\) otherwise, puts \(f\) in the class \(\mathcal C\) of that theorem. For \(B\) sufficiently large all its hypotheses hold both at length \(x\) and at \(z=x/q\) for any prime \(q\le y\): the fixed positive power \(y\) is within the stipulated smoothness range; the denominators \(d\) and \(dq\), for \(d\le n\), are at most \(z^\delta\); and \(2P\le z^{3/5-\varepsilon}\). The lower smoothness threshold is automatic in this fixed-power regime.
+
+The standard Dickman asymptotic for smooth integers, followed by squarefree inclusion-exclusion, gives
+\[
+ F(x)\sim \frac{\rho((2B-2)/\eta)}{\zeta(2)}x.
+\]
+Indeed truncate the expansion \(\mu^2(a)=\sum_{r^2\mid a}\mu(r)\) at \(r\le(\log n)^2\). Its discarded absolute contribution is \(O(x/(\log n)^2)\); retained \(r\) are \(y\)-smooth, and the Dickman arguments differ from \((2B-2)/\eta\) by \(o(1)\), uniformly. The same assertion with a positive coefficient bounded away from zero applies for \(x/q\le x\), \(q\le y\), since the corresponding arguments range over a fixed compact interval. Constants may depend on \(B\).
+
+Theorem 1.2 allows a small exceptional set of primitive characters. Its construction in the proof of that theorem includes the conductor-one character: the positive principal sum is of order \(x\), so meets the large-character-sum threshold there. For prime moduli \(p\in[P,2P]\) every other inducing primitive character has conductor \(p\); thus only polylogarithmically many primes have an exceptional correction. At these primes the ordinary progression count and its main term are both \(O(z/P+1)=O(z/P)\) since \(z\gg P\). They can be restored to the error sum at negligible cost. Consequently for \(z=x\) or \(z=x/q\), and the corresponding residue denominator \(h=d\) or \(dq\), uniformly,
+\[
+ \sum_{P\le p\le2P\atop p\ {\rm prime}}
+ \left|\sum_{ha\equiv1\pmod p\atop a\le z}f(a)-\frac{F(z)}{p-1}\right|
+ \ll_B z/(\log n)^A. \tag{1}
+\]
+All supported numbers are automatically coprime to \(p>y\), so the principal main term is exactly as written.
+
+## 2. Choosing blocks without exceeding any factorial valuation
+
+Choose \(\gamma>\max(\eta,1/2)\) later. The targets are the labeled occurrences of primes \(n^\gamma<d\le n\) in \(N\). Write \(w_d=\lfloor n/d\rfloor=v_d(N)\), and \(M=\sum_d w_d\). By the prime number theorem and prime reciprocals,
+\[
+ M=(\log(1/\gamma)+o(1))n.
+\]
+A candidate for one occurrence of \(d\) is \(b=da\) where \(a\le x\), \(f(a)=1\), \(da\equiv1\bmod p\). It has the required form and carry because \(d>y\), \(b>1\), and \(b\le nx=P^2/n\).
+
+By (1) at length \(x\), for each \(d\), outside \(O_B(P/(\log n)^A)\) primes, the candidate set has size at least \(\kappa_B x/P\) for some \(\kappa_B>0\). Weight by \(w_d\) and sum. The average number of unsupported occurrences over the primes in \([P,2P]\) is \(O_B(M/(\log n)^{A-1})\). Apart from a proportion \(o(1)\) of these primes, it is at most \(M/(\log n)^3\). Omit unsupported occurrences.
+
+For a prime \(q\le y\), the number of candidates \(a\) for \(d\) containing \(q\) is at most the number of squarefree \(y\)-smooth \(a'\le x/q\) with \(dq a'\equiv1\bmod p\). This follows by writing \(a=qa'\) and dropping the constraint \(q\nmid a'\). Let \(\Delta_{d,q}(p)\) denote the ordinary discrepancy at this latter residue and length. If we choose one uniform candidate independently per supported occurrence, the probability that a given block uses \(q\) is bounded by
+\[
+ C_B/q+C_B(P/x)|\Delta_{d,q}(p)|
+\]
+with a fixed \(C_B\ge1\), since \(F(x/q)\le x/q\) and the candidate count has its stated lower bound.
+
+Let \(U_q\) be the number of sampled partner occurrences of \(q\), with mean \(\mu_q\). Each candidate is squarefree in its partners, hence \(U_q\) is a sum of independent Bernoulli variables. We have
+\[
+ \mu_q\le C_B M/q+E_q(p),\qquad
+ E_q(p)=C_B(P/x)\sum_d w_d|\Delta_{d,q}(p)|.
+\]
+Summing (1) and using \(\sum_{q\le y}\log q/q=O(\log y)\) gives
+\[
+ \sum_{p\in[P,2P]\atop p\ {\rm prime}}\sum_{q\le y\atop q\ {\rm prime}} E_q(p)\log q
+ \ll_B PM\log y/(\log n)^A.
+\]
+Therefore, for a relative density-one set of primes in this interval,
+\(\sum_q E_q(p)\le M/(\log n)^3\), by Markov's inequality and \(\pi(2P)-\pi(P)\asymp P/\log P\). Intersect this set with the one from the base-candidate estimate.
+
+Now choose \(\gamma\) sufficiently close to 1 that \(C_B\log(1/\gamma)<1/16\) and \(\log(1/\gamma)<1/(4c)\). For large \(n\), \(C_BM/q\le v_q(N)/4\) for all \(q\le y\), since \(v_q(N)\ge\lfloor n/q\rfloor\ge n/(2q)\). Declare \(q\) bad if \(E_q(p)>v_q(N)/4\). For such primes, \(\mu_q\le2E_q(p)\). The expected number of sampled blocks meeting any bad prime is consequently at most \(2M/(\log n)^3\). With probability tending to 1 there are at most \(M/(\log n)^2\) such blocks.
+
+For each good \(q\), \(\mu_q\le v_q(N)/2\). A Chernoff bound gives
+\[
+ \Pr(U_q> v_q(N))\le \exp(-c_0 v_q(N))
+ \le\exp(-c_0 n^{1-\eta}/2)
+\]
+for an absolute \(c_0>0\). The union bound over \(q\le y\) tends to zero. Hence there is a realization simultaneously meeting the good capacities and having few bad blocks. Delete the latter blocks in that realization. No bad prime is used, and good capacities remain satisfied. The target prime capacities were respected from the outset because the target labels number \(v_d(N)\) and are distinct from the partner primes. The product of the retained blocks thus divides \(N\) as an exact integer, without any fractional exponents.
+
+The count of discarded or unsupported occurrences is \(O_B(n/(\log n)^2)=o(n/\log n)\). The total carry is at most \(MP/n<p/(2c)\) for large \(n\), by the choice of \(\gamma\). Also
+\[
+ \sum_{n^\gamma<d\le n\atop d\ {\rm prime}}w_d\log d
+ = (1-\gamma+o(1))n\log n,
+\]
+by partial summation and the bounded total floor error \(O(n)\). The missing target mass is \(o(n)\). Stirling's formula now proves the bound on \(\log R\).
+
+## 3. Consequence for an actual square witness
+
+For any nonempty subset \(I\) of the retained blocks write \(R_I=N/\prod_{i\in I}b_i\) and \(S_I=\sum_{i\in I}t_i\). If \(p^2\mid N+c\), then
+\[
+ R_I+c\equiv cp S_I\pmod {p^2}.
+\]
+Since \(0<cS_I<p/2\), the valuation is exactly one. In particular successively removing the blocks produces a chain of \(\Theta(n)\) actual divisors with distinct increasing first quotient digits \(cS_I\).
+
+A larger family is obtained by always removing the retained blocks whose target lies in \((n^\gamma,n/2]\), and independently choosing any subset of the retained blocks whose target lies in \((n/2,n]\). The fixed part is nonempty for large \(n\). The latter targets are distinct primes occurring once in \(N\); no other block uses one of them. Thus all these divisors are distinct. There are \((1/2+o(1))n/\log n\) such retained labels, because the total loss was \(o(n/\log n)\). Omitting all those top blocks from the removal alters the logarithmic residual height by only \(O_B(n)\), because each block is at most \(P^2/n\). Every divisor in the family therefore satisfies the claimed height bound, and the count and exact valuation follow.
+
+## Scope
+
+This gives a positive partial construction complementary to the [necessary carry estimates](factorial-neutral-block-lift-budgets.md), rather than merely another obstruction to partitioning. The residual still has factorial-scale logarithmic height; no exact partition down to a polynomial residual is proved. Moreover the exceptional set is measured among primes in a dyadic interval, **not** among the unknown prime-square witnesses. Nothing here proves that any fixed shifted factorial is squarefree infinitely often.
