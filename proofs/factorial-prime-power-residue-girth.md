@@ -1,0 +1,17 @@
+# A girth lower bound for factorial images modulo prime powers
+
+AI-assisted proof note, 21 December 2026.
+
+Let \(p\) be prime, \(s\ge1\) an integer, and \(A=\{n!\bmod p^s:1\le n<p\}\). Uniformly in \(p,s\) one has
+\[
+ |A|\ge \left(\frac{\pi(p-1)}8\right)^{s/(s+1)}.
+\]
+For \(s\ge2\) this gives \(\gg (p/\log p)^{s/(s+1)}\); in particular it gives exponent \(2/3\) at the first square lift. It counts distinct residues, not preimages of any one fixed residue.
+
+Give the vertex set \(A\) one directed edge \((q-1)!\to q!\) labeled \(q\) for each prime \(q<p\). All vertices are units and the ratio across this edge is \(q\pmod {p^s}\). Thus no edge is a loop and distinct labels cannot give the same ordered endpoints. Assign each vertex independently to \(L\) or \(R\) with probability \(1/2\); some partition retains at least one quarter of the edges directed from \(L\) to \(R\). After forgetting directions the retained graph is a simple bipartite graph. A cycle of length \(2r\le2s\) alternates directions, giving an equality modulo \(p^s\) of products of \(r\) disjoint primes on the two sides. Each product is strictly below \(p^s\), so equality must be integral, contradicting unique factorization.
+
+Writing \(V=|A|\) and \(e\ge\pi(p-1)/4\) for the retained edge count, for \(e/V<2\) the result follows from \(V>e/2\) and \(V\ge1\). Otherwise iteratively remove vertices of degree less than \(e/V\); a nonempty subgraph remains with minimum degree \(D\ge e/V\), because a deletion of all vertices would remove strictly fewer than \(e\) edges. In a graph without cycles of length at most \(2s\), nonbacktracking paths from a root of length at most \(s\) have distinct endpoints (otherwise erase the common initial segment and obtain a cycle of length at most \(2s\)). Thus the retained graph has at least \((D-1)^s\) vertices, giving \(V\ge(e/(2V))^s\) and the stated bound.
+
+The same graph proof applies to any integer modulus \(M\), provided the transition labels are distinct primes at most \(y\), coprime to \(M\), and \(y^s<M\) (or the resulting products are strictly below \(M\)). For ordinary factorials one can use any interval of rows contained in \(1\le n<P^-(M)\), including any subset of that interval containing the two endpoints of each selected prime-labeled transition. If \(E\) such transitions are present, the image lower bound is \((E/8)^{s/(s+1)}\). The proof also applies to sign classes in the quotient unit group \((\mathbb Z/M)^\times/\{\pm1\}\) when \(2y^s<M\): the cycle can then produce an equality up to sign, but the negative alternative is impossible for positive products of total size less than \(M\); impose also \(y+1<M\) to exclude loops/parallel retained arcs in the quotient. This gives the same lower bound for distinct factorial sign classes with that strengthened size condition.
+
+Literature check: literature on image size modulo \(p\) includes Grebennikov–Sagdeev–Semchankau–Vasilevskii, [On the sequence \(n!\bmod p\)](https://ems.press/journals/rmi/articles/10143992), and Hu's [\(p^{8/15}\) lower bound manuscript](https://github.com/hxypqr/factorial-residues-mod-prime), which uses distinct transitions and point-line incidence specifically modulo \(p\). The exact-search results for modulo \(p^s\) chiefly concern evaluating factorials, not lower bounds for cardinality. This is not an exhaustive priority claim, and the elementary \(s=1\) bound here is weaker than the cited work.
