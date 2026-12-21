@@ -4,6 +4,8 @@ AI-assisted proof note, 21 December 2026. This is an integer multiplicative-cube
 
 ## 1. Main statements
 
+**Strongest quantitative versions.** Section 10 improves the elementary distinct-row failure exponent to any constant below `1/(8 log 2)` in `exp(−C log Y loglog Y)`. Section 11, using Lewko's 2026 incidence theorem, improves this further to `3/(22 log 2)`, with `3/(11 log 2)` for obtaining many witnessing primes. Both are about genuine moving integer shifts, not a fixed all-good conclusion.
+
 Put $P_5(Y)=\prod_{5\le p\le Y}p$, where $p$ always ranges over primes. Let $c$ be uniform among its positive divisors, i.e. include each prime independently with probability $1/2$. There is a sufficiently large absolute constant $A_0$ such that, for large $Y$, put
 \[
 u=A_0\frac{\log\log Y}{\log\log\log Y},\qquad z=Y^{1/u}.
