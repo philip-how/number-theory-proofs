@@ -1,0 +1,155 @@
+# An upper bound for composite divisors of shifted factorials (Erdős #1073)
+
+*AI-assisted proof note, 21 December 2026. The arguments were checked in separate AI review passes; no independent human review or priority claim. This is a partial result for a related actual-factorial problem. Neither Erdős #1073 nor the fixed-shift squarefreeness cases of #1102 are resolved.*
+
+For \(x>1\), let
+\[
+ A(x)=\#\{u\le x:\ u\text{ composite},\ u\mid n!+1\text{ for some }n\ge1\}.
+\]
+We prove
+\[
+ \boxed{\displaystyle \limsup_{x\to\infty}\frac{A(x)\log x}{x}<0.538.} \tag{1}
+\]
+This improves the \(O(x/\sqrt{\log x\log\log x})\) upper bound in [Bhav Jain's December 12 preprint, §3](https://github.com/BhavJain07/open-problems-results/blob/main/results/erdos-1073/paper/main.tex) ([archived paper](https://zenodo.org/records/25141004)). Jain's elementary truncated divisor argument is the starting point; the extra ingredients are separating by \(\Omega(u)\) and the previously established prime-averaged factorial fibre bound.
+
+There is also a stronger upper bound for the subfamily of divisors containing a repeated prime. Let \(A_e(x)\) count the members of \(A(x)\) divisible by \(p^e\) for at least one prime \(p\), for a fixed integer \(e\ge2\). Then
+\[
+ A_e(x)\le x\exp\left[-(\gamma_e-o(1))\sqrt{\log x\,\log\log x}\right],
+ \qquad
+ \gamma_2=\sqrt{5/6},\quad \gamma_e=\sqrt{2(e-8/5)}\quad(e\ge3). \tag{2}
+\]
+These bounds concern the union of actual divisors of factorial values. In particular, (2) is **not** a count of rows with isolated square-prime owners, nor is it stronger than the trivial \(\pi(\sqrt x)\) bound when restricted just to divisors of the form \(p^2\).
+
+All logarithms below are natural, and \(L=\log x,\ S=\sqrt{L\log L}\).
+
+## 1. Truncated divisor counts
+
+Every prime factor of \(n!+1\) exceeds \(n\), and
+\[
+ \Omega(n!+1)\le n
+\]
+for \(n\ge2\), since \(n!+1\le(n+1)^n\). Here \(\Omega\) counts prime factors with multiplicity. Regard the at most \(n\) prime-factor occurrences of \(n!+1\) as individually labelled. Every divisor with \(\Omega=j\) can be obtained by choosing \(j\) labels, though different subsets may give the same divisor.
+
+For \(n\le L\), the total number of divisors even without a size restriction is at most \(2^n\), so all these rows together give \(O(L2^L)=x^{\log 2+o(1)}\) possible divisors. The row \(n=1\) has no composite divisor. For \(n>L,\ 1\le X\le x\), write
+\[
+ J=\left\lfloor \frac{\log X}{\log(n+1)}\right\rfloor .
+\]
+The number of divisors of \(n!+1\) of size at most \(X\) is at most
+\[
+ \sum_{j=0}^{J}\binom{n}{j}
+ \le (J+1)(en/J)^J, \tag{3}
+\]
+when \(1\le J\le n/2\), where the \(e\) in the binomial bound is Euler's number. If \(J=0\) there is only the divisor 1. Indeed all its prime factors exceed \(n\), so \(j\le J\); the binomial coefficients increase up to \(n/2\). For \(n>L\), \(J\le L/\log L<n/2\) eventually. Taking logs of (3),
+\[
+ \log\#\{v\le X:v\mid n!+1\}
+ \le \log X-J\log J+O(J+\log(J+1)). \tag{4}
+\]
+
+Set \(K=\lceil3\sqrt{L/\log L}\rceil\). If \(\Omega(u)>K\) and \(u\le x\) is counted by \(A(x)\), then
+\[
+ n<P^-(u)\le x^{1/K}=\exp((1/3+o(1))S).
+\]
+For these rows with \(n>L\), using \(X=x\) in (3) gives \(J\ge(3+o(1))\sqrt{L/\log L}\). The expression \(J\log J-O(J+\log(J+1))\) is bounded below by \((3/2-o(1))S\) uniformly in this range (use monotonicity for sufficiently large \(J\)). Summing (4) over the at most \(\exp((1/3+o(1))S)\) rows shows the entire contribution from \(\Omega(u)>K\) is at most
+\[
+ x\exp(-(7/6-o(1))S). \tag{5}
+\]
+
+## 2. Separating the smaller least-prime ranges
+
+Use the [previous factorial fibre estimate](factorial-average-residue-multiplicity-resultants.md), specifically its equation (1). With
+\[
+ m_p=\#\{1\le n<p:n!\equiv-1\pmod p\},
+\]
+it gives \(\sum_{Y\le p\le2Y}m_p\ll Y^{8/5}\), hence \(\sum_{p\le z}m_p\ll z^{8/5}\) by a dyadic sum. It counts physical rows and applies to this directed unit target. The proof there uses sliding triples and nonzero polynomial resultants; it does not assert independence of factorial residues. Only this bound (not tighter logarithmic factors) is needed.
+
+For \(2\le k\le K\), fix a real \(C>3/5\) and set
+\[
+ z_k=x^{1/(k+C)}.
+\]
+Suppose \(u\) has \(\Omega(u)=k\), least prime divisor \(p\le z_k\), and a factorial witness \(n\). Then \(n<p\), \(p\mid n!+1\), and \(u/p\) is a divisor with \(k-1\) prime-factor occurrences of \(n!+1\). For each such \(p,n\) there are at most \(n^{k-1}\le p^{k-1}\) possibilities. Consequently the number of these \(u\) is bounded by
+\[
+ \sum_{p\le z_k}m_p p^{k-1}
+ \ll z_k^{k+3/5}
+ =x\exp\left(-\frac{(C-3/5)L}{k+C}\right).
+\]
+Summing \(k\le K\) makes this \(o(x/L)\), since \(L/(K+C)\asymp S\). Even the trivial \(m_p\le p\) would give this argument for \(C>1\), and thus the order bound \(A(x)\ll x/\log x\) without the average fibre theorem; the fibre bound sharpens the constant.
+
+For the remaining \(k\le K\), every prime factor of \(u\) exceeds \(z_k\). If such a \(u\) is nonsquarefree, it lies among the multiples of \(q^2\) with \(q>z_K\). There are at most \(x\sum_{j>z_K}j^{-2}=O(x/z_K)=o(x/L)\) of these, **across all** \(k\le K\).
+
+## 3. The higher least-prime region and an explicit limsup constant
+
+It remains to upper bound all squarefree integers \(u\le x\) with exactly \(k\) primes exceeding \(z=z_k\), without imposing the factorial condition. Each of the \(k\) primes is at most
+\[
+ x/z^{k-1}=z^{1+C}.
+\]
+Order the \(k\) distinct primes arbitrarily. Each squarefree integer has \(k!\) such orderings. Denote the first \(k-1\) by \(p_i\) with product \(P\). For these primes the number of final choices is at most \(\pi(x/P)\) when \(x/P\ge z\), and zero otherwise. Allowing repeated primes in the upper count is harmless. By the prime number theorem upper bound,
+\[
+ B_k(x)\le \frac{O(x)}{k!\log z}
+ \left(\sum_{z<p\le z^{1+C}}\frac1p\right)^{k-1}
+ \ll_C \frac{x}{L}\frac{(k+C)D_C^{k-1}}{k!}, \tag{6}
+\]
+with a constant \(D_C\) depending only on \(C\), since the prime harmonic sum over this range is bounded uniformly by Mertens' theorem and \(z_K\to\infty\). This estimate is summable in \(k\), uniformly as \(x\) increases.
+
+For each **fixed** \(k\), keep the constraint \(P\le x/z\) and use the uniform asymptotic upper estimate \(\pi(x/P)\le(1+o(1))x/[P\log(x/P)]\) for \(x/P\ge z\). Set \(s_i=\log p_i/\log z-1\). Mertens' prime harmonic measure on \(0\le s_i\le C\) converges weakly to \(ds_i/(1+s_i)\). The tensor product convergence applies to the bounded integrand on the closed simplex \(\sum_i s_i\le C\), since its boundary has zero limiting measure. On that simplex
+\[
+ \log(x/P)=\frac{L}{k+C}\left(1+C-\sum_i s_i\right)\ge\frac{L}{k+C}.
+\]
+Therefore
+\[
+ \limsup_{x\to\infty}\frac{B_k(x)L}{x}
+ \le b_k(C):=\frac{k+C}{k!}
+ \int_{\substack{s_i\ge0\\\sum_{i=1}^{k-1}s_i\le C}}
+ \frac{\prod_{i=1}^{k-1}ds_i}
+ {\left(1+C-\sum_{i=1}^{k-1}s_i\right)\prod_{i=1}^{k-1}(1+s_i)}. \tag{7}
+\]
+For \(k=2\), direct integration gives \(b_2(C)=\log(1+C)\). For \(k\ge3\), put \(s_k=C-\sum_{i<k}s_i\). Then \(\prod_{i=1}^k(1+s_i)\ge1+C\), and the simplex volume is \(C^{k-1}/(k-1)!\), so
+\[
+ b_k(C)\le \frac{(k+C)C^{k-1}}{k!(k-1)!(1+C)}. \tag{8}
+\]
+Combining (5), the smaller least-prime bounds, and (6) permits summation of the fixed-\(k\) limits (7): first truncate at any fixed \(k_0\), and then make the tail arbitrarily small by (6). We get
+\[
+ \limsup_{x\to\infty} A(x)L/x\le\sum_{k\ge2}b_k(C).
+\]
+Let \(C\downarrow3/5\), using continuity of each integral and uniform summability from (8) on a compact interval of positive \(C\). Already (8) gives a bound below \(0.542\).
+
+Here is a slightly tighter numerical certificate. For \(C=3/5\), the complete homogeneous polynomials \(h_m\) in \(s_1,\ldots,s_k\) give the absolutely convergent expansion
+\[
+ \prod_i(1+s_i)^{-1}=\sum_{m\ge0}(-1)^m h_m(s_1,\ldots,s_k).
+\]
+Since \(\sum_i s_i=C\) and all \(s_i\ge0\), \(\,h_{m+1}\le C h_m\). Truncation at \(m=16\) is thus an upper bound. For a monomial with total degree \(m\) the simplex integral is
+\[
+ \int \prod_{i=1}^k s_i^{a_i}\prod_{i<k}ds_i
+ =\frac{C^{m+k-1}\prod_i a_i!}{(m+k-1)!}.
+\]
+Summing over weak compositions of \(m\) gives rational upper bounds for \(b_3(C),\dots,b_6(C)\). The remaining \(k\ge7\) tail is bounded by (8); its ratio of successive terms is at most \(1/50\). The [rational arithmetic verifier](../checks/factorial-composite-divisor-bound.py) checks the sum of these upper bounds and a rational upper bound for \(\log(8/5)\) is less than \(269/500=0.538\) (in fact below \(0.537961\)). This proves (1).
+
+## 4. Repeated-factor divisors
+
+Fix an integer \(e\ge2\). The previous section already gives a stretched-exponential saving for nonsquarefree integers; weighting a designated repeated prime improves its exponent. For each counted \(u\) choose any \(q\) with \(q^e\mid u\). Overcounting choices is allowed. Let \(a>0\) be fixed; the primes \(q>\exp(aS)\) contribute at most
+\[
+ x\sum_{j>\exp(aS)}j^{-e}
+ \ll_e x\exp(-(e-1)aS). \tag{9}
+\]
+For smaller \(q\) we have \(n<q\), and the rows \(n\le L\) remain negligible by the earlier divisor bound. Otherwise \(v=u/q^e\mid n!+1\) and \(v\le X=x/q^e\), where \(X=x^{1-o(1)}\). Use (4) with
+\[
+ J=\left\lfloor\frac{L-e\log q}{\log(n+1)}\right\rfloor
+ \ge\frac{L-e\log q}{\log q}-1 .
+\]
+In a dyadic \(q\)-band \(Y\le q<2Y\) with \(\log Y=tS,\ t\) in any compact positive subinterval of \((0,a]\), monotonicity and this lower bound give, uniformly,
+\[
+ J\log J-O(J+\log(J+1))\ge (1/(2t)-o(1))S.
+\]
+For each \(q\), the number of rows is at most \(m_q\), regardless of depth \(e\). Applying the average fibre estimate to the band, the count of \(u\) is at most
+\[
+ \begin{aligned}
+ &x\exp[-(1/(2t)-o(1))S]\sum_{Y\le q<2Y}m_q q^{-e}\\
+ &\qquad\ll x\exp[-((e-8/5)t+1/(2t)-o(1))S]. \tag{10}
+ \end{aligned}
+\]
+There are \(O(S)\) bands, which does not affect the exponent. The range \(\log q\le\epsilon S\) has instead a uniform lower binomial saving of \((1/(2\epsilon)-o(1))S\) because the same lower bound on \(J\) holds. Its weighted sum \(\sum_q m_q q^{-e}\) converges, using the dyadic estimate and \(e>8/5\). Take any sufficiently small fixed \(\epsilon>0\) to dispose of this range.
+
+For \(e=2\), choose \(a=\sqrt{5/6}\), below the minimizer of \(2t/5+1/(2t)\). The infimum over \(0<t\le a\) is \(2a/5+1/(2a)=a\) and matches (9). For \(e\ge3\), write \(d=e-8/5>0\); the infimum of \(dt+1/(2t)\) over all \(t>0\) is \(\sqrt{2d}\). Choose \(a\ge\sqrt{2d}/(e-1)\) in (9). Combining (9) and (10) proves (2).
+
+### Scope
+
+The bound in (1) is still far above the \(x^{o(1)}\) question of Erdős, and above Jain's heuristic scale \(\sqrt x/(\log x)^2\). The counting reduction leaves simultaneous directed factorial contacts at two or more comparably large primes as the key obstruction. A bound on the number of nonsquarefree **composite divisors** cannot by itself rule out a single squared prime in every factorial row. No fixed translate of the factorials is proved infinitely often squarefree here.
