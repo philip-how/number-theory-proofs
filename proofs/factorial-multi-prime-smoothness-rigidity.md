@@ -121,3 +121,21 @@ For an unassigned prime \(q>D\), \(q\nmid B\): every prime factor of \(P_j\) is 
                   +\frac{\Delta_j}{B}D^{1-r}\right).
 \]
 If the upper limit on \(v\) is below one, the sum is empty. The factor \(g\) cancels against the smaller modulus \(B'\) in the length term; no uniform estimate of \(g\) itself is needed. Summing over \(O_C(n)\) pairs and recalling \(V/D^r=D\), the combined errors beyond the \(o(T)\) term are at most \(Z^{o(1)}(D+T D^{1-r})\). The sharpened strict inequality makes this \(o(T)\). The assigned-prime depth adjustments are unchanged.
+
+### Global comparison models with only logarithmically many recurrence breaks
+
+For any fixed menu \(C\) as above, one can prescribe an arbitrary infinite mask of \(r\)-free or marked values at \((n,c)\) for \(n\) sufficiently large. There is a single positive integer sequence \(F_n\) realizing it, with
+\[
+ |F_n-n!|\le(n!)^{1-\epsilon},\qquad
+ \#\{n\le X:F_{n+1}\ne(n+1)F_n\}=O(\log X)
+\]
+for a fixed \(\epsilon>0\) depending on \(r,C\). Every marked entry again has exactly one prime of valuation exactly \(r\), with no other \(r\)-th power divisor. For some fixed \(a_0,\eta_0>0\), simultaneously
+\[
+ F_n\equiv n!\pmod{q^r}\quad(q\le a_0 n),\qquad
+ F_n\equiv n!\pmod{q^{r-1}}\quad(q\le \eta_0 n\log n)
+\]
+for prime \(q\); the exact small valuations are also preserved on the corresponding \(n^\alpha\)-scale. In particular at each break the factorial recurrence still holds modulo all the common local moduli on either side.
+
+Take \(\delta>0\) sufficiently small in the improved budget with \(\beta=|C|\delta\) and choose positive \(\kappa,\alpha,\eta\) satisfying its strict inequality. Partition the late rows by disjoint blocks \([u,u+\lfloor\delta u\rfloor]\), starting the next block immediately afterward. Their starts grow geometrically. Choose a comparison on each block for the restriction of the same prescribed global mask. Within the block the relative error is the relative error of the seed, bounded by \((u!)^{-\kappa}\), and \(\log(n!)\le(1+\delta+o(1))\log(u!)\). Take any \(\epsilon<\kappa/(1+\delta)\). The local statements follow by taking \(a_0<1/(1+\delta)\) and \(\eta_0<\eta/(1+\delta)\), since \(n/u\le1+\delta\) and \(\log n/\log u\to1\). Only block boundaries can break the exact recurrence, and there are \(O(\log X)\) of them through \(X\).
+
+This illustrates why precise local data and a recurrence holding at density-one positions do not, by themselves, decide the fixed factorial problem. It is essential that the true factorial base and its exact recurrence hold across all boundaries.
