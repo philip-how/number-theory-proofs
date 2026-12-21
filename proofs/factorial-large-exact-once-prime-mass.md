@@ -38,3 +38,20 @@ For any positive function \(J(n)\to\infty\), take \(Y\) on a dyadic block to dom
 Here \(p\parallel F(n)\) means the prime divides exactly once. This in particular supplies a prime above the displayed threshold, not just a large prime power.
 
 The cited effective threshold also gives a concrete asymptotic error: one may choose \(\eta=C/\log_3 n\) with a sufficiently large absolute \(C\), since the theorem's height is a three-level exponential in \(1/\eta\). Setting \(J(n)=(\log_3 n)^3\) in (1), outside an \(O(1/\log_3 X)\) fraction of the rows of \([X,2X]\) the sum above differs from \(A n\log n\) by \(O(n\log n/\log_3 n)\). This is about logarithmic mass and allows actual square-prime owners carrying a smaller amount of it.
+
+
+### Refined rate for the factorial family with polynomial shifts
+
+For \(u=1\), the sharper [checked rational abc inequality of Alpöge–Anonymous–Claude](https://github.com/AndrewVSutherland/alpoge-anon-claude/blob/main/statements/AbcInequalityRationals.lean), whose exact statement independently passed [MIT verification, row 2](https://math.mit.edu/~drew/alpoge-anon-claude/), improves the error to the second logarithm, with an explicit leading constant. The calculation is detailed in the [pointwise factorial radical-deficit note](factorial-radical-deficit-checked-abc.md#sharper-effective-rate-from-the-checked-three-level-rational-bound). With \(L=\log\log n\), uniformly on a dyadic block,
+\[
+ \log F(n)-\log\operatorname{rad}(F(n))
+       \le (12\log2+o(1))\,\frac{A n\log n}{L}.
+\]
+The log contribution of primes of valuation at least two, counting full multiplicity, is at most twice this deficit. In (1) take \(J(n)=L^2\); the average small-prime weight on \([X,2X]\) is \(O(X\log X/(\log\log X)^{4/3})\). Markov at the threshold \(X\log X/(\log\log X)^{7/6}\) leaves only \(O((\log\log X)^{-1/6})X\) exceptional rows, and the remaining small-prime mass is \(o(n\log n/L)\). Therefore, on this density-one set,
+\[
+ \sum_{\substack{p\parallel B(n)+g(n)\\
+                 p>n^{3/2}\log n/(\log\log n)^2}}\log p
+   \ \ge\ A n\log n-(24\log2+o(1))\frac{A n\log n}{\log\log n}.
+ \tag{2}
+\]
+The \(O(n)\) term in \(\log F(n)\) is absorbed here. In particular (2) applies to every fixed shifted factorial \(n!+c\), simultaneously over any fixed finite menu of shifts after taking the union of the exceptional sets. It still allows an isolated smaller prime square.
