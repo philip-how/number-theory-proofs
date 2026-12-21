@@ -105,6 +105,21 @@ Now let S be the rows for which every exact-once prime is ≤Y; by (1) their tot
 
 The permitted residue class contributes H/s+O(1) rows, proving the proportion bound. Rows having every exact-once prime ≤κ h^(3/2)log h are included in S. This is an arbitrary-subset estimate rather than a whole-interval mean, and gives a linear density dependence on κ. To pass to relative natural density, partition the range above any fixed sufficiently large starting point into intervals with successive endpoints in ratio 1+δ, or sum backwards from the final cutoff; discard an initial o(N) range, use the uniform little-oh estimates there, and then decrease δ.
 
+### Uniform power-saving exceptional count below the critical scale
+
+The arbitrary-subset estimate keeps an additional advantage when the threshold Y is much smaller than X^(3/2)log X. In particular, for fixed c≠0 and every Y≥2, the checked radical inequality and the same proof imply
+
+    #{X≤n≤2X : all p||n!+c satisfy p≤Y}
+       ≪_c Y/(√X log X).                                         (5)
+
+The identical bound holds for F(h)=|c h!−(−1)^h| and for any fixed residue class of n or h. We do not need an asymptotic first-prime estimate uniform in Y: use θ(Y)≪Y, uniformly. On the exceptional subset S the total small-prime weight is at least (1−o(1))|S|Xlog X; take U=floor(√X). The origin-averaged repeat weight is at most (1/(6s)+o(1)) |S|Xlog X. The first-use weight is O(√X Y), including the at most two extra blocks. After absorbing the repeat term, (5) follows with no additive o(X) error. A bound below one means there are no exceptional rows.
+
+More generally (5) holds for the factorial families from the [earlier exact-once note](factorial-large-exact-once-prime-mass.md): let B(n)=product_i (a_i n+b_i)! with fixed positive integral slopes and integral offsets, g a fixed nonzero integer polynomial, and u a fixed nonzero integer. Use F(n)=B(n)+u^n g(n) for sufficiently large n and A_0=sum_i a_i. Its exact-once log mass is (1−o(1))A_0 n log n by the checked radical bound (the common factor and shift have logarithmic height O(n)). Ignore the finitely many prime divisors of u, whose simple weight per row is O_u(1). For every other repeated contact prime, the marker
+
+    [B(n+d)/B(n)] g(n) − u^d g(n+d)
+
+is a nonzero integer for sufficiently large n, of logarithmic height at most A_0 d log X+O(d+log X), uniformly for d≤U. This follows from the exact quotient of factorial products and the fixed polynomial degree; nonvanishing follows from the factorial quotient growing faster than |u|^d times any bounded ratio of the polynomial along this interval. Thus the repeat cost is at most (A_0/(6s)+o(1))|S|Xlog X and is absorbed as before. All constants depend only on the fixed data. For thresholds Y=X^β with 1≤β<3/2, (5) gives O(X^(β−1/2)/log X) exceptional rows, improving the power obtained from the earlier unrestricted mean-mass estimate in this range. This considers primes of valuation exactly one, so the same bound applies if one forbids all ordinary or all odd-valuation prime factors above Y. It does not forbid a private repeated prime.
+
 ## 2. Reflection
 
 For any of the unbounded source rows h just obtained, choose a prime p>κ h^(3/2) log h dividing F(h). For large h, p>2h+1 and p>|c|. Set n=p−1−h. Wilson's theorem gives
