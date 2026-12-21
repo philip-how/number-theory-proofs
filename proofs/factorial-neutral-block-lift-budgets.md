@@ -146,6 +146,8 @@ or (r_j^*) for signed blocks. Removing omitted copies costs at most (k n log u=O
 
 These stronger bounds require indivisible original factors, unlike (1)–(3).
 
+A deterministic version in this indivisible-factor setting is also useful. Uniformly for every prime n<p≤n^B and polynomially bounded residual u, the same low-raw-carry hypothesis implies T≥k n^(2−o(1)). Indeed, consider the original integers i in (n/2,n]. An i with signed minimal carry at most H must divide one of 1+pt or 1−pt with 1≤t≤H. For H≤n these nonzero integers are at most n^(B+1)+1 in magnitude; the usual divisor bound gives n^o(1) divisors per integer, uniformly. Choosing H=n^(1−η) for any fixed η>0 leaves all but o(n) of the original factors in this range with carry requirement >H. The omitted factor copies have total logarithmic height k log u=O(kn^0 log n), so only O_D(k) such large copies are omitted. A low-raw-carry block contains O_B(1) of them because its product is ≤p²+1. Thus T≫_B k n^(2−η) for every fixed η>0, giving the stated deterministic bound by a slow diagonal choice. This uses no large sieve and still cannot bound the signed net carry when the raw budget is abandoned.
+
 ## 5. What remains missing
 
 An exact product identity with small signed carry, residual coprime to c, and admissible fractional denominator would exclude a candidate square owner. No theorem supplying such partitions for an infinite family of the physical factorial rows is proved here. The low-height decomposition is strongly constrained even before matching and exact valuation coverage are addressed. Allowing signed cancellation can bypass these *raw* bounds but does not by itself produce such a decomposition.
