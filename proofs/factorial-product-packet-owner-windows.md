@@ -147,3 +147,48 @@ For proof, set \(a_0=k/(cD)\). After removing a rational \(e\)-th power, it has 
 Thus \(a_0\) has an \(e\)-th root in the cyclotomic field. For odd \(e\), its real root lies in the totally real subfield and has only one possible real conjugate, hence is rational. For even \(e\), the quadratic argument above first shows \(a_0>0\) (its conductor bound is weaker, and \(\operatorname{sf}(D)\le D_e\)). Its positive \(e\)-th root in the totally real subfield has at most two possible real conjugates, so \(a_0=r^{e/2}\) for a positive rational \(r\). Write \(2^s\Vert e\). If \(\sqrt r\notin\mathbb Q(\zeta_{2^s})\), the same Chebotarev argument in \(\mathbb Q(\zeta_{2^s},\sqrt r)\) supplies a prime \(q\equiv1\bmod2^s\) in the window where \(r\) is nonsquare. Then the discrete logarithm of \(r^{e/2}\) in \(\mathbb F_q^\times\) is divisible by \(2^{s-1}\) but not \(2^s\), contrary to its being an \(e\)-th power. This second field has the same log discriminant bound: \(r\) can be stripped of the rational square coming from the removed \(e\)-th power in \(a_0\). Hence \(\sqrt r\in\mathbb Q(\zeta_{2^s})\). The real subfield has no quadratic subfield for \(s\le2\), and has just \(\mathbb Q(\sqrt2)\) for \(s\ge3\). This proves (2), including the exceptional possibility at multiples of 8.
 
 For each of the two allowed rational classes in (2), the prime valuations of \(k\) modulo \(e\) are determined by \(cD\); \(|k|\) must therefore be its fixed \(e\)-free representative times an integer \(e\)-th power. The sign is also fixed in the even case. This yields the claimed quotient count. It gives no classification when the actual normalized quotient has arbitrarily large height or the prime is outside the packet window.
+
+## High-height reduced rational centers and compulsory quotient factors
+
+The polynomial-height restriction on the rational multipliers can be removed when the actual real height inequality has room. This is a pointwise restriction on genuine isolated owners.
+
+Let \(W\) be any product of factorials with all components of index at most \(n/2\), and \(n!/W^t=U/D\) in lowest terms. Let \(c\ne0\) be fixed, \(2\le t<n/2,\ 1\le e\le t\). Take **arbitrary** coprime positive integers \(u,v\), a prime \(p>n\), and put \(a=vp-uW\) with \(|a|\le uW/4\). Define
+\[
+ G=\gcd(U,|c|u^t)\gcd(D,v^e).
+\]
+If \(p^e\mid n!+c\), then the integer remainder quotient
+\[
+ k=\frac{R}{p^e},\qquad
+ R=cD u^t+U\sum_{i=0}^{e-1}\binom ti(vp)^i(-a)^{t-i}
+\]
+is nonzero and \(G\mid k\). In fact for each prime \(q\in(n/2,n]\), for sufficiently large \(n\),
+\[
+ v_q(k)=\begin{cases}0,&q\nmid u,\\1,&q\mid u.\end{cases}
+\tag{5}
+\]
+Hence the sufficient condition
+\[
+ \frac{2Ut^{e-1}\max(1,|a|)^{t-e+1}v^e}{uW}
+   +\left(\frac43\right)^e
+          \frac{|c|D u^{t-e}v^e}{W^e}<G
+\tag{6}
+\]
+rules out the owner. There is no independent bound on \(u,v\) or sign requirement on the offset.
+
+Indeed \(Du^t(n!+c)=U(vp-a)^t+cDu^t\equiv R\bmod p^e\). For \(q\in(n/2,n]\), one has \(v_q(U)=1,\ q\nmid cD W\). If \(q\nmid u\), the constant term of \(R\) is a unit modulo \(q\). If \(q\mid u\), then \(q\nmid vp\) and \(a\equiv vp\bmod q\). The truncated sum modulo \(q\) is
+\[
+ (vp)^t\sum_{i<e}\binom ti(-1)^{t-i}
+ = (vp)^t(-1)^{t+e-1}\binom{t-1}{e-1},
+\]
+a unit since \(q>t\). The nonconstant part of \(R\) thus has valuation one, while the constant part has valuation at least \(t\ge2\). This proves (5), including nonvanishing even when \(u\) is divisible by *every* prime of that interval (which is why the former polynomial bound on \(u\) is unnecessary). By the displayed remainder, \(\gcd(U,|c|u^t)\mid R\); by subtracting the terms of degrees \(i\ge e\) from the full binomial expansion, \(\gcd(D,v^e)\mid R\). These factors are coprime, and neither is divisible by \(p\). Thus \(G\mid k\). In particular \(G\) includes the squarefree product of all primes \(q\in(n/2,n]\) dividing \(u\), by (5). The bound \(p\ge3uW/(4v)\) and \(|a|/(vp)\le1/3\) bound the truncated sum by \((3/2)t^{e-1}\max(1,|a|)^{t-e+1}(vp)^{e-1}\), using the geometric sum after uniformly replacing each binomial coefficient by \(t^{e-1}\). Dividing by \(p^e\) gives the left side of (6), contrary to \(|k|\ge G\).
+
+For instance with fixed \(t,e\), suppose \(U\le W^{\theta_U+o(1)}, D\le W^{\theta_D+o(1)}, G\ge W^{\rho-o(1)}\), and \(u=W^{\mu+o(1)},v=W^{\nu+o(1)}\), \(|a|\le W^\eta\) in the stated relative-size bound. It suffices that
+\[
+ \theta_U+(t-e+1)\eta+e\nu-\mu-1<\rho,\qquad
+ \theta_D+(t-e)\mu+e\nu-e<\rho.
+\]
+For balanced \(u,v\) of comparable magnitude \(\le W^\delta\) these reduce to
+\((t-e+1)\eta+(e-1)\delta+\theta_U<1+\rho\) and \(t\delta+\theta_D<e+\rho\).
+In particular for \(W=\lfloor n/t\rfloor!\) with fixed \(t=e\), the quotient \(U=n!/W^t\) is \(W^{o(1)}\) and \(D=1\); any balanced rational multipliers with \(\delta<1\) and \(\eta+(e-1)\delta<1\) are allowed, with no polynomial-height assumption.
+
+The compulsory factor \(G\) can enlarge the windows substantially for packets with a smooth large denominator shared by \(v\), not just for numerators sharing \(U\). This is not a covering theorem. Even in the balanced exact-packing example at \(e=t=2\), ordinary Dirichlet approximation with denominators through \(W^\delta\) supplies residuals on the threshold \(W^{1-\delta}\), while (6) requires the strict smaller-height inequality. At \(t=e>2\) the strict threshold is narrower still. Forcing a large common divisor with \(U\) or \(D\) into the rational approximants incurs an additional lattice-spacing cost, so the compulsory quotient factors do not by themselves overcome universal approximation. Isolated owners outside these rational-center slices remain open.
