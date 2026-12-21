@@ -64,3 +64,16 @@ Using \(L_K=\lambda m q^{-K}\) and \(\log((K-1)!)=O(K\log K)\),
  =-\left(\frac{1}{4\log q+2\log2}+o(1)\right)(\log m)^2.
 \]
 Every change was an orientation change of disjoint labels, so the factorization stays exact. Section 1 gives the same leading coefficient for \(\log(c/M)\), since the factor \(\sqrt m\) only contributes \(O(\log m)\). Taking fixed \(q>1\) sufficiently close to \(1\) proves the claim for every \(\kappa<1/(2\log2)\). This is a finite two-row pattern, not an unrestricted all-good or eventual-good result.
+
+
+## Multipliers and rows separated by up to a logarithm
+
+The same construction is uniform for a second coefficient \(R m!\), where \(R\) is an integer with \(2\le R\le\exp(a(\log m)^2)\) and \(0<a<1/\log2\). For any fixed \(a/2<\kappa<1/(2\log2)\) it gives
+\[
+0<c\le m!\exp\bigl(-(\kappa-a/2-o(1))(\log m)^2\bigr)
+\]
+such that both \(m!+c\) and \(Rm!+c\) are squares. Take \(D=(R-1)m!\) and target \(s_0=2\operatorname{arsinh}((R-1)^{-1/2})\). The disjoint binary blocks still use only labels from \(m!\). In the unused part of \(D\) each prime factor has logarithm \(O((\log m)^2)\), so the balancing step now reserves \(O((\log m)^2)\) factors of two; there are still more than enough labels below the smallest shell. The rest of the overshoot bound is unchanged. Writing \(E=s-s_0\), at \(s_0\) we have \(\sqrt D\sinh(s_0/2)=\sqrt{m!}\), and Taylor's formula gives
+\[
+c/m!\ll \sqrt R\,E+R E^2
+\]
+for small \(E>0\); this is the stated exponent. In particular take \(R=(m+h)!/m!\) for \(1\le h\le a\log m\). Here \(\log R\le(a+o(1))(\log m)^2\), which only changes the displayed \(o(1)\).
