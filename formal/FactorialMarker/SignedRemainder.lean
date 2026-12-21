@@ -1,3 +1,4 @@
+import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Algebra.Order.Ring.Abs
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Data.Nat.Choose.Sum
@@ -409,5 +410,35 @@ theorem actual_truncated_remainder_forces_cancellation
     hr hM hS hv he hsmall
 
 #print axioms actual_truncated_remainder_forces_cancellation
+
+
+
+/-- Omitted binomial terms contain the required power of the candidate
+divisor, independently of whether it is an owner. -/
+theorem omitted_truncated_remainder_dvd (a v p : ℤ) (t e : ℕ)
+    (he : 1≤e) (het : e≤t) :
+    p^e ∣ (v*p-a)^t - truncatedRemainder a (v*p) t (e-1) := by
+  let f := fun i : ℕ => (Nat.choose t i:ℤ)*(v*p)^i*(-a)^(t-i)
+  have hfull : (v*p-a)^t = ∑ i ∈ Finset.range (t+1), f i := by
+    rw [sub_eq_add_neg, add_pow]
+    apply Finset.sum_congr rfl
+    intro i hi
+    dsimp [f]
+    ring
+  have htrunc : truncatedRemainder a (v*p) t (e-1) =
+      ∑ i ∈ Finset.range e, f i := by
+    unfold truncatedRemainder
+    rw [show e-1+1=e by omega]
+  rw [hfull,htrunc,show t+1=e+(t+1-e) by omega, Finset.sum_range_add]
+  simp only [add_sub_cancel_left]
+  apply Finset.dvd_sum
+  intro i hi
+  have hp : p^e ∣ p^(e+i) := pow_dvd_pow p (by omega)
+  have hdiv : p^e ∣ (v*p)^(e+i) := by
+    rw [mul_pow]
+    exact dvd_mul_of_dvd_right hp _
+  exact dvd_mul_of_dvd_left (dvd_mul_of_dvd_right hdiv _) _
+
+#print axioms omitted_truncated_remainder_dvd
 
 end FactorialMarker
