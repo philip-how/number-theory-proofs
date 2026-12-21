@@ -32,7 +32,7 @@ On 21 December 2026, the file was compiled successfully with Lean 4.29.0 against
 Two additional files formalize the arithmetic parts of the signed extension in the note:
 
 - [SignedRemainder.lean](SignedRemainder.lean) proves the signed binomial tail recurrence, its exact finite-sum identity, the lower and upper inequalities in (20) for both offset signs, homogeneous common-factor cancellation, and the exact strict-threshold sign and magnitude criterion. The lower sign bound is proved via Pascal recurrence rather than integration.
-- [FactorialSignedMarker.lean](FactorialSignedMarker.lean) combines the arithmetic radical-divisibility theorem with those signed lemmas. The main theorem, `FactorialMarker.factorial_unrestricted_signed_marker`, proves the conclusion of (21) directly for the signed rational factorial packet, including arbitrary overpacking and the common denominator cancellation. The reduced companion theorem dispenses with the common-factor step.
+- [FactorialSignedMarker.lean](FactorialSignedMarker.lean) combines the arithmetic radical-divisibility theorem with those signed lemmas. The main theorem, `FactorialMarker.factorial_unrestricted_signed_marker`, proves the conclusion of (21) directly for the signed rational factorial packet, including arbitrary overpacking and the common denominator cancellation. The reduced companion theorem dispenses with the common-factor step. The additional `factorial_signed_owner_dvd` theorem checks the forward divisibility `p^e ∣ n!+c → p^e ∣ C+B`, via `omitted_truncated_remainder_dvd`.
 
 The checked inequality is the integer form with denominators cleared:
 
