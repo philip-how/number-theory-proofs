@@ -170,3 +170,16 @@ The selected bin \([Z,2Z)\) has \(Z\ge Y^{1/2+\delta_1}/2\). Its total reciproca
 For any \(\alpha<2\), choose fixed \(\theta>\max(\theta_0,1/2,\alpha/2)\) less than 1 and then small fixed \(\delta_1>0\) with \((1/2+\delta_1)\alpha<\theta\). The exceptional high-prime set is again density zero. Nothing in this argument bounds the square part of the actual quotient. The previous ordinary large-sieve bounds were convenient short proofs; (7) improves their constant without any generalized Riemann hypothesis.
 
 The same explicit radius consequences following (1) hold with any fixed \(\alpha<2\) in exact packing. For a comparison of the distinct problem of the squarefree part of \(n!+c\) itself, see the [Burgess packing argument for small factorial parity kernels](factorial-squares-polylogarithmic-count.md#an-explicit-exponent-from-burgess-packing); the present result instead classifies a quotient from a genuine rational packet owner, and uses the odd factorial valuation pool plus exact local parity to detect a forbidden numerator prime. It still does not show that arbitrary owners have such a small signed quotient class.
+
+### Combining the character sieve with the compulsory gcd
+
+One can apply the cutoff to a much larger raw remainder when its compulsory gcd has a substantial square part. In the rational-window notation let \(G=\gcd(U,|c|u^t)\gcd(D,v^e)\) and let \(B_0\) denote the left side of the remainder size inequality (6), so a hypothetical owner satisfies \(G\mid k,\ |k|\le B_0\). Since taking signed squarefree representatives is multiplicative modulo squares,
+\[
+ |\operatorname{sf}_{\pm}(kcD)|\le
+       \operatorname{sf}(|GcD|)\max(1,B_0/G).
+\]
+Therefore for a numerator containing a nonexceptional \(q_0\), a sufficient exclusion condition is
+\[
+          \operatorname{sf}(|GcD|)\max(1,B_0/G)\le Y
+\]
+with the applicable unconditional cutoff above; if \(B_0<G\) the original size test already excludes the owner. This explicitly combines the numerator and denominator gcd gains with the squareclass sieve and permits an arbitrarily large square part in the compulsory factor. It does not guarantee that an unrestricted rational approximation will have this gcd structure.
