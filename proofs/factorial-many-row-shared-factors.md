@@ -232,3 +232,85 @@ The integer on the right is nonzero for sufficiently large \(n\), as \(A\ge n+1\
 In the middle-range proof of (7), keep the length buckets and blocks of starting rows, and additionally partition the short gaps by the rational value \(d/c\). There are at most \(|C|^2\) of these values. Within one such bucket and block the reduced products are congruent to the same unit \(d c^{-1}(a!)^{-1}\bmod p^2\); their size and the private-prime argument are unchanged. Thus the removal bound costs just another fixed multiplicative factor in its negligible term, and **the retained gap-spacing inequality and its leading integral are unchanged**. For clarity, the underlying finite mixed transfer and equal ordered-target bucket obstruction are also included in the [Lean source](../formal/FactorialCapacity/FactorialCapacity.lean). The tail fibre bound is \(O_C(X^{2/3})\) by at most \(|C|^2h\) roots for any short gap \(h\) of the nonzero polynomials \(cP_h(T)-d\bmod p\), and the same long-gap count. This proves (10).
 
 Sum over the actual bad labels up to \(N\), counting all menu shifts (even when several fail at the same row). Their total \(w_k\)-mass is at least \((\sum_c\rho_c-o(1))\log_{k+1}N\), by partial summation for each of the finitely many shifts. Each label has an owner, and (10) bounds the capacity of every prime in the union. The same cutoff and partial-summation argument used in (8)–(9) proves (11). This is only a statement for a fixed finite menu; no uniformity for a growing set of shifts is claimed. The necessary count remains unbounded in the absence of an actual upper estimate for \(W_C\).
+
+## A stronger direct dyadic count: lower natural density from the witness counting limsup
+
+The preceding weighted argument bounds lower densities of bad labels. The local short-gap proof in fact gives a stronger result by bounding the **upper** bad density through a direct sum over one physical row block. Fix the same finite menu \(C\), and define
+\[
+ {\cal A}=\limsup_{Y\to\infty}
+                  \frac{W_C(Y)(\log_2Y)^2}{\log Y}.
+\]
+If \({\cal A}<\infty\), then unconditionally
+\[
+ \limsup_{N\to\infty}\frac1N\sum_{c\in C}
+           \#\{n\le N:n!+c\text{ is not squarefree}\}
+                   \le C_*{\cal A},\qquad C_*=1-\tfrac12\log3 . \tag{12}
+\]
+In particular for **one fixed** \(c\), \({\cal A}<1/C_*\) guarantees positive **lower** natural density of squarefree values, at least \(1-C_*{\cal A}\). The estimate \(W_c(Y)=o(\log Y/(\log_2Y)^2)\) would guarantee natural density one of the squarefree values even without the summability hypothesis (6). No such actual upper bound is established here.
+
+### Physical-block estimate
+
+Use rows \(N<n\le2N\) and set \(t=\log N\), \(L=\log p\). Write \(F(L)=W_C(e^L)\). Omitting the bounded initial rows as before, all square owners have \(p>n\), and \(L\le B_0 N\log N\) for some absolute \(B_0>0\) once \(N\) is sufficiently large (depending on the fixed menu). Let
+\[
+       A_N=\sup_{N^{1/3}\le L\le B_0 N\log N}
+                          \frac{F(L)(\log L)^2}{L}.
+\]
+In particular \(\limsup_N A_N\le{\cal A}\). The proof below works with \(A_N\) itself, including when it varies; all errors apart from rounding negligible per row are proportional to it.
+
+The low range \(L\le N^{1/3}\) has at most \(F(N^{1/3})\le 9A_N N^{1/3}/t^2\) relevant primes. The elementary fibre bound \(O_C(N^{2/3})\) per prime gives total \(O_C(A_N N/t^2)\).
+
+Fix \(0<\epsilon<1/6,\ \eta>0\) small. In the middle range
+\[
+               N^{1/3}\le L\le N^{1-\epsilon},
+\quad H=\left\lfloor\frac{(2-\eta)L}{t-\log L}\right\rfloor,\quad
+               T=\lceil\sqrt t\,H\rceil .
+\]
+For one prime, consecutive same-prime labels (allowing all shifts in \(C\)) have raw gap at least \((2L-O_C(1))/\log(2N)\); those gaps \(h\le H\) have \(h\asymp_\epsilon H\), uniformly. Divide these short lengths into multiplicative buckets with ratio \(1+\eta_b\), for sufficiently small fixed \(\eta_b>0\) in terms of \(\epsilon,\eta\); additionally group by the ordered shifts. Divide the physical rows into blocks of starting indices of length \(T\). For two gaps in the same block and bucket, let \(a\) be the minimum integer length of that bucket. The two products divided by \(a!\) are congruent modulo \(p^2\) by the same transfer congruence. Their logarithms are at most
+\[
+ h\log(2N)-\log(a!)
+ \ \le\ H\left(t-\frac{\log L}{1+\eta_b}+o(t)\right)<2L
+\]
+uniformly in the middle range. Indeed \(\log h=\log L+O_\epsilon(\log t)\), and \(t-\log L\ge\epsilon t\), giving a fixed strict margin by the choice of \(\eta_b\).
+
+Each gap product contains a prime larger than \(T+H\): the logarithm of its binomial coefficient is at least \(h\log((n+h)/h)\gg_\epsilon Ht\), whereas if all prime factors were at most \(T+H\), this logarithm would be at most \(\pi(T+H)\log(2N)=O_\epsilon(\sqrt t\,H)\). This prime is private to its product among the disjoint successive gap intervals starting in that one block. The two congruent small reduced products cannot be equal. Consequently only a bounded number (depending on \(C,\epsilon,\eta\)) of short gaps start in each block. Delete the earlier endpoints of these gaps. Their number is \(O(N/T+1)\); the remaining hits are \(H\)-separated within the row block. Since \(H\ll_\epsilon N^{1-\epsilon}/t\), the per-prime count is at most
+\[
+                 (1+o_{C,\epsilon,\eta}(1))
+                       \frac{N(t-\log L)}{(2-\eta)L}. \tag{13}
+\]
+This is the local version of the finite bucket argument, still on the actual factorials.
+
+Set \(a=N^{1/3},\ b=N^{1-\epsilon}\), and \(f(L)=(t-\log L)/L\). It is positive and decreasing on \([a,b]\). Summation by parts with \(F(L)\le A_N L/(\log L)^2\) yields
+\[
+ \sum_{a\le\log p\le b,\ p\in\mathcal S_C} f(\log p)
+ \le O(A_N/t)+A_N\int_a^b
+                   \frac{t+1-\log L}{L(\log L)^2}\,dL .
+\]
+After substituting \(u=\log L\) and then \(v=u/t\), the integral is
+\(\int_{1/3}^{1-\epsilon}(1-v)/v^2\,dv+O(1/t)\).
+Together with (13), the middle contribution divided by \(N\) is bounded by
+\[
+       \frac{A_N}{2-\eta}
+                       \int_{1/3}^{1-\epsilon}\frac{1-v}{v^2}\,dv
+                      +o_{C,\epsilon,\eta}(A_N).
+\]
+
+For the high range \(b\le L\le B=B_0 N\log N\), brute factorial-height spacing gives per-prime capacity \(O_C(1+Nt/L)\). The total of the endpoint term is \(O_C(F(B))=O_C(A_N N/t)\); for the other part summation by parts gives
+\[
+ \sum_{b\le\log p\le B,\ p\in\mathcal S_C}\frac1{\log p}
+ \le \frac{F(B)}B+\int_b^B\frac{F(L)}{L^2}\,dL
+ \le A_N\left(O(t^{-2})+
+          \int_{(1-\epsilon)t}^{\log B}\frac{du}{u^2}\right).
+\]
+Multiplying by \(Nt\) gives \(O_C(A_N\epsilon N)+o_C(A_NN)\), uniformly for small \(\epsilon\). The low contribution was negligible. Finally let \(\eta,\epsilon\downarrow0\) after the large \(N\) limit. The middle integral tends to \(2-\log3\), proving that the number of actual bad labels in the block is at most
+\[
+                          (C_*+o(1)) A_N N . \tag{14}
+\]
+The \(o(1)\) is for fixed menu; it can be selected by slowly decreasing \(\epsilon,\eta\). Each counted bad label has at least one prime owner, so the sum of per-prime upper bounds is a valid upper bound. Summing dyadic row blocks, including the bounded initial portion, proves (12). The conclusion is still a conditional criterion for squarefreeness: without a bound on the actual witness count it gives no numerical density in the original fixed-shift problem.
+
+As a local necessary condition, if at least \(\rho N\) bad labels occupy every sufficiently large dyadic block, then (14) requires
+\[
+         \sup_{N^{1/3}\le L\le B_0 N\log N}
+                 \frac{W_C(e^L)(\log L)^2}{L}
+                     \ge \frac{\rho-o(1)}{C_*}.
+\]
+Thus a hypothetical cover must meet the near-logarithmic normalized count threshold in every such range of prime heights, rather than only along an arbitrary unbounded sequence of cutoffs.
