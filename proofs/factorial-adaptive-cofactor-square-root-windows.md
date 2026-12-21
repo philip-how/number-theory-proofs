@@ -89,3 +89,29 @@ When m integer and alpha irrational, leading polynomial Fourier coefficient thet
 Summing K≪X^(e delta) costs expected near-integer widths omega/K+1/(K p_min^(e−1))+1/(X K^(1/e)) when relevant, plus discrepancy: exceptional rows
  O(X omega logX + X/p_min^(e−1) logX + X^((e−1)delta) + X^(1−sigma_{h,e}+e delta)).
 Choose delta>0 sufficiently small, e delta<sigma_{h,e}/2, and omega=o(1/logX). Then o(X), giving the identical near-degree low-residue screen at every fixed depth e, h≥e, with no new arithmetic assumptions. For h=e, actual p>n gives bounded K, and omega=o(1) suffices. For fixed rational-center menu sum finitely many.
+
+## 3. Every fixed polynomial owner-height exponent via a smooth co-divisor (actual cofactor itself)
+
+The preceding near-degree bands can be extended to every real fixed exponent A0≥1 without taking powers of the cofactor.  Fix e≥2 and A0, set h=floor(e A0)≥e and θ=e A0−h∈[0,1). If θ=0 use §2. If θ>0, choose a sufficiently large fixed positive integer t, put ρ=θ/t>0 as small as required below, B(n)=floor(n^ρ), and use the co-divisor
+ A_n=P_h(n) B(n)^t,  L_n=M/A_n,  M=n!/|c|.
+For all large n, L_n is an integer: after removing P_h(n), the remaining M/P_h=(n−h)!/|c| has v_q at least floor((n−h)/q)−v_q(c)≫n^(1−ρ) for every prime q≤B. This exceeds all v_q(B^t)=O_t(log n). In particular p>n is coprime to A_n. Also A_n∼n^(e A0), and L_n huge.
+
+For actual p^e owner in X^(A0−δ)≤p≤C X^A0, positive rational low-residue window 0≤b r/L_n−a≤omega(X)/p again gives
+ b A_n−d=K p^e, 1≤d≤omega(X)p^(e−1)+1, K positive ≪X^(eδ).
+Here r is least residue Q modulo L_n of Q=(M+s)/p^e; the exact identity in §2 uses A_n instead of P_h. Hence p is within O(omega/K+1/(Kp^(e−1))) below the root.
+
+Partition integer rows in [X,2X] into blocks B(n)=j. Every interior full block has length Y∼_rho X^(1−ρ), by the mean value theorem for inverse function x^(1/ρ); there are O_rho(X^ρ) blocks. Discard the at most two partial endpoint blocks at cost O(X^(1−ρ))=o(X). On each full block B is fixed and phase is alpha P_h(n)^(1/e) with alpha=(b B^t/K)^(1/e)∼X^(θ/e) K^(−1/e). We prove uniform discrepancy O(X^-σ) over the block for all K≪X^(eδ), except rational resonances excluded separately. Constants may depend on e,A0,b,t,C.
+
+Case h=e m. Apply the polynomial part T_{h,e} of §2. Its root approximation error is O(alpha/X)≪X^(θ/e−1) K^(−1/e), and T strictly exceeds true root. If alpha=u/v rational in lowest terms, v^e|K (since K u^e=b B^t v^e, gcd(u,v)=1). Thus alpha T values lie in (B_h v)^−1 Z. The distance of actual integer p from alpha T multiplied by B_h v is O(omega+1/p^(e−1)+X^(θ/e−1))=o(1). Thus p=alpha T(n), forcing d=bB^t(P_h−T^e)<0. Contradiction.
+
+For irrational alpha use ET cutoff J=X^γ with γ>0 tiny fixed depending e,A0. For Fourier frequency j≤J, leading coefficient tau=j alpha obeys K tau^e=j^e b B^t. Dirichlet approximation by coprime a'/q with q≤Q0=Y^(m−1/2) and error≤1/(qQ0). Difference of e-th powers (a'/q comparable tau for late X, by choosing δ sufficiently small relative θ/e) gives
+ |tau−a'/q|≫1/(j^(e−1) K^(1/e) X^(θ(e−1)/e) q^e)
+ and q≫[Q0/(j^(e−1) K^(1/e) X^(θ(e−1)/e))]^(1/(e−1)).
+If m≥2, choose ρ,γ,δ sufficiently small so numerator exponent (m−1/2)(1−ρ)−(e−1)γ−δ−θ(e−1)/e>0 (at zero it is ≥1.5−1). Also q/Y^m≤Y^-1/2. Weyl inequality on block length Y gives normalized exponential sums O(X^-power) uniformly. If m=1, geometric sum gives absolute bound ≪j^(e−1) K^(1/e) X^(θ(e−1)/e), using same difference-powers lower bound at nearest integer. Choose ρ,γ,δ so exponent (e−1)γ+δ+θ(e−1)/e<1−ρ (possible because θ(e−1)/e<1). Then normalized bound gives a fixed saving. ET proves discrepancy X^-σ. This fixes σ>0 independently of δ as long δ below a sufficiently small fixed δ0.
+
+Case h/e noninteger. Let R=ceil(h/e)=ceil A0≥2 (since θ<1 and h mod e∈[1,e−1]). The Rth derivative of j alpha P_h(x)^(1/e) on block lies between comparable positive λ,Λ with λ∼j K^(−1/e) X^(A0−R). Because A0<R fixed, choose γ<(R−A0)/4 so Λ≪X^negative. Choose ρ small enough that A0−Rρ>0, and δ small so λ Y^R≳X^(A0−Rρ−δ) is powerlarge. The second/higher derivative estimates of §1c give a fixed saving in normalized sum (also Y grows by a power), hence ET uniform discrepancy X^-σ independent of δ below suitable δ0. No rational resonance required for noninteger h/e.
+
+For each K, actual integer p forces fractional distance ≤O(omega/K+1/(Kp_min^(e−1))) in noninteger case; in integer case add O(X^(θ/e−1)/K^(1/e)) from T approximation. Sum discrepancy and expected widths over full blocks (total length≤X+1) and all K≪X^(eδ). Including partial endpoints once (not per K), bad row count
+ O(X^(1−ρ)+X omega logX + X/p_min^(e−1) logX + X^(θ/e+(e−1)δ) + X^(1−σ+eδ)).
+Choose δ sufficiently small that eδ<σ/2 and θ/e+(e−1)δ<1, and omega=o(1/log X). Then o(X). For fixed band p∼X^A0, K bounded, omega=o(1) enough. If A0=1 the earlier h=e, p>n bounded case applies. Thus for every fixed polynomial exponent A0≥1 and fixed depth e, some explicit deterministic smooth co-divisor A_n of degree-scale e A0 gives a row-adaptive low-residue rational one-sided window of relative width omega/p that actual isolated p^e owners avoid on density-one rows throughout [X^(A0−δ),C X^A0]. Finite rational center menu allowed. Modulus is factorial itself divided by a small explicit smooth co-divisor; this uses Q, no cofactor powers or other shifted-power problem. It does not force arbitrary cofactor residues to fall in these windows.
+
