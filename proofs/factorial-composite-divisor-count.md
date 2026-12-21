@@ -153,3 +153,49 @@ For \(e=2\), choose \(a=\sqrt{5/6}\), below the minimizer of \(2t/5+1/(2t)\). Th
 ### Scope
 
 The bound in (1) is still far above the \(x^{o(1)}\) question of Erdős, and above Jain's heuristic scale \(\sqrt x/(\log x)^2\). The counting reduction leaves simultaneous directed factorial contacts at two or more comparably large primes as the key obstruction. A bound on the number of nonsquarefree **composite divisors** cannot by itself rule out a single squared prime in every factorial row. No fixed translate of the factorials is proved infinitely often squarefree here.
+
+
+## 5. Simultaneous shift menus and reciprocal tails
+
+The same conclusions apply with a fixed finite menu of nonzero signed shifts, or even a subpower-size cumulative menu, if one counts **rough composite divisors**, meaning every prime divisor is greater than the witnessing row \(n\).
+
+More generally let \(\mathcal C_n\subseteq\mathbb Z\) be a finite menu with \(|c|\le n^B\) for a fixed \(B\), omit every zero value \(n!+c=0\), and suppose
+\[
+ \left|\bigcup_{n\le Y}\mathcal C_n\right|\le Y^{\eta+o(1)}
+ \quad\text{for some fixed }\eta\ge0.
+\]
+Let \(A_{\mathcal C}(x)\) count composite \(u\le x\) for which \(P^-(u)>n\) and \(u\mid n!+c\ne0\) for some label \((n,c)\), and let \(A_{\mathcal C,e}(x)\) be its prime-power subfamily as before. Put \(C_0=3/5+\eta\). Then
+\[
+ \limsup_{x\to\infty}\frac{A_{\mathcal C}(x)L}{x}\le\sum_{k\ge2}b_k(C_0), \tag{11}
+\]
+with \(b_k\) as in (7), and
+\[
+ A_{\mathcal C,e}(x)\le x\exp[-(\gamma_{e,\eta}-o(1))S],
+ \qquad
+ \gamma_{e,\eta}=
+ \begin{cases}
+ (e-1)/\sqrt{2C_0},& e-1\le 2C_0,\\
+ \sqrt{2(e-1-C_0)},& e-1>2C_0.
+ \end{cases} \tag{12}
+\]
+In particular for \(\eta=0\) the very same upper constant \(0.538\) and repeated-factor exponents (2) hold for the union across all the permitted shifts, without multiplying that constant by the number of shifts.
+
+To verify the modifications, the rough part of \(|n!+c|\) has at most \(n\) prime-factor occurrences for sufficiently large \(n\), uniformly in \(c\): \(|n!+c|<(n+1)^n\) and every rough prime is at least \(n+1\). The finitely many earlier nonzero values contribute a finite constant. For \(n\le L\) the bound \(L^{1+\eta+o(1)}2^L\) replaces \(L2^L\). For (5) take \(K=\lceil A\sqrt{L/\log L}\rceil\), with any fixed \(A>\sqrt{2(\eta+1)}\). There are \(\exp(((\eta+1)/A+o(1))S)\) labels below the cutoff \(n\le x^{1/K}\), versus a binomial saving \((A/2-o(1))S\), so the large-\(k\) contribution is still negligible.
+
+In a prime band \(Y\le p<2Y\), every relevant label has \(n<p<2Y\). If \(p\mid n!+c\), then \(p\nmid c\). For each fixed \(c\) the earlier average fibre estimate holds with the same absolute constant, irrespective of the unit target \(-c\bmod p\). Summing over the cumulative union of shifts for \(n\le2Y\) bounds the total number of contact labels \((p,n,c)\) by \(Y^{8/5+\eta+o(1)}\). Dyadic summation gives the analogous bound for \(p\le z\). Consequently the lower least-prime count becomes \(z_k^{k+C_0+o(1)}\); with \(C>C_0\) it has a uniform stretched-exponential saving for all \(k\le K\). The upper least-prime region is exactly the same as before, independent of the menu. This proves (11), taking \(C\downarrow C_0\).
+
+For (12), replace the dyadic exponent in (10) by
+\[
+ (e-1-C_0)t+\frac1{2t}.
+\]
+For the tiny \(\log q\le\epsilon S\) region the total weighted contact sum is at most \(\exp((\max(0,C_0-(e-1))\epsilon+o(1))S)\) by dyadic summation, while the uniform binomial saving is \((1/(2\epsilon)-o(1))S\). Choose \(\epsilon\) small. On the other hand (9) is unchanged. If \(e-1\le2C_0\), take \(a=1/\sqrt{2C_0}\); the exponent in (10) is decreasing on \((0,a]\), even if its linear coefficient is negative, and its value at \(a\) equals \((e-1)a\). Otherwise \(d=e-1-C_0>0\) and the unrestricted infimum is \(\sqrt{2d}\); take \(a\ge\sqrt{2d}/(e-1)\). This gives (12).
+
+For fixed positive squarefree \(c\) and sufficiently large \(n\), \(M_{n,c}=n!/c+1\) is integral and all its prime factors exceed \(n\): every prime at most \(n\) still divides \(n!/c\) after removing just the fixed squarefree divisor \(c\). Its prime factors and their multiplicities correspond exactly to the rough part of \(n!+c=cM_{n,c}\), because all primes of \(c\) are at most \(n\) and \(M_{n,c}\) is coprime to \(c\). Thus (11)–(12) bound actual composite divisors of the normalized shifted factorials simultaneously for any fixed finite collection of \(c\). This is a counting statement about divisors, not a fixed-shift squarefree-infinitude theorem.
+
+One further consequence of (12) is convergence of the weighted reciprocal sum
+\[
+ \sum_{\substack{u\text{ counted by }A_{\mathcal C,e}\\u\ge3}}
+ \frac{\exp(\theta\sqrt{\log u\log\log u})}{u}<\infty
+ \qquad (0\le\theta<\gamma_{e,\eta}).
+\]
+Indeed split into \(e^j\le u<e^{j+1}\) (here the base is Euler's number); the contribution of each block is at most a constant times \(\exp(-(\gamma_{e,\eta}-\theta-o(1))\sqrt{j\log j})\), and these bounds are summable. This even yields a stretched-exponentially small reciprocal tail with any smaller exponent. It does not preclude infinitely many individual squared-prime owners.
