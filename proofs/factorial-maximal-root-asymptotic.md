@@ -332,7 +332,7 @@ Then, independently of \(t,W,u,v\),
                \exp(\theta(n))=\operatorname{rad}(n!)
                      \le (16/9)|c|Yp^2. \tag{19}
 \]
-In particular for \(Y=\exp(o(n))\), no nonzero-offset positive marker of this form can reach \(p<\exp((1/2-o(1))n)\). This is a limitation of the marker method, not a restriction on actual square-owning primes.
+In particular for \(Y=\exp(o(n))\), no nonzero-offset positive marker of this form can reach \(p<\exp((1/2-o(1))n)\). This is a limitation of the marker method, not a restriction on actual square-owning primes. The integer inequality (19), including the gcd cancellation and denominator removal, is [kernel-checked in Lean 4.29.0](../formal/FactorialMarker/RationalMarker.lean) with [reproduction instructions](../formal/FactorialMarker/BUILDING.md). The asymptotic passage using the prime number theorem is not part of the Lean file.
 
 To prove it, cancel \(d=\gcd(W,v)\) and replace \(W,v,a\) by \(W'=W/d,v'=v/d,a'=a/d\). Set \(g_0=\gcd(D,d^t)\); the new reduced ratio is \(U'=Ud^t/g_0,\ D'=D/g_0\), and \(G_1'=\gcd(U',|c|u^t)\ge G_1\) (in divisibility). Also \(g_0\gcd(D',v'^e)\ge G_2\) in divisibility: for each prime, the exponent of the left side is \(\min(v_q(D),v_q(g_0)+e v_q(v'))\), and \(v_q(g_0)=\min(v_q(D),t v_q(d))\) with \(t\ge e\). By \(k+e-1=t\), the new normalized marker is no larger than the old one (the powers of \(d\) cancel exactly). And \(D'\mid W'^t\), whereas \((W',v')=1\), so \(\gcd(D',v'^e)=1\).
 
