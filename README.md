@@ -52,6 +52,7 @@ Proofs, LaTeX sources, and Lean formalizations collected in December 2026. The g
 
 - **At most one prime square shared by rows in a growing factorial window.** For one fixed shift, at most one pair shares a square; windows starting at sufficiently large values of any fixed nonlinear polynomial have no such pairs. Isolated divisors are not covered. [Proof](proofs/factorial-growing-window-shared-prime-packing.md)
 
+- **Sharper triple cutoffs for squarefree factorial shift menus.** Any fixed positive squarefree menu has the signed-unit sharp span cutoff at square depth, including mixed `+2,+3`; divisibility antichains have it even at first power. Common-factor losses disappear for growing squarefree menus at square depth, and sparse antichains with stretched-exponential labels admit adaptive ordinary-prime exclusion bands on density-one rows. This constrains pooled triples, not isolated squares. [Proof](proofs/factorial-squarefree-menu-triple-contacts.md)
 - **Sharp span cutoff for three signed factorial contacts.** An exact factorial-product asymptotic for their resultant sharpens the cutoff at every row location; it does not exclude a single square divisor. [Proof](proofs/factorial-triple-contact-clusters.md)
 
 - **A stronger count for reflected factorial square triples.** Opposite even-gap orders use a common resultant; joint square hits impose a higher valuation, with a separate logarithmic exclusion at the exact midpoint. [Proof](proofs/factorial-reflected-confluent-triple-resultants.md)
