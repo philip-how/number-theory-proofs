@@ -95,3 +95,17 @@ For a union of \(m\) corridors with widths \(w_i\) and center variations \(W_i\)
  k\le \frac4{\log H}\left(mBH+2B\sum_iw_i+\sum_i W_i\right)+\mathcal T_H.
 \]
 In particular \(m=o(\log H)\), \(\sum_iw_i=o(H\log H)\), and \(\sum_iW_i=o(N\log H)\) suffice for a density-one exclusion in the union. These are geometric restrictions on the prime coordinates; no bound is implied outside the chosen corridors.
+
+
+### The critical corridor width \(N^{1/4}\log N\)
+
+Retaining the numerical leading bound in (4) gives the full logarithmic factor in the corridor width. In fact \(|\operatorname{Res}|\le (H+2)^{ab}\) and \(\sum_{a,b\ge1,\ a+b\le H}ab=(1+o(1))H^4/24\). At \(H=\lfloor\gamma N^{1/4}\rfloor\) with fixed \(\gamma>0\), this gives
+\[
+ \mathcal T_H\le \left(\frac{\gamma^4}{96r}+o(1)\right)N .
+\]
+Use the packet count with denominator at least \(\log H\), \(B H=N+o(N)\). For \(W_g\le(\nu+o(1))N\log N\) and \(w\le(\kappa+o(1))N^{1/4}\log N\) one obtains for every fixed \(\gamma>0\)
+\[
+ \limsup\frac{k}{N}\le \min\left\{1,\ 16\nu+\frac{32\kappa}{\gamma}+\frac{\gamma^4}{96r}\right\}.
+ \tag{6}
+\]
+In particular \(W_g=o(N\log N)\), \(w=o(N^{1/4}\log N)\) suffice for a density-one exclusion, by letting \(\gamma\downarrow0\) after the limsup. When \(\kappa>0\) one may take \(\gamma=(768r\kappa)^{1/5}\). For zero variation cost this leaves a positive proportion of clear rows throughout any corridor of halfwidth \(\kappa N^{1/4}\log N\) with \(\kappa<(96/5)^{5/4}r^{1/4}/768\). The constants are sufficient values from this argument, not claimed to be optimal. Likewise, for several tracks with \(m=o(\log N)\), total variation at most \((\nu+o(1))N\log N\), and summed halfwidths at most \((\kappa+o(1))N^{1/4}\log N\), the same bound (6) holds. The ordinary-divisor case \(r=1\) needs no squarefreeness of \(c\) for these exterior conclusions.
