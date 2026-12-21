@@ -102,3 +102,112 @@ Indeed apply partial summation with the indicated smooth envelope. The derivativ
        =(2+o(1))\ell/x.
 \]
 For the second use \(\int_{1/3}^1(1-v)v^{-3}\,dv=2\). Taking the positive part in the integrands only changes the error near the top. Since \(\beta_0(2-\log3)/r=|\mathcal C|\), subtracting the bad-pair bound gives the stated refinement.
+
+## Quantitative weighted criterion at a critical, possibly irregular support
+
+The first-order weighted threshold can be made additive-error sensitive. This gives a subsequence criterion even when there is no eventual pointwise envelope on the number of actual supported primes. It retains the earlier leading constant \(2-\log3\); it does not replace the smooth-envelope second-order result in the preceding section.
+
+Fix \(r\ge2\) and a finite set \(C\) of distinct nonzero signed \(r\)-free integer shifts. Let \(\mathcal B\) be the union of their actual prime supports at depth \(r\) as before, omitting finitely many initial rows. Put, for \(X\) large,
+\[
+ S_1(X)=\sum_{\substack{p\in\mathcal B\\p\le X}}\frac{\log\log p}{\log p},
+ \qquad
+ S_2(X)=\sum_{\substack{p\in\mathcal B\\p\le X}}\frac{\log\log\log p}{\log p},
+\]
+where small primes with nonpositive iterated logarithms are omitted (changing only a fixed constant).
+
+If every \(c\in C\) eventually has no \(r\)-free values \(n!+c\), then **unconditionally** for every fixed \(\epsilon>0\),
+\[
+       (2-\log3)S_1(X)+(\log3+\epsilon)S_2(X)
+       \ \ge\ r|C|\log_3 X-O_{C,r,\epsilon}(1).                     \tag{4}
+\]
+Here \(\log_3\) is the third iterated natural logarithm. This is a necessary condition on the **actual** support, not an estimate proving that it fails.
+
+A notable consequence of (4) is: if \(S_2(X)\) has a finite limit, and along a subsequence tending to infinity
+\[
+ \frac{r|C|}{2-\log3}\log_3 X-S_1(X)\ \longrightarrow\ +\infty ,
+\]
+then at least one fixed member of \(C\) has infinitely many \(r\)-free shifted factorials. The deficit may be much smaller than \(\log_3 X\); the former liminf criterion could not detect such an unbounded but relatively vanishing deficit. Even without summability of \(S_2\), (4) gives the corresponding test for a diverging deficit after subtracting \((\log3+\epsilon)S_2\) in the unnormalized inequality. This is particularly an irregular-support and subsequence refinement, not a stronger assertion under the earlier regular pointwise envelopes.
+
+### A quantitative per-prime capacity estimate
+
+Take a large owner prime \(p\), write \(t=\log p,\ L=\log t,\ \lambda=\log L\), and denote its total hit weight by
+\[
+ W_p=\sum_{(n,c):\,p^r\mid n!+c}\frac1{n\log n}.
+\]
+For sufficiently late rows each hit has \(n<p\) because the \(r\)-free shifts have bounded prime factors; and each such row has at most one shift for a large prime \(p\). We prove, **without abc**,
+\[
+             rt W_p\le (2-\log3)L+(\log3)\lambda+O_{C,r}(1).          \tag{5}
+\]
+Split the physical hit rows at \(N_0=t L\) and \(N_1=t^3\). All asymptotics below are uniform in the prime.
+
+**Low belt.** The size of the first possible shifted factorial hit gives \(n\gg t/L\) when \(n\le N_0\). For consecutive hits in this belt at \(n,n+h\), with possibly different shifts \(c,d\), put \(P_h=\prod_{i=1}^h(n+i)\). Because \(p^r\mid cP_h-d\), a nonzero integer for late rows, their gap satisfies \(h\gg t/L\). Instead of counting their weights directly from this spacing alone, we use an additional consequence of the common-factorial comparison: equal gap products cannot occur in this belt.
+
+Indeed, in any dyadic block \([N,2N)\) with first relevant scale \(N\gg t/L\) and \(N\ll tL\), the lengths of any two equal gap products must differ by \(O(\log N)\), since \(v_2(P_h)=h+O(\log N)\) by the digit-sum formula. Let \(h\) be their smaller length and \(a<b\) their starting points. They are disjoint chronological gaps, so \(b-a\ge h\). The logarithmic ratio of the two products of the first \(h\) factors is at least \(h(b-a)/(2N)\gg t/L^3\), by the derivative lower bound for \(\log x\) on the block. The extra \(O(\log N)=O(L)\) factors contribute at most \(O(L^2)\) to the log ratio. Since \(t/L^3\gg L^2\), equality is impossible. This holds uniformly throughout the low belt, and remains true if a block is truncated at \(N_0\).
+
+Group the consecutive hits' gaps by their ordered shift type \((c,d)\). Within a group the gap products are congruent to \(d/c\bmod p^r\); they are distinct by the preceding argument. Put \(x=\log(2N)\) and \(\ell=\log((rt-O_C(1))/x)-1=L-\lambda+O(1)\). Retain only gaps of length at most \(H\), deleting at most \(N/H\) others. Sort the retained products of one group by their lengths \(h_i\). For consecutive sorted entries their nonzero difference is divisible by \(p^r h_{i-1}!\), the divisors being coprime, so
+\[
+ rt\le x h_i-\log(h_{i-1}!)+O(1)
+       \le x h_i-\ell h_{i-1}+O(1).
+\]
+Summing within all groups costs at most \(O_C(xH)\) in boundary terms, and the total retained length is at most \(N\). The resulting count in the dyad is
+\[
+ O_C\left(1+\frac{N(x-\ell)_+}{t}+\frac{N}{H}+\frac{xH}{t}\right)
+ = O_C\left(1+N\lambda/t+\sqrt{N L/t}\right),
+\]
+where \(H\asymp\sqrt{Nt/x}\). Dividing by \(N\log N\asymp NL\) and summing over the dyads from a sufficiently small constant times \(t/L\) up to \(tL\) gives \(W_{\rm low}=O_{C,r}(1/t)\): the first and square-root terms sum geometrically to \(O(1/t)\) each, and the middle term costs \(O(\lambda^2/(tL))=o(1/t)\) over \(O(\lambda)\) dyads. This elementary improvement is the point that avoids needing effective abc for the secondary coefficient.
+
+**High belt.** Above \(t^3\), the elementary occupation bound \(O_C(Y^{2/3})\) on each dyadic row block \([Y,2Y)\) (also if cut off at \(p\)) from the earlier sections yields \(W_{\rm high}=O(1/(t L))\), by summation.
+
+**Main belt.** Use intervals \([N,(1+\delta)N)\), starting at \(N_0\), with \(\delta=L^{-1}\), truncating the last interval at \(N_1\). Write \(x=\log((1+\delta)N)\), \(y=\log N\). The consecutive hit gaps in a block have total length at most \(\delta N\), and each \(h\ge(rt-O_C(1))/x\). Group the gaps by ordered shift type \((c,d)\). Within a group every gap product is congruent to the same \(d/c\bmod p^r\).
+
+A fixed product has multiplicity at most \(K_0=O_C(\log N)\) among the gaps: \(v_2(P_i)=h_i+s_2(a_i)-s_2(a_i+h_i)=h_i+O(\log N)\) allows \(O(\log N)\) possible lengths for an equal product; at fixed length the product strictly increases with its start. Retain only gaps of length at most \(H\), deleting at most \(\delta N/H\) others. Sort the remaining lengths. For \(i>K_0\), compare \(P_i\) with a distinct product \(P_j\) among the preceding \(K_0\). The difference is nonzero, divisible by \(p^r\) and by the smaller \(h_j!\), which is coprime to \(p\). Put
+\[
+ \ell=\log((rt-O_C(1))/x)-1=L-\log x+O_{C,r}(1).
+\]
+With Stirling's lower bound the comparison gives
+\[
+ rt\le x h_i-\log(h_j!)+O(1)
+      \le x h_i-\ell h_{i-K_0}+O(1).
+\]
+Summing within all groups, the boundary term from the first and last \(K_0\) lengths is \(O_C(xK_0 H)\). Adding the deleted gaps and the initial hit yields
+\[
+ \#\text{hits in block}\ \le\
+ \frac{\delta N(x-\ell)}{rt-O_C(1)}
+   +O_C\!\left(K_0+\frac{\delta N}{H}
+                     +\frac{xK_0H}{t}\right).
+\]
+The main coefficient is positive throughout this belt. Choose \(H\asymp\sqrt{\delta Nt/(xK_0)}\), where \(K_0\) can be taken comparable to \(L\) on the whole belt; this cutoff tends to infinity uniformly. On dividing by \(N\log N\) and summing over the ratio blocks, the total error is
+\[
+ O\!\left(\frac1{\delta N_0}+
+             \frac1{\sqrt{\delta N_0t}}\right)=O(1/t),
+\]
+since \(x,K_0,y\asymp L\) and \(\delta N_0=t\). The same bound overestimates any final partial block.
+
+The weighted main factor for a block is
+\[
+       \frac{\delta}{rt}\left(1-\frac{L}{y}+\frac{\log y}{y}
+                                              +O(1/y)\right).
+\]
+The step in \(y\) is \(\log(1+\delta)\); replacing \(\delta/\log(1+\delta)\) by one and replacing the sum by its integral costs \(O(\delta L)/t=O(1/t)\), as the smooth main integrand has derivative \(O(1/L)\). The final partial interval costs \(O(\delta/t)\) even if overestimated by a full one. Hence
+\[
+ \begin{aligned}
+ rt W_{\rm main}
+ &\le \int_{L+\lambda}^{3L}\left(1-\frac{L}{y}
+                      +\frac{\log y}{y}+O(1/y)\right)\,dy+O(1)\\
+ &= (2-\log3)L+(\log3)\lambda+O(1).
+ \end{aligned}
+\]
+In the second line the shift of the lower endpoint costs \(O(\lambda^2/L)=o(1)\), because the first two terms cancel at \(y=L\); the logarithmic term gives \((\log3)\log L+O(1)\). Combining the three belts proves (5).
+
+### From capacity to the irregular-support tests
+
+Let \(T=\log X\) and take rows \(n\le T/(2\log T)\) for large \(T\). Every prime witness at these rows is at most \(X\), simply by the size of \(n!+c\). If all shifts eventually fail, their bad-row weights from this range total \(|C|\log\log T+O(1)=|C|\log_3 X+O(1)\). Each such pair is counted in the weight of at least one supported prime. Summing (5), the additive \(O(1)\) per-prime numerator can be absorbed by \(\epsilon\lambda\) for all sufficiently large primes, leaving only a constant from finitely many small primes. This proves (4). More generally, the same argument lower bounds the weight of good pairs in this range by \(|C|\log_3 X-[(2-\log3)S_1(X)+(\log3+\epsilon)S_2(X)]/r-O_\epsilon(1)\).
+
+There is also an exact-coefficient version of the criterion. Put \(S_0(X)=\sum_{p\in\mathcal B,\ p\le X}1/\log p\), again ignoring finitely many small primes. Summation of (5) yields the unconditional necessary inequality
+\[
+ (2-\log3)S_1(X)+(\log3)S_2(X)+O_{C,r}(S_0(X))
+                  \ge r|C|\log_3 X-O(1).
+\]
+If \(S_0\) is bounded, which is weaker than boundedness of \(S_2\), a diverging deficit in \((2-\log3)S_1+(\log3)S_2\) below \(r|C|\log_3 X\) along a subsequence suffices for infinitely many good values in a single fixed shift of the finite menu.
+
+For illustration, the eventual support envelope \(K(t)=\#\{p\in\mathcal B:\log p\le t\}\ll t/(\log t)^2\) implies \(S_2\) is bounded by partial summation, since \(\log\log t/[t(\log t)^2]\) is integrable at infinity. Stronger regular envelopes were already examined above. The new criterion only needs bounded \(S_2\) (or controlled \(S_2\) compared with the deficit), and a diverging deficit along some subsequence, even with highly irregular \(K(t)\).
