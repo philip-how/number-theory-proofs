@@ -34,3 +34,38 @@ For a given n, the s×s matrix (f_{n,j}^{q_i}) is nonsingular, because all q_i a
 For any subset S of labels and B=floor(N^K), distinct products with exponents in {0,…,B} restricted to retained labels number (B+1)^{|S_U|}. The coordinates at p≤N admit exp(O(N)) possibilities because s,K are fixed and each coordinate is O(N^{K+2}log N). For d distinct primes >N occurring in S, the numerator valuation coordinates are nonnegative (denominators a n! have no such prime), and have total O(N^{K+2}); if d≤sN their logarithmic number is at most (K+1)d log N+O(N) by stars and bars and d log(N/d)=O_s(N) from above. Thus
  K |S_U| log N ≤ (K+1)d log N+O(N).
 If d>sN there is no deficiency. Uniformly in S, the Hall deficiency is bounded by 2sεN+sN/(K+1)+o_{s,ε,K}(N); first let N→∞, then ε→0 and K→∞. Hall's theorem with that many universal dummy targets gives the stated near-complete matching.
+
+
+## Opposite signs and polynomial numerators
+
+The hypothesis “distinct absolute magnitudes” can be replaced by “pairwise distinct rational values,” allowing opposite pairs. In addition, for fixed nonzero rational polynomials \(f_j\) of degrees \(d_j\), the near-complete joint matching holds for \(n!+f_j(n)\), after clearing fixed denominators, provided the normalized rational functions
+\[
+g_j(r)=\frac{f_j(r+d_j)}{(r+1)\cdots(r+d_j)}
+\]
+are pairwise distinct as rational functions; opposite functions are allowed. This normalization describes the actual ratios at reindexed row \(r=n-d_j\), namely \(1+g_j(r)/r!\). The polynomials and all parameters below are fixed as \(N\) grows.
+
+### Separating the two factorial scales
+
+Write \(L(t)=\log\Gamma(t+1)\). For integers \(m\) between \(\epsilon N\) and \(N+O(1)\), define \(\Phi(m)\) by \(L(\Phi(m))=2L(m)\), using the increasing branch. Stirling's estimates give, uniformly on that range,
+\[
+\Phi(m)=2m+O_\epsilon(N/\log N),\qquad
+2-\Phi'(m)=\frac{2\log 2}{\log N}+O_\epsilon((\log N)^{-2}).
+\]
+For example, \(L(2m)-2L(m)=2m\log2+O(\log m)\) yields the first bound by the mean value theorem, and \(\Phi'=2L'(m)/L'(\Phi)\) gives the second. If \(|L(n)-2L(m)|\le\gamma\log N\) for some relevant integer \(n\), then \(\operatorname{dist}(\Phi(m),\mathbb Z)\le2\gamma\) for all sufficiently large \(N\). The increasing function \(2m-\Phi(m)\) ranges over \(O_\epsilon(N/\log N)\) unit intervals and has derivative \(\asymp 1/\log N\). Within each unit interval, the inverse image of points within \(2\gamma\) of an integer contains \(O_\epsilon(\gamma\log N+1)\) integers \(m\). Deleting all these \(m\)'s costs \(O_\epsilon(\gamma N+N/\log N)\). The retained true factorial heights \(L(n)\) and squared factorial heights \(2L(m)\) are now pairwise separated by \(\gamma\log N\) across the two scales, and by \(\log(\epsilon N)\) or more within each scale.
+
+### Turning opposite signs into different scales
+
+At each underlying row \(r\), group the shifts by their absolute numerators \(a>0\), using zero exponent for an absent sign. If \(e_+\), \(e_-\) are the two exponents and \(x=a/r!\), use the exact identity
+\[
+2e_+\log(1+x)+2e_-\log(1-x)
+=(e_+-e_-)\log\frac{1+x}{1-x}+(e_++e_-)\log(1-x^2).
+\]
+The first logarithm has only odd Taylor orders with base \(a/r!\) and effective label \(r\). The second has all Taylor orders with base \(a^2/(r!)^2\) and effective label \(2r\). One underlying row can therefore contribute two groups whose levels have different scales, even when both signs occur.
+
+Use the simultaneous phase construction above on effective labels in \([\epsilon N,2N]\), with each target \(q_i\) odd. Discard an underlying row if either of its two effective labels is deleted by the phase or grid. The cost is still \(O(\epsilon N)+o(N)\) (endpoints changed by fixed amounts in the polynomial case are immaterial). Both groups satisfy the same magnitude estimates in effective label. At level \(k r\) or \(k(2r)\), the Taylor term denominator divides a fixed constant times that level's factorial in the bounded-rational case. In the polynomial case refer back to the original factorial \((r+d_j)!\): the denominator divides a fixed constant times \((kr+kd_j)!\) or \((2kr+2kd_j)!\). The Taylor orders are bounded at the cuts, so this changes their common denominator by moving the factorial index only \(O(1)\). Its logarithm changes by \(O(\log N)\), negligible compared with the denominator gap. Exact truncation therefore isolates all the selected odd orders in the same cell of effective labels.
+
+Among active groups in the cell select the group of least logarithmic denominator height, using \(L(r)\) in the first family and \(2L(r)\) in the second. At each selected order \(q_i\) the magnitude factor for that group is its base denominator to the power \(-q_i\), and the coefficient is a signed sum of \(a^{q_i}\) or \(a^{2q_i}\) for the first or second family respectively. The coefficients at that group are not all negligible: a generalized Vandermonde on the distinct positive magnitudes is nonsingular. For bounded rational numerators the nonzero moments have a fixed positive lower bound for fixed orders. For fixed normalized rational functions in the polynomial case, distinct magnitudes on large rows lie in a fixed compact subinterval of \((0,\infty)\) and are separated by \(\gg N^{-C_0}\) for some fixed \(C_0\). The generalized Vandermonde determinant is the ordinary Vandermonde times a Schur polynomial with nonnegative coefficients. It is therefore \(\gg_{\mathbf q}N^{-C}\) for some \(C\) independent of the selected exponents; the same holds if the positive nodes are squared. The inverse entries are \(O_{\mathbf q}(N^C)\), so a nonzero integral exponent vector has at least one moment of size \(\gg_{\mathbf q}N^{-C}\).
+
+At the corresponding \(q_i\), every later active group has a base smaller by a factor of at least \(N^\gamma\), and its coefficient is \(O_{\mathbf q}(N^K)\). Choosing the minimum \(q_i\) greater than \((K+C+3)/\gamma\), the sum of all later terms is smaller than the leading nonzero term. This contradicts the exact vanishing of that isolated order. Bounded-height injectivity follows with the added loss \(O_\epsilon(\gamma N)\) of rows. The same valuation-vector and Hall estimates apply; choose \(\gamma\to0\) after \(\epsilon\) is fixed, and let \(K\to\infty\). This proves the stated extensions.
+
+In particular \(n!+1\) and \(n!-1\) admit jointly distinct prime representatives \(p>N\) for all but \(o(N)\) of their \(2N\) labels. Combined with the [internal ray tests](factorial-internal-square-obstructions-fixed-multiplier-rays.md), this gives at least \((3/2-o(1))\log X/\log\log X\) distinct primes \(p\le X\) with at least three bad rows for the prime shift \(c=p\): use both \(h!-1\) and \(h!+1\) on even \(h\), and the \(h!-1\) label on odd \(h\), discarding \(p\le 2H+2\) with \(H=\lfloor\log X/\log\log X\rfloor\). The odd labels alone give at least \((1/2-o(1))\) of that scale with four bad rows. This concerns internal squares at a moving prime shift and cannot exclude or produce an unpaired exterior witness at a fixed shift.
