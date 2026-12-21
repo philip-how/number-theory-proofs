@@ -121,7 +121,7 @@ Since \(\sum_i s_i=C\) and all \(s_i\ge0\), \(\,h_{m+1}\le C h_m\). Truncation a
  \int \prod_{i=1}^k s_i^{a_i}\prod_{i<k}ds_i
  =\frac{C^{m+k-1}\prod_i a_i!}{(m+k-1)!}.
 \]
-Summing over weak compositions of \(m\) gives rational upper bounds for \(b_3(C),\dots,b_6(C)\). The remaining \(k\ge7\) tail is bounded by (8); its ratio of successive terms is at most \(1/50\). The [rational arithmetic verifier](../checks/factorial-composite-divisor-bound.py) checks the sum of these upper bounds and a rational upper bound for \(\log(8/5)\) is less than \(269/500=0.538\) (in fact below \(0.537961\)). This proves (1).
+Summing over weak compositions of \(m\) gives rational upper bounds for \(b_3(C),\dots,b_6(C)\). The remaining \(k\ge7\) tail is bounded by (8); its ratio of successive terms is at most \(1/50\). The [rational arithmetic verifier](../checks/factorial-composite-divisor-bound.py) checks the sum of these upper bounds and a rational upper bound for \(\log(8/5)\) is less than \(269/500=0.538\) (in fact below \(0.537961\)). The finite composition recursion, table entries, denominator divisibility and scaled integer inequalities are also [kernel-checked in Lean 4.29.0](../formal/FactorialCompositeDivisor/BUILDING.md), independent of the Python rational verifier. The analytic estimates and integral formulas are not formalized. This proves (1).
 
 ## 4. Repeated-factor divisors
 
