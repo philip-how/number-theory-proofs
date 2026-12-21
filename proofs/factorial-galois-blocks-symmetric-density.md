@@ -9,6 +9,8 @@ For fixed integer \(c\ne0\), put \(f_{n,c}(T)=\prod_{i=1}^n(T-i)+(-1)^n c\). For
 \]
 The same lower bound holds for simultaneous full symmetric groups for any fixed finite menu of nonzero shifts. This is a theorem about the splitting fields of auxiliary polynomials, not about squarefreeness of their constant terms \(n!+c\).
 
+For related polynomial decomposition results, see [Hajdu and Papp, Theorem 2.3](https://doi.org/10.1007/s00605-020-01422-7), which studies the consecutive-product polynomial in the context of functional decompositions. The block arguments below concern the arithmetic action on the roots at a specified scalar shift, not just decomposition of the polynomial map.
+
 ## 1. Real roots and exact block moments
 
 At either endpoint \(i\pm 1/4\) of the disjoint neighborhoods of \(i=1,\ldots,n\), the absolute value of the unshifted product is at least \(\frac14(3/4)^{n-1}(i-1)!(n-i)!\), with opposite signs at the two endpoints. For fixed \(c\) this tends to infinity uniformly in \(i\). Thus \(f_{n,c}\) has one real simple root \(\alpha_i\) in each neighborhood. At the root its other \(n-1\) factors give
