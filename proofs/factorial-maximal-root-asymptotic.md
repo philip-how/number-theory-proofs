@@ -351,6 +351,143 @@ Its reduced numerator is \(U=\prod_{n/2<q\le n}q\), while
 \(\theta(n/2)\le\log W_0\le\theta(n/2)+(\log N)/t\).
 Thus both log sizes are \((1/2+o(1))n\). If needed multiply \(W_0\) by a power of 2 to obtain \(W\ge Ut\) with \(\log W=(1/2+o(1))n\); this does not alter \(U\). Then \(p=W+1,a=1\) satisfies the marker with \(Y=1\), since \(Ut/(WG_1)\le1\), and \(p^2\le N+|c|\) for large \(n\). The denominator can be enormous, so this establishes neither the full size test nor an exclusion at a prime.
 
+### Signed remainders: cancellation is necessary, and has its own height barrier
+
+The positive marker in (19) does not account for cancellation in the actual truncated binomial expansion. The following separate result does. Continue with the definitions of \(N,W,U,D,u,v,t,e,a,k,G_1,G_2\) in that section, write \(m=e-1\), \(b=vp\), \(M=uW\), and put
+\[
+ S=\sum_{i=0}^m\binom ti b^i(-a)^{t-i},\qquad
+ R=cDu^t+US,\qquad
+ Q_*=\frac{|R|}{p^eG_1G_2}.
+\]
+For an actual prime-square (or deeper) owner \(p>n\), \(Q_*\) is an integer; the inequalities below initially do not require that \(p\) be an owner.
+
+**No internal cancellation.** For \(a<0\) all terms of \(S\) are positive, and the last term alone gives \(|S|\ge |a|^k b^m\). For \(a>0\), set \(x=a/b\in(0,1)\). Taylor's formula with integral remainder applied to \((1-x)^t\) gives the exact finite identity
+\[
+ \frac{S}{b^t}=(-1)^k k\binom tk x^k
+            \int_0^1(1-s)^{k-1}(1-sx)^m\,ds .
+\]
+In particular \(S\) has sign \((-1)^k\), and replacing \(1-sx\) by \(1-s\) in the integral bounds its coefficient below by
+\((k/t)\binom tk=\binom{t-1}{k-1}\ge1\). In both cases
+\[
+ |a|^k b^m\le |S|\le 2^t|a|^k b^m. \tag{20}
+\]
+The upper bound follows by absolute summation, since \(|a|/b\le1/3\) on the stated relative-offset range.
+
+Cancel \(d=\gcd(W,v)\) as in (19), with \(W'=W/d,v'=v/d,a'=a/d,g_0=\gcd(D,d^t),U'=Ud^t/g_0,D'=D/g_0\). Homogeneity gives \(R'=R/g_0\) exactly. Also \(G_1\mid G_1'\), \(G_2\mid g_0\) (use \(D\mid W^t\) and \(e\le t\)), and \(G_2'=1\). Thus the reduced normalized quotient is at most \(Q_*\). If \(p^e\mid N+c\) and \(p>n\), then \(p^e\mid R'\) by the omitted terms of the binomial expansion, and \(G_1'\mid R'\), with \(p\nmid G_1'\) since \(G_1'\mid U'\mid N\). This also verifies integrality of the original quotient using the two divisibilities into \(G_1'\) and \(g_0\).
+
+In this reduced packet (20) and the radical inequality used in (19) imply
+\[
+ \frac{U'|S'|}{p^eG_1'}\ge
+     \frac{U'}{G_1'}\frac{|a'|^k (v')^{e-1}}p
+     \ge \frac{3\operatorname{rad}N}{4|c|p^2}.
+\]
+Consequently if
+\[
+ Q_*<\frac{3\operatorname{rad}N}{8|c|p^2}, \tag{21}
+\]
+then the constant term \(cD'u^t\) and \(U'S'\) must have opposite signs, and their absolute magnitudes agree to within a factor \(3/2\) in the following precise sense:
+\[
+ \frac12U'|S'|<|c|D'u^t<\frac32U'|S'|.
+\]
+For positive \(c\), this forces \(a'>0\) and odd \(k\); in every other positive-shift sign/parity case (21) is impossible even without any height restriction. Writing \(r=a'/(uW')\), the reduced ratio \(N/W'^t=U'/D'\) now gives
+\[
+ \frac{2|c|}{3N(5/4)^m2^t}<|r|^k<
+          \frac{2|c|}{N(3/4)^m}. \tag{22}
+\]
+For fixed \(t,e\), the relative offset must therefore have size comparable to \(N^{-1/k}\), not merely be a small real offset. If the quotient is little-\(o\) of the threshold in (21), then \(U'|S'|\sim |c|D'u^t\), and (20) with its exact integral implies \(|r|^k\sim |c|/(\binom tk N)\). This last asymptotic is only asserted for fixed \(t,e\).
+
+**The abc barrier for the exact signed quotient.** Use [the classical abc theorem in OpenAI's Lean formalization, independently checked by Andrew Sutherland at MIT](https://math.mit.edu/~drew/abc/), specifically the constant-multiplier version, in its usual form \(H\ll_\epsilon \operatorname{rad}(ABC)^{1+\epsilon}\) for coprime nonzero integer triples \(A+B=C\), with \(H=\max(|A|,|B|,|C|)\). (Reassign signs to obtain positive summands.) The arithmetic below is a conventional proof using that input; it is not part of the Lean file for (19).
+
+Let \(b=v'p\) denote the reduced denominator times the candidate. The following lower bounds apply to \(Q_*\) itself, including the genuine constant-versus-remainder cancellation branch.
+
+* For fixed \(e\ge2,c\ne0\), arbitrary integer \(p>n\) and \(\log b=o(n)\), uniformly over all packet degrees \(t\ge e\),
+\[
+ \log Q_* \ \ge\ (1-o(1))n\log\frac{n}{1+\log b}. \tag{23}
+\]
+In particular polynomial-height candidates and reduced denominators require **factorial-scale** normalized quotients \(Q_*\ge(n!)^{1-o(1)}\), not merely exponential-in-\(n\) quotients.
+* For fixed \(e\) at exponential heights \(\log b\le\delta n\), with fixed \(0<\delta<1\), the small-quotient condition (21) is impossible for all sufficiently large \(n\) whenever some positive integer \(K\) satisfies
+\[
+ H_K-K\delta>2+(2e-1)\delta,\qquad H_K=\sum_{j=1}^K 1/j. \tag{24}
+\]
+This covers, for instance, \(\delta=1/20,e=2,K=20\), and is also uniform in \(t\). If \(p>n\) is prime and \(p^e\mid N+c\), the right side in (24) can be improved to \(2+(e+1)\delta\).
+* For such an actual owner, at **all depths** \(e\ge2\), if \(v'\le p^B\) and \(\log b=O(n^{1-\eta})\) for fixed \(B\ge0,\ 0<\eta<1\), then
+\[
+                    Q_*\ge (n!)^{\eta-o(1)}. \tag{25}
+\]
+If \(b\) is polynomial in \(n\), this strengthens to \(Q_*\ge(n!)^{1-o(1)}\), without any restriction on \(t,e\) beyond \(t\ge e\).
+* A complementary growing-depth statement for actual owners needs no power-in-\(p\) assumption: along any sequence \(e\to\infty\), if \(\log b\le\lambda n\log(e)/e\) for fixed \(0<\lambda<1\), then
+\[
+                   \log Q_*\ge(1-\lambda-o(1))n\log e. \tag{26}
+\]
+
+For the proof, work in the reduced packet and omit the primes on its symbols. Its signed normalized quotient \(q_*=R/(p^e G_1)\) satisfies \(|q_*|\le Q_*\). We can assume \(|q_*|\le N\), because otherwise all the displayed lower bounds hold directly (for (26) use \(e\le(1+o(1))n\)). In all the stated cases \(p^e\le2N\) for sufficiently large \(n\), either by fixed depth and the height condition or because \(p^e\mid N+c\). Also \(m=e-1=O(n)\). The elementary upper bound
+\[
+ |S|/M^t\le 4^{-t}\sum_{i=0}^m\binom ti5^i\le 2^{-t}5^m
+\]
+shows that for \(t\) larger than a fixed sufficiently large multiple of \(\log N\), the constant term exceeds \(U|S|\) by at least a factor two. Since \(G_1\le U\), this would give
+\[
+ |q_*|\ge\frac{|c|D u^t}{2p^eG_1}
+       \ge\frac{|c|M^t}{2Np^e}
+       \ge\frac{|c|M^t}{4N^2}>N,
+\]
+as \(M\ge4b/5>4n/5\). We conclude \(t=O_c(\log N)\) in the nontrivial case, whether or not the constant and remainder have opposite signs.
+
+Since \(\gcd(M,v)=1\), \(h=\gcd(M,a)=\gcd(M,b)=\gcd(M,p)\) divides \(p\). Divide \(M,a,b\) by \(h\) to obtain \(M_0,a_0,b_0\), with \(\gcd(M_0,a_0)=1\), and define the integer
+\[
+ L_0=\sum_{i=0}^m\binom ti b_0^i(-a_0)^{m-i}.
+\]
+The signed-remainder identity, with the common homogeneous scale removed, is
+\[
+ T=cM_0^t+N(-a_0)^k L_0=\frac{N R}{U h^t}. \tag{27}
+\]
+Here \(T\) is integral by the left expression and \(L_0\ne0\) by (20). If \(T=0\), then \(N\mid c M_0^t\), which is impossible when \(\log M_0\le\delta n+O(1)\) with fixed \(\delta<1\), since \(\log\operatorname{rad}N=\theta(n)\sim n\). All the claimed cases meet such a bound.
+
+In (27) the gcd of the first two terms divides
+\[
+ |c|\gcd(M_0^t,N)\gcd(M_0^t,L_0),
+\]
+because \(a_0\) is coprime to \(M_0\). After dividing by their gcd, the absolute value of the second term is at least \(N/(|c|\gcd(M_0^t,N))\); thus the reduced abc height has logarithm at least
+\[
+ \log N-\log\gcd(M_0^t,N)-O_c(1)
+       \ge \sum_{j=1}^K\theta(n/j)-K\log M_0-O_c(1). \tag{28}
+\]
+Indeed each prime outside the support of \(M_0\) contributes at least \(\min(K,v_q(N))\log q\); removing that support from the clipped sum costs at most \(K\log M_0\); and \(v_q(N)\ge\lfloor n/q\rfloor\).
+
+On the other hand, \(G_1\mid R\) and \(G_1\mid U\mid N\). By (27), the radical of the triple is at most
+\[
+ |c| M_0|a_0||L_0|\operatorname{rad}(N)\,|R/G_1|.
+\]
+The size estimates \(\log M_0,\log |a_0|\le\log b+O(1)\) and
+\[
+ \log |L_0|\le m\log b+m\log(\mathrm e t/m)+\log(m+1)
+\]
+give the log radical bound
+\[
+ \theta(n)+(m+2)\log b+e\log p+\log|q_*|
+       +m\log(\mathrm e t/m)+\log(m+1)+O_c(1). \tag{29}
+\]
+The estimate for \(L_0\) uses \(|a_0|\le b_0\le b\) and \(\binom ti\le(\mathrm e t/m)^m\) for \(0\le i\le m\le t\). If \(p>n\) is prime and \(p^e\mid N+c\), \(q_*\) is a nonzero integer, and the radical may use \(p|q_*|\) instead of \(|R/G_1|\), so \(e\log p\) in (29) can be replaced by \(\log p\).
+
+For (23), take \(K=\lfloor n/(1+\log b)\rfloor\). This goes to infinity, with \(n/K\to\infty\), since \(b>n\). The prime number theorem applies uniformly to every \(\theta(n/j)\) in (28), so their sum is at least \((1-o(1))nH_K\) and \(K\log M_0\le n+O(n/(1+\log b))\). The height has log at least \((1-o(1))n\log K\). All terms of (29) other than \(\log|q_*|\) are \(O_e(n)=o(n\log K)\), since \(t=O(\log N)\) and \(\log b=o(n)\). Apply abc with arbitrarily small fixed exponent \(\epsilon>0\) to obtain (23), noting that \(\log K=\log(n/(1+\log b))+o(1)\). For (24), take the fixed \(K\) in that condition. If (21) held, then \(\log|q_*|<\theta(n)-2\log p+O_c(1)\) and the radical estimate would give \([2+(2e-1)\delta+o(1)]n\) (or \([2+(e+1)\delta+o(1)]n\) for an actual owner), whereas the height is at least \((H_K-K\delta-o(1))n\). The strict gap contradicts abc for a small fixed \(\epsilon\).
+
+For (25), abc applied first to \(N+c\) itself gives \((e-1)\log p=o(\log N)\) uniformly over actual owners: use \(\operatorname{rad}(N+c)\le |N+c|/p^{e-1}\) and \(\log\operatorname{rad}N=O(n)=o(\log N)\) after cancelling the bounded gcd of \(N,c\), then let the fixed abc exponent tend to zero. Hence \(e\log p=o(n\log n)\) and \(e=o(n)\). By the power-in-\(p\) bound, \(e\log b\le (B+1)e\log p=o(n\log n)\); also \(m\log(\mathrm e t/m)=O(n\log\log n)=o(n\log n)\) from \(m=O(n)\) and \(t=O(n\log n)\). The improved radical bound has all terms except \(\log|q_*|\) equal to \(o(n\log n)\). The same choice \(K=\lfloor n/(1+\log b)\rfloor\) is now at least a constant times \(n^\eta\); the height bound is at least \((\eta-o(1))n\log n\). This gives (25) by abc with an arbitrarily small fixed exponent. In the polynomial-height case \(\log K\sim\log n\) instead, and \(v'\le p^B\) holds for some fixed \(B\) since \(p>n\).
+
+For (26), choose \(K=\lfloor e/(\lambda\log e)\rfloor\). Then \(K\to\infty\), \(n/K\to\infty\) because \(e=O(n)\), and \(\log K\sim\log e\). By (28) the height log is at least \((1-o(1))n\log e\). In (29) with the actual-owner improvement, \((m+2)\log b\le(\lambda+o(1))n\log e\), and the other non-quotient terms are \(o(n\log e)\). In particular \(m\log(\mathrm e t/m)=o(n\log e)\): for \(e\le\sqrt n\) it is at most \(O(\sqrt n\log n)\), and for larger \(e\) it is \(O(n\log\log n)\). The desired lower bound follows again by letting the fixed abc exponent tend to zero.
+
+At each fixed scale \(\log b=n^{\alpha+o(1)}\) with \(0<\alpha<1\), the leading factorial exponent \(1-\alpha\) in (23) is sharp on integer candidates. Indeed take \(t=\lfloor n^{1-\alpha}\rfloor,\ e=2,\ W=W_t,\ u=v=1,\ p=W_t+1,\ a=1\). The maximal-root asymptotic earlier in this note gives \(\log W_t=n^{\alpha+o(1)}\) and \(\log U_t=(1-\alpha+o(1))n\log n\). Now \(D=1\), \(S=(-1)^{t-1}(tp-1)\), and \(G_1=\gcd(U_t,|c|)\le |c|\), so \(\log Q_*=(1-\alpha+o(1))n\log n\) as well. This does not assert primality or ownership of those integer candidates. At polynomial heights take \(W=v=1,\ t=e=2,\ u=p-1,\ a=1\) with \(p>n\) polynomial in \(n\); direct substitution gives \(\log Q_*\sim\log N\).
+
+**Why the unrestricted cancellation branch cannot be discarded.** If an actual owner \(p>n\) of \(N+1\) exists, set \(t=e=2\), choose any \(W^2\mid N\), and set \(U=N/W^2,\ j=(N+1)/p^2\). Here the exact quotient before gcd normalization is
+\[
+ R/p^2=j u^2-Uv^2.
+\]
+The initial pair \((u,v)=(p,W)\) gives norm \(1\), although its offset is zero. The positive integer \(jU\) is nonsquare, since otherwise \(N(N+1)=(pW)^2jU\) would be square, contradicting coprimality of consecutive positive integers and their inability both to be squares. Choose a positive Pell solution \(X^2-jU Y^2=1\) with \(Y>0\). Repeated application of the unimodular matrix
+\[
+ \begin{pmatrix} X&UY\\jY&X\end{pmatrix}
+\]
+preserves \(ju^2-Uv^2=1\) and \(\gcd(u,v)=1\). The positive ratio \(v/u\) increases from \(W/p\) toward \(\sqrt{j/U}\). Thus the nonzero relative offset is eventually (indeed after each positive iteration) between \(0\) and \(\sqrt{1+1/N}-1<1/4\) for \(N\ge2\). The norm forces \(G_1=\gcd(U,u^2)=1\), and \(D=G_2=1\), so the exact normalized quotient is \(1\) with arbitrarily large multipliers. This illustrates why no unrestricted signed lower bound can follow from the positive marker alone: for a hypothetical owner with sufficiently small \(p\), cancellation can defeat it once multiplier heights are unlimited.
+
+These bounds are limitations on the exact signed-remainder certification method. They do not show that an arbitrary actual square owner must have a small signed quotient in a permitted packet, and thus do not establish squarefreeness of any new fixed-shift factorial subsequence.
+
 ## 8. Sharp asymptotics for every fixed carry depth
 
 The power-saving bound (10) has a more precise explanation: the prime masses at the different carry depths occur on distinct scales. For every fixed integer \(r\ge1\) set
