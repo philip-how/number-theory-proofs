@@ -183,3 +183,38 @@ For the varying factorial interval equation \(P(x)=n!/m!\), a Berend–Harmse-st
  \tag{9}
 \]
 Outside the finitely many coefficient/resultant primes of the distinct factors, any prime of a factor with \(\ell\mid e_i\) contributes its full valuation in the \(\ell\)-divisible class. The finitely many exceptional primes have \(o(\log F_{n,m})\) mass by the interval bound in Section 5. The left side of (9) must therefore fit within the complementary mass bound of (7), proving the contradiction. More precise conditions for fixed rational ratios follow from (6). These applications do not assert finiteness for arbitrary squarefree polynomials or resolve shifted factorial squarefreeness.
+
+
+## 7. Uniform field separation for thick transfer intervals
+
+For a normalized interval product \(A=(n!/m!)/c\) with fixed positive divisor \(c\), and sign \(s=\pm1\), define the field
+\[
+ \mathcal K(A,s)=\mathbb Q\big(\sqrt{A(A+s)}\big).
+\]
+The preceding theorem gives the canonical norm-one unit \(\epsilon(A,s)=2A+s+2\sqrt{A(A+s)}\) with exponent \(e(A,s)\in\{1,2,4\}\) relative to its field's fundamental norm-one unit, for all thick intervals \(n-m\ge n^\kappa\). This includes \(m=0\) (full factorial). No nonsquare-neighbor assumption is needed in the following separation results; the exceptional exponents 2 and 4 are allowed.
+
+**Cohort separation.** For intervals sharing either their upper or their lower endpoint, and fixed positive normalizations, equality of the corresponding fields implies equality of the normalized products and signs for all sufficiently large intervals. In particular with normalization 1 the fields are distinct for distinct interval endpoints or signs.
+
+**Endpoint separation.** Suppose \(m\to\infty\) and \(n-m\ge n^\kappa\). The field of the normalized transfer product \(A=(n!/m!)/c\) is different from that of either normalized endpoint factorial \(B=m!/c_1\) or \(B=n!/c_2\), for either choice of signs, with fixed positive integer normalizations (assumed integral).
+
+To prove these, equality of fields gives equality of the fundamental unit; thus the two canonical units are powers of the same generator with exponents from \(\{1,2,4\}\). Equal exponents force equal traces, i.e. \(4A+2s=4B+2u\). Both normalized products are even eventually by Legendre's formula, so \(A=B,s=u\). Otherwise one canonical unit is the other's \(j\)-th power for \(j=2\) or \(4\). Write \(A\) for the product with the smaller exponent. The larger product has sign \(+1\), since its exponent is even. The trace identities give
+\[
+ B=4A(A+s)\quad(j=2),\qquad
+ B=16(2A+s)^2 A(A+s)\quad(j=4).
+ \tag{10}
+\]
+In both cases \(v_2(B)=v_2(A)+O(1)\) since \(A\) is even, and \(\log B\sim j\log A\).
+
+In a cohort with common endpoint, the normalization changes \(v_2\) by a bounded amount and \(v_2(n!/m!)=n-m+O(\log n)\). Hence the two interval lengths differ by only \(O(\log\max(n_1,n_2))\), and their ratio tends to one because the thicker is at least a fixed positive power of its upper endpoint. If the lower endpoint is common, their upper endpoints likewise have ratio tending to one; if the upper is common, this is automatic. Since \(\log(n!/m!)\sim(n-m)\log n\) uniformly, the two logarithms have ratio tending to one, inconsistent with \(j\ge2\). This proves cohort separation.
+
+For the endpoint claim with unequal exponents, inversion of (10) if necessary still gives equality of the two 2-adic valuations up to \(O(1)\). For upper endpoint \(B=n!/c_2\) this forces \(v_2(m!)=O(1)\), impossible as \(m\to\infty\). For lower endpoint \(B=m!/c_1\) it forces \(v_2(n!)=2v_2(m!)+O(1)\), hence \(n/m\to2\). Stirling then gives \(\log(n!/m!)/\log(m!)\to1\), again inconsistent with a power ratio \(j\) or \(1/j\). In the equal-exponent case, equality \(A=B\) for the upper endpoint forces \(m!\) constant after fixed normalization, contrary to \(m\to\infty\). For the lower endpoint, it gives \(n!=C(m!)^2\) for a fixed positive rational \(C\), so Stirling implies \(n/m\to2\). A prime in \((m,3m/2]\) exists for large \(m\) by the prime number theorem and divides the left but not the right, a contradiction.
+
+**Application to actual shared owners.** Take unnormalized \(x=m!\), \(y=n!/m!\), and suppose \(p>n\) shares a square owner of \(x+s\) and \(xy+u\), with \(s,u=\pm1\). Division modulo \(p^2\) gives \(p^2\mid y+t\) with \(t=-su\). For thick transfers and \(m\to\infty\) the three fields
+\[
+ \mathcal K(x,s),\quad\mathcal K(y,t),\quad\mathcal K(xy,u)
+\]
+are not only pairwise distinct but have independent squareclasses, so their compositum has degree eight. Endpoint separation proves that the transfer field differs from each endpoint; the endpoint fields differ because the same trace comparison and \(v_2(xy)-v_2(x)\gg n^\kappa\) rule out unequal exponents, while equal traces would require equal signed normalized products. For independence, the product of the three radicands has squareclass represented by
+\[
+ (x+s)(y+t)(xy+u)\equiv stu=-1\pmod8
+\]
+because both \(x,y\) are eventually divisible by 8. This odd integer cannot be square. Each individual field is nontrivial, no pair has equal squareclass, and the triple product is nonsquare, proving independence. This is an unconditional structural restriction on shared-owner transfers, not a denial of such transfers or of isolated square owners.
