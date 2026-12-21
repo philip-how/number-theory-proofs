@@ -113,3 +113,16 @@ In particular \(W_g=o(N\log N)\), \(w=o(N^{1/4}\log N)\) suffice for a density-o
 ### Why the geometric conditions alone do not forbid a cover
 
 As a purely combinatorial example, there is an assignment of primes in ((2N,3N]) to all rows of a dyad, of total variation (O(N\log N)), with at most two uses of any prime in every window of (H\asymp N^{1/4}/(\log N)^{1/4}) consecutive rows. Indeed, partition ((2N,3N]) into intervals of length a sufficiently large constant times (H\log N); the ordinary prime number theorem and pigeonhole give one interval containing at least (H) primes. Assign these primes in increasing order, twice in succession each, and repeat the cycle. Its period is at least (2H) and its total variation is at most twice the interval width per period. This is not an assignment of actual owners, but it satisfies the height and short-triple constraints, so an exclusion of a complete cover still needs additional arithmetic input.
+
+
+### Endpoint refinement for a bounded-slope center
+
+For one center with \(W_g=O(N)\), write \(L_0=\log N\), \(\ell_0=\log\log N\), \(\gamma_*=(96r/5)^{1/4}\), and \(\kappa_*=\gamma_*^5/(768r)\). At the critical leading coefficient in (6), there are still provably clear rows. More precisely, for fixed \(\tau<4\), if
+\[
+ w\le\kappa_*N^{1/4}(L_0+\tau\ell_0),
+\]
+then at least \(\bigl(\frac45(4-\tau)+o(1)\bigr)N\ell_0/L_0\) rows have no owner in the corridor. Use \(H=\lfloor\gamma_*N^{1/4}\rfloor\) and the full denominator in (5). The argument of \(f\) is at most \(N^{1/4}\bigl(2\kappa_*L_0+2\kappa_*\tau\ell_0+O(1)\bigr)\); its logarithm is \(L_0/4+\ell_0+\log(2\kappa_*)+O(\ell_0/L_0)\). Since \(32\kappa_*/\gamma_*=4/5\), the prime contribution divided by \(N\) is at most
+\[
+ \frac45\left(1+(\tau-4)\frac{\ell_0}{L_0}\right)+O(1/L_0).
+\]
+The exact log-resultant majorant summed over the gaps is \(N/5+O(N/L_0)\) here. Subtracting the two upper bounds gives the stated endpoint gain.
