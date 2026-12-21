@@ -37,3 +37,36 @@ The necessary local conditions also have a useful exact factor interpretation. I
  p^2\mid(p+r)!+c \quad\Longleftrightarrow\quad r!\equiv c/p\pmod p,
 \]
 by dividing by \(p\) and applying Wilson's theorem. Thus an all-good \(c\) must pass a missing-residue condition at each of its own prime factors, in addition to the unit-target congruence conditions for all other primes. This is not sufficient to decide a fixed shift.
+
+
+## Independent extension through \(p\le205{,}000\)
+
+For \(1\le c\le100{,}000\), the finite survivor counts are now **109** for rows starting at \(1\) and **285** for rows starting at \(2\); the least surviving effective shift remains \(209\) in both screens. Two exact integer recurrence computations reproduced the previous \(115/308\) checkpoint at \(p\le100{,}000\) and the new totals. The [standalone checker](../checks/factorial-all-good-screen-205k.cpp) gives the loop, both checkpoints, and the following 23 new witnesses removing second-screen survivors:
+
+```
+14015 42893 105359
+51331 81479 105997
+30979 31629 106273
+34831 29894 108677
+47213 42880 110623
+80663 34398 114487
+90539 96571 120209
+33079 116634 126443
+71615 19551 126541
+1577 33093 126641
+55741 93010 130477
+7991 21373 132833
+37709 48454 132911
+50113 58835 134153
+99037 65207 134669
+14113 23100 139943
+6365 24191 145349
+98167 30917 151027
+47315 84744 165449
+8015 125128 168323
+70613 21272 181123
+99215 153703 185831
+5291 43279 198937
+```
+
+Each line is \((c,n,p)\). All 23 primes were trial-division checked and the exact valuation \(v_p(n!+c)=2\) independently verified by arithmetic modulo \(p^3\). Six of the 23 also remove first-screen survivors: effective shifts \(1577,55741,50113,99037,14113,6365\). These are exterior witnesses \(p>100{,}000\ge c\), so \(n<p\) automatically. The screen still says nothing about primes above the stated cutoff or eventual-all-good shifts.
