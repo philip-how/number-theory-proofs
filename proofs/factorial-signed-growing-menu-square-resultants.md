@@ -88,3 +88,13 @@ contradicting \(1\le|z|+|z+1|\). Thus no common factor occurs in any same-color 
 respectively, at every \(d_0\ge1\) with no height restriction. The second bound follows by taking triples within each prime–interval and color, and applying Hölder over at most \(L_*M\) such categories.
 
 For polynomial label heights one always has \(L_*\ll 1+\log X/\log\log X\), since a strict divisibility chain of squarefree magnitudes adds at least one prime per step and \(j\) distinct primes have product at least \(j!\). With \(J\le X^\alpha\), \(\alpha<1\), and \(0<h<(1-\alpha)/4\), the same adaptive first-power count is thus \(o(X)\) unconditionally if the number of selected bands per packet is \(o(\log\log X)\). For fixed-height divisibility posets it is enough to use \(o(\log X)\) bands. These aggregate results do not bound arbitrary mixed-color triples or the total square-owner support.
+
+### Larger depth and reduced-ratio heights
+
+The parity-colored square-depth count has a useful variable-depth variant. Let \(s\ge3\) be fixed and \(d_0\ge s\). Replace (1) by
+\[
+ \min\!\left(H,\ 1+\frac{\log(2C)}{\log\log(3C)}\right)=o(X^{s/6}).
+\]
+Same-color triples still have no linear resonance. For a quadratic, the angular estimate gives \(D(w)\ll X^2+K^6=o(X^s)\), where \(K\) is the effective span bound on the left. Hence \(v_p(D(w))\le s-1\) and the complementary resultant receives \(d-(s-1)\ge d/s\). Use the same two aggregate bounds with constants depending on \(s\). For example cube depth allows \(\log(2C)\le X^{1/2}\) without any imposed gap cap beyond the one in the counting statement.
+
+Finally for fixed gaps the resultant bound depends on the heights of the two **reduced ratios**, not on the original labels. If \(C_{r,s}\ge1\) is the maximum of the absolute numerators and positive denominators of the ratio pair \((r,s)\), the term \(JH^3\log(2C)\) in \(T_H\) can always be replaced by \(H^3\sum_{(r,s)}\log(2C_{r,s})\). On a resonant ratio pair the factorial-distance bound uses its own \(C_{r,s}\) as well. For a linear root one may use the exact bound \(|x(x+1)|\le |rs|\) in estimating the erasure size. These forms make the estimates insensitive to inflating all labels by a common squarefree multiplier coprime to them; only the primes at which labels are units can be charged.
