@@ -1,8 +1,8 @@
 # Growing-degree factorial cofactor exclusion from effective abc
 
-*AI-assisted proof note, using the [independently checked EffectiveABC bound](https://math.mit.edu/~drew/abc/). This note is not itself a Lean formalization.* Put \(F=\log(n!)\), \(\ell=\log\log\log n\) (natural logarithms) and
+*AI-assisted proof note, using the independently checked Alpöge–Anonymous–Claude [explicit rational abc bound](https://github.com/AndrewVSutherland/alpoge-anon-claude/blob/main/statements/AbcInequalityRationals.lean), with [independent verification, row 2](https://math.mit.edu/~drew/alpoge-anon-claude/). This note is not itself a Lean formalization.* Put \(F=\log(n!)\), \(\ell=\log\log n\) (natural logarithms) and
 \[
- K_0=3{,}200{,}000\log 2 .
+ K_0=12\log 2 .
 \]
 Consider \(n!+c=Bf(Y)\) with \(B\ge1\), \(c\ne0\), \(f(T)=aT^d+bT^{d-1}+\cdots\in\mathbb Z[T]\), \(d\ge2\), and \(Y\in\mathbb Z\). Allow all data to vary with \(n\). Fix positive margins \(\xi,\varepsilon\). Assume
 \[
@@ -18,16 +18,15 @@ For all sufficiently large \(n\), no solution exists under either of the followi
                d\le((r-1)/(r K_0)-\varepsilon)\ell .
 \end{array}
 \]
-Thus for square multipliers the degree can grow as \((1/(2K_0)-\varepsilon)\log\log\log n\), with no owner cap. This strengthens the [fixed-degree classification](factorial-all-size-cofactor-classification-abc.md) in both degree and the admissible heights of the lower coefficients. It does not exclude arbitrary cofactors.
+Thus for square multipliers the degree can grow as \((1/(2K_0)-\varepsilon)\log\log n\), with no owner cap. This strengthens the [fixed-degree classification](factorial-all-size-cofactor-classification-abc.md) in both degree and the admissible heights of the lower coefficients. It does not exclude arbitrary cofactors.
 
 ## 1. Available effective exponent
 
-In the verified challenge file the logarithmic threshold for the exponent loss \(\eta\) is
+The independently verified rational statement gives, at exponent increment \(1/(j+1)\), the multiplier \(K_j=T_3(12j+90)\), where \(T_0(x)=x\) and \(T_{r+1}(x)=2^{T_r(x)}\). Write \(\log^{[2]} x=\log x/\log 2\) for the base-two logarithm. Take
 \[
- \mathscr H(\eta)=2^{D^3},\qquad
- D=2^{W^{50}},\qquad W=2^{\lceil64000/\eta\rceil}.
+ j=\left\lfloor \frac{\log^{[2]}(\log^{[2]}(\sqrt n/\log2))-90}{12}\right\rfloor.
 \]
-It satisfies \(\log_3\mathscr H(\eta)=K_0/\eta+O(1)\). Hence for any fixed \(C_0>K_0\), take \(\eta=C_0/\ell\); then \(\mathscr H(\eta)<\sqrt n\) for all sufficiently large \(n\). For a positive primitive additive triple at largest logarithmic height at least \(\mathscr H(\eta)\), the checked inequality gives log radical greater than \(1-\eta\) times that height.
+Then \(\log K_j\le\sqrt n\), \(j=\ell/(12\log2)+O(1)\), and the log radical of a primitive positive additive triple of largest logarithmic height \(X\) is at least \((1-1/(j+2))(X-\sqrt n)\). In particular for any fixed \(C_0>K_0\), uniformly at heights \(X\gg F/d\) with \(d=O(\ell)\), this exceeds \((1-\eta)X\) with \(\eta=C_0/\ell\), for all sufficiently large \(n\). This is the only effective abc input required below. It upgrades the previous version based on the [OpenAI effective threshold](https://math.mit.edu/~drew/abc/#effectiveabc), which used \(3{,}200{,}000\log2\) and \(\log\log\log n\).
 
 Write \(N=n!+c\), \(\beta=\log B\), \(\rho=\log\operatorname{rad}(B)\). By (1), \(\log|c|=O(n\log d)=o(F)\), and \(N=(1+o(1))n!\). Apply effective abc to the primitive triple from \(n!+c\), dividing by the gcd at most \(|c|\). Its largest log height is \(F-O(\log(2+|c|))\); \(\log\operatorname{rad}(n!)=O(n)\). Since \(\operatorname{rad}(N)\le N\operatorname{rad}(B)/B\), we obtain
 \[
