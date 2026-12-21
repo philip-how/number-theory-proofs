@@ -148,3 +148,37 @@ For every actual \(p^2\mid n!+c\) in the linear prime range and \(p>|c|\), take 
 n!+c\equiv R+c\bmod p^e.
 \]
 This represents the entire lifted residue by a tiny, squarefree, intermediate-prime divisor \(R\) while preserving the factorial radical of the quotient. In particular, every such witness requires \(p^2\mid R+c\). However the theorem represents **every** unit target and the upper bound for \(R\) remains superpolynomial in \(p\). It does not imply \(R<p^2-|c|\), and does not exclude the value \(-c\) or any actual witness. No fixed-shift squarefree-infinitude result follows from this representation alone.
+
+
+## 8. A slightly superlinear prime range
+
+Theorem B also holds when the prime exceeds twice the factorial index. For fixed sufficiently small \(\eta>0\) as above and any fixed \(0<\zeta<\eta/20\), let \(n<p\) with \(n\ge p^{1-\zeta}\), and retain the same growing depth bound. Every unit class modulo \(p^e\) has a squarefree actual-label divisor \(R\mid n!\) with prime support \(p^\eta<q\le n^{1-\eta}\) and
+\[
+\log R=O_{\eta,\epsilon}\left(e(p/n)^4(\log p)^6\right).
+\]
+This extension has also been independently audited. We give the changes to the proof explicitly.
+
+Replace the canonical interval in §§5–6 by \([1,N]\) with \(N=\min(n,\lfloor(p-1)/2\rfloor)\asymp n\). The eligible prime weight is the same, and the marked factor is at most \(p^{2\eta}\le n^{1-\eta}\), whereas the cofactor is at most \(n/p^\eta\le n^{1-\eta}\). In the weighted Kloosterman rectangle the main term is now \(N^2/(p q q')\), giving \(\gg_\eta n^2/(p(\log p)^2)\) pairs after summing; the error \(O(p^{51/100+4\eta}(\log p)^C)\) remains negligible because \(n^2/p\ge p^{1-2\zeta}\). The elementary square-divisor loss is \(O(n/Y)\), and the shared-small-prime loss is \(O(n^2/(pY)+p^{5/8}\log^2p)\). The larger shared-prime losses \(p^{7/8+o(1)}\) and \(p^{2/3+o(1)}\) from §5 remain negligible as well. Thus the eligible squarefree negative pair reservoir still has size \(\gg_\eta n^2/(p(\log p)^2)\).
+
+The base weighted mass is \(\asymp_\eta n/\log p\) and nonprincipal ratio remains a fixed \(\beta<1\) by the same fundamental-lemma and Pólya–Vinogradov argument. Its Parseval relative factor is now \(O_\eta(p\log p/n)\); taking \(d=O_\eta(\log p)\) ensures uniform product counts for \(d,d-2\). Shared-prime collisions cost a vanishing relative amount \(O_\eta(d^2(\log p)^2/Y)\). Removing pairs sharing a prime with this base costs \(O_\eta(dn/Y)\), again negligible relative to the reservoir. Rough squarefree products have bounded divisor multiplicity as before, so choose
+\[
+r\gg_\eta n^2/(p(\log p)^2)
+\]
+distinct negative carries, all lying in an integer interval of length \(H\asymp n^2/p\).
+
+For the dispersion argument, effective degree-one phases can still be bounded on the full \(p\)-term interval (complete linear sums vanish). For effective degree \(d\ge2\), difference over the shorter \(H\)-term interval. With \(j=d-1\), zero shift tuples contribute \(O(j(2H)^{j-1}H)\). For nonzero shifts, fixing the first \(j-1\) leaves a subset of the residues modulo \(p\) in the final numerator, whose geometric-series sum is at most \(O(p\log p)\) as before. Thus
+\[
+|S|/H\le2\left(C(d/H+p\log p/H^2)\right)^{1/2^{d-1}}.
+\]
+Since \(H\gg p^{1-2\zeta}\) and \(\zeta<1/4\), Erdős–Turán discrepancy on the shorter interval is \(o(H/(\log p)^2)=o(r)\) throughout the same growing range of \(e\). Taking \(\lambda=r/(8p)\) bounds the interval main count by \(r/4\) both for the linear full-interval estimate and the higher-degree shorter-interval estimates. Thus the same Fourier separation applies.
+
+The Bernoulli choice in §4 now has
+\[
+\mu=O_\eta(e(p/n)^4(\log p)^5),\qquad
+\theta=\mu/r\ll_\eta e p^{-1+6\zeta}(\log p)^7=o(1).
+\]
+The conflict degree is \(O_\eta(n/Y)\), so the conditional conflict bound becomes
+\[
+O_\eta(\mu^2\Delta/r)=O_\eta(e^2(p/n)^9(\log p)^{12}/Y)=o(1).
+\]
+Here \(p/n\le p^\zeta\) with \(9\zeta<\eta\). Fourier inversion, conditional coprimality, and the size cutoff go through unchanged. This yields the asserted size and support. For an actual prime-square owner in this enlarged range the resulting exact radical-preserving quotient has the same congruence transfer as §7; it still does not exclude a singleton square owner.
