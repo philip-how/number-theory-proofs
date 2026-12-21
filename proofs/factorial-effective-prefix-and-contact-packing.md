@@ -184,6 +184,13 @@ In this range \(B_{\rm bad}\le c_0'\eta\log X_\eta/\log N\) is allowed, i.e. ord
 \]
 Taking any slowly vanishing \(\eta\) gives the original leading constant and order \(\eta N/\sqrt{\ell_4(N!)}\) prescribed failures. The quantitative claim is only for moving shifts.
 
+There is also an explicit linear tradeoff. For any fixed \(\beta\ge0,\ \epsilon>0\), if \(B_{\rm bad}\le\beta N/\sqrt L\), one may take the integer-shift search scale
+\[
+ \log X_\eta=(\sqrt{1350}+4\beta+\epsilon+o(1))\,\frac{\log M}{\sqrt L}.
+\]
+Indeed the prescribed witness primes lie in the same interval \( [K_0N^2\log N,2K_0N^2\log N]\), so \(\log W=(4+o(1))B_{\rm bad}\log N\). Choose \(\eta=1-\sqrt{1350}/(\sqrt{1350}+4\beta+\epsilon)\); the strict slack ensures \(W\le X_\eta^\eta\). The prime-shift version follows with the additional strip margin just stated.
+
+
 
 ## 3. Shared square powers in much wider factorial windows
 
