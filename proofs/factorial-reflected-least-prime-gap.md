@@ -77,6 +77,34 @@ Minimize the coefficient in (4) at t=(3s²A)^(1/3); it becomes t²/(2s²), stric
 
 This quantitative source theorem supplies an explicit *fixed* coefficient below the critical n^(3/2) log n scale. It augments the previous density-one conclusion at that scale divided by an arbitrary diverging factor.
 
+### Uniform density bound by averaging the block origin
+
+There is also a stronger quantitative statement about the source rows. In any interval I of consecutive integers contained in [X,(1+δ)X] of length H with H/√X→∞, for the fixed residue class modulo s, at least a proportion
+
+    max(0, 1 − 3√s κ(1+δ)^(3/2)/(2√2)) − o(1)
+
+of its members have a prime dividing F(h) exactly once and exceeding κ h^(3/2) log h. In particular if H=o(X) and I begins at X, the factor (1+δ)^(3/2) can be replaced by 1+o(1). Covering a long tail with fixed-ratio intervals and then letting δ tend to zero gives the corresponding lower relative natural density at least max(0,1−3√s κ/(2√2)).
+
+To prove the interval assertion, consider any subset S of the permitted rows in I. Partition the integer line into blocks of width U=floor(t√X) with an origin uniformly random modulo U. Charge all distinct p≤Y dividing F(h) for h∈S as above. First-use weight is at most (H/U+O(1)) θ(Y) for every origin, where Y=κ((1+δ)X)^(3/2)log((1+δ)X).
+
+For the repeat weight, the actual total can be bounded above by the sum over all pairs of selected rows hitting the same prime in the same block. For a gap d<U, the probability that both endpoints lie in the same block is exactly 1−d/U. For each positive d divisible by s, there are at most |S| such row pairs even when ignoring the prime constraints. Sum the logarithmic marker bounds and average over the origin. Since
+
+    sum_(0<d<U, s|d) d(1−d/U) = U²/(6s)+O_s(U),
+
+we obtain, uniformly for every S,
+
+    sum_(h∈S) sum_(p≤Y, p|F(h)) log p
+      ≤ H X log X (A/t+o(1))
+          + |S| X log X (t²/(6s)+o(1)),
+
+where A=κ(1+δ)^(3/2); the first error is negligible because H/√X→∞.
+
+Now let S be the rows for which every exact-once prime is ≤Y; by (1) their total small-prime weight is at least (1−o(1))|S|X log X. Taking t=√(2s) yields
+
+    |S|/H ≤ 3A/(2√(2s))+o(1).
+
+The permitted residue class contributes H/s+O(1) rows, proving the proportion bound. Rows having every exact-once prime ≤κ h^(3/2)log h are included in S. This is an arbitrary-subset estimate rather than a whole-interval mean, and gives a linear density dependence on κ. To pass to relative natural density, partition the range above any fixed sufficiently large starting point into intervals with successive endpoints in ratio 1+δ, or sum backwards from the final cutoff; discard an initial o(N) range, use the uniform little-oh estimates there, and then decrease δ.
+
 ## 2. Reflection
 
 For any of the unbounded source rows h just obtained, choose a prime p>κ h^(3/2) log h dividing F(h). For large h, p>2h+1 and p>|c|. Set n=p−1−h. Wilson's theorem gives
