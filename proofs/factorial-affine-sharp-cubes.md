@@ -2,7 +2,10 @@
 
 Let \(N_{\rm aff}(m)\) denote the minimum number of distinct affine factorials with positive integer slopes and nonnegative integer intercepts whose product is a perfect \(m\)-th power for all sufficiently large integer parameter values, as in [Yudin, Appendix A](https://arxiv.org/abs/2610.01899v1). This complements the [subexponential upper bounds](factorial-affine-power-small-banks.md).
 
-**Theorem.** \(N_{\rm aff}(2)=4\), \(N_{\rm aff}(3)=15\), and \(N_{\rm aff}(m)\ge2m(m-1)\) for every \(m\ge3\). In particular the fifteen-factor cubic identity is optimal within the affine class. The theorem does not assert optimality among arbitrary non-affine parametrizations, and is separate from fixed-shift Erdős #1102. Independent AI mathematical audits passed; no human peer review or priority claim.
+**Theorem.** \(N_{\rm aff}(2)=4\), \(N_{\rm aff}(3)=15\), and \(N_{\rm aff}(m)\ge2m(m-1)\) for every \(m\ge3\). More strongly, as \(m\to\infty\),
+\[
+ N_{\rm aff}(m)\ge(\log 2-o(1))\frac{m^3}{(\log m)^2}.
+\] In particular the fifteen-factor cubic identity is optimal within the affine class. The theorem does not assert optimality among arbitrary non-affine parametrizations, and is separate from fixed-shift Erdős #1102. Independent AI mathematical audits passed; no human peer review or priority claim.
 
 ## 1. General reduction and lower bound
 
@@ -17,6 +20,44 @@ For \(m=2\), the first-coordinate argument alone gives at least two groups of at
  (4t)!(4t-1)!\,t!\,(t-1)!
 \]
 has square part from repeated base factorials and remaining factors \(4t\cdot t=4t^2\). Replace \(t\) by \(t+1\) for nonnegative offsets. Thus \(N_{\rm aff}(2)=4\).
+
+## Early-root counting: an almost cubic lower bound
+
+We improve the quadratic lower estimate in §1 using the fact that each slope is unique among its groups. List the *active* root coordinates (coordinates with at least one nonzero group contribution) in increasing order as \(x_1<x_2<\cdots\). Every group starts with at least \(m-1\) consecutive active grid points: the residue is minus the number of selected offsets already passed, and that number starts at 1 and increases by at most 1 per grid step. In particular there are at least \(m-1\) active coordinates.
+
+Fix \(j\le m-1\). Consider an older group (one whose first active coordinate \(x_i\) has \(i<j\)) contributing at \(x_j\). Let \(s>0\) be its grid step and \(k\ge1\) the number of steps from its start to \(x_j\). Then \(k\le j-i\), because otherwise its first \(m-1\) consecutive active points would already have preceded \(x_j\), or at least \(j-i+1\) such earlier grid points would have occurred between \(x_i\) and \(x_j\). Thus it has not passed any zero-weight grid point: its residue is \(-d\) with \(1\le d\le k+1\). The distance set \(D=\{x_j-x_i:i<j\}\) of size \(n_0=j-1\) contains \(s,2s,\ldots,ks\). For each \(s\in D\), let \(L_s\) be the greatest integer such that \(s,2s,\ldots,L_s s\in D\). Each old slope has a distinct step globally, so the total old deficit at this event satisfies
+\[
+ B_j\le\sum_{s\in D}(L_s+1).
+ \tag{6}
+\]
+
+Every \(s\) has a prime-multiplication edge to \(qs\in D\) for each prime \(q\le L_s\). Such edges are distinct as \((s,q)\) varies: they are oriented from smaller to larger. Since root coordinates and their differences are rational, factor the positive rationals in \(D\) into prime valuations and view them as a finite subset of an integer lattice. Prime-multiplication edges are unit coordinate edges in this lattice. A set of \(n_0\) lattice points has at most \(n_0\log_2(n_0)/2\) unit coordinate edges, independently of the dimension. To see this, induct on the number of points, splitting a varying coordinate at an integer threshold into sets of sizes \(a,b>0\). Cross-boundary unit edges are a matching, hence number at most \(\min(a,b)\). Then the desired bound follows from
+\[
+ \tfrac12(a\log_2 a+b\log_2 b)+\min(a,b)
+ \le \tfrac12(a+b)\log_2(a+b),
+\]
+which is binary entropy concavity (the entropy at proportion \(u\le1/2\) is at least \(2u\)). This also covers points in separate lattice components.
+
+Consequently \(\sum_{s\in D}\pi(L_s)\le(n_0/2)\log_2 n_0\). Because \(1\le L_s\le n_0\), the prime number theorem gives
+\[
+ \sum_{s\in D}(L_s+1)
+ \le \left(\frac{1}{2\log 2}+o(1)\right)n_0(\log n_0)^2.
+ \tag{7}
+\]
+For precision, given any fixed tolerance \(\eta>0\), above a fixed threshold \(L_s\le(1+\eta)\pi(L_s)\log n_0\) by the PNT, while the smaller \(L_s\) contribute \(O_\eta(n_0)\). Let \(\eta\downarrow0\).
+
+Each new group starting at \(x_j\) has deficit 1. If \(0<B_j<m\), cancellation modulo \(m\) therefore requires at least \(m-B_j\) new groups. If \(B_j=0\), the event contains a new group and requires at least \(m\). Choose fixed \(0<\zeta<2\log 2\) and use the first
+\[
+ J=\left\lfloor(2\log 2-\zeta)\frac{m}{(\log m)^2}\right\rfloor
+\]
+events. By (7), \(B_j<m\) for all these events once \(m\) is large (the bounded small \(j\) cases are immediate). Since groups starting at different roots are distinct, their total count \(g\) satisfies
+\[
+ g\ge mJ-\sum_{j=1}^{J}B_j
+ \ge
+ \left(2\log2-\zeta-\frac{(2\log2-\zeta)^2}{4\log2}-o(1)\right)
+ \frac{m^2}{(\log m)^2}.
+\]
+Here \(\sum_{j\le J}j(\log j)^2\sim J^2(\log J)^2/2\). Let \(\zeta\downarrow0\); each group contains at least \(m\) distinct factorials, giving \(N_{\rm aff}(m)\ge(\log2-o(1))m^3/(\log m)^2\). This argument uses only the root reduction, positivity of steps, elementary lattice-edge counting and the PNT.
 
 ## 2. Excluding twelve factors for cubes
 
