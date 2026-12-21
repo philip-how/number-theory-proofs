@@ -74,3 +74,24 @@ C_3=\frac{H_n^{(3)}}3-\frac L6 .
 In fact \(H_{p-1}/p^2\equiv-L/2\bmod p\), by pairing \(a,p-a\) to one more digit and \(\sum a^{-3}\equiv0\bmod p\). The order-three block contribution is \(-L(S_1+S_2)/2=-L(j^3-j)/6\), and the listed terms follow from the logarithms of the constant and partial blocks. Whenever that reduction is nonzero, the exact normal form has degree at most three.
 
 The locations of the roots in these moving columns are not controlled relative to \(j=0\). In particular a bijective or quadratic column image is not an estimate for the original fixed-shift square-divisor fibre.
+
+
+## 4. Marked origins and reflection
+
+The polynomial reduction can always be made **pointed at the factorial origin**. In the inductive division of §3, divide instead by \(j\overline{P'}\), and choose the correction \(u\) to be minus \(j\) times its quotient. This still cancels precisely the quotient part of the error, now with the correction fixing zero exactly. The new remainder has degree less than \(\deg(j\overline{P'})\le \deg\bar F\), so there is no increase in the polynomial degree. At the limit \(\phi(0)=0\) and \(P(0)=F(0)\). More generally, for marked centers \(a_i\in\mathbb Z_p\) and positive integers \(m_i\), use \(B_0(j)=\prod_i(j-a_i)^{m_i}\) in place of \(j\). Corrections preserve the corresponding Taylor jets of the identity through order \(m_i-1\). The polynomial model has degree at most
+\(\max(\deg\bar F,\deg B_0+\deg\overline{P'}-1)\).
+These are exact equivalences, but they leave the constant value at any fixed marked origin unchanged rather than determining it from other data.
+
+There is also an exact reflection of the columns. Put \(n'=p-1-n\). In the same logarithmic coordinates,
+\[
+J_n(j)J_{n'}(-j-1)=\frac{(-1)^{n+1}}{n!\,n'!},\qquad j\in\mathbb Z_p.
+\]
+For a direct proof, define \(G(x)=(-1)^{n+1}n!J_n(j)\) on \(x=n+1+pj\). On positive integers this is Morita's normalized product \((-1)^xU_p(x-1)\), so \(G(x+1)/G(x)=-x\) when \(x\) is a unit and \(-1\) otherwise; continuity gives this on every disk. Thus the quotient of successive values of \(G(x)G(1-x)\) is \(-1\) for a unit \(x\) and \(1\) otherwise. Its value at \(x=1\) is \(-1\), since the recurrence gives \(G(0)=1\). It consequently equals \((-1)^{n+1}\) on the disk \(x=n+1+pj\), first on integers and then everywhere. Expressing \(1-x\) in the complementary column proves the formula.
+
+In particular for \(n=n'=(p-1)/2\), \(\log J_n(-1/2+x)-\log J_n(-1/2)\) is odd exactly. Its first nonzero reduced order therefore admits an odd polynomial normal form whenever the reduced derivative is nonzero: use the inductive proof with odd errors and divide by the even derivative, which gives an odd quotient and odd remainder. The corrections and limiting change are odd. There is no nondegenerate quadratic order at this midpoint.
+
+For a reflected square test at unit shifts one can see the obstruction directly in the reflection formula. If \(n!+c\equiv0\bmod p^s\) with \(p\nmid c\), the complementary factorial equals the forced residue \((-1)^n/c\bmod p^s\) if and only if \(J_n(-1)\equiv1\bmod p^s\). In the nonstationary case this never occurs at \(s\ge2\). In the stationary nondegenerate case of §2, equality at \(s=3\) means \(A\equiv B\bmod p\). If this occurs, \(F\) has a unique zero \(j_1\equiv-1\bmod p\) in that residue disk, and
+\[
+v_p(J_n(-1)-1)=2+v_p(j_1+1).
+\]
+Indeed \(F'(-1)\) is a unit and the difference between \(F\) at two points in that disk has the valuation of their difference. This recovers the lifted reflected condition; it does not estimate how often such a condition or the original square divisor occurs.
