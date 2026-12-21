@@ -64,3 +64,20 @@ For large threshold \(M\le L\), take \(H\asymp L/M\) with a sufficiently large a
  \sum_{\substack{p\asymp P\\m_p(L)\ge M}}m_p(L)\ll L^3/M^3 ,
 \]
 using \(\log(2H)/\log P\ll1\). In a full dyadic row range (\(L\asymp P\)) the first bound gives \(O(P^{1-4\eta})\) exceptional primes above \(P^{1/2+\eta}\) for fixed \(\eta>0\). Separately all primes have \(m_p\ll p^{2/3}\), as the single-prime bound \(E_p(H)\le\sum_{h\le H}h\) and the block estimate with \(H\asymp p^{1/3}\) show. No conclusion for generic unconditioned isolated square owners follows.
+
+## Explicit discriminant heights and a remaining square-part question
+
+The lag discriminants above can be compared exactly with their unshifted counterparts. If \(P=B_h\), then
+\[
+\frac{\operatorname{disc}(P-1)}{\operatorname{disc}(P)}
+ =\prod_{P'(\alpha)=0}(1-1/P(\alpha)).
+\]
+At every critical point the magnitude is at least that of the balanced midpoint product, \(\exp(h\log h-O(h))\). The ratio is \(1+O(\exp(-h\log h+O(h)))\). For even \(h=2d\), the same argument applies to the reduced polynomials in \(Y^2\): between successive squares the value at \(Y\) equal to the corresponding integer is the midpoint value of the full product.
+
+For the full unshifted product, summing its consecutive root differences gives log discriminant \(h^2\log h-\tfrac32 h^2+O(h\log h)\). For the even unshifted reduced product the discriminant is
+\[
+\prod_{1\le i<j\le d}(j-i)^2(i+j-1)^2.
+\]
+The first factor contributes \(d^2\log d-\tfrac32 d^2+O(d\log d)\); the second is \(d^2\log d+(2\log2-\tfrac32)d^2+O(d\log d)\), by summation or the integral of \(\log(x+y)\) on \([0,1]^2\). Thus the shifted reduced log discriminant is \((h^2/2)\log h-\tfrac34 h^2+O(h\log h)\), and it is an integer: the displayed lattice product and the discriminant of the monic dyadic shift have no unbounded denominator affecting the asserted logarithmic height. More explicitly the reduced roots are all translates by \(1/4\) of integers, so translating the variable by \(1/4\) makes both reduced polynomials integral without changing their discriminants. The central numerator \( (-1)^d((2d-1)!!)^2-4^d\) has logarithm \(h\log h-h+O(1)\). Consequently stationary square pairs at large \(p\) must have lag at least \((2-o(1))\sqrt{\log p/\log\log p}\) for odd lag, \((2\sqrt2-o(1))\sqrt{\log p/\log\log p}\) for noncentral even lag, and \((2-o(1))\log p/\log\log p\) for central even lag: each relevant nonzero quantity has magnitude at least \(p^2\).
+
+In the short-pair estimate only those primes appearing to at least the second power in the indicated discriminants and central numerators need be charged. Bounding their weighted square part, rather than the total discriminant height, by \(O(H^\beta(\log H)^C)\) for some \(\beta<3\) would enlarge the window in the stationary singleton estimate. The close real comparison with an unshifted, smooth discriminant does not supply that arithmetic bound: the difference still has logarithmic height of order \(h^2\log h\).
