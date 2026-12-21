@@ -182,3 +182,142 @@ The top coefficient of \(Q_n(NT)\) is a unit at every \(p\mid P\). Its minimum c
 For example \(Q(X)=\prod_{i=1}^{k}(X+c_i)\), with fixed distinct positive integer shifts, allows \(P\) to be the product of powerful divisors of the actual shifted factorials: each divisor has subpower log height by checked abc. The roughness assumption ensures \(P\) is coprime to \(N\). A component with \(G_C(1)\ne0\) has \(F_C(T)\ne0\), and all the distinct roots \(-c_i/N\) of \(Q(NT)\) are roots of \(F_C\). Descartes' rule applied to \(F_C(-T)\) requires at least \(k+1\) nonzero coefficients. Thus at least \(k+1\) actual numerator terms are needed in that component, independently of denominator valuations and cancellation.
 
 These results constrain bounded rational representations at actual factorial divisors, in particular at prime-square divisors. They do not prove an exclusion of unrestricted cofactors or squarefree infinitude.
+
+## 7. Pointwise exclusion of all sufficiently deep rational-power numerators
+
+The previous density bound can be strengthened to an all-row obstruction, without positivity, a bound on the owner depth, or a restriction to one or two denominator terms. The extra input is the mass of primes in the different valuation bands of the factorial.
+
+**Theorem.** Fix positive integers \(a,b,d\) and a constant \(B\). Let \(Q_n(X)\in\mathbb Z[X]\) have degree between 1 and \(d\), nonzero constant coefficient, and \(\log(2+\max_r |a_r|)\le Bn\), where \(a_r\) are its coefficients. Let \(P\in\mathbb Q^\times\) have logarithmic prime-support weight \(o(\log(n!))\), uniformly in the family. In particular \(P=1\), or a positive integer divisor of \(Q_n(n!)\) with \(\log\operatorname{rad}(P)=o(\log(n!))\), is allowed. For all sufficiently large \(K\), uniformly over all integers \(K\) above a fixed threshold, and all sufficiently large \(n\), there is no representation
+\[
+ \frac{Q_n(n!)}{P}
+   =\frac{\sum_{i=1}^{a}\alpha_i x_i^K}
+          {\sum_{j=1}^{b}\beta_j y_j^K},
+ \qquad x_i,y_j,\alpha_i,\beta_j\in\mathbb Q^\times,
+ \qquad \sum_j\beta_j y_j^K\ne0,                                      \tag{10}
+\]
+where
+\[
+ \sum_i h(\alpha_i)\le Bn,\qquad
+ \sum_{q\in\bigcup_j\operatorname{supp}(\beta_j)}\log q=o(\log(n!)).
+\]
+Here \(h(u/v)=\log\max(|u|,|v|)\) for reduced \(u/v\). In particular the denominator can consist of arbitrary fixed-length low-support rational terms (take \(y_j=1\)), signed rational \(K\)-th powers times fixed coefficients, or any mixture of these. Numerator and denominator heights, signs and cancellation are unrestricted apart from the stated coefficient conditions. The thresholds depend on the fixed term and degree bounds and on \(B\), not on the input heights, \(P\), or \(K\) beyond the stated lower threshold. The late-row cutoff for the little-\(o\) conditions is understood uniformly. The coprimality condition on \(P\) in Section 6 is not needed for this theorem, since we only use its polynomial grading, not its content identity.
+
+For a single shifted factorial take \(Q_n(X)=X+c\), including a moving integer shift of logarithmic height \(O(n)\) provided the stated radical condition on \(P\) holds. For fixed \(c\ne0\), every actual prime-square divisor satisfies that radical condition by the checked abc bound. Products of finitely many fixed shifted factorials are covered by taking \(Q_n(X)=\prod_j(X+c_j)\) with the fixed nonzero shifts and \(P\) the product of actual powerful divisors as in Section 6. No assertion that a general cofactor admits representation (10) is made.
+
+### 7.1. A rational factorial-root obstruction
+
+Fix a number of terms \(s\), a level bound \(D\ge1\), and a coefficient-height allowance \(L\). Let \(0\le\ell_i\le D\) be integers, \(w_i,\gamma_i\in\mathbb Q^\times\), and \(\sum_i h(\gamma_i)\le Ln\). For sufficiently large \(K\), uniformly above a fixed threshold, and all late \(n\), a nonzero polynomial
+\[
+ H(T)=\sum_{i=1}^s \gamma_i w_i^K T^{\ell_i}
+\]
+cannot vanish at \(T=1/N\), where \(N=n!\).
+
+Indeed expand the putative zero sum into its labelled terms \(\gamma_i w_i^K N^{-\ell_i}\), and partition minimally. At least one zero block contains a pair of distinct levels: otherwise every coefficient of \(H\) is separately zero. Retain such a block of at most \(s\) terms. Clear denominators and divide out the integer gcd, producing primitive nonzero integers \(A_i\) of projective log height \(h_0=\log\max|A_i|\). Choose \(A,C\) for the weak radical bound for every length from 3 through \(s\) (take \(A\ge1,C\ge0\)); a two-term block has height zero and satisfies the same estimate. The bad prime weight is at most \(\theta(n)+2Ln\), where \(\theta(n)=\sum_{q\le n}\log q\), since coefficient supports have weight at most twice their projective heights. At every other prime the differences of valuations are multiples of \(K\), and any prime in the primitive radical divides a coordinate to order at least \(K\). Thus for \(K\ge2As\) the weak radical inequality gives
+\[
+ h_0\le A\big(\theta(n)+2Ln+(s/K)h_0\big)+C
+      \le \tfrac12 h_0+A(\theta(n)+2Ln)+C,
+\quad
+ h_0\le2A(\theta(n)+2Ln)+2C.                                          \tag{11}
+\]
+
+Select two terms in the block whose levels differ by \(e\in[1,D]\), retaining their indices \(i,j\). Fix an integer \(R\); later we take it large in terms of \(A,L\), but independent of \(n,K\). For \(K\ge2DR\), and a prime \(q\) in \(n/(r+1)<q\le n/r\) for \(1\le r\le R\), one has \(v_q(N)=r\) for all sufficiently large \(n\): the prime exceeds \(\sqrt n\). The valuation of the ratio of these coordinates is congruent modulo \(K\) to \(\pm er+v_q(\gamma_i/\gamma_j)\). As \(er\le K/2\), the distance of \(\pm er\) to \(K\mathbb Z\) is \(er\). Distance to a fixed lattice is 1-Lipschitz, so
+\[
+ |v_q(A_i/A_j)|\ge r-|v_q(\gamma_i/\gamma_j)|.
+\]
+The inequality still holds at primes in coefficient supports: we subtract the actual valuation error, rather than assuming those primes are absent. By the prime number theorem for each of the finitely many fixed bands, their sum of weighted \(r\)'s is
+\[
+ \sum_{r=1}^{R} r\big(\theta(n/r)-\theta(n/(r+1))\big)
+   =n\sum_{r=1}^{R}\frac1{r+1}+o(n).
+\]
+The sum over all primes of \(|v_q(\gamma_i/\gamma_j)|\log q\) is at most \(2h(\gamma_i/\gamma_j)\le 2Ln\). On the other hand the corresponding sum for \(A_i/A_j\) is at most \(\log|A_i|+\log|A_j|\le2h_0\). Combining with (11) and \(\theta(n)\sim n\) yields
+\[
+ \sum_{r=1}^{R}\frac1{r+1}\le 4A(1+2L)+2L+o(1).
+\]
+The harmonic sum diverges. Choose a fixed \(R\) making this inequality impossible and then require \(K\ge\max(2As,2DR)\). This proves the claimed root obstruction, including arbitrary moving coefficients of logarithmic height at most \(Ln\). Importantly, the argument does not let \(R\) grow with \(n\), so no uniform prime number theorem in moving bands is required.
+
+The same proof allows some \(w_i^K\) to be replaced by arbitrary nonzero rational factors with joint support weight \(o(n)\) and no height cap. Include their primes in the bad set in (11) at cost \(o(n)\); omit those primes from the fixed floor bands, losing at most \(R\,o(n)\) weight. This version requires support \(o(n)\), not merely \(O(n)\): the latter could contain the full factorial support and cancel the obstruction. Equivalently, in the main version one only needs the moving coefficient *height* bound, not a bound on the heights of the rational powers.
+
+There is also a quantitative version that allows much larger moving exponents and coefficients. Write \(R_\gamma\) for the log weight of the joint coefficient support and \(V_\gamma=\max_{i,j}\sum_{q\le n}|v_q(\gamma_i/\gamma_j)|\log q\). Suppose the terms are powers with all exponent pairwise gcds at least \(K_0\) (for a common exponent take \(K_0=K\)), with the same absorption threshold as above. Let
+\[
+ R=\left\lfloor\min\left(\frac{K_0}{4D},\frac n2\right)\right\rfloor\ge1.
+\]
+For \(n/R<q\le n\), Legendre's formula gives \(\lfloor n/q\rfloor\le v_q(N)\le n/(q-1)\le2n/q<2R\). Hence \(D v_q(N)\le K_0/2\) and the valuation-difference argument still applies, with \(v_q(N)\) in place of the fixed band index. The standard Mertens estimate \(\sum_{q\le z}(\log q)/q=\log z+O(1)\) gives, uniformly in this range of \(R\),
+\[
+ \sum_{n/R<q\le n} v_q(N)\log q
+ =n\log R+O(n).
+\]
+Indeed the lower bound replaces floors by their arguments at a loss at most \(\theta(n)=O(n)\), and the upper bound uses \(n/(q-1)\) in place of \(n/q\), at a cost \(O(n)\) from the convergent sum \(\sum_q\log q/(q(q-1))\). For completeness, the stated Mertens estimate follows by writing \(\log(\lfloor z\rfloor!)=\sum_{q^j\le z}\lfloor z/q^j\rfloor\log q\), dividing by \(z\), and using Chebyshev's bound \(\sum_{q^j\le z}\log q=O(z)\) to control floor errors. Terms with \(j\ge2\) contribute a bounded amount, and Stirling gives \(\log z+O(1)\). Combining with the absorbed bound \(h_0\le2A(\theta(n)+R_\gamma)+2C\) and the ratio-height bound yields the necessary inequality
+\[
+ n\log R\le 4A(\theta(n)+R_\gamma)+V_\gamma+O(n).                     \tag{12}
+\]
+Constants in the \(O(n)\) term are independent of \(K_0\), moving coefficient heights and \(R\). This also clarifies the role of coefficients of enormous height: only their joint prime support and the relative valuations at factorial primes appear in (12), not their heights at other primes. For example, coefficients can contain arbitrary powers of rough owner primes, provided the relevant joint support remains small and their other factors satisfy the relative-valuation bound.
+
+For the fixed-threshold theorem, the coefficient-height bound can thus be replaced by \(R_\gamma+V_\gamma=O(n)\), with a fixed implied constant: choose a sufficiently large fixed threshold and let \(n\) grow. In the full theorem this permits numerator coefficients with joint support and pairwise relative factorial-prime valuation variation \(O(n)\); the bounded-height polynomial remainders add only \(O(n)\) to both costs. For instance arbitrary powers of a rough prime \(p\) with \(\log p=O(n)\) can occur in these coefficients, without an exponent cap.
+
+In particular if \(K_0\ge n^\epsilon\) for a fixed \(\epsilon>0\), both \(R_\gamma=o(\log N)\) and \(V_\gamma=o(\log N)\) suffice for a contradiction. A sufficient condition for these is \(\sum_i h(\gamma_i)=o(\log N)\). By the same polynomial-remainder proof in Section 7.2, this gives the stronger moving-coefficient version of (10) in the polynomially growing exponent regime: replace the two \(O(n)\) height bounds on \(Q_n\) and the numerator coefficients by \(o(\log N)\), uniformly. The bounded number of rational remainder operations preserves the latter height bound, so (12) applies to the resulting root relation. More generally the displayed quantitative inequality applies to arbitrary growing \(K_0\) once the support and relative-valuation costs are compared to \(n\log R\). This version does not assert uniformity for unpowered exceptions of support \(o(n)\) at growing \(R\): the loss from omitting them can be as large as \(2R\) times their support. The exact omission weight \(\sum_{q\in S,\,n/R<q\le n}v_q(N)\log q\), for the unpowered support \(S\), may instead be added to the right side of (12).
+
+### 7.2. Mixed absorption and the polynomial root
+
+Expand (10) just as in Section 6 into the \(a+b|I|\) labelled terms. Outside the prime supports of \(N,P\), the coefficients \(a_r,\alpha_i,\beta_j\), all differences of valuations are multiples of \(K\). The union of these bad supports has logarithmic weight \(o(\log N)\): the two \(O(n)\) coefficient-height costs are \(o(n\log n)\), and the denominator and \(P\) supports satisfy the displayed assumptions. Applying the primitive-coordinate absorption to each minimal zero block, with the enlarged term bound \(a+b(d+1)\), shows that each within-block log-size difference is \(o(\log N)\), uniformly with \(K\) above the absorption threshold. The weighted graph argument now proves
+\[
+ P F_C(T)=Q_n(NT)G_C(T)
+\]
+exactly as in Section 6. The weighted levels have span bounded in terms of \(b,d\), for instance by \(bd^2\), since a simple path uses at most \(bd\) edges each of weight at most \(d\). Choose a component with \(G_C(1)\ne0\); its \(F_C\) is a nonzero polynomial and is a labelled sum of at most \(a\) monomials of the prescribed numerator type.
+
+There is a rational reduction even when \(Q_n\) has no rational root. In the quotient algebra \(\mathbb Q[S]/(Q_n(S))\), each \(S^\ell\) is nonzero: \(S\) is invertible because \(Q_n(0)\ne0\). Let \(r_{\ell,k}\) be the coefficient of \(S^k\) in the standard remainder of \(S^\ell\), using \(0\le k<\deg Q_n\). The levels \(\ell\) are bounded, so computing their remainders takes a bounded number of rational polynomial operations on the coefficients \(a_r\). The elementary sum, product and quotient height inequalities give \(h(r_{\ell,k})=O_{b,d,B}(n)\) whenever a remainder coefficient is nonzero.
+
+We have \(Q_n(S)\mid F_C(S/N)\) by the graded identity. Choose a level \(\ell_0\) with \([T^{\ell_0}]F_C\ne0\), and choose \(k\) with \(r_{\ell_0,k}\ne0\). Reducing \(F_C(S/N)\) modulo \(Q_n(S)\) and taking that basis coordinate gives
+\[
+ \sum_i r_{\ell_i,k}\alpha_i x_i^K N^{-\ell_i}=0.
+\]
+Discard labels with zero \(r_{\ell_i,k}\). The polynomial \(\sum_i r_{\ell_i,k}\alpha_i x_i^K T^{\ell_i}\) is not identically zero because its coefficient at \(\ell_0\) equals \(r_{\ell_0,k}[T^{\ell_0}]F_C\ne0\). It has bounded degree and term count and coefficient-height sum \(O_{a,b,d,B}(n)\). Section 7.1 therefore forbids its having root \(1/N\), proving the theorem.
+
+### 7.3. Larger classes of exponents and rational expressions
+
+A common exponent \(K\) can be replaced by separate positive integer exponents on the numerator and denominator powers, provided each exponent and each pairwise greatest common divisor of exponents exceed a sufficiently large fixed threshold. No lower bound on the greatest common divisor of *all* exponents is necessary. In fact the absorbed radical estimate only needs that each nonzero difference of valuations at a good prime is a multiple of some integer at least the threshold; for two powered terms this follows from their exponent gcd. A good-prime valuation of a low-support unpowered term is zero, so a difference involving such a term is either zero or a multiple of the powered term's exponent. For the cross-level pair in Section 7.1, use the gcd of its two exponents in place of \(K\); if only one term is powered use that exponent. When both terms are unpowered but have joint support \(o(n)\), omit that support from the fixed bins and the difference before the coefficient error is exactly \(\pm er\). The same estimates prove the assertion, including exponents varying with \(n\).
+
+In particular there is no representation (10) with sufficiently deep common powers in which some numerator power factors are instead arbitrary rationals of joint support \(o(n)\), without height restrictions. Include their primes in the initial bad support and use the last paragraph of Section 7.1 after taking the remainder coordinate. The denominator unpowered factors still need only have support \(o(\log N)\).
+
+For example, a fixed rational function of any fixed number of variables evaluated at rational \(K\)-th powers has precisely the numerator and denominator form in (10) after expanding its monomials. Thus no such rational-function image captures the shifted-factorial quotient for all late rows, with \(K\) sufficiently large in terms of the fixed expression. The assertions are **representation obstructions**. No argument makes unrestricted actual cofactors have bounded-complexity high-power representations, so none of these results rules out a generic singleton square owner.
+
+
+### 7.4. Sharp leading coefficient cost for a factorial binomial
+
+For a binomial \(Q_n(S)=S^d+c_n\) with fixed \(d\ge1\), nonzero integer \(c_n\) of height \(O(n)\), the quantitative obstruction has a sharp leading term. Retain the bounded numerator and denominator term counts and the denominator-support and multiplier hypotheses of (10). In place of a bound on numerator coefficient heights, assume only that their joint prime-support weight is \(O(n)\). Let
+\[
+ V_\alpha=\max_{i,j}\sum_{q\le n}|v_q(\alpha_i/\alpha_j)|\log q .
+\]
+For powered numerator and denominator terms with common exponent \(K\) (or exponents and pairwise gcds at least \(K_0\)), once the fixed absorption threshold is met, every such representation must satisfy
+\[
+ \boxed{\quad V_\alpha\ \ge\
+ d\,n\log\min(K_0,n)-O(n).\quad}                                    \tag{13}
+\]
+For a common exponent use \(K_0=K\). Constants depend on the fixed counts, \(d\), and the allowed \(O(n)\) support and shift-height constants, not on the exponent or the individual coefficient heights. No such sharp claim is made here for unpowered numerator exceptions.
+
+Indeed the mixed absorption and grading continue to hold with the support assumption. In the remainder argument the nonzero coefficient \(r_{\ell,k}\) is present only if \(\ell\equiv k\bmod d\); it is then \((-c_n)^{(\ell-k)/d}\). Thus any cross-level pair in the resulting root relation has gap at least \(d\), rather than one. In (12) the lower bound on its valuation difference becomes \(d\,v_q(N)\) minus the coefficient valuation error. The new coefficients have joint support \(O(n)\) and their pairwise relative factorial-prime valuation variation is at most \(V_\alpha+O(n)\), since the extra factors are bounded powers of \(c_n\). The absorbed height bound is \(O(n)\). The argument for (12) therefore gives \(V_\alpha\ge d\,n\log R-O(n)\); our choice of \(R\) has \(\log R=\log\min(K_0,n)-O_{b,d}(1)\), as required.
+
+This leading coefficient cannot be improved merely by this representation obstruction, even at an actual prime-square divisor. For a common exponent \(K\), define
+\[
+ x=\prod_{q\le n}q^{\lfloor d\,v_q(N)/K\rfloor},\qquad
+ C_{K,d}=\prod_{q\le n}q^{d\,v_q(N)\bmod K}.
+\]
+Then
+\[
+ \frac{N^d+c_n}{P}=\frac{C_{K,d}\,x^K+c_n\,1^K}{P\,1^K}.
+\]
+This is a qualifying two-numerator-term, one-denominator-term representation with coefficient support \(O(n)\), denominator support as assumed, and
+\[
+ V_\alpha=\log C_{K,d}+O(\log(2+|c_n|))
+          =d\,n\log\min(K,n)+O_d(n)+O(\log(2+|c_n|)).
+\]
+To check the second equality uniformly for \(K\ge2\), take \(R'=\min(K/(2d),n/2)\). For \(K\) in a bounded range (depending on \(d\)), both sides are \(O_d(n)\) by the bound on each remainder exponent. Otherwise, for \(q>n/R'\) the strict inequality \(d\,v_q(N)<K\) follows from Legendre's upper bound as before, so these large primes contribute their full \(d\,v_q(N)\) to \(\log C_{K,d}\). This contribution equals \(d n\log R'+O_d(n)\) by the same uniform Mertens estimate. The omitted primes \(q\le n/R'\) contribute at most \(K\theta(n/R')=O_d(n)\) when \(R'=K/(2d)\). When \(R'=n/2\), only \(q=2\) can be omitted, with contribution at most \(d v_2(N)\log 2=O_d(n)\). This proves the claimed asymptotic and the sharpness of (13) in the class of representations with at least two numerator terms allowed. The construction explicitly contains the necessary large factorial-prime coefficient variation; it provides no bounded-complexity representation with all coefficients of subthreshold variation.
+
+
+There is also an exact coefficient-class constraint behind (13). In the retained cross-level minimal block under the \(O(n)\) coefficient-support assumption, the rational ratio of two distinct-level terms has height \(O(n)\) by (11), independently of their power-root heights. Absorbing the bounded-height remainder coefficients into that ratio gives
+\[
+ \alpha_i/\alpha_j=N^{\ell_i-\ell_j}\,u\,z^g,\qquad
+ h(u)=O(n),\quad z\in\mathbb Q^\times,
+\]
+for some distinct-level pair, where \(g\) is the gcd of its two exponents (the common exponent in the common-power case). This follows by dividing the exact two labelled terms in the block; their raw powered-factor ratio is a \(g\)-th power. For a binomial the level difference is a nonzero multiple of \(d\). In particular the centered residues modulo \(g\) of the difference between the coefficient-ratio valuations and the factorial-ratio valuations have total weighted absolute value \(O(n)\). The coefficient variation must match a factorial valuation profile up to this bounded error, not just be large in aggregate.
+
+For any polynomial divisible by a fixed-degree nonconstant polynomial in \(S^e\) with nonzero constant term and coefficients of height \(O(n)\), one can reduce the graded numerator modulo that factor instead. Remainder coordinates then retain only levels in the same congruence class modulo \(e\), so the same proof gives the lower bound (13) with \(e\) in place of \(d\). The displayed matching upper bound is established for the binomial itself, not for general products.
