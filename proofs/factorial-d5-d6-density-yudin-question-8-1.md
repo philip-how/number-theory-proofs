@@ -161,3 +161,37 @@ Finally, every nonsquarefree nonsquare integer has a four-factor representation 
  =n ab\,((n-1)!(a-1)!(b-1)!)^2=\square .
 \]
 Any repeated factorial factors cancel in pairs, and \(1!\) may be omitted; the largest factorial \(n!\) remains. Thus \(F(n)\le6\). Prime \(n\) have no representation, since \(n\) occurs in \(n!\) once and in no smaller factorial. Primes have density zero, as do the squarefree integers in the first three finite-factor classes (including the four-factor class by the separate proof). It follows that \(D_6(X)/X\) tends to the remaining squarefree density in (1).
+
+
+## 6. Certified numerical values
+
+The independent-prime model gives the rigorous intervals
+\[
+\begin{split}
+0.407624270496&\le \lim D_5(X)/X\le 0.407624270771,\\
+0.200302831083&\le \lim D_6(X)/X\le 0.200302831358 .
+\end{split}
+\]
+The full [integer-arithmetic certificate](../checks/factorial-d5-d6-density.js) can be reproduced with Node.js (no packages), and the finite computations were separately reproduced by another enumeration. Here is the analytic and arithmetic specification.
+
+The indices \(c=2,3,6,7,11\) show that any selected prime in \(\{2,3,5,7,11\}\) already satisfies at least one event (7): the corresponding squarefree components are \(2,6,5,35,77\). Thus for survival we first condition these five primes to be absent, with probability \(2310/6912\). At \(C=100\) twenty primes remain, from 13 to 97. Enumerate all their subset masks. For each \(c=2,\ldots,100\), mark every qualifying subset of the remaining prime factors of \(d_c\) (product squared greater than \(d_c\)), and mark all supersets by subset zeta closure. There are exactly 66,808 surviving masks. The weight of a mask in the remaining independent model is the product of its absent primes divided by the product of all \((p+1)\) in that model. This yields the exact unconditional-in-the-squarefree-model survival probability through \(c=100\),
+\[
+ q_{100}=\frac{3356086572215662855995376424033}
+ {10185856932689370390693150720000}.
+\]
+
+For the tail after \(C=100\), still conditional on the five small primes absent, write \(G_c=\prod_{p\mid d_c,\ I_p=1}p\). Since \(E G_c=\prod_{p\mid d_c,\ p>11}2p/(p+1)\), Markov's inequality bounds the individual additional event probability by
+\[
+ \frac{\prod_{p\mid d_c,\ p>11}2p/(p+1)}{\lfloor\sqrt{d_c}\rfloor}.
+\]
+Summing these rational upper bounds for \(101\le c\le999\) with each term rounded upward at scale \(10^{40}\) gives total upper numerator \(13475582289846797828184720632266\) at that scale. For \(c\ge1000\), use Rosser--Schoenfeld, [*Approximate formulas for some functions of prime numbers*](https://denisevellachemla.eu/Rosser-Schoenfeld-1962.pdf), Theorem 4 (3.14), Theorem 9 (3.32), and the explicit upper bound for \(\pi(c)\) in (3.6):
+\[
+ \log d_c\ge\vartheta(c)-\vartheta(c/2)>
+ \bigl(1-1/(2\log c)-0.50812\bigr)c>0.419c,
+ \qquad \log\tau(d_c)<0.127c.
+\]
+Thus even the unconditional divisor-tail estimate \(\tau(d_c)/\sqrt{d_c}\), applicable also to the conditional prime model on absent small primes, is \(<e^{-0.08c}\), and its sum over \(c\ge1000\) is \(<10^{-32}\).
+
+Multiply the full additional conditional tail by \(2310/6912\). It bounds the decrease of \(q_{100}\), whose remaining factor \(6/\pi^2\) gives the \(D_6\) density; the \(D_5\) density increases correspondingly. The linked program performs this arithmetic entirely in integers, rounds outwards at scale \(10^{12}\), and bounds \(\pi\) outwards by forty alternating terms of each arctangent in Machin's formula. It asserts the exact numerators and the displayed endpoints.
+
+In particular \(D_5\) has limiting density about \(40.762427\%\), \(D_6\) about \(20.030283\%\), and \(D_4\) about \(39.207290\%\). The first five primes listed above also show directly that sufficiently large squarefree integers divisible by any of \(2,3,5,7,11\) have a representation by five factorials, so all sufficiently large members of \(D_6\) are coprime to \(2310\).
