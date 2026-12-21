@@ -18,7 +18,7 @@ distinct rows \(1\le n<p\) reject that target as a value of \(n!\) modulo \(p\).
 \]
 The rows may depend on the quadratic character of \(c\), and the primes and rows are not asserted to avoid square divisors from other primes. If \(p\mid c\) then all physical rows already reject both signs.
 
-An optional finite arithmetic refinement in Section 4 raises the coefficient \(11/32+1/(8\pi^2)\) to more than \(0.38426\), with no change in the prime population or modulus.
+An optional finite arithmetic refinement in Section 4 raises the coefficient \(11/32+1/(8\pi^2)\) to more than \(0.38426\), with no change in the prime population or modulus. Section 6 changes the prescribed small-prime characters and further certifies a coefficient above \(0.41205\).
 
 The proof uses a common ternary multiplicative prescription on small integers, and a disjoint matching of edges where consecutive actual factorial signs flip. It counts all reduced rational denominators through \(M\), not only dyadic or other prescribed rational anchors.
 
@@ -216,3 +216,58 @@ Apply (5) separately in both directions of each actual factorial window in Secti
 rejected offsets in the two halves together, independently of the anchor sign. This is complementary to the matching argument, which is particularly effective for short windows and gives the explicit coefficient above.
 
 The result provides a large deterministic family of selected-prime, actual singleton exclusions. The remaining difficulty in a fixed-shift squarefree problem is to control all other possible prime-square owners at infinitely many common rows.
+
+## 6. A second prescription with certified coefficient \(0.41205\)
+
+One can increase the finite-certificate coefficient by changing the small-prime sign pattern, while retaining the same population of selected primes. Use \(p\equiv53\bmod104\) and prescribe
+\(\chi(\ell)=(\ell/13)\) for all odd primes \(\ell\le M\) other than 13. The base class fixes
+\(\chi(-1)=1,\ \chi(2)=-1=(2/13)\), and \(\chi(13)=1\).
+Hence for every positive integer \(u\le M\) its character is now
+\[
+ \sigma_{13}(u)=\left(\frac{u/13^{v_{13}(u)}}{13}\right).
+\]
+The CRT modulus and prime-population proof remain unchanged at leading order, as does the disjoint Farey window construction.
+
+If \(13\mid e\), all forward and backward numerators are nonmultiples of 13 and their residue characters are equal because \((-1/13)=1\). Each has constant step sign across its side. Exactly half of the reduced \(r\bmod e\) have negative step sign, since reduction of the units modulo \(e\) onto the units modulo 13 is surjective, and the fixed denominator sign is immaterial to this half count. At each such anchor both sides alternate and at least \(H_e\) rows reject either target. In general the totient coefficients for denominators divisible and not divisible by a fixed prime \(q\) are respectively \(3/((q+1)\pi^2)\) and \(3q/((q+1)\pi^2)\), by the same inversion as in Section 3. Thus these denominators alone provide
+\[
+ \frac12\sum_{13\mid e\le M}\varphi(e)H_e
+             =\left(\frac1{56}+o(1)\right)M^2 .
+\]
+
+For \(13\nmid e\), use the same finite-residue method as in Section 4 with \(Q=13^3=2197>2\cdot1000\). The step characters are determined by the residues \(i-R_0,\ R_0+i-1\) modulo \(Q\) with at most one unknown sign, now using \(\sigma_{13}\) and removing powers of 13 from the residue. The exact same averaging proof applies, with \(3\) replaced by 13 in the coprimality condition. We only count the bands \(1\le H_e\le1000\), ignoring all others, and write \(S_H\) for the corresponding sum of worst-case lower bounds. The resulting coefficient is
+\[
+ \frac1{56}+\frac{39}{14\pi^2}
+        \sum_{H=1}^{1000}\frac{S_H}{2197}
+                         \left(\frac1{H^2}-\frac1{(H+1)^2}\right).
+\]
+To verify the integer certificate, execute the Python in Section 4 with these replacements:
+```python
+Q, N = 2197, 1000
+
+def sigma(x):
+    if x == 0:
+        return 0
+    while x % 13 == 0:
+        x //= 13
+    return 1 if x % 13 in {1,3,4,9,10,12} else -1
+```
+
+Keep the computation of the array \(\texttt{S}\) exactly the same, then replace the final accumulation and assertions by
+```python
+lower_scaled = 0
+for H in range(1, N+1):
+    num = 39*S[H]*(2*H+1)
+    den = 14*Q*H**2*(H+1)**2
+    lower_scaled += (num*10**9)//den
+
+assert sum(S) == 1097523353
+assert lower_scaled == 3893704714
+from fractions import Fraction as F
+assert F(1,56)+F(lower_scaled,10**9)*F(49,484) > F(41205,100000)
+```
+
+We have used \(\pi<22/7\) again, so this is a strict rational certificate for the lower coefficient \(0.41205\), independent of decimal approximations. Consequently the alternative selected-prime family guarantees at least
+\[
+                 (0.41205-o(1))(\kappa\log X)^2
+\]
+distinct rejecting physical rows per prime for every unit target. The ternary prescription earlier in this note has the additional purely analytic count and uniform discrepancy theorem; this section uses a finite arithmetic certificate to improve the numerical quadratic lower bound. Neither eliminates prime squares outside the selected primes.
