@@ -1,6 +1,6 @@
 # Actual square owners with prescribed low cofactor residues
 
-*AI-assisted proof note, 21 December 2026; independently audited within the AI research process. This excludes particular classes of isolated square owners, not arbitrary owners. Sections 1–5 use unconditional results; the supplementary effective-radical consequences identify their stronger checked input.*
+*AI-assisted proof note, 21 December 2026; independently audited within the AI research process. This excludes particular classes of isolated square owners, not arbitrary owners. The core screens are unconditional; the all-height and effective-radical refinements explicitly identify their checked inputs.*
 
 Fix a nonzero signed integer \(c\), write \(N=n!\), and consider an actual prime-square owner \(p>n,\ p^2\mid N+c\), with cofactor \(Q=(N+c)/p^2\). We count physical rows \(X\le n\le2X\). All menus are fixed across each such dyad, but can vary with \(X\). The main exclusions are:
 
@@ -130,6 +130,10 @@ For example suppose the degrees of \(A_0,B_0\) are bounded, their total number o
  JK<1/3,\qquad \beta\ge A-1/3+(J+\max(D-1,1))K,\qquad\beta>K .
 \]
 This supplies density-one exclusion even for growing low polynomial profiles, with no reliance on checked \(abc\).
+
+### Simultaneous profiles
+
+If two fixed polynomial profiles \(B_i(p)Q\equiv A_i(p)\bmod G\) hold for the same \(G\mid N\), then \(G\) divides both residual polynomials \(F_i(p)=p^2A_i(p)-cB_i(p)\). If \(F_1,F_2\) are coprime over \(\mathbb Q[T]\), a polynomial Bézout identity with integer coefficients gives a fixed nonzero integer divisible by \(G\), so **any** unbounded common modulus is impossible, at every owner height. More generally, for a primitive integer representative \(H\) of their polynomial gcd, clearing the Bézout denominators gives \(G\mid a H(p)\) for a fixed nonzero integer \(a\); hence \(G/\gcd(G,a)\mid H(p)\). One may use the maximum root multiplicity of the gcd, rather than that of either residual polynomial, in the preceding screens and in the pointwise theorem below. The same applies to the common intersection of two different moduli.
 
 ## 5. A pointwise fixed-prime-support bound
 
