@@ -98,3 +98,6 @@ The map \(U=Y^{-2},\,V=Z/Y^3\) to the elliptic curve \(V^2=(1-U)(1-9U)(1-25U)\) 
 W^2=X^3+259X^2+7875X+50625,
 \]
 and the difference of the two images is \(2P\) for \(P=(0,225)\). The tangent slope at \(P\) is \(35/2\), giving \(X(2P)=189/4\). In the integral short model \(X'=9X+3\cdot259,\ W'=27W\), one gets \(X'(2P)=4809/4\), a noninteger, so \(2P\) is nontorsion by Lutz–Nagell. A polynomial Pell unit on the original curve would make a nonzero multiple of the difference of the infinities principal, and pushforward of principal divisors under this map would make a multiple of \(2P\) zero. Thus \(f_6\) is not Pellian. Its regulator at factorial arguments divided by \(F\) tends to infinity by the dichotomy.
+
+
+In fact the sextic argument works for any six distinct integer shifts symmetric about a half-integer center. After scaling, replace \(1,3,5\) by distinct positive odd integers \(a,b,c\). Put \(S_1=a^2+b^2+c^2\), \(S_2=a^2b^2+a^2c^2+b^2c^2\), \(D=(abc)^2\). The same reciprocal elliptic model is \(W^2=X^3+S_2X^2+DS_1X+D^2\) with \(P=(0,D)\); the integral short-model \(X\)-coordinate of \(2P\) is \(9(S_1^2/4-S_2)+3S_2\), nonintegral because \(S_1\) is odd. Thus these sextics are all non-Pellian. For those in the scope above their factorial-specialization regulators are all superlogarithmic.
