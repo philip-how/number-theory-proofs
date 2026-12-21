@@ -127,8 +127,8 @@ For the upper bound every t∈I contains the A-prefix with a<X; the full residue
 A further fixed-cutoff variant is
 
     #{1≤t≤X : t+a squarefree for all a∈A with a≤X^γ}
-      ∼ X D_*((log X)/10)       (0<γ<2 fixed).
+      ∼ X D_*((log X)/10)       (0<γ<3 fixed).
 
-The proof uses y=(log X)/10, M=X^(.2+o(1)), K=O_C,γ(log X/loglog X), medium p up to X^(.2) by small-residue CRT (lost main fraction O(K/(y log y)), error O(K M X^.2)), and all larger p up to √(X+X^γ) by direct counting (error O(K(X^.8+√(X+X^γ)))=o(X D_*(y))). For the upper bound use residue saturation at z=(γ+o(1))log X/(2loglog X). The same proof for kth-power-free integers (fixed k≥3) replaces p² by p^k and stabilization 2p by kp, with y a sufficiently small constant times log X and cutoff γ<k. In that case the infinite product converges positively whenever the menu is k-admissible, since ν_{p,k}=O_C,k(p).
+For the proof put β=max(1,γ)/3<1 and take Z=X^β. Use y=θ log X with 2θ<1−β, M=X^(2θ+o(1)), K=O_C,γ(log X/loglog X), and medium primes y<p≤Z by small-residue CRT (lost main fraction O(K/(y log y)), error O(D_*(y) K M Z)). For a>X, the numbers t+a lie between a and a+X≤2a. Inverting t+a=d p² as in (4), p>Z costs O(X/Z+a/Z²) pairs for this a. For a≤X, direct counting costs O(X/Z+√X) pairs. Summation over all K gives o(X D_*(y)), as a≤X^γ, γ−2β≤β<1, and √X=o(X/polylog X). For the upper bound use residue saturation at z=(γ+o(1))log X/(2loglog X), and compare the products by Mertens. For kth-power-free integers (fixed k≥3), replacing p² by p^k and stabilization 2p by kp in the direct CRT proof at least gives the corresponding asymptotic for 0<γ<k: use a small constant multiple of log X for y and count very large p up to (X+X^γ)^(1/k)=o(X) by a polynomial margin. In that case the infinite product converges positively whenever the menu is k-admissible, since ν_{p,k}=O_C,k(p).
 
 Again, these quantify varying translating integers testing finite prefixes, not the existence of a single fixed translating integer that succeeds on infinitely many factorials.
