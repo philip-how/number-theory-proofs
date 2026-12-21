@@ -335,3 +335,40 @@ Truncate the actual witness sets by discarding fibres larger than \(A_2p^{5/11}\
  C_*<3/(22\log2).
 \]
 The same incidence argument on the complete factorial prefix gives unit factorial support \(\gg p^{6/11}\), so the no-witness failure coefficient improves to every \(C_*<3/(11\log2)\). The elementary (complete-period) character-mixing variant gives distinct-row exceptional \(O_\epsilon(Y^{-3/22+\epsilon})\) using this incidence theorem for truncation. Under conditional GRH full independence the truncated self-bounding argument gives \(\exp(-\Omega(z^{6/11}/\log z))\) for both distinct rows and no-witness events. The sparse selection version applies up to \(\sigma<6/11\), with graph exponent \(\min(3/11,6/11-\sigma)\) per edge and adjusted no-witness coefficient. These improvements invoke the cited new incidence theorem; Sections 1–10 do not depend on it.
+
+## 12. Cycle–forest moment improvement without the incidence theorem
+
+This is a further improvement of Sections 4, 6 and 9 using the elementary fibre bound only. It complements the stronger sparse parameter ranges from truncation.
+
+Let z be the target prime scale, N=|P|≫z/log z. Ideal independent selected-prime coordinates S_p, W_p=|S_p|, h_{pq}=|S_p∩S_q|. Uniform B_0=O(z^{2/3}) bounds W_p. Allow selection probability ρ with ρ,1−ρ≥z^{-σ}, fixed 0≤σ<1/3, including dense ρ=1/2. Conditional on selection, target unit uniform; joint ideal coordinates independent. Use Hoeffding kernel γ_{pq} from the main draft. Set H_{pq}=h_{pq}+Cρ(W_p+W_q+ρ)/z, with absolute C sufficiently large. Then |γ|≤H≤CB_0, E_q(H|S_p)≤Cρ B_0/z, E H≤Cρ²/z.
+
+### Aggregate second moment using both prime divisors
+
+Partition the physical row range [z/2,2z] into O(z/D) consecutive blocks length ≤D (take 1≤D≤z). Let h_{pq,J}=|S_p∩S_q∩J|. By Cauchy, h_{pq}² ≤O(z/D)∑_J h_{pq,J}².
+
+For any two distinct rows n,n+h within one block, if both belong to S_p and S_q then modulo p the corresponding factorials are (n-p)! and (n+h-p)!, equal at the same target. Since the row indices are valid for p and q, cancellation is legitimate; hence
+p q | P_h(n)-1, P_h(n)=∏_{i=1}^h(n+i).
+The same polynomial appears for both primes because n-p≡n modp and n-q≡n modq. It is nonzero for all such starts. Its log height O(h log z) and p,q≥z/2 imply at most O(h²) ordered distinct target-prime pairs for fixed n,h. Each compatible pair has ideal probability at most Cρ²/z² of witnessing both rows, by independent selection and uniform unit targets. Summing n,h≤D yields total within-block off-diagonal contribution O(ρ² D³/z). The within-block diagonal aggregate is ∑_{p<q} E h_{pq}≪ρ²N²/z. Thus
+∑_{p<q} E h_{pq}² ≪ρ²(N²/D+D²)≪ρ² N^{4/3},
+choosing D≈N^{2/3} (≤z for large z).
+Extra H-correction second moment contributes O(ρ³ B_0 N²/z²), using E W_p²≤Cρ B_0. This is smaller than ρ²N^{4/3}. Hence
+∑_{p≠q} E H_{pq}²≪ρ²N^{4/3}.
+
+### Cycle–forest integration
+
+In the ideal e-th even moment for G=∑_{p<q}γ_{pq}, any multigraph with a degree-one vertex vanishes by conditional mean-zero. Consider a connected surviving component with v vertices, e_i edge occurrences, min degree≥2. It contains a simple cycle length l≥2; for l=2 use two parallel edges. Keep that cycle and a forest of v−l extra edges rooted at the cycle vertices to connect all others. Replace remaining e_i−v edge occurrences by CB_0; replace kept |γ| by H. Integrate off-cycle leaves successively at conditional cost Cρ B_0/z each. Thus remaining cost is
+(CB_0)^{e_i−l}(ρ/z)^{v−l}
+times expectation of the H-product around the cycle.
+
+For fixed distinct cycle labels p_1,...,p_l, the cycle expectation is at most ∏_{j=1}^l ||H_{p_j p_{j+1}}||_2 (cyclic indices). This is the elementary Hilbert–Schmidt trace bound: regard H as integral operator between finite probability state spaces for its two endpoints; integral around cycle equals trace of product, bounded by product HS norms using |Tr(AB)|≤||A||_HS||B||_HS and operator norm ≤ HS norm on remaining factors. For l=2 it is E H² exactly. Define symmetric real matrix M_{pq}=||H_{pq}||_2, M_{pp}=0. Sum over cycle labels dropping distinctness gives Tr(M^l)≤||M||_F^l≪C^l ρ^l N^{2l/3}; the inequality holds even when l odd since trace counts nonnegative terms and absolute trace is bounded by ∑|eigenvalues|^l≤(∑λ²)^{l/2}. Outside-cycle labels number at most N^{v−l}. Thus dividing the summed component contribution by (cρN)^{e_i},
+≤C^{e_i}(B_0/N)^{e_i−l}(N/z)^{v−l} N^{-l/3}ρ^{v−e_i}
+≤ z^{−e_i/3+σ(e_i−v)+o(e_i)}
+≤ z^{−(1/3−σ−o(1))e_i}.
+Here v≤e_i, B_0/N=O(z^{-1/3}log z), N/z=O(1/log z), ρ≥z^{-σ}. Factor across components, dropping cross-component label distinctness for upper bounds. Pattern count (Ce)^{2e} is negligible since e=z^{o(1)}. Therefore normalized ideal e-th moment of G is ≤exp(−(1/3−σ−o(1))e log z), improving tree-only exponent min(1/6,1/3−σ).
+
+Actual-model moment transfer unchanged: each term involves ≤2e target primes, bounded ≤(CB_0)^e, and sum of ≤N^{2e} terms normalized by (cρN)^e costs at most z^{O(e)}δ_Y. Given t allowed target coordinates, take e largest even ≤t/2, so all transfer errors remain negligible. T Bernstein j≈t bound has per-moment exponent (1/3−σ)/2, and projection A terms at least this. Thus distinct-row failure overall ≤exp(−((1/3−σ)/2−o(1))t log z). Dense σ=0 gives:
+- Section 4 fixed-K: Y^{−K/6+o(1)} (previous −K/12), elementary K<1 gives Y^{−1/6+ε}.
+- Section 6 t≈(1−2ε)κ L L_2/(log 2 log z): exceptional coefficient approaching 1/(6 log 2) instead of 1/(12 log 2). No-witness coefficient remains as in main draft (stronger).
+Sparse case: coefficient (1/3−σ)(1−2ε)κ/(2 log 2), improved for σ<1/6 and at least prior otherwise. Same conditioning costs and probability scopes.
+
+No new statement about actual fixed c; primes in this theorem divide c and witness rows p≤n<2p. It is an origin-specific moving-shift random-product result.
