@@ -1,4 +1,5 @@
 import Mathlib.Data.Nat.Factorization.Basic
+import Mathlib.Data.Nat.Prime.Factorial
 import Mathlib.Tactic.GCongr
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.ByContra
@@ -314,6 +315,36 @@ theorem zero_offset_size_barrier
       _ = c*D*p^t := by ring
 
 #print axioms zero_offset_size_barrier
+
+/-- The radical of n! is the ordinary primorial through n. -/
+theorem primeFactors_factorial_eq (n : ℕ) :
+    n.factorial.primeFactors = (Finset.range (n+1)).filter Nat.Prime := by
+  classical
+  ext q
+  simp only [Nat.mem_primeFactors, Finset.mem_filter, Finset.mem_range]
+  constructor
+  · rintro ⟨hq, hdiv, _⟩
+    exact ⟨Nat.lt_succ_of_le (hq.dvd_factorial.mp hdiv), hq⟩
+  · rintro ⟨hl, hq⟩
+    exact ⟨hq, hq.dvd_factorial.mpr (Nat.le_of_lt_succ hl), Nat.factorial_ne_zero _⟩
+
+/-- Equation (19) specialized to the actual factorial and prime product. -/
+theorem factorial_rational_marker_bound
+    (n W U D c u v p a t e Y : ℕ)
+    (hW : 0<W) (hUpos : 0<U) (hD : 0<D) (hc : 0<c)
+    (hu : 0<u) (hv : 0<v) (ha : 0<a) (he : 2≤e) (het : e≤t)
+    (hND : n.factorial*D=U*W^t) (hUD : Nat.Coprime U D)
+    (hoff : v*p=u*W+a ∨ u*W=v*p+a) (hrel : 4*a≤u*W)
+    (hmarker : U*t^(e-1)*a^(t-e+1)*v^e ≤
+        Y*u*W*Nat.gcd U (c*u^t)*Nat.gcd D (v^e)) :
+    9*(∏ q ∈ (Finset.range (n+1)).filter Nat.Prime, q) ≤ 16*c*Y*p^2 := by
+  classical
+  rw [← primeFactors_factorial_eq]
+  exact rational_marker_bound n.factorial W U D c u v p a t e Y
+    hW hUpos hD hc hu hv ha he het hND hUD hoff hrel hmarker
+
+#print axioms primeFactors_factorial_eq
+#print axioms factorial_rational_marker_bound
 
 end FactorialMarker
 
