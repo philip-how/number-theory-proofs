@@ -180,3 +180,21 @@ Finally consider a factorization of the actual cofactor \(Q=R Z\) with positive 
 ## Scope
 
 All these conclusions apply to actual isolated square owners. They exclude increasingly general prescribed low modular and additive cofactor patterns; they do not establish that an unrestricted cofactor must belong to any such sparse menu. The fixed-shift squarefree-infinitude cases of Erdős #1102 remain open.
+
+## 7. Common-modulus interval screens at arbitrary fixed depth
+
+The short-interval argument also has an elementary extension to all fixed depths \(e\ge2\), with prime denominators. Suppose \(p^e\mid n!+c\), and use the normalized cofactor \(Q_0=(n!/|c|+\operatorname{sgn}c)/p^e\) and a common modulus \(L\mid(\lfloor X\rfloor)!/|c|\) with \(L\ge P^e\). For \(P<p\le2P\), its least residue satisfies \(r/L=k_p/p^e+\operatorname{sgn}(c)/(Lp^e)\), with \(p\nmid k_p\). The following bound for reduced fractions with **prime** denominators suffices:
+\[
+ \#\{a/p^e:P<p\le2P,\ p\nmid a,\ |a/p^e-\alpha|\le\Delta\}
+ \ll_{e,\epsilon}P^\epsilon(1+\Delta P^{e+1}+P^e\sqrt\Delta)
+       \qquad(P^{-2e}\le\Delta\le P^{-e}).
+\]
+Here is a proof. Choose a reduced Dirichlet approximant \(u/b\) to \(\alpha\), \(1\le b\le\Delta^{-1/2}\), and \(|z|=|\alpha-u/b|\le\sqrt\Delta/b\) (rounding the Dirichlet cutoff changes constants only). Discard primes dividing \(b\), of which there are \(O_e(1)\); each has at most \(O(1)\) possible numerators in the short interval. Write \(m=ba-up^e\). Then \(m\ne0\), \((m,b)=1\), and \(|m-bzp^e|\ll b\Delta P^e\). The congruence \(p^e\equiv-mu^{-1}\bmod b\) has at most \(b^{o(1)}\) unit roots for fixed \(e\), from the structure of prime-power unit groups.
+
+If \(|z|\le2\Delta\), there are \(O(b\Delta P^e)\) nonzero possible integers \(m\); for each, the number of primes in its classes is at most \(P^\epsilon(1+P/b)\). This gives \(O_\epsilon(P^\epsilon(\Delta P^{e+1}+P^e\sqrt\Delta))\). If \(|z|>2\Delta\), the number of possible \(m\)'s is \(O(b|z|P^e)\), and for each fixed \(m\), the permitted \(p\)'s occupy an interval of length \(O(\Delta P/|z|)\), by the derivative of \(p^e\) on \([P,2P]\). Multiplying the corresponding root-class count gives the same bound using \(b|z|\ll\sqrt\Delta\). This proves the estimate. At depth two, the sharper square-denominator cluster theorem in Section 3 is preferable.
+
+As in Section 3, for normalized residue intervals of width \(P^{-\tau}\), \(e+1\le\tau\le 2e\), the perturbation \(1/(Lp^e)\) is \(O(P^{-2e})\). Therefore \(X^\eta\) such intervals for \(P\asymp X^A\) exclude actual depth-\(e\) owner rows on a density-one set whenever
+\[
+                    \eta+A(e-\tau/2)<1/3.
+\]
+This follows by the ordinary fibre bound \(O(X^{2/3})\), and uses no higher abc. It does not generalize to arbitrary low-residue sets of larger measure.
