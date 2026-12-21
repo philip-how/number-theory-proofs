@@ -148,3 +148,34 @@ For \(\beta>\log4-1\), choose \(t>1\) close enough to one that \(2^t-t-1<\beta(t
  P_0=1,\quad P_1=P_3=T+1,\quad P_2=-2T-3,\quad P_4=-1.
 \]
 The two nonconstant expressions satisfy respectively \(z^2+3z+1=0\) and \(z^2-4z-1=0\). An interior hit in the same block would require \(z\equiv\pm d/c\bmod p\), and one in the reflected block would require \(z\equiv\pm cd\bmod p\), by the Wilson reflection formula. Clearing fixed denominators, each congruence is confined to prime divisors of one of finitely many nonzero integer evaluations of these quadratics (their discriminants are nonsquares, hence no rational roots). At reflected endpoints the only fixed positive magnitudes not ruled out by this modulo-\(p\) argument have \(c=d=1\), with the harmonic/Wilson condition at depth two as above. Finally the depths of the two opposite-shift owners cannot both exceed two: if \(p^2\mid n!+c\) and \(p^2\mid(n+4)!-c\), their sum is \(q_+(n)^2 n!\), whose valuation at the physical prime \(p>n+4\) is exactly 2. These statements control the capacity of the degenerate cluster, but do not constrain isolated owners unconnected to it.
+
+
+## A prime-dependent corridor with density-one fixed-target clearance
+
+We can exclude more than the exact lag-four source on almost all rows: fix \(C\ge1\) and \(\varepsilon>0\). Outside \(o(X)\) rows \(X\le n\le2X\), there is no owner \(p^2\mid n!+c\) for \(c\in\{1,2,3\}\), with \(n<p\le CX\), at distance at most \(p^{1/3-\varepsilon}\) from either physical root \(r\in[2,p-5]\) of \(q_+(r)\equiv0\bmod p\). Here distance is ordinary integer distance, with no wrapping. Although these corridors depend on the prime (not a fixed rational slope), this is still only a restricted singleton exclusion.
+
+Let \(P<p\le2P\) and use width \(H\le P^{1/3-\varepsilon}\) (constant multiples harmless). Consider all fixed-menu hits in the neighborhood of one root \(r\), at indices \(r+a\) for \(|a|\le H,\ 2\le r+a<p\). Two distinct hits \(r+a<r+b\), with targets \(c,d\in\{1,2,3\}\), require
+\[
+ c\prod_{i=a+1}^{b}(r+i)\equiv d\pmod{p^2}.
+ \tag{*}
+\]
+In the quadratic field let \(\alpha_1=(-5+\sqrt5)/2,\ \alpha_2=(-5-\sqrt5)/2\). The ratios
+\[
+ \frac{|\alpha_1+i|}{|\alpha_2+i|}
+\]
+are strictly below 1 for integers \(i\le2\), strictly above 1 for integers \(i\ge3\), and reciprocal for the paired indices \(i,5-i\). Hence the two conjugates of a contiguous product \(\prod_{i=a+1}^{b}(\alpha+i)\) can have equal absolute values only if \(a+b=4\): pair the terms symmetrically as far as possible; if there is an unmatched tail it is entirely on one side of the center and has strictly nonunit ratio. In the symmetric case the product is rational, since each paired factor is
+\[
+ (\alpha+i)(\alpha+5-i)=i(5-i)-5.
+\]
+The length-two symmetric product is 1, the length-four product is \(-1\), and longer symmetric products have magnitude at least 5. Therefore the only rational equality with \(d/c>0\) in this menu is the length-two case \(a=1,b=3,c=d\). But there the actual product is \((r+2)(r+3)=q_+(r)+1\) and \(q_+(r)\) has exact valuation one at \(p\); thus (*) is impossible.
+
+In every other case the integer norm
+\[
+ R_{a,b,c,d}=\operatorname{Norm}_{\mathbb Q(\sqrt5)/\mathbb Q}
+       \left(c\prod_{i=a+1}^{b}(\alpha+i)-d\right)
+\]
+is nonzero, with \(\log|R_{a,b,c,d}|\ll H\log(H+2)\), and (*) implies \(p\mid R_{a,b,c,d}\). Summing the possible prime divisors in the dyadic band over \(O(H^2)\) offset pairs and the fixed menu bounds the total pair contacts by \(O(H^3\log(H+2)/\log P)\) (each prime has at most two roots). Each root neighborhood therefore contributes at most one hit plus its number of pairs. The total number of prime-root-hit incidences is at most
+\[
+ 2(\pi(2P)-\pi(P))+O\!\left(H^3\frac{\log(H+2)}{\log P}\right)=o(P).
+\]
+There are only a bounded number of dyadic prime bands intersecting \(X<p\le CX\), so the claimed density-one corridor exclusion follows. This uses the quadratic-root transfer algebra at variable roots and differs from a statement solely about the exact degenerate lag-four pairs. The proof has been independently checked within the AI research process.
