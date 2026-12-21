@@ -144,3 +144,9 @@ Fix \(0<a<b<1<\lambda\), \(0<\alpha<1\), \(X\to\infty\), and \(H=\lfloor X^\alph
        \frac{H^{2/3}}{X\log X}.                                    \tag{10}
 \]
 Indeed, each selected residue contributes conditional mass \((p-1)/(p^3-p)=1/[p(p+1)]\) for the exact lift, and the conditions are independent over this finite prime set by the same CRT argument as in §3. Apply the prime number theorem to the sum of \(1/[p(p+1)]\). This is still a varying-shift finite-range result and gives no estimate of the unrestricted owners of a fixed translate.
+
+The same finite-CRT consequence holds at every fixed exact depth \(e\ge2\). A chosen unit class modulo \(p^e\) gives \(p-1\) exact lifts modulo \(p^{e+1}\) out of \(p^{e+1}-p^{e-1}\) squarefree-admissible classes. The resulting lower bound for the relative density is
+\[
+ \left(D_\alpha^{e/(e+1)}\,\frac{1-\lambda^{1-e}}{e-1}-o(1)\right)
+ \frac{H^{e/(e+1)}}{X^{e-1}\log X}.
+\]
