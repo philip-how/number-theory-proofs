@@ -541,7 +541,7 @@ The right hand side is an integer and nonzero: if it were zero then \(N\mid cP\)
 \]
 The choice of \(K\) above again gives log height at least \((1-o(1))n\log K\), and all radical terms except \(\log Q\) are \(O_{e,c}(n)=o(n\log K)\). Applying abc with an arbitrarily small fixed exponent proves (30).
 
-Thus neither internal multivariate cancellation with \(S\ne0\) nor its exact-zero loophole yields a small normalized marker on subexponential combined center heights, even allowing arbitrary overpacking. This extends the limitation of the specified certificate family; it does not exclude arbitrary owners of \(N+c\).
+Thus nonzero multivariate truncations force large normalized quotients at subexponential combined center heights, even allowing arbitrary overpacking; exact-zero truncations can have small quotients but satisfy the divisibility automatically and cannot provide a strict size contradiction. This extends the limitation of the specified certificate family; it does not exclude arbitrary owners of \(N+c\).
 
 ## 8. Sharp asymptotics for every fixed carry depth
 
