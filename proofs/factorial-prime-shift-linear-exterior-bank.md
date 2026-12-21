@@ -53,3 +53,27 @@ For Z<p≤P set P=H/(d Q^(2γ)). Conditional AP counting gives O(N(H/(dZ)+P)), s
 An effective weaker suppression bound is enough for the same existence conclusions: the quadratic Dirichlet class number formula gives L(1,χ)≫f^−1/2 for primitive real nonprincipal χ (positive class number, and, in the real quadratic case, regulator bounded below). Tao Notes 2, Lemma 57 bounds L(1,χ)≪(1−β)log² f at an exceptional zero. Hence F≫m^−1/2/log m for our X, without Siegel's ineffective bound. Replace m^−o(1) by this weaker factor, and shrink γ if needed: the q^−1 error, the post-Z terms with Z=m² and Q^−2γ rounding, and the Pandey power-saving tail remain negligible. This observation concerns effectivity of the exceptional-multiplicity transfer; any ineffectivity in the invoked short-interval input is separate.
 
 The bank interval can also be [L,2L] with L=N²(log N)². Its supply ≫N² log N still dominates the O(N²) excluded primes per target, and log L=(2+o(1))log N reduces the modulus cost relative to the N³ interval. Replace M=R(2L)^S accordingly; all estimates remain unchanged.
+
+
+## An explicit fifth-root exponent from a square majorant
+
+The same linear-bank results, for chosen or prespecified primes, hold for every fixed
+\[
+1/5-2/90935<\theta<1/5,
+\]
+after reducing the permissible fixed bank size in terms of the gap above the lower endpoint. They can be deduced directly from [Pandey's explicit squarefree count theorem](https://arxiv.org/abs/2608.06682), rather than its underlying estimate on individual large square divisors.
+
+Choose fixed \(\theta_0,\theta_1\) strictly between \(1/5-2/90935\) and \(\theta\), with \(\theta_0<\theta_1\) and \(\theta_0\) in the range of Pandey's Theorem 1.1. Uniformly for intervals \(I\) of length \(L\) with \(Q^{\theta_1}\le L\le Q\) and starting point \(0\le x\le 2Q\), the count of squarefree positive integers in \(I\) equals \((6/\pi^2)L+O(LQ^{-\tau_0})\) for a fixed \(\tau_0>0\). For \(x<L\) the elementary global squarefree-count error \(O(\sqrt L)\) suffices. Otherwise tile using complete local intervals starting at integers \(u\) of length \(\lfloor u^{\theta_0}\rfloor+1\), plus one terminal interval of length \(O(Q^{\theta_0})\). The complete block errors sum to \(O(L L^{-\sigma}+L L^{-\theta_0})\) for the positive \(\sigma\) in the explicit theorem; the final interval is negligible by \(\theta_0<\theta_1\).
+
+For any \(D\ge1\), the indicator of passing the square test at every prime \(p\le D\) is bounded above by
+\[
+\left(\sum_{\substack{b\le D\\b^2\mid n}}\mu(b)\right)^2.
+\]
+Indeed if all these tests pass the internal sum is exactly one, and otherwise the square is still nonnegative. Summing over \(I\) gives an upper bound
+\[
+L\sum_{b,e\le D}\frac{\mu(b)\mu(e)}{[b,e]^2}+O(D^2)
+  =\frac{6}{\pi^2}L+O(LD^{-1/2}+D^2),
+\]
+where \([b,e]\) denotes the least common multiple. The unrestricted double series has Euler factors \(1-p^{-2}\). Its absolute omitted mass is \(O(D^{-1/2})\) by weighting \(b\) or \(e\) by the square root: for either weight the absolute series has convergent local product factors \(1+p^{-2}+2p^{-3/2}\). With \(D=\lfloor L^{1/3}\rfloor\), subtract the actual squarefree count. The number passing all tests through \(D\) but not squarefree is \(O(LQ^{-\tau})\) for a fixed \(\tau>0\).
+
+Apply this to a row after dividing \(c+j!\) by the product \(M_j\) of the full prescribed powers at that row (or \(M_j=1\) if none). Exact prescribed depths make the quotient coprime to the primes assigned to that row. All other tests through \(D\) were enforced, or guaranteed by bank compatibility. The quotient lies in an interval of length \(L=H/M_j+O(1)\). Choose the fixed exponent \(\gamma\) bounding \(d\le Q^\gamma\) so small that \(L\ge Q^{\theta_1}\) and the previously used intermediate cutoff \(P\ge Q^{\theta-3\gamma}\) exceeds \(H^{1/3}\). The latter ensures that the tests through \(D\) have been made; the former gives the same \(\tau\) uniformly irrespective of the bank. The map \(c\mapsto(c+j!)/M_j\) is injective. Therefore the number of residual bad shifts over all rows is \(O(N H Q^{-\tau})\), negligible even against the possible \(m^{-1/2}/\log m\) exceptional-character suppression after further shrinking \(\gamma\). All earlier medium-prime estimates are unchanged. The argument also supplies the explicit exponent for the ordinary-integer bank without any prime progression step.
