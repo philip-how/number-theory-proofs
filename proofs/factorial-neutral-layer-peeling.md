@@ -17,9 +17,9 @@ Each block contains exactly one target prime \(d>n^\gamma\), to exponent one; al
 
 If one of these primes \(p\) is an actual square divisor witness, \(p^2\mid N+c\), there consequently exist at least
 \[
- 2^{(1/2+o(1))n/\log n}
+ \tau(n!)\exp(-o(n/\log n))
 \]
-distinct positive divisors \(R'\) of \(N\) with \(\log R'\le(\gamma+o(1))n\log n\) and \(v_p(R'+c)=1\). This is a descent to a family of actual divisors, not an exclusion of the square witness itself.
+distinct positive divisors \(R'\) of \(N\), where \(\tau\) is the divisor-counting function, with \(\log R'\le(\gamma+o(1))n\log n\) and \(v_p(R'+c)=1\). This is a descent to a family of actual divisors, not an exclusion of the square witness itself.
 
 ## 1. Distribution input
 
@@ -97,7 +97,19 @@ For any nonempty subset \(I\) of the retained blocks write \(R_I=N/\prod_{i\in I
 \]
 Since \(0<cS_I\le c P^{2/3+\theta}<p/2\), the valuation is exactly one and its first nonzero quotient digit is confined to that sublinear interval. In particular successively removing the blocks produces a chain of \(\Theta(n)\) actual divisors with distinct increasing first quotient digits \(cS_I\).
 
-A larger family is obtained by always removing the retained blocks whose target lies in \((n^\gamma,n/2]\), and independently choosing any subset of the retained blocks whose target lies in \((n/2,n]\). The fixed part is nonempty for large \(n\). The latter targets are distinct primes occurring once in \(N\); no other block uses one of them. Thus all these divisors are distinct. There are \((1/2+o(1))n/\log n\) such retained labels, because the total loss was \(o(n/\log n)\). Omitting all those top blocks from the removal alters the logarithmic residual height by only \(O_B(n)\), because each block is at most \(P^2/n\). Every divisor in the family therefore satisfies the claimed height bound, and the count and exact valuation follow.
+We can in fact retain essentially the logarithmic entropy of the full divisor lattice. Put \(z=n/(\log n)^3\), which exceeds \(n^\gamma\) eventually. Always remove every retained block with target \(d\le z\). For each prime target \(d>z\), let \(w'_d\) be its number of retained occurrences, and choose an arbitrary count \(0\le j_d\le w'_d\) to remove, using a fixed ordering of that prime's blocks. The fixed part is nonempty for large \(n\). All these divisors are distinct because the choices are recorded by the resulting exponent of each prime \(d>z\), with no other block containing that target. The number is
+\[
+ Q=\prod_{z<d\le n\atop d\ {\rm prime}}(w'_d+1).
+\]
+The number of occurrences with \(d>z\) is at most \(n\sum_{z<d\le n}1/d=O(n\log\log n/\log n)\), by the PNT upper bound on each of \(O(\log\log n)\) dyadic intervals. Hence omitting any of these blocks from the full removal adds only \(O_B(n\log\log n)=o(n\log n)\) to the residual logarithmic height, since each block is at most \(P^2/n\).
+
+Also
+\[
+ \log\tau(N)=\sum_{q\le n\atop q\ {\rm prime}}\log(v_q(N)+1).
+\]
+Primes \(q\le z\) contribute \(O(\pi(z)\log n)=O(n/(\log n)^3)=o(n/\log n)\) by \(v_q(N)\le n\). Above \(z\), replacing \(v_d(N)\) by \(w'_d\) lowers the sum by at most \(\log 2\) per discarded occurrence, hence \(o(n/\log n)\). It follows that \(\log Q=\log\tau(N)-o(n/\log n)\). Since the primes in \((n/2,n]\) alone contribute \(\gg n/\log n\) to \(\log\tau(N)\), this is also \((1-o(1))\log\tau(N)\). Every divisor in this family has the stated logarithmic height and exact valuation, with its first quotient digit at most \(cP^{2/3+\theta}\).
+
+This large family should not be mistaken for a positive fraction of all divisors: the factor \(\exp(-o(n/\log n))\) may tend to zero very rapidly. Nor does it imply that an actual witness is among the density-one good set of primes.
 
 ## Scope
 
