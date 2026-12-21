@@ -126,3 +126,33 @@ then at least \(\bigl(\frac45(4-\tau)+o(1)\bigr)N\ell_0/L_0\) rows have no owner
  \frac45\left(1+(\tau-4)\frac{\ell_0}{L_0}\right)+O(1/L_0).
 \]
 The exact log-resultant majorant summed over the gaps is \(N/5+O(N/L_0)\) here. Subtracting the two upper bounds gives the stated endpoint gain.
+
+
+## Many thin tracks and sparse arithmetic progressions
+
+There is a useful stronger multitrack form when tracks are very thin. Let \(m\ge1\) be the number of tracks, \(W=\sum_iW_i\), and assign each selected owner to one of its matching tracks. In each packet use the diameter of that track's assigned primes plus 8 as the prime interval length. Taking the sum over tracks and packets and then applying Jensen on lengths at least 8 gives
+\[
+ k\le 4mB f\left(8+\frac{2\sum_iw_i}{m}+\frac{W}{mB}\right)+\mathcal T_H.
+ \tag{7}
+\]
+The actual triples used for excess hits are disjoint across these categories because each selected row belongs to just one track. If \(H=o(N^{1/4})\), \(H\to\infty\), \(m=o(H)\), \(\sum_iw_i=o(H\log(H/m))\), and \(W=o(N\log(H/m))\), this is \(o(N)\). Indeed \(s=f^{-1}(O(H/m))\) is of order \((H/m)\log(H/m)\), and \(f(8+o((H/m)\log(H/m)))=o(H/m)\). This sometimes permits many more near-static tracks than the coarse bound obtained by padding every prime interval by \(H\).
+
+The same method applies when the sampled rows are one arithmetic progression of step \(q\) in \([N,2N]\), with \(q\le N^{1/3-\epsilon}\). Write \(M\asymp N/q\) for its number of rows, and measure packet lengths and variation along the sampled-row order. A packet of \(H\) sampled rows has physical gaps \(qa,qb\) in its triples. The total triple budget is therefore
+\[
+ \mathcal T_{H,q}\ \le\
+ \frac{q^2\binom{H+2}{4}\log(qH+2)}{r\log N}.           \tag{8}
+\]
+In particular choose \(H=\lfloor(M/(q^2\log N))^{1/4}\rfloor\). Then \(\mathcal T_{H,q}=O(M/\log N)\), and for any \(k\ge\rho M\) sampled rows with owners their variation is at least
+\[
+ \frac{k}{16}\left(\log(M/q^2)+3\log\log N\right)-O_{\rho,\epsilon}(M).
+\]
+This follows from the same Jensen inversion, since
+\(\log H+\log\log H=\tfrac14\log(M/q^2)+\tfrac34\log\log N+O_\epsilon(1)\). For corridors along the sampled sequence, let \(G=(rM/q^2)^{1/4}\) with \(r\) fixed. As before, \(W_g=o(M\log N)\), \(w=o(G\log N)\) imply \(o(M)\) hit rows, by taking \(H=\lfloor\gamma G\rfloor\) and letting fixed \(\gamma\downarrow0\) after taking the limsup. In detail, if \(q=N^{a+o(1)}\) with \(a<1/3\), \(W_g\le(\nu+o(1))M\log N\), \(w\le(\kappa+o(1))G\log N\), then
+\[
+ \limsup k/M\le \min\left\{1,\
+ \frac{16\nu}{1-3a}+\frac{32\kappa}{\gamma(1-3a)}
+                 +\frac{\gamma^4(1+a)}{96}\right\}.
+\]
+Here the last term is (8), with \(\log(qH)/\log N\to(1+a)/4\), while the prime interval term has \(\log H/\log N\to(1-3a)/4\). The total variation of a center in this assertion is across successive sampled rows, not across individual gaps counted repeatedly.
+
+At very high owner heights one can dispense with triples. If only owners \(p\ge P\) are counted and \(H\le r\log P/\log(2N)\), two sampled or unsampled rows at physical gap less than \(H\) cannot use the same owner: the positive transfer product minus one is smaller than \((2N)^H\le P^r\). For ordinary consecutive packets of length \(H\), all the preceding count arguments may then use coefficient 2 instead of 4 and \(\mathcal T_H=0\). For example any such high-owner assignment has \(V\ge (k/2)(\log H+\log\log H)-O_\rho(L)\) when \(H\to\infty\), \(H\le L\), and \(k\ge\rho L\). This is a conditional-on-height improvement, not an upper bound on the possible owner height.
