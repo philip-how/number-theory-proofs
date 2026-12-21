@@ -4,7 +4,7 @@ Let \(N_{\rm aff}(m)\) denote the minimum number of distinct affine factorials w
 
 **Theorem.** \(N_{\rm aff}(2)=4\), \(N_{\rm aff}(3)=15\), and \(N_{\rm aff}(m)\ge2m(m-1)\) for every \(m\ge3\). More strongly, as \(m\to\infty\),
 \[
- N_{\rm aff}(m)\ge(\log 2-o(1))\frac{m^3}{(\log m)^2}.
+ N_{\rm aff}(m)\ge(\log 2-o(1))\frac{m^3}{\log m\,\log\log m}.
 \] In particular the fifteen-factor cubic identity is optimal within the affine class. The theorem does not assert optimality among arbitrary non-affine parametrizations, and is separate from fixed-shift Erdős #1102. Independent AI mathematical audits passed; no human peer review or priority claim.
 
 ## 1. General reduction and lower bound
@@ -21,7 +21,7 @@ For \(m=2\), the first-coordinate argument alone gives at least two groups of at
 \]
 has square part from repeated base factorials and remaining factors \(4t\cdot t=4t^2\). Replace \(t\) by \(t+1\) for nonnegative offsets. Thus \(N_{\rm aff}(2)=4\).
 
-## Early-root counting: an almost cubic lower bound
+## Early-root counting: a first almost-cubic lower bound
 
 We improve the quadratic lower estimate in §1 using the fact that each slope is unique among its groups. List the *active* root coordinates (coordinates with at least one nonzero group contribution) in increasing order as \(x_1<x_2<\cdots\). Every group starts with at least \(m-1\) consecutive active grid points: the residue is minus the number of selected offsets already passed, and that number starts at 1 and increases by at most 1 per grid step. In particular there are at least \(m-1\) active coordinates.
 
@@ -58,6 +58,47 @@ events. By (7), \(B_j<m\) for all these events once \(m\) is large (the bounded 
  \frac{m^2}{(\log m)^2}.
 \]
 Here \(\sum_{j\le J}j(\log j)^2\sim J^2(\log J)^2/2\). Let \(\zeta\downarrow0\); each group contains at least \(m\) distinct factorials, giving \(N_{\rm aff}(m)\ge(\log2-o(1))m^3/(\log m)^2\). This argument uses only the root reduction, positivity of steps, elementary lattice-edge counting and the PNT.
+
+### Sharpening the distance-set estimate by multiplicative compression
+
+The last logarithm can be improved. For any finite set \(D\) of \(n_0\) positive rationals, with \(L_s=\max\{k:s,2s,\ldots,ks\in D\}\), we claim
+\[
+ \sum_{s\in D}(L_s+1)\le
+ \left(\frac1{\log4}+o(1)\right)n_0\log n_0\log\log n_0.
+ \tag{8}
+\]
+We prove this by compression on the lattice of prime exponents, followed by a weighted edge count. The dimensions include every prime at most the maximum of \(n_0\) and the primes occurring in the rational set; this is finite. Every \(L_s\le n_0\), and it suffices to increase all the intersection counts
+\[
+ A_b(D)=\{s:s,2s,\ldots,bs\in D\},\quad 1\le b\le n_0
+\]
+simultaneously without increasing \(|D|\), since \(\sum_s L_s=\sum_b |A_b(D)|\).
+
+**Coordinate compression.** For a fixed prime coordinate \(p\), replace each nonempty fiber (other exponents fixed) of size \(f\) by \(\{0,\ldots,f-1\}\). In counting \(A_b\) at fixed outside coordinates, group the multipliers \(m\le b\) by their \(p\)-free part. For each outside part, possible added \(p\)-exponents form the interval \([0,R]\) for some \(R\ge0\). A starting coordinate must translate this interval into the corresponding target fiber. Its number of choices is at most \(\max(f-R,0)\): for each maximal consecutive run of length \(a\), the number is \(\max(a-R,0)\), and the sum over runs is at most \(\max(f-R,0)\). The compressed target attains the bound with an initial interval of permissible starts. The intersection of such initial intervals realizes the minimum of the separate upper bounds, so no intersection count decreases. Compressions in successive coordinates preserve previous downward closures by inclusion of fibers; the resulting set is a divisor-closed set of nonnegative exponent vectors.
+
+**Borel compression.** For two prime coordinates \(i<j\) ordered by increasing actual primes \(p_i<p_j\), hold all other coordinates and the total degree \(S\) in the two coordinates fixed. The fiber \(F\subset\{0,\ldots,S\}\) records the exponent of \(p_i\). Replace it by the upper interval \([S-|F|+1,S]\). For fixed other exponents of a multiplier and fixed total added degree \(\ell\) in the two coordinates, the permissible added \(p_i\)-exponents form a suffix \([b_{\min},\ell]\), because \(p_i^b p_j^{\ell-b}\) decreases as \(b\) increases. The same run argument bounds the number of possible starts \(x\in[0,S]\) by \(\min(S+1,\max(|F'|-(\ell-b_{\min}),0))\) for target fiber \(F'\). With the upper compression at degree \(S+\ell\), these starts form an upper interval ending at \(S\) of exactly that length. Hence their intersection attains the minimum of separate bounds. This compression too never decreases any \(|A_b|\).
+
+It preserves downward closure. In the original downset the lower shadow of a degree-\(S\) fiber \(F\) has size at least \(\min(|F|,S)\): if \(F\ne[0,S]\), choose a missing index \(x\), and inject the occupied indices below \(x\) unchanged and those above \(x\) decreased by one into the lower-degree fiber, by removing respectively an available \(p_j\) or \(p_i\); if \(F=[0,S]\) the lower fiber contains \([0,S-1]\). This size bound implies the corresponding compressed lower-degree fiber contains the entire lower shadow of the compressed upper-degree fiber. Downward closure in other coordinates follows from the original fiber inclusion and compressed length monotonicity.
+
+Any nontrivial pair compression strictly decreases the nonnegative integer potential \(\sum_{v\in D}\sum_i i\,v_i\): the total pair degree stays fixed and the sum of exponents in the smaller index strictly increases. Thus repeating all nonstable pair compressions terminates. The final divisor-closed set is strongly stable: replacing one copy of a variable \(p_j\) by any \(p_i\) for \(i<j\) preserves membership.
+
+**Weighted edge count.** In this compressed set the upward unit-neighbor coordinates at a point \(v\) form an initial interval of indices \(1,\ldots,d_v\). In particular \(\pi(L_v)\le d_v\). By the PNT and Stirling's formula, for any fixed \(\eta>0\) and sufficiently large \(L_v\),
+\[
+ L_v+1\le(1+\eta)\sum_{i\le d_v}\log(i+1).
+\]
+Bounded \(L_v\)'s contribute only \(O_\eta(n_0)\). Charge each directed edge \(v\to v+e_i\) of weight \(\log(i+1)\) to its endpoint \(w\). If \(w\) has \(r_0\) distinct occupied coordinates \(i_1<\cdots<i_{r_0}\), its incoming weight is \(\sum_{j\le r_0}\log(i_j+1)\). Downward closure lets us keep one copy of each occupied variable. Strong stability allows each copy to be replaced independently by any index up to its original index. At least \(\prod_j i_j/r_0!\) distinct resulting monomials occur, since a target multiset has at most \(r_0!\) labeled listings. Therefore
+\[
+ \sum_{j\le r_0}\log(i_j+1)
+ \le \log n_0+\log(r_0!)+r_0\log2 .
+\]
+Moreover \(i_j\ge j\), so the set contains all monomials indexed by nondecreasing sequences \(1\le k_1\le\cdots\le k_{r_0}\) with \(k_j\le j\). The standard ballot count of these sequences is the Catalan number \(\frac{1}{r_0+1}\binom{2r_0}{r_0}\), whose logarithm is \(r_0\log4-O(\log(r_0+2))\). Consequently
+\[
+ r_0\le\frac{\log n_0}{\log4}+O(\log\log(n_0+3)),
+\]
+and the incoming weight is at most \((1/\log4+o(1))\log n_0\log\log n_0\), uniformly over endpoints. Summing and letting \(\eta\to0\) proves (8) for the compressed set and therefore for the original set by the intersection-count inequalities.
+
+Apply (8) to the distance sets in (6) with \(n_0=j-1\). Taking the first \(J=\lfloor(\log4-\zeta)m/(\log m\log\log m)\rfloor\) events, for fixed \(0<\zeta<\log4\), ensures \(B_j<m\) at each. As before the number of groups is at least \(mJ-\sum B_j\), now with
+\(\sum_{j\le J}j\log j\log\log j\sim J^2\log J\log\log J/2\).
+Letting \(\zeta\downarrow0\) gives \(g\ge(\log2-o(1))m^2/(\log m\log\log m)\); multiply by \(m\) to obtain the strengthened bound claimed in the theorem. This compression argument is purely on finite sets of positive rationals and does not assume the root gaps follow any distribution.
 
 ## 2. Excluding twelve factors for cubes
 
