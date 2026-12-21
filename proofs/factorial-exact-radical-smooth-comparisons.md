@@ -203,3 +203,32 @@ For the proof apply Rankin's inequality with \(\sigma=(\log n)^{-2}\): the count
 Since \(\sigma\log q=O(1/\log n)\), each Euler-factor logarithm is \(O(\log\log n)\), and the prime number theorem bounds their number by \(O_\delta(n/\log n)\). This proves the stated entropy estimate. An exact recurrence on the block is determined by its single starting integer, and hence determines one mask of whether each designated prime square occurs. All the starts from (11) satisfy the above height and smoothness restriction for sufficiently large fixed \(K\). Consequently only \(\exp(o(n))\) masks can arise from any such bounded smooth integer start and the exact consecutive-product recurrence, in contrast to \(2^{H-\lceil n^\beta\rceil+1}=\exp((\delta\log2+o(1))n)\) masks with independent coefficient changes. This counting distinction does not determine whether the specific all-marked mask occurs, let alone the behavior at the actual factorial start.
 
 The limitation is therefore specifically on using only common smooth support, individual coefficient size, or even exponentially accurate coefficient-wise valuation summaries in a growing-family truncated radical inequality. The true nested consecutive-product structure is essential and has not been controlled by this construction.
+
+
+### Joint congruence budget and the number of recurrence pieces
+
+The common-bin argument also identifies the order of the joint congruence budget when a thicker smooth prime band is permitted. Fix \(\theta>2\), choose \(0<\alpha<1/(\theta+1)\), and write \(S=n^\alpha\), \(y=S^\theta\), \(r=\lceil S\rceil\). Fix a sufficiently small \(\kappa>0\), for instance any \(\kappa<\min\{(\theta/2-1)/10,1/100\}\). Section 1 remains valid with these \(y,r\), and
+\[
+ \log Q\le\kappa S\log S,\qquad
+ \delta_{\rm bin}=e^{-\kappa S\log S}.
+ \tag{12}
+\]
+Indeed use the Fourier cutoff \(T=e^{4\kappa S\log S}\) in (2). The normalized nonprincipal prime-sum bound there is \(O(S^{1-\theta/2}\log S)\), and the \(r\)-th power is
+\(\exp(-(\theta/2-1+o(1))S\log S)\).
+The principal-bin lower bound after division by \(\varphi(Q)\) loses at most \(\exp((2\kappa+o(1))S\log S)\), and the Fourier tail loses \((\delta_{\rm bin}T)^{-J}\). Both errors are negligible by the choice of \(\kappa\). The logarithm of the lower weight per class divided by the maximum product multiplicity is at least \((\theta-1-2\kappa+o(1))S\log S\), so every class contains multiple distinct products in the same bin. The ratio conclusion (1) follows exactly as before, with relative logarithmic error \(2\delta_{\rm bin}\).
+
+Choose \(\alpha(\theta+1)<\beta<1\) and retain \(h\ge n^\beta\) in the proportional block from Section 4. Band valuations of \(A_h\) again exceed \(r\) because \(h/(2y)\gg S\). Partition the indices into consecutive pieces of size at most
+\[
+ H_0=\left\lfloor\frac{\kappa S\log S}{4A\log n}\right\rfloor
+       \asymp_{\alpha,\kappa,A} S.
+\]
+Use a **single** ratio on each piece: the product of the designated moduli \(p_h^3\) on a piece has logarithm at most \(\kappa S\log S\) for large \(n\), so the CRT can encode every mask on that piece. The strengthened bin lemma then realizes these simultaneous congruences. Thus arbitrary full masks can be realized with \(O(n/S)\) pieces of exact consecutive-product recurrence, with the base \(x=n!\) still exact, and the coefficient closeness in (11) improved to \(2e^{-\kappa S\log S}\) in logarithmic distance. All exact radical, multiplicity and off-band valuation assertions persist.
+
+This budget has the optimal **order for universal residue prescriptions** using such ratios. If \(M\) is the number of band primes, then the number of candidate ratios is at most
+\[
+ R=\binom{M+r-1}{r}^{\,2}
+    \le \exp((2(\theta-1)+o(1))S\log S),
+\]
+by the prime number theorem and the elementary binomial bound. Universal prescription of all units for a CRT modulus of \(J\) distinct polynomial-size prime cubes requires at least \(\varphi(Q)\) distinct ratio classes, so \(J=O(S\log S/\log n)=O(S)\). This is a cardinality obstruction, not a statement about one particular prescribed class.
+
+For binary masks alone the counting obstruction is slightly weaker. If a mask on a block of \(L=\delta n-o(n)\) indices is constructed using at most \(K\) ratio pieces, the number of possible masks is bounded by \(\sum_{j\le K}\binom{L-1}{j-1}R^j\). Consequently any \(K=o(n/(S\log S))\) can realize only \(\exp(o(n))\) masks, and even \(K\le c_0 n/(S\log S)\) for a sufficiently small fixed \(c_0>0\) reaches only an exponentially small fraction of all \(2^L\) masks. Almost every mask therefore requires \(\Omega(n/(S\log S))\) pieces **in this specified ratio family**, while the above construction always succeeds with \(O(n/S)\). Neither bound decides the specific all-marked mask with one common exact factorial recurrence, or any square divisor of the true shifted factorials.
