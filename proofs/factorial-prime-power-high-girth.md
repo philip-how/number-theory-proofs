@@ -103,3 +103,44 @@ This is the same density scale as (4), now uniformly in a polynomial search inte
 To prove (5), count class incidences before exact-lift and squarefree tests. Their number is \(M+O(L)\), \(M=X\sum_p L_p/p^2\asymp XL/N^2\). The undesired single lifts modulo \(p^3\) cost \(O(M/N+L)\). For distinct primes the pair intersection correction is at most \(O(ML/N^2+L^2)\) by CRT; at one prime the classes are disjoint. To ensure the shift itself is squarefree, remove the incidences with \(q^2\mid c\) at prime \(q\le Z\). At \(q=p\) the class is a unit; for other \(q\), CRT gives total cost at most \(M\sum_q q^{-2}+O(L\pi(Z))\). The sum is less than \(3/4\) even when expanded to all integers \(q\ge2\). After forming the union, the remaining nonsquarefree shifts with some \(q>Z\) cost \(O(X/(Z\log(2Z)))\). The second condition of (5), with a large constant \(C'\), makes this less than \(M/16\), and the first condition, with large \(C\), makes all rounding costs less than \(M/16\). Also \(L/N^2=o(1)\) throughout the specified range. A positive constant fraction of \(M\) remains, as claimed. Formula (5) interpolates the lower-size/lower-density tradeoff in the earlier note and (6). No fixed \(c\) conclusion is inferred.
 
 The prime-power value-set result is logically separate from upper or lower bounds on the repetitions of factorial residues modulo \(p\) (see the [density-one result](factorial-residues-density-one.md)). It improves the lower count of available square-obstruction classes in a finite modulus but does not give a cross-prime estimate for one fixed target.
+
+## 4. Dickman constants, simultaneously in the interval length
+
+The count of private edges has a sharper coefficient. Fix \(0<a<b<1\) and \(\eta>0\). Take primes \(p\to\infty\), integer starts \(ap\le N\le bp\), and positive integer lengths \(H\le p^{1-\eta}\), so that all rows of the interval lie below \(p\) eventually. Let \(h_{\min}(p)\to\infty\). Put
+\[
+ D(p,H)=1-\rho\!\left(\frac{\log p}{\log H}\right),\qquad
+ U_e(N,H;p)=\#\{n!\bmod p^e:N\le n\le N+H\}
+\]
+where \(\rho\) is the Dickman–de Bruijn function. For all but \(o(p)\) starts \(N\), the number of transition labels with a private prime greater than \(H\) equals
+\[
+ [D(p,H)+o(1)]H,
+ \qquad h_{\min}(p)\le H\le p^{1-\eta},                              \tag{7}
+\]
+**simultaneously in \(H\)**. Here the counted labels are precisely those not \(H\)-smooth, in the sense that their greatest prime factor exceeds \(H\); the prime chosen can be any such factor. In particular, at \(H=p^{\alpha+o(1)}\) this gives \(D_\alpha=1-\rho(1/\alpha)\), which strictly exceeds \(1-\alpha\) for fixed \(0<\alpha<1\): for \(u>1\) the identity \(u\rho(u)=\int_{u-1}^{u}\rho(t)\,dt\) has right side strictly below one. The graph argument in §1 therefore gives
+\[
+ U_e(N,H;p)\ \ge\
+ \begin{cases}
+   [D(p,H)-o(1)]^{e/(e+1)}H^{e/(e+1)} & \text{for fixed } e,\\[2mm]
+   ([D(p,H)-o(1)]H/2)^{e/(e+1)} & \text{uniformly for integers } e\ge1.
+ \end{cases}                                                       \tag{8}
+\]
+Here \(D(p,H)\) is bounded away from zero by the stated upper bound on \(H\). For every fixed \(\varepsilon>0\), the same label asymptotic and both graph bounds hold on **every** such interval in the range \(p^{17/30+\varepsilon}\le H\le p^{1-\eta}\), by [Younis, Theorem 1.1](https://arxiv.org/html/2409.05761v1#Thmtheorem1).
+
+To see the uniform-in-length almost-all assertion, first fix \(t\in(0,1-\eta]\) and a micro-length \(h_0\to\infty\) with \(h_0=o(h_{\min})\). Apply [Matomäki–Radziwiłł, Theorem 1 and Corollary 6](https://annals.math.princeton.edu/wp-content/uploads/annals-v183-n3-p06-p.pdf) to the multiplicative indicator \(f_t(j)=1_{P^+(j)\le p^t}\) with interval length \(h_0\). The ordinary Dickman asymptotic on fixed dyadic intervals comparable to \(p\) gives long mean \(\rho(1/t)+o(1)\). The theorem's uniformity in the multiplicative function applies here despite the cutoff's dependence on \(p\). In particular
+\[
+ \sum_{N\asymp p}\left|
+      h_0^{-1}\sum_{N<j\le N+h_0}f_t(j)-\rho(1/t)
+                      \right|=o(p),                               \tag{9}
+\]
+where the sum can cover all starts in a fixed larger interval containing the required tilings.
+
+For a nonnegative finite sequence, the number of starts where any forward interval average exceeds \(\delta\) is at most its total sum divided by \(\delta\): greedily take the interval for the earliest still uncovered bad start, skip the starts inside it, and repeat. The chosen intervals are disjoint and cover all bad starts. Apply this separately on the \(h_0\) residue classes of starts to the absolute discrepancies in (9), padded by zeros. Outside \(o(p)\) starts, for any fixed tolerance, every average of consecutive microinterval discrepancies is bounded by that tolerance. Tiling an \(H\)-interval takes care of its full microintervals, with an additional error \(O(h_0/H)\). Thus for each fixed \(t\) the smooth density is \(\rho(1/t)+o(1)\) for almost all starts simultaneously in the allowed \(H\). A finite grid in \(t\), using continuity of \(\rho(1/t)\) on \((0,1-\eta]\) and its limit zero at \(t=0\), lets one sandwich the \(H\)-smooth indicator between the grid cutoffs on either side of \(t=\log H/\log p\). For each fixed tolerance the union of exceptional sets is \(o(p)\); letting the tolerance decrease sufficiently slowly gives (7). For the every-interval assertion apply Younis with \(x=N,h=y=H\); here \(u=\log N/\log H\) ranges over a compact subset of \((1,\infty)\), differs from \(\log p/\log H\) by \(o(1)\), and the Dickman asymptotic is uniform there.
+
+### A common physical interval for all the primes
+
+Fix \(0<a<b<1<\lambda\), \(0<\alpha<1\), \(X\to\infty\), and \(H=\lfloor X^\alpha\rfloor\). For all but \(o(X)\) starts \(aX\le N\le bX\), one common interval \(I=[N,N+H]\) already supplies \((D_\alpha+o(1))H\) private-factor labels. This is the same assertion with scale \(X\) in place of \(p\) and is independent of the modulus. For **each** prime \(X<p\le\lambda X\) these same edges give at least \((D_\alpha^{2/3}-o(1))H^{2/3}\) distinct unit factorial classes modulo \(p^2\) on \(I\), with the error uniform in \(p\). For each of these classes the interval contains a representative row. Hence the relative natural density among squarefree positive integer shifts of admitting at least one exact depth-two witness in this one physical interval, with \(X<p\le\lambda X\), is at least
+\[
+ \left(D_\alpha^{2/3}(1-\lambda^{-1})-o(1)\right)
+       \frac{H^{2/3}}{X\log X}.                                    \tag{10}
+\]
+Indeed, each selected residue contributes conditional mass \((p-1)/(p^3-p)=1/[p(p+1)]\) for the exact lift, and the conditions are independent over this finite prime set by the same CRT argument as in §3. Apply the prime number theorem to the sum of \(1/[p(p+1)]\). This is still a varying-shift finite-range result and gives no estimate of the unrestricted owners of a fixed translate.
