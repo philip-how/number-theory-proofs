@@ -71,3 +71,47 @@ Take a sufficiently large fixed constant \(J\) and \(L=\lceil J X^\beta\rceil\).
 The hypotheses give \(\log((U-\lambda)/(1-\lambda))<2\). Choose \(\beta<1/2\) close enough to \(1/2\), then \(K\) large enough and \(\tau\) strictly between this log ratio and the lower bound from the high-gap calculation. Choose \(J\) large enough as well. Both capacities are then bounded by a fixed constant strictly less than one. Assign any private candidate prime to every row with one; these primes are distinct and do not meet the remaining rows. On any subset of the remaining rows each row has weight \(1-o(1)\) and each prime contributes less than the fixed capacity. Hence there are at least as many primes as rows, and Hall's theorem gives the matching.
 
 In particular, for every fixed \(\epsilon>0\), among the indices \(1,\ldots,N\) at least \((1-e^{-2}-\epsilon)N\) can be matched to distinct primes of exact valuation one, with the higher cutoff on all but \(o(N)\) matched rows, by applying the theorem on a terminal interval. A separate additional prime square is still allowed in every matched row.
+
+
+## Quantitative terminal interval, with separate high-prime scales
+
+The checked rational bound of Alpöge–Anonymous–Claude improves the available rate of the factorial radical deficit, as derived in [this note](factorial-radical-deficit-checked-abc.md#sharper-effective-rate-from-the-checked-three-level-rational-bound). Together with a scale-dependent choice of gap-group size, this allows the interval ratio to approach the critical value \(e^2\) at a controlled rate.
+
+Let \(\ell=\log\log X\), \(T=X\log X\), and take either a fixed \(0<\lambda<1\), or \(\lambda=\ell^{-2}\) depending on \(X\). Fix \(D>48\log2/(1-\lambda)\) in the fixed-\(\lambda\) case, and \(D>48\log2\) in the varying case. Put
+\[
+ U_X=\lambda+(1-\lambda)\exp(2-D/\ell).
+\]
+For all sufficiently large \(X\), every label \((n,c)\), \(X\le n\le U_X X\), \(c\in C\), admits a simultaneous distinct valuation-one prime assignment with \(p>\lambda T\). All but \(o(X)\) labels can be assigned primes exceeding \(X^{3/2}\log X/\ell^2\).
+
+In particular, for every fixed \(\epsilon>0\), the number of matchable labels among indices through \(N\) is at least
+\[
+ |C|N\left(1-e^{-2}-
+        \frac{(48\log2+\epsilon)e^{-2}}{\log\log N}\right)
+\]
+for all sufficiently large \(N\), with the same type of high prime assignment on all but \(o(N)\) of the matched labels. This is still a result about distinct valuation-one primes, not wholly squarefree values.
+
+**Proof.** Use the same weights \(\log p/z_n\), \(z_n=x_n-\lambda T\), as above. The stronger rational abc bound gives the uniform deficit at most \((12\log2+o(1))x_n/\ell\), and hence valuation-one log mass at least \(x_n-(24\log2+o(1))x_n/\ell\). Removing primes below \(\lambda T\) costs \(\lambda T+o(T/\ell)\) by the prime number theorem, even for the varying \(\lambda\). The loss at the higher cutoff \(Y=X^{3/2}\log X/\ell^2\) on almost every label is \(o(T/\ell)\), by the weighted incidence estimate and Markov: its mean across the block is \(O(T\ell^{-4/3})\), and the threshold \(T\ell^{-7/6}\) gives \(O(X\ell^{-1/6})\) exceptional labels for a finite menu. All bounds in the fixed-block proof are uniform here by enlarging to one fixed interval \(1<U\le e^2+1\) as necessary. After these cutoffs the weight of each row is at least
+\[
+ 1-\frac{24\log2/(1-\lambda)+o(1)}{\ell}. \tag{1}
+\]
+
+Call primes with \(\log p<X^\beta\log X\) low, where \(\beta=1/2-1/\ell^2\). Delete low edges as above with \(L=\lceil 4X^\beta\rceil\). The deleted log mass at each row is
+\(O_C(L^2\log X)=o(T/\ell)\), so (1) is preserved. Low column capacity is at most \(1/2+o(1)\) from the same integral.
+
+For a high nonprivate prime put \(A=\log p/\log X\); as before
+\(X^\beta\le A\ll X/\sqrt{\log X}\). We now require every group of \(K\) consecutive gaps to have average log-factorial span at least \(\tau\log p\), with
+\(\tau=2-10/\ell^2\), but choose \(K\) differently at different prime heights.
+
+* For \(X^\beta\le A\le X^{3/4}\), use \(K=\lceil\ell^2\rceil\). It suffices to consider groups with total log span at most \(K\tau\log p\); their physical span is at most \(2KA\). The transfer-marker lower bound gives every gap length \(h_i\ge(1-O(1/\log X))A\), and all lengths are at most \(2KA\). Thus \(h_i=o(X)\) and \(\log(n/h_i)\ge(1/4-o(1))\log X\). If the binomial coefficient \(\binom{n+h_i}{h_i}\) had all prime divisors at most \(3Kh_i\), its log would be at most \(\pi(3Kh_i)\log(n+h_i)=O(K h_i)\), by the same Legendre bound as above and \(\log h_i\gg\log X\). This is \(o(h_i\log(n/h_i))\), a contradiction. A prime larger than \(3Kh_i>2KA\) is therefore private to that gap product.
+* For \(A>X^{3/4}\), use \(K=5\). In this range \(h_i\ll X/\sqrt{\log X}\), so \(\log(n/h_i)\ge(1/2-o(1))\ell\to\infty\), and the same private-prime argument works with the fixed constant \(3K\). Here \(\log h_i\ge(3/4-o(1))\log X\).
+
+Consequently the ordered gap recurrence from the earlier proof holds in the first range with coefficient \(\beta-O(1/\log X)=1/2-1/\ell^2-O(1/\log X)\); the error follows directly from \(\log h_i!\ge h_i(\log h_i-1)\) and \(G_i\le h_i\log((e^2+1)X)\). The additive errors are \(O_C(1/\log p)\), with geometric accumulation bounded uniformly because the coefficient stays below one. Its average lower bound is at least \(2-(6+o(1))/\ell^2>\tau\), using \(K=\lceil\ell^2\rceil\). In the top range the coefficient can be taken \(3/4-o(1)\); the average for five gaps tends to \((1+7/4+37/16+175/64+781/256)/5>2\). Thus the same \(\tau\) is available in both ranges.
+
+For each high prime split its occurrences into \(K\) residue classes, using its height-specific \(K\). The integral bound remains
+\[
+ \frac1{\tau}\log\frac{U_X-\lambda}{1-\lambda}+o(1/\ell)
+   =1-\frac{D}{2\ell}+o(1/\ell).
+\]
+To see the uniform endpoint error explicitly, the middle range has \(K\log p/T=O(\ell^2 X^{-1/4})\); the upper range has \(K\log p/T=O(1/\sqrt{\log X})\). Both are \(o(1/\ell)\). Also \(x_n/T=n/X+O(1/\log X)\) uniformly. In each class the width is \(K\tau\log p\), and the integral is multiplied by \(1/(K\tau)\), so summing classes does not inflate the error. The result is valid also when a prime has fewer than \(K+1\) occurrences, since each residue class then has at most one.
+
+The strict choice of \(D\) makes this capacity smaller than (1), by a positive multiple of \(1/\ell\), in both cases for \(\lambda\). Assign private candidate primes first, as before, and then apply the weighted Hall argument on every subset of remaining labels. For the terminal claim take \(\lambda=\ell^{-2}\) and \(X=\lceil N/[e^2\exp(-(D+\eta)/\log\log N)]\rceil\) with a fixed \(\eta>0\). Then \(U_X X\ge N\) eventually, and expanding \(N-X+1\) gives the stated count after choosing \(D+\eta<48\log2+\epsilon\).
