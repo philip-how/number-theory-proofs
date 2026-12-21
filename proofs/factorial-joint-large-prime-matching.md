@@ -69,3 +69,21 @@ Among active groups in the cell select the group of least logarithmic denominato
 At the corresponding \(q_i\), every later active group has a base smaller by a factor of at least \(N^\gamma\), and its coefficient is \(O_{\mathbf q}(N^K)\). Choosing the minimum \(q_i\) greater than \((K+C+3)/\gamma\), the sum of all later terms is smaller than the leading nonzero term. This contradicts the exact vanishing of that isolated order. Bounded-height injectivity follows with the added loss \(O_\epsilon(\gamma N)\) of rows. The same valuation-vector and Hall estimates apply; choose \(\gamma\to0\) after \(\epsilon\) is fixed, and let \(K\to\infty\). This proves the stated extensions.
 
 In particular \(n!+1\) and \(n!-1\) admit jointly distinct prime representatives \(p>N\) for all but \(o(N)\) of their \(2N\) labels. Combined with the [internal ray tests](factorial-internal-square-obstructions-fixed-multiplier-rays.md), this gives at least \((3/2-o(1))\log X/\log\log X\) distinct primes \(p\le X\) with at least three bad rows for the prime shift \(c=p\): use both \(h!-1\) and \(h!+1\) on even \(h\), and the \(h!-1\) label on odd \(h\), discarding \(p\le 2H+2\) with \(H=\lfloor\log X/\log\log X\rfloor\). The odd labels alone give at least \((1/2-o(1))\) of that scale with four bad rows. This concerns internal squares at a moving prime shift and cannot exclude or produce an unpaired exterior witness at a fixed shift.
+
+
+## Several fixed powers of factorials
+
+For fixed positive integers \(d\) and positive rational constants \(a\), the same proof matches distinct primes above \(N\) jointly for any finite set of labels \((n,d,a)\) from \((n!)^d-a\), leaving only \(o(N)\) labels unmatched. To see the new separation step, for different degrees \(d,e\) define \(\Phi(m)\) by \(eL(\Phi(m))=dL(m)\). Then, uniformly for \(\epsilon N\le m\le N\),
+\[
+\Phi'(m)=\frac d e-\frac{(d/e)\log(d/e)}{\log N}
+            +O_\epsilon((\log N)^{-2}).
+\]
+This follows from the mean value theorem and Stirling, first obtaining \(\Phi(m)=(d/e)m+O_\epsilon(N/\log N)\). On each residue class of \(m\bmod e\), \((d/e)m\) has fixed fractional part. The inverse-window argument above applied to \((d/e)m-\Phi(m)\), whose derivative has fixed sign and magnitude \(\asymp_{d,e}1/\log N\), deletes \(O_{\epsilon,d,e}(\gamma N+N/\log N)\) rows for which the two heights can differ by at most \(\gamma\log N\). Do this for the finitely many distinct scales. Use effective label \(dn\) in the common phase and exact truncation, now with \(((n!)^d)^k\mid(dkn)!\), and the original magnitude \(dL(n)\) to order terms within the isolated cell. At a single scale and row, the generalized Vandermonde on the constants \(a\) is unchanged. Hall's logarithmic bound also stays the same since every log numerator is \(O(N\log N)\) with fixed \(d\).
+
+A formulation allowing positive and negative binomials uses a finite incidence matrix. For each negative family \((d,a,-)\), take the corresponding basis vector \(E_{d,a}\); for each positive family \((d,a,+)\), take \(E_{2d,a^2}-E_{d,a}\). Retain as basis labels all pairs occurring in these vectors. The normalization by \((n!)^d\) and the identity
+\[
+\left(1+\frac{a}{(n!)^d}\right)
+\left(1-\frac{a}{(n!)^d}\right)
+=1-\frac{a^2}{(n!)^{2d}}
+\]
+show that a relation among the chosen signed families induces a relation in this negative basis. If the incidence columns are linearly independent over \(\mathbb Q\), a nonzero bounded relation remains nonzero, with exponent height changed by only a fixed factor. The same injectivity and matching proof then applies to the signed families. Without independence the theorem applies to any independent subcollection; it does not assert an upper bound on possible matchings. These are ordinary divisors of factorial-power translates.
