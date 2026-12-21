@@ -353,7 +353,7 @@ Thus both log sizes are \((1/2+o(1))n\). If needed multiply \(W_0\) by a power o
 
 ### Signed remainders: cancellation is necessary, and has its own height barrier
 
-The positive marker in (19) does not account for cancellation in the actual truncated binomial expansion. The following separate result does. Continue with the definitions of \(N,W,U,D,u,v,t,e,a,k,G_1,G_2\) in that section, write \(m=e-1\), \(b=vp\), \(M=uW\), and put
+The positive marker in (19) does not account for cancellation in the actual truncated binomial expansion. The following separate result does. The full signed binomial inequalities (20) and the arithmetic implication (21), including factorial specialization and arbitrary denominator cancellation, are [kernel-checked in Lean](../formal/FactorialMarker/FactorialSignedMarker.lean) with the [signed remainder lemmas](../formal/FactorialMarker/SignedRemainder.lean) and [build instructions](../formal/FactorialMarker/BUILDING.md). The analytic abc bounds and mixed-packet extension below are conventional proofs. Continue with the definitions of \(N,W,U,D,u,v,t,e,a,k,G_1,G_2\) in that section, write \(m=e-1\), \(b=vp\), \(M=uW\), and put
 \[
  S=\sum_{i=0}^m\binom ti b^i(-a)^{t-i},\qquad
  R=cDu^t+US,\qquad
