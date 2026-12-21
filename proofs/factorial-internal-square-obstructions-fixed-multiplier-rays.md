@@ -44,3 +44,9 @@ For odd \(p\), write \(W=((p-1)!+1)/p\bmod p\), \(A=(h!-1)/p\bmod p\), \(H_h=\su
  W,\qquad W-1,\qquad W-A-H_h,\qquad 2W+A-2H_h.
 \]
 For \(n=p+j\), expand \((p+j)!/p=(p-1)!j!(1+pH_j)\bmod p^2\) to get the first three. For \(j=p-1-h\), the terminal factors of \((p-1)!\) give \(j!=(-1)^h(p-1)!(1+pH_h)/h!\bmod p^2\) and \(H_j=H_h\bmod p\), giving the fourth. These are actual depth tests rather than ordinary residue tests. The first two cannot both vanish. If \(p>3\) and \(A\ne0\), the last two cannot both vanish either, by adding them and then substituting back. Also, if \(H_h\notin\{0,1\}\), at least two of the four are nonzero: if both of the last two vanish then \(W=H_h\). No assertion is made that these additional tests hold for a positive fraction of the matched primes.
+
+
+
+## A short-gap exact-depth test for one fixed shift
+
+For an odd prime \(p\mid c\) with \(c\) squarefree, if two internal bad rows differ by two then at least one has exact depth two. Indeed both rows \(n,n+2\) lie in \([p,2p-1]\). If both had \(p^3\mid n!+c,(n+2)!+c\), then since \(v_p(n!)=1\), subtraction would give \(y(y+1)\equiv1\bmod p^2\) with \(y=n+1\). Its size is strictly between \(p^2+1\) and \(4p^2+1\), leaving \(y(y+1)=2p^2+1\) or \(3p^2+1\). The first would give \((2y+1)^2=8p^2+5\), impossible modulo 8; the second would give \(12p^2+5\), impossible modulo 3. This is a restriction on pairs that actually exist, not an existence claim for a new internal or external witness.
