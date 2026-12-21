@@ -103,7 +103,7 @@ def screen(primes, cap=100_000, nmin=1):
 
 The minimum is already 209 at the prime cutoff 197, even when starting at row 2: running the exact reference code with `cap=209` and `nmin=2` leaves only 209 at that cutoff, and each of the 208 smaller shifts has a witness with both row and prime at most 197. The larger computation shows that 209 still survives the stronger row-1 screen through ten million. The 77-survivor count is for row 1, not row 2.
 
-Separately, all 52 values `n!+209` for `1 ≤ n ≤ 52` are squarefree with **no prime cutoff**, as certified by the [exact factorizations and primality certificates](../checks/factorial-c209-rows-52-certificate.json). Each row factors into distinct primes. A prime less than 10,000 is verified by trial division. For each larger prime, recursively verify the displayed factorization of `p−1` and, for each distinct factor `q`, check the supplied witness `a` satisfies `a^(p−1) = 1 mod p` and `gcd(a^((p−1)/q)−1,p)=1`. The order modulo any prime divisor of `p` must then be divisible by every prime power in `p−1`, forcing that divisor to be at least `p`. The factorizations and witnesses were verified separately using exact integer arithmetic. No claim is made at row 53 or beyond.
+Separately, all 52 values `n!+209` for `1 ≤ n ≤ 52` are squarefree with **no prime cutoff**, as certified by the [exact factorizations and primality certificates](../checks/factorial-c209-rows-52-certificate.json). Each row factors into distinct primes. A prime less than 10,000 is verified by trial division. For each larger prime, recursively verify the displayed factorization of `p−1` and, for each distinct factor `q`, check the supplied witness `a` satisfies `a^(p−1) = 1 mod p` and `gcd(a^((p−1)/q)−1,p)=1`. The order modulo any prime divisor of `p` must then be divisible by every prime power in `p−1`, forcing that divisor to be at least `p`. The factorizations and witnesses were verified separately using exact integer arithmetic. The next subsection extends the consecutive certificate to row 75.
 
 Run the [standard-library verifier](../checks/factorial-c209-verify.py) without Python's `-O` flag:
 
@@ -112,3 +112,13 @@ python3 checks/factorial-c209-verify.py checks/factorial-c209-rows-52-certificat
 ```
 
 At the common prime cutoff four million, the exact screen leaves 86 shifts starting at row 1 and 229 starting at row 2.
+
+## Exact extension through row 75
+
+The [static ECPP certificate bank](../checks/factorial-c209-rows-53-to-75-ecpp.gp) certifies complete factorizations for rows 53–75 with 100 distinct primes across those rows. It verifies every prime certificate, the distinctness of each row's factors, and exact equality of each product to the corresponding shifted factorial. It was run under PARI/GP 2.17.2 using:
+
+```sh
+gp -fq -s 128M < checks/factorial-c209-rows-53-to-75-ecpp.gp
+```
+
+The preceding Python and this GP verifier together certify every row **1 through 75**, without any prime cutoff. No consecutive-prefix claim is made at row 76 or beyond.
