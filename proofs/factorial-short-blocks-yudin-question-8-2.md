@@ -118,3 +118,43 @@ is a jump for that coordinate and not for any smaller absolute multiplier in its
 If instead all first-power frequencies converge boundedly, their retained positive limits are distinct. The higher-power frequencies tend to zero. The limiting test is then the deterministic function \(\sum_i c_i\lfloor v_{i,1} y\rfloor\bmod r\). At \(y=1/v_{\max}\) the coordinate with largest positive frequency has a jump and every smaller positive frequency has none; some adjacent open interval has nonzero test. This also gives a nonzero interval in \(y\ge1\): simultaneous recurrence on the finite torus of frequencies produces arbitrarily large positive integer translates \(\tau\) with all \(v_{i,1}\tau\) tending to zero modulo \(r\). Translate a compact subinterval away from the jumps; its residue remains nonzero for such a sufficiently accurate recurrence. This contradicts the test vanishing almost everywhere for \(y\ge1\).
 
 Both cases contradict the assumed failure of the theorem. This proves the uniform conclusion and all three corollaries.
+
+
+## 7. Stronger support-scale theorem: subexponential bound with exponent \(2/3\)
+
+We give an alternative argument for the first theorem at the support's own scale, using only the **one-phase cases of the published** Matomäki–Radziwiłł–Shao–Tao–Teräväinen Proposition 1.13, rather than any extension to a growing number of reciprocal phases. This argument and its rough-cofactor consequence were independently audited.
+
+Reduce the profile \(w(j)\) modulo \(r\). It is supported on a union of at most \(2K\) disjoint intervals of constant nonzero residue modulo \(r\); write \(H\) for the total number of labels in this support and \(M\) for the largest original endpoint. Intervals on which the profile is zero modulo \(r\) have no effect on prime valuations modulo \(r\), even at higher powers.
+
+**Support-scale theorem.** For fixed \(K,r,\epsilon>0\), if \(T\) is a rational \(r\)-th power, then for sufficiently large largest endpoint \(M\),
+\[
+ H<\exp((\log M)^{2/3+\epsilon}).
+ \tag{10}
+\]
+In particular, the short-block conclusions above hold with a subexponential bound \(\exp((\log M)^{2/3+o(1)})\) in place of \(M^{o(1)}\). For a product of \(K\) distinct factorials that is a perfect \(r\)-th power, group the ordered arguments in batches of \(r\) starting from the largest. All gaps inside each batch contribute to the nonzero profile modulo \(r\), so each batch has span at most \(H\). If fewer than \(r\) smallest arguments remain, their largest argument is at most \(H\). This supplies an explicit cluster structure for fixed \(K,r\).
+
+Here is the proof. More generally, work at any scale \(X\to\infty\) with \(H\ge\eta X\) for fixed \(\eta>0\), \(H=o(X^2)\), and
+\[
+ M\le\exp((\log X)^{3/2-\delta})
+ \tag{11}
+\]
+for fixed \(\delta>0\). The **first-power-only** compactness argument in §§3–6, applied at scale \(X\) to \(\sum_i c_i\lfloor e_i/p\rfloor\bmod r\), gives \(\gg_{K,r,\eta} X/\log X\) primes \(p\in[\kappa X,X]\) where this sum is nonzero. Indeed the proof of the limiting tori and unmatched jumps applies without any change to first-power phases. To sample them at primes, Fourier frequencies all give phases \(A/p\) with \(|A|=O_{K,r,\xi}(M)\) for fixed smoothing width \(\xi\). These are covered by the stated, published one-phase Proposition 1.13 under (11) (use a slightly smaller \(\delta\) to absorb the fixed factors). The endpoint collapse and boundary-neighborhood estimates work for all frequencies, bounded or unbounded, exactly as in §§3–4. No higher-power phases are needed at this stage.
+
+We now discard primes \(p\in[\kappa X,X]\) such that **any** surviving support label is divisible by \(p^2\). For a support interval \((a,b]\) of length at most \(H\), an occurrence of a multiple of \(p^2\) implies \(b\ge p^2\) and
+\[
+ 0\le \{b/p^2\} < H/p^2=o(1).
+\]
+If \(b<\kappa^2X^2\) no hit is possible. For other \(b\), the monotone continuous phase \(b/t^2\) on \([\kappa X,X]\) has variation comparable to \(b/X^2\), which is bounded below by \(\kappa^2\). The set of \(t\) on which its fractional part is within a fixed width \(\xi\) of an integer has measure \(O_\kappa(\xi X)\): count the \(O_\kappa(b/X^2+1)\) crossings and divide by the minimum derivative of order \(b/X^3\). Smoothly majorize that fractional-part neighborhood and apply the published reciprocal-square prime estimate \(A/p^2\) of Proposition 1.13, with fixed \(\xi\) and (11). The prime count is \(O_\kappa(\xi X/\log X)+o(X/\log X)\). Let \(\xi\downarrow0\) after \(X\to\infty\); each of the bounded number of support intervals therefore has \(o(X/\log X)\) square-hit primes. On the remaining primes every support label has valuation either zero or one, so the first-power valuation modulo \(r\) is the entire valuation modulo \(r\). We have proved that \(\gg X/\log X\) primes in \([\kappa X,X]\) genuinely have \(v_p(T)\not\equiv0\bmod r\) in the more general range (11), \(H\ge\eta X\), \(H=o(X^2)\).
+
+If (10) were false along infinitely many \(M\), take \(X=H\). The assumed lower bound on \(H\) implies (11) for some fixed \(\delta>0\), since \((2/3+\epsilon)(3/2-\delta)>1\) upon choosing \(\delta\) small (the conclusion is trivial if the hypothesized \(H\) already exceeds \(M\)). Now \(H=o(X^2)\) automatically. The nonzero valuations obtained contradict that \(T\) is an \(r\)-th power.
+
+### Stronger exclusion for actual rough cofactors
+
+The factorial-ratio kernel exclusion of Corollary 3 also improves: with \(K,r\) fixed, **superpolynomial endpoints**
+\[
+ M\le\exp((\log n)^{3/2-\delta})
+ \tag{12}
+\]
+are allowed, for any fixed \(0<\delta<1/2\). Explicitly, let \(Q\) be an \(n\)-rough positive integer with \(\log D_r(Q)\ge a n\log n\) and \(Q\le n!+3\). It cannot have \(D_r(Q)=D_r(T)\) for any such bounded bank of factorial intervals.
+
+If the kernels coincide, their common log mass is at most \(O(n\log n)\). Since \(\log D_r(T)\le(r-1)H\log M\), (12) implies \(H\gg n/(\log n)^{1/2}\). If \(H>n\), first take the above argument at scale \(X=H\). The endpoint bound (11) holds, and \(H=o(H^2)\), so it gives \(\gg H/\log H\) primes of nonzero valuation modulo \(r\), hence \(\log D_r(T)\gg H\). Thus \(H\ll n\log n\) in this case as well. In both cases set \(X=\min(H,n)\). Then \(\log X\sim\log n\), \(H\ge X\) and \(H=O(n\log n)=o(X^2)\). Bound (11) holds at this scale with, for example, \(\delta/2\). The support-scale argument gives a nonzero kernel prime \(p\le X\le n\), contradicting \(n\)-roughness. This applies to the actual normalized shifted-factorial cofactor in Corollary 3 using the same earlier kernel-mass bound. It still does not force an arbitrary cofactor to have a factorial-bank representation.
