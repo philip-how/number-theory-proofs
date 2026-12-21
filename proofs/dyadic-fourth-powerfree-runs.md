@@ -28,7 +28,7 @@ The verified full factor lists establish the exact maxima. This note does not cl
 
 ## The four-branch simultaneous family: exact maximum 213
 
-The same pass verified the untruncated fourth-powerfree maximum in B=(2^n+3,2^n−3,3·2^n+1,3·2^n−1). Because log_2(3) modulo625 is 107 and the order of 2 is 500, the four bad residue classes where a specified member is divisible by 5^4 are 107,143,357,393 modulo500, respectively associated to −3,+1,+3,−1 (here ±1 refers to 3·2^n±1). The consecutive circular gaps are 36,214,36,214, so a simultaneously fourth-powerfree run has length at most 213. The first possible full-length run is n=144,…,356. The first two members pass there by the paired proof above. The other two members also independently pass throughout that full run: FactorDB source tables https://factordb.com/?query=3%2A2%5En%2B1&start=144&count=50&use=n&format=2 and https://factordb.com/?query=3%2A2%5En-1&start=144&count=50&use=n&format=2 provided factor lists, and I proved every factor prime via PARI isprime and checked exact products and multiplicity≤3. Standalone GP scripts with full factor data were both actually run successfully:
+The same pass verified the untruncated fourth-powerfree maximum in B=(2^n+3,2^n−3,3·2^n+1,3·2^n−1). Because log_2(3) modulo625 is 107 and the order of 2 is 500, the four bad residue classes where a specified member is divisible by 5^4 are 107,143,357,393 modulo500, respectively associated to −3,+1,+3,−1 (here ±1 refers to 3·2^n±1). The consecutive circular gaps are 36,214,36,214, so a simultaneously fourth-powerfree run has length at most 213. The first possible full-length run is n=144,…,356. The first two members pass there by the paired proof above. The other two members also independently pass throughout that full run: FactorDB source tables https://factordb.com/?query=3%2A2%5En%2B1&start=144&count=50&use=n&format=2 and https://factordb.com/?query=3%2A2%5En-1&start=144&count=50&use=n&format=2 provided factor lists, and Every factor was proved prime via PARI isprime and checked exact products and multiplicity≤3. Standalone GP scripts with full factor data were both actually run successfully:
 
 [Verifier](../checks/fourth-free-triple-minus-144-356.gp)
 VERIFIED 3*2^n sign -1 rows 144 through 356: 213 rows, 885 factor occurrences, 708 distinct proven primes
@@ -36,9 +36,11 @@ VERIFIED 3*2^n sign -1 rows 144 through 356: 213 rows, 885 factor occurrences, 7
 [Verifier](../checks/fourth-free-triple-plus-144-356.gp)
 VERIFIED 3*2^n sign 1 rows 144 through 356: 213 rows, 984 factor occurrences, 765 distinct proven primes
 
-This proves exact global (and first) maximum 213 at depth4 for all four branches. For publication link the two additional standalone GP scripts and the earlier paired scripts. No priority claim.
+This proves exact global (and first) maximum 213 at depth4 for all four branches. The two additional standalone GP scripts and the earlier paired scripts verify attainment. No priority claim.
 
 Final independent GP modular upper-bound run printed "fourth power residue bounds verified" using:
 if(znorder(Mod(2,625))!=500,error("order")); if(Mod(2,625)^107!=Mod(3,625)||Mod(2,625)^357!=Mod(-3,625)||3*Mod(2,625)^143!=Mod(-1,625)||3*Mod(2,625)^393!=Mod(1,625),error("residues")); print("fourth power residue bounds verified")
 
 The separate positive single-sequence candidate 858…1356 passes fourth-power screening through p≤20000 but is not fully certifiable from available factorizations: source table gives 1489 distinct listed integers, 441 of which fail GP ispseudoprime and are truly composite unresolved residues. Therefore **no claim of exact fourth-powerfree maximum for single +3** can be made from this candidate. The earlier candidate 358…856 fails because of 7^4 at n416.
+
+As a separate exact lower bound, [a further GP verifier](../checks/fourth-free-plus-1-107.gp) checks all positive-sign rows 1–107 by full factorization and rigorous primality testing. Combined with the certified +3 rows 108–356, this shows the single +3 fourth-powerfree maximal run length lies in [356,499], rather than proving attainment of 499.
