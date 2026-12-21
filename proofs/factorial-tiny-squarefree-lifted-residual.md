@@ -21,7 +21,7 @@ The implied constant can also depend on the fixed depth-range parameter \(\epsil
 **Theorem B (squarefree intermediate support).** There is a sufficiently small absolute constant \(\eta>0\) such that every unit class \(v\bmod p^e\) has a squarefree representative \(R\mid n!\) which is a product of distinct original labels, with
 \[
 p^\eta<q\le n^{1-\eta}\quad(q\mid R,\ q\text{ prime}),\qquad
-\log R=O_{\eta,\epsilon}(e(\log p)^{16}).
+\log R=O_{\eta,\epsilon}(e(\log p)^6).
 \]
 
 Taking \(v=n!\bmod p^e\) gives an **exact** factorization \(n!=AR\), \(A\equiv1\bmod p^e\). For Theorem A, one may forbid every label carrying a prime \(q>n^{1-\delta}\) for any fixed \(\delta<1-\exp(-1/4)\): there are
@@ -130,16 +130,16 @@ O_\eta\left(d^2\frac{W^{d-2}}p\sum_{q>Y}(p/q)^2\right),
 \]
 which is \(o(W^d/p)\), since \(d^2(\log p)^2/Y\to0\). Thus obtain a squarefree base \(R_0\equiv v\bmod p\) formed from distinct eligible labels.
 
-Discard the pairs whose product shares a prime with \(R_0\). Since there are \(O_\eta(d)\) such primes and every prime exceeds \(Y\), at most \(O_\eta(dp/Y)=o(p/(\log p)^2)\) disjoint pairs are lost. By §3 our surviving negative reservoir has \(r\gg_\eta p/(\log p)^7\) distinct carries. The sparse correction of §4 uses \(\mu=O_\eta(e(\log p)^{15})\) expected pairs.
+Discard the pairs whose product shares a prime with \(R_0\). Since there are \(O_\eta(d)\) such primes and every prime exceeds \(Y\), at most \(O_\eta(dp/Y)=o(p/(\log p)^2)\) disjoint pairs are lost. Because each squarefree pair product is \(p^\eta\)-rough and below \(p^2\), it has at most \(2/\eta\) distinct prime factors. Its divisor count is at most \(2^{2/\eta}\), a constant for fixed \(\eta\). Thus in this rough reservoir carry multiplicity is bounded directly without Shiu, and we have \(r\gg_\eta p/(\log p)^2\) distinct carries. The sparse correction of §4 uses \(\mu=O_\eta(e(\log p)^5)\) expected pairs.
 
 One additional constraint is needed: the selected pair products must be mutually coprime. Make a graph joining pairs with a common prime factor. Each squarefree product has at most \(2/\eta\) prime factors, and any prime exceeding \(Y\) meets at most \(p/Y\) other pairs because the original labels are disjoint. The maximum graph degree is thus \(\Delta=O_\eta(p/Y)\).
 
 Crucially the conflict probability is controlled **conditioned on the exact target sum**, not merely before conditioning. Fix any two pairs to be selected; the remaining independent Bernoulli variables have the same Fourier bounds of §4, since removing two terms does not affect the separation estimate materially. Every conditional sum target for the remaining variables still has probability at most \((1+o(1))/|G|\). Consequently the probability of selecting a specified conflicting pair of blocks and attaining the required exact target is at most \(O(\theta^2/|G|)\). Summing over at most \(r\Delta/2\) edges, the conflict probability conditional on the target is
 \[
 O(r\Delta\theta^2)=O(\mu^2\Delta/r)
-=O_\eta(e^2(\log p)^{37}/Y)=o(1).
+=O_\eta(e^2(\log p)^{12}/Y)=o(1).
 \]
-The size failure has unconditional probability \(<1/(4|G|)\) and hence conditional probability less than \(1/2\) for large \(p\). Thus an exact sparse correction exists with no conflict, and its product with \(R_0\) is squarefree and has only intermediate prime factors. Each pair contains two labels below \(p\), giving the claimed \(\log R=O_{\eta,\epsilon}(e(\log p)^{16})\).
+The size failure has unconditional probability \(<1/(4|G|)\) and hence conditional probability less than \(1/2\) for large \(p\). Thus an exact sparse correction exists with no conflict, and its product with \(R_0\) is squarefree and has only intermediate prime factors. Each pair contains two labels below \(p\), giving the claimed \(\log R=O_{\eta,\epsilon}(e(\log p)^6)\).
 
 ## 7. What this implies for an actual square witness
 
