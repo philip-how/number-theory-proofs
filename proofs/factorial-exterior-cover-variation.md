@@ -245,3 +245,14 @@ There is also a complementary endpoint observation: rows with a strict lower-sid
        =(A^2/8+o(1))N .
 \]
 Thus the two estimates can simultaneously force any chosen parent to be away from zero and from the child, on a positive proportion of rows whenever \(A^2/8+C^2/2<1/2\). They do not exclude lower-side owners between these two windows.
+
+
+One can improve the leading width constant to \((2/3-o(1))\sqrt N\) by integrating gap costs. This applies even to the full reachability poset of the reflected graph, regardless of whether there is a cover. For each odd row \(n\) let \(d(n)\) be the shortest incoming gap (infinite if none) in the full graph. The marker argument shows \(\#\{n:d(n)\le 2C\sqrt N\}\le(C^2/2+o(1))N\) for \(0\le C\le1\). Integrating the complement, or first summing on a fixed mesh and then refining it, gives
+\[
+ \sum_{\substack{N\le n<2N\\n\ \mathrm{odd}}}
+        \min(d(n),2\sqrt N)\ \ge\ (2/3-o(1))N^{3/2}.
+ \tag{12}
+\]
+Partition the dyad poset into \(A\) chains, where \(A\) equals its width by Dilworth's theorem. In a chain, the gap above each nonfirst vertex's preceding chain vertex is at least the shortest incoming gap at the later vertex: the final edge of an ancestry path already has that size or more. The total of these gaps is at most \(AN\). The contributions omitted at the first vertices are at most \(2A\sqrt N\). Inequality (12) gives \(A\ge(2/3-o(1))\sqrt N\). This holds even if one allows *ordinary* divisibility at the child when making the graph, since the marker required only first-power divisibility. A covering forest is a subgraph, so its reachability poset cannot have smaller width.
+
+For the two-type version with fixed positive coprime \(a,b\), use the corresponding marker \(b^2 4^u-(-1)^u a^2((2u-1)!!)^2\) at a child of type \(a n!+b\), and the exchanged marker at the other type. Its log-height bound is the same up to \(O_{a,b}(u+1)\). Unlike the unit case a marker can vanish at a fixed \(u\), but there is at most one even \(u\ge2\) per type: \((2u-1)!!/2^u\) is strictly increasing for \(u\ge1\), and the odd-\(u\) marker is positive. Any such fixed line accounts for only \(O(N/\log N)\) rows by the prime number theorem. Thus (12) holds with twice its right side when summing the two types, and their reachability poset has width at least \((4/3-o(1))\sqrt N\).
