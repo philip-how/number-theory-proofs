@@ -67,6 +67,53 @@ Indeed \(\log g+\log R_A\le\log|A|\), so \(\log g+\frac h{h-1}\log R_A\le\frac h
 
 The checked explicit threshold supplies a uniform rate. In the notation of its [formal statement](https://math.mit.edu/~drew/abc/#effectiveabc), solving \(\mathrm{heightThreshold}(\tau)\le X_0\) permits \(\tau=O(1/\log_3 X_0)\) as \(X_0\to\infty\), where \(\log_j\) is \(j\)-fold iteration. Indeed three logarithms of the threshold are \(O(1+1/\tau)\). For \(|A|\le F^{1-\lambda}\) the argument has \(X_0\asymp_\lambda n\log n\); the loss from the threshold is \(O_\lambda(n\log n/\log_3 n)\). At any fixed \(A\), for example, each repeated \(p>n\) has \(\log p\le\Delta_Z=O(n\log n/\log_3 n)\). This leaves a large intermediate range, so it does not prove these terms are squarefree.
 
+### Sharper effective rate from the checked three-level rational bound
+
+The separate rational abc theorem of Alpöge–Anonymous–Claude has a smaller explicit constant, with exact statement in [AbcInequalityRationals.lean](https://github.com/AndrewVSutherland/alpoge-anon-claude/blob/main/statements/AbcInequalityRationals.lean) and independent verifier results in [Andrew Sutherland's report, row 2](https://math.mit.edu/~drew/alpoge-anon-claude/). In its notation, for every nonnegative integer \(j\) the constant at exponent increment \(1/(j+1)\) is \(K_j=T_3(12j+90)\), with \(T_0(x)=x\) and \(T_{i+1}(x)=2^{T_i(x)}\). We use that checked statement, not an unverified stronger threshold.
+
+Put \(L=\log\log X_0\) (natural logarithms). In this paragraph only, \(\log^{[2]}x=\log x/\log 2\) denotes the base-two logarithm. Choose
+\[
+ j=\left\lfloor\frac{\log^{[2]}(\log^{[2]}(\sqrt{X_0}/\log2))-90}{12}\right\rfloor
+\]
+for sufficiently large \(X_0\). Then \(\log K_j=(\log2)2^{2^{12j+90}}\le\sqrt{X_0}\), and
+\[
+ j=\frac{L}{12\log2}+O(1),\quad
+ \tau_j=\frac{1}{j+2}=\frac{12\log2}{L}+O(L^{-2}).
+\]
+The checked inequality implies \(\log\operatorname{rad}(\text{primitive triple})\ge(1-\tau_j)(X_0-\log K_j)\). Consequently the full accounting above holds with
+\[
+ E=\vartheta(n)+\log R_A+
+      \frac{12\log2}{\log\log X_0}\,X_0+
+      O\!\left(\frac{X_0}{(\log\log X_0)^2}\right).
+ \tag{4}
+\]
+This improves the earlier iterated-logarithm rate. In particular for each fixed \(A\ne0\) (and uniformly for any fixed finite set of shifts) we have the explicit leading constant
+\[
+ \boxed{\ \Delta_Z\le(12\log2+o(1))\,\frac{n\log n}{\log\log n}.\ } \tag{5}
+\]
+For sufficiently large \(n\), \(v_p(n!+A)=v_p(A)\) for every prime \(p\le n\) dividing \(A\), and no other prime at most \(n\) divides \(Z\). Thus the log radical deficit from those primes is bounded in terms of \(A\). Formula (5) also bounds the full log radical deficit and yields, at each fixed shift:
+
+* Every integer \(b\ge1\) and integer \(h\ge2\) with \(b^h\mid n!+A\) satisfy
+  \[
+  (h-1)\log b\le (12\log2+o(1))\,\frac{n\log n}{\log\log n},
+  \]
+  uniformly even in \(h\), since \((h-1)v_p(b)\le v_p(n!+A)-1\) on every prime dividing \(b\). This controls composite repeated factors simultaneously, not just individual primes.
+* Primes of valuation at least two carry total log multiplicity at most \((24\log2+o(1))n\log n/\log\log n\). The complementary valuation-one mass, and the logarithm of the squarefree kernel, are each at least
+  \[
+  \log(n!)-(24\log2+o(1))\,n\log n/\log\log n.
+  \]
+* For every fixed \(\delta>0\), no squared prime at or above \(\exp((12\log2+\delta)n\log n/\log\log n)\) can divide \(n!+A\) once \(n\) is sufficiently large. Prime squares at intermediate scales are not excluded.
+
+The improved error also gives an explicit near-critical block length for private exact-once factors. Fix a finite set of distinct nonzero shifts \(C\) of size \(s\), and a constant \(D>12\log2\). For a block of
+\[
+ H=\left\lfloor\sqrt{2N/s}\left(1-\frac{D}{\log\log N}\right)\right\rfloor
+\]
+rows starting at \(N\), every label \((n,c)\) in the block, with \(c\in C\), has private valuation-one prime mass at least
+\[
+ (2D-24\log2-o(1))\,N\log N/\log\log N. \tag{6}
+\]
+Indeed the transfer-marker argument of the last section bounds all shared log-prime mass at a row by \(sH(H-1)\log(N+H)/2+O_C(H)\), with the maximum at an end of the block. Subtract this from its valuation-one mass, using \(n!=\exp(n\log n-O(n))\), \(n=N+O(\sqrt N)\), and the uniform bound (5). The claimed coefficient follows by expansion. The prime number theorem supplies a private valuation-one prime at least \((2D-24\log2-o(1))N\log N/\log\log N\) for every label. The statement permits other primes occurring with multiplicity two.
+
 ## Distance from perfect powers
 
 A related pointwise consequence is that for every fixed \(h\ge2\)
