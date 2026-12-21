@@ -7,7 +7,7 @@ Write \(W(A)=\sum_{p:\,v_p(A)\ {\rm odd}}v_p(A)\log p\). There is an absolute \(
  \frac{W(n!/m!)}{\log(n!/m!)}\ge \log(3/2)-o(1).
  \tag{1}
 \]
-The constant is sharp: along \(n=3m\) the ratio tends to \(\log(3/2)\). For \(\binom nm\), uniformly for \(\min(m,n-m)\ge n^\kappa\), the corresponding mass fraction tends to **one**. These statements continue to hold after division by any fixed positive integer whenever the quotient is integral.
+The constant is sharp: along \(n=3m\) the ratio tends to \(\log(3/2)\). For \(\binom nm\), uniformly for \(\min(m,n-m)\ge n^\kappa\), even the fraction contributed by primes of valuation exactly one tends to **one** (Section 6). These statements continue to hold after division by any fixed positive integer whenever the quotient is integral.
 
 In consequence, for both of these families \(A\), and for either sign \(s\in\{-1,1\}\), put \(A=dU^2\), \(A+s=DR^2\) with \(d,D\) squarefree, and \(\Delta=dD\). For all sufficiently large \(n\), the unit
 \[
@@ -102,3 +102,64 @@ If \(e\) is even, \(T_e(\operatorname{tr}u)+2=T_{e/2}(\operatorname{tr}u)^2\). F
 All odd-valuation primes other than 2 lie wholly in \(C^2-4\), of logarithm at most \(\tfrac14\log A+O(1)\), again impossible. For binomials, if \(4\mid e\), the identity with \(C=\operatorname{tr}(u^{e/4})\) is \(4A=(C^2-4)C^2\), and the same argument uses the odd fraction \(1-o(1)\) rather than \(>1/3\) to exclude it. These prove the exact index classifications stated at the start.
 
 The result extends the canonical Pell construction from a full factorial to thick intervals and binomial coefficients. It remains compatible with isolated prime-square divisors of their neighbors.
+
+## 6. All fixed valuation classes and polynomial-value consequences
+
+The above proof in fact gives every residue class modulo a fixed integer \(\ell\ge2\). Define the probability of a valuation class by
+\[
+ M_j(A;\ell)=(\log A)^{-1}\sum_{v_p(A)\equiv j\bmod\ell} v_p(A)\log p,\qquad j\in\mathbb Z/\ell\mathbb Z.
+\]
+The joint equidistribution proof works modulo any fixed integer instead of 2. Only the rational-ratio single-coordinate mean changes. For a frequency \(z\in\{1,\ldots,\ell-1\}\), set \(r=\ell/\gcd(z,\ell)\) and \(z'=z/\gcd(z,\ell)\), and write \(e(v)=\exp(2\pi i v)\). The function \(\phi_z(x)=e(z'\lfloor x\rfloor/r)\) is \(r\)-periodic. The mean of \(\phi_z(bx)\overline{\phi_z(ax)}\) for a reduced interior rational ratio \(a/b\) is zero if \(r\nmid b-a\), by translating \(x\) by one. Otherwise \(a,b\) are coprime to \(r\), and
+\[
+ \mu_z=\frac{\sin^2(\pi z'/r)}{ab\sin^2(\pi t_0/r)},\qquad
+ t_0\equiv a^{-1}z'\pmod r.
+ \tag{5}
+\]
+Indeed the Fourier coefficient of \(\phi_z\) at frequency \(k/r\) vanishes unless \(k\equiv z'\pmod r\), in which case it is \((1-e(-z'/r))r/(2\pi i k)\). The matching frequencies for the two factors have indices \(at,bt\); the nonzero matches occur for \(t\equiv t_0\pmod r\). Multiplying the coefficients and summing using \(\sum_{t\equiv t_0\bmod r}t^{-2}=\pi^2/(r^2\sin^2(\pi t_0/r))\) gives (5). The sum avoids zero since \(z'\) is coprime to \(r\).
+
+On the rational subsequences of Section 2, with \(\mu_z=0\) in the zero-mean cases, Fourier inversion gives exactly
+\[
+ M_j(F_{n,m};\ell)\to\frac{1}{\ell}
+ \left(1+\sum_{z=1}^{\ell-1} e(-zj/\ell)
+             \int_\theta^1 \mu_z^{\lfloor1/t\rfloor}\,dt\right).
+ \tag{6}
+\]
+For irrational ratios, or ratio zero, the limit is uniform. The argument on short intervals in Section 3 shows more than odd mass: for \(p>h\), **every** valuation at least two contributes only \(o(h\log n)\) in total, by the same large-square tail estimate. Thus the entire mass above \(h\) is on valuation exactly 1, up to that error. For \(p\le h\) each fixed residue class has equal weight by the active \(h/p\) coordinate. Consequently on a short-interval subsequence with exponent \(\alpha=\lim\log h/\log n\),
+\[
+ M_j(F_{n,m};\ell)\to \alpha/\ell+(1-\alpha)\mathbf 1_{j=1\bmod\ell}.
+\]
+The *exact* valuation-one fraction in this case tends to \(1-\alpha\), since primes \(p\le h\) of valuation one have mass only \(O(h)\). It tends to zero in the long interval case, by the same bound \(O(n)\).
+
+There is a simple uniform upper bound on the mean (5). If it is nonzero, \(b\ge a+r\). Put \(d_0=\operatorname{dist}(a,r\mathbb Z)\), a positive integer at most both \(a\) and \(r/2\). Since \(t_0\) is integral,
+\[
+ |\sin(\pi z'/r)|=|\sin(\pi at_0/r)|
+ \le d_0|\sin(\pi t_0/r)|.
+\]
+Hence \(0\le\mu_z\le d_0^2/[a(a+r)]\le d_0/(d_0+r)\le1/3\).
+It follows from (6) (take \(j=0\)) and (4) that, uniformly throughout the admitted interval lengths,
+\[
+ \frac{\sum_{\ell\nmid v_p(F_{n,m})} v_p(F_{n,m})\log p}{\log F_{n,m}}
+ \ge 2\log(3/2)(1-1/\ell)-o(1).
+ \tag{7}
+\]
+In the last expression the sum ranges over primes (zero valuations contribute nothing). This recovers (1) at \(\ell=2\).
+
+For binomial coefficients the proof of Section 4 yields the stronger assertion
+\[
+ \sum_{v_p(B)=1}\log p=(1-o(1))\log B.
+ \tag{8}
+\]
+In the large-\(k\) range all primes with \(v_p(B)\ge2\), not just even valuations, lie below \(\sqrt n\). In the smaller-\(k\) range the same large-square tail controls all valuations \(\ge2\). This is uniform over the specified range of both binomial indices. The central binomial case and analogous fixed equal-part multinomial valuation distributions are classical (see Berend–Harmse, [*On polynomial-factorial Diophantine equations*, Proposition 5.2 and Theorem 5.3(d)](https://doi.org/10.1090/S0002-9947-05-03780-3), with their reference to Sárközy for the central case); (8) treats varying binomial indices extending to the short-interval range.
+
+As a consequence, for every fixed polynomial \(P\in\mathbb Z[X]\) having a repeated nonconstant irreducible factor, there are only finitely many solutions of
+\[
+ P(x)=\binom nm,\qquad x\in\mathbb Z,\quad \min(m,n-m)\ge n^\kappa .
+\]
+Indeed, if \(P=c\prod_i f_i^{e_i}\) and some \(e_i\ge2\), the mass of \(f_i(x)^{e_i}\) (as a positive absolute value) belongs to valuations at least 2 in \(P(x)\), yet its logarithm is asymptotically a positive fraction \(e_i\deg f_i/\deg P\) of \(\log|P(x)|\) as \(|x|\to\infty\). This contradicts (8). The same conclusion holds for any fixed rational scaling for which the right side is integral, by ignoring the finite support of the scaling.
+
+For the varying factorial interval equation \(P(x)=n!/m!\), a Berend–Harmse-style consequence of (7) is the following sufficient condition for finiteness in our range: for some fixed \(\ell\ge2\),
+\[
+ \frac{\sum_{\ell\mid e_i}e_i\deg f_i}{\deg P}>1-2\log(3/2)(1-1/\ell).
+ \tag{9}
+\]
+Outside the finitely many coefficient/resultant primes of the distinct factors, any prime of a factor with \(\ell\mid e_i\) contributes its full valuation in the \(\ell\)-divisible class. The finitely many exceptional primes have \(o(\log F_{n,m})\) mass by the interval bound in Section 5. The left side of (9) must therefore fit within the complementary mass bound of (7), proving the contradiction. More precise conditions for fixed rational ratios follow from (6). These applications do not assert finiteness for arbitrary squarefree polynomials or resolve shifted factorial squarefreeness.
