@@ -94,3 +94,57 @@ n!\equiv R\Bigl(\prod_i\sigma_i\Bigr)\left(1+p\sum_i t_i\right)\pmod {p^2}.
 \]
 
 The decomposition controls the sizes of individual blocks and the support of the remainder, but not the signed carry sum or the lift of the remainder. In particular, it does not prove that (p^2\nmid n!+c), even for a single fixed (c). The square-lift distribution remains the unresolved step.
+
+
+## 5. Exact signed integer carry in the proportional interior
+
+Fix \(0<\epsilon<1/4\), and assume
+\[
+1/2+\epsilon\le n/p\le1-\epsilon .
+\]
+There exists a constant \(\kappa_\epsilon>0\) such that, for any set of at most \(\kappa_\epsilon p\) marked original labels and any prescribed aggregate sign, a disjoint signed-neutral partition into blocks of size at most three covers all marks and has **exact integer signed carry sum zero**. More generally every prescribed integer carry \(C\) with \(|C|\le\kappa_\epsilon p^2\) is possible. The unassigned labels are unmarked. In particular, taking a sufficiently small fixed upper prime band as the marks, the leftover factor is smooth, and choosing aggregate sign \(+1\) and \(C=0\) gives a quotient congruent to \(1\bmod p^2\). This controls the integer sum, not only its residue.
+
+The following argument has been independently checked in a separate AI mathematical reasoning pass.
+
+### Small sign-selective triples for the marks
+
+Choose a fixed \(\xi>0\) sufficiently small in terms of \(\epsilon\), and put \(H=\lfloor\xi p\rfloor\). For each marked label \(a\not\equiv\pm1\bmod p\), use two distinct unmarked and unused labels \(u,v\in[1,H]\) with
+\[
+uv\equiv\sigma a^{-1}\pmod p
+\]
+for a freely chosen sign \(\sigma\). By Fourier completion and the Weil Kloosterman bound the full rectangle has \(H^2/p+O(\sqrt p\log^2p)\) ordered solutions, uniformly over the right side. If \(m\le\xi^2p/20\) labels are marked, at most \(3m\) labels are unavailable at any step, eliminating at most \(6m+2\) ordered solutions including equal-coordinate choices. Thus we can choose either sign at every step. The triple's signed carry is \((\sigma auv-1)/p\), of sign \(\sigma\), with absolute value at most \(\xi^2p^2+1\). Greedily choosing the sign opposite to the current subtotal keeps the raw signed total of the marked triples within that bound. A marked identity-class label \(1\) (or \(p-1\), if present) is already a signed-neutral singleton, with bounded carry.
+
+Set aside the inverse-class orbits touched by the at most \(3m\) used labels. Any remaining labels in such orbits are unmarked. In the untouched orbits we now pair canonical representatives, and when possible their other representatives. Self-inverse classes can be omitted; they contribute at most four unmarked leftover labels.
+
+### Three types of untouched inverse orbits
+
+Write \(t=p-n\), and split canonical classes into singles \(I=[1,t-1]\) and doubles \(J=[t,L]\). Both intervals have length \(\gg_\epsilon p\). The number of mixed inverse orbits is
+\[
+2|I||J|/p+O(\sqrt p\log^2p),
+\]
+and the number of double/double orbits is
+\[
+|J|^2/p+O(\sqrt p\log^2p).
+\]
+Indeed an ordinary inverse of an element in either interval has canonical representative in \(J\) exactly when it lies in \([t,p-t]\); apply the same Kloosterman rectangle estimate, dividing by two for double/double pairs and removing the bounded self-inverse exceptions. Discarding touched orbits costs at most \(3m\), so both counts remain \(\gg_\epsilon p\) when \(m\ll_\epsilon p\).
+
+For single/single orbits the only pair has signed carry \((\sigma ab-1)/p\), where \(ab\equiv\sigma\bmod p\). Their signed total before discarding touched orbits is \(O(p^{3/2}\log^2p)\). To see this, count ordered pairs in \(I\times I\) separately for the signs \(+1,-1\), then weight by \(ab\) using two-dimensional partial summation of the rectangle bound. Their main terms agree, and their weighted difference is \(O(p^{5/2}\log^2p)\); divide by \(2p\), removing self-inverse classes and the constant terms. Discarding touched orbits changes this total by \(O(mp)\).
+
+In a mixed orbit let \(a\in J\) be double and \(b\in I\) single, and write \(ab=\sigma+pk\). The two choices of pair, using \(a\) or \(p-a\), have respective signed carries \(\sigma k\) and \(\sigma(k-b)\). These straddle zero, so choose greedily to keep the subtotal over free mixed orbits bounded by \(O(p)\). Switching one chosen pair flips the aggregate sign and changes its carry by either \(b\) or \(-b\). All these steps are distinct modulo \(p\) because the \(b\)'s are distinct canonical representatives. By the restricted sumset theorem of [Dias da Silva and Hamidoune](https://doi.org/10.1112/blms/26.2.140), if there are \(r\gg_\epsilon p\) free mixed orbits, the sum of exactly \(k_0\) distinct available steps ranges over every residue modulo \(p\) as soon as \(k_0(r-k_0)+1\ge p\). We can choose \(k_0=O_\epsilon(1)\) of either required parity. Hence tune the residue of the running carry sum and the sign simultaneously, with raw perturbation \(O_\epsilon(p)\).
+
+In a double/double orbit write \(ab=\sigma+pk\) with \(a,b\in J\). Its parallel pairing \((a,b),(p-a,p-b)\) and crossed pairing \((a,p-b),(p-a,b)\) have signed carry sums
+\[
+C_{\rm parallel}=\sigma(2k+p-a-b),\qquad
+C_{\rm crossed}=\sigma(2k-a-b).
+\]
+The two options have step \(p\) up to sign and the same aggregate sign \(+1\). They straddle zero by at least \(\epsilon p-O(1)\) in each direction: \(2ab/p-a-b\le-\max(a,b)\), whereas \(2ab/p+p-a-b\ge p/2\) for \(a,b\le p/2\). The \(\gg_\epsilon p\) independent choices therefore realize every integer of their common residue modulo \(p\) in an interval containing \([-c_\epsilon p^2,c_\epsilon p^2]\) for some \(c_\epsilon>0\).
+
+### Final exact adjustment
+
+Choose \(\xi^2\ll c_\epsilon\), then \(\kappa_\epsilon\) sufficiently small so that \(m\le\xi^2p/20\), the untouched mixed and double/double orbit counts above are maintained, and \(O(mp)\) is inside a small fraction of the double/double adjustment interval. The marked triple subtotal, single/single subtotal, and mixed subtotal are together bounded by
+\[
+\xi^2p^2+O(p^{3/2}\log^2p+mp)+O_\epsilon(p).
+\]
+For a desired total \(|C|\le\kappa_\epsilon p^2\), tune the mixed switches to make the needed double/double contribution have their common residue modulo \(p\), and simultaneously to give the desired aggregate sign. Its required raw value lies in the double/double adjustment interval, so choose the double/double pairs to realize it **exactly as an integer**.
+
+All included blocks use distinct original labels and every mark was covered before the pair adjustments. No marked label is put back into the residual. Taking \(C=0\) proves the asserted exact cancellation. The integer carry congruence remains only a statement about the particular quotient; its residual depends on the choices. Thus this does not force nonzero carry for the quotient belonging to a fixed actual square-owner target, and is not an owner exclusion.
