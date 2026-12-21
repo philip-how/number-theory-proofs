@@ -218,3 +218,30 @@ vertices. In fact the incoming labels \(p_j=n_j+n_{j-1}+1\) rise strictly along 
 There is a finite all-height check for the first nine positive odd **parent** rows: no \(m\le17\) has any outgoing edge. This is not a cutoff on \(p\). To verify it, factor \(m!+1\) completely for those nine \(m\), discard divisors \(p\le2m+1\), and for each remaining prime test the unique child \(n=p-1-m\) modulo \(p^2\). The [exact Node BigInt verifier](../checks/factorial-odd-reflection-forest-small-roots.cjs) checks the factorization products, verifies every listed prime by trial division and runs the factorial recurrence for all 12 candidate edges (including primes \(39{,}916{,}801\), \(46{,}271{,}341\), and \(75{,}024{,}347\)). In each candidate the child has valuation exactly one, not two. The full factorial residue scans for shifts through \(+1\) separately show no strict lower-side odd square owner at \(p\le30{,}000{,}000\); see the [small-prime census](factorial-square-census.md) and [wide signed extension](factorial-wide-shift-square-census.md).
 
 For fixed positive coprime \(a,b\), the same reflection converts an exterior owner of \(a n!+b\) at an odd child into an ordinary prime divisor of \(b m!+a\) at its odd parent, since \(a n!\equiv-b\bmod p\). An eventual strict lower-side cover of **both** shifted forms on odd rows would similarly give a two-type forest with alternating labels, finite branching, and the same chain bound. None of this rules out an infinite branch from a larger root or a covering assignment that uses the midpoint or the upper side.
+
+
+### A square-root antichain bound for the odd-row forest
+
+In fact the width required of any covering forest is at least \((2/(3\sqrt3)-o(1))\sqrt N\) in each dyad, not merely logarithmic. The additional input is an ordinary Wilson marker, so the small-gap exclusion below does not need a square test.
+
+For an odd \(n\) and a strict lower-side owner \(p=2h+1\), set \(u=n-h>0\). The parent is \(m=h-u\), so the edge gap is \(n-m=2u\). Wilson gives \((h!)^2\equiv(-1)^{h+1}\bmod p\), and
+\[
+ n!\equiv h!\,\frac{(2u-1)!!}{2^u}\pmod p .
+\]
+Because \(n=h+u\) is odd, \((-1)^{h+1}=(-1)^u\). Consequently the very first-power condition \(p\mid n!+1\) forces
+\[
+ p\mid 4^u-(-1)^u((2u-1)!!)^2 .
+\]
+The marker is nonzero by parity, and its log absolute value is at most \(2u\log(2u)+O(u)\). Since candidate primes in the dyad exceed \(N\) and \((p,u)\) determines the row, the number of odd rows in \([N,2N)\) having any such candidate with \(u\le C\sqrt N\) is at most
+\[
+ \frac1{\log N}\sum_{u\le C\sqrt N}\bigl(2u\log(2u)+O(u)\bigr)
+     = (C^2/2+o(1))N
+\]
+for each fixed \(C>0\). Therefore, for \(0<C<1\), at least \(((1-C^2)/2-o(1))N\) of the odd rows have a chosen forest edge of length greater than \(2C\sqrt N\) under the complete-cover hypothesis. Along a chain, successive vertices from this good subset differ by more than \(2C\sqrt N\), even if other ancestors lie between them, because the later vertex's immediate parent is at least as large as its earlier ancestor. Each chain thus has at most \(\sqrt N/(2C)+1\) such vertices. The good subset has an antichain of size at least \((C(1-C^2)-o(1))\sqrt N\), by grouping it by chain height, and \(C=1/\sqrt3\) gives the stated constant.
+
+There is also a complementary endpoint observation: rows with a strict lower-side owner whose parent \(m\) is at most \(A\sqrt N\) count at most \((A^2/8+o(1))N\), because \(m\) is odd, each prime divides \(m!+1\), and
+\[
+ \frac1{\log N}\sum_{\substack{m\le A\sqrt N\\m\text{ odd}}}\log(m!+1)
+       =(A^2/8+o(1))N .
+\]
+Thus the two estimates can simultaneously force any chosen parent to be away from zero and from the child, on a positive proportion of rows whenever \(A^2/8+C^2/2<1/2\). They do not exclude lower-side owners between these two windows.
