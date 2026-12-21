@@ -244,7 +244,7 @@ Proofs, LaTeX sources, and Lean formalizations collected in December 2026. The g
 
 - **Relative parity kernels and pointwise exact-once cofactors.** Products of actual factorial parity classes obey quantitative prime-support restrictions. Small square-divisor cofactors outside the principal class contain large primes of valuation one, even pointwise up to cofactor exponent `b < 8 sqrt(e)`. [Proof](proofs/factorial-relative-parity-kernel-repulsion.md)
 
-- **More actual factorial residues modulo prime squares.** Colored semiprime steps give `≫ (p loglog p / log p)^(2/3)` distinct residues, plus a short-interval version. This does not decide fixed-shift squarefreeness. [Proof](proofs/factorial-semiprime-step-residue-count.md)
+- **More actual factorial residues modulo prime squares.** Colored semiprime steps give `≫ (p loglog p / log p)^(2/3)` distinct residues, plus a short-interval version. This does not decide fixed-shift squarefreeness. [Proof](proofs/factorial-semiprime-step-residue-count.md) · [Sharper local Dickman constants and common-window exact-depth densities](proofs/factorial-prime-power-high-girth.md#4-dickman-constants-simultaneously-in-the-interval-length)
 
 - **Odd-valuation primes beyond the factorial endpoint.** For each `g(n) = o(sqrt(n log n))`, almost every row has an odd-valuation prime above `n + g(n)`. Very small prime-square cofactors also leave an exact-once prime on almost every row. Neither theorem controls arbitrary isolated squares. [Prime distance](proofs/factorial-odd-prime-distance-smooth-packing.md) · [Exact-once cofactors](proofs/factorial-small-cofactor-exact-once.md)
 
