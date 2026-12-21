@@ -316,3 +316,31 @@ As a local necessary condition, if at least \(\rho N\) bad labels occupy every s
                      \ge \frac{\rho-o(1)}{C_*}.
 \]
 Thus a hypothetical cover must meet the near-logarithmic normalized count threshold in every such range of prime heights, rather than only along an arbitrary unbounded sequence of cutoffs.
+
+
+### Discarding canonical rational contacts before applying the support estimate
+
+One need not bound the support of every canonical endpoint witness (in particular, no rarity hypothesis for Wilson primes is required by the following variant). Let \(D(n),J(n)\ge1\) be nondecreasing integer functions such that
+\[
+                 J(2N)D(2N)^2\log(2D(2N))=o(\log N).
+\]
+Discard a contact if its physical row has the form
+\[
+       n=\left\lfloor\frac{a(p-1)}d\right\rfloor+h,\qquad
+       1\le a\le d\le D(n),\quad |h|\le J(n).
+\]
+This can discard any fixed set of canonical rational anchors and bounded offsets, and also slowly growing families of them. Let \(W_{\rm off}(Y)\) count the primes \(p\le Y\) that have at least one *remaining* actual contact with any shift in the fixed finite menu. If
+\[
+              \limsup_{Y\to\infty}
+                 \frac{W_{\rm off}(Y)(\log_2Y)^2}{\log Y}=A_{\rm off}<\infty ,
+\]
+then the same upper density bound \(C_*A_{\rm off}\) as in (12) holds for all bad labels, including those discarded.
+
+To check this, on \(N<n\le2N\) put \(D=D(2N)\), \(J=J(2N)=o(N)\). For a specified triple \((a,d,h)\) the candidate primes lie below \(O(Nd/a)\), so their number is \(O(Nd/(a\log N))\) by the elementary prime-counting upper bound. Each prime supplies at most one row for that triple. Summing first over the \(O(J)\) offsets, then over \(1\le a\le d\le D\), bounds the number of discarded row-prime contacts by
+\[
+       O\!\left(\frac{NJ}{\log N}\sum_{d\le D}d\sum_{a\le d}a^{-1}\right)
+       =O\!\left(\frac{NJD^2\log(2D)}{\log N}\right)=o(N).
+\]
+The finite number of shifts costs at most a fixed factor. The gap and bucket proof of (13) works without change for an arbitrary retained subsequence of contacts at each prime: successive retained hits have the same actual transfer congruence, and their gap intervals are disjoint. Its short-gap polynomial bound and the subsequent summation by parts thus apply to \(W_{\rm off}\). Add the \(o(N)\) discarded labels and sum dyadic row blocks.
+
+For \(c=1\) this removes \(n=p-1\) outright, even if one makes no assumption on the number of Wilson primes. A prime that also has an off-anchor contact is still counted in \(W_{\rm off}\). The variant is a direct corollary of the support estimate and elementary prime counting; the needed off-anchor support bound remains unknown.
