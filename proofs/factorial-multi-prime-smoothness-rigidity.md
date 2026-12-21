@@ -63,3 +63,45 @@ For a shrinking version take \(\theta=1-\delta\) with \(\delta\to0\) and \(\delt
  \frac{\delta n}{\log n\,\log(1/\delta)}
 \]
 are sufficient with probability tending to one. This only determines the comparison base under frozen small-prime data. It does not assert that the fixed-shift factorials have enough genuine tame contacts in those bands, or that a true contact lifts.
+
+## All-prime masks while preserving an exact recurrence on long blocks
+
+The preceding digit comparison can be made global: no untested prime need accidentally give a repeated factor. This strengthens the **comparison**, not any claim about the actual factorial sequence. The base of the block is changed by an amount that is small relative to \(n!\).
+
+Fix an integer \(r\ge2\) and any finite set \(C\) of distinct, nonzero signed \(r\)-free integers. Let \(\delta,\eta>0\), \(0\le\alpha<1\), \(\lambda,\beta\ge0\), and \(0<\kappa<1\) be fixed with
+\[
+ (1+\lambda)\alpha+r\eta+2r\beta+\frac{1+\delta}{r}<1-\kappa .
+ \tag{3}
+\]
+Set \(Z=n!\), \(Y=\eta n\log n\), \(L=\lfloor\delta n\rfloor\), and \(P_j=j!/n!\) for \(n\le j\le n+L\). On this block choose an **arbitrary** set of marked pairs \((j,c)\) of size at most \((\beta+o(1))n\). All finite choices can vary with \(n\), with the displayed parameters fixed. For every large \(n\) there are integers \(Z_-<Z<Z_+\), within \(Z^{1-\kappa}\) of \(Z\) on either side, such that either comparison \(F_j=Z_\pm P_j\) satisfies:
+
+* The recurrence \(F_{j+1}=(j+1)F_j\) is exact. At \(q\le n\), \(F_j\equiv j!\pmod{q^r}\). At \(n<p\le Y\), \(F_j\equiv j!\pmod{p^{r-1}}\). These congruences also hold for all \(j\ge n\) if the comparison is continued with the same base.
+* At every \(q\le n^\alpha\) its factorial valuation and its factorial unit modulo \(q^{b_q}\), \(b_q=\max(1,\lfloor\lambda v_q(n!)\rfloor)\), are unchanged. No new prime factor of the base \(Z_\pm\) is at most \(Y\).
+* For each unmarked pair, \(F_j+c\) is \(r\)-free **against all primes**, not just those up to a cutoff. For each marked pair there is exactly one prime of depth at least \(r\), and its valuation is **exactly** \(r\). These marked pairs have distinct prime witnesses in a fixed-constant interval of the form \([K n^2\log n,2K n^2\log n]\).
+* On each side, the count of admissible bases is at least \(Z^{1-\kappa-(1+\lambda)\alpha-r\eta-2r\beta-o(1)}\).
+
+For \(r=2\) this gives comparison trajectories with completely arbitrary all-prime squarefree masks on the block whenever (3) permits the size of the full menu. For example with one fixed shift, every binary mask on \(\lfloor\delta n\rfloor+1\) rows is realizable for any fixed \(\delta<1/9\), by taking \(\beta=\delta\) and the other positive parameters sufficiently small with bounded \(\lambda\).
+
+### CRT selection and valuation control
+
+Keep the base congruence modulo \(q^r\) for every \(q\le n\), strengthening it at \(q\le n^\alpha\) to \(q^{v_q(Z)+b_q}\) as above. For all large \(n\), no \(q\le n\) is an \(r\)-th power owner of a true shifted row: if \(q\mid c\), then \(q\) is fixed, \(q^r\mid j!\), and \(q^r\nmid c\); otherwise \(q\mid j!\) and \(q\nmid j!+c\). The congruences therefore clear these primes on all comparisons.
+
+For \(n<p\le Y\) keep the base congruence modulo \(p^{r-1}\) and choose its next digit modulo \(p^r\). A row \(j\ge p\) already has \(p\mid P_j\) and \(p\nmid c\). On \(j<p\), the multiplier \(P_j\) is a unit; each potential depth-\((r-1)\) contact forbids one digit. At any row at most one \(c\in C\) can be such a contact (because distinct shifts differ by less than \(p\)). There are at most \(p-n<p\) eligible rows, so a digit suppressing all of them exists. The total log modulus spent so far is at most \(((1+\lambda)\alpha+r\eta+o(1))\log Z\), by the elementary Legendre calculation above and the prime number theorem. This also preserves all the stated first residues, higher unit data, and small prime factors, since all those properties depend only on the base congruences.
+
+For each marked pair \((j,c)\), choose a fresh prime \(P\) in the stated \(n^2\log n\) interval. For every other pair \((i,d)\) in the block require
+\[
+ P\nmid \frac{c P_i-d P_j}{P_{\min(i,j)}} .
+\]
+The quotient is an ordinary nonzero integer: at different rows the factorial transfer has absolute value at least \(n+1\), exceeding all fixed shift ratios for large \(n\); at equal rows the shifts differ. Its log absolute value is \(O_C(1+|i-j|\log n)\). Over all other pairs the number of excluded primes in the interval is \(O_{C,\delta}(n^2)\), after division by the logarithm of its lower endpoint. The prime number theorem supplies \((K/2+o(1))n^2\) primes there; choose \(K\) large and then choose distinct primes greedily, avoiding also the \(O(n)\) previous assignments. Every such \(P\) is larger than \(Y\) and the largest row. Impose \(Z'\equiv-c/P_j\pmod{P^r}\). This gives the desired depth-\(r\) hit and ensures that \(P\) is not even an ordinary prime divisor at any *other* pair in the block. The total extra log modulus is at most \((2r\beta+o(1))\log Z\).
+
+### Removing all remaining prime powers
+
+Let \(M\) be the joint CRT modulus and write the possible bases as \(Z_0+tM\). On either side of \(Z\) the specified range contains \(T\gg Z^{1-\kappa}/M\) consecutive \(t\)'s. All comparison values are positive and at most \(V=Z^{1+\delta+o(1)}\) there, because the logarithm of the highest multiplier is \((\delta+o(1))\log Z\).
+
+At a marked pair, its own assigned prime \(P\) hits to depth \(r\) already. Depth \(r+1\) excludes exactly one class of \(t\bmod P\), since the assigned prime occurs to exponent exactly \(r\) in \(M\) and is a unit on the multiplier. This costs at most \(\sum_{\rm assignments}(T/P+1)=o(T)\).
+
+For any other prime \(q>Y\) not assigned, \(q\nmid M\); at a given pair either \(q\mid P_j\) (so \(q\nmid F_j+c\)) or \(q^r\mid F_j+c\) forbids one class of \(t\bmod q^r\). The expected-multiple terms over all pairs cost at most
+\[
+ O_C(n T\sum_{q>Y}q^{-r})=o(T),
+\]
+even with the sum taken over all integers \(q>Y\), since \(r\ge2\) and \(Y=\eta n\log n\). The rounding terms cost \(O_C(n V^{1/r})=o(T)\) by (3). Thus on each side a proportion \(1-o(1)\) of candidates survive, with the advertised height and count. No assertion follows that the particular middle base \(Z=n!\) has either chosen pattern.
