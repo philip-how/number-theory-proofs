@@ -1,6 +1,7 @@
 import Mathlib.Data.Nat.Choose.Factorization
 import Mathlib.NumberTheory.PrimeCounting
 import Mathlib.Data.Nat.ModEq
+import Mathlib.Data.Int.ModEq
 import Mathlib.Data.Nat.Prime.Factorial
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 
@@ -265,6 +266,69 @@ theorem short_bucket_card_le {ι : Type*} [Fintype ι] [DecidableEq ι]
     s.card = (s.image bucket).card := (Finset.card_image_of_injOn hinj).symm
     _ ≤ Fintype.card ι := Finset.card_le_univ _
 
+
+/-- With a signed fixed shift at each endpoint, the actual factorial hits
+still transfer to the required signed integer congruence. -/
+theorem signed_mixed_factorial_hits_transfer {M n h : ℕ} {c d : ℤ}
+    (ha : (M : ℤ) ∣ (n.factorial : ℤ) + c)
+    (hb : (M : ℤ) ∣ ((n+h).factorial : ℤ) + d) :
+    c * ((n+1).ascFactorial h : ℤ) ≡ d [ZMOD M] := by
+  have ha' : (n.factorial : ℤ) + c ≡ 0 [ZMOD M] := Int.modEq_zero_iff_dvd.mpr ha
+  have hb' : ((n+h).factorial : ℤ) + d ≡ 0 [ZMOD M] := Int.modEq_zero_iff_dvd.mpr hb
+  have ht : ((n+h).factorial : ℤ) + c * ((n+1).ascFactorial h : ℤ) ≡ 0 [ZMOD M] := by
+    simpa only [add_mul, ← Nat.cast_mul, Nat.factorial_mul_ascFactorial, zero_mul] using
+      ha'.mul_right ((n+1).ascFactorial h : ℤ)
+  exact Int.ModEq.add_left_cancel' ((n+h).factorial : ℤ) (ht.trans hb'.symm)
+
+/-- Equal rational ratios of signed shifts can be placed in one bucket,
+even when their ordered pairs are different. -/
+theorem signed_ratio_transfer {M A B : ℕ} {c₁ d₁ c₂ d₂ : ℤ}
+    (hM : 0 < M) (hcop : Int.gcd (M : ℤ) (c₁*c₂) = 1)
+    (hratio : d₁*c₂ = d₂*c₁)
+    (h1 : c₁*(A : ℤ) ≡ d₁ [ZMOD M])
+    (h2 : c₂*(B : ℤ) ≡ d₂ [ZMOD M]) :
+    A ≡ B [MOD M] := by
+  have hmid : (c₁*(A : ℤ))*c₂ ≡ (c₂*(B : ℤ))*c₁ [ZMOD M] :=
+    (h1.mul_right c₂).trans (hratio ▸ (h2.mul_right c₁).symm)
+  have hmain : (c₁*c₂)*(A : ℤ) ≡ (c₁*c₂)*(B : ℤ) [ZMOD M] := by
+    simpa [mul_comm, mul_left_comm, mul_assoc] using hmid
+  have h := Int.ModEq.cancel_left_div_gcd (by exact_mod_cast hM : (0 : ℤ) < M) hmain
+  have h' : (A : ℤ) ≡ (B : ℤ) [ZMOD M] := by simpa [hcop] using h
+  exact Int.natCast_modEq_iff.mp h'
+
+theorem reduced_eq_of_congruent_dvd {M a A B : ℕ}
+    (hco : M.Coprime a) (hdA : a ∣ A) (hdB : a ∣ B)
+    (ha : A ≡ B [MOD M]) (hla : A/a < M) (hlb : B/a < M) : A = B := by
+  have ea : a * (A/a) = A := by simpa [Nat.mul_comm] using Nat.div_mul_cancel hdA
+  have eb : a * (B/a) = B := by simpa [Nat.mul_comm] using Nat.div_mul_cancel hdB
+  have hab : a * (A/a) ≡ a * (B/a) [MOD M] := by simpa only [ea, eb] using ha
+  have hq := Nat.ModEq.cancel_left_of_coprime (Nat.coprime_iff_gcd_eq_one.mp hco) hab
+  have heq := hq.eq_of_lt_of_lt hla hlb
+  calc
+    A = a*(A/a) := ea.symm
+    _ = a*(B/a) := congrArg (fun x => a*x) heq
+    _ = B := eb
+
+theorem signed_ratio_bucket_impossible {M q n m h k T H a : ℕ}
+    {c₁ d₁ c₂ d₂ : ℤ}
+    (hM : 0 < M) (hcop : Int.gcd (M : ℤ) (c₁*c₂) = 1)
+    (hratio : d₁*c₂ = d₂*c₁)
+    (hq : q.Prime) (hDisj : n+h ≤ m) (hStart : m ≤ n+T)
+    (hk : k ≤ H) (hbig : T+H < q)
+    (hah : a ≤ h) (hak : a ≤ k) (hco : M.Coprime a.factorial)
+    (hqa : q ∣ (n+1).ascFactorial h)
+    (hmod1 : c₁ * ((n+1).ascFactorial h : ℤ) ≡ d₁ [ZMOD M])
+    (hmod2 : c₂ * ((m+1).ascFactorial k : ℤ) ≡ d₂ [ZMOD M])
+    (hsmall1 : (n+1).ascFactorial h / a.factorial < M)
+    (hsmall2 : (m+1).ascFactorial k / a.factorial < M) : False := by
+  have hd1 : a.factorial ∣ (n+1).ascFactorial h :=
+    dvd_trans (Nat.factorial_dvd_factorial hah) (Nat.factorial_dvd_ascFactorial (n+1) h)
+  have hd2 : a.factorial ∣ (m+1).ascFactorial k :=
+    dvd_trans (Nat.factorial_dvd_factorial hak) (Nat.factorial_dvd_ascFactorial (m+1) k)
+  have hmod := signed_ratio_transfer hM hcop hratio hmod1 hmod2
+  have heq := reduced_eq_of_congruent_dvd hco hd1 hd2 hmod hsmall1 hsmall2
+  exact private_interval_prime hq hDisj hStart hk hbig hqa (heq ▸ hqa)
+
 end FactorialCapacity
 
 #print axioms FactorialCapacity.binomial_prime_power_le
@@ -285,3 +349,8 @@ end FactorialCapacity
 #print axioms FactorialCapacity.mixed_reduced_eq_of_dvd
 #print axioms FactorialCapacity.mixed_bucket_impossible
 #print axioms FactorialCapacity.short_bucket_card_le
+
+#print axioms FactorialCapacity.signed_mixed_factorial_hits_transfer
+#print axioms FactorialCapacity.signed_ratio_transfer
+#print axioms FactorialCapacity.reduced_eq_of_congruent_dvd
+#print axioms FactorialCapacity.signed_ratio_bucket_impossible
