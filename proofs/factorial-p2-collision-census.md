@@ -97,3 +97,45 @@ For fixed signed targets there is a further reflection restriction. Write \(W_p=
  n!(p-1-n)!\equiv(-1)^{n+1}(1+p(H_n-W_p))\pmod{p^2},
 \]
 by expanding the complementary product and using \(H_{p-1-n}=H_n\bmod p\). Reflection maps the lag-four signed pair to the other quadratic-root pair. If \(n!\equiv-c\bmod p^2\) for fixed \(c\ge2\), the reflected pair cannot also hit either target \(\pm c\) at \(p>c^2+1\), since even reduction modulo \(p\) would require \(c^2\equiv\pm1\bmod p\). For \(c=1\) the additional requirement for this reflected target is \(H_n\equiv W_p\bmod p\). This describes exact correlations among the four indices, not an exclusion of a fixed-target hit at the first pair. Independent AI mathematical check passed.
+
+
+## Actual rows clearing the degenerate lag-four transfer
+
+The special lag-four mechanism can be excluded at infinitely many actual factorial rows simultaneously in both directions, and in one direction on a quantitatively large set. This is a restricted shared-owner exclusion, separate from arbitrary singleton ownership.
+
+Put \(q_+(x)=x^2+5x+5\), \(q_-(x)=x^2-3x+1=q_+(x-4)\). If \(p>n\) owns an opposite-sign square contact between \(n!\) and \((n+4)!\) or between \((n-4)!\) and \(n!\), and both factorial arguments are less than \(p\), then \(p\) must divide respectively \(q_+(n)\) or \(q_-(n)\). (An actual fixed nonzero shift of bounded size with \(p>n\) cannot have a companion argument at least \(p\).) Thus it is enough to find rows where these polynomial values have all prime factors at most \(n\).
+
+**Simultaneous Pell construction.** There are infinitely many such rows. Start \(a=17,b=12,n=775\), satisfying
+\[
+ n=2q_+(a)+a=7q_-(b)+b .
+\]
+Writing \(U=7(4a+11)\), \(V=14b-20\), this is the Pell-type equation
+\[
+ U^2-14V^2=-847,\qquad (U,V)=(553,148)\text{ initially}.
+\]
+Multiply \(U+V\sqrt{14}\) repeatedly by a fixed positive power of the norm-one unit \(15+4\sqrt{14}\) preserving the seed vector modulo \(308\). Such a power exists since the unit's matrix has determinant 1; ten powers already suffice, as iteration of \((U,V)\mapsto(15U+56V,4U+15V)\bmod308\) from \((245,148)\) returns to \((245,148)\) after ten steps. These positive solutions tend to infinity and preserve \(a\equiv17\bmod11\), \(b\equiv12\bmod11\) and the integrality of \(a,b\). The two quadratic definitions of \(n\) remain equal.
+
+At each row we have the exact factorizations
+\[
+ q_+(n)=q_+(a)\,[2n+2a+11],\qquad
+ q_-(n)=q_-(b)\,[7n+7b-20].
+\]
+Both bracketed factors are divisible by 11 (their initial values are 1595 and 5489, and the congruences persist). The first factor in each product is less than \(n\) by construction. The bracket quotients after division by 11 are asymptotic to \(2n/11\) and \(7n/11\), respectively, and hence also less than \(n\) eventually. Both polynomial values are therefore \(n\)-smooth. The resulting rows satisfy the claimed simultaneous clearance. They grow geometrically, giving at least a constant times \(\log X\) rows up to \(X\), for all sufficiently large \(X\). This construction is wholly independent of any smooth-value heuristic.
+
+**Many outgoing-clear rows.** In one direction, for every fixed \(\beta>\log4-1\), at least \(\gg_\beta X/(\log X)^\beta\) rows \(n\le X\) have \(q_+(n)\) \(n\)-smooth. This is a relative-smoothness version of the polynomial-divisor method of [Dartyge–Martin–Tenenbaum, *Polynomial values free of large prime factors* (2001), equation (2.12)](https://personal.math.ubc.ca/~gerg/papers/downloads/PVFLPF.pdf).
+
+Let \(\rho(d)\) count roots of \(q_+\bmod d\). Its Dirichlet series is \(\zeta(s)L(s,\chi_5)/\zeta(2s)\) by the local root counts (including one root mod 5 and none mod 25). The elementary divisor hyperbola estimate for \(1*\chi_5\) followed by the square-divisor Möbius convolution gives \(\sum_{d\le X}\rho(d)\sim C X\) with \(C>0\), and partial summation gives \(\sum_{d\le Y}\rho(d)/d\ll\log(2Y)\). In particular the root mass over \(X/2<d\le X\) is \(\gg X\).
+
+Discard \(d\) with prime factor \(p>X^{1-\epsilon}\) for small fixed \(0<\epsilon<1/2\). Write \(d=bp\), \(b\le X^\epsilon\), \(p\nmid b\). The root count is at most \(2\rho(b)\), and the prime number theorem upper bound gives total discarded mass
+\[
+ \ll \frac{X}{\log X}\sum_{b\le X^\epsilon}\frac{\rho(b)}b
+ \ll \epsilon X+\frac{X}{\log X}.
+\]
+Choosing \(\epsilon\) small preserves \(\gg X\) root mass. For each surviving \(d\), the roots \(n\bmod d\) are paired by \(n\mapsto d-5-n\); the few excluded boundary residues have fixed nonzero polynomial values, and a self-pair would force \(d\mid 5\). Take the smaller member \(0<n\le(d-5)/2\) of each pair. Discard \(n<X^{1-\epsilon/2}\); this removes \(o(X)\) incidences because a fixed \(n\) has at most \(\tau(q_+(n))=X^{o(1)}\) divisors. For the remaining incidences every prime dividing \(d\) is less than \(n\), and \(q_+(n)/d\le n/2+O(1)<n\). Thus every row represented among these incidences is \(n\)-smooth.
+
+Let \(T(n)\) count remaining divisors \(d\in(X/2,X]\) for row \(n\). Then \(\sum_{n\le X}T(n)\gg X\) and \(T(n)\le\Delta(q_+(n))\), the Erdős–Hooley divisor concentration function (the interval has logarithmic width less than one). The Dartyge–Martin–Tenenbaum moment bound (2.12) for one irreducible polynomial gives
+\[
+ \sum_{n\le X}\Delta(q_+(n))^t\ll X(\log X)^{2^t-t-1+o(1)}
+ \quad(t\ge1\text{ fixed}).
+\]
+For \(\beta>\log4-1\), choose \(t>1\) close enough to one that \(2^t-t-1<\beta(t-1)\). The contribution from \(T(n)>(\log X)^\beta\) is then \(o(X)\). Hence at least \(\gg_\beta X/(\log X)^\beta\) distinct rows survive, as claimed. This counts actual factorial rows on which one specific shared-square mechanism cannot occur; it does not prove that their factorial shifts are squarefree.
