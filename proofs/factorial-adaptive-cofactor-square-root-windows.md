@@ -135,3 +135,7 @@ For \(\tau<1/2\) the lower power is closer, and for \(\tau>1/2\) the upper is cl
                             \gg_{h,e} n^{h-m-s}.
 \]
 It is not a claim about an arbitrary prime-power divisor of \(P_h(n)\).
+
+### Upward height range by direct size
+
+For a deterministic smooth co-divisor \(A_n\asymp n^{eA_0}\) of the preceding type, the same one-sided window also excludes actual owners pointwise at larger heights whenever \(p^e>bA_n\) and \(\omega(X)p^{e-1}+1<bA_n\). Indeed the residual equation would require \(p^e\mid bA_n-d\) with \(0<bA_n-d<p^e\), impossible. For instance for fixed rational-center menu and \(\omega(X)=(\log X)^{-2}\), this supplies the interval from a sufficiently large fixed multiple of \(X^{A_0}\) through \(X^{e A_0/(e-1)-\epsilon}\) (any fixed positive \(\epsilon\) with the interval nonempty). Combined with the near-degree theorem, finitely many such deterministic co-divisors can thus furnish a screen at every prime height in a bounded polynomial range. Which screen applies depends on the height, and the residue still has to lie in its specified rational window. In particular this does not imply that every actual owner meets a screen.
