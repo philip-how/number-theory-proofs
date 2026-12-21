@@ -345,6 +345,11 @@ using the retained relative offset inequality \(uW'\le 4v'p/3\). This proves (19
 
 The nonzero-offset hypothesis is essential for the homogeneous cancellation. In the exact-center case \(a=0\) with prime \(p>n,|c|\), the coprime multiplier gives either \(u=p,\ W=v\), or \(u=1,\ W=pv\). In the first case the normalized truncated quotient has absolute value \(|c|D p^{t-e}\), which is at least \(G_1G_2\) since \(p\nmid U\). In the second case its absolute value is \(|c|D/p^e\); the \(p\)-valuation of \(D/G_2\) is at least \(e\) because \(v_p(D)=t(1+v_p(v))\) and \(t\ge e\), while \(G_1\mid c\). Hence the quotient is again at least \(G_1G_2\). The strict nonzero small-size test cannot certify exact-center exclusion either. Enlarged class-sensitive tests must be analyzed separately.
 
+The coefficient \(1/2\) in this last geometric marker obstruction is optimal on integer (not necessarily prime) candidates, even if \(p^2\le N+|c|\) is imposed. Take \(t=\lceil\sqrt n\rceil,\ e=2,\ u=v=1\) and
+\(W_0=\prod_{q\le n/2}q^{\lceil v_q(N)/t\rceil}\).
+Its reduced numerator is \(U=\prod_{n/2<q\le n}q\), while
+\(\theta(n/2)\le\log W_0\le\theta(n/2)+(\log N)/t\).
+Thus both log sizes are \((1/2+o(1))n\). If needed multiply \(W_0\) by a power of 2 to obtain \(W\ge Ut\) with \(\log W=(1/2+o(1))n\); this does not alter \(U\). Then \(p=W+1,a=1\) satisfies the marker with \(Y=1\), since \(Ut/(WG_1)\le1\), and \(p^2\le N+|c|\) for large \(n\). The denominator can be enormous, so this establishes neither the full size test nor an exclusion at a prime.
 
 ## 8. Sharp asymptotics for every fixed carry depth
 
