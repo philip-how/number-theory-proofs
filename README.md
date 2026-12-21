@@ -4,6 +4,8 @@ Proofs, LaTeX sources, and Lean formalizations collected in December 2026. The g
 
 ## Selected results
 
+- **Exact graded denominator obstructions at genuine factorial cofactors.** Bounded low-support rational sums satisfy polynomial identities that force the owner into the denominator and separate numerator sizes by a factorial-scale ratio. For sufficiently deep rational powers the support and height caps disappear: bounded signed sums are excluded at every actual prime-square owner; ratios have further pointwise and density restrictions. Uses the checked radical inequalities and does not exclude unrestricted cofactors. [Proof](proofs/factorial-graded-rational-cofactor-representations.md)
+
 - **One actual square contact per prime near the factorial midpoint.** The pointwise logarithmic window works simultaneously for all subpower-size signed shifts, not just the unit shifts. [Proof](proofs/factorial-mixed-shift-midpoint-reconstruction.md)
 - **Prime exclusions at many rational factorial slopes.** On almost every row, growing families of bands exclude even first-power divisors for fixed or bounded-power-free shift menus. Arbitrary signed menus also have square-divisor bounds. Neither result controls primes outside the bands. [Integer shifts](proofs/factorial-growing-rational-anchor-square-count.md) · [Polynomial shifts](proofs/factorial-rational-anchor-polynomial-targets.md)
 - **Nonintegral roots of consecutive-product derivatives.** The only possible root outside the local integers is the half-integer midpoint at 2, for even length and an odd derivative. The valuation formulas also remove the reflection exception for paired factorial cube divisors in short rational bands. [Proof](proofs/factorial-derivative-rational-roots.md)
