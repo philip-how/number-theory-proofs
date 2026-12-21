@@ -2,7 +2,7 @@
 
 This file formalizes the **arithmetic** inequality (19) in [the factorial maximal-root note](../../proofs/factorial-maximal-root-asymptotic.md). It does not formalize the prime number theorem, the analytic carry asymptotics, an actual square-divisor exclusion beyond the marker, or the open fixed-shift squarefreeness problem.
 
-The final theorem is `FactorialMarker.rational_marker_bound`. For a reduced rational packet `N/W^t = U/D`, a nonzero integer absolute offset `a = |vp − uW|` with `4a ≤ uW`, and the positive leading size-marker hypothesis, it proves the integer inequality
+The general theorem is `FactorialMarker.rational_marker_bound`; `FactorialMarker.factorial_rational_marker_bound` specializes it to `N=n!` and proves the radical is exactly the product of primes through `n`. For a reduced rational packet `N/W^t = U/D`, a nonzero integer absolute offset `a = |vp − uW|` with `4a ≤ uW`, and the positive leading size-marker hypothesis, it proves the integer inequality
 
 `9 rad(N) ≤ 16 c Y p²`.
 
