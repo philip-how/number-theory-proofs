@@ -2,6 +2,8 @@
 
 *AI-assisted proof note, December 2026. The shared-factor bounds are unconditional. They do not exclude isolated square divisors.*
 
+**Relationship to the existing support theorem.** The earlier [common-factorial support note](factorial-prime-support-common-factorial.md) already proves the leading coefficient `(2−log 3)/r` for a fixed shift menu, the direct dyadic density bound, and a sharper secondary coefficient for the first logarithmic weight. The binomial/private-prime bucket proof below is an alternative elementary derivation of that leading coefficient, not a new threshold. Its additional contributions are the fixed iterated-log weight family, the explicitly localized support-envelope version, and the linked Lean checks of finite arithmetic lemmas. Consult the earlier note for its stronger second-order criteria and harmonic-label refinements.
+
 Fix \(U>1\) and a finite set of nonzero integer shifts. Suppose \(k\ge2\) distinct indices \(n_i\in[X,UX]\) have shifts \(c_i\) in that menu, and let \(G\) be the part of their common gcd \(\gcd_i(n_i!+c_i)\) supported on primes exceeding \(\max n_i\). For fixed shifts, the factors excluded from \(G\) are bounded uniformly: if \(p\le\max n_i\) divides the common gcd, use the row at the largest index, where a fixed \(p\mid c_i\) eventually occurs to exactly its valuation in \(c_i\). In particular, this statement controls the full common gcd up to a bounded factor for fixed shifts.
 
 For fixed \(k\), we prove
