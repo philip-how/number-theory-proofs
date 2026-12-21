@@ -139,3 +139,34 @@ It is not a claim about an arbitrary prime-power divisor of \(P_h(n)\).
 ### Upward height range by direct size
 
 For a deterministic smooth co-divisor \(A_n\asymp n^{eA_0}\) of the preceding type, the same one-sided window also excludes actual owners pointwise at larger heights whenever \(p^e>bA_n\) and \(\omega(X)p^{e-1}+1<bA_n\). Indeed the residual equation would require \(p^e\mid bA_n-d\) with \(0<bA_n-d<p^e\), impossible. For instance for fixed rational-center menu and \(\omega(X)=(\log X)^{-2}\), this supplies the interval from a sufficiently large fixed multiple of \(X^{A_0}\) through \(X^{e A_0/(e-1)-\epsilon}\) (any fixed positive \(\epsilon\) with the interval nonempty). Combined with the near-degree theorem, finitely many such deterministic co-divisors can thus furnish a screen at every prime height in a bounded polynomial range. Which screen applies depends on the height, and the residue still has to lie in its specified rational window. In particular this does not imply that every actual owner meets a screen.
+
+## 5. Growing product length: uniform exclusion of rational resonances
+
+The rational-resonance part has a superpolynomial-height version without invoking a growing-degree exponential-sum estimate. Fix \(e\ge2\) and \(b\ge1\), and allow \(h=em\) to grow subject to
+\[
+                 e\le h\le \frac{e\log n}{8\log\log n}.
+\]
+Let \(T_h\) be the polynomial part of \(P_h(x)^{1/e}\). Its coefficients have common denominator dividing \(D_h=e^m m!\): expand \(x^m(1+S(x^{-1}))^{1/e}\), with \(S\) integral and constant term zero, and note that \(\binom{1/e}{j}\) has denominator dividing \(e^j j!\) for \(j\le m\). For a quantitative tail bound, use the exterior analytic branch and Cauchy's coefficient estimate on \(|x|=2h\). Its magnitude is at most \((3h)^m\); hence, for \(n\ge4h\),
+\[
+ 0<T_h(n)-P_h(n)^{1/e}
+          \le (3h)^m\frac{2h/n}{1-2h/n}.
+\]
+The strict positivity follows from the negative centered Laurent coefficients proved above, whose series converges throughout the relevant real exterior domain. The same polynomial part is preserved under the center translation. Uniformly over this growing range,
+\[
+ D_h\ll n^{1/8+o(1)},\qquad
+ D_h\big(T_h(n)-P_h(n)^{1/e}\big)\ll n^{-3/4+o(1)} .
+\]
+
+Consequently, for all sufficiently large \(n\), there are no positive integers \(K,p,d\) with \(p>n\),
+\[
+ (b/K)^{1/e}\in\mathbb Q,\quad
+             bP_h(n)-Kp^e=d,\qquad 0<d\le n^{-1/2}p^{e-1}+1.
+\]
+Indeed write \((b/K)^{1/e}=u/v\) reduced, so \(u^e\mid b,\ v^e\mid K\). The discrepancy between the actual integer \(p\) and \((u/v)T_h(n)\), multiplied by \(D_h v\), is at most
+\[
+ O\left(D_h(n^{-1/2}+1/p^{e-1})+
+              D_h u\,|T_h(n)-P_h(n)^{1/e}|\right)=o(1).
+\]
+Both quantities become integral after multiplication by \(D_h v\); hence they are equal. But then \(d=b(P_h(n)-T_h(n)^e)<0\), a contradiction.
+
+Via the exact low-residue identity in Section 2 this rules out the specified one-sided windows at actual owners with a rational \(e\)-th-root quotient even for growing \(h\). For example the matched prime scale \(p\asymp n^{h/e}\) can reach \(\exp(\Theta((\log n)^2/\log\log n))\). No analogous growing-degree uniform discrepancy is claimed for irrational quotient labels.
