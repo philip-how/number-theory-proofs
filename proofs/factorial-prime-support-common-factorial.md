@@ -211,3 +211,94 @@ There is also an exact-coefficient version of the criterion. Put \(S_0(X)=\sum_{
 If \(S_0\) is bounded, which is weaker than boundedness of \(S_2\), a diverging deficit in \((2-\log3)S_1+(\log3)S_2\) below \(r|C|\log_3 X\) along a subsequence suffices for infinitely many good values in a single fixed shift of the finite menu.
 
 For illustration, the eventual support envelope \(K(t)=\#\{p\in\mathcal B:\log p\le t\}\ll t/(\log t)^2\) implies \(S_2\) is bounded by partial summation, since \(\log\log t/[t(\log t)^2]\) is integrable at infinity. Stronger regular envelopes were already examined above. The new criterion only needs bounded \(S_2\) (or controlled \(S_2\) compared with the deficit), and a diverging deficit along some subsequence, even with highly irregular \(K(t)\).
+
+## Improved leading transfer for restricted harmonic-label families
+
+The actual contact condition sometimes carries information on a separate, first-order harmonic label. Exploiting that label improves the leading support criterion for the resulting **selected** subset of square or higher-power owners.
+
+For an odd prime \(p\) and physical index \(0\le n<p\), write
+\[
+ H_n^{(p)}=\sum_{1\le i\le n} i^{-1}\pmod p .
+\]
+Fix \(r\ge2\), and let \(C\) be a finite menu of distinct nonzero signed \(r\)-free shifts. At each prime choose a union of \(J(p)\) cyclic intervals in \(\mathbb F_p\), each of diameter at most \(Y(p)\) in the integer cyclic ordering. Retain an arbitrary subset of actual contacts \(p^r\mid n!+c,\ c\in C\), whose harmonic labels belong to this union. Require, with fixed \(\gamma,\eta\ge0\) satisfying \(3\gamma+\eta<1\),
+\[
+ J(p)\ll(\log p)^\gamma,\qquad Y(p)+1\ll(\log p)^\eta .
+\]
+Let \(K_{\rm sel}(T)\) count the primes with \(\log p\le T\) that support at least one retained late contact, and suppose
+\[
+ \beta_{\rm sel}=\limsup_{T\to\infty}
+                     K_{\rm sel}(T)(\log T)^2/T<\infty.
+\]
+Then the number of retained contacts (counting the prime as a label, so possibly overcounting bad row-shift pairs) in \(N\le n<2N\) is at most
+\[
+ \left[\frac{\beta_{\rm sel}}r
+       \big(1+3\gamma+\eta-\log(2+3\gamma+\eta)\big)+o(1)\right] N.     \tag{6}
+\]
+In the case of exact harmonic labels take intervals consisting of singletons and \(\eta=0\). In particular boundedly many exact labels, or boundedly many clusters of bounded diameter, give the smaller coefficient \((1-\log2)/r\) in place of \((2-\log3)/r\). The proof only uses \(\sum_p J(p)\ll M T^\gamma\) in each log-prime dyad \(T\le\log p<2T\) with \(M\) selected support primes, so the pointwise bound on \(J\) can also be replaced by this average bound.
+
+For example, **stationary square contacts** are those with \(H_n^{(p)}=W_p\), \(W_p=((p-1)!+1)/p\bmod p\). At a physical contact \(n!\equiv-c\bmod p^2\), reflection with \(s=p-1-n\) gives
+\[
+ c(-1)^s s!\equiv1+p(H_s^{(p)}-W_p)\pmod{p^2},\qquad H_s^{(p)}=H_n^{(p)}.
+\]
+Indeed the reflected tail product is \((-1)^s s!(1-pH_s^{(p)})\) modulo \(p^2\), and the full product is the Wilson quotient expansion. Thus the stationary contacts are exactly those where the reflected reciprocal congruence also lifts to depth two. This is the singleton-label case of (6), even if the selected contact itself has higher depth. General physical square owners need not be stationary.
+
+For an application separate actual contacts into the selected class and its complement, and use \(\beta_{\rm rest}\) for the usual support parameter of the complement. A prime may contribute to both supports; the upper bound is valid in that case too. If
+\[
+ \beta_{\rm sel}(1+3\gamma+\eta-\log(2+3\gamma+\eta))
+    +\beta_{\rm rest}(2-\log3)<r|C|,
+\]
+then at least one fixed shift in \(C\) has infinitely many \(r\)-free values, by adding (6) to the previous general transfer. Neither support hypothesis nor harmonic complexity restriction is established for unrestricted owners.
+
+### Low-height contact count using resultants
+
+As before all late owners exceed their physical row, and for each \(n,p\) there is at most one shift in \(C\). Fix a dyad \(T\le\log p<2T\), with \(M\) selected supported primes; assume \(T\ge\log N\), since \(p>N\) for these rows. Assign each retained contact deterministically to one containing interval. At each prime split the resulting lists by interval and by fixed shift \(c\in C\). For two adjacent rows \(n,n+h\) of any one list, the same-shift transfer gives
+\[
+ P_h(n)\equiv1\pmod{p^r},\qquad
+ P'_h(n)\equiv H_{n+h}^{(p)}-H_n^{(p)}\pmod p ,
+ \quad P_h(X)=\prod_{i=1}^h(X+i).
+\]
+The latter difference has an integer representative \(d\) with \(|d|\ll T^\eta\), even if the cluster wraps around the cyclic origin. The case \(h=1\) is impossible for late physical rows, since \(n+1\equiv1\bmod p\) would force \(n=0\). For \(h\ge2\), \(F_h=P_h-1\) is irreducible over \(\mathbb Q\): in a proper monic integer factorization \(F_h=f g\), the values of \(f,g\) at the \(h\) distinct roots of \(P_h\) are \(\pm1\) with product \(-1\), so \(f+g\) vanishes at all these roots despite being a nonzero polynomial of degree less than \(h\). Thus
+\[
+                  R_{h,d}=\operatorname{Res}(F_h,P_h'-d)\ne0.
+\]
+The complex roots of \(F_h\) have modulus at most \(h+2\), by the product bound outside the disk, and evaluation of the derivative at these roots yields
+\[
+        \log\max(2,|R_{h,d}|)\ll h^2\log(2h)+h\log(2+|d|).
+\]
+
+Each distinct physical start \(n\) satisfying the two displayed congruences contributes at least one unit of \(p\)-valuation to \(R_{h,d}\). Indeed, multiplication by \(P_h'-d\) on the free \(\mathbb Z_p\)-module \(\mathbb Z_p[X]/(F_h)\) has determinant the resultant. The evaluations at the distinct common residual roots give a surjection of its cokernel onto a copy of \(\mathbb F_p\) for each such root (Vandermonde interpolation). The resultant's \(p\)-valuation is at least the dimension of this quotient. Distinct physical starts are distinct residues because \(n<p\).
+
+Sum over all \(h\le H\) and \(|d|\ll T^\eta\). Whenever \(1\le H\le N\) and \(T\) lies in the low logarithmic range specified below, the total number of short adjacent pairs over all these primes and lists is
+\[
+                    \ll \frac{T^\eta H^3\log N}{T}.
+\]
+The factor \(1/T\) comes from \(\log p\ge T\). There is no \(J(p)\) multiplier in this short-pair estimate: actual starts with their gap and prime charge at most the corresponding root multiplicity budget, since a fixed row has at most one shift and the interval assignment is deterministic. Each list has at most \(1+N/H\) hits not preceded by a short adjacent gap. Their total is \(O_C(M T^\gamma(1+N/H))\), or the same bound using the stated average list count. In the exact-label case \(d=0\) throughout, and the earlier discriminant method gives the same order of estimate.
+
+### Summation and the improved leading coefficient
+
+Write
+\[
+ a=\frac1{2+3\gamma+\eta}>\frac13,\qquad T_0=N^a\log N.
+\]
+For \(T\le T_0\), the support envelope gives \(M\ll T/(\log T)^2\) on each nonempty log-dyad. Choose
+\[
+ H\asymp\left(\frac{N T^{2+\gamma-\eta}}{(\log T)^2\log N}\right)^{1/4}.
+\]
+This tends to infinity uniformly for \(\log N\le T\le T_0\) and is bounded by \(N^{1/2+o(1)}<N\), since \(a(2+\gamma-\eta)\le1\); rounding is harmless. Combining the short and long counts gives in such a dyad
+\[
+ \ll \frac{T^{1+\gamma}}{(\log T)^2}
+       +\frac{N^{3/4}T^\nu(\log N)^{1/4}}{(\log T)^{3/2}},
+       \qquad \nu=(2+3\gamma+\eta)/4<3/4 .
+\]
+For \(T\le N^{a/2}\), the second term is at most \(N^{7/8}(\log N)^{1/4}\) since \(a\nu=1/4\), so summing even \(O(\log N)\) dyads is negligible. For \(N^{a/2}\le T\le T_0\), \(\log T\asymp\log N\), and the geometric sum in \(T\) is dominated by the upper endpoint, giving \(O(N(\log N)^{\nu-5/4})=o(N)\). The first term sums to \(o(N)\) because \(a(1+\gamma)<1\). Thus the selected contact total below this logarithmic cutoff is \(o(N)\); unlike the generic cutoff, it reaches exponent \(a>1/3\).
+
+Above \(T_0\) use the elementary common-factorial occupation estimate for arbitrary retained subsequences, proved previously. Under \(K_{\rm sel}(T)\le(\beta_{\rm sel}+\epsilon')T/(\log T)^2\), partial summation of the main per-prime capacity gives
+\[
+ \frac{\beta_{\rm sel}+\epsilon'}{r}
+       \int_a^1\frac{1-u}{u^2}\,du
+ =\frac{\beta_{\rm sel}+\epsilon'}{r}
+                   (1+3\gamma+\eta-\log(2+3\gamma+\eta)).
+\]
+For clarity, use the earlier elementary occupation estimate up to \(T=N\) with \(x=\log(2N)\), multiplicity \(O(\log N)\), and the optimized retained-gap cutoff; its total weighted error in the count is \(O(N/\log N)\) under the same envelope. Above \(N\) use the original spacing \(O(1+N\log N/T)\), through the size cutoff \(T=O_r(N\log N)\), for \(o(N)\) more contacts. The lower integration endpoint is \(\log T_0/\log N=a+o(1)\); the associated endpoint and support-envelope errors are \(o(N)\). Letting \(\epsilon'\) tend to zero proves (6).
+
+The result concerns actual selected factorial contacts, including stationary square owners; it does not prove that the unrestricted contact support has low harmonic-label complexity.
