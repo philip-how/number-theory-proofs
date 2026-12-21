@@ -8,6 +8,8 @@ The final theorem is `FactorialMarker.rational_marker_bound`. For a reduced rati
 
 Here `rad(N)` is the product of the distinct prime divisors of `N`. No primality of `p` is needed for this arithmetic statement. The abstract theorem uses positive natural `c` for the absolute shift.
 
+The supplementary theorem `FactorialMarker.zero_offset_size_barrier` proves that the strict size test cannot give an exclusion at an exact rational center `vp = uW` when `p` is prime and does not divide `N`. It proves the required inequality after clearing the denominator `p^e`, not a claim about cancellation-based enlarged tests.
+
 ## Reproduce
 
 Lean 4.29.0, Mathlib commit `8a178386ffc0f5fef0b77738bb5449d50efeea95` (the same pin as the companion Erdős 393 project).
