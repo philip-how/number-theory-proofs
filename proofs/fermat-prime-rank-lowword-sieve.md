@@ -120,3 +120,46 @@ The Type II sum has coefficients a_k=sum_{h|k; h<=V}mu(h), b_m=von Mangoldt(m), 
 where pi_t(X) counts primes X<r<=2X with r=t mod d. In the p-divisibility event d|(gru+1), each such t has exactly one compatible u_0 mod d (r is prime >d, and g is a power of 2). Summing over all unit residues t gives main Z/d, Z=pi(X,2X) T'/M≍X/(H log X). Crucially the AP main terms sum to the ordinary prime count, exactly, regardless of how primes are distributed among these APs. The remainder is O(d (X/log X)exp(-c_5 Lambda)+pi(X,2X)/M).
 
 **One-dimensional sieve.** Now sieve the second prime p only, with local bad density g(q)=1/q for odd q, and odd squarefree weights supported on d<=z=exp(c_6 Lambda). The normalizer is ≫log z, by the same Euler-product Markov argument as in §4 (using inclusion probability 1/q); the weights are bounded by d. For pair moduli [d1,d2]<=z² the total error is O((X/log X)exp(-c_5 Lambda) z^6) plus O((X/log X) z^4/M). The allowable constants c,c_0,c_6 can be chosen small enough that these are o(X/(H log X Lambda)); the second bound uses M>X^(7/8), Lambda<=log X/4. Consequently the number of prime pairs in a single p residue class is O(X/(H log X Lambda)). Sum the O_e(H) residue classes. This includes actual owners and proves the result. It excludes prescribed cofactor low words only, not all Wieferich primes of these ranks.
+
+## 9. Low binary words depending algebraically on the prime rank
+
+This extends the fixed-menu sieve of §1. It restricts actual repeated primitive prime owners, without assuming such owners normally satisfy the low-word test.
+
+Fix s>=0, C=2^(s+1), fixed integer e>=2, A>=1, 0<beta<1. Let r∈[X,2X] be odd prime, p^e | 2^(2^s r)+1 be a nonseed owner, and p<=C_1 X^A. As in the original note, ord_p(2)=Cr, p=Cr t+1 with integer t≤T=O(X^(A-1)), and p is Wieferich of depth at least e. Set Q=(2^(2^s r)+1)/p^e and L=2^floor(beta log_2 X). The actual low congruence is Q≡(1+Ct r)^(-e) mod L.
+
+Let F(R,V)∈Z[R,V], and suppose F(R,1) reduced modulo 2 is nonzero. Write m for the multiplicity of R=1 in this reduction (possibly zero). Then the number of prime ranks r admitting such an owner with F(r,Q)≡0 mod L is zero for large X when m=0, and otherwise
+  O_{F,s,e,beta,C_1}( X^(A-beta/m) / (log X)^2 ).
+In particular, it is o(X/log X) whenever beta/m>=A-1, including equality. A fixed finite family of such tests is allowed, and a menu of at most X^eta tests with uniformly bounded degrees and root multiplicity at most m gives the exponent A+eta-beta/m, provided the reduction is nonzero for every test. Constants do not depend on coefficient heights. This includes Q≡r mod L and Q≡P(r) mod L whenever P(1),P'(1) are odd (m=1), even though the low words then range over a number of classes that grows with X.
+
+Proof. For fixed t clear denominator:
+  G_t(R)=(1+CtR)^(e d) F(R,(1+CtR)^(-e))∈Z[R],  d=deg_V F.
+Its reduction modulo 2 is F(R,1), since C is even. Thus its 2-adic Gauss norm is 1 and this reduction has fixed odd residue root multiplicity m. If m=0 no odd R can solve the congruence even modulo 2.
+
+Here is a uniform elementary root cover when m>=1. Factor G_t over an algebraic closure of Q_2 (using a finite splitting extension). Write G_t(R)=c∏(R-alpha_i), counted with multiplicity. Multiplicativity of the nonarchimedean Gauss norm gives |c|_2∏max(1,|alpha_i|_2)=1. For |R|_2=1, factors with |alpha_i|_2>1 contribute their exact constant |alpha_i|_2, so |G_t(R)|_2=∏_{|alpha_i|_2≤1}|R-alpha_i|_2. To see exactly how many factors can have nontrivial valuation at odd integers, rewrite large-root factors as (-alpha_i)(1-R/alpha_i), normalize their constants together with c to a unit, and reduce over the residue field of the splitting extension. The large-root factors reduce to 1. The remaining linear factors reduce as R-bar(alpha_i), so precisely m of the integral roots, counted with multiplicity, reduce to 1. All other integral roots have |R-alpha_i|_2=1 at odd R. Thus v_2(G_t(R))>=k for k=floor(beta log_2 X) implies v_2(R-alpha_i)>=k/m for at least one of those m designated roots. For any fixed alpha_i, two integers satisfying this latter inequality differ by a multiple of 2^ceil(k/m), by the ultrametric inequality and the integrality of v_2 on rational integers. Hence all solutions in odd integers lie in at most m residue classes modulo M=2^ceil(k/m), even when the root is not rational or is repeated. The cover is uniform in t and coefficient sizes. The argument proves a cover, not equality.
+
+For each resulting class, write r=r_0+M y. Here M≈L^(1/m) and y ranges over an interval of length ≈X/M≥c X^(1-beta) tending polynomially to infinity. The two prime values r_0+My and C t(r_0+My)+1 again have exactly two distinct forbidden classes at every odd prime q not dividing t, and one at q|t. The uniform two-linear-form upper bound in the original note gives
+  O_{s,beta}( X/(M (log X)^2) · t/phi(t) )
+for each class. For completeness the Selberg normalizer lower bound follows by restricting to q<=z^(1/8) in its product ∏(1+ν(q)/(q-ν(q))), and normalizing these weights to independent Bernoulli inclusion probabilities ν(q)/q. The mean log of the resulting divisor is at most 2 log(z^(1/8))+O(1), so a constant fraction has divisor <=z by Markov. Mertens gives the product >> (log z)^2 /∏_{odd q|t}(q-1)/(q-2), and the latter correction is O(t/phi(t)). The standard Selberg weights are bounded by ∏_{q|d}q/(q-ν(q))≤d over odd squarefree d≤z, and the residue error for modulus [d_1,d_2] is O(ν([d_1,d_2]))≤O(d_1d_2). Thus total error O(z^6) is absorbed using z=(X/M)^(1/12). Uniformity holds for fixed s,beta and any t,r_0, M in this range.
+Summing over at most m classes and t≤T uses ∑_{t≤T}t/phi(t)≪T and yields O(XT/(L^(1/m) (log X)^2)). The claimed row bound follows with p=1+Cr t and the prime-rank interval.
+
+A generalization useful for changing screens: allow F=F_t(R,V) to depend arbitrarily on t provided its degrees are uniformly bounded, F_t(R,1) mod2 is nonzero and odd-root multiplicity ≤m. The same root cover and bound are unchanged. One may even directly impose any polynomial congruence in (r,p,Q,t) that after eliminating p=1+Ct r and Q=(1+Ct r)^(-e), clearing denominator, has a 2-adic unit normalized reduction with odd-root multiplicity at most m; if coefficient contents varying with t are divided out, the congruence modulus must be reduced by their valuation. This last formulation is an immediate application of the same root-cover lemma, not an unconditional incidence estimate for arbitrary screens.
+
+No assertion is made that all actual owners satisfy a lowword algebraic condition of bounded degree, or that uncontrolled common-Wieferich owner rows are rare.
+
+### Actual normalized cofactor quotient at prime ranks
+
+There is a natural rank-dependent coordinate that obeys an additional exact integer identity, and is not the original cofactor low word. Write F_s=2^(2^s)+1. Fermat's little theorem at rank r and p≡1 modr imply Q≡F_s modr, so
+  U=(Q-F_s)/r
+is an integer at every actual owner. For fixed s, U is divisible by C=2^(s+1) on sufficiently late rows: p≡1 mod C implies Q≡1 mod C, while F_s≡1 mod C since 2^s>=s+1. A prescribed low word u≡U mod L must thus be divisible by C.
+
+For fixed t and prescribed u, the actual necessary congruence is
+  H_{t,u}(r)=(1+Ct r)^e(F_s+u r)-1≡0 mod L.
+Its constant term F_s-1=2^(2^s) is independent of t and u. Thus the content valuation h of H_{t,u} is at most 2^s, and after dividing by 2^h the modulus is reduced only by the fixed factor 2^h. Moreover every coefficient of R^j for j>=1 has 2-adic valuation at least j(s+1), by the binomial expansion and C|u. Consequently the normalized reduced degree is at most
+  m_* = min(e+1, floor(2^s/(s+1))).
+This bound is >=1. If R=1 is not a root of the normalized reduction there are no eligible odd ranks; otherwise apply the preceding root-cover lemma with multiplicity at most m_* and modulus 2^(k-h), so there are at most m_* progressions mod a power of 2 comparable (with constants depending on s,e) to L^(1/m_*). The same uniform two-prime sieve and summation over t then give
+  O( X^(A+eta-beta/m_*) / (log X)^2 )
+actual prime ranks with a normalized cofactor quotient U mod L in a prescribed menu of at most X^eta residues, independent of r. All constants depend on fixed s,e,beta,C_1. The critical endpoint beta/m_*>=A-1+eta is included as before.
+
+For s=0,1,2 the degree bound is exactly one. The simpler explanation is that all quadratic and higher terms are divisible by a larger fixed power of 2 than the constant term; a unit normalized reduction thus has an odd root only if its linear term is present with coefficient 1 mod2, and that root is simple. Therefore for the first three dyadic colors the normalized quotient lowword restriction gives the same near-quadratic cutoff as an independent prescribed cofactor lowword, despite its genuine dependence on the prime rank. For s=3 the bound m_*<=2; at larger fixed colors it never exceeds e+1.
+
+This additional result is an exclusion on a natural actual integer coordinate U. It does not establish small lowword menus for U, and therefore does not remove unrestricted primitive square owners.
