@@ -320,6 +320,32 @@ For \(\epsilon\ge1\) even the logarithmic exponent in (14) is sharp for the geom
 
 The result does not rule out an owner in an individual marker. It shows why even massively many exact packet and moderate rational-center tests leave almost the entire candidate-prime space outside their geometry. In particular it does not handle arbitrarily large multiplier heights or stronger bounds based on exact cancellation instead of the positive size marker.
 
+
+### Unrestricted rational overpacking: a pointwise lower height barrier
+
+A different obstruction holds without any multiplier-height bound and even without exact packing. Let \(W,u,v\) be arbitrary positive integers, \((u,v)=1\), \(t\ge e\ge2\), \(N=n!\), \(N/W^t=U/D\) in lowest terms, \(p\) a positive integer, \(a=vp-uW\ne0\), \(|a|\le uW/4\), and \(k=t-e+1\). Put \(G_1=\gcd(U,|c|u^t)\), \(G_2=\gcd(D,v^e)\). Suppose the positive normalized leading marker satisfies
+\[
+     \frac{U t^{e-1}|a|^k v^e}{uW G_1G_2}\le Y .
+\]
+Then, independently of \(t,W,u,v\),
+\[
+               \exp(\theta(n))=\operatorname{rad}(n!)
+                     \le (16/9)|c|Yp^2. \tag{19}
+\]
+In particular for \(Y=\exp(o(n))\), no nonzero-offset positive marker of this form can reach \(p<\exp((1/2-o(1))n)\). This is a limitation of the marker method, not a restriction on actual square-owning primes.
+
+To prove it, cancel \(d=\gcd(W,v)\) and replace \(W,v,a\) by \(W'=W/d,v'=v/d,a'=a/d\). Set \(g_0=\gcd(D,d^t)\); the new reduced ratio is \(U'=Ud^t/g_0,\ D'=D/g_0\), and \(G_1'=\gcd(U',|c|u^t)\ge G_1\) (in divisibility). Also \(g_0\gcd(D',v'^e)\ge G_2\) in divisibility: for each prime, the exponent of the left side is \(\min(v_q(D),v_q(g_0)+e v_q(v'))\), and \(v_q(g_0)=\min(v_q(D),t v_q(d))\) with \(t\ge e\). By \(k+e-1=t\), the new normalized marker is no larger than the old one (the powers of \(d\) cancel exactly). And \(D'\mid W'^t\), whereas \((W',v')=1\), so \(\gcd(D',v'^e)=1\).
+
+Every prime dividing \(N\) either divides \(c u W'\) or remains in \(U'/G_1'\). Therefore \(\operatorname{rad}N\le |c| uW'\,U'/G_1'\). Since \(a'\) is a nonzero integer,
+\[
+ \operatorname{rad}N\le |c|Y (uW')^2/(t^{e-1}|a'|^k (v')^e)
+     \le (16/9)|c|Yp^2 (v')^{2-e}\le (16/9)|c|Yp^2 ,
+\]
+using the retained relative offset inequality \(uW'\le 4v'p/3\). This proves (19).
+
+The nonzero-offset hypothesis is essential for the homogeneous cancellation. In the exact-center case \(a=0\) with prime \(p>n,|c|\), the coprime multiplier gives either \(u=p,\ W=v\), or \(u=1,\ W=pv\). In the first case the normalized truncated quotient has absolute value \(|c|D p^{t-e}\), which is at least \(G_1G_2\) since \(p\nmid U\). In the second case its absolute value is \(|c|D/p^e\); the \(p\)-valuation of \(D/G_2\) is at least \(e\) because \(v_p(D)=t(1+v_p(v))\) and \(t\ge e\), while \(G_1\mid c\). Hence the quotient is again at least \(G_1G_2\). The strict nonzero small-size test cannot certify exact-center exclusion either. Enlarged class-sensitive tests must be analyzed separately.
+
+
 ## 8. Sharp asymptotics for every fixed carry depth
 
 The power-saving bound (10) has a more precise explanation: the prime masses at the different carry depths occur on distinct scales. For every fixed integer \(r\ge1\) set
