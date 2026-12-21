@@ -85,6 +85,8 @@ Using the [checked effective-abc exact-once mass estimate](shifted-rows-local-pr
 
 ## A stronger cumulative witness criterion and iterated-logarithm weights
 
+The finite arithmetic behind the short-gap rigidity, including the sufficient integer growth inequality, private-prime argument, actual factorial transfer, and finite bucket-cardinality bound, is now [kernel-checked in Lean 4](../formal/FactorialCapacity/BUILDING.md). The asymptotic counting and integrals remain conventional proofs.
+
 The following unconditional refinement improves the previous \(\log^*Y\) cumulative necessary lower bound to a triple logarithm, with an explicit constant, and supplies weaker sufficient hypotheses for fixed-shift infinitude. The proof uses the actual factorial transfer at a prime power and elementary binomial valuations; no abc or prime-gap theorem is required. It does not prove that any of these hypotheses holds.
 
 Let \(\log_j\) denote \(j\)-fold natural logarithms, with all weights below restricted to sufficiently large arguments. Fix \(k\ge1\) and put
@@ -198,3 +200,35 @@ Indeed set \(z=\log Y\) and \(f(z)=\log z/z\). If \(W_c(e^z)\le A z/(\log z)^2\)
  \ \le (A+o(1))\log\log z .
 \]
 Compare (8) and let \(A\) decrease to the counting limsup. Thus in the eventual-failure case the number of distinct square owners must exceed \((2.2188-o(1))\log Y/(\log_2Y)^2\) for arbitrarily large \(Y\). This is a stronger *limsup* count requirement than the earlier pointwise lower bound of order \((\log Y/\log_2Y)^{1/3}\); it is not a pointwise bound at every cutoff. Conversely a counting limsup \(A<1/C_*\) guarantees a positive upper natural density of squarefree rows, at least \(1-C_*A\), even when the original weight sum in (6) is not known to converge. No estimate on the true counting limsup is proved here.
+
+## Simultaneous capacity for a fixed menu of shifts
+
+The constant in (7) is not multiplied by the size of a fixed finite menu. Let \(C\) be any finite set of distinct nonzero squarefree integers, with signed shifts evaluated at sufficiently large indices. Put
+\[
+ \mathcal S_C=\bigcup_{c\in C}\mathcal S_c,\qquad
+ W_C(Y)=|\{p\in\mathcal S_C:p\le Y\}|.
+\]
+For each fixed \(k\), uniformly as \(p\to\infty\),
+\[
+       \sum_{\substack{n<p,\ c\in C\\p^2\mid n!+c}} w_k(n)
+                        \le (C_*+o_C(1)) V_k(p). \tag{10}
+\]
+If \(\rho_c\) is the lower natural density of the nonsquarefree rows for shift \(c\), then
+\[
+ \liminf_{Y\to\infty}
+     \frac{\sum_{p\in\mathcal S_C,\ p\le Y}V_k(p)}{\log_{k+2}Y}
+          \ge \frac{\sum_{c\in C}\rho_c}{C_*},\qquad
+ \limsup_{Y\to\infty}\frac{W_C(Y)(\log_2Y)^2}{\log Y}
+          \ge \frac{\sum_{c\in C}\rho_c}{C_*}. \tag{11}
+\]
+In particular, if eventual nonsquarefreeness holds for *all* these shifts, the right-hand side of both inequalities is \(|C|/C_*\), with primes in the union counted only once. Conversely, a counting limsup \(A<|C|/C_*\) for the union guarantees at least one fixed \(c\in C\) has upper squarefree density at least \(1-C_*A/|C|>0\); no determination of which shift by the proof is required.
+
+To prove (10), list all the same-prime labels \((n,c)\) in increasing order of \(n\). For large \(p\) at most one label occurs at any row, since \(p^2>\max_{c,d\in C}|c-d|\). For two consecutive labels \((n,c),(m,d)\), the gap product \(A=m!/n!\) satisfies
+\[
+                         p^2\mid cA-d.
+\]
+The integer on the right is nonzero for sufficiently large \(n\), as \(A\ge n+1\) and the menu is fixed. Thus \(\log A\ge2\log p-O_C(1)\), the same raw gap bound to leading order. At the bottom of the logarithmic range the factorial-height spacing is similarly \(2\log p-O_C(1)\).
+
+In the middle-range proof of (7), keep the length buckets and blocks of starting rows, and additionally partition the short gaps by the rational value \(d/c\). There are at most \(|C|^2\) of these values. Within one such bucket and block the reduced products are congruent to the same unit \(d c^{-1}(a!)^{-1}\bmod p^2\); their size and the private-prime argument are unchanged. Thus the removal bound costs just another fixed multiplicative factor in its negligible term, and **the retained gap-spacing inequality and its leading integral are unchanged**. For clarity, the underlying finite mixed transfer and equal ordered-target bucket obstruction are also included in the [Lean source](../formal/FactorialCapacity/FactorialCapacity.lean). The tail fibre bound is \(O_C(X^{2/3})\) by at most \(|C|^2h\) roots for any short gap \(h\) of the nonzero polynomials \(cP_h(T)-d\bmod p\), and the same long-gap count. This proves (10).
+
+Sum over the actual bad labels up to \(N\), counting all menu shifts (even when several fail at the same row). Their total \(w_k\)-mass is at least \((\sum_c\rho_c-o(1))\log_{k+1}N\), by partial summation for each of the finitely many shifts. Each label has an owner, and (10) bounds the capacity of every prime in the union. The same cutoff and partial-summation argument used in (8)–(9) proves (11). This is only a statement for a fixed finite menu; no uniformity for a growing set of shifts is claimed. The necessary count remains unbounded in the absence of an actual upper estimate for \(W_C\).
