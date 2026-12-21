@@ -320,6 +320,93 @@ For \(\epsilon\ge1\) even the logarithmic exponent in (14) is sharp for the geom
 
 The result does not rule out an owner in an individual marker. It shows why even massively many exact packet and moderate rational-center tests leave almost the entire candidate-prime space outside their geometry. In particular it does not handle arbitrarily large multiplier heights or stronger bounds based on exact cancellation instead of the positive size marker.
 
+## 8. Sharp asymptotics for every fixed carry depth
+
+The power-saving bound (10) has a more precise explanation: the prime masses at the different carry depths occur on distinct scales. For every fixed integer \(r\ge1\) set
+\[
+ J=J_{r,t}=\left\lceil\frac{rt}{t-1}\right\rceil,\qquad
+ D=rt-(J-1)(t-1)\in\{1,\dots,t-1\}.
+\]
+Here \(r+1\le J\le2r\), with \(J=r+1\) whenever \(t\ge r+1\). For \(b\in\{0,\dots,t-1\}\) define
+\[
+ P_{r,t}(b)=
+ \begin{cases}
+ t^{-(J-1)}\binom{b-D+J-1}{J-1},& b\ge D,\\
+ 0,&b<D .
+ \end{cases}
+\]
+Then there is a positive constant \(\kappa_r\), depending only on \(r\), for which
+\[
+ \boxed{\displaystyle
+  \sum_{q:\ d_q\ge r}\log q
+  = C_{r,t}\,x^{1/J}
+      +O_r\left(x^{1/J}\exp(-\kappa_r\sqrt{\log x})\right),}
+ \tag{16}
+\]
+uniformly in integer \(t\ge2\), where
+\[
+ \begin{split}
+ C_{r,t}
+ &=\int_0^\infty P_{r,t}\!\left(\lfloor t\{1/s^J\}\rfloor\right)\,ds\\
+ &=t^{-(J-1)}\sum_{b=D}^{t-1}\binom{b-D+J-2}{J-2}
+             [\zeta(1/J,b/t)-\zeta(1/J)] .
+ \end{split} \tag{17}
+\]
+The \(\zeta(z,a)\) in the last expression is the Hurwitz zeta function. The constants \(C_{r,t}\) have a positive lower bound depending only on \(r\), and a finite limiting value as \(t\to\infty\). For \(r=1\), \(J=2,D=1\) and this recovers the main constant of (1), now for the log of the radical of the carry factor itself.
+
+For \(t=2\) the scale is \(J=2r\) and
+\(C_{r,2}=2^{-(2r-1)}(2^{1/(2r)}-2)\zeta(1/(2r))\). This is the constant in [Sander (1992), Theorem 1](https://doi.org/10.1112/S0025579300006811) for the greatest \(2r\)-th power dividing the central binomial coefficient, at its leading prime scale. The uniform growing-degree assertion and treatment of every carry depth here do not require any assumption that \(t\) is a fixed multinomial repetition count. We do not claim new priority for the fixed-degree binomial cases.
+
+**Proof.** All implied constants in what follows may depend on fixed \(r\). Use a fixed sufficiently small \(\delta_r>0\). In dyads \(P\) in the range \(x^{1/J-\delta_r}\le P\le x^{1/J+\delta_r}\), the \(J-1\) torus coordinates
+\[
+                (\{x/q\},\dots,\{x/q^{J-1}\})
+\]
+have uniform weighted box discrepancy \(O(P^{1-\sigma_r})\) on every subinterval, for a fixed \(\sigma_r>0\). Indeed the reciprocal phase of frequency vector \(\mathbf h\ne0\) is \(x\sum_{j=1}^{J-1}h_j q^{-j}\). Its first active reciprocal power has polynomially bounded oscillation with a positive-power lower bound throughout the interval (shrink \(\delta_r\) so that \((1/J+\delta_r)(J-1)<1\)). The derivative argument in [the valuation-mass note, §1 and §3](factorial-valuation-mass-pell-primitivity.md) applies uniformly to frequencies \(|h_j|\le P^\eta\) for small fixed \(\eta>0\): the higher coefficients in the phase are dominated by the first active one, whose coefficient has magnitude at least 1. Multi-dimensional Fourier approximation of boxes then yields the discrepancy bound, with the zero-frequency term the actual \(\log q\)-weighted prime measure. A single positive exponent works over the finite collection \(r+1\le J\le2r\). The range may be weakened to a somewhat wider fixed interval first, then \(\delta_r\) made smaller after fixing a saving, so that \((1/J+\delta_r)(1-\sigma_r)<1/J\).
+
+Write \(z=x^{1/J}\) and take \(B=\exp(\beta_r\sqrt{\log x})\) with sufficiently small positive \(\beta_r\). The primes \(q\le z/B\) contribute \(O(z/B)\) to the indicator sum by Chebyshev. For \(t\le r\) there is no large-prime tail \(q>Bz\): such \(q\) satisfy \(q^J>n=tx\) and the \(J-1\) active terms of Legendre's formula have residues modulo \(t\) summing to at most \((J-1)(t-1)<rt\).
+
+If \(t\ge r+1\), then \(J=r+1\). For \(q>Bz\), use
+\[
+ v_q(n!)/t\le\sum_{j=1}^r x/q^j+
+                       \frac{x}{q^J(1-1/q)}.
+\]
+Subtracting the first \(r\) floors (a lower bound on \(v_q(m!)\)) shows that \(d_q\ge r\) requires every one of the first \(r\) fractional parts to be at least \(1-O_r(x/q^J)\). On dyads \(P\) up to \(x^{1/J+\delta_r}\), it is enough to count the last coordinate. Its discrepancy gives
+\(O_r(x/P^{J-1}+P^{1-\sigma_r})\) weighted mass. Summation costs \(O_r(z/B^{J-1})+O_r(x^{1/J-\delta'_r})\) for a positive \(\delta'_r\).
+
+For still larger \(q\) the last fractional part condition implies an integer \(l\ge1\) with
+\[
+ x/q^r<l\le x/q^r+C_r' x/q^{r+1}
+\]
+where \(C_r'\) is a fixed sufficiently large constant. Hence \(q\) lies in an interval of bounded length immediately above \((x/l)^{1/r}\): indeed \(q\le (x/l)^{1/r}(1+C_r'/q)^{1/r}\) implies \(q\le(x/l)^{1/r}+O_r(1)\) by the mean value theorem. There are only \(O_r(1+x^{1/J-r\delta_r})\) possible integers \(l\), and each yields \(O_r(1)\) integers \(q\). Since \(q\le x+1\) by (3), the total weight again has a fixed power saving over \(z\). This proves the required uniform large-tail bound.
+
+In the middle range \(z/B\le q\le Bz\), let \(s=q/z\). Set \(T=B^{10r+10}\). If \(t\le T\), then \(n/q^{J+1}\le T B^{J+1}/z=o(1)\), so exactly \(J\) terms suffice in both relevant Legendre sums (zero terms are harmless). Thus
+\(d_q\ge r\) iff \(\sum_{j=1}^{J-1}a_j+b\ge rt\), with \(a_j=\lfloor t\{x/q^j\}\rfloor\) and \(b=\lfloor t\{1/s^J\}\rfloor\). The uniform residues \(a_j\) in \(\{0,\dots,t-1\}\) give the displayed probability \(P_{r,t}(b)\): substituting deficiencies \(t-1-a_j\) makes their sum at most \(b-D\). Since \(b-D<t\), no upper bound on any individual deficiency is active, and the number of nonnegative \((J-1)\)-tuples with sum at most \(b-D\) is \(\binom{b-D+J-1}{J-1}\). If \(b<D\) there are none.
+
+Partition \(s\) at the \(O(T B^J)\) changes in \(b\), and on each piece use the box discrepancy for the at most \(t^{J-1}\) disjoint residue boxes realizing the event. The PNT replaces zero-frequency prime weight by interval length. The number of operations, including dyadic splitting, is \(\exp(O_r(\beta_r\sqrt{\log x}))\). The prime-discrepancy power saving absorbs these factors, and choosing \(\beta_r\) small relative to the classical PNT exponential error gives total \(O_r(z/B)\).
+
+If \(t>T\) then \(J=r+1\) for large \(x\). The normalized valuation differs from \(\sum_{j=1}^{J}x/q^j\) by at most \(J/t+O_r(x/q^{J+1})\). Thus bracket the event by
+\(\sum_{j=1}^{r}\{x/q^j\}+\{1/s^J\}\ge r\) with the threshold shifted by an error of magnitude \(O_r(1/T+B^{J+1}/z)\). The continuous probability is \(b_*^r/r!\) for \(b_*=\{1/s^J\}\): complement each of \(r\) uniform coordinates and take the volume of the simplex with sum at most \(b_*\le1\). Partition \(s\) at discontinuities and subdivide further so the variation of \(b_*\) on each piece is at most \(B^{-5}\); also approximate the simplex in the coordinate torus by unions of mesh boxes of side at most \(B^{-5}\). The uncertain boxes have total volume \(O_r(B^{-5}+1/T+B^{J+1}/z)\), by conditioning on all but the last uniform coordinate. There are only \(B^{O_r(1)}\) pieces and boxes. Applying the weighted discrepancy and PNT as above bounds total error by \(O_r(z/B)\). In this range
+\[
+ P_{r,t}(\lfloor t b_*\rfloor)
+   = t^{-r}\binom{\lfloor t b_*\rfloor}{r}
+   = b_*^r/r!+O_r(1/t),
+\]
+using the convention that the binomial coefficient is zero below \(r\). Thus the discrete integrand gives the same estimate uniformly.
+
+The middle contribution is consequently \(z\) times the integral in (17) restricted to \([1/B,B]\), with error \(O_r(z/B)\). For \(s<1/B\) the integrand is bounded by 1. For \(s>B\), it vanishes if \(t\le r\) and \(B\) is large; if \(t\ge r+1\), it is at most \(s^{-Jr}/r!\) by the displayed binomial formula. Hence extending the integral contributes \(O_r(z/B)\), proving (16). Express the integral as a sum over thresholds \(b/t\) by taking adjacent differences of the binomial probability, which are \(t^{-(J-1)}\binom{b-D+J-2}{J-2}\). The measure of \(\{s>0:\{1/s^J\}\ge b/t\}\) is the convergent sum
+\(\sum_{l\ge0}[(l+b/t)^{-1/J}-(l+1)^{-1/J}]\), equal to the Hurwitz-zeta difference in (17). This proves the second formula. The integrand is positive on an interval for each \(t\) because \(D\le t-1\). Dominated convergence at large \(t\), with the tail bounds just used, gives
+\[
+ C_{r,t}\longrightarrow \frac1{r!}\int_0^\infty\{1/s^{r+1}\}^r\,ds>0 .
+\]
+The remaining bounded degrees form a finite set; hence the uniform positive lower bound.
+
+A consequence sharper than (10) is the exact repeated-carry asymptotic
+\[
+  \log(R/\operatorname{rad}R) =
+       (C_{2,t}+o(1))x^{1/J_{2,t}}. \tag{18}
+\]
+Here \(J_{2,2}=4\), and \(J_{2,t}=3\) for \(t\ge3\). The \(r=2\) count supplies the first layer of repeated mass. The rest is at most \(O(\log x)\sum_{q:d_q\ge3}\log q\) by (3). Apply (16) at \(r=3\), and use \(J_{3,t}>J_{2,t}\) with a uniform positive exponent gap (only finitely many integer values of these \(J\)'s occur). The remainder is uniformly \(o(x^{1/J_{2,t}})\). The same conclusion for \(H_m/m!\) follows from saturation with \(t=m^3\), whose limiting constant in (18) corresponds to \(J=3\).
+
 ## Numerical sanity check (not a proof)
 
 Exact integer Legendre valuations at \(n=tm+\lfloor t/2\rfloor\) give the following normalized log carry sizes for \(m=10^6\), with no factorization of the full factorials:
