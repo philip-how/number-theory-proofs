@@ -115,3 +115,23 @@ For Theorem 2 put \(L=\log n\). The hypothesis gives
  \le(r-1)S\log M,
 \]
 so \(S\ge n^{\gamma_0-o(1)}\). First take \(X=S\). Under (2), \(K\log(K+2)=o(L)\), so \(Y\ge n^{\gamma_0-o(1)}\), and \(S/Y^2\le S^{-1}n^{o(1)}=o(\beta)\). The logarithmic coefficient height is \(O(L^{3/2-\delta})\) and satisfies (4)'s height condition because \(\delta>0\) gives a fixed power gap. Its savings are at least a constant times \(\min(L^{2\delta},W(n))\). Applying §3 and (5) shows \(S\le n^{1+o(1)}\) from \(\log D_r(Q)\le\log Q\). Now repeat with \(X=\min(S,n)\); \(Y\le n\), \(Y\ge n^{\min(\gamma_0,1)-o(1)}\). The same saving applies; if \(S\le n\) the cutoff is \(S/Y^2=S^{-1}n^{o(1)}\), otherwise it is \(n^{-1+o(1)}\); both are \(o(\beta)\), and there is a prime at most \(n\) with nonzero valuation mod \(r\). This contradicts roughness, completing the proof.
+
+
+## 5. Consequence for rational correction factors
+
+The proof gives a quantitative obstruction even if a bank matches the \(r\)-power class only after multiplication by a rational correction factor. In the hypotheses of Theorem 2 with \(0<\gamma_0\le1\), suppose
+\[
+ Q=A\,T\,U^r
+\]
+where \(A,U\) are positive rationals, and \(T\) is a bank of the allowed complexity and endpoint height. Here \(\operatorname{rad}(A)\) means the product of primes occurring in the numerator or denominator of \(A\) in lowest terms. Then
+\[
+ \log\operatorname{rad}(A)\ge n^{\gamma_0-o(1)}.
+ \tag{8}
+\]
+More precisely, either \(\log\operatorname{rad}(A)\ge n^{\gamma_0}/(2(r-1))\) or \(A\) has \(n^{\gamma_0-o(1)}\) distinct prime factors at most \(n\) with exponents nonzero modulo \(r\).
+
+Indeed multiplying by \(A\) changes any reduced valuation by at most \(r-1\), only at primes belonging to its radical, whence
+\[
+ |\log D_r(Q)-\log D_r(T)|\le(r-1)\log\operatorname{rad}(A).
+\]
+If the first alternative fails, \(D_r(T)\) has logarithmic size between \(n^{\gamma_0}/2\) and \(C_0 n\log n+n^{\gamma_0}/2\). Repeat the two-stage argument with that kernel in place of \(D_r(Q)\). It produces \(\gg\rho Y/\log Y=n^{\gamma_0-o(1)}\) distinct primes \(q\le n\) of nonzero bank valuation modulo \(r\). Since \(Q\) is \(n\)-rough and \(U^r\) has valuations divisible by \(r\), each such valuation must be canceled by \(A\), proving the second alternative and (8). This concerns exact multiplicative correction factors, not approximate additive relations or general square ownership.
