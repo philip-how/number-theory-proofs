@@ -1,0 +1,70 @@
+# Row-adaptive low-residue windows at actual factorial square owners
+
+*AI-assisted proof note, 21 December 2026. Independently AI-audited. This is unconditional and excludes an explicitly defined family of isolated square owners, not all owners.*
+
+Fix a nonzero integer \(c\), an integer \(h\ge2\) and a finite set of rational centers. For large \(n\) write \(M=n!/|c|\), \(s=\operatorname{sgn}(c)\), and at an actual owner \(p>n,\ p^2\mid n!+c\) put \(Q=(M+s)/p^2\). These are integers. The modulus \(L_n=(n-h)!/|c|\) is allowed to vary with the row, and let \(r\) denote the least residue of \(Q\) modulo \(L_n\).
+
+For some fixed \(\delta_h>0\), almost every row \(X\le n\le2X\) has **no** actual owner in the band \(X^{h/2-\delta_h}\le p\le C X^{h/2}\) (for any fixed \(C>0\)) whose normalized residue lies in any of the one-sided windows
+\[
+ 0\le b r/L_n-a\le \frac{1}{p(\log X)^2},\qquad a/b\text{ a prescribed rational center},\quad b>0.
+\]
+At the narrower band where \(p\asymp X^{h/2}\), the right side may be replaced by \(\omega(X)/p\) for **any** \(\omega(X)\to0\). This is much wider than the common-modulus intervals in the [low cofactor residue screens](factorial-low-cofactor-residue-profiles.md). It treats individual actual owners and does not require abc or a fixed-polynomial squarefree tail theorem. The proof reduces to a real square-root phase, and derives a strict sign for the omitted Laurent tail of the square root of an even consecutive product, eliminating rational resonances even in a growing quotient menu.
+
+## 1. Row-adaptive factorial modulus and polynomial square-root windows
+
+Fix integer h≥2. For n large put
+ L_n=(n−h)!/|c|,
+ A=P_h(n)=∏_{j=0}^{h−1}(n−j), so M=L_n A.
+At any actual owner p>n, write A=p² z+k_p with 1≤k_p<p² (p∤A). Since Q=(L_n A+s)/p², its least residue r modulo L_n satisfies the exact numerical identity
+ r/L_n = k_p/p²+s/(L_n p²).
+Indeed Q−L_n z is integral, lies in [0,L_n), and equals (L_n k_p+s)/p².
+
+Fix a rational center a/b, b positive integer, a integer. Suppose actual owner p lies in a window
+ 0≤ b r/L_n−a ≤ omega(X)/p
+where omega(X)>0 tends to zero; later use omega log X→0 for growing k. Multiplying by p² gives integer
+ d=b k_p−a p², 0≤d≤p omega(X)+O_b(1/L_n).
+For large rows d≥0 because |b/L_n|<1, and d=0 impossible since p∤b k_p. Thus
+ b P_h(n)−d = K p²,
+ 1≤d≤p omega(X)+1.
+For n∈[X,2X] and p in [X^(h/2−delta), C X^(h/2)] with p>n, integer K is positive (bP_h≫d) and K≪_{b,h}X^(2delta). Also
+ 0< sqrt(bP_h(n)/K)−p = d/[K(sqrt(bP_h(n)/K)+p)] ≪ omega(X)/K + 1/(Kp).
+
+### 1a. Strict sign of the omitted square-root tail, all even h
+
+For h=2m, let T_h(n) be polynomial part of Laurent expansion at +∞ of sqrt(P_h(n)); it is monic rational degree m. Then for all sufficiently large n,
+ T_h(n)>sqrt(P_h(n))>0, and T_h(n)−sqrt(P_h(n))=O_h(1/n).
+Proof: set t=2n−(2m−1), and F(t)=sqrt(B(t)) where
+ B(t)=∏_{j=1}^m(t²−(2j−1)²)=2^(2m)P_h(n).
+Choose analytic branch F positive for large real t, asymptotic t^m at complex infinity. Pair adjacent sorted roots into cuts [−2m+1,−2m+3], ..., [2m−3,2m−1], yielding disjoint cuts of length 2 and spacing 4, with central [−1,1] if m odd. The upper boundary imaginary part alternates signs on successive positive cuts, with outermost positive. This follows by continuation from +∞ through one root on each boundary; crossing two more roots changes the sign. Symmetry gives F(−x+i0)=(−1)^m conjugate(F(x+i0)). For the coefficient C_s of t^(−s), s≥1, parity s≡m mod2, Cauchy coefficient formula and contour deformation yield
+ C_s= (1/(2πi))∮F(t)t^(s−1)dt = −(1/π)∫cut x^(s−1) Im F(x+i0) dx.
+The endpoint contributions vanish because F is bounded there; the integrand has no pole at zero. The integrand is even on paired cuts by parity. On the positive cuts, moving outward by 4 increases its absolute value strictly: for interior x≥0 of a cut with next outward cut,
+ |F(x+4)|²/|F(x)|² = [(x+2m+3)(x+2m+1)]/|(x−2m+3)(x−2m+1)| >1,
+ and x^(s−1) is nondecreasing. Pair the outermost positive cut with the next inward negative cut, then the next two, etc. Each positive integral dominates its negative partner; if the innermost half-cut [0,1] is paired with a full cut, its translated part [4,5] is strictly dominated by that full cut. Leftover unpaired innermost positive cut adds nonnegative mass. Hence integral positive and C_s<0. This proves all nonzero negative-power Laurent coefficients of matching parity are strictly negative, in particular the leading omitted one. Scaling and translating t back to n preserves polynomial part and leading tail sign because negative powers of t have only negative powers at n=∞. Thus T_h exceeds sqrt(P_h) eventually as claimed. This sign calculation and is instrumental for rational resonances when K grows.
+
+### 1b. Rational resonance at even h is impossible for positive residual
+
+Suppose alpha=sqrt(b/K) rational, write alpha=u/v in lowest positive integers; v²|K, so v≤sqrt K. Let B_h clear denominators in T_h. Then alpha T_h(n) lies in (B_h v)^(-1)Z. The actual p integer satisfies
+ |p−alpha T_h(n)| ≪ omega/K + 1/(Kp) + 1/(X sqrt K).
+Multiplying by B_h v gives o(1) uniformly over K≥1. Thus exact equality p=alpha T_h(n). But then d=b(P_h(n)−T_h(n)²)<0, a contradiction. No prime-value sieve needed. The positivity of d is essential for growing-K result; symmetric windows may retain rational resonances.
+
+### 1c. Uniform discrepancy for irrational even-h phase, and all odd-h phases
+
+There is sigma_h>0 depending only h (e.g. conservatively sigma_h=2^(-h−10)), for every sufficiently small delta>0, such that for all K≪X^(2delta):
+- even h and irrational alpha=sqrt(b/K): fractional parts of alpha T_h(n), n∈[X,2X], have discrepancy O_{h,b}(X^(−sigma_h)).
+- odd h: fractional parts sqrt(b P_h(n)/K) have the same bound.
+
+Details: take Erdős–Turán cutoff J=floor X^(1/8). In even h=2m≥4, for each 1≤t≤J, leading coefficient theta=t alpha has Dirichlet approximation a'/q with q≤Q0=X^(m−1/2), gcd(a',q)=1, |theta−a'/q|≤1/(q Q0). As K theta²=t² b, irrationality gives numerator |t² b q²−K a'²|≥1. Since a'/q is close to theta>0 and Q0≫X^delta, a'/q≤2 theta for large X. Hence |theta−a'/q|≫_b 1/(t sqrt K q²) and therefore q≫Q0/(t sqrt K)≥const X^(m−1/2−1/8−delta), q≤Q0. For delta≤1/16, q^-1≤O(X^-1), q/X^m≤X^-1/2. Classical polynomial Weyl inequality yields uniform sum bound X^(1−1/2^m+epsilon); apply Erdős–Turán and absorb log J. For h=2 (m=1), geometric sum uses ||t alpha||≫1/(t sqrt K), giving ≪t sqrt K and even stronger discrepancy. The lower bound follows from same difference-of-squares argument at q=1 with nearest integer (if nearest zero, direct alpha bound suffices).
+For odd h=2m+1≥3, write r=m+1≥2 and f_t(x)=t sqrt(b P_h(x)/K). On [X,2X], f_t^(r)(x) is asymptotic to a positive constant (depending h,b) times t K^(-1/2) x^(-1/2), by differentiating the convergent expansion at infinity. Thus derivative between comparable λ,Λ with λ∼t K^(-1/2) X^(-1/2), λ≥const X^(-1/2−delta), λ≤const X^(-3/8). Classical second derivative estimate (r=2), or explicit [Arias de Reyna's explicit derivative theorem, Eq. (1)](https://arxiv.org/abs/2407.02094), r≥3, bounds normalized sum by O_r(max((Λ/(λ X))^(2/2^r), (Λ²/λ)^(1/(2^r−2)), (λ X^r)^(-2/2^r))). All terms are X^-power uniformly; apply Erdős–Turán. This verifies the conservative sigma_h for both cases with delta≤1/16.
+
+### 1d. Count all admissible K, no prime counting needed
+
+For irrational even h, p near alpha T_h(n) within O(omega/K+1/(Kp)+1/(X sqrt K)); for odd h near sqrt(bP_h/K) without the last approximation. Discrepancy shows at each K exceptional row count
+ O(X omega/K + X/(K p_min) + 1/sqrt K + X^(1−sigma_h)),
+ where p_min=X^(h/2−delta)>X^(1−delta) but actual p>n. Sum 1≤K≤C X^(2delta), obtaining
+ O(X omega logX + X/p_min logX + X^delta + X^(1−sigma_h+2delta)).
+Rational even h contributes zero. Choose delta<sigma_h/4 and omega=o(1/logX), e.g. omega=(logX)^−2. This count is o(X). For fixed K menu or delta=0, any omega=o(1) suffices. A finite rational-center menu gives same conclusion by union.
+
+Therefore on density-one rows, for every actual isolated square owner in the genuine near-half-degree polynomial band X^(h/2−delta)≤p≤C X^(h/2), the row-adaptive factorial low residue avoids every fixed one-sided rational window
+ 0≤b*r/L_n−a≤1/[p(log X)^2].
+For h=2 use p>n, so actual interval is simply n<p≤CX (bounded K; any omega→0 works, stronger). For h≥3 interval is substantial and includes arbitrarily high fixed polynomial height by taking h large (delta weakens with degree). No abc, polynomial squarefree tails, shared owners or prime-value assumptions. The theorem does not show arbitrary low residues lie near these centers; their union for fixed rational menu has vanishing Lebesgue measure. It excludes genuinely isolated square divisors subject to a cofactor screen, not full squarefree status.
+
