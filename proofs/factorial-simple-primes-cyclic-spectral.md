@@ -94,3 +94,120 @@ With all caps zero one can take \(A=\log2+\tfrac16\log(2N)\), since this already
 Thus (2) holds in the finite range with this \(B\) and with 8 in place of 50.
 
 The [integer verifier](../checks/factorial-unit-shift-spectral-cutoff.py) certifies \(0.4713460<B<0.4713461\) by interval bracketing of square and eighth roots, and evaluates conservative bounds for every row. For logarithms it uses binary normalization and the first 20 terms of \(2\sum_{j\ge0}z^{2j+1}/(2j+1)\), where \(0\le z\le1/3\); the discarded tail is less than one unit at scale \(10^{16}\). It checks all 5,699 rows without floating-point arithmetic. The minimum certified lower bound is greater than 1 and occurs at \(16{,}302\). A separate [preprint by Dave Goel](https://hexagonmath.org/2612.02373v1) gives an earlier finite cutoff with another spectral construction. This tighter cutoff on powerful unit shifts is not a cutoff on square divisors and leaves the squarefree question open.
+
+
+## Optimized local jet gains and a uniform smaller cutoff (21 December)
+
+The earlier direct proof chose the two score parameters equal. Optimizing them separately significantly improves the explicit cutoff and works for a whole linear-size menu of genuine shifts:
+
+* For **every \(n\ge5127\) and every nonzero integer \(|c|\le80\)**, \(n!+c\) has a prime \(p>n\) of valuation exactly one.
+* For every \(n\ge5129\), the same conclusion holds simultaneously for \(0<|c|\le n/3\).
+* For every \(n\ge5131\), it holds simultaneously for \(0<|c|\le n\).
+
+Thus the unit-shift cutoff improves from 16,302 to 5,127. Both shifted factorials are not powerful above that cutoff (and the other statements give a simple prime outside the entire factorial radical). As before, a number with a simple prime may also have a different squared prime, so these are not squarefree-infinitude results.
+
+### Local optimization
+
+Use the same two reciprocal ratios and the hexagonal shape as in the preceding proof, with
+\[
+ q=\frac{84}{25},\qquad A_+=\sqrt q\,(3/4)^{1/8},\quad A_-=\sqrt q\,12^{-1/8}.
+\]
+Here \(q\) is the spectral parameter, not a physical prime. Both \(A_s>1\). For a flag of depth \(M\ge1\), choose the jet parameters
+\[
+ d=M-1,\qquad c_{\rm jet}=\min\left(M,\frac{d(1+A_s^2)}2\right).
+\]
+These obey \(0\le d\le c_{\rm jet}\le M,\ d\le M-1\), exactly the constraints in the [pinned cyclic local theorem](https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/lean/OAI/NumberTheory/Beal/Cyclic/Local.lean). At \(M=1\) use \(c_{\rm jet}=d=0\). Define its score
+\[
+ G_s(M)=\frac{2\big(A_s\sqrt{d(2c_{\rm jet}-d)}-c_{\rm jet}\big)}{q-1}.
+\]
+Indeed, for fixed \(d\), the score is concave in the first jet parameter, with derivative proportional to \(A_s d/\sqrt{d(2c_{\rm jet}-d)}-1\); the displayed choice maximizes it. In particular it is no smaller than the earlier choice \(c_{\rm jet}=d\).
+
+Let \(u=n!/c,\ v=u+1\). For the shifts and rows under consideration \(u\) is an integer of either sign and \(v\) has the same sign. Write \(k=v_p(u)\). At ordinary primes \(p\ge5\) with \(k\ge2\), take \(M=k/2\) at both flags; the sum of the two local gains is
+\[
+ S_p(k)=G_+(k/2)+G_-(k/2).
+\]
+For \(k=1\) put \(S_p(1)=-1\), using the light clause, and put \(S_p(0)=0\) as the numerator contribution. The previous local derivative argument applies unchanged.
+
+At \(p=2\) use \(m'=k/2-1\) in the jet bound as in the earlier proof (actual flag valuation at least \(k/2\), derivative valuation at least \(k/2-2\)). Both depths are \(m'\), with no wild contribution for the hexagonal shape at 2. Thus use
+\[
+ S_2(k)=G_+(k/2-1)+G_-(k/2-1).
+\]
+At \(p=3\), the exact jet parameter is \(m=k/2\), the wild and determinant parameters are respectively \(1\) and \(1/2\), and the short-flag content is \(1/2\), the long-flag content zero. Therefore
+\[
+ S_3(k)=1+G_+(k/2-3/2)+G_-(k/2-1/2).
+\]
+These formulas require \(k\ge4\) at 2 and \(k\ge5\) at 3; those hypotheses hold with enormous margin after removing any of the stated divisors \(c\) from the factorial. The condition on the wild active flag, \(1/2<m-1\), also holds. All these are the sums of the two gains, so they can be used after doubling the averaged global inequality.
+
+At the primes dividing \(v\) the same inactive estimate as in the preceding proof applies: the doubled gain is at least \(-1\) for an exact-one prime and at least zero for other powers. In our finite ranges the primes 2 and 3 divide \(u\) to high depth and are never among these inactive primes. This obtains the simple-prime sum, not the whole radical.
+
+### A sharper archimedean budget
+
+Keep the same reciprocal representation \((\sqrt t,1/\sqrt t)\), up to the sign change, where \(t=\sqrt{v}+\sqrt u\). Its archimedean maximum magnitude, allowing inversion, is \(T=\sqrt{|u|}+\sqrt{|v|}\). Consequently,
+\[
+ \log(T^{1/3}+T^{-1/3})
+ \le \frac16\log|u|+\frac13\log2
+       +\frac16\log(1+1/|u|)+|u|^{-1/3}.
+\]
+For the indicated ranges \(|u|\) is far above \(10^{12}\), so
+\[
+ A=\frac16\log|u|+\frac13\log2+\frac1{1000}
+\]
+is a valid upper bound and exceeds 9. All cap values remain zero. Doubling the global overhead gives the constant beyond \((1/3)\log |u|\)
+\[
+ C_{\rm arch}=\frac23\log2+\frac1{500}+\log3+
+ 2\max(0,\log6+\mathrm{budget}(q))<3.81.
+\]
+The strict numerical comparison is checked by exact rational log intervals in the verifier below.
+
+It follows from the same [Lean-checked global cyclic inequality](https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/lean/OAI/NumberTheory/Beal/Cyclic/Global.lean) that
+\[
+ \sum_{v_p(v)=1}\log p
+ \ \ge\ \sum_{p\le n} S_p(v_p(u))\log p-\tfrac13\log|u|-3.81.
+ \tag{3}
+\]
+For any prime \(p>n\) we have \(p\nmid c\), so its valuation in \(v\) is exactly its valuation in \(n!+c\). For \(|c|\le80\) and \(n\ge5127\), every prime up to \(n\) divides \(u\), hence \(v\) has no prime factors up to \(n\) and (3) directly lower bounds the simple-prime logarithmic mass above \(n\).
+
+### Comparing with the unit-shift bound
+
+The same inequality gives the linear-size shift ranges without checking every individual shift. Put \(x=|c|\le n\), which ensures \(x\mid n!\). The optimized \(G_s(M)\) is linear with slope \((A_s^2-1)/(q-1)\) until the optimum reaches \(c_{\rm jet}=M\); afterwards
+\[
+ G_s(M)=\frac{2(A_s\sqrt{M^2-1}-M)}{q-1}
+\]
+has decreasing derivative, agreeing at the transition with the preceding slope. In units of the factorial valuation \(k=2M\), the total slope of the two scores is therefore at most
+\[
+ D=\frac{A_+^2+A_-^2-2}{2(q-1)}<\frac58 .
+\]
+The same bound applies to the translated depth parameters at 2 and 3 (the wild content term is constant). At an ordinary prime the jump from \(k=1\) to \(k=2\) has size 1; for other increases from \(k\ge2\) the slope bound applies.
+
+For any prime dividing \(x\), let \(a=v_p(x)\). If \(a\ge2\), then \(n\ge p^a\) gives \(v_p(n!)\ge2a\) in our range (for \(p=2,a=2\) use \(n\ge8\)); if \(a=1\) and \(p\le n/2\), then \(v_p(n!)\ge2\). Consequently \(v_p(u)\ge1\) for all such primes. The only possible prime completely removed from the numerator is \(p>n/2\) in the case \(x=p\) itself, whose original \(k=1\) contributed \(-\log p\) to (3). In this exceptional case, subtracting at most \(\log p\) for a possible small simple prime of \(v\) is offset by removal of that old \(-\log p\) term. Thus the lower bound for primes \(>n\) loses at most \(\log x\) in the local sum relative to the unit-shift case. The archimedean term decreases by \((1/3)\log x\), so the total loss is at most \((2/3)\log x\).
+
+When \(x\le n/3\), every affected prime leaves \(v_p(u)\ge2\): if \(a=1\) then \(p\le n/3\) gives the old \(k\ge3\), and if \(a\ge2\) use \(k\ge2a\). There is no exceptional small prime in \(v\). Therefore the total loss is at most
+\[
+ \left(\frac58-\frac13\right)\log x=\frac7{24}\log x.
+\]
+
+### Exact finite checks and the tail
+
+The [optimized exact arithmetic verifier](../checks/factorial-optimized-spectral-cutoff.py) uses integer logarithm intervals (the same atanh series as the earlier verifier), rational eighth-power comparisons for \(A_s\), and lower integer square roots to evaluate \(G_s\). No floating-point comparison is used. It checks **1,349,920** pairs \((n,|c|)\), covering both signs and the entire range \(5127\le n\le22000,\ 1\le|c|\le80\). The minimum lower bound is positive, above \(0.00248\), at \(n=5127,\ |c|=79\). It also checks the unit-shift lower bound after subtracting \((7/24)\log(n/3)\) for \(5129\le n\le22000\), and \((2/3)\log n\) for \(5131\le n\le22000\); both are strictly positive throughout these ranges.
+
+For \(n\ge22000\) we may use the preceding unoptimized estimate with spectral \(q=13/4\) and constant 50. Its ordinary score has slope \(B<1\) away from the jump of size 1 at \(k=1\) to 2; the wild scores in the relevant ranges also have slope \(B\). The preceding comparison for all \(x\le n\) therefore remains valid with loss at most \((2/3)\log n\). For \(22000\le n\le10^8\), the lower bound
+\[
+ (0.470-\tfrac13)n(\log n-1)-1.209n-0.78\sqrt n-50-\tfrac23\log n
+\]
+is positive at \(n=22000\) (by more than 280), and its ratio to \(n\) increases thereafter. For \(n>10^8\), omitting the nonnegative half-range Chebyshev term and using \(\vartheta(n)<1.01624n\) gives
+\[
+ (0.470-\tfrac13)n(\log n-1)-1.472\cdot1.01624n-50-\tfrac23\log n>0 .
+\]
+This completes all three claims with the usual checked spectral-height input. In particular the finite arithmetic is certified independently of the conditional heuristic use of prime-factor searches for the unresolved lower rows in Erdős #936.
+
+
+### Divisor shifts at much larger heights
+
+The earlier equal-score version also has a useful divisor-shift consequence, independent of the preceding finite optimization. Let \(0<|c|\mid N=n!\) with \(2|c|\le N\), so \(u=N/c\) is a nonzero integer with \(|u|\ge2\). For any prime \(p\ge5\) dividing \(u\), the original doubled gain is \(-1\) if \(k=v_p(u)=1\), and \(B(k-2)\) if \(k\ge2\), where \(B=B(13/4)=0.471346095\ldots\). In either case it is at least \(Bk-(1+B)\). All these primes are at most \(n\). For any \(p\le n\) not dividing \(u\), the possible loss from a simple factor of \(v=u+1\) when restricting to primes above \(n\) is at most \(\log p\), also within the same \((1+B)\) allowance. At the two wild/small primes the earlier estimates lose only a bounded additional constant in comparison with \(Bk\): for sufficiently large \(k\) use their active gains, and for bounded \(k\) the inactive estimates suffice. The archimedean parameter can be enlarged to 9 if needed at bounded \(|u|\); this again changes only an absolute constant.
+
+Consequently the same checked inequality gives, with an absolute implied constant,
+\[
+ \log{\cal P}_1(N+c)\ \ge\
+ (B-\tfrac13)\log(N/|c|)-(1+B)\vartheta(n)-O(1) . \tag{4}
+\]
+In particular, since \((1+B)/(B-1/3)<11\), for all sufficiently large \(n\) this direct spectral method gives a simple prime above \(n\) for **every** divisor shift \(0<|c|\mid n!\) with \(|c|\le n!e^{-11n}\). The checked rational abc method gives stronger asymptotic radical estimates; this consequence records the uniform divisor range available from the direct cyclic bound alone. It is again a simple-prime assertion, not absence of squared prime factors.
