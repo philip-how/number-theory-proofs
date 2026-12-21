@@ -1,5 +1,7 @@
 # At most one shared-square prime in a growing factorial window
 
+**Later improvement:** the [explicit polynomial radical proof](factorial-effective-prefix-and-contact-packing.md#3-shared-square-powers-in-much-wider-factorial-windows) increases the window to \(H=o(\sqrt{\ell_4 n})\), instead of the slower rate below, and proves a quantitative density-one growing-window exclusion. The shared-prime scope remains unchanged.
+
 *AI-assisted proof note, using the independently checked explicit truncated Vojta theorem. The application here is not itself Lean-formalized. It constrains primes that divide two shifted factorials in the window; it does not constrain isolated square divisors.*
 
 Fix a finite set \(E\subset\mathbb Z\setminus\{0\}\). Write \(\ell_j\) for the \(j\)-fold iterated base-two logarithm and let \(H=H(n)\to\infty\) be an integer with \(H\log(2H)=o((\ell_6 n)^{1/5})\). For example, take \(H=\lfloor(\ell_6 n)^\eta\rfloor\) for any fixed \(0<\eta<1/5\). A shared exponent \(e\) is an occurrence
