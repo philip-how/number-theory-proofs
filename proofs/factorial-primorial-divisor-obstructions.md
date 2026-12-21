@@ -4,7 +4,7 @@ AI-assisted proof note, 21 December 2026. This is an integer multiplicative-cube
 
 ## 1. Main statements
 
-**Strongest quantitative versions.** Section 10 improves the elementary distinct-row failure exponent to any constant below `1/(8 log 2)` in `exp(−C log Y loglog Y)`. Section 11, using Lewko's 2026 incidence theorem, improves this further to `3/(22 log 2)`, with `3/(11 log 2)` for obtaining many witnessing primes. Both are about genuine moving integer shifts, not a fixed all-good conclusion.
+**Strongest quantitative versions.** Section 10 improves the elementary distinct-row failure exponent to any constant below `1/(8 log 2)` in `exp(−C log Y loglog Y)`. Section 11, using Lewko's 2026 incidence theorem, improves this further to `3/(22 log 2)`, with `3/(11 log 2)` for obtaining many witnessing primes. Section 12 obtains the larger coefficient `1/(6 log 2)` with an elementary cycle–forest moment estimate. Section 13 gives a different, stronger exceptional scale `exp(−Ω((log Y)^(6/5)/(loglog Y)^(17/5)))` at polylogarithmic row scales by hiding large prime products; Section 14 treats ordinary integer shifts with many medium prime factors. All concern classes of actual integer shifts, not a fixed all-good conclusion.
 
 Put $P_5(Y)=\prod_{5\le p\le Y}p$, where $p$ always ranges over primes. Let $c$ be uniform among its positive divisors, i.e. include each prime independently with probability $1/2$. There is a sufficiently large absolute constant $A_0$ such that, for large $Y$, put
 \[
@@ -372,3 +372,93 @@ Actual-model moment transfer unchanged: each term involves ≤2e target primes, 
 Sparse case: coefficient (1/3−σ)(1−2ε)κ/(2 log 2), improved for σ<1/6 and at least prior otherwise. Same conditioning costs and probability scopes.
 
 No new statement about actual fixed c; primes in this theorem divide c and witness rows p≤n<2p. It is an origin-specific moving-shift random-product result.
+
+## 13. Stronger hiding-product bound at polylogarithmic row scales
+
+There is an unconditional method requiring no character sums which gives much smaller exceptional proportions at smaller row scales. Using the incidence truncation of Section 11, put \(\alpha=6/11\), \(L=\log Y\), and
+\[
+z=\left(c_* L/(\log L)^2\right)^{1/(1-\alpha)}
+\]
+for sufficiently small fixed \(c_*>0\). For fixed \(0<\rho_0<1/2\), uniform divisor clouds of density \(\rho\in[\rho_0,1-\rho_0]\) have
+\[
+\gg z/\log z
+\]
+distinct actual nonsquarefree rows in \([z/2,2z]\) with exceptional proportion
+\[
+\exp\left(-\Omega\left((\log Y)^{6/5}/(\log\log Y)^{17/5}\right)\right).
+\]
+In particular all-good shifts obey this exceptional bound. More generally for fixed \(0\le\sigma<\alpha\), \(\rho,1-\rho\ge z^{-\sigma}\), the lower row count is \(\gg\rho z/\log z\) and the exceptional proportion is \(\exp(-\Omega(\rho z^\alpha/\log z))\). Both iid inclusion and uniform exact-cardinality divisor clouds satisfy these statements. This is stronger than Sections 6 and 12 in exceptional fraction but at a smaller row scale.
+
+### 13.1. Ideal law after fixing the selected targets
+
+Let \(S\) be the actually included primes in \([z/2,z]\), \(s=|S|\), \(d=\prod_{p\in S}p\). The good target event \(c_1\rho z/\log z\le s\le c_2\rho z/\log z\) fails with iid probability \(\exp(-\Omega(\rho z/\log z))\) by Chernoff. In the exact-cardinality model the iid conditioning cost \(O(\sqrt Y)\) is negligible for this failure: \(\rho z/\log z\gg\log Y\) because \(\sigma<\alpha\). On this event \(\log d\asymp\rho z\), and \(d>1\). Fix all target choices.
+
+If a vector of units \(v_p\bmod p\), \(p\in S\), were independent uniform, use the row sets \(\{p+r:0\le r<p,\ r!\equiv v_p\bmod p\}\) truncated by Section 11; all these target primes are selected. The retained mean is at least \(1/4\) per prime and cap \(B_2=O(z^{1-\alpha})\). Each row-membership probability is \(\ll1/z\). The union count \(F\) has \(\mathbb EF\ge s/4-O(s^2/z)\gg s\); removing a coordinate decreases \(F\) by at most \(B_2\), and the sum of decreases is at most \(F\). Thus the self-bounding inequality of Section 8 gives the independent CRT comparison probability
+\[
+\Pr_{\rm CRT}(F<c_3\rho z/\log z)\le\exp(-c_4\rho z^\alpha/\log z).
+\]
+No-witness probability has the same bound directly by the factorial support lower bound and independent uniform coordinates.
+
+### 13.2. Conditional hiding construction
+
+Call the minority status selected when \(\rho\le1/2\), omitted otherwise; its iid probability is \(\rho_*=\min(\rho,1-\rho)\). Write
+\[
+ k=\lfloor\log d/L\rfloor,\qquad r=\log d-kL,\quad0\le r<L.
+\]
+The first pool is primes \(Y/2<q\le Y\). If \(k\ge1\), hide a uniformly random \(k\)-subset of its actual minority-status primes and expose only the remaining minority primes (not individual majority statuses). If \(k=0\), expose the whole pool. If \(r\ge4\log z\), the second pool is primes \(e^r/4<q\le e^r/2\), disjoint from the first pool and all greater than \(z\) for large \(Y\). Hide a uniform one-element subset of this pool's minority primes, exposing the other minority primes. If \(r<4\log z\), skip this pool. Expose all choices outside the active pools.
+
+Activate a pool only when it contains at least the required minority count and at most three quarters of its primes are minority. The pool sizes by PNT are \(\asymp Y/L\) and \(\asymp e^r/r\) respectively. Their iid minority means are at least \(z^{-\sigma}\) times those sizes, while \(k=O(\rho z/L)\) is polylogarithmic and only one is required in the second pool. Thus conditional on any good target choices the pool failure is at most \(\exp(-\Omega(\rho_* Y/L))\) for the first and \(\exp(-\Omega(\rho_* e^r/r))\) for the second; in the latter case \(e^r/r\gg z^4/\log z\). Sum over target choices. Exact-cardinality conditioning costs \(O(\sqrt Y)\) for these failure estimates as well, negligible relative to the claimed final exception.
+
+On good target and pool events, condition on all exposed information. In each active pool the hidden set is uniform among all subsets of the prescribed hidden size of the unexposed pool. The hidden choices are conditionally independent across pools. Indeed for a fixed visible minority set, the original minority count in that pool is exactly its visible size plus its prescribed hidden size. Original iid assignments with these counts have equal probabilities; the uniform hiding step has the same reciprocal binomial probability for all completions. Under uniform exact-cardinality sampling all completions likewise have the same original total selected count and hence equal original probabilities; hiding probabilities again agree. Completions form the Cartesian product of the allowed hidden subsets. The good-pool event depends only on counts, fixed throughout this conditioning.
+
+Let \(R\) be the product of hidden primes. All of them exceed \(z\), hence are units modulo \(d\). If a second pool is used, \(R\le Y^k e^r/2=d/2\); otherwise \(R\le Y^k\le d\), with equality impossible by coprimality and \(d>1\). Unique factorization and disjoint pools show distinct hidden completions have distinct products and therefore distinct residues modulo \(d\). For each \(p\in S\), actual \(c/p\bmod p\) equals a fixed unit times \(R\) if minority means selected, or fixed unit times \(R^{-1}\) if minority means omitted (multiply the full active pools and divide the visible omitted products and \(R\) modulo \(p\)). All fixed multipliers exclude \(p\) and are units. Hence coordinatewise multiplication and possible inversion give an injective CRT vector of unit residues, which is uniform on a subset of size equal to the number \(M\) of hidden completions.
+
+### 13.3. Pointwise domination by uniform, with a controlled entropy loss
+
+At least a quarter of each active pool remains unexposed. The first pool contributes \(M_1\ge\binom{cY/L}{k}\), with integer floors understood and \(M_1=1\) for \(k=0\). The second contributes \(M_2\ge c e^r/r\), or \(M_2=1\) if skipped. By \(\binom{m}{k}\ge(m/k)^k\),
+\[
+ kL-\log M_1\ll k(\log L+\log(k+1)+1)\ll k\log z.
+\]
+The remainder cost \(r-\log M_2\) is \(O(\log r+1)\) when active, otherwise at most \(4\log z\). With \(M=M_1M_2\), the total entropy loss is
+\[
+ \log d-\log M\ll k\log z+\log z\ll\rho z\log z/L+\log z.
+\]
+In every such exposure an event \(E\) determined only by the target unit vector has
+\[
+ \Pr(E\mid\text{exposed})\le \frac{\varphi(d)}M\Pr_{\rm CRT}(E)
+ \le\exp(O(\rho z\log z/L+\log z))\Pr_{\rm CRT}(E).
+\]
+This is simple pointwise domination of a uniform law on an \(M\)-element subset by the full uniform unit group. No claim of equidistribution of the hidden-prime products is needed.
+
+Apply this bound to the bad row-count event in Section 13.1. The ratio of the principal entropy cost to the independent-model exponent is
+\[
+ \frac{\rho z\log z/L}{\rho z^\alpha/\log z}
+ =z^{1-\alpha}(\log z)^2/L
+ =c_*(1/(1-\alpha)+o(1))^2,
+\]
+which can be made sufficiently small by the choice of \(c_*\). The remaining \(O(\log z)\) cost is negligible when \(\rho\ge z^{-\sigma}\) and \(\sigma<\alpha\). Thus the conditional failure probability is \(\exp(-\Omega(\rho z^\alpha/\log z))\). Average it over good exposures and include negligible target/pool failures. For fixed density, \(z^\alpha/\log z\asymp L^{6/5}/(\log L)^{17/5}\), proving the announced bounds.
+
+Using only the elementary Section 10 truncation with \(\alpha=1/2\) gives an unconditional version with row scale \(z\asymp L^2/(\log L)^4\) and exceptional fraction \(\exp(-\Omega(L/(\log L)^3))\). The stronger incidence-based \(\alpha=6/11\) version improves the exceptional fraction of the earlier, much-later-row Goldmakher result. Neither statement settles an arbitrary shift or its eventual goodness.
+
+
+## 14. Ordinary integer shifts with many medium prime factors, and an older-incidence version
+
+The same row-set comparison also has a direct ordinary-integer consequence not restricted to primorial divisors. Let \(X\) be large, \(z\to\infty\), \(z<X\), and let \(k\ge1\) be feasible as a number of prime factors in \(\mathcal P=\{p:z/2\le p\le z\}\). Assume \(z^{2k}\le X^{1-\epsilon}\) for some fixed \(\epsilon>0\). Uniformly among positive integers \(c\le X\) with exactly \(k\) distinct prime divisors in \(\mathcal P\), the fraction having fewer than a sufficiently small constant times \(k\) distinct nonsquarefree rows in \([z/2,2z]\) is
+\[
+ \ll \exp(-c k/z^{5/11}).
+\]
+This is nontrivial when \(k/z^{5/11}\to\infty\), and applies without any smoothness assumption on the remaining factor of \(c\).
+
+Fix a set \(S\subset\mathcal P\) of \(k\) primes and put \(d=\prod_{p\in S}p\). Write each multiple \(c=d a\), \(1\le a\le X/d\). The residue \(a\bmod d\) has pointwise density at most \(1+O(d^2/X)\) relative to uniform modulo \(d\), since the interval has length \(X/d\) and each class has at most one rounding unit of excess. Under uniform \(a\bmod d\), the coordinates \(a\bmod p\) are independent, and \(c/p\bmod p=(d/p)a\bmod p\) differs from them by known unit multipliers. Define the witness set to be empty if the coordinate is zero; otherwise use \(p+r\) with \(r!\equiv c/p\pmod p\), truncated at the Section 11 threshold. This remains valid for every actual multiple \(c\), including those with repeated prime factors; zero coordinates are merely ignored. In the ideal law the retained mean per prime is at least \(p/(4p)=1/4\), each row probability at most \(1/p\), and maximum set size \(B=O(z^{5/11})\). The union has mean \(\gg k\) since the total expected pair overlaps are \(O(k^2/z)=o(k)\), as \(k\le |\mathcal P|\ll z/\log z\). Its self-bounding lower-tail failure is \(\exp(-\Omega(k/B))\). Pointwise residue domination transfers this bound to actual multiples of \(d\), with multiplicative error \(1+O(d^2/X)=1+o(1)\), not an additive error.
+
+Among the \(\lfloor X/d\rfloor\) multiples, the fraction with another prime \(p\in\mathcal P\setminus S\) dividing \(c\) is \(\ll\sum_{p\in\mathcal P\setminus S}1/p=O(1/\log z)\) by counting divisible \(a\)'s. Hence at least \(1-o(1)\) of these multiples have precisely the prescribed distinct target factors \(S\). Conditional on that event the same failure bound holds up to \(1+o(1)\); all estimates are uniform in \(S\). Sum over the disjoint exact factor sets to prove the ordinary-integer statement. For example, \(z=(\log X)^a\) with fixed \(1\le a<11/5\), and \(k\) a sufficiently small fixed multiple of \(\log X/\log\log X\), satisfy the size and feasibility constraints; then the exceptional conditional fraction is
+\[
+ \exp(-\Omega((\log X)^{1-5a/11}/\log\log X)).
+\]
+This is a statement about a rare but actual subset of ordinary integers; it does not bound all-good shifts of arbitrary prime-factor structure.
+
+For an alternative to the recent Lewko incidence bound, the same consecutive-triple argument works with the published Cartesian-product point-line theorem of Stevens and de Zeeuw, as in Hu, [arXiv:2608.01781](https://arxiv.org/pdf/2608.01781), Theorem 2.1. For \(A\) of size \(m\) the nonidentity line family has between \(m(m-1)/2\) and \(m(m-1)\) lines because the parameter multiplicity is at most two. Thus, for \(m\ll p^{8/15}\), the hypotheses \(|A|^3\le L_{\rm lines}^3\) and \(|A|L_{\rm lines}\ll p^{8/5}=o(p^2)\) hold for large \(m,p\). The Cartesian estimate gives \(I(A^2,\mathcal L)\ll m^{11/4}\), hence \(J^2\ll m^{15/4}\). For \(J\gg p\) it follows that \(m\gg p^{8/15}\); if \(m\) was already larger this is automatic. Applying to high-fibre rows as in Section 11 allows truncation at \(B=O(p^{7/15})\) retaining at least one quarter of the rows. It also recovers the unit factorial support lower bound \(p^{8/15}\). Thus all the incidence-based results may conservatively take \(\alpha=8/15\): particularly the purely combinatorial hiding-product result with \(z=(c_*L/(\log L)^2)^{15/7}\) gives exceptional fraction
+\[
+ \exp(-\Omega(L^{8/7}/(\log L)^{23/7}))
+\]
+at fixed density, still much sharper than the Goldmakher stretched-log scale, while relying only on the older published incidence theorem and its explicit factorial-transition derivation. The arbitrary-subset application is the same proof with \(J\) consecutive triples counted instead of a full prefix.
