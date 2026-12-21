@@ -87,7 +87,7 @@ The checked inequality implies \(\log\operatorname{rad}(\text{primitive triple})
       O\!\left(\frac{X_0}{(\log\log X_0)^2}\right).
  \tag{4}
 \]
-This improves the earlier iterated-logarithm rate. In particular for each fixed \(A\ne0\) (and uniformly for any fixed finite set of shifts) we have the explicit leading constant
+This improves the earlier iterated-logarithm rate. The positive-shift specialization, including the parameter choice, eventual explicit leading coefficient, all composite-power divisors, exact valuation-one mass and parity kernels, is [kernel-checked in Lean](../formal/FactorialRadicalDeficit/FactorialRadicalDeficit.lean) from the exact external rational abc statement as an explicit hypothesis; see the [build and scope notes](../formal/FactorialRadicalDeficit/BUILDING.md). In particular for each fixed \(A\ne0\) (and uniformly for any fixed finite set of shifts) we have the explicit leading constant
 \[
  \boxed{\ \Delta_Z\le(12\log2+o(1))\,\frac{n\log n}{\log\log n}.\ } \tag{5}
 \]
