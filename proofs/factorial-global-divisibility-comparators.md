@@ -171,3 +171,40 @@ The signed deficit update and finite busy-reset potential inequalities in §4 ar
 The new infinite comparison is globally nested, closely normalized, and retains the exact multiplier on density-one indices. Its fixed-prime valuations approach those of factorials very strongly, including simultaneous exact agreement over a growing prime range on density-one rows. Yet every fixed translate eventually fails squarefreeness, and with arbitrarily high prime-power witnesses. Thus these qualitative global recurrence, normalization, and local-limit constraints together do not force fixed-shift squarefree infinitude.
 
 The comparison has **not** retained the entire true factorial radical, nor a near-full factorial divisibility sandwich. Its active pool primes deliberately remain units until retirement, even after they lie below the row index. This is essential to the width budget. Nor is its exact recurrence retained at every reset. Consequently none of this is a counterexample about \(n!\) itself; proving or refuting squarefree infinitude for an actual fixed translate remains a separate arithmetic question.
+
+
+## 7. Preserving global \(n\)-smoothness and all but an arbitrarily slowly growing number of radical primes
+
+The theorem can in fact be strengthened simultaneously. Given also any function \(h(n)\to\infty\), we may require for every sufficiently large \(n\)
+\[
+ P^+(F_n)\le n,\qquad
+ \#\{q\le n:q\text{ prime},\ q\nmid F_n\}\le h(n).
+ \tag{7}
+\]
+More precisely, the only absent primes at most \(n\) will be members of the active or reserved pools. This gives a globally \(n\)-smooth comparison, with a radical contained in the factorial radical and an arbitrarily slowly growing bound on the number of omissions. It still does not give equality of radicals: the active pool primes are necessarily absent.
+
+Here are the changes to the construction, all compatible with the other conclusions.
+
+* Use maximum block length \(H_t=2t\), pool size \(B_t=2t^2\), and service cap \(L_t=8t=4H_t\). In the rule for the next reset, if the nominal endpoint \(n+2t\) is prime, shorten the nominal block by one row, to an endpoint \(n+2t-1\), which is even and composite for all sufficiently large indices. Compulsory multiples (active or reserved prime multiples or \(q^{L_t}\)-multiples) take priority when earlier. It follows that every reset at a prime index can only be at a prime belonging to an active or reserved pool. The nominal block lengths lie in \([2t-1,2t]\), so the reset count bound is unchanged in order. The valuation service and busy-period proofs use only a maximum gap \(H_t\) and capacity \(4H_t\); the large-arrival threshold \(L_t/2\) is now \(4t\) instead of \(2t\), which only improves (6).
+
+* At every reset of stage \(t\), also require \(r_n\equiv0\pmod{\ell_t}\) for an auxiliary prime \(\ell_t>t\) distinct from all pool primes involved in that stage and transition. Choose \(\ell_t\) and wait until stage start \(>4\ell_t\). This is compatible with all protected small-prime and square-witness classes by CRT. Multiply the stage modulus bound by \(\ell_t\). The feedback still gives \(n/2<r_n\le n+w(n)<2n\) eventually, so this multiplier is composite and every one of its prime divisors is at most \(n\). Every exact multiplier equals \(n\). Thus, starting from a factorial, the entire comparison remains \(n\)-smooth.
+
+* At the transition to stage \(t\), always at an already scheduled reset, simultaneously require \(r_n\) divisible by the product \(U_{t-1}\) of **all** retired pool primes. When choosing a stage-\((t-1)\) pool, take its primes greater than \(t+1\), ensuring \(U_{t-1}\) is coprime to the protected small-prime modulus at this transition. The old and new pools and the auxiliary prime at transition are distinct. Wait until the width budget supports the extra factor \(U_{t-1}\) in the transition modulus. This is a fixed finite cost while waiting. It restores every prime of the retired pool at the moment of retirement. Choosing the next auxiliary prime distinct from the current pool and newly selected reserved pool, and choosing future reserve primes distinct from the current auxiliary prime, suffices for all the CRT and avoidance steps. The stage-completion criterion and feedback are unaffected: they depend on the maximum reset gap and the width budget, not the numerical modulus before it becomes affordable.
+
+* For the finite startup period, reserve the stage-1 pool at a sufficiently late genuine factorial row, with all its primes greater than the row index. Choose them odd. Until activation use the exact multipliers \(r_n=n\) except at multiples of a reserved prime. At those reset indices select an even multiplier in the feedback interval avoiding all reserved primes (use the modulus 2 and the same \(B_1+1\) candidates), and include a sufficiently large startup-width threshold. The gap between those reset indices is bounded by the least reserved prime, and the first such reset is at least that large, so the feedback bounds still apply. Activate at one of those resets after the first stage width and index conditions hold. This waiting period is finite. Every prime index outside the reserved pool has its exact multiplier, and the modified multipliers are composite and \(n\)-smooth. Thus the startup has no missing radical primes except reserved ones.
+
+We justify the radical assertion inductively. A new prime \(n\) entering the true factorial radical occurs at an exact multiplier \(r_n=n\) unless it belongs to a pool and its index forces a reset. At any composite index the true factorial radical has no new prime, and no new prime above \(n\) can enter the comparison because its multiplier is \(n\)-smooth. The active and reserved primes remain units by construction, and all primes that leave a pool are supplied by the transition multiplier. Every new reserved prime is chosen beyond the current prime factors (and beyond the current index), so reservation cannot remove a previously present prime. These facts, including the startup assertion, show that at every later row \(n\)
+\[
+ \operatorname{rad}(F_n)=
+ \prod_{\substack{q\le n\ {\rm prime}\\q\notin
+    \mathcal P_{t(n)}\cup\mathcal R_{t(n)}}}q ,
+\]
+where \(\mathcal R_{t(n)}\) is the currently reserved next pool if any, or the empty set. There is no conflict between the restoration requirement and missing primes of the newly active pool because the pools are disjoint. Every stage pool already activated lies below the index, since its product of powers fitted inside \(w(n)\le\sqrt n\) at activation.
+
+Finally delay the start of stage \(t\), in addition to the earlier transition conditions, until
+\[
+ \inf_{m\ge n}h(m)\ge B_t+B_{t+1}.
+\]
+This finite delay is permitted since \(h\to\infty\). Thus throughout the stage, even after reservation, the number omitted is at most \(h(n)\), proving (7). All reset and valuation-density estimates still hold with the changed block length, service and pool sizes. For any fixed shift the prime-power witnesses and their exact growing depths are as before.
+
+This strengthening makes the missing ingredient more precise. Even global smoothness, an arbitrarily small unbounded *number* of missing radical primes, almost-everywhere exact recurrence, and the local valuation approximation are compatible with eventual failure of squarefreeness for every fixed translate in this comparison. But the omitted primes are exactly where its designated square owners live. It does not show that the actual factorial integers, which have no such omissions, behave this way.
