@@ -15,6 +15,7 @@
 \title{Long blocks in square factorial products and the densities of minimal representations}
 \author{AI-assisted research note}
 \date{21 December 2026}
+\hypersetup{pdftitle={Long blocks in square factorial products and the densities of minimal representations},pdfauthor={AI-assisted research note}}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -226,13 +227,17 @@ The tail is uniformly summable even without a squarefreeness condition: if \(\gc
 Every prime in \((c/2,c]\) divides \(d_c\), whence \(\log d_c\gg c\) and \(\log\tau(d_c)\le\pi(c)\log2=o(c)\). The series converges exponentially. Letting \(C\to\infty\) proves the limiting density for five factors, since squarefree integers with \(F(n)\le4\) have zero density. The complement, excluding primes of density zero, gives the limit for six factors.
 
 \section{Certified numerical evaluation}
-We give a finite exact certificate, reproducible with the standalone integer-arithmetic program \url{https://github.com/philip-how/number-theory-proofs/blob/main/checks/factorial-d5-d6-density.js}. First note that any selected prime in \(\{2,3,5,7,11\}\) implies some \(E_c\), by taking respectively \(c=2,3,6,7,11\), with \(d_c=2,6,5,35,77\). The probability that these five are absent is \(2310/6912\). Condition them absent and enumerate masks on the twenty primes from 13 through 97. Mark qualifying subsets for every \(c\le100\), and use subset closure to mark their supersets. Exactly 66808 masks survive. Weight a mask by the product of its absent primes, with common denominator the product of all \(p+1\) in the twenty-prime model. Multiplying by the five-prime absence probability yields the exact survival probability
+We give a finite exact certificate, reproducible with the standalone integer-arithmetic program \href{https://github.com/philip-how/number-theory-proofs/blob/main/checks/factorial-d5-d6-density.js}{\texttt{factorial-d5-d6-density.js}}. First note that any selected prime in \(\{2,3,5,7,11\}\) implies some \(E_c\), by taking respectively \(c=2,3,6,7,11\), with \(d_c=2,6,5,35,77\). The probability that these five are absent is \(2310/6912\). Condition them absent and enumerate masks on the twenty primes from 13 through 97. Mark qualifying subsets for every \(c\le100\), and use subset closure to mark their supersets. Exactly 66808 masks survive. Weight a mask by the product of its absent primes, with common denominator the product of all \(p+1\) in the twenty-prime model. Multiplying by the five-prime absence probability yields the exact survival probability
 \[
  q_{100}=\frac{3356086572215662855995376424033}
  {10185856932689370390693150720000}.
 \]
 
-For the remaining tail, still conditioned on the five primes absent, write \(G_c=\prod_{p\mid d_c,\ p\text{ selected}}p\). Because \(\mathbb EG_c=\prod_{p\mid d_c,\ p>11}2p/(p+1)\), Markov's inequality gives
+For the remaining tail, still conditioned on the five primes absent, write
+\[
+ G_c=\prod_{p\mid d_c,\ p\text{ selected}}p.
+\]
+Because \(\mathbb EG_c=\prod_{p\mid d_c,\ p>11}2p/(p+1)\), Markov's inequality gives
 \[
  \Prob(E_c\mid 2,3,5,7,11\text{ absent})\le
  \frac{\prod_{p\mid d_c,\ p>11}2p/(p+1)}{\lfloor\sqrt{d_c}\rfloor}.
