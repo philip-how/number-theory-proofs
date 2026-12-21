@@ -146,3 +146,60 @@ The band and product length depend only on \(S\); the denominator divides the fa
 The fixed choice \(d=2\) deliberately keeps the factorial parity kernel. Other fixed \(d\) can be used with prime witnesses splitting completely in the splitting field of \(T^d+c/j!\), rather than just quadratic splitting. The degree is bounded in terms of \(d\), and one can replace \(-c/j!\) by its representative modulo rational \(d\)-th powers, whose numerator and denominator have logarithmic height \(O_d(X+\log|c|)\). Adjoining a root of the corresponding monic integral binomial (after clearing the denominator by multiplying the root), and the fixed roots of unity, bounds the splitting-field logarithmic discriminant by \(O_d(X+\log|c|)\) from the binomial discriminant and the tower formula. The smoothed prime-ideal theorem under the indicated Dedekind ERH then gives \(\gg_d X^A/\log X\) completely split primes for \(A>2\): degree-one prime ideals over unramified rational primes occur precisely at complete splitting in a Galois field; the higher-degree prime ideals and prime powers contribute the smaller square-root error. Excluding the primes dividing \(dc\), the \(d\)-th root lifts to the requested prime-power depth. The same construction preserves all factorial valuations modulo that fixed \(d\).
 
 This is stronger preservation of smooth factorial structure than a comparison that merely matches small-prime valuations or is close in relative size. However, it is emphatically not an assertion about \(j!+c\) itself. Nor does the construction prove the opposite comparison with all other possible prime squares excluded. In these perturbations the arithmetic changes are real, on a sparse band of factorial exponents. A proof for the original sequence must therefore use information beyond these preserved invariants and the prescribed recurrence away from block seams.
+
+
+## 4. An exact factorial base and a growing family of moving linear forms
+
+There is a separate limitation of a prospective moving-target radical estimate. Fix a nonzero integer \(c\), a positive constant \(\delta\), and a constant \(A>1\). Set \(x=n!\), \(H=\lfloor\delta n\rfloor\), and choose distinct primes \(p_h\in[n^A,2n^A]\), \(1\le h\le H\) (possible for large \(n\) by the prime number theorem). In this section the base \(x\) is the **actual factorial** throughout, but the coefficients of its linear forms may be altered.
+
+Under the Dirichlet GRH input used in Section 1, there are distinct positive \(n\)-smooth integers \(a_h\), all of polynomial size in \(n\), for which
+\[
+ v_{p_h}(a_h x+c)=2,\qquad
+ \sum_{h=1}^{H}\log\frac{a_h x+c}{\operatorname{rad}(a_h x+c)}
+ \ \ge\ (A\delta+o(1))\log x. \tag{10}
+\]
+Here the finitely many small \(n\) can be ignored; in particular all shifted terms are positive. This rules out a bound of the form \(\log\operatorname{rad}(x)+\epsilon\log x\) uniform over a growing family of arbitrary individually small-height smooth coefficients with \(\epsilon<A\delta\). It does not contradict fixed-family estimates, or estimates charging the combined coefficient heights.
+
+To verify this, fix \(\eta>0\) and take \(y=(\log n)^{2+\eta}\), \(r=\lceil C\log n/\log\log n\rceil\) with a sufficiently large constant \(C\). Use the prime weights \(w(q/y)\log q\) from Section 1 and the modulus \(Q_h=p_h^3\); its logarithm is \(O_A(\log n)\), and every prime of the band \([y,2y]\) is less than \(n\) and coprime to \(Q_h\). Its total weight \(W\asymp y\), and (2) at \(t=0\) bounds the nonprincipal character sums divided by \(W\) by \(O_{A,w}((\log n)^{-\eta/2})\). The \(r\)-th power of this bound is \(n^{-C\eta/2+o(1)}\). Taking \(C\eta/2>3A+2\), character orthogonality gives weight at least \(W^r/(2\varphi(Q_h))\) in each unit class of the products of \(r\) band primes. One distinct product contributes at most \(r!(O_w(\log y))^r\), so the number of distinct products in any class is at least
+\[
+ n^{C(1+\eta)-3A+o(1)}.
+\]
+Increase \(C\) if needed so that this exceeds \(n^2\). Their logarithms are all at most \(r\log(2y)=O_{C,\eta}(\log n)\). For each \(h\), choose a previously unused product congruent to \((-c+p_h^2)/x\bmod Q_h\). The target is a unit because \(p_h>n,|c|\). There are more choices than the entire menu size. This proves exact depth two and (10), using \(\log x\sim n\log n\) and \(\log p_h\ge A\log n\). In particular \(\log\operatorname{rad}(x)=O(n)=o(\log x)\). The same lower bound applies to the radical deficit of the product of the linear forms, since the product of their radicals is at least the radical of their product.
+
+### Coefficientwise exponential closeness versus exact recurrence
+
+Keep the same factorial base \(x=n!\). Write the actual consecutive-product coefficients
+\[
+ A_h=(n+h)!/n!,
+\]
+and fix \(0<\alpha<1/3\) and \(3\alpha<\beta<1\). Retain the indices \(\lceil n^\beta\rceil\le h\le H\). For any binary mask on these indices, Section 1 with \(S=n^\alpha\) and \(Q_h=p_h^3\) supplies ratios \(s_h/t_h\) for which the altered coefficients \(B_h=A_h s_h/t_h\) are positive integers, having
+\[
+ \operatorname{rad}(B_h)=\operatorname{rad}(A_h),\quad
+ \Omega(B_h)=\Omega(A_h),\quad
+ v_q(B_h)=v_q(A_h)\ \ (q\notin[y,2y]),\quad
+ |\log(B_h/A_h)|\le2e^{-n^\alpha}. \tag{11}
+\]
+The actual prime band now has \(y=C_0S^2\), \(r=\lceil C_1S\rceil\le O(n^\alpha)\). Each band prime occurs in \(A_h\) at least \(\lfloor h/q\rfloor\gg n^{\beta-2\alpha}\gg r\) times. This proves integrality, persistent support, and the valuation assertions in (11), since the numerator and denominator each have precisely \(r\) prime factors. For a marked index prescribe
+\[
+ s_h/t_h\equiv(-c+p_h^2)/(x A_h)\pmod{Q_h},
+\]
+giving \(v_{p_h}(xB_h+c)=2\). For an unmarked index choose any target \(b\) with \(p_h\nmid b(b+c)\) and prescribe \(s_h/t_h\equiv b/(x A_h)\pmod{Q_h}\), giving valuation zero. Such \(b\) exists for large \(n\). The ratio lemma applies since \(\log Q_h=O(\log n)\le S\). Thus **every binary mask** at these designated primes is possible with the factorial base exact, the coefficient radicals and multiplicity counts exact, and each coefficient exponentially close to its corresponding actual consecutive product. Taking the mask entirely marked gives the lower bound (10) even for these very close coefficients; no claim is made about unmarked primes.
+
+The actual consecutive-product recurrence is not preserved by these independent deformations. Indeed if \(B_h\mid B_{h+1}\) were additionally imposed throughout this block, (11) would give
+\[
+ B_{h+1}/B_h=(n+h+1)(1+O(e^{-n^\alpha})).
+\]
+The quotient is an integer, hence is exactly \(n+h+1\) for sufficiently large \(n\). The coefficients would then be fixed by one starting value on the block.
+
+There is an elementary entropy obstruction to arbitrary masks in that nested setting. For any fixed \(K>0\), the number of positive integers at most \(e^{Kn\log n}\) with all prime factors at most \((1+\delta)n\) is at most
+\[
+ \exp\bigl(O_{K,\delta}(n\log\log n/\log n)\bigr)=\exp(o(n)).
+\]
+For the proof apply Rankin's inequality with \(\sigma=(\log n)^{-2}\): the count is bounded by
+\[
+ e^{Kn\log n\,\sigma}
+ \prod_{q\le(1+\delta)n\ {\rm prime}}(1-q^{-\sigma})^{-1}.
+\]
+Since \(\sigma\log q=O(1/\log n)\), each Euler-factor logarithm is \(O(\log\log n)\), and the prime number theorem bounds their number by \(O_\delta(n/\log n)\). This proves the stated entropy estimate. An exact recurrence on the block is determined by its single starting integer, and hence determines one mask of whether each designated prime square occurs. All the starts from (11) satisfy the above height and smoothness restriction for sufficiently large fixed \(K\). Consequently only \(\exp(o(n))\) masks can arise from any such bounded smooth integer start and the exact consecutive-product recurrence, in contrast to \(2^{H-\lceil n^\beta\rceil+1}=\exp((\delta\log2+o(1))n)\) masks with independent coefficient changes. This counting distinction does not determine whether the specific all-marked mask occurs, let alone the behavior at the actual factorial start.
+
+The limitation is therefore specifically on using only common smooth support, individual coefficient size, or even exponentially accurate coefficient-wise valuation summaries in a growing-family truncated radical inequality. The true nested consecutive-product structure is essential and has not been controlled by this construction.
