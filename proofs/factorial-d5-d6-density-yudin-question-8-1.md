@@ -1,0 +1,163 @@
+# Density limits for the five- and six-factorial classes
+
+**Result.** All the density limits asked for in Question 8.1 of Fedir Yudin, [*Square products of factorials and a conjecture of Erdős and Graham*](https://arxiv.org/abs/2610.01899), version 1, 1 October 2026, exist. The [four-factorial limit](factorial-d4-density-yudin-question-8-1.md) was proved separately; here we prove the two remaining limits by an explicit convergent series.
+
+For \(c\ge2\) let \(d_c=s(c!)\), the squarefree component of \(c!\). Let \((I_p)_p\) be independent Bernoulli random variables indexed by the primes with
+\[
+ \mathbb P(I_p=1)=\frac1{p+1}.
+\]
+Then
+\[
+ \begin{split}
+ \lim_{X\to\infty}\frac{D_5(X)}X&=\frac6{\pi^2}\mathbb P\left(\exists c\ge2:\ \prod_{p\mid d_c,\ I_p=1} p>\sqrt{d_c}\right),\\
+ \lim_{X\to\infty}\frac{D_6(X)}X&=\frac6{\pi^2}-\lim_{X\to\infty}\frac{D_5(X)}X .
+ \end{split}
+ \tag{1}
+\]
+Each finite truncation is an explicit rational probability times \(6/\pi^2\), and the omitted tail is exponentially summable in the cutoff \(c\), as shown below. Together with \(D_4(X)/X\to1-6/\pi^2\), this resolves Question 8.1, including the requested convergent-series expressions.
+
+**Verification and scope.** The short-block input is the [separate pointwise answer to Question 8.2](factorial-short-blocks-yudin-question-8-2.md), relying on the published reciprocal-phase estimates. The remaining lower-block tightness argument, localized residue-counting inequality, fixed-length cases and density passage below were independently audited by separate AI mathematical reasoning passes. No human peer review, Lean certification or priority claim is made. This is an adjacent factorial Diophantine result; it is not a solution of the original fixed-shift Erdős #1102 cases.
+
+## 1. Preliminaries and upper-block tightness
+
+Use \(P_h(t)=\prod_{j=0}^{h-1}(t-j)\), and \(A=s(A)z(A)^2\) with \(s(A)\) squarefree. A five-factor representation is equivalent to
+\[
+ P_k(n)P_\ell(m)c!=\square,\qquad n>n-k>m>m-\ell>c\ge1 .
+ \tag{2}
+\]
+The pointwise short-block theorem gives \(k,\ell,c\le X^{o(1)}\) uniformly for \(X\le n\le2X\), since the two blocks and \([1,c]\) are pairwise disjoint and their entire combined exponent-profile support has length \(X^{o(1)}\). Let \(L_X=X^{o(1)}\) denote a common maximum.
+
+The upper-length tightness proof in [§2 of the four-factorial note](factorial-d4-density-yudin-question-8-1.md#2-the-upper-length-is-tight) carries over: for every \(\epsilon>0\), there is a fixed \(K\) such that the upper limiting proportion of endpoints that admit (2) with \(k>K\) is below \(\epsilon\). Here is why the additional factorial causes no change. In a hypothetical upper block of length at least any \(h(X)\to\infty\), the uniform short-interval theorem of [Matomäki–Radziwiłł](https://annals.math.princeton.edu/wp-content/uploads/annals-v183-n3-p06-p.pdf) applied to the smooth-number indicator gives, outside a vanishing density of endpoints, \(\gg\alpha h\) labels \(u\) having a prime \(p>X^{1-\alpha}\). All but \(O(\alpha X)+o_\alpha(X)\) endpoints have one such \(u\) whose neighbor \(w=u-1\) lies in the block and has \(q\mid s(w)\), \(q>X^{3\alpha}\), by the small-prime second-moment/Markov argument in the cited note. The two primes exceed both block lengths **and** \(c\), so neither can divide \(c!\). They must therefore both occur in the lower block. Writing \(u=ap\), the lower multiple \(v=tp\) has \(0<t<a\); for a lower multiple \(v'\) of \(q\) one has \(q\mid a(v'-v)+t\ne0\), with absolute value \(<X^{3\alpha}\), impossible. Letting fixed \(\alpha\downarrow0\) gives upper tightness exactly as in the four-factorial proof.
+
+Also recall the elementary square-part estimate
+\[
+ \log z(P_h(t))\le\sum_{j<h}\log z(t-j)+O(h\log(2h)).
+ \tag{3}
+\]
+For a fixed upper-length bound \(K\) and any fixed \(\varepsilon_u>0\), outside a power-saving exceptional set of upper endpoints all upper square parts \(z(P_k(n))\) with \(k\le K\) are \(\le X^{\varepsilon_u}\). For any fixed lower label \(m,\ell,c\), the required upper squarefree component is \(D=s(P_\ell(m)c!)\). For each \(k\le K\) and upper square part \(x\le X^{\varepsilon_u}\), \(P_k(n)=D x^2\) has at most one \(n\) by monotonicity. Thus each possible lower label \((m,\ell,c)\) gives at most \(K X^{\varepsilon_u}\) typical upper endpoints, a fact used throughout.
+
+## 2. Lower-block tightness, including the \(c!\) cancellation
+
+We show that with \(k\le K\) fixed, there is a constant \(L_0(K)\) such that endpoints admitting (2) with \(\ell\ge L_0\) number \(o(X)\). The fact that \(c!\) can cancel the small prime factors of the lower block is the main new difficulty compared to the four-factor case.
+
+First, every prime in \((c/2,c]\) occurs to exponent one in \(c!\), so divides the upper or the lower product. Taking log weights and using the prime number theorem gives
+\[
+ c\ll (K+\ell)\log X,\qquad\text{in particular }c\ll\ell\log X\text{ if }\ell\ge K.
+ \tag{4}
+\]
+Choose a fixed small \(a_0>0\), say \(a_0=1/16\). Then take a sufficiently small fixed \(\delta>0\) depending on \(a_0\), and \(L_0\) sufficiently large depending on \(K,\delta\). Split at \(c=\delta\ell\log X\).
+
+### Small \(c\): two labels with small squarefree parts
+
+For the lower labels \(w_j=m-j\), \(0\le j<\ell\), write \(w_j=d_j y_j^2\), \(d_j=s(w_j)\). Contributions of primes \(q\le\ell\) to \(\sum_j\log d_j\) are bounded by
+\[
+ \sum_{q\le\ell}(\ell/q+1)\log q=O(\ell\log(2\ell)).
+\]
+A prime \(q>\ell\) occurs in at most one lower label. If its valuation there is odd, it must divide the upper product or \(c!\), by (2). Therefore
+\[
+ \sum_{j<\ell}\log d_j
+ \le O(\ell\log(2\ell))+K\log(2X)+\vartheta(c).
+ \tag{5}
+\]
+If \(c\le\delta\ell\log X\), the right side is at most \((a_0/4)\ell\log X\) for sufficiently small fixed \(\delta\), sufficiently large \(L_0\), and all sufficiently large \(X\): \(\log\ell=o(\log X)\) uniformly. Thus at least \(3\ell/4\) labels have \(d_j\le X^{a_0}\). Pick two distinct ones. Their difference gives
+\[
+ d_1y_1^2+h=d_2y_2^2,\qquad 1\le |h|\le\ell ,
+\]
+with positive variables of polynomial height. By T. Tao, [*Products of consecutive integers with unusual anatomy*](https://arxiv.org/abs/2603.27990), v3, Lemma 2.10, there are \(X^{o(1)}\) solutions to each such equation, uniformly for polynomial-height coefficients and nonzero \(h\). This is the uniform Pell/linear-squares bound; it follows by factoring a norm in a real quadratic field (or a difference of squares in the split case) and the ordinary divisor bound. Summing over \(d_1,d_2\le X^{a_0}\), offsets, \(\ell,c\le L_X\), and recovering \(m\) from one label and offset, gives at most \(X^{2a_0+o(1)}\) possible lower labels. Each has at most \(KX^{\varepsilon_u}\) typical upper endpoints. Choose \(2a_0+\varepsilon_u<1\). This is \(o(X)\).
+
+### Large \(c\): localized counting of residue collisions
+
+Suppose \(c>\delta\ell\log X\). Write
+\[
+ W=\sum_{c/2<q\le c,\ q\ {\rm prime}}\log q\sim c/2 .
+\]
+Every such prime not dividing the upper product must divide the lower block. The log mass of possible exceptions is at most \(K\log(2X)\). Since \(\ell\ge L_0\) and \(c>\delta\ell\log X\), choose \(L_0\) so large that this exception mass is at most \(W/10\). Also \(q>\ell\) throughout the prime interval for large \(X\).
+
+Fix \(c,\ell\) and a box of length \(Y=X^\gamma\) for \(m\), with \(0<\gamma<\delta/10\). Let \(\mathcal S\) be the set of possible \(m\) in that box for which there exists a representation with \(k\le K\); put \(N=|\mathcal S|\). For each prime \(q\in(c/2,c]\), let \(N_q\) count those \(m\) whose lower block contains a multiple of \(q\). Each \(m\) may have different exceptional primes, but the uniform log-mass bound gives
+\[
+ \sum_q N_q\log q\ge N(W-K\log(2X)).
+\]
+The good \(N_q\) integers occupy at most \(\ell\) residue classes modulo \(q\), so by Cauchy--Schwarz they have at least \(N_q^2/\ell-N_q\) ordered distinct pairs congruent modulo \(q\). Each ordered pair of distinct \(m,m'\) in the box has \(\sum_{q\mid m-m'}\log q\le\log Y\). Summing collisions and using weighted Cauchy--Schwarz again yields
+\[
+ \frac{N^2(W-K\log(2X))^2}{\ell W}-NW
+ \le N(N-1)\log Y.
+ \tag{6}
+\]
+For \(N>0\), the coefficient \((W-K\log(2X))^2/(\ell W)-\log Y\) is at least a positive constant times \(\delta\log X\), by the chosen bounds. Consequently \(N\ll_\delta c/\log X\ll_\delta\ell\), where the last step uses (4). Thus, for each fixed \(c,\ell\), there are at most \(X^{1-\gamma+o(1)}\) possible lower endpoints, using \(O(X/Y+1)\) boxes. The numbers of length and \(c\) labels are \(X^{o(1)}\). Multiplying by the upper multiplicity \(KX^{\varepsilon_u}\) with \(\varepsilon_u<\gamma/2\) still gives \(o(X)\).
+
+This proves the asserted lower tightness for every fixed \(K\), even when \(k=1\). In combination with upper tightness, (2) has jointly tight lengths: for every \(\epsilon>0\) one may restrict to finitely many fixed length pairs after discarding a fraction less than \(\epsilon\) and an \(o(1)\) exceptional fraction.
+
+## 3. All fixed length pairs except \(k=\ell=1\) give zero density
+
+For fixed \(k,\ell\), (4) in its general form gives \(c=O_{k,\ell}(\log X)\). Let \(Y=C_{k,\ell}\log X\) be a bound for \(c\). In addition to the square-part bound from (3), on all but a power-saving exceptional set of labels \(u\le2X\), the part of \(u\) supported on primes at most \(Y\) is at most \(X^\delta\), for each fixed \(\delta>0\). To see this, if that part exceeds \(X^\delta\), \(u\) has a \(Y\)-smooth divisor above this threshold. The number of such \(u\) is at most
+\[
+ 2X\sum_{\substack{d>X^\delta\\P^+(d)\le Y}}\frac1d
+ \le2X^{1-\delta/2}\prod_{q\le Y}(1-q^{-1/2})^{-1}
+ =X^{1-\delta/2+o(1)} .
+\]
+Apply this to the fixed number of labels in each block. Consequently, on typical upper and lower endpoints the parts of their squarefree components supported on primes \(>Y\) have logarithmic sizes respectively
+\[
+ k\log n+O_k(\delta_u\log X),\qquad
+ \ell\log m+O_\ell(\delta_m\log X)
+\]
+with arbitrarily small fixed \(\delta_u,\delta_m>0\), where small endpoints can be treated separately. These rough components are **equal** by (2), since \(c!\) involves no prime above \(Y\).
+
+If \(k>\ell\), equality is impossible on typical upper endpoints, even using the full height of the lower block. If \(k<\ell\), typical lower endpoints obey \(m\ll X^{k/\ell+O_{k,\ell}(\delta_m)}\), a power-saving range for small \(\delta_m\). Atypical lower endpoints also number \(X^{1-\delta'}\) for some \(\delta'>0\), by the divisor estimates just given. In both cases multiply by \(O(\log X)\) possibilities for \(c\), and use the upper multiplicity \(X^{\varepsilon_u}\), choosing the latter sufficiently small relative to the fixed savings. Thus unequal fixed lengths give zero density.
+
+Let \(k=\ell=h\ge2\). Once more the atypical lower square parts can be discarded by a power-saving exceptional count and small upper multiplicity. Also \(m<X^{\delta_0}\) can be discarded for a fixed \(0<\delta_0<1/2\), using the at most \(O(\log X)\) choices of \(c\) and small upper multiplicity. So take \(m\ge X^{\delta_0}\). Put \(S=s(c!)\), \(D_n=s(P_h(n))\), \(D_m=s(P_h(m))\). Equation (2) gives \(D_m=D_n S/g^2\) with \(g=\gcd(D_n,S)\). Since \(c=O(\log X)\), the number of possible divisors \(g\mid S\) is at most \(2^{\pi(c)}=X^{o(1)}\). For typical upper and lower square parts \(x,y\) we then have
+\[
+ \frac{P_h(m)}{P_h(n)}=\frac{y^2 S}{x^2g^2}.
+\]
+Use the centered polynomial \(F_h(Z)\) from [§4 of the four-factorial proof](factorial-d4-density-yudin-question-8-1.md#4-any-fixed-nontrivial-lengths-give-zero-density-on-squarefree-upper-endpoints), with \(U=n-(h-1)/2\), \(V=m-(h-1)/2\). For fixed \(x,y,c,g\),
+\[
+ \left|V/U-(y^2S/(x^2g^2))^{1/h}\right|\ll_h\frac1{UV}
+ \ll X^{-1-\delta_0}.
+\]
+The candidate rational ratios \(V/U\) with denominators at most \(4X\) are separated by at least \(1/(16X^2)\), so there are \(O(X^{1-\delta_0})\) possibilities. For each ratio \(\lambda=V/U<1\), the polynomial
+\[
+ x^2g^2F_h(\lambda U)-y^2 S F_h(U)
+\]
+is nonzero and has at most \(h\) roots: its leading and next nonzero coefficients could both vanish identically only if \(\lambda^2=1\). Taking typical \(x,y\) exponents each sufficiently small compared to \(\delta_0\) and the fixed exceptional-set savings, and summing over \(c,g\) (only \(X^{o(1)}\) choices), gives \(o(X)\) endpoints for equal fixed length at least two.
+
+Joint tightness now implies that outside an \(o(X)\) set of endpoints, every five-factor representation that exists has both lengths equal to one. Indeed restrict first to a finite set of length pairs after deleting an arbitrarily small limiting fraction and then use the zero-density fixed-pair results; finally let that fraction tend to zero.
+
+## 4. The exact limiting criterion and convergent series
+
+Up to a density-zero exception, a squarefree \(n\) cannot have a representation by fewer than five factorials, by the known estimates for \(D_2,D_3\) and our four-factor result. A one-one representation has
+\[
+ n m c!=\square,\qquad n-1>m>m-1>c .
+\]
+Let \(d_c=s(c!)\). Since \(n\) is squarefree, its necessary condition is
+\[
+ s(n c!)=\frac{n d_c}{\gcd(n,d_c)^2}<n
+ \quad\Longleftrightarrow\quad \gcd(n,d_c)^2>d_c .
+ \tag{7}
+\]
+Indeed \(m=s(n c!)v^2<n\). Conversely, for **each fixed** \(c\ge2\), whenever (7) holds, choose \(m=s(n c!)\). The ratio \(m/n\) is one of finitely many positive rational numbers strictly below 1 for that fixed \(c\), and \(m\ge n/d_c\), so for sufficiently large \(n\) all the factorial arguments are distinct and the displayed inequalities hold. This produces a five-factor representation. The possible \(c=1\) gives \(d_1=1\) and no strict inequality.
+
+For every fixed \(C\), let \(E_C\) be the set of squarefree positive integers satisfying (7) for at least one \(2\le c\le C\). Its natural density is
+\[
+ d(E_C)=\frac6{\pi^2}\,
+ \mathbb P\left(\exists\, 2\le c\le C:\,
+ \prod_{p\mid d_c,\ I_p=1}p>\sqrt{d_c}\right).
+ \tag{8}
+\]
+This follows from the classical squarefree density and elementary finite CRT counting: conditional on squarefreeness, the prime-inclusion probabilities for a fixed finite prime set are independent, with \(\mathbb P(p\mid n)=1/(p+1)\). Thus each finite probability is explicitly rational by inclusion-exclusion over the primes at most \(C\).
+
+Crucially the infinite tail is uniformly negligible, even when \(c\) can vary with \(n\) without any size cutoff. Indeed (7) forces \(n\) to be a multiple of some divisor \(e\mid d_c\) with \(e>\sqrt{d_c}\). Hence for all \(X\),
+\[
+ \frac1X\#\{1\le n\le X:\exists c>C,\ \gcd(n,d_c)^2>d_c\}
+ \le\sum_{c>C}\sum_{\substack{e\mid d_c\\e>\sqrt{d_c}}}\frac1e
+ \le\sum_{c>C}\frac{\tau(d_c)}{\sqrt{d_c}} .
+ \tag{9}
+\]
+There is no additive rounding loss because \(\lfloor X/e\rfloor\le X/e\). The last series converges exponentially: \(d_c\) is squarefree and contains the product of all primes in \((c/2,c]\), so \(\log d_c\gg c\) by the prime number theorem, while \(\tau(d_c)=2^{\omega(d_c)}\le2^{\pi(c)}=\exp(o(c))\). Therefore the limiting squarefree union density described by (8) exists, with error bounded by (9), and an explicitly convergent series is obtained by summing the probabilities of \(E_c\setminus\bigcup_{j<c}E_j\) in the finite independent-prime model. Here \(E_c\) in this last expression denotes the individual event for the index \(c\).
+
+By §3 and the known smaller-class estimates, the five-factorial class and this squarefree union differ by a density-zero set. The lower comparison uses the fixed-\(C\) sufficient condition, followed by \(C\to\infty\); the upper comparison uses the necessity of (7) at density-one and the uniform tail (9). This proves the first limit in (1).
+
+Finally, every nonsquarefree nonsquare integer has a four-factor representation and squares have a two-factor representation, as in the previous note. A squarefree composite \(n=ab\) with \(a,b>1\) has
+\[
+ n!(n-1)!a!(a-1)!b!(b-1)!
+ =n ab\,((n-1)!(a-1)!(b-1)!)^2=\square .
+\]
+Any repeated factorial factors cancel in pairs, and \(1!\) may be omitted; the largest factorial \(n!\) remains. Thus \(F(n)\le6\). Prime \(n\) have no representation, since \(n\) occurs in \(n!\) once and in no smaller factorial. Primes have density zero, as do the squarefree integers in the first three finite-factor classes (including the four-factor class by the separate proof). It follows that \(D_6(X)/X\) tends to the remaining squarefree density in (1).
