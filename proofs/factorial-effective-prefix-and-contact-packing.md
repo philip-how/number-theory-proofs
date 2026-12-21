@@ -142,6 +142,49 @@ To justify uniformity, smooth the interval, with transitions of relative size \(
 
 The same inverse-polynomial precision also gives exact first failure at row \(N\), subtracting the all-good counts for \(N-1\) and \(N\) in the **same** interval \([X,2X)\). The local product drop has the lower bound from the [first-failure analysis](squarefree-factorial-and-dyadic-prefixes-short-shifts.md#shorter-prime-intervals-and-the-exact-first-bad-factorial-row), \(\mathfrak S_{N-1}-\mathfrak S_N\gg N^{-2}(\log N)^{-4}\), and analogously for the starred products. Thus the differences of the corresponding main terms are asymptotic counts, including for prime shifts. For the signed positive menu the identical integer-count subtraction applies to adding one or both new endpoint shifts: primes in the same interval \([K_0N^2\log N,2K_0N^2\log N]\) that avoid the earlier-term differences provide a new local class: there are \(O(N)\) differences, each with logarithmic size \(O(N\log N)\), excluding only \(O(N^2)\) primes. The new signed terms differ by 2. This gives the same relative drop lower bound of order \(1/(N^2\log^2 N)\). No fixed shift with infinite prefix is inferred.
 
+### A larger mixed-pattern range by homogeneous progression packing
+
+The restriction \(W\le D^{1/4}\) in (6) is unnecessary if one applies the **homogeneous** form of the same explicit polynomial radical theorem. In fact the main scale (1) accommodates \(B_{\rm bad}\le c_1 N/\ell_4(N!)\) for a sufficiently small absolute \(c_1>0\). The integer and prime asymptotics (7)–(8), and their inverse-polynomial error statements, still hold.
+
+Here is the extra argument. In a given prescribed progression assume \(W\le X^{1/A}\) and put
+\[
+ P_1=(X/W)\exp(-\sqrt{\log X}).
+\]
+For sufficiently large \(N\), \(P_1>W\). Suppose \(r\) marked positive values \(m_i\le4M\) in the progression lie within diameter \(WD\), ordered with \(m_1\) least. Each has a square-prime witness \(p_i>P_1\). Put
+\[
+ g=\gcd(m_1,W),\quad a=m_1/g,\quad b=W/g,\qquad
+ d_i=(m_i-m_1)/W,\qquad F(T)=\prod_{i=1}^r(T+d_i).
+\]
+The \(d_i\) are distinct nonnegative integers at most \(D\). We have \(\gcd(a,b)=1\), and the homogeneous value \(V=b^rF(a/b)=\prod_i(m_i/g)>0\) is an integer. Each \(p_i^2\mid m_i/g\), because \(p_i>W\ge g\). Thus \(\Delta(V)>r\log P_1\). The upstream binary-form statement \(\mathrm{CastRingHomSeparableCondition\_8}\), with \(t=1\), says
+\[
+ \max(a,b)^{r-3/2}\le B^E\operatorname{rad}(bV),
+ \qquad B=(D+1)^r.
+\]
+This is its actual homogeneous evaluation specialization, not an additional theorem assumption. Since \(V\le B\max(a,b)^r\), \(\max(a,b)\le4M\) and \(\operatorname{rad}(bV)\le b\operatorname{rad}V\), it follows that
+\[
+ \Delta(V)\le\tfrac32\log(4M)+(E+1)r\log(D+1)+\log W
+ \le\tfrac32\log M+(\tfrac14+o(1))\log X.
+\]
+But \(r\log P_1=r(\log X-\log W-\sqrt{\log X})\) and \(r/A=3/2+o(1)\), giving the contradictory lower bound \(\tfrac32\log M+(3/2-o(1))\log X\). Hence there are at most \(r-1\) high-square candidates in any diameter-\(WD\) interval *in the progression*. As \(WD\ll X\), the large-square error per row is now \(O(rX/(WD))\), rather than the unweighted \(O(rX/D)\). At intermediate primes use CRT as before, with the upper rounding term \(P_1\). Its ratio to the progression scale \(X/W\) is \(\exp(-\sqrt{\log X})\); the large-square term has relative size \(O(r/D)\). The prime-shift argument again uses these integer error counts, absorbing an extra \(\log X\) by increasing \(Y\).
+
+The witness construction has \(\log W=O(B_{\rm bad}\log N)\). The permitted \(\log W\le\log X/A\) now allows \(B_{\rm bad}\le c_0'\log X/(A\log N)\), of order \(N/\ell_4(N!)\) as claimed. This enlarges (6) by the rapidly growing polynomial-radical multiplier; the original unweighted packing remains the finite reduction formalized in Lean.
+
+One can use an even larger witness modulus at a controlled cost in the shift scale. Fix \(0<\eta<1\) (or take \(\eta\to0\) with \(\eta\) bounded away from 1), and instead choose
+\[
+ A_\eta=\left\lfloor(1-\eta)\sqrt{L/1350}\right\rfloor-20,\quad
+ X_\eta=\left\lceil M^{1/A_\eta}\right\rceil,\quad
+ r_\eta=\left\lceil\frac{(3/2)A_\eta+3}{1-\eta}\right\rceil.
+\]
+Use \(E_{r_\eta}(1)\) and \(D_\eta\) defined as in (4), and allow \(W\le X_\eta^\eta\). For fixed \(\eta\) this gives the same tower margin \(4+600(r_\eta+7)^2\le L-\Omega(\sqrt L)\) and the same growth of \(D_\eta\). For \(\eta\ge1/2\) we no longer assume \(P_1>W\). Instead note that \(g\) can only have prime factors among the witness primes, all \(O(N^2\log N)\), whereas \(P_1=X_\eta^{1-\eta}\exp(-\sqrt{\log X_\eta})\) exceeds these; the high square divisors still survive division by \(g\). Thus the homogeneous packing remains valid. Now the lower deficit satisfies \(r_\eta\log P_1\ge(3/2)\log M+(3-o(1))\log X_\eta\), while the upper bound is \((3/2)\log M+(1/4+\eta+o(1))\log X_\eta\). All integer counting estimates go through since \(WD_\eta\ll X_\eta\). The prime asymptotic also continues when \(\eta<1/32\) is fixed with a positive margin: choose the strip line \(\sigma>31/32\) such that \(\sigma+\eta<1\), to absorb the prime-counting error relative to the progression main scale. Slowly vanishing \(\eta\) satisfies this requirement.
+
+In this range \(B_{\rm bad}\le c_0'\eta\log X_\eta/\log N\) is allowed, i.e. order \(N/\sqrt{\ell_4(N!)}\) for fixed \(\eta>0\), with
+\[
+ \log X_\eta=\left(\frac{\sqrt{1350}}{1-\eta}+o(1)\right)
+                 \frac{\log(N!)}{\sqrt{\ell_4(N!)}} .
+\]
+Taking any slowly vanishing \(\eta\) gives the original leading constant and order \(\eta N/\sqrt{\ell_4(N!)}\) prescribed failures. The quantitative claim is only for moving shifts.
+
+
 ## 3. Shared square powers in much wider factorial windows
 
 Fix a finite set \(C\subset\mathbb Z\setminus\{0\}\). As in the [earlier growing-window note](factorial-growing-window-shared-prime-packing.md), an occurrence at base \(n\) and window size \(H\) is
