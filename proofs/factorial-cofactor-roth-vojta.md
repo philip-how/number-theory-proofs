@@ -87,3 +87,28 @@ for every positive \(q,u\). Only the chosen archimedean embedding contributes th
 Indeed take \(y=\lambda^s R^d(q/u)^s\), and work on the same fixed surface over \(E\), with the \(E\)-rational point. Write \(y=\mu Y/U\) with \(Y=R^d q^s\), \(U=b u^s\) and a fixed integer \(b>0\) such that \(\mu=b\lambda^s\in\mathcal O_E\). If \(q/u\asymp A^\beta/\lambda\), then every conjugate of \(y\) is comparable in magnitude with \(t^d\); the normalized infinity correction is still \(dF+O(1)\). The finite calculations apply with normalized ideal norms and with primitive local coordinates (subtracting \(v_{\mathfrak p}(\mu Y,U)\) from both valuations). Put \(G_0=\log N(\mu Y,U)/D_E\) and \(\Delta=\mu Y-Ut^d\). The height \(h(y)\) is \(\log Y-G_0+O_\lambda(1)\). The graph contribution before the tangency strip is bounded by \(\log|\operatorname{Norm}\Delta|/D_E-G_0\), because its local equation is evaluated on primitive coordinates. The strip and the finite origin correction compare exactly as above. Fixed coefficient and bad primes cost \(O_\lambda(1)\) in the truncated count. Finally, at the chosen embedding \(|\Delta|\ll Y\,|A^\beta/\lambda-q/u|/A^\beta\), while at other embeddings it is \(O_\lambda(Y)\). Subtracting the truncated count from log canonical height now gives the same inequality with the logarithmic approximation gain divided by \(D_E\). The base-field discriminant is fixed and the auxiliary height remains \(O(F+\log u)\).
 
 The same argument over this fixed field reduces a hypothetical infinite exceptional family to \(y=G(x)\). The finite-order proof still works: for the zero of \(x\), choose a Bertrand prime unramified in the fixed field and avoiding the fixed support of \(\lambda^s\); for any other zero or pole apply fixed-field abc after excluding also that fixed support. Thus \(s\) divides all the orders, again impossible at infinity since \(d<s\). Equality with the graph is handled in the same way.
+
+
+## Real quadratic regulator consequence
+
+Take \(s=2,d=1\). The theorem implies that for every fixed \(C>0\), all solutions in positive integers to
+\[
+ v^2-Au^2=\pm1
+\]
+have \(u>A^C\) for all sufficiently large \(n\). Otherwise
+\[
+ \left|\sqrt A-\frac vu\right|
+ =\frac{1}{u^2(\sqrt A+v/u)}
+ \ll \frac{A^{-1/2}}{u^2},
+\]
+contradicting the theorem with a smaller fixed exponent. Thus the regulator of the Pell order \(\mathbb Z[\sqrt A]\) grows faster than every fixed multiple of \(\log A\) (the theorem also excludes square \(A\) eventually).
+
+Now take \(R\) to be the largest square divisor of \(n!+c\), so \(A\) is its squarefree kernel and \(K=\mathbb Q(\sqrt{n!+c})=\mathbb Q(\sqrt A)\). A fundamental unit \(\varepsilon_K>1\) of the full real quadratic integer ring has a power at most six in \(\mathbb Z[\sqrt A]\) of norm \(+1\). If the orders coincide it suffices to square. Otherwise \(A\equiv1\bmod4\) and the unit group modulo \(2\mathcal O_K\) has order either \(1\) or \(3\); cubing lands in \(1+2\mathcal O_K\subseteq\mathbb Z[\sqrt A]\), then square for the norm. If \(\log\varepsilon_K\le C\log A\), this power would have a Pell denominator \(u\le A^{6C}\), impossible by the preceding result. Thus
+\[
+\frac{\operatorname{Reg}\mathbb Q(\sqrt{n!+c})}{\log(n!)}\longrightarrow\infty .
+\]
+This is the field of the shifted factorial alone, not the field of the product of two consecutive integers built from the normalized factorial.
+
+The same result holds for \(\mathbb Q(\sqrt{k(n!+c)})\) with any fixed positive squarefree \(k\). In fact the squarefree radicand is \(kA/g^2\), \(g=\gcd(k,A)\); its square root is \(\sqrt A/\lambda\) with \(\lambda=g/\sqrt k\) and \(\lambda^2\in\mathbb Q\). Use the fixed-rescaling theorem above with \(D_E=1\), for the finite set of possible \(g\).
+
+More generally, factoring the power difference, the root gap excludes \(|v^s-A^d u^s|\le A^{(s-1)d/s-\delta}u^{s-2}\) for every fixed \(\delta>0,\ C>0\) and \(u\le A^C\), on all sufficiently large rows. Indeed the displayed smallness would first force \(v/u\) comparable to \(A^{d/s}\), then give an error \(O(A^{-\delta}/u^2)\).
