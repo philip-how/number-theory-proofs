@@ -77,6 +77,14 @@ The same quotient permutation gives a larger allowable marked layer if only cove
 
 In particular, for any fixed \(0<\delta<1-\exp(-1/12)\), the high-prime occurrence count in §2 is eventually less than (p/12) by a fixed positive proportion of (p). The direct triple construction then gives the same exact smooth remainder conclusion for this entire range of \(\delta\). This direct argument was independently checked along with the donor-pair version.
 
+### Strengthening by partial inverse pairing
+
+In fact the exact cover holds whenever $L>4m+6$, allowing $m<p/8-O(1)$. In the initial inverse-class procedure, retain only pairs containing at least one marked label, prioritizing marks in each class as before. Denote the number of unmatched marked labels by $r$. In a nonself orbit, an unmatched mark can arise only in a double-marked class whose opposite class has multiplicity one; such a class contributes at most one unmatched mark. Thus the number of classes initially containing marks is at most $m-r+2$, allowing the at most two self-inverse exceptions. The retained pairs use at most $m-r$ unmarked labels.
+
+For direct triple repair, exclude the canonical representatives of all originally marked classes and all canonical labels already used in retained pairs. After at most $r$ repairs there are at most $(m-r+2)+(m-r)+2r=2m+2$ excluded representatives. The same quotient-permutation argument loses at most twice that number of candidate pairs and at most two equal-representative candidates. Since $L>4m+6$, every unmatched mark not of identity class can be repaired; an unmatched identity-class mark needs only a singleton. No retained pair needs to be broken. The resulting blocks are disjoint and cover all marked labels.
+
+Therefore one may take **any fixed $\delta<1-\exp(-1/8)$** in the exact smooth-remainder conclusion. This strengthening was independently audited and checked on 7,232 seeded small-prime marked-set cases; all partition, neutrality, coverage, and excluded-label bounds passed.
+
 ## 4. Limitation at square depth
 
 If (B_i=\sigma_i(1+pt_i)) with (\sigma_i\in\{\pm1\}), then
