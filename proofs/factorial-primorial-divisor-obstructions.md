@@ -48,7 +48,7 @@ For $0<\lambda<1/4$, Rankin's trick for the tail $m>Y$, and the floor errors for
 \left|Y^{-1}\sum_{n\le Y} f(n)-G_1\right|
 \ll Y^{-\lambda}\prod_{q\le z}\left(1+\frac{2 q^{-1+\lambda}}{1-q^{-1+\lambda}}\right).
 \]
-Indeed (f(n)=\sum_{m\mid n}g(m)); both errors are bounded by (Y^{-\lambda}\sum_m |g(m)|m^{-1+\lambda}). Put $w=\lambda\log z\$ and take $w=\log u$. The logarithm of this last product is
+Indeed (f(n)=\sum_{m\mid n}g(m)); both errors are bounded by (Y^{-\lambda}\sum_m |g(m)|m^{-1+\lambda}). Put $w=\lambda\log z$ and take $w=\log u$. The logarithm of this last product is
 \[
  O(\sum_{q\le z}q^{-1+\lambda})=O(\log\log z+e^w/w)
 \]
@@ -65,7 +65,7 @@ For an imprimitive \(\chi\), write conductor $h\mid d$ and primitive nonprincipa
 \[
 \sum_{n\le Y}\chi(n)=\sum_{b\mid d/h}\mu(b)\chi_*(b)\sum_{m\le Y/b}\chi_*(m).
 \]
-The divisor count (\tau(d)=Y^{o(1)}) uniformly for fixed $K$ (standard divisor bound). If $h\le Y^{1/4}$, complete primitive periods give a bound (h\tau(d)\le Y^{1/4+o(1)}). Otherwise $Y^{1/4}<h\le Y^K$. Since every prime divisor is \(\le z=Y^{o(1)}\), $h$ is (h^{\xi(\Delta)})-smooth for any fixed \(\Delta\). Choose \(\Delta=1/(2K)\), with $K\ge1\$. For $b\le\sqrt Y\$, $Y/b\ge\sqrt Y\ge h^\Delta$; Graham–Ringrose gives a saving at least $Y^{\eta/2}$ relative to (Y/b). For $b>\sqrt Y\$ use the trivial \(\sqrt Y\) bound. Summing the (Y^{o(1)}) terms yields (|Y^{-1}\sum_{n\le Y}\chi(n)|\ll_K Y^{-c_K}) for some $c_K>0$. Primitive characters are the special case $b=1$. If one prefers a version of Graham–Ringrose stated only for $N\le h$, remove complete periods and apply it to the last incomplete interval, or bound a shorter-than-(h^\Delta) remainder trivially after taking a smaller fixed \(\Delta\). This gives the same power saving.
+The divisor count (\tau(d)=Y^{o(1)}) uniformly for fixed $K$ (standard divisor bound). If $h\le Y^{1/4}$, complete primitive periods give a bound (h\tau(d)\le Y^{1/4+o(1)}). Otherwise $Y^{1/4}<h\le Y^K$. Since every prime divisor is \(\le z=Y^{o(1)}\), $h$ is (h^{\xi(\Delta)})-smooth for any fixed \(\Delta\). Choose \(\Delta=1/(2K)\), with $K\ge1$. For $b\le\sqrt Y$, $Y/b\ge\sqrt Y\ge h^\Delta$; Graham–Ringrose gives a saving at least $Y^{\eta/2}$ relative to (Y/b). For $b>\sqrt Y$ use the trivial \(\sqrt Y\) bound. Summing the (Y^{o(1)}) terms yields (|Y^{-1}\sum_{n\le Y}\chi(n)|\ll_K Y^{-c_K}) for some $c_K>0$. Primitive characters are the special case $b=1$. If one prefers a version of Graham–Ringrose stated only for $N\le h$, remove complete periods and apply it to the last incomplete interval, or bound a shorter-than-(h^\Delta) remainder trivially after taking a smaller fixed \(\Delta\). This gives the same power saving.
 
 The difference of the two means is therefore (\gg(\log z)^{-2}) in modulus. Telescoping the prime factors with multiplicity of each integer $n$ (all factors of modulus at most 1) shows
 \[
@@ -83,7 +83,7 @@ These primes are all units modulo $d$, so (|(1+\chi(q))/2|^2=1-|1-\chi(q)|^2/4).
 
 ## 3. Actual factorial witness sets and their joint laws
 
-Take $\mathcal P=\{p:z/2\le p\le z\}$, $N=|\mathcal P|\asymp z/\log z$. For each $p\in\mathcal P$, set $S_p=\varnothing\$ if $p\nmid c$, and otherwise let
+Take $\mathcal P=\{p:z/2\le p\le z\}$, $N=|\mathcal P|\asymp z/\log z$. For each $p\in\mathcal P$, set $S_p=\varnothing$ if $p\nmid c$, and otherwise let
 \[
  S_p=\{p+r:0\le r<p,\ r!\equiv c/p\pmod p\}.
 \]
@@ -124,7 +124,7 @@ For each target pair put $h_{pq}=|S_p\cap S_q|$ and \(\mu_{pq}=\mathbb E_{\rm id
 \[
  \mathbb E_q h_{pq}\ll W_p/z.
 \]
-For just a quick variance check, identical-pair terms have second moment at most $B_0\mu_{pq}\ll B_0/z$; disjoint pairs have zero covariance; overlapping pairs (pq,pr) have expected product $\ll\mathbb E W_p^2/z^2\ll B_0/z^2$ by conditional independence given $S_p\$. Thus (\operatorname{Var}D\ll N^2B_0/z+N^3B_0/z^2\ll B_0 z/(\log z)^2). This already gives a power-saving in $z$.
+For just a quick variance check, identical-pair terms have second moment at most $B_0\mu_{pq}\ll B_0/z$; disjoint pairs have zero covariance; overlapping pairs (pq,pr) have expected product $\ll\mathbb E W_p^2/z^2\ll B_0/z^2$ by conditional independence given $S_p$. Thus (\operatorname{Var}D\ll N^2B_0/z+N^3B_0/z^2\ll B_0 z/(\log z)^2). This already gives a power-saving in $z$.
 
 To get arbitrary fixed polynomial savings in $Y$, use the Hoeffding decomposition of the pair sum with respect to the ideal marginal laws. Write
 \[
@@ -145,7 +145,7 @@ Bernstein gives normalized moment bound
 \]
 Expansion over (j\)-tuples transfers the moment to the actual model with normalized error (O((C B_0)^j\delta_Y)\), as for T.
 
-For the degenerate pair sum $G=\sum_{p<q}\gamma_{pq}\$, take an even integer $e\ge2$ with $2e\le t\$. In its ideal (e\)-th moment expansion, any ordered (e\)-edge multigraph with a degree-one vertex has zero expectation, by the exact conditional mean-zero property of $\gamma_{pq}\$. Every remaining graph has $v\le e$ vertices and $k\le e/2$ connected components, each with at least two vertices (no loops). Put
+For the degenerate pair sum $G=\sum_{p<q}\gamma_{pq}$, take an even integer $e\ge2$ with $2e\le t$. In its ideal (e\)-th moment expansion, any ordered (e\)-edge multigraph with a degree-one vertex has zero expectation, by the exact conditional mean-zero property of $\gamma_{pq}$. Every remaining graph has $v\le e$ vertices and $k\le e/2$ connected components, each with at least two vertices (no loops). Put
 \[
  H_{pq}=h_{pq}+C(W_p+W_q+1)/z
 \]
@@ -153,7 +153,7 @@ with $C$ absolute large enough; this bounds $|\gamma_{pq}|$, and
 \[
 H_{pq}\ll B_0,\quad \mathbb E H_{pq}\ll1/z,\quad \mathbb E_q(H_{pq}\mid S_p)\ll B_0/z.
 \]
-In each connected component select a spanning tree, dominate the non-tree occurrences by $C B_0\$, and integrate tree leaves successively using the last conditional expectation bound, leaving one final edge which is integrated with the unconditional (C/z) bound. Thus a graph with $e$ edge occurrences, $v$ vertices and $k$ components contributes at most
+In each connected component select a spanning tree, dominate the non-tree occurrences by $C B_0$, and integrate tree leaves successively using the last conditional expectation bound, leaving one final edge which is integrated with the unconditional (C/z) bound. Thus a graph with $e$ edge occurrences, $v$ vertices and $k$ components contributes at most
 \[
  (C B_0)^{e-k} z^{-(v-k)}
 \]
@@ -170,7 +170,7 @@ Take $t=\lfloor Ku\rfloor$ (so (z^t\le Y^K)), $j$ the largest even integer at mo
 \Pr(T<N/4)=O(Y^{-K/6+o(1)}),\quad
 \Pr(D>N/8)=O(Y^{-K/12+o(1)}).
 \]
-Here $\mu\sim N/2$ and (\sum\mu_{pq}=o(N)); use fixed threshold fractions for the two projection terms. Indeed (e\log z=(K/2+o(1))\log Y), and the factor $\sqrt{B_0/z}\$ supplies $-\tfrac16\log z$ per moment. The transfer errors are negligible since all factors preceding \(\delta_Y\) are (Y^{O(K)}). On the good event $T-D\ge N/8\$. Choose arbitrary fixed (K>12(R+1)), allowed by Graham–Ringrose mixing, to prove Section 1. With elementary complete-period mixing take $K<1$ arbitrarily close to 1, giving the stated $Y^{-1/12+\epsilon}$ exceptional fraction. The distinct-witnessing-prime bound follows from Bernstein moments applied to the ideal independent $1_{W_p>0}$, whose mean \(\gg\sqrt z/\log z\), and the identical (j)-coordinate transfer. This even gives (Y^{-K/4+o(1)}) exceptional fraction.
+Here $\mu\sim N/2$ and (\sum\mu_{pq}=o(N)); use fixed threshold fractions for the two projection terms. Indeed (e\log z=(K/2+o(1))\log Y), and the factor $\sqrt{B_0/z}$ supplies $-\tfrac16\log z$ per moment. The transfer errors are negligible since all factors preceding \(\delta_Y\) are (Y^{O(K)}). On the good event $T-D\ge N/8$. Choose arbitrary fixed (K>12(R+1)), allowed by Graham–Ringrose mixing, to prove Section 1. With elementary complete-period mixing take $K<1$ arbitrarily close to 1, giving the stated $Y^{-1/12+\epsilon}$ exceptional fraction. The distinct-witnessing-prime bound follows from Bernstein moments applied to the ideal independent $1_{W_p>0}$, whose mean \(\gg\sqrt z/\log z\), and the identical (j)-coordinate transfer. This even gives (Y^{-K/4+o(1)}) exceptional fraction.
 
 ## 5. Actual integer sizes and scope
 
