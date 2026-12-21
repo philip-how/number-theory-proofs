@@ -193,6 +193,133 @@ Consequently both the number of distinct prime factors and the number with multi
 \]
 To see the conversion, the proof of (1) puts all but \(o(\sqrt{x})\) log mass in \([\sqrt{x}/B,B\sqrt{x}]\), where \(\log q=(1/2+o(1))\log x\). The small tail below \(x^{1/3}\) contributes \(O(x^{1/3}\log x)\) even to the unweighted multiplicity count by (3); the rest of the two tails has \(\log q\gg\log x\). This gives (11) for \(\Omega\), and (10) bounds the difference \(\Omega-\omega\) by \(O(x^{1/2-\delta_2})\). All asymptotic ratios are uniform since \(1-t^{-1/2}\ge1-1/\sqrt2\). The same results hold for \(H_m/m!\) by the saturation choice used in (9).
 
+
+## 7. Exact geometric limitation of the size-based packet method
+
+The abundance of windows in §4 must not be confused with coverage of a positive fraction of possible prime owners. In fact there is a sharp bound on the total coverage of **all** direct exact-packet windows, not just those constructed above.
+
+For each \(2\leq t\leq n\), each \(W^t\mid n!\), and each \(2\leq e\leq t\), put \(U=n!/W^t\) and \(H=(W/(8Ut^{e-1}))^{1/(t-e+1)}\). Keep only windows with \(H\ge1\), and consider their real intervals \([W-H,W+H]\), intersecting with \(|a|\le W/4\) if necessary. (The integer exclusion applies to integer points in these intervals.) Let their union be \(\mathcal I_n\), including every depth. Then its logarithmic measure satisfies the sharp asymptotic
+\[
+  \int_{\mathcal I_n}\frac{dy}{y}
+    \sim \frac{\zeta(2)}{8U_2}. \tag{12}
+\]
+In particular \(\log\int_{\mathcal I_n}dy/y
+ =-n\log2+C(\sqrt2-1)\sqrt n+o(\sqrt n)\). The union at square depth alone has the same asymptotic. Including deeper windows in the geometric union does not mean that their integer points also exclude square divisibility.
+
+To prove (12), write every \(W=W_t/D\) with \(D\mid W_t\), so \(U=U_tD^t\). The requirement \(H\ge1\) implies \(W\ge8Ut^{e-1}\); hence \(H/W\le1/U\) because \(t-e+1\ge1\). The \(U_t\) tend to infinity uniformly at least as fast as \(\exp((\log 2-o(1))n)\): for bounded \(t\) this follows from (2); for unbounded \(t\) with \(x\to\infty\) the same formula gives \(\log U_t\sim n\log t\). If \(x\) remains bounded, (3) and the support restriction \(q\le x+1\) give bounded \(\log W_t\), and \(\log U_t\sim n\log n\). In particular, uniformly for \(t\ge3\) we have \(U_t\ge\exp((\log3-o(1))n)\). All relative widths are therefore \(o(1)\); for large \(n\) no interval is actually cut by \(W/4\). Summing the logarithmic measure over \(e\le t\), \(D\mid W_t\) at each \(t\ge3\) costs at most
+\[
+ O\!\left(\frac{t}{U_t}\sum_{D\mid W_t}D^{-t}\right)
+ \le O(t\zeta(t)/U_t).
+\]
+Summing \(t\) costs only a polynomial factor, giving \(o(1/U_2)\).
+
+For \(t=e=2\), the exact relative radius is
+\[
+             H/W=\frac{1}{16U_2D^2}.
+\]
+The log length is \(2H/W+O((H/W)^3)\); summing yields at most \((1+o(1))\zeta(2)/(8U_2)\), using all positive integer \(D\) to bound the divisor sum. Conversely, fix a positive integer \(K\). Every \(1\le D\le K\) divides \(W_2\) for sufficiently large \(n\), and all the corresponding radii tend to infinity since \(W_2/U_2\) does. Their distinct fixed rational multiples of \(W_2\) are separated by a fixed positive proportion of \(W_2\); the relative widths go to zero. These intervals are pairwise disjoint, so their union gives a lower bound \((1+o(1))\sum_{D\le K}D^{-2}/(8U_2)\). Letting \(K\to\infty\) proves (12).
+
+The geometric obstruction also controls the proportion of **prime candidates** covered in any dyadic height shell. If any window of this scheme is nonempty, \(W^{t+1}\ge n!\) and \(W_t\ge U_t\). From the elementary estimate \(\log W_t\le x(\log x+O(1))\) (true for \(x\to\infty\) by (1), and bounded when \(x\) is bounded) and Stirling, the latter forces \(t\le (1+o(1))\log n/\log\log n\). Indeed \( (1+1/t)(\log n-\log t+O(1))\ge\log n-1+o(1)\) yields \( (t+1)\log t\le\log n+O(t+1)\), which gives the asserted bound for unbounded \(t\) (bounded \(t\) already qualifies). Thus every such center has \(\log W\ge(1-o(1))n\log\log n\).
+
+The number of all component intervals is at most \(n^2\tau(n!)=\exp(O(n/\log n))\): for primes \(q\le\sqrt n\), use \(\log(1+v_q(n!))\ll\log n\); for larger primes in dyads \((n/2^{j+1},n/2^j]\), the number is \(O(n2^{-j}/\log n)\) and the log of one divisor count is \(O(j+1)\). This gives the bound for \(\log\tau(n!)\). In a dyadic shell \([Z,2Z]\) meeting the union, its integer-point count is at most
+\[
+     2Z\int_{\mathcal I_n}\frac{dy}{y}+O(n^2\tau(n!))
+       \le Z\exp(-(\log2-o(1))n),
+\]
+where the additive endpoint error is absorbed because \(\log Z\ge(1-o(1))n\log\log n\). All centers are at most \(\sqrt{n!}\) and relative radii are small; hence \(\log Z=O(n\log n)\). The prime number theorem shows that covered primes comprise at most \(\exp(-(\log2-o(1))n)\) of the primes in every such shell. Empty shells have zero coverage. No statement is made about what fraction of *actual square owners* lie in those windows: the proven bound is on all prime candidates.
+
+This quantitative limitation is specific to the direct size condition. Compulsory quotient factors, rational multipliers, overpacking, cancellation in the actual truncated remainder and the squareclass sieve in the other notes may give different intervals; (12) does not bound those methods.
+
+### Moderate rational multipliers: exponential barrier even after gcd cancellation
+
+The following larger marker family captures the normalized leading-term size test for the exact-packing rational remainder in [the rational packet theorem](factorial-product-packet-owner-windows.md#high-height-reduced-rational-centers-and-compulsory-quotient-factors). It also allows a subexponential-in-\(n\) enlargement of the quotient bound. Fix any constants \(\epsilon>0\), \(K>0\), and a fixed nonzero integer \(c\). Set \(N=n!\), take \(1\le Y\le\exp(K(\log n)^2)\), and permit
+\[
+ W^t\mid N,\quad U=N/W^t,\quad 2\le e\le t,\quad
+ 1\le u,v\le A_t=\exp(\epsilon(n/t)\log t),\quad \gcd(u,v)=1,\quad
+ G=\gcd(U,|c|u^t).
+\]
+Write \(k=t-e+1\) and put
+\[
+     H_a^k=\frac{Y G\,uW}{U t^{e-1}v^e}.
+\]
+Retain only markers for which \(H_a\ge1\). Their intervals consist of real \(p>n\) satisfying
+\[
+        |vp-uW|\le \min(H_a,uW/4),\qquad p^e\le N+|c|.
+ \tag{13}
+\]
+The last bound is automatic for an actual owner, and is important in the proof. These intervals may be larger than an actually certified no-owner region: we impose only the leading-term height marker, not the constant-term test, sign constraints or additional character conditions. In particular the result is an upper bound on the coverage of this size-marker family, not a coverage theorem for arbitrary small squareclasses with large square parts.
+
+The union of all these intervals has logarithmic measure
+\[
+                 \le \exp(-((\log2)/2-o(1))n). \tag{14}
+\]
+This holds for *every fixed* \(\epsilon>0\), not just very small rational multipliers. It gives the same upper bound on the fraction of prime candidates covered in every dyadic shell, by the endpoint count below.
+
+**Active degrees and heights.** Write \(W=W_t/D,\ U=U_tD^t\). Then
+\[
+ \frac{G}{U}\le |c|\frac{\gcd(U_t,u^t)}{U_t}.
+\]
+For growing \(t\), \(\log\gcd(U_t,u^t)=O_\epsilon(n\log\log(3t))\), a much smaller logarithmic cost than \(\log U_t\sim n\log t\). To see this, put \(x=n/t\). Primes \(q\le x\) contribute at most \(t\theta(x)=O(n)\), since \(U_t\) is \(t\)-power-free. Those in \(x<q\le x\log t\) contribute at most \(n\sum\log q/(q-1)=O(n\log\log(3t))\) by Mertens (with the cutoff adjusted to at least 2). For \(q>x\log t\), each factorial valuation is \(O(t/\log t)\); only primes dividing \(u\) enter the gcd, so their log weight is \(O((t/\log t)\log u)=O_\epsilon(n)\). The asymptotic for \(U_t\) also holds when \(x\) stays bounded by the argument in the proof of (12).
+
+Since \(H_a\ge1\), we have \(U/(YG)\le uW\). For unbounded \(t\), the preceding estimates, \(\log u\le\epsilon x\log t\) and \(\log W\le x(\log x+O(1))\) show that
+\[
+          (1-o(1))t\log t\le\log n+O(1).
+\]
+Thus all active degrees satisfy \(t\le(1+o(1))\log n/\log\log n\) (bounded degrees trivially obey this). Moreover \(G\le |c|u^t\); substituting \(U=N/W^t\) into \(U\le YG uW\) yields
+\[
+    \log W\ge \frac{\log(N/(Y|c|))}{t+1}-\log u
+               \ge(1-o(1))n\log\log n .
+\]
+The rational center \(uW/v\) is therefore also of log size at least \((1-o(1))n\log\log n\), since \(|\log(u/v)|\le\epsilon x\log t=O_\epsilon(n)\). The total number of all markers is \(\exp(O_\epsilon(n))\), from the divisor bound in §7 and the multiplier heights. These facts are uniform over active markers.
+
+**The case \(k\ge2\).** Dividing the defining equation for \(H_a\) by \((uW)^k\) gives
+\[
+ \frac{H_a}{uW}
+   =\left(\frac{YG}{U t^{e-1}v^e(uW)^{k-1}}\right)^{1/k}
+   \le \exp\big(-(1-o(1))n\log\log n/2\big),
+\]
+using \(G\le U\) and the active-center bound. All these markers have negligible total logarithmic measure even after summing their entire \(\exp(O_\epsilon(n))\) population.
+
+**The critical case \(k=1,\ e=t\).** Combine the factor \(D\) with the rational multiplier. Put \(g=\gcd(u,D),\ u'=u/g,\ v'=vD/g\); these are coprime, and the center equals \(u'W_t/v'\). In fact
+\(\gcd(U,u^t)=g^t\gcd(U_t,(u')^t)\), since \(u'\) is coprime to \(D/g\). Thus
+\[
+ \frac{H_a}{uW}\le
+  \frac{|c|Y\gcd(U_t,(u')^t)}{U_t t^{t-1}(v')^t}.
+ \tag{15}
+\]
+This upper bound depends only on the reduced rational center, not on the original divisor \(D\); the union of all intervals giving one reduced center is still bounded by it. Condition (13), including the \(1/4\) cap on relative radius, forces \(u'/v'\le (4/3)(N+|c|)^{1/t}/W_t\le 2U_t^{1/t}\) for large \(n\). Also \(v'\le A_t W_t\), so \(\log v'=O_\epsilon(n\log n)\).
+
+For every \(L\ge1\) the divisor identity for gcd and the \(t\)-power-free property of \(U_t\) give
+\[
+ \begin{split}
+ \sum_{j\le L}\gcd(U_t,j^t)
+  &=\sum_{d\mid U_t}\varphi(d)\#\{j\le L:\ d\mid j^t\}\\
+  &\le L\sum_{d\mid U_t}\frac{\varphi(d)}{\operatorname{rad}(d)}
+     =L\prod_{q^r\parallel U_t}\left(1+\frac{q^r-1}{q}\right)
+     \le L\,2^{\omega(U_t)}\frac{U_t}{\operatorname{rad}(U_t)} .
+ \end{split}
+\]
+Indeed \(d\mid j^t\) if and only if its radical divides \(j\) when every exponent in \(d\) is below \(t\). A real interval of relative radius at most \(1/4\) has log length at most a constant times that radius. For each \(v'\) use the displayed average up to \(L=2v'U_t^{1/t}\) in (15); dropping coprimality only enlarges the sum. The total at a given \(t\) is bounded by
+\[
+  O_c\left(Y\,2^{\omega(U_t)}
+       \frac{U_t^{1/t}}{\operatorname{rad}(U_t)}
+       \sum_{v'\le A_tW_t}(v')^{1-t}\right).
+\]
+The last sum is bounded for \(t\ge3\), and \(O_\epsilon(n\log n)\) for \(t=2\). Also \(2^{\omega(U_t)}=\exp(O(n/\log n))\).
+
+Here there is a uniform linear logarithmic gap
+\[
+ \log\operatorname{rad}(U_t)-\tfrac1t\log U_t
+       \ge ((\log2)/2-o(1))n.
+\]
+For \(t=2\) this is equality in the leading coefficient by squarefreeness of \(U_2\) and (2). For \(t=3\) all primes in \((n/3,n]\) and \((n/6,n/4]\) have valuation not divisible by 3, giving log radical at least \((3/4-o(1))n\); subtract \((\log3/3+o(1))n\). For \(t\ge4\) in the active range, all primes above \(n/t+1\) survive in \(U_t\), giving at least \((1-1/t-o(1))n\) log radical, whereas \(\log U_t/t\le n(\log t)/t+o(n)\) by (2). Since \(\log t/t\) decreases for \(t\ge3\), the gap is at least \((3/4-\log4/4-o(1))n\), strictly more than \((\log2)/2\). This proves the uniform gap. All other factors, and summation over degrees, cost \(\exp(o(n))\), yielding (14).
+
+For integer and prime counting the \(\exp(O_\epsilon(n))\) endpoint error in a dyadic shell is negligible because every intersecting marker is at height \(\exp((1-o(1))n\log\log n)\) or higher. The centers are bounded above in logarithm by \(O_\epsilon(n\log n)\); the prime number theorem converts the integer count into the same exponential upper bound on the fraction of primes.
+
+For \(\epsilon\ge1\) even the logarithmic exponent in (14) is sharp for the geometric marker union. Take \(Y=1\), \(t=e=2\), \(W=W_2\), \(v=1\), \(1\le u\le \lfloor U_2^{1/2}/2\rfloor\); all these are permitted since \(U_2^{1/2}=\exp((\log2)n/2-O(\sqrt n))\). Their centers satisfy the owner-height bound with considerable room. Use within each interval just relative radius \(1/(8U_2)\), available by the defining equation for \(H_a\) and \(G\ge1\). For large \(n\) these smaller windows are disjoint (center gap \(W_2\), radii \(o(W_2)\)) and contain \(\gg U_2^{-1/2}\) logarithmic measure in aggregate. No lower bound on the number of primes in them is asserted.
+
+The result does not rule out an owner in an individual marker. It shows why even massively many exact packet and moderate rational-center tests leave almost the entire candidate-prime space outside their geometry. In particular it does not handle arbitrarily large multiplier heights or stronger bounds based on exact cancellation instead of the positive size marker.
+
 ## Numerical sanity check (not a proof)
 
 Exact integer Legendre valuations at \(n=tm+\lfloor t/2\rfloor\) give the following normalized log carry sizes for \(m=10^6\), with no factorization of the full factorials:
