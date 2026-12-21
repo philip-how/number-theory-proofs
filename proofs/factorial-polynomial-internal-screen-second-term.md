@@ -131,3 +131,19 @@ A simple cubic-depth example is \(F(T)=(T-2)^2\). Its only ray is \(n=2p+2\) on 
  I_-^{(3)}(X)=Q(X-2)-\pi((X-2)/2)+O(1).
 \]
 This is an internal cube-divisor example, not a count of all cubefree values.
+
+### At most one contributing ray of each kind at depth at least three
+
+For fixed \(F\) and \(k\ge2\), at most one integer ray and at most one half-integer ray have a positive loss coefficient, counting both signs together. The reason is that the quotients of the nonzero values of \(G_d(d)\) at distinct integer roots, or of \(G_b(b/2)\) at distinct half roots, have absolute value a rational \(k\)-th power: the fixed content cancels and all other factors have exponent \(k\).
+
+Here is an elementary product observation for both parts. If \(h\ge2\) consecutive terms of a progression of step 1, or of step 2 with all terms odd, are all greater than \(h^2\), some prime \(q>h\) divides their product. Otherwise, for each prime \(q\le h\) occurring, delete one term of maximal \(q\)-valuation. Among the original indices with valuation at least \(j\), all lie in a single class modulo \(q^j\), so after the chosen deletion at most \(\lfloor(h-1)/q^j\rfloor\) such indices remain. Thus the remaining product divides \((h-1)!\). At most \(\pi(h)\le\lceil h/2\rceil\) deletions were made, so the remaining product exceeds \(h^{2(h-\pi(h))}\ge h^{h-1}>(h-1)!\), a contradiction. Such a prime \(q>h\) occurs in just one of the terms.
+
+For integer rays with positive constant the preceding result forces \(k\) prime and \(v_k(d!)=k-1\), so \(k(k-1)\le d<k^2\). Two roots \(d<e\) would force the product \((d+1)\cdots e\) to be a \(k\)-th power by (1). For \(k\ge5\), if the gap is one the term is between \(1\) and \(2^k\); otherwise the product observation supplies a prime occurring in only one term, again smaller than \(2^k\), a contradiction. For \(k=2\) the two possible roots \(2,3\) give a nonsquare ratio. For \(k=3\) the only remaining candidate is \(d=7,e=8\). But then \(v_2(k!d!)=5\), so if \(F=a\prod L_i^k\), (1) forces \(v_2(a)\equiv2\bmod3\). At every integer row one of the two factors \(T-7,T-8\) is even. Hence every value is divisible by \(2^4\), contradicting a positive constant.
+
+For half roots with positive constant set \(M=2k+1\), which must be prime. The condition \(v_M(D_t)=k\) gives
+\[
+ 2k^2=\frac{M(M-2)+1}{2}\le t\le\frac{M^2-1}{2}=2k(k+1),
+\]
+because the next odd multiple of \(M\) is \(M^2\) and adds two to the valuation. If \(t<u\) both occur, (2) shows \(D_u/D_t\) is a rational \(k\)-th power in absolute value. Its 2-adic valuation is \(-(u-t)\), so the gap \(h\) is \(k\) or \(2k\). Its odd numerator is a progression of length \(h\) with every term greater than \(4k^2\ge h^2\) and smaller than \(M^2\). The product observation gives a prime \(q>h\) in only one term. For \(k\ge3\), its \(k\)-th power is at least \((k+1)^k>M^2\), impossible. At \(k=2\), every possible block of length 2 or 4 in \(17,19,21,23\) contains one of its displayed primes, each appearing to the first power.
+
+A positive half-integer ray also requires at least \(2k\) distinct integer roots of \(F\). More precisely, if \(F\) has \(j\) half-integer roots (including this root), it needs at least \(2k+j-1\) integer roots. At \(b/2\) each other half-root factor is a nonzero even integer, while each integer-root factor has valuation \(-1\) at 2. In (2), the necessary valuation of \(G_b(b/2)\) is \(v_2(k!)-t\le k-1-2k^2\), since \(M\) is odd and \(v_2(D_t)=-t\). Comparing these two valuations gives the assertion.
