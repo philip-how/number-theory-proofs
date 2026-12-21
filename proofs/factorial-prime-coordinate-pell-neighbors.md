@@ -81,4 +81,6 @@ Apply abc to (p^(4j)−1)+1=p^(4j), whose total radical is bounded above by p^(2
 
 for all sufficiently large p. In particular for j=1 at least one neighbor core is ≥p^(1−o(1)); small cores on both sides cannot cover the generic prime region. This compatibility is independent of the factorial contact.
 
+For completeness, applying the same checked inequality separately to p^(2j)±1 gives a,b≥p^(2j−2−o(1)) for fixed j: the radical of the neighbor is at most p^j times the square root of its core, and p supplies one additional prime factor in the abc triple. Consequently the j≥2 small-core exclusion is also an eventual pointwise consequence of abc, whereas the Pell index classification is unconditional and the quadratic j=1 subclasses are the main new screening application.
+
 Reference for the fixed-curve finiteness input: the classical Siegel theorem on integral points of positive-genus affine curves, e.g. Hindry and Silverman, *Diophantine Geometry: An Introduction*. No effectiveness of the finite exceptions is asserted.
