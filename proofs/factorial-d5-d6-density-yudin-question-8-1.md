@@ -135,6 +135,8 @@ Let \(d_c=s(c!)\). Since \(n\) is squarefree, its necessary condition is
 \]
 Indeed \(m=s(n c!)v^2<n\). Conversely, for **each fixed** \(c\ge2\), whenever (7) holds, choose \(m=s(n c!)\). The ratio \(m/n\) is one of finitely many positive rational numbers strictly below 1 for that fixed \(c\), and \(m\ge n/d_c\), so for sufficiently large \(n\) all the factorial arguments are distinct and the displayed inequalities hold. This produces a five-factor representation. The possible \(c=1\) gives \(d_1=1\) and no strict inequality.
 
+The consecutive-pair construction and the use of the squarefree part of a factorial already appear in [Erdős–Graham, *On products of factorials* (1976), pp. 353–354](https://www.renyi.hu/~p_erdos/1976-25.pdf) and in Yudin, §§7–8. The new conclusion here is that this construction characterizes the five-factorial class outside a density-zero set and yields the full limit.
+
 For every fixed \(C\), let \(E_C\) be the set of squarefree positive integers satisfying (7) for at least one \(2\le c\le C\). Its natural density is
 \[
  d(E_C)=\frac6{\pi^2}\,
