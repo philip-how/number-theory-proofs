@@ -221,6 +221,21 @@ Finally each product \(D_l A_l\le n^{\Lambda+T+\Delta T}\), and across all stage
 \]
 for all sufficiently large \(n\), using \(T/B=107/66+\xi/4\) and (5) with its strict margin. The full factorization follows from the exact division at each stage, and \(S>0\) because the construction removes many factors. This proves the theorem and (2).
 
+### A limitation at the bottom of a smooth reserve
+
+There is a simple independent obstruction to finishing by further positive neutral blocks supported on an *arbitrarily small* polylogarithmic prime pool. Fix \(0<\beta<1\), and suppose all prime factors permitted in a subsequent block are at most \(y=(\log P)^d\), with
+\[
+ 0<d<\frac{1+\beta}{\beta}.
+\]
+For all but \(o(P/\log P)\) primes \(p\in[P,2P]\), there is no positive such block \(A=1+pt>1\) with \(t\le P^\beta\). Indeed \(A\le3P^{1+\beta}\). Let \(X=3P^{1+\beta}\). By Rankin's elementary bound, for any \(s>0\),
+\[
+ \Psi(X,y)\le X^s\prod_{q\le y\atop q\ {\rm prime}}(1-q^{-s})^{-1}.
+\]
+Choose a fixed \(s\) with \(\max(0,1-1/d)<s<1/(1+\beta)\); the assumed strict inequality on \(d\) makes this possible. The logarithm of the Euler product is \(o(\log P)\), since \(\sum_{q\le y}q^{-s}\ll y^{1-s}=o(\log P)\). Hence \(\Psi(X,y)\le P^{(1+\beta)s+o(1)}=o(P/\log P)\). Each integer \(A>1\) in this set can have only \(O_\beta(1)\) prime divisors of \(A-1\) in the interval \([P,2P]\). Summing over the possible integers proves the assertion. For \(\beta\) close to \(41/66\), the limiting pool exponent in this argument is \(107/41\).
+
+This does not rule out a different method that absorbs those small-prime factors into earlier, larger blocks (the iterated construction does use such absorption), nor a signed or fractional method. It explains why simply repeating small-pool smooth sampling all the way to a logarithmic reserve cannot be justified by a uniform positive-neutral-block theorem.
+
+
 ## Remaining issue
 
 The residual in (1) is exponentially smaller than the initial factorial, and the construction exhausts every prior-stage leftover in the next stage's packets. However it does not produce a residual of polynomial height, nor does it show that every potential isolated square witness \(p^2\mid n!+c\) lies among the good primes. A complete fixed-shift result requires a further argument about those actual witnesses, not just a small residual for typical moduli. No claim of such a result or priority is made here.
