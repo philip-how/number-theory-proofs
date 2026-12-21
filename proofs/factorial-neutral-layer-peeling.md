@@ -4,10 +4,10 @@
 
 ## Theorem
 
-Fix \(c>0\). For every sufficiently large fixed \(B\), there is a fixed \(\gamma<1\), as close to 1 as needed, with the following property. Put \(P=n^B\). For all but \(o(P/\log P)\) primes \(p\in[P,2P]\), the actual factorial \(N=n!\) admits an exact factorization
+Fix \(c>0\) and \(0<\theta<1/3\). For every sufficiently large fixed \(B\) (depending also on \(\theta\)), there is a fixed \(\gamma<1\), as close to 1 as needed, with the following property. Put \(P=n^B\). For all but \(o(P/\log P)\) primes \(p\in[P,2P]\), the actual factorial \(N=n!\) admits an exact factorization
 \[
  N=R\prod_{i=1}^J b_i,\qquad b_i=1+p t_i,\quad
- 0<t_i\le P/n,\qquad \sum_i t_i<p/(2c).
+ 0<t_i\le P/n,\qquad \sum_i t_i\le P^{2/3+\theta}<p/(2c).
 \]
 The product of the \(b_i\) contains all but \(o(n/\log n)\) occurrences (counting valuations) of primes \(d>n^\gamma\) in \(N\). In particular,
 \[
@@ -25,16 +25,16 @@ distinct positive divisors \(R'\) of \(N\) with \(\log R'\le(\gamma+o(1))n\log n
 
 Use [Drappeau, Granville and Shao, Theorem 1.2](https://arxiv.org/abs/1704.04831) for smooth-supported multiplicative functions. Fix a large error exponent \(A=12\), a small positive \(\varepsilon\), and \(\eta=1/10\). Put
 \[
- y=n^\eta,\qquad x=P^2/n^2,\qquad
+ y=n^\eta,\qquad x=P^{5/3+\theta/2},\qquad
  f(a)=\mu^2(a)1_{P^+(a)\le y},\qquad F(z)=\sum_{a\le z} f(a).
 \]
-Here \(f(1)=1\). The Euler factor \(1+T\) at primes at most \(y\), and \(1\) otherwise, puts \(f\) in the class \(\mathcal C\) of that theorem. For \(B\) sufficiently large all its hypotheses hold both at length \(x\) and at \(z=x/q\) for any prime \(q\le y\): the fixed positive power \(y\) is within the stipulated smoothness range; the denominators \(d\) and \(dq\), for \(d\le n\), are at most \(z^\delta\); and \(2P\le z^{3/5-\varepsilon}\). The lower smoothness threshold is automatic in this fixed-power regime.
+Here \(f(1)=1\). The Euler factor \(1+T\) at primes at most \(y\), and \(1\) otherwise, puts \(f\) in the class \(\mathcal C\) of that theorem. For \(B\) sufficiently large all its hypotheses hold both at length \(x\) and at \(z=x/q\) for any prime \(q\le y\): the fixed positive power \(y\) is within the stipulated smoothness range; the denominators \(d\) and \(dq\), for \(d\le n\), are at most \(z^\delta\); and \(2P\le z^{3/5-\varepsilon}\), by choosing \(\varepsilon\) sufficiently small in terms of \(\theta\) before \(B\). The lower smoothness threshold is automatic in this fixed-power regime.
 
 The standard Dickman asymptotic for smooth integers, followed by squarefree inclusion-exclusion, gives
 \[
- F(x)\sim \frac{\rho((2B-2)/\eta)}{\zeta(2)}x.
+ F(x)\sim \frac{\rho(B(5/3+\theta/2)/\eta)}{\zeta(2)}x.
 \]
-Indeed truncate the expansion \(\mu^2(a)=\sum_{r^2\mid a}\mu(r)\) at \(r\le(\log n)^2\). Its discarded absolute contribution is \(O(x/(\log n)^2)\); retained \(r\) are \(y\)-smooth, and the Dickman arguments differ from \((2B-2)/\eta\) by \(o(1)\), uniformly. The same assertion with a positive coefficient bounded away from zero applies for \(x/q\le x\), \(q\le y\), since the corresponding arguments range over a fixed compact interval. Constants may depend on \(B\).
+Indeed truncate the expansion \(\mu^2(a)=\sum_{r^2\mid a}\mu(r)\) at \(r\le(\log n)^2\). Its discarded absolute contribution is \(O(x/(\log n)^2)\); retained \(r\) are \(y\)-smooth, and the Dickman arguments differ from \(B(5/3+\theta/2)/\eta\) by \(o(1)\), uniformly. The same assertion with a positive coefficient bounded away from zero applies for \(x/q\le x\), \(q\le y\), since the corresponding arguments range over a fixed compact interval. Constants may depend on \(B\).
 
 Theorem 1.2 allows a small exceptional set of primitive characters. Its construction in the proof of that theorem includes the conductor-one character: the positive principal sum is of order \(x\), so meets the large-character-sum threshold there. For prime moduli \(p\in[P,2P]\) every other inducing primitive character has conductor \(p\); thus only polylogarithmically many primes have an exceptional correction. At these primes the ordinary progression count and its main term are both \(O(z/P+1)=O(z/P)\) since \(z\gg P\). They can be restored to the error sum at negligible cost. Consequently for \(z=x\) or \(z=x/q\), and the corresponding residue denominator \(h=d\) or \(dq\), uniformly,
 \[
@@ -50,7 +50,7 @@ Choose \(\gamma>\max(\eta,1/2)\) later. The targets are the labeled occurrences 
 \[
  M=(\log(1/\gamma)+o(1))n.
 \]
-A candidate for one occurrence of \(d\) is \(b=da\) where \(a\le x\), \(f(a)=1\), \(da\equiv1\bmod p\). It has the required form and carry because \(d>y\), \(b>1\), and \(b\le nx=P^2/n\).
+A candidate for one occurrence of \(d\) is \(b=da\) where \(a\le x\), \(f(a)=1\), \(da\equiv1\bmod p\). It has the required form and carry because \(d>y\), \(b>1\), and \(b\le nx=nP^{5/3+\theta/2}\le P^2/n\) for sufficiently large \(B\).
 
 By (1) at length \(x\), for each \(d\), outside \(O_B(P/(\log n)^A)\) primes, the candidate set has size at least \(\kappa_B x/P\) for some \(\kappa_B>0\). Weight by \(w_d\) and sum. The average number of unsupported occurrences over the primes in \([P,2P]\) is \(O_B(M/(\log n)^{A-1})\). Apart from a proportion \(o(1)\) of these primes, it is at most \(M/(\log n)^3\). Omit unsupported occurrences.
 
@@ -82,7 +82,7 @@ For each good \(q\), \(\mu_q\le v_q(N)/2\). A Chernoff bound gives
 \]
 for an absolute \(c_0>0\). The union bound over \(q\le y\) tends to zero. Hence there is a realization simultaneously meeting the good capacities and having few bad blocks. Delete the latter blocks in that realization. No bad prime is used, and good capacities remain satisfied. The target prime capacities were respected from the outset because the target labels number \(v_d(N)\) and are distinct from the partner primes. The product of the retained blocks thus divides \(N\) as an exact integer, without any fractional exponents.
 
-The count of discarded or unsupported occurrences is \(O_B(n/(\log n)^2)=o(n/\log n)\). The total carry is at most \(MP/n<p/(2c)\) for large \(n\), by the choice of \(\gamma\). Also
+The count of discarded or unsupported occurrences is \(O_B(n/(\log n)^2)=o(n/\log n)\). More precisely, the total carry is at most \(Mnx/P\ll n^2P^{2/3+\theta/2}\le P^{2/3+\theta}<p/(2c)\) for large \(n\), since \(M=O(n)\) and \(B>4/\theta\). Also
 \[
  \sum_{n^\gamma<d\le n\atop d\ {\rm prime}}w_d\log d
  = (1-\gamma+o(1))n\log n,
@@ -95,7 +95,7 @@ For any nonempty subset \(I\) of the retained blocks write \(R_I=N/\prod_{i\in I
 \[
  R_I+c\equiv cp S_I\pmod {p^2}.
 \]
-Since \(0<cS_I<p/2\), the valuation is exactly one. In particular successively removing the blocks produces a chain of \(\Theta(n)\) actual divisors with distinct increasing first quotient digits \(cS_I\).
+Since \(0<cS_I\le c P^{2/3+\theta}<p/2\), the valuation is exactly one and its first nonzero quotient digit is confined to that sublinear interval. In particular successively removing the blocks produces a chain of \(\Theta(n)\) actual divisors with distinct increasing first quotient digits \(cS_I\).
 
 A larger family is obtained by always removing the retained blocks whose target lies in \((n^\gamma,n/2]\), and independently choosing any subset of the retained blocks whose target lies in \((n/2,n]\). The fixed part is nonempty for large \(n\). The latter targets are distinct primes occurring once in \(N\); no other block uses one of them. Thus all these divisors are distinct. There are \((1/2+o(1))n/\log n\) such retained labels, because the total loss was \(o(n/\log n)\). Omitting all those top blocks from the removal alters the logarithmic residual height by only \(O_B(n)\), because each block is at most \(P^2/n\). Every divisor in the family therefore satisfies the claimed height bound, and the count and exact valuation follow.
 
