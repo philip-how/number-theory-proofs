@@ -1,6 +1,6 @@
 # A radical-deficit tail and power-free values of a fixed polynomial
 
-*AI-assisted proof note. Uses the independently checked truncated Vojta theorem over the rationals. The argument here is not itself Lean-formalized. The factorial application concerns shared prime squares only.*
+*AI-assisted proof note. Uses the independently checked truncated Vojta theorem over the rationals. The argument here is not itself Lean-formalized. The factorial applications concern shared prime squares and movable shifts, not isolated fixed-shift owners.*
 
 Let \(F\in\mathbb Z[T]\) be a fixed nonconstant separable polynomial. For \(F(n)\ne0\), set
 \[
@@ -78,6 +78,8 @@ with error \(O_{F,e,\epsilon}(Y^{1+\epsilon})\). The finitely many rows with \(F
 The same asymptotic and error hold for simultaneous \(e\)-freeness of any fixed finite list of separable polynomials, with \(\rho(p^e)\) counting the union of their root classes. Use a Möbius variable \(d\) whose prime factors all divide at least one of the values to depth \(e\). Since \(d\) is squarefree when \(\mu(d)\ne0\), deleting the finitely many primes dividing contents, leading coefficients, discriminants or distinct-factor resultants only changes it by a bounded factor. At every remaining prime the \(e\)-th power divides the evaluation of the reduced product of all distinct primitive factors. Thus an omitted \(d>Y\) still forces a deficit at least \((e-1)\log Y-O(1)\) in that fixed separable product. Apply (1) to the product; the row error is bounded by the divisor count of the product of the values. CRT with the union of local roots gives the same rounding and series truncation bounds.
 
 ## A smaller moving shift for a squarefree factorial prefix
+
+**Later quantitative improvement:** the [explicit packing argument](factorial-effective-prefix-and-contact-packing.md) obtains the full simultaneous prefix count at \(\log X=(\sqrt{1350}+o(1))\log(N!)/\sqrt{\ell_4(N!)}\), with \(\ell_4\) denoting four iterated base-two logarithms. This makes the qualitative shrinking exponent below explicit and also covers signed menus and prime shifts in the unsigned case.
 
 For every fixed \(\gamma>0\), the [factorial prefix estimate](squarefree-factorial-and-dyadic-prefixes-short-shifts.md) holds uniformly already for \(X\ge (N!)^\gamma\). Specifically put \(T_0=0,\ T_j=j!\) for \(1\le j\le N\), let \(b_p\) be the number of distinct \(-T_j\) modulo \(p^2\), and put \(\mathfrak S_N=\prod_p(1-b_p/p^2)\). Then as \(N\to\infty\),
 \[
