@@ -117,7 +117,7 @@ For each set \(a=(Lt+x)/\ell\) and include the three factorials \((a-1)!,a!,(a+1
  ((a-1)!)^3 a^2(a+1)
  = \big((a-1)!/\ell\big)^3 (Lt+x)^2(Lt+x+\ell).
 \]
-The directed intervals \(0\to12,\ 0\to8\to12,\ 0\to9\to12\) make the exponent at \(0\) equal to 6, at each of \(8,9,12\) equal to 3, and give no other linear factors. The whole product is thus a rational cube, and being a positive integer is an integer cube. The companion [sharp affine lower-bound theorem](factorial-affine-sharp-cubes.md) now proves that this example is minimal, and more generally that the affine minimum grows at least as \((\log 2-o(1))m^3/(\log m)^2\).
+The directed intervals \(0\to12,\ 0\to8\to12,\ 0\to9\to12\) make the exponent at \(0\) equal to 6, at each of \(8,9,12\) equal to 3, and give no other linear factors. The whole product is thus a rational cube, and being a positive integer is an integer cube. The companion [sharp affine lower-bound theorem](factorial-affine-sharp-cubes.md) now proves that this example is minimal, and more generally that the affine minimum grows at least as \((\log 2-o(1))m^3/(\log m\,\log\log m)\).
 
 ## References
 
