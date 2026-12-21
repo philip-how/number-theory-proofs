@@ -488,6 +488,61 @@ preserves \(ju^2-Uv^2=1\) and \(\gcd(u,v)=1\). The positive ratio \(v/u\) increa
 
 These bounds are limitations on the exact signed-remainder certification method. They do not show that an arbitrary actual square owner must have a small signed quotient in a permitted packet, and thus do not establish squarefreeness of any new fixed-shift factorial subsequence.
 
+### Many rational centers: the signed obstruction survives growing packets
+
+A bounded number of rational centers is not essential. The following extension permits a growing number of centers, provided their combined unweighted log height is \(o(n)\), with a fixed square depth \(e\ge2\) and fixed nonzero shift \(c\).
+
+Let \(p>n\) be prime, \(t_i,u_i,v_i,W_i\) be positive integers for \(1\le i\le r\), \(b_i=v_i p,\ M_i=u_i W_i,\ a_i=b_i-M_i,\ |a_i|\le M_i/4\). Set
+\[
+ N/\prod_i W_i^{t_i}=U/D \text{ in lowest terms},\quad
+ F=\prod_i u_i^{t_i},\quad P=\prod_i M_i^{t_i},\quad
+ \mathcal L=\sum_i\log M_i,\quad \mathcal T=\sum_i t_i .
+\]
+No restriction on \(\mathcal T,r\) is imposed. Truncate the product expansion \(P=\prod_i(b_i-a_i)^{t_i}\) at total degree less than \(e\) in the \(b_i\)'s:
+\[
+ S=\sum_{\substack{0\le j_i\le t_i\\\sum_i j_i<e}}
+       \prod_i \binom{t_i}{j_i} b_i^{j_i}(-a_i)^{t_i-j_i},
+ \qquad R=cDF+US.
+\]
+Here the omitted terms are all divisible by \(p^e\), so an actual owner \(p^e\mid N+c\) gives \(p^e\mid R\). Define \(G_1=\gcd(U,|c|F)\) and let \(G_2\) be the part of \(\gcd(D,|S|)\) coprime to \(p\), using \(\gcd(D,0)=D\). These are safe compulsory gcd factors (not a claim that they are the only ones): they are coprime, each divides \(R\), and both are coprime to \(p\). Hence the normalized quotient \(Q=|R|/(p^e G_1G_2)\) is integral for an actual owner.
+
+If \(S=0\), the full product is equal to the omitted sum, so \(p^e\mid P\). Because \(p\nmid N\), \(v_p(D F)=v_p(P)\), and consequently \(p^e\mid R=cDF\) automatically, independent of whether the candidate is an owner. This gives \(Q\ge1\); the exact zero cannot itself provide a strict small-size exclusion. It can really occur: for \(e=2,t_1=t_2=1,W_1=4,W_2=5,u_1=u_2=p,v_1=5,v_2=4\) the two offsets are \(p,-p\), and \(S=0\) exactly, with \(R=cp^2\) for \(n\ge5\). If \(S\ne0\) and \(\mathcal L=o(n)\), then uniformly,
+\[
+             \log Q\ge(1-o(1))n\log\frac{n}{1+\mathcal L}. \tag{30}
+\]
+In particular, for \(\mathcal L=n^{\alpha+o(1)}\), fixed \(0<\alpha<1\), this is \(Q\ge(n!)^{1-\alpha-o(1)}\). For \(\mathcal L=n^{o(1)}\) it is \(Q\ge(n!)^{1-o(1)}\).
+
+To prove (30), write \(m=e-1\). If \(|R|\ge U|S|/2\), then \(G_2\mid S\) gives \(Q\ge U/(2p^eG_1)\). Every prime of \(N\) outside the support of \(|c|\prod_i M_i\) retains its full factorial valuation in \(U/G_1\). Clipping at \(K\) as in (28) therefore yields
+\[
+ \log Q\ge\sum_{j=1}^K\theta(n/j)-K(\mathcal L+\log|c|)
+               -e\log p-O(1).
+\]
+With \(K=\lfloor n/(1+\mathcal L)\rfloor\), \(K\to\infty\) and \(n/K\to\infty\) (already each \(M_i\ge 4p/5\)). This gives (30), since \(\log p\le\mathcal L+O(1)\).
+
+Otherwise the two summands of \(R\) nearly cancel, giving \(2|c|/(3N)<|S|/P<2|c|/N\). By absolute summation and Vandermonde's binomial identity,
+\[
+ |S|/P\le 4^{-\mathcal T}\sum_{h=0}^m5^h\binom{\mathcal T}h
+           \le C_e(1+\mathcal T)^m4^{-\mathcal T}.
+\]
+Thus \(\mathcal T=O_{e,c}(\log N)\), even for a growing number of centers. Factor
+\(S=\prod_i(-a_i)^{\max(t_i-m,0)} L_0\), where \(L_0\) is an integer. We use \(0^0=1\); if an offset is zero and \(S\ne0\), its exponent \(t_i\) is necessarily at most \(m\), so its extracted factor has exponent zero. With \(d_i=\min(t_i,m)\), every monomial of \(L_0\) has degree \(d_i\) in the \(i\)-th pair of variables \(a_i,b_i\). The same summation gives
+\[
+ |L_0|\le\prod_i (M_i/4)^{d_i}\sum_{h=0}^m5^h\binom{\mathcal T}h,
+ \qquad
+ \log|L_0|\le m\mathcal L+O_e(\log(2+\mathcal T)).
+\]
+Use classical abc on
+\[
+                  cP+NS=\frac{N R}{U}.
+\]
+The right hand side is an integer and nonzero: if it were zero then \(N\mid cP\), contrary to \(\theta(n)\sim n\) and \(\log|c|+\mathcal L=o(n)\). As in (28), dividing the triple by its gcd leaves height at least \(N/(|c|\gcd(N,P))\), because the gcd divides \(|c|\gcd(N,P)|S|\). Its log is at least \(\sum_{j=1}^K\theta(n/j)-K\mathcal L-O_c(1)\). On the radical side, the right hand side is \(N G_1G_2 (R/(G_1G_2))/U\), and its primes occur in \(N\), \(G_2\) or the integer \(R/(G_1G_2)\); \(G_2\mid D\) only introduces primes already in \(\prod_i W_i\). The remaining primes on the left are in \(c\prod_i M_i\prod_{a_i\ne0} a_i\,L_0 N\). The log radical is thus at most
+\[
+ \theta(n)+(m+2)\mathcal L+e\log p+\log Q+O_{e,c}(\log(2+\mathcal T)).
+\]
+The choice of \(K\) above again gives log height at least \((1-o(1))n\log K\), and all radical terms except \(\log Q\) are \(O_{e,c}(n)=o(n\log K)\). Applying abc with an arbitrarily small fixed exponent proves (30).
+
+Thus neither internal multivariate cancellation with \(S\ne0\) nor its exact-zero loophole yields a small normalized marker on subexponential combined center heights, even allowing arbitrary overpacking. This extends the limitation of the specified certificate family; it does not exclude arbitrary owners of \(N+c\).
+
 ## 8. Sharp asymptotics for every fixed carry depth
 
 The power-saving bound (10) has a more precise explanation: the prime masses at the different carry depths occur on distinct scales. For every fixed integer \(r\ge1\) set
