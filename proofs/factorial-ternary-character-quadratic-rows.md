@@ -18,7 +18,7 @@ distinct rows \(1\le n<p\) reject that target as a value of \(n!\) modulo \(p\).
 \]
 The rows may depend on the quadratic character of \(c\), and the primes and rows are not asserted to avoid square divisors from other primes. If \(p\mid c\) then all physical rows already reject both signs.
 
-An optional finite arithmetic refinement in Section 4 raises the coefficient \(11/32+1/(8\pi^2)\) to more than \(0.38426\), with no change in the prime population or modulus. Section 6 changes the prescribed small-prime characters and further certifies a coefficient above \(0.41205\).
+An optional finite arithmetic refinement in Section 4 raises the coefficient \(11/32+1/(8\pi^2)\) to more than \(0.38426\), with no change in the prime population or modulus. Section 6 changes the prescribed small-prime characters and further certifies a coefficient above \(0.41256\).
 
 The proof uses a common ternary multiplicative prescription on small integers, and a disjoint matching of edges where consecutive actual factorial signs flip. It counts all reduced rational denominators through \(M\), not only dyadic or other prescribed rational anchors.
 
@@ -271,3 +271,16 @@ We have used \(\pi<22/7\) again, so this is a strict rational certificate for th
                  (0.41205-o(1))(\kappa\log X)^2
 \]
 distinct rejecting physical rows per prime for every unit target. The ternary prescription earlier in this note has the additional purely analytic count and uniform discrepancy theorem; this section uses a finite arithmetic certificate to improve the numerical quadratic lower bound. Neither eliminates prime squares outside the selected primes.
+
+There is also a positive, fully analytic tail for \(H_e>1000,\ 13\nmid e\). In a progression \(b+ei\), \(13\nmid e\), the step multiplier is \(\lambda(e)\sigma_{13}(b+ei)\), where \(\lambda=(\cdot/13)\). Align length-13 blocks starting at inputs divisible by 13. The following 12 step signs are exactly \(\lambda(1),\ldots,\lambda(12)\), with product \(+1\); the 13 cumulative output signs relative to the block's first output have vector
+\[
+ (1,1,-1,-1,-1,1,-1,1,-1,-1,-1,1,1),
+\]
+whose sum is \(-1\). The block-start sequence evolves by multiplication by \(\lambda(e)\sigma_{13}\) of a progression divided by 13, with the same step \(e\); here \(\chi(13)=+1\) is essential. At most 24 outputs are outside complete blocks. Thus the same induction as (5) yields discrepancy at most \(24(1+\lfloor\log_{13}H\rfloor)\) on either side, at most \(H/10\) for \(H\ge1001\). Both halves together therefore reject at least \(9H/10\) rows. Using any fixed finite number of bands beyond \(H=1000\) and then taking their limit gives the additional coefficient
+\[
+ \frac{39}{14\pi^2}\frac9{10}
+ \sum_{H\ge1001} H\left(\frac1{H^2}-\frac1{(H+1)^2}\right)
+ \ \ge\ \frac{39}{14\pi^2}\frac9{10}
+             \left(\frac1{1001}+\frac1{1002}\right).
+\]
+The inequality follows by telescoping and comparing the remaining square-reciprocal series to its integral. Combining this positive tail with the exact certificate in the preceding paragraph and again using \(\pi<22/7\) yields a strict coefficient exceeding **0.41256** in the quadratic-size row guarantee. This remains a selected-prime exclusion.
