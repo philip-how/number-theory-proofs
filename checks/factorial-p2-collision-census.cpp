@@ -13,6 +13,7 @@ static inline uint64_t mix(uint64_t x) {
 }
 int main(int argc,char**argv){
  int limit=argc>1?atoi(argv[1]):100000, start=argc>2?atoi(argv[2]):2;
+ if(limit<2 || limit>1000000 || start<2 || start>limit){fprintf(stderr,"Require 2 <= start <= limit <= 1000000.\n");return 1;}
  vector<bool> isprime(limit+1,true); isprime[0]=isprime[1]=false;
  for(int i=2;i*(int64_t)i<=limit;i++) if(isprime[i]) for(int j=i*i;j<=limit;j+=i) isprime[j]=false;
  FILE *pairs=fopen("pairs.csv","w"); FILE *stats=fopen("stats.csv","w");
