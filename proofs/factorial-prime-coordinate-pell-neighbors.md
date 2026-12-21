@@ -18,6 +18,8 @@ For p in any polynomial-sized band [X,X^B], fixed B>1, the relation k log ε_a=j
 
 ### Global uniqueness for fixed j≥2
 
+For even j the uniqueness conclusion is already classical, more precisely: [Cohn, *The Diophantine equation x⁴−Dy²=1, II* (1997)](https://doi.org/10.4064/aa-78-4-401-403), sharpening Ljunggren, gives at most one positive solution for squarefree D, with the exception D=1785 and x=13,239 (see also the precise statement in [Bennett–Walsh, Theorem 1.1](https://personal.math.ubc.ca/~bennett/paper15.pdf)). Apply it with x=p^(j/2). The argument below is an alternative qualitative route using the prime-power index lemma; the odd-j case uses a different fixed-curve reduction. No novelty is claimed for the classical quartic uniqueness itself.
+
 If j≥3 and k≥2, doubling gives p^j+1=2 x_(k/2)^2. The fixed integral curve 2u²=t^j+1 has genus at least one and is nonsingular in its smooth projective model, since t^j+1 is separable. Siegel's integral point theorem shows that only finitely many integer t can occur; these exceptions are independent of a. Thus for sufficiently large p one has k=1, and there is at most one such prime per a.
 
 If j=2 and k≥4, two doublings give
@@ -39,7 +41,7 @@ If x²−b y²=−1 is solvable, let ε_b=x_0+y_0√b be its least positive inte
 
 If x_0>1 and x_k=p^j with p>j, then x_0=p^u, u≥1, and the nontrivial quotient at k>1 forces p|k by reduction modulo p. Growth again gives k≤j, impossible. Hence **k=1** and at most one prime per b globally.
 
-The case x_0=1 occurs only for b=2. For every fixed j≥2 the equation p^(2j)+1=2y² is a fixed separable positive-genus curve, so all its integral prime coordinates form a finite set by Siegel. Thus the one-prime-per-b conclusion, after a finite uniform exception, holds for all b when j≥2.
+For even j, the global uniqueness of the negative-neighbor core is likewise a special case of Ljunggren's theorem on x⁴+1=Dy², discussed in [Cohn (1997)](https://doi.org/10.1090/S0025-5718-97-00851-X). The case x_0=1 occurs only for b=2. For every fixed j≥2 the equation p^(2j)+1=2y² is a fixed separable positive-genus curve, so all its integral prime coordinates form a finite set by Siegel. Thus the one-prime-per-b conclusion, after a finite uniform exception, holds for all b when j≥2.
 
 For j=1, b=2, the odd index k must be prime unless k=1 (whose prime coordinate is not admissible). Indeed, if k=de with odd d,e>1, then the negative-norm coordinate x_d>1 divides x_k by expanding its e-th power. The same quotient/growth argument, now based at x_d, excludes this when x_k=p and p is prime. Since k log ε_2=log p+O(1), the prime number theorem bounds this exceptional kernel's candidate primes in [X,X^B] by O_B(log X/loglog X), and below exp(o(X^(1/3) log X)) by o(X^(1/3)).
 
