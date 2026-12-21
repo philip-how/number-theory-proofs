@@ -2,6 +2,10 @@
 
 *AI-assisted proof note, December 2026. The density-one theorem in Sections 1–2 is classical and unconditional: it does not use any recent abc or Riemann-hypothesis proof. The stronger quantitative bounds in Sections 4–5 explicitly use the indicated independently checked Dedekind-zeta zero-free statements, and Section 5 additionally uses the classification of finite simple groups. This is a result about factorial residues, not a solution of Erdős #1102 or the full asymptotic in [Erdős #478](https://www.erdosproblems.com/478). The argument was checked in separate AI review passes; no claim of human peer review or priority is made.*
 
+**Prior public work (priority comparison).** The 3 December 2026 [two-transitive density note](https://gist.github.com/viftode4/98e44ec8f150741eddd66deaccf21ec4#file-socialist-density-two-transitive-note-txt) already reports classical density zero with a quantitative bound and shares the mod-14 cubic argument. The [companion growing-moment note](https://gist.github.com/viftode4/667b5f8d42773dfb3890d4b589405a2a) uses alternating-group products and Poisson moments, with a stronger classical concentration rate than Section 3 below. Thus density zero is not a priority claim of this note. The distinct contributions here are the direct coprime root-degree qualitative proof in Section 1, and the power-scale lag bounds in Sections 4–5 via discriminants of small root-tuple fields and the separately checked Dedekind-zeta input. The comparison does not establish priority for those contributions either.
+
+**Formal verification scope.** [Lean 4 source and build instructions](../formal/FactorialResidueDensity/BUILDING.md) check elementary polynomial irreducibility, the cubic divisibility and derivative identities, the factorial transfer, and the finite product-moment bound with explicit moment hypotheses. The analytic and Galois-theoretic steps of the density theorem are not formalized in this file.
+
 For an odd prime \(p>3\), put
 \[
  V(p)=|\{2!,3!,\ldots,(p-1)!\pmod p\}|,\qquad
@@ -11,8 +15,8 @@ Wilson's theorem gives \((p-2)!\equiv1\pmod p\), so including \(1!\) does not ch
 
 ## Main conclusions
 
-1. **Classically, socialist primes have relative density zero amongst the primes.** More strongly, \(\Delta(p)\to\infty\) in relative prime probability: for every fixed integer \(B\), the proportion of primes \(p\le X\) with \(\Delta(p)\le B\) tends to zero. Factorial collisions of arbitrarily many distinct prime lags occur on density-one sets of primes. This gives the density-one version proposed in Section 3 of [Klurman–Munsch (2017)](https://www.numdam.org/item/10.5802/jtnb.974.pdf), without assuming their conjecture about splitting-field disjointness.
-2. For a classical quantitative version, with \(H=\lfloor c\sqrt{\log\log X/\log\log\log X}\rfloor\) and fixed sufficiently small \(c>0\), all but \(O(\pi(X)\log H/H)\) primes \(p\le X\) satisfy \(\Delta(p)\gg H/\log H\).
+1. **Classically, socialist primes have relative density zero amongst the primes.** More strongly, \(\Delta(p)\to\infty\) in relative prime probability: for every fixed integer \(B\), the proportion of primes \(p\le X\) with \(\Delta(p)\le B\) tends to zero. Factorial collisions of arbitrarily many distinct prime lags occur on density-one sets of primes. This provides another proof of the density-one version proposed in Section 3 of [Klurman–Munsch (2017)](https://www.numdam.org/item/10.5802/jtnb.974.pdf), without assuming their conjecture about splitting-field disjointness.
+2. For a classical quantitative version (not the strongest known classical rate), with \(H=\lfloor c\sqrt{\log\log X/\log\log\log X}\rfloor\) and fixed sufficiently small \(c>0\), all but \(O(\pi(X)\log H/H)\) primes \(p\le X\) satisfy \(\Delta(p)\gg H/\log H\).
 3. Under the Dedekind extended Riemann hypothesis (ERH), now the subject of [independently kernel-checked Lean proofs](https://math.mit.edu/~drew/erh/), all but \(O(X/(\log X)^3)\) primes \(p\le X\) have
 \[
                   \Delta(p)\gg p^{1/6}/(\log p)^2 .
