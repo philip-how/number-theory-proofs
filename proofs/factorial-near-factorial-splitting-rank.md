@@ -58,6 +58,21 @@ follows, for example, by counting the solutions to \(z^2=u(u-r)\) as factorizati
 \]
 The independent sub-bank constructed below can omit the distinguishing label in this converse.
 
+### A ramification-only version of the test
+
+The full-bank compositum \(L=\mathbb Q(\sqrt{C_m}:m\in\mathcal L)\) has an exact ramification criterion in a slightly narrower range:
+\[
+       v_p(N+c)\ge e
+       \ \Longleftrightarrow\
+       p\text{ is unramified in }L
+       \qquad(n<p\le T^{1/(e+1)}).
+\]
+In fact if the depth is at least \(e\), the prime splits in all the fields. If \(d\le e-2\), the odd valuation label already exhibited in the proof ramifies. In the remaining case \(d=e-1\), choose \(1\le r<p\) solving \(\sigma rN\equiv M/p^d\bmod p\), then take \(m=\sigma p^d u\), \(u=r+jp\), \(0\le j<p\). Exactly one \(j\) makes \(\sigma uN-M/p^d\) vanish modulo \(p^2\); discard it. The indices \(j\) disallowed by a prime \(q>n,\ q\ne p\) with \(q^e\mid u\) number at most
+\[
+       \sum_{\substack{n<q\le p^{2/e}\\q\ne p}}\left(p/q^e+1\right)=o(p),
+\]
+by the prime number theorem and \(e\ge2\). Choose a surviving \(j\). Then the label is admitted, \(|m|<p^{e+1}\le T\), and \(v_p(C_m)=2d+1\), so the prime ramifies in this quadratic subfield. Ramification in a subfield implies ramification in its compositum. This proves the criterion.
+
 ## 2. Auxiliary discriminants and sign-pattern multiplicity
 
 Let \(\operatorname{sf}(x)\) denote the signed squarefree part of a nonzero integer \(x\), and let \(D_m=\operatorname{sf}(-cY_m)<0\). The following observations initially concern **all** signed labels of the indicated sign and magnitude up to \(T\), not just \(\mathcal L\); omit \(m=1\) as before.
