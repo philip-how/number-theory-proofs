@@ -64,7 +64,7 @@ The remaining \((12,28),(28,60)\) are excluded by the unchanged exact local test
 \[
  t\equiv1,1,2,0,10,15\pmod{2,3,5,7,11,17}.
 \]
-The signed angular trace bound is now \(|t|\le120+3120/\pi<1114\), which still has no trace satisfying these congruences. The verifier returns zero unresolved pairs. These are exact finite modular computations, independently reproduced for the small cases; the full proof is not formalized in Lean. This completes the signed theorem.
+The signed angular trace bound is now \(|t|\le120+3120/\pi<1114\), which still has no trace satisfying these congruences. The verifier returns zero unresolved pairs. These are exact finite modular computations, independently reproduced for the small cases. The paired-factor parity lemma, combined-block parity implication, final ten small-pair residue checks, quantified trace exclusion, and numerical cutoff comparisons are also [kernel-checked in Lean 4.29.0](../formal/SignedSquarefreeResonance/BUILDING.md). The initial gap sieve remains the separate exact JavaScript computation; the analytic input and full classification are not Lean-formalized. This completes the signed theorem.
 
 ## 4. Actual fixed signed factorial rows
 
