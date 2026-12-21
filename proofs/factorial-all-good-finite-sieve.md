@@ -128,3 +128,11 @@ gp -fq -s 128M < checks/factorial-c209-rows-53-to-75-ecpp.gp
 ```
 
 The preceding Python and this GP verifier together certify every row **1 through 75**, without any prime cutoff. No consecutive-prefix claim is made at row 76 or beyond.
+
+The shift \(209\) has **no internal square witnesses at any row**, not merely up to row 75. Any internal owner must divide \(209\); its only choices are 11 and 19. For \(n=p+a\), \(0\le a<p\), Wilson gives \(n!/p\equiv-a!\bmod p\). Modulo 11 the factorial-residue set of \(0\le a<11\) is \(\{1,2,5,6,10\}\), missing \(209/11\equiv8\). Modulo 19 the set is \(\{1,2,4,5,6,9,10,15,16,17,18\}\), missing \(209/19\equiv11\). For \(n\ge2p\) one has \(p^2\mid n!\) and \(p^2\nmid209\). This yields no restriction on untested \(p>n\).
+
+### Faster upper-tail reproduction
+
+The [AVX512 upper-tail implementation](../checks/factorial-all-good-vector-tail.py) starts from the exact scalar screen at \(p\le4,000,000\). Its 86 initial shifts can also be reproduced with the integer reference above, and it checks all later primes through \(10,000,000\). The separate diagonal overlap around \(4,000,000\) recovers the same witness \(c=44561,n=3239789,p=4013827\) in both implementations. The fast path verifies positive hits again by arbitrary-precision modular arithmetic through \(p^3\).
+
+The floating-point path is an exact integer recurrence at these bounds. With \(m=p^2\le10^{14}\), let \(T\) be the binary64 rounded product \(rn\) of the current residue and row, and obtain \(E=rn-T\) by one fused multiply-add. Then \(|E|\le2^{16}\) and the integer residual is represented exactly. The approximate quotient \(q=\operatorname{trunc}(T\cdot\operatorname{round}(1/m))\) differs from \(\lfloor rn/m\rfloor\) by at most one: the three rounded operations involved have relative error at most \(2^{-53}\) each, and the true quotient is at most \(10^7\). A second fused operation computes \(T-qm\), whose magnitude is less than \(2m+2^{16}<2^{53}\) and hence is also represented exactly. Adding \(E\) and reducing with a single correction returns the exact canonical integer residue. The ordinary reference loop does not depend on this optimization.
