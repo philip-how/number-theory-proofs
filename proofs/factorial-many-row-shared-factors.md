@@ -180,3 +180,21 @@ This establishes (7). For fixed \(e\) one replaces each \(2L\) by \(eL\) and use
 Because \(c\) is squarefree, all square primes for sufficiently large rows exceed the row, and finitely many primes dividing \(c\) give no late square hits. The sum of the weights of all nonsquarefree rows is at most the sum of their actual owners' capacities, by nonnegative double counting. Thus convergence of the indicated \(V_k\)-sum gives finite nonsquarefree weight, whereas \(\sum_n w_k(n)=\infty\). The squarefree rows have full limiting weighted mass and upper natural density one: positive lower natural density of the complementary rows would force infinite complementary weight by partial summation.
 
 For the quantitative converse, all owners on rows \(n\le N\) have \(p\le\exp(O_c(N\log N))\) by the size of the factorial. Choose \(N=\lfloor \log Y/(C\log\log Y)\rfloor\) with sufficiently large fixed \(C\), so all such late-row owners are \(p\le Y\). A set of rows of lower natural density \(\rho\) has \(w_k\)-mass at least \((\rho-o(1))\log_{k+1}N\), by partial summation. For fixed \(k\), \(\log_{k+1}N\sim\log_{k+2}Y\). Summing (7) and absorbing finitely many small primes proves (8). A contradiction would now follow from a sufficiently small cumulative weight for actual squared-prime owners; no such unconditional estimate is asserted.
+
+### An explicit non-summability counting threshold
+
+Writing \(W_c(Y)=|\{p\in\mathcal S_c:p\le Y\}|\), the cumulative condition also forces a near-logarithmic necessary number of owners along arbitrarily large cutoffs:
+\[
+ \boxed{\quad
+   \limsup_{Y\to\infty}\frac{W_c(Y)(\log_2 Y)^2}{\log Y}
+                       \ \ge\ \frac{\rho}{C_*}.
+       \quad} \tag{9}
+\]
+Indeed set \(z=\log Y\) and \(f(z)=\log z/z\). If \(W_c(e^z)\le A z/(\log z)^2\) eventually, partial summation gives, for \(k=1\),
+\[
+ \sum_{\substack{p\in\mathcal S_c\\\log p\le z}} f(\log p)
+ \ \le O(1)+\frac{A}{\log z}
+     +A\int^z \frac{\log t-1}{t(\log t)^2}\,dt
+ \ \le (A+o(1))\log\log z .
+\]
+Compare (8) and let \(A\) decrease to the counting limsup. Thus in the eventual-failure case the number of distinct square owners must exceed \((2.2188-o(1))\log Y/(\log_2Y)^2\) for arbitrarily large \(Y\). This is a stronger *limsup* count requirement than the earlier pointwise lower bound of order \((\log Y/\log_2Y)^{1/3}\); it is not a pointwise bound at every cutoff. Conversely a counting limsup \(A<1/C_*\) guarantees a positive upper natural density of squarefree rows, at least \(1-C_*A\), even when the original weight sum in (6) is not known to converge. No estimate on the true counting limsup is proved here.
