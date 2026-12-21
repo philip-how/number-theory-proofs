@@ -25,7 +25,7 @@ Let \(f:\mathbb N\to(0,\infty)\) be any function tending to infinity, however sl
    \]
    In particular this strictly increasing sequence has Erdős's property \(P\): every fixed positive translate is nonsquarefree eventually.
 
-The accuracy scale has an arithmetic lower boundary. If a positive integer divisibility chain \(G_{n-1}\mid G_n\) satisfies \(G_n/n!=1+o(1/n)\), then \(G_n=n!\) eventually. Thus an arbitrarily slowly divergent factor above relative scale \(1/n\) permits the construction, whereas an error of smaller order forces the exact factorial tail. The general bounded \(O(1/n)\) boundary is not decided here.
+The accuracy scale has an arithmetic lower boundary. If a positive integer divisibility chain \(G_{n-1}\mid G_n\) satisfies \(G_n/n!=1+o(1/n)\), then \(G_n=n!\) eventually. Thus an arbitrarily slowly divergent factor above relative scale \(1/n\) permits the construction, whereas an error of smaller order forces the exact factorial tail. The one-sided unit boundary is classified in §8 below; larger bounded factors are not decided here.
 
 ## 1. Feedback and the width budget
 
@@ -208,3 +208,30 @@ Finally delay the start of stage \(t\), in addition to the earlier transition co
 This finite delay is permitted since \(h\to\infty\). Thus throughout the stage, even after reservation, the number omitted is at most \(h(n)\), proving (7). All reset and valuation-density estimates still hold with the changed block length, service and pool sizes. For any fixed shift the prime-power witnesses and their exact growing depths are as before.
 
 This strengthening makes the missing ingredient more precise. Even global smoothness, an arbitrarily small unbounded *number* of missing radical primes, almost-everywhere exact recurrence, and the local valuation approximation are compatible with eventual failure of squarefreeness for every fixed translate in this comparison. But the omitted primes are exactly where its designated square owners live. It does not show that the actual factorial integers, which have no such omissions, behave this way.
+
+
+## 8. Exact classification at the one-sided unit boundary
+
+In fact the one-sided relative-error unit boundary can be described completely. Suppose a positive integer divisibility chain \(G_{n-1}\mid G_n\) has
+\[
+ 1\le G_n/n!\le1+1/n
+\]
+for all sufficiently large \(n\). Then it must equal \(n!\) at infinitely many rows. More precisely, from some point its integer multipliers are the natural sequence of consecutive integers with some disjoint adjacent pairs interchanged; at each such pair the first row has \(G_n=n!+(n-1)!\), and the second returns to the exact factorial. All other rows are exact. Conversely every such tail of adjacent swaps from an exact factorial row obeys the window.
+
+For \(A=(n-1)!\) and \(B=(n-2)!\), the two successive windows are
+\[
+ A\le G_{n-1}\le A+B,\qquad nA\le G_n\le(n+1)A,
+ \qquad A=(n-1)B.
+\]
+Write \(G_n=rG_{n-1}\). If \(r\le n-2\), then \(r(A+B)<(n-1)(A+B)=nA\), impossible; if \(r\ge n+2\), then \(r A>(n+1)A\), also impossible. The two exceptional ratios are forced to the endpoints:
+
+* \(r=n-1\) implies \(G_{n-1}=A+B\) and \(G_n=nA\), by equality in the lower bound.
+* \(r=n+1\) implies \(G_{n-1}=A\) and \(G_n=(n+1)A\), by equality in the upper bound.
+
+Otherwise \(r=n\) and the relative ratio is unchanged. These finite step inequalities, including the result that strict upper bounds at both rows force \(r=n\), are [Lean-checked](../formal/GlobalFactorialComparator/GlobalComparatorBoundary.lean).
+
+An infinite tail which never again meets the exact factorial cannot use either exceptional ratio, since each would give exactness at one of its two endpoints. Its relative ratio would stay constant above 1, contradicting the shrinking window. So it meets an exact factorial. Subsequently a ratio \(n\) simply retains exactness, whereas a ratio \(n+1\) takes it to the upper endpoint, from which at the next index the unchanged relative ratio is too large for the smaller window. The lower exceptional ratio at that next index is forced, returning to the exact factorial. Repeating gives precisely the adjacent swaps just described.
+
+If in addition each row is \(n\)-smooth and has the exact factorial radical, a swap at \(n,n+1\) can occur only when **both** indices are composite: if \(n\) is prime it is omitted from the first row's radical, and if \(n+1\) is prime it is introduced above the first row's smoothness cutoff. Conversely a swap of two composite indices leaves the first row \(n\)-smooth with the exact radical, and the second row is the factorial.
+
+Thus strict one-sided error below \(1/n\) forces eventual exactness; the nonstrict unit boundary permits only isolated single-row deviations. The earlier construction treats every divergent factor above the boundary. The range of larger bounded factors is not settled here, and this boundary classification does not assert that any actual factorial shift is squarefree infinitely often.
