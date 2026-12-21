@@ -284,3 +284,25 @@ whose sum is \(-1\). The block-start sequence evolves by multiplication by \(\la
              \left(\frac1{1001}+\frac1{1002}\right).
 \]
 The inequality follows by telescoping and comparing the remaining square-reciprocal series to its integral. Combining this positive tail with the exact certificate in the preceding paragraph and again using \(\pi<22/7\) yields a strict coefficient exceeding **0.41256** in the quadratic-size row guarantee. This remains a selected-prime exclusion.
+
+## 7. An elementary arbitrary-prime comparison (and growing shift menus)
+
+The raw number of rejecting rows alone is *not* the distinctive feature of the preceding character prescriptions. The following direct rational-transfer observation, in the spirit of [the growing rational-anchor count](factorial-growing-rational-anchor-square-count.md), gives a larger unstructured count without choosing a prime class.
+
+Let \(p\to\infty\) be arbitrary, let \(M\to\infty\) with \(\log M=o(\log p)\), and fix \(B=o(M)\). Use all reduced fractions \(a/e\) with \(e_0\le e\le M\), where
+\[
+ e_0=\max\{2,B+1,\lceil4M\log M/\log p\rceil\}
+\]
+(with integer roundings as necessary), and radius \(H_e=\lfloor M/e\rfloor\). For each cell, **at most one row can hit any of the targets \(-c\bmod p\) with \(0<|c|\le B\)**, even permitting a different target at each row. To see this, suppose two distinct offsets \(s<t\) hit \(-c,-d\), respectively. Divide their actual factorial congruences, put \(h=t-s\), and clear the denominator using \(r=ap\bmod e\):
+\[
+              c\prod_{i=s+1}^{t}(ei-r)-d e^h\equiv0\bmod p.
+\]
+All numerators have magnitude at most \(M\) and are coprime to \(e\). The integer on the left has magnitude at most \(2BM^h\le2B\sqrt p<p\) for sufficiently large \(p\). It cannot vanish as an integer, since that would require \(e^h\mid c\), impossible with \(e>B\). This is a contradiction. The use of the ordinary modulus \(p\) here is essential: the cleared step numerator is not an exact replacement modulo \(p^2\).
+
+The cells are disjoint and physical as before, because \(M=p^{o(1)}\). The elementary divisor identity \(\sum_{d\mid j}\varphi(d)=j\) gives
+\[
+ 2\sum_{e=2}^{M}\varphi(e)\lfloor M/e\rfloor=M(M-1).
+\]
+Omitting \(e<e_0=o(M)\) loses \(O(Me_0)=o(M^2)\). Therefore at least \((1-o(1))M^2\) rows in these cells simultaneously reject **all** shifts \(0<|c|\le B\), for every sufficiently large prime. This even permits \(M=\lfloor\exp(\sqrt{\log p})\rfloor\).
+
+This observation does not identify the exceptional offset in a cell. The preceding character-prescription results instead give concrete sign-flipping edges, full constant-sign windows in the companion [dyadic theorem](factorial-dyadic-primitive-sign-products.md), and uniform sign imbalance bounds independently of the base factorial sign. The finite coefficients in this note are for those specified constructions, not optimal lower bounds on the abstract total of rejecting rows. Neither the character-free comparison nor the sign constructions control square owners at *all* primes for a common factorial row.
