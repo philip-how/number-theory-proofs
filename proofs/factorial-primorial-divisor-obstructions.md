@@ -1,104 +1,104 @@
 # Many late nonsquarefree factorial rows in actual primorial-divisor shifts
 
-AI-assisted proof note, 21 December 2026. This is an integer multiplicative-cube theorem, not a Haar density calculation on additive translates. It does **not** settle all-good or eventual-all-good shifts in the unrestricted integers. For the two factorial test sequences of Erdős #1102, the effective shift `c` used here corresponds to translating `n!+1` by `c−1` or `n!−1` by `c+1`.
+AI-assisted proof note, 21 December 2026. This is an integer multiplicative-cube theorem, not a Haar density calculation on additive translates. It does **not** settle all-good or eventual-all-good shifts in the unrestricted integers. For the factorial test sequences of Erdős #1102, the effective shift `c` corresponds to translating `n!+1` by `c−1` or `n!−1` by `c+1`.
 
 ## 1. Main statements
 
 **Strongest quantitative versions.** Section 10 improves the elementary distinct-row failure exponent to any constant below `1/(8 log 2)` in `exp(−C log Y loglog Y)`. Section 11, using Lewko's 2026 incidence theorem, improves this further to `3/(22 log 2)`, with `3/(11 log 2)` for obtaining many witnessing primes. Section 12 obtains the larger coefficient `1/(6 log 2)` with an elementary cycle–forest moment estimate. Section 13 gives a different, stronger exceptional scale `exp(−Ω((log Y)^(6/5)/(loglog Y)^(17/5)))` at polylogarithmic row scales by hiding large prime products; Section 14 treats ordinary integer shifts with many medium prime factors. All concern classes of actual integer shifts, not a fixed all-good conclusion.
 
-Put $P_5(Y)=\prod_{5\le p\le Y}p$, where $p$ always ranges over primes. Let $c$ be uniform among its positive divisors, i.e. include each prime independently with probability $1/2$. There is a sufficiently large absolute constant $A_0$ such that, for large $Y$, put
+Put (P_5(Y)=\prod_{5\le p\le Y}p), where $p$ always ranges over primes. Let $c$ be uniform among its positive divisors, i.e. include each prime independently with probability $1/2$. There is a sufficiently large absolute constant $A_0$ such that, for large $Y$, put
 \[
 u=A_0\frac{\log\log Y}{\log\log\log Y},\qquad z=Y^{1/u}.
 \]
-All iterated logs here are natural. For every fixed $R>0$, outside $O_R(Y^{-R})$ of the divisor probability, there are
+All iterated logs here are natural. For every fixed $R>0$, outside (O_R(Y^{-R})) of the divisor probability, there are
 \[
 \gg z/\log z
 \]
-**distinct** row indices $n\in[z/2,2z]$ for which (n!+c) is nonsquarefree. All witnesses in this statement can be taken to be primes $p\mid c$, $p\in[z/2,z]$, with $p^2\mid n!+c$. There are also $\gg\sqrt z/\log z$ distinct witnessing primes outside the same exceptional proportion. The constants are absolute in the lower bounds, and may depend on $R$ in the exceptional count. One may instead use $z=\exp((\log Y)^\beta)$ for any fixed $0<\beta<1$.
+**distinct** row indices $n\in[z/2,2z]$ for which (n!+c) is nonsquarefree. All witnesses in this statement can be taken to be primes $p\mid c$, $p\in[z/2,z]$, with $p^2\mid n!+c$. There are also $\gg\sqrt z/\log z$ distinct witnessing primes outside the same exceptional proportion. The constants are absolute in the lower bounds, and may depend on $R$ in the exceptional count. One may instead use (z=\exp((\log Y)^\beta)) for any fixed $0<\beta<1$.
 
-In particular the proportion of all-good shifts in this actual divisor cube is $O_R(Y^{-R})$ for every fixed $R$; even the fraction that passes every row at or above (z/2) through (2z) obeys this bound. This does not preclude a divisor shift from being eventually all-good beyond this changing row window.
+In particular the proportion of all-good shifts in this actual divisor cube is (O_R(Y^{-R})) for every fixed $R$; even the fraction that passes every row at or above (z/2) through (2z) obeys this bound. This does not preclude a divisor shift from being eventually all-good beyond this changing row window.
 
-A completely elementary character-average variant (without smooth-modulus bounds) gives the corresponding distinct-row statement with exceptional proportion $O_\epsilon(Y^{-1/12+\epsilon})$.
+A completely elementary character-average variant (without smooth-modulus bounds) gives the corresponding distinct-row statement with exceptional proportion (O_\epsilon(Y^{-1/12+\epsilon})).
 
 ## 2. A uniform random-product mixing lemma
 
-For every fixed $K>0$, let $d\le Y^K$ be squarefree, with prime factors in ([5,z]). The product $B$ of an independently selected half of the primes $z<q\le Y$, taken modulo $d$, has total variation distance from the uniform distribution on $(\mathbb Z/d\mathbb Z)^\times$ at most
+For every fixed $K>0$, let $d\le Y^K$ be squarefree, with prime factors in ([5,z]). The product $B$ of an independently selected half of the primes $z<q\le Y$, taken modulo $d$, has total variation distance from the uniform distribution on ((\mathbb Z/d\mathbb Z)^\times) at most
 \[
-\delta_Y = \exp$-c z/(\log z)^3$
+\delta_Y = \exp(-c z/(\log z)^3)
 \]
-for all sufficiently large $Y$ (depending on $K$) and an absolute $c>0$. The same applies for $d\le Y^{1-\epsilon}$ using just complete character periods, no deep character bounds.
+for all sufficiently large $Y$ (depending on (K)) and an absolute $c>0$. The same applies for $d\le Y^{1-\epsilon}$ using just complete character periods, no deep character bounds.
 
-Here is the proof, including nonprimitive characters. Let \(\chi\) be nonprincipal modulo $d$; set $f$ completely multiplicative with $f(q)=\chi(q)$ for primes $q\le z$, including zero when $q\mid d$, and $f(q)=1$ for $q>z$. Let $g=f*\mu$, where $\mu$ is the Möbius function. Then $g$ is multiplicative, supported on $z$-smooth integers, and
+Here is the proof, including nonprimitive characters. Let \(\chi\) be nonprincipal modulo $d$; set $f$ completely multiplicative with (f(q)=\chi(q)) for primes $q\le z$, including zero when $q\mid d$, and (f(q)=1) for $q>z$. Let $g=f*\mu$, where $\mu$ is the Möbius function. Then $g$ is multiplicative, supported on (z)-smooth integers, and
 \[
-g$q^j$=f$q$^j-f$q$^{j-1},\quad |g$q^j$|\le 2\quad$j\ge1$.
+g(q^j)=f(q)^j-f(q)^{j-1},\quad |g(q^j)|\le 2\quad(j\ge1).
 \]
-In particular $g(q^j)=0$ for $q>z$. The infinite series over this finite prime support is absolutely convergent at exponent 1, giving
+In particular (g(q^j)=0) for $q>z$. The infinite series over this finite prime support is absolutely convergent at exponent 1, giving
 \[
-G_1:=\sum_{m\ge1}g$m$/m
-=\prod_{q\le z}\frac{1-1/q}{1-\chi$q$/q}.
+G_1:=\sum_{m\ge1}g(m)/m
+=\prod_{q\le z}\frac{1-1/q}{1-\chi(q)/q}.
 \]
 Its complex modulus is bounded below by
 \[
-|G_1|\ge\prod_{q\le z}(1-1/q)/(1+1/q)\gg $\log z$^{-2}
+|G_1|\ge\prod_{q\le z}(1-1/q)/(1+1/q)\gg (\log z)^{-2}
 \]
-by Mertens; zero values of \(\chi$q$\) cause no problem.
+by Mertens; zero values of \(\chi(q)\) cause no problem.
 
 For $0<\lambda<1/4$, Rankin's trick for the tail $m>Y$, and the floor errors for $m\le Y$, give
 \[
-\left|Y^{-1}\sum_{n\le Y} f$n$-G_1\right|
-\ll Y^{-\lambda}\prod_{q\le z}\left$1+\frac{2 q^{-1+\lambda}}{1-q^{-1+\lambda}}\right$.
+\left|Y^{-1}\sum_{n\le Y} f(n)-G_1\right|
+\ll Y^{-\lambda}\prod_{q\le z}\left(1+\frac{2 q^{-1+\lambda}}{1-q^{-1+\lambda}}\right).
 \]
-Indeed $f(n)=\sum_{m\mid n}g(m)$; both errors are bounded by $Y^{-\lambda}\sum_m |g(m)|m^{-1+\lambda}$. Put (w=\lambda\log z\) and take $w=\log u$. The logarithm of this last product is
+Indeed (f(n)=\sum_{m\mid n}g(m)); both errors are bounded by (Y^{-\lambda}\sum_m |g(m)|m^{-1+\lambda}). Put $w=\lambda\log z\$ and take $w=\log u$. The logarithm of this last product is
 \[
- O$\sum_{q\le z}q^{-1+\lambda}$=O$\log\log z+e^w/w$
+ O(\sum_{q\le z}q^{-1+\lambda})=O(\log\log z+e^w/w)
 \]
-for large $w$. To verify the second bound, for $q\le\exp(1/\lambda)$ use $q^\lambda\le e$ and Mertens. Above this threshold, partial summation using $\pi(v)\ll v/\log v$ gives an endpoint term $O(e^w/\log z)$ and
-$O(\int_1^w e^t/t\,dt)=O(e^w/w)$. The Euler factors are bounded uniformly away from a zero denominator since \(\lambda<1/4\). Consequently the error is
+for large $w$. To verify the second bound, for (q\le\exp(1/\lambda)) use $q^\lambda\le e$ and Mertens. Above this threshold, partial summation using (\pi(v)\ll v/\log v) gives an endpoint term (O(e^w/\log z)) and
+(O(\int_1^w e^t/t\,dt)=O(e^w/w)). The Euler factors are bounded uniformly away from a zero denominator since \(\lambda<1/4\). Consequently the error is
 \[
-\exp[-u\log u+O$\log\log z+u/\log u$].
+\exp[-u\log u+O(\log\log z+u/\log u)].
 \]
-Here $Y^{-\lambda}=\exp(-u\log u)$. Taking the specified sufficiently large $A_0$ makes this $O((\log Y)^{-10})=o((\log z)^{-2})$, because $u\log u=(A_0+o(1))\log\log Y$ and \(\log\log z\sim\log\log Y\). The same conclusion for $z=\exp((\log Y)^\beta)$ follows directly, even with \(\lambda=1/\log z\).
+Here (Y^{-\lambda}=\exp(-u\log u)). Taking the specified sufficiently large $A_0$ makes this (O((\log Y)^{-10})=o((\log z)^{-2})), because (u\log u=(A_0+o(1))\log\log Y) and \(\log\log z\sim\log\log Y\). The same conclusion for (z=\exp((\log Y)^\beta)) follows directly, even with \(\lambda=1/\log z\).
 
-We need a mean bound for \(\chi\) itself. If $d\le Y^{1-\epsilon}$, complete periods give $|Y^{-1}\sum_{n\le Y}\chi(n)|\le d/Y\le Y^{-\epsilon}$ for every nonprincipal character. For arbitrary fixed $K$, the classical smooth-squarefree-modulus Graham–Ringrose theorem supplies a power saving for primitive characters on any interval of length $N\ge h^\Delta$, provided their conductor $h$ is squarefree and $h^{\xi(\Delta)}$-smooth for fixed \(\Delta>0\). A reference for this exact form is Cochrane–Granville–Zheng, [arXiv:2601.10927](https://arxiv.org/pdf/2601.10927), Introduction, recalling Graham–Ringrose Theorem 5: the sum is $\ll N^{1-\eta(\Delta)}$, for positive fixed \(\xi,\eta\). We use only this classical quoted form, not their stronger claims.
+We need a mean bound for \(\chi\) itself. If $d\le Y^{1-\epsilon}$, complete periods give (|Y^{-1}\sum_{n\le Y}\chi(n)|\le d/Y\le Y^{-\epsilon}) for every nonprincipal character. For arbitrary fixed $K$, the classical smooth-squarefree-modulus Graham–Ringrose theorem supplies a power saving for primitive characters on any interval of length $N\ge h^\Delta$, provided their conductor $h$ is squarefree and (h^{\xi(\Delta)})-smooth for fixed \(\Delta>0\). A primary reference checking this exact statement is Cochrane–Granville–Zheng, [arXiv:2601.10927](https://arxiv.org/pdf/2601.10927), Introduction, recalling Graham–Ringrose Theorem 5: the sum is (\ll N^{1-\eta(\Delta)}), for positive fixed \(\xi,\eta\). We use only this classical quoted form, not their stronger claims.
 
 For an imprimitive \(\chi\), write conductor $h\mid d$ and primitive nonprincipal \(\chi_*\) modulo $h$, then inclusion-exclusion gives
 \[
-\sum_{n\le Y}\chi$n$=\sum_{b\mid d/h}\mu$b$\chi_*$b$\sum_{m\le Y/b}\chi_*$m$.
+\sum_{n\le Y}\chi(n)=\sum_{b\mid d/h}\mu(b)\chi_*(b)\sum_{m\le Y/b}\chi_*(m).
 \]
-The divisor count $\tau(d)=Y^{o(1)}$ uniformly for fixed $K$ (standard divisor bound). If $h\le Y^{1/4}$, complete primitive periods give a bound $h\tau(d)\le Y^{1/4+o(1)}$. Otherwise $Y^{1/4}<h\le Y^K$. Since every prime divisor is \(\le z=Y^{o$1$}\), $h$ is $h^{\xi(\Delta)}$-smooth for any fixed \(\Delta\). Choose \(\Delta=1/(2K)\), with (K\ge1\). For (b\le\sqrt Y\), $Y/b\ge\sqrt Y\ge h^\Delta$; Graham–Ringrose gives a saving at least $Y^{\eta/2}$ relative to (Y/b). For (b>\sqrt Y\) use the trivial \(\sqrt Y\) bound. Summing the $Y^{o(1)}$ terms yields $|Y^{-1}\sum_{n\le Y}\chi(n)|\ll_K Y^{-c_K}$ for some $c_K>0$. Primitive characters are the special case $b=1$. If one prefers a version of Graham–Ringrose stated only for $N\le h$, remove complete periods and apply it to the last incomplete interval, or bound a shorter-than-$h^\Delta$ remainder trivially after taking a smaller fixed \(\Delta\). This gives the same power saving.
+The divisor count (\tau(d)=Y^{o(1)}) uniformly for fixed $K$ (standard divisor bound). If $h\le Y^{1/4}$, complete primitive periods give a bound (h\tau(d)\le Y^{1/4+o(1)}). Otherwise $Y^{1/4}<h\le Y^K$. Since every prime divisor is \(\le z=Y^{o(1)}\), $h$ is (h^{\xi(\Delta)})-smooth for any fixed \(\Delta\). Choose \(\Delta=1/(2K)\), with $K\ge1\$. For $b\le\sqrt Y\$, $Y/b\ge\sqrt Y\ge h^\Delta$; Graham–Ringrose gives a saving at least $Y^{\eta/2}$ relative to (Y/b). For $b>\sqrt Y\$ use the trivial \(\sqrt Y\) bound. Summing the (Y^{o(1)}) terms yields (|Y^{-1}\sum_{n\le Y}\chi(n)|\ll_K Y^{-c_K}) for some $c_K>0$. Primitive characters are the special case $b=1$. If one prefers a version of Graham–Ringrose stated only for $N\le h$, remove complete periods and apply it to the last incomplete interval, or bound a shorter-than-(h^\Delta) remainder trivially after taking a smaller fixed \(\Delta\). This gives the same power saving.
 
-The difference of the two means is therefore $\gg(\log z)^{-2}$ in modulus. Telescoping the prime factors with multiplicity of each integer $n$ (all factors of modulus at most 1) shows
+The difference of the two means is therefore (\gg(\log z)^{-2}) in modulus. Telescoping the prime factors with multiplicity of each integer $n$ (all factors of modulus at most 1) shows
 \[
- |\chi$n$-f$n$|\le\sum_{q>z}v_q$n$|1-\chi$q$|.
+ |\chi(n)-f(n)|\le\sum_{q>z}v_q(n)|1-\chi(q)|.
 \]
-Averaging, $Y^{-1}\sum_{n\le Y}v_q(n)\le1/(q-1)\le2/q$. Hence
+Averaging, (Y^{-1}\sum_{n\le Y}v_q(n)\le1/(q-1)\le2/q). Hence
 \[
-\sum_{z<q\le Y}\frac{|1-\chi$q$|}{q}\gg$\log z$^{-2}.
+\sum_{z<q\le Y}\frac{|1-\chi(q)|}{q}\gg(\log z)^{-2}.
 \]
-Cauchy–Schwarz and $\sum_{q>z}q^{-2}\ll1/(z\log z)$ (partial summation using Chebyshev's prime count) imply
+Cauchy–Schwarz and (\sum_{q>z}q^{-2}\ll1/(z\log z)) (partial summation using Chebyshev's prime count) imply
 \[
-\sum_{z<q\le Y}|1-\chi$q$|^2\gg z/$\log z$^3.
+\sum_{z<q\le Y}|1-\chi(q)|^2\gg z/(\log z)^3.
 \]
-These primes are all units modulo $d$, so $|(1+\chi(q))/2|^2=1-|1-\chi(q)|^2/4$. The Fourier coefficient of $B\bmod d$ is their product, bounded in modulus by $exp(-c z/(\log z)^3)$. Fourier inversion gives total variation at most $\tfrac12 (\varphi(d)-1)max_{\chi\ne1}|\widehat\mu(\chi)|$. Since \(\varphi$d$\le Y^K\) and $z/(\log z)^3\gg\log Y$, this proves the claimed mixing lemma after reducing $c$. Everything is uniform in $d$ and \(\chi\).
+These primes are all units modulo $d$, so (|(1+\chi(q))/2|^2=1-|1-\chi(q)|^2/4). The Fourier coefficient of $B\bmod d$ is their product, bounded in modulus by (exp(-c z/(\log z)^3)). Fourier inversion gives total variation at most (\tfrac12 (\varphi(d)-1)max_{\chi\ne1}|\widehat\mu(\chi)|). Since \(\varphi(d)\le Y^K\) and (z/(\log z)^3\gg\log Y), this proves the claimed mixing lemma after reducing $c$. Everything is uniform in $d$ and \(\chi\).
 
 ## 3. Actual factorial witness sets and their joint laws
 
-Take $\mathcal P=\{p:z/2\le p\le z\}$, $N=|\mathcal P|\asymp z/\log z$. For each $p\in\mathcal P$, set (S_p=\varnothing\) if $p\nmid c$, and otherwise let
+Take $\mathcal P=\{p:z/2\le p\le z\}$, $N=|\mathcal P|\asymp z/\log z$. For each $p\in\mathcal P$, set $S_p=\varnothing\$ if $p\nmid c$, and otherwise let
 \[
  S_p=\{p+r:0\le r<p,\ r!\equiv c/p\pmod p\}.
 \]
-Wilson and multiplication give $(p+r)!\equiv-p r!\bmod p^2$, so all these are actual rows with $p^2\mid n!+c$. They belong to ([z/2,2z]).
+Wilson and multiplication give ((p+r)!\equiv-p r!\bmod p^2), so all these are actual rows with $p^2\mid n!+c$. They belong to ([z/2,2z]).
 
-The ideal model uses independent $p$-coordinates: the coordinate contains a Bernoulli $1/2$ indicator, and an independent uniform unit $v_p\bmod p$; if selected use the above row set with (c/p\) replaced by $v_p$, otherwise empty. For any $t$ specified distinct target primes with $z^t\le Y^K$, the actual joint law of the corresponding row-set coordinates differs in total variation by at most \(\delta_Y\) from this independent model. Indeed condition on all choices of primes at most $z$. For a selected $p$, (c/p\) modulo $p$ is the random product $B$ of the large primes times a fixed unit made of the remaining selected small primes. Apply the mixing lemma with $d$ the product of these target primes; CRT gives independent uniform unit coordinates. Average over the small-prime choices, which are actually iid. Coordinates not selected give empty sets, no unit needed for them. This verifies the claimed approximation as a statement about actual integers, not independent additive translates.
+The ideal model uses independent (p)-coordinates: the coordinate contains a Bernoulli $1/2$ indicator, and an independent uniform unit $v_p\bmod p$; if selected use the above row set with (c/p\) replaced by $v_p$, otherwise empty. For any $t$ specified distinct target primes with $z^t\le Y^K$, the actual joint law of the corresponding row-set coordinates differs in total variation by at most \(\delta_Y\) from this independent model. Indeed condition on all choices of primes at most $z$. For a selected $p$, (c/p\) modulo $p$ is the random product $B$ of the large primes times a fixed unit made of the remaining selected small primes. Apply the mixing lemma with $d$ the product of these target primes; CRT gives independent uniform unit coordinates. Average over the small-prime choices, which are actually iid. Coordinates not selected give empty sets, no unit needed for them. This verifies the claimed approximation as a statement about actual integers, not independent additive translates.
 
 Let $W_p=|S_p|$. A deterministic bound is
 \[
 W_p\le B_0:= C z^{2/3}.
 \]
-To prove this, for any value $v\ne0\bmod p$, list its $b$ factorial occurrences $0\le r_1<\dots<r_b<p$. If $b\ge2$, at least ((b-1)/2) consecutive gaps are at most (2p/(b-1)). A gap $h$ starts at a root modulo $p$ of $\prod_{i=1}^h(T+i)-1$, a nonzero degree (h\) polynomial, so occurs at most $h$ times. Summing $h\le2p/(b-1)$ yields $b^3\ll p^2$ (adjust constants for small $b$). This is the only factorial multiplicity estimate needed.
+To prove this, for any value $v\ne0\bmod p$, list its $b$ factorial occurrences $0\le r_1<\dots<r_b<p$. If $b\ge2$, at least ((b-1)/2) consecutive gaps are at most (2p/(b-1)). A gap $h$ starts at a root modulo $p$ of (\prod_{i=1}^h(T+i)-1), a nonzero degree (h\) polynomial, so occurs at most $h$ times. Summing (h\le2p/(b-1)) yields $b^3\ll p^2$ (adjust constants for small (b)). This is the only factorial multiplicity estimate needed.
 
 In the ideal model, for any valid row $n\in[p,2p-1]$,
-$Pr(n\in S_p)=1/(2(p-1))\ll1/z$. Thus
+(Pr(n\in S_p)=1/(2(p-1))\ll1/z). Thus
 \[
 \mathbb E W_p=p/(2(p-1))\asymp1,\qquad \mathbb E W_p^2\ll B_0.
 \]
@@ -110,76 +110,76 @@ We may also count distinct witnessing primes directly: the unit factorial set ha
 
 We give full moment details so no unproved independence is used. For independent centered variables $X_i$ bounded by $b$ in modulus and total variance $V$, the usual Bernstein moment bound is
 \[
-\|\sum X_i\|_j\ll\sqrt{jV}+jb \quad$j\ge2$.
+\|\sum X_i\|_j\ll\sqrt{jV}+jb \quad(j\ge2).
 \]
-For completeness, $\mathbb E e^{\lambda X_i}\le\exp(C\lambda^2\mathbb E X_i^2)$ for real \(|\lambda|\le1/b\) by the elementary exponential remainder. Optimizing the exponential Markov bound gives $\Pr(|\sum X_i|\ge x)\le2\exp[-c\min(x^2/V,x/b)]$; integrating this tail gives the displayed moment bound. Take (j\) even. From Section 3, in the ideal model,
+For completeness, (\mathbb E e^{\lambda X_i}\le\exp(C\lambda^2\mathbb E X_i^2)) for real \(|\lambda|\le1/b\) by the elementary exponential remainder. Optimizing the exponential Markov bound gives (\Pr(|\sum X_i|\ge x)\le2\exp[-c\min(x^2/V,x/b)]); integrating this tail gives the displayed moment bound. Take (j\) even. From Section 3, in the ideal model,
 \[
 \frac{\|T-\mu\|_j}{N}\ll \sqrt{j B_0/N}+j B_0/N.
 \]
-For the actual model, expand the $j$-th moment as a sum over ordered $j$-tuples. Each term depends on at most $j$ distinct target primes; if $j\le t$, its expectation differs from the ideal one by at most (2$2B_0$^j\delta_Y\), since its absolute size is bounded. The total error in the normalized moment is thus $O((C B_0)^j\delta_Y)$. In this and all following estimates, as long as $t=O_K(u)$, the errors are exponentially tiny in $z/(\log z)^3$ up to polynomial factors in $Y$.
+For the actual model, expand the (j)-th moment as a sum over ordered (j)-tuples. Each term depends on at most $j$ distinct target primes; if $j\le t$, its expectation differs from the ideal one by at most (2(2B_0)^j\delta_Y\), since its absolute size is bounded. The total error in the normalized moment is thus (O((C B_0)^j\delta_Y)). In this and all following estimates, as long as (t=O_K(u)), the errors are exponentially tiny in (z/(\log z)^3) up to polynomial factors in $Y$.
 
 It remains to count distinct row indices, not just incidences. Put $D=\sum_{p<q}|S_p\cap S_q|$, summing over target primes. For a row covered $x$ times, $1_{x>0}\ge x-\binom{x}{2}$. Thus the number of distinct witnessed rows is at least (T-D).
 
-For each target pair put $h_{pq}=|S_p\cap S_q|$ and \(\mu_{pq}=\mathbb E_{\rm ideal}h_{pq}\). Since the ideal row probabilities are $\ll1/z$ and there are at most (2z) rows, $\mu_{pq}\ll 1/z$, so $\mathbb E_{\rm ideal}D\ll N^2/z=o(N)$. Also, conditional on $S_p$ in this model,
+For each target pair put $h_{pq}=|S_p\cap S_q|$ and \(\mu_{pq}=\mathbb E_{\rm ideal}h_{pq}\). Since the ideal row probabilities are $\ll1/z$ and there are at most (2z) rows, $\mu_{pq}\ll 1/z$, so (\mathbb E_{\rm ideal}D\ll N^2/z=o(N)). Also, conditional on $S_p$ in this model,
 \[
  \mathbb E_q h_{pq}\ll W_p/z.
 \]
-For just a quick variance check, identical-pair terms have second moment at most $B_0\mu_{pq}\ll B_0/z$; disjoint pairs have zero covariance; overlapping pairs (pq,pr) have expected product $\ll\mathbb E W_p^2/z^2\ll B_0/z^2$ by conditional independence given (S_p\). Thus $\operatorname{Var}D\ll N^2B_0/z+N^3B_0/z^2\ll B_0 z/(\log z)^2$. This already gives a power-saving in $z$.
+For just a quick variance check, identical-pair terms have second moment at most $B_0\mu_{pq}\ll B_0/z$; disjoint pairs have zero covariance; overlapping pairs (pq,pr) have expected product $\ll\mathbb E W_p^2/z^2\ll B_0/z^2$ by conditional independence given $S_p\$. Thus (\operatorname{Var}D\ll N^2B_0/z+N^3B_0/z^2\ll B_0 z/(\log z)^2). This already gives a power-saving in $z$.
 
 To get arbitrary fixed polynomial savings in $Y$, use the Hoeffding decomposition of the pair sum with respect to the ideal marginal laws. Write
 \[
 \gamma_{pq}=h_{pq}-\mathbb E_q h_{pq}-\mathbb E_p h_{pq}+\mu_{pq},\quad
- A_p$S_p$=\sum_{q\ne p}$\mathbb E_q h_{pq}-\mu_{pq}$.
+ A_p(S_p)=\sum_{q\ne p}(\mathbb E_q h_{pq}-\mu_{pq}).
 \]
 These are deterministic functions of their indicated coordinates, so the identity
 \[
-D-\sum_{p<q}\mu_{pq}=\sum_p A_p$S_p$+\sum_{p<q}\gamma_{pq}$S_p,S_q$
+D-\sum_{p<q}\mu_{pq}=\sum_p A_p(S_p)+\sum_{p<q}\gamma_{pq}(S_p,S_q)
 \]
 holds in both models. In the ideal model the (A_p\)'s are independent and centered, with
 \[
- |A_p|\ll$W_p+1$/\log z\ll B_0/\log z,\qquad \mathbb E A_p^2\ll B_0/$\log z$^2.
+ |A_p|\ll(W_p+1)/\log z\ll B_0/\log z,\qquad \mathbb E A_p^2\ll B_0/(\log z)^2.
 \]
 Bernstein gives normalized moment bound
 \[
- \|\sum_p A_p\|_j/N\ll\sqrt{j B_0/$z\log z$}+j B_0/z.
+ \|\sum_p A_p\|_j/N\ll\sqrt{j B_0/(z\log z)}+j B_0/z.
 \]
-Expansion over (j\)-tuples transfers the moment to the actual model with normalized error (O$(C B_0)^j\delta_Y$\), as for T.
+Expansion over (j\)-tuples transfers the moment to the actual model with normalized error (O((C B_0)^j\delta_Y)\), as for T.
 
-For the degenerate pair sum (G=\sum_{p<q}\gamma_{pq}\), take an even integer $e\ge2$ with (2e\le t\). In its ideal (e\)-th moment expansion, any ordered (e\)-edge multigraph with a degree-one vertex has zero expectation, by the exact conditional mean-zero property of (\gamma_{pq}\). Every remaining graph has $v\le e$ vertices and $k\le e/2$ connected components, each with at least two vertices (no loops). Put
+For the degenerate pair sum $G=\sum_{p<q}\gamma_{pq}\$, take an even integer $e\ge2$ with $2e\le t\$. In its ideal (e\)-th moment expansion, any ordered (e\)-edge multigraph with a degree-one vertex has zero expectation, by the exact conditional mean-zero property of $\gamma_{pq}\$. Every remaining graph has $v\le e$ vertices and $k\le e/2$ connected components, each with at least two vertices (no loops). Put
 \[
- H_{pq}=h_{pq}+C$W_p+W_q+1$/z
+ H_{pq}=h_{pq}+C(W_p+W_q+1)/z
 \]
 with $C$ absolute large enough; this bounds $|\gamma_{pq}|$, and
 \[
-H_{pq}\ll B_0,\quad \mathbb E H_{pq}\ll1/z,\quad \mathbb E_q$H_{pq}\mid S_p$\ll B_0/z.
+H_{pq}\ll B_0,\quad \mathbb E H_{pq}\ll1/z,\quad \mathbb E_q(H_{pq}\mid S_p)\ll B_0/z.
 \]
-In each connected component select a spanning tree, dominate the non-tree occurrences by (C B_0\), and integrate tree leaves successively using the last conditional expectation bound, leaving one final edge which is integrated with the unconditional (C/z) bound. Thus a graph with $e$ edge occurrences, $v$ vertices and $k$ components contributes at most
+In each connected component select a spanning tree, dominate the non-tree occurrences by $C B_0\$, and integrate tree leaves successively using the last conditional expectation bound, leaving one final edge which is integrated with the unconditional (C/z) bound. Thus a graph with $e$ edge occurrences, $v$ vertices and $k$ components contributes at most
 \[
- $C B_0$^{e-k} z^{-(v-k)}
+ (C B_0)^{e-k} z^{-(v-k)}
 \]
-in absolute expectation. The number of ordered abstract graph patterns is at most $(2e)^{2e}$ (label vertices by first occurrence), and a pattern with $v$ vertices has at most $N^v$ assignments to actual target primes. Consequently
+in absolute expectation. The number of ordered abstract graph patterns is at most ((2e)^{2e}) (label vertices by first occurrence), and a pattern with $v$ vertices has at most $N^v$ assignments to actual target primes. Consequently
 \[
- \frac{\mathbb E_{\rm ideal}|G|^e}{$c_0N$^e}
+ \frac{\mathbb E_{\rm ideal}|G|^e}{(c_0N)^e}
  \ll (Ce)^{2e}\max_{v,k}\frac{N^v B_0^{e-k}}{N^e z^{v-k}}
- \ll $C e^2\log z\sqrt{B_0/z}$^e
+ \ll (C e^2\log z\sqrt{B_0/z})^e
 \]
-for any fixed $c_0>0$. In the last step use $v\le e, e-k\ge e/2, N\asymp z/\log z, B_0/z\ll z^{-1/3}$. In the actual-model expansion no cancellation is presumed. Each term depends on at most $2e\le t$ coordinates, so the difference between actual and ideal normalized moments is $O((C N B_0)^e\delta_Y)$.
+for any fixed $c_0>0$. In the last step use $v\le e, e-k\ge e/2, N\asymp z/\log z, B_0/z\ll z^{-1/3}$. In the actual-model expansion no cancellation is presumed. Each term depends on at most $2e\le t$ coordinates, so the difference between actual and ideal normalized moments is (O((C N B_0)^e\delta_Y)).
 
-Take $t=\lfloor Ku\rfloor$ $so (z^t\le Y^K)$, $j$ the largest even integer at most (t\), $e$ the largest even integer at most (t/2\). As $log j,log e,\log\log z=o(\log z)$, the above normalized moments, followed by Markov, give
+Take $t=\lfloor Ku\rfloor$ (so (z^t\le Y^K)), $j$ the largest even integer at most (t\), $e$ the largest even integer at most (t/2\). As (log j,log e,\log\log z=o(\log z)), the above normalized moments, followed by Markov, give
 \[
-\Pr$T<N/4$=O$Y^{-K/6+o(1)}$,\quad
-\Pr$D>N/8$=O$Y^{-K/12+o(1)}$.
+\Pr(T<N/4)=O(Y^{-K/6+o(1)}),\quad
+\Pr(D>N/8)=O(Y^{-K/12+o(1)}).
 \]
-Here $\mu\sim N/2$ and $\sum\mu_{pq}=o(N)$; use fixed threshold fractions for the two projection terms. Indeed $e\log z=(K/2+o(1))\log Y$, and the factor (\sqrt{B_0/z}\) supplies $-\tfrac16\log z$ per moment. The transfer errors are negligible since all factors preceding \(\delta_Y\) are $Y^{O(K)}$. On the good event (T-D\ge N/8\). Choose arbitrary fixed $K>12(R+1)$, allowed by Graham–Ringrose mixing, to prove Section 1. With elementary complete-period mixing take $K<1$ arbitrarily close to 1, giving the stated $Y^{-1/12+\epsilon}$ exceptional fraction. The distinct-witnessing-prime bound follows from Bernstein moments applied to the ideal independent $1_{W_p>0}$, whose mean \(\gg\sqrt z/\log z\), and the identical $j$-coordinate transfer. This even gives $Y^{-K/4+o(1)}$ exceptional fraction.
+Here $\mu\sim N/2$ and (\sum\mu_{pq}=o(N)); use fixed threshold fractions for the two projection terms. Indeed (e\log z=(K/2+o(1))\log Y), and the factor $\sqrt{B_0/z}\$ supplies $-\tfrac16\log z$ per moment. The transfer errors are negligible since all factors preceding \(\delta_Y\) are (Y^{O(K)}). On the good event $T-D\ge N/8\$. Choose arbitrary fixed (K>12(R+1)), allowed by Graham–Ringrose mixing, to prove Section 1. With elementary complete-period mixing take $K<1$ arbitrarily close to 1, giving the stated $Y^{-1/12+\epsilon}$ exceptional fraction. The distinct-witnessing-prime bound follows from Bernstein moments applied to the ideal independent $1_{W_p>0}$, whose mean \(\gg\sqrt z/\log z\), and the identical (j)-coordinate transfer. This even gives (Y^{-K/4+o(1)}) exceptional fraction.
 
 ## 5. Actual integer sizes and scope
 
-The theorem excludes primes 2 and 3 already, so it is not the trivial fact that random divisors containing them are bad. By PNT, for uniform divisors of $P_5(Y)$,
+The theorem excludes primes 2 and 3 already, so it is not the trivial fact that random divisors containing them are bad. By PNT, for uniform divisors of (P_5(Y)),
 \[
 \mathbb E\log c=\tfrac12\sum_{5\le p\le Y}\log p\sim Y/2,\qquad
-\operatorname{Var}\log c=\tfrac14\sum_{5\le p\le Y}$\log p$^2\ll Y\log Y.
+\operatorname{Var}\log c=\tfrac14\sum_{5\le p\le Y}(\log p)^2\ll Y\log Y.
 \]
-For each fixed $\epsilon>0$ the actual integer shell (e^{$1/2-\epsilon$Y}\le c\le e^{$1/2+\epsilon$Y}\) contains (1-o$1$) of this divisor cube by Chebyshev. The same arbitrary polynomial exceptional proportion holds conditionally on this shell, dividing by its probability (1-o$1$). Thus this is an abundance of genuinely late row obstructions for extremely smooth actual shifts of logarithmic size about (Y/2), with (z=\exp$(\log Y)\log\log\log Y/(A_0\log\log Y)$\). It yields a lower bound on any eventual-all-good threshold for typical shifts in these shells, but not impossibility of eventual goodness at larger row indices. Nothing here claims that arbitrary integers fall in these divisor cubes with positive natural density. Each fixed shift remains a separate problem.
+For each fixed $\epsilon>0$ the actual integer shell (e^{(1/2-\epsilon)Y}\le c\le e^{(1/2+\epsilon)Y}\) contains (1-o(1)) of this divisor cube by Chebyshev. The same arbitrary polynomial exceptional proportion holds conditionally on this shell, dividing by its probability (1-o(1)). Thus this is an abundance of genuinely late row obstructions for extremely smooth actual shifts of logarithmic size about (Y/2), with (z=\exp((\log Y)\log\log\log Y/(A_0\log\log Y))\). It yields a lower bound on any eventual-all-good threshold for typical shifts in these shells, but not impossibility of eventual goodness at larger row indices. Nothing here claims that arbitrary integers fall in these divisor cubes with positive natural density. Each fixed shift remains a separate problem.
 
 
 ## 6. Explicit smooth-character estimate gives a stretched-logarithmic exceptional bound
