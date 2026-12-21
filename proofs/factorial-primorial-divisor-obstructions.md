@@ -265,3 +265,71 @@ For many **distinct row indices** one can take \(0\le\sigma<1/3\). The ideal inc
  \le -e\min(1/6,1/3-\sigma),
 \]
 because \(v\ge2k,\ k\le e/2,\ \rho\ge z^{-\sigma}\). All combinatorial factors are \(\exp(o(e\log z))\). The moment-transfer errors acquire only factors \(z^{O(t)}\), still negligible. Thus \(\gg\rho z/\log z\) distinct late bad rows hold outside a stretched-logarithmically small fraction with a positive coefficient for every fixed \(\sigma<1/3\), including after exact cardinality conditioning. This optional variant concerns clouds with \(\rho\) tending subpolynomially to zero or one, not bounded-prime-factor shifts.
+
+## 10. Sharpened row-count exponent by truncating unusually large factorial fibres
+
+There is a convenient strengthening of the previous distinct-row constants, requiring only the same elementary gap argument. For a unit value modulo \(p\), call its number of occurrences among \(0!,1!,\ldots,(p-1)!\) its fibre size. For all \(d\ge2\), the number of fibres of size at least \(d\) is
+\[
+ \ll p^2/d^3.
+\]
+Indeed each such fibre supplies at least \((d-1)/2\) consecutive occurrence gaps of length at most \(2p/(d-1)\): for a larger fibre, the same argument using its full size gives at least as many short gaps as claimed. Across all these fibres, each given positive length \(h\) can occur at most \(h\) times, since its starting row is a root of the degree-\(h\) polynomial \(\prod_{i=1}^h(T+i)-1\) modulo \(p\), and each starting row and length identify its fibre. Summing over \(h\) gives the bound. The trivial fibre size sum \(p\) also shows that the number of fibres of size at least \(d\) is \(\le p/d\).
+
+In the ideal model of Section 3 with inclusion probability \(\rho\), consequently
+\[
+ \Pr(W_p\ge d)\ll \rho\min(d^{-1},z d^{-3}) \quad(d\ge2).
+\]
+For a large fixed constant \(A_1>0\), put \(B_1=A_1\sqrt z\). Replace each row set \(S_p\) by \(S'_p=S_p\) when \(|S_p|\le B_1\) and \(S'_p=\varnothing\) otherwise (keeping just the first \(B_1\) rows would also work). These are still actual factorial witness sets, and remain functions of just one coordinate for joint-law transfer. In the ideal model the expected discarded incidence count per prime is
+\[
+ \mathbb E W_p1_{W_p>B_1}
+ \ll B_1\Pr(W_p>B_1)+\sum_{d>B_1}\Pr(W_p\ge d)
+ \ll \rho z/B_1^2=\rho/A_1^2.
+\]
+Since the original mean is \(\rho p/(p-1)\ge\rho\), choosing \(A_1\) sufficiently large ensures that the retained mean is at least \(\rho/2\) per prime. Every row's coverage probability only decreases, the retained sets have deterministic maximum size \(B_1=O(\sqrt z)\), and \(\mathbb E|S'_p|^2\ll\rho B_1\).
+
+Apply the entire union-count proof to these retained sets, replacing \(B_0\) by \(B_1\) and adjusting fixed threshold constants using the retained mean \(\ge \rho N/2\). All moment-transfer and pair-intersection estimates continue to hold. For fixed-density clouds the one-coordinate Bernstein normalized moments now decay with exponent \(-j\log z/4+o(j\log z)\). The same spanning-forest bound for the degenerate pair moment gives
+\[
+ (Ce^2\log z\sqrt{B_1/z})^e
+ =\exp[-e\log z/4+o(e\log z)].
+\]
+No heuristic claim about the discarded distribution is required: its expected loss was bounded by the rigorous fibre-gap tail above. Thus the distinct-row failure exponent in Section 6 improves to every fixed
+\[
+ C_*<1/(8\log2)
+ \quad\text{in}\quad
+ \exp(-C_*\,\log Y\log\log Y).
+\]
+For the elementary fixed-modulus variant of Section 1, the exponent improves from \(1/12\) to every \(1/8-\epsilon\). The arbitrary polynomial-saving statement remains true with more room in its constants. Under the conditional full-independence model of Section 8 the self-bounding variable is now \(F'/B_1\), so the GRH distinct-row failure improves to \(\exp(-\Omega(\sqrt z/\log z))\), the same scale as the elementary no-witness bound.
+
+The optional sparse variant in Section 9 now extends to every fixed \(\sigma<1/2\) for distinct rows simply by replacing \(1/3\) by \(1/2\) in its normalized moment arguments. Precisely the worst degenerate graph exponent is at most \(-e\min(1/4,1/2-\sigma)\log z+o(e\log z)\), since \(-(e-k)/2+\sigma(e-v)\le e(-1/2+\sigma)+k(1/2-2\sigma)\) and \(v\ge2k\). The mean retained count remains at least \(\rho N/2\), so the lower bound \(\gg\rho z/\log z\) on distinct actual bad rows remains valid.
+
+For comparison, without truncation one can improve the size-two graph components alone: for independent \(p,q\), the intersection size \(h_{pq}\) has \(\mathbb E h_{pq}\ll1/z\), while the fibre-tail bound gives
+\[
+ \Pr(h_{pq}\ge d)\le\min(C/(zd), C z^2/d^6).
+\]
+Splitting its second moment at \(d=z^{3/5}\) gives \(\mathbb E h_{pq}^2\ll z^{-2/5}\). By Hoeffding orthogonality the degenerate pair kernel has no larger second moment. Hence connected components with exactly two edge occurrences (necessarily the repeated pair) have normalized cost \(z^{-2/5}\), and all larger components' original forest bound costs at most \(z^{-2e_i/9}\) times log powers for component edge count \(e_i\ge3\). This alone would improve Section 6's row constant to \(1/(10\log2)\); the truncation argument above is stronger and simpler.
+
+
+## 11. Incidence-based stronger truncation (using Lewko's 2026 theorem)
+
+One can sharpen the truncation in Section 10 by invoking the prime-field Szemerédi–Trotter theorem of Lewko, [arXiv:2609.27023](https://arxiv.org/abs/2609.27023), Theorem 1, which bounds incidences of \(M\) points and \(L\) lines by \(O((ML)^{2/3}+M+L+ML/p)\). The factorial application follows the argument of Agustín-Aquino and Hernández Santiago, [Hexagon 2612.00593v1](https://hexagonmath.org/pdf/2612.00593v1), Section 2, but works for an arbitrary subset of factorial residues containing many consecutive triples, not just a complete factorial prefix.
+
+Precisely, for \(A\subset\mathbb F_p^\times\) of size \(m\), set \(F_n=n!\bmod p\) for \(0\le n<p\) and
+\[
+ J=\#\{0\le n\le p-3:F_n,F_{n+1},F_{n+2}\in A\}.
+\]
+For \(a\in A\) define \(T_a(x)=a+a^2/x\), and \(D(x)=\#\{a\in A:T_a(x)\in A\}\). Every such triple provides a distinct pair \((x,a)=(F_n,F_{n+1})\) with \(T_a(x)=F_{n+2}\); distinctness follows from \(a/x=n+1\). Thus \(J^2\le m\sum_{x\in A}D(x)^2\). The diagonal terms in the latter sum contribute at most \(m^2\). For \(a\ne b\) put \(r=b/a\); writing \(u=T_a(x),v=T_b(x)\) gives the line
+\[
+ v=r^2u+ar(1-r).
+\]
+For every \((a,b)\), \(u\) determines \(x\); a line has at most two \((a,b)\) preimages since the slope specifies \(r\) up to sign and then the intercept specifies \(a\), with \(r\notin\{0,1\}\). Lewko's theorem applied to \(A^2\) and at most \(m^2\) such distinct lines gives
+\[
+ J^2\ll m^{11/3}+m^3+m^5/p .
+\]
+If \(J\gg p\), then \(m\gg p^{6/11}\), either trivially for \(m>p^{3/4}\) or by absorbing the last two terms into \(m^{11/3}\). All indices in the argument are consecutive triples; arbitrary isolated edges or arbitrary-gap triples are not asserted to satisfy the same incidence inequality.
+
+Let \(A_{\rm high}\) consist of the unit residues of fibre size greater than \(B_2=A_2p^{5/11}\), with \(A_2\) a sufficiently large absolute constant. Since the sum of all fibre sizes is \(p\), one has \(|A_{\rm high}|\le p/B_2=p^{6/11}/A_2\). If more than \(3p/4\) positions had such high fibres, at least \(p-2-3(p/4)>p/5\) consecutive triples for large \(p\) would lie wholly in \(A_{\rm high}\) (each low row excludes at most three starts). This contradicts the just-derived lower bound when \(A_2\) is large. Therefore at least \(p/4\) of all rows have fibre size at most \(B_2\).
+
+Truncate the actual witness sets by discarding fibres larger than \(A_2p^{5/11}\). In the ideal model the expected retained incidence count per target prime is at least \(\rho p/(4(p-1))\ge\rho/4\), and the uniform set bound is now \(O(z^{5/11})\). All row-probability and pair-kernel arguments in Sections 4, 9 and 10 remain valid because this again uses only a coordinate function and retains a constant incidence fraction. Replacing \(B_1=O(z^{1/2})\) by \(O(z^{5/11})\) in those moment bounds supplies normalized graph cost \(\exp(-3e\log z/11+o(e\log z))\), hence improves the row-count constant in Section 6 to every fixed
+\[
+ C_*<3/(22\log2).
+\]
+The same incidence argument on the complete factorial prefix gives unit factorial support \(\gg p^{6/11}\), so the no-witness failure coefficient improves to every \(C_*<3/(11\log2)\). The elementary (complete-period) character-mixing variant gives distinct-row exceptional \(O_\epsilon(Y^{-3/22+\epsilon})\) using this incidence theorem for truncation. Under conditional GRH full independence the truncated self-bounding argument gives \(\exp(-\Omega(z^{6/11}/\log z))\) for both distinct rows and no-witness events. The sparse selection version applies up to \(\sigma<6/11\), with graph exponent \(\min(3/11,6/11-\sigma)\) per edge and adjusted no-witness coefficient. These improvements invoke the cited new incidence theorem; Sections 1–10 do not depend on it.
