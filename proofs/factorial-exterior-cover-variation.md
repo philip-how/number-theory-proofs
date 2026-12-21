@@ -156,3 +156,29 @@ This follows from the same Jensen inversion, since
 Here the last term is (8), with \(\log(qH)/\log N\to(1+a)/4\), while the prime interval term has \(\log H/\log N\to(1-3a)/4\). The total variation of a center in this assertion is across successive sampled rows, not across individual gaps counted repeatedly.
 
 At very high owner heights one can dispense with triples. If only owners \(p\ge P\) are counted and \(H\le r\log P/\log(2N)\), two sampled or unsampled rows at physical gap less than \(H\) cannot use the same owner: the positive transfer product minus one is smaller than \((2N)^H\le P^r\). For ordinary consecutive packets of length \(H\), all the preceding count arguments may then use coefficient 2 instead of 4 and \(\mathcal T_H=0\). For example any such high-owner assignment has \(V\ge (k/2)(\log H+\log\log H)-O_\rho(L)\) when \(H\to\infty\), \(H\le L\), and \(k\ge\rho L\). This is a conditional-on-height improvement, not an upper bound on the possible owner height.
+
+## Complementary arithmetic constraint for repeated owners
+
+For one fixed \(c\), take a physical row window of width \(W\) and upper endpoint \(B\), with all the hits considered strictly below the owner prime \(p\) and \(p\nmid c\). Put \(\mu=r\log p/\log B\). Let \(K_h\) count distinct starts in the window for which the same prime \(p\) owns both the start and the row \(h\) steps later (at depth \(r\)), also in the window. Then \(K_h=0\) if \(h<\mu\). If \(k=K_h\ge1\), write \(d=k-1\) and \(L=h-d\). One has the exact inequality
+\[
+ p^r\le \binom{h}{d} B^L ,
+ \tag{9}
+\]
+and for \(d\ge1\) its right side may be divided by the integer
+\[
+ G(h,d)=\prod_{\ell\ {\rm prime}}
+      \ell^{\sum_{j\ge1}(\lfloor L/\ell^j\rfloor-d)_+}.
+ \tag{10}
+\]
+In particular \(K_h\le 1+(h-\mu)/(1-\log h/\log B)\) when \(h<B\). Thus, for fixed \(\varepsilon>0\), there are \(O_\varepsilon((s+1)^2)\) such gaps with nonnegative excess at most \(s\) over \(\mu\) and with \(h\le B^{1-\varepsilon}\).
+
+To prove this, write \(x_1,\ldots,x_k\) for the starts. The transfer polynomial \(f(T)=\prod_{j=1}^h(T+j)-1\) vanishes at all of them modulo \(p^r\). Its remainder upon division by \(\prod_i(T-x_i)\) has integer coefficients all divisible by \(p^r\), because the residue evaluations form a Vandermonde system of unit determinant. Its leading coefficient is the divided difference \(f[x_1,\ldots,x_k]\). It is positive and bounded above by the right side of (9), by the real mean value theorem for divided differences: \(f^{(d)}/d!\) is a sum over choices of the \(d\) factors that are differentiated, with the remaining \(L\) factors each at most \(B\) on the start interval. For \(d=0\) use the direct positive value \(f(x_1)\) instead. This proves (9); if \(h<\mu\), the upper bound at a single start is already insufficient.
+
+For \(d\ge1\), the constant \(-1\) contributes nothing to the divided difference. Expanding the product rule, each term removes \(d\) distinct linear factors (a first divided difference of a linear factor is one, and higher ones are zero). Between the removed factors there are \(d+1\) contiguous runs, of lengths \(l_i\) summing to \(L\), with each run evaluated at its assigned node. The term is therefore divisible by \(\prod_i l_i!\). For any prime power \(\ell^j\), \(\sum_i\lfloor l_i/\ell^j\rfloor\ge\lfloor L/\ell^j\rfloor-d\). The divisor (10) follows termwise, and is coprime to \(p\) since \(p>h\). Also \(\log G(h,d)\ge L\log^+(L/(d+1))-O(L)\) by retaining just \(j=1\) and using the ordinary prime sum \(\sum_{\ell\le z}(\log\ell)/\ell=\log z+O(1)\) and \(\sum_{\ell\le z}\log\ell=O(z)\).
+
+The elementary capacity \(K_h\le h\) alone gives \(K=O(W^{2/3})\) consecutive gaps for any one owner, by splitting at \(h\asymp W^{1/3}\). Inequality (9) gives a quantitative penalty for trying to pack all these gaps almost at the minimum. In the regime \(W\to\infty\), \(B\ge W\), \(\mu=O(W^{1/3})\),
+\[
+ W\ \ge\ \mu K+\frac{2\sqrt 2}{3}K^{3/2}-o(W).
+ \tag{11}
+\]
+Indeed for \(h=O(W^{1/3})\), the bound \(\binom{h}{d}\le 2^h\) in (9) gives \(K_h\le(h-\mu)_++o(W^{1/3})\). Thus for \(0\le s=O(W^{1/3})\) the number of consecutive gaps of excess at most \(s\) is at most \(s^2/2+o(W^{2/3})\). Integrate the complementary number of gaps over \([0,\sqrt{2K}]\); this bounds their total excess from below by \((2\sqrt2/3)K^{3/2}-o(W)\). Adding their minimum total length \(\mu K\) gives (11). This constraint applies to repeated owners; it cannot bound a prime that occurs on just one row.
