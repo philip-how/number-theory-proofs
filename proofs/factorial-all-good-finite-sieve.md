@@ -104,3 +104,11 @@ def screen(primes, cap=100_000, nmin=1):
 The minimum is already 209 at the prime cutoff 197, even when starting at row 2: running the exact reference code with `cap=209` and `nmin=2` leaves only 209 at that cutoff, and each of the 208 smaller shifts has a witness with both row and prime at most 197. The larger computation shows that 209 still survives the stronger row-1 screen through ten million. The 77-survivor count is for row 1, not row 2.
 
 Separately, all 52 values `n!+209` for `1 ≤ n ≤ 52` are squarefree with **no prime cutoff**, as certified by the [exact factorizations and primality certificates](../checks/factorial-c209-rows-52-certificate.json). Each row factors into distinct primes. A prime less than 10,000 is verified by trial division. For each larger prime, recursively verify the displayed factorization of `p−1` and, for each distinct factor `q`, check the supplied witness `a` satisfies `a^(p−1) = 1 mod p` and `gcd(a^((p−1)/q)−1,p)=1`. The order modulo any prime divisor of `p` must then be divisible by every prime power in `p−1`, forcing that divisor to be at least `p`. The factorizations and witnesses were verified separately using exact integer arithmetic. No claim is made at row 53 or beyond.
+
+Run the [standard-library verifier](../checks/factorial-c209-verify.py) without Python's `-O` flag:
+
+```sh
+python3 checks/factorial-c209-verify.py checks/factorial-c209-rows-52-certificate.json
+```
+
+At the common prime cutoff four million, the exact screen leaves 86 shifts starting at row 1 and 229 starting at row 2.
