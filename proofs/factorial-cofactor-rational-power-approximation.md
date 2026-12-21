@@ -103,3 +103,13 @@ Equality is impossible if \(\lambda^d\) is irrational; when it is rational, use 
  \le \log X+\frac1{D_K}\log\frac{|Z_\lambda-w|}{Z_\lambda}+O_\lambda(1).
 \]
 The absolute projective height is at least \(\log X-\log N\mathfrak g/D_K\), where \(\mathfrak g=(X,Y)\). The radical is at most the left side of the norm bound minus \(\log N\mathfrak g/D_K\), plus \(\log\operatorname{rad}(BRuq)+O_\lambda(1)\): for rational primes, the sum of the normalized log norms of primes over them is at most their log. Take \(F=E=K\) in the three-term theorem so the relative charge is zero and the base-field term is fixed. Its arbitrary exponent slack, \(h=O(F)\), and \(\log\operatorname{rad}(BR)=o(F)\) prove the first inequality after the ideal gcd cancels. The real shift displacement is \(O_\lambda(R^{-1} A^{\beta-1})\). Comparing it with the lower bound and applying the mean value theorem gives the claimed transfers; far outside the comparable range the cofactor estimate is immediate. Only one archimedean embedding contributes the small difference, which explains \(D_K\) in the exponent.
+
+
+## Stronger effective size bound for every repeated prime
+
+The independently verified [Alpöge–Anonymous–Claude rational statement](https://math.mit.edu/~drew/alpoge-anon-claude/) gives the more favorable explicit bound with exponent increment \(1/(j+1)\) and multiplier \(T_3(12j+90)\), where \(T_0(t)=t,\ T_{i+1}(t)=2^{T_i(t)}\); see [the exact formal statement](https://github.com/AndrewVSutherland/alpoge-anon-claude/blob/main/statements/AbcInequalityRationals.lean). Choose \(j=(\log\log n)/(12\log2)+O(1)\), rounded downward so that \(\log T_3(12j+90)\le\sqrt n\); this is obtained by taking two base-two logarithms after the logarithm of the multiplier. Applied to the primitive coprime triple from \(n!+c=N\), this yields
+\[
+\log\frac{N}{\operatorname{rad}(N)}
+ \le (12\log2+o(1))\,\frac{\log(n!)}{\log\log n}.
+\]
+Indeed the gcd is bounded in terms of \(c\) and the extra log radical from \(n!\) and \(c\) is \(O_c(n)\), negligible on the displayed scale. Thus every actual \(p^e\mid N\), \(e\ge2\), obeys the same bound on \((e-1)\log p\), and every powerful divisor \(R\) obeys twice this bound on \(\log R\). This excludes only the upper height range, not intermediate square divisors. For fixed power exponents and denominator cutoff \(\Lambda\), the same rational input replaces the loss \(O(F/\log\log\log F)\) in the rational comparison by \(O(F/\log\log n)\), since the unreduced comparison height remains \(O(F)\).
