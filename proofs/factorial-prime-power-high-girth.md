@@ -1,6 +1,8 @@
-# Factorial residues modulo prime powers via high-girth graphs
+# Uniform and short-interval extensions of factorial prime-step girth
 
 *AI-assisted proof note. The results below are unconditional. They concern the number of distinct actual factorial residues (including modulo prime squares) and finite-prime square-obstruction densities for varying shifts. They do not bound the occurrence of an individual prescribed residue strongly enough to resolve fixed-shift squarefree infinitude in Erdős #1102. No priority claim is made.*
+
+The original [prime-step girth note](factorial-prime-step-girth-and-square-witnesses.md) already proved the fixed-depth exponent and the finite square-obstruction sieve. This note makes the graph bound uniform in depth with leading coefficient one at fixed depth, extends it to short intervals using private prime factors without a logarithmic loss, and records an interpolating finite-interval density tradeoff. The original exponent is not a new claim here.
 
 For a prime \(p\) and integer \(e\ge1\), write
 \[
@@ -76,5 +78,28 @@ The same assertion holds without restricting \(c\) to be squarefree.
 Indeed for every such \(p\), apply the first graph construction to rows \(N\le j<p\) and the prime transition labels \(N<q<p\). There are \(\gg N/\log N\) such labels by the prime number theorem, uniformly in \(p\), and thus at least \(b_p\gg(N/\log N)^{2/3}\) distinct unit classes \(j!\bmod p^2\). For each of these choose one representative row. The class \(c=-j!\bmod p^2\) has \(p\) lifts modulo \(p^3\); exactly \(p-1\) give valuation exactly two at that row. The chosen classes for distinct original residues are disjoint, and all are units. The local density at \(p\), among all integers, is at least \(b_p(p-1)/p^3\). Conditioned on squarefreeness it is at least \(b_p(p-1)/(p^3-p)\), since precisely \(p\) residue classes modulo \(p^3\) are excluded by squarefreeness.
 
 For this finite prime collection the local choices are independent by CRT; for the conditional version, each allowed residue class modulo the product of \(p^3\)'s has the same squarefree density, by the ordinary squarefree sieve at the remaining primes. Write \(\lambda_p\) for the displayed local lower bound. The probability of at least one qualifying row is at least \(1-\prod_p(1-\lambda_p)\ge1-\exp(-\sum_p\lambda_p)\). Summing over the \(\gg N/\log N\) primes in this range proves (4) (and \(\sum_p\lambda_p=O(1/\log N)\)). Taking a fixed number \(R\) of separated ranges at scales \(4^iN\), \(0\le i<R\), gives relative density \(\gg_R N^{-R/3}(\log N)^{-5R/3}\) of squarefree shifts with at least \(R\) distinct rows and distinct exact-square primes in the corresponding ranges. These are finite-range densities: the shifts may vary with \(N\), and no integer shift is shown to have infinitely many bad or good rows.
+
+### Finite shift interval, using the entire guaranteed number of classes
+
+The density lower bound also holds quantitatively without taking a limit in the shift interval first. For large \(N\), let
+\[
+ A_N\asymp (N/\log N)^{5/3},\qquad
+             1\le L\le A_N,
+\]
+where the small implicit constant in \(A_N\) is chosen so that there are at least \(A_N\) distinct unit classes distributed over the primes \(2N<p<3N\), by Section 1. Select exactly \(L\) of those classes, with one physical row per selected class, and let \(L_p\) be the number at \(p\). There are constants independent of \(N,L,X\) such that whenever
+\[
+ X\ge C\,N^2\bigl(L+\pi(Z)+1\bigr),\qquad
+ Z\log(2Z)\ge C'\frac{N^2}{L},
+ \tag{5}
+\]
+with \(Z\ge2\), at least \(\gg X L/N^2\) squarefree positive shifts \(c\le X\) have valuation exactly two at a selected prime and its row. In particular, taking \(L\asymp(N/\log N)^{5/3}\), \(Z\asymp N^{1/3}(\log N)^{2/3}\) with a sufficiently large constant, gives
+\[
+ \#\{1\le c\le X:c\text{ squarefree, with an exact-square witness in these rows}\}
+ \gg \frac X{N^{1/3}(\log N)^{5/3}},
+ \quad X\gg\frac{N^{11/3}}{(\log N)^{5/3}} . \tag{6}
+\]
+This is the same density scale as (4), now uniformly in a polynomial search interval using only elementary counting.
+
+To prove (5), count class incidences before exact-lift and squarefree tests. Their number is \(M+O(L)\), \(M=X\sum_p L_p/p^2\asymp XL/N^2\). The undesired single lifts modulo \(p^3\) cost \(O(M/N+L)\). For distinct primes the pair intersection correction is at most \(O(ML/N^2+L^2)\) by CRT; at one prime the classes are disjoint. To ensure the shift itself is squarefree, remove the incidences with \(q^2\mid c\) at prime \(q\le Z\). At \(q=p\) the class is a unit; for other \(q\), CRT gives total cost at most \(M\sum_q q^{-2}+O(L\pi(Z))\). The sum is less than \(3/4\) even when expanded to all integers \(q\ge2\). After forming the union, the remaining nonsquarefree shifts with some \(q>Z\) cost \(O(X/(Z\log(2Z)))\). The second condition of (5), with a large constant \(C'\), makes this less than \(M/16\), and the first condition, with large \(C\), makes all rounding costs less than \(M/16\). Also \(L/N^2=o(1)\) throughout the specified range. A positive constant fraction of \(M\) remains, as claimed. Formula (5) interpolates the lower-size/lower-density tradeoff in the earlier note and (6). No fixed \(c\) conclusion is inferred.
 
 The prime-power value-set result is logically separate from upper or lower bounds on the repetitions of factorial residues modulo \(p\) (see the [density-one result](factorial-residues-density-one.md)). It improves the lower count of available square-obstruction classes in a finite modulus but does not give a cross-prime estimate for one fixed target.
