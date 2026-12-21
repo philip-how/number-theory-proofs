@@ -53,3 +53,31 @@ Dartyge–Martin–Tenenbaum, Polynomial values free of large prime factors (200
 Top degree density-one: Martin, Lower bounds for the number of smooth values of a polynomial, Proposition 6, [arXiv:math/9807102, p. 5](https://arxiv.org/pdf/math/9807102), gives C(f;x,L, ξ L^{-δ}) ≤L(2δ/(1−δ)+O(log^{-1/3}L)), for irreducible integer-valued f not identically zero modulo any prime, ξ=max_{n≤x}|f(n)|, 0<δ<1/2, C counts NON-smooth values on x−L<n≤x. Divide Q by its fixed gcd of values (constant; integer-valued and no fixed prime divisor), which doesn't affect large primes. For p≥n^{d−o(1)}, r≈n, root candidates in r∼N satisfy largest prime >ξ (3N)^{-δ} for any fixed δ>0 and N sufficiently large, taking x=L=3N. Thus O(δ N)+o(N) candidates per dyadic interval; sum n≥X^γ to X, then δ↓0 yields o(X) total. Unique high prime per r and base-one. Aggregate pair bound once as above gives o(X) contacts. For p∼N^d and r∼N, stronger root count O(N/logN): Q(r)=k p with bounded nonzero integer k. Restrict r to residue classes mod |k| where Q(r)/k integer, then upper-bound sieve for prime values of resulting fixed polynomial gives O(N/logN) (fixed divisor/reducible cases only easier). This supplies K≪N/logN and the wider optimized H from pair bound.
 
 All statements conditioned on root neighbourhood of FIXED Q; no claim covering arbitrary unpaired prime-square owner. In particular cannot conclude any n!+c squarefree from these restricted exclusions.
+
+
+## Explicit high-band capacity, including finite polynomial families
+
+Fix a finite family of nonconstant integer polynomials \(Q_i\), a fixed positive \(c\), and \(0<\varepsilon<1/3\). Count rows \(N\le n\le2N\) with an actual conditioned square owner \(p\ge n^A\) within \(H=N^{1/3-\varepsilon}\) of a canonical root of some \(Q_i\). Factor all the \(Q_i\) over \(\mathbb Q\), discard repetitions, and let \(\mathcal F\) be their distinct primitive irreducible factors \(F\) with degrees \(d_F\ge A\). Assume \(A>1\) and \(2A>\max_{F\in\mathcal F}d_F\); if the family is empty, there are no contacts for large \(N\). Then the number of rows is at most
+\[
+ \left(\frac{1}{A}\sum_{F\in\mathcal F}(d_F-1)+o(1)\right)N.
+ \tag{*}
+\]
+Thus for a single polynomial of degree \(d\), when \(d-1<A\le d\), the lower clear proportion is \(1-(d-1)/A-o(1)\) on every sufficiently large dyad. For example any fixed irreducible quadratic has at least \(1/3-o(1)\) of rows clear of conditioned owners at all heights \(p\ge n^{3/2}\).
+
+Here is the weighted count of possible roots. Put \(I=[N-H,2N+H]\cap\mathbb Z\). Any factor of degree \(<A\) cannot contribute for large \(N\), because \(0<|F(r)|\ll_F N^{\deg F}<N^A\le p\) for such \(r\). Finitely many coefficient primes do not affect this count. For an active irreducible factor \(F\) of degree \(d\), let \(\rho_F(p)\) count its distinct roots modulo \(p\). The prime ideal theorem gives
+\[
+ \sum_{p\le y}\rho_F(p)\log p\sim y,\qquad
+ \sum_{p\le y}\frac{\rho_F(p)\log p}{p}\sim\log y .
+\]
+Indeed, except at finitely many primes, Dedekind factorization in the number field of a root identifies \(\rho_F(p)\) with the number of degree-one prime ideals over \(p\) (use an integral transform for a nonmonic polynomial). Higher residue degrees only contribute \(O_F(\sqrt y\log y)\), and partial summation yields the second formula. This is the same fixed-polynomial prime ideal theorem input used by [Dartyge–Martin–Tenenbaum, p. 115](https://personal.math.ubc.ca/~gerg/papers/downloads/PVFLPF.pdf).
+
+The total log-factorization mass \(\sum_{r\in I}\log|F(r)|\) is \((d+o(1))N\log N\). Counting each root progression in \(I\), we have at least
+\[
+ \sum_{p\le N}\sum_{\substack{r\in I\\p\mid F(r)}}\log p
+ =|I|\sum_{p\le N}\frac{\rho_F(p)\log p}{p}
+          +O\!\left(\sum_{p\le N}\rho_F(p)\log p\right)
+ =(1+o(1))N\log N
+\]
+in distinct small-prime incidences. Subtract this from the total log mass. Each distinct high-prime/root occurrence \(r\in I,\ p\ge N^A,\ p\mid F(r)\) has weight at least \(A\log N\), so there are at most \(((d-1)/A+o(1))N\) such occurrences. Multiplicities can only increase the available total mass; they are not required in the incidence count.
+
+The resonant-pair argument above eliminates all finitely many resonant offset pairs at these heights because \(p^2>|F(r)|>0\), by \(2A>d\). The nonresonant resultants, summed over offsets only once across the entire prime range, yield \(O_F(H^3\log(H+2)/\log N)=o(N)\) pairs of actual target rows sharing a root occurrence. Each occurrence therefore contributes at most one target row plus the number of its pairs. This proves (*) by summing over the distinct factors, allowing any overlap to increase the upper count. These explicit proportions do not require a smooth-values estimate for the high band, although the previous smooth-values argument proves the stronger density-one result at top-degree height and the all-height result for irreducible quadratics.
