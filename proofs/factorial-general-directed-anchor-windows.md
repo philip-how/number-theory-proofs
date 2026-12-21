@@ -64,3 +64,86 @@ Again half the resulting windows reject each sign.
 * Let \(4\mid D\); impose \(p\equiv D-1\bmod 2D\). Every odd prime \(q\mid D\) has character \(+1\) by reciprocity. For every odd numerator \(1\le a<D\), whether reduced or not, \(m_a=(2k+1)a-1\) is even, the step numerator is odd, and \(\chi(D)=+1\). The same prescriptions on other odd primes give \(D/2\) full forward windows, half rejecting each sign. Equivalently these are all reduced fractions with denominator \(d\mid D\) and \(v_2(d)=v_2(D)\).
 
 In each of these families the entire log modulus costs at most \((D+o(1))H\) for fixed \(D\), and the same population argument works with \(H=\lfloor\kappa\log X/D\rfloor\) for growing \(D\le(\log X)^{1-\delta}\), since the prescriptions on primes at most \(DH\) have precisely the same leading cost. The reflection pair remains within the family. These give complete windows at the anchors for both signs across a shared grid; the fact that one designated prime is excluded at many rows is not a global prohibition on square divisors across the other primes.
+
+## 3. Nonreflection sign pairs at fifteenths, eighteenths and thirtieths
+
+The reflection construction gives opposite signs at mirrored even anchors. There are also new exact sign relations between nonreflected anchors in specified prime progressions; these hold pointwise for arbitrary unit targets without the additional window prescription. Write \(S(x)=\sum_{1\le n<px}\chi(n)\). We use the exact cumulative identity
+\[
+ \sum_{j=0}^{b-1}\left(S((x+j)/b)-S(j/b)\right)=\chi(b)S(x)
+\]
+for \(p\nmid b\), which follows by the inverse images of the interval below \(px\) under multiplication by \(b\bmod p\). For \(p\equiv3\bmod4\), reflection is \(S(1-x)=S(x)\).
+
+### Eighteenths
+
+Let \(p\equiv11\bmod12\), so \(\chi(3)=1\), \(\chi(-1)=-1\), and put \(\epsilon=\chi(2)\). Define \(F_a=S(a/18)\), \(E=F_9\). The dilation relations for \(b=2,3\) give
+\[
+ F_a+F_{9-a}=E+\epsilon F_{2a},\qquad
+ F_a+F_{a+6}+F_{6-a}=F_{3a}+2F_6\quad(1\le a<6)
+\]
+(the first is used for \(1\le a<9\)). Taking \(a=3\) in the second yields \(F_3=F_6\); at \(a=1,2\) it gives \(F_1+F_7+F_5=F_2+F_8+F_4=3F_6\). Summing the first for \(a=1,2,4\) gives \(E=(2-\epsilon)F_6\). Substitution then yields
+\[
+ \begin{aligned}
+ F_1-F_4&=(1+\epsilon)(F_2-F_6),\\
+ F_7-F_8&=(1+\epsilon)(F_4-F_6),\\
+ F_5-F_2&=(1+\epsilon)(F_8-F_6).
+ \end{aligned}
+\]
+For the anchor \(m_a=\lfloor ap/18\rfloor\), its sign is \((-1)^{(m_a-F_a)/2}\) and \(F_a\equiv m_a\bmod2\). Thus the preceding relations determine the sign ratios modulo 4. In pair order \((1,4),(7,8),(5,2)\), the ratios are
+\[
+ \begin{array}{c|c|ccc}
+ p\bmod72&\epsilon&1,4&7,8&5,2\\\hline
+ 11&-1&-1&+1&-1\\
+ 23&+1&-1&-1&-1\\
+ 35&-1&-1&-1&-1\\
+ 47&+1&+1&+1&-1\\
+ 59&-1&-1&+1&-1\\
+ 71&+1&+1&+1&+1
+ \end{array}
+\]
+since increasing \(p\) by 72 changes each floor by a multiple of 4. In classes 23 and 35, all three pairs reject opposite targets.
+
+At \(p\equiv23\bmod72\), \(\chi(2)=\chi(3)=+1\). Prescribe \(\chi(q)=+1\) for the odd primes \(q\ne3\) dividing the positive forward numerators over those six anchors. This makes all their forward step characters one. The three pairs therefore each retain their opposite signs over full forward windows, excluding the two shifts of opposite signs. Here the reduced denominator-18 anchors have numerator residue classes \(13,11,1\bmod18\); the denominator-9 anchors have classes \(4,8,7\bmod9\). For \(q\equiv1,5,7,11,13,17\bmod18\), the least multipliers into these two sets and the larger per-\(H\) prime thresholds are
+\[
+ \begin{array}{c|rrrrrr}
+ q\bmod18&1&5&7&11&13&17\\\hline
+ k_{18}&1&11&7&1&1&5\\
+ k_9&4&5&1&2&1&1\\
+ \max(18/k_{18},9/k_9)&18&9/5&9&18&18&9
+ \end{array}.
+\]
+Thus the log modulus cost is \((123/10+o(1))H\) by the prime number theorem in these progressions. CRT and Linnik with an auxiliary physical-row condition give infinitely many such primes with \(H\ge\kappa\log p\) for any \(\kappa<10/(123L)\). No sign prescription for \(c\) itself is necessary because either target is rejected in every opposite pair.
+
+### Fifteenths and thirtieths
+
+Let \(p\equiv11,59\bmod60\), so \(\chi(3)=\chi(5)=+1\), \(\chi(-1)=-1\). Write \(F_a=S(a/15)\). Dilation by 3 at \(x=1/5,2/5\) and by 5 at \(x=1/3\), with reflection, give
+\[
+ F_1+F_4=F_3+2F_5-F_6,\quad
+ F_2+F_7=F_6+2F_5-F_3,\quad
+ F_1+F_4+F_2+F_7=2F_3+2F_6.
+\]
+Consequently \(2F_5=F_3+F_6,\ F_1+F_4=2F_3,\ F_2+F_7=2F_6\). Using \(F_a\equiv\lfloor ap/15\rfloor\bmod2\) in the sign formula, both pairs \((1,4),(2,7)\) have opposite factorial signs at \(p\equiv11\bmod60\), and equal ones at \(p\equiv59\bmod60\).
+
+Now choose \(p\equiv71\bmod120\), so additionally \(\chi(2)=+1\), and use \(F_a=S(a/30)\), \(E=F_{15}\). The just-established fifteenth identities become \(F_2+F_8=2F_6,\ F_4+F_{14}=2F_{12}\). Doubling gives
+\[
+ F_1=E+F_2-F_{14},\quad F_7=E+F_{14}-F_8,\quad
+ F_{11}=E+F_8-F_4,\quad F_{13}=E+F_4-F_2.
+\]
+Their differences are
+\[
+ F_1-F_7=2(F_6-F_{14}),\quad
+ F_1-F_{11}=2(F_2+F_4-F_6-F_{12}),\quad
+ F_1-F_{13}=2(F_2-F_{12}).
+\]
+Inserting the floor parities at \(p\equiv71\bmod120\) yields sign ratios \(+1,-1,+1\) in this order. Thus anchors \(1,7,13\) thirtieths have the same sign, \(11/30\) has its opposite. Together the fifteenth pairs and thirtieth group forbid a given unit target in at least three of the eight anchors. All these exact sign identities were checked on the indicated primes up to \(100000\); no mismatch was found.
+
+At class \(71\bmod120\), forward numerators at the four fifteenth anchors have residue classes \(4,8,1,13\bmod15\); at the four thirtieth anchors the classes are \(7,13,19,29\bmod30\). Prescribe \(+1\) on all their prime factors other than \(2,3,5\), whose characters are already \(+1\). For just the fifteenth group the least multipliers at \(q\equiv1,2,4,7,8,11,13,14\bmod15\) are \(1,2,1,4,1,8,1,2\). The log modulus cost is \((645/64+o(1))H\). For the simultaneous eight windows, the two multiplier sets at \(q\equiv1,7,11,13,17,19,23,29\bmod30\) and the larger thresholds per \(H\) are
+\[
+ \begin{array}{c|rrrrrrrr}
+ k_{30}&7&1&17&1&7&1&11&1\\
+ k_{15}&1&4&8&1&2&1&1&2\\
+ \max(30/k_{30},15/k_{15})&15&30&15/8&30&15/2&30&15&30
+ \end{array}.
+\]
+The combined cost is \((1275/64+o(1))H\). The same CRT/Linnik argument therefore gives full forward windows with \(\kappa<64/(645L)\) for the fifteenths or \(\kappa<64/(1275L)\) for all eight. At least three of the eight full windows reject any specified nonzero unit target, while the others need not. These exact nonreflection identities do not require the even-parity reflected pairs from Sections 1–2 and apply to different prime classes.
+
+All these results concern the selected prime. They place no restriction on its complement of possible square owners.
