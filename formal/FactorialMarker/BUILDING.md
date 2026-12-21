@@ -2,11 +2,11 @@
 
 This file formalizes the **arithmetic** inequality (19) in [the factorial maximal-root note](../../proofs/factorial-maximal-root-asymptotic.md). It does not formalize the prime number theorem, the analytic carry asymptotics, an actual square-divisor exclusion beyond the marker, or the open fixed-shift squarefreeness problem.
 
-The final theorem is `FactorialMarker.rational_marker_bound`. For a reduced rational packet (N/W^t=U/D), a nonzero integer absolute offset (a=|vp-uW|) with (4ale uW), and the positive leading size-marker hypothesis, it proves the integer inequality
-[
- 9\prod_{q\mid N,;q\,\mathrm{prime}}q\le16cYp^2.
-]
-No primality of (p) is needed for this arithmetic statement. The abstract theorem uses positive natural (c) for the absolute shift.
+The final theorem is `FactorialMarker.rational_marker_bound`. For a reduced rational packet `N/W^t = U/D`, a nonzero integer absolute offset `a = |vp − uW|` with `4a ≤ uW`, and the positive leading size-marker hypothesis, it proves the integer inequality
+
+`9 rad(N) ≤ 16 c Y p²`.
+
+Here `rad(N)` is the product of the distinct prime divisors of `N`. No primality of `p` is needed for this arithmetic statement. The abstract theorem uses positive natural `c` for the absolute shift.
 
 ## Reproduce
 
