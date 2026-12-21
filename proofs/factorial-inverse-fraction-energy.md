@@ -98,3 +98,42 @@ For the same physical row, write \(n!+c=pq L\) using the first-power contacts; t
 
 
 Tame-conditioned check, same c=1 and physical bands, at \(X=256,512,1024,2048,4096,8192,16384\): the exact first-power contact counts \(N_1\) were \(55,68,147,272,530,945,1866\), largest one-prime counts \(3,4,4,5,6,6,5\), and square-owner counts all zero. The unordered phase pairs within \(1/(2X)\) circular distance were \(9,4,10,16,42,49,107\), versus uniform reference \(5.80,4.45,10.48,18.00,34.22,54.45,106.20\). Outward/inward double rounding brackets agreed in every case; all modular residue extraction was exact. The first-power incidence count is itself close to the naive \(X\sum_{2X<p\le4X}1/p\) scale, much smaller than its proven worst-case gap bound.
+
+
+### Arbitrarily spaced near-collision components at higher prime heights
+
+The constant-run obstruction above has an exact extension permitting gaps that grow with the logarithmic prime height. Fix distinct \(p,q\in[Y,CY]\), now both larger than \(2N\), and an offset \(h\ge0\); only use rows \(N\le n,n+h<2N\). All factorials involved are units modulo \(p^2q^2\). Let \(k_n\) denote the signed numerator in the cross-prime collision equation, so that
+\[
+ k_n\equiv\frac{cp^2}{(n+h)!}-\frac{cq^2}{n!}\pmod{p^2q^2}.
+\]
+It is nonzero modulo \(p\). Call a row near if \(|k_n|\le K=C_0Y^2\) for a fixed constant \(C_0\); this contains the fixed-scale numerical near-collisions. Fix \(0<\epsilon<1\) and set
+\[
+ L=\left\lfloor (1-\epsilon)\frac{\log Y}{\log(2N)}\right\rfloor .
+\]
+For \(h>0\), every ordered component of near rows linked by successive gaps of at most \(L/2\) has total span at most
+\[
+                 \frac L2+\frac{\log(C_1NK)}{\log N},       \tag{*}
+\]
+where \(C_1\) is an absolute constant. For \(h=0\) one may link by gaps at most \(L\), and the total span is at most \(\log K/\log N\). These statements become growing-gap restrictions at higher prime heights and do not assert a useful global near-collision energy bound.
+
+For the proof in the first case, take any three near rows \(i<j<t\) with \(t-i\le L\). Form the integral determinant with rows indexed by \(r=i,j,t\) and columns
+\[
+             \left(\frac{t!}{r!},\
+                   \frac{(t+h)!}{(r+h)!},\
+                   k_r\right).
+\]
+The displayed modular expression makes the third column a fixed linear combination of the first two modulo \(p^2q^2\). The determinant has absolute value at most \(6K(2N)^{2L}<Y^4\le p^2q^2\) for sufficiently large \(Y\); hence it is zero over the integers. For \(h>0\), the ratios of the first two columns are distinct at distinct rows: equivalently \(r!/(r+h)!\) is strictly decreasing. Thus the first two columns are independent.
+
+In a component as described, every successive triple spans at most \(L\), and overlapping triples enforce the same exact two-dimensional real relation. If \(i,j\) are its first two rows, it has the form
+\[
+         k_r=\gamma\frac{i!}{r!}+\lambda\frac{(i+h)!}{(r+h)!}
+\]
+at every row of that component. To bound the coefficients set \(a=i!/j!\) and \(b=(i+h)!/(j+h)!\). Then \(a>b>0\), \(b/a\le1-1/(2N)\), using \(h\ge1\) and \(j+h<2N\). From \(\gamma+\lambda=k_i\), \(a\gamma+b\lambda=k_j\), and \(|k_i|,|k_j|\le K\) it follows that \(|\gamma|+|\lambda|\le C_1NK/a\) (enlarge the absolute constant if needed). For \(r\ge j\), the second factorial ratio is at most the first, yielding
+\[
+                |k_r|\le C_1NK\,j!/r!\le C_1NK\,N^{-(r-j)}.
+\]
+It cannot be less than one since \(k_r\) is a nonzero integer. Together with \(j-i\le L/2\) this proves (*), also trivially for components of one or two rows.
+
+When \(h=0\), the congruence instead implies \(k_j(j!/i!)\equiv k_i\bmod p^2q^2\) between any two rows. For a gap \(j-i\le L\), the absolute difference is at most \(K((2N)^L+1)<Y^4\), so equality is exact. Chaining these equalities along the component gives \(k_r=k_i\,i!/r!\), proving the shorter span bound by nonvanishing. The assumptions \(p,q>2N\) are used in clearing all factorial denominators.
+
+Isolated near fractions and components separated by large gaps are not controlled by this argument. In particular it cannot yet exclude isolated square contacts in the polynomial-height prime ranges.
