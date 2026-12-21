@@ -44,3 +44,27 @@ Set R_a=Z+p^a Z√Δ, suborder of R_0=Z[√Δ]. Positive norm-one integer units 
  [R_0^{×,+,N=1}:R_a^{×,+,N=1}]=p^{max(0,a−floor(e/2))}.
 At a=1, square owner e≥2 iff the fundamental integer Pell unit already belongs to index-p suborder (regulator index1), whereas ordinary-only e=1 yields index p. This is a new equivalent form of square-depth condition, not a contradiction. For real order conductors involving U, epsilon's coefficient 2UR ensures belonging to Z+U√Δ Z, so fundamental integer regulator remains unchanged under that conductor, and under p if p|R; no argument currently forces stabilization to fail.
 
+
+
+## An exact order class-number diagnostic
+
+The full-maximal-order result and the local regulator formula give an equivalent condition for square ownership in terms of ordinary Picard class numbers. Let \(K=\mathbb Q(\sqrt\Delta)\), \(f=2U\), and \(\mathcal O_f=\mathbb Z+f\mathcal O_K\). The full unit generator \(\epsilon\) belongs to \(\mathcal O_f\) since its \(\sqrt\Delta\)-coefficient is \(2UR\), so its unit index in \(\mathcal O_K\) is one. For \(p^e\Vert S\), \(p>n\) and \(p\nmid f\); for \(a\ge1\),
+\[
+ [\mathcal O_f^\times:\mathcal O_{fp^a}^\times]
+   =p^{\max(0,a-\lfloor e/2\rfloor)} .
+\]
+Indeed, all positive norm-one units of the full order belong to \(\mathcal O_f\), and the sole additional membership condition in \(\mathcal O_{fp^a}\) is divisibility of the integer \(\sqrt\Delta\)-coefficient by \(p^a\). The index is then the one computed above; the possible sign of a unit does not change it.
+
+The classical quadratic order class-number formula (for example, the [real-order formula in *Cyclic subgroups of ideal class groups in real quadratic orders*](https://www.cambridge.org/core/services/aop-cambridge-core/content/view/DF4BDA3D58001B10F811ED8E4ECCA069/S0017089599970799a.pdf/div-class-title-cyclic-subgroups-of-ideal-class-groups-in-real-quadratic-orders-div.pdf)) consequently gives
+\[
+ \frac{h(\mathcal O_{fp^a})}{h(\mathcal O_f)}
+ =p^{\min(a,\lfloor e/2\rfloor)}\left(1-\frac{\chi_K(p)}p\right),
+\]
+where \(\chi_K\) is the fundamental quadratic character. If \(e\) is odd then \(p\mid\Delta\) and \(\chi_K(p)=0\). If \(e=1\) the ratio is one for every \(a\); if \(e\ge2\) it already exceeds one at \(a=1\) and stabilizes at \(a=\lfloor e/2\rfloor\).
+
+Taking all primes dividing \(S=DR^2\) at once, the unit indices multiply (the conductor-power membership conditions are simultaneous independent divisibilities on the exponent of the same generator). This yields
+\[
+ \frac{h(\mathcal O_{fS})}{h(\mathcal O_f)}
+   =R\prod_{p\mid S}\left(1-\frac{\chi_K(p)}{p}\right).
+\]
+Thus, in the nonsquare case under the fundamental-unit theorem, the class-number ratio is exactly one if and only if \(S\) is squarefree: odd-exponent primes have Euler factor one, and every repeated prime makes a local ratio greater than one. This is an exact alternative formulation of squarefree status, not a proof that the class numbers stabilize.
