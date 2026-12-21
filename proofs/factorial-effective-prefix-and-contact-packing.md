@@ -1,6 +1,6 @@
 # Explicit shrinking shifts for full factorial prefixes, and growing-window square-contact packing
 
-*AI-assisted proof note. The inputs are the explicit polynomial radical inequality in the Alpöge–Anonymous–Claude Lean development and, for the optional prime-shift count only, the Cureton–Thorner zero-free strip. The applications in this note were checked in separate AI review passes, not independently human-reviewed or themselves formalized in Lean. They concern moving shifts and shared prime powers, not the unresolved fixed-shift squarefree-infinitude question.*
+*AI-assisted proof note. The inputs are the explicit polynomial radical inequality in the Alpöge–Anonymous–Claude Lean development and, for the optional prime-shift count only, the Cureton–Thorner zero-free strip. The applications were checked in separate AI review passes, not independently human-reviewed. The key finite polynomial packing/counting, two-factor charge, and actual factorial transfer identities are now [Lean-checked](../formal/FactorialRadicalDeficit/BUILDING.md#effective-polynomial-radical-packing-and-shared-factorial-contact); the asymptotic parameter choices, sieve and clustering arguments remain conventional proofs. They concern moving shifts and shared prime powers, not the unresolved fixed-shift squarefree-infinitude question.*
 
 Throughout, \(\log\) is natural logarithm; \(\ell_j\) denotes the \(j\)-fold iterated logarithm to base two, and \(T_j\) the inverse tower, \(T_0(x)=x,\ T_{j+1}(x)=2^{T_j(x)}\).
 
@@ -92,7 +92,7 @@ Here \(A\log X\ge\log M\), \(r=O(\sqrt L)\), and \(2r\log W\le r\log D/2\). In c
  \tfrac32\log(4M)+(E+1)r\log(D+1)
  \le \tfrac32\log M+(\tfrac14+o(1))\log X.
 \]
-This contradiction proves the packing claim.
+This contradiction proves the packing claim. The finite reduction from the explicit polynomial radical hypothesis, and the exact interval count obtained by putting the marked integers in diameter-`D` blocks, are kernel-checked in `marked_block_card_lt`, `marked_interval_card_le`, and `prefix_budget_interval_count` of the [Lean companion](../formal/FactorialRadicalDeficit/FactorialContactPacking.lean).
 
 Partition a length-\(X\) interval in \([1,4M]\) into diameter-\(D\) blocks. The number of integers with such a square witness is \(O(r X/D)\), uniformly. The same bound applies to the candidates \(c\in[X,2X)\) for one offset \(t\in\mathcal T_N\) and \(p^2\mid c+t\ne0\), because splitting at zero reduces absolute values to at most two such intervals of length at most \(X\). The \(O(N)\) zero values can simply be discarded.
 
@@ -185,6 +185,6 @@ To prove it, suppose two marked bases \(n_1<n_2\) have difference \(d\le D_1\) b
  \Delta(F(n_1))\le\tfrac32\log n_1+(E_{2H}(1)+1)C_1 H\log(D_1+H+2)
  \le(3/2+1/16+o(1))\log Z.
 \]
-The strict bound on \(\kappa\) ensures \(4+600(2H+7)^2\le(1-\epsilon)\ell_4 Z\) for some \(\epsilon>0\), so \(E_{2H}(1)=(\log Z)^{o(1)}\) and \(D_1\gg H\). This proves the contradiction. Each interval of diameter \(D_1\) has its marked bases within distance \(2C_2(H+1)\), giving (10). To see the cluster statement, split the ordered marked bases when a consecutive gap exceeds \(2C_2(H+1)\); every such gap exceeds \(D_1\). Within any cluster a first diameter exceeding \(2C_2(H+1)\) would be at most \(4C_2(H+1)<D_1\), already impossible.
+The [Lean companion](../formal/FactorialRadicalDeficit/FactorialContactPacking.lean) verifies the underlying two-factor logarithmic charge and the actual shared-divisor transfer identity; the root-disk separation is the ordinary polynomial argument above. The strict bound on \(\kappa\) ensures \(4+600(2H+7)^2\le(1-\epsilon)\ell_4 Z\) for some \(\epsilon>0\), so \(E_{2H}(1)=(\log Z)^{o(1)}\) and \(D_1\gg H\). This proves the contradiction. Each interval of diameter \(D_1\) has its marked bases within distance \(2C_2(H+1)\), giving (10). To see the cluster statement, split the ordered marked bases when a consecutive gap exceeds \(2C_2(H+1)\); every such gap exceeds \(D_1\). Within any cluster a first diameter exceeding \(2C_2(H+1)\) would be at most \(4C_2(H+1)<D_1\), already impossible.
 
 This excludes shared excessive powers in growing windows on almost every base. For fixed squarefree shifts the restriction \(p>n\) loses no square witnesses at sufficiently large bases. The argument does **not** constrain an isolated prime-square divisor of \(n!+c\).
