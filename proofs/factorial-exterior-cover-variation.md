@@ -1,0 +1,97 @@
+# Necessary geometric complexity of an exterior square cover
+
+AI-assisted proof note for the fixed-factorial-shift question in Erdős #1102, 22 December 2026. None of the inequalities below proves that a cover exists or rules out an arbitrary cover. They constrain actual singleton-owner assignments without imposing an upper bound on the owner primes.
+
+Fix a nonzero signed squarefree integer \(c\). For large rows \(n\), any prime with \(p^2\mid n!+c\) satisfies \(p>n\): primes dividing \(c\) are eventually below \(n/2\), and every other prime at most \(n\) divides \(n!\) but not \(c\). We call a chosen such \(p\) an owner. The arguments in fact count exterior contacts at any depth \(r\ge1\); the squarefree hypothesis is only needed to infer that all late square owners are exterior.
+
+## Total variation, on any long subinterval
+
+Let \(I\) be any interval of \(L\) consecutive integers in \([N,2N]\), with \(L\to\infty\), and let \(n_1<\cdots<n_k\) be distinct rows of \(I\), where \(k\ge\rho L\) for fixed \(0<\rho\le1\). For **any** choice of owners \(p_i\) on these rows,
+\[
+ \boxed{\displaystyle
+ V=\sum_{i<k}|p_{i+1}-p_i|
+ \ \ge\ \frac{k}{16}\log L+\frac{3k}{16}\log\log L-O_\rho(L).}
+ \tag{1}
+\]
+In particular, if all late rows are bad, every proposed covering assignment has this variation on every sufficiently long subinterval of a dyad. If in addition a complete assignment has \(p_n\le Bn\) for fixed \(B\), its upward and downward variations separately are at least
+\[
+ \frac{N}{32}\log N+\frac{3N}{32}\log\log N-O_B(N)
+\]
+on \([N,2N]\): the net change is only \(O_B(N)\).
+
+## Span and number of bands in typical sliding windows
+
+Take \(H=\lfloor(N/\log N)^{1/4}\rfloor\). Outside \(O(N/\sqrt{\log\log N})\) starts \(x\) with \([x,x+H-1]\subseteq[N,2N]\), the following holds simultaneously for every choice of \(k\ge\rho H\) selected rows and their owners. Their span in the prime coordinate satisfies
+\[
+ \max p_i-\min p_i
+ \ \ge\ \frac{k}{4}\big(\log H+\log\log H\big)
+       -O_\rho\!\big(H\sqrt{\log\log N}\big).
+ \tag{2}
+\]
+Thus for a complete cover it is at least \(\frac{H}{16}(\log N+3\log\log N)-o(H\log\log N)\) in these typical windows. In particular a cover cannot follow any uniformly Lipschitz center with error \(o(H\log H)\) in a positive proportion of the windows. More generally any collection of prime intervals of length \(H\) containing all the chosen owners must have size at least
+\[
+ \left(\frac{k}{4H}-o(1)\right)\log H.                  \tag{3}
+\]
+The assertions are universal over assignments, even adaptive ones.
+
+## The needed short-triple estimate
+
+For completeness the elementary square-owner bound is
+\[
+ \mathcal T_H=\#\{(n_1,n_2,n_3,p):N\le n_1<n_2<n_3\le2N,\ 
+ n_3-n_1\le H,\ p^r\mid n_i!+c\ \text{for all }i\}
+ \ll \frac{H^4\log(2H)}{r\log N}.
+ \tag{4}
+\]
+This is the fixed-shift instance of the [triple resultant method](factorial-squarefree-menu-triple-contacts.md); the argument below explains why it charges actual triples without a height assumption.
+
+For the two gaps \(a,b\) and middle row \(w=n_2\), \(p>w\) and \(n_i!+c\equiv0\bmod p^r\) imply
+\[
+ P_a(w)-1\equiv Q_b(w)-1\equiv0\pmod{p^r},
+ \quad P_a(T)=\prod_{i=0}^{a-1}(T-i),\quad Q_b(T)=\prod_{j=1}^{b}(T+j).
+\]
+Here \(p\nmid c\), so division by an earlier factorial residue is legitimate. These two polynomials are coprime. In fact any \(\prod_{i=1}^{m}(T-u_i)-1\) with distinct integer centers is irreducible: a monic integral factor of degree at most \(m/2\) would take values \(\pm1\) at all \(m\) centers. Its square minus one must either vanish identically, impossible, or equal \(\prod(T-u_i)\) if the degrees agree. In the latter case the putative factor would divide \(2\), also impossible. With the present disjoint center sets the two irreducible polynomials do not coincide (compare degrees or the coefficient of the next power below the leading term).
+
+Their nonzero resultant has absolute logarithmic height \(O(ab\log(2H))\), because each root is within distance one of some center (the product of its distances to the centers is one). For fixed gaps and prime, different physical middle rows give distinct residues modulo \(p\). Replace as many coefficient rows of the Sylvester map by evaluation rows at those distinct middle values; the Vandermonde minor ensures an invertible change over \(\mathbb Z_p\). Each such evaluation row has all its entries divisible by \(p^r\). Thus the resultant valuation charges \(r\) for each distinct actual triple at that prime. Because \(p>N\) and \(\sum_{a+b\le H}ab=O(H^4)\), summing the log-height budgets gives (4).
+
+## Converting repeated-owner scarcity to prime geometry
+
+Use the uniform [Montgomery–Vaughan Brun–Titchmarsh inequality](https://www.cambridge.org/core/journals/mathematika/article/abs/large-sieve/2B0269C6D6662EED351C6C06AA8D62ED) in its modulus-one case: an arbitrary interval of length \(s\) contains at most \(2s/\log s\) primes (enlarge by one for endpoint conventions if necessary). It is this uniform form, not a prime asymptotic at the height of \(p_i\), that makes the conclusions independent of the largest owner.
+
+For (1) partition \(I\) into \(B=\lceil L/H\rceil\) packets of length at most \(H=\lfloor(L/\log L)^{1/4}\rfloor\). For each packet let \(D_j\) be the prime-coordinate diameter of its selected owners, or zero if empty. Its prime set is contained in an interval of length \(D_j+H\). Also \(\sum D_j\le V\), since a diameter is at most the total variation inside that packet. At most two rows can use each distinct prime before a triple is charged; \(u\) hits with the same owner contribute at least \(u-2\) triples if \(u\ge3\). Then
+\[
+ k-\mathcal T_H\le 4\sum_{j=1}^B f(D_j+H)
+       \le 4B f(H+V/B),\qquad f(s)=s/\log s ,
+\]
+by concavity and monotonicity for large \(s\). Here \(\mathcal T_H=O(L/\log N)\). Set \(y=(k-\mathcal T_H)/(4B)\asymp_\rho H\). If \(z/\log z\ge y\) and \(y\) is large, iterating \(z\ge y\log z\) gives \(z\ge y(\log y+\log\log y)\). Thus
+\[
+ V\ \ge\ \frac{k}{4}(\log H+\log\log H)-O_\rho(L).
+\]
+Since \(\log H+\log\log H=\frac14\log L+\frac34\log\log L+O(1)\), this proves (1).
+
+For the sliding windows in (2), let \(U_x\) be the number of all actual triples inside the window, regardless of assignment. Each triple in (4) is counted in at most \(H\) windows. With the displayed \(H\), (4) gives \(\mathcal T_H=O(N/\log N)\); hence \(U_x\le H\sqrt{\log\log N}/\log N\) outside the stated number of starts. Each assignment in such a window uses at least \((k-U_x)/2\) distinct prime owners. If their diameter is \(D\), apply the same inversion to \(s=D+H\) and \(y=(k-U_x)/4\asymp_\rho H\). This yields (2), since replacing \(k-U_x\) by \(k\) loses at most \(O(H\sqrt{\log\log N})\) after multiplication by the logarithm. For (3), each length-\(H\) band supplies at most \((2+o(1))H/\log H\) primes and the same distinct-owner lower bound applies.
+
+These necessary conditions exclude only geometrically concentrated cover assignments. Neither the existence of a highly oscillatory cover nor the existence of infinitely many genuinely squarefree fixed-shift rows is decided here.
+
+
+## Unconditional exclusions along arbitrary low-variation corridors
+
+The same proof also gives a direct density-one result for a fixed \(c\), for ordinary exterior divisors as well as for squares. Take \(H=\lfloor(N/\log N)^{1/4}\rfloor\), a real-valued reference \(g(n)\) of arbitrary height on the dyad, and a halfwidth \(w\ge0\). Let \(W_g=\sum_{N\le n<2N}|g(n+1)-g(n)|\). Count all rows \(k\) that have at least one exterior owner of depth \(r\ge1\) in \([g(n)-w,g(n)+w]\). The function \(g\), the width and the choices of owners may all be chosen **after** examining the actual data. With \(B=\lceil(N+1)/H\rceil\) the count obeys
+\[
+ k\le 4B f\bigl(H+2w+W_g/B\bigr)+\mathcal T_H,\qquad
+ f(s)=s/\log s.
+ \tag{5}
+\]
+Indeed the diameter of a selected prime set in each packet is at most \(2w\) plus the total variation of \(g\) inside that packet. Apply the per-packet prime count and Jensen as in (1); a row with several owners only needs one chosen owner.
+
+In particular, if \(W_g=o(N\log H)\) and \(w=o(H\log H)\), then all but \(o(N)\) rows have **no** such exterior divisor. More quantitatively, \(W_g\le(\nu+o(1))N\log H\), \(w\le(\kappa+o(1))H\log H\) give
+\[
+ \limsup k/N\le \min\{1,\ 4(\nu+2\kappa)\}.
+\]
+In the common case \(W_g=O(N)\), \(w=O(H)\), (5) gives \(k=O(N/\log N)\). A line of any fixed real slope has \(W_g=O(N)\) independently of its intercept. Thus, for example, any such corridor of halfwidth less than \((1/32-\varepsilon)N^{1/4}(\log N)^{3/4}\) leaves a positive proportion of rows clear, uniformly in the intercept. The same asymptotic statement holds for slopes of magnitude \(o(\log N)\).
+
+For a union of \(m\) corridors with widths \(w_i\) and center variations \(W_i\), sum the per-packet prime counts with denominator at least \(\log H\). This gives
+\[
+ k\le \frac4{\log H}\left(mBH+2B\sum_iw_i+\sum_i W_i\right)+\mathcal T_H.
+\]
+In particular \(m=o(\log H)\), \(\sum_iw_i=o(H\log H)\), and \(\sum_iW_i=o(N\log H)\) suffice for a density-one exclusion in the union. These are geometric restrictions on the prime coordinates; no bound is implied outside the chosen corridors.
