@@ -201,3 +201,20 @@ Integrate the lower bound \((\rho-8t-o(1))H\) on the number outside radius \(tH\
                          H^{s+2}(\log H)^s .
 \]
 Thus the necessary spread is present through the bulk of any covering assignment, rather than merely through its extreme primes.
+
+
+## Reflection forest for a hypothetical lower-side cover of odd rows
+
+For \(n!+1\) on odd rows there is a further concrete necessary condition if a proposed cover uses only the **strict lower side** \(n<p<2n+1\). This is more restrictive than the original fixed-shift question: primes at the midpoint \(2n+1\) and above are excluded from this hypothesis.
+
+If \(p^2\mid n!+1\) for an odd \(n\) and a strict lower-side prime \(p\), set \(m=p-1-n\). Then \(m\) is positive, odd, and \(m<n\). Wilson reflection gives \(n!m!\equiv(-1)^{m+1}=1\bmod p\), so \(p\mid m!+1\). Create a directed edge from \(m\) to \(n\), labelled \(p\). Each \(m\) has only finitely many possible children, since \(p\) is a prime divisor of the fixed positive integer \(m!+1\) and \(n=p-1-m\) is determined by \(p\).
+
+Suppose every sufficiently large odd row admits a strict lower-side owner, and choose just one such owner as parent label on each covered row. The result is a finitely branching forest with finitely many roots, because each edge strictly increases the positive row index. By König's lemma it contains an infinite branch. In any dyad \([N,2N)\), a chain of the forest has at most
+\[
+ 1+\pi(4N)-\pi(2N)=(2+o(1))N/\log N
+\]
+vertices. In fact the incoming labels \(p_j=n_j+n_{j-1}+1\) rise strictly along a branch. After the first vertex of the dyad, both endpoint rows are in the dyad, so the labels are distinct primes in \((2N,4N)\). Consequently, since the forest contains every sufficiently large odd row, in every large dyad there is an antichain of size at least \((1/4-o(1))\log N\) (partition the induced poset into levels of its longest chains). If the strict lower-side bound is improved to \(p\le (2-\varepsilon)n\) with fixed \(\varepsilon>0\), then \(m<(1-\varepsilon)n\), each dyadic chain is bounded in length in terms of \(\varepsilon\), and the antichain has size \(\gg_\varepsilon N\).
+
+There is a finite all-height check for the first nine positive odd **parent** rows: no \(m\le17\) has any outgoing edge. This is not a cutoff on \(p\). To verify it, factor \(m!+1\) completely for those nine \(m\), discard divisors \(p\le2m+1\), and for each remaining prime test the unique child \(n=p-1-m\) modulo \(p^2\). The [exact Node BigInt verifier](../checks/factorial-odd-reflection-forest-small-roots.cjs) checks the factorization products, verifies every listed prime by trial division and runs the factorial recurrence for all 12 candidate edges (including primes \(39{,}916{,}801\), \(46{,}271{,}341\), and \(75{,}024{,}347\)). In each candidate the child has valuation exactly one, not two. The full factorial residue scans for shifts through \(+1\) separately show no strict lower-side odd square owner at \(p\le30{,}000{,}000\); see the [small-prime census](factorial-square-census.md) and [wide signed extension](factorial-wide-shift-square-census.md).
+
+For fixed positive coprime \(a,b\), the same reflection converts an exterior owner of \(a n!+b\) at an odd child into an ordinary prime divisor of \(b m!+a\) at its odd parent, since \(a n!\equiv-b\bmod p\). An eventual strict lower-side cover of **both** shifted forms on odd rows would similarly give a two-type forest with alternating labels, finite branching, and the same chain bound. None of this rules out an infinite branch from a larger root or a covering assignment that uses the midpoint or the upper side.
