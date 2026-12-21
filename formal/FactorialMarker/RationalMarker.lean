@@ -260,5 +260,60 @@ theorem rational_marker_bound
 
 #print axioms rational_marker_bound
 
+/-- The strict size test cannot exclude a prime at an exact rational centre
+    when the prime does not divide the original integer N. -/
+theorem zero_offset_size_barrier
+    (N W U D c u v p t e : ℕ)
+    (hD : 0<D) (hc : 0<c) (hp : p.Prime) (hpN : ¬p∣N)
+    (he : e≤t) (hND : N*D=U*W^t) (hUD : Nat.Coprime U D)
+    (huv : Nat.Coprime u v) (hoff : v*p=u*W) :
+    p^e * Nat.gcd U (c*u^t) * Nat.gcd D (v^e) ≤ c*D*u^t := by
+  have huD : u ∣ p := huv.dvd_of_dvd_mul_left (by rw [hoff]; exact dvd_mul_right u W)
+  have hu_cases := (Nat.dvd_prime hp).1 huD
+  rcases hu_cases with h | h
+  · subst u
+    simp only [one_pow, mul_one] at hoff ⊢
+    have hW : W=p*v := by simpa [mul_comm] using hoff.symm
+    have hPN : Nat.Coprime (p^e) N := (hp.coprime_iff_not_dvd.mpr hpN).pow_left e
+    have hpow : (p*v)^e ∣ W^t := by rw [hW]; exact Nat.pow_dvd_pow _ he
+    have hP : p^e*v^e ∣ N*D := by rw [← mul_pow, hND]; exact dvd_mul_of_dvd_right hpow U
+    have hpeD : p^e∣D := hPN.dvd_of_dvd_mul_left (dvd_trans (dvd_mul_right _ _) hP)
+    let D' := D/(p^e)
+    have hD' : p^e*D'=D := Nat.mul_div_cancel' hpeD
+    have hvD : v^e ∣ N*D' := by
+      apply Nat.dvd_of_mul_dvd_mul_left (pow_pos hp.pos e)
+      calc
+        p^e*v^e ∣ N*D := hP
+        _ = p^e*(N*D') := by rw [← hD']; ring
+    have hgcd : Nat.gcd D (N*D') = D' := calc
+      _ = Nat.gcd (D'*p^e) (D'*N) := by rw [← hD']; ac_rfl
+      _ = D'*Nat.gcd (p^e) N := Nat.gcd_mul_left _ _ _
+      _ = D' := by rw [hPN.gcd_eq_one, mul_one]
+    have hG2dvd : Nat.gcd D (v^e) ∣ D' := by
+      rw [← hgcd]
+      exact Nat.dvd_gcd (Nat.gcd_dvd_left _ _) (dvd_trans (Nat.gcd_dvd_right _ _) hvD)
+    have hprod : p^e*Nat.gcd D (v^e) ∣ D := by
+      calc
+        p^e*Nat.gcd D (v^e) ∣ p^e*D' := Nat.mul_dvd_mul_left _ hG2dvd
+        _ = D := hD'
+    have hle := Nat.le_of_dvd hD hprod
+    calc
+      p^e * Nat.gcd U c * Nat.gcd D (v^e) = Nat.gcd U c * (p^e*Nat.gcd D (v^e)) := by ring
+      _ ≤ c*D := by gcongr; exact Nat.gcd_le_right _ hc
+  · subst u
+    have hUn : U∣N := hUD.dvd_of_dvd_mul_right (by rw [hND]; exact dvd_mul_right U (W^t))
+    have hpU : ¬p∣U := fun h => hpN (dvd_trans h hUn)
+    have hPU : Nat.Coprime (p^t) U := (hp.coprime_iff_not_dvd.mpr hpU).pow_left t
+    have hgcd : Nat.gcd U (c*p^t)=Nat.gcd U c := hPU.gcd_mul_right_cancel_right c
+    rw [hgcd]
+    have hpe : p^e≤p^t := Nat.pow_le_pow_right hp.pos he
+    have hgc : Nat.gcd U c≤c := Nat.gcd_le_right _ hc
+    have hgD : Nat.gcd D (v^e)≤D := Nat.gcd_le_left _ hD
+    calc
+      p^e * Nat.gcd U c * Nat.gcd D (v^e) ≤ p^t*c*D := by gcongr
+      _ = c*D*p^t := by ring
+
+#print axioms zero_offset_size_barrier
+
 end FactorialMarker
 
