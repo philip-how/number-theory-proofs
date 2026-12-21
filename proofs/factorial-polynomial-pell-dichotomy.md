@@ -82,3 +82,19 @@ At those factorial arguments \(V(x)=\pm v/2\), so \(2V(x)\) is integral. A fixed
 Conversely, a polynomial pair as in the theorem has \(2V(n!)\in\mathbb Z\) for all large \(n\). The value \(V(n!)+r W(n!)\sqrt A\) is in the real quadratic field and satisfies the monic polynomial with trace \(2V(n!)\) and norm \(\pm1\); it is therefore an algebraic integer unit of the maximal ring. Choose signs and inverse if necessary so it is positive and growing at the positive real branch. Its logarithm is \((\deg V)F+O(1)\).
 
 For uniqueness at fixed degree, use the smooth projective curve \(Z^2=f(X)\). A polynomial unit of norm \(\pm1\) has divisor supported at the infinities, since its inverse is also regular on the affine curve. A nonconstant unit has a pole of order \(\deg V\) at the chosen infinity and a zero of the same order at the other; if there is only one infinity there can be no such unit. Two normalized units of equal degree therefore have the same divisor, so their ratio is constant. That constant is rational, positive, and has norm \(\pm1\), hence is \(1\). This proves uniqueness. A minimum-degree admissible unit provides a uniform polynomial bound for the arithmetic fundamental units. The necessity argument under that bound supplies a finite list of polynomial possibilities for them; all higher degrees eventually lose to the minimum, and the equal-degree possibility is unique. This proves eventual exact specialization and completes the dichotomy.
+
+
+## 5. Two, four, and six consecutive shift factors
+
+Write \(f_j(T)=\prod_{i=1}^j(T+i)\). For \(j=2\) the minimal admissible polynomial unit is
+\((2T+3)+2\sqrt{f_2(T)}\); for \(j=4\) it is \((T^2+5T+5)+\sqrt{f_4(T)}\). In each case the norm is one and minimality follows from \(\deg V\ge \deg(f_j)/2\). Their maximal-order regulators at factorial arguments therefore equal respectively \(F+\log4+o(1)\) and \(2F+\log2+o(1)\).
+
+For \(j=6\) the conclusion is different, even though the degree is even and the leading coefficient a square. Here is an explicit non-Pellian certificate. Center and scale the hyperelliptic curve to
+\[
+ Z^2=(Y^2-1)(Y^2-9)(Y^2-25).
+\]
+The map \(U=Y^{-2},\,V=Z/Y^3\) to the elliptic curve \(V^2=(1-U)(1-9U)(1-25U)\) takes its two infinities to \((0,1)\) and \((0,-1)\). With \(X=-225U,\ W=225V\) the elliptic equation becomes
+\[
+W^2=X^3+259X^2+7875X+50625,
+\]
+and the difference of the two images is \(2P\) for \(P=(0,225)\). The tangent slope at \(P\) is \(35/2\), giving \(X(2P)=189/4\). In the integral short model \(X'=9X+3\cdot259,\ W'=27W\), one gets \(X'(2P)=4809/4\), a noninteger, so \(2P\) is nontorsion by Lutz–Nagell. A polynomial Pell unit on the original curve would make a nonzero multiple of the difference of the infinities principal, and pushforward of principal divisors under this map would make a multiple of \(2P\) zero. Thus \(f_6\) is not Pellian. Its regulator at factorial arguments divided by \(F\) tends to infinity by the dichotomy.
