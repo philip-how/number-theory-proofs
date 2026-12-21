@@ -17,3 +17,17 @@ for (let i = 0; i < raw.length; i++) {
   maxP = Math.max(maxP,p);
 }
 console.log("Verified c=1..208; maximum witness n=" + maxN + ", p=" + maxP);
+
+for (let p = 2; p <= 197; p++) {
+  let prime = true;
+  for (let d = 2; d*d <= p; d++) if (p%d === 0) { prime = false; break; }
+  if (!prime) continue;
+  const m = BigInt(p)**2n;
+  let r = 1n;
+  for (let n = 1; n <= 2*p; n++) {
+    r = (r * BigInt(n)) % m;
+    need((r + 209n) % m !== 0n, "shift 209 fails at " + n + ", " + p);
+  }
+  need(r === 0n, "factorial did not stabilize");
+}
+console.log("Verified shift 209 survives all n >= 1 at p <= 197.");
