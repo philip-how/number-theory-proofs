@@ -67,3 +67,33 @@ Consequently the total number of signed triple collisions with first gap at most
  \ll H^2J^2\,\frac{\log(H+J+2)}{\log P}.
 \]
 This follows by summing the logarithmic resultant heights over both gaps and the four sign pairs. In particular for \(H=J\le P^{1/4-\varepsilon}\) it is \(o(P)\) for every fixed \(\varepsilon>0\). This is an exact restriction on clusters of shared prime-square divisibility, not a bound on isolated fixed-target owners. Independent AI check passed.
+
+
+## A nonrandom signed-collision component at lag four
+
+The independent-unit heuristic in the unsigned census must **not** be extrapolated to opposite-residue collisions. There is an elementary deterministic component. The identity
+\[
+ (n+1)(n+2)(n+3)(n+4)+1=(n^2+5n+5)^2
+\]
+implies that for every \(p>11\),
+\[
+ (n+4)!\equiv -n!\pmod{p^2},\quad 2\le n\le p-5
+ \ \Longleftrightarrow\ n^2+5n+5\equiv0\pmod p.
+\]
+For primes \(p\equiv1,4\bmod5\) there are exactly two such indices; otherwise none. The discriminant is 5, and the outside residue classes \(0,1,-1,-2,-3,-4\) cannot be roots for \(p>11\), by direct evaluation. The two roots have sum \(p-5\) and the signed pairs are disjoint (difference four between roots would force \(p\mid11\)). Furthermore \(0<n^2+5n+5<p^2\) on this physical index range, so the transfer factor has exact square valuation even when the prime-square opposite collision holds.
+
+Thus the number of lag-four opposite pairs through primes at most \(P\) is \((1+o(1))\pi(P)\), by the prime number theorem in arithmetic progressions; the independent uniform unit prediction for this *single lag* would only be \(O(\log\log P)\).
+
+The systematic pairs are usually locally isolated. No intermediate index \(n+k\), \(1\le k\le3\), can have residue \(\pm n!\bmod p^2\), since a one- or two-factor subproduct in one of the two pieces would have to be congruent to \(\pm1\), but is strictly between 1 and \(p^2-1\). For a further signed collision outside the pair with additional gap \(h\), the previous coprimality argument gives nonzero resultants against the fixed quadratic \(q(T)=T^2+5T+5\). Specifically these are norms in \(\mathbb Q(\sqrt5)\) of
+\[
+ \prod_{i=1}^{h}(\alpha+4+i)-s \quad\text{or}\quad
+ \prod_{i=0}^{h-1}(\alpha-i)-s,\qquad
+ \alpha=(-5+\sqrt5)/2,\quad s=\pm1 .
+\]
+Their logarithmic absolute values are \(2h\log h-2h+O(\log(h+2))\), by comparing each of the two conjugate products with \(h!\) (the constant shift produces \(O(\log(h+2))\) in the logarithm, and subtraction of the signed unit has negligible effect for large \(h\)); nonzero also follows from the coprimality of adjacent signed-product polynomials proved above. If an outside index has the signed residue, \(p\) must divide the corresponding norm. It follows that for every fixed \(\varepsilon>0\), no outside signed collision within \((1/2-\varepsilon)\log p/\log\log p\) of such a pair is possible for sufficiently large \(p\). Summing the norm heights over \(h\le H\), signs and the two sides gives at most \(O(H^2\log(H+2)/\log P)\) exceptional primes in a dyadic band \((P,2P]\); hence almost all split primes' systematic pairs are isolated through \(H=o(\sqrt{P/\log P})\).
+
+For fixed signed targets there is a further reflection restriction. Write \(W_p=((p-1)!+1)/p\), and \(H_n=\sum_{i=1}^n1/i\bmod p\). Wilson reflection to depth two gives
+\[
+ n!(p-1-n)!\equiv(-1)^{n+1}(1+p(H_n-W_p))\pmod{p^2},
+\]
+by expanding the complementary product and using \(H_{p-1-n}=H_n\bmod p\). Reflection maps the lag-four signed pair to the other quadratic-root pair. If \(n!\equiv-c\bmod p^2\) for fixed \(c\ge2\), the reflected pair cannot also hit either target \(\pm c\) at \(p>c^2+1\), since even reduction modulo \(p\) would require \(c^2\equiv\pm1\bmod p\). For \(c=1\) the additional requirement for this reflected target is \(H_n\equiv W_p\bmod p\). This describes exact correlations among the four indices, not an exclusion of a fixed-target hit at the first pair. Independent AI mathematical check passed.
