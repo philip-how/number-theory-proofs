@@ -101,3 +101,30 @@ and the difference of the two images is \(2P\) for \(P=(0,225)\). The tangent sl
 
 
 In fact the sextic argument works for any six distinct integer shifts symmetric about a half-integer center. After scaling, replace \(1,3,5\) by distinct positive odd integers \(a,b,c\). Put \(S_1=a^2+b^2+c^2\), \(S_2=a^2b^2+a^2c^2+b^2c^2\), \(D=(abc)^2\). The same reciprocal elliptic model is \(W^2=X^3+S_2X^2+DS_1X+D^2\) with \(P=(0,D)\); the integral short-model \(X\)-coordinate of \(2P\) is \(9(S_1^2/4-S_2)+3S_2\), nonintegral because \(S_1\) is odd. Thus these sextics are all non-Pellian. For those in the scope above their factorial-specialization regulators are all superlogarithmic.
+
+
+### Classification of the symmetric rational sextics
+
+For distinct positive rational \(a,b,c\), the sextic
+\[
+f(Y)=(Y^2-a^2)(Y^2-b^2)(Y^2-c^2)
+     =Y^6-S_1Y^4+S_2Y^2-D
+\]
+is Pellian over \(\mathbb Q\) exactly when one of \(a,b,c\) equals the sum of the other two, or their squares have this relation. Indeed the reciprocal elliptic quotient above has full rational two-torsion and \(P=(0,D)\) is twice a rational point: the line
+\(W=(ab+ac+bc)X-D\) through \(-P\) leaves, after removing the root \(X=0\), the square factor \((X-abc(a+b+c))^2\) in the intersection equation. A polynomial Pell unit forces \(2P\), hence \(P\), to be torsion. By [Mazur's rational torsion theorem](https://www.numdam.org/article/PMIHES_1977__47__33_0.pdf), a nonzero point divisible by two in a rational torsion group with full rational two-torsion has order \(2,3\), or \(4\). The \(W\)-coordinate of \(P\) excludes order 2. The order-3 condition is \(X(2P)=0\), namely \(S_1^2=4S_2\), equivalent by factoring the usual triangle-area expression to the degenerate triangle case. The order-4 condition is \(W(2P)=0\); direct doubling gives
+\[
+ 8W(2P)=\prod_{b_0\in\{a,b,c\}}(S_1-2b_0^2),
+\]
+so this is precisely the Pythagorean case.
+
+The converse and minimal degrees are explicit. In the degenerate case use the norm-one pair
+\[
+ V=(Y^3-S_1Y/2)/(abc),\qquad W=1/(abc).
+\]
+In the Pythagorean case put \(m=D/S_1\) and take
+\[
+ V=(Y^4-S_1Y^2/2+m)/m,\qquad W=Y/m .
+\]
+These identities follow by squaring and comparing coefficients. Degree three is the lowest possible, and a cubic solution would force \(S_1^2=4S_2\) by comparison of the coefficients of \(Y^5,\ldots,Y^2\); thus the Pythagorean minimum is degree four.
+
+For a translated sextic, apply the trace-admissibility test at the corresponding value of \(Y\) when the factorial input is zero. In fact the primitive growing polynomial unit already decides admissibility: all growing units are powers of it by their integer pole orders, and if its trace has negative valuation at a prime, the recurrence \(t_{j+2}=t_1t_{j+1}-\sigma t_j\) for traces of powers (norm \(\sigma=\pm1\)) gives \(v(t_j)=jv(t_1)<0\) for all \(j>0\). No power restores integrality. As an example \(a,b,c=3,4,5\) with \(Y=X+6\) has \(V(0)=13/2\), so the maximal-order regulator is eventually \(4F+O(1)\), even though the primitive polynomial unit has half-integral rather than integral \(V(0)\).
