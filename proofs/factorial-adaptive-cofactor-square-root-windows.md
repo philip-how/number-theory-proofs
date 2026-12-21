@@ -170,3 +170,15 @@ Indeed write \((b/K)^{1/e}=u/v\) reduced, so \(u^e\mid b,\ v^e\mid K\). The disc
 Both quantities become integral after multiplication by \(D_h v\); hence they are equal. But then \(d=b(P_h(n)-T_h(n)^e)<0\), a contradiction.
 
 Via the exact low-residue identity in Section 2 this rules out the specified one-sided windows at actual owners with a rational \(e\)-th-root quotient even for growing \(h\). For example the matched prime scale \(p\asymp n^{h/e}\) can reach \(\exp(\Theta((\log n)^2/\log\log n))\). No analogous growing-degree uniform discrepancy is claimed for irrational quotient labels.
+
+## 6. Joint common-modulus and row-adaptive windows
+
+There is a complementary elementary improvement for simultaneous menus. In the smooth co-divisor construction of Section 3 (or \(A_n=P_h(n)\) with no blocks), fix an actual prime \(p\) in the indicated band \(X^{A_0-\delta}\le p\le C X^{A_0}\). Suppose the normalized row-adaptive residue \(r/L_n\) belongs to an interval of width \(X^{-1-\epsilon}\), whose center is fixed throughout each block for this particular prime. Centers may vary freely with the prime and the block. There are at most \(O(X^{e\delta+\rho})\) possible rows for this \(p\), where \(\rho=0\) in the fixed-product construction.
+
+Indeed \(r/L_n=\{A_n/p^e\}+s/(L_n p^e)\). On a block the increasing polynomial \(A_n\) has consecutive increments \(\asymp X^{eA_0-1}\). For each quotient \(K=\lfloor A_n/p^e\rfloor=O(X^{e\delta})\) the specified residue interval restricts \(A_n\) to an interval of width \(O(p^e X^{-1-\epsilon}+1)\), smaller than one such increment. At most one row occurs per quotient per block, and there are \(O(X^\rho)\) blocks (one in the fixed-product case). This argument needs neither Weyl discrepancy nor a restriction to rational centers.
+
+Combine it with an independent common-modulus residue interval menu from [the low cofactor screens](factorial-low-cofactor-residue-profiles.md), Section 7: in a prime band \(P\asymp X^A\), \(S\le X^\eta\) common-modulus intervals of width \(P^{-\nu}\) with \(e+1\le\nu\le2e\) and \(L\ge P^e\) give at most \(O_\epsilon(SP^{e-\nu/2+\epsilon})\) candidate primes. Imposing also the row-adaptive interval yields at most
+\[
+                 O_\epsilon(X^{\eta+e\delta+\rho}P^{e-\nu/2+\epsilon})
+\]
+actual rows. At depth two the sharper square-denominator cluster theorem there gives \(P^{(2/5)(4-\nu)+\epsilon}\) instead. In particular the joint condition is excluded on density-one rows when \(\eta+e\delta+\rho+A(e-\nu/2)<1\) (replace the final exponent by \((2A/5)(4-\nu)\) at depth two). The row-adaptive interval \(X^{-1-\epsilon}\) can be substantially wider than the single-window threshold \(1/(p\log^2X)\) when the owner is superlinear. Neither of the two digit conditions alone is asserted to hold for a generic owner.
