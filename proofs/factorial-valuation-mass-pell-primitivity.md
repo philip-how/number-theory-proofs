@@ -4,6 +4,8 @@
 
 ## 1. Full valuation mass at every factorial index
 
+**Attribution:** The following asymptotic is a special case of Ma Yicen's [Theorem 1.1, arXiv:2609.37460 (27 September 2026)](https://arxiv.org/abs/2609.37460), which gives the result on all fixed power bands and identifies it as the qualitative Berend–Harmse Conjecture 5.1. The proof below is an independently derived alternative based on the Heath-Brown derivative estimate; neither the asymptotic nor that conjecture's resolution is claimed as a new result of this repository.
+
 For any fixed integer \(\ell\ge2\) and any \(a\bmod\ell\),
 \[
  \sum_{\substack{p\le n\\v_p(n!)\equiv a\bmod\ell}}
