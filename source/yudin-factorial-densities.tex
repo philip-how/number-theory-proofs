@@ -1,0 +1,254 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\e}{\mathrm e}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\sfk}{\operatorname{sf}}
+\newcommand{\sq}{\operatorname{sq}}
+\title{Long blocks in square factorial products and the densities of minimal representations}
+\author{AI-assisted research note}
+\date{21 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give limiting densities for the smallest number of distinct factorials whose product is a square with prescribed largest argument, answering Questions 8.1 and 8.2 of Yudin's recent preprint. The density for four factors is \(1-6/\pi^2\). The densities for five and six factors are expressed as convergent series in the squarefree kernels of factorials; we give certified numerical intervals. A more general result shows that a bounded collection of disjoint consecutive-integer intervals whose weighted product is a perfect power has total length at most \(\exp((\log M)^{2/3+o(1)})\), where \(M\) is the largest endpoint. The proof combines a compactness argument for floor functions with reciprocal-phase estimates for primes, short-interval multiplicative-function estimates and a local larger sieve.
+\end{abstract}
+\noindent\textit{Status.} This AI-generated and AI-audited research note has not undergone external mathematical review. Its claims concern square products of distinct factorials, not the fixed-translate squarefreeness problem for \(n!+c\).
+
+\section{Statements}
+Let \(F(n)\) be the least \(k\ge2\) such that a product of \(k\) distinct factorials with largest argument \(n\) is a square, in the notation of \cite{Yudin}. Put \(D_k(X)=\#\{2\le n\le X:F(n)=k\}\). Write \(\sfk(a)\) for the squarefree integer \(d\) in the unique representation \(a=d x^2\), and \(\sq(a)=x\). Define \(d_c=\sfk(c!)\). On the product probability space of subsets of the primes, select each prime \(p\) independently with probability \(1/(p+1)\). Define the event
+\[
+ E_c=\left\{\left(\prod_{\substack{p\mid d_c\\p\text{ selected}}}p\right)^2>d_c\right\},\qquad
+ Q=\Prob\left(\bigcup_{c\ge2} E_c\right).
+\]
+\begin{theorem}\label{thm:density}
+The following limits exist:
+\[
+ \frac{D_4(X)}X\longrightarrow 1-\frac6{\pi^2},\qquad
+ \frac{D_5(X)}X\longrightarrow \frac6{\pi^2}Q,\qquad
+ \frac{D_6(X)}X\longrightarrow \frac6{\pi^2}(1-Q).
+\]
+Here \(Q=\sum_{c\ge2}\Prob(E_c\setminus\bigcup_{2\le j<c}E_j)\) is an absolutely convergent series of explicit rational numbers. The two latter limits lie respectively in
+\[
+ [0.407624270496,0.407624270771],\quad
+ [0.200302831083,0.200302831358].
+\]
+\end{theorem}
+
+The key structural input is independent of squarefreeness of the largest argument.
+\begin{theorem}\label{thm:blocks}
+Fix \(K\ge1,r\ge2\) and \(\epsilon>0\). Let \(I_j=(a_j,b_j]\cap\Z\), \(1\le j\le K\), be disjoint intervals of positive integers, \(M=\max b_j\), and \(w_j\in\{1,\ldots,r-1\}\). If
+\[
+ \prod_{j=1}^K\prod_{t\in I_j}t^{w_j}
+\]
+is a perfect \(r\)-th power, then its support length \(H=\sum_j|I_j|\) satisfies
+\(H\le \exp((\log M)^{2/3+\epsilon})\) for sufficiently large \(M\), uniformly in the intervals.
+The same result applies to any bounded number of signed intervals after reduction of multiplicities modulo \(r\).
+\end{theorem}
+
+In particular put \(P_\ell(t)=\prod_{j=0}^{\ell-1}(t-j)\). Pair consecutive arguments in a square representation by four or five factorials. The result is
+\begin{equation}\label{eq:rep}
+ P_{h}(n)P_\ell(m)c!\text{ is a square},
+ \qquad n-h>m,\quad m-\ell>c,
+\end{equation}
+where the \(c!\) is absent (or \(c=0\)) for four factorials. The factorials omitted in the pairing contribute only squares. The support consists of the disjoint intervals \((n-h,n],(m-\ell,m],(0,c]\). Theorem \ref{thm:blocks} gives \(h+\ell+c=n^{o(1)}\), indeed the stronger displayed bound, for every such representation. This proves the conclusion requested in Question 8.2 of \cite{Yudin} pointwise.
+
+\section{Floor functions on the support scale}
+We first establish a purely real-variable lemma. Endpoints are integers, but their sizes in this argument are unrestricted.
+\begin{lemma}\label{lem:floor}
+For fixed \(K,r\) there are constants \(C>1,\gamma>0\) such that, for any intervals and weights of Theorem \ref{thm:blocks}, as \(H\to\infty\),
+\[
+ \left|\left\{y\in[1,C]:
+ \sum_j w_j\big(\lfloor b_jy/H\rfloor-\lfloor a_jy/H\rfloor\big)
+ \not\equiv0\pmod r\right\}\right|\ge\gamma .
+\]
+\end{lemma}
+\begin{proof}
+Write the floor sum as \(\sum_i c_i\lfloor e_i y/H\rfloor\), with at most \(2K\) endpoints, and coefficients reduced modulo \(r\). Merge coincident endpoints, delete zero coefficients and the endpoint zero. For a contradiction suppose there is a sequence with exceptional measure tending to zero. We can fix the number of endpoints and their coefficients on a subsequence.
+
+Write \(\lambda_i=e_i/H\). By further passage to subsequences, every difference of scaled endpoints, and every \(\lambda_i\), has a finite limit or diverges. Merge endpoints with difference tending to zero, and endpoints whose scaled limit is zero with the endpoint zero. Moving a bounded number of endpoints by \(o(H)\) alters the support by \(o(H)\). It alters the floor sum modulo \(r\) only on a set of \(y\)-measure \(o(1)\): for a bounded nonzero frequency this follows away from finitely many limiting jumps; for an unbounded frequency the set within \(o(1)\) of an integer has measure \(o(1)\), by a linear change of variable. Zero-limit frequencies eventually have floor zero throughout \([1,C]\). Thus the surviving coefficients are nonzero modulo \(r\), their positive scaled endpoints are separated from zero and each other by constants along the subsequence, and the largest scaled endpoint is at least \(1-o(1)\). Indeed the reduced profile is supported in \([0,\max e_i]\) and still has length \(H-o(H)\).
+
+If all the scaled endpoints are bounded, their limits are distinct positive numbers \(\lambda_i^*\). Floors converge almost everywhere. Put \(\Lambda=\max_i\lambda_i^*\ge1/2\). A jump \(y=j/\Lambda\) of the largest-frequency floor coincides with a jump for a smaller frequency only if that frequency's ratio to \(\Lambda\) is rational with reduced denominator \(d\ge2\) dividing \(j\). For each such denominator choose one prime divisor. Inclusion-exclusion shows that in any interval of integers of length \(L\), at least \(L2^{-2K}-2^{2K}\) integers avoid all these primes. Choose, once and for all, \(C>2^{4K+4}\). There is an interior jump of the largest frequency at which no other floor jumps. Its coefficient is nonzero modulo \(r\); hence one adjacent open interval has nonzero sum. This contradicts the limiting measure zero.
+
+Suppose next that some \(\lambda_i\) diverges. By a diagonal subsequence, every integer linear combination \(k\cdot\lambda\), \(k\in\Z^s\), converges to a finite real number or diverges in absolute value. Let \(L\subset\Z^s\) be the subgroup of combinations having finite limits. It is saturated: if \(a k\in L\) with nonzero integer \(a\), then \(k\in L\). Choose a real vector \(v\) such that \(k\cdot v=\lim k\cdot\lambda\) for \(k\in L\); this is possible by extending the homomorphism on a lattice basis. Let \(T\) be the annihilator of \(L\) in \((\R/r\Z)^s\). Saturation implies that \(T\) is a connected torus.
+
+The joint distribution of \(y\) and \((\lambda_i y\bmod r)_i\), with \(y\) uniform on \([1,C]\), converges weakly to the distribution given by \(y\) uniform and \(z\) Haar-uniform on \(T+yv\) conditional on \(y\). To see this, test each torus character \(\exp(2\pi i k\cdot z/r)\) against a continuous function of \(y\). For \(k\in L\) the oscillatory factor converges uniformly to its indicated limit. For \(k\notin L\), its integral tends to zero by the Riemann--Lebesgue lemma. Finite sums of such tests are dense in the continuous functions on the compact product space. The indicator of nonzero floor sum modulo \(r\) also has converging expectations. Its discontinuities lie on integer coordinate hyperplanes. A nonconstant coordinate of \(T\) has uniform circle measure; a constant coordinate corresponds to a bounded \(\lambda_i\), whose nonzero limit has integer crossings only on a finite set of \(y\). Thus the discontinuities have limiting measure zero.
+
+Identify \(T\) with \((\R/r\Z)^d\). Its coordinates have integer characters \(l_i\in\Z^d\), giving \(z_i=l_i\cdot u+yv_i\). Some \(l_i\ne0\). Consider all nonzero characters proportional to a given primitive integer character \(l\), writing \(l_i=k_i l\) for nonzero integers \(k_i\), and group these by the normalized drift \(v_i/k_i\). Within each group the largest \(|k_i|\) is unique. Otherwise the exact relation on torus characters puts \(k_j e_i'-k_i e_j'\in L\), where \(e_i'\) are the standard basis vectors of \(\Z^s\); equality of normalized drifts then forces \(\lambda_i-\lambda_j\to0\) if the \(k_i\) have equal sign, or \(\lambda_i+\lambda_j\to0\) otherwise. Both contradict the retained separation from each other and zero.
+
+Choose a group and its largest \(|k_i|=k_*\). For fixed generic \(y\), the hyperplane
+\[
+ l\cdot u+yv_i/k_i=1/k_*\pmod r
+\]
+is an integer crossing of coordinate \(i\), but is not a crossing of any smaller \(|k_j|\) in the same group. Other normalized drifts cannot give coincident crossing hyperplanes except on a countable set of \(y\), since their difference times \(y\) would have to equal a fixed rational. Hyperplanes of nonproportional characters intersect it only in sets of lower dimension. Hence a point exists on it where all other coordinates are away from their crossings. Crossing this hyperplane changes the floor sum modulo \(r\) by exactly \(\pm c_i\ne0\). For almost every \(y\) the limiting conditional measure of a nonzero sum is therefore positive. Its integral is positive, contradicting the assumed limit zero. This completes the compactness argument.
+\end{proof}
+
+\section{From real intervals to prime valuations}
+We use the reciprocal-phase estimate of Matom\"aki, Radziwi{\l}{\l}, Shao, Tao and Ter\"av\"ainen \cite[Proposition 1.13]{MRSTT}; see also the formulation in \cite[Theorem 2.5]{Tao}. In the one-dimensional specialization, for fixed smooth periodic \(W\), fixed \(j=1\) or \(2\), and fixed \(\delta>0\), uniformly for \(A\ll\exp((\log P)^{3/2-\delta})\) and subintervals \(J\subset[P,2P]\),
+\[
+ \sum_{p\in J}W(A/p^j)=\int_J W(A/t^j)\frac{dt}{\log t}
+    +o(P/\log P).
+\]
+We also use a finite Fourier consequence for functions of finitely many first-power phases \(A_i/p\): every Fourier character combines those phases into one coefficient \(\sum_i k_i A_i\), so the same comparison follows by uniform trigonometric approximation. Period \(r\) instead of 1 is absorbed in coefficients. With fixed \(\kappa>0\), comparison extends to \([\kappa H,H]\) by a bounded dyadic partition.
+
+\begin{proof}[Proof of Theorem \ref{thm:blocks}]
+Suppose \(H>\exp((\log M)^{2/3+\epsilon})\) on an unbounded sequence. Then \(M\le\exp((\log H)^{3/2-\delta})\) for some fixed \(\delta>0\). Lemma \ref{lem:floor}, under the substitution \(t=H/y\), supplies a set of real \(t\in[H/C,H]\) of measure \(\gg H\) on which the first-power floor sum is nonzero modulo \(r\).
+
+We transfer this discontinuous test to primes. Use the original endpoints (not merged endpoints), and pass to a subsequence if necessary. Endpoints with scaled limit zero have zero floors throughout. Every remaining endpoint \(e\) satisfies \(e/H\ge c>0\) along the subsequence, for some \(c\) depending on this subsequence. On the interval \(t\in[H/C,H]\), the real set where \(e/t\) is within \(\eta\) of an integer has measure \(O_{C,c}(\eta H)\) by a monotone change of variable. Smooth the periodic floor-phase functions \(\exp(2\pi i k\lfloor x\rfloor/r)\) within distance \(\eta\) of an integer. Their finite products and character averages represent the test modulo \(r\) away from the boundary neighborhoods. Smooth periodic majorants of the boundary sets and the reciprocal-phase estimate show that the number of boundary primes is \(O_{C,c,K}(\eta H/\log H)+o(H/\log H)\). Choosing \(\eta\) sufficiently small compared with the lower measure, we obtain \(\gg H/\log H\) primes \(p\in[H/C,H]\) with first-power sum nonzero modulo \(r\).
+
+We must eliminate contributions from higher powers. If \(p^2\) divides any label in \((a,b]\), then \(b\ge p^2\) and the distance from \(b/p^2\) to an integer is at most \((b-a)/p^2\le C^2/H\). An endpoint \(b<H^2/C^2\) cannot contribute such a prime. For the others, the real set where \(b/t^2\) is within \(\eta'\) of an integer has measure \(O_C(\eta'H)\), since its scale \(b/H^2\ge1/C^2\). Apply the one-phase comparison with \(j=2\) to a smooth boundary majorant. For any fixed small \(\eta'>0\) we lose at most \(O_{C,K}(\eta'H/\log H)+o(H/\log H)\) primes. Make this smaller than the first lower bound. A surviving prime has no higher-power contribution anywhere in the support, and its valuation is nonzero modulo \(r\). This contradicts the perfect-power hypothesis. The argument also applies to bounded signed banks after reducing their integer multiplicity profile modulo \(r\), which leaves a bounded number of disjoint weighted intervals.
+\end{proof}
+
+\section{The two lengths are tight}
+We now work with \eqref{eq:rep}, \(X\le n\le2X\), and use the uniform estimate
+\begin{equation}\label{eq:subpower}
+ h,\ell,c=X^{o(1)}
+\end{equation}
+from Theorem \ref{thm:blocks}. We show that for any \(\varepsilon>0\) one can choose a constant \(K_0\) so that at most \(\varepsilon X+o(X)\) values of \(n\) have any such representation with \(h\) or \(\ell\) exceeding \(K_0\). Bounds are for all \(n\), not just squarefree \(n\).
+
+\subsection{The upper length}
+Fix \(0<\alpha<1/10\). Let \(f_X(u)=1_{P^+(u)\le X^{1-\alpha}}\), a real completely multiplicative function (with \(f_X(1)=1\)). For any \(L=L(X)\to\infty\) with \(L\le\log X\), the theorem on short averages of real multiplicative functions \cite[Theorem 1]{MR} implies that, for all but \(o(X)\) integers \(n\in[X,2X]\), among the last \(L\) labels ending at \(n\) there are at least \(\alpha L/2\) values \(u\) with a prime factor \(p>X^{1-\alpha}\). Indeed the long mean of \(1-f_X\) is \(-\log(1-\alpha)+o(1)\), by counting multiples of primes in that range and Mertens' formula, since each label has at most one such prime.
+
+Call \(w\in[X/2,2X]\) bad if \(P^+(\sfk(w))\le X^{3\alpha}\).
+Let \(Y=X^{3\alpha}\) and \(S_Y(w)\) be the full \(Y\)-smooth part of \(w\). Apart from \(O(X^{3/4}+\sqrt X)\) labels whose square part exceeds \(X^{1/4}\), badness implies \(S_Y(w)\ge X^{1/2}/2\). With \(\sigma=1/\log Y\), the divisor expansion of \(S_Y(w)^\sigma\) has nonnegative multiplicative coefficients, \(g(p^a)=p^{a\sigma}-p^{(a-1)\sigma}\) for \(p\le Y\), and zero otherwise. Thus
+\[
+ \frac1X\sum_{w\le2X}S_Y(w)^\sigma
+ \le 2\prod_{p\le Y}\left(1+\frac{p^\sigma-1}{p(1-p^{\sigma-1})}\right)=O(1).
+\]
+The product is bounded because \(p^\sigma\le\e\) and \(\sum_{p\le Y}(\log p)/p=O(\log Y)\). Consequently the fraction of bad labels is \(O(\exp(-1/(7\alpha)))+o(1)\). The expected number of bad predecessors \(w=u-1\) in an \(L\)-label window is at most this fraction times \(O(L)\). By Markov's inequality, except for a proportion \(O(\alpha^{-1}\exp(-1/(7\alpha)))+o(1)\) of \(n\), fewer than \(\alpha L/4\) of the predecessors are bad. Ignoring the first label of the window ensures the existence of two adjacent labels \(u,w=u-1\) within the upper block whenever \(h\ge L\), where \(p\mid u,\ p>X^{1-\alpha}\), and some \(q\mid\sfk(w),\ q>X^{3\alpha}\).
+
+For large \(X\), both primes exceed \(h,\ell,c\). The prime \(p>\sqrt{2X}\) appears just once in the upper block. It must divide a lower label \(v\), so \(u=ap,v=tp\) with \(0<t<a\le2X^\alpha\). The prime \(q\) has odd exponent at \(w\), hence must divide some lower label \(v'\). It follows that
+\[
+ q\mid av'-tw=a(v'-v)+t.
+\]
+The integer at right is nonzero since \(0<t<a\); its absolute value is at most \(a\ell+t<X^{3\alpha}\) by \eqref{eq:subpower}, an impossibility.
+
+For every \(L(X)\to\infty\) as above, the upper relative density of endpoints admitting \(h\ge L(X)\) is therefore zero, by letting \(\alpha\) tend to zero after \(X\to\infty\). This yields constant tightness: if for some \(\varepsilon>0\) no constant sufficed, a diagonal subsequence would have at least \(\varepsilon X\) endpoints admitting upper lengths tending to infinity, and one could choose a slowly diverging \(L(X)\le\log X\) contradicted by the preceding argument.
+
+\subsection{The lower length}
+Fix a constant upper bound \(h\le K\). For each fixed \(\eta>0\), outside \(o(X)\) upper endpoints,
+\begin{equation}\label{eq:uppersquare}
+ \sq(P_h(n))\le X^\eta\quad(1\le h\le K).
+\end{equation}
+Indeed each factor typically has square part at most \(X^{\eta/(2K)}\), by summing multiples of squares \(z^2\) above that threshold. The additional square part from combining labels has logarithm at most \(\frac12\sum_{p\le K}(K/p+1)\log p=O_K(1)\), since only primes at most \(K\) occur in multiple labels. For fixed \((m,\ell,c)\), the squarefree kernel of the upper product is fixed by \eqref{eq:rep}; monotonicity of \(P_h(n)\) and \eqref{eq:uppersquare} thus permit at most \(K X^\eta\) upper endpoints.
+
+Every prime in \((c/2,c]\) has exponent one in \(c!\), so must divide an upper or lower label. The prime number theorem gives
+\begin{equation}\label{eq:sizec}
+ c\ll(K+\ell)\log X.
+\end{equation}
+The bound includes bounded \(c\) by enlarging the constant. Let \(\ell\ge K_1\) where \(K_1\) is sufficiently large depending on \(K\); then \(c\ll\ell\log X\). We divide into two cases, with a fixed small \(\delta>0\).
+
+\textbf{Case 1: \(c\le\delta\ell\log X\).}
+Write the lower labels \(m-j=d_j z_j^2\) with squarefree \(d_j\). Primes \(p\le\ell\) contribute \(O(\ell\log\ell)\) to \(\sum_j\log d_j\). A prime \(p>\ell\) dividing any \(d_j\) occurs in only one lower label, so its odd exponent must be matched by the upper block or \(c!\). Hence
+\[
+ \sum_{j<\ell}\log d_j\le O(\ell\log\ell)+K\log(2X)+\vartheta(c),
+\]
+where \(\vartheta(c)=\sum_{p\le c}\log p\). Set \(\xi=1/10\). Choose \(\delta\) sufficiently small and \(K_1/K\) sufficiently large. Using \eqref{eq:subpower}, at least three quarters of the lower labels then have \(d_j\le X^\xi\). Pick two distinct such labels. Their difference gives
+\(d_i z_i^2+a=d_j z_j^2\) with \(0<|a|\le\ell\).
+The uniform Pell estimate \cite[Lemma 2.10]{Tao} gives \(X^{o(1)}\) solutions per choice of coefficients \(d_i,d_j,a\), for labels up to \(2X\). Since all lengths, offsets and \(c\) offer only \(X^{o(1)}\) choices by \eqref{eq:subpower}, the number of lower triples \((m,\ell,c)\) is at most \(X^{2\xi+o(1)}\). Multiplying by \(K X^\eta\) proves \(o(X)\) upper endpoints for sufficiently small \(\eta\).
+
+\textbf{Case 2: \(c>\delta\ell\log X\).}
+Fix \(\ell,c\), and let \(\mathcal P\) be the primes \(q\in(c/2,c]\) and \(W=\sum_{q\in\mathcal P}\log q\sim c/2\). All these primes exceed \(\ell\). For each admissible \(m\), every \(q\in\mathcal P\) must hit the lower interval unless it divides the upper product. Thus the total logarithmic weight of primes which miss the lower interval is at most \(K\log(2X)\). Choose \(K_1\gg K/\delta\) so this is at most \(W/10\).
+
+Localize \(m\) to a box of length \(Y=X^\gamma\), \(\gamma=\delta/10\), and let \(N\) be the number of admissible lower endpoints there. Let \(N_q\) count those hit by \(q\) in the lower interval. These occupy at most \(\ell\) residue classes modulo \(q\); Cauchy--Schwarz bounds the number of ordered distinct pairs among them congruent modulo \(q\) below by \(N_q^2/\ell-N_q\). Since a nonzero difference of two endpoints in the box has absolute value at most \(Y\), summing weighted pairs gives
+\[
+ N(N-1)\log Y\ge
+ \sum_{q\in\mathcal P}(N_q^2/\ell-N_q)\log q
+ \ge \frac{N^2(W-K\log(2X))^2}{\ell W}-NW.
+\]
+For \(N>0\), this implies
+\[
+ N\left(\frac{(W-K\log(2X))^2}{\ell W}-\log Y\right)
+ \le W-\log Y.
+\]
+The bracket is at least \(\delta\log X/5\) for large \(X\), hence \(N\ll c/\log X\ll\ell\). The \(O(X/Y+1)\) boxes, and then all \(\ell,c\), provide at most \(X^{1-\gamma+o(1)}\) lower triples. With \(\eta<\gamma/2\), the number of upper endpoints is \(o(X)\).
+
+We have proved lower tightness conditional on fixed upper \(K\), for both four and five factors. Notice that the second case allows the set of primes missing the lower interval to vary with the point; no uniform exceptional prime set is assumed.
+
+\section{Bounded lengths: only the two length-one blocks survive}
+Fix the lengths \(h,\ell\). By \eqref{eq:sizec}, \(c=O(\log X)\). Put \(d=\sfk(c!)\), taking \(d=1\) for four factors. The common squarefree-kernel relation can be written
+\[
+ P_h(n)=D x^2 e_1,\qquad P_\ell(m)=D y^2 e_2,
+ \qquad e_1 e_2=d,
+\]
+where \(D\) is squarefree and coprime to \(d\), and \(e_1,e_2\) are disjoint squarefree factors of \(d\). We claim that, for any sufficiently small fixed \(\rho>0\), we may discard \(o(X)\) endpoints so that \(x,y,e_1,e_2\le X^\rho\). For \(n\) this follows from the square-part bound and a smooth-part bound for each label. For \(m\) the same estimates give a power saving in the count of atypical \(m\), which may be multiplied by the \(X^\eta\) upper candidates from \eqref{eq:uppersquare} with \(\eta\) chosen sufficiently small. The smooth-part bound used here is elementary: for \(Y=O(\log X)\) and fixed \(\nu>0\), at most
+\[
+ 2X\sum_{\substack{v>X^\nu\\P^+(v)\le Y}}\frac1v
+ \le 2 X^{1-\nu/2}\prod_{p\le Y}(1-p^{-1/2})^{-1}
+ =X^{1-\nu/2+o(1)}
+\]
+labels up to \(2X\) have \(Y\)-smooth part greater than \(X^\nu\). Apply this to each factor with \(\nu\) small relative to \(\rho\) and the bounded lengths. There are only \(O(\log X)\) choices of \(c\), negligible in the count. Values of \(m\) below a small power of \(X\) also cost only a power-saving number of lower triples, so we may assume \(m\to\infty\).
+
+When \(h>\ell\), the lower product is too small: \(D\gg X^{h-3\rho}\) while \(P_\ell(m)\le(2X)^\ell\). When \(h<\ell\), the bound \(D\le (2X)^h\) gives \(m\ll X^{(h+3\rho)/\ell}\). Choose \(\rho\) small relative to the fixed lengths and \(\eta\) smaller than the saving; multiplying by \(\log X\) choices for \(c\) and upper candidates again gives \(o(X)\).
+
+For equal lengths \(h=\ell\ge2\), set \(u=n-(\ell-1)/2\), \(v=m-(\ell-1)/2\). The centered monic polynomial of degree \(\ell\)
+\[
+ G(T)=P_\ell(T+(\ell-1)/2)=T^\ell+c_\ell T^{\ell-2}+\cdots,\quad c_\ell<0
+\]
+has vanishing coefficient of \(T^{\ell-1}\) by symmetry and nonzero coefficient of \(T^{\ell-2}\), namely minus half the sum of squares of its centered roots. Thus \(G(T)=T^\ell(1+O_\ell(T^{-2}))\). Since \(G(v)\ge D\gg X^{\ell-3\rho}\), we have \(v\gg X^{1-3\rho/\ell}\). The two equations for \(D\) give
+\[
+ \left|\frac vu-\left(\frac{y^2e_2}{x^2e_1}\right)^{1/\ell}\right|
+ \ll_\ell \frac1{uv}\ll_\ell X^{-2+3\rho/\ell}.
+\]
+For every fixed \(x,y,e_1,e_2\le X^\rho\), rational ratios \(v/u\) have denominator at most \(4X\) and distinct ratios are separated by at least \(1/(16X^2)\). There are therefore \(O_\ell(X^{3\rho/\ell})\) possible ratios. For each such ratio \(R\in(0,1)\), the equality
+\[
+ y^2 e_2 G(u)-x^2 e_1 G(Ru)=0
+\]
+has at most \(\ell\) solutions: otherwise the polynomial is identically zero, and its leading two nonzero coefficients force \(R^\ell=R^{\ell-2}\), contradicting \(0<R<1\). Summing over the \(O(X^{4\rho})\) parameter choices yields \(o(X)\) endpoints for sufficiently small \(\rho\).
+
+Combining this with tightness and then letting the arbitrarily discarded relative proportion tend to zero, we conclude that outside a set of zero density, every four- or five-factor representation must use two length-one blocks. This conclusion is over dyadic intervals and hence also over \([1,X]\), by summing dyadically.
+
+\section{The limiting densities}
+Suppose \(n\) is squarefree. For four factors the length-one equation is \(nm\) square with \(m<n\), impossible since \(n\mid m\). Thus the number of squarefree \(n\) admitting four factors is \(o(X)\). As established in \cite{Yudin}, non-squarefree \(n\) have \(F(n)\le4\), \(D_2(X)+D_3(X)=o(X)\), and every composite has \(F(n)\le6\). These facts give the first limit in Theorem \ref{thm:density}.
+
+The consecutive-pair construction and use of factorial squarefree kernels go back to Erd\H{o}s and Graham \cite[pp.~353--354]{EG} and appear also in \cite[\S\S7--8]{Yudin}. Our new conclusion is its density-one necessity, leading to an exact limiting density.
+
+For five factors, the remaining equation is \(nmc!\) square. Write \(g=\gcd(n,d_c)\). Because \(n\) is squarefree,
+\[
+ \sfk(nc!)=\frac{n d_c}{g^2}.
+\]
+The least positive \(m\) making \(nmc!\) square is precisely this value, so the necessary condition \(m<n\) is equivalent to \(g^2>d_c\). Conversely, for every fixed \(c\) satisfying this condition, take \(m=n d_c/g^2\). There are only finitely many possible \(g\mid d_c\); their ratios \(m/n\) are bounded away from both 0 and 1. Thus for sufficiently large \(n\) the five arguments \(n,n-1,m,m-1,c\) are distinct and ordered, giving the required representation.
+
+For each finite set of primes, the conditional divisibility law of squarefree integers is independent with local inclusion probability \(1/(p+1)\). This follows from the Chinese remainder theorem and the squarefree density \(6/\pi^2\), or directly by M\"obius inversion. Thus the union over \(c\le C\) has density \((6/\pi^2)\Prob(\cup_{2\le c\le C} E_c)\).
+
+The tail is uniformly summable even without a squarefreeness condition: if \(\gcd(n,d_c)>\sqrt{d_c}\), then some divisor \(g\mid d_c\), \(g>\sqrt{d_c}\), divides \(n\). Therefore
+\[
+ \#\{n\le X:\exists c>C,\ \gcd(n,d_c)^2>d_c\}
+ \le X\sum_{c>C}\frac{\tau(d_c)}{\sqrt{d_c}}.
+\]
+Every prime in \((c/2,c]\) divides \(d_c\), whence \(\log d_c\gg c\) and \(\log\tau(d_c)\le\pi(c)\log2=o(c)\). The series converges exponentially. Letting \(C\to\infty\) proves the limiting density for five factors, since squarefree integers with \(F(n)\le4\) have zero density. The complement, excluding primes of density zero, gives the limit for six factors.
+
+\section{Certified numerical evaluation}
+We give a finite exact certificate, reproducible with the standalone integer-arithmetic program \url{https://github.com/philip-how/number-theory-proofs/blob/main/checks/factorial-d5-d6-density.js}. First note that any selected prime in \(\{2,3,5,7,11\}\) implies some \(E_c\), by taking respectively \(c=2,3,6,7,11\), with \(d_c=2,6,5,35,77\). The probability that these five are absent is \(2310/6912\). Condition them absent and enumerate masks on the twenty primes from 13 through 97. Mark qualifying subsets for every \(c\le100\), and use subset closure to mark their supersets. Exactly 66808 masks survive. Weight a mask by the product of its absent primes, with common denominator the product of all \(p+1\) in the twenty-prime model. Multiplying by the five-prime absence probability yields the exact survival probability
+\[
+ q_{100}=\frac{3356086572215662855995376424033}
+ {10185856932689370390693150720000}.
+\]
+
+For the remaining tail, still conditioned on the five primes absent, write \(G_c=\prod_{p\mid d_c,\ p\text{ selected}}p\). Because \(\mathbb EG_c=\prod_{p\mid d_c,\ p>11}2p/(p+1)\), Markov's inequality gives
+\[
+ \Prob(E_c\mid 2,3,5,7,11\text{ absent})\le
+ \frac{\prod_{p\mid d_c,\ p>11}2p/(p+1)}{\lfloor\sqrt{d_c}\rfloor}.
+\]
+Summing these upper bounds for \(101\le c\le999\), rounding each term upward at scale \(10^{40}\), gives an upper bound \(13475582289846797828184720632266/10^{40}\).
+For \(c\ge1000\), Rosser--Schoenfeld's explicit estimates \cite[Theorems 4 and 9]{RS} give
+\(\vartheta(c)>c(1-1/(2\log c))\),
+\(\vartheta(c/2)<1.01624c/2\), and \(\pi(c)<1.25506c/\log c\).
+These imply \(\log d_c>.419c\), \(\log\tau(d_c)<.127c\), so \(\tau(d_c)/\sqrt{d_c}\le\exp(-.08c)\), with total tail below \(10^{-32}\). This bound also holds in the conditional model, by bounding inclusion of each divisor's primes by the reciprocal of that divisor (and zero when it contains an excluded prime). Multiply the conditional tail by \(2310/6912\) to bound the decrease of \(q_{100}\). The program performs all rounding outwards in integer arithmetic, including the bound for \(\pi\) using forty alternating terms of each arctangent in Machin's identity. This proves the intervals in Theorem \ref{thm:density}.
+
+\begin{thebibliography}{9}
+\bibitem{EG} P. Erd\H{o}s and R. L. Graham, On products of factorials, \emph{Bull. Inst. Math. Acad. Sinica} 4 (1976), 337--355, \url{https://www.renyi.hu/~p_erdos/1976-25.pdf}.
+\bibitem{Yudin} F. Yudin, \emph{Square products of factorials and a conjecture of Erd\H{o}s and Graham}, arXiv:2610.01899v1 (2026), \url{https://arxiv.org/abs/2610.01899v1}.
+\bibitem{Tao} T. Tao, \emph{Products of consecutive integers with unusual anatomy}, arXiv:2603.27990v3 (2026), \url{https://arxiv.org/abs/2603.27990v3}.
+\bibitem{MRSTT} K. Matom\"aki, M. Radziwi{\l}{\l}, X. Shao, T. Tao and J. Ter\"av\"ainen, Singmaster's conjecture in the interior of Pascal's triangle, \emph{Quart. J. Math.} 73 (2022), 1137--1177, \url{https://academic.oup.com/qjmath/article/73/3/1137/6563541}.
+\bibitem{MR} K. Matom\"aki and M. Radziwi{\l}{\l}, Multiplicative functions in short intervals, \emph{Ann. of Math.} 183 (2016), 1015--1056, \url{https://annals.math.princeton.edu/2016/183-3/p06}.
+\bibitem{RS} J. B. Rosser and L. Schoenfeld, Approximate formulas for some functions of prime numbers, \emph{Illinois J. Math.} 6 (1962), 64--94, \url{https://doi.org/10.1215/ijm/1255631807}.
+\end{thebibliography}
+\end{document}
