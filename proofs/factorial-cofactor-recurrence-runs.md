@@ -319,3 +319,74 @@ The extended pattern at \(l<j\) has magnitude at most \(j^{A+m-1+o(1)}L^l\) from
 Multiply the exact-equation errors of Section 4 by the common clearing integer of size \(j^{o(1)}\). Each residual summand in column \(i\) has conjugate magnitude at most \(j^{K+A+m_i-1-s_i+o(1)}\), at most \(j^{-3+o(1)}\); summing \(t=j^{o(1)}\) such terms still tends to zero. The prefix-error term is at most \(j^{K+A+m-1+D-H-1+o(1)}=o(1)\) by the choice of \(H\). Factorial boundary errors vanish as above. The norm again forces exact equations, and the nonzero determinant yields \(k_j/P=Q_0(j)\). The clearing integer of this polynomial value is \(j^{o(1)}<P\), contradicting (3).
 
 Thus the order-linear forbidden run length and (13) hold even with unbounded field degree and arbitrary multiplicities. This strengthens the fixed-order digit complexity obstruction but still does not force a generic cofactor to possess a prohibited pattern.
+
+## 8. Quantitative exclusion of approximate recurrence windows
+
+The exact exclusions are complemented by a uniform local count for *approximate* recurrent patterns, with a growing range of orders, coefficient heights, residual tolerances and owner sizes.
+
+Fix \(0<\alpha<1\), \(C>0,A\ge0,\epsilon>0\). At a late factorial row \(n\) retain a rough divisor \(P>1,\ P\le n^K\) of \(n!+c\). Consider all signed integer factorial representations with \(|a_i|\le C n^A\) for \(i<n\). Allow \(K\ge1\) and an order bound \(R\ge1\) to vary with \(n\). Put
+\[
+ s=\lceil K+A+4\rceil,\qquad D=(R+1)(s-1),\qquad
+ H=\lceil K+A+D+5\rceil,\qquad T=D+H+2 .
+\]
+Let \(J\ge2\) bound the integer recurrence coefficient heights and \(E\ge1\) be a residual tolerance. There is a sufficiently small constant \(\xi>0\), depending only on the fixed parameters, such that if
+\[
+                 T^3\log(2TJ)+(D+1)s\log(2E)\le\xi\log n,           \tag{14}
+\]
+then at most \(O(n^\epsilon)\) terminal indices \(\alpha n\le j\le n\) have the following property: **some** such representation has a length-\(H\) suffix making every internal residual of some recurrence of order \(1\le R'\le R\), integer coefficients \(|b_v|\le J\) with \(b_0b_{R'}\ne0\), at most \(E\) in absolute value. That is, in reversed order the condition is
+\[
+              |b_0a_{j-l}+\sum_{v=1}^{R'}b_v a_{j-l+v}|\le E
+                         \quad(R'<l\le H).
+\]
+Both the recurrence and even the signed representation can vary freely between terminal positions for the fixed actual \(n,P\); the bound counts their union of possible positions.
+
+For example, with fixed \(K\) and bounded recurrence coefficients, the order may grow subject to \(R^3\log(2R)=o(\log n)\), and one can still take \(E=\exp(\xi'\log n/R)\) for a sufficiently small fixed \(\xi'>0\). Thus for polynomial-height owners, at nearly every terminal, every such small-coefficient recurrence has a large residual on a length-\(O(R)\) window. This includes large finite differences even for growing period and polynomial degree patterns whose expanded recurrence coefficients meet (14).
+
+For an approximation interpretation, if the suffix is within \(F\) termwise of any real sequence satisfying such an exact integer-coefficient recurrence, then its residuals are at most \((R+1)JF\). Substituting this value of \(E\) gives a bound for approximate recurrence fits with arbitrary real initial values; there is no assumption that the approximating digits are integers. For fixed \(K,R\), both the allowed coefficient height and termwise error may grow as a sufficiently small positive power of \(n\). The proof also covers rational recurrence coefficients by clearing their bounded denominators and using the resulting integer height.
+
+### Simultaneous rational approximation certificate
+
+Use the exact prefix congruence (3). For a witness recurrence at a terminal \(j\), take the rational sequence \(\widetilde d_l\) solving the homogeneous reversed recurrence \(b_0 d_l+\sum_{v=1}^{R'} b_v d_{l-v}=0\) with its first \(R'\) values exactly \(u_h=a_{j-h}\). Let \(b_l^{(h)}\) be the corresponding solution with initial values the \(h\)-th coordinate vector, up to length \(H\). Then \(\widetilde d_l=\sum_h u_h b_l^{(h)}\). Set \(M=|b_0|^H\). The quantities \(M b_l^{(h)}\) are integers of magnitude at most \((2RJ)^{O(H)}\), by induction on the rational recurrence. The actual error \(a_{j-l}-\widetilde d_l\) satisfies the same linear recurrence with inhomogeneous forcing of magnitude at most \(E\) and with zero initial values. Consequently
+\[
+ e'_l=M(a_{j-l}-\widetilde d_l)\in\mathbb Z,\qquad
+                    |e'_l|\le (2RJ)^{O(H)}E .
+\]
+For the integrality of both assertions, each new step divides by the nonzero integer \(b_0\), and the forcing is an integer; there are fewer than \(H\) such steps. For the size, each new value is bounded by \(RJ\) times the preceding maximum plus at most \(E\) for the forced version, before multiplying by \(M\). These bounds are independent of the possibly large initial values \(u_h\).
+
+Define fixed-length rational functions
+\[
+ T_h(x)=\sum_{l=1}^H M b_l^{(h)}/(x)_l\quad(1\le h\le R'),\qquad
+ T_0(x)=\sum_{l=1}^H e'_l/(x)_l .
+\]
+All have common monic denominator \(B_0(x)=(x)_H\) and integer numerators \(A_h(x)\) of degree at most \(H-1\). The numerator coefficient heights and Laurent coefficients through order \(D+s\) are at most \(\exp(O(T\log(2TJ)))\) for \(h\ge1\), and at most \(E\) times this bound for \(h=0\). For the numerator estimate use the integer polynomials \((x)_H/(x)_l\), with coefficient norm at most \(H!\). For the Laurent estimate expand the factors \((1-v/x)^{-1}\) of each reciprocal falling factorial: a coefficient up to order \(D+s\) is a sum of at most \(\binom{D+s+H}{H}\) monomials of degree bounded by \(D+s\) in integers at most \(H\). All constants in these logarithmic bounds are absolute.
+
+Find a nonzero integer polynomial \(V\) of degree at most \(D\) so that the coefficients of \(x^{-1},\ldots,x^{-s+1}\) in \(V T_h\) vanish for every \(h=0,\ldots,R'\). These are at most \((R'+1)(s-1)\le D\) homogeneous integer linear equations in \(D+1\) unknowns. The maximal-rank minor construction gives a nonzero integer solution. There is a useful sharper height estimate than bounding each entry by the maximum: at most \(s-1\) rows belong to the error template \(T_0\), so any minor pays the extra factor \(E\) at most \(s-1\) times. Thus
+\[
+                     \log\operatorname{height}(V)
+            \le O(D T\log(2TJ)+s\log(2E)).
+\]
+For \(U_h\) the polynomial part of \(V T_h\), the coefficients are integers and
+\(\deg(A_hV-B_0U_h)\le H-s\). Polynomial division by the monic denominator, or multiplication by the truncated Laurent coefficients, shows that the coefficient heights of the \(U_h\), residual numerators, \(B_0\), and \(M\) satisfy the same logarithmic bound (with an absolute larger constant). In particular the extra factor \(E\) in the error numerator or its polynomial part adds only \(\log E\) to this bound.
+
+Choose \(\gamma=\min(1/4,\epsilon/(4(D+1)))\). With (14) and sufficiently small \(\xi\), these heights are at most \(n^\gamma\). At \(j\ge\alpha n\) the falling-factorial denominator satisfies \(B_0(j)\ge j^H/2\) for late rows, since \(H^2/j=o(1)\). By evaluating the bounded-height polynomials of degree at most \(D\) and \(H-s\),
+\[
+ |V(j)|\le 2n^\gamma j^D,\qquad
+                  |V(j)T_h(j)-U_h(j)|\ll n^\gamma j^{-s}.
+\]
+Neither evaluation bound needs \(V(j)\ne0\).
+
+The exact prefix identity (3)-(4) gives
+\[
+ M k_j/P=\sum_{h=1}^{R'}u_h T_h(j)+T_0(j)
+                  +O(M n^A/(j)_H)+O(|Mc|/(Pj!)),
+\]
+by bounding the preceding digits. Multiply by \(P V(j)\). Subtract the simultaneous polynomial approximations; the resulting integer
+\[
+                 M k_j V(j)-
+ P\left(\sum_{h=1}^{R'}u_h U_h(j)+U_0(j)\right)
+\]
+has absolute value \(o(1)\). In detail, \(|u_h|\le C n^A\), so the residual contribution is \(O(R n^{K+A+\gamma}(\alpha n)^{-s})\), the omitted prefix contributes \(O(n^{K+A+2\gamma}\alpha^{-O(T)} n^{D-H})\), and the factorial boundary is negligible. All exponent margins are strictly negative by the choices of \(s,H,\gamma\), while \(R,T,\alpha^{-O(T)}=n^{o(1)}\) by (14).
+
+Hence the integer is zero. From (3), and \((M,P)=1\) since \(M\) is a power of an integer of magnitude at most \(J<p\) for every \(p\mid P\), we obtain \(P\mid V(j)\). Choose one prime \(p\mid P\) once for the entire given cofactor. Each possible nonzero \(V\) has coefficients of absolute value at most \(n^\gamma<p\), so it is a nonzero polynomial modulo \(p\) with at most \(D\) roots; the indices \(j\le n<p\) are distinct modulo \(p\). There are at most \((3n^\gamma)^{D+1}\) possibilities for \(V\), so altogether there are \(O(n^\epsilon)\) indices, since \(D,3^{D+1}=n^{o(1)}\) by (14). This pool of polynomials depends only on the bounds and \(n\), not on the chosen representation, recurrence, or initial values. This proves the union assertion.
+
+This count is uniform for a fixed actual owner \(P\) and its cofactor, not a count of original factorial rows or their possible owners. No generic cofactor is guaranteed to violate the restriction.
