@@ -157,7 +157,7 @@ is a valid upper bound and exceeds 9. All cap values remain zero. Doubling the g
  C_{\rm arch}=\frac23\log2+\frac1{500}+\log3+
  2\max(0,\log6+\mathrm{budget}(q))<3.81.
 \]
-The strict numerical comparison is checked by exact rational log intervals in the verifier below.
+The strict numerical comparison is checked by exact rational log intervals in the verifier below. The rational spectral-weight brackets, slope bound and log/overhead arithmetic are additionally [kernel-checked in Lean 4.29.0](../formal/FactorialOptimizedSpectral/BUILDING.md); the analytic proof and entire finite cutoff are not formalized in that file.
 
 It follows from the same [Lean-checked global cyclic inequality](https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/lean/OAI/NumberTheory/Beal/Cyclic/Global.lean) that
 \[
