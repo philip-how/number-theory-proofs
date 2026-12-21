@@ -195,3 +195,44 @@ Thus even the unconditional divisor-tail estimate \(\tau(d_c)/\sqrt{d_c}\), appl
 Multiply the full additional conditional tail by \(2310/6912\). It bounds the decrease of \(q_{100}\), whose remaining factor \(6/\pi^2\) gives the \(D_6\) density; the \(D_5\) density increases correspondingly. The linked program performs this arithmetic entirely in integers, rounds outwards at scale \(10^{12}\), and bounds \(\pi\) outwards by forty alternating terms of each arctangent in Machin's formula. It asserts the exact numerators and the displayed endpoints.
 
 In particular \(D_5\) has limiting density about \(40.762427\%\), \(D_6\) about \(20.030283\%\), and \(D_4\) about \(39.207290\%\). The first five primes listed above also show directly that sufficiently large squarefree integers divisible by any of \(2,3,5,7,11\) have a representation by five factorials, so all sufficiently large members of \(D_6\) are coprime to \(2310\).
+
+
+## 7. Quantitative convergence
+
+In fact there is a fixed \(a>0\) such that, for \(k=4,5,6\) and the limiting constants \(d_k\) above and in the four-factorial note,
+\[
+ D_k(X)=d_kX+O\!\left(X\exp(-a\sqrt{\log\log X})\right).
+ \tag{10}
+\]
+This slow but explicit rate follows by choosing the parameters in the preceding arguments uniformly. The uniform argument and the error comparisons below were independently audited. We include the details because upper-block tightness alone, without these choices, gives only an unspecified \(o(X)\).
+
+On a dyad \([X,2X]\), put \(L=\log X\), \(K=h=\lfloor L^{1/10}\rfloor\), and \(\alpha=(\log L)^{-1/2}\). The strengthened [bounded-bank support-scale theorem](factorial-short-blocks-yudin-question-8-2.md#7-stronger-support-scale-theorem-subexponential-bound-with-exponent-23) gives all block lengths and \(c\) at most \(\exp(L^{2/3+o(1)})\), hence much less than \(X^\alpha\). The upper-length argument applies to four and five factors (in the four-factor case omit \(c!\)).
+
+In the Matomäki–Radziwiłł Theorem 1 error estimate, take the tolerance to be a sufficiently small constant multiple of \(\alpha\). Its additional term \(O(\log\log h/\log h)\) is \(o(\alpha)\); the exceptional proportion is
+\[
+ O\!\left(\frac{(\log h)^{1/3}}{\alpha^2 h^{a_1\alpha}}+
+           \frac1{\alpha^2(\log X)^{1/50}}\right)
+ \ll \exp(-a_2\sqrt{\log\log X})
+\]
+for fixed positive constants \(a_1,a_2\). The theorem permits \(h,\alpha,f_X\) to vary uniformly. The long average of nonsmooth labels is \(\gg\alpha\) also at this varying \(\alpha\): sum the prime counts of \([X/a,2X/a]\) for \(1\le a\le X^\alpha/2\); these primes exceed \(X^{1-\alpha}>\sqrt{2X}\) and are unique, and the prime number theorem gives the bound from the harmonic sum.
+
+For the varying-alpha bad-neighbor estimate, use a fractional moment instead of the fixed-alpha second moment. Let \(Y=X^{3\alpha}\), \(\sigma=1/\log Y\), and \(U_Y(w)=\prod_{q\le Y}q^{v_q(w)}\). The positive divisor expansion of \(U_Y(w)^\sigma\) gives
+\[
+ \sum_{w\le2X} U_Y(w)^\sigma
+ \le2X\prod_{q\le Y}\left(1+\frac{q^\sigma-1}{q(1-q^{\sigma-1})}\right)\ll X,
+\]
+because \(q^\sigma\le e\), \(q^\sigma-1\ll \sigma\log q\), and \(\sum_{q\le Y}\log q/q\ll\log Y\). The labels with square part above \(X^{1/4}\) number \(O(X^{3/4})\). For the other bad neighbors in the dyad, \(U_Y(w)\ge X^{1/2}/O(1)\); the moment bound gives \(O(Xe^{-1/(7\alpha)})\) such neighbors for large \(X\). Markov on the last \(h\) positions loses a factor \(O(1/\alpha)\), harmless at this scale. The determinant argument in §1 therefore bounds the proportion admitting upper length \(>K\) by \(\exp(-a_3\sqrt{\log\log X})\). All the inequalities used there remain valid with varying \(\alpha\) because the block bound is much smaller than \(X^\alpha\).
+
+Next work with upper length \(k\le K\). Discard upper labels whose individual square parts exceed \(\exp(L/(2K^5))\) anywhere in the first \(K\) positions. The divisor count gives an exceptional count \(\ll KX\exp(-L/(2K^5))=X\exp(-\Omega(L^{1/2}))\). By (3), the upper square part \(x\le X^{K^{-4}}\) after adjusting constants for sufficiently large \(X\), since \(K\log K\ll L/K^4\). Thus the multiplicity of upper endpoints per lower label is \(KX^{K^{-4}}\).
+
+The lower-length split of §2 is uniform when its constant threshold \(L_0\) is replaced by \(C K\) for a sufficiently large fixed \(C\). In the small-\(c\) case take the same fixed \(a_0,\delta\); in (5), \(K/\ell\le1/C\) and \(\log\ell=o(L)\). In the large-\(c\) case \(K\log(2X)\le W/10\) as before. The two counts, multiplied by \(KX^{K^{-4}}\), retain fixed power savings, since the length, offset and \(c\)-label counts are \(\exp(O(L^{2/3+o(1)}))=X^{o(1)}\). This allows both lengths to be bounded by \(R=C K\) outside the claimed exceptional set.
+
+For these lengths, \(c\le O(KL)\). In §3 use the roughness cutoff \(Y=C'KL\) for an appropriate fixed \(C'\). In each of the at most \(R\) labels of either block discard a smooth part above \(X^{1/(100R^2)}\). The Rankin bound there is
+\[
+ O\!\left(X\exp(-L/(200R^2)+O(\sqrt{KL}))\right),
+\]
+which is \(X\exp(-\Omega(L^{4/5}))\); multiply by \(R\) for all offsets. Additionally require each individual lower square part below \(X^{1/(200R^3)}\), for a total lower square part \(y\le X^{1/(100R^2)}\) by (3). The exception is \(X\exp(-\Omega(L^{7/10}))\). Both lower exceptional savings dominate the upper multiplicity \(KX^{K^{-4}}=\exp(O(L^{3/5}))\) and polylogarithmically many remaining \(k,\ell,c\) labels. Upper exceptions are discarded directly.
+
+The rough log-kernel losses are \(O(L/R)\), much smaller than a full degree gap. Unequal lengths still give either impossibility or a lower endpoint \(m\le X\exp(-\Omega(L/R))\), so their count times the upper multiplicity is negligible. For equal lengths at least two, take \(m\ge X^{1/2}\), smaller \(m\) contributing negligibly. The centered-root expansion used in §3 is now uniform: \(F_h(U)=U^h\exp(O(h^3/U^2))\) follows by expanding the logarithms of the centered factors (their shifts sum to zero), so the ratio error is \(O(R^2/(UV))\). The candidate interval holds \(O(R^2X^{1/2})\) rational ratios. For \(g\) in that argument, count directly \(g\le X^{1/(100R)}\), because \(g\) divides the total \(Y\)-smooth part of the upper block, rather than bounding \(\tau(s(c!))\) for a growing \(c\). The counts of \(x,y,g,c,k,\ell\) are \(X^{o(1)}\), and each ratio supplies at most \(R\) roots as before. This yields \(X^{1/2+o(1)}\) endpoints, negligible here. The same estimates with \(c=1\) and \(s(c!)=1\) apply to four factors.
+
+For the five-factor density truncate the criterion in (7) at \(c\le K\), incurring an exponentially small \(O(X e^{-a_4K})\) error from (9). The converse construction is uniform in this range: \(d_c\le\exp(O(K))\), so \(m=n d_c/g^2\ge n/d_c\gg K\) and, when the inequality is strict, \(n-m\ge n/d_c^2\gg1\). Put \(Q=(\prod_{p\le K}p)^2=\exp(O(K))\). The finite event is periodic modulo \(Q\); select the allowed residue classes that also avoid the small prime squares. Counting squarefree numbers in those classes by Möbius inversion over the primes above \(K\) has uniform error \(O(Q\sqrt X)=X^{1/2+o(1)}\), since the additional square divisor is coprime to \(Q\). This yields the finite-model density uniformly on the dyad. As \(D_2,D_3=O(\sqrt X)\) and primes have count \(O(X/\log X)\), combining the preceding estimates gives error \(O(X\exp(-a\sqrt{\log\log X}))\) on each dyad. Sum over dyads of scale at least \(\sqrt X\), where the logarithmic factor is comparable to the one at \(X\), and bound the smaller indices trivially. This proves (10).
