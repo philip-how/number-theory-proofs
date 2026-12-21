@@ -202,4 +202,38 @@ theorem factorial_unrestricted_signed_marker
 
 #print axioms factorial_unrestricted_signed_marker
 
+
+/-- Actual factorial divisibility implies divisibility of the exact
+truncated numerator, before any compulsory-gcd normalization. -/
+theorem factorial_signed_owner_dvd
+    (n W U D u v p t e : ℕ) (c a : ℤ)
+    (hND : n.factorial*D=U*W^t)
+    (hoff : a=(v*p:ℕ)-(u*W:ℕ)) (he : 1≤e) (het : e≤t)
+    (howner : (p:ℤ)^e ∣ (n.factorial:ℤ)+c) :
+    (p:ℤ)^e ∣ c*(D:ℤ)*(u:ℤ)^t+
+       (U:ℤ)*truncatedRemainder a (v*p:ℕ) t (e-1) := by
+  have hbase : ((v:ℤ)*(p:ℤ))-a=(u:ℤ)*(W:ℤ) := by
+    rw [hoff]
+    push_cast
+    ring
+  have hNI : (n.factorial:ℤ)*(D:ℤ)=(U:ℤ)*(W:ℤ)^t := by exact_mod_cast hND
+  have hprod : (U:ℤ)*((v:ℤ)*(p:ℤ)-a)^t =
+      (D:ℤ)*(u:ℤ)^t*(n.factorial:ℤ) := by
+    rw [hbase,mul_pow, ← mul_assoc]
+    calc
+      _ = ((U:ℤ)*(W:ℤ)^t)*(u:ℤ)^t := by ring
+      _ = _ := by rw [← hNI]; ring
+  have heq :
+      c*(D:ℤ)*(u:ℤ)^t+(U:ℤ)*truncatedRemainder a (v*p:ℕ) t (e-1) =
+      (D:ℤ)*(u:ℤ)^t*((n.factorial:ℤ)+c) -
+      (U:ℤ)*(((v:ℤ)*(p:ℤ)-a)^t-truncatedRemainder a ((v:ℤ)*(p:ℤ)) t (e-1)) := by
+    push_cast
+    rw [mul_sub, hprod]
+    ring
+  rw [heq]
+  exact dvd_sub (dvd_mul_of_dvd_right howner _) (dvd_mul_of_dvd_right
+    (omitted_truncated_remainder_dvd a (v:ℤ) (p:ℤ) t e he het) _)
+
+#print axioms factorial_signed_owner_dvd
+
 end FactorialMarker
