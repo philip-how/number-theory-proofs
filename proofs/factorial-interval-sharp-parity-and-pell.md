@@ -130,19 +130,39 @@ For irrational ratios, or ratio zero, the limit is uniform. The argument on shor
 \]
 The *exact* valuation-one fraction in this case tends to \(1-\alpha\), since primes \(p\le h\) of valuation one have mass only \(O(h)\). It tends to zero in the long interval case, by the same bound \(O(n)\).
 
-There is a simple uniform upper bound on the mean (5). If it is nonzero, \(b\ge a+r\). Put \(d_0=\operatorname{dist}(a,r\mathbb Z)\), a positive integer at most both \(a\) and \(r/2\). Since \(t_0\) is integral,
+There is a **sharp uniform bound** on the mass of the valuation-zero residue class. Define
 \[
- |\sin(\pi z'/r)|=|\sin(\pi at_0/r)|
- \le d_0|\sin(\pi t_0/r)|.
+ \mathcal F(u)=\sum_{J\ge1}\frac{u^J}{J(J+1)}
+       =u\int_0^1\frac{1-v}{1-uv}\,dv
+       =1+(1/u-1)\log(1-u)
 \]
-Hence \(0\le\mu_z\le d_0^2/[a(a+r)]\le d_0/(d_0+r)\le1/3\).
-It follows from (6) (take \(j=0\)) and (4) that, uniformly throughout the admitted interval lengths,
+for \(0<u<1\), and \(\mathcal F(0)=0\). Each bias integral in (6) is nonnegative and is at most \(\mathcal F(\mu_z)\). Put \(g=\gcd(b-a,\ell)\). Only the \(g-1\) nonzero frequencies whose character order divides \(g\) can have nonzero mean. If \(g=1\) there is no bias. Otherwise \(\gcd(a,g)=1\); reindex these frequencies by \(t=1,\ldots,g-1\) using multiplication by \(a\), to write their means as
+\[
+ u_t=\frac{\sin^2(\pi a t/g)}{ab\sin^2(\pi t/g)}.
+\]
+Let \(d_0=\operatorname{dist}(a,g\mathbb Z)\) be between 1 and \(g/2\). We have \(a\ge d_0\), \(b\ge a+g\), and
+\[
+ 0\le u_t\le\frac{d_0}{d_0+g},\qquad
+ \sum_{t=1}^{g-1}u_t
+   =\frac{d_0(g-d_0)}{ab}
+   \le\frac{g-d_0}{g+d_0}.
+\]
+Here the first inequality follows from \(|\sin(d_0 v)|\le d_0|\sin v|\), and the exact sum follows from
+\(\sum_{t=1}^{g-1}\sin^2(\pi d_0 t/g)/\sin^2(\pi t/g)=d_0(g-d_0)\): expand \(|1+w+\cdots+w^{d_0-1}|^2\) at the \(g\)-th roots \(w\), use orthogonality, and subtract the term at \(w=1\).
+
+Since \(\mathcal F(u)/u\) increases in \(u\), these bounds give
+\[
+ \sum_{t=1}^{g-1}\mathcal F(u_t)
+ \le \frac{g-d_0}{d_0}\mathcal F\!\left(\frac{d_0}{g+d_0}\right)
+ =\int_0^1\frac{(g-d_0)(1-v)}{g+d_0(1-v)}\,dv .
+\]
+The last integral decreases with \(d_0\) and increases with \(g\) at \(d_0=1\), so the maximum occurs at \(d_0=1\), \(g=\ell\). This bound is attained at \(a=1,b=\ell+1,\theta=0\), where every nonzero Fourier mean is \(1/(\ell+1)\). Consequently, uniformly throughout the admitted interval lengths,
 \[
  \frac{\sum_{\ell\nmid v_p(F_{n,m})} v_p(F_{n,m})\log p}{\log F_{n,m}}
- \ge 2\log(3/2)(1-1/\ell)-o(1).
+ \ge (\ell-1)\log(1+1/\ell)-o(1).
  \tag{7}
 \]
-In the last expression the sum ranges over primes (zero valuations contribute nothing). This recovers (1) at \(\ell=2\).
+The constant is sharp along \(n=(\ell+1)m\). For long intervals this also bounds the greatest mass of any single valuation residue by \(1-(\ell-1)\log(1+1/\ell)\): the Fourier means are real and nonnegative, so residue zero dominates all others. In short intervals the exact mixture above gives the still stronger nondivisible fraction \(1-\alpha/\ell\ge1-1/\ell\); residue 1 can have the larger mass. This recovers (1) at \(\ell=2\).
 
 For binomial coefficients the proof of Section 4 yields the stronger assertion
 \[
@@ -159,7 +179,7 @@ Indeed, if \(P=c\prod_i f_i^{e_i}\) and some \(e_i\ge2\), the mass of \(f_i(x)^{
 
 For the varying factorial interval equation \(P(x)=n!/m!\), a Berend–Harmse-style consequence of (7) is the following sufficient condition for finiteness in our range: for some fixed \(\ell\ge2\),
 \[
- \frac{\sum_{\ell\mid e_i}e_i\deg f_i}{\deg P}>1-2\log(3/2)(1-1/\ell).
+ \frac{\sum_{\ell\mid e_i}e_i\deg f_i}{\deg P}>1-(\ell-1)\log(1+1/\ell).
  \tag{9}
 \]
 Outside the finitely many coefficient/resultant primes of the distinct factors, any prime of a factor with \(\ell\mid e_i\) contributes its full valuation in the \(\ell\)-divisible class. The finitely many exceptional primes have \(o(\log F_{n,m})\) mass by the interval bound in Section 5. The left side of (9) must therefore fit within the complementary mass bound of (7), proving the contradiction. More precise conditions for fixed rational ratios follow from (6). These applications do not assert finiteness for arbitrary squarefree polynomials or resolve shifted factorial squarefreeness.
