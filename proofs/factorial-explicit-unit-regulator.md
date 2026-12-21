@@ -1,0 +1,130 @@
+# An explicit high-rank unit bank for a shifted falling factorial
+
+AI-assisted proof note, 21 December 2026. Fix a sufficiently large integer \(n\), and define
+\[
+P_n(X)=\prod_{i=1}^{n}(X-i),\qquad f_n(X)=P_n(X)+(-1)^n.
+\]
+Then \(f_n(0)=(-1)^n(n!+1)\). Let \(\alpha\) be a root, and put \(u_i=\alpha-i\). We prove an exact relation presentation for the explicit units \(u_i\), and compute the asymptotic regulator of the subgroup they generate. This is not an assertion about the full maximal-order unit group or its index. In particular it does not exclude an isolated square divisor of \(n!+1\).
+
+## 1. Real roots, irreducibility and the relation lattice
+
+At \(j\pm1/4\), \(1\le j\le n\), the absolute value of \(P_n\) is at least
+\[
+\tfrac14(3/4)^{n-1}(j-1)!(n-j)!,
+\]
+which tends to infinity uniformly. Its signs are opposite at these endpoints. Consequently \(f_n\) has exactly one simple real root \(\alpha_j=j+\varepsilon_j\) in each bracket. The defining equation gives
+\[
+\eta:=\max_j|\varepsilon_j|
+ \le (4/3)^{n-1}/\bigl(\lfloor(n-1)/2\rfloor!\bigr)^2.
+\]
+This follows by lower-bounding the factors other than \(\alpha_j-j\), and is superexponentially small.
+
+If \(f_n=g h\) with nonconstant monic integer factors, then \(g(i),h(i)\in\{+1,-1\}\) at each of the \(n\) labels. Since \(g^2-1\) and \(h^2-1\) each vanish there, each degree is at least \(n/2\). Thus the factors have equal degree \(n/2\), impossible if \(n\) is odd. If \(n\) is even, \(f_n(i)=1\), so \(g(i)=h(i)\) at all labels, forcing \(g=h\), contrary to the simple roots. This proves irreducibility for sufficiently large \(n\), and \(K=\mathbb Q(\alpha)\) is totally real of degree \(n\).
+
+The \(u_i\) are integral units, because
+\(\left|\operatorname{N}_{K/\mathbb Q}(u_i)\right|=|f_n(i)|=1\).
+Use the signed real log matrix
+\[
+\mathcal L_{ji}=-\log|\alpha_j-i|.
+\]
+Its row and column sums are zero, by the defining equation at every root and the unit norm, respectively. Let \(\mathcal L_0\) be the symmetric weighted Laplacian having off-diagonal entries \(-\log|j-i|\) and diagonal entries chosen for row sums zero. Off-diagonal errors satisfy
+\(\left|(\mathcal L-\mathcal L_0)_{ji}\right|\ll\eta/|j-i|\);
+diagonal errors are \(O(\eta\log n)\) using the row sums. Consequently the maximum absolute row and column error sums are both \(O(\eta\log n)\), giving the same Euclidean operator norm bound.
+
+For a real vector \(x\perp\mathbf1\), the Laplacian quadratic form is
+\[
+x^\top\mathcal L_0x=\sum_{i<j}\log(j-i)(x_i-x_j)^2
+ \ge \log2\, (n-4)\|x\|_2^2.
+\]
+Indeed the complete-graph squared difference sum is \(n\|x\|_2^2\), and removing adjacent edges loses at most \(4\|x\|_2^2\). Thus \(\mathcal L\) has rank \(n-1\) and kernel exactly the constant vectors. The only multiplicative relations among \(u_i\), up to a sign, therefore have all exponents equal; their signs follow from
+\[
+\prod_{i=1}^{n}u_i=(-1)^{n+1}.
+\]
+Any \(n-1\) of the \(u_i\) are independent, and, with \(-1\), generate the same explicit subgroup as all \(n\).
+
+In particular, at any odd \(p>n\), sending \(u_i\) to \(-i\bmod p^2\) and \(-1\) to \(-1\) preserves all abstract multiplicative relations of this subgroup **if and only if** \(n!\equiv-1\bmod p^2\). The explicit high rank therefore furnishes only the original congruence, not an additional unit constraint. This says nothing about additive relations or the saturation of this subgroup inside the full unit group.
+
+## 2. Regulator asymptotics
+
+Let \(R_n\) be the regulator of this explicit subgroup, in the usual totally real convention of deleting one embedding and taking the absolute determinant of the logs of a basis modulo torsion. Thus \(R_n\) is the absolute value of a cofactor minor of \(\mathcal L\). For any matrix with row and column sums zero and rank \(n-1\), each principal cofactor is \(\det(\mathcal L|_{\mathbf1^\perp})/n\): its adjugate is a multiple of \(\mathbf1\mathbf1^\top\), and the sum of principal cofactors equals the product of nonzero eigenvalues. This identity does not require symmetry of \(\mathcal L\).
+
+Write \(L=\log n\), \(\Pi=I-\mathbf1\mathbf1^\top/n\), and
+\[
+\mathcal L_0=nL\Pi+A,\qquad g(x)= x\log x+(1-x)\log(1-x)-1 .
+\]
+The matrix \(A\) has row and column sums zero, and \(\|A\|_{\rm op}=O(n)\): its off-diagonal entries are \(-\log(|i-j|/n)\), and their sum in any row is \(O(n)\). Its diagonal entry \(a_i\) is
+\[
+a_i=\log((i-1)!(n-i)!)-(n-1)L
+=n g(x_i)+L+\log(2\pi)
+  +O\!\left(\frac1i+\frac1{n+1-i}\right),\quad x_i=(i-\tfrac12)/n,
+\]
+by the half-shift Stirling estimate \(\log\Gamma(t+1/2)=t\log t-t+\tfrac12\log(2\pi)+O(1/t)\), uniform for \(t\ge1/2\). The superexponentially small perturbation \(\mathcal L-\mathcal L_0\) contributes a superexponentially small error to the log determinant on \(\mathbf1^\perp\): for large \(n\), the model's smallest eigenvalue there is \(nL-O(n)\) and the matrix determinant ratio is that of \(I+\mathcal L_0^{-1}(\mathcal L-\mathcal L_0)\) on this space.
+
+Put
+\[
+\mathcal B_n=(n-1)\log(nL)-\log n.
+\]
+Since \(A\mathbf1=0\), the identity
+\[
+\log R_n=\mathcal B_n+\log\det(I+A/(nL))+o(n^{-100})
+\]
+uses a full \(n\times n\) determinant on the right. Here and below the exponents of a negligible root error may be replaced by any fixed power.
+
+For every fixed integer \(K\ge1\),
+\[
+\boxed{\quad
+\log R_n=\mathcal B_n+
+ n\sum_{j=1}^{K}\frac{(-1)^{j+1}}{jL^j}
+                         \int_0^1 g(x)^j\,dx
+ +O_K(n/L^{K+1}).
+\quad}
+\]
+To verify this, write \(A=D+E\) with \(D=\operatorname{diag}(a_i)\) and \(E\) off diagonal. Both have operator norms \(O(n)\), and
+\(\|E\|_{\rm F}^2=2\sum_{d=1}^{n-1}(n-d)\log^2(d/n)=O(n^2)\).
+For fixed \(j\), telescoping the powers and applying the trace Cauchy–Schwarz inequality gives
+\(\operatorname{tr}(A^j)-\operatorname{tr}(D^j)=O_j(n^{j+1/2})\).
+Indeed each term contains \(E\) and a product of \(j-1\) other matrix factors of operator norm \(O(n^{j-1})\), hence Frobenius norm \(O(n^{j-1/2})\). Stirling and the bounded variation of \(g^j\) give
+\(\operatorname{tr}(D^j)=n^{j+1}\int g^j+O_j(n^j\log n)\).
+Taylor-expanding the matrix log (the normalized operator norm is \(O(1/L)\)) yields the claimed formula.
+
+The first two coefficients are explicit:
+\[
+\int_0^1 g(x)\,dx=-\tfrac32,\qquad
+\int_0^1 g(x)^2\,dx=\tfrac{17}{6}-\tfrac{\pi^2}{18}.
+\]
+For the second identity, put \(h=g+1\); integrate \((x\log x)^2\) to obtain \(2/27\), and use the mixed derivative of the beta integral \(B(a,b)\) at \(a=b=2\) to get
+\(\int x(1-x)\log x\log(1-x)\,dx=37/108-\pi^2/36\).
+Thus
+\[
+\log R_n=\mathcal B_n-\frac{3n}{2L}
+ +\left(-\frac{17}{12}+\frac{\pi^2}{36}\right)\frac n{L^2}
+ +O(n/L^3).
+\]
+
+There is also a concise integral formula with bounded error improved to
+\[
+\log R_n=\mathcal B_n+
+ n\int_0^1\log(1+g(x)/L)\,dx+1+O(1/L).
+\]
+Indeed \(D_s=I+D/(nL)\) is positive, and
+\[
+T=D_s^{-1/2}E D_s^{-1/2}/(nL)
+\]
+has trace zero, operator norm \(O(1/L)\), and squared Frobenius norm \(O(1/L^2)\). Hence \(\log\det(I+T)=O(1/L^2)\), leaving the sum of diagonal logarithms. In their Stirling expansion the correction \(+L\) in each \(a_i\) contributes \(1+O(1/L)\) in total, the constant \(\log(2\pi)\) contributes \(O(1/L)\), and the remaining errors sum to \(O(1/n)\) after normalization. The midpoint sum of \(\log(1+g/L)\) differs from \(n\) times its integral by \(O(1/L)\) from its total variation.
+
+For completeness the last error can be expanded:
+\[
+\begin{aligned}
+\log R_n={}&\mathcal B_n+n\int_0^1\log(1+g/L)
+ +1+\frac{\log(2\pi)+3/2}{L}\\
+ &+\frac{13/12-\pi^2/18+(3/2)\log(2\pi)}{L^2}
+ +O(L^{-3}).
+\end{aligned}
+\]
+Here the midpoint error for the integral sum is \(O(1/n)\): the two endpoint cells have variation \(O(1/n)\), while the integral of the absolute second derivative on \([1/n,1-1/n]\) is \(O(1)\), so the composite midpoint error there after multiplying by \(n\) is \(O(1/n)\). The total diagonal correction is
+\((1+\log(2\pi)/L)\int(1+g/L)^{-1}+O(1/n)\).
+Finally \(\log\det(I+T)=-7/(4L^2)+O(L^{-3})\), because
+\(\|E\|_{\rm F}^2/n^2=2\int_0^1(1-x)\log^2 x\,dx+O(L^2/n)=7/2+O(L^2/n)\),
+\(\operatorname{tr}T^2=7/(2L^2)+O(L^{-3})\), and the higher log terms cost \(O(L^{-3})\). Combining the reciprocal-integral expansion with this correction yields the displayed coefficient.
+
+These are subgroup regulator formulas. The full regulator may be smaller by the unknown index of the subgroup.
