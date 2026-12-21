@@ -133,6 +133,40 @@ The family and exceptional set constructed in §§2–3 depend on \(X,B,e\), **n
 
 One may also use multiple disjoint bands or several interleaved prime sets, carrying out the same large-sieve estimates for each, to choose different coprime residues \(A\) with the same congruence. This is not needed in the theorem.
 
+## 5. Sharper direct representative height \(p^{4e+o(1)}\)
+
+For just the existence of a squarefree representative (as opposed to independent prescribed prime slots), the full high moment, rather than its maximum-character bound, gives a considerably shorter product. This also uses the classical large sieve and the same absolute exceptional-set transfer.
+
+Split \((X,(2X)^B]\) into dyadic prime intervals \((P,2P]\), allowing the first and last to be truncated. There are \(X^{o(1)}\) intervals in the allowed growing-\(D\) range. Put
+\[
+ y=(\log X)^{C D},\quad
+ Q=(2P)^e,\quad
+ r=\left\lceil\frac{2\log Q}{\log(2y)}\right\rceil .
+\]
+The prime pool is \(y<q\le2y<X\). Give each such prime probability \(w_q=(1/q)/W\) with \(W=\sum_{y<q\le2y}1/q\asymp1/\log y\). Write \(S(\chi)=\sum w_q\chi(q)\). The same ordered-product coefficient bound and the large sieve at moment \(2r\) show
+\[
+ \sum_{s\le Q}\sum_{\chi\bmod s}^{\rm primitive}|S(\chi)|^{2r}
+ \ll ((2y)^r+Q^2)\,r!\left(\sum w_q^2\right)^r
+ \ll r!(C_0\log y)^r.
+\]
+Here \((2y)^r\ge Q^2\), and \(\sum w_q^2\ll(\log y)/y\) by the prime number theorem. Its logarithm is at most \(r(\log r+\log\log y+O(1))\). Since \(r\le (2D+o(D))\log X/\log(2y)+1\), choosing \(C\) sufficiently large makes the bound at most \(X^{\varepsilon/8}\) uniformly; a larger constant \(C\) than in §2 is harmless.
+
+For a nonprincipal character modulo \(p^e\) its primitive conductor is \(p^j\) for some \(1\le j\le e\). All characters in that sum induce uniquely to the given modulus, and all donor primes are coprime to \(p\). Consequently the sum over the primes in this interval of \(\sum_{\chi\ne\chi_0\bmod p^e}|S(\chi)|^{2r}\) satisfies the same bound. By Markov, except for \(O(X^{\varepsilon/4})\) primes in that interval this latter sum is at most \(X^{-\varepsilon/8}\). Union over the dyadic intervals gives another common exceptional set of size \(O(X^\varepsilon)\), to which the same actual-row contact argument of §4 applies.
+
+Let \(k=2r+2\). For a good \(p\), character orthogonality and \(|S(\chi)|\le1\) show that the product of \(k\) independent draws with weights \(w_q\) is in any prescribed unit class modulo \(p^e\) with probability \((1+O(X^{-\varepsilon/8}))/\varphi(p^e)\). The same is true with \(k-2=2r\) draws. To require squarefreeness, take a union bound on pairs of draws that coincide: the probability of a prescribed class and a repeated prime is at most
+\[
+ {k\choose 2}\sum_q w_q^2 \,\frac{1+O(X^{-\varepsilon/8})}{\varphi(p^e)}
+ = o\bigl(1/\varphi(p^e)\bigr),
+\]
+because \(y\) dominates \(k^2\log y\). The equality follows by fixing the two coincident draws and using the \(2r\)-draw equidistribution for the remaining target class. Thus each unit class has a representation by \(k\) **distinct** donor primes. Its size satisfies
+\[
+ A\le(2y)^{2r+2}\le Q^4(2y)^4\le p^{4e+o(1)}. \tag{8}
+\]
+The final \(o(1)\) is uniform in the growing range: \(e=o(\log X/\log\log X)\) and \(\log y=o(\log X)\). All donor primes are below \(X\), so \(A\) is a divisor of every \(n!\) for \(n\in[X,2X]\).
+
+In particular the actual-witness consequence (2) has the stronger height \(A\le p^{8+o(1)}\) for \(e=2\), with support \((\log n)^{O(B)}<q<2(\log n)^{O(B)}\), and the same \(O(X^{2/3+\varepsilon})\) exceptional-row estimate. More generally the same conclusion at depth \(e\) has height (8). This direct height improvement does not give \(A<p^2\) or a small integer carry.
+
+
 ## Scope and remaining gap
 
 The previous positive neutral construction provides a small integer carry but a density-one set of candidate primes and a quasipolynomial residual. This elementary high-moment argument instead provides polynomial residuals for fixed \(B,e\), exact \(p^e\)-congruence, and a genuinely sparse exceptional **row** set. It does not provide small positive carry, or a residual small enough to contradict \(p^2\mid A+c\). Products in the residual family are allowed to be much larger than \(p^e\), so the structure in (2) is not a solution to the isolated-square-witness problem or the remaining Erdős #1102 fixed cases.
