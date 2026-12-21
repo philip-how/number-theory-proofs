@@ -1,0 +1,80 @@
+# Factorial residues modulo prime powers via high-girth graphs
+
+*AI-assisted proof note. The results below are unconditional. They concern the number of distinct actual factorial residues (including modulo prime squares) and finite-prime square-obstruction densities for varying shifts. They do not bound the occurrence of an individual prescribed residue strongly enough to resolve fixed-shift squarefree infinitude in Erdős #1102. No priority claim is made.*
+
+For a prime \(p\) and integer \(e\ge1\), write
+\[
+ A_{p,e}=\{j!\bmod p^e:0\le j<p\},\qquad m_{p,e}=|A_{p,e}|.
+\]
+For every fixed \(e\ge2\), as \(p\to\infty\),
+\[
+                 m_{p,e}\ge (1-o(1))\left(\frac{p}{\log p}\right)^{e/(e+1)}. \tag{1}
+\]
+In particular, modulo \(p^2\) the lower bound is \((1-o(1))(p/\log p)^{2/3}\). There is also an absolute uniform lower bound
+\[
+                 m_{p,e}\ge \left(\frac{\pi(p)-1}{2}\right)^{e/(e+1)} \tag{2}
+\]
+for all \(p\ge5,\ e\ge1\). Here \(\pi(p)\) counts primes at most \(p\). For comparison, in the distinct problem at depth one, [Hu's point-line incidence argument](https://arxiv.org/abs/2608.01781v1) gives \(m_{p,1}\gg p^{8/15}\); (1) at depth one would be weaker.
+
+## 1. High girth from distinct prime labels
+
+More generally, let \(a_j=j!\bmod M\) for \(0\le j\le N\), where \(\gcd(M,N!)=1\) and \(M>N^e\) for some integer \(e\ge1\). All the residues \(a_j\) are units. Let \(A\) be their set of distinct values. Form a simple bipartite graph with two copies of \(A\). For every rational prime \(q\le N\), put an edge from \(a_{q-1}\) in the first copy to \(a_q\) in the second, labelled \(q\). The edges are distinct, since their endpoint ratio is \(q\bmod M\), and \(q\le N<M\).
+
+If a simple cycle has length \(2k\le 2e\), multiply the endpoint-ratio identities on its alternate edges. Cancellation gives
+\[
+                  \prod_{\text{odd edges}}q\equiv
+                  \prod_{\text{even edges}}q\pmod M .
+\]
+Both products are positive and at most \(N^k<M\), hence equal over the integers. But the two edge sets use disjoint, distinct prime labels, violating unique factorization. Consequently the graph has no cycle of length at most \(2e\).
+
+Write \(m=|A|\), \(E=\pi(N)\). The graph has \(2m\) vertices and average degree \(D=E/m\). By the [Alon–Hoory–Linial irregular Moore bound](https://web.math.princeton.edu/~nalon/PDFS/ahl1.pdf), if \(D\ge2\) then
+\[
+                        m\ge \sum_{i=0}^{e}(D-1)^i.
+\]
+This also holds for an acyclic graph whenever the average-degree hypothesis can hold (a finite forest has average degree less than two). In particular \(m\ge(D/2)^e\), so \(m\ge(E/2)^{e/(e+1)}\). If \(D<2\), the same conclusion follows directly from \(m>E/2\) when \(E\ge2\).
+
+For fixed \(e\) and \(E\to\infty\), either \(m/E\) is bounded away from zero along a subsequence, which is much stronger, or \(D\to\infty\). In the latter case \(m\ge(D-1)^e\) yields \(m\ge(1-o(1))E^{e/(e+1)}\). Taking \(N=p-1,\ M=p^e\) proves (1)–(2) by the prime number theorem. At \(e=2\) one can bypass the Moore theorem: absence of four-cycles implies \(\sum_x\binom{\deg x}{2}\le\binom m2\) over the first vertex part. Cauchy–Schwarz gives \(E^2/m-E\le m(m-1)\), thus \(E\le m^{3/2}+O(m)\).
+
+The same argument works for any set of distinct transition labels for which two disjoint equal-cardinality subsets of at most \(e\) elements never have equal integer products. In particular a label with a prime factor private to that label in the selected set suffices.
+
+## 2. Short intervals without a logarithmic loss
+
+Let \(0<\alpha<1\) be fixed, \(u\to\infty\), and \(H\to\infty\) with \(H\le u^\alpha\). Assume \(\gcd(M,(u+H)!)=1\) and \(M>(u+H)^e\). Then
+\[
+ \left|\{j!\bmod M:u\le j\le u+H\}\right|
+ \ge \left(\frac{(1-\alpha-o(1))H}{2}\right)^{e/(e+1)} \tag{3}
+\]
+uniformly in the positive integer \(e\), and for fixed \(e\) the factor \(1/2\) inside the parentheses can be replaced by \(1-o(1)\).
+
+To see this, take transition labels \(a=u+1,\ldots,u+H\) possessing at least one prime divisor \(q>H\). A prime \(q>H\) cannot divide two different integers in this interval, so it is private to that label. Every alternating product equality on a simple graph cycle is impossible by that prime. The preceding graph argument applies with the number \(J\) of such labels replacing \(E\).
+
+We count \(J\) without a theorem on primes in short intervals. For \(q\le H\),
+\[
+ v_q\left(\prod_{a=u+1}^{u+H}a\right)
+ \le \frac H{q-1}+\left\lfloor\frac{\log(u+H)}{\log q}\right\rfloor
+\]
+by counting multiples of each prime power. The logarithmic contribution from the primes \(q\le H\) is therefore at most
+\[
+ H\sum_{q\le H}\frac{\log q}{q-1}+\pi(H)\log(u+H)
+ =H\log H+O(H)+\pi(H)\log(u+H).
+\]
+The full product has logarithm at least \(H\log u\). Each label contributing a larger prime contributes at most \(\log(u+H)\) to the remaining logarithmic mass. Hence
+\[
+ J\ge\frac{H\log u-H\log H-O(H)}{\log(u+H)}-\pi(H)
+       \ge(1-\alpha-o(1))H.
+\]
+This gives (3). In particular for an interval below \(p\), near \(p\), and of length \(p^\alpha\), the modulus \(p^2\) gives a local bound \(\gg_\alpha H^{2/3}\) with no prime-counting logarithmic loss. One still cannot conclude that any specified value is missing.
+
+## 3. A consequence for fixed finite prime ranges and varying shifts
+
+Let \(N\) be large. Among squarefree positive integers \(c\), the relative natural density of those admitting a row \(j\in[N,3N)\) and prime \(2N<p<3N\) such that \(v_p(j!+c)=2\) is at least
+\[
+                         \gg N^{-1/3}(\log N)^{-5/3}. \tag{4}
+\]
+The same assertion holds without restricting \(c\) to be squarefree.
+
+Indeed for every such \(p\), apply the first graph construction to rows \(N\le j<p\) and the prime transition labels \(N<q<p\). There are \(\gg N/\log N\) such labels by the prime number theorem, uniformly in \(p\), and thus at least \(b_p\gg(N/\log N)^{2/3}\) distinct unit classes \(j!\bmod p^2\). For each of these choose one representative row. The class \(c=-j!\bmod p^2\) has \(p\) lifts modulo \(p^3\); exactly \(p-1\) give valuation exactly two at that row. The chosen classes for distinct original residues are disjoint, and all are units. The local density at \(p\), among all integers, is at least \(b_p(p-1)/p^3\). Conditioned on squarefreeness it is at least \(b_p(p-1)/(p^3-p)\), since precisely \(p\) residue classes modulo \(p^3\) are excluded by squarefreeness.
+
+For this finite prime collection the local choices are independent by CRT; for the conditional version, each allowed residue class modulo the product of \(p^3\)'s has the same squarefree density, by the ordinary squarefree sieve at the remaining primes. Write \(\lambda_p\) for the displayed local lower bound. The probability of at least one qualifying row is at least \(1-\prod_p(1-\lambda_p)\ge1-\exp(-\sum_p\lambda_p)\). Summing over the \(\gg N/\log N\) primes in this range proves (4) (and \(\sum_p\lambda_p=O(1/\log N)\)). Taking a fixed number \(R\) of separated ranges at scales \(4^iN\), \(0\le i<R\), gives relative density \(\gg_R N^{-R/3}(\log N)^{-5R/3}\) of squarefree shifts with at least \(R\) distinct rows and distinct exact-square primes in the corresponding ranges. These are finite-range densities: the shifts may vary with \(N\), and no integer shift is shown to have infinitely many bad or good rows.
+
+The prime-power value-set result is logically separate from upper or lower bounds on the repetitions of factorial residues modulo \(p\) (see the [density-one result](factorial-residues-density-one.md)). It improves the lower count of available square-obstruction classes in a finite modulus but does not give a cross-prime estimate for one fixed target.
