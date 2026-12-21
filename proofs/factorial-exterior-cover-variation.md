@@ -182,3 +182,22 @@ The elementary capacity \(K_h\le h\) alone gives \(K=O(W^{2/3})\) consecutive ga
  \tag{11}
 \]
 Indeed for \(h=O(W^{1/3})\), the bound \(\binom{h}{d}\le 2^h\) in (9) gives \(K_h\le(h-\mu)_++o(W^{1/3})\). Thus for \(0\le s=O(W^{1/3})\) the number of consecutive gaps of excess at most \(s\) is at most \(s^2/2+o(W^{2/3})\). Integrate the complementary number of gaps over \([0,\sqrt{2K}]\); this bounds their total excess from below by \((2\sqrt2/3)K^{3/2}-o(W)\). Adding their minimum total length \(\mu K\) gives (11). This constraint applies to repeated owners; it cannot bound a prime that occurs on just one row.
+
+
+## Local spread cannot be caused by a few outliers
+
+Use the typical windows of (2), and select \(k=(\rho+o(1))H\) owners, \(0<\rho\le1\). Fix any \(u>0\). Every real interval of prime-coordinate width \(uH\log H\) contains at most \((4u+o(1))H\) of these assigned owners, **counted with multiplicity**. Indeed each distinct prime contributes at most two before charging an actual triple from \(U_x=o(H)\); the uniform prime-interval bound supplies at most \((2u+o(1))H\) primes. Errors are uniform in the interval position, including intervals placed arbitrarily high.
+
+For example, uniformly in any real center \(m\) and for every fixed \(s>0\),
+\[
+ \sum_{i=1}^k |p_i-m|^s
+ \ \ge\ \left(\frac{\rho^{s+1}}{(s+1)8^s}-o(1)\right)
+                    H^{s+1}(\log H)^s.
+\]
+Integrate the lower bound \((\rho-8t-o(1))H\) on the number outside radius \(tH\log H\) up to \(t=\rho/8\); a fixed fine grid in \(t\), then a limiting refinement, suffices for uniformity. Likewise, with the \(p_i\) in increasing order (repetitions retained), intervals between ranks \(i<j\) contain at least \(j-i+1\) entries. The same bound implies \(p_j-p_i\ge ((j-i)/(4H)-o(1))H\log H\) uniformly on rank separations at least \(\epsilon H\), for any fixed \(\epsilon>0\), by discretizing the interval widths. A Riemann sum and then \(\epsilon\downarrow0\) give
+\[
+ \sum_{i<j}|p_j-p_i|^s
+ \ \ge\ \left(\frac{\rho^{s+2}}{4^s(s+1)(s+2)}-o(1)\right)
+                         H^{s+2}(\log H)^s .
+\]
+Thus the necessary spread is present through the bulk of any covering assignment, rather than merely through its extreme primes.
