@@ -199,3 +199,25 @@ One further consequence of (12) is convergence of the weighted reciprocal sum
  \qquad (0\le\theta<\gamma_{e,\eta}).
 \]
 Indeed split into \(e^j\le u<e^{j+1}\) (here the base is Euler's number); the contribution of each block is at most a constant times \(\exp(-(\gamma_{e,\eta}-\theta-o(1))\sqrt{j\log j})\), and these bounds are summable. This even yields a stretched-exponentially small reciprocal tail with any smaller exponent. It does not preclude infinitely many individual squared-prime owners.
+
+
+## 6. Comparison with an optimal tame-fibre estimate (conditional)
+
+Even a much stronger bound on individual-prime congruences would not directly give the conjectured order of \(A(x)\). For example **if**
+\[
+ \sum_{p\le Y} \#\{1\le n<p:n!\equiv-1\pmod p\}
+ \ll Y(\log Y)^B
+\]
+for any fixed \(B\ge0\), then the same counting approach gives
+\[
+ A(x)\ll_B \frac{x\log\log x}{(\log x)^2}.
+\]
+This assumption is not proved here. Retain the earlier cutoff \(K\), choose \(D>B+4\) fixed, and for \(2\le k\le K\) set \(\log z_k=(L-D\log L)/k\). The lower least-prime count is then
+\[
+ \ll z_k^k(\log z_k)^B\le x L^{B-D},
+\]
+negligible after summing over \(k\). The high nonsquarefree and large-\(k\) contributions are again negligible. For the remaining all-large squarefree tuples, each prime is at most \(z_k^{1+C_k}\), where
+\[
+ C_k=\frac{kD\log L}{L-D\log L}.
+\]
+This tends uniformly to zero for \(k\le K\). The prime number theorem with its classical error term gives the prime harmonic sum on \([z_k,z_k^{1+C_k}]\) as \(O_D(C_k)\) uniformly: the error \(O(\exp(-c\sqrt{\log z_k}))\) is smaller than the least \(C_k\), of order \(\log L/L\). Thus (6) is bounded by \(O_D(xk/L)\, (D' k\log L/L)^{k-1}/k!\) for some fixed \(D'\). Using \(k!\ge(k/\exp(1))^k\), its sum is \(O_D(x\log L/L^2)\), by a geometric series. Further polynomial improvement requires using the actual joint congruence at several prime factors rather than just reducing the single-prime fibre exponent.
