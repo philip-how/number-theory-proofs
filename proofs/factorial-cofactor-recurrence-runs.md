@@ -238,3 +238,84 @@ The first term is less than \(1/2\) after choosing \(B\) sufficiently large in (
 uniformly, since \(H\ge2(t+1)s\). The last term is uniformly \(o(1)\) by \(M\le r!j^r,\ ts\le j/4,\ \log P=O(j)\) from (10), and Stirling. The norm argument applies irrespective of cyclotomic degree, so all equations are exact. Invertibility now forces \(M k_j=P Q(j)\), incompatible with (3) because the primes of \(M=t^r r!\) are at most \(n\) on late rows. This proves (10) and the stated consequence for variable periods.
 
 These restrictions rule out specified recurrent digit patterns, some with both moving coefficients and growing periods. They apply to genuine isolated square-owner cofactors; the proof does not imply that arbitrary cofactors must satisfy such a pattern, so no fixed-shift squarefree infinitude follows.
+
+## 7. Genuinely growing orders, with an order-linear prohibited length
+
+For polynomial-height owners the moving-recurrence theorem has a more general growing-order form. Fix \(K,A,C,c\) and assume \(P\le j^K\). Let \(J=\max(2,\max |b_k|)\) be the height of the integer recurrence (1), of order \(R\). Let its distinct characteristic roots have multiplicities \(m_1,\ldots,m_t\), and write \(m=\max_i m_i\). Both order and coefficient height can vary subject to
+\[
+                        t\,m\log(2RJ)=o(\log j).                     \tag{13}
+\]
+Then no suffix of length \(H\) satisfies that recurrence, where
+\[
+ s_i=\lceil K+A+m_i-1\rceil+3,\qquad D=\sum_i s_i,\qquad
+ H=D+\max_i s_i+R+2=O_{K,A}(R).
+\]
+In particular, if the coefficients and the maximum root multiplicity are bounded, this handles orders \(R=o(\log j/\log\log j)\) on runs of length \(O(R)\). For a single root of multiplicity \(R\), the cost in (13) is also \(R\log(2RJ)\); the actual recurrence coefficient height \(J\) still matters (for example, \((X-1)^R\) has exponentially growing coefficients). Uniformity is in the little-\(o\) hypothesis. The proof is independent of the number-field degree, which may grow with \(R\).
+
+### 7.1. Hermite interpolation with a degree-free denominator bound
+
+Let \(a=b_0\) and \(L=1+J\), and let \(q\in\mathbb Z[X]\) be the primitive squarefree part of the characteristic polynomial \(f\). Thus \(q\) has the \(t\) distinct roots \(\lambda_i\), leading coefficient \(A_q\) dividing \(a\), and Mahler measure \(\mathcal M(q)\le\mathcal M(f)\le\sqrt{R+1}\,J\). Indeed \(q\) divides the primitive part of \(f\) over the integers, and Mahler measure is multiplicative, at least one on each nonzero integer factor. The last bound follows from the coefficient Euclidean norm. The discriminant formula and Hadamard's bound on the Vandermonde matrix give
+\[
+ \left|\operatorname{Res}(q,q')\right|
+ =|A_q\operatorname{disc}(q)|,\qquad
+ \log|\operatorname{Res}(q,q')|=O(t\log(2RJ)).
+\]
+For the latter estimate, bound the determinant using column norms at most \(\sqrt t\,\max(1,|\lambda_i|)^{t-1}\); the leading coefficient in the discriminant then combines with the product of these \(\max\)'s to give \(\mathcal M(q)^{2t-2}\). The resultant is a nonzero integer. At every embedding and each root,
+\[
+ \left|\prod_{l\ne i}(\lambda_i-\lambda_l)^{-1}\right|
+ \le \exp(O(t\log(2RJ))).
+\]
+To see this, the full root Vandermonde has absolute value at least \(|A_q|^{-(t-1)}\) by the nonzero integer discriminant, while the Vandermonde excluding root \(i\) has norm bounded by Hadamard and the same Mahler measure. Their ratio gives the inequality. When \(t=1\) the product is empty and equal to one.
+
+We will also need an integer of controlled size that clears the denominator of this product. The integer resultant identity \(\mathcal U q'+\mathcal V q=\operatorname{Res}(q,q')\), with \(\deg\mathcal U<t\), gives
+\[
+ \left(\prod_{l\ne i}(\lambda_i-\lambda_l)\right)^{-1}
+                 = A_q\mathcal U(\lambda_i)/\operatorname{Res}(q,q').
+\]
+Each \(a\lambda_i\) is an algebraic integer, so \(|a|^t|\operatorname{Res}(q,q')|\) is a clearing integer. This uses only integer polynomial coefficients of the resultant identity, not a size bound on \(\mathcal U\).
+
+To bound the inverse initial-value matrix, first use the ordinary derivative columns \(W_{\ell,(i,k)}=(\ell-1)_k\lambda_i^{\ell-1-k}\) for \(0\le k<m_i\) and \(1\le\ell\le R\), with the usual derivative convention that this is zero when \(k>\ell-1\). The dual polynomials of degree \(<R\) are Hermite interpolation polynomials. Explicitly, put
+\[
+ B_i(X)=\prod_{l\ne i}(X-\lambda_l)^{m_l},\qquad
+ T_i(Y)=\prod_{l\ne i}\left(1+\frac{Y}{\lambda_i-\lambda_l}\right)^{-m_l}
+\]
+as a formal Taylor series at zero. The polynomial
+\[
+ H_{i,k}(X)=\frac{(X-\lambda_i)^k}{k!}
+        \frac{B_i(X)}{B_i(\lambda_i)}
+        \sum_{u=0}^{m_i-k-1} [Y^u]T_i(Y)\,(X-\lambda_i)^u
+\]
+has derivatives \(H_{i,k}^{(h)}(\lambda_l)=\delta_{i,l}\delta_{h,k}\) for \(0\le h<m_l\). This follows from the vanishing multiplicities at all other roots and the inverse Taylor truncation at \(\lambda_i\). Its ordinary coefficients therefore form the corresponding row of the inverse derivative-value matrix (with \(W\) as indexed above).
+
+Each term in the inverse Taylor expansion has denominator \(\prod_{l\ne i}(\lambda_i-\lambda_l)^{h_l}\) with \(\sum h_l=u\le m_i-1-k\), multiplied by signed binomial coefficients of size \(\prod_{l\ne i}\binom{m_l+h_l-1}{h_l}\). Including \(B_i(\lambda_i)\) the powers of individual inverse differences are at most \(m_l+h_l\le2m\). Factor the common \((\prod_{l\ne i}(\lambda_i-\lambda_l)^{-1})^{2m}\) out of each term; the remaining inverse factors are replaced by positive powers of differences. The total degree in the roots of these positive factors and the numerator polynomials is at most \(2m(t-1)+R\le3tm\). It follows that a common integer
+\[
+ (|a|^t|\operatorname{Res}(q,q')|)^{2m}\, |a|^{3tm}\,m!
+\]
+clears the algebraic denominators of all the Hermite coefficients. Its logarithm is \(O(tm\log(2RJ))\). Their conjugate sizes satisfy the same exponential bound: use the unweighted inverse-product bound above to power \(2m\), bound the positive-root polynomial factors by \((2+2L)^{3tm}\), and sum binomial weights at fixed \(u\) using
+\(\sum_{\sum h_l=u}\prod\binom{m_l+h_l-1}{h_l}=\binom{R-m_i+u-1}{u}\) when \(t>1\). This is at most \((2R)^{O(m)}\). For \(t=1\) the inverse series is simply one. The sum over \(u\le m\) and polynomial coefficient norms do not change the indicated order.
+
+The original initial-value matrix \(M_{\ell,(i,k)}=\lambda_i^{\ell-1}(\ell-1)^k\) is obtained from \(W\) by the block-triangular Stirling transformation
+\[
+ (\ell-1)^k\lambda_i^{\ell-1}
+       =\sum_{h=0}^k {k\brace h}\lambda_i^h W_{\ell,(i,h)} .
+\]
+The inverse transformation uses signed Stirling numbers and \(\lambda_i^{-h}\), of conjugate sizes \(\exp(O(m\log(2mJ)))\). Its denominators are cleared by \(|b_R|^m\) since \(b_R/\lambda_i\) is an algebraic integer by the reversed characteristic equation. Consequently the inverse \(M^{-1}\), at every embedding and for every multiplicity pattern, has all entries of magnitude at most \(\exp(O(tm\log(2RJ)))\) and a single positive rational integer clearing its denominators of logarithm \(O(tm\log(2RJ))\). The implied constants are absolute. This controls all initial coefficients in (5) by \(j^{A+o(1)}\) with a common clearing integer \(j^{o(1)}\), independent of the actual integer initial digits.
+
+### 7.2. Uniform Euler reduction and nonuniform Charlier orders
+
+The reduction (7) also has uniform bounds. For the \(k\)-th successive Euler derivative the coefficient polynomials of the \(g\) term and the polynomial part have degree at most \(k\) separately in \(j,\lambda\). Their combined coefficient \(\ell^1\) norm increases at most by a factor \(O(k+3)\) at each step, since differentiation multiplies each coefficient by its \(\lambda\)-degree at most \(k+1\), and the only new multipliers are \(j-\lambda\) and \(-1\). The boundary part is \(\lambda^{j-1}/j!\) times a polynomial of the same bounded \(j\)-degree and coefficient growth: differentiation of the monomial adds \(j-1\). Thus all these norms are \(\exp(O(m\log(2m)))\). Evaluations after (5) bound each \(g_{\lambda_i,j}\) coefficient \(B_i(j)\) by \(j^{A+m_i-1+o(1)}\), and the boundary by \(j^{A+m-1+o(1)}L^j/j!\). The previous clearing integer multiplied by \(|a|^m\) clears all the resulting \(Q_0,B_i\) coefficients and is still \(j^{o(1)}\). All little-oh bounds follow from (13), including the sum over the \(R\le tm\) terms.
+
+Now choose the nonuniform multiple indices \(\boldsymbol\nu_0=(s_1,\ldots,s_t)\), \(\boldsymbol\nu_l=\boldsymbol\nu_0-\mathbf e_l\) in Section 2. The proof of the constant determinant is unchanged: the first entry of row 0 is monic of degree \(D=\sum_i s_i\), and the diagonal remainder of column \(i\) has leading order \(x^{-s_i}\), so their product is the unique order-zero term. The off-diagonal and row-0 remainders have one extra order of decay in their respective column.
+
+We have \(L=j^{o(1)}\), \(D,H=O_{K,A}(R)=j^{o(1)}\), \(LD=j^{o(1)}\). In the beta-integral sum of Section 3, first-half ratios are at most \(2L(\nu_i+1)/(j-D)=o(1)\); second-half ratios are at most \(2L/(j-D-l)\). Until the final \(O(L)\) terms these ratios are at most \(1/2\). Those final terms can increase their predecessor by at most \(\exp(O(L\log(2L)))=\exp(j^{o(1)})\), dominated by the preceding geometric decay \(\exp(-\Omega(j))\). Thus the sum is bounded by a fixed multiple of its first term. The omitted reciprocal fringe is still negligible by the same Stirling bound, even after a factor \(\exp(O(j\log L))=\exp(o(j\log j))\). It follows that
+\[
+ |V_l(j)g_{\lambda_i,j}-U_{l,i}(j)|\le j^{-s_i+o(1)},\qquad
+ |V_l(j)|\le j^{D+o(1)}
+\]
+uniformly: \((2L)^D(\max_i s_i)!\) has logarithm \(O(tm\log(2RJ))=o(\log j)\), and \((j-D)^{-s_i}\le j^{-s_i}\exp(O(s_iD/j))\). The factor \(|a|^{2D}\) clears Charlier row denominators and is likewise \(j^{o(1)}\).
+
+The extended pattern at \(l<j\) has magnitude at most \(j^{A+m-1+o(1)}L^l\) from (5) and the uniform initial-value bounds. The tail of \(L^l/(j)_l\) after \(H\) is at most a fixed multiple of its first term by the same geometric-ratio proof, including the final \(O(L)\) factors. Because \(L^{H+1}=j^{o(1)}\) and \((j)_{H+1}=j^{H+1}\exp(O(H^2/j))\), the total prefix error is \(j^{A+m-1-H-1+o(1)}\). The Euler factorial boundary is negligible even after multiplication by \(j^{D+o(1)}P\), since \(D=j^{o(1)}\) and \(\log L=o(\log j)\).
+
+Multiply the exact-equation errors of Section 4 by the common clearing integer of size \(j^{o(1)}\). Each residual summand in column \(i\) has conjugate magnitude at most \(j^{K+A+m_i-1-s_i+o(1)}\), at most \(j^{-3+o(1)}\); summing \(t=j^{o(1)}\) such terms still tends to zero. The prefix-error term is at most \(j^{K+A+m-1+D-H-1+o(1)}=o(1)\) by the choice of \(H\). Factorial boundary errors vanish as above. The norm again forces exact equations, and the nonzero determinant yields \(k_j/P=Q_0(j)\). The clearing integer of this polynomial value is \(j^{o(1)}<P\), contradicting (3).
+
+Thus the order-linear forbidden run length and (13) hold even with unbounded field degree and arbitrary multiplicities. This strengthens the fixed-order digit complexity obstruction but still does not force a generic cofactor to possess a prohibited pattern.
