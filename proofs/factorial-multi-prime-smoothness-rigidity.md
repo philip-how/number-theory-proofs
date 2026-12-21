@@ -105,3 +105,19 @@ For any other prime \(q>Y\) not assigned, \(q\nmid M\); at a given pair either \
  O_C(n T\sum_{q>Y}q^{-r})=o(T),
 \]
 even with the sum taken over all integers \(q>Y\), since \(r\ge2\) and \(Y=\eta n\log n\). The rounding terms cost \(O_C(n V^{1/r})=o(T)\) by (3). Thus on each side a proportion \(1-o(1)\) of candidates survive, with the advertised height and count. No assertion follows that the particular middle base \(Z=n!\) has either chosen pattern.
+
+### A sharper height budget by switching the large divisor
+
+In (3) the term \((1+\delta)/r\) can be replaced by \((1+\delta)/(r+1)\), with all conclusions unchanged. This allows, for one fixed squarefree shift, an arbitrary mask on \(\lfloor\delta n\rfloor+1\) rows for every fixed \(\delta<2/13\) by taking the other costs sufficiently small. With no marks it allows any fixed \(\delta<2\) at square depth. The improvement uses only a count in the sparse progression, rather than summing rounding errors over all prime bases up to the square root.
+
+Here is the count. For a fixed pair \((j,c)\) the progression of candidate values on either one of the two sides has step \(B=M P_j\), residue \(b=Z_0P_j+c\bmod B\), and an interval at height \(V_j\asymp ZP_j\) of length \(\Delta_j\asymp Z^{1-\kappa}P_j\). Thus \(\Delta_j/B\asymp T\), and the entire interval lies between fixed positive multiples of \(V_j\). Write \(V=\max_j V_j=Z^{1+\delta+o(1)}\) and \(D=V^{1/(r+1)}\). For primes \(Y<q\le D\) not assigned to a marked pair, summing the same one-class estimate gives \(o(T)\) across all pairs, plus \(O_C(nD)\) rounding.
+
+For an unassigned prime \(q>D\), \(q\nmid B\): every prime factor of \(P_j\) is at most \(n+L<Y\) for large \(n\). Write a divisible value as \(q^r u\) and put \(g=\gcd(b,B)\), \(B'=B/g\). Then \(\gcd(u,B)=g\), so \(u=g v\) with \(v\) a unit modulo \(B'\), and \(q\) satisfies a single unit \(r\)-th power congruence modulo \(B'\). There are at most \((2r)^{\omega(B')}=Z^{o(1)}\) root classes: for each prime power this follows from the ordinary unit group structure, and \(\omega(B')=O(n)\) since primes in \(B\) are among those at most \(Y\) and the \(O(n)\) assigned primes. For each \(u\le O(V_j/D^r)\), the required \(q\) lies in an interval of length \(O_r(\Delta_j V_j^{1/r-1}u^{-1/r})\), by differentiating the \(r\)-th root. We may count all integers \(q\) in those classes. Summing length divided by \(B'\), plus one for rounding, over \(u=g v\) gives
+\[
+ Z^{o(1)}\left(\frac{V_j}{gD^r}
+    +\frac{\Delta_j V_j^{1/r-1}}{B'}\,
+       g^{-1/r}\left(\frac{V_j}{gD^r}\right)^{1-1/r}\right)
+ \ll Z^{o(1)}\left(\frac{V_j}{gD^r}
+                  +\frac{\Delta_j}{B}D^{1-r}\right).
+\]
+If the upper limit on \(v\) is below one, the sum is empty. The factor \(g\) cancels against the smaller modulus \(B'\) in the length term; no uniform estimate of \(g\) itself is needed. Summing over \(O_C(n)\) pairs and recalling \(V/D^r=D\), the combined errors beyond the \(o(T)\) term are at most \(Z^{o(1)}(D+T D^{1-r})\). The sharpened strict inequality makes this \(o(T)\). The assigned-prime depth adjustments are unchanged.
