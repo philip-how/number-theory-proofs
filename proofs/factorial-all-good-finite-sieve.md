@@ -277,3 +277,15 @@ This is a longer **certified** consecutive prefix than the earlier one at shift 
  9474183793901890148928618514525368591777965498465537608411913358540453763217791139689461416123681733506929267
 \]
 after extracting the known primes. Its unrestricted squarefreeness is unresolved. Both original fixed-translate problems remain open.
+
+
+### Stronger exact prime cutoffs via a 16-torsion elliptic curve
+
+The [elliptic-order proof and checkers](factorial-residual-elliptic-order-certificates.md) now establish unconditional lower bounds on **every** prime factor of both unresolved residuals:
+\[
+ \begin{array}{ll}
+ \text{row }79,\ c=40781: &p>1\,633\,629\,443\,725,\\
+ \text{row }76,\ c=209: &p>4\,084\,075\,958\,177.
+ \end{array}
+\]
+Each bound passed two independent exact implementations (native GP elliptic arithmetic/resultant, separately explicit affine arithmetic and product/remainder trees) with different giant packet sizes. This strengthens the earlier row-76 cutoff and the small-prime screen at row 79, without giving complete factorizations. Both residuals remain composite and unresolved; the respective consecutive squarefree prefixes remain 78 and 75.
