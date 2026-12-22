@@ -131,3 +131,27 @@ When \(t=1\), instead use the product of the two rational expressions for each o
 The coordinate at 2 has squared weight \(w_2=e_2\log2/W\asymp1/\log X\). Choose \(\sigma\) sufficiently small; for all sufficiently large \(X\) the absolute pairwise inner products are at most \(w_2/2\). For \(J\) representatives the largest Gram eigenvalue is at least \(Jw_2\), from the rank-one contribution of this coordinate, and at most \(1+(J-1)w_2/2\), by absolute row sums. Hence \(J=O(\log X)\). Restoring the bounded group sizes, the \(O(\log X)\) windows and the polylogarithmic inventory proves (5).
 
 For the factorization consequence, both \(k\) and \(D=k^2\delta^2+kc\) are at most a fixed power of \(X\) if \(k|a-b|\le m^{A_1}\). Apply (5) with \(z=ks\). This concerns very small cofactors of very close factors. It neither excludes most pairs of intermediate factors nor proves the desired fixed-shift squarefree infinitude.
+
+## More generally: exponentially sized coefficients with small kernels
+
+The same proof in fact gives an inventory of normalized classes, not merely a row count. There is a small absolute constant \(\tau>0\) such that, for each fixed \(A>0\), the number of distinct pairs
+\[
+\left(t,\frac{k m!}{D}\right),\qquad
+ X\le m\le 2X,\quad z^2=k m!+D,\quad
+ \log(kD)\le\tau X,\quad t=\operatorname{sf}(D)\le X^A,
+\tag{6}
+\]
+with positive integral \(k,D,z\), is \(O_A((\log X)^{B_A})\). In particular if the logarithmic height is restricted further to \(S\le\tau X\), the number of rows admitting such a triple is
+\[
+O_A\big((1+S/\log X)(\log X)^{B_A}\big).
+\tag{7}
+\]
+This includes \(S=X^\gamma\) for every fixed \(0<\gamma<1\), with density-one exclusion of this small-kernel class.
+
+To check the extension, the common polylogarithmic inventory of \(t\) for exponentially wide residuals follows from the prime-shell argument in the [exponential near-square note](factorial-exponential-near-square-count.md). The local-square condition here still holds modulo \(m!\), independently of \(k\), and the same shells can be used throughout the dyad since \(m\ge X\). Choosing \(\tau\) small ensures \(v_2(D)+3<v_2(m!)\), so the prime 2 is retained. The omitted weighted prime mass and the valuation comparison losses are now \(O(\tau X)\) instead of \(O_A(\log X)\). Expanding \(E_{\alpha\beta}\) gives the same factorial cancellation and replaces the embedding error by \(O(H\log X+\tau X+1)\), since \(\log(k_iD_i),\log(k_jD_j)\le\tau X\). Its nonvanishing proof works for two different representatives at the same row too, using \(P=1\). Choosing \(\tau,\sigma\) sufficiently small, the Gram proof therefore bounds the number of distinct normalized classes per kernel per window by \(O(\log X)\), even when all triples rather than one per row are used. Restoring the polylogarithmic inventory and windows proves (6).
+
+Two rows \(i<j\) in the same class obey \(j!/i!=k_iD_j/(k_jD_i)\le e^{2S}\), hence differ by at most \(2S/\log X\). This proves (7). On each individual row, with \(D=t w^2\), a class fixes \(z/w\). If \(z/w=u/v\) in lowest positive terms, then every triple on that row and class has \(z=\lambda u,w=\lambda v,k=\lambda^2(u^2-tv^2)/m!\). The least positive \(\lambda_0\) making \(k\) integral is obtained by taking, at each prime in the denominator of \((u^2-tv^2)/m!\) in lowest terms, half its valuation rounded up. All allowed \(\lambda\) are multiples of \(\lambda_0\). Thus (7) also bounds the number of row-specific primitive triples, meaning those which are not proper integral dilates \((z,w,k)\mapsto(jz,jw,j^2k)\) of another triple.
+
+For original factorizations \(m!+c=kab\), fix \(c>0\) and require distinct odd **coprime** positive factors \(a,b\). The normalized ratio \(\rho=k m!/D=m!/(k\delta^2+c)\) determines \(k\delta^2=m!/\rho-c\). Since \(ks^2=m!+c+k\delta^2\), it determines the positive ratio \(\delta/s\), and hence the reduced ratio of the two ordered factors \((s-\delta)/(s+\delta)\). Coprimality makes the ordered pair unique; \(k\) is then determined. Consequently (7) counts all such coprime pairs (including all distinct odd prime pairs), not merely their rows. In the polynomial case no kernel restriction is needed and the total number of coprime pairs with \(k|a-b|\le m^{A_1}\), for any fixed \(A_1\), is polylogarithmic per dyad.
+
+These are strong restrictions on near-square discriminants from small cofactors and close factors. They still allow arbitrary intermediate square owners on factorial rows.
