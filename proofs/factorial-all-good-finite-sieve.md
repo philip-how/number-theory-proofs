@@ -399,3 +399,12 @@ Together with the previously found factors \(174464214983\) and \(17000650181\) 
 
 
 **Additional isolated rows at the 90-prefix shift.** For the same fixed shift \(138639817875610655890691436317\), separate static ECPP certificates now verify rows [93 and 96](../checks/factorial-c138639817875610655890691436317-isolated-93-96-ecpp.gp) and [95 and 97](../checks/factorial-c138639817875610655890691436317-isolated-95-97-ecpp.gp). Each file also verifies permanence of internal clearance. They passed full exact row product, factor distinctness and GP 2.17.2 certificate checks; their SHA-256 values are respectively `3497d4f96c232dc0492ce579c1dea877aadb6fb0e3e50446930bed0d5abff385` and `fe7b9b034798cd6531a8ddf7aa440d80505c4b51af8a45237f9d5786948e62f5`. These isolated rows are not a consecutive extension across the unresolved gaps.
+
+
+**Extension to 91 consecutive rows.** CADO-NFS factored the remaining row-91 composite exactly:
+\[
+514092246887759769948705466569436584828920540808692086485514595289162506964376263780793763740068431
+=210984137127978352161335585039690630513162729\cdot
+2436639331685503367810522793751051322655954701514418039.
+\]
+Both factors, and the earlier prime \(2713656977293\), together with the small factors complete row 91. The [91-row static ECPP certificate](../checks/factorial-c138639817875610655890691436317-rows-91-ecpp.gp) independently certifies all \(1\le n\le91\), with 331 distinct prime factors and 246 stored primality certificates, largest 96 digits, and permanent internal clearance. PARI/GP 2.17.2 executed the certificate successfully; independent Python checks verified the exact integer products and distinctness. SHA-256: `045b4c7db27206c533fdadd81e71217895d907f42bee08a9fd4b8bc5285a34e1`. Row 92 remains unresolved at this stage. Additional independent ECPP certificates verify isolated rows [98](../checks/factorial-c138639817875610655890691436317-isolated-98-ecpp.gp) and [100](../checks/factorial-c138639817875610655890691436317-isolated-100-ecpp.gp); these are not consecutive extensions beyond the gap.
