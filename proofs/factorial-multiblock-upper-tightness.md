@@ -258,3 +258,47 @@ But \(a=d(3m-1)-e\equiv-d-e\bmod m\) and
 \(b=d(3m-2)-e\equiv d-e\bmod(m-1)\). If \(e\ne d\), using \(e\ll d\) from (16) and \(m^2<n\) yields \(P\ll d^6\ll R_*^6\). The lower estimate in (15) gives \(P\gg m^4/n\gg n/R_*^2\), hence \(R_*\gg n^{1/8}\). The remaining exceptional possibility \(e=d\) is impossible: \((e,d)=(b,d)=1\) gives \(e=d=1\), so putting \(z=m-1\) gives \(b=3z,a=3z+1\) and \(P=z(9z+1)\). The same gcd bound gives \(P\le8z\), a contradiction.
 
 Since \(\operatorname{rad}(n(n-1))=(n-1)/R_*\), this proves (14). The named classical abc inequality applied to \(1+(n-1)=n\) implies \(n\ll_\epsilon\operatorname{rad}(n(n-1))^{1+\epsilon}\); choose any fixed \(0<\epsilon<1/7\) to contradict (14) for sufficiently large \(n\). That proves the finiteness claim using this explicitly identified input, not a new proof of abc.
+
+
+### Quantitative nine-consecutive-triple estimate
+
+The argument in §2 gives an unconditional power saving:
+\[
+       \#\{n\le X:\text{a nine-factor consecutive-triple cube at }n\}
+                           \ll_\epsilon X^{34/35+\epsilon}.
+\]
+To see this, keep the notation of §2 but allow the repeated-part bound \(R\le R_1=X^\eta\). The exceptional count is \(O(X^{1-\eta/4})\), since one of the two square-root square parts must exceed \(X^{\eta/4}\) if \(R>X^\eta\).
+
+With \(u,v,a_0,b_0,d\) as in §2 we have \(a,b\ll R_1 l,\ d\ll R_1\). More sharply,
+\[
+  uv\ge n(n-1)/(gR_1)\gg a^3/(R_1 l),
+     \qquad a_0b_0=ab/(uv)\ll R_1 l/a\ll R_1 .
+\]
+The nonzero fraction difference bound in §2, using \(a/g\) through \(ga=nml/a^2\), gives \(l^2\ll R_1 m\le R_1 X\). Thus \(a\ll R_1^{3/2}\sqrt X\).
+
+For \(l\ge L\), enumerate the triples \((a_0,b_0,d)\) with \(a_0b_0\ll R_1,d\ll R_1\), and \(u\) between \(L/a_0\) and \(O(R_1^{3/2}\sqrt X/a_0)\). Then \(v=(a_0u-d)/b_0\asymp a_0u/b_0\). The CRT count for \(n\) is \(O(Xb_0/(a_0u^2)+1)\). Summing over \(u\), provided \(L\gg R_1\), gives \(O(Xb_0/L+R_1^{3/2}\sqrt X/a_0)\) for each triple. Summing over the triples gives
+\[
+                  O(R_1^3 X/L+R_1^{7/2}\sqrt X).
+\]
+For \(l\le L\), enumerate \(l,a,d\), with \(a\ll R_1l,d\ll R_1\), requiring \(O(R_1^2 L^2)\) choices. These determine the reduced rational ratio \(C/D=nm/((n-1)(m-1))>1\), so
+\[
+              ((C-D)n-C)((C-D)m-C)=CD .
+\]
+The ordinary divisor bound gives \(X^{o(1)}\) pairs per such choice, since \(C,D\) have polynomial height in \(X\). The total count is therefore
+\[
+ O(X^{1-\eta/4}+R_1^3X/L+R_1^{7/2}\sqrt X)
+                   +(R_1^2L^2)X^{o(1)}.
+\]
+Taking \(\eta=4/35\), \(L=X^{13/35}\) yields the assertion.
+
+### General higher powers of the two-ratio product
+
+The obstruction in §5 has a particularly short counterpart for every integer \(r\ge4\). If
+\[
+          \frac n{n-1}\frac m{m-1}=(a/b)^r,\qquad n>m\ge2
+\]
+in lowest terms, then unconditionally
+\[
+                         \operatorname{rad}(n(n-1))\ll_r n^{4/(r+1)}.
+\]
+In fact write \(nm=g a^r,(n-1)(m-1)=g b^r\), \(R_*=(n-1)/\operatorname{rad}(n(n-1))\). Exactly the denominator product argument of §5 gives \(a^{r-2}\ll R_*m\), and \(a>m\) because \(a/b< m/(m-1)\). Thus \(m,a\ll R_*^{1/(r-3)}\). The positive integer \((m-1)a^r-mb^r=mb^r/(n-1)\) gives \(n\ll m b^r\ll R_*^{(r+1)/(r-3)}\), as claimed. The named checked abc input consequently gives finiteness for every \(r\ge4\) as well. This last statement is about two consecutive *ratio* blocks, realized by weighted factorial triples of total weight \(2r\) for \(r>3\); it is not a statement about general distinct factorial \(r\)-th power products.
