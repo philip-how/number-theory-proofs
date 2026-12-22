@@ -87,3 +87,29 @@ Two useful consequences follow:
   Here the selected rows can be dispersed over the entire dyad rather than restricted to a consecutive interval of length \(X^\beta\).
 
 The number of residual primes is at least this rank, but the rank assertion is stronger than the corresponding support count. These bounds rule out low-rank cofactor inventories of certain hypothetical moderate-height square covers. They do not establish that such a cover is impossible or that any fixed shift has infinitely many entirely squarefree terms.
+
+
+## 3. Uniform short relations at every actual owner height, with repeated labels allowed
+
+There is a complementary restriction with no distinct-prime assumption and no polynomial height cutoff. For a fixed signed \(c\), every nontrivial relation among chosen actual exterior repeated-prime-power cofactors in \(X\le n_i\le 2X\) has
+\[
+                         \sum |a_i|\gg_c\log\log X.              \tag{6}
+\]
+This version allows an arbitrary number of selected distinct rows, arbitrary depths \(e_i\ge2\), and the same exterior prime at several rows.
+
+First consider a relation among the *full* normalized shifted values, \(\prod_i S_i^{a_i}=1\). Set \(T=\sum|a_i|\), \(V=\prod_i M_i^{a_i}\), and \(E=\sum_i a_i\log(1+s/M_i)\). For \(T=o(\log\log X)\), the earliest active row dominates: its term has absolute size at least \((1-o(1))/M_*\) while all later terms contribute \(O(T/(XM_*))\). Thus \(E\ne0\), but \(|E|\ll T/M_0\). The relation would give \(V=\exp(-E)\ne1\). In lowest terms \(U/W=V\), its height satisfies
+\[
+ L=\log\max(U,W,|U-W|)\le (2+o(1))T L_0+O(1),
+ \qquad |U-W|\ll (T/M_0)e^L.
+\]
+All primes in \(UW\) are at most \(2X\). The logarithmic radical deficit of the primitive triple \((U,W,|U-W|)\) is therefore at least
+\[
+ L_0-\log T-\vartheta(2X)-O(1)=(1-o(1))L_0.
+\]
+Also \(L\ge L_0-\log T-O(1)\). The effective bound (3) forces \(L\gg L_0\log\log X\), contradiction. The same calculation, with a small enough fixed implied constant, shows \(T\gg_c\log\log X\) for every full-value relation.
+
+Now suppose \(\prod_i Q_i^{a_i}=1\) for \(T=o(\log\log X)\). The actual repeated-factor deficit theorem in the [checked abc note](factorial-radical-deficit-checked-abc.md), equation (5), gives \(e_i\log p_i=O_c(L_0/\log\log X)\) uniformly over every chosen depth and height (use \(e_i\le2(e_i-1)\)). Consequently \(P=\prod p_i^{e_i a_i}\) has height \(o(L_0)\), whereas \(P\equiv s^{\sum a_i}\pmod{M_0}\). A rational of height \(o(L_0)\) with denominator coprime to \(M_0\) cannot differ from this sign: its nonzero numerator difference would be divisible by \(M_0\). Hence \(P=s^{\sum a_i}=1\). This would be a relation among the full \(S_i\), already excluded. The small-fixed-constant version of the same argument proves (6).
+
+The argument also allows a rational product \(R=\prod Q_i^{a_i}\) with \(h(R)=o(L_0)\) when \(T=o(\log\log X)\): apply the congruence to \(PR\), then the full-value contradiction. In particular no such nontrivial product can have subfactorial logarithmic height. This last restriction retains arbitrary gaps and all actual owner heights, but its coefficient budget is much smaller than (4) in the polynomial-height distinct-prime setting.
+
+An independent AI audit confirmed Sections 1–2. The effective abc input is precisely the one specified there; no new proof of that input is asserted.
