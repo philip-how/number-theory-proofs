@@ -68,3 +68,25 @@ This is impossible. Thus one nonconstant group cannot occur, proving the lower b
 The proof uses the polynomial nature of the arguments in an essential way. We do **not** assert that fewer than six distinct factorials have only finitely many cubic representations with unrestricted integer arguments. In particular, four- and five-factor sporadic or sparse nonpolynomial cube products are not excluded by the argument.
 
 The identity and lower-bound argument were independently checked by AI mathematical reasoning. No human peer review, Lean formalization, or priority claim is asserted.
+
+
+## 3. The six-factor minimum even on arbitrary infinite parameter subsequences
+
+There is also a stronger version of the lower bound, using the pointwise support theorem cited above and classical finiteness of integral points rather than the elementary universal-identity carry argument. The product need only be a perfect \(r\)-th power at **infinitely many** sufficiently large integral parameter values, not at every large parameter. Then the same lower bound \(2r\) nonconstant arguments holds when \(r\ge3\).
+
+Indeed, along any such unbounded subsequence the pointwise support theorem still forces the count of every nonconstant additive-constant group to be divisible by \(r\): the gaps between distinct groups grow at least linearly in the parameter, faster than the subpolynomial support bound. If fewer than \(2r\) nonconstant arguments occur, there must be exactly one group of \(r\), with residual expression
+\[
+          C\prod_{j=1}^h(P(t)+j)^{w_j},
+       \quad h\ge r-1,\quad w_1=r-1,\quad w_h=1
+\]
+as before, where \(C\) is a fixed constant factorial product. Distinct factors \(P(t)+j\) and \(P(t)+k\) have gcd dividing \(|j-k|\). Thus at every prime outside the finite set of primes dividing \(C h!\), the valuations of both extreme factors \(P(t)+1\) and \(P(t)+h\) must be multiples of \(r\), since their corresponding weights are units modulo \(r\). There exist positive integers \(A,B\) supported on this finite set with all prime exponents in \(\{0,\ldots,r-1\}\), and positive integers \(x,y\), such that
+\[
+              P(t)+1=A x^r,\qquad P(t)+h=B y^r.
+\]
+There are finitely many choices of \(A,B\). At least one pair must therefore occur infinitely often, giving infinitely many distinct positive integral solutions to
+\[
+                         B y^r-A x^r=h-1.
+\]
+For fixed nonzero \(A,B,h-1\), this is a smooth affine diagonal curve whose projective closure is the smooth degree-\(r\) plane curve \(B Y^r-A X^r=(h-1)Z^r\). Its genus is \((r-1)(r-2)/2\ge1\), so Siegel's theorem on integral points gives a contradiction. For \(r=3\) one may instead apply Thue's finiteness theorem directly if \(A/B\) is not a rational cube; if it is, the equation reduces to a fixed nonzero difference of cubes and is also finite.
+
+Thus six distinct polynomial arguments remain necessary for cubes even if the product is required to be a cube only along an arbitrarily sparse infinite subsequence. The explicit degree-six construction meets this bound. This strengthened statement uses the pointwise support theorem and classical integral-point finiteness; it does not require the factorial identities to hold on all integers. It still does not exclude infinitely many unrestricted integer factorial tuples, since those need not lie in any single fixed polynomial template.
