@@ -184,3 +184,21 @@ Consequently the maximal orders are free as O_K-modules at every sufficiently la
 In particular if C is cube-free (so each positive e_P is one or two), C_* is the unit ideal and R is precisely the product of the actual oriented prime ideals with valuation exactly two. If their product has a nontrivial odd-order component in the class group, no level of this tower is monogenic over Q by ANY generator. For D=n or 2n with n odd≥3, Section 5 simultaneously shows that there are no common index divisors; this odd-class obstruction is then genuinely global rather than a single unavoidable index prime. The class condition on the actual repeated primes remains unknown and is not claimed to hold for every W owner.
 
 At m=2 there is one additional exact converse for **relative** monogeneity only. Equation (8) then reads O_L=O_K ⊕ 𝔞_1^(−1)θ, with 𝔞_1=prod_P P^floor(e_P/2). A relative power basis over O_K necessarily gives a free module and hence requires 𝔞_1 principal. Conversely, if 𝔞_1^(−1)=(γ), then O_L=O_K⊕O_Kγθ=O_K[γθ]: the element γθ is integral, and its square γ²u belongs to O_K. Therefore relative monogeneity of the quadratic level is equivalent to principality of the square-divisor ideal 𝔞_1. It does not follow that this relative generator is an absolute power generator over Z.
+
+
+## 7. Relative tower transitions and monomial generators
+
+Put (L_j=K(	heta_j)), (	heta_j^{2^j}=u), choosing compatible roots at every (jge0), in particular (	heta_0=u). For integers (0le j<k),
+
+    O_(L_j)[θ_k] = O_(L_k)  if and only if  e_P | 2^j for every P|u.       (12)
+
+To prove this, above any odd prime P with e=e_P>0, the ramification index of every Q in L_j above P is (2^j/g_j), where (g_j=gcd(2^j,e)), by the local factorization in Section 3 (also valid at j=0). Hence (v_Q(	heta_j)=e/g_j). The binomial (	heta_k^{2^{k-j}}=	heta_j) has unit exponent at Q, so the same tame local index formula proves that the relative order is maximal precisely when (e/g_j=1). Unit branches have zero index automatically. At 2, the original order over K is already locally maximal, and its containment in the relative order proves the latter maximality as well. The local conditions give (12). In particular if C is cube-free, every transition strictly above the first quadratic level is maximal in this sense, and the absolute specified index is (I_{2^k}=I_2^{2^{k-1}}) by (1).
+
+There is also an exact criterion for fixing the original relative order with a single monomial. Let (m=2^k), (1le j<m), (gcd(j,m)=1), and (gammain K^*). Then (eta=gamma	heta^j) is integral and (O_K[eta]=O_L) if and only if
+
+    j e_P mod m ∈ {0,1} for every P|u,
+    (γ) = 𝔞_j^(-1),                                                     (13)
+
+with least nonnegative residues and the coefficient ideals of Section 6. Bézout shows that β generates L over K. At every odd place its (m)-th power is (gamma^m u^j), whose valuation is (m v_P(gamma)+je_P). Integrality is equivalent to nonnegativity of this valuation. The tame index formula for the resulting binomial says that the power order is maximal exactly when the valuation is zero or one, which is equivalent to the two stated conditions locally; at odd unit places the required valuation of γ is zero. At 2, θ is a unit, and (	heta^j) generates the same local order as θ, since (	heta^m=u) is a unit and (gcd(j,m)=1). Its inverse belongs to its unit power order by the binomial relation. Scaling its powers by γ thus preserves the maximal basis exactly when γ is a local unit (integrality already requires nonnegative valuation there). This completes the ideal criterion by local-global equality.
+
+For example, when (m>max e_P), an even repeated e_P prevents every such monomial cure, because (je_Pmod m) is a nonzero even integer. And if any e_P=1, the first condition forces j=1, so the presence of any other repeated e_P<m prevents a monomial cure as well. These are restrictions on monomial generators only, not arbitrary linear combinations of the integral basis. Neither (12) nor (13) excludes an unrestricted Wieferich square owner.
