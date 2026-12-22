@@ -149,3 +149,37 @@ This deals with all remaining cases. Together with (3), it proves the theorem: t
 The same reasoning has a slightly broader formulation. The kernel need not be exactly \(\operatorname{sf}(a!)\): for a fixed length, it suffices that it be supported on primes at most \(a\), and that the total logarithmic weight of the primes missing from it in \((a/2,a]\) is \(o(a)\). All fixed positive-density Chebotarev or CRT witness sets still intersect the top prime support for large \(a\); the owner density-zero bounds are upper bounds among all primes at most \(a\). This also ensures \(\log N\gg_H a\). The unconditional length-four profile-A mass argument uses these same witness and support properties in its density-zero step. Thus under this near-saturation premise the exclusion of two fixed small kernels continues to hold.
 
 No argument here proves the nonexistence of type \(F_3\) intervals having fewer than two smooth positions. The external abc statement was checked from its Lean statement and the named verifier's published results; we did not rerun its large formal proof artifacts. Our deductions, including the normal-closure Kummer step and the exceptional spacings, were independently checked by AI mathematical reasoning.
+
+## 6. An additional fixed-length height restriction from the same abc input
+
+For completeness, the classical polynomial radical consequence of abc admits a particularly elementary construction for this fixed rational root set. It gives, for any fixed \(H\ge3\),
+\[
+ \operatorname{rad}\left(\prod_{j=1}^H(N+j)\right)\ge N^{H-1-o(1)},\qquad
+ \operatorname{sf}\left(\prod_{j=1}^H(N+j)\right)\ge N^{H-2-o(1)}.
+ \tag{9}
+\]
+We spell out the construction to avoid assuming a stronger Vojta statement.
+
+Normalize the rational roots \(-1,\ldots,-H\) by an affine map to \(H\) distinct rational numbers in \([0,1]\), including the endpoints. For any as-yet-unmapped rational value \(\lambda=u/(u+v)\) strictly between 0 and 1, with positive integers \(u,v\), use
+\[
+        P_\lambda(X)=
+           X^u(1-X)^v/(\lambda^u(1-\lambda)^v).
+\]
+It sends \([0,1]\) to \([0,1]\), sends both 0 and 1 to 0, and sends \(\lambda\) to 1. All its finite critical values belong to \(\{0,1\}\), as can be seen directly by differentiating. Composing finitely many such polynomials sends every original root to 0 or 1: at each step fewer distinct values remain outside those endpoints. The resulting rational polynomial \(B\) of some fixed degree \(d\) has only 0 and 1 as finite critical values, since compositions preserve this property when both endpoint values are again endpoints.
+
+The distinct roots of \(B(B-1)\) are exactly \(d+1\) in number. Their total multiplicity is \(2d\), while their excess multiplicity is the full degree \(d-1\) of the derivative: every critical point is in one of those two fibers. After undoing the affine map the squarefree part of this product is therefore a constant times
+\[
+          \prod_{j=1}^H(N+j)\,Q(N)
+\]
+with a fixed rational polynomial \(Q\) of degree \(d+1-H\). Clear fixed denominators in the identity \(B-(B-1)=1\) after evaluating at the affine image of \(N\). The two large terms have size \(\asymp N^d\), and their gcd divides a fixed nonzero constant. Their radical is bounded by a fixed factor times the radical of the product of the distinct polynomial factors just identified, hence by
+\[
+       O\!\left(\operatorname{rad}\!\left(\prod_{j=1}^H(N+j)\right)
+                         N^{d+1-H}\right).
+\]
+Applying the attributed abc inequality with arbitrarily small fixed exponent gives the first part of (9); the second follows from \(\operatorname{rad}(F)\le\sqrt{F\operatorname{sf}(F)}\). This is another proof of the three-position lower bound used above.
+
+In particular, for type \(F_3\) and fixed \(H\ge4\), since \(\log\operatorname{sf}(a!)=(\log2+o(1))a\), (9) imposes
+\[
+              \log N\le\left(\frac{\log2}{H-2}+o(1)\right)a.
+\]
+Together with \(D\le(N+H)^H\) we get the lower bound \((\log2/H+o(1))a\). If one term has a bounded smooth kernel, the product of the \(H\) term kernels has only \(H-1\) unbounded factors; its logarithm is \(\log D+O_H(1)\), giving the better lower bound \((\log2/(H-1)+o(1))a\). These height bounds do not exclude the remaining zero- or one-smooth cases.
