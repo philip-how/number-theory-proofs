@@ -1,7 +1,7 @@
 // Independent positive-row audit, not an exhaustive enumeration.
 // Input rows c d t omega(c) from factorial-rich-smooth-shift-screen.
 // Verify d,t product/factors, every internal p by direct p^2 recurrence
-// (not Wilson compression), and all exterior p<=1009 through row 110.
+// (not Wilson compression), and all initial exterior p<=1009 through min(2p-1,221).
 #include <bits/stdc++.h>
 using namespace std;using U=__uint128_t;
 static U parse(const string&s){U a=0;for(char c:s)a=a*10+c-'0';return a;}
@@ -33,7 +33,7 @@ int main(int argc,char**argv){
       for(int n=1;n<2*p;n++){r=r*n%m;if(r==target)abort();}
     }
     for(int p:primes){if(p>EXT)break;uint64_t m=1ULL*p*p,r=1,target=(m-c%m)%m;
-      for(int n=1;n<=110;n++){r=r*n%m;if(r==target)abort();}
+      for(int n=1;n<min(2*p,222);n++){r=r*n%m;if(r==target)abort();}
     }
     checks++;
  }
