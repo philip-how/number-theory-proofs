@@ -1,0 +1,94 @@
+# Large independent power classes of actual factorial quotient residues
+
+AI-assisted proof note, 22 December 2026. We use the [Alpöge–Anonymous–Claude number-field abc inequality, independently kernel-checked by Andrew Sutherland](https://math.mit.edu/~drew/alpoge-anon-claude/projects/13-abc-number-fields/). Specifically the published [AbcInequalityFields statement](https://raw.githubusercontent.com/AndrewVSutherland/alpoge-anon-claude/main/statements/AbcInequalityFields.lean), SharpInequalityAllDegrees, controls the absolute height of x by (1+ε) times its normalized radical plus log root discriminant, with a constant uniform for each bounded degree. We do not claim a new proof of that theorem. The conclusions concern many genuine cofactor residues at an actual exterior square owner, not a proof that no owner exists.
+
+Fix nonzero signed integer c and integer r≥2. For positive integer v let core_r(v) denote its positive representative modulo rational rth powers with prime valuations in {0,…,r−1}, and rad denote product of distinct prime divisors.
+
+**Theorem.** Fix A>1 and ε>0. For every sufficiently large factorial row n and every actual exterior owner
+
+    n<p≤n^A,   p² | n!+c,
+
+there is a collection of ≫_{A,c,r} p² actual canonical residues of (n!+c)/p² at exact divisors of n!, each normalized by |c| to an integer v, with the following properties:
+
+1. Every v is n-rough (has no prime factor ≤n).
+2. All but at most two of the normalized residues before selection have
+       rad(core_r(v)) > (n!/|c|)^(1/(3r)−ε).
+3. After discarding o(p²) labels, their classes generate a free direct product of cyclic groups of order r in Q^*/Q^{*r}; each has order r detected by private prime coordinates. More precisely this proof gives positive proportion of p² independent classes, and full direct product for any fixed composite r as well.
+
+The same construction works for moderate superpolynomial owner heights as described below. These are genuine actual-origin constraints, rather than arbitrary representations of a residue modulo p².
+
+## 1. The canonical numerator
+
+Write C=n!/|c|, U=(n!+c)/(p²|c|)∈Z. These are integers for large n since p>n and p is coprime to c. Consider labels t in [5p²/4,7p²/4] supported on primes ≤y=√n. At polynomial p, the count of such labels is Θ_A(p²) by the classical Dickman–de Bruijn asymptotic (e.g. [Hildebrand's uniform theorem](https://www.sciencedirect.com/science/article/pii/0022314X86900132)); the parameter log(t)/log y stays in a fixed compact interval and the Dickman function is continuous and strictly positive there.
+
+Every such t and |c| divide n! simultaneously with ample spare valuation: v_q(t)=O_A(log n) at q≤√n whereas v_q(n!)≥√n−1, and q>√n do not divide t. Set F_t=n!/t. Then F_t/|c|=C/t is an integer divisible by every prime q≤n. The canonical cofactor residue at F_t is R_t=(n!+c)/p²−F_t, lying strictly in (0,F_t) by the central range for t and the insignificance of c/n!. Its normalized version is
+
+    v_t=R_t/|c|=U−C/t.
+
+All these integers are positive and distinct. For q≤n, C and C/t vanish mod q and p² U=C+sgn(c), so U and v_t are q-units. In particular v_t is n-rough. Also v_t≍C/p² uniformly. The exact difference identity is
+
+    v_t−v_u = C(t−u)/(tu).
+
+Every prime >n in such a difference divides t−u, whose log size is O(log p). Thus its radical outside n contributes only O(log p) to the logarithmic radical. This is an exact relation using the actual factorial quotient rather than an assumed distribution of its residues.
+
+## 2. Three small power-core radicals are impossible
+
+Fix three distinct labels t_1,t_2,t_3. Let D_i=core_r(v_{t_i}), let v_{t_i}=D_i z_i^r with z_i positive integers, and put
+
+    K=Q(ζ_r,D_1^(1/r),D_2^(1/r),D_3^(1/r)),
+    x_i=z_i D_i^(1/r).
+
+The number field is Galois of degree d≤φ(r)r³. We first prove a discriminant bound that needs no irreducibility assumption on the binomials. At rational q∤r the cyclotomic base is unramified, and the inertia subgroup in the Kummer extension is tame and cyclic, of exponent dividing r. Thus its ramification index e_q≤r; it is unramified if q∤D_1D_2D_3 by separability of the defining polynomial reductions. The tame local contribution to the log root discriminant is (1−1/e_q)log q. At q|r the uniformly bounded degree bounds the different exponent (for local ramification index e its exponent is at most e−1+e v_q(e)); the contribution is O_r(1). Hence
+
+    log |disc(K)|/d ≤ (1−1/r)Σ_i log rad(D_i)+O_r(1).            (1)
+
+Choose independent uniform phases e_i∈{0,…,r−1}, and write w_i=ζ_r^{e_i} x_i. Put X=w_1−w_2, Y=w_2−w_3, Z=w_1−w_3, all nonzero, with X+Y=Z. Every difference divides the corresponding rational power difference in the ring of integers, because w_i^r=v_{t_i}. Consequently the normalized radical of X/Z and X/Z−1 is at most
+
+    Σ_{q≤n} log q + O_r(log p) = O_r(n+log p).                 (2)
+
+Here the finite primes outside n can come only from the three differences t_i−t_j; normalization by degree controls the sum of norms of prime ideals over any rational prime by log q.
+
+Let G be the ideal gcd of X,Y,Z (equal to the gcd of X and Z). At each prime ideal 𝔮 above q≤n, all w_i are units. For q∤r the r phases are distinct modulo 𝔮 and every higher power; for fixed e_1, the event w_1≡w_2≡w_3 mod 𝔮^k imposes at most one choice each of e_2,e_3, with probability ≤1/r². At q|r, the same holds for k>v_𝔮(r): the distinct-root difference valuations are bounded by v_𝔮(r) because the product of the nontrivial 1−ζ_r^j is r. The omitted initial levels contribute at most log r in normalized log ideal norm. Whenever the three residues agree modulo 𝔮^k, their rth powers agree there, so k is at most the minimum valuation of the corresponding integer differences. For q>n there is no need for a phase saving, since the common valuation mass is at most the logarithm of one nonzero t_i−t_j, O(log p). Summing over all prime powers therefore gives
+
+    E[(log N G)/d] ≤ (1/r²)log C + O_r(log p+1).             (3)
+
+Indeed the total valuation mass of the integer gcd of the three differences is at most log C (each difference has absolute value ≤C). This shows that some choice of phases attains (3).
+
+At every complex embedding each |w_i|=v_{t_i}^{1/r}≍(C/p²)^(1/r). The magnitudes are distinct. The reverse triangle inequality and the difference of rth powers show
+
+    |σ(w_i−w_j)| ≥ |v_{t_i}−v_{t_j}|/[r max(v_{t_i},v_{t_j})^((r−1)/r)]
+                   ≥ C^(1/r) exp(−O_r(log p)).
+
+In the final bound we used |t_i−t_j|≥1 and t_i,t_j≍p². By the exact formula for absolute projective height of X/Z, summing the archimedean log max(|σX|,|σZ|) and subtracting normalized log norm of the gcd ideal gives, for the selected phases,
+
+    h(X/Z) ≥ (1/r−1/r²)log C−O_r(log p+1).                 (4)
+
+If all three rad(D_i)≤C^(1/(3r)−ε), (1) has leading coefficient at most
+
+    3(1−1/r)(1/(3r)−ε)=(1/r−1/r²)−3(1−1/r)ε
+
+times log C. Since (2) is O(n+log p)=o(log C), and the named number-field abc constant is uniform in the bounded field degree, choose its multiplicative slack sufficiently small in terms of r and ε. Then abc contradicts (4) as n→∞. Thus there can be at most two such small-radical labels. The argument actually needs log p=o(log C), and log p=O(n) to keep (2) negligible; neither condition poses any issue at polynomial or the moderate superpolynomial heights below.
+
+## 3. Large private coordinates and exact rank
+
+For a rational prime q>n, q∤C and q∤t. Since t v_t=tU−C, divisibility q|v_t is impossible if q|U and otherwise specifies one residue class of t mod q. Put H=2p². Over all integer t in the central interval (including those not smooth), the log radical mass from n<q≤H, summed over labels that are genuine integers, is bounded by
+
+    Σ_{n<q≤H} log q·(H/q+1) = O(H log H).
+
+By §2 all except at most two selected smooth labels have r-core radical log mass at least (1/(3r)−ε)log C, with ε chosen below 1/(3r). Consequently at most O_r(H log H/log C)=o(H) can have their entire r-core support below H. All others possess a prime q>H with valuation of v_t not divisible by r. Such a prime is private even among other labels: if q divides v_u then q divides C(t−u)/(tu), impossible since q>H>|t−u| and q∤Ctu.
+
+For prime r this proves independence immediately by private nonzero parity coordinates modulo r. For composite r apply §2 and the mass bound separately for each prime ℓ|r, removing o(H) labels in total. Every remaining label has, for each ℓ, a private prime with valuation not divisible by ℓ. If a product of powers of these v_t is an rth power, the coefficient of each label must therefore be divisible by each full prime-power factor of r (look at its private valuation that is a unit mod ℓ). This proves the stated direct product and full order r. The argument allows different private coordinates for different ℓ.
+
+## 4. A superpolynomial rank extension
+
+Fix c_0<1/2, and allow actual p>n with log p≤c_0 (log n)^2/loglog n. Use the same label interval but take y=n/(log n)^3 instead of √n. Then every y-smooth t in the interval is still a valid factorial divisor with valuation spare, since v_q(n!)≥(log n)^3−1 for q≤y, while v_q(t)=O((log n)^2/loglog n). The Dickman parameter u=log(p²)/log y satisfies
+
+    u≤(2c_0+o(1))log n/loglog n.
+
+Hildebrand's uniform friable asymptotic applies since y≥exp((loglog(2p²))^(5/3+η)) for any fixed η>0 and n large. Together with the classical de Bruijn estimate log ρ(u)=−u(log u+loglog u−1+o(1)) for large u, and the standard logarithmic derivative bound O(log(u+1)) in this range (see [Hildebrand–Tenenbaum, Integers without large prime factors](https://jtnb.centre-mersenne.org/articles/10.5802/jtnb.101/)), it gives
+
+    T=(1/2+o(1)) p² ρ(u) ≥ p² n^(−2c_0+o(1)).
+
+The asymptotic on the fixed-ratio interval follows by applying the uniform estimate to both endpoints; their u differ by O(1/log n), so their Dickman values have ratio 1+o(1). The radical and archimedean errors O_r(log p) in §2 remain negligible. The number of labels with no private large prime remains O_r(H log H/log C)=H n^(−1+o(1))=o(T), since 2c_0<1. Thus independent rank (1−o(1))T persists, simultaneously at arbitrary actual owners in this entire range. The size of the cofactor residue is still exponential in n log n, while the number of independent classes can itself be superpolynomial in n.
+
+All claims here are about actual quotient residues and the arithmetic fields they generate. They do not turn the extensive bank of independent large classes into an impossibility, so neither fixed-shift case of Erdős #1102 is resolved.
