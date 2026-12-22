@@ -95,11 +95,37 @@ There is also exact surjectivity at the stronger full-coverage scale. Suppose th
                    \sum_{i=1}^N\log p_i
                    \ge N(\log N+\log\log N-O(1)).
 \]
-Indeed, the increasing \(i\)-th prime beyond \(N\) is at least \(c i\log i\), and summing logarithms gives the bound. Thus \(L\ge 2N(\log N+\log\log N-O(1))\). Divide the labels into two disjoint groups whose log weights differ by at most \(w\) (greedily add to the lighter group). Each group satisfies \(L_J\ge(1+\delta_N)B\) with \(\delta_N\gg\log\log N/\log N\), and \(\delta_N^2 B/w\gg N(\log\log N/\log N)^2\gg\log N\). Each group's sumset then has more than \(M/2\) residues by (1). The sum of any two subsets of a finite group of orders greater than half the group order is the full group, by intersecting one with a translate of the negative other. Hence **every residue modulo the full factorial modulus** is an actual digit sum \(\sum a_iQ_i\bmod M\).
+Indeed, the increasing \(i\)-th prime beyond \(N\) is at least \(c i\log i\), and summing logarithms gives the bound. Thus \(L\ge 2N(\log N+\log\log N-O(1))\). Divide the labels into two disjoint groups whose log weights differ by at most \(w\) (greedily add to the lighter group). Each group satisfies \(L_J\ge(1+\delta_N)B\) with \(\delta_N\gg\log\log N/\log N\), and \(\delta_N^2 B/w\gg N(\log\log N/\log N)^2\gg\log N\). There is in fact a uniform relative count, not just support coverage. Let \(\mu_1,\mu_2\) be the independent digit laws of the two groups with respective nonzero Fourier energies \(E_1,E_2\). Fourier inversion followed by Cauchy–Schwarz gives
+\[
+ \sup_x |M(\mu_1*\mu_2)(x)-1|
+           \le\sum_{r\ne0}|\widehat\mu_1(r)\widehat\mu_2(r)|
+           \le\sqrt{E_1E_2}.
+\]
+Consequently **every residue modulo the full factorial modulus** has
+\[
+        \frac{\prod_i D_i}{M}
+        \left(1+O\left(\exp\{-cN(\log\log N/\log N)^2\}\right)\right)
+\]
+actual digit representations, uniformly in the residue. The same statement holds after fixing any \(\ll N\log\log N/\log N\) individual digits, with a sufficiently small constant in this bound: their removed log weight is at most their number times \(w\), leaving a fixed fraction of the entropy margin above \(2B\). Partition the remaining labels into two as before; their target is merely translated by the fixed summands. Equivalently, conditional on any prescribed residue of the total sum, every such selected digit subcollection is uniform to the displayed relative error, uniformly over its assigned values.
 
 This exact conclusion is conditional on the stated full assignment of distinct polynomial-height owners. It does not assert that such an assignment can be made. Nor does the large sumset by itself contradict it.
 
-## 3. Exact polynomial transfer below the entropy threshold
+## 3. Deterministic interval discrepancy for arbitrary denominator budget
+
+There is an exact coarse distribution law that holds even below the mixing threshold. For any inverse \(v_i=D_i^{-1}\bmod M\) in \([0,M-1]\), write \(D_i v_i=1+\ell_i M\). Then \(\gcd(\ell_i,D_i)=1\) and
+\[
+       \frac1M\sum_i a_i v_i
+           =\sum_i\frac{a_i\ell_i}{D_i}+\frac1M\sum_i\frac{a_i}{D_i}.
+\]
+The fractional parts of the first sum, over the full independent digit box, enumerate the exact \(\prod D_i\)-grid on the circle once, by CRT. The second sum shifts each of these grid points by at most \(h/M\). The sign variant is identical with signed perturbation. It follows that the absolute discrepancy of the empirical distribution on any circular interval is at most \(2h/M+2/\prod_iD_i\), without a lower or upper bound on the denominator budget. For the factorial cofactors one may also obtain this decomposition directly from \(D_iQ_i/M=n_i!/(|c_i|M)+s_i/M\), whose integer part is coprime to \(D_i\).
+
+Centering the perturbation at its mean gives a separate support bound. Its unscaled variance is at most \(h/4\); by Chebyshev a positive absolute fraction of all digit choices have perturbations within \(O(\sqrt h)/M\) of that common center. Distinct grid points mapping to a single residue among those choices must all lie in a circular interval of width \(O(\sqrt h)/M\), hence number at most \(O(1+\sqrt h\,\prod_iD_i/M)\). Therefore the support has size
+\[
+          \gg\min\{\prod_iD_i,M/\sqrt h\}.
+\]
+These elementary interval and support estimates are complementary to the stronger total variation and pointwise laws above.
+
+## 4. Exact polynomial transfer below the entropy threshold
 
 There is a complementary no-mixing regime. If \(h\prod_iD_i<M\), all \(\prod_i D_i\) distinct digit choices give distinct residues \(\sum a_iQ_i\bmod M\): any collision gives an integer
 \[
