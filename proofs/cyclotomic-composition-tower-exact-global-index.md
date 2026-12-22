@@ -110,3 +110,32 @@ As a concrete example of the plus branch, when b=2 and D=2r for an odd prime r>3
 ## Scope of the equivalence
 
 In particular a proof that infinitely many prime r>3 yield maximal indicated power orders Φ_(2r)(X²+2), or their higher-level tower analogues, would prove squarefree infinitude for the actual values 2^r+1. The local calculation does not itself establish this assertion. The field may admit some other power integral basis even when our specified polynomial is nonmonogenic; and the exact field discriminant alone permits each index loss displayed here. The separate problem of unrestricted primitive Wieferich square owners remains open.
+
+
+## 5. A local limitation on trying arbitrary generators: no common index divisor in the first two outer 2-adic cases
+
+For every odd n≥3 and D=n or 2n, the fields L_m above have **no common index divisor**, for any b≡2 mod4 and m=2^k, whether or not C is squarefree. More precisely, for each rational prime p there is a primitive integral generator β of L_m whose index [O_(L_m):Z[β]] is prime to p. The greatest common divisor of all primitive integer generator indices is therefore one. This does not assert that a single generator has index one.
+
+Indeed the original generator θ already has index prime to p unless p is an actual repeated primitive divisor of C, by (1). We prove the stronger assertion for every primitive p|C.
+
+Such a prime satisfies p≡1 mod D and p≥2n+1 (n odd and p−1 even). The field K splits into φ(n) degree-one places. All but one of these places have u a unit, with local residual factors those of X^m−u_i in F_p[X], u_i a nonzero residue. The remaining branch has residual factors those of Y^g−U from Section 3, with g=gcd(m,e_p)|m and U a nonzero residue; its subsequent extension is totally ramified, so its residue degrees do not change. Thus for each f≥1 the number of prime ideals of O_(L_m) above p of residue degree f is at most
+
+    φ(n) gcd(m,p^f−1)/f.                                    (5)
+
+To verify this, in each unit branch a factor of degree f accounts for f distinct roots in F_(p^f). If X^m=a with a nonzero residue has any solution in that field, it has exactly gcd(m,p^f−1) solutions, by cyclicity of its multiplicative group; otherwise it has none. The same argument for Y^g−U gives at most gcd(g,p^f−1)≤gcd(m,p^f−1), so the nonunit branch satisfies the same bound. All the residual equations are separable. Summing over the φ(n) branches gives (5), irrespective of their mutual root coincidences.
+
+Since m is a power of two and the odd integer n divides p−1, the right side in (5) is at most
+
+    (1−1/n)(p^f−1)/f.                                      (6)
+
+The number of monic irreducible polynomials over F_p of degree f exceeds (6). For f=1 that number is p. For f≥2 the number is the count of elements of exact degree f in F_(p^f) divided by f, at least
+
+    (p^f − Σ_{1≤j≤floor(f/2)} p^j)/f.
+
+Here we bounded the union of all proper subfields by the sum over all integers j≤floor(f/2), which is a valid overcount. The sum is less than 2p^(f/2). Since p≥2n+1, the gap p^f/n is strictly larger than 2p^(f−1)≥2p^(f/2), proving the inequality. Consequently one can assign to each local field factor over p a distinct monic irreducible polynomial of its exact residue degree.
+
+For clarity, this suffices for the common-index conclusion directly, without assuming global monogeneity. In each local field E/Q_p of residue degree f, choose a root a in the maximal unramified subfield lifting a residue generator of the assigned irreducible polynomial; let P(T) be its unramified minimal polynomial over Z_p. For any uniformizer π_E of E the element β_E=a+π_E reduces to that residue generator and P(β_E) is a uniformizer, since P(a)=0 and its derivative at a is a unit. The subring Z_p[β_E] contains that uniformizer and maps onto the residue field. Successive approximation in powers of P(β_E) then shows it is all of O_E: at each step match the next residue by a polynomial in β_E, and use completeness (the finite Z_p-module Z_p[β_E] is closed).
+
+Because the assigned residue polynomials of the different factors are distinct irreducibles, the integral minimal polynomials of their β_E have pairwise coprime reductions (each reduction is a power of its assigned polynomial). Their resultants are p-adic units; CRT gives that the tuple (β_E) generates the entire local product O_(L_m)⊗Z_p as a Z_p-algebra. A global integral element β can be chosen with the same tuple reduction modulo p by the integral lattice identity O_(L_m)/p ≅ (O_(L_m)⊗Z_p)/p. Its power basis then spans modulo p, and by Nakayama spans the full local lattice; in particular β has full degree globally and p does not divide its index. This proves the assertion.
+
+The same CRT on the global integral lattice lets one avoid any prescribed finite set of index primes simultaneously, since each local algebra admits such a generator. New large index primes may arise elsewhere. Thus common index divisibility, or merely the existence of p-maximal generators individually, does not detect genuine primitive Wieferich square owners in the lowest plus colour D=2r, whereas the distinguished generator in (1) detects them at every tower level with their exact multiplicity.
