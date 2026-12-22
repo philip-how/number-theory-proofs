@@ -75,7 +75,7 @@ This is negligible with the strict margin `2Γ+β/2<1`. Divide the final pair co
 
 ## 4. The longer-prefix variant
 
-Fix a β in the stated larger range and a `θ_0∈(1/5−2/90935,1/5)` with `β θ_0<1`. Choose `Γ` small as specified below. Set `Z=X^(1/4)`. In the CRT bound in §3 first restrict to `P<p≤Z`, giving only `O(N[X/P^(m+1)+P^m Z])` errors, negligible when `2Γ+1/4<1`. The remaining clean rows are now free of every square through Z (also at planted primes by admissibility).
+Fix a β in the stated larger range and a `θ_0∈(1/5−2/90935,1/5−1/90935]` with `β θ_0<1`. Choose `Γ` small as specified below. Set `Z=X^(1/4)`. In the CRT bound in §3 first restrict to `P<p≤Z`, giving only `O(N[X/P^(m+1)+P^m Z])` errors, negligible when `2Γ+1/4<1`. The remaining clean rows are now free of every square through Z (also at planted primes by admissibility).
 
 Here is an elementary uniform power-saving count for clearing squares through Z in any interval of length X whose integer elements `M` are positive and bounded by `3X^β`. Put `D_0=X^(3/8)` and
 ```
