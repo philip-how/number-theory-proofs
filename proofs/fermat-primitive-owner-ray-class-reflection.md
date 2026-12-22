@@ -73,3 +73,48 @@ For large fixed \(k\), \(\theta\) or \(\theta^2\) is the fixed reversed-sign dya
 For the actual neighbor's quadratic conductor index \(I_{p^u}\), its residual order \(d_p\) modulo scalar units is prime to \(p\) (the residue group has order \(p-\chi(p)\)). The exact index law from the earlier note is \(I_{p^u}=d_p p^{\max(0,u-e_p)}\), where \(e_p=v_p(\log\varepsilon_{m,\sigma})\): apply the artanh computation at the scalar residue of \(\varepsilon^{d_p}\), the radical coefficient valuation being unchanged by the \(p\)-unit exponent \(d_p\). Thus for \(u\le h\) its \(p\)-primary conductor-index factor is determined by the fixed reversed-sign log in (2). In particular a genuine depth-two owner of \(2^n+1\) transfers the neighbor's quadratic-unit Wieferich test (log depth at least two) precisely to the corresponding fixed \(\theta\); for \(2^n-1\) the fixed unit is \(1+\sqrt2\).
 
 The transfer gives local arithmetic at actual isolated prime-square witnesses. It gives no independent theorem that the requisite fixed-unit Wieferich primes cannot occur, and no fixed-shift squarefree-infinitude conclusion.
+
+
+## 4. A triple of exact unit norms and doubled local depth
+
+Write \(X=2^n,N=X+1\). For each row and sign let \(\gamma_{m,\sigma}=\beta_{m,\sigma}^2=\varepsilon_{m,\sigma}^{2/\kappa_m}\) in its real quadratic field, of norm one and trace \(2^{m+2}+2\sigma\). Set
+\[
+     U=\gamma_{n,-1},\qquad V=\gamma_{n+1,+1},\qquad
+     W=-\gamma_{n+3,-1}.
+\]
+For sufficiently large \(n\), their three quadratic squareclasses are independent. Indeed the neighboring integers \(2^n-1,2^{n+1}+1,2^{n+3}-1\) have pairwise gcds dividing fixed nonzero integers (respectively 3, 7 and 9 suffice). Their squarefree kernels tend to infinity by the earlier [dyadic kernel bound](dyadic-pell-units-and-conductors.md), so each has a private odd parity prime outside the fixed gcd support and remains independent after its parity factor of 2.
+
+For norm-one units \(A,B\) in different quadratic fields the norm of \(A-B\) from their biquadratic compositum is
+\[
+                    \mathrm N(A-B)=(\operatorname{Tr}A-\operatorname{Tr}B)^2
+\]
+by multiplication of the two conjugate factors, or the resultant of their monic quadratic polynomials. The traces of \(U,V,W\) are \(4X-2,8X+2,-32X+2\), respectively. Therefore the following exact global identities hold:
+\[
+ \mathrm N(V-U)=16N^2,\qquad
+ \mathrm N(W-U^2)=256X^2N^2,\qquad
+ \mathrm N(W-V^2)=4096X^2N^2.                                  \tag{3}
+\]
+
+At any \(p\ge5\) dividing \(N\), the three neighbor fields are unramified at \(p\) and have no \(p\)-factor in their defining neighbor integers. With local root choices as in §3, put \(u=1+\sqrt2\). The selected branches of \(U,V,W\) reduce to \(-u^2,-u^2,u^4\). The norms of \(u^2\pm1,u^4\pm1\) are supported only at 2 and 3, so these residues are not \(\pm1\). For each pair in (3), the matched branches, where \(A\equiv B\bmod p\), satisfy
+\[
+               \operatorname{Tr}A-\operatorname{Tr}B=(A-B)(1-1/(AB)).
+\]
+The last factor is a unit, so \(v_p(A-B)=v_p(N)\) exactly. At the unmatched branches the difference is a unit. Thus the ratios of the matched units have logarithmic depth \(h\) at every primitive owner from §1.
+
+A fixed product gives an exact depth amplification. For the chosen coherent branches let \(R_1=V/U,\ R_3=W/U^2\). Both specialize to 1 when \(z=0\) in §3. Differentiating the same analytic expression, the first two derivatives at zero are
+\[
+ \begin{array}{c|cc}
+     &(\log R_i)'&(\log R_i)''\\ \hline
+ R_1 &\sqrt2&-5/\sqrt2\\
+ R_3 &-4/(3\sqrt2)&-46/(27\sqrt2).
+ \end{array}
+\]
+For example, the derivative of the logarithm of \(\beta\) at zero is \(a_0/w\), and the second derivative is \(-\sigma a_0/w^3\); take the indicated linear combinations of the three neighbor logarithms. Consequently
+\[
+        \log(R_1^2R_3^3)=-\frac{68}{9\sqrt2}z^2+O(p^{3h}).
+\]
+The higher-order estimate follows from the same convergent integral square-root and logarithm expansions as in §3 (or their Taylor derivative coefficients divided by factorials). Therefore, for \(p\ge5,\ p\ne17\), the fixed actual unit \(V^2W^3/U^8\) satisfies
+\[
+                   v_p(V^2W^3/U^8-1)=v_p(\log(V^2W^3/U^8))=2h
+\]
+at the matched branch. This amplifies the depth of an actual owner in a neighboring unit expression; it does not produce a new independent prime divisor. In particular it does not turn the value \(h=2\) into a contradiction.
