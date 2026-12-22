@@ -115,3 +115,10 @@ For \(F=n!\) or a fixed-base power \(F=b^n\), \(\log\operatorname{rad}(F)=o(L/\l
 When \(\log p=o(L/\log\log L)\) the coefficient improves to \(1/(12\log2)\), in particular at polynomial prime heights. These are pointwise checked-abc bounds; the stronger polynomial-height result (1) instead has a density-one qualification and needs no abc.
 
 No generic single exterior prime square has been excluded by these digit statements; they constrain actual cofactors which could otherwise be arbitrary.
+
+
+### Fixed-base powers: the same unconditional coefficient
+
+The density-one result (1) also holds for \(F=b^n\), fixed \(b\ge2\), \(S=b^n+c\), and **all** actual \(p^2\mid S\) with \(p\nmid b,\ p\le n^A\) (including fixed \(p\)). Use the same leading-prefix notation with \(G_j=\log F-\log|F-P_j|\). The residual is nonzero because each prefix is a multiple of \(p\) and \(p\nmid F\). For an internal prefix, the difference between \(\log|F-P_j|=\log|R_j-c|\) and \(\log R_j\) is \(O_c(1)\), even if \(R_j\) is bounded, by the nonzero integer residual. Thus (3) holds unchanged with \(W_{s+1}=\log F\).
+
+For the spacing bound, \(B=b^{m-n}\) now has logarithmic height \(O_b(H)\). Use windows of length \(\lfloor c_0 tW_0/(\log X)^3\rfloor\), which is \(O(X/\log^3 X)\) because \(tW_0\le\log F=O(X)\). Matveev gives the lower bound \(-C_{A,b}(W_0+H)\log^3X\) for a nonzero comparison form, forcing equality as before. Distinct primes again contradict \(e_n\log p_n\asymp X\gg W_0\) by comparing valuations at \(p_n\), now without requiring \(p_n>n\). When the prime is the same, it is coprime to \(b\), and the exact equality after stripping its powers gives \(b^{m-n}\le\exp(2W_0)\). Thus \(m-n=O_b(W_0)\), not necessarily \(O(W_0/\log X)\). The larger window length exactly compensates for this difference: the total count per bin is still \(O_{A,b,c}(X\log^3X/t)\). The integrated excess jumps and telescoping argument therefore give (1) for the fixed-base power family as well. The case \(p\mid b\) is deliberately excluded.
