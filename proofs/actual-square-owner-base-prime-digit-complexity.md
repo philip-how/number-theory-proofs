@@ -158,3 +158,15 @@ For a prefix not close to \(F\) the same bound is trivial. Set \(W_j=\max(1,\log
                 {\log\big(C_{b,c}(1+\log p)\log(2n)\big)} .
 \]
 In particular **every** actual \(p^2\mid b^n+c\), \(p\nmid b\), with \(p\le n^A\) has at least \((1/2-o(1))\log n/\log\log n\) nonzero base-\(p\) digits, uniformly; for \(p\le\exp((\log n)^B)\), \(B\ge1\) fixed, the coefficient is \(1/(B+1)\). This improves the preceding density-one result in the fixed-base case. It is entirely unconditional.
+
+
+### Balanced signed digits and nonzero digits throughout the expansion
+
+For odd \(p\) the unconditional theorems also hold for balanced signed base-\(p\) digits of \(Q_{n,p}\), with each digit in \([-(p-1)/2,(p-1)/2]\) and leading digit positive. Shift exponents by two to represent \(F+c\). All leading prefixes are positive, with integer coefficients \(A_j>0\). A nonempty signed tail whose leading exponent is \(e\) has absolute value between \(p^e/2\) and \(p^{e+1}\), because its remaining lower digits have total absolute value at most \((p^e-1)/2\). Thus (3) holds just as before for \(\log|F-P_j|\), also when the partial prefix slightly overshoots the full value. The comparison at a large-gap event uses \(|\log P_j-\log F|\ll e^{-G_j}\), regardless of the sign of the residual. The exact valuation comparison and the growth bound \(W_{j+1}\le C(W_j+G_j+\log p)\) are unchanged. The pointwise all-height abc gap proof similarly uses signed \(U,B\) and their absolute magnitudes. The nonzero-digit counts therefore also apply to these signed expansions, not just canonical carry conventions.
+
+For a local-in-the-expansion density-one result, select on each row an owner (and digit convention) maximizing the total excess \(\sum_j\log^+(R_j^*/t_0)\), instead of minimizing the number of digits. The same bin count applies to this selection, so that the excess is \(o(\log X)\) uniformly for every allowed choice on the retained rows. In particular at polynomial owner heights, any part of the leading-prefix growth from logarithmic height \(X^\alpha\) to \(X^\beta\), \(0\le\alpha<\beta\le1\) fixed (with the initial floor understood), requires at least
+\[
+                 \left(\frac{\beta-\alpha}{3+\epsilon}-o(1)\right)
+                              \frac{\log X}{\log\log X}
+\]
+nonzero-digit transitions. This follows by telescoping just that part of the sequence and using the global excess bound to bound its excess. The pointwise fixed-base version similarly has \(2+\epsilon\) in place of \(3+\epsilon\) for polynomial owner heights, using its direct transition bound. This excludes allowing all the nonzero digits in one thin part of the logarithmic growth.
