@@ -252,3 +252,9 @@ For example, if \(j=2,k=3,d_2=1,d_3=2\), owner 1 matches both conditions on ever
 Every other choice fails at least one sign class. In particular in the first case \(\log d_1\ge((\log2)/2+o(1))a\); in the other cases the forced owner's log kernel is at least \((3(\log2)/4+o(1))a\), since each sign class contributes \(((\log2)/8+o(1))a\) to the full factorial kernel. This is an additional necessary condition, not an exclusion of these four remaining profiles. The same sign test for a single small kernel gives two useful special cases: if \(d_2=2\), each of owners 1, 3 and 4 is forced on two sign classes, and if \(d_4=6\), each of owners 1, 2 and 3 is forced on two. In either case all three other kernels are at least \(\exp(((\log2)/4+o(1))a)\).
 
 The results above do not establish that (1) is impossible for all indices, nor do they establish squarefree infinitude for a fixed factorial shift.
+
+**Near-saturated smooth kernels.** The uniform growing-length argument does not require all of the exact factorial prime parities. Fix \(\rho>0\). Suppose instead \(D=\operatorname{sf}(\prod_{j=1}^H(N+j))\) is supported on primes at most \(a\), with \(N>a\), and
+\[
+ \sum_{\substack{a/2<p\le a\\p\nmid D}}\log p=O(a^{1-\rho}).
+\]
+In the dyadic progression estimate in §3 the lower logarithmic weight in every reduced class of modulus \(Q\le a^\gamma\) is \(\gg aQ^{-3/2}\ge a^{1-3\gamma/2}\). Decreasing \(\gamma\) to satisfy \(3\gamma/2<\rho\) makes this larger than the entire missing weight. Therefore each required CRT progression still contains an owner prime dividing \(D\). The lower bound \(\log D\ge(1/2+o(1))a\) also persists. All the local and cubic steps apply unchanged, proving Theorem 2's exterior-part separation for this broader class, with \(\eta,\delta\) now allowed to depend on the fixed \(\rho\). This conclusion does not give a density statement for arbitrary unsaturated smooth kernels.
