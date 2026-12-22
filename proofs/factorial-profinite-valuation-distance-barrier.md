@@ -51,7 +51,7 @@ At this prime write \(r_i\) for the residue ball containing \(g_{p_i}(-n_i!)\). 
 \]
 and on the other by its negative, keeping the other balls fixed. This is another bijective isometry and preserves all the protected points. Its composition with \(g_{p_i}\) makes the new negative coordinate of the designated row exactly \(c_i-p_i^{e_i}\) in \(\mathbb Z_{p_i}\). At other primes use \(g_p\) unchanged, and define \(A^-_{n,p}\) as the negative of the resulting coordinate. The assigned exterior contact has exact valuation \(e_i\). The infinite list of requirements gives every stated recurrence while retaining every pairwise distance. Each extra swap affects at most \(O(p_i^{2/3})\) exterior rows, since it changes only one tame fibre.
 
-For the quantitative sparsity, choose positive integers \(M_i\) tending to infinity such that \(\omega(X)\ge i\) for all \(X\ge M_i\), and choose \(n_i>M_i!+M_i\). For a fixed \(c\), the new low ball at any selected prime \(p_i\) for which \(L_{p_i}\ge c\) can cause a new obstruction only if \(c=c_i\): both are then below \(p_i\) and have to be equal as integer representatives of the ball. A new bad row \(n\le X\) at such a prime also satisfies the genuine tame condition \(p_i\mid n!+c\), so for \(X\ge c\) the prime is at most \(X!+X\). In particular \(X>M_i\) and \(i\le\omega(X)\). For each such prime the number of eligible rows is \(O(1+X^{2/3})\) by the gap bound. The finitely many early obstructions of the plus model and small selected-prime obstructions contribute \(O_c(1)\). This proves the claimed sparsity while retaining infinitely many failures.
+For the quantitative sparsity, first replace \(\omega(X)\) by \(\min(\omega(X),\log(X+2))\) if necessary. Choose positive integers \(M_i\) tending to infinity such that \(\omega(X)\ge i\) for all \(X\ge M_i\), and choose \(n_i>M_i!+M_i\). For a fixed \(c\), the new low ball at any selected prime \(p_i\) for which \(L_{p_i}\ge c\) can cause a new obstruction only if \(c=c_i\): both are then below \(p_i\) and have to be equal as integer representatives of the ball. A new bad row \(n\le X\) at such a prime also satisfies the genuine tame condition \(p_i\mid n!+c\), so for \(X\ge c\) the prime is at most \(X!+X\). In particular \(X>M_i\) and \(i\le\omega(X)\). For each such prime the number of eligible rows is \(O(1+X^{2/3})\) by the gap bound. The finitely many early obstructions of the plus model and small selected-prime obstructions contribute \(O_c(1)\). This proves the claimed sparsity while retaining infinitely many failures.
 
 ## Modular cross-check
 
@@ -90,3 +90,20 @@ for large \(X\). Fix \(1/C<a<1\). The prime number theorem bounds the number of 
 The marker congruence \(c h!\equiv(-1)^h\bmod p\) implies \(n!\equiv-c\bmod p\). Since \(t/\log t\) is increasing for large \(t\), \(p>aH\log H\) gives \(p/\log p\ge(a-o(1))H\). Also \(n=p-O(H)\sim p\) uniformly. It follows that \(p-n\le(a^{-1}+o(1)) n/\log n<C n/\log n\). There are at least \((1-a-o(1))H\) distinct primes left. Taking the lower limit and then \(a\downarrow1/C\) proves the inequality.
 
 The primes and rows from this corollary tend to infinity. Thus in the profinite construction one may take these near-endpoint contacts instead of the initial elementary prime choices, for example with \(C=2\). For any nominated fixed depth \(e\) these choices can satisfy \(p^e\le n!+c\), the size bound that a genuine \(e\)-th-power divisor would have to satisfy. One may additionally add requirements with \(e\) chosen as the greatest integer with \(p^e\le n!+c\); because \(p=n+O(n/\log n)\), this gives \(e=n-(1+o(1))n/\log n\). The construction plants that depth in the comparison, not in the actual shifted factorial.
+
+
+## 5. Rigidity for archimedean integer comparisons
+
+There is no corresponding flexibility if ordinary integer values stay close to factorials while preserving enough of the actual adjacent-difference divisibility. For an ordinary integer sequence \(B_n\), write
+\[
+  D_n=n!-(n-1)!=(n-1)(n-1)!,\qquad
+  Q_n=\frac{D_n}{\gcd(D_n,B_n-B_{n-1})},\qquad
+  \epsilon_n=\max_{j\in\{n-1,n\}}\left|\frac{B_j}{j!}-1\right|.
+\]
+If \(Q_n\epsilon_n\to0\), then there is a fixed integer \(K\) such that \(B_n=n!+K\) for all sufficiently large \(n\). Indeed both \(D_n\) and \(B_n-B_{n-1}\) are divisible by \(D_n/Q_n\), whereas
+\[
+  |B_n-B_{n-1}-D_n|\le \epsilon_n(n!+(n-1)!)=o(D_n/Q_n).
+\]
+Thus the difference is eventually zero, and summing adjacent differences gives the result. If furthermore \(v_\ell(B_n)\to\infty\) for any one fixed prime \(\ell\), then \(K=0\).
+
+In particular an integer comparison with \(B_n/n!\to1\) that retains the actual lower valuations of adjacent differences at all primes at most \(n\) has \(Q_n=1\), since every prime factor of \(D_n\) is at most \(n\). This shows exactly where the profinite setting differs: the full local distances by themselves allow the two tails above, but adding the ordinary integer difference size can remove that freedom.
