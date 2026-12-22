@@ -1,6 +1,6 @@
 # Sparse universal local power tests over fixed cyclotomic fields
 
-AI-assisted proof note, 22 December 2026. This extends the [quadratic universal test divisor](factorial-universal-local-tests-and-carry-class-rank.md) to fixed odd prime powers in the sense of classes modulo rth powers for an odd prime r. All estimates in the test construction are unconditional. The carry application is structural, not an actual square-owner exclusion.
+AI-assisted proof note, 22 December 2026. This extends the [quadratic universal test divisor](factorial-universal-local-tests-and-carry-class-rank.md) to fixed odd-prime power classes (classes modulo rth powers for an odd prime r). All estimates in the test construction are unconditional. The carry application is structural, not an actual square-owner exclusion.
 
 ## The fixed-order test lemma
 
@@ -15,7 +15,7 @@ For each such D, Kummer theory and abelian class field theory attach the finite-
 
 ### 1. Multiplicative moment sieve in the fixed field
 
-Use [W. Duke, Some Problems in Multidimensional Analytic Number Theory (1989), Theorem 1.3, p. 209](https://www.math.ucla.edu/~wdduke/preprints/some.pdf). For primitive finite-order Hecke characters of a fixed number field with conductor norm at most Q, it gives a fixed-field hybrid moment bound with (N+Q²) log^{O_K(1)}(2Q) for an integrated t-range containing [−1,1]. The 1D Sobolev bound at t=0, applied to the polynomial Σ a_𝔞 χ(𝔞)(N𝔞)^{it} and its derivative with coefficients i log(N𝔞)a_𝔞, gives the discrete consequence
+Use [W. Duke, Some Problems in Multidimensional Analytic Number Theory, Acta Arithmetica 52 (1989), Theorem 1.3, p. 209](https://www.math.ucla.edu/~wdduke/preprints/some.pdf). For primitive finite-order Hecke characters of a fixed number field with conductor norm at most Q, it gives a fixed-field hybrid moment bound with (N+Q²) log^{O_K(1)}(2Q) for an integrated t-range containing [−1,1]. The 1D Sobolev bound at t=0, applied to the polynomial Σ a_𝔞 χ(𝔞)(N𝔞)^{it} and its derivative with coefficients i log(N𝔞)a_𝔞, gives the discrete consequence
 
     Σ_{Nf≤Q} Σ_{χ mod f primitive, finite order} |Σ_{N𝔞≤N} a_𝔞 χ(𝔞)|²
         ≪_K (N+Q²) log^{O_K(1)}(2QN) Σ |a_𝔞|².
@@ -49,4 +49,4 @@ With Z=exp(κ_r log n/(loglog n)^2) for sufficiently small κ_r, the test diviso
 
 The rank statement also extends: for P=p², fix a core D of K_t. The unit congruence D y^r≡−P mod B has at most r^{ω(B)+1} roots modulo B for fixed odd prime r (at each odd prime power use cyclicity, and powers of two have no r-torsion). Since y≤P^(1/r)≤p<B, each root contributes at most one y and label. With B_0≤n^δ, ω(B)=o(log n), so the Θ(n) central labels give n^{1−o(1)} distinct classes; multiplication by the single class P^(−1) preserves distinctness. Their span has rank at least (1−o(1))log_r n, with all nontrivial representatives above the universal cutoff. If P=p^e for a fixed multiple e of r the same proof works since y≤P^(1/r)<B for B≍P/n and p>n (asymptotically), and no normalization is needed.
 
-For arbitrary larger actual square-owner heights the same test divisor can be reserved in the smooth B construction of §6 of the companion note, using the named rational abc height bound there. For the polynomial-height assertion here, neither abc nor GRH was invoked. This gives a genuine local power-class restriction on whole carry banks, not an argument that the owner cannot exist.
+For arbitrary larger actual square-owner heights the same minimum-class obstruction (not the logarithmic rank estimate unless the prime-support count is small) persists: the test divisor can be reserved in the smooth B construction of §6 of the companion note, using the named rational abc height bound there. For the polynomial-height assertion here, neither abc nor GRH was invoked. This gives a genuine local power-class restriction on whole carry banks, not an argument that the owner cannot exist.
