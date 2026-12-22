@@ -71,3 +71,23 @@ Partition the primes by \(2^k<T(p)\le2^{k+1}\). Their harmonic mass is \(2^k+O(1
 No known estimate in this note supplies the hypothesized means. For fixed separation \(h\), equal factorial residues imply \(\prod_{j=1}^h(i+j)-1\equiv0\bmod p\), a nonzero polynomial of degree \(h\). This gives at most \(h\) collision starts at a given gap and only \(W_{a,p}\ll_a p\), far larger than required. Counting square-dividing primes by the logarithm of this integer product minus one, for each pair, also fails: at prime height \(X\) the reciprocal gap weight cancels the height's gap factor and yields only a total \(O(X^2)\) when \(a=0\). Short-gap exclusions alone cannot imply a nearly linear image size, since preventing short repeats only forces the number of colours to exceed the repeat-gap length.
 
 Increasing \(a\) improves the logarithmic exponent in the sufficient criteria but simultaneously increases the weights on short gaps; it is not an assertion of an easier arithmetic estimate. Neither the actual series for \(e=1,2\), nor squarefree infinitude for any fixed translate, is settled.
+
+## Finite deterministic sample
+
+The [reproducible check](../checks/factorial-image-gap-sample.cjs) takes all primes in a dyad if at most 128, otherwise 128 evenly spaced by index, from \(2^8\le p<2^{17}\). It computes all \(p-1\) factorial residues at both depths by exact modular arithmetic. The 1,014 sampled primes account for 24,946,772 physical rows; independent BigInt computation matched all image sizes, square-depth pair counts, and inverse-gap sums. The inverse-gap sums in the table are for \(a=0\) and are rounded floating-point summaries.
+
+| Prime interval | Sampled primes | Mean \(m_1/(p-1)\) | Mean \(m_2/(p-1)\) | Mean \(W_{0,p}\), depth 1 | Mean \(W_{0,p}\), depth 2 | Mean collision pairs, depth 2 |
+|---|---:|---:|---:|---:|---:|---:|
+| 256–512 | 43 | .633240 | .998249 | 4.357 | .010958 | .6744 |
+| 512–1024 | 75 | .631968 | .999180 | 5.127 | .004895 | .6000 |
+| 1024–2048 | 128 | .634090 | .999664 | 5.930 | .002278 | .4922 |
+| 2048–4096 | 128 | .631607 | .999820 | 6.541 | .001176 | .5156 |
+| 4096–8192 | 128 | .632547 | .999922 | 7.371 | .000805 | .4531 |
+| 8192–16384 | 128 | .632182 | .999963 | 7.913 | .000306 | .4453 |
+| 16384–32768 | 128 | .632267 | .999982 | 8.709 | .000218 | .4453 |
+| 32768–65536 | 128 | .632024 | .999989 | 9.436 | .000123 | .5313 |
+| 65536–131072 | 128 | .632008 | .999995 | 10.196 | .000106 | .4922 |
+
+The exact distribution of square-depth collision counts in this sample is 618 primes with no pair, 302 with one, 79 with two, 14 with three, and one with four. The total collision-pair count and total image deficit are both 506, so none of these sampled primes has a residue fibre of size three or greater.
+
+For comparison, under an **independent uniform unit-residue model**, the predicted ordinary image fraction tends to \(1-e^{-1}\approx0.632121\); the square-depth collision count has mean \((p-2)/(2p)\) and limiting Poisson parameter \(1/2\). The latter model predicts \(W_{0,p}\) of order \(\log p/p\) in expectation at square depth, since each pair collides with probability \(1/[p(p-1)]\). The sample is numerically consistent with these predictions. It is a finite deterministic calculation, not a proof of a random model or a bound on future primes. In particular the much smaller sampled square-depth energy does not establish the mean or cumulative hypotheses above.
