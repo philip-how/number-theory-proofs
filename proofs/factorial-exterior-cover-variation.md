@@ -263,3 +263,23 @@ A complete strict lower-side cover would also force **infinitely many branching 
  \sum_m(\deg^+_{\le2N}(m)-1)_+\ \ge\ (2/3-o(1))\sqrt N-R .
 \]
 Equivalently, at the overlap cut in the localized argument there are that many chosen edges from parents below the cut into the one short block above it, apart from at most \(R\) roots. In particular, to disprove an eventual strict lower-side cover it would suffice to show that only finitely many odd \(m\) have two distinct primes \(p>2m+1\) dividing \(m!+1\) whose reflected rows \(p-1-m\) lift to depth two. No such double-lift estimate is proved here. Large width alone does not imply many infinite rays, because finite branches may contribute to the width.
+
+### Quantitative requirements on branching parents
+
+The necessary branching excess also gives three more precise targets for the same-parent square-lift problem. Suppose, as above, that every sufficiently large odd row has a strict lower-side square owner, and choose one such owner for each row. In the induced forest on rows at most \(X\) define
+\[
+ S(X)=\sum_m(\deg^+_{\le X}(m)-1)_+ .
+\]
+The localized width estimate implies \(S(X)\gg\sqrt X\) for all sufficiently large \(X\), since the number of roots is fixed. It is this excess, not merely the number of distinct branching parents, that needs to be bounded to obtain a contradiction.
+
+1. Let \(m_1<m_2<\cdots\) be the parents with at least two children in the entire chosen forest. Every \(p>2m+1\) labelling a child divides \(m!+1\), hence \(\deg^+(m)\le\log(m!+1)/\log(2m+1)\ll m\). Applying the excess bound immediately below \(m_{j+1}\) shows \(\sqrt{m_{j+1}}\ll\sum_{i\le j}m_i+1\ll j m_j+1\). Thus \(m_{j+1}\ll j^2m_j^2\). Taking logarithms and iterating, using convergence of \(\sum_{j\ge1}2^{-j}\log(j+1)\), gives \(\log m_j=O(2^j)\). In particular the number of distinct branching parents up to \(X\) is at least \(\log_2\log X-O(1)\).
+
+2. For each parent, order its children increasingly and call the second and later children secondary. Then \(S(X)\) counts exactly the secondary children through \(X\). Summation by parts and \(S(t)\gg\sqrt t\) imply
+\[
+ \sum_{\substack{n\le X\\n\text{ secondary}}}n^{-1/2}\gg\log X.
+\]
+It would therefore suffice to bound the sum in the full graph over unordered distinct prime pairs \(p<q\) both giving reflected squared children of the same parent \(m\), with \(q-1-m\le X\), giving each such pair weight \((q-1-m)^{-1/2}\), by \(o(\log X)\). Indeed each selected secondary child contributes at least its pair with the first selected child.
+
+3. Let \(B(X)\) be the number of branching parents of the prefix forest. Order all selected children of each such parent and sum the consecutive sibling gaps. Telescoping bounds the sum by \(XB(X)\), while the number of consecutive sibling pairs equals \(S(X)\). Thus at least half these \(\gg\sqrt X\) pairs have gaps \(O(B(X)\sqrt X)\). The same gaps are differences of their two prime labels. Sparse branching in a hypothetical cover would therefore force many concentrated distinct-prime lift pairs. Even without any branching sparsity assumption, the local antichain argument above requires \(\gg\log X\) **distinct** parents to supply the edges crossing its cut into a window of length \(O(\sqrt X)\): for any given parent the candidate child primes are in an interval of that length, containing \(O(\sqrt X/\log X)\) primes by the uniform interval upper bound. These distinct parents need not themselves branch.
+
+These are necessary conditions only. The available ordinary-divisibility bound on a single parent's degree allows all of them; no estimate excluding the required same-parent square lifts has been proved.
