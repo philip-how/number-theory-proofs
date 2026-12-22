@@ -60,3 +60,33 @@ Using exact integer arithmetic modulo \(p^5\), the swap rules were checked at 35
 ## Scope
 
 Earlier [integer smooth-radical comparisons](factorial-exact-radical-smooth-comparisons.md) preserve archimedean closeness and exact factorial prime supports, and can force bad behavior after sparse modifications of the factorial recurrence. The preservation proved here is different: both comparisons give exactly the actual tame factorial values at **every** prime, exactly the actual pairwise distances at **every** depth, and even agree with the actual factorial in all but finitely many prime coordinates of each row. Those data do not encode the exact positions of the exterior lifted balls relative to a fixed translating integer. The profinite constructions do not preserve the prescribed factorial recurrence or assert any recurrence or eventual squarefreeness for the true shifted factorials.
+
+
+## 4. Genuine first-power witnesses close to the endpoint
+
+The planted primes can, moreover, be drawn from ordinary prime divisors of the genuine shifted factorial in the near-endpoint range. The step below uses the [rational-shift distinct-prime matching theorem](factorial-joint-large-prime-matching.md), which extends the Taylor phase method of [Convariance](https://hexagonmath.org/pdf/2612.01395v1). It concerns a first power of the prime only.
+
+**Corollary.** Fix a nonzero integer \(c\) and a real \(C>1\). Writing \(\mathcal P_{c,C}(X)\) for the primes \(p\le X\) which admit a positive \(n<p\) with \(p\mid n!+c\) and
+\[
+                         p-n\le C n/\log n,
+\]
+one has
+\[
+        \liminf_{X\to\infty}\frac{\#\mathcal P_{c,C}(X)}{\log X/\log\log X}
+        \ \ge\ 1-\frac1C.
+\]
+In particular the least prime factor greater than \(n\) is \(n(1+o(1))\) along an infinite sequence of rows for each such \(c\).
+
+Indeed, put \(H=\lfloor\log X/\log\log X\rfloor\). Apply the matching theorem with the one rational shift \(f_h=-(-1)^h/c\), for \(h\le H\). It assigns distinct primes \(p>H\) dividing \(c h!-(-1)^h\) to all but \(o(H)\) choices of \(h\), after harmless deletion of bounded initial rows or a common sign. Every matched prime is at most \(X\), since
+\[
+         \log(|c|H!+1)
+       \le H\log H+O_c(1)
+       \le \log X-\frac{\log X\,\log\log\log X}{\log\log X}+O_c(1)
+\]
+for large \(X\). Fix \(1/C<a<1\). The prime number theorem bounds the number of matched primes at most \(aH\log H\) by \((a+o(1))H\). Keep all the others. For any kept pair put \(n=p-1-h\); it is positive for large \(X\), and Wilson gives
+\[
+              n!(-1)^h h!\equiv-1\pmod p .
+\]
+The marker congruence \(c h!\equiv(-1)^h\bmod p\) implies \(n!\equiv-c\bmod p\). Since \(t/\log t\) is increasing for large \(t\), \(p>aH\log H\) gives \(p/\log p\ge(a-o(1))H\). Also \(n=p-O(H)\sim p\) uniformly. It follows that \(p-n\le(a^{-1}+o(1)) n/\log n<C n/\log n\). There are at least \((1-a-o(1))H\) distinct primes left. Taking the lower limit and then \(a\downarrow1/C\) proves the inequality.
+
+The primes and rows from this corollary tend to infinity. Thus in the profinite construction one may take these near-endpoint contacts instead of the initial elementary prime choices, for example with \(C=2\). For any nominated fixed depth \(e\) these choices can satisfy \(p^e\le n!+c\), the size bound that a genuine \(e\)-th-power divisor would have to satisfy. One may additionally add requirements with \(e\) chosen as the greatest integer with \(p^e\le n!+c\); because \(p=n+O(n/\log n)\), this gives \(e=n-(1+o(1))n/\log n\). The construction plants that depth in the comparison, not in the actual shifted factorial.
