@@ -158,3 +158,44 @@ For the even-order subset in full, one may simply impose the single condition v_
 For m not congruent to 4 modulo 8, the primitive part ψ_m of Φ_m(2) treated by Pomerance is composite on these realized orders outside a negligible initial range: ψ_m≫2^φ(m)/m by the standard cyclotomic bound and intrinsic-prime rule (Pomerance §2), which greatly exceeds p≤KX+1 for m≥√X. In particular the fixed first plus colour d=1 supplies many nontrivial primitive composites. For m≡4 mod8 the two primitive Aurifeuillian limbs separately have size ≍2^(φ(m)/2) up to at most the intrinsic prime factor ≤m (Pomerance equations (1)–(3)). One limb containing the small primitive factor p is therefore composite outside the negligible range m<√X, so the whole primitive part has at least three prime factors counted with multiplicity. This gives the corresponding strengthened conditional counting scale in both of Pomerance's families.
 
 These conclusions use actual primes with their actual multiplicative orders, not assigned local order labels. The present argument does not claim that those primes are non-Wieferich. A different repeated prime may coexist with them, and no unrestricted squarefree-infinitude or primitive singleton exclusion follows. A literature search found Pomerance's explicit 2025 suggestion but no prior proof of the exact restricted-index asymptotic above; no priority claim is made.
+
+
+## 6. General fixed positive non-perfect-power bases
+
+The total-order theorem extends with a simple explicit constant to every fixed integer g>1 which is not a perfect power. Let Δ be the (positive fundamental) discriminant of Q(√g) and put D0=lcm(2,Δ). Under the same Dedekind GRH and the same range K→∞, K≤√log X/loglog X, the number of distinct m≤X realized by a prime p not dividing g with ord_p(g)=m and (p−1)/m≤K is
+
+    (1+1/D0+o(1)) X log K/log X.                          (7)
+
+In particular the coefficient for g=2 is 1+1/8, as above. This extension is for the total order count; no colour constants for other bases are asserted here.
+
+To audit the field-degree entanglement, write the prime factorization of g. The greatest common divisor of its nonzero prime exponents is one by the non-perfect-power hypothesis. For any positive integer j, if α=g^(1/j) has degree d, the norm identity N(α)^j=g^d forces j|d by the rational prime valuations. Thus its minimal polynomial is X^j−g. For j>2 the real pure field Q(α) is nonnormal (the polynomial has nonreal conjugates), so it cannot be a subfield of an abelian extension of Q. Exactly the same Kummer argument as in Section 1 then gives
+
+    [Q(ζ_m,g^(1/m)):Q] = m φ(m) / (1+1_{D0|m}).
+
+Indeed the only possible reduction is by a square root, and it is possible precisely when m is even and √g belongs to Q(ζ_m). The latter is the standard quadratic conductor criterion Δ|m: the quadratic field corresponds to the primitive quadratic Dirichlet character of conductor Δ, and inclusion in Q(ζ_m) is equivalent to that character factoring modulo m. This includes the case Δ odd, when the extra evenness condition is essential. Equivalently one can use the degree formula recorded by Kurlberg–Pomerance, Proposition 4, with h=1 and n=lcm(2,Δ).
+
+The exact-index and collision estimates transfer unchanged: primitive integer generators ζ_m and g^(1/m) have conjugates bounded in terms of fixed g, the field-discriminant growth estimate is the same, and the finitely many primes dividing g are harmless. Kurlberg–Pomerance's Theorem 6 still has h=1 and the same uniform large-index bound. The ordinary two-linear-form collision sieve has no dependence on the base. Therefore it suffices to compute the harmonic coefficient of
+
+    δ_g(k)=Σ_{e≥1} μ(e)(1+1_{D0|ke})/(ke φ(ke)).
+
+The series is absolutely convergent, and truncation to e|P_z for k≤K changes each of the two finite-product expressions by the common factor 1+O(1/z): fixed prime divisors of D0 are <z, as are all prime divisors of k. This justifies the same summation of main terms and errors as above even for the signed entanglement correction.
+
+The unexceptional summand (without 1_{D0|ke}) gives weighted mean log K+O(1), by the harmonic Euler-product cancellation from Section 2 with all primes instead of odd primes. For the correction, put S equal to the fixed set of primes dividing D0. Writing a=v_q(k) and b=v_q(e)∈{0,1}, the local weighted term in k δ_g(k) at q∈S is
+
+    L_q(a)=Σ_{b=0,1; a+b≥c} μ(q^b)/(q^b φ(q^(a+b))),
+    c=v_q(D0)≥1.
+
+It vanishes for a<c−1, is negative for a=c−1, and decays geometrically thereafter. Its total, by first grouping terms with n=a+b, is
+
+    Σ_{a≥0} L_q(a)
+      = (1−1/q) Σ_{n≥c} 1/φ(q^n)
+      = Σ_{n≥c} q^−n
+      = q^(1−c)/(q−1).
+
+To see rigorously why these local sums multiply into the logarithmic coefficient, write k=k_S t with k_S supported on S and gcd(t,prod_{q∈S}q)=1. Outside S the same multiplicative convolution f(t)=Σ_{a|t}g_0(a) with g_0(q)=c(q)−1=O(1/q) applies, using the unexceptional local factors. The harmonic sum over t≤Y restricted coprime to S has coefficient prod_{q∈S}(1−1/q) times the outside-S Euler product. The latter cancels the corresponding outside-S Artin product exactly, as above. The inner sum thus is prod_{q∈S}(1−1/q) log Y+O_S(1) after Artin weighting. Now sum over the finitely many support primes' exponents in k_S: absolute convergence and convergence with a log k_S weight follow from the displayed geometric decay, so replacing log(K/k_S) by log K in the coefficient costs O_g(1). The weighted correction consequently has logarithmic coefficient
+
+    prod_{q∈S} ((1−1/q) Σ_{a≥0} L_q(a))
+      = prod_{q∈S} q^−c
+      = 1/D0.
+
+Adding the unexceptional coefficient gives (7). The signed correction causes no difficulty: all local sums just used are absolutely convergent. This is an asymptotic for realized orders in a restricted residual-index window, again not a squarefree-value theorem.
