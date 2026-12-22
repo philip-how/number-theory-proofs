@@ -142,3 +142,36 @@ For positive \(c\) this is immediately impossible by opposite signs, without log
 At growing \(E\), use the two adjacent Padé pairs of Section 2 evaluated at \(z=-p\). Since \((1-z)^j=(1+p)^j\), the exact congruence and the strict height bounds apply unchanged, with the fixed sign from \(-c\). The nonzero cross determinant is a nonzero multiple of \((-p)^E\), again impossible.
 
 Finally \(D=1\) here means \(p=2^k-1\), with \(\operatorname{ord}_p(2)\le k\); the same rank-two box argument proves only finitely many such primes can support the fixed signed shift \(|c|>1\). Thus both neighboring integers \(p-1,p+1\) have the sharp restrictions (1) and (6) whenever their odd parts exceed one. These remain sparse-predecessor/successor conditions, not a claim for unrestricted square owners.
+
+
+## 4. Short rational predecessors: a moving integer multiplier
+
+A modest generalization allows primes with a genuinely short dyadic rational predecessor, not just an integer predecessor. Let \(w\ge1\) be an odd integer that may vary with \(p\), with \(g=\log w=o(L)\) as \(p\to\infty\). Suppose one of
+\[
+ wp-1=D2^k\quad\text{or}\quad wp+1=D2^k,\qquad D>1\text{ odd},\ k\ge1
+\]
+holds. Uniformly at the same actual owners \(p^E\mid2^N+c\),
+\[
+ \boxed{E L(L+g-a)\le(1+o(1))Nab .}
+ \tag{7}
+\]
+Here as before \(a=\log D,b=\log2\). The condition means both \(w\) and the odd part \(D\) can be short in a specified representation of the prime. Ordinary rational approximation does not guarantee such a short inverse multiplier; (7) is only a restricted prime-shape screen.
+
+Under a fixed-margin violation, \(kb=L+g-a+o(1)\) gives \(Na/k\le(1-\theta)EL\) as in (2). At fixed \(E\), \(L\gg\sqrt N\), since \(a\ge\log3\) and \(g=o(L)\). Use the same floor/ceiling construction: when taking the floor with \(a\ge\eta L\), or with \(t\le(1-\eta)k\), its bound is now \(\log B\le(1-\eta/2)L\) eventually because \(g=o(L)\); in the ceiling case \(\log A\le(E-\rho)L+a+\eta kb\le(E-\rho/2)L\) for sufficiently small fixed \(\eta\). These supply the identical strict slack.
+
+The actual congruence now replaces \(p\) by \(wp\) in (3) or the successor section:
+\[
+ |c|A\equiv\sigma B(1\mp wp)^j\pmod{p^E}.
+\]
+The bounded-depth truncated polynomial has log height at most \((E-1)(L+g)+O_E(\log N)=(E-1)L+o(L)\), so exact equality holds. Here \(j\) can be \(<E\), since \(k\) may be a little larger than \(L/b\). In that case the truncation is the full binomial; taking absolute values of the exact equality and using \(wp\mp1=D2^k\) gives \(|c|A=B D^j 2^{jk}\), hence \(|c|=2^N\), impossible for large \(N\).
+
+For \(j\ge E\), parity again forces \(B=1\). Modulo \(D\), \(wp\equiv\pm1\), so \(D\mid\binom{j-1}{E-1}\) (up to sign), and \(E=1\) is impossible. For fixed \(E\ge2\) compare the positive truncated polynomial \(U\) with \(V=\binom{j}{E-1}(wp\mp1)^{E-1}=\binom{j}{E-1}(D2^k)^{E-1}\). The preceding next-coefficient comparison is unchanged with variable \(wp\) in place of \(p\), giving a nonzero real \(\log(U/V)=O_E((wp)^{-1})\). By exact equality it is the same form in \(|c|,D,2,\binom{j}{E-1}\) as previously; no logarithm of \(w\) enters. Its Matveev lower bound forces \(L=O_{E,c}((\log N)^3)\), contradicting the violation.
+
+For growing \(E\), the size bound gives \(j_0/E\ge1-o(1)\), because \(kb\le(1+o(1))L\). Choose the same adjacent indices \(\nu,\nu+1\) around \(\theta E/4\). The degrees \(m'=E-1-\nu\) are less than \(j_0\) eventually, so their exact binomial Padé formulas and leading coefficients hold. Evaluate at \(z=\pm wp\), of logarithmic size \(L+g=(1+o(1))L\). The strict bounds are
+\[
+ \log\big||c|A Q_i(\pm wp)\big|\le ja+iL+o(EL),\quad
+ \log|B P_i(\pm wp)|\le(E-i)L+o(EL)
+\]
+since \(\log B<kb\le(1+o(1))L\). The adjacent exact equalities again contradict the nonzero determinant proportional to \(z^E\). This proves (7).
+
+If \(D=1\), then \(2^k=wp\pm1\) gives \(\operatorname{ord}_p(2)\le2k=O(L)\). The earlier rank-two supporting-prime bound rules out any unbounded \(p\) in this shape for fixed \(|c|>1\). No claim about generic existence of a representation with short \(w,D\) is made.
