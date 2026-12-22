@@ -86,3 +86,62 @@ For any such square-owner divisors \(D\) and \(E\) of the respective rows (witho
 Thus (3) holds uniformly for degree at most \(d\) and coefficient height \(U\) satisfying \(\log U\le(\eta/2)\log(n!/C)\) for all sufficiently large \(n\); the number of monomials is bounded in terms of \(d\). Every actual zero relation in this range must therefore contain the linear factor (5) and obey its height bound (4). This extends the curve exclusion to all actual square-owner heights permitted by abc.
 
 These are exact constraints on relations between cofactors of given rows. A generic choice of distinct square witnesses need not satisfy any such small polynomial relation, so none of the results proves squarefree infinitude.
+
+
+## 4. Fixed-degree binomial relations: no row-gap restriction
+
+There is a stronger exact exclusion specifically for binomials, valid across arbitrarily separated rows. Fix positive integers \(d,C\) and \(s=\pm1\). Take distinct rows \(n_i\), all sufficiently large in terms of \(d,C\). Let \(\alpha_i,\beta_i\) be nonnegative integer exponents with \(\sum_i\alpha_i,\sum_i\beta_i\le d\), not identical. Cancel common exponents and omit inactive labels. Put \(N=\min_i n_i\), \(M=N!/C\), and \(D_i\mid F_{n_i}\) as before. If positive integers \(a,b\) satisfy
+\[
+ \max\left(a\prod_iD_i^{\beta_i},\ b\prod_iD_i^{\alpha_i}\right)<M/2 ,
+ \tag{7}
+\]
+then the binomial relation
+\[
+ a\prod_i Q_i^{\alpha_i}=b\prod_i Q_i^{\beta_i}
+ \tag{8}
+\]
+is impossible.
+
+First prove a bounded-length multiplicative assertion about the actual normalized values:
+\[
+ \prod_{i=1}^k F_{n_i}^{z_i}\ne1
+ \tag{9}
+\]
+for distinct \(n_i\) sufficiently large, \(1\le k\le2d\) and nonzero integer \(z_i\) with \(|z_i|\le d\), without any bound on row gaps. Sort \(N=n_1<n_2<\cdots<n_k\) and set \(A_i=\prod_{N<j\le n_i}j\) with \(A_1=1\). If (9) fails, we can expand the exact relation in units modulo \(M^2\): first reducing modulo \(M>2\) shows \(s^{\sum z_i}=1\), and then
+\[
+ \prod_i (1+s M A_i)^{z_i}\equiv
+ 1+sM\sum_i z_i A_i\pmod{M^2}.
+\]
+The expansion is valid also for negative integer exponents, since these factors are units mod \(M^2\). Consequently
+\[
+ \sum_i z_i A_i\equiv0\pmod M .
+ \tag{10}
+\]
+Every nonempty prefix \(S_j=\sum_{i\le j}z_i A_i\) is nonzero: consecutive selected multipliers grow by at least \(N+1\), so for \(N>d+1\) the last term dominates the sum of all previous absolute terms. Also \(|S_j|\le2d A_j\).
+
+Fix a prime \(\ell>d\). For \(j<k\), all tail multipliers are divisible by \(A_{j+1}\), so (10) implies
+\[
+ v_\ell(S_j)\ \ge\ \min\{v_\ell(M),v_\ell(A_{j+1})\}
+ \ \ge\ \min\{v_\ell(M),\lfloor(n_{j+1}-N)/\ell\rfloor\}.
+ \tag{11}
+\]
+Here \(v_\ell(M)\gg_\ell N\), with a bounded subtraction from \(C\). Initially \(S_1=z_1\) has valuation zero, forcing \(n_2-N<\ell\) if \(k>1\). Inductively if \(n_j-N=O_d((\log N)^{j-2})\) for \(j\ge2\), then
+\[
+ \log|S_j|\le\log(2d)+(n_j-N)\log n_j
+       =O_d((\log N)^{j-1}).
+\]
+This bounds \(v_\ell(S_j)\) by the same order, below \(v_\ell(M)\) for large \(N\). Equation (11) now forces \(n_{j+1}-N=O_d((\log N)^{j-1})\). Thus every active row is within polylogarithmic distance of \(N\), despite no initial gap restriction. In particular
+\[
+ 0<|S_k|\le \exp(O_d((\log N)^{2d-1}))<M,
+\]
+contradicting (10). The case \(k=1\) is immediate. This proves (9).
+
+Now clear denominators in (8). Put \(a'=a\prod_iD_i^{\beta_i}\), \(b'=b\prod_iD_i^{\alpha_i}\). Reducing the resulting identity modulo \(M\) gives
+\[
+ a's^{\sum\alpha_i}\equiv b's^{\sum\beta_i}\pmod M .
+\]
+By (7) the difference of these signed constants has absolute value \(<M\), so they are equal integers. As \(a',b'>0\), the signs agree and \(a'=b'\). Cancelling them from (8) gives \(\prod_iF_{n_i}^{\alpha_i-\beta_i}=1\), contradicting (9).
+
+For example this rules out every two-row relation \(aQ_n^u=bQ_m^v\) with fixed \(1\le u,v\le d\) and \(\max(aE^v,bD^u)<n!/(2C)\), regardless of the gap \(m-n>0\). No Mahler-measure or short-gap budget is needed for this binomial case. Polynomial-height divisors and polynomial-height \(a,b\) satisfy (7) uniformly in a comparable row block. With the named checked abc input of Section 3, all actual square-owner heights in a comparable block satisfy it whenever the coefficient logs are \(o(\log(N!))\) and the degrees are fixed. No statement here requires distinct designated owner primes.
+
+This last assertion is again a restriction on possible exact relations between actual cofactors; it leaves unrelated singleton square factors uncontrolled.
