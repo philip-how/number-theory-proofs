@@ -46,3 +46,36 @@ To see this, take divided differences at the starts. Their Vandermonde matrix is
 For (5), a product-rule term of \(U\) has \(d+1\) contiguous runs of integer factors of total length \(\ell\), each run having the factorial of its length as a divisor. A term of \(V\) removes one factor from one such run, leaving at most \(d+2\) runs of total length \(\ell-1\). The sum of the \(\ell_0^v\)-level quotients of the run lengths is at least the floor of their sum divided by \(\ell_0^v\), minus the number of separators. This proves divisibility by \(G'\) termwise for both \(U\) and \(V\); the constant \(-1\) contributes nothing when \(d\ge1\). As \(p>B\), it is coprime to \(G'\), so \(pV-U\) is at least \(p^2G'\). This yields the stronger bound.
 
 For fixed \(h\) and \(p\ge B^\theta\), (4) is the degree cap \(k\le h-\theta+o(1)\). The point is multiplicity on the **parent** scale rather than the generally much larger reflected child scale. Neither (2)–(5) restricts a pair of different primes whose only common parent is a single branching row.
+
+
+## Rectangular common-owner sets and higher depth
+
+The degree cap also bounds the product of a **common set** of primes across the \(k\) start pairs. Suppose every prime \(p_i>2B+1\) in a set of size \(j\) supplies both squared children at all the \(k\) starts. With \(M=\prod_i p_i\), the quantities \(U,V\) in the preceding argument satisfy \(M\mid U\) and
+\[
+ U\sum_i 1/p_i\equiv V\pmod M .
+\]
+In fact \(j<2\ell\): otherwise \(U\ge M>(2B)^{2\ell}\), contradicting \(U\le\binom{h}{\ell}B^\ell\le (eB^2/\ell)^\ell\). Consequently \(U\sum_i1/p_i<(\ell/B)U\le V\). So \(M<V\le \ell\binom hd B^{\ell-1}\); for \(d\ge1\), the same reasoning after division by \(G'\) gives
+\[
+ M<\ell\binom hd B^{\ell-1}/G'.
+\]
+This bounds a rectangle of simultaneous contacts in the start-by-prime matrix even when no individual prime is especially large.
+
+There is also an exact degree loss at every depth \(r\ge2\). Under the same parent and lag conditions, suppose both reflected children at each start satisfy the depth-\(r\) congruence for one prime \(p>2B+1\). For \(r\le\ell\),
+\[
+ p\ \le\ \binom hd\binom{\ell}{r-1} B^{\ell-r+1};
+ \tag{6}
+\]
+for \(d\ge1\) the right side can be divided by
+\[
+ G_r=\prod_{\ell_0\ {\rm prime}}\ell_0^{\sum_{v\ge1}
+          (\lfloor(\ell-r+1)/\ell_0^{\,v}\rfloor-d-r+1)_+}.
+\]
+For \(r>\ell\) the full expansion gives instead the necessary inequality
+\(p^{r-\ell}<\binom hd\) when \(d\ge1\) (and no such congruence for \(d=0\)). In particular (6) is a loss of \(r-1\) powers of the parent height, with no assumption \(p\gg rB\).
+
+Here is a positivity device justifying truncation even when the coefficients are close in magnitude. For a term \(\prod_{i=1}^\ell(a_i+t)\) in the same divided-difference expansion, with every \(0<a_i<p\), truncate at \(t=-p\) through order \(r-1\). After factoring \((-1)^{r-1}p^\ell\), the remaining sum is the alternating elementary-symmetric tail on \(a_i/p\), starting at index \(u=\ell-r+1\ge1\). If \(K\) is the sum of independent Bernoulli variables of parameters \(a_i/p\), this tail is
+\[
+ \mathbb E\sum_{v=u}^{K}(-1)^{v-u}\binom Kv
+   =\mathbb E\big[1_{K\ge u}\binom{K-1}{u-1}\big].
+\]
+It is strictly positive and at most \(\mathbb E\binom Ku\). Therefore every term has the same truncation sign, and magnitude at most \(p^{r-1}\binom{\ell}{r-1}B^{\ell-r+1}\). At \(d=0\) the extra \(-1\) cannot cancel it: the contribution of even one event with \(K=u\), multiplied by \(p^\ell\), is a product of the positive integers \(a_i\) and \(p-a_i\), larger than one. The \(+1\) in the absolute upper bound can be discarded when comparing to a multiple of \(p^r\). For \(d\ge1\) each coefficient up to order \(r-1\) retains at least \(\ell-r+1\) factors in at most \(d+r\) contiguous runs, so their factorial divisors give \(G_r\); it is coprime to \(p\). The full expansion when \(r>\ell\) has the common sign of a product of \(\ell\) strictly negative terms, and total magnitude strictly below \(\binom hd p^\ell\) (with the harmless subtraction for \(d=0\), still smaller than \(p^r\) and nonzero). This proves the bounds.
