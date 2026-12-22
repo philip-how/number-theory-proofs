@@ -62,3 +62,38 @@ For q>H, the same unit-root argument counts labels with q²|K_t by O(2^{ω(B)+1}
     T[2(1−log u)log p−log H]−o(H log n).
 
 This is positive by a fixed factor of T log p: if H=n then u=1; otherwise log H/log p=2/3+η, and A_*<(3/2)exp(2/3) permits η sufficiently small that 1−log u>1/3+η/2 uniformly. Every large q>H with exact valuation one is private to one label (differences in t are <H). The same argument therefore gives rank Ω(H) with the universal minimum class cutoff. These are genuine factorial-origin structural constraints at each actual exterior square owner; none excludes the owner itself.
+
+## 5. Power-of-two incomplete inverse-square sums enlarge the rank range
+
+The elementary large-square label discard in §4 can be improved using the large power of 2 already present in B. Choose δ≤0.001 in the construction of B_0 and let
+
+    β=16/25, H=max(n,p^β), B=B_odd·2^b≍p²/H, B_odd≤p^0.001,
+
+with the same central interval as before. For fixed A_*<exp(1−β/2)/β≈3.084, suppose n<p≤n^{A_*}. Then u=log H/log n≤max(1,βA_*)<2; the retained n-smooth labels are still valid and have count ≥(1−log u−o(1))T.
+
+We claim only o(H) of all central labels have q²|K_t for some q>H. Set a small fixed ε_0=1/10000 and Q_max=p H^(−1/2) p^ε_0. For q>Q_max the same unit-root count bounds bad labels by at most 2^{ω(B)+1} p²/Q_max²=H p^(−2ε_0+o(1))=o(H). For q between H and Q_max, divide into O(log p) dyadic intervals [Q,2Q] (with truncation at endpoints). Enlarge prime q to all integers coprime to B. The relation K_t=s q² implies
+
+    s ≡ −p² q^(−2) mod B,   1≤s≤p²/Q².
+
+Because p²/Q²<B for Q≥H, a q specifies at most one possible s in this interval and hence at most one label. Apply the classical Erdős–Turán discrepancy inequality to the fractional residues −p² q^(−2)/B mod 1, with frequency cutoff K=floor(2^(b/16)). The expected interval count is O(Q·p²/(Q² B))=O(H/Q). The discrepancy is O(Q/K+Σ_{1≤a≤K}|S_a|/a), where
+
+    S_a=Σ_{q in the interval, gcd(q,B)=1} exp(2πi (−p² a q^(−2)/B)).
+
+Here is an elementary double-difference estimate for these sums. Put k=ceil(b/3), M=B_odd·2^k and J=floor(2^(b/8)). Whenever Q lies in the specified range, write β'=log H/log p. The existence of such Q implies .64≤β'≤2(1+ε_0)/3. Then M J≪Q with polynomial margin, since its p-exponent is at most 0.001+(11/24)(2−β')<.64. Extend the summand by zero outside its interval and to nonunits. The standard Cauchy–Schwarz differencing inequality at shifts Mh, 1≤h≤J, gives
+
+    |S_a|² ≪ Q²/J+(Q/J)Σ_{h≤J}|C_h|,
+
+where C_h is the shifted self-correlation. Apply it again to each C_h with the same shifts. The unit condition is unchanged by M and the intersection of interval supports is an interval. The odd-modulus phase disappears from the second mixed difference. Modulo 2^b the identity
+
+    (q+M(h_1+h_2))^(−2)−(q+Mh_1)^(−2)−(q+Mh_2)^(−2)+q^(−2)
+         ≡ 6 M² h_1 h_2 q^(−4)
+
+holds for odd q, because all third and higher Taylor terms vanish as 3k≥b. Thus the second correlations have phase equivalent by CRT to e_{2^(b−2k)}(6a' h_1 h_2 q^(−4)), where a' is a times a 2-adic unit. Complete sums over odds modulo 2^(b−2k) vanish: fourth powers of odd units modulo 2^m are precisely 1 mod 16 (m≥4), with equal-sized fibres, and v_2(6a' h_1h_2)≤5b/16+1 < b−2k−4 for large b. Including the unchanged coprimality with B_odd, the complete period B_odd·2^(b−2k) also has zero sum. Incomplete second correlations therefore have absolute value O(B_odd·2^(b/3)). These two differencing inequalities yield
+
+    |S_a|/Q ≪ J^(−1/4)+(B_odd·2^(b/3)/Q)^(1/4)
+
+uniformly in the indicated frequencies.
+
+Since 2^b≍p²/(H B_odd), the first term saves at least p^((−(2−β'−.001)/32)); the second saves at least p^(−(2β'−1−.001)/6), and 1/K saves at least p^(−(2−β'−.001)/16). Each saving exponent strictly exceeds 1−3β'/2+ε_0, the exponent of Q_max/H, by a fixed positive margin on [.64,2(1+ε_0)/3] whenever that latter exponent is nonnegative. Consequently the discrepancy is o(H/log p), uniformly in each band. The O(log p) bands and the volume bound give o(H) labels in total. If Q_max<H the previous direct root count already suffices.
+
+Now repeat the retained-label mass argument of §4. The coefficient 2(1−log u)log p−log H is positive by a fixed factor of log p, since if H>n the condition is 1−log u>β/2, ensured by A_*<exp(1−β/2)/β; if H=n, it is immediate. The remaining large exact-once primes q>H still give private parity coordinates. Thus the rank bound Ω(max(n,p^(16/25))) holds throughout this enlarged polynomial range, with the same universal minimum class cutoff. The proof is an exact carry-class construction, not a square-owner nonexistence argument.
