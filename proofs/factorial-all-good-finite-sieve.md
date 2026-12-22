@@ -321,3 +321,12 @@ This surpasses our earlier certified prefix of 78 at effective shift 40781; no m
  (731,939!+7,127,777)\bmod419,281^3=190,718\cdot419,281^2 .
 \]
 The valuation is therefore exactly two. This witness was not covered by the mixed screen, since its prime exceeds 100,000 and its row exceeds 105. It is not asserted to be the first nonsquarefree row. Neither the 82-row certificate nor the witness decides eventual behavior, or the original fixed-shift squarefree-infinitude question.
+
+
+A second, structurally different candidate from the expanded search, \(c=9,072,613=11\cdot43\cdot19,181\), has a [static ECPP certificate](../checks/factorial-c9072613-rows-77-ecpp.gp) for all consecutive rows \(1\le n\le77\) (171 certificates; 251 distinct primes). Its verifier also clears **all internal square owners for every row**: the three factorial-residue sets modulo the three respective primes omit \(c/p\bmod p\). Thus any future square factor would have to be exterior \(p>n\). The exact verification file SHA-256 is `903a9c32df4564d7a1ec3164e935f249db08209b64df69eddd53f457c7377048`; row 78 remains unresolved. Unlike 7,127,777, this candidate has no internal obstruction. It does not surpass the 78-row permanent-internal-clearance candidate 40781.
+
+For the 82-row candidate, further ECM found exact prime divisors 666,824,009 and 118,476,727,373 at row 83 in the previously unresolved cofactor. The remaining 104-digit composite residual is
+\[
+29377273544520926125787543368704556633764358812974689759026539576031314923810446087381765772386549335533.
+\]
+The bounded factorization attempts do not certify it squarefree. The consecutively verified boundary stays at 82.
