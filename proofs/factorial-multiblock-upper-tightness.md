@@ -1,0 +1,104 @@
+# Multiblock upper tightness and the sparse nine-factor consecutive cube family
+
+AI-assisted proof note, 22 December 2026. These are unconditional results on factorial products, adjacent to Erdős–Graham's higher-power factorial classes, not solutions of the fixed-shift squarefree cases of Erdős #1102.
+
+## 1. Upper-block tightness for any bounded factorial weight
+
+Let \(r\ge2\) and \(K\ge1\) be fixed. Consider arbitrary representations
+\[
+            \prod_{j=1}^k(a_j!)^{e_j}=\square_r,\qquad
+            n=a_1>\cdots>a_k\ge2,\quad
+            1\le e_j<r,\quad \sum_j e_j\le K .
+\]
+For the integer-label profile \(w(t)=\sum_{a_j\ge t}e_j\), define the upper nonzero block to be the maximal consecutive support interval containing \(n\) on which \(w(t)\not\equiv0\bmod r\). Then its length is **tight in density**, uniformly over all these representations: for each diverging integer \(h(X)\le\log X\), all but \(o(X)\) endpoints \(n\in[X,2X]\) admit no representation whose upper nonzero block has length at least \(h(X)\). Equivalently for any \(\eta>0\), a fixed length bound \(H_0=H_0(r,K,\eta)\) suffices outside upper limiting proportion at most \(\eta\) of endpoints.
+
+This generalizes the [two-block upper-length argument](factorial-weighted-2r-density.md#2-tight-upper-lengths-in-density) to any fixed number of lower blocks. The crucial observation is that a lower block can host at most one of many **pairwise coprime** large-prime anchors. The analytic inputs are the [pointwise bounded-bank support theorem](factorial-short-blocks-yudin-question-8-2.md) and the uniform [Matomäki–Radziwiłł short multiplicative averages theorem](https://annals.math.princeton.edu/wp-content/uploads/annals-v183-n3-p06-p.pdf).
+
+The support theorem gives a common total nonzero-support length \(L_X=X^{o(1)}\) for every representation under consideration. In particular there are at most \(K\) such consecutive support intervals. Choose a fixed \(0<\alpha<1/2\) and a fixed large threshold \(B\); put \(W=\prod_{q\le B,\ q\text{ prime}}q\). Call a label \(u\in[X-h,2X]\) an anchor if
+\[
+                  (u,W)=1,\qquad P^+(u)>X^{1-\alpha}.
+\]
+Its largest prime is unique and occurs at exact valuation one for large \(X\). The long mean of the anchor indicator on \([X,2X]\) is \(\gg\alpha\varphi(W)/W\). For instance count \(u=ap\) over \(a\le X^\alpha/2,(a,W)=1\), and primes \(p\in[X/a,2X/a]\). The prime number theorem applies uniformly throughout, no value is double-counted, and \(\sum_{a\le X^\alpha/2,(a,W)=1}1/a\sim\alpha(\varphi(W)/W)\log X\). The indicator is the difference of the two bounded completely multiplicative functions \(1_{(u,W)=1}\) and \(1_{(u,W)=1,\ P^+(u)\le X^{1-\alpha}}\). Thus the short-averages theorem implies that for all but \(o_{\alpha,W}(X)\) endpoints the last \(h\) labels contain at least \(\rho h\) anchors, where \(\rho\gg\alpha\varphi(W)/W>0\).
+
+Consider the graph on these anchors with an edge when their gcd exceeds 1. Every such edge has a common prime \(q>B\) dividing the difference of the two labels, hence \(q<h\). Averaging over the endpoints, the number of pairs of positions at difference divisible by \(q\) is at most \(h^2/q\), and for a specified such pair the proportion of endpoints where both labels are divisible by \(q\) is at most \(1/q+O(1/X)\). Thus the mean number of conflict edges, even counting pairs of nonanchors, is at most
+\[
+ h^2\sum_{q>B}q^{-2}+O\left(\frac{h^2}{X}\sum_{q\le h}\frac1q\right)
+              \ll h^2/B+o(h^2).
+\]
+Markov's inequality shows that outside a proportion \(O_K(1/(B\rho^2))+o(1)\) of endpoints the number of edges is at most \(\rho^2 h^2/(4K)\). Since \(\varphi(W)/W\asymp1/\log B\), that exceptional proportion can be made arbitrarily small by increasing the fixed \(B\). The elementary independent-set inequality \(\alpha(G)\ge v(G)^2/(v(G)+2e(G))\) (or Turán's theorem) then gives at least \(K+1\) pairwise coprime anchors on the typical interval, for large \(X\).
+
+Suppose its last \(h\) labels were all in the upper nonzero block of a permitted representation. For each of the pairwise coprime anchors \(u=bp\), its prime \(p>X^{1-\alpha}\) exceeds \(L_X\), so it divides no other label in this upper block, occurs exactly once at \(u\), and has a nonzero residue in the weighted exponent. Some lower nonzero support block must contain a multiple \(v=ap\) of \(p\), to cancel that residue. The lower label has \(0<a<b\le2X^\alpha\).
+
+If two of these anchors \(u=bp,u'=b'p'\) were assigned to the same lower block, then for its multiples \(v=ap,v'=a'p'\) we would have \(|v-v'|\le L_X\), and \(|u-u'|\le h\). It follows that
+\[
+ \left|\frac ab-\frac{a'}{b'}\right|
+ =\left|\frac vu-\frac{v'}{u'}\right|
+ \ll\frac{L_X+h}{X}=X^{-1+o(1)}.
+\]
+Unequal such rationals are separated by at least \(1/(bb')\gg X^{-2\alpha}\), so the fractions coincide. Their common reduced denominator divides both \(u,u'\), hence equals one by coprimality. This is impossible because the common fraction lies strictly between zero and one. Thus distinct anchors require distinct lower nonzero blocks, but there are at most \(K\) of them. This contradiction proves the asserted density bound after letting fixed \(B\to\infty\). The fixed-threshold tightness assertion follows by the standard diagonal choice of \(h(X)\), increasing arbitrarily slowly if necessary.
+
+This argument does not establish joint tightness of all lower blocks: those lower endpoints are selected by the representation, and could lie in exceptional sets with many lower-parameter choices. The distinction is important when three or more nonzero blocks remain.
+
+## 2. Nine distinct factorials in three consecutive triples
+
+Consider the most economical local pattern for a nine-factor cube, namely a product of three groups of consecutive factorial arguments:
+\[
+ (n-2)!(n-1)!n!\;
+ (m-2)!(m-1)!m!\;
+ (l-2)!(l-1)!l! = \square_3,
+\]
+where \(n-2>m>m-2>l\), \(l-2\ge2\). Then the set of possible top arguments \(n\le X\) has density zero. This holds for **all** relative sizes of \(m,l\), not only comparable-sized blocks. It does not yet exclude arbitrary nine-factor products with nonconsecutive arguments within a group. In the affine setting, the [fifteen-factor sharp theorem](factorial-affine-sharp-cubes.md) already excludes nine factors even with nonconsecutive bounded grid patterns; the present statement is instead about arbitrary individual integer triples and their endpoint density.
+
+Cancel the obvious cubes. Each consecutive triple leaves \(n(n-1)^2\), and similarly for the other two groups. Put
+\[
+  A=nml,\quad B_0=(n-1)(m-1)(l-1).
+\]
+The cube condition is equivalent to \(A/B_0=(a/b)^3\), with coprime positive integers \(a>b\), so \(A=g a^3,\ B_0=g b^3\) for a positive integer \(g\). Write
+\[
+     R=\frac{n}{\operatorname{rad}(n)}
+       \frac{n-1}{\operatorname{rad}(n-1)}.
+\]
+Outside a set of arbitrarily small upper density \(R\) is bounded by a fixed constant. Indeed \(n/\operatorname{rad}(n)\le Z_2(n)^2\), where \(Z_2(n)\) is the square-root of the square part of \(n\); integers with \(Z_2(n)>T\) have count \(O(X/T)\) up to \(X\) by summing multiples of \(u^2\), \(u>T\). We fix a bound on \(R\) and show the exceptional representation count within this bound is \(o(X)\).
+
+Let \(D_1,D_2\) be the reduced denominators of \(a/n\) and \(b/(n-1)\), respectively. They divide \(n,n-1\), so are coprime. For a prime dividing \(n\), either it divides \(a\), in which case the part of its valuation remaining in \(D_1\) is at most \(v_p(n)-1\), or it does not, in which case the entire \(n\)-valuation divides \(g\) because \(n\mid ga^3\). The same reasoning at \(n-1\) gives
+\[
+                  D_1D_2\mid gR.
+\]
+On the other hand, \(D_1\ge n/a,\ D_2\ge(n-1)/b\). Since \(g=nml/a^3\), combining yields
+\[
+                    (n-1)a^2/b\le Rml .
+\]
+The ratio \(a/b=(A/B_0)^{1/3}\) is strictly below \(l/(l-1)\), because \(m,n>l\), and is strictly greater than one. Thus \(a>l\), \(a-b<a/l\), and the displayed inequality gives
+\[
+                l\le a\le Rl,\qquad m\ge (n-1)/R.
+\]
+In particular \(b\asymp_R l\), \(1\le a-b\le R\), and
+\[
+ g\le nm/l^2,\qquad D_1,D_2\asymp_R n/l.
+\]
+The latter follows from their individual lower bounds \(n/a,(n-1)/b\) and the upper bound \(D_1D_2\le gR\).
+
+The two fractions \(a/n\) and \(b/(n-1)\) are different. Otherwise their common value would be the positive integer \(a-b\), giving \(ml=g(a-b)^3 n^2\ge n^2\), impossible because both lower indices are smaller than \(n\). Separation of reduced rationals gives
+\[
+ 1\le gR\,\left|\frac an-\frac b{n-1}\right|
+       \le gR\left(\frac{a-b}{n}+\frac{b}{n(n-1)}\right)
+       \ll_R m/l^2 .
+\]
+Consequently \(l\ll_R\sqrt m\le C_R\sqrt n\).
+
+Now put \(u=n/D_1=\gcd(a,n)\), \(v=(n-1)/D_2=\gcd(b,n-1)\). Both are comparable to \(l\) within constants depending only on the fixed bound on \(R\). We have
+\[
+ a=a_0u,\quad b=b_0v,\quad a_0u-b_0v=d,
+ \qquad 1\le a_0,b_0,d\ll_R1.
+\]
+Here \(d=a-b\), not the fixed shift from Erdős #1102. In particular \(u\ll_R\sqrt X\) and \(v\asymp_R u\). The congruences \(n=0\bmod u,\ n=1\bmod v\) have coprime moduli. For each fixed \(a_0,b_0,d,u\), the value of \(v\) is determined. The number of \(n\le X\) obeying these congruences is at most \(X/(uv)+1\ll_R X/u^2+1\).
+
+If \(l\ge H\), summing these counts over the bounded choices of \(a_0,b_0,d\) and \(H/C_R\le u\le C_R\sqrt X\) gives
+\[
+                         O_R(X/H+\sqrt X).
+\]
+If \(l<H\), the integers \(a,b,l\) range over finitely many values depending on \(R,H\); since \(m\ge(n-1)/R\), as \(n\to\infty\) the ratio \(A/B_0\) tends to \(l/(l-1)\), strictly from above. None of those fixed rational cubes can coincide with such a ratio arbitrarily far out, including if it equals the limit. There are consequently only finitely many such \(n\) for bounded \(R,H\).
+
+Divide the endpoint count by \(X\), let \(X\to\infty\), then \(H\to\infty\), and finally let the permitted bound on \(R\) increase. The density is zero, as claimed. The proof uses only elementary divisor bounds, rational separation, and CRT; in particular it needs no abc or independence assumption on nearby large prime factors.
+
+Both results were independently checked by AI mathematical reasoning; no human review, formalization, or priority claim is asserted.
