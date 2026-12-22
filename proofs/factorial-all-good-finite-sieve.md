@@ -136,3 +136,29 @@ The shift \(209\) has **no internal square witnesses at any row**, not merely up
 The [AVX512 upper-tail implementation](../checks/factorial-all-good-vector-tail.py) starts from the exact scalar screen at \(p\le4,000,000\). Its 86 initial shifts can also be reproduced with the integer reference above, and it checks all later primes through \(10,000,000\). The separate diagonal overlap around \(4,000,000\) recovers the same witness \(c=44561,n=3239789,p=4013827\) in both implementations. The fast path verifies positive hits again by arbitrary-precision modular arithmetic through \(p^3\).
 
 The floating-point path is an exact integer recurrence at these bounds. With \(m=p^2\le10^{14}\), let \(T\) be the binary64 rounded product \(rn\) of the current residue and row, and obtain \(E=rn-T\) by one fused multiply-add. Then \(|E|\le2^{16}\) and the integer residual is represented exactly. The approximate quotient \(q=\operatorname{trunc}(T\cdot\operatorname{round}(1/m))\) differs from \(\lfloor rn/m\rfloor\) by at most one: the three rounded operations involved have relative error at most \(2^{-53}\) each, and the true quotient is at most \(10^7\). A second fused operation computes \(T-qm\), whose magnitude is less than \(2m+2^{16}<2^{53}\) and hence is also represented exactly. Adding \(E\) and reducing with a single correction returns the exact canonical integer residue. The ordinary reference loop does not depend on this optimization.
+
+
+## Additional isolated squarefree values for c=209 (22 December 2026)
+
+Six further **isolated** rows have now been verified squarefree by complete factorization:
+\[
+                  n=96,\ 116,\ 134,\ 141,\ 177,\ 178.
+\]
+For each row the factors listed here, together with the remaining quotient of \(n!+209\), are distinct primes:
+
+| \(n\) | Listed prime factors |
+|---|---|
+| 96 | 11, 19, 337, 727, 769207 |
+| 116 | 11, 19, 2357, 63149 |
+| 134 | 11, 19, 509, 39901 |
+| 141 | 11, 19, 3253, 5623 |
+| 177 | 11, 19, 25577, 6262429 |
+| 178 | 11, 19, 765383 |
+
+The compact [PARI/GP exact checker](../checks/factorial-c209-six-isolated-rows.gp) computes the remaining quotient, tests primality of every factor using `isprime` (not a probable-prime test), and verifies distinctness and the exact product in every row. It completed successfully in PARI/GP 2.17.2.
+
+The consecutive prefix remains exactly the **certified prefix through 75**. At row 76 the factorization known here is \(76!+209=11\cdot19\cdot83\cdot R\), with
+\[
+ R=108692840356606344323971422197564221953674672011260121961865912432227131117515300808078052240963855421686747 .
+\]
+The 108-digit residual is composite and has not been split, despite bounded trial division, Pollard \(p-1\), ECM and PARI factorization attempts. These negative searches do not certify squarefreeness. There is still no square witness for shift 209 in the verified range, and no assertion that this shift is all-good or eventually all-good.
