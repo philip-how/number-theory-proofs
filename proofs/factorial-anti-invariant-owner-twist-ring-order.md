@@ -33,3 +33,23 @@ This is a strong ordinary-or-cofactor anti-ring-class constraint in a p-dependen
 
 
 The small-prime contact bound used above is elementary: for consecutive contacts modulo a prime (p>n) with gap (h\le H), the transfer polynomial (\prod_{i=1}^h(n+i)-1) has at most (h) roots modulo (p). Summing such short gaps costs (O(H^2)), and gaps exceeding (H) cost (O(X/H)) on (X\le n\le2X). Take (H\asymp X^{1/3}). The proxy estimate is the one in [the all-power cofactor order note](factorial-cofactor-all-power-order-and-ray-classes.md). The intermediate local orders are genuine ring class anti-directions, not rational norm (plus) orders. No ordinary class number size restriction is asserted, and the fixed-shift case of #1102 remains open.
+
+
+## A prescribed anti-logarithm of an actual cofactor generator
+
+In the low ordinary \(q\)-primary branch of Section 4, write \(m=\operatorname{ord}_{\mathrm{Cl}(\mathcal O_K)}[P]=q^h m_0\), \(q\nmid m_0\), and let \(\pi\) generate \(P^m\). Write \(a=e_q(p)\) and suppose \(h\le D-a\). Put \(v=4q^D\), the actual square-depth owner multiplicity after twisting. The element
+\[
+ \beta=\alpha^{m_0}/\pi^{v/q^h}
+\]
+generates the integral ideal \(B^{m_0}\). At the chosen split embedding \(\Gamma\equiv B_0\bmod q^{a_q}\),
+\[
+ \frac{\beta}{\bar\beta}
+ =(\alpha/\bar\alpha)^{m_0}(\pi/\bar\pi)^{-4q^{D-h}}.
+\]
+The second factor to the power \(q-1\) is \(1\bmod q^{a+1}\): \(\pi/\bar\pi\) is a \(q\)-unit, and \(D-h\ge a\). Let \(w=(p^{q-1}-1)/q^a\), a unit at \(q\). Since \(a_q>a\) and \(k\equiv-1\bmod q\), we obtain the exact first nonzero anti-logarithm digit
+\[
+ \left(\frac{\beta}{\bar\beta}\right)^{q-1}
+ \equiv p^{2k(q-1)m_0}
+ \equiv 1-2m_0wq^a\pmod{q^{a+1}}.
+\]
+This constrains the principal generator of an actual cofactor power, independent of the ring conductor. The exponent for depth-one removal \(4q^D-1\) is a \(q\)-unit and does not force the same cancellation. The alternative remains: either a large ordinary \(q\)-primary owner order, or this prescribed cofactor anti-logarithm. It is not a contradiction for arbitrary singleton owners.
