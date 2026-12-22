@@ -75,3 +75,52 @@ For \(h=4\), write \(Y=n^2+5n+5\). Then \(A_4(n)=Y^2-1\), so \(f_4(n)=cY^2-(c+d)
 On \(n\le C\sqrt p\) both variables meet the same comparability bounds needed for §2. A degenerate solution with \(kc\) square and zero right side would imply that \(kc\) and \(k(c+d)\) are both squares, hence \(c(c+d)\) square, contrary to hypothesis. Apply the norm-orbit and divisor-average bounds to all other solutions to obtain Theorem 2.
 
 These theorems identify a collection of very short relative lift tolerances whose physical ordinary contact populations are small. They do not show that the absolute high digit of even one ordinary contact is distributed uniformly, nor that some fixed shift is squarefree infinitely often.
+
+
+## 4. Every fixed lag at its transfer-square height
+
+The special identities for lags two and four are not needed for a weaker power-saving theorem at all fixed lags. Fix \(0<a<b<\infty\), a fixed lag \(h\ge3\), fixed positive shifts \(c,d\), and let \(N\le n\le2N\), \(aN^{h/2}\le p\le bN^{h/2}\). As above impose actual ordinary contacts at both rows and \(\|d(L_d-L_c)\|_p\le T\).
+
+* If \(h=2m+1\) is odd and \(T=o(N^{h/4})\), the number of these pairs is
+\[
+ O_{h,c,d,a,b}\left(N\,{T^2\over N^{h/2}}
+                       +N^{1-\sigma}\log N\right),
+       \qquad \sigma={1\over4m2^m}.
+\]
+* If \(h=2m\ge6\) is even and \(T=o(N)\), their number is
+\[
+ O_{h,c,d,a,b,\epsilon}\big(N^{1-2^{1-m}+\epsilon}\big)
+\]
+for every \(\epsilon>0\). Neither bound needs \(c\) squarefree.
+
+Indeed \(k\) in §1 is bounded in terms of the fixed parameters, and \(k=0\) is impossible for large \(N\) in these ranges because \(f_h(n)\asymp N^h\) whereas \(Tp=o(N^h)\). In each of the finitely many possibilities \(k\ge1\),
+\[
+          (2kp+t)^2=4k f_h(n)+t^2,\qquad
+ {\rm dist}(2\sqrt{k f_h(n)},\mathbb Z)\ll {T^2\over N^{h/2}}.       \tag{*}
+\]
+Each row \(n\) has \(O(1)\) possible \(p\) in the height interval since they divide the fixed nonzero integer \(f_h(n)=O(N^h)\). It suffices to count rows passing (*).
+
+For odd \(h=2m+1\), put \(G(x)=2\sqrt{k f_h(x)}\). Its leading behavior and every fixed derivative follow by the convergent algebraic expansion at infinity: \(G(x)\sim 2\sqrt{kc}\,x^{m+1/2}\). Use \(m\) iterations of van der Corput differencing with shifts bounded by \(H=\lfloor N^{1/(4m)}\rfloor\). For each frequency \(1\le u\le N^{1/8}\), the derivative of the \(m\)-fold difference of \(uG\) is of size \(u(\prod_i h_i)N^{-1/2}\), uniformly with fixed positive comparison constants on the dyad, and is monotone (its derivative has constant sign for large \(N\), by the same expansion). It lies between a constant times \(N^{-1/2}\) and a constant times \(N^{-1/8}\). The first derivative exponential-sum bound therefore gives \(O(\sqrt N)\) at the last stage. Iterating the differencing inequality yields
+\[
+ N^{-1}\left|\sum_{N\le n\le2N}e^{2\pi i uG(n)}\right|
+                         \ll N^{-1/(4m2^m)}
+\]
+uniformly in these frequencies. The Erdős–Turán discrepancy bound with cutoff \(\lfloor N^{1/8}\rfloor\) gives discrepancy \(O(N^{-\sigma}\log N)\). Applying it to the two endpoint intervals in (*) proves the odd-lag result.
+
+Now let \(h=2m\ge6\). Let \(Q(x)\in\mathbb Q[x]\) be the monic degree-\(m\) polynomial part of the expansion of \(\sqrt{A_h(x)-d/c}\) at infinity. Thus
+\[
+           2\sqrt{k f_h(x)}=2\sqrt{kc}\,Q(x)+O(1/x).
+\]
+If \(kc\) is nonsquare, \(2\sqrt{kc}\) is a quadratic irrational. For \(1\le u\le N^{2^{1-m}}\), Dirichlet approximation to \(2u\sqrt{kc}\) with denominator ceiling \(N^{m/2}\), together with bad approximability of the fixed quadratic irrational, gives a reduced denominator \(q\) with
+\[
+          q\gg N^{m/2}/u,\qquad q\le N^{m/2}.
+\]
+Hence \(q^{-1}+N^{-1}+q/N^m=O(N^{-1})\). The classical Weyl inequality for degree \(m\) polynomials bounds the normalized exponential sums of \(2u\sqrt{kc}\,Q(n)\) by \(O_\epsilon(N^{-2^{1-m}+\epsilon})\). Erdős–Turán with this frequency cutoff gives the same discrepancy exponent (absorbing logarithms in \(\epsilon\)). The target interval from (*) and the expansion has width \(O(T^2/N^m+1/N)=O(1/N)\), proving the required row count.
+
+If \(kc\) is square, \(2\sqrt{kc}\,Q(n)\) has a fixed bounded denominator, so the distance \(o(1)\) forces exact equality \(2kp+t=2\sqrt{kc}\,Q(n)\) for sufficiently large \(N\). Therefore
+\[
+                    t^2=4k\big(cQ(n)^2-f_h(n)\big).
+\]
+The polynomial in parentheses is nonconstant, of degree at least two. To verify this, center the variable at \(z=x+(h+1)/2\). The consecutive product \(A_h\) is even in \(z\), and the polynomial part of its square root has parity \((-1)^m\) under \(z\mapsto -z\), by uniqueness of the Laurent expansion with leading term \(z^m\). Subtracting \(d/c\) does not alter that polynomial part. The residual is therefore even in \(z\). If it were constant, \(A_h=Q^2+\text{constant}\) and \(A_h'=2QQ'\). Rolle's theorem gives \(h-1\) distinct real critical points, so all \(m\) roots of \(Q\) would be distinct real critical points of \(A_h\) at the same critical value. But the absolute critical heights of a consecutive product strictly increase from its center toward either extreme, with multiplicities at most two by reflection symmetry. Indeed adjacent right-half root intervals are related by \(x\mapsto x+1\); the ratio \(|A_h(x+1)/A_h(x)|=|(x+h+1)/(x+1)|>1\) there (also at the middle critical point), so the maximum absolute value in the next interval is strictly larger. This contradicts \(m\ge3\). Consequently the nonconstant even residual has degree at least two, whence \(|t|\gg N\) if a solution exists. This contradicts \(T=o(N)\) and completes the even-lag result.
+
+All of these statements remain relative-digit restrictions. The bounds are at the scale of the square root of the fixed-lag transfer polynomial, not across every prime scale of a single row.
