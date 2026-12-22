@@ -13,6 +13,8 @@ December 22, 2026. This note is unconditional. It concerns the actual fixed sign
 \]
 In particular, a fraction \(1/r+o(1)\) of the logarithmic mass of the factorial is carried by prime powers having each of the \(r\) possible exponent residues. This is a weighted assertion, not a count of distinct factorial exponents or simply a statement about fixed primes as \(n\) varies.
 
+The case (q=1) is exactly [Ma Yicen's Theorem 1.1, arXiv:2609.37460 (27 September 2026)](https://arxiv.org/abs/2609.37460), which establishes the qualitative Berend–Harmse Conjecture 5.1 on fixed power bands. The following argument reproduces that theorem by a comparable Vaughan/derivative method and extends it to simultaneous fixed reduced prime progressions (q>1). No novelty is claimed for the (q=1) asymptotic. Our earlier [actual shifted-factorial Pell note](factorial-pell-fundamental-unit.md) already applies Ma's parity law to the nonsquare plus case and the full ring; the additional points here include the weighted scale/AP extension, the fourth-index gap and uniform moving-divisor count, and elementary mean-square estimate.
+
 The argument uses standard Vaughan decomposition and the [Heath-Brown fixed-order derivative estimate, Theorem 1](https://arxiv.org/pdf/1601.04493), on polynomial-size prime scales. The related two-coordinate reciprocal-phase estimates appear in Matomäki, Radziwiłł, Shao, Tao and Teräväinen, [*Singmaster's conjecture in the interior of Pascal's triangle*, Proposition 1.13 and §4](https://academic.oup.com/qjmath/article/73/3/1137/6563541). We give the finite-dimensional argument to make the uniformity in \(n\) precise.
 
 ### Reciprocal-phase cancellation
