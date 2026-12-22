@@ -40,6 +40,8 @@ Choose 1≤k<m with k j0≡1 mod m and form η=θ_0^k ε^(−(k j0−1)/m). Its 
 
 ## 3. Actual shifted-factorial quotient norm field
 
+The following two-norm specialization is closely analogous to Yamamoto's construction in [Real quadratic number fields with large fundamental units, Theorem 3.2 (1971)](https://doi.org/10.18910/5199), which uses a near-square trace and independent principal norms. The point here is the exact actual cofactor Q, including integrality and orientation at its true square owner; no priority is asserted for the two-norm construction itself.
+
 Fix c≠0, F=n!, and suppose X=F+c=p² Q with p>n and exact depth two (p∤Q). In fact the norm identity extends to even exact depth e by replacing p with p^(e/2). For depth two let a_0=(p+1)/2, b_0=(p−1)/2, u=√(X+a_0²), v=√(X+b_0²), K=Q(uv), and λ=(u+v)². The identities (u+v)(u−v)=p and λ'=(u−v)² give
 
     Tr λ=4X+p²+1,   N λ=p²,   N(λ−1)=−4X.
