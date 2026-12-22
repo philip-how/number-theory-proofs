@@ -120,7 +120,7 @@ The fixed-twist conclusion above extends to twists growing as a power of the fac
 
 Fix \(c\ne0\) and \(\delta>0\). Write \(x=n!\), \(F=\log x\), \(N=x+c\), \(R\) for the largest square divisor of \(N\), and \(A=N/R\) (its squarefree kernel). Let \(k\) be any positive squarefree integer, possibly depending on \(n\), with \(g=\gcd(k,A)\). Uniformly over the \(k\) satisfying
 \[
- \log k+2\log g\le(1-\delta)F,\qquad k\ne\operatorname{sf}(x),
+ \log k\le(1-\delta)F,\qquad k\ne\operatorname{sf}(x),
  \tag{17}
 \]
 one has
@@ -130,7 +130,7 @@ one has
  \qquad}
  \tag{18}
 \]
-Here \(\operatorname{sf}\) is the squarefree kernel, i.e. the product of primes having odd valuation. In particular (18) holds for every \(k\le x^{1/3-\epsilon}\) other than \(\operatorname{sf}(x)\), for each fixed \(\epsilon>0\), since \(g\le k\); and it applies to much larger twists whose gcd with \(A\) is small.
+Here \(\operatorname{sf}\) is the squarefree kernel, i.e. the product of primes having odd valuation. In particular (18) holds for every \(k\le x^{1-\epsilon}\) other than \(\operatorname{sf}(x)\), for each fixed \(0<\epsilon<1\), **without a gcd restriction**.
 
 The excluded twist is genuinely different: for \(k=\operatorname{sf}(x)\) the field is \(\mathbb Q(\sqrt{x(x+c)})\), whose regulator is at most \(F+O_c(1)\). Thus the exception cannot be deleted from the uniform growing-twist result.
 
@@ -151,17 +151,34 @@ This is a positive **rational** point, despite the moving square-root scale \(g/
  \frac{y}{N}=\frac{q^2}{Du^2}=1+\frac1{Du^2},\qquad
  \log\frac{y}{|y-N|}=2\log q.
 \]
-Thus \(y\sim x\), \(h(y)=O_C(F)\), and \(y-N\ne0\). Write \(y=Y/U\) in lowest terms. The primes supporting \(YU\) are contained in those of \(kRqu\), because \(g\mid k\). Apply Sections 1–2 to the very same resolved graph with \(d=1\), \(t=N=x+c\). The reduced height-count inequality gives
+Thus \(y\sim x\), \(h(y)=O_C(F)\), and \(y-N\ne0\). Write \(y=Y/U\) in lowest terms. The primes supporting \(YU\) are contained in those of \(kRqu\), because \(g\mid k\). Apply Sections 1–2 to the very same resolved graph with \(d=1\), \(t=N=x+c\), retaining the tangency strip rather than dropping it. In this case \(C_p=0\) at every finite prime, so the height-count inequality is
+\[
+ h_{K+D_0^\mathrm{res}}-N^{(1)}_{D_0^\mathrm{res}}
+ \ge 2\log q-\log\operatorname{rad}(xYU)
+       +\sum_p T_p\log p-O(1).
+\]
+Here \(D_0^\mathrm{res}\) denotes the reduced total transform boundary on the resolved surface, not the squarefree radicand \(D\), and \(T_p=\min(v_p(N),v_p(y))\) if both valuations are positive, otherwise zero.
+
+Every prime dividing \(g\) supplies a saving of at least one \(\log p\) by one of two disjoint alternatives. If \(p\mid u\), it is counted at least twice in the uncorrected sum of log supports, since it divides \(k\) too. Consequently
+\[
+ \log\operatorname{rad}(xYU)
+ \le \log\operatorname{rad}(xR)+\log k+\log q+\log u
+       -\log\gcd(g,u);
+\]
+this is valid regardless of cancellation in the reduced fraction \(Y/U\). If instead \(p\mid g\) but \(p\nmid u\), the representation \(y=gR q^2/((k/g)u^2)\) has positive valuation at \(p\), since \(k\) is squarefree; also \(p\mid A\mid N\). Hence \(T_p\ge1\) supplies the saving through the graph count. Together the two alternatives give
+\[
+ \log\gcd(g,u)+\sum_p T_p\log p\ge\log g .
+\]
+Fixed bad primes can be removed at a bounded cost in this last savings estimate; the full preceding graph count already accounts for their contribution. Thus
 \[
 \begin{aligned}
  h_{K+D_0^\mathrm{res}}-N^{(1)}_{D_0^\mathrm{res}}
- &\ge 2\log q-\log\operatorname{rad}(xYU)-O(1)\\
- &\ge \log q-\log u-\log k-o(F)\\
- &\ge \tfrac12\log A-\tfrac12\log k-\log g-o(F)\\
+ &\ge \log q-\log u-\log k+\log g-o(F)\\
+ &\ge \tfrac12(\log A-\log k)-o(F)\\
  &\ge(\delta/2-o(1))F .
 \end{aligned}
 \]
-In this formula \(D_0^\mathrm{res}\) denotes the reduced total transform boundary on the resolved surface, not the squarefree radicand \(D\). The second line uses the trivial bound \(\operatorname{rad}(qu)\le qu\), \(\log\operatorname{rad}(xR)=o(F)\), and squarefreeness of \(k\); the third uses \(q/u>\sqrt D\). Since the auxiliary height is \(O_C(F)\), truncated Vojta with a sufficiently small height coefficient confines all sufficiently late violations to one fixed proper Zariski-closed exceptional subset. The points here have degree one, so no moving field discriminant enters this application.
+The second line uses \(q/u>\sqrt D=\sqrt{kA}/g\). This exact overlap saving is why no gcd restriction is needed. Since the auxiliary height is \(O_C(F)\), truncated Vojta with a sufficiently small height coefficient confines all sufficiently late violations to one fixed proper Zariski-closed exceptional subset. The points here have degree one, so no moving field discriminant enters this application.
 
 Project to the original surface in coordinates \(x,y\). The fixed-curve reduction of Section 3 applies verbatim to any component containing infinitely many of our points: with only the zero and pole divisors of \(x\) marked, the count is \(O(n)\), and a Bertrand prime of valuation one in \(x=n!\) rules out any covering degree greater than one on the exceptional genus-zero curve. Thus on an infinite subsequence we have \(y=G(x)\) for one fixed \(G\in\mathbb Q(T)\). Also \(G(x)/x\to1\).
 
@@ -174,7 +191,11 @@ Here the normalized logarithmic norm is divided by the fixed field degree. The i
 
 Outside these fixed primes each such valuation-one prime has \(v(G(x))=m\), hence odd. But \(G(x)= (g^2/k)R(q/u)^2\), with \(R\) a square, so the prime must lie over a rational prime dividing \(k\). (Charging \(\operatorname{rad}(R)\) as well would cost only \(o(F)\).) Their normalized log support is at most \(\log k\le(1-\delta)F\), a contradiction. Therefore every finite nonzero zero or pole of \(G\) has even order.
 
-Factoring the numerator and denominator over \(\mathbb Q\), it follows that \(G(T)=a T^m H_0(T)^2\), with \(a\in\mathbb Q^\times\), \(m\in\mathbb Z\), \(H_0\in\mathbb Q(T)\). The growth \(G(x)/x\to1\) makes \(m\) odd and \(a\) a rational square, by comparing the exponent and leading coefficient at infinity. Absorbing these squares yields \(G(T)=T H(T)^2\) with \(H\in\mathbb Q(T)\), \(H(\infty)=1\) after a sign choice. Comparing rational squareclasses of \(G(x)\) and the displayed expression for \(y\) now gives \(k=\operatorname{sf}(x)\), contrary to (17). This proves (18). Equivalently, for fixed \(C\), any noncanonical squarefree twist with regulator at most \(CF\) must have \(\log k+2\log g\ge(1-o_C(1))F\), and hence \(k\ge x^{1/3-o_C(1)}\).
+Factoring the numerator and denominator over \(\mathbb Q\), it follows that \(G(T)=a T^m H_0(T)^2\), with \(a\in\mathbb Q^\times\), \(m\in\mathbb Z\), \(H_0\in\mathbb Q(T)\). The growth \(G(x)/x\to1\) makes \(m\) odd and \(a\) a rational square, by comparing the exponent and leading coefficient at infinity. Absorbing these squares yields \(G(T)=T H(T)^2\) with \(H\in\mathbb Q(T)\), \(H(\infty)=1\) after a sign choice. Comparing rational squareclasses of \(G(x)\) and the displayed expression for \(y\) now gives \(k=\operatorname{sf}(x)\), contrary to (17). This proves (18). Equivalently, for fixed \(C\), any noncanonical squarefree twist with regulator at most \(CF\) must satisfy \(k\ge x^{1-o_C(1)}\).
+
+A direct consequence is that **every squarefree divisor \(d\mid A\) with \(d\ge x^\epsilon\)**, for fixed \(\epsilon>0\), has \(\operatorname{Reg}\mathbb Q(\sqrt d)/F\to\infty\) uniformly. Take \(k=A/d\le x^{1-\epsilon+o(1)}\) and allow a fixed \(\epsilon/2\) of slack. This \(k\) divides \(N\), so it cannot be \(\operatorname{sf}(x)\): any Bertrand prime \(\ell\in(n/2,n]\) eventually exceeds \(|c|\), divides \(\operatorname{sf}(x)\) and does not divide \(N\).
+
+The exponent-one threshold for the uniform small-twist statement is asymptotically optimal. For any fixed squarefree \(d>1\), take \(k=\operatorname{sf}(Ad)\). Then \(k=A d/\gcd(A,d)^2=x^{1+o(1)}\), and \(\mathbb Q(\sqrt{kN})=\mathbb Q(\sqrt d)\) has a fixed regulator. These twists are not canonical for large \(n\), as \(\operatorname{sf}(x)\le\operatorname{rad}(x)=\exp(O(n))\).
 
 ### The exceptional twist and the approximation barrier
 
