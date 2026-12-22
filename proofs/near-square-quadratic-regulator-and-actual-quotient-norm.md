@@ -59,3 +59,19 @@ This substantially improves a regulator lower bound proportional to log F. For e
 The regulator theorem also applies to the [earlier transformed near-square fields](actual-repeated-owner-independent-ideal-fields.md) when their pure oriented norm has log size o(log F) and their discriminant squarepart has log size o(log F). As one consequence, no such field coincides with a centered factorial Pell field having an explicit smaller unit. For p≤n^B and bounded norm exponent a, the lower bound is at least (1−o)n² log n/(a B). Since the centered field of m! has an explicit positive unit with log O(log m!) and in the usual centered Pell form log m!+O(1), any such explicit unit log smaller than the displayed bound excludes equality of the fields. In particular for the usual centered factorial unit of log m!+O(1), indices m≤(1−δ)n²/(2aB) are excluded for every fixed δ>0.
 
 The norm −Q and pure p norm relation do not produce a sufficiently small fundamental-unit upper bound; their natural biquadratic factorizations preserve the same prime orientation. Therefore neither this quadratic regulator theorem nor its actual-origin application proves that a square divisor cannot occur.
+
+## 4. A sharper exact oriented bound
+
+The p-adic orientation permits removing the half-step loss in (1) and (3). In §1 use j=ceil(R/h) rather than the nearest integer, so γ=ε bar(λ)^j has first absolute embedding ≤1 and the other has larger absolute value. Thus x and y have opposite signs. At the prime supporting bar(λ), one has √Δ≡T mod P since T−√Δ=2bar(λ) is divisible by P there (this also holds for p=2). Since γ is divisible by P at that prime,
+
+    s x+T y≡0 mod P
+
+follows from 2sγ=sx+y√Δ. The quantity δ=T|y|−s|x| is therefore divisible by P as an ordinary rational integer. By the pure-ideal argument of §1 it is nonzero. If |N|s²≤TP/16, the spacing identity now gives P≤|δ|≤4P|y|/T+P/4, hence |y|≥3T/16 and max embedding ≥3T√D/32. Balance gives upper embedding bound |N|e^h≤Tλ/(16s²). Their ratio (lower/upper) is (3/2)s√Δ/λ>1 for T≥4P, contradiction. Thus j b>log(TP/(16s²)) and j≤R/h+1, yielding the sharper universal estimate
+
+    R > h log(T/(16s²))/log P.
+
+In the class-order proof of §2, the element η has g>0 (g=0 would give real embedding ±1, implying η rational, contrary to its pure nonzero ideal exponent). Choose ℓ=ceil(g/h)≥1. Then Γ has first absolute embedding ≤1, pure oriented exponent at least a, and δ∈P Z nonzero as above. The same improved spacing inequality rules out P^(ℓ+k/m)s²≤TP/16, while ℓ+k/m≤R/(m h)+1. Under the same hypotheses of §2 this gives
+
+    R > m h log(T/(16s²))/log P.
+
+The asymptotic coefficients remain unchanged. Since s²=Δ/D and Δ∼T², this also shows the direction of a possible converse structural test: if such a near-square pure-prime norm field carried a positive unit with log height O(log T), then log(D/T) would be O(r log p), rather than the log(D/T)∼log T supplied by the actual-owner abc discriminant estimate. No such small unit has been derived from the true quotient-norm identity.
