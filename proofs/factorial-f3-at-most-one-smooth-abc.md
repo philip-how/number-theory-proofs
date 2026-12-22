@@ -183,3 +183,11 @@ In particular, for type \(F_3\) and fixed \(H\ge4\), since \(\log\operatorname{s
               \log N\le\left(\frac{\log2}{H-2}+o(1)\right)a.
 \]
 Together with \(D\le(N+H)^H\) we get the lower bound \((\log2/H+o(1))a\). If one term has a bounded smooth kernel, the product of the \(H\) term kernels has only \(H-1\) unbounded factors; its logarithm is \(\log D+O_H(1)\), giving the better lower bound \((\log2/(H-1)+o(1))a\). These height bounds do not exclude the remaining zero- or one-smooth cases.
+
+
+As a further immediate consequence of (3), taking the three smallest kernels \(d_{(1)}\le d_{(2)}\le d_{(3)}\) gives
+\[
+ \log d_{(3)}\ge \tfrac13(1-o(1))\log N
+                  \ge \left(\frac{\log2}{3H}+o(1)\right)a.
+\]
+Thus under the same attributed abc input, for each fixed length at least \(H-2\) term kernels are exponentially large in \(a\), not merely larger than a fixed power. This does not imply that either of the remaining two is smooth.
