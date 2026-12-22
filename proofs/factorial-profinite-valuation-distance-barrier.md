@@ -1,0 +1,62 @@
+# Fixed-shift squarefreedom is not determined by factorial p-adic distances
+
+*AI-assisted proof note, December 2026. This is an unconditional comparison result for profinite sequences, not a theorem about squarefree values of genuine shifted factorials. The comparisons do not retain the factorial recurrence.*
+
+For a prime \(p\), write \(v_p\) for the usual valuation on \(\mathbb Z_p\), with \(v_p(0)=\infty\). A profinite integer \(A=(A_p)_p\in\widehat{\mathbb Z}=\prod_p\mathbb Z_p\) is called squarefree here if \(v_p(A_p)\le1\) for every prime \(p\). This agrees with the ordinary definition for a positive integer.
+
+**Theorem.** Fix any nondecreasing real function \(\omega(X)\to\infty\). There are two sequences \(A_n^+,A_n^-\in\widehat{\mathbb Z}\) with all of the following properties.
+
+1. For each prime \(p\), all \(n,m\ge1\), and either model,
+   \[
+   A^\pm_{n,p}\equiv n!\pmod p,\qquad
+   v_p(A^\pm_{n,p})=v_p(n!),\qquad
+   v_p(A^\pm_{n,p}-A^\pm_{m,p})=v_p(n!-m!).
+   \]
+   In particular the full equality partitions of labelled factorial rows at every power \(p^k\), including all local fibre sizes and their reductions modulo lower powers, agree with the genuine factorials, with higher residue labels permitted to be permuted.
+2. The coordinate is exactly \(n!\) whenever \(n\ge p\), or \(n!\le p/3\) with \(n<p\). Thus for each fixed row only finitely many coordinates are changed; for every fixed prime the whole tail is unchanged. For each large prime even among the exterior rows \(1\le n<p\), all but \(O(p^{2/3}\log p)\) coordinates are unchanged in either model. The exact protected initial block reaches \((1+o(1))\log p/\log\log p\).
+3. In the plus model, for every fixed positive squarefree integer \(c\), every sufficiently late \(A_n^++c\) is squarefree.
+4. In the minus model, for every fixed positive integer \(c\) and every \(e\ge2\), there are infinitely many distinct \(n,p\) with \(p>n\) and \(v_p(A^-_{n,p}+c)=e\). For every fixed squarefree \(c\), nevertheless the number of nonsquarefree rows \(n\le X\) is \(O_c(X^{2/3}\omega(X)+1)\). In particular the sequence of bad exterior contacts can be chosen so sparse that a prescribed slowly increasing count still gives a density-zero set of bad rows.
+
+Neither construction asserts that the profinite row values come from ordinary integers. Indeed, if one altered row came from an integer, its difference from \(n!\) would vanish in \(\mathbb Z_p\) at each unchanged coordinate, which is impossible unless that difference is zero.
+
+## 1. Gap bound and sparse lift swaps
+
+Fix a prime \(p\), a nonzero residue \(b\bmod p\), and a positive real \(T\). The number of \(1\le n\le T\) with \(n<p\) and \(n!\equiv b\bmod p\) is \(O(1+T^{2/3})\), with an absolute constant uniform in \(p,b\). To prove it, sort the rows. An adjacent gap \(h\) has starting row \(t\) satisfying
+\[
+                  \prod_{j=1}^h(t+j)-1=0\quad\bmod p.
+\]
+For each fixed \(h\) there are at most \(h\) starting rows, because the monic polynomial of degree \(h\) is nonzero, and the starting residues are distinct since the rows lie below \(p\). The gaps up to \(H\) therefore number \(O(H^2)\), and larger gaps number at most \(T/H\). Take \(H=\max(1,\lfloor T^{1/3}\rfloor)\).
+
+Work with the negative coordinate \(z=-n!\), so that its congruence to \(c\) modulo \(p^2\) is the obstruction. In each unit class modulo \(p\), there are \(O(p^{2/3})\) different \(p^2\)-balls represented by rows \(n<p\). But at least \(\lfloor p/2\rfloor\) residues in each such class have representatives in
+\[
+                 U_p=[\,\lceil p^2/2\rceil,\ p^2-1\,]\cap\mathbb Z .
+\]
+Take \(L_p=\lfloor\log p\rfloor\). For every represented ball with a low representative in \([1,L_p]\), swap it with an unrepresented ball in its own tame class whose representative belongs to \(U_p\). For large \(p\) there is room by the displayed counts. There is at most one low ball in each tame class because \(L_p<p\), so these swaps have disjoint supports. Each protected ball is represented and upper: if \(n!\le p/3\), the representative of its negative is \(p^2-n!\in U_p\). Thus no protected ball is swapped. The permutation is the identity elsewhere, in particular on the nonunit class. Only \(O(p^{2/3}L_p)\) represented rows can be affected, by the gap bound applied to each low ball’s tame class.
+
+To implement the permutation on \(\mathbb Z_p\), on a ball represented by \(u\in\{0,\ldots,p^2-1\}\) use translation by \(\pi(u)-u\), where \(\pi(u)\) is its assigned representative. This map \(g_p\) is a bijective isometry: if two points lie in the same ball their difference is preserved exactly; if not, the valuation is either zero or one and is preserved by the tame-class permutation. It fixes zero, preserves individual valuations, and is the identity on protected balls. At the finitely many small primes take \(g_p\) to be the identity everywhere.
+
+## 2. The eventually squarefree model
+
+Set \(A^+_{n,p}=-g_p(-n!)\). The local agreements and all-depth distance equalities follow from the isometries. For \(n\ge p\), the factorial is a nonunit, so it is fixed exactly. For each fixed row \(n\), the condition \(n!\le p/3\) protects it at every sufficiently large \(p\). The exact recurrence can therefore fail at a given prime only at indices adjacent to one of its \(O(p^{2/3}\log p)\) altered rows; the theorem does not require those failures to vanish. The growth of the protected length is Stirling's formula, or the usual logarithmic factorial estimate.
+
+For fixed \(c>0\) and sufficiently large \(p\) with \(L_p\ge c\), an exterior contact \(n<p\) is impossible: the image of the represented balls avoids the entire interval \([1,L_p]\). The finitely many remaining exterior primes only involve the finitely many rows below those primes. On the rows \(n\ge p\) the content is unchanged. When \(p\nmid c\) such a row cannot be bad at \(p\), and when \(p\mid c\) and \(c\) is squarefree it cannot be bad once \(n\ge2p\), since \(p^2\mid n!\). Thus every squarefree positive translate is eventually squarefree in the plus model.
+
+## 3. Swaps imposing recurring exterior failures
+
+Enumerate requirements \((c,e,j)\) with \(c\ge1,e\ge2,j\ge1\). For requirement \(i\) choose an integer \(n_i\) larger than all prior designated primes and as large as needed below, with \(n_i\ge2c_i\) and \(\log n_i>c_i+1\). For every prime \(\ell\le n_i\), the integer \(n_i!/c_i\) is divisible by \(\ell\) (for \(\ell\mid c_i\), \(\lfloor n_i/\ell\rfloor\ge v_\ell(c_i)+1\) when \(n_i\ge2c_i\)). A prime divisor \(p_i\) of \(n_i!/c_i+1\) is therefore larger than \(n_i\). It is an actual first-power contact: \(n_i!\equiv-c_i\bmod p_i\). In particular \(p_i>2c_i\), and the choices give distinct primes and distinct designated rows.
+
+At this prime write \(r_i\) for the residue ball containing \(g_{p_i}(-n_i!)\). The ball represented by \(c_i\le L_{p_i}\) is unused by exterior rows and lies in the same tame fibre, but is distinct from \(r_i\). Neither ball can be occupied by a protected row: its tame value is \(c_i<p_i/2\), but a protected row \(n'<p_i\) has \(-n'!\bmod p_i\) represented by a number at least \(2p_i/3\). (Rows \(n'\ge p_i\) are nonunits.) Swap these two balls. Use translation on the first by
+\[
+                c_i-p_i^{e_i}-g_{p_i}(-n_i!),
+\]
+and on the other by its negative, keeping the other balls fixed. This is another bijective isometry and preserves all the protected points. Its composition with \(g_{p_i}\) makes the new negative coordinate of the designated row exactly \(c_i-p_i^{e_i}\) in \(\mathbb Z_{p_i}\). At other primes use \(g_p\) unchanged, and define \(A^-_{n,p}\) as the negative of the resulting coordinate. The assigned exterior contact has exact valuation \(e_i\). The infinite list of requirements gives every stated recurrence while retaining every pairwise distance. Each extra swap affects at most \(O(p_i^{2/3})\) exterior rows, since it changes only one tame fibre.
+
+For the quantitative sparsity, choose positive integers \(M_i\) tending to infinity such that \(\omega(X)\ge i\) for all \(X\ge M_i\), and choose \(n_i>M_i!+M_i\). For a fixed \(c\), the new low ball at any selected prime \(p_i\) for which \(L_{p_i}\ge c\) can cause a new obstruction only if \(c=c_i\): both are then below \(p_i\) and have to be equal as integer representatives of the ball. A new bad row \(n\le X\) at such a prime also satisfies the genuine tame condition \(p_i\mid n!+c\), so for \(X\ge c\) the prime is at most \(X!+X\). In particular \(X>M_i\) and \(i\le\omega(X)\). For each such prime the number of eligible rows is \(O(1+X^{2/3})\) by the gap bound. The finitely many early obstructions of the plus model and small selected-prime obstructions contribute \(O_c(1)\). This proves the claimed sparsity while retaining infinitely many failures.
+
+## Modular cross-check
+
+Using exact integer arithmetic modulo \(p^5\), the swap rules were checked at 35 small primes (including 1009 and 1013). All 4,562,159 labelled row pairs retained their truncated difference valuation in the plus model and in each tested minus model; the latter included 96 prescribed depth-four contacts. The protected rows and the unchanged tame values were also checked. This is only a finite check of the formulas; the theorem uses the exact valuation argument above.
+
+## Scope
+
+Earlier [integer smooth-radical comparisons](factorial-exact-radical-smooth-comparisons.md) preserve archimedean closeness and exact factorial prime supports, and can force bad behavior after sparse modifications of the factorial recurrence. The preservation proved here is different: both comparisons give exactly the actual tame factorial values at **every** prime, exactly the actual pairwise distances at **every** depth, and even agree with the actual factorial in all but finitely many prime coordinates of each row. Those data do not encode the exact positions of the exterior lifted balls relative to a fixed translating integer. The profinite constructions do not preserve the prescribed factorial recurrence or assert any recurrence or eventual squarefreeness for the true shifted factorials.
