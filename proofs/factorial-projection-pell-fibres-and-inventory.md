@@ -231,3 +231,77 @@ The signed sum is nonnegative at every odd test prime, so there can be no cancel
 Use \(a=1-\eta,\ b=1\) for sufficiently small fixed \(\eta>0\). The weighted odd-valuation mass is \(\eta/2+o(1)\), uniformly for \(X\le n\le2X\). This is the fixed-band factorial valuation law in [the earlier valuation-mass proof](factorial-valuation-mass-pell-primitivity.md), §1; see also [Ma Yicen, Theorem 1.1](https://arxiv.org/abs/2609.37460). To pass to the common dyadic test interval, the difference between \([n^{1-\eta},n]\) and \([X^{1-\eta},X]\) has total \(\sum \log q/q=O(1)\), and replacing \(v_q(F_n)\log q/n\) by \(\log q/q\) loses \(O(1)\) in total. The fixed primes dividing \(C\) are absent for large \(X\).
 
 At least one sign therefore has signed weighted mean \(\ge\eta/4-o(1)>0\), **independently of the size of the factors**. Choose \(\eta\) so small that \(k<k'<2(1-\eta)\). If both fields were below the claimed threshold, one of the small fields would qualify for the weighted inventory, and could occur at a bounded number of rows for its sign by the Pell fibre. Their total is \(o(X)\), proving the second assertion. The actual size condition on the factors enters here only through the fibre estimate, not the prime tests.
+
+
+## 6. Stable odd prime tests and both fields without a balancing restriction
+
+The following sharper unconditional conclusions follow by using short blocks of rows, so that a large common set of odd-valuation primes is available to **both** fields.
+
+* For every fixed \(\theta<1/4\) and \(k<2\), on density-one rows all proper factorizations \(xy=F_n+s\) with \(x\le y,\ x\le F_n^\theta\) have **both** \(D_+,D_->\exp(k(\log n)^2/\log\log n)\). This strengthens both conclusions of §5 in the smaller-factor range.
+* For every fixed \(\theta<1/2\) and \(k<2\), the same lower bound holds for \(D_+\) when \(y-x\le F_n^\theta\), on density-one rows.
+* For arbitrary positive factorizations and every \(k<1\), on density-one rows at least one of the two associated squarefree parameters exceeds \(\exp(k(\log n)^2/\log\log n)\), **with no restriction on the balance of the factors**. Signed or degenerate difference radicands are handled at the end.
+
+These remain statements about associated fields, not exclusions of square factors themselves.
+
+### Stable odd tests
+
+Fix tiny \(\eta>0\). Partition \([X,2X]\) into blocks of length at most \(H=\lfloor X^{1-2\eta}\rfloor\), with \(O(X^{2\eta})\) blocks. For each block start \(n_0\), take the primes in \([X^{1-\eta},X]\) for which \(v_q(F_{n_0})\) is odd, discarding every prime whose valuation changes within the block. The weighted sum \(S=\sum_q\log q/(q\log X)\) on this test set is \(\eta/2+o(1)\): the initial mass is given by the fixed-band valuation law used in §5, and the changed primes satisfy
+\[
+       \sum_{\rm changed}\log q\le
+                   \sum_{n_0<j\le n_0+H}\log j\ll H\log X.
+\]
+So their normalized weight is \(O(X^{-\eta})\). Every retained prime has odd factorial valuation on the whole block. Both actual fields have \(\chi_D(q)\ne-1\) on this set by the exact norm identities; the ramified primes in any candidate \(D\le\exp(k'(\log X)^2/\log\log X)\) contribute only \(o(1)\) weight. Thus each character has uniformly positive signed mean on the same test set. The weighted Gram inventory of §5 works for this set with \(a=1-\eta\), giving at most \(X^{\beta+o(1)}\) possible fields for each sign per block, whenever \(k'/(2(1-\eta))<\beta<1\). For \(k<2\), choose \(\eta\) small with \(k<k'<2(1-\eta)\) and \(\beta+2\eta<1\). The bounded individual Pell fibres of §5 immediately prove the first assertion.
+
+For the second assertion use \(U=\lambda_+^2\), a positive norm-one unit with trace
+\[
+                    U+U^{-1}=4F_n+(y-x)^2+2s.
+\]
+If two rows share the same \(D_+\), set \(A=F_m/F_n\) and \(M=\max(y_i-x_i)\) over those two rows. The algebraic integer \(R=U_m-AU_n\) is nonzero by norms. By the trace identity \(|R|\ll A(1+M^2)\) and \(|\bar R|\ll A/F_n\). Hence \(1\ll A^2(1+M^2)/F_n\). If \(M\le F_m^\theta\) with \(\theta<1/2\), this is impossible for \(m/n\le1+\delta\) with sufficiently small fixed \(\delta>0\), by Stirling. The bounded row fibre and stable odd tests finish the second assertion.
+
+### Simultaneous Pell fibres for arbitrary balances
+
+Suppose the two radicands are large enough to give positive nonsquare fields. Let \(u=\lambda_+\), \(v=\lambda_-\) be the units from §5, and \(U=u^2,\ V=v^2\). We have \(U>V>1\), both norm one, and
+\[
+                        U+U^{-1}-V-V^{-1}=4F_n.               \tag{7}
+\]
+We show that each fixed ordered pair of fields \((D_+,D_-)\) has at most \(O((\log X)^2)\) different rows on a dyad, uniformly in the fields.
+
+First suppose the fields are distinct. Work in their degree-four biquadratic compositum. Split the row dyad into windows of length \(\lfloor\delta X/\log(2X)\rfloor\) and bin \(\log V\) by width \(\delta X\), where \(\delta>0\) is a small absolute constant. There are \(O_\delta(\log X)\) windows and \(O_\delta(\log X)\) bins because \(0<\log V=O(X\log X)\). Choose one witnessing factorization for each row. For two rows \(n<m\) in a common window and bin, \(A=F_m/F_n\le e^{\delta X}\), \(V_m/V_n\in[e^{-\delta X},e^{\delta X}]\). Form
+\[
+                    R=U_m-V_m-A(U_n-V_n).
+\]
+By (7) simultaneous conjugation sends \(R\) to \(-R\). Under a single conjugation of the \(V\) field, the resulting \(R'\) satisfies
+\[
+    |R|\ll V_m^{-1}+A/V_n,\qquad |R'|\ll V_m+A V_n.
+\]
+The first estimate is (7) with its factorial terms canceled, and for the second apply (7) or use the simultaneously conjugate expression involving \(U_i^{-1}\) and \(V_i\); the single-conjugate expressions differ only by sign. Thus
+\[
+              |\mathrm N_{\!K_+K_-/\mathbb Q}(R)|
+                        =|RR'|^2\ll e^{O(\delta X)}.           \tag{8}
+\]
+Here \(R\ne0\). Otherwise \(U_m-AU_n=V_m-AV_n=C_0\) is a rational algebraic integer, since the two distinct quadratic fields intersect in \(\mathbb Q\). The norm-one equation gives \(1=A^2+AC_0\operatorname{Tr}(U_n)+C_0^2\); \(C_0\ne0\) divides \(A^2-1\). Hence \(\operatorname{Tr}(U_n)\ll A^3\), impossible since \(\operatorname{Tr}(U_n)\ge4F_n\) and \(A\le e^{\delta X}\).
+
+Fix a place above 2, with valuation normalized by \(v(2)=1\). The exact identity
+\[
+                     (U_i-V_i)(U_i-V_i^{-1})=4F_i U_i
+\]
+and unit property imply that at least one of the two factors has valuation \(\ge(v_2(F_i)+2)/2\ge X/2-O(\log X)\). Label each row by a choice of such a factor. If two rows have the same label, either \(R\) or its single \(V\)-conjugate has valuation at least \(X/2-O(\log X)\), since \(A\) is integral. All conjugates of \(R\) are integral, so their product has that lower bound on its 2-adic valuation at the fixed place. Its nonzero integral norm has absolute value at least \(2^{X/2-O(\log X)}\). This contradicts (8) for sufficiently small absolute \(\delta\). Thus at most two rows per window and bin, proving the asserted fibre bound for distinct fields.
+
+For equal fields there is an even simpler argument. A common real quadratic field must have a norm-minus-one unit, since \(u,v\) have opposite norms. Let \(\varepsilon>1\) be its fundamental positive unit; it has norm minus one. Write \(u=\varepsilon^\alpha,v=\varepsilon^\gamma\) with positive integers \(\alpha>\gamma\) of opposite parity. With \(M=\alpha+\gamma\) and \(d=\alpha-\gamma\) both odd, (7) is exactly
+\[
+                4F_n=(\varepsilon^M-\varepsilon^{-M})
+                      (\varepsilon^d-\varepsilon^{-d}).
+\]
+For any odd \(j>0\), \(t_j=\varepsilon^j-\varepsilon^{-j}\) is a rational integer (the trace of the norm-minus-one unit). Fix one place above 2 in this field. The reduction of \(\varepsilon^2\) in its residue field has odd order \(o\). If \(o\nmid j\), \(v_2(t_j)=0\). If \(o\mid j\), then
+\[
+          v_2(t_j)=v(\varepsilon^{2o}-1)=e
+\]
+for the same fixed \(e\) for all odd \(j\), because \(j/o\) is odd and the finite geometric quotient is a local unit. Thus \(v_2(4F_n)\in\{0,e,2e\}\) for any row with the same pair of equal fields. Each such fixed valuation permits at most two successive values of \(n\) since \(v_2(n!)\) strictly increases at every even integer. There are at most six rows for a given equal field, uniformly in its size.
+
+### Counting the pairs
+
+For the all-balance assertion take \(k<1\), choose \(\eta\) sufficiently small and \(k'>k\) such that \(k'/(2(1-\eta))<\beta\) and \(2\beta+2\eta<1\). The stable odd-block inventory bounds each sign separately by \(X^{\beta+o(1)}\), so that all possible ordered pairs of fields below the threshold number at most \(X^{2\beta+2\eta+o(1)}\) over the blocks. Multiply by the uniform polylogarithmic simultaneous-fibre bound. The result is \(o(X)\) exceptional rows. Both fields cannot have the claimed small size on the other rows.
+
+For completeness consider a tiny gap \(g=y-x\), which could make the second radicand \(g^2+4s\) square, zero or negative. When \(s=1,g=0\), \(D_+=\operatorname{sf}(F_n)\) and its logarithm is \(\gg n\) by the odd valuation of every prime in \((n/2,n]\). When \(s=1,g=1,2\) or \(s=-1,g=0,1\), the difference radicand determines a fixed nonsquare field; a prime inert in that field in \((n/2,n]\) exists for all sufficiently large \(n\) by the prime number theorem in fixed progressions. The norm \(4F_n\) from this field is impossible. For \(s=-1,g=2\), the zero radicand gives \(F_n=(x+1)^2\), also impossible by its top-prime valuations. Larger gaps have positive nonsquare difference radicands. This takes care of all degeneracies.
+
+The same stable-block arguments and the smooth-conductor cancellation of §4 give corresponding smooth versions: for some sufficiently small \(\kappa>0\), one may replace the quasipolynomial cutoff by \(\exp(\kappa(\log n)^2)\) wherever the inventoried field parameters have largest prime factor at most \(n^A\) for fixed \(A\). For the arbitrary-balance paired-field result both small fields must meet that smoothness condition. This extension uses \(\beta+2\eta<1\) for the individual inventory or \(2\beta+2\eta<1\) for the pair, and then takes \(\kappa\) sufficiently small for Chang's inequality.
