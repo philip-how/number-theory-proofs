@@ -367,3 +367,6 @@ Until it is certified squarefree, row 87 is not claimed. Any future square facto
 
 
 A second rich shift \(c=223530837298774455055671966593\) (16 distinct prime factors) has a [static ECPP certificate](../checks/factorial-c223530837298774455055671966593-rows-79-ecpp.gp) for 79 consecutive rows and permanent internal clearance. PARI/GP verifies 271 distinct row prime factors and 193 stored primality certificates, including the two 41-digit factors of the previously blocked row-77 residual. The certificate SHA-256 is `e05e252e57efcd754cde24f549739cbe9f0bb5c197916cc81072187d28f3b0cf`. Row 80 is unresolved; this does not improve the 86-row certificate.
+
+
+Another candidate from the two-extra-prime family, \(c=24876786024893786790419948819665\), has a [static ECPP certificate](../checks/factorial-c24876786024893786790419948819665-rows-85-ecpp.gp) through **85 consecutive rows**, including permanent internal clearance. It has 301 distinct row prime factors, 225 stored primality certificates, and a largest factor of 101 digits. The independently verified static certificate SHA-256 is `0e4cf87796242ced76d732d8d636072a81e7e98188c4038fcbda50339990899f`. This second high prefix shows the rich-factor search is not dependent on a single favorable shift.
