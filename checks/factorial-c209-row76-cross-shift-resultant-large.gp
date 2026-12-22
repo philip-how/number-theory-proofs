@@ -1,5 +1,5 @@
 \\ Independent monic resultant checker, alternate packet size.
-default(parisizemax,1500000000)
+default(parisizemax,2000000000)
 pp(v,l,r)={if(l==r,return(x-v[l]));my(m=(l+r)\2);pp(v,l,m)*pp(v,m+1,r)}
 chk(F,v,R)={my(G=pp(v,1,#v));gcd(lift(polresultant(G,F%G)),R)}
 R=(76!+209)/(11*19*83); C=100000; M=1000000; B=11111
