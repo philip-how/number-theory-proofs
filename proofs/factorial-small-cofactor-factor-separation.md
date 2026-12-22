@@ -155,3 +155,53 @@ Two rows \(i<j\) in the same class obey \(j!/i!=k_iD_j/(k_jD_i)\le e^{2S}\), hen
 For original factorizations \(m!+c=kab\), fix \(c>0\) and require distinct odd **coprime** positive factors \(a,b\). The normalized ratio \(\rho=k m!/D=m!/(k\delta^2+c)\) determines \(k\delta^2=m!/\rho-c\). Since \(ks^2=m!+c+k\delta^2\), it determines the positive ratio \(\delta/s\), and hence the reduced ratio of the two ordered factors \((s-\delta)/(s+\delta)\). Coprimality makes the ordered pair unique; \(k\) is then determined. Consequently (7) counts all such coprime pairs (including all distinct odd prime pairs), not merely their rows. In the polynomial case no kernel restriction is needed and the total number of coprime pairs with \(k|a-b|\le m^{A_1}\), for any fixed \(A_1\), is polylogarithmic per dyad.
 
 These are strong restrictions on near-square discriminants from small cofactors and close factors. They still allow arbitrary intermediate square owners on factorial rows.
+
+## Growing residual kernels: biased smooth-number packing
+
+A stronger version of (6) allows a superpolynomial kernel. Fix \(C>0,\epsilon>0\), put
+\[
+Q=\exp(C(\log X)^2/\log\log X),
+\]
+and replace \(t\le X^A\) in (6) by \(t\le Q\). If the absolute exponential height constant \(\tau>0\) is taken sufficiently small in terms of \(C,\epsilon\), the number of normalized classes is
+\[
+O_{C,\epsilon}(X^{C/2+\epsilon}).
+\tag{8}
+\]
+With logarithmic height \(S\le\tau X\), the number of rows, primitive triples, or fixed-shift coprime factor pairs is at most
+\[
+O_{C,\epsilon}((1+S/\log X)X^{C/2+\epsilon}).
+\tag{9}
+\]
+In particular \(S=X^\gamma\), \(0<\gamma<1\), gives density-one exclusion whenever \(C<2(1-\gamma)\). If the multiplier \(k\) is fixed, or belongs to a fixed squarefree class (so that the ratio of any two multipliers is a rational square), the row multiplicity of a normalized class is at most two. Indeed the factorial ratio between its rows would be a rational square, and a product of two or more consecutive integers cannot be a perfect square by the Erdős–Selfridge theorem. For these multiplier classes the factor \(1+S/\log X\) can be omitted for row counts.
+
+Here the following variant of the [Burgess packing argument](factorial-squares-polylogarithmic-count.md#an-explicit-exponent-from-burgess-packing) permits a small proportion of nonsplitting primes, rather than requiring all small primes to split.
+
+For an eligible kernel \(t\) take its primitive quadratic character \(\chi_t\), including the principal character for \(t=1\). As before \(t\equiv1\bmod8\). For odd primes \(\ell\le X\) with \(\chi_t(\ell)\ne1\), (5) implies \(v_\ell(D)\ge v_\ell(m!)\). Since \(v_\ell(m!)\ge\lfloor m/\ell\rfloor\ge X/(2\ell)\), 
+\[
+\sum_{\ell\le X,\ \chi_t(\ell)\ne1}\frac{\log\ell}{\ell}\le2\tau.
+\tag{10}
+\]
+The prime 2 is not exceptional. No common bad-prime set is assumed between different characters.
+
+Fix a small positive \(\eta\) and take \(L=\lfloor Q^{1/2+\eta}\rfloor\), \(y=X\), \(u=\log L/\log y\), and let \(\mathcal S\) be the set of \(y\)-smooth integers up to \(L\). Write \(\Psi(L,y)=|\mathcal S|\). The uniform smooth-number asymptotic and the Dickman ratio bound in Hildebrand–Tenenbaum, [Integers without large prime factors](https://www.numdam.org/item/JTNB_1993__5_2_411_0.pdf), Theorem 1.1 and Corollary 2.4, imply uniformly for primes \(\ell\le y\)
+\[
+\frac{\Psi(L/\ell,y)}{\Psi(L,y)}
+\ll \ell^{-1}\exp\!\left(\frac{\log\ell}{\log y}\xi(u)\right),
+\quad e^{\xi(u)}=1+u\xi(u).
+\]
+The required smooth-number range holds here since \(u\asymp_C \log X/\log\log X\). Also \(\xi(u)=\log u+\log\log u+O(1)\), hence \(e^{\xi(u)}=O_{C,\eta}(\log X)\). The function \(\exp(v\xi(u)/\log y)/v\) has its maximum on \([\log2,\log y]\) at an endpoint, since its logarithm is convex. This maximum is \(O_{C,\eta}(1)\). Therefore, by (10), the fraction of \(\mathcal S\) divisible by any bad prime of a given character is \(O_{C,\eta}(\tau)\). Every other smooth integer has character value 1. Taking \(\tau\) sufficiently small makes each character sum on \(\mathcal S\) at least \(\Psi(L,y)/2\).
+
+Let \(B\) be the number of distinct eligible characters. By Cauchy–Schwarz on \(\mathcal S\),
+\[
+ \sum_{n\le L}\left|\sum_t\chi_t(n)\right|^2
+ \ge B^2\Psi(L,y)/4 .
+\]
+Meanwhile distinct characters have product a nonprincipal primitive quadratic character of odd squarefree conductor at most \(Q^2\), with the additional condition that \(n\) be coprime to their common squarefree factor \(g\). By inclusion–exclusion and Burgess on that squarefree conductor, for fixed integer \(r>1/\eta\) and sufficiently small \(\nu>0\), each off-diagonal product sum is at most
+\[
+O_{r,\nu}\!\left(L^{1-1/r}Q^{(r+1)/(2r^2)+2\nu}
+ \prod_{\ell\mid g}(1+\ell^{-1+1/r})\right)
+=O_{C,\eta}(LQ^{-\lambda})
+\]
+for some \(\lambda>0\). In the last step use \(\prod_{\ell\mid g}(1+\ell^{-1+1/r})\le 2^{\omega(g)}=Q^{o(1)}\), even though the primes of \(g\) need not all be large. Diagonal terms cost at most \(LB\). The Dickman asymptotic gives \(L/\Psi(L,y)=X^{(1/2+\eta)C+o(1)}=Q^{o(1)}\). The off-diagonal term is thus absorbed into the smooth lower bound, giving \(B\ll L/\Psi(L,y)\). Taking \(\eta\) small in terms of \(\epsilon\) yields the claimed \(X^{C/2+\epsilon}\) bound after the polylogarithmic Gram and window factors.
+
+This inventory and normalized-class result treats genuine varying multipliers and exponential residual heights. It agrees with, but is not claimed to improve, the earlier \(b<2\) fixed-shift parity-kernel bound. Intermediate isolated square divisors leaving much larger residual kernels are still unrestricted.
