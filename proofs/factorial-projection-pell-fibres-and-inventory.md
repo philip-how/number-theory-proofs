@@ -122,3 +122,34 @@ Let \(J\) be the number of candidate squarefree parameters in the dyad. By (4) a
 Absorbing the uniform off-diagonal error gives \(J\ll Z/V\le X^{b+o(1)}=o(X)\). Section 1 supplies \(O(1)\) physical rows for each of the inventoried discriminants, so there are \(o(X)\) exceptional rows in total. Summing dyadically proves (1).
 
 This is an exact quasipolynomial lower bound for all proper subexponential-smaller-factor projections on density-one actual rows, without assuming smooth discriminants. It does not restrict the possible larger discriminants or exclude an isolated intermediate \(p^2\) factor of \(n!+c\).
+
+
+## 4. Larger height for smooth associated discriminants
+
+There is a stronger version in the smooth case. For every fixed \(\epsilon>0\) and \(A>0\), there is a sufficiently small absolute \(\kappa>0\) (it may be taken independent of fixed \(A\)) such that on density-one rows, every factorization satisfying the smaller-factor hypotheses of (1) and
+\[
+                         P^+(D)\le n^A
+\]
+has
+\[
+                         \log D>\kappa(\log n)^2.           \tag{6}
+\]
+Although (6) assumes polynomial smoothness of the field parameter, it improves the unrestricted height threshold in (1) by a factor of order \(\log\log n\) in the logarithm.
+
+Use the same reciprocal-bin tests of Section 2, now with \(j=\lceil b l/\ell\rceil\) for any fixed \(0<b<1\), \(0<\eta<\epsilon\). In (3) replace the lower bound on \(\log Z\) by \((b(1-\eta)-o(1))l^2/\ell\); \(V\ge ZX^{-b+o(1)}\) and the individual character estimate (4) are unaltered. Inventory candidates with \(D\le\exp(2\kappa l^2)\) (the factor 2 absorbs dyadic endpoints). Products of distinct candidate characters induce primitive nonprincipal characters with conductor at most \(16\exp(4\kappa l^2)\) and largest prime factor at most a fixed power of \(X\).
+
+Replace the off-diagonal Burgess estimate by [Chang, Theorem 5 and the remark following (0.4)](https://arxiv.org/pdf/1201.0299). With suitably chosen constants that remark provides the stronger relative saving \(\exp(-(\log N)^{1-\eta_0})\) for any fixed \(\eta_0>0\), subject to the length and smooth-conductor conditions (0.3), or sufficient (0.5). Choose \(\eta_0=1/4\). For \(d\le Z^\nu\) in the imprimitive Möbius expansion, the inner length \(N=\lfloor Z/d\rfloor\) has \(\log N\gg l^2/\ell\). If the primitive conductor exceeds \(N\), Chang's conditions hold uniformly for sufficiently small fixed \(\kappa,\nu>0\): \(\log f/\log\log f\le (2\kappa+o(1))l^2/\ell\), while \(\log P^+(f)=O_A(l)\), so also \(N>P^+(f)^{1000}\). If the conductor is at most \(N\), the Pólya–Vinogradov inequality and periodicity give the stronger \(O(\sqrt N\log(2N))\). The total small-\(d\) contribution is at most
+\[
+            Z\exp\!\big(-\Omega(l^{3/2}/\ell^{3/4})\big)
+                    \sum_{d\mid g}\frac1d,
+\]
+which is \(o(V)\); here \(g\) is the extra imprimitive prime product and the reciprocal divisor sum is at most a power of \(\log(2g)=O(l^2)\).
+
+For \(d>Z^\nu\) use the Rankin bound
+\[
+             \sum_{\substack{d\mid g\\d>Z^\nu}}\frac1d
+                     \le Z^{-\nu/4}\prod_{q\mid g}(1+q^{-3/4}).
+\]
+The logarithm of the last product is \(O(l)\): split the primes at \(l^4\), using \(\sum_{q\le l^4} q^{-3/4}=O(l)\) even without prime counting, and \(\omega(g)=O(l^2)\) above that cutoff. The resulting tail also costs \(o(V/Z)\). Hence (5) with the weaker but adequate \(o(V)\) error holds. The same Gram argument gives \(J=o(X)\); the actual Pell fibre bound finishes (6).
+
+As one example, if the smaller factor \(x\) is at most \(\exp(\kappa'(\log n)^2)\) for sufficiently small absolute \(\kappa'>0\), then on these density-one rows its projection parameter \(D\) has a prime factor exceeding \(n\). Otherwise \(D\) would divide \(\operatorname{rad}|x^2-s|\): every prime \(q\le n\) dividing \(D\) divides \(x^2-s\) by the same exact factorial congruence. This would place \(D\) within the smooth-height cutoff of (6). The example still does not eliminate a square owner, as generic associated discriminants can have large prime factors.
