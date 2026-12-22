@@ -76,3 +76,19 @@ There is likewise an even simpler rank deduction from disjoint ownership support
 The same [superlinear prime mass note](shifted-powers-unconditional-superlinear-prime-mass.md) §3 also shows for any fixed c<1/(32e²), all but o(N_X) rows in integer or prime sample have o(X) total full valuation log mass at p≤n exp(c log n/loglog n), via Yu's variable-prime bound. Therefore the same near-full rank/excess proof works AFTER stripping all primes below this stronger superlinear row-dependent cutoff, provided log Q_i≥κX. For a common block cutoff Y=X exp(c log X/loglog X), take slightly larger c' still <1/(32e²) in the prior theorem; eventual row monotonicity gives same loss. Disjoint P_i of remaining primes guarantee near-full rank and per-retained-row unique valuation excess above this cutoff. These improved rank/excess statements are consequences of existing owner budget and large-prime mass; no novelty claim for those arithmetic inputs.
 
 Caution concerning final note of §6: if Q_i=F_i/p_i² is itself squarefree, the chosen private exact-once prime in Q_i may equal p_i if v_{p_i}(F_i)=3; it is then exact-once only in Q_i. If original owner is unique exact-square of depth2, Q_i excludes p_i and every private exact-once prime of Q_i is also such in F_i. In general omit exact-once claims or condition on chosen q≠p_i.
+
+
+## 8. Uniform short blocks and a square-root loss on the full dyad
+
+The owner-mass argument also gives a convenient quantitative short-block theorem. In any integer interval \([N,N+H]\), \(H\le N\), each supported layer shared by two distinct rows has period at most \(H\). Choose one row of maximum valuation at each prime; every level of every other row is a shared level, with at most \(H/t\) nonowner hits at period \(t\). The existing all-layer budget from Section 1 gives
+\[
+ \sum_{\text{nonowner levels}}\log p
+ \ \le H\sum_{(p,k):t_{p,k}\le H}\log p/t_{p,k}
+ \ \ll_{a,b} H^{3/2}.
+\]
+It is uniform in the starting row \(N\). As in Section 7, at most twice this aggregate mass fails to be unique valuation excess. Any selected divisor \(Q_i\) loses at most the full row's nonexcess mass, when tested against all other full actual rows in the interval. For arbitrary selected divisors with \(\log Q_i\ge\kappa N\), discard rows with nonexcess mass at least \(\kappa N/2\). There are only \(O_{a,b,\kappa}(H^{3/2}/N)\) such rows. The disjoint ownership functionals of Section 7 prove
+\[
+             \operatorname{rank}(Q_1,\ldots,Q_h)
+                \ge h-O_{a,b,\kappa}(H^{3/2}/N).
+\]
+Consequently **every** such selected divisor in an arbitrary interval of length \(H=o(N^{2/3})\) is multiplicatively independent for large \(N\), even if their extracted owner primes repeat or have unbounded heights, and each has private valuation excess \(\log Q_i-O(H^{3/2})\) relative to the entire interval. This holds for either integer or prime row samples. For the full dyad it gives rank \(h-O(\sqrt N)\) without any stripping. Stripping through the superlinear cutoff of Section 7 remains valid on almost all rows. Exact-once claims still require separate valuation information.
