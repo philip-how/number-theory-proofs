@@ -51,3 +51,31 @@ If using the explicitly bounded \(\texttt{EffectiveABC.log\_radical\_bound}\) as
 Indeed \(\operatorname{rad}(2^n cN)\le\operatorname{rad}(2c)N/p\), and the published height threshold permits \(\eta=A/\log_3 n\) at all sufficiently large \(n\), for a sufficiently large absolute \(A\). This follows by taking three logarithms of the displayed height threshold, which gives \(O(1/\eta)\) with its explicit leading constant. Apply (1) with \(\log P\ll_c X/\log_3 X\) and \(K=\log_3 X\,(\log_4 X)^{2-\zeta}\). The bad count is \(o_c(X)\), for every fixed \(\zeta>0\), now without an artificial prime-height cap. Iterated logs are natural logarithms and these statements concern sufficiently large \(X\).
 
 The argument discards neither common base-2 Wieferich owners nor ordinary owners with unrestricted \(D\). In particular even the all-height form only treats the specified centered-cofactor kernels. For ramified centered constants the additional divisibility of Pell denominators can give a different, larger \(K\) in some ranges; the point here is to bypass the ramification assumption entirely.
+
+## Appendix: include the nonordinary primes
+
+Now assume \(c>1\) as well as odd. Dropping the ordinary-prime restriction in (1), one has the following bound for the same pair count:
+\[
+\ll_c \frac{XK}{(\log X)^2\sqrt{\log(2K)}}+
+ \left(\log(2P)+\frac{X}{\log X}\right)
+ \frac{K\sqrt{\log\log(16K)}}{(\log(2K))^2}.
+\tag{2}
+\]
+In particular this includes **all** prime owners \(X<p\le\exp(X/\log X)\) for \(K=\log X\,(\log_2 X)^{2-\zeta}\) on a density-one set of exponents. With the named effective abc input above it includes all prime owners \(p>X\) at \(K=\log_3 X\,(\log_4 X)^{2-\zeta}\). In both statements the condition \(D\le K\) is the class excluded, all permitted \(r\)'s are considered, and \(\zeta>0\) is fixed.
+
+To prove (2), first read the right side of (1) as a bound for the number of **distinct candidate primes** up to \(P\), with no ordinary restriction: choose one row and representative for each prime. The argument via the Pell points and their at-most-two possible owners is unchanged, and no multiplicity in rows is needed for this distinct-prime statement. Denote its bound by \(A+B\log(2P)\), where
+\[
+ A=K/\sqrt{\log(2K)},\qquad B=K\sqrt{\log\log(16K)}/(\log(2K))^2 .
+\]
+
+If any actual square hit exists at \(p\), then \(-c\in\langle 2\rangle\) modulo \(p^2\). Choose \(0\le a\le\lfloor(\log p)/(2\log 2)\rfloor\) and \(0\le b\le\lfloor(\log p)/(2\log c)\rfloor\). The signed nonzero integers \(2^a(-c)^b\) have absolute value at most \(p\) and are all distinct: the 2-adic valuation of their absolute value determines \(a\) because \(c\) is odd, and then \(c>1\) determines \(b\). Their differences have absolute value at most \(2p<p^2\). They therefore witness
+\[
+ t_2=\operatorname{ord}_{p^2}(2)\gg_c(\log p)^2.
+\]
+Each prime gives at most \(1+X/t_2\) rows in \((X,2X]\). Choose a fixed \(M_c\) large enough that for \(\log p>M_c\sqrt X\) this is at most one row (the period exceeds \(X\)); count all those high primes at once by \(O_c(A+B\log(2P))\), or zero if the range is empty.
+
+For the other primes use dyads \(U\le \log p<2U\), starting at \(U=\log X\) and stopping at \(U\le M_c\sqrt X\); one may truncate the last dyad. Their multiplicity is \(O_c(X/U^2)\). The distinct-prime count is at most \(O_c(A+UB)\) from the same Pell bound applied up to \(\exp(2U)\). Summing gives
+\[
+ O_c\!\left( \frac{XA}{(\log X)^2}+\frac{XB}{\log X} \right)
+\]
+by two geometric series. Adding the high-range contribution and absorbing its \(A\) already gives (2). Neither step invokes rarity of Wieferich primes. No result is claimed for unrestricted \(D\).
