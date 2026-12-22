@@ -364,3 +364,6 @@ This surpasses both the old 82-row prefix (whose shift has a later actual intern
 At row 87, an exact prime divisor of the residual, \(72687414644169457901\), has been found; the remaining composite is
 `11799693110255581930082408165790462334020537211112071001840506527571482354723599219909`.
 Until it is certified squarefree, row 87 is not claimed. Any future square factor for this shift must have an exterior prime \(p>n\). Neither the finite certificate nor permanent internal clearance proves that a fixed shifted factorial is squarefree infinitely often, or always squarefree.
+
+
+A second rich shift \(c=223530837298774455055671966593\) (16 distinct prime factors) has a [static ECPP certificate](../checks/factorial-c223530837298774455055671966593-rows-79-ecpp.gp) for 79 consecutive rows and permanent internal clearance. PARI/GP verifies 271 distinct row prime factors and 193 stored primality certificates, including the two 41-digit factors of the previously blocked row-77 residual. The certificate SHA-256 is `e05e252e57efcd754cde24f549739cbe9f0bb5c197916cc81072187d28f3b0cf`. Row 80 is unresolved; this does not improve the 86-row certificate.
