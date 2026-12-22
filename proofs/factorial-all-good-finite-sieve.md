@@ -162,3 +162,7 @@ The consecutive prefix remains exactly the **certified prefix through 75**. At r
  R=108692840356606344323971422197564221953674672011260121961865912432227131117515300808078052240963855421686747 .
 \]
 The 108-digit residual is composite and has not been split, despite bounded trial division, Pollard \(p-1\), ECM and PARI factorization attempts. These negative searches do not certify squarefreeness. There is still no square witness for shift 209 in the verified range, and no assertion that this shift is all-good or eventually all-good.
+
+### Additional exact isolated rows (22 December, later pass)
+
+Independent exact factorization has now verified that `86!+209`, `87!+209`, and `89!+209` are squarefree. The [static ECPP certificate](../checks/factorial-c209-rows-86-87-89-ecpp.gp) records every factor, certifies each prime, and checks distinctness and the exact product. These supplement the other isolated rows above; the consecutive certified prefix remains 1–75, because row 76 is still unresolved. No new square witness or all-integer assertion is claimed.
