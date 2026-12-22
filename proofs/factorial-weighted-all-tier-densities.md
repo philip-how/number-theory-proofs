@@ -1,0 +1,270 @@
+# Density limits for every weighted factorial-power class, for arbitrary exponents
+
+22 December 2026.
+
+Fix an integer \(r\ge2\), and let \(q\) be its least prime divisor. Use the weighted factorial classes of [Bérczes, Dujella, Hajdu, Saradha and Tijdeman, *Products of factorials which are powers*, Acta Arithmetica 190 (2019), §3](https://math.unideb.hu/sites/default/files/inline-files/bdhst_revised2.pdf) (extending their notation to composite \(r\)). A representation of \(n\) is
+\[
+ \prod_{j=1}^k (a_j!)^{e_j}=\square_r,\qquad
+ n=a_1>a_2>\cdots>a_k\ge2,\quad 1\le e_j<r.
+\]
+Here \(\square_r\) denotes a positive integer \(r\)-th power. The weight is \(\sum e_j\), and \(D^{(r)}_j\) denotes the integers whose minimum permitted weight is \(j\), in the usual convention at 1.
+
+We prove **unconditionally** that all the density limits of these classes exist, for every fixed \(r\). The constants below are explicit limits of rational probabilities, with exponentially small truncation tails.
+
+Let \((T_p)_p\) be independent random variables indexed by primes, taking values \(0,\dots,q-1\), with
+\[
+       \mathbb P(T_p=i)=\frac{(1-1/p)p^{-i}}{1-p^{-q}}.        \tag{1}
+\]
+For an integer \(s\) with \(1\le s<r\), take every lower factorial pattern \(\mathcal L\) of total weight \(1\) through \(s\) (distinct arguments at least 2, positive integer weights), and form \(L=\prod_{a_j\in\mathcal L}(a_j!)^{e_j}\). For each \(b=1,\dots,r-1\) put
+\[
+ g=\gcd(b,r),\qquad d=r/g.
+\]
+Retain this pattern only if \(L=L_0^g\) for an integer \(L_0\). Put \(h\equiv (b/g)^{-1}\bmod d\), \(1\le h<d\), and
+\[
+  K=\operatorname{sf}_d(L_0^h)=\prod_{p\mid K}p^{f_p},\quad
+             1\le f_p<d.
+\]
+As usual \(\operatorname{sf}_d(v)\) means the multiplicative \(d\)-power-free kernel, namely \(\prod_p p^{v_p(v)\bmod d}\). Define the event
+\[
+ \mathcal E(L,b)=
+       \left\{\left(\prod_{p\mid K,\ T_p\ge d-f_p}p\right)^{d}>K\right\}.
+                                                               \tag{2}
+\]
+Let \(C_s\) be the probability of the union of (2) over those patterns of weight at most \(s\), and \(C_0=0\).
+
+**Theorem.** Writing \(\Delta_j^{(r)}\) for the natural density of \(D_j^{(r)}\), we have
+\[
+ \begin{aligned}
+ \Delta_j^{(r)}&=0 &&(j<2r),\\
+ \Delta_{2r}^{(r)}&=1-\frac{1}{\zeta(q)},\\
+ \Delta_{2r+s}^{(r)}&=\frac{C_s-C_{s-1}}{\zeta(q)}
+                                      &&(1\le s<r),\\
+ \Delta_{3r}^{(r)}&=\frac{1-C_{r-1}}{\zeta(q)},\\
+ \Delta_j^{(r)}&=0 &&(j>3r).
+ \end{aligned}                                                 \tag{3}
+\]
+In particular \(C_1>0\) and \(C_{r-1}<1\), so the first class above \(2r\) and the terminal class \(3r\) have positive density. We make no general claim of strict positivity of every intermediate difference \(C_s-C_{s-1}\).
+
+For \(r=2\), (2) specializes exactly to \(\gcd(n,\operatorname{sf}_2(a!))^2>\operatorname{sf}_2(a!)\) in the squarefree prime-inclusion model, and (3) recovers the earlier [D4](factorial-d4-density-yudin-question-8-1.md) and [D5/D6](factorial-d5-d6-density-yudin-question-8-1.md) answers to Fedir Yudin's [Question 8.1](https://arxiv.org/html/2610.01899v1#S8). Erdős and Graham explicitly suggested extending their factorial-product questions to cubes and higher powers in [their 1976 paper, p. 354](https://www.renyi.hu/~p_erdos/1976-25.pdf#page=18). For general \(r\), the class at \(2r\) was established in [the preceding weighted density note](factorial-weighted-2r-density.md). The additional contribution is the complete sequence of all higher density limits, including composite exponents and the explicit modular carry criteria.
+
+**Dependencies and status.** The analytic inputs are the unconditional [pointwise short nonzero-profile theorem](factorial-short-blocks-yudin-question-8-2.md), the [Matomäki–Radziwiłł theorem on multiplicative short averages](https://annals.math.princeton.edu/wp-content/uploads/annals-v183-n3-p06-p.pdf), and the uniform Pell counting bound in [Tao, *Products of consecutive integers with unusual anatomy*, v3, Lemma 2.10](https://arxiv.org/html/2603.27990v3). This proof follows and extends the two-block arguments in the preceding weighted density and square D5/D6 notes; it needs no abc. Independent AI mathematical proof checks passed. It is not externally peer reviewed or formally verified, and no priority claim is made. These are separate factorial-product results, not a solution of the fixed-shift squarefree-infinitude cases of Erdős #1102.
+
+## 1. Reduction to two weighted blocks and a small prefix
+
+Work with \(n\in[X,2X]\) in a dyadic range. For any representation of weight at most \(3r\), the integer-label profile \(w(t)=\sum_{a_j\ge t}e_j\) has nonzero residue modulo \(r\) on only \(X^{o(1)}\) labels, by the cited short-profile theorem. Let \(L_X=X^{o(1)}\) be a common upper bound on the support size, valid uniformly over all representations: there are at most \(3r\) arguments.
+
+For a weight exactly \(2r+t\) with \(1\le t<r\), consider the descending cumulative sums of the factorial weights. If one or both of \(r,2r\) is missed, the nonzero profile has at most one internal zero plateau. There is then at most one short upper block ending in \(n\) and one short prefix starting at 1. If there is no zero plateau at all, its support \([1,n]\) contradicts the short-profile theorem for large \(n\). Otherwise an exact-once prime divisor \(p>X^\eta\) of \(n\) (for any fixed \(\eta>0\)) cannot divide another upper label nor any prefix label, once the support bounds are \(o(X^\eta)\). Its nonzero upper weight cannot be canceled. As in §1 of the preceding weighted density theorem, the number of endpoints lacking such a prime is \(O(\eta^2X)+o_\eta(X)\): count large repeated primes by summing \(2X/p^2\), and bound the \(X^\eta\)-smooth integers by the small-prime log-mass second moment. Let \(\eta\downarrow0\). This excludes the missing-plateau cases outside a density-zero set.
+
+When both cumulative weights are attained, split the factorial arguments into three groups of weights \(r,r,t\). The first two groups have at least two indices each, so after canceling the \(r\)-th powers of their smallest factorials the equation becomes
+\[
+       U(n)V(m)L=\square_r,\qquad
+       n>n-k>m>m-H>a\ge2,                                 \tag{4}
+\]
+where
+\[
+ U(n)=\prod_{j=0}^{k-1}(n-j)^{u_j},\qquad
+ V(m)=\prod_{j=0}^{H-1}(m-j)^{v_j},\qquad
+                         1\le u_j,v_j<r
+\]
+are two weighted consecutive products, and \(L\) is the remaining lower product of factorials with maximum argument \(a\) and total weight \(t\). The prefix \([1,a]\) and the two consecutive blocks are disjoint, and all their profile values are nonzero modulo \(r\). Thus \(a,k,H\le L_X\) by the support theorem. For fixed length \(H\), the cumulative weight profiles have at most \(O_r((H+1)^r)\) possibilities; the number of lower patterns with fixed maximum \(a\) is \(O_r((a+1)^r)\).
+
+Each prime in \((a/2,a]\) has exponent in \(L\) between 1 and \(t<r\); it therefore divides the upper or lower block. Summing \(\log p\) over those primes gives
+\[
+                 a\ll_r (k+H)\log X.                         \tag{5}
+\]
+This holds uniformly (for the finitely many small \(a\), increase the constant).
+
+## 2. Upper-length tightness and kernel multiplicity
+
+The proof of upper-length tightness in the preceding weighted density theorem applies unchanged: for every target exceptional upper density, a fixed \(k\le K_0\) suffices outside that proportion of endpoints. Indeed let \(h(X)\to\infty\) with \(h\le\log X\), and fix small \(\alpha>0\). By the Matomäki–Radziwiłł short-averages theorem and the small-prime log-mass and large-square-divisor estimates there, all but \(O(\alpha X)+o_\alpha(X)\) endpoints have adjacent labels \(w=u-1,u\) in their last \(h\) positions, with an exact-once prime \(p>X^{1-\alpha}\) of \(u\) and an exact-once prime \(p'>X^{3\alpha}\) of \(w\). They both exceed \(a,k,H\) and do not divide \(L\). If \(k\ge h\), their nonzero upper weighted residues require lower multiples \(v=tp,v'\) of \(p,p'\), respectively. Write \(u=bp\), so \(1\le t<b\le2X^\alpha\). Then \(p'\mid b(v'-v)+t\ne0\), but its absolute value is \(<X^{3\alpha}\) by \(H=X^{o(1)}\). This contradiction and \(\alpha\downarrow0\) give upper tightness, by the same diagonal threshold argument.
+
+Also, writing \(Z_e(N)=(N/\operatorname{sf}_e(N))^{1/e}\), the elementary inequality (5) of the preceding weighted density note holds for any weighted block \(B(t)\) of length \(J\):
+\[
+        \log Z_r(B(t))\le2\sum_{j<J}\log Z_2(t-j)
+                                   +O(J\log(2J)).             \tag{6}
+\]
+For a prime with one owner this follows from \(\lfloor w e/r\rfloor\le e-1\le2\lfloor e/2\rfloor\) for \(1\le w<r, e\ge1\); the excess from combining floors at small primes sums to \(O(J\log(2J))\). Consequently for each fixed upper length bound \(K_0\) and small \(\epsilon_u>0\), outside a power-saving exceptional set of labels \(n\), every upper weighted block of length at most \(K_0\) has \(x=Z_r(U)\le X^{\epsilon_u}\). This uses the elementary estimate \(O(X/T)\) for labels with square-root of square part exceeding \(T\).
+
+For any fixed lower label \(m,H\), lower profile, and lower factorial pattern \(L\), (4) specifies the required upper kernel \(D=\operatorname{sf}_r((V(m)L)^{r-1})\). For each of finitely many allowed upper profiles with \(k\le K_0\), and each \(x\le X^{\epsilon_u}\), \(U(n)=D x^r\) has at most one \(n\), since the polynomial is strictly increasing where all labels are positive. Hence for every fixed lower parameter choice there are at most \(O_{r,K_0}(X^{\epsilon_u})\) typical upper endpoints. This bound will turn sparse lower-label counts into sparse upper-label counts.
+
+## 3. Lower-length tightness, including composite exponents
+
+Fix \(k\le K_0\). We prove that a sufficiently large fixed \(H_0(K_0,r)\) bounds \(H\) outside \(o(X)\) endpoints. The estimate (5) gives \(a\ll_r H\log X\) whenever \(H\ge K_0\).
+
+Choose a small fixed \(a_0>0\), for instance \(a_0=1/16\), then a sufficiently small fixed \(\delta>0\) depending on \(r,a_0\), and \(H_0\) sufficiently large depending on \(K_0,r,\delta\). Separate \(a\le\delta H\log X\) and \(a>\delta H\log X\).
+
+### Small \(a\)
+
+For each lower label \(m-j\), choose a prime \(q_j\mid r/\gcd(r,v_j)\) (this quotient is larger than 1). Put \(D_j=\operatorname{sf}_{q_j}(m-j)\). For a prime \(p>H\), which has at most one lower owner, if \(p\mid D_j\), then \(q_j\nmid v_p(m-j)\). Therefore \(r/\gcd(r,v_j)\nmid v_p(m-j)\), and its lower weighted residue modulo \(r\) is nonzero. Equation (4) forces \(p\) to divide the upper block or \(L\). The contribution of \(p\) to \(\sum_j\log D_j\) is at most \((r-1)\log p\). For primes \(p\le H\), the contribution is at most \((r-1)(H/p+1)\log p\). Summing gives
+\[
+ \sum_{j<H}\log D_j
+   \le (r-1)\bigl(K_0\log(2X)+\vartheta(a)+O(H\log(2H))\bigr).
+                                                               \tag{7}
+\]
+If \(a\le\delta H\log X\), the right side is \(\le (a_0/4)H\log X\) by choice of \(\delta,H_0\), and \(\log H=o(\log X)\). Thus at least \(3H/4\) of the labels have \(D_j\le X^{a_0}\). For \(H_0\) large enough, two such distinct labels have the same prime \(q_j=\ell\), since there are at most \(\omega(r)\) possible primes. With fixed kernels \(A_1,A_2\le X^{a_0}\), positive variables and offset \(0<|h|\le H\), they satisfy
+\[
+                        A_1 x^\ell-A_2 y^\ell=h .             \tag{8}
+\]
+There are \(X^{o(1)}\) solutions to each equation, uniformly for these parameters. For \(\ell=2\) this is Tao's [uniform Pell equation bound, Lemma 2.10](https://arxiv.org/html/2603.27990v3). For \(\ell\ge3\), let \(\alpha=(A_2/A_1)^{1/\ell}\). The difference of powers implies \(|x/y-\alpha|\le |h|/y^\ell\), as in the elementary argument in [§4 of the first weighted-tier note](factorial-weighted-first-power-tiers.md). All solutions lie on the same side of \(\alpha\), and distinct solutions have distinct ratios and distinct denominators. For \(y_2>y_1\), Farey separation then gives \(y_2\ge y_1^{\ell-1}/|h|\). There are at most \(O(1+|h|^{1/(\ell-2)})=X^{o(1)}\) denominators before this inequality guarantees a factor of two increase; beyond that there are \(O(\log X)\) since \(y\le(2X)^{1/\ell}\). This proves the uniform count.
+
+Summing (8) over the at most \(X^{2a_0}\) pairs of kernels and \(X^{o(1)}\) choices of offsets and positions, recovers at most \(X^{2a_0+o(1)}\) lower labels \(m\). There are \(X^{o(1)}\) further choices of the lower weight pattern, lengths and \(L\), by the fixed-weight support bounds. The upper multiplicity from §2 gives \(o(X)\) endpoints on taking \(2a_0+\epsilon_u<1\).
+
+### Large \(a\)
+
+Suppose \(a>\delta H\log X\). Let \(W=\sum_{a/2<p\le a}\log p\sim a/2\). Every such prime not dividing the upper block must divide a lower term by (4) and its nonzero residue in \(L\). The omitted log mass is at most \(K_0\log(2X)\), which is at most \(W/10\) for \(H\ge H_0\) sufficiently large. These primes exceed \(H\).
+
+Fix \(a,H\) and an interval of diameter \(Y=X^\gamma\) for the lower endpoints \(m\), with sufficiently small \(0<\gamma<\delta/10\). Let \(\mathcal S\) consist of qualifying lower endpoints in that interval, with \(M=|\mathcal S|\), and \(M_p\) those whose block contains a multiple of \(p\). Each such endpoint can have a different set of omitted primes, but uniformly
+\[
+  \sum_{a/2<p\le a} M_p\log p\ge M(W-K_0\log(2X)).
+\]
+Those \(M_p\) integers occupy at most \(H\) residues modulo \(p\), so have at least \(M_p^2/H-M_p\) ordered distinct congruent pairs. For each ordered pair of distinct \(m,m'\), the sum of \(\log p\) of primes dividing its difference is at most \(\log Y\). Summing, then applying weighted Cauchy–Schwarz, gives exactly the localized larger-sieve inequality
+\[
+   \frac{M^2(W-K_0\log(2X))^2}{H W}-M W
+                               \le M(M-1)\log Y.              \tag{9}
+\]
+For large \(X\), \(W\sim a/2\), and \(W-K_0\log(2X)\ge0.9W\), so the difference \((W-K_0\log(2X))^2/(H W)-\log Y\) is \(\gg\delta\log X\). For \(M>0\), this gives \(M\ll_\delta a/\log X\ll_{r,\delta}H\) by (5). Covering \([1,2X]\) by \(O(X/Y+1)\) intervals, and counting all \(a,H\) and other lower parameters (\(X^{o(1)}\) possibilities), yields \(X^{1-\gamma+o(1)}\) lower labels. Take \(\epsilon_u<\gamma/2\) in the multiplicity bound of §2. This is \(o(X)\) upper endpoints.
+
+Both cases prove tight lower lengths once the upper length is bounded. Together with upper tightness, the two lengths can be reduced to finitely many fixed pairs after discarding any desired small upper-density proportion.
+
+## 4. Fixed profiles other than matching single terms are negligible
+
+Fix a pair of lengths \(k,H\) and allowed upper/lower weight profiles. Then (5) gives \(a=O_{r,k,H}(\log X)\), and the number of lower factorial patterns is only \((\log X)^{O_r(1)}\). Set \(Y=C\log X\) large enough that \(a\le Y\). Define the complemented lower polynomial
+\[
+              V'(m)=\prod_{j<H}(m-j)^{r-v_j}.
+\]
+Equation (4) is equivalently \(\operatorname{sf}_r(V')=\operatorname{sf}_r(U L)\). In particular the parts of the \(r\)-free kernels of \(U\) and \(V'\) supported on primes \(p>Y\) are equal. Let \(A,B\) be the positive degrees of these two weighted polynomials.
+
+For fixed small \(\xi>0\), outside a power-saving exceptional set in \([1,2X]\) the part of an individual label supported on primes \(\le Y\) is \(\le X^\xi\). Indeed a violation implies a \(Y\)-smooth divisor \(d>X^\xi\), and
+\[
+ \sum_{d>X^\xi,\ P^+(d)\le Y}\frac{2X}{d}
+ \le 2X^{1-\xi/2}\prod_{p\le Y}(1-p^{-1/2})^{-1}
+                       =X^{1-\xi/2+o(1)}.
+\]
+This follows from Rankin's bound and \(\sum_{p\le Y}p^{-1/2}=O(\sqrt Y)\). Apply it to each of the finitely many labels in the fixed weighted profiles, making \(\xi\) small enough relative to their degrees. Together with (6), on typical upper and lower labels the log sizes of their rough \(r\)-free kernels differ from \(A\log n\) and \(B\log m\), respectively, by at most arbitrarily small fixed multiples of \(\log X\) (plus bounded constants). The exceptional counts are power saving. The upper multiplicity from §2 lets us omit atypical lower labels, after choosing \(\epsilon_u\) sufficiently small relative to their power saving and counting all possible lower patterns.
+
+If \(A>B\), rough-kernel equality is impossible for typical upper endpoints, simply by the upper bound on \(V'(m)\le(2X)^B\). If \(A<B\), typical lower starts must satisfy \(m\ll X^{A/B+\xi'}\) with arbitrarily small fixed \(\xi'\). This is a power-saving count of lower starts; apply §2 with sufficiently small \(\epsilon_u\). We have proved these unequal-degree classes have density zero.
+
+Suppose \(A=B\). We may omit lower starts \(m<X^{\delta_0}\) for some fixed \(0<\delta_0<1/2\), again using §2. Write \(U=D_u x^r,\ V'=D_v y^r\), with \(D_u,D_v\) the respective \(r\)-free kernels. Their quotient \(D_v/D_u\) is supported on primes \(\le Y\) with valuation exponents in \([-(r-1),r-1]\), and therefore has at most \((2r-1)^{\pi(Y)}=X^{o(1)}\) possibilities. By (6) we may take \(x,y\le X^\epsilon\) on typical upper/lower labels, for arbitrary sufficiently small fixed \(\epsilon>0\).
+
+Center the two polynomials by their weighted root means, as in §4 of the preceding weighted density note:
+\[
+ U(n)=F(U_0),\quad V'(m)=G(V_0),\qquad
+ U_0=n-\frac{\sum j u_j}{A},\quad
+ V_0=m-\frac{\sum j(r-v_j)}{A}.
+\]
+Both \(F,G\) are monic degree \(A\) polynomials with vanishing degree \(A-1\) coefficient; their distinct roots each form a consecutive equally spaced sequence of step 1. Since all upper terms exceed all lower terms, \(0<V_0<U_0\) and \(V'(m)<U(n)\) for equal degrees. For fixed \(x,y,D_v/D_u=C_*\), the relation \(G(V_0)/F(U_0)=C_*(y/x)^r\), using the centered expansion, yields
+\[
+ \left|V_0/U_0-\bigl(C_*(y/x)^r\bigr)^{1/A}\right|
+                      \ll\frac1{U_0V_0}\ll X^{-1-\delta_0}.   \tag{10}
+\]
+Here all constants may depend on the fixed profiles. The ratio \(V_0/U_0\) has rational denominator at most \(2AX\), so the interval (10) has \(O(1+X^{1-\delta_0})\) possible rational ratios. For a fixed ratio \(0<\lambda<1\), the polynomial \(G(\lambda Z)-C_*(y/x)^r F(Z)\) is not identically zero if at least one block has length \(\ge2\): differing numbers of distinct roots exclude identity when lengths differ, and the respective spacings \(1/\lambda\) and 1 exclude it for equal lengths at least two. Thus it has at most \(A\) roots. Multiplying by the \(X^{o(1)}\) choices of \(C_*\), at most \(X^{2\epsilon}\) choices of \(x,y\), and the subpolynomial lower pattern count, gives \(o(X)\) upon choosing \(2\epsilon<\delta_0/2\) and accounting for omitted atypical lower labels with the preceding multiplicity argument.
+
+Hence all fixed profile pairs have density zero except \(k=H=1\) and \(A=B\). By tightness in §§2–3, restrict to finitely many fixed profiles outside any arbitrarily small limiting density, then let that density tend to zero. We conclude that outside a single \(o(X)\) set, any representation of weight \(2r+t<3r\) that exists has two consecutive upper pairs with matching complementary weights \(b,r-b\). There are only finitely many \(t=1,\dots,r-1\), so this statement can hold simultaneously for all of them.
+
+## 5. The criterion for \(q\)-free largest arguments
+
+For these exceptional single-term profiles (4) reads
+\[
+                    n^b m^{r-b} L=\square_r .
+\]
+For every prime \(p\) the valuation relation is \(b(v_p(n)-v_p(m))+v_p(L)\equiv0\bmod r\). With \(g=\gcd(b,r)\), it is solvable only if \(g\mid v_p(L)\) for every \(p\), that is, \(L=L_0^g\). Dividing the congruence by \(g\), with \(d=r/g\) and \(h\equiv(b/g)^{-1}\bmod d\), gives the equivalent condition
+\[
+              v_p(m)\equiv v_p(n)+h v_p(L_0)\pmod d.
+\]
+Now let \(n\) be \(q\)-free. Since \(d\mid r\) is larger than 1 and every prime divisor of \(r\) is at least \(q\), \(n\) is \(d\)-free. The smallest possible lower integer \(m\) is
+\[
+  m_0=\operatorname{sf}_d(n K)
+       =\frac{n K}{G_n^d},\quad
+  K=\operatorname{sf}_d(L_0^h),\qquad
+  G_n=\prod_{p\mid K,\ v_p(n)\ge d-f_p}p .
+\]
+Every other lower integer is \(m_0 u^d\) for \(u\ge1\). Since \(m<n-1\) is required, the necessary criterion is
+\[
+                            G_n^d>K.                           \tag{11}
+\]
+Conversely, for any fixed eligible \(L,b\), whenever (11) holds, \(m_0/n=K/G_n^d<1\) belongs to a finite set of ratios bounded away from 0 and 1 (for the fixed kernel). Hence for sufficiently large \(q\)-free \(n\), the choice \(m=m_0\) satisfies \(n-1>m>m-1>a\). It gives a valid factorial representation by taking weights \(b,r-b\) at \(n,n-1\), weights \(r-b,b\) at \(m,m-1\), and the fixed lower pattern \(L\). Thus (11) is sufficient for all sufficiently large such endpoints, for each fixed pattern.
+
+## 6. Uniform convergence of the prime model
+
+The maximum lower index \(a\) controls the tail uniformly over all \(n\). For each prime \(p\in(a/2,a]\) we have \(1\le v_p(L)\le s<r\). For an eligible pattern this positive exponent is divisible by \(g\); therefore
+\[
+             1\le v_p(L_0)<r/g=d,\qquad
+             v_p(K)\ne0
+\]
+because \(h\) is a unit modulo \(d\). Thus all these primes divide \(K\), and the prime number theorem gives \(K\ge\exp(c a)\) for some absolute \(c>0\) and all sufficiently large \(a\). All prime factors of \(K\) are \(\le a\). If (11) holds, then \(n\) is divisible by \(G_n\), since every carry prime has \(d-f_p\ge1\), and \(G_n>K^{1/d}\ge K^{1/r}\). Consequently for each fixed eligible \(L,b\) the proportion of integers up to \(X\) satisfying (11) is at most
+\[
+             \sum_{\substack{G\mid\operatorname{rad}(K)\\G>K^{1/r}}}
+                    \frac1G
+                \le 2^{\pi(a)} K^{-1/r}.
+\]
+There is no rounding term because \(\lfloor X/G\rfloor\le X/G\). There are only \(O_r((a+1)^r)\) possible lower weight patterns with maximum index \(a\), and \(r-1\) values of \(b\). Hence the total proportion (even without the \(q\)-free condition) arising from any pattern with \(a>A\) is bounded uniformly in \(X\) by
+\[
+            O_r\left(\sum_{a>A}(a+1)^r 2^{\pi(a)}e^{-c a/r}\right)
+                   =O_r(e^{-c_r A})                           \tag{12}
+\]
+for some \(c_r>0\). This is the uniform exponentially convergent tail needed to avoid interchanging limits without control.
+
+For each fixed cutoff \(A\), the union of conditions (11) involves only primes \(\le A\). Conditional on \(q\)-freeness, their valuation exponents are independently distributed as in (1), by elementary finite CRT counting and the classical density \(1/\zeta(q)\) of \(q\)-free integers. The finite union has rational conditional probability; (12) proves that these finite-cutoff probabilities converge with exponentially small tails. It also bounds the tail in the independent model, by finite CRT and then increasing finite unions. Thus the limits \(C_s\) defined by (2) are explicit convergent real constants which can be evaluated to arbitrary prescribed precision using finite rational arithmetic and explicit prime number estimates. Equivalently one may write them as absolutely converging series of probabilities of a newly added pattern's event minus preceding events, enumerated in increasing maximum argument.
+
+By §§1–5, for \(q\)-free endpoints the union of all weight-\(\le 2r+s\) representations agrees in density with the union of (11) for lower patterns of total weight at most \(s\). The already proved weight-\(2r\) theorem shows the smaller classes exhaust almost all non-\(q\)-free integers and only \(o(X)\) \(q\)-free integers. The lower density comparison follows from fixed eligible patterns with \(a\le A\) and the sufficiency in §5; the upper comparison from (11) and (12). Then let \(A\to\infty\). This proves
+\[
+ \lim_{X\to\infty}\frac{\#(F^{(r)}_{2r+s}\cap[1,X])}{X}
+                     =1-\frac{1-C_s}{\zeta(q)}.                \tag{13}
+\]
+Subtract successive tiers to obtain all the stated intermediate limits.
+
+## 7. Terminal tier and positivity
+
+Every composite \(n=ab\), \(a,b>1\), has a representation of total weight at most \(3r\). Before simplification, the six factorials have weights
+\[
+ (n!)^1((n-1)!)^{r-1}
+ (a!)^{r-1}((a-1)!)^1
+ (b!)^{r-1}((b-1)!)^1 .
+\]
+After extracting factorial \(r\)-th powers the remaining product is
+\(n a^{r-1} b^{r-1}=n^r\). Combine repeated arguments, reduce exponents modulo \(r\) while removing whole \(r\)-th powers, and omit \(1!\) if needed. The positive weight of \(n!\) survives (all other arguments are smaller), and the remaining total weight is \(\le3r\). Primes never have a representation, since their valuation is precisely the positive exponent of \(n!\), less than \(r\). This proves that the density of \(F^{(r)}_{3r}\) is 1 and there are no classes beyond it. The terminal density follows from (13).
+
+For strict positivity at \(2r+1\), take \(L=2!\), \(b=r-1\). Here \(g=1,d=r,h=r-1\), \(K=2^{r-1}\). The carry event (11) holds whenever \(v_2(n)\ge1\). Its probability on the \(q\)-free model is positive.
+
+For strict positivity at \(3r\), consider the event that \(T_p=0\) for every prime \(p\le A\). All conditions (2) with maximum argument at most \(A\) fail since \(K>1\) (by Bertrand's postulate and the top-prime valuation argument in §6). The probability of this event under (1) is
+\[
+             \prod_{p\le A}\frac{1-1/p}{1-p^{-q}}\gg\frac1{\log A},
+\]
+by Mertens' theorem. The probability of any remaining event with \(a>A\) is exponentially small by (12), even after adjusting by the positive \(q\)-free density. For sufficiently large \(A\), these bounds leave positive unconditional probability of no event. Thus \(C_{r-1}<1\).
+
+For \(r=2\), the only intermediate event has \(d=2,b=1,L=a!\); (11) is \(\gcd(n,\operatorname{sf}_2(a!))^2>\operatorname{sf}_2(a!)\). This is precisely the earlier D5/D6 model. The arguments here show that weighted composite and higher-prime powers have an analogous complete density classification, with carries of truncated prime valuations replacing Boolean inclusion. This is distinct from the still-open fixed-shift squarefree cases in Erdős #1102.
+
+
+### Example: all three positive-density tiers above the initial cube tier
+
+For \(r=3\), one can additionally prove \(C_2>C_1\), so all four tiers \(6,7,8,9\) have strictly positive density. Consider a cube-free integer \(n\) with valuation \(v_5(n)=1\) and no other prime divisor at primes up to a large cutoff \(A\). The lower pattern \(L=5!4!\) and \(h=2\) give \(K=\operatorname{sf}_3(L^2)=75\); the carry product \(G_n=5\) satisfies \(5^3>75\). This event is in \(C_2\).
+
+A single-factorial pattern \(L=a!\) with \(a\le A\) could only trigger on these specified valuations if \(v_5(\operatorname{sf}_3((a!)^h))=2\) and \(\operatorname{sf}_3((a!)^h)<125\), for \(h=1,2\). For \(a\ge250\), Bertrand's postulate supplies a prime \(p>a/2\ge125\) in that kernel, excluding this case. Exact enumeration of the remaining \(a<250\) gives no candidate. One short reproducible integer-arithmetic check is:
+
+~~~js
+const P=[];
+for (let p=2;p<=250;p++) if(P.every(q=>p%q)) P.push(p);
+for(let a=2;a<250;a++) for(let h=1;h<=2;h++){
+  let K=1n,e5=0;
+  for(const p of P){
+    let t=a,e=0;
+    while((t=Math.floor(t/p))>0) e+=t;
+    const f=(e*h)%3;
+    K*=BigInt(p)**BigInt(f);
+    if(p===5) e5=f;
+  }
+  if(e5===2&&K<125n) throw Error("unexpected candidate");
+}
+~~~
+
+The specified small-prime valuation event has probability \(\gg1/\log A\) by (1) and Mertens, whereas the remaining single-factorial tail after \(A\) is \(O(e^{-c_3 A})\) by (12). Consequently its intersection with the complement of \(C_1\) has positive probability for large \(A\). This proves the asserted strict difference.
+
+A finite exact enumeration through maximum lower index 60 gives conditional *survival* probabilities (complements of the finite unions), with common denominator \(22990339320829980041543372106413735216051037\):
+\[
+ \begin{array}{c|c|c}
+ s & \text{numerator} & \text{decimal approximation}\\ \hline
+ 1&8310069791482779615552601467223840150528740&0.361459205778385\\
+ 2&5640974597464708270682226232117641713470200&0.245362824738903.
+ \end{array}
+\]
+These are finite truncations, not claimed final decimal enclosures. To reproduce the enumeration, for each \(p\le60\) enumerate \(T_p=0,1,2\) with integer weights \(p^2,p,1\) and denominator \(p^2+p+1\). Compute the vectors \(h v_p(a!)\bmod3\) for \(h=1,2\); for weight two add \(h(v_p(a!)+v_p(b!))\bmod3\) for \(2\le b<a\le60\) (using a single factor with weight two gives no new vector). For each vector mark those valuation states in which its carried-prime product cubed exceeds its kernel; sum the weights of the unmarked states. Vectors and states may be deduplicated or pruned by singleton events without changing the sum. Formula (12) permits certified approximation to the final densities by increasing the cutoff.
