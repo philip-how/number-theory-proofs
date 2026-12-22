@@ -70,3 +70,21 @@ Choose all prefix lifts from the divisors of this single L_T and the same nonzer
 The same common denominator works for all good primes in the band, although the lift sequence and C themselves generally vary. The earlier exceptional-prime to actual-row transfer is unchanged; hence for any fixed polynomial owner ceiling, log|C|=O_{M_0,c}(log n loglog n) for every actual owner on density-one rows. The numerator is now of height n^{O(loglog n)} rather than exp((log n)^A). This does not give a common numerator independent of p or remove the isolated-square obstruction.
 
 For a fixed polynomial ceiling n^{M_0}, the common denominator can be made common across **all prime heights** within a dyadic row block X≤n<2X by applying the initial moment argument once with P=(2X)^{M_0} to all primes X≤p≤P. Every member of the prime pool is still less than p; the large sieve covers all such moduli, and the exception count and simultaneous thinning argument are unchanged. One L_T and D=|c|L_T³ then suffice for every good ordinary prefix contact in the entire polynomial range on that dyadic row block. Also, the order log L_T≍log P loglog P is essentially optimal for a universal squarefree divisor representation of every unit modulo a good p comparable to P: if L_T has m prime factors, at most 2^m distinct divisors represent units, forcing m≥log_2(p−1). Even the product of the smallest m distinct primes has log height at least Σ_{j≤m}log(j+1)=Ω(m log m). This explains why the common support construction achieves the natural size scale. The nonzero certificate itself remains dependent on the actual prime and row.
+
+## Moderate superpolynomial owner-height range
+
+The same common-support argument extends beyond all fixed polynomial cutoffs while keeping the actual-row exception density zero. Fix 0<β<1, write L=log X, use a prime ceiling P=exp((log(2X))^(1+β)), and choose pool B=exp(b L^β log L) for fixed b>6(1+β). Then B<X for large X. Use a moment j=ceil(2log P/log B)+1∼(2/b)L/log L over all prime labels X≤p≤P. As in the initial moment proof the number of labels failing the fixed relative threshold 1/4 is bounded by O(16^j j!(B/|S|)^j). Its log is at most
+
+    (2(1+β)/b+o(1)) L,
+
+because log j!∼(2/b)L and j log(B/|S|)∼(2β/b)L. The strict choice of b makes this X^{1/3−ε} for some ε>0. The fixed-prime factorial-contact bound therefore removes o(X) rows. The common random thinning to m=O(log P) primes works with threshold 1/4 as before, and the log height of the universal denominator and of the adjusted nonzero numerator is
+
+    O_b(L^(1+2β) log L).
+
+All pool primes have subpolynomial size in n. Thus every actual exterior prime up to exp((log n)^(1+β)) on density-one rows has this exact absolute criterion, with the same denominator across the entire dyadic row block and prime range.
+
+There is also an endpoint covering any fixed a<1/12 at prime ceiling P=exp(a (log(2X))²/loglog(2X)). Choose a constant h with 2a<h<1/6, moment j=ceil(h L/log L), and take B=floor(P^(2/j)) so B=X^(2a/h+o(1))<X. Rounding has negligible logarithmic effect. The normalized large-sieve moment bound at relative threshold 1/4 has log
+
+    log j! + j log(B/|S|) + O(j+1) = (2h+o(1))L < L/3,
+
+using B^j≤P² with negligible rounding loss. Again the actual-contact transfer excludes o(X) rows and the simultaneous common thinning works (the pool is much larger than (log P)²). The resulting nonzero numerator has log height O((log n)³/loglog n). In this endpoint range the pool support is polynomial in n but strictly below n; every selected prime is therefore a unit modulo each applicable exterior owner. These are further exact compression ranges, not estimates for the frequency of a zero absolute carry digit.
