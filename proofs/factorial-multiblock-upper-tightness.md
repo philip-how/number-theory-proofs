@@ -102,3 +102,52 @@ If \(l<H\), the integers \(a,b,l\) range over finitely many values depending on 
 Divide the endpoint count by \(X\), let \(X\to\infty\), then \(H\to\infty\), and finally let the permitted bound on \(R\) increase. The density is zero, as claimed. The proof uses only elementary divisor bounds, rational separation, and CRT; in particular it needs no abc or independence assumption on nearby large prime factors.
 
 Both results were independently checked by AI mathematical reasoning; no human review, formalization, or priority claim is asserted.
+
+
+## 3. Two consecutive lower triples, with any upper triple
+
+The density-zero conclusion of §2 holds more generally when **only the two lower groups are consecutive triples**, and the three upper factorial arguments are arbitrary distinct integers (with total nine distinct factorials, grouped in their decreasing order). This uses the uniform upper-block tightness of §1 and Kevin Ford's divisor-in-an-interval theorem, [*The distribution of integers with a divisor in a given interval*, Annals of Mathematics 168 (2008), Theorem 1(v)](https://arxiv.org/pdf/math/0401223). There is no abc input.
+
+Fix an arbitrarily small target exceptional density. By §1 we may suppose the upper triple has fixed finite offsets outside that proportion. After removing its smallest factorial cubed, write the residual cube equation as \(A/B_0=(a/b)^3\) in lowest terms, where
+\[
+     A=U(n)ml,\qquad B_0=V(n)(m-1)(l-1),
+\]
+and \(U,V\) are the respective products of upper labels of residue exponents 1 and 2. They are monic products of disjoint consecutive linear factors with fixed offsets, degrees \(s,t\ge1\). Put \(g=A/a^3=B_0/b^3\). Outside an arbitrarily small extra endpoint density the repeated prime parts of every upper label are bounded, by the square-part estimate in §2. Hence \(U/\operatorname{rad}(U)\) and \(V/\operatorname{rad}(V)\) are bounded too: overlaps between different fixed-offset labels are at primes dividing their bounded nonzero differences. Likewise \(\gcd(U,V)\) is bounded, by multiplying the pairwise gcd bounds for every disjoint pair of labels.
+
+For the reduced denominators \(D_a,D_b\) of \(a/U,b/V\), the argument of §2 gives \(D_a\mid g\,U/\operatorname{rad}(U)\) and \(D_b\mid g\,V/\operatorname{rad}(V)\). As their gcd divides the bounded \(\gcd(U,V)\), we have \(D_aD_b\ll g\). On the other hand they are at least \(U/a,V/b\), respectively. Substituting the two formulas for \(g\) gives
+\[
+ \frac{a^2}{b}\ll\frac{ml}{n^t},\qquad
+ \frac{b^2}{a}\ll\frac{ml}{n^s}.
+\]
+Therefore
+\[
+ a\ll ml/n^{(2t+s)/3},\qquad b\ll ml/n^{(t+2s)/3}.
+\]
+Since \(a,b\ge1\) and \(ml\le n^2\), for all sufficiently large \(n\) the only allowed degree pairs are \((s,t)=(1,1),(2,2),(2,1),(1,2)\). The first is exactly §2. In the second, both \(a,b\) are bounded and \(ml\gg n^2\), so both lower endpoints grow proportionally to \(n\). The ratio \(A/B_0\) tends strictly from above to one, impossible for a fixed finite menu of rational cubes other than one, and also impossible for one itself.
+
+For the mixed cases, invert the ratio if necessary so that \(U\) is a quadratic product of two consecutive labels and \(V\) a single label. The lower ratios may then both be inverted, but the numerator and denominator lower factors are still \(\asymp ml\); all bounds just obtained remain valid. For \(n\in[X,2X]\), expanding the fixed linear and quadratic products and the lower ratios gives
+\[
+        (a/b)^3=n+O(n/l),\qquad a\asymp bX^{1/3},
+        \qquad b\ll ml/n^{5/3}\ll l/n^{2/3}.
+\]
+In particular \(b\ll X^{1/3}\), \(l\gg bX^{2/3}\), and
+\[
+                         |n-(a/b)^3|\ll X^{1/3}/b.          \tag{13}
+\]
+Define \(u=\gcd(a,U)\), \(v=\gcd(b,V)\). Since \(D_aD_b\ll g\), we get \(uv\gg UV/g\gg a^3/n\gg b^3\). The inequalities \(u\le a\ll bX^{1/3}\), \(v\le b\) imply
+\[
+                v\gg b^2/X^{1/3},\qquad u\gg b^2 .
+\]
+Also \((u,v)=1\) since \((a,b)=1\).
+
+Fix small \(\epsilon>0\). For \(b\le X^{1/3-\epsilon}\), enumerate \(b\) and the \(O(bX^{1/3})\) possible \(a\). Their divisor choices \(u\mid a,v\mid b\) number \(X^{o(1)}\). The congruences \(U(n)=0\bmod u,\ V(n)=0\bmod v\) occupy at most \(2^{\omega(u)}=X^{o(1)}\) residue classes modulo \(uv\): the two roots of \(U\) are consecutive and \(V\) is monic linear. Since \(uv\gg b^3\), the interval (13) gives at most
+\[
+                     X^{o(1)}(1+X^{1/3}/b^4)
+\]
+possible \(n\) per pair \(a,b\). Summing over these choices bounds the endpoint count by \(X^{1-2\epsilon+o(1)}+X^{2/3+o(1)}=o(X)\).
+
+For \(b>X^{1/3-\epsilon}\), the divisor \(v\mid V(n)\) instead satisfies \(v\gg X^{1/3-2\epsilon}\) and \(v\ll X^{1/3}\). Since \(V(n)=n-j\) for a fixed integer \(j\), Ford's theorem on integers having a divisor in \((y,z]\) applies to this shifted integer, with \(y\asymp X^{1/3-2\epsilon}\), \(z\asymp X^{1/3}\); enlarge the interval by constant factors to include endpoints. For sufficiently small fixed \(\epsilon\), the theorem's range \(2y\le z\le y^2\) holds. Its parameter \(\log(z/y)/\log y\) is \(O(\epsilon)+o(1)\), and the theorem bounds the upper limiting density of such integers by \(O(\epsilon^{\delta_F})\) for its positive absolute exponent \(\delta_F=1-(1+\log\log2)/\log2\). Let \(\epsilon\downarrow0\).
+
+This excludes the mixed fixed profiles, hence all profiles in the given bounded upper-length menu. Finally let the repeated-part and upper-tightness exceptional densities tend to zero. This proves the claimed stronger density-zero result.
+
+The remaining nine-factor configurations have at least one nonconsecutive lower group; joint lower-block tightness and their full classification are not established here.
