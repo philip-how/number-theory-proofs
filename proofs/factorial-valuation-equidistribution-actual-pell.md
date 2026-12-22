@@ -82,6 +82,15 @@ Legendre's formula also gives globally
 \]
 the geometric-series correction is \(O(n\sum_p\log p/p^2)=O(n)\), and the sum of the floor-function errors is \(O(\pi(n)\log n)=O(n)\). Therefore we may replace the factorial valuation weight by \(n/p\) at a total \(O(n)\) cost. The omitted exponent ends have logarithmic prime weight \(O(\eta\log n)\), and the omitted reciprocal-power boundaries have weight \(O_\eta(\delta\log n)\), by Mertens' theorem for \(\sum_{p\le x}\log p/p\). This remains true on intersecting with \([n^\alpha,n^\beta]\). First let \(n\to\infty\) with fixed parameters, then \(\delta\to0\), then \(\eta\to0\); this proves (1). In particular it is an all-\(n\) statement, not merely a density-one one.
 
+### A truncated-valuation consequence
+
+Let \(A_j(n)=\prod_{p\le n,\,v_p(n!)\equiv j\bmod r}p\), and fix \(0\le t\le1\). The theorem also gives
+\[
+ \log\gcd\!\left(n!,A_j(n)^{\lfloor n^t\rfloor}\right)
+         =\left(\frac{t}{r}+o(1)\right)n\log n .
+\]
+For \(0<t<1\), the primes \(p\ge n^{1-t+\xi}\) contribute their full prescribed valuation weights for large \(n\), by Legendre's upper bound \(v_p(n!)\le n/(p-1)\). Those \(p\le n^{1-t-\xi}\) contribute at most \(n^t\vartheta(n^{1-t-\xi})=O(n^{1-\xi})\) in total; the intervening exponent band costs \(O(\xi n\log n)\). Apply (1) and let \(\xi\to0\). The endpoints follow directly from the bound \(\vartheta(n)=O(n)\) at \(t=0\) and \(v_p(n!)\le n\) at \(t=1\). This gives explicit logarithmic mass at every polynomial truncation, not only the full prime powers.
+
 ## 2. Pell indices of actual fixed shifts
 
 Fix a positive integer \(c\); for sufficiently large \(n\), \(M=n!/c\) is integral, positive and nonsquare. For either sign let
