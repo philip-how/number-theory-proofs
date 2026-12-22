@@ -25,3 +25,9 @@ The checker forms product polynomials in BigInt and evaluates absolute resultant
 The checker maintains and reduces the exact rational scalar; the constant-polynomial terminal value is integral. The implementation was cross-checked against independent Bareiss Sylvester determinants on 729 smaller cases. The final lift checks use exact first differences f(r+p)−f(r) modulo p², with direct reevaluation for any candidate lift. The two exceptional patterns were separately checked by exhaustive direct evaluation at every r+pt with 0≤r,t<p.
 
 Since gap 2 also cannot occur at positive physical indices (a product of two consecutive integers in [1,p−1] lies strictly between 1 and p²), any interval of span at most 46 contains at most three equal unit factorial residues modulo p²: four contacts in such an interval would each have gaps ≥3 and thus each gap ≤40. The gap-40 theorem is stronger than this consequence. The claim intentionally excludes index 0, because 0!=1!=1.
+
+## Stronger span-80 window certificate
+
+The same exact method additionally checks all 25,308 triples h,k,l≥2 with h+k+l≤80 and at least one gap >40. Of these 205 have a nontrivial rough gcd after the first two adjacent resultants, and 57 remain after the five selected pair tests. All 57 remaining rough gcds are squarefree; there are no additional Hensel candidates. The [separate extension checker](../checks/factorial-four-contact-span80-extension.cjs) repeats this computation and checks the exact totals.
+
+Thus **any interval of positive physical factorial indices having span at most 80 contains at most three equal residues modulo p²**, for every prime p for which the indices lie below p. Both the span-80 and gap-40 statements concern any common unit target; there is no fixed-prime cutoff.
