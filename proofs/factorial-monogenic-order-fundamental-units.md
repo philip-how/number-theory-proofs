@@ -148,3 +148,33 @@ Taking \(H=X\) proves **\(\alpha\) is irreducible in the order** for both unit s
 This extends also to distinct integer labels of width \(n^{1+o(1)}\), after integral translation into \([1,H_0]\) with \(H_0=n^{1+o(1)}\): each off-diagonal log row differs from its constant-log-\(n\) model by total absolute \(o(n\log n)\), the global interpolation radius is \(2H_0\), and the size budget becomes \(\log(\|H\|_1(2H_0)^{\deg H})=o(n\log n)\). The wider diameter range in (1) is not asserted for this factorization-lifting statement.
 
 The two extensions in Sections 6–7 were independently AI-checked. They reveal nonprincipal ideal factors, rather than eliminating the possible repeated rational prime, so neither proves fixed-shift squarefree infinitude.
+
+
+## 8. A signed class-relation bound at full factorial scale
+
+Let \(\mathfrak p_i=(p_i,\alpha)\) be distinct exterior simple-root prime ideals as in Section 6, with distinct rational primes. For any nonzero integral vector \(a_i\) giving a principal fractional ideal \(\prod_i\mathfrak p_i^{a_i}=\beta\mathbb Z[\alpha]\), put
+\[
+              D_+=\prod_{a_i>0}p_i^{a_i},\qquad
+              D_-=\prod_{a_i<0}p_i^{-a_i}.
+\]
+If the positive part is nonempty, then
+\[
+        (n-1)\log D_+ +\log D_-
+                    \ge (1/2-o(1))n\log(n!);                       \tag{3}
+\]
+if the negative part is nonempty, the symmetric inequality holds. In particular every **mixed-sign** weighted relation has \(\log D_++\log D_-\ge(1-o(1))\log(n!)\), and every one-sided relation has at least half that logarithmic weight. For bounded-total-scale mixed relations each part separately has weight at least \((1/2-o(1))\log(n!)\).
+
+Define \(\gamma=D_-\beta\) and \(\delta=D_+/\beta\). They are integral order elements: their fractional ideals are products of integral powers of \(\mathfrak p_i\) and complementary integral ideals \((p_i)\mathfrak p_i^{-1}\), using invertibility. Their absolute norms are \(D_+D_-^{n-1}\) and \(D_-D_+^{n-1}\), respectively. If \(a_i>0\), the latter ideal at \(p_i\) is exactly \(((p_i)\mathfrak p_i^{-1})^{a_i}\). In the Hensel direct product decomposition of the order modulo \(p_i\),
+\[
+        \mathbb F_{p_i}\times\mathbb F_{p_i}[X]/G_i(X),
+        \qquad G_i=f(X)/X\bmod p_i,\quad \deg G_i=n-1,
+\]
+this element is nonzero in the first factor and zero in the second. This property survives multiplication by every order unit. Consequently **every reduced integral polynomial representative of any unit twist of \(\delta\) has degree at least \(n-1\)**: its reduction is a nonzero multiple of \(G_i\). This only uses the simple linear factor; no maximality of the other local factors is needed. For negative \(a_i\), the same conclusion holds for \(\gamma\).
+
+For a general nonzero order element of absolute norm \(m\), perform the common fractional unit reduction with sum at most \(n/2\), as in Section 6. This always produces a polynomial representative of degree at most
+\[
+                  n/2+O(n/\log n)+\frac{\log m}{n\log(2n)},
+\]
+with no height bound on \(m\). If all reduced unit twists necessarily have degree \(n-1\), it follows that \(\log m\ge (1/2-o(1))n\log(n!)\). Apply this to \(\delta\) for a positive sign and to \(\gamma\) for a negative sign. Their exact norm identities give (3) and its symmetric form. Adding the two inequalities proves the full-scale mixed-sign bound. All error terms are independent of the primes, their heights and their coefficients, because the log-vector normalization subtracts the exact average \((\log m)/n\).
+
+Thus a collection of actual exterior square owners in a single row, when the indicated roots are simple, has a genuinely large weighted relation threshold among its prime-ideal classes. For instance their entire small-coefficient product box embeds in the order's class group whenever its maximum difference weight is below the one-sided bound. The statement is elementary and unconditional, and again is only about the canonical monogenic order and not an exclusion of isolated squares.
