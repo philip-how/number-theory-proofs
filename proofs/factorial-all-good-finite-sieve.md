@@ -330,3 +330,39 @@ For the 82-row candidate, further ECM found exact prime divisors 666,824,009 and
 29377273544520926125787543368704556633764358812974689759026539576031314923810446087381765772386549335533.
 \]
 The bounded factorization attempts do not certify it squarefree. The consecutively verified boundary stays at 82.
+
+
+## Rich smooth shifts and 86 consecutive exact squarefree rows (22 December, later pass)
+
+A larger finite screen restricted to squarefree shifts (c\le 10^8) whose prime factors are all at most (10^5) yields exactly **45,614** surviving shifts, after checking every row against primes (p\le 10^5) and rows (1\le n\le110) against all primes (10^5<p\le10^7). Since (c) is squarefree and all its prime factors are below the global cutoff, every surviving shift is permanently free of internal square owners (p\le n). The [direct screen](../checks/factorial-smooth-prefix-screen.cpp) and [independent squarefree smooth-integer generation plus Wilson screen](../checks/factorial-smooth-prefix-screen-independent.cpp) produce identical ordered output, SHA-256 `f0155dcd060dce8996363a8fd73247c450bd9b6c98985250e1ee835e0be4e224`.
+
+A complementary search exploits the fact that if a squarefree divisor (d) of (c) is composed of small primes, then once (n\ge\max_{p\mid d}p), (n!+c=d(n!/d+t)), where (c=dt). A large known factor (d) lowers the height of the remaining integer to be factored. For (p\mid c), a necessary and sufficient condition for permanent internal clearance at (p) is
+\[
+ c/p\pmod p\notin\{a!\pmod p:0\le a<p\}.
+\]
+Indeed (p\le n<2p) gives (n=p+a) and ((p+a)!/p\equiv-a!\pmod p); for (n\ge2p) the valuation of the factorial is at least two, while (v_p(c)=1). If (p\nmid c), no internal square can occur at that prime.
+
+We enumerate (d) as a product of distinct primes from 5 through 83 and (t) as a product of one, two or three distinct larger primes. The [bitset generator](../checks/factorial-rich-smooth-shift-screen.cpp) intersects the exact allowed multiplier residues for each (p\mid d), checks the extra prime factors directly, and clears all primes through 1009 in rows through 110. It restricts (dt<2^{128}) explicitly. These are exact finite families, not a probabilistic argument:
+
+| Extra multiplier (t) | Minimum (\omega(d)) | Internal-clear shifts meeting the small external screen |
+| --- | ---: | ---: |
+| one prime 103 through 2,000,000 | 13 | 2,674 |
+| two distinct primes 103 through 10,000 | 15 | 146 |
+| three distinct primes 89 through 2,000 | 16 | 34 |
+
+Sorted outputs of the combined generator match the original three searches byte-for-byte. Their SHA-256 values are respectively `d9a5513d6e08868339074e296bf0392daf528493e5f34b21ed24f689d7cac97e`, `de74274d1534bd5ea0a5845b8339010db1118052c232b7ef138b9406c9f49012`, and `f73aa3ca2e703eb96d6b98f0aa00a01144714424d0b306e2a72472fd4c4ba8e4`. The [independent positive-candidate audit](../checks/factorial-rich-smooth-shift-verify.cpp) checks every displayed shift by direct recurrence modulo (p^2), not the Wilson compression: it verifies distinct shifts, their factor sets, every internal prime through all possible rows, and the exterior small screen. All 2,854 outputs pass. Additional trial screens (not exhaustive beyond the finite cutoffs) through 5,000,000 in the first family and 10,000,000 in the other two, all through row 110, leave 2,627, 145 and 34 candidates. Selected candidates were factored under finite budgets, not all candidates completely factored.
+
+The new best consecutively certified shift from these searches is
+\[
+ c=138639817875610655890691436317
+ =11\cdot13\cdot31\cdot37\cdot41\cdot43\cdot47\cdot53\cdot59\cdot61\cdot67\cdot71\cdot79\cdot83\cdot1714519.
+\]
+The [static ECPP certificate](../checks/factorial-c138639817875610655890691436317-rows-86-ecpp.gp) verifies **all 86 consecutive rows** (1\le n\le86), with 308 distinct row prime factors and 227 stored primality certificates (largest prime has 96 digits). It also independently verifies permanent clearance at *every internal prime, for every row*. The certificate was run to completion under PARI/GP 2.17.2, and separate Python checks verified each exact integer factor product and distinctness. File SHA-256:
+\[
+\texttt{c25ed1268ab4df8e0ad505fd66c539766a8c921c45e4c18e8847cffb28c353cf}.
+\]
+This surpasses both the old 82-row prefix (whose shift has a later actual internal square) and the old permanently internal-clear 78-row prefix. No global record or maximality is asserted.
+
+At row 87, an exact prime divisor of the residual, (72687414644169457901), has been found; the remaining composite is
+`11799693110255581930082408165790462334020537211112071001840506527571482354723599219909`.
+Until it is certified squarefree, row 87 is not claimed. Any future square factor for this shift must have an exterior prime (p>n). Neither the finite certificate nor permanent internal clearance proves that a fixed shifted factorial is squarefree infinitely often, or always squarefree.
