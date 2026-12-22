@@ -1,4 +1,4 @@
-# A quantitative determinant bound for base-2 non-Wieferich primes: density greater than 18.8%
+# A short symmetric determinant certificate for non-Wieferich density above 18.8%
 
 *AI-assisted proof note, 22 December 2026. Independently AI-audited. No human peer review or priority claim.*
 
@@ -8,7 +8,7 @@ Let \(N(X)\) be the number of odd primes \(p\le X\) such that \(p^2\nmid 2^{p-1}
  \ \ge\ \frac{2404199368366958447}{12763209459000000000}
  \ =\ 0.188369498760\ldots.}
 \]
-This strengthens the 16.00626595% lower bound in the 17 December manuscript [An explicit lower density bound for base-2 non-Wieferich primes](https://projectdiderot.com/papers/7861b2a2-c57a-42c6-9014-4e08d5e98999) (David Martinez, project initiator; OpenAI Codex, mathematical arguments). We use its exact half-interval rank theorem and [Bachmann's determinant construction](https://arxiv.org/abs/2612.09531v1). The new ingredients are real nonsingularity in every dimension, a universal rank contribution from the non-Wieferich case, universal *second-order* determinant valuations at primes below the matrix dimension, and a two-scale weighted density certificate.
+This gives a simplified exact-arithmetic proof exceeding the 16.00626595% lower bound in the 17 December manuscript [An explicit lower density bound for base-2 non-Wieferich primes](https://projectdiderot.com/papers/7861b2a2-c57a-42c6-9014-4e08d5e98999) (David Martinez, project initiator; OpenAI Codex, mathematical arguments). We use its exact half-interval rank theorem and [Bachmann's determinant construction](https://arxiv.org/abs/2612.09531v1). The method uses real nonsingularity, universal rank contributions, second-order valuations below the matrix dimension, and a small two-scale rational certificate. **Comparison with the earlier notes in this repository:** the stronger [optimized fourth-digit density bound](non-wieferich-density-optimized-fourth-digit.md) already reaches 33.59221% and uses the same underlying real nonsingularity and small-prime second-digit ideas, including [asymmetric truncation](non-wieferich-density-asymmetric.md). The present note is an independently rederived symmetric version with an elementary closed-form small-prime integral and a compact arithmetic certificate, not an improvement on that earlier bound.
 
 The conclusion is about the total population of non-Wieferich primes. It does not establish density one, an upper bound for Wieferich primes of prescribed ranks, or squarefree infinitude in a fixed translate of powers of two.
 
@@ -172,4 +172,4 @@ Their sum is \(174973828121377/12763209459000000\). Subtracting yields the claim
 
 ## Scope
 
-This uses the previously published half-interval rank theorem and gives explicit additional universal determinant divisibility, including small primes at which the original large-prime argument cannot be used. Independent AI mathematical audits checked the real nonsingularity, block symmetry, first-order pairing and valuation argument. The remaining density computation is exact rational arithmetic, reproduced in [the certificate](../checks/nonwieferich-density-certificate.cjs). This note has not been formalized in Lean or externally peer reviewed. It strengthens a population-level estimate and leaves the sparse primitive Wieferich obstruction in the actual fixed-shift squarefree problem unresolved.
+This uses the previously published half-interval rank theorem and rederives explicit universal determinant divisibility, including small primes at which the original large-prime argument cannot be used. Independent AI mathematical audits checked the real nonsingularity, block symmetry, first-order pairing and valuation argument. The remaining density computation is exact rational arithmetic, reproduced in [the certificate](../checks/nonwieferich-density-certificate.cjs). This note has not been formalized in Lean or externally peer reviewed. It gives a simpler but weaker population-level estimate than the earlier optimized proof, and leaves the sparse primitive Wieferich obstruction in the actual fixed-shift squarefree problem unresolved.
