@@ -43,7 +43,7 @@ Choose \(M\) distinct positive lags \(h<p\), with an arbitrary unit target \(u_h
 \[
                    \sum_h |S_h|\ll M+(ML)^{4/5}.             \tag{3}
 \]
-In the unrestricted full range this is \(O(p^{8/5})\), improving the bound obtained just by the usual \(O(p^{2/3})\) pointwise factorial multiplicity. It does not improve the stronger graph-based lower bound on the number of different residues modulo \(p^2\). The distinct result for two prescribed labels, with harmonic differences included, is \(O(p^{3/2})\), proved in the [joint-fibre note](factorial-harmonic-joint-fibres.md#a-uniform-two-label-energy-bound-without-averaging-over-primes).
+In the unrestricted full range this is \(O(p^{8/5})\) for *arbitrarily lag-dependent targets*. For a single fixed ratio target, the stronger \(O(p^{3/2})\) bound follows by Cauchy–Schwarz from the ordinary factorial collision bound of Garaev, Luca and Shparlinski, [*Exponential Sums and Congruences with Factorials*, Theorem 1](https://arxiv.org/pdf/math/0403424), and holds at square depth by reduction. Thus (3) is a uniform varying-target result, not an improvement of the classical fixed-target bound. It does not improve the stronger graph-based lower bound on the number of different residues modulo \(p^2\). The distinct result for two prescribed labels, with harmonic differences included, is \(O(p^{3/2})\), proved in the [joint-fibre note](factorial-harmonic-joint-fibres.md#a-uniform-two-label-energy-bound-without-averaging-over-primes).
 
 We use an elementary polynomial-field fact. Over the algebraic closure \(K\) of \(\mathbb F_p\), for any distinct \(1\le a<b<p\), the two off-diagonal divided differences
 \[
