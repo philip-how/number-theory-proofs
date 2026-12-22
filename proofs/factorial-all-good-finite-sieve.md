@@ -221,3 +221,19 @@ The singleton-contact computation above also extends to 22 residuals at
 91,92,95,97,99,100,101,104,105,106,107,108,110,111,112,113,114,115,117,118,119,120.
 \]
 For each residual defined by the supplied exact factor list, no prime factor divides any other \(m!+209\) with \(1\le m\le n+5{,}000{,}000\). Both the [GP checker](../checks/factorial-c209-rows91-120-private-contacts.gp) (4,096-row batches) and the [independent Python checker](../checks/factorial-c209-rows91-120-private-contacts.py) (8,192-row batches) completed successfully. This makes 30 unresolved residuals with the same five-million-row private-contact constraint. The claim is about ordinary contacts in the specified finite window, not squarefreeness of those residuals. Row 76 remains unresolved.
+
+
+### Exact lower bound for every prime divisor of the unresolved row-76 residual
+
+The same fixed composite residual \(R=(76!+209)/(11\cdot19\cdot83)\) now has the unconditional certificate
+\[
+                    p>1{,}531{,}529{,}999{,}999
+                            \quad\text{for every prime }p\mid R.
+\]
+There is still no complete factorization or squarefreeness conclusion for row 76.
+
+For completeness, the finite arithmetic checks and their implication are as follows. Set \(L=\operatorname{lcm}(1,\dots,10^7)\), \(D=510510\), \(M=500000\), \(H=DM=255255000000\). The checked quantities are the ordinary residue \(a=2^{L^2}\bmod R\) and the two norm-one Lucas traces \(a=V_{L^2}(s)\bmod R\) with seeds \(s=3,7/4\). Here \(V_j(s)=\lambda^j+\lambda^{-j}\) for \(\lambda+\lambda^{-1}=s\). The certificate verifies that \(a-1\) in the ordinary case, or \(a-2\) in the trace cases, is coprime to \(R\). It also verifies exact unit resultants between the baby polynomial (indices \(0\le i<D\), \(\gcd(i,D)=1\)) and packets of giant values (indices \(Dj\), \(1\le j\le M\)). The ordinary values are powers of \(a\); the trace values are \(V_i(a)\) and \(V_{Dj}(a)\). In particular no ordinary or norm-one eigenvalue order after raising to \(L^2\) can be a positive integer \(\le H\) coprime to \(D\) modulo any prime dividing \(R\): writing that order as \(Dj-i\) would force an excluded collision.
+
+To deduce the bound, suppose \(p\mid R\) and \(p\le6H-1\). Every prime-power part of \(p\pm1\) supported on primes dividing \(D\) is removed by \(L^2\), as the checked thresholds \(\ell^{2\lfloor\log_\ell(10^7)\rfloor+1}\) for \(\ell\mid D\) all exceed \(6H\). The residual order in either relevant group thus is coprime to \(D\). If \(p\equiv1\bmod3\), then \(6\mid p-1\), and the ordinary order after exponentiation divides \((p-1)/\gcd(p-1,L^2)\le H\). Otherwise \(6\mid p+1\) (the known \(R\) is coprime to \(30\)), and at least one of the two trace discriminants \(5,-15/16\) is nonsquare modulo \(p\), since their ratio has squareclass \(-3\). For that eigenvalue the norm-one order divides \(p+1\); after exponentiation it divides \((p+1)/\gcd(p+1,L^2)\le H\). Each case contradicts the verified collision exclusions.
+
+For this explicit residual all three grids passed in both monic remainder-tree form (25 packets each, 20,000 points per full packet) and independent native resultant form (30 packets each, 16,667 points per full packet); the two Lucas stage-one traces were also computed independently by exponentiation in their quadratic quotient rings. The [fixed-arithmetic GP checker](../checks/factorial-c209-row76-fixed-order-certificate.gp) records the monic computations and exact cutoff checks. The assertion is only the displayed finite lower bound, not proof that the residual is a prime or squarefree.
