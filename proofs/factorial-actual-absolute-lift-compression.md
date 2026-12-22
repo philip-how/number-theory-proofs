@@ -51,3 +51,20 @@ The nonzero certificate is quasipolynomial in p, rather than factorial height; i
 For any fixed polynomial exterior prime ceiling p≤n^M_0, choose A>6M_0 and δ sufficiently small that η=(2+4δ)/A<1/(3M_0). The exceptional count per prime band above is P^{η+o(1)}. On each dyadic factorial-row interval [X,2X] and at a fixed p>X, the number of ordinary contacts n<p with n!≡−c mod p is O(X^(2/3)). To see this, among consecutive contact rows any gap h implies the degree-h polynomial product of the h successive integers minus one vanishes modulo p at its start. At most h such gaps of given length can occur, since the starts lie in an interval of length at most p and p∤c. Count gaps h≤X^(1/3) by summing h, and larger gaps by the interval length divided by X^(1/3). Summing bad prime labels over dyadic bands costs O(X^(2/3+M_0η+o(1)))=o(X).
 
 Thus on density-one rows, every actual polynomial-height exterior square owner has the stated nonzero absolute lift certificate, with log height O((log n)^A). The proof neither assumes nor establishes randomness of the remaining numerator mod p; C varies with p and the actual row and the selection of representatives. In particular a product bound over a single common fixed C is not available, so this is an exact compression theorem and not a bound on the number of actual square owners.
+
+## Stronger universal denominator of near-logarithmic height
+
+The good-prime spectral bound above actually gives a much smaller common prime support for all good primes in a dyadic band. Keep S with B=(log P)^A and every nonprincipal character at each good p satisfying |Σχ(q)|≤|S|ρ, ρ=o(1). Choose m=ceil(C_0 log P) distinct random members of S without replacement. For any such p and nonprincipal χ, the real parts of its values on S lie in [−1,1] with mean at most ρ. The standard bounded-sampling concentration inequality (Hoeffding's inequality for sampling without replacement) bounds the probability that their sum on the sample is above m/2 by exp(−c m) for an absolute c>0 once ρ<1/4. There are O(P²) pairs (p,χ), so taking a sufficiently large absolute C_0 gives by union bound one common set T for which the real sum is at most m/2 for every pair. Distinct sampling is possible since |S|≫log P.
+
+Use all 2^m squarefree subset products from T. For each good p and nonprincipal χ the normalized Fourier coefficient has absolute value
+
+    |∏_{q∈T}(1+χ(q))|/2^m
+       ≤ exp(−(1/4)Σ_{q∈T}(1−Re χ(q))) ≤ exp(−m/8).
+
+Here |1+z|/2=sqrt(1−(1−Re z)/2) for |z|=1. Increase C_0 if necessary to make this less than P^(−2). Every unit modulo every good p therefore occurs as a subset product, by character orthogonality and dominance of the principal term. Let L_T=∏_{q∈T}q. Its common log height is only O_A(log P loglog P), rather than O((log P)^A).
+
+Choose all prefix lifts from the divisors of this single L_T and the same nonzero adjustment (a lift of −1 exists, so the adjusted denominator divides |c|L_T³). This gives, at every actual ordinary contact in the good band, a nonzero integer C with
+
+    p²|n!+c  ⇔  p|C,      log|C| = O_{A,c}(log P loglog P).
+
+The same common denominator works for all good primes in the band, although the lift sequence and C themselves generally vary. The earlier exceptional-prime to actual-row transfer is unchanged; hence for any fixed polynomial owner ceiling, log|C|=O_{M_0,c}(log n loglog n) for every actual owner on density-one rows. The numerator is now of height n^{O(loglog n)} rather than exp((log n)^A). This does not give a common numerator independent of p or remove the isolated-square obstruction.
