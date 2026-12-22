@@ -82,3 +82,36 @@ The stated upper bound by \((3/2)^d a_*\) is the elementary binomial sum at \(|\
 ## Scope
 
 This proves that the local leading-coefficient cost in the polynomial rigidity result is sharp, universally at every genuine owner in the indicated range, and explicitly determines the optimum even allowing arbitrary polynomial coefficients before minimization. The construction uses the actual divisibility \(B^e\mid A^n+c\); it does not construct new square owners, prove they are rare, or settle a fixed-shift squarefree-infinitude problem. The independent checked theorem inputs are exactly those in the linked classification; the optimization deduction itself is not formalized.
+
+
+## When owner primes divide the polynomial degree
+
+The coprimality with \(d\) in (1) can be removed. Assume \(\gcd(B,Ac)=1\) instead. For each \(p\mid B\) put \(b_p=e v_p(B)\), \(t_p=\max(1,b_p-v_p(d))\), and define
+\[
+ Z=\prod_{p\mid B}p^{t_p},\qquad
+ a_*=D_n Z^d/B^e,\qquad
+ \tau_*=\frac{Y_0-ZY_*}{Z},
+\]
+where \(Y_*\) is now a nearest integer to \(Y_0/Z\). The same exact formula (1) holds with these new \(a_*,\tau_*\). In fact the allowed leading powers can still be identified exactly.
+
+In any classified identity (2), the integrality of the constant \(a\tau^d+c/B^e\), with \(p\nmid c\), forces
+\[
+ v_p(a)+d v_p(\tau)=-b_p.
+\]
+Since \(a\) is an integer, \(v_p(\tau)=-t<0\). The coefficient of \(T\) is \(d a\tau^{d-1}\); its integrality forces \(t+v_p(d)\ge b_p\). Consequently \(t\ge t_p\) and \(v_p(a)=dt-b_p\ge dt_p-b_p\), with the difference divisible by \(d\). At primes outside \(B\) the valuation congruence used in the original proof still applies.
+
+For sufficiency, put \(r=Y_0-ZY_*\); it is a unit at all \(p\mid B\). Each nonconstant term of
+\[
+ f_*(T)=\frac{D_n(ZT+r)^d+c}{B^e}
+\]
+is integral: for \(1\le j\le d\),
+\[
+ v_p\binom dj+j t_p
+ \ge v_p(d)-v_p(j)+j t_p
+ \ge v_p(d)+t_p\ge b_p,
+\]
+using \((j-1)t_p\ge v_p(j)\). This includes its leading coefficient, so \(a_*\) is a positive integer. The same binomial estimate yields \(D_n r^d\equiv D_nY_0^d\equiv-c\pmod{B^e}\), proving constant-term integrality. Thus the displayed candidate is an actual representation. It has \(Z\le B^e\), so its coefficient height again has logarithm \(O_{A,d,e}(1+\log B)\).
+
+Every minimizer consequently qualifies for classification. The valuation results give \(a=a_*m^d\) with integral \(m\ge1\); since the canonical height is at most \((3/2)^d a_*+|c|/B^e\) and \(a_*\ge1\), the same comparison excludes \(m\ge2\) for all sufficiently large \(B\). Now \(A^n=B^e a_*(Y+\tau)^d\) gives \(|Y+\tau|=Y_0/Z\) and the same centered residue argument proves the exact optimum. Notice that all these steps use the classification before its additional local estimate for \(p\nmid d\); that local estimate is not required for the case being extended.
+
+For a closed form of the finite maximum, put \(t=|\tau_*|\). The maximizing index in \(\binom dk t^k\) for \(0\le k\le d-1\) can be taken as \(k=\lfloor(d+1)t/(1+t)\rfloor\), by comparing the ratio of consecutive terms; ties give the same value. Since \(0\le t\le1/2\) and \(d\ge2\), this index is in the stated range. When \(t=0\) the value is 1. This gives the same height \(a_*\binom dk t^k\) without a finite maximization. 
