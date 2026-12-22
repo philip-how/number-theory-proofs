@@ -63,7 +63,7 @@ This uniform tail and total variation imply convergence of all fixed logarithmic
 The [finite-coordinate Chebotarev calculation](dyadic-squarefree-order-prime-density.md) gives the stated distribution of \(V_q=v_q(D)\), independent over odd primes and jointly with \(e_P\). In the model \(V_q\) is stochastically dominated by the shifted-prime variable \(W_q\) with tail \(1/\phi(q^j)\). For actual primes a contributor requires \(qd_q\mid D\mid P-1\). For \(Y<q\le X^{1/3}\), Brun–Titchmarsh relative to \(\pi(X)\) bounds the probability by \(O(1/\phi(qd_q))\); for larger \(q\), count positive multiples to obtain \(O(\log X/(qd_q))\). The tail in §2 and \(q/\phi(q)\ll\log\log(3q)\) give
 \[
     \Pr_X(\text{any contributor }q>Y)
-   \ll Y^{-1/2}\operatorname{polyloglog}(3Y)+X^{-1/6}\log X.
+   \ll Y^{-1/2}\log\log(3Y)+X^{-1/6}\log X.
 \]
 In the independent model the analogous first term follows by dominance. Truncated joint laws converge by finite-dimensional Chebotarev, cutting off each valuation first if necessary using its geometric upper tail; the uniform contributor-tail estimate then proves full total-variation convergence. The squarefree condition on \(D\) passes to the full law using the same splitting on \(q^2\mid P-1\), with tail \(O(1/Y+X^{-1/3}\log X)\). The limiting conditioning probabilities are positive by the earlier calculation.
 
