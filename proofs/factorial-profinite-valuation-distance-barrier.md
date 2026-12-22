@@ -107,3 +107,20 @@ If \(Q_n\epsilon_n\to0\), then there is a fixed integer \(K\) such that \(B_n=n!
 Thus the difference is eventually zero, and summing adjacent differences gives the result. If furthermore \(v_\ell(B_n)\to\infty\) for any one fixed prime \(\ell\), then \(K=0\).
 
 In particular an integer comparison with \(B_n/n!\to1\) that retains the actual lower valuations of adjacent differences at all primes at most \(n\) has \(Q_n=1\), since every prime factor of \(D_n\) is at most \(n\). This shows exactly where the profinite setting differs: the full local distances by themselves allow the two tails above, but adding the ordinary integer difference size can remove that freedom.
+
+
+## 6. A recurrence-preserving trade-off up to the second digit
+
+There is a separate profinite comparison preserving the actual factorial recurrence modulo \(p^2\) at every step simultaneously. Unlike the preceding exact-ball comparisons, it does not keep the initial factorial value at every prime to all depths.
+
+At each prime choose a unit \(\lambda_p\in1+p\mathbb Z_p\), and define
+\[
+ B_{n,p}=\begin{cases}\lambda_p n!,&n<p,\\ n!,&n\ge p.\end{cases}
+\]
+For two indices below \(p\), the difference is multiplied by a unit; for two indices at least \(p\), it is unchanged; across the boundary it is a unit before and after. Thus all actual valuations, pairwise distances and tame values are retained. The recurrence \(B_{n+1,p}=(n+1)B_{n,p}\) is exact except at \(n=p-1\), where the difference is \((1-\lambda_p)p!\), divisible by \(p^2\).
+
+For all sufficiently large \(p\), choose \(\lambda_p\bmod p^2\) among the \(p\) lifts of 1 so as to avoid every second-depth exterior contact for \(1\le c\le\lfloor\log p\rfloor\). For each such \(c\), at most \(O(p^{2/3})\) genuine tame rows \(n<p\) solve \(n!\equiv-c\bmod p\), by the gap bound in the main proof. Each row forbids precisely one lift, so altogether at most \(O(p^{2/3}\log p)<p\) lifts are forbidden. Any remaining lift works. At finitely many small primes use \(\lambda_p=1\). This gives eventual squarefreeness in the profinite model for every fixed positive squarefree shift, by exactly the same finite-prime argument as before.
+
+For the opposite model, choose a sparse sequence of true tame contacts \((n_i,p_i,c_i)\) with \(p_i>n_i\), covering infinitely many requirements for every positive \(c\) and every depth \(e\ge2\), as in sections 3–4. At \(p_i\) replace the selected \(\lambda_{p_i}\) by the unit \((-c_i+p_i^{e_i})/n_i!\), which is congruent to 1 modulo \(p_i\). The designated exterior hit has exact depth \(e_i\), and the recurrence modulo \(p_i^2\), valuations and distances are still retained. For a fixed \(c\), any added bad row \(n\le X\) requires \(p_i\mid n!+c\), so the same sparse choice \(p_i>M_i!+M_i\) bounds the number of contributing selected primes by \(\omega(X)\) for sufficiently large \(X\). Each prime contributes \(O(1+X^{2/3})\) eligible tame rows; the finitely many early contributions are harmless. Thus all fixed squarefree shifts can again have density-one good rows but infinitely many exact failures at every depth.
+
+This comparison trades agreement at the initial lift \(B_{1,p}=1\) for exact recurrence modulo \(p^2\) everywhere. Imposing both \(B_{1,p}=1\bmod p^2\) and the recurrence modulo \(p^2\) from every step would force the genuine factorial residues by induction. Hence the new comparison is genuinely profinite and sharply identifies another missing piece of exact information; it is not an integer recurrence counterexample.
