@@ -289,3 +289,35 @@ The [elliptic-order proof and checkers](factorial-residual-elliptic-order-certif
  \end{array}
 \]
 Each bound passed two independent exact implementations (native GP elliptic arithmetic/resultant, separately explicit affine arithmetic and product/remainder trees) with different giant packet sizes. This strengthens the earlier row-76 cutoff and the small-prime screen at row 79, without giving complete factorizations. Both residuals remain composite and unresolved; the respective consecutive squarefree prefixes remain 78 and 75.
+
+
+## Expanded mixed-prime screen and a longer certified prefix (23 December 2026)
+
+We expanded the candidate interval to \(1\le c\le10{,}000{,}000\). The **mixed** screen checks every factorial row for all prime squares \(p^2\) with \(p\le100{,}000\), and rows \(1\le n\le105\) for \(100{,}000<p\le2{,}000{,}000\). It also excludes squareful \(c\). This is not a full all-row screen through two million. Exactly **50,020** integers pass this finite test. Two separately implemented integer algorithms give byte-identical increasing candidate lists: the [forward exact sieve](../checks/factorial-expanded-prefix-screen.cpp) and an [independent Wilson-block sieve](../checks/factorial-expanded-prefix-screen-independent.cpp), which computes internal rows by \((p+a)!/p\equiv-a!\pmod p\). The list's SHA-256 is
+
+    88b3d575111155852fe8de6f162ee19ccd218b729835845ca891bcd0c818beac
+
+Reproduce with
+    g++ -O3 -std=c++17 factorial-expanded-prefix-screen.cpp -o sieve
+    ./sieve 10000000 2000000 100000 105 > selected.txt
+    g++ -O3 -std=c++17 factorial-expanded-prefix-screen-independent.cpp -o sieve2
+    ./sieve2 > selected2.txt
+    cmp selected.txt selected2.txt
+    sha256sum selected.txt
+
+Promising candidates were heuristically prioritized by small-factor and residual-primality scores. Bounded PARI, Pollard/MPQS and elliptic curve factorization then established a longer consecutive prefix at the fixed effective shift
+\[
+                               c=7,127,777=17\cdot419,281.
+\]
+The [static ECPP checker](../checks/factorial-c7127777-rows-82-ecpp.gp) certifies **every value \(n!+7,127,777\) from \(n=1\) through \(82\) is squarefree** without any cutoff. It verifies 182 static primality certificates, with 242 distinct primes occurring across the 82 rows (largest has 111 digits). It ran successfully under PARI/GP 2.17.2. The exact file SHA-256 is
+
+    7cb3dd77a109a259801f86cd49ce71500afeba24e556f7555b538133b0695851
+
+This surpasses our earlier certified prefix of 78 at effective shift 40781; no maximality or global record claim is made. At row 83 there remains a composite residual after additional ECM factor extraction, so consecutive certification presently stops at 82.
+
+**Crucially, this new shift is not all-good.** The same verifier establishes the actual internal witness
+\[
+ 419,281^2\mid 731,939!+7,127,777,\qquad
+ (731,939!+7,127,777)\bmod419,281^3=190,718\cdot419,281^2 .
+\]
+The valuation is therefore exactly two. This witness was not covered by the mixed screen, since its prime exceeds 100,000 and its row exceeds 105. It is not asserted to be the first nonsquarefree row. Neither the 82-row certificate nor the witness decides eventual behavior, or the original fixed-shift squarefree-infinitude question.
