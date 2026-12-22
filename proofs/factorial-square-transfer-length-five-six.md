@@ -126,3 +126,21 @@ Its leading binary form is the squarefree form \((Y^k-X^k)/(Y-X)\) or \((Y^k-X^k
  O_{k,\epsilon}\big((1+H^d/p^2)H^{1/d+\epsilon}\big).
 \]
 At \(H=\lambda p^{2/d}\) for \(d>2\), this is \(O_{k,\lambda,\epsilon}(p^{2/d^2+\epsilon})\); the norm estimates are stronger for \(k=5,6\). The stated sublinear-start assumption is needed for the reflection/division step. These are partial constraints on repeated contacts and do not rule out an isolated divisor \(p^2\mid n!+c\).
+
+
+## 6. The exceptional length-six squareclass occurs in an actual collision
+
+The squareclass-7 exception is not just formal. On the split quadric
+\[
+ A^2+AB+B^2-63t^2=1344
+\]
+there is the rational line \(A=(3t-296)/7,\ B=(54t+160)/7\). Requiring \(A=3z^2-35,\ B=3w^2-35\) reduces to
+\[
+ t=7z^2+17,\qquad w^2=18z^2+63.
+\]
+Equivalently take \(w=3w'\) and \(w'^2-2z^2=7\). The Pell solution \((w',z)=(13,9)\) gives \(w=39\), \(t=584=8\cdot73\). The physical starts \(x=(z-7)/2=1,\ y=(w-7)/2=16\), prime \(p=73\), have the exact collision
+\[
+ P_6(1)\equiv P_6(16)\equiv5040\pmod{5329},
+ \qquad Q/p^2=448=7\cdot8^2 .
+\]
+Both starts are physical and this is offreflection. All the congruences and the normalized quotient are checked directly by integer arithmetic. The Pell family yields further transfer collisions if \(t\) has a suitable prime divisor large enough that the starts remain physical and offreflection holds. We do not assert infinitely many such prime divisors or any fixed factorial square recurrence. The example explains why the nonsplit-stabilizer condition cannot simply be discarded.
