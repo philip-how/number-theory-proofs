@@ -47,3 +47,57 @@ For actual p>n with p²|n!+c, p∤|c|, so p²|C, p∤R1(C). Then 2log p+log R1(C
 
 This bound substantially improves the explicit-threshold aspect of exterior highest-tail singleton exclusions relative to effective ABC at astronomical thresholds. For example as n increases the allowed exponent in B is at most 349/750+θ(n)/log B+13/log B; no theorem here for owner primes of polynomial size in n. It is asymptotically weaker than the checked full ABC consequence, and it should not be presented as solving fixed-shift squarefreeness. The reason the cyclic local theorem does not isolate a low-height repeated owner is clear: exact-once prime factors in C can pay negative gain proportional to nearly log C, whereas excluding one p² with p polynomial would require sensitivity at scale log n. Other transforms (e.g. rational t=2B+1 with depth doubled on B,C) add a new negative inactive contribution from t's prime factors. No such transform in this pass removed the logarithmic slack.
 
+
+
+## Effective depth-sensitive extension for actual p^e owner, e≥3
+
+The same direct local proof with q=11/4 and fixed rational lower gains λ0=342/1000=.342 and λ1=123/1000=.123 yields
+    [e/2 + .123(e−2)] log p
+       ≤ (5/6−.342) log B + θ(n) + 13,          (3)
+for any actual exterior p^e | n!+c, e≥3. This is stronger than the simple-mass bound divided by e for e≥3, and tends to e log p ≤.7887 log B+O(n) for large e. It remains an explicitly effective high-tail statement; no assertion about isolated polynomial-height owners.
+
+Check λ_j<(√r_j−1)/(q−1), r0=q(3/4)^(1/4), r1=q(1/12)^(1/4). These are simple integer radical comparisons, for instance with q−1=7/4:
+    (1+7·342/4000)^8 < (11/4)^4·3/4,
+    (1+7·123/4000)^8 < (11/4)^4·1/12.
+At B use short active exactly as before, including p3 m≥5 where 1−5λ0>−1. Thus gain λ0 m−1. At C, use long active c'=d=m/2−1 when m≥2 (p>n>3), giving gain ≥λ1(m−2); at m=1 long light gives −1/2. Keep the positive gain at the selected owner p (use the actual multiplicity m≥e, or monotonicity) and disregard other repeated-prime gains. All exact-once prime gains together are at worst −(1/2)(log C−e log p), because p^e divides C and no p is in that exact-once product. Summation therefore gives
+    λ0 log B − θ(n)+λ1(e−2)log p−(log C−e log p)/2
+         ≤ H/3+12.
+The same archimedean budget <12 holds: q=2.75, q/(q−1)=11/7, log q<1.02, log(q−1)>0.55, so B(q)<2.04+2((11/7)1.02−0.55)−4.83<−0.68, and the extra .5log3+max(0,log3+B(q))<1.0. Use H, log C≤log B+log2 and additive slack 13 to obtain (3). The original q=7/4 estimate is better for e=2 and should be retained there.
+
+
+## Sharper finite B-loss (optional quantitative supplement)
+
+For the q=7/4 estimate, replace θ(n) in (2) by .766n+log|c|+log3 for n≥max(74810,3|c|+15). To verify this, take loss L_m at B primes relative to λm with
+    L_1=.868, L_2=L_3=L_4=.736, L_m=3.6/m for m≥5.
+For m1 this is exact from the light gain. For m2–4 active c'=d=m/2−1 gives gain ≥λ(m−2), loss ≤2λ=.736. For m≥5 and p≠3 choose active c'=s=m/2, d=s−1, giving score 2(√r0√(s²−1)−s)/(q−1). The loss relative to λm is at most
+    2√r0/(q−1) · (s−√(s²−1))
+      =2√r0/(q−1)/(s+√(s²−1))
+      < 3.6/m,
+since √r0<1.277 and for s≥2.5 the denominator is >.958m. At p=3 keep previous loss≤1, adding at most log3 to the weighted total.
+
+The decreasing L_m and v_p(n!)≥floor(n/p) give total B-loss ≤∑_{p≤n}L_floor(n/p) logp+log|c|+log3. Here dividing n! by fixed |c| can increase the L-weight only at its prime divisors, with increase ≤.868 log rad(|c|)≤log|c|. Telescoping this sum yields L_1 θ(n)−∑_{j≥2}(L_{j−1}−L_j) θ(n/j). The Rosser–Schoenfeld explicit prime estimates quoted in Hotta §5, Lemma5.1, are θ(n)<1.01624 n for all positive n and θ(x)>.98 x for x≥7481. Thus for n≥74810 retain j≤10 in the negative sum, giving coefficient
+    1.01624 L_1−.98∑_{j=2}^{10}(L_{j−1}−L_j)/j
+      = .765440875555... < .766.
+All inputs and arithmetic are explicit. Substitution into the proof of (2) gives the refined direct singleton tail bound
+    log p ≤ (349/750) log B + .766 n + log|c| + log3 + 13.
+It remains far from excluding a solitary polynomial-size owner.
+
+
+## Exact arithmetic checks for both refinements
+
+For q=11/4 the two slope checks reduce to the following integer inequalities (clear positive denominators after eighth powers):
+    2860757282158682584912730354089984
+      < 2878537728000000000000000000000000      (lambda0=.342)
+    957692706454895693238486600748032
+      < 959512576000000000000000000000000       (lambda1=.123).
+For q=7/4 the lower sqrt r0 check was given above; its upper sqrt r0<1.277 follows from
+    1277^8·1024 = 7241476651716425131844076544
+        > 1000^8·7203 = 7203000000000000000000000000.
+For s=m/2≥2.5, sqrt(1−1/s²)≥sqrt(.84)>.916 by .916²=.839056. Thus the loss bound is strictly less than
+    2(1277/1000)/(3/4)/(.958 m) = 10216/(2874 m)
+        < (18/5)/m
+because 51080<51732. The floor-valuation telescoping coefficient is exactly
+    172224197/225000000 < 383/500=.766.
+The prime estimates have now been checked directly in Rosser–Schoenfeld, "Approximate formulas for some functions of prime numbers", Illinois J. Math. 6 (1962), printed p.71, Theorems 9 and 10, equation (3.32) and the first table column c=.980, d=7481: https://denisevellachemla.eu/Rosser-Schoenfeld-1962.pdf#page=8 . The publisher copy is https://projecteuclid.org/journals/illinois-journal-of-mathematics/volume-6/issue-1/Approximate-formulas-for-some-functions-of-prime-numbers/10.1215/ijm/1255631807.pdf .
+
+All logarithmic inequalities in the small archimedean constants can be certified by elementary rational exponential partial sums. Explicitly ∑_{j=0}^K x^j/j! is greater than the indicated target for (x,K,target)=(.56,5,7/4),(.288,5,4/3),(1.1,6,3),(.7,5,2),(1.02,6,11/4). For the opposite comparison exp(.55)<7/4, the partial sum through degree5 plus the sixth term times 140/129 is exactly 515150539801/297216000000<7/4 and bounds the whole series from above by the decreasing ratios from the seventh term onward. These justify the archimedean additive bounds <12 for both q=7/4 and 11/4 without floating point assumptions. All checks executed with exact BigInt rational arithmetic.
