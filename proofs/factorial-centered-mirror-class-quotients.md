@@ -117,3 +117,39 @@ Then \(\log m=\log N!+O(N)\), and \(v_\ell(m)\le v_\ell(n_i!/c_i)-1\) whenever t
 Write \(B\) for the multiquadratic compositum of all the centered fields. They are distinct by the centered separation theorem. Their norm-one units are independent modulo every odd prime by taking norms from \(B\) to one quadratic subfield at a time: its own unit goes to a power of two, and each distinct other quadratic unit goes to one. Independence is preserved in the cyclotomic extension. Thus over \(L=B(\zeta_m)\) adjoining their \(m\)-th roots produces an everywhere unramified quotient \(C_m^J\) of the class group, split at every rational prime dividing every normalized factorial (in particular every prime \(p\le N/2\)). The local calculation is precisely §1.
 
 The compositum \(B\) is disjoint from \(\mathbb Q(\zeta_m)\): each centered kernel has all prime factors above \(n_i/2\ge N/2\), so any nontrivial quadratic subfield of \(B\) has an odd prime factor above \(N/2\) in its square class, outside the support of \(m\). Averaging over \(\operatorname{Gal}(B/\mathbb Q)\), some automorphism inverts at least \(\lceil J/2\rceil\) of the distinct centered quadratic characters. Retain those root coordinates, and combine this automorphism with inversion of \(\zeta_m\). The same commuting-involution descent gives a mirror CM field of degree \([B:\mathbb Q]\varphi(m)/2\) with an everywhere unramified quotient \(C_m^{\lceil J/2\rceil}\) (or a larger rank if more characters are inverted), and the same common splitting condition. This is a simultaneous rank statement, not evidence against an isolated square owner.
+
+
+## 5. A depth-sensitive ray-class conductor at an actual exterior prime
+
+The unramified threshold in §3 does not distinguish an ordinary prime divisor from an exact square divisor. The **ramification conductor** does distinguish them.
+
+Let \(p>n\) be an actual prime dividing \(F^2-1\), \(d=v_p(F^2-1)>0\), and put \(L_p=K_0(\zeta_p)\). The cyclic degree-\(p\) Kummer extension \(L_p(\varepsilon_0^{1/p})/L_p\) has, at every prime over \(p\), the following exact local description:
+\[
+\begin{array}{c|c|c}
+d&\text{ramification break}&\text{conductor exponent}\\ \hline
+1&(p+1)/2&(p+3)/2\\
+2&1&2\\
+\ge3&\text{split}&0 .
+\end{array}
+\]
+Thus exact square owners correspond to a weakly ramified degree-\(p\) extension and conductor exponent two. This is an exact statement about the centered construction, not a bound on the number of such primes.
+
+Here is the direct local proof. At a completion of \(L_p\), the absolute ramification index is \(p-1\). Indeed \(\mathbb Q_p(\zeta_p)\) has that index, and adjoining \(\sqrt{D_0}\) there gives only a trivial or unramified extension: the valuation of \(D_0\) in it is even, so after removing a square uniformizer power this adjoins the square root of a unit at an odd residue prime. Normalize \(v_L\) to be integer-valued. If \(\sigma=\pm1\) is the sign of \(F\bmod p\), set \(u=\varepsilon_0/\sigma\); its \(p\)-th root extension is the same as the original one, since \(p\) is odd. As in §3,
+\[
+                   s=v_L(u-1)=(p-1)d/2.
+\]
+For \(d=1,2\), \(0<s<p\) and \(s\) is coprime to \(p\). With \(\alpha^p=u,\ \delta=\alpha-1\), the Newton polygon of \((1+T)^p-u\) has a single segment from \((0,s)\) to \((p,0)\): all intermediate binomial coefficients have valuation \(p-1\), strictly above the segment. Thus \(v_L(\delta)=s/p\), and the denominator \(p\) forces total ramification of degree \(p\).
+
+Normalize the valuation \(v_E\) in that extension to integers, so \(v_E(\delta)=s\) and a base uniformizer has value \(p\). Choose integers \(1\le a<p\), \(b\in\mathbb Z\) with \(as+bp=1\). Then \(\pi_E=\delta^a\pi_L^b\) is a uniformizer even if \(b<0\). For every nonidentity automorphism \(\tau\) of this cyclic extension, \(\tau(\alpha)=\zeta_p^j\alpha\) for \(j\not\equiv0\bmod p\), and hence
+\[
+ v_E((\tau\delta-\delta)/\delta)=p-s.
+\]
+Because \(p\nmid a\), expansion of \((\tau\delta/\delta)^a\) gives
+\[
+            v_E(\tau\pi_E-\pi_E)=1+p-s .
+\]
+A totally ramified extension is generated integrally by its uniformizer, so this is the ramification function \(i_G(\tau)\). The unique nontrivial lower break, and therefore the upper break as well in degree \(p\), is \(p-s\). The nontrivial character's conductor exponent is \(p-s+1\), proving the table. For \(d\ge3\), \(d/2-1>1/(p-1)\) and the logarithmic root calculation of §3 gives local splitting.
+
+Globally the cyclic extension is unramified away from \(p\) by the unit argument, and splits at every other designated prime over \(F(F^2-1)\). The exact ray modulus above \(p\) is the product of the corresponding prime ideals raised to the listed conductor exponent. It follows that the ray class group of \(L_p\) for that modulus has a quotient \(C_p\) whose character has exactly that conductor.
+
+One may simultaneously retain the near-full unramified factorial exponent \(m_0\) and adjoining prime roots for any finite set of distinct exterior primes: replace \(m_0\) by \(m=m_0\prod p\) and work over \(K_0(\zeta_m)\). The other cyclotomic factors are unramified at each chosen exterior prime, so the local calculation and the precise conductor table are unchanged; roots of orders prime to that prime contribute no local ramification. The resulting global cyclic degree-\(m\) extension yields a ray class quotient of order \(m\) with the exact product modulus. No inequality presently forces an ordinary rather than square-depth owner, or eliminates isolated owners, from these ray class group constraints.
