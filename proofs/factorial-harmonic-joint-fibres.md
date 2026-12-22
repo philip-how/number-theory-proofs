@@ -81,3 +81,51 @@ For the full unshifted product, summing its consecutive root differences gives l
 The first factor contributes \(d^2\log d-\tfrac32 d^2+O(d\log d)\); the second is \(d^2\log d+(2\log2-\tfrac32)d^2+O(d\log d)\), by summation or the integral of \(\log(x+y)\) on \([0,1]^2\). Thus the shifted reduced log discriminant is \((h^2/2)\log h-\tfrac34 h^2+O(h\log h)\), and it is an integer: the displayed lattice product and the discriminant of the monic dyadic shift have no unbounded denominator affecting the asserted logarithmic height. More explicitly the reduced roots are all translates by \(1/4\) of integers, so translating the variable by \(1/4\) makes both reduced polynomials integral without changing their discriminants. The central numerator \( (-1)^d((2d-1)!!)^2-4^d\) has logarithm \(h\log h-h+O(1)\). Consequently stationary square pairs at large \(p\) must have lag at least \((2-o(1))\sqrt{\log p/\log\log p}\) for odd lag, \((2\sqrt2-o(1))\sqrt{\log p/\log\log p}\) for noncentral even lag, and \((2-o(1))\log p/\log\log p\) for central even lag: each relevant nonzero quantity has magnitude at least \(p^2\).
 
 In the short-pair estimate only those primes appearing to at least the second power in the indicated discriminants and central numerators need be charged. Bounding their weighted square part, rather than the total discriminant height, by \(O(H^\beta(\log H)^C)\) for some \(\beta<3\) would enlarge the window in the stationary singleton estimate. The close real comparison with an unshifted, smooth discriminant does not supply that arithmetic bound: the difference still has logarithmic height of order \(h^2\log h\).
+
+
+## A uniform two-label energy bound, without averaging over primes
+
+There is also a finite-field bound for **all** joint collision pairs at a single prime, rather than only a maximum fibre or an average over primes. In fact the targets may vary arbitrarily with the lag.
+
+Let \(p\) be prime and choose \(M\) distinct lags \(h\in[1,p-1]\). For each lag prescribe \(u_h\in\mathbb F_p^\times\), \(v_h\in\mathbb F_p\), and an interval of at most \(L\le p\) integer starts (the intervals need not agree). Count only starts \(0\le x<x+h<p\), and write
+\[
+S_h=\{x:P_h(x)=u_h,\ P_h'(x)/P_h(x)=v_h\},\qquad P_h(T)=\prod_{i=1}^h(T+i).
+\]
+Then, with absolute implied constants,
+\[
+J=\sum_h|S_h|\ll M+(ML)^{3/4}.
+\]
+In particular the total number of equal joint labels \((n!\bmod p,H_n\bmod p)\) among pairs \(0\le n<m<p\) is \(O(p^{3/2})\), and the same bound applies when maximizing the two prescribed differences separately at every lag.
+
+**Proof.** Suppose \(x,x+k\in S_h\) and \(1\le k<p\). The polynomial identity
+\[
+P_h(T+k)P_k(T)=P_h(T)P_k(T+h)
+\]
+and its logarithmic derivative (all evaluated factors are nonzero) imply, setting \(y=x+h\),
+\[
+P_k(y)=P_k(x),\qquad P_k'(y)=P_k'(x),\qquad y\ne x\pmod p.
+\]
+For each fixed \(k\), the total number of possible off-diagonal ordered pairs \((x,y)\) is \(O(k^2)\), including over the algebraic closure. For \(k=1,2\) there are no such pairs. For larger \(k<p\), consider the divided differences
+\[
+D(X,Y)=\frac{P_k(Y)-P_k(X)}{Y-X},\qquad
+E(X,Y)=\frac{P_k'(Y)-P_k'(X)}{Y-X}.
+\]
+They have degrees \(k-1,k-2\). They have no common component: neither has a common diagonal component since \(D(X,X)=P_k'(X)\not\equiv0\); \(D\) is monic in \(Y\), hence has no vertical component. If a common component existed, let \(F\) be its function field over the algebraic closure of \(\mathbb F_p\), with coordinates \(x,y\). The extension \(F/\overline{\mathbb F_p}(x)\) is separable of degree at most \(k-1\): \(P_k(Y)-P_k(x)\) is separable in \(Y\) because a common root with its derivative would be a constant critical point whose value could not equal the transcendental \(P_k(x)\). Differentiating \(P_k(y)=P_k(x)\) using \(d/dx\) now gives \(dy/dx=1\), since \(P_k'(y)=P_k'(x)\ne0\). Thus \(y-x\) is a \(p\)-th power in \(F\) (the kernel of this nonzero derivation is \(F^p\)). At every place, \(x\) and \(y\) have identical pole orders, by the polynomial equality and monicity. Each such order is at most the extension degree, less than \(p\). Consequently \(y-x\) has no poles, since any pole of a \(p\)-th power has order divisible by \(p\). It is therefore a constant \(c\). But \(P_k(x+c)=P_k(x)\) has coefficient difference \(kc\) in degree \(k-1\), forcing \(c=0\), impossible off the diagonal. Bézout now gives at most \((k-1)(k-2)\) off-diagonal pairs.
+
+In each \(S_h\), partition its allowed start interval into bins of at most \(K\) integers, \(1\le K\le L\). There are \(O(L/K)\) bins per lag. The number of unordered pairs of starts in common bins is at least
+\[
+\frac{KJ^2}{4ML}-\frac J2
+\]
+by Cauchy–Schwarz. But pairs of gap \(k\le K\) map injectively to the off-diagonal points \((x,x+h)\) above: the residue representatives determine \(x,h\), and then \(k\) determines the other start. Their total number over gaps through \(K\) is \(O(K^3)\), even with arbitrary target pairs and intervals for different lags. Combining and solving the quadratic gives
+\[
+J\ll ML/K+\sqrt{ML}\,K.
+\]
+For \(M\le L^3\), choose \(K\asymp(ML)^{1/4}\); otherwise \(K=L\) gives \(J=O(M)\). This proves the claim.
+
+For a genuine reflected application, write \(f(n)=n!\pmod{p^2}\), \(W_p=((p-1)!+1)/p\bmod p\). Wilson's identity gives
+\[
+ f(n)f(p-1-n)\equiv(-1)^{n+1}(1+p(H_n-W_p))\pmod{p^2}.
+\]
+Thus if two rows have the same pair \((f(n),f(p-1-n))\), they have equal parity and equal ordinary factorial and harmonic labels modulo \(p\). Their total unordered collision count is also \(O(p^{3/2})\). This is a bound for simultaneous reflection, not for the first factorial coordinate alone.
+
+The result is an energy estimate for ordinary two-label data; it does not prove that the square-depth factorial image series diverges, nor exclude singleton square owners for a fixed shift. It is separate from the prime-averaged lag-discriminant estimate above.
