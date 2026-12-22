@@ -4,7 +4,7 @@ This proves
 \[
  \lim_{X\to\infty}\frac{D_4(X)}X=1-\frac6{\pi^2},
 \]
-where \(D_4\) is the four-factorial class in Fedir Yudin, [*Square products of factorials and a conjecture of Erdős and Graham*](https://arxiv.org/abs/2610.01899), arXiv:2610.01899v1, 1 October 2026. This answers the \(k=4\) part of Question 8.1 in that paper (and the squarefree \(F(n)=4\) density question discussed immediately before it). The limits for \(k=5,6\) are not settled here.
+where \(D_4\) is the four-factorial class in Fedir Yudin, [*Square products of factorials and a conjecture of Erdős and Graham*](https://arxiv.org/abs/2610.01899), arXiv:2610.01899v1, 1 October 2026. This answers the \(k=4\) part of Question 8.1 in that paper (and the squarefree \(F(n)=4\) density question discussed immediately before it). The limits for \(k=5,6\) are not settled here. The stronger representation statement below, that all but a zero-density set of squarefree integers admit no four-factorial representation, also addresses the expectation expressed by Erdős and Graham in their original paper, [*On products of factorials*, p. 346 (1976)](https://www.renyi.hu/~p_erdos/1976-25.pdf#page=10), that almost every squarefree integer lies outside \(F_4\).
 
 The proof is unconditional, using the [pointwise short-block theorem answering Yudin Question 8.2](factorial-short-blocks-yudin-question-8-2.md) and the Matomäki–Radziwiłł theorem on short averages of multiplicative functions. The proof was separately checked in AI mathematical reasoning passes; it has not been human peer reviewed or Lean-formalized. This is an adjacent factorial result, not a solution of the fixed-shift Erdős #1102 cases.
 
