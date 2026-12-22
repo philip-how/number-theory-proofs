@@ -151,3 +151,71 @@ For the joint products above, use \(M=M_X\) and replace the last logarithm by \(
 ### Scope
 
 If a hypothetical fixed-shift square cover of a positive proportion of rows uses only polynomial-height primes, the per-prime contact bound forces \(\gg X^{1/3}\) distinct owner primes. All but a bounded number of prime coordinates can be retained in the joint statement in Section 4. This imposes genuinely large multiplicative orders on their actual normalized cofactors and rules out small-order multiplicative relations with the factorial; it is not a contradiction to the existence of such owners. The proof does not establish a cover or its negation, nor does it exclude an isolated repeated prime of intermediate or larger height. No use of abc, GRH or probabilistic assumptions is made.
+
+
+## 5. Quantitative optimal order-loss scale for polynomial heights
+
+The bounded exceptional-coordinate theorem allows a fixed small loss in the coefficient of \(\log M_n\). A larger, still negligible exceptional row set permits a much sharper loss. This section replaces the fixed-height exponent condition by \(\log H(U)\le H_X\), where
+\[
+ 1\le H_X\le K X^\beta\log X,\qquad 0\le\beta<1.
+\]
+Fix an integer \(r>3\), and set
+\[
+ Y=\min(X,X\log X/H_X),\qquad L_H=\max(0,\log(H_X/\log X)).
+\]
+For some constant \(C=C_{c,K,\beta,r}\), there is a set of at most \(O_r(Y^{1/r}\log X)\) prime coordinates such that every nontrivial positive rational of the specified height missing those coordinates, unit modulo \(M_n\), satisfies simultaneously for \(X\le n\le 2X\)
+\[
+ \boxed{\log\operatorname{ord}_{M_n}(U)
+ \ge \log M_n-nL_H-CX.} \tag{10}
+\]
+In particular the sharper defect is of order \(X\), not \(X\log X\), for polynomial height.
+
+To prove this, replace the common depth threshold in Section 1 by
+\[
+ k_q=\left\lceil\frac{4rH_X}{\log q}\right\rceil+1
+ \quad (3\le q\le Y).
+\]
+The mass omitted by restricting (4) to \(q\le Y\) is \(n\log(n/Y)+O_c(n)=nL_H+O_c(X)\). This time the floor errors in the factorial mass estimate are \(O(\pi(Y)\log n)=O_{K,\beta}(X)\), since \(Y\ge K^{-1}X^{1-\beta}\) for large \(X\) (or \(Y=X\)) and \(\log Y\asymp_{\beta}\log X\). For the low valuations \(e_q(U)<k_q\), the total deficit is likewise
+\[
+ \sum_{q\le Y}k_q\log q
+ \le 4rH_X\pi(Y)+2\vartheta(Y)=O_{K,\beta,r}(X).
+\]
+Indeed if \(H_X\le\log X\) this follows with \(Y=X\); otherwise \(H_XY=X\log X\). Thus an exceptional rational violating (10) with \(C\) sufficiently large must have
+\[
+ \sum_{\substack{3\le q\le Y\\ e_q(U)\ge k_q}}
+ a_q(2X)\log q\ge X.
+ \tag{11}
+\]
+
+At a fixed such \(q\), suppose \(s\) members of an independent list of exceptional rationals satisfy the high-depth condition. Take all monomials of **exactly** total degree \(r\) in these \(s\) bases, allowing repeated factors. There are \(\binom{s+r-1}{r}\) distinct rationals by independence. Their numerators and denominators are bounded by \(\exp(rH_X)\), so a cross-difference is less than \(q^{k_q}\). Their residues are distinct and are \((q-1)\)-st roots of unity modulo \(q^{k_q}\). Therefore
+\[
+ \binom{s+r-1}{r}\le q-1,\qquad
+ s\le(r!q)^{1/r}.
+\]
+Sum (11) over an independent list as before. The local multiplicative rank bound is now \(O_r(Y^{1/r})\), so the full rank of all low-order rational exceptions is \(O_r(Y^{1/r}\log X)\). Project onto that many prime coordinates as in Section 2. This proves (10), without asserting that the full union of the exceptional supports is small.
+
+Delete the actual factorial rows with an exterior prime divisor in this coordinate set. By the fixed-prime contact argument the total deletion is
+\[
+ O_{c,K,\beta,r}(X^{2/3}Y^{1/r}\log X)
+ \ \le O_{c,K,\beta,r}(X^{2/3+1/r}\log X)=o(X).
+\]
+On every retained row, for **every** actual exterior divisor \(u>1\) with \(u^e\mid n!+c\) and \(\log u\le H_X\), composite as well as prime, (10) applies. The sign and powering loss for its normalized cofactor is at most \(\log(2e)=O_c(\log X)\), absorbed in \(O(X)\), so
+\[
+ \log\operatorname{ord}_{M_n}(Q)\ge
+ \log M_n-nL_H-O_{c,K,\beta,r}(X).
+ \tag{12}
+\]
+The identical projection on the common \(M_X\) applies to every nontrivial resultant owner direction of joint actual cofactor monomials in Section 4 of logarithmic owner height at most \(H_X\). The corresponding gcd bound (9) becomes \(\log D\le nL_H+O(X)+\log(2j)\); on the common modulus replace \(n\) by \(X\). The same coefficient control remains essential.
+
+For \(H_X=K X^\beta\log X\), this yields \(\log\operatorname{ord}(Q)\ge(1-\beta)\log M_n-O(X)\); when \(H_X=X^\beta\) with fixed \(\beta>0\), the saving is sharper by \(n\log\log X\). In particular for \(H_X=K\log X\), we obtain
+\[
+ \boxed{\log\operatorname{ord}_{M_n}(Q)\ge \log M_n-O_{c,K,r}(n)}
+\]
+simultaneously for every actual exterior power divisor of polynomial height on density-one rows. No restriction to a single prime or to bounded exponent is needed.
+
+**Optimal order of magnitude of the defect for polynomial heights.** For large \(n\), the Carmichael exponent \(\lambda(M_n)\) divides \(M_n\): each prime-power unit exponent divides \(q^{a_q(n)-1}(q-1)\), which divides \(M_n\) because \(q-1\mid M_n\) for all primes \(q\le n\) once the fixed divisor \(c\) is accounted for. For odd primes \(q\in(n/2,n]\) we have \(a_q(n)=1\) and \(q\) does not divide \(s-1\) for any prime \(s\le n\), since that would require \(s=q+1>2\) even. Therefore no such \(q\) divides \(\lambda(M_n)\), and every unit \(V\) modulo \(M_n\) satisfies
+\[
+ \log M_n-\log\operatorname{ord}_{M_n}(V)
+ \ge \sum_{n/2<q\le n}\log q=(1/2+o(1))n.
+\]
+Thus the \(O(n)\) scale in (12) for polynomial-height owners is best possible in its order of magnitude; no optimal leading constant is claimed. The additional quantitative theorem still does not force wholly squarefree actual factorial rows.
