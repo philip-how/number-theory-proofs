@@ -68,3 +68,25 @@ For `q=2`, use the infinite Wilson family `t^(4s)+t^s+1`, `s=5^j`, from Thakur, 
 [Thakur, *Differential characterization of Wilson primes for F_q[t]*, Algebra & Number Theory 7 (2013), §§2.9–2.12](https://doi.org/10.2140/ant.2013.7.1841) gives the Wilson-prime differential criterion, the characteristic-two lower bound of three, the infinite `F_2` family above, and exact multiplicity three for the initial quartic. [Giraudin, *The exact multiplicity of the Wilson supercongruence in F_q[T]* (2026 preprint)](https://hexagonmath.org/2611.00076v1) gives the analogous formula for odd characteristic; the proof here treats characteristic two, including the exceptional same-order correction over `F_2`.
 
 An independent direct modular calculation of the Carlitz recurrence checked all 224 monic irreducibles over `F_2` of degrees 2–10 and all 290 over `F_4` of degrees 2–5. It also checks `t^9+a` over `F_4` for a generator a, with exact valuation five. These checks are supplementary; the proof is not a finite test.
+
+## A degree obstruction for characteristic-two Wilson primes
+
+More generally, if a monic squarefree polynomial `P=A^4+tB^4` over `F_(2^f)` has degree d and z irreducible factors, then
+```
+z ≡ d + f floor(d/4) mod 2.
+```
+Every Wilson prime in characteristic two is of this form by its exponent support and perfection of the field. Consequently, **when f is odd a Wilson prime has degree 1 or 4 modulo 8; when f is even its degree is 1 modulo 4**. In particular there are no even-degree Wilson primes over a proper square field of characteristic two, although the odd-degree maximizers above still exist. This is a factor-parity obstruction, not a sufficiency assertion for the allowed degrees.
+
+**Proof.** Use the unramified extension K of the 2-adics with residue field `F_(2^f)`. Choose lifts of A and B to its ring of integers so that the dominant one is monic, and let `P̃=Ã^4+tB̃^4` be the resulting monic lift. Write
+```
+P̃' = B̃^4 + 4 Ñ,     Ñ=Ã³ Ã' + t B̃³ B̃'.
+```
+The sign in the discriminant is +1 since `d≡0,1 mod4`. Since the reduction is squarefree, B̃ is a unit in the finite algebra defined by P̃. After dividing the discriminant by the square unit `Res(P̃,B̃)^4`, the remaining norm is `Norm(1+4Ñ/B̃^4)`, which is
+```
+1 + 4 Tr(Ñ/B̃^4) mod 8.
+```
+Here norm and trace are of multiplication in the finite algebra, so this congruence follows by expanding the determinant of I plus 4 times that multiplication operator.
+
+The reduced trace equals `sum_(P(α)=0) N(α)/P'(α)`, since `P'=B^4` over the residue field. By partial fractions this is the coefficient of `t^(-1)` at infinity in `N/P`, or the coefficient of `t^(d-1)` in N. If `d=4a`, this coefficient comes only from `A³A'` and equals a modulo two. If `d=4b+1`, it comes only from `t B³ B'` and equals b modulo two.
+
+For an integral a in K, `1+4a` is a square iff the residue of a has zero absolute trace to `F_2`: a square root must be `1+2b`, which requires `b²+b=a`, and a residue solution lifts by Hensel's lemma. The absolute trace of the displayed reduced algebra trace is therefore `f floor(d/4)` modulo two. On the other hand, the squarefree reduction ensures the splitting field of the lift is unramified. A square root of the discriminant is the Vandermonde product of the lifted roots, on which Frobenius acts by the sign of its z-cycle permutation, i.e. `(-1)^(d-z)`. Thus the discriminant is a square exactly when `d-z` is even. Combining the two criteria gives the parity formula. This last sign method is the classical [Stickelberger–Swan argument](https://doi.org/10.2140/pjm.1962.12.1099).
