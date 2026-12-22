@@ -58,3 +58,20 @@ The irreducibility of \(\alpha\) in this order implies that no nonempty proper s
 Furthermore all the simple-root weighted relation bounds of the preceding [order theorem](factorial-monogenic-order-fundamental-units.md#8-a-signed-class-relation-bound-at-full-factorial-scale) now hold simultaneously for every exterior prime factor of \(S\). In particular a nonzero integral relation among the classes \([\mathfrak p_p]\) costs at least \((1/2-o(1))\log(n!)\) one-sided, or \((1-o(1))\log(n!)\) with mixed signs. For a polynomial-height prime, its class order is \(\gg n\); for an actual square owner, the complementary ideal is nonprincipal whenever proper, without a height restriction. These statements concern the Picard group of the constructed monogenic order, not the maximal-order class group.
 
 This construction avoids treating the unnormalized element with norm \(n!+c\) as irreducible for \(|c|>1\), which would be false in the original consecutive-label order (internal factors are already present). The exact normalized value is instead realized in an alternate order with unit constant in the split-product polynomial. An isolated actual \(p^2\) can still have a nonprincipal ideal factor and a compensating complementary class. None of the above establishes fixed-shift squarefree infinitude or rules out eventual square coverage.
+
+
+## 4. Almost-injective class map of the actual divisor lattice
+
+A consequence of the signed relation bound and element irreducibility is a universal two-to-one bound. For every ordinary positive divisor \(u\mid |S|\), associate the ideal
+\(\mathfrak a_u=\prod_{p\mid S}\mathfrak p_p^{v_p(u)}\) and its class in \(\operatorname{Pic}(A)\). For all sufficiently large \(n\), every class has **at most two** preimages in this actual divisor lattice.
+
+Indeed, if two distinct divisor exponent vectors \(x,y\) give the same class, then the signed vector \(x-y\) is a principal relation. A one-sided difference is a nonempty positive subproduct of \((\alpha)\); irreducibility forces it to be the entire factorization, so the two divisors are \(1,|S|\). Otherwise the relation is mixed and has weighted distance
+\[
+                 \sum_{p\mid S}|x_p-y_p|\log p
+                     \ge (1-o(1))\log|S|.
+\]
+The same distance equals \(\log|S|\) for the trivial pair \(1,|S|\). The error in the mixed bound is uniform, as in the original signed-class theorem. Three different vectors in a single fiber would give three pairwise distances of sum \((3-o(1))\log|S|\). But for three numbers in \([0,e_p]\), their three pairwise absolute differences have sum at most \(2e_p\). Summing coordinatewise gives a maximum of \(2\log|S|\), a contradiction. Accordingly
+\[
+                              |\operatorname{Pic}(A)|\ge\tau(|S|)/2 .
+\]
+This is an unconditional actual divisor-class separation theorem in the chosen monogenic order. It does not say two-way collisions other than \(1,|S|\) are absent, or that the exponents \(v_p(S)\) are all one. In any mixed collision, nearly all log weight must be on coordinates attaining opposite endpoints.
