@@ -88,3 +88,23 @@ For example, with maximal odd exponent 3 and no fourth-power split the coefficie
 If one further assumes `L_+=limsup W_2(X)/log_2 X<∞`, the cutoff can instead be made relative to each prime: for any fixed A>K_c, subtract primes at most `X^(K_c/A)`. This costs at most `(K_c L_+/A+o(1))log_2 X`. All other matched primes have `r≤A log_2 p`. Thus the restricted count at this genuinely logarithmic first-contact scale has lower coefficient at least `λ(c)−K_c L_+/A`.
 
 No result here forces an unconditional upper bound on `E_(c,ε)` or `W_2`. These deductions are independent of the separate [Dedekind ERH route](dyadic-eventual-squarefreeness-grh.md). No formalization is claimed for the deduction from the checked abc statement.
+
+## 5. Recurring ordinary squares inside a specified exponent progression
+
+Fix a progression `n≡b mod h`. For each g|m let `δ_g` be the natural density among all positive n of this congruence together with `gcd(n,m)=g`; let `δ_g^(2)` be the density after also imposing `n≡2 mod4`. They are explicit finite periodic densities. For example,
+```
+δ_g = sum_(j|m/g) μ(j) 1_{gcd(gj,h)|b}/lcm(gj,h).
+```
+For the second density first combine `b mod h` with `2 mod4` by CRT; it is zero if they are incompatible. Put
+```
+λ_(c;b,h) = sum_(g|m) [g · sum_(e|g) 1/φ(e)] (δ_g+3·1_{fourth}δ_g^(2)).
+```
+If only finitely many ordinary primes divide terms **in that progression**, exactly the same proof on just these rows gives
+```
+liminf_(X→∞) E_(c,ε)(X;b,h)/log_2 X ≥ λ_(c;b,h),
+```
+where the restricted count imposes `r≡b mod h` on the least positive tame contact r. Indeed the discarded-mass bounds hold on any subset; choosing primes of order larger than N again makes the selected exponent the *global* first tame contact, irrespective of the progression. The factor-height cutoff averages now use `δ_g` and `δ_g^(2)`.
+
+Thus if `liminf W_2(X)/log_2 X<λ_(c;b,h)`, infinitely many different ordinary primes each supply infinitely many exact depth-e hits **in this specific progression**, for every fixed positive e. Excluding the finitely many primes dividing h, pass to exponent parameter `n=b+hk`; the ordinary order lift for base `2^h` still grows by p at every step, so the lifts stay in the given progression.
+
+For example, if `gcd(h,4m)=1` the coefficient is `λ(c)/h` in every class. For an odd fourth-power c with m=1, taking `n≡2 mod4` still gives coefficient 1, because the two half-size factors supply four times the unweighted height capacity on a quarter of the rows. If instead m is an odd prime and c is not a fourth power, taking either parity gives `(2+1/(m(m−1)))/2>1`.
