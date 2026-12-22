@@ -8,7 +8,7 @@ The type \(F_3\) question is stated in Terence Tao, [*Products of consecutive in
  \tag{1}
 \]
 
-**Theorem 1 (finite factorial-index ranges, unbounded start).** There is no such interval for \(H=4\) and \(1\le a\le 11000\), or for \(5\le H\le8\) and \(1\le a\le1000\), regardless of how large \(N\) is. This removes the upper bound on \(N\) for every factorial index required by the earlier [certified length-four exclusion for all \(a<N\) and \(N\le10^{500}\)](factorial-f3-length4-pell.md). The unrestricted factorial-index question remains open.
+**Theorem 1 (finite factorial-index ranges, unbounded start).** There is no such interval for \(H=4\) and \(1\le a\le 11000\), or for \(5\le H\le10\) and \(1\le a\le1000\), regardless of how large \(N\) is. This removes the upper bound on \(N\) for every factorial index required by the earlier [certified length-four exclusion for all \(a<N\) and \(N\le10^{500}\)](factorial-f3-length4-pell.md). The unrestricted factorial-index question remains open.
 
 **Theorem 2 (uniform growing lengths).** There are absolute constants \(\eta,\delta>0\) such that, for all sufficiently large \(a\), uniformly over \(4\le H\le\eta\log a\), any solution of (1) has at least \(H-2\) positions whose squarefree kernels contain a product of primes at least \(H\) exceeding \(a^\delta\), including the first position. At every position that product is either \(1\) or exceeds \(a^\delta\). Any subproduct of terms containing one of those \(H-2\) positions has squarefree kernel exceeding \(a^\delta\). In particular the result holds eventually for each fixed \(H\).
 
@@ -73,9 +73,9 @@ For \(H=5\), through \(a=1000\) the list is
 \[
  7,8,9,11,12,14,18,20,21,28,60,62,87,102.
 \]
-For \(H=6,7,8\), also through \(a=1000\), the corresponding lists are respectively
+For \(H=6,7,8,9,10\), also through \(a=1000\), the corresponding lists are respectively
 \[
- 11,12,14,15,16,17,18,28;\quad 11,12,15,16,18,28;\quad 13,14,15,16,18,26,28.
+ 11,12,14,15,16,17,18,28;\quad 11,12,15,16,18,28;\quad 13,14,15,16,18,26,28;\quad 14,15,16;\quad 14.
 \]
 No capped system was skipped. For both lengths, all indices \(a\ge85\) in the relevant ranges had at least one prime \(p\in P\) in every one of the eight reduced residue classes modulo \(24\).
 
@@ -85,7 +85,7 @@ For a constant owner \(i\), all \(d_j=k_j\) for \(j\ne i\), so (3) reduces to \(
 \]
 By Michael A. Bennett's [*On consecutive integers of the form \(ax^2,by^2,cz^2\)*, Theorem 1.2](https://www.math.ubc.ca/~bennett/paper14.pdf), any fixed positive coefficients admit at most one positive integral triple realizing consecutive integers in those squareclasses. The triple \(1,2,3\) realizes these coefficients, forcing \(N=-1\), impossible. This disposes of every large-index constant-owner case, independently of \(N\).
 
-For the remaining small indices at lengths four and five, and for every index at lengths six, seven and eight, we enumerate **all** one-hot tuples, including the constant cases, and screen by each of
+For the remaining small indices at lengths four and five, for every index at lengths six, seven and eight, and for indices at most 100 at lengths nine and ten, we enumerate **all** one-hot tuples, including the constant cases, and screen by each of
 \[
  1024,729,625,343,121,169,289,361,\quad
  \text{all primes }5\le q\le257.
@@ -98,6 +98,10 @@ For a modulus \(m\), we keep the tuple only if some \(N\bmod m\) has \(N+j\bmod 
 * Length six, all \(a\le1000\): 1393 distinct tuples before the modular screens, 973 after them, consisting of 970 of the form \((d,1,2,3,1,5)\) and three exceptional tuples.
 * Length seven, all \(a\le1000\): 1681 distinct tuples before the modular screens, 973 after them, consisting of 970 of the form \((d,1,2,3,1,5,6)\) and three exceptions.
 * Length eight, all \(a\le1000\): 9254 distinct tuples before the modular screens, 972 after them, consisting of 970 of the form \((d,1,2,3,1,5,6,7)\) and two exceptions.
+* Length nine, all \(a\le1000\): 18036 distinct tuples before modular screens, 972 after them, consisting of 970 of the form \((d,1,2,3,1,5,6,7,2)\) and two exceptions.
+* Length ten, all \(a\le1000\): 25123 distinct tuples before modular screens, 972 after them, consisting of 970 of the form \((d,1,2,3,1,5,6,7,2,1)\) and two exceptions.
+
+For lengths nine and ten, every index above 100 admits only constant-owner assignments, and an independent enumeration of those tuples gave 879 distinct tuples for each length, all canonical. Thus screening all tuples through index 100 and accounting for these higher-index constant tuples gives the stated full counts. 
 
 Every tuple of the canonical forms is prohibited by the same Bennett triple \((1,2,3)\). This leaves:
 
@@ -113,6 +117,8 @@ Every tuple of the canonical forms is prohibited by the same Bennett triple \((1
 | 6 | \((1,2,3,1,5,6)\), \((2,3,1,5,6,7)\), \((3,1,5,6,7,2)\) | Same prefix arguments as above force \(N=0,1,2\), respectively; the last tuple requires \(a\ge7\). |
 | 7 | \((1,2,3,1,5,6,7)\), \((2,3,1,5,6,7,2)\), \((3,1,5,6,7,2,1)\) | Likewise \(N=0,1,2\), respectively; the last tuple requires \(a\ge7\). |
 | 8 | \((1,2,3,1,5,6,7,2)\), \((2,3,1,5,6,7,2,1)\) | First-four or first-three prefix arguments give \(N=0,1\), respectively. |
+| 9 | \((1,2,3,1,5,6,7,2,1)\), \((2,3,1,5,6,7,2,1,10)\) | Same prefix arguments give \(N=0,1\). |
+| 10 | \((1,2,3,1,5,6,7,2,1,10)\), \((2,3,1,5,6,7,2,1,10,11)\) | Same prefix arguments give \(N=0,1\). |
 
 For the remaining length-four case, write \(N+1=182w^2\), \(N+2=x^2\), \(N+3=2y^2\). The point
 \[
@@ -145,6 +151,8 @@ For the owner's own pair the necessary orientation row is
 Indeed when \(x_p=0\) the first term is the nonowner, and when \(x_p=1\) the reflected position is the nonowner; the latter equation follows by replacing its character sum with \(M_{p,i}+L_{p,i}\). This gives a second linear system of only \(|P|\) variables. It shares a matrix between all individual small-coefficient patterns with the same pair-product squareclasses. The implementation checks all the original individual-symbol conditions on each resulting one-hot tuple.
 
 The [length-eight pair certificate](../checks/factorial-f3-length8-pairs.cjs) enumerated the 9254 tuples stated above with 3017 linear systems, 76408 pair-vector states and 13149 orientation-vector states; its maximum free dimension was 4, with no capped skips. The independent full-color system (5), applied directly rather than in pairs, found the identical 9254 distinct tuples through index 1000. An additional optimized direct scan found the same nonconstant index list through 1000 and exactly 8375 tuples through index 100, of which 93 passed local screens. This agreed with a separate full-color computation through index 100. For indices 101–1000 the independent constant-only check gave 879 tuples, all canonical. These counts sum to the complete pair-solver counts.
+
+The same reflection-pair method applies at length ten. The [length-nine and length-ten certificate](../checks/factorial-f3-length9-10.cjs), using direct packed back-substitution for all right-hand sides, reproduces the three and one nonconstant indices respectively, with no capped skips through index 1000. It enumerates 17157 and 24244 distinct tuples through index 100; each list has 93 local survivors, all independently reproduced by another full-color implementation. The 879 additional constant tuples for larger indices are independently tested directly. The reflection-pair method for length ten recovers all 25123 tuples through index 1000 (4311 systems, 193332 pair-vector states, 32518 orientation-vector states, maximum free dimension 3, no skips), corroborating the modular-screen counts.
 
 ### Block acceleration for the length-four certificate
 
