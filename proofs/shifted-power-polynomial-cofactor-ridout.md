@@ -216,3 +216,52 @@ Only \(x=\alpha\) survives, giving the second identity in (10). Subtracting from
 For an explicit slowly growing full-height degree range, the [checked effective abc owner bound used here](plus-three-dyadic-early-hit-mass.md) gives \(\log B\ll_{A,c,e} n/\log_3 n\) for genuine owners (since \(B^e/\operatorname{rad}(B)\ge B^{e-1}\)); all iterated logs are truncated below by one. If \(H\) is polynomially bounded in \(n\), the proof above works uniformly for \(2\le d\le\exp(\gamma(\log_4 n)^{1/3})\), with sufficiently small fixed \(\gamma>0\). Indeed \(d=(\log_3 n)^{o(1)}\), the error margins hold as \(d\log B=o(n)\), and the effective Ridout constant is at most \((\log_3 n)^{1/2}\). The polynomial height term in its threshold is \(O(n/\log_3 n)\); the product is \(O(n/\sqrt{\log_3 n})=o(n/d^2)\) as required. This last variant uses the effective abc bound rather than merely classical abc.
 
 All these results concern specified low-height polynomial cofactor representations. In particular the broader degree range does not establish that arbitrary integer cofactors have such a representation, and the existence of unrestricted isolated prime-square divisors is not excluded.
+
+## 6. Elementary square-class-aligned degree growth
+
+There is a substantially wider growing-degree range in the rational-target branch, with **no Ridout, abc, or other Diophantine theorem required**.
+
+Fix \(A>1,c\ne0,r\ge2,e\ge r\), with \(r\mid e\), as integers. There exists a constant \(\gamma>0\) depending only on this fixed data, such that the exact classification (2)–(3) holds for all sufficiently late actual solutions \(B^e f(Y)=A^n+c\) with
+\[
+ r\mid d,\quad d\ge r,\quad H=2+\|f\|_\infty,\qquad
+ B\le A^{n/(8ed)},\qquad d^2\log H\le \gamma n\log A,
+ \tag{13}
+\]
+provided the normalized positive leading coefficient \(a\) lies in the rational \(r\)-power class of \(A^n\). Here \(d\) may grow, and the height condition includes fixed-height polynomials of degrees up to a sufficiently small constant times \(\sqrt n\). For height bounded by a fixed power of \(n\) it includes degrees up to a sufficiently small constant times \(\sqrt{n/\log n}\).
+
+**Uniform asymptotics and denominators.** Write \(d=rk,\ n=rm+u,\ 0\le u<r\). The normalization and lower bound for \(Y\) as in Section 1 still hold uniformly: (13) implies \(d=O(\sqrt n)\), and
+\[
+ \log |Y|\ge \frac{3n\log A}{4d}
+\]
+for all large \(n\) after choosing \(\gamma\) small. Indeed bound \(|f(Y)|\le(d+1)H(1+|Y|)^d\) below by \((A^n+c)/B^e\), use \(e\log B\le n\log A/(8d)\) and \(\log H\le\gamma n\log A/d^2\), and absorb the negligible \(\log(d+1)\) and the conversion from \(1+|Y|\) to \(|Y|\). In particular \(\log Y\) can be made a sufficiently large constant multiple of \(d\log H\), and the leading term dominates after sign normalization.
+
+Define \(G\) as in (4) but allow \(k\) to vary. The branch of \(F(z)^{1/r}\) on \(|z|\le1/(4H)\) is uniformly bounded in \(d\), since \(|F(z)-1|\le H|z|/(1-|z|)<1/2\). Cauchy's estimate gives coefficients \(\ll_r(4H)^j\) and
+\[
+ (f(Y)/a)^{1/r}=G(Y)+O_r((4H)^{k+1}/Y)
+ \tag{14}
+\]
+uniformly after \(Y\gg H\).
+
+A sharper common-denominator bound than the factorial bound in Section 1 is helpful. For primes \(q\nmid r\), every \(\binom{1/r}{j}\) is \(q\)-adically integral: approximate \(1/r\in\mathbb Z_q\) by nonnegative integers tending to it \(q\)-adically and use continuity of the fixed binomial polynomial. For \(q\mid r\), the formula with numerator \(\prod_{i=0}^{j-1}(1-ir)\) gives negative valuation at most \(jv_q(r)+v_q(j!)\). Thus a common denominator for all the coefficients of \(G\) divides
+\[
+ D_0=a^k r^k\prod_{q\mid r}q^{v_q(k!)}
+     \le (C_r a)^k,
+\]
+using \(v_q(k!)\le k/(q-1)\). The rational root expansion therefore has coefficient and denominator logarithmic heights \(O_r(d\log H)\), with no extra factor \(\log d\).
+
+**Rational spacing.** The alignment assumption allows \(a=a_0b^r\), \(b\in\mathbb Z_{>0}\), where \(a_0\) is the canonical \(r\)-free kernel of \(A^u\). Consequently \(\alpha=(A^u/a_0)^{1/r}\) is a positive integer. Put \(x=B^{e/r}bG(Y)/A^m\), with reduced denominator \(Q\le D_0 A^m\). By (14) and the original equation,
+\[
+ Q|x-\alpha|
+ \ll D_0\left(B^{e/r}b(4H)^{k+1}/Y+A^{-(r-1)n/r}\right).
+\]
+The logarithm of the first summand on the right is at most
+\[
+ O_r(d\log H)+\frac e r\log B-\log Y
+ \le O_r(\gamma n\log A/d)+\frac{n\log A}{8rd}
+                 -\frac{3n\log A}{4d},
+\]
+which tends to minus infinity for sufficiently small fixed \(\gamma\). The second summand similarly tends to zero because \(\log D_0=O_r(\gamma n\log A/d)\). Thus \(Q|x-\alpha|<1\) eventually, so \(x=\alpha\) exactly by integer-versus-rational spacing.
+
+This gives \(A^n=B^e aG(Y)^r\) and evaluates the residual \(f(T)-aG(T)^r\) at \(Y\) to \(c/B^e\). Its coefficient and common-denominator logarithmic heights are \(O_r(d\log H+\log d)=O_r(d\log H)\) by the preceding bounds on \(G\); the extra logarithm from summing coefficients of a fixed \(r\)-fold product is harmless. For sufficiently small \(\gamma\), the lower bound on \(\log Y\) exceeds the logarithm of the product of the degree, coefficient bound and denominator by a quantity tending to infinity. Thus any nonconstant residual is dominated by its leading coefficient at \(Y\), and its magnitude would tend to infinity. The residual must be constant, giving (2). The local valuation argument in Section 3 is unchanged, proving (3).
+
+For example for fixed \(A=2,c=3\), choose \(r=e=2\). At even exponents \(n\), the alignment simply requires a square leading coefficient (at odd exponents it requires twice a square). Fix any \(M>1\), \(0<\zeta<2\). At all sufficiently large \(n\), every actual prime-square owner \(n<p\le n^M\) is excluded from all such aligned even-degree polynomial cofactor menus of coefficient height \(H\le n^{2-\zeta}\) and degree at most \(\gamma'\sqrt{n/\log n}\), for sufficiently small fixed \(\gamma'>0\). Indeed (13) holds and the leading coefficient must be divisible by \(p^2\), which the height forbids. This conclusion is elementary but requires the stated leading-class, degree and height restrictions on the actual cofactor. It neither covers arbitrary leading coefficients nor excludes an unrestricted square divisor.
