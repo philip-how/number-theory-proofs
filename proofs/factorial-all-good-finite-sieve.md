@@ -206,3 +206,18 @@ Additionally,
 Thus the first 200,000 factorial residues are pairwise distinct modulo **each prime factor** of \(R\), independently of its unknown factorization. This is a certificate for 19,999,900,000 collision exclusions. Let \(G(X)=\prod_{m=1}^{200000}(X-a_m)\) over \(\mathbb Z/R\mathbb Z\). The [checked Bézout computation](../checks/factorial-c209-row76-residue-distinction.gp) explicitly verifies \(UG+VG'=d_0\) with constant \(d_0\) coprime to \(R\). A repeated residue modulo any prime \(p\mid R\) would give a repeated root of the reduction of \(G\), at which both \(G,G'\) vanish, contradicting the unit identity. The 50,000-residue version was also independently verified by a native resultant, and the 2,000-residue subgrid by direct exact Python products.
 
 These certificates exclude shared contacts and collisions over large finite domains. They do not show that \(R\) itself is squarefree, identify an unknown prime, or extend the consecutive squarefree prefix beyond row 75.
+
+
+### Further static certificates (22 December, 12:00 UTC pass)
+
+The [new static ECPP checker](../checks/factorial-c209-extra-static-ecpp.gp) records complete distinct-prime factorizations for rows
+\[
+             77,80,85,93,94,98,102,103,109.
+\]
+Six of these are new exact squarefree values; the first three restore standalone certificates for earlier isolated checks. The checker verifies each certificate identifies the listed prime, the factors are distinct, and their exact product equals \(n!+209\). Each factor product and certificate-to-prime correspondence was also independently checked with exact integer arithmetic. The certified consecutive prefix is still 1–75.
+
+The singleton-contact computation above also extends to 22 residuals at
+\[
+91,92,95,97,99,100,101,104,105,106,107,108,110,111,112,113,114,115,117,118,119,120.
+\]
+For each residual defined by the supplied exact factor list, no prime factor divides any other \(m!+209\) with \(1\le m\le n+5{,}000{,}000\). Both the [GP checker](../checks/factorial-c209-rows91-120-private-contacts.gp) (4,096-row batches) and the [independent Python checker](../checks/factorial-c209-rows91-120-private-contacts.py) (8,192-row batches) completed successfully. This makes 30 unresolved residuals with the same five-million-row private-contact constraint. The claim is about ordinary contacts in the specified finite window, not squarefreeness of those residuals. Row 76 remains unresolved.
