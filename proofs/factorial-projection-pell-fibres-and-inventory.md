@@ -153,3 +153,81 @@ For \(d>Z^\nu\) use the Rankin bound
 The logarithm of the last product is \(O(l)\): split the primes at \(l^4\), using \(\sum_{q\le l^4} q^{-3/4}=O(l)\) even without prime counting, and \(\omega(g)=O(l^2)\) above that cutoff. The resulting tail also costs \(o(V/Z)\). Hence (5) with the weaker but adequate \(o(V)\) error holds. The same Gram argument gives \(J=o(X)\); the actual Pell fibre bound finishes (6).
 
 As one example, if the smaller factor \(x\) is at most \(\exp(\kappa'(\log n)^2)\) for sufficiently small absolute \(\kappa'>0\), then on these density-one rows its projection parameter \(D\) has a prime factor exceeding \(n\). Otherwise \(D\) would divide \(\operatorname{rad}|x^2-s|\): every prime \(q\le n\) dividing \(D\) divides \(x^2-s\) by the same exact factorial congruence. This would place \(D\) within the smooth-height cutoff of (6). The example still does not eliminate a square owner, as generic associated discriminants can have large prime factors.
+
+
+## 5. Two associated discriminants, and much larger actual factors
+
+For proper factorizations \(2\le x\le y\) with the upper bound on \(x\) used below, also put
+\[
+   D_+=\operatorname{sf}((x+y)^2-4s),\qquad
+   D_-=\operatorname{sf}((y-x)^2+4s).
+\]
+Both radicands are positive nonsquares for sufficiently large \(n\), since \(y-x\to\infty\) uniformly in these ranges. The following unconditional extensions strengthen (1).
+
+* Fix \(0<\theta<1/8\) and \(0<k<2-16\theta\). For density-one rows, every proper factorization with \(x\le F_n^\theta\) has **both** \(D_+,D_->\exp(k(\log n)^2/\log\log n)\).
+* Fix \(0<\theta<1/4\) and any \(0<k<2\). For density-one rows, every proper factorization with \(x\le F_n^\theta\) has
+\[
+     \max(D_+,D_-)>\exp(k(\log n)^2/\log\log n).
+\]
+Thus the full exponent range persists for at least one of the two actual fields even for smaller factors of factorial-power size. The first assertion alone includes the entire subpower-in-\(F_n\) range with any fixed \(k<2\). Neither assertion excludes large discriminants, and neither settles isolated square owners.
+
+### Pell fibres for both signs
+
+For \(D_-\), let \(L=y-x>0\) and \(\lambda=(L+w\sqrt {D_-})/2\), with norm \(-s\). Then
+\[
+               x\lambda=F_n+E_n,\qquad
+               E_n=s-x^2+s x/\lambda,\quad |E_n|\le3x^2.
+\]
+The ratio \(U\) between two row units still has norm one. In the nonvanishing check in §1, if \(R=0\), we get \(L_m=L_n,\ x_m=A x_n\), now forcing \(A x_n^2=-s\), again impossible. The estimate (2) holds unchanged. For either sign, and \(M\le F_m^\theta\), take \(\delta>0\) so small that
+\[
+                    2\delta+4\theta(1+\delta)<1.
+\]
+If \(m/n\le1+\delta\), then \(M^2=o(F_n)\) and the right-hand side of (2) tends to zero by Stirling, a contradiction. Thus distinct rows of the same sign and same field are separated by a fixed multiplicative factor, giving \(O_\theta(1)\) rows per dyad for each field.
+
+### Signed weighted Gram inventory
+
+Here is a useful variant of §2 that needs only a fixed positive mean on test primes, not nearly complete splitting. Fix \(0<a<b\le1\) and test primes \(X^a\le q\le X^b\), with weights \(u_q=\log q/(q\log X)\). Their sum \(S=b-a+o(1)\). Suppose each candidate distinct quadratic character has \(\sum_q u_q\chi(q)\ge c_0>0\) for a fixed constant. Inventory parameters \(D\le Q_0=\exp(k'(\log X)^2/\log\log X)\), where \(k'<2a\).
+
+With \(l=\log X,\ell=\log\log X\), choose \(k'/(2a)<\beta<1\) and \(j=\lceil\beta l/\ell\rceil\). Give each product \(m\) of \(j\) distinct test primes weight \(w_m=\prod_{q\mid m}u_q\le1/m\). The total weight is at most \(T=S^j/j!=X^{-\beta+o(1)}\). The **signed** total for any candidate is
+\[
+ \sum_m w_m\chi(m)
+     ={(\sum_q u_q\chi(q))^j\over j!}
+                   +O\!\left(Tj^2\max_q u_q/S\right)\ge T e^{-O(j)}.
+\]
+Indeed the repeated-prime tuples have relative weight \(O(j^2\max u_q/S)=X^{-a+o(1)}\), negligible compared with \((c_0/S)^j\).
+
+Partition products into common multiplicative bins of logarithmic width \(\ell\); there are only polylogarithmically many. Each candidate can be assigned to a bin on which its signed weighted sum is at least \(W=X^{-\beta+o(1)}\), with uniform errors. For that bin, upper endpoint \(Z\), the common weight vector has squared norm at most \(T/(Ze^{-\ell})\). As \(\log Z\ge(a\beta+o(1))l^2/\ell\), the Burgess Gram estimate (5) is valid with the same exponential saving. For \(J\) candidates assigned to that bin, Cauchy–Schwarz gives
+\[
+ J^2 W^2
+ \le {Te^\ell\over Z}\left(JZ+O(J^2Z e^{-c l^2/\ell})\right).
+\]
+The off-diagonal term is absorbed, leaving \(J\le X^{\beta+o(1)}\). Summing bins gives \(o(X)\) possible fields. Together with the Pell fibre bound, this controls the exceptional rows. The same argument with Chang as in §4 also allows \(D\le\exp(\kappa l^2)\) for polynomially smooth field parameters, for sufficiently small \(\kappa\) depending on the chosen test exponents.
+
+### Individual fields: prime-adic cost of non-splitting
+
+For odd \(q\le X^b\), \(b<1\), and \(X\le n\le2X\), we have \(q\mid F_n\), \(q\nmid xy\) for large \(X\), and
+\[
+ D_+ w_+^2=(x-y)^2+4F_n,\quad
+ D_- w_-^2=(x+y)^2-4F_n.
+\]
+If \(2v_q(x^2-s)<v_q(F_n)\), then the first radicand is a square in \(\mathbb Q_q^\times\), since \(x(x-y)=x^2-s-F_n\). Hence \(\chi_{D_+}(q)=1\). Likewise \(2v_q(x^2+s)<v_q(F_n)\) forces \(\chi_{D_-}(q)=1\) by \(x(x+y)=x^2+s+F_n\). The relevant integers \(x^2\pm s\) are nonzero for \(x\ge2\).
+
+In both cases every exceptional prime costs at least \(v_q(F_n)/2\) in the valuation of the corresponding integer. Uniformly \(v_q(F_n)\ge (1-o(1))n/q\) on this test interval. Thus if \(x\le F_n^\theta\), the sum of \(u_q\) over exceptions is at most
+\[
+       {2+o(1)\over n\log X}\log|x^2\mp s|
+                        \le 4\theta+o(1).
+\]
+The signed weighted mean is at least \(b-a-8\theta-o(1)\). Given \(k<2-16\theta\), choose \(a,b,k'\) with \(k<k'<2a\), \(b<1\), \(b-a>8\theta\). Each sign meets the inventory hypothesis, and the same-field fibre applies to both, proving the first assertion.
+
+### Combined fields: one split prime, and the odd-valuation advantage
+
+For every odd test prime \(q\le X\), at least one of \(x-y,x+y\) is nonzero modulo \(q\) since \(xy\) is a unit. Thus at least one of \(\chi_{D_+}(q),\chi_{D_-}(q)\) equals \(1\). In addition, the displayed radicand identities give rational norms \(-4F_n\) from \(\mathbb Q(\sqrt {D_+})\) and \(4F_n\) from \(\mathbb Q(\sqrt {D_-})\). At any odd prime where \(v_q(F_n)\) is odd, neither field can be inert. Consequently
+\[
+                \chi_{D_+}(q)+\chi_{D_-}(q)
+                          \ge 1_{\{v_q(F_n)\text{ odd}\}}.
+\]
+The signed sum is nonnegative at every odd test prime, so there can be no cancellation of this odd-valuation advantage in the combined sum.
+
+Use \(a=1-\eta,\ b=1\) for sufficiently small fixed \(\eta>0\). The weighted odd-valuation mass is \(\eta/2+o(1)\), uniformly for \(X\le n\le2X\). This is the fixed-band factorial valuation law in [the earlier valuation-mass proof](factorial-valuation-mass-pell-primitivity.md), §1; see also [Ma Yicen, Theorem 1.1](https://arxiv.org/abs/2609.37460). To pass to the common dyadic test interval, the difference between \([n^{1-\eta},n]\) and \([X^{1-\eta},X]\) has total \(\sum \log q/q=O(1)\), and replacing \(v_q(F_n)\log q/n\) by \(\log q/q\) loses \(O(1)\) in total. The fixed primes dividing \(C\) are absent for large \(X\).
+
+At least one sign therefore has signed weighted mean \(\ge\eta/4-o(1)>0\), **independently of the size of the factors**. Choose \(\eta\) so small that \(k<k'<2(1-\eta)\). If both fields were below the claimed threshold, one of the small fields would qualify for the weighted inventory, and could occur at a bounded number of rows for its sign by the Pell fibre. Their total is \(o(X)\), proving the second assertion. The actual size condition on the factors enters here only through the fibre estimate, not the prime tests.
