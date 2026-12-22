@@ -77,3 +77,61 @@ There is also an exact representation-theoretic barrier. For an exponent-\(p\) a
 The same reasoning applies to a cyclic \(p^a\)-Kummer extension with base enlarged to \(K(\zeta_{p^a})\), where the Frobenius order at an unramified rational prime \(q\ne p\) divides \(p^{\min(a,v_p(q-\chi(q)))}\). In particular if the actual owner \(p\) is the largest prime factor of \(F+1\), all other rational factor primes and all factorial primes lie below \(p\). Their splitting in this exterior-owner extension is then automatic, not an independent family of additional global constraints.
 
 These specializations of reflection, exact ray conductor, and ambiguous class number formulas explain why several natural class-field counting approaches cannot force a fixed-shift squarefree conclusion. They give meaningful exact global distinctions, but do not prove that any particular factorial row is free of isolated square divisors.
+
+
+## 5. Exact higher local conductor tower and even-depth ambiguous formula
+
+We record the higher \(p\)-power version of the conductor calculation. The local principles are classical; see R. Sharifi, [*Ramification Groups of Nonabelian Kummer Extensions*](https://www.math.ucla.edu/~sharifi/publ/ramgps.pdf), and the standard Artin conductor induction and discriminant formulas. The application here is to the actual factorial depth, not a claim that the general Kummer theory is new.
+
+Let \(a\ge1\), \(L_a=K(\zeta_{p^a})\), \(E_a=L_a(\varepsilon^{1/p^a})\), and put
+\[
+  a_0=\left\lfloor(d-1)/2\right\rfloor,\qquad b=\max(0,a-a_0).
+\]
+At every prime above the exterior owner \(p\), the local Kummer extension has degree \(p^b\) and is totally ramified if \(b>0\). Every character of exact order \(p^j\), \(1\le j\le b\), has conductor exponent
+\[
+             C_d p^{j-1},\qquad
+ C_d=\begin{cases}2,&d\text{ even},\\ (p+3)/2,&d\text{ odd}.\end{cases}
+                                                               \tag{4}
+\]
+The relative different exponent in the ramified completion is
+\[
+                       C_d\,\frac{p^{2b}-1}{p+1} .
+                                                               \tag{5}
+\]
+
+Here is an induction-free Artin-conductor calculation for (4). In the quadratic completion \(K_v\) (or \(\mathbb Q_p\) at a split place), strip \(a_0\) local \(p\)-power roots of the principal norm-one unit \(u=\pm\varepsilon\) by logarithm and exponentiation. The resulting unit \(\gamma\) satisfies \(v_{K_v}(\gamma-1)=1\) in normalized integer valuation; the absolute ramification index \(e_0\) of \(K_v\) is one for even \(d\), two for odd \(d\). Thus for every \(j\ge1\) the shifted binomial \((1+T)^{p^j}-\gamma\) is Eisenstein. Its root field \(K_j=K_v(\gamma^{1/p^j})\) has degree \(p^j\), is totally ramified, is generated integrally by the shifted root, and has discriminant exponent
+\[
+                           D(K_j/K_v)=j e_0 p^j
+\]
+by the derivative formula.
+
+Put \(L_j'=K_v(\zeta_{p^j})\), \(E_j'=L_j'(\gamma^{1/p^j})\). The shallow unit \(\gamma\) cannot have a \(p\)-th root in the abelian cyclotomic extension by the same prime-degree nonnormality argument as in the [local saturation theorem](factorial-centered-mirror-class-quotients.md#3-exact-odd-local-saturation-including-deeper-exterior-divisors). Consequently the Kummer degree over \(L_j'\) is exactly \(p^j\), and \(K_j,L_j'\) intersect in \(K_v\). The resulting Galois group is a semidirect product of \(H=C_{p^j}\) and the cyclotomic group \(J\), the latter acting on \(H\) through its faithful cyclotomic action.
+
+The permutation representation of the action on the \(p^j\) conjugate roots is \(\operatorname{Ind}_J^G1\). Its Fourier basis is indexed by the characters of \(H\), with \(J\) permuting them. Subtracting the analogous representation for degree \(p^{j-1}\) leaves precisely the faithful-character orbits, each corresponding to a representation induced from a faithful character of \(H\). There are \(\varphi(p^j)/|J|\) such orbits. All faithful characters have the same conductor exponent \(A_j\), since their kernels coincide. Write \(D_j\) for the different exponent of \(L_j'/K_v\). Artin conductor induction therefore gives
+\[
+ j e_0 p^j-(j-1)e_0 p^{j-1}
+       =\frac{\varphi(p^j)}{|J|}\, f(L_j'/K_v)(D_j+A_j)
+       =e_0(D_j+A_j).
+\]
+The last equality uses \(e(L_j'/K_v)=\varphi(p^j)/e_0\): the quadratic local extension over the cyclotomic base is trivial or unramified, by the even valuation of its quadratic radicand there. The cyclotomic absolute different is \(p^{j-1}(jp-j-1)\), so the tower formula gives
+\[
+ D_j=p^{j-1}(jp-j-1)-\frac{\varphi(p^j)}{e_0}(e_0-1).
+\]
+Solving yields \(A_j=C_d p^{j-1}\). The first degree-\(p\) subextension cannot be unramified, because any such root would lie in a compositum of abelian cyclotomic and unramified extensions of \(K_v\), contradicting the nonnormality of the degree-\(p\) root field. Any nontrivial unramified quotient of the cyclic \(p\)-extension would contain that first layer, so all of \(E_j'/L_j'\) is totally ramified.
+
+The conductor remains the same when base changing to \(L_a'\) for \(a\ge j\). The first upper break of \(L_a'/L_j'\) for \(a>j\) is \(p^j-1\), strictly larger than \(A_j-1\) at \(p>3\). Below that first break the Herbrand change of index is the identity. More explicitly, in a common compositum, if the character became trivial on the intersection of the upper-break group with the base-change subgroup, then every element of that break group could be multiplied by an element of a slightly higher group with the same image in the cyclotomic quotient. The character is trivial on the higher group, so it would be trivial on the original break group too, contradicting the definition of its last break. This proves conductor preservation. Restoring the removed \(a_0\) roots gives (4) at every level. Summing conductors of the \(p^j-p^{j-1}\) order-\(p^j\) characters gives (5) by the conductor-discriminant formula.
+
+For **even** depth \(d=2r_0\), these towers also have an exact ambiguous class-number formula:
+\[
+             |\mathrm{Cl}(E_a)^{\operatorname{Gal}(E_a/L_a)}|
+                   =h(L_a)/p^{\min(a,r_0-1)} .              \tag{6}
+\]
+Globally the extension has degree \(p^a\) by primitivity, and is unramified at finite primes away from \(p\). At the one inert prime or two split primes above \(p\), its ramification index is \(p^b\) by (4). For the inert case global reciprocity gives unit norm index one, as in §3. For the split case the root of unity \(\zeta_{p^a}\) realizes the full local norm quotient of order \(p^b\). To verify this last assertion, the \(p^a\)-Hilbert symbol with \(\varepsilon\) and \(\zeta_{p^a}\), up to inversion, is cyclotomic reciprocity for \(\varepsilon\) in \(L_{2a}'/L_a'\). Since \(K_v=\mathbb Q_p\) in this split case,
+\[
+ N_{L_a'/\mathbb Q_p}\varepsilon=\varepsilon^{\varphi(p^a)}
+\]
+has principal-logarithm valuation \(r_0+a-1\). Its cyclotomic Artin image modulo \(p^{2a}\) has order \(p^{\max(0,2a-(r_0+a-1))}=p^b\), proving the assertion. Global reciprocity restricts the two local unit images to the product-one subgroup of order \(p^b\); the root of unity attains it. The Hasse norm theorem gives unit norm index \(p^b\). In either case Chevalley's formula now gives \(h(L_a)p^{b-a}\), which is (6).
+
+In particular for **exact square depth two**, \(a_0=0\) and the ambiguous group has order exactly \(h(L_a)\) at every level. The relative genus field (the maximal subfield of the Hilbert class field of \(E_a\) abelian over \(L_a\)) is exactly \(E_aH_{L_a}\): its degree over \(E_a\) is the order of the coinvariant class group, equal to the order of the invariant group in (6). The compositum with \(H_{L_a}\) already has that degree, because \(E_a\cap H_{L_a}\) is its unique unramified subextension of degree \(p^{\min(a,a_0)}\). This gives a precise barrier to forcing extra genus-class mass from an exact square owner at higher levels.
+
+Finally, the anti-invariant local principal log lattice of the underlying quadratic algebra is rank one over \(\mathbb Z_p\). After stripping the permitted roots, a norm-one unit such as \(\gamma\) generates this lattice. Any other primitive norm-one log in the same lattice differs by a \(\mathbb Z_p^\times\) factor; modulo arbitrary \(p^j\)-th powers it generates the same cyclic subgroup. Thus the local cyclotomic Kummer tower is determined in this respect by the local quadratic field and the depth, not by which factorial value supplied the unit. No additional singleton-exclusion conclusion can be obtained merely by distinguishing further local layers of this construction.
