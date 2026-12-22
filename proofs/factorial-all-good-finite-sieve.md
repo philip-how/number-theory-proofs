@@ -370,3 +370,11 @@ A second rich shift \(c=223530837298774455055671966593\) (16 distinct prime fact
 
 
 Another candidate from the two-extra-prime family, \(c=24876786024893786790419948819665\), has a [static ECPP certificate](../checks/factorial-c24876786024893786790419948819665-rows-85-ecpp.gp) through **85 consecutive rows**, including permanent internal clearance. It has 301 distinct row prime factors, 225 stored primality certificates, and a largest factor of 101 digits. The independently verified static certificate SHA-256 is `0e4cf87796242ced76d732d8d636072a81e7e98188c4038fcbda50339990899f`. Row 86 still has the unresolved 96-digit composite `899011829001231009374064661667251139158405471191757151036282825462844168096084216405386778110351`. This second high prefix shows the rich-factor search is not dependent on a single favorable shift.
+
+
+**Extension later in the same pass:** PARI/GP's MPQS alternative split the 86-digit composite at row 87 exactly into the two primes
+\[
+51088123322137802228043921026441183,\quad
+230967441020533052143891311098673101647123092776923.
+\]
+These, together with the previously found 20-digit prime and the other known factors of row 87, give a complete squarefree factorization. The [updated static ECPP certificate](../checks/factorial-c138639817875610655890691436317-rows-87-ecpp.gp) verifies **87 consecutive squarefree rows** and permanent internal clearance, now with 312 distinct row prime factors and 231 stored primality certificates. It was run and verified under PARI/GP 2.17.2; Python also checked exact products and distinctness. SHA-256: `bedd1f37029cbec2abcc479b9c636df9dc7a5a0764858b06298b44d56592b219`. The earlier statement that row 87 is unresolved is superseded by this certificate. No row beyond the certified boundary is claimed here.
