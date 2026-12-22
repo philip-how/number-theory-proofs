@@ -233,3 +233,71 @@ For **any actual exterior square prime \(p\)**, i.e. \(p>n\) and \(p^2\mid n!+c\
 uniformly in the actual owners (when there are any). To prove this, ordinary abc gives \(\log p=o(F)\), since \(p\) occurs to valuation at least two in \(N\). Thus \(\log k=o(F)\) and \(D=x^{1+o(1)}>1\). The prime \(p>n\) in \(k\) makes \(k\ne\operatorname{sf}_s(1/x)\). Inequality (11) proves the lower logarithmic exponent in (12) for every fixed \(\epsilon>0\), and setting \(u=1\), \(q=\lceil D^{1/s}\rceil\) proves the matching upper bound \(O_s(D^{(s-1)/s})\). This difference is nonzero because \(D>1\) is \(s\)-power-free. For a fixed squarefree shift \(c\), all late square owners are exterior, so (12) applies to every such owner.
 
 This is an exact logarithmic restriction on the binomial power gap of an actual square-owner cofactor. The exponent in (12) also follows directly from the earlier [denominator-unrestricted cofactor approximation theorem](factorial-cofactor-roth-vojta.md): write the cofactor's (s)-power-free part as (N/R'), where (R'=p^2) times the removed (s)-th power, a powerful divisor of (N). Applying that theorem with (d=1) and factoring (q^s-Du^s) gives the stronger denominator-sensitive lower bound (\gg_{c,s,\epsilon}D^{(s-1)/s-\epsilon}u^{s-2-\epsilon}) whenever (q/u\asymp D^{1/s}); outside that range the bound follows from the elementary power difference. The new content here is the exact classification under the joint moving-twist and moving-error constraint (7), not the already implied minimum-gap exponent. Neither argument establishes that a generic cofactor admits any unusually small binomial difference, and neither rules out the square owner itself.
+
+
+## 7. Denominator-unrestricted rational approximation with moving twists
+
+The fixed-cofactor rational-root bound of the [earlier approximation theorem](factorial-cofactor-roth-vojta.md) has a stronger moving-twist version that does not require a small right-hand side or a denominator cap. This also includes the quadratic case \(s=2\).
+
+Fix an integer \(s\ge2\), \(c\ne0\), and \(0<\delta<1\). As before take \(x=n!\), \(N=x+c\), \(R\) the largest \(s\)-th-power divisor of \(N\), \(A=N/R\), a positive \(s\)-power-free twist \(k\le x^{1-\delta}\), \(g=\prod_{v_p(A)+v_p(k)\ge s}p\), and \(D=kA/g^s\). Exclude just the canonical twist \(k=\operatorname{sf}_s(1/x)\). For each \(\epsilon>0\), all sufficiently large rows have the following uniform bound for all positive integers \(q,u\):
+\[
+ \boxed{\quad
+ \left|D^{1/s}-\frac qu\right|
+ \gg_{c,s,\delta,\epsilon}
+ D^{1/s}x^{-\epsilon}u^{-\epsilon}
+       \frac{ B_{k,u}}{\operatorname{rad}(kqu)},
+ \qquad
+ B_{k,u}=\prod_{\substack{p\mid g\\p\nmid u}}p^{s-v_p(k)}.
+ \quad}                                                           \tag{13}
+\]
+The radical in (13) is the union of the prime supports, not a product that counts common primes multiple times. The shared-prime factor \(B_{k,u}\) retains the full benefit of the graph-count strip. In particular, writing \(S_{k,u}=B_{k,u}\gcd(g,u)\), this yields the simpler denominator-sensitive binomial bound
+\[
+ \boxed{\quad
+ |q^s-Du^s|\gg_{c,s,\delta,\epsilon}
+ D^{(s-1)/s}x^{-\epsilon}u^{s-2-\epsilon}
+       \frac{S_{k,u}}{\operatorname{rad}(k)} .
+ \quad}                                                           \tag{14}
+\]
+For \(s=2\), \(S_{k,u}=g\), \(\operatorname{rad}(k)=k\), and (14) is
+\[
+                  |q^2-Du^2|\gg_{c,\delta,\epsilon}
+                        \sqrt{A/k}\,x^{-\epsilon}u^{-\epsilon}.
+\]
+This recovers the small-twist regulator exclusion above and does not depend on the bounded-height-of-error hypothesis (7).
+
+### Proof
+
+The preliminary estimates of Section 1 also hold for \(s=2\) and imply \(D\ge x^{\delta-o(1)}>1\) throughout the smaller twist range here. Every prime of \(g\) with \(v_p(A)=1\) has \(v_p(k)=s-1\), so if \(p\nmid u\) its contribution to \(B_{k,u}\) is just one \(\log p\), already present in \(\log\operatorname{rad}(kqu)\). All other primes in \(g\) lie in the repeated-prime support of \(A\), with total log mass \(o(F)\) by abc. Therefore
+\[
+ B_{k,u}/\operatorname{rad}(kqu)\le \exp(o(F)),\qquad
+ S_{k,u}/\operatorname{rad}(k)\le \exp(o(F))
+ \quad\text{uniformly.}
+\]
+In particular, (13) holds trivially if \(q/u\) is not comparable to \(D^{1/s}\).
+
+Argue by contradiction for a fixed \(\epsilon>0\), taking a sequence of counterexamples where the left side in (13) is smaller than its indicated right side with constant one. The relative approximation error tends to zero, so
+\[
+ y=(g^s/k)R(q/u)^s\sim N,\qquad h(y)=O_{c,s}(F+\log u).
+\]
+The error is nonzero, since \(D>1\) is integral \(s\)-power-free. As in Section 1, let \(y=Y/U\) be reduced and retain the full \(d=1\) graph strip. For every prime in the product defining \(B_{k,u}\), \(v_p(y)\ge s-v_p(k)>0\) and \(v_p(N)\ge s-v_p(k)\); thus its strip contributes at least \((s-v_p(k))\log p\). Also \(\operatorname{rad}(xYU)\le\operatorname{rad}(xR)\operatorname{rad}(kqu)\). Factoring the power difference and using comparability gives
+\[
+\begin{aligned}
+ h_{K+B}-N_B^{(1)}
+ &\ge
+ \log\frac{D^{1/s}}{|D^{1/s}-q/u|}
+       -\log\operatorname{rad}(kqu)+\log B_{k,u}-o(F)\\
+ &\ge \epsilon(F+\log u)-o(F).
+\end{aligned}
+\]
+Here \(B\) as an index of the log canonical height denotes the resolved boundary, distinct from the prime product \(B_{k,u}\). Truncated Vojta thus confines the counterexamples to a fixed proper exceptional set irrespective of the height of \(u\).
+
+On an infinite component, the same factorial curve argument gives \(y=G(x)\) with \(G\in\mathbb Q(T)\) and \(G(x)/x\to1\). If a finite nonzero root or pole \(\xi\) had order not divisible by \(s\), the fixed-field abc exponent-one prime mass \(F-o(F)\) in \(x-\xi\) would force all these primes outside the fixed bad set to lie over primes dividing \(k\), as the valuations in \(y=(g^s/k)R(q/u)^s\) are congruent to \(-v_p(k)\pmod s\). Their normalized log mass is at most \(\log k\le(1-\delta)F\), impossible. Thus all finite nonzero orders of \(G\) are divisible by \(s\). Factoring over \(\mathbb Q\) gives \(G(T)=aT^mH(T)^s\) with \(m\in\mathbb Z\). The exponent 1 and leading coefficient 1 at infinity then force \(m\equiv1\pmod s\) and \(a\) a rational \(s\)-th power, so \(G(T)=T H_1(T)^s\). Comparing the rational \(s\)-power classes of \(G(x)\) and \(y\) gives \(k=\operatorname{sf}_s(1/x)\), the excluded case. This establishes (13).
+
+When \(q/u\) is comparable to \(D^{1/s}\), multiplying (13) by the remaining positive power-difference factor gives a lower bound of order
+\(D u^s x^{-\epsilon}u^{-\epsilon} B_{k,u}/\operatorname{rad}(kqu)\).
+Since
+\(\operatorname{rad}(kqu)\le\operatorname{rad}(k)qu/\gcd(g,u)\)
+and \(q\ll D^{1/s}u\), this is (14). Outside the comparable range, \(|q^s-Du^s|\gg Du^s\) and
+\(S_{k,u}/\operatorname{rad}(k)\le x^{o(1)}\), so (14) still follows. All estimates are uniform over the specified twists and positive numerator-denominator pairs.
+
+At an actual exterior square owner the choice \(k=p^{s-2}\) for \(s\ge3\) has subpower height and is not the canonical twist, so the denominator-sensitive lower bound reduces to the already available exponent \((s-1)/s\) with additional \(u^{s-2-\epsilon}\) growth, as also follows from the earlier fixed-cofactor approximation theorem. The new part of (13) is its uniformity for moving twists of any size up to \(x^{1-\delta}\) with the exact squareclass exception. It still supplies no reason an arbitrary actual owner must realize a small difference.
