@@ -34,3 +34,11 @@ For small fixed c_2 this again leaves a fixed positive multiple of n as private 
 If log P≤√n, the first bank has rank Ω(√n); if log P≥√n, the second bank does. Thus choosing the larger gives the asserted uniform √n rank at every actual primitive square owner. Every selected window has a prime of exact valuation one absent from every other selected window, and the proof in fact gives their total private log mass ≥c n. This proves independence modulo all powers, not just squares, and says that any product of selected windows with exponents not all divisible by r has r-core radical log ≥c n.
 
 These are actual windows of amplified quotients and their arithmetic does use the original square owner and the fixed +1 relation at depth two. Nonetheless they are compatible with a persistent primitive Wieferich cover. In particular even the stronger √n independent-class conclusion does not force any prime exponent to have no repeated prime; Erdős #1102's fixed +1 question remains open.
+
+## Improved aggregate mass estimate for the entire power bank
+
+The second bank of §2 in fact has essentially full private rank. Keep all J=floor(log_2 P) labels X_j=Q2^j−1. If a prime q occurs in more than one label, q is odd, q∤Q, and its ordinary order h=ord_q(2) is at most J. Its occurrence positions form at most one residue class modulo h, because 2^j must equal the fixed unit Q^(−1) modulo q. Thus it occurs in at most J/h+1 labels. For a given h, the total log of all primes of order h is at most log(2^h−1)≤h log2. The aggregate shared-prime log mass over this entire bank is therefore at most
+
+    Σ_{h≤J} (J/h+1) log(2^h−1) = O(J²).
+
+Since J=O(log p)=o(n), the average shared mass is o(n). After discarding o(J) exceptional rows, every remaining member has private exact-once mass (1−o(1))n log2. Hence the rank in this bank is (1−o(1))J, valid uniformly at every actual primitive square owner, including at very high p. Combined with the first bank of §2, the rank lower bound is Ω(max(log p,n/log p)), always at least Ω(√n), and each bank's own private primes give simultaneous independence for all r. The result sharpened here is the global average across actual power windows, not a counting theorem for primitive Wieferich owners.
