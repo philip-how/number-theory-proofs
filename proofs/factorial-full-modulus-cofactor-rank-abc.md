@@ -113,3 +113,49 @@ Now suppose \(\prod_i Q_i^{a_i}=1\) for \(T=o(\log\log X)\). The actual repeated
 The argument also allows a rational product \(R=\prod Q_i^{a_i}\) with \(h(R)=o(L_0)\) when \(T=o(\log\log X)\): apply the congruence to \(PR\), then the full-value contradiction. In particular no such nontrivial product can have subfactorial logarithmic height. This last restriction retains arbitrary gaps and all actual owner heights, but its coefficient budget is much smaller than (4) in the polynomial-height distinct-prime setting.
 
 An independent AI audit confirmed Sections 1–2. The effective abc input is precisely the one specified there; no new proof of that input is asserted.
+
+
+## 4. Logarithmic rank gain even with repeated assigned primes
+
+The distinct-prime hypothesis in the dense moderate-height rank bound can be removed. We combine the height method of the [previous weighted-product theorem](factorial-cofactor-weighted-product-height.md) with the same effective radical deficit.
+
+Suppose a collection of distinct rows in \([X,2X]\) has fixed maximum chosen depth \(e\) and \(p_i\le(2X)^A\); assigned primes may repeat. Restrict the collection to a small fixed fraction \(h\le\delta X\), \(A\delta<1\), and require gaps at least two (one of the two parities suffices). More generally assume (1), counting distinct assigned primes only. For a nonzero integer coefficient vector \(a\), discard leading inactive indices so that \(F_* = M_*\) at the earliest active row. Write \(b_j=\sum_{i\ge j}a_i\) and
+\[
+ \mathcal W(a)=\sum_i e_i|a_i|\log p_i+
+    \sum_{j\ge1}|b_j|\log(M_j/M_{j-1}).
+\]
+Let \(T=\sum |a_i|=o(X^2)\). With gap at least two, the earliest active term in
+\(E=\sum_i a_i\log(1+s/M_i)\) has magnitude \((1-o(1))/F_*\) or greater, while all later terms contribute \(O(T/(X^2F_*))\). Thus \(E\ne0\), and \(|E|\ll T/M_0\).
+
+If \(R=\prod Q_i^{a_i}=1\), then the rational \(U=\exp E=P/V\ne1\), where \(P=\prod p_i^{e_i a_i}\), \(V=\prod M_i^{a_i}\). Its numerator and denominator use only primes through \(2X\) and the assigned primes. Its numerator difference has magnitude at most \(O(T/M_0)\exp h(U)\). Consequently the logarithmic deficit in its primitive abc triple is at least
+\[
+ L_0-\log T-\vartheta(2X)-\sum_{p\ {\rm assigned}}\log p-O(1)
+ \ge(\eta-o(1))L_0.
+\]
+As before, (3) gives \(h(U)\ge(\eta/(12\log2)-o(1))L_0\log\log X\).
+On the other hand telescoping yields
+\[
+ h(U)\le |b_0|\log F_*+\mathcal W(a).
+\]
+The real identity \(\log(V/P)=-E\) implies
+\(|b_0|\log F_*\le\mathcal W(a)+|E|\). We obtain
+\[
+ \boxed{\displaystyle
+ \mathcal W(a)\ge
+       \left(\frac{\eta}{24\log2}-o(1)\right)L_0\log\log X,
+              \qquad T=o(X^2).}                              \tag{7}
+\]
+The corresponding earlier elementary estimate had right side on the scale \(L_0\). Distinctness of the assigned primes is *not* needed for (7); nontriviality of \(U\) follows from earliest-active dominance, not from unique factorization of the owner product. A useful variant for a rational product \(R\) of height \(o(L_0)\) follows by adding \(2h(R)\) to the radical budget and replacing the left side by \(h(R)+\mathcal W(a)\). Here \(U=RP/V\), still equal to \(\exp E\).
+
+For a dense bounded-height block choose \(h\asymp X\) after the gap and radical-budget restriction, and independently let each suffix coordinate \(b_j\) range from \(0\) to \(J=\lfloor c_1\log\log X\rfloor\), with \(c_1>0\) sufficiently small and \(b_h=0\). For the difference of two choices, the total absolute coefficient sum is \(O(X\log\log X)=o(X^2)\) and
+\[
+ \mathcal W(a)
+ \le J\log(M_{\rm last}/M_{\rm first})
+       +2Je\sum_i\log p_i
+ \ll_{A,e}J X\log X.
+\]
+By (7) these boxes give \((J+1)^h\) distinct cofactor products. The exponent-vector count of Section 2 also holds for signed products, using \(2^d\binom{T'+d}{d}\) with \(T'=O(JhX)\) in the injective rank projection. Thus their rank is at least
+\[
+                 (1-o(1))h\,\frac{\log_3 X}{\log X}.
+\]
+This dense-block improvement now applies without any restriction on repetitions of the actual assigned owner primes. It remains a structural necessary condition, not a contradiction to the existence of a dense cover.
