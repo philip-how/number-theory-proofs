@@ -88,3 +88,41 @@ We bound both absolute values strictly below p^E/4. Each first binomial coeffici
  log|A Q(p)| ≤ (1−ρ)EL+nL+o(EL) ≤ (1−ρ/2)EL,
  log|B P(p)| ≤ L+mL+o(EL) = (E−n)L+o(EL) ≤ (1−ε/2)EL.
 Either value zero only improves size; congruence therefore gives exact equality A Q(p)=σ B P(p). But r|A, p≡1 modr, and B power2 a unit modr. Right side reduces to σB(-1)^m binom(j−1,m) nonzero mod r because 0≤m≤j−1<r. Contradiction. This proves uniform bound along growing E. All data exact actual owner; uses true depth congruence, not just rank/height axioms. For composite ranks with large prime divisor ℓ>Nb/a+O(1), same argument extends verbatim. D=1 excluded from theorem assumptions; only primitive such (Fermat) owner intrinsic depth1, ordinary nonprimitive can have LTE squares.
+
+
+## Final extension: arbitrary actual ranks, uniformly in depth
+
+The sharp coefficient in the preceding section in fact needs **no prime-rank or primitive-order assumption at all**. Let \(N\to\infty\), \(p\) be any odd prime, \(p^E\mid 2^N+1\), \(E\ge1\), with \(p-1=D2^k\), \(D>1\) odd. Uniformly along all such actual congruences,
+\[
+ \boxed{E L(L-a)\le (1+o(1))Nab,\quad L=\log p,\ a=\log D,\ b=\log 2.}
+\]
+As before this is a restriction when the predecessor has a small odd part, not an exclusion of arbitrary square owners.
+
+Assume a violation by a fixed relative margin. We can pass to a subsequence with \(E\) fixed or \(E\to\infty\). Necessarily \(p\to\infty\): at any fixed prime the ordinary lifting formula bounds \(E\) by \(O_p(\log N)\) when the plus-sign rank exists, insufficient for a violation. Also \(kb=L-a+o(1)\) and \(j_0=\lfloor N/k\rfloor\ge E\).
+
+**Bounded depth.** Use the floor/ceiling construction in the preceding fixed-depth argument. Under violation it gives \(A=D^j2^{\max(\Delta,0)}\), \(B=2^{\max(-\Delta,0)}\), \(j\ge E\), \(|\Delta|<k\), \(j=O(N)\) and exact equality \(A=\sigma B T_{E-1}(j,p)\) by the same strict height slack. Recall \(L\gg_E\sqrt N\), so the polynomial coefficient costs \(O_E(\log N)=o(L)\) here. Parity forces \(B=1\). Instead of reducing at a prime rank, simply reduce the equality modulo the entire odd part \(D\). Since \(p\equiv1\bmod D\),
+\[
+ D\mid T_{E-1}(j,1)=(-1)^{E-1}\binom{j-1}{E-1}\ne0.
+\]
+For \(E=1\) this is impossible. For each fixed \(E\ge2\), it forces \(a=O_E(\log N)\). This automatically supplies the small-residual assumption of the nonzero logarithmic-form argument above: compare the positive truncated polynomial \(U=(-1)^{E-1}T_{E-1}(j,p)\) with \(V=\binom{j}{E-1}(p-1)^{E-1}\). The form \(\log(U/V)\) is nonzero and \(O_E(p^{-1})\). Matveev's bound with \(\log D=O_E(\log N)\), \(\log\binom{j}{E-1}=O_E(\log N)\), and integer coefficients \(O_E(N)\) now gives \(L=O_E((\log N)^3)\), contradicting the violation. Thus no information about a large prime divisor of \(D\) is needed.
+
+**Growing depth.** Use \(j=\lfloor N/k\rfloor\), \(A=D^j\), \(B=2^{N-jk}\). A fixed-margin violation gives \(ja\le(1-\rho)EL\) and \(\log B<L\), for fixed \(\rho>0\). Take two consecutive integers \(\nu,\nu+1\) near \(\rho E/4\) (and \(m=E-1-\nu\) for the first). Use the two Padé pairs from the preceding section, writing them \(P_\nu,Q_\nu\) and \(P_{\nu+1},Q_{\nu+1}\). Each integral polynomial pair satisfies its identity modulo \(z^E\), and for both pairs the height bounds
+\[
+ \log |A Q_\nu(p)|\le ja+\nu L+o(EL),\qquad
+ \log |B P_\nu(p)|\le (E-\nu)L+o(EL)
+\]
+are strictly smaller than \(EL\), by a fixed proportion. Here \(j/E\ll L/a\), so the same uniform coefficient-norm estimate applies without any upper bound on \(j\) in terms of rank. The two congruences give two exact equalities \(A Q_i(p)=\sigma B P_i(p)\), \(i=\nu,\nu+1\), with identical \(A,B,\sigma\).
+
+Eliminating these constants gives
+\[
+ P_\nu(p)Q_{\nu+1}(p)-P_{\nu+1}(p)Q_\nu(p)=0.
+\]
+But the polynomial on the left, at variable \(z\), is divisible by \(z^E\) by the two Padé identities. Its first product has degree \(m+\nu+1=E\) with nonzero leading coefficient (since \(j\ge E\)); its second product has degree \(m-1+\nu=E-2\). Hence the polynomial is a nonzero constant times \(z^E\), which cannot vanish at \(p\). This replaces the rank-divisor step by an entirely algebraic contradiction and proves the growing-depth assertion.
+
+**Fixed-offset variant.** Let \(c_0\) be a fixed odd integer with \(|c_0|>1\), \(p-c_0=D2^k\) with odd \(D>1\), \(g=\log|c_0|\), and otherwise keep the same notation. Then uniformly for fixed \(E\),
+\[
+ E L(L-a)\le (1+o(1))N(a+Eg)b,
+\]
+and for \(E\to\infty\) there is the sharper bound with \(a+g\) in place of \(a+Eg\). These follow by the same floor/ceiling and two-Padé arguments applied to \(A\equiv\sigma B c_0^j(1-p/c_0)^j\bmod p^E\). For bounded \(E\), violation gives \(j_0(a+Eg)\le(E-\rho)L\) and \(j_0g\le(1-\rho/E)L\). Use the floor if \(\log B+j_0g\le(1-\eta)L\); otherwise use the ceiling as before, where \(\log A\le j_0(a+g)+\eta L+o(1)\) and \(jg\le(1-\rho/E)L+O(1)\). With sufficiently small fixed \(\eta\) the truncated congruence is exact. Its right-hand side is divisible by \(|c_0|^{j-E+1}>1\), while its left-hand side is coprime to \(c_0\) for large \(p\), impossible. For growing \(E\), violation gives \(j(a+g)\le(1-\rho)EL\). Choose consecutive \(\nu,\nu+1\) near \(jg/L+\rho E/3\), within \(1,\ldots,E-2\) eventually. Multiplying each Padé congruence by \(c_0^{\max(m,\nu)}\) clears its denominators; the left log height is at most \(ja+\nu L+o(EL)\), the right at most \(L+jg+mL+o(EL)\). Both have a fixed proportion of slack below \(EL\). Cancellation of the nonzero powers of \(c_0\) in the two exact equalities again forces the nonzero polynomial cross difference to vanish at \(p/c_0\), impossible. These offset bounds are stated only for \(D>1\), not for the potentially exceptional negative-offset \(D=1\) boundary.
+
+The unrestricted actual-rank theorem is stronger than the preceding prime-rank results, while still leaving generic large odd predecessor parts entirely possible. The case \(D=1\) retains the distinction between primitive intrinsic depth one and possible higher nonprimitive LTE lifts described above.
