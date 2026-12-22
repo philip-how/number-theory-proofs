@@ -209,3 +209,36 @@ Here the last constants follow from \(Q=(M+s)/u^2\), \(u\ge2\), \(Q\ge1\), so \(
  \ge\left(\frac{\log2}{A}-o(1)\right)\frac{n}{\log n}.
 \]
 The same conclusion in the first inequality holds when \(\log u+2\log v=o(n)\). This is a restriction on the ideal classes attached to actual split exterior owners, not a proof eliminating them. Inert primes are not assigned split orientations by this argument, and a large remaining square part may make (9) trivial.
+
+
+## 7. A real split companion for every fully removed even-depth owner (checked abc)
+
+The maximal-class restriction can be made unconditional on the *splitting* of the original canonical field, and does not need the original remaining cofactor to be squarefree, if the named checked rational abc theorem is used. The field in this extension is a companion constructed from the same actual value, not the original \(\mathbb Q(\sqrt{MQ})\).
+
+Fix \(c\ne0\), put \(F=n!/|c|\), \(s=\operatorname{sgn}c\), and let \(S=F+s\). For sufficiently large \(n\) these are integers. Let \(p>n\) be an actual exterior owner of exact even depth \(2k\ge2\), and write \(u=p^k\), \(S=u^2 Q\), \(p\nmid Q\). Set \(L=\log F\). Choose an integer \(d>1\), prime to \(p\), as follows: use \(d=4\) if \((-sQ/p)=1\), and a quadratic nonresidue \(2\le d<p\) otherwise. Then define
+\[
+                  Q'=dQ,\qquad M'=dS-s=dF+(d-1)s .
+\]
+These satisfy \(M'+s=u^2 Q'\), \(\gcd(M',Q')=1\), \(p\nmid M'Q'\) and
+\[
+                     (M'Q'/p)=(-sdQ/p)=1.
+\]
+Thus the actual \(p\) splits in the real quadratic companion \(K'=\mathbb Q(\sqrt{M'Q'})\). It is an exact canonical pair to which the preceding maximal-ring bound (8) applies.
+
+The external input is the same [kernel-verified rational abc inequality](https://math.mit.edu/~drew/alpoge-anon-claude/) used in the [pointwise factorial radical-deficit note](factorial-radical-deficit-checked-abc.md). Its fixed-shift consequence is \(\log(S/\operatorname{rad}S)=o(L)\), so \(\log u=o(L)\), \(\log p=o(L)\) and consequently \(\log d=o(L)\), uniformly over all actual even-depth exterior owners. If \(v^2\) is the largest square divisor of \(Q'\), the elementary valuation inequalities give
+\[
+ 2\log v\le2\log(Q'/\operatorname{rad}Q')
+            \le2\log(S/\operatorname{rad}S)+2\log d=o(L).
+\]
+Unlike the original smooth factorial backbone, the companion \(M'\) has a large squarefree parity kernel. Indeed apply abc to \(dF+(d-1)s=M'\), dividing by any common gcd. The gcd divides \(d-1\) with logarithm \(o(L)\). Also \(\log\operatorname{rad}(dF)\le\log d+\vartheta(n)=o(L)\) and \(\log\operatorname{rad}(d-1)=o(L)\). The primitive triple's height logarithm is \((1+o(1))L\); first using arbitrary fixed abc exponent increment and then taking the limit gives \(\log\operatorname{rad}(M')\ge(1-o(1))L\) uniformly. Since \(\log M'=(1+o(1))L\) and \(\operatorname{sf}(M')\ge\operatorname{rad}(M')^2/M'\), we have \(\log\operatorname{sf}(M')=(1+o(1))L\).
+
+Applying (8) with \(M',Q'\) (and the same \(u\)) gives, for either split orientation in the maximal ring of the companion,
+\[
+                  \operatorname{ord}_{\mathrm{Cl}(K')}[\mathfrak p]
+                    \ \ge\ \frac{\log\operatorname{sf}(M')-\log u-2\log v-O(1)}
+                                      {\log p}
+                    \ \ge\ (1-o(1))\frac{\log F}{\log p}.
+\]
+In the first inequality use \(B_s'=(2u-1)Q'-s\) and the identity preceding (9) with the coprime pair \(M',Q'\). This class order tends to infinity uniformly, and is at least \((1/A-o(1))n\) for \(p\le n^A\). It covers each actual fully removed even-depth exterior owner, whether split or inert in the original canonical field, and requires no restriction on other repeated factors of \(S\). The cost is the choice of companion field and the stated external abc input. If a depth is odd, its prime cannot be fully removed by \(u^2\) and this particular construction does not assert a split companion of the same kind.
+
+This is still a class-order constraint on a genuine hypothetical or actual square owner, not its exclusion.
