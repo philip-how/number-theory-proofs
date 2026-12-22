@@ -4,17 +4,20 @@ This concerns genuine integer values `2^n+c`. It uses the named independently ch
 
 Fix an odd integer `c>1`, and let m be its maximal odd perfect-power exponent (thus `c=b^m` for an integer b). Put
 ```
-κ(c) = (sum_(j|m) 1/j) × (1 + 1_{c is a fourth power}/4).
+K_c = m (or 2m if c is a fourth power),
+λ(c) = (1 + 3·1_{c is a fourth power}/4)
+       × product_(ℓ^a||m) [1+a(1+1/(ℓ(ℓ−1)))].
 ```
 An odd prime is *ordinary* if it is not a base-two Wieferich prime. For `0<ε<1/2`, let `E_(c,ε)(X)` count base-two Wieferich primes p≤X which have a least positive tame contact r, with
 ```
-p | 2^r+c,   v_p(2^r+c)=1,   ord_p(2)>r(log log r)^(1/2−ε).
+p | 2^r+c,   v_p(2^r+c)=1,   ord_p(2)>r(log log r)^(1/2−ε),
+r ≤ K_c log_2 X.
 ```
 Here restrict r to sufficiently large integers, so the logs are defined. Such a prime is not base-c Wieferich.
 
 **Theorem.** If only finitely many ordinary primes ever divide a value of `2^n+c`, then
 ```
-liminf_(X→∞) E_(c,ε)(X)/log_2 X ≥ κ(c).
+E_(c,ε)(X) ≥ λ(c) log_2 X − O_(c,ε)(log X/(log log log X)^ε).
 ```
 More locally, for all but `O_(c,ε)(N/(log log N)^ε)` rows n≤N, there is a matching of at least
 ```
@@ -22,7 +25,7 @@ More locally, for all but `O_(c,ε)(N/(log log N)^ε)` rows n≤N, there is a ma
 ```
 distinct valuation-one Wieferich primes to that row, each of order greater than `N(log log N)^(1/2−ε)`; the matchings are disjoint across rows. Here τ is the number-of-divisors function. When c=1 the same deductions can be made with any fixed odd m, although the premise is redundant for ruling out eventual squarefreeness (already `3²|2³+1`).
 
-Therefore, if `liminf W_2(X)/log_2 X<κ(c)`, where `W_2` counts all base-two Wieferich primes, there are infinitely many distinct ordinary primes each giving recurring true square divisors of this one fixed shift, at every specified exact positive depth. Eventual squarefreeness implies the premise and is likewise incompatible with this upper bound. For an arbitrary odd shift the coefficient is at least 1; the prior elementary single-sequence compact-weight bound in [Eventually squarefree cohorts](eventual-squarefree-shift-cohorts.md) exceeds 0.78 and does not use abc. The new conclusion also restricts the required primes to *early genuine valuation-one contacts*.
+Therefore, if `liminf W_2(X)/log_2 X<λ(c)`, where `W_2` counts all base-two Wieferich primes, there are infinitely many distinct ordinary primes each giving recurring true square divisors of this one fixed shift, at every specified exact positive depth. Eventual squarefreeness implies the premise and is likewise incompatible with this upper bound. For an arbitrary odd shift the coefficient is at least 1; the prior elementary single-sequence compact-weight bound in [Eventually squarefree cohorts](eventual-squarefree-shift-cohorts.md) exceeds 0.78 and does not use abc. The new conclusion also restricts the required primes to *early genuine valuation-one contacts*.
 
 ## 1. Repeated logarithmic mass and low-order Wieferich factors
 
@@ -63,6 +66,25 @@ The mean number of chosen places per row before removing exceptions is
 average of τ(gcd(n,m)) = sum_(j|m) 1/j,
 average over n≡2 mod4 of τ(gcd(n,m)) = (1/4)sum_(j|m) 1/j,
 ```
-where the second equality uses m odd. All chosen primes are at most `2^N+c`. Taking `N=floor(log_2(X−c))` gives the claimed liminf.
+where the second equality uses m odd. All chosen primes are at most `2^N+c`. Merely taking `N=floor(log_2(X−c))` would give the smaller coefficient `(sum_(j|m)1/j)(1+1_{fourth}/4)`. The factor-by-factor size bound yields the stronger stated coefficient.
+
+
+## 4. Packing by the sizes of the individual factors
+
+For each fixed pattern g and each e|g the unsplit factor has base-two logarithmic size
+```
+w n+O_c(1),  w=φ(e)/g.
+```
+Each of the two split factors likewise has weight `w=φ(e)/(2g)` because its degree in X is `2φ(e)`. Every weight is at least `1/K_c`.
+
+Set `T=log_2 X` and run one disjoint high-order matching on all rows through `N=floor(K_c T)`. For each factor type of weight w include all its occurrences with `n≤(T−C_c)/w`, for a fixed constant `C_c` dominating the errors in the size estimates. Their matched primes are at most X. For given g the row density is `φ(m/g)/m`; the subclass `n≡2 mod4` has one quarter that density. Unsplit factors contribute `sum_(e|g)g/φ(e)` after scaling their individual size cutoffs. A fully split row type contributes four times this quantity, since every weight splits into two halves. Consequently the total count before discarding exceptional rows is `λ(c)T+O_c(1)`, where
+```
+λ(c) = (1+3·1_{fourth}/4) sum_(g|m) [φ(m/g)g/m · sum_(e|g)1/φ(e)].
+```
+The expression in the sum is multiplicative in m. At `m=ℓ^a`, write `w_j=1+ℓ(1−ℓ^(−j))/(ℓ−1)²` for the inner sum at `g=ℓ^j`. The weighted sum is `(1−1/ℓ)sum_(0≤j<a)w_j+w_a=1+a(1+1/(ℓ(ℓ−1)))`, the claimed product. The omitted rows cost `O_(c,ε)(T/(log log T)^ε)`, giving the stated inequality, including the absolute least-contact cutoff `r≤K_c log_2 X`.
+
+For example, with maximal odd exponent 3 and no fourth-power split the coefficient is 13/6 (rather than 4/3 using whole-row size bounds). For a fourth power with maximal odd exponent 1 it is 7/4 rather than 5/4.
+
+If one further assumes `L_+=limsup W_2(X)/log_2 X<∞`, the cutoff can instead be made relative to each prime: for any fixed A>K_c, subtract primes at most `X^(K_c/A)`. This costs at most `(K_c L_+/A+o(1))log_2 X`. All other matched primes have `r≤A log_2 p`. Thus the restricted count at this genuinely logarithmic first-contact scale has lower coefficient at least `λ(c)−K_c L_+/A`.
 
 No result here forces an unconditional upper bound on `E_(c,ε)` or `W_2`. These deductions are independent of the separate [Dedekind ERH route](dyadic-eventual-squarefreeness-grh.md). No formalization is claimed for the deduction from the checked abc statement.
