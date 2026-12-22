@@ -146,3 +146,66 @@ For \(u>2\), in particular every reduced positive approximation satisfying
 must be in one of the two exact orbits (both identified independently of the denominator). Indeed this approximation would give \(\alpha+a/b<2u+1+1/u\); the ratio of the numerator of (4) to this last bound is at least \((2u-2)/(2u+1+1/u)>1-2/u\). Thus (4) contradicts the proposed approximation unless it is exceptional. At the true exterior owner \(u=p\to\infty\), the nonexceptional approximation constant approaches one.
 
 The exceptional orbit of norm \(s\) is present by construction at an actual square divisor. No assertion here rules out that orbit, nor rules out the actual isolated square owner that supplied \(u\).
+
+
+## 6. Actual split-owner ideal classes: order and maximal-ring bounds
+
+The displayed norm form also has the exact identity
+\[
+ (a,b)=(u x+M y,\ x+uQy),\qquad
+ D(a,b)=s(x^2-MQy^2).                              \tag{5}
+\]
+The coefficient matrix of (5) has determinant \(u^2Q-M=s=\pm1\), so it is an integral bijection preserving primitivity. Thus every primitive norm in the quadratic order
+\[
+ \mathcal O=\mathbb Z[\sqrt{MQ}]
+\]
+of absolute value below \(B_s\) has absolute value \(1\) or \(Q\).
+
+Choose any set of fully removed even-depth exterior owners of the normalized factorial \(S=M+s\): that is, choose an odd prime \(p\) among these owners with exact valuation \(2k\ge2\) in \(S\), include \(p^k\) in \(u\), and ensure \(p\nmid Q=S/u^2\). More than one such owner may be included. Then \(p\nmid MQ\). Suppose \(p\) splits in the quadratic field of \(MQ\). Since \(p\) is odd and \(p\nmid MQ\), it is prime to the discriminant of \(\mathcal O\); its two prime ideals in \(\mathcal O\) are distinct invertible ideals of norm \(p\), with product \((p)\). Let \(\mathfrak p\) denote one of them, and let \(r_{\mathcal O}\) be its order in the group of invertible ideal classes of \(\mathcal O\).
+
+If \(\mathfrak p^{r_{\mathcal O}}=(\gamma)\), then \(\gamma=x+y\sqrt{MQ}\in\mathcal O\) has absolute norm \(p^{r_{\mathcal O}}\). Its coefficients are primitive: a prime dividing both would have to be \(p\) by the norm, but divisibility by the rational integer \(p\) contributes both distinct oriented prime ideals, contradicting the pure ideal power. Applying (5) and the primitive gap, neither exceptional absolute norm \(1\) nor \(Q\) can be this positive power of \(p\). Hence
+\[
+ p^{r_{\mathcal O}}\ge B_s,\qquad
+ r_{\mathcal O}\ge\frac{\log B_s}{\log p}.          \tag{6}
+\]
+This is a class-order bound in the indicated possibly nonmaximal quadratic order, without a generic maximal-order identification.
+
+For several distinct such removed split owners \(p_i\), choose orientations \(\mathfrak p_i\). Any nontrivial integral relation among their ideal classes, \(\prod \mathfrak p_i^{r_i}\) principal as a fractional ideal, satisfies
+\[
+ \sum_i |r_i|\log p_i\ge\log B_s.                 \tag{7}
+\]
+To see this, replace every negative exponent by a positive exponent of the conjugate prime ideal, using \(\mathfrak p_i\overline{\mathfrak p_i}=(p_i)\). The resulting integral ideal is principal and pure at each of its rational prime factors. Its generator is again primitive by the same argument, and its norm has absolute value \(\prod p_i^{|r_i|}>1\), coprime to \(Q\). Apply the primitive gap. In particular any integer box of exponent vectors whose pairwise weighted absolute differences are strictly below \(\log B_s\) maps injectively to the ideal class group. At one fixed bounded-exponent polynomial-height owner \(p\), with \(u=p^k\), (6) is \(r_{\mathcal O}\ge (1-o(1))\log M/\log p\).
+
+There is also a weaker, sometimes useful unconditional bound in the **maximal** integer ring. Write \(MQ=d t^2\) with \(d>1\) squarefree, put \(K=\mathbb Q(\sqrt d)\) and let \(r_K\) be the class order of the chosen split prime above \(p\) in the maximal ring \(\mathcal O_K\). If \(\mathfrak p_K^{r_K}=(\gamma)\), write \(\gamma=(x+y\sqrt d)/2\) with integers \(x,y\). The algebraic integer
+\[
+ \beta=2t\gamma=t x+y\sqrt{MQ}
+\]
+belongs to the explicit order \(\mathcal O\) and has absolute norm \(4t^2 p^{r_K}\). Divide its two integral coefficients by their positive gcd \(g\). Since \(p\) is odd and \(p\nmid MQ\), it does not divide \(2t\). If \(p\mid g\), then \(\beta\in p\mathcal O_K\), so its maximal-ring ideal would contain both prime orientations above \(p\), impossible for \(2t\gamma\). Thus \(p\nmid g\), and the resulting primitive element of \(\mathcal O\) retains the factor \(p^{r_K}\) in its norm. By (5) and the primitive gap, its norm, which is neither of the exceptional absolute values \(1,Q\), has absolute size at least \(B_s\). In particular
+\[
+ 4t^2 p^{r_K}\ge B_s,\qquad
+ r_K\ge\frac{\log(B_s/(4t^2))}{\log p}.            \tag{8}
+\]
+The latter bound can be trivial for large \(t\); it does not assert that the order bound (6) holds in the maximal ring. The joint version of (8) replaces \(r_K\log p\) by \(\sum_i |r_i|\log p_i\) for a nontrivial relation among the maximal-ring classes of any such distinct split removed primes. The proof is the same: conjugate the negative exponents to get a pure integral ideal, multiply its generator by \(2t\), and note that no prime in the relation divides the common coefficient gcd.
+
+To evaluate (8) in the actual factorial setting, let \(v^2\) be the largest square divisor of \(Q\), and write \(\operatorname{sf}(M)\) for the squarefree *parity* kernel of \(M\). Since \(\gcd(M,Q)=1\),
+\[
+ t^2=\frac{M}{\operatorname{sf}(M)}\,v^2,\qquad
+ \frac{B_s}{4t^2}
+ =\frac{((2u-1)Q-s)\operatorname{sf}(M)}{4Mv^2}.
+\]
+For fixed \(c\), the prime number theorem gives
+\[
+ \log\operatorname{sf}(n!/|c|)=(\log2+o(1))n.
+\]
+For clarity, primes above \(\sqrt n\) have odd valuation in \(n!\) precisely on the intervals \((n/(2j),\,n/(2j-1)]\), \(j\ge1\). Summing the Chebyshev prime weights for the first \(J\) intervals gives \(n\sum_{j=1}^J(1/(2j-1)-1/(2j))+o_J(n)\); the remaining primes contribute \(O(n/J)\). Let \(J\) tend to infinity to get the alternating harmonic sum \(\log2\). Dividing by the fixed integer \(|c|\) affects only a bounded logarithmic weight.
+
+Consequently (8) implies
+\[
+ r_K\log p\ \ge\ (\log2+o(1))n-\log u-2\log v-O(1). \tag{9}
+\]
+Here the last constants follow from \(Q=(M+s)/u^2\), \(u\ge2\), \(Q\ge1\), so \(B_s/(4t^2)\) is bounded above and below by absolute positive constants times \(\operatorname{sf}(M)/(u v^2)\). In particular, at a sole exact-depth-two exterior owner of polynomial height \(p\le n^A\), take \(u=p\) and assume the remaining cofactor \(Q\) is squarefree (so \(v=1\)). If this owner splits, its maximal-ring ideal class order satisfies the unconditional bound
+\[
+ r_K\ge\frac{(\log2-o(1))n}{\log p}
+ \ge\left(\frac{\log2}{A}-o(1)\right)\frac{n}{\log n}.
+\]
+The same conclusion in the first inequality holds when \(\log u+2\log v=o(n)\). This is a restriction on the ideal classes attached to actual split exterior owners, not a proof eliminating them. Inert primes are not assigned split orientations by this argument, and a large remaining square part may make (9) trivial.
