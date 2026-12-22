@@ -109,3 +109,43 @@ shows that if \(L^2-4s=D w^2\) with squarefree \(D>1\), then \((x-Q)+w\sqrt D\) 
 for every fixed \(0<\epsilon<4\sqrt{\mathrm e}\). Here \(\operatorname{sf}\) denotes the squarefree kernel, obtained by removing every square factor.
 
 This is a restriction on the actual quadratic norm field of an owner, rather than on a chosen polynomial projection tube. It excludes all small norm fields uniformly even if the representing element has arbitrarily large height. The projection discriminant of a generic actual owner can nevertheless be much larger; no full-cover contradiction has been found.
+
+
+## 5. Smooth quadratic fields of quasipolynomial discriminant
+
+The same valuation sieve reaches farther in the smooth-conductor case. There exist absolute \(\kappa,\delta>0\) such that, for every fixed nonzero rational \(t\), on density-one rows \(n\) one has
+\[
+ t n!\notin {\rm N}_{\mathbb Q(\sqrt D)/\mathbb Q}
+             \big(\mathbb Q(\sqrt D)^\times\big)
+\]
+simultaneously for every signed squarefree parameter \(D\ne0,1\) satisfying
+\[
+          |D|\le\exp(\kappa\log n\log\log n),
+                 \qquad P^+(|D|)\le n^\delta.             \tag{8}
+\]
+Here \(P^+\) denotes the largest prime factor, with \(P^+(1)=1\). In particular the smoothness hypothesis allows heights exceeding every fixed power of \(n\). This extension uses Chang's unconditional short-character-sum result instead of the ordinary Burgess threshold. It is not an exclusion of arbitrary large, nonsmooth norm fields.
+
+Specifically, [Chang, *Short character sums for composite moduli*, arXiv:1201.0299v2, Theorem 5 and condition (0.5)](https://arxiv.org/pdf/1201.0299) gives cancellation \(O(N\exp(-\sqrt{\log N}))\) for a primitive character of conductor \(f\) on intervals of length \(N\), provided
+\[
+ f>N>P^+(f)^{1000},\qquad
+ \log N>C\left(\log P^+(f)+\frac{\log f}{\log\log f}\right)
+\]
+with a sufficiently large absolute \(C\). The result permits composite conductors, including the factor of at most eight in a fundamental quadratic discriminant.
+
+For \(X\le n\le2X\), shrink the constants in (8) once so all such conductors satisfy \(f\le4\exp(2\kappa\log X\log\log X)\), \(P^+(f)\le X^{2\delta}\) for large \(X\). Conductors \(f\le X\) are already handled by (2). In the rest of the range choose \(x=\lfloor X^{1/3}\rfloor\) and \(y=\exp(\log X/(\log\log X)^2)\). For every \(d\le x^{1/4}\), the length \(N=\lfloor x/d\rfloor\) is at least \(X^{1/4}/2\). It is smaller than \(f\). Taking \(\delta,\kappa\) sufficiently small satisfies both strict conditions of Chang's theorem uniformly.
+
+Suppose there were at most \(T=y^{1/2}\) inert primes in each dyadic band of \((y,x]\). Their total reciprocal mass is \(O(T/y)\), and the ramified primes above \(y\) also have negligible reciprocal mass since there are at most \(O(\log X\log\log X)\) of them. Define \(g\) and \(h\) as in §2, erasing the character signs below \(y\). Almost every positive integer \(m\le x\) then has \(g(m)=1\), because all its prime divisors lie at most \(x\). Thus \(\sum_{m\le x}g(m)=x-o(x)\). But
+\[
+ \sum_{m\le x}g(m)=
+       \sum_{d\le x}h(d)\sum_{\ell\le x/d}\chi(\ell)=o(x)
+\]
+by Chang for \(d\le x^{1/4}\) and exactly the Euler-product/Rankin tail estimate in §2 for \(d>x^{1/4}\). The small-\(d\) contribution is \(O(x\exp(-c_1\sqrt{\log X})(\log y)^C)\) for an absolute \(c_1>0\); the tail is \(O(x\exp(-c_2(\log\log X)^2+O(\log\log X)))\). Contradiction. Some band with \(Y\le x<\sqrt X\) must contain more than \(T\) inert primes, and (1) bounds its allowable rows by \(O(XT^{-1/6})\) even after deleting the fixed support of \(t\).
+
+It remains to control the number of candidate fields; the polynomial-size inventory from §3 must be enlarged. Use the same common top prime test intervals, but let \(j=\lceil 6\kappa\log\log X\rceil+10\). At most \(O(\log\log X)\) test primes ramify in each candidate field, since they all exceed a fixed positive multiple of \(X\). With \(M\gg X/\log X\) test primes, \(j=o(M)\), and a fraction at most \(O(j\log\log X/M)=o(1)\) of the \(\binom Mj\) products contains a ramified prime. Every other product has character value 1 due to the odd valuation of \(n!\) at each test prime. The product coefficients are supported on integers of size at most \((2X)^j\), larger than the square of the maximal conductor. The multiplicative large sieve therefore bounds the number of candidate primitive characters by
+\[
+        O\left(\frac{(2X)^j}{\binom Mj}\right)
+                =\exp(O((\log\log X)^2)).
+\]
+This estimate is overwhelmed by the per-field exceptional density \(O(T^{-1/6})=\exp(-\Omega(\log X/(\log\log X)^2))\). Summing over fields and dyadic row ranges proves (8).
+
+For the actual quadratic projection in §4, this adds the following concrete alternative: on density-one rows, the parameter \(\operatorname{sf}((p^e+Q)^2-4s)\) of every actual exterior owner must either exceed the quasipolynomial height in (8), or have a prime factor larger than \(n^\delta\). If the parameter is wholly \(n\)-smooth, then in fact every one of its prime factors divides \(p^{2e}-s\): reduce \((p^e-Q)^2+4F\) modulo such a prime, using \(F\equiv0\) there for sufficiently large \(n\). Thus in that special case the parameter divides \(\operatorname{rad}(p^{2e}-s)\). These are additional restrictions on the owner's associated field, not a proof that no owner exists.
