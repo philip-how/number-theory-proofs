@@ -237,3 +237,25 @@ For completeness, the finite arithmetic checks and their implication are as foll
 To deduce the bound, suppose \(p\mid R\) and \(p\le6H-1\). Every prime-power part of \(p\pm1\) supported on primes dividing \(D\) is removed by \(L^2\), as the checked thresholds \(\ell^{2\lfloor\log_\ell(10^7)\rfloor+1}\) for \(\ell\mid D\) all exceed \(6H\). The residual order in either relevant group thus is coprime to \(D\). If \(p\equiv1\bmod3\), then \(6\mid p-1\), and the ordinary order after exponentiation divides \((p-1)/\gcd(p-1,L^2)\le H\). Otherwise \(6\mid p+1\) (the known \(R\) is coprime to \(30\)), and at least one of the two trace discriminants \(5,-15/16\) is nonsquare modulo \(p\), since their ratio has squareclass \(-3\). For that eigenvalue the norm-one order divides \(p+1\); after exponentiation it divides \((p+1)/\gcd(p+1,L^2)\le H\). Each case contradicts the verified collision exclusions.
 
 For this explicit residual all three grids passed in both monic remainder-tree form (25 packets each, 20,000 points per full packet) and independent native resultant form (30 packets each, 16,667 points per full packet); the two Lucas stage-one traces were also computed independently by exponentiation in their quadratic quotient rings. The [fixed-arithmetic GP checker](../checks/factorial-c209-row76-fixed-order-certificate.gp) records the monic computations and exact cutoff checks. The assertion is only the displayed finite lower bound, not proof that the residual is a prime or squarefree.
+
+
+### Four further static isolated certificates (22 December, 18:30 UTC pass)
+
+The rows
+\[
+                       238,\quad248,\quad360,\quad403
+\]
+are each squarefree for the fixed effective shift \(209\), with no prime cutoff. A C++ modular factorial scan of primes through \(10^7\) across rows 180–500 identified small prime factors for those rows. The four residuals were independently tested prime by PARI/GP \(\operatorname{isprime}\), then certified using explicit static ECPP proofs. The listed small factors and final residual are:
+
+| \(n\) | Known small factors | Final certified prime digits |
+|---|---|---:|
+| 238 | 11, 19, 31033 | 458 |
+| 248 | 11, 19, 3943, 394579 | 477 |
+| 360 | 11, 19, 22381 | 759 |
+| 403 | 11, 19 | 875 |
+
+The [standalone exact verifier](../checks/factorial-c209-four-isolated-ecpp.gp) checks every small prime, each exact factor product and distinctness, matches each residual to its ECPP certificate, and checks all four certificates with \(\operatorname{primecertisvalid}\). Run it from the repository's `checks` directory:
+
+    gp -fq -s 128M < factorial-c209-four-isolated-ecpp.gp
+
+The static certificates are [238](../checks/c209-ecpp/238.txt), [248](../checks/c209-ecpp/248.txt), [360](../checks/c209-ecpp/360.txt), and [403](../checks/c209-ecpp/403.txt). The full verifier passed under PARI/GP 2.17.2 and all four published files were read back and matched byte-for-byte. The consecutive prefix remains **1–75**. The composite 108-digit residual at row 76 remains unresolved; these isolated certificates do not establish all-good or eventually-all-good behavior.
