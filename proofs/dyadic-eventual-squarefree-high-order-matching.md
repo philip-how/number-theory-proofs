@@ -25,7 +25,7 @@ More locally, for all but `O_(c,ε)(N/(log log N)^ε)` rows n≤N, there is a ma
 ```
 distinct valuation-one Wieferich primes to that row, each of order greater than `N(log log N)^(1/2−ε)`; the matchings are disjoint across rows. Here τ is the number-of-divisors function. When c=1 the same deductions can be made with any fixed odd m, although the premise is redundant for ruling out eventual squarefreeness (already `3²|2³+1`).
 
-Therefore, if `liminf W_2(X)/log_2 X<λ(c)`, where `W_2` counts all base-two Wieferich primes, there are infinitely many distinct ordinary primes each giving recurring true square divisors of this one fixed shift, at every specified exact positive depth. Eventual squarefreeness implies the premise and is likewise incompatible with this upper bound. For an arbitrary odd shift the coefficient is at least 1; the prior elementary single-sequence compact-weight bound in [Eventually squarefree cohorts](eventual-squarefree-shift-cohorts.md) exceeds 0.78 and does not use abc. The new conclusion also restricts the required primes to *early genuine valuation-one contacts*.
+Therefore, if `liminf W_2(X)/log_2 X<λ(c)`, where `W_2` counts all base-two Wieferich primes, there are infinitely many distinct ordinary primes each giving recurring true square divisors of this one fixed shift, at every specified exact positive depth. Eventual squarefreeness implies the premise and is likewise incompatible with this upper bound. For this restricted early statistic the coefficient is always at least 1; §7 gives the stronger raw bound 2λ(c) by also counting late contacts. The prior elementary single-sequence compact-weight bound in [Eventually squarefree cohorts](eventual-squarefree-shift-cohorts.md) exceeds 0.78 and does not use abc. The new conclusion also restricts the required primes to *early genuine valuation-one contacts*.
 
 ## 1. Repeated logarithmic mass and low-order Wieferich factors
 
@@ -139,3 +139,29 @@ since both k are odd. Hence `d|k_j n_i−k_i n_j`; the absolute difference is at
 For each pair (b,e) with be dividing some k, fix one such k to represent *all* labels (a,b,e) for that pair, and use row `n=a k/b` in that shift. The condition `gcd(a,b)=1` ensures that `gcd(n,k)=k/b` and that this is indeed the reduced quotient. For each label use its one whole polynomial factor, or both of its split factors if `c` is a fourth power and `a≡2 mod4`; because b and `k/b` are odd, both relevant fourth-power and row-congruence conditions hold exactly in this case. The argument above makes all chosen primes distinct across these labels and split components. At the selected k, its representative n lies in `1≤n≤N<d` and therefore is its least positive tame contact in that very shift.
 
 **Counts.** The unsplit factor has log size `φ(e) a+O_{c,K}(1)` in base two, with a of density `φ(b)/b`. Thus the eligible `a≤(log_2 X−C)/φ(e)` supply `φ(b)/(b φ(e))` times `log_2 X` up to an additive constant. For a split label, use both factors up to twice that cutoff, in the one-quarter subclass `a≡2 mod4`; since b is odd this subclass is independent of `gcd(a,b)=1`. Splitting therefore multiplies the total by 7/4. All representative rows are below N. After excluding `a<N/L(N)^ε`, any label with no surviving prime loses `≫_{c,K} N/L(N)^ε` log mass. The factors represented in any one row are distinct factors of that row's value, so each discarded prime occurrence is charged at most once there. By §1 the number of lost factor labels is `O_{c,K,ε}(N/L(N)^ε)`. This proves the count.
+
+## 7. Reciprocal rows double the obstruction, giving a late-contact bank too
+
+For the same fixed positive odd c, let `d=ord_p(2)` and r be the least positive tame contact for `2^n+c`, when it exists. For p a base-two Wieferich prime of exact valuation one at that contact define the *late distance* `s=d-r`. Ignore the finitely many primes dividing `c+1`, so `1≤r<d`.
+
+In addition to the early bound of the theorem, the same lower coefficient λ(c) holds for the count of such p≤X with
+```
+s ≤ K_c log_2 X,    d>s(log log s)^(1/2−ε)
+```
+and s sufficiently large. The two banks can be chosen disjoint with the same error. Thus the combined early-or-late count, and in particular the full Wieferich count, satisfy
+```
+W_2(X) ≥ 2 λ(c) log_2 X − O_(c,ε)(log X/(log log log X)^ε)
+```
+if the original shift has only finitely many ordinary prime factors. This raises the general raw threshold for infinitely many ordinary recurring square owners from 1 to **2** (and to `2λ(c)` for the particular shift). The separate early statistic still has coefficient λ(c), not twice that. The earlier elementary affine cohort bound, applied to the sequence and its reciprocal, gives raw coefficient at least 1 without using abc.
+
+**Argument.** A prime coprime to 2c divides some original row if and only if it divides some reciprocal row `c·2^n+1`, by taking the inverse of the power of two and choosing a positive exponent in the resulting residue class. In particular the ordinary-support hypothesis transfers to the reciprocal. So do all mass estimates: the effective abc triple is `1+c2^n=c2^n+1`, with fixed coefficient radical, and tame orders are unchanged. For the factorization put `g=gcd(n,m)` and write `c2^n+1=(c^(1/g)2^(n/g))^g+1`. The weight of its unsplit factor indexed by e|g is again `φ(e)/g`. In the split case its argument is `4(BX)^4` with fixed `B=c^(1/(4g))` and `X=2^((n/g-2)/4)`; the two Galois orbits of §2 give weights `φ(e)/(2g)`, just as before. Thus the same λ(c) count applies, and each selected reciprocal prime is at valuation one at its own least positive tame contact s, with order d>N. Its original least contact is `r=d-s`. In fact
+```
+2^(d-s)+c = ((2^d−1) + (1+c2^s))/2^s,
+```
+and the first summand in the numerator is divisible by `p²`, so the original contact also has exact valuation one.
+
+Run both matchings with the same cutoff N and order threshold `D>2N`, as holds eventually. A prime cannot be used on both sides: if it divides original row n and reciprocal row s then `d|n+s`, though `0<n+s≤2N<d`. This proves the doubled bound by disjointness, rather than by counting one prime twice.
+
+The same reasoning doubles the progression threshold of §5. If ordinary prime factors of the original progression `b mod h` form a finite set, so do those of the reciprocal progression `−b mod h`: a reciprocal hit at s gives a primal hit at any positive n with `n≡−s mod d`, and one may choose `n=−s+jdh`. The periodic factor densities in these two classes are equal, since both the gcd condition and the exceptional residue 2 modulo 4 are invariant under changing the sign of the exponent class. Thus a liminf raw coefficient below `2λ_(c;b,h)` forces infinitely many distinct ordinary square owners in the original progression.
+
+The dependent-cohort result of §6 doubles as well, with early and late labels in the respective shifts and threshold `2Λ(c,K)`. On the reciprocal side use the canonical factor `Φ_(2e)(c^b 2^a)`, and the same factor-height calculation. A direct row n_i in shift `c^(k_i)` and a reciprocal row s_j in shift `c^(k_j)` cannot share a matched prime: their tame identities force `d|k_j n_i+k_i s_j`, positive and at most `2 k_max N<d`. Within the reciprocal side the ratio argument of §6 gives disjoint labels just as on the direct side. Thus the doubling is valid even when the prime's designated shifts on the two sides are not the same.
