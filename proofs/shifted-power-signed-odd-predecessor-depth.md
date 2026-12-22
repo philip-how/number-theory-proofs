@@ -175,3 +175,32 @@ For growing \(E\), the size bound gives \(j_0/E\ge1-o(1)\), because \(kb\le(1+o(
 since \(\log B<kb\le(1+o(1))L\). The adjacent exact equalities again contradict the nonzero determinant proportional to \(z^E\). This proves (7).
 
 If \(D=1\), then \(2^k=wp\pm1\) gives \(\operatorname{ord}_p(2)\le2k=O(L)\). The earlier rank-two supporting-prime bound rules out any unbounded \(p\) in this shape for fixed \(|c|>1\). No claim about generic existence of a representation with short \(w,D\) is made.
+
+
+## 5. Density-one clearance of ordinary high owners in short rational-predecessor families
+
+For fixed \(\beta,\gamma\ge0\) with \(\max(\beta,\gamma)<1/2\), almost every integer row \(X<n\le2X\) has **no ordinary prime square owner \(p>X\)** admitting a representation
+\[
+ wp\pm1=D2^k,\qquad 1\le w\le X^\gamma,\quad
+ 1\le D\le X^\beta,\quad D,w\text{ odd},\quad k\ge1 .
+ \tag{8}
+\]
+Here ordinary means \(2^{p-1}\not\equiv1\bmod p^2\), and the same conclusion holds on a relative-density-one set of prime exponents \(n\) in this dyad. There is no externally imposed upper cutoff on \(p\).
+
+Indeed, if \(p\le\exp((\log X)^2)\), then \(k=O((\log X)^2)\) directly from (8). Otherwise \(g=\log w=o(L)\) and \(a=\log D=o(L)\), so the actual-depth bound (7) with \(E=2\) gives \(L^2\ll_c X\log X\) uniformly (the case \(D=1\) has no such high supporting primes by Section 4). Thus in all cases \(k\ll_c\sqrt{X\log X}\).
+
+For fixed \(w,k\) and sign, integrality of \(p=(D2^k\mp1)/w\) imposes one residue class for \(D\bmod w\), since \(w\) is odd. With \(D_*=X^\beta,W=X^\gamma\), the number of candidate pairs for each \(k\) is at most
+\[
+ O\left(\sum_{w\le W}(D_*/w+1)\right)
+ =O\big(D_*\log(2W)+W\big).
+\]
+We may count all such pairs even if they do not yield primes, and count both signs. Thus the possible distinct owner primes in (8) number at most
+\[
+ O_c\big(\sqrt{X\log X}(X^\beta\log(2X)+X^\gamma)\big)
+ =o(X/\log X)
+\]
+under the stated fixed margins. An ordinary prime has square-depth exponent period \(p\,\operatorname{ord}_p(2)>X\) when \(p>X\), so each such prime accounts for at most one hit in a row interval of length \(X\). This proves both density statements, using the prime number theorem for the prime-row normalization.
+
+For the unmultipled family \(w=1\), one can also allow \(D\le\sqrt X\) on a density-one set of **integer** rows. Keep the bound \(k\ll\sqrt{X\log X}\). For each \(k\), the Brun–Titchmarsh upper bound for primes in the classes \(\pm1\bmod 2^k\), up to \((D_*+1)2^k\), gives \(O(D_*/\log D_*)\) candidate primes, uniformly in \(k\) and \(D_*\to\infty\). Since \(\varphi(2^k)=2^{k-1}\), this is the usual bound with no worsening from the potentially large \(k\). Taking \(D_*=\sqrt X\) yields \(O(X/\sqrt{\log X})=o(X)\) primes over the whole range of \(k\). For prime rows the same argument allows \(D_*=\sqrt X/(\log X)^A\) with any fixed \(A>1/2\), giving \(o(X/\log X)\).
+
+These direct high-square-owner clearances are unconditional but concern only ordinary owners in the specified sparse representations. They do not establish that a generic owner has one of these representations, and therefore do not prove that any fully squarefree row must occur.
