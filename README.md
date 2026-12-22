@@ -4,7 +4,7 @@ Proofs, LaTeX sources, and Lean formalizations collected in December 2026. The g
 
 ## Selected results
 
-- **Exact short markers for actual +3 prime-power depth.** An additive unimodular lattice combination cancels the wild carry and detects the actual square digit; a fixed-degree binomial truncation detects every fixed higher depth. For ordinary prime owners `X<p≤X^(4/3−δ)` the marker is nonzero and has sublinear logarithmic height outside `O(X^(1−3δ/2)/log X)` exceptional rows. [Proof](proofs/plus-three-exact-depth-lattice-marker.md). This preserves exact depth but does not exclude the owner.
+- **Exact short markers for actual +3 prime-power depth.** An additive unimodular lattice combination cancels the wild carry and detects the actual square digit; a fixed-degree binomial truncation detects every fixed higher depth. For every prime owner `p>X` with exact order `ord_p(2)≤X^(4/3−δ)`, regardless of prime height or Wieferich status, the marker has logarithmic height `O(X^(1−δ/2))` outside `O(X^(1−δ)/log X)` exceptional rows. The sharper ordinary-prime exception bound also holds. [Proof](proofs/plus-three-exact-depth-lattice-marker.md). This preserves exact depth but does not exclude the owner.
 
 - **Sharp distinct exponent-lift count tails.** In the odd-integer and actual prime-order valuation models, including squarefree inputs and the ordinary-only restriction, the probability of at least `k` distinct exponent-induced contributors is `exp(−(1+o(1))k log k)`. The upper bound is uniform for genuine odd parts of prime orders; the finite integer lower bound reaches `k log k≤(1−ε)log X`. [Proof](proofs/fermat-lte-sharp-contributor-count.md). Intrinsic primitive Wieferich squares are not controlled.
 
