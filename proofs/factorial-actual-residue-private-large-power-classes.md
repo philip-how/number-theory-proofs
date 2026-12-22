@@ -1,6 +1,6 @@
 # Large independent power classes of actual factorial quotient residues
 
-AI-assisted proof note, 22 December 2026. We use the [Alpöge–Anonymous–Claude number-field abc inequality, independently kernel-checked by Andrew Sutherland](https://math.mit.edu/~drew/alpoge-anon-claude/projects/13-abc-number-fields/). Specifically the published [AbcInequalityFields statement](https://raw.githubusercontent.com/AndrewVSutherland/alpoge-anon-claude/main/statements/AbcInequalityFields.lean), SharpInequalityAllDegrees, controls the absolute height of x by (1+ε) times its normalized radical plus log root discriminant, with a constant uniform for each bounded degree. We do not claim a new proof of that theorem. The conclusions concern many genuine cofactor residues at an actual exterior square owner, not a proof that no owner exists.
+AI-assisted proof note, 22 December 2026. The initial independent proof below uses the [Alpöge–Anonymous–Claude number-field abc inequality, independently kernel-checked by Andrew Sutherland](https://math.mit.edu/~drew/alpoge-anon-claude/projects/13-abc-number-fields/). Specifically the published [AbcInequalityFields statement](https://raw.githubusercontent.com/AndrewVSutherland/alpoge-anon-claude/main/statements/AbcInequalityFields.lean), SharpInequalityAllDegrees, controls the absolute height of x by (1+ε) times its normalized radical plus log root discriminant, with a constant uniform for each bounded degree. We do not claim a new proof of that theorem. The stronger main argument now recorded before §1 uses only the named rational abc statement. The conclusions concern many genuine cofactor residues at an actual exterior square owner, not a proof that no owner exists.
 
 Fix nonzero signed integer c and integer r≥2. For positive integer v let core_r(v) denote its positive representative modulo rational rth powers with prime valuations in {0,…,r−1}, and rad denote product of distinct prime divisors.
 
@@ -16,6 +16,31 @@ there is a collection of ≫_{A,c,r} p² actual canonical residues of (n!+c)/p²
 3. After discarding o(p²) labels, their classes generate a free direct product of cyclic groups of order r in Q^*/Q^{*r}; each has order r detected by private prime coordinates. More precisely this proof gives positive proportion of p² independent classes, and full direct product for any fixed composite r as well.
 
 The same construction works for moderate superpolynomial owner heights as described below. These are genuine actual-origin constraints, rather than arbitrary representations of a residue modulo p².
+
+
+## Stronger main result: direct rational abc and simultaneous exact-once rank
+
+The actual-origin equation gives a substantially stronger and simpler estimate than the three-residue argument below. It needs only the [named, independently checked rational abc inequality](https://math.mit.edu/~drew/abc-lean/), not the varying number field theorem. In the notation of §1, or at the adaptive co-divisor B of §5, write P=p², C'=n!/(B|c|), U=(n!+c)/(P|c|), F_t=n!/(Bt), and s=sgn(c). The actual canonical residue normalized by |c| is v_t=U−C'/t; its complementary carry is K_t=Bt−P, with P/4≤K_t≤3P/4. The exact equality is
+
+    P v_t = (C'/t) K_t + s.
+
+This is a rational abc triple with gcd one because s=±1; C'/t is a factorial divisor with primes ≤n. The earlier rational abc height bound gives log P=o(n log n) at every actual exterior square owner; C' has log height (1−o(1)) n log n by the adaptive construction. Also v_t≍C'/(P/B), and log(P/B)≤log H_0=o(log C') in §5. Apply rational abc directly to the displayed equality. Since log rad(C'/t)=O(n), log rad(P)≤log P, and log rad(K_t)≤log P, for any fixed positive abc slack η we get
+
+    log rad(v_t) ≥ (1/(1+η)) log(P v_t) − O(n+log P) − C_η.
+
+The bound is uniform over all the selected labels and all actual owners. Letting η tend to zero after n→∞ proves log rad(v_t)=(1−o(1))log C'. Hence log v_t−log rad(v_t)=o(log C'), and
+
+    Σ_{q : v_q(v_t)=1} log q = (1−o(1))log C'.
+
+Indeed every prime with valuation a≥2 has a≤2(a−1), so the entire repeated-prime log mass is at most twice the radical deficit. This is a pointwise statement for every valid label; no exceptional triple is needed. It controls all integer exponents simultaneously because each exact-once prime participates in every r-core.
+
+The fixed small-prime congruence mass bound in §3, with H=2P/B, is O(H log H). The label count T is ≍(P/B)ρ(log(P/B)/log y), and O(H log H)=o(T log C') throughout the range of §5. It follows that after discarding o(T) labels, each surviving v_t has a private exact-once prime >H. This proves a free abelian rank (1−o(1))T with a private valuation equal to one at each label, and therefore independence modulo **every rth power simultaneously**, including growing integer exponents r≥2. The conclusions are stronger than the triple-class threshold in the original proof below.
+
+In fact the same private coordinates can be chosen outside the union of the prime supports of *all* the true carries K_u in this co-divisor family: their combined logarithmic prime support is at most T log P=o(T log C'), and each private prime above H occurs in at most one normalized residue. Combining this extra discarded mass and the small-prime bound still removes only o(T) labels. More concretely, if every exact-once prime of a label lies below H or in that carry union, that label contributes (1−o(1))log C' to a total o(T log C'), which can happen only for o(T) labels. For the surviving labels each private coordinate vanishes on every carry and on every other normalized residue. Their normalized residue classes are independent modulo the entire carry subgroup for all integer exponents, and the generated free abelian subgroup is a direct summand with respect to these private prime coordinates.
+
+Finally for a true square owner, if the factorial reserve includes three additional powers of 2 (a negligible adjustment) then s v_t≡p^(−2) modulo 8 and modulo every odd prime q≤n, because C'/t is divisible by them. Thus every product of the signed classes s v_t is locally a unit square at all these primes, and every product of nonempty distinct selected signed classes is globally nonsquare by private parity coordinates. This local statement is specifically sensitive to the prime-square nature of P. Neither it nor the large independent residue and carry banks contradicts the existence of the original owner.
+
+The original §§1–5 below give the label construction, a weaker but more general three-residue power-radical estimate (applicable to reciprocal progressions without requiring the extra exact ±1 identity), and the private-coordinate counting details. For actual owners the direct proof just given subsumes all of their power-class bounds.
 
 ## 1. The canonical numerator
 
