@@ -122,3 +122,20 @@ No generic single exterior prime square has been excluded by these digit stateme
 The density-one result (1) also holds for \(F=b^n\), fixed \(b\ge2\), \(S=b^n+c\), and **all** actual \(p^2\mid S\) with \(p\nmid b,\ p\le n^A\) (including fixed \(p\)). Use the same leading-prefix notation with \(G_j=\log F-\log|F-P_j|\). The residual is nonzero because each prefix is a multiple of \(p\) and \(p\nmid F\). For an internal prefix, the difference between \(\log|F-P_j|=\log|R_j-c|\) and \(\log R_j\) is \(O_c(1)\), even if \(R_j\) is bounded, by the nonzero integer residual. Thus (3) holds unchanged with \(W_{s+1}=\log F\).
 
 For the spacing bound, \(B=b^{m-n}\) now has logarithmic height \(O_b(H)\). Use windows of length \(\lfloor c_0 tW_0/(\log X)^3\rfloor\), which is \(O(X/\log^3 X)\) because \(tW_0\le\log F=O(X)\). Matveev gives the lower bound \(-C_{A,b}(W_0+H)\log^3X\) for a nonzero comparison form, forcing equality as before. Distinct primes again contradict \(e_n\log p_n\asymp X\gg W_0\) by comparing valuations at \(p_n\), now without requiring \(p_n>n\). When the prime is the same, it is coprime to \(b\), and the exact equality after stripping its powers gives \(b^{m-n}\le\exp(2W_0)\). Thus \(m-n=O_b(W_0)\), not necessarily \(O(W_0/\log X)\). The larger window length exactly compensates for this difference: the total count per bin is still \(O_{A,b,c}(X\log^3X/t)\). The integrated excess jumps and telescoping argument therefore give (1) for the fixed-base power family as well. The case \(p\mid b\) is deliberately excluded.
+
+
+### Growing prime-height caps
+
+The same argument gives a continuum of unconditional density-one digit bounds. In a dyad \(X<n\le2X\), let \(W_*\ge\log X\) bound \(\log p\), and suppose \(W_*\le\min_{X<n\le2X}\log F_n\), with \(F_n=n!\) or \(F_n=b^n\) as applicable. Replace the prefix floor \(\log X\) by \(W_*\), retaining the conditions \(p>n\) in the factorial case or \(p\nmid b\) in the fixed-base case. The two prime heights in Matveev are now \(O(W_*)\), the integer coefficients still at most \(O(X\log X)\), so the comparison loss is
+\[
+       O\big(W_*^2\log X\,(U+H\log X)\big)
+\]
+for a prefix-height bin \([U,2U)\) in the factorial case, and \(O(W_*^2\log X\,(U+H))\) for fixed-base powers. Take \(t_0=W_*^2(\log X)^{1+\epsilon}\). When \(G_j/W_j\ge t\ge t_0\), use windows of length comparable to \(tU/(W_*^2\log^2 X)\), or \(tU/(W_*^2\log X)\) respectively. They contain at most \(O(U/\log X)\), or \(O(U)\) qualifying rows respectively by the same exact-equality argument. When the event is possible \(tU\le\log F_n\), ensuring the chosen window is smaller than the dyad; the prefix floor and threshold ensure its length tends to infinity.
+
+The event count per bin is thus \(O(XW_*^2\log X/t)\). After summing \(O(\log X)\) bins and integrating, the total excess over \(t_0\) is still \(O(X(\log X)^{1-\epsilon})\) and is \(o(\log X)\) per row on a density-one set. Telescoping now gives
+\[
+ \#\{\text{nonzero digits}\}\ \ge\
+ \frac{\log(\log F_n/W_*)-o(\log X)}
+      {2\log W_*+(1+\epsilon)\log\log X+O(1)}
+\]
+on those rows, with the statement vacuous if the numerator is negative. In particular for any fixed \(B\ge1\), over all allowed actual owners with \(p\le\exp((\log n)^B)\), the nonzero digit count is at least \((1/(2B+1)-\eta)\log n/\log\log n\) for any fixed \(\eta>0\), on density-one rows. A harmless constant enlargement of \(W_*\) absorbs the dyadic variation \(\log(2X)\). No additional prime distribution estimate or abc hypothesis enters.
