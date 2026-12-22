@@ -139,3 +139,48 @@ For clarity, this suffices for the common-index conclusion directly, without ass
 Because the assigned residue polynomials of the different factors are distinct irreducibles, the integral minimal polynomials of their β_E have pairwise coprime reductions (each reduction is a power of its assigned polynomial). Their resultants are p-adic units; CRT gives that the tuple (β_E) generates the entire local product O_(L_m)⊗Z_p as a Z_p-algebra. A global integral element β can be chosen with the same tuple reduction modulo p by the integral lattice identity O_(L_m)/p ≅ (O_(L_m)⊗Z_p)/p. Its power basis then spans modulo p, and by Nakayama spans the full local lattice; in particular β has full degree globally and p does not divide its index. This proves the assertion.
 
 The same CRT on the global integral lattice lets one avoid any prescribed finite set of index primes simultaneously, since each local algebra admits such a generator. New large index primes may arise elsewhere. Thus common index divisibility, or merely the existence of p-maximal generators individually, does not detect genuine primitive Wieferich square owners in the lowest plus colour D=2r, whereas the distinguished generator in (1) detects them at every tower level with their exact multiplicity.
+
+
+## 6. Exact integral coefficient ideals and the Steinitz class obstruction
+
+There is also a complementary global class-group invariant, which can obstruct arbitrary monogeneity even where the previous section rules out every common index divisor.
+
+Use normalized ideal valuations e_P=v_P(u) for primes P of O_K dividing u=ζ_D−b. All these primes are above odd rational primes, as the norm C is odd. For j=0,…,m−1 define the integral coefficient ideal
+
+    𝔞_j = prod_{P|u} P^[floor(j e_P/m)].
+
+There is an exact decomposition of the maximal order as an O_K-module:
+
+    O_L = ⊕_(j=0)^(m−1) 𝔞_j^(−1) θ^j.                       (8)
+
+Indeed localize and complete at P. The proposed basis differs from 1,θ,…,θ^(m−1) by the scalar factors π^[−floor(j e_P/m)], where π is the local uniformizer and e_P is zero if u is a unit. Every local root of X^m−u has valuation e_P/m in the normalized extension of the base valuation, so these adjusted monomials are integral in every local field factor. The sum is direct by K-linear independence of the original degree-m power basis. Its index length over the original power order is
+
+    Σ_(j=0)^(m−1) floor(j e_P/m)
+       = ((m−1)(e_P−1)+gcd(m,e_P)−1)/2                     (9)
+
+for e_P>0, and zero when e_P=0. To verify (9), writing g=gcd(m,e_P), the remainders j e_P modulo m take the multiples 0,g,…,m−g each exactly g times, so their sum is m(m−g)/2. Subtract this from e_P m(m−1)/2 and divide by m. At odd primes the length (9) is exactly the maximal-order index already proved. Inclusion and equal lengths force equality of the adjusted lattice and the maximal order. At primes above 2, all e_P=0 and the original order is maximal by the shifted Eisenstein argument. Equality at every completed place proves (8) globally (both are fractional O_K-lattices in the same K-vector space).
+
+Write brackets for ideal classes in Cl(K). The Steinitz class, namely the determinant ideal class of this rank-m projective O_K-module, is therefore
+
+    S_m = [prod_(j=0)^(m−1) 𝔞_j^(−1)]
+        = [prod_{P|u} P^(−I_P)],
+    I_P=((m−1)(e_P−1)+gcd(m,e_P)−1)/2.                     (10)
+
+For an intrinsic cyclotomic prime e_P=1 its exponent in (10) is zero, just as in the absolute index formula. For an actual repeated primitive owner p, use the unique oriented place P with ζ_D≡b mod P; (10) uses that actual ideal class, not an unspecified prime above p.
+
+Over a Dedekind domain a projective module of this rank is free exactly when its Steinitz class is trivial. Thus S_m≠1 obstructs monogeneity of L over Q by any generator: if O_L=Z[β] for an integral primitive β, then O_L=O_K[β] too, since O_K is contained in O_L, and β gives an O_K-power basis of length m. In particular the module is free. The converse (Steinitz class trivial implies monogeneity) is NOT asserted.
+
+For the sequence m=2^k this class has a simple eventual law. Define fixed integral ideals
+
+    R = prod_{P|u} P^(e_P−1),
+    C_* = prod_{P|u} P^[(e_P−2^v_2(e_P))/2].
+
+The exponents in C_* are integers, since e_P and its largest 2-power divisor have the same parity. For k≥max_{P|u} v_2(e_P) and k≥1, the gcd in (10) equals 2^v_2(e_P). Hence
+
+    S_(2^k) = [C_*] [R]^(−2^(k−1)).                         (11)
+
+Consequently the maximal orders are free as O_K-modules at every sufficiently large tower level if and only if [C_*]=1 and [R] has order a power of two (including the trivial class). For necessity compare two consecutive large levels in (11): if both classes vanish then [R]^(2^(k−1))=[C_*]=[R]^(2^k), forcing [C_*]=[C_*]^2 and thus [C_*]=1, with a 2-power killing [R]. Sufficiency follows immediately by raising that class to sufficiently large powers of two. Again this is a criterion for eventual module freeness, not for eventual field monogeneity.
+
+In particular if C is cube-free (so each positive e_P is one or two), C_* is the unit ideal and R is precisely the product of the actual oriented prime ideals with valuation exactly two. If their product has a nontrivial odd-order component in the class group, no level of this tower is monogenic over Q by ANY generator. For D=n or 2n with n odd≥3, Section 5 simultaneously shows that there are no common index divisors; this odd-class obstruction is then genuinely global rather than a single unavoidable index prime. The class condition on the actual repeated primes remains unknown and is not claimed to hold for every W owner.
+
+At m=2 there is one additional exact converse for **relative** monogeneity only. Equation (8) then reads O_L=O_K ⊕ 𝔞_1^(−1)θ, with 𝔞_1=prod_P P^floor(e_P/2). A relative power basis over O_K necessarily gives a free module and hence requires 𝔞_1 principal. Conversely, if 𝔞_1^(−1)=(γ), then O_L=O_K⊕O_Kγθ=O_K[γθ]: the element γθ is integral, and its square γ²u belongs to O_K. Therefore relative monogeneity of the quadratic level is equivalent to principality of the square-divisor ideal 𝔞_1. It does not follow that this relative generator is an absolute power generator over Z.
