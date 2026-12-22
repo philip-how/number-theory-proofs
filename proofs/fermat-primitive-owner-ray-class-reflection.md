@@ -82,7 +82,7 @@ Write \(X=2^n,N=X+1\). For each row and sign let \(\gamma_{m,\sigma}=\beta_{m,\s
      U=\gamma_{n,-1},\qquad V=\gamma_{n+1,+1},\qquad
      W=-\gamma_{n+3,-1}.
 \]
-For sufficiently large \(n\), their three quadratic squareclasses are independent. Indeed the neighboring integers \(2^n-1,2^{n+1}+1,2^{n+3}-1\) have pairwise gcds dividing fixed nonzero integers (respectively 3, 7 and 9 suffice). Their squarefree kernels tend to infinity by the earlier [dyadic kernel bound](dyadic-pell-units-and-conductors.md), so each has a private odd parity prime outside the fixed gcd support and remains independent after its parity factor of 2.
+For sufficiently large \(n\), their three quadratic squareclasses are independent. Indeed the neighboring integers \(2^n-1,2^{n+1}+1,2^{n+3}-1\) have pairwise gcds dividing fixed nonzero integers (respectively 3, 7 and 5 suffice). Their squarefree kernels tend to infinity by the earlier [dyadic kernel bound](dyadic-pell-units-and-conductors.md), so each has a private odd parity prime outside the fixed gcd support and remains independent after its parity factor of 2.
 
 For norm-one units \(A,B\) in different quadratic fields the norm of \(A-B\) from their biquadratic compositum is
 \[
