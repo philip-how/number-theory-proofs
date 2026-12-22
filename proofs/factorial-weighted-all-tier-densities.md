@@ -383,3 +383,41 @@ For equal degrees \(A=B\), the centered weighted polynomial expansion is uniform
 Truncate the local criteria at maximum low index \(a\le J\). By (12) the omitted endpoint proportion and model probability are \(O_r(e^{-c_r'J})\). The converse construction in §5 is uniform at this cutoff: \(K=\operatorname{sf}_d(L_0^h)\le\exp(O_r(J))\), hence any strict ratio \(m/n=K/G_n^d<1\) is at least \(\exp(-O_r(J))\) with gap from 1 at least \(\exp(-O_r(J))\). Thus all the required factorial arguments are distinct and ordered for \(n\in[X,2X]\) large. The finite local condition on \(q\)-free valuations is periodic modulo \(\mathcal Q=(\prod_{p\le J}p)^q=\exp(O_r(J))\); select precisely the accepted residue classes modulo this period with no small \(q\)-th prime-power divisor. Counting \(q\)-free integers in these classes by Möbius inversion over the remaining \(q\)-th power divisors, coprime to \(\mathcal Q\), gives the corresponding finite-model density with error \(O(\mathcal Q X^{1/q})=X^{1/q+o(1)}\). Indeed each allowed class has \(O(1)\) rounding per divisor \(d\le(2X)^{1/q}\), and the remaining main-series tail is \(O(X^{1/q})\). The elementary count of primes \(O(X/\log X)\) and excluded pure \(q\)-power-kernel cases \(d=1,2\) in the construction of weight \(2r\) are also negligible at the target rate.
 
 These estimates prove (14) on a dyad. Sum over dyadic ranges with scale at least \(\sqrt X\) (where the logarithmic rate is comparable to that at \(X\)) and bound smaller endpoints trivially. The argument uses only the unconditional inputs of the density theorem; the separately proved subpolynomial first-tier asymptotics using certified abc and field counting are not needed for this rate.
+
+
+## 9. A power-of-log rate via coprime large-prime labels
+
+A stronger upper-block argument gives a power-of-log error for all the density limits, and in fact applies to representations of **any fixed bounded total weight**. In (14) one may replace the error by
+\[
+                    O_r\!\left(X(\log X)^{-\eta_r}\right)
+                    \qquad\text{for some }\eta_r>0.            \tag{19}
+\]
+This improvement uses the same unconditional analytic inputs and no new conjectures. The following proof was independently audited in the AI research process.
+
+Fix \(r\) and a total weight bound \(W\). By the short nonzero-profile theorem, the support of the profile modulo \(r\) has size at most \(L_X=\exp((\log X)^{2/3+o(1)})\) on \([X,2X]\). It is a union of at most \(W\) contiguous components; each may contain several different nonzero weights. The upper component ends at \(n\) since its top weight is nonzero. Put \(H=\lfloor(\log X)^{1/10}\rfloor\) and fix \(0<\alpha<1/10\).
+
+Choose a large fixed cutoff \(B\), to be specified below, and put \(P_B=\prod_{p\le B}p\), \(\rho_B=\prod_{p\le B}(1-1/p)\). In the long interval \([X,2X]\), a positive proportion \(\gg\alpha\rho_B\) of the labels \(u\) satisfy
+\[
+                  (u,P_B)=1,\qquad
+                 \exists p>X^{1-\alpha}:\ p\mid u.             \tag{20}
+\]
+Indeed, sum over cofactors \(1\le a\le X^\alpha/2\), \((a,P_B)=1\), and primes \(X/a\le p\le2X/a\). They exceed the threshold in (20), and are unique large prime divisors since their squares exceed \(2X\). For fixed \(B\) the harmonic sum over those cofactors is \(\rho_B\alpha\log X+O_B(1)\); the prime number theorem on \([X/a,2X/a]\) gives at least a fixed constant times \(X/(a\log X)\) primes, uniformly in this range. This proves the stated long proportion, with an absolute lower constant.
+
+The indicator of (20) is the difference of two multiplicative functions into \([0,1]\), namely
+\[
+    1_{(u,P_B)=1}
+       -1_{(u,P_B)=1,\ P^+(u)\le X^{1-\alpha}} .
+\]
+Apply Matomäki–Radziwiłł Theorem 1 separately to each with \(h=H\) and a **fixed** tolerance small compared to \(\alpha\rho_B\). Its additive \(O(\log\log H/\log H)\) tends to zero. The exceptional proportion is \(O_{B,\alpha}((\log X)^{-\eta})\) for some \(\eta>0\) (the two terms are \((\log H)^{1/3}/(\delta^2H^{\delta/25})\) and \(1/(\delta^2(\log X)^{1/50})\)). Thus, outside that exceptional set and negligible boundary losses, the last \(H\) labels of each endpoint contain at least \(c_0\alpha\rho_B H\) labels satisfying (20), with \(c_0>0\) absolute.
+
+Suppose the upper nonzero component spans at least \(H\) labels. For each of those labels \(u=ap\) with (20), the prime \(p\) divides it exactly once and does not divide any other label of the upper component, since \(p>L_X\). Its upper weight is nonzero modulo \(r\), so the power condition forces at least one label \(v\) in a lower nonzero component to be divisible by \(p\) with nonzero weighted residue. Choose one such lower label per upper label. Write \(v=tp\), where \(1\le t<a\le 2X^\alpha\), using \(v<u\). Its ratio \(v/u=t/a\) has denominator at most \(2X^\alpha\).
+
+If two upper labels \(u,u'\) are assigned to the **same** lower component, then \(|v-v'|\le L_X\), \(|u-u'|\le H\), and
+\[
+                   |v/u-v'/u'|=O(L_X/X)=o(X^{-2\alpha}).
+\]
+Distinct rational numbers with positive denominators at most \(2X^\alpha\) are at least \(1/(4X^{2\alpha})\) apart. Thus all such ratios in a given lower component must be the *same* rational number \(t/a\), in lowest terms with denominator \(D\ge2\). This denominator divides each assigned upper label, since the corresponding lower label is integral. Their coprimality with \(P_B\) forces \(D>B\). Each used lower component therefore accounts for at most \(H/B+1\) of the upper labels in the \(H\)-interval. The same bound also covers a component receiving just one assigned label.
+
+There are at most \(W\) lower components, so the total number of assigned labels is at most \(W(H/B+1)\). By Mertens' theorem \(\rho_B\asymp1/\log B\); choose a fixed \(B=B(W,\alpha)\) so large that \(W/B<c_0\alpha\rho_B/2\). For large \(X\) this contradicts the \(c_0\alpha\rho_B H\) labels supplied by (20). Consequently the endpoints admitting **any** representation of weight \(\le W\) with upper nonzero-component length at least \(H\) form a set of size \(O_{r,W}(X(\log X)^{-\eta_{r,W}})\). Unlike the adjacent-pair determinant argument, this does not require just one lower long-index block; it allows all bounded numbers of lower components.
+
+To deduce (19), take \(W=3r\). This replaces the varying-\(\alpha\) upper-tightness estimate of §8 by a power-of-log saving, with the same \(H=J\). The weight-below-\(2r\) and missing-plateau exceptional counts can also be strengthened: use the large-prime threshold \(Y=\exp((\log X)^{3/4})\), which exceeds \(L_X\) by the support-scale theorem. Lack of an exact-once prime \(>Y\) implies either a prime square above \(Y\) or smoothness to \(Y\). The first count is \(O(X/Y)\); for the second, the fractional moment with \(\sigma=1/\log Y\) in §8 gives \(O(X\exp(-c(\log X)^{1/4}))\). Both are much smaller than the power-of-log error. All remaining steps of §8 (lower tightness once the upper length is at most \(J\), bounded-degree profiles, local model truncation and CRT counting) retain the same stronger savings displayed there, so (19) follows. Only the Matomäki–Radziwiłł exceptional proportion in this argument imposes the final slow power-of-log rate.
