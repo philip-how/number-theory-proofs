@@ -166,3 +166,17 @@ The 108-digit residual is composite and has not been split, despite bounded tria
 ### Additional exact isolated rows (22 December, later pass)
 
 Independent exact factorization has now verified that `86!+209`, `87!+209`, and `89!+209` are squarefree. The [static ECPP certificate](../checks/factorial-c209-rows-86-87-89-ecpp.gp) records every factor, certifies each prime, and checks distinctness and the exact product. These supplement the other isolated rows above; the consecutive certified prefix remains 1–75, because row 76 is still unresolved. No new square witness or all-integer assertion is claimed.
+
+
+### Five-million-row singleton-contact windows for eight unresolved residuals
+
+For each of the rows \(n=76,78,79,82,83,84,88,90\) let \(R_n\) be the residual after removing the known distinct exact-once prime factors of \(n!+209\) as listed in the checker. These are still composite; their factorizations and unrestricted squarefreeness are not certified.
+
+Nevertheless there is a substantial exact finite restriction on any unknown factor:
+\[
+ \gcd(R_n,m!+209)=1 \quad
+   (1\le m\le n+5{,}000{,}000,\ m\ne n).
+\]
+For the backward rows this was checked directly. For \(m=n+h\), let \(A_h=\prod_{j=1}^h(n+j)\pmod{R_n}\). Since \(n!\equiv-209\bmod R_n\) and \((R_n,209)=1\), the desired gcd is exactly \(\gcd(R_n,A_h-1)\). Iterating the transfer and taking one batch product gcd per 4096 consecutive \(h\)'s proves every gcd is one. An independent exact Python implementation, using batch size 8192, verified all eight full forward and backward ranges. The [GP checker](../checks/factorial-c209-residual-private-contacts.gp) includes the exact factor identities/primality of the known factors and residual compositeness; the [Python checker](../checks/factorial-c209-residual-private-contacts.py) independently verifies the transfer contacts.
+
+Thus *any* putative prime-square owner in these remaining residuals is a genuine singleton throughout that finite window, even at ordinary prime depth in every other row. This is a finite barrier to methods relying on shared owners. It is not a squarefreeness certificate for any unresolved residual and does not extend the consecutive certified prefix.
