@@ -118,3 +118,14 @@ The exact [Node.js checker](../checks/factorial-square-transfer-energy.cjs) coun
 | 10007 | 2973 | 1223 | 1750 | 3 |
 
 The off-reflection ratios are consistent with linear growth near \(p/6\); for independent uniformly random unit labels at each transfer length the total number of candidate unordered pairs divided by \(p(p-1)\) is \((p-2)/6\), before discarding the reflection candidates (whose contribution to this random benchmark is \(O(1)\)). That is merely a reference heuristic, not a bound on these structured products. The finite calculation and criterion (1) identify a concrete next target; they do not prove (2).
+
+
+### Two further short-length and distribution consequences
+
+The Eisenstein obstruction for length three actually gives \(N_3(p)=0\) on a density-one set of primes. A norm of an Eisenstein integer has even valuation at every rational prime \(q\equiv2\bmod3\). For each auxiliary prime \(q\equiv11,17\bmod24\), the congruence \(2p^2+1=0\bmod q\) has two nonzero roots (since \((-2/q)=1\)); each has a unique lift modulo \(q^2\). Thus the forbidden condition \(v_q(2p^2+1)=1\) occupies \(2(q-1)\) of the \(q(q-1)\) reduced classes modulo \(q^2\). For any finite bank of these auxiliary primes, CRT and the prime number theorem in the resulting fixed progression bound the upper relative prime density allowing a norm by \(\prod_q(1-2/q)\). Letting the finite bank grow makes this product tend to zero by divergence of the reciprocal prime sums in these two progressions. For length four, the exact count of all unordered pairs is \(\mathbf 1_{(5/p)=1}\) for \(p>5\): among the two roots of \(U^2=5\bmod p\) exactly one representative \(0<U<p\) is odd; it cannot equal 1 or 3, so it and \(2p-U\) give precisely the valid reflected pair. There are no off-reflection pairs.
+
+For the general one-label estimate (3), let \(C_h=|S_h|\) in a full start range, with a chosen target per lag. Selecting only the lags with \(C_h\ge t\) gives
+\[
+ \#\{h:C_h\ge t\}\ll\min(p,p^4/t^5)
+\]
+for sufficiently large absolute \(t\). Consequently \(\sum_h C_h^j\ll_j p^{1+3j/5}\) for \(1\le j<5\), with \(\ll p^4\log p\) at \(j=5\). The analogous two-label estimate gives tail \(\min(p,p^3/t^4)\) and moments \(O_j(p^{1+j/2})\) for \(1\le j<4\). These are direct consequences of the arbitrary-lag bounds, not a solution of the off-reflection energy conjecture.
