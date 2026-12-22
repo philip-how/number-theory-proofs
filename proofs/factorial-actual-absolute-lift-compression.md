@@ -88,3 +88,60 @@ There is also an endpoint covering any fixed a<1/12 at prime ceiling P=exp(a (lo
     log j! + j log(B/|S|) + O(j+1) = (2h+o(1))L < L/3,
 
 using B^j≤P² with negligible rounding loss. Again the actual-contact transfer excludes o(X) rows and the simultaneous common thinning works (the pool is much larger than (log P)²). The resulting nonzero numerator has log height O((log n)³/loglog n). In this endpoint range the pool support is polynomial in n but strictly below n; every selected prime is therefore a unit modulo each applicable exterior owner. These are further exact compression ranges, not estimates for the frequency of a zero absolute carry digit.
+
+## An integer matrix certificate from ordinary CRT and Bézout
+
+There is a more direct algebraic representation with polynomial-size integer numerator. Its significance is integrality and exact noncommutative telescoping using ordinary prefix labels, not a stronger rarity estimate: one can also obtain small modular numerators by directly inverting ordinary representatives modulo p².
+
+Fix n≥2, p>n, p∤c and an ordinary contact n!≡−c mod p. Put r_i=i! mod p, D_i=diag(i,1/i), T_0=[[1,0],[1,1]], T_n=diag(−c,−1/c)T_0. For each 1≤i<n choose T_i=[[a_i,b_i],[d_i,e_i]] in SL₂(Z) reducing to diag(r_i,r_i^(−1))T_0 mod p, with i+1 dividing d_i.
+
+This can be constructed at polynomial height using only CRT and Bézout: choose 1≤a_i≤p(i+1) with a_i≡r_i mod p and a_i≡1 mod(i+1). Then choose 1≤t_i≤p a_i with t_i≡(i+1)^(−1)r_i^(−1) mod p and t_i≡1 mod a_i; put d_i=(i+1)t_i. The first column is primitive. Solve a_i e_i−b_i d_i=1 by Bézout with entries of polynomial size, and add a multiple k of the first column to the second, 0≤k<p, making b_i≡0 mod p. The required residue of e_i follows from determinant one. No factorial-prefix inverse modulo p² is computed.
+
+Define A_i=T_i^(−1)D_i T_{i−1}. Each A_i≡I mod p in the p-integral rational matrix ring, and the ordered product telescopes exactly:
+
+    A_n A_{n−1}⋯A_1 = T_0^(−1) diag(−n!/c,−c/n!) T_0.
+
+The (11) entry is −n!/c. Writing A_i=I+p E_i, reduction of this exact product modulo p² shows that p²|n!+c iff Σ_i (E_i)_{11}≡0 mod p. For i<n,
+
+    (A_i)_{11}=e_i i a_{i−1}−b_i d_{i−1}/i
+
+is integral, since i divides d_{i−1} (also at i=1). For i=n the value is −n a_{n−1}/c. Therefore C=c Σ_i((A_i)_{11}−1)/p is an integer of polynomial height in n,p (fixed c), and p²|n!+c iff p|C.
+
+If C=0, right-multiply T_1 by U=I+p E_{12}. This preserves all requirements and the first column. It replaces A_1 by U^(−1)A_1 and A_2 by A_2U; the tracked entry of the latter stays fixed, while the former changes by −p(A_1)_{21}. Here (A_1)_{21}=a_1−d_1≠0 because a_1 is odd and d_1 is even. Thus C changes by a nonzero integer multiple of p and remains polynomial in height. This works at all exterior primes, with no exceptional-prime sieve.
+
+There is also a shared-prefix variant independent of the eventual signed shift c. Choose all T_i as above for 1≤i<p, without terminal replacement, and S_n=Σ_{i≤n}((A_i)_{11}−1)/p∈Z. The actual product now equals T_n^(−1)diag(n!,1/n!)T_0; its (11) entry is e_n n!−b_n/(n!). Hence on the ordinary branch x≡r_n mod p the actual x=n! is the unique root modulo p² of
+
+    e_n x²−(1+p S_n)x−b_n≡0 mod p²
+
+whose derivative there is 1 mod p. For any signed shift with ordinary contact x≡−c, the actual square test is p²|e_n c²+(1+p S_n)c−b_n. The coefficients are determined by a common ordinary prefix path for all n,c at a fixed p. They still depend on p. Forcing all interior diagonal carries to zero only moves the actual depth-two digit into a_i≡i! modp²; it is not a way to erase the canonical phase.
+
+## Smooth rational sections with an exact zero real-profile
+
+A complementary theorem balances the carry almost exactly in the real embedding, while preserving the true ordinary congruences. Fix K>1, J>0 and X≤n<2X, P=(2X)^K. On density-one rows, for every exterior ordinary contact p≤P one can choose rational actual prefix lifts (as in the scalar carry formula) such that their nonzero real carry sum S satisfies |S|≤P^(−J). The reduced denominator is supported on polylogarithmic primes to bounded powers, together with a bounded number of explicit rational profile factors of total logarithmic height O_c(log n), independently of the requested fixed J.
+
+The residue-section input is the classical hybrid multiplicative large sieve (Gallagher, [A large sieve density estimate near σ=1](https://doi.org/10.1007/BF01403187), Theorem 3). It gives
+
+    Σ_{p≤P} Σ_{χ nonprincipal mod p} ∫_{−T}^T |Σ_{m≤N} a_m χ(m)m^{it}|² dt
+       ≪ (P²T+N) Σ|a_m|²,    T≥1.
+
+For precision V>0 put η=P^(−V), B=(log P)^A, A>3K(2+V) and A>2, and take r=ceil((2+V)log P/log B). Let Z_χ(t) be the elementary symmetric coefficient of degree r in χ(q)q^{it} for primes q≤B. It is a Dirichlet polynomial with coefficients 1 on the distinct-prime products, N=B^r≥P²/η, and number R_0=binom(π(B),r) of terms. Its normalized moment cost has log(N/R_0)≤((2+V)/A+o(1))log P, by Stirling and r²/π(B)=o(1).
+
+Let w(v)=(1−|v|/η)_+, whose Fourier transform is nonnegative and bounded by O(η(1+η|t|)^(−2)), with consistent Fourier normalization. The hybrid sieve, splitting the integral at 1/η and then dyadically, bounds the sum of normalized nonprincipal weighted integrals by O(η N/R_0). The principal normalized integral is ≫η/log P, since at |t|≤c/log P all product phases (log product≤O(log P)) are uniformly close. Markov therefore excludes at most P^((2+V)/A+o(1)) primes for which total nonprincipal contribution exceeds half the principal. On good primes Fourier inversion and multiplicative orthogonality give for every unit x a positive sum of w(log(a/b)) over pairs of distinct-prime products with a/b≡x mod p: this is exactly the expansion of the weighted integrals of |Z_χ(t)|². Each a,b is squarefree and supported on the common polylog pool, and the positive rational lift satisfies |log(a/b)|<η. The fixed-prime actual-contact bound removes o(X) rows in the entire polynomial prime range by the choice of A. This proves simultaneous ultra-near-real-unit ordinary representatives on the retained rows.
+
+To turn them into an exact rational zero-profile, let n≥6 and define the rational p-unit Q_* = −(n−3)(n−2)(n−1)n/c. Prescribe ideal ratios A_i^*=i for i≤n−4, except optionally use A_1^*=s, A_2^*=2/s where s=1 or3. Their product is unchanged and their sums differ by 2/3, so choose s to make R=n−Σ_{i≤n−4}A_i^* a p-unit (also nonzero over Q). Choose w∈{1,2,3} with w²≠Q_* mod p and put u=(w−Q_*/w)/R. Prescribe the last four ratios
+
+    (u, −u, w/u, −Q_*/(wu)).
+
+They are all p-units, sum to R and product to Q_*. Define τ_0=1 and τ_i=iτ_{i−1}/A_i^*. Thus τ_n=−c, the ideal total carry is exactly zero, and only O(1) intermediate τ_i differ from 1, all with polynomial height independent of V,J. Signed profile lifts cause no difficulty.
+
+Replace each interior τ_i by t_i=τ_i v_i where v_i is a near-unit positive rational lift of the actual ordinary residue i!/τ_i. With V=J+O_c(1) sufficiently large, the real carry S is within P^(−J)/2 of zero by polynomial bounds on the profile factors and the small relative lift errors. If S=0, take a near-unit rational v representing −1 mod p and set h=v²≠1. At the intermediate index between the opposite-sign ratios u and −u, replace t_i by h t_i. The two changed ratio contributions have change
+
+    ((h^(−1)−1)A+(h−1)B)/p,
+
+where A,B have opposite signs as in the profile. Both terms have the same strict sign, so the change is nonzero. As h is near one to the chosen precision, the carry still satisfies 0<|S|≤P^(−J). All ordinary congruences are exact.
+
+If D_red is the reduced positive denominator of S, its prime support is as stated (a bounded power of each pool prime suffices because each numerator/denominator lift is squarefree and the one adjustment squares a lift). The scalar square condition is exactly that the reduced numerator be divisible by p. In particular an actual square owner imposes
+
+    D_red ≥ p P^J,
+
+and outside the O_c(log n) logarithmic profile-factor cost the small-prime supported denominator must have at least J log P+log p−O_c(log n) log mass. This is a genuine square-depth-specific lower bound for precisely balanced ordinary sections. The allowed smooth support is nevertheless large enough to satisfy that lower bound; no conflicting upper estimate is known. The real closeness alone cannot control the actual p-adic phase or give a small integral nonzero carry.
