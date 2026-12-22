@@ -163,7 +163,7 @@ Fix an integer \(r>3\), and set
 \[
  Y=\min(X,X\log X/H_X),\qquad L_H=\max(0,\log(H_X/\log X)).
 \]
-For some constant \(C=C_{c,K,\beta,r}\), there is a set of at most \(O_r(Y^{1/r}\log X)\) prime coordinates such that every nontrivial positive rational of the specified height missing those coordinates, unit modulo \(M_n\), satisfies simultaneously for \(X\le n\le 2X\)
+For some constant \(C=C_{c,K,\beta,r}\), there is a set of at most \(O_r(Y^{1/r})\) prime coordinates such that every nontrivial positive rational of the specified height missing those coordinates, unit modulo \(M_n\), satisfies simultaneously for \(X\le n\le 2X\)
 \[
  \boxed{\log\operatorname{ord}_{M_n}(U)
  \ge \log M_n-nL_H-CX.} \tag{10}
@@ -192,12 +192,12 @@ At a fixed such \(q\), suppose \(s\) members of an independent list of exception
  \binom{s+r-1}{r}\le q-1,\qquad
  s\le(r!q)^{1/r}.
 \]
-Sum (11) over an independent list as before. The local multiplicative rank bound is now \(O_r(Y^{1/r})\), so the full rank of all low-order rational exceptions is \(O_r(Y^{1/r}\log X)\). Project onto that many prime coordinates as in Section 2. This proves (10), without asserting that the full union of the exceptional supports is small.
+Sum (11) over an independent list as before. The weighted sum of local bounds has the sharper estimate \(\sum_{q\le Y} O_r(q^{1/r})a_q(2X)\log q\ll_r X\sum_{q\le Y}q^{1/r-1}\log q\ll_r XY^{1/r}\), by partial summation of Chebyshev's bound. Dividing by the required weight \(X\) in (11) gives full rank \(O_r(Y^{1/r})\). Project onto that many prime coordinates as in Section 2. This proves (10), without asserting that the full union of the exceptional supports is small.
 
 Delete the actual factorial rows with an exterior prime divisor in this coordinate set. By the fixed-prime contact argument the total deletion is
 \[
- O_{c,K,\beta,r}(X^{2/3}Y^{1/r}\log X)
- \ \le O_{c,K,\beta,r}(X^{2/3+1/r}\log X)=o(X).
+ O_{c,K,\beta,r}(X^{2/3}Y^{1/r})
+ \ \le O_{c,K,\beta,r}(X^{2/3+1/r})=o(X).
 \]
 On every retained row, for **every** actual exterior divisor \(u>1\) with \(u^e\mid n!+c\) and \(\log u\le H_X\), composite as well as prime, (10) applies. The sign and powering loss for its normalized cofactor is at most \(\log(2e)=O_c(\log X)\), absorbed in \(O(X)\), so
 \[
