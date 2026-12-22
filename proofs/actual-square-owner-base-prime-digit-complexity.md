@@ -139,3 +139,22 @@ The event count per bin is thus \(O(XW_*^2\log X/t)\). After summing \(O(\log X)
       {2\log W_*+(1+\epsilon)\log\log X+O(1)}
 \]
 on those rows, with the statement vacuous if the numerator is negative. In particular for any fixed \(B\ge1\), over all allowed actual owners with \(p\le\exp((\log n)^B)\), the nonzero digit count is at least \((1/(2B+1)-\eta)\log n/\log\log n\) for any fixed \(\eta>0\), on density-one rows. A harmless constant enlargement of \(W_*\) absorbs the dyadic variation \(\log(2X)\). No additional prime distribution estimate or abc hypothesis enters.
+
+
+### Stronger pointwise bound for a fixed-base power backbone
+
+For \(F=b^n\) there is no need for row comparison at all. For every leading prefix \(P_j=A_jp^{e_j}\) of an actual \(p^2\mid b^n+c\), \(p\nmid b\), the three-logarithm expression
+\[
+                        n\log b-e_j\log p-\log A_j
+\]
+is nonzero by its rational equality test modulo \(p\). Matveev applied directly, with the fixed first logarithmic height, gives
+\[
+        G_j=\log F-\log|F-P_j|
+                   \ll_{b,c}(1+\log p)(1+\log A_j)\log(2n).
+\]
+For a prefix not close to \(F\) the same bound is trivial. Set \(W_j=\max(1,\log p,\log A_j)\), \(W_{s+1}=\log F\); (3) with error \(O_c(1+\log p)\) is valid. It follows that every transition satisfies \(W_{j+1}\le C_{b,c} W_j(1+\log p)\log(2n)\), including the final residual \(-c\). Telescoping, with \(W_1=\max(1,\log p)\), yields the pointwise bound
+\[
+   s\ \ge\ \frac{\log(\log F/\max(1,\log p))}
+                {\log\big(C_{b,c}(1+\log p)\log(2n)\big)} .
+\]
+In particular **every** actual \(p^2\mid b^n+c\), \(p\nmid b\), with \(p\le n^A\) has at least \((1/2-o(1))\log n/\log\log n\) nonzero base-\(p\) digits, uniformly; for \(p\le\exp((\log n)^B)\), \(B\ge1\) fixed, the coefficient is \(1/(B+1)\). This improves the preceding density-one result in the fixed-base case. It is entirely unconditional.
