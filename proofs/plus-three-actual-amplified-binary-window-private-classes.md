@@ -56,3 +56,37 @@ then small-prime log mass is o(H n). All other exact-once primes q>P are private
 Without the ordinary lifting identity, the first section still produces T distinct k-values (one full true period); take a fixed-z class and select at most δ n/log P of its labels, with small fixed δ>0. For different k,k' with the same z, gcd(Qk−z,Qk'−z)≤|z(k−k')|, since any common divisor divides the corresponding cross-linear combination. The sum of log pairwise gcds against any one selected label is at most O(δ n). Its private exact-once mass is therefore ≥(1−O(δ)−o(1))n log2. This gives rank ≫_δ min(T,n/log P) even at nonordinary owners. Moreover d≫(log P)^2 at a common-Wieferich square owner: 2 and −3 both belong to the same subgroup of order d modulo P, and a box of integer exponents of side O(√d) creates a nontrivial multiplicative relation; its nonzero cleared numerator has log height O(√d) but is a multiple of P. At other ordinary primes the stronger bound in §2 applies. Thus independent window banks are available even in the otherwise problematic common-Wieferich branch, subject to the genuine period size.
 
 The rank statements are necessary properties of actual windows, arising from the original owner and the exact +3 relation. Long amplified cofactors and linear families of rough quotients can support huge independent banks without violating known number-theoretic estimates. In particular these calculations do not establish a contradiction to a square owner, or squarefree infinitude for the fixed shift.
+
+## 4. A randomized private-prime selection gives a larger global rank
+
+The ordinary-owner rank can be improved even with no condition on the residual index. From each tame residue group retain one of its three fixed-z intervals of length ≍p and discard o(p) labels whose exact-once prime log mass above p is less than a fixed positive multiple of n, as in §2. These bounds are uniform in the tame residue; there are `M\gg pd` retained windows. Discard duplicate proportional labels k/z (each rational class can occur at most three times, so still M≫pd). For two distinct remaining labels (k,z),(l,w), every common prime divides the nonzero determinant
+
+    w k−z l,    |w k−z l|<3P.
+
+Hence every prime q>3P is private in the entire bank. Any pair of labels shares at most two primes q>p: three distinct such primes have product >p³>3P. Also each q>p divides at most one row of each chosen tame-residue interval, hence at most d rows total.
+
+Set K=floor(c n/log(3P)) for sufficiently small absolute c>0; then K→∞ by the actual abc height cutoff. If a row has no exact-once prime above 3P, its retained mass supplies at least K distinct exact-once primes q∈(p,3P]. Select each row independently with probability
+
+    θ = c_0 min(1, log K/d)
+
+for a small fixed c_0, say 1/10. Condition on selecting a particular row v. For each of its chosen K primes q let N_q be the set of other rows divisible by q, so |N_q|≤d. The indicator I_q that q is private in the selected set has expectation (1−θ)^|N_q|≥K^(−a), where a=c_0/(1−c_0)<1/3. For a pair of primes q,q', their covariance is bounded above by
+
+    (1−θ)^(−s)−1 ≤ (s/d)((1−θ)^(−d)−1) ≤ (s/d) K^a,
+
+where s=|N_q∩N_q'|; the first inequality is convexity on [0,d]. Every other row belongs to at most two of the N_q since it shares at most two such large primes with v. Consequently Σ_{q<q'}|N_q∩N_q'|≤(1/2)Σ_q|N_q|≤Kd/2. The variance of Σ I_q is O(K^(1+a)) and its mean at least K^(1−a). Chebyshev therefore bounds the chance of no private coordinate by O(K^(−1+3a))=o(1). A row with a globally private prime already succeeds whenever selected.
+
+Averaging over selections shows that some selection has ≫θpd good rows; deleting the non-good selected rows keeps their private exact-once coordinates. We conclude independence simultaneously modulo every power of rank at least
+
+    Ω(p min(d, log(n/log p))).
+
+This improves the previous Ω(p) guarantee for all ordinary exterior owners, without a low-index hypothesis, and still does not say that such owners fail to occur.
+
+For a stronger bound in certain intermediate index ranges one can choose a cutoff H>p before the randomized selection. The small-prime log mass over all retained banks up to p is O(pd log p); for p<q≤H the count of possible k in a congruence class within [1,P] is ≤min(d,P/q+1) per z. Their tame residues are distinct once q>p, agreeing with the at-most-one-per-bank property. Summing log q and splitting at P/d gives an upper bound
+
+    O(pd log p + P + P max(0,log(Hd/P))).
+
+If p/d=o(n), put H=min(3P, (P/d)exp(κ n d/p)) for sufficiently small fixed κ>0; this is ≥p. The last display is at most a sufficiently small fraction of total exact-once log mass when κ is small. After discarding at most a fixed small fraction of labels, each surviving row still has mass ≫n above H. If H=3P the remaining primes are globally private. Otherwise every medium prime q∈(H,3P] meets at most O(min(d,P/H+1)) rows, and the preceding probabilistic argument works with this smaller degree (the pair overlap bound is still two). This supplies a further rank interpolation at least a constant times
+
+    min(pd, p exp(κ n d/p) log(n/log p)),
+
+with constants adjusted for the cutoff and degree rounding, under that index condition. All these are statements about a true owner's window bank, not estimates for the frequency of owners.
