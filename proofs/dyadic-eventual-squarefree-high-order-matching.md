@@ -108,3 +108,34 @@ where the restricted count imposes `r≡b mod h` on the least positive tame cont
 Thus if `liminf W_2(X)/log_2 X<λ_(c;b,h)`, infinitely many different ordinary primes each supply infinitely many exact depth-e hits **in this specific progression**, for every fixed positive e. Excluding the finitely many primes dividing h, pass to exponent parameter `n=b+hk`; the ordinary order lift for base `2^h` still grows by p at every step, so the lifts stay in the given progression.
 
 For example, if `gcd(h,4m)=1` the coefficient is `λ(c)/h` in every class. For an odd fourth-power c with m=1, taking `n≡2 mod4` still gives coefficient 1, because the two half-size factors supply four times the unweighted height capacity on a quarter of the rows. If instead m is an odd prime and c is not a fourth power, taking either parity gives `(2+1/(m(m−1)))/2>1`.
+
+## 6. A sharper cohort bound for powers of one constant
+
+Fix an odd integer `c>1` and a finite nonempty set `K` of positive odd integers. For each k∈K consider the shift `c^k). Suppose the union of ordinary prime factors of these sequences is finite. With `k_max=max K`, count only Wieferich primes p≤X that have, for **at least one designated shift** `c^k), a true least positive tame contact r satisfying
+```
+v_p(2^r+c^k)=1,
+ord_p(2)>r(log log r)^(1/2−ε),
+r≤2k_max log_2 X.
+```
+Then the liminf of this count divided by `log_2 X` is at least
+```
+Λ(c,K) = (1+3·1_{c is a fourth power}/4)
+         × sum_{b,e≥1 : be divides at least one k∈K} φ(b)/(b φ(e)).
+```
+There is again an error of `O_(c,K,ε)(log X/(log log log X)^ε)` in the count. In particular, if the k are distinct odd primes then the sum equals
+```
+1 + sum_{k∈K} [1+1/(k(k−1))],
+```
+rather than the unconditional coefficient `|K|/2` in the earlier unweighted raw-Wieferich cohort criterion. The new estimate is restricted to this multiplicatively dependent cohort and uses the checked abc input.
+
+**Proof of the distinct labels.** Work on all rows up to `N=floor(2 k_max log_2 X)` for all shifts together. The effective-abc discarded logarithmic mass bound from §1 is additive over this fixed finite family. With `D=N L(N)^(1/2−ε)`, choose only exact valuation-one Wieferich primes of order d>D; for sufficiently large N in particular `d>k_max N`.
+
+If such a p divides rows n_i,n_j for shifts `c^(k_i),c^(k_j)`, raising the two tame identities to the opposite k and dividing gives
+```
+2^(k_j n_i−k_i n_j) ≡ 1 mod p
+```
+since both k are odd. Hence `d|k_j n_i−k_i n_j`; the absolute difference is at most `k_max N<d`. Thus the two rational quotients `n_i/k_i,n_j/k_j` are exactly equal. Write the common quotient in lowest terms as a/b. At any shift with this quotient, the row factors have the form `Φ_(2e)(2^a,c^b)` with `e|k/b`. A prime outside the fixed primes dividing `2c·product K` that divides such a factor has exact order `2e` for `2^a/c^b mod p`. This follows by separability of `Z^(2e)−1` in characteristic p and its cyclotomic factorization. Thus p cannot be assigned to two different e at the same reduced quotient. For an Aurifeuillian split factor at the same a,b,e, a prime cannot divide both pieces outside the fixed nonzero resultant: view the pieces as two distinct rational polynomial factors in `X=2^((a−2)/4)` with constant B determined by b and c as in §2. The finite excluded primes are absent for large N because p>d>D.
+
+For each pair (b,e) with be dividing some k, fix one such k to represent *all* labels (a,b,e) for that pair, and use row `n=a k/b` in that shift. The condition `gcd(a,b)=1` ensures that `gcd(n,k)=k/b` and that this is indeed the reduced quotient. For each label use its one whole polynomial factor, or both of its split factors if `c` is a fourth power and `a≡2 mod4`; because b and `k/b` are odd, both relevant fourth-power and row-congruence conditions hold exactly in this case. The argument above makes all chosen primes distinct across these labels and split components. At the selected k, its representative n lies in `1≤n≤N<d` and therefore is its least positive tame contact in that very shift.
+
+**Counts.** The unsplit factor has log size `φ(e) a+O_{c,K}(1)` in base two, with a of density `φ(b)/b`. Thus the eligible `a≤(log_2 X−C)/φ(e)` supply `φ(b)/(b φ(e))` times `log_2 X` up to an additive constant. For a split label, use both factors up to twice that cutoff, in the one-quarter subclass `a≡2 mod4`; since b is odd this subclass is independent of `gcd(a,b)=1`. Splitting therefore multiplies the total by 7/4. All representative rows are below N. After excluding `a<N/L(N)^ε`, any label with no surviving prime loses `≫_{c,K} N/L(N)^ε` log mass. The factors represented in any one row are distinct factors of that row's value, so each discarded prime occurrence is charged at most once there. By §1 the number of lost factor labels is `O_{c,K,ε}(N/L(N)^ε)`. This proves the count.
