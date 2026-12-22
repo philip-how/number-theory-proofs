@@ -126,3 +126,58 @@ But the polynomial on the left, at variable \(z\), is divisible by \(z^E\) by th
 and for \(E\to\infty\) there is the sharper bound with \(a+g\) in place of \(a+Eg\). These follow by the same floor/ceiling and two-Padé arguments applied to \(A\equiv\sigma B c_0^j(1-p/c_0)^j\bmod p^E\). For bounded \(E\), violation gives \(j_0(a+Eg)\le(E-\rho)L\) and \(j_0g\le(1-\rho/E)L\). Use the floor if \(\log B+j_0g\le(1-\eta)L\); otherwise use the ceiling as before, where \(\log A\le j_0(a+g)+\eta L+o(1)\) and \(jg\le(1-\rho/E)L+O(1)\). With sufficiently small fixed \(\eta\) the truncated congruence is exact. Its right-hand side is divisible by \(|c_0|^{j-E+1}>1\), while its left-hand side is coprime to \(c_0\) for large \(p\), impossible. For growing \(E\), violation gives \(j(a+g)\le(1-\rho)EL\). Choose consecutive \(\nu,\nu+1\) near \(jg/L+\rho E/3\), within \(1,\ldots,E-2\) eventually. Multiplying each Padé congruence by \(c_0^{\max(m,\nu)}\) clears its denominators; the left log height is at most \(ja+\nu L+o(EL)\), the right at most \(L+jg+mL+o(EL)\). Both have a fixed proportion of slack below \(EL\). Cancellation of the nonzero powers of \(c_0\) in the two exact equalities again forces the nonzero polynomial cross difference to vanish at \(p/c_0\), impossible. These offset bounds are stated only for \(D>1\), not for the potentially exceptional negative-offset \(D=1\) boundary.
 
 The unrestricted actual-rank theorem is stronger than the preceding prime-rank results, while still leaving generic large odd predecessor parts entirely possible. The case \(D=1\) retains the distinction between primitive intrinsic depth one and possible higher nonprimitive LTE lifts described above.
+
+
+## Small-offset menu: the same sharp constant at every depth
+
+The preceding fixed-offset bound may be sharpened and made uniform in the offset. Suppose \(|c_0|>1\) is odd (possibly varying), \(p-c_0=D2^k\) with odd \(D\ge1,\ k\ge1\), \(\gcd(p,c_0)=1\), and \(g=\log|c_0|=o(L)\), \(L=\log p\to\infty\). For all actual congruences \(p^E\mid2^N+1\) as \(N\to\infty\), without rank assumptions,
+\[
+ \boxed{E L(L-a)\le (1+o(1))N(a+g)b.}
+ \tag{*}
+\]
+For fixed offsets, the bounded-\(p\) case cannot violate this by the elementary LTE bound. Here \(a=\log D\), so \(a=0\) is allowed for the nonunit offsets in this section.
+
+For \(E\to\infty\) use the two-Padé fixed-offset argument above; it only required \(g=o(L)\) for the height slack. If \(D=1,c_0<0\), then \(kb=L+O(|c_0|/p)=L+o(1)\). The actual size inequality gives \(j_0=\lfloor N/k\rfloor\ge(1-o(1))E\), enough for the leading binomial coefficients since the selected \(\nu\ge\rho E/3\) gives \(m=E-1-\nu\le(1-\rho/3)E\). For fixed \(E\) in this boundary case it gives \(Ek\le N+o(1)\), hence \(j_0\ge E\) by integrality. When \(D>1\) (or \(D=1,c_0>0\)), \(j_0\ge E\) follows directly for large \(p\).
+
+It remains to sharpen the fixed-depth bound. Assume fixed \(E\) and violation by a fixed relative margin, so \(L\gg_E\sqrt N\), and use
+\[
+ j_0=\lfloor N/k\rfloor,\quad t=N-j_0k,\quad
+ x=j_0a/L,\quad y=j_0g/L,\quad s=tb/L,\quad h=kb/L.
+\]
+Then \(x+y\le E-\rho\) for some fixed \(0<\rho<1\), and \(h=1-a/L+o(1/L)\). Take \(0<\eta<\rho/16\). If \(a/L\ge \rho/4\), then \(j_0=O_E(1)\), \(y=o(1)\), \(s\le1-\rho/4+o(1)\); take \(j=j_0,\Delta=-t,\nu=0\). Otherwise set \(\nu=\lfloor y+\rho/4\rfloor\) (so \(0\le\nu\le E-1\)), \(m=E-1-\nu\). Take the floor \(j=j_0,\Delta=-t\) when \(s+y-\nu\le1-\eta\); otherwise take \(j=j_0+1,\Delta=k-t\). As before \(A=D^j2^{\max(\Delta,0)}, B=2^{\max(-\Delta,0)}\).
+
+For the floor,
+\[
+ \log A+\nu L=(x+\nu)L\le(E-3\rho/4)L,\qquad
+ \log B+jg+mL\le(E-\eta)L.
+\]
+For the ceiling, \(1-s<y-\nu+\eta\), hence
+\[
+ \log A/L+\nu=x+a/L+h-s+\nu<E-\rho/2,\qquad
+ \log B/L+jg/L+m=y+g/L+m<E-\rho/4+o(1).
+\]
+Use the same Padé polynomials \(Q_\nu,P_\nu\) with these parameters at \(z=p/c_0\). Clearing denominators costs only \(O_E(g)=o(L)\), and coefficient log norms are \(O_E(\log N)=o(L)\). The strict slack in both inequalities forces the congruence into an exact rational equality
+\[
+ A Q_\nu(z)=\sigma B c_0^j P_\nu(z).
+ \tag{**}
+\]
+
+Reducing (**) modulo \(D\) (inverting \(c_0\)) and using \(z\equiv1\bmod D\) gives \(D\mid P_\nu(1)=(-1)^m\binom{j-1}{m}\ne0\), so \(a=O_E(\log N)\). To bound the possibly moving offset as well, set \(\widetilde Q=c_0^\nu Q_\nu(p/c_0)\), \(\widetilde P=c_0^m P_\nu(p/c_0)\), integral. Equality (**) gives
+\[
+ A\widetilde Q=\sigma B c_0^{j+\nu-m}\widetilde P.
+\]
+Because \(j\ge E\), the exponent on the right is positive. Reducing modulo \(|c_0|\), with \(\gcd(Ap,c_0)=1\), forces \(|c_0|\mid\binom{j-m+\nu-1}{\nu}\), the nonzero leading coefficient of \(Q_\nu\). Thus \(g=O_E(\log N)\), or if \(\nu=0\) there is an immediate contradiction. In particular \(E=1\) cannot give such equality.
+
+For \(E\ge2\) write \(\mathcal R=\operatorname{lead}(P_\nu)/\operatorname{lead}(Q_\nu)\). The rational function
+\[
+ F(Z)=\frac{P_\nu(Z)}{\mathcal R Q_\nu(Z)(Z-1)^{m-\nu}}
+\]
+is not identically one: if \(m>\nu\), \(P_\nu(1)\ne0\); if \(m<\nu\), \(Q_\nu(1)>0\); and when \(m=\nu\ge1\), alternating signs in \(P_\nu\) versus positive coefficients in \(Q_\nu\) prevent proportionality. All coefficients have polynomial height in \(j\) for fixed \(E\). Clearing denominators gives a nonzero numerator of \(F-1\) with integral coefficients of size polynomial in \(j\), whose zeros have polynomial size by Cauchy's root bound. As \(z=p/c_0\) grows in absolute value faster than any power of \(N\), we have \(F(z)>0\), \(F(z)\ne1\), and \(|\log F(z)|\ll_E\operatorname{poly}(N)/p\), absorbing \(|c_0|\) into the polynomial by the preceding reduction.
+
+Taking absolute values in (**) yields the nonzero real linear form
+\[
+ (j-m+\nu)\log D+(\Delta-k(m-\nu))\log2
+ -(j-m+\nu)\log|c_0|-\log|\mathcal R|
+ =\log F(z).
+\]
+The integer coefficients are \(O_E(N)\), and all rational log heights other than the fixed base 2 are \(O_E(\log N)\). Matveev's theorem therefore gives a lower bound for its absolute value of \(\exp(-O_E((\log N)^4))\), incompatible with the preceding upper bound and \(L\gg_E\sqrt N\). This proves \((*)\). It remains a low-complexity predecessor/offset restriction and not a theorem excluding unrestricted primitive square owners.
