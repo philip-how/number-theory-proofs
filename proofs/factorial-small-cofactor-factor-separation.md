@@ -73,3 +73,61 @@ If \(\log D\) is already a fixed positive multiple of \(m\), (3) follows immedia
 ## Scope for Erdős #1102
 
 Both prime factors attached to a common reflected factorial parent divide the parent's ordinary shifted factorial, so they obey this bound. For intermediate primes, however, the remaining cofactor \(k\) can be far larger than either bound requires. This proves no scarcity of double-lift parents in the relevant unrestricted range, and no fixed-shift squarefreeness result.
+
+## Almost all rows exclude every polynomial gap and multiplier
+
+There is a broader unconditional counting result. For each fixed \(A>0\), among \(X\le m\le2X\) only \(O_A((\log X)^{B_A})\) rows, for a constant \(B_A\), can have
+\[
+z^2=k m!+D,\qquad 1\le k,D\le X^A,\quad z\in\mathbb Z.
+\tag{5}
+\]
+In particular, for each fixed \(A_1>0\) almost every sufficiently large \(m\) has no factorization \(m!+c=kab\) into distinct positive odd \(a,b\) with \(k|a-b|\le m^{A_1}\); the number of exceptional rows in a dyad is polylogarithmic. This includes square residuals \(D\).
+
+Here is an extension of the [near-square Gram argument](factorial-exponential-near-square-count.md) to varying multipliers. We count rows, choosing just one triple \((z,k,D)\) per eligible row, with \(z>0\).
+
+### Common inventory
+
+By (5) the local-square argument works on every prime up to \(X/(4A+10)\), for every row in the dyad. Thus \(t=\operatorname{sf}(D)\), the positive squarefree kernel of \(D\), is either 1 or a fundamental discriminant of an even-character quadratic field in which all those primes split (in particular \(t\equiv1\bmod8\)). There are only polylogarithmically many possible \(t\), by the [residual kernel inventory method](factorial-residual-kernel-inventory.md). Explicitly choose a fixed \(0<a<1\) and fixed integer \(r>2A/a\). Take all products of \(r\) distinct primes in \([X^a,2X^a]\), and set \(a_v=1\) for these products and zero elsewhere. They are distinct by unique factorization; their count \(M\) satisfies \(M\gg_A X^{ar}/(\log X)^r\). Their greatest possible size is \(N=(2X^a)^r\). For every nontrivial eligible primitive quadratic character of conductor \(t\le X^A\), all the products have character 1. By the classical multiplicative large sieve,
+\[
+\#\{t\ne1\} \, M^2
+ \ll (X^{2A}+N)\sum_v |a_v|^2
+ =O(NM).
+\]
+Hence the number of kernels including \(t=1\) is \(O_A((\log X)^r)\).
+
+### Weighted signs and nonvanishing
+
+Fix a kernel \(t\) and split the dyad into windows \([M_0,M_0+H]\), with \(H=\lfloor \sigma X/\log(2X)\rfloor\) for a small absolute constant \(\sigma>0\). Let \(W_0=\log(M_0!)\), \(e_\ell=v_\ell(M_0!)\), and write \(D_i=t w_i^2\) on row \(i\).
+
+For \(t\ne1\), work in \(\mathbb Q(\sqrt t)\) and retain the \(\ell\le M_0\) splitting there. At an inert prime, conjugation fixes the unique place and hence the valuations of \(z_i\pm w_i\sqrt t\) agree. Their difference bounds these valuations by \(v_\ell(w_i)\) (the prime is odd), so \(e_\ell\le v_\ell(D_i)\). At ramified primes the different parities of \(v_\ell(z_i^2)\) and \(v_\ell(D_i)\) likewise imply \(e_\ell\le v_\ell(D_i)\). The prime 2 splits from the common inventory argument. Thus the omitted log mass is at most \(\log D_i\le A\log X\), and the retained mass \(W=\sum_{\ell\text{ retained}}e_\ell\log\ell\) differs from \(W_0\) by \(O_A(\log X)\). For \(t=1\), retain all primes and work directly in the rationals.
+
+Choose one prime above each retained prime, or use the rational place for \(t=1\). Give row \(i\) the sign of the higher valuation among \(z_i-w_i\sqrt t,z_i+w_i\sqrt t\). Since their product is \(k_i i!\) and their difference has valuation \(v_\ell(2w_i)\), the higher valuation is at least \(e_\ell-v_\ell(2w_i)\). These signs, with coordinate weights \(\sqrt{e_\ell\log\ell/W}\), form unit vectors.
+
+Group rows having the same normalized ratio \(k_i i!/D_i\) and take one representative per group. If \(i<j\) have equal ratios then \(j!/i!=k_iD_j/(k_jD_i)\le X^{2A}\), so \(j-i\le2A\). Thus each group contains at most \(\lfloor2A\rfloor+1\) rows.
+
+For distinct representatives \(i<j\) put \(P=j!/i!\) and consider
+\[
+E_{\alpha\beta}
+=k_i(z_j-\beta w_j\sqrt t)^2
+ -k_j P(z_i-\alpha w_i\sqrt t)^2,\qquad
+\alpha,\beta\in\{1,-1\}.
+\]
+All four expressions are nonzero. If \(t\ne1\) and equality held, the square root of the positive rational \(k_j P/k_i\) would lie in \(\mathbb Q(\sqrt t)\). If rational, comparing coefficients up to sign gives \(D_j=(k_j P/k_i)D_i\), which is the removed equality of normalized ratios. Otherwise the square root is a rational multiple of \(\sqrt t\), and swapping coefficients gives \(z_j=\sqrt{k_j P/k_i}\,w_i\sqrt t\) in absolute value. This is impossible: the right-hand side has log size \(O(H\log X+A\log X)\) whereas \(\log z_j\ge W_0/2\). If \(t=1\), all \(z_i\pm w_i\) are positive for large \(X\). Equality scales one factor by \(\sqrt{k_jP/k_i}\), and their products \(k_\ell\ell!\) force the other factor to scale by the same amount. Taking their half-differences again yields equal normalized ratios.
+
+### Gram bound
+
+Expanding \(E_{\alpha\beta}\) cancels the factorial terms \(k_i k_j j!\). At either embedding,
+\[
+\log|E_{\alpha\beta}|\le W_0/2+O(H\log X+A\log X+1).
+\]
+For example \(\log z_j\le W_0/2+O(H\log X+A\log X)\) and \(\log(w_i\sqrt t)\le A\log X/2\); all the remaining terms are polynomial or a polynomial times \(Pz_i\) or \(z_j\).
+
+If the two chosen signs at a prime coincide, then a corresponding place divides \(E_{++}\) to order at least \(2e_\ell-2\max(v_\ell(2w_i),v_\ell(2w_j))\), using its conjugate place for the minus-minus choice. If the signs differ use \(E_{+-}\) and its conjugate. Since the total lost valuation weight is \(O_A(\log X)\), the respective norms bound both agreeing and disagreeing log masses by
+\[
+W/2+O(H\log X+A\log X+1).
+\]
+When \(t=1\), instead use the product of the two rational expressions for each of the two groups of signs, with the same size bound. Thus the absolute pairwise inner products are \(O((H\log X+A\log X+1)/W)\).
+
+The coordinate at 2 has squared weight \(w_2=e_2\log2/W\asymp1/\log X\). Choose \(\sigma\) sufficiently small; for all sufficiently large \(X\) the absolute pairwise inner products are at most \(w_2/2\). For \(J\) representatives the largest Gram eigenvalue is at least \(Jw_2\), from the rank-one contribution of this coordinate, and at most \(1+(J-1)w_2/2\), by absolute row sums. Hence \(J=O(\log X)\). Restoring the bounded group sizes, the \(O(\log X)\) windows and the polylogarithmic inventory proves (5).
+
+For the factorization consequence, both \(k\) and \(D=k^2\delta^2+kc\) are at most a fixed power of \(X\) if \(k|a-b|\le m^{A_1}\). Apply (5) with \(z=ks\). This concerns very small cofactors of very close factors. It neither excludes most pairs of intermediate factors nor proves the desired fixed-shift squarefree infinitude.
