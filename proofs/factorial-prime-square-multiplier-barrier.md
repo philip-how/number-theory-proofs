@@ -75,3 +75,23 @@ For example, at an odd prescribed prime \(p\), take a reference label \(I\) of m
 No bound on the multiplier independent of the requested owners is possible: choose a prescribed splitting prime above \(\sqrt{N_i T^2+1}\) to rule out all multipliers at most \(T\). Nor can a nontrivial multiplier preserve **both** exact original valuations at every prime at most \(n_{\max}\) and the full requirement of being \(n_{\max}\)-smooth, since it would then have no prime factors at all.
 
 Thus the theorem identifies the limitation of arguments using just the original small-prime valuations, squareclasses, roughness, and finite factorial recurrence constraints while discarding the exact smooth coefficient and anchor. It does not contradict any argument genuinely using the exact factorial \(n!\), its full smoothness, or its actual height. In particular it neither proves nor refutes property P for the factorial family.
+
+
+## 5. Signed shift menus and a growing-row quantitative version
+
+Allow a fixed menu of nonzero signed squarefree shifts \(c\), of size \(s\), and take every row \(n\ge\max(3,2\max|c|,2s)\). Write \(N=n!/|c|\), \(\sigma=\operatorname{sgn}(c)\), and replace the normalized shifted polynomial by \(Nt^2+\sigma\). The signed coefficients \(\sigma N\) are distinct, so the same prescribed disjoint-owner choices and shared-owner criterion apply to those coefficients. The number of unit roots at any unprescribed prime is still at most \(2s(\ell-n_{\min})<\varphi(\ell^2)\). In the final tail argument the norm is \(-\sigma N\); the ideal-count and unit-spacing bounds are unchanged. Thus a common prime multiplier realizes simultaneous masks for both signs.
+
+There is also a limited uniform height result. Fix \(0<\varepsilon<1/2\) and let \(T\to\infty\), with the row maximum
+\[
+                 n_{\max}\le (1-2\varepsilon)\frac{\log T}{\log\log T}.
+\]
+By Stirling \(N\le T^{1-\varepsilon}\) for every label for sufficiently large \(T\). Suppose there are \(O(\log T)\) labels, as holds for all rows beneath this cutoff and a fixed shift menu. For the medium-square estimate use \(T^{1/3}<\ell\le T^a\), where \(a=1-\varepsilon/4\); the bound per label is \(O(T^a+T^{2/3})\). For \(\ell>T^a\), the quotient \(h\) in the norm equation satisfies \(h\le 2T^{1-\varepsilon/2}\). Uniformly, \(\tau(N)^2=T^{o(1)}\), and there are \(O(\log(NT))=O(\log T)\) generators per ideal, so the total large-square tail per label is \(T^{1-\varepsilon/2+o(1)}\). The total over all labels is still a power saving relative to \(T/\log T\).
+
+Without prescribed owners no arithmetic progression is needed. For primes \(t>n_{\max}\) the old valuations are preserved automatically. For large \(n\) only exterior primes \(\ell>n\) can be repeated factors in \(Nt^2+\sigma\). Brun–Titchmarsh in the at most two unit classes modulo \(\ell^2\), for \(\ell\le T^{1/3}\), bounds the fraction of prime multipliers spoiling any row in \([A,B]\) by
+\[
+   O_s\left(\sum_{A\le n\le B}\frac1{n\log n}\right)
+                           + T^{-\varepsilon/5+o(1)}.
+\]
+In particular if \(A\to\infty\), \(B=2A\le n_{\max}\), then a fraction \(1-O_s(1/\log A)\) of all prime \(t\le T\) makes **every** shifted scaled row squarefree. The lower bound is for the scaled rows only.
+
+For a fixed number of labels and prescribed distinct moderate owner primes \(p\le n_{\max}^C\), with fixed depths and satisfying the stated splitting and avoidance assumptions, the reduced Hensel modulus is polylogarithmic in \(T\). Omit the original factorial-prime restrictions, which hold automatically for prime \(t>n_{\max}\). Siegel–Walfisz gives the main prime progression count uniformly. Brun–Titchmarsh in that progression combined with an unprescribed squared prime bounds the small-square tail relative to its prime count by \(O(1/(n_{\min}\log n_{\min}))\); the power-saving medium and large tails above remain negligible. Thus when \(n_{\min}\to\infty\) almost every prime in that Hensel progression realizes the prescribed masks with no extra squares. This gives a multiplier at most \(\exp(C_\varepsilon n_{\max}\log n_{\max})\) for such supplied moderate owners (choose \(T\) with a sufficiently large constant). It does not prove that suitable prescribed primes of moderate size always exist, or give an actual result at \(t=1\).
