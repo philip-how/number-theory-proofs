@@ -29,7 +29,7 @@ The [preceding local-coloring theorem](factorial-f3-short-interval-local-colorin
         \log d_P=(\log 2+o(1))a.
         \tag{3}
 \]
-In particular the secondary kernel cannot carry any fixed positive fraction of the logarithmic prime mass of \(D\). The primary absorbs asymptotically all of it. This replaces the earlier fixed-sign-class lower bounds by a stronger actual-Pell-index restriction. Moreover \(\log\log N=o(a)\) along such solutions.
+In particular the secondary kernel cannot carry any fixed positive fraction of the logarithmic prime mass of \(D\). The primary absorbs asymptotically all of it. The effective sieve in §6 sharpens this to \(\log d_S=O(a/\log\log a)\), \(\log d_P=a\log 2+O(a/\log\log a)\) and \(\log\log N=O(a/\log\log a)\). This replaces the earlier fixed-sign-class lower bounds by a stronger actual-Pell-index restriction. Moreover \(\log\log N=o(a)\) along such solutions.
 
 We prove (3) without assuming that primitive prime divisors have odd valuations and without invoking the abc conjecture.
 
@@ -165,3 +165,90 @@ The proof above gives the asserted complementary asymptotics. Applying the expli
 The unresolved point is to turn the density-zero *prime support* restriction into a sufficiently strong quantitative size or parity contradiction for the secondary kernel. The finite-set Chebotarev proof only gives \(o(a)\) for its logarithmic size, not \(O(\log a)\). Neither this proof nor the companion computational exclusion settles unrestricted length-four type \(F_3\), or the fixed-shift Erdős #1102 question.
 
 The algebraic identities, Kummer-degree and normality arguments, density computations, and factorial-kernel transfer have been independently checked by AI mathematical reasoning. No human peer review or priority claim is made.
+
+## 6. An effective rate via Chebotarev and the elementary Selberg upper sieve
+
+The density-zero conclusion can be quantified uniformly over the actual Pell indices:
+\[
+ \log d_S\ll \frac{a}{\log\log a},\qquad
+ \log d_P=a\log2+O\!\left(\frac a{\log\log a}\right),\qquad
+ \log\log N\ll\frac a{\log\log a}.
+ \tag{9}
+\]
+The implied constants are absolute (the four profiles are fixed) and effective in principle. We give the argument, retaining the possible exceptional real zero.
+
+### Uniform small-field counts
+
+Set \(z=(\log a)^\gamma\) with a sufficiently small absolute constant \(\gamma>0\), say \(\gamma<1/100\) reduced if necessary, and restrict the odd Kummer primes to \(5\le\ell\le z\). For each squarefree integer \(d\le z^2\) supported on these primes, the field for the joint forbidden events at \(\ell\mid d\) is obtained from a cyclotomic base of conductor \(O(d)\) by adjoining at most two fixed unit \(\ell\)-th roots for each \(\ell\mid d\). Consequently its degree and root discriminant are bounded by
+\[
+      n_L\ll d^3,\qquad |\Delta_L|^{1/n_L}\ll d^3.
+\]
+For the latter, the cyclotomic root discriminant is at most its conductor. Each cyclic step of degree \(\ell\) adjoining a root of a unit has relative discriminant dividing the polynomial discriminant \((\ell^\ell)\) in the base; its contribution to root discriminant is at most a factor \(\ell\). The fields are normal over \(\mathbb Q\) as in §1. Thus \(n_L(\log|\Delta_L|)^2\ll d^9\log^2(2d)\).
+
+Use the unconditional effective Chebotarev theorem of [Lagarias and Odlyzko, *Effective versions of the Chebotarev density theorem*, Theorems 1.3 and 1.4](https://aareyanmanzoor.github.io/assets/articles/lagarias-odlyzko.pdf), including Stark's effective bound on the possible exceptional zero in (1.8). At \(x\ge\sqrt a\) their size threshold is satisfied for our fields, since \(d\le z^2\) and \(18\gamma<1\). The possible exceptional zero has
+\[
+  1-\beta_0\gg\frac{1}{\max(\log|\Delta_L|,|\Delta_L|^{1/n_L})}.
+\]
+It follows that each conjugacy class has prime-count error \(O(x\exp(-c(\log a)^\epsilon))\) for some effective absolute \(c,\epsilon>0\), uniformly in these fields and \(x\in[\sqrt a,a]\): the exceptional term is bounded by the displayed gap, and the other exponential error is controlled by the degree bound. Summing such errors over at most \(n_L\) conjugacy classes and performing partial summation gives the same form of error for the weighted prime count up to \(a\) of **any** union of classes, with possibly diminished \(c,\epsilon\). Primes below \(\sqrt a\) or ramified in these fields contribute a negligible error. In particular the error is uniform in the varying Pell-index residues specifying the allowed phase relations.
+
+The forcing arguments in A and B now hold simultaneously for all \(5\le\ell\le z\): their individual forcing fields have degree and root discriminant \(O(\ell^2)\), and the required nonempty sets of conjugacy classes have density at least the inverse of the degree, so the error above is negligible compared with the main term in \((a/2,a]\).
+
+For A, put \(T=\lfloor\log_2z\rfloor\). The field \(\mathbb Q(\zeta_{2^{T+1}},\sqrt\alpha)\) has degree and root discriminant \(O(z)\); its nonempty class prescribing \(v_2(p-1)=T\) and a quadratic nonresidue \(\alpha\) yields a dyadic prime with \(t=T\) for all sufficiently large \(a\), by the same effective theorem. Consequently \(v\ge T-2\). The owner-4 primes at the high level \(t=v+2\) lie in \(p\equiv1\bmod 2^T\); Brun–Titchmarsh bounds their total logarithmic weight up to \(a\) by \(O(a/2^T)=O(a/z)\). The low-level forcing applies since \(v\ge3\) for large \(a\).
+
+### A weighted upper-bound sieve
+
+In each of the split or inert base classes used in §§2–4, let \(\mathcal A\) be the primes up to \(a\) in that class. We count **all** primes in this set, not only primes of \(D\), which suffices for an upper bound. For each \(5\le\ell\le z\), let \(E_\ell\) be the forbidden event used above: order divisible by \(\ell\) in A/B, or mismatching Kummer phases in C/D (on the indicated residue conditions). Put \(g(\ell)\) for its conditional density in the base class and extend \(g\) multiplicatively on squarefree integers supported on these primes. The preceding Kummer calculations give
+\[
+    \frac{\ell-2}{\ell(\ell-1)}\le g(\ell)\le\frac1\ell.
+\]
+For A/B, \(g(\ell)=1/\ell\); for C/D it depends on the actual index modulo \(\ell\), with the same bounds. The degrees are coprime for distinct \(\ell\)'s, so for squarefree \(d\le z^2\) their simultaneous density is \(g(d)\). The uniform effective count above gives
+\[
+ A_d:=\sum_{\substack{p\in\mathcal A\\ E_\ell\ {\rm holds\ for\ all}\ \ell\mid d}}\log p
+    =X\,g(d)+O\!\left(a\exp(-c(\log a)^\epsilon)\right),
+ \qquad X=\rho_0 a,
+ \tag{10}
+\]
+where \(\rho_0>0\) is the fixed base-class density.
+
+For completeness, the required Selberg upper bound follows from a short diagonalization. Choose real coefficients \(\lambda_d\) supported on squarefree \(d\le z\) with factors at least 5, with \(\lambda_1=1\). If a prime avoids every \(E_\ell\), the sum of \(\lambda_d\) over those \(d\) whose events all hold equals 1; squaring this sum yields an upper bound for its indicator at every prime. Thus the weighted avoiding count is at most
+\[
+ \sum_{d,e}\lambda_d\lambda_e A_{[d,e]}
+  =XQ+O\!\left(a\exp(-c(\log a)^\epsilon)
+                          \Big(\sum_d|\lambda_d|\Big)^2\right),
+ \quad Q=\sum_{d,e}g([d,e])\lambda_d\lambda_e .
+\]
+Write \(h(r)=\prod_{\ell\mid r}(1/g(\ell)-1)\) and
+\(y_r=\sum_{r\mid d}\lambda_dg(d)\). By expanding \(1/g((d,e))=\sum_{r\mid(d,e)}h(r)\),
+\[
+   Q=\sum_{r\le z}h(r)y_r^2,\qquad
+   \lambda_1=\sum_{r\le z}\mu(r)y_r.
+\]
+All sums here run over the allowed squarefree integers. Set
+\[
+   G(z)=\sum_{r\le z}\frac{\mu^2(r)}{h(r)},
+   \qquad y_r=\frac{\mu(r)}{h(r)G(z)} .
+\]
+Möbius inversion gives admissible \(\lambda_d\) with \(Q=1/G(z)\); also
+\[
+   |\lambda_d|=\frac{G_d(z/d)}{G(z)}
+                   \prod_{\ell\mid d}(1+1/h(\ell))\le1,
+\]
+where \(G_d(w)=\sum_{l\le w,(l,d)=1}\mu^2(l)/h(l)\). The inequality holds because the terms \(rl\) for \(r\mid d\) and \(l\le z/d\), \((l,d)=1\), all occur in \(G(z)\). The lower bound on \(g(\ell)\) yields
+\[
+ \frac1{h(\ell)}
+     \ge \frac1\ell\left(1-\frac{2}{\ell^2-2\ell+2}\right),
+ \qquad
+ G(z)\gg\sum_{\substack{r\le z\\(r,6)=1}}\frac{\mu^2(r)}r
+       \gg\log z .
+\]
+The first comparison uses convergence of the product of the factors in parentheses; the last is the elementary harmonic sum of squarefree integers coprime to 6.
+
+The error in (10) contributes \(O(z^2a\exp(-c(\log a)^\epsilon))\), negligible compared with \(a/\log z\). We conclude that the weighted avoiding count in each base class is \(O(a/\log z)\). All relevant secondary primes are included in these counts, except the high-level A primes already bounded by \(O(a/z)\). Thus \(\log d_S\ll a/\log z\ll a/\log\log a\).
+
+Finally the effective classical prime number theorem gives
+\[
+          \log D=a\log2+O(a/\log a).
+\]
+Indeed, in the odd-floor-valuation intervals used in (4), truncate at \(J=\lfloor\log a\rfloor\), so all retained endpoints exceed \(\sqrt a\). The error from the classical prime-number-theorem estimate \(\vartheta(x)=x+O(x\exp(-c\sqrt{\log x}))\), summed over the retained intervals, is \(O(a\log\log a\exp(-c'\sqrt{\log a}))\); the omitted primes have total weight \(O(a/\log a)\). Substitution in the log-mass identity and the three-position cubic height bound proves all parts of (9).
+
+These rates improve, but do not eliminate, the remaining possibility of a secondary kernel between a positive power of \(a\) and \(\exp(O(a/\log\log a))\). Independent mathematical checks verified the normal field discriminant bounds, treatment of the exceptional zero, uniform forcing primes, and sieve weights.
