@@ -1,5 +1,5 @@
 \\ Exact monic product/remainder-tree checker.
-default(parisizemax,1500000000)
+default(parisizemax,2000000000)
 pp(v,l,r)={if(l==r,return(x-v[l]));my(m=(l+r)\2);pp(v,l,m)*pp(v,m+1,r)}
 mk(v,l,r)={if(l==r,return([x-v[l]]));my(m=(l+r)\2,L=mk(v,l,m),T=mk(v,m+1,r));[L[1]*T[1],L,T]}
 ev(f,T)={if(#T==1,return(polcoef(f%T[1],0)));my(L=T[2],R=T[3]);ev(f%L[1],L)*ev(f%R[1],R)}
