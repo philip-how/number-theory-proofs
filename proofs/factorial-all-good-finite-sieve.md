@@ -378,3 +378,12 @@ Another candidate from the two-extra-prime family, \(c=2487678602489378679041994
 230967441020533052143891311098673101647123092776923.
 \]
 These, together with the previously found 20-digit prime and the other known factors of row 87, give a complete squarefree factorization. The [updated static ECPP certificate](../checks/factorial-c138639817875610655890691436317-rows-87-ecpp.gp) verifies **87 consecutive squarefree rows** and permanent internal clearance, now with 312 distinct row prime factors and 231 stored primality certificates. It was run and verified under PARI/GP 2.17.2; Python also checked exact products and distinctness. SHA-256: `bedd1f37029cbec2abcc479b9c636df9dc7a5a0764858b06298b44d56592b219`. The earlier statement that row 87 is unresolved is superseded by this certificate. No row beyond the certified boundary is claimed here.
+
+
+**Later continuation: 89 consecutive rows.** The row-88 residual, previously blocked by ECM/MPQS budgets, was factored with CADO-NFS using its general number field sieve:
+\[
+1396050115442291793194393411537713745212751912406943451320191731816616051376498843376242213
+=2782107225387159209647287266173\cdot
+501795941832549920124048148663277029718262755689179764481481.
+\]
+Both factors are prime; an earlier exact residual prime \(303262779013223\) and the other small factors complete row 88. Row 89 was separately completely factored. The [new static ECPP certificate](../checks/factorial-c138639817875610655890691436317-rows-89-ecpp.gp) verifies **89 consecutive squarefree rows** for the same fixed shift and permanent internal clearance. It contains 320 distinct prime factors and 238 stored primality certificates, largest 96 digits, and passed PARI/GP 2.17.2 plus separate exact product/distinctness checks. SHA-256: `4169fafaeab28d7615c8b097a4441e2173546e7c8cbad2ef15f7823284c0f07e`. The factorization of subsequent rows is a separate problem; no row after 89 is claimed in this certificate.
