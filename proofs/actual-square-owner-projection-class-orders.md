@@ -110,3 +110,26 @@ in (4). The effectiveness thresholds are astronomical. In particular (3), primit
 
 
 The pointwise separation also holds for varying normalization \(F_n=n!/C_n\) with \(C_n\mid n!\) and \(\log C_n=o(\log(n!))\), up to identical normalized \(F,s,\sigma,x\). In the common-trace comparison \(A=F_m/F_n\) is now rational, with denominator dividing \(C_m\) for \(m\ge n\). The same-trace size estimates imply \(C_m=F_n^{o(1)}\). The exact relation shows \(|x_m-Ax_n|\le F_n^{-1+o(1)}\), smaller than any possible nonzero rational of this denominator size, so \(x_m=Ax_n\) exactly. The sign-case contradictions still hold because \(A x_n^2=x_mx_n\ge4\). If \(1\le C_n<n\) throughout, two different rows cannot even have the same normalized \(F\): for \(m>n\) one would need \(C_m/C_n=m!/n!\ge m\), impossible. This gives injectivity across small moving positive or negative factorial shifts as well, whenever the relevant exterior square divisor is a divisor after normalization.
+
+
+### Larger small-factor ranges without assuming a square divisor
+
+There is a broader version of the primitive-unit conclusion even when \(x\) is not a square divisor. Keep \(\log\operatorname{rad}(F)=o(\log F)\), and write \(X_0=\log x,\ L_0=\log F,\ R_0=\log\operatorname{rad}(x)\). Assume \(X_0\le\theta L_0\) with fixed \(\theta<1/2\). Put \(V=|x^2-\sigma s|\), let \(M\) be its part supported on primes dividing \(F\), and \(E=V/M\). Rational abc on the near-square \(V\) gives \(\log E\ge2X_0-R_0-o(L_0)\) (since \(\log\operatorname{rad}(M)\le\log\operatorname{rad}(F)\)), so \(\log M\le R_0+o(L_0)\).
+
+In the two rational applications of (2), the sum of the common-divisor log losses is at most \(2\log M\): the numerator common divisors divide \(F\) and \((x\pm1)^2\). The total radical contribution of these last two squares is at most \(\log E+o(L_0)\), while \(x\) contributes at most \(2R_0\). The identical bounds apply in the one Gaussian application: \(\mathrm N(x\pm i)=x^2+1\), the log norm of the gcd ideal is at most \(2\log M\), the prime ideal radical of the square contributes at most \(\log E+o(L_0)\) (one prime above each odd rational divisor), and rational \(x\) contributes at most \(2R_0\). Thus in both cases
+\[
+ \log\operatorname{rad}(\Delta_\sigma)
+   \ge 2L_0-2\log M-\log E-2R_0-o(L_0)
+   \ge 2L_0-2X_0-3R_0-o(L_0).
+\]
+Since \(\log\Delta_\sigma=2(L_0-X_0)+O(1)\), it follows that
+\[
+                    \log D_\sigma\ge 2L_0-2X_0-6R_0-o(L_0). \tag{5}
+\]
+The conclusion uses only the same fixed-field abc statements, with fixed arbitrarily small exponent slack. Because \(\log\lambda_\sigma=L_0-X_0+O(1)\), (5) proves primitivity whenever \(X_0+6R_0<(1-\epsilon)L_0\) for a fixed \(\epsilon>0\). In particular both fields have fundamental displayed units for arbitrary smaller factors \(x\le F^\theta\) with \(\theta<1/7\), or \(x\) a prime square with \(\theta<1/4\). The latter already follows from §1 for actual square divisors when \(\log\operatorname{rad}(F)=o(\log F)\); the former genuinely enlarges the arbitrary small-factor range.
+
+A combined bound follows by applying rational abc also to \(x^4-1\). The two smooth parts of \(x^2-1,x^2+1\) now have total logarithm at most \(R_0+o(L_0)\), rather than the two separate upper bounds. Summing the two radical estimates above and using the corresponding total smooth-part loss yields
+\[
+          \log D_++\log D_-\ge4L_0-4X_0-10R_0-o(L_0).
+\]
+In particular at least one displayed unit is fundamental when \(2X_0+10R_0<(2-\epsilon)L_0\), for example arbitrary \(x\le F^\theta,\ \theta<1/6\). This extension is about factorization geometry, not a proof that a square divisor exists or is impossible.
