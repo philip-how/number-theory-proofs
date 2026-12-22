@@ -129,3 +129,22 @@ For the general one-label estimate (3), let \(C_h=|S_h|\) in a full start range,
  \#\{h:C_h\ge t\}\ll\min(p,p^4/t^5)
 \]
 for sufficiently large absolute \(t\). Consequently \(\sum_h C_h^j\ll_j p^{1+3j/5}\) for \(1\le j<5\), with \(\ll p^4\log p\) at \(j=5\). The analogous two-label estimate gives tail \(\min(p,p^3/t^4)\) and moments \(O_j(p^{1+j/2})\) for \(1\le j<4\). These are direct consequences of the arbitrary-lag bounds, not a solution of the off-reflection energy conjecture.
+
+
+### Two-sided truncated criterion
+
+One need not estimate the transfer energy at all lags. For \(1\le H,K\le p\) let \(T_p^{\rm off}(K,H)\) count the rectangles in §1 with both dimensions restricted, i.e. \(k\le K\) and \(h=y-x\le H\), still omitting \(x+y+k+1=p\). Then
+\[
+ m_p\gg\min\left(H,K,\sqrt{\frac{HKp}{1+T_p^{\rm off}(K,H)}}\right).
+\]
+To see this, partition the factorial index range into intervals of length at most \(H\). If \(C_H=\sum_{h\le H}|S_h|\) denotes the number of equal-factorial pairs with gap at most \(H\), Cauchy–Schwarz on the at most \(O(m_p p/H)\) bins of same-residue indices gives \(C_H\gg Hp/m_p-p\) (equivalently \(Hp/m_p\ll C_H+p\)). Next partition each \(S_h\), \(h\le H\), into start intervals of length at most \(K\). Across these at most \(O(Hp/K)\) bins, the same argument gives \(\gg K C_H^2/(Hp)-O(C_H)\) close start pairs. The transfer identity injects their nonreflection rectangles into \(T_p^{\rm off}(K,H)\); the omitted reflected pairs number at most \(C_H/2\) by the matching argument in §1. Therefore
+\[
+ C_H\ll Hp/K+\sqrt{Hp\,T_p^{\rm off}(K,H)/K},
+\]
+which proves the stated bound.
+
+For \(H=K=\lfloor p/L_X\rfloor\) on the prime dyad \(X<p\le2X\), with \(1\le L_X\ll p\), let \(A_X\) be the dyad mean of \(T_p^{\rm off}(H,H)/p\). Markov's inequality and this bound show that the dyad mean of \(m_p/p\) is
+\[
+                    \gg 1/(L_X\sqrt{1+A_X}).
+\]
+Consequently the image series diverges if \(\sum_j (j L_{2^j}\sqrt{1+A_{2^j}})^{-1}=\infty\). For instance \(L_X=\log\log X\) and \(A_X=O((\log\log\log X)^2)\) suffice. This is less demanding spatially than the full criterion, but still requires controlling square-depth isolated rectangles at nearly linear lags. Neither the finite short-transfer results nor the [ordinary good-reduction curve estimate](factorial-short-transfer-good-reduction.md) proves that bound.
