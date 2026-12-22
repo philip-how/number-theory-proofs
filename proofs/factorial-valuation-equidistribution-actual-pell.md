@@ -149,3 +149,29 @@ The exact factorial ratio now gives
 The right side has absolute value at most \(\exp((\alpha/2+o(1))L)\), strictly less than \(g^2\ge\exp(((1-\alpha)/2-o(1))L)\) because \(\alpha<1/2\). Hence both sides vanish. The equations \(v^4=Ru^4\) and \(v^2=Ru^2\), with positive integers \(u,v\), force \(R=1\), contradiction. This proves the claimed gap and count. The result concerns only indices of the constructed Pell solutions, not all solutions of Brocard-type square equations.
 
 The weighted equidistribution and Pell arguments were independently checked by AI mathematical reasoning. They establish unconditional restrictions in actual fixed factorial families. The remaining fundamental Pell solution may still have a repeated exterior prime in its coefficient (for example the square factor of \(M+1\)); none of the conclusions above rules out such a singleton square owner. In particular they leave the fixed-shift squarefree-infinitude problem unresolved.
+
+
+## 4. Uniform extension to small moving factorial divisors
+
+The index and fourth-index count extend uniformly to \(M=n!/c\) over **all divisors** \(c\) of \(n!\) bounded by a prescribed envelope \(B(n)\) with \(\log B(n)\le n^{o(1)}\). This includes \(c\le n^K\) for every fixed \(K\). This is a moving-divisor extension, not a statement that a shift is held fixed.
+
+For any fixed \(\eta>0\), among primes \(p>n^\eta\) at most \(n^{o(1)}\) divide \(c\), and each contributes at most \(O(n^{1-\eta}\log n)\) to the old factorial log mass. The primes at most \(n^\eta\) contribute at most \(\eta n\log n+O(n)\) in total. Letting \(\eta\to0\) gives
+\[
+      \sum_{p\mid c}v_p(n!)\log p=o(n\log n)
+\]
+uniformly. Hence all the weighted residue and scale distributions of (1) persist for \(M\), with the same leading constants, and \(\log M\sim n\log n\). Only \(n^{o(1)}\) top primes can have been lost, so the lower bound on \(D_\pm\) and the ramified prime \(3\bmod4\) still hold. The proofs of the full-ring and Pell index restrictions in §2 carry over unchanged, uniformly under the envelope.
+
+For the fourth-index count compare two qualifying pairs \((n,c),(m,d)\) with \(n,m\in[N,2N]\), \(n\le m\), \(\Delta=m-n\le N^{1/2-\epsilon/2}\), where \(0<\epsilon<1/4\). The rational ratio
+\[
+ R=\frac{M_m}{M_n}=\frac{c}{d}\prod_{n<i\le m}i=\frac{A}{B}
+\]
+in lowest terms has \(\log A+\log B=O(\Delta\log N+N^{o(1)})=o(L)\), \(L=\log M_n\). Take \(\alpha=1/2-\epsilon/4\), so that the exponent of \(\Delta\) is strictly below \(\alpha\). The number of primes \(p\ge N^\alpha\) dividing \(AB\) is \(O_\alpha(\Delta+N^{o(1)})\); their old valuation mass is \(o(L)\), using the same individual bound as in §3. Thus exactly the preceding common-even-mass argument gives
+\[
+ \log g\ge((1-\alpha)/4-o(1))L,\qquad
+ \max(\log u,\log v)\le(\alpha/4+o(1))L .
+\]
+Clearing the denominator of the ratio now gives
+\[
+ g^2(Bv^4-Au^4)=Bv^2-Au^2 .
+\]
+The right side has absolute value strictly below \(g^2\) for large \(N\) since \(\alpha<1/2\). It follows that both sides vanish, and hence \(A=B\), \(u=v\): the two values of \(M\) are identical. Thus each index interval of length \(N^{1/2-\epsilon/2}\) contains at most one distinct fourth-index quotient \(M\). For a fixed \(M\) each \(n\) determines \(c\), and repetition across \(m>n\) requires \(N^{m-n}\le d/c\le \exp(N^{o(1)})\), so it has at most \(N^{o(1)}\) such pairs. Summing gives a bound \(O_{\epsilon,B}(X^{1/2+\epsilon})\) for **all** qualifying pairs \(n\le X, c\mid n!, c\le B(n)\), not just for a single sampled divisor. With a fixed polynomial envelope \(B(n)=n^K\), the multiplicity of an equal \(M\) is bounded by a constant depending on \(K\). The moving-divisor extension was also independently audited.
