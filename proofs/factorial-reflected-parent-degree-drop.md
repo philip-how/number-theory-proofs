@@ -135,3 +135,15 @@ For large lags in a parent dyad use instead the fixed-degree expansion. The refl
  \frac{\Delta_1^i}{i!}+O_i(L^{i-1}/B^i).
 \]
 All terms other than the first contain at most \(i-1\) power sums, which proves the bound uniformly in the term and in \(h,J\). For \(L\) sufficiently large depending only on \(r\), the coefficients through \(r-1\) are strictly positive of size at least a fixed multiple of \((L/B)^i\). The \(k=1\) subtraction again does not change the sign: its contribution before the denominator factor \(M\) is \(O_i((L/B)^i)\), whereas the normalized product is multiplied by \(\prod a_i\ge(B/2)^L\). Thus in this range every coefficient needed for (8) is strictly positive without (7). Bounded \(L\) implies bounded \(h\), already covered by the preceding proof.
+
+
+### Uniform positivity through a linear range of depths
+
+In comparable parent windows the no-margin argument also works with growing depth, through \(r-1\le L/40\) for all sufficiently large \(B\). To see this, scale the formal variable so that a monomial quotient has numerator parameters \(A_i\in[1,2]\) and denominator parameters \(b_j<1/2\). Put \(A=\sum A_i\) and \(\Delta_t=\sum A_i^t-\sum b_j^t\). As \(J\le(1+O(1/\log B))L\), for large \(B\) all these power-sum differences are positive, \(\Delta_1\ge0.49L\), and \(A/\Delta_1\le100/49\).
+
+Let \(g_d\) be the coefficients of the scaled normalized quotient. Its logarithmic derivative gives \(d g_d=\sum_{t=1}^{d}(-1)^{t+1}\Delta_t g_{d-t}\). Inductively suppose \(g_i/g_{i-1}\ge\Delta_1/(2i)\) for the smaller indices. With \(x=2d/\Delta_1\), the sum of the negative terms divided by \(g_{d-1}\) is at most
+\[
+ \sum_{\substack{t\ge2\\t\ {\rm even}}}2^{t-1}A x^{t-1}
+ =\frac{2Ax}{1-4x^2}.
+\]
+For \(d\le L/40\), \(x\le5/49\), and this is at most \((1000/2301)\Delta_1<\Delta_1/2\). Dropping the nonnegative odd terms beyond the first proves the induction, hence \(g_d\ge(\Delta_1/2)^d/d!\). When \(k=1\) the subtracted constant contributes in degree \(d\) at most \(\binom{J+d-1}{d}2^{-d}\le (O(L))^d/d!\) in this scaling. The positive normalized monomial contribution is multiplied by at least \((B/2)^L\), so it dominates uniformly throughout the linear range. Thus for \(r-1\le L/40\) all required coefficients are positive and the full bound (8), with its common-factorial refinement, holds without the condition (7).
