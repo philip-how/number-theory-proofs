@@ -141,3 +141,78 @@ Finally the separately named [checked classical rational abc inequality](https:/
 ### Comparison and remaining gap
 
 The [shifted-power sparse-torus theorem](dyadic-square-owners-sparse-factor-torus.md) imposes a bounded S-unit expression for the quotient, rather than a polynomial in an unrestricted integer \(Y\). The [root-window exclusions](shifted-power-root-window-exclusion.md) impose a direct root-scale window on the owner; our restriction is on a full moving polynomial quotient. The [factorial all-size polynomial classification](factorial-all-size-cofactor-classification-abc.md) uses checked abc and a depressed polynomial at factorial scale. The present classical argument is specific to an exponential base and uses the fixed-prime almost-smooth denominator in Ridout, with the cofactor degree divisible by a divisor of the actual owner depth. It does not force an unrestricted cofactor to lie in such a family, and does not settle any fixed-shift squarefree-infinitude question.
+
+## 5. All degrees, even growing, from the checked effective Ridout input
+
+There is a different useful range in which no divisibility relation between the cofactor degree and the owner depth is required. The input is precisely the checked effective Ridout statement (8), not the classical fixed-target theorem alone.
+
+Fix \(A,c\) as above, any integer \(e\ge2\), and \(0<\theta<1\). For sufficiently small \(\gamma_\theta>0\) and sufficiently large \(n\), uniformly let
+\[
+ 2\le d\le\exp\!\left(\gamma_\theta(\log n)^{1/3}\right),\qquad
+ H=2+\|f\|_\infty\le \exp(n^\theta),\qquad B\le\exp(n^\theta).
+ \tag{9}
+\]
+Every genuine solution \(B^e f(Y)=A^n+c\) with \(f\in\mathbb Z[T]\) of degree \(d\) then has, after the same sign normalization,
+\[
+ f(T)=a(T+\tau)^d+c/B^e,\qquad A^n=B^ea(Y+\tau)^d,\qquad
+ \tau=\frac{[T^{d-1}]f}{da}.
+ \tag{10}
+\]
+For every prime \(p\mid B\) with \(p\nmid cd\), the exact coefficient argument of Section 3 (using \(r=d\) and \(G(T)=T+\tau\)) consequently gives
+\[
+ v_p(a)\ge e(d-1)v_p(B).
+ \tag{11}
+\]
+That coefficient argument did not require \(d\mid e\); here \(v_\ell(a)+e v_\ell(B)\equiv n v_\ell(A)\bmod d\) also follows from the exact power equality. In particular for prime square owners \(p=B>n\) one has \(p\nmid d\) eventually and \(p^{2(d-1)}\mid a\) (apart from the fixed primes of \(c\)). Even at growing degrees, any cofactor menu whose permitted height lies below \(p^{2(d-1)}\) is excluded in the stated owner-height range. This includes, for example, polynomially bounded coefficient menus of fixed polynomial exponent and all sufficiently large degrees in (9) on polynomial-height owners above \(n\).
+
+**Uniform approximation.** Write \(n=dm+u\), \(0\le u<d\). The elementary bound \(|f(Y)|\le(d+1)H(1+|Y|)^d\) first gives \(\log|Y|\ge(n\log A-o(n))/d\), and since \(d=n^{o(1)}\) this is much greater than \(\log H\). Sign-normalize to \(Y>0,a>0\); then
+\[
+ f(Y)=aY^d(1+O(H/Y)),\qquad \log Y\sim n\log A/d
+\]
+uniformly. The Taylor argument from Section 1 with exponent \(1/d\) is uniform in \(d\): on \(|z|\le1/(4H)\), the polynomial \(1+\sum_{j=1}^d(a_{d-j}/a)z^j\) differs from one by less than \(1/2\), and the analytic \(d\)-th root branch of value one has bounded modulus independent of \(d\). Its first-order Taylor remainder therefore yields
+\[
+ (f(Y)/a)^{1/d}=Y+\tau+O(H^2/Y).
+\]
+Set \(x=(Y+\tau)/A^m\) and \(\alpha=(A^u/(aB^e))^{1/d}\). Then \(0<x\ll_A1\), \(0<\alpha\le A\), and
+\[
+ |x-\alpha|\ll_A A^{-2n/d}H^{2+1/d}B^{e/d},\quad
+ Q=\operatorname{den}(x)\le da A^{n/d},\quad Q_{\rm out}\le da.
+ \tag{12}
+\]
+Here \(Y^{-1}\ll A^{-n/d}H^{1/d}B^{e/d}\) uniformly, \(A^{-m}\ll_A A^{-n/d}\), and the fixed shift contributes only \(O_{A,c}(A^{-n})\), absorbed in (12) since \(d\ge2\).
+
+If \(\alpha\) is rational, its denominator is bounded by \(aB^e\). In case of inequality, rational spacing implies \(|x-\alpha|Q aB^e\ge1\), whereas (12) bounds the logarithm of that product above by
+\[
+ -n\log A/d+O_e(\log H+\log B+\log d+1)=-(1+o(1))n\log A/d.
+\]
+So rational \(\alpha\) forces equality.
+
+If \(\alpha\) is irrational, use the polynomial \(aB^e T^d-A^u\). At rational \(x\) this polynomial is nonzero and its absolute value is at least \(Q^{-d}\). Its derivative between \(x\) and \(\alpha\) is bounded by \(\exp(O_{A,e}(\log H+\log B+d+\log d))\). Together with (12), this gives
+\[
+ d\log Q\ge 2n\log A/d-O_{A,e}(\log H+\log B+d+\log d),
+\]
+so \(\log Q\ge n\log A/d^2\) eventually, uniformly in (9). A primitive irreducible factor containing \(\alpha\) has degree \(2\le j\le d\) and coefficient sum \(L\) with \(\log L=O_{A,e}(d+\log H+\log B)\), by the factor-height bound.
+
+**Checking the quantitative hypothesis.** Take \(t=1\) in (8). Its exact stated constant is
+\[
+ C(j,1)=2^{9\cdot 2^{64}\cdot2^4(\lfloor \log_2(2j)\rfloor+2)^3}.
+\]
+Hence \(\log C(j,1)\ll (\log(2d))^3\), uniformly for \(2\le j\le d\), with a finite absolute implied constant. Choose \(\gamma_\theta\) sufficiently small that in (9) we have \(C(j,1)\le n^{(1-\theta)/2}\) for all sufficiently large \(n\). Then
+\[
+ C(j,1)\left(1+\log L+\sum_{\ell\in S}\log\ell\right)
+ \ll n^{(1+\theta)/2}\ll n/d^2.
+\]
+So the checked inequality applies at \(y=Q\). On the other hand \(Q_{\rm out}/Q\) bounds the product of finite norms, and (12) gives
+\[
+ \log\left(|x-\alpha|\prod_{\ell\in S}|P|_\ell|Q|_\ell\cdot Q^{5/2}\right)
+ \le -\frac{n\log A}{2d}+O_{A,e}(\log H+\log B+\log d+1)\to-\infty.
+\]
+This contradicts (8). Irrational \(\alpha\) is therefore impossible.
+
+Only \(x=\alpha\) survives, giving the second identity in (10). Subtracting from the original equation makes the residual polynomial \(R(T)=f(T)-a(T+\tau)^d\) take value \(c/B^e\). Its degree is at most \(d-2\); its rational coefficients have common denominator dividing \((da)^d\), and their absolute values are at most \(H+H(1+H)^d\) times a fixed constant. The logarithms of these bounds are \(O(d(\log H+\log d))\), which is \(o(\log Y)\), since \(d^2(n^\theta+\log d)=o(n)\). A nonconstant residual has a nonzero leading coefficient of magnitude at least \((da)^{-d}\); all lower terms have combined absolute value at most \(d\) times the coefficient bound times \(Y^{\deg R-1}\). As \(Y\) dominates the product of these bounds exponentially, the lower terms are negligible and \(|R(Y)|\ge Y/(2(da)^d)\to\infty\). This contradicts \(|c/B^e|\le|c|\). Thus \(R\equiv c/B^e\) and (10)–(11) are proved.
+
+**Actual full-height variants using the named abc inputs.** With fixed \(d\) the same proof works under the weaker condition \(\log H+\log B=o(n)\): all preceding error margins hold, and the constant in (8) is then fixed. The named checked classical abc estimate makes \(\log B=o(n)\) automatically whenever \(B^e\mid A^n+c\), \(e\ge2\), by the radical deficit. Hence for each fixed degree \(d\ge2\), without \(d\mid e\), all actual owner heights obey (10)–(11) whenever \(\log H=o(n)\), using the two specifically named inputs.
+
+For an explicit slowly growing full-height degree range, the [checked effective abc owner bound used here](plus-three-dyadic-early-hit-mass.md) gives \(\log B\ll_{A,c,e} n/\log_3 n\) for genuine owners (since \(B^e/\operatorname{rad}(B)\ge B^{e-1}\)); all iterated logs are truncated below by one. If \(H\) is polynomially bounded in \(n\), the proof above works uniformly for \(2\le d\le\exp(\gamma(\log_4 n)^{1/3})\), with sufficiently small fixed \(\gamma>0\). Indeed \(d=(\log_3 n)^{o(1)}\), the error margins hold as \(d\log B=o(n)\), and the effective Ridout constant is at most \((\log_3 n)^{1/2}\). The polynomial height term in its threshold is \(O(n/\log_3 n)\); the product is \(O(n/\sqrt{\log_3 n})=o(n/d^2)\) as required. This last variant uses the effective abc bound rather than merely classical abc.
+
+All these results concern specified low-height polynomial cofactor representations. In particular the broader degree range does not establish that arbitrary integer cofactors have such a representation, and the existence of unrestricted isolated prime-square divisors is not excluded.
