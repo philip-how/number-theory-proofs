@@ -88,3 +88,15 @@ This is uniform over dense adaptive selections and their actual moderate-height 
 For \(L=n\) a sparse binary coefficient box still gives \(M\gg_{\rho,e,A} K/\log n\). At least half the gaps between chosen rows have length \(O_\rho(1)\); among these gap indices choose binary variables with at most \(\delta K\) ones, for a sufficiently small fixed \(\delta=\delta(\rho,e,A)>0\). Every pair of such patterns has difference budget \(O_{\rho,e,A}(\delta K\log n)<(1-\varepsilon)\log F_0\), so exponentially many patterns in \(K\) yield distinct products. Their signed exponent vectors have norm \(O(Kn)\), and the same counting argument proves the assertion.
 
 These support bounds are weaker than some previously proved exact-once prime matchings in their own range of applicability. The primary new feature is the weighted height restriction itself: unlike an ordinary-prime matching on the full shifted factorials, it survives the removal of the selected square owner, and applies to arbitrarily long blocks and signed coefficient profiles without prime equidistribution or abc.
+
+
+### The same lower bound holds for multiplicative rank
+
+The preceding entropy argument actually bounds the \(\mathbb Q\)-rank \(r_0\) of the prime-valuation vectors of the chosen \(Q_i\), not just the number of primes in their union. Indeed, in the \(M\)-coordinate prime valuation space, choose \(r_0\) coordinate functionals whose restrictions to the span of these vectors are linearly independent. Restriction to these coordinates is injective on that span. Its signed integer vectors still have \(\ell_1\) norm at most \(T\). Thus the same upper count \(2^{r_0}\binom{T+r_0}{r_0}\) applies directly to all box products, and the proof with \(M\) replaced by \(r_0\) gives
+\[
+ r_0\ge\left(\frac{1-\beta}{2-\beta}-o(1)\right)K
+ \quad (L=n^{\beta+o(1)},\ 0<\beta<1),
+ \qquad
+ r_0\gg_{\rho,e,A}K/\log n\quad(L=n).
+\]
+This rules out concentration of the actual cofactors in a low-rank multiplicative group even when the union of their prime supports is large. As above, it is a necessary property of hypothetical moderate-owner covers, not a contradiction.
