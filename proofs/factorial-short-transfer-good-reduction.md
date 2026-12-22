@@ -71,3 +71,18 @@ For every good prime and every nonexceptional degree pair, the elementary curve 
 at the stated \(R=X^{1/4-\epsilon}\). This proves (1).
 
 The exact transfer-energy criterion in [the earlier factorial-square note](factorial-square-transfer-energy.md) needs a substantially different arithmetic input: a near-linear total of *off-reflection lifts at square depth*. Ordinary component geometry and the ordinary point count here do not control whether the canonical integer representatives of those points satisfy the same congruence after lifting modulo \(p^2\).
+
+
+The average formulation in fact allows every diverging \(R=o(X^{1/4})\), without requiring all degrees to be simultaneously good on a given prime. If \(C_{j,l,p}(\lambda,\nu)\) denotes the point count above, then
+\[
+ \frac1{\#\{X<p\le2X\}}\sum_{X<p\le2X}
+   \frac1{pR^2}\sum_{j,l\le R}
+    \sup_{\lambda\ne0,\nu}|C_{j,l,p}(\lambda,\nu)-p|=o(1).
+\]
+Indeed for any degrees (including bad ones) the weighted top form bounds the number of geometric components by \(\gcd(j,l)\); hence the point-count error is \(O(p\gcd(j,l)+(j+l)^2\sqrt p)\). For good degrees the previous bound is \(O((j+l)^2\sqrt p)\) except \(O(R)\) exceptional pairs with bound \(O(p+R^2\sqrt p)\). The average contribution of pairs with a bad degree, normalized by \(pR^2\), is at most
+\[
+ \frac1{R^2}\sum_{j\le R}
+      \frac{O(j^3\log(2j))}{X}\sum_{l\le R}\gcd(j,l)
+ \ll \frac{R^{3+o(1)}\log(2R)}{X}=o(1),
+\]
+using \(\sum_{l\le R}\gcd(j,l)\le R\tau(j)\), and the same estimate with the bad degree in the other coordinate. The normalized Weil error \(O(R^2/\sqrt X)\) is \(o(1)\). All bounds are uniform in the output affine change.
