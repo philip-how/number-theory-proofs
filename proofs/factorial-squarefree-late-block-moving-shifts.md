@@ -22,3 +22,12 @@ O\!\left(\frac XQ\sum_{n=L}^{N}\frac1{n\log n}+NY\right)
 Those rows with a large square and no small square cost at most \(O(NX^{1-\gamma'})\) by the residual bound. Choose \(\delta\) smaller than the fixed power savings, so the absolute errors, including the reference count error, are negligible uniformly for \(Q\le X^\delta\). This proves the result.
 
 For \(Q=1\), almost all squarefree shifts in every allowed length-\(X\) interval have a clean consecutive late block of length \((\lambda+o(1))\log X/\log\log X\). Neither a fixed shift nor a clean prefix is asserted.
+
+## Corollary: growing numbers of prescribed earlier square witnesses
+
+Put \(M=\lfloor L/(5\log L)\rfloor\). For all sufficiently large \(X\), one can prescribe pairwise distinct primes \(p_n\in(L/4,L/2]\) for every \(1\le n\le M\), and there are \(X^{1-o(1)}\) squarefree shifts \(c\in(C,C+X]\) for which
+\[
+ v_{p_n}(n!+c)=2\quad(1\le n\le M),\qquad
+ n!+c\ \text{is squarefree}\quad(L\le n\le N).
+\]
+The prime number theorem supplies the primes since their number is asymptotic to \(L/(4\log L)\); in particular \(p_n>n\). Impose \(c\equiv-n!+p_n^2\bmod p_n^3\) and combine by CRT. The resulting progression is reduced because \(p_n>n\). Its modulus satisfies \(\log Q=O(L)=o(\log X)\), and its prime divisors are all at most \(L/2\). The theorem gives a count asymptotic to \((X/Q)\prod_{p\nmid Q}(1-p^{-2})\), and each imposed valuation is exactly two. The same argument permits arbitrary exact exponents \(e_n\ge2\) when the total of \((e_n+1)\log p_n\) is \(o(\log X)\), using moduli \(p_n^{e_n+1}\).
