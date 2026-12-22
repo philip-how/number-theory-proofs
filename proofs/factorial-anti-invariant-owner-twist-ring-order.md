@@ -53,3 +53,13 @@ The second factor to the power \(q-1\) is \(1\bmod q^{a+1}\): \(\pi/\bar\pi\) is
  \equiv 1-2m_0wq^a\pmod{q^{a+1}}.
 \]
 This constrains the principal generator of an actual cofactor power, independent of the ring conductor. The exponent for depth-one removal \(4q^D-1\) is a \(q\)-unit and does not force the same cancellation. The alternative remains: either a large ordinary \(q\)-primary owner order, or this prescribed cofactor anti-logarithm. It is not a contradiction for arbitrary singleton owners.
+
+
+## Optimal-scale anti-order for growing twists
+
+The fixed-twist estimate in Section 2 can be sharpened without discarding the whole support of \(B_0\). In its notation put \(a=v_q(M), b=v_q(B_0)\), and \(E_q=e_q(p)+v_q(2k)\) for odd \(q\). If \(b>0\) then \(p^{2k}\equiv s\bmod q\), so \(\operatorname{ord}_q(p)\mid4k\) and LTE gives \(b\le v_q(p^{4k}-1)=E_q\). If \(a>2b\), Hensel applied to \(\Gamma/B_0=\sqrt{1-w^2M/B_0^2}\) gives a split local root with \(\Gamma\equiv B_0\bmod q^{a-b}\). Since \(A-B_0=s\) and \(A+B_0=w^2\) are units, \(z\equiv s w^2\bmod q^{a-b}\). When \(E_q<a-b\), its exact lift exponent is \(E_q\), yielding \(q\)-order at least \(q^{ja-E_q}\) in the local scalar quotient. If either condition fails, \(a\le2E_q\). The loss from bad primes is thus at most \(2j\sum_{\rm bad}\min(a,E_q)\log q\), and from good primes at most \(\sum_{\rm good}E_q\log q\). On the density-one set of the earlier polynomial-height proxy theorem,
+\[
+ \log\operatorname{ord}[\alpha]\ge j\log M-2j(E_{\rm proxy}(p)+\log k)-O(jn)
+ =j\log M-O_A(jn)
+\]
+uniformly for growing \(k=o(n)\), in particular for the tailored square-depth twist of Section 4. The contribution of the power of two is \(O(jn)\); global imaginary units can lose at most a constant factor. This provides an optimal-scale genuinely anti-invariant order even for the growing owner twist, still without proving an ordinary class order bound or excluding the singleton.
