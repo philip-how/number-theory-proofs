@@ -79,3 +79,33 @@ Here is a positivity device justifying truncation even when the coefficients are
    =\mathbb E\big[1_{K\ge u}\binom{K-1}{u-1}\big].
 \]
 It is strictly positive and at most \(\mathbb E\binom Ku\). Therefore every term has the same truncation sign, and magnitude at most \(p^{r-1}\binom{\ell}{r-1}B^{\ell-r+1}\). At \(d=0\) the extra \(-1\) cannot cancel it: the contribution of even one event with \(K=u\), multiplied by \(p^\ell\), is a product of the positive integers \(a_i\) and \(p-a_i\), larger than one. The \(+1\) in the absolute upper bound can be discarded when comparing to a multiple of \(p^r\). For \(d\ge1\) each coefficient up to order \(r-1\) retains at least \(\ell-r+1\) factors in at most \(d+r\) contiguous runs, so their factorial divisors give \(G_r\); it is coprime to \(p\). The full expansion when \(r>\ell\) has the common sign of a product of \(\ell\) strictly negative terms, and total magnitude strictly below \(\binom hd p^\ell\) (with the harmless subtraction for \(d=0\), still smaller than \(p^r\) and nonzero). This proves the bounds.
+
+
+### Exact joint higher-depth product criterion
+
+For the same rectangle of starts and primes, let
+\[
+ F(z)=(P_h(X-z)-1)[x_1,\ldots,x_k]
+     =\sum_{i=0}^{L}(-z)^i U_i,\qquad
+ R(z)=\prod_{j=1}^{J}(p_j-z),\qquad M=R(0).
+\]
+If all rectangles occur at depth \(r\), the first \(r\) formal Taylor coefficients \(q_0,\ldots,q_{r-1}\) of \(F(z)/R(z)\) are integers. In fact this is equivalent to \(p_j^r\mid F(p_j)\) at every indicated prime. To prove this, first \(M\mid F(0)\) since \(F(p_j)\equiv F(0)\pmod {p_j}\). Subtract \(q_0 R(z)\) and divide by \(z\), retaining divisibility by \(p_j^{r-1}\) at \(z=p_j\); iterate. Conversely the resulting identity \(F=R\sum_{i<r}q_i z^i+z^r F_r\), with \(F_r\) integral, gives the congruences on evaluation. The divided-difference contact hypothesis is sufficient for these congruences; the equivalence just concerns the polynomial \(F\) itself.
+
+Fix \(1\le d_1\le\min(r-1,L)\). If
+\[
+ \sum_j 1/p_j < \frac{L-d_1+1}{d_1 B},               \tag{7}
+\]
+then
+\[
+ M\le U_{d_1}\le \binom{h}{k-1}\binom{L}{d_1} B^{L-d_1}.
+ \tag{8}
+\]
+For \(k\ge2\) the right side may be divided by \(G_{d_1+1}\) as defined above. In particular (7) holds when every \(p_j>2d_1^2 B\), because \(J<2L\).
+
+For the sign argument, let \(H_s\) denote the complete homogeneous symmetric polynomial of degree \(s\) in the \(1/p_j\). The integrality criterion expresses
+\[
+ M q_{d_1}=\sum_{i=0}^{d_1}(-1)^i U_i H_{d_1-i}.
+\]
+At each relevant \(i\), positivity of the product-rule terms gives \(U_i/U_{i-1}\ge (L-i+1)/(iB)\); again subtracting 1 from \(U_0\) for \(k=1\) only strengthens the first ratio. Also \(H_{s+1}/H_s\le\sum_j1/p_j\) by multiplying by \(H_1\). Under (7) the alternating sum has strictly decreasing magnitudes when read starting from \(i=d_1\). Its sign is \((-1)^{d_1}\), and its absolute value is at most \(U_{d_1}\). Since \(q_{d_1}\) is nonzero and integral, (8) follows. If \(k\ge2\), the low coefficients of \(F\) are all multiples of \(G_{d_1+1}\); the subtraction/division recurrence and \(\gcd(M,G_{d_1+1})=1\) show that its first \(d_1+1\) integral quotient coefficients have the same divisibility, proving the improved version.
+
+There is an independent cap \(k\le h/2\) even before considering the square lift. Modulo \(p\), the monic polynomial \(P_h(T)-1\) has its roots paired by \(T\mapsto -h-1-T\), since \(h\) is even. Every admissible start \(x_i\le B-h\) has a paired representative \(p-h-1-x_i>B\), distinct from all selected starts. The \(2k\) resulting roots are distinct, so \(2k\le h\). In particular the higher-depth product constraint operates in addition to this parent-side reflection cap, not in place of it.
