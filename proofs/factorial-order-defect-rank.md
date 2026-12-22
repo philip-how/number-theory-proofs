@@ -219,3 +219,22 @@ simultaneously for every actual exterior power divisor of polynomial height on d
  \ge \sum_{n/2<q\le n}\log q=(1/2+o(1))n.
 \]
 Thus the \(O(n)\) scale in (12) for polynomial-height owners is best possible in its order of magnitude; no optimal leading constant is claimed. The additional quantitative theorem still does not force wholly squarefree actual factorial rows.
+
+
+## 6. Arbitrary sublinear logarithmic owner heights
+
+The quantitative method also gives a useful estimate with no fixed power exponent \(\beta<1\). Let \(1\le H_X=o(X)\) and take
+\[
+ Y=\left\lfloor\min\left(X,(X/H_X)\log(2X/H_X)\right)\right\rfloor.
+\]
+Then \(Y\to\infty\) and \(H_X\pi(Y)=O(X)\), since for \(t=X/H_X\to\infty\) we have \(\log(t\log(2t))\asymp\log t\); the case \(Y=X\) also gives \(H_X=O(\log X)\). Instead of (10), take exceptional rational units with
+\[
+ \log\operatorname{ord}_{M_n}(U)<n\log Y-CX.
+\]
+The factorial mass through \(Y\) equals \(n\log Y+O_c(X)\) uniformly, using the floor-error bound \(O(\pi(Y)\log n)=O(X)\) without needing \(\log Y\asymp\log X\). With precisely the same \(k_q=\lceil4rH_X/\log q\rceil+1\), the low-depth subtraction costs \(O_r(X)\). Each exceptional direction therefore consumes high-depth weight at least \(X\) for suitable fixed \(C\). The weighted multiplicative-rank argument gives rank \(O_r(Y^{1/r})\); projection removes this many prime coordinates, and the same contact bound deletes \(O(X^{2/3}Y^{1/r})=o(X)\) rows for fixed integer \(r>3\).
+
+Thus on density-one rows all actual normalized exterior cofactors with \(\log u\le H_X=o(X)\) simultaneously satisfy
+\[
+ \log\operatorname{ord}_{M_n}(Q)\ \ge\ n\log Y-O_{c,r}(X).
+\]
+Their common-modulus joint directions likewise obey the corresponding bound. If \(Y<X\), \(\log Y=\log(X/H_X)+\log\log(2X/H_X)+o(1)\); if \(Y=X\), it is the optimal-linear-loss regime. In particular one may let the exponent of a subexponential owner height approach one. This covers arbitrary sublinear logarithmic heights, but not all the larger heights still permitted for an isolated square owner.
