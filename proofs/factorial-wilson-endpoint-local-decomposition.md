@@ -142,3 +142,29 @@ Modulo \(p\) one has
 This polynomial is separable: its nonzero roots are \(-\zeta\) for all nontrivial \((p-2)\)-th roots of unity \(\zeta\); the deleted root is \(-1\), and \(p\nmid p-2\). Frobenius acts on \(\zeta\) by the second power because \(p\equiv2\bmod p-2\). Thus \(p\) is prime to the global order discriminant, the prime above root zero is linear and unramified, and the remaining irreducible factors have degrees \(\operatorname{ord}_j(2)\), with multiplicities \(\varphi(j)/\operatorname{ord}_j(2)\) for each divisor \(j>1\) of \(p-2\). The actual valuation of \(\alpha\) at its root-zero prime is exactly \(v_p((p-2)!-1)\); its square condition is the usual \(W_p\equiv1\bmod p\). This local decomposition is valid at every genuine minus endpoint, independently of the actual owner depth.
 
 These calculations give further exact endpoint factorization and class information, but do not supply a contradiction to a genuine rational square owner. No claim of a solution to fixed-shift squarefree infinitude follows.
+
+
+## 6. Exact Picard kernel of the endpoint saturation
+
+Under the logarithmic index hypothesis of §3, the original order and its \(p\)-saturation have the same global units by the explicit unit theorem there. Hence the usual invertible-ideal comparison identifies
+\[
+ \ker(\operatorname{Pic}(A)\longrightarrow\operatorname{Pic}(A^{(p)}))
+        \ \cong\ (A^{(p)}\otimes\mathbb Z_p)^\times/
+                      (A\otimes\mathbb Z_p)^\times .
+\]
+The extension map is onto. A direct local-ideal proof of this exact comparison is included in [the controlled local factorization note](factorial-actual-owner-controlled-local-factorizations.md#7-exact-picard-kernels-of-the-partial-saturations).
+
+Here the original local order is local with residue field \(\mathbb F_p\), since \(f\bmod p=X^n\). Its additive Haar proportion of units is \(1-1/p\). Write \(p^k=[A^{(p)}:A]\). In the even-\(E\) case the full local order has two residue fields \(\mathbb F_p\); in the odd-\(E\) case it has either three residue fields \(\mathbb F_p\) or residue fields \(\mathbb F_p,\mathbb F_{p^2}\). Each Haar proportion of units is the product of the respective \(1-1/p^f\) factors. Multiplying their ratio by \(p^k\) gives the exact size of the unit quotient:
+\[
+ \begin{array}{c|c}
+ \text{local type}&|\ker(\operatorname{Pic}(A)\to\operatorname{Pic}(A^{(p)}))|\\ \hline
+ E\text{ even}&p^{k-1}(p-1)\\
+ E\text{ odd, first quadratic split}&p^{k-2}(p-1)^2\\
+ E\text{ odd, first quadratic unramified}&p^{k-2}(p^2-1).
+ \end{array}
+\]
+The residue image of the original order is the diagonal \(\mathbb F_p\) in each case: every original polynomial takes its constant residue at root zero in all maximal residue fields. The prime-to-\(p\) part of the unit quotient is therefore respectively cyclic of order \(p-1\), the product \(C_{p-1}^2\), or cyclic of order \(p^2-1\).
+
+In particular at an actual exact-depth-two plus endpoint satisfying (1), \(k=2\) and the kernel is cyclic of order \(p(p-1)\). At \(e\ge4\) one has \(E=3\), \(k=3\), the split case, so the kernel is \(C_p\times C_{p-1}^2\). For \(e=3,E=3\) the kernel is of this same type in the split case, or cyclic of order \(p(p^2-1)\) in the unramified case. These groups follow because the remaining \(p\)-primary kernel has order \(p\), and the groups are finite abelian. At a simple plus endpoint there is no \(p\)-saturation to perform.
+
+These class-number ratios concern the explicit orders \(A,A^{(p)}\), with the stated unit equality, and do not assert an analogous ratio to the full global maximal order.
