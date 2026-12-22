@@ -109,3 +109,29 @@ For the sign argument, let \(H_s\) denote the complete homogeneous symmetric pol
 At each relevant \(i\), positivity of the product-rule terms gives \(U_i/U_{i-1}\ge (L-i+1)/(iB)\); again subtracting 1 from \(U_0\) for \(k=1\) only strengthens the first ratio. Also \(H_{s+1}/H_s\le\sum_j1/p_j\) by multiplying by \(H_1\). Under (7) the alternating sum has strictly decreasing magnitudes when read starting from \(i=d_1\). Its sign is \((-1)^{d_1}\), and its absolute value is at most \(U_{d_1}\). Since \(q_{d_1}\) is nonzero and integral, (8) follows. If \(k\ge2\), the low coefficients of \(F\) are all multiples of \(G_{d_1+1}\); the subtraction/division recurrence and \(\gcd(M,G_{d_1+1})=1\) show that its first \(d_1+1\) integral quotient coefficients have the same divisibility, proving the improved version.
 
 There is an independent cap \(k\le h/2\) even before considering the square lift. Modulo \(p\), the monic polynomial \(P_h(T)-1\) has its roots paired by \(T\mapsto -h-1-T\), since \(h\) is even. Every admissible start \(x_i\le B-h\) has a paired representative \(p-h-1-x_i>B\), distinct from all selected starts. The \(2k\) resulting roots are distinct, so \(2k\le h\). In particular the higher-depth product constraint operates in addition to this parent-side reflection cap, not in place of it.
+
+
+### No extra prime-height margin for fixed depth in a parent dyad
+
+For fixed \(r\), if all the parent starts lie in \([B/2,B]\) (and \(x_i+h\le B\)), then for all sufficiently large \(B\) the full product bound (8) at \(d_1=r-1\) holds already with \(p_j>2B+1\). The same common divisor \(G_r\) can be included for \(k\ge2\). At fixed \(h\), every such rectangle in fact has
+\[
+ J+k+r\le h+2 .                                      \tag{9}
+\]
+
+Two positivity arguments remove the prime-height margin. First suppose \(J\le L\), set \(\beta=\max_j 1/p_j\), and for one term \(\prod(a_i+s)\) of the product-rule expansion set \(A_i=1/a_i\), \(b_j=1/p_j\), \(t=s/(1+\beta s)\). Here \(A_i>2\beta\). After removing the positive constant factor, its quotient by \(R(-s)\) has the form
+\[
+ \frac{\prod_i(1+A_i s)}{\prod_j(1+b_j s)}
+  =(1+\beta s)^{L-J}
+       \frac{\prod_i(1+(A_i-\beta)t)}
+            {\prod_j(1-(\beta-b_j)t)} .
+\]
+The series in \(t\) on the right has nonnegative coefficients \(c_i\) with \(c_i\ge\binom{L}{i}\beta^i\) for \(i\le L\). Its term of index \(i\) contributes \(c_i s^i(1+\beta s)^{L-J-i}\). Through degree \(L-J\) all relevant contributions are nonnegative. At degree \(L-J+1\), the terms of lower index are polynomials of degree \(L-J\), and only the strictly positive term of that index contributes. If \(k=1\), subtracting the constant 1 in \(F\) can decrease an even coefficient by at most \(\binom{J+i-1}{i}\beta^i/M\), smaller than the positive term because \(J+i-1\le L\) and \(\prod a_i>1\). Thus all coefficients of \(F(-s)/R(-s)\) through degree \(\min(L,L-J+1)\) are positive. Multiplying by the positive-coefficient polynomial \(R(-s)\) gives the upper bound \(U_i/M\) for each of them.
+
+For fixed \(h\) and large \(B\), \(M\mid U_0\) implies \(J\le L\) because \(U_0\le\binom hd B^L\). If \(J+r>L+1\), use degree \(i=L-J+1\le r-1\): integrality and positivity would give \(M\le U_i=O_h(B^{J-1})\), contradicting \(p_j>2B\). This proves (9), since \(L=h-k+1\). Hence full degree \(r-1\) is available. The same obstruction works uniformly for \(4^h=o(B)\), bounding the binomial factors by \(4^h\).
+
+For large lags in a parent dyad use instead the fixed-degree expansion. The reflection cap \(k\le h/2\) gives \(h\le2L\), and \(M\mid U_0\) gives
+\((2B)^J<M\le 4^L B^L\), so \(J\le(1+O(1/\log B))L\). For each product term above, \(A_i\in[1/B,2/B]\), \(b_j<1/(2B)\), and the power-sum differences \(\Delta_v=\sum A_i^v-\sum b_j^v\) satisfy \(\Delta_1\gg L/B\), \(|\Delta_v|\ll_v L/B^v\). Expanding the normalized rational function as the exponential of \(\sum_{v\ge1}(-1)^{v+1}\Delta_v s^v/v\), its coefficient at each fixed \(i\ge1\) is
+\[
+ \frac{\Delta_1^i}{i!}+O_i(L^{i-1}/B^i).
+\]
+All terms other than the first contain at most \(i-1\) power sums, which proves the bound uniformly in the term and in \(h,J\). For \(L\) sufficiently large depending only on \(r\), the coefficients through \(r-1\) are strictly positive of size at least a fixed multiple of \((L/B)^i\). The \(k=1\) subtraction again does not change the sign: its contribution before the denominator factor \(M\) is \(O_i((L/B)^i)\), whereas the normalized product is multiplied by \(\prod a_i\ge(B/2)^L\). Thus in this range every coefficient needed for (8) is strictly positive without (7). Bounded \(L\) implies bounded \(h\), already covered by the preceding proof.
