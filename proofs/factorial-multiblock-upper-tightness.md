@@ -151,3 +151,61 @@ For \(b>X^{1/3-\epsilon}\), the divisor \(v\mid V(n)\) instead satisfies \(v\gg 
 This excludes the mixed fixed profiles, hence all profiles in the given bounded upper-length menu. Finally let the repeated-part and upper-tightness exceptional densities tend to zero. This proves the claimed stronger density-zero result.
 
 The remaining nine-factor configurations have at least one nonconsecutive lower group; joint lower-block tightness and their full classification are not established here.
+
+
+## 4. An explicit non-affine nine-factor family and sharp polynomial consecutive-triple count
+
+The density-zero conclusions above are not finiteness assertions. Indeed there is an explicit polynomial family of nine distinct factorials giving integral cubes. For integer \(t\ge2\) set
+\[
+       z=t,\qquad y=3t(t+1),\qquad
+       x=(3t+1)^3-1=9t(y+1).
+\]
+Then
+\[
+ \frac{x+1}{x}\frac{y+1}{y}\frac{z+1}{z}
+ =\frac{(3t+1)^3}{9t(y+1)}
+      \frac{y+1}{3t(t+1)}\frac{t+1}{t}
+ =\left(\frac{3t+1}{3t}\right)^3 .
+\]
+For each of \(v=x,y,z\) take the three consecutive factorials \((v-1)!,v!,(v+1)!\). Their product is \(((v-1)!)^3 v^2(v+1)\). By the displayed identity, the product of all nine is a rational cube and is an integer, hence an integer cube. The nine arguments are at least two and distinct for all \(t\ge3\) (also for \(t=2\) if argument \(1\) is allowed; we use \(t\ge3\)). The largest argument is \((3t+1)^3\).
+
+The resulting upper bound of nine factors is **strictly below** the [exact affine-template minimum of fifteen](factorial-affine-sharp-cubes.md), because the arguments here have degree one, two and three rather than being affine. For context, see Yudin's [general affine construction, Appendix A](https://arxiv.org/html/2610.01899v1#A1) and Bérczes–Dujella–Hajdu–Saradha–Tijdeman's [2019 factorial-power paper, Theorem 4.2](https://math.unideb.hu/sites/default/files/inline-files/bdhst_revised2.pdf). No priority claim is made for the displayed polynomial construction.
+
+There is also a simple sharp lower bound for the restricted class of **polynomial templates built out of consecutive triples**. Six factorials in two such triples cannot give cubes for every sufficiently large integer parameter, provided the two triple centers are positive, nonconstant integer-valued polynomials and are distinct and ordered. A single triple plainly cannot give an integer cube at large arguments, since its two consecutive residual factors are coprime and would both have to be cubes. Consequently nine is the exact minimum in this restricted polynomial class.
+
+For the two-triple obstruction let \(n(t)>m(t)\) be the top arguments of the two triples, nonconstant polynomials over \(\mathbb Q\), with degrees \(D\ge E\ge1\). The cube condition is
+\[
+           \frac{n m}{(n-1)(m-1)}=(a/b)^3 .
+\]
+Here one may take \(a,b\) coprime in \(\mathbb Q[t]\). To justify this from integral evaluations for all sufficiently large parameters, factor the rational function on the left. If an irreducible nonconstant polynomial factor had order not divisible by three, infinitely many rational primes divide its integer multiples at some integral arguments by Schur's theorem. Avoid the finitely many primes dividing its discriminant, denominators and resultants with the other factors; lifting a simple root modulo such a prime to a nonroot modulo its square gives arbitrarily large integer parameters at which the valuation of the rational function is not divisible by three. Contradiction. The remaining rational constant is a rational cube by evaluation at any large admissible parameter, so the stated rational-function identity follows.
+
+Put \(nm=g a^3,(n-1)(m-1)=g b^3\), with \(g\in\mathbb Q[t]\). Since the ratio of the two original polynomials tends to 1 at infinity, \(\deg a=\deg b=k\) and their leading coefficients agree. They are not equal. Subtract the two product identities; the left side is \(n+m-1\) of degree \(D\), and the right side is \(g(a-b)(a^2+ab+b^2)\). Hence
+\[
+        D=\deg g+2k+\deg(a-b),\qquad
+        D+E=\deg g+3k,\quad\text{so }k\ge E.
+\]
+
+As in §2, the reduced polynomial denominators of \(a/n,b/(n-1)\) are coprime and their product divides \(gR_0\), where
+\[
+   R_0=\frac{n(n-1)}{\operatorname{rad}(n(n-1))}
+\]
+with polynomial radical meaning the product of distinct monic irreducible factors. Their degree sum is at least \(2D-2k\). The repeated-factor part \(R_0\) divides \(n'\) up to a nonzero rational constant, since \(n,n-1\) are coprime and any repeated root of either polynomial occurs in \(n'\) with the required multiplicity. Thus \(\deg R_0\le D-1\). It follows that
+\[
+               2D-2k\le D+E-3k+D-1,\qquad k\le E-1,
+\]
+a contradiction.
+
+This establishes sharpness only for consecutive-triple polynomial templates. Six factorials in two nonconsecutive triple groups or nonpolynomial integer sequences are not ruled out.
+
+The explicit family is a specialization of a binomial telescoping identity: for fixed \(r\ge2\) choose \(K\) divisible by every \(\binom ri\), and set
+\[
+ P_i(t)=\frac{1}{\binom ri}\sum_{j=i}^r\binom rj(Kt)^{j-i},\qquad 0\le i\le r .
+\]
+These polynomials have integer coefficients and \(P_r=1\). Their differences satisfy
+\(P_i-1=(\binom r{i+1}/\binom ri)KtP_{i+1}\), giving
+\[
+          \prod_{i<r}\frac{P_i}{P_i-1}
+                          =\left(\frac{Kt+1}{Kt}\right)^r .
+\]
+For \(v_i=P_i-1\) this constructs products of weighted triples
+\((v_i-1)!\,(v_i!)^{r-2}\,(v_i+1)!\), of total weight \(r^2\), that are \(r\)-th powers. Only \(r=3\) gives three distinct factorials per triple without repeated weights; the general identity is not a new upper bound for distinct-factor templates of higher exponent.
