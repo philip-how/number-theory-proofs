@@ -315,3 +315,23 @@ The final density intervals follow from
  \Delta_9^{(3)}=Q_2/\zeta(3).
 \]
 The certificate encloses \(\zeta(3)\) by summing 100,000 terms with outward rounding and applying the elementary integral bounds \(1/(2(N+1)^2)\le\sum_{n>N}n^{-3}\le1/(2N^2)\). Thus no floating-point comparisons are used for the reported intervals.
+
+
+### Fifth-power intermediate positivity and a finite fourth-power equality
+
+All intermediate increments \(C_s-C_{s-1}\) for \(r=5\) are strictly positive. For \(r=4\) the first two intermediate increments are positive; the last remains undecided. The following are exact singleton-support witnesses. In the table the list \(\mathcal L\) includes repeated indices to denote their positive weights, and \(p^e\) means the specified local valuation of \(n\), with all other primes up to a later cutoff absent.
+\[
+\begin{array}{c|c|c|c|c|c|r}
+r&s&p^e&\mathcal L&b&d&K\\\hline
+4&1&2&[2]&3&4&8\\
+4&2&5&[6,6]&2&2&5\\
+5&1&2&[2]&4&5&16\\
+5&2&3&[2,4]&4&5&162\\
+5&3&5&[4,4,6]&4&5&1875\\
+5&4&13^2&[2,5,11,13]&2&5&338338
+\end{array}
+\]
+For each row, the target event follows by \(e+v_p(K)\ge d\) and \(p^d>K\). With singleton support, any event of an earlier tier would require its low-maximum argument \(a\) to satisfy
+\(\prod_{a/2<\ell\le a,\ \ell\text{ prime}}\ell<p^r\), by the top-half kernel bound. The explicit Rosser–Schoenfeld estimates used in the preceding cube calculation exclude \(a\ge1000\); exact integer enumeration for \(2\le a<1000\) gives the maximum candidate \(a\)'s respectively \(10,16,10,16,18,30\) for the six rows. Enumerate all lower multisets of total weight strictly less than the target \(s\) with arguments up to the corresponding maximum (and all \(b\)). None meets the carry criterion on the singleton support. The checks and all witness kernels are reproduced in the [exact certificate](../checks/factorial-weighted-tier-positivity-r4-r5.js). For a sufficiently large cutoff \(B\), the \(q\)-free cylinder with only \(v_p(n)=e\) at primes up to \(B\) has positive probability of order \(1/\log B\), and no earlier event with \(a\le B\). The exponentially small remaining earlier-event tail (12) cannot cover that cylinder. This proves strict positivity of the claimed differences.
+
+For \(r=4,s=3\), the same certificate establishes the exact **finite** equality \(C_3(80)=C_2(80)\), where \(C_j(A)\) truncates low maxima to \(A\). Here \(q=2\), so a support is Boolean and a prime carries iff its kernel exponent equals \(d-1\). Deduplicating the event-capable patterns through index 80 gives 1,520 earlier event patterns and 23,738 additional third-tier candidate patterns. For each latter pattern, begin with its entire carry support. If this support (or a descendant support) also satisfies an earlier event, choose a subset of the earlier carry intersection still satisfying that event; any support avoiding it must omit at least one prime of that subset. Branch on every such removal, dropping masks that no longer satisfy the target. Exact integer comparisons and memoization exhaust 332,217 search nodes with no uncovered support. This proves the finite containment for all possible prime supports, not just sampled integers. It does **not** imply \(C_3=C_2\) for the infinite union, and strict positivity of this last fourth-power increment is left open.
