@@ -1,4 +1,4 @@
-# An abc deduction of the Erdős–Graham type F3 asymptotic
+# A subpolynomial exceptional-count bound for the Erdős–Graham type F3 problem
 
 December 22, 2026.
 
@@ -10,21 +10,21 @@ December 22, 2026.
 \]
 is \(O_\epsilon(X^\epsilon)\) for every \(\epsilon>0\). Here \(\operatorname{sf}(m)\) is the positive squarefree component of \(m\). This counts all non-singleton type \(F_3\) intervals with their factorial index, including intervals of unbounded length.
 
-Consequently the asymptotic conjectured by Erdős and Graham in [*On products of factorials*, 1976, p. 346](https://www.renyi.hu/~p_erdos/1976-25.pdf), and stated as equation (1.5) in [Terence Tao, *Products of consecutive integers with unusual anatomy*, arXiv:2603.27990v3](https://arxiv.org/html/2603.27990v3), follows:
+Consequently we obtain a strengthened error term in the asymptotic conjectured by Erdős and Graham in [*On products of factorials*, 1976, p. 346](https://www.renyi.hu/~p_erdos/1976-25.pdf), and stated as equation (1.5) in [Terence Tao, *Products of consecutive integers with unusual anatomy*, arXiv:2603.27990v3](https://arxiv.org/html/2603.27990v3):
 \[
- \#(\mathcal F_3\cap[1,X])\sim C_{\rm distinct}\sqrt X,\qquad
+ \#(\mathcal F_3\cap[1,X])=C_{\rm distinct}\sqrt X+O_\epsilon(X^\epsilon),\qquad
  C_{\rm distinct}=\sum_{D\in\{\operatorname{sf}(a!):a\ge1\}}\frac1{\sqrt D}.
  \tag{2}
 \]
-Tao's Theorem 1.9 establishes the unconditional bound \(X^{1/2+o(1)}\) for the contribution outside \(\mathcal F_3^1\); the present deduction using abc reduces the entire non-singleton contribution to \(X^{o(1)}\). The multiplicity-weighted count of actual factorial triples has a different constant:
+Tao's Theorem 1.9 established an unconditional \(X^{1/2+o(1)}\) bound for the contribution outside \(\mathcal F_3^1\). Subsequently [Fedir Yudin, *Square products of factorials and a conjecture of Erdős and Graham*, arXiv:2610.01899v1, Theorem 3.1](https://arxiv.org/html/2610.01899v1#S3) proved the full asymptotic unconditionally by bounding the count of all non-singleton endpoints by \(O_\epsilon(X^{2/5+\epsilon})\). The present result is **a stronger exceptional-count bound using abc**, not the first proof of the asymptotic. It reduces the entire non-singleton contribution to \(X^{o(1)}\), even counting representations with multiplicity. The multiplicity-weighted count of actual factorial triples has a different constant:
 \[
  \#\{1\le a_1<a_2<a_3\le X:a_1!a_2!a_3!\text{ is a square}\}
- \ \sim\ C_{\rm mult}\sqrt X,\quad
+ \ =\ C_{\rm mult}\sqrt X+O_\epsilon(X^\epsilon),\quad
  C_{\rm mult}=\sum_{a\ge1}\frac1{\sqrt{\operatorname{sf}(a!)}}.
  \tag{3}
 \]
 
-**Dependencies and status.** This is an implication of classical abc, not a new proof of abc. The exact classical statement is available in the [Mathlib-only statement from the Alpöge–Anonymous–Claude development](https://github.com/AndrewVSutherland/alpoge-anon-claude/blob/main/further/statements/AbcConjecture.lean), whose [independent verification report by Andrew Sutherland (MIT)](https://math.mit.edu/~drew/alpoge-anon-claude/further/#abcconjecture) reports that all eight checks pass, using only the three standard Lean axioms. We take this externally certified theorem as an input; our deductions were independently checked by AI mathematical reasoning, not formalized or externally peer reviewed. The other non-elementary inputs are the unconditional Lemmas 4.1 and 4.2 of Tao's v3 preprint and the classical polynomial radical consequence of abc. We located no prior argument proving (1) in our targeted literature search, but make no priority claim. This concerns a separate Erdős–Graham asymptotic, not the still-open fixed-shift squarefree-infinitude cases of Erdős #1102.
+**Dependencies and status.** This is an implication of classical abc, not a new proof of abc. The exact classical statement is available in the [Mathlib-only statement from the Alpöge–Anonymous–Claude development](https://github.com/AndrewVSutherland/alpoge-anon-claude/blob/main/further/statements/AbcConjecture.lean), whose [independent verification report by Andrew Sutherland (MIT)](https://math.mit.edu/~drew/alpoge-anon-claude/further/#abcconjecture) reports that all eight checks pass, using only the three standard Lean axioms. We take this externally certified theorem as an input; our deductions were independently checked by AI mathematical reasoning, not formalized or externally peer reviewed. The other non-elementary inputs are the unconditional Lemmas 4.1 and 4.2 of Tao's v3 preprint and the classical polynomial radical consequence of abc. The prior unconditional asymptotic and power-saving error are due to Yudin; this note concerns the stronger subpolynomial exceptional-count estimate. We make no priority claim for that strengthening. This concerns a separate Erdős–Graham asymptotic, not the still-open fixed-shift squarefree-infinitude cases of Erdős #1102.
 
 ## 1. Fixed-polynomial radical bounds applied in bounded blocks
 
@@ -109,13 +109,13 @@ Combining the two ranges and taking \(\delta>0\) arbitrarily small, for each \(\
 
 ## 4. Asymptotic for right endpoints; factorial triples with multiplicity
 
-The single-term case is \(n=\operatorname{sf}(a!)t^2\) with \(a<n-1\). Tao's equation (1.17) gives \(\#(\mathcal F_3^1\cap[1,X])\sim C_{\rm distinct}\sqrt X\), where the sum in (2) runs over distinct kernels. Every endpoint in \(\mathcal F_3\setminus\mathcal F_3^1\) comes from (1), so this difference has \(X^{o(1)}=o(\sqrt X)\) elements. This proves the Erdős–Graham asymptotic (2).
+The single-term case is \(n=\operatorname{sf}(a!)t^2\) with \(a<n-1\). Tao's equation (1.17) gives the leading constant \(C_{\rm distinct}\), with the sum in (2) over distinct kernels. Yudin's §3.2 obtains the sharper singleton count \(C_{\rm distinct}\sqrt X+O(\log X)\): only \(O(\log X)\) distinct kernels are below \(X\) by their exponential growth, and the discarded tail contributes \(O(\log X)\) by dyadic summation. Every endpoint in \(\mathcal F_3\setminus\mathcal F_3^1\) comes from (1), so the additional error is \(O_\epsilon(X^\epsilon)\). This proves (2). In Yudin's notation, removing the squares (the endpoints requiring only two factorials) gives \(D_3(X)=(C_{\rm distinct}-1)\sqrt X+O_\epsilon(X^\epsilon)\).
 
 For the distinct ordered triples \(a_1<a_2<a_3\), set \(a=a_1,\ N=a_2,\ H=a_3-a_2\). The square condition is exactly (1) with \(H\ge1\) since \(a_2!a_3!=(a_2!)^2\prod_{i=1}^H(a_2+i)\). The non-singleton count is covered directly by the main theorem. In the singleton case each fixed \(a\) gives
 \[
  \#\{t\ge1:a+1<D(a)t^2\le X\}
 \]
-triples, where \(D(a)=\operatorname{sf}(a!)\). For fixed \(a\) this is asymptotic to \(\sqrt{X/D(a)}\); for all \(a,X\), after division by \(\sqrt X\), it is bounded by \(D(a)^{-1/2}\). The latter is summable, since \(D(a)\) grows at least exponentially by the prime number theorem in \((a/2,a]\). Dominated convergence proves (3). Alternatively the singleton count has error \(O(\log X)\) by cutting the exponentially decaying series at a sufficiently large multiple of \(\log X\) and accounting for the finitely many excluded small \(n\).
+triples, where \(D(a)=\operatorname{sf}(a!)\). For fixed \(a\) this is asymptotic to \(\sqrt{X/D(a)}\); for all \(a,X\), after division by \(\sqrt X\), it is bounded by \(D(a)^{-1/2}\). The latter is summable, since \(D(a)\) grows at least exponentially by the prime number theorem in \((a/2,a]\). Dominated convergence gives the leading term. More precisely, choose \(B>0\) large enough that \(D(a)>X\) whenever \(a>B\log X\), using the exponential lower bound. The tail of the main-term series after this cutoff is \(O(1)\) after multiplication by \(\sqrt X\), on increasing \(B\) if necessary. Rounding each term among the \(O(\log X)\) retained indices introduces \(O(\log X)\) error in total, and the restriction \(n>a+1\) removes only finitely many triples independent of \(X\), since eventually \(D(a)>a+1\). Thus the singleton count is \(C_{\rm mult}\sqrt X+O(\log X)\), proving (3) with the asserted error.
 
 There is a multiplicity distinction in the suggested triple-count constant following Tao's Theorem 1.10: the distinct-kernel constant in (2) cannot be the coefficient for all distinct triples, since for example both \(a=3\) and \(a=4\) have \(D(a)=6\) and yield separate triples at every sufficiently large \(n=6t^2\). By Erdős–Selfridge, two factorial kernels can be equal only at adjacent indices where the later index is a square (see also Tao immediately after (1.17)). Therefore
 \[
@@ -123,4 +123,4 @@ There is a multiplicity distinction in the suggested triple-count constant follo
 \]
 Numerically the partial sum through \(a=1000\) for the multiplicity-weighted constant is about \(4.26529317557\), versus Tao's distinct-kernel value \(3.709751\ldots\). The exact series, rather than the numerical approximation, is the asserted constant.
 
-Thus the conjectural endpoint asymptotic follows from the named external classical abc result, and a multiplicity-corrected factorial-triple asymptotic follows as well. This does not prove nonexistence of all intervals of length at least four, nor anything about a fixed shift of a factorial taking infinitely many fully squarefree values.
+Thus using the named external classical abc result we strengthen Yudin's unconditional endpoint error term from exponent \(2/5+\epsilon\) to arbitrary \(\epsilon>0\), including the multiplicity-corrected factorial-triple estimate. This does not prove nonexistence of all intervals of length at least four, nor anything about a fixed shift of a factorial taking infinitely many fully squarefree values.
