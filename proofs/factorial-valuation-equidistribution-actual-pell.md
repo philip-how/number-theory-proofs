@@ -175,3 +175,30 @@ Clearing the denominator of the ratio now gives
  g^2(Bv^4-Au^4)=Bv^2-Au^2 .
 \]
 The right side has absolute value strictly below \(g^2\) for large \(N\) since \(\alpha<1/2\). It follows that both sides vanish, and hence \(A=B\), \(u=v\): the two values of \(M\) are identical. Thus each index interval of length \(N^{1/2-\epsilon/2}\) contains at most one distinct fourth-index quotient \(M\). For a fixed \(M\) each \(n\) determines \(c\), and repetition across \(m>n\) requires \(N^{m-n}\le d/c\le \exp(N^{o(1)})\), so it has at most \(N^{o(1)}\) such pairs. Summing gives a bound \(O_{\epsilon,B}(X^{1/2+\epsilon})\) for **all** qualifying pairs \(n\le X, c\mid n!, c\le B(n)\), not just for a single sampled divisor. With a fixed polynomial envelope \(B(n)=n^K\), the multiplicity of an equal \(M\) is bounded by a constant depending on \(K\). The moving-divisor extension was also independently audited.
+
+
+## 5. An elementary mean-square rate for the valuation law
+
+The all-\(n\) result (1) concerns convergence without an explicit rate. There is also a quantitative mean-square estimate, independent of any prime exponential-sum theorem. For fixed \(r\ge2\) and any residue \(j\bmod r\), write
+\[
+    B_j(n)=\sum_{p\le n,\ v_p(n!)\equiv j\bmod r} v_p(n!)\log p.
+\]
+Then
+\[
+ \frac1X\sum_{X\le n\le 2X}
+    \left|B_j(n)-\frac1r\log(n!)\right|^2\ll_r X^2\log X .
+ \tag{5}
+\]
+Consequently for any fixed \(\epsilon>0\), outside \(O_{r,\epsilon}(X/(\log X)^{2\epsilon})\) rows of this dyadic range, the error is \(O_r(X(\log X)^{1/2+\epsilon})\).
+
+For a nontrivial \(r\)-th root of unity \(\zeta\), put \(f_p(n)=\zeta^{v_p(n!)}\), \(w_p=\log p/p\). Within each block of length \(p^2\), the contributions to the exponent from floors \(\lfloor n/p^i\rfloor\) with \(i\ge2\) are constant. The remaining factor \(\zeta^{\lfloor n/p\rfloor}\) has a bounded geometric-sum cancellation across the successive length-\(p\) subblocks. It follows for any integer interval \(I\) that \(\left|\sum_{n\in I}f_p(n)\right|\ll_r |I|/p+p\): each complete \(p^2\)-block contributes \(O_r(p)\), and partial blocks obey the same bound. For \(p<q\le X\), \(f_q\) can change only at multiples of \(q\). Partitioning the dyadic range into those pieces and applying the inner bound to \(f_p\) gives
+\[
+ \frac1X\left|\sum_{X\le n\le2X}f_p(n)\overline{f_q(n)}\right|
+       \ll_r 1/p+p/q+p/X.
+\]
+Thus expanding the square and using Mertens' estimate and \(\vartheta(t)\ll t\),
+\[
+ \frac1X\sum_{X\le n\le2X}\left|\sum_{p\le X}w_p f_p(n)\right|^2
+  \ll_r 1+\sum_{p<q\le X}w_p w_q(1/p+p/q+p/X)\ll_r\log X .
+\]
+For the three terms, respectively use \(\sum_p w_p/p<\infty\), \(\sum_{p<q}p w_p\ll q\), and \(\sum_{q\le X}q w_q\ll X\); the diagonal \(\sum_p w_p^2\) converges. The extra primes \(X<p\le n\le2X\) have total \(w_p\)-mass \(O(1)\). Replacing \(n w_p\) by \(v_p(n!)\log p\) costs \(O(n)\) as above. Fourier inversion over residues modulo \(r\) proves (5), and Chebyshev's inequality proves the stated exceptional count. In particular this elementary argument alone is enough for a density-one version of the Pell index restrictions, while the stronger uniform theorem is needed for the all-sufficiently-large-\(n\) assertions.
