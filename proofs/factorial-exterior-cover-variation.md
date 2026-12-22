@@ -283,3 +283,98 @@ It would therefore suffice to bound the sum in the full graph over unordered dis
 3. Let \(B(X)\) be the number of branching parents of the prefix forest. Order all selected children of each such parent and sum the consecutive sibling gaps. Telescoping bounds the sum by \(XB(X)\), while the number of consecutive sibling pairs equals \(S(X)\). Thus at least half these \(\gg\sqrt X\) pairs have gaps \(O(B(X)\sqrt X)\). The same gaps are differences of their two prime labels. Sparse branching in a hypothetical cover would therefore force many concentrated distinct-prime lift pairs. Even without any branching sparsity assumption, the local antichain argument above requires \(\gg\log X\) **distinct** parents to supply the edges crossing its cut into a window of length \(O(\sqrt X)\): for any given parent the candidate child primes are in an interval of that length, containing \(O(\sqrt X/\log X)\) primes by the uniform interval upper bound. These distinct parents need not themselves branch.
 
 These are necessary conditions only. The available ordinary-divisibility bound on a single parent's degree allows all of them; no estimate excluding the required same-parent square lifts has been proved.
+
+
+## Increasing reflection paths and a hypothetical upper-side cover
+
+Consider the full ordinary reflected graph on positive odd integers: join \(n<m\) by an increasing edge if \(p=n+m+1\) is prime and \(p\mid n!+1\). Wilson's reflection gives \(p\mid m!+1\) as well, so this is the same ordinary graph used above. Edges need not be chosen by a square cover.
+
+Put \(u=(m-n)/2\ge1\), \(h=n+u\), and \(A_u=(2u-1)!!\). Then \(p=2h+1\) and
+\[
+ (h!)^2\equiv(-1)^u,\qquad
+ h!\equiv n!(-1)^u A_u/2^u\pmod p.
+\]
+Hence
+\[
+ p\mid M_u,\qquad M_u=A_u^2-(-1)^u4^u\ne0.             \tag{13}
+\]
+Nonvanishing follows from parity. This is the same marker as in the preceding lower-side argument up to sign. It also has a bilateral square refinement:
+\[
+ \frac{m!}{n!}\equiv
+ \prod_{j=1}^u\frac{p^2-(2j-1)^2}{4}
+ \equiv (-1)^uA_u^2/4^u\pmod {p^2}.
+\]
+Consequently, if both endpoints have depth two at \(p\), then \(p^2\mid M_u\); conversely that marker divisibility and a square contact at either endpoint imply a square contact at the other. Ratios are unit ratios since \(m<p\).
+
+### A uniform path-length bound
+
+Take any increasing path with all vertices in \([N,N+Y]\), where \(1\le Y\le N\). Let \(L\) be its edge count, and weight an edge by one, or by two if it is a bilateral square edge. Its prime labels are strictly increasing, so are distinct; for a given \(u\) the product of the labelled primes raised to their weights divides \(M_u\). Thus the cumulative weighted edge count \(F(t)\) for half-gaps \(u\le t\) satisfies
+\[
+ F(t)\le \frac{\sum_{1\le u\le t}\log |M_u|}{\log(2N)}
+       \le \frac{t^2\log t+O(t^2)}{\log(2N)}\qquad(t\ge1).
+ \tag{14}
+\]
+Here \(\log |M_u|\le2u\log(2u)+O(u)\), and the constants are absolute. In particular the unweighted head count is bounded by the same expression. The sum of the half-gaps is at most \(Y/2\). For every \(T\ge1\), integration over \([0,T]\) gives
+\[
+ Y/2\ \ge\ TL-\int_0^T F(t)\,dt
+ \ \ge\ TL-\frac{T^3\log T/3+O(T^3)}{\log(2N)}.
+\]
+Choose \(T>1\) by \(T^3\log T=(3/4)Y\log(2N)\). This tends to infinity uniformly for \(Y\ge1\). Then
+\[
+ \boxed{\quad L\le \left(\frac34+O(1/\log T)\right)\frac{Y}{T}.\quad}       \tag{15}
+\]
+In particular, if \(Y=N^{\delta+o(1)}\), \(0<\delta\le1\) fixed, this is
+\[
+ L\le \left((3\delta/16)^{1/3}+o(1)\right)Y^{2/3}.     \tag{16}
+\]
+For \(Y=N\), summing the dyadic edge bounds along any increasing infinite ray, with at most one additional crossing edge per dyadic boundary, implies that its \(j\)-th vertex is \(\gg j^{3/2}\). For a wholly bilateral-square path the bound (16) has coefficient \((3\delta/32)^{1/3}\), since its head count in (14) is at most half the weighted bound. This does not imply that every edge of a square-owner cover is bilateral.
+
+There is a mixed-depth bound in a dyad as well. Suppose along a subsequence the numbers of other and bilateral-square edges divided by \(N^{2/3}\) tend respectively to \(a,b\). The ordinary bound already makes these normalized counts bounded. Uniformly for fixed \(s>0\), the weighted head count at \(t=sN^{1/3}\), divided by \(N^{2/3}\), is at most \(s^2/3+o(1)\). If \(A=s^2/3\), the unweighted head count is bounded by \(\min(A,(A+a)/2,a+b)+o(1)\): it uses at most \(a\) units of single-weight edges. Integrating the complement of this upper bound, with a factor of two for the full gaps, yields
+\[
+ 1\ge \frac{2\sqrt3}{3}\bigl[a^{3/2}+(a+2b)^{3/2}\bigr].
+\]
+For clarity, integrate \(2(a+b-s^2/3)\) from \(0\) to \(\sqrt{3a}\), then \(2(a+b-(s^2/3+a)/2)\) from \(\sqrt{3a}\) to \(\sqrt{3(a+2b)}\). The two integrals sum to the displayed expression. The limiting integration follows by taking fixed meshes, using (14), and then refining the mesh.
+
+Since all edges increase, any chain in the reachability order restricted to \([N,N+Y]\) lies on a path entirely within that interval (concatenate the connecting paths). The resulting chain bound means every polynomial-length interval \(Y=N^{\delta+o(1)}\) has an antichain of at least \(((1/2)(16/(3\delta))^{1/3}-o(1))Y^{1/3}\) odd vertices: assign each vertex the length of its longest preceding chain within the interval and group by equal length. This assertion holds without assuming any square cover.
+
+### Upper-side square-cover consequence
+
+The localized antichain estimate above also has an outgoing version. Write \(d^\uparrow(n)\) for the smallest full outgoing ordinary gap, infinite if there is none. For odd \(n\in[N,2N)\), the number having \(d^\uparrow(n)\le2C\sqrt N\) is at most \((C^2/2+o(1))N\) for fixed \(0<C\le1\), by (13): each pair \((p,u)\) determines its lower row uniquely, and \(p>2N\). Therefore
+\[
+ \sum_{\substack{N\le n<2N\\n\ {\rm odd}}}\min(d^\uparrow(n),2\sqrt N)
+ \ge(2/3-o(1))N^{3/2}.
+\]
+The intervals \([n,n+\min(d^\uparrow(n),2\sqrt N))\) overlap at some \(x\) in at least \((2/3-o(1))\sqrt N\) instances. Their source rows lie just below \(x\) and are incomparable: the first outgoing edge of any path from such a row must reach strictly beyond \(x\), or reach \(x\) only if its interval ends there, in which case the interval is not counted. In particular it cannot reach another counted row.
+
+Suppose every sufficiently large odd row has a strict upper-side square owner \(p>2n+1\), and choose exactly one such outgoing edge \(n\to p-1-n\) at each late row. The resulting rays increase indefinitely. Every source of the preceding antichain has its first chosen edge crossing the cut \(x\). If the selected graph has a finite number \(R\) of eventual tail classes (two rays are equivalent when they eventually coincide), then for these \(k\) sources the merger excess over vertices above \(x\) must be at least \(k-R\):
+\[
+  \sum_{m>x}(\deg^-(m)-1)_+\ge k-R.
+\]
+Indeed each selected ray has one continuation, and any finite collection of coalescing rays requires at least one unit of merger excess for each reduction in the number of distinct rays. One can take their finite initial paths up to their first common vertices to see this without passing to an infinite sum of paths. Since \(k\gg\sqrt N\), a complete strict upper-side cover forces infinitely many tail classes or infinitely many distinct merger vertices. In addition, its first edges from this cut have \(\gg\log N\) distinct targets, since for fixed \(m\) their prime labels \(p=m+n+1\) are contained in an interval of length \(O(\sqrt N)\), containing \(O(\sqrt N/\log N)\) primes.
+
+An upper height bound \(p\le Bn\), even if imposed, does not by itself bound merger locations. The unrestricted upper-side and lower-side singleton problems remain open.
+
+
+### Local cuts for arbitrary mixed-direction odd square covers
+
+The same marker gives a necessary condition on a hypothetical cover without either a height bound or a choice of side. Suppose that each odd row in \([N,N+Y]\), \(Y=N^{\delta+o(1)}\), has a selected square owner for \(n!+1\), with fixed \(0<\delta\le1\). Discard the midpoint selections \(p=2n+1\); there are only \(O(Y/\log Y)=o(Y)\), by the uniform prime interval bound. For every other selection reflect to \(m=p-1-n\) and orient the corresponding ordinary edge from source \(n\) toward that target \(m\), whether it increases or decreases. Write \(d(n)=|m-n|=2u\).
+
+For each pair \((p,u)\) there are at most two such directed selections, one at each endpoint; if both are selected then both endpoints are square contacts and \(p^2\mid M_u\). Therefore the number of directed selections counted at \(u\le C\sqrt Y\) is bounded by
+\[
+ \frac{\sum_{u\le C\sqrt Y}\log |M_u|}{\log N}
+ \le (\delta C^2/2+o(1))Y,\quad C>0\text{ fixed}.
+\]
+In this argument charging a bilateral edge twice is essential: no extra factor of two is needed in the log-height budget. Integrate the number remaining up to \(D=2\sqrt{Y/\delta}\), using a fixed mesh and then refining. This gives
+\[
+ \sum_{n\ {\rm retained}}\min(d(n),D)
+ \ge(2/(3\sqrt\delta)-o(1))Y^{3/2}.
+\]
+Associate to each source the initial segment of length \(\min(d(n),D)\) directed toward its actual target. All these segments lie within an interval of length \(Y+2D\). Some cut \(x\) therefore crosses at least \((2/(3\sqrt\delta)-o(1))\sqrt Y\) selected directed edges, with sources at distance at most \(D\) from \(x\). The cut may be chosen away from integer endpoints. At least half the edges are distinct undirected edges, and \(\gg_\delta\log Y\) distinct targets are needed, again by the uniform prime interval estimate for \(p=m+n+1\) when \(m\) is fixed and the source lies in a window of length \(2D\).
+
+The crossing edges also contain a matching of \(\gg_\delta\log Y\) pairwise vertex-disjoint undirected edges. Each vertex is the source of at most one selected edge and the target of at most \(O_\delta(\sqrt Y/\log Y)\) crossing edges from the compact source window. The undirected graph therefore has this degree bound plus one, and a greedy matching has the stated size.
+
+There must also be \(\gg_\delta Y^{1/6}\) distinct prime labels on these directed edges. To see this, for each fixed \(p\) the source rows lie below \(p\) in a window of width \(O(D)\). Among consecutive occurrences of the same prime, at most \(h\) can have a given physical gap \(h\), since the starts are distinct residues modulo \(p\) satisfying the transfer polynomial of degree \(h\). Splitting the gaps at \(D^{1/3}\) bounds the number of occurrences of that label by \(O(D^{2/3}+1)=O_\delta(Y^{1/3})\). Divide the directed crossing count by this bound. Directions can mix, so the source set need not be an antichain.
+
+For the full ordinary increasing graph, the outgoing-only interval argument of the previous subsection extends to \([N,N+Y]\) unchanged, with minimum outgoing gaps and the same \(D\). Its count bound above uses the ordinary \(p\mid M_u\), with each pair \((p,u)\) contributing only its lower row. No covering assumption is needed; rows without any outgoing edge have infinite minimum gap. It gives an antichain of at least \((2/(3\sqrt\delta)-o(1))\sqrt Y\) vertices in a single window of width \(D\) just below a cut. This is stronger than the global antichain count obtained from (16); the path-length statement itself remains a separate bound.
+
+The mixed cut result applies to every sufficiently late polynomial-length row interval if a complete odd square cover exists. It does not rule out the required collection of isolated square contacts.
