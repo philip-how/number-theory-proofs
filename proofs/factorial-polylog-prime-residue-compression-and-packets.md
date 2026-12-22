@@ -72,3 +72,22 @@ There is another version without the prime-power grouping of §3. For all full i
 At an actual owner \(p>n\), all labels are distinct units modulo \(p^e\). Reserve the original labels corresponding to the small prime packet \(R\) of §2; there are \(O(\log n/\log\log n)\), so deleting them preserves the power saving. On the remaining labels the same Fourier argument gives uniform product counts for every fixed sufficiently large length \(d,d-1,d-2,d-3,d-4\), with repeats or finitely forbidden labels negligible. Take the uniform hypergraph whose vertices are remaining labels and whose edges are \(d\) distinct labels with product one modulo \(p^e\). Its vertex degrees are uniformly asymptotic to \(n^{d-1}/((d-1)!\phi(p^e))\), by specifying a vertex and counting the remaining product. Its maximum pair codegree is \(O(n^{d-2}/\phi(p^e))\). Choose the fixed \(d\) large enough that the degree tends to infinity and all the stated tuple counts have the required relative error. The [Pippenger–Spencer hypergraph edge-coloring theorem](https://doi.org/10.1016/0097-3165(89)90074-5) gives a chromatic index asymptotic to the common degree, so a largest color class is a matching covering \(1-o(1)\) of the vertices (there are asymptotically \(n/d\) edges per color). Its packets are disjoint original factorial labels, each has product \(\le n^d\) and congruent one modulo \(p^e\). The residual product of unmatched labels is also congruent one, since \(n!/R\) is, and has log height \(o(n\log n)\).
 
 None of these compressions implies that \(R+c\), or the original factorial shift, lacks a square factor. In particular the representation in §2 works for every unit residue, not only the actual target, and the packet decompositions leave the actual congruence intact.
+
+## 5. Superpolynomial exterior-prime heights
+
+The representation part of §2 extends to a substantially larger prime range, without asserting the packet factorization or constant-length matching there. Fix e≥2, a small η<1/3, and 0<δ<1. Let L=log X, P≥X, U=log(2P); choose
+
+    h=C U log(2U)/L,  H=floor(exp(h)),  S={prime q in [H/2,H]},
+
+where C is a sufficiently large constant depending on e,η and require h≤δ L. In particular this range contains all P≤exp(c L²/log L) for sufficiently small fixed c>0. The same large-sieve estimate of §1 applies verbatim with d0=ceil(2e U/log H)+1, and its bad-label bound is
+
+    O(d0! (H/s)^d0 exp(2d0 γ U)).
+
+Here d0=O_e(L/(C log(2U)))+O(1); log(d0!)+d0 log(H/s)≤O_e(L/C)+o(L), because log(H/s)=O(log h) and h≤δ L. Set γ=η L/(8d0 U) and take C sufficiently large. The exceptional count per band is O(X^η), not O(P^η). All good p have every nonprincipal sum on S ≤s exp(−γ U).
+
+The character count of §2 gives uniform distinct-label representations of every unit with d=ceil(2e/γ)+5=O(U/log(2U)) labels. Indeed the relative error is O(exp(eU−γ U(d−2))/s)=o(1), also at lengths d−1,d−2; the repeat error is O(d²/s)=o(1), since the minimum H in this range exceeds any prescribed power of L by taking C large. Thus R is squarefree, divides n! and preserves its radical on removal, with
+
+    max prime dividing R ≤ exp(O(U log(2U)/L)),
+    log R = O(U²/L).
+
+There are O(L²) dyadic prime bands in the entire enlarged range. The actual-contact transfer of §2 therefore costs O(X^(2/3+η) L²)=o(X). On density-one rows, every actual exterior p^e owner up to exp(c (log n)²/loglog n) has this exact representation simultaneously for every unit, in particular the true residue −c of n!. For log p ≍ (log n)^B, fixed 1<B<2, this compresses the factorial transfer to distinct prime labels bounded by exp(O((log n)^(B−1) loglog n)) and total log height O((log n)^(2B−1)). No prime-power-free conclusion for the shifted factorial follows from this representation alone.
