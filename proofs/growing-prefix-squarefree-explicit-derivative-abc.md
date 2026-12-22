@@ -166,3 +166,20 @@ Consequently, under the named effective abc inequality **and Dirichlet GRH**, th
  (\operatorname{li}(2X)-\operatorname{li}(X))D_{\rm prime}(B).
 \]
 For the unsigned factorial this proves the asserted prime version of the shrinking bounds. No prime-translate assertion is made without the additional GRH hypothesis.
+
+
+## 7. Uniform witness gaps near a large translating integer
+
+The squarefree argument also gives a short-window form at the same growing height \(T_n\le X^{a_0(\log_3 X)^{1/3}}\), after decreasing the fixed positive \(a_0\) if necessary. There is an absolute \(d_0>0\) such that uniformly for every consecutive interval \(I\subset[X,2X]\) of length
+\[
+ H\ge X\exp\left(-\frac{d_0\log X}{(\log_3 X)^{2/3}}\right)
+\]
+the simultaneous squarefree count is \((1+o(1))H D(B)\).
+
+Indeed the banded CRT main term in (3) is linear in the interval length, with the same absolute CRT errors. They are negligible since \(H=X^{1-o(1)}\) while the exponent of the errors is bounded away from 1. The high-prime exceptional count in section 5 bounds failures across the entire interval \([X,2X]\) by \(O(X^{1-c_*/(2(A+1)^2)})\), so it bounds failures in \(I\) too. Choosing \(d_0\) smaller than the corresponding fixed positive saving coefficient, and using \((A+1)^2\sqrt K=o(L)\), proves the assertion. With the additional Dirichlet GRH of section 6 the same short-window argument applies to the prime translating count on unit-admissible menus.
+
+For \(r\ge3\), at height \(T_n\le X^{a\log_3 X}\) with \(a<(r-2)/(12\log2)\), the integer translate asymptotic holds on each interval \(I\subset[X,2X]\) of length \(H\ge X^\theta\), for any fixed
+\[
+ \frac{1+12a\log2}{r-1}<\theta\le1.
+\]
+Choose \(\beta\) strictly between the left side and \(\theta\), then choose small fixed \(\alpha>0\) with \(r\alpha+\beta<\theta\). The same medium CRT error comparison applies (the tuple cardinality is still \(o(L^r)\)), and section 4 excludes all actual higher-power failures above \(Z=X^\beta\). This is a witness-gap bound for growing prefixes; it does not resolve a single fixed translate.
