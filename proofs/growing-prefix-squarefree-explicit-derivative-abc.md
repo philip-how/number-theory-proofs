@@ -13,6 +13,8 @@ For every fixed integer \(r\ge3\), the analogous \(r\)-free conclusion holds wit
           \left(\frac{12\log2}{r-2}+\epsilon\right)
           \frac{\log T_N}{\log_3 T_N}\right).\quad} \tag{2}
 \]
+Section 5 improves (1) by the uniform Karatsuba estimate to \(\log t=O(\log T_N/(\log_3 T_N)^{1/3})\); this supersedes the explicit classical-derivative bound asymptotically.
+
 Only the values and offsets in an admissible single branch (or an admissible fixed finite menu) are asserted jointly. The argument below actually proves a uniform asymptotic number of translating integers in \([X,2X]\) for prefixes at the stated heights. For squarefreeness this improves the order of the translating logarithm in the previous [explicit shrinking-prefix estimate](factorial-effective-prefix-and-contact-packing.md), from \(O(\log T_N/\sqrt{\log_4 T_N})\) to \(O(\log T_N/\log_4 T_N)\). The new ingredient is an explicit, hence growing-order, derivative bound in the high-prime tail.
 
 ## 1. Uniform low and medium prime sieve
@@ -106,3 +108,41 @@ Let \(r\ge3\) and take \(A=a\log_3 X\) with \(0<a<(r-2)/(12\log2)\). Fix \(\beta
 contradicting the choice of \(\beta\). Thus there are no high-prime failures at all in this range. Formula (3) gives the uniform asymptotic for \(r\)-free prefixes through \(T_n\le X^{a\log_3 X}\). Inverting as before (with \(a\) approaching \((r-2)/(12\log2)\) from below) proves (2).
 
 The bounds rely on the stated effective rational abc inequality; the analytic derivative and CRT parts are unconditional. There is no inference that one fixed positive \(t\) works for infinitely many terms, or that any unrestricted singleton square divisor of a fixed shifted factorial is impossible.
+
+## 5. A stronger squarefree height using the uniform Karatsuba estimate
+
+The explicit classical derivative test above can be replaced by the following higher-order Vinogradov estimate. In particular, (1) further improves to
+\[
+ \boxed{\qquad \log t\ll
+    \frac{\log T_N}{(\log_3 T_N)^{1/3}}\qquad} \tag{8}
+\]
+with an absolute implied constant for either single branch (and any fixed offset). The proof gives the same simultaneous-count asymptotic, not just existence.
+
+The precise input is [Karatsuba, *Estimates for trigonometric sums by Vinogradov's method and some applications*, Proc. Steklov Inst. Math. 112 (1971), Theorem 1, Russian p. 244](https://www.mathnet.ru/rus/tm3044), whose scanned statement was checked directly. In the notation of that theorem: a phase on a length-\(P\) interval with continuous derivative of order \(n+1\) has normalized derivative of order \(n+1\) bounded by \(P^{-c_1(n+1)}\). If, for at least \(c_0n\) distinct orders \(2\le s\le n\), the magnitude of its normalized derivative lies between \(P^{-c_2s}\) and \(P^{-c_3s}\), and the fixed positive constants satisfy \(c_0<1,c_1<1,c_2+c_4<c_1\), then the sum on that interval is \(O(P^{1-\gamma/n^2})\), with positive absolute constants once those parameters are fixed. We use the exponent \(\gamma/n^2\) in the scanned statement (not an incorrectly OCR'd \(1/n\)).
+
+Let \(A=a_0(\log_3 X)^{1/3}\), with a sufficiently small fixed constant \(a_0>0\) to be selected. Fix \(0.8<\beta<1\), e.g. \(\beta=0.9\), and repeat (3), the small-\(T\) inversion argument and (6). These steps hold without alteration at this larger \(A\). For high \(T\), consider \(h\le X^{1/(A+1)^2}\) and \(U=hT/P^2\) on an integer dyadic block \([P,2P)\); rounding the initial block to an integer and allowing the last block to be entire are harmless in (6). Put \(R=\log U/\log P\). Uniformly \(R\gg1\) and \(R=O(A+1)\); more precisely the lower bound \(T>X^{2.5}\), \(P\le 2X^{1+o(1)}\) gives \(R>0.4\) for large \(X\).
+
+When \(R<15\), a fixed even derivative order \(d=30\) in the theorem of Arias de Reyna gives a fixed power saving in \(P\), since \(\lambda P^d\gg P^{0.4-o(1)}\) and \(\Lambda^2/\lambda\ll P^{15-d+o(1)}\). Otherwise take \(n=\lfloor3R\rfloor\ge45\) and all integral derivative orders \(s\in[n/2,3n/4]\). There are at least \(n/5\) such orders. For \(f(x)=hT/x^2\) and \(P\le x\le2P\),
+\[
+ \left|\frac{f^{(s)}(x)}{s!}\right|
+ = (s+1)P^{R-s}(P/x)^{s+2}.
+\]
+The inequalities \(n/3\le R<(n+1)/3\) give
+\[
+ R-s\ge-5s/9,\qquad R-s<-s/3+1/3
+ \quad(n/2\le s\le3n/4).
+\]
+Consequently, uniformly for large \(P\), these normalized derivatives are between \(P^{-0.58s}\) and \(P^{-0.25s}\): the factors \((s+1)2^{-s-2}\) and \(s+1\) are absorbed by the strict exponent margins. For order \(n+1\), \(R-(n+1)<-2(n+1)/3\), so the normalized derivative is at most \(P^{-0.64(n+1)}\). Invoke Karatsuba with
+\[
+ (c_0,c_1,c_2,c_3,c_4)=(0.20,0.64,0.58,0.25,0.05).
+\]
+These are fixed and satisfy \(0.58+0.05<0.64\). The derivative orders \(n=O(A+1)\) meet all conditions uniformly. Thus, in both cases,
+\[
+ \left|\sum_{P\le m<2P}e(hT/m^2)\right|
+ \ll P^{1-c/(A+1)^2}
+\]
+for an absolute \(c>0\) (reduce it if necessary to at most 1). All blocks have \(P\ge X^\beta\), so this is at most \(O(PX^{-c\beta/(A+1)^2})\).
+
+Apply Erdős–Turán with integer cutoff \(\lfloor X^{c\beta/(4(A+1)^2)}\rfloor\), within the frequency range just considered. The count in one block is \(O(X/P+PX^{-c_*/(A+1)^2})\) for some absolute \(c_*>0\); the harmonic factor in Erdős–Turán is negligible. In (6) the checked abc bound gives \(\eta_X\le C_0 A/\log_3 X\) for an absolute \(C_0\) eventually, including the negligible factorial radical contribution. Choose \(a_0>0\) so small that \(2 C_0 a_0^3<c_*/4\). Then \(\eta_X(A+1)^2<c_*/4\) for large \(X\). It follows that the total count of high-prime failures, even after summing the dyadic blocks and every prefix member, is \(O(X^{1-c_*/(2(A+1)^2)})\) after a harmless reduction of the constant. Because \((A+1)^2\sqrt K=o(L)\), this is \(o(XD(B))\). Formula (3) now proves the squarefree asymptotic through \(T_n\le X^{a_0(\log_3 X)^{1/3}}\).
+
+Taking \(X=\exp((2/a_0)\log T_N/(\log_3 T_N)^{1/3})\), and noting \(\log_3 X\sim\log_3 T_N\), gives (8). The Karatsuba input is unconditional; the checked rational abc input remains essential for restricting the actual prime-square heights. No fixed translating integer is obtained.
