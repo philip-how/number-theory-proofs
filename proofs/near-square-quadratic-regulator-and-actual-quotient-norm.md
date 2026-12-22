@@ -1,6 +1,6 @@
 # Near-square quadratic regulator bounds with an exact class-order factor
 
-AI-assisted proof note, 22 December 2026. The regulator theorem is unconditional and concerns a near-square discriminant with a pure prime-power principal ideal. At actual factorial and shifted-power owners the named rational/fixed-field abc inequalities supply the squarefree discriminant estimates needed for its asymptotic consequences. This is a structural refinement, not a criterion eliminating isolated square owners.
+AI-assisted proof note, 22 December 2026. The regulator theorem is unconditional and concerns a near-square discriminant with a pure prime-power principal ideal. At actual factorial and shifted-power owners the named rational/fixed-field abc inequalities supply the squarefree discriminant estimates needed for its asymptotic consequences. This is a structural refinement, not a criterion eliminating isolated square owners. In particular the asymptotic regulator lower bound is already covered by the classical Yamamoto–Reiter theory and by Proposition 14.1 of the recent primary preprint [Regulators near a square and small odd class numbers from bounded prime clusters](https://hexagonmath.org/pdf/2612.03883v1#page=2): applying its general primitive-principal-ideal bound with norm p^r gives the same log-squared order. We give a direct near-square spacing proof and the specific actual quotient norm specialization, with no priority claim or assertion that the general regulator bound is new.
 
 ## 1. An exact uniform regulator bound
 
