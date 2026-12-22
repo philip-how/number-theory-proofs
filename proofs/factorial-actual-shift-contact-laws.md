@@ -116,3 +116,44 @@ If both series diverge, the two counts, each centered by its own mean sum \(\mu_
 If one series converges and the other diverges, the finite component converges instead to its corresponding finite Haar sum of independent Bernoulli variables, and the normalized divergent component is asymptotically independent of that sum and standard normal. First restrict the finite component to a fixed finite set of primes. For each possible mark on that set, conditioning on its residue restrictions preserves the CRT moment proof for the other primes. Then use the finite-component tail Markov estimate and take the finite cutoff to infinity, along with the preceding squarefree conditioning argument if desired. The same proof works at \(V\le\sqrt X\): choose the subpolynomial cutoff using the divergent mean, and the finite series makes its omitted mean tend to zero.
 
 There is also a full-tail **convergence** result for internal contacts on a positive-density smooth subset of actual shifts. Fix \(0<\delta\le1/2\), sample a squarefree \(c\le X\) conditional on all its prime factors being at most \(X^\delta\), and assume \(\sum_p |A_p|/p^2<\infty\). Then its entire internal contact-prime count converges to the finite independent sum with probabilities \(|A_p|/(p^2-1)\). The entire set of distinct least internal witness rows converges to its finite marked Haar distribution as well. To see this, the [fixed-modulus smooth distribution](factorial-internal-screen-density-criterion.md) gives the correct distribution of residues at each finite set of primes, even after conditioning on squarefreeness: first add only a fixed squarefree screen, then bound the remaining error by the convergent sum of \(p^{-2}\). The conditioning event has asymptotic probability \(\rho(1/\delta)/\zeta(2)>0\). No internal contact can come from primes beyond \(X^\delta\), while the expected number from \(z<p\le X^\delta\) before conditioning is at most \(\sum_{p>z}|A_p|/p^2+O(X^{2\delta}/(X\log X))\). Dividing by the positive conditioning density and letting \(z\to\infty\) establishes the stated full distribution. This does not assert the convergent full-tail law for unrestricted integer shifts.
+
+## Prime translating integers: square-modulus Bombieri–Vinogradov
+
+The preceding finite-cutoff laws also have a prime-shift counterpart. Choose \(c\) uniformly among primes in \(X<c\le2X\). For \(p\le V<X\) only the exterior residues can be contact marks, since \(c\) is a unit modulo \(p\). Put
+\[
+b_p^\star=\frac{|V_2(p)|}{p(p-1)},\qquad
+\mu^\star(U,V)=\sum_{U<p\le V}b_p^\star.
+\]
+Fix \(0<\delta<2/9\) and \(V=X^\delta\). If \(\mu^\star(U,V)\to\infty\), the contact-prime count and the distinct least witness row count, centered by \(\mu^\star(U,V)\) and divided by its square root, both converge in law to a standard normal. If also \(U\to\infty\), this still holds counting distinct least witness rows above \(U\). Under convergence of the exterior series, the contact-prime and marked least-witness counts through \(V\) converge to the finite independent unit-residue model (with coincident rows identified for the distinct count).
+
+At \(Y=\exp(\log X/(\log\log X)^2)\) the entire exterior marked mask converges in total variation to that of independent uniform choices of units modulo \(p^2\), with exact contact residue marks and blank marks. The no-contact probability at all these primes is
+\[
+(1+o(1))\prod_{p\le Y}(1-b_p^\star).
+\tag{11}
+\]
+This concerns prime translates before their own large internal prime is reached. The internal prime \(p=c\) always gives a separate witness, since \(c!+c\) is divisible by \(c^2\) by Wilson's theorem.
+
+The new input is Baier and Zhao, [Bombieri–Vinogradov type theorems for sparse sets of moduli](https://www.impan.pl/shop/en/publication/transaction/download/product/82297), Acta Arithmetica 125.2 (2006), Theorem 4. For any fixed positive \(\eta,A\), their square-modulus estimate is
+\[
+\sum_{d\le x^{2/9-\eta}}d\max_{(a,d)=1}
+ \left|\psi(x;d^2,a)-x/\varphi(d^2)\right|
+ \ll_{\eta,A} x/(\log x)^A .
+\tag{12}
+\]
+The weight \(d\) in this bound is essential here because a prime-square contact involves many residues.
+
+Initially use von Mangoldt weight in the dyad and denominator \(X\), so the total mass is \(1+O_A((\log X)^{-A})\) for any fixed \(A\). Write \(E(d)\) for the maximum discrepancy on the dyad for a unit class modulo \(d^2\). For a set of \(r\) distinct exterior contact primes with product \(d\), at most \(d\) unit residue classes are specified by CRT. The main term of their joint probability is the product of their \(b_p^\star\) and the error is at most \(dE(d)/X\). Thus for any fixed moment order \(j\) and any subpolynomial cutoff \(V_*=X^{o(1)}\), expansion of the moment and grouping terms by \(d\le V_*^j\) gives an aggregate error \(O_{j,A}((\log X)^{-A})\): each distinct product of primes occurs in only \(O_j(1)\) ways after repeated indicators have been reduced. The very same estimate applies to mixed moments of a fixed set of separated types. The term \(d=1\) handles normalization.
+
+The total von Mangoldt weight of higher prime powers in the dyad is \(O(\sqrt X\log^2X)\), so deleting them introduces negligible errors in every fixed moment at the subpolynomial cutoff. With prime weights \(\log c\), normal limits then follow by the earlier independent Bernoulli moment proof. The ratio between weighted and uniform prime probabilities of any event in this dyad is \(1+O(1/\log X)\), which preserves both distributional conclusions and relative rare-event estimates.
+
+The expected number of colliding pairs of selected least rows at the subpolynomial cutoff is \(O(1)\): a pair \(p<q\) can have a common row only at \(n<p\), giving at most \(p\le pq\) CRT classes; the aggregate error from (12) with \(d=pq\) is negligible, and the independent-model main sum \(\sum_{p<q}p/(\varphi(p^2)\varphi(q^2))\) converges. With both primes above \(U\to\infty\) this expectation tends to zero. Early least witnesses at rows \(n\le U\) from primes \(p>U\) are bounded similarly by using at most \(U\le p\) residue classes for each such prime, giving expected number \(O(1/\log U)+o(1)\).
+
+Now take the polynomial cutoff \(V=X^\delta\) with \(\delta<2/9\). The same first-moment argument applies all the way to \(V\) by (12) with \(d=p\). Deleting prime powers in this first moment is harmless, since the count is bounded by \(V\). Whenever the mean diverges, choose \(\omega=\exp((\mu^\star(U,V))^{1/4})\), \(V_*=X^{1/\omega}\) as before. Mertens and the weighted first-moment error imply that the extra contacts beyond \(V_*\) are \(o_{\mathbb P}(\sqrt{\mu^\star(U,V)})\). This proves both normal limits in their full indicated range. When the series converges, fixed finite CRT distributions in primes together with the same first-moment tail bound give the finite marked convergence law.
+
+For the complete marked-mask transfer, use the Bonferroni argument from the preceding section at \(Y=\exp(\log X/(\log\log X)^2)\), with \(K_1,K_2=O(\log\log X)\). Independent mark survival is again \(\gg(\log X)^{-O(1)}\), and the independent Bonferroni remainder can be made smaller than any fixed inverse power of \(\log X\) relatively. We need only sum, not individually bound, the absolute arithmetic errors on all masks with at most \(K_1\) marked primes. Expand their sieve sums over disjoint sets \(J\) of marked primes and \(T\) of other event primes, with \(|T|\le K_2\). For a fixed union product \(d\le Y^{K_1+K_2}=X^{o(1)}\), there are at most \(2^{K_1+K_2}\) choices of which primes form \(J\). Summing over the exact residue marks on \(J\), and the event residues on \(T\), uses at most \(\prod_{p\mid d}|V_2(p)|\le d\) CRT classes. Thus the total arithmetic error over all these masks is at most
+\[
+\frac{2^{K_1+K_2}}X\sum_{d\le Y^{K_1+K_2}}dE(d),
+\]
+which is smaller than any fixed inverse power of \(\log X\), by (12). The total independent remainder is small because its relative error is uniform. The same normalization argument on low-cardinality masks gives total variation in the von Mangoldt dyad. Deleting prime powers costs vanishing total variation; passing to uniform primes also costs \(O(1/\log X)\). For the empty mask separately, the weighted arithmetic error is smaller than any inverse power of \(\log X\), while the independent survival is at least a fixed inverse power. Both measures therefore satisfy the relative estimate (11).
+
+The prime-shift results neither prove divergence of the external image series nor address all primes beyond the indicated growing cutoffs. In particular they do not assert that any specific prime translation has finitely or infinitely many bad rows.
