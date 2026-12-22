@@ -268,3 +268,50 @@ A finite exact enumeration through maximum lower index 60 gives conditional *sur
  \end{array}
 \]
 These are finite truncations, not claimed final decimal enclosures. To reproduce the enumeration, for each \(p\le60\) enumerate \(T_p=0,1,2\) with integer weights \(p^2,p,1\) and denominator \(p^2+p+1\). Compute the vectors \(h v_p(a!)\bmod3\) for \(h=1,2\); for weight two add \(h(v_p(a!)+v_p(b!))\bmod3\) for \(2\le b<a\le60\) (using a single factor with weight two gives no new vector). For each vector mark those valuation states in which its carried-prime product cubed exceeds its kernel; sum the weights of the unmarked states. Vectors and states may be deduplicated or pruned by singleton events without changing the sum. Formula (12) permits certified approximation to the final densities by increasing the cutoff.
+
+
+### Certified numerical cube densities
+
+The finite-state arithmetic above has been independently reproduced, and the tails can be bounded explicitly. The complete [integer-arithmetic certificate](../checks/factorial-weighted-cube-density.js) yields the rigorous decimal intervals
+\[
+\begin{array}{c|cc}
+ j&\text{lower bound for }\Delta_j^{(3)}&\text{upper bound}\\\hline
+ 6&0.16809262&0.16809263\\
+ 7&0.53120679&0.53120703\\
+ 8&0.09658120&0.09660332\\
+ 9&0.20409726&0.20411915
+\end{array}
+\]
+(the lower/upper bounds are rounded outward).
+
+Here is the finite-tail specification. Write \(Q_s=1-C_s\) and \(Q_{s,60}\) for survival against events with maximum lower argument at most 60. A necessary condition for survival through 60 is that each local state be below the maximum allowed by all singleton carry events. For \(s=1\) these caps are \(T_2=T_3=0,\ T_5,T_7\le1\), with all other valuations \(\le2\). For \(s=2\) they are \(T_2=T_3=T_5=T_7=T_{11}=0,\ T_{13}\le1\), others \(\le2\). The certificate derives the caps directly from the kernels. There are respectively 198,719 surviving states of 6,377,292 states after the first caps, and 8,102 of 354,294 after the second. This verifies the finite rational probabilities displayed above.
+
+Conditioning on the caps, the local variables remain independent but are truncated to their capped values. For a kernel \(K=\prod p^{f_p}\), let \(G=\prod_{p\mid K,T_p\ge3-f_p}p\). By Markov's inequality,
+\[
+ \mathbb P(G^3>K\mid\text{caps})\le
+       \prod_{p\mid K}\beta_p(f_p),\qquad
+ \beta_p(e)=\frac{1+(p-1)\mathbb P(T_p\ge3-e\mid\text{cap at }p)}
+                  {p^{e/3}}.
+\]
+The caps never increase these local factors. The certificate rounds each \(\beta_p(e)\) upward at scale \(10^{35}\) using an exact integer cuberoot comparison, multiplies the upper factors with upward rounding, sums over every lower pattern with \(61\le a\le220\), and for \(221\le a<1000\) uses the product of \(\max(\beta_p(1),\beta_p(2))\) over the primes in \((a/2,a]\). The unused factors are at most one (verified exactly for \(p\le1000\); for larger \(p\) the displayed Markov factors have this property immediately). There are at most \(2(a-1)\) patterns including the two choices of \(h\), and at most two for \(s=1\). The probability of the caps is an explicit rational factor, which is multiplied back into the union bound.
+
+For \(a\ge1000\) use Rosser–Schoenfeld, [*Approximate formulas for some functions of prime numbers*](https://denisevellachemla.eu/Rosser-Schoenfeld-1962.pdf), Theorem 4 (3.14) and Theorem 9 (3.32). These give
+\[
+       \vartheta(a)-\vartheta(a/2)>0.419 a .
+\]
+For these top-half primes, the unconditioned weights satisfy
+\(\beta_p(1)\le p^{-1/3}(1+1/p)\) and
+\(\beta_p(2)\le2p^{-2/3}\le p^{-1/3}(1+1/p)\).
+Also \(\sum_{a/2<p\le a}1/p\le1\). Thus the product of all top-half factors is at most \(\exp(-0.419a/3+1)<\exp(-0.13a)\). The union bound after \(a=1000\) is at most \(\sum_{a\ge1000}2a(22/25)^a<10^{-50}\) (the last inequality is checked by integer arithmetic). Combining the finite and infinite ranges, the certificate obtains
+\[
+   0\le Q_{1,60}-Q_1 <2.791560\cdot10^{-7},\qquad
+   0\le Q_{2,60}-Q_2 <2.630217\cdot10^{-5}.
+\]
+The final density intervals follow from
+\[
+ \Delta_6^{(3)}=1-\zeta(3)^{-1},\quad
+ \Delta_7^{(3)}=(1-Q_1)/\zeta(3),\quad
+ \Delta_8^{(3)}=(Q_1-Q_2)/\zeta(3),\quad
+ \Delta_9^{(3)}=Q_2/\zeta(3).
+\]
+The certificate encloses \(\zeta(3)\) by summing 100,000 terms with outward rounding and applying the elementary integral bounds \(1/(2(N+1)^2)\le\sum_{n>N}n^{-3}\le1/(2N^2)\). Thus no floating-point comparisons are used for the reported intervals.
