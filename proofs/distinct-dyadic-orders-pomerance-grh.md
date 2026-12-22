@@ -199,3 +199,46 @@ To see rigorously why these local sums multiply into the logarithmic coefficient
       = 1/D0.
 
 Adding the unexceptional coefficient gives (7). The signed correction causes no difficulty: all local sums just used are absolutely convergent. This is an asymptotic for realized orders in a restricted residual-index window, again not a squarefree-value theorem.
+
+
+### Perfect-power positive integer bases as well
+
+For completeness, the fixed-base conclusion has a closed coefficient even for perfect powers. Write g=a^h, with a>1 an integer not a perfect power and h≥1 maximal. Let Δ=disc Q(√a) and
+
+    D0=lcm(2^(v_2(h)+1), Δ).
+
+For each prime q put H_q=v_q(h) and c_q=v_q(D0), and define for H,c≥0
+
+    B_q(H,0) = 1+H(1−1/q),
+    B_q(H,c) = (1−1/q)(H−c+1)+1/q  if 1≤c≤H,
+    B_q(H,c) = q^(H−c)              if c>H.
+
+Then the coefficient in the total-order asymptotic (7) for any fixed integer g>1 is
+
+    C_g = prod_{q|h} B_q(H_q,0)
+            + prod_{q|h D0} B_q(H_q,c_q).
+
+That is, the distinct-order count is (C_g+o(1)) X log K/log X. Both finite products have positive factors. When h=1 this reduces to 1+1/D0 exactly.
+
+For the degree audit, set m'=m/gcd(m,h), h'=h/gcd(m,h). Bézout for m',h' shows Q(ζ_m,g^(1/m))=Q(ζ_m,a^(1/m')). Over Q(ζ_m) its degree is m' or m'/2, since a is not a perfect power by the maximality of h; the earlier norm/non-normality argument applies to a. The latter case occurs precisely when m' is even and Δ|m, equivalently D0|m. This includes odd discriminants as well and gives
+
+    [Q(ζ_m,g^(1/m)):Q]
+       = m φ(m)/(gcd(m,h)(1+1_{D0|m})).
+
+The same formula is recorded in the positive-base case of the cited Kurlberg–Pomerance degree result, whose threshold is lcm(2^(v_2(h)+1),Δ). For fixed g the h-factor in their Theorem 6 is a fixed constant, so the exact-index error is still uniform throughout the same k-window. All field-discriminant and collision estimates are unchanged; the missing Euler factors at q>z still differ from one by O(1/q²) because every prime dividing h or D0 is fixed and eventually below z.
+
+It remains to check the coefficient in the harmonic mean of
+
+    k δ_g(k) = Σ_{e≥1} μ(e) gcd(ke,h)(1+1_{D0|ke})/(e φ(ke)).
+
+At each fixed support prime q the local term for a=v_q(k) and threshold c is
+
+    Σ_{b=0,1; a+b≥c} μ(q^b) q^min(a+b,H)/(q^b φ(q^(a+b))).
+
+As in the non-perfect-power case, its sum over a≥0, multiplied by 1−1/q to normalize the restricted harmonic sum outside the support primes, is the local logarithmic coefficient. This follows by extracting the outside-support Artin product and cancelling it against its harmonic mean, with the remaining exponent sums absolutely convergent even after multiplication by the logarithm of the support part. For an explicit calculation, group terms by n=a+b. The n=0 term is one when c=0. For n≥max(1,c), the b=0 and b=1 terms combine to
+
+    (1−1/q) q^min(n,H)/φ(q^n) = q^(min(n,H)−n).
+
+For c=0 their sum including the n=0 term is 1+H+1/(q−1); multiplying by 1−1/q gives B_q(H,0). For 1≤c≤H, the sum is H−c+1+1/(q−1), giving B_q(H,c). For c>H it is q^(H−c)/(1−1/q), again giving the displayed B_q(H,c). Use c=0 at all q for the unexceptional term, and c=v_q(D0) for the additional entanglement term. Multiplication of the resulting finite products proves the formula for C_g.
+
+The extension concerns fixed positive integer bases only. It does not make any uniform claim for growing bases and has no implication that the realized primitive factors are valuation-one primes.
