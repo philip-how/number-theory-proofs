@@ -70,3 +70,21 @@ For all orders \(e\le \sqrt Q/(\log Q)^\delta\), fixed \(\delta>0\), (4) is \(O(
 For any increasing-to-infinity cutoff \(B(X)\), almost all odd \(m\le X\) have no divisor \(q>B(X)\) among these screened odd ranks: count the multiples using \(O(X/q)\) for \(q\le X\), and use the convergent tail of (4). As a result they have no actual nonseed prime factor, simultaneously across all colors, meeting the respective auxiliary-order conditions at these higher ranks.
 
 There is also a fixed progression with relative lower density of cleared odd parts as close to one as desired. Choose \(M\) divisible by 2 and all primes at most a sufficiently large fixed \(B\), and take \(m\equiv1\bmod M\). This eliminates every \(1<q\le B\). For each remaining compatible rank the progression of multiples has relative density \(1/q\). The limiting union bound by the full reciprocal tail is valid: truncate the tail finitely first, and bound the further tail by the integer count \(O(X\sum 1/q)\), divided by the progression count of order \(X/M\), with \(M\) fixed. Then let the truncation grow. The summed limiting loss is therefore at most \(O_b(\sum_{q>B,\ {\rm screened}}1/q)\), tending to zero with \(B\). This clears even the nonprimitive offseed square owners in the indicated cones, but not arbitrary Wieferich ranks.
+
+
+## 4. Nonunit joint-order screens on general integer rows
+
+The same +3 ratio condition can be transferred by divisibility rather than uniqueness when \(n\) is not prime. For an actual prime \(p>3\) dividing \(2^n+3\), put \(d=\operatorname{ord}_p(2)\), \(e_0=\operatorname{ord}_p(-3)\), \(g=d/e_0=\gcd(d,n)\). Thus \(g\mid n\) and \(p>g\). For fixed \(j>0\), with \(e_j=\operatorname{ord}_p(-3/2^j)\), set \(U_j=j e_j/g\). This is an integer: for \(h=\gcd(d,n-j)\), \(h'=\gcd(e_0,n-j)\), the ratio \(h/h'\) divides \(\gcd(g,n-j)\mid j\). Also
+\[
+                          U_j=\frac{j e_0}{h}\ge\frac{e_0}{h'} .
+\]
+Let \(B(X)\to\infty\) be any growing cutoff. On density-one rows \(X<n\le2X\), no actual prime factor with \(g>B(X)\) can meet any of the following conditions, at **any** prime height:
+* \(e_0\) squarefull and \(U_j\le g^{1/3}/(\log g)^\delta\), fixed \(\delta>0\);
+* \(e_0=q^k\) exact prime power, fixed \(k\ge2\), and \(U_j\le g^{(k-1)/(k+1)}(\log g)^\rho\), \(\rho<(k-1)/(k+1)\);
+* for fixed distinct positive \(j_1,\ldots,j_m\), all \(U_{j_i}\le g^{(m-1)/(2m)}/(\log g)^\delta\), \(m\ge2,\delta>0\).
+
+To prove this, on density-one integer rows every squarefull divisor of \(n-j\) is at most \(f(X)\) for any \(f(X)\to\infty\), by the elementary convergent reciprocal sum of squarefull numbers. Choose \(f\) sufficiently slowly increasing relative to \(B(X)\). If \(e_0\) is squarefull, the squarefull part of \(h'\) is then \(\le f(X)\) and its exponent-one part divides \(\operatorname{rad}(e_0/h')\); hence \(e_0\le f(X)U_j^2\). For \(e_0=q^k\), either the exponent of \(q\) in \(h'\) is at least two, giving \(e_0\le f(X)U_j\), or it is at most one, giving \(e_0\le U_j^{k/(k-1)}\).
+
+For \(g\in[G,2G]\), count candidate primes via the marker \((-3)^{e_0}-1\) and the resulting upper bound \(E\) on \(e_0\) over this dyad. Each prime identifies \(g=d/e_0\). In the squarefull case, \(E\ll f(X) G^{2/3}/(\log G)^{2\delta}\), with total marker log height \(O(E^{3/2})\), so the sum of \(1/g\) over its screened divisors is \(O(f(X)^{3/2}/(\log G)^{1+3\delta})\). Summing over dyadic \(G\ge B(X)/2\) gives \(o(1)\) with the slow choice of \(f\). In the fixed prime-power case \(E\ll G^{k/(k+1)}(\log G)^{\rho k/(k-1)}\), again by slow \(f\); its marker log height \(O(E^{1+1/k}/\log(2E))\) gives \(O((\log G)^{\rho(k+1)/(k-1)-2})\) as the dyadic reciprocal sum, summable with tail tending to zero.
+
+For the many-target case, the pairwise denominators \(h_i'=\gcd(e_0,n-j_i)\) satisfy \(\prod h_i'\le C e_0\) exactly as in §1. Since \(e_0/h_i'\le U_{j_i}\), this gives \(e_0\ll G^{1/2}/(\log G)^{m\delta/(m-1)}\), and the unrestricted marker sum \(O(E^2)\) gives summable rank-divisor reciprocal tails. Count actual rows by multiples of \(g\le2X\), with at most \(O(X/g)\) per possible \(g\), and combine the three estimates. This extends the prime-row theorem by a convergent weighted rank-divisor count; no estimate on the wild digit is used.
