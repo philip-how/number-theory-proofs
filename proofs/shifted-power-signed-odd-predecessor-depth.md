@@ -115,3 +115,30 @@ Zero evaluations only improve these size bounds. Both are below \(EL\) by a fixe
 But the corresponding polynomial in \(z\) is divisible by \(z^E\) by the two Padé congruences. Its first product has degree \(E\) with nonzero leading coefficient, whereas its second has degree \(E-2\). Thus it is a nonzero multiple of \(z^E\), impossible at \(p\). This completes (1) uniformly at all actual depths.
 
 The adaptation to \(c\) uses its fixed oddness and actual congruence; the floor/ceiling and Padé estimates are credited to the preceding \(+1\) result. The theorem screens out a genuine large-owner subcone, but does not show that generic square owners have small odd predecessor part, nor that the actual first-contact set fails to saturate.
+
+
+## 3. Symmetric successor \(p+1\)
+
+The same sharp bound holds with the odd part of \(p+1\) instead:
+\[
+ p+1=D2^k,\quad D>1\text{ odd}
+ \quad\Longrightarrow\quad
+ E\log p\,(\log p-\log D)\le(1+o(1))N\log D\log2 .
+ \tag{6}
+\]
+This is again uniform over actual \(p^E\mid2^N+c\). In fact if \(c>0\), the bounded-depth proof becomes simpler.
+
+Keep the preceding notation and floor/ceiling selection. Now \(kb=L-a+o(1)\) follows from \(p+1=D2^k\), and \(j_0\ge E\) eventually by the same size argument (since \(D\ge3\), \(p>2^k\)). The exact actual congruence is
+\[
+ (-c)A\equiv B(p+1)^j=B(1+p)^j\pmod{p^E}.
+\]
+Under a fixed-margin violation of (6), at bounded \(E\) the height estimates in Section 1 force the exact integer equality
+\[
+ (-c)A=B\,T^+_{E-1}(j,p),\qquad
+ T^+_{E-1}(j,p)=\sum_{\ell=0}^{E-1}p^\ell\binom j\ell .
+\]
+For positive \(c\) this is immediately impossible by opposite signs, without logarithmic forms. For negative \(c\), parity forces \(B=1\). Since \(p\equiv-1\bmod D\), reduction modulo \(D\) yields \(D\mid(-1)^{E-1}\binom{j-1}{E-1}\); depth one is impossible, and fixed higher depth gives \(a=O_E(\log N)\) as before. Compare \(U=T^+_{E-1}(j,p)\) with \(V=\binom{j}{E-1}(p+1)^{E-1}\): their leading terms agree, but the coefficient of \(p^{E-2}\) in \(U-V\) is the negative integer \(-(j-E+1)\binom{j}{E-2}\). Hence \(U/V<1\), with nonzero logarithm of absolute size \(O_E(1/p)\). The exact equality \(|c|D^j2^\Delta=U\) gives the same nonzero logarithmic form, now negative, and the same Matveev contradiction.
+
+At growing \(E\), use the two adjacent Padé pairs of Section 2 evaluated at \(z=-p\). Since \((1-z)^j=(1+p)^j\), the exact congruence and the strict height bounds apply unchanged, with the fixed sign from \(-c\). The nonzero cross determinant is a nonzero multiple of \((-p)^E\), again impossible.
+
+Finally \(D=1\) here means \(p=2^k-1\), with \(\operatorname{ord}_p(2)\le k\); the same rank-two box argument proves only finitely many such primes can support the fixed signed shift \(|c|>1\). Thus both neighboring integers \(p-1,p+1\) have the sharp restrictions (1) and (6) whenever their odd parts exceed one. These remain sparse-predecessor/successor conditions, not a claim for unrestricted square owners.
