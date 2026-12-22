@@ -68,3 +68,26 @@ The [externally checked explicit rational abc bound](https://math.mit.edu/~drew/
 rows. This variant uses the named abc statement; the ordinary result does not. One can always take \(G=B\), or use a smaller value when the denominator has small gcd with \(p-1\).
 
 Neither estimate claims that generic large owners must lie near one of the rationals in (1). It gives a direct actual square exclusion in those corridors, without an assumed distribution for Fermat quotient ratios.
+
+## 3. Removing the common-W denominator restriction, and higher anchors
+
+For each fixed marker (b,t,p), the congruence in a from the previous section is solvable only if g=gcd(b,p−1) divides t. For p>X the row multiplicity is O(gcd(b,t)), with gcd(b,0)=b. Write T=B+J+1. The elementary divisor identity gcd(b,t)=sum_{d|b,d|t} φ(d) gives
+
+    sum_{|t|≤O(T)} gcd(b,t) ≪ T τ(b)
+
+because T≥b. Summing over b≤B and weighting each marker by its logarithmic height O(T) gives O(B T² log(2B)). At square depth the elementary prime-divisor budget suffices. Consequently the combined ordinary and common-W square-owner row count is
+
+    O_{A,c}(B T² log(2B)/log X).
+
+With the named abc input the common-W part has the additional divisor log_3 X. In particular **every** actual owner p>X, regardless of Wieferich status, is excluded on density-one rows in the polynomial rational corridors with B=X^β, J=X^δ, 3β<1 and β+2δ<1. No assumption that the denominator gcd is small is needed.
+
+More generally fix an integer k≥1 and replace the rational anchor by
+
+    b n = a p^k + j,    1≤b≤B, |j|≤J,
+
+and consider primes p≥P=X^λ, P>2J, in X<n≤2X. Put T=B(1+X/P^k)+J+1. The first-depth marker is unchanged since A^(p^k)≡A mod p. For ordinary p the same wild digit fixes j, and |a|≤2BX/P^k+1. For common-W primes A^(p^k)≡A mod p², so their marker still lifts to depth two. At fixed b,t,p the integrality condition is a(p^k−1)+t≡0 mod b. Its solution set within the row interval has at most O(gcd(b,t)(1+X/P^k)) members (using divisibility of t by gcd(b,p^k−1)). Summing by the same divisor identity proves
+
+    ordinary rows:  O(B T²/log P),
+    common-W rows: O((1+X/P^k) B T² log(2B)/log P).
+
+There is no high-prime cutoff. The named abc input again saves log_3 P on the common-W contribution. For power choices B=X^β, J=X^δ, λ>δ, these exclude all owners in the stated corridors on density-one rows when kλ≤1, kλ>2/3+β and kλ>β+2δ, or when kλ≥1, 3β<1 and β+2δ<1. One may take β=0 for fixed B. These conditions follow from expanding the displayed bound; strict inequalities give polynomial savings. Rational anchors around higher powers of p thus give genuine square-owner screens even for smaller owner primes. None provides coverage of all possible owners or proves fixed-shift squarefree infinitude.
