@@ -40,3 +40,25 @@ Given any core D=core_r(UV)<=Z with r>=2, write UV=D y^r; then y<=F (since UV<F�
 
 Consequences: on density-one primes in [Y,2Y], all four cross products have all their r-power-free cores (simultaneously every integer r>=2) greater than Y^{1−ε}, fixed ε>0. For actual rows X<=n<=2X with exterior p<=X^A, use the per-prime O(X^{2/3}) ordinary fixed-target count and O(log X) dyads. Choosing Z=X^{1/3−ε}, total exceptional incidences O(X^{1−ε+o(1)})=o(X). On density-one rows every such actual prime-square owner has all these joint inverse-product cores >X^{1/3−ε}. This is a new candidate inverse class screen coupled across owner and cofactor residues, not a general absolute-phase exclusion or recurring-square proof.
 
+
+## Late-prefix carry: a genuinely row-dependent norm sieve
+
+Fix integer h≥2 and constants 0<C_1<C_2. Let X≤n≤2X and take actual exterior square owners p>n with C_1 n^(h/2)≤p≤C_2 n^(h/2). At F=(n−h)!, write B=(n−h+1)⋯n. The canonical carry k from p²R=Fk+c is exactly k=B−a p² with a=floor(B/p²). Indeed p² divides FB+c and p>n makes B a unit modulo p, while |c|/F<1. Reducing (FB+c)/p² modulo F therefore gives the stated quotient and residue. In particular 0<k<p², and a belongs to a fixed finite set of nonnegative integers. The following is unconditional:
+
+**Theorem.** On density-one n, every such actual owner has
+    sf(k) > (log n)^(h log 2−ε)
+for every fixed ε>0. Similarly for the complementary carry l=p²−k, unless (a+1)sf(l) is a square.
+
+Proof: put k=D y² with D squarefree. If a>0, then a B=(a p)²+aD y² is a norm from the imaginary quadratic field Q(sqrt(−aD)); if a=0, B=D y² is a norm from Q(sqrt(−D)). Thus at every inert prime q away from the bounded factor a, the valuation of B is even. All these fields are nontrivial. For the complement, (a+1)B=((a+1)p)²−(a+1)D y² with D=sf(l) gives the analogous real quadratic norm whenever the displayed discriminant parameter is not a square.
+
+To count uniformly for D≤(log X)^K, choose small fixed η>0, take Y=exp((log X)^η), z=exp(log X/(loglog X)²), and use primes Y≤q≤z. All ramified primes are below Y for large X. The reciprocal masses of inert and split primes in this range are each ((1−η)/2+o(1)) loglog X uniformly in these quadratic fields: this follows by partial summation from the classical Siegel–Walfisz theorem since their conductors are bounded powers of log X (equivalently bounded powers of log t for all t≥Y). Here Y>h and the h congruence classes q|B are distinct. The rows on which a q² divides any individual factor of B have total O_h(X/Y+z)=o(X); this discarded set is independent of D. On the retained rows a norm must avoid every inert q in the chosen band.
+
+Also independent of D, by CRT the number ω(n) of band primes dividing B has mean h(1−η+o(1)) loglog X and variance O_h(loglog X)+o(1), since z²=X^{o(1)} and the congruence counts for pairs have only O(h²) absolute error. Thus outside a density-zero exceptional set we have
+    h(1−η−δ)loglog X ≤ ω(n) ≤ C_h loglog X
+for any fixed δ>0 and a sufficiently large C_h.
+
+For each candidate D and corresponding nontrivial quadratic field, bound the weighted sum of 2^{ω_split(n)} over these typical rows avoiding inert primes. Expand the weight as the sum over all subsets of split primes dividing B, retaining lengths up to m_s=ceil(C_h loglog X), which is exact on typical rows. Upper-bound the indicator for inert avoidance by even-order Bonferroni truncation of length m_i=2 ceil(C'_h loglog X). The latter is nonnegative everywhere. Dropping the typical-row restriction can only increase the resulting nonnegative sum. By CRT the weighted sum over all rows has main term at most
+    X product_split(1+h/q) [product_inert(1−h/q)+O((log X)^(−10h))].
+Indeed the inert alternating elementary-symmetric sum differs from the full product by at most the tail of sum μ^j/j!, μ=Σ_inert h/q≤h loglog X+O_h(1), which has the stated bound for sufficiently large C'_h. The split positive truncated sum is at most the full product. All CRT remainder terms together are X^{o(1)} because the total subset length is O_h(loglog X), the maximum prime is z, and each CRT count has absolute error at most h^{m_s+m_i}. The two main products cancel at logarithmic scale by the uniform reciprocal masses, yielding X(log X)^{o(1)}.
+
+On a retained norm row every one of its band prime divisors is split, so the weight is at least (log X)^{h(1−η−δ)log 2}. The number of such typical rows for one candidate field is at most X(log X)^{−h(1−η−δ)log 2+o(1)}. Sum over the finitely many a and over D≤(log X)^{h log 2−ε}, choosing η,δ sufficiently small in terms of ε. The union has o(X) rows. This proves the theorem for k and for the stated nontrivial complement fields. It screens small joint-prime squareclasses of the true late carry but leaves general large classes available.
