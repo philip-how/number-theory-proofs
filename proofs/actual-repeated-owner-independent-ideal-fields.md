@@ -62,3 +62,23 @@ Let \(\varepsilon_{k,\sigma}>1\) be the positive fundamental unit of this field.
 In contrast, the two \(k=1\) fields have fundamental units of size \(F^{1-o(1)}\), and have owner-prime class order at least \((1-o(1))\log F/\log p\) whenever \(p\) splits there, by the same balancing principle. Thus an actual exact repeated factor gives a growing bank of independent very large discriminant fields, with controlled small orders of its oriented ideal in the new fields, and a pronounced change of unit size from the original two projection fields.
 
 The argument still allows isolated square owners, which need not contradict these ideal-class conditions.
+
+
+### Norm back to the smooth backbone and a regulator penalty for smaller class orders
+
+For \(k\ge2\), let \(P\) denote the oriented prime above the actual owner \(p\), \(a=e(k-1)\). Then
+\[
+                   Z=1-\sigma p^{ek}/\lambda_{k,\sigma}
+\]
+is an algebraic integer of norm \(-sF\). Indeed \(\lambda-\sigma p^{ek}\) has the same \(P\)-valuation as \(\lambda\) because \(ek>a\), and norm \(-\sigma p^a F\) by the trace equation. Division by \(\lambda\) preserves integrality at every finite place, and its norm is \(-sF\). At the positive real embedding \(Z=1+o(1)\); its other embedding is then asymptotic to \(-sF\). This supplies the smooth-backbone norm relation in each new field, distinct from the two original projection fields.
+
+In the size regime of §3, let \(r\mid a\) be the exact ordinary class order of \(P\) and put \(m=a/r\). For fixed \(m\), the regulator has the stronger estimate
+\[
+                     \log\varepsilon_{k,\sigma}
+                            \ge(m+1-o(1))\log F.
+\]
+To see this, choose a generator \(\gamma\) of \(P^r\) and write \(\lambda=\pm\gamma^m\varepsilon^j\), changing \(\gamma\) by a unit to make \(0\le j<m\). Every \(\gamma^u\varepsilon^v\) with \(1\le u<m\) generates a nonrational primitive ideal of norm \(p^{ru}=F^{o(1)}\), so its conjugate difference of size at least \(\sqrt D\) gives \(\big|\log|\gamma^u\varepsilon^v|\big|\ge(1-o(1))\log F\). If \(\gcd(j,m)>1\), choose \(u=m/\gcd(j,m)<m\), \(v=uj/m\). Its logarithmic absolute value is \((u/m)\log\lambda\le\frac12\log F+o(\log F)\), impossible. Thus \(\gcd(j,m)=1\). For \(m>1\), choose \(1\le u<m\) inverse to \(j\bmod m\), \(v=(uj-1)/m\). Its log is
+\[
+            \frac{u\log\lambda-\log\varepsilon}{m}.
+\]
+For fixed \(m\) this cannot be positive and of size at least \((1-o(1))\log F\). The negative case forces \(\log\varepsilon\ge(m+u-o(1))\log F\) as claimed. For \(m=1\) use the original balancing bound. This argument does not assert the same strengthened coefficient uniformly for unbounded \(m\).
