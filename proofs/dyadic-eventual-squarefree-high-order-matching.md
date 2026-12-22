@@ -1,0 +1,68 @@
+# A rank-matching obstruction to a fixed dyadic shift lacking recurring ordinary squares
+
+This concerns genuine integer values `2^n+c`. It uses the named independently checked effective rational abc inequality below, but no Dedekind ERH, Artin-density estimate or upper bound on the number of Wieferich primes. It is a necessary condition, not a proof of infinitely many squarefree terms.
+
+Fix an odd integer `c>1`, and let m be its maximal odd perfect-power exponent (thus `c=b^m` for an integer b). Put
+```
+κ(c) = (sum_(j|m) 1/j) × (1 + 1_{c is a fourth power}/4).
+```
+An odd prime is *ordinary* if it is not a base-two Wieferich prime. For `0<ε<1/2`, let `E_(c,ε)(X)` count base-two Wieferich primes p≤X which have a least positive tame contact r, with
+```
+p | 2^r+c,   v_p(2^r+c)=1,   ord_p(2)>r(log log r)^(1/2−ε).
+```
+Here restrict r to sufficiently large integers, so the logs are defined. Such a prime is not base-c Wieferich.
+
+**Theorem.** If only finitely many ordinary primes ever divide a value of `2^n+c`, then
+```
+liminf_(X→∞) E_(c,ε)(X)/log_2 X ≥ κ(c).
+```
+More locally, for all but `O_(c,ε)(N/(log log N)^ε)` rows n≤N, there is a matching of at least
+```
+τ(gcd(n,m)) × (1+1_{c is a fourth power and n≡2 mod4})
+```
+distinct valuation-one Wieferich primes to that row, each of order greater than `N(log log N)^(1/2−ε)`; the matchings are disjoint across rows. Here τ is the number-of-divisors function. When c=1 the same deductions can be made with any fixed odd m, although the premise is redundant for ruling out eventual squarefreeness (already `3²|2³+1`).
+
+Therefore, if `liminf W_2(X)/log_2 X<κ(c)`, where `W_2` counts all base-two Wieferich primes, there are infinitely many distinct ordinary primes each giving recurring true square divisors of this one fixed shift, at every specified exact positive depth. Eventual squarefreeness implies the premise and is likewise incompatible with this upper bound. For an arbitrary odd shift the coefficient is at least 1; the prior elementary single-sequence compact-weight bound in [Eventually squarefree cohorts](eventual-squarefree-shift-cohorts.md) exceeds 0.78 and does not use abc. The new conclusion also restricts the required primes to *early genuine valuation-one contacts*.
+
+## 1. Repeated logarithmic mass and low-order Wieferich factors
+
+Use the checked rational abc inequality of Alpöge–Anonymous–Claude ([Lean statement](https://github.com/AndrewVSutherland/alpoge-anon-claude/blob/main/statements/AbcInequalityRationals.lean), [independent verification](https://math.mit.edu/~drew/alpoge-anon-claude/)), whose constant at exponent increment `1/(j+1)` is `K_j=T_3(12j+90)`, with `T_0(t)=t`, `T_(i+1)(t)=2^T_i(t)`. As in [the radical-deficit derivation](factorial-radical-deficit-checked-abc.md#sharper-effective-rate-from-the-checked-three-level-rational-bound), choose `j≈(log log H)/(24 log 2)` for logarithmic height H. Then `log K_j=H^o(1)` and the logarithmic radical deficit is `O(H/log log H)`. Apply this to primitive triples `2^n+c` and `1+(2^d−1)=2^d`. With `L(t)=log log(t+e^e)`, it gives
+```
+log((2^n+c)/rad(2^n+c)) ≪_c n/L(n),
+log((2^d−1)/rad(2^d−1)) ≪ d/L(d).
+```
+For the finitely many initial n,d the bound can absorb a constant. The coprime triple for the first bound has extra radical factor `2 rad(c)`, fixed independently of n.
+
+An ordinary prime dividing `2^n+c` recurs at each exact depth: for `d=ord_p(2)` and an initial tame hit, the order at modulus `p^a` is `d p^(a−1)` by LTE and each hit has one lift among p classes at the next level. In particular its contribution to the total log product through N is `O_p(N)`, since the count in level a is `O(N/(d p^(a−1))+1)` and no level exceeds `O_{p,c}(N)). Thus all the finitely many ordinary primes in the hypothesis contribute `O_c(N)` in total (the implied constant may depend on their fixed set).
+
+Discarding all occurrences with valuation at least two costs `O_c(N²/L(N))`: termwise, `v≤2(v−1)` when `v≥2`. For every d the base-two Wieferich primes of exact tame order d satisfy `p²|2^d−1` (since `d|p−1` and `p∤(p−1)/d)). Thus their total logarithmic mass at that order is `O(d/L(d))`. Each can occur in at most `N/d+1` rows through N, since a nonempty tame fibre is a single residue class. The total mass of all remaining valuation-one Wieferich primes with d≤D is consequently
+```
+≪ sum_(d≤D) (N/d+1)d/L(d) ≪ (ND+D²)/L(D).
+```
+For the last inequality, split at sqrt(D), using that `L(d)≫L(D)` above the split. Taking `D=N L(N)^(1/2−ε)`, all discarded logarithmic mass together is `O_(c,ε)(N²/L(N)^(2ε))`.
+
+## 2. How many fixed polynomial factors a row can supply
+
+Let `g=gcd(n,m)`. For all n,
+```
+2^n+c = U^g+V^g = product_(e|g) Φ_(2e)(U,V),
+U=2^(n/g), V=c^(1/g).
+```
+Here Φ denotes the homogenized cyclotomic polynomial and g is odd. For each fixed g, these are distinct irreducible polynomials in U over Q; their roots are V times distinct primitive roots of unity. Any prime common to two evaluated factors divides their fixed nonzero resultant.
+
+If c is a fourth power and `n≡2 mod4`, write instead `U=4X⁴` and `V=B⁴`, where `X=2^((n/g−2)/4)` and `B=c^(1/(4g))` are integers. Each factor `Φ_(2e)(4X⁴,B⁴)` splits into two distinct irreducibles over Q. Indeed after the rational scaling `X=B Y`, its roots are `ζ_(8e)^a/√2` with `a∈(Z/8eZ)^*`. This uses `e` odd and includes e=1. The cyclotomic Galois group acts transitively on each orbit, and for each root the stabilizer consists of exactly the two multipliers `u=1,1+4e` modulo 8e: the sign of the action on `√2` is `(2/u)`, and the multiplier on the numerator exponent is compensated by adding `4e` exactly when that sign is negative. Since `1+4e≡5 mod8`, this second solution indeed flips the sign. There are `φ(8e)` distinct roots, each orbit has size `φ(8e)/2`, and the two orbits give the two factors. Primitive integer factors may be taken by Gauss's lemma; here the original polynomial is primitive since its leading coefficient is a power of 2 and its constant term is odd. All distinct factors over all branches again have fixed nonzero pairwise resultants for each g.
+
+In both cases, there are only finitely many factor configurations as n varies, every displayed factor has positive degree in its relevant variable, and each evaluated factor has absolute logarithmic size `≫_c n` for all sufficiently large n. Thus the assertions concern actual integer divisors, not formal prime labels.
+
+## 3. Distinct early-contact matching
+
+Delete the first `N/L(N)^ε` rows, and mark any remaining row for which at least one polynomial factor from §2 contains no unremoved prime. Such a factor costs `≫_c N/L(N)^ε` in removed logarithmic mass. By §1 the total number marked is `O_(c,ε)(N/L(N)^ε)`. On every unmarked row choose one valuation-one Wieferich prime of order d>D from each factor. Primes chosen from different factors of that row are distinct, since any common prime belongs to a fixed finite resultant list and `d≤p−1` forces p>D. A prime cannot recur at another exponent through N because `d>N`. Its assigned exponent n is therefore its least positive tame contact r, since `1≤n<d`. The asserted quantitative early-order condition follows since `n≤N` and `L(N)≥log log n`. If `p|2^n+c` at exact valuation one, then `-c/2^n≡1+pt mod p²` with t nonzero; raising to `p−1` and using the Wieferich property of 2 shows `c^(p−1)≠1 mod p²`.
+
+The mean number of chosen places per row before removing exceptions is
+```
+average of τ(gcd(n,m)) = sum_(j|m) 1/j,
+average over n≡2 mod4 of τ(gcd(n,m)) = (1/4)sum_(j|m) 1/j,
+```
+where the second equality uses m odd. All chosen primes are at most `2^N+c`. Taking `N=floor(log_2(X−c))` gives the claimed liminf.
+
+No result here forces an unconditional upper bound on `E_(c,ε)` or `W_2`. These deductions are independent of the separate [Dedekind ERH route](dyadic-eventual-squarefreeness-grh.md). No formalization is claimed for the deduction from the checked abc statement.
