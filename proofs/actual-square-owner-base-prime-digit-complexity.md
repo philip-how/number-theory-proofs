@@ -170,3 +170,22 @@ For a local-in-the-expansion density-one result, select on each row an owner (an
                               \frac{\log X}{\log\log X}
 \]
 nonzero-digit transitions. This follows by telescoping just that part of the sequence and using the global excess bound to bound its excess. The pointwise fixed-base version similarly has \(2+\epsilon\) in place of \(3+\epsilon\) for polynomial owner heights, using its direct transition bound. This excludes allowing all the nonzero digits in one thin part of the logarithmic growth.
+
+
+## 4. Weighted multiplicative generator complexity
+
+A different unconditional consequence of the same logarithmic-form comparison concerns sparse multiplicative representations. Let \(h(u)=\log\max(a,b)\) for a positive rational \(u=a/b\) in lowest terms. Fix any polynomial bound on the absolute integer exponents in representations \(N_n=\prod_{i=1}^r u_i^{b_i}\). For a sufficiently large absolute constant \(C_*\), define
+\[
+                       \mathcal M=\prod_{i=1}^r C_*(1+h(u_i)).
+\]
+For fixed \(\alpha<1/2\), the number of factorial rows in \([X,2X]\) with such an actual representation and \(\mathcal M\le n^\alpha\) is \(O(X^{2\alpha+\epsilon})\) for any fixed \(\epsilon>0\). For fixed-base \(N_n=b^n+c\), pointwise \(\mathcal M>n^{1-\epsilon}\) for sufficiently large \(n\).
+
+Indeed for two qualifying factorial rows \(n<m\), \(H=m-n\), put \(B=m!/n!\). The two lists of rational logarithms and \(\log B\) represent
+\(\Lambda=\log(N_m/(B N_n))\), which is nonzero because equality of the integers would force \(c=Bc\). Its absolute size is \(O_c(1/n!)\). The explicit Matveev bound with variable number of positive rational logarithms has the factor \(30^{r+O(1)}(r+O(1))^{O(1)}\) times the product of their adjusted heights and \(\log\) of the coefficient bound. Increasing \(C_*\) absorbs these exponential and polynomial factors for each list. Terms equal to 1 can be removed, or repeated arguments merged. The remaining argument \(B\) has height \(O(H\log X)\), and the exponent bound is polynomial. Thus
+\[
+                   \log|\Lambda|\ge-O(X^{2\alpha}(1+H\log X)\log X).
+\]
+Taking \(H\le X^{1-2\alpha-\epsilon}\) contradicts the actual size for large \(X\); such rows must be that far apart, proving the claimed count (if the claimed exponent exceeds one the count is trivial). For fixed-base rows use the representation of \(N_n\) versus the single logarithm \(n\log b\), with the same nonvanishing and actual error \(O(b^{-n})\), giving the pointwise result.
+
+In particular, for every actual polynomial-height square owner, any such representation of \(Q_{n,p}\) on density-one factorial rows has complexity \(>n^{1/2-\epsilon}\), since adjoining the owner factor \(p^2\) costs only \(O(\log n)\). For fixed-base powers its complexity is \(>n^{1-\epsilon}\) pointwise, with uniform exponent bounds as above. Applying this to the prime factorization when the entire cofactor is polynomially smooth yields at least \((1/2-o(1))\log n/\log\log n\) distinct prime factors on density-one factorial rows, and at least \((1-o(1))\log n/\log\log n\) for fixed-base powers. This last conclusion needs the stated smoothness restriction; the weighted complexity statement itself does not restrict individual generator heights.
+
