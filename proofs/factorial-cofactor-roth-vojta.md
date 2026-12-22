@@ -112,3 +112,81 @@ This is the field of the shifted factorial alone, not the field of the product o
 The same result holds for \(\mathbb Q(\sqrt{k(n!+c)})\) with any fixed positive squarefree \(k\). In fact the squarefree radicand is \(kA/g^2\), \(g=\gcd(k,A)\); its square root is \(\sqrt A/\lambda\) with \(\lambda=g/\sqrt k\) and \(\lambda^2\in\mathbb Q\). Use the fixed-rescaling theorem above with \(D_E=1\), for the finite set of possible \(g\).
 
 More generally, factoring the power difference, the root gap excludes \(|v^s-A^d u^s|\le A^{(s-1)d/s-\delta}u^{s-2}\) for every fixed \(\delta>0,\ C>0\) and \(u\le A^C\), on all sufficiently large rows. Indeed the displayed smallness would first force \(v/u\) comparable to \(A^{d/s}\), then give an error \(O(A^{-\delta}/u^2)\).
+
+
+## A uniform moving quadratic-twist regulator dichotomy
+
+The fixed-twist conclusion above extends to twists growing as a power of the factorial, with an exact exceptional squareclass. We use the same checked truncated Vojta and fixed-field abc inputs as above; this application is independently mathematically audited, not itself a Lean formalization.
+
+Fix \(c\ne0\) and \(\delta>0\). Write \(x=n!\), \(F=\log x\), \(N=x+c\), \(R\) for the largest square divisor of \(N\), and \(A=N/R\) (its squarefree kernel). Let \(k\) be any positive squarefree integer, possibly depending on \(n\), with \(g=\gcd(k,A)\). Uniformly over the \(k\) satisfying
+\[
+ \log k+2\log g\le(1-\delta)F,\qquad k\ne\operatorname{sf}(x),
+ \tag{17}
+\]
+one has
+\[
+ \boxed{\qquad
+ \frac{\operatorname{Reg}\mathbb Q(\sqrt{kN})}{F}\longrightarrow\infty .
+ \qquad}
+ \tag{18}
+\]
+Here \(\operatorname{sf}\) is the squarefree kernel, i.e. the product of primes having odd valuation. In particular (18) holds for every \(k\le x^{1/3-\epsilon}\) other than \(\operatorname{sf}(x)\), for each fixed \(\epsilon>0\), since \(g\le k\); and it applies to much larger twists whose gcd with \(A\) is small.
+
+The excluded twist is genuinely different: for \(k=\operatorname{sf}(x)\) the field is \(\mathbb Q(\sqrt{x(x+c)})\), whose regulator is at most \(F+O_c(1)\). Thus the exception cannot be deleted from the uniform growing-twist result.
+
+### Proof of the uniform lower bound
+
+By the same abc estimate as above, \(\log R=o(F)\) and \(\log A=(1+o(1))F\). Suppose, contrary to (18), that there is a sequence of growing rows and twists obeying (17) for which the regulator is at most \(C F\), with \(C>0\) fixed. The positive squarefree radicand \(D=kA/g^2\) satisfies
+\[
+ \log D\ge \log A-\log k\ge(\delta-o(1))F,
+\]
+so in particular \(D>1\). By taking a power at most six of the fundamental unit, as in the preceding regulator argument, we obtain positive integers \(q,u\) with \(q^2-Du^2=1\) and \(\log u\le6CF\). Also \(\log D=O(F)\), so \(\log q=O_C(F)\).
+
+Set
+\[
+ y=\frac{g^2}{k} R(q/u)^2.
+\]
+This is a positive **rational** point, despite the moving square-root scale \(g/\sqrt k\). Its relative graph error is exact:
+\[
+ \frac{y}{N}=\frac{q^2}{Du^2}=1+\frac1{Du^2},\qquad
+ \log\frac{y}{|y-N|}=2\log q.
+\]
+Thus \(y\sim x\), \(h(y)=O_C(F)\), and \(y-N\ne0\). Write \(y=Y/U\) in lowest terms. The primes supporting \(YU\) are contained in those of \(kRqu\), because \(g\mid k\). Apply Sections 1–2 to the very same resolved graph with \(d=1\), \(t=N=x+c\). The reduced height-count inequality gives
+\[
+\begin{aligned}
+ h_{K+D_0^\mathrm{res}}-N^{(1)}_{D_0^\mathrm{res}}
+ &\ge 2\log q-\log\operatorname{rad}(xYU)-O(1)\\
+ &\ge \log q-\log u-\log k-o(F)\\
+ &\ge \tfrac12\log A-\tfrac12\log k-\log g-o(F)\\
+ &\ge(\delta/2-o(1))F .
+\end{aligned}
+\]
+In this formula \(D_0^\mathrm{res}\) denotes the reduced total transform boundary on the resolved surface, not the squarefree radicand \(D\). The second line uses the trivial bound \(\operatorname{rad}(qu)\le qu\), \(\log\operatorname{rad}(xR)=o(F)\), and squarefreeness of \(k\); the third uses \(q/u>\sqrt D\). Since the auxiliary height is \(O_C(F)\), truncated Vojta with a sufficiently small height coefficient confines all sufficiently late violations to one fixed proper Zariski-closed exceptional subset. The points here have degree one, so no moving field discriminant enters this application.
+
+Project to the original surface in coordinates \(x,y\). The fixed-curve reduction of Section 3 applies verbatim to any component containing infinitely many of our points: with only the zero and pole divisors of \(x\) marked, the count is \(O(n)\), and a Bertrand prime of valuation one in \(x=n!\) rules out any covering degree greater than one on the exceptional genus-zero curve. Thus on an infinite subsequence we have \(y=G(x)\) for one fixed \(G\in\mathbb Q(T)\). Also \(G(x)/x\to1\).
+
+Suppose \(G\) has a finite nonzero zero or pole \(\xi\) of odd order \(m\). Work over a fixed field containing \(\xi\). The normalized log norm of \(x-\xi\) is \(F+O(1)\), with bounded denominators. Applying fixed-field abc to \(x,-\xi,\xi-x\) shows that its normalized log radical is at least \((1-o(1))F\), because the radical of \(x\) costs only \(O(n)\). Consequently the log mass of primes at which \(x-\xi\) has valuation exactly one is at least
+\[
+ 2\log\operatorname{rad}(x-\xi)-\log|\operatorname{Norm}(x-\xi)|_{\mathrm{norm}}
+       -O(1)=(1-o(1))F.
+\]
+Here the normalized logarithmic norm is divided by the fixed field degree. The inequality follows termwise: \(2-e\) equals 1 at valuation \(e=1\), 0 at \(e=2\), and is nonpositive at larger valuations. The finitely many excluded denominator and bad-reduction primes have bounded log support and do not affect this lower bound.
+
+Outside these fixed primes each such valuation-one prime has \(v(G(x))=m\), hence odd. But \(G(x)= (g^2/k)R(q/u)^2\), with \(R\) a square, so the prime must lie over a rational prime dividing \(k\). (Charging \(\operatorname{rad}(R)\) as well would cost only \(o(F)\).) Their normalized log support is at most \(\log k\le(1-\delta)F\), a contradiction. Therefore every finite nonzero zero or pole of \(G\) has even order.
+
+Factoring the numerator and denominator over \(\mathbb Q\), it follows that \(G(T)=a T^m H_0(T)^2\), with \(a\in\mathbb Q^\times\), \(m\in\mathbb Z\), \(H_0\in\mathbb Q(T)\). The growth \(G(x)/x\to1\) makes \(m\) odd and \(a\) a rational square, by comparing the exponent and leading coefficient at infinity. Absorbing these squares yields \(G(T)=T H(T)^2\) with \(H\in\mathbb Q(T)\), \(H(\infty)=1\) after a sign choice. Comparing rational squareclasses of \(G(x)\) and the displayed expression for \(y\) now gives \(k=\operatorname{sf}(x)\), contrary to (17). This proves (18). Equivalently, for fixed \(C\), any noncanonical squarefree twist with regulator at most \(CF\) must have \(\log k+2\log g\ge(1-o_C(1))F\), and hence \(k\ge x^{1/3-o_C(1)}\).
+
+### The exceptional twist and the approximation barrier
+
+For \(k=\operatorname{sf}(x)\) the field of \(kN\) is the same as that of \(xN\). Put \(B=x/|c|\), an integer for large \(n\). If \(c>0\), the field is that of \(B(B+1)\), and
+\[
+ 2B+1+2\sqrt{B(B+1)}
+\]
+is an algebraic integer of norm one with positive logarithm \(F+O_c(1)\). If \(c<0\), replace \(B\) by \(B-1\) in this formula. The corresponding consecutive-integer product is not a square for positive \(B\) in the range considered (it lies strictly between consecutive squares). This gives the claimed regulator upper bound.
+
+There is also an elementary obstruction to deleting the exceptional squareclass when replacing a **fixed** algebraic root-rescaling parameter by a moving one. Write \(x=b t^s\) with \(b\) the \(s\)-power-free part and \(t\) a positive integer. Take \(R=1\), \(\lambda=b^{d/s}\) and \(q/u=t^d/1\). Then
+\[
+ \lambda^s(q/u)^s=x^d,\qquad
+ \frac{|(x+c)^{d/s}/\lambda-q/u|}{(x+c)^{d/s}/\lambda}\asymp_{c,s,d} x^{-1}.
+\]
+The degree of \(\lambda\) is bounded by \(s\), its height is \(O_{s,d}(n)=o(F)\), and \(\operatorname{rad}(q)\) divides the primorial through \(n\). Such a profile violates the naive extension of the fixed-rescaling estimate even with a sublinear-height parameter. At a genuine square owner \(p^2\mid N\), use \(s=2,d=1,R=p^2,\lambda=\sqrt{\operatorname{sf}(x)}\) and \(q/u=\sqrt{x/\operatorname{sf}(x)}/p\): the resulting \(y\) is again exactly \(x\). The moving regulator theorem distinguishes all twists in (17) from this canonical field, but the canonical profile is available at an isolated actual owner; the squarefree-value question is not decided.
