@@ -146,3 +146,23 @@ for an absolute \(c>0\) (reduce it if necessary to at most 1). All blocks have \
 Apply Erdős–Turán with integer cutoff \(\lfloor X^{c\beta/(4(A+1)^2)}\rfloor\), within the frequency range just considered. The count in one block is \(O(X/P+PX^{-c_*/(A+1)^2})\) for some absolute \(c_*>0\); the harmonic factor in Erdős–Turán is negligible. In (6) the checked abc bound gives \(\eta_X\le C_0 A/\log_3 X\) for an absolute \(C_0\) eventually, including the negligible factorial radical contribution. Choose \(a_0>0\) so small that \(2 C_0 a_0^3<c_*/4\). Then \(\eta_X(A+1)^2<c_*/4\) for large \(X\). It follows that the total count of high-prime failures, even after summing the dyadic blocks and every prefix member, is \(O(X^{1-c_*/(2(A+1)^2)})\) after a harmless reduction of the constant. Because \((A+1)^2\sqrt K=o(L)\), this is \(o(XD(B))\). Formula (3) now proves the squarefree asymptotic through \(T_n\le X^{a_0(\log_3 X)^{1/3}}\).
 
 Taking \(X=\exp((2/a_0)\log T_N/(\log_3 T_N)^{1/3})\), and noting \(\log_3 X\sim\log_3 T_N\), gives (8). The Karatsuba input is unconditional; the checked rational abc input remains essential for restricting the actual prime-square heights. No fixed translating integer is obtained.
+
+## 6. Prime translating integers under Dirichlet GRH as well
+
+With the additional hypothesis of GRH for Dirichlet \(L\)-functions, the same prefix bounds (2) and (8) hold with \(t\) prime for the **unsigned factorial** branch. More generally the asymptotic below applies to any of the fixed menus in the foregoing argument that omit at least one **unit** residue class of translating integers modulo every \(p^r\). Ordinary admissibility alone does not suffice for prime translates.
+
+Write \(d'_p\) for the number of distinct bad translating classes \(-b\bmod p^r\), \(b\in B\), that are units, and set
+\[
+ D_{\rm prime}(B)=\prod_p(1-d'_p/\varphi(p^r)).
+\]
+The additional unit-admissibility ensures \(D_{\rm prime}(B)>0\), with \(\log D_{\rm prime}(B)\ge-O_r(K^{1/r})\) by the same small-prime/tail split (use \(d'_p\le K\) and \(\varphi(p^r)\ge p^r/2\)). The unsigned factorial is unit-admissible: only indices \(n<p\) represent units modulo \(p^r\), and there are at most \(p-1<\varphi(p^r)\) such classes. This does not assert prime translating integers for arbitrary offsets; for example, with \(r=2\) the entire positive dyadic branch \(2^n+1\) covers both odd bad translating classes modulo 4.
+
+Here are the modifications to (3). Choose the small prime threshold \(y=\alpha L\) with \(r\alpha<0.1\) and use the same banded Bonferroni sieve through \(P=L^{r+1}\), replacing \(d_p/p^r\) by \(d'_p/\varphi(p^r)\). One may use upper means \(2K\sum p^{-r}\) for the band truncation parameters; since \(K=o(L^r)\), the band error factor is still \(E=X^{o(1)}\). For each CRT unit class modulo \(m\) the GRH prime-counting error on \([X,2X]\) is \(O(X^{1/2}\log^2(Xm))\) by the explicit formula for Dirichlet characters. All monomial moduli have \(\log m=O(L)\): the sum of truncation orders is \(O(K/(y^{r-1}\log y)+(\log L)^2)\), and their primes are at most \(P\). The main term in (4) becomes \((\operatorname{li}(2X)-\operatorname{li}(X))D_{{\rm prime},y}\prod_{p\in S}d'_p/\varphi(p^r)\); its endpoint error is replaced by the GRH error times at most \(M\prod_{p\in S}d'_p\). The absolute error through the bands is therefore \(X^{1/2+r\alpha+o(1)}\). In the additional-prime test sum only through \(Z_1=X^{1/5}\); this multiplies the error by at most \(KZ_1\), still negligible compared with \(XD_{\rm prime}(B)/\log X\). The relative loss from its main term is \(o(1)\).
+
+All failures with \(Z_1<p\le Z=X^\beta\) can now be bounded just by counting *integer* translates, costing \(O_r(K(X/Z_1^{r-1}+Z))\). This is also a fixed power saving. The estimates for the actual high primes \(p>Z\) in sections 4–5 count even integer translates and apply unchanged, giving a relative \(o(1)\) error also against \(XD_{\rm prime}(B)/\log X\).
+
+Consequently, under the named effective abc inequality **and Dirichlet GRH**, the prime translating count in \([X,2X]\) for unit-admissible menus at the heights in sections 4–5 is asymptotic to
+\[
+ (\operatorname{li}(2X)-\operatorname{li}(X))D_{\rm prime}(B).
+\]
+For the unsigned factorial this proves the asserted prime version of the shrinking bounds. No prime-translate assertion is made without the additional GRH hypothesis.
