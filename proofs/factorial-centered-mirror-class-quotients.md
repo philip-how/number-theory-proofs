@@ -76,3 +76,44 @@ For \(\ell\ge5\), dividing its logarithm by \(m_1\) leaves valuation at least \(
 We have \(\log m_1=\tfrac12\log F+O(n)\) as established in the earlier construction, so the quotient size in (2) has log \(2\log F+O(n)\). To descend to a mirror field, choose an automorphism of \(K/\mathbb Q\) flipping \(K_0\) and the desired one-sided field (their characters are distinct), and fixing the other side. Combine it with inversion of \(\zeta_{m_0}\). Retain only the two flipped root extensions: the resulting involution commutes with their Kummer group, and the same odd-degree descent argument as §1 produces the stated CM quotient \(C_{m_0}\times C_{m_1}\). No automorphism can invert all three characters because their product is the trivial character, so a simultaneous rank-three mirror descent is not claimed.
 
 **Limitations.** The fixed-shift cases of Erdős #1102 remain open. Even though these explicit quotients are larger than their one-sided predecessors, all exterior factor primes split in the individual centered mirror quotient regardless of whether their actual depths are one or at least two. The growing class field degree and discriminant do not give a bound on any isolated square owner.
+
+
+## 3. Exact odd local saturation, including deeper exterior divisors
+
+The centered exponent \(m_0\) is locally sharp at the odd factorial primes, and there is a corresponding exact threshold at exterior factor primes. Define
+\[
+ m_* = m_0
+ \prod_{p\mid F^2-1}p^{\max(0,\lfloor(v_p(F^2-1)-1)/2\rfloor)} .
+\]
+For the small normalization range \(0<c<n\) at large \(n\), every prime in the second product is odd and greater than \(n/2\). Among odd exponents \(m\) supported on the primes dividing \(F(F^2-1)\), the centered Kummer extension
+\[
+ K_0(\zeta_m,\varepsilon_0^{1/m})/K_0(\zeta_m)
+\]
+is everywhere unramified **if and only if** \(m\mid m_*\). In that case it splits over all primes above \(F(F^2-1)\), and yields the cyclic mirror quotient of order \(m\), as in §1. This is a statement about the specified family of extensions, not the entirety of the class group.
+
+Indeed the threshold at odd \(\ell\mid F\) is \(v_\ell(m)\le v_\ell(F)-1\) by the local computation above. For exterior \(p\) write \(d=v_p(F^2-1)\), and choose \(\sigma=\pm1\) with \(F\equiv\sigma\bmod p\). Then
+\[
+ v_p(\varepsilon_0/\sigma-1)=d/2,
+\]
+since \(v_p(F-\sigma)=d\) while \(v_p(\sqrt{F^2-1})=d/2\). An exponent \(a=v_p(m)\) can be divided from its logarithm whenever \(d/2-a>1/(p-1)\); this holds precisely for \(a\le\lfloor(d-1)/2\rfloor\), because \(p\ge5\). The simple roots at primes not dividing \(m\), and the disjointness from the odd-conductor cyclotomic field, are unchanged.
+
+For sharpness, work in a completion \(K_{0,p}\), and remove the permitted prime-power roots using the logarithm. At an odd factorial prime the resulting root \(\beta\) of the principal unit \(\varepsilon_0^4\) has logarithmic valuation exactly one, and \(K_{0,p}/\mathbb Q_p\) is unramified. At an exterior prime, the resulting root \(\beta\) of \(\varepsilon_0/\sigma\) has valuation of its logarithm exactly one when \(d\) is even, or \(1/2\) when \(d\) is odd. The local field has ramification index one in the former case and two in the latter. Thus in all cases this valuation is the smallest positive valuation of a principal-unit logarithm in the local field. A \(p\)-th root of \(\beta\) in that field would itself be principal (its residue would have \(p\)-th power one in characteristic \(p\)), and multiplication of its logarithm by \(p\) would increase the valuation by one. This is impossible. The logarithm and exponential are inverse in all these cases: for the ramified case \(1/2>1/(p-1)\) at the exterior primes.
+
+Nor can \(\beta\) have a \(p\)-th root in an abelian extension of \(K_{0,p}\): its prime-degree binomial is irreducible by taking norms if the root degree were less than \(p\); a normal degree-\(p\) root field would contain \(\zeta_p\) as a ratio of distinct conjugates. But \([K_{0,p}(\zeta_p):K_{0,p}]\) is greater than one and divides \(p-1\) (the base field is at most quadratic; at \(p=3\) in the factorial case it is unramified), so it cannot divide \(p\). Thus the root field is not normal.
+
+If the original exponent \(m\) exceeded the permitted local threshold at \(p\), the Kummer completion, if unramified over \(K_{0,p}(\zeta_m)\), would lie in the compositum of that abelian cyclotomic completion and the maximal unramified extension of \(K_{0,p}\), also abelian over \(K_{0,p}\). It would contain an extra \(p\)-th root of \(\beta\): an \(m\)-th root provides a sufficiently deep \(p\)-power root of the same principal unit, and its comparison with \(\beta\) differs at the shallower stage by a \(p\)-power root of unity; the requisite correcting root of unity is already in \(\mu_m\). This contradicts nonnormality. Hence such an extension really is ramified at that prime.
+
+The exterior threshold depends on \(\lfloor(d-1)/2\rfloor\), so it detects sufficiently deep owners \(d\ge3\) but treats \(d=1\) and \(d=2\) identically. The centered quadratic-order class number ratio in the companion note distinguishes those two depths, but the present class-field construction supplies no bound forcing that ratio to be one.
+
+## 4. Multiple centered rows with a common near-full exponent
+
+Let \(J\) distinct centered labels \((n_i,c_i)\) satisfy \(n_i\ge N\) and \(0<c_i<n_i\), with sufficiently large \(N\). Put
+\[
+ m=\prod_{\ell\ge3\ {\rm prime}} \ell^{\max(0,
+       v_\ell(N!)-\lfloor\log_\ell N\rfloor-1)} .
+\]
+Then \(\log m=\log N!+O(N)\), and \(v_\ell(m)\le v_\ell(n_i!/c_i)-1\) whenever this exponent is positive. Indeed \(v_\ell(n!) -\lfloor\log_\ell n\rfloor\) is nondecreasing in \(n\) (the floor increases only at prime powers, where the factorial valuation increases as well). The normalization removes at most \(\lfloor\log_\ell n_i\rfloor\); the logarithmic cost of these floors summed at the minimal index is \(\psi(N)=O(N)\).
+
+Write \(B\) for the multiquadratic compositum of all the centered fields. They are distinct by the centered separation theorem. Their norm-one units are independent modulo every odd prime by taking norms from \(B\) to one quadratic subfield at a time: its own unit goes to a power of two, and each distinct other quadratic unit goes to one. Independence is preserved in the cyclotomic extension. Thus over \(L=B(\zeta_m)\) adjoining their \(m\)-th roots produces an everywhere unramified quotient \(C_m^J\) of the class group, split at every rational prime dividing every normalized factorial (in particular every prime \(p\le N/2\)). The local calculation is precisely §1.
+
+The compositum \(B\) is disjoint from \(\mathbb Q(\zeta_m)\): each centered kernel has all prime factors above \(n_i/2\ge N/2\), so any nontrivial quadratic subfield of \(B\) has an odd prime factor above \(N/2\) in its square class, outside the support of \(m\). Averaging over \(\operatorname{Gal}(B/\mathbb Q)\), some automorphism inverts at least \(\lceil J/2\rceil\) of the distinct centered quadratic characters. Retain those root coordinates, and combine this automorphism with inversion of \(\zeta_m\). The same commuting-involution descent gives a mirror CM field of degree \([B:\mathbb Q]\varphi(m)/2\) with an everywhere unramified quotient \(C_m^{\lceil J/2\rceil}\) (or a larger rank if more characters are inverted), and the same common splitting condition. This is a simultaneous rank statement, not evidence against an isolated square owner.
