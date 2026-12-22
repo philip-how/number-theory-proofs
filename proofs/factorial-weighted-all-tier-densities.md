@@ -421,3 +421,14 @@ Distinct rational numbers with positive denominators at most \(2X^\alpha\) are a
 There are at most \(W\) lower components, so the total number of assigned labels is at most \(W(H/B+1)\). By Mertens' theorem \(\rho_B\asymp1/\log B\); choose a fixed \(B=B(W,\alpha)\) so large that \(W/B<c_0\alpha\rho_B/2\). For large \(X\) this contradicts the \(c_0\alpha\rho_B H\) labels supplied by (20). Consequently the endpoints admitting **any** representation of weight \(\le W\) with upper nonzero-component length at least \(H\) form a set of size \(O_{r,W}(X(\log X)^{-\eta_{r,W}})\). Unlike the adjacent-pair determinant argument, this does not require just one lower long-index block; it allows all bounded numbers of lower components.
 
 To deduce (19), take \(W=3r\). This replaces the varying-\(\alpha\) upper-tightness estimate of §8 by a power-of-log saving, with the same \(H=J\). The weight-below-\(2r\) and missing-plateau exceptional counts can also be strengthened: use the large-prime threshold \(Y=\exp((\log X)^{3/4})\), which exceeds \(L_X\) by the support-scale theorem. Lack of an exact-once prime \(>Y\) implies either a prime square above \(Y\) or smoothness to \(Y\). The first count is \(O(X/Y)\); for the second, the fractional moment with \(\sigma=1/\log Y\) in §8 gives \(O(X\exp(-c(\log X)^{1/4}))\). Both are much smaller than the power-of-log error. All remaining steps of §8 (lower tightness once the upper length is at most \(J\), bounded-degree profiles, local model truncation and CRT counting) retain the same stronger savings displayed there, so (19) follows. Only the Matomäki–Radziwiłł exceptional proportion in this argument imposes the final slow power-of-log rate.
+
+
+### Corollary for strictly distinct factorials
+
+For every fixed integer \(r\ge3\), almost no integers \(n\) admit a representation by fewer than \(3r\) strictly distinct factorials that is a perfect \(r\)-th power. More precisely,
+\[
+ \#\{n\le X:\exists\,1\le a_1<\cdots<a_k=n,\ k<3r,\
+                   \prod_{j=1}^k a_j!=\square_r\}
+                  =O_r\!\left(X(\log X)^{-\eta_r}\right).       \tag{20}
+\]
+Allowing \(1!\) makes no difference to this upper bound (omit it). Below weight \(2r\) this follows from the small-weight bound above. For \(2r\le k<3r\), the block analysis, **before restricting to \(q\)-free endpoints**, shows that outside the exceptional set of (19) any such representation must have two upper blocks of length one with matching degrees. Their cumulative groups each have total weight \(r\) on exactly two factorial arguments. If the factorials are all distinct, those two weights are both one, hence total weight 2, impossible for \(r\ge3\). This proves (20). It is a density-zero bound for the distinct-factorial version of the higher-power problem rather than an assertion that no individual such representation exists.
