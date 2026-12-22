@@ -138,3 +138,98 @@ For large \(x\), \(q^s-e>0\). Define \(k=\operatorname{sf}_s(xL(x))=\operatornam
 For all other fixed \(s,e\), choose one sufficiently large fixed integer \(q_0\) with \(q_0^s-e>0\) and put \(D_0=\operatorname{sf}_s(q_0^s-e)\), \(u_0=((q_0^s-e)/D_0)^{1/s}\). Set \(k=\operatorname{sf}_s(D_0/A)\). Then \(D=D_0\) and (1) holds. At every exponent-one prime of \(A\) not dividing fixed \(D_0\), \(v_p(k)=s-1\), so the earlier exact-once mass estimate implies \(k=x^{s-1+o(1)}\) (the matching upper bound follows from \(v_p(k)\le s-1\), and its support is contained in that of \(AD_0\)). This proves optimality at exponent \(s-1\) without any assumption on a regulator.
 
 The classification rules out a particular sparse form of norm equation at a large range of moving twists. In particular it does not assert that an arbitrary actual square-owner cofactor must admit such a binomial norm equation, and does not settle the fixed-shift squarefree question in Erdős #1102.
+
+
+## 5. Moving nonzero errors: classification at the joint height threshold
+
+The fixed right-hand side can move through a substantial power range. Under the same checked inputs, let \(s\ge3\), \(c\ne0\), \(\delta>0\) be fixed, and now let \(e\ne0\) be an arbitrary signed integer depending on the row and the solution. In place of the bound in (1), require
+\[
+                   \log k+s\log|e|\le(s-1-\delta)F,
+                   \qquad F=\log(n!).
+ \tag{7}
+\]
+Then for all sufficiently large rows every actual solution of \(q^s-Du^s=e\) with \(q,u>0\) has exactly one of the following rational-function profiles, evaluated at \(x=n!\):
+\[
+\begin{array}{ll}
+ J(T)=(-T/c)^m,& 1\le m<s;\\
+ J(T)=(1+2T/c)^s,& s\text{ even}.
+\end{array}                                                        \tag{8}
+\]
+The formulas specifying a solution are
+\[
+ q^s=eJ(x),\qquad
+ k=\operatorname{sf}_s\!\left(\frac{e(J(x)-1)}{N}\right)
+   =\operatorname{sf}_s\!\left(\frac{J(x)-1}{J(x)N}\right),\qquad
+ u^s=\frac{e(J(x)-1)}{D}.                                          \tag{9}
+\]
+The profiles only describe possible solutions; the right-hand sides for \(q^s,u^s\) must be positive integral \(s\)-th powers, and (7) must hold. Conversely, for any listed profile, if \(eJ(x)\) is a positive integral \(s\)-th power, then for large \(x\) also \(e(J(x)-1)>0\); the choice of \(k,D,u\) in (9) gives actual integer solutions, to be included in the theorem's range whenever (7) holds. The second equality in (9) follows by dividing by the \(s\)-th power \(eJ(x)=q^s\); in particular the twist of each profile is independent of the choice of \(e\).
+
+The monomial profile with index \(m\) has \(k=x^{m-1+o(1)}\); at \(m=1\) it is exactly \(k=\operatorname{sf}_s(1/x)\). The even affine profile has \(k=x^{s-2+o(1)}\) as before. The monomial profiles really occur with \(\log|e|=O_{c,s}(n)=o(F)\): take \(e=\operatorname{sgn}(J(x))\operatorname{sf}_s(1/|J(x)|)\), making \(eJ(x)\) a positive integral \(s\)-th power since \(J(x)\) is an integer for sufficiently large \(n\).
+
+### Proof
+
+The preliminary estimates of Section 1 again apply, and (7) gives the stronger form of (3),
+\[
+ \log D-\log|e|\ge\frac{\delta F+\log|e|}{s-1}-o(F).
+\]
+Thus \(y/N\to1\), \(q/u\sim D^{1/s}\), and \(q^s/|e|\to\infty\), uniformly. In (4) now retain the moving term \(-\log|e|\) instead of absorbing it into \(O(1)\). All the shared-prime savings are unchanged, so (5) becomes
+\[
+ h_{K+B}-N_B^{(1)}
+ \ge\frac{(s-1)\log A-\log k-s\log|e|}{s}
+      +(s-2)\max(0,\log u-\log g)-o(F).
+\]
+Its first term is at least \((\delta/s-o(1))F\). The auxiliary height is still \(O_{c,s}(F+\log u)\), since (7) bounds \(\log|e|\) by \(O(F)\). The fixed-curve reduction therefore gives \(y=G(x)\) on any infinite subsequence violating the proposed classification, as before. Define
+\[
+                 J(T)=\frac{G(T)}{G(T)-T-c}.
+\]
+It is a nonconstant rational function over \(\mathbb Q\), since \(q^s=eJ(x)\) and \(|J(x)|\to\infty\).
+
+Write \(J=P/Q\) with relatively prime integral polynomials. The reduced denominator of \(J(x)\) divides \(|e|\), while it is at least \(|Q(x)|/C_0\) for a fixed nonzero constant \(C_0\), by the resultant identity. A nonconstant \(Q\) would yield a denominator \(\gg x\), contradicting \(|e|\le x^{(s-1-\delta)/s}\). Thus \(J\in\mathbb Q[T]\). At any nonzero root \(\xi\) of order not divisible by \(s\), the valuation-one prime ideals of \(x-\xi\) outside fixed bad primes would all have to divide \(e\), since \(eJ(x)\) is an \(s\)-th power. Fixed-field abc gives normalized log mass \((1-o(1))F\) for these primes, more than \(\log|e|\). Consequently
+\[
+                 J(T)=aT^m H(T)^s,\qquad
+                 0\le m<s,\quad a\in\mathbb Q^\times,\quad H\in\mathbb Q[T].
+\]
+Here \(m\) is the order at zero reduced modulo \(s\); \(H\) itself may vanish at zero.
+
+For the roots of \(J-1\), repeat Section 3 with \(e(J(x)-1)\) in place of \(H(x)^s-e\). The exponent charges at each finite nonzero root \(\xi\), of order \(b_\xi\), are \([b_\xi-\mathbf1_{\{\xi=-c\}}]_s\); an absent \(-c\) has \(b_{-c}=0\) as before. The only extra cost is exclusion of primes lying over the moving integer \(e\). The valuation-one support sets for distinct roots are disjoint outside fixed separation primes, so their total excluded normalized prime mass is at most \(\log\operatorname{rad}(e)\); this remains true if one rational prime splits among several root supports. Each charge is at most \(s-1\). Hence the analogue of (6) is
+\[
+ \log k+(s-1)\log|e|\ge
+ \left(
+ \sum_{\substack{\xi\ne0,-c\\ J(\xi)=1}}[b_\xi]_s
+               +[b_{-c}-1]_s-o(1)\right)F.                           \tag{10}
+\]
+By (7) the root-cost coefficient on the right must be strictly below \(s-1\).
+
+If \(m=0\), write \(h=\deg H\ge1\). Then \(J-1=aH^s-1\) of degree \(sh\), with the same derivative multiplicity argument as Section 3. For \(h\ge2\) the cost is at least \(s\); for \(h=1\) both \(0\) and \(-c\) must be roots. Thus \(aH(0)^s=aH(-c)^s=1\), with \(H(0)\ne H(-c)\) rational reals. This requires even \(s\), \(H(-c)=-H(0)\), and gives the stated affine profile exactly.
+
+If \(m>0\), let \(h=\deg H\ge0\). The polynomial \(J-1\) has degree \(m+sh\), with no zero root. Its multiplicity excess is bounded by \(h\): at a root of \(J-1\), neither \(T\) nor \(H(T)\) vanishes, and
+\[
+ J'=aT^{m-1}H^{s-1}(mH+sTH')
+\]
+with the last factor of degree at most \(h\). Thus the same integer-floor argument in Section 3 gives residue sum at least \(m+sh-s\lfloor h/(s-1)\rfloor\); the charge adjustment at \(-c\) loses at most one. If \(h\ge1\), the resulting cost is at least \(s\), contradicting (10) and (7). Hence \(h=0\), \(J=a' T^m\). Its \(m\) roots of \(J-1\) are simple and nonzero. Unless \(-c\) is one of them, the cost is \(m+s-1\ge s\); therefore \(J(-c)=1\), yielding the monomial profile.
+
+Finally, for that profile, (9) gives directly
+\[
+ k=\operatorname{sf}_s\!\left(\frac{P_m(x)}{x^m}\right),
+ \qquad P_m(T)=\frac{T^m-(-c)^m}{T+c}\in\mathbb Z[T].
+\]
+All \(m-1\) roots of \(P_m\) are simple and nonzero, distinct from the denominator root zero. Applying the exponent-one prime mass argument to this expression for \(k\) gives at least \((m-1-o(1))F\) of its logarithmic size. The polynomial degree and the smooth support of \(x\) give the matching upper bound \((m-1+o(1))F\). For \(m=1\) the expression reduces to \(\operatorname{sf}_s(1/x)\) exactly. The affine profile's size was established in Section 4, and is the same for every allowed \(e\) by (9). This completes the joint-height classification.
+
+## 6. A sharp binomial power gap for actual square-owner cofactors
+
+As a consequence, for fixed \(s\ge3,c\ne0,\delta_0>0,\epsilon>0\) and all sufficiently large rows, every positive \(s\)-power-free twist \(k\le x^{1-\delta_0}\), except \(k=\operatorname{sf}_s(1/x)\), satisfies
+\[
+       |q^s-Du^s|>\frac{x^{(s-1-\epsilon)/s}}{k^{1/s}}
+                  \qquad(q,u\in\mathbb Z_{>0}).                     \tag{11}
+\]
+Indeed \(D>1\) by (3) (or its preliminary bound), so the error cannot be zero: a rational \(s\)-th power that is an integral \(s\)-power-free number must be 1. If the error violates (11), it obeys (7) with \(\delta=\epsilon\). The other profiles of (8) have twist size at least \(x^{1-o(1)}\), while \(m=1\) is exactly the excluded twist. A vacuous parameter range in (7) causes no problem.
+
+For **any actual exterior square prime \(p\)**, i.e. \(p>n\) and \(p^2\mid n!+c\), take \(k=p^{s-2}\), a representative of \(p^{-2}\) modulo \(s\). It follows that
+\[
+ D=\operatorname{sf}_s\!\left(\frac{n!+c}{p^2}\right),\qquad
+            \min_{q,u\in\mathbb Z_{>0}}|q^s-Du^s|
+                  = (n!)^{(s-1)/s+o(1)},                            \tag{12}
+\]
+uniformly in the actual owners (when there are any). To prove this, ordinary abc gives \(\log p=o(F)\), since \(p\) occurs to valuation at least two in \(N\). Thus \(\log k=o(F)\) and \(D=x^{1+o(1)}>1\). The prime \(p>n\) in \(k\) makes \(k\ne\operatorname{sf}_s(1/x)\). Inequality (11) proves the lower logarithmic exponent in (12) for every fixed \(\epsilon>0\), and setting \(u=1\), \(q=\lceil D^{1/s}\rceil\) proves the matching upper bound \(O_s(D^{(s-1)/s})\). This difference is nonzero because \(D>1\) is \(s\)-power-free. For a fixed squarefree shift \(c\), all late square owners are exterior, so (12) applies to every such owner.
+
+This is an exact logarithmic restriction on the binomial power gap of an actual square-owner cofactor. It does not establish that a generic cofactor admits any unusually small binomial difference, and it does not rule out the square owner itself.
