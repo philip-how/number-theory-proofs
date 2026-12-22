@@ -1,0 +1,108 @@
+# Substantially smaller translating integers for full factorial and dyadic prefixes
+
+*AI-assisted proof note. Uses the exact externally kernel-checked effective rational abc statement cited below. All conclusions concern a translating integer that can vary with the length of the prefix. Neither fixed-shift property-P question for Erdős #1102 is resolved.*
+
+Write \(\log_j x\) for the \(j\)-fold natural logarithm, when defined. Let \(T_n=n!\) or \(T_n=2^n\), \(n\ge1\), and optionally add any fixed integral offset \(c_0\). The finitely many nonpositive initial offsets may be retained, since \(t\) is positive and tends to infinity. For each fixed \(\epsilon>0\) and every sufficiently large \(N\), there is a positive integer \(t\) such that every \(T_n+c_0+t\), \(n\le N\), is squarefree and
+\[
+ \boxed{\quad t\le \exp\left((\log 2+\epsilon)
+                   \frac{\log T_N}{\log_4 T_N}\right).\quad} \tag{1}
+\]
+For every fixed integer \(r\ge3\), the analogous \(r\)-free conclusion holds with
+\[
+ \boxed{\quad t\le \exp\left(
+          \left(\frac{12\log2}{r-2}+\epsilon\right)
+          \frac{\log T_N}{\log_3 T_N}\right).\quad} \tag{2}
+\]
+Only the values and offsets in an admissible single branch (or an admissible fixed finite menu) are asserted jointly. The argument below actually proves a uniform asymptotic number of translating integers in \([X,2X]\) for prefixes at the stated heights. For squarefreeness this improves the order of the translating logarithm in the previous [explicit shrinking-prefix estimate](factorial-effective-prefix-and-contact-packing.md), from \(O(\log T_N/\sqrt{\log_4 T_N})\) to \(O(\log T_N/\log_4 T_N)\). The new ingredient is an explicit, hence growing-order, derivative bound in the high-prime tail.
+
+## 1. Uniform low and medium prime sieve
+
+Let \(L=\log X\), \(A=A(X)\) be specified below, and \(B\) consist of all the desired \(T_n+c_0\) with \(T_n\le X^A\). Its cardinality \(K=O(A L)\). Each single unsigned branch is \(r\)-admissible: for powers of two, odd primes miss zero and powers modulo \(2^r\) do not occupy all classes. For factorials, the residue set at \(p^r\) stabilizes by \(rp\), so it has at most \(rp<p^r\) entries except \(p=r=2\); that case misses class 3. Translation by a fixed offset preserves admissibility, as does deletion of any unwanted initial terms. Fixed admissible finite menus have the same cardinality bound; the residue counting does not require the finitely many initial shifts to be positive.
+
+Write \(D(B)=\prod_p(1-|B\bmod p^r|/p^r)\). The small-prime argument of the [banded CRT proof](prime-power-free-tuples-banded-crt.md) gives \(\log D(B)\ge-O_r(K^{1/r})\). Let \(Z=X^\beta\), with any fixed \(\beta<1\). Our choices of \(A\) always give \(K=o(L^r)\). Choose \(y=\alpha L\), \(r\alpha<1-\beta\), and use the dyadic Bonferroni/CRT bounds from sections 2–4 of that proof, stopping at \(Z\). The bound there on the product of band errors is \(E=X^{o(1)}\) since \(K=o(L^r)\); the small-prime modulus has logarithmic height \((r\alpha+o(1))L\). Thus the same CRT argument, including the additional bad-prime test for the range beyond \(P=L^{r+1}\), gives
+\[
+ \#\{X\le t\le2X:\ p^r\nmid t+b
+        \text{ for all }b\in B,\ p\le Z\}
+   =(1+o(1)) X D(B). \tag{3}
+\]
+No bound on the height of the shifts is needed for these CRT steps. The factor beyond \(Z\) in \(D(B)\) makes only a relative \(o(1)\) contribution, by \(K\sum_{p>Z}p^{-r}=o(1)\).
+
+## 2. The checked abc bound for high divisors
+
+Use the exact rational inequality in [AbcInequalityRationals.lean](https://github.com/AndrewVSutherland/alpoge-anon-claude/blob/main/statements/AbcInequalityRationals.lean), independently kernel-checked in [Sutherland's verification report](https://math.mit.edu/~drew/alpoge-anon-claude/). As derived explicitly in the [radical-deficit note, equation (4)](factorial-radical-deficit-checked-abc.md), for a primitive positive abc triple of logarithmic height \(L_0\to\infty\),
+\[
+ \log\operatorname{rad}(abc)
+ \ge L_0-\left(12\log2+o(1)\right)\frac{L_0}{\log\log L_0}.
+ \tag{4}
+\]
+The uniform remainder follows from the stated explicit constants in that formal inequality.
+
+Fix any \(T=T_n\) in a prefix and put \(u=t+c_0\asymp X\), \(g=\gcd(T,u)\). For \(p>Z\) as considered below, \(p\nmid T\): this is clear for \(T=2^n\), and for factorials \(n=O(A L/\log L)\ll Z\). Thus \(p\nmid g\). If \(p^r\mid T+u\), then for the primitive triple \((T/g,u/g,(T+u)/g)\), its radical is at most
+\[
+ \operatorname{rad}(T)\,u\,\frac{(T+u)/g}{p^{r-1}}.
+\]
+Let \(L_0=\log((T+u)/g)\). In every application of (4) below, \(L_0\gg L\) and \(L_0\le A L+O(1)\). Since \(\log\log L_0\sim\log_3 X\) uniformly in these ranges, and \(\log\operatorname{rad}(T)=O(A L/\log L)\) for factorials (bounded for powers of two), it follows that
+\[
+ (r-1)\log p\le
+ L+\left(12\log2+o(1)\right)\frac{A L}{\log_3 X}.
+ \tag{5}
+\]
+All constants from offsets and from \(\log u\le L+O(1)\) are absorbed in the error. We use (5) only where the reduced height is indeed large.
+
+## 3. Squarefreeness: a growing-order high-prime sieve
+
+Fix \(0<a<1/\log2\) and set \(A=a\log_4 X\). Choose \(\beta\) with \(\max(0.8,a\log2)<\beta<1\). We show that the high-prime failures omitted from (3) have size \(o(XD(B))\).
+
+For \(T\le X^{5/2}\), we need no abc. Write \(T+u=d p^2\) and invert the interval for \(p>Z\). For each \(d\le (T+3X)/Z^2\), the allowed interval for the positive square root \(p\) has length \(O(X/(\sqrt d\sqrt{T+X}))\). Summing these lengths plus one gives \(O(X/Z+(T+X)/Z^2)\) for each shift, a fixed power saving in \(X\) since \(\beta>0.8\).
+
+For \(X^{5/2}<T\le X^A\), one has \(L_0\ge 1.5L-O(1)\) since \(g\le u\le3X\); apply (5) with \(r=2\). All actual bad primes therefore lie in
+\[
+ Z<p\le X^{1+\eta_X},\qquad
+ \eta_X=O(A/\log_3 X). \tag{6}
+\]
+Consider a dyadic block \(P<p\le2P\) in this range, allowing the last block to extend up to twice the stated upper endpoint. For each prime \(p\) in the block there is at most one \(t\in[X,2X]\) with \(p^2\mid T+t+c_0\), since \(p^2>X\). It is necessary that the fractional part of \(T/p^2\) be in the interval next to 1 of length at most \(3X/P^2\). We count even all integer \(p\) in this block with that property.
+
+Take \(d\) to be the least even integer at least \(A/\beta+10\), and \(D=2^d\). Then
+\[
+ D=(\log_3 X)^{a\log2/\beta+o(1)},\qquad
+ D\eta_X=o(1),\qquad D=X^{o(1)}.
+\]
+Use the explicit van der Corput derivative theorem of [Arias de Reyna, arXiv:2407.02094, Theorem (2)](https://arxiv.org/pdf/2407.02094), whose three constants are all less than 11 for every \(d\). For \(1\le h\le X^{1/(10D)}\), apply it to \(f(x)=hT/x^2\) on \((P,2P]\). Since \(d\) is even, the derivative is positive and satisfies \(\lambda\le f^{(d)}(x)\le\Lambda\), where
+\[
+ \lambda=(d+1)!hT/(2P)^{d+2},\qquad
+ \Lambda=2^{d+2}\lambda.
+\]
+The three bases in his bound on the normalized sum are
+\[
+ \frac{\Lambda}{\lambda P}=\frac{2^{d+2}}P,\quad
+ \frac{\Lambda^2}{\lambda}
+   =\frac{2^{d+2}(d+1)!hT}{P^{d+2}},\quad
+ \lambda P^d=\frac{(d+1)!hT}{2^{d+2}P^2}.
+\]
+Their exponents in the derivative theorem are \(2/D,1/(D-2),-2/D\), respectively. Uniformly in the block and \(h\), the first base is at most \(X^{-0.79}\), the second is at most \(X^{-5}\) (use \(\beta(d+2)\ge A+12\beta\)), and the third is at least \(X^{0.4}\) by \(T>X^{2.5}\) and (6). Here the factorial and powers of two in \(d\) have logarithmic size \(O(d\log d)=o(L)\). We obtain
+\[
+ \left|\sum_{P<m\le2P} e(hT/m^2)\right|
+ \le 11P X^{-0.7/D}.
+\]
+Erdős–Turán with cutoff \(\lfloor X^{1/(10D)}\rfloor\) now bounds the required count in the block by
+\[
+ O(X/P+P X^{-1/(20D)}).
+\]
+Indeed the \(P/H\) term and the harmonic sum of the displayed exponential bounds are dominated by the latter error; \(L/D\) tends to infinity much faster than \(\log L\). By \(D\eta_X=o(1)\), summing over \(O(\log X)\) blocks and \(K=O(A L)\) shifts still gives \(O(X^{1-1/(40D)})\) for sufficiently large \(X\) (the small-\(T\) inversion tail is smaller). Since \(D\sqrt K=o(L)\), (3) dominates this error by its singular-series bound. This proves
+\[
+ \#\{X\le t\le2X:\text{all the prefix values are squarefree}\}
+    =(1+o(1))X D(B)
+ \quad\text{through }T_n\le X^{a\log_4 X}. \tag{7}
+\]
+
+For (1), choose \(b\) strictly between \(\log2\) and \(\log2+\epsilon\) and choose \(a<1/\log2\) with \(ab>1\). For \(T=T_N\), put \(X=\exp(b\log T/\log_4 T)\). Then \(\log_4 X\sim\log_4 T\) and \(A(X)\log X>\log T\) eventually. Formula (7) supplies \(t\le2X\), giving (1).
+
+## 4. All higher powers: no derivative tail required
+
+Let \(r\ge3\) and take \(A=a\log_3 X\) with \(0<a<(r-2)/(12\log2)\). Fix \(\beta<1\) sufficiently close to 1 that \((r-1)\beta>1+12a\log2\). If \(p>Z=X^\beta\) and \(p^r\mid T+t+c_0\), the normalized third member in (4) is at least \(p^r/(3X)\), since \(p\nmid g\). In particular \(L_0\gg L\), so (5) applies and yields
+\[
+ (r-1)\log p\le(1+12a\log2+o(1))L,
+\]
+contradicting the choice of \(\beta\). Thus there are no high-prime failures at all in this range. Formula (3) gives the uniform asymptotic for \(r\)-free prefixes through \(T_n\le X^{a\log_3 X}\). Inverting as before (with \(a\) approaching \((r-2)/(12\log2)\) from below) proves (2).
+
+The bounds rely on the stated effective rational abc inequality; the analytic derivative and CRT parts are unconditional. There is no inference that one fixed positive \(t\) works for infinitely many terms, or that any unrestricted singleton square divisor of a fixed shifted factorial is impossible.
