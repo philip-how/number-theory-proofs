@@ -1,0 +1,89 @@
+# Full-factorial congruence and a logarithmic gain in actual cross-row cofactor rank
+
+*AI-assisted proof note, 22 December 2026. Uses the explicitly named externally kernel-checked effective rational abc inequality. This is a necessary restriction on an actual moderate-owner cover, not an exclusion of a singleton or a fixed-shift infinitude theorem.*
+
+Fix \(c\ne0\), \(s=\operatorname{sgn}(c)\), and distinct rows \(X\le n_i\le2X\) for large integer \(X\). Write
+\[
+ M_i=n_i!/|c|,\qquad S_i=M_i+s,\qquad Q_i=S_i/p_i^{e_i},
+\]
+where \(p_i>n_i\) are pairwise distinct actual prime divisors, \(e_i\ge2\) and \(p_i^{e_i}\mid S_i\). No assumptions are made on the remaining prime factors of \(Q_i\). Put \(M_0=X!/|c|\) and \(L_0=\log M_0\). All these numbers are integers for large \(X\).
+
+The new restriction is independent of gaps among the selected rows. It strengthens the long-block case of [the earlier weighted product-height separation](factorial-cofactor-weighted-product-height.md), when assigned primes are distinct and their total radical budget is sufficiently small.
+
+## 1. Exact congruence and radical deficit
+
+Fix \(\eta>0\), and assume
+\[
+                  \sum_i\log p_i\le(1-\eta)L_0.                  \tag{1}
+\]
+For any nontrivial integral multiplicative relation
+\[
+                         \prod_i Q_i^{a_i}=1,
+\]
+the extracted prime product \(P=\prod_i p_i^{e_i a_i}\) is a nonunit positive rational, by unique factorization and distinct assigned primes. Since \(Q_i p_i^{e_i}\equiv s\pmod{M_0}\) and \(Q_i,p_i\) are units at this modulus, exactly
+\[
+             P\equiv s^{\sum_i a_i}\pmod{M_0}
+\]
+in the rational unit group. Write \(P=u/v\) with coprime positive integers \(u,v\), and \(\sigma=s^{\sum_i a_i}\). The integer \(D=u-\sigma v\) is nonzero and divisible by \(M_0\); \(u,v,|D|\) form a primitive abc triple after ordering the positive entries. Its maximum \(H\) satisfies \(\log H=h(P)+O(1)\), where \(h\) is logarithmic rational height. Also \(\log H\ge L_0-O(1)\).
+
+The radical of \(D\) satisfies \(\operatorname{rad}D\le\operatorname{rad}(M_0)|D|/M_0\), and the radical of \(uv\) consists only of assigned primes. Thus
+\[
+ \log H-\log\operatorname{rad}(uvD)
+ \ge L_0-\sum_i\log p_i-\vartheta(X)
+ \ge(\eta-o(1))L_0.                                             \tag{2}
+\]
+This is a full-factorial congruence, not a congruence merely modulo the chosen owner primes or modulo one small prime.
+
+As an external input use the checked explicit rational abc inequality of Alpöge–Anonymous–Claude, [statement](https://github.com/AndrewVSutherland/alpoge-anon-claude/blob/main/statements/AbcInequalityRationals.lean) and [independent kernel verification](https://math.mit.edu/~drew/alpoge-anon-claude/). The parameter calculation in [the checked radical-deficit note](factorial-radical-deficit-checked-abc.md), equation (4), applies unchanged to every primitive integer triple of maximum \(H\to\infty\): putting \(L=\log H\), its logarithmic radical deficit is at most
+\[
+                  (12\log2+o(1))L/\log\log L.                   \tag{3}
+\]
+In particular (2) and (3), with \(L\ge L_0-O(1)\), prove
+\[
+ \boxed{\displaystyle
+ \sum_i e_i |a_i|\log p_i
+       \ge \left(\frac{\eta}{12\log2}-o(1)\right)
+                        L_0\log\log X .}                        \tag{4}
+\]
+Here \(h(P)\le\sum_i e_i|a_i|\log p_i\), and \(\log\log L_0\sim\log\log X\). The \(o(1)\) is uniform over the selected rows, primes and relation, with fixed \(c,\eta\). No assumption that \(\log H\) is polynomial is needed: the asymptotic inequality (3) is uniformly valid for all sufficiently large \(L\).
+
+The same argument gives a small-product restriction. If \(R=\prod_i Q_i^{a_i}\) is a rational number of height \(o(L_0)\), and \(PR\ne\sigma\), then \(PR\equiv\sigma\bmod M_0\). The additional radical contribution is at most \(2h(R)=o(L_0)\), so
+\[
+ h(R)+\sum_i e_i|a_i|\log p_i
+    \ge \left(\frac{\eta}{12\log2}-o(1)\right)L_0\log\log X.
+\]
+The exact exception \(PR=\sigma\) represents a relation among the *full* shifted factorials and is not ruled out by this argument. For a relation \(R=1\) the exception cannot arise.
+
+## 2. A cross-row rank consequence on the full dyad
+
+Suppose \(p_i\le (2X)^A\), \(e_i\le e\) with fixed \(A,e\), and \(h\) denotes the number of rows. We may choose any representative per distinct assigned prime, and restrict to \(h\le\delta X\) with \(A\delta<1\). Then (1) holds with a positive constant \(\eta\) depending only on \(A,\delta\). By (4) every nonzero relation obeys
+\[
+                  \sum_i|a_i|\gg_{A,e,\delta}X\log\log X.        \tag{5}
+\]
+
+Let \(J=\lfloor c_0 X\log\log X/h\rfloor\), with fixed \(c_0>0\) sufficiently small. All \((J+1)^h\) products with exponents independently chosen from \(0,\ldots,J\) are distinct, because a difference vector has \(\ell_1\) norm at most \(hJ\), smaller than the bound (5).
+
+Let \(d\) be the multiplicative rank over \(\mathbb Q\) of the valuation vectors of these \(Q_i\). Choose \(d\) prime-coordinate functionals whose restriction to their span is injective. Each product remains distinct under this projection, and its nonnegative exponent vector has \(\ell_1\) norm at most \(T=O_c(JhX)\). Indeed \(Q_i\) is \(X\)-rough, and \(\log Q_i=O(X\log X)\). Thus
+\[
+ (J+1)^h\le\binom{\lfloor T\rfloor+d}{d}
+     \le \left(\frac{e(T+d)}{d}\right)^d.
+\]
+If \(d<h\), writing \(x=d/h\) gives the bound
+\[
+ \log(J+1)\le x(\log J+\log X+O_c(1))+x\log(1/x).
+\]
+This also holds with the stated lower-rank conclusions if \(d=h\), trivially.
+
+Two useful consequences follow:
+- If \(h\asymp X\), necessarily (after taking a fixed positive fraction satisfying \(A\delta<1\))
+  \[
+                 d\ge(1-o(1))\,\frac{h\log_3 X}{\log X}.
+  \]
+  The earlier unconditional arbitrary-long-block entropy yields \(d\gg h/\log X\); the extra growing factor comes from the full factorial congruence and (3).
+- If \(h=X^{\beta+o(1)}\), \(0<\beta<1\), then
+  \[
+                 d\ge\left(\frac{1-\beta}{2-\beta}-o(1)\right)h.
+  \]
+  Here the selected rows can be dispersed over the entire dyad rather than restricted to a consecutive interval of length \(X^\beta\).
+
+The number of residual primes is at least this rank, but the rank assertion is stronger than the corresponding support count. These bounds rule out low-rank cofactor inventories of certain hypothetical moderate-height square covers. They do not establish that such a cover is impossible or that any fixed shift has infinitely many entirely squarefree terms.
