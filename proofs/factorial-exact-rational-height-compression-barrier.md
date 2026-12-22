@@ -170,3 +170,46 @@ For the upper bound fix a minimizing vector \(x_*\) in (2) and take \(a_i\) near
 For example, over \(\mathbb Q\) this program simply removes the entire contribution of primes \(q\le e^B\); its constant is \(\sum_{q\le e^B}\log q/(q-1)\), agreeing with the exact rational result. Over an arbitrary fixed field the program records which finite prime-ideal valuations can be adjusted by the free-base subgroup, and need not cancel every prime ideal in its support.
 
 The field-degree gain in (1) comes from actually taking a root of degree \(D\) and moving the field, not from a better rational compression. A particular logarithmic-form theorem may pay separately for that field degree, local ramification and the coefficient \(D\); (1) and (3) do not optimize those factors. Neither extension controls the actual valuation of a shifted factorial or covers unbounded-degree composita.
+
+
+## Unnormalized height floors, including growing floors
+
+Many logarithmic-form statements contain unnormalized factors of the form \(\max(T,h(\alpha))\) rather than factors normalized to have a free range. For this different optimization, write
+\[
+ Q_T=\prod_j\max\{T,h(\alpha_j)\},\qquad T\ge1,\qquad
+ L_{\rm odd}=\log M_{\rm odd}.
+\]
+For a bounded common field degree \(D\), there is an exact formula uniform for **all** real \(T\ge1\) (the floor may grow with \(n\)):
+\[
+ \boxed{\displaystyle
+ \min_{[E:\mathbb Q]\le D} Q_T
+   =\min\left\{
+       \max(T,L/D),\ T\max(T,L_{\rm odd}/D)
+              \right\}.}
+\tag{4}
+\]
+The case \(D=1\) is the rational version. In particular, uniformly for \(T\ge1+\delta\) with any fixed \(\delta>0\), the optimum simplifies for sufficiently large \(n\) to the single-base cost \(\max(T,L/D)\). Thus a growing unnormalized floor, for example one proportional to \(\log p\) at a varying local prime, does not enable unnoticed free bases.
+
+To prove (4), the two displayed options are attained by the base \(M^{1/D}\), or by the base \(M_{\rm odd}^{1/D}\) together with rational base \(2\), respectively. Both large bases have degree \(D\) by a surviving top prime as above. If \(T\ge L/D\), the first option is the trivial lower bound for any nonempty representation. Otherwise analyze a representation with \(Q_T\le L/D\), using a cutoff at absolute height 1, independent of \(T\): call the bases with height at most 1 cheap, and the others expensive. Northcott again makes the first class a fixed finite set and gives a fixed gap \(g>1\) in the heights of the second class.
+
+Every factor of \(Q_T\) is at least 1, so the expensive count is \(O_D(\log n)\). Their largest height \(H\gg n/(Dr)\) follows by the full-support argument, where \(r\) is their count: cheap support is fixed, and surviving top primes cannot all be cheap. The product of the heights of the other expensive bases is at most \(O(r\log n)\), since the product of all the corresponding floor factors is at most \(Q_T/H\). Their full support weight is polylogarithmic. Consequently the same unshared top prime and height argument gives
+\[
+ H\ge (L-O_D(n\log\log n))/|b_*|,\qquad 1\le|b_*|\le D'\le D.
+\]
+The fixed gap \(g\) excludes two expensive bases, and \(|b_*|<D\) is impossible under the assumed cost. Thus \(D'=|b_*|=D\), and the same total ramification argument, now using the finite set of cheap height-at-most-1 elements, forces every cheap base to be rational. A rational base of height at most 1 is supported only on the prime \(2\) (or is \(\pm1\), with empty support).
+
+If there are no cheap bases, the single expensive base satisfies \(h(\alpha_*)=L/D\). If there is at least one cheap base, then that base contributes at least \(T\) to the product, and the odd part of \(M\) occurs unopposed in \(\alpha_*^{b_*}\), giving \(h(\alpha_*)\ge L_{\rm odd}/D\). These are precisely the two lower bounds in (4). All constants in this proof are independent of \(T\).
+
+For a single field \(E\) fixed independently of \(n\), the same argument at an unramified private top prime forces one expensive base with exponent \(\pm1\). If \(T\ge1+\delta\) uniformly, every additional factor costs at least \(1+\delta\), while that largest height is \(L-O_{E,K}(n\log\log n)\); this excludes every additional base. Thus the exact fixed-field minimum is \(\max(T,L)\) for all sufficiently large \(n\) uniformly over such \(T\). If \(1\le T<1+\delta\), an exact finite reduction is also available: enumerate the fixed finite set of cheap elements of \(E\) having height at most 1; for each subset \(\mathcal A\), let \(G_{\mathcal A}\) be its generated subgroup. Then, for all sufficiently large \(n\) and all \(T\ge1\), the minimum is
+\[
+ \min_{\mathcal A} T^{|\mathcal A|}
+   \max\left(T,\min_{u\in G_{\mathcal A}}h(Mu)\right).
+\]
+For \(T\ge L\) this includes the trivial one-base minimum. For \(T<L\), the preceding fixed-field one-expensive-base argument applies; repeated cheap bases can be combined in the same factor with integer exponent, and factors with exponent zero can be discarded. Each inner minimum exists by Northcott in the fixed field, and its second-order asymptotic is given by (2)--(3) with that subset's valuation matrix and without dividing by \(B\). This is a finite reduction, not a claim of a universal closed-form fixed-field second-order constant.
+
+As an illustration of (4), for the shrinking floor \(T=1+t/\log n\) with fixed \(t\ge0\), Legendre's identity and the polynomial bound on \(d\) give \(L-L_{\rm odd}=n\log2+O_K(\log n)\). Therefore
+\[
+ \min_{[E:\mathbb Q]\le D}Q_T
+ =\frac{L-(\log2-t)_+\,n+O_{D,K,t}(n/\log n)}{D}.
+\]
+At height floor 1, peeling the powers of 2 saves a second-order term; with a floor exceeding 1 by a fixed amount even that saving is outweighed by the extra factor. These exact statements concern the multiplicative height component only, not dimension-dependent constants, local factors, coefficient heights, or the valuation of an actual shifted factorial.
