@@ -79,3 +79,17 @@ For the other primes use dyads \(U\le \log p<2U\), starting at \(U=\log X\) and 
  O_c\!\left( \frac{XA}{(\log X)^2}+\frac{XB}{\log X} \right)
 \]
 by two geometric series. Adding the high-range contribution and absorbing its \(A\) already gives (2). Neither step invokes rarity of Wieferich primes. No result is claimed for unrestricted \(D\).
+
+### Lower prime cutoff and separate height bands
+
+More generally let \(Z\to\infty\), \(P\ge Z\), replace the lower prime condition by \(p>Z\), and require \(1\le L\le Z/4\), keeping the row interval \((X,2X]\). The same proof gives
+\[
+ \ll_c A\left(1+\frac{X}{(\log Z)^2}\right)
+       +B\left(\log(2P)+\frac{X}{\log Z}\right).
+\tag{3}
+\]
+Indeed three candidate owners would give \(y>Zp_1^2>3Lp_1^2\), and the low log-height dyads now start at \(\log Z\). If the low range is empty, retain the \(A+B\log(2P)\) bound for the high range.
+
+* The unconditional \(P=\exp(X/\log X)\), \(K=\log X(\log_2 X)^{2-\zeta}\) density-one conclusion holds for all \(p>X^\delta\) for any fixed \(\delta>0\) (if the range is nonempty), with \(L\le X^\delta/4\).
+* With the named effective abc input the all-height \(K=\log_3 X(\log_4 X)^{2-\zeta}\) conclusion holds for all \(p>\log_2 X\), with \(L\le(\log_2 X)/4\).
+* For fixed \(0<\alpha\le\beta<1\), take \(\log Z\asymp X^\alpha\) and \(\log P\asymp X^\beta\), with fixed constants and \(Z<P\). Unconditionally all primes in this band have density-one clearance in the kernel class \(D\le X^{\min(\alpha,1-\beta)}(\log X)^{2-\zeta}\), for \(L\le Z/4\). In particular the band with \(\log p\asymp\sqrt X\) permits \(D\le\sqrt X(\log X)^{2-\zeta}\) without an ordinary-prime restriction.
