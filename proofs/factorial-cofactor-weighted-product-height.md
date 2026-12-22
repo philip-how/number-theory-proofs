@@ -63,3 +63,28 @@ Independently vary each integer \(b_j\) through \(0,\dots,B_j\), taking \(b_K=0\
 with a sufficiently large fixed constant and strict margin, then all \(\prod_j(B_j+1)\) products are distinct. Indeed equality of two gives \(R(a)=1\) for a nonzero difference vector, contradicting (1); the first active row only increases the lower bound for large indices. More strongly their pairwise ratios have height at least \(\log F_0-\log n_0-\sum B_j w_j-O_c(1)\).
 
 This applies with variable actual prime heights, gaps and depths, and arbitrary signed integer exponents of the cofactors. It uses no conjectural input, no averaging over translated factorials, and no independent-residue assumption. It proves that suitably low-budget relations or rationally small products cannot occur even after removing an actual squared-prime owner at each row. It does not imply one row lacks an owner: unrelated large cofactors are fully compatible with (1). In particular the fixed positive translate cases of Erdős #1102 remain open.
+
+
+## Support entropy in long blocks
+
+Suppose \(n\le n_i<n+L\), \(L\le n\), and \(K\ge\rho L\) actual chosen rows, with fixed maximum depths \(e_i\le e\) and \(p_i\le n^A\). For \(L=n^{\beta+o(1)}\), \(0<\beta<1\), take every \(B_j=B=\lfloor n^{1-\beta-\eta}\rfloor\), where \(0<\eta<1-\beta\) is fixed. The box budget is
+\[
+        D\le BL\log(2n)+2eABK\log n=o(\log F_0),
+\]
+so there are at least \((B+1)^K\) distinct rational products.
+
+Let \(M\) be the number of distinct primes dividing at least one \(Q_i\). Since \(c\) is fixed squarefree, every prime at most \(n_i\) divides \(F_i\) for large enough \(n_i\); hence \(Q_i\) is \(n\)-rough, with \(\Omega(Q_i)=O_c(n)\). Every signed prime-exponent vector of a box product has \(\ell_1\) norm at most \(T=O_c(BKn)\). The number of such vectors over \(M\) primes is at most \(2^M\binom{T+M}{M}\). If \(M>K\) the following bound is automatic; otherwise taking logarithms and setting \(x=M/K\le1\) yields
+\[
+ \log(B+1)\le x\bigl(\log B+\log n+O_c(1)\bigr)
+                   +x\log(1/x).
+\]
+As \(x\log(1/x)\) is bounded, letting \(\eta\) tend to zero gives
+\[
+                 M\ \ge\
+        \left(\frac{1-\beta}{2-\beta}-o(1)\right)K.
+\]
+This is uniform over dense adaptive selections and their actual moderate-height owner assignments.
+
+For \(L=n\) a sparse binary coefficient box still gives \(M\gg_{\rho,e,A} K/\log n\). At least half the gaps between chosen rows have length \(O_\rho(1)\); among these gap indices choose binary variables with at most \(\delta K\) ones, for a sufficiently small fixed \(\delta=\delta(\rho,e,A)>0\). Every pair of such patterns has difference budget \(O_{\rho,e,A}(\delta K\log n)<(1-\varepsilon)\log F_0\), so exponentially many patterns in \(K\) yield distinct products. Their signed exponent vectors have norm \(O(Kn)\), and the same counting argument proves the assertion.
+
+These support bounds are weaker than some previously proved exact-once prime matchings in their own range of applicability. The primary new feature is the weighted height restriction itself: unlike an ordinary-prime matching on the full shifted factorials, it survives the removal of the selected square owner, and applies to arbitrarily long blocks and signed coefficient profiles without prime equidistribution or abc.
