@@ -387,3 +387,12 @@ These, together with the previously found 20-digit prime and the other known fac
 501795941832549920124048148663277029718262755689179764481481.
 \]
 Both factors are prime; an earlier exact residual prime \(303262779013223\) and the other small factors complete row 88. Row 89 was separately completely factored. The [new static ECPP certificate](../checks/factorial-c138639817875610655890691436317-rows-89-ecpp.gp) verifies **89 consecutive squarefree rows** for the same fixed shift and permanent internal clearance. It contains 320 distinct prime factors and 238 stored primality certificates, largest 96 digits, and passed PARI/GP 2.17.2 plus separate exact product/distinctness checks. SHA-256: `4169fafaeab28d7615c8b097a4441e2173546e7c8cbad2ef15f7823284c0f07e`. The factorization of subsequent rows is a separate problem; no row after 89 is claimed in this certificate.
+
+
+**Further extension to 90 rows.** CADO-NFS also split the unresolved row-90 composite
+\[
+18733531629554604191137203102067066129793184057069930409471753498588228106105217442937
+=635689946936699083443421368042836199691667\cdot
+29469604985620540570365984686243732077503811.
+\]
+Together with the previously found factors \(174464214983\) and \(17000650181\) and the small factors, this gives a complete squarefree factorization. The [90-row static ECPP certificate](../checks/factorial-c138639817875610655890691436317-rows-90-ecpp.gp) verifies all \(1\le n\le90\) for the same shift and permanent internal clearance. It contains 326 distinct prime factors and 243 stored certificates, largest 96 digits; all exact products and distinctness checked independently, and PARI/GP 2.17.2 verified the static certificate. SHA-256: `efcd48ca6b0a09777ae6cc69b0330b78351f3a9eaba7e2f231499d9b27ad6e3c`. The residual composite at row 91 remains unresolved at this cutoff.
