@@ -111,7 +111,7 @@ For example, if `gcd(h,4m)=1` the coefficient is `λ(c)/h` in every class. For a
 
 ## 6. A sharper cohort bound for powers of one constant
 
-Fix an odd integer `c>1` and a finite nonempty set `K` of positive odd integers. For each k∈K consider the shift `c^k). Suppose the union of ordinary prime factors of these sequences is finite. With `k_max=max K`, count only Wieferich primes p≤X that have, for **at least one designated shift** `c^k), a true least positive tame contact r satisfying
+Fix an odd integer `c>1` and a finite nonempty set `K` of positive odd integers. For each k∈K consider the shift `c^k`. Suppose the union of ordinary prime factors of these sequences is finite. With `k_max=max K`, count only Wieferich primes p≤X that have, for **at least one designated shift** `c^k`, a true least positive tame contact r satisfying
 ```
 v_p(2^r+c^k)=1,
 ord_p(2)>r(log log r)^(1/2−ε),
