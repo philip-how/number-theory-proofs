@@ -149,3 +149,17 @@ It remains to control the number of candidate fields; the polynomial-size invent
 This estimate is overwhelmed by the per-field exceptional density \(O(T^{-1/6})=\exp(-\Omega(\log X/(\log\log X)^2))\). Summing over fields and dyadic row ranges proves (8).
 
 For the actual quadratic projection in §4, this adds the following concrete alternative: on density-one rows, the parameter \(\operatorname{sf}((p^e+Q)^2-4s)\) of every actual exterior owner must either exceed the quasipolynomial height in (8), or have a prime factor larger than \(n^\delta\). If the parameter is wholly \(n\)-smooth, then in fact every one of its prime factors divides \(p^{2e}-s\): reduce \((p^e-Q)^2+4F\) modulo such a prime, using \(F\equiv0\) there for sufficiently large \(n\). Thus in that special case the parameter divides \(\operatorname{rad}(p^{2e}-s)\). These are additional restrictions on the owner's associated field, not a proof that no owner exists.
+
+
+## 6. Pointwise comparison using the externally verified ERH
+
+For comparison, the [independently kernel-checked Dedekind ERH](https://math.mit.edu/~drew/erh/) yields a pointwise norm obstruction on a much larger height range. There is an absolute \(c_0>0\) such that for every fixed rational \(t\ne0\), sufficiently large \(n\), and any signed squarefree \(D\ne0,1\) with \(\log|D|\le c_0\sqrt n\), the rational number \(tn!\) is not a norm from \(\mathbb Q(\sqrt D)\). This is an application of the standard smoothed explicit formula, as also used in the [pointwise cofactor GRH argument](factorial-pointwise-cofactor-grh.md), not a new proof of ERH.
+
+Fix a nonnegative smooth function \(w\) compactly supported in \((1/2,1)\) with positive integral. Under the stated zero hypothesis the primitive quadratic character satisfies
+\[
+       \sum_{m\ge1}\Lambda(m)\chi_D(m)w(m/n)
+                         \ll_w \sqrt n\log(2|D|n).
+\]
+The logarithmic conductor (rather than its square) suffices here by the rapid decay of the Mellin transform of the fixed smooth weight and the standard unit-height zero count. Prime powers cost \(O_w(\sqrt n\log^2 n)\). If \(tn!\) is a norm, every unramified prime in the support splits, since its factorial valuation is one and the support of \(t\) is fixed. Ramified primes cost \(O_w(\log(2|D|))\). Therefore the very same sum is \(n\int w+o(n)-O_w(\log(2|D|))\), by the prime number theorem. Choosing \(c_0\) sufficiently small gives a contradiction.
+
+Consequently the actual discriminant parameter from §4 obeys \(D>\exp(c_0\sqrt n)\) pointwise under this named external input, with no size restriction on either actual factor. This comparison does not replace the preceding unconditional bounds, and none of the bounds by itself excludes a square owner.
