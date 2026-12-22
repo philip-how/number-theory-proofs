@@ -180,3 +180,29 @@ Nevertheless there is a substantial exact finite restriction on any unknown fact
 For the backward rows this was checked directly. For \(m=n+h\), let \(A_h=\prod_{j=1}^h(n+j)\pmod{R_n}\). Since \(n!\equiv-209\bmod R_n\) and \((R_n,209)=1\), the desired gcd is exactly \(\gcd(R_n,A_h-1)\). Iterating the transfer and taking one batch product gcd per 4096 consecutive \(h\)'s proves every gcd is one. An independent exact Python implementation, using batch size 8192, verified all eight full forward and backward ranges. The [GP checker](../checks/factorial-c209-residual-private-contacts.gp) includes the exact factor identities/primality of the known factors and residual compositeness; the [Python checker](../checks/factorial-c209-residual-private-contacts.py) independently verifies the transfer contacts.
 
 Thus *any* putative prime-square owner in these remaining residuals is a genuine singleton throughout that finite window, even at ordinary prime depth in every other row. This is a finite barrier to methods relying on shared owners. It is not a squarefreeness certificate for any unresolved residual and does not extend the consecutive certified prefix.
+
+
+### Row 76: a 100-billion-pair cross-shift grid and 20-billion factorial-pair distinction certificate
+
+For the composite, still unresolved exact residual
+\[
+ R=(76!+209)/(11\cdot19\cdot83)
+\]
+there is a stronger finite statement:
+\[
+ \gcd(R,m!+c)=1\quad
+   (1\le m\le1{,}000{,}000,\ 1\le c\le100{,}000)
+\]
+with exactly two exceptions \((m,c)=(76,209),(77,16093)\), in both of which \(R\) divides the value. The second exception is the deterministic identity \(77!+16093=77(76!+209)\). Thus 99,999,999,998 pairs have no residual prime contact. The same result for a smaller grid of 5 billion pairs was independently checked first.
+
+This is an exact polynomial computation in \((\mathbb Z/R\mathbb Z)[X]\), not a direct factorization of the 108-digit residual. Set \(F(X)=\prod_{1\le c\le C}(X+c)\) by balanced product tree, and compute the residues \(a_m=m!\bmod R\) recurrently. If \(c_0=-a_m\bmod R\) is in \([1,C]\), skip that row after recording its full contact: the separately checked \(\gcd(R,C!)=1\) proves every other \(c\) in that row is coprime to \(R\), since \(0<|c-c_0|<C\). For each remaining packet of residues form the monic product \(G(X)=\prod_m(X-a_m)\). A monic remainder tree computes \(F(a_m)\) exactly and their product has gcd one with \(R\) if and only if all the underlying shifted contacts are coprime to \(R\). Monic polynomial divisions need no inversion of a nonunit. The independently implemented native resultant check computes the same product as \(\operatorname{Res}(G,F\bmod G)\) by the monic resultant identity.
+
+The full grid passed the [monic remainder checker](../checks/factorial-c209-row76-cross-shift-large.gp) at packet size 10,000 and again at packet size 20,000, and the [native resultant checker](../checks/factorial-c209-row76-cross-shift-resultant-large.gp) at size 11,111. The smaller direct Python verification checked 19,999,998 nonexception pairs individually via modular products: [subgrid checker](../checks/factorial-c209-row76-cross-shift-subgrid.py). The [smaller polynomial grid checker](../checks/factorial-c209-row76-cross-shift.gp) and [alternate resultant checker](../checks/factorial-c209-row76-cross-shift-resultant.gp) are also retained.
+
+Additionally,
+\[
+                \gcd(R,i!-j!)=1\qquad(1\le i<j\le200{,}000).
+\]
+Thus the first 200,000 factorial residues are pairwise distinct modulo **each prime factor** of \(R\), independently of its unknown factorization. This is a certificate for 19,999,900,000 collision exclusions. Let \(G(X)=\prod_{m=1}^{200000}(X-a_m)\) over \(\mathbb Z/R\mathbb Z\). The [checked Bézout computation](../checks/factorial-c209-row76-residue-distinction.gp) explicitly verifies \(UG+VG'=d_0\) with constant \(d_0\) coprime to \(R\). A repeated residue modulo any prime \(p\mid R\) would give a repeated root of the reduction of \(G\), at which both \(G,G'\) vanish, contradicting the unit identity. The 50,000-residue version was also independently verified by a native resultant, and the 2,000-residue subgrid by direct exact Python products.
+
+These certificates exclude shared contacts and collisions over large finite domains. They do not show that \(R\) itself is squarefree, identify an unknown prime, or extend the consecutive squarefree prefix beyond row 75.
