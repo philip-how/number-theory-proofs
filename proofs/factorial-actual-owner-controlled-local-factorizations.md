@@ -135,3 +135,50 @@ A single swap supplies \(\gg n/\log n\) distinct possible increments of \(H_3\bm
 For a single exterior prime \(p\le n^{2-\eta}\), fixed \(\eta>0\), the stronger assertion holds that **any** residue of \(H_3\bmod p\) can be prescribed while preserving the exact first sum. Choose one triple for each distinct inverse-cube increment, obtaining a set \(A\subset\mathbb F_p\) with \(|A|\gg n/\log n\gg\sqrt p\). By the [Dias da Silva--Hamidoune restricted sumset theorem](https://doi.org/10.1112/blms/26.2.140), the sums of \(k\) distinct members of \(A\) cover \(\mathbb F_p\) when \(k(|A|-k)+1\ge p\); either parity of \(k\) can be chosen near \(|A|/2\). Hence the cubic sum and, if desired, global flip parity are under control. This does not claim arbitrary simultaneous higher-power congruence prescriptions across a packet, or cubic-sum control modulo \(p^2\).
 
 The construction is compatible with a genuine isolated rational square owner. In particular it demonstrates that pole order, multiplicity, or squarefreeness of the ideal factors chosen in these flexible monogenic models cannot alone determine the squarefreeness of the underlying rational norm. Both fixed-shift squarefree-infinitude questions of Erdős #1102 remain open.
+
+
+## 6. Actual cube owners redistributed into three distinct simple local ideals
+
+There is a separate construction controlling the second reciprocal sum, with an application to an actual cube owner. Fix \(\eta>0\) and suppose \(n<p\le n^{2-\eta}\) is an exterior prime with exact valuation \(v_p(S)=3\). Then one can choose a split-product order of norm \(\pm S\) and an index-\(p^3\) partial overorder in which the root-zero component at \(p\) consists of **three distinct linear branches, each having \(\alpha\)-valuation one**. In particular the genuine rational cube is represented by three distinct invertible prime ideals of norm \(p\). All other actual prime factors of \(S\) may simultaneously be made simple at zero, and the principal ideal of \(\alpha\) is still a minimal principal zero-sum sequence. No condition on the unmodified second reciprocal sum is needed.
+
+Start with the positive labels \(1,\ldots,n\) with \(d=|c|\) deleted. Reserve triples of labels
+\[
+                    \{q,2q,3q\},\qquad n/6<q\le n/5,\quad q\text{ prime}.
+\]
+Here \(q\) is just a label prime, not the modulus in §1. These triples are pairwise disjoint for large \(n\). One may replace any selected triple by the three signed labels
+\[
+                         \{+q,-q,6q\}.
+\]
+The labels remain distinct as **signed integers**, since \(6q>n\), no such negative label is otherwise used, and the unsigned product magnitude \(6q^3\) is unchanged. A double occurrence of the magnitude \(q\) with opposite signs is now intentional; these two signs are fixed. The signed labels have width \(O(n)\), so the same split-product factorization results apply. Use the prime bank \([n/10,n/9]\) in place of \([n/8,n/4]\) for the first reciprocal sum; the proof of §1 is unchanged except for absolute constants. The bank of cubic swaps in §5 is disjoint from these triples and the first-sum bank.
+
+The change in the even reciprocal sum under one triple replacement is
+\[
+ \Delta H_2=\frac{1}{q^2}+\frac{1}{q^2}+\frac{1}{36q^2}
+              -\left(\frac{1}{q^2}+\frac{1}{4q^2}+\frac{1}{9q^2}\right)
+            =\frac{2}{3q^2}.
+\]
+There are \(\gg n/\log n\) such available triples and at most two identical increments modulo \(p\) for distinct \(q\). Thus by the [Dias da Silva--Hamidoune theorem](https://doi.org/10.1112/blms/26.2.140), as in §5, a subset of distinct increments can be chosen to arrange \(H_2\equiv0\bmod p\), because \(p\le n^{2-\eta}\). Make this choice first. The residue \(H_2/p\bmod p\) is now fixed, and it will not be affected by subsequent sign changes since the sum is even.
+
+Next prescribe \(H_1\equiv p^2 t\bmod p^3\) via §1 for any target \(t\bmod p\). This is a polynomial-height odd modulus, satisfying (5), so all other exterior factors of \(S\) may also have simple roots at zero by §4. Finally use the cubic swap bank of §5 to prescribe \(H_3\bmod p\) arbitrarily without affecting the first or second reciprocal sums. The range of \(p\) again permits arbitrary residues by the restricted-sumset theorem. Although swaps may change the product sign \(\sigma\), it cancels out of the normalized residual polynomial below.
+
+Write \(Q=S/p^3\), a \(p\)-unit. Using the elementary symmetric coefficient identity
+\[
+ A_3=-\frac{\sigma F}{6}(H_1^3-3H_1H_2+2H_3)
+\]
+and the previous coefficient formulas, the scaled residual polynomial is
+\[
+ \frac{f(pY)}{\sigma p^3}
+       \equiv Q+c_1Y+b_2Y^2+a_3Y^3\bmod p,\qquad
+ b_2=\frac{s}{2}(H_2/p),\quad c_1=st,\quad a_3=sH_3/3.         \tag{6}
+\]
+All displayed coefficients are \(p\)-integral; higher terms vanish modulo \(p\). The constant \(Q\ne0\bmod p\) and quadratic coefficient \(b_2\bmod p\) are fixed, while the linear and cubic coefficients may be prescribed freely.
+
+One can prescribe the latter two coefficients so that (6) has three distinct nonzero roots. Choose \(u_1\in\mathbb F_p^\times\) and then \(u_2\in\mathbb F_p\) with \(u_2\ne0,u_1,-u_1\), putting
+\[
+ u_3=\frac{b_2/Q-u_1u_2}{u_1+u_2}.
+\]
+Exclude the at most one, one, and two further values of \(u_2\) for which \(u_3=0,u_1,u_2\), respectively. Such choices exist for all sufficiently large \(p\). The polynomial \(Q\prod_{i=1}^3(1-u_iY)\) has the required constant and quadratic coefficient, and some linear coefficient and nonzero cubic coefficient. Prescribe those via \(t,H_3\). Its roots \(1/u_i\) are distinct and nonzero.
+
+The actual root zero now has multiplicity exactly three modulo \(p\), and Hensel factorization splits off the corresponding monic cubic factor. By (6) and Hensel lifting of the three distinct scaled residual roots, the three original roots are linear over \(\mathbb Q_p\), all of valuation one; their pairwise differences have valuation one. The determinant of the evaluation map from the integral cubic factor to its maximal local product \(\mathbb Z_p^3\) is the Vandermonde determinant, of valuation three. Thus replacing only this cubic branch by the maximal product gives an overorder of index exactly \(p^3\). The three corresponding invertible prime ideals each have norm \(p\) and \(\alpha\)-valuation one. All complementary actual factors, at \(p\) and other primes, have the claimed integrality and multiplicities as in §§3--4. Finally the index is polynomially bounded, so the same small-overorder factorization-lifting argument proves irreducibility of \(\alpha\) and the minimal principal zero-sum assertion.
+
+This cube model uses one chosen actual cube owner with the specified height bound; it does not claim simultaneous quadratic- and cubic-branch prescriptions at an arbitrary mixed packet. Like the prime-square models, it changes the field/order representation of a genuine rational repeated factor, rather than excluding that factor.
