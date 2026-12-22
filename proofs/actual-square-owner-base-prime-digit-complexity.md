@@ -1,0 +1,117 @@
+# Nonzero base digits in actual shifted-factorial square cofactors
+
+AI-assisted proof note, 22 December 2026. The first theorem is unconditional and counts the actual base-\(p\) digits, not a modeled residue or a factoradic expansion. It excludes sparse cofactor profiles, not arbitrary square factors.
+
+Let \(c\ne0\) be a fixed signed integer, let \(N_n=n!+c>0\), and write \(Q_{n,p}=N_n/p^2\) when \(p>n\) is an actual prime-square divisor. The number of nonzero base-\(p\) digits of \(Q_{n,p}\) equals that of \(N_n\).
+
+**Theorem 1 (unconditional).** Fix \(A>1\) and \(\eta>0\). On density-one rows \(n\), every actual square owner \(n<p\le n^A\) satisfies
+\[
+         \#\{\text{nonzero base-}p\text{ digits of }Q_{n,p}\}
+                   \ge (1/3-\eta)\frac{\log n}{\log\log n}.          \tag{1}
+\]
+The conclusion is uniform over the entire polynomial prime-height interval, regardless of the other prime factors of \(Q_{n,p}\).
+
+## 1. A Matveev spacing bound for deep leading-prefix gaps
+
+Use \([X,2X]\), with \(X\) large. For any actual owner in this dyad, list nonzero digit exponents in decreasing order \(e_1>\cdots>e_s\ge2\), positive digits \(a_j<p\). Set
+\[
+ P_j=\sum_{i\le j}a_i p^{e_i}=A_jp^{e_j},\quad
+ W_j=\max(\log X,\log A_j),\quad
+ G_j=\log(n!)-\log|n!-P_j|.
+\]
+The residual is nonzero because \(p>n\), \(p\mid P_j\), and \(p\nmid n!\). Also \(G_j\le\log(n!)\), by integrality. The final prefix is \(P_s=N_n\), so \(G_s=\log(n!)-\log|c|\).
+
+For \(W_0\ge\log X\), consider rows having some qualifying prime and prefix with \(W_j\in[W_0,2W_0)\), and \(G_j/W_j\ge t\), for \(t\ge(\log X)^{3+\epsilon}\), any fixed \(\epsilon>0\). The number of such rows is
+\[
+                    O_{A,c}\left(\frac{X\log^3 X}{t}\right).       \tag{2}
+\]
+If the condition is nonempty, \(tW_0\ll X\log X\). Partition the row dyad into windows of length
+\[
+         H=\left\lfloor c_0\,tW_0/(\log X)^4\right\rfloor,
+\]
+for a sufficiently small fixed \(c_0>0\). Here \(H\gg(\log X)^\epsilon\) for large \(X\) and \(H\ll X/\log^3 X\). Choose one witness per qualifying row. For two rows \(n<m\) in such a window, use their respective approximations
+\[
+     \log(n!) -\log A_n-e_n\log p_n=O(e^{-tW_0}),\qquad
+     \log(m!) -\log A_m-e_m\log p_m=O(e^{-tW_0}),
+\]
+where \(A_i\) is the chosen leading-prefix integer and \(e_i\) its lowest digit exponent. Subtraction, with \(B=m!/n!\), gives
+\[
+          \Lambda=e_m\log p_m-e_n\log p_n+
+                         \log(A_m/(BA_n))=O(e^{-tW_0}).
+\]
+If nonzero, [Matveev's lower bound for linear forms in logarithms](https://doi.org/10.1070/IM2000v064n06ABEH000314) for at most three positive rational arguments yields
+\[
+                   \log|\Lambda|\ge-C_A(W_0+H\log X)\log^3 X.
+\]
+Here both prime logarithmic heights are \(O_A(\log X)\), the third argument has rational height \(O(W_0+H\log X)\), and both integer exponent coefficients are \(O(X)\) (because \(\log p\ge\log X\)). Arguments equal to 1 can be removed. With the specified \(H\), and since \(t\ge(\log X)^{3+\epsilon}\), this lower bound contradicts the approximations for large \(X\). Hence \(A_m p_m^{e_m}= B A_n p_n^{e_n}\).
+
+If the primes differ, take the \(p_n\)-adic valuation: the left side has valuation at most \(2W_0/\log X\); the right side at least \(e_n\). But
+\[
+               e_n\log p_n=\log(n!)-\log A_n+O(e^{-tW_0})
+                        \gg X\log X
+\]
+since \(W_0\ll X\log X/t\), impossible. Therefore the primes coincide, and this common prime exceeds \(m\), so is coprime to \(B\). Stripping its powers from \(A_m,A_n\) gives \(B=A_m'/A_n'\le e^{2W_0}\). In particular \(m-n\le2W_0/\log X\). Every window has at most \(O(W_0/\log X)\) qualifying rows. Multiplying by \(O(X/H)\), with the floor in \(H\) harmless, proves (2).
+
+## 2. Charge exceptional gaps rather than discarding them all
+
+For \(j<s\) the remaining tail \(R_j=N_n-P_j\) satisfies \(p^{e_{j+1}}\le R_j<p^{e_{j+1}+1}\); since \(e_{j+1}\ge2\), this is much larger than fixed \(|c|\). Hence
+\[
+                G_j=\log(n!)-e_{j+1}\log p+O_A(\log X).
+\]
+Also \(P_{j+1}\ge a_1p^{e_1}\ge N_n/p\), so
+\[
+               \log A_{j+1}=\log P_{j+1}-e_{j+1}\log p
+                            =G_j+O_A(\log X).                  \tag{3}
+\]
+Set \(W_{s+1}=\log(n!)\); then (3) also holds for this last transition with \(G_s\) as above. The heights \(W_j\) are nondecreasing up to harmless \(O_c(1)\) at the final transition (they can, if desired, be capped at \(\log(n!)\); this does not affect the estimates). More explicitly \(A_{j+1}=A_j p^{e_j-e_{j+1}}+a_{j+1}\) for \(j<s\). Put \(R_j^*=\max(1,G_j/W_j)\) and \(t_0=(\log X)^{3+\epsilon}\). We select for each row with any square owner \(n<p\le n^A\) one whose number of nonzero digits is minimal. Rows with no such owner need no assertion. This selection is purely for counting, not a distribution assumption.
+
+For \(t\ge t_0\), any prefix with \(R_j^*\ge t\) exits its dyadic \(W\)-bin after the transition in (3), for all sufficiently large \(X\) (since \(W_j\ge\log X\) and \(t\to\infty\)). Thus at most one such prefix per selected row can occur in any one bin. There are \(O(\log X)\) bins. From (2) the total number of prefix events \(R_j^*\ge t\) across the selected rows is
+\[
+                           O(X\log^4 X/t).
+\]
+Consequently, integrating the tail,
+\[
+ \sum_{n,j}\log^+(R_j^*/t_0)
+             =\int_{t_0}^\infty\frac{\#\{(n,j):R_j^*>t\}}{t}\,dt
+             \ll X(\log X)^{1-\epsilon}.
+\]
+By Markov, on all but \(o(X)\) rows the sum over its selected prefixes is \(o(\log X)\). On each of these rows (3) and \(W_j\ge\log X\) give
+\[
+ \log\frac{W_{j+1}}{W_j}
+      \le O_A(1)+(3+\epsilon)\log\log X+
+                        \log^+(R_j^*/t_0).
+\]
+Telescope all \(s\) transitions. Since \(W_1=O_A(\log X)\) and \(W_{s+1}=\log(n!)\asymp X\log X\), the left side totals \(\log X+O_A(1)\). Thus
+\[
+                    s\ge(1/(3+\epsilon)-o(1))\log X/\log\log X.
+\]
+The selected prime had the fewest digits, so the bound holds for all possible primes on each remaining row. Choose \(\epsilon\) according to \(\eta\) and sum dyadically to prove (1).
+
+This argument does not need the square owner apart from ensuring the lower tail is large compared to fixed \(c\). It also applies to ordinary exterior prime divisors with all nonzero exponents at least one.
+
+## 3. All-height gap bound from the explicitly checked rational abc theorem
+
+For \(F\to\infty\), fixed signed \(c\ne0\), and \(S=F+c>0\), take any actual prime \(p^2\mid S\) with \(p\nmid F\). In increasing base-\(p\) digit order, write \(S=\sum_{i=1}^s a_i p^{e_i}\), \(2\le e_1<\cdots< e_s\). Put \(L=\log F\) and
+\[
+       D_F=\log\operatorname{rad}(F)+(12\log2+o(1))\,L/\log\log L.
+\]
+The checked rational abc statement with explicit constant [Sernau, independently kernel-verified by Sutherland](https://math.mit.edu/~drew/abc-lean/) lines 114–120, has logarithmic additive constant \(2^{2^{12j+89}}\) for exponent \(1+1/(j+1)\). Choose \(j=\lfloor(\log_2\log_2 L-90)/12\rfloor\), so this additive constant is at most \(\sqrt L\), and \(1/(j+2)=(12\log2+o(1))/\log\log L\).
+
+Direct rational abc for \(F+c=S\) gives \((e_1-1)\log p\le D_F+O_c(1)\), because \(p^{e_1}\mid S\), and the gcd of \(F,c\) is bounded. For a proper bottom prefix \(A=\sum_{r\le i}a_r p^{e_r}\) put \(B=S-A\), \(U=A-c\ne0\) (since \(p\nmid c\)). Then \(F=U+B\) and \(g=\gcd(F,U)\) is a \(p\)-unit. The logarithmic radical of the primitive signed triple is bounded by
+\[
+ \log\operatorname{rad}(F)+\log |U|+\log B-2\log g
+                             -(e_{i+1}-1)\log p .
+\]
+Applying the same abc inequality to this normalized triple and noting that the resulting coefficient of \(\log g\) is negative, while \(\log B\le L+O_c(1)\), gives
+\[
+                  (e_{i+1}-e_i-2)\log p\le D_F+O_c(1),
+\]
+using \(|U|\le O_c(p^{e_i+1})\). Thus \((e_s+1)\log p\le s(D_F+2\log p+O_c(1))\), and \(\log p\le D_F+O_c(1)\) from the initial bound.
+
+For \(F=n!\) or a fixed-base power \(F=b^n\), \(\log\operatorname{rad}(F)=o(L/\log\log L)\). It follows that for every such actual square owner, **at every height**, the count of nonzero digits in \(S\) and \(S/p^2\) is at least
+\[
+                (1/(36\log2)-o(1))\log\log n.
+\]
+When \(\log p=o(L/\log\log L)\) the coefficient improves to \(1/(12\log2)\), in particular at polynomial prime heights. These are pointwise checked-abc bounds; the stronger polynomial-height result (1) instead has a density-one qualification and needs no abc.
+
+No generic single exterior prime square has been excluded by these digit statements; they constrain actual cofactors which could otherwise be arbitrary.
