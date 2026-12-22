@@ -82,3 +82,18 @@ To see this, choose a generator \(\gamma\) of \(P^r\) and write \(\lambda=\pm\ga
             \frac{u\log\lambda-\log\varepsilon}{m}.
 \]
 For fixed \(m\) this cannot be positive and of size at least \((1-o(1))\log F\). The negative case forces \(\log\varepsilon\ge(m+u-o(1))\log F\) as claimed. For \(m=1\) use the original balancing bound. This argument does not assert the same strengthened coefficient uniformly for unbounded \(m\).
+
+
+### Exact order two for a nonresidue cofactor (plus shift)
+
+Suppose \(e\) is even, \(s=\sigma=1\), the actual \(p\) is odd, \(v_2(F)\to\infty\) (e.g. factorial or dyadic backbones), and \((Q/p)=-1\). Then every transformed field of §3 with \(k\ge2\) has **even** class order of its oriented prime above \(p\). In particular, for exact depth \(e=2\) and \(k=2\), this order is exactly two.
+
+Indeed the norm of \(\lambda=\lambda_{k,+}\) is \(p^{e(k-1)}\), a square. It is not a square in its quadratic field: a square root there would be integral, with norm \(\pm p^{e(k-1)/2}\); the trace formula for its square would make \(L_{k,+}+2p^{e(k-1)/2}\) or \(L_{k,+}-2p^{e(k-1)/2}\) an integer square. Each of these integers instead has radical \(F^{1-o(1)}\) by the two separate rational applications of abc in §3. The square case would give radical at most \(F^{1/2+o(1)}\), impossible.
+
+The quadratic extension by \(\sqrt\lambda\) is thus nontrivial. It is unramified at all odd finite primes: the valuations of \(\lambda\) are zero except at the chosen prime above \(p\), where the valuation \(e(k-1)\) is even, and odd local residue characteristic makes the square root of a local unit unramified or split. At 2, the identity
+\[
+      (\lambda-p^{ek})(\bar\lambda-p^{ek})=-p^{e(k-1)}F
+\]
+makes one conjugate locally close to the rational square \(p^{ek}\) when \(ek\) is even, or more generally when \(p^{ek}\) is a square in the local field. In the present exact-even-depth application \(e\) is even, so this always holds. The norm is a rational square, so the other conjugate is square locally as well. Both real embeddings are positive. Hence for even \(e\) the extension is everywhere unramified (the even-depth hypothesis is used here).
+
+At the two primes above \(p\), the unit residues of \(\lambda\) after stripping the even valuation are \(Q\) and \(1/Q\). Our nonresidue hypothesis makes their Frobenius in this quadratic extension nontrivial. Global class reciprocity for an everywhere-unramified quadratic extension then makes the class order even, while §2 bounds it by \(e(k-1)\). This proves the claim for even \(e\), and gives exact order two in the stated depth-two case. No corresponding nonsquarefree conclusion for a generic unrestricted cofactor follows.
