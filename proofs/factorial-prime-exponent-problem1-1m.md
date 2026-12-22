@@ -101,3 +101,39 @@ Finally write \(L=\log X\) and set \(A_0=\exp(L^{2/5}(\log L)^{3/5})\). For \(a\
  \Psi(2X,A_0)\le X\exp[-c_2 L^{3/5}(\log L)^{2/5}],
 \]
 since \(u=\log(2X)/\log A_0\) tends to infinity here, \(u\log u\asymp L^{3/5}(\log L)^{2/5}\), and the smoothness threshold is within the standard Dickman asymptotic range. For all larger dyadic \(a\)-scales, \(\log Y(A)\gg L^{3/5}(\log L)^{2/5}\), \(\log(H+1)=O(\log A)=o(\log Y(A))\), and \(H+1=X^{o(1)}\) by (5). Their box bound therefore sums to the same stretched-log saving (only \(O(\log X)\) scales). A dyadic sum over row intervals yields (2), with rows below \(\sqrt X\) bounded trivially. This uses the exact contiguous residue constraints in (1), not merely the fact that candidates are smooth.
+
+
+## 5. Subpolynomial support-candidate count using certified classical abc
+
+Added 22 December 2026. With classical abc as the same [externally certified input](https://math.mit.edu/~drew/alpoge-anon-claude/further/#abcconjecture) used in the [weighted factorial-tier theorem](factorial-weighted-first-power-tiers.md), the upper bound (2) improves to
+\[
+ \#\{(a,H,N):\,2\le a<N,\ 1\le H<a,\ N+H\le X,\
+             \operatorname{rad}(\textstyle\prod_{i=1}^H(N+i))
+                       =\operatorname{rad}(a!)\}
+                  =O_\epsilon(X^\epsilon)\quad(\epsilon>0). \tag{6}
+\]
+Thus even all support-candidate triples, without imposing rational consistency or ordered residues, have subpolynomial count. In particular (6) applies to every \(n\le X\) that is in \(F_{\ell+1}^{(\ell)}\) for just one prime \(\ell>n\), and hence to every \(n\) in the set in (2). This is not the universal implication in Problem 1.
+
+To prove (6), put \(F=\prod_{i=1}^H(N+i)\), \(M=N+H\). The support equality gives \(\log\operatorname{rad}(F)=\vartheta(a)\le H\log M\). The prime number theorem implies \(a\ll H\log M\). Since \(H<a<N\), \(M\asymp N\). For primes \(p>H\log^2 N\), we have \(p>a\) eventually, so no such prime divides \(F\). The proof of Tao's Lemma 4.2 (cited in the companion weighted-tier theorem, §1) therefore applies unchanged with even stronger forbidden-prime constraints: the interval is primeless and primes beyond \(\max(a,H)\) do not divide a term at all. It follows that \(H,a=X^{o(1)}\) uniformly in the dyadic range \(X/2<M\le X\). Alternatively, the uniform bound (5) already gives this conclusion for the support candidates.
+
+Fix \(0<\delta<1/4\). Exactly as in §§2–3 of the companion weighted-tier theorem, apply the fixed-degree polynomial radical consequence of abc to successive disjoint blocks of a sufficiently large **fixed** length. After choosing a fixed \(H_0(\delta)\) and then \(X\) sufficiently large, the resulting logarithmic radical bound is
+\[
+ \log\operatorname{rad}(F)\ge(1-\delta)H\log X
+                \qquad (H\ge H_0).
+\]
+The overcount from primes dividing more than one block is \(O(H\log(2H))=o(H\log X)\), which is absorbed in the choice of slack. Since \(\operatorname{rad}(F)=\operatorname{rad}(a!)\),
+\[
+ S:=\sum_{H<p\le a}\log p
+   =\log\operatorname{rad}(F)-\vartheta(H)
+                 \ge(1-2\delta)H\log X.
+\]
+Also \(S\le H\log X\). Every such prime \(p\) restricts \(N\bmod p\) to the \(H\) residues \(-1,\dots,-H\). For fixed \(a,H\), partition the starts into intervals of diameter at most \(X^{1-3\delta}\). The pairwise difference larger-sieve inequality of §3 in the companion note gives at most \(H/\delta\) permissible starts in each interval, because \(S/H-(1-3\delta)\log X\ge\delta\log X\). Thus there are \(O_\delta(HX^{3\delta})\) starts for each \(a,H\). Their number of parameter choices is \(X^{o(1)}\), proving \(X^{3\delta+o(1)}\) support-candidate triples in the large-length case.
+
+For \(H<H_0\), we have \(a=O_{H_0}(\log X)\), so \(N+1\le X\) is \(y\)-smooth with \(y=C_{H_0}\log X\). For any fixed \(0<\sigma<1\), Rankin's elementary bound gives
+\[
+ \Psi(X,y)\le X^\sigma\prod_{p\le y}(1-p^{-\sigma})^{-1}
+           = X^{\sigma+o(1)},
+\]
+since the logarithm of the Euler product is \(O_\sigma(\sum_{m\le y}m^{-\sigma})=O_\sigma(y^{1-\sigma})=o(\log X)\). There are only \(O_{H_0}(\log X)\) possible \(a,H\) for each start. Choosing \(\sigma\) and \(\delta\) sufficiently small in terms of \(\epsilon\), and summing dyadic ranges, proves (6).
+
+Finally, the support proof in §1 applies as soon as \(\ell>n\) (not merely to arbitrarily large primes): a total weight \(\ell\) is excluded by Theorem 2.1 since \(n\) is not an \(\ell\)-th power, and all positive valuations in the active suffix labels or in \(a!\) are strictly less than \(\ell\). A unique owner of a prime above \(a\) cannot save its nonzero complementary weight modulo the prime \(\ell\). Thus every large-exponent candidate is counted by (6). This is a strengthening of the support sparsity statement, relying on the named certified theorem; an independent AI mathematical audit passed. It does not prove that any of these sparse candidates fails or satisfies membership for every smaller prime.
