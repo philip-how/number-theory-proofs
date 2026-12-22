@@ -107,3 +107,35 @@ The same bin argument as above, with \(H\asymp(pe)^{1/3}\), shows that the total
 These obstructions apply to actual raw lifted data rather than freely chosen coefficients. They offer no test to rule out a lone congruence \(p^2\mid n!+c\) with \(c\) fixed.
 
 Finite verification checked the first-coefficient formulas for primes through 199, and compared 93,662 raw higher-depth values and 37,648 coefficient recurrences for primes through 31. These checks are supplemental to the proofs above.
+
+## The first nonintegral depth and its exact universal correction
+
+At depth \(p\) the raw columns cease to have integral Taylor models on all inputs. More precisely, for every \(v\ge0\) and positive integer \(h\),
+\[
+\prod_{j=0}^p G_n(v+hj)^{(-1)^{p-j}\binom pj}
+ \equiv 1+h p^{p-1}\pmod {p^p}.
+\tag{8}
+\]
+Negative exponents are legitimate since all factors are units. The same applies to the unsigned unit products, because the exponent of their sign correction is linear and has zero \(p\)-th difference. For any integral-Taylor rational model with unit constant term, the corresponding product is \(1\bmod p^p\). Thus if \(p\nmid h\), no such model fits those \(p+1\) samples even at one physical row.
+
+To prove (8), use the logarithmic expansion above now modulo \(p^p\). Write \(\Delta_h F(u)=F(u+h)-F(u)\). For \(r\le p-2\), the partial and full logarithmic contributions are polynomials in \(u\) of degree at most \(p-1\), so their \(p\)-th differences vanish. The full term at \(r=p-1\) is different. Its coefficient, after extracting \(p^{p-1}\), is \(-1\bmod p\), since \(\sum_{i=1}^{p-1}i^{-(p-1)}=-1\bmod p\). The polynomial \(S_{p-1}(u)=\sum_{v=0}^{u-1}v^{p-1}\) has degree \(p\) and leading coefficient \(1/p\), so
+\[
+\Delta_h^p S_{p-1}(v)=h^p(p-1)! .
+\]
+Hence this full term contributes \(h p^{p-1}\bmod p^p\) to the \(p\)-th difference by Wilson's and Fermat's theorems. Its partial counterpart has degree at most \(p-1\) and vanishes. For \(r=p\), the full reciprocal sum is divisible by \(p\) and the full term vanishes pointwise modulo \(p^p\); the partial term is a multiple of \(p^{p-1}u^p\), which is affine in \(u\) modulo \(p^p\) and has zero \(p\)-th difference. All \(r>p\) terms vanish since \(r-v_p(r)\ge p\). This proves the logarithmic difference, and exponentiating gives (8).
+
+For the rational model, normalize \(R(n+X)\) by its unit constant \(R(n)\). Its integral Taylor series is \(1+XU(X)\) with integral \(U\). In the logarithmic series terms of order \(r<p\) are integral, and terms of degree at least \(p\) in \(X=pu\) vanish modulo \(p^p\). The only extra term is of order \(p\), which is congruent to a multiple of \(p^{p-1}u^p\) and therefore affine at this depth. Higher terms vanish pointwise. This gives zero logarithmic \(p\)-th difference and the claimed obstruction.
+
+There is an exact universal digit correction. For all nonnegative integers \(u\), some \(J_{n,p}\in\mathbb Z_p[X]\) with degree less than \(p\) satisfies
+\[
+G_n(u)\equiv
+ (1+p^{p-1})^{\lfloor u/p\rfloor}J_{n,p}(pu)\pmod {p^p}.
+\tag{9}
+\]
+Indeed write \(u=pq+r\), \(0\le r<p\). Modulo \(p\), the complete sum of powers of degree \(p-1\) in one block is \(-1\) and the remaining segment contributes \(r-\mathbf 1_{r>0}\). Thus \(S_{p-1}(u)\equiv-q+r-\mathbf 1_{r>0}\). Subtract \(p^{p-1}q\) from the logarithm of \(G_n(u)/n!\) to leave from this term \(p^{p-1}(-u+u^{p-1})\bmod p^p\). This is an integral polynomial in \(X=pu\), as are the other remaining logarithmic terms, after reducing \(u^p\) to \(u\bmod p\) in the special order-\(p\) term.
+
+The corrected logarithm has no constant term and its first digit is \(c_1pu\bmod p^2\) for some \(p\)-integral \(c_1\). On exponentiating, terms of order less than \(p\) are integral and can be truncated at degree \(p-1\). The extra exponential term of order \(p\) is congruent to \(p^{p-1}c_1u/(p-1)!\bmod p^p\), an integral linear polynomial in \(X\). Orders greater than \(p\) vanish since \(k-v_p(k!)\ge p\) for \(k>p\), \(p\ge3\). This proves (9).
+
+At the first \(p\) sample points \(u=0,\ldots,p-1\), the correction in (9) is 1. It is also the same for every physical row and cancels from the exact transfer between rows. The unit Vandermonde and gap-defect proof therefore extend to \(e=p\) with those \(p\) samples: fitting \(k\) consecutive physical rows requires \(D_R\ge p(k-1)-1\). This particular finite sample extension is consistent with the impossibility of fitting \(p+1\) consecutive lifts at a single row.
+
+The exact finite-difference products were independently tested in 3,294 cases for primes through 19. The corrected degree-\(<p\) model was tested on 11,010 raw values and 3,196 coefficient recurrences for primes through 31. These are checks of the identities, not substitutes for their proofs.
