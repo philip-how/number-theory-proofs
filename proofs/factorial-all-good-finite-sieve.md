@@ -259,3 +259,21 @@ The [standalone exact verifier](../checks/factorial-c209-four-isolated-ecpp.gp) 
     gp -fq -s 128M < factorial-c209-four-isolated-ecpp.gp
 
 The static certificates are [238](../checks/c209-ecpp/238.txt), [248](../checks/c209-ecpp/248.txt), [360](../checks/c209-ecpp/360.txt), and [403](../checks/c209-ecpp/403.txt). The full verifier passed under PARI/GP 2.17.2 and all four published files were read back and matched byte-for-byte. The consecutive prefix remains **1–75**. The composite 108-digit residual at row 76 remains unresolved; these isolated certificates do not establish all-good or eventually-all-good behavior.
+
+
+## A longer certified consecutive prefix at effective shift 40781 (22 December, 19:00 UTC pass)
+
+A separate bounded factor search over the 77 surviving positive shifts found
+\[
+                       \boxed{\, n!+40781
+                       \text{ is squarefree for every }1\le n\le78.\,}
+\]
+The effective shift \(40781=13\cdot3137\) is in the previously recorded full \(p\le10^7\), \(n\ge1\) survivor list. The new [static ECPP certificate and verifier](../checks/factorial-c40781-rows-78-ecpp.gp) records complete factorizations of all first 78 values (308 factor occurrences, 238 distinct primes); it checks exact products, distinctness, the small-prime cases, and 176 static primality certificates for factors at least 10,000. The largest factors have 99 digits. The verifier passed under PARI/GP 2.17.2, and the complete published verifier was fetched and matched the local verified file byte-for-byte. Its SHA-256 is `d922aff938a7f861a908b652a1abf7caa411d1f7019cc61438d5d09af993670d`.
+
+There are also no internal square witnesses for this particular shift at *any* index: the factorial-residue sets modulo \(13\) and \(3137\), respectively, have sizes 9 and 1949, and miss \(3137\bmod13=4\) and \(13\bmod3137=13\). The exact local criterion in the earlier section therefore rules out internal owners. For \(p\le n\) not dividing the effective shift, divisibility itself is impossible.
+
+This is a longer **certified** consecutive prefix than the earlier one at shift 209; it does not assert that 78 is maximal over all shifts, nor that 40781 is all-good. The next row 79 has remaining composite residual
+\[
+ 9474183793901890148928618514525368591777965498465537608411913358540453763217791139689461416123681733506929267
+\]
+after extracting the known primes. Its unrestricted squarefreeness is unresolved. Both original fixed-translate problems remain open.
