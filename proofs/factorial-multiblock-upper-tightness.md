@@ -209,3 +209,52 @@ These polynomials have integer coefficients and \(P_r=1\). Their differences sat
 \]
 For \(v_i=P_i-1\) this constructs products of weighted triples
 \((v_i-1)!\,(v_i!)^{r-2}\,(v_i+1)!\), of total weight \(r^2\), that are \(r\)-th powers. Only \(r=3\) gives three distinct factorials per triple without repeated weights; the general identity is not a new upper bound for distinct-factor templates of higher exponent.
+
+
+## 5. A power-saving radical obstruction to six consecutive-triple cubes
+
+There is a stronger result for six **actual** factorials in two disjoint consecutive triples, not just polynomial templates. Unconditionally every such cube with largest argument \(n\) satisfies
+\[
+                        \operatorname{rad}(n(n-1))\ll n^{7/8}. \tag{14}
+\]
+Using the [externally certified classical abc inequality](https://github.com/AndrewVSutherland/alpoge-anon-claude/blob/main/further/statements/AbcConjecture.lean), with the [independent kernel verification report](https://math.mit.edu/~drew/alpoge-anon-claude/further/#abcconjecture), this proves **finiteness** of six-factor consecutive-triple cubes. Combined with §4, nine is then the exact minimum number of factorials in an infinite family built from distinct consecutive triples. Arbitrary nonconsecutive groups are not classified by this argument.
+
+Write the top two triple arguments as \(n>m\), with disjoint triples and \(m\ge4\), and set
+\[
+ nm=g a^3,\quad (n-1)(m-1)=g b^3,\quad (a,b)=1,\ a>b.
+\]
+This follows from the same residual ratio. Define \(R_*=n(n-1)/(n\operatorname{rad}(n(n-1)))\). The denominator inequality of §2, now for \(a/n,b/(n-1)\), gives
+\[
+             a\ll R_* m,\qquad d=a-b\ll R_*.
+\]
+Indeed their denominator product divides \(g\) times \(n(n-1)/\operatorname{rad}(n(n-1))=nR_*\), and is at least \(n(n-1)/(ab)\). Moreover \(a/b< (m/(m-1))^{2/3}<m/(m-1)\), so \(a>m\), \(d<a/m\), and \(g=nm/a^3\ge1\) forces \(m^2<n\).
+
+The positive integer
+\[
+                  P=(m-1)a^3-mb^3
+\]
+satisfies \(nP=(m-1)a^3\), \((n-1)P=mb^3\). In particular
+\[
+                 n\ll R_*^3m^4,\qquad P\gg m^4/n.          \tag{15}
+\]
+The ratio \(a/b\) is the cube root of \(nm/((n-1)(m-1))\). A Taylor expansion, using \(m^2<n\), gives uniformly
+\[
+          b/d=3m-2+O(1/m+m^2/n).
+\]
+For detail, the cube root of \(m/(m-1)\) is \(1+1/(3m)+2/(9m^2)+O(m^{-3})\); the factor from \(n/(n-1)\) alters this by \(O(1/n)\). Inverting the difference from one gives the stated bound. Also
+\[
+       (m-1)(3m-1)^3-m(3m-2)^3=1-2m<0,
+\]
+so \(a/b>((m/(m-1))^{1/3})>(3m-1)/(3m-2)\). Thus \(b/d<3m-2\). Define the positive integer \(e=d(3m-2)-b\). We obtain
+\[
+ e\ll d(1/m+m^2/n)\ll R_*(1/m+m^2/n).                    \tag{16}
+\]
+
+If \(m\ll R_*\) with a sufficiently large absolute constant, (15) gives \(n\ll R_*^7\), which is stronger than the needed \(R_*\gg n^{1/8}\). Otherwise (16), with \(e\ge1\), gives \(m^2/n\gg1/R_*\). Because \(a,b\) are coprime and \(m,m-1\) are coprime, the two divisibilities for \(P\) imply
+\[
+ P\le \gcd(a^3,m)\gcd(b^3,m-1).
+\]
+But \(a=d(3m-1)-e\equiv-d-e\bmod m\) and
+\(b=d(3m-2)-e\equiv d-e\bmod(m-1)\). If \(e\ne d\), using \(e\ll d\) from (16) and \(m^2<n\) yields \(P\ll d^6\ll R_*^6\). The lower estimate in (15) gives \(P\gg m^4/n\gg n/R_*^2\), hence \(R_*\gg n^{1/8}\). The remaining exceptional possibility \(e=d\) is impossible: \((e,d)=(b,d)=1\) gives \(e=d=1\), so putting \(z=m-1\) gives \(b=3z,a=3z+1\) and \(P=z(9z+1)\). The same gcd bound gives \(P\le8z\), a contradiction.
+
+Since \(\operatorname{rad}(n(n-1))=(n-1)/R_*\), this proves (14). The named classical abc inequality applied to \(1+(n-1)=n\) implies \(n\ll_\epsilon\operatorname{rad}(n(n-1))^{1+\epsilon}\); choose any fixed \(0<\epsilon<1/7\) to contradict (14) for sufficiently large \(n\). That proves the finiteness claim using this explicitly identified input, not a new proof of abc.
