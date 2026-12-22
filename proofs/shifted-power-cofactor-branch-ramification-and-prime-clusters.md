@@ -41,7 +41,7 @@ The tame discriminant exponent on all \(d\) sheets is \(d\) minus the number of 
 
 ## 2. Private ramification across genuine close primitive prime ranks
 
-Here specialize to \(A=2,c=1\). Let distinct large odd primes \(r_i\in[X,X+H]\), \(1\le i\le m\), each have a genuine prime-square divisor \(p_i^2\mid2^{r_i}+1\), with \(p_i\) prime,. For \(r_i>3\), the prime 3 has valuation one by LTE, and every other divisor has exact order \(2r_i\) for base 2. Hence these are distinct primitive Wieferich owners, \(p_i\ge2r_i+1\). Define \(Q_i=(2^{r_i}+1)/p_i^2\). No restriction on owner heights is imposed.
+Here specialize to \(A=2,c=1\). Let distinct large odd primes \(r_i\in[X,X+H]\), \(1\le i\le m\), each have a genuine prime-square divisor \(p_i^2\mid2^{r_i}+1\), with \(p_i\) prime. For \(r_i>3\), the prime 3 has valuation one by LTE, and every other prime divisor has exact order \(2r_i\) for base 2. Hence these are distinct primitive Wieferich owners, \(p_i\ge2r_i+1\). Define \(Q_i=(2^{r_i}+1)/p_i^2\). No restriction on owner heights is imposed.
 
 Take a fixed regular Galois cover with nontrivial group \(G\). Assume that its finite nonzero *rational* branch values, if more than one, lie in one rational squareclass (no condition on its irrational branch values). After a fixed base change \(K\) splitting the branch values, there is a constant \(C_f\) such that the following holds:
 \[
