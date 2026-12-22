@@ -212,3 +212,102 @@ For a small exact check in the cube case, enumerating exponent vectors modulo 3 
 These are exceptions to consecutive-upper main-term behavior, as (9) permits. No finite classification of such exceptions is asserted.
 
 **Conclusion.** Using the cited external classical abc inequality, every first nontrivial weighted tier below \(2r\) for prime exponent \(r\) has order \(X^{1/r}\), with a positive explicit leading constant and an arbitrary subpolynomial error. All nonconsecutive high-group representations have subpolynomial count, not just their endpoints. This extends the three-factorial square argument by allowing all weight profiles and lower groups under the total-weight bound. It provides no assertion about arbitrary fixed-shift squarefree infinitude for #1102.
+
+
+## 8. Extension of the first-tier asymptotics to every composite exponent
+
+Added 22 December 2026. In addition to the classical abc input above, use the explicitly stated number-field counting theorem of the Alpöge–Anonymous–Claude development, [ClassGroupsAndFields.lean, \(\mathrm{UnramifiedOutsideWith}\)](https://github.com/AndrewVSutherland/alpoge-anon-claude/blob/main/statements/ClassGroupsAndFields.lean), whose [MIT verification](https://math.mit.edu/~drew/alpoge-anon-claude/projects/11-abc-roth-subspace-class-groups/) reports that every check passes. Its exact statement counts embedded number fields of each fixed degree whose discriminants have all prime divisors in a specified integer \(S\), giving \(O_{D,\eta}(S^\eta)\) for every fixed degree bound \(D\) and \(\eta>0\). The formal statement uses the Mathlib number-field discriminant; the parameters allow choosing an arbitrarily small positive exponent for each fixed \(D\). We use this externally certified input, not a new proof of either it or abc.
+
+With these inputs the earlier nonconsecutive count (9) extends to **every** fixed integer \(r\ge2\), not only prime powers. All first-tier endpoint and representation asymptotics can consequently be written explicitly for composite exponents as well. The treatment of mixed effective exponents below was independently audited within the AI research process.
+
+### 8.1. Mixed-power equation with bounded prime support
+
+We first record the following useful uniform counting lemma. Fix exponents \(p,q\ge2\) that are prime, with \(q\ge3\), and a constant \(C>0\). Let \(A,B,h\) be nonzero integers with \(A,B>0\), all their prime divisors at most \(Y=C\log X\). Then
+\[
+              A x^p-B y^q=h,\qquad x,y>0,\ x,y\le X            \tag{15}
+\]
+has \(O_{\epsilon,p,q,C}(X^\epsilon)\) solutions for every \(\epsilon>0\), uniformly in those coefficients.
+
+To prove this, let \(S\) consist of the primes up to \(Y\), enlarged by the fixed primes \(p,q\) if necessary. Work inside one fixed algebraic closure, choosing roots of the fixed coefficients and roots of unity. The field
+\[
+ K_0=\mathbb Q(\zeta_p,\zeta_q,A^{1/p},h^{1/p})
+\]
+has bounded degree depending on \(p,q\) and is unramified outside \(S\). Indeed adjoining roots of units of order prime to the residue characteristic is unramified at every prime outside \(S\); this also follows from the binomial and cyclotomic discriminants. For a solution of (15) put
+\[
+        \lambda_i=A^{1/p}x-\zeta_p^i h^{1/p}
+                     \quad (0\le i<p).
+\]
+Their product is \(B y^q\). For distinct \(i,j\), the difference is a nonzero \(S\)-unit of \(K_0\); all the \(\lambda_i\) are algebraic integers. Thus at every prime outside \(S\) at most one has positive valuation, and each valuation of a \(\lambda_i\) there is a multiple of \(q\). Choose \(\alpha_0^q=\lambda_0,\ \alpha_1^q=\lambda_1\). The extension \(K_1=K_0(\alpha_0,\alpha_1)\) has bounded degree and is unramified outside \(S\). Locally this follows by dividing out an exact \(q\)-th power of a uniformizer at a prime whose valuation is a multiple of \(q\), then adjoining a \(q\)-th root of a unit at residue characteristic prime to \(q\), an unramified operation.
+
+Now \(\alpha_0^q-\alpha_1^q=\lambda_0-\lambda_1\) is a nonzero \(S\)-unit. Hence
+\[
+                 z_j=\alpha_0-\zeta_q^j\alpha_1
+                           \qquad(0\le j<q)
+\]
+are \(S_1\)-units in \(K_1\), where \(S_1\) consists of its primes over \(S\) and its archimedean places: their product is the indicated unit, and each term is integral outside \(S_1\). Three of them satisfy
+\[
+  (\zeta_q-\zeta_q^2)z_0+
+       (\zeta_q^2-1)z_1+(1-\zeta_q)z_2=0 .
+\]
+All coefficients are also nonzero \(S_1\)-units. Divide by the last term with its negative sign to get an equation in two \(S_1\)-units summing to 1. The number of its solutions is at most \(3\cdot7^{[K_1:\mathbb Q]+2|S_1|}\) by Evertse's 1984 bound, *On equations in S-units and the Thue–Mahler equation*, Invent. Math. 75, 561–584, [DOI](https://doi.org/10.1007/BF01388644); see also the explicitly stated theorem in the [Evertse–Győry paper on S-unit equations](https://uwaterloo.ca/pure-mathematics/sites/default/files/uploads/documents/bf01393743.pdf). Since \([K_1:\mathbb Q]\) is bounded and \(|S_1|=O_{p,q}(\pi(C\log X)+1)=o(\log X)\), this is \(X^{o(1)}\), uniformly per field. Each such solution gives \(z_0/z_2\); that ratio uniquely gives \(\alpha_0/\alpha_1\), since \(\zeta_q^2\ne1\) and \(\alpha_1\ne0\). The equation \(\alpha_0^q-\alpha_1^q=\lambda_0-\lambda_1\ne0\) then fixes \(\alpha_1^q\) and hence \(\lambda_0\) and \(x\); \(y\) is uniquely fixed by (15).
+
+Finally the number of possible \(K_1\) is \(O_{\eta,p,q}((\prod_{\ell\in S}\ell)^\eta)=O_{\eta,p,q,C}(X^{O_C(\eta)})\) by the stated field-counting theorem and \(\vartheta(Y)=O(Y)\). Choose \(\eta\) arbitrarily small, then multiply by the per-field \(X^{o(1)}\) bound. This proves (15). The case of both exponents two is supplied by Tao's uniform Pell equation bound for polynomial-height coefficients and nonzero difference (in the factorial application the coefficients have height \(\le2X\)). If only one exponent is at least three, exchange the two terms and change the sign of \(h\) when necessary to put it second in (15). The proof also works with an extra bounded factor in the prime-support cutoff; in particular all its hypotheses hold for the fixed-length factorial application.
+
+### 8.2. Completing the nonconsecutive representation estimate
+
+For composite \(r\), the only missing step in (9) was the bounded-length range. Keep the notation of §1 and suppose \(2\le H<H_0\). By (3), \(a=O_{H_0}(\log X)\). For each of the first two labels \(N+i\), choose a prime \(q_i\mid r/\gcd(r,w_i)\), and write it as
+\[
+                         N+i=D_i x_i^{q_i}.
+\]
+Here \(D_i\) is its \(q_i\)-power-free kernel, supported on primes at most \(C_{H_0}\log X\), since every prime greater than \(\max(a,H)\) occurs in a unique label and (4) forces its valuation divisible by \(q_i\). There are \(X^{o(1)}\) possibilities for \(D_1,D_2\). Their corresponding mixed powers differ by exactly one. If both exponents are two, use the Pell bound; otherwise use (15) after reorienting terms if necessary. This proves the \(X^{o(1)}\) bounded-length count for all integer \(r\), hence completes (9) with no prime-power restriction.
+
+For total weight exactly \(r\) (no lower pattern), the same \(O_\epsilon(X^\epsilon)\) conclusion holds for \(H\ge2\). Indeed the profile after removing the power of its smallest factorial consists of a single nonzero-weight consecutive block of length \(H\), and \(H=X^{o(1)}\) by the short nonzero-profile theorem. Every prime \(p>H\) dividing the unweighted block product \(F\) has valuation \(\ge2\) as in (4), giving \(\log\operatorname{rad}(F)\le\tfrac12\log F+\vartheta(H)\). The fixed-block abc estimate (6) contradicts this for \(H\ge H_0\) sufficiently large, since \(N\asymp X\) and \(H=X^{o(1)}\). For bounded \(H\ge2\) use the mixed-power lemma exactly as above, now with the two first kernels supported on primes at most \(H\). Total weight below \(r\) is impossible for \(n>1\) by Bertrand's postulate.
+
+### 8.3. Exact-weight representation asymptotics for composite \(r\)
+
+For \(0\le s<r\), define \(\mathscr L_s\) as in §5, with \(\mathscr L_0\) the empty pattern \(L=1\). For any integer \(b\in[1,r-1]\) set
+\[
+         g=\gcd(b,r),\quad d=r/g,\qquad
+        h\equiv-(b/g)^{-1}\pmod d,\quad 1\le h<d .
+\]
+The condition for two consecutive upper arguments \(M,N=M-1\) with upper weights \(b,r-b\) is \(L M^b=\square_r\). It is equivalent to \(L=L_0^g\) for an integer \(L_0\) and
+\[
+                  M=D u^d,\qquad D=\operatorname{sf}_d(L_0^h),
+                        \qquad M>a+1,                       \tag{16}
+\]
+where \(a\) is the largest lower argument (ignore this restriction for the empty pattern, aside from \(M\ge3\)). Each \(b\) and lower pattern specifies a distinct representation for each eligible \(M\).
+
+For \(d>1,\ d\mid r\), define \(R_{s,d}\) as the sum of \(D^{-1/d}\) over the eligible exact-weight-\(s\) lower patterns and \(b\) yielding \(d\), counting repetitions. If \(s=0\), this gives \(R_{0,d}=\varphi(d)\). For \(s\ge1\), the primes in \((a/2,a]\) have exponents in \(L\) between 1 and \(s<r\). Eligibility requires these exponents divisible by \(g\), so their quotient is in \([1,d-1]\); multiplication by \(h\) does not vanish modulo \(d\). Thus \(D\ge\exp(c a)\) as before. Since there are only \(O_r((a+1)^r)\) lower patterns, the series converge exponentially in the maximum lower argument. Counting (16), including the finite lower-cutoff exceptions, gives the following exact-weight representation count, with our weight convention at \(M=1\) harmless:
+\[
+ \boxed{\quad\#\{\text{weight }r+s\text{ representations},\ M\le X\}
+      =\sum_{\substack{d\mid r\\d>1}}R_{s,d}X^{1/d}
+                              +O_{r,\epsilon}(X^\epsilon).\quad}       \tag{17}
+\]
+To justify the error, truncate all lower maxima at \(B\log X\) for \(B\) sufficiently large depending on \(r\), so that larger kernels cannot be \(\le X\), and the main-term tail above the cutoff is \(O(1)\). Rounding introduces at most a polylogarithmic error (\((\log X)^{O_r(1)}\) terms). For each fixed \(a\) the inequality \(M>a+1\) excludes finitely many \(u\); for all sufficiently large \(a\) it excludes none since \(D>a+1\), so overall this is a finite error. Finally all nonconsecutive representations were bounded in §8.2.
+
+### 8.4. Endpoint tiers and intersections of different powers
+
+To express the distinct largest-argument count, put \(\mathcal J=\{d:d\mid r,\ d>1\}\). For each \(d\in\mathcal J\) let \(\mathcal A_{s,d}\) consist of the **distinct** \(d\)-free kernels \(D\) from (16) for lower weight at most \(s\), including \(D=1\) from the empty pattern. At length one the endpoint families are \(\{D u^d:u\ge1\}\). Up to finitely many lower-argument exceptions, they generate all endpoints of weights at most \(r+s\), except for the \(O_\epsilon(X^\epsilon)\) nonconsecutive representations.
+
+For a nonempty subset \(I\subseteq\mathcal J\), put \(\ell_I=\operatorname{lcm}_{d\in I}d\). For each choice \(D_d\in\mathcal A_{s,d}\) for \(d\in I\), the corresponding endpoint families have a nonempty intersection precisely when the simultaneous congruences
+\[
+           e_p\equiv v_p(D_d)\pmod d \qquad (d\in I)
+\]
+are compatible for all primes \(p\). Under this compatibility fix the unique \(0\le e_p<\ell_I\) satisfying all congruences. Then the intersection consists of \(K u^{\ell_I}\), where \(K=\prod_p p^{e_p}\); only primes dividing at least one \(D_d\) can have \(e_p>0\). Distinct kernel tuples for the same \(I\) give disjoint intersection families since reducing \(K\) modulo each \(d\) in valuation recovers its tuple. Define
+\[
+   B_{s,I}=\sum_{\substack{D_d\in\mathcal A_{s,d}\ (d\in I)\\
+                        \text{compatible tuple}}} K^{-1/\ell_I}.
+\]
+These sums converge: \(K\ge \max_{d\in I}D_d\) because each canonical \(e_p\) is at least its residue modulo \(d\), and every \(D_d>1\) grows exponentially in the maximum argument of a lower pattern producing it. Choose one minimal-maximum-argument pattern per distinct kernel to enumerate without multiplicity; the number of tuples with maximum argument \(\le B\) is bounded by a fixed polynomial in \(B\), so the series has an exponentially decaying tail. The all-ones tuple contributes just 1. As in §8.3, truncating all arguments at a sufficiently large \(B\log X\) permits uniform polylogarithmic rounding and \(O(1)\) main-term tails.
+
+Inclusion–exclusion over the finite divisor set \(\mathcal J\) therefore proves
+\[
+ \boxed{\displaystyle
+  \#(F^{(r)}_{r+s}\cap[1,X])=
+     \sum_{\varnothing\ne I\subseteq\mathcal J}
+        (-1)^{|I|+1}B_{s,I}X^{1/\ell_I}
+            +O_{r,\epsilon}(X^\epsilon),\qquad 0\le s<r .}    \tag{18}
+\]
+Taking successive differences gives corresponding explicit finite power-sum asymptotics for all the minimal-weight first tiers, including composite exponents. For prime \(r\) the divisor set contains just \(r\); the endpoint formula reduces exactly to (1) and (10) after subtraction. For composite \(r\), intersections of different power progressions are essential: retaining only the smallest prime divisor's families could miss smaller-order terms, and one must not assert strict leading-order positivity for every minimal tier without checking the local kernels.
+
+This finishes the first-tier counting generalization to all exponents using the two specifically named external certified number-theory inputs. The full **density** classification above these sparse tiers remains unconditional independently of them, by [the separate all-tier density proof](factorial-weighted-all-tier-densities.md).
