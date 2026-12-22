@@ -340,11 +340,11 @@ A complementary search exploits the fact that if a squarefree divisor \(d\) of \
 \[
  c/p\pmod p\notin\{a!\pmod p:0\le a<p\}.
 \]
-Indeed \(p\le n<2p\) gives \(n=p+a\) and \((p+a)!/p\equiv-a!\pmod p\); for \(n\ge2p\) the valuation of the factorial is at least two, while (v_p\(c\)=1). If \(p\nmid c\), no internal square can occur at that prime.
+Indeed \(p\le n<2p\) gives \(n=p+a\) and \((p+a)!/p\equiv-a!\pmod p\); for \(n\ge2p\) the valuation of the factorial is at least two, while \(v_p(c)=1\). If \(p\nmid c\), no internal square can occur at that prime.
 
 We enumerate \(d\) as a product of distinct primes from 5 through 83 and \(t\) as a product of one, two or three distinct larger primes. The [bitset generator](../checks/factorial-rich-smooth-shift-screen.cpp) intersects the exact allowed multiplier residues for each \(p\mid d\), checks the extra prime factors directly, and clears every prime \(p\le1009\) through row \(\min(2p-1,221)\). It restricts \(dt<2^{128}\) explicitly. These are exact finite families, not a probabilistic argument:
 
-| Extra multiplier \(t\) | Minimum (\omega\(d\)) | Internal-clear shifts meeting the small external screen |
+| Extra multiplier \(t\) | Minimum \(\omega(d)\) | Internal-clear shifts meeting the small external screen |
 | --- | ---: | ---: |
 | one prime 103 through 2,000,000 | 13 | 2,674 |
 | two distinct primes 103 through 10,000 | 15 | 146 |
@@ -357,10 +357,8 @@ The new best consecutively certified shift from these searches is
  c=138639817875610655890691436317
  =11\cdot13\cdot31\cdot37\cdot41\cdot43\cdot47\cdot53\cdot59\cdot61\cdot67\cdot71\cdot79\cdot83\cdot1714519.
 \]
-The [static ECPP certificate](../checks/factorial-c138639817875610655890691436317-rows-86-ecpp.gp) verifies **all 86 consecutive rows** \(1\le n\le86\), with 308 distinct row prime factors and 227 stored primality certificates (largest prime has 96 digits). It also independently verifies permanent clearance at *every internal prime, for every row*. The certificate was run to completion under PARI/GP 2.17.2, and separate Python checks verified each exact integer factor product and distinctness. File SHA-256:
-\[
-\texttt{c25ed1268ab4df8e0ad505fd66c539766a8c921c45e4c18e8847cffb28c353cf}.
-\]
+The [static ECPP certificate](../checks/factorial-c138639817875610655890691436317-rows-86-ecpp.gp) verifies **all 86 consecutive rows** \(1\le n\le86\), with 308 distinct row prime factors and 227 stored primality certificates (largest prime has 96 digits). It also independently verifies permanent clearance at *every internal prime, for every row*. The certificate was run to completion under PARI/GP 2.17.2, and separate Python checks verified each exact integer factor product and distinctness. File SHA-256: `c25ed1268ab4df8e0ad505fd66c539766a8c921c45e4c18e8847cffb28c353cf`.
+
 This surpasses both the old 82-row prefix (whose shift has a later actual internal square) and the old permanently internal-clear 78-row prefix. No global record or maximality is asserted.
 
 At row 87, an exact prime divisor of the residual, \(72687414644169457901\), has been found; the remaining composite is
