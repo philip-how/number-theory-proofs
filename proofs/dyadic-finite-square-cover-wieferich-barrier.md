@@ -119,3 +119,23 @@ For prime exponents \(r\), the rank bank also yields exact full-squarefree certi
 Consequently every prime \(r<1229\) gives squarefree \(2^r-1\), and every prime \(r<917\) other than 3 gives squarefree \(2^r+1\). More generally, among primes \(r\le3000\), direct enumeration of zero capacities at ranks \(r\) and \(2r\) gives 217 certified minus values (largest exponent 1489), 209 certified plus values (largest exponent 1493), and 200 certified simultaneous pairs (largest exponent 1459). These are counts of **certified** exponents, not necessarily all squarefree values in that interval. Both the exact checker and independent implementation reproduce these counts. This is finite evidence, not a fixed-sign squarefree-infinitude theorem.
 
 This result does not rule out an infinite covering of actual integer exponents, does not establish the existence of any unknown Wieferich prime, and does not solve either unrestricted fixed-shift case of Erdős #1102.
+
+### 5.5. Exact full-squarefree certificates for all exponent types through 3000
+
+The same verified rank bank gives a substantially larger finite inventory beyond prime exponents. For any \(1\le n\le3000\), a square owner of \(2^n-1\) has period dividing \(n\); one of \(2^n+1\) has period dividing \(2n\) but not \(n\). Consequently every ordinary square owner is an odd prime divisor of \(n\) (its period is \(pd_p\)). Check these primes by exact modular exponentiation modulo their squares, together with both known Wieferich primes 1093 and 3511 independently of whether they divide \(n\). Any positive square witness settles that value as nonsquarefree.
+
+Otherwise, an as-yet unknown Wieferich owner must have an order \(d\ge2\) dividing \(n\) for the minus sign, or dividing \(2n\) but not \(n\) for the plus sign. Every such rank is in the exact bank through 6000. If all those ranks have zero capacity, this is an unrestricted **finite** squarefree certificate for that specific value. A nonzero rank capacity merely leaves it unclassified; it is not evidence of a square divisor.
+
+The results are:
+
+| Classification for \(1\le n\le3000\) | \(2^n-1\) | \(2^n+1\) |
+|---|---:|---:|
+| Certified squarefree | 1418 | 1260 |
+| Explicit square witness | 737 | 724 |
+| Not determined by this rank bank | 845 | 1016 |
+| First undetermined exponent | 1229 | 917 |
+| Largest certified exponent | 2996 | 2994 |
+
+Both signed values are certified squarefree at 874 common exponents. The [complete exact row inventory](../code/dyadic-squarefree-rows-through3000.json) records all three classes for each sign and the shared certified exponents. The [sibling checker](../code/dyadic-squarefree-allrows3000-checker.cjs) reconstructs the same rank capacities from the proved factor bank in Section 5 and reproduces all 6000 classifications; an independent Python modular-power and divisor enumeration agreed row by row. Verify all the bank's primality flags with the primary checker in Section 5 before using the sibling checker; the latter does not repeat the long primality computation. The root independently reran APRCL for all 1274 marked prime pieces at orders through 1228 and verified every product/coprimality condition there, with zero unproved factors large enough to contain an unknown Wieferich square.
+
+The finite classification neither determines the 1861 unresolved signed values nor proves a fixed-sign infinitude statement.
