@@ -213,3 +213,50 @@ Choose \(\gamma\) with \(C/R+\eta<\gamma<1\). Every index
 has a divisor in the required interval by greedy multiplication, with lower exponent \(\gamma-\eta\) (or any slightly smaller fixed \(\xi>C/R\)). For smaller indices down to the lower threshold (7), use (7) since \(\gamma<1\). Thus the whole smooth-index range from (7)'s lower threshold through \((\log d)^C\) has summable supporting-prime harmonic mass, with no support-size bound on \(k\). This permits a largest factor polynomial in \(\log d\), not just in \(\log\log d\). For example, in rank two one may take \(C=3/2,\eta=1/5\).
 
 We again only eliminate these primes in the recurrent row range; without a uniform first-hit estimate the fixed independent-shift problems remain open.
+
+
+## 8. Weighted prime-power selection improves the sparse stretched-index range
+
+The worst-case divisor size used in (2) can be improved by counting large prime-power components with their individual Kummer weights. Fix \(r\ge1\) and an integer \(m\ge\lceil r/R\rceil+1\). For any
+\[
+ 0<\beta<\frac{Rm-r}{m(r+R)},\qquad
+ 0<\eta<\frac{1-\beta}{m},
+ \tag{10}
+\]
+the supporting primes whose indices satisfy
+\[
+ k\le\exp((\log d)^\beta),\qquad
+ P^+(k)\le(\log d)^\eta,\qquad \omega(k)\le r
+\]
+and the lower cutoff in (7) have summable reciprocal ranks. This can exceed the previous combined inequality \((r+R)(\eta+\beta)<R\). For example in rank two with \(r=1,m=2\), we may take \(\beta=0.49,\eta=0.25\); their sum exceeds \(2/3\). No statement is made about smaller indices.
+
+**Proof.** Work on \(Z<d\le2Z\), \(t=\log Z\). The strict inequalities in (10) allow a fixed \(g\) with
+\[
+ m\eta<g<1-\beta,\qquad
+ r\beta<g(Rm-r)/(m+1).
+\]
+Call a full prime-power factor \(q^e\Vert k\) long if \(q^e\ge t^g\). For each long factor put \(h_q=\lfloor g\log t/\log q\rfloor\). We have \(h_q\ge m\) uniformly for large \(t\), \(q^{h_q}\mid k\), and \(q^{h_q}\le t^g\). If there are \(\ell\) long factors (\(1\le\ell\le r\)), select \(j\) to be the largest of these \(\ell\) powers. Then \(j\log(2kj)\ll t^{g+\beta}=o(t)\), and
+\[
+                            j^{-R}\le\prod_{q\ {\rm long}}q^{-Rh_q/\ell}.
+\]
+The harmonic mass bound (6) is therefore available using this weighted divisor rather than its worst-case size.
+
+For one long factor, the number of possible exponents is \(O(t^\beta)\), uniformly. Group its prime base by \(h=h_q\ge m\). In that group \(q>t^{g/(h+1)}\); since \(Rh/\ell>1\), summing even over all integers \(q\) above the lower boundary gives
+\[
+ \sum_{q:\,h_q=h}q^{-Rh/\ell}
+ \ll_{R,r,m} t^{-g(Rh-\ell)/(\ell(h+1))}.
+\]
+This follows by the integral bound for a decreasing power, whose exponent is bounded strictly away from one. The exponent \(g(Rh-\ell)/(\ell(h+1))\) increases with \(h\), and there are at most \(O(\log t)\) groups. Hence the total possible one-factor weighted sum is bounded by
+\[
+              t^{\beta-g(Rm-\ell)/(\ell(m+1))+o(1)}.
+\]
+Multiply these estimates for the \(\ell\) long factors, allowing ordered choices and repetitions only as upper bounds. Each remaining short factor has exponent \(O(\log t)\) and prime base at most \((\log(2Z))^\eta\), so up to \(r-\ell\) such factors have at most \(t^{(r-\ell)\eta+o(1)}\) possibilities. Using \(k/\varphi(k)=t^{o(1)}\) in (6), the resulting block harmonic mass is at most
+\[
+           t^{-1+\ell\beta+(r-\ell)\eta-g(Rm-\ell)/(m+1)+o(1)}.
+ \tag{11}
+\]
+The exponent after \(-1\) is affine in \(\ell\). Its value at \(r\) is negative by the choice of \(g\); at zero it is \(r\eta-gRm/(m+1)<0\), since \(r\le R(m-1)\) and \(\eta<g/m\). Therefore it is bounded by a fixed negative constant throughout \(1\le\ell\le r\). Summing (11) over dyadic ranks proves a summable tail in the long-factor case.
+
+If no factor is long, \(k\le t^{gr}\). Each factor now offers \(t^{\eta+o(1)}\) possibilities, so there are at most \(t^{r\eta+o(1)}\) possible indices. The inequalities imply \((r+R)\eta/R<1\), since \(m\ge r/R+1\). Choose \((r+R)\eta/R<\gamma_0<1\). For \(k\ge t^{\gamma_0}\), the greedy divisor argument provides \(j\le t^{\gamma_0}\) and \(j\gg t^{\gamma_0-\eta}\); the actual conductor bound is \(O(t^{\gamma_0}\log t)=o(t)\) because this part has \(\log k=O(\log t)\). Equation (6) then gives total block mass \(t^{-1+r\eta-R(\gamma_0-\eta)+o(1)}\), again summable. Remaining \(k<t^{\gamma_0}\) above (7)'s lower bound are handled by section 5. This completes the proof.
+
+This weight optimization still addresses only the specified structured residual indices. It is compatible with, but does not settle, the unrestricted high-index and early-phase obstructions.
