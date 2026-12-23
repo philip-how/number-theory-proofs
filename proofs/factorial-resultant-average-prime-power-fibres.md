@@ -98,3 +98,118 @@ The constants are independent of the location of the maximizing interval.
 For a fixed integer shift \(c\), this includes actual exterior square contacts \(p^2\mid n!+c\) with \(n<p\) and \(p\nmid c\), by choosing \(e=2\) and \(a=-c\). The stronger maximum over residue and intervals costs nothing, and any higher common depth consumes proportionally more of the same finite resultant bank. The argument only constrains fibres with at least four rows (and directly all triples of bounded span); it cannot exclude one row per prime, so does not establish fixed-shift squarefree infinitude.
 
 For context on the ordinary distribution problem see Garaev, Luca and Shparlinski, *Character sums and congruences with \(n!\)*, https://arxiv.org/abs/math/0403422, and Klurman and Munsch, *Distribution of factorials modulo p*, https://doi.org/10.5802/jtnb.974. No priority claim is made for the resultant method.
+
+## 5. Fixed polynomial-shift menus, ordinary and prime-power contacts
+
+The resultant argument also works for a finite menu of nonzero fixed integer polynomials \(C_1,\ldots,C_\ell\), without a splitting or irreducibility assumption on the \(C_i\). The same common residue multiplier \(a_p\) may be chosen arbitrarily among the units modulo \(p^e\) at each prime. A row in a physical interval is now occupied if
+\[
+             n!\equiv a_p C_i(n)\pmod{p^e}
+\tag{9}
+\]
+for at least one label \(i\). Such rows have \(C_i(n)\) a unit. Take the maximum over both the interval of length at most \(N\) and the common multiplier \(a_p\), and denote it by \(M_{p,e}^{\mathcal C}(N)\). Then there is a constant \(M_0\) depending only on the fixed menu and, for all sufficiently large \(X\), uniformly in \(e\ge1\) and \(M_0\le M\le N\le2X\),
+\[
+ \#\{X\le p\le2X:M_{p,e}^{\mathcal C}(N)\ge M\}
+ \ll_{\mathcal C}
+ \frac{N^4\log(2N/M)}{eM^5\log X}.
+\tag{10}
+\]
+For \(M>N\) the count is zero. The moment and density-one conclusions in Section 4 therefore hold with constants depending on the menu, replacing a bounded small threshold by a menu-dependent constant. The special choice \(a_p=-1,e=2\) includes every actual square contact to any fixed polynomial translate \(n!+C_i(n)\).
+
+The main additional point is to obtain nonzero resultants for the relevant polynomial products even though their constant terms are no longer \(-1\).
+
+### 5.1. Large irreducible factor, and all other factors are nonphysical
+
+Fix two menu polynomials \(A,B\), and write \(D=\max_i\deg C_i\). For integer \(s\ge1\) set
+\[
+               f_{s;A,B}(T)=P_s(T)A(T-1)-B(T+s-1).
+\tag{11}
+\]
+Its degree is \(s+\deg A\) for sufficiently large \(s\), and its leading coefficient is the fixed leading coefficient of \(A\). We show that for all sufficiently large \(s\), uniformly over the finite list of pairs, it has one primitive irreducible factor \(G_{s;A,B}\in\mathbb Z[T]\) of degree in \([s-D,s+D]\), and all other nonconstant factors are linear \(T+j\) with \(0\le j<s\). These linear roots necessarily satisfy \(B(s-j-1)=0\). The content of \(f_{s;A,B}\) divides the leading coefficient of \(A\), and all linear factors can be chosen monic, so the leading coefficient of the remaining primitive factor also divides that of \(A\). Here and below constants depend only on the finite fixed menu. For \(D=0\) the same argument applies with no nonconstant small factors at all.
+
+First let \(g\) be any nonconstant primitive integer divisor of \(f_{s;A,B}\), of degree \(d\le s-D-1\). At each integer \(-j\) with \(0\le j<s\) and \(B(s-j-1)\ne0\), the integer \(g(-j)\) divides \(-B(s-j-1)\) and hence satisfies \(|g(-j)|\ll_{\mathcal C}s^D\). There are at least \(s-D\) such distinct integers. Choose \(d+1\) of them in sorted order, skipping \(\Delta-1\) eligible points each time, where
+\[
+ \Delta=\left\lfloor\frac{s-D-1}{d}\right\rfloor \ge \frac{s}{4d}
+\]
+for sufficiently large \(s\); their actual integer spacing is at least \(\Delta\). The Lagrange interpolation formula for the leading coefficient gives
+\[
+ 1\le |\operatorname{lc}(g)|
+ \ll_{\mathcal C} s^D\Delta^{-d}
+        \sum_{i=0}^d\frac1{i!(d-i)!}
+ =O_{\mathcal C}\left(s^D\frac{(2/\Delta)^d}{d!}\right)
+ \ll_{\mathcal C}s^D(8\exp(1)/s)^d.
+\tag{12}
+\]
+The last step uses \(d!\ge(d/\exp(1))^d\). For sufficiently large \(s\), (12) is impossible for any \(d\ge D+1\), since the upper bound decreases in \(d\) and its value at \(D+1\) tends to zero. Thus every such divisor has degree at most \(D\).
+
+There can be at most one irreducible factor (counting multiplicity) of degree \(>s-D-1\) because the total degree is at most \(s+D\). The sum of the degrees of all smaller irreducibles, counting multiplicity, is at most \(D\): otherwise some subproduct of them would have degree between \(D+1\) and \(2D\), which for large \(s\) is at most \(s-D-1\), contradicting (12). For \(D=0\), (12) already rules out every nonconstant divisor of degree \(\le s-1\). Hence the large factor must exist and is unique, with degree at least \(s-D\).
+
+Now take any small irreducible primitive factor \(g\) of degree \(1\le d\le D\). For large \(s\), all \(B(s-j-1)\) for \(0\le j\le D\) are nonzero; evaluating at the first \(d+1\) of these points and interpolating every coefficient gives \(\|g\|_\infty\ll_{\mathcal C}s^D\). Consequently every complex root \(\alpha\) of \(g\), and all of its conjugates, have absolute value \(O_{\mathcal C}(s^D)\), by the elementary Cauchy root bound and the integer nonzero leading coefficient.
+
+We claim that \(\alpha\in\{0,-1,\ldots,-(s-1)\}\). Suppose not. Since \(g\) is irreducible, \(g(-j)\ne0\) for each \(0\le j<s\) (a rational root of an irreducible polynomial would force degree one and be \(\alpha\)). The integer \(g(-j)\) has absolute value at least one. Factoring it over complex roots, with the bounds just obtained on its leading coefficient and the other roots, shows
+\[
+             |\alpha+j|\gg_{\mathcal C}s^{-O_D(1)}
+             \quad(0\le j<s).
+\tag{13}
+\]
+Also \(A(\alpha-1)\ne0\): if it vanished, (11) and \(f_{s;A,B}(\alpha)=0\) would force \(B(\alpha+s-1)=0\), which is impossible for large \(s\) since these arguments differ by \(s\) and the roots of the fixed finite menu lie in a common bounded disk. The integer resultant \(\operatorname{Res}(g,A(T-1))\) is then nonzero, so factoring it as \(\operatorname{lc}(g)^{\deg A}\prod_\beta A(\beta-1)\), over all roots \(\beta\) of \(g\), and bounding the other values polynomially in \(s\), gives
+\[
+             |A(\alpha-1)|\gg_{\mathcal C}s^{-O_D(1)}.
+\tag{14}
+\]
+If \(A\) is a nonzero constant this inequality is immediate. The numerator \(B(\alpha+s-1)\) is \(O_{\mathcal C}(s^{O_D(1)})\). Therefore from (11),
+\[
+              |P_s(\alpha)|\ll_{\mathcal C} s^{O_D(1)}.
+\tag{15}
+\]
+
+But the \(k\)-th smallest of the \(s\) distances \(|\alpha+j|\), \(0\le j<s\), is at least \((k-1)/2\) for \(k\ge2\): \(k\) distinct integers in a complex disk of radius \(r\) have real coordinates spanning at least \(k-1\), and at most \(2r\). Together with (13) for the smallest distance this yields
+\[
+             |P_s(\alpha)|
+             \gg_{\mathcal C}
+                  s^{-O_D(1)}(s-1)!/2^{s-1},
+\tag{16}
+\]
+contradicting (15) for large \(s\). This proves the claim. An irreducible primitive polynomial with this integer root is, up to sign, the monic linear factor \(T+j\); substituting into (11) gives \(B(s-j-1)=0\). Thus all small factors are exactly of the required kind, with possible multiplicity allowed.
+
+At any physical start \(u\) for a gap \(s\), \(1\le u\le p-s\). For every such discarded factor \(T+j\) its value \(u+j\) lies in \([1,p-1]\) and is a \(p\)-unit. The polynomial content is likewise a unit for sufficiently large \(p\), since it divides the fixed nonzero leading coefficient of \(A\). Consequently if \(f_{s;A,B}(u)\equiv0\pmod{p^e}\), then
+\[
+                    G_{s;A,B}(u)\equiv0\pmod{p^e}.
+\tag{17}
+\]
+No reduction of the actual prime-power depth occurs.
+
+### 5.2. Resultant height and separated triples
+
+There is a constant \(L\ge2D+1\), depending only on the fixed menu, such that the preceding factorization holds for every \(s\ge L\), and all relevant roots \(\alpha\) of \(f_{s;A,B}\) satisfy \(|\alpha|\ll_{\mathcal C}s\). For the latter bound, let \(R\) contain the roots of all menu polynomials and let \(|\alpha|\ge4(s+R+1)\). Then
+\[
+ |P_s(\alpha)|\ge(|\alpha|-s)^s,\qquad
+ \left|\frac{B(\alpha+s-1)}{A(\alpha-1)}\right|
+       \ll_{\mathcal C} (1+|\alpha|)^D,
+\]
+because the numerator is of degree \(\le D\), the denominator is bounded below by the absolute leading coefficient of \(A\) times \((|\alpha|-1-R)^{\deg A}\), and the shifts have size at most \(s\). For all sufficiently large \(s\) these two estimates contradict (11) at a root. Hence the root bound follows, including roots of the large factor.
+
+For \(L\le s<t\le H\) with \(t-s\ge L\), and arbitrary labels \(a,b,c\), the two irreducible primitive polynomials \(G_{s;C_a,C_b}\) and \(G_{t;C_a,C_c}\) have different degrees: the latter is at least \(t-D>s+D\), whereas the former is at most \(s+D\). Their integer resultant is thus nonzero. Both leading coefficients are bounded in terms of the fixed menu, all roots have absolute value \(O_{\mathcal C}(H)\), and both degrees are \(O_{\mathcal C}(H)\). By the product formula over pairs of roots the logarithm of the absolute resultant is \(O_{\mathcal C}(H^2\log(2H))\). Multiplying over the \(O_{\mathcal C}(H^2)\) separated gap and label patterns gives an integer resultant bank with logarithm
+\[
+                     O_{\mathcal C}(H^4\log(2H)).
+\tag{18}
+\]
+
+Suppose the rows \(u-1,u+s-1,u+t-1\) satisfy (9), with labels \(a,b,c\) and a common multiplier \(a_p\), and with both successive gaps at least \(L\). Canceling the first factorial contact, using the common multiplier and unit shift values, gives exactly
+\[
+ f_{s;C_a,C_b}(u)\equiv f_{t;C_a,C_c}(u)\equiv0
+                 \pmod{p^e}.
+\]
+By (17) the same holds for the two large factors. The determinant argument of Section 3 applies to them: for each fixed pattern and prime, \(k\) distinct physical starts have distinct residues and consume at least \(ek\) resultant valuation. For sufficiently large \(p\) their leading coefficients are units, so \(k\) is at most the smaller degree by reduction modulo \(p\); this verifies the Vandermonde completion's degree hypothesis. Thus the total number of separated labeled triples of span at most \(H\), across all primes in the dyad and all common multipliers, is bounded by
+\[
+                 O_{\mathcal C}(H^4\log(2H)/(e\log X)).
+\tag{19}
+\]
+For a fixed \(p,u,s,t,a,b,c\), the common multiplier \(a_p\) is uniquely determined by \((u-1)!/C_a(u-1)\) modulo \(p^e\) if the first label qualifies. Therefore no extra factor for the multiplier is needed.
+
+### 5.3. Packing
+
+If \(M_{p,e}^{\mathcal C}(N)\ge M\), choose \(M\) occupied rows in one interval and one witnessing label per row for the common multiplier. Greedily retain the earliest row, then remove it and every row less than \(L\) physical positions later, and repeat. Each retained row consumes at most \(L\) original rows; hence at least \(R\ge M/L\) remain, all successive gaps at least \(L\).
+
+For \(M\ge4L\), the consecutive-triple packing in Section 4 gives at least \(R/4\ge M/(4L)\) separated triples of span at most \(\lceil8N/R\rceil\le\lceil8LN/M\rceil\). Equation (19) now proves (10), with a constant depending only on the menu. The same local tail normalization and moment integration apply after ignoring \(M<4L\). Also if \(H^4\log(2H)=o(eX)\), then on a relative density-one set of primes there is no such separated triple of span at most \(H\), so the greedy argument shows every common-multiplier menu fibre has at most \(2L\) occupied rows in every physical interval of \(H+1\) consecutive rows.
+
+This is a theorem for actual simultaneous contacts with a *fixed* finite menu of polynomial shifts (and an arbitrary common unit multiplier). The earlier aggregate moving-polynomial digit theorem has different strength and allows p-dependent coefficients, but is only a necessary digit condition. Neither theorem rules out an isolated square owner of a fixed shift.
