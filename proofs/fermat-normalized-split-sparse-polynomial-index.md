@@ -208,3 +208,33 @@ then again the actual prime-rank exception count has a power saving and summable
 If \(\alpha<(2j-1)/(2j+1)\), choose \(\beta\) strictly between \(\alpha/(2-1/j)\) and \(j(1-\alpha)/2\) with \(\beta\le\alpha\); then (13) holds for some fixed sufficiently small \(\eta>0\). This improves the \(j\)-full index range of §4 from \(j/(j+2)\) up to \((2j-1)/(2j+1)\) when the specified \(j\)-full component lies in sufficiently small polynomial prime factors. It also handles indices with arbitrary remaining factors, provided their restricted component exceeds the selected threshold.
 
 These selected-divisor improvements still use the same Dedekind GRH, and all the strict-margin statements pass to finite palettes. The unrestricted high, rough index remains outside the theorem.
+
+
+## 6. Thin large components of the full-index menu
+
+There is a complementary useful range, particularly for moderate large-component thresholds, which keeps the full-index sieve rather than selecting a shorter divisor. Fix \(0<\beta\le\alpha<1\), \(0\le\rho<1\). Let \(\mathcal A_R\subset[R^\beta,R^\alpha]\) satisfy
+\[
+ \#\{a\in\mathcal A_R:a\le T\}\le R^{o(1)}T^\rho
+           \quad(R^\beta\le T\le R^\alpha),
+\tag{14}
+\]
+with the \(o(1)\) uniform in \(T\). Consider *all* indices \(k\le R^\alpha\) divisible by some \(a\in\mathcal A_R\), with no condition on the cofactor \(k/a\). If
+\[
+                       \tfrac32\alpha-\beta(1-\rho)<\tfrac12,
+\tag{15}
+\]
+then the actual primitive prime-rank exception count in a dyad has a power saving and the exceptional ranks have summable reciprocals.
+
+Indeed dyadic summation inside \([R^\beta,R^\alpha]\) in (14) gives
+\[
+ \sum_{a\in\mathcal A_R}\frac1a\le R^{-\beta(1-\rho)+o(1)}.
+\]
+The index union has cardinality at most \(\sum_{a\in\mathcal A_R}R^\alpha/a\), hence square-root mass at most \(R^{3\alpha/2-\beta(1-\rho)+o(1)}\). This meets (1) with fixed positive \(\delta\) by (15). The weighted sum also has a power saving. With \(f(k)=(k/\varphi(k))^2\), submultiplicativity \(f(ab)\le f(a)f(b)\) follows from its Euler factors depending only on prime support. The standard elementary bound \(f(a)=a^{o(1)}\) is uniform here for \(a\le R^\alpha\), e.g. by the usual logarithmic upper bound from Mertens on \(a/\varphi(a)\). Since \(\sum_{v\le R^\alpha}f(v)/v\ll\log(2R)\) by (7),
+\[
+ W_R\le\sum_{a\in\mathcal A_R}\frac{f(a)}a
+                     \sum_{v\le R^\alpha/a}\frac{f(v)}v
+      \le R^{-\beta(1-\rho)+o(1)} .
+\]
+Now (2) gives a fixed power saving, since \(\beta(1-\rho)>0\).
+
+For example the full \(j\)-full component of \(k\) (all prime powers of exponent at least \(j\), with no bound on their primes) meets the divisor condition if it is at least \(R^\beta\). The \(j\)-full counting bound gives \(\rho=1/j\); the unrestricted large powerful component is excluded in the range (15). Likewise a \(y\)-smooth component at least \(R^\beta\), \(y=(\log R)^b\), gives (14) with \(\rho=\max(1-1/b,0)\) by the Rankin proof of (8), uniformly in the indicated \(T\) range. This extends the smooth-core condition (11) for some parameters: for example if \(\alpha=2/5\) and \(b\le1\), (15) allows every fixed \(\beta>1/10\), whereas (11) requires \(\beta>1/5\). One may use either criterion, whichever is stronger for the chosen parameters. These bounds concern actual primitive prime ranks under the same GRH hypothesis, including every actual depth-two owner in the removed index families.
