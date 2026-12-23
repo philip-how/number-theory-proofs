@@ -151,3 +151,15 @@ With 35 base prime factors and at least 26 selected, the [lower AVX-512 generato
 ```
 
 Its internal-prime checks were independently verified by exact Python arithmetic. Both exterior all-row algorithms find the same square witness at `p=8191,n=8093`; a separate exact reduction modulo p³ gives residue 75009393758, nonzero but divisible by p². Thus this 27-factor candidate is not all-good. The expanded rich search now has 44 distinct candidates, 21 of which survive the full one-million exterior cutoff; the largest surviving factor count remains 26 within this search. No maximality outside these finite ranges is claimed.
+
+### Further exact certificates and first 163-bank candidate
+
+The new 25-factor survivor and the earlier 24-factor survivor now have separate unrestricted [81-row ECPP certificates](../checks/factorial-c110663255686053124360074415161105540837088566365-rows-81-ecpp.gp) and [81-row ECPP certificates](../checks/factorial-c4542519168870638930067113022420280919332593317-rows-81-ecpp.gp), respectively. They store 224 and 218 primality certificates; SHA-256 values are `3ac818f3bd72570d03a0239805cc91f08f8f455d752619b6f4cc38a2c121e684` and `872ca2d61a53d4c5abe75dd860113002173a0015e1e2f7f011a1700832ea0fcd`. Both were verified by executing the static GP program and checking committed bytes.
+
+The first valid internal candidate from the upper 163-bank search (36 base primes, at least 27 selected, single multiplier above 200,000) has 28 distinct prime factors:
+
+```
+11618706606310410911672333625395163110109431839260207313 12309216737641909085650044152201193459613362643471 943903 28
+```
+
+Exact Python verification checked 1,936,873 internal recurrences. Both independent exterior algorithms reject it at `p=34679,n=9134`; the residue modulo p³ is 18388259196890, which has exact valuation two. This is an additional rejected candidate, not a completed census of the upper 163 bank.
