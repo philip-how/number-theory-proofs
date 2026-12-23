@@ -232,3 +232,90 @@ The construction is triggered by a genuine exterior repeated prime of \(n!+c\), 
 The separate [common-denominator companion-independence theorem](factorial-common-denominator-companion-independence.md) proves a smaller independent family and nonmaximal tensor-order class constraints by a wholly elementary argument, without the named abc input. It is not needed for the exponential maximal-ring theorem above.
 
 The [exact finite checker](../checks/factorial-affine-companion-fields.cjs) verifies the signed identity, exact square removal, gcd identity and quadratic splitting in 600 finite companion instances, the support-at-most-two and covering-rank argument in 872 odd-prime parity rows, and the sign-vector norm-image size in 780 small cyclic-modulus menus. Its six actual owner examples include negative shifts and the odd-depth owner \(43^3\mid15!+2\). The JS calculations passed with exact BigInt arithmetic in V8; these are illustrative finite tests of the identities and linear algebra, not a substitute for the asymptotic proof or a computational check of abc.
+
+
+## 8. Stronger prime-coefficient pivots: unconditional independent banks, and exponent below \(1/3\) for maximal-ring orders
+
+This alternate bank replaces the affine progression of all integer parameters by a set of prime coefficients. It gives a stronger independence result, and with the same named abc input improves the exponential family in (1) from \(a<1/4\) to \(a<1/3\). The individual fields need not occur in the progression (7). The original proof remains valid.
+
+### 8.1. Independence alone is unconditional
+
+At an actual owner take \(p,u,Q,T,s\) as before, but the following argument only needs the exact pair data \(u=p^k,\ p\nmid Q,\ T=u^2Q,\ s=\pm1\). Choose an integer \(H>2p\), and take the rational primes \(H/2<\ell\le H\) not dividing \(Q\). All exceed \(p\). At least half lie in one of the two Legendre symbol classes modulo \(p\). Keep a majority class, and choose \(1\le d_0<p\) such that
+\[
+ \left(\frac{-sQd_0}{p}\right)=\left(\frac{\ell}{p}\right)
+\]
+for that class. For each retained prime \(\ell\) put
+\[
+ d_\ell=d_0\ell,\quad M_\ell=d_\ell T-s,\quad
+ Q_\ell=d_\ell Q,\quad R_\ell=M_\ell Q_\ell. \tag{21}
+\]
+Thus \(M_\ell+s=u^2 Q_\ell\), \(\gcd(M_\ell,Q_\ell)=1\), and \(p\nmid R_\ell\), \((R_\ell/p)=1\), just as in (8). All the parameters satisfy \(d_\ell<pH\).
+
+The coefficient prime \(\ell\) appears to valuation one in its own \(d_\ell\); it divides neither \(Q\) nor \(d_0\), and it does not divide \(M_\ell\). It divides no other coefficient \(d_{\ell'}\). Moreover it can divide at most one \(M_{\ell'}\): since \(\ell\nmid d_0T\), the relation \(M_{\ell'}\equiv0\bmod\ell\) specifies one residue class for \(\ell'\), and the width of the coefficient-prime interval is \(H/2<\ell\). Hence its odd-valuation row on the squareclasses of all the \(R_{\ell'}\) has at most two nonzero entries and always contains its own column. These rows cover the columns. As in Section 6, their rank over \(\mathbb F_2\) is at least half the number of retained primes. Select independent columns.
+
+Explicitly, if \(N_H=\pi(H)-\pi(H/2)\) and \(b_H=\#\{\ell>H/2:\ell\mid Q\}\), there are at least \((N_H-b_H)/4\) independent squareclasses (with the integer rank interpreted via rounding). Here \(b_H\le\log Q/\log(H/2)\). No abc input is used for this independence. The real quadratic fields all split at \(p\), and the canonical primitive norm gap gives the class-order bound in their explicit, possibly nonmaximal quadratic orders:
+\[
+ \operatorname{ord}_{\operatorname{Pic}(\mathbb Z[\sqrt{R_\ell}])}
+                   [\mathfrak p_\ell]\ \ge\
+ \frac{\log((2u-1)Q_\ell-s)}{\log p}
+ \ \ge\ \frac{\log Q_\ell}{\log p}. \tag{22}
+\]
+Here \(\mathfrak p_\ell\) denotes either orientation over the single actual rational prime \(p\); a generator of a pure power would be primitive and could not have either exceptional absolute norm \(1,Q_\ell\). Also \(Q_\ell>1\), so the full unconditional [tensor ring-class kernel theorem](factorial-tensor-picard-kernel.md) applies.
+
+For instance, for an actual polynomial-height bounded-depth owner \(p\le n^B,\ 2\le e\le E\), one can use \(H=\lfloor n^{B+1}\rfloor\). The prime number theorem yields \(h\gg_B n^{B+1}/\log n\) independent companions with \(\log d_\ell=O_B(\log n)\) and explicit-order class orders \(\ge(1/B-o(1))n\). This is an unconditional alternate bank to the [common-denominator Taylor argument](factorial-common-denominator-companion-independence.md), with larger allowed coefficient multipliers. More generally, \(H=\lfloor F\rfloor\) is available at every sufficiently large actual owner of any height because \(p^2\mid S\) implies \(p\le\sqrt S\); then \(h\gg F/\log F\), but the allowed multipliers and field discriminants are much larger, and (22) need not be as strong at very high owners. These statements concern explicit-order class groups, not maximal-order bounds.
+
+### 8.2. Improved exponential maximal-ring bound under the named abc input
+
+Fix any \(0<a<1/3\), and take \(H=\lfloor F^a\rfloor\). With the named checked abc input from Section 1, (4)--(5) imply \(p=\exp(o(L))\), so \(H>2p\) for sufficiently large \(n\). Also \(b_H=O_a(1)\). The prime number theorem and the majority selection thus give at least \((1/4-o(1))H/\log H\) retained coefficient primes of (21).
+
+We need regularity on this sparse prime subset to apply (18). The coefficient and cofactor square contamination is automatically small:
+\[
+ \log(Q_\ell/\operatorname{rad}Q_\ell)
+ \le \log(Q/\operatorname{rad}Q)+\log d_0=o(L).
+ \tag{23}
+\]
+Indeed \(\ell\) is coprime to \(d_0Q\); multiplying by \(\ell\) increases both the integer and its radical by the same factor. The largest square divisor of \(Q_\ell\) thus has logarithm \(o(L)\) uniformly.
+
+For the remaining gcd condition, use a second moment over **all** integers \(1\le j\le H\). Define
+\[
+ G(j)=\log\gcd(F,d_0j-p^\nu)
+       =\sum_{q\le n}(\log q)\sum_{b=1}^{v_q(F)}
+                         \mathbf1_{q^b\mid d_0j-p^\nu}.
+\]
+We take the usual positive gcd even if an argument is negative. If \(q\mid d_0\), then \(q\ne p\) and the indicators vanish because \(q\nmid p^\nu\). For any other \(q\le n\), the progression is invertible modulo \(q^b\). For two indicators at distinct primes the joint count is at most \(H/(q^br^c)+1\) by the Chinese remainder theorem; at the same prime the count is at most \(H/q^{\max(b,c)}+1\). It follows that
+\[
+ \frac1H\sum_{j\le H}G(j)^2
+ \le \left(\sum_{q\le n}\frac{\log q}{q-1}\right)^2
+       +\sum_{q\le n}(\log q)^2
+                     \sum_{b,c\ge1}q^{-\max(b,c)}
+       +\frac{L^2}{H}
+ =O((\log n)^2+L^2/H). \tag{24}
+\]
+Indeed the same-prime double series is \(\sum_{m\ge1}(2m-1)q^{-m}=(q+1)/(q-1)^2=O(1/q)\), and \(\sum_{q\le n}(\log q)^2/q=O((\log n)^2)\). The count-error term is bounded by the square of \(\sum_q v_q(F)\log q=L\). All constants are independent of the Legendre choice \(d_0\).
+
+By (24) the number of integers \(j\le H\) with \(G(j)>Ln^{-1/4}\) is
+\[
+ O(Hn^{-3/2}+n^{1/2})=o(H/\log H),
+\]
+using \(L\sim n\log n\). Discarding these indices loses only \(o(H/\log H)\) of the retained primes. For every remaining \(\ell\), \(d_\ell=d_0\ell\) is prime to \(p\) and exceeds \(p\); hence
+\[
+ \gcd(d_\ell F,d_\ell-p^\nu)=\gcd(F,d_\ell-p^\nu)
+\]
+and its logarithm is \(o(L)\) by the selection. The exact additive relation (10) with \(d_\ell\) in place of \(d_j\) still holds, and \(\log d_\ell\le(a+o(1))L\). Applying the identical abc estimate of Section 4 gives
+\[
+ \log\operatorname{sf}(M_\ell)\ge(1-3a-o(1))L.
+\]
+Combining (23), (5), and the maximal-order transfer (18) proves
+\[
+ r_\ell\log p\ge(1-3a-o(1))L
+\]
+on every remaining prime index. This coefficient is positive for \(a<1/3\); the argument makes no claim at the endpoint \(a=1/3\).
+
+The prime-coefficient parity rows of Section 8.1 still cover every remaining column and have support size at most two. Selecting independent columns therefore gives
+\[
+             h\ \ge\ (1/8-o(1))\frac{F^a}{\log(F^a)}
+             \qquad(0<a<1/3). \tag{25}
+\]
+Equations (2)--(3) and the distinction of the prime classes in the maximal-order compositum hold with this stronger family. Its explicit tensor orders also have all the relative Picard-kernel conclusions of the linked tensor theorem, and the maximal-ring fundamental-unit bonus there follows from \(1-3a>0\).
+
+The independence argument is separate from the abc height estimate. It uses coefficient-prime pivots, not a lower bound on the total parity mass of the \(M_\ell\) to force pivots above \(H\). This is why the exponent \(1/4\) barrier of Section 6 is removed. It still supplies no contradictory upper bound on these class groups and no singleton exclusion.
