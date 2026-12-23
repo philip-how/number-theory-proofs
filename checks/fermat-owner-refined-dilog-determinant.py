@@ -72,3 +72,57 @@ det_fourier=prod(lambdas)%p
 assert all(lambdas)
 assert Q2==487 and det==det_fourier==258
 print(f"p={p}, D={D}, |H|={len(H)}, Q2={Q2}, det={det}, Fourier det={det_fourier}")
+
+
+# Small genuine singular moving-base example and second moment.
+from math import comb, factorial
+p0,A0,D0=7,68,6
+assert A0%17==0 and A0%(17*17)!=0
+assert pow(A0,D0,p0)==1 and all(pow(A0,j,p0)!=1 for j in range(1,D0))
+assert A0*A0-A0+1==4557==7**2*3*31
+q2=(pow(A0,p0-1,p0**3)-1)//p0**2
+assert q2==4
+x=pow(A0,4,p0)
+assert x==2
+L2=sum(pow(x,j,p0)*pow(j*j,-1,p0) for j in range(1,p0))%p0
+L3=sum(pow(x,j,p0)*pow(j**3,-1,p0) for j in range(1,p0))%p0
+first_off=L2*pow(1-x,-1,p0)%p0
+second_off=L3*pow(factorial(4)*(1-x),-1,p0)%p0
+second_diag=pow(2880,-1,p0)
+assert (L2,L3,first_off,second_diag,second_off)==(3,2,4,5,4)
+assert (q2+first_off)%p0!=0 and (q2-first_off)%p0==0
+assert (second_diag-second_off)%p0==1
+
+# Independently recompute the leading coefficients by multiplying
+# truncated polynomials over F_7, without Bernoulli or finite-log formulas.
+def mul(a,b,n):
+    out=[0]*(n+1)
+    for i,x in enumerate(a):
+        for j,y in enumerate(b):
+            if i+j<=n:
+                out[i+j]=(out[i+j]+x*y)%p0
+    return out
+
+def power(a,k,n):
+    out=[1]+[0]*n
+    while k:
+        if k&1:
+            out=mul(out,a,n)
+        a=mul(a,a,n)
+        k//=2
+    return out
+
+for k,n,v in ((1,5,first_off),(2,4,second_off)):
+    t=x*pow(x-1,-1,p0)%p0
+    f=[1]+[0]*n
+    for j in range(p0):
+        g=[1]+[(t*comb(j,r))%p0 for r in range(1,n+1)]
+        f=mul(f,power(g,j**k,n),n)
+    assert f==[1]+[0]*(n-1)+[v]
+n=4
+f=[1]+[0]*n
+for j in range(1,p0):
+    g=[comb(j,r+1)*pow(j,-1,p0)%p0 for r in range(n+1)]
+    f=mul(f,power(g,j*j,n),n)
+assert f==[1]+[0]*(n-1)+[second_diag]
+print(f"A0={A0}, p={p0}, D={D0}, Q2={q2}, first row={(q2,first_off)}, second row={(second_diag,second_off)}")
