@@ -205,3 +205,83 @@ One can vary these outcomes independently by moving the base. For a fixed odd \(
 Thus the diagonal digit runs bijectively through \(\mathbb F_p\), whereas the off-diagonal matrix depends only on \(g\). Its trivial-character vector is an eigenvector, with eigenvalue the row sum, so by choosing the negative off-diagonal row sum as the diagonal digit one always obtains a singular matrix. If this digit is nonzero, the depth is exactly two; if it is zero, lift the Teichmüller residue mod \(p^4\) and add \(p^3 s\) for any nonzero \(s\bmod p\) to give exact depth three. The latter is always less than \(p\) because \(D>2\) forces \(p\ge5\). Conversely the determinant is a monic polynomial of degree \(|H|=\varphi(D)<p-1\) in the diagonal digit, so among the \(p-1\) nonzero digits there is one giving a nonzero determinant and exact depth two. For any finite collection of defining primes, choices of residues modulo \(p^4\) at the distinct primes can be combined by the Chinese remainder theorem; imposing in addition \(A_0\equiv q_0\bmod q_0^2\) at an auxiliary distinct prime ensures \(v_{q_0}(A_0)=1\), so the resulting positive integer base is not a \(p\)-th power for any defining prime. This prescribes the singular or invertible behavior of these relative class-field quotients independently at the chosen actual owners of the moving base.
 
 This moving-base flexibility explains why the order, the condition of a Wieferich hit, and the abstract degree of the refinement alone cannot force its unramified quotient to vanish. It is a separate statement about variable \(A_0\), not about the fixed base \(2\), and does not solve any fixed-shift squarefree-infinitude question.
+
+
+## 7. Higher first-layer moments and the exact rank of the singular example
+
+For \(u=1\) one can sharpen the crude Jordan bound by using higher moments. We state a necessary condition for moments \(2\le k\le p-3\); it applies also to the generalized integer base of §6. Put \(n=p-1-k\), so \(2\le n\le p-3\), and let \(B_n\) denote the Bernoulli numbers in the convention \(z/(e^z-1)=\sum_{r\ge0}B_r z^r/r!\). Define \(\mathscr L_{\ell,p}(x)=\sum_{j=1}^{p-1}x^j/j^\ell\) and the convolution matrix \(\mathcal D_k=(F_k(ba^{-1}))_{a,b\in H}\), where
+\[
+ F_k(1)=-\frac{B_n}{n\,n!}\pmod p,\qquad
+ F_k(a)=\frac{\mathscr L_{k+1,p}(A_0^{a-1})}
+                       {n!\,(1-A_0^{a-1})}\quad(a\ne1).
+\]
+Here \(A_0=2\) in the original base, and all denominators are prime to \(p\): the Bernoulli coefficient up to this degree is obtained by inverting the formal series \((e^z-1)/z\), whose factorial denominators through degree \(n\) are prime to \(p\). Set \(\mathcal D_1=\mathcal D\).
+
+For every \(e\ge1,v\ge e+1\), if \(p^{e-1}x\) is an everywhere-unramified relative radical class with a homogeneous representative \(x_{a,j}=c_a j^k\) mod \(p\), \(1\le k\le p-3\), then
+\[
+                         \mathcal D_k c=0.                    \tag{3}
+\]
+The same necessary condition applies to all-\(p\)-split classes. For \(k=1\) this is §4, and is sufficient for that moment by §5.
+
+For \(k\ge2\), the local argument of §1 applies with a tame generator \(\sigma_t:\zeta_{p^v}\mapsto\zeta_{p^v}^t\), where \(t\) is primitive mod \(p\), in place of inversion. Since the old radicands are rational at each orientation, subtraction of the original relation again makes \(\sigma_t(A)/A\) a local unramified \(p\)-class over \(E_v\). At any orientation with the rational root \(\theta=\theta_0\), the weighted product \(A=\prod_{a,j}\beta_{a,j}^{c_a j^k}\) satisfies
+\(\sigma_t(A)\equiv A^{t^{-k}}\bmod E_1^{\times p}\) by reindexing \(tj\) modulo \(p\). Now \(1\le k<p-1\) gives \(t^{-k}-1\ne0\) in \(\mathbb F_p\), so \(A\)'s own \(p\)-th-root extension over \(E_v\) is unramified. This works at arbitrary \(e\) by the same order-\(p\) radical reduction as in §1; it does not require inversion to change an even moment's sign.
+
+At a non-owning label, remove the rational factor \(b_0^{\sum j^k}\) (a \(p\)-th power because \(\sum_{j=0}^{p-1} j^k=0\bmod p\)). In the notation of §3, truncate formal logs modulo \(\pi^{n+1}\); the sum of \(j^{k+r}\) for \(1\le r\le n\) vanishes except \(r=n\), where it is \(-1\). The same formal calculation now gives leading coefficient \(-L_n(t)/n!\), with
+\[
+ -L_n(t)=\sum_{r\ge1}r^{n-1}x^r
+    =\mathscr L_{k+1,p}(x)/(1-x)
+\]
+at \(x\in\mathbb F_p^\times\setminus\{1\}\), by \(n-1=p-2-k\equiv-(k+1)\pmod{p-1}\). This gives the non-owning entry of \(F_k\), with all previous coefficients zero.
+
+At the owning label, remove the Teichmüller factor from the weighted product as before, and factor the remaining terms into \(1-\zeta_p^j\) and \(1+\delta/(1-\zeta_p^j)\), \(1\le j<p\). The latter corrections have valuation at least \(p-2\), so are irrelevant modulo \(\pi^{n+1}\) since \(n\le p-3\). Write
+\[
+ \prod_{j=1}^{p-1}(1-\zeta_p^j)^{j^k}
+   =\Big(\prod_{j=1}^{p-1}(-j)^{j^k}\Big)
+      \pi^{\sum_{j=1}^{p-1}j^k}
+      \prod_{j=1}^{p-1}
+             \left(\frac{(1+\pi)^j-1}{j\pi}\right)^{j^k}.
+\]
+The uniformizer exponent is divisible by \(p\), hence its factor is a \(p\)-th power. The rational factor on the right is a \(p\)-adic unit; after removing its rational Teichmüller residue it is 1 mod \(p\), so contributes nothing modulo \(\pi^{n+1}\) (here \(w(p)=p-1>n\)). In the truncated formal ring set \(z=\log(1+T)\). Factor the last quotient as
+\[
+ \frac{(1+T)^j-1}{jT}
+       =\frac{e^{jz}-1}{jz}\cdot\frac{z}{T}.
+\]
+Both factors have constant term 1. The common factor \(z/T\) vanishes from the weighted log modulo \(p\) by \(\sum j^k=0\). The identity
+\[
+ \log\frac{e^z-1}{z}
+       =\frac z2+\sum_{r=2}^{n}\frac{B_r}{r\,r!}z^r
+         \pmod{z^{n+1}}
+\]
+follows by differentiating: \(e^z/(e^z-1)-1/z=1/2+\sum_{r\ge2}B_r z^{r-1}/r!\). Weighting the expansion with \(j^k\) again kills all coefficients below \(n\), and at degree \(n\) gives \(-B_n/(n n!)\), as \(\sum j^{k+n}=-1\bmod p\). This proves the owning entry with its sign, after the stated removals.
+
+It follows that the full product at orientation \(a\) has unit representative \(1+(\mathcal D_k c)_a\pi^n\bmod\pi^{n+1}\). As in §2, an unramified \(p\)-class over \(E_v\) would be represented over \(E_1\) by \(1+d'\pi^p\) times a root of unity and a \(p\)-th power. This has no nonzero leading coefficient at degree \(2\le n<p-1\), since \(p\)-th principal-unit powers have valuation at least \(p\) in their difference from one, and nontrivial \(p\)-torsion would give a degree-one coefficient. Thus \((\mathcal D_k c)_a=0\) at every orientation, establishing (3).
+
+There is a convenient exact consequence for the singular example \(A_0=68,p=7,D=6,u=1\). More generally, for \(u=1\), identify each coefficient block of \(V_1/W_1\) with functions on \(\mathbb F_p\) modulo constants, uniquely represented by polynomials in \(j\) of degrees \(1,\ldots,p-1\) with zero constant term. The finite tame multipliers \(t\) act on the \(j^k\) line by \(t^{-k}\); these \(p-1\) characters are distinct over \(\mathbb F_p\). The order-\(p\) radical submodule of either relative unramified or split subgroup is stable under these multipliers (global automorphisms fixing \(\theta,\zeta_D\) and multiplying \(\zeta_{p^v}\) by a suitable exponent), under \(H\) relabeling the \(a\)-coordinates, and under translation in \(j\). Thus it decomposes by degree \(k\) and, after scalar extension to \(\overline{\mathbb F}_p\), by the characters \(\chi\) of \(H\); each degree-character line has multiplicity one. (The group \(H\) has order prime to \(p\), so it is semisimple.) If a degree-\(k\) character line occurs, subtracting its translate lowers the polynomial degree to \(k-1\) with nonzero leading coefficient \(\pm k\), and projecting to this distinct multiplier character shows that the degree-\((k-1)\) line of the same \(H\)-character occurs, provided \(k>1\). Consequently the degree support of each \(H\)-character is an initial interval (possibly empty), and (3) must hold on each of its moment lines with \(k\le p-3\).
+
+For \(A_0=68,p=7\), \(H=C_2\) has two characters already over \(\mathbb F_7\). The first moment matrix has diagonal and off-diagonal entries 4, so its trivial-character eigenvalue is \(8=1\bmod7\) and its sign-character eigenvalue is 0. The sign-character first moment occurs by §5. At the second moment \(n=4\), the owning coefficient is
+\[
+          -B_4/(4\cdot4!)=1/2880=5\bmod7,
+\]
+while the non-owning coefficient is \(\mathscr L_{3,7}(2)/(4!(1-2))=2/(-24)=4\bmod7\). The sign-character eigenvalue is therefore \(5-4=1\bmod7\), nonzero. No degree-two sign line can occur by (3), and no higher sign line can occur by the translation argument. The trivial character has no degree-one line and therefore no higher line. We obtain the exact conclusion
+\[
+ \boxed{\operatorname{rank}_7
+       \operatorname{Gal}(M_{v,e}^{\mathrm{ur}}/L_{v,e})
+       =\operatorname{rank}_7
+       \operatorname{Gal}(M_{v,e}^{\mathrm{spl}}/L_{v,e})
+       =1\quad(e\ge1,\ v\ge e+1)}
+\]
+for this explicit singular owner of the moving base \(68\). Here the \(7\)-rank is the dimension of the order-7 subgroup, equivalently the minimal number of generators of the finite abelian 7-group.
+
+In fact a general exponent bound for small-rank relative radical subgroups makes these two groups exactly \(C_7\). Let \(K\subset V_e/W_e\) be any translation-stable subgroup of finite \(p\)-rank \(r<p-1\), now allowing any \(N=p^u\), and write \(T\) for its cyclic translation operator. The translation norm \(1+T+\cdots+T^{N-1}\) kills the whole quotient \(V_e/W_e\) because summing cyclic translates produces a vector constant in each \(j\)-block. Hence
+\[
+                      \prod_{s=1}^u\Phi_{p^s}(T) K=0.
+\]
+For each \(s\), the quotient \(K/\Phi_{p^s}(T)K\) is a finite module over the discrete valuation ring \(\mathbb Z_p[X]/\Phi_{p^s}(X)=\mathbb Z_p[\zeta_{p^s}]\), with uniformizer \(\varpi=\zeta_{p^s}-1\) and ramification index \(e_s=(p-1)p^{s-1}\). Its \(p\)-rank is at most \(r\), since it is an abelian quotient of \(K\). Each elementary cyclic module \(\mathcal O/(\varpi^\ell)\) over this ring has \(p\)-rank \(\min(\ell,e_s)\), as its quotient by \(p\) has that dimension over the residue field \(\mathbb F_p\). Since \(r<p-1\le e_s\), every nonzero component has \(\ell<e_s\), so is killed by \(p\). This proves \(pK\subset\Phi_{p^s}(T)K\) for every \(s\). The polynomials commute, so iterating these inclusions gives \(p^u K\subset\prod_{s=1}^u\Phi_{p^s}(T)K=0\). Thus its exponent divides \(p^u\).
+
+In the example \(A_0=68,p=7,u=1\), both relative radical subgroups have rank one \(<p-1\), and the exact exponent therefore divides \(7\). Their nontriviality and duality prove
+\[
+ \boxed{\operatorname{Gal}(M_{v,e}^{\mathrm{ur}}/L_{v,e})
+        \ \cong\ \operatorname{Gal}(M_{v,e}^{\mathrm{spl}}/L_{v,e})
+        \ \cong\ C_7 \qquad(e\ge1,\ v\ge e+1).}
+\]
+Since the split quotient field is contained in the unramified quotient field and both now have degree 7, they are the same field. The fixed-base result at \(1093\) remains the zero-group conclusion (1). No claim about eliminating any isolated primitive square divisor is made.
