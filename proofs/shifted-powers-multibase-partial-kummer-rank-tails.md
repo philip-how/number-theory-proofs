@@ -184,3 +184,32 @@ Choose a fixed \(D>1+R/c+2\) and the transition \(J=t/L^D\). For all indices \(k
 By (6), the mass per index is \(O_{\boldsymbol a}((1+\log t)/(t j^R))\). Multiplication by the entropy count \(A\) bounds the total harmonic mass on the large-index block by \(O(t^{-1}\exp(-\kappa' L/M))\) for any fixed \(\kappa'<\kappa\); the factor \(L\) and the divisor-overshoot loss \(O(\log L)\) vanish into the negative term of size \(L/M\). Summing the dyadic blocks, equivalently integrating in \(L=\log t\), gives the faster tail \(O(\exp(-c_1\log\log T/\log_3 T))\) with any sufficiently small \(c_1>0\). Together with section 5 this proves the assertion.
 
 As before, the entropy and degree bounds only show summability in the displayed index classes. They do not control every supporting prime, all bounded indices, or early hits beyond the row horizon.
+
+
+## 7. All polylogarithmic indices with a moderate divisor; polynomial prime-factor bound in \(\log d\)
+
+The role of smoothness is only to ensure a suitable partial divisor. In rank \(R\ge2\), fix \(0<C<R\) and \(C/R<\xi<\gamma<1\). With **no** restriction on the number of prime factors of \(k\), consider the index menu
+\[
+ k\le(\log d)^C,\qquad
+ \text{there exists }j\mid k\text{ with }(\log d)^\xi\le j\le(\log d)^\gamma.
+ \tag{9}
+\]
+All supporting primes in (9) have harmonic rank tail
+\[
+          O_{\boldsymbol a,C,\xi,\gamma}
+            ((1+\log_3 T)(\log T)^{-(R\xi-C)}).
+\]
+Indeed on a rank dyad the total number of possible integer \(k\)'s is \(O(t^C)\), \(j\gg t^\xi\), and \(j\log(2kj)=O(t^\gamma\log t)=o(t)\). In (6) one has \(k/\varphi(k)\ll1+\log\log t\), so the dyadic harmonic mass is \(O((1+\log\log t)t^{-1-R\xi+C})\). The asserted tail follows by summing \(t=\log T+u\log2\).
+
+In particular, fix \(C>1,\eta>0\) such that
+\[
+                            C+R\eta<R .
+\]
+Choose \(\gamma\) with \(C/R+\eta<\gamma<1\). Every index
+\[
+ k\le(\log d)^C,\quad P^+(k)\le(\log d)^\eta,\quad
+ k\ge(\log d)^\gamma
+\]
+has a divisor in the required interval by greedy multiplication, with lower exponent \(\gamma-\eta\) (or any slightly smaller fixed \(\xi>C/R\)). For smaller indices down to the lower threshold (7), use (7) since \(\gamma<1\). Thus the whole smooth-index range from (7)'s lower threshold through \((\log d)^C\) has summable supporting-prime harmonic mass, with no support-size bound on \(k\). This permits a largest factor polynomial in \(\log d\), not just in \(\log\log d\). For example, in rank two one may take \(C=3/2,\eta=1/5\).
+
+We again only eliminate these primes in the recurrent row range; without a uniform first-hit estimate the fixed independent-shift problems remain open.
