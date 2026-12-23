@@ -69,3 +69,30 @@ Prime-exponent vectors modulo \(r\) identify the given class span with a linear 
 The weighted puncturing proof works over \(\mathbb F_r\). Choose a minimum-weight nonzero word \(c\) of weight \(d\) and puncture its support. The kernel is precisely the span of \(c\): if a second independent word supported there existed, subtracting a scalar multiple of \(c\) would cancel one coordinate while leaving a nonzero word, contradicting minimality. For each nonzero punctured word, its \(r\) original representatives \(a+t c\) are all nonzero. At each coordinate of the support of \(c\), exactly \(r-1\) representatives are nonzero; outside that support all representatives agree. Thus if the punctured word has weight \(u\), the original weights sum to \(r u+(r-1)d\ge r d\), hence \(u\ge d/r\). Also \(u\ge\log N\). Repeating until dimension zero yields disjoint removed supports whose weights sum to at least the right side of (2), proving the claim.
 
 For fixed \(r\) this gives explicit pointwise radical size and joint inventory limitations after arbitrary \(r\)-th-power removal. It is unchanged by removing higher-power factors of actual fixed-shift rows; it still cannot distinguish valuation zero from valuation two at an arbitrary square owner.
+
+## 4. Uniform growing odd-prime exponents
+
+There is a uniform version when the odd prime \(r=r(N)\) grows, provided
+\[
+                     r\log N=o(\sqrt N).
+\]
+Assume Dedekind GRH both for the pure fields above and for \(\mathbb Q(\zeta_r)\). Then (1) holds in the uniform form
+\[
+      \log\operatorname{rad}D\ \ge\
+       \frac{(\sqrt3/2-o(1))\sqrt N}{r-1}, \tag{5}
+\]
+and (2) holds with \(d_0=(\sqrt3/2-\varepsilon)\sqrt N/(r-1)\) and the same coordinate lower weight \(\log N\).
+
+For details, in the explicit formula of §2 every \(O_r(1)\) there can be replaced by \(O(r)\) with absolute constants. The gamma factors at fixed \(s=(1+\sqrt3)/2\) are linear in the signature; the log derivative at 2 is \(O(r)\) by grouping Euler terms by the underlying rational prime, with total residue degrees at most \(r\). The bound on \(r_K\) in (2.8) is explicitly linear in \(\log|\Delta_K|\), degree, and a constant. The signature remainder in Lemma 2.2 is \(O(rN\log N)\) (its value at 3 is \(O(r)\) by the displayed elementary functions there). Hence, for a field of degree \(d\) and discriminant \(\Delta\), the same argument gives
+\[
+ \left|\Psi^{(1)}(N)-\tfrac12 N^2\right|
+ \le\frac{N^{3/2}}{\sqrt3}(\log|\Delta|+O(d))
+       +O(N\log|\Delta|+dN\log N). \tag{6}
+\]
+Apply (6) to \(F=\mathbb Q(\zeta_r)\), of degree \(r-1\) and discriminant of absolute value \(r^{r-2}\). For \(p\ne r\), the degree-one primes are precisely the \(r-1\) primes over \(p\equiv1\bmod r\). All terms other than degree-one first powers either lie over \(p=r\) or have underlying rational prime \(p\le\sqrt N\). The latter cost \(O(r N^{3/2}\log N)\): for each such \(p\), the sum of residue degrees over prime ideals is at most \(r-1\), each has at most \(\log N/\log p\) powers and each term's smoothing weight is at most \(N\). The terms over \(p=r\) cost \(O(rN\log N)\) by the same bound. Thus
+\[
+ (r-1)\sum_{\substack{p\le N\\p\equiv1\bmod r}}(N-p)\log p
+       =\tfrac12 N^2+O(rN^{3/2}\log N)
+       =(\tfrac12+o(1))N^2.
+\]
+The ordinary all-prime weighted sum is \((1/2+o(1))N^2\) by PNT; omission of \(p=r\) is negligible. This replaces the fixed-modulus input in (4). Apply (6) to \(K\), compare the same lower bound \((1+o(1))N^2\), and use \(r\log N=o(\sqrt N)\) to obtain \(\log|\Delta_K|\ge(\sqrt3/2-o(1))\sqrt N\) uniformly. Finally, (3)'s \(r\log r=o(\sqrt N)\) shows (5). The finite-field puncturing proof did not require fixed field size. This gives the uniform statement even for a moving class family and growing prime exponent; the hypotheses still do not imply that any complete factorial translate is squarefree.
