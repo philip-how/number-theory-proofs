@@ -149,3 +149,80 @@ The same proof is uniform for growing prime \(r\le X^{1/2-\epsilon}\) with fixed
 Independence also holds locally for **every** subset of at most \(t\) bank classes whenever \((2t+1)^t<r\) in this growing-prime construction. If a subset of size \(j\le t\) supported a nonzero relation modulo \(r\), multiply its coefficient vector by all \(r\) scalars in \(\mathbb F_r\) and represent the coordinates in \([0,r)\). Partition each axis into \(2t+1\) equal half-open intervals. There are fewer than \(r\) boxes, so two distinct scalars give vectors in the same box. Their difference is a nonzero scalar multiple of the relation with integer representatives of absolute value less than \(r/(2t+1)\). Their total absolute weight is less than \(r/2\); both signed sums are at most \(\lfloor r/2\rfloor\), contradicting (7). In particular one can take \(t=(1-o(1))\log r/\log\log r\) as \(r\to\infty\).
 
 These are actual shifted-power classes; the argument does not replace them by random labels. The result gives bounded-weight separation and lower bounds on the size of a kernel class subgroup, not generic squarefree values. The growing-prime assertion and the short-subset independence argument were independently checked.
+
+## 6. Uniform all-residue banks after a small explicit deletion
+
+One can obtain the same type of growing-prime class bank without imposing any residue class on the exponent, by paying for a small number of exceptional integer relation vectors. The mechanism is still elementary and uniform; it uses the extra common power of \(B\) in the difference of two rational approximations.
+
+Fix \(B,c\) as in section 5, \(\lambda>0\), and \(0<\eta<1/(1+\lambda)\). Let \(r\ge2\) grow with \(r=o(X)\), and put \(k=\lfloor\eta r\rfloor\). Use an exponent bank in \([X,(1+\lambda)X]\) with spacing \(H=O_B(\log(2r))\) and \(B^H>2k\). We now count all nonzero integer relation vectors with
+\[
+          \prod_n(B^n+c)^{e_n}\in\mathbb Q^{\times r},
+             \qquad \sum_n|e_n|\le k .
+ \tag{8}
+\]
+There are only \(O_{\eta,\lambda}(r)\) such vectors, **even before making any deletion**. Consequently removing at most this many rows leaves a bank with no relation (8).
+
+For each candidate relation use the notation \(u,v,S_+,S_-\) from section 5, but write \(S_+-S_-=rq+a\) with \(0\le a<r\). Then
+\[
+ z=(u/v)B^{-q}=B^{a/r}(1+O_c(B^{-X})),
+ \tag{9}
+\]
+uniformly because \(k/r\le\eta\). Both \(u,v\) are prime to \(B\), and
+\(v\ll_c B^{S_-/r}\). Fix a small constant \(\epsilon_0>0\) such that \((\eta+\epsilon_0)(1+\lambda)<1\). Group relation vectors by their residue \(a\) and the bin of width \(\epsilon_0 r\) containing their positive count \(a_+=\sum_{e_n>0}e_n\). The number of bins is bounded in terms of the fixed parameters.
+
+Consider two relations in the same group, with \(q_1\ge q_2\). If their rational numbers are distinct, their difference is
+\[
+ z_1-z_2=B^{-q_1}
+       \frac{u_1v_2-B^{q_1-q_2}u_2v_1}{v_1v_2}.
+\]
+The numerator in the fraction is a nonzero integer, so
+\[
+ |z_1-z_2|\ge B^{-q_1}/(v_1v_2)
+ \gg_c B^{-(S_{+,1}+S_{-,2})/r}.
+\]
+The positive count in the first vector and the negative count in the second sum to at most \(k+\epsilon_0r\), by the common positive-count bin and the total-weight bound. Therefore the last lower bound is at least a fixed constant times \(B^{-(\eta+\epsilon_0)(1+\lambda)X}\), contradicting (9). There is at most one \(z\) in each group.
+
+Moreover a particular \(z\) determines \(q\) uniquely from its valuation at any prime dividing \(B\), since \(u/v\) is prime to that prime. It determines \(u/v\) as well. If two distinct exponent vectors in the group gave the same \(z\), their difference would give an exact product equality with total positive and negative multiplicities at most \(2k\). The congruence argument of section 5 excludes this: unequal constant terms have difference at most \(2\max(1,|c|)^{2k}=\exp(O_c(r))=o(B^X)\), and equal constant terms lead to a nonzero smallest-index coefficient of absolute value at most \(2k<B^H\), times a unit modulo \(B\). Thus there is at most one relation vector per group. The groups with \(a=0\) contain no nonzero relation by the ordinary single rational gap in (9) and the same exact product argument. This proves the bound.
+
+In particular, for every fixed \(\epsilon>0\) and growing prime \(r\le X^{1-\epsilon}\), the bank can start with \(J\asymp X/\log(2r)\) indices, and retain that order of size after deleting \(O_{\eta,\lambda}(r)\) rows. All products of \(\lfloor k/2\rfloor\) of the remaining classes, with repetition, are distinct modulo rational \(r\)-th powers; their pairwise quotients have total weight at most \(k\). The same binomial count as in section 5 shows that the generated \(\mathbb F_r\)-dimension is \(\gg_{\epsilon,\eta,\lambda}r\), since now \(J/r\gg X^\epsilon/\log X\). Every subset of size \(t\) with \(M_t^t<r\), where \(M_t\) is any integer strictly greater than \(t/\eta\), is independent: the scalar grid argument of section 5 gives a relation vector of total absolute weight less than \(tr/M_t<\eta r\) if there is any dependence. This still allows \(t=(1-o(1))\log r/\log\log r\).
+
+A tradeoff further reduces the deletion count. Fix \(J_0\ge2\) and ask only that relations of total weight at most \(k_0=\lfloor k/J_0\rfloor\) be absent. If their span over \(\mathbb Q\) has dimension \(d\), choose \(d\) independent actual relation vectors in that span. Their sums with nonnegative integer coefficients of total at most \(J_0\) are distinct actual relations of weight at most \(k\), including zero. Thus \(\binom{d+J_0}{J_0}\ll_{\eta,\lambda}r\), so \(d=O_{J_0,\eta,\lambda}(r^{1/J_0})\). Delete \(d\) pivot coordinates on which restriction of the span is injective. Then no nonzero relation of weight \(k_0\) survives, at this smaller deletion cost. This latter statement concerns rational rank of a collection of relation vectors, not the rank of the kernel class subgroup.
+
+For the particular fixed shifts \(c=\pm1\), exact product equality of distinct exponent vectors is already impossible on all sufficiently large distinct indices, with no spacing condition: a primitive prime divisor of \(B^n-1\), or of \(B^{2n}-1\) for the plus sign, supplied by [Zsigmondy's theorem](https://doi.org/10.1007/BF01692444) at the largest active index is absent from every earlier corresponding row. The finite exceptional indices can be discarded. Hence in these two cases the bank can start with all integers in the indicated interval, not just the logarithmically spaced ones. This invokes only existence of a primitive divisor, not valuation one or squarefreeness.
+
+The common-base difference estimate, grouping, uniqueness of the relation vector, and span-deletion argument were independently audited. Unlike an application of Roth's theorem to a fixed algebraic target, the separation here is uniform even when both \(r\) and the algebraic numbers in (9) vary. It does not constrain unrestricted singleton square owners in the fixed-shift problem.
+
+## 7. Fixed-power extension without the residue restriction
+
+For fixed \(B,c,r,k,\lambda\) with \(k(1+\lambda)<r\), one can drop the restriction that the indices be multiples of \(r\), at the cost of replacing the two signed-side weight bounds in (7) by the single stronger condition
+\[
+                              \sum_n |e_n|\le k .
+\]
+Keep the index spacing \(H\) with \(B^H>k\) (no divisibility restriction on \(H\)). This is an unconditional but ineffective consequence of [Ridout's non-Archimedean extension of Roth's theorem (1957)](https://doi.org/10.1112/S0025579300001182).
+
+Use the notation of section 5 and write \(S=rq+a\), \(0\le a<r\). The reduced positive rational number
+\[
+  z=(u/v)B^{-q}=\alpha (1+O(B^{-X})),\qquad
+                \alpha=B^{a/r},
+\]
+has denominator \(Q\ll B^{\max(S_+,S_-)/r}\). Both \(u,v\) are prime to \(B\), hence for the reduced numerator \(A\) of \(z\),
+\[
+              \prod_{\ell\mid B}|AQ|_\ell=B^{-|q|},
+\]
+using the normalized \(\ell\)-adic absolute values. When \(\alpha\) is irrational, Ridout's theorem for the finite set of primes dividing \(B\) gives, for each fixed \(\delta>0\),
+\[
+           |z-\alpha|\gg_{B,r,\delta} Q^{-2-\delta} B^{|q|}.
+\]
+Here the height \(\max(|A|,Q)\) is comparable to \(Q\) since \(z\) is close to one of a fixed finite set of positive real numbers. Equivalently this is the two-variable S-adic Subspace Theorem with linear forms \(X-\alpha Y,Y\) at the real place and \(X,Y\) at each of the finitely many primes. Its finite set of exceptional rational numbers is harmless in an approximation tending to an irrational value.
+
+Since \(|q|\ge |S_+-S_-|/r-1\), we have
+\[
+ Q^{2+\delta} B^{-|q|}
+ \ll B^{(S_++S_-+\delta\max(S_+,S_-))/r}
+ \le B^{(1+\delta)k(1+\lambda)X/r}.
+\]
+Choose \(\delta>0\) small enough that the last exponent is strictly less than \(X\). This contradicts the exponential approximation. When \(\alpha\) is rational, the elementary rational denominator gap already excludes \(z\ne\alpha\). In the remaining case of exact equality \(z=\alpha\), one again has \(P/N=B^S\) and thus \(S=0,P=N\), excluded by the congruence argument of section 5. This proves the fixed-power extension. The constants of Ridout's theorem depend on the fixed algebraic numbers, so no growing-\(r\) inference is being made here.
+
+For example, when \(r\ge5\) is a fixed prime, take \(k=r-1\) and \(0<\lambda<1/(r-1)\). Any relation supported on at most three distinct row classes can be multiplied by a nonzero scalar in \(\mathbb F_r\); among these scalings the mean sum of the absolute centered integer representatives for each nonzero coefficient is \((r+1)/4\). Hence some scaling has total weight at most \(\lfloor3(r+1)/4\rfloor\le r-1\), contrary to the theorem. Every three distinct such shifted-power classes are thus independent in this fixed-power bank, without a residue restriction. More generally if \(B=B_0^g\), the entire elementary signed-side result of section 5 applies whenever \(S\) is a multiple of \(r/\gcd(r,g)\), since then its normalization is rational.
+
+No assertion about arbitrary coefficients, unrestricted simultaneous powers, or squarefree infinitude follows from these extensions.
