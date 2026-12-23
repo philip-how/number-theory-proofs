@@ -204,3 +204,147 @@ For ordinary squares at arbitrary indices, every \(p\le P_0\) is screened by the
 The bounded-index unconditional assertion remains valid for any prescribed fixed finite menu (no dependence of the margin on its size). A sufficiently slowly growing, not explicitly quantified index cutoff \(I(X)\to\infty\) also follows unconditionally by diagonalizing the fixed menus: choose successive thresholds so the respective conclusions hold for all larger \(X\) in that interval. The polynomial index cutoff \(i\le d^\tau,\ \tau<1/3\) is the named-ERH extension, not an unconditional claim.
 
 This argument shows that the primitive linked rough-rank branch cannot by itself saturate these anchor progressions, even if every one of its tame supporting primes admitted a square lift. But (2) still restricts the rank to \(X^{1-o(1)}\) with sublinear horizon, and the residual index to the stated menu; common-Wieferich contacts with a nonprimitive linked drop and unrestricted high first phases remain open. In particular this theorem does not combine all distinct branches into a proof of fixed-shift squarefree infinitude.
+
+## 6. Sign-specific extensions to the first three exact linked order drops
+
+The same mass method can cover some **nonprimitive** actual linked drops, not only \(e_s=1\). Here is an explicit unconditional fixed-index (and named-ERH polynomial-index) extension, in which each sign may use its own anchor. The two signs are **not** asserted simultaneously in this stronger menu.
+
+For this section take \(\alpha=99/100,\ P_0=\lfloor L^\alpha\rfloor,\ M=\operatorname{lcm}(1,\ldots,P_0),\ S=X/M\). For the sign \(c=3\) take \(s=0\), and for the sign \(c=-3\) take \(s=1\). On a positive relative proportion of the corresponding integer anchor rows \(n\equiv-s\bmod M\), all actual tame prime contacts in the branch
+\[
+                 e_s=\gcd(d,n+s)\in\{1,2,3\}
+\tag{13}
+\]
+are excluded through the rank horizon \(d\le H=o(SL\log P_0)\), for every fixed finite menu of residual indices \(i\) unconditionally, or every fixed polynomial index menu \(i\le d^\tau,\ 0<\tau<1/3\) under the named Dedekind ERH. One may again impose all the ordinary square-period screens of (3) and the associated ordinary endpoint gains.
+
+In particular for \(c=-3\) this covers the two fully primitive linked cases \(e_-=1,\ e_+\in\{1,2\}\) via the \(s=1\) anchor, and also \(e_+=3\). For \(c=3\) it covers \(e_-\in\{1,2,3\}\) via the \(s=0\) anchor. This is a finite explicit nonprimitive menu, not control of every divisor of \(M\) or every subpower order drop.
+
+### Exact compressed rank and mixed degree
+
+Write \(h=e_s\in\{1,2,3\}\), \(b=d/h\), and \(v_s=-2^s c\). At an actual contact in the anchor, \(M\mid n+s\), hence \((d,M)\mid e_s=h\). Conversely \(h\mid M\) and \(h\mid d\) for large \(X\), so
+\[
+                  (d,M)=h,\qquad (b,M)=1.                   \tag{14}
+\]
+For the second equality, every \(\ell\mid h\) has \(v_\ell(h)<v_\ell(M)\) eventually, so \(v_\ell(d)=v_\ell(h)\); if \(\ell\mid M,\ell\nmid h\), it cannot divide \(d\). Thus \(b>P_0\) except the formal value \(b=1\), impossible for large \(p\) because \(p\mid v_s-1\) then gives only a fixed finite set, already screened by the anchor for square contacts and in any event finitely many rows of this branch with \(h\le3\). In fact for the two chosen \(v_s=-3,6\), \(b=1\) gives respectively no \(p>3\), or \(p=5\) with \(d=4\), not in the \(h\le3\) branch. We may discard it entirely.
+
+Since \(p-1=ih b\), actual support and the specified target order force complete splitting in the mixed field
+\[
+          F_{i,h,s,c}=\mathbb Q(\zeta_{ih},2^{1/i},
+                                           v_s^{1/(ih)}).
+\]
+Its degree is
+\[
+                      [F_{i,h,s,c}:\mathbb Q]
+                              = i^2 h\,\varphi(ih)/k_{i,h,s,c}.
+\tag{15}
+\]
+Indeed the Kummer map on exponents \(u\bmod i,\ v\bmod ih\) is represented by \(2^{hu}v_s^v=2^{hu+sv}(-c)^v\). The real-radical argument in Section 1 gives \(ih\mid2v,\ ih\mid2(hu+sv)\), hence \(i\mid2u\). So the only possible kernel elements, besides zero, are those associated with \(\sqrt2\) (present as a possible element if \(i\) is even), \(\sqrt{v_s}\) (if \(ih\) is even), and their product (if both possible). Such a kernel element occurs precisely when the corresponding quadratic field lies in \(\mathbb Q(\zeta_{ih})\). Here the relevant squareclasses are \(-3,-6,3,6\), with conductors \(3,24,12,24\), and the product with 2 changes the squareclass between the paired values. This proves (15) and the exact kernel factors used below.
+
+The squarefree-core condition (14) gives \(b\) coprime to 2 and 3. For \(h=2\) this imposes \(p\equiv1\bmod ih\) but \(p\not\equiv1\bmod2ih\), costing a factor \(1/2\) in the splitting density or making the branch empty if \(\zeta_{2ih}\) is already in \(F\). For \(h=3\) we must in addition have \(p\not\equiv1\bmod3ih\). When both cyclotomic extensions of \(F\) are nontrivial they have coprime degrees 2 and 3 and are linearly disjoint over \(F\). Inclusion-exclusion of the two complete-splitting conditions leaves the coefficient \((1-1/2)(1-1/3)=1/3\) in the split main term; if an extension is trivial the branch is empty. Thus in comparison with the \(h=1,2\) parity density \(1/2\), the \(h=3\) branch has the additional factor \(2/3\).
+
+For any squarefree sieve \(j\) supported on \(\ell\ge5,\ell\nmid i\), imposing \(j\mid b\) adds complete splitting in \(\mathbb Q(\zeta_j)\). All mixed fields above, including the parity and 3-adic extensions, ramify only at primes dividing \(6i\), so the same cyclotomic disjointness and \(\varphi(j)\) degree factors apply. Consequently the finite-index unconditional Chebotarev BV and polylog-index named-ERH Rosser arguments of Section 2 apply on **compressed rank bands** \(B<b\le(1+\vartheta)B\), with prime interval \(ihB+1<p\le ih(1+\vartheta)B+1\). In all three fixed \(h\)'s the bounds on levels and uniform remainders are unchanged up to fixed constants. The recurrence weight is now \(1/b\), since a compatible phase modulo \(d\) on \(n\equiv-s\bmod M\) costs at most \(S h/d+1=S/b+1\).
+
+The density coefficient in (8) for each \(h\) is therefore the parity-normalized generic factor \(2e^{-\gamma_E}C_2\) times
+\[
+      \sum_{i\ {\rm eligible}}
+            \frac{k_{i,h,s,c} f_5(i)}{i\varphi(ih)},
+\tag{16}
+\]
+with an additional factor \(2/3\) at \(h=3\). Indeed the prime interval contributes \(ih\) per compressed rank length, and \(ih/[F]=k_{i,h,s,c}/(i\varphi(ih))\). The roughness sieve on \(\ell\ge5,\ell\nmid i\) has the same product (7) as before. One may ignore other exact-index or support restrictions throughout, because all terms are upper bounds.
+
+### Eligibility and Euler coefficients
+
+For clarity we spell out the small-prime eligibility conditions behind (16). At \(h=2\), \(d=2b\) with \(b\) odd, so \((2/p)=(-1)^i\) (the quotient \((p-1)/d=i\) determines whether 2 is a square). If \(v_2(i)=1\), necessarily \(p\equiv5\bmod8\) yet \(i\) even would make 2 a square, impossible. Thus \(i\) is odd or \(v_2(i)\ge2\).
+
+For \(c=3,s=0\), the target \(-3\) has odd order \(b\), so \((-3/p)=1\) and \(p\equiv1\bmod3\). Since \(3\nmid d=2b\), this requires \(3\mid i\). For \(c=-3,s=1\), the target \(6\) has odd order, so \((3/p)=(2/p)\). If \(i\) is odd, then \(p\equiv3\bmod4\), and quadratic reciprocity for 3 gives \((3/p)=-(p/3)\); its value \(-1\) implies \(p\equiv1\bmod3\). If \(i\) even then \(p\equiv1\bmod4\), and its required value \(+1\) again implies \(p\equiv1\bmod3\). Thus \(3\mid i\) in both cases.
+
+At \(h=3\), \(d=3b\) odd, so \(i\) is even with \(v_2(i)\ne2\), as in Section 1. For \(c=3,s=0\), no further 3-adic condition on \(i\) is needed. For \(c=-3,s=1\), \(6\) and \(2\) both have odd order, so 3 is a quadratic residue. Since now \(3\mid d\), we have \(p\equiv1\bmod3\), which by reciprocity forces \(p\equiv1\bmod4\); hence \(v_2(i)\ge3\) after discarding the impossible value 2.
+
+We use the same \(P_5\) as Section 3, since \(h=2,3\) does not affect local weights at primes \(\ge5\). The two small-prime Euler factors for the base \(1/(i\varphi(i))\) have weight \(1\) at zero exponent; at 2 the positive exponent sum from \(a\ge2\) is \(1/6\), and from \(a\ge3\) is \(1/24\); at 3 the positive exponent sum is \(3/16\). Also \(\varphi(2i)/\varphi(i)=1\) for odd \(i\), 2 for even \(i\); and \(\varphi(3i)/\varphi(i)=2\) if \(3\nmid i\), 3 otherwise.
+
+For \(h=2,i\) odd, \(3\mid i\):
+* sign \(c=3,s=0\): only the target square root is a possible nontrivial Kummer kernel element, and \(\sqrt{-3}\) is in \(\mathbb Q(\zeta_{2i})\), giving \(k=2\);
+* sign \(c=-3,s=1\): the corresponding \(\sqrt6\) has conductor 24, not dividing \(2i\) for \(i\) odd, so \(k=1\).
+
+For \(h=2,v_2(i)\ge2,3\mid i\), \(2i\) is divisible by 24, so all three kernel elements occur and \(k=4\) for both signs. Thus the \(h=2\) sums in (16) are
+\[
+ \begin{array}{ll}
+ c=3,s=0:  &P_5\left(2\cdot\tfrac3{16}
+              +\tfrac42\cdot\tfrac16\cdot\tfrac3{16}\right)
+                       =\tfrac7{16}P_5,\\
+ c=-3,s=1: &P_5\left(1\cdot\tfrac3{16}
+              +\tfrac42\cdot\tfrac16\cdot\tfrac3{16}\right)
+                       =\tfrac14P_5 .
+ \end{array}                                                  \tag{17}
+\]
+
+For \(h=3,c=3,s=0\), at \(v_2(i)=1\) the field \(\mathbb Q(\zeta_{3i})\) contains \(\sqrt{-3}\) but not \(\sqrt2,\sqrt{-6}\), giving \(k=2\); at \(v_2(i)\ge3\) all occur and \(k=4\). The summed 3-adic factor, including the extra \(\varphi(3i)\) denominator, is \(1/2+(3/16)/3=9/16\). After the exact \(2/3\) density factor from the 3-adic condition above, the \(h=3\) coefficient in units of \(P_5\) is
+\[
+               \tfrac23\cdot\tfrac9{16}
+                                \left(2\cdot\tfrac12+4\cdot\tfrac1{24}\right)
+                        =\tfrac7{16}.
+\]
+For \(h=3,c=-3,s=1\), only \(v_2(i)\ge3\) occurs, so \(k=4\) and the corresponding coefficient is
+\[
+                  \tfrac23\cdot\tfrac9{16}\cdot4\cdot\tfrac1{24}
+                         =\tfrac1{16}.                      \tag{18}
+\]
+
+Including Section 3's \(h=1\) coefficients, the respective sign-specific sums of the three normalized constants (before the common \(2e^{-\gamma_E}C_2 P_5\) factor) are therefore
+\[
+ \begin{array}{ll}
+ c=3,s=0:&7/32+7/16+7/16=35/32,\\
+ c=-3,s=1:&17/24+1/4+1/16=49/48.
+ \end{array}                                                \tag{19}
+\]
+These are not added together in either theorem: each sign uses its own anchor and selected target. We need a slightly sharper but elementary bound on the common product than (10). The finite products through prime 97 satisfy
+\[
+ \prod_{5\le\ell\le97}\left(1+\frac{\ell}{(\ell-2)(\ell^2-1)}\right)
+                 <1.138,\qquad
+ \prod_{3\le\ell\le97}\left(1-\frac1{(\ell-1)^2}\right)<0.6614.
+\]
+For reproducibility these are rational inequalities, verified by multiplying the numerator and denominator factors over the explicitly finite list \(3,5,7,11,13,17,19,23,29,31,37,41,43,47,53,59,61,67,71,73,79,83,89,97\); cross-multiply against \(1138/1000\) and \(6614/10000\). For the first product omit 3. The omitted tail of \(\log P_5\) is bounded by \((7/4)\sum_{m\ge101}m^{-2}\le 7/400\), so \(P_5<1.138\exp(7/400)<1.159\). The omitted factors of \(C_2\) are all less than one, hence \(C_2<0.6614\). As before \(\gamma_E>0.57\), and \(e^{-0.57}<0.566\). Thus the first constant in (19) gives
+\[
+ 2e^{-\gamma_E}C_2 P_5(35/32)
+           <2(0.566)(0.6614)(1.159)(35/32)<0.95,
+\]
+and the second is even smaller, bounded by \(0.886\).
+
+### Actual transfer, including the growing index menu
+
+Apply the rough-rank harmonic summation of Section 4 to the compressed rank \(b\) separately for each fixed \(h\); the three counts are a fixed finite sum with the coefficients (19). The small-\(B\) bands still cost \(o(1)\) by sieving at \(P_0^\gamma\), and the larger bands give the common factor \(1/\alpha+o(1)\) with \(\alpha=0.99\). Choose \(\vartheta,\varepsilon_s\le1/200\); the upper constant for either chosen sign is then
+\[
+        (1+\varepsilon_s+o(1))
+            \frac{\vartheta}{\log(1+\vartheta)}
+            \frac{0.95}{0.99}<0.98 .
+\]
+For the named-ERH larger indices \(i>(\log d)^A,\ i\le d^\tau\), the same tail argument as (12) applies with fixed \(h\) (or simply discard the \(h\)-dependent target condition, use the rank \(d=hb\), and note \(1/b=h/d\le3/d\)). Endpoint contributions still cost \(o(S)\) through \(H=o(S L\log P_0)\) by the same count argument, since \(1\le h\le3\) are fixed. Each phase on the anchor costs at most \(S/b+1\), so a positive relative proportion of rows survives the recurrence and endpoint deletion. The ordinary square-screen argument of Section 5 is unaffected by this sign-specific mixed-degree refinement. This proves (13) and its stated unconditional fixed-menu and conditional polynomial-index branches.
+
+The calculation is only for a finite three-drop menu. Extending it to all divisors \(h\mid M\) is not justified: the rough-sieve mass for the mixed field typically carries a factor of order \(1/h\), whose sum over all small-core divisors can grow with \(P_0\). No assertion is made for unrestricted subpower order drops.
+
+### Growing thin prime-power drop menus by finite-menu diagonalization
+
+The exact mixed calculation just made also gives some larger, but thin, drop menus without exhausting the constant margin. Here and below this is a statement for any fixed finite selection of the powers, or a sufficiently slowly growing selection by diagonalization, **not a uniform assertion over all exponents up to a function of \(X\)**.
+
+If \(h=\ell^a\) is any fixed power of 2 or 3, (14) again holds for large \(X\); the quotient \(b=d/h\) is rough. The same mixed field (15), parity exclusion and (for \(h=3^a\)) the exact 3-adic exclusion apply unchanged, because these enforce \(b\) odd and not divisible by 3 when needed, irrespective of the positive exponent of \(h\). The sieve primes remain \(\ell'\ge5,\ell'\nmid i\), and the recurrence coefficient is (16), with the additional \(2/3\) factor for powers of 3. We calculate the following convergent sums.
+
+For \(c=3,s=0\), let \(h=2^a\). The case \(a=1\) is (17). For \(a=2\), the rank is divisible by 4 exactly at 2. If \(i\) is odd, the kernel factor is 2 (only \(\sqrt{-3}\) occurs because \(3\mid i\), while \(i\) odd prevents the 2-base quadratic kernel); if \(i\) is even, \(4i\) is divisible by 24 and the kernel factor is 4. Both cases have \(3\mid i\) since \(v_s=-3\) has odd order and \(3\nmid d\), and the respective denominators \(\varphi(4i)/\varphi(i)\) are 2 and 4. The 2-adic weight sum over all \(i\) is \(1+2/3=5/3\); multiplying by the positive 3-adic weight \(3/16\) gives coefficient \(5P_5/16\).
+
+For \(a\ge3\), \(p\equiv1\bmod8\) so 2 is a square and \(i\) must be even (because its exact subgroup order is \(d\)). The target odd order again requires \(3\mid i\). Then \(2^a i\) is divisible by 24, the Kummer kernel factor is 4, and \(\varphi(2^a i)=2^a\varphi(i)\). The 2-adic positive sum is \(2/3\), the 3-adic positive sum \(3/16\), giving coefficient \(P_5/2^{a+1}\). The resulting upper sum over **all fixed powers of 2**, including \(h=1\), is
+\[
+ P_5\left(\frac7{32}+\frac7{16}+\frac5{16}
+                                    +\sum_{a\ge3}2^{-a-1}\right)
+                           =\frac{35}{32}P_5.
+\]
+This is exactly the same normalized bound as (19). Therefore for \(c=3,s=0\) one may replace the menu \(\{1,2,3\}\) in (13) by any fixed finite set of powers of 2 (including \(1\)), with the same quantitative margin.
+
+For \(h=3^a,\ a\ge1\), the parity and sign eligibility are exactly those for \(h=3\) above. The 3-adic denominator factor, summed over exponents in \(i\), now is
+\[
+ \frac1{\varphi(3^a)}+
+        \frac1{3^a}\sum_{b\ge1}\frac1{3^b\varphi(3^b)}
+                        =\frac{27}{16\cdot3^a}.
+\]
+Consequently, including the \(2/3\) density factor for the exact 3-adic valuation of \(d\), the coefficients are \(P_5(21/16)3^{-a}\) for \(c=3,s=0\), and \(P_5(3/16)3^{-a}\) for \(c=-3,s=1\). Summing over \(a\ge1\) yields \(21P_5/32\) and \(3P_5/32\), respectively. Thus the \(c=3,s=0\) sign may alternatively use any fixed finite set of powers of 3 including 1, with total \(7P_5/8\); the \(c=-3,s=1\) sign may use \(h=1,2\) together with any fixed finite set of positive powers of 3, with total \(101P_5/96\). Both yield constants strictly below 0.95 after multiplying by the generic \(2e^{-\gamma_E}C_2\) and using the explicit product bounds of Section 6.
+
+All the sieve levels, endpoint estimates and relative-proportion bounds hold uniformly over each **fixed finite** drop menu: there are finitely many fixed multipliers \(h\), and their mixed fields have degrees and normalized discriminants polynomial in \(ih\), so the previous unconditional fixed-index or named-ERH growing-index arguments apply with constants allowed to depend on the fixed drop menu. The numerical mass upper bound is independent of its size in these thin-power menus, as demonstrated by the convergent sums. For a specified eligible horizon function one can therefore diagonalize over the finite menus, choosing a sufficiently slowly growing exponent cutoff tending to infinity such that the theorem remains true for that cutoff. No effective rate of this diagonalization is claimed.
+
+This adds some growing thin subpower order-drop families, beyond the primitive and first few fixed drops, to the actual fixed-sign square-owner unsaturation theorem. It is not uniform over arbitrary powers dividing the growing \(M\), and does not cover unrestricted small-core divisors or all subpower drops.
