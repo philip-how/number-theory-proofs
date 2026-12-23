@@ -26,12 +26,14 @@ Set \(F(1)=Q_2\), and for \(a\in H\), \(a\ne1\), set
 \]
 The denominator is nonzero by the exact order \(D\). Let \(\mathcal D=(F(ba^{-1}))_{a,b\in H}\), a multiplicative convolution matrix over \(\mathbb F_p\).
 
-**Theorem.** If \(\det\mathcal D\ne0\) in \(\mathbb F_p\), then for every \(e\ge1\), \(v\ge u+e\),
+**Theorem.** For every \(1\le u\le h-1\), \(e\ge1\), \(v\ge u+e\), put \(d=\dim_{\mathbb F_p}\ker\mathcal D\). The following are equivalent:
 \[
- \boxed{
-  M_{v,e}^{\mathrm{ur}}=L_{v,e},}                               \tag{1}
+\boxed{
+ \det\mathcal D\ne0\quad\Longleftrightarrow\quad
+ M_{v,e}^{\mathrm{ur}}=L_{v,e}\quad\Longleftrightarrow\quad
+ M_{v,e}^{\mathrm{spl}}=L_{v,e}.}                               \tag{1}
 \]
-where the superscript denotes the maximal everywhere-unramified subextension of the particular refinement \(M_{v,e}/L_{v,e}\). In particular there is also no nontrivial subextension split at every prime over \(p\) of \(L_{v,e}\). This is not a claim that \(L_{v,e}\)'s full Hilbert class field is trivial: other radical fields, such as those obtained by adjoining rational cofactor primes, can supply genuine unramified extensions.
+Here the superscripts denote respectively the maximal everywhere-unramified subextension of the particular refinement \(M_{v,e}/L_{v,e}\), and its maximal subextension split at all primes over \(p\) of \(L_{v,e}\). More precisely, in the order-\(p\) torsion of each relative radical subgroup for these subextensions, the subspace invariant under the cyclic translations \(\theta\mapsto\theta\zeta_N\) is exactly parametrized by \(\ker\mathcal D\) via the first-moment vectors \(x_{a,j}=c_a j\) modulo block constants. In particular the \(p\)-ranks of both relative Galois groups lie between \(d\) and \((N-1)d\). This is not a claim that \(L_{v,e}\)'s full Hilbert class field is trivial: other radical fields, such as those obtained by adjoining rational cofactor primes, can supply genuine unramified extensions.
 
 For the actual Wieferich owner \(p=1093\), \(D=364\), we find \(|H|=144\), \(Q_2=487\), and \(\det\mathcal D=258\pmod{1093}\). Thus (1) holds at every exponent and cyclotomic level for this owner. The [exact checker](../checks/fermat-owner-refined-dilog-determinant.py) computes both a modular Gaussian determinant and an independent multiplicative Fourier product, with separate evaluations of the finite dilogarithm; both give 258. No assumption about the other factors of \(\Phi_{364}(2)\) is needed.
 
@@ -135,13 +137,71 @@ The product \(\prod_{j=1}^{p-1}(1-\zeta_p^j)^j\) is a \(p\)-th power times a roo
 \]
 because \(p\equiv-\pi^{p-1}\bmod\pi^p\), and \(1-\zeta_p^j\equiv-j\pi\bmod\pi^2\). This formula includes the case \(h>2\), when \(c=0\). Multiplying with weights \(j\) leaves coefficient \((p-1)c=-c\). Finally \(2^{p-1}=(1+\delta)^{p(p-1)}\equiv1+(p-1)p\delta\bmod p^3\), so \(-c=Q_2\). This proves (2) with the prescribed diagonal sign.
 
-## 4. Finish
+## 4. Necessity
 
 At every orientation \(a\) with \(\theta=\theta_0\), the hypothetical \(A_1\) from §1 is \(\prod_b\Pi_b^{c_b}\). By (2), after removing \(p\)-th powers and roots of unity it has representative
 \[
                     1+\left(\sum_{b\in H}F(ba^{-1})c_b\right)
                               \pi^{p-2}\pmod{\pi^{p-1}}.
 \]
-By §1 its \(p\)-th-root field over \(E_v\) is unramified, so §2 requires the parenthesized coefficient to be zero. These conditions at all \(a\in H\) say exactly \(\mathcal D c=0\). The vector \(c\) was nonzero, contrary to the determinant assumption. Thus \(K_e=0\) for every \(e,v\) as claimed.
+By §1 its \(p\)-th-root field over \(E_v\) is unramified, so §2 requires the parenthesized coefficient to be zero. These conditions at all \(a\in H\) say exactly \(\mathcal D c=0\). This proves that the invariant order-\(p\) subspace of the relative unramified radical subgroup injects into \(\ker\mathcal D\); in particular if the determinant is nonzero then \(K_e=0\) for every \(e,v\).
 
-The determinant obstruction is an exact condition on an actual owner (including its second Fermat digit), not a claim that all actual owners must have nonzero determinant. When the determinant is singular the calculation supplies a necessary leading-coefficient condition on a possible relative unramified class; it does not prove existence of a nontrivial such class. No conclusion about the occurrence of isolated Wieferich prime-square divisors follows.
+## 5. Sufficiency and the exact first-moment invariant subspace
+
+Conversely suppose \(\mathcal D c=0\). At a \(k=0\) orientation, the corresponding \(A_1\) from §1 has a representative \(Y\in E_1^\times\) after removal of torsion and \(p\)-th powers with
+\[
+                         Y\equiv1\pmod{\pi^{p-1}}
+\]
+by §3 and the vanishing coefficient. The product \(A_1\sigma_{-1}(A_1)\) is a \(p\)-th power by pairing the weights \(j,p-j\). Hence \(Y\sigma_{-1}(Y)\in\mu(E_1)E_1^{\times p}\). If \(Y\equiv1+f\pi^{p-1}\bmod\pi^p\), then \(\sigma_{-1}(\pi)\equiv-\pi\bmod\pi^2\) and \(p-1\) is even, so this product has coefficient \(2f\) at \(\pi^{p-1}\). The \(p\)-th power of any principal unit has valuation at least \(p\) in its difference from 1, and torsion of order \(p\) would contribute a valuation-one difference from 1 unless trivial (prime-to-\(p\) torsion can be removed by normalizing the residue of the other factor). It follows that \(2f=0\bmod p\), so \(f=0\) and \(Y\in U_p=1+\pi^p\mathcal O_{E_1}\).
+
+In this unit range \(U_{p+1}=U_2^p\), as follows from the logarithm and exponential isomorphism for valuation \(w>1\) and \(w(p)=p-1\). Thus every element of \(U_p\) modulo \(p\)-th powers is represented by \(1+d'\pi^p\) with \(d'\in\mathbb F_p\), which is either trivial or the explicit unramified class from §2. We conclude \(A_1\) is an unramified class after allowing roots of unity, and in fact it is a *trivial* class after that removal: under every tame multiplier \(\sigma_t:\zeta_p\mapsto\zeta_p^t\), \(t\in\mathbb F_p^\times\), the first-moment class of \(A_1\) transforms by \(t^{-1}\), because reindexing \(tj\) replaces the weight \(j\) by \(t^{-1}j\) modulo \(p\). The unramified line instead transforms by \(t\), directly from \(\sigma_t(\pi)\equiv t\pi\bmod\pi^2\) and \(t^p=t\) in the representative \(1+d'\pi^p\) modulo \(U_{p+1}\). These are distinct characters since \(p\ge5\). Hence the class of \(A_1\) in \(E_1^\times/(\mu(E_1)E_1^{\times p})\) is zero. By torsion absorption it is a \(p\)-th power in \(E_v\) for \(v\ge u+e\ge2\).
+
+To propagate this to all orientations of the deeper refinement, write the image of \(\theta\) as \(\theta_0\zeta_N^k\). Then the global radicand \(\beta_{a,j}\) at this orientation is \(\zeta_N^k\) times its value at the corresponding \(k=0\) orientation with \(j\) replaced by \(j-k\). The root-of-unity factor of the first-moment product is a \(p\)-th power in \(E_v\). Reindexing the weights \(j\) modulo \(p\) changes them from \(j-k\) by the block constant \(k\); thus \(A\) differs in its local \(p\)-power class from the product at the corresponding \(k=0\) orientation by the old block norm \(\prod_a\alpha_a^{k c_a}\). The latter has a \(p\)-th root in \(L_{\rm loc}\) since \(e\ge1\). The \(k=0\) product has the same class as \(A_1\) modulo \(p\)-th powers by §1, hence is a \(p\)-th power in \(E_v\). Therefore \(A^{1/p}\) already belongs to \(L_{\rm loc}\) at every prime over \(p\). The relative extension it defines is split at all these primes. At all other primes the entire refinement \(M_{v,e}/L_{v,e}\) is unramified, as proved in the earlier theorem (both banks have identical full tame inertia \(p^e\) at the odd primes dividing \(\Phi_D(2)\) other than \(p\), and all other relative radicands are units at places of residue characteristic different from \(p\)). Thus the extension is also everywhere unramified.
+
+If \(c\ne0\), the vector \(p^{e-1}(c_a j)_{a,j}\) is nonzero of order \(p\) in \(V_e/W_e\), so by the exact global Kummer degree it defines a nontrivial cyclic degree-\(p\) extension of \(L_{v,e}\) in \(M_{v,e}\). Consequently every \(c\in\ker\mathcal D\) yields the corresponding invariant order-\(p\) radical class in the split subgroup (hence also the unramified subgroup) and the parametrization is injective. Together with §4 this proves (1) and the claimed equality of invariant subspaces for both groups.
+
+Finally \(V_1/W_1\), for the cyclic translation operator \(g\), is a direct sum of \(|H|\) copies of \(\mathbb F_p[T]/(T^{N-1})\), with \(T=g-1\): the regular \(C_N\)-module is \(\mathbb F_p[T]/(T^N)\) and the constant vectors form its one-dimensional invariant line. Each of our order-\(p\) radical subgroups is a submodule of this space, so the nilpotent operator \(T\) has Jordan blocks of length at most \(N-1\), with number of blocks equal to its invariant dimension \(d\). Its dimension is between \(d\) and \((N-1)d\). By finite abelian Kummer duality this dimension is exactly the \(p\)-rank of the corresponding relative Galois group. The general higher exponent structure of these groups when \(d>0\) is not computed here.
+
+The determinant criterion is exact for these particular class-field directions, including the singular case. It is not a claim that all actual owners have nonzero determinant and no conclusion about the occurrence of isolated Wieferich prime-square divisors follows.
+
+
+## 6. Moving-base flexibility and an actual singular example
+
+The theorem, with its same proof of the equivalences and invariant dimension, holds more generally for an integer base \(A_0\ge2\) coprime to \(p\) that is not a \(p\)-th power, with
+\[
+ D=\operatorname{ord}_p A_0>2\ \text{even},\qquad
+ 2\le h=v_p(A_0^{p-1}-1)<p.
+\]
+Replace \(2\) by \(A_0\) everywhere in the field/radicand definitions, put \(\theta^N=A_0\), and use the actual \(Q_2(A_0)=(A_0^{p-1}-1)/p^2\bmod p\) and \(A_0^{a-1}\) in \(F(a)\).
+
+Here are the points in the argument involving the base. In the cyclotomic base \(\mathbb Q(\zeta_D,\zeta_{p^v})\), some prime \(q\mid A_0\) has rational valuation not divisible by \(p\), since \(A_0\) is not a \(p\)-th power. Necessarily \(q\ne p\). Its ramification index in this cyclotomic base is prime to \(p\), since the only ramification contribution at \(q\) is from the \(q\)-power dividing \(D\), and \(D<p\). Thus the valuation of \(A_0\) in this completed cyclotomic field is prime to \(p\). A root of \(X^N-A_0\) has valuation of denominator \(N\) in lowest terms in this normalization; its extension therefore has degree at least \(N\). This proves irreducibility and the full \(N\) global orientations of the base radical. At \(p\) the completion and canonical rational root proof are unchanged, using \(v_p(\log_p A_0)=h\) and \(u\le h-1\). Since \(D\mid p-1\), the identity between old and refined radicands remains true. At an old orientation the unique owning old factor has exact rational local valuation \(h\), prime to \(p\), and the others are units. Hence the mod-\(p\) cyclic-translation invariant argument of the earlier refinement theorem gives exactly the same global Kummer rank and all-oriented absolute split test, without a primitive companion assumption. The local first-moment algebra in §§1--5 is unchanged, because it uses only the Teichmüller residue of \(A_0\), exact depth and its second digit.
+
+For relative unramifiedness away from \(p\), consider any prime of \(B_v\) of rational residue characteristic \(q\ne p\), using its normalized valuation. If \(q\mid A_0\), then \(\theta\) has positive valuation and all \(\beta,\alpha\) are units. Otherwise \(\theta\) is a unit; the \(N\)-th roots of unity have distinct reductions since \(q\ne p\). For each \(a\) at most one factor of \(\prod_j\beta_{a,j}=\alpha_a\) is a nonunit, and if so its exact valuation in \(B_v\) equals that of \(\alpha_a\). In an abelian tame \(p^e\)-power Kummer extension of this completed base the inertia order is the order of the subgroup of \(\mathbb Z/p^e\mathbb Z\) spanned by the valuations of the radicands (unit radicals supply only unramified extensions). The two banks have the same valuation subgroup by the preceding description, regardless of divisibility of any of the other depths by \(p\). Thus their relative inertia indices are equal, proving the refined extension over the old field is unramified at all such places. This checks all base-dependent prerequisites of the theorem.
+
+As a small genuine depth-two **singular** example, take
+\[
+ p=7,\qquad A_0=68,\qquad D=6.
+\]
+The base is not a seventh power; it has \(v_{17}(68)=1\). The residue 5 has order 6 mod 7, and
+\[
+ \Phi_6(68)=4557=7^2\cdot3\cdot31,\qquad
+ 68^6\equiv197=1+4\cdot49\pmod{343}.
+\]
+Thus \(h=2,\ Q_2(68)=4\) in \(\mathbb F_7\). Here \(H=\{1,5\}\), \(68^4=2\bmod7\), \(\mathscr L_{2,7}(2)=3\bmod7\), and \(F(5)=3/(1-2)=4\bmod7\). The matrix
+\[
+                        \begin{pmatrix}4&4\\4&4\end{pmatrix}
+\]
+has one-dimensional kernel generated by \((1,-1)\). In this example, for every \(e\ge1,v\ge e+1\), with \(\theta^7=68\), adjoining the \(7\)-th root of
+\[
+ \prod_{j=0}^{6}(\theta-\zeta_6\zeta_7^j)^j
+                        (\theta-\zeta_6^5\zeta_7^j)^{-j}
+\]
+to the old field \(L_{v,e}\) produces a genuine cyclic degree-7 extension which is everywhere unramified and splits at every place over 7. This shows that the singular alternative is not merely a formal possibility.
+
+One can vary these outcomes independently by moving the base. For a fixed odd \(p\) and residue \(g\in\mathbb F_p^\times\) of even order \(D>2\), choose the Teichmüller lift \(w\bmod p^3\) (equivalently \(w^{p-1}\equiv1\bmod p^3\) and \(w\equiv g\bmod p\); existence and uniqueness follow by Hensel's lemma). The integers \(A_0\equiv w+p^2 t\bmod p^3\), \(t\bmod p\), have
+\[
+ Q_2(A_0)\equiv-g^{-1}t\pmod p.
+\]
+Thus the diagonal digit runs bijectively through \(\mathbb F_p\), whereas the off-diagonal matrix depends only on \(g\). Its trivial-character vector is an eigenvector, with eigenvalue the row sum, so by choosing the negative off-diagonal row sum as the diagonal digit one always obtains a singular matrix. If this digit is nonzero, the depth is exactly two; if it is zero, lift the Teichmüller residue mod \(p^4\) and add \(p^3 s\) for any nonzero \(s\bmod p\) to give exact depth three. The latter is always less than \(p\) because \(D>2\) forces \(p\ge5\). Conversely the determinant is a monic polynomial of degree \(|H|=\varphi(D)<p-1\) in the diagonal digit, so among the \(p-1\) nonzero digits there is one giving a nonzero determinant and exact depth two. For any finite collection of defining primes, choices of residues modulo \(p^4\) at the distinct primes can be combined by the Chinese remainder theorem; imposing in addition \(A_0\equiv q_0\bmod q_0^2\) at an auxiliary distinct prime ensures \(v_{q_0}(A_0)=1\), so the resulting positive integer base is not a \(p\)-th power for any defining prime. This prescribes the singular or invertible behavior of these relative class-field quotients independently at the chosen actual owners of the moving base.
+
+This moving-base flexibility explains why the order, the condition of a Wieferich hit, and the abstract degree of the refinement alone cannot force its unramified quotient to vanish. It is a separate statement about variable \(A_0\), not about the fixed base \(2\), and does not solve any fixed-shift squarefree-infinitude question.
