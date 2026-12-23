@@ -461,3 +461,13 @@ Together with the previously known primes 71360495761, 170352479370891743 and th
 
 
 **Exterior cutoff extended to six million.** The unchanged 102-row shift and all fourteen other surviving candidates pass every exterior prime-square test from five million through six million at every possible row, as independently verified by two exact modular recurrences over 64,336 primes and 353,794,209,810 prime-row pairs per shift. See the [dual exact screen](factorial-richer-25-prime-shift-screen.md). This does not complete row 103 or prove squarefree infinitude.
+
+
+**Extension to 103 consecutive squarefree rows (23 December, 06:00 UTC pass).** The 116-digit remaining composite in row 103 was split by the general number field sieve after 11,861,733 raw relations, positive filter excess 155 and merging to a 495,272-row matrix with 50,287,176 nonzero entries. The second square-root dependency gave the two prime factors
+
+```
+13678584638149629339189578888664736911003781483191599
+4799179989780532618059283774919050234561600770488855170028091023
+```
+
+Their exact product is the stated residual. Together with the known prime 73048074602319587 and the small factors, these complete row 103. The [103-row static ECPP certificate](../checks/factorial-c138639817875610655890691436317-rows-103-ecpp.gp) independently verifies all rows 1 through 103 for the same fixed shift, with 380 distinct row primes, 289 stored primality certificates, and permanent internal-prime clearance. Exact Python product/distinctness checks and the complete PARI/GP 2.17.2 verifier passed; the committed checker was read back byte-for-byte. SHA-256 `9026292d8eddadd6272a093ddecca1fbeb2440c28db961ff5f78b725c5f77466`. Row 104 has the unresolved 114-digit residual `261394129002849960467761789772123962423230986985930640139223687384343564283468284897674791877707598456068607186227`. This is an exact finite certificate, not a claim of infinitude or global maximality.
