@@ -1,0 +1,51 @@
+# Arithmetic-program screens for genuine factorial square owners, even with the factorial supplied as input
+
+*AI-assisted partial result, 23 December 2026. This applies exact resultant constraints and existing effective specialization/sieve bounds to actual exterior prime-square owners of a fixed factorial shift. It does not exclude the unrestricted singleton owners.*
+
+Fix nonzero integer \(c\), and consider physical rows \(X<n\le2X\). A genuine exterior repeated owner is a prime \(p>n\) with \(p^E\mid n!+c\), \(E\ge2\), and \(n!+c\ne0\). For squarefree fixed \(c\), all square owners of sufficiently large rows are exterior. We use two distinct types of input in an algebraic arithmetic program: the rank \(T=n\), and the full factorial \(Z=n!\), both provided freely.
+
+## 1. A pointwise obstruction with genuine factorial dependence
+
+Let \(P(T,Z,Y)\in\mathbb Z[T,Z,Y]\) be primitive irreducible with positive \(Z,Y\)-degrees. Put \(D_T,D_Z,D_Y\) for its degrees and \(A=\max(2,|\text{coefficients}|)\). Define the size bound
+\[
+ H_X=\log A+D_T\log(2X)+D_Z\log(2|c|)+
+                \log((D_T+1)(D_Z+1)(D_Y+1)).
+\]
+If some coefficient of \(Y^j\), \(0\le j<E\), is not divisible by \(Z+c\) over \(\mathbb Q(T)[Z]\), and \(2\exp((1+D_Y)H_X)<\lfloor X\rfloor!\), then there are at most
+\[
+                     D_T+(D_T+D_Y)^2
+\]
+integer parameters \(n\) in the dyad with \(P(n,n!,p)=0\) for any actual depth-\(E\) owner. This is the direct shifted-factorial analogue of the [exponential depth-compatibility theorem](fermat-exponential-input-depth-compatibility.md), with linear target polynomial \(Z+c\).
+
+For completeness, choose the first such coefficient \(P_j(T,Z)\). The lower coefficients are divisible integrally by the monic \(Z+c\). Evaluating the actual equality modulo \(p^{j+1}\) therefore forces \(p\mid P_j(n,n!)\). As \(p\mid n!+c\), the nonzero integer polynomial \(R(T)=P_j(T,-c)\) gives \(p\mid R(n)\). Its degree is at most \(D_T\) and \( |R(n)|\le e^{H_X}\). Outside its zeros, \(p\le e^{H_X}\). Every coefficient of \(Z^i\) in \(P(n,Z,p)\) has absolute value at most \(e^{(1+D_Y)H_X}\). Since \(n!\) exceeds twice this bound, a nonzero integer polynomial with these coefficient bounds cannot vanish there, by leading-power domination. Thus all the \(Z\)-coefficient polynomials \(A_i(T,Y)\) vanish at \((n,p)\). These have no common nonconstant factor even over \(\mathbb C\): their \(Y\)-gcd over \(\mathbb Q(T)\) is 1 by irreducibility and positive \(Z\)-degree, hence remains 1 over \(\mathbb C(T)\); a common vertical factor would have an algebraic root whose rational minimal polynomial divides them all, also impossible. Bézout with each component of one nonzero \(A_i\) and another not vanishing identically on that component bounds their common points by \((D_T+D_Y)^2\). Add the at most \(D_T\) resultant zeros.
+
+For every fixed genuine \(Z\)-dependent **rational** graph, the corresponding irreducible relation linear in \(Y\) has at least one of its first two coefficients not divisible by \(Z+c\). Consequently it contains only finitely many actual exterior repeated owners: for the fixed graph both exceptional polynomial roots and coefficient-system common points are fixed, independent of the dyad, and the size condition holds for all sufficiently large X. This applies as well to moving rational graphs whenever the displayed size condition holds, with the stated rank bound. For nonlinear graphs the complementary depth-compatible condition is not excluded; it entails \(D_Y\ge E\). The same Sylvester rank-defect argument of the linked theorem gives divisibility of the \(Y\)-resultant by \((Z+c)^{E-1}\).
+
+## 2. Rank-only rational graphs on integer rows
+
+Let \(U,V\in\mathbb Z[T]\) be nonzero coprime polynomials over \(\mathbb Q[T]\). An actual exterior prime output \(p=U(n)/V(n)>n\) with \(V(n)\ne0\) can meet a prescribed fixed such graph on only \(o(X)\) parameters \(n\in(X,2X]\), unconditionally. Moreover if degree and logarithmic coefficient heights are bounded by fixed powers of \(\log X\), the per-graph bound for nonmonomial numerators under the named root-field Dedekind GRH of the [rational rank graph sieve](fermat-rational-prime-rank-graph-sieve.md) is
+\[
+ O\left(X\frac{\log\log X}{\log X}+X^{3/10}\right).
+\tag{1}
+\]
+
+To see this, if \(U\) has a nonconstant primitive irreducible factor \(G(T)\) not proportional to \(T\), sieve integer \(n\) by the forbidden roots of \(G\bmod\ell\), for primes \(\ell\le X^\delta\) with \(\delta>0\) small and away from leading/constant/discriminant/resultant bad primes. An actual graph prime \(p>n\ge X\) cannot be divisible by such \(\ell\); if \(\ell\mid G(n)\), the nonzero resultant with \(V\) excludes \(\ell\mid V(n)\), so the integer equation \(pV(n)=U(n)\) would force \(\ell\mid p\). For fixed \(G\), the prime-ideal or Chebotarev root count gives divergent reciprocal root mass: in the root field the degree-one prime-ideal count has mean one, and removing the finitely many bad primes changes a bounded sum. A finite CRT sieve by an increasing finite initial selection of primes therefore gives upper density zero, even without quantitative uniformity.
+
+Under the named GRH, §2 of the linked rational graph proof gives the uniform root count on \(((\log X)^M,z]\), \(z=X^\delta\), for a fixed sufficiently large \(M\):
+\[
+ \sum_{\ell}\rho_G(\ell)/\ell=\log\log z-\log\log((\log X)^M)+O(1),
+ \qquad \sum_\ell\rho_G(\ell)\log\ell/\ell\ll\log z .
+\]
+Use the same Selberg weights at level \(X^{1/20}\), choosing \(\delta\) sufficiently small. There is **only one root family**, not the prime-rank-zero family of the linked proof. The finite Euler-product survival bound becomes \(O(\log\log X/\log X)\), and the same \(O(X^{3/10})\) remainder gives (1). This is a sieve of all integer factorial rows, not prime ranks.
+
+For a monomial numerator \(U=aT^j\), including \(j=0\), an actual exterior prime \(p>n\) must divide \(a\), hence no sufficiently large actual row is possible when the graph is fixed. For moving graphs of logarithmic coefficient height bounded by a fixed power of \(\log X\), the number of possible such primes \(p>X\) is at most \(\log|a|/\log X\) (zero when \(|a|=1\)). Each fixed \(p\) permits at most \(O(X^{2/3})\) actual exterior rows for fixed \(c\) in the dyad: if \(n,n+h\) are successive contacts then \(\prod_{j=1}^h(n+j)\equiv1\bmod p\), a nonzero polynomial of degree \(h\), giving at most \(h\) starting residues for each small \(h\); all rows \(n<p\) have distinct residues. Sum for \(h\le X^{1/3}\) and count larger gaps by the interval length. This bounds the monomial graph's actual repeated-owner count by \(X^{2/3}(\log X)^{O(1)}\).
+
+The effective unconditional root-field range in §4 of the [arithmetic program complexity note](fermat-arithmetic-program-complexity-sieve.md) also transfers: when graph numerator factors have log root discriminant \(o(\log\log X)\) and the normal-closure degree/discriminant satisfy that note's stated subpolylogarithmic bounds, the exceptional quadratic contribution is negligible after weighting by the root character. Its Chebotarev estimate from \(L_0=\exp((\log X)^\eta)\) gives the same one-dimensional sieve with survival \(O((\log X)^{\eta-1})\) for fixed \(0<\eta<1\). Hence all \( (\log X)^{o(1)}\) such graphs can be screened simultaneously on density-one rows, unconditionally.
+
+## 3. Automatic short-program classes
+
+Allow the finite constant/literal and bounded-operation arithmetic programs of the [rank/exponential arithmetic program theorem](fermat-exponential-input-depth-compatibility.md), including reuse, division, bounded powers and roots, with free inputs \(n,n!\). Its formal determinant construction bounds factor counts and degrees and logarithmic heights by \(X^{o(1)}\) in the long-program regime \(L\le a\log X/\log\log X\), literal budget \(b\log X\) bits. There are \(X^{2a+b\log2+o(1)}\) descriptions. The pointwise proof of §1 excludes every depth-incompatible genuine factorial-dependent branch at a cost polynomial in the degrees. Factors without \(Y\)-dependence vanish after substitution only at roots of their leading coefficient in \(Z\), by the same leading-power domination. Rank-only nonlinear factors are screened via [Paredes–Sasyk integral specialization](fermat-nonlinear-algebraic-graph-sieve.md), at most \(X^{1/2+o(1)}\) exceptional rows per program. Therefore if \(2a+b\log2<1/2\), outside \(X^{1/2+2a+b\log2+o(1)}\) rows every genuine owner output must have a rank-only rational branch or a factorial-dependent depth-compatible branch. This is unconditional.
+
+For **rational-operation-only** programs (no radical operations), the determinant has \(Y\)-degree at most one, hence all genuine factorial-dependent irreducible branches are incompatible at square depth. Under the explicitly named root-field GRH, the shorter program budgets \(L\le a\log\log X/\log\log\log X,\ B_{\rm bits}\le b\log\log X,\ 2a+b\log2<1\), produce only \((\log X)^{2a+b\log2+o(1)}\) rank-only graphs whose degrees and log heights are \((\log X)^{o(1)}\). Use (1) and the monomial bound to clear the entire menu on density-one rows. For the ultra-short budgets of the prior effective unconditional program theorem, \(L\le a\log\log\log X\), literal bits at most \((\log\log X)^\beta\), \(a(3\log M+2\log \max(3,M))+\beta<1\), the effective unconditional one-dimensional rational graph sieve above clears every rank-only branch. The coefficient budget for those branches is exactly the prior bivariate budget: select one nonzero coefficient of \(Z\) in the output relation; the rank-only factor divides that coefficient. Thus all rational-operation genuine prime-square owners in these ultra-short representation classes are excluded even with \(n!\) supplied freely. Programs with radical operations may still have genuine depth-compatible factors.
+
+These restrictions concern actual exterior square owners, including arbitrary prime heights in the stated representation classes. The class of normal but arithmetically unstructured owners is not controlled, and no fixed-shift squarefree-infinitude theorem is inferred.
