@@ -1,0 +1,89 @@
+# Relative constant-field obstructions for genuine factorial graphs
+
+*AI-assisted partial result. This applies to fixed non-tautological polynomial graphs of actual factorial owners, and does not assert that arbitrary owners obey such a graph.*
+
+Let \(A(T,X,Y)\in\mathbb Z[T,X,Y]\) be irreducible over \(\mathbb Q\), of positive \(X\)- and \(Y\)-degree. Consider integer triples
+\[
+                         A(n,n!,y)=0,\qquad n\to\infty.
+\tag{1}
+\]
+This includes genuine exterior owners \(y=p\) of \(n!+c\), or actual cofactors \(y=(n!+c)/p^h\), when a fixed graph has been prescribed, but this first result needs neither primality nor square depth.
+
+Put \(K=\mathbb Q(X)\), \(L=K(T)[Y]/(A)\), and let \(E\) be the relative algebraic closure of \(K\) in \(L\). Then \(E/K\) is finite. We prove:
+
+1. If (1) has unbounded rows, the smooth projective curve \(D/\mathbb Q\) with function field \(E\) is rational, and the nonconstant function \(x=X\) has either one rational pole or two conjugate poles over a real quadratic field. In particular, two rational poles, positive genus, extra constants, or three or more geometric poles each exclude (1) for all sufficiently large rows.
+2. Every conjugacy class in the Galois group of the finite splitting field of the geometric points of \(x^{-1}(0)\) must fix at least one **unramified** point of that fibre. A conjugacy class fixing only ramified points, even if it fixes multiple points, already excludes all sufficiently large rows.
+3. In the one-pole case write \(x=f(z)\) in a rational coordinate with its pole at infinity. Up to a fixed denominator scaling \(z\) takes integer values. The fixed irreducible factors of the resulting integral polynomial \(P(Z)\), of degrees \(d_i\) and multiplicities \(e_i\), must satisfy
+\[
+       \delta_S\le \frac{\sum_{i\in S}e_i d_i}{\deg P}
+\tag{2}
+\]
+for every subset \(S\), where \(\delta_S\) is the arithmetic Galois fraction fixing no root of any factor outside \(S\). This is deterministic, not an almost-all-\(n\) estimate.
+4. In the real-quadratic two-pole case, write \(x=f(z)\) for a Laurent polynomial over that quadratic field, with nonzero extreme coefficients at both ends. The actual values \(z\) lie in a fixed finite union of unit orbits \(\alpha\mathcal O_{K_0}^\times\). Any such orbit containing a zero of \(f\) gives only finitely many factorial rows. In particular if, in this coordinate, the intermediate coefficients are algebraic integers with both extremes units, and \(f\) has a zero in the quadratic field, (1) has only finitely many rows. (Every actual \(z\) and every such zero is then a unit.)
+
+A proof of the last assertion uses an elementary primitive ideal divisor argument, and is stronger than the generic Siegel conclusion in the quadratic-pole case.
+
+## Relative normalization and integral specialization
+
+The extension \(L/K(T)\) is finite by irreducibility (Gauss), and the relative constant field \(E\) is finite over \(K\). Let \(B\) be the normalization of \(\mathbb Q[X]\) in \(E\); it is finite over \(\mathbb Q[X]\). Choose a finite list of algebra generators of \(B\), express them in the power basis of \(Y\) over \(\mathbb Q(T,X)\), and clear all finitely many denominator polynomials needed for the defining identities (including the leading \(Y\)-coefficient of \(A\)). Every nonzero polynomial in \(T,X\) is nonzero at \((n,n!)\) for all sufficiently large \(n\), since the largest \(X\)-degree with nonzero polynomial coefficient dominates the lower degrees. Thus evaluation at \((n,n!,y)\) gives a well-defined homomorphism \(B\to\mathbb Q\), with \(X\mapsto n!\).
+
+Every generator satisfies a monic equation over \(\mathbb Q[X]\), so after inverting a fixed finite set \(S_0\) of scalar denominator primes, its actual value is integral over \(\mathbb Z[S_0^{-1}]\), hence lies in that ring. We obtain distinct \(S_0\)-integral rational points on the fixed smooth affine normalization \(D^\circ=\operatorname{Spec} B\). Any nontrivial algebraic constants over \(\mathbb Q\) belong to \(B\) and could not map into \(\mathbb Q\), so the presence of such points forces \(D^\circ\) geometrically integral. Its smooth projective completion \(D\) has punctures precisely the geometric points above infinity under \(x=X\). By Siegel's theorem on integral points in its \(S\)-integral form (see Corvaja and Zannier, [*On integral points on surfaces*, Annals 160 (2004)](https://annals.math.princeton.edu/2004/160-2/p09), statement of Siegel), an infinite set requires genus zero and at most two punctures. The actual rational points make the projective genus-zero curve isomorphic to \(\mathbb P^1_{\mathbb Q}\). One geometric pole is rational; two are either both rational or a single conjugate pair of degree two. We treat the two-pole case below, including the stronger exclusion for the rational and imaginary-quadratic cases.
+
+## Exact unramified zero-fibre obstruction
+
+Over a finite Galois number field \(M\), all the geometric zeros of \(x\) are rational and distinct as points; write
+\[
+                        \operatorname{div}_0(x)=\sum_P e_P P.
+\]
+Choose good integral models of \(D\), the function \(x:D\to\mathbb P^1\), and these disjoint point sections over the integers of \(M\) with finitely many primes inverted. Smoothness, disjointness, and zero-divisor multiplicities are preserved outside a fixed finite bad set: in a regular local coordinate \(t\) at each section, \(x=t^{e_P}u\) with \(u\) a unit. This follows by spreading the finite set of local equations and inverses that exhibit the horizontal divisor equality in characteristic zero, then removing the finitely many primes of bad reduction (the finite morphism also extends there).
+
+Let \(\ell\) be a good rational prime, unramified in \(M\), and choose a place of \(M\) above it, whose Frobenius acts by \(g\) on the zero-fibre points. If \(v_\ell(n!)=1\), the rational point of \(D\) associated to (1) extends to a section at \(\ell\) by properness and reduces to an \(\mathbb F_\ell\)-point of \(x^{-1}(0)\), since \(x=n!\). Its unique geometric zero-fibre section \(P\) reducing to that point is fixed by \(g\), as distinct sections do not meet after reduction. Over the unramified local extension, the multiplicity identity gives
+\[
+                         1=v_\ell(n!)=e_P v(t).
+\]
+The normalized valuation \(v\) still has integer value group; hence \(e_P=1\).
+
+If some Galois conjugacy class fixes no zero with \(e_P=1\), fixed-field Chebotarev's prime number theorem supplies such a good rational prime in \((n/2,n]\) for every sufficiently large \(n\). Its factorial valuation is exactly one, contradicting the preceding observation. This proves assertion 2. The same argument with any fixed \(m\ge1\) and \(\ell\in(n/(m+1),n/m]\) forces a fixed zero whose multiplicity divides \(m\); the \(m=1\) condition is already strongest among these tests. The crucial distinction from a mere root condition is that a ramified root does not support factorial valuation one.
+
+## One rational pole: polynomial and fixed-field mass allocation
+
+With a rational coordinate \(z\) having its pole at the single removed point, \(x=f(z)\) is a nonconstant polynomial over \(\mathbb Q\). The function \(z\) is regular on \(D^\circ\), hence belongs to \(B\), and we can include it in the finite evaluation list. Actual \(z\)'s are in \(\mathbb Z[S_0^{-1}]\). At any fixed \(\ell\in S_0\), if \(v_\ell(z)\) is sufficiently negative, the leading term of the fixed polynomial \(f(z)\) has strictly smaller valuation than every other term and this minimum is negative, contradicting \(x=n!\in\mathbb Z\). Thus the negative valuations of \(z\) are bounded uniformly and some fixed integer \(D_0\) satisfies \(Z=D_0z\in\mathbb Z\). Clearing scalar denominators gives a fixed polynomial \(P(Z)=b n!\) for a fixed nonzero integer \(b\).
+
+Factor \(P=q\prod_i P_i^{e_i}\) with fixed distinct nonconstant primitive irreducible integral factors, \(q\ne0\). Away from finitely many primes of content, discriminants, and pairwise resultants, each prime divisor of \(P(Z)\) divides exactly one factor. For any subset \(S\), let \(\mathcal P_S\) be the good primes whose arithmetic Frobenius fixes only roots in factors in \(S\) (or no roots at all). Its Chebotarev density is \(\delta_S\). At every \(\ell\le n\) in this set, \(\ell\mid n!\), so the entire factorial valuation must lie in the product \(\prod_{i\in S}P_i(Z)^{e_i}\). By the prime number theorem for fixed Chebotarev classes and partial summation,
+\[
+ \sum_{\substack{\ell\le n\\\ell\in\mathcal P_S}}
+                   v_\ell(n!)\log\ell
+   =(\delta_S+o(1)) n\log n .
+\]
+Indeed \(v_\ell(n!)=n/\ell+O(1+n/\ell^2)\), and the sum of the error weighted by \(\log\ell\) is \(O(n)\). At the same time \(|Z|\to\infty\), \(\log|Z|=(1/\deg P)\log(n!)+O(1)\), and the log height of the factor product is \((\sum_{i\in S}e_i d_i)\log|Z|+O(1)\). This proves (2), with no exceptional rows necessary. For example a cyclic irreducible cubic times a linear factor has a permanent rational root, so assertion 2 alone does not fail, but the subset consisting of that linear factor gives \(\delta_S=2/3\) and capacity \(1/4\), excluding all sufficiently large factorial rows. A power \(x=a(z-b)^d\), \(d>1\), fails the unramified condition directly.
+
+## Two poles: bounded valuations and quadratic unit orbits
+
+If the two poles are rational, choose a rational coordinate \(z\) with zero and pole at them. Then \(x=f(z)=\sum_{j=-a}^b c_j z^j\) with \(a,b>0\) and \(c_{-a}c_b\ne0\). At every finite prime, \(v_\ell(x)\ge0\) bounds both positive and negative valuations of \(z\): sufficiently positive valuation makes the trailing term uniquely minimal and negative, and sufficiently negative valuation makes the leading term uniquely minimal and negative. Outside primes dividing scalar denominators and the extreme coefficients, any nonzero valuation of \(z\) already does so. Thus \(z\) is a rational number with bounded valuations supported on finitely many primes; there are only finitely many such \(z\).
+
+If the two poles are conjugate, let \(K_0\) be their quadratic field, choose a \(K_0\)-rational coordinate \(z\) sending them to zero and infinity, and write \(x=f(z)\) as a Laurent polynomial over \(K_0\). The same argument, now at every prime ideal of \(K_0\) (normalized discrete valuations), bounds all the ideal valuations of \(z\) by fixed constants and makes them zero outside finitely many prime ideals. Each actual rational point of \(D\) has \(z\in K_0\). Hence there are finitely many possible principal fractional ideals \((z)\); on each choose a representative \(\alpha\in K_0^\times\) with that ideal. All such \(z\) lie in \(\alpha\mathcal O_{K_0}^\times\). If \(K_0\) is imaginary quadratic its unit group is finite, so again only finitely many points. This finishes assertion 1. If real quadratic, choose a fundamental unit \(\epsilon>1\) in one real embedding. Each orbit takes the form \(z=\pm\alpha\epsilon^j\), \(j\in\mathbb Z\). The two extreme exponents of \(f\) are nonzero and of opposite signs, so along unbounded factorial rows \(|j|\asymp n\log n\), with constants depending on the fixed orbit and function.
+
+## An elementary primitive unit-divisor lemma
+
+For a fixed real quadratic unit \(\epsilon>1\), every sufficiently large integer \(m\) has a prime ideal \(\mathfrak p\) of the quadratic field at which \(\epsilon\) has exact residue-field multiplicative order \(m\). Furthermore the underlying rational prime \(q\) satisfies \(q\ge m/2-1\).
+
+Here is a direct proof in this special case. Consider the algebraic integer \(\Phi_m(\epsilon)\). The norm has logarithm
+\[
+              \log|N\Phi_m(\epsilon)|=\varphi(m)\log\epsilon+O_\epsilon(1).
+\]
+In the first embedding use the product formula \(\Phi_m(\epsilon)=\epsilon^{\varphi(m)}\prod_{d\mid m}(1-\epsilon^{-d})^{\mu(m/d)}\); the sum of absolute log corrections over all positive integers \(d\) converges. In the other embedding \(|\epsilon'|=\epsilon^{-1}<1\) and the analogous product gives a bounded absolute log (for \(m>1\)). In particular the norm grows faster than any fixed power of \(m\).
+
+Suppose a prime ideal \(\mathfrak p\) over rational \(q\) divides \(\Phi_m(\epsilon)\), and let \(t\) be the exact residue order of \(\epsilon\). Necessarily \(t\mid m\) and \(q\nmid t\). The valuation of \(\Phi_m(\epsilon)\) is obtained by Möbius inversion of \(v_{\mathfrak p}(\epsilon^d-1)\), zero unless \(t\mid d\). For \(d=tu\) and \(q\nmid u\), the latter valuation equals \(v_{\mathfrak p}(\epsilon^t-1)\), since \((a^u-1)/(a-1)\equiv u\bmod\mathfrak p\). More generally it depends only on \(v_q(u)\). Möbius inversion therefore vanishes for \(m/t>1\) unless \(m/t=q^k\): every prime other than \(q\) dividing \(m/t\) cancels in the sum. For \(m/t=q^k\) the valuation is
+\[
+  v_{\mathfrak p}(\epsilon^{tq^k}-1)
+       -v_{\mathfrak p}(\epsilon^{tq^{k-1}}-1).
+\]
+For an unramified odd \(q\), the binomial expansion makes this difference exactly one (if \(v(a-1)\ge1\), the term \(q(a-1)\) has uniquely lowest valuation). For the finitely many ideals over ramified primes and over 2, these differences are bounded by fixed constants: for \(a=\epsilon^{tq^{k-1}}\), repeated raising to \(q\) increases the positive integral valuation of \(a-1\) at least one each time; once it exceeds \(v_{\mathfrak p}(q)/(q-1)\), the same binomial argument gives difference exactly \(v_{\mathfrak p}(q)\). The finitely many initial differences are fixed since \(t\) is fixed at each of these ideals.
+
+It follows that if all prime ideal divisors of \(\Phi_m(\epsilon)\) were nonprimitive, its absolute norm would be at most \(C_\epsilon\prod_{q\mid m}q^2\le C_\epsilon m^2\) (the sum of residue degrees over unramified ideals is two). The norm lower bound, with \(\varphi(m)\gg \sqrt m\), contradicts this for large \(m\). Thus a primitive ideal of order \(m\) exists. It lies over an unramified rational \(q\) for large \(m\), as all residue groups at the ramified primes are fixed. At a split prime the order divides \(q-1\). At an inert prime, Frobenius sends the unit to its conjugate, so \(\epsilon^{q+1}=N(\epsilon)=\pm1\) in the residue field; its order divides \(2(q+1)\). This proves the claimed lower bound for \(q\).
+
+## Exclusion of unit orbits containing zeros
+
+Suppose a unit orbit \(\alpha\mathcal O_{K_0}^{\times}\) contains a zero \(z_0\) of \(f\). For actual \(z\) in that orbit, write \(z/z_0=\pm\epsilon^j\), and \(|j|\asymp n\log n\). The Laurent polynomial has the factor \(z-z_0\) after multiplying by a monomial; its coefficients and the fixed \(z_0\) are integral outside a finite set of prime ideals, which may be ignored. If \(z/z_0=\epsilon^j\), choose a primitive ideal for \(m=|j|\) as above; if it is \(-\epsilon^j\), choose a primitive ideal for \(m=2|j|\), so the image of \(\epsilon^j\) equals \(-1\) in odd residue characteristic. In either case \(z-z_0\) vanishes at the chosen ideal, and \(z,z_0\) are units there (their fractional ideals are fixed). Hence \(f(z)=n!\) is divisible by the underlying rational prime \(q\). But \(q\ge m/2-1\gg n\log n>n\), contradiction. This proves orbit exclusion for every orbit containing any zero of \(f\). In the unit-coefficient example of assertion 4 all actual \(z\)'s are units because a nonzero finite valuation would give a uniquely minimal negative extreme term. Any zero of \(f\) in \(K_0^\times\) is also a unit, by the same argument (a polynomial sum equal to zero cannot have a uniquely minimal term). Thus the unique unit orbit contains a zero, and there are only finitely many factorial rows.
+
+The result applies to relative constants of a genuinely prescribed graph, not to arbitrary exterior prime squares. No proof that every actual owner has a fixed polynomial graph, or that residual regular components or the remaining real-quadratic orbits are impossible, is claimed.
