@@ -481,3 +481,13 @@ Their exact product is the stated residual. Together with the known prime 730480
 ```
 
 Their exact product is the stated remaining composite. Together with the previously known prime 11272738027818182383673 and the small factors, they give the complete squarefree row. The [104-row static ECPP certificate](../checks/factorial-c138639817875610655890691436317-rows-104-ecpp.gp) verifies every row 1 through 104 at the unchanged fixed shift, 385 distinct row primes, 292 stored primality certificates, and permanent internal-prime clearance. Python exact products and distinctness and full PARI/GP 2.17.2 script verification passed; the committed checker was read back byte-for-byte. SHA-256 `148f327057e7b98fdc7af1ee955d0512a4c59c095d502fecc46086d84b85b284`. Row 105 awaits complete factorization of its 108-digit residual `356809583292061053583428830461488673932669512055599541895045712905676080861520688747105592799529035395241989`. This is an exact finite certificate, not an infinitude or global record claim.
+
+
+**Extension to 106 consecutive squarefree rows (23 December, 06:30 UTC pass).** The 108-digit residual of row 105 was factored by CADO-NFS after 8,006,004 raw relations, 5,973,066 unique relations, 32,972 free relations, a positive purge of excess 155, and a merged 324,798-row matrix with 31,402,025 nonzeros. Its exact prime factors are
+
+```
+7902084196202342077561318501857101633
+45153857442260607401234302916820311942043475744211021180237920479265733
+```
+
+Their product is the stated residual. Row 106 was already independently certified. The [106-row static ECPP certificate](../checks/factorial-c138639817875610655890691436317-rows-106-ecpp.gp) verifies 1 through 106 for the same fixed shift, with 399 distinct row prime factors, 305 stored primality certificates, and permanent internal-prime clearance. Exact Python products/distinctness and full PARI/GP verification passed; the committed checker was read back byte-for-byte. SHA-256 `ab694b8566d4db8db9351d666ac6a571a0a86eabc48d22420e4f174280be68fb`. Row 107 still has a 131-digit composite residual. No infinitude or global record claim.
