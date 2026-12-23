@@ -143,3 +143,31 @@ Indeed put \(P_0=T^{3/5}e^{1/5}\). For \(P\le P_0 T^{-\xi}\), where \(\xi>0\) is
  \end{array}
 \]
 with the same ordered-limit lower-tail convention. This part again imposes a large prescribed-alphabet component of the actual tame order; it does not entail existence of such a component at arbitrary owners.
+
+## 6. High prime heights with partial smooth ranks, including common-Wieferich periods
+
+The same quotient marker has a different application at high primes, without restricting the prime height from above and without assuming ordinariness. Fix \(A_0>0\), \(0<\delta<1\), \(\sigma=\max(0,1-1/A_0)<1/2\), and
+\[
+       \frac12-\delta\left(\frac12-\sigma\right)<\theta<\frac12,
+       \qquad \rho=\frac32-\delta\left(\frac12-\sigma\right)-\theta<1 .
+\]
+Consider all supporting primes with
+\[
+ \log p\ge d^\theta,\qquad
+ \text{the }(\log d)^{A_0}\text{-smooth part of }d\text{ is at least }d^\delta .
+ \tag{6}
+\]
+Then
+\[
+ \#\{p\text{ in (6)}:Z\le d<2Z\}\ll Z^{\rho+o(1)},\qquad
+ \sum_{p\text{ in (6)}}1/d<\infty,\qquad
+ \sum_{p\text{ in (6)}}1/\varphi(d)<\infty.
+ \tag{7}
+\]
+In particular, on integer or prime rows \(X<n\le2X\), the upper relative proportion hit at first depth by such primes with \(B<d\le X^{1/\rho-\varepsilon}\) is \(o_B(1)+o(1)\) for every fixed \(\varepsilon>0\) giving a nonempty cutoff (first \(X\to\infty\), then \(B\to\infty\)). Since this counts first-depth hits, it simultaneously excludes the corresponding genuine ordinary and nonordinary square owners in that rank range. There is no upper bound on \(p\), and no index or rank-complexity restriction beyond (6).
+
+Indeed at \(Z\le d<2Z\), select a smooth divisor \(e\mid d\) in \([Z^\delta,Z^\delta(\log(2Z))^{A_0}]\). There are \(Z^{\delta\sigma+o(1)}\) possibilities as before. For fixed \(e\) the quotient-marker product in Section 5 bounds the **total logarithmic prime mass at every height** for \(d\le2Z,e\mid d\) by \(O(Z^{3/2}/\sqrt e)\). (It is the sum of the logs of the distinct prime factors of the finite nonzero marker product, not a prime counting estimate dependent on \(P\).) Summing the menu gives \(O(Z^{3/2-\delta(1/2-\sigma)+o(1)})\). Every eligible \(p\) contributes at least \(Z^\theta\) to that mass. This proves the count in (7); the series converge by dyadic summation because \(\rho<1\) (for the reciprocal totient use \(\varphi(d)\gg d/\log\log(3d)\)).
+
+Each prime has one actual tame phase modulo \(d\), so every integer-row incidence costs at most \(1+X/d\). The reciprocal tail controls the multiplicity term and the endpoint count through \(T=X^{1/\rho-\varepsilon}\) is \(T^{\rho+o(1)}=o(X/\log X)\). On prime rows with \(d\le\sqrt X\), nonreduced classes cannot hit a prime \(n>X\), and reduced ones cost \(O(X/(\varphi(d)\log X))\) by Brun--Titchmarsh. For \(d>\sqrt X\), the integer multiplicity term over (6) sums to \(O(X^{1-(1-\rho)/2+o(1)})=o(X/\log X)\) by (7), and the endpoint count is as above. This proves both row conclusions. The lower restriction \(d>B\) can equivalently be replaced by a sufficiently large prime lower cutoff, because every fixed bounded rank gives only finitely many supporting primes.
+
+For instance \(A_0\le1,\ \delta=1/2,\ \theta=3/10\) gives \(\rho=19/20\), hence all such high-prime contacts up to \(d\le X^{20/19-\varepsilon}\) are negligible. The genuinely high-prime condition is compatible with the elementary upper bound \(\log p\ll\sqrt d\) for support (and stronger pointwise bounds from effective S-unit gcd estimates); the interval \(\theta<1/2\) is essential to leave a possibly nonempty branch. This differs from the [earlier all-height exclusions for entirely smooth orders](shifted-powers-smooth-orders-all-heights.md): here only a partial smooth component \(d^\delta\), \(\delta<1\), is required. In this range the quotient log budget improves on directly enumerating ranks with such a divisor and applying the per-rank height bound: the latter gives \(Z^{2-\delta(1-\sigma)+o(1)}\), exceeding the new exponent by \((1-\delta)/2\). The result still does not treat unrestricted high-height owners of typical large rank.
