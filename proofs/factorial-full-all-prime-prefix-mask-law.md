@@ -94,3 +94,62 @@ References:
 - Pandey, Squarefree numbers in short intervals: explicit and formalized, https://arxiv.org/abs/2608.06682
 - Baier–Zhao, Bombieri–Vinogradov type theorems for sparse sets of moduli, Acta Arithmetica 125.2 (2006), https://www.impan.pl/shop/en/publication/transaction/download/product/82297
 - factorial-actual-shift-contact-laws.md (finite marked-prime law), factorial-squarefree-late-block-moving-shifts.md (uniform interval estimate), squarefree-shift-window-haar-transfer.md (earlier Wasserstein result).
+
+
+## Exact repeated-prime valuations, including prime shifts
+
+The full-mask theorem also holds with exact valuations attached: replace each owner pair (n,p) by the triple (n,p,v_p(n!+c)) whenever v_p>=2. In the model take independent p-adic coordinates C_p, with normalized Haar law on Z_p in case (i), conditioned on p² ∤ C_p in case (ii), and on Z_p^* in case (iii). Model valuations v_p(n!+C_p) are finite almost surely for every row, since single p-adic points have Haar measure zero. In all three sampling families the total variation error for the entire repeated-prime valuation mask is O_{A,lambda}((log X)^(-A)) for every fixed A.
+
+Use the new smaller cutoff
+
+Y=exp(log X/(loglog X)^3)
+
+rather than the previous one. The maximal-small-square-part proof of the large-owner tail applies unchanged: its only needed conditions on Y are Y=X^{o(1)} and Y growing faster than all fixed powers of log X. Thus all owners above Y can still be discarded at an arbitrarily high inverse-log error. This is an all-owner tail, so discarding them does not conceal a large prime merely because a different smaller prime already occurs on the row.
+
+Choose r=ceil(C_A loglog X) with C_A large. For actual unrestricted integers the probability that any n∈J and p≤Y has valuation at least r is at most
+
+N sum_{p≤Y}(p^(−r)+1/X) ≪ N (2^(−r)+Y/X).
+
+Indeed each incidence specifies one residue modulo p^r, and the integer reciprocal-rth-power sum is O(2^(−r)). For squarefree shifts this bound costs only a constant by conditioning, and for prime shifts at most O(log X) by restricting the dyad to primes. On the Haar side each such probability is at most 2p^(−r) under any of the three conditional alphabets. Since N=O(log X), choose C_A so that both actual and independent probability of any valuation at least r are O_A((log X)^(-A−2)). This allows us to discard all masks with an overflow at level r.
+
+### Integer valuation marks by the higher CRT modulus
+
+First consider unrestricted integer shifts. Mark p if any tested row has a square owner at p, or if p²|c (the separate latter event will permit squarefree conditioning). The event depends only on c mod p² and involves at most 2p−1 classes as above, so its independent probability is <=2/p and the mean number of marked primes through Y is O(loglog X), with the independent count having a Chernoff tail. For an event prime record the exact residue c mod p^r, and leave all others blank. These residue marks determine the whole truncated exact valuation mask on the event that no valuation reaches r.
+
+Use the usual Bonferroni comparison for masks with at most K_1=O_A(loglog X) event primes; enforce blank primes by truncating inclusion-exclusion at consecutive orders K_2,K_2−1 with K_2=O_A(loglog X). For any one fixed marked mask, in the independent model its probability is a product of exact local mark probabilities and the outside survival product. The independent Bonferroni truncation error is smaller than any fixed inverse power of log X *relatively*, by the elementary bound lambda^(K_2)/K_2! for the outside event mean lambda=O(loglog X), and the survival product lower bound ≫(log X)^(-2) (the quadratic losses sum absolutely). Take the constant in K_2 sufficiently large. The independent probability of having more than K_1 events is O_A((log X)^(-A)) by Chernoff for a sufficiently large K_1.
+
+The arithmetic error may be summed directly over all exact marks: a selected set of at most K_1+K_2 distinct primes specifies at most Y^{r(K_1+K_2)} CRT residue classes across all event marks, each with counting error O(1/X); the number of prime-set/role choices is at most (2Y)^{K_1+K_2}. Thus the aggregate absolute error is X^(−1+o(1)), since r=O_A(loglog X) and log Y=log X/(loglog X)^3. Summing the independent relative remainders gives a small absolute error, and total mass one then handles the discarded high-cardinality masks. This establishes the higher-mark total variation result with arbitrary inverse-log rate. Conditioning on no zero p² marks (absence of p²|c at every p≤Y), an event of model and actual probability bounded below by a fixed positive number, preserves the TV rate. Replacing that condition by true squarefreeness costs O(sum_{p>Y}p^(-2))=O(1/Y) in actual probability, and the model becomes independent p-adic Haar coordinates conditioned on no zero p² classes. Hence the same comparison applies to squarefree shifts. The overflow and all-owner large-prime errors already bounded remove both cutoffs.
+
+### Prime valuation marks by parity-padded square moduli
+
+Here a direct fixed p^r residue mark would not give the weighted Baier–Zhao error bound for all marks. Instead use variable-depth marks with subtraction for the exact-depth-two case. For each p≤Y the actual prime sample and model are units, so a square owner among the tested rows must have n<p. In particular for every e≥2 the number of unit roots of the condition “some tested row has p^e dividing n!+c” modulo p^e is at most p−1. Denote this union of congruences by E_{p,e}. The event “marked prime” is E_{p,2}; its probability in the independent unit model is <=1/p, so the same Bonferroni and Chernoff cardinality parameters work.
+
+On masks with no overflow at r and at most K_1 event primes, use the following marks:
+- Blank: no E_{p,2} (imposed by the outside-prime Bonferroni expansion).
+- Low mark: maximum owner depth among tested rows is exactly 2, and record the exact residue a mod p² giving the row set. Its event is {c≡a mod p²} minus the intersection of that class with E_{p,3}.
+- High mark of depth e, 3<=e<r: maximum owner depth is exactly e, and record c mod p^(e+1). That class determines both the maximum-depth condition and all exact valuations >=2 among the rows.
+
+For each low mark, use its two terms in arithmetic counting and in the independent model alike. The first term is modulo p². Summed over all low marks, there are at most p−1 classes. For the negative term pad the p³ congruences to the square modulus p⁴. All classes in E_{p,3} determine their p² residue and hence at most one low mark a, so across all low negative terms there are at most (p−1)p <= p² classes modulo p⁴. This equals at most the square root of that modulus.
+
+For fixed high depth e≥3, pad modulus p^(e+1) to p^s, with s=2ceil((e+1)/2). Every class belonging to any high mark is in E_{p,e}. Across all exact high marks of this depth the padded classes are disjoint, and there are at most
+
+(p−1)p^(s−e) <= p^(s/2)
+
+of them. This inequality holds because 1+s/2<=e, true for e≥3; for e=3, s=4, and for e=4, s=6, giving equality in the exponent bound in the two smallest cases. Thus every high-mark aggregate class count is also at most the square root of the padded modulus. Blank-event terms E_{p,2} used by the Bonferroni outside subsets have at most p−1 classes modulo p².
+
+After expanding all low differences and the outside Bonferroni sums, each term's aggregate arithmetic classes are modulo q² with q=prod_p p^{h_p}, where h_p=1 for a low positive term or blank-event term, h_p=2 for a low negative term, and h_p=ceil((e+1)/2) for a high mark of depth e. There are at most K=K_1+K_2 contributing primes, with q≤Y^{(r+2)K}=X^{o(1)}. For each fixed q, its factorization determines the contributing primes and their h_p. At each prime there are at most a fixed constant number of possible roles: low positive or blank if h_p=1; low negative or maximum-depth-3 high mark if h_p=2; at most the two possible high depths e=2h_p−2,2h_p−1 if h_p≥3. Therefore across all term roles for a fixed q there are at most C^K choices, for an absolute C. For any one role choice, summing over all local exact marks on marked primes and all event residues on outside primes uses at most prod_p p^{h_p}=q reduced CRT classes by the local aggregate bounds; a class is assigned uniquely to its mark within each role. Signs in the expansions do not affect this absolute error bound.
+
+Apply the unweighted square-modulus Bombieri–Vinogradov bound proved above from Baier–Zhao, Theorem 4. It applies to all positive integer q≤X^{2/9−epsilon}, not only squarefree q. Thus after normalization by the prime dyad count, the total absolute arithmetic error over all exact masks of bounded cardinality and finite depths is at most
+
+C^K / (pi(2X)−pi(X)) * sum_{q≤Y^{(r+2)K}} q E(q),
+
+where E(q) is the maximum absolute prime count discrepancy on a reduced class mod q² in the dyad. Since C^K is a fixed power of log X, the sum bound with a sufficiently large inverse-log exponent makes this O_A((log X)^(-A)). This is precisely why the modulus-square-root padding and the low-depth subtraction are necessary; counting all p^r marks by modulus p^r indiscriminately would not fit this weighted discrepancy estimate.
+
+For the *numerical independent remainder* do not expand low differences: view each specified mark as one exact event in its own independent p-adic coordinate. The ordinary Bonferroni comparison forbidding events at other primes still has uniform relative error O_A((log X)^(-A)) by the survival product and outside mean as before. Summing the numerical errors and the aggregate arithmetic bound, and accounting for the high-cardinality and overflow tails, proves total variation for the independent marked prime law. Since these marks determine every valuation >=2 below the cutoffs, the previous all-owner tail removal and the high valuation estimate finish the unconditional uniform-prime valuation-mask transfer. No higher-than-unit local restriction on the sampled prime beyond unit residue membership for p≤Y was needed.
+
+This extension gives the full law of exact repeated-prime valuation patterns, not a new proof of any prescribed fixed-integer pattern extending to infinitely many factorial rows.
+
+
+### Starting-point uniformity for integer sampling
+
+Both the full owner-mask and exact repeated-valuation-mask results in the integer and squarefree-integer sampling families hold uniformly if the shift c is instead sampled from any interval of X consecutive positive integers with upper endpoint O(X^lambda), under the same condition N!<=X^lambda. The translated intervals also have height O(X^lambda). Every CRT comparison above has the same rounding error regardless of the starting point, and the higher valuation truncation uses the same interval divisibility bound. To pass from squarefree conditioning at primes <=Y to true squarefree conditioning, use the all-prime tail estimate (3) for c itself (offset zero), rather than the elementary sum of multiples in the initial interval. The probability of the squarefree condition is bounded below uniformly by (2). The total variation and relative survival assertions therefore remain unchanged. This extension does not claim uniform prime sampling in distant intervals: the prime model still uses the dyad (X,2X].
