@@ -579,3 +579,101 @@ For real \(x>0\), let \(A(x)=x^{-1}\#\{1\le n\le x:n!+c\text{ not }r\text{-power
 Since \(0\le A(x)\le1\), replacing \(v\) by \(v+\log2\) changes the integral of \(A(e^v)\) over \(\mathcal I_V\) with measure \(dv/v\) by \(O(1/v_0)\): the endpoint changes cost \(O(1/v_0)\), and on the common interval the shifted weight differs by \(O(v^{-2})\). Integrating the exact identity therefore shows that the integral averages of \(A(e^v)\) and \(D(v)\) differ by \(O(1/(v_0\mathcal L_V))=o(1)\). By (B6) there are arbitrarily large prefixes with bad fraction at most \(C_{\rm av}K_r^{\rm uncond}+o(1)\), or \(C_{\rm av}K_r^*+o(1)\) under the abc input and a diagonal choice of the finite hierarchy depth or of \(\tau\). This proves (B2) and (B3).
 
 No assertion is made about the lower natural density without the stronger pointwise support condition. In particular the theorem does not claim an upper bound on the actual square-owner support or itself solve the fixed-shift problem.
+
+## 9. Additive-combinatorial improvement of high-height contact packing
+
+The adjacent-product inequality (15) constrains every three contacts, not just successive ones. At the upper end of the logarithmic prime-height scale, this gives a genuine approximate-arithmetic-progression obstruction. It improves the unconditional hierarchy coefficient strictly and, more importantly, forces the normalized contact density to tend to zero when the logarithmic height tends to the top of the scale but still allows many possible contacts. No abc input is used.
+
+Write \(r_3(N)\) for the largest size of a subset of \(\{1,\ldots,N\}\) containing no nonconstant three-term arithmetic progression. We use [Kelley–Meka's theorem](https://arxiv.org/abs/2302.05537), or just Roth's theorem for the qualitative conclusion, and optionally the sharper quantitative bound in [Raghavan, *Improved Bounds for 3-Progressions*, Theorem 1.4](https://arxiv.org/abs/2603.27045v3).
+
+As in section 6, at a fixed exterior owner prime let
+\[
+ u=\log p,\quad a=\frac{ru}{\log(2X)},\quad
+ \tau=\frac{\log a-1}{\log(2X)},\quad S=X/a .
+\]
+We consider the range \(X^{1/3}<u\le r^{-1}\log((\lfloor2X\rfloor)!+|c|)\), so \(0<\tau<1\) for large \(X\). Every two actual depth-\(r\) contact indices are at distance at least \(a\). For normalized indices \(t_i=n_i/a\), their pairwise distance is thus at least one. Moreover, for **any** three actual contacts \(t_1<t_2<t_3\), (15) gives
+\[
+ |t_3-2t_2+t_1|
+ \ \ge\ 1-(1-\tau)\min(t_2-t_1,t_3-t_2).
+ \tag{D1}
+\]
+
+### The local progression-free set
+
+Take any window of normalized length \(m\), where \(m>0\) and \((1-\tau)m\le1\). The smaller gap in any triple in the window is at most \(m/2\), so the absolute expression on the left of (D1) is at least \(1/2\). Translate the window to start at zero and map each normalized contact \(t\) to its mesh index \(\lfloor5t\rfloor\). This is injective because distinct points are at distance at least one. If three resulting integers formed a nonconstant arithmetic progression, then
+\[
+ |5t_3-10t_2+5t_1|<2,
+\]
+since each rounding error belongs to \([0,1)\). This contradicts (D1). Thus the window contains at most \(r_3(\lceil5m\rceil+1)\) true contacts.
+
+Covering the row interval by such windows gives the exact occupancy inequality
+\[
+ J_p\le\left(\frac Sm+1\right)r_3(\lceil5m\rceil+1).
+ \tag{D2}
+\]
+In particular take \(m=\min(S,(1-\tau)^{-1})\) when \(S\ge1\). If both \(S\) and \((1-\tau)^{-1}\) tend to infinity, (D2) gives
+\[
+                              J_p=o(S).
+ \tag{D3}
+\]
+This is a qualitative improvement over every fixed level of the preceding hierarchy (whose normalized gap factor is at most two). It is not an exclusion of a single contact when \(S=O(1)\).
+
+For example, using Raghavan's bound, (D2) gives for \(m\) sufficiently large
+\[
+ J_p\ll S\exp\!\left(-c_0\frac{(\log m)^{1/6}}{(\log\log m)^{1/6}}\right)
+ \quad\text{with }m=\min(S,(1-\tau)^{-1}),
+ \tag{D4}
+\]
+where \(c_0>0\) is absolute. Kelley–Meka instead gives a (weaker but sufficient) bound of the form \(S\exp(-c_1(\log m)^{\nu})\) for some absolute \(c_1,\nu>0\).
+
+### Strictly improved support coefficient, and its endpoint behavior
+
+For \(1/3\le\beta<1\) define
+\[
+ R(\beta)=\inf_{m\in\mathbb N,\ (1-\beta)m\le1}
+                   \frac{r_3(5m+1)}m,
+ \qquad
+ G(\beta)=\min\left\{\frac1{g_\infty(\beta)},R(\beta)\right\},
+ \tag{D5}
+\]
+where \(g_\infty=\lim_{j\to\infty}g_j\) from section 6. Boundary values at the countably many thresholds \(1-1/m\) have no effect on integrals. The function \(R\) is nonincreasing and tends to zero as \(\beta\uparrow1\), by Roth's theorem. Since \(g_\infty\le2\), the new kernel is strictly smaller than \(1/g_\infty\) on an entire nonempty upper interval. Consequently the unconditional coefficient
+\[
+                   K_r^{AP}=\frac1r\int_{1/3}^1
+                                    \frac{G(\beta)}{\beta^2}\,d\beta
+ \tag{D6}
+\]
+is strictly below \(C_*/r\) from section 6.
+
+Here are the summation details, to handle the jumps in \(R\) and the additive term in (D2). For fixed integers \(j,M\), take the minimum of the hierarchy bound and (D2) over the admissible integer \(m\le M\). With
+\[
+ G_{j,M}(\tau)=\min\left\{1/g_j(\tau),
+       \min_{1\le m\le M,\ (1-\tau)m\le1}r_3(5m+1)/m\right\}
+\]
+this gives \(J_p\le O_{j,M}(1)+S G_{j,M}(\tau)\), uniformly in the prime. The function \(G_{j,M}\) is nonincreasing, between zero and one, with only finitely many jumps. Its additive constant is fixed during each limiting argument. Thus under the finite critical support limsup in section 6 the sum of these additive terms over all owners is \(o(X)\), just as before.
+
+To see the leading integral, put \(H(u)=G_{j,M}(\tau(u))\). For the decreasing Stieltjes weight \(w(u)=H(u)/u\),
+\[
+                       -dw=\frac{H(u)}{u^2}\,du+
+                                       \frac1u(-dH).
+\]
+The total variation of \(H\) is at most one. At simultaneous jumps one may use the left limit of the decreasing weight as an upper bound; the same summation-by-parts upper estimate holds with the counting function evaluated at the jump. With \(W_{c,r}(e^u)\le(L_{c,r}+\epsilon)u/(\log u)^2\), the contribution of the second term to summation by parts is \(O((L_{c,r}+\epsilon)/(\log u_0)^2)\), where \(u_0=X^{1/3}\). It is negligible after multiplying by \(\log(2X)\). The terminal term is negligible as in (6). In the leading term use \(\beta=\log u/\log X\) and \(\tau=\beta+o(1)\) uniformly. Bounded convergence away from the finitely many discontinuities gives the normalized upper bound
+\[
+             \frac{L_{c,r}+\epsilon}{r}
+               \int_{1/3}^1 G_{j,M}(\beta)\beta^{-2}\,d\beta+o(1).
+\]
+First take the dyadic limsup, then send \(\epsilon\downarrow0\) and the fixed cutoffs \(j,M\to\infty\). Dominated convergence gives (D6). The upper natural density of bad rows therefore is at most \(\min(1,K_r^{AP}L_{c,r})\), with the same eventual internal-prime interpretation for \(r\)-power-free shifts. The weighted-liminf argument of section 8 works with the exact weight \(G_{j,M}(\tau(v))/r\), rather than assuming a uniform approximation across its jumps. In the per-prime substitution \(v=u_p/\beta\), the error \(\tau(v)-u_p/v=O(\log u_p/u_p)\) is uniform over the permitted interval. Remove neighborhoods of this order around the finitely many jump thresholds; their bounded integrands contribute \(o(1)\), and elsewhere piecewise continuity gives the desired comparison. Thus it works with each bounded finite kernel \(G_{j,M}/r\) and then the same limit, so its lower bound on the **upper** natural density of good rows likewise improves to \(\max(0,1-K_r^{AP}L_{c,r}^{\rm av})\).
+
+There is a sharper qualitative high-band statement. On a fixed logarithmic-height band \(1-\delta\le\beta\le1\), the contribution to the critical support density coefficient is at most
+\[
+ \frac1r\int_{1-\delta}^1 \frac{G(\beta)}{\beta^2}\,d\beta
+   =o_r(\delta)\qquad (\delta\downarrow0).
+\]
+This is in contrast to the \(O(\delta)\) bound supplied by a bounded hierarchy factor. With Raghavan's theorem, taking \(m\) of order \((1-\beta)^{-1}\) in (D5) yields the quantitative bound
+\[
+ \ll_r \delta\exp\!\left(
+      -c_2\frac{(\log(1/\delta))^{1/6}}
+                    {(\log\log(1/\delta))^{1/6}}\right).
+\]
+The statement concerns the actual logarithmic-height band contribution under the same finite critical support hypothesis. It does not assert that the actual support satisfies that hypothesis, and no numerical improvement of the certified 0.77234 threshold is claimed without an explicit numerical progression bound.
+
+These arguments impose a new unconditional sparsity on multiple actual contacts of a true exterior prime owner. They do not eliminate a prime that occurs in just one row or establish fixed-shift squarefree infinitude. The normalized rounding and the distinction between the local occupancy and additive endpoint term were independently audited.
