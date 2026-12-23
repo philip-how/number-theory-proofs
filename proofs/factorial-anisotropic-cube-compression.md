@@ -256,3 +256,137 @@ For independent uniform \(j\in\{0,\ldots,J\}\) at each \(x\), the corresponding 
 At every nonconcentrated \(x\) this is \(O(p^\delta/J)=p^{-\Omega(1)}\), since \(J\ge p^{\alpha_0-\nu-o(1)}\). Therefore the product over \(\mathcal X\) is superpolynomially small uniformly at every nontrivial frequency, including imprimitive frequencies. Fourier inversion shows that every class modulo \(p^2\) occurs as a sum \(\sum j_x e(x)\). Choose the exact target \(p^{-2}\log Q_0\bmod p^2\), which exists since \(Q_0\equiv1\bmod p^2\).
 
 The resulting \(U\) has \(p^{-2}\log(n!/U)\equiv0\bmod p^2\) and hence \(U\equiv n!\bmod p^4\). All reserved or switched factors have absolute magnitude \(<2p\), so their entire contribution to the unreduced numerator is at most \(2JM\log(2p)=O(n)\); the denominator bound in (2) is unchanged. Both numerator and denominator are \(\max(D,F)\)-smooth and \(p\)-units. Consequently (3), at exactly the same leading optimum, holds with quartic-depth congruence for every fixed \(\kappa\in[1,5/4)\). This establishes actual higher-depth compression, not exclusion of arbitrary prime owners.
+
+## 8. Actual sextic-depth correction using second-moment cancellation
+
+For \(n\ge p^{10/11+\epsilon}\) one may cancel still two more principal digits, retaining the leading height coefficient (3). This uses actual repeated pairs from Section 7, but with a second independent bank that cancels its first logarithmic term exactly as a rational identity.
+
+Choose fixed \(\beta\) with \(10/11<\beta<\min(1,10/11+\epsilon)\), put \(\alpha_0=10/11+\epsilon\) and \(\nu=2-2\beta\). In particular \(\alpha_0>5\nu\). Use \(K,V,F,\mathcal X,M\) from Section 7 with this choice of \(\beta\), dropping one label if necessary to make \(M=|\mathcal X|\) even. Thus \(V=p^{\nu+o(1)}\), \(M=p^{\nu-o(1)}\) in logarithmic scale, and \(p\pm x\) are \(F\)-smooth for every \(x\in\mathcal X\). Set \(J=\lfloor n/(64V\log p)\rfloor\). Reserve two separate banks of \(J\) pairs \(x,x\) for every \(x\in\mathcal X\). Their actual total product is \(\prod_x x^{4J}\), whose valuation is at most \(4JV/(\ell-1)\le n/[16(\ell-1)\log p]\) at every prime \(\ell\). As in Section 7 this product divides \(n!\), with no use of primes above \(V=o(n)\).
+
+Let \(S_x=1-p^2/x^2\), the exact ratio replacing \(x,x\) by \(x+p,x-p\). In the second bank start with \(\lfloor J/2\rfloor\) pairs already switched at each \(x\), leaving both switched and unswitched actual copies. Construct the rational approximation to the remaining factorial prime multiplicities with the square-depth method in Section 5; multiply it by all the reserved baseline factors from both banks (including the already-switched ones). The good high prime labels are unchanged, and the already-switched ratios are in \(1+p^2\mathbb Z_p\), so the exact initial quotient is still \(1\bmod p^2\). Apply the first bank by the same Fourier argument in Section 7 to cancel the next two digits, yielding a baseline rational \(U_1\) with \(Q_1=n!/U_1\equiv1\bmod p^4\). This construction has unchanged leading height because all the reserved baseline and switched factors together contribute \(O(JM\log p)=O(n)\).
+
+For distinct \(x,y\in\mathcal X\), form the actual second-bank change
+\[
+ G_{x,y}=S_x^{x^2}S_y^{-y^2}.
+\]
+It changes the number of switched pairs at \(x\) upward by \(x^2\), and at \(y\) downward by \(y^2\). Its logarithm satisfies
+\[
+ \log G_{x,y}
+  =-\frac{p^4}{2}(x^{-2}-y^{-2})
+    -\sum_{h\ge3}\frac{p^{2h}}h
+         (x^{2-2h}-y^{2-2h}).
+\]
+The \(p^2\) term vanishes exactly because \(x^2/x^2=y^2/y^2=1\). Hence \(G_{x,y}\in1+p^4\mathbb Z_p\), and
+\[
+ p^{-4}\log G_{x,y}\equiv -\tfrac12(x^{-2}-y^{-2})\pmod{p^2}.
+\]
+The \(h\ge3\) terms have valuation at least six before division, for all sufficiently large \(p\).
+
+We next construct a single pairing of the labels good for every nonzero frequency modulo \(p^2\). Choose a fixed \(\delta\) with
+\[
+ 2\nu<\delta<\alpha_0-3\nu.
+\]
+In particular \(\delta<1\) in any nonvacuous range \(n<p\). For any nonzero frequency \(t\bmod p^2\) and any real center \(\theta\bmod1\), there are \(o(M)\) elements \(x\) with
+\[
+ \bigl\| -t/(2x^2p^2)-\theta\bigr\|\le p^{-\delta}, \tag{8}
+\]
+where \(-1/(2x^2)\) inside this phase denotes its residue modulo \(p^2\), not the real rational. To prove this uniformly in \(t,\theta\), let \(H=\lfloor p^{\delta/2}\rfloor\). By the elementary circular-gap argument there is \(1\le u\le H\) with \(\|u\theta\|\le1/(H+1)\). Since \(H<p\), \(ut\not\equiv0\bmod p^2\). Any \(x\) counted by (8) therefore has centered phase for \(ut\) of size at most \(3p^{-\delta/2}\). The divisor estimate of Section 7 applies to this frequency with the unit factor \(1/2\) absorbed into it, showing that the count of such \(x\)'s is at most \((V^2p^{-\delta/2}+1)p^{o(1)}=o(M)\), because \(\delta/2>\nu\).
+
+Call an unordered pair \(\{x,y\}\) bad for \(t\) if the phase of \(t(-x^{-2}/2+y^{-2}/2)\) modulo \(p^2\) is within \(p^{-\delta}\) of an integer. Each \(x\) has \(o(M)\) bad partners, uniformly in \(x,t\), by (8) with the center given by the phase at \(x\). Form a uniformly random perfect matching of \(\mathcal X\) sequentially by selecting the first unmatched label and a uniformly random unmatched partner. During the first \(\lfloor M/4\rfloor\) selections there are at least \(M/2-1\) available partners, and each conditional probability of a bad pair is bounded by a uniform \(r_p=o(1)\). For a fixed \(t\), the probability that at least \(\lfloor M/8\rfloor\) of those selections are bad is bounded by \(2^{\lfloor M/4\rfloor}r_p^{\lfloor M/8\rfloor}\), by the union bound on specified bad steps (using their conditional probability bound). This is \(o(p^{-2})\). A union bound over all \(p^2-1\) frequencies proves that some single matching has \(\gg M\) nonbad pairs at every nonzero frequency. Fix that matching; orient pairs arbitrarily because distances of signed phases to the integers do not depend on orientation.
+
+For each oriented pair independently vary the number of its changes \(G_{x,y}\) from zero to
+\[
+ I=\left\lfloor J/(4V^2)\right\rfloor .
+\]
+These are genuine available switches of the second bank: each \(x\) is in only one pair, and its switch-count displacement is at most \(IV^2\le J/4\), leaving all counts between zero and \(J\) from the initial midpoint. The divided logarithms add. At a nonbad pair its uniform characteristic factor is at most \([2(I+1)p^{-\delta}]^{-1}=p^{-\Omega(1)}\), by the geometric-series bound of Section 7 and \(I\ge p^{\alpha_0-3\nu-o(1)}\). There are \(\gg M\) such factors uniformly for each frequency. Fourier inversion thus shows every class modulo \(p^2\) occurs in the sum of these actual divided logarithms. Realize the exact target \(p^{-4}\log Q_1\bmod p^2\).
+
+This final switched rational \(U\) has \(U\equiv n!\bmod p^6\); all the changes were among the reserved actual factorial factors. The original denominator bound and the numerator bound with an \(O(n)\) overhead still hold. All factors are \(\max(D,F)\)-smooth and \(p\)-units, with \(\max(D,F)=o(n)\). Thus the unchanged optimized coefficient (3) is attained at sextic depth for every fixed \(\kappa\in[1,11/10)\). No assertion is made about nonvanishing of the resulting compressed rational target or fixed-shift squarefree infinitude.
+
+## 9. All fixed principal depths in logarithmically comparable ranges
+
+The symmetric factor bank admits an arbitrary fixed number of moment cancellations. For each integer \(r\ge1\), put
+\[
+ C_r=3(r-1)^2+2.
+\]
+If \(p\to\infty\) is prime, \(n<p\) and the fixed parameters satisfy
+\[
+ n\ge p^{\alpha_0},\qquad 2C_r/(2C_r+1)<\alpha_0<1,
+\]
+then actual rational compression with the optimized leading height coefficient (3) is possible through modulus \(p^{2r+2}\), with smoothness bound \(o(n)\). In particular for every fixed \(r\) this extends to every fixed logarithmic height ratio
+\[
+ \kappa<1+\frac1{2C_r}.
+\]
+At \(\kappa=1\) this gives arbitrarily deep **fixed** moduli \(p^h\), not a claim with an unrestricted growing depth.
+
+Choose fixed \(\beta<\alpha_0\) sufficiently close to \(\alpha_0\) that \(\beta>1/2\) and \(\alpha_0>C_r\nu\), where \(\nu=2-2\beta\). Use \(K,V,F,\mathcal X,M\) from Section 7 with this \(\beta\); the construction there of the distinct \(x\)'s and their smooth \(p\pm x\) requires only \(\beta>1/2\). Thus \(V=p^{\nu+o(1)}\), \(p^{\nu-o(1)}\le M\le V\), \(V=o(n)\), and in fact \(V^2<p\) for large \(p\) (since the present parameters force \(\beta>3/4\)). Put
+\[
+ J=\left\lfloor\frac{n}{32rV\log p}\right\rfloor .
+\]
+Reserve \(r\) separate banks of \(J\) genuine pairs \(x,x\) for every \(x\in\mathcal X\). The product \(\prod_x x^{2rJ}\) divides \(n!\) by exactly the valuation argument in Section 7, since \(2rJV\le n/(16\log p)\). In each bank start with \(\lfloor J/2\rfloor\) pairs switched, i.e. changed from \(x,x\) to \(x+p,x-p\). Recall that the exact ratio \(S_x=1-p^2/x^2\) is a principal unit of depth two. Complete the square-depth rational compression for the prime factors of the remaining factorial quotient, as in Section 5; the high prime labels in \((n/2,n]\) are unchanged and these already-switched ratios do not interfere with the first principal digit. Including all the baseline reserved factors thus gives \(Q_0=n!/U_0\equiv1\bmod p^2\), with a total numerator overhead \(O(rJM\log p)=O(n)\).
+
+### Exact moment-cancelling switch for bank \(s\)
+
+For bank \(s\), \(1\le s\le r\), take a group of \(s\) distinct labels \(x_1,\ldots,x_s\) and put \(y_i=x_i^2\). All \(y_i\) are distinct positive integers less than \(p\). Define
+\[
+ C=\prod_{1\le i<j\le s}(y_i-y_j),\qquad
+ m_i=y_i^{s-1}\frac{C}{\prod_{j\ne i}(y_i-y_j)} .
+\]
+Empty products are one. The \(m_i\) are signed integers with \(|m_i|\le V^{s(s-1)}\), since the denominator divides \(C\) up to sign and the remaining product has \((s-1)(s-2)/2\) factors. By polynomial Lagrange interpolation and partial fractions,
+\[
+ \sum_i m_i y_i^{-h}=0\quad(1\le h<s),\qquad
+ \sum_i m_i y_i^{-s}=(-1)^{s-1}\frac{C}{\prod_i y_i}.
+\]
+Indeed for \(h<s\) the sum after division by \(C\) is the leading coefficient of the degree \(<s-1\) polynomial \(Y^{s-1-h}\) interpolated at these points. For \(h=s\) it is the sum of \(1/[y_i\prod_{j\ne i}(y_i-y_j)]\), obtained by evaluating the partial fractions of \(1/\prod_i(Y-y_i)\) at \(Y=0\).
+
+The genuine change \(G=\prod_i S_{x_i}^{m_i}\) shifts the counts of switched pairs at \(x_i\) by those signed integers. Its logarithm
+\[
+ \log G=-\sum_{h\ge1}\frac{p^{2h}}h \sum_i m_i y_i^{-h}
+\]
+has all terms \(h<s\) identically zero as rational numbers. Hence \(G\in1+p^{2s}\mathbb Z_p\) and
+\[
+ e_s=p^{-2s}\log G\equiv
+       \frac{(-1)^s C}{s\prod_i y_i}\pmod{p^2}.
+       \tag{9}
+\]
+Here sufficiently large \(p\) exceeds \(2r+2\), so terms \(h\ge s+1\) have valuation at least \(2s+2\) before division, including the terms \(h\ge p\). In particular all the factors in the leading numerator and denominator of (9) are \(p\)-units.
+
+### Uniform Fourier anti-concentration for every fixed bank
+
+For \(s=1\), (9) is \(-x^{-2}\). The proof of Section 7 applies: take fixed \(\nu<\delta<\alpha_0-\nu\), and the number of \(x\)'s with phase \(\|t e_1/p^2\|\le p^{-\delta}\) is \(o(M)\) uniformly at nonzero frequencies \(t\bmod p^2\).
+
+For \(2\le s\le r\), choose positive fixed \(\rho,\delta\) with
+\[
+ \rho/(s-1)>(2s-3)\nu,\qquad
+ \delta-\rho>\nu,\qquad
+ \delta<\alpha_0-[1+s(s-1)]\nu . \tag{10}
+\]
+Such parameters exist because the combined lower and upper bounds require only
+\(\alpha_0>[3(s-1)^2+2]\nu\), which follows from \(\alpha_0>C_r\nu\). Also \(\rho<\delta<1\).
+
+Fix any \(s-1\) distinct labels in a group, and let the last label \(x\) vary over the remaining elements of \(\mathcal X\). As a rational function of \(x\), the right side of (9) is
+\[
+ A/x^2+\sum_{j=0}^{s-2} B_j x^{2j}
+\]
+with rational coefficients in the \(p\)-local ring and \(A\) a \(p\)-unit. This follows by factoring the Vandermonde into its fixed-anchor product and the additional factors \(y_i-x^2\), then dividing that polynomial by \(x^2\); its constant term before division is a \(p\)-unit. Fix any \(1\le t<p^2\). By the simultaneous pigeonhole argument applied to the \(s-1\) phases \(tB_j/p^2\) (using representatives modulo \(p^2\)), there is an integer \(1\le u\le p^\rho<p\) for which each centered representative \(b_j\) of \(utB_j\) satisfies \(|b_j|\ll p^{2-\rho/(s-1)}\). Explicitly partition the \((s-1)\)-dimensional torus into cubes of side \(1/\lfloor p^{\rho/(s-1)}\rfloor\) and take the difference of two of one more multiples than there are cubes. Since \(u<p\), the centered representative \(a\) of \(utA\bmod p^2\) is nonzero, even if \(t\) is imprimitive.
+
+If \(x\) is concentrated, \(\|t e_s/p^2\|\le p^{-\delta}\), then there is a centered representative \(z\) of \(ut e_s\bmod p^2\) with \(|z|\le p^{2-\delta+\rho}\), because \(\delta>\rho\). Multiplying by \(x^2\) gives
+\[
+ x^2\Bigl(z-\sum_{j=0}^{s-2} b_j x^{2j}\Bigr)=a+hp^2,\qquad
+ |h|\ll_r V^2p^{\rho-\delta}
+        +V^{2(s-1)}p^{-\rho/(s-1)}+1 .
+\]
+For each possible integer \(h\), the right side is nonzero and has magnitude \(p^{O_r(1)}\), and \(x^2\) divides it. The divisor bound in Section 2, followed by (10), now gives \(o(M)\) concentrated labels, uniformly over the \(s-1\) fixed distinct anchors and every nonzero frequency \(t\).
+
+Discard at most \(s-1\) labels from this bank to make the group count integral (leave their baseline pairs unchanged). Construct a random grouping sequentially: take the first \(s-1\) unassigned labels and a uniformly random unassigned final label. For the first \(\lfloor M/(2s)\rfloor\) groups there are at least \(M/2-O(r)\) choices for that final label. For a fixed frequency the conditional probability of a concentrated group is \(o(1)\), uniformly by the preceding estimate. As in Section 8, the probability that at least half of these first groups are concentrated is bounded by \(2^{O(M)}(o(1))^{\lfloor M/(4s)\rfloor}=o(p^{-2})\). Union over all nonzero frequencies gives a single grouping with \(\gg_r M\) nonconcentrated groups at every nonzero frequency. Fix that grouping. At \(s=1\) use the singleton groups with the previously established direct estimate.
+
+### Incremental correction through each depth
+
+For each group independently vary the number of copies of \(G\) from zero to \(I_s=\lfloor J/(4V^{s(s-1)})\rfloor\). Every such variation is genuinely available in the bank: each label occurs in only one group, and its signed count displacement is at most \(J/4\) from the initial midpoint, so no count leaves \([0,J]\). At every nonconcentrated group the corresponding uniform Fourier factor has absolute value at most
+\[
+ [2(I_s+1)p^{-\delta}]^{-1}=p^{-\Omega(1)}
+\]
+by the geometric-series estimate in Section 7, since \(I_s\ge p^{\alpha_0-[1+s(s-1)]\nu-o(1)}\) and \(\delta\) satisfies the strict upper bound. Fourier inversion gives every class modulo \(p^2\) as a sum of the actual divided logarithms (9) with these admissible multiplicities.
+
+Now proceed in order \(s=1,\ldots,r\). Before stage \(s\), the exact current quotient \(Q=n!/U\) satisfies \(Q\equiv1\bmod p^{2s}\). Realize the exact target \(p^{-2s}\log Q\bmod p^2\) with the switches of bank \(s\), multiplying \(U\) by their product and dividing \(Q\) accordingly. This yields \(Q\equiv1\bmod p^{2s+2}\), and subsequent banks preserve that depth. At the last stage this proves \(U\equiv n!\bmod p^{2r+2}\).
+
+The reserved factors were all actual divisors of the factorial, and each changed factor is an explicit signed integer of magnitudes \(<2p\) with prime factors \(\le F\). The denominator bound in (2) is unchanged, and its numerator bound gains at most \(O(rJM\log p)=O(n)\). The final congruence therefore has precisely the same leading optimized height (3), with smoothness bound \(\max(D,F)=o(n)\) and numerator/denominator \(p\)-units. Neither this higher-depth rational compression nor any earlier section proves nonvanishing of \(U+c\) modulo \(p^2\) or fixed-shift squarefree infinitude.
