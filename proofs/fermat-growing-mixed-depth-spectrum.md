@@ -114,3 +114,33 @@ The theorem supplies a growing spectrum of exact constraints on **complete** pri
 ## 4. Exact modular sanity check
 
 The [BigInt check](../checks/fermat-growing-mixed-depth.cjs) evaluates signed cofactors and the true quotient values directly modulo \(q^{j+kw+2}\). The 336 checks comprise \(q\in\{1009,1093,3511,1000003\}\), \(1\le h\le6\), \(1\le j\le4\), and every \(1\le k\le h\). All denominators and tested determinants are units in the respective modulus, and every exact valuation matches \(j-1+kw\), including both known base-2 Wieferich primes. These small-rank checks are outside the theorem's asymptotic height guarantee; they independently sanity-check the formal identities and integer weights.
+
+## 5. Sharp shortest-relation scales at arbitrary Wieferich depth
+
+The same calculation gives a stronger coefficient range involving the **actual** depth \(w\), with no assumption that \(w\) is small. Put
+\[
+ B_* = 2h d_{h-1}^h\prod_{i=0}^{h-1} H_i
+       =\exp(O(h^2\log(2h)2^h))=q^{o(1)}.
+\]
+For every nonzero integer vector \(u\) with \(\|u\|_\infty <q^w/B_*\), let \(k\) again be the first nonzero exact derivative index. Clearing its denominator gives
+\[
+ 0<\left|H S_k\right|\le B_*\|u\|_\infty<q^w,
+ \qquad H=\prod_i H_i.
+\]
+Thus \(v=v_q(S_k)\) is an integer in \([0,w-1]\). The leading Taylor difference in Section 3 now has valuation \(j-1+kw+v\), whereas the higher differences still have valuation at least \(j-1+(k+1)w\). They therefore cannot cancel the leading term. At \(j=1\) the identical comparison is between \(kw+v\) and \((k+1)w\). Consequently
+\[
+ \boxed{\quad v_q\left(\prod_i C_i(q,j)^{u_i}-1\right)=j-1+kw+v.\quad} \tag{2}
+\]
+This contains every vector of norm at most \(q^{w-\varepsilon}\) for fixed \(\varepsilon>0\) and large \(q\). Every pair \(1\le k\le h\), \(0\le v<w\) occurs in that range: multiply the cofactor vector of Section 2 by \(q^v\), whose first nonzero derivative then has valuation exactly \(v\). All resulting norms are \(\le q^{v+o(1)}\).
+
+There is a sharp shortest-vector consequence. Fix \(j\ge1\) and denote by \(M_{k,v}\) the minimum integer sup norm of a nonzero relation vector at **exact** valuation \(j-1+kw+v\), with \(0\le v<w\). Then
+\[
+ \max(1,q^v/B_*)\le M_{k,v}\le q^v\exp(O(h^2\log(2h)2^h)).
+\]
+The upper bound is the cofactor construction. If a nonzero vector had norm below \(q^v/B_*\) (the lower bound is trivial when this is below one), its cleared first nonzero derivative would have valuation strictly below \(v\), hence below \(w\). Formula (2) would give a different exact depth: the intervals of length \(w\) indexed by the first derivative order are disjoint. Equivalently, \(M_{k,v}=q^{v+o(1)}\) on the logarithmic exponent scale, uniformly in all the theorem's indices.
+
+For the first deeper threshold, let \(M_{\rm deep}\) be the corresponding minimum for valuation **at least** \(j-1+(h+1)w\). Equation (2) excludes every vector of norm below \(q^w/B_*\). Conversely every \(C_i\) is congruent to 1 modulo \(q^{j-1+w}\), as follows from Section 3 for the single vector selecting that color (its first derivative is a unit, since \(q>d_i,Q_i+1\)). Modulo \(q^{j-1+(h+1)w}\), this group of principal units has precisely \(q^{hw}\) elements. Consider the \((q^w+1)^h\) products with independent integer exponents in \(\{0,1,\ldots,q^w\}\). Two coincide modulo the specified modulus. Their nonzero vector difference has sup norm at most \(q^w\), and yields the required depth. The products cannot coincide as rational numbers: different sectors have disjoint primitive prime supports, and each quotient is greater than one. Thus the resulting valuation is finite. We obtain
+\[
+ \boxed{\qquad q^w/B_*\le M_{\rm deep}\le q^w.\qquad}
+\]
+In particular \(q^{w-o(1)}\) is a necessary coefficient scale for the first relation deeper than the spectrum, and \(q^w\) suffices. This matches the q-adic pigeonhole capacity at that precision, for genuine primitive factors and arbitrary actual \(w\). It remains a statement about divisibility at the rank prime \(q\) in products of the complete quotients, not about squarefreeness of their individual primitive factors.
