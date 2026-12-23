@@ -312,3 +312,33 @@ For bounded \(d\) the least-prime argument in Section 4 instead applies directly
 
 
 The expanded [exact checker](../checks/factorial-root-covering-profiles.cjs) verifies signed subset traces by enumerating invariant subsets and their restricted permutation signs. Across all permutations on up to eight points it passed 46,233 single-permutation character, full-cycle derivative and determinant identities, plus 616 joint full-cycle identities for two orbits of size up to four. The exact BigInt calculations were run in V8. These algebraic tests do not approximate the smoothed analytic estimates.
+
+
+### 5.4. A sign filter improves the general fixed-depth range
+
+For any fixed \(e\ge2\), the last determinant method can in fact use only one exterior-character expansion, giving the same logarithmic degree constant as (19), regardless of the factor degrees. Retain \(d\nmid e,\ p>d\), the squarefree root action and its inertia class as in Section 5.3, and the function \(Z\) there. Let \(\rho(g)\) be the number of fixed roots of \(g\), and choose any fixed odd integer \(k_0\ge e\). Consider the class function
+\[
+ \Psi(g)=Z(g)\prod_{j=1}^{k_0}(1-\rho(g)/j).
+\]
+For a derangement its value is \(Z(g)\ge0\); on the inertia-generator class it is at least \(c_e>0\). At a permutation with \(1\le\rho(g)\le k_0\) its value is zero. If \(\rho(g)>k_0\), its sign is negative because \(k_0\) is odd, and its absolute magnitude is at most
+\[
+ \binom{\rho(g)-1}{k_0} d^{-\rho(g)}.
+\]
+Here \(Z(g)\le d^{-\rho(g)}\) because every fixed point contributes the factor \(1-\tau=1/d\). Uniformly for fixed \(k_0\) and growing \(d\), the last display is at most \(O_{k_0}(d^{-k_0-1})\): the ratio of successive bounds, as the integer \(\rho\) increases from \(k_0+1\), is \(\rho/(d(\rho-k_0))\le(k_0+1)/d\). Consequently the group mean of \(\Psi\) is at least
+\[
+ \frac{c_e}{d^e e!}-O_{k_0}(d^{-k_0-1})
+                \gg_e d^{-e}
+\]
+for large \(d\), whereas its value on **every** permutation with a fixed root is nonpositive.
+
+Expand the fixed polynomial \(\prod_{j=1}^{k_0}(1-\rho/j)\) in powers of the permutation character \(\rho\). Its coefficients are bounded in terms of \(k_0\) alone; the \(j\)-th power is the permutation character on ordered \(j\)-tuples of roots, of dimension at most \(d^j\). Multiply these characters by the single exterior-character expansion of \(Z\) from Section 5.3. The tensor characters are signed permutation characters on tuples and subsets, exactly as in Section 5.1, with aggregate degree bound \(O_{k_0}(2^d d^{k_0})\) and maximum individual field degree at most \(2^{d+1}d^{k_0}\). Thus (21) bounds the smoothed prime-sum error by
+\[
+ O_{w,e,k_0}\left(\sqrt n\,2^d d^{k_0+2}\log(2dH_1)\right),
+\]
+where the factor \(\log(2D_{\max})=O_{k_0}(d)\) has been included. If
+\[
+                 2^d d^{k_0+e+2}\log(2dH_1)=o(\sqrt n), \tag{27}
+\]
+the sum over good primes near \(n\) is positive from the mean bound. But every such prime has a fixed root by (13), which would make the sum nonpositive. This contradiction handles growing \(d\); bounded \(d\) is again covered by Section 4 under (27).
+
+For fixed \(e\) and polynomially bounded \(p,J,\|A\|_1\), condition (27) now covers all \(d\nmid e\) up to \((1/2-\epsilon)\log_2 n\), for any fixed \(\epsilon>0\). The improvement over Section 5.3 comes from killing a bounded number of small nonzero fixed-point counts by a character-polynomial sign filter, rather than raising the exterior determinant to a power. It remains an exclusion of the stated actual polynomial cofactor representations, not unrestricted square owners.
