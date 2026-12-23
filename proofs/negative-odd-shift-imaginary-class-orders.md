@@ -61,3 +61,25 @@ $$
 h(J)\ \ge\ d\,2^{\omega(rB)-2}\qquad(r>1).
 $$
 On the exact-order rows this is $(N-2)2^{\omega(rB)-1}$. For square shifts the same lower bound with a factor at most two loss remains valid. This elementary class-order and genus combination gives class-number constraints even on exponent samples where the actual repeated owner has unrestricted height, but no contradiction to isolated square divisors.
+
+## Global separation of the complementary imaginary fields
+
+Fix any finite menu of positive odd integers $c$ (negative shifts $-c$), allowing both square and nonsquare members. Consider the sufficiently large labels $(N,c)$ for which the preceding exact class order holds: for a nonsquare shift, either the small-$H$ range or one of the stated fixed-$k$ prime-shifted exponent samples; for a square shift, its small-$H$ range or the $k=0$ sample. Then the corresponding complementary imaginary quadratic fields
+$$
+J_{N,c}=\mathbb Q(\sqrt{-rB}),\qquad c=r d_0^2,\quad 2^N-c=H^2B
+$$
+are pairwise nonisomorphic across distinct labels.
+
+Indeed equal fields have the same negative fundamental discriminant, so $D=r_1B_1=r_2B_2$ for both labels, and the oriented orders of the split prime 2 agree (the two orientations have the same order). If the two shifts have the same square/nonsquare status, the exact class-order formulas force the same exponent $N$. For common $F=2^N$, their actual equations imply
+$$
+D(r_2H_1^2-r_1H_2^2)=r_1r_2(c_2-c_1).
+$$
+The common $D$ tends to infinity uniformly over the finite menu by the prior pointwise parity-kernel lower bound, while the right side is fixed. This is impossible for two distinct shifts. For the same shift, equality of exponent already makes the labels identical.
+
+If one shift $c_a$ is square and the other $c_b$ nonsquare, equality of exact class orders forces $N_a-2=2(N_b-2)$, hence $N_a=2N_b-2$ and $F_a=F_b^2/4$. The common discriminant magnitude is $B_a=r_bB_b$, so $B_b$ divides both $F_a-c_a$ and $F_b-c_b$. Reducing the relation $4F_a=F_b^2$ modulo $B_b$ gives
+$$
+B_b\mid 4c_a-c_b^2.
+$$
+The right side is a fixed nonzero integer (all shifts are odd), contradicting $B_b\to\infty$ on large labels.
+
+For a fixed negative odd nonsquare shift, this proves in particular that its parity kernels are pairwise distinct on the arbitrary-$H$ prime-shifted exponent samples. It does not assert that any of these kernels equals the full shifted power, so it is not a squarefree-infinitude result.
