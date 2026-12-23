@@ -130,3 +130,59 @@ The density of multiples then exists by finite periodic approximation, with unif
 Apply this to the actual Wieferich ranks. In a squarefree-seed color \(s\), every rank exceeds one. If the true squarefree rows had zero relative logarithmic density, then the remaining Wieferich list after removing (1) would itself be Behrend, by the association argument in the density reduction. This means the unrestricted indices must supply the full density obstruction, even after removing the stated sparse smooth-index ranges. No positive density of the actual squarefree rows, or solution of the fixed-shift cases of Erdős #1102, is obtained.
 
 The proof was independently checked by another mathematical reasoning pass; this is not human peer review or a novelty priority claim.
+
+
+## 5. Growing complexity and smooth indices without a support-size restriction
+
+The same partial-field argument proves more than fixed cardinality. Write \(L_d=\log\log d\). Here are three further unconditional ranges, each with the same uniform thin-multiples tail (2), and with summable reciprocal ranks in its sublist of indices \(k\ge(\log d)^\gamma\) for a suitable fixed \(\gamma<1\).
+
+**Growing support.** For fixed \(0<\alpha<1\), \(a,b>0\), \(a+b<1\), allow
+\[
+ \omega(k)\le L_d^\alpha,\qquad
+ P^+(k)\le\exp(aL_d^{1-\alpha}),\qquad
+ k\le\exp\bigl(\exp(bL_d^{1-\alpha})\bigr).
+ \tag{10}
+\]
+There is no fixed bound on the number of distinct primes. Choose any \(a+b<\gamma<1\); the harmonic tail for the large-index sublist is \(O((\log T)^{-\delta})\) for every fixed \(0<\delta<\gamma-a-b\).
+
+**All smooth indices at sublinear prime cutoffs.** For fixed \(0<\alpha<1\), \(0<b<\alpha\), allow
+\[
+ P^+(k)\le L_d^\alpha,\qquad
+ k\le\exp\bigl(\exp(bL_d^{1-\alpha}\log L_d)\bigr).
+ \tag{11}
+\]
+There is no separate restriction on \(\omega(k)\). Choose \(\gamma\) between \(b/\alpha\) and one; the large-index harmonic tail is \(O((\log T)^{-\delta})\) for every \(0<\delta<\gamma-b/\alpha\).
+
+**All smooth indices even at a linear prime cutoff in \(L_d\).** If \(0<c<1\) and \(1<b<1/c\), allow
+\[
+                    P^+(k)\le cL_d,\qquad
+                    k\le\exp(L_d^b).
+ \tag{12}
+\]
+Choose \(\gamma\) between \(cb\) and one; the large-index harmonic tail is \(O((\log T)^{-\delta})\) for every \(0<\delta<\gamma-cb\). Since \(b>1\), the cutoff in (12) grows faster than every fixed power of \(\log d\).
+
+**Proof.** On the block \(Z<d\le2Z\) put \(t=\log Z\), \(L=\log t\), so \(L_d=L+O(1/t)\). In all three cases the largest possible prime factor of \(k\) and \(\log(2k)\) are both \(t^{o(1)}\), uniformly. When \(k\ge(\log d)^\gamma\), select a divisor \(j\le t^\gamma\) as in (8), with the prime-factor bound from the respective case replacing \((\log(2Z))^\eta\). Thus
+\[
+ j\ge t^{\gamma-o(1)},\qquad
+ \log(D_K Q n_K^{n_K})\ll_s j\log(2Aj)\le t^{\gamma+o(1)}=o(t).
+\]
+The precise constants and local arithmetic in sections 1–2 apply unchanged. By (9), after dividing by \(Z\), one index contributes at most \(t^{-1-\gamma+o(1)}\) to the harmonic rank mass.
+
+For (10), count ordered prime/exponent pairs as before. Including multiplicity, the maximum exponent is \(\log k/\log2\). For each position there are at most
+\[
+               \exp((a+b)L^{1-\alpha}+O(1))
+\]
+choices using crude integer counts. The number of positions is at most \(L^\alpha+O(1)\). Including shorter ordered lists, the logarithm of the total count is at most \((a+b)L+o(L)\). The number of possible indices is therefore \(t^{a+b+o(1)}\).
+
+For (11), instead count all exponent vectors indexed by the primes at most \(Y=(L+O(1/t))^\alpha\). Each coordinate has \(1+\lfloor \log k/\log2\rfloor\) or fewer possible values. The prime number theorem gives \(\pi(Y)=(1+o(1))L^\alpha/(\alpha\log L)\). Since
+\[
+           \log(1+\log k/\log2)\le
+                       bL^{1-\alpha}\log L+O(1)+o(1),
+\]
+the logarithm of the exponent-vector count is at most \((b/\alpha+o(1))L\). Thus at most \(t^{b/\alpha+o(1)}\) indices occur. This does not restrict their support size beyond smoothness.
+
+For (12) use the same vector count with \(Y=c(L+O(1/t))\), \(\pi(Y)=(c+o(1))L/\log L\), and \(\log(1+\log k/\log2)\le b\log L+O(1)\). The count is at most \(t^{cb+o(1)}\).
+
+In each case let \(q<1\) denote the respective entropy coefficient \(a+b,b/\alpha,cb\). The total block harmonic mass is at most \(t^{-1-\gamma+q+o(1)}\). For every \(\delta<\gamma-q\), this is \(O(t^{-1-\delta})\) for large \(Z\). Summing over \(Z=2^uT\), \(u\ge0\), proves the stated harmonic tail \(O((\log T)^{-\delta})\). The smaller-index part \(k<(\log d)^\gamma\) is handled by the same previous near-logarithmic theorem, hence the whole list again satisfies (2). All avoidance, actual Wieferich pruning, and Behrend-obstruction conclusions follow exactly as above.
+
+These three extensions were separately audited. They strengthen the unconditional range on structured indices without assuming the generalized Riemann hypothesis, but do not exclude general high-index actual Wieferich divisors.
