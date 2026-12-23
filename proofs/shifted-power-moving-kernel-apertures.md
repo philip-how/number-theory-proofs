@@ -226,3 +226,25 @@ Choose \(\delta>0\) small enough that the last exponent is strictly less than \(
 For example, when \(r\ge5\) is a fixed prime, take \(k=r-1\) and \(0<\lambda<1/(r-1)\). Any relation supported on at most three distinct row classes can be multiplied by a nonzero scalar in \(\mathbb F_r\); among these scalings the mean sum of the absolute centered integer representatives for each nonzero coefficient is \((r+1)/4\). Hence some scaling has total weight at most \(\lfloor3(r+1)/4\rfloor\le r-1\), contrary to the theorem. Every three distinct such shifted-power classes are thus independent in this fixed-power bank, without a residue restriction. More generally if \(B=B_0^g\), the entire elementary signed-side result of section 5 applies whenever \(S\) is a multiple of \(r/\gcd(r,g)\), since then its normalization is rational.
 
 No assertion about arbitrary coefficients, unrestricted simultaneous powers, or squarefree infinitude follows from these extensions.
+
+## 8. A larger unspaced bank for the general fixed shift
+
+For completeness, a direct real-logarithm argument can replace the spacing condition in the exact-product step of section 6. Suppose
+\(\prod_n(B^n+c)^{e_n}=1\) with \(W=\sum_n|e_n|>0\), and the active rows lie in \([X,X+X/(2m)]\), where \(m\ge1\) is an integer satisfying
+\[
+                          B^{m(m+1)/2}>W.
+\]
+Assume \(\log W=o(X)\). The product equality is impossible for large \(X\).
+
+Indeed the normalized positive product of an exact equality is \(1+O_c(WB^{-X})\), so \(B^{\sum e_n n}=1+O_c(WB^{-X})\); since \(W B^{-X}\to0\) and the exponent is integral, it is zero. Put \(P(T)=\sum_n e_n T^n\ne0\). The real power-series logarithm of the normalized equality then gives
+\[
+                  \sum_{j\ge1}\frac{(-1)^{j+1}c^j}{j}P(B^{-j})=0 .
+\]
+It cannot happen that \(P(B^{-j})=0\) for every \(1\le j\le m\). The distinct primitive linear factors \(B^jT-1\) would then all divide \(P\) in \(\mathbb Z[T]\) by Gauss's lemma, so the nonzero leading coefficient would be divisible by \(B^{m(m+1)/2}>W\), impossible. Let \(j\le m\) be the first nonzero moment. If \(n_-=\min n\), \(n_+=\max n\) over active indices, its absolute value is at least \(B^{-j n_+}\), because \(B^{j n_+}P(B^{-j})\) is a nonzero integer. The absolute tail relative to the first nonzero logarithmic term is bounded by
+\[
+ O_c\!\left(W B^{j(n_+-n_-)-n_-}\right)
+       \le O_c(WB^{-X/2})=o(1).
+\]
+This follows by summing the geometric series for the terms of degree \(j+1\) and above. It contradicts the exact cancellation.
+
+Thus in section 6, with \(r=o(X)\), take \(m=O_B(\sqrt{\log(2r)})\) large enough that \(B^{m(m+1)/2}>2k\), and use *all* indices in \([X,X+X/(2m)]\), without spacing. The same rational approximation grouping applies (its exponent margin can be fixed independently of the shrinking interval), and duplicate normalized ratios are impossible by the argument just given, with \(W\le2k\). The resulting initial bank has order \(X/\sqrt{\log(2r)}\) instead of \(X/\log(2r)\), before the same \(O(r)\) deletion or its rank refinement. For \(r\le X^{1-\epsilon}\) this leaves the improved bank size and the same dimension and short-subset guarantees. This is another bounded-weight statement, not unrestricted multiplicative independence for arbitrary shifts or squarefree closure.
