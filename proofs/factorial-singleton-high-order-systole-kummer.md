@@ -93,3 +93,82 @@ $$
  \le(1-1/m+o(1))hL .
 $$
 This is the matching upper bound in (2). All group and decomposition statements after the private-prime input are exact algebraic and local consequences. The huge field is strongly ramified at private primes but unramified with high local residue degree at the genuine square owner itself. Nothing in the calculation contradicts the existence of that prime or proves fixed-shift squarefree infinitude.
+
+## 4. Exact wild decomposition for a single repeated prime of arbitrary even depth
+
+The construction extends to the actual squarepart $u=p^J$, with $J\ge1$, when the only repeated exterior prime is $p$ and its exact exponent is $2J$:
+$$
+ F+s=u^2Q,\quad Q>1\text{ squarefree},\quad p>n,\quad p\nmid Q .
+$$
+There is no additional polynomial-height restriction: $u=F^{o(1)}$ follows from the named rational abc deficit, so $Q>64u^2$ uniformly, even if $J$ grows. In the notation of the exact reduced-form spectrum in the [previous theorem](factorial-imaginary-maximal-class-kernels.md), use only full-depth conductor labels:
+$$
+ [u^2,ur,c_r],\quad c_r=(r^2-D)/4,\quad -u<r\le u,
+ \qquad r^2\not\equiv D\bmod p
+$$
+with the specified parity. Their number is $p^{J-1}(p-1-\chi)=u(1-o(1))$, by the explicit depth count. These are nonidentity classes. Their smallest coprime-conductor ideal norm is exactly $c_r$, by completing the square as before: $y=0$ gives a multiple of the conductor prime $p$, $|y|=1$ attains $c_r$ at $x=0$ using $|r|\le u$, and $|y|\ge2$ gives at least $|D|>c_r$. Primitivity ensures $p\nmid c_r$. The unit direction indexed by $r$ in the local class quotient is again represented by $\eta_r=(\sqrt D-r)/2$, now modulo $p^J$.
+
+For clarity, the private-prime proof extends with $u$ in place of $p$ without assuming bounded $J$. In the plus and minus cases respectively,
+$$
+ u^2 c_r=F+1+u^2(r/2)^2,\qquad
+ 4u^2c_r=F-1+u^2r^2 .
+$$
+The shifts are positive, at most $1+u^4=F^{o(1)}$. The named rational abc applied to these small shifts gives $\log\operatorname{rad}(c_r)=(1-o(1))L$ uniformly and the same for the logarithmic exact-once prime mass. Choose one nonnegative absolute parameter per inverse pair, dropping zero if present. There are $(1/2+o(1))u$ such pairs. For distinct chosen $r,t$, their norm difference factors as $((r-t)/2)((r+t)/2)$ with both factors of absolute size at most $u$ because the parity is common. Thus primes $q>u$ are private. The count over parameters of $q\le u$ dividing the norm is at most $2(u/q+1)$ for odd $q$, with two harmless. The summed small-prime log radical mass is $O(u\log u)$, so the same Markov estimate as previously gives $h=(1/2+o(1))u$ retained inverse pairs each with private exact-once mass $(1-o(1))L$ at primes $q>u$. These primes do not divide $D$ because $0<r\le u<q$ and $q\mid D,c_r$ would force $q\mid r$. The conjugate orientation valuation arguments therefore hold exactly as in (1).
+
+Put $m_0=p-\chi$, $k=J-1$, and
+$$
+ m=p^k m_0,\qquad B=K(\zeta_m),\qquad
+ \mathcal L_m=B(\eta_r^{1/m},\bar\eta_r^{1/m}:r\in\mathcal R).
+$$
+For $J=1$ these definitions recover the preceding theorem. For $J\ge2$ the claimed precise new decomposition is
+$$
+ \begin{array}{c|c|c}
+    &e(\mathcal L_m/B\text{ at }p)& f(\mathcal L_m/B\text{ at }p)\\ \hline
+ \chi=+1& p^k&m_0\\
+ \chi=-1& p^{2k}&m_0 .
+ \end{array}                                                           \tag{4}
+$$
+Over $\mathbb Q$, multiply the indicated ramification index by $\varphi(p^k)$ and the residue degree by $1$ in the split case or $2$ in the inert case. The global group (3) and discriminant scale (2) extend with $h=(1/2+o)u$, i.e.
+$$
+ [\mathcal L_m:\mathbb Q]=2\varphi(m)m^{2h},\qquad
+ \log\operatorname{rd}(\mathcal L_m)=(1/2+o(1))u\log F.                  \tag{5}
+$$
+
+Indeed every prime dividing $m$ is at most $p+1$, so the private primes $q>u$ are prime to $m$ (also for $J=1$ as proved above). The same private-orientation valuation argument gives all $2h$ labels independent modulo $m$-th powers after base extension. The conductor $|D|=F^{1-o(1)}$ is bigger than $m=F^{o(1)}$, so the cyclotomic intersection remains trivial. The exact semidirect splitting, commutator computation and tame private-prime discriminant lower/upper bounds above use no primality of the exponent and apply unchanged to this $m$. This proves (5), including the refined intermediate log root-discriminant formula $(1-1/m+o(1))hL$.
+
+We give the local proof of (4) in detail, since it detects depth beyond the previous tame singleton case. Fix an embedding at the actual $p$; write $A=K_p$ for the resulting local quadratic completion (in the split case $A=\mathbb Q_p$). It is unramified over $\mathbb Q_p$, of residue degree $f_0=1$ if split and $2$ if inert, with $\mu_{m_0}\subset A$. The local base is
+$$
+ C=B_p=A(\zeta_{p^k}),
+$$
+a totally ramified cyclotomic extension of $A$ of degree $\varphi(p^k)$, with the same residue field. Write $U_1(A)=1+p\mathcal O_A$ for its principal units. The $p$-adic logarithm identifies $U_1(A)$ with $p\mathcal O_A$, as $p$ is odd and $A$ unramified. In particular $U_1(A)/U_1(A)^{p^k}\cong(C_{p^k})^{f_0}$.
+
+**Persistence of principal-unit classes in the cyclotomic base.** The map
+$$
+ U_1(A)/U_1(A)^{p^k}\longrightarrow C^\times/C^{\times p^k}
+$$
+is injective. To prove it, any nontrivial class has a representative $a$ with $v_p(\log a)=t+1$, $0\le t<k$. Write $a=b^{p^t}$ in $A$ using the logarithm, with $b\in U_1(A)$ and $v_p(b-1)=1$. If $a=z^{p^k}$ in $C$, then $b/z^{p^{k-t}}$ is a $p^t$-th root of unity; it is a $p^{k-t}$-th power in $C$, since $C$ contains $\mu_{p^k}$. Thus $b$ itself is a $p^{k-t}$-th power in $C$, in particular a $p$-th power. But adjoining a $p$-th root of this $b$ to $A$ gives a degree-$p$ extension, because $(1+X)^p-b$ is Eisenstein over the unramified field $A$. This extension is not Galois: if it were, all $p$ roots would be present, hence $\zeta_p$ would belong to the degree-$p$ extension, whereas $[A(\zeta_p):A]=p-1$ for odd $p$. Such a non-Galois subextension cannot lie in the abelian cyclotomic extension $C/A$. This contradiction proves the claimed injection, for every $k$.
+
+**Full residue and principal-unit generation.** In the residue quotient of exponent $m_0$, the same split ratios or inert projective directions from Section 2 apply, since reduction of a full-depth label modulo $p$ is its usual affine parameter. The set of retained representatives together with their inverses covers $(1-o(1))u$ eligible residue classes modulo $u$, so its reductions modulo $p$ miss only $o(p)$ eligible classes (each missing residue removes $p^{J-1}$ classes). Hence their residue images generate the full quotient of order $m_0$, just as before. Passing to the totally ramified cyclotomic base preserves this prime-to-$p$ quotient.
+
+For the principal-unit quotient suppose $J\ge2$. When using inverse representatives, $\eta_{-r}=-\bar\eta_r$ for the literal negative parameter. The sign is a $p^k$-th power since $p$ is odd, so this does not change the generated $p$-primary classes. Reducing inverse directions modulo $u$ does not require replacing the literal negative parameter by a different label: its log differences can be computed using the literal negative value, which lies in the interval $[-u,u]$ and has the required congruences. There are two retained parameters $r,t$ (allowing inverses) with
+$$
+ r\equiv t\not\equiv0\pmod p,\qquad r\not\equiv t\pmod{p^2}.
+$$
+Indeed if each nonzero residue modulo $p$ had retained lifts in at most one residue modulo $p^2$, these would count at most $(p-1)p^{J-2}$ eligible parameters; the zero residue supplies at most $p^{J-1}$ more, in contradiction to $(1-o(1))p^J$. Their two primitive local units have ratio $z=\eta_r/\eta_t$ with
+$$
+ z-1=(t-r)/(2\eta_t),\qquad
+ (\log z)/p\equiv((t-r)/(2p))\eta_t^{-1}\pmod p .
+$$
+The integer scalar $(t-r)/(2p)$ is a unit. In the split case this is already a nonzero vector in the one-dimensional residue space over $\mathbb F_p$. In the inert case also use the conjugate ratio, whose reduced log has the same scalar times $\bar\eta_t^{-1}$. With $\delta^2=D$ the nonrational residue and basis $(1,\delta)$, the latter two inverses have column coordinates
+$$
+ \eta_t^{-1}=\frac{2t+2\delta}{D-t^2},\qquad
+ \bar\eta_t^{-1}=\frac{2t-2\delta}{D-t^2}.
+$$
+Their determinant is $-8t/(D-t^2)^2\ne0$ in $\mathbb F_p$, since $t\not\equiv0\bmod p$ and $D$ is a nonsquare there. The reduced log vectors therefore form a basis of the residue log space. The coefficient matrix is invertible over $\mathbb Z/p^k\mathbb Z$, so integer powers of these ratios generate all of $U_1(A)/U_1(A)^{p^k}$ by the logarithm. Combined with the persistence result, this is the full rank $f_0$ subgroup of order $p^{k f_0}$ in the local base $C$.
+
+The unit decomposition of $A$ as roots of unity of order $p^{f_0}-1$ times $U_1(A)$, using Teichmüller representatives, shows that its exponent-$m$ unit quotient is the product of the residue quotient of order $m_0$ and the principal quotient of order $p^{k f_0}$. Since these orders are coprime, the preceding generation and injection statements give exactly this entire image in $C^\times/C^{\times m}$. In particular adjoining all the roots locally has degree $m_0 p^{k f_0}$ over $C$ by Kummer.
+
+**Separating the wild and unramified parts.** The exponent-$m_0$ root adjunction is unramified of degree $m_0$ by the residue argument and coprimality with $p$. For the complementary exponent-$p^k$ adjunction call the local field $M/C$. Its Galois group is $P\simeq(C_{p^k})^{f_0}$ by the principal-unit generation. Moreover $M/A$ is Galois: the generating units lie in $A$ and all relevant roots of unity lie in $C$. The quotient over $C$ is the cyclotomic Galois group; conjugation on $P$ by a lift of an automorphism sending $\zeta_{p^k}$ to its $a$-th power is scalar multiplication by $a$, as is immediate from its action on the roots of units fixed in $A$. Choose $a$ a unit not congruent to one modulo $p$. Then $a-1$ is invertible modulo $p^k$, and the commutators with this lift generate all of $P$. Thus every abelian quotient of $\operatorname{Gal}(M/A)$ kills $P$, and the maximal abelian subfield is contained in the totally ramified cyclotomic extension $C/A$. A nontrivial unramified subfield of $M/A$ would have cyclic (hence abelian) Galois group and so would be contained in $C$, which is impossible. Consequently $M/A$, and hence $M/C$, is totally ramified. This argument uses only the cyclotomic scalar action; no split local semidirect-product assertion is required.
+
+Finally the full exponent-$m$ adjunction is the compositum of the two exponent adjunctions by coprimality of $m_0,p^k$ (Bézout on their root exponents). The prime-to-$p$ unramified degree and the wild totally ramified degree multiply, proving exactly (4).
+
+This is an explicit p-adic decomposition invariant for every genuine single repeated prime of even depth in the canonical imaginary conductor-systole construction. The degree and discriminant scales are huge compared to the local degree, and no incompatibility is established. The case of a prime of odd depth or several repeated primes is not asserted by (4).
