@@ -128,3 +128,59 @@ For a fixed pair \(2^n\pm3\), a supporting prime has at most one tame exponent r
 For \(d>X\) the additive 1 in the progression count cannot be absorbed into \(X/d\); a single early hit of a huge period may still occur. The theorem does not give a density bound for these early hits. The bounded-index common-Wieferich class and unrestricted high-index classes are also not eliminated. No fixed-shift squarefree-infinitude conclusion follows.
 
 The rank-two mixed Kummer degree and uniform conductor argument, the exponent inequalities, and the summable harmonic tail were independently audited. This is not human peer review or a novelty priority claim.
+
+
+## 5. Lower moderate-index threshold near the iterated-logarithmic summability boundary
+
+There is a useful strengthening of (1). Fix \(B>1\), \(\epsilon>0\), and interpret iterated logarithms only for sufficiently large \(d\). The completely unrestricted index interval
+\[
+ \bigl((\log\log d)(\log_3 d)^{1+\epsilon}\bigr)^{1/(R-1)}
+       \le k\le \frac{\log d}{(\log\log d)^B}
+ \tag{7}
+\]
+has supporting-prime harmonic rank tail \(O_{\boldsymbol a,B,\epsilon}((\log_3 T)^{-\epsilon})\).
+
+In fact when \(Z<d\le2Z\), \(t=\log Z\), taking \(j=k\) throughout the upper range gives \(j\log(2kj)\ll t(\log t)^{1-B}=o(t)\). If \(V(t)\) is a lower index cutoff uniformly on the dyadic block, the partial-summation argument following (6) bounds its mass by \(O(1/[tV(t)^{R-1}])\). In (7), \(V(t)^{R-1}\ge(\log t)(\log\log t)^{1+\epsilon}\) for large \(t\). Thus sum over \(t=\log T+u\log2\); comparison with the integral
+\[
+ \int_{\log T}^{\infty}
+             \frac{dt}{t\log t(\log\log t)^{1+\epsilon}}
+                 =\frac{(\log_3 T)^{-\epsilon}}{\epsilon}
+\]
+gives the assertion. Additional iterated-log choices with the corresponding integral convergent also work. In particular for rank two the lower index threshold can be as low as \((\log\log d)(\log_3 d)^{1+\epsilon}\), much smaller than any positive power of \(\log d\). This is independent of any index smoothness or order-phase conjecture.
+
+## 6. Exact second-order smooth entropy boundary in arbitrary fixed rank
+
+The exact smooth-number entropy method of the expanded [one-base note](fermat-sparse-smooth-index-stretched-cutoff.md) can be combined with (6), improving the range further. For a fixed \(c>0\), put \(L_d=\log\log d\). All indices satisfying
+\[
+ P^+(k)\le c L_d,\quad
+ \log k\le\lambda L_d^{1+R/c},\quad
+ 0<\lambda<(c/e)^{1+R/c}
+ \tag{8}
+\]
+and the lower bound on \(k\) in (7) have summable supporting-prime harmonic rank mass. The tail is \(O((\log_3 T)^{-\epsilon})\); the part above a suitable near-logarithmic transition has the faster bound \(O(\exp(-c_1\log\log T/\log_3 T))\), for some \(c_1>0\) depending on the fixed parameters.
+
+Here are the details at the entropy boundary \(q=R\). On \(Z<d\le2Z\), put \(t=\log Z,\ L=\log t,\ M=\log L\); using upper endpoints in \(Y=c\log\log(2Z)\) and \(N=\lambda(\log\log(2Z))^{1+R/c}\) makes only negligible changes to the following estimates. The number \(A\) of indices with prime factors at most \(Y\) and log size at most \(N\) counts nonnegative integral exponent vectors in the weighted simplex. Let \(m=\pi(Y)\), \(W=\sum_{\ell\le Y}\log\ell=O(L)\). The volume comparison by unit boxes gives
+\[
+ \frac{N^m}{m!\prod_{\ell\le Y}\log\ell}\le A\le
+                 \frac{(N+W)^m}{m!\prod_{\ell\le Y}\log\ell}.
+\]
+The relative error in the log count is \(o(m)\) since \(W/N=o(1)\). Using the two-term classical prime number theorem and Stirling's formula,
+\[
+ m=\frac{cL}{M}\left(1+\frac{1-\log c}{M}+o(1/M)\right),\qquad
+ \sum_{\ell\le Y}\log\log\ell=m\log M+o(m),
+\]
+and hence
+\[
+ \log A=R L+
+       \bigl(c\log\lambda+(c+R)(1-\log c)+o(1)\bigr)\frac{L}{M}.
+\]
+The inequality on \(\lambda\) makes the coefficient strictly negative. In particular \(A\le\exp(RL-\kappa L/M)\) for some \(\kappa>0\).
+
+Choose a fixed \(D>1+R/c+2\) and the transition \(J=t/L^D\). For all indices \(k\) between the lower threshold in (7) and this transition, take \(j=k\): the estimate of section 5 applies uniformly. When \(k>J\), greedily select \(j\mid k\) with \(J/Y<j\le J\). We have
+\[
+ \log j\ge L-O(\log L),\qquad
+ j\log(2kj)\ll t L^{1+R/c-D}=o(t).
+\]
+By (6), the mass per index is \(O_{\boldsymbol a}((1+\log t)/(t j^R))\). Multiplication by the entropy count \(A\) bounds the total harmonic mass on the large-index block by \(O(t^{-1}\exp(-\kappa' L/M))\) for any fixed \(\kappa'<\kappa\); the factor \(L\) and the divisor-overshoot loss \(O(\log L)\) vanish into the negative term of size \(L/M\). Summing the dyadic blocks, equivalently integrating in \(L=\log t\), gives the faster tail \(O(\exp(-c_1\log\log T/\log_3 T))\) with any sufficiently small \(c_1>0\). Together with section 5 this proves the assertion.
+
+As before, the entropy and degree bounds only show summability in the displayed index classes. They do not control every supporting prime, all bounded indices, or early hits beyond the row horizon.
