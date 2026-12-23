@@ -172,3 +172,72 @@ The unit decomposition of $A$ as roots of unity of order $p^{f_0}-1$ times $U_1(
 Finally the full exponent-$m$ adjunction is the compositum of the two exponent adjunctions by coprimality of $m_0,p^k$ (Bézout on their root exponents). The prime-to-$p$ unramified degree and the wild totally ramified degree multiply, proving exactly (4).
 
 This is an explicit p-adic decomposition invariant for every genuine single repeated prime of even depth in the canonical imaginary conductor-systole construction. The degree and discriminant scales are huge compared to the local degree, and no incompatibility is established. The case of a prime of odd depth or several repeated primes is not asserted by (4).
+
+## 5. Adjoining an actual shifted-value square root: exact additional ramification
+
+Keep the actual single repeated prime of even depth from Section 4, including $J=1$, so $F+s=u^2Q$, $u=p^J$, $Q$ squarefree and $p\nmid Q$. Let
+$$
+ \gamma=u\sqrt{-Q}\in K,\qquad \gamma^2=-(F+s).
+$$
+Adjoin an $m$-th root of this actual element as well as the systole roots, after a negligible deletion of labels described below. Define $B,\mathcal L_m$ from that retained menu, and
+$$
+ \mathcal L_m^\dagger=\mathcal L_m(\gamma^{1/m}).
+$$
+Thus this is a Kummer extension over $B$ containing a root of the actual shifted factorial's square root; no normality assertion over $\mathbb Q$ is made for the augmented field (complex conjugation changes $\gamma$ to $-\gamma$).
+
+**Independent augmentation.** We may further require $\gcd(r,Q)=1$ for each retained positive absolute parameter, deleting only $o(u)$ inverse pairs. Indeed the sum of reciprocals of rational prime factors of $Q$ is $o(1)$: split the primes at $n(\log n)^2$. The part between $n$ and that bound contributes $o(1)$ by Mertens' theorem, and the larger primes number at most $\log Q/\log n=O(n)$, contributing $O(1/\log^2 n)$. All primes dividing $Q$ exceed $n$ because $Q\mid F+s$. Among positive $r\le u$, the number divisible by any given $q\mid Q$ is at most $\lfloor u/q\rfloor\le u/q$, so the union bound costs $o(u)$ parameters (primes exceeding $u$ contribute none). Inverse labels are conjugates or the literal negative parameters, which have the same coprimality. The remaining menu still has $h=(1/2+o(1))u$ inverse pairs and all the preceding full-generation and private-prime properties.
+
+Now the retained $\eta_r,\bar\eta_r$ are units at every prime over $Q$, because $c_r=(r^2-D)/4$ is coprime to $Q$. Choose a rational prime $q\mid Q$ not dividing $m$: one exists since $Q$ is squarefree of logarithmic size $(1-o(1))L$, whereas $\log m=o(L)$. At its ramified prime in $K$, $\sqrt{-Q}$ and hence $\gamma$ have normalized ideal valuation one, since $q\nmid u$. The extension $B/K$ is unramified there (the cyclotomic conductor is prime to $q$), so this valuation persists at each prime over it. Conversely $\gamma$ is a unit at every previous private prime $q>u$ (they divide neither $Q$ nor $u$). The private valuation tests, together with the new prime over $Q$, prove that the $2h+1$ labels including $\gamma$ are independent modulo $m$-th powers over $B$. Thus
+$$
+ [\mathcal L_m^\dagger:B]=m^{2h+1}.
+ \tag{6}
+$$
+
+## Exact ramification and residue degrees at the actual square owner
+
+Let $k=J-1$, $m_0=p-\chi$, and $f_0=1$ when $p$ splits in $K$, $2$ when inert, as in Section 4. At a prime over $p$ put $A=K_p$, $C=B_p=A(\zeta_{p^k})$ with the convention $C=A$ for $k=0$. Its ramification index over $A$ is
+$$
+ e_B=\varphi(p^k),\qquad \varphi(1)=1.
+$$
+In these normalized local valuations,
+$$
+ v_A(\gamma)=J,\qquad v_C(\gamma)=J e_B ,
+$$
+since $\sqrt{-Q}$ is a unit. The augmented extension has the following exact relative degrees at $p$:
+$$
+ \boxed{
+ e(\mathcal L_m^\dagger/B)=
+    \frac{m_0}{\gcd(m_0,J e_B)}
+    \,p^{k f_0}\frac{p^k}{\gcd(p^k,J)},
+ \qquad f(\mathcal L_m^\dagger/B)=m_0 .
+ }                                                                    \tag{7}
+$$
+As before the absolute ramification index over $\mathbb Q$ multiplies the displayed index by $e_B$, and the absolute residue degree multiplies $m_0$ by $f_0$. In particular for the genuine depth-two singleton ($J=1$), the new local extension over the unramified base has *both* ramification index $m_0$ and residue degree $m_0$, with tame ramification. For $J\ge2$ the added prime-to-$p$ ramification factor is one in the split case and $(p+1)/\gcd(p+1,2J)$ in the inert case, because $e_B=p^{k-1}(p-1)$ if $k\ge1$.
+
+Here is the exact local proof. First consider the prime-to-$p$ exponent $m_0$. The quotient $C^\times/C^{\times m_0}$ is the product of the valuation quotient $\mathbb Z/m_0\mathbb Z$ and its residue-unit quotient of order $m_0$; the principal units are $m_0$-divisible by Hensel. The original labels generate the full unit quotient as shown in Section 4. Therefore adjoining $\gamma$ adds precisely the cyclic valuation direction of $J e_B$, whose order is
+$$
+ e_t=m_0/\gcd(m_0,J e_B).
+$$
+The exponent-$m_0$ subextension accordingly has degree $m_0 e_t$. Its residue degree is $m_0$ and its tame ramification index is $e_t$: first the unit radicals give the whole unramified extension of degree $m_0$, in which any $C$-unit has an $m_0$-th root by the residue-unit criterion. Then an $m_0$-th root of $\gamma$ adds just the remaining valuation direction, a totally tamely ramified uniformizer-root extension of degree $e_t$ (if $v_C(\gamma)=a$ then the denominator of $a/m_0$ in lowest terms is exactly $e_t$; over the field containing the unit root and $\mu_{m_0}$ this is the degree).
+
+Next consider the exponent $p^k$ with $k\ge1$. The injectivity statement for principal units in Section 4 extends to all classes
+$$
+ A^\times/A^{\times p^k}\ \longrightarrow\ C^\times/C^{\times p^k}.       \tag{8}
+$$
+For proof write $A^\times=p^{\mathbb Z}\times\mu_{p^{f_0}-1}\times U_1(A)$. If a class represented by $a$ is nontrivial, take the largest $t<k$ for which $a=b^{p^t}$ with $b\in A^\times$; such a largest $t$ exists by this unit decomposition and the logarithm, and $b$ is not a $p$-th power. If $a$ became a $p^k$-th power in $C$, absorbing a $p^t$-th root of unity using $\mu_{p^k}\subset C$ as in Section 4 would make $b$ a $p$-th power in $C$. This cannot happen: when $v_A(b)$ is not divisible by $p$, a root of $X^p-b$ has valuation with denominator $p$, forcing an extension of degree $p$ already by the valuation. When $v_A(b)$ is divisible by $p$, remove a $p$-th power of the rational uniformizer and of the Teichmüller unit. The remaining principal unit, not a $p$-th power, has log valuation one and gives an Eisenstein shifted polynomial of degree $p$ as before. In either case a degree-$p$ root field over $A$ is not Galois because a normal root field contains $\zeta_p$ of degree $p-1$ over the unramified field $A$. Such a subfield cannot lie in $C$, which is abelian over $A$. This proves (8).
+
+The unit labels already generate the full principal-unit quotient of $A$ of order $p^{k f_0}$, as proved in Section 4. Adding $\gamma$, whose valuation in $A$ is exactly $J$, adds the valuation-subgroup factor of order $p^k/\gcd(p^k,J)$. Equation (8) shows that the complete Kummer subgroup of this order persists over $C$. The additional full exponent-$p^k$ radical extension over $C$ therefore has degree
+$$
+ e_w=p^{k f_0}\frac{p^k}{\gcd(p^k,J)} .
+$$
+It is totally ramified: all labels, including $\gamma$, belong to $A$, so the extension together with $C$ is Galois over $A$, and cyclotomic scalar conjugation acts on its relative abelian $p$-group exactly as in Section 4. A scalar $a$ with $a-1$ prime to $p$ makes the commutators generate that whole relative group, irrespective of its elementary-divisor exponents. Thus every unramified (necessarily abelian) quotient over $A$ would lie in the totally ramified cyclotomic base, impossible. This proves total ramification over $A$ and over $C$ for the wild part. For $k=0$, this part is trivial and its formula gives one.
+
+The full Kummer extension over $C$ is the compositum of these two exponent adjunctions; their degrees are coprime. Thus its degree is $m_0 e_t e_w$. The ramification index is divisible by each of $e_t,e_w$, whose gcd is one, and its residue degree is divisible by $m_0$. Their product already equals the entire degree, proving the exact formula (7).
+
+Finally the leading root-discriminant scale is unchanged by the augmentation:
+$$
+ \log\operatorname{rd}(\mathcal L_m^\dagger)=(1-1/m+o(1))hL .
+$$
+The lower bound follows from containment of $\mathcal L_m$ and the absolute discriminant tower formula. For the upper bound, the extra constituent $B(\gamma^{1/m})/B$ has relative discriminant dividing $(m^m\gamma^{m-1})$ and norm $|N_{K/\mathbb Q}\gamma|=F+s$. The same independent tensor-order estimate as before adds at most $\log m+(m-1)\log(F+s)/(2m)=O(L+\log m)=o(hL)$ to the logarithmic root-discriminant upper bound. This argument applies whether or not the augmented field is normal over $\mathbb Q$.
+
+This gives exact ramification and residue degrees involving the actual shifted factorial's valuation itself, in addition to the canonical conductor-unit geometry. The global degree is vastly bigger than its local degree, and these ramification data produce no contradiction to a solitary repeated exterior prime.
