@@ -514,3 +514,118 @@ Here \(\log(ihB)\asymp_\tau\log B\) since \(h\ll B^\beta\). Summing the first te
 Both tails, weighted by 1/B and summed geometrically from \(P_0\), tend to zero. Thus the polynomial index extension preserves the constant margin in (30).
 
 Finally the endpoint counts are negligible. For \(H\le X^{1/2}\), or for compressed ranks \(b<\sqrt H\) when \(H>X^{1/2}\), any actual p has height at most \(X^{(1+\tau)/2+o(1)}\) because h is polylogarithmic and \(p=i h b+1\); here \(\tau<1\). Counting distinct actual primes for each sign gives o(S), regardless of possible ambient field multiplicities. For \(b\ge\sqrt H\), \(H>X^{1/2}\), one has \(\log B\asymp L\) and uses the full \(P_0\) sieve. The combined main counts sum to \(O(H/(L\log P_0))=o(S)\) by (28). The absolute small-index errors before weighting in (29) sum to \(O(H^{1-\epsilon}L^{C'})=o(S)\), and (31) gives the analogous \(O(H^\rho L^C)\) with high-index main \(O(H/L^{A+1})=o(S)\). For each actual contact the compressed period on the anchor is b, so its number of forbidden rows is at most \(S/b+1\). Summing these and applying (30) proves the stated partial exclusion. Ordinary-square exclusions continue to hold because the strengthened anchor is still divisible by \(p(p-1)\) for every \(p\le P_0\) and no larger prime divides it; the exact same compressed recurrence and endpoint bounds of Section 5 apply after replacing S. There is no claim about arbitrary nonsummable drop menus, the high first-hit tail \(d>H\), or the fixed-shift squarefree question itself.
+
+## 9. Prime-exponent and prime-core anchors, with an independent high-rank linked-drop deletion (named ERH)
+
+The same growing drop menu can be screened on two separate prime-constrained anchor families. This also gives a direct exclusion at substantially larger ranks for the nontrivial prime component of a linked drop. We do not assume the two prime conditions occur simultaneously.
+
+Retain the hypotheses and notation (25)–(28), but now fix \(s=1,\ n\equiv-1\bmod M\) and strengthen the sparsity-margin requirement to
+\[
+ C_* A_{\mathcal H}<\alpha^2<1.
+\tag{32}
+\]
+In the two variants restrict the candidate rows respectively to
+\[
+ \begin{array}{ll}
+ \text{Prime exponent:}& n\text{ prime},\qquad
+ S_1=\dfrac{\operatorname{Li}(2X)-\operatorname{Li}(X)}{\varphi(M)}
+       \sim\dfrac{X}{\varphi(M)L},\\[4pt]
+ \text{Prime core:}& u=(n+1)/M\text{ prime},\qquad
+ S_2=\operatorname{Li}((2X+1)/M)-\operatorname{Li}((X+1)/M)
+       \sim\dfrac{S}{\log S}.
+ \end{array}
+\tag{33}
+\]
+The sizes of the two candidate sets are \((1+o(1))S_j\) respectively by Dirichlet GRH in the first case (a consequence of named Dedekind ERH for cyclotomic fields) and the ordinary prime number theorem in the second. Each is \(X^{1-o(1)}\).
+
+For any such fixed parameters, there exists a fixed \(0<\gamma<1\), sufficiently close to 1, such that a fixed positive relative proportion of *each separate* candidate family avoids all actual tame contacts of either sign with
+\[
+ e_+=h\in\mathcal H,\quad h\le P_0^\beta,\quad i\le d^\tau,\qquad
+             d\le H=S\exp(-L^\gamma)=X^{1-o(1)} .
+\tag{34}
+\]
+This is under named Dedekind ERH. On the same surviving rows one may simultaneously exclude every ordinary square owner of either sign through the true-period horizons of Section 5 with \(S_j\) in place of S, in particular
+\[
+                    pd\le o((S_j\log S_j)^{16/9}).
+\tag{35}
+\]
+All these rows also admit the following independent high-rank exclusions, without any residual-index or small-drop restriction for the contacts described:
+\[
+\begin{array}{ll}
+\text{Prime exponent:}&
+ e_-=\gcd(d,n)=n\ \text{excluded through}\ 
+       d\le D_1=o(X\sqrt{S_1 L}),\\[2pt]
+\text{Prime core:}&
+ e_+=\gcd(d,n+1)=(d,M)u\ \text{excluded through}\ 
+       d\le D_2=o(S\sqrt{S_2\log S}).
+\end{array}
+\tag{36}
+\]
+Both new rank horizons are \(X^{3/2-o(1)}\) for suitably slow little-oh factors. The exclusions are for all tame contacts in these branches, not merely square contacts. They are simultaneous with (34) in each separate prime family, so the surviving prime exponents have \(e_-=1\) at every actual contact \(d\le D_1\), while the surviving prime cores have \(e_+=(d,M)\) at every contact \(d\le D_2\).
+
+For example, all powerful h coprime to 6 satisfy (32) with \(\alpha=.94,\beta=.2,\tau=.15\); use (26) and \(A_{\mathcal H}<1.214\). With these choices the theorem combines a uniform polynomial-index powerful-drop sieve with actual prime exponents (or prime cores) and a separate high-rank linked-prime-drop deletion without any index restriction.
+
+### Rank-menu recurrence on primes
+
+For a selected contact in (34), put \(b=d/h\), as before. On the anchor either no phase is compatible, or \(n\) is in a single residue class modulo \(Mb\) since \((b,M)=1\); correspondingly \(u\) is in a single residue class modulo b. For a genuine prime row in family \(j\), a nonreduced class in its respective progression contains at most one prime. The relevant \(b\le d\le H\) are \(P_0\)-rough.
+
+We use the uniform elementary bound
+\[
+                   b/\varphi(b)\le 1/\alpha+o(1)
+                   \qquad (b\le X,\ (b,M)=1).
+\tag{37}
+\]
+For prime divisors \(P_0<\ell\le2L\), Mertens bounds the product of \((1-1/\ell)^{-1}\) by \((1+o(1))\log(2L)/\log P_0=1/\alpha+o(1)\). Divisors \(\ell>2L\) have sum of reciprocals \(\ll (L/\log(2L))/(2L)=o(1)\), so their product correction is \(1+o(1)\).
+
+Fix a sufficiently small \(\eta>0\) with \(\eta(1+\tau)<1/2\), where \(\tau\) is as in (27). For \(b\le X^\eta\) use uniform prime AP counting under Dirichlet GRH, once for each actual contact class. In the prime-exponent variant the main count is \(S_1/\varphi(b)\), and the error \(\ll\sqrt X\,L^C\), since the modulus is \(Mb\) with coprime factors. In the prime-core variant the main is \(S_2/\varphi(b)\), error \(\ll\sqrt S\,L^C\), counting primes in the interval of length S. The count of actual support primes for the small b range is at most \(X^{\eta(1+\tau)+o(1)}\), since \(p=ihb+1\le(hb)^{1+\tau}+1\), \(h\le P_0^\beta\), and each actual prime determines d,i,h,b in the menu. Thus the total errors, also counting any nonreduced exception by one, are \(o(S_j)\). The recurrence mass from this range of b, divided by \(S_j\), is at most
+\[
+ (1+\epsilon_s+o(1))\frac{\vartheta}{\log(1+\vartheta)}
+          \frac{C_* A_{\mathcal H}}{\alpha^2}+o(1)
+\tag{38}
+\]
+by (37) and the uniform estimates (29)–(31). Choose fixed sufficiently small \(\vartheta,\epsilon_s>0\) that (38) is bounded by some fixed constant strictly below 1, using (32).
+
+For \(X^\eta<b\le H\), apply Brun–Titchmarsh to the corresponding reduced prime class, using interval length X and modulus \(Mb\) or interval length S and modulus b. In either case its count divided by \(S_j\) is
+\[
+              O\!\left(\frac{L}{\varphi(b)\log(S/b)}\right),
+\tag{39}
+\]
+uniformly, since \(\log(S/b)\ge L^\gamma\). The count of possible mixed-field support primes in a geometric band \(B<b\le(1+\vartheta)B\) with \(B\ge X^\eta/(1+\vartheta)\), \(B\le H\), is
+\[
+                      O_{\eta,\vartheta}\!\left(\frac B{L\log P_0}\right).
+\tag{40}
+\]
+For the polylog index part this is the full-\(P_0\) rough-rank main count of Section 8 summed over the absolutely summable menu coefficients, plus the power-saving absolute error from (29). The larger polynomial indices contribute \(O(B/L^{A+1}+B^\rho L^C)\) from (31), which is smaller because \(A\ge2,\rho<1\). These estimates hold uniformly over the indicated bands.
+
+Use (37), (39), (40) to bound the normalized loss from each such band by \(O_{\eta,\vartheta}(1/(\log P_0\log(S/B')))\), where \(B'=\min((1+\vartheta)B,H)\). Summing geometric bands, whose log-distance to S goes from \(O(L)\) down to \(L^\gamma\), yields
+\[
+ O_{\eta,\vartheta}\!\left(\frac{(1-\gamma)\log L+L^{-\gamma}+1}
+                                  {\log P_0}\right)
+                  = O_{\eta,\vartheta,\alpha}(1-\gamma)+o(1).
+\tag{41}
+\]
+For example, compare the reciprocal log-distance sum to the integral of \(dt/t\) on \([L^\gamma,L]\) with mesh width \(\log(1+\vartheta)\); its boundary contribution is \(O(L^{-\gamma})\). The implicit constants in (40)–(41) depend only on the fixed menu parameters and \(\eta,\vartheta,\alpha\), not on \(\gamma\). Nonreduced exceptions and any last partial-band endpoint terms are \(o(S_j)\) by the endpoint count of Section 8, since \(H=S\exp(-L^\gamma)\). Choose \(\gamma<1\) sufficiently close to 1 to make (41) less than half the fixed remaining margin in (38). This proves (34).
+
+### Ordinary squares on either prime family
+
+The anchor removes all \(p\le P_0\), exactly as in Section 5. For an ordinary \(p>P_0\), put \(T=pd,\ h'=(T,M)=(d,M),\ t=T/h'\). If its square phase is compatible, there is a single phase modulo \(Mt\) for n and modulo t for u. The true target order \(b_s=\operatorname{ord}_p(-2c)\) divides \(d/h'\), so \(1/t\le1/(p b_s)\).
+
+We use the following quantitative elementary rank-one tail for either fixed \(v=-2c\) of absolute value 6:
+\[
+               \sum_{\substack{p>P\\p\nmid2c}}\frac1{p\operatorname{ord}_p(v)}
+                              \ll_v P^{-1/2}/\log P .
+\tag{42}
+\]
+In a prime dyad \(Y<p\le2Y\), the number with order at most B is \(O_v(B^2/\log Y)\), since their distinct primes divide the nonzero product \(\prod_{1\le b\le B}(v^b-1)\) of logarithmic size \(O_v(B^2)\). For orders \(b\le\sqrt Y\), group in order dyads and sum the weighted bound \(O_v(B/(Y\log Y))\); for orders \(b>\sqrt Y\), use the prime count \(O(Y/\log Y)\) with weight at most \(Y^{-3/2}\). Summing prime dyads proves (42).
+
+If \(t\le X^\eta\), the same uniform GRH prime AP counts apply with modulus \(Mt\) or t. The main count divided by the candidate size is \(\varphi(M)/\varphi(Mt)\) or \(1/\varphi(t)\), respectively; each is at most \(t^{-1} t/\varphi(t)\), using \(\varphi(Mt)\ge\varphi(M)\varphi(t)\). By Mertens the latter correction \(t/\varphi(t)\ll\log\log(3t)\ll\log L\) uniformly in this range. Thus (42), \(p>P_0\), make the sum of normalized main counts \(o(1)\). Errors total \(O(X^{1/2+\eta}L^C)=o(S_j)\) because \(t\ge p\) here and we may count one actual prime per sign; nonreduced classes are also bounded by one each.
+
+If \(t>X^\eta\), then \(p>X^{\eta/2}\) since \(t\le pd<p^2\). Simply count integer rows on the anchor, at most \(S/t+1+O(1)\) per compatible phase; the recurrence loss summed over all such p is bounded by \(S\sum_{p>X^{\eta/2}}1/(p b_s)=o(S_j)\) by (42), even before requiring primality. Only the endpoint count remains; the rank-two true-period candidate count of Section 5 gives \(o(S_j)\) through the previous horizons with \(S_j\) replacing S. In particular, under named ERH it is \(O(U^{9/16}/\log U)\) through \(T\le U\), so (35) suffices. The ordinary prime-height, moderate-index and Ford refinements from the same section follow identically whenever their previous endpoint counts are \(o(S_j)\). This is an additional \(o(S_j)\) deletion independent of the rank-menu recurrence margin.
+
+### The independent high-rank prime-component deletion
+
+For prime n, the only nontrivial possibility for \(e_-= \gcd(d,n)\) is n. If this occurs with \(d\le D_1\), then \(p>d\ge n\ge X\) and \(b_-=\operatorname{ord}_p(-c)=d/n\le D_1/X\). Every such p determines n uniquely from \(d,b_-\); therefore the entire number of actual exceptional rows is at most the number of primes above X dividing one of \(\prod_{1\le b\le D_1/X}((-c)^b-1)\) over the two signs, bounded by \(O((D_1/X)^2/L)\) by the same product argument as in (42). This is \(o(S_1)\) at the first cutoff (36), irrespective of h, i, lift, or actual phase size.
+
+For prime u, \(u\asymp S>P_0\) so \(u\nmid M\). Thus \(e_+=\gcd(d,M u)\) is either \(h'=(d,M)\) or \(h'u\). If the latter occurs with \(d\le D_2\), then \(p>d\ge u\gg S\) and \(b_+=\operatorname{ord}_p(-2c)=d/(h'u)\ll D_2/S\). Again d, \(h'=(d,M)\), and \(b_+\) determine u uniquely, and the product \(\prod_{1\le b\ll D_2/S}((-2c)^b-1)\) bounds the number of actual supporting primes above a constant multiple of S by \(O((D_2/S)^2/\log S)=o(S_2)\). This proves the second cutoff (36). Both deletions are independent of the selected menu, so preserve the positive remaining fraction established by (34).
+
+The two distinct prime families therefore satisfy simultaneous low-rank menu, ordinary-square and high-rank linked-prime-component restrictions. This does not exclude every common-Wieferich owner with arbitrary or saturated compressed drop, nor unrestricted first-hit ranks or prime heights, and does not prove fixed-shift squarefree infinitude.
