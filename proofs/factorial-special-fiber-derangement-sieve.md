@@ -64,3 +64,34 @@ This implies (2). In particular the dyadic sum of reciprocal row counts is domin
 For example suppose \(P(n,n!,p,k)\) is a genuine relation whose reduced zero-factorial fibre, after the specified substitution and removal of \(Y\) and parameter-only content, is \(Y^d-n\) for some fixed \(d\ge2\). This polynomial is irreducible over \(\mathbb Q(T)\) by Eisenstein at \(T\); (2) applies. More generally any fixed irreducible nonlinear residual fibre suffices, including degree-one-in-\(k\) descriptions whose actual specialization becomes nonlinear in the owner. A fibre \(Y^2-T\) makes the elementary obstruction particularly transparent: at every odd auxiliary prime exactly \((\ell-1)/2\) nonzero \(T\)-classes are nonsquares.
 
 The same theorem applies to any actual exterior \(h\)-power divisor, not only to its largest such divisor, since the argument uses only \(p^h k=n!+c\). However all restrictions depend on a fixed prescribed polynomial relation; the identity \(Y^h Z-X-c=0\) gives no additional condition. Unrestricted owners need not obey any such graph. Thus the result proves no fixed-shift squarefree infinitude and leaves Erdős #1102's fixed factorial case open.
+
+## 5. A special-anchor unit sieve even when the generic group has no derangement
+
+A second, independent exclusion uses the fact that the actual owner is invertible modulo **every** auxiliary prime at most \(n\). It is useful even if the root-permutation action of the generic polynomial has fixed roots in every class.
+
+Use the actual polynomial \(B(T,Y)\) of (3), before discarding any parameter-only factors. Choose any finite set \(\mathcal A\) of distinct fixed integers such that \(B(a,Y)\not\equiv0\) for each \(a\in\mathcal A\). Write
+\[
+ B(a,Y)=Y^{j_a}b_a(Y),\qquad b_a(0)\ne0 .
+\]
+Let \(\delta_a\) be the proportion of elements fixing no root in the arithmetic Galois group of the squarefree part of \(b_a\) over \(\mathbb Q\); a nonzero constant \(b_a\) is assigned \(\delta_a=1\). Put \(\kappa=\sum_{a\in\mathcal A}\delta_a\). Then the number of actual rows (1) in a dyad satisfies
+\[
+                      \#\{N<n\le2N\}\ll_{P,\mathcal A}
+                                     N/(\log N)^\kappa . \tag{11}
+\]
+Here and in this display only rows satisfying (1) are counted. In particular \(\kappa>0\) gives density-zero exclusion and \(\kappa>1\) gives summable reciprocal exceptional rows. In contrast to the first theorem, the selected values of \(T\) are fixed integers, so all Galois fields used in this argument are fixed **number fields**. Neither geometric generic irreducibility nor an arithmetic derangement over \(\mathbb Q(T)\) is assumed.
+
+To prove it, discard finitely many primes dividing the nonzero constants \(b_a(0)\), the leading coefficients, discriminants, or scalar factorization denominators of their squarefree parts, or any nonzero difference \(a-a'\). For every remaining auxiliary prime \(\ell\), forbid the distinct residue classes \(n\equiv a\bmod\ell\) whenever \(b_a(Y)\) has no root in \(\mathbb F_\ell\). Indeed in such a class (3) would imply \(B(a,p)=0\bmod\ell\), yet \(p\) is a unit modulo every \(\ell\le n\), and \(Y^{j_a}b_a(Y)\) has no nonzero root.
+
+Write \(\omega(\ell)\) for the number of forbidden anchors for this prime, putting zero on the finitely many discarded primes and on all \(\ell\le2|\mathcal A|\). For the fixed splitting field of each squarefree \(b_a\), good primes having no root have Frobenius in the union of derangement classes. Consequently Chebotarev's prime number theorem in that fixed field and partial summation give
+\[
+ \sum_{\ell\le z}\frac{\omega(\ell)}{\ell}=\kappa\log\log z+O(1).
+\]
+This uses only fixed fields; the possible exceptional real zero contributes an integrable error. In particular
+\[
+ \prod_{\ell\le z}(1-\omega(\ell)/\ell)\ll_{P,\mathcal A}(\log z)^{-\kappa}.
+\]
+The dimension bound for the upper sieve can be taken to be \(|\mathcal A|\) (each inverse factor \((1-\omega(\ell)/\ell)^{-1}\le(1-|\mathcal A|/\ell)^{-1}\) after the small primes are omitted). Mertens' prime product theorem and the convergent squared-prime correction give the standard dimension condition uniformly for the intervals of primes. For each squarefree modulus \(d\), the number of integers of the dyad falling into forbidden classes at every prime dividing \(d\) is \(N\omega(d)/d+O(\omega(d))\), with \(\omega(d)=\prod_{\ell\mid d}\omega(\ell)\) by CRT. Apply the dimension-\(|\mathcal A|\) upper Rosser sieve ([Iwaniec, Rosser's sieve, Theorem 1](https://www.impan.pl/shop/publication/transaction/download/product/102606?download.pdf)) at level \(D=N^{1/4}\), with \(z=N^\epsilon\) and sufficiently small fixed \(\epsilon>0\). The main term is bounded by a fixed multiple of \(N\prod_{\ell\le z}(1-\omega(\ell)/\ell)\), and the total remainder is \(O(D(\log D)^{O(|\mathcal A|)})\) since \(\omega(d)\le|\mathcal A|^{\omega_{\rm pr}(d)}\), where \(\omega_{\rm pr}\) counts distinct prime factors. All forbidden primes are at most \(n\) as required. This proves (11).
+
+A useful stronger elementary exception is a single \(a\ge0\) with \(b_a(Y)\) a nonzero constant. In that case \(B(a,Y)=b_aY^{j_a}\) has no unit root for any prime \(\ell\nmid b_a\). For every genuine row \(n>a\), all prime divisors \(\ell\mid n-a\) obey \(\ell\le n\), so all must divide \(b_a\). We conclude that \(n-a\) belongs to the multiplicative semigroup of a fixed finite prime set; the total number through \(N\) is \(O((\log(2N))^{\nu})\) for \(\nu\) its cardinality. In particular \(b_a=\pm1\) permits no row \(n>a+1\). This can exclude a graph with a rational linear generic root: \(B(T,Y)=TY-1\) has \(B(0,Y)=-1\), and \(B(T,Y)=(TY-1)(Y^2-T)\) has \(B(0,Y)=-Y^2\). In both examples every \(n\ge2\) is impossible. No irreducibility of \(B\), or any condition on the size of the owner prime, is needed.
+
+The anchor method uses actual prime invertibility and can complement (2), but an arbitrary owner need not satisfy such a graph or any anchor constraint. It is not a complete fixed-shift squarefree exclusion.
