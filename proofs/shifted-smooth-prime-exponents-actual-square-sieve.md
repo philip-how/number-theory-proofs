@@ -158,3 +158,61 @@ Indeed for each \(p\asymp P\), the dyads \(d\le P^{2/3}\) cost \(O(D^{1/2}/(P\lo
 Thus every union of ordinary owners \(p>X^\delta\) with a sufficiently small endpoint prime count costs at most \(O(X^{1-2\delta/3})\) recurrent rows plus that count. In particular \(p\le X/(\log X)^2\) gives only \(O(X/(\log X)^3)\) endpoint primes. Further, the number of supporting primes \(pd\le Y_1\) is \(O(Y_1^{3/5}/\log Y_1)\), by splitting at \(p=Y_1^{3/5}\) and using \(d\le Y_1/p\) for larger primes in the same rank-two bound. Taking \(Y_1=X^{5/3}/(\log X)^2\) gives \(o(X/(\log X)^2)\). The moderate-index bound (4) with \(V=1\) in [the weighted Kummer period note](shifted-powers-moderate-index-actual-phase-cutoffs.md) gives \(O(\sqrt {Y_1}/\log Y_1)\) endpoint primes; \(Y_1=X^2/(\log X)^3\) again costs \(o(X/(\log X)^2)\). Delete all these rows from the surviving distinct prime exponents of section 3. The stated lower bound remains true.
 
 Finally \(-2c\equiv2^{n+1}\pmod p\) identically at any actual prime contact. Its order is \(d/\gcd(d,n+1)\), so \(\ell_c/k=d/b_c=\gcd(d,n+1)\). The surviving rows have \(n+1\) smooth by construction, proving (2) at all remaining possible owners, regardless of the prime height and whether the square hits are ordinary or common Wieferich. No unrestricted high-prime exclusion follows.
+
+
+
+## 5. A fixed-modulus rank-weight refinement for common-Wieferich menus
+
+There is an additional transfer using only a summable rank tail at specified common-Wieferich primes, rather than the anchor reciprocal tail (1). It has a different order of cutoffs: fix \(M\) first as in the theorem, to screen the small primes and any families already satisfying (1). Then choose a sufficiently large fixed rank cutoff \(D_0\), allowed to depend on \(M\). The new conclusion excludes the added menu only for \(d>D_0\); it does not screen the intervening finite set of square owners unless already covered by the original theorem.
+
+For each additional common-Wieferich supporting prime \(p\) and sign put \(e=d/b_c\), a positive integer. Suppose an added family \(\mathcal U_c\) satisfies
+\[
+                  \sum_{p\in\mathcal U_c}\frac{\tau(e)}{\varphi(d)}<\infty.
+ \tag{12}
+\]
+Then the same smooth prime rows, with the same lower bound \(\gg_M X/(\log X)^2\), can also avoid all actual owners in this family with \(D_0<d\le X^\xi\).
+
+Indeed in a compatible tuple (4), \(Q=M m\mid n+1\) and \(e=\gcd(d,n+1)\), so \(\gcd(d,Q)\mid e\). Put \(g_0=\gcd(d,M)\), \(d_0=d/g_0\). If \(g_0\nmid e\), no compatible tuple exists. Otherwise \(e_0=e/g_0\) is integral, and
+\[
+ \gcd(d,Q)=g_0\gcd(d_0,m),\qquad g=\gcd(d_0,m)\mid e_0 .
+\]
+The compressed tame period is \(d_0/g\). Since \(\varphi(d_0)\le g\varphi(d_0/g)\), the tuple weight after the Brun–Titchmarsh step is bounded by
+\[
+\begin{aligned}
+ \sum_{\substack{m\sim Y\\\text{compatible}}}
+       \frac1{\varphi(Mm)\varphi(d_0/g)}
+ &\le \frac{f(M)}{M\varphi(d_0)}
+          \sum_{m\sim Y}\frac{f(m)}m
+                  \sum_{\substack{h\mid e_0\\h\mid m}}\varphi(h)\\
+ &\ll\frac{f(M)}M\frac{\tau(e_0)}{\varphi(d_0)}
+ \le \frac{f(M)}M\, M\frac{\tau(e)}{\varphi(d)} .
+\end{aligned}
+\]
+The first line expands the gcd by \(\sum_{h\mid g}\varphi(h)=g\). The second uses the uniform multiple average \(\sum_{m\sim Y,h\mid m} f(m)/m\ll f(h)/h=1/\varphi(h)\), proved exactly as (8) for arbitrary \(h\), not just primes. Because \(d\le X^\xi\) with \(\alpha+\xi<1\), the combined modulus is within the BT range used above. Choose \(D_0\) after \(M\) so that the tail of (12), multiplied by the now fixed constant \(M\), consumes less than half the surviving weighted margin. This proves the assertion. It does not require the reciprocal anchor order to converge on the added family.
+
+One useful specialization is a common-Wieferich menu with an actual supporting-prime count
+\[
+       \#\{p\in\mathcal U_c : d\le Z\}\ll Z^{\rho+o(1)},
+                    \qquad 0<\rho<1.
+ \tag{13}
+\]
+It may contain primes of unbounded height. By \(\tau(e)\le d^{o(1)}\), \(\varphi(d)\ge d^{1-o(1)}\), condition (12) follows. The larger tame ranks \(d>X^\xi\) can now be deleted up to the genuine superlinear horizon \(d\le X^{1/\rho-\epsilon}\), for any fixed \(\epsilon>0\) (when this exceeds the lower horizon). Indeed a prime with square period \(d\) hits at most \(1+X/d\) integer rows, and (13) gives
+\[
+ X\sum_{d>X^\xi}\frac1d\ll X^{1-\xi(1-\rho)+o(1)},\qquad
+ \#\{p:d\le X^{1/\rho-\epsilon}\}\ll X^{1-\rho\epsilon+o(1)} .
+\]
+Both are \(o(X/(\log X)^2)\), so the distinct smooth prime-row lower bound survives. For example this applies to the all-height supporting-prime rank menus of section 6 of [the high-complexity owner note](shifted-powers-unconditional-high-complexity-owners.md). The extra \(D_0\) lower cutoff is essential to the stated proof; the argument does not claim all ranks of an arbitrary rank-summable family are screened.
+
+There is also a logarithmic specialization of the original anchor-tail case (1). Suppose its common-Wieferich family in addition has weighted rank-dyad bound
+\[
+       \sum_{\substack{Z<d\le2Z\\p\in\mathcal W_c}}
+               \frac{1}{\varphi(d)} \ll(\log Z)^{-1-\Delta},
+                           \qquad \Delta>1 .
+ \tag{14}
+\]
+This is available, for example, from the stronger sparse joint-index menus in [the joint-anchor note](shifted-powers-joint-moderate-index-anchor-screens.md) when the positive decay exponent \(\Delta\) exceeds one, since \(b_c\mid d\). The original weighted construction has already excluded \(d\le X^\xi\), and we now delete actual large-rank rows up to \(Y_2=X(\log X)^{\Delta-1-\epsilon}\), \(0<\epsilon<\Delta-1\). For reduced residues with \(X^\xi<d\le X/2\), Brun–Titchmarsh and (14) on dyads \(X/2^{i+1}<d\le X/2^i\) bound the total by
+\[
+             O\!\left(\frac{X\log\log X}{(\log X)^{1+\Delta}}\right)
+                     =o(X/(\log X)^2).
+\]
+Nonreduced residue classes contain at most one prime each, and \(d>X/2\) permits at most three rows per prime. Summing (14) gives the endpoint count \(O(Y_2/(\log Y_2)^{1+\Delta})=o(X/(\log X)^2)\), including all nonreduced classes. Thus the original fixed-anchor menu is excluded through the genuinely superlinear horizon \(d\le X(\log X)^{\Delta-1-\epsilon}\) on the same sparse smooth prime family. This is not an inference from an unconditioned relative density-one estimate, but a quantitatively negligible deletion compared with the proven \(X/(\log X)^2\) distinct-row count.
