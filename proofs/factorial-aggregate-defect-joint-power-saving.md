@@ -123,3 +123,28 @@ because \(\lambda>4\delta+4\xi\). After deletion, any \(H+1\) consecutive rows c
 The key gain replaces a number of finite-log coordinates growing with the physical gap by a bounded number of aggregate coordinates attached to the actual short products. It is a true power-saving for actual wild algebraic graphs but does not beat the much stronger known ordinary factorial fixed-residue estimates. In particular it cannot alone rule out an isolated prime-square owner for fixed \(c\), even though such a contact lies on a constant joint-residue test.
 
 The derivation of this polynomial saving, including the nonvanishing lemma, generic elimination and parameter balance, was independently checked by a second mathematical reasoning pass. No human peer review or priority claim is implied.
+
+
+## 5. All bounded-degree tests: an elementary vertical-content bound
+
+The nonverticality hypothesis can in fact be removed from theorem (1), including \(T\)-dependent vertical factors. The reason is that an ordinary algebraic test by itself has a stronger polynomial nonconcentration bound.
+
+**Ordinary algebraic-test lemma.** For a menu of \(m\ge1\) nonzero polynomials \(G_i(T,X)\in\mathbb F_p[T,X]\) of total degree at most \(D\), the number of physical factorial rows in any interval of \(N\) consecutive indices inside \([0,p)\) satisfying at least one \(G_i(n,X_n)=0\) is
+\[
+                          O_D(N^{2/3}m^{2/3}+m).
+ \tag{10}
+\]
+Remove powers of \(X\) from each polynomial, which does not change the tests on \(X_n\ne0\). Polynomials then independent of \(X\) account for at most \(Dm\) rows. Every remaining polynomial has positive \(X\)-degree and nonzero constant coefficient as a polynomial in \(X\).
+
+For labels \(i,i'\) and a short gap \(s\) with \(4D<s<p\), the polynomials
+\[
+            G_i(T-1,X),\qquad
+            G_{i'}(T+s-1,P_s(T)X)
+\]
+are coprime over \(\mathbb F_p(T)\). To prove this, assume a common root \(x\) in a finite algebraic extension. A nonzero leading and constant coefficient of each original shifted polynomial in \(X\) gives a list of four nonzero polynomials in \(T\), each of degree at most \(D\). Choose a root \(T=-a\) of \(P_s\) at which all four are nonzero, possible since \(P_s\) has \(s>4D\) distinct roots in \(\mathbb F_p\). At any place of the finite algebraic extension above \(T=-a\), the root \(x\) of the first polynomial must be a unit: if its valuation were positive the unit constant term would be the unique term of minimal valuation, and if negative the unit leading term would be uniquely minimal. The same reasoning forces \(P_s(T)x\), a root of the second original shifted polynomial, to be a unit. But \(P_s\) vanishes at the chosen place and \(x\) is a unit, a contradiction. The nonzero resultant of the two polynomials in \(X\) has \(T\)-degree \(O_D(s+1)\), by the Sylvester determinant. Thus at most \(O_D(s)\) physical starts can give the two indicated ordinary graph hits at that gap.
+
+For a window size \(H<p\) there are \(O_D(m^2H^2)\) such marked starts, summing over both labels and \(4D<s\le H\); delete these starts. Any remaining \(H+1\) consecutive rows contain at most \(4D+1\) occupied rows, because their minimum and maximum could not be separated by more than \(4D\). The bound on an interval of length \(N\) is consequently \(O_D(N/H+1+m^2H^2+m)\). Take \(H\) of order \((N/m^2)^{1/3}\) when this is large enough; otherwise the trivial bound \(N=O_D(N^{2/3}m^{2/3})\) suffices. This proves (10).
+
+Now let the original joint polynomials \(F_i(T,X,V)\) be arbitrary nonzero polynomials of total degree at most \(D\). Factor out their polynomial content with respect to \(V\), choosing the gcd in the UFD \(\mathbb F_p[T,X]\). A \(V\)-independent test is just the ordinary case. The zero set of the content is an ordinary test \(G_i(T,X)=0\) and the positive-\(V\)-degree primitive quotient satisfies the required gcd-one condition in \(\mathbb F_p(T)[X]\), by localization and Gauss's lemma. Both factors have total degree at most \(D\). Apply (10) to the content menu and the preceding joint theorem to the primitive menu. Under \(\xi<1/24,\ \delta<(1-24\xi)/25\) the global ordinary contribution \(O_D(p^{2/3+2\xi/3}+p^\xi)\) is \(o(p^{1-\delta})\). Under the same stated local condition, \(\lambda<1/6\) and \(N\ge p^{1+4\delta+4\xi-\lambda+\varepsilon}\), the ordinary contribution is \(o(N/p^\delta)\) as well (even its global bound suffices). These estimates therefore prove (1) and its local version for all nonzero bounded-degree algebraic tests, with no nonverticality assumption.
+
+The valuation-resultant lemma and the content reduction were independently checked. This is an ordinary moving-graph bound and a generalization of the earlier joint graph theorem, not a new squarefree-infinitude proof.
