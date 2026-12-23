@@ -1129,3 +1129,373 @@ Summing (66) over unrestricted h and the polylog index range as in (56) now give
 The uniform absolute error estimate is unchanged, including the harmless extra logarithmic factor for the cutoffs. The normalized harmonic sum is \(O(\beta)+o(1)\) because \(\int_1^\infty V^{-\Delta}\,dV\) converges. The larger polynomial-i tail is unchanged. Summing the high-rank endpoint bands through D gives \(O(D/[L(\log L)^\Delta])\), and the same previous low-rank count and power-saving absolute errors apply. The prime-anchor high-period Brun--Titchmarsh transfer costs normalized \(O((\log L)^{1-\Delta})=o(1)\); all other prime recurrence and endpoint arguments are identical to Sections 13–14. This proves (71).
 
 In this complementary branch, the smoothness threshold on the large compressed-rank component is a subpower of b with logarithmic exponent of order \(1/\log(2V)\), not a fixed power of \(\log b\). Thus the branch is not confined to extremely small prime factors. It is a genuine additional sieve that does not rely on a lower-tail factor-count hypothesis. Neither it nor the distinct-factor variant makes an assertion about the remaining unrestricted ranks or arbitrary indices.
+
+## 16. Selected-divisor power-gap and logarithmic-boundary first-phase screens
+
+This section transfers partial residual-index splitting estimates to actual tame phases (including common-Wieferich square owners) and true ordinary lifted phases, with superlinear rank or period horizons. It is independent of the compressed-rank factor-count conditions of Sections 13–15. In particular it addresses a nonempty range of intermediate indices beyond the earlier polynomial cutoff \(i\le d^{1/3-\varepsilon}\). The field estimates used below are the previous mixed-Kummer and smoothed ERH estimates; the additional point is the actual rank/phase transfer, including a logarithmic-boundary case with a nearly balanced index factorization.
+
+Throughout put \(L=\log X\), \(d=\operatorname{ord}_p(2)\), \(i=(p-1)/d\). Write \(C=3\) or \(-3\) for the fixed signed shift (the lower-case c below is an index-scale exponent). A support prime for either of \(2^n\pm3\) is necessarily supporting for the pair of positive bases \(2,9\). Indeed \(9\in\langle2\bmod p\rangle\) at every actual first-power contact. All the prime counts below may be made for this larger supporting class, once per distinct p, and at most twice for the two possible sign phases. We assume the named Dedekind ERH for the Kummer fields described below and their cyclotomic subfields. For ordinary p the true square period is \(T=pd\), whereas every tame phase lies in one class modulo d for each sign.
+
+For growing-anchor variants use \(P_0=\lfloor L^\alpha\rfloor,\ M=\operatorname{lcm}(1,\ldots,P_0)^2,\ n\equiv-s\bmod M,\ S=X/M\) as in Section 8, and set
+\[
+                           h'=(d,M),\qquad b'=d/h'.
+\]
+Thus \(h'\) is the anchor compression gcd, **not necessarily the exact linked drop** \(e_s=\gcd(d,n+s)\). For these variants count primes \(p>P_0\); the small square owners are already removed by the anchor, as proved earlier. The two separate prime-constrained variants (33) use \(s=1\) and candidate sizes \(S_j\). Write \(Z=S\) for the integer anchor and \(Z=S_j\) for either prime anchor, as appropriate.
+
+### 1. A power-gap selected-divisor menu, including actual intermediate-index tame phases
+
+Fix \(0<\lambda<\mu<1/2\) and \(0<c<1\) with \(\lambda<c\). Suppose the exact residual index satisfies
+\[
+                    i\le p^c,\qquad
+              \exists j\mid i,\quad p^\lambda\le j\le p^\mu,
+ \qquad       \rho=\max(1-2\lambda,\,1/2+\mu)<1 .                          \tag{72}
+\]
+(The divisor need not have any smoothness, primality or factor-count property.) In fact the \(\lambda<\mu\) inequality can be replaced by any comparable polynomial window, but the displayed open window is convenient.
+
+If \(c+\rho<1\), all actual first-power contacts in (72) through
+\[
+                          d\le D=o(Z^{(1-c)/\rho})                         \tag{73}
+\]
+may be deleted at cost \(o(Z)\) on the anchor, in each of these two classes simultaneously:
+* primes \(p\ge X^\zeta\) for any fixed \(\zeta>0\), with **unrestricted** anchor gcd \(h'\) and unrestricted exact linked drop;
+* primes \(p>P_0\) with \(h'\le P_0^\beta\) for fixed \(0<\beta<1\) satisfying \(\rho<(1-\beta)(1-c)\), again without any condition on the exact linked drop \(e_s\).
+
+Both are statements about actual tame contacts of both signs, not only ordinary squares. In particular (73) has a superlinear polynomial rank exponent since \(c+\rho<1\).
+
+Independently of this tame margin, for ordinary square contacts in (72) the true period may satisfy
+\[
+                         T=pd\le U=o(Z^{(2-c)/\rho}),                       \tag{74}
+\]
+and they are all deleted at cost \(o(Z)\) on the same anchors, with **no** restriction on h', \(e_s\), or prime height beyond \(p>P_0\). A corresponding prime-height cutoff \(p\le o(Z^{1/\rho})\) holds for these ordinary squares, without the true-period bound. The exponent in (74) can exceed two.
+
+For example choose \(\lambda=.16,\ \mu=.17,\ c=.30\). Then \(\rho=.68\), \(c+\rho=.98<1\); one may take \(\beta=.01\). The permitted residual indices reach \(i=p^{.30}\) in size, corresponding to \(i=d^{3/7+o(1)}\) at their upper scale, above the earlier full polynomial-index bound \(d^{1/3-\varepsilon}\). The rank horizon exponent \((1-c)/\rho=35/34\) is strictly superlinear, and (74)'s true-period exponent is \(5/2\). This is not a pointwise empty order-height restriction: for example an index of size \(p^{.30+o(1)}\) composed of factors of sizes \(p^{.16+o(1)},p^{.14+o(1)}\) can meet the divisor window. No claim that particular actual primes of these index shapes must exist is needed.
+
+#### Supporting-prime count
+
+For each integer j counted in (72), every such support prime splits completely in
+\[
+                        K_j=\mathbb Q(\zeta_j,2^{1/j},9^{1/j}).
+\]
+The mixed Kummer degree calculation (see [multibase partial-Kummer rank tails, §1](shifted-powers-multibase-partial-kummer-rank-tails.md)) gives \([K_j:\mathbb Q]\gg j^2\varphi(j)\), with an absolute constant for the fixed bases. The log root discriminants are \(O(\log(2j))\) by the same tower estimate used earlier. The [smoothed Grenié–Molteni GRH prime-ideal theorem](https://arxiv.org/abs/1312.4465), used in [the selected smooth-divisor estimate](shifted-powers-smooth-residual-index-divisors.md), gives, uniformly at \(P\le p<2P\) for j in any fixed polynomial range of P,
+\[
+             \#\{p\text{ split in }K_j\}
+                   \ll \frac{P}{j^2\varphi(j)\log P}+\sqrt P.              \tag{75}
+\]
+Indeed the smoothed prime-ideal sum at \(3P\) receives from each split p at least \([K_j:\mathbb Q]P\log P\), and its main and error terms are \(O(P^2)\) and \(O(P^{3/2}(\log|\Delta_{K_j}|+[K_j:\mathbb Q])+[K_j:\mathbb Q]P\log P)\); divide by that contribution and use the log root-discriminant bound. This is the previous field estimate, rather than a new Chebotarev theorem.
+
+Sum over integers \(P^\lambda\le j\le (2P)^\mu\), using \(\sum_{j\ge J}1/(j^2\varphi(j))\ll J^{-2}\) (bounded mean of \(j/\varphi(j)\) and partial summation). The resulting support count in any prime-height dyad is
+\[
+                         N(P)\ll P^{1-2\lambda}/\log P+
+                                     P^{1/2+\mu}\ll P^\rho.              \tag{76}
+\]
+A prime may split in several selected fields; the union bound is valid. Since \(d=(p-1)/i\gg p^{1-c}\), summation of (76) gives
+\[
+ \#\{p\text{ in (72)}:d\le D\}\ll D^{\rho/(1-c)},\qquad
+ \#\{p\text{ in (72)}:pd\le U\}\ll U^{\rho/(2-c)}.                         \tag{77}
+\]
+The second bound counts even nonordinary support primes with the displayed product bound, and may thus be used for ordinary square owners.
+
+#### Actual phase transfer
+
+On the integer anchor a single compatible tame phase costs at most \(S h'/d+1\) rows, and a compatible ordinary phase costs at most \(S h'/(pd)+1\), because \(p\nmid M\). The endpoint terms in (73)–(74) are \(o(Z)\) by (77), and the prime-height ordinary endpoint follows from (76).
+
+For tame phases with \(h'\le P_0^\beta\), every prime power in h' is unsaturated in M, so \((b',M)=1\). Compatibility implies \(h'\mid n+s\), so \(\operatorname{ord}_p(-2^s C)\mid b'\). The case \(b'=1\) would give \(p\mid-2^s C-1\), a fixed small prime, impossible for \(p>P_0\) eventually. Hence \(b'>P_0\), \(d>P_0\), and \(h'\le d^\beta\). The normalized harmonic recurrence terms, summed over a prime-height dyad, cost
+\[
+                    \ll P^{\rho-(1-\beta)(1-c)} .
+\]
+Their tail above \(P_0/2\) tends to zero by the strict margin. For \(p\ge X^\zeta\) without any h' restriction, use \(h'\le M=X^{o(1)}\) and sum \(\ll M P^{\rho+c-1}\); the tail is a power-saving in X since \(c+\rho<1\). For ordinary phases the compressed period \(T/h'=p d/h'\ge p\), so the normalized harmonic terms cost \(O(P^{\rho-1})\), with no restriction on h' and with a convergent power-saving tail above \(P_0/2\).
+
+For either prime-constrained variant, take a fixed sufficiently small \(\eta>0\) and handle \(p\le X^\eta\) by the Dirichlet-GRH prime count in the compatible compressed class (modulo \(Mb'\) and b' for tame contacts, modulo \(M T/h'\) and \(T/h'\) for ordinary contacts, in the two variants respectively). The error per class is \(O(\sqrt X L^K)\) for fixed K, and the number of such primes is at most \(X^\eta\), so the total errors are \(o(S_j)\) if \(\eta<1/2\). Nonreduced classes contribute at most one prime (the endpoint bound suffices). The normalized main weight is at most \(1/\varphi(b')\) or \(1/\varphi(T/h')\) respectively: even for noncoprime compression, \(\varphi(Mu)\ge\varphi(M)\varphi(u)\). Since \(u/\varphi(u)\ll\log\log(3u)\), and \(u\le p^2\), the summable power-saving dyadic tails just established are unaffected. Choose \(\eta<\zeta\) when imposing the unrestricted-h' high-p class. For \(p>X^\eta\) use the raw integer-anchor recurrence with \(h'\le M\) for tame, \(T/h'\ge p\) for ordinary. The power-saving tail in X absorbs \(S/S_j\ll L\); endpoints were already covered by (77). This completes the prime variants.
+
+Without any growing anchor, exactly the same proof with M=1, the lower condition \(p>B(X)\to\infty\) arbitrary, and Z replaced by X (integer rows) or \(X/\log X\) (prime exponent rows) gives both conclusions (73)–(74); in the prime case the low-prime phase counts can also use Brun--Titchmarsh, since the moduli are bounded by \(p^2\), and nonreduced exceptions are covered by (77).
+
+### 2. A prime divisor above the square-root scale by only a logarithmic gap
+
+The power margin on the selected divisor is not essential if one uses a prime divisor and its extra logarithmic counting factor. Fix
+\[
+   0<\lambda<\mu<1/2,\qquad \lambda<c<1,\quad c+\mu<1/2,
+   \qquad \kappa\ge0,\quad \varepsilon>0.
+\]
+For sufficiently large p put
+\[
+                       G(p)=(\log p)^\kappa(\log\log p)^{1+\varepsilon}.
+\]
+Consider the index menu
+\[
+ i\le p^c,\qquad \exists q\mid i,\quad q\text{ prime},\
+ p^\lambda\le q\le p^\mu,\quad i\le q^2/G(p).                         \tag{78}
+\]
+For every fixed \(0<\beta<1\), all actual tame contacts in this menu at \(p>P_0\) with
+\[
+        h'\le\min\{P_0^\beta,(\log p)^\kappa\},\qquad
+                  d\le D=o(Z\log Z\,G(Z))                               \tag{79}
+\]
+are deleted on the common anchor at cost \(o(Z)\), including either prime variant. Thus no power-sized gap between q and \(\sqrt i\) is required; when \(\kappa=0\) the gap in \(q^2/i\) is merely an iterated logarithm. In particular these are still intermediate-index families: take \(\lambda=.14,\mu=.18,c=.30\), which permit prime q just above \(\sqrt i\) at sizes \(i=p^{.30+o(1)}\). At prime heights \(p\ge X^\zeta\), for any fixed \(\zeta>0\), if \(\kappa>\alpha\beta\) the second h' restriction of (79) is automatic from the first for large X.
+
+To prove the claim, in a prime-height dyad \(P\le p<2P\) put \(t=\log P\), and use splitting (75) for each **prime** q. The main count per field is \(O(P/(q^3 t))\). For contacts in (79) the weighted recurrence is bounded using \(h'i/(p-1)\ll t^\kappa q^2/(P G(P))\). The total main weight per dyad is
+\[
+           O\!\left(\frac{t^{\kappa-1}}{G(P)}
+                      \sum_{P^\lambda\le q\le(2P)^\mu,\ q\ {\rm prime}}\frac1q\right)
+                  =O\!\left(\frac{1}{t(\log t)^{1+\varepsilon}}\right).   \tag{80}
+\]
+Here Mertens' prime-reciprocal sum over a fixed polynomial-scale interval is bounded. The summed errors in (75) are weighted using \(i\le p^c\) instead; they cost \(O(t^\kappa P^{c+\mu-1/2})\), power-saving. Consequently the normalized recurrence sum above any lower prime cutoff tending to infinity is \(o(1)\).
+
+The endpoint count of these genuine supporting primes is sharper than merely summing the harmonic bound. For \(d\le D\), from \(i\gg P/D\) and (78) one has \(q\gg\sqrt{P G(P)/D}\). For \(Q\gg P^\lambda\) the prime sum \(\sum_{q\ge Q}q^{-3}\ll (Q^2\log Q)^{-1}\), by the elementary upper prime count and partial summation. Thus the main count per prime-height dyad is
+\[
+                       O\left(\frac{D}{G(P)t^2}\right).
+\]
+For \(p\le\sqrt D\) simply count all primes; for \(\sqrt D<p\ll D^{1/(1-c)}\), \(t\asymp\log D\) and \(G(P)\asymp G(D)\), with \(O(\log D)\) possible dyads. The total GRH errors are \(O(D^{(1/2+\mu)/(1-c)})\), which saves a fixed power of D. Hence
+\[
+                           N(D)\ll \frac{D}{G(D)\log D}.                 \tag{81}
+\]
+The endpoint is \(o(Z)\) at (79).
+
+The integer-anchor recurrence follows from (80) and the unique compressed phase. For the prime-anchor variants, the low compressed ranks \(b'\le X^\eta\) have \(p\le(h'b')^{1/(1-c)}O(1)\le X^{\eta/(1-c)+o(1)}\), so summing the small-class Dirichlet-GRH errors is \(o(S_j)\) for sufficiently small fixed \(\eta>0\). Moreover \(h'\le P_0^\beta\) is strictly unsaturated, hence \((b',M)=1\); the nontrivial b' are \(P_0\)-rough. Bound (37) gives \(b'/\varphi(b')\le1/\alpha+o(1)\) uniformly at the present ranks \(d\le X^{1+o(1)}\), by the same argument. This retains the convergent main recurrence bound (80) without any extra logarithmic loss. Nonreduced classes cost at most one per candidate prime and are counted in (81).
+
+For \(X^\eta<b'\le S/2\) use Brun--Titchmarsh as in (39). In this range \(p\le D^{1/(1-c)}O(1)\), \(\log p=O(L)\), so \(h'\ll L^\kappa\). In a dyad \(B<b'\le2B\), apply (81) with \(D'=O(B L^\kappa)\), obtaining \(O(B L^\kappa/[L G(X)])\) candidate primes. Here \(D'\ge X^\eta\) and \(D'\le X^{1+o(1)}\), so the logarithmic factors are comparable. The normalized BT count summed over dyads \(S/2^{j+1}<b'\le S/2^j\) is bounded by
+\[
+                     O\left(\frac{L^\kappa}{G(X)}
+                                      \sum_{j\le O(L)}1/j\right)=o(1).   \tag{82}
+\]
+For \(b'>S/2\) each phase costs at most three anchor rows; the endpoint estimate (81) covers them. This proves (79) for the prime variants.
+
+Without the growing anchor, the same statements for integer rows with \(Z=X\) follow by taking \(h'=1\) and lower prime cutoff \(p>B(X)\to\infty\). For unanchored prime rows, the extra factor \(d/\varphi(d)\ll\log\log p\) can be absorbed by choosing \(G(p)=(\log\log p)^{2+\varepsilon}\) and \(Z=X/\log X\) (or any larger such G of the displayed logarithm type): the low-period version of (80) with that extra factor is summable, and (82) gains an extra \(\log L\) factor which is still \(o(1)\).
+
+### 3. Narrow prime-divisor windows: allowing exact balance
+
+A different logarithmic boundary permits the selected prime divisor to be equal to, or even a logarithmic factor below, the square-root scale of i. Fix \(0<\lambda<1/6\), \(0\le\gamma<1\), and \(\chi,\kappa\ge0\). Consider the actual support menu
+\[
+  \exists q\mid i,\quad q\text{ prime},\quad
+         p^\lambda\le q\le p^\lambda\exp((\log p)^\gamma),\qquad
+                  i\le q^2(\log p)^\chi .                                \tag{83}
+\]
+If \(\gamma+\chi+\kappa<1\), all actual tame contacts in this menu with \(p>P_0\),
+\[
+ h'\le\min\{P_0^\beta,(\log p)^\kappa\},\qquad
+                 d\le D=o\bigl(Z(\log Z)^{2-\chi-\gamma}\bigr)            \tag{84}
+\]
+are deleted at cost \(o(Z)\), for either anchor or either separate prime variant, with arbitrary \(0<\beta<1\). Without the anchor the same conclusions hold with \(p>B(X)\to\infty\), \(h'=1\), and \(Z=X\) or \(X/\log X\), respectively.
+
+For example \(\lambda=.15,\gamma=0,\chi=0\) now allows i as large as q² with q in a constant-ratio prime window near \(p^{.15}\), so \(i=p^{.30+o(1)}\) and \(d=p^{.70+o(1)}\); the index can be genuinely balanced and still exceeds \(d^{1/3}\). The rank horizon is then \(D=o(Z(\log Z)^2)\). A fixed small positive \(\kappa<1\) permits arbitrary anchor gcds on the indicated growing scale.
+
+Independently of the tame summability condition, the ordinary contacts in (83) have an improved unconditional-in-h' transfer through true lifted period. Here the field estimates still use named ERH. Put
+\[
+                       \sigma=\frac{1-2\lambda}{2-2\lambda}.
+\]
+For ordinary square owners at \(p>P_0\), with **no** restriction on h', \(e_s\), or \(\chi+\gamma\), one may take
+\[
+                         T=pd\le U=o\!\left(
+                           Z^{1/\sigma}(\log Z)^{2/\sigma-\chi}\right).    \tag{85}
+\]
+In the numerical example \(\lambda=.15,\chi=0\), this gives true-period exponent \(1/\sigma=17/7>2\), together with the displayed two-logarithm saving in the support count.
+
+#### Counts in a prime-height dyad
+
+For \(P\le p<2P,\ t=\log P\), the q menu in (83) is contained in \([P^\lambda,\,C_\lambda P^\lambda\exp(t^\gamma+O(1))]\). By summing over geometric q dyads and the upper prime-count bound, its reciprocal sum is \(O(t^{\gamma-1})\). This includes \(\gamma=0\), when there are only a bounded number of q dyads, each costing \(O(1/t)\). Weighting the main split counts (75) by \(h'i/(p-1)\ll t^{\kappa+\chi}q^2/P\), the normalized recurrence bound per P dyad is \(O(t^{\kappa+\chi+\gamma-2})\). The summed weighted errors are \(O(P^{3\lambda-1/2+o(1)})\), since there are at most \(P^{\lambda+o(1)}\) choices of q and \(i\le P^{2\lambda+o(1)}\). Both tails converge with sum tending to zero as the lower prime cutoff grows, under the strict inequalities of the theorem. In unanchored prime rows the extra \(\log\log P\) factor for \(d/\varphi(d)\) is harmless by strictness.
+
+For endpoints with \(d\le D\), we also have \(q\gg\sqrt{P/(D t^\chi)}\). As in (81), summing the prime divisors q in (75) gives a main count at most
+\[
+                          O\left(\frac{\min(P^{1-2\lambda},D t^\chi)}{t^2}\right).
+                                                                            \tag{86}
+\]
+Let \(t_*\) be the large solution of
+\[
+                         (1-2\lambda)t_*-\chi\log t_*=\log D .
+\]
+It is unique for large D and \(t_*\asymp\log D\) by the positive derivative for large t. Nonemptiness requires \(P/(D t^\chi)\ll P^{2\lambda}\exp(2t^\gamma+O(1))\); thus
+\[
+    (1-2\lambda)t-\chi\log t\le\log D+2t^\gamma+O(1),
+                       \qquad t\le t_*+O(1+t_*^\gamma).                  \tag{87}
+\]
+The last inequality follows first from \(t=O(\log D)\), since \(\gamma<1\), and then from the derivative bounded below near the range \(t\asymp t_*\). For \(t\le t_*\) sum the first geometric bound in (86), obtaining \(O(D t_*^{\chi-2})\); bounded or small t contribute a negligible smaller power of D. For \(t>t_*\) use the second bound over the \(O(1+t_*^\gamma)\) possible height dyads from (87), each \(t\asymp t_*\). The total error from (75) is \(O(D^{(1/2+\lambda)/(1-2\lambda)+o(1)})\), a power-saving since \(\lambda<1/6\). Therefore
+\[
+                       N(D)\ll D(\log D)^{\chi+\gamma-2}.                 \tag{88}
+\]
+In particular the endpoint count is \(o(Z)\) at (84).
+
+For the ordinary true-period count \(pd\le U\), replace the lower condition on q by \(q\gg P/\sqrt{U t^\chi}\). The main count per height dyad becomes
+\[
+                    O\left(\frac{\min(P^{1-2\lambda},U t^\chi/P)}{t^2}\right).
+\]
+The pivot now solves \((2-2\lambda)t_0-\chi\log t_0=\log U\), and the upper height bound is \(t\le t_0+O(1+t_0^\gamma)\) as before. Unlike (86), the second bound now decays geometrically in t above the pivot, so there is no multiplicative \(t_0^\gamma\) penalty in summing the main terms. Below the pivot the first bound grows geometrically. Their summed main count is
+\[
+                    O\left(U^\sigma(\log U)^{\chi\sigma-2}\right).
+\]
+Indeed the matching magnitude at \(t_0\) is \(e^{(1-2\lambda)t_0}/t_0^2=U^\sigma t_0^{\chi\sigma-2}\); both geometric sums have this order of magnitude since \(t_0\asymp\log U\). The error exponent is \((1/2+\lambda)/(2-2\lambda)<\sigma\). Hence the full count satisfies
+\[
+                         N_T(U)\ll U^\sigma(\log U)^{\chi\sigma-2},        \tag{89}
+\]
+which is \(o(Z)\) at (85).
+
+#### Transfer
+
+For the integer anchor use the normalized weighted sum just proved and the endpoint (88), precisely as before. For either prime-constrained anchor, low b' use Dirichlet GRH per class and the uniform rough-phase correcti
+## 17. Mixed selected-divisor and compressed-rank sieve at balanced intermediate indices
+
+The arbitrary-drop sieve of Sections 13–15 and the selected-divisor first-phase estimates of Section 16 can operate together. The new mixed field uses a partial divisor of the true residual index but the whole linked target-order drop. The extra roughness sieve is applied to the product of the compressed rank and the remaining index factor, not to the rank alone. This gives actual-phase clearance for a broad prime-divisor interval at balanced intermediate indices, instead of requiring the narrow interval of (83) or a gap above \(\sqrt i\) as in (78).
+
+Use the common growing anchor of Section 8, with \(P_0=\lfloor L^\alpha\rfloor,\ L=\log X,\ M=\operatorname{lcm}(1,\ldots,P_0)^2,\ S=X/M\). Take either \(s=0,1\) and both signs simultaneously; the symbol \(c\in\{3,-3\}\) again denotes the fixed signed shift rather than an index-scale exponent. Let \(h=e_s=\gcd(d,n+s)\le P_0^\beta\) be completely unrestricted in shape, with fixed sufficiently small \(\beta>0\). We consider \(p>P_0\). As before \((d,M)=h\), \(b=d/h\) is \(P_0\)-rough and \(b>P_0\) (the case \(b=1\) allows only fixed small primes). Here h is the **exact** linked drop; this is different from the smaller anchor gcd \(h'\) permitted in some statements of Section 16.
+
+Fix
+\[
+                       0<a<\mu<1/6,\qquad \chi\ge0 .
+\]
+In a prime-height dyad \(P\le p<2P\), put \(t=\log P,\ t_0=\log P_0,\ u=\max(1,t/t_0),\ V=1+\log u\). Require that the residual index have a prime divisor q with
+\[
+             p^a\le q\le p^\mu,\quad
+             i=qk\le q^2(1+\log u)^\chi,\quad
+             k\text{ is }P_0\text{-rough}.                                \tag{90}
+\]
+The relevant integer is
+\[
+                           w=kb=(p-1)/(qh).
+\]
+It is also \(P_0\)-rough. The family (90), for example, permits \(i=qk\) with k a second prime comparable to q throughout a broad polynomial interval \(q\asymp p^{.15}\) (take \(a=.14,\mu=.16\)). Exact balance and a growing logarithmic excess factor in i are allowed. In particular such indices of size \(p^{.30+o(1)}\) can exceed \(d^{1/3}\). No existence theorem about actual primes of these shapes is being assumed.
+
+Under named Dedekind ERH, each of the following additional restrictions on \(w\) permits deletion of all the stated actual tame contacts at relative cost \(O(\beta)+o(1)\) on the integer anchor, with corresponding endpoint rank D:
+1. For fixed \(r\ge1\), impose \(\Omega(w)\le r\). Then
+\[
+                      d\le D=o\!\left(\frac{S L^2}{(\log L)^{r-1+\chi}}\right).
+                                                                            \tag{91}
+\]
+For \(\omega(w)\le r\) instead, the denominator exponent may conservatively be taken as \(r+\chi\).
+2. Fix \(r_0\ge1\) and \(C>\sqrt{2(1+\chi)}\), and impose
+\[
+                   \Omega(w)\le R=\max\{r_0,\lfloor V-C\sqrt{V\log V}\rfloor\}.
+\]
+Then
+\[
+                       d\le D=o(S L(\log L)^{1+C^2/2-\chi}).             \tag{92}
+\]
+The same holds for \(\omega(w)\le R\).
+3. For any fixed \(\Lambda>1/2\), instead impose for large V
+\[
+       \Omega(w)\le R=\max\left\{r_0,\left\lfloor
+           V-\sqrt{2(1+\chi)V\log V+2\Lambda V\log\log V}
+                                  \right\rfloor\right\},
+\]
+taking \(R=r_0\) for bounded V where the expression is undefined. Again \(\omega(w)\) can replace \(\Omega(w)\). The endpoint is
+\[
+                  d\le D=o\!\left(S L(\log L)^2
+                                      (\log\log L)^{\Lambda+1/2}\right).  \tag{93}
+\]
+4. There is again a complementary smooth-component branch with **no** factor-count restriction. Choose a fixed sufficiently small \(0<\xi<1/2\), as quantified below, and fix \(\Delta>1+\chi\). Require the full component of \(w\) supported on prime bases at most
+\[
+                           P^{\xi/(8\Delta\log(2V))}
+\]
+to exceed \(P^\xi\). Then
+\[
+                           d\le D=o(S L(\log L)^{1+\Delta-\chi}).          \tag{94}
+\]
+
+All four statements hold also on either separate prime-constrained anchor family of Section 9 with \(S_j\) in place of S in the horizons D. Their loss bound, \(O(\beta)+o(1)\), is sufficient to combine with the earlier positive-density anchor menus (choosing \(\beta\) sufficiently small). Neither a small-index polynomial cutoff \(i\le d^{1/3-\varepsilon}\) nor a narrow q window as in (83) is needed for these new branches. The restrictions on \(k\) and \(w\) in (90) and the displayed menus are essential to this proof.
+
+### 1. The mixed selected-divisor field and adaptive decomposition
+
+Fix a number \(\xi>0\), a sieve-level exponent \(\eta>0\), and a small upper allowance \(\beta_*>0\), satisfying
+\[
+                       3\mu+2\beta_*+\xi+\eta<1/2.                        \tag{95}
+\]
+This is possible because \(\mu<1/6\). In particular choose \(\xi<1-\mu-\beta_*\). For every sufficiently small \(0<\beta\le\beta_*\), in the prime-height dyad one has \(h\le H_0=P_0^\beta\ll P^\beta\), and \(w=(p-1)/(qh)\gg P^{1-\mu-\beta}\), so \(w>P^\xi\) eventually. Fix \(0<\epsilon<\xi/2\) with \(\epsilon\le\eta/(2s_0)\), where \(s_0\) is the constant upper-sieve parameter as earlier. Use the adaptive cutoffs \(y_j=P^{\epsilon2^{-j}}\) and the cap \(P^\xi\) in place of \(B^\xi\) in Section 14. In all cases choose a divisor \(m\mid w\) with \(m\le P^\xi\), and quotient \(w/m\) that is \(y_j\)-rough. If \(j\ge1\), greedy augmentation gives \(m>P^{\xi/2}\), \(m\) is \(y_{j-1}\)-smooth, and the harmonic log-size tilt gives the factor \(\exp(-c_0 2^j)\), \(c_0=\xi/(4\epsilon)\), exactly as before. The number of possible j is \(O(1+\log(2t))\). If \(\Omega(w)\) or \(\omega(w)\) is bounded by R, so is the corresponding count in m, and for the bounded-\(\Omega\) condition we have \(\Omega(m)\le r-1\) since \(w/m>1\).
+
+For fixed \(q,h,m\), an actual contact in (90) requires p to split completely in the mixed field
+\[
+                   F_{q,h,m}=\mathbb Q(\zeta_{qhm},2^{1/q},(-2^s c)^{1/(qh)}).
+\]
+Indeed \(p-1=q h m(w/m)\), 2 is an i-th power modulo p since its order is exactly d, and the exact order b of \(v_s=-2^sc\) makes it an \(ih=qkh\)-th power. Thus the indicated q-root and qh-root both exist modulo p and all necessary roots of unity are present. The degree calculation is the same as (15): over \(\mathbb Q(\zeta_{qhm})\) the exponent-pair kernel has at most four elements, by the real-radical argument in Section 6, so
+\[
+                       [F_{q,h,m}:\mathbb Q]\gg q^2 h\varphi(qhm).
+\]
+Uniformity does not require \(q,h,m\) pairwise coprime. Adding a cyclotomic congruence for a squarefree sieve modulus \(a'\) prime to \(6qhm\) multiplies this degree by \(\varphi(a')\), by disjoint ramification; the same \(O(\log(2qhma'))\) log root-discriminant bound holds. The condition \(a'\mid w/m\) gives exactly the congruence \(p\equiv1\bmod qhma'\).
+
+Use the uniform ERH smoothed split estimate (75) and upper Rosser sieve at level \(P^\eta\), threshold \(z=y_j\). Its main term in the fixed prime-height dyad is bounded by
+\[
+         \ll \frac{P\, 2^j}{q^2h\,t^2}
+                              \frac{f_5(qhm)}{\varphi(qhm)} ,              \tag{96}
+\]
+using the same sieve omission factor and degree inequality as before; the complete prime interval is of length comparable to P. Each requisite split field has absolute error \(O(\sqrt P(\log P)^K)\) for some fixed K, independent of q,h,m in their polynomial ranges. The normalized sieve parameter is at least \(2s_0\).
+
+For the normalized actual tame recurrence weight use \((h/d)\ll hq^2 V^\chi/P\) from (90). The total error from all choices of q,h,m,a' and j is thus at most a log power times
+\[
+           P^{-1/2}\left(\sum_{q\le(2P)^\mu,\ q\ {\rm prime}}q^2\right)
+                      \left(\sum_{h\le H_0}h\right)P^{\xi+\eta}
+                 \ll P^{-1/2+3\mu+2\beta+\xi+\eta}.
+                                                                            \tag{97}
+\]
+Here \(V^\chi\) is absorbed in the log power. This saves a fixed power of P by (95), uniformly for all \(0<\beta\le\beta_*\). Without the recurrence weight, the absolute error count instead costs \(O(P^{1/2+\mu+\beta+\xi+\eta}(\log P)^K)\), for an enlarged fixed K.
+
+### 2. Harmonic main terms and arbitrary h
+
+After weighting (96) by \(hq^2 V^\chi/P\), the main contribution per fixed q,h,m,j is
+\[
+             \ll \frac{2^j V^\chi}{t^2}
+                    \frac{f_5(q)}{\varphi(q)}
+                    \frac{f_5(h)}{\varphi(h)}
+                    \frac{f_5(m)}{\varphi(m)}.                            \tag{98}
+\]
+The prime q interval is broad, but \(\sum_{P^a\le q\le(2P)^\mu}f_5(q)/\varphi(q)\ll_{a,\mu}1\) by the difference of prime-reciprocal Mertens sums. The unrestricted h sum is \(O(\log(2H_0))\) by (56). It is here that using a mixed target root of order \(qh\) instead of just q avoids an extra h factor in (98).
+
+The harmonic sum over m, and the adaptive penalty compensating \(2^j\), are precisely the estimates of Sections 13–15 with \(t=\log P\). To record the needed bounds explicitly, write \(W(t)\) for the following functions:
+\[
+\begin{array}{ll}
+ (91),\ \Omega(w)\le r : &(1+\log u)^{r-1},\\
+ (91),\ \omega(w)\le r : &(1+\log u)^r,\\
+ (92): &u V^{-C^2/2},\\
+ (93): &u V^{-(1+\chi)}(1+\log V)^{-\Lambda-1/2},\\
+ (94): &u V^{-\Delta}.
+\end{array}                                                               \tag{99}
+\]
+For completeness, the bounded-factor cases follow from the finite reciprocal sum of allowed short lists of \(P_0\)-rough primes as in (57), with the adaptive factor \(2^j\) offset by the Rankin tilt \(\exp(-c_0 2^j)\) for \(j\ge1\). The lower-tail cases follow by (68) of Section 14: the tilted local prime factors have mean at most \(V+O(1)\), so the cumulative weighted coefficient count is at most a constant times \(\sum_{\ell\le R}(V+K)^\ell/\ell!\); the quadratic Chernoff deficit gives \(u V^{-C^2/2}\), and the Stirling/partial-sum prefactor contributes \((\log V)^{-1/2}\) for (93) with the displayed deficit. Distinct factors use the linear local generating series of Section 15, hence the same bound. For (94), the large-component assumption forces \(j\ge\lceil\log_2((2\Delta/c_0)\log(2V))\rceil\) for large V (\(\log_2\) here denotes base two), by exactly the comparison of cutoffs in Section 15. Use the full tilted harmonic Euler product \(O(u)\), and the tail \(\sum_{j\ge J}2^j e^{-c_0 2^j}\ll V^{-\Delta}\). None of these bounds needs any primality assumption on \(w/m\).
+
+Consequently, after all sums in (98), the normalized band main weight is bounded by
+\[
+                          O\left(\frac{\log(2H_0)V^\chi W(t)}{t^2}\right).
+                                                                            \tag{100}
+\]
+In each case the sum of this bound over prime-height dyads is \(O(\log(2H_0)/t_0)=O(\beta)+o(1)\). For fixed factor counts the remaining integral is \(\int_1^\infty(1+\log u)^{r+\chi}\,du/u^2\) or smaller, finite. For the growing/smooth families substitute \(V=1+\log u\); the respective integrals are bounded by integrals over \(V\ge1\) of
+\[
+                     V^{\chi-C^2/2},\quad
+                     V^{-1}(1+\log V)^{-\Lambda-1/2},\quad
+                     V^{\chi-\Delta},
+\]
+which converge under the stated strict margins. The summed errors (97) tend to zero.
+
+### 3. Genuine rank endpoint counts
+
+For actual rank \(d\le D\) in a prime-height band we have \(i\gg P/D\), and (90) therefore implies \(q\gg\sqrt{P/(D V^\chi)}\). The sum of the prime q factors \(f_5(q)/(q^2\varphi(q))\) in the **unweighted** (96), restricted by this lower bound and \(q\ge P^a\), is
+\[
+                  O\left(\frac{D V^\chi}{P t}\right)
+\]
+by the upper prime count and partial summation of \(q^{-3}\). The h sum in the unweighted count is now \(O(1)\) by \(\sum_{h\ge1}f_5(h)/(h\varphi(h))<\infty\), unlike the weighted recurrence sum. Summing the adaptive m,j harmonic terms as in (99), we obtain an upper main count per prime-height dyad
+\[
+                                     O(D V^\chi W(t)/t^3).                \tag{101}
+\]
+
+For \(D\le X^{1/2}\) we have \(p\le D^{1/(1-2\mu)+o(1)}\le X^{3/4+o(1)}\), more precisely a strictly smaller exponent than \(3/4\), from \(i\le p^{2\mu}V^\chi\). This costs \(o(S)\) or \(o(S_j)\). Otherwise primes \(p\le\sqrt D\) are negligible, and for larger p in the count \(t\asymp L\) since \(p\le D^{1/(1-2\mu)+o(1)}\) and all proposed D are at most \(X^{1+o(1)}\). There are \(O(L)\) such height dyads, so the summed main counts (101) are
+\[
+                                   O(D(\log L)^\chi W(L)/L^2).            \tag{102}
+\]
+Here \(W(L)\) denotes its asymptotic scale at \(t\asymp L\): for example the third line of (99) is \(O(L/[t_0(\log L)^{C^2/2}])\), since \(u\asymp L/t_0\), \(V\asymp\log L\). The unweighted errors after summing P cost at most \(D^{(1/2+\mu+\beta+\xi+\eta)/(1-2\mu)+o(1)}\); the exponent is strictly below 1 by (95). In particular these errors are \(o(S)\) or \(o(S_j)\) in all the stated ranges. Substitution of the five functions in (99) into (102), with \(t_0\asymp\log L\), gives precisely the little-oh endpoint horizons (91)–(94). The integer-anchor phase costs \(S/b+1\) by the unsaturated compression, so the weighted sum (100) and endpoint count establish the relative deletion assertion.
+
+### 4. Prime-constrained transfer with a weighted high-rank band count
+
+As before, low \(b\le X^\delta\) for small fixed \(\delta>0\) allow the Dirichlet-GRH AP estimate in each candidate's compressed phase, on either separate prime family. The number of support primes in that range is bounded by \(X^{\delta/(1-2\mu)+o(1)}\) from \(d=h b\), so the aggregate errors are \(o(S_j)\). Reduced main classes have normalized weight \(1/\varphi(b)\le O(1)/b\) by the \(P_0\)-rough ratio (37); apply (100). Nonreduced classes cost one per prime and the endpoint bounds suffice.
+
+For high \(X^\delta<b\le S/2\), a direct **weighted** band estimate avoids introducing a factor \(H_0\) into the Brun--Titchmarsh argument. In a dyad \(B<b\le2B\), fix h and use \(d=h b\le2h B\). Thus for each prime-height dyad considered in this rank band, q also satisfies \(q\gg\sqrt{P/(h B V^\chi)}\). In the unweighted main (96), sum the prime q reciprocals \(f_5(q)/(q^2\varphi(q))\) over this lower bound, giving \(O(h B V^\chi/(Pt))\). The factor h in its numerator cancels the h in (96); after multiplying by \(1/B\) and summing h,m,j one gets a normalized main count in this prime-height dyad bounded by
+\[
+                          O\!\left(\frac{\log(2H_0)V^\chi W(t)}{t^3}\right).
+\]
+Every such height dyad in the compressed-rank band has \(t\asymp L\), since \(p>d\ge b>X^\delta\) and \(p\le (2H_0 B)^{1/(1-2\mu)+o(1)}\). There are \(O(L)\) dyads, so the weighted sum of candidate primes in a compressed-rank band is bounded by
+\[
+                O\!\left(\frac{\log(2H_0)(\log L)^\chi W(L)}{L^2}\right)
+                        +O(X^{-\epsilon_0})                              \tag{103}
+\]
+for some \(\epsilon_0>0\). Indeed the total unweighted absolute error per b band is \(O((H_0B)^{(1/2+\mu+\beta+\xi+\eta)/(1-2\mu)+o(1)})\), divided by B for this weighted bound; \(B\ge X^\delta,\ H_0=X^{o(1)}\) and the exponent is below 1 by (95). This absorbs all extra log powers.
+
+For reduced prime phase classes, the normalized BT bound \(O(L/(\varphi(b)\log(S/b)))\) and bounded rough correction allow use of (103), summing the log-distance denominator harmonically over dyads below \(S/2\) as in Section 16. The total normalized loss in this high-b range is
+\[
+ O\!\left(\frac{\log(2H_0)(\log L)^{1+\chi} W(L)}{L}\right)+o(1)=o(1).
+\]
+For (91) this is a bounded power of \(\log L\) divided by L. For (92) it is \(O((\log L)^{1+\chi-C^2/2})\), since \(\log(2H_0)/t_0\) is bounded; for (93) it is \(O((\log\log L)^{-\Lambda-1/2})\); for (94) it is \(O((\log L)^{1+\chi-\Delta})\). All tend to zero. For \(b>S/2\) each compatible class contains at most three anchor rows; together with all nonreduced classes, this is covered by the endpoint count (102). This proves the prime-constrained transfer without imposing any new upper bound on h beyond \(P_0^\beta\).
+
+Thus the partial-index selection combines with the factor-tail/smooth-component compressed-rank sieve to handle balanced intermediate residual indices across a polynomial-width interval of prime divisors and an arbitrary growing range of small linked order drops. This is still a conditioned family of actual phases, not an assertion about arbitrary residual index, arbitrary compressed rank, or unrestricted first hits. The fixed-shift squarefree-infinitude problems remain open.
