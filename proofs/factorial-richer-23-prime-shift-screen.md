@@ -75,3 +75,9 @@ The SHA-256 digests are:
 - Each sorted all-row scan: 06133e630673eb07164376e29444f46f1180e29a36f6ae2b3ae90b2d26cc927e.
 
 There is no restriction here on larger exterior primes; these finite certificates do not settle either remaining fixed-shift question in Erdős #1102.
+
+## Subsequent exact consecutive extensions
+
+The 20-factor shift at 300317111715189037349265434148618365 has now been certified through **82 consecutive rows**. PARI/GP split the remaining row-80 composite into 407407172931730439811728425980427 and 462165930530629522168997483558267114691151606181, both prime. Together with the earlier exact factor 1542289132277 and the remaining known factors this completes row 80; rows 81 and 82 were then fully factored. The [82-row ECPP certificate](../checks/factorial-c300317111715189037349265434148618365-rows-82-ecpp.gp) verifies all 82 rows, 207 stored certificates, exact distinctness and permanent internal clearance. SHA-256: `ca9be69a315afebc60184678761a881506e55d63589d22d0d3d38af238c81001`.
+
+The 23-factor shift at 3016302457180156669634249798138452152803765 also has a [77-row consecutive ECPP certificate](../checks/factorial-c3016302457180156669634249798138452152803765-rows-77-ecpp.gp), with 202 stored certificates. The previously blocked row-70 composite splits into primes 2262789441114575503296786042465266051 and 1272218009769018168121214804685609180499421. Complete factorizations of rows 71–77 extend the prefix. SHA-256: `bf4705c3daef397eb5b11a72bbfb7da09ad7870bbe85680d6ed5169dd2558998`. Both static verifiers passed PARI/GP 2.17.2 and independent exact row-product and distinctness tests. These are finite prefixes, not proofs of all-good shifts.
