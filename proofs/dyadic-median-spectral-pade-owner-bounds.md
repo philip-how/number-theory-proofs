@@ -175,3 +175,120 @@ For larger \(k\), \(h=O_{D,b}(\log Y)\). By (11) and \(p^2\le2^N+1\) we have \(k
 The unrestricted isolated-owner problem is untouched. In general an actual primitive prime need not be a large factor of any polynomial-block word in these menus.
 
 An [exact finite checker](../checks/median-spectral-pade-check.cjs) verifies 12,100 binomial Padé identities, 10,948 adjacent cross identities and 3,762 admissible rational-grid median/rounding cases, including 612 cases in which the ceiling was selected instead of the floor. These checks support the formulas, not the asymptotic proof.
+
+## 7. Growing degree, Mahler-height uniformity, and an elementary two-approximation alternative
+
+The naive coefficient height used in §5 can be replaced by \(h=\log(2M(F))\), where \(M(F)\) is the ordinary Mahler measure, even when the degree grows. For \(h_i=\log|\alpha_i|\), both the positive and the absolute negative masses are at most \(\log M(F)\): the positive mass is \(\log M(F)-\log A\), and the negative mass subtracts \(\sum_i h_i=\log|F(0)|-\log A\). In particular \(\log A, |h_i|\le h\), and \(|\log|\beta_i||\le2h\), uniformly in the degree. Thus \(\mathcal J(F)=O(h)\).
+
+There is also a degree-explicit positive lower bound
+\[
+ \mathcal J(F)\gg \frac1{d\,(\log(3d))^3}
+\tag{12}
+\]
+for every admissible polynomial. Indeed for the list \(\log|\beta_i|\) with nonnegative total sum, its upper-half sum is at least half the whole positive mass: if the number of positive entries is at least \(d/2\), this follows by retaining the largest half; otherwise, the least-negative entries in the upper half remove at most half the negative mass, which is itself no greater than the positive mass. This works with weights at a half-integer boundary. Hence \(B((\log|\beta_i|)_i)\ge\log M(\beta)/d\). For \(A>1\) the leading term alone gives \(\mathcal J(F)\ge\log2\); otherwise \(\beta=\alpha\) is a nonzero algebraic integer not a root of unity, and [Voutier, *An effective lower bound for the height of algebraic numbers*, Corollary 2](https://matwbn.icm.edu.pl/ksiazki/aa/aa74/aa7417.pdf) gives \(\log M(\alpha)>2/(\log(3d))^3\) for \(d\ge2\). The degree-one noncyclotomic monic case is immediate.
+
+Retain the same hypotheses as §1, now with arbitrary growing degree \(d\), and explicitly keep the local exclusions on \(p\) for the varying polynomial. Assume
+\[
+ h+\log(2d)=o(k).
+\tag{13}
+\]
+The sharp (2) is uniform for growing \(K\). Under (7), (12) gives \(q/K\ll Hd(\log(3d))^3\); furthermore
+\[
+ \log |F(X)|=dH+\log A+O(d e^{h-H}),\qquad
+ \log |z_i|=H+O(h)
+\]
+with absolute constants, by the product over the roots. Thus \(v\eta\le1+o(1)\) and all per-embedding log-size errors in §4 are
+\[
+ O\!\left(K[h+\log(2+j/K)]\right)=o(KH).
+\]
+The median calculations and exact adjacent cross contradiction are degree-independent (the norm margin is proportional to \(dKH\)). This proves the growing-\(K\) assertion.
+
+For bounded \(K\ge2\), the same sharp (2) follows if in addition
+\[
+ d^4\log(2d)\, h\,(\log(2dk))^2=o(k).
+\tag{14}
+\]
+To check this explicit degree cost, under violation \(j=O_K(Hd(\log(3d))^3)\) and \(N=O_K(k^2 d(\log(3d))^3)\), so \(\log(2N)=O_K(\log(2dk))\). In the fixed-\(K\) logarithmic form from (10), the explicit Baker–Wüstholz constant for \(n\le4\) logs is \(18(n+1)!n^{n+1}(32d)^{n+2}\log(2nd)\). In the degree-\(d\) field the modified heights of \(\alpha\) and \(-1\) are \(O(h/d)\) and \(O(1/d)\), respectively: the relative height of \(\alpha\) is \(\log M(F)\), and its chosen principal logarithm has size \(O(h)\). For rational \(2,|\mathcal R|\) use \(O(1)\) and \(O_K(\log(2N))\), respectively. This gives the lower log bound
+\[
+ -O_K(d^4\log(2d)h(\log(2dk))^2).
+\]
+The factor \(d^4\) also suffices if the \(-1\) logarithm or a rational logarithm is omitted; if the \(\alpha\) logarithm is omitted, all remaining bases are rational (degree one). All these estimates use the primary explicit modified-height formula in [Wüstholz's §5 exposition](https://assets.cambridge.org/97805218/07999/excerpt/9780521807999_excerpt.pdf). The upper log bound is \(-H+O_K(h+\log(2dk))\), as \(|z_i|=\exp(H+O(h))\) exceeds every fixed power of \(j+2\). Condition (14) contradicts it. This proves the claimed sharp uniformity.
+
+### Two neighboring *exponents*, without a logarithmic-form theorem
+
+There is a complementary elementary bound, requiring only (13) at **every** Padé order, including fixed orders. Write \(s=t/k,\ \tau=q/H,\ \eta=\log p/(dH)\). Choose any median \(\mu\) of the log moduli \((h_i)_i\) (for even \(d\) any value between the two central entries). Then
+\[
+ \boxed{\displaystyle
+ 2\eta E-K\le \tau\mathcal J(F)+
+ \left|\,2\operatorname{dist}\!\left(
+          \frac{K-1+s+\tau\mu}{2},\mathbf Z\right)-(1-s)\,\right|
+ +o(K).}
+\tag{15}
+\]
+Here the simultaneous floor/ceiling comparison replaces the complex log argument. The median bound \(|\mu|\le\mathcal J(F)\) remains valid for any median: shift by \(\log A\) and use the upper/lower weighted half argument. Also all these choices give the same minimum formula (9).
+
+To prove (15), suppose its left minus right (excluding \(o(K)\)) exceeds \(\delta K\) for fixed \(\delta>0\). Use \(\theta=(K-1+s+\tau\mu)/2\) and \(\Delta=2\eta E-K-\tau\mathcal J(F)\) as before. The nearest floor and ceiling degrees \(\nu_0,\nu_1\) (round ties upward) have distances \(d_0=\operatorname{dist}(\theta,\mathbf Z)\) and \(d_1=\operatorname{dist}(\theta-1/2,\mathbf Z)=1/2-d_0\). The larger of the two rounding losses expressed in the doubled margins is
+\[
+ \max\{2d_0-(1-s),2d_1-s\}=|2d_0-(1-s)|.
+\]
+Both margins after rounding are therefore \(\ge\delta K/2\). All validity checks of §3 apply to both choices: \(\Delta\ge\delta K\), \(\eta E\le K(1+o(1))\) imply that any out-of-range choice lacks positive margin for bounded \(K\), and for growing \(K\) keep both choices interior. The \(m<j\) argument uses the positive margin for each. As in §4 and the estimates above using (13), each of the algebraic integers (5) is exactly zero.
+
+Now \(\nu_1\) equals either \(\nu_0\) or \(\nu_0-1\). Put \(P_f,Q_f\) for the chosen pair with exponent \(q\) and \(P_c,Q_c\) for the one with exponent \(q+1\). The exact equalities (5) give
+\[
+ P_c(z)Q_f(z)=(2^k/\alpha)P_f(z)Q_c(z)
+             =(1-z)P_f(z)Q_c(z)
+\]
+without any division by their values. Yet the polynomial
+\[
+ P_c(Z)Q_f(Z)-(1-Z)P_f(Z)Q_c(Z)
+\]
+is divisible by \(Z^K\) by the two Padé identities (4). If \(\nu_1=\nu_0\), its two products have degrees \(K-1\) and \(K\); if \(\nu_1=\nu_0-1\), their degrees are \(K\) and \(K-1\). In either case the leading coefficient of the degree-\(K\) product is nonzero, so the cross polynomial is a nonzero multiple of \(Z^K\), impossible at \(z\ne0\). This proves (15). No exact-equality hypothesis for \(K=1\) is needed in (15), although the resulting bound may be vacuous there.
+
+The absolute term in (15) is at most 1. Consequently under (13) alone we always have the slightly weaker elementary inequality
+\[
+ 2E\log p\le d\left((K+1)H+(N/k)\mathcal J(F)+o(KH)\right).
+\tag{16}
+\]
+More usefully, for **even** \(K\), when \(\tau=0\) the distance in (15) is \((1-s)/2\); the distance-to-integers function is 1-Lipschitz. Therefore the absolute term is at most \(\tau|\mu|\), and
+\[
+ \boxed{\displaystyle
+ 2E\log p\le d\left(KH+\frac Nk(\mathcal J(F)+|\mu|)+o(KH)\right)
+ \quad(K\ \text{even}).}
+\tag{17}
+\]
+In particular at \(E=K=2,\ v=1\), this retains the more-than-half-word threshold for large factors. We may choose the median closest to zero. For even-degree monic reciprocal polynomials the log moduli occur in opposite pairs, so the median interval contains zero; \(\mu=0,\ \mathcal J(F)=2\log M(F)/d\). In that case the full sharp bound (2) at every even order is obtained without Baker–Wüstholz. The elementary method also gives (16) for odd orders, and (15) a potentially sharper remainder-dependent bound.
+
+## 8. Density-one primitive square clearance for large sparse-word menus
+
+For fixed color \(s_0\ge0\), \(\epsilon>0\), let the rows be \(N=2^{s_0}r\) for odd primes \(Y<r\le2Y\). Let \(\mathcal F_Y\) be any finite list of nonconstant integer polynomials of degree \(\le D\), \(D=o(\sqrt Y)\), Mahler measure \(\le\mathscr M\), and put \(h_*=\log(2\mathscr M)\). Suppose (as \(Y\to\infty\))
+\[
+ |\mathcal F_Y|\,[D h_*\log(2Y)+\sqrt{Yh_*}]=o(Y/\log Y).
+\tag{18}
+\]
+Then on a relative density-one set of these prime ranks there is no primitive square owner \(p\) in the family
+\[
+ p\mid F(2^k)\ne0,\qquad
+ \log p\ge (1/2+\epsilon)\deg(F)\,k\log2,\qquad F\in\mathcal F_Y,\ k\ge1 .
+\tag{19}
+\]
+No starting height cap on \(p\) is required.
+
+First let \(L=\lceil D h_* \log(2Y)\rceil\). For each word and \(k\le L\), the elementary root estimate
+\[
+ \log|F(2^k)|\le \log M(F)+\deg(F)\log(2^k+1)
+\]
+shows that the number of distinct prime divisors meeting (19) is \(O_\epsilon(1+h_*/k)\), even when \(F\) is reducible or has content. Summing gives \(O_\epsilon(L+h_*\log(2L))=O_\epsilon(L)\): by (18), for a nonempty menu \(L=o(Y/\log Y)\), so \(\log(2L)=O(\log(2Y))\). Zero words were explicitly removed by (19).
+
+For \(k>L\), \(p\) does not divide the content of \(F\), whose absolute value is at most \(M(F)\). It therefore divides some nonzero primitive irreducible factor \(G(2^k)\), where \(d=\deg G\le D\), \(h=\log(2M(G))\le h_*\) by multiplicativity of Mahler measure, and (19) holds relative to \(d\). A monomial factor is immaterial for odd \(p\). For a cyclotomic factor \(G=\Phi_m\), Euler's elementary inequality \(\varphi(m)\ge\sqrt{m/2}\) (multiply the prime-power factors of \(\varphi(m)^2/m\), each \(\ge1\) except possibly the factor \(1/2\) at \(2^1\)) gives \(m\le2D^2=o(Y)\). Here \(p>2N\ge Y\) by primitive order, so \(p\nmid m\), and \(m\mid 2N\) forces \(m\) a power of two when \(Y\) is large. The same elementary argument from §6 with \(k\ge2N/m\) and \(\varphi(m)\ge m/2\) contradicts \(p^2\le2^N+1\).
+
+For any other \(G\), normalize its leading coefficient positive. By the root-log estimates above, the discriminant of the monic minimal polynomial of its \(\beta=A\alpha\) has log absolute value \(O(d^2 h)\): its conjugates have modulus \(\le e^{2h}\) and the discriminant is the product of all squared pairwise differences. The leading coefficient and \(|\operatorname{Norm}\beta|\) have logarithms \(O(d h)\). Therefore \(p\) satisfying (19) for \(d\) and \(k>L\) automatically avoids all the local-prime exclusions (\(\log p\gg d k\gg d^2h\)). Also \(h+\log(2d)=o(k)\) uniformly. Use (17) at \(E=K=2,\ v=1\) with \(\eta=\log p/(d k\log2)\ge1/2+\epsilon\) and \(\mathcal J(G)+|\mu|\ll h_*\). It gives \(k^2\ll_{s_0,\epsilon}Yh_*\) for all such actual square owners. Finally at these large \(k\) at most one prime divisor of each original word can meet (19), by the same elementary root height bound and \(h_*/k=o(1)\). This bounds the number of candidate primes by \(O_{s_0,\epsilon}(|\mathcal F_Y|(L+\sqrt{Yh_*}))=o(Y/\log Y)\). A primitive prime can own only its single exact \(r\) in the chosen color. PNT proves the relative density statement.
+
+For a concrete consequence, fix an integer \(S\ge2\), \(\gamma<1/2,\ b\ge0\), and let the menu consist of monic polynomials of degrees at most \(Y^\gamma\), nonzero constant, at most \(S\) nonzero coefficients, all magnitudes \(\le Y^b\). Its size is \(O_S(Y^{(S-1)(\gamma+b)})\), by choosing the degree, at most \(S-2\) interior exponents, and the nonleading coefficients. Its Mahler measure is \(\le\sqrt S\,Y^b\) by Jensen/Parseval, so \(h_*=O_S(\log(2Y))\). Thus (18) holds whenever
+\[
+ (S-1)(\gamma+b)<1/2.
+\]
+For general positive-leading rather than monic sparse polynomials, the corresponding sufficient threshold is \((S-1)\gamma+Sb<1/2\). In particular all monic ternary trinomials \(T^d\pm T^u\pm1\) of arbitrary \(0<u<d\le Y^{1/4-\varepsilon}\) are simultaneously cleared of primitive square owners occurring as **more-than-half-logarithmic-size prime factors** of the corresponding dyadic words, including exact prime words. For a dense bounded alphabet \([-B,B]\), the menu can instead contain all degrees \(\le c\log Y\) for any fixed \(c\log(2B+1)<1/2\); the same (18) applies. This is a large moving-degree menu and uses no presumed upper bound on the unknown Wieferich primes.
+
+The full unrestricted fixed-case theorem still does not follow: a generic owner may not be a dominant prime factor of any allowed sparse polynomial word.
+
+The [extended exact checker](../checks/median-spectral-pade-check.cjs) also verifies 23,324 two-neighbor-exponent cross monomials and 100,000 rational-grid phase identities/bounds. These checks do not replace the proofs.
