@@ -1,6 +1,6 @@
 # Shifted-smooth prime exponents with genuine ordinary-square screens
 
-*AI-assisted partial result. This note constructs actual prime exponent rows, rather than intersecting two unrelated density statements. The smoothness exponent below is some fixed absolute number less than \(1/2\), not the optimal published smooth-shifted-prime exponent. The construction uses classical Bombieri–Vinogradov and a uniformly elementary two-linear-form upper sieve. It does not establish fixed-shift squarefree infinitude.*
+*AI-assisted partial result. This note constructs actual prime exponent rows, rather than intersecting two unrelated density statements. The smoothness exponent below is some fixed absolute number less than \(1/2\), not the optimal published smooth-shifted-prime exponent. The baseline construction uses classical Bombieri–Vinogradov and an elementary two-linear-form upper sieve. Later sections strengthen the smoothness for prime rows and, for integer rows, reach explicit polylogarithmic smoothness and a squarefree large-prime part of the successor. None establishes fixed-shift squarefree infinitude.*
 
 For either fixed sign \(c=\pm3\), let \(p>3\) be an actual square owner of \(2^n+c\), meaning \(p^2\mid2^n+c\). Put
 \[
@@ -676,3 +676,56 @@ The product is at most one. Reduce a compatible phase as before with \(T'=d/\gcd
 The sum over \(p>P_0\) is \(o(S)\) by the assumed anchor convergence. This argument does not require any counting estimate by rank. When \(Y/(\log L)^2\to\infty\), the additional rank horizon grows faster than every fixed power of \(\log X\).
 
 As a separate immediate observation about the original power-family extension in §11, its two hypotheses are redundant for a weaker endpoint exponent: \(\sum_p b^{-\beta}<\infty\) by itself implies \(\sum_p d^{-\beta}<\infty\) (as \(b\le d\)), hence \(N_{\cal C}(D)=o(D^\beta)\). One can use \(\rho=\beta\) there. A sharper independent rank-counting exponent can of course improve that endpoint.
+
+
+### 11.2. A squarefree large-prime part of the successor, with an internal prime gap
+
+One can strengthen the arithmetic shape of the selected successors. Given any fixed \(K_0>0\), choose sufficiently large fixed constants \(K'>K_0\) and \(A>2K'\) (specified further below). Use \(L=\log X\), \(P_0=\lfloor\log L\rfloor\), \(M=\operatorname{lcm}(1,\ldots,P_0)\), \(x=X/M\), \(y'=L^{K'}\) and \(y=L^A\). There are
+\[
+ \gg S_r,\qquad S_r:=\Psi(x,[y',y])=X^{1-1/A+o(1)}
+\]
+actual distinct rows \(n\in[X,2X]\), simultaneously for both signs, with all the ordinary screens of §11 using \(S_r\) in place of \(S\), and with
+\[
+ n+1=M m,\qquad m\ \text{squarefree},\qquad
+ p\mid m\Longrightarrow y'\le p\le y.
+\tag{22}
+\]
+For any prescribed fixed common-Wieferich family with \(\sum 1/\varphi(b)<\infty\), its contacts with \(d\le L^C\) can also be deleted for any prescribed fixed \(C>0\), by increasing \(K',A\) as needed. There is no rank-power-count hypothesis in this last, polylogarithmic rank screen.
+
+In particular, every remaining actual square owner, without a height restriction, must have
+\[
+ e=d/b=\gcd(d,n+1)=e_0 e_1,\quad e_0\mid M,\quad e_1\mid m,
+\]
+where \(e_1\) is squarefree and all its prime factors lie in \([L^{K'},L^A]\). This excludes **every** prime factor of \(e\) in the gap \((P_0,L^{K'})\), and fixes an upper bound \(v_\ell(e)\le v_\ell(M)\) for every small prime \(\ell\le P_0\). It is a restriction on the anchor-order drop, not a full square-owner exclusion.
+
+**Proof.** Here \(\Psi(x,[y',y])\) counts integers whose prime factors all lie in \([y',y]\). We use Matthiesen–Wang, [Smooth numbers are orthogonal to nilsequences](https://arxiv.org/abs/2211.16892), Lemmas 3.3, 3.4(i), Theorem 5.1 and Lemma 5.7. Fix \(a_0=9/10\), choose \(C\ge12\) large enough that \(C(a_0-3/5)>1+a_0\) and that it exceeds any requested common-Wieferich rank exponent. Increase \(K'>\max(C+1,K_0)\); increase \(A\) so the quoted results hold with their constants \(K''>C\) (e.g. \(K''=C+1\)), an upper exponent for \(y'\) slightly above \(K'\), and a lower exponent for \(y\) slightly below \(A\). This harmless slack accommodates \(x=X/M\) instead of \(X\). In particular choose \(A>2K'\), \(\alpha(x,y)\ge a_0\) and \(A>10\).
+
+Lemma 3.3 gives
+\[
+S_r=(1+o(1))\Psi(x,y)\prod_{\ell<y',\ \ell\ {\rm prime}}
+             (1-\ell^{-\alpha(x,y)}).
+\]
+The product has logarithm of absolute value at most \(L^{K'/A+o(1)}=o(L)\), by \(\alpha(x,y)=1-1/A+o(1)\) and the elementary sum over integers \(\ell<y'\). This proves the stated \(S_r\) exponent. Moreover \(\Psi(2x,[y',y])=(2^{\alpha(x,y)}+o(1))S_r\): the ordinary saddle-point count has this doubling ratio, and the displayed Euler product changes by \(1+o(1)\) under doubling. For the latter, the derivative of \(\alpha\) with respect to \(\log x\) is
+\[
+ -\left(\sum_{\ell\le y}\frac{\ell^\alpha(\log\ell)^2}{(\ell^\alpha-1)^2}\right)^{-1},
+\]
+whose absolute value is \(O(1/\log x)\) by the saddle equation; the logarithmic derivative of the small-prime product is at most \(L^{K'/A+o(1)}=o(L)\). Thus the candidates \(n=Mm-1\) with \(m\in[x,2x]\) have number \(\gg S_r\), up to harmless endpoints. The small prime congruence screen is unchanged.
+
+For ordinary \(T=pd\le L^C\), the compressed modulus \(T'=T/\gcd(T,M)\) is \(<y'\). Thus \(m\) is automatically coprime to \(T'\), and a nonreduced contact residue is impossible. For a reduced residue Theorem 5.1, applied at \(2x\), gives a count \(\ll S_r/\varphi(T')\). Since \(T'\ge pb\) and \(T'\le p^2\), summing this over \(p>P_0\) is \(o(S_r)\) using (18). Precisely the same argument for a common-Wieferich family in the stated small-rank range bounds the contribution by \(O(S_r\sum_{p>P_0}1/\varphi(b))=o(S_r)\), since \(b\mid T'\).
+
+For intermediate true periods \(L^C<T\le X^{2/3}\), Lemma 5.7 bounds the count in the compatible progression by \(O(S_r L(T')^{-\alpha})\): its length is \(O(x/T')\), and \(T'\le X^{2/3}\). The same middle-period estimate as in §11.1 gives \(o(S_r)\). For \(T>X^{2/3}\), the recurrence contribution is \(O(X^{1-4/15})=o(S_r)\); the three endpoint counts of §11 have not changed, so are \(o(S_r)\) up to the stated horizons. Both signs are treated by a union bound.
+
+Finally, delete the nonsquarefree values of \(m\). For any prime \(\ell\in[y',y]\) with \(\ell^2\mid m\), the cofactor \(m/\ell^2\) still lies in the same smooth alphabet. Lemma 3.4(i) at \(2x\) applies since \(\ell^2\le y^2\ll x/y\); it bounds this count by \(O(S_r\ell^{-2a_0})\). The total over \(\ell\ge y'\) is \(o(S_r)\), as \(2a_0>1\). This proves (22), and the exact order-drop assertion follows from \(b=d/\gcd(d,n+1)\).
+
+For a fixed-screen variant, instead choose \(P_0\) sufficiently large but fixed (and \(M\) fixed), after choosing the preceding constants and the specified anchor family. The small-period tail sums are then smaller than an arbitrarily prescribed fixed fraction of \(S_r\), with constants independent of the fixed \(M\) for large enough \(X\); the candidate count is \(\gg S_r\) uniformly in that choice because its doubling ratio is \(2^\alpha+o(1)\). All other deletions are still \(o(S_r)\). In this variant the possible order drop \(e=d/b\) of **every** remaining actual owner is either a divisor of the single fixed \(M\), or at least \(y'=L^{K'}\). Thus no actual owner of either sign, regardless of prime height or native depth, can have \(M<e<L^{K'}\) on these rows. With the growing screen the analogous gap is \(M=L^{1+o(1)}<e<L^{K'}\).
+
+There is no claim that the prescribed prime gap forces the unrestricted high square-owner tail to be empty.
+
+
+### 11.3. Conditional refinement under named Dedekind GRH
+
+Assume Dedekind GRH for the two-generator Kummer fields used in the conditional period count (in particular \(\mathbb Q(\zeta_h,2^{1/h},(\mp3)^{1/h})\), both signs and all \(h\)). The [previous lifted-order count](shifted-powers-rank-two-lifted-order-cutoffs.md), final logarithmic refinement of the remaining index branch, gives \(N(U)\ll U^{9/16}/\log U\) for ordinary square periods in a dyad \(T\asymp U\), with no further residual-index restriction. The same proof as §11.1 now gives the entire ordinary-prime assertion for every fixed
+\[
+ A>16/7,\qquad y=L^A,\qquad S=X^{1-1/A+o(1)}.
+\]
+In fact replace \(3/5\) by \(9/16\) in the intermediate period sum and choose \(a_0\in(9/16,1-1/A)\), \(C(a_0-9/16)>1+a_0\). The small-period argument (21) still works since \(a_0>1/2\). Choose \(\tau<1\) with \(7\tau/16>1/A\); the raw recurrence cost above \(X^\tau\) is \(O(X^{1-7\tau/16})=o(S)\). The true ordinary period endpoint can now be \(W=o((S\log S)^{16/9})\), since its count is \(O(W^{9/16}/\log W)=o(S)\); the height and moderate-index endpoints are as before. This is a conditional refinement of the smooth-family result, not an unconditional assertion at \(A\le5/2\) or a claim of any full squarefree row.
