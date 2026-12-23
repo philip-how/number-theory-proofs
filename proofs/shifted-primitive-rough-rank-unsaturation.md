@@ -1499,3 +1499,91 @@ For reduced prime phase classes, the normalized BT bound \(O(L/(\varphi(b)\log(S
 For (91) this is a bounded power of \(\log L\) divided by L. For (92) it is \(O((\log L)^{1+\chi-C^2/2})\), since \(\log(2H_0)/t_0\) is bounded; for (93) it is \(O((\log\log L)^{-\Lambda-1/2})\); for (94) it is \(O((\log L)^{1+\chi-\Delta})\). All tend to zero. For \(b>S/2\) each compatible class contains at most three anchor rows; together with all nonreduced classes, this is covered by the endpoint count (102). This proves the prime-constrained transfer without imposing any new upper bound on h beyond \(P_0^\beta\).
 
 Thus the partial-index selection combines with the factor-tail/smooth-component compressed-rank sieve to handle balanced intermediate residual indices across a polynomial-width interval of prime divisors and an arbitrary growing range of small linked order drops. This is still a conditioned family of actual phases, not an assertion about arbitrary residual index, arbitrary compressed rank, or unrestricted first hits. The fixed-shift squarefree-infinitude problems remain open.
+
+## 18. Removing the roughness assumption on the remaining index factor
+
+There is a complementary refinement of (90). The remaining index factor k need not itself be \(P_0\)-rough. A small \(P_0\)-smooth component can be incorporated into the selected mixed field, and a sufficiently large such component allows an independent deletion without a compressed-rank restriction (above a modest growing lower prime cutoff).
+
+Keep all the parameters of Section 17, except remove the roughness condition on k and write
+\[
+       i=qk\le q^2 V^\chi,\quad p^a\le q\le p^\mu,\ q\ {\rm prime},
+       \qquad k_0=\prod_{\ell\le P_0,\ \ell\ {\rm prime}}\ell^{v_\ell(k)},
+       \qquad k_1=k/k_0 .
+\]
+Thus \(k_1\) is \(P_0\)-rough. Choose a fixed \(\theta>0\) sufficiently small that the strict error inequality (95) can be strengthened to
+\[
+                          3\mu+2\beta_*+\xi+\eta+\theta<1/2 ,
+                                                                            \tag{104}
+\]
+with \(\xi,\eta>0\) and \(\beta_*>0\) as there, \(\beta\le\beta_*\). Take also \(\xi<1-\mu-\theta-\beta_*\), possible by the same small choices. The prior compression \(h=e_s\le P_0^\beta,\ b=d/h\) is unchanged.
+
+* In the small-component branch \(k_0\le P_0^\theta\), every conclusion (91)–(94) holds unchanged, using \(w=k_1 b\) in the factor-count or large smooth-component conditions instead of \(w=k b\).
+* In the large-component branch \(k_0>P_0^\theta\), there is some fixed \(K_0\), depending only on the fixed parameters, such that all actual tame contacts with \(p\ge P_0^{K_0}\) and
+\[
+                           d\le D=o\!\left(
+                               \frac{Z L P_0^{2\theta}}{(\log L)^\chi}
+                                          \right)                         \tag{105}
+\]
+are deleted at cost \(o(Z)\), with **no** condition at all on the compressed rank factors or on k beyond the stated index/large-component hypothesis. Here \(Z=S\) or \(S_j\) for the respective common integer anchor or either separate prime-constrained anchor.
+
+All these statements use the same named ERH and both signs on the same anchor. The second branch is independent of the low-factor/smooth-component sieve and need not expend the \(O(\beta)\) margin. The very low prime range \(P_0<p<P_0^{K_0}\) in the large-component branch is not asserted to be covered. Nor is the restriction to one prime q in the polynomial-size interval removed.
+
+### 1. Small remaining-index smooth component
+
+Now \(p-1=q k_0 h w\), where \(w=k_1 b\) is \(P_0\)-rough by construction. The same adaptive decomposition of this w applies since \(w\gg P^{1-\mu-\theta-\beta}\) on the prime-height band. For each fixed \(k_0\le P_0^\theta\), the field in Section 17 becomes
+\[
+        F_{q,k_0,h,m}=
+             \mathbb Q(\zeta_{qk_0hm},\,2^{1/(qk_0)},\,(-2^sc)^{1/(qk_0h)}).
+\]
+Here \(q k_0\mid i\); the target has exact order b and hence is an \(ih\)-th power modulo p, so actual support gives complete splitting. The same mixed Kummer calculation gives degree \(\gg q^2 k_0^2 h\varphi(qk_0hm)\); all cyclotomic sieve disjointness and log root-discriminant estimates remain as before. No coprimality of \(q,k_0,h,m\) is required.
+
+In (96)–(98), the main terms now have the extra upper weight \(f_5(k_0)/(k_0^2\varphi(k_0))\) by the same multiplicative inequalities; the recurrence \(h i/(p-1)\ll h q^2 V^\chi/P\) has not changed. The sum of those extra weights over all positive \(k_0\) converges absolutely, so the main bounds and all adaptive harmonic estimates of Section 17 stand unchanged. The number of possible \(k_0\le P_0^\theta\ll P^\theta\) multiplies the absolute error bounds by \(O(P^\theta)\), which is absorbed by (104) in both the weighted errors and the endpoint errors. All integer- and prime-anchor transfers in §17, including the high-b weighted-band estimate, therefore apply with \(w=k_1 b\).
+
+### 2. Large remaining-index smooth component: a standalone deletion
+
+If \(k_0>P_0^\theta\), multiply its prime factors with multiplicity until the first product exceeding \(P_0^\theta\). Its prime factors are at most \(P_0\), giving a divisor \(j_0\mid k_0\) with
+\[
+                          P_0^\theta< j_0\le P_0^{\theta+1}.
+\]
+Every actual supporting prime then splits in
+\[
+        F_{q,j_0,h}=\mathbb Q(\zeta_{qj_0h},2^{1/(qj_0)},(-2^sc)^{1/(qj_0h)}),
+\]
+of degree \(\gg q^2 j_0^2 h\varphi(qj_0 h)\), since \(qj_0\mid i\) and the target has order b. Use the uniform smoothed ERH split count at prime height P without any further sieve. Its main count for these fixed q,j0,h is bounded by \(O(P/(q^2j_0^2h\varphi(qj_0h)t))\), \(t=\log P\). As usual its absolute error is \(O(\sqrt P(\log P)^K)\), for fixed K. Here all the fields are still of polynomially bounded radical/cyclotomic levels in P.
+
+On weighting by the actual compressed recurrence \(h i/(p-1)\ll hq^2 V^\chi/P\), and summing q prime across the polynomial interval, \(h\le H_0=P_0^\beta\), and all \(j_0>P_0^\theta\), the upper main weight per height dyad is
+\[
+ O\left(\frac{\log(2H_0)\,V^\chi}{t\,P_0^{2\theta}}\right).
+                                                                            \tag{106}
+\]
+Indeed use \(\varphi(q j_0 h)\ge\varphi(q)\varphi(j_0)\varphi(h)\), \(\sum_{P^a\le q\le(2P)^\mu,\ q\ {\rm prime}}1/\varphi(q)\ll1\), \(\sum_{h\le H_0}1/\varphi(h)\ll\log(2H_0)\), and \(\sum_{j_0>Y}1/(j_0^2\varphi(j_0))\ll Y^{-2}\).
+
+The summed absolute error after this weighting is at most
+\[
+            O\left(P^{-1/2+3\mu}P_0^{2\beta+\theta+1}
+                                  (\log P)^{K'}\right)                    \tag{107}
+\]
+for fixed \(K'\); use \(\sum_{q\le(2P)^\mu}q^2\ll P^{3\mu}\), \(\sum_{h\le H_0}h\ll H_0^2\), and at most \(P_0^{\theta+1}\) choices of \(j_0\). Choose \(K_0\) sufficiently large that for \(P\ge P_0^{K_0}/2\), this error saves a fixed power of P, possible since \(3\mu<1/2\). For example choose strict \(3\mu+(2\beta_*+\theta+1)/K_0<1/2\), then the harmless factor 2 and log powers are absorbed by that margin. This lower prime cutoff is why the large-component assertion is specifically stated above \(P_0^{K_0}\); we do not use (107) in the low-prime range.
+
+At (105), all relevant p satisfy \(p\le D^{1/(1-2\mu)+o(1)}=X^{O(1)}\) from \(i\le q^2 V^\chi,\ q\le p^\mu\). Thus the weighted main (106) sums only over height dyads with \(K_0 t_0-O(1)\le t\ll L\). The integral bound gives
+\[
+          O\left(\frac{\log(2H_0)(1+\log L)^{1+\chi}}{P_0^{2\theta}}\right)
+                   =o(1)
+\]
+for fixed \(\theta>0\), since \(P_0\asymp L^\alpha\), and the power-saving errors sum to zero as well. This argument does not assume a convergent infinite prime-height mass beyond the stated endpoint.
+
+For endpoint counts with \(d\le D\), one again has \(q\gg\sqrt{P/(D V^\chi)}\), so the prime q tail of the **unweighted** main split count is \(O(D V^\chi/(Pt))\) in the factor \(\sum_q1/(q^2\varphi(q))\). Summing h with weight \(1/(h\varphi(h))\) and \(j_0\) with the same \(P_0^{-2\theta}\) gain bounds the main count in a prime-height dyad by \(O(D V^\chi/(t^2 P_0^{2\theta}))\). For \(D\le X^{1/2}\), or \(p\le\sqrt D\), use the same negligible height bounds as in §17. Otherwise \(t\asymp L\) in \(O(L)\) dyads and their total main count is
+\[
+                             O(D(\log L)^\chi/(L P_0^{2\theta})).
+\]
+The unweighted error counts have exponent at most \(1/2+\mu+(\beta+\theta+1)/K_0+o(1)\) in P by the same field sum without the q²h recurrence factors. This is strictly below \(1-2\mu\) by the choice of \(K_0\), so the endpoint error after summing through \(p\le D^{1/(1-2\mu)+o(1)}\) saves a fixed power in D. The proposed endpoint (105) makes their combined count \(o(Z)\). This proves the integer-anchor statement.
+
+For either prime-constrained variant, use the same Dirichlet-GRH low-b transfer as §17, with the rough correction \(b/\varphi(b)\ll1\); (106)–(107) gave the needed \(o(1)\) normalized recurrence bound. For high \(X^\delta<b\le S/2\), fix h and use \(d\le2hB\) in each \(B<b\le2B\) dyad. The prime-q tail now gives \(O(hB V^\chi/(Pt))\), canceling the h in the main denominator after weighting by \(1/B\). Summing h,j0 and the \(O(L)\) prime-height dyads with \(t\asymp L\), the weighted count per compressed-rank band is
+\[
+                     O\left(\frac{\log(2H_0)(\log L)^\chi}
+                                      {L P_0^{2\theta}}\right)+O(X^{-\epsilon_0})
+\]
+for some \(\epsilon_0>0\); the latter follows from the strict unweighted error exponent just proved, using \(d\le H_0 B\), \(H_0=X^{o(1)}\), and dividing by B. Brun--Titchmarsh's high-b harmonic denominator therefore gives normalized loss
+\(O(\log(2H_0)(\log L)^{\chi+1}/P_0^{2\theta})+o(1)=o(1)\). Larger b and nonreduced classes use the endpoint bound, as earlier.
+
+This extension isolates the small-prime support of the unselected residual index factor as a further genuine direction of actual-phase control. It does not cover all intermediate-index shapes or the unrestricted high first-phase tail.
