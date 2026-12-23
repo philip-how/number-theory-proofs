@@ -1,0 +1,50 @@
+# A sparse-Wieferich criterion for every finite private bad pattern of fixed shifted powers
+
+*AI-assisted proof note, 23 December 2026. Conditional obstruction to bounded bad blocks, not a fixed-shift squarefree-infinitude result.*
+
+Let \(A=2\). Assume only the following weak, unproved sparsity condition on base-two Wieferich primes:
+\[
+\liminf_{X\to\infty}\frac{W_2(X)}{\log X}=0,\qquad
+W_2(X)=\#\{p\le X:p>2,\ p^2\mid2^{p-1}-1\}.
+\tag{1}
+\]
+No Dedekind ERH or abc is needed for the principal conditional theorem.
+
+**Theorem.** Let \(\mathcal L\) be any finite collection of integer offsets \(i\) and fixed nonzero integer shifts \(c\), with distinct normalized rational constants \(c2^{-i}\). For each label \((i,c)\) prescribe any positive integer depth \(e_{i,c}\), fix any arithmetic progression \(n\equiv a_0\bmod M_0\) with \(M_0\ge1\), and fix a finite set of primes to avoid. Under (1) there is a single arithmetic progression of starts refining the prescribed one, and distinct odd primes \(p_{i,c}\) outside the excluded set, such that, for every sufficiently positive start in that progression,
+\[
+v_{p_{i,c}}(2^{n+i}+c)=e_{i,c},
+\qquad
+p_{i,c}\nmid2^{n+j}+b\quad\text{for every other label }(j,b).
+\tag{2}
+\]
+Thus every prescribed finite-length consecutive block is nonsquarefree simultaneously for the fixed shifts \(+3,-3,+1,-1\), and indeed for any finite shift menu, if all assigned depths are at least two. If different labels have exactly equal normalized constants, their values differ by a power of two, so privacy between such identical labels is impossible; one can group these equivalence classes and impose a common depth.
+
+**Proof.** The only external prime-divisor input is [Murty–Séguin–Stewart, *A lower bound for the two-variable Artin conjecture and prime divisors of recurrence sequences*, Theorem 2.1](https://arxiv.org/pdf/1711.06410). It states that for a nondegenerate integer binary recurrence with distinct nonzero characteristic roots \(\alpha,\beta\), nonzero coefficients \(a,b\) and \(\alpha/\beta\) not a root of unity, the product of the nonzero first \(K\) terms has at least \((1-1/\sqrt2-\epsilon)K\) distinct prime divisors for every sufficiently large \(K\), for any fixed \(\epsilon>0\).
+
+Suppose a progression \(n\equiv a\bmod M\) has already been fixed, and the next label is \((i,c)\). Choose the positive representative \(a\) sufficiently large that \(a+i\ge1\). The values on this progression are the terms of
+\[
+u_k=2^{a+i}(2^M)^k+c,\qquad k\ge1.
+\]
+This is an integer recurrence of characteristic polynomial \((T-2^M)(T-1)\), with nonzero coefficients \(2^{a+i},c\), so the theorem applies regardless of the sign of \(c\). At most one initial term can vanish, which is explicitly omitted in the theorem. Each prime divisor of any nonzero term up to index \(K\) is at most \(C2^{MK}\) for fixed \(C\) depending on \(a,i,c\). Taking \(K=\lfloor(\log X-\log C)/(M\log 2)\rfloor\), the number of distinct tame contact primes through \(X\) in this very progression is at least
+\[
+ \left(\frac{1-1/\sqrt2-\epsilon}{M\log 2}+o(1)\right)\log X.
+\]
+Along a sequence \(X\to\infty\) witnessing (1), removal of all base-two Wieferich primes costs \(o(\log X)\). Thus this progression has infinitely many ordinary tame contact primes.
+
+For any two distinct normalized labels, a prime outside 2 dividing both values must divide the nonzero cleared numerator of \(c2^{-i}-b2^{-j}\): divide both values by their respective powers \(2^i,2^j\) modulo that prime. Consequently the union of all such cross-label prime sets is finite. Choose an ordinary tame contact prime \(p\) for the next label outside this finite set, all previously assigned primes, the initial excluded set, and the prime support of \(2cM\).
+
+By definition there is a positive \(n_*\equiv a\bmod M\) with \(p\mid2^{n_*+i}+c\). Let \(d=\operatorname{ord}_p(2)\); the refined tame class is \(n=n_*+\operatorname{lcm}(M,d)z\). Since \(p\nmid M d\) and \(p\) is ordinary, the element \(2^{\operatorname{lcm}(M,d)}\) has principal-unit depth exactly one by LTE. On that refined class, as \(z\) varies modulo \(p^{e}\), the exact-depth-\(e\) condition consists of the unique depth-\(e\) class modulo \(p^{e-1}\) with its unique depth-\(e+1\) sub-class removed. This follows inductively from the fact that raising \(2^{\operatorname{lcm}(M,d)}\) to the \(p^j\)-th power changes the next digit by a nonzero multiple of \(p^{j+1}\). Thus choose any of the remaining residues for \(z\bmod p^e\). This gives one arithmetic progression of starts refining the previous one, with exact valuation \(e\). Previously imposed conditions are preserved and cross-label privacy follows from the excluded finite set. Induction finishes the finite menu.
+
+In particular, if (2) fails for any such finite set of demands in any specified progression, there is a failed stage of this procedure in a refinement \(n\equiv a\bmod M\) for which only finitely many ordinary tame contact primes exist. The same recurrence theorem then forces, unconditionally,
+\[
+\liminf_{X\to\infty}\frac{W_2(X)}{\log X}
+\ge\frac{1-1/\sqrt2}{M\log 2}>0
+\tag{3}
+\]
+by letting \(\epsilon\downarrow0\). The modulus \(M\) here is a definite but potentially huge refinement modulus depending on the successful earlier steps. It is not a uniform constant over all patterns.
+
+## A fixed offset after infinitely many prime starts
+
+The start progression in (2) need not itself be reduced: for instance an exact prescribed square divisor in \(2^n+1\) at a prime start can be obstructed by the wild digit. However one may choose a **fixed nonnegative offset** \(K\) after infinitely many prime starts. If the final bad-start progression is \(s\equiv s_0\bmod L\), choose any unit \(b\bmod L\) and \(K\ge0\) with \(K\equiv s_0-b\bmod L\). Every sufficiently large prime \(r\equiv b\bmod L\) then has \(s=r+K\), hence realizes the complete private bad pattern at offsets \(K+i\) after that prime. If the prime starts are required to belong to a prescribed reduced progression \(r\equiv b_0\bmod m\), first include \(m\) in the modulus \(M_0\) of the integer-start construction, then choose \(b\equiv b_0\bmod m\) among units modulo \(L\), which exists by CRT for each prime-power modulus. Dirichlet gives the infinitely many prime starts. This does not assert prime starts with the original offsets fixed in advance.
+
+The theorem is a finite-pattern recurrence statement under a weak conjectural prime-count hypothesis. It does not prove that the hypothesis holds, and does not show that an actual fixed shift is squarefree infinitely often or eventually nonsquarefree.
