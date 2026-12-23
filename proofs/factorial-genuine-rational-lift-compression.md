@@ -129,3 +129,39 @@ This holds at every actual row in the proportional band, without presuming an ow
 Its denominator has logarithm at most \(\pi(n)\log B=O(p)\), so the numerator bound controls \(\log H(U)\). Thus all rows in this band admit an exact square-depth congruence compression to a rational number supported on primes \(\le B\), with logarithmic height saving at least \(n-B+o(p)\). The earlier [signed-neutral decomposition](factorial-inverse-class-neutral-blocks.md) obtains an integer smooth residual in an interior band by consuming original factorial labels. The present construction instead uses independently selected rational inverse approximants and extends the general explicit rational-correction identity. Neither construction proves exclusion of an isolated square owner.
 
 The exact compression (3), (5), and the height tradeoffs (6), (7) are constraints and reformulations of the real fixed-shift target. They do not prove nonvanishing of the remaining smooth rational target modulo \(p^2\). No claim of squarefree infinitude is made.
+
+
+## 4. Cancelling the principal correction through cube depth
+
+The same rational inverse switches actually allow exact cube-depth congruence, with the same rational height saving and smooth support. Retain the assumptions and the \(M\gg_\epsilon p/\log p\) ambiguous primes of Section 3, and start all ambiguous choices at the negative sign.
+
+At such a prime \(\ell\), with \(u\ell=a_+p+1\) and \((p-u)\ell=a_-p-1\), the two principal factors in (2) are \(1+pa_+\) and \(1-pa_-\). Switching to the positive sign changes the complete principal logarithm divided by \(p\) by
+\[
+ d(u)=p^{-1}\log\frac{1+pa_+}{1-pa_-}
+      =-p^{-1}\log(1-p/u)
+      \equiv u^{-1}+\frac{p}{2u^2}
+      \equiv\frac{2}{2u-p}\pmod{p^2},                           \tag{8}
+\]
+for \(p\ge5\). Indeed the factor ratio equals \(u/(u-p)\), and all terms of index \(j\ge3\) in the logarithm divided by \(p\) have valuation at least two for \(p\ge5\). The final rational inverse identity follows by expanding \((u-p/2)^{-1}\). Thus the switch labels are specific *genuine* residues in \(\mathbb Z/p^2\mathbb Z\).
+
+We show that the sums of arbitrary subsets of these \(M\) labels cover the entire additive group, by a simple Fourier concentration estimate. Fix \(\delta=1/4\). For a nonzero frequency \(t\bmod p^2\), call a label concentrated if \(\|t d(u)/p^2\|\le p^{-\delta}\), where \(\|\cdot\|\) is distance to the nearest integer.
+
+If \(p\nmid t\), choose \(1\le t<p^2\) and a centered integer \(w\) representing \(t d(u)\bmod p^2\) with \(|w|\le p^{2-\delta}\). By (8), the nonzero odd integer \(v=2u-p\) satisfies \(|v|<p\) and
+\[
+                  vw=2t+j p^2,\qquad |j|\le p^{1-\delta}+2.       \tag{9}
+\]
+The right side never vanishes because \(p\nmid t\). Its absolute value is \(O(p^3)\). For each possible \(j\), the elementary divisor bound \(\tau(m)=m^{o(1)}\) gives at most \(p^{o(1)}\) signed divisors \(v\), each determining at most one \(u\). Uniformly in such a frequency the count of concentrated labels is therefore at most \(p^{1-\delta+o(1)}=o(M)\). If \(p\mid t\) and \(t\ne0\bmod p^2\), (8) reduces the phase to a nonzero frequency times \(\ell/p\), because \(d(u)\equiv u^{-1}\equiv\ell\pmod p\). The distinctness of those primes modulo \(p\) gives at most \(2p^{1-\delta}+1=o(M)\) concentrated labels.
+
+Take independent Bernoulli choices with probability one-half for each switch. The absolute value of the nontrivial Fourier coefficient of the sum distribution is
+\[
+ \prod_u\left|\frac{1+\exp(2\pi i t d(u)/p^2)}2\right|
+ \le \exp(-c_0 M p^{-2\delta})
+ \le \exp(-c_1\sqrt p/\log p),
+\]
+uniformly over \(0\ne t\bmod p^2\). Here every nonconcentrated label contributes a cosine of absolute value at most \(1-c p^{-2\delta}\); at least half the labels are nonconcentrated for every such frequency when \(p\) is large, by (9). All other factors have absolute value at most one. Fourier inversion, with the trivial frequency equal to one, now gives every residue class probability \((1+o(1))/p^2\), uniformly in the target. In particular every residue can be attained by a subset of the switches, without changing any of the approximant size bounds.
+
+Choose a subset so that its log-correction sum is the negative of the baseline complete principal logarithm divided by \(p\), modulo \(p^2\). The resulting actual principal product in (2) then has logarithm divisible by \(p^3\), and the principal logarithm preserves valuation. Thus we have constructed
+\[
+                            U\equiv n!\pmod{p^3}
+\]
+at every row in the stated proportional band, with the same \(B\)-smooth prime-support bound and logarithmic height bound as Section 3. This is stronger than correcting only the integer first digit: it uses the genuine inverse congruence of the higher switch residue, including the actual carries. It does not assert that the compressed rational \(U+c\) is nonzero modulo \(p^2\) or \(p^3\), and the target squarefree question remains open. The divisor argument in (9) is for the second principal coordinate and does not claim cancellation through arbitrary greater depth.
