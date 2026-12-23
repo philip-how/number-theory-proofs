@@ -104,3 +104,22 @@ The final two commands reproduce the entire seven-candidate screen once run to c
 **Complete targeted two-million tail replication.** Both 24-factor shifts 4542519168870638930067113022420280919332593317 and 1555385244696049708399295599185730508354361665 also pass the entire all-row exterior tail (10^6<p\le2\cdot10^6) in both independent AVX-512 recurrences: 70,435 primes, 105,363,356,464 prime-row pairs, zero hits for these two shifts. All four successive segments matched. Their combined sorted output digest is `3ff71c5ba29daaec82bee2136228a00f9b19a3ea2d1fc0f33900b2f7119a1d7c`. This establishes the complete two-million-prime cutoff for these two shifts, not for the other three new survivors.
 
 **Further exact prefix certificates (23 December).** The 21-factor internally clear shift `240537955151424498277660849213402209265` now has [85 unrestricted consecutive rows](../checks/factorial-c240537955151424498277660849213402209265-rows-85-ecpp.gp): 201 stored ECPP certificates, exact SHA-256 `6c6a3752c5f9fdec3f6d177c854aacddfd3f0800ba080ddbc5c8a6742d4d060f`. The blocked row 84 residual of 78 digits splits into the two primes `3290155777307454064318200295410719` and `71467441750207564121402508979469886284099053`. The 24-factor shift `1555385244696049708399295599185730508354361665` independently reaches [68 consecutive rows](../checks/factorial-c1555385244696049708399295599185730508354361665-rows-68-ecpp.gp), 156 certificates, SHA-256 `84cbd1503cd76b8b9446756f2510502f7b08aeabbbb59a8b09f0a107362b3dee`. These static ECPP files include permanent internal-prime checks; no assertion on rows beyond each prefix.
+
+### Base bank through 149, completed
+
+With 33 base primes from 5 through 149, the mode-1 bank scans the 58,115,146 distinct products of at least 24 base primes, each multiplied by one extra prime in the specified range. The [lower AVX-512 generator](../checks/factorial-rich-149-bank-avx-lower.cpp) covers 17,949 primes from 151 through 200,000 (seven bank hits, zero local passes, zero valid; first 23 million bases were covered by the scalar recurrence). The [upper generator](../checks/factorial-rich-149-bank-avx-upper.cpp) covers 60,514 primes from 200,001 through one million (44 bank hits, 15 local passes, six internally clear). The two lower runs overlap one boundary basis, which had zero bank hits and is counted once. No maximum outside these finite searches is asserted.
+
+The six upper candidates (one already known) are:
+
+```
+6992475992507539276801441997404044626143930651493 24077198780064456102394960375884651576322247 290419 26
+237651986366920515981591604889941464068965898765 950467276310788067292407143302557077828345 250037 25
+52487524905594049984739708937197586176574678065 74900964390887666065993742409583874308535 700759 25
+1018740455614375379052813303701078146134722435065 1250554491069423308286590252152297354427615 814631 25
+18025970563662340186294136647474337997644072665 52997452624334708849566301748672821187385 340129 25
+110663255686053124360074415161105540837088566365 118640526014759541147276113775238824132965 932761 25
+```
+
+The first four have exterior witnesses `(p,n)=(20173,18605),(64333,60405),(51767,45609),(29803,11762)` respectively, all exact valuation two, checked with both full direct and base-p recurrences and a separate modular p³ computation. The last is a new 25-factor survivor through **one million** at every exterior row, independently confirmed by both AVX-512 recurrences. It and all other positive new candidates also pass an independent exact Python internal-prime and local-mask verification. Thus 20 of the 42 distinct candidates from the expanded richer searches now survive the one-million cutoff, including two 25-factor shifts; the 26-factor candidate has a known square. No higher-prime clearance follows.
+
+Further complete factorization certificates: first 88 rows for `240537955151424498277660849213402209265` ([ECPP](../checks/factorial-c240537955151424498277660849213402209265-rows-88-ecpp.gp), 209 primality certificates, SHA-256 `88229e5cb28d10ac15ed2e89afb8b3bbb3b672044a6d9a7f14066373bb7fcb75`); first 76 rows for `4542519168870638930067113022420280919332593317` ([ECPP](../checks/factorial-c4542519168870638930067113022420280919332593317-rows-76-ecpp.gp), 199 certificates, SHA-256 `4599d5fdfc0f84effbe91ee3d337bc33b7f6086aea17a2d40b92e02d38bf2780`). Both exact static programs executed successfully and their committed bytes match. Finite certificates only.
