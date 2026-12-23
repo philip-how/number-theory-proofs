@@ -211,3 +211,71 @@ At a true polynomial-factorial contact \(P(Z)=b n!\), every good prime \(\ell\le
 holds outside the summable-reciprocal exceptional row set, in the sense that any strict failure excludes every contact outside that set. Unlike (2) this uses the entire factorial-log mass with valuation residues, even for \(\ell\ll\sqrt n\). Always \(\bar\delta_S\ge\delta_S\); the refinement can be strict. For example \(P(Z)=Z(Z+1)^e\), \(e\ge2\), has a simple rational zero, so its ordinary root-only capacities do not exclude it. For \(S=\{Z\}\), the new mass fraction is \(1-1/e\), exceeding its height capacity \(1/(e+1)\). This yields a separate density-one mass obstruction for such polynomials (not a claim of finiteness, and the cited polynomial-factorial power saving is quantitatively stronger). This lemma also describes how the prime-power mass is allocated in actual factorial values independently of any square-owner graph.
 
 The result does not apply to a freely chosen non-polynomial expression of a square owner, and it is not a squarefree-infinitude theorem.
+
+
+## Valuation-resolved capacities for transverse special fibres of actual factorial graphs
+
+Write a fixed cleared graph as \(A(T,X,Y)=B(T,Y)+X C(T,Y)+X^2 D(T,X,Y)\), with \(B\not\equiv0\). As [in the original zero-fibre mass theorem](factorial-special-fiber-derangement-sieve.md), after stripping common powers of \(X,Y\), factor \(B\) over \(\mathbb Q(T)\) as
+\[
+                B(T,Y)=a(T)\prod_{i=1}^t f_i(T,Y)^{e_i},
+\]
+where \(f_i\in\mathbb Z[T,Y]\) are distinct positive-\(Y\)-degree irreducibles primitive over \(\mathbb Q[T]\). Put \(d_i=\deg_Y f_i\), \(D_S=\sum_{i\in S} e_i d_i\). Call a factor transverse if \(f_i\nmid C\) over \(\mathbb Q(T)[Y]\); if \(C=0\), none are transverse. This definition is exactly the condition ensuring that an actual root of \(f_i\) at the zero fibre does not annihilate the first \(X\)-coefficient.
+
+Let \(m=\operatorname{lcm}_i e_i\). For \(g\) in the arithmetic splitting group \(G\) of the distinct factors over \(\mathbb Q(T)\), declare \(i\) eligible at a residue \(j\bmod m\) if \(g\) fixes a root of \(f_i\), and either \(i\) is nontransverse or \(e_i\mid j\). For each subset \(S\) set
+\[
+    \Delta_{S,j}=\frac{\#\{g\in G:\text{every eligible index belongs to }S\}}{|G|},
+       \qquad \bar\Delta_S=\frac1m\sum_{j\bmod m}\Delta_{S,j}.              \tag{7}
+\]
+For any fixed exterior depth-\(h\) owner \(p\), \(A(n,n!,p)=0\) and \(B(n,p)\ne0\), outside \(O_{A,\varepsilon}(N/(\log N)^2)\) rows in a dyad, simultaneously for every \(S\),
+\[
+                        D_S\log p\ge
+                           (\bar\Delta_S-\varepsilon)\log(n!).          \tag{8}
+\]
+In particular if \(h\bar\Delta_S>D_S\) for one \(S\), the actual graph contacts occur on at most a summable-reciprocal set of rows, apart from the exact \(B(n,p)=0\) branch (finite under irreducibility and positive factorial degree as before). All residue weights in (7) are exact, not independent probabilities of prime valuations.
+
+### Exact eligibility at an actual prime
+
+Exclude the finitely many auxiliary prime characteristics and the \(T\)-residues at each prime where any content, denominator, leading coefficient, discriminant, distinct-factor resultant, or transverse \(\operatorname{Res}_Y(f_i,C)\) vanishes. The total number of exceptional parameter residues is bounded in terms of the fixed graph. At any remaining \(\ell\le n\), actual \(p\) is a unit and \(B(n,p)\equiv0\bmod\ell\) because \(X=n!\). Exactly one factor \(f_i(n,p)\) vanishes modulo \(\ell\), and all other factors and the scalar \(a(n)\) are units. If this factor is transverse, \(C(n,p)\) is a unit by its resultant condition, and the exact graph equality gives
+\[
+ B(n,p)=-n!\bigl(C(n,p)+n!D(n,n!,p)\bigr),
+             \qquad v_\ell(B(n,p))=v_\ell(n!).
+\]
+Hence \(e_i\mid v_\ell(n!)\) in the transverse case. In the nontransverse case we only use \(v_\ell(B(n,p))\ge v_\ell(n!)\); we impose no valuation-residue requirement. Thus at every good prime where all locally eligible factors lie in \(S\), the full factorial valuation is supplied by \(\prod_{i\in S} f_i(n,p)^{e_i}\).
+
+### Averaging with both parameter and valuation residues
+
+For each good prime \(\ell\) and \(j\bmod m\), define \(\eta_{\ell,j}(t)\) on \(\mathbb F_\ell\) as the indicator of no locally eligible factor outside \(S\), and set it to zero at the finitely many bad parameter residues described above. The local definition uses ordinary root existence in the residue field and the fixed divisibility rule on \(j\). Let
+\[
+ \bar\theta_\ell=\frac1{m\ell}\sum_{j\bmod m,\ t\in\mathbb F_\ell}
+                                      \eta_{\ell,j}(t).
+\]
+The same finite-field Frobenius-coset argument as the previous zero-fibre theorem, applied separately for the finitely many \(j\), gives
+\[
+        \sum_{\ell\le z} w_\ell\bar\theta_\ell
+                                  =(\bar\Delta_S+o(1))\log z.            \tag{9}
+\]
+
+We need the following standard additive Fourier version of the finite-field estimate:
+\[
+ \left|\sum_{t\in\mathbb F_\ell}\eta_{\ell,j}(t)e(a t/\ell)\right|
+                                \ll_A \sqrt\ell
+                         \qquad(a\ne0\bmod\ell).                         \tag{10}
+\]
+For completeness, on the open tame parameter line the indicator is a class function on the finite arithmetic monodromy group; the size of this group is bounded by the product of the factorials of the fixed root-cover degrees (or by the factorial of their total degree). Expand the class function in the finite group's irreducible characters; the dimensions and coefficients are bounded in terms of that fixed bound. Each character is a trace of a lisse finite-monodromy \(\overline{\mathbb Q}_\lambda\)-sheaf, with \(\lambda\ne\ell\). Tensor with the rank-one Artin–Schreier sheaf having trace \(e(a t/\ell)\). For sufficiently large \(\ell\), the original finite monodromy order is prime to \(\ell\), so tame at every omitted point; the additive sheaf is unramified on the affine line and has Swan conductor one at infinity. The tensor has no geometrically trivial quotient, since a trivial quotient would force the original sheaf to contain the inverse additive character of geometric order \(\ell\), impossible for its bounded finite monodromy. Its compactly supported \(H^0\) is zero, \(H^2\) is zero by this absence of a trivial quotient, and \(H^1\) has dimension bounded by the fixed rank and number of punctures by Grothendieck–Ogg–Shafarevich. Deligne's weight bound and the trace formula give (10). This is the same rank-one twisting principle as in the dyadic geometric rank sieve; the added sheaf here is additive instead of Kummer. Deleting the bounded number of bad residue values costs \(O_A(1)\).
+
+We may adapt proof (4) to
+\[
+                 I_\ell(n)=\eta_{\ell,v_\ell(n!)\bmod m}(n\bmod\ell).
+\]
+On a good block of rows for \(\ell\), the remainder beyond \(\lfloor n/\ell\rfloor\) is a fixed \(c\bmod m\). The function of \(n\) is periodic modulo \(m\ell\), since in residues \(n=t+\ell j\), \(0\le t<\ell,\ 0\le j<m\), it equals \(\eta_{\ell,j+c}(t)\). Its mean is exactly \(\bar\theta_\ell\), independent of \(c\). Distinct-denominator Fourier coefficients still have squared sum at most one. For a common frequency \(k/m\), \(1\le k<m\), the normalized coefficient is
+\[
+ \frac1{m\ell}\sum_{j\bmod m}e(-k\ell j/m)
+           \sum_{0\le t<\ell}\eta_{\ell,j+c}(t)e(-kt/m).
+\]
+Complete the innermost sum using the finite additive Fourier expansion of the geometric progression \(e(-kt/m)\) on \(t=0,\ldots,\ell-1\). The sum of absolute values of its normalized Fourier coefficients is \(O_m(\log(2\ell))\), by the geometric-series bound \(O(\min(1,1/(\ell\|a/\ell+k/m\|)))\) and harmonic summation by distance from the nearest frequency. Its mean is \(O_m(1/\ell)\). Estimate (10) for the nontrivial frequencies, and the trivial bound for the zero frequency, now bound the common Fourier coefficient by \(O_{A,m}(\ell^{-1/2}\log(2\ell))\). This suffices for convergence of the dyad norms just as the earlier \(O_m(1/\ell)\) bound did. All bad-block estimates, distinct-denominator large sieve bounds and high-prime treatment of (4) remain unchanged. Therefore (4) holds here with \(\bar\theta_\ell\) replacing \(\theta_\ell\).
+
+Combine this variance bound, (9), and the same Chebyshev/Legendre conversion to full factorial-log mass. Outside \(O_{A,\varepsilon}(N/(\log N)^2)\) rows, the primes with \(I_\ell(n)=1\) supply mass at least \((\bar\Delta_S-\varepsilon)\log(n!)\). At actual rows that mass must enter the subproduct over \(S\) by exact eligibility. Its actual height is at most \(D_S\log p+O_A(\log n)\), proving (8). No assumption on the distribution of the owner \(p\) itself was made.
+
+### A case not detected by the root-only mass test
+
+For example, suppose the special fibre is \(B=(Y-1)(Y-2)^2\) and the first \(X\)-coefficient is 1. Both factors always have a root in the residue field for good parameter values. In the previous root-only mass theorem every proper subset therefore had zero derangement fraction. The total-degree capacity \(D=3\) also did not exclude an actual square owner by \(h=2\). But with \(S=\{Y-1\}\), precisely the odd valuation residues render the double factor ineligible, so \(\bar\Delta_S=1/2\). Thus at square depth the inequality is critical (\(2\bar\Delta_S=D_S=1\)), and at depth three the valuation-resolved test is strict even though the total-degree root-only capacity is critical. If the Archimedean slope of the prescribed owner graph is below \(1/2\), the strict graph-slope restriction from the previous note excludes even true square depth here. More generally, take \(B=(Y-1)(Y-2)^e\), \(e\ge3\), transverse first coefficient 1. Now \(\bar\Delta_S=1-1/e\) and \(D_S=1\), so the strict obstruction operates at actual square depth, despite the absence of any root-only derangement. These are genuine new tests on fixed graphs with repeated special factors; they do not show that unrestricted factorial owners have such descriptions.
