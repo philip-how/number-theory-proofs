@@ -198,8 +198,13 @@ In the 05:00 UTC continuation the [16 shifts surviving through three million](..
 c = 3016302457180156669634249798138452152803765
 p = 3203359, n = 1501367
 (n!+c) mod p^3 = 8909565349070311131 = 868251*p^2
-``
+```
 
 An independent arbitrary-integer factorial recurrence modulo p³ and exact prime check agree, so this too has valuation exactly two. Fifteen candidates remain clear through four million, including the main 102-row shift and the 26-factor candidate. Again this is only a finite exterior cutoff.
 
 The [interleaved wrapped checker](../checks/factorial-rich-avx512-wrapped-interleaved-screen.cpp) and [interleaved independent digit checker](../checks/factorial-rich-avx512-padic-interleaved-screen.cpp) perform two independent groups of eight prime lanes. Each group preserves its own factorial recurrence and exact hit masks. For every `n < min(all batch primes)` all valid lanes are active; the remaining iterations apply exact active-lane masks. Candidate rejections are applied after the full batch in increasing prime order, and each lane stores its first row, so the same first-witness ordering holds even when a candidate hits in multiple groups. Neither interleaving nor the all-active optimization changes the integer residues or any exact comparison. Both pass all 1.6-million elementary residue checks, and matched the original filters on known rejection witnesses, a full small-prime screen, partially filled groups and empty prime intervals. In one sample interval containing the witness above, CPU times for wrapped and digit checks changed from 0.695s and 0.757s to 0.390s and 0.580s, respectively. These optimized versions are used for subsequent exterior cutoff extensions.
+
+
+### Fifteen surviving shifts extended to five million
+
+The [15-shift input](../checks/factorial-rich-tail-4m-to-5m-input.txt) was independently screened by both interleaved exact recurrences through every possible exterior row over the ten consecutive prime cutoff segments in `(4,000,000,5,000,000]`. The outputs matched byte for byte in every segment. Independent prime enumeration and exact summation of p−1 confirm the [segment counts](../checks/factorial-rich-tail-4m-to-5m-segments.txt): 65,367 primes and 294,094,983,480 prime-row pairs per shift. All fifteen remain clear, including the main 102-row shift and the 26-factor survivor. No claims about primes above the cutoff or fixed-shift squarefree infinitude follow.
