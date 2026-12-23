@@ -113,3 +113,56 @@ To pass to units, the already justified split-3 obstruction shows that the unit 
 Finally $\log\rho=\log q+O(1)$ and $J=(\log q-2\log H)/\log c+O(1)$. Taking logarithms yields the displayed regulator estimate uniformly. No external linear-form theorem, ineffective threshold, or analytic class-number estimate is needed for this small-repeated-part result.
 
 This still allows genuine isolated squares: there is no universal upper bound on these regulators at the quadratic-logarithmic scale.
+
+
+## Removing the dyadic norm cost: the same leading constant for odd exponents
+
+In fact the denominator $\log c$ in the final regulator bound can be replaced by $\log3$ in **both** parities. The odd-exponent norm has the composite magnitude $c=6$, but its factor 2 is ramified and can be extracted integrally every two descent steps without sacrificing the fine real balancing interval.
+
+Put
+$$
+J_*=\left\lfloor\frac{\log(q/(96H^2))}{\log3}\right\rfloor.
+$$
+For sufficiently small absolute $c_0$ in $H^2<c_0q$, so that $J_*\ge2$, the stronger uniform gap and regulator bounds are
+$$
+\beta\ne\alpha,\quad \beta>\sqrt c,\quad |\operatorname{Norm}\beta|=c
+\quad\Longrightarrow\quad
+\beta\ge\frac{\rho^{J_*+1}}{2H},
+$$
+$$
+R_K\ge\frac{\log q-2\log H}{\log3}\log q-O(\log q+\log H).
+$$
+In particular for $H=q^{o(1)}$ the common leading coefficient in terms of $N^2$ is $(\log2)^2/(4\log3)$ for both parities.
+
+Indeed retain $v=N\bmod2$ and define
+$$
+Z_j=\frac{2H\beta(\alpha')^j}{2^{v\lfloor j/2\rfloor}},\qquad j=0,1,2,\ldots.
+$$
+These all lie in the explicit integral order $\mathbb Z[\sqrt{q^2+C}]$. For $v=0$ this is the preceding descent. For $v=1$, $q$ is even and $q^2+C=2S$ is even, whence
+$$
+(\alpha')^2/2=(q^2+(q^2+C))/2-q\sqrt{q^2+C}
+$$
+is in that order. Grouping the conjugate factors in pairs gives the asserted integrality.
+
+The real magnitudes now decrease at every step, with consecutive ratios $1/\rho$ or $1/(2\rho)$ in the odd case. Choose the largest nonnegative $j$ with $|Z_j|\ge1$; it exists since $2H\beta>1$ and the magnitudes tend to zero. Then $|Z_j|<2^v\rho\le(7/10)q$ for large $q$, because $2^v\rho=2^v\alpha/(3\cdot2^v)=\alpha/3$. On the other hand
+$$
+|\operatorname{Norm}Z_j|
+=4H^2\,c^{j+1}/2^{2v\lfloor j/2\rfloor}
+\le48H^2\,3^j.
+$$
+Here the residual power of 2 is at most $2^2$, and $c=3\cdot2^v$. If $j\le J_*$, the other embedding is at most $q/2$ in magnitude, and the previous rationality argument applies verbatim. The powers of 2 in the denominator are units at the two split primes above 3, so their valuation comparison again forces $j=1$. At that index the denominator is 1, and the rational norm calculation gives $\beta=\alpha$ as before.
+
+For $\beta\ne\alpha$ we get $j\ge J_*+1$, and $|Z_j|\ge1$ gives $\beta\ge\rho^j 2^{v\lfloor j/2\rfloor}/(2H)\ge\rho^{J_*+1}/(2H)$. The unit argument using $\alpha/\epsilon$ and $c\epsilon/\alpha$ is unchanged, giving $\epsilon\ge\rho^{J_*+2}/(2H)$. Taking logarithms proves the strengthened bound. This extraction is a consequence of the exact dyadic shape at the actual shifts, not an additional conjectural input.
+
+
+### All repeated-part sizes: the explicit quadratic order
+
+There is also a uniform consequence for the **order** $R_0=\mathbb Z[\sqrt{q^2+C}]$ without any smallness assumption on $H$. Here $q^2+C=H^2D$ is nonsquare for large $q$ (a nonzero fixed gap $C$ from $q^2$ cannot reach another square). Let $\epsilon_0>1$ generate the positive units of this real quadratic order, with either norm sign allowed. Use the same extracted descent, now without the multiplier $2H$:
+$$
+Z_j=\epsilon_0(\alpha')^j/2^{v\lfloor j/2\rfloor}\in R_0.
+$$
+Its norm magnitude is at most $2\cdot3^j$. Choose the largest nonnegative $j$ with $|Z_j|\ge1$, so $|Z_j|<\alpha/3\le0.7q$. If $j\le \lfloor\log(q/4)/\log3\rfloor$, the other embedding is at most $q/2$, forcing $Z_j$ rational as before. At the split primes over 3 the unit $\epsilon_0$ has zero valuations; the difference of those of $Z_j$ is therefore $\pm j$. Rationality forces $j=0$, then $\epsilon_0=Z_0$ would itself be a rational unit, impossible. We conclude from the real magnitudes that
+$$
+\log\epsilon_0\ge\frac{(\log q)^2}{\log3}-O(\log q)
+$$
+uniformly for every actual repeated-part size. This is an order regulator: $\log\epsilon_0=[\mathcal O_K^\times:R_0^\times]\log\epsilon$, and the index is not controlled here for arbitrary $H$. Thus this classical-type order lower bound gives no unconditional analogous maximal-order regulator bound for unrestricted square owners, and no generic class-number or squarefree conclusion.
