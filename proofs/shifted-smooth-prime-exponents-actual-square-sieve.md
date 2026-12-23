@@ -269,3 +269,77 @@ If in addition \(p\ge\exp(X^\vartheta)\) for fixed \(\vartheta>0\), the number o
       \zeta<\min\bigl(\alpha_1+(1+\vartheta)/2,\ 2\alpha_1+\vartheta\bigr).
 \]
 For ordinary high primes the true period exceeds the row horizon, so only the first term of (16) is needed and the first inequality on \(\zeta\) suffices. These are additional actual rank/anchor-ratio restrictions on the smooth prime rows, not exclusions of small anchor quotients or all isolated square owners.
+
+
+
+## 7. Smaller smoothness exponents via triply well-factorable prime slots
+
+The same actual square sieve can be combined with a stronger mean-value theorem, avoiding any need for the technical smooth-shifted-prime construction. In particular, the positive-density conclusion of section 6 holds with any fixed smoothness exponent
+\[
+                            \beta_2> \frac{41}{107}=0.383177\ldots ,
+ \tag{17}
+\]
+and also with some fixed absolute \(\beta_2<41/107\) by a small-margin upper sieve. The modulus exponent in the construction is now \(\Theta_+<66/107\), chosen close to \(66/107\), so the small ordinary height cutoff requires \(\delta<(1-\Theta_+)/2\), and the summable common-Wieferich rank cutoff requires \(\xi<1-\Theta_+\). The larger ordinary endpoints and additional common-Wieferich transfers of sections 5–6 still apply. This section uses the established [Lichtman triply well-factorable prime mean-value theorem, Corollary 1.5](https://arxiv.org/pdf/2309.08522#page=3), for a fixed nonzero residue, not the separate quadrilinear smooth-shifted-prime argument.
+
+### Prime-slot construction and exact factorability
+
+Fix a level \(\Theta<66/107\) and a small positive number \(\eta_2\). Choose a fixed finite list of disjoint exponent intervals
+\[
+           I_i=(a_i,b_i),\quad 0<a_i<b_i<\eta_2,\quad 1\le i\le r,
+\]
+with
+\[
+       \Theta_-=\sum_i a_i,\quad \Theta_+=\sum_i b_i,\qquad
+                        \Theta_+ + 3\eta_2 <\Theta .
+\]
+One can take \(\Theta_-\) arbitrarily close to \(66/107\) from below, by taking \(\Theta\) close to that limit, \(\eta_2\) small, and many fixed short disjoint intervals with centers adding to the desired total. For clarity these intervals and \(r\) are fixed before the limit \(X\to\infty\), however small their lengths.
+
+Fix \(M\) as in the anchor construction. The slot primes \(m_i\) range over \(X^{a_i}<m_i\le X^{b_i}\); in particular they are distinct and outside the support of \(M\) for sufficiently large \(X\). Put \(Q=M m_1\cdots m_r\). Define \(\lambda_Q\) to be one if \(Q\) has this form and zero otherwise. Each representation is unique by disjointness of the prime slots. Its support lies below \(X^{\Theta_++o(1)}\).
+
+We verify directly that \(\lambda\) is triply well-factorable at level \(X^\Theta\) in the exact one-bounded sense of Definition 1.4 in the cited theorem. Consider an arbitrary factorization \(X^\Theta=D_1D_2D_3\) with \(D_i\ge1\). Regard the three capacities as \(\log_X D_i\), and the fixed slots as items with respective sizes \(b_i\), together with the fixed item \(\log_X M\) (omit it if \(M=1\)). Each item is at most \(\eta_2\) for large \(X\); their total is \(\Theta_++o(1)<\Theta-3\eta_2+o(1)\). Fill the first bin with items in a fixed order until the next would exceed its capacity; then fill the second in the same way, and put the remainder in the third. If items remain at both switches the unused capacities are each less than \(\eta_2\); thus the third capacity certainly suffices by the total slack. If items are exhausted sooner, there is no issue. This partition depends on the capacity split, not on any actual prime choices.
+
+For each bin, take the indicator of products of its assigned prime slots and of \(M\) if assigned. These are one-bounded sequences supported on the required intervals \(1\le q_i\le D_i\), by disjointness and unique prime factorization. Their Dirichlet convolution is exactly \(\lambda\); no divisor-bounded relaxation of triply well-factorable weights is being used. The same argument works at level \((2X)^\Theta\) for the other endpoint. The named Corollary 1.5 therefore gives, for every fixed \(A>0\),
+\[
+ \sum_Q\lambda_Q\left(\pi(2X;Q,-1)-\pi(X;Q,-1)
+                    -\frac{\pi(2X)-\pi(X)}{\varphi(Q)}\right)
+       \ll_A X/(\log X)^A .
+\]
+All supports are coprime to the fixed residue \(-1\). Define \(H_i=\log(b_i/a_i)>0,\ H_*=\prod_i H_i>0\). The main weight factors exactly:
+\[
+ \sum_Q\frac{\lambda_Q}{\varphi(Q)}
+ =\frac1{\varphi(M)}\prod_i
+     \sum_{\substack{X^{a_i}<m_i\le X^{b_i}\\m_i\ {\rm prime}}}\frac1{m_i-1}
+ =(1+o_M(1))\frac{f(M)}M H_* .
+\]
+Hence the prime-exponent tuples \(X<n\le2X,\ Q\mid n+1\) number
+\[
+                 (1+o_M(1))\frac{f(M)}M H_*\frac{X}{\log X}.
+ \tag{18}
+\]
+Each exponent appears with multiplicity \(O_{a_i,r}(1)\): \(n+1\le2X+1\) has at most \(O(1/\min_i a_i)\) distinct prime factors above \(X^{\min_i a_i}\), and choosing one for each fixed slot gives a bounded number of tuples. The factorization theorem is used only on the weighted total (18).
+
+### Smoothness, including a fixed exponent below \(41/107\)
+
+All prime slots have size at most \(X^{\eta_2}\), and the remaining factor \(w=(n+1)/Q\) has size at most \(3X^{1-\Theta_-}/M\). Thus if \(\beta_2>41/107\), choose the parameters with \(\eta_2<\beta_2\) and \(\Theta_->1-\beta_2\). For every large \(X\), all of (18) is already \(X^{\beta_2}\)-smooth. This yields (17) without a separate smoothness sieve.
+
+For the small strict improvement below this threshold, fix \(\beta_2=41/107-\epsilon_2\) with sufficiently small absolute \(\epsilon_2>0\), so \(\beta_2>1/3\). Choose \(\Theta_-\) arbitrarily close to \(66/107\) below, small enough \(\eta_2<\beta_2\), and let \(\eta_3=1-\Theta_--\beta_2>0\) be as small as needed. If \(n+1\) fails the smoothness condition, write \(w=qv\) with \(q>X^{\beta_2}\) prime and \(v\le3X^{\eta_3}/M\). The same elementary two-linear-form sieve (3), for \(q\) and \(Qvq-1\), gives the number of bad tuples at most
+\[
+ \ll \frac X{(\log X)^2}
+       \sum_Q\frac{\lambda_Q f(Q)}Q
+       \sum_{v\le3X^{\eta_3}/M}\frac{f(v)}v
+ \ll \frac{f(M)}M H_*\frac X{\log X}(\eta_3+O(1/\log X)).
+\]
+The implied constant here is absolute (use \(\beta_2>1/3\)): the main weight sum is exactly the same as in (18), so this constant does not deteriorate when the number of prime slots is increased or their intervals narrowed. Choose \(\Theta_-\) and \(\epsilon_2\) so close to the limiting values that the bound consumes less than one quarter of the main count. The smooth tuples thus retain a fixed positive margin even for some absolute \(\beta_2<41/107\). No claim of an optimized numerical \(\epsilon_2\) is made.
+
+### Actual square avoidance on the same tuples
+
+For \(p>P_0\) and \(p\nmid M\), the first tuple average is \(O(H_*f(M)/M)\), while the average over \(p\mid Q\) is zero unless \(p\) lies in one of the disjoint slots. If it lies in slot \(i\), that slot must be assigned exactly \(p\), so
+\[
+        \sum_{\substack{Q:p\mid Q}}\frac{\lambda_Q}{\varphi(Q)}
+        \ll \frac{f(M)}{Mp}\prod_{j\ne i} H_j .
+\]
+These bounds are uniform in fixed \(M\) and in \(p\); constants may depend on the previously fixed slots. All anchor and compressed-period steps of section 3 therefore apply with these tuple averages, rather than (8). Choose the small-prime cutoff \(P_0\) (and then \(M\)) large enough that the ordinary tail (9) and any prescribed summable anchor-family tails (10) together consume less than one quarter of the \(H_*\)-weighted main count. This is possible because the slot parameters are already fixed and each of these tails tends to zero. The combined moduli satisfy the BT size test whenever \(p\le X^\delta\) is ordinary, \(\Theta_++2\delta<1\), or when a common-Wieferich owner from a prescribed family has \(d\le X^\xi\), \(\Theta_++\xi<1\). The surviving distinct **smooth prime exponents** still number \(\gg_M X/\log X\) by bounded slot multiplicity.
+
+The larger ordinary deletion and the weighted log-power common-Wieferich deletion from section 6 apply to this unchanged scale, as does the added fixed-\(M\) rank-summable family transfer. For the latter, write \(R=Q/M\), a squarefree product of the distinct slot primes. With \(d_0=d/\gcd(d,M)\), the gain in \(1/\varphi(d_0/\gcd(d_0,R))\) is at most \(\gcd(d_0,R)\). A selected prime dividing \(d_0\) loses its reciprocal \(1/(m_i-1)\) but gains at most a factor \(m_i\), so its slot sum is bounded by a constant: for \(d\le X^\xi\) at most \(\xi/a_i\) possible primes of slot \(i\) divide \(d_0\). Sum over which of the finitely many slots divide \(d_0\); the remaining slot sums have their usual bounded harmonic weights. The result is \(O_{\{a_i,b_i\},\xi}((f(M)/M)/\varphi(d_0))\), just as in section 6. Thus any added family with summable reciprocal rank totient can be cleared above a fixed extra lower rank cutoff chosen after \(M\), with its power-saving superlinear endpoint as before. The common-Wieferich families satisfying (1) and their weighted log-power large-rank improvements have no such extra lower cutoff.
+
+Every remaining actual square owner on these constructed prime exponents has \(\ell_c/k=\gcd(d,n+1)\) and \(P^+(\ell_c/k)\le X^{\beta_2}\). In particular (16) can also be applied for any fixed lower-\(e\) threshold \(e\ge X^a\), \(a>0\), whether or not a selected slot prime divides \(d\); the raw estimate only uses the size of \(e\) and exact anchor order. As before, the theorem is a simultaneous smoothness and square-screen statement about specified actual owner families, not an unrestricted squarefree-infinitude theorem.
