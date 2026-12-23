@@ -213,3 +213,61 @@ If \(M_{p,e}^{\mathcal C}(N)\ge M\), choose \(M\) occupied rows in one interval 
 For \(M\ge4L\), the consecutive-triple packing in Section 4 gives at least \(R/4\ge M/(4L)\) separated triples of span at most \(\lceil8N/R\rceil\le\lceil8LN/M\rceil\). Equation (19) now proves (10), with a constant depending only on the menu. The same local tail normalization and moment integration apply after ignoring \(M<4L\). Also if \(H^4\log(2H)=o(eX)\), then on a relative density-one set of primes there is no such separated triple of span at most \(H\), so the greedy argument shows every common-multiplier menu fibre has at most \(2L\) occupied rows in every physical interval of \(H+1\) consecutive rows.
 
 This is a theorem for actual simultaneous contacts with a *fixed* finite menu of polynomial shifts (and an arbitrary common unit multiplier). The earlier aggregate moving-polynomial digit theorem has different strength and allows p-dependent coefficients, but is only a necessary digit condition. Neither theorem rules out an isolated square owner of a fixed shift.
+
+## 6. Uniform growth of menu height (the menu may change between dyads)
+
+The fixed-menu estimates can be made uniform over menus of bounded degree even when their coefficients and number grow with the prime scale. More precisely, fix \(D\ge0,\beta>0\), let
+\[
+ E=D+\lceil\beta\rceil,\qquad
+ L=\max\{L_{D,\beta},\,\lceil B^{1/\beta}\rceil\}
+\]
+where \(L_{D,\beta}\) is a sufficiently large integer specified by the estimates below. Let a given prime dyad \([X,2X]\) have a menu of \(m\ge1\) nonzero integer polynomials of degrees \(\le D\) and coefficient absolute values \(\le B\), where \(B\ge1\). The menu must be fixed across primes in that dyad; it can otherwise be chosen arbitrarily and may change from dyad to dyad. The common unit multiplier \(a_p\) in (9) can still depend arbitrarily on \(p\).
+
+Then uniformly over \(e\ge1\), \(4L\le M\le N\le2X\), we have
+\[
+ \#\{X\le p\le2X:M_{p,e}^{\mathcal C}(N)\ge M\}
+ \ll_{D,\beta}\frac{m^3L^5N^4\log(2LN/M)}{eM^5\log X}.
+\tag{20}
+\]
+If \(M>N\) the exceptional set is empty. No assumption \(p>B\) or on the leading coefficients modulo \(p\) is needed.
+
+To prove this, use the same \(f_{s;A,B_1}\) of (11), where \(A,B_1\) are two menu polynomials (the notation \(B_1\) avoids confusion with the coefficient bound \(B\)). For \(s\ge L\) every menu coefficient is bounded by \(s^\beta\). At the at least \(s-D\) integers \(-j\) where \(B_1(s-j-1)\ne0\), a primitive divisor \(g\) of degree \(d\le s-D-1\) satisfies \(|g(-j)|\ll_D s^{D+\beta}\), since it divides that nonzero integer value. The leading-coefficient interpolation bound (12) now reads
+\[
+             1\ll_D s^{D+\beta}(8\exp(1)/s)^d.
+\]
+For sufficiently large \(s\) depending only on \(D,\beta\), this is impossible for all \(d\ge E+1\); the right-hand side decreases in \(d\) and its value at \(E+1\) tends to zero. Hence every such divisor has degree at most \(E\). Taking \(L_{D,\beta}>D+2E+1\) and \(>3D+1\), the same degree-subproduct argument as in Section 5 shows that all the low-degree irreducible factors together have degree \(\le E\), and there is exactly one remaining large irreducible primitive factor of degree between \(s-E\) and \(s+D\).
+
+Every small primitive irreducible factor \(g\) has degree \(d\le E\). For the coefficient interpolation now choose its \(d+1\) points among \(0,-1,\ldots,-(E+D)\), where at most \(D\) of the values \(B_1(s-j-1)\) vanish. These points are all distinct and from a fixed finite set depending only on \(D,\beta\). Interpolating gives \(\|g\|_\infty\ll_{D,\beta}s^{D+\beta}\), so its leading coefficient and the absolute values of all its roots are \(O_{D,\beta}(s^{D+\beta})\). (When \(D+\beta>0\) this also absorbs the constant in the Cauchy root bound.)
+
+We may discard any small irreducible \(g\) that divides \(A(T-1)\) over \(\mathbb Q[T]\): since \(g\) is primitive, its divisibility is integral by Gauss's lemma. Thus at any actual comparison, \(A(u-1)\) being a \(p\)-unit implies \(g(u)\) is a \(p\)-unit. This remains true for stripping any multiplicity of \(g\) in \(f_{s;A,B_1}\).
+
+For any other small factor, every complex root \(\alpha\) of \(g\) has \(A(\alpha-1)\ne0\) by irreducibility. Suppose \(\alpha\notin\{0,-1,\ldots,-(s-1)\}\). The two arguments (13) and (14) give uniform lower bounds \(s^{-O_{D,\beta}(1)}\), with positive constants depending only on \(D,\beta\). Indeed \(g(-j)\) and \(\operatorname{Res}(g,A(T-1))\) are nonzero integers, the leading coefficient of \(g\) and all conjugate root sizes are bounded by fixed powers of \(s\), and the coefficients of \(A\) are also bounded by \(s^\beta\). Similarly the numerator \(B_1(\alpha+s-1)\) is bounded by a fixed power of \(s\). The sorted-distance product lower bound (16) therefore contradicts the polynomial upper bound (15), uniformly for all sufficiently large \(s\) depending only on \(D,\beta\). Thus such a factor is necessarily monic linear up to sign, \(T+j\) with \(0\le j<s\); its value \(u+j\) is a unit at every physical start \(1\le u\le p-s\).
+
+We have proved directly that **every low factor of \(f_{s;A,B_1}\) is a unit at an actual pair contact**, either as a divisor of its first shift or as a nonphysical linear factor. The content of \(f_{s;A,B_1}\) is also a unit there, even if \(p\) divides the original leading coefficient of \(A\). Indeed an actual contact makes both individual shift values units, hence the reduced polynomials \(\bar A,\bar B_1\) are nonzero. As \(s>D\), the monic \(P_s\) gives \(\deg(P_s\bar A(T-1))=s+\deg\bar A>D\ge\deg\bar B_1(T+s-1)\), so the reduction of \(f_{s;A,B_1}\) is not the zero polynomial and its content is not divisible by \(p\). Therefore every actual contact still implies (17) at full depth. The large factor is primitive, so its reduction is nonzero regardless of whether its leading coefficient reduces to zero; the number of distinct roots modulo \(p\) is at most its degree, sufficient for the Vandermonde argument.
+
+For completeness the complex roots of \(f_{s;A,B_1}\) satisfy \(|\alpha|=O_D(s+B)\) uniformly for sufficiently large \(s\). The roots of each menu polynomial have absolute value at most \(1+B\), by the integer leading coefficient and Cauchy root bound. If \(|\alpha|\ge 8(s+B+2)\), the factored denominator gives
+\[
+ |A(\alpha-1)|\ge (|\alpha|/2)^{\deg A}
+\]
+since its leading coefficient is a nonzero integer, while
+\[
+ |B_1(\alpha+s-1)|\le (D+1)B(2|\alpha|)^D.
+\]
+Since \(B<|\alpha|\), the ratio is at most \(O_D(|\alpha|^{D+1})\). The product \(|P_s(\alpha)|\ge (|\alpha|-s)^s\ge(7|\alpha|/8)^s\) exceeds that ratio for sufficiently large \(s\) depending only on \(D\), uniformly in the given range. This contradicts the root identity (11). The same root bound holds for the large factor. Its absolute leading coefficient is at most \(B\), since its integral primitive factorization divides (11).
+
+Enlarge \(L_{D,\beta}\) so that \(L>D+E\). For two gaps \(L\le s<t\le H\), \(t-s\ge L\), the respective large factors have different degrees, because \(t-E>s+D\). Their resultant is nonzero. The common coefficient bound obeys \(B\le s^\beta\le H^\beta\) and their roots are bounded by \(O_D(H+H^\beta)\); their degrees are \(O_D(H)\). The pair-of-roots resultant formula therefore gives a logarithmic height \(O_{D,\beta}(H^2\log(2H))\), including leading-coefficient terms. Across the \(O(m^3H^2)\) labeled gap patterns the total bank cost is \(O_{D,\beta}(m^3 H^4\log(2H))\). No resultant factor falsely induced by a shared removed root contributes to this bank; the two retained irreducibles have distinct degrees.
+
+Use the same full-depth Sylvester determinant counting for these separated patterns. Every actual triple consumes at least \(e\) resultant valuation (starting points remain distinct modulo \(p\) as physical rows), and the common unit multiplier is uniquely determined by the first row and its label. Greedy packing with minimum gap \(L\) retains \(R\ge M/L\) rows, giving at least \(M/(4L)\) separated triples with span at most \(H=\lceil8LN/M\rceil\). The resultant bank bound divided by \(e\log X\) and \(M/(4L)\) gives (20).
+
+In particular, normalizing by the number of primes in the dyad and integrating the tail, for fixed \(0<r<5\),
+\[
+ \mathbb E_p[M_{p,e}^{\mathcal C}(N)^r]
+ \ll_{D,\beta,r}
+ L^r\left[1+\left(\frac{m^3N^4\log(2N)}{eX}\right)^{r/5}\right].
+\tag{21}
+\]
+Here the threshold \(4L\) handles the low part, and for \(M\ge4L\) the logarithm in (20) is \(\le\log(2N)\). Equation (21) is valid even if \(4L>N\), in which case the low bound suffices.
+
+As a concrete asymptotic case, suppose \(B\le X^\gamma\), \(m\le X^\xi\), for fixed \(\gamma,\xi\ge0\). Choose a fixed \(\beta\) with \(\gamma/\beta<\epsilon/2\) (any sufficiently large \(\beta\) if \(\gamma=0\)). Then \(L\ll_{D,\beta}X^{\gamma/\beta}\). For globally maximizing intervals \(N=\lfloor2X\rfloor\), (20) at \(M=\lceil X^{3/5+3\xi/5+\epsilon}\rceil\) yields at most \(O_{D,\beta,\epsilon}(X^{1-5\epsilon/2}/e)\) exceptional primes, since the \(L^5\) cost is bounded by \(O(X^{5\gamma/\beta})\). If the chosen \(M>N\) the claim is automatic. Thus on a relative density-one set of primes the maximum is \(O(X^{3/5+3\xi/5+\epsilon})\), uniformly over such dyad-fixed menus. In particular the fixed-menu exponent is unchanged for a single polynomial permitted to vary between dyads with arbitrary fixed polynomial-height growth in \(X\). For \(\xi\ge2/3\) this exponent is not nontrivial, as expected.
+
+The uniformity here is over the common menu chosen for each dyad, not over independent choices of coefficient lists at each prime after the resultant bank is built. The theorem concerns actual prime-power contacts and includes simultaneous shifts, but remains an averaged high-fibre bound, not a singleton exclusion.
