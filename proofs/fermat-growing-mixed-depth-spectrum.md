@@ -113,7 +113,7 @@ The theorem supplies a growing spectrum of exact constraints on **complete** pri
 
 ## 4. Exact modular sanity check
 
-The [BigInt check](../checks/fermat-growing-mixed-depth.cjs) evaluates signed cofactors and the true quotient values directly modulo \(q^{j+kw+2}\). The 336 checks comprise \(q\in\{1009,1093,3511,1000003\}\), \(1\le h\le6\), \(1\le j\le4\), and every \(1\le k\le h\). All denominators and tested determinants are units in the respective modulus, and every exact valuation matches \(j-1+kw\), including both known base-2 Wieferich primes. These small-rank checks are outside the theorem's asymptotic height guarantee; they independently sanity-check the formal identities and integer weights.
+The [BigInt check](../checks/fermat-growing-mixed-depth.cjs) evaluates signed cofactors and the true quotient values directly modulo \(q^{j+kw+v+2}\). The 504 checks comprise \(q\in\{1009,1093,3511,1000003\}\), \(1\le h\le6\), \(1\le j\le4\), every \(1\le k\le h\), and every \(0\le v<w\), multiplying the cofactor vector by \(q^v\) as in Section 5. These include 336 checks with \(v=0\). All denominators and tested determinants are units in the respective modulus, and every exact valuation matches \(j-1+kw+v\), including both known base-2 Wieferich primes. These small-rank checks are outside the theorem's asymptotic height guarantee; they independently sanity-check the formal identities and integer weights.
 
 ## 5. Sharp shortest-relation scales at arbitrary Wieferich depth
 
