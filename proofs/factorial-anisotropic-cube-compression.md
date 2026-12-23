@@ -120,3 +120,25 @@ For the parameters after (2), \(\log D=(\gamma+o(1))\log n\), \(\log E=(\kappa-\
 For the first formula use \(v_\ell=n/(\ell-1)+O(\log n/\log\ell+1)\) and \(\sum_{\ell\le D}\log\ell/(\ell-1)=\log D+O(1)\); the rounding error \(O(\pi(D)\log n)\) is \(o(n)\) since \(\gamma<1\). For the second use \(v_\ell=\lfloor n/\ell\rfloor\) above \(\sqrt n\), Mertens' prime harmonic formula and \(\pi(n)=O(n/\log n)\). The denominator coefficient in (2) is at most \(\gamma\log(1/\gamma)<\gamma\), since \(\gamma\ge1/2\). The numerator dominates the upper bounds and has coefficient as in (3). Its derivative is \(2+\log\gamma-\kappa/\gamma\), strictly increasing, negative at \(\gamma=\kappa/2\) and positive at \(\gamma=1\), yielding the stated optimum.
 
 For any fixed nonzero integer shift \(c\), the constructed \(U\) therefore satisfies \(p^j\mid n!+c\) if and only if \(U+c\equiv0\bmod p^j\) for each \(1\le j\le3\), with the actual dependent rational approximants and their archimedean height bound. This is a genuinely stronger rational reformulation than cancellation only at proportional \(p\); it does not prove that \(U+c\) is nonzero modulo \(p^2\), nor control the arbitrary singleton owner outside these congruence and height reductions. The unrestricted fixed-shift squarefree-infinitude cases remain open.
+
+## 5. Exact square-depth correction throughout the full range \(\kappa<2\)
+
+The threshold \(n\ge p^{2/3+\epsilon}\) in the cube-depth argument is only needed for the Fourier product on \(\mathbb Z/p^2\mathbb Z\). The same actual rational approximation construction can cancel the first principal digit throughout the larger range
+\[
+ p^{1/2+\epsilon}\le n<p. \tag{8}
+\]
+Keep all other parameters in Sections 1–2: fixed \(\eta>0\), \(\sqrt p\le B\le n^{1-\eta}\), \(R=p/B\), \(T\) as defined, \(D=\lceil4BT\rceil\), \(E=\lceil4RT\rceil\). The conclusion is now \(U\equiv n!\pmod{p^2}\) with the same bounds (2).
+
+Indeed the proof of (4) applies without change under (8), because its only uses of the lower height constraint are \(n\gg\sqrt p\,p^\epsilon\) and \(R\le\sqrt p\). Thus there are still \(M\gg n/\log n\) genuine good prime labels in \((n/2,n]\), each with the same two determinant-\(p\) approximants. Their first switch digits satisfy \(d(w)\equiv w^{-1}\bmod p\). For a fixed residue \(z\in\mathbb F_p^\times\), there are \(O(T^2+1)=p^{o(1)}\) possible integers \(w\) of size \(O(pT^2)\) with \(w^{-1}\equiv z\bmod p\). For each such integer there are at most \(\tau(|w|)\tau(|w+p|)=p^{o(1)}\) good labels, by Section 3. It follows that among the good labels there are at least
+\[
+ m\ge M\,p^{-o(1)}\ge p^{1/2+\epsilon-o(1)}
+\]
+distinct first switch digits. Choose one prime label for each distinct digit and hold all remaining labels at their baseline choices. Applying the [restricted sumset theorem of Dias da Silva and Hamidoune](https://doi.org/10.1112/blms/26.2.140) to this set \(A\subset\mathbb F_p\) of size \(m\), the sums of exactly \(j=\lfloor m/2\rfloor\) distinct elements occupy at least \(\min(p,j(m-j)+1)=p\) residues. Thus a genuine subset of these switches realizes the negative actual baseline divided principal logarithm modulo \(p\).
+
+The same exact identity \(n!=UQ\) used in Section 3 now has \(p^{-1}\log Q\equiv0\bmod p\), so \(Q\equiv1\bmod p^2\) and \(U\equiv n!\bmod p^2\). The approximant sizes are unchanged. Thus the optimized coefficient (3), originally a bound for a rational compression with a nonzero principal correction, is achieved with the first correction identically zero modulo \(p\) for every fixed \(1\le\kappa<2\): choose \(\epsilon>0\) with \(1/\kappa>1/2+\epsilon\) and then \(\gamma\in(\kappa/2,1)\) and suitable fixed \(\eta>0\).
+
+In this full polynomial range the actual square-owner test is exactly
+\[
+ p^2\mid n!+c\quad\Longleftrightarrow\quad U+c\equiv0\pmod{p^2}.
+\]
+The smoother \(U\) has been assembled only from actual signed rational approximants to the prime factors of \(n!\); there is no unrelated smooth multiplier selected from the whole residue class group. Its numerator and denominator still depend on \(n,p\) and the genuine switch choices. This establishes a sharper target-sensitive reformulation in the actual square depth, not nonvanishing of the resulting rational target.
