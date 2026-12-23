@@ -48,3 +48,28 @@ by letting \(\epsilon\downarrow0\). The modulus \(M\) here is a definite but pot
 The start progression in (2) need not itself be reduced: for instance an exact prescribed square divisor in \(2^n+1\) at a prime start can be obstructed by the wild digit. However one may choose a **fixed nonnegative offset** \(K\) after infinitely many prime starts. If the final bad-start progression is \(s\equiv s_0\bmod L\), choose any unit \(b\bmod L\) and \(K\ge0\) with \(K\equiv s_0-b\bmod L\). Every sufficiently large prime \(r\equiv b\bmod L\) then has \(s=r+K\), hence realizes the complete private bad pattern at offsets \(K+i\) after that prime. If the prime starts are required to belong to a prescribed reduced progression \(r\equiv b_0\bmod m\), first include \(m\) in the modulus \(M_0\) of the integer-start construction, then choose \(b\equiv b_0\bmod m\) among units modulo \(L\), which exists by CRT for each prime-power modulus. Dirichlet gives the infinitely many prime starts. This does not assert prime starts with the original offsets fixed in advance.
 
 The theorem is a finite-pattern recurrence statement under a weak conjectural prime-count hypothesis. It does not prove that the hypothesis holds, and does not show that an actual fixed shift is squarefree infinitely often or eventually nonsquarefree.
+
+
+## Sharper necessary Wieferich count at a failed refinement, using named rational abc
+
+With the [named independently checked rational abc input](https://math.mit.edu/~drew/abc-lean/), the coefficient in (3) improves to \(2/(M\log 2)\). This uses the same high-order matching mechanism as the [earlier first-contact matching theorem](dyadic-eventual-squarefree-high-order-matching.md), but is stated here for a failed refinement in a prescribed finite private pattern.
+
+Suppose only finitely many ordinary tame primes ever divide \(2^{n+i}+c\) on \(n\equiv a\bmod M\). Normalize the exponent \(m=n+i\); it ranges over one fixed class modulo \(M\). Remove any fixed power of 2 in \(c\) by decreasing \(m\) by that power, and write the odd nonzero coefficient as \(c'\). This preserves the step size and all odd-prime support. Then in this class, apart from finitely many primes, all prime factors of \(|2^m+c'|\) are base-two Wieferich. The usual radical-deficit consequence of the stated abc input gives
+\[
+\log |2^m+c'|-\log\operatorname{rad}|2^m+c'|=o(m).
+\]
+The total logarithmic contribution of all valuations at least two across \(m\le T\) is \(o(T^2)\), since \(v\le2(v-1)\) for \(v\ge2\). The finitely many ordinary primes contribute \(O(T)\) across these rows by their one-class depth periods \(p^{j-1}d_p\) and the elementary \(O(T)\) bound on each maximum valuation; summing \(O(T/(p^{j-1}d_p)+1)\) over \(j\) gives \(O_p(T)\).
+
+For each exact rank \(d=\operatorname{ord}_p(2)\), every Wieferich prime of that rank divides \(2^d-1\) at depth at least two. The same abc deficit bound shows their total log prime mass is \(o(d)\). Each such prime has at most \(T/d+1\) contacts among all rows \(m\le T\). Hence the total valuation-one log mass contributed by all rank \(d\le3T\) Wieferich primes is
+\[
+\sum_{d\le3T}(T/d+1)o(d)=o(T^2).
+\]
+(The finitely many small \(d\) contribute \(O(T)\).)
+
+Thus, outside \(o(T)\) rows in the stated fixed progression, every row has some valuation-one Wieferich prime of rank exceeding \(3T\). To see the \(o(T)\) assertion, first discard \(m\le\epsilon T\), then any unmarked row lacking such a prime has full log size \(\gg\epsilon T\) in the removed mass \(o(T^2)\); finally let \(\epsilon\to0\). Since such ranks exceed the entire interval length, these assigned primes are distinct across rows. The progression contributes \((1/M-o(1))T\) primes through \(\max_{m\le T}|2^m+c'|=O_{c'}(2^T)\).
+
+For an odd prime coprime to \(2c'\), a tame contact in \(2^m+c'\) on a progression \(m\equiv b\bmod M\) exists if and only if it has a contact in the reciprocal progression \(c'2^j+1\) with \(j\equiv-b\bmod M\): reduce \(j\equiv-m\bmod\operatorname{lcm}(M,d)\). Therefore the finiteness of ordinary support transfers to that reciprocal progression. The same estimates apply to its integer values (abc with fixed coefficient radical, and the same ordinary-prime depth classes), yielding an additional \((1/M-o(1))T\) high-rank assigned primes. The banks are disjoint, because a prime in both has \(2^{m+j}=1\bmod p\) for two positive exponents at most \(T\), hence has rank at most \(2T\), impossible. All assigned primes are at most \(C2^T\) for fixed \(C\). Set \(T=\lfloor\log_2(X/C)\rfloor\) to conclude
+\[
+\liminf_{X\to\infty}\frac{W_2(X)}{\log X}\ge\frac{2}{M\log2}.
+\]
+As with (3), the coefficient depends on the failed refinement, and neither its positivity nor the conditional finite-pattern construction is an upper estimate for Wieferich primes.
