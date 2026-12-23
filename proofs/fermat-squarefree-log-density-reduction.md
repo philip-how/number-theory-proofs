@@ -1,0 +1,102 @@
+# Logarithmic density of the fixed dyadic squarefree rows
+
+*AI-assisted partial result, 23 December 2026. This applies the classical Davenport--Erdős theorem on sets of multiples to the exact LTE description of the true base-two square owners. The result isolates the density obstruction in the actual Wieferich rank set. In particular no unconditional positivity is claimed.*
+
+For \(s\ge0\), let
+\[
+ \mathcal F_s=\{m\ge1:m\text{ odd and }2^{2^s m}+1\text{ squarefree}\}.
+\]
+A relative density is normalized by the odd integers: natural density denominators are the number of positive odds at most \(X\), and logarithmic density denominators are \(\sum_{m\le X,\ m\text{ odd}}1/m\sim\tfrac12\log X\).
+
+For any odd prime \(p\) with \(\operatorname{ord}_p(2)=2^{s+1}d_p\), \(d_p\) odd, call it Wieferich if \(p^2\mid2^{p-1}-1\). Define sets of distinct odd bad moduli
+\[
+ \mathcal W_s=\{d_p:p\text{ Wieferich of this color}\},
+ \qquad
+ \mathcal O_s=\{p d_p:p\text{ ordinary of this color}\}.
+\]
+For a set of odd moduli \(B\), write \(F(B)\) for the set of positive odd integers divisible by none of them.
+
+**Theorem.** All of \(F(\mathcal W_s),F(\mathcal O_s)\), and the actual \(\mathcal F_s\) have a relative logarithmic density, equal to their respective relative **upper** natural densities. Write these logarithmic densities \(W_s,A_s,L_s\), respectively. Then \(A_s\) is also a relative natural density, and
+\[
+       0<A_s\le1,\qquad
+       A_s=1-O(2^{-s}\log(s+2)),
+       \qquad
+       \boxed{A_s W_s\le L_s\le W_s}.
+       \tag{1}
+\]
+In particular, for every fixed color, positive logarithmic density (equivalently positive upper natural density) of the true squarefree rows is **equivalent** to that of the Wieferich-only avoidance set.
+
+Moreover the set \(\{n\ge1:2^n+1\text{ squarefree}\}\) has logarithmic density and upper natural density equal to the series
+\[
+                   \sum_{s\ge0}2^{-s-1}L_s .
+                   \tag{2}
+\]
+No equality with a lower or ordinary natural density is asserted for the Wieferich-only or squarefree sets unless separately established.
+
+## 1. Exact residue description
+
+As in the [ordinary-square density note](fermat-ordinary-owner-brun-titchmarsh-density.md), LTE gives the exact square-owner criterion for odd \(m\):
+\[
+ p^2\mid 2^{2^s m}+1
+ \iff
+ \begin{cases}
+  d_p\mid m &\text{if \(p\) is Wieferich of color \(s\)},\\
+  p d_p\mid m &\text{if \(p\) is ordinary of color \(s\)}.
+ \end{cases}
+\]
+Primes of other order colors do not divide the row at all. Thus
+\[
+                   \mathcal F_s=F(\mathcal W_s\cup\mathcal O_s).
+                   \tag{3}
+\]
+In particular \(1\in\mathcal W_s\) exactly when the Fermat seed \(2^{2^s}+1\) is nonsquarefree; in this case the entire color is nonsquarefree.
+
+## 2. The logarithmic-density reduction
+
+The classical [Davenport--Erdős theorem](https://www.renyi.hu/~p_erdos/1936-04.pdf), §2 and Theorem 1 (or their elementary 1951 proof), states that a set of positive multiples of any set of positive integers has logarithmic density equal to its lower natural density and equal to the increasing limit of the ordinary densities of its finite partial unions. By taking complements, a set of integers avoiding all such divisibilities has logarithmic density equal to its upper natural density and equal to the decreasing limit of its finite avoidance densities. To restrict to odd integers, add 2 to the forbidden list, apply this theorem among all positive integers, and multiply all three densities by 2. Thus the relative logarithmic density of \(F(B)\) always exists and is
+\[
+                 \mu(B):=\lim_{T\to\infty}\mu(B\cap[1,T]),
+                 \tag{4}
+\]
+where the right-hand densities are finite periodic computations among odd integers.
+
+For any two finite odd-modulus lists \(B,C\), the independent prime-power valuation coordinates in a uniform odd residue modulo the least common multiple make both avoidance events decreasing. The product-measure association bound proves
+\[
+       \mu(B\cup C)\ge\mu(B)\mu(C).
+       \tag{5}
+\]
+Here association for decreasing functions of independent ordered variables follows by induction from the one-variable covariance identity \(2\operatorname{Cov}(f(X),g(X))=\mathbb E[(f(X)-f(X'))(g(X)-g(X'))]\) for independent copies. The inequality extends to arbitrary lists by (4).
+
+The earlier ordinary-owner theorem proves convergence of \(\sum_{b\in\mathcal O_s}1/b\), with sum \(O(2^{-s}\log(s+2))\), natural density of \(F(\mathcal O_s)\), and the stated bound for \(A_s\) by the union estimate. Also all \(b\in\mathcal O_s\) exceed one; iterating (5) and using reciprocal summability proves
+\[
+               A_s\ge\prod_{b\in\mathcal O_s}(1-1/b)>0 .
+\]
+Apply (3)--(5) with the two exact bad lists to get (1), including the upper bound from inclusion.
+
+For (2), the subset of exponents \(n=2^s m\) with \(m\in\mathcal F_s\) has logarithmic density \(2^{-s-1}L_s\) and the same upper natural density, by dilation and the relative normalization. For each finite collection of colors the logarithmic densities add disjointly. The remaining colors \(s\ge S\) lie in the multiples of \(2^S\), which have both natural and logarithmic density \(2^{-S}\). This proves existence of the global logarithmic density with the series value. The global upper natural density is at most the sum of the first \(S\) upper densities plus \(2^{-S}\); let \(S\to\infty\). Since upper natural density is at least logarithmic density when the latter exists (by elementary partial summation), equality follows.
+
+## 3. A necessary rough-rank abundance for zero density
+
+Suppose that the Fermat seed of color \(s\) is squarefree, so that every rank \(d_p\in\mathcal W_s\) exceeds one. If \(L_s=0\), then \(W_s=0\) by (1). In fact, for every fixed finite prime set \(P\), the list
+\[
+           \mathcal W_s(P)=\{d\in\mathcal W_s:\gcd(d,\prod_{\ell\in P}\ell)=1\}
+\]
+already has its set of multiples of relative natural and logarithmic density one among odd integers (it is a Behrend list in this relative sense). To prove this, discard \(2\) from \(P\) if present. If the avoidance set of \(\mathcal W_s(P)\) had positive logarithmic density, then (5) shows that its intersection with the finite coprimality condition \(\gcd(m,\prod_{\ell\in P}\ell)=1\) would still have positive logarithmic density. This intersection avoids every rank in the original \(\mathcal W_s\), contradiction. The assertion about the density of multiples follows because their lower natural density and logarithmic density are one.
+
+In particular
+\[
+           \sum_{d\in\mathcal W_s(P)}\frac1d=\infty
+           \quad\text{for every finite \(P\)}.
+           \tag{6}
+\]
+Indeed a convergent sum over distinct moduli strictly greater than one would give positive logarithmic avoidance density by the product bound above. Thus a zero-density color with a squarefree seed requires arbitrary rough genuine Wieferich owners in the strong sense (6), not just an unbounded supply of Wieferich primes.
+
+Every rank \(d_p\) satisfies \(p\le2^{2^s d_p}+1\) and hence \(d_p\gg_s\log p\). Consequently (6) also forces
+\[
+ \sum_{\substack{p\ {\rm Wieferich,\ color}\ s\\
+       \gcd(d_p,\prod_{\ell\in P}\ell)=1}}\frac1{\log p}=\infty.
+ \tag{7}
+\]
+The converse implication from (7) is not asserted. Contrapositively, if the global Wieferich count were \(O(\log x/(\log\log x)^{1+\epsilon})\) for some fixed \(\epsilon>0\) (a hypothesis, not a known bound), then partial summation would give convergence of \(\sum_{p\ {\rm Wieferich}}1/\log p\). Every fixed color with squarefree seed would then have positive relative natural density by the summable-rank argument from the ordinary-square note. The same conditional conclusion holds under a summable reciprocal-order condition for the true Wieferich ranks directly.
+
+Equation (1) also shows that any proof that the true rank list in a squarefree-seed color is not Behrend is sufficient to establish infinitely many fixed \(2^n+1\) squarefree rows; it is not necessary to establish full reciprocal summability. No such unconditional non-Behrend theorem is proved here, so the fixed-shift question remains open.
