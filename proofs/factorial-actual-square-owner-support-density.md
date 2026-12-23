@@ -26,7 +26,7 @@ All logarithms are natural and the expression is used only for sufficiently larg
 - \(L_c<1\) suffices for infinitely many squarefree rows, indeed positive lower density;
 - failure of fixed-shift squarefree infinitude, or even zero natural density of squarefree rows, forces \(L_c\ge1\).
 
-No estimate for the unrestricted actual support function \(W_c\) is supplied. The coefficient one comes from the balance of a fixed-prime ordinary fibre bound and the large-prime square-contact spacing bound; it is not an optimality assertion about the true support.
+No estimate for the unrestricted actual support function \(W_c\) is supplied. Sections 6–8 sharpen this baseline: the unconditional coefficient is at most 0.77234 in the squarefree case, and the checked-abc combined coefficient is approximately 0.675308. A weaker weighted-liminf support condition suffices for upper (rather than lower) natural density of good rows. The coefficient one comes from the balance of a fixed-prime ordinary fibre bound and the large-prime square-contact spacing bound; it is not an optimality assertion about the true support.
 
 ## 1. Internal primes and two actual fixed-prime contact bounds
 
@@ -408,3 +408,174 @@ if(sum*100000n>=77234n*(3n*N0*Q0)) throw Error("not below .77234");
 ~~~
 
 No numerical claim about the exact limiting value of \(C_*\) is required or made. This hierarchy gives a uniform improvement of the actual exterior support density criterion solely from true prime-power contacts and consecutive-product arithmetic; it does not bound the support function itself or establish squarefree infinitude.
+
+## 7. Combined adjacent-block and abc spacing coefficient
+
+The consecutive-product comparison in the preceding section and the individual-gap radical estimate (A5) can be combined on the *same adjacent pair*, rather than taking the weaker minimum of the two independent occupancy estimates. This gives a further conditional improvement to the critical constant.
+
+Continue with \(r\ge2\), \(X\le n<2X\), \(T=\log p\ge X^{1/3}\), \(v=\log X\), \(a=\log T/v\), and fixed \(\tau>0\) in the abc input. For convenience define
+\[
+ b_\tau(a)=\max\left(r,\frac{r-1}{1-a+\tau}\right).
+\]
+By (A3)–(A5), every gap between consecutive actual depth-\(r\) contacts at this prime has
+\[
+                  h\ge (b_\tau(a)-o(1))T/v ,
+\tag{C1}
+\]
+uniformly over the relevant heights \(a\le1+O(\log v/v)\), since \(\tau>0\) is fixed. The same bound holds for the next gap \(k\).
+
+As in the unconditional adjacent-gap argument, the two corresponding products \(R_1,R_2\) of consecutive integers both equal \(1\) modulo \(p^r\). They are distinct by Erdős–Selfridge, since equality would make their combined consecutive product a perfect square. Their difference is divisible by \(p^r\) and by \(\min(h,k)!\), and the latter is coprime to \(p\) (physical rows remain strictly below the prime). Consequently
+\[
+ rT+\log(\min(h,k)!)\le \log|R_1-R_2|
+                    \le \max(h,k)\log(2X).
+\]
+Using \(\log\min(h,k)\ge\log T-\log v+O_r(1)\) by the trivial individual bound, Stirling gives
+\[
+ \max(h,k)\ge (r-o(1))T/v
+                    +(a-o(1))\min(h,k).
+\tag{C2}
+\]
+The errors in this last expression have constants independent of the particular gaps. The coefficient \(a-o(1)\) is positive for large \(X\) since \(a\ge1/3\). Apply (C1) to the minimum gap on the right of (C2); since \(b_\tau\) is uniformly bounded for fixed \(\tau\), it follows that the sum of any two adjacent gaps is at least
+\[
+                   (r+(1+a)b_\tau(a)-o(1))\,T/v .
+\tag{C3}
+\]
+Pair the consecutive actual gaps disjointly. Their total span is at most \(X\), and if \(J_p\) is the number of actual contacts there are \(\lfloor(J_p-1)/2\rfloor\) pairs. Hence we obtain the uniform occupancy bound
+\[
+ J_p\le 2+\frac{Xv}{T}\bigl(G_{r,\tau}(a)+o(1)\bigr),\qquad
+ G_{r,\tau}(a)=\frac{2}{r+(1+a)b_\tau(a)} .
+\tag{C4}
+\]
+The additive constant two is harmless both for the pointwise critical support result and the logarithmic averages below. The weight \(G_{r,\tau}(a)\) is positive, nonincreasing and Lipschitz on the relevant range for fixed \(\tau\), so the same partial summation in Section 5 applies. First take the dyadic limsup, then send the fixed \(\tau\downarrow0\). We obtain
+\[
+ \limsup_{X\to\infty}
+ \frac{\#\{X<n\le2X:\exists p>n,\ p^r\mid n!+c\}}{X}
+ \le\min(1,K_r^* L_{c,r}),
+\quad
+ K_r^*=\int_{1/3}^{1}\frac{2\,da}
+  {a^2\{r+(1+a)\max(r,(r-1)/(1-a))\}} .
+\tag{C5}
+\]
+Uniform dyad decomposition gives the same upper bound on the bad natural-density limsup for \(r\)-power-free \(c\), with the same conditional meaning as Section 5.
+
+The new conditional constant has explicit values:
+\[
+ K_2^*=\frac76+\frac14\log\frac57-\frac49\log\frac52,
+\qquad
+ K_r^*=\frac4{2r-1}
+       -\frac{2(2r-2)}{(2r-1)^2}
+                \log\frac{6r-4}{2r-2}\quad(r\ge3).
+\tag{C6}
+\]
+For the evaluation, the switch between the two choices of \(b(a)\) is at \(a=1/r\). For \(r=2\), the integrand is \(1/[a^2(2+a)]\) on \([1/3,1/2]\), with antiderivative \(-1/(2a)+(1/4)\log((a+2)/a)\). On \([1/2,1]\) the integrand is \(2(1-a)/[a^2(3-a)]\). For \(r\ge3\) this same latter pattern with \(3\) replaced by \(A=2r-1\) holds on the full range; its antiderivative is
+\[
+ -\frac2{Aa}-\frac{2(A-1)}{A^2}\log\frac{a}{A-a}.
+\]
+These yield (C6). In particular \(K_2^*\) is about \(0.675\), giving a conditional positive lower density of fixed squarefree factorial rows if \(L_{c,2}<1/K_2^*\) (about \(1.48\)). This improves the previous abc-only coefficient \(3/2-\log2\) and the unconditional adjacent-block coefficient. No sparsity estimate for the actual support is established.
+
+For comparison with the dyadic block hierarchy, the abc initial lower bound \(b(a)\) and the first pair yield lower bound \(A_1=r+(1+a)b(a)\) on the normalized two-gap sum. This is already at least the hierarchy's stabilization threshold \(r/(1-a)\): when \(a\ge1/r\), subtracting that threshold gives \(((r-1)-a)/(1-a)\ge0\); when \(a\le1/r\le1/2\), the assertion is \((2+a)(1-a)\ge1\). Further dyadic grouping therefore gives no additional gain in this combined conditional argument.
+
+## 8. Weighted-liminf support condition sufficient for infinitely many good rows
+
+The pointwise limsup condition on \(W_{c,r}(Y)\) can be replaced by a weaker averaged support condition, at the cost of a conclusion about upper, rather than lower, natural density of the good rows.
+
+Fix \(r\ge2\) and an \(r\)-power-free nonzero integer \(c\). Use the same set \({\cal W}_{c,r}\) of actual exterior depth-\(r\) owner primes, and omit the finitely many primes with \(\log\log p\le1\) from the following weighted sum. Put
+\[
+ L^{\rm av}_{c,r}
+ =\liminf_{Y\to\infty}
+   \frac{ \displaystyle\sum_{\substack{p\in{\cal W}_{c,r},\ p\le Y\\
+                              \log\log p>1}}
+                     \frac{\log\log p}{\log p}}
+        {\log\log\log Y}.
+\tag{B1}
+\]
+The same theorem holds if a larger fixed support set is used in place of \({\cal W}_{c,r}\). There is no estimate for (B1) supplied here.
+
+Let \(K_r^{\rm uncond}=C_*/r\) denote the limiting unconditional adjacent-block hierarchy coefficient in Section 6, and \(K_r^*\) the combined conditional coefficient (C5). The upper natural density of \(r\)-power-free \(n!+c\) is at least
+\[
+              \max(0,1-K_r^{\rm uncond} L^{\rm av}_{c,r})
+\tag{B2}
+\]
+unconditionally; with the named checked rational abc input of Section 5 this improves to
+\[
+              \max(0,1-K_r^* L^{\rm av}_{c,r}).
+\tag{B3}
+\]
+Thus the conditions \(L^{\rm av}_{c,r}<1/K_r^{\rm uncond}\) unconditionally, or \(L^{\rm av}_{c,r}<1/K_r^*\) under that input, suffice for infinitely many good rows, even if the weighted support series itself diverges. The stronger upper bound on the **upper** density of bad rows in preceding sections required a pointwise limsup hypothesis; we do not draw that conclusion under (B1).
+
+For comparison, a bound \(W_{c,r}(Y)\le C\log Y/(\log\log Y)^2\) for all large \(Y\) implies \(L^{\rm av}_{c,r}\le C\) by partial summation. The same leading constant occurs for the averaged criterion, but (B1) allows highly oscillatory support growth.
+
+### Proof by averaging over the logarithmic row scale
+
+Write \(u_p=\log\log p\), \(\omega_p=u_p e^{-u_p}\) (so \(\omega_p=\log\log p/\log p\)), and
+\[
+ \Omega(U)=\sum_{\substack{p\in{\cal W}_{c,r}\\1<u_p\le U}}\omega_p .
+\]
+Then \(L^{\rm av}_{c,r}=\liminf \Omega(U)/\log U\). If this is infinite the claimed lower bounds are trivial. Otherwise take a sequence \(V\to\infty\) realizing the liminf, writing \(C_{\rm av}=L^{\rm av}_{c,r}\); along this sequence
+\(\Omega(V)\le(C_{\rm av}+o(1))\log V\).
+
+Let \(v\) be a real variable and put \(X=\exp v\). Count exterior depth-\(r\) contacts in the real dyad \(X<n\le2X\), normalized by its length \(X\). We average over
+\[
+ \mathcal I_V=[v_0,v_1],\quad
+ v_0=\exp(\sqrt{\log V}),\qquad v_1=V/2
+\]
+with measure \(dv/v\). Its total measure is \(\mathcal L_V=\log(v_1/v_0)=(1+o(1))\log V\). All row counts at real endpoints can be replaced by counts at neighboring integer endpoints with normalized error \(O(1/X)\), uniform here.
+
+The elementary fibre estimate and the spacing calculation from Section 2 apply with the same cutoff \(T_0=X^{1/3}=\exp(v/3)\) in \(T=\log p\). The largest possible actual \(T\) in the dyad is at most a fixed constant times \(X\log X/r\), so every possible high owner obeys \(u_p\le v+\log v+C_r\) for some fixed \(C_r\). In our averaging interval this is below \(V\) for large \(V\).
+
+**Low-height contribution.** The uniform fibre estimate \(O(X^{2/3})\) gives a normalized upper bound of \(O(e^{-v/3}M(e^{v/3}))\), where \(M(T)=W_{c,r}(\exp T)\). Since \(u e^{-u}\) decreases for \(u>1\),
+\[
+ M(e^w)\le O(1)+\frac{e^w}{w}\Omega(V)
+ \qquad(1<w\le V).
+\]
+Indeed each counted prime with \(1<u_p\le w\) has weight at least \(w e^{-w}\), and the excluded small-prime set is finite. Apply this at \(w=v/3\) to see that the low contribution is bounded by
+\[
+ O(e^{-v/3}+\Omega(V)/v)=o(1)
+\]
+uniformly on \(\mathcal I_V\), since \(v\ge v_0\gg\log V\).
+
+**High-height spacing.** Without abc use any fixed finite-depth adjacent-block hierarchy from the earlier section, with spacing kernel \(g(a)=1/(r g_j(a))\) for a fixed hierarchy depth \(j\) (and later let the hierarchy depth increase). With checked abc use the combined kernel \(g(a)=G_{r,\tau}(a)\) of (C4), for fixed \(\tau>0\). In both cases there is a fixed constant \(C_0\) (depending on the chosen finite hierarchy depth or absolute in the paired conditional case) such that the normalized contribution of each high owner is at most
+\[
+ C_0 e^{-v}+v e^{-u_p}\bigl(g(u_p/v)+o(1)\bigr),
+ \qquad v/3<u_p\le v+\log v+C_r .
+\tag{B4}
+\]
+The error is uniform for \(v\to\infty\) with fixed \(r,\tau,c\). Multiple contacts of a prime are included in (B4), and summing over different primes overcounts rather than undercounts nonsquarefree rows.
+
+The integrated contribution of the additive \(C_0 e^{-v}\) terms in (B4) is \(o(\mathcal L_V)\). To see this, enlarge the integration for each fixed prime to all \(v\in\mathcal I_V\) with \(u_p\le v+\log v+C_r\). For \(u_p\) sufficiently large let \(b>0\) solve \(b+\log b+C_r=u_p\), so such \(v\) are at least \(b\). Then
+\[
+ \int_{v\ge b}\frac{e^{-v}}v\,dv\le e^{-b}/b=e^{C_r-u_p}.
+\]
+The bounded set of smaller \(u_p\) causes no problem. Summing over \(u_p\le V\) shows that the integrated additive contribution is \(O(1+\sum_{1<u_p\le V}e^{-u_p})=o(\log V)\): for any fixed \(U_0>1\), the part below \(U_0\) is finite and the part above it is at most \(\Omega(V)/U_0\); divide by \(\log V\) and let \(U_0\to\infty\).
+
+For the main spacing terms, interchange the finite sums and the integrals. A prime counted in (B4) has \(v\le3u_p\) and \(v\ge u_p-O(\log u_p)\) (use \(v\le3u_p\) in the upper condition). It also has \(u_p>v_0/3\to\infty\). Its integrated contribution is therefore at most
+\[
+ \begin{aligned}
+ e^{-u_p}\int_{u_p-O(\log u_p)}^{3u_p}g(u_p/v)\,dv
+ &=\omega_p
+    \int_{1/3}^{\,1+O(\log u_p/u_p)}
+                         g(a)a^{-2}\, da\\
+ &\le \omega_p\left(\int_{1/3}^{1}g(a)a^{-2}\,da+o(1)\right).
+ \end{aligned}
+\tag{B5}
+\]
+Here the extra range above 1 is \(o(1)\) uniformly over the actual primes in the sum, and \(g\) is bounded and nonnegative there (fixed \(\tau>0\) in the abc case). The same calculation with \(g\equiv1\) bounds the integrated uniform-error contribution in (B4) by \(o(\Omega(V))\). Thus, after dividing by \(\mathcal L_V\), the mean dyadic bad-row fraction is at most
+\[
+ (C_{\rm av}+o(1))\int_{1/3}^{1}g(a)a^{-2}\,da+o(1).
+\tag{B6}
+\]
+Internal primes do not matter for sufficiently large rows because \(c\) is \(r\)-power-free, as before.
+
+In the unconditional case take the finite hierarchy depth \(j\) to infinity after the liminf subsequence; its integral decreases to \(K_r^{\rm uncond}\) by bounded convergence on \([1/3,1]\). In the conditional case send \(\tau\downarrow0\) after taking the liminf subsequence; the integral then tends to \(K_r^*\) by (C5)–(C6).
+
+### From averaged dyads to upper natural density
+
+Equation (B6) directly yields infinitely many dyads with a positive good-row fraction when its limiting upper bound is below one. One can also transfer its full coefficient to the upper natural density of good rows, not just half that coefficient.
+
+For real \(x>0\), let \(A(x)=x^{-1}\#\{1\le n\le x:n!+c\text{ not }r\text{-power-free}\}\). Let \(D(v)\) be the bad-row fraction of the dyad \((e^v,2e^v]\), normalized by \(e^v\). Then exactly
+\[
+                    2A(2e^v)=A(e^v)+D(v).
+\]
+Since \(0\le A(x)\le1\), replacing \(v\) by \(v+\log2\) changes the integral of \(A(e^v)\) over \(\mathcal I_V\) with measure \(dv/v\) by \(O(1/v_0)\): the endpoint changes cost \(O(1/v_0)\), and on the common interval the shifted weight differs by \(O(v^{-2})\). Integrating the exact identity therefore shows that the integral averages of \(A(e^v)\) and \(D(v)\) differ by \(O(1/(v_0\mathcal L_V))=o(1)\). By (B6) there are arbitrarily large prefixes with bad fraction at most \(C_{\rm av}K_r^{\rm uncond}+o(1)\), or \(C_{\rm av}K_r^*+o(1)\) under the abc input and a diagonal choice of the finite hierarchy depth or of \(\tau\). This proves (B2) and (B3).
+
+No assertion is made about the lower natural density without the stronger pointwise support condition. In particular the theorem does not claim an upper bound on the actual square-owner support or itself solve the fixed-shift problem.
