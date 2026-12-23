@@ -18,11 +18,11 @@ where \(\omega\) counts distinct prime divisors. This includes the corresponding
 
 | Branch, always with (1) | Additional condition | Integer-row cutoff | Prime-row cutoff |
 |---|---|---|---|
-| Ordinary, by prime size | \(k\le p^\alpha,\ 0<\alpha<1/2\) fixed | \(p\le o(X(\log X)^{1+\Delta})\) | \(p\le o(X(\log X)^\Delta)\) |
+| Ordinary, by prime size | **None** (Section 7) | \(p\le o(X(\log X)^{1+\Delta})\) | \(p\le o(X(\log X)^\Delta)\) |
 | Ordinary, by **true lifted period** | \(k\le p^\alpha,\ 0<\alpha<1/3\) fixed | \(pd\le o(X^2(\log X)^{2+2\Delta})\) | \(pd\le o(X^2(\log X)^{2\Delta})\) |
 | Nonordinary, by **true tame period** | \(k\le p^\alpha,\ 0<\alpha<1/4\) fixed | \(d\le o(X(\log X)^{1+\Delta})\) | \(d\le o(X(\log X)^\Delta)\) |
 
-Here the little-oh cutoffs mean any positive functions bounded by the displayed scales times a quantity tending to zero. All constants may depend on the fixed bases, \(a,\alpha\), and not on the prime's height. There is **no smooth-residual-index restriction**, and no upper bound on the index \(j=(p-1)/\operatorname{ord}_p(-c)\) of the target. The second row gives logarithmically growing multiples of the quadratic lifted-period scale on prime rows, whereas a general smooth-index quadratic-period cutoff has only a fixed constant. The third row bounds the common-Wieferich branch directly by its true square-hit period, with no separate height cutoff. Section 5 below gives the complementary high-complexity branch with a further positive gain. Typical rank complexity, higher indices, and the untruncated high tail remain open. None of these estimates excludes all square owners on a row.
+Here the little-oh cutoffs mean any positive functions bounded by the displayed scales times a quantity tending to zero. All constants may depend on the fixed bases, \(a,\alpha\), and not on the prime's height. There is **no smooth-residual-index restriction**, and no upper bound on the index \(j=(p-1)/\operatorname{ord}_p(-c)\) of the target. The second row gives logarithmically growing multiples of the quadratic lifted-period scale on prime rows, whereas a general smooth-index quadratic-period cutoff has only a fixed constant. The third row bounds the common-Wieferich branch directly by its true square-hit period, with no separate height cutoff. Section 5 below gives the complementary high-complexity branch with a further positive gain. Section 7 removes the base-index restriction in the first row, and gives unconditional large-index height and lifted-period cutoffs without a rank-complexity restriction. Section 6 gives an unconditional separate unequal-order endpoint on prime exponents, with an additional radical-deficit sharpening under the explicitly named rational abc conjecture. Typical rank complexity, higher indices, and the untruncated high tail remain open. None of these estimates excludes all square owners on a row.
 
 ## 1. A mixed Kummer count using only the base index
 
@@ -78,7 +78,7 @@ The function \(f(k)=(k/\varphi(k))^{1+\theta}\) has bounded mean, since its divi
 
 ## 3. Ordinary-owner prime and period counts
 
-If \(0<\alpha<1/2\), sum (2) through \(k\le O(P^\alpha)\), with \(\beta>0\) sufficiently small that \(1/2+\alpha+2\beta<1\). By (3) and a power-saving remainder, the count of candidate primes in one dyad is \(O(P/(\log P)^{1+\Delta})\). Summing dyads up to \(Y\) gives \(O(Y/(\log Y)^{1+\Delta})\). This proves the candidate height count used in the first row.
+If \(0<\alpha<1/2\), sum (2) through \(k\le O(P^\alpha)\), with \(\beta>0\) sufficiently small that \(1/2+\alpha+2\beta<1\). By (3) and a power-saving remainder, the count of candidate primes in one dyad is \(O(P/(\log P)^{1+\Delta})\). Summing dyads up to \(Y\) gives \(O(Y/(\log Y)^{1+\Delta})\). This proves the candidate height count for the small-index portion of the first row; Section 7 handles the remaining indices.
 
 For the period cutoff put \(T=U^2\). Its condition \(pd=p(p-1)/k\le U^2\) imposes \(k\gg (P/U)^2\), in addition to \(k\le O(P^\alpha)\); hence necessarily \(P\ll U^{2/(2-\alpha)}\). Summing the first term of (2) over \(k\gg (P/U)^2\) gives
 \[
@@ -121,7 +121,7 @@ For prime rows with \(d\le X/2\), the hit class must be reduced because \(n>X\) 
 \]
 The dyadic harmonic sum costs \(O(\log\log X)\); the top interval uses \(\log2\). Finally \(d>X/2\) can hit at most three rows per prime, and (4) bounds their number through the rank cutoff by \(O(T/(\log T)^{1+\Delta})\). This is \(o(X/\log X)\) at the table's prime-row cutoff for \(d\), completing the proof.
 
-All these bounds use actual ordinary or nonordinary hit periods and a rank-conditioned candidate count. They are not results about the unrestricted typical-complexity rank, and they do not transfer the dependent identities \(d\mid n\) or \(\Omega(d)\le\Omega(n)\) to an independent fixed target.
+These bounds, extended to all indices for the first row in Section 7, use actual ordinary or nonordinary hit periods and a rank-conditioned candidate count. They are not results about the unrestricted typical-complexity rank, and they do not transfer the dependent identities \(d\mid n\) or \(\Omega(d)\le\Omega(n)\) to an independent fixed target.
 
 ## 5. High rank complexity
 
@@ -167,3 +167,56 @@ For the ordinary lifted-period count with \(pd\le U^2\), \(p\asymp P\) forces \(
 The displayed inequality follows by the separate cases \(P\le U\) and \(P>U\), using \(\max(a,b)^2\ge ab\). The dyadic sum is \(O(U/\log^{1+\Delta_b}U)\); the large-\(k\) error sums to at most \(U^{2(1/2+\alpha)/(2-\alpha)}(\log U)^{O(1)}\), a power saving for \(\alpha<1/3\).
 
 For the common nonordinary branch with \(d\asymp D\), use \(p=kd+1\asymp kD\), \(k\ll D^\kappa\), \(\kappa=\alpha/(1-\alpha)\). Since \(\log(kD)\asymp\log D\), the small-index main terms sum to \(O(D/\log^{1+\Delta_b}D)\) by \(\sum 1/(k\phi(k))<\infty\); small-index errors cost \(D^{3/4+o(1)}\). The large-index main terms sum to \(O(D/\log^{1+H}D)\) by the tail \(\sum F(k)/k^2\); large-index errors are \(O(D^{1/2+3\kappa/2}(\log D)^C)\), a power saving for \(\alpha<1/4\). This proves the same three count estimates with \(\Delta_b\) in place of \(\Delta\). All weighted period sums, reduced prime class restrictions, and integer or prime row transfers in Sections 3–4 then apply verbatim. The theorem bounds the upper complexity tail only; it does not bound the typical-complexity band or remove the residual-index hypotheses. In particular it is not a proof of fixed-shift squarefree infinitude.
+
+## 6. An unconditional unequal-order exclusion on prime exponents
+
+The previous restrictions are not needed for one particular branch on prime rows, where the base and target have different ranks. This observation improves the direct tame-period endpoint for this branch alone.
+
+Retain the notation \(d=\operatorname{ord}_p A\), and put \(e=\operatorname{ord}_p(-c)\). Let \(n\) be prime, \(X<n\le2X\), for sufficiently large \(X\). Suppose \(p^2\mid A^n+c\). Then \(p\nmid Ac\), and \(p\ne n\): Fermat would otherwise give \(p\mid A+c\), a fixed nonzero integer by multiplicative independence. More generally for any depth \(h\ge2\) attained by this owner,
+\[
+ \operatorname{ord}_{p^h}(-c)=
+ \frac{\operatorname{ord}_{p^h}(A)}
+ {\gcd(n,\operatorname{ord}_{p^h}(A))}.
+\]
+In particular \(e=d/\gcd(n,d)\); the two lifted orders have the same \(p\)-part because \(p\ne n\). Thus an ordinary square owner is ordinary for both bases, and a nonordinary square owner is Wieferich for both.
+
+If \(d\ne e\), primality of \(n\) forces \(d=ne\). The prime \(p\) uniquely determines \(n=d/e\) and satisfies \(p\ge d+1>X\). For any \(L\ge1\), consider this unequal-order branch with \(d\le XL\). Then \(e<L\), and each of its distinct owner primes divides the nonzero integer
+\[
+ \prod_{1\le m\le L}|(-c)^m-1| .
+\]
+The log of this product is \(O_c(L^2)\), so it has only \(O_c(L^2/\log X)\) distinct prime factors larger than \(X\). Since each such prime can hit at most one of these prime rows, the number of prime rows with this type of actual owner is
+\[
+ O_c(L^2/\log X).
+\]
+Consequently, with no ERH, complexity or residual-index assumption, the unequal-order branch has relative density zero through \(d\le o(X^{3/2})\). This also holds through \(p\le o(X^{3/2})\) and through ordinary true lifted periods \(pd\le o(X^3)\), since \(d<p\) and \(d^2<pd\).
+
+Under the additionally named rational abc conjecture, an actual nonordinary square owner in the branch gives \(p^2\mid(-c)^e-1\) (equal rank \(e\) modulo \(p\) and \(p^2\) for the target). The coprime abc equation with the two terms \(|c|^m\) and \(1\) gives
+\[
+ \log\frac{|(-c)^m-1|}{\operatorname{rad}|(-c)^m-1|}=o_c(m)
+ \qquad(m\to\infty).
+\]
+Summing over \(m\le L\) shows that the product of distinct owner primes from this nonordinary branch has log \(o_c(L^2)\) as \(L\to\infty\): every such prime contributes its log to at least one of the radical deficits. Hence the prime-row loss is \(o_c(L^2/\log X)\), extending the nonordinary unequal-order cutoff to \(d\le C X^{3/2}\) for every fixed \(C\), or \(d\le X^{3/2}f(X)\) for some unspecified \(f(X)\to\infty\) chosen sufficiently slowly under the named conjecture.
+
+This entirely excludes neither the equal-order branch \(d=e\) nor unequal-order owners above these cutoffs. In particular, prime exponents cannot be treated as a proof of fixed-shift squarefree infinitude.
+
+## 7. Removing the base-index restriction in the ordinary height cutoff
+
+The first row of the theorem, based on prime height \(p\), actually needs **no restriction at all on \(k\)**, in either the low- or high-complexity branch. This follows by combining the preceding counts with a purely elementary independent-base rank bound.
+
+For \(P\ge3,\ D\ge1\), the number of supporting primes \(p\in[P,2P]\) of rank \(d\le D\) is
+\[
+ O_{A,c}(D^{3/2}/\log P). \tag{5}
+\]
+Indeed take \(M=\lceil\sqrt D\rceil\). The \((M+1)^2>D\) elements \(A^u(-c)^v\) for \(0\le u,v\le M\) all lie in one subgroup of order \(d\le D\), so two agree modulo \(p\). This makes \(p\) divide the numerator of \(A^i(-c)^j-1\) for a nonzero pair \((i,j)\) with \(|i|,|j|\le M\). By independence in absolute value each numerator is a nonzero integer of absolute value at most \(\exp(O_{A,c}(M))\). The product of their absolute values has log \(O_{A,c}(M^3)\). Its distinct prime factors in \([P,2P]\) each contribute at least \(\log P\), proving (5).
+
+Choose a fixed \(\alpha_0\) between \(1/3\) and \(1/2\). On \(k\le p^{\alpha_0}\), the lower- and upper-complexity sieve counts from Sections 2–3 and 5 give the height bounds already proved. On \(k>p^{\alpha_0}\), we have \(d\ll P^{1-\alpha_0}\); (5) bounds the count by \(O(P^{3(1-\alpha_0)/2}/\log P)\), a power saving, regardless of rank complexity. Therefore the total height count in either atypical complexity branch is still \(O(Y/(\log Y)^{1+\Delta_*})\), with \(\Delta_*=\Delta\) or \(\Delta_b\), without bounding \(k\).
+
+The multiplicity transfer also holds without a \(k\) restriction. On dyadic \(p\asymp P\) with \(d\ge P^{1/2}\), the sum of \(1/(pd)\) is \(O(P^{-1/2})\), even using the trivial prime count \(O(P)\). On dyadic ranks \(D\le P^{1/2}\), use (5) to bound that sum by \(O(D^{1/2}/(P\log P))\); the geometric sum over ranks gives \(O(P^{-3/4}/\log P)\). This proves the convergent ordinary weight tail, and adding \(O(\log\log P)\) gives the same for \(1/\varphi(pd)\). For prime rows \(p\le X^{1/5}\) the reduced-class Brun–Titchmarsh argument applies as before. For \(p>X^{1/5}\), the sum of \(X/(pd)\) is \(O(X^{9/10})\), so only the endpoint count remains. Thus the integer and prime height cutoffs hold in full generality for these atypical ranks.
+
+The same rank bound yields a separate unconditional large-index branch, even for typical rank complexity. Suppose \(k\ge p^\alpha\) for a fixed \(1/3<\alpha<1\). The candidate height count through \(Y\) is \(O(Y^{3(1-\alpha)/2}/\log Y)\). Consequently ordinary owners in this branch on integer rows through height \(p\le o((X\log X)^{2/(3(1-\alpha))})\), or on prime rows through \(p\le o(X^{2/(3(1-\alpha))})\), have the same vanishing two-limit upper proportion.
+
+For lifted period \(pd\le U^2\) the rank is bounded by \(\min(O(P^{1-\alpha}),U^2/P)\). Its upper bound balances at \(P\asymp U^{2/(2-\alpha)}\), so dyadic summation of (5) (geometric decay away from this balance, and \(\log P\asymp\log U\) near it) gives
+\[
+ O\left(U^{3(1-\alpha)/(2-\alpha)}/\log U\right)
+\]
+candidate primes. This yields the unconditional ordinary true-period cutoffs \(pd\le o((X\log X)^{2(2-\alpha)/(3(1-\alpha))})\) on integer rows and \(pd\le o(X^{2(2-\alpha)/(3(1-\alpha))})\) on prime rows in that large-index branch. For \(\alpha>1/2\) these exceed the respective quadratic scales even on prime rows. The intermediate ranges of index and typical complexity, and unbounded owner heights, are not thereby settled.
