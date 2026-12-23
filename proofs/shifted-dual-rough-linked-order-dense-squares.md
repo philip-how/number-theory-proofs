@@ -294,3 +294,95 @@ If at such a row \(e_*/h>1\), the exact valuation identity gives \(e_*/h=u\), he
                       H=o((X/Q)\sqrt{S_3 L}),
 \]
 again a rank horizon of size \(X^{3/2-o(1)}\) for subpower loss. This is the auxiliary version of Section 5 and is independent of the prime-count hypothesis for common-Wieferich primes. No simultaneous primality of \(u,n,(n+1)/2\) is asserted.
+
+## 8. Prime-neighbor screens at subpower roughness and logarithmic common-Wieferich rank gaps
+
+The three separate prime-neighbor variants in Sections 5 and 7 can also be imposed at
+\[
+                 z=\exp(L^\delta),\qquad 0<\delta<1
+\]
+fixed, so the earlier restriction to power-rough rows is unnecessary. This additionally admits the logarithmic rank-gap families with small positive decay exponents, which were too weak for the power-rough raw multiplicity estimate.
+
+Keep \(Q,E_Q,L\) as above. For the prime \(n\), or prime \(r=(n+1)/2\), families of Section 5, the new count scale is
+\[
+             S_P=\frac{XE_Q^2}{Q L\log z}
+                     =\frac{XE_Q^2}{Q L^{1+\delta}}.          \tag{18}
+\]
+For the triple-rough prime \(u=(n-1)/Q\) family of Section 7, it is
+\[
+             S_{3,P}=\frac{XE_Q^2}{Q L(\log z)^2}
+                     =\frac{XE_Q^2}{Q L^{1+2\delta}}.         \tag{19}
+\]
+The same lower sieve constructions prove \(\gg S_P\) and \(\gg S_{3,P}\) respective rows: level \(X^{1/4}\) now has sieve parameter \((\log X)/(4\log z)\to\infty\); the same unconditional Bombieri–Vinogradov remainder estimates and prime-sieve product comparisons hold, including the weighted \(2^{\omega(k)}\) remainder argument for prime \(u\). Squarefree loss \(O(X/z+\sqrt X)\) and the corresponding bound for \(u\) are negligible at all these scales.
+
+For each of the three separate variants the ordinary screens of Section 2, strict rank-gap common-Wieferich screens of Sections 3 and 6, auxiliary large-order condition where specified there, and rank-independent small-target screens of Sections 4 and 7 remain valid, replacing \(S\) or \(S_3\) by the appropriate prime count (18) or (19). The actual linked first-power rank endpoints of Sections 5 and 7 become
+\[
+ H=o(X\sqrt{S_P L})\quad\text{or}\quad
+ H=o((X/Q)\sqrt{S_{3,P}L}),
+\]
+respectively, still of size \(X^{3/2-o(1)}\) for subpower loss.
+
+More substantially, take any prescribed common-Wieferich family with the logarithmic rank count \(N(D)\ll D/(\log(2D))^{1+\Delta}\), fixed \(\Delta>0\). Choose \(2c_Q<\Delta\). The rank screens of Sections 3 and 6 now extend to the prime \(n\) and prime \(r\) families whenever \(0<\delta<\Delta\), and to the prime \(u\) family whenever \(0<2\delta<\Delta\). The respective rank horizons are
+\[
+                 d\le o(S_P L^{1+\Delta})
+       \quad\text{or}\quad d\le o(S_{3,P}L^{1+\Delta}).        \tag{20}
+\]
+The nontrivial linked-drop hypothesis may instead be dropped entirely at the same small growing lower-rank cutoff \(D_0=\exp((\log L)^{a_0})\), \(2c_Q/\Delta<a_0<1\), as in Section 6. This is in particular a transfer of rank-gap counts with arbitrarily small fixed \(\Delta>0\) to genuine prime exponent rows (previously the fixed power-rough variant needed \(\Delta>2\)). No reciprocal-order condition or phase-distribution hypothesis is added where it was not present before.
+
+### The mixed-threshold sieve upper bound
+
+Fix \(0<\xi<1\) once and choose a fixed sufficiently small \(\eta>0\). Put \(w=X^\eta\); eventually \(w>z\). Use Rosser upper sieve level \(D_s=X^{(1-\xi)/2}\), with \(s=\log D_s/\log w=(1-\xi)/(2\eta)\) above the fixed dimension upper-sieve limit. We sieve the prime variable itself up to \(w\), while the rough neighbor or neighbors are sieved only up to \(z\). The resulting multiplicative weights have dimension at most 2 or 3, uniformly in the changing threshold and all omissions. The bounds under conditions (1.2)–(1.3) of Iwaniec's Rosser sieve apply by the same full-prime Mertens products as before. Here is the explicit projection in each case.
+
+For prime \(n\), handle a compatible actual class \(n\equiv a\bmod T\), \(n\equiv1\bmod Q\), where \(h=(T,Q)\) and \(M=TQ/h\). At odd primes \(\ell<z\) not dividing \(M\), the forbidden residues of \(n\) and \(n+1\) are 0 and \(-1\); at \(z\le\ell<w\) not dividing \(M\) only \(n\equiv0\bmod\ell\) is forbidden. At primes dividing \(M\) below a relevant threshold the fixed residue is safe for every surviving row, since the prime \(n\ge X>w\) and its neighbor is rough. The full sieve product before omitting any extra divisors of \(M\) is
+\[
+ \prod_{3\le\ell<z,\ \ell\nmid Q}(1-2/\ell)
+       \prod_{z\le\ell<w,\ \ell\nmid Q}(1-1/\ell)
+                    \asymp E_Q^2/(\log z\log w).
+\]
+For \(T\le X^\xi\), the progression has length \(X/M\ge X^{1-\xi-o(1)}\). Remainder sums are \(O(D_s\log(2D_s))\), negligible compared with its full product main term, which is at least \(X^{1-\xi-o(1)}/L^2\). Consequently the mixed upper sieve gives
+\[
+       \#\{\text{compatible prime-neighbor rows}\}
+          \ll S_P\,\frac hT\,P_T,
+ \qquad  P_T\ll(\log\log(3T))^2.                              \tag{21}
+\]
+Here \(P_T\) is the extra omitted-factor product: for \(\ell<z\) weight 2, for \(z\le\ell<w\) weight 1, over relevant prime divisors of \(T\) outside \(Q\), including each factor only once.
+
+For prime \(r=(n+1)/2\), the phase reduces to one residue \(r\bmod T'=T/(2,T)\) or none. Intersect \(r\equiv1\bmod Q/2\), putting \(h'=(T',Q/2)\). Then \(h'/T'\le 2h/T\). The progression has length \(\asymp Xh'/(Q T')\). The prime \(r\) is sieved up to \(w\), and the odd rough neighbor \(2r-1\) only up to \(z\); their residues 0 and \(2^{-1}\) are distinct at each included odd prime. All omitted prime factors beyond the anchor divide \(T'\mid T\), hence the same product bound applies. The anchor \(Q/2\) has the same prime factors as \(Q\) and the two lengths differ only by fixed constants. This proves (21) for this variant too.
+
+For prime \(u=(n-1)/Q\), the phase reduces to one residue in \(u\bmod T/h\) as in Section 7. Sieve \(u\) itself up to \(w\), and its two independent rough neighbors \(1+Qu,\ 2+Qu\) up to \(z\). At primes \(\ell<w,\ \ell\mid Q\) only the primal form has a forbidden residue \(u=0\); at odd \(\ell<z,\ \ell\nmid Q\) there are three distinct forbidden residues; above \(z\) there is only one. The full sieve product is therefore \(\asymp E_Q^2/[(\log z)^2\log w]\), since at primes of \(Q\) the dimension-three factors below \(z\) are replaced by single factors. It includes the parity condition at 2. Progression length \(Xh/(QT)\ge X^{1-\xi-o(1)}\) for \(T\le X^\xi\), and remainder \(O(D_s(\log(2D_s))^2)\) by the \(\tau_3\) bound, negligible relative to the main term \(X^{1-\xi-o(1)}L^{-3}\). Thus
+\[
+       \#\{\text{compatible prime-core rows}\}
+             \ll S_{3,P}\,\frac hT\,P'_T,
+              \qquad P'_T\ll(\log\log(3T))^3.                 \tag{22}
+\]
+The product is over omitted primes dividing \(T/h\), including primes of \(Q\) which divide \(T/h\), with weight 1 at such primes. This matches exactly the CRT pattern of Section 7. All estimates are uniform in the phase and period in the small-period range.
+
+For the rank-independent small-target screens, the added omitted factors in \([z,w)\) need not divide the applicable target order, because a large prime dividing the nontrivial linked drop can occur there. However their product is \(1+o(1)\) uniformly: the sum of reciprocals of prime factors of \(T\le X^\xi\) that are at least \(z\) is \(O(L/(z\log z))=o(1)\). Factors below \(z\) still divide the appropriate target order as proved in Sections 4 and 7. Thus the previous small-target bounds apply unchanged at these new subpower scales. All larger-period raw errors for those targets are still \(X^{1-\xi+o(1)}=o(S_P)\) or \(o(S_{3,P})\), because each target cutoff is \(X^{o(1)}\).
+
+### Logarithmic rank-gap common-Wieferich high periods: use Brun–Titchmarsh on the primal variable
+
+For \(T=d\le X^\xi\), equations (21)–(22) give exactly the previous proofs: either the actual linked drop forces \(d\ge z\), or the small growing cutoff \(D_0\) suffices, and the power of \(\log\log d\) in the product is harmless under \(2c_Q<\Delta\). The strict rank-gap and ordinary high-period contributions use the raw multiplicity bounds as before, since \(S_P,S_{3,P}=X^{1-o(1)}\). For the logarithmic rank gap, instead use prime Brun–Titchmarsh in the intermediate rank range \(d>X^\xi\), ignoring the rough-neighbor conditions, and then use the endpoint count.
+
+For prime \(n\), a nonreduced actual phase modulo \(d\) contains at most one prime in the interval. For prime \(r\), its reduced modulus is \(d'=d/(2,d)\), with \(\varphi(d')\ge\varphi(d)/2\); again a nonreduced class has at most one prime \(r\). Include such nonreduced counts in the family endpoint count. For reduced classes and ranks \(X^\xi<d\le X/4\), group by dyads \(X/2^{j+1}<d\le X/2^j\), \(j\ge2\). The prime interval length is \(\asymp X\) (at least \(X/2+O(1)\) for \(r\)), so Brun–Titchmarsh gives \(O(X/(\varphi(d)(j-1)))\) for either variable. Each such dyad has
+\[
+             \sum_{p:\ d\ {\rm in\ dyad}}\frac1{\varphi(d)}
+                     \ll\frac{\log L}{L^{1+\Delta}},
+\]
+because \(\log d\asymp L\) and \(d/\varphi(d)\ll\log\log(3d)\). Summing \(O(L)\) possible dyads with the harmonic denominator gives
+\[
+                   O(X(\log L)^2/L^{1+\Delta}).              \tag{23}
+\]
+Ranks \(d>X/4\) contribute at most a fixed number of rows per owner, hence are handled by the endpoint count. Bound (23) is \(o(S_P)\) when \(\delta<\Delta\); the remaining endpoint is \(o(S_P)\) through the horizon in (20).
+
+For prime \(u\), put \(U=X/Q\) (the prime interval has length \(U+O(1)\)). Again nonreduced phase in the modulus \(d/h\) contains at most one prime \(u\). If \(d/h>U/4\), each phase has \(O(1)\) rows. We handle all such phases, and all nonreduced ones, by the family endpoint count, irrespective of \(d\). For the remaining reduced phases with \(d/h\le U/4\), Brun–Titchmarsh gives
+\[
+ O\!\left(\frac{U}{\varphi(d/h)\log(Uh/d)}\right)
+       \ll\frac{X}{\varphi(d)\log(Uh/d)},
+\]
+since \(\varphi(d)\le h\varphi(d/h)\) and \(h\le Q\). For \(X^\xi<d\le U/4\), group by dyads \(U/2^{j+1}<d\le U/2^j\), \(j\ge2\), so \(\log(Uh/d)\ge j\log2\). The same weighted rank dyad bound applies, with \(\log d\asymp L\), and gives (23). For the range \(U/4<d\le X/4\), there are \(O(1+\log Q)\) dyads, and on the still-reduced retained phases \(d/h\le U/4\) implies \(\log(Uh/d)\ge\log4\). Their total is
+\[
+                  O(X(\log L)(1+\log Q)/L^{1+\Delta}),
+\]
+bounded by (23). Finally \(d>X/4\) implies \(d/h>U/4\), already included in endpoint count. The resulting high-rank loss is \(o(S_{3,P})\) whenever \(2\delta<\Delta\). This proves (20) in all three variants, without introducing an assumption that a phase is globally reduced or that \(Q\) is coprime to its true period.
+
+For concreteness, the [unconditional moderate residual-index estimate](shifted-powers-moderate-index-actual-phase-cutoffs.md), equation (2) with multiplicative rank 2 and any fixed \(0<\nu<1\), \(V(d)=(\log d)^\nu,\ i=(p-1)/d\) between \(V(d)\) and \(\log d/(\log\log d)^B\) (\(B>1\)), has precisely \(N(D)\ll D/(\log D)^{1+\nu}\). Thus all the actual common-Wieferich conclusions of this section hold for that rank menu with \(\Delta=\nu\), under no ERH. In particular they hold for fully primitive linked owners above the tiny growing rank lower cutoff of Section 6. This is a prescribed rank-index menu, not a statement about the unrestricted bounded index, large index, or enormous first-phase tail.
