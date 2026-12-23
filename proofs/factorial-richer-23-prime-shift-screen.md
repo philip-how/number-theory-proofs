@@ -83,3 +83,46 @@ The 20-factor shift at 300317111715189037349265434148618365 has now been certifi
 The 23-factor shift at 3016302457180156669634249798138452152803765 also has a [77-row consecutive ECPP certificate](../checks/factorial-c3016302457180156669634249798138452152803765-rows-77-ecpp.gp), with 202 stored certificates. The previously blocked row-70 composite splits into primes 2262789441114575503296786042465266051 and 1272218009769018168121214804685609180499421. Complete factorizations of rows 71–77 extend the prefix. SHA-256: `bf4705c3daef397eb5b11a72bbfb7da09ad7870bbe85680d6ed5169dd2558998`. Both static verifiers passed PARI/GP 2.17.2 and independent exact row-product and distinctness tests. These are finite prefixes, not proofs of all-good shifts.
 
 **Further certified extensions.** The same 20-factor shift is now certified through [86 consecutive rows](../checks/factorial-c300317111715189037349265434148618365-rows-86-ecpp.gp) (218 ECPP certificates, SHA-256 `f14e9e2b1e3344e0c36d97c4f7d8f455ef0c1463f4c212be5605cf44167f10b6`), and the 23-factor shift through [78 consecutive rows](../checks/factorial-c3016302457180156669634249798138452152803765-rows-78-ecpp.gp) (205 ECPP certificates, SHA-256 `0e28e86ff20dfcfd5749640a17b7a0488401ed7981e3a5ae2660bda88fed5681`). Both static GP checkers passed exact product, distinctness, ECPP and all internal-prime checks. The consecutive bounds at this cutoff are 86 and 78, respectively; later rows remain unconfirmed. The prior 93-row certificate at a different fixed shift remains our longer prefix.
+
+
+## Further high-richness family and exterior tail (23 December, later pass)
+
+The [G=127 generator](../checks/factorial-rich-23-prime-shift-screen.cpp) searches base products of at least 22 primes from 5 through 127, multiplied by one extra prime from 131 through 5,000,000. Of 2,182,396 bases and 348,482 multiplier primes, 50 base-factor grid hits pass the internal bank, 10 pass the finite prefix screen, and five pass all internal-prime tests. Each has exactly 23 distinct prime factors. The independent arbitrary-integer [positive candidate audit](../checks/factorial-rich-extended-positive-audit.py) checked all five, including 26,258,100 explicit modular recurrences. Their sorted output SHA-256 is `7bf61abdbf56f928d0f71ad2583f040bd225342b94c346c28fcbdef947fe263f`. One overlaps the previous 26 distinct candidates; four are new. The independent exact exterior screens through one million match on all four new candidates (sorted SHA-256 `2dee2b442e8a144b2cef20fd5b20bd9913bdf14c23878c202cc70101d01e50e4`). Three have witnesses with exact valuation two, listed as ((c,p,n,(n!+c)/p^2mod p)):
+
+```
+2806651636839826850456582310637205688990365 36587 607 30362
+20768406271788360630823524721428758504332733 55987 26396 22517
+1715449420586947490433303639235022970723865 694271 557000 583256
+```
+
+The fourth is the fixed shift `686217333099781537987111329723686751025765`, whose exact factorization is
+```
+5 · 13 · 19 · 23 · 29 · 31 · 37 · 41 · 43 · 47 · 59 · 61 · 67
+· 73 · 79 · 89 · 97 · 101 · 107 · 109 · 113 · 127 · 43189.
+```
+It has permanent internal clearance and no exterior square owner with prime at most one million, at any row. A [75-row ECPP certificate](../checks/factorial-c686217333099781537987111329723686751025765-rows-75-ecpp.gp) verifies complete exact products and factor distinctness for every row through 75, with 193 stored primality certificates and the internal-clearance check, SHA-256 `8387917c125c749449a5abe8f5fdfb68bd32ccbbc98b124f5d5df66386a2917a`. Together with the earlier 26 candidates, 14 of the resulting 30 distinct shifts pass the all-exterior screen through one million, two of them with 23 distinct prime factors.
+
+The earlier 21-factor shift `240537955151424498277660849213402209265` now has a [79-row consecutive static ECPP checker](../checks/factorial-c240537955151424498277660849213402209265-rows-79-ecpp.gp), 177 stored certificates, SHA-256 `bf8ab8fc591ae93e25c0fd9a353a907487a887d357a53a58e3f9d6be4cc64588`. The previous blocked row 74 splits into the prime factors `28721091372395418716990497` and `234743671810951691371755799211440077487649804534725640329`; rows 75 through 79 were then completely factored. Both static checkers passed PARI/GP 2.17.2 and independent exact product and distinctness checks.
+
+Separately, the 13 original rich survivors at one million, together with the two earlier shifts with certified prefixes 93 and 85, were tested directly at all possible exterior rows for all primes in the range (10^6<p\le2\cdot10^6). Exactly 70,435 primes and 105,363,356,464 pairs ((p,n)) were evaluated, with 13 of the 15 shifts surviving. The primary all-row output sorted SHA-256 is `e93ac4235079f4c46d56579856bf7f4eb37b524e02f60aee431620bd60b4fc95`. The two actual new exterior hits are:
+```
+9669477610035410263212802099596704427829 1408417 381304 159710
+24876786024893786790419948819665 1861897 1739425 1488563
+```
+Both witness valuations are exactly two by independent direct arithmetic modulo (p^3). In particular the second shift, despite its unrestricted 85-row prefix, cannot be all-good. The 93-row shift remains free of exterior squares at every row through the new two-million prime cutoff. Of the original 13 rich survivors at one million, 12 survive the new cutoff. The newest 23-factor shift was separately screened through one million only. The independent two-digit recurrence repeated the tail up through 1,500,000 (35,657 primes, 44,524,005,576 pairs, one matching witness and 14 survivors); sorted SHA-256 `d2960c4e322aeb9555b38c3b5b870a8bb67c53ce21211eb05455b331ca6fb508`. Full duplicate tail replay above that boundary is not asserted here.
+
+The extended [direct reciprocal checker](../checks/factorial-rich-allrow-reciprocal-screen.cpp) and [independent base-p reciprocal checker](../checks/factorial-rich-allrow-reciprocal-padic.cpp) accept a lower and upper prime cutoff (strict lower endpoint). They avoid costly division using the integer reciprocal (\mu=\lfloor2^{64}/m\rfloor): for (0\le x<2^{64}), the quotient estimate (\lfloor x\mu/2^{64}\rfloor) lies at most one below the true quotient (\lfloor x/m\rfloor). The single conditional subtraction restores the exact remainder. The stated cutoff (p\le2,600,000) ensures all direct factorial recurrence products fit 64 bits; the reciprocal products use 128 bits. Both algorithms also matched the earlier division-based screen through 100,000, and the segmented nonzero lower-cutoff test agreed. The latest exact positive-witness checks used integer arithmetic modulo the prime cube, separately from these screen loops.
+
+Reproduce the new family using:
+```sh
+g++ -O3 -std=c++17 -fopenmp factorial-rich-23-prime-shift-screen.cpp -o g127
+./g127 1 > family127.txt
+python factorial-rich-extended-positive-audit.py family127.txt 127 22 131 5000000 1
+grep -v '^3016302457180156669634249798138452152803765 ' family127.txt > family127-new.txt
+g++ -O3 -std=c++17 factorial-rich-allrow-reciprocal-screen.cpp -o rdirect
+g++ -O3 -std=c++17 factorial-rich-allrow-reciprocal-padic.cpp -o rpadic
+./rdirect family127-new.txt 0 1000000 > new.direct
+./rpadic family127-new.txt 0 1000000 > new.padic
+cmp <(sort new.direct) <(sort new.padic)
+```
+For the tail use the 13 `survivor` decimal c values from the earlier union output plus shifts `138639817875610655890691436317` and `24876786024893786790419948819665`, with dummy remaining columns `1 1 0`. Run the two programs on that list with bounds `1000000 2000000` or the independently repeated subrange. No prime cutoff gives an infinite or global all-good result.
