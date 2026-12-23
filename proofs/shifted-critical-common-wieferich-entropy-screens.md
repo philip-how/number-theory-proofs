@@ -357,3 +357,39 @@ as \(e_0>1\) and full roughness imply \(g\ge y'\). Every compatible \(p\) in thi
 Here the sum is over supporting primes, and the elementary bound \(b/\varphi(b)\ll\log\log(3b)\) suffices. Since \(\alpha-\rho=O(1/Y)\) and \(Y\asymp\log L\), one has \((y')^{-\alpha}L^{\nu\rho}=O(1)\). The sum over the small-rank branch is therefore \(O(S_*(\log L)^{2c_Q+\kappa-1+o(1)}\log\log(3L))=o(S_*)\) by the strict bound on \(\kappa\). For \(d>X^\xi\), each actual square class has at most \(O(X^{1-\xi}+1)\) rows. The total number of candidate primes over \(b\le B_2\) is at most \(O(B_2^2)\) by the same elementary divisibility count even without \(\log p\ge\nu\log L\). Thus their raw loss is \(O(B_2^2(X^{1-\xi}+1))=o(S_*)\), as \(1-\xi<\rho\). This proves the claimed unrestricted-height exclusion for small targets with nontrivial actual order drop.
 
 The \(e_0=1\) family is not controlled by this argument, nor are large unrestricted \(b\) and the remaining singleton high tails.
+
+## 11. Broad actual-rank consequences without a separately imposed smooth index or target order
+
+The preceding screens give two useful parameter-free formulations in the sense that membership can be checked from the actual order relations, without assuming any unproved scarcity of common-Wieferich primes.
+
+**Unconditional large order drop, all prime heights.** For any fixed \(0<\beta_3<1\), the supporting primes in the branch \(b\le d^{\beta_3}\) have rank dyad count
+\[
+ \#\{p:D\le d<2D,\ b\le d^{\beta_3}\}
+       \ll D^{2\beta_3}/\log(2D).
+\tag{17}
+\]
+Indeed each \(b\le(2D)^{\beta_3}\) has at most \(O(b/\log(2D))\) such primes, because they divide \((-2c)^b-1\) and \(p>d\ge D\). Summing over the possible positive integers \(b\) gives (17). Here \(e_0=d/b>1\) for large \(d\); the finitely many small ranks contribute only finitely many primes, which are eventually in the small-prime screen.
+
+For every fixed \(\beta_3<\rho/2\), (17) has a strict rank gap. Section 8 therefore excludes **all** actual common-Wieferich owners with \(b\le d^{\beta_3}\) through the stronger horizon (14), without a height bound, smoothness condition, residual-index restriction, or distribution hypothesis. Taking \(\theta=1/2\) in the ordinary construction retains the exact critical smoothness choice. In particular at the unconditional \(A=5/2,\ \rho=3/5\), any fixed \(b\le d^{3/10-\epsilon}\) is covered. More generally, for every fixed \(\epsilon_0>1/2\), taking \(\rho\ge3/5\) sufficiently close to one gives the same result for \(e_0\ge d^{\epsilon_0}\), since this implies \(b\le d^{1-\epsilon_0}\) (the case \(\epsilon_0\ge1\) is included by any smaller \(\epsilon_0\in(1/2,1)\)).
+
+At the equal boundary \(b\le d^{\rho/2}\), take any fixed \(0<\theta<\rho/2\). The branch \(b<d^\theta\) has the strict gap (17) with exponent \(2\theta<\rho\), while \(d^\theta\le b\le d^{\rho/2}\) has the equal rank bound (1) directly from (17), and therefore admits the Section 1 entropy theorem. The complete equal-boundary family is covered through the Section 1 rank horizon with fixed \(C\) such that \(B>B_\theta\). If \(\rho>2/\exp(1)\), choose \(1/\exp(1)<\theta<\rho/2\); then even the exact critical and slightly smaller smoothness window remain available. The strict-gap subfamily has its larger horizon, but no such power improvement is asserted for the whole equal-boundary family.
+
+**Named-ERH branch with automatically smooth actual order drop.** Fix \(0\le\tau<1/3\), \(\epsilon_1>0\), and \(\delta_4>0\). Choose a positive constant
+\[
+ \lambda_1=\min\big(\epsilon_1/2,\ (1-3\tau)/4\big).
+\]
+Take \(A>2\) sufficiently large and fixed, \(\rho=1-1/A\ge9/16\), so
+\[
+ \rho_1=\max\{1-\lambda_1(2-\rho),\
+                         1/2+3\tau/2+\lambda_1\rho\}<\rho.
+\tag{18}
+\]
+Such an \(A\) exists: as \(\rho\uparrow1\), the first expression tends to \(1-\lambda_1<1\), while the second tends to at most \(3/4+3\tau/4<1\). The count (12) applies with \(B_1=A,\ \sigma_1=\rho\); its proof allows \(\tau=0\) as the bounded-index case since the sum over \(i\) then has only boundedly many terms.
+
+At any actual rough-smooth successor of this theorem with \(d\ge X^{\delta_4}\), \(e_0\mid m\) implies \(P^+(e_0)\le y\ll_{\delta_4}(\log(2d))^A\). Thus every actual common-Wieferich prime satisfying
+\[
+                  d\ge X^{\delta_4},\qquad
+                  i=(p-1)/d\le d^\tau,\qquad e_0\ge d^{\epsilon_1}
+\tag{19}
+\]
+automatically belongs to the rank family with bound (18); there is no additional smoothness condition on \(e_0\). Since \(\epsilon_1>\lambda_1>0\), the intermediate divisor in the proof of (12) exists. Choose fixed \(\rho_1<\rho'<\rho\); the strict gap of Section 8 applies with no lower bound on \(b\), and the entire branch (19) is screened through (14), conditional only on the named Dedekind ERH. This includes all fixed \(\tau<1/3\) and arbitrarily small fixed positive order-drop exponent \(\epsilon_1\) by a corresponding larger polylogarithmic smoothness exponent. It does not cover unrestricted subpower drops \(e_0=d^{o(1)}\), arbitrary residual indices, or the complete singleton tail.
