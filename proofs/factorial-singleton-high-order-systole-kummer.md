@@ -241,3 +241,86 @@ $$
 The lower bound follows from containment of $\mathcal L_m$ and the absolute discriminant tower formula. For the upper bound, the extra constituent $B(\gamma^{1/m})/B$ has relative discriminant dividing $(m^m\gamma^{m-1})$ and norm $|N_{K/\mathbb Q}\gamma|=F+s$. The same independent tensor-order estimate as before adds at most $\log m+(m-1)\log(F+s)/(2m)=O(L+\log m)=o(hL)$ to the logarithmic root-discriminant upper bound. This argument applies whether or not the augmented field is normal over $\mathbb Q$.
 
 This gives exact ramification and residue degrees involving the actual shifted factorial's valuation itself, in addition to the canonical conductor-unit geometry. The global degree is vastly bigger than its local degree, and these ramification data produce no contradiction to a solitary repeated exterior prime.
+
+## 6. Arbitrarily high cyclotomic lift levels, even at depth two
+
+The exponent of the cyclotomic lift may be taken independently of the actual conductor depth. Namely for any integer $a\ge0$ put
+$$
+ m_a=p^a m_0,\qquad m_0=p-\chi,\qquad B_a=K(\zeta_{m_a}),
+$$
+and form $\mathcal L_{m_a}$ with the same retained conjugate systole labels from Section 4, using their $m_a$-th roots. The preceding exact local principal-unit rank persists at every $a$, **including when the actual squarepart is only $u=p$**. In particular if $f_0=1$ or $2$ according as $p$ splits in $K$ or is inert, then for every $a\ge0$
+$$
+ e(\mathcal L_{m_a}/B_a\text{ at }p)=p^{a f_0},\qquad
+ f(\mathcal L_{m_a}/B_a\text{ at }p)=m_0.                              \tag{9}
+$$
+For the augmented menu and actual element $\gamma=u\sqrt{-Q}$ in Section 5, define $\widetilde{\mathcal L}_{m_a}=\mathcal L_{m_a}(\gamma^{1/m_a})$ (no normality claim over $\mathbb Q$ for this augmented field). Its exact local degrees are
+$$
+ e(\widetilde{\mathcal L}_{m_a}/B_a\text{ at }p)
+  =\frac{m_0}{\gcd(m_0,J\varphi(p^a))}
+        \,p^{a f_0}\frac{p^a}{\gcd(p^a,J)},\qquad
+ f(\widetilde{\mathcal L}_{m_a}/B_a\text{ at }p)=m_0,                   \tag{10}
+$$
+for the actual squarepart $u=p^J$. Again $\varphi(1)=1$.
+
+The new point is the principal-unit generation at $J=1$ where parameters do not range over multiple lifts of a residue modulo $p$. For $J\ge2$ the log-basis proof in Section 4 already works for every exponent $a$: the independent log vectors modulo $p$ are a full log basis modulo $p^a$ for every $a$, without reference to $J-1$. We now prove the corresponding full rank for $J=1$. Its input is the same retained family ($p-o(p)$ parameters when including their inverses; one representative per inverse pair in the global construction).
+
+### A primitive principal-unit ratio even at singleton depth
+
+At a chosen prime of $K$ over $p$ let $A=K_p$, and let $\delta=\sqrt D\in A$, a unit because $p\nmid D$. For each eligible affine parameter $r$ choose its fixed parity representative in $(-p,p]$ and put
+$$
+ \rho(r)=\frac{\delta-r}{-\delta-r}.
+$$
+At the extra identity parameter $\infty$ put $\rho(\infty)=1$. The reductions modulo $p$ give exactly the cyclic torus of order $m_0=p-\chi$ described in Section 2 (in the inert case this is $\ker(N_{\mathbb F_{p^2}/\mathbb F_p})$ via the usual quotient $\eta/\bar\eta$). Call a direction **torsion-lifted** if its unit $\rho(r)$ is a Teichmüller unit modulo $p^2$ in $A$ (equivalently its principal-unit logarithm vanishes modulo $p^2$); this includes the identity. A specified nonzero residue has a unique Teichmüller lift modulo $p^2$ in the unramified local field, and the lifts form a multiplicative group.
+
+There are at most $(1/2+o(1))m_0$ torsion-lifted directions. Suppose $r,t,v$ are three nonidentity torsion-lifted parameters with $\bar\rho(r)\bar\rho(t)=\bar\rho(v)$ (bars here denote residue reduction). Uniqueness of Teichmüller lifts then forces the same product congruence modulo $p^2$. Cross-multiplying the three fractions gives
+$$
+   D+rt-v(r+t)\equiv0\pmod{p^2}
+   \quad\Longleftrightarrow\quad
+   (r-v)(t-v)\equiv v^2-D\pmod{p^2}.                                  \tag{11}
+$$
+Indeed the numerator of the difference after clearing unit denominators is a unit factor $2\delta$ times the first expression. The congruence is rational, so it is an ordinary integer congruence modulo $p^2$ even when $A$ is the unramified quadratic extension.
+
+For each eligible $v$, the right side of (11) is nonzero modulo $p$ by the eligibility condition $v^2\not\equiv D\bmod p$. The integer product on the left has absolute value at most $4p^2$ because the parameter representatives lie in $(-p,p]$. Thus it is one of a bounded number of nonzero integers of size $O(p^2)$ in the prescribed residue class modulo $p^2$. The number of signed ordered factorizations of any such integer is $p^{o(1)}$, uniformly (the elementary divisor bound), and gives at most this many pairs $(r,t)$ for each $v$. Summing over all eligible $v$ gives $O(p^{1+o(1)})$ product triples of the specified kind. Triples involving the identity in any coordinate number at most $3m_0=O(p)$, since either one input is fixed to the identity or one input is the inverse of the other.
+
+On the other hand if a subset $\mathcal T$ of a finite multiplicative group of order $m_0$ has size greater than $m_0/2$, it has at least $|\mathcal T|(2|\mathcal T|-m_0)$ ordered product triples lying within $\mathcal T$: for each input $r\in\mathcal T$, the eligible second inputs lie in the intersection of $\mathcal T$ with $r^{-1}\mathcal T$, of size at least $2|\mathcal T|-m_0$. Apply this to the torsion-lifted directions. The triple upper bound $p^{1+o(1)}$ rules out a density greater than $1/2$ by any fixed positive margin, proving the asserted bound.
+
+The retained directions and their inverses cover $p-o(p)$ of the torus elements, so at least one available ratio $\rho(r)=\eta_r/\bar\eta_r$ has principal-unit logarithm of valuation **exactly one**. To pass explicitly to a principal unit, raise to $m_0$ (prime to $p$), which does not change this log valuation. In the split case this supplies the whole one-dimensional residue log space. In the inert case $\rho(r)$ has local norm one; its logarithm is trace zero because conjugation inverts it. The nonzero reduced logarithm divided by $p$ therefore supplies the anti-invariant one-dimensional line in $\mathbb F_{p^2}$ over $\mathbb F_p$.
+
+### The trace line in the inert singleton case
+
+It remains to obtain a rational log vector not vanishing modulo $p$ after division by $p$. Use the following classical additive energy estimate for the Teichmüller subgroup
+$$
+ \Gamma=\{x\in(\mathbb Z/p^2\mathbb Z)^\times:x^{p-1}=1\},
+ \quad|\Gamma|=p-1,\qquad
+ E_+(\Gamma)=\#\{x+y=z+w:x,y,z,w\in\Gamma\}\ll p^{5/2}.                 \tag{12}
+$$
+The count in (12) is modulo $p^2$. This is the Heath-Brown–Konyagin estimate from Section 2 of [*New bounds for Gauss sums derived from k-th powers, and for Heilbronn's exponential sum*](https://ora.ox.ac.uk/objects/uuid%3Af2d980d4-ef1d-4b72-89a9-3d9d8527a024), QJM 51 (2000), 221–235, also stated in exactly this form with the attribution in [Shparlinski, *On vanishing Fermat quotients and a bound of the Ihara sum*](https://www.jstage.jst.go.jp/article/kodaimath/36/1/36_99/_pdf/-char/en), Kodai Math. J. 36 (2013), Lemma 3, printed p.101. We use its established unconditional bound.
+
+For any two units $k_0,b_0\bmod p^2$, (12) implies
+$$
+  \#\{x,y\in\Gamma:y-k_0x=b_0\}\ll p^{3/4}.
+ \tag{13}
+$$
+Indeed the mixed additive energy for $\Gamma$ and $k_0\Gamma$ is at most $E_+(\Gamma)$ by Cauchy–Schwarz on their respective internal difference multiplicities (scaling by a unit preserves energy). If the fixed-shift count is $C_0$, multiplication by each member of $\Gamma$ gives count $C_0$ at each of the $p-1$ distinct unit shifts $b_0g$. Thus the mixed energy is at least $(p-1)C_0^2$, proving (13).
+
+Suppose, contrary to the required trace statement, that all retained rational norms $c_r$ are Teichmüller modulo $p^2$, i.e. all belong to $\Gamma$ in that residue ring. Among the positive parameters $r\le p/3$ of the fixed parity, there are $(1/6+o(1))p$ with both $r$ and $3r$ retained. Indeed the full eligible positive interval contains this many before deleting at most a bounded number for any forbidden residue roots and $o(p)$ for the retained-menu omissions; the injective map $r\mapsto3r$ loses at most another $o(p)$ parameters. Both have the correct parity and positive absolute representatives. For every such pair,
+$$
+ c_{3r}-9c_r=2D .
+$$
+Their first coordinates $c_r$ are distinct already modulo $p$: distinct positive $r,t\le p/3$ have $r^2\not\equiv t^2\bmod p$ because neither their difference nor their positive sum is a multiple of $p$. We would therefore get $(1/6+o(1))p$ different solutions of $y-9x=2D$ with $x,y\in\Gamma$. Both $9$ and $2D$ are units modulo $p^2$ for the large unramified owner prime, so this contradicts (13). Hence at least one retained $c_r=\eta_r\bar\eta_r$ has rational principal-unit logarithm of valuation exactly one.
+
+In the inert case this gives a nonzero reduced vector on the rational trace line, while the preceding ratio gave a nonzero vector on the trace-zero line. These lines are complementary since $p$ is odd and $A/\mathbb Q_p$ is unramified quadratic. Thus the systole labels generate the full principal log space modulo $p$ in either split type. More explicitly, take the ratio and, when needed, the norm product raised to $m_0$ to remove Teichmüller parts. Their logarithms divided by $p$ form a matrix invertible modulo $p$ over $\mathbb Z_p$ in a basis of $\mathcal O_A$. The matrix remains invertible modulo $p^a$ for every $a$, so integer powers of these generated units span the whole quotient $U_1(A)/U_1(A)^{p^a}$. This proves the promised full rank independently of actual conductor depth.
+
+### Consequences at arbitrary lift exponent
+
+The global Kummer proofs apply to $m_a=p^a m_0$ for every $a$: no private $q>u$ divides $p m_0$, and the base intersection is again trivial even if $m_a$ is now very large. To see the latter without a height restriction on $m_a$, choose $q\mid Q$ not dividing $p m_0$; it exists as $Q$ is squarefree of log size $(1-o(1))L$ but $\log(pm_0)=o(L)$. The quadratic field $K$ ramifies at this $q$, while $\mathbb Q(\zeta_{m_a})$ is unramified there, so $K$ is not contained in the cyclotomic field. Thus (3) and (6) hold with $m=m_a$, for every $a$, with the corresponding base degree.
+
+Locally $C=B_{a,p}=A(\zeta_{p^a})$, since the prime-to-$p$ roots $\mu_{m_0}$ already belong to $A$. The injection of principal-unit classes and, for the augmented field, of all $A^\times$ classes into the cyclotomic exponent-$p^a$ quotient was proved in Sections 4 and 5 by a non-Galois degree-$p$ root-field argument, and depends only on the chosen exponent, not $J$. The full local principal rank just proved, combined with the previous residue quotient generation and scalar-commutator ramification argument, therefore proves (9). With $\gamma$ included, its valuation $J$ contributes exactly the factors in (10), by the same tame and wild valuation calculations. This proves the arbitrary-depth lift law.
+
+The exact global group degrees and local ramification laws impose no growth cap on $a$. If $\log m_a=o(L)$, the same root-discriminant asymptotic as in (2) and (5) holds (with $h=(1/2+o)u$). For arbitrary exponent the valid bounds are the private tame lower bound $(1-1/m_a-o(1))hL$ for the logarithmic root discriminant and the tensor upper bound
+$$
+ (1-1/m_a+o(1))hL+2h\log m_a+O(L+\log m_a),
+$$
+with an additional $O(L+\log m_a)$ for the gamma augmentation. We do not assert the earlier sharp asymptotic when the new cyclotomic conductor is too large.
+
+In particular the canonical actual singleton labels already support arbitrary wild local lift degree, despite the original square divisor having only exact depth two. This is a structural consequence of the actual factor and its minimal norm menu, not a claim that the original factorial has higher square depth or that the singleton cannot occur.
