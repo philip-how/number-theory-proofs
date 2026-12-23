@@ -119,3 +119,80 @@ For example choose fixed \(\gamma,\lambda\ge0\) with \(\gamma+2\lambda<1\). The 
 contains \(O((\log R)^{\gamma+2\lambda})\) graphs, and all positive integer indices of this form for actual primitive owners are excluded at relative density-one prime ranks, with summable exceptional ranks. For \(u>0\) and \(d\) increasing, the candidate heights \(p=1+Crk\) can be superpolynomial. More general arbitrary prescribed rational-function menus of the stated size and height are also allowed.
 
 The theorem bounds actual primitive factors themselves on the given graphs, so it clears every true depth-two or higher square owner in them. It can be used for finite palettes of colors by a union bound. A summable exceptional prime-rank list has positive-natural-density avoidance among its odd multiples. The result imposes no restriction on a prime owner outside the prescribed menu and does not solve fixed-shift squarefree infinitude or Erdős #1102.
+
+
+## 5. Two unconditional rational graph ranges
+
+The GRH in the preceding sections can be removed in two more restricted regimes. The first allows all numerators of bounded degree and moving polylogarithmic coefficient size (ineffective constants). The second allows growing degree without a possible exceptional quadratic component and retains effective bounds.
+
+For both statements fix \(0\le\gamma<1\), with a menu size \(J_R\le(\log R)^{\gamma+o(1)}\) uniformly. In the first regime take a fixed degree bound and coefficient magnitudes \(\le(\log R)^{B_0}\) for some fixed \(B_0\). In the second assume
+\[
+ \log(D_R!)\le(\kappa+o(1))\log\log R,\qquad
+ \log(2+\text{coefficient maximum})\le(\log R)^{B+o(1)},
+ \qquad \kappa+B+\gamma<1
+\tag{6}
+\]
+for fixed \(\kappa,B\ge0\), degree bound \(D_R\ge1\), and uniform \(o(1)\). For every nonmonomial numerator in the second regime require a nonconstant irreducible factor \(G\) with \(G(0)\ne0\) whose root field contains no quadratic subfield. In particular an odd-degree such factor suffices. The fixed positive-degree monomial and constant cases retain their previous elementary treatment. An example of the growing degree bound in (6) is \(D_R\le\kappa\log\log R/\log\log\log R\) when \(\kappa>0\); bounded degrees are allowed at \(\kappa=0\).
+
+Then in each regime the actual prime ranks hitting any rational graph in the menu have summable reciprocals, *without GRH*. More precisely choose any fixed \(0<\eta<1-\gamma\) in the first regime, and \(\kappa+B<\eta<1-\gamma\) in the second. Their dyadic count is
+\[
+ O\!\left(J_R\left(\frac{R}{(\log R)^{2-\eta}}+R^{1/2}\right)\right).
+\tag{7}
+\]
+The constants may depend on the fixed parameters (and are ineffective in the first regime).
+
+### Uniform Chebotarev after a higher sieve lower endpoint
+
+Retain the algebraic setup of §1. Write \(L_0/\mathbb Q\) for the splitting field of \(G\), \(n=[L_0:\mathbb Q]\), and let \(w(g)\) be the permutation character counting fixed roots. Its mean over \(\operatorname{Gal}(L_0/\mathbb Q)\) is one by irreducibility. At unramified primes outside \(\mathcal B\), \(\rho_G(\ell)=w(\operatorname{Frob}_\ell)\). The monic polynomial \(P\) of §1 can be used to bound the splitting-field discriminant:
+\[
+                   \log |D_{L_0}|\le n d\log|\operatorname{disc}(P)|,
+\tag{8}
+\]
+up to a harmless additive term if the discriminant is 1. Indeed adjoin its integral roots successively, in at most \(d\) steps. Over the current field the relative minimal polynomial is a monic integral factor of \(P\); its discriminant divides the full polynomial discriminant as an ideal, by the discriminant-of-product and resultant identity. The relative field discriminant divides that factor's discriminant. The tower formula for the root discriminant gives the bound (8). This also shows every prime outside the polynomial discriminant is unramified in \(L_0\).
+
+In the second regime \(n\le D_R!\le(\log R)^{\kappa+o(1)}\). From the polynomial-height estimates for (2)–(3) and (8), using \(D_R=O(1+\log\log R)\),
+\[
+        \log(|D_{L_0}| n^n)\le(\log R)^{\kappa+B+o(1)}.
+\tag{9}
+\]
+In the first regime \(n=O(1)\) and the polynomial discriminant, normal closure discriminant, and the product \(\mathcal B\) have logarithmic heights \(O(\log\log R)\); in particular \(|D_{L_0}|\le(\log R)^{C_0}\) for some fixed \(C_0\).
+
+Set \(L=\exp((\log R)^\eta)\), \(z=R^c\) with a small fixed \(c>0\). We claim in both regimes, uniformly for \(L\le x\le z\), that
+\[
+ \sum_{\substack{\ell\le x\\\ell\nmid\mathcal B}}\rho_G(\ell)
+     =\operatorname{Li}(x)+O\big(x\exp(-(\log R)^{c_*})\big)
+\tag{10}
+\]
+for some fixed \(c_*>0\) and sufficiently large \(R\). If \(L_0=\mathbb Q\), then \(G\) is linear and this follows from the classical prime number theorem error; the omitted exceptional primes are negligible. Otherwise apply [Thorner–Zaman, Theorem 1.1](https://msp.org/ant/2019/13-5/ant-v13-n5-p02-p.pdf), whose class estimate has main term
+\[
+ \frac{|\mathcal C|}{|\operatorname{Gal}(L_0/\mathbb Q)|}
+ \{\operatorname{Li}(x)-\theta_1(\mathcal C)\operatorname{Li}(x^{\beta_1})\},
+\]
+with relative errors bounded by a constant times
+\[
+ \exp\!\left(-c_3\frac{\log x}{\log(|D_{L_0}|n^n)}\right)
+        +\exp\!\left(-\sqrt{c_3\log x/n}\right)
+\]
+for \(x\ge(|D_{L_0}|n^n)^{c_2}\), with fixed positive absolute constants. The exceptional term is absent if there is no exceptional zero \(\beta_1\). Both the range and exponential savings at \(x\ge L\) follow from (9) in the second regime and its smaller bounded-degree counterpart in the first. Weight by the nonnegative \(w(\mathcal C)\) and sum the classes; the normalized weighted mean is one, and \(|\theta_1|\le1\) makes the total weighted error \(O(x\exp(-(\log R)^{c_*}))\) on decreasing \(c_*\) if necessary. Bad primes in \(\mathcal B\) cost at most \(d\omega(\mathcal B)=(\log R)^{O(1)}\), negligible at the chosen \(L\).
+
+In the bounded-degree regime, any possible sufficiently close exceptional zero descends to a real quadratic subfield of the normal field \(L_0\) by [Stark, Theorem 3](https://gdz.sub.uni-goettingen.de/download/pdf/PPN356556735_0023/PPN356556735_0023.pdf#page=142) (also the Heilbronn–Stark application cited in Thorner–Zaman's proof of Lemma 7.1). The quadratic discriminant is \(\le |D_{L_0}|\le(\log R)^{C_0}\). The classical Dirichlet Siegel zero bound \(1-\beta_1\gg_\epsilon |D_{\rm quad}|^{-\epsilon}\), with suitably small fixed \(\epsilon>0\), implies \(1-\beta_1\gg(\log R)^{-\eta/2}\). A zero not close enough for the Stark descent already has a stronger inverse-logarithmic separation. Hence on \(x\ge L\), the possible term \(\operatorname{Li}(x^{\beta_1})\) is negligible with relative exponential saving in a positive power of \(\log R\). This proves (10), with the usual Siegel ineffectivity.
+
+In the growing-degree regime no Siegel bound is needed. The exceptional coefficient \(\theta_1\), if present, is the real quadratic character of the exceptional subfield in \(L_0\), and its weighted mean against \(w\) is identically zero. One way to see this identification is the classical Heilbronn character at a simple real exceptional zero: its restriction to each cyclic subgroup is a nonnegative integral Hecke-character sum of degree one, hence has absolute value one on every group element. The virtual character has norm one and value one at identity, so is one irreducible degree-one character. Since the zero is real, it is a real character, and it is nontrivial because the Riemann zeta function has no real zero there. Its restriction to the cyclic subgroup generated by an element is precisely the exceptional Hecke character whose value enters the Chebotarev coefficient. For the transitive root action \(w=\operatorname{Ind}_H^{\operatorname{Gal}(L_0/\mathbb Q)}1\), Frobenius reciprocity says its inner product with that exceptional quadratic character is zero unless the quadratic subfield lies in the root field \(L_0^H\). Our hypothesis excludes that occurrence. This is exactly the exceptional-character cancellation used in the [general-degree phase sieve](shifted-primes-general-degree-phase-band.md). Thus the exceptional main term cancels under the weighted sum, proving (10) effectively in this second regime.
+
+### Sieve with rank-only classes at the small primes
+
+Partial summation of (10) on \((L,z]\) yields
+\[
+ \sum_{\substack{L<\ell\le z\\\ell\nmid\mathcal B}}\frac{\rho_G(\ell)}{\ell}
+       = \log\log z-\log\log L+O(1),\qquad
+ \sum_{\substack{L<\ell\le z\\\ell\nmid\mathcal B}}\frac{\rho_G(\ell)\log\ell}{\ell}
+       \ll \log z .
+\]
+Errors are negligible because the error coefficient in (10) decays faster than any fixed power of \(\log R\), even after integration over this range. Unlike in §3, we retain the rank-only forbidden class \(r\equiv0\pmod\ell\) at *all* primes \(\ell\le z\), and add the roots of \(G\) only at primes in \((L,z]\) outside \(\mathcal B\). Those added roots are disjoint from zero and from the denominator roots and cannot occur for an actual owner. The local fractions are therefore \(1/\ell\) at the smaller or exceptional primes, and \((1+\rho_G(\ell))/\ell\) otherwise. Mertens and the root sum give total reciprocal fraction
+\[
+           2\log\log z-\log\log L+O(1)
+                 =(2-\eta)\log\log R+O(1).
+\]
+Their mean weighted by \(\log\ell\) is still \(O(\log z)\). Use the same Selberg weights at \(Z=R^{1/20}\), choosing small fixed \(c\), so the full Euler denominator has at least half its mass below \(Z\). The survival product is now \(O((\log R)^{-2+\eta})\); all local fraction and CRT remainder bounds for \(Z^6\) remain valid, since at small primes there is only one excluded class and \(1/\ell\le1/2\), while \(\ell>L\) greatly exceeds the allowed degree. This establishes the claimed (7) after adding the elementary monomial cases and union bound. Since \(\gamma+\eta<1\), the dyadic relative reciprocal mass is \(O(j^{-2+\gamma+\eta+o(1)})\), summable.
+
+For example the effective range covers moving polylogarithmic coefficient sizes and slowly growing-degree polynomials for which \(1+C T F(T)\) has a nonconstant odd-degree irreducible factor. The resulting owner heights may still be superpolynomial in the rank. Both unconditional ranges still concern only the prescribed rational graphs; their conclusions cannot be extrapolated to arbitrary genuine primitive Wieferich owners.
