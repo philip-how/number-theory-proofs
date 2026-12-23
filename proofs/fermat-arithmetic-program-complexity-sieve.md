@@ -115,3 +115,71 @@ For Theorem B replace the budgets by \(L\le c\log\log R/\log\log\log R\) and \(B
 Collect the linear factors \(V(T)Y-U(T)\) of all programs into a rational graph menu. Since the factor is irreducible and linear, \(U,V\) are coprime over \(\mathbb Q[T]\); at actual linear-branch ranks \(V(r)\ne0\), since a common zero \(U(r)=V(r)=0\) at rational \(r\) would be a common linear polynomial factor. If \(U\) is identically zero then the graph produces no actual positive \(p\) or \(k\). For a candidate output prime \(p\) use \(U/V\). For a candidate output index \(k\) use the resulting graph \(p=(V+C T U)/V\), reduced to a ratio of coprime integer polynomials. Factor heights after cancellation are controlled as in the previous rational-graph theorem, remaining \((\log R)^{o(1)}\) in logarithmic size. The total graph menu over both interpretations has cardinality \((\log R)^{2c+b\log2+o(1)}\). Its sizes meet the degree and logarithmic coefficient-height hypotheses of the [rational prime-rank graph sieve](fermat-rational-prime-rank-graph-sieve.md) with fixed exponents, and by (3) its cardinality is \(O((\log R)^{1-\epsilon})\) for some fixed \(\epsilon>0\). Under that theorem's Dedekind GRH the rational-branch exception ranks are summable as well. This proves Theorem B.
 
 The complexity assertions require only the explicitly described finite program alphabet and budgets. They allow arbitrary dependent calculations, exact reuse, all radical branches, and denominators that may vanish on discarded branches; they do not rely on any special representation selected after looking at a particular exponent. They are direct restrictions on actual primitive owners and therefore on their square-owner subset, but only for the stated complexity classes. In particular an unrestricted high-index native-depth-two Wieferich prime may have no such short program; fixed-shift squarefree infinitude remains unresolved.
+
+
+## 4. Effective unconditional complete ultra-short-program exclusion
+
+There is an unconditional version excluding *all* valid outputs of ultra-short programs that equal a genuine primitive prime \(p\) or its residual index \(k\), with no rational-branch exception and no GRH. The added point is to control the root discriminants of the rational graph numerator factors so that even the possible exceptional quadratic term in the effective Chebotarev theorem is negligible.
+
+Write \(H=\max(3,M)\) as before. Fix \(c,\beta\ge0\) with
+\[
+                     c(3\log M+2\log H)+\beta<1.
+\tag{13}
+\]
+Consider every program of length at most \(c\log\log\log R\) and literal budget at most \((\log\log R)^\beta\) bits. Then the actual prime ranks on which any valid output equals \(p\) or \(k\) have summable reciprocals, unconditionally and effectively. For example with a fixed constant alphabet and fixed \(M=2\), one can take every fixed \(c<1/(3\log2+2\log3)\) and \(\beta=0\). This is a growing length cutoff, but considerably shorter than the preceding conditional Theorem B.
+
+### Complexity and root discriminants
+
+Set \(t=\log R,\ t_2=\log t\). From (5), (8), and (11), at these budgets
+\[
+ N\le t_2^{c\log M},\qquad H^\ell\le t_2^{c\log H}.
+\]
+Every resulting linear branch gives a coprime integer rational graph for \(p\) (directly or after conversion of \(k\)). The maximal degree of its numerator and denominator is at most
+\[
+           t_2^{\alpha+o(1)},\qquad \alpha=c(\log M+\log H),
+\]
+and the logarithmic coefficient height is at most
+\[
+           t_2^{\zeta+o(1)},\qquad \zeta=c(2\log M+\log H)+\beta .
+\tag{14}
+\]
+Indeed (11) gives these degree and log-height bounds for each linear factor \(V(T)Y-U(T)\). The conversion \(p=(V+CTU)/V\) increases degree by at most one and log height by \(O_s(1)\); cancellation of polynomial factors and integer scalar contents can be estimated by the ordinary univariate Mahler coefficient bound, adding at most \(O(\deg U+\deg V)\) to log height. This is absorbed because \(\zeta\ge\alpha\). The same argument gives (14) for a primitive irreducible factor \(G\) of the resulting numerator. The program count (12), together with the number of factors per program, is \(t^{o(1)}\): its logarithm is \(O(t_2^\beta+(\log t_2)^2)=o(t_2)\).
+
+If a numerator is monomial or constant, use its previous prime-divisor rank count. Otherwise select any irreducible primitive nonconstant numerator factor \(G\) with \(G(0)\ne0\), give it positive leading coefficient \(a\), let \(d=\deg G\), and let \(K\) be the root field with integral generator \(a\) times a root. With \(h=\log\max(2,\max|\operatorname{coeff}G|)\), the root bound on a conjugate \(\xi\) of this integral generator is
+\[
+           |\xi|\le a+\max|\operatorname{coeff}G|\le2e^h.
+\]
+Thus the logarithm of the monic generator polynomial's discriminant is \(O(d^2(h+1))\) by the product of squared root differences. Since the field discriminant divides this discriminant, the root discriminant satisfies
+\[
+     \log\operatorname{rd}(K)\ll d(h+1)
+                   \le t_2^{\alpha+\zeta+o(1)}=o(t_2),
+\tag{15}
+\]
+where the strict inequality \(\alpha+\zeta<1\) is (13). The exceptional primes of the rational graph sieve (leading, constant, resultant and generator discriminant) have total log product at most \(t_2^{O(1)}\) by the same Hadamard and discriminant estimates used there.
+
+Let \(\mathcal L/K\) denote the normal closure over \(\mathbb Q\), \(n=[\mathcal L:\mathbb Q]\le d!\). Since \(\alpha<1\), \(\log n\le O(d\log(2d))=o(t_2)\), and so \(n=t^{o(1)}\). Adjoining the integral generator's roots in at most \(d\) successive steps, the relative field discriminants divide the corresponding monic integral factor discriminants, which divide the original polynomial discriminant by the discriminant-of-product identity. The tower formula then gives \(\log\operatorname{rd}(\mathcal L)\ll d^3(h+1)=t_2^{O(1)}\). Consequently
+\[
+              \log(|D_{\mathcal L}|\,n^n)=t^{o(1)}.
+\tag{16}
+\]
+These estimates do not require an odd-degree selected root factor.
+
+### Elimination of a possible exceptional quadratic contribution
+
+Use [Thorner–Zaman, Theorem 1.1](https://msp.org/ant/2019/13-5/ant-v13-n5-p02-p.pdf) in the same form as in the [unconditional rational graph proof](fermat-rational-prime-rank-graph-sieve.md), with lower sieve endpoint \(L_0=\exp(t^\eta)\) for any fixed \(0<\eta<1\) and upper endpoint \(z=R^{c_0}\) for small fixed \(c_0>0\). By (16) the range condition and uniform exponential errors in that theorem are harmless for \(L_0\le x\le z\). Weight its conjugacy-class estimates with the nonnegative root permutation character \(w\), whose mean is one.
+
+If the exceptional real zero is present, its coefficient is the quadratic character \(\chi\) of the associated quadratic subfield of \(\mathcal L\), by the Heilbronn–Stark argument detailed in the unconditional graph note. The weighted exceptional coefficient \(\langle w,\chi\rangle\) equals zero unless that quadratic field \(E\) is contained in the chosen root field \(K\), by Frobenius reciprocity for the transitive root action. In the surviving case the discriminant tower formula gives
+\[
+                      \log |D_E|\le2\log\operatorname{rd}(K)=o(t_2)
+\]
+by (15), so \(|D_E|=t^{o(1)}\). Stark's **effective** bound for a quadratic-field exceptional zero, as recorded in Thorner–Zaman equation (1-4) at degree two, gives
+\[
+                    1-\beta_1\gg (4\log |D_E|+|D_E|^{1/2})^{-1}
+                                  =t^{-o(1)}.
+\tag{17}
+\]
+If the possible zero is not in the exceptional range for \(E\) itself, the classical inverse-logarithmic separation is at least as strong for this purpose. Unlike a general Siegel estimate, (17) here is effective, and sufficient because the root discriminant in (15) has a strict \(o(t_2)\) bound. The exceptional term \(\operatorname{Li}(x^{\beta_1})\) relative to \(\operatorname{Li}(x)\) is uniformly exponentially small in a positive power of \(t\) when \(\log x\ge t^\eta\), by (17). When \(E\not\subset K\) it canceled identically. The rational case \(\mathcal L=\mathbb Q\) is just the classical prime number theorem. Therefore the exact uniform root count estimate of the unconditional graph note holds here for all these rational graph numerator factors, not only the odd-degree or no-quadratic-subfield case.
+
+Sieve by the prime-rank forbidden class at all primes \(\ell\le z\), adding the numerator-root classes only for \(L_0<\ell\le z\) outside the exceptional polynomial primes. Partial summation of the just-obtained root count gives total reciprocal forbidden fraction \((2-\eta)\log\log R+O(1)\), with mean log modulus \(O(\log z)\). The same elementary Selberg weights as in the rational graph proof, at level \(Z=R^{1/20}\), yield rank count \(O(R/(\log R)^{2-\eta}+R^{3/10})\) per graph, because the root counts at large sieve primes are below their primes and all classes at small primes consist only of the rank-zero class. The progression remainder is \(O(Z^6)\), as previously. The number of graphs is \(t^{o(1)}\); choose any fixed \(0<\eta<1\) (say \(1/2\)) to obtain summable reciprocal rank exceptions effectively. Nonlinear and vertical program branches already give a power saving by Theorem A with even smaller budgets. This proves the claimed unconditional complete exclusion for actual \(p,k\) at ultra-short-program complexity (13), with no exceptional-zero or GRH caveat.
+
+No assertion of arbitrary high-index Wieferich exclusion follows: only the specified bounded-operation description class is cleared.
