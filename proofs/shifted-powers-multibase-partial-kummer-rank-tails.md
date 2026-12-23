@@ -264,7 +264,7 @@ This weight optimization still addresses only the specified structured residual 
 
 ## 9. Mixed indices: an unbounded-support entropy core and a sparse larger-prime factor
 
-The weighted proof also applies to indices with two types of factors, rather than requiring the entire index to have bounded support size. On a rank dyad let \(t=\log Z\). Suppose every included index admits a factorization \(k=a b\), where \(a\) belongs to a menu of size at most \(t^{q+o(1)}\) with \(\log(2a),P^+(a)\le t^{o(1)}\), and \(b\) has
+The weighted proof also applies to indices with two types of factors, rather than requiring the entire index to have bounded support size. On a rank dyad let \(t=\log Z\), and fix an integer \(r\ge1\) and real \(\beta,\eta>0\). Suppose every included index admits a factorization \(k=a b\), where \(a\) belongs to a menu of size at most \(t^{q+o(1)}\) with \(\log(2a),P^+(a)\le t^{o(1)}\), and \(b\) has
 \[
  \omega(b)\le r,\qquad P^+(b)\le t^{\eta+o(1)},\qquad
                  \log b\le O(t^\beta).
