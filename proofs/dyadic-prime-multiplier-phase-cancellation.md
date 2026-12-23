@@ -205,6 +205,97 @@ All row exponents satisfy \(n=n_0+Ht=T^{1+o(1)}\). Thus there are density-one pr
 \]
 the noncancelled and wild-cancellation ordinary tame-order cutoff is \(n^{2/3-o(1)}\), and the surviving ordinary tame-cancellation branch begins at prime height \(n^{3/2-o(1)}\) and true period \(n^{3-o(1)}\). These are simultaneous restrictions on actual owners on the same rows, not separate density statements on incompatible subsequences. The unrestricted common-Wieferich and high-order ordinary branches remain possible.
 
+## 5. Positive-density original multipliers and private ordinary owners
+
+The prime-multiplier sieve also yields a useful private-owner theorem on a **positive-density set of integer multipliers**, rather than just a set of primes. Here \(|c|>1\), so that \(b,u\) are multiplicatively independent as in Section 3.
+
+Fix
+\[
+       0<\alpha<1/10,\qquad
+       \frac12<\beta<\frac23-\frac53\alpha .
+\]
+Let \(X\to\infty\). Choose \(Q\) and a base anchor \(H\) as in (4) (or satisfying the same two anchor conditions), with \(H=X^{o(1)}\) and \(Q<X^{1-\alpha}\); \(Q,H\) may also be **fixed**. Consider the original integer multiplier family
+\[
+ \mathcal M_X=\{m=s t:\ 1\le s\le X^\alpha,\ 
+                          t\text{ prime},\ X/s\le t\le2X/s\}.
+\]
+The actual row exponent is \(n=n_0+H m\). Each representation is unique: \(t>s\) by \(\alpha<1/2\), so \(t\) is the unique largest prime factor of \(m\). By the prime number theorem uniformly for \(X/s\ge X^{1-\alpha}\),
+\[
+ \begin{aligned}
+ |\mathcal M_X|
+  &=(1+o(1)) X\sum_{s\le X^\alpha}\frac1{s\log(X/s)}\\
+  &=\bigl(-\log(1-\alpha)+o(1)\bigr)X .
+ \end{aligned}                                                         \tag{11}
+\]
+The last sum is the integral of \(1/(x(\log X-\log x))\) from \(1\) to \(X^\alpha\), up to \(O(1/\log X)\) by monotonicity/integral comparison.
+
+Call an ordinary owner **private on this original multiplier interval** if its reduced period
+\[
+              m'_H=\frac{m_p}{(m_p,H)}
+\]
+is greater than \(X\), where \(m_p=\operatorname{ord}_{p^2}(b)\). Such an owner can occur on at most one integer multiplier \(m\in[X,2X]\): the genuine congruence is \(b^{Hm}\equiv u\bmod p^2\), a single phase modulo \(m'_H\).
+
+**Private-owner theorem.** Apart from
+\[
+                         O_{b,c,n_0,\alpha,\beta}(X R_u(Q))+o(X)          \tag{12}
+\]
+members of \(\mathcal M_X\), every actual ordinary square owner on the row \(n=n_0+Hm\) is private on the original interval \([X,2X]\). In particular if \(Q\to\infty\) with \(H=X^{o(1)}\), the property holds for a relative-density-one subset of \(\mathcal M_X\). For fixed \(Q\) sufficiently large it still holds for a positive-density subset of all integer multipliers in the interval.
+
+**Proof.** Primes \(p\le Q\) remain excluded by the seed because the base anchor absorbs their periods. Fix a decomposition \(m=s t\) and regard \(Hs\) as the temporary anchor for its prime multiplier \(t\); put \(T_s=X/s\). First consider an ordinary owner \(p>Q\) with \(p\nmid s\), so \(p\nmid Hs\). Set \(D=X^\beta\) and apply the argument of Section 3 to noncancelled and wild-cancellation ordinary owners with tame target order \(d\le D\), now at \(T_s\) and temporary anchor \(Hs\). More explicitly, (5) holds for the noncancelled owners under consideration, so the small-period Brun–Titchmarsh contribution has relative bound \(O(R_u(Q))\), and the large-period fractional contribution has bound \(O(\log T_s\,R_u(T_s^{1/4}))=o(1)\) uniformly in \(s\). The joint subgroup size for noncancelled and wild-cancellation owners with \(d\le D\) is at most \(HsD\), by the exact same \(d_b=d(d_b,Hs)\) identity. Its contribution to the relative large-period owner count and wild-cancellation count is
+\[
+     O_{b,c,n_0}\!\left(\frac{(HsD)^{3/2}}{T_s}\right)
+       \le H^{3/2}X^{(5/2)\alpha+(3/2)\beta-1} O_{b,c,n_0}(1)
+       =o(1)
+\]
+uniformly in all \(1\le s\le X^\alpha\), by the strict condition on \(\alpha,\beta\). These estimates do not require the temporary anchor \(Hs\) to be supported on primes at most \(Q\): in this branch \(p\nmid Hs\) and all the primes at most \(Q\) are excluded by \(H\), which are precisely the anchor properties used in the summand estimates in Sections 2–3.
+
+Thus, losing at most \(O(R_u(Q))+o(1)\) of the prime multipliers for every fixed \(s\), all noncancelled and wild-cancellation ordinary owners in this branch satisfy \(d>D\). The temporary reduced period \(m'_{Hs}=m_p/(m_p,Hs)\) then exceeds \(X\): for noncancelled owners it equals \(p d>d^2>X\); for wild cancellation \(p=t\) it equals \(t d\ge X^{1-\alpha}D>X\). If there is tame cancellation with \(p\ne t\), we need no exclusion or lower bound on its target order: \(t\mid d_b\mid p-1\) implies \(p>t\), and the exact ordinary formula \(m'_{Hs}=t p d\) gives \(m'_{Hs}>t^2\ge X^{2(1-\alpha)}>X\). In every case \(m'_H\) is a multiple of \(m'_{Hs}\), since \(H\mid Hs\); thus \(m'_H>X\), which is privacy on the **original** multiplier interval. Uniform aggregation of the exceptional proportion over \(s\) costs at most \(O(R_u(Q)|\mathcal M_X|)+o(|\mathcal M_X|)=O(X R_u(Q))+o(X)\).
+
+It remains to consider ordinary owners \(p\mid s\). We may take \(p>Q\), so \(p\nmid H\). The wild factor \(p\) of \(m_p=p d_b\) is absorbed by \(Hs\); its temporary reduced period \(m'_{Hs}\) divides \(d_b\le p-1\). Because \(t>s\ge p\), \(t\) is coprime to \(m'_{Hs}\). At a genuine contact the phase therefore has
+\[
+       q=\operatorname{ord}_{p^2}(u)=m'_{Hs},\qquad
+       d=\operatorname{ord}_p(u)=q.
+\]
+The final equality holds because \(m'_{Hs}\) is coprime to \(p\). The eligible \(t\) are in one reduced class modulo \(d\le p\le s\). (If \(d=1\), the squarefree seed already excludes the contact.) Apply Brun–Titchmarsh to the interval of length \(X/s\), since
+\[
+                     \log\!\left(\frac{X/s}{d}\right)
+                          \ge(1-2\alpha)\log X .
+\]
+For fixed \(p,s\), the number of such prime multipliers is
+\[
+                          \ll_\alpha\frac{X}{s\varphi(d)\log X}.
+\]
+Summing over \(s\le X^\alpha\) divisible by \(p\), we obtain
+\[
+        \sum_{\substack{s\le X^\alpha\\p\mid s}}
+                \frac{X}{s\varphi(d)\log X}
+                    \ll_\alpha \frac{X}{p\varphi(d)} .
+\]
+Here \(d=\operatorname{ord}_p u\) depends only on the fixed rational anchor-relative target and on \(p\), not on \(s\). Sum over all \(p>Q\) using (6). This screens **every** ordinary owner dividing the cofactor \(s\), with at most \(O(X R_u(Q))\) extra exceptional pairs. Together with the other branch this proves (12). \(\square\)
+
+### A conditional direct fixed-shift consequence via prefix-owner growth
+
+Let \(\mathcal W_c\) denote the odd base-\(b\) Wieferich primes which genuinely own a square in at least one row \(b^n+c\), \(n\ge1\), and define \(q_p=\operatorname{ord}_{p^2}u\) for these primes. Define the actual prefix-owner count
+\[
+            C_c(N)=\#\{p:\ p^2\mid b^n+c
+                                      \text{ for some }1\le n\le N\}.
+\]
+If
+\[
+                       \sum_{p\in\mathcal W_c}\frac1{q_p}<\infty,        \tag{13}
+\]
+then eventual nonsquarefreeness of this fixed shift implies
+\[
+                          \liminf_{N\to\infty}\frac{C_c(N)}N>0.         \tag{14}
+\]
+Consequently, under (13), any sublinear prefix-owner subsequence, even just \(\liminf C_c(N)/N=0\), proves that the fixed shift has infinitely many genuinely squarefree values.
+
+To prove (14), choose \(Q\) **fixed and sufficiently large** that both the ordinary loss in (12) and \(2\sum_{p>Q,\ p\in\mathcal W_c}1/q_p\) are smaller than (say) one quarter of \(-\log(1-\alpha)\), then fix the canonical anchor \(H\). In the original multiplier interval, a Wieferich owner that is not private has \(m'_H\le X\). If it has any actual phase, then \(q_p\mid m'_H\); it covers at most \(X/m'_H+1\le 2X/q_p\) integer multipliers in the whole interval, and therefore at most that many in \(\mathcal M_X\). The primes at most \(Q\) cannot be owners by the seed. Summing this bound over all such recurrent Wieferich owners gives the second small loss.
+
+If the fixed shift is eventually nonsquarefree, every row in the surviving positive-density multiplier family is bad for all sufficiently large \(X\). Each has some owner, and every owner there is private: all ordinary owners by (12), and all nonprivate Wieferich owners were removed above. Select one owner per row. They are all distinct by privacy for the **same** original multiplier interval, so there are \(\gg_{\alpha,b,c,n_0,H}X\) distinct actual square owners among rows with \(n\le n_0+2HX\). As \(H\) is fixed, taking \(X=(N-n_0)/(2H)\) for all sufficiently large \(N\) gives (14).
+
+The reciprocal condition (13) is not established in general; nor is sublinear prefix-owner growth established. The implication only describes what a genuine eventual-bad cover would require. In contrast to a finite-period cover exclusion or a global prime-height inventory, (14) concerns the number of primes that have actually occurred by the indicated row index, and is linear uniformly in all sufficiently large row cutoffs.
+
 ## Exact local verification
 
 The [standalone BigInt checker](../code/dyadic-prime-multiplier-cancellation-check.cjs) constructs 26,982 genuine local prime-square contacts using bases \(2\le b\le20\), odd primes \(p\le47\), anchors \(H\le8\), and prime multipliers \(t\le43\). The shift is chosen modulo \(p^2\) to give the contact, then adjusted to be coprime to the base with squarefree positive seed \(b+c\). There are 25,918 ordinary-prime cases, 1,064 Wieferich cases, 23,342 noncancelled cases, 1,445 wild cancellations, and 2,195 tame cancellations. It checks the exact orders in (1), the cyclotomic residue norm (3), the wild square-norm identity, the noncancelled rank identity, and exact ordinary tame-cancellation formula (10) in the 24,098 ordinary cases with \(p\nmid H\), \(p\ne t\) to which the formula can apply. The largest target orders in the sample are \(q=2162\), \(d=46\). These are constructed finite checks of local arithmetic, not evidence of a fixed-shift squarefree-infinitude result.
