@@ -54,3 +54,29 @@ for(let z=0;z<150000;z++){
   checked++; if(ok0)floorChosen++;else ceilChosen++;
 }
 console.log({identities,crosses,checked,floorChosen,ceilChosen});
+// Also check the two-neighbor-exponent exact monomial and phase inequality.
+let dualCrosses=0,phaseChecks=0;
+for(let K=1;K<=24;K++)for(let j=1;j<=48;j++)for(let n0=0;n0<K;n0++){
+  if(j<=K-1-n0)continue;
+  const {P,Q}=pade(K,j,n0);
+  for(const n1 of [n0,n0-1]){
+    if(n1<0||j+1<=K-1-n1)continue;
+    const {P:R,Q:S}=pade(K,j+1,n1);
+    let U=product(R,Q), V=product([1n,-1n],product(P,S));
+    for(let l=0;l<K;l++)assert.equal(U[l]??0n,V[l]??0n);
+    assert((U[K]??0n)!==(V[K]??0n));
+    assert(Math.max(U.length,V.length)===K+1);
+    dualCrosses++;
+  }
+}
+for(let z=0;z<100000;z++){
+ const M=16, K=1+rnd(30), s=2*rnd(8), mm=rnd(101)-50;
+ const th=((K-1)*M+s+2*mm)/2, d0=Math.abs(Math.round(th/M)*M-th);
+ const d1=Math.abs(Math.round((th-M/2)/M)*M-(th-M/2));
+ const phase=Math.abs(2*d0-(M-s));
+ assert.equal(Math.max(2*d0-(M-s),2*d1-s),phase);
+ if(K%2===0)assert(phase<=2*Math.abs(mm));
+ assert(phase<=M);
+ phaseChecks++;
+}
+console.log({dualCrosses,phaseChecks});
