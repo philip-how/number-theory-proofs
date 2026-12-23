@@ -116,3 +116,63 @@ The [prior prime-start sieve](dyadic-prime-exponent-shift-large-sieve.md) establ
 Primary inputs: Montgomery–Vaughan additive large sieve, https://doi.org/10.1112/S0025579300004708 ; standard Brun–Titchmarsh, Dirichlet and Linnik (least prime bound). The unconditional high-order ordinary pool is the precise preceding result in the existing [ordinary large-sieve argument](eventual-squarefree-shifts-large-sieve.md) and [prime-start sieve](dyadic-prime-exponent-shift-large-sieve.md). No new ERH assumption. The local lemma proof was given explicitly above.
 
 No fixed shift is proved to have arbitrarily long bad runs by this theorem. Neither fixed-shift squarefree-infinitude question is settled.
+
+
+
+## Rational-function parameters, with the same polynomial block length
+
+The preceding theorem remains valid in the following nonlinear form. Fix coprime P(U),Q(U) in Z[U] with both nonzero, F=P/Q nonconstant, and gcd of the (nonzero signed) multiplicities of its geometric zeros and poles equal to 1. Here geometric means over an algebraic closure of Q. Equivalently F is not, even up to a nonzero scalar over that closure, a proper rational-function power. Let u range over any interval of X consecutive integers, without a restriction on its initial point. Outside O_{F,M,beta,epsilon}(X^(0.745+2beta+epsilon)) parameters, the 2H signed labels
+
+Q(u) 2^(n+i) + sigma P(u),    i=1,…,H, sigma=±1,
+
+have private distinct ordinary prime owners with every prescribed vector of exact depths >=2 on a common reduced progression of prime starts n≡j mod M. The same H≈a X^beta log X, 0<beta<0.1275, period bound, and prime-start conclusions hold. Parameters where P(u)Q(u)=0 are among the finitely many exceptions. The parameter u still varies with X; in particular this does not settle an arbitrary fixed rational or integer shift.
+
+Keep the ordinary-prime pool and large prime factor q_p>p^.510 exactly as before, omitting the finitely many bad-reduction primes of P,Q. For all remaining sufficiently large p their distinct geometric roots stay distinct after reduction and their multiplicities remain the same (factor into squarefree multiplicity layers over Q and omit the finite primes dividing the leading coefficients, discriminants, and pairwise resultants of those layers). The nonconstant rational derivative is also not identically zero modulo p after omitting the primes dividing all coefficients of P'Q−PQ'. Hence the reductions satisfy the same non-power condition and derivative condition uniformly.
+
+### Uniform nonlinear tame means
+
+For a given label b=(i,sigma), consider the residue set
+
+R_{p,b}={2^v : v unit modulo d_p, v≡j' mod g_p}
+
+in F_p^*. Its cardinality is t_p. For the nonlinear parameter the allowed event T^F_{p,b}(u) is −sigma·2^(−i)F(u)∈R_{p,b}, with P(u)Q(u) nonzero mod p.
+
+We need only the cardinality of the pullback of R_{p,b}, not an estimate of its additive Fourier coefficients. Expand the unit-log requirement by Möbius:
+
+1_{gcd(v,d_p)=1}=sum_{z|d_p, z|v} μ(z).
+
+Combining v≡0 mod z and v≡j' mod g_p is either inconsistent or fixes one class modulo lcm(z,g_p)|d_p. In the consistent case the resulting exponential residues form a single coset of <2^lcm(z,g_p)> in F_p^*. Thus the R_{p,b} indicator is a signed sum of at most tau(d_p) multiplicative-coset indicators (restricted to the cyclic subgroup <2>, as is indeed every coset arising here).
+
+For any coset C=aH of a multiplicative subgroup H in F_p^*, multiplicative-character orthogonality gives
+
+# {u mod p:P(u)Q(u)≠0, F(u)∈C}
+= (p−O_F(1)) |H|/(p−1) + O_F(sqrt p).
+
+Indeed the coset indicator is the average of all characters trivial on H, each multiplied by a unit phase from a. The principal character supplies the main term; every nonprincipal character of order m>1 obeys the classical Weil bound for the complete rational-function sum, uniformly in m, because F mod p is not a proper m-th power up to scalar. One may apply the polynomial version to P Q^(m−1): its number of distinct roots is bounded solely by deg P+deg Q, its root multiplicities are not all divisible by m by the gcd-one signed multiplicity condition, and the summands at zeros of P or Q are zero under the usual extension of nonprincipal characters. This gives the same rational-function sum on the domain, independent of the potentially growing degree of that power. Cite Weil, *On Some Exponential Sums*, PNAS 34 (1948), 204–207, https://doi.org/10.1073/pnas.34.5.204. Multiplication of F by −sigma·2^(−i) amounts only to changing the coset representative and does not change any uniform bound.
+
+Summing the signed coset indicators, principal terms sum exactly to the cardinality t_p times (p−O_F(1))/(p−1). Thus
+
+t^F_{p,b}:=# {u mod p:T^F_{p,b}(u)}
+ = t_p (1+O_F(1/p)) + O_F(tau(d_p) sqrt p).
+
+The signs of the inclusion-exclusion terms are immaterial for the error. Since t_p≥q_p−1≫p^.510 and tau(d_p)=p^o(1), we obtain t^F_{p,b}=(1+o_F(1)) t_p uniformly in the labels i,sigma and the enormous modulus M' (only the actual log-congruence gcd enters).
+
+Retain the earlier w_p=1/((p−1)t_p). The exact local mean of the new indicator is alpha^F_{p,b}=t^F_{p,b}/p. Therefore the summed mean U_b^F=(1+o_F(1))U, and for any subset (e.g. p with v|p−1) its mean is at most 2 times the earlier mu_v. The centered indicators have squared Fourier mass <=alpha^F_{p,b}≤2alpha_p, regardless of their specific distribution on residues u mod p. The same additive large sieve thus applies on any interval of length X and gives the earlier second-moment estimates with at most fixed constant factors; no bound on individual additive Fourier coefficients is needed.
+
+### Nonlinear bad wild lifts
+
+For a tame parameter u_0 with P(u_0)Q(u_0) nonzero mod p, its p lifts u_0+p z modulo p² satisfy
+
+F(u_0+p z)≡F(u_0)+p z F'(u_0) mod p².
+
+This follows by ordinary first-order Taylor for P,Q and inversion of the unit denominator Q. If F'(u_0)≠0 mod p, the lift runs through all p possible values of F above its tame residue, so exactly one of them has the undesirable square-start phase v_2≡0 mod p as before. If F'(u_0)=0, all p may be undesirable, but the numerator P'Q−PQ' has only O_F(1) roots mod p. Thus the total number of bad parameter residue classes modulo p² is at most t^F_{p,b}+O_F(p)=O_F(t_p+p). Congruence counting on any interval I of X consecutive integers gives
+
+sum_{u∈I} B_b^F(u) ≪_F sum_p w_p(t_p+p)(X/p²+1).
+
+The t_p portion is O(U(X/Y+Y)) as before. For the critical-root part, w_p p≪1/t_p≪Y^(−.510) and p∼Y=sqrt X, so this portion is O_F(Y^.490/log Y). On dividing by U≍1/(Y log Y), the exceptional count by Markov is O_F(Y^1.490)=O_F(X^.745). This is of exactly the same power as the earlier basic sieve error and smaller than the incompatible-error bound after the L factor. The derivative exceptions therefore fit without any additional exponent penalty.
+
+### Rest of the proof
+
+The preceding valid weight bound W_b^F≥U/4 is obtained using the comparable exact mean U_b^F and centered large sieve, followed by the nonlinear bad-lift estimate. For each prime-power subset v>L, its new exact mean mu^F_{v,b}≤2mu_v, so the same deterministic mu_v squared-sum bound continues to hold. Summing Fourier errors over prime-power tests gives the same upper bound, because a prime occurs at at most O(log Y) tests and each new Fourier squared mass is ≤2alpha_p. A union bound over all 2H growing labels leaves O_{F,M,beta,epsilon}(X^.745+2beta+epsilon) exceptional parameters. The local lemma using cross-label Cauchy, collision weights, and independently sampled primes now proceeds verbatim. For any selected valid prime, Q(u) is a unit at all its powers, and the exact valuation of the integer Q(u)2^(n+i)+sigma P(u) equals the valuation of 2^(n+i)+sigma F(u) in Z_p. All tame, wild, and reduced phase CRT statements still apply to the rational unit target. Privacy follows by dividing the two congruences: because P(u),Q(u) are both units at the owner, 2^(j0−i)≡tau/sigma implies d_p|2(j0−i), impossible for distinct labels when d_p>2H. Same period and Linnik bound.
+
+The earlier dyadic-ordinary-square-witnesses-nonlinear-families.md gives individual witnesses in all exponent progressions via nonlinear coset means. The present version additionally imposes prime-start reducedness (including the extra critical-root wild-lift error), arbitrary simultaneous depths and a private owner for every signed consecutive row, using the polynomial-length local-lemma bank. No fixed-shift infinite result follows.
