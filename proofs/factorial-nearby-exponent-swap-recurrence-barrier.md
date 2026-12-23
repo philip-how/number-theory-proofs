@@ -88,3 +88,21 @@ For comparison, the same prime-mixing argument with \(Y\asymp n\) works for \(H\
 The true factorial is the unique **numerical minimum** among integers with its prime support and its unordered multiset of positive prime valuations. Indeed enumerate its primes \(q_1<\dots<q_t\). Legendre's formula shows \(v_{q_i}(n!)\ge v_{q_{i+1}}(n!)\). If a permutation of the exponents is not this decreasing assignment, an inversion \(v_{q_i}<v_{q_j}\) with \(i<j\) can be swapped, multiplying the number by \((q_i/q_j)^{v_{q_j}-v_{q_i}}<1\). Repeated swaps strictly decrease until the decreasing assignment is attained. This separates the exact factorial from the perturbed examples and explains why a method using only the recurrence, prime support, all symmetric functions of valuations and even the relative real asymptotic \(G_j/(n+j)!=1+o(1)\) cannot prove a nonsquarefree block impossible. One must use the exact ordered valuations or other data excluding the perturbation \(R\).
 
 In particular, \(R\) here depends on the block and is never claimed to equal 1 or to extend one infinite actual factorial sequence. No squarefree conclusion for the true unmodified sequence follows.
+
+## 4. Preserving inner unit data as well as valuations
+
+The outer CRT can be combined with arbitrary exact inner unit conditions. Let \(D\) be any positive integer supported on primes at most \(n/3\) with \(\log D=O(H\log n)\). In Section 2 replace the modulus \(M\) by \(MD\), use the original conditions (4) and add \(r\equiv1\bmod D\). These are compatible since the exterior primes exceed \(2n\). The prime windows avoid every factor of \(D\), so all their products are units. The character-mixing proof in Section 1 remains valid: for an imprimitive character induced from a primitive one the possible missing prime-power terms up to \(x\asymp n\) at conductor-dividing primes contribute at most
+\[
+\sum_{q\mid D}\left\lfloor\frac{\log x}{\log q}\right\rfloor\log q
+\le \omega(D)\log x=O(H(\log n)^2),
+\]
+which is absorbed in the explicit-formula bound. Use the enlarged logarithmic modulus bound in choosing \(k\). (The same argument works for the broad-window support-only variant provided its window avoids these primes.) All the conclusions of Section 2 persist.
+
+For every \(q\mid D\), the unmodified and modified factorials have the same valuation \(v=v_q((n+j)!)\), and now, in ordinary integer residue notation,
+\[
+G_j/q^v\equiv (n+j)!/q^v\pmod {q^{v_q(D)}} .
+\tag{5}
+\]
+This follows from \(B G_j=A(n+j)!\), \(A\equiv B\bmod D\), and \(q\nmid B\). For example one may preserve the full normalized unit parts modulo any fixed depth at every prime \(q\le H\log n\), since the logarithm of their primorial to fixed power is \(O(H\log n)\) by the Chebyshev bound and this prime range lies below \(n/3\).
+
+In fact no valuation changes outside the displayed threshold windows, so the exact original valuations at every prime \(q\le n/2-Y\) are preserved (and (5) additionally preserves specified higher unit digits). This is close to the natural cutoff for the unordered-valuation barrier: knowing the prime support, the complete multiset of positive valuations and all the exact assignments at primes \(q\le n/2\) determines \(n!\) uniquely, since the remaining large primes all have valuation one. The examples alter precisely the assignments near that cutoff rather than merely changing the size or support.
