@@ -164,3 +164,29 @@ Delete one endpoint from each occupied pair of distance at most \(H\). The total
 The retained occupied rows are spaced by at least \(H+1\), so their number is at most \(p/(H+1)+1\). Since \(m=p^{o(1)}\), \(H\le L\) and \(U\ge L^{100}\), the cost (7) is \(o(p/H)\), proving (1). On a physical interval of length \(N\) use the same global deletion count and replace the spacing bound by \(N/(H+1)+1\). For \(N\ge p/(Lm)^5\), one has \(N\gg p U^{-1/20}\) (rounding changes only an absolute constant). Then \(H^2 U^{-1/9+1/20}=o(1)\), and \(H m^2 p^{1/2+o(1)}=o(N)\), since \(N=p^{1-o(1)}\). So (7) is \(o(N/H)\) and the local assertion follows.
 
 These conclusions concern the actual factorial Fermat digit. They do not assert its equidistribution on a fixed ordinary factorial residue fibre and therefore do not prove the averaged second-digit cancellation that would settle fixed-shift squarefreeness.
+
+## 5. Power-saving fixed-gap bounds and shorter physical intervals
+
+For a fixed \(h\ge2\), the same argument provides a stronger individual edge bound than the uniform growing-gap estimate. Set \(r=2(h-1)\). If \(m\le p^\xi\) with fixed \(0\le \xi<1/(8r)=1/(16(h-1))\), then for every \(\varepsilon>0\)
+\[
+ |E_h|\ll_{h,\xi,\varepsilon}
+ p^{\,1-1/(6r)+(4/3)\xi+\varepsilon}
+ =p^{\,1-1/(12(h-1))+(4/3)\xi+\varepsilon}.
+ \tag{10}
+\]
+Indeed choose a small positive \(\eta\), \(U=\lfloor p^{1/(2r)-\eta}\rfloor\), and \(K_1=\lfloor(U/m^4)^{1/3}\rfloor\). For fixed \(r\ge2\), we have \(N_0=O_r(U^r)\), \(A=O_r(U^2)\), and hence
+\[
+ N_0(A+2rN_0)=O_r(U^{r+2}+U^{2r})<p
+\]
+for large \(p\); the slack \(\eta>0\) covers also \(r=2\). The restriction on \(\xi\) permits \(\eta\) small enough that \(K_1\) grows by a fixed positive power of \(p\), so all carry/pole conditions hold. Section 2 gives \(O(p/U)\) solutions with its absolute constant. The same inclusion-exclusion as before, now with this \(K_1\), yields
+\[
+ |E_h|\ll_h p\log K_1/K_1+K_1^2m^4p/U
+ \ll_h p(m^4/U)^{1/3}\log p.
+\]
+Take \(\eta\) sufficiently small and absorb the logarithm into \(\varepsilon\), proving (10). This applies with exponent \(1-1/(12(h-1))+\varepsilon\) for any subpower menu \(m=p^{o(1)}\).
+
+In particular for any fixed \(H_0\ge2\), subpower-size digit menus, and a fixed \(\varepsilon>0\), on every physical interval of length
+\[
+ N\ge p^{\,1-1/(12(H_0-1))+2\varepsilon}
+\]
+we have at most \(N/(H_0+1)+o(N)\) occupied factorial-digit rows (uniformly in the interval and in menus subject to the stated subpower bound). This follows by the deletion argument with gaps \(1,\ldots,H_0\), using (5) and (10) with a smaller exponential slack. It extends a fixed amount of the nonconcentration to polynomially short intervals. These are estimates for the wild digit alone; they do not claim an improvement over the corresponding fixed-target ordinary residue hit bound.
