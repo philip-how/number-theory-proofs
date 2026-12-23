@@ -196,3 +196,26 @@ Errors are negligible because the error coefficient in (10) decays faster than a
 Their mean weighted by \(\log\ell\) is still \(O(\log z)\). Use the same Selberg weights at \(Z=R^{1/20}\), choosing small fixed \(c\), so the full Euler denominator has at least half its mass below \(Z\). The survival product is now \(O((\log R)^{-2+\eta})\); all local fraction and CRT remainder bounds for \(Z^6\) remain valid, since at small primes there is only one excluded class and \(1/\ell\le1/2\), while \(\ell>L\) greatly exceeds the allowed degree. This establishes the claimed (7) after adding the elementary monomial cases and union bound. Since \(\gamma+\eta<1\), the dyadic relative reciprocal mass is \(O(j^{-2+\gamma+\eta+o(1)})\), summable.
 
 For example the effective range covers moving polylogarithmic coefficient sizes and slowly growing-degree polynomials for which \(1+C T F(T)\) has a nonconstant odd-degree irreducible factor. The resulting owner heights may still be superpolynomial in the rank. Both unconditional ranges still concern only the prescribed rational graphs; their conclusions cannot be extrapolated to arbitrary genuine primitive Wieferich owners.
+
+
+### Explicit odd-binomial graphs of superpolynomial height
+
+A useful effective corollary goes beyond the factorial degree-size bound in (6) by estimating the actual splitting fields directly. Fix \(a,\lambda\ge0\) with \(3a+\lambda<1\). In each dyad \(R<r\le2R\), consider all graphs
+\[
+         p=1+C u r^d,\qquad
+         1\le u\le(\log R)^\lambda,\quad
+         1\le d\le(\log R)^a,\ d\text{ odd}.
+\tag{11}
+\]
+Equivalently their true residual index is \(k=u r^{d-1}\). The actual primitive rank exceptions for **this entire menu** have summable reciprocals, unconditionally and effectively. In particular one may take \(\lambda=0\) and any \(a<1/3\), including candidate prime heights \(r^{(\log r)^{a-o(1)}}\).
+
+To prove this, note first that the odd-degree numerator \(1+C u T^d\), of constant term 1, necessarily has at least one odd-degree nonconstant irreducible factor \(G\) with nonzero constant. Its root field is of odd degree, hence has no quadratic subfield. Every root of the full binomial belongs to
+\[
+                 L'=\mathbb Q(\zeta_{2d},(Cu)^{1/d}),
+\]
+since the roots are \(\zeta_{2d}^{2j+1}/(Cu)^{1/d}\). Thus the splitting field \(L_0\) of the chosen factor is a subfield of \(L'\), of degree \(n\le [L':\mathbb Q]\le d\varphi(2d)\le2d^2\). The root discriminant logarithm of \(L'\) is \(O_s(\log(2du))\): over the cyclotomic base, the minimal polynomial of \(\alpha=(Cu)^{1/d}\) is \(T^m-\alpha^m\) for some \(m\mid d\), with \(\alpha^m\) integral in the base. Its relative polynomial discriminant has embedding-wise logarithm \(m\log m+(m-1)(m/d)\log(Cu)\); divide by \(m\) and add the cyclotomic base root discriminant logarithm \(\le\log(2d)\). The field discriminant divides the polynomial discriminant. The root discriminant of a subfield is at most that of its extension by the tower formula, so
+\[
+       \log(|D_{L_0}|n^n)\ll_s d^2\log(2du)
+                                  \le(\log R)^{2a+o(1)}.
+\]
+The proof of (10) in the second regime uses only this actual field-size bound, the corresponding degree bound \(n\le(\log R)^{2a+o(1)}\), and the exceptional-character cancellation. The elementary polynomial bad-prime bounds (2) remain polylogarithmic in logarithmic size, as required. Choose any fixed \(2a<\eta<1-a-\lambda\); the menu in (11) has size \(O((\log R)^{a+\lambda})\), and the rank-only small-prime plus root sieve of §5 applies with total dyadic reciprocal mass \(O((\log R)^{-2+\eta+a+\lambda})\) and a power-saving remainder. This is summable. Negative or zero \(u\) cannot give a positive prime owner above \(r\), hence requires no additional case. The bound concerns only the displayed graphs, not an arbitrary index of similar height.
