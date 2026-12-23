@@ -204,3 +204,55 @@ The right-hand side is nonzero and has magnitude \(O(p^4)\). Uniform divisor cou
 concentrated edges, uniformly at all frequencies, including imprimitive ones. Bernoulli selection and Fourier inversion exactly as in Section 3 therefore bound each nontrivial characteristic factor by a product \(\exp(-cMp^{-2\delta})\), superpolynomially small because \(m>2\delta\). Some subset realizes the **actual** target \(p^{-1}\log Q_0\bmod p^2\). The corresponding switched rational \(U\) has \(p^{-1}\log(n!/U)\equiv0\bmod p^2\), hence \(U\equiv n!\bmod p^3\).
 
 The unreduced numerator of \(U\) has the bound in (2) with an additional \(M\log p=o(n\log n)\), accounting for all retained or switched factors of magnitude \(<p\), because the residual factorial multiplicities never exceed the original ones. The denominator bound in (2) holds unchanged. Thus (3), with its same optimum, now holds for every fixed \(\kappa\in[1,7/4)\). Smoothness is bounded by \(\max(D,F)\), still \(o(n)\), and switching only uses the explicit reserved factors of the factorial. This is exact actual cube-depth rational compression with unchanged leading height coefficient, not a nonvanishing theorem for the resulting rational target \(U+c\).
+
+## 7. Actual quartic-depth correction by repeated symmetric switches
+
+Exact correction through modulus \(p^4\) is also possible in the range \(n\ge p^{4/5+\epsilon}\), with the same leading optimized height coefficient (3). This uses genuinely repeated factors of \(n!\) and symmetric pairs of approximants, rather than a third-order inverse formula for the single switches. Assume the original conditions on \(B,R,T,D,E\); avoid reusing \(R=p/B\) as a multiplicity below. Choose fixed \(\beta\) with
+\[
+ 4/5<\beta<\min(1,4/5+\epsilon)
+\]
+and put \(K=\lfloor p^{1-\beta}\rfloor\), \(V=\lceil2K^2\rceil\), \(F=\lceil4p/K\rceil\). These satisfy \(V=p^{\nu+o(1)}\), \(\nu=2-2\beta\), and \(F=o(n)\). Write \(\alpha_0=4/5+\epsilon\), so \(\alpha_0>2\nu\).
+
+For distinct primes \(k,k'\in[K,2K]\), solve
+\[
+ kq+k'q'=2p
+\]
+by taking \(q'\) nearest \(p/k'\) in the class \(2p/k'\bmod k\), and \(q=(2p-k'q')/k\). Both are positive and \(\le F\) for sufficiently large \(p\), since \(|q'-p/k'|\le k/2\le K\) and \(K^2=o(p)\). Put \(w=p-k'q'\), which is nonzero: \(w=0\) would give \(k'\mid p\), absurd. Then \(|w|\le 2K^2\le V\), and both \(p+w=kq\), \(p-w=k'q'\) are \(F\)-smooth. The number of different positive integers \(x=|w|\) so obtained is
+\[
+ M\ge K^2p^{-o(1)}=p^{\nu-o(1)}.
+\]
+Indeed there are \(\gg K^2/(\log K)^2\) ordered pairs, and any fixed signed \(w\) has at most \(\tau(p+w)\tau(p-w)=p^{o(1)}\) such representations. Taking absolute values costs at most a factor two. Let \(\mathcal X\subset[1,V]\) be these distinct positive integers.
+
+Set \(J=\lfloor n/(32V\log p)\rfloor\). Reserve the genuine integer divisor
+\[
+ W=\prod_{x\in\mathcal X} x^{2J}
+\]
+from \(n!\). Since the \(x\)'s are distinct, \(v_\ell(W)\le 2Jv_\ell(V!)\le 2JV/(\ell-1)\le n/[16(\ell-1)\log p]\) for primes \(\ell\le V\). As \(V=o(n)\), \(v_\ell(n!)\ge n/(2\ell)\) in this range; hence \(W\mid n!\). Primes above \(V\) have no multiplicity in \(W\).
+
+Apply the square-depth construction of Section 5 to the prime multiplicities of \(n!/W\), using the reserved \(2J\) copies of each \(x\) as untouched baseline factors. This remains valid: all good prime labels in \((n/2,n]\) have exactly their original multiplicity one because \(V=o(n)\); the proof of the first principal correction used only those labels and fixed one approximant for the remaining primes. Thus the resulting \(U_0\), including the reserved factors, has \(Q_0=n!/U_0\equiv1\bmod p^2\). This baseline construction has the bounds (2) with numerator overhead at most \(2JM\log V\); the overhead is \(O(n)\) since \(M\le V\).
+
+For each \(x\in\mathcal X\), independently permit \(j\) of its \(J\) reserved pairs \(x,x\) to be changed into \(x+p,x-p\) for any integer \(0\le j\le J\). These are actual signed integer approximants to the two reserved factors, congruent to them modulo \(p\), and both are \(F\)-smooth in absolute value. The change multiplies \(U_0\) by
+\[
+ (1-p^2/x^2)^j
+\]
+and divides \(Q_0\) by that same principal unit. Its divided principal logarithm is
+\[
+ e(x)=p^{-2}\log(1-p^2/x^2)\equiv -x^{-2}\pmod{p^2}
+\]
+for all sufficiently large primes \(p\): every non-leading log term has valuation at least two after division by \(p^2\).
+
+Choose fixed \(\delta\) with \(\nu<\delta<\alpha_0-\nu\), possible because \(\alpha_0>2\nu\). For any nonzero frequency \(t\bmod p^2\), represented by \(1\le t<p^2\), a concentrated \(x\) with \(\|te(x)/p^2\|\le p^{-\delta}\) has centered representative \(z\), \(|z|\le p^{2-\delta}\), satisfying
+\[
+ x^2z=-t+hp^2,\qquad |h|\ll V^2p^{-\delta}+2 .
+\]
+The right-hand side is never zero and has magnitude \(O(p^4)\). The uniform divisor bound of Section 2 now gives at most \((V^2p^{-\delta}+1)p^{o(1)}=o(M)\) concentrated \(x\), since \(\delta>\nu\) and the \(x\)'s are distinct.
+
+For independent uniform \(j\in\{0,\ldots,J\}\) at each \(x\), the corresponding nontrivial Fourier factor is bounded in absolute value by
+\[
+ \left|\frac1{J+1}\sum_{j=0}^J
+              \exp(2\pi i\,tj e(x)/p^2)\right|
+ \le\min\left(1,\frac1{2(J+1)\|te(x)/p^2\|}\right).
+\]
+At every nonconcentrated \(x\) this is \(O(p^\delta/J)=p^{-\Omega(1)}\), since \(J\ge p^{\alpha_0-\nu-o(1)}\). Therefore the product over \(\mathcal X\) is superpolynomially small uniformly at every nontrivial frequency, including imprimitive frequencies. Fourier inversion shows that every class modulo \(p^2\) occurs as a sum \(\sum j_x e(x)\). Choose the exact target \(p^{-2}\log Q_0\bmod p^2\), which exists since \(Q_0\equiv1\bmod p^2\).
+
+The resulting \(U\) has \(p^{-2}\log(n!/U)\equiv0\bmod p^2\) and hence \(U\equiv n!\bmod p^4\). All reserved or switched factors have absolute magnitude \(<2p\), so their entire contribution to the unreduced numerator is at most \(2JM\log(2p)=O(n)\); the denominator bound in (2) is unchanged. Both numerator and denominator are \(\max(D,F)\)-smooth and \(p\)-units. Consequently (3), at exactly the same leading optimum, holds with quartic-depth congruence for every fixed \(\kappa\in[1,5/4)\). This establishes actual higher-depth compression, not exclusion of arbitrary prime owners.
