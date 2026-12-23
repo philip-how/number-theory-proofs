@@ -338,22 +338,22 @@ Finally the raw multiplicity sum for \(T\ge X/y\) is \(O(X^\rho y^{1-\rho})=o(S_
 
 ## 10. All small target orders with nontrivial order drop, without a family rank count
 
-There is also an unrestricted small-target-order screen on these same rows. Keep any one of the ordinary smoothness choices in Section 1 (taking \(\theta=1/2\) if there is no other common-Wieferich family). Fix
+There is also an unrestricted small-target-order screen on these same rows. Keep any one of the ordinary smoothness choices in Section 1 (taking \(\theta=1/2\) if there is no other common-Wieferich family). Write \(P_0=\lfloor c_Q\log\log L\rfloor\), with \(c_Q=1/100\) in the main theorem or \(c_Q=c_\rho\) in Section 9, so \(Q=(\log L)^{2c_Q+o(1)}\). Fix any real \(\kappa<1-2c_Q\) and put
 \[
-                           0<\beta_2<\nu\rho .
+                      B_2=L^{\nu\rho}(\log L)^\kappa .
 \]
-Then one may additionally exclude **every actual common-Wieferich prime for either sign with \(e_0>1\) and \(b\le L^{\beta_2}\)**, at arbitrary height and arbitrary rank, without any rank-count or reciprocal-summability assumption.
+Then one may additionally exclude **every actual common-Wieferich prime for either sign with \(e_0>1\) and \(b\le B_2\)**, at arbitrary height and arbitrary rank, without any rank-count or reciprocal-summability assumption.
 
-For a direct proof choose a fixed \(1-\rho<\xi<1\). For the count of small reduced moduli impose the stronger top-prime typicality condition that \(m\) contains at least \(c_J u\) distinct prime factors in \([y/J,y]\), where \(J>2\) is sufficiently large and \(\xi<c_J<1-J^{-1/A}\). Exactly the tilted-probability argument in Section 2 gives exceptional count \(o(S_*)\): the mean in this fixed band is \((1-J^{-1/A}+o(1))u\), and the strict inequality permits Chernoff concentration. If the common-Wieferich rank is \(d\le X^\xi\), then dividing by \(g=e_0\le X^\xi\) consumes at most \((\xi+o(1))u\) top-band factors, so it leaves \(\gg u\). Since \(q=b\le L^{\beta_2}\) and \(\beta_2<\nu\rho<A/2\), the joint CRT modulus stays below \(y^{3/4}\) eventually. The Brun–Titchmarsh argument for (3), now with fixed \(J\) in place of 2 and \(gy\le X^\xi y\ll X/y\), gives
+For a direct proof choose a fixed \(1-\rho<\xi<1\). For the count of small reduced moduli impose the stronger top-prime typicality condition that \(m\) contains at least \(c_J u\) distinct prime factors in \([y/J,y]\), where \(J>2\) is sufficiently large and \(\xi<c_J<1-J^{-1/A}\). Exactly the tilted-probability argument in Section 2 gives exceptional count \(o(S_*)\): the mean in this fixed band is \((1-J^{-1/A}+o(1))u\), and the strict inequality permits Chernoff concentration. If the common-Wieferich rank is \(d\le X^\xi\), then dividing by \(g=e_0\le X^\xi\) consumes at most \((\xi+o(1))u\) top-band factors, so it leaves \(\gg u\). Since \(q=b\le B_2\) and \(\nu\rho<A/2\), the joint CRT modulus stays below \(y^{3/4}\) eventually. The Brun–Titchmarsh argument for (3), now with fixed \(J\) in place of 2 and \(gy\le X^\xi y\ll X/y\), gives
 \[
    \#\{\text{compatible typical }m\}
               \ll S_*Q\, (y')^{-\alpha}/\varphi(b),
 \]
-as \(e_0>1\) and full roughness imply \(g\ge y'\). Every fixed integer \(b\) permits at most \(O(b)\) primes dividing \((-2c)^b-1\), hence
+as \(e_0>1\) and full roughness imply \(g\ge y'\). Every compatible \(p\) in this branch satisfies \(p>d\ge e_0\ge y'\), so \(\log p\ge\nu\log L\). For each fixed \(b\), all these primes divide \((-2c)^b-1\), of logarithmic absolute size \(O(b)\). Thus there are at most \(O(b/\log L)\) such primes, and
 \[
- \sum_{p:\ b\le L^{\beta_2}}\frac1{\varphi(b)}
-           \ll L^{\beta_2}(\log\log(3L))^{O(1)}.
+ \sum_{p:\ b\le B_2,\ p\ge y'}\frac1{\varphi(b)}
+               \ll B_2\log\log(3L)/\log L.
 \]
-The sum over the small-rank branch is \(o(S_*)\), because \(\beta_2<\nu\rho\), \(\alpha\to\rho\), and \(Q\) has only polylogarithmic size in \(L\). For \(d>X^\xi\), each actual square class has at most \(O(X^{1-\xi}+1)\) rows. The total number of candidate primes over \(b\le L^{\beta_2}\) is at most \(O(L^{2\beta_2})\) by the same elementary divisibility count. Thus their raw loss is \(O(L^{2\beta_2}(X^{1-\xi}+1))=o(S_*)\), as \(1-\xi<\rho\). This proves the claimed unrestricted-height exclusion for small targets with nontrivial actual order drop.
+Here the sum is over supporting primes, and the elementary bound \(b/\varphi(b)\ll\log\log(3b)\) suffices. Since \(\alpha-\rho=O(1/Y)\) and \(Y\asymp\log L\), one has \((y')^{-\alpha}L^{\nu\rho}=O(1)\). The sum over the small-rank branch is therefore \(O(S_*(\log L)^{2c_Q+\kappa-1+o(1)}\log\log(3L))=o(S_*)\) by the strict bound on \(\kappa\). For \(d>X^\xi\), each actual square class has at most \(O(X^{1-\xi}+1)\) rows. The total number of candidate primes over \(b\le B_2\) is at most \(O(B_2^2)\) by the same elementary divisibility count even without \(\log p\ge\nu\log L\). Thus their raw loss is \(O(B_2^2(X^{1-\xi}+1))=o(S_*)\), as \(1-\xi<\rho\). This proves the claimed unrestricted-height exclusion for small targets with nontrivial actual order drop.
 
 The \(e_0=1\) family is not controlled by this argument, nor are large unrestricted \(b\) and the remaining singleton high tails.
