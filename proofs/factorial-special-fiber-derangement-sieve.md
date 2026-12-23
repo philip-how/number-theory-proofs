@@ -95,3 +95,90 @@ The dimension bound for the upper sieve can be taken to be \(|\mathcal A|\) (eac
 A useful stronger elementary exception is a single \(a\ge0\) with \(b_a(Y)\) a nonzero constant. In that case \(B(a,Y)=b_aY^{j_a}\) has no unit root for any prime \(\ell\nmid b_a\). For every genuine row \(n>a\), all prime divisors \(\ell\mid n-a\) obey \(\ell\le n\), so all must divide \(b_a\). We conclude that \(n-a\) belongs to the multiplicative semigroup of a fixed finite prime set; the total number through \(N\) is \(O((\log(2N))^{\nu})\) for \(\nu\) its cardinality. In particular \(b_a=\pm1\) permits no row \(n>a+1\). This can exclude a graph with a rational linear generic root: \(B(T,Y)=TY-1\) has \(B(0,Y)=-1\), and \(B(T,Y)=(TY-1)(Y^2-T)\) has \(B(0,Y)=-Y^2\). In both examples every \(n\ge2\) is impossible. No irreducibility of \(B\), or any condition on the size of the owner prime, is needed.
 
 The anchor method uses actual prime invertibility and can complement (2), but an arbitrary owner need not satisfy such a graph or any anchor constraint. It is not a complete fixed-shift squarefree exclusion.
+
+## 6. A full factorial-logarithmic mass sieve with factor capacities
+
+The preceding all-root derangement test can be strengthened even when \(B(T,Y)\) has permanent rational roots. Instead of requiring the complete fibre to be rootless, we measure the total factorial prime-power mass at which a specified subcollection of its factors is rootless. A weighted dual large sieve allows auxiliary primes nearly as large as the actual row, not just a logarithmic slab or primes below the square-root scale.
+
+Factor \(B\) over \(\mathbb Q(T)\), clearing contents and denominators, as
+\[
+ B(T,Y)=a(T)\prod_{j=1}^t f_j(T,Y)^{m_j},
+ \qquad m_j\ge1,\quad d_j=\deg_Y f_j\ge1,
+\tag{12}
+\]
+with distinct nonconstant-in-\(Y\) irreducible factors \(f_j\in\mathbb Z[T,Y]\) primitive over \(\mathbb Q[T]\) and \(a(T)\in\mathbb Q(T)^\times\). Finitely many poles at integral \(n\) can be ignored; after clearing a fixed parameter denominator, all evaluations are integers. Let \(G\) be the arithmetic Galois group of the splitting field of \(\prod f_j\) over \(\mathbb Q(T)\). Each \(g\in G\) defines \(J(g)\subseteq\{1,\ldots,t\}\), the indices of factors on which it fixes at least one root. For any \(S\subseteq\{1,\ldots,t\}\) set
+\[
+ \delta_S=\frac{\#\{g\in G:J(g)\subseteq S\}}{|G|},\qquad
+ D_S=\sum_{j\in S}m_jd_j .
+\tag{13}
+\]
+Thus \(\delta_S\) is the *simultaneous* derangement fraction on all factors in the complement of \(S\), not the product of individual fractions. It may be positive even if \(G\) has no derangement on the entire root set.
+
+**Factor-capacity theorem.** For any fixed \(\varepsilon>0\), outside an exceptional set of \(O_{P,\varepsilon}(N/(\log N)^2)\) rows \(n\in[N,2N]\), each true graph relation (1) with \(B(n,p)\ne0\) satisfies simultaneously for all \(S\)
+\[
+             D_S\log p\ \ge\ (\delta_S-\varepsilon)\log(n!). \tag{14}
+\]
+If \(S=\varnothing\) with \(\delta_S>0\), the inequality excludes these graph contacts. In general an actual depth-\(h\) owner satisfies \(h\log p\le\log|n!+c|\). In particular, if for some \(S\)
+\[
+                         h\delta_S>D_S, \tag{15}
+\]
+then the graph has only summable-reciprocal exceptional rows apart from the exact \(B(n,p)=0\) branch. If the polynomial \(A(T,X,Y)\) produced from the genuine owner–cofactor relation is irreducible over \(\mathbb Q\) and has genuinely positive \(X\)-degree, that exact branch contains only finitely many actual rows. The same reasoning may be applied separately to irreducible factors of the cleared relation, testing their own specialization \(B\) after removing powers of \(X,Y\).
+
+### Full mass lemma
+
+For clarity fix \(S\). Outside a finite set of auxiliary primes, and at residues \(t\in\mathbb F_\ell\) where all parameter denominators, scalar coefficients in (12), leading coefficients, and the discriminant of \(\prod f_j\) are nonzero, let \(I_\ell(t)\) be one if the product \(\prod_{j\notin S}f_j(t,Y)\) has no root in \(\mathbb F_\ell\). Set it to zero at all other residues and at discarded primes. For \(S\) the full set, the empty product always has no root. Write \(\theta_\ell=\ell^{-1}\sum_t I_\ell(t)\).
+
+The same finite étale spread and arithmetic Frobenius coset argument as Section 2 gives, for every good \(\ell\), the fraction \(\theta_\ell\) equal to the proportion of the relevant coset consisting of the elements counted by (13), plus \(O_P(\ell^{-1/2})\). The splitting field of the generic polynomial and its constant field are fixed; the error is uniform in \(\ell\), and the finite omitted residue conditions cost \(O_P(1/\ell)\). By Chebotarev for that constant field, the rational prime density of each Frobenius class in \(G/H\) is its size divided by \(|G/H|\). The proportions of our \(G\)-stable condition in different cosets above conjugate elements of \(G/H\) agree. Their density-weighted average is therefore exactly
+\[
+ \sum_{\sigma\in G/H}\frac1{|G/H|}
+       \frac{\#\{g\in G:\bar g=\sigma,\ J(g)\subseteq S\}}{|H|}
+      =\delta_S.
+\]
+Partial summation of the fixed-field Chebotarev prime number theorem yields
+\[
+ \sum_{\ell\le z}\frac{\log\ell}{\ell}\theta_\ell
+                     =(\delta_S+o(1))\log z. \tag{16}
+\]
+Indeed the \(O(\ell^{-1/2})\) local errors contribute a convergent weighted series, and each constant-field conjugacy class has the asserted prime-count density.
+
+We need this mass at the individual integer row \(n\), not just the averaged finite-field density. Put \(z=N/(\log N)^4\), \(w_\ell=(\log\ell)/\ell\). There is an unconditional mean-square bound
+\[
+ \frac1N\sum_{N<n\le2N}
+   \left|\sum_{\ell\le z}w_\ell(I_\ell(n)-\theta_\ell)\right|^2
+                                   \ll 1. \tag{17}
+\]
+In fact for a prime dyad \(U<\ell\le2U\), expand \(I_\ell(n)-\theta_\ell\) in additive Fourier characters \(e(an/\ell)\), \(1\le a<\ell\). Parseval bounds the squared coefficient sum for each \(\ell\) by one. The distinct reduced fractions \(a/\ell\bmod1\) have spacing at least \(1/(4U^2)\). The *dual* of the analytic large sieve (Montgomery and Vaughan, [The large sieve, Theorem 1](https://doi.org/10.1112/S0025579300004708)) gives for that block the squared normalized \(\ell^2\)-norm at most
+\[
+ \ll (1+U^2/N)\sum_{U<\ell\le2U}w_\ell^2
+ \ll \frac{\log(2U)}{U}+\frac{U\log(2U)}{N},
+\]
+using the Chebyshev prime bound; a last partial block obeys the same estimate. Sum the square roots over geometric dyads by the triangle inequality for the normalized \(\ell^2\)-norm. The first terms have convergent sum, while the second sum is \(O(\sqrt{z\log(2z)/N})=o(1)\) by geometric summation. Squaring proves (17).
+
+Equations (16)–(17) imply that except for \(O_{P,\varepsilon}(N/(\log N)^2)\) actual integer rows, the weighted sum \(\sum_{\ell\le z}w_\ell I_\ell(n)\) is at least \((\delta_S-\varepsilon/2)\log N\) for large \(N\) (adjust the fixed tolerance slightly if needed). Hence Legendre's elementary bound \(v_\ell(n!)\ge n/\ell-1\) gives
+\[
+ \sum_{\ell\le z:I_\ell(n)=1}v_\ell(n!)\log\ell
+ \ \ge\ n\sum_{\ell\le z}w_\ell I_\ell(n)-\sum_{\ell\le z}\log\ell
+ \ \ge\ (\delta_S-\varepsilon)\log(n!),
+\tag{18}
+\]
+uniformly on the dyad, because \(z=o(N)\), \(\log z\sim\log N\), and \(\log(n!)\sim n\log n\). This proves the near-full factorial mass assertion. It makes no independence assumption among the residues \(I_\ell(n)\).
+
+### Actual allocation of this mass
+
+At every prime in (18), the scalar \(a(n)\) and all factors \(f_j(n,p)\) for \(j\notin S\) are \(\ell\)-adic units by construction. As \(p>n\), (3) is an actual divisibility by \(n!\) with no owner-prime denominators. Thus that prime power's entire factorial valuation must be supplied by the remaining product:
+\[
+ v_\ell\left(\prod_{j\in S}f_j(n,p)^{m_j}\right)\ge v_\ell(n!).
+\]
+If \(B(n,p)\ne0\), the displayed product is a nonzero integer; by (18) its log-height is at least \((\delta_S-\varepsilon)\log(n!)\), while the fixed polynomial sizes give upper bound \(D_S\log p+O_P(\log n)\). Adjust the tolerance to absorb the latter error. There are finitely many subsets \(S\), so a finite union of the exceptional sets proves (14) simultaneously. A fixed strict gap in (15) now proves the stated exclusion by \(p^h\mid n!+c\).
+
+Finally if \(B(n,p)=0\) infinitely often, then \(p\) is a positive integer root of some fixed \(f_j(n,Y)\) whose nonzero coefficients have polynomial height in \(n\); Cauchy's bound gives \(p\le n^{O_P(1)}\) for all large \(n\), outside finitely many roots of its leading coefficient. Hence if \(A(T,X,Y)\) is a fixed irreducible polynomial genuinely depending on \(X\), substitution \(T=n,Y=p\) gives \(X\)-coefficients of polynomial size. Leading-term domination at \(X=n!\) forces every such coefficient to vanish at \((n,p)\). They have no common nonconstant factor over \(\mathbb Q[T,Y]\) by irreducibility and positive \(X\)-degree. Their common zero locus is finite: any positive-dimensional component would be a curve in the affine plane and yield a common irreducible factor over \(\overline{\mathbb Q}\), whose conjugate product would be a nonconstant common factor over \(\mathbb Q\). Thus this branch contributes only finitely many integer pairs. This finishes the theorem.
+
+### A square-depth example outside the all-root sieve
+
+Consider a special fibre of the form
+\[
+ B(T,Y)=(Y-a(T))\, (Y^3-TY^2-(T+3)Y-1)
+\]
+for a fixed integer polynomial \(a(T)\), with both multiplicities one. The cubic is irreducible over \(\mathbb Q(T)\): solving for \(T=(Y^3-3Y-1)/(Y^2+Y)\) gives a rational map of degree three (numerator and denominator coprime), hence extension of degree three. Its discriminant is the nonzero square \((T^2+3T+9)^2\), so the Galois group is cyclic of order three. The two nonidentity elements are derangements on the cubic, but both fix the rational root \(a(T)\); no element deranges the whole fibre. For the subset consisting only of the linear factor, \(\delta_S=2/3,\ D_S=1\). Condition (15) is satisfied already at true square depth \(h=2\). The theorem excludes genuine square-owner graphs with this specialization except the explicitly separated exact-fibre branch, itself finite when the cleared graph is irreducible and genuinely factorial-dependent. This example is not reachable by the first all-root derangement test; it is an actual factorial mass obstruction to how the different factors could share \(n!\).
+
+The theorem is a fixed-graph restriction. An unrestricted owner need not satisfy a nontrivial fixed polynomial graph or a fibre with (15).
