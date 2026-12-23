@@ -765,3 +765,79 @@ Take the limsup, then \(\varepsilon,\delta,\eta\downarrow0\). This proves the ne
 The averaging argument of Section 8 is unchanged except that the good high contacts obey (E2), whose normalized per-prime contribution is of the form (B4) with the same uniform \(O_{\delta,\eta,r}(1)e^{-v}\) additive term and \(g(b)=G_{\delta,\eta}(b)\). The function's Lipschitz property makes the \(o(1)\) error in the argument of \(g\) uniform. The original weighted-liminf support bound controls low heights and the sum of the additive terms exactly as in Section 8. The extra common deletion is a dyadic proportion \(o(1)\) as \(X=e^v\to\infty\), uniformly for all \(v\) in the integration interval \([v_0,V/2]\) since \(v_0\to\infty\). It is counted once, regardless of the number of actual primes, and therefore its normalized integral contribution is \(o(1)\). The same substitution \(b=u_p/v\) in (B5) gives the capped kernel integral above; the limits \(\delta,\eta\downarrow0\) yield \(K_r^{\rm priv}\). The exact dyad-to-prefix identity there transfers the conclusion to upper natural density of good rows.
 
 This substantial improvement to the sparse-support condition is a consequence of the global, rather than adjacent, distinctness of blocks with genuine prime-power contacts. It makes no assertion about an isolated prime that occurs at just one row, provides no bound on unrestricted actual support, and does not solve either remaining fixed-shift case of Erdős #1102.
+
+
+### Sharper finite occupancy, including exponential separation of all subset sums
+
+The good disjoint blocks in Section 10 also give stronger exact bounds near the largest possible prime heights.
+
+First, sort the normalized gap lengths \(x_{(1)}\le\cdots\le x_{(m)}\). Inequality (E1) applies to every distinct pair, so \(x_{(1)}\ge1\) and \(x_{(j+1)}\ge1+\tau x_{(j)}\). Consequently, with \(t=1-\tau\in(0,1)\),
+\[
+ x_{(j)}\ge\frac{1-(1-t)^j}{t},\qquad
+ S\ge\frac{m}{t}-\frac{(1-t)(1-(1-t)^m)}{t^2}.
+ \tag{E3}
+\]
+In particular \(m\le tS+1/t\). Capping \(\tau\) at \(1-\eta\) as before gives \(J_p^{\rm good}\le1+S\max(t,\eta)+1/\eta\), which yields the same support coefficient without the earlier \(\delta\) parameter.
+
+There is also a uniform uncapped bound
+\[
+ J_p^{\rm good}\le1+tS+4\sqrt S .
+ \tag{E4}
+\]
+For \(t\sqrt S\ge1\) use \(m\le tS+1/t\le tS+\sqrt S\). In the other case, \((1-t)^j\le e^{-jt}\le1/(1+jt)\) implies \(S\ge\sum_{j=1}^m j/(1+jt)\ge m(m+1)/(2(1+mt))\), so \(m\le2St+\sqrt{2S}<4\sqrt S\). This also covers small \(S\); zero or one contact requires no gaps.
+
+Under the finite critical-support bound, the total \(O(\sqrt S)\) additive error from high primes is \(o(X)\): Stieltjes summation of \(u^{-1/2}\) over \(u_0=X^{1/3}<u\le U=O(X\log X)\), with \(M(u)\ll_Lu/(\log u)^2\), gives \(\sum u^{-1/2}=O_L(\sqrt U/(\log U)^2)\). Multiplication by \(\sqrt{X\log(2X)/r}\) bounds the sum by \(O_{L,r}(X/\log X)\). The per-prime main term in (E4) gives the direct bounded Lipschitz kernel \(g(b)=\max(0,1-b)/r\).
+
+For the weighted-liminf proof, in the notation of Section 8 let \(w=u_p\) and solve \(b+\log b+C_r=w\) as there. The normalized extra \(\sqrt S\) term contributes at most
+\[
+ O_r(e^{-w/2})\int_{v\ge b} e^{-v/2}v^{-1/2}\,dv
+ \ll_r e^{-w/2}e^{-b/2}b^{-1/2}
+ =O_r(e^{-w}).
+\]
+Here the integration is enlarged to all \(v\ge b\), and \(v\) is large throughout the actual averaging interval; the bounded set of small \(w\) is harmless. The original weighted-support argument gives \(\sum_{1<w\le V}e^{-w}=o(\log V)\). Thus the uncapped proof yields the identical direct kernel and stronger individual high-band behaviour, without interchanging a growing cut-off with the limit.
+
+#### Arbitrary subset-sum separation
+
+Choose any collection of disjoint retained gap blocks, not necessarily consecutive, with total normalized length \(W\le S\). For two distinct subsets \(A,B\) of the selected block indices, cancel their intersection first. Write
+\[
+ R_A=\prod_{i\in A}R_i,\ H_A=\sum_{i\in A}h_i,\qquad
+ R_B=\prod_{i\in B}R_i,\ H_B=\sum_{i\in B}h_i
+\]
+after this cancellation. Treat the empty product as one. The private prime in every block implies \(R_A\ne R_B\). Both products are \(1\bmod p^r\), so the same nonzero difference divided by its gcd is divisible by \(p^r\).
+
+There is a common-factorial-mass estimate for the gcd, **uniform regardless of the number of blocks on either side**. Put \(H_* = \min(H_A,H_B)\). Each \(h_i\ge a\) and \(h_i!\mid R_i\). For each prime power \(q^j\le a\),
+\[
+ \sum_{i\in A}\left\lfloor\frac{h_i}{q^j}\right\rfloor
+ \ge \frac{H_A}{q^j}-|A|
+ \ge H_A(1/q^j-1/a),
+\]
+and likewise for \(B\). The last factor is nonnegative. Summing over prime powers and then taking the minimum of the total valuations yields
+\[
+ \log\gcd(R_A,R_B)
+ \ge H_*\left(\sum_{q^j\le a}\frac{\log q}{q^j}
+         -\frac1a\sum_{q^j\le a}\log q\right)
+ \ge H_*(\log a-C_0)
+ \tag{E5}
+\]
+for an absolute constant \(C_0\), increased to be at least one if necessary. Indeed Chebyshev's estimate \(\psi(a)\ll a\) and the elementary identity \(\log(\lfloor a\rfloor!)=\sum_{k\le a}\Lambda(k)\lfloor\lfloor a\rfloor/k\rfloor\), divided by \(\lfloor a\rfloor\), give \(\sum_{k\le a}\Lambda(k)/k=\log a+O(1)\). The estimate also holds if one side is empty.
+
+Define \(t_*=1-(\log a-C_0)/\log(2X)\); it is positive and less than one in the high band for large \(X\). If \(s_A=\sum_{i\in A}h_i/a\) and \(s_B\) are the **original** normalized subset sums before cancellation, the difference bound using (E5) proves
+\[
+ |s_A-s_B|\ge1-t_*\min(H_A,H_B)/a.
+ \tag{E6}
+\]
+The latter minimum is at most \(W/2\) because the remaining groups are disjoint inside the selected collection. Thus whenever \(W\le 1/t_*\), *all* distinct subset sums of the selected normalized gap lengths are separated by at least \(1/2\). If the collection has \(k\) blocks, all \(2^k\) subset sums lie in \([0,W]\). Spacing implies the exponential packing inequality
+\[
+ 2^k\le2W+1.
+ \tag{E7}
+\]
+This is stronger than a three-term progression condition in the short normalized windows where it applies.
+
+For the whole dyad, if \(S\ge1\) put \(w_0=\min(S,1/t_*)\). Partition the normalized row interval into consecutive half-open windows of length \(w_0\), with at most one short final window (allow an extra window for a boundary). Within each window all gaps between its consecutive retained contacts are also disjoint actual gaps, have total normalized length at most \(w_0\), and possess private primes. Applying (E7) to each window gives
+\[
+ J_p^{\rm good}\le(\lceil S/w_0\rceil+1)
+              \bigl(1+\lfloor\log_2(2w_0+1)\rfloor\bigr).
+ \tag{E8}
+\]
+In particular, if \(t_* S\le1\), apply (E7) directly to the entire gap collection instead of using the partition: \(J_p^{\rm good}\le1+\lfloor\log_2(2S+1)\rfloor\). Thus at these extreme heights the individual contact bound is only logarithmic in the normalized interval length, compared with the \(O(\sqrt S+tS)\) bound of (E4) or the earlier progression-free improvement. No single contact is excluded.
+
