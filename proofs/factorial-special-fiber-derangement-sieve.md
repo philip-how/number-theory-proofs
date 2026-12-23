@@ -213,3 +213,56 @@ If the first substitution is not identically zero, the second resultant is nonze
 Both cleared graph evaluations vanish at every true contact, by substitution and the resultant identity. Strip common powers of \(X,Y\) or \(X,Z\) respectively (all these actual quantities are nonzero for large \(n\)). Factor into finitely many fixed integer irreducible polynomials, and consider pairs of factors vanishing at the actual contact. A factor depending only on \(T\) is possible at only finitely many rows; a factor independent of the owner or cofactor variable itself can be tested by the earlier scalar zero-fibre argument. The remaining pairs can be checked against (19) using their own zero fibres. If a factor independent of the factorial input occurs, its exact-fibre branch must be handled separately; no irreducibility argument with positive \(X\)-degree is available there. Thus this elimination procedure provides explicit certificates for the joint graph-factor obstruction, not an unconditional assertion that every possible fixed surface polynomial passes (19).
 
 As in the separate results, an unrestricted actual square owner need not satisfy any additional nontrivial prescribed polynomial on the surface. The identity \(p^h k=n!+c\) itself is tautological for this purpose, and does not yield a single fixed-shift squarefree-infinitude theorem.
+
+## 8. Exact rational logarithmic slopes and an extra native-depth face test
+
+Let \(A(T,X,Y)\) be a fixed irreducible integral graph of positive degree in \(X\) and \(Y\), with \(X=n!\) and \(Y=y\) a positive integer. Suppose it holds at an unbounded sequence of rows. Write
+\[
+ A(T,X,Y)=\sum_{(i,j)\in\mathcal I} a_{ij}(T)X^iY^j
+\]
+with the finitely many nonzero integer coefficient polynomials indexed by their distinct exponent pairs. For all sufficiently large \(n\) their evaluated magnitudes are in \([1,n^{C_A}]\). If one monomial magnitude exceeded every other by a factor bigger than \(|\mathcal I|\), then cancellation would be impossible. Thus two distinct monomials have log magnitudes within \(O_A(1)\) of the maximum. Writing \(L=\log(n!)\) and \(V=\log y\), we obtain for those two pairs
+\[
+ (i-i')L+(j-j')V=O_A(\log n).
+\]
+The two pairs cannot have \(j=j'\) at sufficiently large \(n\), since then \(|i-i'|L\) is too large. Consequently every actual row has
+\[
+   \log y=\lambda\log(n!)+O_A(\log n),
+\qquad \lambda\in\left\{\frac{i'-i}{j-j'}:(i,j),(i',j')\in\mathcal I,\ j\ne j'\right\}.
+\tag{20}
+\]
+Only nonnegative slopes whose maximizing faces in the upper envelope of \(i+j\lambda\) contain at least two pairs can occur for large \(n\). Indeed if a candidate slope has a unique maximal pair in that expression, its monomial has a fixed positive gap in units \(L\), dominating all polynomial coefficient ratios and the \(O(\log n)\) perturbation. Slope zero means \(y\le n^{O_A(1)}\); the positive-\(X\)-degree leading coefficient argument of Section 6 shows that this case admits only finitely many rows.
+
+It follows that the actual depth-\(h\) owner graph in Section 6 can occur outside a summable set only on a face slope \(\lambda\in(0,1/h]\) obeying
+\[
+                       D_S\lambda\ge\delta_S
+                 \quad\text{for every }S.                 \tag{21}
+\]
+This follows from (14) and (20) by fixed sufficiently small tolerance for each failed inequality; the list of slopes and subsets is finite. Similarly a genuine actual cofactor graph of positive factorial degree has a positive face slope \(\mu\) with \(D'_S\mu\ge\delta'_S\). If both graphs hold, the exact identity imposes
+\[
+                             h\lambda+\mu=1.               \tag{22}
+\]
+Any fixed pair not satisfying (22) has a constant positive mismatch in leading height, which cannot be compensated by \(O(\log n)\). Both slopes are positive, so in particular \(\lambda<1/h\). Thus joint face compatibility can exclude a pair of graphs even if their continuous capacity ranges would overlap.
+
+There is an additional independent test for a genuine exterior owner of **exact** depth \(h\): write \(W=X+c\), and expand
+\[
+                 A(T,W-c,Y)=\sum_{i,j} b_{ij}(T)W^iY^j.
+\]
+Put \(w=\min\{hi+j:b_{ij}\ne0\}\), and define the lowest weighted face polynomial
+\[
+                 R(T,K)=\sum_{hi+j=w} b_{ij}(T)K^i\ne0 .
+\]
+By the genuine identity \(W=p^h k\), division of the exact relation by \(p^w\) gives
+\[
+                         R(n,k)\equiv0\pmod p.           \tag{23}
+\]
+Since the depth is exact, \(k\) is a \(p\)-adic unit. For every positive slope of the owner, \(p\) grows faster than any fixed polynomial in \(n\). If the lowest face polynomial is a single monomial in \(K\), (23) would force \(p\) to divide a fixed nonzero integer polynomial in \(n\); this is impossible for all sufficiently large \(n\). In particular a genuinely factorial-dependent irreducible graph of an exact-depth owner needs a multi-term lowest weighted face after shifting \(X\) by \(-c\), irrespective of its special fibre Galois group.
+
+More generally remove the common power of \(K\) from \(R\), writing \(R=K^a R_0\) and \(d=\deg_K R_0\). If \(R_0(n,k)\ne0\), (23) and \(p\nmid k\) give
+\[
+                         \log p\le d\log k+O_A(\log n).
+\]
+Therefore any slope with \(\lambda>d/(hd+1)\) forces the **exact** algebraic cofactor relation \(R_0(n,k)=0\) for all sufficiently large actual rows on that slope, since the right side is strictly smaller than \(\log p\) at \(\log k=(1-h\lambda)L+O_A(\log n)\). If \(d=0\) the exact relation is impossible for large \(n\). If the cofactor graph is also irreducible of positive \(X\)-degree, Cauchy's bound for the fixed polynomial \(R_0\) gives polynomial height of \(k\); this contradicts its strictly positive face slope. Thus joint genuine graphs require the additional analytic inequality
+\[
+                            \lambda\le \frac{d}{hd+1}.   \tag{24}
+\]
+No independence of owner or cofactor values is used. These are restrictions on fixed non-tautological polynomial descriptions, not on an unrestricted owner.
