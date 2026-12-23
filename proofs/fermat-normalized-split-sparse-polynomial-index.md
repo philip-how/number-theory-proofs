@@ -147,3 +147,64 @@ by Mertens, since the local factor is \(1+1/\ell+O(1/\ell^2)\). Thus \(W_R=O_b(\
 In particular on relative density-one prime ranks every actual primitive prime up to height \(r^{2-\epsilon}\) has residual index with a prime factor exceeding \((\log r)^b\) for every fixed \(0<b<1\); the version \(b=1\) also follows by taking \(b'>1\) sufficiently close to 1 in (9) to absorb the change from \(R\) to \(r\). Fixed constants relating \(p\) to \(Crk\) are absorbed by the strict margins in the powers. Analogous conversion for the \(j\)-full condition reaches \(r^{2-2/(j+2)-\epsilon}\).
 
 All these conclusions concern actual prime factors of the stated plus rows, not random candidate primes. They exclude every primitive square owner in the specified subfamilies, even at native depth two. Finite palettes of colors can be treated simultaneously by a union bound. If a squarefree-seed color has only finitely many squarefree prime-rank rows, its remaining primitive Wieferich owners must avoid these subfamilies on density-one prime ranks. The summable exceptional prime-rank sets also have a positive-natural-density avoidance set of odd multiples. This is conditional on the stated GRH and leaves arbitrary large, rough, unrestricted true indices open; no fixed-shift squarefree infinitude follows.
+
+
+## 5. Selected-divisor version: large smooth or powerful cores, with unrestricted remainder
+
+The normalized split-prime bound also yields a more powerful screening method in menus where only a sufficiently large *divisor* of the true index is restricted. This avoids summing the full residual index.
+
+Fix \(0<\alpha<1\). Consider \(k\le R^\alpha\), and suppose \(k\) is divisible by at least one \(m\) in a prescribed finite divisor menu \(\mathcal M_R\). If for some fixed \(\xi>0\)
+\[
+ \sum_{m\in\mathcal M_R}\frac1{m\varphi(m)}
+           \le R^{-\alpha-\xi},
+ \qquad
+ |\mathcal M_R|\le R^{(1-\alpha)/2-\xi},
+ \qquad
+ \max_{m\in\mathcal M_R}m\le R^{O(1)},
+\tag{10}
+\]
+then the exceptional prime-rank count in \((R,2R]\) is \(O_{s,\alpha,\xi}(R^{1-\xi/2})\), hence its reciprocal rank mass is summable on dyadic blocks. The hypotheses on the menu refer to chosen divisors, not to the remaining part of \(k\).
+
+Indeed \(p=1+Crk\le P=1+2CR^{1+\alpha}\) splits in \(\mathbb Q(\zeta_m,2^{1/m})\): the true \(k\)-th power condition implies an \(m\)-th power condition since \(m\mid k\). The exact order fixes \(r\), so it suffices to count rational split primes \(p\le P\) over this menu. The same degree and root-discriminant bounds used in (3)–(5), now for \(C=1,k=m,e=1\), give
+\[
+ \sum_{\substack{p\le P\\p\text{ split in }\mathbb Q(\zeta_m,2^{1/m})}}\log p
+ \ll \frac{P}{m\varphi(m)}+\sqrt P\,\log^2(2mP).
+\]
+An actual prime owner has \(p>R\), so dropping the log weight for an upper bound is harmless. Summing over the menu and using (10) gives the claimed power saving, absorbing the logarithms. This argument does not require a prime-rank sieve and in fact bounds the number of all true rank owners in this dyad.
+
+### Smooth component with arbitrary rough remainder
+
+Fix \(b>0\), \(y=(\log R)^b\), \(\rho=\max(1-1/b,0)\). The \(y\)-smooth part of an integer is the product of its full prime powers with prime at most \(y\). Suppose the \(y\)-smooth part of \(k\le R^\alpha\) is at least \(R^\beta\), where \(0<\beta\le\alpha<1\) are fixed and
+\[
+                  \beta(2-\rho)>\alpha,
+         \qquad   \beta\rho< (1-\alpha)/2.
+\tag{11}
+\]
+Then all actual prime-rank exceptions in this family have summable reciprocals, with a power-saving dyadic count. Choose a divisor \(m\in[R^\beta,R^\beta y]\) by multiplying the smooth prime factors (including their multiplicities) until first reaching \(R^\beta\). By the Rankin estimate (8), the number of such smooth \(m\) is at most \(R^{\beta\rho+o(1)}\) (the extra factor \(y=R^{o(1)}\) does not alter the count exponent). The elementary \(\varphi(m)=m^{1-o(1)}\) bound gives
+\[
+     \sum_{m\text{ in menu}}\frac1{m\varphi(m)}
+        \le R^{-\beta(2-\rho)+o(1)}.
+\]
+Hence (11) implies (10) with a positive margin \(\xi\).
+
+For \(b\le1\), this clears every fixed \(\alpha<1\) provided the smooth part exceeds \(R^{\alpha/2+\epsilon}\) (with any fixed \(\epsilon>0\) and nonempty size range). For \(b>1\), a suitable fixed \(\beta\le\alpha\) exists whenever
+\[
+                    \alpha<\frac{2-\rho}{2+\rho}
+                         =\frac{b+1}{3b-1}.
+\tag{12}
+\]
+Indeed choose \(\beta\) strictly between \(\alpha/(2-\rho)\) and \((1-\alpha)/(2\rho)\), also not exceeding \(\alpha\). In particular (12) improves the all-smooth index cutoff of (9): for \(b=2\), the permitted \(\alpha\) reaches every fixed value below \(3/5\) rather than \(1/2\), and the new result permits an arbitrary rough remainder outside the specified smooth component. These conclusions are direct actual-owner exclusions, not order-distribution expectations.
+
+### A powerful component with small prime factors
+
+Fix integer \(j\ge2\). For a cutoff \(R^\eta\), define the small-prime \(j\)-full component of \(k\) as the product of all its complete prime powers \(p^h\) with \(h\ge j\) and \(p\le R^\eta\). Suppose it is at least \(R^\beta\), with \(0<\beta\le\alpha<1\). Put \(\sigma=(2j-1)\eta\). If
+\[
+             2\beta-(\beta+\sigma)/j>\alpha,
+       \qquad (\beta+\sigma)/j<(1-\alpha)/2,
+\tag{13}
+\]
+then again the actual prime-rank exception count has a power saving and summable reciprocal mass, with no restriction on the rest of the index. To see this, split each exponent \(h\ge j\) into a sum of integers from \(j,\ldots,2j-1\), e.g. use the division by \(j\), replacing one \(j\) by \(j+r\) if its remainder is \(r>0\). Each prime-power packet has size at most \(R^\sigma\). Multiply packets until first reaching \(R^\beta\); the resulting divisor \(m\) remains \(j\)-full and lies in \([R^\beta,R^{\beta+\sigma}]\). The \(j\)-full counting bound of §4 gives a menu of size \(O_j(R^{(\beta+\sigma)/j})\), and its reciprocal phi-product budget is \(\le R^{-2\beta+(\beta+\sigma)/j+o(1)}\). Conditions (13) imply (10).
+
+If \(\alpha<(2j-1)/(2j+1)\), choose \(\beta\) strictly between \(\alpha/(2-1/j)\) and \(j(1-\alpha)/2\) with \(\beta\le\alpha\); then (13) holds for some fixed sufficiently small \(\eta>0\). This improves the \(j\)-full index range of §4 from \(j/(j+2)\) up to \((2j-1)/(2j+1)\) when the specified \(j\)-full component lies in sufficiently small polynomial prime factors. It also handles indices with arbitrary remaining factors, provided their restricted component exceeds the selected threshold.
+
+These selected-divisor improvements still use the same Dedekind GRH, and all the strict-margin statements pass to finite palettes. The unrestricted high, rough index remains outside the theorem.
