@@ -182,3 +182,34 @@ Consider a special fibre of the form
 for a fixed integer polynomial \(a(T)\), with both multiplicities one. The cubic is irreducible over \(\mathbb Q(T)\): solving for \(T=(Y^3-3Y-1)/(Y^2+Y)\) gives a rational map of degree three (numerator and denominator coprime), hence extension of degree three. Its discriminant is the nonzero square \((T^2+3T+9)^2\), so the Galois group is cyclic of order three. The two nonidentity elements are derangements on the cubic, but both fix the rational root \(a(T)\); no element deranges the whole fibre. For the subset consisting only of the linear factor, \(\delta_S=2/3,\ D_S=1\). Condition (15) is satisfied already at true square depth \(h=2\). The theorem excludes genuine square-owner graphs with this specialization except the explicitly separated exact-fibre branch, itself finite when the cleared graph is irreducible and genuinely factorial-dependent. This example is not reachable by the first all-root derangement test; it is an actual factorial mass obstruction to how the different factors could share \(n!\).
 
 The theorem is a fixed-graph restriction. An unrestricted owner need not satisfy a nontrivial fixed polynomial graph or a fibre with (15).
+
+## 7. Joint owner/cofactor capacity and the exact surface elimination
+
+The mass obstruction also applies to the *actual cofactor* \(k=(n!+c)/p^h\), even though \(k\) is not assumed prime. At every prime \(\ell\le n\) not dividing \(c\), \(k\) is an \(\ell\)-adic unit: the identity \(p^h k=n!+c\) gives \(p^h k\equiv c\pmod\ell\). The finitely many primes dividing \(c\) may be discarded from every local sieve and weighted sum, at a cost \(O_c(n)\) in (18), negligible relative to \(\log(n!)\). Hence for any genuine polynomial relation of \(k\) with \(n,n!\), after stripping powers of the factorial input and cofactor variable, precisely the same zero-fibre and factor-capacity theorems hold with \(|k|\) in place of \(p\); \(k>0\) for all sufficiently large actual rows. In the genuinely factorial-dependent irreducible case the exact-fibre branch for \(k\) is finite by the same Cauchy-bound and leading-term argument.
+
+Suppose there are two fixed prescribed cleared graphs
+\[
+ A_p(n,n!,p)=0,\qquad A_k(n,n!,k)=0
+\]
+where both polynomials are irreducible and genuinely depend on the factorial input \(X\), each has nonzero zero fibre after the specified removal of powers, and the two residual fibres have factor capacities \((\delta_{S_p},D_{S_p})\), \((\delta_{S_k},D_{S_k})\), as in (12)–(13). If either capacity excludes its graph already with a zero denominator \(D_S=0,\delta_S>0\), apply Section 6 directly. Otherwise, whenever \(D_{S_p},D_{S_k}>0\) and
+\[
+                 h\frac{\delta_{S_p}}{D_{S_p}}
+                     +\frac{\delta_{S_k}}{D_{S_k}}>1, \tag{19}
+\]
+there are at most \(O(N/(\log N)^2)\) genuine exterior depth-\(h\) contacts in \(N<n\le2N\). Indeed the exact fibre branches are finite, and outside a finite union of the weighted exceptional sets (14) simultaneously lower bounds the logarithms of \(p,k\). But
+\[
+                  h\log p+\log k=\log(n!+c)
+                               =\log(n!)+o(1),
+\]
+so a fixed strict gap in (19), followed by a sufficiently small fixed tolerance in (14), is impossible for large \(n\). This is a condition on two **actual connected coordinates**, rather than a joint probability assumption about their values. It can give an exclusion even when neither separate capacity exceeds its trivial individual height limit.
+
+The required two cleared graphs can in fact be obtained by algebraic elimination whenever a single prescribed nontrivial owner–cofactor relation on the surface is given:
+
+- The \(p\)-graph arises from substituting \(Z=(X+c)/Y^h\) in \(P(T,X,Y,Z)\), as at the start of this note.
+- The \(k\)-graph arises from the resultant in \(Y\) of \(P(T,X,Y,Z)\) and \(Z Y^h-X-c\).
+
+If the first substitution is not identically zero, the second resultant is nonzero. To see this, over \(\mathbb Q(T,X,Z)\), the polynomial \(Y^h-(X+c)/Z\) is irreducible by Eisenstein at \(X+c\) in the polynomial ring \(\mathbb Q(T,Z)[X]\). A zero resultant would therefore imply divisibility by \(Z Y^h-X-c\) over the fraction field. By primitivity of the latter in \(\mathbb Z[T,X,Z][Y]\) (its coefficients \(Z\) and \(-X-c\) are relatively prime), Gauss divisibility implies that \(P\) is divisible by the surface equation up to clearing a scalar, so substitution would be identically zero, contrary to the hypothesis.
+
+Both cleared graph evaluations vanish at every true contact, by substitution and the resultant identity. Strip common powers of \(X,Y\) or \(X,Z\) respectively (all these actual quantities are nonzero for large \(n\)). Factor into finitely many fixed integer irreducible polynomials, and consider pairs of factors vanishing at the actual contact. A factor depending only on \(T\) is possible at only finitely many rows; a factor independent of the owner or cofactor variable itself can be tested by the earlier scalar zero-fibre argument. The remaining pairs can be checked against (19) using their own zero fibres. If a factor independent of the factorial input occurs, its exact-fibre branch must be handled separately; no irreducibility argument with positive \(X\)-degree is available there. Thus this elimination procedure provides explicit certificates for the joint graph-factor obstruction, not an unconditional assertion that every possible fixed surface polynomial passes (19).
+
+As in the separate results, an unrestricted actual square owner need not satisfy any additional nontrivial prescribed polynomial on the surface. The identity \(p^h k=n!+c\) itself is tautological for this purpose, and does not yield a single fixed-shift squarefree-infinitude theorem.
