@@ -45,3 +45,24 @@ products over odd p≤10^7. Since q_p are pairwise coprime and odd, both the CRT
 The strict leading-digit comparisons after scaling by the digit-length differences prove δ₁<10^{-1698380}, δ₂<10^{-2478077}, without floating-point estimates. Therefore, among all positive integer shifts, the upper natural density of shifts with a given eventually good sign is at most (3/4)δ₁, and that of simultaneously good signs at most (3/4)δ₂; odd integers contribute density δ/2 and twice odd integers δ/4, while higher powers of 2 are excluded. The same bounds hold for either prescribed sign separately. For the union of either sign, use the union bound 2×(3/4)δ₁; no claim that these sign sets coincide is needed.
 
 These are finite congruence bounds on a fixed integer property, stronger in size and scope than testing individual shifts. They do **not** establish zero density, existence, or impossibility of unrestricted eventual goodness; nor do they imply infinitely many squarefree rows for a fixed translate. The base-two Artin non-Wieferich infinitude question remains a separate unknown.
+
+## 4. Recurring square contacts even on prime exponent rows
+
+The preceding theorem concerns all positive integer exponents. A separate finite-bank criterion detects fixed shifts with infinitely many nonsquarefree rows even when the exponent ℓ is restricted to primes. This is not a converse classification: distinct primes p depending on ℓ could provide additional contacts.
+
+Let m_p=ord_{p²}(2), i.e. p d_p for ordinary p and d_p otherwise. For a fixed integer c≠0, **use c itself** rather than c₀ in the following criterion. If −σc is a generator of ⟨2⟩ modulo p², it is 2^a for a residue a modulo m_p coprime to m_p. Thus every prime ℓ≡a (mod m_p) has p²|2^ℓ+σc. Dirichlet's theorem supplies infinitely many such prime exponents, and the prime number theorem in arithmetic progressions gives relative lower density at least 1/φ(m_p) among prime exponents. For ordinary p, lifting further to modulus p³ gives order p m_p; all p classes above a are still reduced since p|m_p. Exactly one class has depth at least three, and the other p−1 classes have exact depth two. They have relative density (p−1)/(p φ(m_p)) among prime exponents.
+
+Modulo p² there are precisely φ(m_p) generator targets for one sign. For both signs, the union has size e'_p φ(m_p), with e'_p=1 when 4|m_p and e'_p=2 otherwise. Indeed for odd m_p the two sets are in disjoint cosets of the subgroup, and if m_p is even the sign switch translates the discrete exponent by m_p/2. For m_p≡2 (mod 4), it sends every unit exponent to a nonunit even exponent. When 4|m_p, the shift preserves oddness and does not change the residue modulo any odd prime divisor of m_p, so it permutes the units.
+
+Consequently the exact CRT densities of shifts that avoid all generator-target contacts at the bank through 10^7 are
+  δ'_1 = N'_1 / D',   δ'_2 = N'_2 / D',
+  D'=∏p²,   N'_1=∏(p²−φ(m_p)),   N'_2=∏(p²−e'_pφ(m_p)),
+over odd primes p≤10^7. Here δ'_1 corresponds to one prescribed sign, δ'_2 to simultaneous avoidance of both signs. The exact integer certificates from the [prime-exponent bank checker](../code/dyadic-eventual-prime-generator-bank.cjs), independently reproduced by C++/GMP, are:
+
+| Quantity | Decimal digits | Leading 20 digits |
+|---|---:|---|
+| D' | 8,681,702 | 69935392827927895946 |
+| N'_1 | 8,584,349 | 35485011957994334153 |
+| N'_2 | 8,261,901 | 17465249605724513993 |
+
+Thus δ'_1<10^{-97353} and δ'_2<10^{-419801} by exact leading-integer comparisons. These are also the conditional densities on any fixed parity class, because the CRT modulus is odd. A nonzero integer shift with v₂(c)≥2 cannot be eventually squarefree even on the prime exponents, since 4 divides every sufficiently large row. Among all positive shifts, the upper natural density of those with a given sign squarefree for all sufficiently large prime exponents is therefore at most (3/4)δ'_1; that of those with both signs eventually squarefree on prime exponents is at most (3/4)δ'_2. Both are finite-bank upper bounds, not zero-density results. A generator target at a fixed bank prime supplies the positive relative density of bad prime exponents stated above. The absence of these targets does not imply eventual squarefreeness for prime exponents, because of moving owner primes. In particular, none of this establishes a fixed-shift squarefree-infinitude result.
