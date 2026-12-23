@@ -1,8 +1,8 @@
 # Short-interval prime ranks with modern large-factor gaps
 
-*AI-assisted partial result, 23 December 2026. This transfers the modern nonzero-residue covering construction already established in the [prime-rank Rankin gap note](dyadic-prime-rank-rankin-gaps.md) (its modern-scale extension) to many prime ranks in every short interval. We also preserve seed valuations for all dyadic colors simultaneously by a fixed mod-8 class. The cover proof is included for completeness; no priority claim is made for its modern scale. No square owners above the cutoff are controlled.*
+*AI-assisted partial result, 23 December 2026. This transfers the modern nonzero-residue covering construction already established in the [prime-rank Rankin gap note](dyadic-prime-rank-rankin-gaps.md) (its modern-scale extension) to many prime ranks in every short interval. An exceptional-conductor-avoiding modification in §4 improves the short-interval exponent to the classical (7/12) length threshold. We also preserve seed valuations for all dyadic colors simultaneously by a fixed mod-8 class. The cover proof is included for completeness; no priority claim is made for its modern scale. No square owners above the cutoff are controlled.*
 
-Write \(\log_j\) for the \(j\)-fold iterated logarithm. For every fixed reduced progression \(r\equiv b\bmod R_0\), \(0\le\delta<5/37\) and \(\varepsilon>0\), there is \(c>0\) such that every sufficiently large interval
+Write \(\log_j\) for the \(j\)-fold iterated logarithm. For every fixed reduced progression \(r\equiv b\bmod R_0\), \(0\le\delta<5/12\) and \(\varepsilon>0\), there is \(c>0\) such that every sufficiently large interval
 \([J,J+J^{1-\delta}]\) contains \(\gg J^{1-\delta-\varepsilon}/\log J\) primes \(r\) in that progression satisfying
 \[
  \boxed{
@@ -69,7 +69,7 @@ Reserve primes \(\ell\in(x,C_A x]\) with \(C_A\) sufficiently large; their numbe
 
 Thus the established nonzero covering bound is at the modern FGKMT scale \(x\log x\log_3 x/\log_2 x\), not merely the earlier Rankin scale with a squared denominator. We have used the named deep FGKMT theorem and its explicit high-probability construction, not asserted a new proof of their hypergraph sieve.
 
-## 2. Make the rank prime, including short intervals
+## 2. Baseline short-interval transfer, before avoiding the exceptional conductor
 
 Take \(A=2\operatorname{rad}(R_0)\). For every prime \(\ell\) chosen in the cover impose
 \[
@@ -95,3 +95,45 @@ Since \(\delta<5/37=1-\theta\), choose \(\eta>0\) small enough for the validity 
 For prime \(r>3\), all prime divisors of \(2^r-1\) have order \(r\); since they are odd they are \(1\bmod2r\). Every primitive factor of \(2^{2^s r}+1\) outside \(2^{2^s}+1\) has order exactly \(2^{s+1}r\), hence also is \(1\bmod2r\). The argument is simply that the order has 2-adic valuation \(s+1\) and odd component either 1 or \(r\). For \(r\equiv3\bmod8\), the seed prime \(r\) is impossible for every \(s\) as noted before (2); LTE then leaves every seed valuation exactly unchanged for all \(s\). Therefore (1) excludes every primitive prime factor below (2), including every actual primitive square owner below that threshold. If the seed itself is squarefree, this excludes **all** square factors below the cutoff, with no inference about larger ones. A hypothetical eventual nonsquarefree cover must still place a true Wieferich owner above (2) on each such prime row (outside any fixed seed).
 
 The new short-interval transfer of the existing modern-scale covering remains a sparse-prime-rank statement; it does not claim the same gap for a positive relative density of prime ranks. Nor does it bound square factors in the exponentially larger range that remains open.
+
+## 4. Avoiding an exceptional conductor: the full range \(\delta<5/12\)
+
+The assertion (1), with its same lower count, is valid in the stronger range
+\[
+                             0\le\delta<5/12.
+\]
+No conjecture on the existence of exceptional zeros is needed. We modify the covering stage to omit a single suitably large prime. This uses the classical Landau--Page exceptional-modulus selection (see the explicit statement and largest-prime argument in [Tristan Freiberg, *Strings of congruent primes in short intervals*, arXiv:1005.4703](https://arxiv.org/pdf/1005.4703), Lemma 2.1 and (2.1)); the new point here is that the nonzero modern-scale cover survives the omission.
+
+Fix once and for all a constant \(C\) larger than the CRT modulus logarithm bound in §2, including the harmless addition of all primes up to \(x\) and the fixed modulus \(R_0\). The reserve constant \(C_A\) is chosen sufficiently large uniformly for all the one-prime omissions below. Set \(Q=\exp(Cx)\). By Landau--Page, among primitive real Dirichlet characters of conductor \(q_0\le Q\) there is at most one character with a real zero greater than \(1-c_*/\log Q\) for an absolute effective \(c_*>0\). If it exists, the effective lower bound \(1-\beta\gg q_0^{-1/2}\) from Thorner--Zaman (1.2) implies \(q_0\gg(\log Q)^2\gg x^2\). The conductor of a primitive real character has odd part squarefree and 2-part dividing 8. Its largest prime divisor \(\ell_0\) therefore satisfies
+\[
+ \log q_0 \le 3\log 2+\sum_{p\le\ell_0}\log p\ll\ell_0,
+ \qquad \ell_0\gg\log x.
+\]
+In particular, \(\ell_0\nmid A\) for sufficiently large \(x\), and \(\ell_0/(y/x)\to\infty\), since \(y/x=o(\log x)\). If the exceptional character does not exist, no omission is required.
+
+Repeat §1, leaving out \(\ell_0\) wherever a covering prime is chosen. We can first use exactly the original good vectors and discard the omitted prime after the FGKMT construction; only the following extra losses need checking.
+- If \(\ell_0\in\mathcal S\) or \(\ell_0\in\mathcal P\), the single residue at it covers at most \(y/\ell_0+1=o(x/\log x)\) integers, because then \(\ell_0>\log^{20}x\) or \(\ell_0>x/2\). The same estimate suffices whether or not its original residue was already forbidden.
+- If \(\ell_0\) was a base-zero covering prime (outside those sets, up to \(x\)), a newly uncovered \(n=Ak-1\) must be divisible by \(\ell_0\). Write \(n=\ell_0^t n'\), \(t\ge1\), stripping the entire power. The integer \(n'\) has no prime factor among the original base-zero primes or divisors of \(A\). Hence, by the original elementary factorization argument, it is \(z\)-smooth or a prime greater than \(x/2\). The latter is impossible because \(\ell_0 x/2>y\) for large \(x\). There are at most \(O(\log y)\Psi(y,z)=o(x/\log x)\) possible pairs \((t,n')\). This accounts for all new base-zero survivors even without imposing any special-set residue conditions on \(n'\).
+- If \(\ell_0\) is in the reserve interval, we simply forbid it during greedy assignment; losing one available reserve prime does not affect the argument. If outside the entire cover range, it is automatically absent.
+
+Together with the original residual bound, the greedy repair still uses only \(O(x/\log x)\) reserves, giving the same nonzero covering length and upper prime-size bound. Impose the CRT constraints of §2 and also arbitrary reduced classes at every unused prime at most \(x\) not dividing \(A\) and different from \(\ell_0\). These extra constraints are compatible and do not alter any of the existing nonzero cover. The fixed \(R_0\) and all added primes also avoid \(\ell_0\); writing \(q'\) for the final modulus, we have
+\[
+ (1+o(1))x\le\log q'\le Cx=\log Q.
+\]
+Here the lower bound follows from the prime number theorem: the missing fixed primes and at most the single omitted prime \(\ell_0\le x\) cost only \(O_A(\log x)\). In particular, \(\log q'/\log Q\) is bounded below by a fixed positive constant. The choice of \(C\) is not circular: the residue-loss bounds above depend only on uniform lower estimates for \(\ell_0\) and have the same \(o(x/\log x)\) order for every sufficiently large \(x\) at any fixed \(C\ge1\); the original reserve constant can be increased once, after which the absolute logarithmic modulus bound determines \(C\).
+
+Every primitive real character inducing a character modulo \(q'\) has conductor dividing \(q'\le Q\). The exceptional conductor, if one exists, does not divide \(q'\), because its prime factor \(\ell_0\) is absent. Thus every such primitive real zero satisfies
+\[
+                  \beta\le1-\frac{c_*}{\log Q}
+                      \le1-\frac{c_2}{\log q'}
+\]
+with universal-in-\(x\) constant \(c_2>0\). Apply Thorner--Zaman Remark 1.3, which explicitly allows \(\lambda=1,\ \theta=7/12\) in their Theorem 1.1 under this hypothesis (or under absence of a real exceptional zero).
+
+For the interval endpoint \(X=J+J^{1-\delta}\), length \(H=J^{1-\delta}\), take \(x=\eta_0\log J\) as before, with \(C\eta_0<\eta\). Choose fixed \(\eta>0\) so small that \(\delta+\eta<5/12\) with strict slack, \(\eta<\varepsilon\), and the stated multiplicative error term is less than \(1/2\) for large \(J\). The main-term threshold of Theorem 1.1 holds since \(H/\varphi(q')\gg J^{1-\delta-\eta}\) and \(1-\delta-\eta>7/12\). The resulting weighted prime count is \(\gg H/q'\), hence the count of prime ranks in the reduced CRT class is
+\[
+                           \gg J^{1-\delta-\varepsilon}/\log J .
+\]
+Converting \(L\) to the scale in (1) and applying the same exact order and LTE arguments proves all the earlier factor and square-owner consequences in this stronger short-interval range. This remains a finite-cutoff result, with no upper bound on a surviving isolated Wieferich square owner.
+
+
+**Stronger cutoff for an individually prescribed color.** For a single designated color \(s\ge0\), replace every covering CRT constraint by \(r\equiv-(2^{s+1}b_\ell)^{-1}\bmod\ell\); the covering primes are odd. The reduced modulus, Page selection and prime-count bounds are unchanged and uniform in the designated \(s\), which may itself vary with \(J\). Every resulting prime rank \(r\) has no prime candidate of the form \(2^{s+1}rk+1\) for \(1\le k\le L\). Thus the primitive-factor cutoff is improved to \(2^{s+1}cr\log r\,\log_2 r\,\log_4 r/\log_3 r\) for that color. The ranks depend on the designated color; for all colors simultaneously we retain (2), not this stronger color-dependent cutoff.
