@@ -629,3 +629,129 @@ For prime n, the only nontrivial possibility for \(e_-= \gcd(d,n)\) is n. If thi
 For prime u, \(u\asymp S>P_0\) so \(u\nmid M\). Thus \(e_+=\gcd(d,M u)\) is either \(h'=(d,M)\) or \(h'u\). If the latter occurs with \(d\le D_2\), then \(p>d\ge u\gg S\) and \(b_+=\operatorname{ord}_p(-2c)=d/(h'u)\ll D_2/S\). Again d, \(h'=(d,M)\), and \(b_+\) determine u uniquely, and the product \(\prod_{1\le b\ll D_2/S}((-2c)^b-1)\) bounds the number of actual supporting primes above a constant multiple of S by \(O((D_2/S)^2/\log S)=o(S_2)\). This proves the second cutoff (36). Both deletions are independent of the selected menu, so preserve the positive remaining fraction established by (34).
 
 The two distinct prime families therefore satisfy simultaneous low-rank menu, ordinary-square and high-rank linked-prime-component restrictions. This does not exclude every common-Wieferich owner with arbitrary or saturated compressed drop, nor unrestricted first-hit ranks or prime heights, and does not prove fixed-shift squarefree infinitude.
+## 10. Joint powerful drops plus doubled powerful drops for one sign on the same anchor
+
+The simultaneous two-sign result of Section 8 permits an additional growing family of even linked drops for the sign optimized by the chosen anchor. In particular this extension retains both prime-constrained variants of Section 9.
+
+Let \(\mathcal K\) satisfy the hypotheses on \(\mathcal H\) in (25) (odd, 3-free, containing 1, with weighted mass \(A_{\mathcal K}\) and counting exponent \(\nu\)). For either anchor \(s=0,1\), use the same anchor \(M\) and the same growth parameters as in Section 8, except replace the margin requirement by
+\[
+     G A_{\mathcal K}<\alpha<1,\qquad
+     G=2e^{-\gamma_E}C_2 P_5 .                              \tag{45}
+\]
+For each sign, exclude all contacts in (28) with \(h\in\mathcal K\). **In addition** exclude all contacts with \(h\in 2\mathcal K\) for \(c=3\) on the \(s=0\) anchor, or for \(c=-3\) on the \(s=1\) anchor. All h are restricted to \(h\le P_0^\beta\) as before. These are simultaneous statements for the two signs on the same anchor, not separate sign-specific screens. The ordinary square screens are unchanged.
+
+When \(s=1\) and \(G A_{\mathcal K}<\alpha^2\), both separate prime-constrained candidate families of Section 9 retain the same gain at their stated horizons, with the independent high-rank linked-drop deletions there unchanged.
+
+To prove the extension, retain the exact anchor compression (14), taking \(h=2k,\ k\in\mathcal K\). The case \(b=1\) is excluded: for the two optimized targets \(-3,6\), the only possible \(p>3\) is \(p=5\) for the latter, with rank \(d=4\); but this cannot equal \(h=2k\). All other \(b\) are odd, 3-free and \(>P_0\). The degree formula (15) applies unchanged with this h. The local eligibility of (17) still holds, since the only change is multiplication of the even exact rank by the odd 3-free factor k. Thus i is odd or has \(v_2(i)\ge2\), and \(3\mid i\). The quadratic kernel factors are the same as in (17) because \(k\) is odd and 3-free.
+
+For \(c=-3,s=1\), use exactly the previous normalized density \(1/2\) from b odd, and the coefficient \(P_5/4\) of (17). For \(c=3,s=0\), the odd-i part of (17) can be halved. Indeed for odd i, \(d=2kb\) with kb odd, and exactness of the order of 2 forces \((2/p)=-1\); also \(p-1=i d\equiv2\bmod4\). Hence \(p\equiv3\bmod8\). In this branch the field \(F=\mathbb Q(\zeta_{ih},2^{1/i},(-3)^{1/(ih)})\) has Kummer kernel 2, and
+\[
+  [F:\mathbb Q(\zeta_{ih})]=i^2 k\quad\text{is odd}.
+\]
+Since \(i,k\) are odd, \(\mathbb Q(\zeta_{ih})=\mathbb Q(\zeta_{ik})\) is unramified at 2, and is disjoint from \(\mathbb Q(\zeta_8)\). The latter is totally ramified at 2; equivalently, its three quadratic subfields are all ramified there. Its compositum with \(\mathbb Q(\zeta_{ih})\) has relative degree 4, and is disjoint from the odd-degree extension F over that base. Therefore adjoining \(\zeta_8\) to F gives relative degree 4. The condition \(p\equiv3\bmod8\) on split primes is given exactly by excluding splitting into both of \(F(\sqrt{-1})\), \(F(\sqrt2)\) (that is, both quadratic characters must be negative). Their intersection over F is F; inclusion-exclusion of complete-split counts gives density \(1-1/2-1/2+1/4=1/4\) relative to the split density of F, in place of the old \(1/2\). The even-i part of (17) is unchanged, so the improved normalized coefficient is
+\[
+           P_5\left(\frac12\cdot\frac38+\frac1{16}\right)
+                         =P_5/4
+\]
+for \(c=3,s=0\) as well.
+
+For all such h, adjoining the cyclotomic sieve extensions on primes \(\ell\ge5,\ell\nmid ih\) is disjoint just as in Section 8, also with the additional \(\zeta_8\) compositum (whose only new possible ramification is at 2). As in (16) and Section 8, \(\varphi(2ik)\ge\varphi(2i)\varphi(k)\) and \(f_5(ik)\le f_5(i)f_5(k)\), so the compressed band coefficient for either optimized sign's \(h=2k\) is bounded by \(G f_5(k)/(4\varphi(k))\). The combined coefficient for odd drops is \(3G A_{\mathcal K}/4\) from (26). Adding all new even drops raises the joint mass bound to at most \(G A_{\mathcal K}\). The extended menu has the same exponent \(\nu\), because doubling the elements adds at most a second copy of its counting bound. All the uniform absolute ERH remainder estimates and tail bounds of Section 8 thus apply verbatim, with the enlarged mass in the main term, as do the endpoint bounds. Section 9 depends only on these counts and the mass upper bound, so the strengthened margin \(G A_{\mathcal K}<\alpha^2\) gives precisely the stated prime-constrained variant.
+
+For a concrete infinite menu, take \(\mathcal K\) to consist of all powerful integers coprime to 6. Then \(G A_{\mathcal K}<0.994\). Here are reproducible numerical upper bounds, stronger than those needed in Section 6: the finite products over primes at most 997 give
+\[
+ C_2^{(\le997)}<0.6604,\quad P_5^{(\le997)}<1.140,\quad
+ A_{\mathcal K}^{(\le997)}<1.162 .
+\]
+These inequalities are rational comparisons, by enumerating integers \(p=2,\ldots,997\) with no divisor in \(2,\ldots,\lfloor\sqrt p\rfloor\), multiplying the factors defined in (25), (26) for the indicated primes and cross-multiplying against \(6604/10000,\ 1140/1000,\ 1162/1000\). The first product bounds the full \(C_2\) above. The logarithm of the omitted \(P_5\) tail is at most \(\sum_{m>997}(7/4)m^{-2}\le7/(4\cdot997)\). The omitted \(A_{\mathcal K}\) factors are \(1+1/((\ell-1)(\ell-2))\); their logarithmic tail is at most \(\sum_{m>997}(101/100)m^{-2}\le101/(100\cdot997)\). Together with \(e^{-\gamma_E}<0.566\) as in Section 6, these give
+\[
+  G A_{\mathcal K}<
+        2(0.566)(0.6604)(1.140)(1.162)
+        \exp\left(\frac{7/4+101/100}{997}\right)<0.994 .
+\]
+Thus \(\alpha=.999,\ \beta=.2,\ \tau=.15\) is one concrete choice for all variants (including \(\alpha^2>.994\)). In particular under the named ERH the same anchor now covers the full growing powerful odd 3-free menu for both signs, plus the full growing twice-powerful odd 3-free menu for its optimized sign. The additional even menu is not asserted for the other sign or for multiples of 3, nor is the generic high-rank singleton tail controlled.
+
+## 11. Exact-index sieve: the doubled-powerful menu and independent 3-power menu simultaneously
+
+The previous coefficients can be reduced by using a restriction intrinsic to an actual rank, rather than merely a splitting condition. This gives room for an additional growing menu of drops divisible by powers of 3 on the negative-sign \(s=1\) anchor.
+
+Keep the hypotheses and notation of Section 10, but use \(s=1\) and set
+\[
+               A'_{\mathcal K}=\sum_{k\in\mathcal K}f_5(k)/k .
+\]
+Replace the margin (45) by
+\[
+                (33/32)\,G A'_{\mathcal K}<\alpha<1.        \tag{46}
+\]
+On a positive relative proportion of rows of the common anchor, under named ERH, the simultaneous screen of (28) now excludes for both signs all \(h\in\mathcal K\), and for the negative sign, in addition, all \(h\in2\mathcal K\) and all \(h\in3^a\mathcal K,\ a\ge1\). The full menu is restricted to \(h\le P_0^\beta\) and retains the index and rank cutoffs of (27)–(28). With \(\alpha^2\) in place of \(\alpha\) on the right side of (46), both separate prime-constrained variants of Section 9 also apply. All ordinary and independent high-rank linked-drop screens there are unchanged.
+
+For the concrete powerful menu of Section 10 this gives all three indicated growing families simultaneously. In this case
+\[
+ A'_{\mathcal K}=\prod_{\ell\ge5}(1+1/(\ell(\ell-2))),
+ \qquad (33/32)G A'_{\mathcal K}<0.994 .
+\]
+Thus the same example \(\alpha=.999,\ \beta=.2,\ \tau=.15\) works.
+
+### Exact local index condition and its simultaneous degree factors
+
+In an actual contact, \(2\) has exact order \(hb\) and \(p-1=ihb\). Let J run over squarefree products of primes dividing h, with the following restriction: when \(i\) is odd, J must be odd. Then \(iJ\mid ih\), and at any prime \(\ell\mid J\), 2 cannot be an \(i\ell\)-th power modulo p, since that would give order dividing \((p-1)/(i\ell)=hb/\ell\). This is in addition to the target-order, roughness and local congruence conditions.
+
+Over \(F_0=\mathbb Q(\zeta_{ih})\) define
+\[
+              F_J=F(2^{1/(iJ)})
+                   =F_0(2^{1/(iJ)},v_s^{1/(ih)}).
+\]
+The mixed Kummer calculation (15), with \(iJ\) in place of the radical exponent i but with the same target exponent ih, gives
+\[
+ [F_J:F_0]=\frac{(iJ)(ih)}{\kappa}.
+\]
+Indeed the exponent pairs are now \(u\bmod iJ,\ v\bmod ih\) and the Kummer element \(2^{(h/J)u} v_s^v\). Its possible kernel elements are again precisely the quadratic elements when their squareclasses are in the base. By the restriction on J, the parities of i and iJ are identical, so the quadratic kernel factor \(\kappa\) is unchanged from the calculation of F itself. In particular \([F_J:F]=J\).
+
+This also works if \(F_0\) is replaced by any cyclotomic compositum used to impose the exact parity and 3-adic constraints or the rough-sieve divisibility condition. The quadratic kernel factor may change on enlarging the cyclotomic base, but it changes identically for F and for \(F_J\), because no parity of the two radical exponents changes. Their relative degree after such enlargement remains J. More explicitly, for each cyclotomic extension C in the complete-split inclusion-exclusion, \([F_J C:F C]=J\). The same reasoning applies to adjoining \(\zeta_8\) or its quadratic subfields if desired for the positive-sign optimized anchor of Section 10.
+
+For a prescribed squarefree product \(J_0\) of eligible primes dividing h, complete-split inclusion-exclusion over \(J\mid J_0\), imposing nonsplitting of the extra power fields, therefore multiplies the previous main term (already including all parity, 3-adic and sieve-divisibility conditions) by
+\[
+                   \sum_{J\mid J_0}\mu(J)/J
+                                  =\varphi(J_0)/J_0.        \tag{47}
+\]
+The identity follows because splitting completely in all fields for primes \(\ell\mid J\) is equivalent to splitting in \(F_J\): their compositum contains \(2^{1/(iJ)}\) by Bezout on the coprime product factors (and F supplies their common \(i\)-th root). Equivalently all these fields are subfields of \(F_J\), and their compositum has the full relative degree J since the individual relative degrees are the distinct primes \(\ell\). All roots of unity needed for the radical fields are in the base.
+
+This refinement preserves the uniform error bounds of Section 8. There are at most \(2^{\omega(h)}=O_\varepsilon(h^\varepsilon)\) additional inclusion-exclusion contributions for any fixed \(\varepsilon>0\) (the implied constant depends on \(\varepsilon\) only). Their log root discriminants are \(O(\log(2ihj))\) as before: the radical exponents \(iJ\) divide ih, so all fields still lie in the full two-radical Kummer field over the enlarged cyclotomic base; its normalized discriminant obeys the same bound by the tower estimate of Section 1. Taking the fixed sieve-level parameter and the small auxiliary \(\varepsilon\) to fit the strict inequalities of (27) gives the same summable power-saving aggregate remainders. The larger-i tail is handled simply by dropping the extra exclusions, so (31) is unchanged. Enlarging the menu to \(h=3^a k\) preserves the counting exponent if \(\nu>0\), by summing \(U^\nu\sum_{a\ge1}3^{-a\nu}\). If \(\nu=0\), one may use any arbitrarily small positive exponent \(\nu'\) in (27), possible by strictness of the inequalities. Therefore the same full-band endpoint estimates and prime-constrained bounds apply.
+
+### New coefficients
+
+First take \(h=k\in\mathcal K\) for either sign. Apply (47) with \(J_0=\operatorname{rad}(k)\), which is odd. This multiplies the upper coefficient by \(\varphi(k)/k\), replacing the old larger-prime factor \(f_5(k)/\varphi(k)\) by \(f_5(k)/k\). The two-sign odd-drop sum consequently costs at most \((3/4)G A'_{\mathcal K}\).
+
+For \(h=2k\), \(c=-3,s=1\), apply the same odd-prime factor and, in the even-i branch, include 2 in \(J_0\) as well. The even-i branch of (17) has normalized coefficient \(1/16\) before imposing the extra exactness, and the odd-i branch has coefficient \(3/16\). The former receives a factor \(1/2\) and the latter is unchanged (its 2-adic eligibility already imposed exact nonsquareness). Thus the full doubled-drop coefficient is at most
+\[
+                        (3/16+1/32) G A'_{\mathcal K}
+                             =(7/32)G A'_{\mathcal K}.
+\]
+
+Finally take \(h=3^a k,\ a\ge1,\ c=-3,s=1\). Here d remains odd while \(3\mid d\), so \(p\equiv1\bmod3\), and the target 6 and base 2 with odd order imply \((3/p)=1\). As in Section 6 these force \(p\equiv1\bmod4\) and \(v_2(i)\ge3\) after excluding \(v_2(i)=2\). The Kummer quadratic kernel is 4. The exact parity/3-adic exclusions give the same additional factor \(2/3\) relative to the parity-normalized coefficient, since \(3^a\) is the exact 3-power in the rank. Thus the normalized coefficient before (47), for \(h=3^a\), is at most \((3/16)3^{-a}\) in units of G, as in the growing prime-power calculation of Section 6. Admitting the factor k adds at most \(f_5(k)/\varphi(k)\) as before. Apply (47) with \(J_0=3\operatorname{rad}(k)\); this reduces the coefficient by a factor \((2/3)\varphi(k)/k\), also when \(3\nmid i\) (the field already contains \(\zeta_{3i}\)). Summing over \(a\ge1\) gives \((1/16)G A'_{\mathcal K}\), because \(\sum_{a\ge1}3^{-a}=1/2\).
+
+The case \(b=1\) creates no new contact for this added family: only \(p=5\) could occur from the optimized target \(6\), and its rank 4 is not divisible by 3. The total joint coefficient of all the menus is therefore at most
+\[
+           (3/4+7/32+1/16)G A'_{\mathcal K}
+                                  =(33/32)G A'_{\mathcal K},
+\]
+as asserted.
+
+For completeness, the numerical bound in (46) can be checked by the same rational finite-product procedure as in Section 10. The finite \(A'_{\mathcal K}\) product through prime 997 is less than \(1.136\), and its logarithmic tail is bounded by \(101/(100\cdot997)\). The tighter elementary Euler-constant estimate \(e^{-\gamma_E}<0.562\) follows from
+\[
+  \gamma_E>H_{1000}-\log 1000-1/1000
+               > 7.48547-6.90776-0.001 = 0.57671 .
+\]
+The first inequality follows by comparing the defining harmonic sum with the logarithmic integral (the tail error is bounded by \(1/1000\)); the latter finite numerical inequalities follow by rational summation and the exponential series. The latter lower bound implies \(e^{-\gamma_E}<0.562\), again by the exponential series. We may sharpen the finite rational upper bound for \(C_2^{(\le997)}\) to \(0.6603\) by the same product comparison. Using the other finite bounds of Section 10 now gives
+\[
+ (33/32)G A'_{\mathcal K}<
+ \frac{33}{32}\,2(0.562)(0.6603)(1.140)(1.136)
+             \exp\left(\frac{7/4+101/100}{997}\right)
+                  <0.994 .
+\]
+This proves the explicit example, and shows why exactness of the base order provides additional actual-support exclusions beyond field splitting alone. The extra 3-power menu is for the negative optimized sign only. No generic arbitrary-drop or unbounded first-hit theorem follows.
+
+As a further example, choose one prime \(q_j\in(2^j,2^{j+1})\) for every \(j\ge12\) (Bertrand's postulate supplies these), and permit **arbitrary exponents at all these infinitely many primes**, requiring powerful exponents elsewhere as before. The counting exponent remains \(1/2\): decompose each such k uniquely into its part supported on \(Q=\{q_j\}\) times its powerful part coprime to Q, and use the convergence of \(\prod_{q\in Q}(1-q^{-1/2})^{-1}\) when summing the powerful counting bound. In \(A'_{\mathcal K}\) each unrestricted local factor grows by exactly
+\[
+ \frac{1+1/(q-2)}{1+1/(q(q-2))}=\frac{q}{q-1}.
+\]
+The total multiplier is at most \(\exp(\sum_{j\ge12}1/(q_j-1))\le\exp(2^{-11})\), since \(q_j-1\ge2^j\). Thus the combined coefficient is still \(<0.995\), and the explicit parameters above remain valid, even on the prime-constrained variants. This permits an infinite family of auxiliary primes with exponent one, not just an arbitrary fixed finite set of auxiliary primes.
