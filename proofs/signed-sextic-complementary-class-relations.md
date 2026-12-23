@@ -190,3 +190,89 @@ $$
 \boxed{\quad h(K_2)h(K_3)\,2^{e_2}\,3^m\ \mid\ h(L),\quad}
 $$
 where $m$ counts actual exact-square owners split in $K_2$. The additional 2-factor is determined by dyadic splitting, not by a square owner; the additional 3-factor is a complementary class constraint at split exact squares. Neither gives an upper bound sufficient to exclude the owner.
+
+
+## 7. Exact normal-closure ambiguous groups and the repeated-prime norm condition
+
+Let $M=L(\zeta_3)$ and $E=K_2(\zeta_3)$, where $\zeta_3$ is a primitive cube root of unity. Thus $M/E$ is cyclic of degree 3, with generator $\sigma(t)=\zeta_3t$. Complex conjugation in the chosen embedding, denoted $\iota$, fixes $L$, induces the CM involution on $E$, and satisfies $\iota\sigma\iota^{-1}=\sigma^{-1}$. Let $G=\langle\sigma\rangle$ and $A=\operatorname{Cl}(M)[3^\infty]$.
+
+Let $T_E$ be all primes of $E$ above $T$ of Section 1. They are exactly the ramified primes of $M/E$ and are totally ramified. This follows from the local base change by a quadratic extension, of ramification degree prime to 3: relative total ramification of degree 3 cannot disappear, and unramified extensions stay unramified or split. All infinite places are complex, so no infinite-place factor occurs.
+
+Write $h_i^{(3)}$ for the largest power of 3 dividing $h(K_i)$, and similarly for other number fields. Denote $K^\flat=\mathbb Q(\sqrt{-3S/F})$, the other imaginary quadratic subfield of $E$. Put $\nu_3=1$ if $\epsilon_2$ is a global norm from $M/E$, and $\nu_3=0$ otherwise. Then the exact ambiguous orders and subgroups are
+$$
+\begin{aligned}
+|A^G|&=h_E^{(3)}\,3^{|T_E|-3+\nu_3},\\
+(A^G)^{\iota=1}&=j_{M/L}\big(G_T[3^\infty]\big),\\
+|(A^G)^{\iota=1}|&=h_2^{(3)}\,3^{|T|-3},\\
+|(A^G)^{\iota=-1}|&=h_{K^\flat}^{(3)}\,3^{|T_E|-|T|+\nu_3}.
+\end{aligned}
+$$
+Here $j_{M/L}$ is the extension of ideal classes to $M$; $G_T$ is the exact group from Section 3. The superscript $\iota=-1$ denotes the subgroup on which the involution acts by inversion in multiplicative notation. The middle equality is an exact upper as well as lower description of the conjugation-fixed **ambiguous** 3-part; it is not an upper bound on the full class group of $L$.
+
+The strongly ambiguous 3-part in $A^G$ has index $3^{\nu_3}$, with the possible nonstrong quotient entirely $\iota$-anti-invariant. On cube-free rows the parameter $\nu_3$ has the following exact local criterion, in which only actual exact-square owners (and a dyadic unit condition) can obstruct:
+
+* At every exact-square owner $p$ that splits in $K_2$ with $p\equiv1\pmod3$, the quadratic fundamental unit $\epsilon_2$ must be a cube in the residue field at either (equivalently both) of the two primes above $p$.
+* At every exact-square owner $p$ inert in $K_2$ with $p\equiv2\pmod3$, it must be a cube in the residue field $\mathbb F_{p^2}$.
+* If 2 is inert in $K_2$ and $3\nmid N$, the reduction of $\epsilon_2$ at 2 must equal 1 in $\mathbb F_4^\times$.
+
+There are no other local obstructions on cube-free rows. Thus $\nu_3=1$ exactly when all the listed tests pass. This is not a criterion for $S$ to be squarefree: the tests can pass or fail depending on the residues of the actual quadratic unit.
+
+### Unit norms and the wild obstruction at 3
+
+The group $U_E/U_E^3$ is generated freely as a two-dimensional $\mathbb F_3$-space by $\epsilon_2$ and $\zeta_3$. Indeed $E$ is a CM biquadratic field with maximal real subfield $K_2$. For any $u\in U_E$, $u/\iota(u)$ is a root of unity, by the absolute values of its conjugates and Kronecker's theorem. Thus $u^2=(u\iota(u))(u/\iota(u))$ is a quadratic unit times a root of unity, and the index of that generating subgroup is killed by 2. Roots of unity of 3-power order in $E$ are exactly $\mu_3$ (degree four excludes $\zeta_9$). The two indicated classes are independent: taking norm to $K_2$ would force the exponent of $\epsilon_2$ divisible by three in a cube relation, and the remaining relation for $\zeta_3$ is impossible because its cube root is not in $E$.
+
+In fact
+$$
+N_{M/E} U_M=U_E^3.
+$$
+First the left side contains $U_E^3$ since $[M:E]=3$. For a unit $u$ of $M$, suppose its norm to $E$ has $\epsilon_2$ exponent $a$ modulo cubes. By norm transitivity,
+$$
+N_{E/K_2}N_{M/E}u=N_{L/K_2}N_{M/L}u.
+$$
+On the left the exponent of the positive quadratic fundamental unit is $2a$ modulo 3. On the right it is divisible by 3: the exact generators of $U_L$ have norms to $K_2$ given by $\epsilon_2^3$ and roots of unity for $\delta_3,\eta$ (the latter follow from $\eta^2=\delta_3\delta_6$, both relative norm one). Thus $a\equiv0\pmod3$. It remains to see that $\zeta_3$ itself is not a norm from $M/E$, even as a field element.
+
+At either prime of $E$ above 3, the local ground field is $\mathbb Q_3(\zeta_3)$, because $K_2$ splits at 3. Denote it by $E_v$. The local extension is the Kummer cubic obtained by adjoining a cube root of the local value of $t_2$, which lies in $\mathbb Q_3^\times$. The cubic Hilbert symbol's skew-symmetry and norm criterion show that $\zeta_3$ is a local norm from $E_v(t_2^{1/3})$ iff $t_2$ is a norm from $E_v(\zeta_9)$ (the choice of reciprocity inverse convention does not affect triviality). By norm compatibility of local reciprocity, the Artin action of $t_2$ on $\zeta_9$ over $E_v$ is the Artin action over $\mathbb Q_3$ of
+$$
+N_{E_v/\mathbb Q_3}(t_2)=t_2^2=S/F=1+3s/F.
+$$
+This rational 3-adic unit is not 1 modulo 9, since $3\nmid F$. Explicit local cyclotomic reciprocity acts on $\zeta_9$ by the exponent of the unit or its inverse, and hence is nontrivial. Thus $t_2$ is not a norm from $E_v(\zeta_9)$ and $\zeta_3$ is not a norm from $M/E$. This proves the unit norm identity, because a nontrivial power of $\zeta_3$ modulo cubes cannot occur as a norm.
+
+The local reciprocity ingredients here are the standard Kummer norm-residue symbol criterion, its skew-symmetry, norm compatibility and the cyclotomic formula; see [J. S. Milne, Class Field Theory, chapters I and III](https://www.jmilne.org/math/CourseNotes/CFT.pdf) and [R. Sharifi, Algebraic Number Theory, Chapter 9, Norm residue symbols](https://www.math.ucla.edu/~sharifi/notes/algnum-ch09.html).
+
+Since $\zeta_3$ is not a norm and $U_E/U_E^3$ decomposes into the $\iota$-even $\epsilon_2$ class and $\iota$-odd $\zeta_3$ class, the quotient
+$$
+(U_E\cap N_{M/E}M^\times)/N_{M/E}U_M
+$$
+has order $3^{\nu_3}$. Indeed the norm subgroup is $\iota$-stable, so its image under the two idempotents splits; it contains no nonzero odd class (which would give $\zeta_3$ norm modulo cubes and thus norm), and its even part is exactly the test on $\epsilon_2$.
+
+### Ambiguous class calculation and the involution sign
+
+Use the cyclic ambiguous-class quotient exact sequence of Section 6 for $M/E$. As a group the nonstrongly ambiguous quotient is the last norm obstruction of order $3^{\nu_3}$. Under $\iota$ on that cohomological quotient one must also account for the inversion of the chosen generator of $G$. Specifically the identification $H^2(G,U_M)\simeq U_E/N U_M$ with generator $\sigma$ sends the action of $\iota$ to
+$$
+u\longmapsto\iota(u)^{-1}
+$$
+on invariant-unit representatives. One way to verify this is to represent a second cohomology class by an extension with lift $x$ of $\sigma$, so $x^3=u$ modulo norms. Under conjugation of the coefficients and inversion of the generator, the lift changes to the conjugated lift of $\sigma^{-1}$; its cube represents $\iota(u)^{-1}$. This is the standard cyclic-cohomology description of the invariant-unit quotient; the connecting maps from principal ideals are natural for this simultaneous action. The nontrivial possible norm obstruction is $\epsilon_2$, fixed in the usual CM action, so the **cohomological** action on it is inversion. Its conjugation-fixed part is zero.
+
+For the order formula apply the classical Chevalley ambiguous class number formula for the cyclic extension $M/E$ (e.g. [Growth of Fine Selmer Groups in Infinite Towers, §4.1](https://doi.org/10.4153/S0008439520000168), equations (4.1)–(4.2), for this prime-degree formula, or [On Hilbert 2-class fields and 2-towers of imaginary quadratic number fields, Theorem 2.1](https://www.sciencedirect.com/science/article/pii/S0022314X15003214)). It gives
+$$
+|\operatorname{Cl}(M)^G|
+= \frac{h(E)\prod_v e_v}{3[U_E:U_E\cap N M^\times]}
+=h(E)\,3^{|T_E|-3+\nu_3}.
+$$
+There are no infinite-place factors, and every finite ramified index is 3. Taking the 3-part proves the first assertion and, subtracting the nonstrong index, the stated order of the strongly ambiguous 3-part.
+
+We next identify its conjugation-fixed subgroup. The strongly ambiguous group is generated by extension of $E$ ideals and primes of $M$ at the totally ramified primes over $T_E$. On its 3-primary part, projection to $\iota$-fixed classes is the idempotent $(1+\iota)/2$ in additive notation. The projected image of an $E$ class comes from $K_2$: the product of an ideal of $E$ with its conjugate is the extension of its norm to $K_2$. Division by two is permissible on the 3-group. Likewise the sum of the $\iota$-orbit of a ramified prime of $M$ is, up to a factor one or two, just the extension of the prime of $L$ below it. Indeed $M/L$ is the quadratic Galois extension with involution $\iota$, and all primes over a prime of $L$ form one such orbit, with equal relative ramification index either one or two. The primes of $L$ below these are exactly the totally ramified primes above $T$ in $L/K_2$, by the relative ramification and base-change assertion above. Thus the projected generators all lie in the extension of $G_T[3^\infty]$. Conversely that extension is conjugation-fixed and strongly ambiguous, since its generators extend to invariant ideals for $G$. Extension from $L$ to $M$ is injective on the 3-primary class group, because relative norm after extension is multiplication by 2. Since the nonstrong quotient has no conjugation-fixed part, the fixed group of the full ambiguous 3-part is exactly the one stated.
+
+Its order is $h_2^{(3)}3^{|T|-3}$ by Section 3 and cap-injectivity. Finally the 3-primary class group of the biquadratic field $E$ decomposes via the order-four character idempotents. For a quadratic subfield the invariant subgroup under its fixing involution is exactly the image of its 3-primary class group, by norm after extension and division by two. The fully invariant subgroup comes from $\mathbb Q$ and is trivial. Therefore $h_E^{(3)}=h_2^{(3)}h_{K^\flat}^{(3)}$, using the class number one of $\mathbb Q(\sqrt{-3})$. Splitting the ambiguous 3-part into its $\iota$-fixed and anti-invariant pieces and dividing the already computed orders gives the last formula.
+
+### Exact local tests for the possible extra factor
+
+By the Hasse norm theorem for cyclic extensions, as in [Milne, Class Field Theory](https://www.jmilne.org/math/CourseNotes/CFT.pdf), $\epsilon_2$ is a global norm iff it is a norm at every local place of $E$. At unramified places it is automatically a norm because it is a unit; complex places are also trivial. At either prime above 3, the local arguments $\epsilon_2,t_2$ both lie in $\mathbb Q_3$ and hence are fixed by the involution of $\mathbb Q_3(\zeta_3)/\mathbb Q_3$. By equivariance of the cubic Hilbert symbol, the involution fixes the value as a symbol of fixed arguments but acts on $\mu_3$ by inversion. The symbol is therefore 1. Thus there is no norm obstruction there for $\epsilon_2$, in contrast to $\zeta_3$.
+
+At every ramified prime away from 3 the cubic extension is tame and totally ramified. A local unit is a norm precisely when its residue is a cube (the principal unit group is 3-divisible, and reduction of norms on residue constants is cubing). At a place of $K_2$ not split in $E/K_2$ away from 3, the residue of $\epsilon_2$ is already in the smaller finite field of cardinality $q_0\equiv-1\pmod3$; all its nonzero elements are cubes. At places split in $E$ the cubic residue criterion is applied directly to the $K_2$ residue.
+
+Now assume cube-free $S$. At any odd exact-once rational prime dividing $S$, the quadratic field is ramified; conjugation acts trivially on its residue field, so the quadratic norm $\pm1$ of $\epsilon_2$ gives residue square equal to $\pm1$. Its residue has order dividing 4 and is a cube. At a split exact-square owner $p$ in $K_2$, the residue field is $\mathbb F_p$: $E$ splits there exactly when $p\equiv1\pmod3$. In this case cubeness is equivalent at the two split $K_2$ places, because their residues are related by inversion and multiplication by the rational norm sign, itself a cube. At an inert exact-square owner the $K_2$ residue field is $\mathbb F_{p^2}$, so $E$ splits there. If $p\equiv1\pmod3$, the residue of $\epsilon_2$ has order dividing $2(p+1)$ by its quadratic norm, hence is a cube. If $p\equiv2\pmod3$ the cube condition must be retained.
+
+At 2, if the quadratic field is ramified its residue is $\mathbb F_2$, so every unit residue is a cube after the base change. If it is inert the residue is $\mathbb F_4$, already containing $\mu_3$, so the possible obstruction is that the unit residue not equal 1. This is a relative ramified place precisely when $3\nmid N$ (the valuation of $t_2$ is then not divisible by three). There are no other places. This proves exactly the stated list of local criteria.
+
+These calculations use only classical norm and ambiguous-class theorems plus the exact signed sextic unit theorem. They show that the sole possible nonstrongly ambiguous contribution over the normal closure is controlled by cubic residue tests of the quadratic fundamental unit at actual repeated factors and the indicated dyadic color. They impose no contradiction on arbitrary isolated square owners.
