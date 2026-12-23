@@ -106,3 +106,35 @@ G_j/q^v\equiv (n+j)!/q^v\pmod {q^{v_q(D)}} .
 This follows from \(B G_j=A(n+j)!\), \(A\equiv B\bmod D\), and \(q\nmid B\). For example one may preserve the full normalized unit parts modulo any fixed depth at every prime \(q\le H\log n\), since the logarithm of their primorial to fixed power is \(O(H\log n)\) by the Chebyshev bound and this prime range lies below \(n/3\).
 
 In fact no valuation changes outside the displayed threshold windows, so the exact original valuations at every prime \(q\le n/2-Y\) are preserved (and (5) additionally preserves specified higher unit digits). This is close to the natural cutoff for the unordered-valuation barrier: knowing the prime support, the complete multiset of positive valuations and all the exact assignments at primes \(q\le n/2\) determines \(n!\) uniquely, since the remaining large primes all have valuation one. The examples alter precisely the assignments near that cutoff rather than merely changing the size or support.
+
+
+## 5. Toggling tracked actual factorial lifts without changing their ordinary contacts
+
+The same construction can operate on primes that actually divide one or more of the original shifted factorials, rather than planting entirely new ordinary contacts. Let \(\mathcal B\) be any finite bank of primes \(p>n+H\); for each choose an integer \(L_p\ge2\), and assume
+\[
+\log\left(\prod_{p\in\mathcal B}p^{L_p}\right)=O(H\log n).
+\tag{6}
+\]
+The primes need not have polynomial height individually if this total budget holds. We can include the inner modulus of Section 4 as well. The prime-mixing proof still works because none of the exterior bank primes meets the windows or their prime powers below \(n\); the uniform bound uses only the total logarithmic modulus and the disjointness from the prime window.
+
+For \(p\in\mathcal B\), take any desired multiplier residue \(r_p\equiv1\bmod p\) modulo \(p^{L_p}\). With \(f_j=(n+j)!\), the exact ordinary contact matrix is preserved:
+\[
+p\mid G_j+c\quad\Longleftrightarrow\quad p\mid f_j+c
+\quad (p\in\mathcal B,\ 0\le j<H,\ c\in\mathcal C).
+\tag{7}
+\]
+Indeed all \(f_j\) are \(p\)-units and \(G_j=Rf_j\), \(R\equiv r_p\bmod p^{L_p}\). More generally
+\[
+\min(L_p,v_p(G_j+c))=\min(L_p,v_p(r_p+c f_j^{-1})).
+\tag{8}
+\]
+The residue on the right is evaluated modulo \(p^{L_p}\). Thus every compatible choice of these tracked valuation profiles is attainable by the same near-one exponent swaps. Compatibility is exact: all desired cell depths at a given prime must come from a single residue \(r_p\); they are not independent.
+
+In particular write \(r_p=1+pt\bmod p^2\). For an ordinary original cell put \(a_{j,c}=(f_j+c)/p\in\mathbb Z\). Its new square condition is
+\[
+t\equiv-a_{j,c} f_j^{-1}\pmod p.
+\tag{9}
+\]
+These labels partition the original ordinary contacts into disjoint fibres. Because their total number is at most \(H|\mathcal C|<p\) for large \(n\), at least one \(t\) misses every label and clears every square contact at that prime in the block, without clearing any of its ordinary contacts. Alternatively choose a single label to promote its entire fibre to square contacts. If \(L_p\ge e+1\), for any chosen ordinary cell and any \(2\le e<L_p\) take \(r_p\equiv(p^e-c)f_j^{-1}\bmod p^{e+1}\); this forces its new valuation to equal \(e\), while the other cells' profiles follow (8) and cannot be specified independently. The choices at distinct primes are independent by CRT.
+
+This also applies when a tracked prime is a genuine square owner of the original factorial: it can be made ordinary-only throughout the block by the clearing choice in (9), or its original depth retained by choosing \(r_p\equiv1\) to the required precision. Conversely an ordinary square-free prime at a tracked contact can be made an exact depth-two witness using \(L_p\ge3\). All of this preserves the near-one ratio, complete exponent multiset, support, recurrence and the chosen inner unit digits. It makes no claim about primes outside the bank and in particular does not assert that clearing the tracked owners makes a modified row squarefree, nor that any original square owner is absent. The original factorial corresponds to the one ordered minimal assignment and remains outside the synthetic construction.
