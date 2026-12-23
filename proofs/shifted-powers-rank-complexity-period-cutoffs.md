@@ -170,7 +170,7 @@ For the common nonordinary branch with \(d\asymp D\), use \(p=kd+1\asymp kD\), \
 
 ## 6. An unconditional unequal-order exclusion on prime exponents
 
-The previous restrictions are not needed for one particular branch on prime rows, where the base and target have different ranks. This observation improves the direct tame-period endpoint for this branch alone.
+The previous restrictions are not needed for one particular branch on prime rows, where the base and target have different ranks. The unconditional order-drop argument here is the general fixed-base version of the earlier [all-height exclusions in selected order families](shifted-powers-smooth-orders-all-heights.md#the-order-drop-branch-on-prime-exponents). The true lifted-period formulation and the sharper checked-abc rate are recorded separately, with no claim of novelty for that earlier order-drop bound.
 
 Retain the notation \(d=\operatorname{ord}_p A\), and put \(e=\operatorname{ord}_p(-c)\). Let \(n\) be prime, \(X<n\le2X\), for sufficiently large \(X\). Suppose \(p^2\mid A^n+c\). Then \(p\nmid Ac\), and \(p\ne n\): Fermat would otherwise give \(p\mid A+c\), a fixed nonzero integer by multiplicative independence. More generally for any depth \(h\ge2\) attained by this owner,
 \[
@@ -190,12 +190,13 @@ The log of this product is \(O_c(L^2)\), so it has only \(O_c(L^2/\log X)\) dist
 \]
 Consequently, with no ERH, complexity or residual-index assumption, the unequal-order branch has relative density zero through \(d\le o(X^{3/2})\). This also holds through \(p\le o(X^{3/2})\) and through ordinary true lifted periods \(pd\le o(X^3)\), since \(d<p\) and \(d^2<pd\).
 
-Under the additionally named rational abc conjecture, an actual nonordinary square owner in the branch gives \(p^2\mid(-c)^e-1\) (equal rank \(e\) modulo \(p\) and \(p^2\) for the target). The coprime abc equation with the two terms \(|c|^m\) and \(1\) gives
+Under classical rational abc, an actual nonordinary square owner in the branch gives \(p^2\mid(-c)^e-1\) (equal rank \(e\) modulo \(p\) and \(p^2\) for the target), and the coprime abc equation with \(|c|^m\) and \(1\) gives radical deficit \(o_c(m)\). Summation yields a prime-row loss \(o_c(L^2/\log X)\), extending the nonordinary unequal-order cutoff to \(d\le C X^{3/2}\) for every fixed \(C\). The earlier note using the weaker checked effective radical rate also gave a growing factor of order \(\sqrt{\log_3 X}\).
+
+With the **sharper explicitly named kernel-checked rational abc theorem** of Alpöge--Anonymous--Claude, as optimized in [the signed-depth rank note](shifted-powers-explicit-abc-signed-depth-ranks.md#1-exact-external-input) and linked verifier, the corresponding deficit is \(O_c(m/\log\log m)\) (use a harmless lower truncation for small \(m\)). Summing these budgets over \(m\le L\), every distinct qualifying owner prime contributes \(\log p>\log X\) to at least one of them. Consequently the prime-row loss is
 \[
- \log\frac{|(-c)^m-1|}{\operatorname{rad}|(-c)^m-1|}=o_c(m)
- \qquad(m\to\infty).
+ O_c\left(\frac{L^2}{\log X\,\max(1,\log\log L)}\right).
 \]
-Summing over \(m\le L\) shows that the product of distinct owner primes from this nonordinary branch has log \(o_c(L^2)\) as \(L\to\infty\): every such prime contributes its log to at least one of the radical deficits. Hence the prime-row loss is \(o_c(L^2/\log X)\), extending the nonordinary unequal-order cutoff to \(d\le C X^{3/2}\) for every fixed \(C\), or \(d\le X^{3/2}f(X)\) for some unspecified \(f(X)\to\infty\) chosen sufficiently slowly under the named conjecture.
+In particular \(L=o(\sqrt{X\log\log X})\) suffices: at \(L\le X^{1/4}\) the estimate is trivially \(o(X/\log X)\), and at \(L>X^{1/4}\) one has \(\log\log L\asymp\log\log X\). Thus actual nonordinary unequal-order owners are negligible through \(d\le o(X^{3/2}\sqrt{\log\log X})\), and through the same prime-height cutoff. This explicit improvement over the former triple-log radical-deficit rate depends only on the named checked input; ordinary unequal-order bounds remain unconditional.
 
 This entirely excludes neither the equal-order branch \(d=e\) nor unequal-order owners above these cutoffs. In particular, prime exponents cannot be treated as a proof of fixed-shift squarefree infinitude.
 
