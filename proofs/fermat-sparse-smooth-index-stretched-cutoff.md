@@ -260,3 +260,72 @@ To apply this second-order saving, split indices below the exact previously prov
  j\log(2Aj)\ll_s t L^{1+1/c-D}=o(t).
 \]
 Thus the unconditional partial-field Chebotarev theorem applies uniformly. A single index contributes at most \(O_s((1+\log t)/(jt))\) to the harmonic block. Multiplication by the count \(A\le\exp(L-\kappa L/M)\) shows that the entire residual block contributes \(O_s(t^{-1}\exp(-\kappa' L/M))\) for any fixed \(0<\kappa'<\kappa\) and large \(L\). Summing over \(Z=2^iT\) converges: the integral substitution \(L=\log t\) reduces the tail to \(\int_{\log\log T}^\infty \exp(-\kappa' L/\log L)\,dL\), which is \(O(\exp(-\kappa''\log\log T/\log_3T))\) for every \(0<\kappa''<\kappa'\). For example, absorb polynomial factors using a dyadic decomposition in \(L\) and \(L/\log L\) increasing by a factor at least \(3/2\) at each sufficiently large doubling. Hence the residual reciprocal ranks are summable with the stated stronger tail. Combining with the near-logarithmic range gives the same (2), avoidance and exact Wieferich-pruning consequences. This remains a structured-index result only. The [multibase partial Kummer extension](shifted-powers-multibase-partial-kummer-rank-tails.md) gives a saving of \(j^R\) for \(R\) independent bases; the same entropy principle there uses \(q<R\) in place of \(q<1\), with the common-subgroup assumptions of that theorem.
+
+
+## 7. A discrete sparse-prime-power cutoff using weighted large factors
+
+For a fixed integer \(r\ge1\), choose any integer \(m\ge r+1\). The conclusions of the main theorem continue to hold, including the uniform thin-multiples tail (2), for the genuine index family
+\[
+ k\le\exp((\log d)^\beta),\qquad
+ \omega(k)\le r,\qquad P^+(k)\le(\log d)^\eta
+ \tag{15}
+\]
+whenever the positive exponents satisfy
+\[
+ \boxed{\quad
+ \beta<\frac{m-r}{m(r+1)},\qquad
+ \eta<\frac{1-\beta}{m}.
+ \quad}
+ \tag{16}
+\]
+In addition, the reciprocal sum of ranks in (15) whose index exceeds the previously proved [near-logarithmic cutoff](fermat-near-log-index-W-density.md) is finite, with a tail \(O((\log T)^{-\delta})\) for a fixed \(\delta>0\) depending on the parameters.
+
+This staircase-shaped range can exceed the earlier sufficient condition \((r+1)(\beta+\eta)<1\). For instance, \(r=1,m=2\) permits \(\beta=0.24,\eta=0.37\), while \(r=2,m=3\) permits \(\beta=0.10,\eta=0.29\). No unrestricted index claim is made.
+
+**Proof.** Choose a fixed \(g<1-\beta\), sufficiently close to \(1-\beta\) that
+\[
+ \eta<g/m,\qquad r\beta<g(m-r)/(m+1).
+ \tag{17}
+\]
+These choices exist by (16). On a rank dyad \(Z<d\le2Z\), write \(t=\log Z\). For each true index \(k\) distinguish the exact prime-power factors \(q^a\parallel k\) with \(q^a\ge t^g\) from those \(q^a<t^g\). Let \(\ell\le r\) be the number of the former factors.
+
+First suppose \(\ell\ge1\). For each of these \(\ell\) primes put
+\[
+ h(q)=\left\lfloor\frac{g\log t}{\log q}\right\rfloor.
+\]
+Since \(q\le(\log(2Z))^\eta=t^{\eta+o(1)}\), the strict first inequality of (17) implies \(h(q)\ge m\) for all sufficiently large \(Z\). The exact high prime-power factor hypothesis gives \(a\ge h(q)\); consequently \(q^{h(q)}\mid k\), and \(q^{h(q)}\le t^g\). Choose \(j\mid k\) as the largest of these \(\ell\) admissible prime powers. Then the weighted bound
+\[
+ j^{-1}\le\prod_{q^a\parallel k,\ q^a\ge t^g}q^{-h(q)/\ell}
+ \tag{18}
+\]
+follows because a maximum is at least the geometric mean. The conductor bound of §2 applies with \(j\le t^g\) and \(\log(2Aj)\ll_s t^\beta\), giving \(j\log(2Aj)\ll_s t^{g+\beta}=o(t)\). As in (9), the contribution of a single true index to the harmonic rank count in this dyad is at most \(O_s((1+\log t)/(jt))\).
+
+For one selected high prime-power coordinate the positive exponent has at most \(O_\beta(t^\beta)\) possibilities (the full constraint \(\log k\le(\log(2Z))^\beta\) implies this), and we may overcount ordered lists and repetitions. To sum the weight in (18), partition primes according to \(h=h(q)\ge m\). In such a class \(q>t^{g/(h+1)}\), while the possible \(h\)'s number \(O(\log t)\). For \(h\ge m>\ell\), summing even over the integers above this lower threshold gives
+\[
+ \sum_{q:\ h(q)=h}q^{-h/\ell}
+ \ll_\ell t^{-g(h-\ell)/(\ell(h+1))}.
+\]
+Indeed for \(x\ge1\) and exponent \(b=h/\ell\ge1+1/\ell\), the elementary tail estimate \(\sum_{n>x}n^{-b}\le x^{-b}+x^{1-b}/(b-1)\ll_\ell x^{1-b}\) is uniform in \(h\). The function \((h-\ell)/(h+1)\) is increasing, so summing over all \(h\) costs only \(t^{o(1)}\). The weighted count for one high coordinate is therefore at most
+\[
+ t^{\,\beta-g(m-\ell)/(\ell(m+1))+o(1)}.
+\]
+Each of the remaining at most \(r-\ell\) short prime-power coordinates has \(a\le g\log t/\log2=O(\log t)\) and \(t^{\eta+o(1)}\) possible prime bases. Its total number of possibilities is \(t^{\eta+o(1)}\). Shorter lists can be included by padding unused positions with 1. Summing the per-index rank bound over these choices yields the harmonic rank contribution
+\[
+ \ll_s t^{-1+\ell\beta+(r-\ell)\eta-g(m-\ell)/(m+1)+o(1)}.
+ \tag{19}
+\]
+Every exponent after the \(-1\) is strictly negative. In fact, by (17),
+\[
+ \frac{\ell\beta+(r-\ell)\eta}{g}
+ <
+ \frac{\ell(m-r)}{r(m+1)}+\frac{r-\ell}{m}.
+\]
+The difference between \((m-\ell)/(m+1)\) and the right hand side is
+\[
+ (r-\ell)\left(\frac{m}{r(m+1)}-\frac1m\right)\ge0,
+\]
+because \(m\ge r+1\) implies \(m^2>r(m+1)\). The strict inequalities apply also at \(\ell=r\). There are only finitely many \(\ell\in[1,r]\), so (19) is \(O(t^{-1-\delta_1})\) for some fixed \(\delta_1>0\).
+
+If \(\ell=0\), every factor is short and thus \(k\le t^{gr}\), with \(\log(2k)=O(\log t)\). The total number of such indices is at most \(t^{r\eta+o(1)}\). The smaller indices below the earlier near-logarithmic cutoff can be omitted from the present harmonic-tail assertion. For the remaining indices choose a fixed \((r+1)\eta<\gamma_0<1\) (possible since \(\eta<g/m\), \(m\ge r+1\), \(g<1\)). In this residual sublist \(k>t^{\gamma_0}\) for all sufficiently large \(Z\). Select by the greedy divisor argument \(j\mid k\) with \(t^{\gamma_0-\eta-o(1)}\le j\le t^{\gamma_0}\). Now \(\log(2Aj)=O_s(\log t)\), so again the conductor threshold is valid, and (9) yields total harmonic mass at most \(t^{-1-\gamma_0+(r+1)\eta+o(1)}=O(t^{-1-\delta_0})\) for some fixed \(\delta_0>0\).
+
+Adding the finitely many cases and summing over \(Z=2^iT\) proves the stated reciprocal rank tail, for a sufficiently small fixed \(\delta>0\). Its multiples contribution is bounded by \(X\) times that tail. The omitted near-logarithmic part satisfies the uniform thin-multiples bound (2) independently. The full density, positive avoidance and remaining Wieferich Behrend implications are therefore exactly those of §4. The improvement is a weighted partial-Kummer rank-tail estimate, not a proof of squarefree infinitude, and its algebraic and analytic bounds were independently checked.
