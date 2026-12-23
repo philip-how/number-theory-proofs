@@ -266,3 +266,46 @@ from Section 3 and the quotient-shift law reduces both tests to one finite log e
 For the parameter choice use \(L=\log p\), \(U=\lceil(Lm)^{200}\rceil\), \(H=\lfloor L/(200\log(e(U+1)))\rfloor\), and \(K_1=\lfloor U^{1/8}\rfloor\). For fixed \(D\) (or \(D\le H/2\)) one has \(s\le2H\), \(r\le4H\) for large \(p\). Thus \(N_0\le(e(U+1))^r\le p^{1/50}\), \(A=(rU)^2=p^{o(1)}\), and the differential injectivity and total-degree Stepanov conditions all hold uniformly, including \(D_0=O(s)=o(rU)\) in the nonzero-root case or \(D_0=O(s)=o(U)\) in the one-log case. The finite discarded pole counts are absorbed in \(p/U\). Since \((s+1)^2=O(L^2)\) and \(m^2\le U^{1/100}\), summing (16) over the at most \(m^2\) pairs of labels shows that the occupied edge set of a fixed gap \(D<h\le H\) has size \(O(p U^{-1/12})\), uniformly.
 
 Delete one endpoint for every such edge, at cost \(O(HpU^{-1/12})\). In every block of \(H+1\) consecutive positions, remaining occupied positions have diameter at most \(D\) and hence number at most \(D+1\). This proves (12), with factor \(D+1\) in the uniform \(D\)-range. The same global deletion count is \(o(N/H)\) for \(N\ge p U^{-1/20}\asymp p/(Lm)^{10}\), since \(H^2 U^{-1/12+1/20}=o(1)\), giving the local assertion. As before the ordinary residue condition is separate and not imposed: even these moving-polynomial digit restrictions do not exclude an arbitrary actual square owner.
+
+
+## 7. Explicit leading constant by taking the union of short-gap starts
+
+This sharpens Section 4's implied constant without changing its actual-digit-only scope.
+
+Let \(L=\log p\) and a digit menu have size \(1\le m\le\exp(L^{9/10})\). Set
+\[
+ B=5\log L+4\log(m+1),\qquad
+ H=\left\lfloor\frac{L}{4(B+12\log\log L)}\right\rfloor,
+\quad
+ U=\left\lceil H^5 m^4(\log(H+2))^6\right\rceil,
+\quad
+ K_1=\left\lfloor(U/(H^2m^4))^{1/3}\right\rfloor.
+\]
+All these parameters tend to infinity uniformly, \(H\le L\), and \(K_1\asymp H(\log H)^2\). For any \(2\le h,h'\le H\), compare an edge of gap \(h\) at physical start \(j\) and an edge of gap \(h'\) at start \(j'\), with distinct prime dilators \(A_1,B_1\in[K_1/2,K_1]\) and \(A_1j-B_1j'=tp\). Use the two respective short-product equations from Section 3 of the public note. Eliminating the \(q_p(j)\) term with the two respective \(B_h(j), B_{h'}((A_1/B_1)j)\) gives a scalar equation in \(r=h+h'-2\le2H\) affine logs
+\[
+ f(-j/a)\ (1\le a<h),\qquad f(-A_1j/(B_1a'))\ (1\le a'<h').
+\]
+All their coefficients are nonzero (each is a product of one nonzero \(B\)-polynomial and one nonzero \(V\)-polynomial) with degrees \(O(h+h')\), and the rational target degree is \(O(h+h')\). The private poles are distinct by \(A_1,B_1>H\), \(2K_1H<p\), exactly as before.
+
+Use the total-degree Stepanov bound with total \(Y\)-degree \(d=rU\), \(A=d^2\), \(Z\)-degree \(d\). The monomial-space dimension \(N_0\le(e(U+1))^r\) obeys the injectivity inequality \(N_0(A+2rN_0)<p\). Indeed \(\log(e(U+1))\le B+8\log\log L\) for all sufficiently large \(p\), so
+\[
+ 2\log N_0\le 4H\log(e(U+1))
+ \le L\frac{B+8\log\log L}{B+12\log\log L}.
+\]
+The gap to \(L\) is \(\gg L\log\log L/(B+\log\log L)\gg L^{1/10}\log\log L\), dominates \(\log(2r)\), and \(\log A=o(L)\); therefore both terms in the injectivity inequality are negligible compared to \(p\). Also \(d^2\ge200r\), \(D_0=O(r)=o(d)\), so all total-degree parameters hold. The one-equation root bound gives \(O(p/U)\) per fixed carry and two target differences, uniformly.
+
+Instead of summing all edge sets for deletion, take their union \(E=\bigcup_{h=2}^H E_h\), where \(E_h\) is the physical start set. A point in \(A_1E\cap B_1E\) belongs to a pair of such gap sets, one for each dilator. There are \(O(H^2)\) gap pairs, \(O(m^4)\) target-difference choices, and \(O(K_1)\) carries. Thus
+\[
+ |A_1E\cap B_1E|\ll K_1 H^2m^4 p/U.
+\]
+There are \(\asymp K_1/\log K_1\) prime dilators, and inclusion-exclusion gives
+\[
+ |E|\ll p\log K_1/K_1+pK_1^2 H^2m^4/U
+      =O\bigl(p/(H\log H)\bigr).
+\]
+The h=1 bound \(|E_1|\le m^2p^{1/2+o(1)}=o(p/H)\) is unchanged. Delete the occupied preceding row \(j-1\) for every \(j\in E\cup E_1\). All remaining occupied rows have spacing at least \(H+1\), and the deletion cost is only \(o(p/H)\). Their count is therefore \((1+o(1))p/H\). Rewriting the choice of \(H\) gives the uniform explicit leading-coefficient bound
+\[
+ \#\{n<p:q_p(n!)\in\mathcal T\}
+ \le (1+o(1))\frac{p\,[20\log\log p+16\log(m+1)]}{\log p}.
+\]
+The \(o(1)\) is uniform in the stated subexponential menu range, since \(H\gg L^{1/10}\) and \(B\ge5\log L\). In particular fixed or subpolylog menus have limsup leading coefficient at most 20. This proof uses no reflection and counts only same-color starts. It does not claim sharpness of the coefficient or an ordinary-residue improvement.
