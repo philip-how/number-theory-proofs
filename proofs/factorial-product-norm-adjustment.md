@@ -7,7 +7,7 @@ $$
  \mathcal A(F)=\min\{\log(ab): a,b\in\mathbb Z_{>0},\ (a,b)=1,\quad
  (a/b)F=\prod_i |N_{K_i/\mathbb Q}(\xi_i)|^{m_i},\ \xi_i\in K_i^\times\}.
 $$
-The minimum exists: one can take $a=1,b=F,\xi_i=1$, and only finitely many pairs have bounded product.
+The minimum exists: write $F=R/S$ in positive reduced integers and take $a=S,b=R,\xi_i=1$; only finitely many pairs have bounded product. The definition is thus valid for arbitrary positive rational $F$ as well.
 
 For every rational prime $q$, put
 $$
@@ -19,7 +19,7 @@ $$
  M_i=\max\{1,(4/\pi)^{r_2(K_i)}d_i!d_i^{-d_i}\sqrt{|\Delta_{K_i}|}\}.
 $$
 
-**Theorem 1 (all-prime exact bounds).** For every positive integer $F$,
+**Theorem 1 (all-prime exact bounds).** For every positive rational $F$,
 $$
  V(F)\le \mathcal A(F)\le V(F)+\sum_i m_i\log M_i.
 $$
@@ -94,3 +94,44 @@ $$
 If $d\nmid e, p>d, p\nmid J\operatorname{lc}(A)$, then the Newton polygon of $P$ at $p$ consists of one edge of positive slope $e/d$ (plotting degree horizontally and valuation vertically): the constant term is a $p$-adic unit, the leading coefficient has valuation $e$, and every interior coefficient valuation is at least $e$. Each root has valuation $-e/d$ with denominator $r=d/\gcd(d,e)>1$. The joint splitting field of the squarefree part has degree at most $d!$, so $p>d$ makes its local inertia tame and cyclic. Every inertia orbit of roots has length a multiple of $r$: the product of the roots in one such orbit belongs to the fixed field of inertia, which is unramified over the base local field, and its valuation is the orbit length times $-e/d$, an integer. A generator of inertia therefore has cycles all divisible by $r$ across every root set, so $g(\sigma)\ge r>1$. The total number of distinct roots is at most $d$, and the Galois group has order at most $d!$. Consequently $\lambda(G)\ge(\log 2)/d!$.
 
 For fixed $d,e$, such profiles with $\log(J|a_P|)=o(n)$ and fixed factor fields are excluded for sufficiently large $n$. For bounded-degree moving factor fields the same conclusion follows under the named ERH and discriminant budget in Theorem 2. More explicitly, the profile must pay a logarithmic multiplier cost at least $(\log 2/d!-o(1))n$. This permits reducible profiles with multiplicities, and measures only the field discriminants rather than requiring small polynomial factor coefficients. It does not require or establish that arbitrary actual square owners admit any such small-multiplier norm profile. In particular no fixed-shift squarefree infinitude is implied.
+
+## Affine factorial ratios: exact leading-order norm classification
+
+Theorem 1 applies unchanged to positive rational inputs, allowing negative prime valuations. Fix finitely many real slopes $a_i>0$, offsets $b_i\in\mathbb R$, and integer weights $w_i$ (positive, zero or negative). To avoid conflict with the field indices, write $I$ for this finite set of argument indices. For sufficiently large integer $n$, put
+$$
+ F_n=\prod_{i\in I}\big(\lfloor a_i n+b_i\rfloor!\big)^{w_i},
+ \qquad W(a)=\sum_{i:a_i=a}w_i,\qquad A_0=\max_{i\in I}a_i.
+$$
+For each cycle gcd $g$, define
+$$
+ \Phi_g=\int_0^{A_0}\operatorname{dist}
+ \left(\sum_{i\in I}w_i\left\lfloor a_i/x\right\rfloor,g\mathbb Z\right)\,dx.
+$$
+This is a bounded nonnegative integrand with countably many jumps accumulating only at zero, so the integral exists. Under the same fixed-field or conditional moving-field hypotheses of Theorem 2,
+$$
+ \mathcal A(F_n)=n\sum_g\delta_g\Phi_g+o(n).
+$$
+
+Proof. For each fixed $\epsilon>0$, the rational primes $q\in(\epsilon n,(A_0+1)n]$ exceed the square root of every factorial index for large $n$. Their valuation in $F_n$ is therefore
+$$
+ \sum_{i\in I}w_i\left\lfloor\frac{\lfloor a_i n+b_i\rfloor}{q}\right\rfloor.
+$$
+On $\epsilon\le q/n\le A_0+1$, the expression agrees with $\sum_i w_i\lfloor a_i/(q/n)\rfloor$ except when $q/n$ lies within $O(1/n)$ of one of finitely many breakpoints $a_i/j$. The constants here can depend on the affine arguments and $\epsilon$. The exceptional rational primes have total logarithmic weight $O_\epsilon(\log n)$. On each remaining fixed scaled interval the value is constant. Chebotarev's prime logarithmic weights then give exactly its interval length times the relevant density, scaled by $n$, with error $o(n)$ as in Theorem 2. The contribution of ramified rational primes is $O_D(\log|\Delta_L|)=o(n)$; primes below $\epsilon n$ contribute $O_D(\epsilon n)$ by Chebyshev, once again independent of the possibly very large or negative factorial valuations. The omitted integral has the same $O_D(\epsilon)$ bound. Send $\epsilon$ to zero after taking the large-$n$ limit, and use Theorem 1 to absorb the ideal-class correction. The estimates are uniform under the same moving-field discriminant budget.
+
+Let
+$$
+ g_*=\operatorname{lcm}\{g:\delta_g>0\}.
+$$
+The linear coefficient in this norm-adjustment asymptotic vanishes **if and only if** $g_*\mid W(a)$ for every distinct slope $a$. To see necessity for one $g$ with $\delta_g>0$, the nonnegative piecewise-constant integrand defining $\Phi_g$ can vanish in integral only if its integer input is divisible by $g$ on every open interval of continuity. At the largest distinct slope $a$, crossing $x=a$ from above to below changes the input by precisely $W(a)$, with all smaller slopes zero in a sufficiently small surrounding interval. Thus $g\mid W(a)$. Remove this largest slope (its entire contribution is divisible by $g$) and repeat with the next largest. This proves necessity by finite descent. Sufficiency is immediate from the integral formula. Intersecting the divisibility requirements over all positive-density cycle gcds gives the lcm condition.
+
+The zero-coefficient regime admits a sharper finite upper bound. Write
+$$
+ F_n=R_n\prod_{a}(\lfloor an\rfloor!)^{W(a)}.
+$$
+Since each fixed offset changes a factorial by a product or quotient of at most $O(1)$ integers of size $O(n)$, the positive reduced rational number $R_n$ has logarithmic multiplier height $O(\log n)$. The consolidated product has all its rational-prime valuations divisible by $g_*$, and hence by $g_q$ for every unramified rational prime. Its total valuation-adjustment cost at the ramified primes is at most $O_D(\log|\Delta_L|)$. Distance to any lattice $g_q\mathbb Z$ obeys the triangle inequality on integer inputs; equivalently one may first undo $R_n$ at its logarithmic height cost. Applying Theorem 1 gives
+$$
+ \mathcal A(F_n)=O(\log n)+O_D\left(1+\sum_j\log|\Delta_{K_j}|\right).
+$$
+In the fixed-field case this is $O(\log n)$, and even $O(1)$ when all offsets are zero. In all nonzero-coefficient cases the cost is instead of order $n$ for fixed fields. It is also bounded below by a fixed positive multiple of $n$ asymptotically for bounded-degree moving families with the stated discriminant budget whenever the divisibility condition fails: the possible cycle-gcd probability patterns form a finite set, and each nonzero linear coefficient from that set has a positive minimum.
+
+For example, for a single quadratic field the condition is that the grouped exponent at every slope be even, while for a single Galois field it is divisibility by the group exponent. Thus norm approximation by subexponential multipliers imposes an exact affine-slope classification, distinct from perfect-power representation. It does not require or imply an affine description of arbitrary actual factorial cofactors.
