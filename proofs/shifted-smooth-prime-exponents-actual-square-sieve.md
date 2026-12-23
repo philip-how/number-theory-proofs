@@ -216,3 +216,56 @@ This is available, for example, from the stronger sparse joint-index menus in [t
                      =o(X/(\log X)^2).
 \]
 Nonreduced residue classes contain at most one prime each, and \(d>X/2\) permits at most three rows per prime. Summing (14) gives the endpoint count \(O(Y_2/(\log Y_2)^{1+\Delta})=o(X/(\log X)^2)\), including all nonreduced classes. Thus the original fixed-anchor menu is excluded through the genuinely superlinear horizon \(d\le X(\log X)^{\Delta-1-\epsilon}\) on the same sparse smooth prime family. This is not an inference from an unconditioned relative density-one estimate, but a quantitatively negligible deletion compared with the proven \(X/(\log X)^2\) distinct-row count.
+
+
+
+## 6. Positive relative density by taking a prime tuple divisor in a broad exponent range
+
+The preceding construction can be strengthened to positive relative prime density without changing the smoothness exponent's qualitative property \(\beta<1/2\). Choose fixed \(2/5<\alpha_1<\gamma<\beta_1<1/2\), all sufficiently close to \(1/2\); for example take \(\alpha_1=1/2-3\eta_1,\ \gamma=1/2-2\eta_1,\ \beta_1=1/2-\eta_1\) with a sufficiently small fixed absolute \(\eta_1>0\). Use (4) with \(m\) now restricted to primes
+\[
+                         X^{\alpha_1}<m\le X^\gamma .
+\]
+Set \(L_0=\log(\gamma/\alpha_1)>0\), a fixed number. By Bombieri–Vinogradov on \(M m\) and the prime reciprocal asymptotic, for fixed \(M\),
+\[
+ \sum_{\substack{X^{\alpha_1}<m\le X^\gamma\\m\ {\rm prime}}}
+      \frac1{\varphi(Mm)}
+ =(1+o(1))\frac{f(M)}M L_0,\qquad
+ N=(1+o(1))\frac{f(M)}M L_0\frac{X}{\log X}.
+ \tag{15}
+\]
+Indeed all large \(m\) are coprime to fixed \(M\) and \(f(m)/m=1/(m-1)\). These moduli lie in the Bombieri–Vinogradov range because \(\gamma<1/2\).
+
+If \(n+1\) is not \(X^{\beta_1}\)-smooth, write its residual factor \(w=qv\) with a prime \(q>X^{\beta_1}\), as before, and \(v\le3X^{1-\alpha_1-\beta_1}/M\). The same uniform two-linear-form sieve (3), now summing \(m\) **only over these primes**, bounds the bad pairs by
+\[
+ C_4 \frac{f(M)}M L_0\frac{X}{\log X}
+          \left(1-\alpha_1-\beta_1+o(1)\right)
+\]
+with an absolute \(C_4\) for these parameters in \((2/5,1/2)\). In particular the small fixed \(L_0\) factor appears also in the upper bound: the sum of \(f(m)/m\) over the prime interval is \((1+o(1))L_0\), not merely \(O(1)\). Choose \(\eta_1\) small enough that \(4C_4\eta_1<1/4\). The smooth pairs have a fixed positive margin relative to (15).
+
+Each actual prime exponent \(n\le2X\) has only \(O_{\alpha_1}(1)\) distinct prime factors \(m>X^{\alpha_1}\) in \(n+1\). Thus this tuple construction has bounded multiplicity, rather than the second-moment loss of the dyadic integer-divisor construction.
+
+For any fixed \(0<\delta<(1-\gamma)/2,\ 0<\xi<1-\gamma\), repeat the actual square sieve of section 3. The combined moduli are still in the Brun–Titchmarsh range since \(Q\le MX^\gamma\). The first average in (8) is uniformly bounded by \(O(f(M)/M)\) by (15), and its second now costs at most \(O(f(M)/(Mp))\), because \(p\nmid M\) and the prime \(m\) divisible by \(p\) must equal \(p\). The same two convergent tails (9)–(10) therefore apply with constants independent of \(M\). Choose \(P_0\) so that their combined bound is smaller than a fixed fraction of the **\(L_0\)** margin (this parameter is fixed before selecting \(P_0\)). Then fix \(M\) and take \(X\) large. The surviving \(X^{\beta_1}\)-smooth pairs still number \(\gg_M X/\log X\), hence the surviving distinct prime exponents also number \(\gg_M X/\log X\). All actual small squares, ordinary owners at \(p\le X^\delta\), and specified summable anchor-common-Wieferich owners at \(d\le X^\xi\) are avoided in the same progression.
+
+The larger-period ordinary deletion of section 4 now needs only \(o(X/\log X)\) distinct rows, so it gives on this stronger family the horizons
+\[
+            p\le o(X),\qquad pd\le o(X^{5/3}),
+\]
+and \(pd\le o(X^2)\) on the moderate residual-index menu. In fact any proved ordinary endpoint count \(o(X/\log X)\) can be substituted directly here, using the power-saving recurrence tail (11) above \(X^\delta\). For instance the [Ford-improved ordinary period count](shifted-powers-rank-two-lifted-order-cutoffs.md) permits the unconditional \(pd=o(X^{5/3}(\log X)^\kappa(\log\log X)^{3/2-\kappa})\), where \(\kappa=1-(1+\log\log2)/\log2\); its fixed named Dedekind-ERH extension permits \(pd=o(X^{16/9})\). The latter is conditional, unlike the construction and unconditional endpoints. Every remaining square owner still has the exact anchor quotient restriction \(P^+(\ell_c/k)\le X^{\beta_1}<n^{1/2}\), regardless of height.
+
+There are two corresponding improvements of section 5. For fixed \(M\), the added rank-tail family \(\mathcal U_c\) now needs only \(\sum_{p\in\mathcal U_c}1/\varphi(d)<\infty\), rather than (12). Indeed with \(d_0=d/\gcd(d,M)\), if \(m\nmid d_0\) the compressed rank is \(d_0\). If \(m\mid d_0\), the factor gained in \(1/\varphi(d_0/m)\le m/\varphi(d_0)\) is canceled by the prime tuple weight \(1/\varphi(Mm)\ll f(M)/(Mm)\). There are at most \(\xi/\alpha_1\) distinct such primes \(m>X^{\alpha_1}\) dividing \(d_0\le X^\xi\). The total tuple weight with inverse compressed period is therefore \(O_{\alpha_1,\xi}((f(M)/M)/\varphi(d_0))\), at most a fixed \(M\)-dependent constant times \((f(M)/M)/\varphi(d)\). Choose the extra fixed rank cutoff \(D_0\) after fixing \(M\), exactly as in section 5; the finite intervening ranks are not automatically screened. The rank-power-saving horizon (13) is unchanged.
+
+Secondly for an original summable anchor family \(\mathcal W_c\) satisfying the weighted log-power block bound (14), **any \(\Delta>0\)** now suffices. The same Brun–Titchmarsh sum for \(X^\xi<d\le X/2\) is \(o(X/\log X)\) for every \(\Delta>0\), and an endpoint \(Y_2=o(X(\log X)^\Delta)\) has prime count \(O(Y_2/(\log Y_2)^{1+\Delta})=o(X/\log X)\). Thus the genuine common-Wieferich tame horizon reaches \(d=o(X(\log X)^\Delta)\) on these positive-density smooth-prime rows. All remain strictly menu-specific statements, not fixed-shift squarefree closure.
+
+One more direct restriction requires no anchor-tail assumption. For either sign and any actual square owner, if \(e=d/b_c\ge X^{\alpha_1}\) and \(d\le X^\zeta\), then \(b_c\le B_0=X^{\zeta-\alpha_1}\) (if \(\zeta<\alpha_1\) the case is empty). For each exact \(b_c=j\), the underlying primes divide the nonzero integer \((-2c)^j-1\), so their number is \(O(j)\), even without a height cap. Each owner's true square period is at least \(d\ge X^{\alpha_1}j\); it causes at most \(1+X/(X^{\alpha_1}j)\) rows in \((X,2X]\). Summing over \(j\le B_0\) gives the absolute bound
+\[
+       O\!\left(X^{2\zeta-2\alpha_1}
+                     +X^{1+\zeta-2\alpha_1}\right)
+ \tag{16}
+\]
+for affected integer rows. Hence for every \(\zeta<2\alpha_1<1\) these are power-negligible and can be removed from the same positive-density smooth prime family. Every remaining row has the property that any square owner of rank \(d\le X^\zeta\) satisfies \(\gcd(d,n+1)<X^{\alpha_1}\). In particular **every** prime \(m\ge X^{\alpha_1}\) dividing \(n+1\), including the tuple divisor, is absent from such an owner's tame rank. This applies equally to ordinary and common-Wieferich owners and does not assume their prime heights are bounded.
+
+If in addition \(p\ge\exp(X^\vartheta)\) for fixed \(\vartheta>0\), the number of distinct primes in each exact marker is \(O(j/X^\vartheta)\) (take logs), so (16) improves by the factor \(X^{-\vartheta}\). Consequently for these high primes the same exclusion holds whenever
+\[
+      \zeta<\min\bigl(\alpha_1+(1+\vartheta)/2,\ 2\alpha_1+\vartheta\bigr).
+\]
+For ordinary high primes the true period exceeds the row horizon, so only the first term of (16) is needed and the first inequality on \(\zeta\) suffices. These are additional actual rank/anchor-ratio restrictions on the smooth prime rows, not exclusions of small anchor quotients or all isolated square owners.
