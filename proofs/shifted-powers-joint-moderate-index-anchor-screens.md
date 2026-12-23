@@ -139,3 +139,31 @@ The joint menu is
  P^+(\ell)\le(\log d)^\eta,\quad\omega(\ell)\le r.
 \]
 Choose a common divisor \(u=v=j\mid k\) by multiplying prime factors with multiplicity until just before crossing \(t^\gamma\). Then \(j\gg t^{\gamma-\eta}\), \(j\le t^\gamma\), \(j\log(2\ell j)=o(t)\), uniformly also for the dyadic upper endpoints. There are \(O(t^{r(\eta+\beta)})\) possible \(\ell\), each with at most \(O(t^{r\beta})\) divisors \(k\). Consequently the pair sum is \(O(t^{-\Delta+o(1)})\), since \(\ell/\varphi(\ell)=O(1+\log t)\). Take \(G(t)=t^{-\Delta'}\) for any fixed \(0<\Delta'<\Delta\). Formula (4) yields genuine fixed-anchor positive-density screens through \(d=o(X(\log X)^{\Delta'})\) prime rows, or \(d=o(X(\log X)^{1+\Delta'})\) integer rows. This gives another concrete menu reaching beyond the exponent horizon, without ruling out unrestricted shifted square owners.
+
+
+
+A useful entropy-boundary case covers even bounded \(k\), rather than requiring a growing base residual index. Let \(\alpha>0\), fix \(D>1+1/\alpha+2\), put \(J_0=t/L^D\), and take the joint menu
+\[
+ 1\le k\le J_0\le\ell,\quad k\mid\ell,\quad
+ P^+(\ell)\le\alpha L,\qquad
+ \log\ell\le\lambda L^{1+1/\alpha},\quad
+ 0<\lambda<(\alpha/e)^{1+1/\alpha}.
+\]
+The [single-index entropy proof](shifted-powers-multibase-partial-kummer-rank-tails.md#6-exact-second-order-smooth-entropy-boundary-in-arbitrary-fixed-rank) with entropy coefficient one bounds the number of possible \(\ell\) by \(\exp(L-\kappa L/\log L)\) for some \(\kappa>0\). Explicitly the weighted simplex has dimension \(\pi(\alpha L)\), and its log count is
+\[
+ L+\bigl(\alpha\log\lambda+(\alpha+1)(1-\log\alpha)+o(1)\bigr)L/\log L;
+\]
+the bracket is negative by hypothesis.
+
+For each pair choose \(u=k\) and a multiple \(v\) of \(k\) dividing \(\ell\) within a factor \(O(L)\) below \(J_0\), by multiplying prime factors of \(\ell/k\) until just before crossing \(J_0\). Then \(j=\operatorname{lcm}(u,v)=v\le J_0\), \(v\gg J_0/L\), and the conductor tests hold as \(j\log(2\ell j)\ll t L^{1+1/\alpha-D}=o(t)\). For each fixed \(\ell\) sum the inverse degree weight:
+\[
+ \sum_{\substack{k\mid\ell\\k\le J_0}}\frac{\ell/\varphi(\ell)}{uv}
+ \ll \frac{L}{J_0}\frac{\ell}{\varphi(\ell)}
+               \sum_{k\mid\ell}\frac1k
+ \le \frac{L}{J_0}\left(\frac{\ell}{\varphi(\ell)}\right)^2 .
+\]
+Since \(\ell/\varphi(\ell)\ll1+\log\log(3\ell)=L^{o(1)}\), summing the \(\ell\)-menu yields \(G(t)\ll\exp(-\kappa' L/\log L)\) for sufficiently small fixed \(\kappa'>0\). The function on the right satisfies all the abstract hypotheses. Formula (4) gives a genuine fixed-anchor positive-density prime-row screen through
+\[
+ d\le o\!\left(X\exp\!\left(\kappa'\frac{\log\log X}{\log_3 X}\right)\right),
+\]
+with the integer-row analogue gaining a factor \(\log X\). This permits small or bounded \(k\) when the anchor index \(\ell\) is in the indicated large sparse-smooth range, including common-Wieferich owners there. It does not handle bounded \(k,\ell\) simultaneously.
