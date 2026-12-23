@@ -159,3 +159,51 @@ Order the \(h+1\) distinct real nodes \(d_i,0\). On each of the \(h\) intervals 
 If the vector is complex, a nonzero real or imaginary part is a nonzero real kernel vector, since the original matrix is real. So we may use signs. If \(v_0=0\), the nonzero real polynomial \(P_1\) must take both signs on every interval (it cannot vanish identically on a nonempty interval), giving at least one interior zero in every interval besides the \(h+1\) node zeros. This is at least \(2h+1\) distinct zeros. If \(v_0\ne0\), select one point of the sign of \(v_0\) inside each interval using (8). Between two successive selected points there is a node zero. Their signs are equal, so the total multiplicity of zeros between them is even and at least two. The two extreme nodes are further zeros not counted in those gaps. Thus there are at least \(2(h-1)+2=2h\) zeros counted with multiplicity. Both cases contradict \(\deg P_1\le2h-1\). The coefficient matrix is nonsingular.
 
 At \(t=2h+1\), this excludes every nonzero formal relation of degree at most one; every reduced basis degree is at least 2. Their sum is \(2h\), so all \(h\) degrees are exactly 2. For \(h+1\le t\le2h+1\), nesting \(\mathcal K_{2h+1}\subseteq \mathcal K_t\subseteq\mathcal K_{h+1}\) and the predictable-degree rank characterization show that the minimum degree is at least 1 and the maximum at most 2. The sum of degrees now determines all multiplicities: exactly \(t-h-1\) degrees equal 2, and \(2h+1-t\) equal 1. In combination with Section 5, the balanced profile is therefore universal **through \(t=2h+1\)**, and the lattice minima in that whole range are specified by (1). Larger depths still use the exact finite module reduction; no universal closed formula is asserted there.
+
+## 9. Exact balanced profile at every depth for two directions
+
+For \(h=2\) the balanced profile is universal at **all** depths:
+\[
+ \mu_1=\left\lfloor\frac{t-1}{2}\right\rfloor,\qquad
+ \mu_2=\left\lceil\frac{t-1}{2}\right\rceil.
+\]
+This also holds for every pair of distinct nonzero real directions at the formal rank step.
+
+Order the three nodes \(\{0,d_1,d_2\}\) as \(a<b<c\), and set \(z=-1/X\). The two logarithms \(\log(1-d_i/z)\) become, by a constant invertible real basis change, the two Cauchy transforms
+\[
+ f_1(z)=\int_a^b\frac{du}{z-u},\qquad
+ f_2(z)=\int_b^c\frac{dv}{z-v}.
+\]
+Indeed \(-\log(1-d_i/z)=\int_0^{d_i}du/(z-u)\); each consecutive interval is a signed difference of these integrals. Put \(R=f_2/f_1\). The function \(f_1\) does not vanish off \([a,b]\): in the upper and lower half-planes its imaginary part has strict sign, and on the real complement the integrand has constant strict sign. For \(z=x+iy\) with \(y>0\),
+\[
+ \operatorname{Im}(f_2(z)\overline{f_1(z)})
+ =\int_a^b\int_b^c
+ \frac{y(u-v)}{|z-u|^2|z-v|^2}\,dv\,du<0.
+\]
+Hence \(R\) has strictly negative imaginary part in the upper half-plane. It has a real limit \(C=(c-b)/(b-a)\) at infinity. The standard Herglotz representation theorem (in its negative-imaginary-part convention) gives a positive measure supported on \([a,c]\) such that
+\[
+                    R(z)=C+\int_a^c\frac{d\sigma(x)}{z-x}.
+\]
+For completeness, one can derive this special representation without invoking that theorem. Write \(f_1=\log((z-a)/(z-b))\) and \(f_2=\log((z-b)/(z-c))\), with the branches fixed by the integrals. The ratio is bounded near \(a,b\), tending respectively to \(0,-1\); its absolute value near \(c\) is \(O(1+|\log|z-c||)\). It is analytic off the slit \([a,c]\) and has the expansion \(R=C+O(1/z)\). Cauchy's integral formula applied around the slit therefore gives
+\[
+ d\sigma(x)=-\frac{1}{\pi}\operatorname{Im}R(x+i0)\,dx.
+\]
+The endpoint circles contribute zero by the displayed growth bounds. Positivity follows from the strict upper-half-plane sign and boundary limits. On the open interval \((b,c)\), \(f_1(x)>0\) and \(\operatorname{Im}f_2(x+i0)=-\pi\), so the density there is \(1/f_1(x)>0\). In particular \(\sigma\) is finite and has infinite support.
+
+Suppose now a formal relation of degree at most \(r\ge0\) exists at depth \(t=2r+3\). It means
+\[
+ \sum_{i=1}^2 A_i(X)\log(1+d_iX)=O(X^{2r+3}),
+ \qquad \deg A_i\le r.
+\]
+Multiply its transformed expression by \(z^r\), using the invertible constant basis change above. This produces polynomials \(P_1,P_2\) of degree at most \(r\), not both zero, with \(P_1f_1+P_2f_2=O(z^{-r-3})\). Since \(f_1=(b-a)/z+O(z^{-2})\),
+\[
+                     P_1(z)+P_2(z)R(z)=O(z^{-r-2}).
+\]
+For each \(x\), the difference quotient \((P_2(z)-P_2(x))/(z-x)\) is a polynomial in \(z\). Thus \(P_2(z)R(z)\) splits into a polynomial and \(\int_a^c P_2(x)/(z-x)\,d\sigma(x)\). The latter is \(O(z^{-1})\), so the polynomial part of the preceding equation must vanish. Expanding at infinity forces
+\[
+                   \int_a^c x^j P_2(x)\,d\sigma(x)=0
+                         \qquad(0\le j\le r).
+\]
+Taking the linear combination with the conjugate coefficients of \(P_2\) yields \(\int |P_2|^2\,d\sigma=0\). Infinite support gives \(P_2=0\), and then \(P_1=0\), a contradiction.
+
+This rules out degree at most \(r\) at \(t=2r+3\); the sum-of-degrees formula forces both degrees to be \(r+1\). At depth 1 both degrees are zero. Nested modules and the predictable-degree rank formula give the intervening two degrees between \(r\) and \(r+1\), with their sum \(2r+1\), at each even depth \(t=2r+2\). The assertion follows. In the integer gcd-one application, the successive minima thus have these exact powers of \(F\) for every fixed depth, even with opposite signs. This is still a relation-lattice result and not an exterior singleton-square exclusion.
