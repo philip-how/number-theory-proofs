@@ -1,6 +1,6 @@
 # Resultant budgets for high factorial-residue fibres, averaged over primes
 
-The bound below uses actual factorial congruences modulo arbitrary prime powers, not digit-only necessary conditions. It is an unconditional upper bound on the maximum fibre for most primes, including at every square modulus. It does not exclude a solitary square owner.
+The earlier repository note [An averaged bound for factorial residue fibres](factorial-residue-fibre-average.md) already established the same global mean exponent (3/5) (including the depth factor (e^{-1/5})), the underlying short-triple resultant budget, and fixed single-polynomial normalization. See also [the resultant-based prime-rank membership sieve](factorial-prime-rank-membership-sieve.md). Sections 1–4 below give an alternative Sylvester-matrix proof and record explicit consequences of that existing budget: a maximum-fibre tail uniformly over prime-dependent physical intervals, its local moment bounds, and the all-fibre local no-triple condition. These are refinements/reformulations of the earlier argument, not a claim of a new mean exponent. Sections 5–6 supply an alternative large-factor argument for polynomial transfers and extend them to finite polynomial-shift menus and growing coefficient heights, fixed across each prime dyad. The earlier note already has rational-constant menus (with sharper logarithmic height thresholds in that special case), so the extension here is to general polynomial menus. All bounds concern actual factorial congruences modulo arbitrary prime powers, not digit-only necessary conditions. None excludes a solitary square owner.
 
 ## 1. A uniform tail bound
 
@@ -22,7 +22,7 @@ In particular setting \(N=\lceil2X\rceil\) (or \(\lfloor2X\rfloor\)) covers ever
  \ll 1+X^{3/5}(\log X/e)^{1/5}.
 \tag{2}
 \]
-The same estimate holds for the cube-mean norm \((\mathbb E_p M_{p,e}^3)^{1/3}\). For fixed depth \(e\), outside at most \(O_\epsilon(X^{1-5\epsilon})\) primes one has \(M_{p,e}\ll X^{3/5+\epsilon}\), for any fixed \(0<\epsilon<2/5\); this is a relative density-one assertion by the prime number theorem. The estimate is stronger in its exponent than the elementary uniform \(O(p^{2/3})\) ordinary-fibre bound, but only after averaging.
+The same estimate holds for the cube-mean norm \((\mathbb E_p M_{p,e}^3)^{1/3}\). For fixed depth \(e\), outside at most \(O_\epsilon(X^{1-5\epsilon})\) primes one has \(M_{p,e}\ll X^{3/5+\epsilon}\), for any fixed \(0<\epsilon<2/5\); this is a relative density-one assertion by the prime number theorem. As in the earlier mean theorem, the estimate is stronger in its exponent than the elementary uniform \(O(p^{2/3})\) ordinary-fibre bound, but only after averaging.
 
 ## 2. Nonzero resultants of rising-product shifts
 
@@ -97,11 +97,11 @@ The constants are independent of the location of the maximizing interval.
 
 For a fixed integer shift \(c\), this includes actual exterior square contacts \(p^2\mid n!+c\) with \(n<p\) and \(p\nmid c\), by choosing \(e=2\) and \(a=-c\). The stronger maximum over residue and intervals costs nothing, and any higher common depth consumes proportionally more of the same finite resultant bank. The argument only constrains fibres with at least four rows (and directly all triples of bounded span); it cannot exclude one row per prime, so does not establish fixed-shift squarefree infinitude.
 
-For context on the ordinary distribution problem see Garaev, Luca and Shparlinski, *Character sums and congruences with \(n!\)*, https://arxiv.org/abs/math/0403422, and Klurman and Munsch, *Distribution of factorials modulo p*, https://doi.org/10.5802/jtnb.974. No priority claim is made for the resultant method.
+For context on the ordinary distribution problem see Garaev, Luca and Shparlinski, *Character sums and congruences with \(n!\)*, https://arxiv.org/abs/math/0403422, and Klurman and Munsch, *Distribution of factorials modulo p*, https://doi.org/10.5802/jtnb.974. The underlying resultant method and global mean bound were already recorded in the earlier repository note linked at the head; no priority claim is made.
 
 ## 5. Fixed polynomial-shift menus, ordinary and prime-power contacts
 
-The resultant argument also works for a finite menu of nonzero fixed integer polynomials \(C_1,\ldots,C_\ell\), without a splitting or irreducibility assumption on the \(C_i\). The same common residue multiplier \(a_p\) may be chosen arbitrarily among the units modulo \(p^e\) at each prime. A row in a physical interval is now occupied if
+Building on the earlier fixed-polynomial normalization and rational-constant menu results, the resultant argument also works for a finite menu of nonzero fixed integer polynomials \(C_1,\ldots,C_\ell\), without a splitting or irreducibility assumption on the \(C_i\). The same common residue multiplier \(a_p\) may be chosen arbitrarily among the units modulo \(p^e\) at each prime. A row in a physical interval is now occupied if
 \[
              n!\equiv a_p C_i(n)\pmod{p^e}
 \tag{9}
