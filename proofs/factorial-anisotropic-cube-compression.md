@@ -390,3 +390,35 @@ by the geometric-series estimate in Section 7, since \(I_s\ge p^{\alpha_0-[1+s(s
 Now proceed in order \(s=1,\ldots,r\). Before stage \(s\), the exact current quotient \(Q=n!/U\) satisfies \(Q\equiv1\bmod p^{2s}\). Realize the exact target \(p^{-2s}\log Q\bmod p^2\) with the switches of bank \(s\), multiplying \(U\) by their product and dividing \(Q\) accordingly. This yields \(Q\equiv1\bmod p^{2s+2}\), and subsequent banks preserve that depth. At the last stage this proves \(U\equiv n!\bmod p^{2r+2}\).
 
 The reserved factors were all actual divisors of the factorial, and each changed factor is an explicit signed integer of magnitudes \(<2p\) with prime factors \(\le F\). The denominator bound in (2) is unchanged, and its numerator bound gains at most \(O(rJM\log p)=O(n)\). The final congruence therefore has precisely the same leading optimized height (3), with smoothness bound \(\max(D,F)=o(n)\) and numerator/denominator \(p\)-units. Neither this higher-depth rational compression nor any earlier section proves nonvanishing of \(U+c\) modulo \(p^2\) or fixed-shift squarefree infinitude.
+
+## 10. A growing principal depth when \(\log n/\log p\to1\)
+
+The preceding fixed-depth result is uniform enough to allow a slowly growing depth in the logarithmically comparable band. Suppose \(n<p\) and \(\alpha=\log n/\log p\to1\). Set
+\[
+ \nu=\sqrt{\max(1-\alpha,1/\log\log p)},\qquad
+ \beta=1-\nu/2,\qquad
+ r=\left\lfloor (10\sqrt\nu)^{-1}\right\rfloor .
+\]
+For all sufficiently large \(p\), \(r\ge1\) and the actual construction gives \(U\equiv n!\bmod p^{2r+2}\) with the optimal leading height coefficient in (3) at \(\kappa=1\), namely approximately \(0.800654\), and smoothness bound \(o(n)\). Consequently the depth tends to infinity, and is \(\gg\min((1-\alpha)^{-1/4},(\log\log p)^{1/4})\).
+
+Here are the needed uniformities in Section 9. First \(\nu\to0\), \(\nu\gg(\log\log p)^{-1/2}\), \(K=\lfloor p^{\nu/2}\rfloor\to\infty\), \(V=\lceil2K^2\rceil\le3p^\nu\), and \(F=O(p^{1-\nu/2})=o(n)\), since \(1-\alpha\le\nu^2=o(\nu)\). Also \(V^2<p\). The elementary uniform divisor bound \(p^{O(1/\log\log p)}\) for integers of height \(p^{O(1)}\) is \(p^{o(\nu)}\), yielding
+\[
+ p^{\nu-o(\nu)}\le M\le 3p^\nu
+\]
+from the distinct smooth symmetric pairs in Section 7; the losses from the prime number theorem in the interval \([K,2K]\) are also \(p^{o(\nu)}\). Rounding errors and factors exponential in \(O(r)\) or polynomial in \(r,\log p\) are \(p^{o(\nu)}\), since \(r=O(\nu^{-1/2})\) and \(\nu\log p\to\infty\).
+
+For \(s=1\) take \(\delta=2\nu\). For \(2\le s\le r\) choose
+\[
+ \rho=(s-1)(2s-1)\nu,\qquad \delta=\rho+2\nu .
+\]
+These satisfy \(\rho<\delta<1\) and
+\[
+ \delta+[1+s(s-1)]\nu
+  =[ (s-1)(3s-1)+3 ]\nu
+  \le 3r^2\nu+3\nu<1/10
+\]
+eventually (the same upper bound is true at \(s=1\)). With the chosen \(\rho,\delta\) the divisor count in Section 9 has \(V^2p^{\rho-\delta}\ll1\) and \(V^{2(s-1)}p^{-\rho/(s-1)}\le 3^{2s}p^{-\nu}=o(1)\). The simultaneous pigeonhole constants can be taken universal, because the side length of the partition is the reciprocal of the same integer on every coordinate; the sum of polynomial terms costs at most \(O(r)\). Thus \(|h|\le p^{o(\nu)}\), all nonzero integers \(a+hp^2\) have height \(p^{O(1)}\) uniformly, and the number of concentrated last labels is at most \(p^{o(\nu)}=o(M)\), uniformly in \(s\), anchors and frequencies. This also holds at \(s=1\) from \(V^2p^{-\delta}\ll1\).
+
+The grouping construction still works: at the first \(\lfloor M/(2s)\rfloor\) groups the bad-partner conditional probability is at most \(p^{-\nu+o(\nu)}\); the bound for half of these groups to be concentrated is \(2^{O(M/s)}p^{-(\nu+o(\nu))\lfloor M/(4s)\rfloor}=o(p^{-2})\) uniformly over \(s\le r\). Hence choose a suitable grouping for each stage, with \(\gg M/s\) nonconcentrated factors per frequency. The reserve size is now \(J=\lfloor n/(32rV\log p)\rfloor\) and the available repetitions satisfy \(I_s\ge p^{\alpha-[1+s(s-1)]\nu-o(\nu)}\); factors such as \(3^{s(s-1)}\) in this estimate are \(p^{o(\nu)}\). The displayed upper bound on \(\delta+[1+s(s-1)]\nu\), together with \(\alpha\to1\), gives a common fixed power margin \(I_s p^{-\delta}\ge p^{1/2}\) at all stages. Thus each nonconcentrated uniform Fourier factor is at most \(p^{-1/2}\), and the product over \(\gg M/s\) such groups is superpolynomially small. All exact logarithmic cancellations are still valid, since \(p>2r+2\).
+
+Finally, reserve valuation and height estimates in Section 9 depended on \(r\) only through \(rJ\), so the same actual divisibility and \(O(rJM\log p)=O(n)\) overhead are valid. The square-depth starting construction may use the fixed optimal \(B=n^{\gamma_1}\), since \(\alpha\to1\) still supplies its fixed positive margin above \(p^{1/2}\). This proves the asserted gradually growing depth at the same leading height. It remains a genuine congruence compression only; it is not a fixed-shift squarefree theorem.
