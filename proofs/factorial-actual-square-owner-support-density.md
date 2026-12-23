@@ -841,3 +841,120 @@ For the whole dyad, if \(S\ge1\) put \(w_0=\min(S,1/t_*)\). Partition the normal
 \]
 In particular, if \(t_* S\le1\), apply (E7) directly to the entire gap collection instead of using the partition: \(J_p^{\rm good}\le1+\lfloor\log_2(2S+1)\rfloor\). Thus at these extreme heights the individual contact bound is only logarithmic in the normalized interval length, compared with the \(O(\sqrt S+tS)\) bound of (E4) or the earlier progression-free improvement. No single contact is excluded.
 
+
+
+## 11. Separating genuinely isolated owners from repeated-prime support
+
+Let \({\cal S}\subset {\cal W}_{c,r}\) be the primes having **exactly one** nonzero physical depth-\(r\) contact \(1\le n<p\), and \({\cal M}={\cal W}_{c,r}\setminus{\cal S}\). These are global multiplicities across all physical rows, not multiplicities inferred from a finite computation. Put
+\[
+ L_s=\limsup_{Y\to\infty}\frac{\log\log Y}{\log Y}\#({\cal S}\cap[2,Y]),\qquad
+ L_m=\limsup_{Y\to\infty}\frac{(\log\log Y)^2}{\log Y}\#({\cal M}\cap[2,Y]).
+\]
+For fixed \(r\)-power-free nonzero \(c\), the lower natural density of the genuinely \(r\)-power-free rows is at least
+\[
+ \max\left(0,1-\frac{L_s+(2-\log3)L_m}{r}\right).
+ \tag{F1}
+\]
+Indeed any singleton prime counted in a prefix of rows through \(X\) is at most \((\lfloor X\rfloor!+|c|)^{1/r}\) and obstructs at most one row. By Stirling the logarithm of this height is \((1+o(1))X\log X/r\), so the singleton upper natural density is at most \(L_s/r\). Apply Section 10 to the fixed support subfamily \({\cal M}\) to bound the other contributions. All lower-density claims are trivial if either limsup is infinite. The same argument allows any bounded-multiplicity subclass in place of \({\cal S}\), replacing its count by the sum of its (actual global) multiplicities, or by its fixed multiplicity upper bound times its count. In particular, failure of fixed-shift \(r\)-power-free infinitude forces \(L_s+(2-\log3)L_m\ge r\).
+
+The logarithm separating the critical support growth of singleton and multiple primes is important: singleton primes do not need to be as sparse as the critical repeated-contact support for positive-density conclusions. No upper bound on either unrestricted subfamily is asserted.
+
+### Joint weighted-liminf version
+
+For \(w_p=\log\log p>1\), set
+\[
+ \Omega_s(V)=\sum_{p\in{\cal S},\,1<w_p\le V}e^{-w_p},\qquad
+ \Omega_m(V)=\sum_{p\in{\cal M},\,1<w_p\le V}w_pe^{-w_p}.
+\]
+Define the **joint** weighted-liminf coefficient
+\[
+ L^{\rm split}_{\rm av}
+ =\liminf_{V\to\infty}
+      \frac{\Omega_s(V)+(2-\log3)\Omega_m(V)}{\log V}.
+\]
+The upper natural density of the genuinely \(r\)-power-free rows is at least
+\[
+ \max(0,1-L^{\rm split}_{\rm av}/r).
+ \tag{F2}
+\]
+We explicitly use a common liminf subsequence; two separate liminfs need not be simultaneously realized.
+
+For finite \(L^{\rm split}_{\rm av}\), take its realizing subsequence \(V\to\infty\), so \(\Omega_s(V),\Omega_m(V)=O(\log V)\). As in Section 8, average with measure \(dv/v\) on \(v_0\le v\le V/2\), where \(v_0=\exp(\sqrt{\log V})\); this measure has total mass \((1+o(1))\log V\). For multiple primes the direct kernel of (E4) and the proof of Section 8 bound the integrated normalized bad-dyad fraction by
+\[
+ \left(\frac{2-\log3}{r}+o(1)\right)\Omega_m(V)+o(\log V).
+\]
+The low-height/additive/deleted-row estimates use only the \(O(\log V)\) bound along this subsequence, not a liminf for the multiple family on its own. The exact dyad-to-prefix identity then yields the same mean upper bound for the normalized multiple-prime prefix fraction.
+
+For a singleton prime, work directly with prefixes of length \(e^v\). Stirling gives
+\[
+ \log(\lfloor e^v\rfloor!+|c|)\le(1+\varepsilon)e^v v
+\]
+for every fixed \(\varepsilon>0\) and all sufficiently large \(v\), uniformly on the averaging interval. A singleton in such a prefix must satisfy \(r e^{w_p}\le(1+\varepsilon)e^v v\), so \(v\ge b\) where \(b+\log b=w_p+\log r-\log(1+\varepsilon)\). It contributes at most \(e^{-v}\) to the normalized prefix bad fraction. Its integral is thus bounded by
+\[
+ \int_{v\ge b}\frac{e^{-v}}{v}\,dv\le e^{-b}/b
+   =\frac{1+\varepsilon}{r}e^{-w_p}.
+\]
+Every possible contributing height obeys \(w_p\le v+\log v+O_r(1)\le V\) on the averaging interval when \(V\) is large. The finite set of primes with \(w_p\le1\) has negligible integral because \(v\ge v_0\to\infty\). Summing the above bounds, and adding the multiple-prime prefix estimate, bounds the weighted average normalized total bad fraction by \(L^{\rm split}_{\rm av}/r+O_r(\varepsilon)+o(1)\). Let \(\varepsilon\downarrow0\), and choose prefixes realizing at most the weighted average; their sizes tend to infinity. Internal primes do not matter for the fixed \(r\)-power-free shift beyond finitely many rows. This proves (F2).
+
+## 12. Density-one exclusion of much denser fixed prime subfamilies in a wide extreme-height band
+
+Let \({\cal B}\) be any fixed prime family (it may consist only of actual owners), with \(M_B(u)=\#\{p\in{\cal B}:\log p\le u\}\). Suppose that
+\[
+ M_B(u)=o(u/\log u).
+ \tag{G1}
+\]
+For every fixed \(K>0\), on a density-one set of rows there is **no actual exterior depth-\(r\) owner** \(p\in{\cal B}\) satisfying
+\[
+ \log p\ \,\ge\, n\exp(-K\sqrt{\log n}).
+ \tag{G2}
+\]
+This condition is much weaker than the global support condition of Section 10; it applies only to the specified high band. More generally the upper density of rows having such an owner is at most \(O_{K,r}(L_1)\) where \(L_1=\limsup_{u\to\infty}M_B(u)\log u/u\), with a constant independent of the fixed family.
+
+To prove this, in the dyad \([X,2X]\) set \(v=\log X\), \(u_0=Xe^{-K\sqrt v}\), and \(U=r^{-1}\log((\lfloor2X\rfloor)!+|c|)\). The function \(n e^{-K\sqrt{\log n}}\) is increasing eventually, so (G2) forces \(u=\log p\ge u_0\). This is a subrange of the high band of Section 10. Put \(T=2e X\log(2X)/r\). The variables of (E4) satisfy
+\[
+ tS=\frac{X}{ru}\log(T/u),\qquad
+ \sqrt S=\sqrt{X\log(2X)/(ru)}.
+\]
+The common deleted exceptional row set costs \(o(X)\). For large \(X\), take \(M_B(u)\le (L_1+\varepsilon)u/\log u\) uniformly in the prime range, if \(L_1<\infty\). We have \(\log u\asymp v\) uniformly there, \(U=O_r(Xv)\), \(T\ge U\), \(T/U=O_r(1)\), and \(d=\log(T/u_0)=O_{K,r}(\sqrt v)\). The constant term in (E4) summed over the support gives \(O_r((L_1+\varepsilon)X)\). For its square-root term, Stieltjes partial summation gives
+\[
+ \sum_{u_0\le \log p\le U,\,p\in{\cal B}}u^{-1/2}
+ \ll (L_1+\varepsilon)\sqrt U/v,
+\]
+so after multiplying by \(\sqrt{X\log(2X)/r}\) the sum is again \(O_r((L_1+\varepsilon)X)\). For the main spacing term use the positive decreasing weight \(u^{-1}\log(T/u)\). The upper boundary contributes \(O_r((L_1+\varepsilon)/v)\) before multiplication by \(X/r\). The integral is bounded by
+\[
+ \ll \frac{L_1+\varepsilon}{v}
+      \int_{u_0}^{U}\frac{\log(T/u)+1}{u}\,du
+ \le \frac{L_1+\varepsilon}{v}(d^2/2+d)
+ \ll_{K,r} L_1+\varepsilon.
+\]
+Endpoint inclusions change only the same upper Stieltjes estimates; equivalently start just below \(u_0\) with the same asymptotic. Hence (E4) proves the quantitative \(O_{K,r}(L_1)\) dyadic density result after sending \(\varepsilon\downarrow0\); dyadic summation transfers it to natural density. Under (G1), \(L_1=0\), proving the asserted density-one exclusion.
+
+### Explicit high-band applications to Pell-coordinate actual square owners
+
+Use \(r=2\), write \(D_-(p)=\operatorname{sf}(p^2-1)\) and \(D_+(p)=\operatorname{sf}(p^2+1)\). The [Pell-coordinate critical-support bounds](factorial-pell-coordinate-critical-support.md), equations (2.1) and (3.1), imply (G1) for the fixed families with either condition
+\[
+ D_-(p)\le o\left(\frac{\log p}{\log\log p}\right),
+ \qquad
+ 2<D_+(p)\le o\left(\frac{\log p}{\sqrt{\log\log p}}\right).
+ \tag{G3}
+\]
+Here each little-o condition means a specific fixed function tending to zero relative to the stated threshold, not a varying unconstrained prime family. For each fixed constant \(B>0\), use those equations at exponents \(1\) and \(1/2\) respectively to obtain \(M_B(u)=O(Bu/\log u)\); then take \(B\downarrow0\). Thus such families are excluded on density-one rows throughout (G2).
+
+For any fixed integer \(s\ge1\), one can instead restrict \(D_-\) to at most \(s\) prime factors, or \(D_+>2\) to at most \(s\) odd prime factors. Both have (G1) for the larger kernel cutoff
+\[
+ D_\pm(p)\le o\left(\frac{\log p}{(\log\log\log p)^{s-1}}\right).
+ \tag{G4}
+\]
+For a fixed initial coefficient \(B\), put \(Z=B u/(\log\log u)^{s-1}\). Equation (5.1) of the cited Pell-coordinate note bounds the number of eligible squarefree kernels by \(O_s(Bu/\log u)\), with the same bound when restricting to the even negative cores. The latter each yield at most one prime globally outside the separated core 2. For positive cores use the decreasing doubling-index argument of that note: the \(i\)-th highest eligible prime has logarithm at most \(u/2^i\), requiring its kernel to be at most \(B(u/2^i)/(\log\log(u/2^i))^{s-1}\). For \(i\le(\log_2u)/2\) the almost-prime count is \(O_s(B 2^{-i}u/\log u)\) uniformly, and for larger \(i\) down to a fixed logarithmic lower cutoff the trivial number-of-kernels bound has sum \(O_{B,s}(\sqrt u)\); finitely small primes do not matter. Summation and then \(B\downarrow0\) establish (G4).
+
+At the upper fixed proportion of the factorial logarithmic height, these bounds give especially simple row-relative improvements. For every fixed \(\delta>0\) and fixed function \(\varepsilon(n)\to0\), the high owners \(p\ge\exp(\delta n\log n)\) are excluded on density-one rows whenever any one of
+\[
+ \begin{aligned}
+ D_-(p)&\le\varepsilon(n)n,\\
+ 2<D_+(p)&\le\varepsilon(n)n\sqrt{\log n},\\
+ D_\pm(p)&\le\varepsilon(n)\frac{n\log n}{(\log\log n)^{s-1}}
+ &&\text{with the respective bounded-factor condition above}
+ \end{aligned}
+\]
+holds. In the last line retain \(D_+>2\) for the negative-norm side. To justify row-dependent thresholds, the functions of \(u=\log p\) used in (G3)–(G4) are eventually increasing and, at \(u=\delta n\log n\), have respective scales \(\delta n\), \(\delta n\sqrt{\log n}\), and \(\delta n\log n/(\log\log n)^{s-1}\). For every fixed \(B>0\), sufficiently large rows meeting a displayed condition therefore lie in its fixed-coefficient prime family with counting limsup \(L_1=O_s(B)\). Apply the quantitative form of the high-band estimate and then let \(B\downarrow0\). These widen the previous high-owner core cutoffs in Section 4 of the Pell-coordinate note by a full logarithmic factor. All high-band applications require an actual exterior divisibility, including singleton primes, and allow unrestricted square parts of the neighbors. The complementary generic owner families remain uncontrolled.
+
