@@ -141,3 +141,127 @@ Then the upper natural density of rows for which \(n!+c\) is not \(r\)-power-fre
  \tag{11}
 \]
 Indeed internal primes again cannot furnish depth \(r\) for large rows, since their eventual factorial valuations exceed the fixed valuations in \(c\). The ordinary fixed-prime bound is unchanged. At two depth-\(r\) contacts, \(p^r\mid R-1\), so the factor 2 in the denominator of (3) is replaced by \(r\). The prime ceiling becomes \(Y=((\lfloor2X\rfloor)!+|c|)^{1/r}\), with \(U=\log Y\sim (2/r)X\log X\) and still \(\log U\sim\log X\). All sums (5)–(6) have the same asymptotic constants except for the replacement \(L_c\mapsto L_{c,r}\). Thus (7) becomes \((2/r)(L_{c,r}+\varepsilon)(1+o(1))X\) and the density conclusion follows. In particular failure of \(r\)-power-free infinitude forces \(L_{c,r}\ge r/2\). The result does not infer any restriction on \(W_{c,r}\) from ordinary prime factors or from other bases' Wieferich depth.
+
+## 5. Conditional improvement at the critical support scale, using the radical of a consecutive product
+
+The unconditional critical coefficient can be improved using the named checked rational abc inequality. This is a conditional implication from sparse actual owner support; **no such sparsity is established here**.
+
+Fix an integer \(r\ge2\) and a fixed nonzero integer \(c\). Let
+\[
+ W_{c,r}(Y)=\#\{p\le Y:\ p\text{ prime and }p^r\mid n!+c
+              \text{ for some }1\le n<p,\ n!+c\ne0,\ p\nmid c\}.
+\]
+For \(r=2\) this is the actual exterior square-owner support used above (the extra (p\nmid c) is automatic at an actual exterior contact). The same proof applies if a larger fixed candidate set of primes replacing this support is used (all but finitely many counted owners must belong to it). Put
+\[
+ L_{c,r}=\limsup_{Y\to\infty}
+            \frac{W_{c,r}(Y)(\log\log Y)^2}{\log Y}.
+\]
+Under the classical rational abc statement externally checked in [Sutherland's verification report](https://math.mit.edu/~drew/alpoge-anon-claude/further/#AbcConjecture), as used in the [earlier factorial radical-deficit theorem](factorial-radical-deficit-checked-abc.md), we prove
+\[
+ \limsup_{N\to\infty}\frac{1}{N}
+ \#\{N<n\le2N:\ \exists p>n,\ p^r\mid n!+c\}
+ \ \le\ \min\{1,K_r L_{c,r}\},
+\tag{A1}
+\]
+where
+\[
+ K_2=\frac32-\log 2,\qquad
+ K_r=\frac{2-\log 3}{r-1}\quad(r\ge3).
+\tag{A2}
+\]
+The right side is understood trivially as 1 if \(L_{c,r}=\infty\). Thus for \(r=2\) the coefficient improves from the unconditional 1 to about \(0.80685\). If \(c\) is squarefree and \(L_{c,2}<(3/2-\log2)^{-1}\), the fixed shifted factorials \(n!+c\) have a positive lower natural density of squarefree rows. More generally for \(r\ge2\), an \(r\)-power-free fixed \(c\) and \(L_{c,r}<1/K_r\) suffice for positive lower natural density of \(r\)-power-free rows. This strengthens the critical sparse-support criterion; it does not establish its hypothesis.
+
+### Improved gap at high logarithmic prime heights
+
+Suppose two actual contacts at the same prime \(p>n+h\) in the dyad satisfy
+\(p^r\mid n!+c\) and \(p^r\mid(n+h)!+c\), with \(p\nmid c\), and \(1\le h\le N\). Cancel the unit \(n!\) modulo \(p^r\) to get \(p^r\mid R-1\), where \(R=\prod_{i=1}^{h}(n+i)>1\). Thus unconditionally, putting \(T=\log p\),
+\[
+              rT\le \log(R-1)< h\log(2N).
+\tag{A3}
+\]
+A second gap restriction uses the highly repeated small-prime support of \(R\), not that of its shifted value. Since \(h!\mid R\), every prime valuation of \(R\) dominates the one in \(h!\), and
+\[
+ \begin{aligned}
+ \log R-\log\operatorname{rad}(R)
+ &=\sum_q(v_q(R)-1)_+\log q\\
+ &\ge\log h!-\vartheta(h).
+ \end{aligned}
+\]
+Here \(\vartheta(h)=\sum_{q\le h,\ q\ {\rm prime}}\log q\). Stirling's estimate and the elementary prime sum bound give
+\[
+       \log\operatorname{rad}(R)
+       \le h\bigl(\log(2N)-\log h+O(1)\bigr).
+\tag{A4}
+\]
+Apply checked rational abc to the positive pairwise coprime triple \((R-1),1,R\). For any fixed \(\epsilon>0\), set \(\tau=\epsilon/(1+\epsilon)\). Since \(p^r\mid R-1\),
+\[
+ \begin{aligned}
+ (1-\tau)\log R
+ &\le \log\operatorname{rad}(R)+\log\operatorname{rad}(R-1)+O_\epsilon(1)\\
+ &\le \log\operatorname{rad}(R)+\log(R-1)-(r-1)T+O_\epsilon(1).
+ \end{aligned}
+\]
+Consequently
+\[
+ (r-1)T\le h\bigl((1+\tau)\log(2N)-\log h+O(1)\bigr)
+                    +O_\epsilon(1).
+\tag{A5}
+\]
+This improves the trivial transfer-product bound when \(h\) is sufficiently long at polynomial row-gap scale.
+
+For \(T\ge T_0=N^{1/3}\), put \(a=\log T/\log N\). By (A3), \(\log h/\log N\ge a-o(1)\) uniformly in these \(T,h\), and \(h\ge rN^{1/3}/\log(2N)\to\infty\). Dividing (A5) by \(h\log N\) and combining with (A3) shows that the number \(J_p\) of actual physical depth-\(r\) hits at this prime in the dyad obeys
+\[
+ J_p\le 1+\frac{N\log N}{T}\bigl(g_\tau(a)+o(1)\bigr),
+ \qquad
+ g_\tau(a)=\min\left(\frac1r,\frac{1-a+\tau}{r-1}\right).
+\tag{A6}
+\]
+Indeed every consecutive pair has gap at least \(T/[(g_\tau(a)+o(1))\log N]\), and all gaps sum to at most \(N\). For \(J_p\le1\) the inequality holds automatically in the range below. The \(o(1)\) is uniform for fixed \(r,\epsilon,c\). A genuine owner has \(T\le T_1=r^{-1}\log((2N)!+|c|)\), so \(a\le1+O(\log\log N/\log N)\); the chosen fixed \(\tau>0\) makes \(g_\tau\) positive there for large \(N\).
+
+### Summation at the critical logarithmic counting scale
+
+Write \(M(T)=W_{c,r}(\exp T)\), or use the counting function of the proposed larger fixed support. Assume its critical limsup \(L=L_{c,r}\) is finite; for every fixed \(\eta>0\) we have \(M(T)\le(L+\eta)T/(\log T)^2\) for all sufficiently large \(T\). The elementary uniform transfer-degree fibre bound \(J_p=O(N^{2/3})\) gives a negligible contribution from \(T\le T_0=N^{1/3}\):
+\[
+ O(N^{2/3}M(T_0))=O(N/\log^2N).
+\]
+For \(T_0<T\le T_1\) the constant-one contribution in (A6) is at most \(M(T_1)=O(N/\log N)=o(N)\). All other contributions normalized by \(N\) are bounded by
+\[
+ \log N\int_{(T_0,T_1]}
+       \frac{g_\tau(\log T/\log N)+o(1)}{T}\,dM(T).
+\tag{A7}
+\]
+The uniform \(o(1)\) contributes \(o(1)\) by the same Stieltjes estimate with \(g_\tau\) replaced by 1.
+
+In detail, let \(w(T)=g_\tau(\log T/\log N)/T\), which is positive and nonincreasing on this range. The Stieltjes summation-by-parts upper bound is
+\[
+ \int_{(T_0,T_1]}w\,dM
+ \le w(T_1)M(T_1)+\int_{T_0}^{T_1}M(T)(-w'(T))\,dT.
+\]
+The omitted boundary is nonpositive. The upper boundary multiplied by \(\log N\) is \(o(1)\). As \(g_\tau\) is piecewise linear and Lipschitz,
+\[
+ -w'(T)
+ = T^{-2}\left[g_\tau\!\left(\frac{\log T}{\log N}\right)
+           - \frac{g_\tau'\!\left(\frac{\log T}{\log N}\right)}{\log N}\right]
+\]
+almost everywhere. Insert the upper bound on \(M\), multiply by \(\log N\), and substitute \(a=\log T/\log N\). The derivative term tends to zero and (A7) is at most
+\[
+ (L+\eta)\int_{1/3}^{1} \frac{g_\tau(a)}{a^2}\,da+o(1).
+\]
+After taking the dyadic limsup, send \(\eta\downarrow0\) and then \(\epsilon\downarrow0\) (hence \(\tau\downarrow0\)). This proves (A1) with the coefficient
+\[
+ K_r=\int_{1/3}^1
+             \min\left(\frac1r,\frac{1-a}{r-1}\right)\frac{da}{a^2}.
+\]
+For \(r=2\) split at \(a=1/2\): the first integral is \(\tfrac12(3-2)=1/2\), and the second is \(1-\log2\). For \(r\ge3\) the switch \(a=1/r\) is at or below the lower endpoint, and the integral is \((r-1)^{-1}(2-\log3)\). This establishes (A2).
+
+If the coefficient \(K_rL\) is less than one, the uniform dyadic bound leaves a positive fraction of rows without any exterior depth-\(r\) contact. If \(c\) is \(r\)-power-free, for sufficiently large rows all primes at most \(n\) have valuation in \(n!+c\) equal to their valuation in \(c\) (or zero), so no internal \(r\)-th-power obstruction remains. Decomposing an arbitrary prefix into dyadic intervals transfers the bound to positive lower natural density. All statements remain conditional on actual owner support sparsity, and none covers the unrestricted singleton prime family.
+
+
+### Prime-height bands
+
+The same partial summation, restricted to any fixed band \(u\le a=\log\log p/\log N\le v\), \(1/3\le u<v\le1\), gives a dyadic upper hit density at most
+\[
+ L_{c,r}\int_u^v
+           \min\left(\frac1r,\frac{1-a}{r-1}\right)\frac{da}{a^2}.
+\]
+The omitted lower boundary remains nonpositive and the upper boundary is \(o(1)\) after normalization, uniformly for \(a\ge1/3\). With finite \(L_{c,r}\), the same estimate on shrinking bands, together with the low-height contribution, shows that owners with \(a\le1/3+o(1)\) or \(a\ge1-o(1)\) hit only \(o(N)\) rows in the dyad. In particular the upper endpoint integral decreases quadratically with \(1-u\) when \(u\ge1/r\). This additional height-band restriction is also conditional on the actual support bound.
