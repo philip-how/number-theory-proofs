@@ -88,3 +88,32 @@ For example, the first \(R=1,a=0\) criterion is \(h_p\ge k_p^2(\log p)^{3+\delta
 For two independent fixed bases (for example 2 and a fixed positive odd rational base other than 1 that is multiplicatively independent from 2), \(R=2\), the power of the actual residual index is \(3/2\), not 2. This applies only where the *minimum* native depth across those two bases satisfies the threshold. It does not convert every base-two owner into a two-base owner or bound common depth-two owners.
 
 Neither assertion proves a positive squarefree density for a fixed color or excludes an unrestricted depth-two singleton. In particular an eventual square-cover can still be supplied entirely by low-depth residual rank owners.
+
+## Index-independent extreme depth in several bases
+
+Still use the fixed independent bases above. For \(\xi=(R+1)/(2R+1)=1/(1+\theta)\), either
+\[
+ h_p\ge p^\xi(\log p)^{-\eta},\qquad
+ \eta<1-\xi,
+\]
+or the critical logarithmic refinement
+\[
+ h_p\ge p^\xi(\log p)^{-(1-\xi)}(\log\log p)^\rho,\qquad
+ \rho>\xi
+\]
+gives \(\sum 1/d_p<\infty\) across the indicated primes. This is the multibase version of the single-base extreme-native-depth result.
+
+Indeed, \(h_p\log p\le d_p\log H(u_1)+O(1)\), from LTE and the elementary numerator size estimate at the actual rank; the height \(H(u_1)\) is fixed. If \(h_p\ge H\) on a prime dyad, multiply Jaswal's count by the reciprocal bound \(1/d_p\ll 1/(H\log P)\). The dyadic mass is
+\[
+ \ll P H^{-(1+\theta)}(\log P)^{-2}
+             (\log(2+H))^{1/(R+1)}.
+\]
+For the first threshold take \(H\asymp P^\xi(\log P)^{-\eta}\), giving
+\[
+ \ll(\log P)^{-(1+\theta)(1-\eta)}.
+\]
+The exponent exceeds 1 by hypothesis. At critical \(\eta=1-\xi\), the extra factor \((\log\log P)^\rho\) in \(H\) gives
+\[
+ \ll(\log P)^{-1}(\log\log P)^{-\rho(1+\theta)},
+\]
+summable because \(\rho>\xi\). Fixed qualifying finite small primes do not affect convergence. As above these conditions concern high minimum depth, not a common depth-two Wieferich condition.
