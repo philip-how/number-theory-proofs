@@ -304,3 +304,78 @@ For the remaining labels, which have positive \(V\)-degree, fix four contacts at
 Take \(r=3\) aggregate variables if \(s_1\ge2\), while if \(s_1=1\) take \(r=2\), substituting \(W=U_1-U_0\) as before. With the same choices \(A=\lceil K_DH^2d^3\rceil\), \(C=Hd\), \(J=\lfloor\kappa_DHd^3\rfloor\), substitute (26) and descend by the linear fixed pseudodivision loops (27). Every remainder has degree \(O_D(A)\) in \(T\) and constant-bounded separate degrees in all \(U_i\); it has degree at most \(d\) in \(W\) only if \(r=3\). No \(X\)-variable is present. The corresponding coefficient counts are \(O_D(A d)\) and \(O_D(A)\), respectively, i.e. \(O_D(A d^{r-2})\) in both cases. The unknown count and total constraint comparison are exactly (25) and the following argument, now with \(r=2,3\), so \(\Phi\ne0\) exists.
 
 The injection threshold is at worst \(O_D(H^2d^6+Hd^6)<p\), by \(2\delta+6\lambda<1\). Multiplicity at each nonexceptional actual four-contact start and evaluation degree at most \(3pHd\) are unchanged, giving \(O_D(p/d^2+1)\) starts per offset and label tuple. The total deletion bound is now \(O_D(H^3 m^4 p/d^2)=o(p/H)\) if \(2\lambda>4\delta+4\xi\); at most three occupied rows remain in each block of \(H+1\). Feasibility of these two strict exponent inequalities is precisely \(14\delta+12\xi<1\). The local condition (30) similarly makes the same global deletion count \(o(N/H)\). In particular fixed horizontal menus have a positive power saving on physical intervals of length at least \(p^\theta\) for any fixed \(\theta>2/3\). These are direct bounds on the actual factorial Fermat digit, with no assumption that its ordinary residue is constant. For a specific square contact the known ordinary-residue fibre bound is still stronger.
+## 7. Anisotropic growing degrees
+
+The fixed-degree hypothesis can be relaxed with explicit degree costs. In this statement \(m\le p^\xi\) as before. For each arbitrary nonzero tested polynomial \(F_i(T,X,V)=\sum_j f_{i,j}(T,X)V^j\), assume
+\[
+                 \deg_V F_i\le B\le p^{\kappa_V},
+           \qquad \deg_{T,X} f_{i,j}\le D\le p^{\kappa_T},
+ \tag{31}
+\]
+where the latter is total degree in \(T,X\), \(B,D\ge1\) are positive integers, and \(\kappa_V,\kappa_T\ge0\) are fixed. Constant multiplicative factors in these degree bounds are harmless under the strict inequalities below.
+
+**Growing joint menu.** Put \(\rho=\kappa_T+5\kappa_V\). For all fixed positive \(\delta\) with
+\[
+                        21\delta+20\xi+4\rho<1,
+ \tag{32}
+\]
+the occupied count of these actual joint tests is \(O(p^{1-\delta})\), with constant depending only on the fixed exponent parameters. More precisely choose
+\[
+ \frac{5\delta+5\xi+\rho}{2}<\lambda<
+              \min\{(1-2\delta)/7,(1-\delta)/8\}.
+\]
+These choices exist under (32). The same local bound \(O(N/p^\delta+1)\) holds when
+\[
+                      N\ge p^{1+5\delta+5\xi+\rho-2\lambda+\epsilon}.
+ \tag{33}
+\]
+For equal degree bounds \(B,D\le p^\kappa\), (32) becomes \(21\delta+20\xi+24\kappa<1\). For a fixed \(V\)-degree bound \(B=O(1)\), including rational graphs, it becomes \(21\delta+20\xi+4\kappa_T<1\). In particular subpower degrees preserve the fixed-degree exponent (choose small positive degree exponents inside the strict margin).
+
+We first make the ordinary vertical bound of section 5 explicit in degree. For \(m\) nonzero ordinary tests \(G_i(T,X)\) of degree at most \(D\), and a physical interval of length \(N\) with \(N/(D^4m^2)\to\infty\), that bound is
+\[
+                O(D^{4/3}m^{2/3}N^{2/3}+Dm).
+ \tag{34}
+\]
+Indeed after removing \(X\)-powers, pure \(T\)-tests cost at most \(Dm\). For a pair of positive-\(X\)-degree tests at offset \(s>4D\), the private-pole argument of section 5 gives a nonzero resultant. Its degree in \(T\) is \(O(D^2(s+1))\), since there are at most \(2D\) Sylvester rows and coefficient \(T\)-degrees at most \(D(s+1)\). Summing \(4D<s\le H_0\) over pair labels gives \(O(D^2 H_0^2m^2)\) marked starts. After deleting them each block of \(H_0+1\) consecutive rows has at most \(4D+1\) remaining occupied rows. Thus the local count is \(O(DN/H_0+D+D^2H_0^2m^2+Dm)\). Choosing \(H_0\) of order \((N/(Dm^2))^{1/3}\), which exceeds \(4D\) for large parameters by the size hypothesis, proves (34). All constants here are absolute.
+
+Apply (34) to the actual ordinary zero sets of the original leading \(V\)-coefficient of each test, together with the pure \(V\)-degree-zero tests. This removes every possible leading coefficient specialization failure; in particular no nonverticality or gcd-one assumption is needed. In the local range (33), this excluded contribution is \(o(N/p^\delta)\): indeed
+\[
+ 1+5\delta+5\xi+\rho-2\lambda
+  >\tfrac34+\tfrac{21}4\delta+5\xi+\rho
+  >4\kappa_T+2\xi+3\delta ,
+\]
+where the last inequality follows from \(\rho\ge\kappa_T\) and \(\kappa_T<1/4\) implied by (32). Thus \(N\) exceeds \(D^4m^2p^{3\delta}\) by a fixed positive power under the stated hypotheses, and also \(Dm=o(N/p^\delta)\). The same absorption holds for the global range \(N=p\) directly from (32).
+
+Now every retained actual graph contact is at a positive \(V\)-degree test with nonzero specialized original leading coefficient. Apply the five-contact direct reduction of section 6 with precisely these original degrees, that is, a single profile per label tuple. Set \(H=\lfloor p^\delta\rfloor,d=\lfloor p^\lambda\rfloor\), take the universal choices \(A=\lceil100H^2d^3\rceil,C=Hd\), and now take
+\[
+                         J=\left\lfloor \frac{c_0 H d^3}{D B^5}\right\rfloor
+\]
+for a sufficiently small absolute \(c_0>0\). The exponent inequalities imply \(D=o(Hd^2)\), because \(2\lambda>\rho\ge\kappa_T\), and \(J\to\infty\), because \(\delta+3\lambda-\rho>0\). Upon direct substitution and the five fixed pseudodivision loops, the \(T\)-degree of a remainder is at most \(A+C+2HJ+Hd+5dD(H+1)=O(A)\). Each loop adds \(X\)-degree at most \(dD\), giving \(O(Dd)\) altogether. The number of possible \(U_i\)-monomials is at most \(B^5\), and \(W\)-degree at most \(d\) if \(s_1\ge2\), with \(W=U_1-U_0\) instead when \(s_1=1\). Hence the per-derivative constraint count is
+\[
+                         O(D B^5 A d^{r-2}),\qquad r=3,4.
+\]
+There is now no multiplication by a number of degree profiles. The total constraint count is \(O(c_0 A H d^{r+1})\), strictly below the previous number of unknowns for small enough absolute \(c_0\). The differential injection and evaluation degree checks are exactly the same, since \(A,C\) have not changed and \(J\) has only decreased. In particular \(J<p\). At every retained contact start the original leading coefficients are units, so all the first \(J\) derivatives vanish. Each offset-and-label tuple has \(O(D B^5 p/d^2)\) retained starts by the multiplicity bound.
+
+There are \(O(H^4m^5)\) tuples, giving a total deletion bound \(O(H^4m^5 D B^5 p/d^2)\). This is \(o(p/H)\) since \(2\lambda>5\delta+5\xi+\rho\), and it is \(o(N/H)\) under (33). The same spacing argument completes the proof after re-inserting the excluded ordinary tests counted in (34).
+
+**Growing horizontal menu.** For polynomials \(F_i(T,V)\) independent of \(X\), retain the coefficient degree bounds \(D\le p^{\kappa_T},B\le p^{\kappa_V}\), put \(\rho_h=4\kappa_V\), and suppose
+\[
+                  14\delta+12\xi+3\rho_h<1,\qquad
+                       3\kappa_T-\delta<1.
+ \tag{35}
+\]
+Then the occupied count is again \(O(p^{1-\delta})\); the local \(O(N/p^\delta+1)\) bound holds for
+\[
+ N\ge p^{1+4\delta+4\xi+\rho_h-2\lambda+\epsilon},\quad
+ \max\left\{\frac{4\delta+4\xi+\rho_h}{2},
+                 \frac{\kappa_T-\delta}{2}\right\}
+                   <\lambda<(1-2\delta)/6.
+ \tag{36}
+\]
+These choices exist by (35). In particular for equal growth exponents \(\kappa_T=\kappa_V=\kappa\), the principal bound is \(14\delta+12\xi+12\kappa<1\) (which also implies the second condition). For bounded \(V\)-degree, it suffices that \(14\delta+12\xi<1\), together with the independent \(T\)-degree restriction in (35). For instance \(D\le p^{1/3}\) with bounded \(V\)-degree still allows the same fixed-menu exponent \(13/14+\epsilon\). This is a growing polynomial-graph result, not an assertion of a new fixed ordinary-residue bound.
+
+To prove this, discard all pure \(T\)-tests and the roots of the leading \(V\)-coefficients of the other tests, at cost \(O(Dm)\) rows. This is absorbed by the local/global target counts: the lower size exponent in (36) exceeds \(2/3+14\delta/3+4\xi+\rho_h>\kappa_T+\xi+\delta\), by the second inequality of (35). Apply the four-contact direct substitution with the original degrees and use no \(X\)-coordinate. Again \(D=o(Hd^2)\) follows from \(\lambda>(\kappa_T-\delta)/2\). Keep \(A=\lceil100H^2d^3\rceil,C=Hd\), and choose \(J=\lfloor c_0 H d^3/B^4\rfloor\), which tends to infinity. The four independent pseudodivisors leave at most \(B^4\) monomials in the \(U_i\)'s and degree at most \(d\) in \(W\) only for \(r=3\); degree in \(T\) remains \(O(A)\). Thus the per-derivative constraint count is \(O(B^4 A d^{r-2})\) with no extra \(D\)-factor. The total constraint, injection, and multiplicity arguments are unchanged, giving \(O(B^4p/d^2)\) starts per retained tuple. Summing \(H^3m^4\) tuples and deleting gives the stated global and local estimates by (36).
+
+All these growing-degree conclusions follow from the same direct algebraic reduction with explicit dimension bookkeeping. They are concentration bounds for actual wild digit graphs at one prime, not a cross-prime squarefreeness theorem.
+
+The explicit degree costs, including the vertical exceptional-row absorption, were independently audited. No fixed-shift closure is claimed.
