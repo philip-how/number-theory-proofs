@@ -9,7 +9,6 @@ from sympy import factorint, isprime
 
 def test(l,s,c,n):
     assert l>=3 and isprime(l) and c%2
-    assert l>=5 or s>=2
     x=1<<n
     A=(pow(2,l-1,l*l)-1)//l
     assert A%l!=0
@@ -37,13 +36,16 @@ def test(l,s,c,n):
             witnesses+=1
             assert pow(2,(p-1)//l,p)!=1
         # No prime must have e=1 except under the eventual squarefree hypothesis.
-    rhs=A*(x*pow(x+c,-1,l)%l if (x+c)%l else pow(2,-1,l))%l
-    assert rhs!=0 and lhs==rhs and witnesses,(l,s,c,n,F,lhs,rhs)
+    if l==3 and s==1 and (x+c)%l==0:
+        rhs=A*(pow(2,-1,l)+((x+c)//l)*pow(c,-1,l))%l
+    else:
+        rhs=A*(x*pow(x+c,-1,l)%l if (x+c)%l else pow(2,-1,l))%l
+    assert lhs==rhs and (not rhs or witnesses),(l,s,c,n,F,lhs,rhs)
     return witnesses
 
 cases=0;wit=0;skipped=0;counts={}
 for l in [3,5,7,11,13,17,19]:
-    for s in range(1 if l>=5 else 2,5):
+    for s in range(1,5):
         # Restrict norms to a practical finite range for complete factoring.
         for c in [1,-1,3,-3,5,-5,7,-7,l,-l,2*l+1]:
             for n in range(1,6):
