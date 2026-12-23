@@ -210,3 +210,39 @@ Combining these equalities and bounds gives the uniform asymptotic
 for distinct labels as \(m\to\infty\), with the normalizing fixed primes harmless. This is not only a nontrivial conductor lower bound: the logarithmic relative kernel retains nearly the sum of both factorial log heights. In particular two distinct labels cannot have the same normalized signed squareclass once their larger index is sufficiently large. The prior [uniform full-height kernel-fibre theorem](shifted-factorial-full-height-kernel-fibres.md) gives unconditional polylogarithmic multiplicity; (12) uses the checked abc input and concerns arbitrary separated rows.
 
 The unconditional gcd bound, the effective private-prime constraints, and the relative parity separation all concern true integer factorial translates and actual prime valuations. They leave isolated even-depth square owners in the generic intermediate-height family unresolved. No fixed-shift squarefree infinitude theorem and no resolution of Erdős #1102 follows.
+
+
+## Appendix. An explicit independent logarithmically spaced sequence
+
+The weighted relation constraint (11) permits a global sparse selection with increasingly dense logarithmic spacing. Define
+\[
+ I=\int_0^\infty K(e^{-t})\,dt
+   =\frac43\sqrt{2c_0}
+       +\frac29(3+c_0)e^{c_0/3}\sqrt{6\pi}\,
+                     \operatorname{erfc}\!\sqrt{c_0/3}
+   =3.4901572\ldots .
+\]
+Here \(\operatorname{erfc}(x)=(2/\sqrt\pi)\int_x^\infty e^{-z^2}\,dz\). For the evaluation, \(K(e^{-t})=2e^{-t/2}(c_0+t)/\sqrt{2c_0+3t}\). Substituting \(z=\sqrt{2c_0+3t}\) transforms its integral to
+\[
+ \frac49e^{c_0/3}\int_{\sqrt{2c_0}}^\infty(z^2+c_0)e^{-z^2/6}\,dz;
+\]
+one integration by parts gives the displayed formula.
+
+Fix \(\lambda>I\) and any increasing sequence of integer indices \(n_j>1\) with
+\[
+ \log n_{j+1}-\log n_j\ge\frac{\lambda}{\sqrt{\log n_j}}.
+ \tag{13}
+\]
+Choose just one shift per index from the fixed finite menu \(C\). Then a sufficiently late suffix of the normalized labels is multiplicatively independent over the integers and also independent modulo rational \(r\)-th powers for every integer \(r\ge2\). This sufficiency statement uses the same checked abc input as (10). The suffix threshold is independent of \(r\), since a private exterior prime has valuation exactly one.
+
+Indeed let \(m\) be the largest row in any finite selection of these sufficiently late labels, \(v=\log m\), and set \(t_i=\log(m/n_i)>0\) for the older selected rows. By (13) those \(t_i\) are separated by at least \(b=\lambda/\sqrt v\). For \(f(t)=K(e^{-t})\), the intervals \([t_i,t_i+b]\) are disjoint up to endpoints. The nonnegative function \(f\) is integrable and of finite total variation on \([0,\infty)\) (it has the single maximum calculated in (2), and its tail decays exponentially up to a polynomial factor). Each sample value is at most its interval average plus the variation there. Summing over the disjoint intervals,
+\[
+ \sum_i f(t_i)\le I/b+O(1).
+\]
+Thus the sum of the pair costs \(W_i\) in (10) is at most
+\[
+ m\sqrt v\sum_i f(t_i)\le (I/\lambda+o(1))m\log m.
+\]
+The coefficient is strictly below one, so (10) supplies a private valuation-one prime for the largest row, uniformly for all finite selections with largest index sufficiently large. Every putative nontrivial relation within such a suffix is contradicted at that prime. No conclusion is made about the omitted initial rows or about choosing multiple shifts per index under the same spacing constant.
+
+For a concrete sequence, take \(n_{j+1}=\lceil n_j\exp(\lambda/\sqrt{\log n_j})\rceil\), starting past the fixed threshold. Its logarithmic gaps equal the right side of (13) plus \(O(1/n_j)\), so the increments of \((\log n_j)^{3/2}\) tend to \(3\lambda/2\). It therefore gives \((2/(3\lambda)+o(1))(\log X)^{3/2}\) independent labels through \(X\), across arbitrarily separated scales. This is an independence corollary, not a squarefree count.
