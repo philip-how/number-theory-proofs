@@ -81,3 +81,67 @@ In rank two, any \(V=(\log d)^\nu\) with \(0<\nu<1\) therefore gives a true ordi
 Moreover the **ordinary-only** period conclusion with \(V\equiv1\) holds for every index \(1\le k\le\log d/(\log\log d)^B\), including bounded indices. Indeed equations (1) and (4) still hold with the index sum starting at one; the true-period reciprocal tail is summable independently of the tame harmonic rank tail. Thus one may take \(H=o(X^2(\log X)^2)\) for integer rows and \(H=o(X^2)\) for prime rows in this larger ordinary-only menu. The first-phase statement for ordinary prime divisibility and common Wieferich contacts does not thereby extend to bounded indices.
 
 These are exclusions in the specified moderate growing-index menu, not all-index statements. In particular a bounded index and arbitrarily high first phases outside the displayed horizons remain uncontrolled. No fixed-shift squarefree infinitude conclusion follows.
+
+
+## 4. General weighted transfer for partial-Kummer index menus
+
+The preceding argument is not confined to \(j=k\). Consider an arbitrary menu of possible indices on each dyadic rank block \(Z<d\le2Z\). For each included \(k\) choose \(j\mid k\) with uniform bounds
+\[
+ j\log(2kj)=o(t),\qquad j\ll t/L^B,\quad B>1,\quad t=\log Z,\ L=\log t.
+\]
+Exactly the proof of (1), now over \(K=\mathbb Q(\zeta_j)\) and with radicals \(a_i^{1/j}\), gives
+\[
+ \sum_{p:\,Z<d\le2Z,\ \mathrm{index}=k} \frac{d}{\varphi(d)}
+ \ll\frac{Z f(k)}{j^Rt}. \tag{5}
+\]
+Indeed adjoining \(\zeta_{ks}\) leaves the Kummer degree bound unchanged apart from replacing \(\varphi(k)\) by \(\varphi(ks)\). The additional conductor term is \(O(j\log s)\), uniformly \(o(t)\) for \(s\le\exp(L^{B'})\), \(1<B'<B\). The Rankin tail argument is unchanged.
+
+Here is a convenient abstract consequence. Assume for every large rank dyad there is a positive function \(G(t)\) such that
+\[
+ \sum_{k\text{ in dyadic menu}} \frac{f(k)}{j(k)^R}\ll G(t).
+ \tag{6}
+\]
+Assume \(G(t)\) is comparable to \(G(v)\) uniformly on \(t/2\le v\le 2t\), both \(G(t)\) and \(1/G(t)\) are \(t^{O(1)}\), the integral \(\int^\infty G(t)dt/t\) converges, and \((\log t)G(t)\to0\). These hypotheses hold for \(G(t)=t^{-\Delta}(1+\log t)^C\) with fixed \(\Delta>0,\ C\in\mathbb R\), and \(G(t)=\exp(-\kappa\log t/\log\log t)\) with \(\kappa>0\). Menus may vary with \(Z\); define the prime family as a union over the disjoint dyads \(Z=2^m\).
+
+By (5), the whole block has \(\sum1/\varphi(d)\ll G(t)/t\) and at most \(O(ZG(t)/t)\) primes. Summing dyads and using the comparison hypothesis gives \(N(Y)\ll YG(\log Y)/\log Y\). More explicitly the low ranks \(d\le\sqrt Y\) cost \(O(\sqrt Y (\log Y)^{C_0})\), for a fixed \(C_0\), by the dyadic bound and the finite initial contribution; the rest has logarithms comparable to \(\log Y\). The reciprocal rank and totient tails converge by the assumed integral and comparison property (equivalently the sum over \(t=m\log2\) converges).
+
+The proof of section 3 therefore gives actual first-level contacts of relative density zero above every increasing lower rank cutoff, through horizons
+\[
+ d\le o(X\log X/G(\log X))\quad\text{for integer rows},\qquad
+ d\le o(X/G(\log X))\quad\text{for prime rows}.
+ \tag{7}
+\]
+The prime middle-range harmonic denominator contributes \(O(G(\log X)\log\log X)\) relative to \(X/\log X\), which tends to zero by assumption. No lower bound on the actual shifted phase is used.
+
+Suppose in addition the dyadic menu has a lower index bound \(k\gg(\log d)^\gamma\), with fixed \(\gamma\ge0\). For \(M=pd\le U^2\) and \(d>\sqrt U\), this forces \(d\ll U/(\log U)^{\gamma/2}\). Summing the same rank count (with finite small ranks as before) proves
+\[
+ N_M(U^2)\ll\frac{U G(\log U)}{(\log U)^{1+\gamma/2}}. \tag{8}
+\]
+This is \(O(U(\log U)^{C_1})\) for a fixed \(C_1\), so reciprocal period tails converge, with \(\sum_{M>Y}1/M\ll (\log Y)^{C_2}/\sqrt Y\), and also totient tails. Applying section 3 once more, actual ordinary square contacts with \(T<M=pd\le H\) have relative density zero if
+\[
+ H=o\!\left(\frac{X^2(\log X)^{2+\gamma}}{G(\log X)^2}\right)\quad\text{for integer rows},\qquad
+ H=o\!\left(\frac{X^2(\log X)^\gamma}{G(\log X)^2}\right)\quad\text{for prime rows}. \tag{9}
+\]
+This also follows with \(T<d\) rather than \(T<M\), since \(M\ge d\).
+
+For example the sparse stretched-index case (2) of the [multibase note](shifted-powers-multibase-partial-kummer-rank-tails.md) has \(j\ll t^\gamma\), \(\gamma<1\), and equation (6) above with \(G(t)=(1+\log t)t^{-\Delta_0}\), \(\Delta_0=R(\gamma-\eta)-r(\eta+\beta)>0\). Thus its actual prime-row first-level cutoff extends to
+\[
+ d\le o\!\left(X(\log X)^{\Delta_0}/\log\log X\right),
+\]
+and the true ordinary square-period cutoff extends to
+\[
+ pd\le o\!\left(X^2(\log X)^{2\Delta_0+\gamma}/(\log\log X)^2\right).
+\]
+Integer row horizons gain one and two additional logarithmic powers respectively. The weighted menu hypothesis (6) likewise follows from any fixed positive exponent margin in sections 7–9 of that note, using the stated selected divisors and restricting to the larger-index portion rather than the moderate portion already covered above. These transfers address genuine first phases but still not the unrestricted index range.
+
+The true-period argument holds identically for higher local depth. If the native valuation is \(h=v_p(a_1^d-1)\) and \(E>h\) is fixed, the actual depth-\(E\) period is \(M_E=p^{E-h}d\) by LTE. With \(m=E-h+1\ge2\), \(M_E\le U^m\) implies \(d\le U/k^{(m-1)/m}\). In the moderate menu, the per-index sum after (1) now gives
+\[
+ N_{M_E}(U^m)\ll \frac{U}{\log U\,V(U)^{R-1/m}},
+\]
+uniformly for each fixed \(m\); the reciprocal period tail is \(O(Y^{1/m-1})\), and the totient tail also converges. Thus the corresponding horizons are \(o(X^m V(X)^{mR-1})\) for prime rows, with an extra \((\log X)^m\) for integer rows. The same statement follows from the general \(G\)-menu with \(V^{mR-1}\) replaced by \((\log X)^{\gamma(m-1)}/G(\log X)^m\), by bounding the rank \(d\ll U/(\log U)^{\gamma(m-1)/m}\) and applying (5)–(6). These apply to actual depth \(E>h\), not to a native Wieferich exponent with no extra lifting.
+
+For an equivalent prime-height consequence in the ordinary square case, the moderate menu has
+\[
+ \#\{p\le P:\ p\text{ in menu}\}\ll P/(\log P\,V(P)^R).
+\]
+Indeed for each \(k\) one has \(d=(p-1)/k\le P/k\) and sums (1) over dyadic ranks with \(d>\sqrt P\), then over \(k\gg V(P)\), using \(\sum_{k\ge v}f(k)/k^{R+1}\ll v^{-R}\). Low ranks contribute \(O(\sqrt P\log P)\). Accordingly ordinary square owners in this menu with \(T< pd\) and \(p\le o(X V(X)^R)\) occur on a relative density-zero set of prime rows (extra \(\log X\) for integers), either by the same reciprocal-period transfer or by \(pd\ll p^2/V(X)\) when \(d>\sqrt X\), and \(pd\le p\sqrt X\) otherwise. In the general \(G\)-menu with \(k\gg(\log d)^\gamma\), the analogous prime-height horizon is \(o(X(\log X)^\gamma/G(\log X))\) on prime rows, and an extra logarithm on integer rows.
