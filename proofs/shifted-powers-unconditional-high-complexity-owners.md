@@ -103,3 +103,43 @@ An ordinary \(p\) that actually hits at square depth has at most one exponent cl
 For actual integer rows each candidate prime contributes at most \(1+X/(pd)\); the reciprocal tail gives \(o_B(1)X\), and the endpoint count at the stated cutoffs is \(o(X)\). On prime rows use \(p\le X^{1/5}\) so \(pd<X^{1/2}\). Nonreduced hit classes cannot contain a prime row \(n>X\); reduced classes cost \(O(X/(\varphi(pd)\log X))\) by Brun--Titchmarsh. The corresponding tail is \(o_B(1)X/\log X\). For \(p>X^{1/5}\), the multiplicity term \(X/(pd)\) sums to \(O(X^{9/10})\) by the displayed dyadic weight bound, and the endpoint count is \(o(X/\log X)\) at each claimed prime-row cutoff. This completes the actual exclusion arguments.
 
 The new power-height and superquadratic period ranges deliberately assume unusually many distinct prime factors of the actual tame rank; they do not treat the typical rank (usually of order \(\log\log d\) in complexity instead of \(\log d/\log\log d\)), generic common-Wieferich owners, or an untruncated high tail.
+
+## 5. A large smooth divisor of the rank, rather than the residual index
+
+The following separate unconditional branch makes no assumption about either \(\omega(d)\) or \(k\). Unlike the [earlier direct progression count for smooth order divisors](plus-three-smooth-order-and-phase-gcd.md), it exploits the small quotient of the actual tame subgroup by a prescribed divisor subcomponent, allowing a larger bound in the **true lifted period** variable.
+
+Fix \(A_0>0\), \(0<\delta<1/2\), and write \(\sigma=\max(0,1-1/A_0)\). Restrict to ordinary actual owners for which the \((\log(pd))^{A_0}\)-smooth part of \(d\) is at least \((pd)^\delta\). Set
+\[
+                \nu=\frac35-\delta\left(\frac45-\sigma\right)>0.
+\]
+Then on integer and prime exponent rows, with the same two-limit tail as in the theorem above, this branch is absent through
+\[
+                        pd\le X^{1/\nu-\varepsilon}
+\]
+for every fixed positive \(\varepsilon\) giving a nonempty range. When \(A_0\ge5\), this does not improve the baseline unconditional \(5/3\) exponent. In particular for \(A_0\le1\), \(\delta>1/8\) gives a superquadratic cutoff; at \(\delta=1/4\) it reaches \(X^{5/2-\varepsilon}\).
+
+To prove this, fix an integer \(e\mid d\) with \(d\le 2D\), and consider supporting primes \(p\asymp P\). The subgroup \(H=\langle A,-c\bmod p\rangle\) is cyclic of order \(d\). Its quotient by the unique subgroup of order \(e\) has size \(d/e\le2D/e\). Grid collision in this **quotient**, among \(>2D/e\) monomials \(A^u(-c)^v\) with \(0\le u,v\ll\sqrt{D/e}\), gives a nonzero exponent difference \((u',v')\) whose associated unit \(U\) satisfies \(U^e\equiv1\bmod p\). Thus \(p\) divides the nonzero cleared numerator of \(U^e-1\). There are \(O(D/e)\) possible difference pairs, and each marker has log absolute size \(O(\sqrt{De})\), including fixed base coefficients (all constants depend only on the fixed bases). Independence in absolute value ensures no marker vanishes. The resulting total prime log budget is \(O(D^{3/2}/\sqrt e)\). This yields
+\[
+ \#\{p\asymp P:\ p\text{ supporting},\ d\le2D,\ e\mid d\}
+        \ll_{A,c}\frac{D^{3/2}}{\sqrt e\log P}.
+\]
+Also \(e\mid p-1\) gives the trivial progression count \(O(P/e)\), since \(e\le p-1\le2P\) on support.
+
+For true ordinary lifted period in \([T,2T]\), take \(D\asymp T/P\); the candidate count for a prescribed divisor \(e\) is at most
+\[
+ O\!\left(\min\left(P/e,\ T^{3/2}P^{-3/2}/\sqrt e\right)\right).
+\]
+The minimum is at most \(O(T^{3/5}e^{-4/5})\), balancing the two terms at \(P=T^{3/5}e^{1/5}\). This bound is valid without any multiplicity assumption on hit phases. For the stated smooth order branch, the greedy multiplication of smooth prime factors produces a divisor \(e\mid d\) in \([T^\delta,T^\delta(\log(2T))^{A_0}]\). The standard elementary Rankin bound for smooth numbers gives at most \(T^{\delta\sigma+o(1)}\) possible divisors: take any fixed \(s>\sigma\), apply positivity to \(\prod_{\ell\le(\log(2T))^{A_0}}(1-\ell^{-s})^{-1}\), whose logarithm is \(o(\log T)\), and let \(s\downarrow\sigma\). Summing the balanced bound over this menu and all prime dyads gives \(O(T^{\nu+o(1)})\). Since \(\nu>0\), summing all lifted-period dyads up to the indicated cutoff preserves this power. Section 4 gives the actual square-hit transfer on integer and prime rows.
+
+There is a sharper logarithmic endpoint for a fixed finite alphabet of \(s\ge1\) primes in the order, in place of the smoothness menu. If the portion of \(d\) supported on that alphabet is at least \((pd)^\delta\), the greedy divisors lie between \(T^\delta\) and a fixed constant times \(T^\delta\); there are \(O((\log T)^{s-1})\) of them (fix all but the final prime exponent, leaving boundedly many choices). For these divisors one may refine the preceding balanced bound to
+\[
+                 O(T^{3/5}e^{-4/5}/\log T).
+\]
+Indeed put \(P_0=T^{3/5}e^{1/5}\). For \(P\le P_0 T^{-\xi}\), where \(\xi>0\) is a sufficiently small fixed constant, the trivial \(P/e\) bound already saves this log factor. For larger \(P\) one has \(\log(P/e)\gg\log T\), since \(P_0/e=T^{3/5}e^{-4/5}\gg T^{1/5-o(1)}\) when \(\delta<1/2\). Brun--Titchmarsh for \(p\equiv1\bmod e\) gives \(O(P/(e\log T))\), using bounded \(e/\varphi(e)\) on the fixed alphabet; the quotient marker bound also has \(\log P\gg\log T\). Dyadic summation over \(P\) loses no logarithm here, since the two sides of the minimum decay geometrically away from the balance (and the smaller-\(P\) trivial range is power-saving). With \(\nu_0=3/5-4\delta/5>0\), the number of candidate primes through lifted period \(T\) is therefore \(O(T^{\nu_0}(\log T)^{s-2})\). The actual cutoffs extend to any
+\[
+ \begin{array}{ll}
+ pd\le o((X/(\log X)^{s-2})^{1/\nu_0}) & \text{integer rows},\\
+ pd\le o((X/(\log X)^{s-1})^{1/\nu_0}) & \text{prime rows},
+ \end{array}
+\]
+with the same ordered-limit lower-tail convention. This part again imposes a large prescribed-alphabet component of the actual tame order; it does not entail existence of such a component at arbitrary owners.
