@@ -220,3 +220,95 @@ The transitive root-moment theorem is a general quantitative obstruction to a po
 ## Exact finite algebra checks
 
 The [finite checker](../checks/factorial-root-covering-profiles.cjs) enumerates monic factor candidates by interpolating their necessary sign values at distinct integer roots, then verifies exact integer divisibility. Among 476 factor profiles in its stated finite offset/multiplicity range, it finds only four reducible cases: two square patterns and the two signed cubic exceptions. It also verifies six nonmonic integral-lattice trace discriminants and their exact tensor determinant identities by BigInt Bareiss elimination. The JS calculations passed in V8 with exact rational and BigInt arithmetic. These finite checks are separate from the analytic proof and its named ERH/Chebotarev inputs.
+
+
+## 5. Better logarithmic degree ranges by signed subset characters, including even degrees at square depth
+
+The tame-inertia argument of Section 3 guarantees a derangement but the least-prime bound there uses a splitting-field discriminant. In the square-depth case \(e=2\) it can be strengthened, for even degrees, by a much smaller collection of auxiliary fields. This section uses the **same independently verified all-number-field Dedekind ERH**, not Artin holomorphy. The argument applies to the exact cofactor in (13).
+
+**Even-degree square corollary.** Suppose \(e=2\), \(d=2r\ge4\), and \(p>d\), in the notation of Section 3. There is no representation (13) if
+\[
+                   2^d d^4\log(2dH_1)=o(\sqrt n).  \tag{19}
+\]
+In particular, for polynomially bounded \(p,J,\|A\|_1\) (with fixed exponents), this excludes every even \(4\le d\le(1/2-\epsilon)\log_2 n\) for each fixed \(\epsilon>0\). The sharper power-scale theorem for odd degrees is unchanged.
+
+First note that (15) gives valuation \(-1/r\) at every root, so every irreducible factor has degree a multiple of \(r\). If \(P=p^2 A-cJ\) is irreducible, the root-moment theorem already proves the claim, without coprimality once irreducibility is known. Otherwise \(P\), up to its integer content and a sign, is either a product of two distinct irreducible primitive polynomials \(P_1,P_2\) of degree \(r\), or the square of one such factor. The square case is impossible here: in \(P(Y)=Jn!\) an odd-valuation prime \(q\in(n/2,n]\) exists outside the prime support of the content and \(J\), since their total prime logarithmic mass is \(O(\log H_1)=o(n)\) from (19). The equality would give even valuation instead of one at that prime. Thus we may assume two distinct factors.
+
+Let \(\Omega_i\) be the corresponding disjoint root sets and \(G\) the Galois group of their joint splitting field. Embed \(G\) faithfully in \(S_r\times S_r\), since the two sets are preserved. At a place above \(p\), the inertia group is cyclic by tameness (\(p>d\)). For an inertia orbit of a root, the product of the roots in that orbit is fixed by inertia and belongs to an unramified extension of \(\mathbb Q_p\). Its valuation, minus the orbit size divided by \(r\), must be integral. Every nonempty orbit in either \(\Omega_i\) therefore has size divisible by \(r\), and hence size exactly \(r\). A generator of inertia acts by a full cycle on each root set.
+
+The subset of group elements acting by full \(r\)-cycles on both \(\Omega_i\) thus contains a conjugacy class of proportion at least \(1/r^2\): the centralizer of a full cycle in \(S_r\) has order \(r\), and the centralizer in \(G\subseteq S_r\times S_r\) of this particular element has size at most \(r^2\).
+
+### 5.1. A finite degree and discriminant budget for signed subset characters
+
+For a finite permutation action on a set \(\Omega\) with \(m\) elements, let \(V=\mathbb C^\Omega\) be its permutation representation, and \(\chi_{\wedge^j V}\) the character on its \(j\)-th exterior power. It is a signed permutation character on the \(j\)-element subsets of \(\Omega\): after ordering the underlying set, the natural wedge basis is permuted up to sign, and the stabilizer of a subset acts by the sign of the induced permutation. This is a one-dimensional character of order at most two. Tensoring such exterior powers for several sets gives the signed action on tuples of subsets, with the product of their signs.
+
+For any orbit of such a signed action, with stabilizer \(H_0\subseteq G\), its module is induced from the stabilizer's sign character. If the sign is trivial, it is the permutation representation of \(G/H_0\). If the sign is nontrivial, let \(H_1\subset H_0\) be its kernel of index two. Then the induced character is exactly
+\[
+                 \chi_{G/H_1}-\chi_{G/H_0}.
+\]
+This follows from the decomposition of the permutation action of \(H_0\) on its two kernel cosets into the trivial and the sign characters, and transitivity of induction. Consequently for an unramified prime \(q\) its Frobenius trace is the degree-one prime-ideal count of the fixed field of \(H_0\), or the difference of the counts of the fixed fields of \(H_1,H_0\). Thus the smoothed estimate (6) applies to the needed character sums, using only Dedekind zeta functions. The total degree of the fields introduced is at most three times the dimension of the signed subset representation: for a nontrivial sign orbit of size \(D\), the two fields have degrees \(2D,D\).
+
+We need a discriminant bound in terms of these degrees, not the degree of the splitting field. For a number field \(E\) of degree \(D\) unramified outside a finite set of primes \(\mathcal S\),
+\[
+ \log|d_E|\le D\sum_{q\in\mathcal S}(\log q+\log D).
+ \tag{20}
+\]
+Here is a local proof of the bound. For each completion over \(q\), first take its maximal unramified subfield, then its totally ramified extension of ramification degree \(a\). A uniformizer in the latter has an Eisenstein minimal polynomial of degree \(a\), generates its integer ring over the unramified subfield, and the local different is generated by the derivative evaluated at that uniformizer. In the derivative, the nonzero terms have distinct valuations modulo \(a\), indexed by their distinct powers \(0,\ldots,a-1\): valuations of the coefficient integers from the unramified field are multiples of \(a\). Hence there is no cancellation of terms of minimal valuation, and the different exponent is at most that of the leading derivative term, namely \(a-1+a\,v_q(a)\). Multiplying by the residue degree and summing over all completions gives an exponent of the rational discriminant at most \(D(1+\log D/\log q)\), which proves (20).
+
+For the polynomial in Section 3, let \(P^\flat\) be its primitive squarefree part, and let \(B_1\) have the meaning of Section 4. All the fields associated to subset orbits above are unramified outside \(q\mid B_1\), since their common splitting field is (at every prime not dividing the squarefree polynomial's leading coefficient and discriminant) unramified by separable reduction. As before
+\[
+                \log B_1=O(d\log(2dH_1)).
+\]
+Writing \(V=\log(2dH_1)\), if the auxiliary character expansion involves total subset dimension \(D_*\), and each auxiliary field has degree at most \(D_{\max}\), equations (6) and (20) thus bound the total smoothed error by
+\[
+ O_w\left(\sqrt X\,D_*\,d V(1+\log(2D_{\max}))\right).
+ \tag{21}
+\]
+This includes the cost of removing the primes dividing \(B_1\), since their total weighted log is \(O(dV)\) and each contribution has absolute value bounded by the relevant field degree. For an induced sign character the main term of its Frobenius trace is its group average: both are one for a trivial stabilizer sign, and both are zero for the nontrivial sign difference. We can therefore sum with real coefficients of absolute value at most one in any such expansion, with the total-dimension error bound (21).
+
+### 5.2. The joint full-cycle detector
+
+If the cycles of a permutation \(g\) on \(r\) points have lengths \(a_1,\ldots,a_j\), then
+\[
+ \det(1-t g\mid V)=\prod_{\ell=1}^j(1-t^{a_\ell}).
+\]
+The derivative at \(t=1\) is \(-r\) for a full cycle and zero for two or more cycles. Expanding the determinant via exterior powers therefore gives the exact indicator
+\[
+ \mathbf1_{\{g\text{ is a full }r\text{-cycle}\}}
+ =\sum_{j=1}^r(-1)^{j+1}\frac{j}{r}\,
+                       \chi_{\wedge^j V}(g).         \tag{22}
+\]
+Multiply (22) for the two root orbits \(\Omega_1,\Omega_2\). The resulting class function \(\Phi\) is the indicator of a full \(r\)-cycle on both sets. It has group average \(\mu\ge1/r^2\), as proved at the start of this section. Its expansion coefficients all have absolute value at most one, and its total subset dimension is at most
+\[
+ \sum_{j,l=1}^r \binom rj\binom rl
+       =(2^r-1)^2\le2^d.
+\]
+Each field degree is at most \(2^{d+1}\), allowing both terms of any sign difference. Hence (21), with \(X=n\) and with the same \(w,W\) as Section 1, gives
+\[
+ \sum_{q\nmid B_1}w(q/n)\log q\,
+                 \Phi(\operatorname{Frob}_q)
+      =W n\mu+O_w\left(\sqrt n\,2^d d^2 V\right).   \tag{23}
+\]
+Under (19), this is positive since \(\mu\ge1/r^2\). At such a prime \(q<n\), neither root set has a fixed point (recall \(r\ge2\)), so \(P\) has no root modulo \(q\). This contradicts \(P(Y)=Jn!\). Thus (19) is proved without the factorial-in-degree splitting-field loss of Section 4.
+
+### 5.3. A more general fixed-depth logarithmic range
+
+The same signed-subset method also yields a variant for any fixed exponent \(e\ge2\) with \(d\nmid e,\ p>d\). It is weaker than (19) at square depth, but does not require every irreducible factor to have the minimum possible Newton degree.
+
+Let \(D\le d\) be the number of distinct roots of \(P\); as in Section 4 all have fractional valuation \(-e/d\). Each orbit of cyclic inertia on this set has length divisible by \(r=d/\gcd(d,e)\ge d/e>1\), by the same unramified constant-term valuation argument. A generator \(g_0\) consequently has at most \(e\) cycles. Its centralizer in the full symmetric group on those \(D\) roots has size at most \(d^e e!\): for a permutation with \(c\le e\) cycles of lengths \(l\), the exact size is \(\prod_l l^{m_l}m_l!\), where \(m_l\) is the number of cycles of length \(l\); this is at most \(d^c c!\). The Galois action on the distinct roots is faithful, so the class of \(g_0\) has proportion at least \(1/(d^e e!)\).
+
+Use the determinant on the permutation module \(V_\Omega=\mathbb C^\Omega\) of the **whole distinct root set**, at the real number \(\tau=1-1/d\). The nonnegative class function
+\[
+ Z(g)=\det(1-\tau g\mid V_\Omega)=
+             \prod_{\text{cycles of }g}(1-\tau^{\text{length}})
+\]
+lies in \([0,1]\). If \(g\) fixes any root, then \(Z(g)\le1/d\). For \(g_0\), every cycle has length at least \(d/e\), and at most \(e\) cycles occur. Since \((1-1/d)^l\le\exp(-l/d)\), we have \(Z(g_0)\ge c_e=(1-\exp(-1/e))^e>0\), a constant depending only on \(e\). Therefore the group average of \(Z^{e+1}\) is at least \(c_e^{e+1}/(e!d^e)\).
+
+Expand \(Z^{e+1}\) as a product of exterior-power character sums. Its coefficients have absolute value at most one (allowing repetitions as separate summands), and total dimension at most \((2^D)^{e+1}\le2^{(e+1)d}\). By the signed subset tuple argument and (21), its smoothed average over good primes near \(n\) has error \(O_{w,e}(\sqrt n\,2^{(e+1)d}d^2 V)\), with main term at least \(Wn c_e^{e+1}/(e!d^e)\). But if every good prime has a fixed root, the same weighted sum is at most \(n(W+o(1))d^{-e-1}\). For \(d\to\infty\) this is smaller than the main term by a factor tending to zero. Hence the actual polynomial quotient representation is impossible whenever
+\[
+                 2^{(e+1)d}d^{e+2}V=o(\sqrt n).
+\]
+For bounded \(d\) the least-prime argument in Section 4 instead applies directly under this condition. For fixed \(e\) and polynomially bounded \(p,J,\|A\|_1\), this yields all \(d\nmid e\) in the range \(d\le(1/[2(e+1)]-\epsilon)\log_2 n\). It does not assert an inertia derangement when \(d\mid e\), nor does any part of this section eliminate owners with arbitrary unstructured complementary quotients.
+
+
+The expanded [exact checker](../checks/factorial-root-covering-profiles.cjs) verifies signed subset traces by enumerating invariant subsets and their restricted permutation signs. Across all permutations on up to eight points it passed 46,233 single-permutation character, full-cycle derivative and determinant identities, plus 616 joint full-cycle identities for two orbits of size up to four. The exact BigInt calculations were run in V8. These algebraic tests do not approximate the smoothed analytic estimates.
