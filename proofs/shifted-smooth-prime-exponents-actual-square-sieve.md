@@ -863,3 +863,90 @@ A squarefree \(m\) may simultaneously be required, even at the critical constant
  \prod_{\ell\notin E}(1-\ell^{-2\rho}).
 \]
 To justify the limit, impose the finite prime exclusions by finite inclusion-exclusion, expand squarefreeness by \(\sum_{d^2\mid m}\mu(d)\) with \((d,\prod_{\ell\in E}\ell)=1\), and use the uniform bound \(O_E(S d^{-2a_0})\) for the tail with \(a_0\in(1/2,\rho)\). For each fixed divisor, the saddle differentiation gives the fixed-factor ratio \(\Psi(x/h,y)/S\to h^{-\rho}\), and the doubled count has the analogous factor \(2^\rho\). Dominated convergence proves the product. Since this is a fixed positive multiple of \(S\), every \(o(S)\) deletion above is still negligible. On such rows the exact order drop \(d/b=\gcd(d,n+1)\) has squarefree part outside \(M\), and every prime not dividing \(M\) occurs in it to exponent at most one, irrespective of the square-owner's height.
+
+#### The exact critical constant and a smaller second-order window
+
+The constant endpoint \(C=(eA)^{-A}\) itself can also be reached, and one may make the following slightly smaller choice:
+\[
+ \boxed{\displaystyle y=(eA)^{-A}L^A
+           \exp\!\left(-\frac{\eta}{(\log L)^2}\right),
+                \qquad \eta<A/2\ \hbox{any fixed real number}.}       \tag{32}
+\]
+Here \(A,\rho,P_0,M,x,S\) are as above. With \(Y=\log y\), all the conclusions (24), including the growing small-prime screen and squarefree \(m\) option, still hold. The count satisfies
+\[
+ \log S=\rho L+\left(A^2/2-\eta A+o(1)\right)\frac{L}{Y^3}.
+\tag{33}
+\]
+In particular, for \(\eta=0\), the exact critical constant has a positive surplus, of the smaller order \(L/(\log L)^3\), rather than \(L/\log L\). The threshold on \(\eta\) is sufficient for this argument, and no optimality claim is made.
+
+**Saddle expansion.** Write \(\lambda=1-\alpha,\ \lambda_0=1-\rho=1/A,\ w=(\lambda-\lambda_0)Y\). With \(y\) as in (32), partial summation and the classical prime number theorem with its zero-free-region error give, uniformly for \(\alpha\) in a sufficiently small fixed neighborhood of \(\rho>1/2\),
+\[
+ \sum_{\ell\le y}\frac{\log\ell}{\ell^\alpha-1}
+       =\frac{y^\lambda}{\lambda}(1+o(Y^{-K}))
+\]
+for every fixed \(K\). The higher prime-power correction is \(O(1)\); the small-\(\ell\) range \(\ell\le\sqrt y\) is exponentially smaller than the main term, and on the remaining range the PNT error is smaller than any fixed inverse power of \(Y\). The saddle equation for \(x=X/M\) thus gives
+\[
+ w=1+\frac{\eta}{A(\log L)^2}
+              +\log(1+A w/Y)+o(Y^{-3}).
+\]
+Here \(\log x=L-O(\log L)\) changes the equation by a negligible error. We know \(\lambda\to1/A\), so first the displayed equation gives \(w=1+o(1)\); expanding it and using \(\log L=Y/A+O(1)\) gives
+\[
+                  w=1+\frac A Y+
+                       \frac{A^2/2+\eta A}{Y^2}+o(Y^{-2}).
+\]
+For the Euler product, partial summation with the same PNT input and repeated integration by parts yield
+\[
+\begin{aligned}
+ \log\zeta(\alpha,y)
+ &= \frac{y^\lambda}{\lambda Y}
+       \left(1+\frac{1}{\lambda Y}
+                   +\frac{2}{(\lambda Y)^2}+O(Y^{-3})\right)+O(1)\\
+ &= \frac L Y\left(1+\frac A Y+\frac{A^2}{Y^2}
+                                             +o(Y^{-2})\right).
+\end{aligned}
+\]
+For clarity the first expansion is the standard integration-by-parts expansion of \(\int_2^y v^{-\alpha}/\log v\,dv\); the sum of all prime powers of order at least two is bounded uniformly. The saddle contribution \(\alpha\log x\) equals \(\rho L-wL/Y+O(\log L)\), and the HT prefactor again contributes \(O(\log L)\). Subtracting the two expansions proves (33).
+
+Set \(K_\eta=A^2/2-\eta A>0\). The preceding proof of (24) needs adjustment only near \(t=1\), since there is no longer a fixed positive \(B\). We give the details, including how the interval estimates remain uniform. Continue to write \(u=L/Y\), and strengthen the typical large-prime requirement to at least \((1-\varepsilon_X)u\) distinct primes in \([y^{1-\varepsilon_X},y]\), for example with \(\varepsilon_X=10(\log Y)/Y\). The omitted prime-sum contribution below \(y^{1-\varepsilon_X}\) is \(O(Y^{-10\lambda+o(1)}u)=o(u/Y)\); the total prime-presence mean is \(u(1+O(1/Y))\). Thus the Bernoulli lower-tail probability is now at most \(\exp(-c\varepsilon_X^2 u)\), still \(o((L\log y)^{-1/2})\). This proves the stronger typicality condition with \(o(S)\) exceptional integers by the same tilted-measure argument. The dyadic-bin condition is unchanged.
+
+For the small period range \(T\le y^2\), the dyadic-reservoir range \(y^2<T\le T_0\), and the entropy range \(T>T_0,\ t<\delta\), all the estimates above still apply, since \(\alpha=\rho-1/Y+O(Y^{-2})\). In particular one may use any \(h_0>1/A+1\), the same choices of \(c_0\) and sufficiently small fixed \(\delta\), and the now stronger large-prime typicality condition in place of any fixed small \(\varepsilon\). In the fixed central interval \(\delta\le t\le1-\delta_2\), formula (26) holds with \(B=o(1)\) for the moving \(y\), and (30) has an \(o(u)\) error. In (31) the expression after \(-Bt\) is strictly negative uniformly for \(\delta\le t\le1-\delta_2\): its maximum over \(s\le t/2\) is \((t/2)\log(t/2)-(1-t/2)\log(1-t/2)<0\). It follows that this central range also costs \(o(S)\), with no assumption of a positive fixed \(B\).
+
+For the remaining near-end intervals, choose a sufficiently small fixed \(c_2>0\) with \((1-\rho)c_2<K_\eta/2\) and put \(a_{\min}=c_2/Y^3\). For \(T\ge X\exp(-a_{\min} L)\), the raw recurrence terms sum to
+\[
+ O\!\left(X^\rho\exp((1-\rho)a_{\min}L)\right)=o(S)
+\]
+by (33). The raw endpoint count is still as in (24). It remains to consider \(t=1-a\) with
+\[
+                          a_{\min}\le a\le\delta_2,
+\tag{34}
+\]
+where \(\delta_2>0\) is a sufficiently small fixed constant. Such \(T\) are below \(x\) for large \(X\). Recall \(s\le t/2\). Even after division by \(g\), every typical \(m/g\) has at least \((1/2-3\varepsilon_X)u\) distinct prime factors in \([y^{1-\varepsilon_X},y]\). We count small **complementary divisors** \(w\), rather than selecting a near-full subset to form \(v\). Write \(r=m/T'\); then \(\log r=aL+O(\log L)\). Set \(j=\lfloor\log r/\log y\rfloor=a u+O(1)\), which tends to infinity uniformly in (34). Each \(j\)-element subset of the retained high prime factors has product at most \(r\). Extend it if necessary by unused retained high primes until its product is at least \(r/y\); the resulting \(w\in[r/y,r]\), since each new multiplier is at most \(y\). At most \(2\varepsilon_X j+O(1)\) added factors are needed. There are enough available primes because \(\delta_2\) is small and the retained count is at least \((1/2-o(1))u\). Its complementary divisor \(v=m/(gw)\) then lies in \([q,yq]\).
+
+As in (29), a fixed final \(w\) can arise from at most \(\binom{j+\lceil2\varepsilon_X j+O(1)\rceil}{j}\) initial subsets. Thus the number \(D\) of distinct choices of \(w\), equivalently of \(v\), is at least the corresponding binomial quotient with numerator \(\binom{\lfloor(1/2-3\varepsilon_X)u\rfloor}{j}\). Uniformly for \(j/u\le\delta_2+o(1)\), Stirling's formula gives
+\[
+ \log\binom Nj=j\big(\log(N/j)+1+O(j/N)\big)+O(\log N).
+\]
+The denominator contributes \(o(j)\), and \(j\gg L/Y^4\) by (34), so all the \(O(\log L)\) errors are negligible even after multiplying the \(O(1)\) error in \(j=a u+O(1)\) by \(\log(1/a)\). Choose \(\delta_2\) sufficiently small that the loss \(O(j/N)\) is less than \((1-\log2)/4\). As \(N=(1/2-o(1))u\), we obtain uniformly
+\[
+       \log D\ \ge\ a u\left(\log(1/a)+\frac{1-\log2}{2}\right).
+\tag{35}
+\]
+This complement argument is what avoids the fixed-proportion entropy error when \(a\) tends to zero.
+
+For the upper count in (28), set \(z=2x/T'\) with \(\log z=aL+O(\log L)\). The same saddle equation as above, now with right-hand side \(\log z\), implies
+\[
+        \alpha(z,y)=\rho-\frac{1+\log a+o(1)}{Y},
+                  \qquad \log\zeta(\alpha(z,y),y)=(1+o(1))a u,
+\]
+uniformly for (34). Indeed \(|\log a|=O(\log Y)\), the usual saddle estimate first gives \(1-\alpha(z,y)=1/A+O(\log Y/Y)\), and the PNT partial summation formula then solves for the correction as indicated. Here \(z\) grows much faster than \(y\) uniformly and the higher prime-power and HT logarithmic errors are \(o(a u)\). Rankin or HT therefore yields
+\[
+          T^\rho\Psi(z,y)
+                  \le X^\rho \exp\!\big(a u(-\log a+o(1))\big)
+\tag{36}
+\]
+uniformly in (34); fixed \(O(\log L)\) logarithmic factors are absorbed into the \(o(a u)\). Equations (28), (35), and (36) imply a compatible count at most
+\[
+ O\!\left(X^\rho T^{-\rho}
+                  \exp\!\left[-\tfrac14(1-\log2)a u\right]\right).
+\]
+The polynomial factor \(y+1\) has been absorbed since \(a u\gg L/Y^4\). Summing (27) over these dyads costs \(o(X^\rho)\), hence \(o(S)\). This completes the proof of (32)–(33) with the same endpoint horizons. The squarefree-\(m\) and finite prime-exclusion conclusion uses only the limit \(\alpha\to\rho>1/2\) and total deletion \(o(S)\), so remains unchanged.
