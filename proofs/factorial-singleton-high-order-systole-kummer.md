@@ -364,3 +364,76 @@ $$
 since the intersections live in distinct direct factors and their product is a subgroup of $N_p$. Thus there are at most four axes whose intersection has size at least $\sqrt{M}$. Drop at most four retained pairs whose axes are involved. For every private prime at any other retained pair the inertia image in the quotient field $\mathcal T$ has order greater than $\sqrt M$, because it is the corresponding coordinate axis modulo its intersection. The base $B$ is unramified at all these primes, and $\mathcal T/\mathbb Q$ is Galois. Their tame normalized discriminant mass is therefore at least $(1-M^{-1/2})(h-O(1))(1-o(1))L=(1-o(1))hL$ by (1), with its full-depth extension when $J>1$. The upper bound follows from $\mathcal T\subset\mathcal L_M$ and monotonicity of root discriminant under extension, together with Section 6 for the range $\log M=o(L)$. This proves (15). No contradiction to the square owner follows from the immense splitting quotient or its root discriminant.
 
 There is a simultaneous version: one may also require *every rational prime $q\le n$ with $q\nmid M$* to split completely over $B$ in the retained subextension. At a prime of $B$ above such $q$, the residue characteristic does not divide $M$; since $B$ contains $\mu_M$, the local multiplicative quotient of exponent $M$ consists of its cyclic valuation quotient and cyclic residue-unit quotient, each of size $M$ (principal units are $M$-divisible). Its relative Kummer decomposition subgroup consequently has order at most $M^2$. The normal closure under base automorphisms again has at most its pair-swap as an additional distinct subgroup, hence order at most $M^4$. Kill these subgroups as well as the actual owner's $N_p$; all commute in the global Kummer group. The resulting normal-over-$\mathbb Q$ intermediate has degree at least $M^{2h-4\pi(n)-2}=M^{2h-o(h)}$ over $B$. Indeed $h=(1/2+o)u$, $u>n$ and $\pi(n)=o(n)$. The total killed group has order at most $M^{4\pi(n)+2}$, so at most $8\pi(n)+4=o(h)$ coordinate axes can have intersection size at least $\sqrt M$, by the same independent-axis product argument. Dropping their associated private-prime pairs still leaves the same leading lower bound on logarithmic root discriminant, and containment gives the upper bound when $\log M=o(L)$. This extension explicitly makes no splitting requirement at primes $q\mid M$ (apart from the already treated actual exterior prime $p$ over the base). It illustrates the large global radical degree remaining after imposing the actual owner and an entire set of small local splitting conditions; it does not supply an owner exclusion.
+
+## 8. Quantitative Fermat-quotient fibres and exact higher norm digits
+
+Let $p$ be an odd prime, and write $q_p(x)=(x^{p-1}-1)/p\bmod p$ for a rational $p$-unit (computed modulo $p^2$). Let $D$ be any integer coprime to $p$; the canonical systole case has $D=\Delta_K$ above. We may use the rational residue
+$$
+ c_r=(r^2-D)/4
+$$
+on any parameter where $r^2\not\equiv D\bmod p$, with or without the required integral-form parity. The following uniform local distribution bound is unconditional:
+$$
+ \boxed{\ \#\{1\le r\le p:\ p\nmid c_r,\ q_p(c_r)=v\}
+       \ll p/\log\log p\quad(v\in\mathbb F_p).\ }                      \tag{16}
+$$
+Thus for the actual singleton systole parameters, whose set has size $(1/2+o(1))p$ after the checked-abc retention step, the Fermat quotients of the minimal coprime-conductor norms have at least $\gg\log\log p$ distinct values, and all but $O(p/\log\log p)$ of those parameters have a nonzero Fermat quotient. The same fibre bound holds for any specified continuation of its higher principal-unit digits, since fixing further digits can only shrink the fibre.
+
+**Proof of (16).** For fixed $v$ denote the set of such integers $r$ by $T$. They have $c_r$ in a single coset of the Teichmüller subgroup $\Gamma$ modulo $p^2$: the map $q_p:(\mathbb Z/p^2)^\times\to\mathbb F_p$ is a homomorphism with kernel $\Gamma$ (and is onto since $q_p(1+p)=-1$). As in (13), the unconditional Heath-Brown–Konyagin additive-energy bound applies also after independently scaling the two copies of $\Gamma$ by any units, so the number of pairs from the resulting cosets with difference equal to a fixed unit is $O(p^{3/4})$ uniformly. This follows by the same mixed-energy Cauchy inequality and multiplication by the $p-1$ subgroup members.
+
+Choose $H=\lfloor p^{1/16}\rfloor$. For distinct positive integers $d,e\le H$, if $dt,et\in T$ for a positive integer $t$, the two coset elements satisfy the exact congruence from
+$$
+ d^2 c_{et}-e^2 c_{dt}=(e^2-d^2)D/4 .
+$$
+The right hand side is a $p$-unit since $D$ is one and $0<d,e\le H$, $d\ne e$, $d+e<p$. The coset-pair estimate gives $O(p^{3/4})$ pairs $(c_{dt},c_{et})$ modulo $p^2$. Each first coordinate has at most two possible $t$ in the given range: reducing it modulo $p$ gives a quadratic congruence in $t$ with leading coefficient $d^2/4\ne0\bmod p$, and $1\le t\le p$. Thus the number of such common $t$ is $O(p^{3/4})$ uniformly over $d,e$, the original coset and $D$.
+
+Now count incidences $(r,d)$ with $r\in T$ and $d\le H$ a prime divisor of $r$, mapped to $t=r/d$. Let $m_t$ count incidences with quotient $t$. Two distinct incidences with the same quotient must use distinct divisors $d,e$ and hence are among the possibilities just bounded. Therefore
+$$
+ \sum_{t\le p}\binom{m_t}{2}\ll H^2p^{3/4}=o(p),\qquad
+ \sum_{t\le p}m_t\le p+o(p).
+$$
+The second bound follows from $\binom m2\ge m-1$ for $m\ge1$.
+
+For unrestricted integers $1\le r\le p$, write $\omega_H(r)=\sum_{\ell\le H,\ \ell\text{ prime}}\mathbf1_{\ell\mid r}$ and $\mu=\sum_{\ell\le H}1/\ell\sim\log\log p$. Counting multiples gives mean $\mu+O(H/p)$. For distinct primes $\ell,j\le H$, the mean joint indicator is $1/(\ell j)+O(1/p)$; summing these errors and the diagonal terms yields
+$$
+ p^{-1}\sum_{r\le p}(\omega_H(r)-\mu)^2
+ \ll \mu+H^2/p+\mu H/p\ll\log\log p.
+$$
+Chebyshev therefore gives just $O(p/\log\log p)$ integers with $\omega_H(r)<\mu/2$. Every other member of $T$ contributes at least $\mu/2$ of the counted incidences, whose total is at most $p+o(p)$. Combining with the exceptional integer count proves (16). This argument counts all integers, so imposing a parity subset causes no difficulty. It applies uniformly to every target coset, not only the zero Fermat quotient.
+
+### Exact higher digits when $J\ge2$
+
+For higher actual single-prime depth $u=p^J$, the full-depth reduced form parameters are complete modulo $p^J$ subject to the single eligibility condition $r^2\not\equiv D\bmod p$ and the chosen parity (one representative per residue). Write the normalized log of a $p$-unit as
+$$
+ \lambda(x)=p^{-1}\log\langle x\rangle\in\mathbb Z_p,
+$$
+where $\langle x\rangle$ is its principal-unit part (divide out the Teichmüller root of unity). Then $q_p(x)\equiv-\lambda(x)\bmod p$ by the usual $(p-1)$-st power expansion. The full parameter menu has the following exact law modulo $p^{J-1}$ for $\lambda(c_r)$, not merely a fibre upper bound:
+$$
+ \#\{r\bmod p^J:\ r^2\not\equiv D\bmod p,\
+                  \lambda(c_r)\equiv v\bmod p^{J-1}\}
+  = p-2-\chi+
+  \begin{cases}
+   p\,\#\{z\bmod p^{J-2}:z^2\equiv-D(v-\lambda(c_0))/p\bmod p^{J-2}\},
+       &v\equiv\lambda(c_0)\bmod p,\\
+   0,&\text{otherwise}.
+  \end{cases}                                                         \tag{17}
+$$
+Here $c_0=-D/4$ is a rational $p$-unit, even if zero is not the chosen parity representative. When $J=2$, the congruence modulo $p^0=1$ has exactly one residue; thus the exceptional first-digit fibre has an additional $p$ entries and all other fibres have $p-2-\chi$.
+
+To prove (17), split by $r_0\bmod p$ and write $r=r_0+p t$. For an eligible nonzero $r_0$, the principal log difference is
+$$
+  p^{-1}\log\frac{c_{r_0+pt}}{c_{r_0}}
+  =\frac{2r_0}{r_0^2-D}\,t+pG(t),\qquad G\in\mathbb Z_p\langle t\rangle .
+$$
+This follows from expanding the logarithm of $1+(2pr_0t+p^2t^2)/(r_0^2-D)$; all higher-order terms after division by $p$ lie in $p\mathbb Z_p\langle t\rangle$ for odd sufficiently large $p$. The leading linear coefficient is a unit, so this restricted series is an isometric bijection of $\mathbb Z_p$ (the difference quotient is a unit, and Hensel lifts any target). Thus every such residue column contributes exactly one parameter modulo $p^J$ to each target log modulo $p^{J-1}$. There are $p-2-\chi$ eligible nonzero columns.
+
+In the remaining column $r_0=0$,
+$$
+ \lambda(c_{pt})-\lambda(c_0)
+   =p^{-1}\log(1-p^2t^2/D)
+   =-(p/D)t^2(1+p^2G_0(t)),\qquad G_0\in\mathbb Z_p\langle t\rangle .
+$$
+Take the binomial square root of $1+p^2G_0(t)$; the map $t\mapsto z=t\sqrt{1+p^2G_0(t)}$ is an isometric bijection of $\mathbb Z_p$, as its reduction is the identity. This gives the exact square equation in (17) with the indicated additional factor $p$ from lifting its residues modulo $p^{J-2}$ to parameters modulo $p^{J-1}$. In both column arguments, changing integral representatives by multiples of $p^J$ leaves the logarithm unchanged modulo $p^{J-1}$. Thus parity and choice of representatives do not affect the count; if $c_0$ is not a physical parity representative its local analytic value is still valid for this column.
+
+The [finite exact modular checker](../checks/factorial-systole-log-fibres.cjs) compares (17) against direct truncated principal logarithms for 48 configurations (primes 5,7,11,13 and depths J=2,3,4), covering 184,280 parameter evaluations and 17,584 target counts. All agree. This is a finite consistency check, not the proof or an actual owner census.
+
+Equation (17) is a law for the entire canonical full-depth minimal-norm parameter menu before discarding low-private-prime labels; it is not an exact law for a thinned menu. Likewise (16) concerns the systole norm labels, not the factorial's original frozen p-adic digit. These direct local restrictions and distributions do not eliminate the actual square owner.
