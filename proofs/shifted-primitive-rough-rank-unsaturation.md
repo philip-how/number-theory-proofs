@@ -942,3 +942,137 @@ For \(X^\epsilon<b\le S/2\), Brun--Titchmarsh gives the normalized phase bound \
 respectively. The latter holds by \(C>2\). The power-saving errors in (55) and (31), and the large-index main \(O(B\log(2H_0)/t^{A+1})\), contribute \(o(1)\) to the same normalized sum. Nonreduced classes cost at most one per candidate prime. When \(b>S/2\), each phase costs at most three rows even before the primality condition; both are covered by the endpoint count. This establishes the independent prime-anchor assertions.
 
 Thus the genuinely additional arbitrary-drop branch can be made as cheap in relative row density as desired, while extending to a much larger rank horizon in its specified compressed-rank families. The bounded-factor and lower-factor-tail restrictions are on b, not on the residual index i; the latter has a full polynomial menu up to the stated \(\tau\). The large first phases in these families are controlled by the endpoint counts rather than by assuming equidistribution. The generic compressed-rank factor counts, arbitrary high indices and unrestricted ranks remain outside this theorem.
+
+## 14. Adaptive small-factor cutoffs and a sharper lower-factor-tail boundary
+
+There is a way to remove the factor \(R\) in (54) when the allowed factor count R grows. The arbitrary-h sieve of Section 13 therefore holds for an enlarged factor-count family, with a stronger endpoint. All parameters and the uniform polynomial-index bound of Section 13 are retained, taking \(\beta\) sufficiently small. In particular the two signs share the same anchor, and the two prime-constrained anchor variants are still separate.
+
+Write \(t_0=\log P_0\), \(V(b)=1+\log^+(\log b/t_0)\), as above. For any fixed \(C>\sqrt2\) (instead of \(C>2\)), take
+\[
+ R(b)=\max\{r_0,\lfloor V(b)-C\sqrt{V(b)\log V(b)}\rfloor\}.
+\]
+Then the \(O(\beta)+o(1)\) relative deletion of actual contacts with all \(h=e_s\le P_0^\beta\), \(p>P_0\), \(i\le d^\tau\), \(\Omega(b)\le R(b)\) holds through the enlarged rank horizon
+\[
+                       d\le D=o\bigl(S L(\log L)^{C^2/2}\bigr).           \tag{63}
+\]
+As in Section 13, replace S by \(S_j\) for either separate prime anchor. No summable h-menu assumption is needed.
+
+One can go closer to the factor-count boundary. For fixed \(\Lambda>1/2\), define for large V
+\[
+ R_\Lambda(V)=\max\left\{r_0,\left\lfloor V-
+                  \sqrt{2V\log V+2\Lambda V\log\log V}\right\rfloor\right\}.
+\]
+For bounded V where the expression is not defined, set the threshold to \(r_0\); any fixed cutoff for this convention is harmless. Then for \(\Omega(b)\le R_\Lambda(V(b))\) the analogous deletion holds through
+\[
+                     d\le D=o\!\left(S L\log L
+                                    (\log\log L)^{\Lambda+1/2}\right),    \tag{64}
+\]
+and again with \(S_j\) for the prime variants. Both (63)–(64) are substantive lower-tail expansions rather than statements for typical or unrestricted factor counts.
+
+### 1. Adaptive cutoff
+
+Use the dyadic bands of Section 13, \(t=\log B,\ u=\max(1,t/t_0), V=1+\log u\). Let R be the maximum allowed \(\Omega(b)\) on the band, so for large V its upper bound is the displayed expression in V up to \(O(1)\) rounding and band variation, and \(R=O(V)\).
+
+Choose \(0<\lambda<1/2\), \(\eta>0\) satisfying the strict error constraint \(\lambda+\eta+3\beta/2<1/2\) as before (uniform for all sufficiently small \(\beta\)). Fix a sufficiently small \(\epsilon>0\) with \(\epsilon<\lambda/2\) and \(\epsilon\le\eta/(2s_0)\), where \(s_0\) is a fixed upper-sieve parameter as in §13. Set
+\[
+                            y_j=B^{\epsilon 2^{-j}},\quad j=0,1,\ldots .
+\]
+For an allowed b let \(m_j\) be the product of its full prime powers with prime base at most \(y_j\), and take the first \(j\ge0\) for which \(m_j\le B^\lambda\). Such j exists, because once \(y_j<P_0\) the component is 1. There are \(O(1+\log(2t))\) possible j uniformly in the dyadic band, since after this many cutoffs \(y_j<P_0\). In every case \(\log y_j\to\infty\) uniformly: when \(j\ge1\) we had \(y_{j-1}>P_0\), so \(y_j>\sqrt{P_0}\); and when j=0 use \(t\ge t_0-O(1)\).
+
+If j=0 choose \(m=m_0\). If \(j\ge1\), start from \(m_j\) and greedily append individual prime factors (with multiplicity) from \(m_{j-1}/m_j\), stopping just before the next would exceed \(B^\lambda\). Since \(m_{j-1}>B^\lambda\) by minimality of j, this gives a divisor m satisfying
+\[
+             B^\lambda/y_{j-1}<m\le B^\lambda,\qquad
+             P^+(m)\le y_{j-1},\qquad
+             q=b/m \text{ is }y_j\text{-rough}.                           \tag{65}
+\]
+In particular \(m>B^{\lambda/2}\) for \(j\ge1\), by the choice of \(\epsilon\). For j=0 the same roughness of q holds but no lower bound on m or smoothness beyond \(P^+(m)\le y_0\) is needed. All m are \(P_0\)-rough with \(\Omega(m)\le R\); q is nontrivial because \(m\le B^\lambda<b\).
+
+For each j use exactly the enlarged-field sieve (54) with q sifted up to \(z=y_j\), instead of the former threshold involving \(R\). The sieve parameter \(\eta t/\log y_j\ge2s_0\) uniformly. The same absolute GRH errors (55) stand, with an additional factor \(O(1+\log(2t))\) for the possible values of j, absorbed into the log power. The upper main count per h,i,m,j is now
+\[
+                O\left(\frac{B2^j}{t^2}
+                   \frac{f_5(i)}{i\varphi(i)}
+                   \frac{f_5(h)}{\varphi(h)}
+                   \frac{f_5(m)}{\varphi(m)}\right).                     \tag{66}
+\]
+The point of (65) is that large j entails a large m formed from very small prime factors. A separate smooth-component log-size tilt compensates the apparent \(2^j\) loss.
+
+### 2. Coefficientwise Poisson estimate with a log-size tilt
+
+For j≥1, put \(y=y_{j-1}>P_0\). By (65), Rankin's elementary inequality on \(m^{1/\log y}\) gives an extra factor
+\[
+ \exp\left(-\frac{\lambda t}{2\log y}\right)
+                   =\exp(-c_0 2^j),\qquad c_0=\lambda/(4\epsilon)>0,     \tag{67}
+\]
+in the harmonic sum over m, if we multiply the weight of each m by \(m^{1/\log y}\) and then discard the lower bound \(m>B^{\lambda/2}\). The condition \(P^+(m)\le y\) is retained. The resulting local weight at a prime \(\ell>P_0\) for exponent \(a\ge1\) is
+\[
+             \frac{\ell}{\ell-2}\left(\ell^{1/\log y}/\ell\right)^a .
+\]
+For j=0 use \(y=y_0\) and tilt exponent zero, without (67).
+
+In both cases consider the nonnegative generating series in a formal variable w marking \(\Omega(m)\), using all primes in \((P_0,y]\) and all nonnegative exponent choices, also dropping the upper bound on m. Coefficientwise each local series is bounded by
+\[
+                     (1-a_\ell w)^{-1},\qquad
+      a_\ell=\frac{\ell}{\ell-2}\,\ell^{v}/\ell ,
+\]
+where \(v=1/\log y\) or zero as appropriate. This follows because \((\ell/(\ell-2))^a\ge\ell/(\ell-2)\) when \(a\ge1\). Uniformly \(a_\ell=O(1/\ell)\) for \(\ell\le y\), and for all large \(P_0\) they are less than \(1/2\). The finite product of these geometric series factors as
+\[
+         \prod_{\ell}(1-a_\ell w)^{-1}=\exp(W'w)\,G(w),
+ \qquad W'=\sum_\ell a_\ell,\qquad
+ G(w)=\exp\left(\sum_{k\ge2}\sum_\ell a_\ell^k w^k/k\right).
+\]
+All coefficients are nonnegative and \(G(1)\ll1\) uniformly because \(\sum a_\ell^2\ll1\). Moreover
+\[
+ W'\le \log u+O(1)\le V+K
+\]
+for a fixed K. In the tilted case this uses the bound
+\[
+ \sum_{\ell\le y}\frac{\ell^{1/\log y}-1}{\ell}
+ \le \frac{\mathrm e}{\log y}\sum_{\ell\le y}\frac{\log\ell}{\ell}
+ =O(1),
+\]
+from \(\mathrm e^x-1\le\mathrm e x\) on \(0\le x\le1\) and the standard Chebyshev prime sum. The extra factors \(\ell/(\ell-2)\) cost only a bounded \(\sum O(\ell^{-2})\), and the untilted prime-reciprocal sum is bounded by \(\log u+O(1)\) by Mertens. If \(y\le P_0\) there is no prime sum, and the inequality remains valid; only j=0 can occur with this property.
+
+Put \(\bar V=V+K\) with K chosen sufficiently large and positive. The cumulative generating coefficient through exponent count R is bounded by
+\[
+                         O\left(\sum_{k=0}^R\frac{\bar V^k}{k!}\right).
+                                                                            \tag{68}
+\]
+Indeed convolve the coefficients of \(G\) with those of the exponential series; their total mass is \(G(1)\), and the shifted partial exponential sums are bounded by the unshifted one. This also proves the uniform estimate when the upper prime-size range happens to be empty.
+
+For \(R\le V-C\sqrt{V\log V}+O(1)\), the elementary Chernoff bound on (68) gives \(O(u V^{-C^2/2})\); for bounded V enlarge the constant, and for large V take \(z=R/\bar V<1\), use \(z^{-R}\exp(\bar V z)\), and the quadratic entropy lower bound exactly as in (60). The fixed additive change \(K\) in V shifts the logarithmic estimate by at most \(O(1)\).
+
+For the stronger threshold \(R_\Lambda(V)\), use additionally the elementary geometric-tail and Stirling inequalities for \(0<R<\bar V\):
+\[
+ \sum_{k\le R}\frac{\bar V^k}{k!}
+ \le \frac{\bar V^R}{R!}\frac{1}{1-R/\bar V}
+ \ll \frac{\exp(\bar V-(\bar V-R)^2/(2\bar V))}
+             {\sqrt R(1-R/\bar V)} .
+\]
+For large V in this case, \(R\asymp V\) and \(\bar V-R\gg\sqrt{V\log V}\), so the extra factor is \(O((\log V)^{-1/2})\). The quadratic entropy deficit is at least \(\log V+\Lambda\log\log V-O(1)\) by the definition of the threshold (including harmless rounding and K). Thus (68) is
+\[
+                           O_\Lambda\!\left(
+                        \frac{u}{V(\log V)^{\Lambda+1/2}}\right).          \tag{69}
+\]
+For bounded V use \(O_\Lambda(1)\); in all integrals below interpret the logarithmic denominator as \(1+\log V\). This changes only a fixed factor in the large-V estimate.
+
+Finally use (67) in the harmonic sum when \(j\ge1\). In (66) the sum over all j costs only the absolute factor
+\[
+                          1+\sum_{j\ge1}2^j e^{-c_0 2^j}<\infty.
+\]
+Unlike (54), there is now no multiplicative factor R in the resulting main count. Equations (56) and (68)–(69) prove the band main bounds
+\[
+ O\left(\frac{B\log(2H_0)}{t t_0}V^{-C^2/2}\right)
+ \quad\text{or}\quad
+ O\left(\frac{B\log(2H_0)}{t t_0}
+                   V^{-1}(1+\log V)^{-\Lambda-1/2}\right),               \tag{70}
+\]
+in the respective variants.
+
+### 3. Transfer
+
+The normalized harmonic sums of (70) over bands are \(O(\log(2H_0)/t_0)=O(\beta)+o(1)\), because changing variables from t to \(u=t/t_0\) and then \(V=1+\log u\) leaves the integrable functions \(V^{-C^2/2}\) or \(V^{-1}(1+\log V)^{-\Lambda-1/2}\). The respective strict conditions are exactly \(C>\sqrt2\) and \(\Lambda>1/2\). The power-saving absolute errors, including the additional log factor from the cutoffs, are still negligible. The high-index part \(i>(\log(2d))^A\) is unchanged from Section 13 and costs \(o(1)\) in the normalized harmonic sum.
+
+For endpoints through D, all low-rank bands cost \(X^{(1+\tau)/2+o(1)}=o(S)\) or \(o(S_j)\), as before. Above \(\sqrt D\) the main (70) sums to
+\(O(D/[L(\log L)^{C^2/2}])\) or \(O(D/[L\log L(\log\log L)^{\Lambda+1/2}])\), using \(V\asymp\log L\). The remainder and large-index estimates are smaller or \(o(S)\), respectively \(o(S_j)\), by the same strict polynomial margins of Section 13. Thus (63)–(64) follow for the integer anchor.
+
+On each prime-constrained anchor the small-b Dirichlet-GRH transfer of Section 13 gives the same \(O(\beta)+o(1)\) normalized loss. On \(X^\epsilon<b\le S/2\) (here \(\epsilon\) may be taken as any sufficiently small fixed exponent for the prime AP error), apply the identical high-range Brun--Titchmarsh harmonic-denominator argument; (70) now gives normalized total losses \(O((\log L)^{1-C^2/2})\) or \(O((\log\log L)^{-\Lambda-1/2})\), both \(o(1)\). Larger b and nonreduced classes are supplied by the endpoint count. As before \(\beta\) can be chosen sufficiently small to preserve the previous positive margin, all ordinary screens, and the linked-prime high-rank screens. The improved bounds arise from choosing a suitable compressed-rank decomposition with a quantitative penalty for the very small sieve threshold; they still do not assert an unrestricted actual singleton-square exclusion.
