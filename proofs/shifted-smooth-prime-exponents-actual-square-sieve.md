@@ -600,3 +600,79 @@ For \(L^C<d\le X^{1/3}\), \(T'y<x\), \(T'\ge d/M\). The upper bound (17) and dya
 For \(d>X^{1/3}\), the recurrence contribution over the family is \(O(X^{1-(1-\rho)/3})=o(S)\) if \(1/A<(1-\rho)/3\). Its first-phase endpoint contribution up to \(D_*=o(S^{1/\rho})\) is \(O(D_*^\rho)=o(S)\), as required. This proves the simultaneous restricted common-Wieferich assertion.
 
 The result controls actual lifted phases on a family of substantially smoother successors than §10, with no growing prime-slot construction and no restriction that the row exponent itself be prime. It does not bound isolated high ordinary first phases or unrestricted common Wieferich owners.
+
+
+### 11.1. Explicit smoothness exponent and a summable-anchor extension
+
+For the ordinary-prime assertions of §11, it suffices to take any fixed
+\[
+ A>5/2,\qquad y=(\log X)^A.
+\]
+Consequently the cardinality \(S=X^{1-1/A+o(1)}\), and the stated raw endpoint horizons in terms of \(S\), hold already on this explicit polylogarithmically smooth family.
+
+We use the individual upper bound implicit in Soundararajan, [The distribution of smooth numbers in arithmetic progressions](https://arxiv.org/abs/0707.0299), Theorem 2. For every fixed \(J>0\), its bounded-index subgroup equidistribution within cosets gives
+\[
+ \Psi(z,y;q,a)\ll_J \Psi_q(z,y)/\varphi(q)\le \Psi(z,y)/\varphi(q)
+\tag{19}
+\]
+for reduced classes, \(q\le y^J\), and \(y^{(\log\log y)^4}\le z\le\exp(y^{1-\eta})\) with fixed \(\eta>0\), with \(y,q\) large. Indeed averaging its formula over the coset containing \(a\) bounds the main term by the total \(\Psi_q\) divided by the subgroup cardinality; the subgroup index is \(O_J(1)\). Bounded \(q\) can simply use the crude count by \(\Psi(z,y)\). This is an unconditional upper bound, not an equidistribution claim for arbitrary \(J\).
+
+Choose \(3/5<a_0<1-1/A\) and \(C\) sufficiently large that \(C(a_0-3/5)>1+a_0\). Choose a fixed \(\tau<1\) with \(2\tau/5>1/A\). This time split ordinary primes by their true square period \(T=pd\), rather than by their height. The previous supporting-period estimate gives
+\[
+N(W)=\#\{p:\ p\text{ supports the chosen sign},\ T\le W\}
+ \ll W^{3/5}/\log W.
+\]
+The estimate counts a larger set if it includes primes with no actual lifted square phase, which is harmless. Dyadic summation gives \(\sum_{T>Z}T^{-s}\ll_s Z^{3/5-s}\) for every fixed \(s>3/5\).
+
+Take \(n=Mm-1\) and \(m\) smooth as before, removing \(p\le P_0\) by congruence. For \(T\le L^C\), set \(d_M=d/\gcd(d,M)\) and \(T'=pd_M\). If compatible, the residue \(a\bmod T'\) for \(m\) has
+\[
+  b=d_M/\gcd(d_M,a),\qquad
+  g=\gcd(a,T'),\qquad q=T'/g\in\{b,pb\}.
+\]
+Indeed \(\gcd(d,Mm)=\gcd(d,M)\gcd(d_M,m)\) and \(p\nmid d_M M\). This exact denominator identity saves more than the inequality \(T'\ge pb\) alone. If \(g\) is not smooth there is no contact. Otherwise reduce to \(m/g\le z=2x/g\) in a reduced class modulo \(q\). We have \(q,g\le L^C\), \(z=X^{1-o(1)}\), and (19) applies with fixed \(J>C/A\) and small enough fixed \(\eta>0\). For \(q=1\) its upper bound is also trivial. The contact count is
+\[
+ \ll S\,g^{-a_0}/\varphi(q)
+ \ll S(T')^{-a_0}q^{a_0-1}\log\log(3q)
+ \ll S p^{-a_0} b^{-1}\log\log(3p).
+\]
+Here we used local smooth scaling at \(2x\), \(q\ge b\), \(T'\ge pb\), and \(q\le p^2\). The sum is \(o(S)\), now using
+\[
+ \sum_{p>Z}p^{-a_0}/b\ll_{a_0} Z^{1/2-a_0}\qquad (a_0>1/2).
+\tag{21}
+\]
+This follows by exactly the marker-count proof of (18): for \(p\in[P,2P]\), split \(b\) at \(\sqrt P\); a dyad \(b\sim D\le\sqrt P\) contributes \(O(P^{-a_0}D/\log P)\), and larger \(b\) contributes \(O(P^{1/2-a_0}/\log P)\) using the prime upper bound. The extra factor \(\log\log(3p)\) is harmless.
+
+For \(L^C<T\le X^\tau\), \(T'\ge T/M\), \(T'y\le X^{\tau+o(1)}<x\); thus (17) bounds the total by
+\[
+ \ll SL M^{a_0}\sum_{T>L^C}T^{-a_0}
+ \ll S L^{1+a_0+C(3/5-a_0)+o(1)}=o(S).
+\]
+For \(T>X^\tau\), the recurrence term is \(O(X^{1-2\tau/5})=o(S)\); the same three endpoint counts as in §11 finish the argument. This proves the explicit \(A>5/2\) refinement, with no rank-index restriction other than that used for the optional moderate-index endpoint horizon.
+
+In addition, for the near-full power cardinality version of §11 one can remove the power-rank hypothesis on the common-Wieferich family in a restricted rank range. Write \(Y=\log y\) with
+\[
+ Y/\log L\longrightarrow\infty,\qquad Y\le L^{1/2}.
+\]
+For either sign, given any fixed family satisfying merely \(\sum_p1/b<\infty\) and any fixed \(C_0>0\), every common-Wieferich square owner from that family with
+\[
+ d\le \exp(C_0Y/\log L)
+\]
+can be deleted while retaining \(\gg S\) actual rows with all the ordinary screens of §11. Prime heights are unrestricted for this extra rank condition.
+
+To see this, use the uniform asymptotic for reduced classes stated by Matthiesen and Wang, [Smooth numbers are orthogonal to nilsequences](https://arxiv.org/abs/2211.16892), in the discussion of the W-trick preceding §3, from Soundararajan, Harper and de la Bretèche–Tenenbaum:
+\[
+\Psi(z,y;q,a)\sim
+ \frac{\Psi(z,y)}{q}
+ \prod_{\ell\mid q,\ \ell\ {\rm prime}}
+ \frac{1-\ell^{-\alpha(z,y)}}{1-\ell^{-1}}
+ \qquad ((\log z)^2<y\le z,\ 2\le q\le y^2,\ (a,q)=1,\ \log z/\log q\to\infty).
+\tag{20}
+\]
+The product is at most one. Reduce a compatible phase as before with \(T'=d/\gcd(d,M)\), \(g=\gcd(a,T')\), \(q=T'/g\). Unless \(g\) is smooth there is no contact; otherwise \(z=2x/g\) satisfies the hypotheses of (20), with \(q=1\) handled trivially. We have \(\alpha(2x,y)=1-O(\log L/Y)\); since \(g\le d\le\exp(C_0Y/\log L)\), the factor \(g^{1-\alpha(2x,y)}\) is bounded by a constant depending only on \(C_0\). The contact count is therefore
+\[
+ \ll_{C_0} S g^{-\alpha(2x,y)}/q
+ =O_{C_0}(S/T')\ll_{C_0} S/b.
+\]
+The sum over \(p>P_0\) is \(o(S)\) by the assumed anchor convergence. This argument does not require any counting estimate by rank. When \(Y/(\log L)^2\to\infty\), the additional rank horizon grows faster than every fixed power of \(\log X\).
+
+As a separate immediate observation about the original power-family extension in §11, its two hypotheses are redundant for a weaker endpoint exponent: \(\sum_p b^{-\beta}<\infty\) by itself implies \(\sum_p d^{-\beta}<\infty\) (as \(b\le d\)), hence \(N_{\cal C}(D)=o(D^\beta)\). One can use \(\rho=\beta\) there. A sharper independent rank-counting exponent can of course improve that endpoint.
