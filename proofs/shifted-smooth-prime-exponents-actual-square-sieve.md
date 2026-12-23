@@ -950,3 +950,5 @@ uniformly in (34); fixed \(O(\log L)\) logarithmic factors are absorbed into the
                   \exp\!\left[-\tfrac14(1-\log2)a u\right]\right).
 \]
 The polynomial factor \(y+1\) has been absorbed since \(a u\gg L/Y^4\). Summing (27) over these dyads costs \(o(X^\rho)\), hence \(o(S)\). This completes the proof of (32)–(33) with the same endpoint horizons. The squarefree-\(m\) and finite prime-exclusion conclusion uses only the limit \(\alpha\to\rho>1/2\) and total deletion \(o(S)\), so remains unchanged.
+
+The [rough critical successor extension](shifted-rough-critical-successor-screens.md) imposes any internal prime gap up to a cutoff \((\log X)^\nu\), \(0<\nu<A/2\), and squarefree large-prime successor parts at the exact critical window (32), with the same ordinary horizons and additional summable-anchor screens.
