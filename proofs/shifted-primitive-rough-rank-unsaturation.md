@@ -1076,3 +1076,56 @@ For endpoints through D, all low-rank bands cost \(X^{(1+\tau)/2+o(1)}=o(S)\) or
 \(O(D/[L(\log L)^{C^2/2}])\) or \(O(D/[L\log L(\log\log L)^{\Lambda+1/2}])\), using \(V\asymp\log L\). The remainder and large-index estimates are smaller or \(o(S)\), respectively \(o(S_j)\), by the same strict polynomial margins of Section 13. Thus (63)–(64) follow for the integer anchor.
 
 On each prime-constrained anchor the small-b Dirichlet-GRH transfer of Section 13 gives the same \(O(\beta)+o(1)\) normalized loss. On \(X^\epsilon<b\le S/2\) (here \(\epsilon\) may be taken as any sufficiently small fixed exponent for the prime AP error), apply the identical high-range Brun--Titchmarsh harmonic-denominator argument; (70) now gives normalized total losses \(O((\log L)^{1-C^2/2})\) or \(O((\log\log L)^{-\Lambda-1/2})\), both \(o(1)\). Larger b and nonreduced classes are supplied by the endpoint count. As before \(\beta\) can be chosen sufficiently small to preserve the previous positive margin, all ordinary screens, and the linked-prime high-rank screens. The improved bounds arise from choosing a suitable compressed-rank decomposition with a quantitative penalty for the very small sieve threshold; they still do not assert an unrestricted actual singleton-square exclusion.
+
+## 15. Arbitrary prime powers and a complementary large smooth-component branch
+
+The adaptive decomposition of Section 14 has two useful additional consequences. The first removes all restrictions on the exponents of the prime factors being counted. The second removes the factor-count restriction altogether when the compressed rank has a large component made of sufficiently small primes. Both retain arbitrary \(h=e_s\le P_0^\beta\), polynomial \(i\le d^\tau\) for \(\tau<1/3\), and the \(O(\beta)+o(1)\) loss on the same anchor and its two separate prime-constrained variants, under the named ERH. As before take sufficiently small \(\beta\) to combine with earlier positive margins.
+
+### 1. Distinct small prime factors instead of factors with multiplicity
+
+The conclusions (63)–(64) hold when \(\Omega(b)\) is replaced by \(\omega(b)\), the number of **distinct** prime factors of b. In fact it suffices to bound the number of distinct primes in the full component of b supported on primes \(\le y_0=B^\epsilon\), where \(B<b\le2B\) is its dyadic band and \(\epsilon>0\) is the fixed small sieve parameter of Section 14. The rest of b is unrestricted. The thresholds are the same \(R(b)\), respectively \(R_\Lambda(V(b))\).
+
+Indeed the adaptive cutoff and greedy augmentation in Section 14 do not rely on any factor-count bound: the cutoffs terminate when they fall below \(P_0\). All selected m are divisors of the full \(y_0\)-smooth component of b. Now mark a positive prime-power exponent by a **single** variable w, irrespective of the size of that exponent. In the tilted harmonic sum of Section 14 put \(r_\ell=\ell^{v}/\ell\) with \(v=1/\log y\) or zero as appropriate, and \(c_\ell=\ell/(\ell-2)\). The exact local generating series marking \(\omega(m)\) is
+\[
+                   1+w\,\frac{c_\ell r_\ell}{1-r_\ell}.
+\]
+It is coefficientwise bounded by \(\exp(w\,c_\ell r_\ell/(1-r_\ell))\). Thus the entire product is coefficientwise dominated by \(\exp(w W'')\) where
+\[
+                   W''=\sum_\ell c_\ell r_\ell/(1-r_\ell)
+                                  \le\log u+O(1).
+\]
+The latter bound holds just as for \(W'\) of Section 14, since the added denominator changes the sum by \(O(\sum\ell^{-2})\), using \(r_\ell\ll1/\ell\) uniformly. Consequently the exact same partial-exponential sum (68), its Chernoff and Stirling bounds, and the adaptive log-size penalty (67) all apply, even when m has arbitrarily large prime exponents. The endpoints and prime transfers are unchanged.
+
+For a fixed bound \(r\) on the number of these distinct small-prime factors the same argument instead bounds their harmonic sum by \(O_r((1+\log u)^r)\). This gives the relative loss \(O_r(\beta)+o(1)\) through \(D=o(S L^2/(\log L)^{r+1})\), and the corresponding \(S_j\) horizon. The exponent \(r+1\) is a conservative bound, because the selected m may share a partially selected prime factor with the remaining q; unlike (51), \(\omega(m)\) need not be at most \(r-1\).
+
+### 2. Large small-prime component with no factor-count restriction
+
+Use the fixed \(\lambda,\epsilon\) of Section 14, with \(0<\lambda<1/2\), and put \(c_0=\lambda/(4\epsilon)\). Fix any \(\Delta>1\). In a dyadic band \(B<b\le2B\), \(V=1+\log^+(\log B/\log P_0)\), require that the product of all the full prime powers in b at primes
+\[
+                    \ell\le B^{\lambda/(8\Delta\log(2V))}
+\]
+exceed \(B^\lambda\). Impose **no** condition on \(\Omega(b)\) or \(\omega(b)\) and no further restriction on prime factors of b. All such actual contacts can be deleted with relative loss \(O_\Delta(\beta)+o(1)\) through
+\[
+                         d\le D=o(S L(\log L)^\Delta),                   \tag{71}
+\]
+with \(S_j\) replacing S on the prime-constrained variants.
+
+For large V define
+\[
+        J=\left\lceil\log_2\left((2\Delta/c_0)\log(2V)\right)\right\rceil .
+\]
+Here \(\log_2\) in the definition of J denotes logarithm to base 2, not iteration. For sufficiently large V it is a positive integer. The adaptive cutoff \(y_{J-1}=B^{\epsilon 2^{-(J-1)}}\) from Section 14 is at least \(B^{\lambda/(8\Delta\log(2V))}\), by \(2^{J-1}<(2\Delta/c_0)\log(2V)\). The large-component hypothesis therefore forces \(m_{J-1}>B^\lambda\), so the actual selected j satisfies \(j\ge J\). Apply the Rankin penalty (67), but now sum the harmonic m weights with **no** factor-count cutoff. This is just the full tilted Euler product at w=1; its logarithm is bounded by \(W'+O(1)\le\log u+O(1)\), so it is \(O(u)\) uniformly. Hence the sum of the adaptive costs (66) over eligible j carries the extra factor
+\[
+             \sum_{j\ge J}2^j e^{-c_0 2^j}
+                    \ll \exp(-c_0 2^J/2)\ll V^{-\Delta}.
+\]
+This follows by summing the rapidly decreasing geometric-exponential tail (with a fixed constant for the finitely many small indices). For bounded V take all j and the same full harmonic Euler product: the cost is \(O(u)\), which is also \(O_\Delta(u V^{-\Delta})\) on that bounded range.
+
+Summing (66) over unrestricted h and the polylog index range as in (56) now gives the band main count
+\[
+                       O_\Delta\left(\frac{B\log(2H_0)}{t t_0}
+                                                       V^{-\Delta}\right).
+\]
+The uniform absolute error estimate is unchanged, including the harmless extra logarithmic factor for the cutoffs. The normalized harmonic sum is \(O(\beta)+o(1)\) because \(\int_1^\infty V^{-\Delta}\,dV\) converges. The larger polynomial-i tail is unchanged. Summing the high-rank endpoint bands through D gives \(O(D/[L(\log L)^\Delta])\), and the same previous low-rank count and power-saving absolute errors apply. The prime-anchor high-period Brun--Titchmarsh transfer costs normalized \(O((\log L)^{1-\Delta})=o(1)\); all other prime recurrence and endpoint arguments are identical to Sections 13–14. This proves (71).
+
+In this complementary branch, the smoothness threshold on the large compressed-rank component is a subpower of b with logarithmic exponent of order \(1/\log(2V)\), not a fixed power of \(\log b\). Thus the branch is not confined to extremely small prime factors. It is a genuine additional sieve that does not rely on a lower-tail factor-count hypothesis. Neither it nor the distinct-factor variant makes an assertion about the remaining unrestricted ranks or arbitrary indices.
