@@ -429,3 +429,12 @@ Both factors were certified prime. Together with the previously known factors th
 \]
 
 Both factors are prime. They complete row 94 together with the known factors; rows 95–100 had separate exact factorizations. The new [100-row static ECPP checker](../checks/factorial-c138639817875610655890691436317-rows-100-ecpp.gp) verifies **every row 1 through 100** for the same fixed shift, with 364 distinct row prime factors, 275 stored primality certificates, and permanent internal-prime clearance. Python verified every exact product and absence of repeated factors; PARI/GP 2.17.2 executed the full static checker. The committed bytes matched on readback; SHA-256 `89c3ef6b4df82cd2d56522651d96031bbbe82ddaaf73ad0bfba319fd0aadb029`. Row 101 still has the unresolved 108-digit residual `211760152862868102482888041233535170883819025896677659648322588695208658676489927114252421149704759895845039`. This is an exact finite certificate, not a claim of squarefreeness beyond 100 or a solution of the fixed-shift problem.
+
+**Extension to 101 consecutive rows (23 December, 04:00 UTC pass).** The 108-digit remaining composite at row 101 was exactly factored by CADO-NFS from 8,026,514 raw relations; the merged matrix had 264,297 rows and 25,568,795 nonzero entries. Its two prime factors are
+
+\[
+1083888755370636863818356184455211416619\quad\text{and}\quad
+195370744288657651529821384611868547781976897858887209695006208823181.
+\]
+
+Together with the previously known prime `10397416747364630377` and small factors, this gives the complete squarefree row. The new [101-row static ECPP checker](../checks/factorial-c138639817875610655890691436317-rows-101-ecpp.gp) verifies **every row 1 through 101** for the unchanged fixed shift, with 370 distinct row prime factors, 279 stored primality certificates, and permanent internal clearance. Python verified all exact products and distinctness; PARI/GP 2.17.2 executed the static checker. The committed bytes were verified, SHA-256 `b609a554a778a32d223e2295de682b2f9f7ae14b92aa21bc70579b56798e2b42`. Row 102 has an unresolved 111-digit residual `978077359411385108681719224906088040875498740966105538984881280683575394533143384122660084696465224485064741753`. This is a finite extension, not a squarefree-infinitude theorem.
