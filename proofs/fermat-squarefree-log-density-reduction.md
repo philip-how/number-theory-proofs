@@ -142,3 +142,43 @@ We now construct \(N|S|\) finite sublists of ranks in succession, with one subli
 The intersection of the multiples sets of the \(N|S|\) finite sublists is periodic and has relative natural density greater than \(1-\varepsilon/2\) by the union bound on their complements. In each row of this intersection choose one rank from every sublist and its designated owner. The construction gives pairwise coprime ranks, and all the other roughness conditions. No two owners can coincide because the exact order fixes both its dyadic color and its odd rank. An earlier owner cannot divide a later rank by the imposed coprimality, while a later owner exceeds its own rank, which exceeds every earlier rank, so it cannot divide an earlier rank either. Removing the exceptional intrinsic-extra-depth rows from (8) leaves relative lower natural density at least \(1-\varepsilon\), with LTE ensuring the claimed native depth. Since the event in the assertion is fixed by \(S,N,T_0,P_0\) (not by \(\varepsilon,T\), or the sublists), letting \(\varepsilon\downarrow0\) proves its relative natural density one.
 
 If the global logarithmic density in (2) is zero, every nonnegative \(L_s\) is zero, which gives the last assertion on squarefree-seed colors. Even this strong multiple-contact consequence does not prove a contradiction for true high-index Wieferich owners; the fixed-shift squarefree-infinitude question remains open.
+
+
+## 5. Removing exceptionally deep true Wieferich owners
+
+*Added 23 December 2026. This applies the published one-base instance of [Jaswal, Theorem 1.4](https://arxiv.org/pdf/2612.21348) to the actual rank-height relation. The result only removes extremely deep owners and does not constrain native depth two.*
+
+Write \(h_p=v_p(2^{p-1}-1)\). If \(p\) is an actual owner of color \(s\) and rank \(d_p\), LTE gives
+\[
+              h_p\log p\le\log(2^{2^s d_p}+1)\ll_s d_p .
+              \tag{9}
+\]
+For every fixed \(\eta<1/3\), the distinct odd ranks of true prime owners satisfying
+\[
+                        h_p\ge\frac{p^{2/3}}{(\log p)^\eta}
+                        \tag{10}
+\]
+have summable reciprocals. The same holds at the logarithmic boundary if instead
+\[
+              h_p\ge\frac{p^{2/3}(\log\log p)^\rho}{(\log p)^{1/3}},
+              \qquad \rho>2/3
+              \tag{11}
+\]
+(with sufficiently large primes understood; any finite initial conditions are harmless).
+
+Indeed the one-base case of Jaswal's theorem states, uniformly over dyads \(P<p\le2P\) and large depth \(H\) at the fixed base 2,
+\[
+                   \sum_{h_p\ge H}\log p
+                     \ll P \sqrt{\frac{\log(2+H)}{H}} .
+\]
+For (10) the dyadic threshold is \(H\asymp_\eta P^{2/3}(\log P)^{-\eta}\), so the number of such primes in the dyad is \(\ll_\eta P^{2/3}(\log P)^{\eta/2-1/2}\). Each corresponding rank has \(d_p\gg_s H\log P\) by (9). Consequently the dyadic reciprocal sum, even counting ranks with multiplicity, is
+\[
+                 \ll_{s,\eta}(\log P)^{-3/2+3\eta/2}.
+\]
+The exponent is less than \(-1\) exactly when \(\eta<1/3\), proving summability over dyadic \(P\). For (11), put \(H\asymp_\rho P^{2/3}(\log P)^{-1/3}(\log\log P)^\rho\); the same calculation gives the summable dyadic bound
+\[
+                 \ll_{s,\rho}(\log P)^{-1}(\log\log P)^{-3\rho/2}.
+\]
+The reciprocal tails of either list tend to zero (and, more explicitly, for \(d_p>T\) they are \(O_{s,\eta}((\log T)^{-1/2+3\eta/2})\) and \(O_{s,\rho}((\log\log T)^{1-3\rho/2})\), respectively, since \(p>2^{s+1}d_p\)). The corresponding rank-multiples avoidance sets therefore have natural density and are positive whenever all ranks under consideration exceed one, by the summable-tail and product arguments above.
+
+Consequently, in any squarefree-seed color of zero logarithmic squarefree density, one can require the residual actual Wieferich owners not only to have the high index of §4 but also to lie **below** either of the depth thresholds (10) and (11): the list of these remaining owner ranks alone must still be Behrend. Indeed each removed list has positive logarithmic avoidance density and finite CRT association preserves positivity on their intersection if the remaining list were also avoidable with positive logarithmic density. The multiple-contact conclusion of §4 likewise applies with this additional bound on the chosen native depths by starting its finite sublist construction from the now-pruned Behrend list. No estimate here rules out a single true owner of native depth two, which remains the central unresolved case.
