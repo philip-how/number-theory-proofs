@@ -5,11 +5,11 @@
 Write \(\log_i\) for iterated natural logarithms. Fix a positive integer \(R\), \(\varepsilon>0\). For every sufficiently large \(J\), there are \(\gg J^{1-\delta-\varepsilon}/\log J\) prime integers \(j\in[J,J+J^{1-\delta}]\), \(j\equiv1\pmod R\), such that all integers \(1+ka^j\) with \(a\ge2,k\ge1,1+ka\le T\) are composite, in either range:
 \[
 \begin{array}{lll}
-0\le\delta<5/22,& T=\lfloor c\log J\,\log_2J/\log_3J\rfloor;\qquad &(1)\\
+0\le\delta<1/4,& T=\lfloor c\log J\,\log_2J/\log_3J\rfloor;\qquad &(1)\\
 0\le\delta<5/12,& T=\lfloor c(\log J)^{1/3}(\log_2J)^{2/3}/\log_3J\rfloor. &(2)
 \end{array}
 \]
-The positive \(c\) depends on the chosen tolerances and \(R\). This improves the previous full superlogarithmic screen's interval limit \(\delta<5/37\), and gives a smaller but full screen in still shorter intervals. No exceptional prime is omitted from the anchors.
+The positive \(c\) depends on the chosen tolerances and \(R\). This improves the previous full superlogarithmic screen's interval limit \(\delta<5/37\) (and the \(\delta<5/22\) obtainable with the uniform \(12/5\) density exponent alone), and gives a smaller but full screen in still shorter intervals. No exceptional prime is omitted from the anchors.
 
 At each selected \(j\), every prime \(p\) having \(r^j\mid p-1\), for any prime \(r\), satisfies \(p-1>(T-1)r^{j-1}\). In particular this applies to every primitive factor of \(\Phi_{2^{s+1} r^j}(2)\), for every \(s\ge0\) and odd prime \(r\), without a menu-size restriction.
 
@@ -19,11 +19,15 @@ The analytic inputs are the ordinary log-free zero-density bound, the exceptiona
 \[
 N_q(\sigma,U)\ll_\zeta(qU)^{A(1-\sigma)},\qquad A=12/5+\zeta.\tag{3}
 \]
-There is at most one simple exceptional real zero \(\beta_1\) in the usual narrow region. Write \(\nu=\min\{1,(1-\beta_1)\log(qU)\}\) if it exists, and \(\nu=1\) otherwise. Jutila's repulsion, as quoted in (2.3) in that paper, says, for \(\sigma>5/6\), that there are no nonexceptional zeros with real part at least \(\sigma\) and ordinate magnitude at most \(U\) if
+For \(\sigma\ge4/5\) we also use Jutila’s sharper fixed-modulus estimate [On Linnik’s constant, Math. Scand. 41 (1977), 45–62, Theorem 1, (1.7)](https://journals.msp.org/mscand/article/download/1943/1942/1974):
+\[
+ N_q(\sigma,U)\ll_\zeta(qU)^{A_1(1-\sigma)},\qquad A_1=2+\zeta,\quad 4/5\le\sigma\le1.\tag{3a}
+\]
+There is at most one simple exceptional real zero \(\beta_1\) in the usual narrow region. Write \(\nu=\min\{1,(1-\beta_1)\log(qU)\}\) if it exists, and \(\nu=1\) otherwise. Jutila's repulsion, as quoted in Thorner and Zaman (2.3), says, for \(\sigma>5/6\), that there are no nonexceptional zeros with real part at least \(\sigma\) and ordinate magnitude at most \(U\) if
 \[
  \nu<\tfrac18(6\sigma-5)(qU)^{-(2+\zeta)(1-\sigma)/(6\sigma-5)}.\tag{4}
 \]
-The same paper (1.2) with exponent \(1/2\), and (2.4), give respectively the effective lower bound \(\nu\gg q^{-1/2}\) and a zero-free gap for nonexceptional zeros up to height \(U\),
+Thorner and Zaman (1.2) with exponent \(1/2\), and (2.4), give respectively the effective lower bound \(\nu\gg q^{-1/2}\) and a zero-free gap for nonexceptional zeros up to height \(U\),
 \[
  \omega_V\ge \frac{c_V}{\log q+(\log U)^{2/3}(\log^+\log U)^{1/3}},\tag{5}
 \]
@@ -58,13 +62,19 @@ Suppose first \(q\le x^\eta\) for small fixed \(\eta>0\), and set \(b=\delta+\th
 \]
 Indeed integrate \(x^{\sigma-1}N_q(\sigma,U)\) against \(\log x\) from 0 to \(1-\omega\) and add \(x^{-1}N_q(0,U)\). The tail \(|\gamma|>U\) in \(S\) is \(O(x^{-2})\) upon taking \(m\) sufficiently large depending on \(\theta,A,b\): dyadic blocks have at most \(O((q2^{v+1}U)^A)\) zeros by (3), while \(1+2^vUh/x\gg 2^vx^\theta\). This proves (8) also for \(S\), with an added \(O(x^{-2})\).
 
-### Superlogarithmic modulus scale: why the full interval exponent improves to \(5/22\)
+### Superlogarithmic modulus scale: why the full interval exponent improves to \(1/4\)
 
-Assume \(\delta<5/22\). Choose \(\theta,\zeta>0\) very small, and then small \(u_*\in(0,1/6)\), so that for some \(\tau\in(0,1)\) and all sufficiently small \(\eta>0\) one has
+Assume \(\delta<1/4\). Choose \(\theta,\zeta>0\) very small, and then small \(u_*\in(0,1/6)\), so that for some \(\tau\in(0,1)\) and all sufficiently small \(\eta>0\) one has, with \(B_1=1-A_1 b\),
 \[
- \frac{(1-\tau)(1-A b)(1-6u_*)}{(2+\zeta)b}>1.\tag{9}
+ \frac{(1-\tau)B_1(1-6u_*)}{(2+\zeta)b}>1.\tag{9}
 \]
-This is possible since the limiting strict inequality is \((1-(12/5)\delta)/(2\delta)>1\) for positive \(\delta<5/22\); for \(\delta=0\) choose any sufficiently small positive \(b\).
+This is possible since the limiting strict inequality is \((1-2\delta)/(2\delta)>1\) for positive \(\delta<1/4\); for \(\delta=0\) choose any sufficiently small positive \(b\). Notice \(B=1-Ab>0\) still holds.
+
+Refine (8) by splitting the zeros at \(\sigma_0=1-u_*>4/5\). For those with \(\Re\rho<\sigma_0\), integrate (3) only up to \(\sigma_0\); their contribution is \(O_{A,B}(e^{-Bu_*\log x})\). For those with \(\Re\rho\ge\sigma_0\), use (3a) and integrate from \(\sigma_0\) up to \(1-\omega\), adding the lower endpoint term \(x^{\sigma_0-1}N_q(\sigma_0,U)\); this is \(O_{A_1,B_1}(e^{-B_1\omega\log x})\). If \(\omega>u_*\) the latter sum is empty. Including the same tail as in (8), we obtain
+\[
+ S\ll e^{-B_1\omega\log x}+e^{-Bu_*\log x}+O(x^{-2}).\tag{8a}
+\]
+Choose \(\eta\) small enough that \(Bu_*>\eta/2\); division of the second and third terms by \(\nu\gg x^{-\eta/2}\) then gives \(o(1)\).
 
 If an exceptional zero exists, a nonexceptional zero of gap \(u=1-\Re\rho\le u_*\) forces, by the contrapositive of (4),
 \[
@@ -76,13 +86,13 @@ Let \(\nu_\zeta>0\) be the sufficiently small fixed threshold for the repulsion 
 \]
 Indeed (10) follows directly for gaps at most \(u_*\); for larger gaps the bound still holds upon choosing \(\eta\) small enough, since \(\log(1/\nu)\le\tfrac12\eta\log x+O(1)\) and \(\log(qU)\ge(\delta+\theta)\log x\). When there is no exceptional zero set \(\omega_R=0\), \(\nu=1\).
 
-For all sufficiently large \(x\), (5) implies \(\omega_V\log x\ge c_V/(2\eta)\). Take \(\omega=\max(\omega_V,\omega_R)\) in (8), and bound this maximum below by \(\tau\omega_V+(1-\tau)\omega_R\). Since \(\log(qU)\le b\log x\), writing \(s=(1-\tau)B c_*/b>1\) by (9) yields
+For all sufficiently large \(x\), (5) implies \(\omega_V\log x\ge c_V/(2\eta)\). Take \(\omega=\max(\omega_V,\omega_R)\) in (8a), and bound this maximum below by \(\tau\omega_V+(1-\tau)\omega_R\). Since \(\log(qU)\le b\log x\), writing \(s=(1-\tau)B_1 c_*/b>1\) by (9) yields
 \[
- \frac S\nu\ll_{f,A,B,u_*,\tau}
- e^{-B\tau c_V/(2\eta)} e^{s C_*}\nu^{s-1}+O(x^{-2}/\nu)
+ \frac S\nu\ll_{f,A,A_1,B,B_1,u_*,\tau}
+ e^{-B_1\tau c_V/(2\eta)} e^{s C_*}\nu^{s-1}+o(1)
  \ll e^{-c/\eta}+o(1).\tag{11}
 \]
-For the first inequality use \(e^{-s(\log(1/\nu)-C_*)_+}\le e^{s C_*}\nu^s\). All fixed parameters precede choosing \(\eta\); the constants in (8) can be taken uniform for sufficiently small \(\eta\), as \(B\) is bounded below and the tail exponent \(m\) can be fixed using a common maximum \(b\). Choose \(\eta\) so small that the error (11) in (7) is at most half the lower main term, and \(1-\delta-3\eta/2>1/2\). This proves, after removing prime powers and dividing by \(\log x\), the lower bound
+For the first inequality use \(e^{-s(\log(1/\nu)-C_*)_+}\le e^{s C_*}\nu^s\). All fixed parameters precede choosing \(\eta\); the constants in (8a) can be taken uniform for sufficiently small \(\eta\), as \(B,B_1\) are bounded below and the tail exponent \(m\) can be fixed using a common maximum \(b\). Choose \(\eta\) so small that the error (11) in (7) is at most half the lower main term, and \(1-\delta-3\eta/2>1/2\). This proves, after removing prime powers and dividing by \(\log x\), the lower bound
 \[
  \gg \frac{h}{q^{3/2}\log x}\ge \frac{x^{1-\delta-3\eta/2}}{O(\log x)}
 \]
