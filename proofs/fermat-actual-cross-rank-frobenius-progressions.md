@@ -105,4 +105,34 @@ Under a hypothetical eventual square-owner cover in a fixed squarefree seed colo
 \]
 or all but finitely many of those parents are simultaneously Wieferich to base \(2\) and the next Fermat seed \(2^{2^{s+1}}+1\). In the first case, choose the next color \(t=s+1\); by (6) each selected parent has an active class at depth one, and the above CRT produces a prime progression whose actual primitive layers are generators in the product of their degree-\(p(r)^{h(r)-1}\) fields. This is a consequence of the whole-cover hypothesis involving actual factors, not independent random residue assumptions. It does not contradict either alternative. In particular a synchronized row may have ordinary factors supplying the active coordinates while its square owner is split in some or all parent fields.
 
+## 4. A distinct reciprocal power-character test that can force ordinary factors
+
+There is also an elementary residue-symbol test which, unlike the odd-\(p\) digit, automatically removes even-depth square owners from a quadratic test. This test and the progression transfer of §1 work unchanged for an actual Wieferich parent of **any** even rank \(d\), not necessarily a prime-power odd rank; only the special norm evaluation in §2 needs that prime-power shape.
+
+As before fix the destination base \(A=2^{2^t}\), \(m=\operatorname{ord}_p(A)>2\). Suppose a prime \(\ell\mid m\) does not divide \((p-1)/m\). Take a character \(\chi\) of order \(\ell\) on \(\mathbb F_p^\times\). For reduced \(u\bmod m\) put
+\[
+           S(u)=\chi\!\left((1+A^u)/(1+A)\bmod p\right).
+\]
+Then
+\[
+                   S(u)/S(-u)=\chi(A^u)\ne1.                \tag{9}
+\]
+Indeed \(1+A^{-u}=(1+A^u)/A^u\), and the condition on the index says that an element of order \(m\) has nontrivial \(\ell\)-symbol; the reduced exponent preserves this. Reciprocal classes are distinct, so at least half of the reduced classes have \(S(u)\ne1\). For such a class and every sufficiently large prime \(R\equiv u\bmod m\), the actual factorization (2) gives
+\[
+                       \prod_{q\mid C_{t,R}}\chi(q)^{e_q}
+                             =S(u)\ne1.                     \tag{10}
+\]
+If **every actual square owner of that row has depth divisible by \(\ell\)**, then its contribution to (10) is one, so at least one actual valuation-one ordinary primitive prime \(q\) must have \(\chi(q)\ne1\). In particular the quadratic case forces a true ordinary nonsquare factor whenever all repeated depths are even, including the hypothetical single depth-two owner. Without the divisibility assumption the test distinguishes only a nontrivial factor symbol whose multiplicity is not divisible by \(\ell\).
+
+For \(\ell=2\) and \(t=0\), an odd tame parent index implies that \(\chi(2)=-1\), so exactly one of each reciprocal pair has \(S=-1\). Moreover the odd-\(p\) logarithm in (1) has the same value at those two classes. Thus for every active logarithm pair, one of the two classes simultaneously gives the exact nontrivial Frobenius order from §1 and a quadratic nonsquare product (which must be supplied by an ordinary factor if repeated depths are even).
+
+For a concrete **actual** W parent take \(p=1093\), order \(364\), index \(3\), depth \(h=2\), destination \(t=0\). Direct exact modular exponentiation in its \(144\) reduced classes modulo \(364\) gives \(142\) nonzero companion differences modulo \(p^2\) (in first Fermat-quotient coordinates), exactly \(72\) with quadratic symbol \(-1\), and \(71\) satisfying both tests. For example \(u=9\) gives
+\[
+ q_{1093}\!\left((1+2^9)/3\right)=602,\qquad
+ (\, (1+2^9)/3\, /1093)=-1
+\]
+where the quotient is evaluated as a unit modulo \(1093^2\), respectively modulo \(1093\). Consequently for every sufficiently large prime \(R\equiv9\bmod364\), the actual integer \((2^R+1)/3\) has these same two character coordinates. Every such row with even repeated depths must possess a valuation-one primitive factor \(q\) nonsquare modulo \(1093\), irrespective of the height of its actual square owner. This example uses the known authentic owner of \(2^{182}+1\), whose odd rank \(91\) is composite.
+
+There is a finite quadratic synchronization especially clean at color zero. Suppose \(p_i\) are finitely many true W parents of orders \(2r_i^{j_i}\) with distinct odd rank primes \(r_i\) and odd indices. In the common color-zero destination, each reciprocal pair gives both signs for the quadratic normalized row character. Thus any prescribed sign vector at the \(p_i\) can be obtained by choosing the appropriate reciprocal classes and applying the Chinese remainder theorem (the dyadic parity condition is common). For every sufficiently large prime in the resulting progression, the vector of quadratic symbols is that prescribed vector. If the rows in question have even repeated depths, their ordinary primitive factors alone must supply the vector. In particular, if each such progression contains an even-repeated-depth row, the ordinary primitive-prime sign vectors, taken across these actual rows, span the entire binary coordinate space. This is a conditional ordinary-factor requirement, not an exclusion of the accompanying actual square owners.
+
 No known statement in this argument requires the factor selected by a nonzero parent Fermat quotient to be a base-2 Wieferich prime. Thus even if the row has a unique square owner, (3)–(4) give only the explicit square-owner/ordinary-factor dichotomy, not an exclusion. Neither the arbitrary singleton problem nor the fixed-shift squarefree-infinitude problem is solved.
