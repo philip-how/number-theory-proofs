@@ -2,7 +2,7 @@
 
 *AI-assisted partial result, 23 December 2026. These are deterministic target-sensitive restrictions on the actual quotient digits at every exterior prime-power owner, including unrestricted prime height. They do not assume distribution of factorial residues, and do not establish nonvanishing of arbitrary candidate factorial residues or fixed-shift squarefree infinitude.*
 
-Fix a nonzero integer \(c\). For a prime \(p>n\) and integer \(h\ge2\), put \(P=p^h\), \(Q_n=\lfloor n!/P\rfloor\). Use the actual mixed-radix quotient digits from exact division, as in [the polynomial-run theorem](factorial-mixed-radix-polynomial-runs.md):
+Fix a nonzero integer \(c\). For a prime \(p>n\) and integer \(h\ge2\), put \(P=p^h\), \(Q_n=\lfloor n!/P\rfloor\). Use the actual mixed-radix quotient digits from exact division, as in [the polynomial-run theorem](factorial-actual-cofactor-mixed-radix-complexity.md):
 \[
  Q_n=\sum_{j=1}^n d_j\, n!/j!,\qquad 0\le d_j<j.
 \]
