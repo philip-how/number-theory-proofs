@@ -208,3 +208,8 @@ The [interleaved wrapped checker](../checks/factorial-rich-avx512-wrapped-interl
 ### Fifteen surviving shifts extended to five million
 
 The [15-shift input](../checks/factorial-rich-tail-4m-to-5m-input.txt) was independently screened by both interleaved exact recurrences through every possible exterior row over the ten consecutive prime cutoff segments in `(4,000,000,5,000,000]`. The outputs matched byte for byte in every segment. Independent prime enumeration and exact summation of p−1 confirm the [segment counts](../checks/factorial-rich-tail-4m-to-5m-segments.txt): 65,367 primes and 294,094,983,480 prime-row pairs per shift. All fifteen remain clear, including the main 102-row shift and the 26-factor survivor. No claims about primes above the cutoff or fixed-shift squarefree infinitude follow.
+
+
+### Fifteen surviving shifts extended to six million
+
+The same [15 fixed shifts](../checks/factorial-rich-tail-5m-to-6m-input.txt) passed the complete exterior tail `(5,000,000,6,000,000]` at every possible row. Both exact interleaved modular recurrences produced byte-identical outputs on every one of the ten consecutive segments. Independent prime enumeration and summation of p−1 verify the [segment counts](../checks/factorial-rich-tail-5m-to-6m-segments.txt): 64,336 primes and 353,794,209,810 prime-row pairs per shift. All 15 candidates survive, including the 102-row shift and 26-factor survivor. Primes above the cutoff remain uncontrolled.
