@@ -373,3 +373,62 @@ To verify the larger endpoints, the same recurrence tail (11) is still power-neg
 For an additional common-Wieferich family with power-saving supporting rank count (13), the fixed-modulus rank-compression calculation of section 7 loses at most the factor \(M_X\) relative to its tuple weight. The tail \(\sum_{d>D_0}1/\varphi(d)\ll D_0^{\rho-1+o(1)}\) compensates that loss if \(D_0=(\log X)^A\) for any fixed \(A>\kappa/(1-\rho)\). Thus these same rows can also clear the additional family above the growing rank cutoff \(D_0<d\le X^{1/\rho-\epsilon}\), by the small-rank weighted bound and the power-saving raw large-rank deletion. This does not screen that family at all ranks below \(D_0\), except the universal explicitly small-prime screen and any other menu already covered.
 
 No growing modulus beyond this polylogarithmic range is claimed: the signed mean-value error used in the construction supplies arbitrary logarithmic savings, not arbitrary power savings relative to a much sparser progression.
+
+
+
+## 9. Integer exponent rows: arbitrarily small smoothness and a logarithmic small-prime screen
+
+On integer exponent rows one can dispense with prime mean-value theorems entirely, allowing an even stronger explicit smoothness and local screen. Fix any \(0<\beta_3<1\) and \(0<\kappa_3<\min(\beta_3/3,1/4)\). Choose a fixed slack \(\sigma\) with \(3\kappa_3<\sigma<\min(\beta_3,1-\kappa_3)\). Put
+\[
+   P_0=\lfloor\kappa_3\log X\rfloor,\qquad
+   M_X=\operatorname{lcm}(1,\ldots,P_0)=X^{\kappa_3+o(1)} .
+\]
+Use finitely many fixed disjoint prime exponent slots as in section 7, all with \(0<a_i<b_i<\beta_3\), but now arrange
+\[
+ \Theta_+=\sum b_i=1-\kappa_3-\sigma,\qquad
+ \max(0,1-\kappa_3-\beta_3)<\Theta_-=\sum a_i<\Theta_+ .
+\]
+This is possible by taking sufficiently many narrow slots. The prime slots are automatically coprime to \(M_X\) for large \(X\): the primes dividing \(M_X\) are at most \(P_0\), whereas every slot prime is at least \(X^{a_i}\). No stronger bound on the size of \(M_X\) relative to an individual slot prime is needed.
+
+Write \(Q=M_X\prod m_i\), with the same unique representations and bounded number of such divisors per integer \(n+1\). Consider integer rows \(X<n\le2X\) with \(Q\mid n+1\). Automatically \(P^+(n+1)\le X^{\beta_3}\) for large \(X\): \(M_X\) is supported below \(P_0\), the slots are below \(X^{\beta_3}\), and \((n+1)/Q\le X^{1-\kappa_3-\Theta_-+o(1)}<X^{\beta_3}\). The tuple count is
+\[
+ \sum_Q \bigl(X/Q+O(1)\bigr)
+   =(1+o(1))\frac{X}{M_X}
+                 \prod_i\log(b_i/a_i)
+   =X^{1-\kappa_3+o(1)} .
+\]
+The endpoint sum is negligible, since the number of slot products is at most \(X^{\Theta_+}\) and \(\Theta_+<1-\kappa_3\). This argument needs no well-factorability or prime distribution in arithmetic progressions.
+
+Choose a fixed \(\delta_3\) and \(\xi_3\) with
+\[
+           3\kappa_3/2<\delta_3<\sigma/2,\qquad
+           0<\xi_3<\sigma .
+\]
+As above the small-prime screen \(n\equiv-1\bmod M_X\) excludes every actual square owner \(p\le P_0\) of either sign. For an ordinary \(P_0<p\le X^{\delta_3}\), \(T=pd\), the combined modulus is at most \(QT\le X^{1-\sigma+2\delta_3+o(1)}<X\). Thus each compatible integer pair count is bounded by \(X/\operatorname{lcm}(Q,T)+1\le2X/\operatorname{lcm}(Q,T)\), with no Brun–Titchmarsh or prime-row restriction. Since \(b_c\mid d/\gcd(d,Q)\), this costs \(O(X/(Q p b_c))\) for \(p\nmid Q\) and \(O(X/(Qb_c))\) for \(p\mid Q\). The latter loses the factor \(p\), but exactly as before the reciprocal tuple weight of \(p\mid Q\) is \(O(1/(M_Xp))\): for \(p>P_0\) it must equal one slot prime. Summing the total count over both signs and \(p>P_0\) costs
+\[
+           O(X/M_X)\sum_{c=\pm3}\sum_{p>P_0}1/(p b_c)
+                         =o(X/M_X).
+\]
+The prime tail converges since \(b_c\gg\log p\). For any prescribed common-Wieferich anchor family with \(\sum_p1/b_c<\infty\) (a slightly weaker requirement here than (1)), the same integer argument costs \(o(X/M_X)\) for \(d\le X^{\xi_3}\), using \(T=d\), \(Qd<X\) and the compressed period divisible by \(b_c\); the prime height is unrestricted. All constants are uniform in \(M_X\), which is already growing.
+
+After selecting surviving tuples, bounded multiplicity gives \(\gg X/M_X=X^{1-\kappa_3+o(1)}\) distinct actual integer exponent rows. For larger ordinary primes \(p>X^{\delta_3}\), recurrence costs \(O(X^{1-2\delta_3/3})=o(X/M_X)\) by (11) and the strict lower bound on \(\delta_3\). Endpoint prime counts then allow deletion of all actual ordinary owners in each of the following additional ranges, for every fixed \(\epsilon>0\):
+\[
+ \begin{array}{ll}
+ p\le X^{1-\kappa_3-\epsilon} , & \\
+ pd\le X^{(5/3)(1-\kappa_3)-\epsilon}, &\\
+ pd\le X^{2(1-\kappa_3)-\epsilon},&
+             \text{on the moderate residual-index menu.}
+ \end{array}
+\]
+The respective endpoint counts are \(o(X/M_X)\) by the prime upper bound, the rank-two period count, and the moderate-index Kummer period count.
+
+Hence for any fixed \(\beta_3>0\) any \(\kappa_3\) in the stated range yields \(X^{1-\kappa_3+o(1)}\) actual integer rows in \((X,2X]\) whose successor is \(X^{\beta_3}\)-smooth, with **every prime \(p\le\kappa_3\log X\)** screened at square depth simultaneously for both signs, the displayed ordinary-owner horizons, and the summable-anchor common-Wieferich rank screens. In particular every remaining actual owner of either sign satisfies \(P^+(\ell_c/k)\le X^{\beta_3}\) at all heights. This is an explicit sparse-row result rather than positive natural density, and no assertion is made about the unrestricted high owner tail or nonsummable common-Wieferich families.
+
+
+For comparison one may keep the small-prime screen \(M\) fixed instead, chosen after the convergent ordinary and specified common-Wieferich tails are small, just as in section 3. Take any fixed \(0<\beta_3<1\), choose \(0<\sigma<\beta_3\), and prime slots with \(1-\beta_3<\Theta_-<\Theta_+=1-\sigma\) (all \(b_i<\beta_3\)). The identical integer tuple count is then \(\asymp_M X\), with bounded multiplicity, residual factor automatically \(X^{\beta_3}\)-smooth. Choose \(0<\delta_3<\sigma/2\), \(0<\xi_3<\sigma\); modulus compression and the uniformly summable tails consume less than a fixed fraction of the tuple count when \(M\) is chosen after the small-prime cutoff. The power-saving ordinary recurrence tail above \(X^{\delta_3}\) and the endpoint bounds now delete \(o(X)\) rows for horizons
+\[
+ p\le o(X\log X),\qquad
+ pd\le o(X^{5/3}(\log X)^{5/3}),\qquad
+ pd\le o(X^2(\log X)^2)\quad\text{(moderate residual indices)}.
+\]
+Thus there is a fixed positive lower relative density of actual integer exponents with arbitrarily small fixed smoothness exponent \(\beta_3>0\) for \(n+1\), arbitrary fixed small-prime screens for both signs, the indicated ordinary owner screens, and the summable-anchor common-Wieferich screen \(d\le X^{\xi_3}\). This variant keeps the density but gives only a fixed small-prime screen, whereas the preceding logarithmically growing screen gives a smaller, explicit count. Neither controls the full high owner tail.
