@@ -139,3 +139,98 @@ Take H=floor(p^delta), d=floor(p^{1/4−delta/2−η}), K_1=floor(p^κ). These p
 Then (12) gives |E|≪ p^{1−κ}log p+p^{1+2κ+2delta+4xi−(1/4−delta/2−η)}. Both exponents are strictly below 1−delta. The distance-one bound has exponent 1/2+2xi+o(1)<1−delta (xi<1/16, δ<1/22). Thus there is a fixed η_1>0 with |E∪E_1|=O(p^{1−delta−η_1}). Delete each marked starting row j−1, once per distinct start, to remove every pair of occupied rows of separation≤H: if two such rows remained, the lower one would have been a marked start. Surviving occupied rows are spaced ≥H+1, giving at most p/(H+1)+1. This proves the pair-spacing assertion and corresponding local bound. For subpower menus, choose arbitrarily small fixed xi,delta arbitrarily close 1/22 as needed.
 
 All identities use actual j and j!, and the new reduction treats each rising-factorial gap through a single aggregate Frobenius defect, not h−1 separate finite logs. It controls wild digit concentration but does not assert uniformity inside a fixed ordinary residue fibre. The fixed-shift singleton square-owner problem therefore remains open.
+
+
+## 8. Moving polynomial shifts, without a splitting hypothesis
+
+The aggregate Frobenius defect also gives the same polynomial saving for factorial digits tested against arbitrary polynomial shifts of bounded degree, even when their roots lie in ramified extensions.
+
+Fix an integer D≥0. For each p let C_1,...,C_m be integer polynomials of degree at most D (allowed to depend arbitrarily on p, with no restriction on coefficient size or on splitting) and let τ_1,...,τ_m∈Fp be arbitrary. A physical row 0≤n<p is occupied if there exists i such that p∤C_i(n) and
+\[
+               q_p(n!)-q_p(C_i(n))=\tau_i.
+\tag{13}
+\]
+It is enough to specify the coefficients modulo p²; any integer lifts give the same tests. For any fixed 0≤xi<1/12, m≤p^xi, and fixed 0<delta<(1−12xi)/14, the number of occupied rows is
+\[
+                O_{D,\xi,\delta}(p^{1-\delta}).
+\tag{14}
+\]
+If N consecutive physical rows are selected, the count is at most \(2(3D+2)(N/(H+1)+1)+O_{D,\xi,\delta}(p^{1-\delta-\eta})\) for H=floor(p^delta) and fixed eta>0. Thus fixed or subpower menus have O_{D,epsilon}(p^{13/14+epsilon}) occupied rows. This includes every actual square contact \(p^2\mid n!+C_i(n)\) by taking τ_i=0: the shift is automatically a unit there because n! is a unit, and q_p(−C_i(n))=q_p(C_i(n)). It is only a necessary wild-digit condition.
+
+### 8.1. Normalized defects of rational functions
+
+For A,B∈Z[T] with nonzero reductions bar A,bar B, define over Fp the rational functions
+\[
+ L_A(T)=\frac{C_A(T)}{\bar A(T^p)},\qquad
+ L_{A/B}=L_A-L_B,\qquad
+ U_{A/B}(T)=\frac{\bar A'(T)}{\bar A(T)}
+                       -\frac{\bar B'(T)}{\bar B(T)}.
+\tag{15}
+\]
+Here C_A is the integral polynomial (2) reduced modulo p; bar A' is the derivative of the reduction. L depends on the selected polynomial lifts; there is no need for any uniqueness statement for a formal rational representation. If j is a physical unit at both A,B, (3), divided by their reduced values (bar A(j^p)=bar A(j), similarly B), gives exactly
+\[
+ q_p(A(j)/B(j))=L_{A/B}(j)+j U_{A/B}(j)q_p(j).
+\tag{16}
+\]
+Rational numbers on the left are p-adic units, with q_p defined mod p in the usual way and additive on products. At transcendental z, the denominators bar A(z^p),bar B(z^p) have derivative zero. Differentiating using (4) gives
+\[
+ \frac{d}{dz} L_{A/B}(z)
+   =\left[U_{A/B}(T)-\frac ZT U_{A/B}(Z)\right]_{T=z,Z=z^p}.
+\tag{17}
+\]
+In particular the formal derivative rational function has only finite simple T-poles, at noncancelled reduced roots and possibly zero. At each nonzero simple root contributed only by a numerator factor T+a the T-residue is one.
+
+These formulas are valid even if the top-degree coefficient of an original polynomial reduces to zero, and even if reduced roots coincide. The polynomial C_A may then contain extra terms in T^p (derivative zero); we still use the full original degree bound for its numerator. A polynomial whose reduction is identically zero never qualifies in (13) and can be omitted. No Frobenius choice on any splitting field is required.
+
+### 8.2. Three selected contacts and independence of the normalized derivatives
+
+Let the three selected rows be j−1,j+s−1,j+t−1, with 1≤s<t≤H, j+t−1<p, and both s and t−s at least 3D+2. Select labels a,b,c for the first, second, third row (here c is a label, not a fixed additive shift). Define the integral rational functions
+\[
+ R_s(T)=P_s(T)\frac{C_a(T-1)}{C_b(T+s-1)},\qquad
+ R_t(T)=P_t(T)\frac{C_a(T-1)}{C_c(T+t-1)}.
+\]
+Each quotient is represented using the displayed integer numerator and denominator. Comparing (13) at the selected rows gives \(q_p(R_s(j))=\tau_b-\tau_a\), \(q_p(R_t(j))=\tau_c-\tau_a\). All evaluated factors are p-units.
+
+The two derivative functions from (17) have linearly independent residue vectors over K=Fp(Z). In the first factorial block there are s−1>3D nonzero labels a_0=1,...,s−1, and in the new block t−s>3D labels a_0=s,...,t−1. Among the two blocks choose respectively one −a_0 avoiding every zero of the three reduced shifted polynomials \(\bar C_a(T-1),\bar C_b(T+s-1),\bar C_c(T+t-1)\). At most 3D distinct labels can be excluded in either block by the degree bounds. The pole from the later block occurs in the t function with residue one and not at all in the s function. The pole from the first block occurs in the s function with residue one. All these are nonzero field elements because H<p. This proves independence, also showing that neither U_{R_s} nor U_{R_t} is identically zero.
+
+Let Q_T(T) be the monic squarefree product over Fp of the distinct irreducible factors of
+\[
+ T P_t(T)\bar C_a(T-1)\bar C_b(T+s-1)\bar C_c(T+t-1).
+\]
+Its degree q is at most H+3D+1. It contains T; it clears both U_i(T) and the extra 1/T. As log derivatives U_i are proper rational functions with simple poles over an algebraic closure, Q_T U_i has T-degree≤q−1 (also directly by the sum-of-log-derivatives expression). Define Q_Z(Z)=Q_T(Z) and Q(T,Z)=Q_T(T)Q_Z(Z). Then the two normalized derivative functions R_i(T,Z) from (17) satisfy
+\[
+ QR_i=(Q_T U_i(T))Q_Z-Z(Q_Z U_i(Z))Q_T/T.
+\]
+This polynomial has T-degree≤q−1 and Z-degree≤q. The pole factors may be nonsplit over Fp, but Laurent residues are fully legitimate over the algebraic closure of K. Our two distinguished poles are actually Fp-rational.
+
+Put B_i(T)=T Q_T(T)U_i(T), i=s,t. These are nonzero polynomials of degree≤q. From (16), multiply each equation by Q_T(T), eliminating q_p(j) by multiplying the s equation by B_t and the t equation by B_s, then cancel the common Q_T (nonzero at every physical selected contact). This gives the scalar linear test in the two normalized defects
+\[
+ B_t(T)L_{R_s}(T)-B_s(T)L_{R_t}(T)
+       =B_t(T)(\tau_b-\tau_a)-B_s(T)(\tau_c-\tau_a).
+\tag{18}
+\]
+In this calculation the argument T is j in Fp; the notation refers to the reduced numerical value of L. Every coefficient and RHS polynomial in (18) has degree≤q.
+
+### 8.3. Stepanov with a T,Z-polynomial denominator
+
+For completeness we adapt Sections 3–4 to this rational-function situation. Set G=H+4D+1, so q≤G, and use K=Fp(Z). In the differential injectivity proof the functions y_i(z)=L_{R_i}(z) are rational in z, not necessarily polynomial. The evaluation of K[T] is still injective for T-degree<p, and evaluation of y_i, R_i and Q in Fp(z) is defined: their denominators are nonzero polynomials in z. The row-space proof applies with Q=Q_T Q_Z, ∂_T Q_Z=0, and q replacing 2H. Numerator row recurrence remains \(B_{j+1}=Q\mathcal D B_j-j(\partial_T Q) B_j\) and T-degree≤A+qj. The same residue contradiction proves injectivity under \(d<p\), \(N_0(A+2G N_0)<p\), \(N_0=\binom{d+2}{2}\). No constraint on coefficient heights in Z is necessary.
+
+For the auxiliary choose A=100G²d², C=Gd, J=floor(Gd²/100), with Gd²≥200 and A≤pGd. The derivative numerator \(Q^j\mathcal D^j\Phi\) has T-degree≤A+qj and Z-degree≤C+qj, because both Q and QR_i have Z-degree≤q. Thus after Z=T its T-degree≤A+C+2qj. Solving (18) for one defect and clearing its nonzero coefficient to power d adds at most qd since both coefficients and RHS have degree≤q. Total T-degree remains ≤2A. The same count of at most (2A+1)(d+1) constraints per derivative versus (A+1)(C+1)binom(d+2,2) unknowns gives a nonzero auxiliary. Injectivity proves its evaluated rational function is nonzero.
+
+To bound its zeros, both evaluated normalized defects have a common denominator dividing the nonzero polynomial
+\[
+ D_*(z^p),\qquad
+ D_*(T)=P_t(T)\bar C_a(T-1)\bar C_b(T+s-1)\bar C_c(T+t-1).
+\]
+Indeed the P_s factor divides P_t, and L for the displayed product and quotient may be written as the sum/difference of the separate normalized defects after evaluation. This latter additivity is exact modulo p: for integer polynomials A,B,
+\(C_{AB}=A(T)^p C_B+B(T^p)C_A\) before reduction, so division by \(\overline{AB}(T^p)\) after reduction gives \(L_{AB}=L_A+L_B\). The common denominator therefore has degree≤p(H+3D). On multiplying each defect by this denominator, the numerator has degree at most p(H+4D), including the possible drop in reduction degree of an original polynomial shift: deg C_P≤p deg P for the original lift, and a common denominator quotient has degree≤p(deg D_*−deg bar P). Thus numerator and denominator degrees are≤pG.
+
+After multiplying the evaluated auxiliary by \(D_*(z^p)^d\), it is a nonzero polynomial of degree≤A+pC+pGd≤3pGd. At a solution of (18) outside zeros of the eliminated coefficient and the denominators, the first J derivatives of the evaluated rational function vanish by construction; all denominators including \(D_*(z^p)\) are units there. Hence its numerator has multiplicity≥J (ordinary derivatives up to J−1 with J<p). The removed points cost O(G), so the count is O(p/d+G), with an absolute constant. At actual selected rows the denominator zeros are absent by the unit hypothesis; counting all other possible algebraic solutions is an upper bound.
+
+### 8.4. Uniform parameters and local packing
+
+For fixed D and p sufficiently large, set H=floor(p^delta), d=floor(p^lambda), with \(3\delta+3\xi<\lambda<(1-2\delta)/4\) as before. G=H+4D+1=O_D(H); the same injectivity and multiplicity inequalities hold since \(N_0(A+2G N_0)=O_D(H²d⁴)=o(p)\), A≤pGd, J<p. Thus every fixed s,t and labels a,b,c yields O_D(p/d+H) starts.
+
+Mark every lower starting row of any three occupied rows of total span≤H whose successive gaps are both at least 3D+2. There are O(H²m³) patterns and labels. The union of marked starts is therefore \(O_D(H²m³(p/d+H))=O_{D,\xi,\delta}(p^{1-\delta-\eta})\) for fixed eta>0. Delete the marked starts once each. In any interval of H+1 physical rows there can be at most 2(3D+2) retained occupied rows: otherwise take the first, skip at most 3D+2 physical positions including it to reach a second at distance≥3D+2, and repeat to reach a third (at most 2(3D+2) rows exhausted). Such a triple lies in the interval and would have marked its lower row. Partitioning an arbitrary N-row interval gives the asserted local bound.
+
+This extension is uniform over all degree-D polynomial coefficients modulo p², not merely fixed polynomials or polynomials splitting in unramified extensions. It still concerns wild digits, not a stronger fixed ordinary-residue estimate or fixed-shift squarefree infinitude.
