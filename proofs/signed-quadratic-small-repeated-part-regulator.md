@@ -2,6 +2,8 @@
 
 **Scope.** A direct real quadratic norm-gap result for actual rows $2^N\pm3$ whose removed square part is sufficiently small. This includes every polynomial-height singleton square owner, but does not exclude it.
 
+**Relation to prior work.** The logarithm-squared regulator scale for near-square fields with a pure prime-power norm is classical; the repository's [near-square regulator note](near-square-quadratic-regulator-and-actual-quotient-norm.md) gives the Yamamoto–Reiter context and a uniform pure-norm version. Its theorem with trace $2q$ and norm magnitude 3 already gives the leading regulator scale for our even rows. The proof below is an elementary norm-gap and iterated-descent formulation at the actual signed shifts, with an explicit gap for *all* positive norm-magnitude-$c$ elements and a direct extension to the composite norm $c=6$ on odd rows using the split prime 3. We do not claim priority for the quadratic-logarithmic regulator scale.
+
 Write $F=2^N$, $S=F+3s=H^2B$ with $s=\pm1$, positive $B$ squarefree and $H\ge1$. Let $v$ be the parity of $N$, and set
 $$
 q=2^{(N+v)/2},\quad C=3s2^v,\quad D=2^vB,\quad K=\mathbb Q(\sqrt D).
