@@ -52,7 +52,7 @@ where \(d=-k^{-1}\bmod p\), and the denominators after multiplication by \(k\) r
 \]
 Indeed in the ring modulo \(p^2\) the Teichmüller lifts of \(H\) are all \(d\)-th roots of unity. Differentiating \(X^d-1\) at its root \(-1\), with \(d\) even, gives
 \(\prod_{x\in H\setminus\{-1\}}(1+[x])=d\bmod p^2\).
-The additivity of \(q_p\) on products of units shows that the sum of their digits is \(q_p(d)\). With the canonical value \(-1\) at the singular element, the constant Fourier coefficient of \(R\) is \((q_p(d)-1)/d=-T_0\). This proves (3a). In particular for an actual base-2 Wieferich owner with \(d=2^{s+1}r^j\), this is \(T_0=(1-jq_p(r))/d\).
+The additivity of \(q_p\) on products of units shows that the sum of their digits is \(q_p(d)\). With the canonical value \(-1\) at the singular element, the constant Fourier coefficient of \(R\) is \((q_p(d)-1)/d=-T_0\). This proves (3a). In particular for an actual base-2 Wieferich owner with \(d=2^{s+1}r^j\), this is \(T_0=(1-jq_p(r))/d\). Equivalently it is \(q_p(k)/d\), since \(q_p(d)+q_p(k)=q_p(p-1)=1\).
 
 Discrete Fourier inversion on the distinct \(d\)-th roots of unity gives
 \[
@@ -151,7 +151,16 @@ Here \(\log\) is the convergent \(p\)-adic principal-unit logarithm, so it is ad
 \]
 All factors are \(p\)-units. Congruence follows because replacing congruent units modulo \(p^h\) changes the log by an element of \(p^h\mathbb Z_p\). Reciprocal pairing again preserves the logs modulo \(p^h\), since the powers of 2 have log zero at this precision.
 
-Consequently, if \(v_p(r^{p-1}-1)<h\), every tier \(1\le i\le j\) contains at least two companion bases whose Fermat depth is no larger than \(v_p(r^{p-1}-1)\). Alternatively, if an entire tier has Fermat depth at least \(h\), then \(p^h\mid r^{p-1}-1\): the actual owner is also a Wieferich prime to the rank-prime base \(r\), to at least depth \(h\). When \(j\ge2\), \(p\equiv1\bmod r^j\) already yields \(r^j\mid p^{r-1}-1\), giving a high-depth mutual Wieferich pair. No exclusion of such pairs is established here.
+Consequently, if \(v_p(r^{p-1}-1)<h\), every tier \(1\le i\le j\) contains at least two companion bases whose Fermat depth is no larger than \(v_p(r^{p-1}-1)\). Alternatively, if an entire tier has Fermat depth at least \(h\), then \(p^h\mid r^{p-1}-1\): the actual owner is also a Wieferich prime to the rank-prime base \(r\), to at least depth \(h\). When \(j\ge2\), \(p\equiv1\bmod r^j\) already yields \(r^j\mid p^{r-1}-1\), giving a high-depth mutual Wieferich pair. There is, however, a further restriction on the tame index \(k=(p-1)/(2^{s+1}r^j)\). Additivity and \(q_p(p-1)=1\) give
+\[
+                      j q_p(r)+q_p(k)=1 \pmod p.             \tag{8}
+\]
+At precision \(p^h\), the corresponding identity is
+\[
+                j\Lambda(r)+\Lambda(k)
+                    \equiv\log(1-p)\pmod{p^h},
+\]
+since the base-2 term has depth at least \(h\) and \(\Lambda(-1)=0\). Thus in the simultaneous depth-\(h\) alternative \(q_p(r)=0\), \(q_p(k)=1\) exactly and \(\Lambda(k)\) has valuation one. In particular \(k\) must have a prime factor \(\ell\notin\{2,r\}\) with \(q_p(\ell)\ne0\). If \(k\) is supported only on the primes \(2,r\) (regardless of its size), the simultaneous Wieferich alternative is impossible and every displayed rank tier has at least two nonzero actual companion digits. This rules out a particular arithmetic alternative, not the owner itself. No exclusion of such mutual Wieferich pairs in general is established here.
 
 ## 5. Scope and checks
 
