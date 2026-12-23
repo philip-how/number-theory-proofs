@@ -104,3 +104,42 @@ for(const desc of traceChecks){
   assert.equal(det(GG),disc**BigInt(2*d));lattice++;
 }
 console.log('passed %d exact nonmonic trace discriminants and tensor determinant identities',lattice);
+
+
+// Exact signed-subset/full-cycle character checks. The signed trace on
+// invariant subsets is counted via restrictions of the permutation.
+const perms=m=>{const out=[];const rec=(v=[],left=Array.from({length:m},(_,i)=>i))=>{if(!left.length){out.push(v);return;}for(const i of left)rec([...v,i],left.filter(x=>x!==i));};rec();return out;};
+const cycleLengths=g=>{const seen=new Set(),lens=[];for(let i=0;i<g.length;i++)if(!seen.has(i)){let x=i,n=0;do{seen.add(x);n++;x=g[x];}while(x!==i);lens.push(n);}return lens;};
+const pop=x=>{let n=0;while(x){n++;x&=x-1;}return n;};
+const signedSubsetTrace=g=>{
+  const r=g.length,cs=cycleLengths(g),ch=Array(r+1).fill(0n);
+  // Enumerate invariant subsets directly and compute sign on their restriction.
+  for(let mask=0;mask<(1<<r);mask++){
+    let valid=true,cycles=0,seen=new Set();
+    for(let i=0;i<r;i++)if(mask>>i&1){if(!(mask>>g[i]&1)){valid=false;break;}if(!seen.has(i)){let x=i;do{seen.add(x);x=g[x];}while(x!==i);cycles++;}}
+    if(valid){const k=pop(mask);ch[k]+=(k-cycles)%2?-1n:1n;}
+  }
+  const poly=cs.reduce((a,l)=>{const b=Array(l+1).fill(0n);b[0]=1n;b[l]=l%2?1n:-1n;return times(a,b);},[1n]);
+  assert(eqP(poly,ch));
+  return ch;
+};
+let cycleChecks=0,pairChecks=0;
+for(let r=1;r<=8;r++)for(const g of perms(r)){
+  const lens=cycleLengths(g),ch=signedSubsetTrace(g),n=BigInt(r);
+  const full=ch.slice(1).reduce((a,v,j)=>a+(j%2?-1n:1n)*BigInt(j+1)*v,0n);
+  assert.equal(full,lens.length===1?n:0n);
+  // Substitute t=(r-1)/r in det(I-t g), with exact common denominator r^r.
+  const detnum=ch.reduce((a,v,j)=>a+v*(-(n-1n))**BigInt(j)*n**BigInt(r-j),0n);
+  const cyclenum=lens.reduce((a,l)=>a*(n**BigInt(l)-(n-1n)**BigInt(l)),1n);
+  assert.equal(detnum,cyclenum);
+  if(lens.includes(1))assert(detnum<=n**BigInt(r-1));
+  cycleChecks++;
+}
+for(let r=2;r<=4;r++){
+  const all=perms(r).map(g=>({ch:signedSubsetTrace(g),one:cycleLengths(g).length===1}));
+  for(const [a,b] of all.flatMap(a=>all.map(b=>[a,b]))){
+    let sum=0n;for(let j=1;j<=r;j++)for(let l=1;l<=r;l++)sum+=((j+l)%2?-1n:1n)*BigInt(j*l)*a.ch[j]*b.ch[l];
+    assert.equal(sum,a.one&&b.one?BigInt(r*r):0n);pairChecks++;
+  }
+}
+console.log('passed %d single-permutation signed subset and determinant identities, %d full-cycle pair identities',cycleChecks,pairChecks);
