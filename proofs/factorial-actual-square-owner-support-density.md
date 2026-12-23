@@ -677,3 +677,91 @@ This is in contrast to the \(O(\delta)\) bound supplied by a bounded hierarchy f
 The statement concerns the actual logarithmic-height band contribution under the same finite critical support hypothesis. It does not assert that the actual support satisfies that hypothesis, and no numerical improvement of the certified 0.77234 threshold is claimed without an explicit numerical progression bound.
 
 These arguments impose a new unconditional sparsity on multiple actual contacts of a true exterior prime owner. They do not eliminate a prime that occurs in just one row or establish fixed-shift squarefree infinitude. The normalized rounding and the distinction between the local occupancy and additive endpoint term were independently audited.
+
+
+## 10. Global disjoint-gap separation on density-one rows
+
+A different use of actual prime factors of consecutive-product blocks substantially strengthens the support criterion. The argument requires the classical unconditional prime number theorem in almost all short intervals, but no abc input. The improvement applies to both the pointwise and weighted-liminf actual-support hypotheses.
+
+With the notation of Sections 4 and 8, put
+\[
+ K_r^{\rm priv}=\frac{2-\log 3}{r}.
+\]
+For every fixed integer \(r\geq2\) and fixed nonzero integer \(c\), the upper dyadic bad-row fraction from genuine exterior depth-\(r\) contacts is at most \(\min(1,K_r^{\rm priv}L_{c,r})\). If \(c\) is \(r\)-power-free, the same holds for their upper natural density, so the lower natural density of genuinely \(r\)-power-free shifted-factorial rows is at least \(\max(0,1-K_r^{\rm priv}L_{c,r})\). The weaker weighted hypothesis (B1) yields the lower bound \(\max(0,1-K_r^{\rm priv}L^{\rm av}_{c,r})\) for their **upper** natural density. In particular, for squares,
+\[
+ K_2^{\rm priv}=0.4506938556\ldots,
+ \qquad L_{c,2}<\frac{2}{2-\log3}=2.218801\ldots
+\]
+suffices for positive lower density (with \(L^{\rm av}\) in place of \(L\), for infinitely many good rows). No actual support bound is asserted.
+
+### A common deletion of exceptional rows
+
+Let \(X\to\infty\), \(H=\lfloor X^{1/4}\rfloor\), and call an integer \(n\in[X,2X]\) good if there exists a prime \(q\) with \(n-H<q\le n\). By Zaccagnini, *Primes in almost all short intervals*, Acta Arithmetica 84 (1998), 225–244, [Theorem and immediate integer-start consequence, pp. 225–226](https://bibliotekanauki.pl/articles/1390756.pdf), the number of nongood integers is \(o(X)\): for integer endpoints \(n\in[X,2X]\), all but \(o(X)\) have
+\[
+ \pi(n)-\pi(n-H)\sim H/\log n.
+\]
+The theorem explicitly covers the entire range \(X^{1/6-\epsilon(X)}\le H\le X\) with \(\epsilon(X)\ge0\) tending to zero, so the chosen integer \(H\) is inside it. This is a **backward** interval, fitting the right endpoint of every actual consecutive product below. We discard the same \(o(X)\) bad physical rows once, independently of the owner prime or how many owners it has.
+
+Fix a prime \(p\) with \(u=\log p\ge X^{1/3}\) and list its good actual depth-\(r\) contact rows \(n_0<\cdots<n_m\) in the dyad, all less than \(p\). For each \(1\le i\le m\), put
+\[
+ h_i=n_i-n_{i-1},\qquad R_i=\prod_{n_{i-1}<j\le n_i}j.
+\]
+For sufficiently large rows \(p\nmid c\); cancelling the initial factorial modulo \(p^r\) proves \(R_i\equiv1\pmod{p^r}\). Hence
+\[
+ h_i\ge a:=\frac{ru}{\log(2X)}\gg_r \frac{X^{1/3}}{\log X}>H.
+\]
+Choose a prime \(q_i\in(n_i-H,n_i]\) guaranteed by the retained good right endpoint. It lies inside the block \(R_i\), exceeds \(n_{i-1}\ge X\), and has exactly one multiple among all the integers in \((X,2X]\), namely itself. Thus \(q_i\) divides \(R_i\) exactly once and divides no \(R_j\) with \(j\ne i\). In particular these disjoint block products are **pairwise distinct**, not just adjacent products. This property also gives multiplicative independence, though only distinctness will be needed.
+
+For any distinct indices \(i,j\), the nonzero integer \((R_i-R_j)/\gcd(R_i,R_j)\) is divisible by \(p^r\), because \(p\) divides neither block product. The gcd is divisible by \(\min(h_i,h_j)!\). Therefore
+\[
+ ru\le\max(h_i,h_j)\log(2X)-\log(\min(h_i,h_j)!).
+\]
+Writing \(x_i=h_i/a\) and \(\tau=(\log a-1)/\log(2X)\), Stirling's elementary lower bound implies
+\[
+ \max(x_i,x_j)\ge1+\tau\min(x_i,x_j)\qquad(i\ne j).
+ \tag{E1}
+\]
+Here \(0<\tau<1\) uniformly for large \(X\) throughout the possible logarithmic heights, since an actual owner satisfies \(ru\le\log((\lfloor2X\rfloor)!+|c|)\), which bounds \(a\le2X+o(1)\).
+
+### Uniform counting of short gaps
+
+Fix \(0<\delta<1/4\), \(0<\eta<1/3\), and put \(\tau'=\min(\tau,1-\eta)\). Inequality (E1) remains true with \(\tau'\). Whenever two distinct gaps both have normalized lengths at most
+\[
+ T=\frac{1-\delta}{1-\tau'},
+\]
+their difference in absolute value is at least
+\[
+ 1-(1-\tau')\min(x_i,x_j)\ge\delta.
+\]
+Their normalized lengths lie in \([1,T]\), so there are at most \(1+T/\delta\le1+(1-\delta)/(\eta\delta)\) such short gaps. All the remaining gaps are larger than \(T\). Since \(\sum_i x_i\le X/a=:S\), their number is at most \(S/T\). Including the first contact (or none if there is no contact), the number \(J_p^{\rm good}\) of retained contacts satisfies the uniform inequality
+\[
+ J_p^{\rm good}\le 2+\frac{1}{\eta\delta}+\frac{X\log(2X)}{ru}\,
+                    \frac{\max(1-\tau,\eta)}{1-\delta}.
+ \tag{E2}
+\]
+The cap ensures uniformity even at the largest possible prime heights. It avoids assuming an asymptotic comparison for a growing cap.
+
+### Integration against actual support
+
+Set \(M(u)=W_{c,r}(e^u)\), \(u_0=X^{1/3}\), \(U=r^{-1}\log((\lfloor2X\rfloor)!+|c|)\). Assume \(L=L_{c,r}<\infty\), otherwise the conclusion is trivial. For low heights \(u\le u_0\) the ordinary fixed-prime bound \(O(X^{2/3})\) and the support bound in Section 4 yield \(O_L(X/(\log X)^2)=o(X)\) rows. The additive constant in (E2) summed over actual owners is \(O_{\delta,\eta}(M(U))=o(X)\). The deleted nongood rows themselves contribute only \(o(X)\).
+
+Define the bounded, nonincreasing Lipschitz function
+\[
+ G_{\delta,\eta}(b)=\frac{\max(1-b,\eta)}{r(1-\delta)}
+\]
+on the relevant interval \(1/3-o(1)\le b\le1+o(1)\). We have \(\tau(u)=\log u/\log X+O_r(\log\log X/\log X)\) uniformly, and (E2) uses the weight \(G_{\delta,\eta}(\tau(u))/u\). The Stieltjes partial-summation calculation of Section 6 applies: differentiation gives a principal term \(G(\tau(u))/u^2\) and a Lipschitz error \(O_{\delta,\eta,r}(1/(u^2\log X))\). The upper endpoint term is \(O((\log U)^{-2})\). Insert \(M(u)\le(L+\varepsilon)u/(\log u)^2\), multiply by \(\log(2X)\), and substitute \(b=\log u/\log X\). The resulting normalized upper bound, for fixed \(\delta,\eta\), is
+\[
+ (L+\varepsilon)\int_{1/3}^{1}G_{\delta,\eta}(b)b^{-2}\,db+o(1).
+\]
+Explicitly,
+\[
+ \int_{1/3}^1\max(1-b,\eta)b^{-2}\,db
+     = 2-\log3-\eta-\log(1-\eta).
+\]
+Take the limsup, then \(\varepsilon,\delta,\eta\downarrow0\). This proves the new coefficient. Summing dyads transfers the bound to upper natural density under the stated internal-prime condition.
+
+### Weighted-liminf criterion
+
+The averaging argument of Section 8 is unchanged except that the good high contacts obey (E2), whose normalized per-prime contribution is of the form (B4) with the same uniform \(O_{\delta,\eta,r}(1)e^{-v}\) additive term and \(g(b)=G_{\delta,\eta}(b)\). The function's Lipschitz property makes the \(o(1)\) error in the argument of \(g\) uniform. The original weighted-liminf support bound controls low heights and the sum of the additive terms exactly as in Section 8. The extra common deletion is a dyadic proportion \(o(1)\) as \(X=e^v\to\infty\), uniformly for all \(v\) in the integration interval \([v_0,V/2]\) since \(v_0\to\infty\). It is counted once, regardless of the number of actual primes, and therefore its normalized integral contribution is \(o(1)\). The same substitution \(b=u_p/v\) in (B5) gives the capped kernel integral above; the limits \(\delta,\eta\downarrow0\) yield \(K_r^{\rm priv}\). The exact dyad-to-prefix identity there transfers the conclusion to upper natural density of good rows.
+
+This substantial improvement to the sparse-support condition is a consequence of the global, rather than adjacent, distinctness of blocks with genuine prime-power contacts. It makes no assertion about an isolated prime that occurs at just one row, provides no bound on unrestricted actual support, and does not solve either remaining fixed-shift case of Erdős #1102.
