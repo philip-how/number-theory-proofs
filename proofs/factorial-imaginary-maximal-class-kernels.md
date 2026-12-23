@@ -164,7 +164,58 @@ when $r+t\not\equiv0\pmod p$, and the identity class when $r+t\equiv0\pmod p$. T
 
 Reference for the classical form and order ideal correspondence: [John Voight, *Quadratic forms that represent almost the same primes*](https://jvoight.github.io/articles/quadforms-mcom-fixed-errata-071918.pdf), Section 2, Proposition 2.4 (citing Cox, Theorem 7.7), and standard Gauss reduction. The norm-preservation and local depth calculations above are included to make the specialization explicit, including invertible ideals at conductor primes.
 
-A supplementary exact finite checker enumerates all reduced primitive forms for 28 imaginary quadratic orders with conductors $1,3,5,7,9,15,21$, compares the rational-generator kernel criterion and the explicit forms (5), and verifies the count (6), covering 14,794 forms and 225 kernel classes. All comparisons agree. This checks the stated specialization in those finite cases, not abc or the asymptotic gap. [Checker](../checks/factorial-imaginary-kernel-forms.cjs).
+A supplementary exact finite checker enumerates all reduced primitive forms for 28 imaginary quadratic orders with conductors $1,3,5,7,9,15,21$, compares the rational-generator kernel criterion and the explicit forms (5), and verifies the count (6), covering 14,794 forms and 225 kernel classes. All comparisons agree. There are also 43 finite singleton systole checks (small integer grids) and 26 checks of distinct inverse-pair norm differences. This checks the stated specialization in those finite cases, not abc or the asymptotic gap. [Checker](../checks/factorial-imaginary-kernel-forms.cjs).
+
+## 3. Exact coprime-conductor systoles at a genuine singleton
+
+Suppose now the actual squarepart is $u=p$, an odd prime with $p\nmid Q$, so the shifted factorial has exactly one repeated prime and that valuation is two. Under $Q>64p^2$, take a nonidentity kernel class in Section 2 represented by the reduced form
+$
+ f_r(x,y)=p^2 x^2+prxy+c_r y^2,\qquad c_r=(r^2-D)/4,
+$
+where $-p<r\le p$ and the eligibility conditions above hold. Its smallest positive integral ideal norm among ideals coprime to the conductor is **exactly $c_r$**, including the inverse class if the alternate convention of form-to-ideal association is used.
+
+To justify this assertion precisely, let $\mathfrak a=\langle p^2,p(\sqrt D-r)/2\rangle$ be the corresponding invertible ideal. An integral ideal $\mathfrak b$ in the inverse class satisfies $\mathfrak a\mathfrak b=\gamma R$ with $\gamma\in\mathfrak a$, and conversely every nonzero $\gamma\in\mathfrak a$ gives the integral invertible ideal $\gamma\mathfrak a^{-1}$. Its norm is $|N\gamma|/N\mathfrak a$, exactly the values of $f_r$ after expressing $\gamma$ in the displayed lattice basis (a change of sign of one variable is immaterial). Thus coprime-conductor norms are precisely the represented positive integers not divisible by $p$. The inverse class has parameter $-r$ modulo $p$ and the same $c_r$.
+
+Completing the square gives
+$
+ f_r(x,y)=p^2\left(x+\frac{ry}{2p}\right)^2+\frac{|D|y^2}{4}.
+$
+For $y=0$ its norm is divisible by $p$. For $|y|=1$ the minimum in integral $x$ is attained at $x=0$ since $|r|\le p$, and is $c_r$. When $|y|\ge2$ the value is at least $|D|>c_r$ by $Q>64p^2$. Finally $p\nmid c_r$ from the form's primitivity condition, so the minimum is eligible. It is attained by a primitive ideal: the vector $(0,1)$ generating it in the lattice $\mathfrak a$ is not divisible by any rational integer greater than one in that lattice. This explains why the short reduced norm $p^2$ of a kernel class does not supply a coprime-conductor representative. Its exact minimum allowed norm instead lies around $|D|/4$.
+
+### Private prime support of the actual minimal norms
+
+Here $p>n$ because the shifted value is coprime to $F$. Under the named rational abc input, the actual $p=F^{o(1)}$ and $Q=F^{1-o(1)}$. For $s=1$ we have $Q\equiv1\pmod8$ and $D=-4Q$, hence $r$ even and
+$
+ p^2 c_r=F+1+p^2(r/2)^2.
+$
+For $s=-1$, $Q\equiv7\pmod8$ and $D=-Q$, hence $r$ odd and
+$
+ 4p^2c_r=F-1+p^2r^2.
+$
+The corresponding shifts of $F$ are positive and at most $1+p^4=F^{o(1)}$ uniformly. Applying rational abc to $F+A=Z$ for either of these shifts, with common gcd divided out, gives $\log\operatorname{rad}(Z)\ge(1-o(1))\log F$: indeed the gcd has height at most $\log A=o(\log F)$, the radical of $F$ has logarithm $\vartheta(n)=o(\log F)$, and that of $A$ has logarithm at most $\log A$. This is the same small-shift radical accounting as in the [checked-abc radical-deficit argument](factorial-radical-deficit-checked-abc.md). Removing the fixed factors $p^2$ or $4p^2$ costs at most $\log(2p)=o(\log F)$ in logarithmic radical mass. Since $\log c_r=(1-o(1))\log F$, we get, uniformly in the eligible parameter,
+$
+ \log\operatorname{rad}(c_r)=(1-o(1))\log F,\qquad
+ \sum_{q:\,v_q(c_r)=1}\log q=(1-o(1))\log F .
+ \tag{7}
+$
+The second assertion follows because each prime with valuation at least two contributes at least $\log q$ to the difference $\log c_r-\log\operatorname{rad}(c_r)=o(\log F)$.
+
+Choose one nonnegative absolute parameter $r$ per inverse pair of nonidentity kernel classes, dropping $r=0$ if present. The kernel is cyclic of even order $p-\chi_p$ with $\chi_p=\pm1$, so there are $(p-\chi_p)/2+O(1)$ chosen parameters. They lie in $[1,p]$ and have the same parity. For distinct such $r,t$,
+$
+ c_r-c_t=\frac{r-t}{2}\,\frac{r+t}{2}.
+$
+Both integer factors have absolute value at most $p$ (indeed the second is less than $p$ because distinct same-parity parameters cannot both equal $p$). Thus any rational prime greater than $p$ dividing a chosen $c_r$ is private to that inverse pair.
+
+The total logarithmic small-prime radical cost over this parameter menu is $O(p\log p)$. For odd $q\le p$, the equation $q\mid c_r$ is $r^2\equiv D\pmod q$, with at most two solutions modulo $q$. There are therefore at most $2(p/q+1)$ positive parameters up to $p$ meeting the congruence, even before imposing eligibility and parity. The prime two contributes at most $O(p)$ to the sum. Chebyshev's bound and partial summation give $\sum_{q\le p}\log q=O(p)$ and $\sum_{q\le p}\log q/q=O(\log p)$, proving the claimed average. Because $\log p=o(\log F)$, Markov's inequality shows that all but $o(p)$ of the chosen parameters have small-prime log radical mass $o(\log F)$, for instance by using cutoff $\sqrt{\log p/\log F}\,\log F$. Combining with the uniform (7), at least $(1/2-o(1))p$ inverse pairs have
+$
+ \sum_{\substack{q>p\\v_q(c_r)=1}}\log q=(1-o(1))\log F.
+ \tag{8}
+$
+All primes counted in (8) are private to their inverse pair. They do not divide $D$: if $q>p$ divided both $D$ and $c_r$, it would divide $r^2$, impossible for $1\le r\le p$.
+
+If $p=o(\log F)$, the small-prime radical cost is at most $\vartheta(p)=o(\log F)$ individually, so (8) holds for every chosen parameter. In general, the disjoint prime masses in (8) give a total of at least $(1/2-o(1))p\log F$. The prime number theorem implies that their largest prime is at least $(1/2-o(1))p\log F$. More quantitatively for each fixed $0<\lambda<1/2$, at least $(1/2-\lambda-o(1))p$ of the retained inverse pairs have a private exact-once prime exceeding $\lambda p\log F$: any others have their distinct private masses bounded in aggregate by $\vartheta(\lambda p\log F)=(\lambda+o(1))p\log F$. Choosing one such prime from each pair yields distinct rational primes.
+
+This yields a large actual Kummer family associated with the exact coprime-conductor systoles. For each retained $r$, the algebraic integer $\eta_r=(\sqrt D-r)/2$ has norm $c_r$. Choose a private prime $q>p$ having valuation exactly one in that norm. Since $q\nmid D$, it splits in $K$ (an inert prime would contribute an even norm valuation), and one prime of $K$ above $q$ has valuation one in $\eta_r$ and zero in every other retained $\eta_t$. Hence these $\eta_r$ are linearly independent squareclasses in $K^\times/K^{\times2}$, even modulo the subgroup generated by the rational primes at most $p$ and by $D$ (all of which have zero valuations at these private prime ideals). Likewise the $c_r$ are independent rational squareclasses modulo that rational subgroup. Thus the canonical singleton conductor classes have at least $(1/2-o(1))p$ independent algebraic and rational squareclass labels from their minimal coprime-conductor norms. This is an exact class-geometry construction plus a checked-abc prime-support consequence; it does not assert that these ideals are independent in the conductor's cyclic class kernel, or that such a singleton is impossible.
 
 ## Limitations
 
