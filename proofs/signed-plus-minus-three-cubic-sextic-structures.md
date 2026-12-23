@@ -66,3 +66,38 @@ For different N the units cannot coincide: for either sign, \(\delta_3\sim(3F^2)
 - The displayed sextic rational function is invariant under \(t\mapsto1/t\). For t>1 sufficiently close to 1 it is strictly increasing, as its leading Taylor term is \((t-1)^2/12\). Since \((1-3/F)^{-1/6}>(1+3/F)^{1/6}\), this gives \(\delta_{6,-}>\delta_{6,+}\).
 
 Thus the unit identities force identical signed labels, proving the eventual cross-sign ratio-field separation in degrees three and six. Distinct fields can still have large or small square divisors of the defining rows; this conclusion is not a squarefree-infinitude argument.
+
+## 4. Exact full order class kernel on cube-free actual rows
+
+For either sign, suppose additionally that \(S_s=F+3s\) is cube-free. Use the actual integral radical, rather than the unit-generated order:
+\[
+ m=\lceil N/3\rceil,\quad v=3m-N\in\{0,1,2\},\quad
+ \Theta=2^m t_{s,3},\quad \Theta^3=2^v S_s,\quad R_s=\mathbb Z[\Theta].
+\]
+The degree is three for large N. The fundamental cubic unit belongs to this order with no denominators:
+\[
+ \delta_{3,s}=1+s\,2^{N-m}\Theta-s\,2^{N-2m}\Theta^2.
+\]
+Both exponents are nonnegative for N≥2, and the inverse is an integral polynomial in δ3 by its norm-one monic polynomial. By the effective cube-free fundamental-unit criterion for either sign, every maximal-order unit is therefore in \(R_s^\times\) once N exceeds an effective absolute threshold.
+
+The exact local indices and unit quotients are particularly simple.
+
+* At 3 the binomial \(T^3-2^v S_s\), shifted by the integer \(2^m\), is Eisenstein: its constant term is \(-s3\cdot2^v\) of valuation one, and the other nonleading coefficients are divisible by 3. Hence the order is maximal there.
+* At 2, if v=0 the polynomial is étale (modulo 2 it is \((T-1)(T^2+T+1)\)); if v=1 it is Eisenstein. These also give maximality. If v=2, put \(\pi=\Theta^2/2\), so \(\pi^3=2 S_s^2\) is Eisenstein and \(\Theta=\pi^2/S_s\). The maximal order \(\mathbb Z_2[\pi]\) contains the local order \(\mathbb Z_2\oplus2\mathbb Z_2\pi\oplus\mathbb Z_2\pi^2\) of index two and exact conductor \(\pi^2O_2\) (by the displayed diagonal basis). Modulo this conductor the maximal-order ring is \(\mathbb F_2[\pi]/(\pi^2)\), since the Eisenstein relation kills 2 there; the smaller ring is \(\mathbb F_2\). Thus its local unit quotient is additive \(\mathbb F_2\), by the coefficient of π. This exceptional case v=2 is precisely \(N\equiv1\pmod3\).
+* For an odd prime p≥5 outside S_s the polynomial discriminant is a p-adic unit, giving maximality. For p occurring exactly once in S_s the binomial is Eisenstein and also maximal. For p occurring exactly twice, \(\mathbb Z_p[\Theta]=\mathbb Z_p[t_{s,3}]\) because the power of two multiplier is a p-adic unit. The local depth-two computation of the cubic order theorem gives index p, conductor \(\pi^2 O_p\), and local unit quotient additive \(\mathbb F_p\), where \(\pi=t_{s,3}^2/p\) is a uniformizer. These are all cases because S_s was assumed cube-free.
+
+Since all global units already belong to \(R_s^\times\), the conductor exact sequence identifies its entire class-group kernel with the direct product of the local unit quotients above. Consequently
+\[
+ \boxed{\displaystyle
+ \ker\big(\operatorname{Pic}(R_s)\longrightarrow
+               \operatorname{Pic}(\mathcal O_{K_3})\big)
+ \ \,\cong\ \,
+ (\mathbb Z/2\mathbb Z)^{\mathbf1_{N\equiv1\ (3)}}
+ \times\prod_{p^2\Vert S_s}\mathbb F_p^{+},}
+\]
+where \(\mathbb F_p^+\) denotes the additive group. In particular the exact class-number ratio is
+\[
+ \frac{|\operatorname{Pic}(R_s)|}{|\operatorname{Pic}(\mathcal O_{K_3})|}
+     =2^{\mathbf1_{N\equiv1\ (3)}}\prod_{p^2\Vert S_s}p.
+\]
+This is an exact characterization of squarefreeness **within the cube-free actual rows** via an order class-number ratio: the ratio must equal the known power of two if and only if the row is squarefree. For a genuine singleton E=2 the full kernel has exactly its order-p factor and the possible factor of order two. The argument does not say how frequently that ratio takes its smallest value, and gives no fixed-shift squarefree-infinitude claim.
