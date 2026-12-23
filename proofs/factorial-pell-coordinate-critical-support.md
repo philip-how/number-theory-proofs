@@ -102,3 +102,46 @@ Fix any β>0. On a density-one set of rows, there is no actual square owner p≥
 Similarly for every fixed δ>0 the high owner range p≥exp(δ n log n) is cleared on density-one rows for sf(p²−1)≤a(n)n/log n and for 2<sf(p²+1)≤a(n)n/√log n, with a(n)→0. Apply the same monotonic comparison at t=δ n log n; the corresponding functions t/(log t)^b are asymptotic to δ n/(log n)^(b−1). These statements improve the small-core cutoff in this particular high-prime range, without making a new general claim about the prime height of actual owners.
 
 The exceptional D=2 corresponds to prime Pell coordinates from odd prime indices, and cannot be included on the basis of parity-kernel size alone by this proof. The unrestricted prime families with larger neighboring parity kernels are likewise uncontrolled. The applications concern the existence of actual exterior prime-square owners in the specified arithmetic families only; no implication of fixed-shift squarefree infinitude follows without a comparable estimate for the complementary owner families.
+
+
+## 5. Almost-prime parity kernels: a nearly linear high-owner cutoff
+
+Fix r≥1 and K>0. In the positive-neighbor family, replace the unrestricted squarefree kernel condition by
+
+    D=sf(p²−1),   ω(D)≤r,
+    D≤ K log p/[loglog p · (logloglog p)^(r−1)].
+
+Then L_B≤2K/(r−1)!. For the negative-neighbor family replace D by sf(p²+1)>2 and assume that D has at most r *odd* prime factors, with the same size cutoff. Then L_B≤K/[2^(r+1)(r−1)!]. Each result is unconditional; the lower natural density of rows without an owner from the respective family is at least max(0,1−0.77234 L_B^{bound}). For a little-o size cutoff in place of K, this density is one.
+
+Here is the needed fixed-r almost-prime count, with its leading constants. Let A be the set of all primes (δ=1), or the set of primes 1 mod4 (δ=1/2). The prime number theorem in the latter fixed progression as well as the ordinary PNT give π_A(Z)∼δ Z/log Z and the corresponding reciprocal-prime sum ∑_{q≤Z, q∈A}1/q∼δ loglog Z (by partial summation). The number M_r(Z) of squarefree products of exactly r distinct primes in A below Z is
+
+    M_r(Z) ∼ δ^r Z (loglog Z)^(r−1)/[(r−1)! log Z].       (5.1)
+
+We give the elementary fixed-r derivation to specify the progression constant. For r=1 this is the PNT. For r≥2, write each r-product as mP where P is its largest prime factor. Fix ε∈(0,1/r) and η∈(0,1/2). Products with P≤Z^ε total at most Z^(rε), negligible. For P>Z^ε and m>Z^η, one of the r−1 factors of m exceeds Z^(η/(r−1)). The sum of 1/m over these m is O_{r,η}((loglog Z)^(r−2)): one of the prime reciprocal sums is over Z^(η/(r−1))<q≤Z and is O_η(1), by the PNT upper estimate and partial summation, while the other r−2 sums are O(loglog Z). Also Z/m≥P>Z^ε, so π_A(Z/m)≪_ε Z/(m log Z). The total of these products is lower order than (5.1).
+
+For m≤Z^η, the sum of 1/m over squarefree (r−1)-products in A is asymptotic to (δ loglog Z)^(r−1)/(r−1)!. For the upper bound use all choices of primes ≤Z, while the lower bound uses those ≤Z^(η/(r−1)); both have the same leading reciprocal sum. Distinctness changes the ordered-product sum by only O_r((1+loglog Z)^(r−3)) for r−1≥2, since any specified repeated pair contributes ∑_q q^(−2)=O(1) and the remaining reciprocal sums; divide by (r−1)!. When r−1=1 there is no repetition. Uniformly for m≤Z^η we have
+
+    (δ+o(1)) Z/(m log Z) ≤ π_A(Z/m)
+       ≤ (δ+o(1)) Z/[m(1−η)log Z].
+
+Subtracting the count of prime factors P≤P^+(m) in the lower bound costs at most Z^(2η), since there are at most Z^η such m and P^+(m)≤Z^η. This lower bound need not impose the initial restriction P>Z^ε: it simply counts all eligible products with m≤Z^η. The upper bound can ignore the restriction that P be the largest. Thus the leading coefficient lies between δ^r/(r−1)! and δ^r/[(1−η)(r−1)!]. Let η→0 to prove (5.1). The count with at most r factors has the same leading asymptotic (the lower r counts are negligible), disregarding the single integer 1.
+
+Now put T=log Y and g(t)=t/[log t · (loglog t)^(r−1)], which increases for all sufficiently large t. For the positive neighbor, define Z=K g(T). By (5.1) with δ=1 the number of allowable D≤Z is asymptotic to K T/[(r−1)!(log T)^2]. For the i-th largest qualifying prime coordinate of a fixed D, §2 gives log p≤T/2^i and D≤K g(T/2^i). At each fixed i the allowable D count is asymptotic to K 2^(−i) T/[(r−1)!(log T)^2]. The sum over all i is justified just as in §2: if i≤(log_2 T)/2 the count is O_{r,K}((T/2^i)/(log(T/2^i))²), giving a normalized geometric majorant O_{r,K}(2^(−i)); for larger i with T/2^i≥t_0 (fixed sufficiently large), the trivial D count O_{r,K}(T/2^i) gives an O_{r,K}(√T) tail. This yields the positive coefficient 2K/(r−1)!.
+
+For the negative neighbor D>2 each kernel has at most one prime coordinate, and for p odd it is D=2d where d is an odd squarefree product of primes 1 mod4. Apply (5.1) with δ=1/2 to d≤Z/2 and at most r factors. This gives the asserted coefficient K/[2^(r+1)(r−1)!], with no doubling-layer factor.
+
+In particular, for each fixed δ_0>0, on density-one rows there are no actual square owners p≥exp(δ_0 n log n) with either of the following parity-core constraints:
+
+    ω(sf(p²−1))≤r,    sf(p²−1)≤a(n)n/(loglog n)^(r−1);
+    sf(p²+1)>2 has ≤r odd prime factors,
+                      sf(p²+1)≤a(n)n/(loglog n)^(r−1),
+
+where a(n)→0 is fixed. This follows by the same monotonic comparison and K→0 argument as in §4: g(δ_0 n log n)∼δ_0 n/(loglog n)^(r−1). For example, for a prime positive kernel, or a negative kernel twice a single odd prime, the high-owner cutoff reaches every size o(n). No assertion is made about kernels of unbounded prime-factor count.
+
+## 6. A sparse parity alphabet without bounding the square part
+
+The alphabet criterion in §1 can also be imposed on the squarefree kernel alone, even if the square part has arbitrarily large prime factors. Let B be a fixed family whose p≤Y all have sf(p²−1) supported on a common alphabet S_Y of cardinality s_Y. For each of at most 2^{s_Y} choices of D, the prime coordinates are among x_{2^k} and log x_{2^k}≥2^k log 2. Hence
+
+    #(B∩[2,Y]) = O(2^{s_Y}(1+loglog Y)).
+
+The corresponding bound is simply 2^{s_Y} for a fixed family defined by sf(p²+1)>2 supported on S_Y, by the one-prime-per-kernel classification. Thus the alphabet size hypothesis s_Y≤log_2 log Y−(3+δ)log_2 loglog Y (fixed δ>0) gives L_B=0 for the positive kernel; for the negative kernel excluding D=2 the weaker coefficient 2+δ instead of 3+δ suffices. The endpoint largest allowed prime cutoff (loglog p)(logloglog p)/log2 proved in §1 also suffices in either case. This is wider than full smoothness of the two neighbors; there is no restriction on primes appearing to even exponent.
