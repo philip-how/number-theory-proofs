@@ -400,3 +400,117 @@ Choose a large fixed sieve parameter \(s_0\) for the desired small upper-sieve t
 Finally endpoint counts are negligible. The small compressed-rank region has \(p\le P_0^{2+o(1)}\), so contributes \(o(S')\) primes. For \(H>X^{1/2}\), compressed ranks \(b<\sqrt H\) have \(p\ll P_0 \sqrt H(\log H)^{a_0}=X^{1/2+o(1)}\), likewise negligible. For \(B\ge\sqrt H\) the sieve uses the full \(P_0\) threshold and \(\log B\asymp L\); the full menu's main density constants are absolutely summable as above, so summing counts over \(B\le H\) gives \(O(H/(L\log P_0))\). Summing now the absolute errors of (23) *before* dividing by \(B\) through \(B\le H\) gives \(O(H^{1/2+\eta_0}\sqrt{P_0}(\log H)^{C'})=o(S')\). If \(H\le X^{1/2}\) the direct prime-height bound already suffices for the entire menu. At (20) the endpoint \(+1\) contributions are thus \(o(S')\). The recurrence \(S'/b+1\) and ordinary square deletion of Section 5 finish the proof.
 
 Uniformity here is over exactly the thin power menus with \(h\le P_0\) and \(i\le(\log(2d))^{a_0}\), \(a_0<1\), under named ERH. It does not cover arbitrary composite small-core divisors of \(M'\), saturated higher powers, or the polynomial-index range simultaneously uniformly in growing \(h\).
+
+
+## 8. Sharper joint primitive mass and uniform powerful linked drops with polynomial residual indices
+
+There is a further local eligibility condition for the negative sign that improves even the primitive both-sign constant. It also admits much broader growing linked-drop menus than Section 7, together with polynomial residual indices under named Dedekind ERH.
+
+Write \(c\in\{3,-3\}\), \(s\in\{0,1\}\), \(L=\log X\), fix \(0<\alpha<1\), set \(P_0=\lfloor L^\alpha\rfloor\), and here use the stronger anchor
+\[
+ M=\operatorname{lcm}(1,\ldots,P_0)^2,\qquad S=X/M .
+\]
+Thus \(\log M=(2+o(1))P_0=o(L)\) and \(S=X^{1-o(1)}\). We use the *same* anchor \(n\equiv-s\bmod M\) for both signs. Put \(f_5(m)=\prod_{\ell\mid m,\ \ell\ge5}(\ell-1)/(\ell-2)\) and retain the absolutely convergent product \(P_5=\prod_{\ell\ge5}(1+\ell/((\ell-2)(\ell^2-1)))\).
+
+Let \(\mathcal H\) be a fixed set of positive integers containing 1, all coprime to 6, with
+\[
+ A_{\mathcal H}=\sum_{h\in\mathcal H}\frac{f_5(h)}{\varphi(h)}<\infty,
+ \qquad \#\{h\in\mathcal H:h\le U\}\ll_{\mathcal H} U^\nu
+\tag{25}
+\]
+for some fixed \(0\le\nu<1\). Set the improved both-sign constant
+\[
+ C_* = 2e^{-\gamma_E} C_2\,\frac34 P_5<0.651 .
+\tag{26}
+\]
+For \(0<\beta<1\) with \(\beta(1+2\nu)<1\), and any fixed
+\[
+ 0<\tau<\frac{1-\beta(1+2\nu)}{3(1+\beta)},
+ \qquad C_* A_{\mathcal H}<\alpha<1,
+\tag{27}
+\]
+there is, under the named Dedekind ERH, a positive relative proportion of the rows on this anchor with **no actual tame prime contact of either sign** satisfying
+\[
+ e_s=\gcd(d,n+s)=h\in\mathcal H,\quad h\le P_0^\beta,\quad
+ i=(p-1)/d\le d^\tau,\quad d\le H=o(S L\log P_0).
+\tag{28}
+\]
+All ordinary square-owner cutoffs of Section 5 are retained. The theorem is uniform over the stated growing h-menu and polynomial residual indices, unlike a fixed-menu diagonal argument. For any fixed finite h-menu obeying the mass condition, the analogous fixed finite i-menu theorem is unconditional by the same Murty–Murty BV argument as Section 2 (and the conditional range \(i\le d^\tau,\tau<1/3\) for fixed h follows as before).
+
+For example, take \(\mathcal H\) to be all powerful integers coprime to 6, including 1: every prime exponent that is positive must be at least 2. Here \(\nu=1/2\), by writing a powerful number uniquely as \(a^2b^3\) with \(b\) squarefree and summing \(U^{1/2}\sum_b b^{-3/2}\). Also
+\[
+ A_{\mathcal H}
+ =\prod_{\ell\ge5}\left(1+\frac1{(\ell-1)(\ell-2)}\right)
+ \le \exp\left(\sum_{m\ge5,\ m\ {\rm odd}}
+             \frac1{(m-1)(m-2)}\right)
+ =2e^{-1/2}<1.214.
+\]
+Thus \(C_*A_{\mathcal H}<0.791\), and one may take \(\alpha=.83,\ \beta=.2,\ \tau=.15\), since the index threshold in (27) is \(1/6\); this simultaneously excludes every powerful linked drop \(h\le P_0^{1/5}\) coprime to 6, for both signs, with genuine polynomial indices. Unlike the prime-power families in Section 7, this includes arbitrary composites in an infinite set of possible prime divisors. For h=1 alone \(\alpha=.68\) is enough by (26), improving the sparsity \(S=X\exp(-(2+o(1))L^{.68})\) relative to the previous anchor exponent .97.
+
+More generally one can admit arbitrary exponents at a fixed finite collection \(Q\) of primes at least 5 and require positive exponents to be at least 2 at all other primes. The counting exponent remains \(1/2\), since the reciprocal square-root sum over the Q-smooth part converges, and the weighted mass is multiplied by
+\[
+ \prod_{\ell\in Q}\frac{1+\ell/((\ell-1)(\ell-2))}
+                          {1+1/((\ell-1)(\ell-2))}.
+\]
+This permits, for example, one arbitrarily chosen prime \(q\ge7\) to have any exponent, in combination with powerful factors elsewhere (the ratio is at most \(37/31\), so the total bound is \(<0.945\), and \(\alpha=.98\) works). Condition (27) is explicit for any of these menus.
+
+### Refined local condition and mixed coefficients
+
+For an actual contact on the anchor with \(h=e_s\le P_0^\beta\), one has
+\[
+ \gcd(d,M)=h,\quad b=d/h,\quad \gcd(b,M)=1 .
+\]
+Indeed \(h\mid M\) and \(h\mid d\), while the gcd divides \(e_s\). Each prime power in \(h\le P_0\) is strictly unsaturated in \(M\), whose corresponding valuations are doubled. Thus \(b>P_0\), apart from \(b=1\). The latter would imply \(p\mid(-2^sc-1)\); for \(s=0\) this gives no odd \(p>3\), and for \(s=1\) only \(p=5,7\) with ranks 4,3, neither coprime to 6. It cannot occur here.
+
+Since both h and b are coprime to 6, d is odd and 3-free. Consequently i is even; v_2(i)=2 is impossible because then p≡5 mod8, whereas 2 has odd order and is a quadratic residue. For \(c=3\), the subgroup condition implies \((-3/p)=1\), hence \(p\equiv1\bmod3\) and \(3\mid i\), as previously. For \(c=-3\), the subgroup condition implies \((3/p)=1\). If \(v_2(i)=1\), then \(p\equiv3\bmod4\), so quadratic reciprocity forces \(p\equiv2\bmod3\), hence \(3\nmid i\). If \(v_2(i)\ge3\) then \(p\equiv1\bmod4\), so \(p\equiv1\bmod3\) and \(3\mid i\). These two cases exclude the other 3-adic choices in the negative-sign sum of Section 3.
+
+The actual contact forces splitting in
+\[
+ F=\mathbb Q(\zeta_{ih},2^{1/i},(-2^s c)^{1/(ih)}),\qquad
+ [F:\mathbb Q]=i^2h\varphi(ih)/k_{i,c}.
+\]
+Indeed \(2\) is an i-th power and the target of order b is an ih-th power. The quadratic-kernel calculation of Section 6 applies to any h coprime to 6, and gives exactly the previous values of \(k_{i,c}\), independent of h and s: the only possible kernel elements correspond to \(\sqrt 2,\sqrt{-2^s c},\sqrt{-2^{s+1}c}\), whose last two conductors are the same pair as before up to interchange. Since h is odd and 3-free the divisibility of the quadratic conductors 8,3 or12, and24 by ih is the same as by i.
+
+The odd b condition permits the same density-half bound as before by subtracting split primes of \(F(\zeta_{2ih})\), or gives an empty branch if it is not an extension. Sieve primes \(\ell\ge5\) not dividing ih have the local weight \(1/(\ell-1)\), by disjointness of the mixed fields and cyclotomic sieve extensions on these unramified primes. Thus the generic main harmonic sum coefficient for prescribed h is \(2e^{-\gamma_E} C_2\) times the sum of \(k_{i,c} f_5(ih)/(i\varphi(ih))\) over the eligible i and both signs. Now \(\varphi(ih)\ge\varphi(i)\varphi(h)\), \(f_5(ih)\le f_5(i)f_5(h)\), so this is bounded by the primitive coefficient times \(f_5(h)/\varphi(h)\).
+
+To calculate that primitive coefficient with the new eligibility, the positive-sign sum remains \((7/32)P_5\). For the negative sign, \(v_2(i)=1\) requires \(3\nmid i\), giving kernel 1 and weight \(1/2\); \(v_2(i)\ge3\) requires \(3\mid i\), giving kernel 4 and weight \(4(1/24)(3/16)=1/32\). Thus its sum is \((17/32)P_5\), and the combined sum is exactly bounded by \((3/4)P_5\). The certified numerical inequalities \(e^{-\gamma_E}<.566,\ C_2<.6614,\ P_5<1.159\) from Section 6 give (26).
+
+### Uniform ERH summation, including polynomial index tail
+
+For compressed-rank bands \(B<b\le(1+\vartheta)B\), \(B\ge P_0/(1+\vartheta)\), first restrict to \(i\le(\log(2d))^A\) for a fixed large \(A\ge2\). Since \(h\le P_0^\beta\ll B^\beta\), the allowed i are \(\ll(\log B)^A\). Take Rosser sieve level \(B^\eta\) with fixed \(\eta>0\) so small that
+\[
+ \eta-\frac12+\beta(\nu+1/2)<0.
+\]
+(The strict inequality follows from (27).) For each prescribed h,i and squarefree sieve modulus \(j\le B^\eta\), the named ERH complete-splitting count, using the same root-discriminant estimate \(\log{\rm rd}\ll\log(2ihj)\) for the mixed fields and adjoining the cyclotomic factors, has absolute error \(\ll\sqrt{ihB}(\log B)^C\). The rank interval count is at prime height \(ihB\) and for the parity subtraction use the two corresponding field counts. The total absolute errors after weighting by \(1/b\le1/B\), summed over h,i,j, are
+\[
+ \ll B^{\eta-1/2}\,P_0^{\beta(\nu+1/2)}(\log B)^{C'}
+ \ll B^{-\epsilon}(\log B)^{C'}
+\tag{29}
+\]
+for fixed \(\epsilon>0\), using (25) and \(\sum_{h\le Y,h\in\mathcal H}\sqrt h\ll Y^{\nu+1/2}\). These errors are summable over the geometric bands beginning at \(P_0\to\infty\), and give o(1). Unlike Section 7, the strict subpower cap \(h\le P_0^\beta\) and quantitative counting condition allow a fixed positive sieve level without a preliminary small-b rank-prime sieve.
+
+As in Section 2, choose \(s_0\) large for an arbitrarily small fixed tolerance \(\epsilon_s\) in the Rosser main upper coefficient. For \(B\) up to \(P_0^{C_0}\) with \(C_0=s_0/\eta\), take sieve threshold \(Z_0=P_0^{\eta/(2s_0)}\); above this use \(Z_0=P_0\). The level and dimension hypotheses hold uniformly, including at the lowest bands. The intermediate range contributes harmonic main mass \(O(1/\log P_0)=o(1)\) by (25), the Mertens factor \(1/\log Z_0\) and the bounded harmonic log-log length. In the large range the formula of Section 2 with \(f_5(ih)\) gives, on summing geometric bands up to \(b\le H\le X\), the total both-sign harmonic main mass at most
+\[
+ (1+\epsilon_s+o(1))
+ \frac{\vartheta}{\log(1+\vartheta)}
+ \frac{C_* A_{\mathcal H}}{\alpha}.
+\tag{30}
+\]
+The sum over h here is bounded by the full convergent (25), not by the worst-case number of allowed h. By (27), choose \(\epsilon_s,\vartheta>0\) small enough that (30) is bounded away from 1.
+
+For the additional high indices \((\log(2d))^A<i\le d^\tau\), ignore rough-rank sieving and odd-b parity but keep the mixed-field splitting condition. Per h,i and band the count is bounded by
+\[
+ O\!\left(\frac{B}{i\varphi(ih)\log B}
+             +\sqrt{ihB}(\log B)^C\right).
+\]
+Here \(\log(ihB)\asymp_\tau\log B\) since \(h\ll B^\beta\). Summing the first term using \(\varphi(ih)\ge\varphi(i)\varphi(h)\), \(\sum_{i>Y}1/(i\varphi(i))\ll1/Y\), and (25), gives \(O(B/(\log B)^{A+1})\). Summing the second over \(i\le(h(1+\vartheta)B)^\tau\) and h gives
+\[
+ \ll B^{1/2+3\tau/2}\,
+       P_0^{\beta(\nu+1/2+3\tau/2)}(\log B)^C
+ \ll B^\rho(\log B)^C,
+ \quad \rho=\tfrac12+\beta(\nu+\tfrac12)+\tfrac{3\tau}{2}(1+\beta)<1.
+\tag{31}
+\]
+Both tails, weighted by 1/B and summed geometrically from \(P_0\), tend to zero. Thus the polynomial index extension preserves the constant margin in (30).
+
+Finally the endpoint counts are negligible. For \(H\le X^{1/2}\), or for compressed ranks \(b<\sqrt H\) when \(H>X^{1/2}\), any actual p has height at most \(X^{(1+\tau)/2+o(1)}\) because h is polylogarithmic and \(p=i h b+1\); here \(\tau<1\). Counting distinct actual primes for each sign gives o(S), regardless of possible ambient field multiplicities. For \(b\ge\sqrt H\), \(H>X^{1/2}\), one has \(\log B\asymp L\) and uses the full \(P_0\) sieve. The combined main counts sum to \(O(H/(L\log P_0))=o(S)\) by (28). The absolute small-index errors before weighting in (29) sum to \(O(H^{1-\epsilon}L^{C'})=o(S)\), and (31) gives the analogous \(O(H^\rho L^C)\) with high-index main \(O(H/L^{A+1})=o(S)\). For each actual contact the compressed period on the anchor is b, so its number of forbidden rows is at most \(S/b+1\). Summing these and applying (30) proves the stated partial exclusion. Ordinary-square exclusions continue to hold because the strengthened anchor is still divisible by \(p(p-1)\) for every \(p\le P_0\) and no larger prime divides it; the exact same compressed recurrence and endpoint bounds of Section 5 apply after replacing S. There is no claim about arbitrary nonsummable drop menus, the high first-hit tail \(d>H\), or the fixed-shift squarefree question itself.
