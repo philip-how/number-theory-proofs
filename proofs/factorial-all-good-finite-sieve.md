@@ -408,3 +408,12 @@ Together with the previously found factors \(174464214983\) and \(17000650181\) 
 2436639331685503367810522793751051322655954701514418039.
 \]
 Both factors, and the earlier prime \(2713656977293\), together with the small factors complete row 91. The [91-row static ECPP certificate](../checks/factorial-c138639817875610655890691436317-rows-91-ecpp.gp) independently certifies all \(1\le n\le91\), with 331 distinct prime factors and 246 stored primality certificates, largest 96 digits, and permanent internal clearance. PARI/GP 2.17.2 executed the certificate successfully; independent Python checks verified the exact integer products and distinctness. SHA-256: `045b4c7db27206c533fdadd81e71217895d907f42bee08a9fd4b8bc5285a34e1`. Row 92 remains unresolved at this stage. Additional independent ECPP certificates verify isolated rows [98](../checks/factorial-c138639817875610655890691436317-isolated-98-ecpp.gp) and [100](../checks/factorial-c138639817875610655890691436317-isolated-100-ecpp.gp); these are not consecutive extensions beyond the gap.
+
+
+**Extension to 93 consecutive rows (23 December).** After resuming the general number field sieve across saved checkpoints, CADO-NFS split the remaining 112-digit row-92 composite exactly as
+\[
+1530088413446416288883828019355334159548819626572842590743833585727800649538756481427328567531735682561021156631
+=2308273202950647078057868909\cdot
+662871453643579352332483218236369098424412423918108170382880170146862472391366199059.
+\]
+Both factors were certified prime. Together with the previously known factors they complete row 92, and row 93 was already separately factored. The new [93-row static ECPP checker](../checks/factorial-c138639817875610655890691436317-rows-93-ecpp.gp) certifies **every row 1 through 93** at the same fixed effective shift, including permanent internal-prime clearance. Python verified the exact products and distinctness, and PARI/GP 2.17.2 verified all 253 stored primality certificates and every row. The full published checker was read back byte-for-byte. SHA-256: `dfcf7d7f03366410b88e5e5fe54f8b38309448c383c8bab472ec875b81f5ea59`. Row 94 has an unresolved 117-digit residual, so the consecutive boundary is 93. The new [20–23 prime-factor shift families](factorial-richer-23-prime-shift-screen.md) give 13 additional internally clear candidates with all exterior primes through one million excluded at every row, with exact isolated consecutive certificates at three of them, but do not establish an infinite fixed-shift theorem.
