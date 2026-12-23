@@ -117,3 +117,16 @@ The theorem permits negative integer exponents and does not require multiplicati
 On the other hand, \(v_{\mathfrak q}(n!)=e_{\mathfrak q}v_q(n!)\) grows at least linearly in \(n\), already from the multiples of \(q\) in the factorial. This is a contradiction for all sufficiently large \(n\).
 
 Consequently any relative constant field arising from infinitely many actual rows of (1) must be \(\mathbb Q(z)\) with \(X=f(z)\) a polynomial, and the one-pole restrictions above hold. This does not exclude every polynomial: for example \(f(z)=z^2-1\) leads to the distinct Brocard equation, and has no immediate unramified-fibre or capacity violation. Nor does it exclude a residual regular graph or establish any unrestricted squarefreeness conclusion.
+
+
+## Power-saving exclusion of every nontrivial relative constant extension
+
+The one-pole reduction gives a useful uniform-in-rows corollary even when the particular polynomial-factorial equation remains unsolved. If the relative constant field \(E\) is a proper extension of \(\mathbb Q(X)\), then there exists a constant depending on the fixed graph \(A\) such that
+\[
+     \#\{N\le n<2N:\text{there is an integer }y
+                          \text{ with }A(n,n!,y)=0\}
+                      \ll_A N^{33/34}.                     \tag{3}
+\]
+If the set of rows is finite, this is immediate. Otherwise the preceding results show that \(E=\mathbb Q(z)\) and \(X=f(z)\) for a polynomial of degree \([E:\mathbb Q(X)]\ge2\). Section 3 gives a fixed integer-scaling \(Z=D_0z\in\mathbb Z\) and fixed \(s\in\mathbb Z\setminus\{0\}\), \(P\in\mathbb Z[Z]\) of the same degree, with \(P(Z)=s\,n!\) at every sufficiently large actual row. Apply Bui, Pratt and Zaharescu, [*Power savings for counting solutions to polynomial-factorial equations*, Advances in Mathematics 422 (2023), 109021, Theorem 1.1](https://arxiv.org/abs/2204.08423), which bounds the number of such integer rows in a dyad by \(O_{P,s}(N^{33/34})\). This proves (3).
+
+It follows that any fixed finite collection of graphs with nontrivial relative constants covers only a summable-reciprocal set of factorial rows, regardless of the integer heights of the graph values, combining dyads. This also applies to actual cofactor graphs. Any fixed-graph cofinite covering argument for genuine factorial square owners would therefore have to rely on geometrically regular residual graphs (\(E=\mathbb Q(X)\)), not the nontrivial relative constant-field cases. An unrestricted square-owner relation is still not forced into a fixed graph.
