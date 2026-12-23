@@ -190,3 +190,79 @@ In particular for any fixed \(H_0\ge2\), subpower-size digit menus, and a fixed 
  N\ge p^{\,1-1/(12(H_0-1))+2\varepsilon}
 \]
 we have at most \(N/(H_0+1)+o(N)\) occupied factorial-digit rows (uniformly in the interval and in menus subject to the stated subpower bound). This follows by the deletion argument with gaps \(1,\ldots,H_0\), using (5) and (10) with a smaller exponential slack. It extends a fixed amount of the nonconcentration to polynomially short intervals. These are estimates for the wild digit alone; they do not claim an improvement over the corresponding fixed-target ordinary residue hit bound.
+
+
+## 6. Moving polynomial shifts, including nonsplit unramified cases
+
+There is an extension to actual polynomial-shift digit tests, with the same improved logarithmic scale. Let \(C_1,\ldots,C_m\in\mathbb Z_p[T]\) be nonzero polynomials of degree at most \(D\), with unit leading coefficients, that split over a finite unramified extension of \(\mathbb Q_p\). They may vary with \(p\), may be nonsplit over \(\mathbb Q_p\), and their reduced roots need not be distinct. Fix arbitrary \(\tau_i\in\mathbb F_p\). A row \(0\le n<p\) is occupied if for at least one \(i\), \(C_i(n)\) is a unit and
+\[
+                 q_p(n!)-q_p(C_i(n))=\tau_i.
+\tag{11}
+\]
+For a fixed \(D\), and \(m\le\exp((\log p)^{9/10})\), the occupied count is
+\[
+ \ll_D \frac{p(\log\log p+\log(m+1))}{\log p}.
+\tag{12}
+\]
+The corresponding local bound holds with \(p\) in the numerator replaced by a physical interval length \(N\ge p/((\log p)m)^{10}\). In particular \(\tau_i=0\) includes every actual square contact \(p^2\mid n!+C_i(n)\) with these polynomial shifts (a vanishing reduction \(C_i(n)\) cannot be such a contact because \(n!\) is a unit). All fixed rational polynomials after excluding finitely many bad primes satisfy the unramified hypothesis, since their roots lie in a fixed number field. More generally the proof is uniform in \(D\) in the range \(D\le H/2\), with the factor \(D+1\) in the spacing bound below.
+
+The binomial/Frobenius part follows the earlier [rational-function digit note](fermat-quotient-rational-function-fibers.md), while the improved auxiliary bound and the uniform degree ranges here come from Sections 1–2. We record the details to cover moving coefficients and collisions of reduced roots.
+
+Take a common finite unramified splitting extension, write \(\sigma\) for its Frobenius and \(k\) for the finite residue field. For a unit define
+\[
+ Q(u)=\frac{u^p-\sigma(u)}{p\,\sigma(u)}\bmod p\in k .
+\]
+This is additive on products, restricts to \(q_p\) on \(\mathbb Q_p\)-units, and for integral \(w\) satisfies
+\[
+ Q(u+pw)=Q(u)-\overline w^{\,p}/\overline u^{\,p}.
+\]
+The last identity follows since the \(p\)-th powers agree modulo \(p^2\), while \(\sigma(u+pw)=\sigma(u)+p\sigma(w)\). Roots of the polynomials are integral because their leading coefficients are units.
+
+For a rational function \(R(T)=c\prod_i(T+a_i)^{e_i}\) over this extension, with \(c\) a unit and integral root shifts, group the shifts having the same reduction in \(k\). Pick one representative lift per group, using zero for the zero group. The differing lifts in a group contribute only rational terms by the displayed quotient-shift law, since at a physical point \(j\in\mathbb F_p\) we have \(\overline{j+a}^{\,p}=j+\overline a^{\,p}\). If a nonzero reduction \(a\) is a unit, binomial expansion gives the numerical identity
+\[
+ (j+\bar a^{\,p})Q(j+a)
+ =j q_p(j)+\bar a^{\,p} Q(a)-\bar a^{\,p} f(-j/\bar a).
+\tag{13}
+\]
+Indeed the middle binomial terms of \((j+a)^p\), divided by \(p\) and reduced, have sum \(-\bar a^{\,p} f(-j/\bar a)\). The zero representative contributes \(q_p(j)\). It follows, using the net integer exponents \(e_a\) of the reduced root groups, that
+\[
+ Q(R(j))=S(j)q_p(j)+T_0(j)+\sum_{\bar a\ne0,\ e_a\ne0} T_a(j) f(-j/\bar a),
+\quad
+ S(T)=e_0+\sum_{\bar a\ne0,\ e_a\ne0}e_a\frac{T}{T+\bar a^{\,p}},
+\tag{14}
+\]
+where \(T_a(T)=-e_a\bar a^{\,p}/(T+\bar a^{\,p})\), and the rational correction \(T_0\) has denominator dividing the product of the distinct linear group denominators (including \(T\) for a zero group). All degrees are \(O(s)\) with an absolute constant, where \(s\) is the number of original root positions counted with multiplicity; this remains true if a group has net exponent zero and its finite log disappears, since its lift differences still contribute at most a simple rational pole. These expressions are used only at physical unit arguments with \(j\ne0\).
+
+Sections 1–2 hold verbatim over a finite coefficient field \(k\): take \(K=k(Z)\), use the inseparable degree \(p\) of \(z\) over \(k(z^p)\), and for \(b,\gamma\in k\) express the affine-log derivative using
+\[
+ [b(z+\gamma)]^{p-1}
+       =b^{p-1}(z^p+\gamma^p)/(z+\gamma).
+\]
+Its numerator is still linear in \(T,Z\) over the product of the two linear pole factors and the residues at both poles are nonzero in \(k(Z)\). All determinant, coefficient and differential arguments are the same. At the physical points \(T\in\mathbb F_p\) the evaluation \(Z=T\) is still valid. This extension does not require any bound on the size of \(k\).
+
+If two occupied rows are \(j-1,j+h-1\), with selected labels \(a,b\), their difference condition becomes
+\[
+ q_p(R_{h,a,b}(j))=\tau_b-\tau_a,\qquad
+ R_{h,a,b}(T)=\left(\prod_{i=0}^{h-1}(T+i)\right)\frac{C_a(T-1)}{C_b(T+h-1)} .
+\tag{15}
+\]
+The physical arguments \(1\le j\le p-h\) have all relevant factors units. Take \(D<h\le H\). The reduced rational function is nonconstant because its degree at infinity is \(h+\deg C_a-\deg C_b>0\) (the unit leading coefficients preserve these degrees and cancellation does not change their difference). It has at most \(s=h+2D\) original root positions counted with multiplicity, and all net exponents have absolute value less than \(p\) for our parameters. Use (14) for this one rational function.
+
+If at least one nonzero reduced group has nonzero exponent, \(S\) is not identically zero, since it has a distinct simple pole with nonzero residue at each such conjugated root. Take dilators from the integers in \([K_1/2,K_1]\) avoiding ratios of any two nonzero reduced root shifts with nonzero exponents. Such a set of size \(\gg K_1/(s+1)^2\) exists: the graph connecting two integers for a prohibited ratio modulo \(p\) has degree \(O(s^2)\), since for each ratio lying in \(\mathbb F_p\) and each integer in the interval there is at most one matching integer, and ratios outside \(\mathbb F_p\) cannot match. A greedy independent set suffices. This works for arbitrary reduced root positions without a bound on their heights.
+
+For distinct selected integers \(A_1,B_1\), the same physical carry relation as in Section 3 applies (coprimality of the integers is unnecessary). Compare (14) at \(j,j'\), using (15) with its one fixed target and eliminating \(q_p(j)\) by the two factors \(S(j)\) and \(S((A_1/B_1)j)\). After clearing rational denominators the equation is a scalar linear combination of at most \(r=2s\) finite logs with nonzero coefficients, and coefficient and rational target degrees \(O(s)\) with absolute constants. The other poles besides zero are \(-\bar a\) and \(-\bar a B_1/A_1\); they are all distinct by the dilator ratio choice, so the residue vectors are independent. Section 2 bounds each fixed-carry intersection by \(O(p/U)\) using the parameters below, and there are \(O(K_1)\) carries. Inclusion-exclusion of the dilated target set yields
+\[
+ \#\{j:\text{one fixed test (15)}\}
+ \ll p(s+1)^2/K_1+pK_1^2/U .
+\tag{16}
+\]
+
+If no nonzero group has nonzero net exponent, nonconstancy means \(e_0\ne0\bmod p\); (14) becomes the scalar rational test \(q_p(j)=W_1(j)\) of rational degree \(O(s)\), possibly with nontrivial lift corrections. Use additive translates of the physical target set instead of dilations. Two distinct translates of difference \(a\in\{1,\ldots,p-1\}\) give \(j'=j+a-tp\), \(t\in\{0,1\}\). For the nonzero physical arguments, the identity
+\[
+ (j+a)q_p(j')=j q_p(j)+a q_p(a)-a f(-j/a)+t
+\]
+from Section 3 and the quotient-shift law reduces both tests to one finite log equaling a rational function of degree \(O(s)\). Section 2 at \(r=1\) gives \(O(p/U)\) intersection points for each of the two carries; excluded poles cost \(O(s)\), which is absorbed. Using \(\lfloor U^{1/2}\rfloor\) translates, inclusion-exclusion bounds this target set by \(O(p/U^{1/2})\). This also covers the case \(R\) is a genuine monomial.
+
+For the parameter choice use \(L=\log p\), \(U=\lceil(Lm)^{200}\rceil\), \(H=\lfloor L/(200\log(e(U+1)))\rfloor\), and \(K_1=\lfloor U^{1/8}\rfloor\). For fixed \(D\) (or \(D\le H/2\)) one has \(s\le2H\), \(r\le4H\) for large \(p\). Thus \(N_0\le(e(U+1))^r\le p^{1/50}\), \(A=(rU)^2=p^{o(1)}\), and the differential injectivity and total-degree Stepanov conditions all hold uniformly, including \(D_0=O(s)=o(rU)\) in the nonzero-root case or \(D_0=O(s)=o(U)\) in the one-log case. The finite discarded pole counts are absorbed in \(p/U\). Since \((s+1)^2=O(L^2)\) and \(m^2\le U^{1/100}\), summing (16) over the at most \(m^2\) pairs of labels shows that the occupied edge set of a fixed gap \(D<h\le H\) has size \(O(p U^{-1/12})\), uniformly.
+
+Delete one endpoint for every such edge, at cost \(O(HpU^{-1/12})\). In every block of \(H+1\) consecutive positions, remaining occupied positions have diameter at most \(D\) and hence number at most \(D+1\). This proves (12), with factor \(D+1\) in the uniform \(D\)-range. The same global deletion count is \(o(N/H)\) for \(N\ge p U^{-1/20}\asymp p/(Lm)^{10}\), since \(H^2 U^{-1/12+1/20}=o(1)\), giving the local assertion. As before the ordinary residue condition is separate and not imposed: even these moving-polynomial digit restrictions do not exclude an arbitrary actual square owner.
