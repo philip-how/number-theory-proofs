@@ -958,3 +958,157 @@ At the upper fixed proportion of the factorial logarithmic height, these bounds 
 \]
 holds. In the last line retain \(D_+>2\) for the negative-norm side. To justify row-dependent thresholds, the functions of \(u=\log p\) used in (G3)–(G4) are eventually increasing and, at \(u=\delta n\log n\), have respective scales \(\delta n\), \(\delta n\sqrt{\log n}\), and \(\delta n\log n/(\log\log n)^{s-1}\). For every fixed \(B>0\), sufficiently large rows meeting a displayed condition therefore lie in its fixed-coefficient prime family with counting limsup \(L_1=O_s(B)\). Apply the quantitative form of the high-band estimate and then let \(B\downarrow0\). These widen the previous high-owner core cutoffs in Section 4 of the Pell-coordinate note by a full logarithmic factor. All high-band applications require an actual exterior divisibility, including singleton primes, and allow unrestricted square parts of the neighbors. The complementary generic owner families remain uncontrolled.
 
+
+
+## 13. Prefix triangular independence, including the initial factorial, and an explicit extreme-height coefficient
+
+The high-band density conclusion of Section 12 can be quantified with an explicit coefficient, and has a weighted-liminf extension. In fact the independent-subset argument does not require private primes to be absent from **later** blocks. A triangular order of the witnesses suffices, allowing an entire prefix rather than a single dyad and including its initial factorial.
+
+Put
+\[
+ C_E=\sum_{j\ge1}\frac1{2^j-1}=1.6066951524\ldots,
+ \qquad L_1=\limsup_{u\to\infty}\frac{M_B(u)\log u}{u}.
+\]
+For any fixed \(K\ge0\) and fixed prime family \({\cal B}\), the upper natural density of rows with an actual exterior depth-\(r\) owner in \({\cal B}\) obeying (G2) is at most
+\[
+ \min\left(1,\frac{C_E+K^2/2}{r}L_1\right).
+ \tag{H1}
+\]
+Define also
+\[
+ L_1^{\rm av}=\liminf_{Y\to\infty}
+       \frac{\displaystyle\sum_{p\in{\cal B},\,p\le Y,\,\log\log p>1}1/\log p}
+                 {\log\log\log Y}.
+\]
+Then the upper natural density of rows avoiding those actual high-band owners is at least
+\[
+ \max\left(0,1-\frac{C_E+K^2/2}{r}L_1^{\rm av}\right).
+ \tag{H2}
+\]
+These are implications from the support bound on the specified prime family; they do not assert unrestricted high-band prime-support sparsity.
+
+### Triangular independence of all blocks in a prefix
+
+Call an integer \(n\) good when its preceding interval \((n-\lfloor n^{1/4}\rfloor,n]\) contains a prime. Zaccagnini's theorem as used in Section 10, applied on dyads with fixed length \(\lfloor X^{1/4}\rfloor\), implies that the nongood integers through \(X\) are \(o(X)\): within each dyad the fixed length is no larger than \(\lfloor n^{1/4}\rfloor\), and summing the dyadic exceptional bounds gives the density statement. This common set is deleted once.
+
+Write \(v=\log X\). Discard also the at most \(X/v=o(X)\) rows below \(X/v\). On the remaining rows (G2) implies
+\[
+ u=\log p\ge u_0:=X e^{-K\sqrt v}/v .
+\]
+Every possible exterior owner obeys \(u\le U=r^{-1}\log(\lfloor X\rfloor!+|c|)\), and \(rU=(1+o(1))Xv\). The lower endpoint exceeds \(X^{1/3}\) for large \(X\). For a prime in this range, enlarge its considered contacts to all retained good contacts in the physical prefix, listed as \(n_0<\cdots<n_{J-1}<p\). If there are none the bound is trivial. We will represent the contacts by **\(J\) blocks**, including the initial one.
+
+Let \(h_0=n_0\), \(P_0=n_0!\), \(Q_0=P_0/(-c)\). For \(1\le i<J\) put \(h_i=n_i-n_{i-1}\), \(P_i=n_i!/n_{i-1}!\), \(Q_i=P_i\). Here the rational \(Q_0\) is a \(p\)-unit (for large rows \(p\nmid c\)), and every \(Q_i\equiv1\pmod{p^r}\). Define \(C_c=\log(2+2|c|)\) and
+\[
+ a=\frac{ru-C_c}{v},\qquad S=X/a.
+\]
+The first actual contact implies \(ru\le\log(n_0!+|c|)\le n_0 v+\log(1+|c|)\), so \(h_0\ge a\). Each later gap has \(p^r\mid P_i-1\), with \(P_i>1\), and hence \(h_i\ge ru/v\ge a\). Uniformly in this range, \(a\ge (r+o(1))X e^{-K\sqrt v}/v^2\gg X^{1/4}\). Thus each later block contains a prime \(q_i\) from the short backward interval at \(n_i\). In particular
+\[
+ q_i>n_{i-1}\quad\text{and hence }q_i\text{ divides none of }P_0,\ldots,P_{i-1}, |c|.
+\]
+It may divide later blocks, which causes no problem. For any nontrivial comparison of two products of distinct \(Q_i\)'s, cancel their common indices first. If the largest remaining index is \(i\ge1\), the prime \(q_i\) belongs to exactly one side, as all other indices present are smaller. If only index 0 remains, \(Q_0\ne1\) since \(n_0!>|c|\). Thus the two products are always distinct, giving triangular multiplicative independence for the comparisons in question.
+
+For two such subsets \(A,B\) after cancellation, write \(P_A=\prod_{i\in A}P_i\), \(H_A=\sum_{i\in A}h_i\), and similarly for \(B\). Either index 0 occurs on one side or it does not occur. Clearing the fixed rational denominator gives a nonzero integer difference \(\Delta\), of the form \(P_A-P_B\) or \(P_A-(-c)P_B\) up to interchange/sign. Both rational products were \(1\bmod p^r\); thus \(p^r\mid\Delta\) and \(|\Delta|\le(1+|c|)X^{\max(H_A,H_B)}\). Let \(D=\gcd(P_A,P_B)\). It divides \(\Delta\) and is coprime to \(p\), since all integer labels are below \(p\). Every \(P_i\) is divisible by \(h_i!\), including the initial one. The same elementary factorial-mass argument (E5) therefore yields
+\[
+ \log D\ge\min(H_A,H_B)(\log a-C_0),
+\]
+where the fixed absolute \(C_0\ge1\) is as in (E5). Taking logs of the nonzero multiple \(\Delta/D\) and allowing \(C_c\) for its fixed factor proves the normalized inequality
+\[
+ |s_A-s_B|\ge1-t_*\min(H_A,H_B)/a,qquad
+ t_*=1-(\log a-C_0)/v.
+ \tag{H3}
+\]
+Here \(s_A,s_B\) denote the original normalized subset sums before cancellation. Throughout the relevant range \(a\) tends to infinity and is less than \(X\) for large \(X\), by Stirling and the definition of \(U\); thus \(0<t_*<1\). The total normalized length of all \(J\) blocks is \(n_{J-1}/a\le S\).
+
+For any two singleton index subsets, (H3) gives exactly the all-pair comparison used in (E3), now with \(\tau=1-t_*\) and \(J\) block lengths instead of \(J-1\). The sorted recurrence and its two-case estimate therefore give
+\[
+ J\le t_*S+4\sqrt S.
+ \tag{H4}
+\]
+For any two original subsets the minimum of the remaining disjoint total lengths in (H3) is at most \(S/2\). Hence if \(t_*S<2\), their normalized sums are separated by at least \(1-t_*S/2\). There are \(2^J\) such sums in \([0,S]\), giving
+\[
+ 2^J\le 1+\frac{S}{1-t_*S/2}.
+ \tag{H5}
+\]
+The inclusion of the initial factorial is what replaces the earlier count of \(J-1\) independent gap products by \(J\).
+
+### Exact support coefficient for prefixes
+
+Assume \(L_1<\infty\); the other case is trivial. Fix \(B>1\), and split the prime range into \(u_0\le u<U/B\) and \(U/B\le u\le U\). For the upper range put \(x=u/U\). Uniformly for fixed \(B\), \(S=(1+o(1))/x\le(1+o(1))B\), and \(t_*=(\log S+C_0)/v\), so \(t_*S=o(1)\). For every fixed \(\varepsilon>0\), (H5) gives, for large \(X\),
+\[
+ J\le j_\varepsilon(x):=
+       \left\lfloor\log_2\left(1+\frac{1+\varepsilon}{x}\right)\right\rfloor
+ =\sum_{k\ge1}{\bf1}_{x\le(1+\varepsilon)/(2^k-1)}.
+\]
+In this upper range the sum has only a bounded number of terms depending on \(B,\varepsilon\). Bound each layer's count by \(M_B(\min(U,(1+\varepsilon)U/(2^k-1)))\), retaining only nonempty layers. Since all represented heights are comparable to \(U\) for fixed \(B\), their logarithms are \((1+o(1))v\). Thus the limsup of the normalized upper-range contribution is at most
+\[
+ \frac{L_1}{r}\sum_{k\ge1}\min\left(1,\frac{1+\varepsilon}{2^k-1}\right).
+\]
+Allowing all layers can only increase the bound. As \(\varepsilon\downarrow0\), the sum tends to \(C_E\) by geometric domination. This estimate is independent of \(B\).
+
+For the lower range apply (H4). Put \(T=Xv/r\). Uniformly there, \(S=(1+o(1))T/u\), so the main term satisfies
+\[
+ t_*S=\frac{X(\log S+C_0)}{ru-C_c}
+ \le(1+o(1))\frac{X}{ru}(\log(T/u)+C_1)
+\]
+for a fixed \(C_1>C_0+1\). The support bound \(M_B(u)\le(L_1+\varepsilon)u/\log u\) and Stieltjes partial summation against \(u^{-1}(\log(T/u)+C_1)\) give a boundary term \(O_{B,r}((L_1+\varepsilon)/v)\) and integral
+\[
+ (L_1+\varepsilon)\int_{u_0}^{U/B}
+      \frac{\log(T/u)+C_1+1}{u\log u}\,du.
+\]
+The logarithms \(\log u=(1+o(1))v\) uniformly, while
+\[
+ \log(T/u_0)=K\sqrt v+2\log v-\log r,qquad
+ \log(TB/U)=O_{B,r}(1).
+\]
+Consequently the integral has limsup at most \((L_1+\varepsilon)K^2/2\): the principal numerator integrates to half the difference of the squares of these last two logarithms, and the constant part is \(O_{B,K,r}(\sqrt v+\log v)=o(v)\). After normalization by \(X\), the lower-range main term is therefore at most \((L_1+\varepsilon)K^2/(2r)+o(1)\). Endpoint conventions can be handled by starting just below \(u_0\) in the same asymptotic range.
+
+The lower-range square-root error in (H4) sums to \(O_r((L_1+\varepsilon)X/\sqrt B)\): as in Section 12, partial summation bounds the sum of \(u^{-1/2}\) by \(O((L_1+\varepsilon)\sqrt{U/B}/v)\), and one multiplies by \(O_r(\sqrt{Xv})\). Here the constants are independent of fixed \(B\) as \(X\to\infty\), since \(\log u\ge v/2\) throughout. Sum the upper and lower contributions, add the \(o(X)\) common discarded rows, take limsups, and send \(\varepsilon\downarrow0\) and \(B\to\infty\). This proves (H1).
+
+### Weighted-liminf version at the same coefficient
+
+Write \(w=\log\log p\) so \(u=e^w\), and put \(\Omega_B(V)=\sum_{p\in{\cal B},\,1<w\le V}e^{-w}\). Assume finite \(L_1^{\rm av}\) and take its realizing subsequence \(V\to\infty\), with \(\Omega_B(V)=O(\log V)\). As before average the normalized bad **prefix** proportion with \(dv/v\) on \([v_0,V/2]\), \(v_0=\exp(\sqrt{\log V})\). The common exceptional row proportion and rows below \(X/v\) are uniformly \(o(1)\) on this interval.
+
+For each possibly contributing prime we have \(w\ge v-K\sqrt v-\log v\) by the retained cutoff and \(re^w\le e^v v\) by the actual factorial height for large \(v\). Hence \(w\to\infty\) uniformly, \(w\le V\) and
+\[
+ v=w+O_{K,r}(\sqrt w+\log w),\qquad
+ w-O_r(\log w)\le v\le w+K\sqrt w+O_{K,r}(\log w).
+ \tag{H6}
+\]
+To see the second upper estimate, first use the two height inequalities to obtain \(v\sim w\) and \(v-w=O_{K,r}(\sqrt w+\log w)\), hence \(\sqrt v=\sqrt w+O_{K,r}(1)\), and substitute into the retained cutoff.
+
+Put \(x=re^w/(e^v v)\), an exact decreasing variable in \(v\), with \(0<x\le1\) for actual possible contributors. For the upper part \(x\ge1/B\) and fixed \(B\), the preceding subset-sum bound gives \(J\le j_\varepsilon(x)\), since now \(S=(1+o(1))/x\) uniformly. The exact substitution
+\[
+ \frac{dx}{dv}=-x(1+1/v),\qquad
+ \frac{e^{-v}}{v}\,dv=-\frac{dx}{re^w(1+1/v)}
+\]
+bounds its integrated normalized contribution by
+\[
+ \frac{e^{-w}}r\int_0^1 j_\varepsilon(x)\,dx
+ =\frac{e^{-w}}r\sum_{k\ge1}\min\left(1,\frac{1+\varepsilon}{2^k-1}\right).
+\]
+The enlargement of the integration range is harmless.
+
+For the lower part \(x<1/B\), the main term of (H4), divided by \(X=e^v\), is at most
+\[
+ \frac{1+o(1)}{re^w}\bigl(v-w+\log v-\log r+C_1\bigr)
+\]
+uniformly in actual large heights; it is nonnegative there. Integrating on the permitted interval in (H6), bound its numerator by \(\max(v-w,0)+O_{K,r}(\log w)\) and use \(v=(1+o(1))w\). The integral with measure \(dv/v\) is at most \((K^2/2+o(1))e^{-w}/r\), uniformly as \(w\to\infty\), since
+\[
+ w^{-1}\int_0^{K\sqrt w+O(\log w)}t\,dt=K^2/2+o(1)
+\]
+and the constant-logarithm error integrates to \(o(1)\). Finally the square-root error, normalized and integrated on \(x<1/B\), is bounded by
+\[
+ O_r(e^{-w/2})\int_{v\ge b_B}e^{-v/2}v^{-1/2}\,dv
+      \ll_r e^{-w}/\sqrt B,
+\]
+where \(b_B+\log b_B=w+\log(Br)\). This again follows by monotonicity of the denominator and evaluation of the exponential integral.
+
+Summing over primes gives total integrated normalized bad-prefix proportion at most
+\[
+ \left[\frac{C_E+K^2/2+O(\varepsilon)}{r}
+                 +O_r(1/\sqrt B)+o(1)\right]\Omega_B(V)+o(\log V).
+\]
+All uniform errors are harmless on the chosen subsequence. The measure of the averaging interval is \((1+o(1))\log V\); divide by it and send \(\varepsilon\downarrow0,B\to\infty\). Choosing prefixes with bad proportion no greater than the resulting mean yields (H2). In particular this is a positive-density-in-some-prefix criterion when \(L_1^{\rm av}<r/(C_E+K^2/2)\).
+
+Neither the triangular independence nor the explicit high-band constants bound the actual support of the unrestricted singleton family. The theorem applies only to the selected owner heights (G2) and specified prime support. Its inclusion of the initial factorial is exact, even for negative fixed shifts and for genuinely isolated one-contact primes.
+
