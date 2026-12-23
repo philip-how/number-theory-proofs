@@ -148,3 +148,159 @@ For a window size \(H<p\) there are \(O_D(m^2H^2)\) such marked starts, summing 
 Now let the original joint polynomials \(F_i(T,X,V)\) be arbitrary nonzero polynomials of total degree at most \(D\). Factor out their polynomial content with respect to \(V\), choosing the gcd in the UFD \(\mathbb F_p[T,X]\). A \(V\)-independent test is just the ordinary case. The zero set of the content is an ordinary test \(G_i(T,X)=0\) and the positive-\(V\)-degree primitive quotient satisfies the required gcd-one condition in \(\mathbb F_p(T)[X]\), by localization and Gauss's lemma. Both factors have total degree at most \(D\). Apply (10) to the content menu and the preceding joint theorem to the primitive menu. Under \(\xi<1/24,\ \delta<(1-24\xi)/25\) the global ordinary contribution \(O_D(p^{2/3+2\xi/3}+p^\xi)\) is \(o(p^{1-\delta})\). Under the same stated local condition, \(\lambda<1/6\) and \(N\ge p^{1+4\delta+4\xi-\lambda+\varepsilon}\), the ordinary contribution is \(o(N/p^\delta)\) as well (even its global bound suffices). These estimates therefore prove (1) and its local version for all nonzero bounded-degree algebraic tests, with no nonverticality assumption.
 
 The valuation-resultant lemma and the content reduction were independently checked. This is an ordinary moving-graph bound and a generalization of the earlier joint graph theorem, not a new squarefree-infinitude proof.
+
+
+## 6. Five-contact direct pseudodivision strengthens the power saving
+
+The four-contact argument above can be improved by one more physical contact and direct division in the five tested digit coordinates, rather than forming a single elimination hypersurface. This gives a stronger exponent, still only for algebraic graph nonconcentration.
+
+**Stronger theorem.** In the notation and nonverticality assumptions of the preceding theorem, suppose \(0\le \xi<1/20\), \(m\le p^\xi\). For every fixed
+\[
+                0<\delta<\frac{1-20\xi}{21}
+\]
+the occupied count on all \(0\le n<p\) is \(O_{D,\xi,\delta}(p^{1-\delta})\). For fixed \(m\), or uniformly subpower menus, this is \(O(p^{20/21+\epsilon})\) for every fixed \(\epsilon>0\) (with dependence on the indicated parameters). There is a local version: choose \(\lambda\) with
+\[
+ \tfrac52(\delta+\xi)<\lambda<
+           \min\{(1-2\delta)/7,(1-\delta)/8\}.
+ \tag{20}
+\]
+On every interval of \(N\) physical rows in \([0,p)\) with
+\[
+                   N\ge p^{\,1+5\delta+5\xi-2\lambda+\epsilon}
+ \tag{21}
+\]
+the count is \(O_{D,\xi,\delta,\lambda,\epsilon}(N/p^\delta+1)\). Removing vertical factors by section 5 gives the same bound for arbitrary nonzero tests of the stated fixed degree: its ordinary contribution in an interval of length \(N\) is \(O_D(N^{2/3}m^{2/3}+m)\), absorbed under (21) since \(\lambda<1/8\) and hence \(N\ge p^{3\delta+2\xi+\epsilon'}\) for some fixed \(\epsilon'>0\) (the full range \(N=p\) works as well). These bounds are for a joint actual-residue test, not a fixed-shift squarefree-infinitude theorem.
+
+### 6.1 Five physical transforms and exceptional \(T\)-values
+
+Fix five distinct row offsets
+\[
+  0=s_0<s_1<s_2<s_3<s_4\le H,\qquad
+  n_i=j+s_i-1,\quad 1\le j\le p-s_4.
+\]
+Here \(H=\lfloor p^\delta\rfloor\). Fix a graph label at each row, permitting repeated labels, and write \(F_i\) for it for \(0\le i\le4\). Write \(X=X_{j-1}\) and \(U_i=V_{j+s_i-1}\) for their physical ordinary initial residue and actual digit coordinates. Let \(W=q_p(j)\). The preceding aggregate transform gives
+\[
+        X_{j+s_i-1}=P_{s_i}(j)X,\qquad
+        C_{s_i}(j)=P_{s_i}(j)(U_i-U_0)-jP_{s_i}'(j)W.
+ \tag{22}
+\]
+For \(s_i=0\) use \(P_0=1,C_0=0\); for \(s_i=1\), \(P_1(T)=T,C_1=0\) and (22) says \(W=U_i-U_0\). All the \(P_{s_i}(j)\) are units.
+
+The graph equations at these rows are
+\[
+       L_i(T,X,U_i)=F_i(T+s_i-1,P_{s_i}(T)X,U_i)=0
+ \tag{23}
+\]
+with \(T=j\). They are polynomials in their respective variables \(U_i\) separately, with coefficients in \(\mathbb F_p[T,X]\). Their degrees in \(U_i,X\) are at most \(D\), and in \(T\) at most \(O_D(H)\).
+
+We first remove at most \(O_D(1)\) starts for which one specialized univariate graph polynomial is identically zero. Write
+\[
+                 F_i(T,X,V)=\sum_{l=0}^D f_{i,l}(T,X)V^l
+\]
+with absent coefficients zero. The gcd-one hypothesis over \(\mathbb F_p(T)[X]\) supplies
+\[
+          \sum_l A_{i,l}(T,X)f_{i,l}(T,X)=g_i(T)\ne0
+ \tag{24}
+\]
+with \(A_{i,l}\in\mathbb F_p[T,X]\) and \(\deg g_i=O_D(1)\), uniformly. For clarity, over \(\mathbb F_p(T)\) a Bezout identity expressing 1 exists with \(X\)-degrees at most \(D\): choose one nonzero coefficient; if nonconstant, reduce the other coefficients' multipliers modulo it, then solve for its own multiplier by division. This is possible since the images of the others generate the unit ideal in the quotient. If the chosen coefficient is a unit, use its reciprocal. These bounded-degree linear equations have matrix size bounded solely by \(D\) and entries of \(T\)-degree at most \(D\). Solving with a nonzero pivot minor and clearing it gives (24). At a physical start for which all the coefficients of one \(L_i(j,X,V)\) vanish at the physical \(X\), (24), evaluated at \(T=j+s_i-1\) and \(X=P_{s_i}(j)X\), forces \(g_i(j+s_i-1)=0\). Each \(g_i\) has at most \(O_D(1)\) roots, and each shifted physical argument is injective modulo \(p\). This proves the exceptional-start bound.
+
+At every remaining graph quintuple, each specialized polynomial \(L_i(j,X,V)\) is nonzero and vanishes at \(V=U_i\). Its actual degree \(b_i\) is therefore in \([1,D]\). Take all possible degree profiles \(\boldsymbol b=(b_0,\ldots,b_4)\), at most \(D^5\), omitting a profile whenever an indicated leading coefficient is the zero polynomial. For each profile define the truncated test
+\[
+ L_{i,b_i}(T,X,U_i)=
+       \sum_{l\le b_i} f_{i,l}(T+s_i-1,P_{s_i}(T)X)U_i^l
+\]
+with leading coefficient \(g_{i,b_i}(T,X)\). At a physical quintuple of its actual profile, these five truncated tests vanish, and all their indicated leading coefficients are nonzero at the physical \(T,X\). No condition on the globally leading coefficient of the original test is imposed. This is why degree profiles handle even arbitrary specialization degree drops.
+
+### 6.2 A common auxiliary polynomial for all profiles
+
+Let \(r\) be the number of positive gaps \(s_i\ge2\). If \(s_1\ge2\), \(r=4\). If \(s_1=1\), \(r=3\) and the substitution \(W=U_1-U_0\) in (22) is exact, so we use no separate \(W\) coordinate. For the selected positive gaps let \(Y=(Y_1,\ldots,Y_r)\) denote their formal aggregate defect variables \(C_s\), and let \(Q,\mathcal D\) be precisely the common denominator and differential operator from the preceding aggregate construction. Thus \(\deg Q\le H\), the independent private residue property holds for all \(r\le4\), and the numerator of \(Q R_s\) has \(T\)-degree \(\le\deg Q-1\) and \(Z\)-degree \(\le H\).
+
+Put \(d=\lfloor p^\lambda\rfloor\) with (20), and choose
+\[
+    C=Hd,\qquad A=\lceil K_D H^2d^3\rceil,\qquad
+    J=\lfloor \kappa_D H d^3\rfloor
+\]
+where \(K_D\ge1\) is a fixed sufficiently large constant and \(\kappa_D>0\) a fixed sufficiently small constant depending only on \(D\). Take the auxiliary polynomial \(\Phi(T,Z,Y)\) over \(\mathbb F_p\) with separate \(T,Z\)-degrees at most \(A,C\) and total \(Y\)-degree at most \(d\). The number of its free coefficients is
+\[
+ (A+1)(C+1)\binom{d+r}{r}\gg_r A H d^{r+1}.
+ \tag{25}
+\]
+For \(0\le \ell<J\), form \(B_\ell=Q^\ell\mathcal D^\ell\Phi\). By the preceding recurrence, \(B_\ell\) has degree in \(T,Z\) at most \(A+H\ell,C+H\ell\), and total \(Y\)-degree at most \(d\). Set \(Z=T\) and make the formal substitution
+\[
+              Y_s=P_s(T)(U_s-U_0)-T P_s'(T)W,
+ \tag{26}
+\]
+with \(W=U_1-U_0\) substituted if \(s_1=1\). Call the resulting polynomial \(B_\ell^*(T,X,U_0,\ldots,U_4,W)\), with no \(W\) in the second case. In either case the total degree in the digit unknowns \(U_i,W\) is at most \(d\), the \(X\)-degree is zero, and the \(T\)-degree is at most \(A+C+2H\ell+Hd\) because every coefficient in (26) has \(T\)-degree at most \(H\).
+
+For each profile, pseudodivide \(B_\ell^*\) successively in the five variables \(U_i\) by the corresponding \(L_{i,b_i}\). Use a fixed descending loop from exponent \(d\) to \(b_i\): writing \(g=g_{i,b_i}\), each step at current exponent \(e\ge b_i\) replaces the working polynomial \(B\) by
+\[
+             gB-\bigl[U_i^e\bigr]B\ U_i^{e-b_i} L_{i,b_i}.
+ \tag{27}
+\]
+This is linear in the original coefficients of \(\Phi\), whether or not the coefficient being removed vanishes. It lowers degree in that \(U_i\) below \(e\), and increases \(T,X\)-degrees by at most \(O_D(H),D\) respectively, but does not increase total \(U_i,W\)-degree: extraction of the coefficient removes degree \(e\) and the replacement factor has \(U_i\)-degree at most \(e\). Because each divisor has coefficients depending *only* on \(T,X\), already reduced \(U_j\)-degrees for \(j\ne i\) never increase. Each variable needs at most \(d\) such rounds, so at the end the remainder \(R_{\boldsymbol b,\ell}\) has \(T\)-degree at most
+\[
+             A+C+2H J+O_D(Hd)=O_D(A),
+\]
+\(X\)-degree \(O_D(d)\), separate \(U_i\)-degrees strictly less than \(b_i\le D\), and \(W\)-degree at most \(d\) in the case it is present. Consequently the number of its possible monomials is \(O_D(A d^2)\) if \(r=4\), and \(O_D(A d)\) if \(r=3\). These are both \(O_D(A d^{r-2})\). Requiring \(R_{\boldsymbol b,\ell}\equiv0\) imposes at most this many homogeneous linear conditions per derivative/profile.
+
+Over all \(\ell\) and the at most \(D^5\) profiles, the total number of conditions is
+\[
+            O_D(J A d^{r-2})=O_D(\kappa_D A H d^{r+1}).
+\]
+Choose \(\kappa_D\) small enough that this is strictly smaller than the number (25); for large \(p\), \(J\) is positive. There is therefore a nonzero solution \(\Phi\).
+
+### 6.3 Nonvanishing and multiplicity
+
+The differential injection lemma from the preceding aggregate proof (its residue-vector argument works for any fixed \(r\), with dimension \(\binom{d+r}{r}\)) applies to this \(\Phi\) over \(K=\mathbb F_p(Z)\). Indeed the sufficient condition is
+\[
+ \binom{d+r}{r}\left(A+H\binom{d+r}{r}\right)
+       =O_D(H^2d^7+Hd^8)<p,
+\]
+using \(r\le4\), \(2\delta+7\lambda<1\) and \(\delta+8\lambda<1\) from (20). Thus \(\phi(z)=\Phi(z,z^p,C_{s_1}(z),\ldots,C_{s_4}(z))\), with only the nonzero aggregates included, is a nonzero polynomial. The aggregate reduction polynomials have degree at most \(pH\). Its degree is at most
+\[
+               A+pC+pHd\le3pHd
+\]
+for large \(p\), since \(A/(pHd)\ll_D Hd^2/p=o(1)\).
+
+At a nonexceptional physical graph quintuple, take its actual degree profile \(\boldsymbol b\). Each pseudodivision identity has the form \(g_i^{M_i}\) times the incoming working polynomial, equal to its outgoing remainder modulo the corresponding truncated test. At the actual quintuple the test is zero and the leading coefficient \(g_i\) is nonzero. Applying this through the five steps shows that the final zero remainder forces the original \(B_\ell^*(j,X,U,W)\) to vanish, for every \(\ell<J\). Substitution (22) and (26) therefore gives \(B_\ell\) evaluated at \(z=j\) zero. The common denominator \(Q(j)\) is nonzero by the physical span. By the chain rule over \(\mathbb F_p\), with derivative of \(z^p\) zero, this is exactly the vanishing of the first \(J\) ordinary derivatives of \(\phi(z)\) at \(j\). Since \(J<p\), the factorials up to \(J-1\) are units and the root has multiplicity at least \(J\).
+
+It follows that, uniformly in the offsets and labels, the number of starts for this quintuple is at most
+\[
+          O_D(1)+\deg(\phi)/J=O_D(p/d^2+1).
+ \tag{28}
+\]
+The first summand accounts for (24)'s exceptional starts. No exclusion of generic transversal roots or assumption about the statistical behavior of the Fermat digits has been used.
+
+### 6.4 Deletion and balance
+
+There are at most \(H^4m^5\) ordered offset-and-label tuples. Since \(\delta+2\lambda<1\), in particular \(p/d^2\to\infty\). Delete the first occupied row of every actual quintuple of span at most \(H\). By (28) the number deleted is
+\[
+          O_D(H^4m^5p/d^2)=o(p/H)
+\]
+under \(2\lambda>5\delta+5\xi\). Every block of \(H+1\) consecutive physical rows of the remaining occupied set contains at most four rows, because five such rows would form one of the deleted original quintuples. Counting blocks gives \(O(p/H+1)\) and hence the asserted power saving.
+
+The strict inequalities (20) are feasible: \(21\delta+20\xi<1\) is precisely the inequality obtained from the lower bound \(\tfrac52(\delta+\xi)\) and upper \((1-\delta)/8\), and it also implies \(2\delta+7\cdot\tfrac52(\delta+\xi)<1\). For a local interval, the same global deletion cost is \(o(N/H)\) when (21) holds, and the surviving spacing bound is \(O(N/H+1)\). This proves the local result. In particular, for a fixed menu every physical interval of length at least \(p^\theta\) for a fixed \(\theta>3/4\) has some fixed positive power saving, by choosing \(\delta\) sufficiently small and \(\lambda\) sufficiently close to its permitted upper endpoint.
+
+The gain arises because the direct substitution makes the five graph coordinates independently pseudodivisible: the remainder has only two unrestricted variables \(X,W\), or one \(X\) if \(s_1=1\). Thus each derivative costs order \(d^2\) rather than order \(d^{r-1}\) coefficient dimension; no bounded-degree global quantifier elimination is needed for this strengthened theorem. The estimate remains an upper bound on occupancies of prescribed graphs over one prime, not a lower-bound theorem for the existence of actual square witnesses or a solution of fixed-shift squarefree infinitude.
+
+
+### 6.5 Stronger concentration bound for horizontal Fermat-digit tests
+
+When the polynomials are independent of the ordinary residue coordinate, the same direct reduction leaves no free \(X\)-coordinate. Let \(F_i(T,V)\ne0\) be any polynomials of total degree at most \(D\) (pure \(T\)-polynomials are allowed). For \(m\le p^\xi\), \(0\le\xi<1/12\), and
+\[
+               0<\delta<\frac{1-12\xi}{14},
+ \tag{29}
+\]
+the number of physical rows with at least one \(F_i(n,V_n)=0\) is \(O_{D,\xi,\delta}(p^{1-\delta})\). This extends the [fixed digit-menu result](factorial-aggregate-frobenius-defect-digit-bounds.md) to moving bounded-degree polynomial graphs in the index and digit; the exponent for the earlier constant-digit tests is not improved. In particular fixed or uniformly subpower menus give \(O(p^{13/14+\epsilon})\) for every fixed \(\epsilon>0\). The corresponding local bound \(O_{D,\xi,\delta,\lambda,\epsilon}(N/p^\delta+1)\) holds on every physical interval of length \(N\) with
+\[
+  N\ge p^{1+4\delta+4\xi-2\lambda+\epsilon},\qquad
+             2(\delta+\xi)<\lambda<(1-2\delta)/6 .
+ \tag{30}
+\]
+Pure \(T\)-labels account for at most \(Dm\) physical rows globally and may be removed initially. Under these parameters this count is absorbed by the bounds both globally and locally.
+
+For the remaining labels, which have positive \(V\)-degree, fix four contacts at \(0=s_0<s_1<s_2<s_3\le H\). Introduce actual \(U_i=V_{j+s_i-1}\) and \(W=q_p(j)\) as above. The four tests now have shape \(L_i(T,U_i)=F_i(T+s_i-1,U_i)\), with no \(X\) dependency. If at an actual start one of these specialized univariate polynomials is identically zero, any one of its nonzero coefficient polynomials in \(T\) must vanish there, so altogether there are \(O_D(1)\) exceptional starts per offset and label tuple. At all other actual contact starts the degree profiles \((b_0,\ldots,b_3)\), \(1\le b_i\le D\), are realized by truncated tests with a nonzero indicated leading coefficient. Thus we use at most \(D^4\) profiles exactly as above, and divide by each profile's four univariate tests independently.
+
+Take \(r=3\) aggregate variables if \(s_1\ge2\), while if \(s_1=1\) take \(r=2\), substituting \(W=U_1-U_0\) as before. With the same choices \(A=\lceil K_DH^2d^3\rceil\), \(C=Hd\), \(J=\lfloor\kappa_DHd^3\rfloor\), substitute (26) and descend by the linear fixed pseudodivision loops (27). Every remainder has degree \(O_D(A)\) in \(T\) and constant-bounded separate degrees in all \(U_i\); it has degree at most \(d\) in \(W\) only if \(r=3\). No \(X\)-variable is present. The corresponding coefficient counts are \(O_D(A d)\) and \(O_D(A)\), respectively, i.e. \(O_D(A d^{r-2})\) in both cases. The unknown count and total constraint comparison are exactly (25) and the following argument, now with \(r=2,3\), so \(\Phi\ne0\) exists.
+
+The injection threshold is at worst \(O_D(H^2d^6+Hd^6)<p\), by \(2\delta+6\lambda<1\). Multiplicity at each nonexceptional actual four-contact start and evaluation degree at most \(3pHd\) are unchanged, giving \(O_D(p/d^2+1)\) starts per offset and label tuple. The total deletion bound is now \(O_D(H^3 m^4 p/d^2)=o(p/H)\) if \(2\lambda>4\delta+4\xi\); at most three occupied rows remain in each block of \(H+1\). Feasibility of these two strict exponent inequalities is precisely \(14\delta+12\xi<1\). The local condition (30) similarly makes the same global deletion count \(o(N/H)\). In particular fixed horizontal menus have a positive power saving on physical intervals of length at least \(p^\theta\) for any fixed \(\theta>2/3\). These are direct bounds on the actual factorial Fermat digit, with no assumption that its ordinary residue is constant. For a specific square contact the known ordinary-residue fibre bound is still stronger.
