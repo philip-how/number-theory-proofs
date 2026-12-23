@@ -422,3 +422,41 @@ eventually (the same upper bound is true at \(s=1\)). With the chosen \(\rho,\de
 The grouping construction still works: at the first \(\lfloor M/(2s)\rfloor\) groups the bad-partner conditional probability is at most \(p^{-\nu+o(\nu)}\); the bound for half of these groups to be concentrated is \(2^{O(M/s)}p^{-(\nu+o(\nu))\lfloor M/(4s)\rfloor}=o(p^{-2})\) uniformly over \(s\le r\). Hence choose a suitable grouping for each stage, with \(\gg M/s\) nonconcentrated factors per frequency. The reserve size is now \(J=\lfloor n/(32rV\log p)\rfloor\) and the available repetitions satisfy \(I_s\ge p^{\alpha-[1+s(s-1)]\nu-o(\nu)}\); factors such as \(3^{s(s-1)}\) in this estimate are \(p^{o(\nu)}\). The displayed upper bound on \(\delta+[1+s(s-1)]\nu\), together with \(\alpha\to1\), gives a common fixed power margin \(I_s p^{-\delta}\ge p^{1/2}\) at all stages. Thus each nonconcentrated uniform Fourier factor is at most \(p^{-1/2}\), and the product over \(\gg M/s\) such groups is superpolynomially small. All exact logarithmic cancellations are still valid, since \(p>2r+2\).
 
 Finally, reserve valuation and height estimates in Section 9 depended on \(r\) only through \(rJ\), so the same actual divisibility and \(O(rJM\log p)=O(n)\) overhead are valid. The square-depth starting construction may use the fixed optimal \(B=n^{\gamma_1}\), since \(\alpha\to1\) still supplies its fixed positive margin above \(p^{1/2}\). This proves the asserted gradually growing depth at the same leading height. It remains a genuine congruence compression only; it is not a fixed-shift squarefree theorem.
+
+## 11. Sharper growing depth via short divisors
+
+In the band \(n<p\), \(\alpha=\log n/\log p\to1\), the growth rate in Section 10 can be strengthened to depth
+\[
+ \gg\min\bigl((1-\alpha)^{-1/2},\sqrt{\log p}/\log\log p\bigr)
+\]
+at the very same leading optimal height, by counting **short divisors** rather than all divisors.
+
+Set \(\nu_0=\max(4(1-\alpha),100(\log\log p)^2/\log p)\), \(K=\lfloor p^{\nu_0/2}\rfloor\), \(V=\lceil2K^2\rceil\), and now set \(\nu=\log V/\log p\) exactly. Put \(F=\lceil4p/K\rceil\), \(r=\lfloor1/(10\sqrt\nu)\rfloor\). Then \(\nu\to0\), \(r\to\infty\), \(\log V\ge 100(\log\log p)^2\) for large \(p\) (the floor and factor two give this inequality), \(V^2<p\), \(F=o(n)\), and \(\nu=\nu_0+O(1/\log p)\). Use the same genuine symmetric factors from Section 7. Their distinct label count now satisfies
+\[
+ M\gg K^2/(\log p)^2\gg V/(\log p)^2.
+\]
+Indeed the \(\gg K^2/(\log K)^2\) ordered prime pairs in \([K,2K]\) produce signed \(w\) with \(|w|\le V\) and \(p\pm w\) divisible by the corresponding primes. For any fixed signed \(w\), each of \(p\pm w\) is at most \(2p\) and has at most \(\log(2p)/\log K\) prime divisors in \([K,2K]\). Thus the number of representations per \(w\) is at most \((\log(2p)/\log K)^2\); taking absolute values costs at most a factor two.
+
+For every nonzero integer \(N\) of magnitude \(\le p^3\), we claim uniformly
+\[
+ \#\{d\in[1,V]: d\mid N\}\ll V/(\log p)^8. \tag{11}
+\]
+Let \(Y=(\log p)^{10}\). The divisors in this range with a prime factor \(q>Y\) are at most \(V\sum_{q\mid N,\ q>Y}q^{-1}\ll V\log p/(Y\log Y)\), by the bound \(\log|N|/\log Y\) on the number of such prime factors. The remaining divisors are all \(Y\)-smooth. For \(\sigma=1-1/\log Y\), the elementary Rankin estimate gives their number at most
+\[
+ \Psi(V,Y)\le V^\sigma\prod_{q\le Y}(1-q^{-\sigma})^{-1}
+ \le V \exp(-\log V/\log Y)(\log Y)^{O(1)}
+ \ll V/(\log p)^9.
+\]
+Here the prime product bound follows by taking logarithms, using \(q^{-\sigma}\le e/q\), handling the finitely many small primes separately, and the prime harmonic sum \(O(\log\log Y)\). Also \(\log V/\log Y\ge10\log\log p\). This proves (11).
+
+Run the entire actual bank construction of Section 9 with these parameters, choosing \(J=\lfloor n/(32rV\log p)\rfloor\) as before. For \(s=1\) take \(\delta=2\nu\), and for \(2\le s\le r\) use \(\rho=(s-1)(2s-1)\nu\), \(\delta=\rho+2\nu\). These satisfy the same geometric-series margin as in Section 10: \(\delta+[1+s(s-1)]\nu<1/10\) for all \(s\le r\), eventually. Because \(\nu\) was defined from \(V\) exactly, the integer \(h\) in the divisor equation for a concentrated label obeys a **uniform bounded range**. Indeed
+\[
+ V^2p^{\rho-\delta}=1,\qquad
+ \sum_{j=0}^{s-2} V^{2j+2}p^{-\rho/(s-1)}
+ \le O(s/V)=o(1),
+\]
+and the simultaneous pigeonhole constants in each coordinate are universal. At \(s=1\) use \(V^2p^{-\delta}=1\) directly. Thus the nonzero integer \(a+hp^2\) in every such equation has magnitude \(O(p^2)<p^3\). A concentrated \(x\le V\) must divide that integer (indeed \(x^2\) must), so (11) bounds its count by \(O(V/(\log p)^8)=o(M)\), uniformly over fixed other anchors, all frequencies, and all stages. This replaces the full divisor estimate in Section 10.
+
+During random grouping the conditional probability of a concentrated group is therefore \(O((\log p)^{-6})\); the earlier union bound \(2^{O(M/s)}r_p^{\lfloor M/(4s)\rfloor}\) is \(o(p^{-2})\) uniformly, since \(M/s\gg V/((\log p)^2 r)\) and \(\log V\ge100(\log\log p)^2\). At each frequency \(\gg M/s\) groups are nonconcentrated. The available repetitions \(I_s=\lfloor J/(4V^{s(s-1)})\rfloor\) satisfy \(I_s p^{-\delta}\ge p^{1/2}\) uniformly for large \(p\), from \(\alpha\to1\), the bound \(1/10\) above, and \(\log(r\log p)=O(\log\log p)\). Consequently the Fourier products are again superpolynomially small. The actual divisibility, bank availability, valuation and numerator overhead \(O(rJM\log p)=O(n)\), and exact stage-by-stage log cancellation are unchanged from Section 9 (and \(p>2r+2\)).
+
+The resulting rational \(U\) therefore satisfies \(U\equiv n!\bmod p^{2r+2}\) with the same leading optimal height at \(\kappa=1\), \(0.800654\ldots\,n\log n\), and smoothness cap \(o(n)\). In the proportional band the depth is now at least on order \(\sqrt{\log p}/\log\log p\). This is actual high-depth congruence compression only, not nonvanishing of the rational target or squarefree infinitude.
