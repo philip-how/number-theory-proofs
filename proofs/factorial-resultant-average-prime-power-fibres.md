@@ -374,3 +374,24 @@ The resultant bank cost, valuation per actual triple, and greedy packing are now
  [1+X^{3/5+3\xi/5}(\log X/e)^{1/5}]\right).
 \]
 Arbitrary fixed polynomial-height growth therefore costs only this logarithmic factor relative to a fixed menu. The statement remains an averaged high-fibre bound for actual congruences, not a fixed-shift singleton exclusion.
+
+### 7.4. Removing the height penalty above the short-gap threshold
+
+The earlier repository [rational target menu theorem](factorial-residue-fibre-average.md) already charged small gaps by polynomial degree. The same idea can remove the \(L^5\) penalty in (20) for the present general polynomial menu, at the cost of a threshold \(O_D(1+m^2L^2)\), where \(L\) is from (22).
+
+Indeed if \(M_{p,e}^{\mathcal C}(N)\ge M\), choose \(M\) occupied rows and one witnessing label each in a physical interval of length \(N\), for the common multiplier. Greedily retain with minimum gap \(D+1\), leaving \(R\ge M/(D+1)\) rows. For any consecutive retained pair with gap \(D+1\le s<L\) and labels \(A,B_1\), we have the actual transfer congruence \(f_{s;A,B_1}(u)\equiv0\pmod{p^e}\). At any witnessing pair, the reductions of \(A\) and \(B_1\) are nonzero because their evaluated values are units. Since \(s>D\), the reduction of \(f_{s;A,B_1}\) is nonzero and its degree at most \(s+D\), so there are at most \(s+D\) distinct physical previous starts at a prime for this gap and label pair. Summing over \(s<L\) and \(m^2\) labels bounds the short consecutive pairs by \(O_D(m^2L^2)\). Each such pair occurs in at most two consecutive triples, so if \(M\ge K'_D(1+m^2L^2)\) with sufficiently large fixed \(K'_D\), the number of retained consecutive triples spoiled by short gaps is at most \(R/4\), and \(R\ge8\).
+
+The sum of the spans of all retained consecutive triples is at most \(2N\). Set \(H=\lceil16(D+1)N/M\rceil\); at most \(2N/H\le M/[8(D+1)]\le R/8\) of those triples have span \(>H\). The \(R-2\) original triples, after removing at most \(R/4+R/8\) spoiled ones, leave at least \(R/4\gg_D M\) separated triples of span \(\le H\), all successive gaps \(\ge L\). In particular if \(H<2L\) such a high fibre is impossible. Otherwise the same §7 bank cost \(O_D(m^3 H^4\log(2H))\) applies and the full-depth resultant argument gives
+\[
+ \#\{X\le p\le2X:M_{p,e}^{\mathcal C}(N)\ge M\}
+ \ll_D \frac{m^3 N^4\log(2N/M)}{eM^5\log X},
+ \qquad K'_D(1+m^2L^2)\le M\le N.
+\]
+Compared to (20), the factor \(L^5\) has disappeared. Normalizing by the number of primes and integrating the tail gives, for fixed \(0<r<5\),
+\[
+ \mathbb E_p[M_{p,e}^{\mathcal C}(N)^r]
+ \ll_{D,r}
+ (1+m^2L^2)^r+
+ \left(\frac{m^3N^4\log(2N)}{eX}\right)^{r/5}.
+\]
+Both bounds hold uniformly for every menu fixed across each dyad, with arbitrary common p-dependent unit multiplier, degrees≤D, height≤B and e≥1. If \(m\) is fixed and \(B\le X^\gamma\) for fixed \(\gamma\), the first term is just polylogarithmic in the global fibre moment norm and the second term is the original \(X^{3/5}(\log X/e)^{1/5}\). More generally \(m\le X^\xi\), \(\xi<3/7\), and polynomial \(B\), fixed depth \(e\), make the \(m^2L^2\) threshold negligible relative to \(X^{3/5+3\xi/5}(\log X)^{1/5}\). This is an extension of the earlier rational-target packing to general polynomial menus, not a new core resultant technique, and not a singleton exclusion.
