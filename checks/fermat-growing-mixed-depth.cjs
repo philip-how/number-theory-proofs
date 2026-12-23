@@ -3,8 +3,8 @@ const mod=(a,m)=>(a%m+m)%m;
 const pow=(a,n,m)=>{let r=1n;a=mod(a,m);while(n){if(n&1n)r=r*a%m;a=a*a%m;n>>=1n}return r};
 const inv=(a,m)=>{let [r,t,s,u]=[m,mod(a,m),0n,1n];while(t){let q=r/t;[r,t]=[t,r-q*t];[s,u]=[u,s-q*u]}if(r!==1n)throw Error("nonunit");return mod(s,m)};
 const det=(A,M)=>{const n=A.length;if(!n)return 1n;let s=0n;for(let k=0;k<n;k++){let B=A.slice(1).map(row=>row.filter((_,i)=>i!==k));s=mod(s+(k%2?-1n:1n)*A[0][k]*det(B,M),M)}return s};
-function vals(q,h,j,k,w){
-  const L=j+k*w+2, M=q**BigInt(L);
+function vals(q,h,j,k,w,vadd){
+  const L=j+k*w+vadd+2, M=q**BigInt(L);
   let d0=2;while(d0<1000*h*Math.log(2*h))d0*=2;
   let A=[],H=[], C=[];
   let chi=pow(2n,(q-1n)/2n,q)===1n?1n:-1n;
@@ -32,17 +32,17 @@ function vals(q,h,j,k,w){
   let P=1n;
   for(let i=0;i<k;i++){
      let v=mod(((i+k-1)%2?-1n:1n)*det(A.filter((_,l)=>l!==i).map(row=>row.slice(0,k-1)),M),M);
-     let u=mod(v*H[i],M);P=P*pow(C[i],u,M)%M;
+     let u=mod(v*H[i]*q**BigInt(vadd),M);P=P*pow(C[i],u,M)%M;
   }
   let n=P-1n,v=0;if(n===0n)throw Error("too deep");while(n%q===0n){v++;n/=q}
-  if(v!==j-1+k*w)throw Error(`wrong ${q} h=${h} j=${j} k=${k} got ${v}`);
+  if(v!==j-1+k*w+vadd)throw Error(`wrong ${q} h=${h} j=${j} k=${k} got ${v}`);
 }
 let count=0;
 for(const q of [1009n,1093n,3511n,1000003n]){
  let w=1;while(pow(2n,q-1n,q**BigInt(w+1))===1n)w++;
- for(let h=1;h<=6;h++)for(let j=1;j<=4;j++)for(let k=1;k<=h;k++){
-  vals(q,h,j,k,w);count++;
+ for(let h=1;h<=6;h++)for(let j=1;j<=4;j++)for(let k=1;k<=h;k++)for(let vadd=0;vadd<w;vadd++){
+  vals(q,h,j,k,w,vadd);count++;
  }
 }
-if(count!==336)throw Error("wrong case count");
-console.log("336 exact modular valuation checks passed");
+if(count!==504)throw Error("wrong case count");
+console.log("504 exact modular valuation checks passed");
