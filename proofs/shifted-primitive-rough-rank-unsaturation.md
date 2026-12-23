@@ -348,3 +348,55 @@ Consequently, including the \(2/3\) density factor for the exact 3-adic valuatio
 All the sieve levels, endpoint estimates and relative-proportion bounds hold uniformly over each **fixed finite** drop menu: there are finitely many fixed multipliers \(h\), and their mixed fields have degrees and normalized discriminants polynomial in \(ih\), so the previous unconditional fixed-index or named-ERH growing-index arguments apply with constants allowed to depend on the fixed drop menu. The numerical mass upper bound is independent of its size in these thin-power menus, as demonstrated by the convergent sums. For a specified eligible horizon function one can therefore diagonalize over the finite menus, choosing a sufficiently slowly growing exponent cutoff tending to infinity such that the theorem remains true for that cutoff. No effective rate of this diagonalization is claimed.
 
 This adds some growing thin subpower order-drop families, beyond the primitive and first few fixed drops, to the actual fixed-sign square-owner unsaturation theorem. It is not uniform over arbitrary powers dividing the growing \(M\), and does not cover unrestricted small-core divisors or all subpower drops.
+
+## 7. Uniform thin prime-power drop menus at a growing anchor (named ERH)
+
+We can make the thin-menu result uniform over a specified logarithmically growing range, at the cost of using named Dedekind ERH and restricting the residual index to a smaller growing menu. This section is distinct from the fixed-menu unconditional and polynomial-index conditional statements of Sections 5–6.
+
+Fix \(0\le a_0<1\). Keep \(\alpha=99/100,\ P_0=\lfloor L^\alpha\rfloor\), but replace the anchor by
+\[
+                   M'=6\,\operatorname{lcm}(1,\ldots,P_0),
+                   \qquad S'=X/M'.
+\]
+This fixed enlargement by 6 ensures every power of either 2 or 3 at most \(P_0\) is **unsaturated** in its corresponding prime support of \(M'\): its valuation is strictly less than that in \(M'\). For \(c=3,s=0\) take either all powers of 2 at most \(P_0\) (including 1) or all powers of 3 at most \(P_0\). For \(c=-3,s=1\) take \(h=1,2\) and all powers of 3 at most \(P_0\). Then under the named Dedekind ERH there is a positive relative fraction of \(n\equiv-s\bmod M'\) having **no** actual tame contact with \(e_s=h\) in the selected entire menu and
+\[
+          i\le(\log(2d))^{a_0},\qquad
+                         d\le H=o(S' L\log P_0).             \tag{20}
+\]
+Ordinary square-owner horizons (3) remain simultaneous. This is uniform for all the indicated \(h\le P_0\), not a diagonal assertion, but only the thin prime-power menus and \(a_0<1\) are included.
+
+The unsaturation of the allowed \(h=e_s\) ensures \((d,M')=h\), and \(b=d/h\) is coprime to \(M'\), precisely as in (14). In particular \(b>P_0\) unless \(b=1\), which gives only a fixed-prime exception. In the chosen targets \(v_s=-3,6\), \(p\mid v_s-1\) gives respectively no \(p>3\) or just \(p=5\). For \(p=5\) in the latter case \(d=4\) and \(h=e_s=d\) if \(b=1\), not in the selected \(1,2,3^a\) menu. Thus \(b=1\) never contributes. Write the compressed rank bands as \(B<b\le(1+\vartheta)B\). Because \(h\le P_0\le b\), one has \(d=h b\le b^2\), and \(i\ll(\log B)^{a_0}\) in each band. The mixed Kummer degree, parity and exact small-valuation extensions, eligibility and numerical coefficients are precisely those in Section 6; these are valid uniformly for the indicated prime powers. The sum of the exact density coefficients over the entire menu is bounded by its convergent infinite counterpart already calculated in Section 6 (less than \(0.95\) including the generic constant).
+
+We justify the uniform rough-rank sieve remainder at the small compressed ranks, where \(h\) might be comparable to \(b\). Fix a number \(\beta_0\) satisfying \(a_0<\beta_0<1\), and let
+\[
+                 \delta_0=(\log P_0)^{-\beta_0},
+                   \qquad \eta_0=\delta_0/10.
+\]
+First handle \(P_0<b\le P_0^{1+\delta_0}\). As \(b\) has no prime factor \(\le P_0\) and \(b<P_0^2\), it is prime. Each supporting prime is also \(p=ihb+1\). Ignoring its support, the ordinary two-linear-form upper sieve gives in a fixed-width band \(B<b\le(1+\vartheta)B\), for each \(i,h\),
+\[
+ \#\{b,p:\ b\ {\rm prime},\ p=ihb+1\ {\rm prime}\}
+             \ll_\vartheta \frac{ih}{\varphi(ih)}
+                                      \frac{B}{(\log B)^2}.  \tag{21}
+\]
+Indeed if \(ih\) is odd, no such large prime pair exists. Otherwise for primes not dividing \(ih\) there are two distinct forbidden classes, and at primes dividing \(ih\) only one. The dimension-2 upper Rosser sieve at a fixed sufficiently small power threshold of \(B\), level \(B^{1/4}\), has remainder sum \(O(B^{1/4}\log B)\) uniformly in \(ih\), by counting linear-form residue classes in \(b\). Its product differs from the full odd-prime dimension-two product by the factor \(\prod_{\ell\mid ih,\ell>2}(\ell-1)/(\ell-2)\ll ih/\varphi(ih)\); the comparison has bounded Euler correction \(\prod_{\ell>2}(1+1/(\ell(\ell-2)))\). This proves (21) without an upper bound assumption on the size of its coefficient \(ih\).
+
+There are \(O(\log P_0)\) candidate \(h\)'s in each thin power menu, each with \(h/\varphi(h)=O(1)\). Also \(\sum_{i\le Y}i/\varphi(i)\ll Y\). In the compressed small-rank range, \(\log B\asymp\log P_0\), so after weighting (21) by \(1/b\le1/B\), a band costs \(O_\vartheta((\log P_0)^{a_0-1})\). There are \(O_\vartheta(1+\delta_0\log P_0)\) bands, hence their whole mass is
+\[
+ O_\vartheta\!\left((\log P_0)^{a_0-1}
+                       +\delta_0(\log P_0)^{a_0}\right)=o(1)
+\tag{22}
+\]
+by \(a_0<\beta_0<1\). No degree-dependent prime estimate was needed in this range.
+
+For \(B\ge P_0^{1+\delta_0}/(1+\vartheta)\), apply the complete-split ERH estimate to the mixed fields (15) and their parity/3-adic composita and the sieve extensions. Their log root discriminants are uniformly \(O(\log(2ihj))\) as before. The prime interval is at height \(\asymp i h B\); the remainder of each sieve divisibility count is \(O(\sqrt{i h B}(\log B)^C)\), since \(h\le P_0\le B,\ i\ll(\log B)^{a_0}\) and \(j\le B^{\eta_0}\). Take the Rosser level \(Y=B^{\eta_0}\). Summing its absolute remainders over possible \(j,i,h\) and dividing by \(B\), as required for the recurrence mass, gives
+\[
+ O\left(B^{\eta_0-1/2}P_0^{1/2}(\log B)^{C'}\right)
+       \ll B^{-\delta_0/8}(\log B)^{C'}                       \tag{23}
+\]
+eventually. Here the sum of \(\sqrt h\) over one power menu \(h\le P_0\) is \(O(\sqrt{P_0})\), and the index sum only supplies a fixed log power; the geometric-band lower endpoint factor is harmless. The exponent inequality follows from \(B\ge P_0^{1+\delta_0}/(1+\vartheta)\), \(\eta_0=\delta_0/10\). Summing (23) over geometric bands to infinity is \(o(1)\), since \(\delta_0\log P_0=(\log P_0)^{1-\beta_0}\to\infty\) dominates all \(\log\log P_0\) losses. For example integrating \(e^{-\delta_0 t/8}t^{C'}\) over \(t=\log B\ge (1+o(1))\log P_0\) gives a bound by a fixed power of \(1/\delta_0\) times \(e^{-c\delta_0\log P_0}\).
+
+Choose a large fixed sieve parameter \(s_0\) for the desired small upper-sieve tolerance. For \(B\) between the lower threshold of (23) and \(P_0^{C_0}\), \(C_0=s_0/\eta_0\), sieve to \(Z_0=P_0^{\eta_0/s_0}\); above this use \(Z_0=P_0\). Then \(\log Z_0\gg(\log P_0)^{1-\beta_0}\to\infty\) in the first case, and \(\log Y=\eta_0\log B\to\infty\) uniformly, so the dimension-one Rosser coefficient is at most \(1+\varepsilon_s+o(1)\) in both ranges. Its aggregate sieve error was handled absolutely by (23), rather than requiring a relative estimate for each individual growing field. Summing the main harmonic coefficients of Section 6 over all \(h\) in the menu costs only the convergent constant calculated there. The medium range below \(P_0^{C_0}\) contributes \(O(\log C_0/((\eta_0/s_0)\log P_0))=o(1)\); the large range gives the same constant divided by \(\alpha\) as before. In combination with (22)–(23), the total two-phase recurrence mass for the selected individual sign is thus still less than \(0.98\) eventually, with the same choices of \(\vartheta,\varepsilon_s\) as Section 6.
+
+Finally endpoint counts are negligible. The small compressed-rank region has \(p\le P_0^{2+o(1)}\), so contributes \(o(S')\) primes. For \(H>X^{1/2}\), compressed ranks \(b<\sqrt H\) have \(p\ll P_0 \sqrt H(\log H)^{a_0}=X^{1/2+o(1)}\), likewise negligible. For \(B\ge\sqrt H\) the sieve uses the full \(P_0\) threshold and \(\log B\asymp L\); the full menu's main density constants are absolutely summable as above, so summing counts over \(B\le H\) gives \(O(H/(L\log P_0))\). Summing now the absolute errors of (23) *before* dividing by \(B\) through \(B\le H\) gives \(O(H^{1/2+\eta_0}\sqrt{P_0}(\log H)^{C'})=o(S')\). If \(H\le X^{1/2}\) the direct prime-height bound already suffices for the entire menu. At (20) the endpoint \(+1\) contributions are thus \(o(S')\). The recurrence \(S'/b+1\) and ordinary square deletion of Section 5 finish the proof.
+
+Uniformity here is over exactly the thin power menus with \(h\le P_0\) and \(i\le(\log(2d))^{a_0}\), \(a_0<1\), under named ERH. It does not cover arbitrary composite small-core divisors of \(M'\), saturated higher powers, or the polynomial-index range simultaneously uniformly in growing \(h\).
