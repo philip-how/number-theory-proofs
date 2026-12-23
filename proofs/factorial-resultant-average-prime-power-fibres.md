@@ -271,3 +271,106 @@ Here the threshold \(4L\) handles the low part, and for \(M\ge4L\) the logarithm
 As a concrete asymptotic case, suppose \(B\le X^\gamma\), \(m\le X^\xi\), for fixed \(\gamma,\xi\ge0\). Choose a fixed \(\beta\) with \(\gamma/\beta<\epsilon/2\) (any sufficiently large \(\beta\) if \(\gamma=0\)). Then \(L\ll_{D,\beta}X^{\gamma/\beta}\). For globally maximizing intervals \(N=\lfloor2X\rfloor\), (20) at \(M=\lceil X^{3/5+3\xi/5+\epsilon}\rceil\) yields at most \(O_{D,\beta,\epsilon}(X^{1-5\epsilon/2}/e)\) exceptional primes, since the \(L^5\) cost is bounded by \(O(X^{5\gamma/\beta})\). If the chosen \(M>N\) the claim is automatic. Thus on a relative density-one set of primes the maximum is \(O(X^{3/5+3\xi/5+\epsilon})\), uniformly over such dyad-fixed menus. In particular the fixed-menu exponent is unchanged for a single polynomial permitted to vary between dyads with arbitrary fixed polynomial-height growth in \(X\). For \(\xi\ge2/3\) this exponent is not nontrivial, as expected.
 
 The uniformity here is over the common menu chosen for each dyad, not over independent choices of coefficient lists at each prime after the resultant bank is built. The theorem concerns actual prime-power contacts and includes simultaneous shifts, but remains an averaged high-fibre bound, not a singleton exclusion.
+
+## 7. Logarithmic height threshold for general polynomial menus
+
+The separation threshold in Section 6 can be improved to
+\[
+ D\ \text{fixed},\qquad
+ L=\left\lceil K_D\left(1+\frac{\log(2B)}{\log\log(3B)}\right)\right\rceil
+\tag{22}
+\]
+for a sufficiently large constant \(K_D\) depending only on \(D\). Here \(B\ge1\), and \(\log\log(3B)>0\). The tail (20) and moment (21) hold with this \(L\), with implied constants depending only on \(D\) (and \(r\) for the moment). As in Section 6, the menu can vary across dyads but not independently across primes within the dyad. This matches the logarithmic-height scale of the [earlier repository rational-constant menu theorem](factorial-residue-fibre-average.md), now for general polynomial menus. Our proof uses the Mahler measure of the low factors and their norm equation rather than bounding each shift evaluation separately.
+
+We use the standard Mahler measure \(M(G)=|a|\prod_\alpha\max(1,|\alpha|)\) for a nonzero polynomial \(G=a\prod_\alpha(T-\alpha)\) over \(\mathbb C\). It is multiplicative, at least one for nonzero integer polynomials, and bounded above by the sum of the absolute values of the coefficients (e.g. Jensen's formula on the unit circle). Also
+\[
+ |\operatorname{Res}(F,G)|\le 2^{(\deg F)(\deg G)}
+              M(F)^{\deg G} M(G)^{\deg F},
+\tag{23}
+\]
+by \(|\alpha-\beta|\le2\max(1,|\alpha|)\max(1,|\beta|)\) and the product formula over pairs of roots.
+
+Fix the constants below by taking \(K_D\) sufficiently large. In particular we can make \(\log((D+1)B)/(s\log s)\) as small as desired, uniformly in \(B\ge1,s\ge L\), and ensure \(s\) is larger than any prescribed constant depending only on \(D\). To verify the uniformity, as \(B\to\infty\), the right side of (22) is asymptotic to \(K_D\log B/\log\log B\), so its product with its own logarithm is asymptotic to \(K_D\log B\); the bounded remaining \(B\)-range is absorbed by increasing \(K_D\). The function \(s\log s\) is increasing for \(s>1\).
+
+### 7.1. Low factors and their Mahler measures
+
+For two menu labels with polynomials \(A,B_1\) of coefficient height \(\le B\), consider \(f_{s;A,B_1}\) of (11), \(s\ge L\). The interpolation at the at least \(s-D\) nonzero integer values from Section 6 yields for any primitive nonconstant divisor \(g\) of degree \(d\le s-D-1\)
+\[
+    1\le (D+1) B s^D(8\exp(1)/s)^d.
+\]
+For \(s\) sufficiently large, \(\log(s/(8\exp(1)))\ge\tfrac12\log s\). Define
+\[
+ E_s=\left\lceil 2\left(\frac{\log((D+1)B)}{\log s}+D\right)\right\rceil .
+\]
+Thus all such divisors have \(d\le E_s\), with \(E_s\) nonincreasing in \(s\). By (22) we may ensure \(E_s\le s/4\), \(2E_s\le s-D-1\), and \(E_L+D<L\). The same subproduct argument proves that the total degree of all low factors is at most \(E_s\): otherwise a product of small irreducibles of degree in \([E_s+1,2E_s]\) would contradict the bound on divisors. The total degree of \(f_{s;A,B_1}\) is \(s+\deg A\); two factors of degree at least \(s-D\) would exceed it for large \(s\). Hence there is exactly one remaining primitive irreducible factor \(G_{s;A,B_1}\), with degree between \(s-E_s\) and \(s+D\).
+
+Take any low irreducible primitive factor \(g\) of degree \(1\le d\le E_s\). For its coefficient interpolation choose \(d+1\) points among \(0,-1,\ldots,-(d+D)\) avoiding the at most \(D\) zeros of \(B_1(s-j-1)\); these indices are within \(0\le j<s\) because \(d+D<s\). The chosen values of \(g\) have absolute value \(\le(D+1)Bs^D\). For the Lagrange basis polynomial at the \(i\)-th sorted point, the sum of its absolute numerator coefficients is at most \((d+D+1)^d\), and the absolute denominator is at least \(i!(d-i)!\). Therefore
+\[
+  M(g)\le\|g\|_1
+  \le (D+1)Bs^D\frac{[2(d+D+1)]^d}{d!}
+  \le (D+1)Bs^D [2\exp(1)(D+2)]^d.
+\tag{24}
+\]
+In particular \(\log M(g)\ll_D 1+\log B+\log s+d\).
+
+### 7.2. Norm equation eliminates every physically spurious low factor
+
+As in Section 6, if \(g\mid A(T-1)\), its value is automatically a \(p\)-unit at any actual pair contact. Otherwise irreducibility implies the resultant against \(A(T-1)\) is nonzero. Write \(g=a\prod_{\alpha}(T-\alpha)\), where \(d=\deg g\) and the product is over complex roots. Suppose that no root is a negative integer \(-j\) with \(0\le j<s\) (a single such root would give the linear factor \(T+j\), already nonphysical). Each integer \(g(-j)\ne0\), so for each root \(\alpha\)
+\[
+1\le |g(-j)|=
+ |a|\,|\alpha+j|\!\!\prod_{\alpha'\ne\alpha}\!\!|\alpha'+j|
+ \le |\alpha+j|(s+1)^{d-1}M(g).
+\]
+Here \(|\alpha'+j|\le(s+1)\max(1,|\alpha'|)\), and omitting one max factor from the product only decreases it. The smallest of the distances to the \(s\) consecutive integers therefore is at least \((s+1)^{-(d-1)}M(g)^{-1}\); the \(k\)-th smallest is at least \((k-1)/2\) for \(k\ge2\). Consequently at **every** root \(\alpha\)
+\[
+   |P_s(\alpha)|\ge
+ \frac{(s-1)!}{2^{s-1}(s+1)^{d-1}M(g)}.
+\tag{25}
+\]
+
+On the other hand the norm equation at all roots of \(g\) gives
+\[
+ \prod_\alpha|P_s(\alpha)|=
+ \frac{\prod_\alpha|B_1(\alpha+s-1)|}
+      {\prod_\alpha|A(\alpha-1)|}.
+\]
+The denominator is at least \(|a|^{-\deg A}\) by the nonzero integer resultant \(\operatorname{Res}(g,A(T-1))\). For the numerator, each \(|B_1(\alpha+s-1)|\le(D+1)B(s+1)^D\max(1,|\alpha|)^D\), since \(\max(1,|\alpha+s-1|)\le(s+1)\max(1,|\alpha|)\). Hence
+\[
+ \prod_\alpha|P_s(\alpha)|
+ \le [(D+1)B(s+1)^D]^d M(g)^D |a|^{\deg A-D}
+ \le [(D+1)B(s+1)^D]^d M(g)^D .
+\tag{26}
+\]
+Combining (25) across all \(d\) roots with (26) and taking \(d\)-th roots yields
+\[
+ \frac{(s-1)!}{2^{s-1}}
+       \le (D+1)B(s+1)^{D+d-1}M(g)^{1+D/d}.
+\tag{27}
+\]
+By (24),
+\[
+ \log(\text{right side of (27)})\ll_D
+   1+\log B+(D+d)\log(s+1)+d
+ \ll_D 1+\log B+\log s,
+\]
+where we used \(d\le E_s\ll_D1+\log B/\log s\). The logarithm of the left side of (27) is \((1+o(1))s\log s\) by Stirling's estimate. This contradicts (22) for sufficiently large \(K_D\), uniformly in the coefficient height. Therefore every low factor either divides \(A(T-1)\) or is a physically nonoccurring monic linear factor \(T+j\), \(0\le j<s\). The stripping at full depth, including the content argument even if \(p\) divides an original leading coefficient, is exactly as in Section 6.
+
+### 7.3. Resultant budget with logarithmic height
+
+For separated gaps \(s\ge L,t-s\ge L\), the retained irreducibles have different degrees because
+\[
+ \deg G_{t;A,C}\ge t-E_t\ge t-E_L>s+D\ge\deg G_{s;A,B_1}.
+\]
+Their resultant is nonzero. The coefficient sum of \(f_{s;A,B_1}\) is at most
+\[
+ \|f_{s;A,B_1}\|_1
+ \le (D+1)B\{2^D s!+(s+1)^D\},
+\]
+using \(\|P_s\|_1=P_s(1)=s!\), submultiplicativity of the coefficient sum, \(\|A(T-1)\|_1\le(D+1)B2^D\), and \(\|B_1(T+s-1)\|_1\le(D+1)B(s+1)^D\). Since all integer factors have Mahler measure at least one, multiplicativity gives \(M(G_{s;A,B_1})\le M(f_{s;A,B_1})\le\|f_{s;A,B_1}\|_1\). The logarithm of this bound is \(O_D(s\log s)\) by (22). Formula (23) for the distinct-degree factors at \(s,t\le H\) therefore gives logarithmic resultant size \(O_D(H^2\log(2H))\); no large complex-root radius estimate is necessary.
+
+The resultant bank cost, valuation per actual triple, and greedy packing are now exactly the same as in Section 6 with the new \(L\) of (22). This proves the logarithmic threshold in (20) and (21). In particular for coefficient height \(B\le X^\gamma\) with any fixed \(\gamma\), the threshold is only \(O_{D,\gamma}(1+\log X/\log\log(3X))\), not a positive power of \(X\). If the menu is of size \(m\le X^\xi\), the global moment norm for fixed \(0<r<5\) is at most
+\[
+ O_{D,\gamma,r}\!\left((1+\log X/\log\log(3X))
+ [1+X^{3/5+3\xi/5}(\log X/e)^{1/5}]\right).
+\]
+Arbitrary fixed polynomial-height growth therefore costs only this logarithmic factor relative to a fixed menu. The statement remains an averaged high-fibre bound for actual congruences, not a fixed-shift singleton exclusion.
