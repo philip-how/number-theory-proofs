@@ -73,3 +73,12 @@ For an odd prime coprime to \(2c'\), a tame contact in \(2^m+c'\) on a progressi
 \liminf_{X\to\infty}\frac{W_2(X)}{\log X}\ge\frac{2}{M\log2}.
 \]
 As with (3), the coefficient depends on the failed refinement, and neither its positivity nor the conditional finite-pattern construction is an upper estimate for Wieferich primes.
+
+
+## A category-versus-measure obstruction with genuine local square-hit phases
+
+Under (1), for every fixed integer offset \(i\), nonzero integer shift \(c\), exact depth \(e\ge2\), and cutoff \(R\), the union of the genuine exact-depth-\(e\) ordinary-prime congruence classes at \(p>R\) is an open dense subset of \(\widehat{\mathbb Z}\). Openness follows because each local hit class is a finite congruence condition, and density follows from the one-label theorem by refining an arbitrary progression and excluding primes through \(R\).
+
+By the Baire category theorem, the intersection of these open dense sets over the countable parameters \(i,c,e,R\) is comeager in the profinite integers. Each point in it has infinitely many genuine ordinary prime owners at every specified exact square depth on every shifted label, in the profinite interpretation of the exponent via its true modular orders. This is a statement about genuine hit residues, not an artificial assignment of prime orders.
+
+Nevertheless the set has additive Haar measure zero. Even for a single fixed label and depth at least two, the ordinary prime's hit probability is at most \(1/(p d_p)\), where \(d_p=\operatorname{ord}_p(2)\ge\log_2(p+1)\) by \(p\mid2^{d_p}-1\). The sum of these probabilities converges by the elementary prime-counting bound and partial summation. The first Borel–Cantelli lemma shows that almost every Haar exponent has only finitely many such hits. Finally no actual integer exponent can belong to the comeager intersection, since one can choose a shifted label with nonzero rational value \(2^{n+i}+c\), which has only finitely many prime divisors. This conditional category-versus-measure dichotomy is precisely an obstacle to extrapolating arbitrary finite actual CRT patterns into an infinite pattern at an actual integer start; it is not a squarefree-infinitude theorem.
