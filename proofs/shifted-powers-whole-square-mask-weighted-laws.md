@@ -156,3 +156,23 @@ For a fixed finite cutoff $U$, the mask coordinates up to $U$ depend only on the
 The law contains all genuine common Wieferich square-hit progressions without needing their frequency. For example any bounded continuous function of the weighted mask has its empirical expectation converge to the Haar expectation. However the all-zero mask need not be a continuity event: arbitrarily high prime coordinates have arbitrarily small weights. In particular a hypothetical sequence of rows all with a very large square owner can converge to the zero mask in this metric. The theorem is therefore a global actual-owner distribution result, not an assertion that the untruncated no-square-owner density equals the Haar atom at zero.
 
 No direct exclusion of an unrestricted singleton square owner is claimed.
+
+## 7. Conditional all-owner refinement under Dedekind ERH
+
+With the [named independently checked Dedekind ERH](https://math.mit.edu/~drew/erh/), the all-owner second-moment threshold improves to
+$$
+ \theta=23/40,\qquad a<1,
+$$
+and to $a=1$ when additionally using the same named rational abc input as above. This is still weighted convergence, not squarefree-density convergence.
+
+Indeed the rank-two smoothed prime bound in [the unanchored low-order exclusions](plus-three-unanchored-rank-two-square-owners.md), Section "Smoothed rank-two band estimate", gives
+$$
+ \sum_{\substack{P\le p<2P\\p\ {\rm supporting}\\d_p\le D}}\log p
+ \ll D^2/P+P^{9/10}.
+$$
+The proof there applies to any fixed multiplicatively independent $A,|c|$, with constants depending on their rational prime supports: in its Kummer-degree argument over the cyclotomic field, two independent prime-valuation rows of $A,|c|$ have fixed nonzero determinant, so the kernel stays bounded independently of the radical degree. The finite menu and signs do not affect the exponent. Combining with the unconditional bound $O(D^{3/2})$ and integrating against $D^{-2}$, split now at $D=P^{3/5}$; below this point the contribution is $O(P^{3/10})$, and above it the contribution of $D^2/P+P^{9/10}$ up to $O(P)$ is $O(1+P^{3/10})$. Consequently
+$$
+ \sum_{\substack{P\le p<2P\\p\ {\rm supporting}}}\frac{\log p}{d_p}\ll P^{3/10}.
+$$
+
+Section 3's unconditional pair-energy estimate still applies. In Section 4 replace the rank exponent $1/3$ by $3/10$, take $\theta=23/40$, and split at $Y=X^{20/17}$. Both powers $X^{-1}Y^{2-2\theta}$ and $X Y^{3/10-2\theta}$ equal one, since $2-2\theta=17/20$ and $3/10-2\theta=-17/20$. The logarithmic factors are again $(\log X)^{2a-2}$, proving the claim for $a<1$; the remaining large-prime endpoint power is $Y^{1-2\theta}=Y^{-3/20}$. At $a=1$ use the row mass $O(X\xi(X))$ and choose instead $Y=X^{20/17}\xi(X)^{10/17}$ (with $\xi(X)\ge X^{-1/2}$ as before). The two balancing factors are then $\sqrt{\xi(X)}$ and the residual endpoint term is $O(\xi(X)Y^{-3/20})$. The same coupling completes the refinement. No additional ordinary- or common-Wieferich singleton exclusion follows.
