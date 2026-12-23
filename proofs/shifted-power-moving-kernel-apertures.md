@@ -109,3 +109,43 @@ For fixed \(c>0\) and \(r=2\), every odd prime factor of the kernel outside the 
 The inequalities are exact and the proof was independently checked. As a sanity check, integer arithmetic over 10,930 shifted-power rows for bases 2–7, powers 2–6 and small signed coprime shifts verified all 188 applicable distinct-exponent collision inequalities (2); the count is illustrative, not part of the proof.
 
 Neither (5) nor (6) controls a singleton prime-square divisor of polynomial size in a fixed shift. They do not establish Erdős #1102 in either family and no priority claim is made.
+
+## 5. Bounded signed-weight relations and growing-prime Kummer banks
+
+There is a related exact separation theorem for products of fixed shifted powers, proved by combining the rational gap with an elementary congruence. Fix \(c\ne0\), \((c,B)=1\). Let \(r\ge2\), \(1\le k<r\), \(\lambda>0\), with
+\[
+                         k(1+\lambda)<r .
+\]
+Use indices in \([X,(1+\lambda)X]\) divisible by \(r\) and spaced by at least \(H\), where \(H\) is a multiple of \(r\) with \(B^H>k\). For all sufficiently large \(X\) there is no nonzero integer relation
+\[
+ \prod_n(B^n+c)^{e_n}\in\mathbb Q^{\times r},\qquad
+ \sum_{e_n>0}e_n\le k,\qquad \sum_{e_n<0}|e_n|\le k .
+ \tag{7}
+\]
+The signed bound is the assertion; unrestricted linear independence is not claimed.
+
+To prove it, put \(P=\prod_{e_n>0}(B^n+c)^{e_n}\), \(N=\prod_{e_n<0}(B^n+c)^{|e_n|}\), and \(S_\pm\) for the corresponding sums of the positive integer exponents \(n\) with multiplicity. If \(P/N=(u/v)^r\) in lowest positive terms, then \(v^r\mid N\). Since \(S=S_+-S_-\) is divisible by \(r\), the rational number
+\[
+ w=\frac{u/v}{B^{S/r}}
+ =\left(\prod_n(1+cB^{-n})^{e_n}\right)^{1/r}
+ =1+O_{B,c,r,k}(B^{-X})
+\]
+has denominator at most \(v\max(1,B^{S/r})\ll B^{\max(S_+,S_-)/r}\). Thus if \(w\ne1\), its distance from one is \(\gg B^{-k(1+\lambda)X/r}\), contradicting the strict exponent inequality.
+
+If \(w=1\), the ratio \(P/N=B^S\) and coprimality of all factors to \(B\) force \(S=0\). Write \(a=\sum_{e_n>0}e_n, b=\sum_{e_n<0}|e_n|\). The equality \(P=N\) implies \(c^a\equiv c^b\pmod {B^{n_0}}\), where \(n_0\) is the smallest active index. For large \(X\) this forces equality of the two fixed constants. The first nonconstant term in \(P-N\), modulo \(B^{n_0+H}\), is then
+\[
+                         \pm |e_{n_0}|c^{d-1} B^{n_0},
+\]
+where \(d\ge1\) is the factor count on the side containing the unique index \(n_0\). Other indices are at least \(n_0+H\), and terms of second degree or higher are divisible by \(B^{2n_0}\). The displayed coefficient is not divisible by \(B^H\), because \(0<|e_{n_0}|\le k<B^H\) and \((c,B)=1\). This contradicts \(P=N\) and finishes the proof.
+
+Consequently all products of exactly \(k\) of the bank's entries, including repetitions and ignoring order, are distinct in \(\mathbb Q^\times/\mathbb Q^{\times r}\): two distinct multisets of size \(k\) would give (7) after canceling common factors. With \(J\) bank entries the generated subgroup has at least \(\binom{J+k-1}{k}\) elements. When \(r\) is prime this gives dimension at least
+\[
+             \frac{\log\binom{J+k-1}{k}}{\log r}
+             \quad\text{over }\mathbb F_r .
+\]
+
+The same proof is uniform for growing prime \(r\le X^{1/2-\epsilon}\) with fixed \(\epsilon>0\). Take \(k=\lfloor r/2\rfloor\), \(\lambda=1/2\), \(H=r\), and the full bank of multiples of \(r\) in \([X,1.5X]\). The logarithm of the correction product, divided by \(r\), is \(O_c(kB^{-X}/r)=O_c(B^{-X})\); the denominator bound has constant independent of \(r\), and exponent at most \(3X/4\). Also unequal constants have difference at most \(2\max(1,|c|)^k=\exp(O_c(r))=o(B^X)\). The congruence proof is unchanged since \(B^r>k\) and \(r<X\). Here \(J\asymp X/r\) and \(\binom{J+k-1}{k}\ge (J/k)^k\). For growing \(r\) this proves an unconditional dimension lower bound \(\gg_\epsilon r\), since \(J/k\gg X/r^2\ge X^{2\epsilon}\). More precisely the displayed binomial bound holds without the asymptotic simplification.
+
+Independence also holds locally for **every** subset of at most \(t\) bank classes whenever \((2t+1)^t<r\) in this growing-prime construction. If a subset of size \(j\le t\) supported a nonzero relation modulo \(r\), multiply its coefficient vector by all \(r\) scalars in \(\mathbb F_r\) and represent the coordinates in \([0,r)\). Partition each axis into \(2t+1\) equal half-open intervals. There are fewer than \(r\) boxes, so two distinct scalars give vectors in the same box. Their difference is a nonzero scalar multiple of the relation with integer representatives of absolute value less than \(r/(2t+1)\). Their total absolute weight is less than \(r/2\); both signed sums are at most \(\lfloor r/2\rfloor\), contradicting (7). In particular one can take \(t=(1-o(1))\log r/\log\log r\) as \(r\to\infty\).
+
+These are actual shifted-power classes; the argument does not replace them by random labels. The result gives bounded-weight separation and lower bounds on the size of a kernel class subgroup, not generic squarefree values. The growing-prime assertion and the short-subset independence argument were independently checked.
