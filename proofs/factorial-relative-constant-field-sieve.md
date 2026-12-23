@@ -352,3 +352,38 @@ If \(p^h\mid n!+c\), then \(\log p\le\log(n!)/h+o(1)\). Thus \(d_0<h\) directly 
 The analogous statement at every fixed depth \(h\ge2\) can also be made pointwise with the named checked effective Ridout input: the [smooth-backbone power-free kernel theorem](effective-ridout-smooth-backbone-powerfree-kernels.md) gives a lower bound \((n!)^{\xi_h}\), \(\xi_h>0\), for the \(h\)-power-free part of \(n!+c\) for all sufficiently large \(n\). The latter part divides \(k\) in the degree-equality case, contradicting \(k\le n^C\). This dependent variant excludes all large actual contacts whenever \(d_0\le h\). It introduces no new external input beyond that earlier theorem, and the preceding square-depth reciprocal-summable result does not require effective Ridout.
 
 These are near-root and fixed-graph statements only. A singleton square owner of intermediate height may have a graph with a larger zero fibre or no fixed graph at all.
+
+
+## Uniform growing valuation moduli for the actual factorial mass
+
+The blockwise argument gives a separate distribution theorem about \(n!\) itself, with growing moduli. Fix \(A,K>0\). There is \(B=B(A,K)>A+2\) such that, putting \(U_0=(\log N)^B,\ z=N/(\log N)^B\), outside \(O_{A,K}(N/(\log N)^K)\) rows \(N<n\le2N\), simultaneously for every integer \(1\le m\le(\log N)^A\) and \(j\bmod m\),
+\[
+ \sum_{\substack{U_0<\ell\le z\\ v_\ell(n!)\equiv j\bmod m}}
+                   v_\ell(n!)\log\ell
+                 =(1+o(1))\frac{\log(n!)}m,                            \tag{15}
+\]
+uniformly in the row, modulus and residue. One can additionally restrict the auxiliary primes to any one of finitely many fixed positive-density Frobenius classes (or fixed conjugacy-invariant sets in a fixed number field), replacing the right side by its prime-density multiple. This is a large-prime **valuation-weighted** distribution theorem for the factorial, not a distribution theorem for valuations of \(n!+c\).
+
+To see the growing-modulus uniformity, apply the proof (4) only on dyads contained in \((U_0,z]\), or their partial endpoint intervals. For \(m\le(\log N)^A\) all these primes exceed \(m\), so no prime in this range divides \(m\). All bad-block estimates are independent of \(m\), and the Fourier coefficient square sum is at most one even for an arbitrary subset of residues \(R_\ell\). A common frequency \(k/m\), \(0<k<m\), has normalized coefficient \(O(m/\ell)\): the sum on each of the \(\ell\)-long blocks is \(O(m)\), and there are at most \(m\) blocks. There are at most \(m-1\) common frequencies. Their total contribution is bounded pointwise by \(O(m^2/U)\) since \(\sum_{\ell\sim U}w_\ell=O(1)\). The other frequencies have spacing at least \(1/(4m^2 U^2)\). The dual large sieve hence bounds their blockwise mean square by
+\[
+                      O\bigl(\log(2U)/U+
+                                  m^2 U\log(2U)/H\bigr).
+\]
+For \(\ell\le\sqrt{2N}\) take \(H\asymp U^{3/2}\) and add the bad-block norm \(O(U^{-1/4})\); for \(\ell>\sqrt{2N}\) take \(H=N\), with no higher factorial valuation terms present. Taking square roots and summing over dyads gives the uniform normalized \(L^2\) bound, for any predetermined choices \(R_\ell\),
+\[
+ \left(\frac1N\sum_{N<n\le2N}\left|
+    \sum_{U_0<\ell\le z} w_\ell(I_\ell(n)-\theta_\ell)\right|^2\right)^{1/2}
+ \ll \frac{m^2}{U_0}
+      +\frac{(m+1)\sqrt{\log(2U_0)}}{U_0^{1/4}}
+      +m\sqrt{\frac{z\log(2z)}N}.                                      \tag{16}
+\]
+All constants here are absolute. Endpoint truncation of a prime dyad does not increase any of the upper estimates. Formula (16) is uniform in the residue sets, but it is not a simultaneous assertion over arbitrary exponentially many possible menus.
+
+For each \(m,j\) use \(R_\ell=\{j\}\), or \(R_\ell=\varnothing\) on primes outside a prescribed Frobenius class. Choose \(B\) large enough in terms of \(A,K\) that the right side of (16) is, for example, \(O((\log N)^{-K-4A-10})\). By Chebyshev and a union bound over at most \(O((\log N)^{2A})\) pairs (and finitely many fixed classes), outside the stated exceptional rows all these weighted sums differ from their deterministic means by at most \((\log N)^{-A-2}\). The deterministic mean for one residue is
+\[
+         \frac1m\sum_{U_0<\ell\le z} \frac{\log\ell}{\ell}
+                    =(1+o(1))\frac{\log N}m
+\]
+by Mertens (or \((\delta+o(1))\log N/m\) for a fixed positive-density Frobenius set of density \(\delta\), by Chebotarev and partial summation). The error just obtained is negligible relative to these means even at the largest \(m\).
+
+Finally replace \(n w_\ell\) by \(v_\ell(n!)\log\ell\). The absolute error over all primes in this range, without any residue restriction, is \(O(z+n/U_0)\), using \(v_\ell(n!)=n/\ell+O(1+n/\ell^2)\) and Chebyshev's prime-sum bounds. It is \(o(n\log N/m)\) uniformly in \(m\). Since \(n\log N\sim\log(n!)\) uniformly on the dyad, this proves (15). In particular actual factorials, on density-one rows, allocate asymptotically equal logarithmic prime mass to every residue of each specified modulus up to a fixed power of \(\log n\), once the low and very highest prime ranges of negligible total mass are omitted. Restoring these omitted primes preserves the corresponding lower bounds, but need not preserve the uniform relative error for individual residues at growing \(m\).
