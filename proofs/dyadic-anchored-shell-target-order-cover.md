@@ -113,6 +113,62 @@ For the last inequality, group the exponent vectors by log-size intervals of len
 
 The argument uses actual lifted periods and actual anchor congruences, including their square depth. The lifted periods may have arbitrary prime factors outside \(S\); what is screened is the order of the fixed rational number \(u\) in the actual prime-square residue group. It neither bounds the unrestricted high target orders nor rules out owners for which this target order has prime factors outside \(S\). In particular, no fixed-shift squarefree-infinitude claim is made.
 
+## A growing, optimized anchor covering all small actual target orders
+
+There is also a useful growing-set version, in which the target order itself may be any integer up to a specified cutoff \(Q\); no smoothness restriction is imposed. Keep \(b,c,n_0,u,H_*\) fixed as above and fix a permitted coverage fraction \(0<\delta<1\). Take an integer \(Q\to\infty\), \(S_Q=\{\ell:\ell\le Q\}\), and define
+\[
+ a_\ell=\#\{2\le q\le Q:P^-(q)=\ell\},\qquad
+ L=\sum_{\ell\le Q}\sqrt{a_\ell},\qquad K=\frac{\log H_*}{2\delta},
+\]
+where \(P^-(q)\) is the least prime factor. Set nonuniform anchor exponents and anchor
+\[
+ k_\ell=\left\lceil\frac{\max(2\log Q,\ K L\sqrt{a_\ell})}{\log\ell}\right\rceil,
+ \qquad H=\prod_{\ell\le Q}\ell^{k_\ell}.
+\]
+Use rows \(n=n_0+Ht\) with \(t\ge1\) coprime to \(\prod_{\ell\le Q}\ell\).
+
+**Claim.** The relative density of these rows having any genuine square owner \(p\) with \(q_p=\operatorname{ord}_{p^2}u\le Q\) is at most \(\delta+o(1)\), while
+\[
+ \log H=(K+o(1))\pi(Q)^2=(K+o(1))\frac{Q^2}{(\log Q)^2}.         \tag{11}
+\]
+The same bound holds within \(1\le t\le \lceil 2^{2\pi(Q)}Q^3\rceil\), where all row exponents have \(\log n=(1+o(1))\log H\). Thus the target-order cutoff on these actual anchored rows is
+\[
+ Q=\left(\frac{1}{2\sqrt K}+o(1)\right)
+                       \sqrt{\log H}\,\log\log H .
+\]
+For an eventually nonsquarefree shift, at least \(1-\delta-o(1)\) of these anchored rows must have a genuine square owner with \(q_p>Q\).
+
+To prove the claim, first no prime \(p\le Q\) can own a square on these rows. For \(p\nmid b\), its lifted period divides \(p(p-1)\), all of whose prime factors are at most \(Q\) and have exponents at most \(2\log Q/\log\ell\). It therefore divides \(H\), and the seed prevents its square occurrence. Primes \(p\mid b\) cannot be owners at all. Thus any owner \(p\) under consideration has \(p>Q\). Its target order \(q=q_p\le Q\) is automatically \(S_Q\)-smooth, and \(q>1\) by the seed. The previous argument for arbitrary lifted periods works with the separate anchor exponents \(k_\ell\): \(p^2\mid\Phi_q(A,B)\), the \(S_Q\)-part of \(m_p/(m_p,H)\) is \(q\), and
+\[
+ \log p\ge\sum_{\ell\mid q}k_\ell\log\ell+\log q .
+\]
+Each owner has relative class density at most \(1/\varphi(q)\). Therefore the relative covered density is at most
+\[
+ \frac{\log H_*}{2}
+   \sum_{2\le q\le Q}\frac1{\sum_{\ell\mid q}k_\ell\log\ell+\log q}
+ +\frac{C_{A,B}}2
+   \sum_{2\le q\le Q}\frac1{\varphi(q)(\sum_{\ell\mid q}k_\ell\log\ell+\log q)} .
+\]
+Group the first sum by least prime factor. Its sum without the coefficient is bounded by
+\[
+             \sum_{\ell\le Q}\frac{a_\ell}{K L\sqrt{a_\ell}}
+                =\frac1K .
+\]
+The correction is \(O(\log Q/L)=o(1)\), since \(\sum_{q\le Q}1/\varphi(q)\ll\log Q\): expand \(q/\varphi(q)=\sum_{d\mid q}\mu^2(d)/\varphi(d)\) and sum the convergent Euler product \(\sum_d\mu^2(d)/(d\varphi(d))\). The asserted density bound follows.
+
+For \(\ell>\sqrt Q\) we have \(a_\ell=1\), and for the remaining primes Cauchy–Schwarz gives \(\sum_{\ell\le\sqrt Q}\sqrt{a_\ell}\le\sqrt{Q\pi(\sqrt Q)}=o(\pi(Q))\). Thus \(L\sim\pi(Q)\). Every \(a_\ell\ge1\), so \(K L\sqrt{a_\ell}>2\log Q\) for all large \(Q\). Summing the rounded anchor charges gives \(\log H=K L^2+O(\sum_{\ell\le Q}\log\ell)\), proving (11) by the prime number theorem.
+
+For finite windows, the total number of candidate owner primes is \(O(Q^2/L)=O(Q\log Q)\) by the cyclotomic bound and the lower bound \(K L\) on every denominator above. For each owner, the relative phase class count in the first \(T\) multipliers differs from its expected raw count by at most \(O(2^{\pi(Q)})\): use CRT inclusion-exclusion over the primes of \(S_Q\) not dividing its phase modulus. The total number of eligible multipliers is \(\rho_{S_Q}T+O(2^{\pi(Q)})\), with \(\rho_{S_Q}=\prod_{\ell\le Q}(1-1/\ell)\asymp1/\log Q\) by Mertens. Taking \(T=\lceil2^{2\pi(Q)}Q^3\rceil\) makes the total discrepancy negligible relative to \(\rho_{S_Q}T\), and \(\log T=o(\log H)\). This proves the finite-window version and the row-size relation.
+
+The anchor budget (11) is optimal for the particular union-bound sufficient condition just used, up to its leading constant. Indeed if exponents \(k_\ell\) give
+\[
+ \sum_{2\le q\le Q}\frac1{\sum_{\ell\mid q}k_\ell\log\ell+\log q}
+                            \le \frac1K ,
+\]
+the prime \(q=\ell\) terms alone imply \(\sum_{\ell\le Q}1/((k_\ell+1)\log\ell)\le1/K\). By Cauchy–Schwarz, \(\sum_{\ell\le Q}(k_\ell+1)\log\ell\ge K\pi(Q)^2\), so necessarily \(\log H\ge K\pi(Q)^2-O(Q)\). This is a sharp statement about this formal upper-bound criterion, not a lower bound for the true density of square owners.
+
+The construction has fixed shift and seed and arbitrarily large genuine rows. It still screens only bounded anchor-relative target orders \(q_p\), not the unrestricted remaining singleton owner.
+
 ## Exact sanity checks
 
 The [standalone BigInt checker](../code/dyadic-anchored-target-order-check.cjs) constructs 605 finite contact examples with bases \(2\le b\le60\), primes \(p\le101\), one-primary anchors at \(k=1\), and nontrivial prime-to-anchor cofactors in the lifted phase modulus. Of these 599 use ordinary primes and six use base-specific Wieferich primes. For each, a compatible shift is selected modulo \(p^2\) and adjusted to be coprime to \(b\) with a squarefree seed \(b+c\). It verifies \(p^2\mid\Phi_q(-c,b)\), \(d_p\ge qH_1\), and the exact relative phase fraction \(1/[(m'/q)\varphi(q)]\) over 407,912 eligible residue checks. The largest \(q\) is 16. These are constructed finite checks of local identities, not fixed-shift squarefree-infinitude evidence.
