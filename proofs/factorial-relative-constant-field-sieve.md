@@ -279,3 +279,76 @@ Combine this variance bound, (9), and the same Chebyshev/Legendre conversion to 
 ### A case not detected by the root-only mass test
 
 For example, suppose the special fibre is \(B=(Y-1)(Y-2)^2\) and the first \(X\)-coefficient is 1. Both factors always have a root in the residue field for good parameter values. In the previous root-only mass theorem every proper subset therefore had zero derangement fraction. The total-degree capacity \(D=3\) also did not exclude an actual square owner by \(h=2\). But with \(S=\{Y-1\}\), precisely the odd valuation residues render the double factor ineligible, so \(\bar\Delta_S=1/2\). Thus at square depth the inequality is critical (\(2\bar\Delta_S=D_S=1\)), and at depth three the valuation-resolved test is strict even though the total-degree root-only capacity is critical. If the Archimedean slope of the prescribed owner graph is below \(1/2\), the strict graph-slope restriction from the previous note excludes even true square depth here. More generally, take \(B=(Y-1)(Y-2)^e\), \(e\ge3\), transverse first coefficient 1. Now \(\bar\Delta_S=1-1/e\) and \(D_S=1\), so the strict obstruction operates at actual square depth, despite the absence of any root-only derangement. These are genuine new tests on fixed graphs with repeated special factors; they do not show that unrestricted factorial owners have such descriptions.
+
+
+## Higher zero-fibre Newton polygons: valuation costs, not just eligibility
+
+The first-coefficient transverse condition is a special case of a more precise local restriction that uses **every** factorial-input coefficient of the fixed graph. Let
+\[
+            A(T,X,Y)=\sum_{r\in\mathcal R} X^r C_r(T,Y),
+                \quad C_0=B\ne0,
+\]
+where \(\mathcal R\subseteq\mathbb Z_{\ge0}\) is finite and each \(C_r\) is nonzero. Keep the distinct fixed irreducible \(Y\)-factors \(f_i\) of \(B\), degrees \(d_i\). For each \(i,r\) put
+\[
+                     e_{i,r}=\operatorname{ord}_{f_i} C_r
+                          \quad\text{in }\mathbb Q(T)[Y].
+\]
+Thus \(e_{i,0}=e_i\ge1\). Define \(\mathcal L_i\) to be the finite set of positive rational numbers \(\lambda\) at which the minimum of the finitely many affine functions
+\[
+                             r+e_{i,r}\lambda,\qquad r\in\mathcal R
+\tag{11}
+\]
+is attained at least twice. These are the positive slopes of the local lower Newton polygon, with the sign convention in (11). Finiteness follows because distinct indices \(r\) have distinct intercepts. Every such slope is at least \(1/e_i\), since a minimum tie, or even the first possible crossing of the \(r=0\) term, cannot occur when \(0<e_i\lambda<1\).
+
+For a genuine contact \(A(n,n!,p)=0\), \(B(n,p)\ne0\), let \(\ell\le n\) be a good auxiliary prime as before, further excluding zeros of the nonzero denominators and resultants in the finitely many identities
+\[
+              C_r=f_i^{e_{i,r}}D_{i,r},\qquad f_i\nmid D_{i,r},
+\]
+in \(\mathbb Q(T)[Y]\). Thus all scalar denominators and the residual factors \(D_{i,r}\) are local units on any specialized root of \(f_i\). As before one and only one \(f_i(n,p)\) vanishes modulo \(\ell\). Set \(v=v_\ell(n!)>0\) and \(a=v_\ell(f_i(n,p))>0\). Then the exact valuations of all the nonzero summands of \(A(n,n!,p)\) are
+\[
+                              r v+e_{i,r}a.
+\]
+A sum equal to zero cannot have a uniquely minimal finite valuation. Consequently \(a/v\in\mathcal L_i\). If \(\lambda=A_\lambda/B_\lambda\) in lowest terms, the integrality of \(a\) additionally forces \(B_\lambda\mid v\). This yields exact valuation restrictions at every good prime, including nontransverse factors, with no assumption of statistical independence of their lifts.
+
+Let \(m\) be the least common multiple of the denominators of all the slope sets (use \(m=1\) when all are empty). For an arithmetic Galois element \(g\) of the distinct factor splitting field and a residue \(j\bmod m\), consider the possible pairs \((i,\lambda)\) with \(g\) fixing a root of \(f_i\), \(\lambda\in\mathcal L_i\) and \(B_\lambda\mid j\). Fix nonnegative real weights \(w_i\). Define
+\[
+       \kappa(g,j)=\min_{(i,\lambda)\text{ possible}} w_i\lambda,
+       \qquad
+       \bar\kappa=\frac1{m|G|}\sum_{j\bmod m,\,g\in G}\kappa(g,j).
+\tag{12}
+\]
+If the possible set is empty, assign any fixed finite nonnegative sentinel cost \(K_*\): at a true contact this case cannot occur at a good prime, so the particular sentinel is immaterial to the lower bound there. One may, for instance, take \(K_*>1+\sum_i w_i d_i\) when useful. The following strengthened capacity holds outside \(O_{A,w,K_*,\varepsilon}(N/(\log N)^2)\) rows:
+\[
+         \left(\sum_i w_i d_i\right)\log p
+                         \ge(\bar\kappa-\varepsilon)\log(n!).            \tag{13}
+\]
+In particular if \(h\bar\kappa>\sum_i w_i d_i\) for genuine depth \(h\), the fixed graph has only a summable-reciprocal exceptional set of contacts (and the exact zero-fibre branch is finite as before).
+
+To prove (13), on each good finite-field fibre at \(T=t\) and residue \(j\), define the analogous minimum cost from the locally existing roots and the finite slope list, or \(K_*\) if no pair exists. Set cost zero on the bad parameter residues. This function takes a finite fixed set of real values. Each of its level sets is a Frobenius class function at fixed \(j\), with the same uniform additive Fourier bound and arithmetic prime averaging as the preceding section. Apply the blockwise valuation-residue mass argument linearly to the finitely many level indicators. For nonnegative costs it gives, outside the stated exception set, an actual total weighted prime valuation mass at least \((\bar\kappa-\varepsilon/2)\log(n!)\), by the same Legendre lower bound; its application needs only fixed finitely many values, so all constants remain fixed. At a genuine contact and every such prime \(\ell\), the unique actual factor \(f_i\) and its slope \(a/v\) are among the possible pairs, hence
+\[
+          \sum_i w_i v_\ell(f_i(n,p)) \ \ge\
+                         \kappa_\ell(n)\,v_\ell(n!).
+\]
+Summing over auxiliary primes and using nonzero integer evaluations gives the lower bound for \(\sum_i w_i\log|f_i(n,p)|\). Its upper bound is \((\sum_i w_i d_i)\log p+O_{A,w}(\log n)\). This proves (13) with the stated tolerance.
+
+For an example strictly beyond the transverse test at square depth, consider
+\[
+                  A(T,X,Y)=(Y-1)^3+T X(Y-1)+X^2 .
+\]
+It is irreducible: as a polynomial linear in \(T\), its coefficient \(X(Y-1)\) and constant \((Y-1)^3+X^2\) are coprime. Over \(\overline{\mathbb Q(X)}\) the rational function \(T=-((Y-1)^3+X^2)/(X(Y-1))\) has degree three, so the root cover is also geometrically irreducible. Its sole zero-fibre factor \(Y-1\) is nontransverse, with the local affine functions \(3\lambda,1+\lambda,2\), and the possible slopes \(1/2,1\). For odd factorial valuations only slope 1 is possible; for even valuations the minimum allowed slope is \(1/2\). Taking \(w_1=1\) gives \(\bar\kappa=3/4\) and total degree cost 1. Hence \(2\bar\kappa=3/2>1\) excludes genuine square-depth contacts except on a summable set of rows. The previous root-only and transverse capacity tests see just one rational root of multiplicity three and cannot exclude it at \(h=2\). More generally for \(A=(Y-1)^e+T X(Y-1)+X^2\), \(e\ge3\), the positive slopes are \(1/(e-1)\) and 1; at residues not divisible by \(e-1\) only slope 1 is possible. The mass \(\bar\kappa=1-1/(e-1)+1/(e-1)^2\) exceeds \(1/2\), giving strict square-depth exclusion. These are tests on prescribed graphs, not an assertion that arbitrary square owners belong to them.
+
+The exact local Newton test and cost formulation apply equally to a genuine actual cofactor \(y=(n!+c)/p^h\) in place of \(p\), dropping the finitely many auxiliary primes dividing \(c\) so that \(y\) is a unit. Joint weighted costs for true owner and cofactor can again be combined with the exact height identity \(h\log p+\log y=\log(n!+c)\). This refines the existing chosen-graph obstruction without assuming a graph constraint on arbitrary exterior prime square owners.
+
+
+## Low-degree zero fibres and near-root actual owners
+
+There is a particularly direct consequence for fixed graphs whose cleared zero fibre has small owner degree, independent of their Galois action. Let \(A(T,X,Y)\) be irreducible, genuinely \(X\)-dependent, and \(B(T,Y)=A(T,0,Y)\not\equiv0\) after stripping powers of \(X,Y\), as above. Write \(d_0=\deg_Y B\). For any actual square owner \(p\), except for the finite \(B(n,p)=0\) branch, the exact relation gives \(n!\mid B(n,p)\), so
+\[
+                         \log(n!)\le d_0\log p +O_A(\log n).
+\tag{14}
+\]
+If \(p^h\mid n!+c\), then \(\log p\le\log(n!)/h+o(1)\). Thus \(d_0<h\) directly excludes all sufficiently large rows. If \(d_0=h\), then \(k=(n!+c)/p^h\) is positive for large \(n\) and satisfies \(\log k=O_{A,h,c}(\log n)\), by (14); in particular \(k\le n^C\) for a fixed \(C\). For square depth \(h=2\), the parity kernel of \(n!+c=p^2 k\) is at most \(k\). The unconditional [small parity kernel bound](factorial-small-parity-kernels.md), applied at fixed shift and fixed \(C\), bounds the number of such actual rows up to \(X\) by \(O_{A,c}((\log X)^3)\). Consequently **every fixed irreducible genuinely factorial-dependent graph with cleared zero fibre of owner degree at most two has only a summable-reciprocal set of actual square-owner rows**, even if its root-cover geometry or the higher local valuation cost does not give any additional obstruction.
+
+The analogous statement at every fixed depth \(h\ge2\) can also be made pointwise with the named checked effective Ridout input: the [smooth-backbone power-free kernel theorem](effective-ridout-smooth-backbone-powerfree-kernels.md) gives a lower bound \((n!)^{\xi_h}\), \(\xi_h>0\), for the \(h\)-power-free part of \(n!+c\) for all sufficiently large \(n\). The latter part divides \(k\) in the degree-equality case, contradicting \(k\le n^C\). This dependent variant excludes all large actual contacts whenever \(d_0\le h\). It introduces no new external input beyond that earlier theorem, and the preceding square-depth reciprocal-summable result does not require effective Ridout.
+
+These are near-root and fixed-graph statements only. A singleton square owner of intermediate height may have a graph with a larger zero fibre or no fixed graph at all.
