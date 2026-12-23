@@ -491,3 +491,7 @@ Their exact product is the stated remaining composite. Together with the previou
 ```
 
 Their product is the stated residual. Row 106 was already independently certified. The [106-row static ECPP certificate](../checks/factorial-c138639817875610655890691436317-rows-106-ecpp.gp) verifies 1 through 106 for the same fixed shift, with 399 distinct row prime factors, 305 stored primality certificates, and permanent internal-prime clearance. Exact Python products/distinctness and full PARI/GP verification passed; the committed checker was read back byte-for-byte. SHA-256 `ab694b8566d4db8db9351d666ac6a571a0a86eabc48d22420e4f174280be68fb`. Row 107 still has a 131-digit composite residual. No infinitude or global record claim.
+
+### Additional isolated row 111 (23 December)
+
+CADO-NFS split the remaining 103-digit composite into `2966001801942914064654520107706482998366929` and `571832802931672259250329871467251476969762183688353697271171`. Both factors have checked ECPP certificates. The entire row has 21 distinct prime factors and is certified by [the static PARI/GP checker](../checks/factorial-c138639817875610655890691436317-isolated-111-ecpp.gp) (SHA-256 `568823f0d99c2b02cd8be3fd9e1ef76ae2f3b6cb0f1e7a415ceb98bac9dc9f87`). This is an isolated row, not an extension of the 106-row consecutive prefix; row 107 remains unresolved.
