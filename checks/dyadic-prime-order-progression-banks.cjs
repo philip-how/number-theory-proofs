@@ -56,11 +56,29 @@ for(const [c,rows,e] of [[3,A,13996],[-3,B,167262]]){
 }
 for(const r of seenR)assert(!seenP.has(r),"cross pair intersection");
 const rows=[...A,...B].sort((x,y)=>x.c-y.c||x.p-y.p);
+// For every prime-order bank pair, check reducedness of shifted end exponent n=u+i
+// for all offsets i=0,...,2129. Use the Fermat quotient for the wild condition.
+const H=2130,offsetBad={3:[], "-3":[]},offsetCounts={3:new Uint16Array(H),"-3":new Uint16Array(H)};
+let offsetTests=0;
+for(const {c,p,r} of rows){
+  const P=BigInt(p),M=P*P;
+  const q2=Number((powB(2n,p-1,M)-1n)/P),q3=Number((powB(3n,p-1,M)-1n)/P);
+  let t=(-c+p)%p;
+  assert(q2>0&&q3>0,"nonzero Fermat quotient");
+  for(let i=0;i<H;i++){
+    const tame=t===1,wild=(q3+i*q2)%p===0;
+    if(tame||wild){offsetCounts[c][i]++;offsetBad[c].push([p,i,tame?"tame":"",wild?"wild":""])}
+    t=t*2%p;offsetTests++;
+  }
+}
+assert(offsetTests===55618560,"offset test count");
+for(const c of [3,-3])assert(offsetCounts[c][0]===0&&Math.max(...offsetCounts[c])===1,"offset Hall condition");
+assert(offsetBad[3].length===1&&offsetBad[-3].length===11,"offset failure counts");
 let fnv=14695981039346656037n;const mask=(1n<<64n)-1n,q=1099511628211n;
 const line=x=>[x.c,x.p,x.r,x.k].join(",")+"\n";
 for(const x of rows)for(const ch of line(x))fnv=((fnv^BigInt(ch.charCodeAt(0)))*q)&mask;
 assert(fnv.toString(16)==="568e4928e8a2e4cf"&&totalCeil===3425268695n,"reproduction mismatch");
-console.log(JSON.stringify({P,K,baseOrderCount,plusCandidates:plus.length,minusCandidates:minus.length,reject2,reject3,stats,minP,maxP,distinctPairs:rows.length,totalCeil:totalCeil.toString(),allUntouchedLowerNumerator:(10n**12n-totalCeil).toString(),densityDenominator:"1000000000000",checksum:fnv.toString(16)},null,2));
+console.log(JSON.stringify({P,K,baseOrderCount,plusCandidates:plus.length,minusCandidates:minus.length,reject2,reject3,stats,minP,maxP,distinctPairs:rows.length,offsetTests,offsetBad,totalCeil:totalCeil.toString(),allUntouchedLowerNumerator:(10n**12n-totalCeil).toString(),densityDenominator:"1000000000000",checksum:fnv.toString(16)},null,2));
 if(typeof process!=="undefined"&&process.argv.includes("--bank")){
   console.log("c,p,r,k");for(const x of rows)console.log(line(x).trimEnd());
 }
