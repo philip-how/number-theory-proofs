@@ -1,6 +1,6 @@
-# Modern large-gap factor screens on actual prime dyadic ranks
+# Short-interval prime ranks with modern large-factor gaps
 
-*AI-assisted partial result, 23 December 2026. This adapts the Ford--Green--Konyagin--Maynard--Tao hypergraph covering bound to the nonzero residue classes required for a prime rank. It improves the earlier [classical Erdős--Rankin factor gap](dyadic-prime-rank-rankin-gaps.md) by a factor \(\log_3 r\), but does not control square owners above the cutoff.*
+*AI-assisted partial result, 23 December 2026. This transfers the modern nonzero-residue covering construction already established in the [prime-rank Rankin gap note](dyadic-prime-rank-rankin-gaps.md) (its modern-scale extension) to many prime ranks in every short interval. We also preserve seed valuations for all dyadic colors simultaneously by a fixed mod-8 class. The cover proof is included for completeness; no priority claim is made for its modern scale. No square owners above the cutoff are controlled.*
 
 Write \(\log_j\) for the \(j\)-fold iterated logarithm. For every fixed reduced progression \(r\equiv b\bmod R_0\), \(0\le\delta<5/37\) and \(\varepsilon>0\), there is \(c>0\) such that every sufficiently large interval
 \([J,J+J^{1-\delta}]\) contains \(\gg J^{1-\delta-\varepsilon}/\log J\) primes \(r\) in that progression satisfying
@@ -18,7 +18,7 @@ One may choose the fixed progression \(r\equiv3\bmod8\). For \(r>3\) in this cla
 
 ## 1. The nonzero cover
 
-We first establish a covering of a block of multipliers. For any fixed positive integer \(A\) divisible by 2, there is an absolute constant \(C_A\) such that, for large \(x\), a set of primes \(\ell\le C_A x\), \(\ell\nmid A\), with one nonzero residue \(b_\ell\bmod\ell\) at each chosen prime, covers
+We recall and verify the existing covering of a block of multipliers, to make the size and progression constraints in the short-interval transfer explicit. For any fixed positive integer \(A\) divisible by 2, there is an absolute constant \(C_A\) such that, for large \(x\), a set of primes \(\ell\le C_A x\), \(\ell\nmid A\), with one nonzero residue \(b_\ell\bmod\ell\) at each chosen prime, covers
 \[
  1\le k\le L:=\left\lfloor\frac{y+1}{A}\right\rfloor,\qquad
  y=c_0x\frac{\log x\log_3 x}{\log_2 x}
@@ -67,7 +67,7 @@ Finally choose \(a_\ell=0\bmod\ell\) at all other primes \(\ell\le x\) not in th
 
 Reserve primes \(\ell\in(x,C_A x]\) with \(C_A\) sufficiently large; their number exceeds twice this residual size for large \(x\) by the prime number theorem. Each remaining \(k\le L\ll x\log x<x^2\) is divisible by at most one reserve prime. Greedily assign each such \(k\) a distinct reserve prime not dividing it and choose the nonzero class \(k\bmod\ell\) directly. (The fixed \(A\) has no factors in this range.) This repairs the cover everywhere.
 
-Thus the nonzero covering bound is at the modern FGKMT scale \(x\log x\log_3 x/\log_2 x\), not merely the earlier Rankin scale with a squared denominator. We have used the named deep FGKMT theorem and its explicit high-probability construction, not asserted a new proof of their hypergraph sieve.
+Thus the established nonzero covering bound is at the modern FGKMT scale \(x\log x\log_3 x/\log_2 x\), not merely the earlier Rankin scale with a squared denominator. We have used the named deep FGKMT theorem and its explicit high-probability construction, not asserted a new proof of their hypergraph sieve.
 
 ## 2. Make the rank prime, including short intervals
 
@@ -94,4 +94,4 @@ Since \(\delta<5/37=1-\theta\), choose \(\eta>0\) small enough for the validity 
 
 For prime \(r>3\), all prime divisors of \(2^r-1\) have order \(r\); since they are odd they are \(1\bmod2r\). Every primitive factor of \(2^{2^s r}+1\) outside \(2^{2^s}+1\) has order exactly \(2^{s+1}r\), hence also is \(1\bmod2r\). The argument is simply that the order has 2-adic valuation \(s+1\) and odd component either 1 or \(r\). For \(r\equiv3\bmod8\), the seed prime \(r\) is impossible for every \(s\) as noted before (2); LTE then leaves every seed valuation exactly unchanged for all \(s\). Therefore (1) excludes every primitive prime factor below (2), including every actual primitive square owner below that threshold. If the seed itself is squarefree, this excludes **all** square factors below the cutoff, with no inference about larger ones. A hypothetical eventual nonsquarefree cover must still place a true Wieferich owner above (2) on each such prime row (outside any fixed seed).
 
-This generalizes the scale of the earlier classical Rankin construction while remaining a sparse-prime-rank statement; it does not claim the same gap for a positive relative density of prime ranks. Nor does it bound square factors in the exponentially larger range that remains open.
+The new short-interval transfer of the existing modern-scale covering remains a sparse-prime-rank statement; it does not claim the same gap for a positive relative density of prime ranks. Nor does it bound square factors in the exponentially larger range that remains open.
