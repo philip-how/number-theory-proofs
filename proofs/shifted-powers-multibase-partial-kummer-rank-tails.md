@@ -260,3 +260,29 @@ The exponent after \(-1\) is affine in \(\ell\). Its value at \(r\) is negative 
 If no factor is long, \(k\le t^{gr}\). Each factor now offers \(t^{\eta+o(1)}\) possibilities, so there are at most \(t^{r\eta+o(1)}\) possible indices. The inequalities imply \((r+R)\eta/R<1\), since \(m\ge r/R+1\). Choose \((r+R)\eta/R<\gamma_0<1\). For \(k\ge t^{\gamma_0}\), the greedy divisor argument provides \(j\le t^{\gamma_0}\) and \(j\gg t^{\gamma_0-\eta}\); the actual conductor bound is \(O(t^{\gamma_0}\log t)=o(t)\) because this part has \(\log k=O(\log t)\). Equation (6) then gives total block mass \(t^{-1+r\eta-R(\gamma_0-\eta)+o(1)}\), again summable. Remaining \(k<t^{\gamma_0}\) above (7)'s lower bound are handled by section 5. This completes the proof.
 
 This weight optimization still addresses only the specified structured residual indices. It is compatible with, but does not settle, the unrestricted high-index and early-phase obstructions.
+
+
+## 9. Mixed indices: an unbounded-support entropy core and a sparse larger-prime factor
+
+The weighted proof also applies to indices with two types of factors, rather than requiring the entire index to have bounded support size. On a rank dyad let \(t=\log Z\). Suppose every included index admits a factorization \(k=a b\), where \(a\) belongs to a menu of size at most \(t^{q+o(1)}\) with \(\log(2a),P^+(a)\le t^{o(1)}\), and \(b\) has
+\[
+ \omega(b)\le r,\qquad P^+(b)\le t^{\eta+o(1)},\qquad
+                 \log b\le O(t^\beta).
+\]
+All these bounds are uniform over the menu, and \(q\ge0\) is fixed. The two factors need not be coprime, and multiple possible factorizations only overcount the supported primes. An index menu may vary with the rank dyad as in section 4.
+
+It suffices that there exist a positive integer \(m\) with \(Rm>r\) and a fixed \(g\) satisfying
+\[
+ \begin{gathered}
+  m\eta<g<1-\beta,\qquad
+  q+r\beta<g(Rm-r)/(m+1),\\
+  q+r\eta<gRm/(m+1),\qquad
+  q+(r+R)\eta<R .
+ \tag{12}
+ \end{gathered}
+\]
+Under these strict conditions, all the included supporting primes with indices above (7)'s lower cutoff have summable reciprocal ranks.
+
+To prove the assertion apply section 8's long-factor selection to the \(b\) component. If it has at least one long factor, the chosen divisor \(j\mid b\mid k\) and the conductor bound remain valid since \(\log(2a)\le t^{o(1)}\). Summing separately over the \(a\)-menu inserts at most the additional factor \(t^{q+o(1)}\) into (11). The two middle inequalities in (12) make the resulting affine exponent strictly negative at its endpoints, hence throughout. If there are no long factors in \(b\), its short-factor count is at most \(t^{r\eta+o(1)}\); the total number of indices is at most \(t^{q+r\eta+o(1)}\), with \(\log(2k)\le t^{o(1)}\) and \(P^+(k)\le t^{\eta+o(1)}\). Choose \((q+(r+R)\eta)/R<\gamma_0<1\), and select a divisor near \(t^{\gamma_0}\) for \(k\ge t^{\gamma_0}\). Equation (6) gives block harmonic mass \(t^{-1+q+r\eta-R(\gamma_0-\eta)+o(1)}\), again summable. The smaller indices are handled by (7).
+
+The entropy core \(a\) can therefore use the smooth-number families of the one-base note with their explicit entropy coefficient \(q\); the other factor \(b\) may include larger primes. Even this mixed-family result has no control on a generic residual index with no suitable moderate divisor, and gives no conclusion about the actual first phases of huge periods.
