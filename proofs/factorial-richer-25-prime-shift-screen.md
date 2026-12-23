@@ -163,3 +163,5 @@ The first valid internal candidate from the upper 163-bank search (36 base prime
 ```
 
 Exact Python verification checked 1,936,873 internal recurrences. Both independent exterior algorithms reject it at `p=34679,n=9134`; the residue modulo p³ is 18388259196890, which has exact valuation two. This is an additional rejected candidate, not a completed census of the upper 163 bank.
+
+The [lower 163-bank generator](../checks/factorial-rich-163-bank-avx-lower.cpp) completed all 135,142,796 bases with 17,946 extra primes, one bank hit, zero local passes and zero valid new candidates. The [upper generator](../checks/factorial-rich-163-bank-avx-upper.cpp) has 60,514 multipliers. In its first 70,000,000 bases there were four bank hits, one local pass and the single valid candidate displayed above, independently rejected. The remaining 65,142,796 upper-bank bases were outside this completed checkpoint.
