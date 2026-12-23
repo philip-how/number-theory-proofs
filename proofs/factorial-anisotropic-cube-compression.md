@@ -142,3 +142,65 @@ In this full polynomial range the actual square-owner test is exactly
  p^2\mid n!+c\quad\Longleftrightarrow\quad U+c\equiv0\pmod{p^2}.
 \]
 The smoother \(U\) has been assembled only from actual signed rational approximants to the prime factors of \(n!\); there is no unrelated smooth multiplier selected from the whole residue class group. Its numerator and denominator still depend on \(n,p\) and the genuine switch choices. This establishes a sharper target-sensitive reformulation in the actual square depth, not nonvanishing of the resulting rational target.
+
+## 6. Centered factor-bank correction through the full range \(\kappa<7/4\)
+
+A second construction extends exact cube-depth compression further, to \(n\ge p^{4/7+\epsilon}\), without changing the leading optimized rational height coefficient (3). Unlike Sections 2–3, it exploits genuine **grouped factors of the actual factorial**, rather than requiring two approximants to a prime label. The smoothness bound may be enlarged to the larger of the original \(D\) and a second bound \(O(p^\beta)\), for any fixed
+\[
+ \frac47<\beta<\min(1,\frac47+\epsilon).
+\]
+Both bounds are \(o(n)\). We keep the assumptions on \(B,R,T,D,E\) from Section 1, except for the relaxed lower bound on \(n\).
+
+Put \(K=\lfloor p^{1-\beta}\rfloor\), and \(F=\lceil 2p/K\rceil\). For each ordered pair of distinct primes \(k,k'\in[K,2K]\), choose the integer \(q'\) nearest \(p/(2k')\) in the residue class \(p/k'\bmod k\). (The inverse of \(k'\) exists modulo \(k\).) Define \(q=(p-k'q')/k\). Then
+\[
+ kq+k'q'=p,\qquad |q'-p/(2k')|\le k/2\le K .
+\]
+Since \(K^2=o(p)\), both \(q,q'\) are positive and at most \(F=O(p^\beta)=o(n)\). The associated signed quantities
+\[
+ b=k'q',\qquad a=kq=p-b,\qquad w=-b,\qquad v=2w+p=p-2b
+\]
+satisfy \(a,b\asymp p\), \(v\ne0\) because \(p\) is odd, and \(|v|\le4K^2=o(p)\).
+
+Construct a bipartite graph with left labels \(k'\) and right labels \(q'\), retaining an edge whenever this procedure produces that pair. Each distinct prime \(k'\) yields at least \(Kp^{-o(1)}\) distinct right neighbors, because there are \(\gg K/\log K\) possible primes \(k\) and for each \(q'\) those \(k\) must divide the positive integer \(p-k'q'<p\). Here and throughout, the uniform elementary divisor bound proved in Section 2 supplies all \(p^{o(1)}\) factors. Thus there are at least \(K^2p^{-o(1)}\) edges. The left degrees are \(O(K)\) by the interval for \(q'\). The right degrees are
+\[
+ O(1+K^3/p),
+\]
+because any adjacent \(k'\) satisfies \(|2k'q'-p|\le4K^2\), and \(q'\gg p/K\), leaving an interval of length \(O(K^3/p)\) for \(k'\).
+
+Set \(L=\lfloor n/(32K)\rfloor\), which tends to infinity. Select a maximal set of edges subject to capacities \(L\) at each left vertex and one at each right vertex, and let its size be \(M\). Every graph edge has a saturated endpoint, by maximality. At most \(M/L\) left vertices and \(M\) right vertices are saturated, so the degree bounds imply
+\[
+ M\gg \frac{K^2p^{-o(1)}}{K/L+1+K^3/p}
+       \ge p^{m-o(1)},\qquad
+ m=\min(\beta,2-2\beta).
+\]
+Indeed \(K^2/(K/L)\gg n\), \(K^2=p^{2-2\beta+o(1)}\), \(K^2/(K^3/p)=p^{\beta+o(1)}\), and \(n\gg p^\beta\). Also \(M\le F=o(n)\), since the selected right labels \(q'\) are all distinct.
+
+For the selected edges the **actual product** \(W=\prod b=\prod k'q'\) divides \(n!\). For each prime \(\ell\), the distinct right labels divide \(F!\) in product and the left labels divide \(((2K)!)^L\) in product. Hence
+\[
+ v_\ell(W)\le (F+2KL)/(\ell-1).
+\]
+For all sufficiently large \(p\), \(F+2KL\le n/8\). For a prime divisor \(\ell\) of \(W\), \(\ell\le\max(2K,F)=o(n)\), so \(v_\ell(n!)\ge\lfloor n/\ell\rfloor\ge n/(2\ell)\), whereas the preceding bound is at most \(n/(4\ell)\). Other primes contribute zero to \(W\). This proves the divisibility claim without supposing an independent set of arbitrary smooth residue multipliers.
+
+Factor the actual integer \(n!/W\). For every prime label \(\ell\le D\) keep it unchanged and for each label \(\ell>D\) use the one circular-gap approximant in Section 2, with its actual residual multiplicity in \(n!/W\). Multiply the resulting signed rational by all the baseline factors \(b\), giving \(U_0\), and let \(Q_0=n!/U_0\in1+p\mathbb Z_p\). Independently for each selected edge one may **replace its reserved actual factor** \(b\) by \(-a=b-p\). This multiplies \(U_0\) by \(1+p/w=(w+p)/w\), where \(w=-b\), and divides \(Q_0\) by that same unit. The denominator and numerator remain \(p\)-units; the inserted factor \(-a=-kq\) and retained factor \(b=k'q'\) are both smooth with bound \(F\).
+
+It remains to show that these actual choices can cancel the complete principal correction modulo \(p^3\). As in (6),
+\[
+ d(w)=p^{-1}\log(1+p/w)\equiv 2/v\pmod{p^2}.
+\]
+Each signed integer \(v\) occurs for at most \(p^{o(1)}\) edges: it fixes \(b=(p-v)/2\), for which the number of factorizations \(b=k'q'\) is at most \(\tau(b)\). Choose a fixed real \(\delta\) with
+\[
+ \max(0,2-2\beta-m)<\delta<m/2 .
+\]
+Such a choice exists: if \(\beta\ge2/3\), then \(m=2-2\beta>0\); if \(4/7<\beta<2/3\), then \(m=\beta\) and \(2-3\beta<\beta/2\).
+
+Fix any nonzero frequency \(t\) modulo \(p^2\), represented by \(1\le t<p^2\). If \(\|td(w)/p^2\|\le p^{-\delta}\), then a centered integer representative \(z\) has \(|z|\le p^{2-\delta}\) and
+\[
+ vz=2t+jp^2,\qquad |j|\ll K^2p^{-\delta}+2 .
+\]
+The right-hand side is nonzero and has magnitude \(O(p^4)\). Uniform divisor counting, followed by the multiplicity bound, gives at most
+\[
+ (K^2p^{-\delta}+1)p^{o(1)}=o(M)
+\]
+concentrated edges, uniformly at all frequencies, including imprimitive ones. Bernoulli selection and Fourier inversion exactly as in Section 3 therefore bound each nontrivial characteristic factor by a product \(\exp(-cMp^{-2\delta})\), superpolynomially small because \(m>2\delta\). Some subset realizes the **actual** target \(p^{-1}\log Q_0\bmod p^2\). The corresponding switched rational \(U\) has \(p^{-1}\log(n!/U)\equiv0\bmod p^2\), hence \(U\equiv n!\bmod p^3\).
+
+The unreduced numerator of \(U\) has the bound in (2) with an additional \(M\log p=o(n\log n)\), accounting for all retained or switched factors of magnitude \(<p\), because the residual factorial multiplicities never exceed the original ones. The denominator bound in (2) holds unchanged. Thus (3), with its same optimum, now holds for every fixed \(\kappa\in[1,7/4)\). Smoothness is bounded by \(\max(D,F)\), still \(o(n)\), and switching only uses the explicit reserved factors of the factorial. This is exact actual cube-depth rational compression with unchanged leading height coefficient, not a nonvanishing theorem for the resulting rational target \(U+c\).
