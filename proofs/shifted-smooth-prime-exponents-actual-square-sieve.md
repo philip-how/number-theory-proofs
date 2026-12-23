@@ -343,3 +343,33 @@ These bounds are uniform in fixed \(M\) and in \(p\); constants may depend on th
 The larger ordinary deletion and the weighted log-power common-Wieferich deletion from section 6 apply to this unchanged scale, as does the added fixed-\(M\) rank-summable family transfer. For the latter, write \(R=Q/M\), a squarefree product of the distinct slot primes. With \(d_0=d/\gcd(d,M)\), the gain in \(1/\varphi(d_0/\gcd(d_0,R))\) is at most \(\gcd(d_0,R)\). A selected prime dividing \(d_0\) loses its reciprocal \(1/(m_i-1)\) but gains at most a factor \(m_i\), so its slot sum is bounded by a constant: for \(d\le X^\xi\) at most \(\xi/a_i\) possible primes of slot \(i\) divide \(d_0\). Sum over which of the finitely many slots divide \(d_0\); the remaining slot sums have their usual bounded harmonic weights. The result is \(O_{\{a_i,b_i\},\xi}((f(M)/M)/\varphi(d_0))\), just as in section 6. Thus any added family with summable reciprocal rank totient can be cleared above a fixed extra lower rank cutoff chosen after \(M\), with its power-saving superlinear endpoint as before. The common-Wieferich families satisfying (1) and their weighted log-power large-rank improvements have no such extra lower cutoff.
 
 Every remaining actual square owner on these constructed prime exponents has \(\ell_c/k=\gcd(d,n+1)\) and \(P^+(\ell_c/k)\le X^{\beta_2}\). In particular (16) can also be applied for any fixed lower-\(e\) threshold \(e\ge X^a\), \(a>0\), whether or not a selected slot prime divides \(d\); the raw estimate only uses the size of \(e\) and exact anchor order. As before, the theorem is a simultaneous smoothness and square-screen statement about specified actual owner families, not an unrestricted squarefree-infinitude theorem.
+
+
+
+## 8. An explicit increasing small-prime screen
+
+The triply well-factorable construction is also uniform enough to let the small-prime cutoff grow. Fix \(\kappa>0\), set \(P_0=\lfloor\kappa\log\log X\rfloor\) and now take
+\[
+                  M_X=\operatorname{lcm}(1,2,\ldots,P_0).
+\]
+Every prime \(p\le P_0\) satisfies \(p(p-1)\mid M_X\), since its two coprime factors each divide \(M_X\). The prime number theorem gives \(\log M_X=\psi(P_0)=(1+o(1))P_0\), hence \(M_X=(\log X)^{\kappa+o(1)}\). The construction of section 7 therefore works with this variable modulus: its additional item has log size \(o(1)\) in the factorability packing, all prime slots are greater than \(M_X\), and the signed AP error of the named triply well-factorable theorem is uniform over such weights. Taking its logarithmic error exponent sufficiently large beats the main count
+\[
+        \frac{Xf(M_X)}{M_X\log X} H_*=
+                     X/(\log X)^{1+\kappa+o(1)} .
+\]
+The smoothness upper sieve, exact tuple factorization, and bounded multiplicity remain unchanged. Also the ordinary tails and summable-anchor common-Wieferich tails in the weighted actual square sieve now tend to zero as \(P_0\to\infty\), with constants uniform in \(M_X\); the BT modulus slack is still fixed since \(M_X=X^{o(1)}\).
+
+Consequently, for either smoothness threshold of section 7 and every fixed \(\epsilon>0\), there are at least \(X/(\log X)^{1+\kappa+\epsilon}\) prime exponent rows \(X<n\le2X\) for sufficiently large \(X\) on which \(n+1\) is \(X^{\beta_2}\)-smooth, **every prime \(p\le\kappa\log\log X\)** is screened at square depth for both signs, and the following actual owner screens hold simultaneously:
+\[
+ \begin{array}{ll}
+ p\le X/(\log X)^{\kappa+\epsilon} & \text{ordinary},\\
+ pd\le X^{5/3}/(\log X)^{5\kappa/3+\epsilon} & \text{ordinary},\\
+ pd\le X^2/(\log X)^{2\kappa+\epsilon} &
+      \text{ordinary in the moderate-index menu}.
+ \end{array}
+\]
+To verify the larger endpoints, the same recurrence tail (11) is still power-negligible, and each displayed endpoint prime count is \(o(X/(\log X)^{1+\kappa+o(1)})\) by the respective prime, rank-two and moderate Kummer bounds. All prescribed common-Wieferich families satisfying the anchor-tail condition (1) are still screened for \(d\le X^\xi\), \(\xi<1-\Theta_+\), without a separate height bound. If a family also satisfies (14) with \(\Delta>\kappa\), the high-rank BT sum is \(o(X/(\log X)^{1+\kappa+o(1)})\) and the horizon extends to \(d\le X(\log X)^{\Delta-\kappa-\epsilon}\) when \(0<\epsilon<\Delta-\kappa\). The shrinking progression in this section does not have fixed positive density, so the resulting explicit count is logarithmically smaller than the fixed-progression result.
+
+For an additional common-Wieferich family with power-saving supporting rank count (13), the fixed-modulus rank-compression calculation of section 7 loses at most the factor \(M_X\) relative to its tuple weight. The tail \(\sum_{d>D_0}1/\varphi(d)\ll D_0^{\rho-1+o(1)}\) compensates that loss if \(D_0=(\log X)^A\) for any fixed \(A>\kappa/(1-\rho)\). Thus these same rows can also clear the additional family above the growing rank cutoff \(D_0<d\le X^{1/\rho-\epsilon}\), by the small-rank weighted bound and the power-saving raw large-rank deletion. This does not screen that family at all ranks below \(D_0\), except the universal explicitly small-prime screen and any other menu already covered.
+
+No growing modulus beyond this polylogarithmic range is claimed: the signed mean-value error used in the construction supplies arbitrary logarithmic savings, not arbitrary power savings relative to a much sparser progression.
