@@ -134,3 +134,28 @@ The paired lattice is a global exact constraint on all actual owner–quotient p
 ## 7. Exact finite checks
 
 The [rational-arithmetic checker](../checks/factorial-full-unit-lattice.cjs) implements the explicit triangular basis, exact leading-vector linear dependence, degree reduction, formal coefficient checks, and integral evaluation modulo \(F^t\) by BigInt modular exponentiation, including negative weights. It ran 1,260 exact evaluated-column congruence checks: six distinct gcd-one signed or unsigned menus, \(1\le t\le15\), and four composite values \(F=4,12,120,5040\). All degree sums, formal coefficient checks, and actual-unit congruences passed. For example, with \(\mathbf d=(6,3,2)\), \(t=8\) the computed degrees are \((2,2,3)\); with \(\mathbf d=(6,-6,3,-3,2,-2)\), \(t=13\) all six degrees equal 2. Empirically all six tested menus had only degrees \(\lfloor(t-1)/h\rfloor\) and \(\lceil(t-1)/h\rceil\). No universal balanced-degree claim is made; the finite module algorithm, not the experiments, determines the exact profile in (1).
+
+## 8. Balanced profile through the second complete depth range (all distinct real nonzero directions)
+
+The balanced degree profile can be proved explicitly for \(h+1\le t\le 2h+1\), including signed menus. The argument works for distinct nonzero **real** \(d_i\) at the formal rank step; the lattice application has integer \(d_i\).
+
+Consider the \(2h\) coefficient rows of degrees \(1,\ldots,2h\) of the \(2h\) series
+\(\log(1+d_iX)\) and \(X\log(1+d_iX)\), \(1\le i\le h\). We claim the square matrix is nonsingular.
+
+Otherwise take a nonzero left-kernel vector, absorb the alternating signs in the logarithm coefficients, and write it as \(v_0,\ldots,v_{2h-1}\). The columns of the first and second types express respectively that the two polynomials
+\[
+ P_0(x)=\sum_{k=0}^{2h-1}\frac{v_k}{k+1}x^{k+1},
+ \qquad
+ P_1(x)=\sum_{k=1}^{2h-1}\frac{v_k}{k}x^k
+\]
+both vanish at every \(d_i\). Both also vanish at 0. Their differential relation is
+\(P_0'(x)=v_0+xP_1'(x)\).
+The polynomial \(P_1\) cannot vanish identically: otherwise all \(v_k=0\) for \(k\ge1\), and \(P_0=v_0x\) at any nonzero \(d_i\) forces \(v_0=0\).
+
+Order the \(h+1\) distinct real nodes \(d_i,0\). On each of the \(h\) intervals \(I\) between consecutive nodes, integrate the differential relation and use \(P_0=P_1=0\) at both endpoints. Integration by parts gives
+\[
+                 \int_I P_1(x)\,dx = v_0 |I|. \tag{8}
+\]
+If the vector is complex, a nonzero real or imaginary part is a nonzero real kernel vector, since the original matrix is real. So we may use signs. If \(v_0=0\), the nonzero real polynomial \(P_1\) must take both signs on every interval (it cannot vanish identically on a nonempty interval), giving at least one interior zero in every interval besides the \(h+1\) node zeros. This is at least \(2h+1\) distinct zeros. If \(v_0\ne0\), select one point of the sign of \(v_0\) inside each interval using (8). Between two successive selected points there is a node zero. Their signs are equal, so the total multiplicity of zeros between them is even and at least two. The two extreme nodes are further zeros not counted in those gaps. Thus there are at least \(2(h-1)+2=2h\) zeros counted with multiplicity. Both cases contradict \(\deg P_1\le2h-1\). The coefficient matrix is nonsingular.
+
+At \(t=2h+1\), this excludes every nonzero formal relation of degree at most one; every reduced basis degree is at least 2. Their sum is \(2h\), so all \(h\) degrees are exactly 2. For \(h+1\le t\le2h+1\), nesting \(\mathcal K_{2h+1}\subseteq \mathcal K_t\subseteq\mathcal K_{h+1}\) and the predictable-degree rank characterization show that the minimum degree is at least 1 and the maximum at most 2. The sum of degrees now determines all multiplicities: exactly \(t-h-1\) degrees equal 2, and \(2h+1-t\) equal 1. In combination with Section 5, the balanced profile is therefore universal **through \(t=2h+1\)**, and the lattice minima in that whole range are specified by (1). Larger depths still use the exact finite module reduction; no universal closed formula is asserted there.
