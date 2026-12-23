@@ -265,3 +265,146 @@ The same partial summation, restricted to any fixed band \(u\le a=\log\log p/\lo
            \min\left(\frac1r,\frac{1-a}{r-1}\right)\frac{da}{a^2}.
 \]
 The omitted lower boundary remains nonpositive and the upper boundary is \(o(1)\) after normalization, uniformly for \(a\ge1/3\). With finite \(L_{c,r}\), the same estimate on shrinking bands, together with the low-height contribution, shows that owners with \(a\le1/3+o(1)\) or \(a\ge1-o(1)\) hit only \(o(N)\) rows in the dyad. In particular the upper endpoint integral decreases quadratically with \(1-u\) when \(u\ge1/r\). This additional height-band restriction is also conditional on the actual support bound.
+
+
+## 6. Unconditional improvement by adjacent and iterated contact gaps
+
+One can improve the unconditional coefficient \(2/r\) in the actual-support criterion, using divisibility of **two adjacent consecutive products** and the [Erdős–Selfridge theorem](https://projecteuclid.org/journals/illinois-journal-of-mathematics/volume-19/issue-2/The-product-of-consecutive-integers-is-never-a-power/10.1215/ijm/1256050816.pdf) that a product of at least two consecutive positive integers is not a perfect power. No abc input is needed.
+
+Define on \(0\le\beta\le1\) the continuous functions
+\[
+ A_0(\beta)=1,\qquad
+ A_{j+1}(\beta)=A_j(\beta)+
+       \max\{A_j(\beta),1+\beta A_j(\beta)\},\qquad
+ g_j(\beta)=A_j(\beta)/2^j
+\]
+for integers \(j\ge0\), and the constants
+\[
+                 C_j=\int_{1/3}^{1}\frac{d\beta}{\beta^2g_j(\beta)} .
+ \tag{12}
+\]
+Each \(g_j\) is nondecreasing in \(\beta\), piecewise polynomial and Lipschitz for fixed \(j\); the sequence is nondecreasing in \(j\) and \(1\le g_j\le2\). Thus \(C_*=\inf_{j\ge0} C_j\) exists. The following sharper implication holds for the same true exterior support \(W_{c,r}\) and critical limsup \(L_{c,r}\) of the preceding sections:
+\[
+ \limsup_{X\to\infty}\frac{\#\{X\le n<2X:
+            \exists p>n,\ p^r\mid n!+c\}}{X}
+             \le \min(1,C_*L_{c,r}/r).
+ \tag{13}
+\]
+The same upper natural density bound holds for exterior depth-\(r\) contacts. For \(r\)-power-free fixed \(c\), these are precisely the possible depth-\(r\) obstructions on sufficiently large rows, so the complementary \(r\)-power-free rows have lower natural density at least \(\max(0,1-C_* L_{c,r}/r)\).
+
+In particular \(g_1(\beta)=1+\beta/2\), and
+\[
+ C_1=2-\tfrac12\log(7/3),\qquad
+ C_1/2=1-\tfrac14\log(7/3)<0.789 .
+\]
+Taking more levels gives a strictly stronger bound: the exact finite arithmetic certificate below gives \(C_8/2<0.77234\). Thus, without any abc input, for the squarefree case it would already suffice to know \(L_c<1/0.77234\) to obtain positive squarefree density. This is again an implication from the actual support count, not an unconditional upper bound on that count.
+
+### Two adjacent blocks of actual contacts
+
+Fix a prime \(p>n_2\) with three true depth-\(r\) contacts \(n_0<n_1<n_2\) in \(X\le n<2X\). They need not be successive contacts. Let
+\[
+ h=n_1-n_0,\quad k=n_2-n_1,\qquad
+ R=\prod_{n_0<i\le n_1}i,\qquad S=\prod_{n_1<i\le n_2}i.
+\]
+Both \(R,S\equiv1\bmod p^r\) by cancelling the unit factorial at the start of each interval (and \(p\nmid c\) at these exterior contacts). In particular \(p\nmid G=\gcd(R,S)\). Also \(R\ne S\), for if they were equal their concatenated product \(RS=R^2\) would be a square product of \(h+k\ge2\) consecutive positive integers, contrary to the Erdős–Selfridge theorem. Therefore \(p^r\mid(R-S)/G\ne0\).
+
+Each consecutive product of \(b\) positive integers is divisible by \(b!\), by the usual binomial coefficient identity. Consequently \(G\) is divisible by \(\min(h,k)!\). Taking absolute values and logarithms gives
+\[
+          r\log p\ \le\
+       \max(h,k)\log(2X)-\log(\min(h,k)!).
+ \tag{14}
+\]
+The subtraction of this actual common factorial height is essential.
+
+As in the preceding sections write \(u=\log p\) and restrict for the large-prime contribution to \(u_0=X^{1/3}<u\le U=r^{-1}\log((\lfloor2X\rfloor)!+|c|)\). Put
+\[
+             a=\frac{r u}{\log(2X)},\qquad
+             \tau=\frac{\log a-1}{\log(2X)}.
+\]
+Every gap between two true contacts is at least \(a\) by the single transfer-product bound (A3), which is unconditional. In this prime-height range \(a\to\infty\) uniformly and \(0\le \tau<1\) for large \(X\) (indeed \(a\le2X+o(1)\)). The elementary inequality \(\log(b!)\ge b\log b-b\) for integers \(b\ge1\), applied to \(b=\min(h,k)\ge a\), gives from (14)
+\[
+             \max(h,k)/a\ \ge\ 1+\tau\,\min(h,k)/a .
+ \tag{15}
+\]
+Thus the relation holds for *any two adjacent blocks* of consecutive physical contact gaps, of arbitrary positive lengths, since their endpoints are true contacts.
+
+### Hierarchical spacing
+
+List all the true contacts at this prime in increasing order, and regard their adjacent gaps as a sequence. By induction on fixed \(j\), every block of \(2^j\) consecutive gaps has total length at least \(a A_j(\tau)\). At \(j=0\) this is the single-gap bound \(h\ge a\). If the two halves of a block have normalized lengths \(x,y\), they are each at least \(A_j(\tau)\). By (15), their sum is at least
+\[
+   \min(x,y)+\max\{\min(x,y),1+\tau\min(x,y)\}
+                           \ge A_{j+1}(\tau).
+\]
+This proves the induction. In particular partitioning the contact gaps into disjoint blocks of \(2^j\) consecutive gaps gives the fixed-prime count
+\[
+               J_p\le 2^j+\frac{X\log(2X)}{r u g_j(\tau)} .
+ \tag{16}
+\]
+The additive term accounts for the initial row and the final incomplete block. Here and below \(j\) is fixed as \(X\) tends to infinity, so the additive constant is harmless.
+
+For completeness, the recurrence \(A_{j+1}\ge2 A_j\) yields \(g_{j+1}\ge g_j\). Also \(A_{j+1}\le2 A_j+1\) for \(0\le\beta\le1\), giving \(A_j\le2^{j+1}-1\) and hence \(g_j<2\). Monotonicity in \(\beta\) and fixed-\(j\) Lipschitz bounds follow directly by induction under the maximum of these finitely many polynomial branches. Thus the stated properties of \(C_*\) follow by dominated convergence; we do not need uniform derivative bounds in \(j\).
+
+### Partial summation with the improved weight
+
+Assume \(L=L_{c,r}<\infty\); otherwise (13) is trivial. The primes \(u\le u_0=X^{1/3}\) account for \(o(X)\) rows by the ordinary fibre estimate, exactly as in (5). The additive \(2^j\) terms in (16) sum to \(O_j(W_{c,r}(e^U))=o(X)\) for fixed \(j\). Let \(M(u)=W_{c,r}(e^u)\) and define
+\[
+           w_j(u)=\frac{1}{u g_j(\tau(u))}.
+\]
+This is positive and nonincreasing. With \(g'_j\) interpreted almost everywhere,
+\[
+       -w'_j(u)=\frac{1}{u^2 g_j(\tau)}
+            +\frac{g_j'(\tau)}{u^2\log(2X)g_j(\tau)^2}.
+\]
+Stieltjes partial summation, dropping the nonpositive lower boundary, bounds \(\int_{(u_0,U]}w_j\,dM\) by
+\[
+                  w_j(U)M(U)+
+               \int_{u_0}^U M(u)(-w'_j(u))\,du .
+\]
+The upper boundary is \(O((\log U)^{-2})\). For every fixed \(\varepsilon>0\), \(M(u)\le(L+\varepsilon)u/(\log u)^2\) throughout this range for all large \(X\). As \(g'_j\) is bounded for fixed \(j\), its term in the integral is \(O_{j,L,\varepsilon}((\log X)^{-2})\), negligible after multiplication by \(\log(2X)\) in (16). For the main term set \(\beta=\log u/\log X\). The interval for \(\beta\) has endpoints \(1/3,1+o(1)\), and
+\[
+     \tau(u)=\frac{\log u-\log\log(2X)+\log r-1}{\log(2X)}
+                          =\beta+o(1)
+\]
+uniformly. It follows by continuity and boundedness that the contribution of the spacing terms in (16), divided by \(X\), is at most
+\[
+ \frac{L+\varepsilon}{r}
+     \frac{\log(2X)}{\log X}
+        \int_{1/3}^{\,1+o(1)}
+                \frac{d\beta}{\beta^2g_j(\tau(u))}
+     +o(1)
+                  =\frac{(L+\varepsilon)C_j}{r}+o(1).
+\]
+Taking the dyadic limsup and then \(\varepsilon\downarrow0\) proves (13) with \(C_j\) for every fixed \(j\). Taking their infimum gives \(C_*\). As previously, uniform dyadic bounds transfer to natural density by summing dyadic intervals.
+
+### An exact numerical certificate
+
+The formula for \(C_1\) follows by splitting
+\[
+ \frac1{\beta^2(1+\beta/2)}
+       =\frac1{\beta^2}-\frac1{2\beta}
+                         +\frac1{4(1+\beta/2)}
+\]
+and integrating over \([1/3,1]\).
+
+For a stronger finite bound on \(C_*\), the integrand in (12) is nonincreasing, since \(g_j\) is positive and nondecreasing. Its left Riemann sum on the uniform subdivision with \(N_0\) cells gives a rigorous upper bound; rounding each rational summand **up** to the next multiple of \(1/Q_0\) preserves this. The following exact integer arithmetic certifies \(C_8/2<0.77234\) with \(N_0=8192,Q_0=10^9\). At cell \(i\) the left endpoint is \(\beta=(N_0+2i)/(3N_0)=b/d\); the recurrence represents \(A_j=a/e\) and computes the integrand rationally as \(d^2e\,2^j/(b^2a)\).
+
+~~~javascript
+const N0=8192n, d=3n*N0, Q0=10n**9n, j=8;
+let sum=0n;
+for(let i=0n;i<N0;i++){
+  const b=N0+2n*i;
+  let a=1n,e=1n;
+  for(let k=0;k<j;k++){
+    const u=d*a,v=d*e+b*a;
+    a=u+(u>v?u:v);
+    e*=d;
+  }
+  const num=Q0*d*d*e*(1n<<BigInt(j)),den=b*b*a;
+  sum+=(num+den-1n)/den;
+}
+// Half the upper left sum is sum/(3*N0*Q0).
+if(sum!==18980881213354n) throw Error("unexpected sum");
+if(sum*100000n>=77234n*(3n*N0*Q0)) throw Error("not below .77234");
+~~~
+
+No numerical claim about the exact limiting value of \(C_*\) is required or made. This hierarchy gives a uniform improvement of the actual exterior support density criterion solely from true prime-power contacts and consecutive-product arithmetic; it does not bound the support function itself or establish squarefree infinitude.
