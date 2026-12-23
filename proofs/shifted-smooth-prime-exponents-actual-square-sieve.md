@@ -432,3 +432,66 @@ For comparison one may keep the small-prime screen \(M\) fixed instead, chosen a
  pd\le o(X^2(\log X)^2)\quad\text{(moderate residual indices)}.
 \]
 Thus there is a fixed positive lower relative density of actual integer exponents with arbitrarily small fixed smoothness exponent \(\beta_3>0\) for \(n+1\), arbitrary fixed small-prime screens for both signs, the indicated ordinary owner screens, and the summable-anchor common-Wieferich screen \(d\le X^{\xi_3}\). This variant keeps the density but gives only a fixed small-prime screen, whereas the preceding logarithmically growing screen gives a smaller, explicit count. Neither controls the full high owner tail.
+
+
+## 10. Subpower-smooth successors with moving small-prime clearance (unconditional)
+
+Put \(L=\log X\), and choose a positive function \(Y=Y(X)\) such that
+\[
+\sqrt{L\log L}=o(Y),\qquad Y=o(L).
+\]
+For example \(Y=L^{2/3}\) works. Fix \(0<\kappa<1/3\), and let \(\epsilon>0\) be fixed. There are at least
+\[
+X\exp(-(\kappa+o(1))Y)
+\]
+distinct integers \(n\in[X,2X]\) simultaneously satisfying:
+
+* \(P^+(n+1)\le \exp(Y)\), and neither \(2^n+3\) nor \(2^n-3\) has a square owner \(p\le\kappa Y\).
+* Neither has an **ordinary** square owner (i.e., base-two non-Wieferich) in any of the following three ranges:
+\[
+p\le X e^{-(\kappa+\epsilon)Y},\quad
+pd\le X^{5/3}e^{-(5/3)(\kappa+\epsilon)Y},\quad
+pd\le X^2e^{-2(\kappa+\epsilon)Y}\ \text{if } k\le(\log d)/(\log\log d)^B
+\]
+where \(d=\operatorname{ord}_p(2)\), \(k=(p-1)/d\), and any fixed \(B>1\) as in the previously established moderate-index estimate (bounded \(d\) excluded from this last condition).
+* For any prescribed fixed family of common Wieferich supporting primes with \(\sum 1/b<\infty\), \(b=\operatorname{ord}_p(\mp6)\) for the corresponding sign, neither has a square owner from that family with \(d\le e^{\xi Y}\), where \(\xi\) is any fixed number less than \(1\). The family may be different for the two signs.
+* Every remaining actual square owner has \(P^+(d/b)\le e^Y\).
+
+In the third assertion we may choose a common auxiliary \(\lambda\) with \(\max(3\kappa,\xi)<\lambda<1\); hence the construction works for each prescribed \(\xi<1\). These are restricted actual-row statements, not full squarefreeness.
+
+**Growing slot construction.** Set \(P_0=\lfloor\kappa Y\rfloor\), \(M=\operatorname{lcm}(1,\ldots,P_0)\); the prime number theorem gives \(\log M=(\kappa+o(1))Y\). Pick an auxiliary constant \(\lambda\) as above, and write
+\[
+A=L-\log M-\lambda Y,\qquad
+r=\left\lceil \frac{A}{Y-\log2}\right\rceil,\qquad
+\log z=A/r.
+\]
+For sufficiently large \(X\), \(A>0\), \(r\sim L/Y\), \(\log z=(1-o(1))Y\), \(2z\le e^Y\), \(r=o(Y)\), and \(r\log L=o(Y)\). Take an unordered product of \(r\) distinct primes \(m_i\in(z,2z]\) and put \(Q=M\prod_i m_i\). These encode distinct \(Q\)'s, since the slots are above \(P_0\). Uniformly,
+\[
+\log Q=L-\lambda Y+O(r),\qquad Q\le X e^{-\lambda Y+o(Y)}.
+\]
+If \(n\in[X,2X]\), \(Q\mid n+1\), then \((n+1)/Q\le 3e^{\lambda Y}<e^Y\); hence \(n+1\) is \(e^Y\)-smooth.
+
+Let \(H=\sum_{z<q\le2z,\ q\ \mathrm{prime}}1/q\sim\log2/\log z\), and let \(E_r\) be the \(r\)-th elementary symmetric sum of these reciprocals. In the ordered sum \(H^r\), the fraction of weight having any repeated slot prime is at most
+\[
+\binom r2 \frac{\sum_{z<q\le2z}q^{-2}}{H^2}\ll\frac{r^2}{zH}=o(1).
+\]
+Thus \(E_r=(1+o(1))H^r/r!\), and \(\log E_r=-O(r\log L)=o(Y)\). Summing the exact progression counts gives
+\[
+S:=\sum_Q \#\{X\le n\le2X:Q\mid n+1\}
+=(1+o(1))(X/M)E_r=X e^{-(\kappa+o(1))Y}.
+\]
+Indeed the total \(O(1)\) endpoint error per \(Q\) is bounded by \(O(Q_{\max}\sum_Q1/Q)=o(S)\). Each individual \(n\) has at most \(\log(2X+1)/\log z=O(r)\) distinct slot prime divisors, so occurs in at most \(2^{O(r)}=e^{o(Y)}\) of these pairs.
+
+The congruence \(n\equiv-1\pmod M\) clears all \(p\le P_0\) from both signs: for odd \(p\le P_0\), \(\varphi(p^2)=p(p-1)\mid M\), and doubling the two residues gives respectively \(7,-5\), neither divisible by an odd prime square. The prime two never divides either odd value, and three cannot be a supporting prime.
+
+**Actual square deletion.** For any surviving odd supporting prime \(p\), reduction modulo \(p\) gives \(2^{n+1}\equiv\mp6\), hence
+\[
+b=d/\gcd(d,n+1),\quad b\mid d/\gcd(d,Q).
+\]
+In particular \(P^+(d/b)\le e^Y\). In the ordinary case the square phase is one residue modulo \(T=pd\), when it exists. Choose \(3\kappa/2<\delta<\lambda/2\). For \(P_0<p\le e^{\delta Y}\), one has \(p\nmid Q\): it is above \(P_0\) and below the smallest slot prime \(z\). Thus \(T/\gcd(T,Q)\ge pb\) and \(QT\le X e^{-(\lambda-2\delta+o(1))Y}<X\). Compatibility or lack thereof gives at most \(2X/(Qpb)\) pairs per \(Q,p\). Summing over all \(Q,p\), the fraction lost is at most a constant times \(\sum_{p>P_0}1/(pb)=o(1)\), since \(b\gg\log p\) and \(\sum_p1/(p\log p)\) converges. This is a pair count, so no multiplication by a slot multiplicity is necessary.
+
+Similarly a common Wieferich supporting prime has square period \(d\), when the phase exists. For the fixed family in the third assertion and \(d\le e^{\xi Y}\), \(Qd<X\) and \(d/\gcd(d,Q)\ge b\). The lost pair fraction is \(O(\sum_{p>P_0}1/b)=o(1)\). This treats both signs by a union bound. The remaining distinct rows still number \(X e^{-(\kappa+o(1))Y}\).
+
+For larger ordinary primes we use the earlier rank-two supporting-prime reciprocal estimate \(\sum_{p>Z}1/(pd)\ll Z^{-2/3}/\log Z\). The recurrence terms from all \(p>e^{\delta Y}\) delete at most \(O(Xe^{-2\delta Y/3})=o(Xe^{-(\kappa+o(1))Y})\) distinct rows. To the recurrence terms add the first-phase endpoint counts: at most one per supporting prime, at most \(\pi(P)\) for \(p\le P\); the earlier rank-two count for periods \(pd\le W\) is \(O(W^{3/5}/\log W)\); the earlier moderate-index count for periods \(pd\le W\) is \(O(\sqrt{W}/\log W)\) for the stated \(B>1\). Inserting the three displayed horizons makes each endpoint cost \(O(Xe^{-(\kappa+\epsilon)Y})\), negligible compared with the surviving distinct count. This completes the proof.
+
+The construction uses only the PNT, the extremal slot weight, and the prior actual-phase/support-prime bounds in this note and its linked proofs. It neither relies on primes in progressions at a growing level nor asserts that the selected \(n\) itself is prime. It gives one family of near-full power cardinality with a subpower-smooth successor and simultaneous actual-owner restrictions. Unrestricted early singleton ordinary owners and common Wieferich owners remain.
