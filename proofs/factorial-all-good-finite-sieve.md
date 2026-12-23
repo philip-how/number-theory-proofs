@@ -471,3 +471,13 @@ Together with the previously known primes 71360495761, 170352479370891743 and th
 ```
 
 Their exact product is the stated residual. Together with the known prime 73048074602319587 and the small factors, these complete row 103. The [103-row static ECPP certificate](../checks/factorial-c138639817875610655890691436317-rows-103-ecpp.gp) independently verifies all rows 1 through 103 for the same fixed shift, with 380 distinct row primes, 289 stored primality certificates, and permanent internal-prime clearance. Exact Python product/distinctness checks and the complete PARI/GP 2.17.2 verifier passed; the committed checker was read back byte-for-byte. SHA-256 `9026292d8eddadd6272a093ddecca1fbeb2440c28db961ff5f78b725c5f77466`. Row 104 has the unresolved 114-digit residual `261394129002849960467761789772123962423230986985930640139223687384343564283468284897674791877707598456068607186227`. This is an exact finite certificate, not a claim of infinitude or global maximality.
+
+
+**Extension to 104 consecutive squarefree rows (23 December, 06:30 UTC pass).** CADO-NFS factored the remaining 114-digit composite in row 104 after 11,427,810 raw relations (8,527,708 unique, 62,718 free relations; positive purge excess 155), merging to a 431,224-row matrix of 43,427,898 nonzero entries. The two prime factors of its residual are
+
+```
+10039606535746174952737070197076694795409432337223106057
+26036292166645386505763755760249873605589594675926999582811
+```
+
+Their exact product is the stated remaining composite. Together with the previously known prime 11272738027818182383673 and the small factors, they give the complete squarefree row. The [104-row static ECPP certificate](../checks/factorial-c138639817875610655890691436317-rows-104-ecpp.gp) verifies every row 1 through 104 at the unchanged fixed shift, 385 distinct row primes, 292 stored primality certificates, and permanent internal-prime clearance. Python exact products and distinctness and full PARI/GP 2.17.2 script verification passed; the committed checker was read back byte-for-byte. SHA-256 `148f327057e7b98fdc7af1ee955d0512a4c59c095d502fecc46086d84b85b284`. Row 105 awaits complete factorization of its 108-digit residual `356809583292061053583428830461488673932669512055599541895045712905676080861520688747105592799529035395241989`. This is an exact finite certificate, not an infinitude or global record claim.
