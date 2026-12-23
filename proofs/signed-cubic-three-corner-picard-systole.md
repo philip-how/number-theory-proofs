@@ -170,3 +170,56 @@ All errors above are uniform in $\nu,\lambda$ and the allowed prime scale. Minim
 ## Limit
 
 The formula is a full leading-order computation of the conductor-avoiding norm systole of every nonidentity kernel class, on these actual cube-free rows. It confirms the high cost of avoiding the actual square owner from the order-theoretic side. It does not give an obstruction to the existence of $p^2\mid q^3+3s$; the same classes retain conductor-supported invertible representatives of norm $p^3$.
+
+## Extension to every dyadic color
+
+The same asymptotic holds without $3\mid N$, with the following exact changes of constants and residues. Use
+$$
+F=2^N,\quad u=3\lceil N/3\rceil-N,\quad q=2^{\lceil N/3\rceil},\quad
+C=3s2^u,\quad\kappa=2^{\mathbf1_{u=2}},\quad D=\kappa p.
+$$
+Thus $\theta^3=q^3+C$, $q^3=2^u F$, and the order saturated at the dyadic prime is $R=\mathbb Z+\mathbb Z\theta+\mathbb Z\theta^2/\kappa$. The maximal integral basis is $1,\theta,\theta^2/D$. Retain the hypotheses of cube-free $S=F+3s$, singleton square owner $p^2\Vert S$, and $p=q^{o(1)}$. For every $\nu\in\mathbb F_p^\times$ now let $a_\nu,b_\nu$ be the least absolute residue magnitudes of $\nu,\nu q/\kappa$ modulo $p$, and $c_\nu$ the least absolute integer magnitude congruent to $\nu q^2/\kappa$ modulo $p$ and not divisible by 3. The quotients by $\kappa$ in these definitions are integers. Define
+$$
+m_u(p,q)=\min_{\nu\in\mathbb F_p^\times}
+\left\{\frac9{4\kappa^2}a_\nu^2c_\nu,\quad
+\frac9{4\kappa}a_\nu b_\nu^2,\quad
+\frac9{4|C|}b_\nu c_\nu^2\right\}.
+$$
+For every nonidentity local kernel class the minimum integral invertible ideal norm coprime to $3p$ is $(1+o(1))q^4m_u(p,q)/p^3$, uniformly as before. This specializes exactly to the original formula when $u=0$.
+
+To check the extension, write $P(X)=a_0+b_0X+(h/D)X^2$. The local coordinate remains $h/a_0\bmod p$ because $\theta^2/D$ is a uniformizer. The reduction at 3 remains $\theta\equiv q$, and $3\nmid D$, so the norm is coprime to 3 iff $DP(q)\not\equiv0\pmod3$. The fundamental unit and its exact residue action at $p$ are those of the signed cubic structures theorem; in particular $\delta=(1+O(F^{-1}))/(3F^2)$. All absolute error estimates and balancing ranges remain valid when $F=q^3/2^u$ because $1\le2^u\le4$. Specifically the balance $q^{-3}\le A<\delta^{-1}q^{-3}$ still has upper bound $O(q^3)$, and in the third case the shifted sizes are still $A\gg q^3$, $A\ll q^4$, $B\ll q^{1/2}/D$.
+
+Replace every numerator $pP$ in the previous three-case calculations by $DP$ (and every corresponding occurrence of $p$ in the coefficient inequalities and linear expansions by $D$); the prime modulus remains $p$, not $D$. The integer quantities
+$$
+e=DP(q),\quad r=Db_0-hq,\quad d=Da_0-hq^2-2rq
+$$
+are divisible by $\kappa$, since $\kappa\mid q$ and $\kappa\mid D$. If $h\equiv\nu\pmod p$, their reduced integers satisfy
+$$
+e/\kappa\equiv\nu q^2/\kappa,\quad
+r/\kappa\equiv-\nu q/\kappa,\quad
+d/\kappa\equiv\nu q^2/\kappa\pmod p.
+$$
+Thus $|h|\ge a_\nu$, $|r|\ge\kappa b_\nu$, and $|e|,|d|\ge\kappa c_\nu$ when used in their respective norm-coprime-to-3 cases. The unchanged lower bounds in Cases I, II, III are respectively
+$$
+(1-o(1))\frac94 |h|^2|e|\frac{q^4}{D^3},\quad
+(1-o(1))\frac94 |h|r^2\frac{q^4}{D^3},\quad
+(1-o(1))\frac9{4|C|}|r|d^2\frac{q^4}{D^3},
+$$
+with the last constant from $\Delta=C/(3q^2)+O(q^{-5})$. Substitution of $D=\kappa p$ and the reduced residue bounds gives exactly the three asserted constants.
+
+For attainment, in the first case choose $h$ centered at residue $\nu$ and $e=\kappa e'$ with $e'$ a least representative of $\nu q^2/\kappa\bmod p$ not divisible by 3. Choose $b_0$ nearest $-hq/(2D)$ in the class modulo $p$ making
+$$
+a_0=(e-Db_0q-hq^2)/D=(e'-pb_0q-hq^2/\kappa)/p
+ \equiv\nu/\lambda\pmod p.
+$$
+The first equality is integral by the residue requirement and $\kappa\mid q$, and the final congruence is uniquely solvable in $b_0\bmod p$. The norm is coprime to 3 because $3\nmid e$.
+
+For the second case choose $h$ centered and $r=\kappa r'$ with $r'$ a least representative of $-\nu q/\kappa\bmod p$. Then $b_0=(hq+r)/D$ is integral; choose $a_0$ in its desired class nearest the same complex real-part target $(b_0q+hq^2/D)/2$, shifting by at most $p$ to avoid 3, since $D$ is coprime to 3. The estimates in the first two constructions are unchanged except for replacing the denominator $p$ by $D$.
+
+For the third case choose $r=\kappa r'$ and $d=\kappa d'$ of the respective least residue magnitudes, with $3\nmid d'$. Choose $h$ nearest $(r+d/(2q))/\Delta$ in the unique residue class modulo $p^2$ satisfying
+$$
+h(q^2/\kappa)\equiv p(\nu/\lambda)-d'-2r'q\pmod{p^2}.
+$$
+Reducing modulo $p$ gives $h\equiv\nu$, and the inverse of the integer $q^2/\kappa$ exists modulo $p^2$. The formulas $b_0=(hq+r)/D$, $a_0=(d+hq^2+2rq)/D$ give integers, with the desired $a_0$ congruence by construction. The norm is coprime to 3 because $DP(q)=d+3hq^2+3rq$. The rounding changes $w=q(r-h\Delta)$ by $O(p^2/q)=o(1)$ as before. The exact real and imaginary expansions with $D$ on the left give the third asymptotic with the asserted constant.
+
+All three estimates are uniform over the finite colors, and $p=q^{o(1)}$ ensures every error in the first proof still vanishes. The order saturated at 2 has the stated singleton kernel and full global unit membership. This proves the all-color extension, still without a singleton square exclusion.
