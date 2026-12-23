@@ -222,3 +222,72 @@ These are restrictions on the exact factorization profile of the polynomial repr
 ## Scope
 
 Equations (7)--(10) attach a global arithmetic cost to actual quotient residuals, using the full factorial prime-exponent mass rather than just one endpoint interval. They show that even congruence representations modulo almost the entire factorial prefix are obstructed under the stated polynomial and degree conditions. Equation (11) is a capacity bound on individual irreducible factors of an exact factorial polynomial value. None supplies such a polynomial profile for an arbitrary actual exterior prime-square owner, and neither fixed-shift squarefree-infinitude case of Erdős #1102 follows.
+
+
+## 6. Stronger loss from low-order distinct-root tuple moments
+
+There is a power-scale improvement for cofactor polynomials whose joint root actions have enough permutation transitivity. In this section irreducibility is not required. Let \(P\) be any nonconstant integer polynomial, and let \(P^\flat\) be the product of its distinct primitive irreducible factors (so content and multiplicities are discarded), of degree \(D\ge2\). Put
+\[
+ U=\log(2D\mathcal M(P)),\qquad
+ b_j=\#\{\text{Galois orbits on ordered distinct }j\text{-tuples
+                       of roots of }P^\flat\},
+ \qquad b_0=1.
+\]
+Here a tuple longer than the distinct root set contributes zero orbits. Suppose for a fixed odd positive integer \(K\) that
+\[
+             \beta=\sum_{j=0}^K\frac{(-1)^j b_j}{j!}>0. \tag{12}
+\]
+The constant \(\beta\) is at least \(1/K!\) (its denominator divides \(K!\)) and at most one. Under the same checked Dedekind ERH, there is a constant \(C_K\) depending only on \(K\) such that, for all integers \(Y\) and \(n\ge4(D^K U)^2\),
+\[
+ \boxed{\displaystyle
+ \log\frac{F}{\gcd(F,P(Y))}
+   \ \ge\ \beta n\left(\log\frac{n}{D^{2K}U^2}-C_K\right)
+                         -\log|c| .}                \tag{13}
+\]
+Consequently, in the actual cofactor notation of (6), whenever this root-tuple condition holds for \(P=p^e A-sJ\) and \(E\) denotes the true residual, (13) bounds \(\log(F/\gcd(F,E))\). For a prefix congruence \((n-h)!/|c|\mid E\) as before, the same bound divided by \(\log n\) is a necessary lower bound on \(h\). This theorem does not require coprimality of the degree and the removed depth; the tuple condition is its separate sufficient hypothesis.
+
+### 6.1. Proof
+
+Use the squarefree root algebra \(\mathcal E=\mathbb Q[T]/P^\flat\), a finite étale product of fields. The full integral lattice from Section 1.1 of the [root-covering note](factorial-root-covering-and-multifactor-profiles.md) has trace discriminant \(\operatorname{disc}(P^\flat)\), including for reducible squarefree polynomials: the same two valuation expressions establish the algebraic integrality of each basis element in each field factor. The Mahler bound \(\mathcal M(P^\flat)\le\mathcal M(P)\) follows from multiplicativity and each nonzero integer factor having Mahler measure at least one. Thus \(\log|\operatorname{disc}(P^\flat)|=O(D U)\).
+
+For \(1\le j\le K\), the étale tensor algebra \(K^{\otimes j}\) contains among its field factors those from all the Galois orbits on ordered distinct \(j\)-tuples of roots. Their total degrees are at most \(D^j\). The tensor integral lattice has trace discriminant \(\operatorname{disc}(P^\flat)^{j D^{j-1}}\), by the Kronecker product determinant rule. Since the maximal product of integer rings contains it, the sum of log field discriminants from the distinct tuple orbits is \(O_K(D^j U)\).
+
+A good prime \(q\) here is one not dividing the content of \(P\) or the leading coefficient or discriminant of \(P^\flat\). Frobenius has as many fixed ordered distinct \(j\)-tuples as \((\rho(q))_j=\rho(q)(\rho(q)-1)\cdots(\rho(q)-j+1)\), counted by degree-one prime ideals in the tuple orbit fields. The smoothed Dedekind ERH estimate of the linked note, summed over those fields, gives
+\[
+ \sum_{q\text{ good}}(\rho(q))_j w(q/X)\log q
+     =b_j W X+O_{w,K}(\sqrt X\, D^j U+D^{j+1}U).
+ \tag{14}
+\]
+The last term removes the excluded primes, whose log-product is \(O(DU)\); the zeroth moment uses the rational prime number theorem with the same ERH error and bad-prime removal.
+
+For each integer \(\rho\ge0\), the truncated alternating binomial sum
+\[
+ R_K(\rho)=\sum_{j=0}^K(-1)^j\binom{\rho}{j}
+\]
+equals one at zero and is nonpositive at every positive \(\rho\). Indeed for \(\rho\ge1\) it equals \((-1)^K\binom{\rho-1}{K}\), with the convention of zero when the lower index exceeds the upper. Hence \(R_K(\rho)\le\mathbf 1_{\rho=0}\), and its group mean is (12), by the orbit-counting lemma. Combining (14) with coefficients \((-1)^j/j!\) gives
+\[
+ \sum_{\substack{q\text{ good}\\\rho(q)=0}} w(q/X)\log q
+    \ge \beta W X
+                    -O_{w,K}(\sqrt X\,D^KU+D^{K+1}U). \tag{15}
+\]
+Use the reciprocal dyadic weight \(w=\psi/t\) and the same partition of unity as Section 2, now starting at \(X_0=(D^KU)^2\). The total normalized error after division by \(X_j=2^jX_0\) and summation is \(O_K(1)\), since the first part is a geometric sum with initial value \(D^KU/\sqrt{X_0}=1\), and the second has initial value \(D^{K+1}U/X_0=D^{1-K}/U=O(1)\). The floor loss is \(O(\beta n)\) and the total main contribution at least \(\beta n\log(n/X_0)-O(\beta n)\), exactly as in (5). Since \(\beta\ge1/K!\), the remaining \(O_K(n)\) can be put into the constant \(C_K\) inside (13). All such good no-root primes are absent from \(P(Y)\), so the gcd conclusion follows.
+
+### 6.2. Concrete sufficient conditions and actual cofactor examples
+
+If \(P^\flat\) has \(t\) irreducible root orbits of sizes at least \(K+2\), and its Galois action contains the product of the natural alternating groups on those orbits, then \(b_j=t^j\) for \(j\le K\). Indeed the sequence of orbit memberships of an ordered distinct tuple is invariant. For each such sequence the independent alternating group actions can carry any tuple to any other with those memberships: after finding a permutation that does so in one orbit, its parity can be adjusted by exchanging two unused points. Every membership sequence is possible because each orbit has at least \(K+2\) points. For fixed \(t\), choose a fixed odd \(K\) large enough that \(\sum_{j\le K}(-1)^j t^j/j!>0\) (the infinite series is \(\exp(-t)>0\)). This is one explicit sufficient condition for (12), not a requirement.
+
+Two cases are particularly simple.
+
+* **One highly transitive irreducible factor.** If \(P\) is irreducible and its action is 3-transitive, for example if its Galois group contains the natural alternating group on \(d\ge5\) roots, use \(t=1,K=3\). Then \(\beta=1/3\). For actual cofactor polynomials with this additional property, polynomial coefficient bounds and \(d\le n^\alpha,\ \alpha<1/6\), (13) strengthens the prefix-congruence restriction to
+  \[
+          h\ge \left((1-6\alpha)/3-o(1)\right)n .
+  \]
+  In particular at fixed degree it requires losing at least \((1/3-o(1))n\) terms of the factorial prefix, instead of only a fraction of order \(1/d\).
+
+* **Two alternating-type root orbits.** For an actual square-owner polynomial \(P=p^2 A-sJ\) of even degree \(d=2r\) with leading coefficient and denominator prime to \(p\), the Newton polygon from the linked theorem gives either irreducibility or factors of degree \(r\). Suppose it has two distinct irreducible factors and their joint action contains \(A_r\times A_r\), with \(r\ge7\). Take \(t=2,K=5\); here \(\beta=1-2+2-8/6+16/24-32/120=1/15\). Then polynomial coefficient bounds and \(d\le n^\alpha,\ \alpha<1/10\), imply
+  \[
+           h\ge \left((1-10\alpha)/15-o(1)\right)n .
+  \]
+  In particular the exact polynomial cofactor representation is impossible in this power-scale degree range. If instead the two natural actions have identical fixed-point counts for all elements of the joint Galois group, a prime has a root of the union exactly when it has one of either individual factor. The first case's 3-transitive bound therefore applies whenever one of those factors is 3-transitive, without the two-orbit product hypothesis.
+
+In these estimates \(h\) is defined by the numerator congruence modulo \((n-h)!/|c|\) of Section 3, and the passage from (13) is again \(\log(F/\gcd(F,E))\le h\log n\). These are further direct arithmetic restrictions on specifically described polynomial profiles of genuine owners, under the same named ERH; we do not assume an arbitrary cofactor polynomial has either Galois action.
