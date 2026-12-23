@@ -98,3 +98,32 @@ In fact there is a uniform determinant refinement: relative to a Z_2-basis of L,
 The ideal class group finiteness and Dirichlet unit rank are classical ([MIT Number Theory I, lecture 14](https://math.mit.edu/classes/18.785/2015fa/LectureNotes14.pdf)). For the local logarithm on a finite p-adic extension, see [Sharifi's Iwasawa theory notes, chapter 1](https://math.ucla.edu/~sharifi/notes/iwasawa-ch01.html); only its usual homomorphism, continuity and convergent series on 1-units are used. The unit log span has dimension at most r1+r2−1; adding the rational line costs at most one, leaving dimension at least r2. The construction therefore needs neither Leopoldt nor any unproved independence theorem for logarithms of algebraic units.
 
 This supplies arbitrarily high-dimensional and quantitatively nondegenerate local logarithm constraints on real fixed-shift prime contacts if only finitely many ordinary primes are available. It remains a necessary implication: no contradiction with the existence of enough Wieferich primes in these direction classes is established. In particular these constraints do not settle fixed-shift squarefree infinitude or the factorial case of Erdős #1102.
+
+
+## All auxiliary completions, not just the prime 2
+
+The full-span conclusion holds simultaneously at every rational auxiliary prime q. Keep the same fixed K, θ, parameter progression and contact ideals from the theorem. For q arbitrary put
+```
+A_q=K⊗Q_q,    V_q=A_q/(Q_q·1+span_Qq log_q(O_K^×)),
+λ_q(𝔞)=π_q(log_q γ)/g,
+```
+using the componentwise continuous logarithm on each completion, extended to nonzero nonunits by log_q(q)=0. This extension is unambiguous: if e is a local ramification index, write z^e q^(−v_q(z^e)) as a local unit and divide its unit logarithm by e. The logarithm is still a homomorphism; global unit ambiguity is removed as above. Thus λ_q is defined on all fractional ideals, including those above q. Its target has dimension at least r2.
+
+For every finite rational-prime exclusion F, the remaining actual Wieferich contact ideal vectors span V_q over Q_q for **every** q. The uniform explicit lattice (1) remains special to q=2. For any finite set of auxiliary primes Q, the closure of the integer span of their joint tuples (λ_q(𝔭))_{q∈Q} in the product ∏_{q∈Q}V_q contains a product of open local lattices, possibly with local indices depending on F and Q. In particular arbitrarily many disjoint finite banks of distinct rational Wieferich primes can supply independent log bases for different auxiliary completions.
+
+For q=2 the main theorem already proves this. For odd q, keep any fixed positive r≡u mod H. Freeze all excluded rational primes' ideal valuations exactly as in §1, adding q to the exclusion if desired. Let D be a common multiple of the finite orders and H, and multiply D by q−1 so that 2^D≡1 mod q. Take positive integers t_j=r+D q^j for increasing j. These preserve every excluded ideal valuation. In Q_q the rational values x_j=2^(t_j) tend to x_0=2^r (because 2^D is a principal q-unit raised to q^j) and are all distinct from x_0. Set
+```
+η=θ/(1−x_0 θ) ∈ K.
+```
+The denominator is nonzero since its norm is 1+2^(mr+1)/c. It generates K over Q, since θ=η/(1+x_0 η). For y_j=x_j−x_0 the ratio β_tj/β_r=1−y_j η tends to 1 at every completion above q. The logarithm of this ratio projected to V_q is the difference of the ideal logarithms, a finite integer linear combination of only remaining Wieferich contact vectors.
+
+Suppose a Q_q-linear functional f on V_q annihilates all those remaining vectors. For all sufficiently large j, the convergent local power series then satisfies
+```
+0 = f(π_q(log_q(1−y_j η)))
+  = − sum_{k≥1} f(π_q(η^k)) y_j^k/k.
+```
+This is a scalar q-adic analytic power series vanishing at distinct points y_j tending to zero. If a first nonzero coefficient existed, its term would dominate all higher terms in some sufficiently small punctured neighborhood of zero, by convergence and the coefficient bounds there; hence every coefficient vanishes. But η^1,…,η^m form a Q-basis of K and therefore a Q_q-basis of A_q, so f=0. Finite-dimensional linear algebra proves full span. There is no claim here of an exclusion-independent bound on the index of a closed lattice at q≠2: the small neighborhood depends on the frozen periods D.
+
+For the joint tuple statement, for each fixed contact ideal and auxiliary q_0 choose integer coefficients approaching 1 in Z_{q_0} and approaching 0 in every Z_q, q∈Q−{q_0}, by finite CRT at arbitrarily high powers. Multiplying the tuple by these integers and passing to the product closure isolates its q_0 coordinate. The projected contact vectors span each V_q, so choose finitely many forming a basis; the closure contains their Z_q-span on that isolated coordinate, an open lattice. Doing this for each q gives the product lattice claimed. One may choose distinct rational primes for each basis and for successive auxiliary primes by excluding all primes previously used, since the full-span proof tolerates every finite exclusion.
+
+These additional directions remain necessary constraints only; no upper bound on actual Wieferich primes meeting them is implied.
