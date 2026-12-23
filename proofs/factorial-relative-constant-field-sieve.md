@@ -143,3 +143,71 @@ for coprime \(F,G\in\mathbb Z[T,X]\) over \(\mathbb Q[T,X]\), outside finitely m
 Factors independent of \(X\) also cannot furnish a positive proportion of all rows. If \(A(T,Y)\) is irreducible and \(\deg_Y A\ge2\), its arithmetic splitting group over \(\mathbb Q(T)\) is transitive and has a derangement. The finite-field Chebotarev specialization and CRT sieve exactly as in the [zero-fibre graph sieve](factorial-special-fiber-derangement-sieve.md), now applied directly to \(A(T,Y)\), give a summable-reciprocal exceptional set of \(n\) admitting any integer root. If \(A(T,Y)\) is linear in \(Y\), a coprime rational expression \(p=F(n)/G(n)\) with \(F,G\in\mathbb Z[T]\) has \(G(n)\mid F(n)\); the nonzero fixed resultant identity forces \(G(n)\) to divide a fixed nonzero integer. For a nonconstant \(G\) this happens only finitely often. For a constant \(G\), \(p\) is a fixed rational polynomial of \(n\); if constant, it is eventually not exterior, and otherwise the ordinary elementary prime-value sieve gives zero density. Indeed after excluding its denominator primes, all ordinary primes split completely in the splitting field of its squarefree part furnish at least one forbidden residue for \(n\) (any such prime dividing \(p(n)>n\) is impossible when that prime is at most \(n\)). Their reciprocal sum diverges by Chebotarev and partial summation. CRT over any fixed initial set of them bounds the limiting upper density by the product of \(1-1/\ell\) factors, which tends to zero. This rank-only linear case is a zero-density assertion, not necessarily a summable-reciprocal one.
 
 Combining with (3), every fixed finite graph menu not containing a positive-\(X\)-degree regular graph of geometric \(Y\)-degree at least two fails to cover a positive proportion of all large factorial rows by actual exterior square owners. Even if such a regular nonlinear graph is included, it must pass the actual zero-fibre, owner/cofactor capacity, and slope tests already established. The existence of an unstructured owner on every row is not ruled out.
+
+
+## Full factorial-log mass with valuation residues (density-one version)
+
+There is a complementary quantitative refinement of the one-pole mass criterion that resolves the multiplicities, rather than merely knowing which factors have roots. In fact the needed factorial valuation distribution follows from a weighted dual large sieve, without short-interval Chebotarev. We first give the general elementary averaging statement.
+
+Fix a positive integer \(m\). For each rational prime \(\ell\), choose any set \(R_\ell\subseteq\mathbb Z/m\mathbb Z\), and put
+\[
+ I_\ell(n)=\mathbf1_{v_\ell(n!)\bmod m\in R_\ell},\qquad
+ \theta_\ell=|R_\ell|/m,\quad w_\ell=\log\ell/\ell .
+\]
+We claim, uniformly in the choices of the sets \(R_\ell\), that with \(z=N/(\log N)^4\),
+\[
+ \frac1N\sum_{N<n\le2N}
+    \left|\sum_{\ell\le z}w_\ell(I_\ell(n)-\theta_\ell)\right|^2
+                                      \ll_m 1 .                          \tag{4}
+\]
+
+To prove this, partition the prime range into dyads \(U<\ell\le2U\), with the last interval truncated at \(z\), and discard the finitely many primes dividing \(m\) at a bounded total weight. Split a block at \(\sqrt{2N}\) if necessary.
+
+First consider \(\ell\le\sqrt{2N}\) in a prime dyad. Partition the integer row interval into consecutive blocks of length \(H=\lfloor U^{3/2}\rfloor\), with at most one final partial block. For this range \(N\ge U^2/2\), hence \(H/N\ll U^{-1/2}\). For each prime declare a block bad if it contains a multiple of \(\ell^2\); the weighted fraction of such blocks (counted by their row lengths) is at most
+\[
+                  O(H/\ell^2+H/N)=O(U^{-1/2}),
+\]
+since \(\lfloor n/\ell^2\rfloor+\lfloor n/\ell^3\rfloor+\cdots\) changes only at multiples of \(\ell^2\). The total bad weight at any row is bounded by \(\sum_{U<\ell\le2U}w_\ell\ll1\) by the prime counting bound, and its mean is \(O(U^{-1/2})\). Thus its normalized \(L^2\) norm is \(O(U^{-1/4})\).
+
+On each good block for \(\ell\), the higher valuation terms are constant, so the residue indicator is a function of \(\lfloor n/\ell\rfloor+c\) modulo \(m\), with a block-dependent but integral constant \(c\). As a periodic function of \(n\bmod m\ell\), it has mean exactly \(\theta_\ell\): for each of the \(m\) values of the quotient \(\lfloor n/\ell\rfloor\bmod m\), there are exactly \(\ell\) residues in one period. Write the centered function using additive Fourier characters with denominator \(m\ell\); the sum of squared normalized coefficients is at most one.
+
+There are two kinds of nonzero frequencies. Those with denominator dividing \(m\) have the form \(k/m\), \(1\le k<m\), corresponding to numerator \(k\ell\). Their individual normalized coefficients have size \(O_m(1/\ell)\). Indeed the periodic indicator is constant on each of the \(m\) blocks of \(\ell\) consecutive residues, and the sum of \(e(-k j/m)\) over any such block is \(O_m(1)\). The centered constant contributes zero to a nonzero frequency. Thus these common frequencies have total weighted contribution \(O_m(1/U)\) pointwise on each row block.
+
+Every other frequency, after reduction to lowest terms, has denominator divisible by \(\ell\), and no other prime \(>U\) outside the fixed prime divisors of \(m\) can occur in that denominator. Frequencies from distinct primes are consequently distinct and all have spacing at least \(1/(4m^2U^2)\). The dual additive large sieve (Montgomery and Vaughan, [*The large sieve*, Theorem 1](https://doi.org/10.1112/S0025579300004708)) over the integer block bounds their squared normalized \(L^2\) norm by
+\[
+ \ll_m (1+U^2/H)\sum_{U<\ell\le2U}w_\ell^2
+ \ll_m \frac{\log(2U)}U+\frac{U\log(2U)}H.
+\]
+For the possibly shorter final block apply the same estimate with length \(H\) as an upper bound for the unnormalized sum (extend the trigonometric polynomial to the full length); after summing blocks and dividing by \(N\), the displayed bound changes only by a constant since \(H\ll N\). With \(H\asymp U^{3/2}\) this is \(O_m(\log(2U)/\sqrt U)\). The set of good primes and the constants \(c\) may change on each block, but all these estimates are uniform in both. Combining the bad, common and distinct frequencies, the normalized \(L^2\) norm of the whole dyad sum is \(O_m((\log(2U))^{1/2}U^{-1/4})\).
+
+For \(\ell>\sqrt{2N}\), all higher valuation terms vanish throughout the entire row interval, so there are no bad blocks and we use length \(H=N\). The same Fourier argument gives a dyad norm
+\[
+                   \ll_m U^{-1}+\sqrt{\log(2U)/U}
+                                 +\sqrt{U\log(2U)/N}.
+\]
+Finally sum the norms over prime dyads by Minkowski's inequality. The low-range norms form a convergent geometric sum. The last high-range term sums to \(O_m(\sqrt{z\log(2z)/N})=o(1)\). This proves (4). The argument works for arbitrary fixed sets \(R_\ell\); no independence or distribution of the \(\ell\)-adic digits of a single chosen row has been assumed.
+
+Now let \(P(Z)=q\prod_i P_i(Z)^{e_i}\) be the integral one-pole polynomial from above, with splitting group \(G\), and \(m=\operatorname{lcm}_i e_i\). For every subset \(S\) of factors and every residue \(j\bmod m\), let
+\[
+ \delta_{S,j}=\frac1{|G|}
+     \#\{g\in G:\ g\text{ fixes no root of a factor }P_i
+                            \text{ with }i\notin S,\ e_i\mid j\},
+ \qquad
+ \bar\delta_S=\frac1m\sum_{j\bmod m}\delta_{S,j}.                         \tag{5}
+\]
+The good-prime Frobenius rule defines \(R_\ell\) exactly as the residue classes \(j\) in this condition for the particular Frobenius at \(\ell\) (use the empty set at the finitely many bad primes). Chebotarev and partial summation give \(\sum_{\ell\le z}w_\ell\theta_\ell=(\bar\delta_S+o(1))\log N\). By (4) and Chebyshev's inequality, outside \(O_{P,\varepsilon}(N/(\log N)^2)\) rows, the actual valuation-admissible prime mass is at least
+\[
+ \sum_{\substack{\ell\le z\\ I_\ell(n)=1}}
+                       v_\ell(n!)\log\ell
+              \ge (\bar\delta_S-\varepsilon)\log(n!).
+\]
+Indeed apply (4) with a fixed tolerance times \(\log N\), then \(v_\ell(n!)\ge n/\ell-1\) and \(\sum_{\ell\le z}\log\ell=O(z)=o(N)\).
+
+At a true polynomial-factorial contact \(P(Z)=b n!\), every good prime \(\ell\le n\) divides exactly one factor \(P_i(Z)\), with \(e_i\mid v_\ell(n!)\). That factor must therefore lie in \(S\) at any prime counted above: every possible factor outside \(S\) either has no root modulo \(\ell\) or has multiplicity not dividing the actual factorial valuation. The log of the product of the factors in \(S\) is thus at least the displayed mass, whereas its exact Archimedean growth is \((\sum_{i\in S}e_i d_i/\deg P)\log(n!)+O(1)\). Consequently the stronger necessary capacity
+\[
+                       \bar\delta_S \le
+                         \frac{\sum_{i\in S} e_i d_i}{\deg P}              \tag{6}
+\]
+holds outside the summable-reciprocal exceptional row set, in the sense that any strict failure excludes every contact outside that set. Unlike (2) this uses the entire factorial-log mass with valuation residues, even for \(\ell\ll\sqrt n\). Always \(\bar\delta_S\ge\delta_S\); the refinement can be strict. For example \(P(Z)=Z(Z+1)^e\), \(e\ge2\), has a simple rational zero, so its ordinary root-only capacities do not exclude it. For \(S=\{Z\}\), the new mass fraction is \(1-1/e\), exceeding its height capacity \(1/(e+1)\). This yields a separate density-one mass obstruction for such polynomials (not a claim of finiteness, and the cited polynomial-factorial power saving is quantitatively stronger). This lemma also describes how the prime-power mass is allocated in actual factorial values independently of any square-owner graph.
+
+The result does not apply to a freely chosen non-polynomial expression of a square owner, and it is not a squarefree-infinitude theorem.
