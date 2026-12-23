@@ -11,7 +11,7 @@ This includes genuine exterior owners \(y=p\) of \(n!+c\), or actual cofactors \
 
 Put \(K=\mathbb Q(X)\), \(L=K(T)[Y]/(A)\), and let \(E\) be the relative algebraic closure of \(K\) in \(L\). Then \(E/K\) is finite. We prove:
 
-1. If (1) has unbounded rows, the smooth projective curve \(D/\mathbb Q\) with function field \(E\) is rational, and the nonconstant function \(x=X\) has either one rational pole or two conjugate poles over a real quadratic field. In particular, two rational poles, positive genus, extra constants, or three or more geometric poles each exclude (1) for all sufficiently large rows.
+1. If (1) has unbounded rows, the smooth projective curve \(D/\mathbb Q\) with function field \(E\) is rational, and the nonconstant function \(x=X\) has exactly one rational pole. In particular positive genus, extra constants, or two or more geometric poles each exclude (1) for all sufficiently large rows. The two-real-quadratic-pole case is fully excluded by the fixed-prime logarithmic-form argument in the final section; the elementary orbit result below is a separate direct proof in its narrower scope.
 2. Every conjugacy class in the Galois group of the finite splitting field of the geometric points of \(x^{-1}(0)\) must fix at least one **unramified** point of that fibre. A conjugacy class fixing only ramified points, even if it fixes multiple points, already excludes all sufficiently large rows.
 3. In the one-pole case write \(x=f(z)\) in a rational coordinate with its pole at infinity. Up to a fixed denominator scaling \(z\) takes integer values. The fixed irreducible factors of the resulting integral polynomial \(P(Z)\), of degrees \(d_i\) and multiplicities \(e_i\), must satisfy
 \[
@@ -86,4 +86,34 @@ It follows that if all prime ideal divisors of \(\Phi_m(\epsilon)\) were nonprim
 
 Suppose a unit orbit \(\alpha\mathcal O_{K_0}^{\times}\) contains a zero \(z_0\) of \(f\). For actual \(z\) in that orbit, write \(z/z_0=\pm\epsilon^j\), and \(|j|\asymp n\log n\). The Laurent polynomial has the factor \(z-z_0\) after multiplying by a monomial; its coefficients and the fixed \(z_0\) are integral outside a finite set of prime ideals, which may be ignored. If \(z/z_0=\epsilon^j\), choose a primitive ideal for \(m=|j|\) as above; if it is \(-\epsilon^j\), choose a primitive ideal for \(m=2|j|\), so the image of \(\epsilon^j\) equals \(-1\) in odd residue characteristic. In either case \(z-z_0\) vanishes at the chosen ideal, and \(z,z_0\) are units there (their fractional ideals are fixed). Hence \(f(z)=n!\) is divisible by the underlying rational prime \(q\). But \(q\ge m/2-1\gg n\log n>n\), contradiction. This proves orbit exclusion for every orbit containing any zero of \(f\). In the unit-coefficient example of assertion 4 all actual \(z\)'s are units because a nonzero finite valuation would give a uniquely minimal negative extreme term. Any zero of \(f\) in \(K_0^\times\) is also a unit, by the same argument (a polynomial sum equal to zero cannot have a uniquely minimal term). Thus the unique unit orbit contains a zero, and there are only finitely many factorial rows.
 
-The result applies to relative constants of a genuinely prescribed graph, not to arbitrary exterior prime squares. No proof that every actual owner has a fixed polynomial graph, or that residual regular components or the remaining real-quadratic orbits are impossible, is claimed.
+The result applies to relative constants of a genuinely prescribed graph, not to arbitrary exterior prime squares. This elementary part does not exclude every real-quadratic orbit; the following logarithmic-form argument removes that restriction. No proof that every actual owner has a fixed polynomial graph or that residual regular components are impossible is claimed.
+
+
+## Complete exclusion of two real-quadratic poles via a fixed-prime logarithmic form
+
+In fact the preceding orbit criterion is not needed if we use Yu's theorem on \(p\)-adic logarithmic forms. All of the real-quadratic two-pole orbits are excluded unconditionally. This strengthens assertion 1 to exactly one rational pole.
+
+Retain \(z=\pm\alpha\epsilon^j\) in one of the finitely many orbits above, with \(|j|\asymp n\log n\). Over a fixed splitting field factor the Laurent polynomial as
+\[
+                 f(Z)=C Z^{-a}\prod_{i=1}^r(Z-\beta_i)^{m_i},
+ \qquad \beta_i\ne0 .
+\]
+Adjoin \(i=\sqrt{-1}\) to this fixed field so that condition (1.2) in Kunrui Yu, [*p-adic logarithmic forms and group varieties II*, Acta Arithmetica 89.4 (1999), Theorem 1](https://matwbn.icm.edu.pl/ksiazki/aa/aa89/aa8944.pdf), is satisfied at any odd rational prime. Fix any odd rational prime \(q\) outside the finite support of the ideals of \(C,\alpha,\beta_i\) for all these finitely many prescribed constants, and any prime ideal \(\mathfrak q\) over it in this fixed field. All these algebraic numbers, and the unit \(\epsilon\), are local units there.
+
+At an actual row, \(f(z)=n!\ne0\), hence every expression
+\[
+                         \epsilon^j(\pm\alpha/\beta_i)-1
+\]
+is nonzero. Theorem 1 of Yu, with two fixed algebraic local units, integer exponents \(j,1\), and \(B=\max(3,|j|)\), gives
+\[
+                   v_{\mathfrak q}(z-\beta_i)
+                   \ll_{f,\alpha,\epsilon,\mathfrak q}\log(3+|j|).
+\]
+The theorem permits negative integer exponents and does not require multiplicative independence for this bound. The finitely many constants can be maximized over both signs, factors and orbits. Since \(C\) and \(z\) are local units, the exact factorization implies
+\[
+                   v_{\mathfrak q}(n!)=v_{\mathfrak q}(f(z))
+                              \ll\log(3+|j|)=O(\log n).
+\]
+On the other hand, \(v_{\mathfrak q}(n!)=e_{\mathfrak q}v_q(n!)\) grows at least linearly in \(n\), already from the multiples of \(q\) in the factorial. This is a contradiction for all sufficiently large \(n\).
+
+Consequently any relative constant field arising from infinitely many actual rows of (1) must be \(\mathbb Q(z)\) with \(X=f(z)\) a polynomial, and the one-pole restrictions above hold. This does not exclude every polynomial: for example \(f(z)=z^2-1\) leads to the distinct Brocard equation, and has no immediate unramified-fibre or capacity violation. Nor does it exclude a residual regular graph or establish any unrestricted squarefreeness conclusion.
