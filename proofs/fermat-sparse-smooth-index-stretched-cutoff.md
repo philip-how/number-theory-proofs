@@ -186,3 +186,77 @@ For (12) use the same vector count with \(Y=c(L+O(1/t))\), \(\pi(Y)=(c+o(1))L/\l
 In each case let \(q<1\) denote the respective entropy coefficient \(a+b,b/\alpha,cb\). The total block harmonic mass is at most \(t^{-1-\gamma+q+o(1)}\). For every \(\delta<\gamma-q\), this is \(O(t^{-1-\delta})\) for large \(Z\). Summing over \(Z=2^uT\), \(u\ge0\), proves the stated harmonic tail \(O((\log T)^{-\delta})\). The smaller-index part \(k<(\log d)^\gamma\) is handled by the same previous near-logarithmic theorem, hence the whole list again satisfies (2). All avoidance, actual Wieferich pruning, and Behrend-obstruction conclusions follow exactly as above.
 
 These three extensions were separately audited. They strengthen the unconditional range on structured indices without assuming the generalized Riemann hypothesis, but do not exclude general high-index actual Wieferich divisors.
+
+
+## 6. Smooth-index entropy cutoff without prescribed support cardinality
+
+The preceding exponent-vector bound can be replaced by a sharp smooth-number count in a substantially wider range. Here and below all logarithms are natural, \(L=\log\log d\), and \(M=\log L\). All results concern genuine actual order indices in the fixed dyadic color, not candidate ranks. No conclusion is claimed for arbitrary indices beyond these families.
+
+For \(u,v>0\), write
+\[
+ \mathcal H(u,v)=(u+v)\log(u+v)-u\log u-v\log v.
+\]
+This is homogeneous of degree one, increasing in each input, and nonnegative.
+
+**Entropy principle.** Suppose the index conditions are \(P^+(k)\le Y(L)\), \(\log k\le N(L)\), where \(Y,N\) are eventually increasing and their maximum values in a dyadic rank block satisfy \(Y,N=t^{o(1)}\) for \(t=\log Z\), \(L=\log t\). Assume the number \(A(L)\) of eligible indices is at most \(\exp((q+o(1))L)\) for a fixed \(q<1\) (the same asymptotic holds at the dyadic block upper endpoint). Then the whole actual rank list has the uniform thin-multiples tail (2). The sublist with \(k\ge(\log d)^\gamma\), for any fixed \(q<\gamma<1\), has harmonic tail \(O((\log T)^{-\delta})\) for every \(0<\delta<\gamma-q\).
+
+Indeed choose \(j\mid k\) greedily in \(t^{\gamma-o(1)}\le j\le t^\gamma\) for this sublist, as in (8), or choose \(j=k\) at the endpoint. With the earlier notation \(A=2^{s+1}k\) for the cyclotomic modulus, the actual conductor bound is \(\log(D_K Qn_K^{n_K})\ll_s j\log(2Aj)\le t^{\gamma+o(1)}=o(t)\). By (9) the harmonic rank contribution per index is \(t^{-1-\gamma+o(1)}\); the entire dyadic block contributes \(t^{-1-\gamma+q+o(1)}\). Summing over \(Z=2^iT\) proves the harmonic tail. Smaller indices are handled by the established unconditional near-logarithmic range, because \(\gamma<1\). This proves the uniform natural-density and avoidance conclusions exactly as in §4.
+
+**Smooth counting identity near the linear prime scale.** Suppose \(Y=L^{1+o(1)}\), \(N\ge L\), and \(\log(2+N)\le (\log L)^C\) for some fixed \(C>0\). Put \(m=\pi(Y)\), \(H=N/\log Y\). If \(\mathcal H(m,H)=O(L)\), then
+\[
+ \log A(L)=\mathcal H(m,H)+o(L),
+ \qquad A(L)=\#\{k\ge1:P^+(k)\le Y,\ \log k\le N\}.
+ \tag{13}
+\]
+To see this, write \(k=\prod_{p\le Y}p^{e_p}\), so the constraint is a weighted simplex on nonnegative integral exponents. All vectors with \(\sum e_p\le\lfloor H\rfloor\) are admissible. Their number is \(\binom{m+\lfloor H\rfloor}{m}\), of logarithm \(\mathcal H(m,H)+O(\log(2+m+H))=\mathcal H(m,H)+o(L)\), by Stirling and the negligible floor error (bounded by \(O(\log(2+m+H))\) by monotonicity).
+
+For the upper bound choose \(\varepsilon=3\sqrt{(|\log Y-\log L|+\log\log L)/\log L}=o(1)\). Primes at most \(Y^{1-\varepsilon}\) contribute at most \(Y^{1-\varepsilon}\log(1+N/\log2)=o(L)\) to the log number of exponent vectors: indeed \(\varepsilon\log Y\) dominates \(|\log Y-\log L|+\log\log L\) by a factor tending to infinity, so \(Y^{1-\varepsilon}/L\) tends to zero faster than any inverse power of \(\log L\). Larger primes have weight at least \((1-\varepsilon)\log Y\), so their exponents sum at most \(\lfloor H/(1-\varepsilon)\rfloor\). Overcount by \(m\) coordinates; the binomial upper bound has logarithm at most
+\[
+ \mathcal H(m,H/(1-\varepsilon))+o(L)
+ \le \frac{\mathcal H(m,H)}{1-\varepsilon}+o(L)
+ =\mathcal H(m,H)+o(L).
+\]
+The inequality follows by monotonicity and homogeneity. This proves (13).
+
+The following explicit applications of (13) give sharp leading entropy constants, and in every case where the displayed coefficient is less than one the preceding entropy principle applies.
+
+1. **Subcritical logarithmic prime scale.** For fixed \(c,B>0\), real \(u<1\), take \(Y=cL M^u\), \(N=Y\exp(BM^{1-u})\). The PNT gives \(m=(c+o(1))LM^{u-1}\), so \(H/m=(1+o(1))\exp(BM^{1-u})\to\infty\). Thus \(\mathcal H(m,H)=m(\log(H/m)+1+o(1))=(cB+o(1))L\). Every \(B<1/c\) works. In particular for \(u=0\), any fixed \(c>0\), all smooth indices with \(Y=cL\) and \(N=L^b\), \(1<b<1+1/c\), are covered (apply the same formula \(\log(H/m)=(b-1)M+O(1)\)). This improves the previous restrictions \(c<1\), \(b<1/c\).
+2. **Critical logarithmic prime scale.** For \(Y=cL M\), \(N=aL M\), with fixed \(a,c>0\), \(m=(c+o(1))L\), \(H=(a+o(1))L\). Hence \(\log A=(a\log(1+c/a)+c\log(1+a/c)+o(1))L\). Whenever this coefficient is less than one, the entire actual index family is covered. For each fixed \(c>0\) it is so for sufficiently small fixed \(a>0\).
+3. **Supercritical logarithmic prime scale.** For \(Y=cL M^u\), fixed \(u>1\), \(N=C_1LM/\log M\), fixed \(C_1,c>0\), we have \(m=(c+o(1))LM^{u-1}\), \(H=(C_1+o(1))L/\log M\), so \(m/H\to\infty\). Thus \(\mathcal H(m,H)=H(\log(m/H)+1+o(1))=(C_1(u-1)+o(1))L\). Every fixed \(C_1<1/(u-1)\) works.
+4. **General mildly superlinear prime scale.** For \(Y=L e^{h(L)}\), \(h(L)\to\infty\), \(h=o(M)\), and \(N=\kappa L\log Y/h\), \(0<\kappa<1\), the leading entropy upper bound \(\log A\le(\kappa+o(1))L\) follows directly by Rankin. Indeed set \(\sigma=h/\log Y=o(1)\). By positivity
+\[
+ A\le e^{\sigma N}\prod_{p\le Y}(1-p^{-\sigma})^{-1}.
+\]
+For \(p\le\sqrt Y\), each logarithmic factor is \(O(1+\log(1/\sigma))=O(\log\log Y)\) (since \(h\ge1\)); there are at most \(\sqrt Y=L^{1/2+o(1)}\). For \(p>\sqrt Y\), \(p^{-\sigma}\le e^{-h/2}\), so the log product is \(\ll\sum_{\sqrt Y<p\le Y}p^{-\sigma}\ll Y^{1-\sigma}/\log Y=L/\log Y\), by the elementary PNT bound and partial summation uniformly for \(0<\sigma\le1/2\). The log product is \(o(L)\), giving the claim. Assume eventual monotonicity of Y,N, or directly impose the same block-upper-endpoint bounds.
+5. **Polynomial prime scale well beyond \(L\).** For \(Y=L^A\), fixed \(A>1\), and \(N=C_2 L\), fixed \(C_2>0\), the leading entropy is \(C_2(1-1/A)\). To prove the upper bound apply the same Rankin inequality with fixed \(1-1/A<\sigma<1\); the log Euler product is \(O_\sigma(Y^{1-\sigma})=o(L)\), even by summing over all integers up to \(Y\). Then let \(\sigma\downarrow 1-1/A\) to obtain limsup at most \(C_2(1-1/A)\). The matching liminf comes from the lower stars-and-bars count, since \(m=(1+o(1))L^A/(A M)\), \(H=C_2 L/(A M)\), \(m/H\to\infty\), and its binomial logarithm is \((C_2(1-1/A)+o(1))L\). Hence all \(C_2<A/(A-1)\) work, i.e. every smooth index \(k\le(\log d)^{C_2}\) with primes up to \((\log\log d)^A\).
+
+All explicit families have \(Y,N=t^{o(1)}\), so the earlier actual-order partial-field bounds apply. The smooth count leading constants are elementary entropy calculations; the new conclusion is their application to the actual rank multiple tails. No claim is made that the coefficient threshold one is sharp for those actual ranks.
+
+### Boundary refinement at \(Y=cL\).
+
+For every fixed \(c>0\), the endpoint \(b=1+1/c\) can also be reached with a suitable multiplicative constant: \(Y=cL\), \(N=\lambda L^{1+1/c}\), where
+\[
+         0<\lambda<(c/e)^{1+1/c}.
+\tag{14}
+\]
+This includes \(\lambda=1\) whenever \(c>e\). In this case the earlier log entropy to first order is exactly \(L\), so retain the next order. Let \(m=\pi(Y)\), \(W=\sum_{p\le Y}\log p=O(L)\). The disjoint unit boxes at admissible integral vectors lie in the real weighted simplex of budget \(N+W\); conversely the simplex of budget \(N\) lies in the union of boxes at admissible integral vectors (take floors). Their volumes bound \(A\) from below and above by \(N^m/(m!\prod_{p\le Y}\log p)\) and \((N+W)^m/(m!\prod_{p\le Y}\log p)\). Since \(W/N=o(1)\), this gives
+\[
+ \log A=m\log N-\log(m!)-\sum_{p\le Y}\log\log p+o(m).
+\]
+The ordinary PNT with classical error gives
+\[
+ m=\frac{cL}{M}\left(1+\frac{1-\log c}{M}+o(1/M)\right).
+\]
+Also \(\sum_{p\le Y}\log\log p=m\log M+o(m)\): omit the \(p\le Y/\log^2Y\) terms, which are \(O(m/\log^2Y)\) in number by PNT and each differ from \(\log M\) by \(O(1+\log M)\); every remaining term differs from \(\log M\) by \(o(1)\). Stirling thus gives
+\[
+ \log A=L+[c\log\lambda+(c+1)(1-\log c)+o(1)]\frac L M.
+\]
+Condition (14) makes the bracket strictly negative. Therefore \(A\le\exp(L-\kappa L/M)\) for some fixed \(\kappa>0\) and all large \(L\).
+
+To apply this second-order saving, split indices below the exact previously proved [near-logarithmic cutoff](fermat-near-log-index-W-density.md) off first. Let \(t=\log Z\), \(L=\log t\), choose fixed \(D>1+1/c+2\), and put \(J=t/L^D\). For every remaining eligible \(k\), take \(j=k\) if \(k\le J\); otherwise take a greedy divisor \(j\mid k\) with \(J/Y_{\max}<j\le J\), where \(Y_{\max}=c\log\log(2Z)\). Because \(k\) lies above the near-logarithmic cutoff throughout this residual list, these choices have
+\[
+ \log j\ge L-O(\sqrt{L\log L})=L-o(L/M),
+ \qquad
+ j\log(2Aj)\ll_s t L^{1+1/c-D}=o(t).
+\]
+Thus the unconditional partial-field Chebotarev theorem applies uniformly. A single index contributes at most \(O_s((1+\log t)/(jt))\) to the harmonic block. Multiplication by the count \(A\le\exp(L-\kappa L/M)\) shows that the entire residual block contributes \(O_s(t^{-1}\exp(-\kappa' L/M))\) for any fixed \(0<\kappa'<\kappa\) and large \(L\). Summing over \(Z=2^iT\) converges: the integral substitution \(L=\log t\) reduces the tail to \(\int_{\log\log T}^\infty \exp(-\kappa' L/\log L)\,dL\), which is \(O(\exp(-\kappa''\log\log T/\log_3T))\) for every \(0<\kappa''<\kappa'\). For example, absorb polynomial factors using a dyadic decomposition in \(L\) and \(L/\log L\) increasing by a factor at least \(3/2\) at each sufficiently large doubling. Hence the residual reciprocal ranks are summable with the stated stronger tail. Combining with the near-logarithmic range gives the same (2), avoidance and exact Wieferich-pruning consequences. This remains a structured-index result only. The [multibase partial Kummer extension](shifted-powers-multibase-partial-kummer-rank-tails.md) gives a saving of \(j^R\) for \(R\) independent bases; the same entropy principle there uses \(q<R\) in place of \(q<1\), with the common-subgroup assumptions of that theorem.
