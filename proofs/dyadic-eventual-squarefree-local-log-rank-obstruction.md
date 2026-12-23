@@ -127,3 +127,45 @@ This is a scalar q-adic analytic power series vanishing at distinct points y_j t
 For the joint tuple statement, for each fixed contact ideal and auxiliary q_0 choose integer coefficients approaching 1 in Z_{q_0} and approaching 0 in every Z_q, q∈Q−{q_0}, by finite CRT at arbitrarily high powers. Multiplying the tuple by these integers and passing to the product closure isolates its q_0 coordinate. The projected contact vectors span each V_q, so choose finitely many forming a basis; the closure contains their Z_q-span on that isolated coordinate, an open lattice. Doing this for each q gives the product lattice claimed. One may choose distinct rational primes for each basis and for successive auxiliary primes by excluding all primes previously used, since the full-span proof tolerates every finite exclusion.
 
 These additional directions remain necessary constraints only; no upper bound on actual Wieferich primes meeting them is implied.
+
+
+### A quantitative odd-q tradeoff with multiplicative orders
+
+There is also a conditional uniformity refinement at an odd auxiliary prime q. Fix the same parameter progression and any nonzero Q_q-linear functional f:V_q→Q_q. For an integer threshold E (valuation normalized by v_q(q)=1), let S_E be the set of rational primes p≠2,q occurring in the Wieferich contact pool for which **some** contact ideal 𝔭 over p has
+```
+v_q(f(λ_q(𝔭))) ≤ E.
+```
+There is a constant C_f, depending on the fixed field, progression, f and fixed ordinary/index exclusions, such that whenever S_E is finite,
+```
+max( D_0, max_{p∈S_E} v_q(ord_p(2)) ) ≥ E+1−C_f,       (3)
+```
+where D_0 is a fixed finite baseline (empty inner maximum omitted). In particular, if all actual Wieferich contact orders have q-primary exponents bounded by D, then for every f≠0 infinitely many contact ideals over distinct rational primes have f-valuation bounded by a constant depending on D and f. More strongly, in this bounded-order case the closed Z_q-span of the λ_q contact vectors after arbitrary finite rational exclusions contains one uniform open lattice, independent of the exclusions. If instead every fixed f-valuation threshold has only finitely many such primes, (3) forces q-primary order exponents to grow among those low-valuation contact primes themselves.
+
+**Proof of (3).** Choose r positive in the parameter progression so that f(π_q(η_r))≠0 for η_r=θ/(1−2^r θ). Such an r exists: the scalar rational function f(π_q(θ/(1−xθ))) over Q_q is not identically zero, because its expansion at x=0 has the coefficients f(π_q(θ^k)), k≥1, and the first m θ-powers span A_q. Its finitely many roots cannot contain every distinct rational x=2^r in the progression. There are no poles at those x because β_r≠0.
+
+For this r and f, if y is sufficiently q-adically small, the first term of
+```
+f(π_q(log_q(1−y η_r))) = −f(π_q(η_r)) y − Σ_{k≥2} f(π_q(η_r^k)) y^k/k
+```
+strictly dominates all later terms in valuation. This follows from the nonzero first coefficient and convergence on a neighborhood of zero. Choose once a sufficiently large integer J≥0 so this holds whenever v_q(y)≥J; increasing J does no harm.
+
+If S_E finite, freeze their exact valuations at r together with those at all fixed ordinary and index exceptions, at primes dividing c, and at rational q (above c the valuations are constant). As before choose L a common period also divisible by H and q−1. Choose the lcm of those periods, with no unnecessary extra q-power. For every frozen prime ideal over p≠2,q,c, its multiplicative order of 2 modulo the required ideal power is d_p times a power of p, because the residue order of rational 2 is exactly d_p and the kernel of reduction is a p-group. Thus its q-valuation is exactly v_q(d_p), independent of the lifted precision. The order and valuation restrictions over rational q, together with H and the fixed exceptions, supply a baseline D_0 independent of E. Consequently
+```
+v_q(L)= D_E := max( D_0, max_{p∈S_E} v_q(d_p) ).
+```
+Set t=r+L q^J. It lies in the progression, and preserves every frozen valuation. With y=2^t−2^r, LTE for odd q gives
+```
+v_q(y)=v_q(2^(q−1)−1)+D_E+J,
+```
+since q−1|L and q∤q−1. Hence the first-term dominance applies and
+```
+v_q(f(λ_q((β_t))−λ_q((β_r)))) = D_E+C_f,
+C_f=v_q(2^(q−1)−1)+J+v_q(f(π_q(η_r))).
+```
+But this difference is a finite integer combination of λ_q vectors of remaining contact ideals. Every such ideal has f-valuation at least E+1, by the definition and exclusion of S_E (primes above q, 2, or c are frozen separately). Thus its difference valuation is at least E+1, proving (3).
+
+Here is the uniform-lattice consequence when D is bounded on the actual contact pool. Fix any full Z_q-lattice L_q in V_q, and normalize f by f(L_q)=Z_q. One can choose finitely many r values in the progression whose π_q(η_r) span V_q: the same rational-function nonvanishing argument shows their full set spans. Their Z_q-span is a full lattice containing q^B L_q for some fixed integer B. Hence for every primitive f there is one of this finite list with v_q(f(π_q(η_r)))≤B. The needed analytic J can be chosen uniformly over this finite list and all primitive f: the coefficients f(π_q(η_r^k)) have valuations bounded below linearly in k uniformly for primitive functionals (use any fixed norm and multiplication bound in the finite-dimensional algebra), while the first coefficient has valuation≤B. Thus a single sufficiently large J ensures first-term dominance. The baseline D_0 is also uniformly bounded over the finite list, including rational q and all fixed exceptions. Formula (3) now gives a uniform E_0 such that S_E0 is infinite for every primitive f. In particular the closed Z_q-span after any finite rational exclusions has an element with f-valuation≤E_0 for every primitive f.
+
+Excluding rational q, the contact λ_q vectors lie in a fixed bounded subset of V_q: ideal generators of powers of primes not over q are local units above q, their logarithms belong to a compact set, and division by the fixed class exponent and projection preserve boundedness. Therefore their closed Z_q-span is a compact full lattice (full rank was already proved). By Smith normal form relative to L_q, if a largest elementary-divisor exponent exceeded E_0, a primitive dual coordinate functional would take the entire lattice inside q^(E_0+1)Z_q, contradicting the preceding uniform nonvanishing. Thus this lattice contains q^E0 L_q, uniformly under every finite rational-prime exclusion (enlarging E_0 to nonnegative if necessary).
+
+There is no known bound D for these actual Wieferich contacts. The quantitative tradeoff and its bounded-order corollary are necessary structural implications, not new existence or upper-distribution theorems for Wieferich primes.
