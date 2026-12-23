@@ -495,3 +495,108 @@ Similarly a common Wieferich supporting prime has square period \(d\), when the 
 For larger ordinary primes we use the earlier rank-two supporting-prime reciprocal estimate \(\sum_{p>Z}1/(pd)\ll Z^{-2/3}/\log Z\). The recurrence terms from all \(p>e^{\delta Y}\) delete at most \(O(Xe^{-2\delta Y/3})=o(Xe^{-(\kappa+o(1))Y})\) distinct rows. To the recurrence terms add the first-phase endpoint counts: at most one per supporting prime, at most \(\pi(P)\) for \(p\le P\); the earlier rank-two count for periods \(pd\le W\) is \(O(W^{3/5}/\log W)\); the earlier moderate-index count for periods \(pd\le W\) is \(O(\sqrt{W}/\log W)\) for the stated \(B>1\). Inserting the three displayed horizons makes each endpoint cost \(O(Xe^{-(\kappa+\epsilon)Y})\), negligible compared with the surviving distinct count. This completes the proof.
 
 The construction uses only the PNT, the extremal slot weight, and the prior actual-phase/support-prime bounds in this note and its linked proofs. It neither relies on primes in progressions at a growing level nor asserts that the selected \(n\) itself is prime. It gives one family of near-full power cardinality with a subpower-smooth successor and simultaneous actual-owner restrictions. Unrestricted early singleton ordinary owners and common Wieferich owners remain.
+
+
+## 11. Polylogarithmically smooth successors: a different analytic mechanism (unconditional)
+
+The square-root-scale smoothness limitation of §10 is not intrinsic to the actual-row sieve. We can instead use two complementary smooth-number progression estimates.
+
+Write \(L=\log X\), let \(A>0\) be a sufficiently large absolute constant, and take
+\[
+L^A\le y\le \exp(L^{1/2}).
+\]
+Put \(P_0=\lfloor\log L\rfloor\), \(M=\operatorname{lcm}(1,\ldots,P_0)\), \(x=X/M\), and \(S=\Psi(x,y)\), the number of \(y\)-smooth positive integers up to \(x\). Uniformly \(M=L^{1+o(1)}\). In the fixed \(y=L^A\) case,
+\[
+S=X^{1-1/A+o(1)};
+\]
+if \(\log y/\log L\to\infty\), then \(S=X^{1-o(1)}\). There are \(\gg S\) distinct integers \(n\in[X,2X]\) such that \(P^+(n+1)\le y\), both fixed values \(2^n\pm3\) have no square owner \(p\le P_0\), and neither has an ordinary square owner in any of the ranges
+\[
+p\le P,\qquad pd\le W,\qquad pd\le W_2\ \text{ if }k\le(\log d)/(\log\log d)^B,
+\]
+where the fixed \(B>1\) is as in the earlier moderate-index count, and one may prescribe
+\[
+P=o(S\log S),\quad W=o((S\log S)^{5/3}),\quad
+W_2=o((S\log S)^2).
+\]
+In particular \(y=L^A\) permits every fixed power horizon strictly below \(1-1/A,\ (5/3)(1-1/A),\ 2(1-1/A)\), respectively. The family with \(y=L^{A(X)}\), \(A(X)\to\infty\) arbitrarily slowly within the range, permits \(X^{1-o(1)}\) rows with polylog-exponent smoothness and every fixed power horizon strictly below \(1,5/3,2\), respectively. Every remaining actual square owner obeys \(P^+(d/b)\le y\), with \(b=\operatorname{ord}_p(\mp6)\) for the chosen sign.
+
+More generally, one can simultaneously delete a prescribed fixed common-Wieferich supporting-prime family for either sign if its counting function by order has
+\[
+N_{\cal C}(D):=\#\{p\in{\cal C}:d\le D\}\ll D^\rho\quad(0<\rho<1),
+\qquad
+\sum_{p\in{\cal C}}b^{-\beta}<\infty\quad(0<\beta<1).
+\]
+Here \(A\) may be increased depending on \(\rho,\beta\). The additional horizon is \(d=o(S^{1/\rho})\), i.e., delete every member of this family with \(d\le D_*(X)\) where \(D_*(X)=o(S^{1/\rho})\). The hypotheses are restrictions on the family, not known for the whole common-Wieferich set.
+
+**Analytic inputs.** We use Adam J. Harper, [Bombieri–Vinogradov and Barban–Davenport–Halberstam type theorems for smooth numbers](https://arxiv.org/abs/1208.5992), Theorem 1, in the effective form
+\[
+\sum_{q\le Q}\max_{(a,q)=1}
+\left|\Psi(z,y;q,a)-\frac{\Psi_q(z,y)}{\varphi(q)}\right|
+\ll
+\Psi(z,y)\left(e^{-c u_z/\log^2(u_z+1)}+y^{-c}\right)
+ +\sqrt{\Psi(z,y)}Q(\log z)^{7/2},
+\quad u_z=\frac{\log z}{\log y},
+\]
+for an absolute \(c>0\), \(y\ge(\log z)^K\) with an absolute sufficiently large \(K\), and \(Q\le\sqrt{\Psi(z,y)}\). Here \(\Psi_q\) counts the smooth integers coprime to \(q\).
+
+We also use Harper, [Minor arcs, mean values, and restriction theory for exponential sums over smooth numbers](https://arxiv.org/abs/1408.1662), §2.1, Smooth Numbers Results 1–3 and equation (2.1) (including the Hildebrand–Tenenbaum and La Bretèche–Tenenbaum inputs cited there). Specifically, for the saddle point \(\alpha=\alpha(x,y)\),
+\[
+\alpha=1-\frac{\log(u\log(u+1))+O(1)}{\log y},\quad u=\log x/\log y,\qquad
+\Psi(x/h,y)\ll h^{-\alpha}\Psi(x,y)\quad(h\ge1).
+\]
+The asymptotic for \(S\) at \(y=L^A\) is the standard polylogarithmic specialization of the Hildebrand–Tenenbaum estimate; monotonicity gives the \(X^{1-o(1)}\) version. The saddle-point expression also yields \(\Psi(2x,y)/\Psi(x,y)=2^\alpha(1+o(1))\) in the present range: the saddle logarithm has derivative \(\alpha\) with respect to \(\log x\), \(\alpha\) changes by \(o(1)\) under doubling, and the prefactor changes by \(1+o(1)\). For example, the bound on that derivative of \(\alpha\) used in the proof of Smooth Numbers Result 2 of Harper's first paper suffices here. The range has \(y\gg\log x\) and \(u\to\infty\), so the relative error of the saddle expression is \(o(1)\).
+
+Most importantly, Smooth Numbers Result 3 of Harper's second paper gives the following general **upper bound, valid also for nonreduced residue classes**:
+\[
+\#\{x\le m\le2x: P^+(m)\le y,\ m\equiv a\bmod q\}
+\ll S(\log x)q^{-\alpha},\qquad qy\le x.
+\tag{17}
+\]
+This is the dyadic-interval specialization \(Z=x\) of that result. The logarithmic loss in (17) is harmless for large enough moduli in the present application.
+
+**Candidate rows and compression.** Use \(n=Mm-1\) for \(y\)-smooth \(m\in[x,2x]\), dropping at most two endpoints to stay in \([X,2X]\). There are \(\gg S\) such candidates. All primes dividing \(M\) are at most \(P_0<y\), so the successor is \(y\)-smooth. Exactly as in §10, small prime squares are screened by \(n\equiv-1\bmod M\). If \(p>P_0\) is an actual square owner, then \(2^{n+1}\equiv\mp6\bmod p\), so
+\[
+b=d/\gcd(d,n+1),\qquad b\mid d/\gcd(d,M).
+\]
+In particular the final asserted smoothness of \(d/b\) holds. A square phase when it exists has one residue modulo \(T=pd\) for ordinary primes and \(T=d\) for common Wieferich primes. Restricting \(n+1=Mm\) gives at most one residue \(a\bmod T'\), where \(T'=T/\gcd(T,M)\). In the ordinary case \(p\nmid M\) and \(T'\) is divisible by \(pb\), and in the common Wieferich case \(T'\ge b\).
+
+**Reciprocal weight of anchor orders.** Fix \(a_0\in(2/3,1)\). For either fixed sign,
+\[
+\sum_{p>Z}(pb)^{-a_0}\ll_{a_0} Z^{1-3a_0/2}.
+\tag{18}
+\]
+Indeed in a prime dyad \(P<p\le2P\), the number of primes with \(b\le D\) is \(O(D^2/\log P)\): each divides one of \((\mp6)^j-1\) for \(j\le D\), a product of nonzero integers of logarithmic absolute size \(O(D^2)\). For \(b\le\sqrt P\), sum over dyads of \(b\), using this bound; for \(b>\sqrt P\), use the prime-count upper bound \(O(P/\log P)\). Both yield \(O(P^{1-3a_0/2}/\log P)\), whose dyadic sum proves (18). Logarithmic factors \(\log\log(3p)\) can be included at the cost of, e.g., an arbitrarily small loss in the exponent.
+
+**Small and intermediate ordinary owners.** Choose \(a_0=9/10\) and a fixed \(C=12\), enlarging \(C,a_0\) below when adding the specified common-Wieferich family. Increase \(A\) so that \(\alpha\ge a_0\) for large \(X\). For \(L^C<p\le X^{1/3}\), \(T'y\le p^2 y\le X^{2/3+o(1)}<x\). By (17) and (18), all such actual square owners delete at most
+\[
+\ll S L\sum_{p>L^C}(pb)^{-a_0}
+\ll S L^{1-C(3a_0/2-1)}=o(S)
+\]
+rows.
+
+For \(P_0<p\le L^C\) we use the first, averaged estimate instead, treating nonreduced classes exactly. Put \(g=\gcd(a,T')\), \(q=T'/g\). If \(g\) is not \(y\)-smooth, there is no candidate in that residue. Otherwise write \(m=g w\) and count \(w\le2x/g\), \(w\equiv a/g\bmod q\), now reduced. Both \(g,q\le L^{2C}\); the case \(q=1\) is allowed. At fixed \(g\), each \(q\) corresponds to at most one \(p\) not dividing \(g\) (then \(p\) is the largest prime factor of \(q\)), and at most \(\omega(g)\) further primes (if \(p\mid g\)). Apply the averaged estimate at \(z=2x/g\) and \(Q=L^{2C}\) separately for each \(g\), using at most this multiplicity. All \(z=X^{1-o(1)}\), the hypothesis on \(Q\) holds with a power margin, and \(u_z\gg L^{1/2}\). Moreover \(\Psi(z,y)\ll S\) uniformly. Consequently the total error is
+\[
+\ll S L^{2C+O(1)}\big(e^{-c' L^{1/2}/(\log L)^2}+y^{-c}\big)
+ + S^{1/2}L^{4C+O(1)}=o(S)
+\]
+if \(A\) is large enough. This uses only the effective form of Harper's theorem; no exceptional-zero hypothesis is needed.
+
+The main terms are each
+\[
+\ll S\frac{g^{-\alpha'}}{\varphi(q)}
+\ll S(T')^{-a_0}\log\log(3T'),
+\]
+using the local scaling bound at \(2x\) (with \(\alpha'=\alpha(2x,y)\ge a_0\)), the bounded doubling ratio, \(gq=T'\), and \(q/\varphi(q)\ll\log\log(3q)\). Since \(T'\ge pb\) and \(T'\le p^2\), their sum is \(o(S)\) by (18) and \(P_0\to\infty\). This clears every ordinary \(p\le X^{1/3}\), for both signs.
+
+**Large ordinary owners.** As in §10, the recurrence terms for all \(p>X^{1/3}\) sum to \(O(X^{7/9})=o(S)\) when \(A\) is sufficiently large. The three prescribed endpoint counts are \(O(P/\log P)\), \(O(W^{3/5}/\log W)\), and \(O(\sqrt{W_2}/\log W_2)\), using the earlier ordinary-prime and period counts, with bounded parameters treated trivially. Each is \(o(S)\) for its displayed horizon. Hence deleting the union of these ranges still leaves \(\gg S\) distinct actual rows.
+
+**Restricted common-Wieferich families.** Now suppose the stated two hypotheses hold for the additional family (take the union for both signs). Choose \(a_0\in(\max(9/10,\rho,\beta),1)\), and increase \(C\) so \(C(a_0-\rho)>3\), \(C\ge12\). Again \(A\) may be increased. For \(d\le L^C\), use the same gcd reduction and Harper averaged estimate with \(g,q\le L^{2C}\). For a given pair \((g,q)\), there are at most \(O(L^{2C})\) possible primes, since every possible \(d\le L^C\) supplies only \(O(d)\) primes dividing \(2^d-1\). Thus a further polynomial logarithmic error multiplier is harmless by increasing \(A\). The same main-term upper bound is \(O(S(T')^{-a_0}\log\log(3T'))\ll S b^{-\beta}\), using \(T'\ge b\) and \(a_0>\beta\). Summing over \(p>P_0\) gives \(o(S)\) by the assumed convergence.
+
+For \(L^C<d\le X^{1/3}\), \(T'y<x\), \(T'\ge d/M\). The upper bound (17) and dyadic summation using \(N_{\cal C}(D)\ll D^\rho\) delete at most
+\[
+\ll S L M^{a_0}\sum_{p\in{\cal C},\,d>L^C}d^{-a_0}
+\ll S L^{1+a_0+C(\rho-a_0)+o(1)}=o(S).
+\]
+For \(d>X^{1/3}\), the recurrence contribution over the family is \(O(X^{1-(1-\rho)/3})=o(S)\) if \(1/A<(1-\rho)/3\). Its first-phase endpoint contribution up to \(D_*=o(S^{1/\rho})\) is \(O(D_*^\rho)=o(S)\), as required. This proves the simultaneous restricted common-Wieferich assertion.
+
+The result controls actual lifted phases on a family of substantially smoother successors than §10, with no growing prime-slot construction and no restriction that the row exponent itself be prime. It does not bound isolated high ordinary first phases or unrestricted common Wieferich owners.
