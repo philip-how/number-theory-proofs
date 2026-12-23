@@ -100,3 +100,45 @@ Every rank \(d_p\) satisfies \(p\le2^{2^s d_p}+1\) and hence \(d_p\gg_s\log p\).
 The converse implication from (7) is not asserted. Contrapositively, if the global Wieferich count were \(O(\log x/(\log\log x)^{1+\epsilon})\) for some fixed \(\epsilon>0\) (a hypothesis, not a known bound), then partial summation would give convergence of \(\sum_{p\ {\rm Wieferich}}1/\log p\). Every fixed color with squarefree seed would then have positive relative natural density by the summable-rank argument from the ordinary-square note. The same conditional conclusion holds under a summable reciprocal-order condition for the true Wieferich ranks directly.
 
 Equation (1) also shows that any proof that the true rank list in a squarefree-seed color is not Behrend is sufficient to establish infinitely many fixed \(2^n+1\) squarefree rows; it is not necessary to establish full reciprocal summability. No such unconditional non-Behrend theorem is proved here, so the fixed-shift question remains open.
+
+
+## 4. Zero density would force arbitrarily many independent actual square contacts
+
+*Added 23 December 2026, after the [near-logarithmic low-index exclusion](fermat-near-log-index-W-density.md). This is a further necessary density obstruction, not its disproof.*
+
+The following consequence strengthens the single-owner interpretation of the zero-density alternative. Suppose a finite set \(S\) of colors has squarefree seeds and \(L_s=0\) for every \(s\in S\). Then, for every prescribed positive integer \(N\), rank threshold \(T_0\), and finite set of primes \(P_0\), a set of relative natural density one among odd \(m\) satisfies all of the following jointly:
+
+* In every color \(s\in S\), the actual number \(2^{2^s m}+1\) has at least \(N\) distinct rational Wieferich square owners \(p_i\) with odd ranks \(d_i>T_0\), where \(\operatorname{ord}_{p_i}(2)=2^{s+1}d_i\).
+* The chosen ranks are squarefree, coprime to every prime in \(P_0\), and pairwise coprime across **all** the chosen contacts, including across colors. The actual owners are distinct rational primes, and no chosen \(p_i\) divides any other chosen rank.
+* Every chosen owner has high index
+\[
+      \frac{p_i-1}{2^{s+1}d_i}>
+      \log d_i\,\exp(-64\sqrt{\log\log d_i\,\log_3 d_i})
+\]
+(with the rank threshold increased if needed to make the expression defined). Its valuation is exactly its native Wieferich depth
+\[
+            v_{p_i}(2^{2^s m}+1)
+           =v_{p_i}(2^{2^s d_i}+1)\ge2,
+\]
+i.e. not augmented by \(p_i\mid m/d_i\).
+
+In particular the number of such independent genuine square contacts would diverge in probability, without claiming any growth rate. If the global logarithmic squarefree density in (2) were zero, these conclusions would apply to **any** finite selection of squarefree-seed colors simultaneously.
+
+**Pruning lemma.** More generally, suppose a list \(B\) of odd moduli greater than one is Behrend (relative density of multiples equal to one), and \(\mathcal D\) is any divisor-closed set of positive odd integers of positive relative logarithmic density. Then \(B\cap\mathcal D\) remains Behrend. Indeed \(\mathcal D=F(\mathbb N_{\rm odd}\setminus\mathcal D)\), since an odd integer in \(\mathcal D\) has all odd divisors in it. Thus \(F(B\setminus\mathcal D)\) contains \(\mathcal D\), and has positive logarithmic density. If \(F(B\cap\mathcal D)\) also had positive logarithmic density, association (5) and the Davenport--Erdős limit would give positive logarithmic density for \(F(B)\), a contradiction. Thus the multiples of \(B\cap\mathcal D\) have logarithmic and lower natural density one, and consequently natural density one. In particular, requiring ranks to be squarefree and coprime to any finite list of primes is admissible: that divisor-closed set has positive natural density by the elementary product for squarefree and coprimality conditions. Deleting any fixed finite set of ranks likewise preserves the Behrend property, because the avoidance set of the deleted finite list has positive density.
+
+For each \(s\in S\), (1) and the near-logarithmic low-index theorem prove that the list of ranks of true high-index Wieferich owners of that color is Behrend. All its ranks exceed one by squarefree seeds. Retain only squarefree ranks and those coprime to the finitely many required primes, using the pruning lemma. Retain ranks above an arbitrarily large threshold \(T\ge T_0\), using finite deletion.
+
+Let \(\varepsilon>0\). The proof of the [ordinary-owner Brun--Titchmarsh estimate](fermat-ordinary-owner-brun-titchmarsh-density.md), specifically the order-fiber reciprocal bound (5) there, actually sums all primes of the designated exact order, not just ordinary primes. As in its bound (1), for any fixed color,
+\[
+ \sum_{\substack{p:\operatorname{ord}_p(2)=2^{s+1}d_p\\ d_p>T}}
+                     \frac1{p\,d_p}
+ \ll_s \frac{\log(s+2)+\log\log(3T)}{2^s T}.
+ \tag{8}
+\]
+Thus the relative upper natural density of odd \(m\) for which any such \(p\,d_p\mid m\) is at most twice the series in (8), using the uniform bound for finite counts of odd multiples. Choose \(T\) so large that the sum over the finitely many colors is below \(\varepsilon/2\). Outside these exceptional rows every contact with \(d_p>T,\ d_p\mid m\) has \(p\nmid m/d_p\); hence LTE gives its native depth exactly.
+
+We now construct \(N|S|\) finite sublists of ranks in succession, with one sublist for each requested contact. If \(S\) is empty the statement is vacuous, so assume it is nonempty. For the next prescribed color, begin with its Behrend high-index rank list. Require ranks to be squarefree, coprime to \(P_0\), and coprime to all prime factors of all previously selected ranks and all previously selected rational owners; this is a finite set of forbidden primes, so the pruned list is still Behrend. Further require each rank to exceed \(T\) and every previously selected rank and owner, a finite deletion. By the finite CRT limit of this Behrend list, there is a finite sublist whose multiples have relative density greater than \(1-\varepsilon/(2N|S|)\). For each rank in it choose one actual high-index Wieferich prime owner of this color, and proceed to the next sublist.
+
+The intersection of the multiples sets of the \(N|S|\) finite sublists is periodic and has relative natural density greater than \(1-\varepsilon/2\) by the union bound on their complements. In each row of this intersection choose one rank from every sublist and its designated owner. The construction gives pairwise coprime ranks, and all the other roughness conditions. No two owners can coincide because the exact order fixes both its dyadic color and its odd rank. An earlier owner cannot divide a later rank by the imposed coprimality, while a later owner exceeds its own rank, which exceeds every earlier rank, so it cannot divide an earlier rank either. Removing the exceptional intrinsic-extra-depth rows from (8) leaves relative lower natural density at least \(1-\varepsilon\), with LTE ensuring the claimed native depth. Since the event in the assertion is fixed by \(S,N,T_0,P_0\) (not by \(\varepsilon,T\), or the sublists), letting \(\varepsilon\downarrow0\) proves its relative natural density one.
+
+If the global logarithmic density in (2) is zero, every nonnegative \(L_s\) is zero, which gives the last assertion on squarefree-seed colors. Even this strong multiple-contact consequence does not prove a contradiction for true high-index Wieferich owners; the fixed-shift squarefree-infinitude question remains open.
