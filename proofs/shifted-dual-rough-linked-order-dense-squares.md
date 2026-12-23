@@ -211,3 +211,86 @@ For a family with \(N(D)\ll D/(\log(2D))^{1+\Delta}\) satisfying the last hypoth
    \ll S Q(\log D_0)^{-\Delta}(\log\log D_0)^2=o(S).
 \]
 These lower cutoffs are both \(o(z)\) for every scale in (2), so the nontrivial-drop branches already imply them. More importantly the new assertion applies directly to all primitive linked owners \(e_-=1,\ e_+\in\{1,2\}\) of these sparse families above \(D_0\), including when the auxiliary order \(b_*\) is arbitrarily small. Finite verified rank exclusions can complement, but not replace, the growing lower cutoff. No claim is made that all common-Wieferich primes have such rank counts, or that the primitive linked owners below \(D_0\) are automatically screened.
+
+## 7. A third rough link removes the auxiliary-order penalty at high rank
+
+We may additionally require that
+\[
+                u=(n-1)/Q
+\]
+is odd, squarefree, and has every prime factor at least \(z\), on the same progression \(n=1+Qu\). In particular \((u,Q)=1\), and the exact local exponents in \(n-1\) at every prime of \(Q\) are those of \(Q\). This is a triple-rough construction with fixed core \(Q\) in the third neighbor, not a simultaneous assertion that three consecutive integers are fully odd-rough. It directly treats the auxiliary target \(b_*=\operatorname{ord}_p(-c/2)\), which appears in the ordinary and common-Wieferich CRT compression above.
+
+In this section take either scale (2), with a sufficiently smaller fixed \(\epsilon>0\) if using the power scale, to accommodate sieve dimension 3. For each prime \(\ell<z\) let
+\[
+ \omega_3(\ell)=
+ \begin{cases}1,&\ell\mid Q,\\ 3,&\ell\nmid Q.\end{cases}
+ \qquad
+ V_3=\prod_{\ell<z}(1-\omega_3(\ell)/\ell),\quad
+ S_3=(X/Q)V_3.
+\tag{13}
+\]
+The prime 2 is in \(Q\), and \(\omega_3(2)=1\) explicitly enforces \(u\) odd. All prime factors of \(Q\) are less than \(z\). At \(\ell\mid Q\), \(n,n+1\) have residues 1 and 2, so the only new forbidden residue is \(u=0\bmod\ell\); at \(\ell\nmid Q\) there are three distinct forbidden residues \(u=0,-1/Q,-2/Q\bmod\ell\). Since \(2,3\mid Q\) eventually, such \(\ell\) are at least 5. The dimension-3 hypothesis in Rosser's theorem is uniform, as the weights are bounded above by 3 for primes at least 5, and the small primes 2 and 3 contribute fixed constants. Mertens and the convergent higher terms give
+\[
+ V_3\asymp \frac{E_Q^2}{(\log z)^3},
+ \qquad E_Q=\prod_{\ell\mid Q}(1-1/\ell)^{-1}.
+\tag{14}
+\]
+Indeed for \(\ell\nmid Q\) the factor is \((1-1/\ell)^3(1+O(1/\ell^2))\), and for \(\ell\mid Q\) it is \((1-1/\ell)^3(1-1/\ell)^{-2}\). The finitely many low primes are included directly.
+
+The proof of Section 1 applied to the integer parameter \(u\) on an interval of length \(X/Q\) now has multiplicative residue weight \(\prod_{\ell\mid k}\omega_3(\ell)\le3^{\omega(k)}\), with remainder at most this weight by CRT counting. In the subpower case the same Bonferroni argument uses \(W=\sum_{\ell<z}\omega_3(\ell)/\ell\le (3+o(1))\log L\) and a sufficiently large fixed multiple of \(\log L\) truncation. In the power case use the dimension-3 Rosser sieve with level \(D_s=X^{1/4}\) and fixed sufficiently large \(s=1/(4\epsilon)\); the remainder is \(O(\sum_{k\le D_s}3^{\omega(k)})\ll D_s(\log D_s)^2\), since \(3^{\omega(k)}\le\tau_3(k)\). In both cases this gives \(\gg S_3\) triple-rough rows and the corresponding uniform upper bound on any subprogression of the \(u\) parameter of modulus at most \(X^{1/2}\). The shortest such progression has length \(\ge X^{1/2}/Q\), making the remainders negligible relative to its product main term. Removing square factors of \(n,n+1,u\) costs \(O(X/z+\sqrt X+(X/Q)/z+\sqrt{X/Q})=o(S_3)\); all their small primes are already absent except \(v_2(n+1)=1\). This proves the stated triple construction.
+
+Here is the exact CRT upper bound: in an actual phase \(n\equiv a\bmod T\) put \(h=(T,Q)\). If \(a-1\) is not divisible by \(h\), the phase is incompatible. Otherwise
+\[
+            (Q/h)u\equiv(a-1)/h\pmod{T/h},
+\]
+which specifies one residue of \(u\bmod T/h\), because \((Q/h,T/h)=1\). Every prime dividing that modulus must have a locally safe residue in a triple-rough candidate. For all other sieve primes the residue counts are still precisely \(\omega_3(\ell)\), by invertibility of the modulus. In particular if \(\ell\mid Q\) also divides \(T/h\), the omitted factor is \((1-1/\ell)^{-1}\), not \((1-3/\ell)^{-1}\). Thus for \(T\le X^{1/2}\) the uniform upper sieve bound is
+\[
+ \#\{\text{compatible triple-rough rows}\}
+ \ll S_3\,\frac{h}{T}
+     \prod_{\substack{\ell<z\\\ell\mid T/h}}
+                         (1-\omega_3(\ell)/\ell)^{-1}
+ \ll S_3\,\frac{h}{T}(\log\log(3T/h))^3.                      \tag{15}
+\]
+The last bound follows by the same prime-factor reciprocal estimate as (8); the factors at 2 and 3 are bounded.
+
+All the ordinary screens, strict rank-gap screens, and tiny growing lower-rank cutoff screens of Sections 2–3 and 6 hold with \(S_3\) replacing \(S\). For ordinary primes \(p>P_0\), \(h=(d,Q)\) and still \(b_*\mid d/h\), so the reciprocal tail (9) with the third power of \(\log\log(3p)\) converges. For common-Wieferich rank gaps use \(h/T\le Q/d\) and the same dyadic counts with the third power factor, which does not change any strict exponent conditions. For the log-gap family condition replace \(Q(\log z)^2=o(L^\Delta)\) by \(Q(\log z)^3=o(L^\Delta)\) (and still choose \(2c_Q<\Delta\)); the small-rank estimate acquires a third power of \(\log\log D_0\), harmless under the same strict margin. No rank assumption is added to the ordinary theorem. The small-target direct screens of Section 4 hold with the slightly smaller cutoff \(z\log z/[Q(\log\log z)^4]\): for either nontrivial principal drop \(e_t\), all odd prime factors are at least \(z\), and its possible isolated factor 2 already divides \(h\). Thus every sieve prime \(\ell<z\) dividing \(T/h=d/h\) must divide \(b_t\), even when \(\ell\mid Q\); the product in (15) is \(O((\log\log(3b_t))^3)\). Use \(h/T\le Q/(z b_t)\) and the Section 4 count, with this third power replacing the second.
+
+For an actual common-Wieferich prime define the third drop
+\[
+ e_* = d/b_*=\gcd(d,n-1).
+\]
+Here \(h=(d,Q)\mid e_*\); since \(n-1=Qu\) with \((Q,u)=1\), the residual drop \(e_*/h\mid u\) is coprime to \(Q\), squarefree, and, if nontrivial, at least \(z\). This is an exact gcd identity from prime valuations. Moreover \(T/h=(e_*/h)b_*\). If \(e_*/h>1\), every sieve prime below \(z\) dividing \(T/h\) therefore divides \(b_*\), including the sieve primes dividing \(Q\) that were omitted in (15). We have \(h/T=1/[(e_*/h)b_*]\le1/(z b_*)\), giving
+\[
+      \#\{\text{compatible rows}\}
+          \ll \frac{S_3}{z b_*}(\log\log(3b_*))^3             \tag{16}
+\]
+for \(d\le X^{1/2}\). There is **no factor \(Q\)** in this bound. Each fixed \(b_*\) gives at most \(O(b_*/\log z)\) primes in this branch, because \(p>d\ge z\) and \(p\mid(-c)^{b_*}-2^{b_*}\), a nonzero integer of log absolute size \(O(b_*)\). Define
+\[
+                 B_*=\frac{z\log z}{(\log\log z)^4}.
+\tag{17}
+\]
+Summing (16) for \(b_*\le B_*\) is \(O(S_3/\log\log z)=o(S_3)\). For \(d>X^{1/2}\), use the crude count \(O(B_*^2)\) of all primes in those target orders and the square-class multiplicity \(O(X^{1/2}+1)\); this is \(o(S_3)\) at both sifting scales, as before. Thus at every rank and height all actual common-Wieferich owners with \(e_*/h>1,\ b_*\le B_*\) are excluded, without a rank-count hypothesis.
+
+In particular **every remaining actual common-Wieferich owner with rank \(d>Q B_*\) has auxiliary order \(b_*>B_*\)**, even when both principal linked drops are primitive (\(e_-=1,\ e_+\in\{1,2\}\)). Indeed otherwise \(e_*=d/b_*>Q\ge h\), forcing the screened nontrivial residual drop. This is a direct high-rank constraint on the auxiliary order which controls all the CRT compression in (8), with cutoff \(B_*=X^\epsilon L/(\log L)^4\) up to a fixed factor in the power-rough case. It makes no claim about unrestricted large auxiliary orders or ranks \(d\le Q B_*\).
+
+There is also a third **separate** prime-neighbor variant in this power-rough construction. Require \(u=(n-1)/Q\) prime (without requiring either of the two primes in (11)). The variable \(u\) ranges on an interval of length \(\asymp X/Q\) and exceeds \(P_0\); hence prime \(u\) is rough, squarefree, and coprime to \(Q\). Sieve out odd \(\ell<z,\ \ell\nmid Q\) dividing either \(1+Qu\) or \(2+Qu\). The two forbidden residues \(-1/Q,-2/Q\bmod \ell\) are distinct and reduced, and \(\ell\ge5\), so the prime-sieve weight \(2/(\ell-1)<1\) has dimension 2. For a squarefree \(k\) of these sieve primes there are \(2^{\omega(k)}\) reduced residues modulo \(k\); the expected prime count has weight \(2^{\omega(k)}/\varphi(k)\) times the prime main count in the \(u\) interval. To bound the aggregate remainders, apply Bombieri–Vinogradov with level \(X^{1/4}\le (X/Q)^{1/2}/(\log X)^A\) for any fixed \(A\) eventually. The additional weight \(2^{\omega(k)}\) is handled by Cauchy–Schwarz: if \(R(k)\) is the maximum reduced-residue prime-count error for this interval, then
+\[
+ \sum_{k\le X^{1/4}}2^{\omega(k)}R(k)
+ \le \left(\sum_{k\le X^{1/4}}R(k)\right)^{1/2}
+      \left(\sum_{k\le X^{1/4}}4^{\omega(k)}R(k)\right)^{1/2}.
+\]
+The first factor squared is \(O_A((X/Q)L^{-A})\) by BV; the second is \(O((X/Q)L^{C})\) for some absolute \(C\), since trivially \(R(k)\ll(X/Q)/\varphi(k)+1\) and \(\sum_{k\le D}4^{\omega(k)}/\varphi(k)\ll (\log(2D))^{O(1)}\), by its Euler product and Mertens, while \(\sum_{k\le D}4^{\omega(k)}\ll D(\log(2D))^3\). Thus the weighted remainder is \(O_A((X/Q)L^{-A})\) for every fixed \(A\) after using BV with a sufficiently larger exponent. The dimension-2 lower Rosser sieve on the prime sequence at this level gives lower count
+\[
+      \gg\frac{X}{Q L}
+       \prod_{\substack{\ell<z,\ \ell\nmid Q\\\ell\ \rm prime}}
+                           (1-2/(\ell-1))
+      \asymp\frac{X}{Q L}\frac{E_Q^2}{(\log z)^2}
+      \asymp_\epsilon S_3,
+\]
+using the absolutely convergent \(O(1/\ell^2)\) corrections. Removing possible square factors of \(n,n+1\) costs \(o(S_3)\) as before. All earlier upper bounds on triple-rough rows transfer.
+
+If at such a row \(e_*/h>1\), the exact valuation identity gives \(e_*/h=u\), hence \(d=h u b_*\ge u b_*\). Each fixed prime determines \(d,h,b_*\), hence \(u=d/(h b_*)\) and \(n=1+Qu\) uniquely in this branch. For \(d\le H\) one has \(b_*\le 2QH/X\), since \(u\ge X/(2Q)\) for large \(X\), and \(p>d\ge u\) gives \(\log p\gg L\). Counting by the size of \((-c)^{b_*}-2^{b_*}\) gives at most \(O(b_*/L)\) primes for each \(b_*\), regardless of whether their actual contacts are ordinary, common-Wieferich, square, or only first-power. Thus the entire auxiliary nontrivial-residual-drop branch is screened through
+\[
+                      H=o((X/Q)\sqrt{S_3 L}),
+\]
+again a rank horizon of size \(X^{3/2-o(1)}\) for subpower loss. This is the auxiliary version of Section 5 and is independent of the prime-count hypothesis for common-Wieferich primes. No simultaneous primality of \(u,n,(n+1)/2\) is asserted.
