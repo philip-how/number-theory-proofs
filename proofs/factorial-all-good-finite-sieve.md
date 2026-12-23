@@ -417,3 +417,15 @@ Both factors, and the earlier prime \(2713656977293\), together with the small f
 662871453643579352332483218236369098424412423918108170382880170146862472391366199059.
 \]
 Both factors were certified prime. Together with the previously known factors they complete row 92, and row 93 was already separately factored. The new [93-row static ECPP checker](../checks/factorial-c138639817875610655890691436317-rows-93-ecpp.gp) certifies **every row 1 through 93** at the same fixed effective shift, including permanent internal-prime clearance. Python verified the exact products and distinctness, and PARI/GP 2.17.2 verified all 253 stored primality certificates and every row. The full published checker was read back byte-for-byte. SHA-256: `dfcf7d7f03366410b88e5e5fe54f8b38309448c383c8bab472ec875b81f5ea59`. Row 94 has an unresolved 117-digit residual, so the consecutive boundary is 93. The new [20–23 prime-factor shift families](factorial-richer-23-prime-shift-screen.md) give 13 additional internally clear candidates with all exterior primes through one million excluded at every row, with exact isolated consecutive certificates at three of them, but do not establish an infinite fixed-shift theorem.
+
+**Extension to 100 consecutive squarefree rows (23 December).** The previously blocked row-94 residual was completely factored by the general number field sieve, after 12,024,650 raw relations, a 545,692-row merged matrix, and a successful second square-root dependency:
+
+\[
+\begin{split}
+&296548838407808106801138214932487514137098069296922554919783791641998621813102547737671372614022025577417104729535277\\
+&=114784091412210876659396651590542370410513889\\
+&\qquad\times2583536052420770102640928071631084200659136903025697208120770375615692493.
+\end{split}
+\]
+
+Both factors are prime. They complete row 94 together with the known factors; rows 95–100 had separate exact factorizations. The new [100-row static ECPP checker](../checks/factorial-c138639817875610655890691436317-rows-100-ecpp.gp) verifies **every row 1 through 100** for the same fixed shift, with 364 distinct row prime factors, 275 stored primality certificates, and permanent internal-prime clearance. Python verified every exact product and absence of repeated factors; PARI/GP 2.17.2 executed the full static checker. The committed bytes matched on readback; SHA-256 `89c3ef6b4df82cd2d56522651d96031bbbe82ddaaf73ad0bfba319fd0aadb029`. Row 101 still has the unresolved 108-digit residual `211760152862868102482888041233535170883819025896677659648322588695208658676489927114252421149704759895845039`. This is an exact finite certificate, not a claim of squarefreeness beyond 100 or a solution of the fixed-shift problem.
