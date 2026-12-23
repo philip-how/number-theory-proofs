@@ -458,3 +458,6 @@ Together with the previously known primes 71360495761, 170352479370891743 and th
 
 
 **Two more isolated rows (23 December, 05:30 UTC pass).** The [static ECPP certificate for rows 106 and 115](../checks/factorial-c138639817875610655890691436317-isolated-106-115-ecpp.gp) verifies exact prime factorizations with no repeated factors at the same fixed shift, together with permanent internal-prime clearance. PARI/GP 2.17.2 validated all ten stored primality certificates; exact integer product and distinctness checks passed independently. SHA-256 `b58e4b8aa87c7bb47ebaac93c37adf2dab519a9d3e51b6a7940abefd9f9ea543`. These are isolated rows beyond the complete 102-row prefix; no claim is made about the unresolved intervening rows.
+
+
+**Exterior cutoff extended to six million.** The unchanged 102-row shift and all fourteen other surviving candidates pass every exterior prime-square test from five million through six million at every possible row, as independently verified by two exact modular recurrences over 64,336 primes and 353,794,209,810 prime-row pairs per shift. See the [dual exact screen](factorial-richer-25-prime-shift-screen.md). This does not complete row 103 or prove squarefree infinitude.
