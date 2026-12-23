@@ -729,3 +729,137 @@ Assume Dedekind GRH for the two-generator Kummer fields used in the conditional 
  A>16/7,\qquad y=L^A,\qquad S=X^{1-1/A+o(1)}.
 \]
 In fact replace \(3/5\) by \(9/16\) in the intermediate period sum and choose \(a_0\in(9/16,1-1/A)\), \(C(a_0-9/16)>1+a_0\). The small-period argument (21) still works since \(a_0>1/2\). Choose \(\tau<1\) with \(7\tau/16>1/A\); the raw recurrence cost above \(X^\tau\) is \(O(X^{1-7\tau/16})=o(S)\). The true ordinary period endpoint can now be \(W=o((S\log S)^{16/9})\), since its count is \(O(W^{9/16}/\log W)=o(S)\); the height and moderate-index endpoints are as before. This is a conditional refinement of the smooth-family result, not an unconditional assertion at \(A\le5/2\) or a claim of any full squarefree row.
+
+### 11.4. Critical polylogarithmic smoothness, including the critical constant scale
+
+The strict lower bound on the smoothness exponent in §§11.1 and 11.3 can be replaced by an endpoint theorem. In fact, write
+\[
+ \rho=\frac35,\qquad A=\frac1{1-\rho}=\frac52
+\]
+unconditionally. Under exactly the named two-generator Dedekind GRH of §11.3, one can instead take \(\rho=9/16,\ A=16/7\). In either case take any fixed constant
+\[
+ \boxed{\quad C>(eA)^{-A},\qquad y=C(\log X)^A.\quad} \tag{23}
+\]
+Here \(e=\exp(1)\). Put \(L=\log X\), \(u=L/\log y\), \(B=1+\log A+\log C/A>0\), \(P_0=\lfloor(\log L)/32\rfloor\), \(M=\operatorname{lcm}(1,\ldots,P_0)\), \(x=X/M\), and \(S=\Psi(x,y)\). There are \(\gg S\) actual distinct \(n=Mm-1\in[X,2X]\) such that \(P^+(n+1)\le y\), the small squares at \(p\le P_0\) are screened, and both signs have no ordinary square owner in any of the ranges
+\[
+ p\le o(S\log S),\qquad pd\le o((S\log S)^{1/\rho}),\qquad
+ pd\le o((S\log S)^2)\quad
+  \text{on the moderate-index menu of §11}.
+\tag{24}
+\]
+As usual, each little-oh bound means any prescribed positive horizon with that growth rate. In particular the complete ordinary period horizon exceeds \(X\) by a factor growing as a positive stretched exponential in \(L/\log L\). The count has the more precise form
+\[
+                  \log S=\rho L+B u+o(u).
+\tag{25}
+\]
+The unconditional Ford improvement from §6 also applies to (24), multiplying its period horizon by \((\log S)^\kappa(\log\log S)^{3/2-\kappa}\), with \(\kappa\) as there. Every remaining owner at every height and native depth still has \(P^+(d/b)\le y\). There is no assertion about the unrestricted singleton tail. The constant bound (23) is sufficient for this proof, not claimed optimal among all possible methods.
+
+The new input is an elementary divisor-multiplicity count **inside typical actual smooth integers**, rather than an arbitrary-modulus equidistribution claim. It allows us to pass through the critical range even when the saddle point lies slightly *below* \(\rho\).
+
+**Saddle estimates and typical prime factors.** Let \(\alpha=\alpha(x,y)\) be the Hildebrand–Tenenbaum saddle point. The same HT formula and local scaling quoted in §11 will be used. Uniformly for \(z\) with \(\log z=aL\), where \(a\) belongs to any fixed compact subinterval of \((0,1]\), the prime number theorem, the saddle equation and the HT prefactor give
+\[
+\begin{aligned}
+ \alpha(z,y)&=\rho+\frac{B-1-\log a+o(1)}{\log y},\\
+ \log\Psi(z,y)&=\rho aL+a(B-\log a)u+o(u).
+\end{aligned} \tag{26}
+\]
+Indeed \(\alpha(z,y)\to\rho>1/2\) by the usual saddle estimate; uniformly in such a compact neighborhood of \(\rho\), the saddle prime sum is asymptotic to \(y^{1-\alpha}/(1-\alpha)\) by the prime number theorem and partial summation (the correction from \((p^\alpha-1)^{-1}-p^{-\alpha}\) is bounded). As \(y^{1-\rho}=C^{1/A}L\), solving the saddle equation gives \((\alpha-\rho)\log y=\log(A C^{1/A})-\log a+o(1)\). Similarly
+\(\log\zeta(\alpha,y)\sim \sum_{\ell\le y}\ell^{-\alpha}\sim aL/\log y=a u\); the higher prime powers contribute a bounded error. The HT logarithmic prefactor is \(O(\log L)\). This proves (26) and (25), since \(\log M=O(\log L)\). We also have \(\Psi(2x,y)=(2^\rho+o(1))S\) by local saddle differentiation as in §11, and \(\Psi(2x/h,y)\ll S h^{-\alpha}\) for \(h\ge1\) by local smooth scaling (apply it at \(x\) with divisor \(h/2\) for \(h\ge2\); the bounded smaller values follow from doubling).
+
+Here are two simultaneous typicality conditions for the candidates \(m\). Set \(z_0\) to be the smallest power of two at least \(L^{A/4}\), and put \(R=\lfloor L^{1/8}\rfloor\). In every full dyadic interval \([z,2z)\subseteq[z_0,y]\), \(z\) a power of two, require at least \(R\) distinct prime factors of \(m\). Independently, for any fixed sufficiently small \(\varepsilon>0\), require at least \((1-\varepsilon)u\) distinct prime factors of \(m\) in \([y^{1-\varepsilon},y]\).
+
+These conditions delete only \(o(S)\) smooth integers in \([x,2x]\). To see this, on all \(y\)-smooth integers put the probability measure with weights \(m^{-\alpha}/\zeta(\alpha,y)\). Its prime valuations are independent geometric variables, and the probabilities of a prime being present are \(\ell^{-\alpha}\). For each specified dyadic bin their sum is \(\gg z^{1-\alpha}/\log z\), uniformly at the least bin at least \(L^{1/4+o(1)}/O(\log L)\). The high-prime interval has sum \((1+o(1))u\), by the same prime-sum asymptotics as (26); the omitted part below \(y^{1-\varepsilon}\) is \(o(u)\). Elementary exponential Markov bounds for independent Bernoulli variables (the usual Chernoff lower-tail bound) give probabilities \(\exp(-L^{1/4+o(1)})\) and \(\exp(-c_\varepsilon u)\) respectively. The number of bins is \(O(\log L)\). Converting the total exceptional probability to an upper count for \(m\le2x\) multiplies by \((2x)^\alpha\zeta(\alpha,y)\), which is only \(O(\sqrt{L\log y})S\) by HT. Hence the exceptional count is \(o(S)\). We may fix all constants in the subsequent proof and then use both conditions. In particular their intersection has cardinality \((2^\rho-1+o(1))S\) on the dyad.
+
+**Small square periods.** Select the preceding typical candidates. The congruence \(n\equiv-1\bmod M\) screens \(p\le P_0\), since the numerators of \(2^{-1}\pm3\) are 7 and \(-5\). For ordinary supporting \(p>P_0\) put \(T=pd,\ T'=T/\gcd(T,M)\). A possible actual square phase gives at most one compatible residue \(a\bmod T'\) for \(m\); write \(g=\gcd(a,T')\) and \(q=T'/g\). As in §11.1, \(q\in\{b,pb\}\), \(T'\ge pb\). If \(g\) is not smooth there is no compatible smooth candidate. Otherwise \(m/g\) is in one reduced class mod \(q\).
+
+For \(T\le y^2\), Soundararajan's fixed-\(J\) estimate (19) with \(J=2\) applies to \(m/g\le2x/g\), because \(A>2\) and \(g\le y^2=X^{o(1)}\); the \(q=1\) case is trivial. Fix \(1/2<a_0<\rho\). By (19) and local scaling as in §11.1, each count is
+\[
+ O\!\left(Sg^{-a_0}/\varphi(q)\right)
+ =O\!\left(S p^{-a_0} b^{-1}\log\log(3p)\right).
+\]
+The tail sum tends to zero by (21) since \(P_0\to\infty\). Thus these small periods cost \(o(S)\), uniformly without any growing-modulus version of Soundararajan.
+
+For the rest of the proof \(T>y^2\); then \(p>y\). Since \(m\) is smooth, \(g\) is prime to \(p\); consequently \(q\ge p\ge\sqrt T\), and \(g\le\sqrt T\). The assumed (or unconditional) supporting-period count is
+\[
+       N(U)=\#\{p\text{ supporting the sign}: T\le U\}
+                       \ll U^\rho/\log U.
+\tag{27}
+\]
+For \(T\le x\), all relevant \(m/g\) are at least \(q=T'/g\). A central counting observation is this: if every compatible typical \(m\) supplies at least \(D\) distinct divisors \(v\mid m/g\) in \([q,Hq]\), with \(H\ge1\), the number of these \(m\) in the compatible progression is at most
+\[
+    O\!\left(\frac{(H+1)\Psi(2x/T',y)}{D}\right).
+\tag{28}
+\]
+Indeed write \(m/g=v w\). Then \(w\le2x/T'\) is smooth and invertible mod \(q\), and \(v\) is in the reduced residue class \((a/g)w^{-1}\bmod q\). Each \(w\) allows \(O(H+1)\) choices of \(v\), and each \(m\) is counted at least \(D\) times. This is a divisor count, not an approximation to the true square phase.
+
+**First intermediate range.** Choose fixed \(h_0>|\!B-1\!|/A+1\), so \((\rho-\alpha)_+\le h_0/\log L\) for large \(X\). Put \(T_0=\exp(c_0(\log L)^2)\) for a fixed \(0<c_0<1/(128h_0)\). For \(y^2<T\le T_0\) (and \(T\le x\)), use the dyadic-bin condition. Dividing by \(g\) removes at most \(O(\log L)\) distinct primes from each such bin, since \(g\le T_0\) and all its counted primes are \(\ge z_0\). To find many divisors near \(q\), first multiply distinct primes in \([z_0,2z_0)\) until the remaining target \(r=q/\text{(product)}\) first becomes at most \(y/4\). This takes \(O(\log L)\) primes; since initially \(q>y\) and each multiplier is \(<2z_0\), the last \(r\) is larger than \(y/(8z_0)>2z_0\). Take the next dyadic boundary \(z\in[r,2r)\); its whole bin \([z,2z)\) lies below \(y\). At least \(R-O(\log L)\) prime factors in that bin of \(m/g\) remain unused. Multiplying the first product by any one of these primes gives distinct divisors \(q\le v\le4q\). Thus (28) holds with \(D\gg R,\ H=4\).
+
+Local scaling bounds the small-range compatible count by \(O(S R^{-1} (T')^{-\alpha})\). Since \(M=L^{1/32+o(1)}\) and \(T'\ge T/M\), summing by dyads with (27) costs
+\[
+ O\!\left(S R^{-1} M^\alpha T_0^{(\rho-\alpha)_+}
+                         (1+\log\log T_0)\right)=o(S).
+\]
+For example \(M^\alpha\le L^{1/16}\), \(T_0^{(\rho-\alpha)_+}\le L^{1/128}\), and \(R=L^{1/8+o(1)}\). This harmless polynomial saving is why the endpoint proof needs a distinct divisor reservoir.
+
+**Entropy divisors for all larger central periods.** Write \(t=\log T/L,\ s=\log g/L\); we have \(0\le s\le t/2\), and \(\log q=(t-s)L+O(\log L)\). Fix small positive constants \(\delta,\delta_2\) as chosen below. For \(t\le1-\delta_2\), \(m/g\) still has at least
+\[
+                  (1-s-3\varepsilon)u
+\]
+distinct prime factors in \([y^{1-\varepsilon},y]\), provided \(\varepsilon<1/10\). Indeed \(m\) had \((1-\varepsilon)u\) such prime factors and at most \(\log g/((1-\varepsilon)\log y)=s u/(1-\varepsilon)\) can be fully removed. Let \(k=\lfloor\log q/\log y\rfloor=(t-s)u+O(1)\); the last error is uniform because \(\log M=O(\log L)\). Choose every \(k\)-element subset of the retained large-prime factors. Its product is at most \(q\). Extend each by additional unused large-prime factors until the product is at least \(q\), of size at most \(yq\). This succeeds for all subsets if \(\varepsilon<\delta_2/10\), because the total log product of all the retained factors is at least \((1-s-3\varepsilon)(1-\varepsilon)L\), above \(\log q\). At most \(2\varepsilon k+O(1)\) new factors are needed: the initial product has logarithm at least \(k(1-\varepsilon)\log y\), and each additional factor supplies at least \((1-\varepsilon)\log y\). For a fixed final divisor \(v\), different initial subsets must be different \(k\)-subsets of its at most \(k+2\varepsilon k+O(1)\) prime factors. Thus there are at least
+\[
+ D\ \ge\
+ \frac{\binom{\lfloor(1-s-3\varepsilon)u\rfloor}{k}}
+      {\binom{k+\lceil2\varepsilon k+O(1)\rceil}{k}}
+\tag{29}
+\]
+distinct divisors of the required size. Equation (28) now applies with \(H=y\).
+
+First consider \(T>T_0\) but \(t<\delta\), for a sufficiently small fixed \(\delta>0\). Here \(k\gg\log L\), the top of the numerator binomial in (29) is at least \(u/2\), and the denominator is at most \(4^k\). Thus \(D\ge(u/(8k))^k\), using \(\binom Nk\ge(N/k)^k\). Since \(k\le2\delta u\) and \(k\ge\log T/(3A\log L)\) for sufficiently large \(X\), choose the fixed \(\delta\) so small that
+\[
+ \log(1/(16\delta))>3A\bigl(h_0+(A+4)/c_0\bigr).
+\]
+Then \(D\ge \exp((h_0+(A+4)/c_0)\log T/\log L)\). By (28) and local scaling, summing over any single dyadic \(T\)-band in this range costs
+\[
+ \ll S y M^\alpha
+   \exp\!\left(-\frac{A+4}{c_0}\frac{\log T}{\log L}\right)
+ \ll S L^{-3+o(1)},
+\]
+where (27) and \((\rho-\alpha)_+\le h_0/\log L\) have been used; within a band use its lower endpoint, changing bounds by constants at most. There are \(O(L)\) bands, so this is \(o(S)\). The very small fixed \(\delta\) is harmless, since \(X\to\infty\).
+
+For the central interval \(\delta\le t\le1-\delta_2\), define \(H_2(v)=-v\log v-(1-v)\log(1-v)\). Stirling's formula in (29) gives, uniformly in \(s\le t/2\),
+\[
+ \log D\ge u\left((1-s)H_2\!\left(\frac{t-s}{1-s}\right)
+       -O_{\delta,\delta_2}(\varepsilon|\log\varepsilon|)-o(1)\right).
+\tag{30}
+\]
+Both arguments of the numerator entropy stay in a compact subinterval of \((0,1)\), since \(t-s\ge\delta/2\) and \(1-t\ge\delta_2\); the denominator binomial has logarithm \(O(\varepsilon|\log\varepsilon|u)+o(u)\). On the other hand (26) yields
+\[
+ \log\!\left(T^\rho\Psi(2x/T',y)/S\right)
+             =u\big(-Bt-(1-t)\log(1-t)+o(1)\big)
+\]
+uniformly on this central interval. The entropy compensates the entire second term:
+\[
+\begin{aligned}
+ &-Bt-(1-t)\log(1-t)
+      -(1-s)H_2((t-s)/(1-s))\\
+ &\hspace{12mm}
+   =-Bt+(t-s)\log(t-s)-(1-s)\log(1-s)
+     \le -Bt .
+\end{aligned}
+\tag{31}
+\]
+Indeed the difference after \(-Bt\) increases as \(s\) increases to \(t/2\), because its derivative is \(\log((1-s)/(t-s))\). At \(s=t/2\), the remaining expression is \(v\log v-(1-v)\log(1-v)\le0\) for \(v=t/2\le1/2\) (for instance by concavity on \(0<v<1/2\) of the negative of this expression, with zero boundary values). Choose \(\varepsilon>0\) sufficiently small that the error in (30) is less than \(B\delta/4\). By (28), (30)–(31), and \(\log(y+1)=o(u)\), each compatible count is \(O(S T^{-\rho}\exp(-B\delta u/2))\). Equation (27) and dyadic summation give \(o(S)\) in total.
+
+**Large-period end of the middle range.** We specify \(\delta_2\) independently of \(\delta,\varepsilon\). Fix \(h>0\) so large that \(e^{B-1-h}<B/8\), and choose \(0<\delta_2<\min(1/4,B/(8h))\). For \(t\ge1-\delta_2\), \(T\le x\), we may discard both typicality conditions in bounding a compatible progression: every \(m/g\ge q\) has some divisor \(v\in[q,yq]\), by successively multiplying its prime factors. Thus (28) holds with \(D=1,\ H=y\).
+
+Let \(\sigma=\rho+h/\log y\). By elementary Rankin counting \(\Psi(z,y)\le z^\sigma\zeta(\sigma,y)\) for all \(z\ge1\), and the prime-sum estimate used in (26) gives \(\log\zeta(\sigma,y)=(e^{B-1-h}+o(1))u\). Here \(z=2x/T'\le2X/T\), so \(T^\rho z^\rho\le(2X)^\rho\) and \(\log z\le\delta_2 L+O(1)\). It follows that \(T^\rho\Psi(z,y)\le X^\rho\exp((B/4+o(1))u)\). By (25) the resulting (28) bound is \(O(S T^{-\rho}\exp(-Bu/2))\), even after the factor \(y+1\). Thus (27) again gives \(o(S)\). The parameter choices can be made in order \(h_0,c_0,h,\delta_2,\delta,\varepsilon\); the typicality argument works for the final fixed \(\varepsilon\).
+
+Finally, for \(T>x=X/M\), each ordinary phase can hit at most \(O(1+X/T)\) rows regardless of the smooth restriction. The sum of \(X/T\) terms over all such supporting primes is \(O(X x^{\rho-1})=O(X^\rho L^{O(1)})=o(S)\) by (25). The remaining endpoint terms up to the prescribed horizons in (24) number \(o(S)\) by the ordinary prime count, (27), and the previous moderate-index endpoint count. The optional Ford improvement follows from the stronger unconditional bound (3) of the rank-two lifted-order note. Combining all deletions for both signs gives \((2^\rho-1-o(1))S\) surviving candidate rows, up to the harmless fixed dyad endpoints. This proves (23)–(25). No common-Wieferich exclusion is assumed in the proof and no large unrestricted ordinary owner is claimed impossible.
+
+A squarefree \(m\) may simultaneously be required, even at the critical constant (23). More generally fix any finite set \(E\) of primes which should not divide \(m\). By Möbius inversion, local smooth scaling and \(\alpha\to\rho>1/2\), the number of \(y\)-smooth squarefree \(m\) coprime to \(\prod_{\ell\in E}\ell\) in the dyad is
+\[
+ (2^\rho-1+o(1)) S\,
+ \prod_{\ell\in E}(1-\ell^{-\rho})
+ \prod_{\ell\notin E}(1-\ell^{-2\rho}).
+\]
+To justify the limit, impose the finite prime exclusions by finite inclusion-exclusion, expand squarefreeness by \(\sum_{d^2\mid m}\mu(d)\) with \((d,\prod_{\ell\in E}\ell)=1\), and use the uniform bound \(O_E(S d^{-2a_0})\) for the tail with \(a_0\in(1/2,\rho)\). For each fixed divisor, the saddle differentiation gives the fixed-factor ratio \(\Psi(x/h,y)/S\to h^{-\rho}\), and the doubled count has the analogous factor \(2^\rho\). Dominated convergence proves the product. Since this is a fixed positive multiple of \(S\), every \(o(S)\) deletion above is still negligible. On such rows the exact order drop \(d/b=\gcd(d,n+1)\) has squarefree part outside \(M\), and every prime not dividing \(M\) occurs in it to exponent at most one, irrespective of the square-owner's height.
