@@ -831,3 +831,152 @@ uniformly: the first term uses the preceding bound on \(\sum1/T\); the second us
 For the intensity claim under ERH, repeat §9.1 with the fixed independent bases \(a,-c\), not with the potentially moving target \(-c/a^t\). The fixed field and index \(K_0\) there produce rough \(r\le D\) and \(p=K_0r+1\) with both orders exactly \(r\), and harmonic mass \(\gg U/t_0\asymp f(U)\). The order \(r\) is coprime to \(M\), so \(h=1\) and \(\langle a^M\rangle=\langle a\rangle\) modulo every such prime. Therefore \(-c/a^t\in\langle a^M\rangle\) for **every** residue t: each of these fixed primes supplies an actual tame-phase record on every core interval. If \(J\ge K_0\), the records are all in the chosen entire menu. The lower-sieve and order-deficiency deletion estimates of §9.1 apply to this \(t_0\) exactly as in §12. This proves the genuinely unbounded intensity of the menus on all retained residue classes.
 
 The many-residue theorem clears ordinary owners to (20) and preserves the original fixed-shift arithmetic, but gives no bound on high private wild phases outside (20) and does not clear all native nonordinary squares. If one separately assumes convergence of the native-square-owner reciprocal target-order sum \(\sum 1/\operatorname{ord}_{p^2}(-c/a^{n_0})\), the initial positive-fraction argument also clears every native square \(p\le P_0\): on the fixed \(M_1\)-anchor the compatible core period is a multiple of that target order, so its square-phase fraction is bounded by the reciprocal target order and the tail can be made \(<1/2\) together with the ordinary tail. This extra convergence is not asserted and does not control high native owners.
+
+
+## 15. Polynomial index menus with small anchor cost and superlinear original-scale ordinary horizons
+
+The high polynomial index theorem of §10 can also be combined with the stronger original-scale ordinary endpoints of §13.2 when the anchor gcd is not too large. The key is a tilted local lemma that handles the uniform dyadic error in (13), rather than requiring its discarded-neighborhood mass to tend to zero at the larger anchor of §10.
+
+Fix the independent shift and squarefree seed of §9, or the original two signs with the common seed \(n_0=1\). Write \(L=\log X,\ U=\log L,\ D=\exp(L^\alpha)\) with \(0<\alpha<1/3\). Let \(J\ge1,\ H_0\ge1\) be integer functions (possibly fixed) with
+\[
+ B_0=J+1+\log(2H_0)=o(\log U).
+\]
+Choose a sufficiently large fixed A, set
+\[
+ P_0=\left\lceil A B_0 U/\log U\right\rceil,\quad
+ t_0=\log P_0,\quad W=B_0(1+U/t_0),\quad
+ M=\operatorname{lcm}(1,\ldots,P_0)^2,\quad n=n_0+Mu,
+\]
+and take the actual length \(S=X/M+O(1)\) core interval. Thus \(W\asymp B_0 U/\log U=o(U)\), \(W/P_0\ll 1/A\), \(P_0=o(U)\), \(t_0\sim\log U\). We may take \(H_0=U^{o(1)}\); for example \(H_0=\exp(\sqrt{\log U})\) and \(J=\lfloor\sqrt{\log U}\rfloor\) qualify.
+
+Under the named Dedekind ERH, all actual tame contacts through \(b\le D\) in the following union can be avoided simultaneously on an actual fraction \(\exp(-O(W))\) of these rows:
+
+* The entire menu \(K\le J\), with no h restriction.
+* All \(K\le b^\tau\) with \(h\le H_0\), for any fixed \(0<\tau<1/3\).
+* Any fixed finite collection of sparse K-menus as in §11.1, also restricted to \(h\le H_0\).
+
+Here \(K=ih,\ b=d/h,\ h=(d,M)\) as before, and no exact target-order condition is imposed. On these same rows all small native square owners \(p\le P_0\) and all ordinary square owners up to the original-scale superlinear horizons
+\[
+     p\le Y=E S\log S\, t_0=X(\log X)^{1-o(1)}
+ \quad\hbox{or}\quad
+     pd\le Z=(E S\log S)^{5/3}t_0
+                =X^{5/3}(\log X)^{5/3-o(1)}                       \tag{15a}
+\]
+can be removed, where \(E=\exp(-C_1W)\) for a sufficiently large fixed constant \(C_1\). In particular the number of remaining original rows is at least \(X(\log X)^{-o(1)}\). The arithmetic input ERH is needed here for the polynomial and sparse menus, not for the small or ordinary square screens. The special seed of §3, or the general seed Kummer class of §9.1 if present in these menus, gives unbounded actual tame intensity under ERH. This is not an unrestricted high-prime squarefree result.
+
+### 15.1. Arithmetic dyadic weights
+
+All the listed compatible compressed ranks b are \(P_0\)-rough and exceed \(P_0\). Indeed \(h\le K\le J<P_0\) in the first menu and \(h\le H_0<P_0\) in the others; a small prime divisor of b would force \(h>P_0\) by saturation as in §6, and \(b=1\) is impossible for large \(P_0\) since the fixed seed is nonzero. Ignore the fixed prime divisors of the base or shift. Denote the first (dense J) list by \(\mathcal A_1\), and the union of the polynomial and sparse lists by \(\mathcal A_2\), using any assignment of overlapping records to one list to avoid duplication.
+
+For \(\mathcal A_1\), the full divisor bound (10), uniform in J, gives \(m_g^1\ll W f(g)/g\) for rough squarefree \(g\ge1\). For \(\mathcal A_2\), we retain the improvement in the dyadic main term from the smaller h menu. Put \(F=1+\log(2H_0)\le B_0\). We have
+\[
+ \sum_{h\le H_0} f(h)/\varphi(h)
+       =\sum_{h\le H_0} f(h)^2/h\ll F
+\]
+uniformly. To see this, expand \(f(h)^2=\prod_{q\mid h}(1-1/q)^{-2}\) as a sum over its squarefree divisors with multiplicative local coefficients \(O(1/q)\). Thus \(\sum_{h\le Y} f(h)^2\ll Y\prod_q(1+O(1/q^2))\ll Y\), and partial summation proves the bound.
+
+Consequently, the proof of (13), including its split-field and sieve estimates, now gives uniformly for squarefree rough \(g\le2B\) the weighted dyadic bound
+\[
+ m_g^2(B)\ll \frac{F f(g)^2}{t\,t_0 g}+B^{-\kappa_0},
+       \qquad t=\log B,\quad B<b\le2B,                             \tag{15b}
+\]
+where \(\kappa_0>0\) is fixed, depending only on the exponents and the fixed finite collection of menus. In fact the h sum no longer costs \(O(t_0)\), but \(O(F)\), and every i sum and the factors for \(g\mid b\) are unchanged. The number of K and factorization pairs used for the error is no greater than in §10 or §11.1, and \(\sigma\) and the exponent slack there can be chosen fixed. Thus all constants are independent of the functions \(J,H_0\) and of the sufficiently large A. In particular \(m_1^2\ll F(1+U/t_0)\ll W\), by summing dyads from \(P_0/2\) to D. The number of records of the whole union is \(D^{O(1)}\).
+
+### 15.2. Tilted weights absorbing the dyadic error
+
+Use any fixed \(0<\kappa<\min(\kappa_0,1)\), and reduce \(\kappa_0\) if necessary so that \(\Delta=\kappa_0/2<1\). On each rough prime \(q>P_0\) put
+\[
+             z_q=Wq^{-1+\gamma}+q^{-\Delta},
+                        \qquad\gamma=1/t_0 .
+\]
+The weights on every event E of modulus b are
+\[
+       x_E=b^{-1}\exp\left(H\sum_{q\mid b}z_q\right),
+\]
+where H is a sufficiently large fixed constant to be specified independently of X and the anchor multiplier A. We prove
+\[
+                 \sum_{E:q\mid b_E}x_E\ll z_q,\qquad
+                 \sum_E x_E\ll W,                               \tag{15c}
+\]
+with constants that can be chosen independently of H and A once A is sufficiently large relative to H and the arithmetic constants. This allows the required local-lemma choice of H.
+
+For the estimates write \(z_{\max}=\sup_{q>P_0}z_q\), so \(z_{\max}\le eW/P_0+P_0^{-\Delta}\) for large X (the powers of q are decreasing). For every fixed H, choose A so large that uniformly for large X,
+\[
+       H z_{\max}\le 1/2,\qquad
+       2Hz_{\max}/\kappa\le 1,\qquad
+       2H\big(e^2W/P_0+e P_0^{-\Delta}\big)\le \kappa/8.           \tag{15d}
+\]
+Since \(W/P_0\) is bounded by a constant multiple of \(1/A\) and the powers tend to zero, these choices are possible. Put \(a_q=\exp(Hz_q)-1\le2H z_q\). The Euler product weighted by \(f(q)^2/q\) has logarithm
+\[
+ \ll_H \sum_{q>P_0} (Wq^{-1+\gamma}+q^{-\Delta}) f(q)^2/q
+ \ll_H W P_0^{-1+\gamma}/\log P_0
+               +P_0^{-\Delta}/\log P_0=o(1).
+\]
+The last step uses the elementary prime upper bound and partial summation (uniformly for \(\gamma\le1/2\)), and \(P_0^\gamma=e\). It follows that this product is at most 2 eventually, independently of the fixed H. On \(\mathcal A_1\), expand the product \(\prod_{q\mid b}(1+a_q)\) and use its full-divisor bound, exactly as in §13.1. With q distinguished, this gives \(\sum_{E\in\mathcal A_1:q\mid b_E}x_E\ll W/q\le z_q\), and without q gives \(\sum_{E\in\mathcal A_1}x_E\ll W\). Constants are uniform, since the factor \(e^{Hz_q}\le2\) and the Euler product are bounded by absolute constants by (15d).
+
+For \(\mathcal A_2\), distinguish a prime q. For squarefree rough g coprime to q, split contributions of its dyads according to whether \(qg\le B^\kappa\). In this small-divisor regime, summing (15b) only for \(B\ge(qg)^{1/\kappa}\) gives
+\[
+ m_{qg}^{2,{\rm sm}}\ll W f(qg)^2/(qg).
+\]
+Indeed the main terms sum to \(O(F(1+U/t_0))\) times the displayed divisor weight, and the error sum \(O((qg)^{-\kappa_0/\kappa})\) is absorbed as \(\kappa_0/\kappa>1\). Consequently the small-divisor contribution to the q-tilted mass is at most
+\[
+ e^{Hz_q}\sum_{\substack{g\ {\rm rough,\ squarefree}\\(g,q)=1}}
+                 \Big(\prod_{r\mid g}a_r\Big)m_{qg}^{2,{\rm sm}}
+                   \ll W/q ,
+\]
+using the product bound just proved.
+
+For the remaining contribution with \(qg>B^\kappa\), first take the dyads with \(q>B^{\kappa/2}\). Here \(q\le b\le2B\) and \(B<q^{2/\kappa}\), and the whole tilt of a single record satisfies
+\[
+ e^{H\sum_{r\mid b}z_r}\le(2B)^{H z_{\max}/t_0}
+                            \le 2 q^\gamma
+\]
+by the second of (15d). We may bound all q-records in these dyads, not only the large-divisor expansion terms. Summing (15b) at g=q over \(q/2\le B<q^{2/\kappa}\) gives \(O(F/(t_0 q)+q^{-\kappa_0})\), since \(\sum_{t=\log B}1/t=O_\kappa(1)\) on this range and the errors form a geometric series. Multiplying by \(2q^\gamma\), this is \(O(z_q)\): \(F/t_0\le W\), and \(\gamma\le\kappa_0/2\) eventually.
+
+For the remaining dyads \(q\le B^{\kappa/2}\), a divisor with \(qg>B^\kappa\) must have \(g>B^{\kappa/2}\). Use the Rankin exponent \(\varsigma=1/t_0\), which **decreases with the anchor**. Since the functions \(r^{-1+\gamma+\varsigma}\) and \(r^{-\Delta+\varsigma}\) are decreasing for large X,
+\[
+ \sup_{r>P_0} a_r r^\varsigma
+ \le2H\big(e^2W/P_0+eP_0^{-\Delta}\big)\le\kappa/8
+\]
+by the third of (15d). Each b in the dyad then satisfies
+\[
+ \sum_{\substack{g\mid b,\ g>B^{\kappa/2}\\
+                              g\ {\rm squarefree}}}
+           \prod_{r\mid g}a_r
+    \le B^{-\kappa/(2t_0)}
+                         \prod_{r\mid b}(1+a_r r^\varsigma)
+    \le B^{-\kappa/(4t_0)} .
+\]
+For the last inequality take logarithms, use \(\omega(b)\le\log(2B)/t_0\), and bound \(\log(2B)\le2\log B\) for large B. This bound is uniform even in the initial dyads \(B\ge P_0/2\). Thus the remainder of the q-tilted mass is bounded by
+\[
+            \ll \sum_{B\ge q^{2/\kappa}}
+                        B^{-\kappa/(4t_0)}
+                 \left(\frac{F}{t\,t_0 q}+B^{-\kappa_0}\right)
+            \ll F/(t_0 q)+q^{-2\kappa_0/\kappa}\ll z_q.
+\]
+The possible additional factor \(e^{Hz_q}\le2\) from distinguishing q is absorbed. The main sum here is uniformly bounded after factoring \(F/(t_0q)\), by comparison with \(\int_v^\infty e^{-\kappa t/(4t_0)}dt/t\), where \(v\gg_\kappa\log q\gg t_0\); the error sum is geometric. This completes the first of (15c). Its constants depend only on the arithmetic constants of (15b), \(\kappa,\kappa_0\), and the finite menu assumptions, not on H or A satisfying (15d).
+
+For the total x-weight of \(\mathcal A_2\), use the same expansion without a distinguished q. The terms \(g\le B^\kappa\) sum by \(m_g^{2,{\rm sm}}\ll W f(g)^2/g\) and the product bound, giving \(O(W)\) (including \(g=1\)). The terms \(g>B^\kappa\) are bounded per record by the just-proved Rankin estimate (using its weaker threshold \(B^{\kappa/2}\)), hence by 1, and so cost at most the original total intensity \(O(W)\). This proves the second of (15c).
+
+### 15.3. Full actual void and simultaneous ordinary squares
+
+Let C be a fixed constant for the first of (15c), which was independent of H and A after imposing (15d). Choose H at least \(2C\); then choose A sufficiently large to ensure (15d). Since b is rough and \(P_0\to\infty\), the weights satisfy \(x_E\le b^{-1+Hz_{\max}/t_0}<1/2\) uniformly. The neighbor x-weight of E is at most \(C\sum_{q\mid b_E}z_q\) by (15c), so
+\[
+            x_E\prod_{F\sim E}(1-x_F)
+              \ge b_E^{-1}\exp((H-2C)\sum_{q\mid b_E}z_q)
+              \ge b_E^{-1}.
+\]
+The LLL applies to the **entire** combined list without trimming and gives \(\beta\ge\exp(-O(W))\) using the second of (15c). Its conditional bound for any additional ordinary phase of period T is \(T^{-1}\exp(2C\sum_{q\mid T,q>P_0}z_q)\). Expanding this product and using the unrestricted divisor estimates (7) shows its total conditional cost at all ordinary phases is
+\[
+                      O(1/t_0)+
+                   O(WP_0^{-1+\gamma}/\log P_0+P_0^{-\Delta}/\log P_0)
+                       =o(1).
+\]
+The same AC0 transfer as §§1 and 4 applies to the whole union of \(D^{O(1)}\) events, and the conditional ordinary errors through \(p\le X^{1-\eta_0}\) for fixed \(0<\eta_0<1\) remain \(O(D^{-1}/t_0)+X^{-\eta_0+o(1)}=o(\beta)\). The small-prime square seed screen is exact.
+
+Finally \(\log M=O(P_0)=o(U)\), \(W=o(U)\), and the anchor is of precisely the small-parameter type needed in §13.2. The unconditional Kummer support sieve on this anchor gives \(O(Y/(\log Y\,t_0))=O(ES)\) possible supporting primes through Y in (15a), since \(P_0=U^{1+o(1)}\) is much smaller than its effective allowed range at prime scale \(S^{1/3}\). Above Y, the rank-two marker count with \(d\le Z/Y\) gives \(O((Z/Y)^{3/2}/\log Y)=O(ES)\) other possible ordinary owners with period at most Z. The recurring incidence loss from \(p>X^{1-\eta_0}\) is again \(O(S/\log X)\), since every actual compressed phase modulus is \(\gg\log p\) by the compatible target marker. Subtracting \(O(ES+S/\log X)=o(S\exp(-C_*W))\), with \(C_1>C_*\) sufficiently large and \(C_*\) fixed from the void bound, proves (15a). Their asymptotics in the original exponent follow from \(P_0+W=o(U)\).
+
+This enlarges the original-scale simultaneous ordinary horizons to cover a polynomial-growing index family in the tame screen whenever h is subpower in U, not just a small logarithmic compressed menu. The high compressed gcd branch outside this h range and unrestricted large rough residual indices and native/ordinary high singleton owners remain uncontrolled here.
+
+For any fixed \(\epsilon>0\), the same proof also allows \(B_0\le c\log U\) with sufficiently small fixed \(c>0\) (depending on the fixed data, menu exponents and \(\epsilon\)). Then \(H_0\le U^c<P_0\) eventually upon choosing \(c<1\), and \(P_0,W=O(cU)\) with constants independent of c. Conditions (15d) and the uniform tilted estimates are unchanged since \(W/P_0\) has the same bound and \(t_0\sim\log U\). The only additional endpoint requirements are \(S/\log X=o(S\exp(-C_*W))\) and small logarithmic loss from \(P_0+W\). Choose c sufficiently small that \(C_*W<U/2\) eventually and the combined losses in \(\log Y\) and \(\log Z\) are at most \(\epsilon U\). This yields \(Y\ge X(\log X)^{1-\epsilon}\), \(Z\ge X^{5/3}(\log X)^{5/3-\epsilon}\) for all large X, still with the same selected tame menus and ordinary screens, so in particular a sufficiently small fixed power \(H_0=U^{c'}\) is permitted.
+
