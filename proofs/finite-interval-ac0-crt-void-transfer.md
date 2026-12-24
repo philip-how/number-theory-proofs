@@ -1062,3 +1062,100 @@ Retain the \(M_1\)-seed residues in §16, which clear all squares through \(P_1\
 Here \(z_{\max}=o(1)\), and the prime sums are precisely those in §15.2. Thus Markov discards only an \(o(1)\) fraction within the seed class even for this larger menu; no factor \(M_1\) appears. The same conditional AC0 transfer, summed over the ordinary low-prime phase records, and the same direct original-exponent subtraction at high ordinary primes as in §16 prove the asserted \(X\exp(-O(W+P_1))\) row count and endpoints, since \(W+P_1=o(U)\).
 
 Finally the generic fixed seed \(K_0\) of §9.1 using \(a,-c\) again supplies actual tame phases on every retained \(t\)-core with exact \(h=1\) and common order \(r\): these phases lie in the polynomial \(K\le r^\tau\) menu for sufficiently large \(r\), since \(H_0\ge1\). Its ERH harmonic intensity lower bound \(\gg f(U)\) therefore holds uniformly on all the cores used here, even if \(J<K_0\). The unrestricted high compressed-\(h\) or residual-index branches, native squares beyond \(P_1\), and ordinary squares beyond the stated endpoints remain unresolved.
+
+## 17. High compressed ranks with a lower tail of small-prime factors: superlinear tame horizons
+
+We give a different extra family which extends the **tame** rank horizon itself beyond the original exponent scale. It concerns a lower tail in the number of small prime factors of the actual compressed rank, not every high rank. It includes sparse polynomial residual-index shapes under the named Dedekind ERH, and a growing dense small-index family unconditionally. The following useful degree argument simplifies the divisor-dependent splitting bound and also covers repeated prime factors.
+
+### 17.1. Uniform abelian intersection and divisor-enlarged splitting degree
+
+Keep a fixed multiplicatively independent rational pair \(a,v=-c/a^{n_0}\) as in §9. Let \(K=ih\) and
+\[
+          F=\mathbb Q(\zeta_K,a^{1/i},v^{1/K}),\qquad
+          C=\mathbb Q(\zeta_K),\qquad H=\operatorname{Gal}(F/C).
+\]
+The same statements hold for a moving \(v=-c/a^t\) with constants fixed by \(a,c\), as in §16.1. The field F is normal over \(\mathbb Q\), and H embeds in the product of two cyclic root-of-unity groups \(\mu_i\times\mu_K\) by its action on the two radical generators. Consequently \(H/H^2\) has order at most four. Complex conjugation inverts H: it sends each radical to itself times a root of unity in C (also when v is negative, using an appropriate complex radical), and sends each such root of unity to its inverse. If \(\sigma\in H\), comparison on both radical generators gives \(\overline{\phantom x}\sigma\overline{\phantom x}^{-1}=\sigma^{-1}\). Thus \(H^2\) is contained in the commutator subgroup of \(\operatorname{Gal}(F/\mathbb Q)\). The maximal abelian subfield of F over \(\mathbb Q\) contains C and has relative degree at most four over C.
+
+In particular, for **every** integer \(s\ge1\), with no coprimality requirement,
+\[
+ [F\,\mathbb Q(\zeta_{Ks}):F]\ge\frac{\varphi(Ks)}{4\varphi(K)}
+                                  \ge\frac{\varphi(s)}4.           \tag{17a}
+\]
+Indeed the intersection \(F\cap\mathbb Q(\zeta_{Ks})\) is abelian over \(\mathbb Q\), hence is contained in the indicated maximal abelian subfield. The final inequality follows prime by prime from \(\varphi(Ks)\ge\varphi(K)\varphi(s)\). This includes prime-power s even when its primes already divide K.
+
+For an actual tame record \(p=Kb+1\) with \(s\mid b\), p splits in F and also in \(\mathbb Q(\zeta_{Ks})\), so it splits in the compositum of (17a). By (12) or (16) its degree is \(\gg_{a,c}iK\varphi(K)\varphi(s)\). Additional squarefree sieve cyclotomic moduli j supported on primes outside \(acKs\) contribute the exact disjoint factor \(\varphi(j)\), since the old fields are unramified outside \(acKs\). The fixed-radicand superfield \(\mathbb Q(\zeta_{2Ksj},a^{1/K},|c|^{1/K})\) gives \(\log\) root discriminant \(O_{a,c}(\log(2Ksj))\) uniformly, by the same root-discriminant tower as §9. This proof does not use any unverified independence among actual phase residues.
+
+### 17.2. Counting a lower tail of small-prime factors
+
+Fix \(0<\delta<1,\ 0\le\eta<\delta\), and define, for large \(b\), the count of prime factors **with multiplicity**
+\[
+ \Omega_{\le z(b)}(b)=\sum_{q\le z(b),\ q\ {\rm prime}}v_q(b),
+       \qquad z(b)=\exp((\log b)^\delta).
+\]
+Consider all actual compatible tame contacts for which
+\[
+                 \Omega_{\le z(b)}(b)\le \eta\log\log b .
+                                                                    \tag{17b}
+\]
+Put \(\xi=\delta-\eta(1+\log(\delta/\eta))>0\) for \(\eta>0\), with \(\xi=\delta\) when \(\eta=0\). Under (17b) the dyadic count of phase records \(B<b\le2B,\ t=\log B\) satisfies
+\[
+                N(B)\ll G B/t^{1+\xi}+B^{1-\kappa_1}                \tag{17c}
+\]
+for all large dyads \(B>D/2\), with a fixed \(\kappa_1>0\), in the following menus, counted together if desired.
+
+* Unconditionally for all \(K\le J\), where \(J\) is at most a fixed power of \(U=\log\log X\); here \(G=J\).
+* Under named Dedekind ERH for all \(K\le b^\tau,\ 0<\tau<1/3\) fixed, and any fixed finite collection of the sparse-index menus of §11.1. **There is no bound on h separately and no roughness requirement on b**. Here \(G=1+t_0,\ t_0=\log P_0\), where the anchor is the fixed seed progression of §13 or §15. For the union with the unconditional \(K\le J\) family take \(G=1+J+t_0\).
+
+Constants may depend on the fixed data, exponents and sparse-menu uniform bounds, but not on the dyads or J. When using these estimates below we need only \(B\) up to a fixed power of X and the small anchors of §13.2/15, where \(t_0\sim\log U\).
+
+To prove (17c), put \(z_B=\exp(t^\delta)\) and factor \(b=s r\) with s the entire \(z_B\)-smooth part (including multiplicities) and remaining r \(z_B\)-rough. Since \(z_B\le z(b)\), (17b) implies
+\[
+ \Omega(s)\le k=\lfloor\eta\log t+O(1)\rfloor,\qquad
+         \log s\le k t^\delta=O(t^\delta\log t)=o(t).
+\]
+In the case \(\eta=0\) take \(s=1\). In particular the number of possible s is \(B^{o(1)}\), and its complementary factor r in the band has size \(B/s=B^{1-o(1)}\).
+
+We need the following uniform truncated sum for \(\eta>0\), with \(f(m)=m/\varphi(m)\). Take \(y=\eta/\delta<1\). By nonnegativity, Euler factors and the prime reciprocal asymptotic,
+\[
+\begin{split}
+ \sum_{\substack{s\ {\rm smooth\ to}\ z_B\\\Omega(s)\le k}}\frac{f(s)^2}{s}
+ &\le y^{-k}\prod_{q\le z_B}
+             \left(1+\frac{y f(q)^2}{q-y}\right)\\
+ &\ll_{\delta,\eta}
+         \exp\!\big(k\log(1/y)+y\log\log z_B\big)
+ \ll_{\delta,\eta} t^{\eta(1+\log(\delta/\eta))}.
+\end{split}
+\]
+Here \(\log(1+y f(q)^2/(q-y))=y/q+O_{\eta,\delta}(q^{-2})\), and \(\log\log z_B=\delta\log t\). Allowing all s in this sum only enlarges the count. For \(\eta=0\) the sum equals one.
+
+For the dense menu, fix K,s and sieve \(r\) and \(Ksr+1\) on the interval \(B/s<r\le2B/s\). Sift r up to \(z_B\) and the prime form up to \((B/s)^{\epsilon_0}\) for small fixed \(\epsilon_0>0\). The first threshold is subpower in \(B/s\). The same two-form upper sieve as §2 has main product \(O(f(Ks)/(t\log z_B))\); when a prime divides Ks its root omission only costs \(f(Ks)\) times an absolute convergent correction. The dyadic count is therefore \(O(B f(Ks)/(s t^{1+\delta}))\), plus the usual power-saving normalized error (with \(B/s=B^{1-o(1)}\)). Summing s and \(K\le J\), using \(f(Ks)\le f(K)f(s)\), \(\sum_{K\le J}f(K)\ll J\), and the just-proved s sum, gives (17c), absorbing \(B^{o(1)}\) choices in its power-error term.
+
+For the polynomial and sparse menus, fix \(h,i\) and s, and use (17a). As in §7.1 the prime interval has size \(KB\); the \(\log\) root discriminants are \(O(\log B)\) uniformly. Sift r for primes up to \(z_B\), omitting primes dividing \(acKs\); for a sieve prime q not in that set, \(q\mid r\) is exactly \(p\equiv1\bmod q\). Thus a dimension-one upper Rosser sieve has local weights \(1/(q-1)\), and its product is \(O_{a,c}(f(Ks)/\log z_B)\), by the same Mertens comparison as §7.1. The upper-sieve level \(B^\sigma\) is an arbitrarily small fixed power of B; \(\log z_B=o(\log B)\), so the sieve coefficient is uniformly bounded, and its terms cost at most \(B^\sigma\) Chebotarev errors. The main count per \(h,i,s\) is
+\[
+       \ll \frac{B f(Ks)}{i\,\varphi(K)\,\varphi(s)\,t^{1+\delta}}.
+\]
+The \(i\)-sum using \(f(i)/(i\varphi(i))\) converges. The h sum over all \(h\mid M\) of \(f(h)/\varphi(h)\) is \(O(t_0)\) as in §7.1, without a small-h assumption. Using \(f(Ks)\le f(i)f(h)f(s)\), the remaining s factor is \(f(s)/\varphi(s)=f(s)^2/s\). This proves the main term.
+
+For error terms, even after summing all s choices, the normalized total is \(O(B^{-1/2+3\tau/2+\sigma+o(1)})\) for the polynomial menu, or \(O(B^{-1/2+t'/2+\rho'+\sigma+o(1)})\) for each sparse menu with its fixed parameters \(t',\rho'\) satisfying \(t'+2\rho'<1\) in §11.1. Indeed the number of s is \(B^{o(1)}\), and the number of h,i pairs has exactly the bound used there; each split prime error is \(O(\sqrt{KB}(\log B)^C)\). Choose \(\sigma>0\) small enough for all strict margins. Repetitions between the menus only enlarge our bound. This establishes (17c) without relying on the overall distribution of nonrough ranks or assuming that \(\Omega\) has a typical value. 
+
+### 17.3. Direct removal on the actual small-anchor void, at superlinear rank horizons
+
+Start with the small anchor and genuine actual void of §13.2, or under ERH the enlarged small-\(h\) void of §15, and let \(S=X/M+O(1)\), \(W=o(U)\), \(P_0=O(W)\), as in those results. Its number of surviving rows, including all the established ordinary-square screens and all square owners at primes \(p\le P_0\), is at least \(S\exp(-C_* W)\) for fixed \(C_*\) (enlarge constants if needed). Set \(E=\exp(-C_1W)\) with \(C_1>C_*\) sufficiently large, and
+\[
+               B_{\max}=\frac{E S(\log S)^{1+\xi}}G .
+                                                                    \tag{17d}
+\]
+In each of the menus in §17.2, **every compatible tame event with \(D<b\le B_{\max}\) satisfying (17b) is simultaneously absent on a subset of these same rows of the same lower order of magnitude**, without any extra conditioning on its actual phase.
+
+Indeed (17c) summed over dyads with \(b>D\) gives total harmonic cost
+\[
+ \sum 1/b \ll G(\log D)^{-\xi} + D^{-\kappa_1}
+         \ll G L^{-\alpha\xi}+D^{-\kappa_1}=o(e^{-C_* W}).
+\]
+This uses \(G\le U^{O(1)}\) and \(W=o(U)\), hence \(e^{-C_*W}=L^{-o(1)}\). The count of records through \(B_{\max}\) is \(O(G B_{\max}/(\log B_{\max})^{1+\xi}+B_{\max}^{1-\kappa_1})=O(ES)+o(S\exp(-C_*W))\); the dyadic main sum has that bound by splitting at \(\sqrt{B_{\max}}\) and geometric summation. Each actual core phase occupies one residue mod b and has at most \(1+S/b\) hits. Thus the total actual number removed by this added tail is \(o(S\exp(-C_*W))\), by the preceding two bounds. In particular this step does not pay a joint AC0 approximation error at every high endpoint and does not assume equidistribution over a large modulus. It applies even to \(b>S\). The original simultaneous ordinary owners and smaller tame lists remain cleared.
+
+Because \(\log S\sim L\), \(S=X L^{-o(1)}\), \(E=L^{-o(1)}\) and \(G=L^{o(1)}\), the rank horizon (17d) is
+\[
+                 B_{\max}=X(\log X)^{1+\xi-o(1)} .
+\]
+This is superlinear in the original exponent X and is **a tame rank horizon**, not merely a true ordinary lifted-period or prime-height horizon. For example take \(\delta=1/2,\ \eta=1/10\); then \(\xi=0.5-0.1(1+\log 5)>0.23\). In the polynomial/sparse case the high tail is covered even for h not in the restricted small-h low-rank union of §15. Every native/common nonordinary square contact in the stated high tame tail is absent as well, since a square hit necessarily has its corresponding compatible tame phase. If h is unrestricted we do not assert the whole low-rank \(b\le D\) menu outside §15; the extra family here starts explicitly above D. High ranks of typical or higher small-prime-factor count, arbitrary residual indices and the remaining actual high singleton square owners are still uncontrolled. This is a rigorous tail restriction, not fixed-shift squarefree infinitude.
