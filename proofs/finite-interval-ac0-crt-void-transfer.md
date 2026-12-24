@@ -251,3 +251,50 @@ by the same i sum and degree lower bound, with Chebotarev errors no larger becau
 
 Use the trimmed good rough list G from §7.2 for the LLL conditioning. A nonrough record can share a neighbor with G only at one of its prime divisors greater than \(P_0\), so its conditional inflation is bounded by the exact same product expansion over **rough** squarefree g, using (14) for the added list. Its aggregate inflation is \(o(1)\) and its unconditional total intensity was just shown to be \(o(1)\). Thus it can be included in the conditional union bound alongside the discarded rough records. The resulting full CRT void is still at least \(\exp(-O(U))\), and the total list size remains \(O(D^{1+\tau})\). Transfer to the actual interval and removal of the ordinary owner ranges are unchanged. This proves the assertion of §7 with **no roughness restriction on b**, no upper bound on h or i individually except their product \(K\le b^\tau\), and no exact target-order requirement. The large compressed residual index \(K>b^\tau\) and large ordinary periods and prime heights outside the stated ranges, as well as unrestricted common nonordinary owners there, remain open.
 
+
+
+### 7.4. Sharper polynomial cutoff \(0<\tau<1/5\)
+
+The same conclusion, including the removal of the rough-rank restriction in §7.3, holds for every fixed \(0<\tau<1/5\) if one takes \(P_0=\lfloor U^A\rfloor\) with a sufficiently large fixed A depending on \(\tau\). The proof retains the main splitting estimates (12)–(13) but treats large gcds in the conditional inflation by a per-record Rankin bound instead of a global squarefree-divisor product.
+
+Choose sufficiently small \(\sigma>0\) and fixed \(\kappa,\kappa_0\) with
+\[
+            \tau<\kappa<\kappa_0<(1-3\tau)/2-\sigma,\qquad
+            \Delta=1-\tau/\kappa>0.
+\]
+These inequalities are possible for every stated \(\tau<1/5\). The same sieve/ERH proof establishes (13), and the trivial dyadic bound for \(g>B^\kappa\) still applies, where g is squarefree and rough. The nonrough-rank records are included using the saturated h bound of §7.3; when \(A>2\) their total intensity is \(o(1)\) and their dyadic bounds are no larger than (13) (increase constants). Thus \(\lambda\ll U\) for the full selected menu, and summing the two ranges of dyads gives (14) with the new positive \(\Delta\), which can now be less than \(1/2\).
+
+For each prime \(q>P_0\), decompose \(m_q=m_q^{\rm sm}+m_q^{\rm lg}\), the contributions where respectively \(q\le B^\kappa\) and \(q>B^\kappa\) in the dyadic band of the compressed rank b. The estimates used to derive (14) show \(m_q^{\rm sm}\ll U/q,\ m_q^{\rm lg}\ll q^{-\Delta}\). But also
+\[
+                 \sum_{q>P_0}m_q^{\rm lg}\ll_\kappa \lambda\ll U,
+\]
+since each record in a band \(B<b\le2B\) has \(O_\kappa(1)\) prime divisors greater than \(B^\kappa\). Hence
+\[
+ \sum_{q>P_0}m_q^2
+       \ll U^2/P_0+P_0^{-\Delta}U=o(1)
+\]
+if A is chosen sufficiently large. This proves the small weighted dependency cost for the rough-rank graph, without needing \(\Delta>1/2\). Trim the rough records as before, obtaining G of CRT void at least \(\exp(-O(U))\). The nonrough records still have unconditional intensity \(o(1)\) and are kept for the conditional union bound along with the trimmed rough records.
+
+For \(q>P_0\) put \(a_q=\exp(4m_q^G)-1\ll U/q+q^{-\Delta}\). The sum of inflation terms is again bounded by the sum over squarefree rough divisors \(g>1\) of \(a(g)=\prod_{q\mid g}a_q\) times the corresponding weighted record count. For the contributions with \(g\le B^\kappa\) in their record bands, (13) summed only over \(B\ge g^{1/\kappa}\) gives \(m_g^{\rm sm}\ll U f(g)^2/g\); the normalized error \(O(g^{-\kappa_0/\kappa})\) is absorbed. The resulting product cost is
+\[
+ \ll U\left[\prod_{q>P_0}(1+C(U/q+q^{-\Delta})f(q)^2/q)-1\right]
+        \ll U^2/P_0+U/P_0^\Delta=o(1).
+\]
+All constants here are independent of X.
+
+For the contributions with \(g>B^\kappa\), fix any \(0<s<\min(\Delta,1)\). For each single record in the b-band, including nonrough b, use the elementary Rankin inequality
+\[
+ \sum_{\substack{g\mid b,\ g>B^\kappa\\g\ {\rm squarefree},\
+                      g\ P_0{\rm -rough}}}a(g)
+    \le B^{-\kappa s}
+       \prod_{\substack{q\mid b\\q>P_0}}(1+a_q q^s).
+\]
+The logarithm of the product is bounded by
+\[
+ O\left(\frac{\log(2B)}{t_0}
+              (U/P_0^{1-s}+P_0^{-(\Delta-s)})\right)
+                       =o(\log B)
+\]
+uniformly once \(A(1-s)>1\), since \(b\le2B\) has at most \(\log(2B)/t_0\) rough prime divisors. Thus the large-divisor weight per record is \(O(B^{-\kappa s/2})\). All rough bands have \(B\ge P_0/2\), and nonrough contacts have even larger b. Multiplying by record weights and summing all bands costs \(O(U P_0^{-\kappa s/2})=o(1)\) if \(A\kappa s/2>1\). Choose A to satisfy these and the earlier inequalities. The conditional inflation of the omitted rough and all nonrough records is therefore \(o(1)\). This establishes the full CRT void lower bound \(\exp(-O(U))\) for all actual \(K\le b^\tau\) contacts through D, without any roughness restriction.
+
+Revised §1 transfers this void to the actual interval, and the ordinary-square removal §5 is unchanged. Its divisor product against \(m_g^{\mathcal O}\ll1/\varphi(g)\) has logarithm \(O(U/P_0+P_0^{-\Delta})=o(1)\), not requiring \(\Delta>1/2\), and all endpoint errors remain negligible. The ERH seed of §3 continues to give harmonic intensity \(\gg U/\log P_0\) because A is fixed. This proves the sharper cutoff; the unrestricted high-index branch \(K>b^\tau\) is still not excluded.
