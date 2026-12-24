@@ -2976,3 +2976,131 @@ Indeed each full or partial dyad contributes at most \(C/(t_0\log B)\), and inte
         \log D_2\ge t_0^a\log D_1,qquad D_2\ge D_1^{t_0^a}.
 \]
 This is a rank-cutoff statement on a full prefix of the stated fixed finite menu. It is not an avoidance theorem for the complete menu through \(X^\rho\), nor for all prime-square owners. Dedekind ERH is used in the seed existence and the conditional high-rank mean, while the horizon comparison itself uses only the elementary upper sieve.
+
+
+## 31. Finite-interval Lovász-lemma avoidance with unbounded harmonic intensity, and simultaneous ordinary-square clearance
+
+A different, much smaller roughness anchor permits an actual full-prefix void bound well above the reciprocal-sum threshold, without a rank separation or any hypothesis on the individual phase residues. On these same rows one can delete a large unconditional range of **all** ordinary prime-square owners, not merely those in the selected tame menus. The rank horizon for the selected tame list here is subpower in X; this does not supersede the \(X^\rho\) horizon of §28.
+
+Put \(L=\log X,\ U=\log L,\ V=\log U\), take any fixed \(\epsilon>0,\ 0<\delta<1\), and set
+\[
+ P_0=\lfloor V^{2+\epsilon}\rfloor,\quad t_0=\log P_0,\quad
+ R=V/t_0,\quad M=\operatorname{lcm}(1,\ldots,P_0)^2,\quad
+ B=L^\delta,\quad D_{\max}=\exp(U^2).
+\]
+All these quantities are used only for sufficiently large X. Thus \(R\to\infty,\ R^2/P_0=o(1),\ R/P_0=o(1)\). The actual integer anchor is \(n=M u+1\in[X,2X]\), with \(S=X/M=X^{1-o(1)}\) rows to within \(O(1)\).
+
+Fix any finite menu of positive pairs \((h,i)\) and signs \(c\in\{-3,3\}\). The selected tame records are the actual ones as in §28: \(p=ihb+1,\ d=\operatorname{ord}_p(2)=hb,\ h=(d,M)\), \(b\) is \(P_0\)-rough, and \(\operatorname{ord}_p(-c/2)=b\). Each has one actual core phase \(u\bmod b\). Restrict to \(P_0<b\le D_{\max}\); multiplicity of a prescribed b in the list is bounded by the fixed menu. For the avoidance estimates in parts 1–3, **arbitrary** assignments of the residue \(u\bmod b\) for records with prime \(ihb+1\) are allowed, even with repeated b or repeated residues of bounded menu multiplicity. In part 4 the actual phase condition is essential.
+
+Let \(\Lambda(D)=\sum_{b\le D}1/b\) over the full selected list, with multiplicity. There is a fixed \(c_0>0\), depending only on the menus, such that, with
+\[
+                D_*=\exp((\log B)\exp(c_0t_0))=B^{P_0^{c_0}},
+                                                                    \tag{163}
+\]
+a proportion at least \(\exp(-O(R))\) of the actual anchor rows avoids **every** phase of the full selected list up to \(D_*\). The same rows can simultaneously avoid all ordinary prime squares of both shifts \(2^n-3,2^n+3\) in the following ranges, for any fixed \(0<\eta<1\):
+\[
+                p\le X^{1-\eta}
+                \quad\hbox{or}\quad
+                p\,\operatorname{ord}_p(2)\le X^{5/3-\eta}.          \tag{164}
+\]
+These latter ranges need no fixed h or i restriction. The void bound and (164) are unconditional. If the selected list contains the actual seed \(h=1,i=2,c=-3\), under the named Dedekind ERH of §28 it has
+\[
+                   \Lambda(B)\gg R\longrightarrow\infty .          \tag{165}
+\]
+Thus in this actual example the complete prefix avoidance goes beyond a reciprocal-sum threshold by an **unbounded** amount. One may also choose the first full rank prefix reaching \(\Lambda(B)+1/2\) in place of \(D_*\), under the same ERH and seed assumption. No unrestricted high-period singleton or common nonordinary owner theorem is asserted.
+
+### 1. Uniform harmonic dependency bounds
+
+Write \(m_g(\mathcal A)=\sum_{\mathcal A:g\mid b}1/b\), where \(\mathcal A\) is any sublist through \(D_{\max}\). For every \(P_0\)-rough positive g put \(f(g)=\prod_{q\mid g}(1-1/q)^{-1}\), with primes q. The elementary upper sieve proof of (148), retaining its omitted-prime factor rather than using (147), gives
+\[
+                    m_g(\mathcal A)\ll R\,f(g)/g.                 \tag{166}
+\]
+Indeed write \(b=gm\), \(p=Kgm+1\) with fixed \(K=ih\). The case \(m=1\) costs \(O(1/g)\). For \(Y<m\le2Y\), \(Y\ge P_0/2\), sift the form m to \(\min(P_0,Y^\nu)\) and the prime form to \(Y^\nu\), with fixed sufficiently small \(\nu>0\). The two-dimensional upper product is \(O(f(g)/(t_0\log Y))\): primes dividing fixed K change only the constant, and each prime divisor of g omits at most one prime-form root; the omission ratio is \((1-1/q)^{-1}\) if only that form is sifted, or \((q-1)/(q-2)=(1-1/q)^{-1}(1+O(q^{-2}))\) if both are sifted. The product of the latter corrections is bounded. The first sifting cutoff has logarithm \(\gg t_0\). The same elementary sieve remainder \(O(Y^{1/2}(1+\log Y)^7)\) as in (148), or a larger fixed logarithmic power, is negligible uniformly for \(Y\ge P_0/2\), since both \(t_0\) and \(\log Y\) are at most a constant times \(\log Y\). Consequently the dyadic reciprocal m sum is \(O(f(g)/(t_0\log Y))\), after increasing the constant. Summing to \(D_{\max}\) gives \(O(f(g)(1+\log\log D_{\max}/t_0))=O(R f(g))\). This proves (166) with no uniform assumption about the size of \(f(g)\).
+
+In particular \(\Lambda(D_{\max})=O(R)\), and for every prime \(q>P_0\), \(m_q\ll R/q\). The same dyadic bound for \(g=1\), including the end-band term, gives
+\[
+ \Lambda(D_*)-\Lambda(B)
+       \ll t_0^{-1}\left(\log(\log D_*/\log B)+1/\log B\right).
+                                                                    \tag{167}
+\]
+Choose \(c_0>0\) sufficiently small so that the right side is \(<1/4\) for all large X. The claimed (163) indeed satisfies \(D_*<D_{\max}\), since \(\log D_*=\delta U V^{(2+\epsilon)c_0}<U^2\) eventually.
+
+### 2. Exact CRT low void and a uniform conditional estimate
+
+Let \(\mathcal L\) be the entire list through B, and give its event corresponding to b the weight \(w=1/b\). Endow records with the ordinary dependency graph joining any two distinct records whose moduli share a prime factor. For a record A define \(\nu_A\) as the sum of weights of its neighbors in \(\mathcal L\), excluding itself. The total weighted neighbor mass satisfies
+\[
+               \sum_{A\in\mathcal L}w_A\nu_A
+       \le \sum_{q>P_0}m_q(\mathcal L)^2
+       \ll R^2/P_0=o(1),                                          \tag{168}
+\]
+where the last estimate uses \(\sum_{j>P_0}j^{-2}\ll1/P_0\). Delete from \(\mathcal L\) every record with \(\nu_A>1/8\); their total weight is \(O(R^2/P_0)=o(1)\). Denote the retained list by G, and its total weight by \(\lambda_G\).
+
+Let \(Q=\operatorname{lcm}(b:A_b\in G)\), with \(Q=1\) if G is empty. On the finite probability space of uniform residues modulo Q, the prime-power CRT variables are independent. Each event A depends only on the coordinates at primes dividing its modulus, so is independent of the joint family of its nonneighbors. In particular this is the usual dependency graph of the asymmetric Lovász local lemma, even for nonsquarefree b. With \(x_A=2w_A\), for large X all \(x_A\le1/2\), and
+\[
+    x_A\prod_{A'\sim A}(1-x_{A'})
+      \ge 2w_A\exp(-4\nu_A)>w_A.
+\]
+Thus the lemma gives the proportion \(\beta\) of allowed residues avoiding G as
+\[
+                \beta\ge\prod_{A\in G}(1-x_A)
+                       \ge\exp(-4\lambda_G)=\exp(-O(R)).            \tag{169}
+\]
+
+We use also its elementary conditional bound on a new event E having modulus T and one forbidden residue. Work on uniform residues modulo \(\operatorname{lcm}(Q,T)\); all the previous probabilities and the same dependency graph on G are unchanged. Let \(N(E)\) be the records of G sharing a prime factor with T, and \(\nu(T)=\sum_{A\in N(E)}w_A\). Then
+\[
+              \Pr(E\mid \text{no G})\le T^{-1}\exp(4\nu(T)).
+                                                                    \tag{170}
+\]
+For completeness, the standard inductive proof of the local lemma gives \(\Pr(A\mid\text{avoid any subset of the other events})\le x_A\). In the induction, separate the avoided neighbors and nonneighbors of A: the numerator is at most \(\Pr(A)\) after conditioning on the nonneighbors by independence, and the denominator for additionally avoiding its neighbors is at least the product of \(1-x_{A'}\), by the smaller-conditioning-set bounds. This proves the induction (also showing all conditioning probabilities are positive). For the new E, condition first on avoiding its nonneighbors, under which its probability is exactly \(1/T\); then the denominator for additionally avoiding its neighbors is again at least \(\prod_{A'\in N(E)}(1-x_{A'})\) by the just-proved bounds. Its reciprocal is at most \(\exp(4\nu(T))\). This proves (170), without needing any assumption about the mutual independence of E and its neighbors.
+
+### 3. Summed conditional cost of the remaining tame phases
+
+Let H consist of the omitted low records and all records with \(B<b\le D_*\), so \(\lambda_H=\Lambda(D_*)-\lambda_G<1/4+o(1)\) by (167)–(168). For each prime \(q>P_0\) put \(a_q=\exp(4m_q(G))-1\). By (166), \(a_q\ll R/q\) uniformly, since \(R/P_0=o(1)\). For squarefree g supported above \(P_0\), write \(a(g)=\prod_{q\mid g}a_q\). The neighbor weight of any event of modulus b is at most \(\sum_{q\mid b,q>P_0}m_q(G)\). Therefore
+\[
+ \begin{split}
+ \sum_{A_b\in H}\frac{\exp(4\nu(b))-1}{b}
+   &\le \sum_{\substack{g>1\ {\rm squarefree}\\g\ P_0{\rm -rough}}}
+                              a(g)m_g(H)\\
+   &\ll R\left[\prod_{q>P_0}\left(1+\frac{C R}{q^2(1-1/q)}\right)-1\right]
+     \ll R^2/P_0=o(1).                                            \tag{171}
+ \end{split}
+\]
+All expansions are nonnegative. The infinite product converges and its logarithm is \(O(R/P_0)=o(1)\), justifying the last estimate. This is the key average that avoids the need for either actual phase independence or any rank-gap restriction.
+
+Since \(Q\mid\operatorname{lcm}(1,\ldots,\lfloor B\rfloor)\), the elementary Chebyshev bound gives \(\log Q=O(B)=o(L)\), and \(M=X^{o(1)}\). Thus \(Q=X^{o(1)}\). On the actual core interval of length \(S+O(1)\), counting each allowed residue modulo Q gives void proportion \(\beta+O(\beta Q/S)\): there are exactly \(\beta Q\) such residues. For any additional event E of one residue modulo any T, its intersection with each allowed Q residue is either empty or one CRT residue modulo \(\operatorname{lcm}(Q,T)\), with count error \(O(1)\). Thus its intersection proportion with the G void differs from the uniform CRT value by \(O(\beta Q/S)\), **independent of T**. For the fixed tame menus H contains \(O(D_{\max})=X^{o(1)}\) records. Summing these endpoint errors costs \(o(\beta)\).
+
+From (170)–(171) the sum of all H intersection proportions with the actual G void is at most \(\beta(\lambda_H+o(1))\). Removing these phases leaves at least \(\beta(1-\lambda_H-o(1))\ge\beta/2\), proving (163) on the actual interval.
+
+### 4. Simultaneous ordinary squares in the original shifted exponential rows
+
+For a prime \(p\le P_0\), the anchor \(n=Mu+1\) has \(2^n\equiv2\bmod p^2\) for odd p, since \(p(p-1)\mid M\). Neither \(2-3=-1\) nor \(2+3=5\) has a prime square factor, and \(p=2\) cannot own either odd shift. For \(p>P_0\), let \(d=\operatorname{ord}_p(2)\) and \(b=d/(d,M)\) with **no** menu or roughness restriction. An ordinary prime means \(v_p(2^d-1)=1\), so \(2^M\) has order exactly \(T=pb\) modulo \(p^2\) (as \(p\nmid M\)). Whenever a square phase for sign c is soluble, it is a single core residue modulo T. Moreover the necessary tame relation \((-c/2)^b\equiv1\bmod p\) gives \(p\mid ((-c)^b-2^b)\), a nonzero integer of magnitude at most \(2\cdot3^b\). Hence \(b\gg\log p\) uniformly for both signs.
+
+Let \(\mathcal O\) be any collection of these ordinary square phase records (with at most two signs per p). Their unconditional harmonic sum and weighted divisor bounds over the entire collection are
+\[
+ \sum_{\mathcal O}\frac1T\ll\sum_{p>P_0}\frac1{p\log p}
+                          \ll 1/t_0=o(1),\qquad
+ m_g^{\mathcal O}:=\sum_{\mathcal O:g\mid T}\frac1T
+                          \ll 1/\varphi(g)\quad(g>1\text{ squarefree }P_0\text{-rough}).
+                                                                    \tag{172}
+\]
+Here the first estimate follows from the prime upper bound and partial summation. For the second, if \(p\nmid g\) then \(g\mid b\mid d\mid p-1\), since \(p\nmid b\). Such p satisfy \(p\equiv1\bmod g\). In \(g<p\le2g\) at most one p contributes \(O(1/(g\log g))\). For \(2^j g<p\le2^{j+1}g\), \(j\ge1\), Brun–Titchmarsh bounds the prime count by \(O(2^jg/(\varphi(g)j))\). Multiplying by \(O(1/(2^jg(\log g+j)))\) and summing j gives \(O(1/\varphi(g))\), since \(\sum_{j\ge1}1/(j(\log g+j))\) is uniformly bounded for \(g\ge2\). If \(p\mid g\), squarefreeness gives \(g/p\mid b\mid p-1\), so p is the largest prime factor of g and there is at most one such p. Its at most two signs cost \(O(1/g)\). This proves (172).
+
+Use (170) for each ordinary event with its actual T. The same product expansion as in (171), now with \(m_g^{\mathcal O}\ll1/\varphi(g)\) and without the initial R factor, bounds the aggregate conditional inflation by \(O(R/P_0)=o(1)\). Together with (172), the total conditional ordinary cost is \(o(1)\) in the CRT probability spaces of the individual events. To transfer this statement to the actual interval it suffices, as in part 3, that the number of ordinary records considered be \(o(S/Q)\), because each endpoint error relative to \(\beta\) is \(O(Q/S)\).
+
+For the first range in (164) the number of records is \(O(X^{1-\eta})\), which suffices. For the second range write \(Z=X^{5/3-\eta}\). The number of distinct supporting primes with \(pd\le Z\) is \(O(Z^{3/5})\) by the elementary rank-two marker argument: if \(p\le Z^{3/5}\) the trivial count suffices. Otherwise \(d\le Z^{2/5}\), and a necessary tame contact implies \(9\in\langle2\rangle\bmod p\) for either sign. For each such p the monomials \(2^u9^v\) with nonnegative \(u,v\le \lfloor Z^{1/5}\rfloor+1\) contain more than d elements of a subgroup of size d (counted with repetitions). A collision gives a nonzero vector of differences of size \(O(Z^{1/5})\), so p divides the nonzero numerator of \(2^{u'}9^{v'}-1\) for some such vector \((u',v')\). There are \(O(Z^{2/5})\) vectors and each numerator has logarithmic size \(O(Z^{1/5})\), by multiplicative independence of 2 and 9. The product log size is \(O(Z^{3/5})\); its prime divisors above \(Z^{3/5}\) are at most \(O(Z^{3/5}/\log Z)\), in particular \(O(Z^{3/5})\). Thus the second range has \(O(X^{1-3\eta/5})\) records including signs, and its summed endpoint error is also \(o(\beta)\). The two ordinary ranges may be united, counting repetitions only once.
+
+Removing these ordinary owners together with H from the same actual G void loses only an additional \(o(\beta)\), so again leaves at least \(\beta/2\). This proves (164) unconditionally. The argument is independent of whether b for an ordinary owner is rough or whether its h or i is in the selected tame menu.
+
+### 5. Unbounded intensity on an actual fixed menu
+
+Finally suppose the menu contains \(h=1,i=2,c=-3\). Under Dedekind ERH use exactly the prime AP, Rosser sieve and three-range Hooley deletion proof of §28 part 2 (or §30 with the \(h=1\) seed). Its conclusion is uniform in dyads of b with \(t=\log B'\ge t_{\min}=t_0(\log t_0)^2+O(1)\) and \(B'\le D_{\max}\), on the present anchor too. In fact the sieve parameter grows as \(t/t_0\), the relative small-q loss is \(O(t_0/P_0)=o(1)\), the middle-q loss is \(O(t_0\log t/t)=o(1)\) uniformly from \(t_{\min}\), and the high-q product loss and effective Chebotarev errors have the same power-log margins as there. In each full dyad there are \(\gg B'/(t t_0)\) primes \(p=2b+1\equiv23\bmod24\), b \(P_0\)-rough, with both base orders exactly b. Each gives an actual phase since \((b,M)=1\).
+
+Summing their weights in dyads from \(e^{t_{\min}}\) to B gives
+\[
+       \Lambda(B)\gg t_0^{-1}\int_{t_{\min}+O(1)}^{\log B-O(1)}
+                             \frac{dt}{t}
+                   \gg V/t_0=R,
+\]
+because \(\log\log B=V+O(1)\) and \(\log t_{\min}=o(V)\). The same seed over the bands from B to \(D_{\max}\) gives additional mass \(\gg t_0^{-1}(\log\log D_{\max}-\log\log B+O(1))\gg R\). Thus the first full prefix threshold \(\Lambda(B)+1/2\) also exists below \(D_{\max}\). Its last jump is \(O(1/B)=o(1)\), so the total H mass there is at most \(1/2+o(1)\). Replacing the preceding void lower bound \(\beta/2\), if necessary, by \(\beta/3\) proves the same \(\exp(-O(R))\) conclusion, with simultaneous ordinary clearance, for that threshold prefix as well.
+
+The unconditional statements hold irrespective of whether the chosen menu has large harmonic intensity; (165) and the alternate threshold specifically use Dedekind ERH to ensure actual nonvacuity. The proof does not give a full squarefree row in an unrestricted fixed shift: native nonordinary owners outside the selected tame menu and the large ordinary periods and primes outside (164) are not covered here.
