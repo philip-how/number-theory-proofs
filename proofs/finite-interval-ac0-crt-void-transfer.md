@@ -1159,3 +1159,56 @@ Because \(\log S\sim L\), \(S=X L^{-o(1)}\), \(E=L^{-o(1)}\) and \(G=L^{o(1)}\),
                  B_{\max}=X(\log X)^{1+\xi-o(1)} .
 \]
 This is superlinear in the original exponent X and is **a tame rank horizon**, not merely a true ordinary lifted-period or prime-height horizon. For example take \(\delta=1/2,\ \eta=1/10\); then \(\xi=0.5-0.1(1+\log 5)>0.23\). In the polynomial/sparse case the high tail is covered even for h not in the restricted small-h low-rank union of §15. Every native/common nonordinary square contact in the stated high tame tail is absent as well, since a square hit necessarily has its corresponding compatible tame phase. If h is unrestricted we do not assert the whole low-rank \(b\le D\) menu outside §15; the extra family here starts explicitly above D. High ranks of typical or higher small-prime-factor count, arbitrary residual indices and the remaining actual high singleton square owners are still uncontrolled. This is a rigorous tail restriction, not fixed-shift squarefree infinitude.
+
+## 18. All-height arithmetic rank and phase screens on the actual original-scale void rows
+
+The simultaneous screens of §§14,16 and 16.1 admit a further direct deletion based on actual multiplicative relations, without any upper bound on the prime height. In particular the ordinary cutoff \(p\le Y\) and true lifted-period cutoff \(pd\le Z\) need not be treated as the only exclusions at \(p>Y\).
+
+Keep any of those original-exponent void conclusions with total surviving mass at least \(X\exp(-C_*B_*)\), where \(B_*=W\) in §14 or \(B_*=W+P_1\) in §§16–16.1 and \(B_*=o(U)\), \(U=\log\log X\). Take the cutoffs \(Y=E X\log X\), \(Z=(E X\log X)^{5/3}\) there, increasing the fixed constant in \(E=\exp(-C_1B_*)\), \(C_1>C_*\), if necessary. Recall \(d=\operatorname{ord}_p(a)\) and that \(a,|c|\) are multiplicatively independent. For \(p>Y\) define
+\[
+ j(p)=\left\lfloor\log_2\left(\frac{\log p}{\log Y}\right)\right\rfloor,\quad
+ \omega_p=1+j(p),\qquad
+ B(p)=\frac{E X\log p}{\omega_p^2}.
+\]
+The original tame phase \(k_p\) is its least nonnegative exponent with \(a^{k_p}\equiv-c\bmod p\), when soluble. Define its relation-lattice shortest height
+\[
+ \lambda_p=\min\{\max(|x|,|y|):(x,y)\ne(0,0),\
+                           a^x(-c)^y\equiv1\bmod p\}.
+\]
+For any fixed finite collection \(\mathcal W\) of signed nonzero rational numbers \(w\ne\pm1\) (e.g. the fixed target \(-c\), or any fixed nontrivial rational monomial in \(a,-c\)), one may additionally require on the very same actual void rows that there be **no ordinary square owner \(p>Y\)** satisfying any of
+\[
+ \begin{gathered}
+   d^{3/2}\le B(p),\qquad \lambda_p^3\le B(p),\qquad
+   k_p^2\le B(p),\\
+   (\operatorname{ord}_p w)^2\le B(p)\quad(w\in\mathcal W).          \tag{18a}
+ \end{gathered}
+\]
+As always ignore the finitely many primes at which a specified rational is not a unit; none lies above \(Y\) for large \(X\). Thus the same actual number lower bound \(X\exp(-O(B_*))\) persists with these genuine order/phase-height restrictions simultaneously. The count and deletion of (18a) are unconditional; any ERH assumption for a selected tame menu in the underlying void theorem remains unchanged. In particular this removes low-rank and low-phase private ordinary witnesses even when \(p\) is superpolynomial in \(X\), and at polynomial prime heights the factor \(\omega_p\) is bounded in terms of the height exponent, rather than growing as a logarithmic loss.
+
+**Proof.** On the height band
+\[
+                L_j=2^j\log Y\le\log p<2L_j,\qquad j\ge0,
+\]
+each condition of (18a) guarantees a nonzero integer marker from a corresponding family whose total logarithmic product is \(O(E X L_j/(j+1)^2)\). For \(k_p\), use the actual absolute tame first-phase values \(a^k+c\) for \(0\le k\le (2E X L_j/(j+1)^2)^{1/2}\), taking integer floors. These values are nonzero by independence, including the fixed \(k=0\) (as \(|c|>1\)). The log sum is \(O(T^2+1)\) for \(k\le T\), and the finitely many fixed initial marker primes can be ignored at \(p>Y\). For the direction order use the cleared numerators of \(w^k-1\) for positive integers \(k\) in the same range, with the same log sum bound. For \(\lambda_p\) use all nonzero exponent-pair markers \(a^x(-c)^y-1\) with sup height at most \((2E X L_j/(j+1)^2)^{1/3}\), after clearing denominators. There are \(O(T^2)\) such pairs and each marker has log height \(O(T)\), so the product log mass is \(O(T^3)\). Independence makes each nonzero-vector numerator nonzero. For \(d\) use the rank-two collision product of §9: since \(-c\in\langle a\bmod p\rangle\) at any actual tame contact, a box of \(O(d)\) exponent pairs of side \(O(\sqrt d)\) supplies a nonzero relation and total marker log mass \(O(d^{3/2})\) (take the whole uniform box corresponding to the band upper cutoff). Fixed implicit constants in these marker products have no effect on the following count.
+
+Every such prime costs at least \(L_j\) in the log mass of the corresponding product, hence there are \(O(E X/(j+1)^2)\) possible primes in the band. The marker parameters here all tend to infinity uniformly in \(j\) in the nonempty height range, since \(2^j/(j+1)^2\) is bounded below by a positive constant and \(E X\log Y\to\infty\). Summing over all bands, even without imposing the automatic bound \(p^2\le |a^n+c|\), gives \(O(EX)\) possible primes in the finite union of (18a).
+
+An ordinary actual square owner has at most \(1+X/(pd)\) hits on the original exponent interval. For \(p>Y>X^{1-\eta}\) the total recurring weight is \(O(X/\log X)\) even if summed over all such primes, using \(d\gg\log p\) and the prime reciprocal-log tail. Thus the total row loss is \(O(E X+X/\log X)=o(X\exp(-C_*B_*))\), by increasing \(C_1>C_*\) as needed. This is a count of actual rows with such square witnesses, not an assumption of independence or equidistribution of wild lifts.
+
+The same marker count allows deletion of native nonordinary square owners satisfying (18a) **if** their original period \(d\) exceeds \(X\), since each such prime then costs at most \(O(1)\) rows. For example this condition is automatic at \(\log p>C_2\sqrt X\) with a sufficiently large fixed \(C_2\): the pointwise rank-two collision relation gives \(\log p\ll\sqrt d\) for supporting primes. There is no corresponding general assertion for smaller native periods; the above \(1+X/(pd)\) recurring bound is specific to ordinary primes.
+
+### A compressed-rank refinement on the growing seed class
+
+For §§16–16.1 suppose \(M_1=\operatorname{lcm}(1,\ldots,P_1)^2\) and all retained rows satisfy \(n\equiv n_0\bmod M_1\). Every soluble square owner (in particular ordinary ones) has \(v_0=-c/a^{n_0}\in\langle a^{M_1}\bmod p\rangle\), where this tame cyclic group has order \(r_1=d/(d,M_1)\). One may add to (18a) the compressed-rank cutoff
+\[
+                 \sqrt{M_1}\,r_1^{3/2}\le B(p),                    \tag{18b}
+\]
+and the compressed square-period cutoff for ordinary primes
+\[
+              p r_1\le (E X\log X)^{5/3}/M_1^{1/3}.               \tag{18c}
+\]
+The period in (18c) is that on the \(M_1\)-seed core, not the true absolute-exponent modulus \(pd\).
+
+For a cutoff \(R_1\ge M_1\), use an anisotropic rank-two collision box for \(a^{M_1},v_0\), with sides \(A=\lceil\sqrt{R_1/M_1}\rceil\), \(B=\lceil\sqrt{R_1M_1}\rceil\) (inclusive endpoints). There are more than \(R_1\) points, so every prime supporting these two generators in a subgroup of size \(r_1\le R_1\) divides a cleared numerator of a nonzero relation from the corresponding difference box. There are \(O(AB)=O(R_1)\) markers, each having log height \(O(M_1A+B)=O(\sqrt{M_1R_1})\) because \(a,v_0\) are fixed and independent. Their total log mass is therefore \(O(\sqrt{M_1}\,R_1^{3/2})\), uniformly in \(M_1\). Here \(M_1=\exp(O(P_1))=(\log X)^{o(1)}\) under the assumptions of §§16–16.1, so the band cutoffs \(R_1=(2EX L_j/((j+1)^2\sqrt{M_1}))^{2/3}\) are indeed \(\ge M_1\) for large \(X\). This proves the same \(O(EX)\) total possible-prime count for (18b). For (18c), below \(Y\) the original endpoint already handles a square owner, and above \(Y\) the compressed rank satisfies \(r_1\le(EX\log X)^{2/3}/M_1^{1/3}\); the same anisotropic product gives \(O(EX\log X)\) log mass and \(O(EX)\) primes. All recurring row costs can again use the true absolute period \(pd\), not the compressed period, so the final subtraction is valid.
+
+These are simultaneous arithmetic exclusions for specified actual order, phase and relation-height thresholds, with no upper prime height. They leave arbitrarily large ordinary square owners with long tame orders and long first phases, notably the unrestricted generic early wild phase branch. No fixed-shift squarefree-infinitude conclusion follows.
