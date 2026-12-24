@@ -2595,3 +2595,41 @@ Here the last assertion is uniform: exchange records with their divisors and use
 The restriction \(i<P_0\) is to keep the new phase-probe cyclotomic modulus disjoint from the old radical exponents. For fixed finite h the omitted portion \(P_0\le i\le d^\tau\) of the same squarefree-b family has \(o(S_*)\) row coverage in the same rank range, by applying the g=1 estimate (146) without any probe (whose degree and errors do not require \(i<P_0\)), using the convergent i tail and the uniform rough phase count; no mixed moment for that omitted portion is asserted.
 
 The point of this result is phase-sensitive rather than support-sensitive: extra divisibility by g gives only \(\varphi(g)\) in the support sieve, while specifying the actual phase residue gives \(g\varphi(g)\). This yields finite-interval decorrelation over rank gaps, without treating full-period CRT densities as counts in short intervals. It is not enough by itself to lower-bound the avoidance probability for all typical compressed ranks at once, since overlaps with large common divisors within a rank range and the multiplicities of hit counts are still not controlled. In particular no generic ordinary square-owner or fixed-shift infinitude theorem follows.
+
+
+### 5. Summable growing drop menus and two separate prime-anchor variants
+
+The phase-sensitive probe argument allows the summable growing h menus already used for actual screens. Replace the fixed finite \(\mathcal H\) by any fixed set with
+\[
+      \sum_{h\in\mathcal H} f_5(h)/\varphi(h)<\infty,\qquad
+                     \#\{h\in\mathcal H:h\le Y\}\ll Y^\nu ,
+       \quad 0\le\nu<1 ,
+\]
+and restrict records to \(h\le H_0=P_0^\beta\) for a fixed \(0<\beta<1\). Replace the strict constraint on the two new sieve parameters by
+\[
+       \tfrac12+\tfrac{3\tau}{2}
+          +\beta(\nu+\tfrac12+\tfrac{3\tau}{2})+\sigma+\eta<1 .
+\]
+For example the powerful coprime-to-6 menu of §8, \(\beta=.2,\tau=.15,\nu=.5\), has strict margin and admits positive \(\sigma,\eta\). The same observation applies to the enlarged 2-primary and 3-power menus of §24, whose counting exponent remains \(1/2\), and whose sums with weight \(f_5(h)/\varphi(h)\) converge.
+
+Indeed h remains strictly unsaturated in M, so exact compression and all the phase definitions are unchanged. Since \(g\) is \(P_0\)-rough and both \(h<P_0,\ i<P_0\), the extra Kummer degree \(g\varphi(g)\) is unchanged in (145). The individual split-prime errors in (146) summed over h and i now cost
+\[
+ B^{1/2+3\tau/2+\sigma} H_0^{\nu+1/2+3\tau/2}(\log B)^{C'}
+\]
+using \(i\le(2hB)^\tau\), the given counting function, and \(H_0\ll B^\beta\). The strict displayed inequality ensures the same power-saving after the conditional CRT-divisor error sum. The main weight in (146) is multiplied by a fixed convergent h-menu sum. For (149), first truncate h and i to fixed finite ranges, using the convergent sums for the omitted harmonic mass, then apply (148) to the remaining finite h,i list. Let the truncations grow after X, exactly as before. The subsequent conditional intensity, actual transfers, rank-separated moments and small-gcd pair estimates follow without change. The sizes of the polynomial caps and the error inequalities are independent of the particular residue class. The high \(i\ge P_0\) harmonic-tail deletion without phase probes also holds for these menus.
+
+For either the fixed or enlarged menus one may alternatively count actual prime-constrained rows instead of imposing the rough-squarefree conditions on both forms. These are **separate** variants, not a claim that the two prime conditions can be imposed simultaneously:
+
+* On the translated \(s=-1\) anchor, impose that \(n=M u+1\) is prime. Let \(S_n=(\operatorname{Li}(2X)-\operatorname{Li}(X))/\varphi(M)\); the total prime-exponent count is \((1+o(1))S_n\).
+* For either translated anchor impose that the core u itself is prime, with \(S_u=\operatorname{Li}((2X+s)/M)-\operatorname{Li}((X+s)/M)\); the total prime-core count is \((1+o(1))S_u\).
+
+In the first variant admissibility of a phase modulo b now means its \(n=M a_p+1\) residue is coprime to b. In the second it means \(a_p\) is coprime to b. Impose the analogous reducedness on any conditioning congruence u modulo l. Combined CRT-compatible classes preserve this reducedness. Under Dirichlet GRH (included in the named cyclotomic Dedekind ERH), the prime count in a compatible reduced class u modulo \(t\le X^\rho,\ \rho<1/2\), coprime to M, is
+\[
+                 (1+o(1))\, S_j/\varphi(t)=(1+o(1))S_j/t ,
+                     \qquad S_j=S_n\ \text{or}\ S_u ,
+\]
+uniformly. In the exponent variant, count the prime in its reduced class modulo \(Mt\), using \(\varphi(Mt)=\varphi(M)\varphi(t)\); the uniform GRH error \(O(\sqrt X(\log(XMt))^C)\) is negligible relative to the displayed main term because \(S_n=X^{1-o(1)}\) and \(\rho<1/2\). In the core variant use the progression of modulus t on the interval of length \(S=X^{1-o(1)}\), with the analogous square-root error. Nonreduced classes contain no such primes for large X: the relevant prime is of size \(X^{1-o(1)}\), larger than every prime factor of t or M. The final replacement of \(\varphi(t)\) by t uses (147).
+
+Thus (151) is replaced by this prime phase count, and the same actual finite-interval claims (143)–(144) and small-gcd pair estimate hold on each separate prime family, with its own total count and accordingly filtered phase lists. In these prime variants the compressed ranks and CRT moduli need not be squarefree: (147), the Kummer phase probe, exact CRT compatibility, and the uniform prime progression count are all valid for arbitrary moduli supported on primes above \(P_0\). The squarefree restriction was needed only for the earlier uniform squarefree-forms deletion in (151). Likewise on the unfiltered integer anchor, the exact integer class count \(S/t+O(1)\) suffices, with arbitrary compressed ranks and with \(0<\rho<1\) in the lcm horizon instead of \(\rho<1/2\).
+
+These variants still only establish phase moments and conditional first counts, not full avoidance of all the phase classes or a generic square-owner exclusion.
