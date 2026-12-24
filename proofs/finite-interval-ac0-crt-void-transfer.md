@@ -760,3 +760,74 @@ Crucially, these are now **superlinear even in the original exponent scale**, no
 This follows from \(P_0+W=O(JU/\log U)=o(U)\). For fixed J the respective lower cutoffs can be written \(X\log X\exp(-O(U/\log U))\) and \((X\log X)^{5/3}\exp(-O(U/\log U))\), absorbing the positive factor \(t_0\) in lower bounds. More generally for any fixed \(\epsilon>0\), setting \(J=\lfloor c\log U\rfloor\) with a sufficiently small fixed \(c>0\) (depending on the fixed data and \(\epsilon\)) preserves, by the same proof, \(Y\ge X(\log X)^{1-\epsilon}\), \(Z\ge X^{5/3}(\log X)^{5/3-\epsilon}\). Indeed \(P_0\le O(Ac U)\), \(W\le O_\alpha(c U)\), and the constants in the LLL, anchor cost and subtraction are independent of c; choose c so their combined loss in logarithmic scale is less than \(\epsilon U\) and \(C_*W<U/2\). The same AC0 error comparisons then hold and \(S/\log X\) remains negligible. This latter option gives a menu growing on the full \(\log\log\log X\) scale with small fixed coefficient, while the \(J=o(\log U)\) option achieves exponents \(1-o(1),5/3-o(1)\).
 
 Under the named Dedekind ERH, once J contains its fixed \(K_0\), the unchanged seed of §9.1 yields actual tame intensity \(\gg U/t_0\asymp U/\log U\to\infty\) in the full avoided menu, exactly as in §12. All ordinary cutoffs above and removal of small native primes remain unconditional, with this ERH assumption only for lower intensity. Nonordinary owners with \(p>P_0\) outside the tame menu, and ordinary square owners outside both new horizons, remain uncontrolled. These advances therefore do not establish a fixed-shift squarefree-infinitude theorem.
+
+## 14. Many anchor residues: near-\(X\log X\) ordinary cutoffs for slowly growing entire tame menus
+
+For the independent fixed shift with known seed of §9, one can improve the original-exponent endpoints by retaining many classes of anchors instead of a single seed class. This is an **ordinary-square** theorem; it does not clear every small native nonordinary square owner.
+
+Fix \(0<\alpha<1/3\), \(0<\eta<1\). Use \(L=\log X,\ U=\log L\), a function \(f=f(U)\to\infty\) with \(f=o(\log U)\), and
+\[
+ P_0=\lfloor\exp(U/f)\rfloor,\quad M=\operatorname{lcm}(1,\ldots,P_0)^2,
+ \quad D=\exp(L^\alpha).
+\]
+Let \(J=J(U)\ge1\) be an integer (possibly tending to infinity) with \(Jf=o(U)\), and set \(W=Jf\). For every prime supporting the original fixed shift keep \(d=\operatorname{ord}_p(a)\), \(h=(d,M)\), \(r=d/h\), \(K=(p-1)/r\). There exists a fixed \(C_*>0\) depending only on the fixed data such that, for \(C_1>C_*\) fixed and \(E=\exp(-C_1 W)\), at least
+\[
+                           X\exp(-O(W))
+\]
+actual integers \(n\in[X,2X]\) simultaneously avoid **all** tame contacts with \(p>P_0,\ r\le D,\ K\le J\), and have no ordinary square owner with
+\[
+                    p\le Y_*=E X\log X
+       \quad\text{or}\quad
+                    p\operatorname{ord}_p(a)\le Z_*=(E X\log X)^{5/3}.
+                                                                    \tag{20}
+\]
+The statement is unconditional. These cutoffs are measured in the original interval \(X\), not merely the core length: \(Y_*=X(\log X)^{1-o(1)}\) and \(Z_*=X^{5/3}(\log X)^{5/3-o(1)}\). Under the stronger optional growth restriction \(Jf=o(\log U)\) they are respectively \(X\log X/(\log\log X)^{o(1)}\) and \((X\log X)^{5/3}/(\log\log X)^{o(1)}\), still with a growing entire \(K\)-menu if \(J\to\infty\) slowly.
+
+Under the named Dedekind ERH of §9.1, if \(J\) includes its corresponding fixed seed index \(K_0\) (using \(a,-c\) as the two rational bases), the avoided tame menu has actual reciprocal intensity \(\gg f(U)\) on **every** anchor residue used here. This is a conditional lower-intensity assertion, not a hypothesis for the avoidance theorem.
+
+**Many ordinary-clean anchor residues.** Choose a sufficiently large fixed cutoff \(P_1\), independent of \(X\), and put \(M_1=\operatorname{lcm}(1,\ldots,P_1)^2\). On the residues \(t\bmod M\) with \(t\equiv n_0\bmod M_1\), all prime squares for \(p\le P_1\) are cleared by the known squarefree seed and the order divisibility. For a fixed odd ordinary prime \(p>P_1\), put \(r_1=d/(d,M_1)\). If its square phase is soluble on the \(M_1\)-anchor it has one core class of period \(p r_1\); moreover
+\[
+ p\mid(-c)^{r_1}-a^{n_0r_1}\ne0,\qquad
+                 r_1\gg_{a,c,n_0}\log p.
+\]
+For \(p\le P_0\) the original square period divides M, so among the residues \(t\equiv n_0\bmod M_1\) its unsafe fraction is exactly \(1/(p r_1)\) when soluble and zero otherwise. The total of these fractions for ordinary \(p>P_1\) is \(O_{a,c,n_0}(1/\log P_1)\), uniformly in \(P_0\). Choose \(P_1\) so this is \(<1/2\). Thus a fixed positive fraction \(\omega\ge1/(2M_1)\) of all residues modulo M clear **every ordinary** square prime \(p\le P_0\), and also all primes \(p\le P_1\). This uses the fixed-seed conditional tail, not an assumption of convergence for native Wieferich owners. No clearing of native nonordinary primes \(P_1<p\le P_0\) is asserted.
+
+**Uniform good tame voids on the residue classes.** For each representative \(0\le t<M\) use the consecutive core interval \(n=t+Mu\in[X,2X]\) of length \(S_t=X/M+O(1)=X^{1-o(1)}\). Its target is \(-c/a^t\), but the CRT void bounds of §§2,6 depend only on the moduli and prime forms \(p=Kr+1\), not on the phase labels or target height. In the selected menu \(K\le J<P_0\) the compressed orders are automatically rough by the saturation argument (and \(r=1\) would force \(p=K+1\le J+1<P_0\)). Each pair \(K,r\) determines a prime and at most one soluble core class on this residue. The growing-menu sieve bound (10) therefore holds uniformly for all \(t\): with \(t_0=\log P_0\sim U/f\), \(R=1+\log\log D/t_0\ll f\), it is
+\[
+          m_g^{(t)}\ll W f_1(g)/g,\qquad f_1(g)=g/\varphi(g)
+\]
+for all squarefree rough g, including \(g=1\). This is exactly the prime-form bound and the elementary sum \(\sum_{K\le J}f_1(K)\ll J\) of §6. Since \(W^2/P_0=o(1)\) (indeed \(W=o(U)\) while \(P_0=\exp(U/f)+O(1)\)), the original trimmed LLL proof §§2,6 applies: for each t there is a retained good list \(G_t\) of CRT void probability
+\[
+                  \beta_t\ge\exp(-C W)
+\]
+and the full selected list has void probability \((1-o(1))\beta_t\) or greater. All constants and errors are uniform in t. The complete lists have at most \(O(JD)=D^{O(1)}\) records, and the ordinary and conditional AC0 transfers of §§1,4 apply uniformly to each core interval with error of the displayed shapes there, since \(\log S_t\sim L\), with \(\alpha<1/3\) strict.
+
+**Average the conditional ordinary-square cost, not the phases.** For every ordinary prime \(p>P_0\) supporting \(a^n+c\), the original square owner has one residue \(w_p\bmod p d\). The phase is soluble on the \(t\)-anchor exactly when \(t\equiv w_p\bmod h\) with \(h=(d,M)\), because \(p\nmid M\); if soluble it has one residue on the core of period \(T=pr\). Exactly \(M/h\) of the M classes \(t\) admit it. The conditional LLL upper bound of §5 on the \(G_t\)-void for this phase is at most
+\[
+ \frac1{pr}\exp\!\left(C' W\sum_{\substack{q\mid pd\\q>P_0\\q\ {\rm prime}}}\frac1q\right).
+\]
+Indeed the good-list dependency weights are uniformly \(O(W/q)\), and for \(q>P_0\) divisibility in \(T=pr\) is equivalent to divisibility in \(pd\), as \(q\nmid M\). Define \(V_t\) to be the sum of these explicit upper bounds over **all** soluble ordinary phases \(p>P_0\) on this anchor (not merely the low ranges). Averaging nonnegative terms over the M residues gives the exact factor \(1/h\):
+\[
+ \frac1M\sum_{t\bmod M}V_t
+ \le\sum_{\substack{p>P_0\\\text{ordinary supporting}}}
+        \frac1{pd}\exp\!\left(C' W\sum_{\substack{q\mid pd\\q>P_0\\q\ {\rm prime}}}\frac1q\right).
+                                                                    \tag{21}
+\]
+Thus the average has the **true uncompressed period**, even though some individual \(r\)'s may be small. For these true periods, \(d\gg_a\log p\), since \(p\mid a^d-1\). Hence the total uninflated mass is \(O(1/t_0)\), and for any nontrivial squarefree rough g the corresponding divisor weight \(\sum_{g\mid pd}1/(pd)\ll1/\varphi(g)\) by exactly the Brun–Titchmarsh and largest-prime split of (7), with true \(d\) in place of compressed \(r\). Expanding the exponential in (21) as a product over the rough prime divisors of \(pd\), the extra term is bounded by
+\[
+ \ll \prod_{q>P_0}\left(1+\frac{\exp(C'W/q)-1}{q-1}\right)-1
+                       =O(W/P_0)=o(1)
+\]
+because \(W/P_0=o(1)\). Thus \(\frac1M\sum V_t\le\epsilon_X\to0\) for an explicit uniform upper bound \(\epsilon_X\). Discard at most \(\sqrt{\epsilon_X}M\) residues with \(V_t>\sqrt{\epsilon_X}\) by Markov. At least \(\omega M/2\) ordinary-clean residues remain for large X. The convergence of (21) justifies all sums; in particular these retained residues also have \(\sum_{p\text{ soluble}}1/T\le V_t=o(1)\).
+
+For each retained residue t, remove all ordinary phases with \(P_0<p\le X^{1-\eta}\) from its \(G_t\)-void. Conditional CRT cost is at most \(V_t\beta_t=o(\beta_t)\). The joint transfer (5) summed over these at most \(O(X^{1-\eta})\) phase records has error
+\[
+                   O(D^{-1} V_t)+X^{-\eta+o(1)}=o(\beta_t),
+\]
+uniformly: the first term uses the preceding bound on \(\sum1/T\); the second uses \(S_t=X^{1-o(1)}\) and the strict AC0 exponent condition. Consequently the actual full selected tame void after this square removal has at least \(\exp(-C_* W)\) proportion on each retained core interval (increase \(C_*\) to absorb fixed factors). We did not divide by or approximate an individual actual rare phase probability in (21); it is an average of explicit CRT conditional upper bounds. The retained intervals are disjoint as integer exponent sets. Summing over their \(\ge\omega M/2\) residues gives at least a fixed multiple of \(X\exp(-C_* W)\) actual exponents, since all \(S_t=X/M+O(1)\) uniformly.
+
+**Direct final large-prime subtraction at the original scale.** The true square phase of an ordinary \(p>X^{1-\eta}\) in the entire exponent interval has period \(p d\) and at most \(1+X/(p d)\) hits. The number of distinct primes \(p\le Y_*\) is \(O(Y_*/\log Y_*)=O(E X)\), without any assumption on their wild phase. If \(p>Y_*\) but \(pd\le Z_*\), then \(d\le Z_*/Y_*=(E X\log X)^{2/3}\); the usual rank-two collision product for the actual tame support of independent \(a,-c\) bounds the log prime mass by \(O(E X\log X)\), and each remaining prime costs \(\gg\log X\). Thus these are also \(O(E X)\) primes. For the recurring part even the sum over all ordinary primes \(p>X^{1-\eta}\) is \(O(X/\log X)\) using \(d\gg\log p\). The total number of rows lost is therefore at most \(O(E X+X/\log X)=o(X\exp(-C_* W))\), because \(C_1>C_*\) and \(W=o(U)\). Subtract on the original interval from the previously established actual union of void rows. This proves (20). Unlike a single anchor, this step uses all retained residues, so its endpoint involves \(X\) rather than \(X/M\).
+
+For the intensity claim under ERH, repeat §9.1 with the fixed independent bases \(a,-c\), not with the potentially moving target \(-c/a^t\). The fixed field and index \(K_0\) there produce rough \(r\le D\) and \(p=K_0r+1\) with both orders exactly \(r\), and harmonic mass \(\gg U/t_0\asymp f(U)\). The order \(r\) is coprime to \(M\), so \(h=1\) and \(\langle a^M\rangle=\langle a\rangle\) modulo every such prime. Therefore \(-c/a^t\in\langle a^M\rangle\) for **every** residue t: each of these fixed primes supplies an actual tame-phase record on every core interval. If \(J\ge K_0\), the records are all in the chosen entire menu. The lower-sieve and order-deficiency deletion estimates of §9.1 apply to this \(t_0\) exactly as in §12. This proves the genuinely unbounded intensity of the menus on all retained residue classes.
+
+The many-residue theorem clears ordinary owners to (20) and preserves the original fixed-shift arithmetic, but gives no bound on high private wild phases outside (20) and does not clear all native nonordinary squares. If one separately assumes convergence of the native-square-owner reciprocal target-order sum \(\sum 1/\operatorname{ord}_{p^2}(-c/a^{n_0})\), the initial positive-fraction argument also clears every native square \(p\le P_0\): on the fixed \(M_1\)-anchor the compatible core period is a multiple of that target order, so its square-phase fraction is bounded by the reciprocal target order and the tail can be made \(<1/2\) together with the ordinary tail. This extra convergence is not asserted and does not control high native owners.
