@@ -1,0 +1,75 @@
+# Unconditional maximal-order primitive norm gap at the actual mixed factorial field
+
+AI-assisted proof note, 24 December 2026. This removes the external abc input from the leading maximal-order norm and ideal-class gap at every actual subfactorial-height singleton owner. It uses no abc, GRH, or unproved conjecture. It does not establish a generic singleton exclusion or fixed-shift squarefree infinitude.
+
+## 1. Statement
+
+Fix a nonzero integer c. For sufficiently large n put F=n!/|c|, s=sgn(c), and use the actual squarefree decompositions
+
+  F=d U²,    F+s=u² Q,
+
+where d,Q are positive squarefree integers, U,u positive integers. Here d>1 for large n (a prime in (n/2,n] not dividing c), gcd(d,Q)=gcd(u,dU)=1, U is even, and u is odd. Let D=dQ, K=ℚ(√D), O its maximal integer ring. An integral ideal is primitive if it is not contained in qO for any rational prime q.
+
+Every nontrivial primitive principal integral ideal I with absolute norm N either equals the canonical ramified ideal
+
+  I=(dU+u√D)=(dU−u√D),    N=d,
+
+or satisfies the exact unconditional lower bound
+
+  N ≥ (2dU−1)/(C_s u²),                         (1)
+
+where C_+=8 and C_−=12. For U≥4 there is the stronger common bound
+
+  N ≥ (2dU−d−1)/(4u²).                         (1′)
+
+In particular
+
+  log N ≥ (1/2)log F+(1/2)log d−2log u−O(1).    (2)
+
+No hypothesis on the height of u is needed for (1). Whenever log u=o(log F), its leading exponent 1/2 is sharp for the least noncanonical primitive principal norm. In particular, at an actual exact sole exterior-square owner F+s=p²Q, with Q squarefree, p∤Q and n<p≤n^A for any fixed A, one has the unconditional sharp scale
+
+  min noncanonical primitive principal norm = F^(1/2+o(1)).
+
+If p splits in K, the order of either prime ideal over p in Cl(O) is therefore at least (1/2−o(1))log F/log p, hence (1/(2A)−o(1))n for p≤n^A. The same lower bound (2) holds for the weighted absolute logarithmic size of every nontrivial signed relation among oriented split-prime classes. Inert owners have no split orientation assertion.
+
+The earlier [maximal-order mixed-field gap](factorial-real-mixed-principal-norm-gap.md) used the named checked abc theorem. The earlier [unconditional explicit-order gap](factorial-canonical-cofactor-primitive-norm-gaps.md) is stronger in the smaller nonmaximal order, but its transfer to the maximal order only gave, at a polynomial-height singleton, log N≥(log 2−o(1))n. The elementary product inequality below gives the maximal-order leading √F scale directly. For general large u, (1) retains its explicit u² cost and does not itself prove log u=o(log F); the cited abc result still gives that additional all-owner height input.
+
+## 2. Elementary proof of the exact gap
+
+The unit
+  η=2F+s+2Uu√D>1
+is totally positive of norm one because (2F+s)²−4F(F+s)=1. Its inverse is 2F+s−2Uu√D.
+
+Write an integral generator β=(a+b√D)/2 with a,b integers. Multiplying by a suitable integral power of η does not change I, and balances the absolute first embedding in [√(N/η),√(Nη)]. The second absolute embedding is determined by their product N, so their sum is at most √N(√η+1/√η). In particular
+  0<|b|√D ≤ √N(√η+1/√η).
+The strict nonzero assertion follows from primitivity and nontriviality: a rational integral generator would be a nonunit rational integer and its ideal would be contained in a rational-prime ideal qO.
+
+For s=+1, √η+1/√η=2√(F+1); for s=−1, it equals 2√F. Because D=dQ and F+s=u²Q, this yields respectively
+  b² ≤ 4u²N/d       (s=+1),
+  b² ≤ 4u²N F/[d(F−1)] ≤ 8u²N/d   (s=−1, F≥2).
+
+Put M=a²−D b², so |M|=4N. Set
+  X=ua−dUb,    Y=ua+dUb.
+Directly from F+s=u²Q and F=dU²,
+  XY=u²M+s d b²=T,    Y−X=2dUb.
+Thus |T|≤ C_s u² N.
+
+If T≠0, X,Y are nonzero integers. For any nonzero integers X,Y with |Y−X|=L≥2, one has |XY|≥L−1: for opposite signs |X|+|Y|=L and their positive integer product is at least L−1; for equal signs their difference in absolute values is L and their product is at least L+1. Here L=2dU|b|, so
+  C_s u² N ≥ |XY| ≥ 2dU|b|−1 ≥ 2dU−1.
+This is (1), and (2) follows because dU=√(dF).
+
+For the refinement (1′), suppose 4u²N<2dU−d−1 and U≥4. The common balance bound b²≤8u²N/d then gives 1≤B=|b|<U, since b²<4U≤U². Keeping the exact |T|≤4u²N+dB² rather than replacing its second term by the generic bound gives
+
+  4u²N ≥ 2dUB−1−dB² ≥ 2dU−d−1,
+
+where the last inequality uses the monotonicity of 2UB−B² on 1≤B≤U. This contradicts the strict assumption and proves (1′).
+
+If T=0, ua=±dUb. Since gcd(u,dU)=1, write b=u k, a=±dU k with integer k≠0. The integral quadratic parity condition forces k even because U even and u odd, and integrality of (a+b√D)/2 always requires a,b of the same parity. Then β=(k/2)(±dU+u√D). The element in parentheses is integral and its norm is −s d. Primitivity forces |k/2|=1. Since d squarefree, every prime dividing d ramifies in K, and the ideal of either sign of the generator is exactly the product, once each, of the unique primes above the rational primes dividing d: its norm is d, and the norm of a principal ideal counts every finite prime valuation. For a ramified prime q dividing d, the generator lies in that prime (both dU and u√D reduce to zero), so all such required valuations occur. Their product has norm d, leaving no others. This proves exactly the stated exception. It is primitive, since every such ramified valuation is one rather than two.
+
+## 3. Sharpness and split-prime relations
+
+As D→∞, take three integers a_j=⌊√D⌋+j, j=2,3,4, with elements a_j+√D. Their norms are distinct positive integers all ≍√D. In the maximal ring, no odd rational prime can divide such an element, because in the half-integer representation the nonrational coefficient is 2; if it is divisible by rational 2, divide by 2 once to obtain an integral element whose nonrational coefficient is 1 in that representation. Therefore the resulting ideals are primitive, with norms either the original norm or one quarter of it. For large D all are nontrivial. At most two of the original distinct norms can be d or 4d, so at least one resulting ideal is noncanonical. Its norm is O(√D)=O(√(d(F+s))/u). In the factorial setting log d≤θ(n)=O(n)=o(log F), and therefore if log u=o(log F), both this upper bound and (2) have logarithmic exponent 1/2.
+
+For split p, p exterior fully removed and exact even valuation, p∤D. A positive power P^k of either prime ideal above p is primitive; if principal, it cannot be the canonical ramified ideal, so (2) gives k log p≥(1/2)log F+(1/2)log d−2log u−O(1). More generally if ∏P_q^{e_q} is principal for a finite set of distinct rational split primes and fixed orientations, replace negative powers by positive conjugate powers using P_q bar(P_q)=(q); the resulting ideal is principal, integral and primitive, with norm ∏q^{|e_q|}. A nonzero relation cannot equal the canonical ramified ideal since its support consists only of split primes. Apply (1) or (2). This gives genuine unconditional maximal-order class constraints at the actual singleton, not an existence or exclusion claim.
+
+For clarity, all uses of squarefreeness and size here are the actual d,Q decompositions (Q squarefree in the exact singleton case). No estimate on the distribution of p² divisors or class-group size is proved.
