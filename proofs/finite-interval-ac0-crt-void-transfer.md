@@ -465,3 +465,88 @@ The aggregate large-divisor cost is \(O(U P_0^{-\kappa s/2})=o(1)\); choose A wi
 Thus under the same named Dedekind ERH, for every fixed \(0<\tau<1/3,\ 0<\alpha<1/3\), an actual proportion \(\exp(-O(\log\log X))\) on the anchor \(M=\operatorname{lcm}(1,\ldots,\lfloor(\log\log X)^A\rfloor)^2\) avoids all tame contacts of both signs with \(b\le\exp((\log X)^\alpha)\) and \(K\le b^\tau\), without roughness, target-order or individual h/i restrictions, simultaneously with (6) and the auxiliary families of §8. The harmonic intensity is still unbounded by the same seed under ERH. The larger \(K>b^\tau\) class and unrestricted high-prime singleton owners remain outside the theorem.
 
 The same improvement applies to the general fixed independent shifts of §9, with their squarefree seed anchor and the corresponding ordinary ranges (15). In fact its proof changes only the fixed constant in (13), by the determinant-based degree estimate (16) and the root-discriminant bound of §9. The large-q aggregation, nonrough saturation and Rankin estimate use only (13), bounded record multiplicity, and the unchanged rough divisor weights of the ordinary contacts. No unbounded actual harmonic intensity is asserted for an arbitrary shift.
+
+## 11. Sparse compressed indices and mixed selected divisors, including a critical prime window
+
+The preceding polynomial cutoff extends much further on sparse structural index families. The same named Dedekind ERH is assumed. Keep the notation \(U=\log\log X\), \(P_0=\lfloor U^A\rfloor\), \(M=\operatorname{lcm}(1,\ldots,P_0)^2\), \(D=\exp((\log X)^\alpha)\) with \(0<\alpha<1/3\). The conclusions below concern actual tame phases (so also all native square owners within them), for both signed shifts as in §10, and, by §9, fixed independent coprime shifts with a fixed squarefree seed. None of the added families exhausts all high indices.
+
+### 11.1. A sparse-index full-menu theorem
+
+Fix \(0<t<1,\ \rho\ge0\) with \(t+2\rho<1\). On each dyad \(B<b\le2B\) designate any set of integers \(\mathcal K_B\subset[1,(2B)^t]\) with cardinality \(O_\epsilon(B^{\rho+\epsilon})\) for every fixed \(\epsilon>0\), uniformly in X and B. The sets can depend on the dyad, parameters, and shift, provided the uniform bound holds. Include every actual tame contact for which \(K=ih\in\mathcal K_B\), with no rough-rank or target-order restriction, through \(b\le D\). One may include any fixed finite collection of such menus alongside the full dense menu \(K\le b^{\tau_0}\) for any fixed \(\tau_0<1/3\) of §10. There remains an actual fraction at least \(\exp(-O(U))\) of anchor rows avoiding the entire union simultaneously with the ordinary ranges (6) and the §8 auxiliary families, for fixed A sufficiently large.
+
+Indeed, in the proof of (13) simply designate the allowed pairs h,i in the dyad. Every main-term bound remains valid: they were already summed over all h dividing M and all i. The number of pairs for the new menu is at most
+\[
+ \sum_{K\in\mathcal K_B}\tau_{\rm div}(K) \ll_\epsilon B^{\rho+\epsilon}.
+\]
+For a squarefree rough \(g\mid b\), the split-field bound of §7.1 is uniform for \(g\le2B\), and the log root discriminants are \(O(\log B)\) throughout. After normalization by B, the total Chebotarev error, even with all \(O(B^\sigma)\) sieve divisors, is
+\[
+ O_\epsilon\big(B^{-1/2+t/2+\rho+\sigma+\epsilon}\big)
+\]
+for any \(\epsilon>0\), absorbing the log powers and divisor factors by choosing a slightly smaller auxiliary exponent. Choose fixed \(\sigma,\epsilon,\kappa_0>0\) with \(\kappa_0<(1-t)/2-\rho-\sigma-\epsilon\). For the combined finite union take a common smaller positive \(\kappa_0\) also satisfying the dense-menu cutoff. Thus (13) holds for the entire union with that error and an increased constant. The nonrough rank bound of §7.3 holds in exactly the same form since the saturated h sum was bounded without the K cutoff and there is now no sieve error. A compatible nonrough record has \(h>P_0\), hence \(b\gg P_0^{1/t}>P_0\) on the new menu (up to a fixed constant if allowing the upper dyadic endpoint). A rough record has \(b>P_0\); a compatible \(b=1\) is absent for \(p>P_0\) as before.
+
+All of §10's dependency and conditional inflation estimates therefore apply with \(0<\kappa<\kappa_0\), including the large-prime-divisor branch which uses (13) for *all* \(g\le2B\). The total list size is at most a fixed power of D, since \(p=Kb+1\ll D^{1+t}\); take the maximum exponent for a finite union. No additional independence assumption on the phases or on the selected K-sets is used. This proves the assertion.
+
+Two explicit examples extend beyond the dense cutoff, in addition to any fixed finite sparse index lists:
+
+* All \(K\le b^t\) with \(\operatorname{rad}(K)\le b^\rho\), for \(t+2\rho<1\). Indeed, given a fixed squarefree radical \(r\), the count up to Y of integers with radical exactly r is at most
+  \[
+  Y^\epsilon \prod_{q\mid r}(q^\epsilon-1)^{-1}\ll_\epsilon Y^\epsilon.
+  \]
+  This is Rankin's inequality applied to the product of geometric series over all positive exponents at the primes q dividing r. The product is uniformly bounded because only finitely many primes have a factor greater than one. Sum over \(r\le(2B)^\rho\). Thus, for example, all prime-power indices up to \(b^t\) with base prime at most \(b^\rho\) are included, even when \(t>1/2\) for sufficiently small \(\rho>0\).
+* All powerful indices \(K\le b^t,\ t<1/2\), where every prime exponent in K is at least two. Such integers have the representation \(K=u^2v^3\) with v squarefree: write each even exponent as twice an integer and each odd exponent at least three as three plus an even integer. Their count up to Y is \(O(\sqrt Y\sum_{v\ge1}v^{-3/2})=O(\sqrt Y)\). Take \(\rho=t/2\).
+
+These statements are not a weighted first-moment theorem for all rank-two residual indices. In particular they leave a large prime-index tail.
+
+### 11.2. Mixed selected divisors measured on the compressed-rank scale
+
+Here the auxiliary deletion (§8) gives a different enlargement, with no high-prime-height condition to make h negligible. Fix \(0<t<1/2\) and exponents \(0<\lambda\le\mu_0<\mu_1<(1-t)/2\) with \(t<\lambda+\mu_0\). Consider all actual compatible contacts satisfying
+\[
+ K=ih\le b^t,\qquad \exists j\mid K,\ e\mid\gcd(i,j),\quad
+ b^{\mu_0}\le j\le b^{\mu_1},\quad e\ge b^\lambda .
+\]
+On a dyad \(B<b\le2B\) there are \(O(B^{1-\delta})\) such phase records, where any fixed
+\[
+ 0<\delta<\min\{\lambda+\mu_0-t,\ (1-t)/2-\mu_1\}
+\]
+is admissible. Each actual p supporting the shifted power splits in
+\[
+ F_{j,e}=\mathbb Q(\zeta_j,a^{1/e},v^{1/j}),\qquad v=-c/a^{n_0},
+\]
+with \((a,n_0)=(2,1)\) for the original anchor. The contact means v is a K-th power, i is the residual index of a, and \(e\mid i,\ e\mid j,\ j\mid K\). By the same two independent rational valuation minor argument as (12) and §9, the degree is \(\gg e j\varphi(j)\) (constant depending only on the fixed shift and base). In detail the Kummer classes over \(\mathbb Q(\zeta_j)\) are \(a^{j/e},v\); if their powers with exponents x modulo e, y modulo j multiply to a j-th power, applying the two-prime valuation minor and the cyclotomic rational-root denominator bound gives \(e\mid 2\Delta x,\ j\mid2\Delta y\), with fixed nonzero determinant \(\Delta\). The number of kernel pairs is at most \((2|\Delta|)^2\). The log root discriminant is \(O(\log(2j))\) from the same fixed-base superfield estimate, including the base and numerator/denominator of v; all sufficiently large p in the dyad are unramified because \(j\mid p-1\) and the fixed base/shift factors are bounded.
+
+As \(p\le(2B)^{1+t}+1\), apply the split-prime count over prime-height dyads through this upper bound (starting at \(p>B\)). The smoothed bound (75) in the phase note, or its log-power variant in §7.1, applies uniformly, as \(\log j=O(\log p)\). For the cumulative P upper bound \(\asymp B^{1+t}\) this gives a main term \(O(P/(e j\varphi(j)\log B))\) and error \(O(\sqrt P(\log B)^C)\) per pair. For all possible pairs in the given range, using the divisor-count bound and \(\varphi(j)\ge j^{1-o(1)}\), the total after division by B is at most
+\[
+ B^{t-\lambda+o(1)}\sum_{j\ge B^{\mu_0}} j^{-2}
+            + B^{-(1-t)/2+\mu_1+o(1)}
+ \ll B^{t-\lambda-\mu_0+o(1)}+B^{-(1-t)/2+\mu_1+o(1)} .
+\]
+This counts each actual support prime at least once per relevant sign, and each support prime gives at most one compressed phase per sign. The asserted power-saving count follows.
+
+Every such event has modulus \(b>P_0\) eventually, by the same saturation and \(K\le b^t\) argument in §11.1. So the conditional weights \(b^{-1+o(1)}\) of §8 are summable with vanishing tail, and the total number of events through
+\[
+ b\le X^{(1-\eta)/(1-\delta)},\qquad 0<\eta<1
+\]
+is \(O(X^{1-\eta})\). They can all be removed on the very same actual void rows. In particular for \(t\in(1/3,1/2)\), take \(t/2<\lambda=\mu_0<\mu_1<(1-t)/2\), and \(j=e\) any divisor of i in that window. This includes a high-index smooth-rank branch: if \(i\ge b^\lambda\) and all prime factors of i are at most \(b^\zeta\) with \(0<\zeta<\mu_1-\lambda\), successively multiplying its prime factors with multiplicity until first reaching \(b^\lambda\) gives a suitable divisor j. No restriction on h besides its definition or on the prime height relative to M is needed. The mixed version also allows extra factors in j coming from h; when \(e<j\), the degree saving is precisely the displayed e factor.
+
+### 11.3. A logarithmically supercritical, constant-ratio prime window
+
+The critical balance of §11.2 admits a further real enlargement for a narrow **prime** divisor window at moderate compressed ranks. Let \(\nu<1/2\) be fixed, put \(r=(1-\nu/2)/3\), fix \(C_*>0\) and fixed \(0<c_1<c_2\). Include all compatible contacts with
+\[
+ K\le b^{1/2}(\log b)^\nu,\qquad
+ c_1\frac{b^{1/4}}{(\log b)^r}\le j\le
+ c_2\frac{b^{1/4}}{(\log b)^r},\qquad j\mid i,\ j\text{ prime},
+ \qquad b\le \exp(U^{C_*}).
+\]
+For large B write \(T=\log B,\ J=B^{1/4}T^{-r}\), and \(P\asymp B^{3/2}T^\nu\). All selected j in the dyad are in a fixed ratio interval about J. They give rank-two split fields of degree \(\gg j^2\varphi(j)\gg j^3\). In this paragraph the log-free smoothed split-prime error \(O(\sqrt P)\) is essential: this is (75) in the phase note, obtained by bounding the normalized smoothed prime-ideal error by \(\sqrt P(\log|\Delta_F|/[F:\mathbb Q]+1)/\log P+O(1)=O(\sqrt P)\). Its hypotheses hold for these j, whose logarithms are \(O(\log p)\) throughout the dyadic summation. The main term summed over j uses \(\sum_{j\asymp J,\ j\ {\rm prime}}j^{-3}\ll J^{-2}/\log J\); the error sum uses \(\#\{j\asymp J\}\ll J/\log J\). Thus the dyadic count divided by B is
+\[
+ \ll T^{\nu+2r-2}+T^{\nu/2-r-1}
+   =O(T^{-4/3+2\nu/3}).
+\]
+Both terms have equal exponent, which is less than \(-1\) by the strict assumption on \(\nu\). The dyadic harmonic tail from \(b>P_0\) therefore tends to zero. The lower bound \(b>P_0\) again holds eventually: for all sufficiently large b the K cutoff is at most \(b^{t'}\) for a fixed \(1/2<t'<1\), so saturation forces \(b>P_0\) for a nonrough event, whereas rough b has this automatically. A fixed bounded b cannot be compatible for \(p>P_0\) since \(p\) divides the fixed numerator of \(v^b-1\) and \(v\) is not a rational root of unity.
+
+For this logarithmic tail it would not suffice to use the uniform \(b^{o(1)}\) inflation without tracking its exponent. Instead choose A in the anchor so large that
+\[
+ e_X U^{C_*}=o(1),\qquad
+ e_X\ll (U/P_0+P_0^{-\kappa_0})/\log P_0 ,
+\]
+where \(\kappa_0\) is the common positive dependency exponent of §11.1/§10. Hence \(b^{e_X}=1+o(1)\) uniformly in the stated cutoff, and the actual conditional sum is still \(o(1)\). The number of eligible p is \(X^{o(1)}\) there, so the accumulated (5) errors are negligible relative to the CRT void. All these phases are removed on the same rows. In particular positive \(\nu<1/2\) permits K strictly above the square-root scale by a logarithmic factor in a genuinely critical selected-prime window. The finite-height restriction \(\exp(U^{C_*})\) matters; the estimate is not asserted at arbitrary b. Higher K of other shapes and unrestricted actual singleton squares remain outside these results.
