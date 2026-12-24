@@ -2180,3 +2180,91 @@ The endpoint count of §21.3 is therefore \(o(S_*)\) whenever
 For \(\epsilon=.175,.160\) the second argument is asymptotically smaller by a fixed power of X (and equals \((S_* L)^{3/2}H^2 L\)). For \(\epsilon=.214\) the first is smaller by a fixed power. These are exactly the right-column horizons, proving (133) and retaining the strict tame margin already established. The ordinary screen can include both signs even in the sign-specific tame row, since it costs only \(o(S_*)\) for both signs.
 
 The same unconditional multiple-large-prime factor screen (125) also applies on each chosen row family at \(U=o((S_*L)^{3/2}H^r)\) for any fixed r distinct odd large factors of either of the original linked drops. These are restrictions on actual contacts on the selected rows. In particular none proves that all square owners have been excluded, and no fixed \(\pm3\) squarefree-infinitude conclusion follows.
+
+
+## 24. The opposite translated link excludes a full 2-primary drop menu for the positive shift
+
+For the fixed shift \(c=3\) there is a stronger menu on the opposite translated anchor \(n\equiv-2\bmod M\). It eliminates all sufficiently small (potentially growing) 2-power linked drops, and a larger explicit menu admitting powerful odd factors. In particular the remaining actual ordinary square contacts through an extended true-period horizon must have one of specified nonprimitive third-link shapes even though the original two links have their minimal possible drops on the rough rows.
+
+Retain \(P_0,M,S,L,\alpha=.999,\tau_s=.999,\eta=.0002\) of §23. Instead sample
+\[
+             n=M u-2,\qquad v=n/2=(M/2)u-1,\qquad w=n+1=M u-1 ,
+             \qquad n\in[X,2X].
+\]
+Require v and w squarefree and all their prime factors at least \(z=X^\epsilon\). Both are odd, and in particular \(v_2(n)=1,\ n+1\) is odd. The sieve product \(V(z)\), normalized size \(S_*=S V(z)\), and tame horizon \(D=S\exp\{-L/(\log P_0)^{1/3}\}\) are exactly as in §23. Define the third linked drop
+\[
+                         e_2=\gcd(d,n+2),
+        \qquad b_2=\operatorname{ord}_p(-12)=d/e_2
+\]
+at every actual contact \(p\mid 2^n+3\).
+
+Here are two choices, under the same named Dedekind ERH, on separate families of \(\gg S_*\) actual rows.
+
+* With \(\epsilon=.175\), exclude every actual tame contact of \(c=3\) with \(h=e_2\le P_0^\beta\) a power of 2 (including 1), \(d\le D,\ i\le d^\tau\). One may take any fixed \(0<\tau<1/3\) by choosing the fixed \(\beta>0\) sufficiently small. For both signs, all ordinary square owners with \(pd\le U=o((S_*L)^{3/2}X^{.350}L)\) satisfy \(e_0\in\{1,2\}, e_1=1\).
+* With \(\epsilon=.160,\ \beta=.2,\ \tau=.15\), exclude every actual tame contact of \(c=3\) with \(h=e_2\le P_0^\beta\) of the form \(h=2^a3^b k\), where \(a\ge0,\ b=0\) or \(b\ge4\), and k is powerful and coprime to 6 (including \(k=1\)). Again \(d\le D,\ i\le d^\tau\). For both signs all ordinary square owners with \(pd\le U=o((S_*L)^{3/2}X^{.320}L)\) satisfy \(e_0\in\{1,2\}, e_1=1\).
+
+In particular throughout the respective ordinary horizons \(X^{1.85-o(1)}\) and \(X^{1.82-o(1)}\), the rank bound \(d\le D\) is automatic. For \(c=3,\ i\le d^\tau\), an ordinary owner remaining on the first family must have \(e_2>P_0^\beta\) or an odd prime divisor of \(e_2\). On the second family it must have \(e_2>P_0^\beta\), or \(1\le v_3(e_2)\le3\), or a prime \(\ell\ge5\) of exact exponent 1 in \(e_2\). The higher-index branch is not excluded by these tame statements, nor is the unrestricted ordinary high first-phase branch. All generic ordinary screening statements already proved on the polynomially rough rows of §23 remain valid.
+
+### 1. Exact rank factors and the 2-primary coefficient
+
+For a selected contact \(h=e_2\le P_0^\beta\), \(b=d/h\), the exact compression gives \((d,M)=h,\ (b,M)=1\). The case \(b=1\) is impossible: then \(p\mid-13\), so \(p=13,d=12\); on the pure 2-power or prescribed powerful menu with \(b\)-exponent 0 or at least 4, \(h=12\) is not in the menu. (In the rest of this section the letter b in order formulas denotes compressed rank; use \(g\) for the exponent of 3 in h.) Thus \(b>P_0\), which is the crucial rough-rank cutoff. The mixed field is
+\[
+              F=\mathbb Q(\zeta_{ih},2^{1/i},(-12)^{1/(ih)}).
+\]
+Its kernel calculation is the same as (15), with the prime valuations \(hu+2v,v\) for paired exponents \((u,v)\). These again force \(i\mid2u,\ ih\mid2v\) in any kernel element. Because the squareclass of \(-12\) is \(-3\), the possible quadratic factors and conductor tests are exactly those for the optimized positive sign \(s=0\) of §§6,10. The unramified cyclotomic sieve extensions, logarithmic root-discriminant bounds, parity and exact-index degree calculations from §§8,11 apply without change. All radical bases are fixed (2 and \(-12\)).
+
+Use the notation of §§10–11
+\[
+ G=2e^{-\gamma_E}C_2 P_5,\qquad C_*=\tfrac34G<.651,\qquad
+ A'_{\mathcal K}=\sum_{k\in\mathcal K} f_5(k)/k .
+\]
+First take \(h=2^a k\), k coprime to 6 and \(b\) automatically odd and 3-free. Then \(v_2(d)=a\), \(3\nmid d\). The target \(-12\) has odd order b, so \((-3/p)=1\), and \(p\equiv1\bmod3\). Thus \(3\mid i\). The following coefficients in units of \(G\) include the exact b odd condition and the exact base-order factor for 2 where appropriate; the latter is (47), applicable when i is even.
+
+* \(a=0\): d odd and 3-free, so §8's positive-sign coefficient is \(7/32\).
+* \(a=1\): for odd i, \(p\equiv3\bmod4\) and the exact base order implies \((2/p)=-1\), so \(p\equiv3\bmod8\). Its density relative to F is at most \(1/4\) by the same argument as §10: the cyclotomic base is unramified at 2 and the square-root kernel 2 makes its extension F odd degree over the base. Thus the old parity-normalized odd-i coefficient \(3/8\) is halved to \(3/16\). For even i, \(v_2(i)=1\) is impossible (p would be \(5\bmod8\) despite 2 having square residue), and the \(v_2(i)\ge2\) coefficient \(1/16\) is halved by exact base order. Total \(3/16+1/32=7/32\).
+* \(a=2\): for odd i, exact b odd imposes \(p\equiv5\bmod8\), already contained in the usual parity exclusion from \(v_2(p-1)=2\). The mixed kernel is 2 (\(\sqrt{-3}\) is in the base since \(3\mid i\), while no other possible kernel element exists for odd i). The factor \(\varphi(4i)=2\varphi(i)\) for odd i makes the odd-i coefficient \(3/16\). For even i, all \(v_2(i)\ge1\) are allowed for the upper bound; the kernel factor is 4 since \(8\mid ih\), \(3\mid i\). The factor \(\varphi(4i)=4\varphi(i)\), the sum \(\sum_{v_2(i)\ge1}1/(i_2\varphi(i_2))=2/3\) for the 2-part \(i_2\), and the 3-part weight \(3/16\), give coefficient \(1/8\), halved by the exact base-order restriction. Total \(3/16+1/16=1/4\).
+* \(a\ge3\): now \(p\equiv1\bmod8\), so 2 is a square, and i must be even by exact rank. The kernel is 4 as in the even branch above, \(\varphi(2^a i)=2^a\varphi(i)\), giving coefficient \((4/2^a)(2/3)(3/16)/2=2^{-a}/4\).
+
+The 2-primary factor calculation is initially for \(k=1\). With k coprime to 6 the parity and 3-adic eligibility and quadratic conductors are unchanged, and the factor \(f_5(k)/\varphi(k)\) bounds the extra sieve/Euler factors for the k-part as in §8. Including the exact-order exclusion for all odd primes in k by (47) multiplies the coefficient by \(\varphi(k)/k\). This applies simultaneously with the exact 2 restriction wherever i is even: use \(J_0=\operatorname{rad}(k)\) or \(2\operatorname{rad}(k)\) as appropriate. All inclusion-exclusion fields have relative degrees J even after adjoining the cyclotomic fields for the other constraints, by §11, so the factors really multiply. Hence the total sum over all \(a\ge0,\ k\in\mathcal K\) has the bound
+\[
+ G A'_{\mathcal K}\left(\frac7{32}+\frac7{32}
+                      +\frac14+\sum_{a\ge3}\frac{2^{-a}}4\right)
+                        = C_* A'_{\mathcal K}.                      \tag{137}
+\]
+In particular all 2-adic powers have been admitted into this positive-sign menu at the same total coefficient as the old two-sign h=1 bound. The h-cap is retained for the uniform summation, not a fixed list of 2-adic exponents.
+
+### 2. Optional high 3-powers in the same menu
+
+For \(h=2^a3^g k,\ g\ge1\), \(3\nmid b\) and \(3\mid d\). The target odd-order condition still requires \(p\equiv1\bmod3\), now automatic from d. Thus the old requirement \(3\mid i\) can be dropped. All the 2-adic cases in the preceding calculation stay unchanged, including the optimised odd-i, \(a=1\) branch. All the relevant cyclotomic bases now automatically contain \(\zeta_3\); the same kernel values hold in the listed cases even when \(3\nmid i\), since the quadratic conductors at 3 already divide the 3-part of ih. 
+
+We must enforce \(v_3(p-1)=v_3(ih)\), since \(3\nmid b\). Adjoining \(\zeta_{3ih}\) to F gives relative degree 3 or 1; if 1 the desired branch is empty, otherwise subtracting the complete-splitting condition gives a factor \(2/3\) in the coefficient. This factor multiplies the odd-b parity coefficient because their cyclotomic extension degrees are 2 and 3 when both are nontrivial. To verify especially the cubic exactness restriction, over any of these enlarged cyclotomic bases the paired valuation vectors for \(F_J\) are \(((h/J)u+2v,v)\) at 2 and 3, represented with common radical exponent ih. The same abelian pure-radical argument forces \(ih\mid 2v\) from the 3-valuation, then \(ih\mid2(h/J)u\), hence \(iJ\mid2u\). Thus there is no hidden cubic kernel from the target \(-12\), even if the base contains \(\zeta_{3ih}\): the only possible kernels are the very same quadratic classes as for \(F\), since the parities of \(iJ\) and i are unchanged under the allowed choices of J. They enter the two kernels identically after enlarging the cyclotomic base, proving \([F_J C:F C]=J\) for each such cyclotomic extension C, including J divisible by 3. If a parity extension is trivial its required nonsplitting branch is empty and all the corresponding upper bounds hold trivially. The same multiplicativity is valid in the optimized \(a=1,\ i\) odd case imposing \(p\equiv3\bmod8\): F and its possible degree-three extension \(F(\zeta_{3ih})\) have odd degree over the cyclotomic base (unramified at 2), and so the degree-four \(\zeta_8\) extension remains disjoint over that base for the residue-density calculation. In every case the added exact base-order exclusion at 3 contributes a further factor \(2/3\) by (47), which also holds after these cyclotomic adjunctions and simultaneously with all the exact restrictions on k and 2.
+
+For clarity the former 3-part weight was \(3/16\) because \(3\mid i\). The new full 3-part sum, including the additional power of 3 in \(\varphi(ih)\), is
+\[
+ 3^{-g}\left(\frac32+\frac3{16}\right)=\frac{27}{16}3^{-g},
+\]
+using the factor \(\varphi(3^g)=2\cdot3^{g-1}\) when \(3\nmid i\), or the ratio \(3^g\) otherwise. Multiplying by the two additional factors \(2/3\) therefore gives a coefficient at most \(4\cdot3^{-g}\) times the corresponding old coefficient in (137). This proves that allowing \(g=0\) or \(g\ge B_0\ge1\) raises the total bound by at most the multiplier
+\[
+                        1+\sum_{g\ge B_0}4\cdot3^{-g}
+                               =1+6\cdot3^{-B_0}.                   \tag{138}
+\]
+The exactness argument is for actual ranks; simply dropping the exact-order condition and counting all complete-split primes would not yield (137)–(138).
+
+For powerful k coprime to 6, the product computed in §11 gives \(A'_{\mathcal K}<1.138\) (that section bounds it by \(1.136\exp(101/(100\cdot997))<1.138\)). Taking \(B_0=4\), we obtain
+\[
+        \alpha^{-3} C_* A'_{\mathcal K}(1+6/81)
+            <(.999)^{-3}(.651)(1.138)(1+6/81)<.800.
+\]
+This is below the certified \(f(6.2)/F(6.2)>.838\) in (134). For pure 2-powers \(A'_{\mathcal K}=1\), \(g=0\) only, the bound is below .653, hence below \(f(5.7)/F(5.7)>.693\). Both leave strict margin for the small fixed sieve tolerances.
+
+These estimates apply with the uniform error sums of §8 and §11. For the pure power-of-2 menu, its counting function is \(O_\nu(Y^\nu)\) for any fixed \(\nu>0\); for each fixed \(\tau<1/3\) one can choose a positive \(\beta\) sufficiently small to meet (27). For the powerful menu with independent powers of 2 and 3 the counting function remains \(O(Y^{1/2})\) by the product of two convergent geometric sums over their powers. Thus \(\beta=.2,\tau=.15\) satisfy the strict (27) conditions. All the extra exact-order inclusion-exclusion count factors \(2^{\omega(h)}\) are \(O_\delta(h^\delta)\) for arbitrarily small fixed \(\delta>0\), absorbed into the power-saving error margin as in §11. The larger-index tail (31) remains valid upon dropping the added exactness exclusions, since \(\sum_h f_5(h)/\varphi(h)<\infty\) over these menus (the 2 and 3 parts give convergent geometric sums). Consequently (29)–(31), (40) hold with the modified constant (137) or (138) and the same tame horizon D of §23.
+
+### 3. Joint transfer on actual rough rows and the ordinary-owner restriction
+
+The two forms v and w equal \(-1\) modulo all primes at most \(P_0\), and their two roots for larger primes are distinct (their leading coefficients differ by a factor 2). Their sieve weights, product, squarefree deletion counts and DHR upper/lower errors are precisely those of §23. The compatible actual phase for \(e_2=h\) is one class of u modulo the compressed rank \(b=d/h\), coprime to M by exact compression. Applying the same full low-phase sieve and adaptive high-phase sieve through \(d\le D\), with the checked margin (137) or (138), proves the stated tame exclusions on \(\gg S_*\) rough rows. This refers to actual phases, not merely ambient splitting primes.
+
+Every small \(p\le P_0\) is again cleared for squares, since the anchor reproduces exponent \(-2\) modulo the full local square period for all odd p, and the two corresponding numerators \(1+4c\) are 13 and \(-11\). For ordinary \(p>P_0\) a compatible square phase on the anchor costs a class modulo \(pd/(d,M)\ge p b_2\) in u. The rank-one reciprocal tail for \(b_2=\operatorname{ord}_p(-4c)\) for either sign follows from (42). The generic ordinary recurrence and endpoint deletions of §23 therefore cost \(o(S_*)\) on these same rows.
+
+If \(e_0>2\) or \(e_1>1\), its corresponding actual order drop contains an odd prime \(q\ge H=z\), because \(n=2v\) with v rough and \(n+1=w\) rough. The exact same prime-divisor large-drop screen (136) applies using j=0 or 1 for the target-order marker and the independent anchor j=2 for the recurrence. Since \(\epsilon=.175\) or .160, the second argument of (136) is asymptotically smaller; the resulting powers are \(1.85-o(1)\) and \(1.82-o(1)\). The extra squarefree constraints ensure that \(v_2(n)=1\), so after deleting the nontrivial large drops the remaining owners have exactly the asserted allowed \(e_0,e_1\) shapes. The deletes cost only \(o(S_*)\) for both signs, even though the simultaneous third-link tame menu here was for \(c=3\) alone. The same unconditional multiple-large-prime factor refinement (125) is retained.
+
+This refinement excludes a larger collection of actual third-link phases for the positive shift, including all unsaturated small pure 2-power drops, but gives no conclusion that arbitrary third-link drops or owner periods cannot occur. In particular it remains a partial fixed-shift result, not a squarefree-infinitude proof.
