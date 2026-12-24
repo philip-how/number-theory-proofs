@@ -286,3 +286,89 @@ Indeed on a contradicting subsequence \(\Psi_N/\sqrt L\) is bounded, so the seco
                              \ge1/\sqrt{12\alpha_*}.}                \tag{21}
 \]
 Equivalently the low grouped weighted-diversity regime requires \(\log\log R(N)\ge(1/(12\alpha_*)-o(1))L(\log L)^2L_2(L)/\Psi_N^2\). Neither the deficiency premise nor an upper bound that would contradict this doubly exponential requirement is established here.
+
+## 5. Isolating the full-wild ordinary private branch
+
+The preceding growth alternatives can be stated on a sharper prefix scale which drops the ordinary target-Wieferich owner inventory entirely. Moreover the private ordinary contribution which remains is necessarily at large prime height and has full wild target order. This uses actual phases on integer multiplier intervals, not a hypothesized distribution of private contacts.
+
+Let
+\[
+ \mathcal F(N)=\{p:\ p\text{ odd native ordinary, actual owner by }N,\
+                           q_p=p\,d_p\},\qquad F(N)=|\mathcal F(N)|.
+\]
+The other odd ordinary owners are precisely \(\mathcal O(N)\) with \(q_p=d_p\). The earlier compression theorem proves \(|\mathcal O(N)|\ll N^{2/3}/\log N\), but we will not need this bound in the following anchored counting argument. For any real \(Y\ge2\), let \(F(N;Y)=\#\{p\in\mathcal F(N):p>Y\}\). A full-wild owner is thereby a prime with the entire order-\(p\) wild factor retained by the target at square depth, not just a native non-Wieferich prime.
+
+### A sharper finite count
+
+Consider an anchor \(H\) screening all primes at most \(Y_0\ge2\), on the actual prefix \(1\le m\le M=\lfloor(N-n_0)/H\rfloor\). As before, a compatible owner has phase period \(s_H(p)\) and is private if \(s_H(p)>M\). Among ordinary owners call a prime regular if \(p d_p\mid s_H(p)\); all ordinary owners with \(p\nmid H\), and all with full-wild target order, have this property. An ordinary owner which is not regular must be in \(\mathcal O(N)\) and divide \(H\).
+
+The regular nonprivate ordinary owners contribute at most \(2M S_u(Y_0)\), since \(M/s_H+1\le2M/s_H\) when \(s_H\le M\). A regular private owner contributes at most one row. Crucially any ordinary target-Wieferich owner \(p\) with \(p\nmid H\) has \(p\mid n-n_0=Hm\) at an actual contact; hence \(p\mid m\le M\). This follows from the lifted order \(\operatorname{ord}_{p^2} b=p\operatorname{ord}_p b\) and \(p\nmid q_p\). An ordinary target-Wieferich owner dividing \(H\) cannot be regular, because the order-\(p\) factor of \(m_p\) has been removed in \(s_H\). It follows that **every regular private owner with \(p>M\) is full-wild**.
+
+For any height threshold \(Y\ge M\), the total rows removed by regular private ordinary primes are therefore at most
+\[
+                          \pi(Y)+F(N;Y).                            \tag{22}
+\]
+The first term counts all primes at most \(Y\), the second counts distinct full-wild actual prefix owners above \(Y\). This estimate is uniform in the anchor, including anchors growing almost as fast as \(N\). In particular it only costs \(\pi(M)=o(M)\) to cover private regular target-Wieferich owners and any other private regular primes at most \(M\).
+
+For exceptional ordinary primes dividing the anchor, their number is always at most \(\omega(H)\), the number of distinct prime factors of \(H\). On an all-small-prime anchor or a path-screened anchor they are excluded. On a native augmented inventory anchor, any such compatible prime above \(Y_0\) belongs to the chosen original native root set in \(\mathcal O(N)\), whose count is at most the number of distinct native target orders and hence at most \(R(N)\). Their reciprocal weight is bounded by the applicable exceptional norm budget. Let \(W_H\) denote the combined upper bound on the reciprocal contributions of native Wieferich and surviving exceptional ordinary owners (private owners included if desired, or counted with zero reciprocal weight and one integer term). Counting integer rounding at most once per actual prime of these types costs at most \(R(N)+\omega(H)\) in general, at most \(2R(N)\) for a native augmented inventory anchor, and at most \(R(N)\) for anchors excluding all exceptional ordinary primes. Thus
+\[
+ \boxed{\displaystyle
+  D/M\le 2S_u(Y_0)+ W_H
+                   +\frac{R(N)+\omega(H)+\pi(Y)+F(N;Y)}{M}
+                         \qquad(Y\ge M).}                           \tag{23}
+\]
+Here \(D\) counts the nonsquarefree actual anchored rows. If desired the bound \(W_H\) can cover only nonprivate native Wieferich or exceptional-root terms, with all private ones charged to the integer rounding term, exactly as before. The \(\omega(H)\) term may be replaced by the smaller bounds just described. The high full-wild count \(F(N;Y)\) can also be restricted to actual owners contacting these particular anchored rows, since only those enter the finite union bound.
+
+### Refined prefix scale in the native Wieferich growth criteria
+
+Define
+\[
+                    B_N^\sharp=\frac{N}{1+F(N)+R(N)},\qquad
+                    L^\sharp=\log B_N^\sharp .
+\]
+On any subsequence \(B_N^\sharp\to\infty\), anchors with \(\log H\le\tau L^\sharp\) for fixed \(\tau<1\) have \(M\to\infty\) and \((F(N)+R(N))/M=o(1)\). Also \(H\le N^\tau\), so \(\omega(H)\le\log H/\log 2=O(\log N)=o(M)\). Taking \(Y=M\) in (23) then makes the last term \(o(1)\), irrespective of the size of the ordinary target-Wieferich inventory \(\mathcal O(N)\) relative to \(M\). The ordinary reciprocal tail is still \(o(1)\) whenever the base cutoff tends to infinity.
+
+Consequently the **phase-count-based native-Wieferich necessary growth alternatives proved in §§1–4 of this note** remain valid with \(L^\sharp\) in place of \(L=\log[N/(1+C(N))]\): the actual-height path budget (5), the unconditional augmented weight (8) and its transversal consequence (10), the checked-abc counts (13), (16), and capacity-weighted consequences (18)–(21). The same replacement holds for the specific analogous phase-count-based theorems in the two preceding notes: the all-integer weighted native count (25), distinct-order and prime-transversal bounds (29), (33), (37), (39), (45), (46) in [the first note](dyadic-all-integer-privacy-growth-alternative.md), and the actual path/chain and compressed-forest budgets (12), (14), (17)–(21), (26)–(27) and augmented native diversity (31), (35)–(41) in [the second note](dyadic-actual-descent-augmented-owner-inventory.md). To justify each replacement, the anchor/reciprocal capacity and path computations in these specific proofs do not use \(C(N)\) except for the final integer rounding/private contribution divided by \(M\); their small cutoff, thresholds and order menus can be evaluated using \(L^\sharp\) instead. Their compatible exceptional ordinary roots are either screened by paths or included in the respective augmented/target-Wieferich norm budgets, so their reciprocal weights are bounded and their integer rounding cost is at most \(\omega(H)=o(M)\), as required for (23). Where a proof truncates \(q_p>N\), such a compatible native prime is private and can still be charged to \(R(N)/M\). For a contradiction along a small-budget subsequence, (23) with \(Y=M\) and \(S_u=o(1)\) gives the same limiting inequality as the earlier phase count, with its available strict reciprocal slack. This replacement concerns these growth criteria only; it is not an upgrade of independent absolute prefix estimates or assertions about total \(C(N)\).
+
+The distinction is useful because even though \(|\mathcal O(N)|=o(N)\), it could dominate \(F(N)+R(N)\) by a power of \(N\). In that case \(L^\sharp\) can be significantly larger than the previous prefix scale. In particular, in the checked-abc count bounds one may replace a power-sublinear bound on the **total** \(C(N)\) by one on just \(F(N)+R(N)\), with no artificial loss in its exponent from the separate target-Wieferich prefix estimate. The full-wild inventory and native Wieferich inventory are exactly the unresolved private branches.
+
+### An explicit large-prime full-wild alternative
+
+Formula (23) also gives a direct large-height interpretation without assuming sublinear total owner counts. If the anchor is all-small-prime or path-screened, and the norm/phase estimates give \(W_H\le\delta+R(N)/Q\) for some order cap \(Q\) (e.g. the growing-anchor construction of §3.1), then on any family of such anchored prefixes with \(Y_0\to\infty,\ M\to\infty\), eventual badness requires, for every fixed \(\lambda>0\),
+\[
+  \frac{F(N;\lambda M\log M)}{M}
+        +\frac{R(N)}Q+\frac{2R(N)}M
+                   \ \ge\ 1-\delta-\lambda-o(1).                  \tag{24}
+\]
+Indeed take \(Y=\lambda M\log M\ge M\) in (23), and use \(\pi(Y)=(\lambda+o(1))M\) by the prime number theorem. The whole leftmost term counts actual full-wild ordinary owner primes beyond a large height cutoff, not just residues or tame candidates. If the native inventory is too small to supply the other terms, a positive proportion of the anchored rows must have distinct such full-wild private primes. A fixed-anchor version takes \(Y_0\) large fixed and keeps its arbitrarily small \(2S_u(Y_0)\) loss explicitly. In particular under native reciprocal-order convergence and \(R(N)=o(N)\), a fixed sufficiently large anchor yields a positive linear lower bound on \(F(N;\kappa N\log N)\) for a sufficiently small fixed \(\kappa>0\), if the fixed shift is eventually nonsquarefree.
+
+These observations isolate rather than eliminate the high full-wild private branch. They are not an upper bound on \(F(N;Y)\) and do not close any fixed-shift squarefree-infinitude problem.
+
+There is an especially useful version with no convergence assumption on native Wieferich orders. Suppose \(R(N)\) grows slowly along some prefix subsequence on which the shift is eventually bad. In the elementary case assume
+\[
+                  R(N)=o(\sqrt{\log N}\log\log N).
+\]
+For any fixed \(0<\tau<1\), use the pure excess native order menu with \(Q=\lfloor\kappa\sqrt{\log N}\log\log N\rfloor\) and any fixed small \(\delta>0\), taking \(\kappa>0\) small so that the *unconditional* capacity bound (7) and grouping (9) ensure an anchor with \(H\le N^\tau\). The chosen anchor absorbs all primes up to \(Q\), and \(W_H\le\delta+R(N)/Q=\delta+o(1)\) by the same proof as §3.1 with the raw capacity. Also \(R(N)/M=o(1)\). Fix \(\lambda>0\) with \(\delta+\lambda<1\). Then (24) forces at least \(c_\tau N^{1-\tau}\) distinct actual full-wild owners with \(p>c_\tau N^{1-\tau}\log N\), for some \(c_\tau>0\), since \(M\ge(1-o(1))N^{1-\tau}\). Under the named checked abc input, §3.1 gives this same implication under the weaker \(R(N)=o(\sqrt{\log N}\log\log N\sqrt{\log\log\log N})\) assumption. Thus along such a low-native-count subsequence the ordinary full-wild prefix count has lower exponent one (for every fixed \(\tau>0\), at least \(c_\tau N^{1-\tau}\) such high owners).
+
+More quantitatively, when \(R\to\infty\) take \(Q=\lceil R/\eta\rceil\) for fixed \(\eta>0\), and fix \(\delta,\lambda>0\) with \(\delta+\eta+\lambda<1\). The pure excess anchor gives
+\[
+ \log H\ \le\
+ \begin{cases}
+  (2h_*/(9\delta\eta^2)+o(1))R^2/(\log R)^2,&\text{unconditionally},\\
+  (4\alpha_*/(9\delta\eta^2)+o(1))R^2/[(\log R)^2 L_2(R)],&
+                             \text{under the named checked abc}.
+ \end{cases}                                                       \tag{25}
+\]
+Indeed (9) or (12) with \(\theta=0\) gives the corresponding group cost squared divided by \(\delta\), plus \(O(Q)\), which is negligible relative to the displayed terms. If the relevant right side is at most \(\tau\log N\) for a fixed \(\tau<1\), then \(M\ge(1-o(1))N^{1-\tau}\), \(R/M=o(1)\), and \(W_H\le\delta+\eta\). Formula (24) thus gives \(F(N;\lambda M\log M)\ge(1-\delta-\eta-\lambda-o(1))M\), with \(M\sim N/H\) and the explicit bound (25). For a bounded \(R\), finitely many native owners on that subsequence have total prefix count bounded (not necessarily fixed prime identities); one may let \(Q\) tend to infinity arbitrarily slowly, with the same \(H=N^{o(1)}\), obtaining \(F(N;\lambda M\log M)\gg M\). In every case this is a necessary tradeoff for an eventual-bad cover, not an unconditional claim that the low-native-count regime holds.
+
+Finally the forced high full-wild inventory admits simultaneous lower bounds on its tame first phases and orders, rather than just on prime height. Suppose a prefix and anchor as in (24) actually force \(F(N;Y)\ge c_1 M\) for fixed \(c_1>0\) and \(Y=\lambda M\log M\), with \(M\to\infty\) and fixed \(\lambda>0\). This premise occurs in the low-native-count eventual-bad alternatives above. Retain the primes \(p>Y\) in that actual full-wild inventory. Those with least positive tame phase \(k_p\le T\) divide the product of \(b^{n_0+k}+c\) for integers \(1\le k\le T\), so their number is \(O_{b,c,n_0}((T^2+T)/\log Y)\); those with target tame order \(d_p\le T\) divide the product of nonzero \(A^d-B^d\) for \(1\le d\le T\), yielding the same bound. If \(|c|>1\), the two independent rational generators \(b,u\) also give the rank-two collision inventory \(O_{b,c,n_0}(D^{3/2})\) in log prime mass when the native tame order \(d_b(p)=\operatorname{ord}_p b\le D\), as in (29) of the preceding actual-descent note; for primes \(p>Y\) this is \(O(D^{3/2}/\log Y)\) in count. Choose sufficiently small fixed constants in \(T=\epsilon_1\sqrt{M\log M}\) and, if applicable, \(D=\epsilon_2(M\log M)^{2/3}\) so the sum of these discarded actual-prime counts is less than \(c_1M/2\). Thus a positive proportion on the \(M\) scale consists of distinct actual full-wild owners simultaneously satisfying
+\[
+ \begin{gathered}
+     p\gg M\log M,\qquad k_p,d_p\gg\sqrt{M\log M},\qquad
+           q_p=p d_p\gg(M\log M)^{3/2},\\
+     \text{if }|c|>1:\qquad
+        d_b(p)\gg(M\log M)^{2/3},\qquad
+                   m_p=p d_b(p)\gg(M\log M)^{5/3}.                 \tag{26}
+ \end{gathered}
+\]
+The constants depend on the fixed setup and \(c_1,\lambda\). These are joint necessary properties of genuinely occurring full-wild owner primes in the stated branch; there is no upper bound excluding such primes.
