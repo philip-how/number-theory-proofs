@@ -73,3 +73,21 @@ As D→∞, take three integers a_j=⌊√D⌋+j, j=2,3,4, with elements a_j+√
 For split p, p exterior fully removed and exact even valuation, p∤D. A positive power P^k of either prime ideal above p is primitive; if principal, it cannot be the canonical ramified ideal, so (2) gives k log p≥(1/2)log F+(1/2)log d−2log u−O(1). More generally if ∏P_q^{e_q} is principal for a finite set of distinct rational split primes and fixed orientations, replace negative powers by positive conjugate powers using P_q bar(P_q)=(q); the resulting ideal is principal, integral and primitive, with norm ∏q^{|e_q|}. A nonzero relation cannot equal the canonical ramified ideal since its support consists only of split primes. Apply (1) or (2). This gives genuine unconditional maximal-order class constraints at the actual singleton, not an existence or exclusion claim.
 
 For clarity, all uses of squarefreeness and size here are the actual d,Q decompositions (Q squarefree in the exact singleton case). No estimate on the distribution of p² divisors or class-group size is proved.
+
+## 4. Unconditional real split companion for every polynomial-height exact singleton
+
+The finite gap proof in §2 actually requires only two positive consecutive integers M and M+s, s=±1, with full squarefree decompositions M=dU², M+s=u²Q, D=dQ>1 and M≥2. There is no need for U even or u odd: in the exceptional T=0 case β=(k/2)(±dU+u√D), its rational norm has absolute value d k²/4. Since d is squarefree and the norm of an algebraic integer is an integer, k must be even. Thus the canonical exception is exactly as before. When d=1 it is the unit ideal and cannot be a nontrivial exception. The finite bound (1) with its same constants remains valid, and the common refinement (1′) still requires U≥4. For the applications below use (1), which requires no such lower bound on U.
+
+Return to the genuine exact singleton F+s=p²Q with p>n, p∤Q and Q squarefree. Let h=1 when (-sQ/p)=1 and otherwise take the least positive quadratic nonresidue h modulo p, so 2≤h<p and h is squarefree (otherwise dividing out a nontrivial square makes a smaller nonresidue). Put g=gcd(h,Q) and define
+   M'=h(F+s)-s,
+   S'=M'+s=h(F+s)=(p g)² Q',  Q'=hQ/g²,
+where Q' is squarefree because h,Q are. Decompose M'=d'U'² with d' squarefree, and put u'=p g and D'=d'Q'. These are two consecutive positive integers with gcd(M',S')=1, and D'>1 since distinct consecutive integers ≥2 cannot both be squares. Also p∤M'Q' because M'≡−s mod p and p∤hQ. Consequently
+    (D'/p)=(M'·hQ/p)=(-s hQ/p)=1
+(the removed factors U'² and g² are p-units). Thus p splits in the real maximal-order companion K'=ℚ(√D') regardless of its splitting in the original canonical mixed field. Both primes above p are outside the support of its canonical ramified ideal.
+
+The unconditional finite gap (1) for M',s,u',d' gives, for either split orientation P above p in K',
+   ord_Cl(O_K')([P]) log p ≥ ½ log M' + ½ log d' − 2 log u' − O(1).
+Here 1≤h<p and g≤h, so u'≤p². In particular for any fixed A>1 and every actual singleton p≤n^A, log M'=log F+O(log n), log u'=O(log n). Uniformly,
+   ord_Cl(O_K')([P]) log p ≥ ½ log F − O_A(log n),
+   ord_Cl(O_K')([P]) ≥ (1/(2A)−o(1)) n.
+The earlier companion construction in the cited canonical cofactor paper gave full exponent 1 under the named checked abc input; here exponent 1/2 is unconditional on any such actual polynomial-height singleton, with an elementary proof and no canonical split condition. This is a companion-field class-order constraint, not an exclusion of p or a comparison of K' with K.
