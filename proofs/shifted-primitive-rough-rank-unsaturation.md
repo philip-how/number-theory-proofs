@@ -2768,3 +2768,96 @@ For completeness the no-nearby-pair event conclusion extends to the summable h m
 Indeed use the \(g=1\) support sieve (146) with no extra phase probe and the same convergent h/i weights; its error bounds allow the entire polynomial i-cap, without needing \(i<P_0\) in this tail count. The exact compressed phase modulus b≤X^{\rho/2} has actual rough-phase upper proportion \(O(1/b)\) uniformly and likewise in the unfiltered integer case. Hence the proportion of rows hit by even one omitted record is bounded by that harmonic tail times a fixed constant. A nearby pair involving an omitted record can occur only on such a row. Take X large first, then H and J large. The tail tends to zero, proving the stated no-nearby-pair event conclusion without claiming that the raw number-of-pairs expectation of omitted records is negligible.
 
 The above method uses the actual relation of two prime records through their exact common rank divisor and simultaneously sieves their two distinct prime linear forms. It removes the large-gcd obstacle for the particular nearby range (152), much wider than a fixed dyad, while §26 handles small shared divisors. Intermediate rank gaps larger than (152) but insufficiently power-separated for §26's conditional product argument, and unrestricted high first phases or single square owners, remain open.
+
+
+## 28. A near-critical actual void bound beyond the reciprocal-sum union bound
+
+There is a modest but genuine void-probability consequence of the two preceding phase results. On the translated integer anchor one can avoid a prescribed finite-menu tame phase system even when its **actual** sum of reciprocal compressed ranks slightly exceeds 1, provided it contains an explicit initial collection of seed phases. The gain comes from actual overlap of a low-rank collection and a rank-separated high collection, not from a statement about the full CRT period. It does not give avoidance for arbitrary total intensity.
+
+Use the near-\(L\) integer anchor of §26 with \(s=-1\), so \(n=M u+1\in[X,2X]\), \(P_0=\lfloor L/(\log L)^2\rfloor,\ t_0=\log P_0,\ L=\log X,\ M=\operatorname{lcm}(1,\ldots,P_0)^2,\ S=X/M\). In this section count the unfiltered integer rows of this anchor, with no roughness or primality condition on n itself. Let \(\mathcal A\) be an arbitrary sublist of the true tame phase records with either sign \(c=3,-3\), \(p>P_0\), fixed finite h and i menus, \(h=(d,M)=e_{-1}\), \(d=hb,\ p=ihb+1\), \(\operatorname{ord}_p(-c/2)=b\), compressed rank b \(P_0\)-rough and \(b\le X^\rho\) for some fixed \(0<\rho<1\). There is no squarefreeness restriction on b. Write \(\lambda=\sum_{\mathcal A}1/b\). As before, each record contributes its true core residue modulo b.
+
+Put \(W=t_0^2/\log t_0\), choose a sufficiently large fixed \(C_1\), and split the list into
+\[
+ \mathcal A_L:\ b\le e^W,\qquad
+ \mathcal A_M:\ e^W<b<e^{C_1W},\qquad
+ \mathcal A_H:\ b\ge e^{C_1 W}.
+\]
+Write \(\lambda_L,\lambda_M,\lambda_H\) for their intensities. Under named Dedekind ERH the actual proportion of core rows avoiding **all** records satisfies
+\[
+                       \delta_{\mathcal A}\ \ge\
+                  1-\lambda+\lambda_L\lambda_H-O(1/t_0).           \tag{156}
+\]
+The implicit constant may depend on the fixed menus and \(\rho,C_1\), but not on the choice of sublist. Moreover \(\lambda_L=O((\log t_0)/t_0)\) and \(\lambda_M=O(1/t_0)\).
+
+Here is an explicit seed condition ensuring a strictly positive improvement at critical intensity. Suppose the list contains all the records with \(h=1,\ i=2,\ c=-3,\ p\equiv23\bmod24\) and compressed ranks in the range
+\[
+                    \exp(t_0^{3/2})<b<\exp(W/2) ,                 \tag{157}
+\]
+satisfying the usual rank conditions of the list. These are actual phases, not just ambient Kummer-support candidates. We show in part 2 that \(\lambda_L\gg(\log t_0)/t_0\) for this seed. Consequently there are fixed constants \(c_*,c_{**}>0\) such that whenever
+\[
+                       \lambda\le1+c_*(\log t_0)/t_0,              \tag{158}
+\]
+the actual void fraction is at least \(c_{**}(\log t_0)/t_0\). If the cumulative intensity of a larger list containing the seed crosses 1, one may order its remaining records and take a prefix just above 1 while keeping (158), since each next record adds at most \(1/P_0\). This is an explicit finite-interval avoidance criterion whose allowed actual harmonic mass exceeds the union-bound threshold. It does not assert that the intensity of every full fixed menu satisfies (158).
+
+### 1. Low-rank redundancy and a conditional high-rank mean
+
+Use the fixed-menu estimates of §§26–27. In the low range \(b\le e^W\), every pair is nearby in the sense of (152). In fact the total actual ordered-pair intersection sum in this low range is \(O(1/t_0)\), quantitatively sharper than the \(o(1)\) needed for the general case. For the large-gcd contribution use exactly (155): summing its first term only through \(\log B\le W+O(1)\) gives
+\[
+                  O\left(\frac{(1+W)\log(2W)}{t_0^3}\right)
+                                     =O(1/t_0);
+\]
+the other two terms give \(O(W/t_0^3)+O(t_0^{-2})\). For the small-gcd contribution in §26.4, the divisor product bound is now quantitatively \(O(W/(P_0t_0))\), since all prime factors of a low b exceed \(P_0\) and \(\log b\le W\). The probe main terms are correspondingly negligible, and the power-saving errors summed from \(P_0/2\) are \(O(P_0^{-\xi}(\log P_0)^C)\) for some \(\xi>0\). The coprime pair weights are at most \(\lambda_L^2\), which is \(O((\log t_0)^2/t_0^2)=o(1/t_0)\) by the same dyadic upper harmonic count (146). The actual CRT endpoint errors are negligible even after counting all low-rank pairs, since there are \(O(e^W)\) possible records here for fixed menus, whereas \(S=X^{1-o(1)}\). This proves
+\[
+                            E\binom{Z_L}{2}=O(1/t_0),               \tag{159}
+\]
+where the expectation is uniform on the actual core interval and \(Z_L\) counts hits of the low list. The low and middle intensity bounds follow by summing the dyadic main term \(O(1/(t t_0))\) and its power-saving remainder: the low t range extends from \(t_0-O(1)\) to W, and the middle from W to \(C_1W\).
+
+We next quantify the conditional mean of the high list on a single low phase or a compatible pair of low phases. Their CRT modulus l is \(P_0\)-rough and \(l\le e^{2W}\), not necessarily squarefree. Thus \(\sum_{q\mid l}1/q\le 2W/(P_0t_0)\). The fixed-menu version (148) bounds the total high intensity sharing any \(\ell\mid l\) by \(O(W/(P_0t_0))\). In the upper half of the conditional calculation (150), the divisor weight \(\sum_{g\mid l,g>1}1/\varphi(g)\) is \(O(W/(P_0t_0))\) by the same Euler-product bound. All high field errors after summing over \(g\mid l\), each weighted by g, are exponentially small in W if \(C_1\) is sufficiently large: choose the probe exponent \(\eta\) of §26, require \(C_1\eta>2\), and use the strict error margin \(\eta+\sigma<1/2\) for the fixed i menu. Here the sum of g weights is at most \(l\tau(l)\), bounded by \(e^{(2+o(1))W}\), whereas every high band has \(B\ge e^{C_1W}/2\). The resulting conditional harmonic error is \(O(W/(P_0t_0))+O(e^{-\kappa W})=o(1/t_0)\) uniformly on those low CRT classes.
+
+To transfer this to the actual finite interval count, the progressions modulo l have length \(S/l+O(1)\) in their new parameter. Each high phase has exact CRT count with error \(O(1)\); summing these errors costs \(O(l X^\rho/S)=X^{\rho-1+o(1)}=o(1/t_0)\) after normalising by the progression length (fixed h,i menus give \(O(X^\rho)\) records). Consequently
+\[
+ E[Z_H\mid u\equiv a\bmod l]=\lambda_H+o(1/t_0)                    \tag{160}
+\]
+uniformly for every nonempty single-low or compatible-pair-low CRT class. No independence statement about the entire low avoidance event is assumed here.
+
+Let \(Y_L=1_{Z_L>0}\) be the low hit indicator. From a single phase in (160), summing over all low records gives
+\(E[Z_L Z_H]=\lambda_L\lambda_H+o(1/t_0)\), including the finite-interval endpoint error. On every row \(0\le Z_L-Y_L\le\binom{Z_L}2\). From the compatible-pair version of (160) and (159),
+\[
+     E[(Z_L-Y_L)Z_H]\le
+           E\left[\binom{Z_L}2 Z_H\right]
+                   \le(\lambda_H+o(1/t_0))E\binom{Z_L}2=O(1/t_0),
+\]
+since all intensities are uniformly bounded. Thus \(E[Y_L Z_H]\ge\lambda_L\lambda_H-O(1/t_0)\). Finally the union bound for the middle records and for the high records *on the rows with no low hit* gives
+\[
+ \begin{split}
+ \delta_{\mathcal A}
+ &\ge 1-EY_L-E[(1-Y_L)Z_H]-E Z_M\\
+ &\ge 1-\lambda_L-\lambda_H-\lambda_M
+                                +\lambda_L\lambda_H-O(1/t_0).
+ \end{split}
+\]
+This is (156). It exploits actual compatibility and conditional first moments, rather than assuming independent void probabilities.
+
+### 2. Positive initial intensity from an explicit exact-order seed
+
+For the seed take \(s=-1,\ c=-3,\ v_s=3/2,\ i=2,\ h=1\), so \(p=2b+1\). In a dyadic band \(B<b\le2B\) wholly inside (157) put \(t=\log B\). First count primes \(p\equiv23\bmod24\) with \(b=(p-1)/2\) \(P_0\)-rough. They already have b odd and coprime to 3. For every squarefree j supported on primes between 5 and \(P_0\), the added constraint \(j\mid b\) is \(p\equiv1\bmod j\), so the exact combined AP main term is the usual single-class prime count in modulus \(24j\), with denominator \(\varphi(24)\varphi(j)\). Its Dirichlet GRH error is \(O(\sqrt B\,t^{C})\) uniformly for \(j\le B^\sigma\) and fixed small \(\sigma>0\). Apply the dimension-one lower Rosser sieve with level \(B^\sigma\) to cutoff \(P_0\); its local weights are \(1/(q-1)\) at the sifting primes. The sieve product is \(\asymp1/t_0\), by Mertens and the convergent correction for \(1/(q-1)\). The sieve parameter \(\sigma t/t_0\to\infty\) uniformly in the range \(t\ge t_0^{3/2}\); the lower coefficient can equivalently be bounded using a fixed sufficiently large parameter and level \(P_0^{s_0}\). The absolute summed errors save a power of B. Thus this count is at least \(cB/(t t_0)\) for some fixed \(c>0\) and all large X throughout the indicated bands.
+
+For these primes, \(2\) and \(3/2\) are squares modulo p: \(p\equiv7\bmod8\) gives \((2/p)=1\), and \(p\equiv11\bmod12\) gives \((3/p)=1\). Thus the orders of both divide b. We need them to equal b. If either order is smaller, there is a prime \(q\mid b,\ q>P_0\) with that base's order dividing \(b/q=(p-1)/(2q)\), equivalently the base is a \(2q\)-th power modulo p. For either fixed base \(a=2,3/2\), split the count of these exceptional p by q:
+
+* For \(P_0<q\le B^{1/2}/t^A\) use complete splitting in \(\mathbb Q(\zeta_{2q},a^{1/(2q)})\), of degree at least \(q\varphi(q)\) by the valuation-one radical argument above (at 2 or 3, respectively), with logarithmic root discriminant \(O(\log(2q))\) by the fixed-radical tower bound (or its fixed-base superfield for the rational a). The split-prime ERH main sum without requiring roughness is at most \(O(B/(P_0t))\), since \(\sum_{q>P_0}1/(q\varphi(q))\ll1/P_0\). Each error is \(O(\sqrt B t^C)\), so the summed errors are \(O(B/t^{A-C})\), negligible for fixed sufficiently large A.
+* For \(B^{1/2}/t^A<q\le B^{1/2}t^A\), use the prime AP \(p\equiv1\bmod q\) alone. Brun–Titchmarsh gives \(O(B/(q t))\) per q, since \(\log(B/q)\asymp t\). The reciprocal-prime sum over this narrow logarithmic window is \(O(\log t/t)\): use partial summation and the prime upper bound \(\pi(y)\ll y/\log y\). Thus this range costs \(O(B\log t/t^2)=o(B/(t t_0))\) uniformly for \(t\ge t_0^{3/2}\).
+* For \(q>B^{1/2}t^A\), the base's order is at most \(O(B^{1/2}/t^A)\). Each distinct p then divides a nonzero numerator of \(a^j-1\) for a positive integer j up to that bound. The log size of the product of such numerators (take \(2^j-1\) or \(3^j-2^j\)) is \(O(B/t^{2A})\), and each p has \(\log p\asymp t\). The total count is \(O(B/t^{2A+1})\).
+
+All these losses are \(o(B/(t t_0))\) in our range, so \(\gg B/(t t_0)\) primes remain with **both exact orders b**. As b is \(P_0\)-rough, \(h=(d,M)=1\); the subgroup generated by \(2^M\) has order b and contains \(3/2\). There is therefore a true phase \(u\bmod b\) for the anchor \(n=Mu+1\), and these are exactly seed records of the stated type. We have used the actual tame phase, not merely the co-occurrence of quadratic residue symbols.
+
+Summing their weights \(1/b\) over the full dyadic bands inside (157) gives
+\[
+               \lambda_L\gg\frac1{t_0}
+                        \int_{t_0^{3/2}+O(1)}^{W/2-O(1)}\frac{dt}{t}
+                       \gg\frac{\log t_0}{t_0}.
+\]
+The last integral has size at least a fixed positive multiple of \(\log t_0\). This proves the seed lower bound for the actual intensity. Note that no auxiliary polynomial roughness of n was imposed; this is why no additional phase filter at primes dividing b is needed here.
+
+If \(\lambda<1/2\), the elementary actual union bound already gives a void proportion at least \(1/2-o(1)\). Otherwise under (158) the high intensity \(\lambda_H=\lambda-\lambda_L-\lambda_M\) is at least \(1/3\) for all sufficiently large X, since the two smaller intensities tend to zero. Substituting the seed lower bound in (156), and choosing \(c_*\) smaller than the resulting fixed gain coefficient, yields the claimed \(c_{**}(\log t_0)/t_0\) void proportion. The \(O(1/t_0)\) error is lower order.
+
+The improvement here vanishes with X, but is larger than the errors and crosses the union-bound threshold \(\lambda=1\) for an actual family of compressed tame phases. For larger fixed total masses, intermediate and high rank-cluster redundancies still obstruct a uniform positive void bound. This result neither controls all tame phases nor excludes unrestricted ordinary square owners.
