@@ -2268,3 +2268,127 @@ Every small \(p\le P_0\) is again cleared for squares, since the anchor reproduc
 If \(e_0>2\) or \(e_1>1\), its corresponding actual order drop contains an odd prime \(q\ge H=z\), because \(n=2v\) with v rough and \(n+1=w\) rough. The exact same prime-divisor large-drop screen (136) applies using j=0 or 1 for the target-order marker and the independent anchor j=2 for the recurrence. Since \(\epsilon=.175\) or .160, the second argument of (136) is asymptotically smaller; the resulting powers are \(1.85-o(1)\) and \(1.82-o(1)\). The extra squarefree constraints ensure that \(v_2(n)=1\), so after deleting the nontrivial large drops the remaining owners have exactly the asserted allowed \(e_0,e_1\) shapes. The deletes cost only \(o(S_*)\) for both signs, even though the simultaneous third-link tame menu here was for \(c=3\) alone. The same unconditional multiple-large-prime factor refinement (125) is retained.
 
 This refinement excludes a larger collection of actual third-link phases for the positive shift, including all unsaturated small pure 2-power drops, but gives no conclusion that arbitrary third-link drops or owner periods cannot occur. In particular it remains a partial fixed-shift result, not a squarefree-infinitude proof.
+
+
+## 25. Squarefree, typically many-factor compressed ranks on the same translated rough rows
+
+There is an independent strengthening for **all sufficiently small linked drops**, not only the summable menus of §§23–24. It rules out every repeated prime in the compressed rank and the upper moderate-deviation factor-count tail. Together with the lower-tail sieve of §14 this forces genuinely typical factor complexity on the remaining small-drop contacts on the polynomially rough rows. The deletion acts on actual tame phases and is compatible with all the ordinary-period screens just established.
+
+Take either translated anchor of §§23–24, with the same \(M,P_0,S,S_*,D,L\), and write \(s=-1\) or \(s=2\) accordingly. For either sign of \(c\), at a contact set
+\[
+ h=e_s=\gcd(d,n+s),\quad b=d/h,\quad i=(p-1)/d,\quad
+       V(b)=1+\log^+(\log b/\log P_0).
+\]
+Fix \(0<\tau<1/3\), \(\Lambda_->1/2,\ \Lambda_+>1\). For any sufficiently small fixed \(\beta>0\) there is a deletion of \(O(\beta)+o(1)\) relative to \(S_*\) which removes every actual tame contact at (p>P_0) on these rough rows satisfying
+\[
+           h\le P_0^\beta,\quad i\le d^\tau,\quad d\le D
+\]
+and any one of the following properties:
+1. \(b\) is not squarefree (the relative cost of this property alone is \(o(1)\));
+2. \(\Omega(b)\le V-\sqrt{2V\log V+2\Lambda_- V\log\log V}\);
+3. \(\omega(b)\ge V+\sqrt{2V\log V+2\Lambda_+ V\log\log V}\).
+
+For the last two thresholds only sufficiently large V are meant in the displayed formulas; for bounded V one may delete the whole small-drop branch, with cost \(O(\beta)+o(1)\). Integer rounding of each threshold is harmless. Here \(\Omega\) counts with multiplicity, \(\omega\) without multiplicity. The proof below uses named Dedekind ERH, with the same \(\tau,\beta\) strict inequalities as before. The implicit constants of the \(O(\beta)\) term are independent of sufficiently small \(\beta\), so this new deletion may be made after fixing any of the previous strict margins, by taking \(\beta\) small enough. The \(\beta\) in this assertion can be smaller than the larger small-drop bounds used in §§23–24 for specific menus.
+
+Consequently in the extended ordinary-period horizons of those sections, where \(d\le D\) is automatic, every remaining ordinary owner satisfying these small-\(h\) and polynomial-\(i\) bounds must have squarefree b and \(\omega(b)=\Omega(b)\) inside the displayed moderate-deviation window. No statement is made about all typical compressed ranks.
+
+### 1. Uniform arbitrary-h support count with extra divisibility probes
+
+Put \(H_0=P_0^\beta,\ t_0=\log P_0\). We use bands \(B<b\le2B,\ B\ge P_0/2,\ t=\log B\), so \(V=1+\log\max(1,t/t_0)\). For actual contacts in the prescribed anchor, \((d,M)=h\) and \((b,M)=1\) by the same unsaturation argument as §8, regardless of h's particular shape. We may restrict to \(p>P_0\), since all ordinary squares at smaller primes are cleared and the finitely many possible exceptional \(b=1\) primes are bounded as before. The assertion for actual tame contacts here and in this section is restricted to \(p>P_0\); any fixed small tame primes are not being screened. Then \(b>P_0\).
+
+In a given band first take polylogarithmic indices \(i\le(\log(2d))^A\ll t^A\), for fixed \(A\ge3\). The mixed field
+\[
+              F=\mathbb Q(\zeta_{ih},2^{1/i},(-2^s c)^{1/(ih)})
+\]
+has degree at least \(i^2h\varphi(ih)/4\), for either translated s by the same valuation proof as §§23–24. It is unramified outside primes of \(6ih\), and the logarithmic root-discriminant estimates used in §13 apply. In particular for the rational target at \(s=-1\) use the subfield bound explained in §23. Adjoining \(\zeta_l\) for a modulus \(l\) supported on primes not dividing \(6ih\) multiplies the degree by \(\varphi(l)\) (cyclotomic disjointness by ramification, equally valid for prime powers). The same logarithmic root-discriminant bound holds with \(ih l\) in place of ih.
+
+Fix small positive \(\eta_1,\eta_2\) with \(\eta_1+\eta_2<1/2\), and then take \(\beta<\eta_1\) sufficiently small that
+\[
+              1/2+\eta_1+\eta_2+3\beta/2<1,\qquad
+              1/2+3\beta/2+(3\tau/2)(1+\beta)<1.                    \tag{139}
+\]
+These strict inequalities are possible for every \(\tau<1/3\). Use the Rosser rough-rank sieve at level \(B^{\eta_2}\) and cutoff
+\[
+                   z_0=\min(P_0,B^{\eta_2/(2s_0)})
+\]
+with fixed sufficiently large \(s_0\). Then \(\log z_0\gg t_0\) uniformly in the bands \(B\ge P_0/2\). All actual b are \(P_0\)-rough. For fixed h,i, if we impose also \(l\mid b\) with all prime factors of \(l\) above \(P_0\) and \((l,i)=1\), use the field \(F(\zeta_l)\) and the sieve extensions \(F(\zeta_l,\zeta_j)\) with squarefree sieve moduli \(j\le B^{\eta_2}\) supported on primes \(\le z_0\) not dividing \(6ih\). These degrees acquire the extra factor \(\varphi(l)\) independently of the sieve factors \(\varphi(j)\), since their prime supports are disjoint. Thus the same upper main-term calculation as (54) bounds the count in the band by
+\[
+                  O\!\left(\frac{B f_5(ih)}
+                  {i\varphi(ih)\,t\,t_0\,\varphi(l)}\right),         \tag{140}
+\]
+where \(l=1\) is also allowed. For each split-prime count the ERH error is \(O(\sqrt{ihB}\,t^K)\) for a fixed K, uniformly if \(l\le B^{2\eta_1}\). In our uses the number of possible l is \(O(B^{\eta_1})\), even when l itself is a prime square. Summing this absolute error over h,i,l and all sieve moduli gives
+\[
+                O\big(B^{1/2+\eta_1+\eta_2}
+                          H_0^{3/2}t^{K'}\big)=O(B^{1-\xi}t^{K'})
+                                                                         \tag{141}
+\]
+for some fixed \(\xi>0\), by (139) and \(H_0\ll B^\beta\); the polylogarithmic i range only costs a fixed additional power of t. This estimate also holds without l-probes.
+
+Use the bounded mean of \(m f_5(m)/\varphi(m)\) from (56). In particular
+\[
+ \sum_{h\le H_0}f_5(h)/\varphi(h)\ll\log(2H_0),\qquad
+ \sum_{i\ge P_0} f_5(i)/(i\varphi(i))\ll1/P_0.
+\]
+With \(l=1\), (140) and (141) therefore bound the polylogarithmic-index subbranch \(i\ge P_0\) by a band main term \(O(B\log(2H_0)/(t t_0 P_0))\), plus a power-saving error. The sum of main terms weighted by \(1/B\) over bands up to \(b\le D<X\) is \(O((\log L)/P_0)=o(1)\); indeed the integral in t is \(\int_{t_0}^{L}dt/t\ll\log L\). For the complementary large-index range \(t^A<i\le d^\tau\) (with the original \(\log(2d)\) threshold), the crude main \(O(B\log(2H_0)/t^{A+1})\) and power-saving error from §13(31) hold directly, and the weighted sum is \(o(1)\). We show their actual-phase transfer below. After deleting these subbranches in the selected h/rank family, we may assume \(i<P_0\), so all prime factors \(>P_0\) of b are automatically coprime to \(6ih\).
+
+### 2. No repeated prime in the compressed rank
+
+If \(q^2\mid b\) for a prime \(P_0<q\le B^{\eta_1}\), take \(l=q^2\) in (140). There are at most \(O(B^{\eta_1})\) such probes, and \(\sum_{q>P_0}1/\varphi(q^2)\ll 1/P_0\). Summing (140) over h,i and q gives band main \(O(B\log(2H_0)/(t t_0 P_0))\) again. The errors are bounded by (141). If instead \(q>B^{\eta_1}\), the number of possible b is at most
+\[
+                   \sum_{q>B^{\eta_1}}\lfloor 2B/q^2\rfloor
+                      \ll B^{1-\eta_1} ,
+\]
+where terms with \(q>\sqrt{2B}\) are zero. Each pair h,i and b determines p exactly from \(p=ihb+1\), so multiplying the last bound by \(H_0 O(t^A)\) gives \(O(B^{1-\eta_1+\beta}t^A)\), power-saving by \(\beta<\eta_1\). This proves the claimed squareful-rank harmonic loss \(o(1)\), including all high-index remainder bands already treated.
+
+### 3. Upper moderate-deviation count
+
+For sufficiently large V in a band put
+\[
+ \Delta=\sqrt{2V\log V+2\Lambda_+ V\log\log V},\qquad
+        R=\lceil V+\Delta\rceil,\qquad k=\lfloor\Delta\rfloor .
+\]
+The relevant threshold at \(b\ge B\) is at least R, by monotonicity for large V. If \(\omega(b)\ge R\), choose a uniform subset of k distinct prime factors of b and let l be their squarefree product. Its expected logarithm is
+\[
+       \frac{k}{\omega(b)}\log\operatorname{rad}(b)
+                  \le (k/R)\log(2B).
+\]
+As \(k/R\to0\), Markov's inequality shows that at least half the \(\binom{\omega(b)}k\ge\binom Rk\) subsets have \(l\le B^{\eta_1}\), uniformly for V beyond a fixed cutoff. They give distinct l-probes in (140). As \(i<P_0\) and \(h\le H_0<P_0\), their prime support is automatically disjoint from \(6ih\). There are at most \(O(B^{\eta_1})\) possible probes, so (141) applies.
+
+For the sum of their main weights, using the unrestricted prime lists only as an upper bound,
+\[
+ \sum_{\substack{l\le B^{\eta_1},\ l\ P_0\text{-rough}\\
+                 l\ {\rm squarefree},\ \omega(l)=k}}
+           \frac1{\varphi(l)}
+ \le \frac1{k!}
+              \left(\sum_{P_0<q\le B^{\eta_1}}\frac1{q-1}\right)^k
+ \le \frac{(V+O(1))^k}{k!}.
+\]
+Here the last inequality is Mertens plus the summable difference of \(1/(q-1)\) and \(1/q\); the prime sum over an empty range is zero. Divide the summed upper bound by \(\frac12\binom Rk\). For any fixed additive constant \(K_0\) covering the \(O(1)\) above, the logarithm of the resulting ratio, apart from an absolute factor 2, satisfies
+\[
+ \log\frac{(V+K_0)^k}{R(R-1)\cdots(R-k+1)}
+ \le -\frac{\Delta^2}{2V}+O(1).
+\]
+Indeed write \(R=V+\Delta+O(1),\ k=\Delta+O(1)\), and sum the elementary inequality \(\log(1+x)\ge x-x^2\) for all sufficiently small \(|x|\) at \(x=(R-r-V-K_0)/(V+K_0)\), \(0\le r<k\). The sum of x is \(\Delta^2/(2V)+O(\Delta/V+\Delta^2/V^2)\), and the sum of \(x^2\) is \(O(\Delta^3/V^2)=o(1)\). Thus the large-V ratio is bounded by \(O(V^{-1}(\log V)^{-\Lambda_+})\). For bounded V use (140) without any probes, with a fixed larger constant. Summing h,i as usual yields the band main count
+\[
+         O\!\left(\frac{B\log(2H_0)}{t t_0}
+                      \frac1{V(1+\log V)^{\Lambda_+}}\right).       \tag{142}
+\]
+The absolute errors are still (141) even after dropping the dividing multiplicity for their bound, which only enlarges them. The band harmonic sum of (142) is \(O(\log(2H_0)/t_0)=O(\beta)+o(1)\) from the integrable \(dV/[V(1+\log V)^{\Lambda_+}]\). This establishes the upper, rather than lower, typical-factor restriction for unrestricted small h.
+
+### 4. Transfer all three restrictions to the same polynomially rough rows
+
+The lower moderate-deviation branch has band estimate (70) of §14, with \(\Lambda_-\) and a denominator exponent \(\Lambda_-+1/2>1\). It applies to these translated targets by exactly the same mixed-field lower degree bound and logarithmic root-discriminant estimate just used, with no need for the sharper quadratic coefficient. All three bands therefore have the normalized harmonic losses stated above, including \(o(1)\) for nonsquarefree b and \(i\ge P_0\), and \(O(\beta)+o(1)\) for either atypical factor-count tail.
+
+For an actual compatible phase with compressed rank b, \((b,M)=1\) and its u-class modulo b are automatic by exact compression. For \(b\le X^\eta\) the full polynomial roughness upper phase sieve of §23 has a bounded F coefficient and \(E(b;z)\le\alpha^{-2}+o(1)\). Consequently the small-b normalized phase losses are at most a fixed constant times the respective harmonic sums. For \(X^\eta<b\le D\), regroup by dyads \(S/2^{j+1}<b\le S/2^j\), where \(j\ge j_{\min}\gg L/(\log P_0)^{1/3}\). The adaptive upper phase bound is \(O(b^{-1}(1+L^2/j^2))\). In this high range \(t\asymp L,\ V\asymp\log L\); the band estimate (142) or (70), divided by B, is at most
+\[
+           O\!\left(\frac{1}{L\log L
+                           (1+\log\log L)^{\Lambda'}}\right)
+\]
+with \(\Lambda'=\Lambda_+>1\) or \(\Lambda_-+1/2>1\). Summing against \(1+L^2/j^2\) costs
+\[
+ O\!\left(\frac{1+L/j_{\min}}
+                  {\log L(1+\log\log L)^{\Lambda'}}\right)=o(1).
+\]
+The corresponding high-band cost for the nonsquarefree and discarded-polylog-i count \(O(B\log(2H_0)/(t t_0 P_0))\) is \(O((1+L/j_{\min})/P_0)=o(1)\). The large-index remainder main \(O(B\log(2H_0)/t^{A+1})\) is smaller still, and all power-saving absolute errors (including (141)) are negligible with even the worst \(O(L^2)\) adaptive loss per band, because here \(B\ge X^\eta/2\). For low B those errors were summable from \(P_0/2\) after division by B. There are no endpoint terms since \(D<S/2\).
+
+The implicit constants in these losses are independent of sufficiently small \(\beta\) with the fixed strict margins (139), just as in §14; hence choose \(\beta\) small after fixing the previous positive margin from (135) or (137)–(138). This removes all three restrictions jointly on the same genuine polynomially rough rows, under the stated ERH, while preserving the already obtained actual ordinary-period bounds and the larger specified tame menus. It still isolates, rather than resolves, the remaining typical compressed-rank and generic high first-hit problem.
