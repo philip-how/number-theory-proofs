@@ -3355,3 +3355,33 @@ The sum of the local probabilities \(2/q\) is \(O(U)\) by Mertens. Truncate incl
 The additional squarefree deletion is negligible to the same accuracy. A prime q that can cause a new square divisor in either rough form satisfies \(q\ge z\) and \(q\ll\sqrt X\). For \(q\nmid l\) it costs at most \(O(N/q^2+1)\) progression parameters, because the original linear coefficient has no such prime divisor (the translated form coefficients have prime support in M, with the factor 2 already handled). Summed over q this is \(O(N/z+\sqrt X)\). For \(q\mid l\) the squarefree modulus l has exactly one q factor and the form's original coefficient is a unit at q. Thus the further square divisibility costs at most \(O(N/q+1)\), summed as \(O(N\sum_{q\mid l,q\ge z}1/q+\omega(l))\). This is negligible relative to \(N V_l U^{-C}\), since \(\sum_{q\mid l,q\ge z}1/q\ll L/(z\log z)\) and \(1-\rho>1/2\). The total filtered row count corresponds to l=1 and has the same uniform precision. Dividing gives actual relative weight \(w_z(l)(1+o(U^{-C}))\). Taking C larger than the fixed polynomial-in-U exponent of the total tuple weight completes (177) for the genuine rough-squarefree rows.
 
 This proves higher mixed first-moment factorisation in the growing all-h menus under the stated rank separation, including the exact natural intensity in each row type. It does not establish a general Poisson law without rank separation, or an unrestricted theorem about the native or ordinary high private square-owner tails.
+
+
+### 33.5. Removing the residual rough-rank requirement from the mixed moments
+
+In (177) the prerequisite that each compressed rank b is \(P_0\)-rough can be removed altogether, retaining \(b\) squarefree only in the genuine translated rough-squarefree row theorem with weight (178). The index menus, actual phase solubility, rank separation, and product horizons are unchanged. In particular no high-minimum-prime condition on the earlier modulus is necessary here even when the ranks themselves have small prime factors. This uses the very same growing anchor as §33.4 and the exact valuation saturation of its compressed gcd h.
+
+Indeed, if \(q\le P_0\) divides b, then \(v_q(d)>v_q(M)\), so
+\[
+                v_q(h)=v_q(M)=2\left\lfloor\frac{\log P_0}{\log q}\right\rfloor.
+\]
+Call h saturated if this equality holds for at least one prime \(q\le P_0\). The h-sum in the unsieved degree estimate has a strong saving:
+\[
+ \sum_{\substack{h\mid M\\ h\ {\rm saturated}}}\frac{1}{\varphi(h)}
+       \ll t_0 \sum_{q\le P_0}q^{-2\lfloor\log P_0/\log q\rfloor}
+       \ll t_0 P_0^{-1/2}.                                    \tag{181}
+\]
+For the first estimate use the multiplicative product \(\sum_{h\mid M}1/\varphi(h)\ll t_0\), and at a specified saturated q replace its local factor by the single saturated exponent term \(1/\varphi(q^{v_q(M)})\ll q^{-v_q(M)}\). For \(q>\sqrt{P_0}\) the resulting sum is bounded by \(\sum_{q>\sqrt{P_0}}q^{-2}\ll P_0^{-1/2}\). For smaller q the inequality \(q^{\lfloor\log P_0/\log q\rfloor}>P_0/q\) bounds the sum by \(P_0^{-2}\sum_{q\le\sqrt{P_0}}q^2\ll P_0^{-1/2}\).
+
+Use the unsieved versions of (175) from §33.3 for these **nonrough** records, with arbitrary g. Their main terms now cost an additional \(P_0^{-1/2}\) by (181); the total count errors \(B^{1-\kappa}\) are unchanged. Every allowed record has \(b\gg P_0^{1/(1+\tau)}\) by \(p=Kb+1>P_0\) and the K menu. Thus the total weighted harmonic intensity of the nonrough records is
+\[
+       O\!\left(U^{C_0}t_0 U P_0^{-1/2}+
+                       U^{C_0}P_0^{-\kappa/(1+\tau)}\right)=o(U^{-C})
+\]
+for every fixed C, in all four row types of §33.4.
+
+More generally take any compatible earlier tuple of ranks (whether rough or not), with modulus \(l\le A_j^\eta\) as in the rank separation. The elementary divisor product now gives \(1+D(l)\ll U\) without roughness, since \(l\le X^\rho\); split primes at \(2\max(1,\rho)L\) and use Mertens and the log-size bound exactly as before. For the conditional sum of **nonrough** next records, use the saturated main term of \(N_{g,r}(B)\) and sum over *all* \(g\mid l\), including g=1 as an upper bound for the coprime part. Multiply by \(O(U^{C_0}g/B)\) as in (179). Its total main term is \(O(U^{C_0+2} t_0 P_0^{-1/2})\), and its error is at most the sum of \(O(U^{C_0}B^{-\kappa} l\tau(l))\) over dyads. Here \(l\le A_j^\eta\ll B^\eta\), and the minimum B grows as a fixed positive power of \(P_0\); the sum therefore saves a fixed positive power of \(P_0\) by \(\eta<\kappa\). Both contributions are \(o(U^{-C})\) for every C. For general unrestricted next lists (including their rough parts), the identical unsieved argument without the saturated factor shows their full conditional means are \(U^{O(1)}\), uniformly in all earlier compatible classes. These arguments use only \(F(g)\le g\) and \(w(b)\ll U^{C_0}/b\).
+
+Partition the compatible CRT tuples having any nonrough rank by their first nonrough step. Their first-step weights and all intermediate conditional sums are polynomial in U, while that distinguished step costs arbitrary inverse-U powers by the preceding argument (or by the unconditional nonrough intensity bound if it is the first step). Thus the entire weight of such tuples is \(o(1)\) for fixed k. The independent product intensity is also unchanged by omitting every nonrough record, up to \(o(1)\), since each omitted intensity is \(o(U^{-C})\) for every C and all other weights are polynomial in U. Apply §33.4 to the remaining rough lists.
+
+The integer and reduced prime progression transfers do not require roughness of the tuple modulus. For the genuinely filtered forms, the modulus is still squarefree, and the small primes \(q\le P_0\) already cannot divide the two forms by the seed, regardless of the progression-parameter residue modulo those q. Thus the exact Bonferroni and squarefree-deletion argument in §33.4 is unchanged: primes dividing the modulus below \(P_0\) are not sifted in the product at all, and the remaining primes dividing it have exactly the local omission factors of (178). Hence the same arbitrary inverse-U relative accuracy transfers all the compatible tuples. This proves (177) for the full polynomial/sparse index menus without any small-prime restriction on their compressed ranks, with the rank separation and other row-type hypotheses still essential. No high-private-index or within-window Poisson conclusion follows.
