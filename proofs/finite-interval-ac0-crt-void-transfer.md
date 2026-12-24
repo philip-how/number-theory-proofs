@@ -1212,3 +1212,74 @@ The period in (18c) is that on the \(M_1\)-seed core, not the true absolute-expo
 For a cutoff \(R_1\ge M_1\), use an anisotropic rank-two collision box for \(a^{M_1},v_0\), with sides \(A=\lceil\sqrt{R_1/M_1}\rceil\), \(B=\lceil\sqrt{R_1M_1}\rceil\) (inclusive endpoints). There are more than \(R_1\) points, so every prime supporting these two generators in a subgroup of size \(r_1\le R_1\) divides a cleared numerator of a nonzero relation from the corresponding difference box. There are \(O(AB)=O(R_1)\) markers, each having log height \(O(M_1A+B)=O(\sqrt{M_1R_1})\) because \(a,v_0\) are fixed and independent. Their total log mass is therefore \(O(\sqrt{M_1}\,R_1^{3/2})\), uniformly in \(M_1\). Here \(M_1=\exp(O(P_1))=(\log X)^{o(1)}\) under the assumptions of §§16–16.1, so the band cutoffs \(R_1=(2EX L_j/((j+1)^2\sqrt{M_1}))^{2/3}\) are indeed \(\ge M_1\) for large \(X\). This proves the same \(O(EX)\) total possible-prime count for (18b). For (18c), below \(Y\) the original endpoint already handles a square owner, and above \(Y\) the compressed rank satisfies \(r_1\le(EX\log X)^{2/3}/M_1^{1/3}\); the same anisotropic product gives \(O(EX\log X)\) log mass and \(O(EX)\) primes. All recurring row costs can again use the true absolute period \(pd\), not the compressed period, so the final subtraction is valid.
 
 These are simultaneous arithmetic exclusions for specified actual order, phase and relation-height thresholds, with no upper prime height. They leave arbitrarily large ordinary square owners with long tame orders and long first phases, notably the unrestricted generic early wild phase branch. No fixed-shift squarefree-infinitude conclusion follows.
+
+## 19. Weighted marker deletion for all tame phase heights, including native square owners
+
+The geometric sparse-direction argument in [the companion note](shifted-power-geometric-sparse-relation-tail.md) and the preceding ordinary all-height screens admit a unified actual **tame** deletion with no upper rank or prime-height cap. Here the threshold is scaled to the true compressed period, so the same argument applies at native nonordinary primes with short periods as well. It does not assume that all actual high-rank primes have a sufficiently short relation.
+
+Fix the independent base and shift with a fixed squarefree seed \(a^{n_0}+c\), \(a\ge2\), \(v=-c/a^{n_0}\), on a fixed seed core \(n=n_0+Mu\in[X,2X]\) of length \(S=X/M+O(1)\). Suppose \(P_0\to\infty\) and we have an actual surviving set with at least \(S\exp(-C_* W)\) rows from one of the fixed-seed void theorems (for example §13.2 or §15 with \(W=o(U)\)). We will delete further actual tame contacts \(p>P_0\), with no restriction on \(K,h,b\) or on their prime heights. Choose \(E=\exp(-C_1W)\) for fixed \(C_1>C_*\) so large that \(E=o(\exp(-C_* W))\); in the cited anchors \(W\to\infty\). Any additional assumptions in the underlying void theorem remain unchanged; the new support count is unconditional.
+
+For an actual compatible tame prime put as before \(d=\operatorname{ord}_p(a),\ h=(d,M),\ b=d/h\) so \(\langle a^M\rangle\) has order b and contains v. Over all \(p>P_0\) outside the fixed rational support define
+\[
+ j_p=\left\lfloor\log_2(\log p/\log P_0)\right\rfloor,\quad
+ \omega_p=1+j_p,
+ \qquad
+ k_b=
+ \begin{cases}
+ 0&b\ge S,\\
+ 1+\lfloor\log_2(S/b)\rfloor&b<S,
+ \end{cases}
+ \qquad \chi_b=1+k_b .
+\]
+At a dyadic boundary choose either consistent assignment; all bounds below are uniform. Define the arithmetic threshold
+\[
+             T(p,b)=\frac{E\min(b,S)\log p}{\omega_p^2\chi_b^2}.
+                                                                    \tag{19a}
+\]
+Then one may simultaneously remove **every** actual tame phase whose prime satisfies at least one of the following constraints, and still retain \(\gg S\exp(-C_*W)\) rows (with harmless adjustment of the constant):
+\[
+\begin{gathered}
+       \lambda_p^3\le T(p,b),\qquad
+       l_p^2\le T(p,b),\qquad (l'_p)^2\le T(p,b)\quad\text{if it exists},\\
+       (\operatorname{ord}_p w)^2\le T(p,b)\quad(w\in\mathcal W).
+                                                                    \tag{19b}
+\end{gathered}
+Here \(\lambda_p=\min\{\max(|x|,|y|):(x,y)\ne(0,0),\
+a^x v^y\equiv1\bmod p\}\); \(l_p\) is the least **absolute** integer exponent with \(a^{l_p}\equiv v\bmod p\) (either representative of a tie); \(l'_p\) similarly satisfies \(v^{l'_p}\equiv a\bmod p\), when soluble. These are full uncompressed tame logarithms, not formal arbitrary residues of the core parameter. The set \(\mathcal W\) is any fixed finite collection of nonzero rationals different from \(\pm1\), including e.g. v or any nontrivial fixed monomial in \(a,v\). Finitely many primes where these numbers fail to be units can be omitted at \(p>P_0\) for large X. A zero log would imply a congruence involving the fixed nonzero numerator of \(v-1\) or \(a-1\), so it too is absent for large \(P_0\). Signs and fixed independent bases cause no change in the proof.
+
+More generally for a moving nonzero integer direction \((u,w)\) of sup height \(H\ge1\) and its tame order \(m=\operatorname{ord}_p(a^u v^w)\ge1\), one may delete every compatible prime for which **some** such direction satisfies
+\[
+           H^3m^2(1+\log_2 H)^2(1+\log_2 m)^2\le T(p,b).
+                                                                    \tag{19c}
+\]
+For sparse predetermined direction sets, the \(H^3 m^2\) log-budget can be replaced by the sharper corresponding total height from the companion note. Every condition clears actual native square contacts as well as ordinary ones, since every square hit is a tame hit. In particular there is no need to approximate the square lift or to bound the number of square phases of a native prime.
+
+**Weighted markers and actual row count.** For a fixed pair of dyads, write \(L_j=2^j\log P_0\le\log p<2L_j\). For \(b<S\) write \(B_k=S/2^{k-1}\) for \(k\ge1\), with \(B_k/2<b\le B_k\) up to the consistent choice at endpoints, indexing k by \(k_b\); for \(b\ge S\) use the single interval with effective size \(B_0=S\). These dyads label \(\omega,\chi\) up to absolute factors only. On each such pair
+\[
+       T(p,b)\ll Q_{j,k}:=\frac{E B_k L_j}{(1+j)^2(1+k)^2}
+\]
+where a fixed absolute factor covers the bin convention. For \(b\ge S\) use \(k=0\) and \(B_0=S\), uniformly regardless of how large b is. If \(Q_{j,k}\) is too small for a positive integer threshold in (19b,c), the corresponding union is empty. Otherwise each listed admissible prime divides one of finitely many nonzero integer markers whose product has log absolute size \(O(Q_{j,k})\). For \(\lambda_p\) use all nonzero directions of height at most \(O(Q_{j,k}^{1/3})\); their number is quadratic in the height and each log numerator is \(O_{a,c,n_0}(\text{height})\), so the product costs \(O(Q_{j,k})\). For \(l_p,l'_p\) enumerate signed integers of absolute size at most \(O(\sqrt{Q_{j,k}})\) in \(a^l-v\), \(v^l-a\), and for each fixed \(w\) enumerate the same positive range of powers in \(w^l-1\). Here the logarithmic sum is \(O(Q_{j,k})\); fixed zero-exponent markers contribute a bounded amount and can be omitted at \(p>P_0\). Independence ensures every nonzero relation marker is nonzero and that the direct/reverse-log markers are nonzero even over \(\mathbb Q\). Numerators are understood after clearing the rational denominators.
+
+Each selected prime has log p at least \(L_j\). Thus there are at most
+\[
+          O\left(\frac{E B_k}{(1+j)^2(1+k)^2}\right)
+\]
+such primes in this dyad pair. Each supporting prime has at most one actual tame phase on the fixed core with period b, and that phase has at most \(1+S/b\ll S/B_k\) actual hits in its prescribed b band (at most \(O(1)\) if \(b\ge S\)). The total number of removed rows is therefore
+\[
+    O\left(\sum_{j,k\ge0}\frac{E S}{(1+j)^2(1+k)^2}\right)=O(E S).
+\]
+This argument uses only the nonzero product log budget and actual phase count, not any distribution hypothesis for phases. It is valid after any preceding deletion, by counting over the whole core interval. Since \(E=o(\exp(-C_*W))\), it removes only an \(o(1)\) fraction of the preceding void.
+
+For (19c), further partition \(H,m\) into dyads \(2^u\le H<2^{u+1}\), \(2^w\le m<2^{w+1}\). If the inequality is ever met in the chosen bins, then \(2^{3u+2w}\ll Q_{j,k}/[(1+u)^2(1+w)^2]\). The marker product over all directions of height less than \(2^{u+1}\) and exponents up to \(2^{w+1}\) has log cost \(O(2^{3u+2w})\) by the moving-direction calculation in the companion note. Thus the same four-way sum with two additional squared denominators costs only \(O(E S)\). This proves the simultaneous result for all moving directions, rather than just a fixed finite list of them.
+
+A variant on the original **many-anchor seed class** of §16 replaces M by \(M_1\), \(S\) by \(S_1=X/M_1+O(1)\), b by \(r_1=d/(d,M_1)\), and uses \(p>P_1\) in the height weights. All preceding many-anchor rows belong to this single \(M_1\)-progression and number at least \(X\exp(-O(W+P_1))\); this is at least \(S_1\exp(-C_*'(W+P_1))\) with a fixed enlarged constant. Use \(E=\exp(-C_1'(W+P_1))\) and the same direct count on that larger core. Thus the all-native deletion applies to those actual many-anchor void rows as well. It does not assert that the full high tame classes have bounded weighted marker budgets.
+
+The resulting cutoffs interpolate near the earlier strict power thresholds: for instance with \(b=X^{\beta+o(1)}\) for fixed \(0<\beta<1\) and \(p=X^{A+o(1)}\) for fixed \(A>0\), \(\chi_b=O(\log X)\) and \(\omega_p=O(\log\log X)\) on the small anchors. Then \(T(p,b)=b(\log X)^{-1-o(1)}\) in that polynomial-size range, so relation height and early phase cutoffs approach \(b^{1/3-o(1)}\) and \(b^{1/2-o(1)}\), respectively, with specified logarithmic losses. For \(b\ge S\), the rank-size factor in (19a) is simply S and there is no compressed-period penalty. At superpolynomial p heights the threshold uses the actual logarithm of p, subject only to the explicit dyadic weights. These are genuinely private-phase arithmetic restrictions for all heights and all true periods, not an exclusion of arbitrary private square owners with large relation and phase heights. Fixed-shift squarefree infinitude remains open.
+
+### 19.1. The square-only (or fixed higher-depth) period refinement
+
+If one wants to remove only actual prime-power owners, rather than their whole first-level tame classes, fix \(e\ge2\). At a prime with any soluble depth-e contact on the seed core let
+\[
+             T_e=\operatorname{ord}_{p^e}(a^M).
+\]
+The exact congruence \(a^{Mu}=v\bmod p^e\) then has one core residue modulo \(T_e\). Replace b everywhere in the dyadic period weights and in \(\min(b,S)\) of (19a) by \(T_e\), while keeping the same first-level nonzero marker tests (19b,c) modulo p. The proof is identical: the marker union counts the possible primes in each log-prime and true-period band, and the **depth-e** row cost is at most \(1+S/T_e\). Thus the same \(O(E S)\) deletion holds. There is no requirement on p being ordinary. For an ordinary odd \(p>P_0\), \(T_e=p^{e-1}b\), so the square-only threshold can be much larger than the tame threshold when b is small relative to S. At a native square prime this definition uses its exact (possibly uninflated) period, not a presumed ordinary lift. One may also require the marker tests themselves to hold modulo \(p^e\), defining the corresponding shortest relation, first phase or direction order at that depth; every marker is still nonzero over \(\mathbb Q\) and now divisible by \(p^e\). The same proof then permits multiplying the arithmetic threshold by e, since each distinct prime costs at least \(eL_j\) in the marker budget. This assertion is for any fixed finite collection of depths; it does not claim a bound for arbitrary unselected shapes of the actual square owners.
