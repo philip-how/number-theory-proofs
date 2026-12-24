@@ -335,3 +335,54 @@ uniformly, which is summable and has tail tending to zero from the lower height 
 For example \(\lambda_0=0.16,\ \mu_0=0.17,\ c=0.30\) give \(\rho=0.68\), \(\rho+c=0.98<1\). This includes some indices reaching \(p^{0.30}\) in size and tame-contact prime heights above X if \(\eta<0.32\). It is a genuine additional menu, not all such indices or all high prime heights. In particular, for any fixed \(0<\kappa_1<c_1<1/4\), all indices \(p^{\kappa_1}\le i\le p^{c_1}\) can be handled at once by finitely many such windows: cover the exponent interval \([\kappa_1,c_1]\) by open windows \((\lambda_0,\mu_0)\) with \(\mu_0<2\lambda_0,\ \mu_0<1/4\); take \(c=\mu_0\) for each and \(j=i\). Then \(c+\rho<1\) for every window. Use the maximum \(\rho\) from the finite windows in the upper height of (15); all support and recurrence bounds continue to hold simultaneously.
 
 This appendix combines previously established selected-divisor support-count ranges with a full-CRT void through the much smaller D; it does not presume that all other high indices share these bounds. Native/common nonordinary square owners in the stated class are removed because a square contact necessarily entails the corresponding tame contact. Outside this class and the earlier menus, the unrestricted high-index and high-prime singleton problem remains open.
+
+## 9. General fixed independent shifts
+
+The AC0/LLL argument above applies to arbitrary fixed integers \(a\ge2\), \(c\ne0\) with \(\gcd(a,c)=1\), \(a,|c|\) multiplicatively independent, whenever a squarefree seed \(a^{n_0}+c\ne0\) is known for some fixed positive integer \(n_0\). Use the same anchors \(M=\operatorname{lcm}(1,\ldots,P_0)^2\), but take
+\[
+ n=n_0+Mu,\quad X\le n\le2X,\qquad v=-c/a^{n_0}.
+\]
+For every prime \(p>P_0\), put \(d=\operatorname{ord}_p(a)\), \(h=(d,M)\), \(r=d/h\), \(i=(p-1)/d\), \(K=ih=(p-1)/r\), ignoring the fixed prime divisors of \(ac\) (none divides a shifted value). An actual soluble tame phase on the core variable \(u\) has modulus \(r\), with \(v\in\langle a^M\bmod p\rangle\). For all sufficiently large \(P_0\) such a phase has \(r>1\), because \(r=1\) would require \(p\mid(-c-a^{n_0})\ne0\).
+
+The following conclusions hold, with constants allowed to depend on the fixed data:
+* The unconditional entire fixed finite \(K\)-menu tame void of §3 (anchor \(P_0=\lfloor(\log\log X)^{2+\epsilon}\rfloor\), \(D=\exp((\log X)^\alpha)\), \(\alpha<1/3\)) applies to all actual phases with \(r\le D\) and \(K\) in that menu. No exact target-order assumption is needed. Its proportion among actual anchored rows is at least \(\exp(-O(R))\), with \(R=1+\log\log D/\log P_0\).
+* The unconditional growing menu of §6 applies with \(K\le(\log X)^\theta\), \(r\le D\) and its specified larger anchor \(P_0\); the resulting proportion is \(\exp(-O((\log X)^\theta))\) for the same allowed \(\alpha,\theta,\epsilon\).
+* Under the named Dedekind ERH for the radical splitting fields below, the growing menu of §§7.1–7.3 applies on the first, smaller anchor with \(K\le r^\tau,\ r\le D\), for every fixed \(0<\tau<1/7\), with no roughness or exact target-order restriction. The sharper §7.4 cutoff covers every fixed \(0<\tau<1/5\) on its larger anchor \(P_0=\lfloor (\log\log X)^A\rfloor\), where the fixed \(A\) is chosen sufficiently large as in that section. In both cases the void proportion is at least \(\exp(-O(\log\log X))\).
+
+In each conclusion, on those same actual rows one may also remove **all ordinary prime-square contacts** of this shift in the two ranges
+\[
+           p\le X^{1-\eta}\quad\text{or}\quad
+           p\operatorname{ord}_p(a)\le X^{5/3-\eta},
+                      \qquad 0<\eta<1\text{ fixed}.                \tag{15}
+\]
+Here ordinary means \(\operatorname{ord}_{p^2}(a)=p\operatorname{ord}_{p}(a)\) for odd \(p\nmid a\). No assertion of unbounded actual tame intensity is made for a general shift; the special explicit ERH seed giving that additional conclusion for \(2^n-3\) is not used in this extension.
+
+To verify the transfer, first note that the full CRT and conditional CRT statements §§1,4 are purely statements about congruence events. The bounds of §§2,6 involve only the moduli \(r\) and the prime forms \(p=Kr+1\), with a bounded number of phases per pair \(K,r\); here there is at most one. Thus all those sieve, weighted-neighborhood and dependency-graph arguments apply unchanged. For the fixed or the unconditional growing menu, \(K<P_0\) eventually, so \(r\) is \(P_0\)-rough automatically by the exact saturation argument of §6 (\(q\le P_0\) dividing \(r\) forces \(h\) divisible by \(q^{2\lfloor\log P_0/\log q\rfloor}>P_0\)). The interval in \(u\) has length \(S=X/M+O(1)=X^{1-o(1)}\) and is consecutive; the AC0 precision and all size comparisons are unchanged.
+
+For the square removal, all primes \(p\le P_0\) are already clear by the squarefree seed: if \(p\nmid a\), the order of \(a\) modulo \(p^2\) divides \(p(p-1)\mid M\) for odd \(p\), and for \(p=2\nmid a\) it divides \(2\mid M\); primes dividing \(a\) cannot divide the shifted row. For \(p>P_0\) ordinary, \(p\nmid M\) and any soluble square phase on \(u\) has exactly one residue class of period \(T=pr\). Tame solubility gives
+\[
+                     p\mid(-c)^r-a^{n_0 r}\ne0 ,
+\]
+so \(r\gg_{a,c,n_0}\log p\). It follows that their total reciprocal weight is \(O(1/\log P_0)\). If \(g>1\) is rough squarefree and \(g\mid T\), then either \(p\nmid g\), in which case \(g\mid p-1\) and Brun–Titchmarsh gives the divisor weight \(O(1/\varphi(g))\) by the same dyadic sum as (7), or \(p\mid g\), in which case \(g/p\mid p-1\) and \(p\) must be the largest prime factor of \(g\), with its single phase costing \(O(1/g)\). Thus (7) holds verbatim.
+
+The number of square phase records in (15) is \(O_{a,c}(X^{1-\eta}+X^{1-3\eta/5})\). Indeed for \(Z=X^{5/3-\eta}\), the primes \(p\le Z^{3/5}\) are trivial. All others with \(pd\le Z\) have \(d\le Z^{2/5}\). Tame solubility in the original exponent implies \(-c\in\langle a\bmod p\rangle\); use the same rank-two collision product of \(a^{u'}(-c)^{v'}-1\) (clearing denominators), with \(|u'|,|v'|\ll Z^{1/5}\). Multiplicative independence makes every nonzero-vector numerator nonzero, and the total logarithmic product is \(O_{a,c}(Z^{3/5})\), giving \(O_{a,c}(Z^{3/5}/\log Z)\) remaining primes. The conditional CRT square-removal argument of §5, applied with these (unchanged shape) divisor weights and record count, then works in each of the three menus. In particular no new estimate at actual large square periods is implicit in (15).
+
+For the Dedekind ERH menu, the only additional arithmetic inputs requiring verification in §§7.1–7.3 are the mixed Kummer degrees and ramification. For the prescribed integers \(h,i,K=ih\), replace the field by
+\[
+                   F=\mathbb Q(\zeta_K,a^{1/i},v^{1/K}).
+\]
+A soluble phase forces complete splitting at \(p=Kr+1\), because \(a\) is an \(i\)-th power and \(v\) is a \(K\)-th power in \(\mathbb F_p^\times\). The primes under consideration are unramified since \(p\nmid acK\) for large \(P_0\).
+
+Here is a uniform degree bound, including cyclotomic ramification at primes dividing the fixed radicands. Choose a nonzero two-by-two minor \(\mathcal D\) of the rational-prime valuation vectors of \(a,v\) (the latter is the vector of \(|c|\) minus \(n_0\) times that of \(a\)). If \((a^h)^x v^y\in C^{\times K}\) for a cyclotomic field \(C\), then all its rational-prime valuations multiplied by 2 are divisible by \(K\). Indeed enlarge the cyclotomic field by \(\zeta_{2K}\) to take the positive real root of the absolute value. If this radical \(\beta>0\) has least positive rational-power denominator \(e\), so \(\beta^e\in\mathbb Q^\times\), its degree over \(\mathbb Q\) is exactly \(e\): the degree is at most \(e\), and if the degree is \(f\), the norm of \(\beta\) is \(\beta^f\) times a root of unity; positivity of \(\beta\) and rationality of the norm force \(\beta^f\in\mathbb Q\), hence \(e\mid f\). A real radical field of degree \(e>2\) is not normal, since its irreducible binomial has nonreal conjugate roots. A subfield of an abelian cyclotomic extension is normal, so \(e\le2\). This proves the valuation assertion. Apply the adjugate of the chosen two-by-two minor to the valuation congruences: \(K\mid 2\mathcal D h x\) and \(K\mid2\mathcal D y\), so \(i\mid2\mathcal D x\), \(K\mid2\mathcal D y\). There are at most \(4\mathcal D^2\) kernel pairs modulo \(i,K\). Thus Kummer theory gives
+\[
+              [F:\mathbb Q]\ge \frac{i K\varphi(K)}{4\mathcal D^2}. \tag{16}
+\]
+This replaces (12) only by a fixed constant factor.
+
+For rough squarefree \(g\mid r\), use \(g_1=(g,i)\), \(g_2=g/g_1\) as in §7.1. Since \(h\mid M\) is smooth, \(g_2\) is coprime to \(K\); for large \(P_0\) it is also coprime to \(ac\). Hence adjoining \(\zeta_{g_2}\) contributes degree \(\varphi(g_2)\) by disjoint finite ramification, and adjoining the squarefree small-prime sieve moduli \(j\) supported outside \(6acK\) contributes the corresponding factor \(\varphi(j)\). The logarithmic root discriminant is \(O_{a,c,n_0}(\log(2Kgj))\): these fields lie in
+\[
+           \mathbb Q(\zeta_{2Kgj},a^{1/K},|c|^{1/K}).
+\]
+The same radical-kernel argument for \(a,|c|\) gives joint radical degree \(\gg_{a,c}K^2\) over its cyclotomic base, so each sequential radical extension has degree \(\gg_{a,c}K\). The two monic integral binomials have logarithmic discriminant \(O_{a,c}(K\log(2K))\). Their minimal factors over the respective intermediate number fields are monic integral and their discriminants divide the binomial discriminants by the resultant product identity. Dividing these relative logarithmic discriminant bounds by the corresponding degrees in the root-discriminant tower gives the stated bound, together with the elementary cyclotomic discriminant bound and monotonicity for subfields.
+
+These are precisely the degree, ramification and root-discriminant estimates used in §§7.1–7.3. The same cited effective split-prime estimate under Dedekind ERH, the dimension-one upper sieve (omitting the fixed primes of \(6ac\)), and the sums over \(h,i,g_1\mid g\) prove (13)–(14) with constants depending on \(a,c,n_0\). The omitted fixed primes merely modify these constants. The nonrough saturation and \(h\)-weight bound of §7.3 depend only on M, not on the radicands. All ensuing LLL conditioning, complete-list transfer and ordinary-square removal therefore apply unchanged, including the per-record large-divisor Rankin refinement of §7.4, which depends only on the estimates (13)–(14) and the stated larger anchor. This proves the general fixed-shift extension with the stated scope; unrestricted compressed residual indices and large ordinary private square phases remain open.
