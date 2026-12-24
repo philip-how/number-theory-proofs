@@ -226,3 +226,63 @@ Indeed, for any assignment of \(K\) distinct native orders, the actual-height we
 The first inequality is square-root subadditivity, the second uses (6), and the last splits distinct orders \(q\le\sqrt K\) (at most \(\sqrt K\), uniformly bounded individual weights by (7), negligible), and \(q>\sqrt K\), for which (11) applies uniformly and \(L_2(q)\ge L_2(K)+O(1)\). If (16) fails, take a further subsequence with \(K\le\kappa\sqrt{L L_2(L)}\) for fixed \(\kappa<1/\sqrt{\alpha_*}\). When \(K\le L^{1/4}\) the crude bound \(J^{\rm ht}_\sigma=O(K)\) suffices for \(o(\sqrt L)\); otherwise \(L_2(K)\sim L_2(L)\), and (17) gives \(\limsup J^{\rm ht}_\sigma/\sqrt L\le\sqrt{\alpha_*}\kappa\). In both cases \(B_\sigma\le K=o(\sqrt L\log L\sqrt{L_2(L)})\). Choose fixed \(\eta>0\) sufficiently small to contradict (14), proving (16).
 
 Equations (13) and (16) strengthen the earlier elementary native count and distinct-order alternatives by the additional factor \(\sqrt{\log\log L}\), with explicit constants from the named checked abc statement. For example on a power-sublinear owner subsequence \(C(N)\le N^{1-\rho+o(1)}\), fixed \(\rho>0\), they force on the scales \(\sqrt{\log N}\log\log N\sqrt{\log\log\log N}\) and \(\sqrt{\log N\,\log\log\log N}\) lower liminf constants respectively \(\sqrt{\rho/(12\alpha_*)}\) and \(\sqrt{\rho/\alpha_*}\), since \(L\ge(\rho-o(1))\log N\). These implications do not give sublinear \(C(N)\) or an upper bound for actual native Wieferich growth. The arbitrary ordinary full-wild private-owner branch remains uncontrolled.
+
+## 4. Capacity-weighted target diversity and prime transversals
+
+The sharper capacity can also be combined with the native truncation argument, rather than using merely the number of distinct orders. This section uses the same named checked abc input as §3.
+
+First, for any prime transversal of size \(r_N=o(\sqrt L\log L\sqrt{L_2(L)})\) hitting every native order, (10) in its enhanced-scale version from (14) gives
+\[
+                   \liminf\frac{r_N\sum_{p\in\mathcal W(N)}\log p/q_p}{L}
+                                \ge1.
+\]
+Since (11) bounds each distinct order's actual mass by \((\alpha_*+o(1))/L_2(q)\), one obtains
+\[
+ \boxed{\displaystyle
+      \liminf\frac{r_N\sum_{q\in\mathcal D(N)}1/L_2(q)}{L}
+                              \ge1/\alpha_* ,\qquad
+      \liminf\frac{r_N K(N)}{L\,L_2(K(N))}\ge1/\alpha_* .}             \tag{18}
+\]
+For the first inequality use the bound \((\alpha_*+\epsilon)/L_2(q)\) above a fixed threshold; the finitely many smaller orders have total log mass bounded independently of \(N\) by (6), and \(r_N=o(L)\). Then take \(\epsilon\downarrow0\). For the second, among \(K\) distinct positive orders at most \(\sqrt K\) are at most \(\sqrt K\); all others have \(L_2(q)\ge L_2(K)+O(1)\), so their combined sum is at most \((1+o(1))K/L_2(K)\). The small orders contribute negligibly by positive truncation of \(L_2\). In particular a transversal of fixed size \(r\), even with varying prime identities, forces \(K\ge(1/(\alpha_* r)-o(1))L L_2(L)\); here \(L_2(K)\sim L_2(L)\) on any potential contradicting subsequence by (16).
+
+For the grouped form define
+\[
+   \Psi_N=\min_{\sigma(q)\mid q,\ \sigma(q)\ {\rm prime}}
+            \sum_\ell\sqrt{\sum_{q\in\mathcal D(N):\sigma(q)=\ell}
+                                             \frac1{L_2(q)}} .
+\]
+Then for every subsequence (1) and fixed \(\eta_1,\eta_2>0\) with \(\eta_1+\eta_2<1\), eventual badness requires
+\[
+ \boxed{\displaystyle
+  \liminf\left[
+       \frac{\sqrt{\alpha_*}\Psi_N}{\sqrt L}
+       +\frac{4\sqrt{\alpha_*}}{3\eta_2}
+           \frac{\Psi_N\sqrt{L_2(R(N))}}
+                    {\sqrt L\log L\sqrt{L_2(L)}}
+        \right]\ge\sqrt{1-\eta_1-\eta_2}.}                           \tag{19}
+\]
+To prove this, retain native orders \(q\le Q=\min(N,\max(3,\lceil R/\eta_1\rceil))\). If \(Q=N\), the omitted native primes have \(q_p>N\), hence compatible periods at least \(q_p>N\), and are private on the anchored prefix of length \(M\le N\); they are charged only to \(C(N)/M\). Otherwise their reciprocal sum is at most \(R/Q\le\eta_1\) for large \(R\). In either case the omitted native primes cost at most \(\eta_1\) in the reciprocal part of the count. Here \(R\to\infty\) follows from (13).
+
+Restrict a minimizing assignment for \(\Psi_N\) to the retained orders. At least one \(q\le Q\) is in each nonempty group; hence the number of its assigned roots, and a fortiori the count \(B'\) of those roots that belong to the actual ordinary target-Wieferich set, is at most \(\Psi_N\sqrt{L_2(Q)}\le(1+o(1))\Psi_N\sqrt{L_2(R)}\). Use monotonic positive truncation for \(L_2\) below its large-argument definition. The retained actual height functional satisfies
+\[
+                  J_{\rm retained}^{\rm ht}
+                        \le\sqrt{\alpha_*+\epsilon}\,\Psi_N+
+                                       O_{A,B,\epsilon}(1)
+\]
+uniformly for each fixed \(\epsilon>0\). To verify this, use (11) for all but a fixed finite set of orders; their weights \(A_N(q)\) are at most \((\alpha_*+\epsilon)/L_2(q)\). The remaining orders have bounded capacity (6), and the sum of square roots of their masses is bounded independently of assignments and \(N\); subadditivity splits these two contributions.
+
+Use the augmented actual-height construction of §3.2 on the retained native assignment with parameter \(\eta_2\), so \(U=\max(3,\lceil B'/\eta_2+L^{1/4}\rceil)\). An ordinary root whose target order is shared with an omitted native order is assigned in the ordinary-root inventory independently, as allowed in §2. Native and root primes remain disjoint; omitted native owners still have the separate upper cost \(\eta_1\) or private count. If (19) fails, take a further subsequence on which its normalized expression is bounded with strict slack, and the nonnegative normalized retained height sum and root count have convergent subsubsequences. The preceding bounds and the additional-root grouping estimate (12), with \(\theta=0\), imply that the limsup augmented actual-height cost divided by \(\sqrt L\) is at most the alleged value in braces in (19), up to an arbitrarily small norm coefficient error \(\epsilon\). The same two cases of a zero or positive normalized root count as in §3.2 apply. The base cutoff \(U=O(\sqrt L\log L\sqrt{L_2(L)})\) has log cost \(o(L)\). Choose the fixed reciprocal-budget parameter \(\delta<1-\eta_1-\eta_2\) sufficiently close to that endpoint and \(\epsilon\) small. Then the anchor has \(\log H\le\tau L\) for fixed \(\tau<1\), and the phase count becomes \(D/M\le S_u(U)+\delta+\eta_1+\eta_2+C(N)/M=\delta+\eta_1+\eta_2+o(1)<1\), contradicting eventual badness. This proves (19).
+
+In particular if \(L_2(R)=o((\log L)^2L_2(L))\), then
+\[
+                             \liminf \Psi_N/\sqrt L\ge1/\sqrt{\alpha_*}.
+                                                                      \tag{20}
+\]
+Indeed on a contradicting subsequence \(\Psi_N/\sqrt L\) is bounded, so the second term in (19) vanishes; choose \(\eta_1,\eta_2\) small. This applies in particular along every power-sublinear owner subsequence \(C(N)\le N^{1-\rho+o(1)}\), since then \(L\ge(\rho-o(1))\log N\) and \(L_2(R)\le\log\log N\sim\log L\). Conversely, if \(\Psi_N=o(\sqrt L)\), letting \(\eta_1\downarrow0\) and optimizing at \(\eta_2=2/3\) gives
+\[
+ \boxed{\displaystyle
+   \liminf\frac{\Psi_N\sqrt{L_2(R(N))}}
+                    {\sqrt L\log L\sqrt{L_2(L)}}
+                             \ge1/\sqrt{12\alpha_*}.}                \tag{21}
+\]
+Equivalently the low grouped weighted-diversity regime requires \(\log\log R(N)\ge(1/(12\alpha_*)-o(1))L(\log L)^2L_2(L)/\Psi_N^2\). Neither the deficiency premise nor an upper bound that would contradict this doubly exponential requirement is established here.
