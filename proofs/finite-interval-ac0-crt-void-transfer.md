@@ -1287,3 +1287,48 @@ The exact congruence \(a^{Mu}=v\bmod p^e\) then has one core residue modulo \(T_
 ### 19.2. Simultaneous varying square depths without a depth penalty
 
 The square-only refinement with the unmultiplied threshold actually holds simultaneously for **all** depths \(e\ge2\), including varying e. Indeed in each fixed pair of log-prime and true-period bins, count a prime p just once if there is any eligible depth e in that bin with the unmultiplied marker condition (whether the marker is tested modulo p or modulo \(p^e\)). The latter tests imply the corresponding nonzero marker congruence modulo p, so the same product and distinct-prime bound applies to their union. For this prime choose the smallest eligible depth in the bin. Every higher depth contact lies in the unique core phase at this smallest depth, since reduction of the congruence from higher to lower powers gives that phase. Its period belongs to the given bin, hence the **whole** union at this p in the bin has at most the same \(O(1+S/T_e)\) actual row count. Summation over the log-prime and true-period bins gives \(O(E S)\) as before, without an additional sum over depths. This observation gives the simultaneous union bound for the unmultiplied threshold; the factor-e enlargement in §19.1 remains a fixed-depth assertion unless an additional summable depth weighting is used.
+
+## 20. The logarithmic exponent-two tame horizon for almost-prime compressed ranks
+
+The lower-factor-count tail in §17 can reach the endpoint \(\delta=1\) in its logarithmic saving, using a slightly smaller sifting height and paying an explicitly controlled error for the number of small-factor components. Keep its fixed seed, small anchor, and same residual-index menus, including all h under named Dedekind ERH. This again concerns the high tail \(b>D\), not unrestricted low-rank records outside the selected void. The extra result is unconditional for the dense \(K\le J\) menu and conditional on exactly the stated ERH for the extra polynomial/sparse menus.
+
+Fix \(0<\eta<1\) and let \(\epsilon>0\) be a sufficiently small fixed constant depending on the strict margins of the chosen menus. For large b put
+\[
+ z(b)=\exp\left(\epsilon\frac{\log b}{\log\log b}\right),
+ \qquad \Omega_{\le z(b)}(b)\le \eta\log\log b,\qquad
+ \xi=1-\eta(1-\log\eta)>0.
+\]
+The actual high tail under this condition has dyadic weighted count
+\[
+ N(B)\ll \frac{G B(\log t)^{1-\eta}}{t^{1+\xi}}+B^{1-\kappa},
+ \qquad t=\log B,\quad G=J\ {\rm or}\ 1+J+t_0
+                                                                    \tag{20a}
+\]
+with fixed \(\kappa>0\). Indeed for \(B<b\le2B\) take the common lower sifting limit \(z_B=\exp(\epsilon t/\log t)\), and s the full \(z_B\)-smooth part of b. The actual condition bounds \(\Omega(s)\le\eta\log t+O(1)\), so \(s\le B^{\epsilon\eta+o(1)}\) and the number of possible s is at most this. Now \(b/s=B^{1-O(\epsilon)}\) and the sifting height is subpower on the complementary variable. Equation (17a) is valid even when s shares K. All lower-sieve and split-prime main terms in §17.2 are therefore unchanged except for this \(z_B\) and the new truncated harmonic s-sum. For \(y=\eta\), the same Euler-product Rankin estimate gives
+\[
+ \sum_{\substack{s\ z_B{\rm -smooth}\\\Omega(s)\le\eta\log t+O(1)}}
+          \frac{f(s)^2}{s}
+ \ll_{\eta,\epsilon}
+ t^{\eta(1-\log\eta)}(\log t)^{-\eta},
+\]
+since \(\log\log z_B=\log t-\log\log t+O(1)\). Multiply this by \(B G/(t\log z_B)\). The total split-prime error exponent under ERH is at most \(1/2+3\tau/2+\sigma+\epsilon\eta+o(1)\) for the dense polynomial menu, and \(1/2+t'/2+\rho'+\sigma+\epsilon\eta+o(1)\) for a sparse menu of parameters \(t',\rho'\) as in §11.1. Choose \(\epsilon,\sigma\) sufficiently small for every strict margin. In the unconditional dense \(K\le J\) menu, the usual two-form sieve error similarly remains power-saving after summing \(B^{\epsilon\eta+o(1)}\) choices, because \(B/s\) is a fixed power of B up to constants. This establishes (20a); the fixed h-sum is not assumed.
+
+By direct dyadic integration from \(D\) the high tail harmonic cost is \(O(G L^{-\alpha\xi}(\log L)^{1-\eta})\), negligible relative to the actual small-anchor void. Set
+\[
+       B_{\max}=\frac{E S(\log S)^{1+\xi}}
+                      {G(\log\log S)^{1-\eta}},
+       \qquad E=\exp(-C_1W)
+\]
+as in §17.3, with \(C_1>C_*\). The endpoint count of actual phase records through \(B_{\max}\) is \(O(ES+B_{\max}^{1-\kappa})\), using geometric dyadic summation as before. The exact core count \(1+S/b\) therefore removes the whole high tail under the new condition at negligible cost on those same actual rows, including native tame squares, without a square-lift hypothesis. The original scale horizon is \(X(\log X)^{1+\xi-o(1)}\).
+
+There is a particularly clean critical corollary for a fixed integer \(J_0\ge0\). Require at most \(J_0\) prime factors **with multiplicity** below \(b^\epsilon\), with \(\epsilon>0\) sufficiently small. This includes all prime or fixed-almost-prime compressed ranks, but is not confined to them. In a dyad use \(z_B=B^\epsilon\), so \(s\le B^{\epsilon J_0}\), with at most that many choices. The sifting height is now a small fixed power of B; choose \(\epsilon\) small relative to the sieve level \(\sigma\) so the fundamental-lemma upper constant is bounded and the two-form analogue also holds. The truncated s sum is
+\[
+             \sum_{\Omega(s)\le J_0,\ s\ z_B{\rm -smooth}}
+                       f(s)^2/s \ll_{J_0} (1+\log t)^{J_0}.
+\]
+For example expand over ordered prime factors with multiplicity and bound the local weight by a fixed multiplier times the product of \(1/q\) (for repeated primes this only enlarges \(f(s)^2\)); summing over at most \(J_0\) factors gives the displayed estimate. Taking \(\epsilon J_0\) small enough for the Chebotarev or elementary sieve error margin, the dyadic bound is \(O(G B(1+\log t)^{J_0}/t^2+B^{1-\kappa})\). The harmonic tail is \(O(G(1+U)^{J_0}/L^\alpha)\), again negligible. The same actual row subtraction now reaches
+\[
+      B_{\max}=\frac{E S(\log S)^2}{G(1+\log\log S)^{J_0}}
+                =X(\log X)^{2-o(1)}.                            \tag{20b}
+\]
+Every compatible high tame contact of the stated index menus with that bounded small-factor count is removed on the same actual small-anchor void rows, including native square owners. For \(J_0=0\) the component s is 1. The extra statement (20b) is not a full near-quadratic prime-height theorem, and it does not control all b of typical small-factor count or unrestricted high indices. No fixed-shift solution follows.
