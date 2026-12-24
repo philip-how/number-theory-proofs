@@ -619,3 +619,61 @@ The parameter range is genuinely beyond the unrestricted \(\tau_0<1/3\): for any
 
 For the fixed independent coprime shifts of §9, use \(v=-c/a^{n_0}\) instead. Any one nonzero rational-prime valuation \(w\) of v gives the same rank-one degree lower bound with constant \(1/(2|w|)\), by the rational cyclotomic radical denominator argument. The logarithmic root-discriminant bound follows from the fixed-base superfield as in §9, and all count and simultaneous-transfer arguments are unchanged.
 
+## 12. Tunable small anchors and near-endpoint simultaneous ordinary-square screens
+
+For the general independent fixed shift and seed of §9, the bounded-independence transfer also admits a tunable anchor on which the **entire fixed finite compressed-residual-index menu** is avoided, yet the simultaneous ordinary-square screens extend almost to the Kummer support endpoint measured in the actual core interval length. No assertion about unrestricted large square owners is made.
+
+Fix \(0<\alpha<1/3\), a finite set \(\mathcal K\) of positive residual indices, a fixed \(0<\eta_0<1\), and a function \(f(U)\to\infty\) with \(f(U)=o(\log U)\). For example one may use \(f(U)=\sqrt{\log U}\). Put
+\[
+ L=\log X,\quad U=\log L,\quad
+ P_0=\lfloor\exp(U/f(U))\rfloor,\quad t_0=\log P_0,\quad
+ M=\operatorname{lcm}(1,\ldots,P_0)^2,\quad D=\exp(L^\alpha).
+\]
+Take the actual consecutive interval in \(u\) defined by \(n=n_0+Mu\in[X,2X]\), of length \(S=X/M+O(1)\). Write \(d,h,r,K\) for the actual order, anchor gcd, compressed order and compressed residual index from §9. There is a fixed constant \(C_*>0\), depending on the fixed data and menu but not on \(X\), such that for \(C_1>C_*\) fixed and \(E=\exp(-C_1 f(U))\), a proportion at least \(\exp(-O(f(U)))\) of this actual anchored interval simultaneously has:
+
+1. No soluble tame phase with \(p>P_0,\ r\le D,\ K\in\mathcal K\).
+2. No ordinary square owner at a prime \(p\le Y\), or of true square period \(p\,\operatorname{ord}_p(a)\le Z\), where
+\[
+       Y=E S\log S\,t_0,\qquad
+       Z=(E S\log S)^{5/3}t_0.                                  \tag{19}
+\]
+
+The statement is unconditional, using the already established [uniform Kummer prime-support sieve](uniform-kummer-prime-support-menus.md) in its effective unconditional form for the extra factors \(t_0\). Without that additional sieve input, the same argument proves \(Y=E S\log S\), \(Z=(E S\log S)^{5/3}\) using only prime counting and the rank-two marker bound in the present note. In terms of the core length the stronger endpoints in (19) are \(Y=S\log S(\log\log S)^{1-o(1)}\) and \(Z=(S\log S)^{5/3}(\log\log S)^{1-o(1)}\); here \(S=X^{1-o(1)}\), but \(Y=o(X)\) because of the actual large anchor. Thus the prime cutoff is superlinear in \(S\), not in the original exponent scale \(X\).
+
+Under the named Dedekind ERH of §9.1, if the fixed menu includes its fixed \(K_0\), the actual reciprocal intensity of the entire avoided tame menu tends to infinity, in fact it is \(\gg f(U)\). ERH is needed only for this additional lower-intensity assertion, not for the stated avoidance endpoints.
+
+**Tunable anchor and the void.** We have \(t_0\sim U/f(U)\), \(P_0=L^{o(1)}\), \(\log M=O(P_0)=o(L)\), \(\log S\sim L\), \(\log\log S\sim U\). The fixed \(K\)-menu has rough compressed ranks automatically once \(P_0>\max\mathcal K\), by the saturation argument of §9. Its reciprocal weights and full CRT void proof are exactly §§2–3 and 9 with
+\[
+ R=1+\log\log D/t_0=O(f(U)),\qquad R^2/P_0=o(1).
+\]
+The retained good list G has \(\beta_G\ge\exp(-C R)\), and including the trimmed records costs \(o(1)\) conditionally as in §2. The degree of the circuit and the error \(O(D^{-1})\) of §1 are valid unchanged: for any fixed \(\alpha<\alpha'<1/3\), \(\log D\le(\log S)^{\alpha'}\) eventually. Thus the actual full tame void proportion is \((1-o(1))\beta_G\).
+
+All ordinary squares with \(p\le X^{1-\eta_0}\) can first be removed from that void at cost \(o(\beta_G)\), by the same §5 and §9 conditional argument. More explicitly its reciprocal weight is \(O(1/t_0)\), divisor inflation now \(O(R/P_0)=o(1)\), and there are \(O(X^{1-\eta_0})\) phase records. The errors in (5) summed over these records are \(O(D^{-1}/t_0)+X^{-\eta_0+o(1)}=o(\beta_G)\), since \(S=X^{1-o(1)}\), \(R=O(f(U))\), and \(f(U)=o(\log U)\). After this removal, the full tame void still has at least \(\exp(-C_* f(U))\) proportion for a fixed sufficiently large \(C_*\). The small-prime seed screen remains exact as in §9.
+
+**Possible first-level support above the ordinary screening range.** Every actual exponent on the anchor has the same residue \(n_0\) modulo every auxiliary prime \(\ell\le P_0\). For \(V\ge S^{1/3}\), we have \(P_0\le(\log V)^{\eta_1}\) eventually for any fixed \(\eta_1>0\), since \(\log P_0\sim U/f(U)\) and \(\log V\gg L\). Use \(\eta_1\) smaller than the effective exponent in the cited unconditional Kummer support sieve, restricted to auxiliary primes up to \(P_0\). Its proof with this smaller range gives \(O_{a,c}(V/(\log V\,t_0))\) possible tame supporting primes on \(V<p\le2V\): throughout the selected auxiliary range the exponent projection has size one, so its Selberg denominator is \(\gg\log P_0\), using the same Euler-product truncation and the same uniform error bound as in that proof. This concerns all possible first-level prime divisors of the entire anchor, with no restriction to \(\mathcal K\) and no assumption on the actual wild lift. All actual square owners are in this supporting set.
+
+By (19), \(Y/S=E\log S\,t_0\to\infty\), \(\log Y\sim\log S\), and \(Y>X^{1-\eta_0}\) for large X. Summing the dyadic support estimate above \(\sqrt Y\) and adding at most \(O(\sqrt Y)=o(E S)\) smaller primes, the number of distinct supported primes up to \(Y\) is
+\[
+                          O_{a,c}(Y/(\log Y\,t_0))=O(E S).
+\]
+The support sieve is applied only on dyads with lower endpoint at least a constant times \(\sqrt Y\ge S^{1/3}\). For the remaining primes \(p>Y\) whose true square period \(pd\le Z\), necessarily
+\[
+                    d\le Z/Y=(E S\log S)^{2/3}.
+\]
+Every actual tame contact implies \(-c\in\langle a\bmod p\rangle\). The elementary rank-two collision product of §9 therefore bounds the log mass of the distinct possible primes here by \(O_{a,c}((Z/Y)^{3/2})=O_{a,c}(E S\log S)\). Each prime exceeds \(Y\) and hence costs \(\gg\log S\), so there are \(O_{a,c}(E S)\) such primes. This also demonstrates explicitly the balance between the prime cutoff and the true-lifted-period cutoff.
+
+**Direct actual square incidence count.** For every remaining ordinary prime \(p>X^{1-\eta_0}\) with a soluble square phase, that phase on \(u\) is one residue class of period \(pr\) (since \(p\nmid M\)); its actual number of hits in the length-S interval is at most \(1+S/(pr)\). The two preceding counts give total \(O(E S)\) for the rounding terms for all newly removed ordinary phases in (19). For the recurring part, use \(r\gg_{a,c,n_0}\log p\) from the marker \((-c)^r-a^{n_0r}\ne0\) as in §9. Summing even over all primes \(p>X^{1-\eta_0}\) gives
+\[
+        S\sum_{p>X^{1-\eta_0}}\frac1{pr}
+                         \ll_{a,c,n_0,\eta_0} S/\log X .
+\]
+Thus the actual number of rows removed is \(O(E S+S/\log X)\); no conditional model or transfer error is charged to these high private phases. This is \(o(S\exp(-C_* f(U)))\) since \(C_1>C_*\) and \(f(U)=o(\log U)\). Subtract from the earlier actual tame void after small-prime square removal to obtain the assertion. For the baseline endpoints without the Kummer sieve, use the prime number theorem instead for the low prime count, retaining the same balance \(Z/Y=(E S\log S)^{2/3}\).
+
+Finally, on this anchor \(\log M\gg P_0\) by the prime number theorem, while \(\log(Y/S)=O(U)\) and \(P_0\gg U\); hence \(Y=o(X)\). The expression of (19) in terms of \(\log\log S\) follows from \(E=U^{-o(1)}\) and \(t_0\sim U/f(U)=U^{1-o(1)}\).
+
+**Intensity under ERH.** The proof of the generic seed of §9.1 with its fixed \(K_0\) works for this \(P_0\) as well. Indeed throughout the dyads \(B<r\le2B\) with \(t=\log B\ge t_0(\log t_0)^2\), its stated lower-sieve parameter \(t/t_0\to\infty\), its uniform split-prime error bounds and all three Hooley deletion ratios are unchanged as \(t_0\to\infty\). Retained actual primes furnish exact \(h=1,i=K_0\) and ord both equal to r. Sum their weights over the full dyads up to \(D\) to obtain
+\[
+   \gg \frac1{t_0}\int_{t_0(\log t_0)^2}^{\log D}\frac{dt}{t}
+       \asymp U/t_0\asymp f(U)\longrightarrow\infty,
+\]
+since the logarithm of the lower endpoint is \(O(\log U)=o(U)\). This is compatible with the actual complete tame void and the enlarged ordinary square screens proved above. The high branch outside both endpoints (19), and native nonordinary square owners not in the selected tame menu, are not excluded.
