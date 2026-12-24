@@ -436,3 +436,32 @@ Summing the reciprocal mass of these actual phase records over full dyads within
        \asymp \frac{U}{t_0}\longrightarrow\infty .
 \]
 Indeed \(\log D=(\log X)^\alpha\), \(\log\log D=\alpha U\), and the logarithm of the lower endpoint is \(O(\log t_0)=o(U)\). The void theorem of §9 therefore avoids the entire selected actual tame list at genuinely unbounded harmonic intensity for any fixed independent shift under the named ERH. There is no corresponding intensity assertion here on the much larger anchor of its unconditional logarithmic-power \(K\)-menu, whose \(\log P_0\) is on the scale \(U\). The square removal remains limited to (15) and unrestricted large private square contacts remain open.
+
+
+## 10. Further polynomial-index improvement to \(0<\tau<1/3\)
+
+The full conclusion of §7.4, including all nonrough compressed ranks, holds for every \(0<\tau<1/3\). No new splitting-field estimate is needed: use (13) even for the large-prime-divisor contribution to the dependency graph rather than its former elementary substitute.
+
+Fix \(\sigma>0\) small enough and fixed \(0<\kappa<\kappa_0<(1-3\tau)/2-\sigma\), and increase the anchor exponent A in \(P_0=\lfloor U^A\rfloor\) as necessary below. The proof of (13) was uniform for all squarefree rough \(g\le2B\), with no condition relating g and \(B^\kappa\). The same is true of the nonrough-rank bound in §7.3, which has a smaller main-term coefficient since \(t_0/\sqrt{P_0}=o(1)\) and no sieve error sum. Hence both bounds are valid at \(g=q\) even when \(q>B^\kappa\). For this large-q branch, sum dyads \(q/2\le B<q^{1/\kappa}\): the main terms contribute \(O(U/q)\) and the power-error sum \(O(q^{-\kappa_0})\). For the small-q branch the same bound as in §7.4 gives \(O(U/q)\). Consequently
+\[
+ m_q^{\rm lg}\ll U/q+q^{-\kappa_0},\quad
+ m_q^{\rm sm}\ll U/q,\qquad
+ \sum_{q>P_0}m_q^{\rm lg}\ll_\kappa U .
+\]
+The last inequality is still the simple per-record bound of \(O_\kappa(1)\) prime divisors \(q>B^\kappa\). Thus the weighted neighborhood sum is
+\[
+ \sum_{q>P_0}m_q^2\ll U^2/P_0+ UP_0^{-\kappa_0}=o(1)
+\]
+for fixed sufficiently large A. The total harmonic weight is \(O(U)\) from (13) at \(g=1\); the nonrough contribution is \(O(Ut_0/\sqrt{P_0})+o(1)=o(1)\) by §7.3. Trim rough records and apply LLL to G as before, giving CRT void at least \(\exp(-O(U))\).
+
+The conditional product expansion of §7.4 now has local weights
+\(a_q=\exp(4m_q^G)-1\ll U/q+q^{-\kappa_0}\). For \(g\le B^\kappa\), summing (13) over \(B\ge g^{1/\kappa}\) absorbs the errors into \(O(U f(g)^2/g)\), since \(\kappa_0/\kappa>1\). The small-divisor expansion costs \(O(U^2/P_0+U/P_0^{\kappa_0})=o(1)\). For \(g>B^\kappa\), fix \(0<s<\min(\kappa_0,1)\) and use exactly the per-record Rankin bound of §7.4 with \(\kappa_0\) in place of \(\Delta\): its product logarithm is at most
+\[
+ O\left(\frac{\log(2B)}{t_0}
+                (U/P_0^{1-s}+P_0^{-(\kappa_0-s)})\right)=o(\log B).
+\]
+The aggregate large-divisor cost is \(O(U P_0^{-\kappa s/2})=o(1)\); choose A with \(A(1-s)>1\), \(A\kappa s/2>1\), \(A\kappa_0>1\), and \(A>2\). This includes the trimmed rough records and all nonrough records. Their total conditional cost remains \(o(1)\), proving the same full CRT void. Transfer to the actual interval and simultaneous ordinary ranges (6) are unchanged. In §8's auxiliary-family estimate one may now replace \(\Delta\) by \(\kappa_0\); all selected-divisor applications there continue to apply.
+
+Thus under the same named Dedekind ERH, for every fixed \(0<\tau<1/3,\ 0<\alpha<1/3\), an actual proportion \(\exp(-O(\log\log X))\) on the anchor \(M=\operatorname{lcm}(1,\ldots,\lfloor(\log\log X)^A\rfloor)^2\) avoids all tame contacts of both signs with \(b\le\exp((\log X)^\alpha)\) and \(K\le b^\tau\), without roughness, target-order or individual h/i restrictions, simultaneously with (6) and the auxiliary families of §8. The harmonic intensity is still unbounded by the same seed under ERH. The larger \(K>b^\tau\) class and unrestricted high-prime singleton owners remain outside the theorem.
+
+The same improvement applies to the general fixed independent shifts of §9, with their squarefree seed anchor and the corresponding ordinary ranges (15). In fact its proof changes only the fixed constant in (13), by the determinant-based degree estimate (16) and the root-discriminant bound of §9. The large-q aggregation, nonrough saturation and Rankin estimate use only (13), bounded record multiplicity, and the unchanged rough divisor weights of the ordinary contacts. No unbounded actual harmonic intensity is asserted for an arbitrary shift.
