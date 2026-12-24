@@ -1770,3 +1770,84 @@ For comparison, the earlier unrestricted conditional ordinary endpoint has count
 Every ordinary square owner \(p>P_0\) has true period \(T=pd\). On the common anchor \(n\equiv-s_0\bmod M\), write \(h'=(d,M)\) and \(b'=\operatorname{ord}_p(-2^{s_0}c)\); the anchor shift \(s_0\) need not equal the link s selected in (115). For a compatible phase we have \(b'\mid d/h'\), and \(p\nmid M\). Thus its compressed true period is \(T/h'\ge p b'\), and its normalized integer recurrence cost is at most a constant times \(1/(p b')\). The elementary target-order reciprocal estimate (42) for the fixed base \(-2^{s_0}c\) bounds the sum above \(P_0/2\) by a negative power of \(P_0\). This is valid for either \(s_0=0,1\), by the same marker proof. The additional one per compatible phase is \(o(Z)\) by (114) at \(U=o(Z^{1/\sigma_*})\).
 
 For either prime-constrained family, reduced classes at \(p\le X^\eta\) for fixed \(\eta<1/2\) use the same Dirichlet-GRH AP estimate as in §19. There are at most \(X^\eta\) such primes, so their absolute errors are \(o(S_j)\). The normalized main weights are at most \(1/\varphi(T/h')\ll\log\log(3p)/(pb')\), still a summable tail by (42). Nonreduced classes cost at most one prime. At \(p>X^\eta\) the raw recurrence bound above gains a power of X by (42), absorbing \(S/S_j\ll L\); the endpoint is already \(o(S_j)\) for every height. The same argument with \(M=1\) and lower cutoff \(B(X)\to\infty\) gives the unanchored integer and prime variants (there one may also use Brun--Titchmarsh for the low primes). Taking the union over the finitely many links and signs proves the stated simultaneous screens. This remains a partial true-period result and does not exclude unrestricted fixed-shift square owners.
+
+
+## 21. Direct elimination of every nontrivial ordinary linked drop on high-roughness rows
+
+The large-drop argument admits a stronger form when the drop is bounded below relative to the actual row scale instead of the owner height. In particular, increasing the lower-sieve level in the earlier [dense dual-rough construction](shifted-dual-rough-linked-order-dense-squares.md) lets us screen **every nontrivial linked drop** of ordinary owners on genuine rows, rather than prescribe an index, a small-drop menu, or a factorization condition on that drop. Only the specified new large-owner period range uses named Dedekind ERH, not the row construction.
+
+### 1. A row-scale deletion applicable inside any dense family
+
+Let \(L=\log X\), let \(S=X^{1-o(1)}\) with \(0<S\le 2X\), and fix \(1/5<\epsilon<1/2\). Set \(H=X^\epsilon\). On \(X\le n\le2X\) the number of integer rows admitting an actual **ordinary square** owner of either of \(2^n\pm3\), with at least one of the large linked drops
+\[
+  e_s=\gcd(d,n+s)=d/\operatorname{ord}_p(-2^sc)\ge H,\quad s=0\text{ or }1,
+\]
+and with true period
+\[
+               pd\le U=o(S^{11/6}H^{1/3}L^{7/6}),                   \tag{120}
+\]
+is \(o(S)\). This is an unconditional-in-the-shape assertion under the named ERH of §20, with no condition on the residual index i, the prime height p, or the factorization of \(e_s\). Since this is an upper bound on all integer rows, it applies inside any selected family of cardinality \(\gg S\).
+
+**Proof.** Put
+\[
+ Q_*=(S H/L)^{1/3},\qquad R_*=(S/(L H^2))^{1/3},\qquad H R_*=Q_*.
+\]
+Our strict margins on \(\epsilon\) ensure \(R_*\to\infty\), \(R_*\le H\) and \(R_*^2\le Q_*\) (indeed the latter two inequalities are equivalent to \(S/L\le H^5\)). Every actual drop \(e_s\ge H\) either has an integer divisor \(r\in[R_*,Q_*]\) or has a prime factor \(>Q_*\), by the same greedy product argument as in §20. The second alternative has \(e_s>Q_*\).
+
+Here \(p> d\ge e_s\ge H\), so for every relevant prime-height dyad \(P\le p<2P\) one has \(t=\log P\asymp_\epsilon L\), uniformly when \(U\) satisfies (120), a polynomial-size horizon. The divisor branch forces splitting in the rank-one target field \(F_r\) of §20. The uniform smoothed ERH split count there applies to every r in the indicated range: \(\log r=O(\log P)\) since \(P\ge H/2\) and \(Q_*=X^{O(1)}\); if \(r\ge2P\) there is no compatible prime in the dyad. Its sum over the possible **integer** divisors r gives
+\[
+                            O(P/(R_* L)+\sqrt P Q_*).
+\]
+Independently, the actual target order satisfies \(b_s=d/e_s\le U/(PH)\). The nonzero target marker product therefore bounds these primes by \(O(U^2/(P^2 H^2 L))\). Combine the two estimates, using
+\(\min(A+B,C)\le \min(A,C)+\min(B,C)\).
+The first geometric sum balances \(P/(R_* L)\) against \(U^2/(P^2H^2 L)\); the second balances \(\sqrt P Q_*\) against the same marker bound. They give, respectively,
+\[
+   O\left(\frac{(U/(H R_*))^{2/3}}{L}\right),\qquad
+   O\left(U^{2/5}Q_*^{4/5}H^{-2/5}L^{-1/5}\right).                 \tag{121}
+\]
+These estimates remain valid if a pivot falls outside the actual allowed height range, since extending the geometric sums only enlarges them.
+
+For the large-prime-factor alternative \(e_s>Q_*\) use \(b_s\le U/(P Q_*)\) and the trivially available prime bound \(P/\log P\). The same geometric balance gives
+\[
+                           O((U/Q_*)^{2/3}/L).                    \tag{122}
+\]
+At \(U_0=(S L)^{3/2}Q_*=S^{11/6}H^{1/3}L^{7/6}\), all three upper bounds (121)–(122) equal \(O(S)\), using \(H R_*=Q_*\) and \(Q_*^3=S H/L\). Thus \(U=o(U_0)\) gives \(o(S)\) candidate **primes**, for both alternatives, regardless of whether their square phase actually exists. If \(U<H\) there are no candidates and the assertion is trivial.
+
+For each actual ordinary square owner its row phase modulo \(pd\) is unique for the chosen sign. The raw recurrence contribution to the number of rows is bounded by \(O(X\sum_{p>H}1/(pd))\). Since \(d\ge\operatorname{ord}_p(-c)\), the elementary target-order bound (42) gives \(O(XH^{-1/2}/\log H)=o(S)\) (the same argument works for either fixed sign, with \(-c\) in place of \(-2c\)). The remaining at most one row per prime costs \(o(S)\) by (121)–(122). The finite union over both chosen links and signs only multiplies constants. This proves (120).
+
+### 2. A dense family in which every nontrivial linked drop satisfies the lower bound
+
+Take any fixed \(1/5<\epsilon<1/4.3\), for example \(\epsilon=.22\). Put
+\[
+ P_0=\lfloor c_0\log\log L\rfloor,\quad
+ M_0=\operatorname{lcm}(1,\ldots,P_0)^2,\quad z=X^\epsilon,\quad
+ V_z=\prod_{\substack{3\le \ell<z,\ \ell\ \mathrm{prime}\\\ell\nmid M_0}}
+                                  (1-2/\ell),\quad S=(X/M_0)V_z ,
+\]
+with fixed small \(c_0>0\) as in the [earlier dual-rough construction](shifted-dual-rough-linked-order-dense-squares.md). In particular \(M_0=(\log L)^{2c_0+o(1)}\) and \(S=X L^{-2+o(1)}\).
+
+We can now take this larger power-roughness \(z\) while retaining a fixed positive fraction of S genuine rows \(n\equiv1\bmod M_0\) with \(n,n+1\) squarefree and no odd prime factor less than z (in either neighbor). Indeed write \(n=1+M_0u\) in the dyadic interval. For odd \(\ell\nmid M_0\) the two forbidden residues of u are distinct; for \(\ell\mid M_0\) both neighbors already have the safe residues 1 and 2. The prime 2 divides \(M_0\) to exponent at least 2, so \(n\) is odd and \(v_2(n+1)=1\). For squarefree moduli k supported on the sifted primes, the CRT remainder in the count of simultaneous forbidden residues is at most \(2^{\omega(k)}\).
+
+To enlarge the power-roughness in the lower bound, use the dimension-two Diamond–Halberstam–Richert lower sieve. The precise standard form is Theorem 9.1 of Diamond–Halberstam, as stated in [Franze–Kao, almost-prime values of reducible polynomials at prime arguments](https://arxiv.org/abs/1812.11280), equations (19)–(20): for sieve level \(D\), dimension 2, and ratio \(v=\log D/\log z\), the lower main term is the sifted product times \(f_2(v)-o(1)\), and the additive remainder is bounded by
+\[
+                   2\sum_{k<D,\ k\mid P(z)}4^{\omega(k)}|r_k|.
+\]
+The lower function is positive for \(v>\beta_2\); the published comparison table in [Franze, Sifting limits for the Lambda-square-Lambda-minus sieve](https://arxiv.org/abs/1012.3809), Table 1, gives the DHR parameter \(\beta_2=4.266\ldots<4.3\). Choose any fixed \(\tau\) with \(4.3\epsilon<\tau<1\), and use \(D=X^\tau\). The dimension bound is uniform in \(M_0\): the product of \((1-2/\ell)^{-1}\) over a prime range with \(\ell\nmid M_0\) is at most that over the full range \(\ell\ge3\), which satisfies the usual dimension-two inequality by Mertens with an absolute constant. Omitting primes only strengthens that inequality. Thus the \(o(1)\) in the lower main term is uniform here. The remainder is
+\[
+            O\left(\sum_{k<X^\tau}8^{\omega(k)}\right)
+                     \ll X^\tau(1+\log X)^7=o(S),
+\]
+by \(8^{\omega(k)}\le\tau_8(k)\) and the elementary divisor mean bound. Since \(\tau/\epsilon>4.3\), the lower sieve yields \(\gg_\epsilon S\) actual rows. Any nonsquarefree neighbor remaining has a prime square factor with prime at least z (the dyadic valuation already equals 0 or 1). The elementary union bound over such prime squares in either neighbor, on the full interval of integers, is \(O(X/z+\sqrt X)=o(S)\). This proves the larger-roughness row assertion unconditionally.
+
+All \(p\le P_0\) are non-owners on these rows, as in the previous construction: \(2^n\pm3\equiv2\pm3\bmod p^2\) for odd \(p\le P_0\), and the residues are \(5,-1\), squarefree; the prime 2 cannot divide the fixed values.
+
+We can retain the earlier unrestricted ordinary screens simultaneously. To apply the previous upper-phase sieve and its square-clearance proof, take a smaller fixed power \(z_1=X^{\epsilon_1}\) with \(\epsilon_1>0\) sufficiently small for that result. The stronger-roughness rows are a subset of those satisfying its weaker roughness condition in the same progression, and the two product normalizations \(S=(X/M_0)V_z\) and \(S_1=(X/M_0)V_{z_1}\) satisfy \(S_1\asymp_{\epsilon,\epsilon_1}S\) by Mertens (all primes dividing \(M_0\) are below both cutoffs eventually). The upper loss bounds \(o(S_1)\) for the specified ordinary-square ranges in Section 2 of the linked dual-rough note are therefore \(o(S)\) here. In particular the earlier unrestricted true-period horizon \(o((S\log S)^{5/3})\) unconditionally, or \(o((S\log S)^{16/9})\) under the named two-generator ERH, and the optional moderate-index horizon \(o((S\log S)^2)\), can still be imposed. This does not require using a large lower-sieve parameter also in the shorter upper-phase progressions.
+
+Now on these rows the identities \(e_0=\gcd(d,n)\), \(e_1=\gcd(d,n+1)\) show that **every** actual linked drop with \(e_0>1\) or \(e_1>2\) has at least one odd prime factor \(\ge z=H=X^\epsilon\). Apply (120) to delete the ordinary owners with either of these nontrivial drops. Under named ERH we are left with \(\gg S\) distinct actual rows on which
+\[
+ \text{any ordinary square owner with }pd\le o(S^{11/6}X^{\epsilon/3}L^{7/6})
+ \quad\text{must have}\quad e_0=1,\ \ e_1\in\{1,2\}.                \tag{123}
+\]
+This holds simultaneously for both signs of the same fixed shifted power, without assuming any factor-count property on the owner. The horizon in (123) is \(X^{11/6+\epsilon/3-o(1)}\) for a slowly decreasing little-oh factor, e.g. \(X^{1.9066\ldots-o(1)}\) at \(\epsilon=.22\). The elementary large-roughness construction is the reason **all** nontrivial drops meet the large-drop threshold here.
+
+We do not assert that either of n and \((n+1)/2\) can additionally be required to be prime at this large roughness level, nor that the fully primitive linked branch or the unrestricted common-Wieferich branch admits this new period cutoff. They remain genuine unresolved square-owner obstructions; no fixed-shift squarefree-infinitude solution is claimed.
