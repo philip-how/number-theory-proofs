@@ -351,6 +351,9 @@ Thus such a low-diversity native cover must include at least one internal ordina
 \]
 Likewise \( |\mathcal K|T_{\mathcal K}\ge((\log b)^{-1}-o(1))L\), because each term in (26) is at most \(T_{\mathcal K}\log b+O(1)\) and \(T_{\mathcal K}\to\infty\). These are necessary actual compressed-row incidence constraints. They do not give any unconditional stronger chain-length upper bound: the compressed phases can be large, and no pairwise distinctness of such phases has been proved. For completeness, the contribution of internal vertices \(p>P\) to the screening cost is \(O_{b,c,n_0}((N/P)^2)\), by grouping compressed phases \(k_p\le N/P\) as in (24); this may supplement (7) for a particular prefix and forest, but is not claimed to improve its leading universal constant.
 
+
+For an exact example of such a collision, take \(b=2,\ c=479,\ n_0=1\). The seed is \(481=13\cdot37\). Both primes 7 and 3 are native ordinary, and for \(u=-479/2\) one has \(u\equiv30\bmod49\) of order 3 and \(u\equiv8\bmod9\) of order 2. Their actual square contacts include \(2^8+479=735=7^2\cdot15\) and \(2^4+479=495=3^2\cdot55\), respectively. Thus \(7\to3\to2\) is an actual prime-target chain, yet the two internal vertices have the same first compressed phase \(k_p=1\), at the row \(2^2+479=483=3\cdot7\cdot23\). It is therefore essential not to assume distinct compressed phases even on a consecutive prime-target chain.
+
 ### 5.4 Additional sublinear owner inventories
 
 The least positive tame phase \(k_p\) can be defined for any actual owner, irrespective of its order type, as the least positive \(k\) with \(b^k\equiv u\bmod p\) (if the residue phase is zero use \(k_p=d_b(p)\)). This is defined because an actual contact gives \(u\in\langle b\bmod p\rangle\), and always \(p\mid b^{n_0+k_p}+c\). For a real \(T\ge1\), the number of distinct actual prefix owners with \(k_p\le T\) is bounded by
