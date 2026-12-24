@@ -488,3 +488,65 @@ Finally, if the chosen native assignments have \(J_\sigma=o(\sqrt L)\), then (31
 In fact for every fixed \(0<\eta<1\) the lower bound on this liminf is
 \((3\eta/4)\sqrt{2(1-\eta)/h_*}\), maximized at \(\eta=2/3\).
 Thus in the low grouped-diversity regime, **each such low-cost assignment must select many primes that are themselves actual ordinary target-Wieferich owners**, each selected prime dividing a native Wieferich target order in the same prefix. In particular (24) is a genuine upper bound on the size of the ambient ordinary target-Wieferich set, but remains far too large to violate (37) at the known scales. No unconditional fixed-shift solution follows. This weighted augmented-inventory argument does not require paths to be long, and complements the exact path/chain and compressed-row budgets of §§2, 4, and 5.
+
+## 7. Totient weights and a doubly exponential count alternative in the low-diversity regime
+
+The ordinary-root count in the augmented-inventory bound can be controlled directly by the native grouped diversity if one first truncates the native orders by their actual prefix multiplicities. This gives a stronger coupled restriction when the grouped diversity is small.
+
+Write \(J_N=J_*(\mathcal D(N))\), using the square-root assignment functional of §4, and let \(\gamma_{\!E}\) be Euler's constant. If the fixed shift is eventually nonsquarefree, then on every subsequence (2) and for every fixed \(\eta_1,\eta_2>0\) with \(\eta_1+\eta_2<1\),
+\[
+ \boxed{\displaystyle
+   \liminf\left\{\frac{J_N}{\sqrt L}
+       +\frac{4e^{\gamma_{\!E}/2}}{3\eta_2}
+          \frac{J_N\sqrt{\log\log R(N)}}{\sqrt L\log L}\right\}
+       \ge \sqrt{\frac{2(1-\eta_1-\eta_2)}{h_*}} .}                  \tag{38}
+\]
+The expression is interpreted at sufficiently large \(N\), when \(R(N)\to\infty\), as follows already from (12) or (35).
+
+**Proof.** Write \(R=R(N)\) and use the retained native order inventory
+\[
+                \mathcal D'=\{q\in\mathcal D(N):q\le Q\},
+                          \quad Q=\min\{N,\max(3,\lceil R/\eta_1\rceil)\}.
+\]
+If the minimum in \(Q\) is \(N\), all omitted native owners have \(q_p>N\), hence \(s_H(p)\ge q_p>N\) at any compatible anchor and contribute at most one each on a multiplier prefix of length \(M\le N\); charge them only to the rounding/private term \(C(N)/M\). If \(Q=\max(3,\lceil R/\eta_1\rceil)\), omitted native orders have total reciprocal weight at most \(R/Q\le\eta_1\) (for all large \(R\)). Thus in either case the omitted native primes cost at most \(\eta_1\) in the reciprocal part of (4), irrespective of the anchor.
+
+Restrict a minimizing assignment for \(J_N\) to the retained native orders. Its grouped square-root sum is at most \(J_N\). The number \(r'\) of distinct assigned prime roots, and hence the number \(B'\le r'\) of such roots in the actual set \(\mathcal O(N)\), is bounded by
+\[
+         B'\le r'\le(e^{\gamma_{\!E}/2}+o(1))J_N\sqrt{\log\log Q}
+                    \le(e^{\gamma_{\!E}/2}+o(1))
+                                     J_N\sqrt{\log\log R}.           \tag{39}
+\]
+Indeed for all \(2\le q\le Q\), uniformly as \(Q\to\infty\),
+\[
+                       \varphi(q)/q
+                         \ge (e^{-\gamma_{\!E}}+o(1))/\log\log Q .
+\]
+To see the bound, put \(y=\log Q\). The product of \((1-1/p)\) over prime factors of \(q\) at most \(y\) is at least the product over all primes at most \(y\), asymptotic to \(e^{-\gamma_{\!E}}/\log y\) by Mertens. There are at most \(\log Q/\log y=y/\log y\) prime factors of \(q\) exceeding \(y\), and their reciprocal sum is at most \(1/\log y=o(1)\); their product of \((1-1/p)\) is \(1-o(1)\) uniformly. Every assigned nonempty group contains at least one such order, so its contribution to the grouped square-root sum is at least \((e^{-\gamma_{\!E}/2}+o(1))/\sqrt{\log\log Q}\). This proves the first inequality of (39); the second uses \(Q\le\lceil R/\eta_1\rceil\) for large \(R\).
+
+Now carry out the weighted augmented-inventory argument of §6 on the **retained** native order set and assignment, with \(B'\) ordinary target-Wieferich roots and root-excess parameter \(\eta_2\) (so \(U=\max(3,\lceil B'/\eta_2+L^{1/4}\rceil)\)). All its conclusions about ordinary compatible owners hold unchanged: any omitted native owner remains native Wieferich, and any ordinary owner dividing the anchor that is not small and has target order lacking \(p\) must belong to the selected actual ordinary root set. If an ordinary root has an order shared with an omitted native prime, it can be added anew with the root-excess weight when the order is small; double counting that omitted native prime in the norm bound and the omitted mass is harmless.
+
+If (38) failed, choose a further subsequence where the expression in braces is bounded and strictly below its proposed bound. By (39), \(B'/(\sqrt L\log L)\) is bounded; likewise the retained grouped sum divided by \(\sqrt L\) is bounded. Extract limits of both these nonnegative quantities. The §6 proof up to (34) applies with the retained grouped sum and \(B'\), and by (39) its upper bound on the limiting augmented grouped cost divided by \(\sqrt L\) is at most the limiting value of the expression in (38), along a further convergent subsequence. More explicitly, for \(B'/(\sqrt L\log L)\to\beta>0\) the extra cost is at most \((4/(3\eta_2)+o(1))\beta\sqrt L\); if \(\beta=0\) it is \(o(\sqrt L)\), as in §6. Thus choose \(0<\delta<1-\eta_1-\eta_2\) sufficiently close to this upper endpoint and the fixed norm-correction parameter sufficiently small that the anchor has \(\log H\le\tau L\) for some \(\tau<1\). All small primes at most \(U\) are screened at base cost \(O(U)=o(L)\). The full bad-row count is now
+\[
+               D/M\le S_u(U)+\delta+\eta_1+\eta_2+C(N)/M
+                            =\delta+\eta_1+\eta_2+o(1)<1.
+\]
+This contradicts eventual nonsquarefreeness. In the case \(Q=N\) the omitted private primes were charged only once to \(C(N)\), so this inequality still holds. The proof of (38) is complete. \(\square\)
+
+Two consequences make the strength of the coupled bound explicit.
+
+* If \(\log\log R(N)=o((\log L)^2)\) on a subsequence (2), then
+\[
+                            \liminf J_N/\sqrt L\ge\sqrt{2/h_*}.      \tag{40}
+\]
+Indeed any subsequence contradicting this has \(J_N/\sqrt L\) bounded; the second term of (38) tends to zero there, and one chooses both fixed \(\eta_1,\eta_2\) sufficiently small. In particular (40) holds on every power-sublinear prefix-owner subsequence \(C(N)\le N^{1-\sigma+o(1)}\) with fixed \(\sigma>0\): then \(L\ge(\sigma-o(1))\log N\) and \(\log\log R\le\log\log N=(1+o(1))\log L\).
+* Conversely if \(J_N=o(\sqrt L)\) on a subsequence (2), then (38) gives
+\[
+       \boxed{\displaystyle
+       \liminf \frac{J_N\sqrt{\log\log R(N)}}{\sqrt L\log L}
+                        \ge \frac{e^{-\gamma_{\!E}/2}}{\sqrt{6h_*}} .} \tag{41}
+\]
+For fixed \(\eta_1,\eta_2\), the lower constant is
+\((3\eta_2/(4e^{\gamma_{\!E}/2}))\sqrt{2(1-\eta_1-\eta_2)/h_*}\).
+Take \(\eta_1\downarrow0\) and \(\eta_2=2/3\) (or optimize before taking \(\eta_1\downarrow0\)); this proves (41). In particular this low grouped-diversity regime requires \(\log\log R(N)\ge(e^{-\gamma_{\!E}}/(6h_*)-o(1))L(\log L)^2/J_N^2\), so \(\log\log R(N)/(\log L)^2\to\infty\). It forces doubly exponential native Wieferich prime count in the prefix, on the scale of the grouped-diversity deficiency, rather than just the exponential count tradeoff (19).
+
+This is a necessary restriction on a hypothetical eventual-bad cover with a sublinear prefix-owner subsequence, not a proof that the indicated deficiency actually occurs or that the required Wieferich count is impossible. Both fixed-shift squarefree-infinitude gaps remain.
