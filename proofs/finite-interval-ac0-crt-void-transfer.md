@@ -114,3 +114,140 @@ The number of ordinary phase records in (6) is \(O(X^{1-\eta}+X^{1-3\eta/5})\). 
 Now apply (5) individually with \(F\) equal to the G void and \(A=E_T\). Sum over the ordinary records in (6), multiplying no error by T. By (7), the first error sum is \(O(D^{-1}/t_0)\); by the preceding count the second error sum is \(X^{-\gamma+o(1)}\) for some fixed \(\gamma>0\). Both are \(o(\beta_G)\), since \(\beta_G\ge\exp(-O(R))\). Thus (8) proves that the actual proportion of G-avoiding rows with any of these ordinary contacts is \(o(\beta_G)\). The full tame void already has actual proportion \((1-o(1))\beta_G\) or larger: this follows by combining the full CRT bound after (4) with §1 and its \(O(D^{-1})\) error. Subtract the ordinary loss from that full void (which is a subset of the G void). The same lower bound \(\exp(-O(R))\) holds for simultaneous full selected tame avoidance through \(D=\exp((\log X)^\alpha)\) and ordinary-square removal (6).
 
 The ranges (6) are genuine ordinary first-phase restrictions without a rank-menu assumption, but they do not control arbitrarily high ordinary periods or all native nonordinary square owners. Together with the full selected tame menu they therefore remain a partial fixed-shift result.
+
+
+## 6. Growing compressed residual index: an unconditional logarithmic-power menu
+
+The preceding full-CRT argument also allows the entire range of small compressed residual indices, growing with X. A useful parametric form of §§1 and 4 is obtained by taking target error \(\eta_S=\exp(-L_S^\zeta)\), where \(L_S=\log S\), \(\log D\le L_S^\alpha\), and \(\alpha<\zeta<(1-\alpha)/2\). Take bit precision \(K_{bit}=\lceil\log_2(D^{C+4}/\eta_S)\rceil\), increased by one if needed. The same dyadic endpoint error is \(o(\eta_S)\). The expanded depth-two circuit has \(\log m=O_C(\log D\log K_{bit})\) and \(N\le D\log_2D\,K_{bit}\) bits. Bazzi–Razborov require \(r=O_C((L_S^\alpha\log L_S+L_S^\zeta)^2)=O_C(L_S^{2\zeta})\). Thus \(r\log(D(N+1))=o(L_S)\) by \(2\zeta+\alpha<1\). The approximate-independence comparison of §1 gives error \(O(\eta_S)\) (its remaining error is \(S^{-1+o(1)}=o(\eta_S)\)); the conditioned sandwich argument of §4 gives joint error \(O(\eta_S/T)+S^{-1+o(1)}\), uniformly in T. This version needs only changes of precision and of the invoked fooling error. Write \(L=\log X,\ D=\exp(L^\alpha)\), with \(0<\alpha<1/3\) as in revised §1. Fix \(0<\theta<(1-\alpha)/2\), choose \(\max(\alpha,\theta)<\zeta<(1-\alpha)/2\), and choose \(\epsilon>0\) so that \(2\theta+\epsilon<1\). In particular any fixed \(\theta<1/2\) is allowed for sufficiently small fixed \(\alpha>0\). Use the anchor
+\[
+     J=L^\theta,\quad P_0=\lfloor L^{2\theta+\epsilon}\rfloor,
+     \quad M=\operatorname{lcm}(1,\ldots,P_0)^2,\quad n=Mu+1.
+\]
+There is a proportion \(\exp(-O(L^\theta))\) of the actual rows \(X\le n\le2X\) avoiding **all** tame phase records of both signs with
+\[
+         p>P_0,\quad d=\operatorname{ord}_p(2),\quad h=(d,M),
+         \quad b=d/h\le D,\quad K=(p-1)/b\le J.                   \tag{9}
+\]
+Here only actual tame phase solubility is required, not exact target order b, and neither h nor the ordinary residual index \(i=(p-1)/d\) is fixed. On the same rows all ordinary squares of (6) can be removed. This assertion is unconditional.
+
+First observe that these compressed ranks b are \(P_0\)-rough automatically. If \(q\le P_0\) divided b, the definition of h would force \(v_q(h)=2\lfloor\log P_0/\log q\rfloor\). This power of q is strictly larger than \(P_0\): indeed for \(q^a\le P_0<q^{a+1}\), \(a\ge1\), one has \(q^{2a}\ge q^{a+1}>P_0\). Hence \(h>P_0\), contradicting \(h\le K\le J<P_0\). Also b cannot equal 1, since an actual tame phase would then require \(-c/2\equiv1\bmod p\), impossible at \(p>P_0>5\). For each prescribed \(K,b\), the prime \(p=Kb+1\) is determined, and d, h and i are then determined; at most two signs contribute. Odd K is impossible since b is odd and \(p>2\).
+
+The proof of (2) applies uniformly to K up to J, retaining an additional omission factor \(f(K)\). At primes dividing K or g the prime-form root is absent; the omission factor is at most \(f(K)f(g)\) times a bounded product of \(1+O(q^{-2})\) corrections, with the prime 2 handled by the fact that K is even. Thus for every rough squarefree g, including \(g=1\),
+\[
+   m_g\ll \frac{R f(g)}g\sum_{K\le J}f(K)
+       \ll \frac{W f(g)}g,\qquad
+   R=1+\frac{\log\log D}{\log P_0}=O_{\theta,\epsilon,\alpha}(1),
+   \quad W=JR=O(L^\theta).                                       \tag{10}
+\]
+Indeed \(f(K)=\sum_{d\mid K}\mu^2(d)/\varphi(d)\), so its summatory function is \(O(J\sum_{d\ge1}\mu^2(d)/(d\varphi(d)))=O(J)\). The dyadic upper-sieve remainder of (2) remains valid uniformly in the coefficients of the two linear forms, since its local congruence root numbers are bounded independently of K. All constants here are uniform in the chosen ranges.
+
+Since \(W^2/P_0=o(1)\), use (3)–(4) with W in place of R. The entire CRT void has probability at least \(\exp(-O(W))\). These records number \(O(JD)\), which is \(D^{O(1)}\), so revised §1 transfers the void to the actual interval with the parametric error \(O(\eta_S)=o(\exp(-O(W)))\) because \(\theta<\zeta\) and \(\log S\sim L\) and \(M=X^{o(1)}\). The square removal of §5 still applies: in (8) use \(m_q^G\ll W/q\), giving inflation \(O(W/P_0)=o(1)\). The parametric endpoint errors, summed over (6), are exponentially small in L or at most \(O(\eta_S/\log P_0)\); both are negligible relative to the CRT void \(\exp(-O(W))\). This proves the simultaneous statement without ERH. It concerns the full actual small compressed residual-index menu, not merely one specified order-shape or tame sublist.
+
+## 7. Under Dedekind ERH, all polynomially growing compressed residual indices on rough ranks
+
+A different anchor permits much larger indices when the actual compressed rank is rough. Fix \(0<\tau<1/7\), \(0<\alpha<1/3\), and \(\epsilon>0\); put
+\[
+ L=\log X,\quad U=\log L,\quad P_0=\lfloor U^{2+\epsilon}\rfloor,
+ \quad t_0=\log P_0,\quad M=\operatorname{lcm}(1,\ldots,P_0)^2,
+ \quad D=\exp(L^\alpha).
+\]
+On the actual unfiltered anchor \(n=Mu+1,\ X\le n\le2X\), under the named Dedekind ERH for the splitting fields used below, a proportion at least \(\exp(-O(U))\) avoids **all** actual tame contacts of both signs whose compressed ranks satisfy
+\[
+ p>P_0,\quad d=\operatorname{ord}_p(2),\quad h=(d,M),\quad
+ b=d/h\text{ is }P_0\text{-rough},\quad 1<b\le D,\quad
+ i=(p-1)/d,\quad K=ih=(p-1)/b\le b^\tau .                         \tag{11}
+\]
+There is no restriction fixing h or i, nor must the target \(-c/2\) have exact order b; only actual phase solubility is required. This menu includes the seed \(h=1,i=2,c=-3\) for large b, so its actual harmonic intensity is \(\gg U/t_0\to\infty\) by the same ERH seed argument of §3. The same rows can also avoid every ordinary prime-square owner of both shifts in (6), with no menu restriction on those owners.
+
+### 7.1. Mixed splitting bound with all h and i
+
+For a dyad \(B<b\le2B,\ t=\log B,\ B\ge P_0/2\), let \(g\) be rough squarefree, \(g\mid b\). For a prescribed pair \(h,i\), write \(K=ih\), \(v=-c/2\), and
+\[
+                     F=\mathbb Q(\zeta_K,2^{1/i},v^{1/K}).
+\]
+The contact implies complete splitting of p in F: order \(d=(p-1)/i\) makes 2 an i-th power mod p, and solubility of the core phase puts v in the subgroup of order b, making it a K-th power. For all large X the primes considered do not divide the ramified factors \(6K\), since \(p=Kb+1>P_0\).
+
+We recall the rational radical degree argument to track its uniformity. Over \(C=\mathbb Q(\zeta_K)\), the two radicals arise from the Kummer classes of \(2^h\) and v modulo K-th powers. If \((2^h)^a v^b\) belongs to \(C^{\times K}\), then \(K\mid 2b\) and \(K\mid2ha\), by the valuations at 3 and 2: whenever a signed rational number has a K-th root in a cyclotomic field, all its rational-prime valuations multiplied by 2 are divisible by K. To justify this last assertion, enlarge the field by \(\zeta_{2K}\) to take the positive real K-th root of its absolute value. If its reduced denominator of rational prime valuations is \(m\), the degree of that root over \(\mathbb Q\) is exactly m: the denominators of its valuations force each local ramification degree at an appropriate rational prime to be divisible by the corresponding prime-power divisor of m, hence the global degree is divisible by m, by the local-degree formula. Its m-th power is rational and therefore the degree is at most m. For m>2 the real radical field is not normal (its irreducible binomial has nonreal conjugate roots), so cannot lie in an abelian cyclotomic extension. Thus \(m\le2\). This proves the valuation assertion. In the present case reducing \(a\bmod i,\ b\bmod K\), there are at most four kernel pairs, since \(i\mid2a\) and \(K\mid2b\). Kummer theory gives
+\[
+                           [F:\mathbb Q]\ge iK\varphi(K)/4.        \tag{12}
+\]
+
+Write \(g_1=(g,i)\), \(g_2=g/g_1\). Since \(h\mid M\) is \(P_0\)-smooth and g is rough, \(g_2\) is coprime to K. Adjoining \(\zeta_{g_2}\) to F multiplies its degree by \(\varphi(g_2)\), since their intersection is unramified at every finite prime (the ramification supports \(6K\) and \(g_2\) are disjoint). The condition \(g\mid b\) implies splitting in this enlarged field. Similarly the squarefree sieve moduli j supported on primes up to the rough cutoff, excluding \(6K\), adjoin a further disjoint cyclotomic factor of degree \(\varphi(j)\).
+
+All these fields have logarithmic root discriminant \(O(\log(2Kgj))\). For example they are subfields of the fixed-base radical superfield \(\mathbb Q(\zeta_{2Kgj},2^{1/K},3^{1/K})\); over its cyclotomic base the two radicals together have degree \(\gg K^2\) by the same valuation-kernel argument. Each sequential radical extension therefore has degree \(\gg K\). The monic minimal factors of the integral binomials have discriminants dividing the binomial discriminants (the remaining factors and their resultants are integral). The binomial discriminants are \(O(K\log(2K))\) in logarithmic size; their contribution divided by the corresponding relative degree in the root-discriminant tower, and the standard cyclotomic discriminant bound give the asserted logarithmic bound. The root discriminant of any subfield is no larger. The split-prime effective Chebotarev estimate under Dedekind ERH used in §26 of the phase note (from the Grenié–Molteni prime-ideal bound separating degree-one ideals and higher residue degrees) gives an absolute error \(O(\sqrt{KB}\,t^{C_1})\) in the interval for p at each of these fields, uniformly for \(K\le(2B)^\tau,\ g\le2B,\ j\le B^\sigma\). Here \(\sigma>0\) is fixed and sufficiently small. Equivalently one may use the standard effective split-completely Chebotarev error with logarithmic root discriminant and count higher-degree prime ideals separately as in the cited bound. The uniform degree and discriminant estimates above verify its parameters.
+
+Apply the dimension-one upper Rosser sieve to rough b in this dyad, using level \(B^\sigma\) and cutoff \(z=\min(P_0,B^{\sigma/(2s_0)})\), fixed sufficiently large \(s_0\). For primes \(q\le z\) not dividing \(6K\), divisibility \(q\mid b\) is exactly \(p\equiv1\bmod q\). Local sieve weights are \(1/(q-1)\). Their product, omitting \(q\mid6K\), is \(O(f(K)/t_0)\): \(\log z\gg t_0\) as \(B\ge P_0/2\), the factors \(1-1/(q-1)\) differ from Mertens factors by a convergent correction, and omitted inverse factors cost \(O(f(K))\). The prime interval main term from (12) is thus at most
+\[
+                   \ll \frac{B f(K)}{t t_0\,i\,\varphi(K)
+                                              \varphi(g_2)} .
+\]
+Sum this over both signs and over all \(h\mid M,\ i\ge1,\ ih\le(2B)^\tau\). The restrictions that were dropped can only increase the bound. We have \(\varphi(ih)\ge\varphi(i)\varphi(h)\), \(f(ih)\le f(i)f(h)\), and
+\[
+        \sum_{h\mid M}f(h)/\varphi(h)
+          \le\prod_{q\le P_0}(1+q^2/(q-1)^3)\ll t_0 .
+\]
+For a prescribed divisor \(g_1\mid g\), summing over \(i\) with \(g_1\mid i\) gives
+\[
+ \sum_{g_1\mid i}\frac{f(i)}{i\varphi(i)}
+        \ll\frac{f(g_1)}{g_1\varphi(g_1)}
+\]
+by the convergence of \(\sum_{j\ge1} f(j)/(j\varphi(j))\) and the same multiplicative inequalities. Consequently summing the main terms over \(g_1\mid g\) bounds the dyadic weighted count by
+\[
+     \ll \frac1t\sum_{g_1\mid g}
+                   \frac{f(g_1)}{g_1\varphi(g_1)\varphi(g/g_1)}
+      =\frac{f(g)^2}{t g}. 
+\]
+The equality uses squarefree g and \(1+f(q)/q=f(q)\). For errors the number of pairs \((h,i)\) being summed is at most \(\sum_{K\le(2B)^\tau}\tau_{\rm div}(K)=O(B^\tau(1+\log B))\), where \(\tau_{\rm div}\) is the divisor-count function; the number of sieve terms is \(O(B^\sigma)\) with coefficients at most one in absolute value. The preceding split-prime errors sum after normalization by B to \(O(B^{-1/2+3\tau/2+\sigma}t^{C_2})\). Choose fixed \(\kappa_0<(1-3\tau)/2-\sigma\). We conclude that uniformly for all such g, including \(g=1\), the harmonic mass from this dyad is
+\[
+                         \ll f(g)^2/(t g)+B^{-\kappa_0}.           \tag{13}
+\]
+
+### 7.2. Uniform dependency weights and full CRT void
+
+Choose \(\sigma,\kappa_0\) so that there is a fixed \(\kappa\) with \(2\tau<\kappa<\kappa_0\), possible exactly with a strict margin \(\tau<1/7\) here, and set \(\Delta=1-\tau/\kappa>1/2\). For \(g>B^\kappa\) an elementary bound supersedes (13): the number of b in the dyad divisible by g is \(O(B/g)\) when \(g\le2B\) (zero otherwise); the number of possible K is \(O(B^\tau)\); each \(K,b\) determines its prime and there are at most two records. Thus the dyadic mass is \(O(B^\tau/g)\), independent of h,i.
+
+For squarefree rough \(g>1\), sum this last bound in dyads \(B<g^{1/\kappa}\), obtaining \(O(g^{-1+\tau/\kappa})=O(g^{-\Delta})\). Sum (13) in the remaining dyads \(B\ge g^{1/\kappa}\) up to D: the main sum is \(O(U f(g)^2/g)\) and the power-error sum \(O(g^{-\kappa_0/\kappa})=O(g^{-1})\). For \(g=1\), (13) directly gives total mass \(O(U)\). Hence uniformly over all sublists of the full actual (11) menu,
+\[
+       \lambda\ll U,\qquad m_g\ll U f(g)^2/g+g^{-\Delta}
+                         \quad(g>1\text{ squarefree }P_0\text{-rough}). \tag{14}
+\]
+In particular \(m_q\ll U/q+q^{-\Delta}\). The total weighted neighbor mass of the whole dependency graph is therefore
+\[
+             \ll U^2/P_0+P_0^{1-2\Delta}=o(1).
+\]
+Trim records with neighbor mass above \(1/8\), losing \(o(1)\) intensity, and apply the LLL to the rest G as in §2. Its CRT void probability is at least \(\exp(-O(U))\). To include the trimmed records, expand their conditional inflation in squarefree divisors exactly as in (4); now \(a_q=\exp(4 m_q^G)-1\ll U/q+q^{-\Delta}\) uniformly. Against (14), the two terms of the divisor expansion sum to at most
+\[
+ \begin{split}
+  &O\left(U\left[\prod_{q>P_0}(1+C(U/q+q^{-\Delta}) f(q)^2/q)-1\right]\right)\\
+  &\qquad{}+O\left(\prod_{q>P_0}(1+C(U/q+q^{-\Delta})q^{-\Delta})-1\right)
+      \ll U^2/P_0+U/P_0^\Delta+P_0^{1-2\Delta}=o(1).
+ \end{split}
+\]
+The products converge since \(\Delta>1/2\); their logarithms tend to zero using even the sums over all integers above \(P_0\). The last estimate uses \(P_0=U^{2+\epsilon}\). The LLL conditional union bound then gives a full CRT void probability at least \((1-o(1))\exp(-O(U))\). 
+
+There are at most \(O(D^{1+\tau})\) records in this menu (sum the bound on K over b), and their moduli are all at most D. Revised §1 transfers this entire CRT void to the actual interval with error \(O(D^{-1})\), negligible relative to \(\exp(-O(U))\). This establishes full menu avoidance in (11), not just an arbitrary sparse family selected from it.
+
+Finally ordinary-square removal (6) carries over by (5) and (7). In (8) replace the local weights \(O(R/q)\) by \(O(U/q+q^{-\Delta})\); the divisor-product correction is now \(O(U/P_0+P_0^{-\Delta})=o(1)\), using \(m_g^{\mathcal O}\ll1/\varphi(g)\). All endpoint errors remain negligible: \(D^{-1}\) and \(X^{-\gamma+o(1)}\) both dominate in decay the CRT void \(\exp(-O(U))\). This proves the simultaneous ordinary ranges. 
+
+The preceding conditional conclusion covers polynomially growing K on rough compressed ranks; the next part removes the roughness restriction. The unrestricted high-index branch and larger periods or primes are not covered.
+
+
+### 7.3. Removing the rough-rank restriction altogether
+
+In fact all actual phases with \(K\le b^\tau,\ b\le D\) can be treated on this anchor; the \(P_0\)-rough condition on b in (11) can be dropped. For \(b=1\) there is no actual contact at \(p>P_0>5\), as in §6. If \(b>1\) is not \(P_0\)-rough, at least one prime \(q\le P_0\) divides it, forcing \(h=(d,M)\) to contain the saturated power \(q^{2a_q}\), \(a_q=\lfloor\log P_0/\log q\rfloor\). As in §6 this implies \(h>P_0\), so also \(b>P_0^{1/\tau}\). The sum over all h dividing M with at least one such saturation has weight
+\[
+ \sum_{\substack{h\mid M\\\exists q\le P_0:\ q^{2a_q}\mid h}}
+                     f(h)/\varphi(h)
+ \ll t_0\sum_{q\le P_0}q^{-2a_q}\ll t_0 P_0^{-1/2}.
+\]
+For the first inequality use the union bound over the saturated coordinate in the same convergent-prime-product estimate as in §7.1, noting that \(f(q^{2a_q})/\varphi(q^{2a_q})\ll q^{-2a_q}\) uniformly. For the second, when \(q>\sqrt{P_0}\) sum \(q^{-2}\), and for \(q\le\sqrt{P_0}\) use \(q^{a_q}>P_0/q\), hence \(q^{-2a_q}<q^2/P_0^2\), and sum even over all integers q in that range.
+
+For these nonrough records use the same mixed splitting fields and extra \(\zeta_{g_2}\) of §7.1 for any **rough** squarefree divisor \(g\mid b\), but no small-prime roughness sieve. Thus no factor \(1/t_0\) is gained from sifting, while the h sum is now \(O(t_0P_0^{-1/2})\) instead of \(O(t_0)\). The normalized dyadic bound analogous to (13) is
+\[
+             \ll \frac{t_0P_0^{-1/2} f(g)^2}{t g}
+                                      +B^{-\kappa_0},
+\]
+by the same i sum and degree lower bound, with Chebotarev errors no larger because there is no sum over sieve j. This estimate applies only to dyads with \(B\gg P_0^{1/\tau}\) and vanishes below those. Taking \(g=1\) and summing gives total actual nonrough intensity \(O(Ut_0P_0^{-1/2})+o(1)=o(1)\) under the named ERH. For rough squarefree \(g>1\), repeat the split at \(B=g^{1/\kappa}\) with the same trivial large-g estimate of §7.2. Since \(t_0P_0^{-1/2}=o(1)\), the bound (14) remains valid for these added records as well.
+
+Use the trimmed good rough list G from §7.2 for the LLL conditioning. A nonrough record can share a neighbor with G only at one of its prime divisors greater than \(P_0\), so its conditional inflation is bounded by the exact same product expansion over **rough** squarefree g, using (14) for the added list. Its aggregate inflation is \(o(1)\) and its unconditional total intensity was just shown to be \(o(1)\). Thus it can be included in the conditional union bound alongside the discarded rough records. The resulting full CRT void is still at least \(\exp(-O(U))\), and the total list size remains \(O(D^{1+\tau})\). Transfer to the actual interval and removal of the ordinary owner ranges are unchanged. This proves the assertion of §7 with **no roughness restriction on b**, no upper bound on h or i individually except their product \(K\le b^\tau\), and no exact target-order requirement. The large compressed residual index \(K>b^\tau\) and large ordinary periods and prime heights outside the stated ranges, as well as unrestricted common nonordinary owners there, remain open.
+
