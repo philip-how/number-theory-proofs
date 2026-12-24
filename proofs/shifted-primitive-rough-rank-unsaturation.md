@@ -1587,3 +1587,98 @@ for some \(\epsilon_0>0\); the latter follows from the strict unweighted error e
 \(O(\log(2H_0)(\log L)^{\chi+1}/P_0^{2\theta})+o(1)=o(1)\). Larger b and nonreduced classes use the endpoint bound, as earlier.
 
 This extension isolates the small-prime support of the unselected residual index factor as a further genuine direction of actual-phase control. It does not cover all intermediate-index shapes or the unrestricted high first-phase tail.
+
+
+## 19. Ordinary true-period extension of the mixed intermediate-index families
+
+Here the same named Dedekind ERH as in Sections 16–18 is assumed. Use the parameters, exact linked drop \(h\), and intermediate-index menu (90) of §17, or either component branch of §18, with the same error margins (95) and (104). In particular the linked drop and the prime divisor q may vary with the actual row. Let
+\[
+ \sigma=\frac{1-2a}{2-2a},\qquad L=\log X,
+\]
+and use \(Z=S\) on the common integer anchor or \(Z=S_j\) on either of the separate prime-constrained anchor families. The following are **ordinary square** exclusions, with true lifted period \(T=pd\).
+
+For every family of §17 described in (91)–(94) and the corresponding cases of (99), all actual ordinary square owners satisfying that family can be deleted through
+\[
+ T\le U=o\!\left(
+ \frac{Z^{1/\sigma} L^{3/\sigma}}
+      {(\log L)^\chi W(L)^{1/\sigma}}\right),                         \tag{108}
+\]
+at relative cost \(o(1)\) on each of these anchors, for both signs at once. The same holds for the small-component branch of §18 (with \(w=k_1 b\)). Here \(W(L)\) means exactly the scale in (99) at \(t=L\), i.e., use \(u=L/\log P_0\), \(V=1+\log u\) in that expression. The previous tame recurrence cost \(O(\beta)+o(1)\) need not be spent for this ordinary-only statement.
+
+For the large-component branch of §18, at \(p\ge P_0^{K_0}\) with \(K_0\) chosen there (or enlarged), the ordinary square exclusion instead holds through
+\[
+ T\le U=o\!\left(
+ \frac{Z^{1/\sigma} L^{2/\sigma}P_0^{2\theta/\sigma}}
+      {(\log L)^\chi}\right),                                       \tag{109}
+\]
+with no compressed-rank-factor restriction, again at relative cost \(o(1)\).
+
+These are endpoint bounds for actual lifted phases, not distribution assumptions about the first phase. They can reach strictly superquadratic true periods: \(a=.14,\ \mu=.16\), for example, gives \(1/\sigma=43/18>2\), with a fixed positive field-error margin obtained by choosing the remaining parameters small. The permitted index \(i=qk\le q^2 V^\chi\) can be balanced around \(p^{.30}\), as in §17. The previously imposed linked-drop, factor-count/smooth-component hypotheses and the selected-divisor window still apply; this theorem does not claim that actual primes in each numerical shape must exist.
+
+### 1. Endpoint bounds by true period
+
+At \(P\le p<2P\), the condition \(pd\le U\) gives
+\[
+ i=(p-1)/d\gg P^2/U,\qquad q\gg P/(U V^\chi)^{1/2}.
+\]
+Together with \(q\ge P^a\), the prime-q sum in (96) now satisfies
+\[
+ \sum_{\substack{q\ge P^a,\ q\gg P/(U V^\chi)^{1/2}\\q\ \mathrm{prime}}}
+ \frac{f_5(q)}{q^2\varphi(q)}
+ \ll \frac1t \min\{P^{-2a},UV^\chi/P^2\}.                            \tag{110}
+\]
+Indeed the elementary prime tail of \(q^{-3}\) is \(O(Q^{-2}/\log Q)\), and the effective lower cutoff \(Q\ge P^a\) has \(\log Q\gg_a t=\log P\). The h sum in this **unweighted** count, with weight \(f_5(h)/(h\varphi(h))\), is bounded by its convergent full sum. For the small-component branch of §18 the extra \(k_0\) weight is also absolutely summable there. The adaptive harmonic estimates (99), after the sieve and the j sum, consequently bound the dyadic main count by
+\[
+ \ll \frac{W(t)}{t^3}\min\{P^{1-2a},UV^\chi/P\}.                    \tag{111}
+\]
+
+All the horizons proposed in (108)–(109) are at most \(X^{1/\sigma+o(1)}\), since \(Z=X^{1-o(1)}\), \(P_0\asymp L^\alpha\), and \(W(L)\) and its reciprocal have at most logarithmic powers in X. In proving an \(o(Z)\) count we may directly discard the ranges \(U\le X^{1/2}\) or \(p\le X^{1/4}\): the first gives \(p\le U\le X^{1/2}\), and the second has at most \(X^{1/4}\) primes.
+
+Otherwise \(t\asymp L\) uniformly on every relevant prime-height dyad. In fact \(i\le q^2V^\chi\le p^{2\mu+o(1)}\), so \(T=pd\ge p^{2-2\mu-o(1)}\), giving
+\[
+ p\le U^{1/(2-2\mu)+o(1)}=X^{O(1)}.
+\]
+The dyadic parameters \(V\) and \(W(t)\) are comparable to their scales at \(L\) in every case of (99). In particular \(V\asymp\log L\). Thus the sum of (111) over all height dyads is bounded by
+\[
+ \frac{W(L)}{L^3}
+   \sum_P \min\{P^{1-2a},U(\log L)^\chi/P\}
+ \ll \frac{U^\sigma(\log L)^{\chi\sigma} W(L)}{L^3}.                 \tag{112}
+\]
+The last geometric sum is bounded at its real pivot
+\(P_*=(U(\log L)^\chi)^{1/(2-2a)}\): below the pivot sum the increasing power \(P^{1-2a}\), above it the decreasing power \(U(\log L)^\chi/P\). This avoids an extra factor L from counting all prime-height dyads with the same upper bound.
+
+In §17 the unweighted field/sieve errors per height dyad cost at most \(P^{E_0}(\log P)^K\), with
+\(E_0=1/2+\mu+\beta+\xi+\eta\); for the small-component branch of §18 add \(\theta\) to \(E_0\). Summing to the maximal height gives
+\[
+ O(U^{E_0/(2-2\mu)+o(1)}).
+\]
+The strict margins (95), (104) imply \(E_0<1-2\mu\), and hence
+\[
+ E_0/(2-2\mu)
+ <(1-2\mu)/(2-2\mu)
+ <(1-2a)/(2-2a)=\sigma .
+\]
+So these errors save a fixed power in U and are \(o(Z)\) throughout (108), also allowing the lower cutoff \(U\ge X^{1/2}\). Inserting (108) into (112) proves that the entire number of candidate primes is \(o(Z)\).
+
+For §18's large-component branch use the direct mixed field without the rough sieve, summing \(h\) with its convergent \(1/(h\varphi(h))\) weight and \(j_0>P_0^\theta\) with the \(P_0^{-2\theta}\) gain. The unweighted main term in the height dyad is now
+\[
+ \ll \frac{\min\{P^{1-2a},UV^\chi/P\}}{t^2 P_0^{2\theta}}.
+\]
+The same geometric sum gives
+\[
+ \ll \frac{U^\sigma(\log L)^{\chi\sigma}}{L^2 P_0^{2\theta}}.
+\]
+As in (107), the unweighted error exponent in P is at most \(1/2+\mu+(\beta+\theta+1)/K_0+o(1)\), strictly below \(1-2\mu\) for \(K_0\) sufficiently large. Thus it too saves a fixed power relative to \(U^\sigma\). This gives the endpoint \(o(Z)\) count for (109); no statement about the low range \(P_0<p<P_0^{K_0}\) in this branch is added here.
+
+### 2. Transfer to actual ordinary phases
+
+The recurrence contribution is easier than for the tame phases of §§17–18. Every candidate prime in either family has a prime divisor q of i in the fixed polynomial window \(p^a\le q\le p^\mu\). Even forgetting *all* other restrictions, it splits in the field \(K_q\) of (75). Summing (75) over the prime-q choices bounds the distinct primes in any height dyad by
+\[
+  \ll P^{1-2a}/(\log P)^2+P^{1/2+\mu}
+  \ll P^{1-\varepsilon_1}                                           \tag{113}
+\]
+for a fixed \(\varepsilon_1>0\). For ordinary p greater than \(P_0\), the compressed true period on the anchor is \(T/(d,M)\ge p\), since \(p\nmid M\); for each sign there is at most one compatible phase in this compressed modulus. On the integer anchor the normalized recurrence is therefore bounded by the sum of (113) divided by P over dyads \(P\ge P_0/2\), which is \(o(1)\). The additional one per phase is precisely covered by the endpoint estimates just proved.
+
+On each prime-constrained family, handle \(p\le X^\eta\) for a small fixed \(\eta<1/2\) by the Dirichlet-GRH prime AP bound in the corresponding compressed phase, as in §16. The total absolute error is \(O(X^\eta\sqrt X L^K)=o(S_j)\); reduced main class weights are at most \(1/\varphi(T/(d,M))\ll \log\log(3p)/p\), and the power-saving tail (113) still sums to \(o(1)\). Nonreduced classes cost at most one prime per phase. For \(p>X^\eta\) the raw integer recurrence divided by \(S_j\) has at most the extra factor \(S/S_j\ll L\), absorbed by the power saving in X. The endpoint terms are \(o(S_j)\) by (112) or its large-component analogue. A union over both fixed signs only multiplies constants. This finishes the actual-phase proof.
+
+Neither (108) nor (109) includes unrestricted residual-index shapes, arbitrary linked drops, or arbitrary high first phases. Both are partial ordinary-square screens for fixed shifts, conditional on the named ERH.
