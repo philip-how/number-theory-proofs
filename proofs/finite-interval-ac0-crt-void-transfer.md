@@ -1010,3 +1010,55 @@ For these periods the total uninflated reciprocal mass is \(O(1/t_0)\), \(t_0=\l
 By Markov, discarding only an \(o(1)\) fraction *within the seed class* leaves \(V_t=o(1)\) uniformly on the retained classes. Intersect with the preceding ordinary-clean classes; at least \(\gg M/M_1\) residues remain. For each, the same uniform tame void and conditional AC0 transfers of §14 remove ordinary \(p\le X^{1-\eta}\) at negligible cost relative to the selected tame void. Summing their actual core-row counts gives at least \(X\exp(-O(W))/M_1=X\exp(-O(W+P_1))\) actual rows. Here \(\log M_1=O(P_1)\), and \(M_1\le M=X^{o(1)}\), so the length and uniform transfer error estimates on each individual core interval are unchanged.
 
 For the direct final high ordinary-prime subtraction on the original exponent interval, the rounding counts in the enlarged ranges are \(O(E X)\) by prime counting and the rank-two marker bound using \(Z/Y=(E X\log X)^{2/3}\). Recurring cost is \(O(X/\log X)\), as in §14. Both are negligible relative to the preceding actual void mass, choosing \(C_1\) sufficiently large and using \(W+P_1=o(U)\). The fixed Kummer seed giving the optional unbounded tame intensity under ERH supplies phases on every retained anchor and needs no change. This establishes the growing all-prime seed screen, with no asserted clearing of native nonordinary primes beyond \(P_1\). Higher ordinary private phases outside the stated endpoints remain unresolved.
+
+## 16.1. Polynomial and sparse bounded-\(h\) menus on the many-anchor rows
+
+Under the named Dedekind ERH, the preceding many-anchor theorem with its growing all-prime seed screen extends to the entire polynomial bounded-\(h\) and sparse bounded-\(h\) menu union of §15, while retaining the original-exponent endpoints of §16. This requires a uniform check of the arithmetic estimates when the residue \(t\bmod M\) changes, but not a new equidistribution hypothesis on its actual phases.
+
+Keep \(L,U,f,P_0,t_0,M,D,P_1,M_1\) as in §§14 and 16, with \(f\to\infty\), \(f=o(\log U)\), and suppose \(J,H_0\ge1\) are integer functions with
+\[
+   F=1+\log(2H_0),\qquad W=(J+F)(1+U/t_0),\qquad W+P_1=o(U),
+   \qquad P_1\le P_0,\ P_1\to\infty.
+\]
+For each residue \(t\bmod M\), include all actual compatible tame records of modulus \(r=d/h\le D\) in the union
+\[
+  K\le J;\qquad h\le H_0,\ K\le r^\tau\quad(0<\tau<1/3\ \text{fixed});\qquad
+  h\le H_0,\ K\text{ in any prescribed finite collection of §11.1 sparse menus}.
+\]
+Here \(h=(d,M)\), \(i=(p-1)/d\), \(K=ih\). The sparse menu hypotheses, including the strict cardinality exponents, are exactly those in §11.1. Then at least \(X\exp(-O(W+P_1))\) actual exponents in \([X,2X]\) avoid this entire tame union and every square prime \(p\le P_1\), and have no ordinary square owner with
+\[
+  p\le X\log X\,E\quad\text{or}\quad
+  p\operatorname{ord}_p(a)\le(X\log X\,E)^{5/3},
+  \qquad E=\exp(-C_1(W+P_1))
+\]
+for a sufficiently large fixed \(C_1\). In particular these are the original \(X(\log X)^{1-o(1)}\) and \(X^{5/3}(\log X)^{5/3-o(1)}\) endpoints; if \(W+P_1=o(\log U)\), the losses relative to \(X\log X\) and its \(5/3\) power are only \((\log\log X)^{o(1)}\). The growing dense menu \(K\le J\) and the ordinary-square part use no ERH; the extra polynomial/sparse menus use precisely the splitting-field ERH of §15. There is no native nonordinary square exclusion beyond \(P_1\) except through the selected tame menus.
+
+First, \(J,H_0<P_0\) eventually: \(Jf=o(U)\), \(Ff=o(U)\), \(t_0\sim U/f\), hence \(\log H_0=o(t_0)\). As in §15.1 every listed modulus \(r\) is \(P_0\)-rough and exceeds \(P_0\). A small prime divisor of \(r\) forces \(h>P_0\) by the saturation argument; this is impossible when \(h\le K\le J\) or \(h\le H_0\). The case \(r=1\) cannot occur at \(p>P_0\) in these menus, since then \(p=K+1\) with \(K\le J\) or \(K\) bounded in the polynomial/sparse menu at rank 1. In particular this does not require a bound on the height of the moving representative \(t\).
+
+For a soluble phase in the \(t\)-core \(n=t+Mu\), replace \(v\) in the §15.1 splitting estimates by \(v_t=-c/a^t\). The field is
+\[
+         F_t=\mathbb Q(\zeta_K,a^{1/i},v_t^{1/K}).
+\]
+The same proof of (16) gives \([F_t:\mathbb Q]\gg_{a,c} iK\varphi(K)\), **uniformly in \(t\)**, because the chosen rational-valuation minor of \(a,v_t\) is exactly the fixed nonzero minor of \(a,-c\): subtracting \(t\) times the valuation vector of \(a\) from the second column does not change its determinant. All ramification support is confined to primes dividing \(acK\). With the auxiliary cyclotomic factors of §7.1 (from \(g\mid r\) and the sieve terms), the fields are subfields of the fixed-base superfield
+\[
+          \mathbb Q(\zeta_{2Kgj},a^{1/K},|c|^{1/K}),
+\]
+since \(v_t^{1/K}\) is a root of unity times \(|c|^{1/K}a^{-t/K}\). Its logarithmic root discriminant is the uniform \(O_{a,c}(\log(2Kgj))\) of §9; in particular the factor \(a^{-t/K}\) causes no extra discriminant or height cost. The disjoint cyclotomic-factor argument of §7.1 depends only on the same fixed ramification support, and the omission factors of the rough sieve are unchanged. Thus every arithmetic estimate of §15.1 applies for all \(t\) with the **same** constants. For the \(K\le J\) list we obtain \(m_g^1\ll W f_1(g)/g\) for rough squarefree \(g\ge1\), where \(f_1(g)=g/\varphi(g)\); for the extra bounded-\(h\) lists the dyadic estimate (15b) holds with the present \(F,t_0\) and some fixed \(\kappa_0>0\). In particular its main term costs only \(O(F)\) in the \(h\)-sum as before, and the fixed strict exponents in the polynomial/sparse menus make the uniform error power-saving regardless of \(t\). The total intensity is \(O(W)\), and the total number of records for each t is \(D^{O(1)}\).
+
+Now use exactly the tilted weights and bounds (15c)–(15d) of §15.2 with
+\[
+ z_q=W q^{-1+1/t_0}+q^{-\Delta},\qquad
+ x_E=r_E^{-1}\exp(H\sum_{q\mid r_E}z_q),\qquad \Delta=\kappa_0/2.
+\]
+The proof there needs \(t_0\to\infty\), \(P_0^{1/t_0}=e\), the stated dyadic estimates, and (15d). These conditions hold here with the constants fixed uniformly: \(W=o(U)\) and \(P_0=\exp(U/f)+O(1)\gg U^2\) give \(W/P_0=o(1)\), so (15d) holds eventually for the fixed choice of \(H\). The same per-record Rankin exponent \(1/t_0\) and the dyadic splitting in §15.2 give \(\sum_{E:q\mid r_E}x_E\ll z_q,\ \sum_E x_E\ll W\) on every t. Thus the full selected list obeys the LLL without trimming, giving uniform \(\beta_t\ge e^{-O(W)}\) and the conditional cost of an extra phase of core period \(T\) is at most \(T^{-1}\exp(C\sum_{q\mid T,q>P_0}z_q)\).
+
+Retain the \(M_1\)-seed residues in §16, which clear all squares through \(P_1\), and a \(1-o(1)\) fraction of which clear the ordinary squares through \(P_0\). Apply the restricted-residue averaging of §16 to the new explicit conditional cost, with the very same exact compatibility fraction \(h_1/h\) and true period \(p r_1\). For soluble seed phases \(r_1\gg_{a,c,n_0}\log p\), and the rough divisor estimates with true periods \(p r_1\) remain valid. The average cost is at most
+\[
+ O(1/t_0)+O\left(\prod_{q>P_0}\left(1+\frac{\exp(C z_q)-1}{q-1}\right)-1\right)
+ \ll \frac1{t_0}+
+        \frac{W P_0^{-1+1/t_0}}{\log P_0}
+        +\frac{P_0^{-\Delta}}{\log P_0}=o(1).
+\]
+Here \(z_{\max}=o(1)\), and the prime sums are precisely those in §15.2. Thus Markov discards only an \(o(1)\) fraction within the seed class even for this larger menu; no factor \(M_1\) appears. The same conditional AC0 transfer, summed over the ordinary low-prime phase records, and the same direct original-exponent subtraction at high ordinary primes as in §16 prove the asserted \(X\exp(-O(W+P_1))\) row count and endpoints, since \(W+P_1=o(U)\).
+
+Finally the generic fixed seed \(K_0\) of §9.1 using \(a,-c\) again supplies actual tame phases on every retained \(t\)-core with exact \(h=1\) and common order \(r\): these phases lie in the polynomial \(K\le r^\tau\) menu for sufficiently large \(r\), since \(H_0\ge1\). Its ERH harmonic intensity lower bound \(\gg f(U)\) therefore holds uniformly on all the cores used here, even if \(J<K_0\). The unrestricted high compressed-\(h\) or residual-index branches, native squares beyond \(P_1\), and ordinary squares beyond the stated endpoints remain unresolved.
