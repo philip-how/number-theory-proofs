@@ -7,7 +7,7 @@
   2^{p-1}\not\equiv1\pmod{p^2},
   \qquad -c\bmod p\in\langle 2\bmod p\rangle
 \]
-has lower relative \((\log p)/p\)-weighted density greater than \(0.0015\). Each such prime admits, for every fixed \(r\ge2\), an infinite arithmetic progression of positive exponents \(j\) with \(p^r\mid2^j+c\). In particular, on the stated hypotheses, no translate of either \(\{2^j+1\}\) or \(\{2^j-1\}\) is eventually squarefree.
+has lower relative \((\log p)/p\)-weighted density greater than \(0.0015\). Section 7 strengthens the uniform lower bound to \(0.0082\). Each such prime admits, for every fixed \(r\ge2\), an infinite arithmetic progression of positive exponents \(j\) with \(p^r\mid2^j+c\). In particular, on the stated hypotheses, no translate of either \(\{2^j+1\}\) or \(\{2^j-1\}\) is eventually squarefree.
 
 ## 1. Density and hypotheses
 
@@ -190,3 +190,65 @@ For the quantitative claim, fix \(r\ge1\) and take exactly \(m_Y=\lfloor(\eta/4)
                          =(1+o(1))\log\log Y .
 \]
 Hence for some absolute \(\kappa>0\) (for instance \(\eta/8\)), every sufficiently large \(Y\) supplies an exponent \(j_Y\) with at least \(\kappa\log\log j_Y\) distinct exact-depth-\(r\) factors. This completes the claim using only the GRH density input already named in §2 and the unconditional Brun–Titchmarsh inequality. The precise statement is a simultaneous ordinary-owner construction for fixed shifts, not a primitive Wieferich-square classification or an assertion of non-squarefreeness at all exponents.
+
+## 7. A sharper uniform density using the full 2-adic sum
+
+The simpler bounds of §§3–4 suffice for the application. In fact one can obtain
+\[
+           \delta(2,b)>\frac{68913}{128800}>0.5350
+\]
+uniformly in every fixed nonzero integer target \(b\), using only the finite radical calculation and the same base-2 Hooley tail. Consequently the lower \((\log p)/p\)-weighted density of eligible ordinary primes in §5 exceeds \(0.0082\). We give the details to address the entanglement of the odd fields with higher 2-power radicals.
+
+For \(w\ge4\), put \(E_w=\mathbb Q(\zeta_{2^w},2^{1/2^w})\) and \(F_w=E_w(t^{1/2^w})\), with positive real radicals. These fields are Galois over \(\mathbb Q\). The group \(H=\operatorname{Gal}(F_w/E_w)\) is cyclic of order \(2^w\): choose an odd prime \(q\) with odd valuation in \(t\), which exists since \(t\) is odd and not a perfect power. Since \(E_w\) is unramified at \(q\), the valuation of \(t^{1/2^w}\) over any \(q\)-place has denominator \(2^w\) in lowest terms when normalized to extend the base's integer valuation. The relative ramification index, and hence relative degree, is at least \(2^w\), giving equality. The group acts by multiplying the radical by \(2^w\)-th roots of unity.
+
+Complex conjugation \(c_0\) fixes the positive radicals and inverts the roots of unity, so \(c_0 h c_0^{-1}=h^{-1}\) for \(h\in H\). The commutator subgroup of \(\operatorname{Gal}(F_w/\mathbb Q)\) therefore contains \(2H\), the even translations. Let \(L\) be any finite compositum of the odd-index fields and odd cyclotomic character fields of §2. Its radical kernel over an odd cyclotomic field has odd order. The intersection \(J=F_w\cap L\) is Galois of 2-power degree over \(\mathbb Q\), so it lies inside that odd cyclotomic field and is abelian. It follows that \(2H\) fixes \(J\), and
+\[
+                  J\subseteq F_w^{2H}=E_w(\sqrt t).
+\]
+As already shown in §2, \(E_w\cap L=\mathbb Q\). In particular the intersection \(J\) has degree at most two (base changing \(J\) to \(E_w\) preserves its degree, and \(E_wJ\subseteq E_w(\sqrt t)\)).
+
+In the finite compositum \(F_wL\), fix compatible Frobenius restrictions to \(E_w\) and \(L\). The remaining possible restrictions to \(F_w\) are a coset of \(H\cap\operatorname{Gal}(F_w/J)\), which contains \(2H\). Multiplication by the even translations uniformly permutes all higher radical digits within either parity. More formally, the uniform measure on the finite Galois group, which gives Chebotarev densities for the class-invariant conditions used here, is invariant under this action; after also conditioning on a parity, the even translations act transitively on the radical residues of that parity.
+
+If \(v=v_2(p-1)\ge3\), take \(w\ge v+1\). On \(t^{1/2^v}\) Frobenius acts by multiplication by \(\zeta_{2^v}^{B'}\), where \(B'\) is the discrete log \(e_t\bmod2^v\) of §3 times an odd unit. Indeed the ratio of the \(p\)-th power of the reduced radical to the radical is \(t^{(p-1)/2^v}\); choosing a generator of the finite multiplicative group identifies this with the indicated root of unity. The parity of \(e_t\), and each of the congruences to zero or the halfway residue modulo a power of two used below, are unaffected by replacing \(e_t\) by an odd multiple. Thus the radical translation's higher bits are uniform conditional on its parity, for each fixed base-2 event and the finite odd conditions. In particular each of those zero or halfway residue conditions on the discrete logarithm has the probability dictated by this even-translation count; arbitrary choices of its discrete-log generator need not be fixed. Pass to \(G_o\) by the Hooley tail of §2. For every event in the base-2 field lying in \(p\equiv1\bmod8\), the quadratic character computation of §3 gives the same conditional square probability
+\[
+ q_t=\frac{1}{2}\left(1+\prod_{\ell\mid\operatorname{sf}(t)}
+                             \frac{-\ell}{\ell^3-\ell-1}\right),
+              \qquad \frac{10}{23}\le q_t\le\frac{13}{23},
+\]
+conditional also on \(G_o\). We use just the lower bound on \(q_t\).
+
+The event \(v=v_0\ge3\) has density \(2^{-v_0}\). From the exact radical degrees of §3, conditional on \(v=v_0\), the distribution of \(A=v_2(I_p(2))\) is
+\[
+       \Pr(A=a\mid v=v_0)=2^{-a}\quad(1\le a<v_0),\qquad
+       \Pr(A=v_0\mid v=v_0)=2^{1-v_0}.
+\]
+For example the density with \(v=v_0,A\ge a\) is the difference of the splitting densities at cyclotomic levels \(2^{v_0}\) and \(2^{v_0+1}\) with the same \(2^a\)-th radical, giving \(2^{-v_0-a+1}\). This is unchanged conditional on \(G_o\) by §2.
+
+For \(k=1\), either sign of the target has automatic membership on \(A=1\) for \(v\ge3\). For \(A=a\ge2\), the congruence in §3 requires an even specified residue modulo \(2^{a-1}\) for \(e_t\). The residue is zero if \(a<v\) or the target is positive; in the remaining case it is \(2^{v-2}\bmod2^{v-1}\), still even because \(v\ge3\). Its conditional probability is \(q_t\,2^{-(a-2)}\) by the even-translation argument. Summing over \(A\) gives, for fixed \(v\ge3\), the conditional membership factor
+\[
+ \frac12+\sum_{a=2}^{v-1}2^{-a}q_t\,2^{-(a-2)}
+        +2^{1-v}q_t\,2^{-(v-2)}
+       =\frac12+\frac{q_t}{3}+\frac{8q_t}{3}\,4^{-v}.
+\]
+Now sum over \(v\ge3\) with weights \(2^{-v}\), and add the automatic density \(1/2\) from \(p\equiv3,5\bmod8\). Ignoring the \(p\equiv7\bmod8\) class gives the required lower bound
+\[
+             \delta(2,\pm t^2)\ge\left(\frac58+\frac{5q_t}{56}\right)S_o
+                        \ge\frac{855}{1288}\,S_o .
+\]
+Here \(\sum_{v\ge3}8^{-v}=1/448\). The infinite sum causes no further density issue, since \(v\ge V\) lies in \(p\equiv1\bmod2^V\), whose density tends to zero.
+
+For \(k=0\), the same argument applies with specified even residue modulo \(2^a\) on \(A=a\) for every \(v\ge3\). The conditional probability is now \(q_t\,2^{-(a-1)}\), including \(a=v\) where the negative target has the halfway residue. Thus the conditional sum for fixed \(v\) is
+\[
+ \sum_{a=1}^{v-1}2^{-a}q_t\,2^{-(a-1)}
+        +2^{1-v}q_t\,2^{-(v-1)}
+        =\frac{2q_t}{3}+\frac{4q_t}{3}\,4^{-v}.
+\]
+Its contribution, summed over \(v\ge3\), is \(19q_t/112\). The class \(p\equiv7\bmod8\) has \(A=v=1\), so plus requires \(t\) square and minus nonsquare. The quadratic character on this class is a fixed sign times the product of the odd characters in §3 (by reciprocity); either specified sign conditional on \(G_o\) has probability at least \(10/23\). Hence, including the automatic half of primes,
+\[
+ \delta(2,\pm t)\ge
+       \left(\frac12+\frac14\frac{10}{23}+\frac{19q_t}{112}\right)S_o
+                   \ge\frac{879}{1288}\,S_o.
+\]
+This proves a stronger \(k=0\) bound without invoking the full two-variable analytic density theorem.
+
+For \(k\ge2\), retain \(11S_o/16\) from §3; pure signed powers of 2 retain at least \(5/8\) from §4. Since the least remaining coefficient is \(855/1288\), the exact certificate \(S_o>403/500\) proves the asserted strict uniform density \(>(855/1288)(403/500)=68913/128800>0.5350\), using the same reduction of odd exponent factors as in §2. Combining with Ogarko's named weighted \(0.4732275\) lower bound as in §5 yields lower ordinary-eligible weighted density greater than \(0.0082\) for every fixed nonzero shift. No independence between Wieferich status and these Artin–Kummer conditions has been assumed.
