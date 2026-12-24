@@ -2441,3 +2441,157 @@ For the nonsquarefree-b branch of §25.2 the uniform h cap can be larger than is
  1/2+3\beta/4+(3\tau/2)(1+\beta/2)=.8975<1 .
 \]
 The polylogarithmic \(i\ge P_0\) branch and large-index \(i>(\log(2d))^A\) branch in this proof need only be counted in the nonsquarefree-rank bands \(B\ge P_0^2/2\); their main bounds and normalized actual-phase losses remain \(o(1)\) there by the same estimates of §§25.1 and 25.4. In the \(i<P_0\) branch, the small-square probe disjointness and main weight \(\sum_{q>P_0}1/\varphi(q^2)\ll1/P_0\) are unchanged. Thus the \(o(S_*)\) actual-phase deletion for **all** nonsquarefree b, with arbitrary \(h\le P_0^{1/5},\,i\le d^{.15},\,d\le D,\ p>P_0\), is valid on both translated rough families. This covers in particular the entire larger h cap of their powerful-menu screens, without shrinking it merely to fit the lower/upper complexity-tail loss. More generally the same argument works with \(\beta<.4\) and \(1/2+3\beta/4+(3\tau/2)(1+\beta/2)<1\), choosing positive sieve constants satisfying the preceding strict inequalities. The \(O(\beta)\) moderate-deviation deletions still require the separate sufficiently small cap described above.
+
+
+## 26. Actual compressed-phase decorrelation across rank-separated ranges
+
+The preceding screens have used a union bound on actual phases. There is a different type of information available: conditional first moments of the phase classes themselves, with an asymptotically negligible dependence on an earlier compressed congruence of smaller modulus. In particular this gives actual mixed first-moment factorisation on finite intervals between sufficiently rank-separated lists, and shows that compatible pairs with small nontrivial shared rank divisors contribute negligibly. It is not a full Poisson law: within a rank range highly overlapping moduli remain uncontrolled.
+
+We use named Dedekind ERH for the split-prime counts throughout. Let \(L=\log X\), choose
+\[
+ P_0=\left\lfloor \frac{L}{(\log L)^2}\right\rfloor,\quad
+ M=\operatorname{lcm}(1,\ldots,P_0)^2,\quad S=X/M,\quad t_0=\log P_0 .
+\]
+Thus \(S=X^{1-o(1)}\), and taking \(P_0\) closer to L than in the fixed-power anchors is useful here. Use either translated link \(s=-1\) or \(s=2\), writing \(n=M u-s\in[X,2X]\). As in §§23–24 the two positive forms are \(n,(n+1)/2\) for \(s=-1\), and \(n/2,n+1\) for \(s=2\). Fix any \(0<\delta<1\) and require both forms to be squarefree and free of prime factors below \(z=\exp(L^\delta)\). Write
+\[
+                 V(z)=\prod_{P_0<q<z}(1-2/q),\qquad S_*=S V(z).
+\]
+These genuine rough-squarefree integer rows have size \((1+o(1))S_*\). This uses subpower roughness, so the two-sided DHR coefficients tend to one, unlike the finite-coefficient polynomial roughness constructions of §23.
+
+Fix a finite set \(\mathcal H\) of positive h, \(0<\tau<1/3\), and \(0<\rho<1/2\). A phase record consists of a prime \(p>P_0\), a sign \(c=3\) or \(-3\), rank \(d=\operatorname{ord}_p(2)\), residual index \(i=(p-1)/d\), \(h=(d,M)\in\mathcal H\), and compressed rank \(b=d/h\). Use records satisfying
+\[
+        \operatorname{ord}_p(-2^s c)=b,\quad b\text{ squarefree},\
+            i\le d^\tau,\quad i<P_0,\quad P_0<b\le X^\rho .
+\]
+Since h=(d,M) lies in a fixed finite set, its prime-power valuations are strictly below the corresponding valuations in M for all sufficiently large X. Thus \((b,M)=1\), and in particular b is \(P_0\)-rough. For every record there is a unique actual core phase \(u\equiv a_p\bmod b\), since \(2^M\) has exact order b and the target \(-2^s c\) lies in this unique cyclic subgroup of \(\mathbb F_p^\times\). Then \(\gcd(b,a_p)=1\) and the actual linked drop \(e_s=\gcd(d,n+s)\) is exactly h on that phase. This is a record of the true tame phase, not merely an ambient field-splitting candidate. Discard records whose phase forces one of the two forms to vanish modulo a prime \(q<z\) dividing b, because they cannot hit our rough rows. All remaining records are called admissible. The theory below holds for **any sublists** of these phase records. In particular one can use one sign or both.
+
+For a list \(\mathcal A\) write the phase intensity
+\[
+                  \lambda(\mathcal A)=\sum_{p\in\mathcal A}1/b_p,
+          \qquad Z_{\mathcal A}(u)=\sum_{p\in\mathcal A}
+                              1_{u\equiv a_p\pmod {b_p}},
+\]
+where the record, including sign, is understood in each summation. All intensities in this theorem are bounded by a fixed constant depending on \(\mathcal H,\tau,\rho\).
+
+Choose fixed \(\eta,\sigma>0\) with \(\eta+\sigma<(1-3\tau)/2\). The principal assertion is a uniform actual conditional first-moment theorem. For any admissible list \(\mathcal A\) with compressed ranks \(A\le b\le B\), and any squarefree modulus l with \((l,M)=1,\ l\le A^\eta,\ lB\le X^\rho\), and any residue class \(u\equiv a\bmod l\) compatible with the roughness of the two forms, the mean number of hits \(Z_{\mathcal A}\) on that class of the genuine rough-squarefree rows is
+\[
+                              \lambda(\mathcal A)+o(1).             \tag{143}
+\]
+The error is uniform in the list, modulus and residue at these horizons. No modulus l depending on unverified distribution of actual phases is assumed.
+
+For example, take any fixed number k of separate admissible lists \(\mathcal A_j\) with rank ranges \([A_j,B_j]\), such that
+\[
+                \prod_{m<j} B_m\le A_j^\eta\quad(j\ge2),
+                  \qquad \prod_{j=1}^k B_j\le X^\rho .
+\]
+Then their true phase counts have the mixed first moment
+\[
+     \frac1{\#\{\text{rough-squarefree rows}\}}
+                  \sum_{\text{rough-squarefree rows}}\prod_{j=1}^k
+                       Z_{\mathcal A_j}(u)
+                      =\prod_{j=1}^k\lambda(\mathcal A_j)+o(1).       \tag{144}
+\]
+In particular actual rank ranges separated by a suitable power gap have negligible excess pair correlation. These are finite-interval statements, not statements about a uniform residue in the generally much larger full least common multiple.
+
+There is also a direct same-range bound for small shared divisors. Among admissible records with \(b\le X^{\rho/2}\), sum the proportions of rough-squarefree rows hitting an ordered pair of records, restricted to \(1<g=\gcd(b_1,b_2)\le \max(b_1,b_2)^\eta\). This sum is \(o(1)\). One may decrease \(\eta\) slightly for the dyadic endpoint rounding as in the proof below. Incompatible pairs contribute zero. The analogous pair mass with weight \(1/(b_1b_2)\), without requiring compatibility, is \(o(1)\) for **all** noncoprime pairs. The stronger actual intersection statement is currently only for small shared gcds.
+
+### 1. An extra phase-residue Kummer probe
+
+For a record in a band \(B<b\le2B\) put \(t=\log B\). Let \(g\mid b\), \(g>1\), and \(r\bmod g\) be the specified phase residue. Thus g is odd and coprime to \(6ih\), since \(g\) is \(P_0\)-rough, \(i<P_0\) and h belongs to a fixed finite set. Write \(v_s=-2^s c\).
+
+The necessary condition \(a_p\equiv r\bmod g\) is
+\[
+                v_s\,2^{-Mr} \text{ is a }g\text{-th power in }
+                         \mathbb F_p^\times,
+\]
+because \(2^{M(a_p-r)}\) equals that target ratio. Hence the supporting p splits in
+\[
+     F_{g,r}=\mathbb Q\big(\zeta_{ihg},2^{1/i},
+                               v_s^{1/(ih)},(v_s2^{-Mr})^{1/g}\big).
+\]
+This extra radical is sensitive to the *actual phase*, not just to the two target orders. We verify its degree over the old mixed field F of (15). First adjoining \(\zeta_g\) to F multiplies its degree by \(\varphi(g)\): F is unramified outside \(6ih\), whereas \(\mathbb Q(\zeta_g)\) is unramified outside primes of g, so the intersection is unramified at every finite prime and is \(\mathbb Q\). Over the cyclotomic base \(C=\mathbb Q(\zeta_{ihg})\), the old radical extension has degree dividing \(i^2h\). In contrast \((v_s2^{-Mr})^{1/g}\) generates degree exactly g over C. Indeed its rational base has valuation 1 at 3, and if a power j of the base belonged to \(C^{\times g}\), the real-radical argument of (15) in an abelian cyclotomic field (using also \(\zeta_{2g}\) to remove a possible negative sign) would force \(g\mid 2j\), hence \(g\mid j\) since g is odd. Equivalently the Kummer class has full order g. The two radical extensions over C are Galois with coprime degrees, hence disjoint. Thus
+\[
+                         [F_{g,r}:F]=g\varphi(g).                  \tag{145}
+\]
+For \(g=1\) read \(F_{1,r}=F\).
+
+There is no large coefficient-height cost from the term \(2^{-Mr}\): after enlarging the cyclotomic base if necessary, all fields lie inside the radical superfield with exponents ihg and fixed rational/integer bases 2 and \(-c\), as in §23. Its logarithmic root discriminant is \(O(\log(2ihg))\), also after adjoining any sieve cyclotomic modulus j with bound \(O(\log(2ihgj))\). All ramification is supported on primes of \(6ihg\); the sieve moduli j are squarefree, supported on primes below the rough cutoff, excluding \(6ihg\). Thus all corresponding degree factors in the upper sieve multiply.
+
+Use the same Rosser upper sieve over b as §13 with level \(B^\sigma\) and threshold \(\min(P_0,B^{\sigma/(2s_0)})\), for fixed sufficiently large \(s_0\). In particular the log threshold is \(\gg t_0\) uniformly because \(B\ge P_0/2\). The split-prime errors in ERH over the height interval \(ihB<p\le 2ihB+1\) are \(O(\sqrt{ihB}\,t^C)\) per sieve term, for g bounded by any fixed power of B. Summing over \(i\le (2hB)^\tau,\ i<P_0\) and fixed h costs \(O(B^{1/2+3\tau/2+\sigma}t^{C'})\). For the main term, (145) and (56), together with \(\varphi(ih)\ge\varphi(i)\varphi(h)\), give the following uniform upper count for the admissible records (and any sublist):
+\[
+ N_{g,r}(B) \ll \frac{B}{t\,t_0\,g\varphi(g)}
+                          + B^{1/2+3\tau/2+\sigma}t^{C'}             \tag{146}
+\]
+when \(g\mid b\), \(a_p\equiv r\bmod g\). If r is impossible the count is zero. The error here is for a **specified g and residue r**, and we do not sum it over all residues modulo g.
+
+With g=1, the upper count gives \(\lambda(\mathcal A)=O(1)\) uniformly for all lists up to \(B\le X^\rho\), by summing \(N_{1,0}(B)/B\) over dyads starting at \(P_0/2\). The main integral is \(\ll \log L/t_0=O(1)\); the remainder exponent is strictly below 1. Moreover the same estimate for a tail \(i>J\) multiplies the main bound by \(O(1/J)\), since \(\sum_{i>J}f_5(i)/(i\varphi(i))\ll1/J\); the normalized error sum is \(o(1)\). Thus for fixed J the harmonic weight of these records is \(O(1/J)+o(1)\).
+
+### 2. Uniform small dependency weight of prime divisors
+
+For every squarefree or nonsquarefree modulus \(l\le X^C\) with all prime factors above \(P_0\), where C is fixed, one has uniformly
+\[
+   \sum_{\substack{g\mid l\\g>1}}1/g=o(1),\qquad
+   \sum_{\substack{g\mid l\\g>1}}1/\varphi(g)=o(1).                  \tag{147}
+\]
+Indeed \(\sum_{q\mid l}1/q=o(1)\): below \(2\max(C,1)L\) Mertens bounds it by \(\log(\log(2\max(C,1)L)/\log P_0)+o(1)=o(1)\); above that point the number of prime factors is \(O(L/\log L)\), so their total reciprocals are \(O(1/\log L)\). The two divisor sums are bounded by the respective Euler products minus 1, using local factors \((1-1/q)^{-1}\) and \(1+q/(q-1)^2\). This proves the assertions.
+
+We also need a coprime-sublist mass bound. For fixed \(J\), in the phase sublist \(i\le J\) (and finite h) the total harmonic weight of records with \(g\mid b\) is
+\[
+                         m_g(J)\ll_J 1/g                           \tag{148}
+\]
+uniformly for \(P_0\)-rough \(g\le X^\rho\). To see this, write \(b=g m\); then \(m\) is \(P_0\)-rough and \(p=ih g m+1\) is prime, with \(K=ih\) in a fixed finite set. The case \(m=1\) costs \(O_J(1/g)\). In a dyad \(Y<m\le2Y,\ Y\ge P_0/2\), apply the elementary two-dimensional upper sieve to the two forms \(m\) and \(Kgm+1\). For m impose no prime divisor below \(\min(P_0,Y^{\epsilon_0})\), while for \(Kgm+1\) sift to \(Y^{\epsilon_0}\); \(\epsilon_0>0\) is fixed sufficiently small, sieve level \(Y^{1/2}\). The latter form is larger than the sieve cutoff here, so primality implies the required sifting. The local root counts are at most two, exactly two where both forms are sifted and the prime does not divide Kg, and otherwise one where just the second is sifted and that prime does not divide Kg. The prime factors of fixed K only change the constant; all prime factors of g exceed \(P_0\) and their product omission for the prime form is bounded by \(1+o(1)\) from (147). If some local obstruction removes all residues, the candidate count is simply zero. The dimension-two upper product estimate gives a main \(O_J(Y/[(\log Y)t_0])\), since \(\log\min(P_0,Y^{\epsilon_0})\gg t_0\) in the only relevant dyads. The CRT remainder \(O(Y^{1/2}(1+\log Y)^7)\) is smaller uniformly for \(Y\ge P_0/2\). Thus the total reciprocal m sum is \(O(1+\int_{t_0-O(1)}^L du/(u t_0))=O(1)\), proving (148).
+
+For the whole \(i<P_0\) phase list, (148), (147), and the \(O(1/J)+o(1)\) harmonic tail imply
+\[
+                \sum_{\substack{\text{records}\\(b,l)>1}}1/b=o(1)    \tag{149}
+\]
+uniformly for \(l\le X^C\) all of whose prime factors exceed \(P_0\): first bound the \(i\le J\) part by \(C_J\sum_{q\mid l}1/q\), then let J grow after taking X large. The same statements hold for any sublists. In particular the independent product weights of noncoprime pairs in bounded-intensity lists sum to \(o(1)\).
+
+### 3. Uniform conditional harmonic intensity
+
+For a class \(u\equiv a\bmod l\) and a phase list \(\mathcal A\) define the CRT-compatible conditional harmonic intensity by
+\[
+ W_\mathcal A(a,l)=\sum_{\substack{p\in\mathcal A\\
+                         a_p\equiv a\bmod(l,b_p)}}
+                            \frac{(l,b_p)}{b_p}.
+\]
+All \((l,b)=1\) records are compatible; thus (149) gives \(W_\mathcal A(a,l)\ge\lambda(\mathcal A)-o(1)\). For the upper bound in a band \(B'<b\le2B'\), write \(t=\log B'\) and overcount the noncoprime records by summing over all \(g\mid l,\ g>1\) for which \(g\mid b,\ a_p\equiv a\bmod g\). Use (146) for the specified residue \(r=a\bmod g\), multiplying by \(g/B'\). The resulting main contribution is at most
+\[
+                    O\!\left(\frac1{t\,t_0}
+                                    \sum_{g\mid l,\ g>1}1/\varphi(g)\right).
+\]
+The error in the band is at most
+\[
+              O\!\left(B'^{-1/2+3\tau/2+\sigma}(\log B')^{C'}
+                                  l\,\tau(l)\right).
+\]
+In the range of (143), \(l\le A^\eta\le(2B')^\eta\), so the latter bound saves a fixed power of \(B'\) after absorbing the divisor function \(\tau(l)\ll_\epsilon l^\epsilon\), by the strict inequality on \(\eta+\sigma\). The errors therefore sum to \(o(1)\) over the dyadic bands, while the main sums are \(o(1)\) by (147). Consequently
+\[
+                             W_\mathcal A(a,l)=
+                                       \lambda(\mathcal A)+o(1)     \tag{150}
+\]
+uniformly. This proves a conditional phase count even with many previous prime restrictions encoded in l, but only when l is small in the stated power sense relative to the new rank range.
+
+### 4. Finite interval transfer and mixed counts
+
+The core u interval has length \(S+O(1)\). For any squarefree modulus t composed of primes above \(P_0\), \(t\le X^\rho\), and any individually roughness-compatible residue of u modulo t, the number of genuine rough-squarefree rows in that class is
+\[
+                              (1+o(1))S_*/t                         \tag{151}
+\]
+uniformly. The roughness count follows from the exact two distinct roots per prime above \(P_0\) and zero below it, except omitting factors at primes dividing t (where compatibility already ensures no forbidden root). By (147) the omission multiplier is \(1+o(1)\). Apply the two-sided DHR sieve on the progression of length \(N=S/t+O(1)\), cutoff z, first with level \(z^{s_0}\) for any fixed sufficiently large sieve parameter \(s_0\). Uniformly in the progressions, \(z^{s_0}=N^{o(1)}\) since \(\log N\asymp L\) and \(\log z=L^\delta=o(L)\). The coefficient error tends to zero, and the CRT remainders are at most \(2^{\omega(m)}\) per squarefree sieve modulus m, giving \(O(z^{s_0}(1+\log(z^{s_0}))^7)=o(NV(z))\) overall. This bounds the relative rough count between \(f_2(s_0)-o(1)\) and \(F_2(s_0)+o(1)\); letting \(s_0\to\infty\) after X proves the uniform relative asymptotic. This also gives the claimed full-row count at t=1.
+
+For squarefreeness, any repeated prime q of either positive form is at least z on the rough rows. For q coprime to t the costs in that progression are at most \(O(N/z+\sqrt X)\) in total by the two simple-root residue counts modulo \(q^2\). For q dividing t, since t is squarefree and both form coefficients are coprime to such q, each compatible \(q^2\)-condition restricts to one residue modulo q of the progression parameter; their total cost is \(O(N\sum_{q\mid t,q\ge z}1/q+\omega(t))\). This is \(o(NV(z))\), since \(z\) grows faster than any power of L, \(t\le X^\rho\) and \(1/V(z)\) is at most polylogarithmic in X. The first cost is likewise negligible because \(\rho<1/2\). This proves (151).
+
+Apply (151) to the given class l and each compatible phase class modulo b, using the joint CRT modulus \(t=[l,b]\le lB\le X^\rho\). The combined class is automatically compatible with roughness because the individual classes are, and the modulus is squarefree. The uniform relative error in (151) times the bounded conditional harmonic intensity from (150) proves (143). For (144) use (151) on each compatible tuple of phase records and the lcm of its compressed ranks, which is squarefree and at most the product bound. The sum of those lcm reciprocals factorises by iterating (150): if an earlier tuple is incompatible it contributes zero; otherwise its CRT class has \(l\le\prod_{m<j} B_m\) and the new factor is \(\lambda(\mathcal A_j)+o(1)\), uniformly. All weighted sums stay bounded by induction since the one-list intensities are bounded. This proves the asserted mixed first moment.
+
+Finally for the small-shared-gcd actual pair estimate take the larger rank in a band \(B'<b_2\le2B'\), with \(b_1\le b_2\), and write \(m_g'\) for the harmonic weight of first-list records with \(b_1\le2B'\), \(g\mid b_1\). If the pair is compatible and its gcd is \(g>1\), (151) weights its intersection by at most \((1+o(1))g/(b_1b_2)\). Overcount by allowing any g of the stated small size dividing both compressed ranks, with their residues matching modulo g. Use (146) for the second phase (with residue determined by the first). The main weighted sum in the band is at most
+\[
+            O\!\left(\frac1{t\,t_0}
+                          \sum_{g>1} m_g'/\varphi(g)\right)
+                 = o(1)/(t\,t_0).
+\]
+Here the last assertion is uniform: exchange records with their divisors and use (147) on every \(b_1\), whose total harmonic mass is bounded. The error bound has the factor \(\sum_{g\le(2B')^\eta} g m_g'\ll (B')^{\eta+o(1)}\) by the divisor bound applied to each first-record rank \(b_1\le2B'\), and again sums to \(o(1)\). The main terms sum to \(o(1)\) over all bands. The slight dyadic factor 2 is harmless by taking the g-cutoff exponent slightly below the strict margin. All pair lcm's are at most \(X^\rho\) since each rank is at most \(X^{\rho/2}\); thus (151) applies on the actual finite interval. This finishes the small-gcd assertion.
+
+The restriction \(i<P_0\) is to keep the new phase-probe cyclotomic modulus disjoint from the old radical exponents. For fixed finite h the omitted portion \(P_0\le i\le d^\tau\) of the same squarefree-b family has \(o(S_*)\) row coverage in the same rank range, by applying the g=1 estimate (146) without any probe (whose degree and errors do not require \(i<P_0\)), using the convergent i tail and the uniform rough phase count; no mixed moment for that omitted portion is asserted.
+
+The point of this result is phase-sensitive rather than support-sensitive: extra divisibility by g gives only \(\varphi(g)\) in the support sieve, while specifying the actual phase residue gives \(g\varphi(g)\). This yields finite-interval decorrelation over rank gaps, without treating full-period CRT densities as counts in short intervals. It is not enough by itself to lower-bound the avoidance probability for all typical compressed ranks at once, since overlaps with large common divisors within a rank range and the multiplicities of hit counts are still not controlled. In particular no generic ordinary square-owner or fixed-shift infinitude theorem follows.
