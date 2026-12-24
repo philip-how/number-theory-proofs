@@ -550,3 +550,72 @@ For this logarithmic tail it would not suffice to use the uniform \(b^{o(1)}\) i
  e_X\ll (U/P_0+P_0^{-\kappa_0})/\log P_0 ,
 \]
 where \(\kappa_0\) is the common positive dependency exponent of §11.1/§10. Hence \(b^{e_X}=1+o(1)\) uniformly in the stated cutoff, and the actual conditional sum is still \(o(1)\). The number of eligible p is \(X^{o(1)}\) there, so the accumulated (5) errors are negligible relative to the CRT void. All these phases are removed on the same rows. In particular positive \(\nu<1/2\) permits K strictly above the square-root scale by a logarithmic factor in a genuinely critical selected-prime window. The finite-height restriction \(\exp(U^{C_*})\) matters; the estimate is not asserted at arbitrary b. Higher K of other shapes and unrestricted actual singleton squares remain outside these results.
+
+
+### 11.4. Smooth components of the compressed index
+
+Let \(S_0(K)\) be the full \(P_0\)-smooth part of \(K=ih\), including every prime power with prime at most \(P_0\). In particular \(h\mid S_0(K)\). Fix \(0<\eta_0\le t<1,\ 0<\delta<s<1\) such that
+\[
+                   (1-s)\eta_0>(3t-1)/2.                         \tag{17}
+\]
+One may include all actual tame contacts with
+\[
+      p>P_0,\quad \log b\ge P_0^{1-\delta},\quad b\le D,\quad
+                  K\le b^t,\quad S_0(K)\ge b^{\eta_0}
+\]
+in the simultaneous avoidance of §11.1, with no roughness or exact target-order restriction. In each dyad \(B<b\le2B\), count K by its smooth divisor \(w=S_0(K)\):
+\[
+ \#\{K\le(2B)^t:S_0(K)\ge B^{\eta_0}\}
+ \ll B^t\sum_{\substack{w\ge B^{\eta_0}\\w\ P_0\text{-smooth}}}1/w
+ \le B^{t-(1-s)\eta_0}
+                      \prod_{q\le P_0}(1-q^{-s})^{-1}
+ =B^{t-(1-s)\eta_0+o(1)}.
+\]
+Uniformly from the stated dyads, \(\log B\ge P_0^{1-\delta}-\log 2\), so the logarithm of this product \(O_s(1+P_0^{1-s})=o(\log B)\) because \(s>\delta\). Thus §11.1 applies with \(\rho=t-(1-s)\eta_0\ge0\), its strict condition \(t+2\rho<1\) exactly (17). The conclusion includes any h-dominated compressed index satisfying \(h\ge b^{\eta_0}\), since h divides its smooth component. For example \(t=1/2\) permits \(\eta_0>1/4\) by choosing sufficiently small fixed \(s,\delta\); \(t=0.6\) permits \(\eta_0>0.4\); and any \(t<1\) allows \(\eta_0\) sufficiently close to t. The resulting union may be taken on the same rows as the auxiliary families below. This applies equally to the fixed independent shifts of §9, where the same sparse-index theorem was proved.
+
+### 11.5. A rank-one selected smooth component, including mixed h/i factors
+
+In the next part as well, \(S_0(K)\) means the full \(P_0\)-smooth part of K (not merely that of i). We use the anchor \(P_0=\lfloor U^A\rfloor\), \(U=\log\log X\), with A sufficiently large for the preceding finite union. These are complementary high-index restrictions; the generic rough high-index branch remains open.
+
+Fix constants \(0<\lambda\le\tau<1\), \(0<\delta<s<1\) satisfying the strict margins
+\[
+        \tau<(2-s)\lambda,\qquad \tau+2s\lambda<1 .                \tag{A}
+\]
+For such parameters define
+\[
+      \varepsilon_*=\min\{(2-s)\lambda-\tau,\ (1-\tau)/2-s\lambda\}>0 .
+\]
+One may choose \(0<\nu<\min(\varepsilon_*,1)\) arbitrarily. All actual tame contacts of both signs in the class
+\[
+    p>P_0,\quad \log b\ge P_0^{1-\delta},\quad K\le b^\tau,\quad
+             S_0(K)\ge b^\lambda,\quad
+             b\le X^{(1-\eta)/(1-\nu)},\quad 0<\eta<1\text{ fixed},  \tag{B}
+\]
+can be removed on the same actual rows as the entire union of fixed sparse menus in §11.1 (including §11.4), the dense menu of §10, and the other ordinary and extra-family screens already established. The anchored void fraction remains at least \(\exp(-O(U))\). If \(\eta<\nu\), (B) is even a superlinear compressed-rank horizon. In particular the assertion applies if \(h\ge b^\lambda\); for this latter subclass, since \(h\le M\), the actual ranks automatically satisfy \(b\le M^{1/\lambda}=X^{o(1)}\). No assertion of superlinear b for the h-only subclass is intended.
+
+Here is the support count. In a dyad \(B<b\le2B\) in (B), with \(\log B\ge P_0^{1-\delta}-\log 2\), choose a divisor \(j\mid S_0(K)\) with \(B^\lambda\le j\le P_0 B^\lambda\), by multiplying its prime factors in order until reaching \(B^\lambda\). Every such j is \(P_0\)-smooth. Rankin's bound gives the number of possible selected j as
+\[
+ \ll (P_0 B^\lambda)^s
+                \prod_{q\le P_0}(1-q^{-s})^{-1}
+       \le B^{s\lambda+o(1)}.                                    \tag{C}
+\]
+Indeed the logarithm of the product is \(O_s(1+P_0^{1-s})=o(\log B)\) uniformly since \(s>\delta\), and \(\log P_0=o(\log B)\) too.
+
+A soluble phase forces p to split in \(F_j=\mathbb Q(\zeta_j,v^{1/j})\): \(j\mid K\) implies \(p\equiv1\bmod j\) and v is a j-th power mod p. Here \(p>j\) since \(p=Kb+1\). The rank-one Kummer degree is \([F_j:\mathbb Q]\ge j\varphi(j)/2\). For completeness, the valuation at 3 of v is exactly 1. If \(v^k\) is a j-th power in the cyclotomic field, the real-radical argument of (12) gives \(j\mid 2k\), so the kernel in the cyclic group of j exponents has size at most two. The logarithmic root discriminant is \(O(\log(2j))\), by the same fixed-base radical superfield \(\mathbb Q(\zeta_{2j},2^{1/j},3^{1/j})\) and the rank-two joint degree bound used in §7.1, or directly by its minimal binomial factors and the root-discriminant tower. Thus the smoothed effective split-prime bound (75) of the phase note gives uniformly in a prime dyad
+\[
+       \#\{p\text{ split in }F_j,\ P\le p<2P\}
+               \ll P/(j\varphi(j)\log P)+\sqrt P .
+\]
+As \(p=Kb+1\) in our b dyad, \(B<p\ll B^{1+\tau}\). Sum the preceding bound over this range in prime-height dyads; geometric summation gives \(O(B^{1+\tau}/(j\varphi(j)\log B)+B^{(1+\tau)/2})\). Sum this over the smooth menu (C), using \(j\varphi(j)\ge B^{2\lambda-o(1)}\), and divide by B to estimate the total reciprocal-rank intensity in the b dyad. It is at most
+\[
+                \ll B^{\,\tau-(2-s)\lambda+o(1)}
+                       + B^{-(1-\tau)/2+s\lambda+o(1)}
+                   \ll B^{-\nu},                                 \tag{D}
+\]
+where the last bound holds for sufficiently large X uniformly in the indicated dyads. The same computation before division by B gives \(O(B^{1-\nu})\) possible p. Each p yields at most two actual phases (one per sign), and determines its own b on the fixed anchor. This proves the dyadic record count needed in §8 of the AC0 note. Since the minimum b in (B) tends to infinity and their number through its stated upper cutoff is \(O(X^{1-\eta})\), §8 transfers the whole sparse list to the same CRT-void rows of §10, with conditional loss \(o(\beta_G)\). Both its tame and native nonordinary square contacts are therefore excluded.
+
+The parameter range is genuinely beyond the unrestricted \(\tau_0<1/3\): for any fixed \(\tau<1\) and \(\lambda\) strictly between \(\tau/2\) and \(\tau\), choose a sufficiently small fixed \(s>0\) satisfying (A), then \(0<\delta<s\). This includes e.g. \(\tau=0.8,\lambda=0.5\), any sufficiently small \(s<0.2\). Large h in this range is not forbidden by the anchor shape: \(h\mid M\) permits values of logarithmic size comparable to \(P_0\), and the condition \(\log b\ge P_0^{1-\delta}\) allows \(h\ge b^\lambda\) at such scales. For a b beyond the h-only range, a large smooth part may instead come from i or their product. These are arithmetic parameter possibilities, not a claim of existence of actual contact primes in any special shape.
+
+
+For the fixed independent coprime shifts of §9, use \(v=-c/a^{n_0}\) instead. Any one nonzero rational-prime valuation \(w\) of v gives the same rank-one degree lower bound with constant \(1/(2|w|)\), by the rational cyclotomic radical denominator argument. The logarithmic root-discriminant bound follows from the fixed-base superfield as in §9, and all count and simultaneous-transfer arguments are unchanged.
+
