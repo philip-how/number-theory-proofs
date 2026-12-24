@@ -1682,3 +1682,91 @@ for a fixed \(\varepsilon_1>0\). For ordinary p greater than \(P_0\), the compre
 On each prime-constrained family, handle \(p\le X^\eta\) for a small fixed \(\eta<1/2\) by the Dirichlet-GRH prime AP bound in the corresponding compressed phase, as in §16. The total absolute error is \(O(X^\eta\sqrt X L^K)=o(S_j)\); reduced main class weights are at most \(1/\varphi(T/(d,M))\ll \log\log(3p)/p\), and the power-saving tail (113) still sums to \(o(1)\). Nonreduced classes cost at most one prime per phase. For \(p>X^\eta\) the raw integer recurrence divided by \(S_j\) has at most the extra factor \(S/S_j\ll L\), absorbed by the power saving in X. The endpoint terms are \(o(S_j)\) by (112) or its large-component analogue. A union over both fixed signs only multiplies constants. This finishes the actual-phase proof.
 
 Neither (108) nor (109) includes unrestricted residual-index shapes, arbitrary linked drops, or arbitrary high first phases. Both are partial ordinary-square screens for fixed shifts, conditional on the named ERH.
+
+
+## 20. Large linked drops of arbitrary shape: ordinary periods beyond the general ERH horizon
+
+For this section use \(s\in\{0,1\}\), either signed shift \(c=3,-3\), and put
+\[
+ d=\operatorname{ord}_p(2),\qquad b_s=\operatorname{ord}_p(-2^sc),\qquad
+ e_s=d/b_s .
+\]
+At every actual contact \(p\mid 2^n+c\) these are well-defined and \(e_s=\gcd(d,n+s)\). In particular the order-drop value is intrinsic to the supporting prime and sign/link, even though the contact row may vary. The following uses **named Dedekind ERH**, but makes no hypothesis on the residual index \(i\), no small-drop restriction or roughness requirement, and no assumption that actual first phases are equidistributed.
+
+Fix \(0<\lambda<1/4\) and \(2\lambda\le\mu<1/2\); write
+\[
+ r_0=\max(1-\lambda,1/2+\mu),\qquad
+ \sigma_1=\frac{2r_0}{r_0+2+2\lambda},\qquad
+ \sigma_2=\frac{2}{3+2\mu},\qquad
+ \sigma_*=\max(\sigma_1,\sigma_2).
+                                                                    \tag{114}
+\]
+Among the primes supporting the chosen sign, restrict to the actual linked-drop branch
+\[
+                              e_s\ge p^\lambda .                   \tag{115}
+\]
+The number of such primes having \(pd\le U\) is \(O(U^{\sigma_*})\). More particularly, the choice
+\[
+ \lambda=(\sqrt3-1)/4,\qquad\mu=2\lambda
+\]
+gives \(r_0=\sqrt3/2\), the two exponents in (114) coincide, and
+\[
+                       \sigma_*=\frac2{2+\sqrt3}<\frac9{16}.         \tag{116}
+\]
+Thus, on the growing anchor of Section 16 and each separate prime-constrained variant of Section 9, one can delete **all genuinely ordinary square contacts** in (115) through the true period horizon
+\[
+                       pd\le o(Z^{(2+\sqrt3)/2}),                   \tag{117}
+\]
+for the specific choice (116), with \(Z=S\) or \(S_j\) as appropriate, at relative cost \(o(1)\). This includes arbitrary exact linked drops and arbitrary anchor compression gcd, not merely the earlier menu \(e_s\le P_0^\beta\). Both links and both signs may be screened at once. More generally \(\sigma_*\) and \(o(Z^{1/\sigma_*})\) work for every fixed admissible pair of constants in (114).
+
+The same ordinary conclusions hold for unanchored integer or prime exponent rows with \(Z=X\) or \(X/\log X\), respectively, and with any growing lower prime cutoff \(p>B(X)\to\infty\). As usual the small fixed primes of the growing-anchor construction are already screened. The assertion concerns the large-drop branch (115), not all ordinary primes; the bound does not require every permitted order shape to occur.
+
+### 1. The divisor-or-large-prime split for the linked drop
+
+For any integer \(e_s\ge p^\lambda\), there is either an integer divisor r with
+\[
+                          p^\lambda\le r\le p^\mu,                 \tag{118}
+\]
+or a prime divisor greater than \(p^\mu\). Indeed, if a prime factor belongs to (118), take it as r. Otherwise, in the absence of a prime factor above \(p^\mu\), all prime factors are less than \(p^\lambda\); multiply prime factors with multiplicity until first reaching \(p^\lambda\). The product is at most \(p^{2\lambda}\le p^\mu\). In the second alternative we have the stronger inequality \(e_s>p^\mu\), and no sparsity of the remaining factors is needed.
+
+In (118), the target \(v=-2^s c\) has order \(b_s\) and hence is an \(i e_s\)-th power modulo p, where \(i=(p-1)/d\). In particular it is an r-th power, and \(r\mid p-1\). Thus p splits completely in
+\[
+                  F_r=\mathbb Q(\zeta_r,(v^2)^{1/r}).
+\]
+Using the positive square removes any sign issue. Its degree is \(\gg r\varphi(r)\): over the cyclotomic subfield, if the positive r-th root of \((v^2)^j\), \(j\bmod r\), lies in that subfield, the pure-radical argument of Section 6 implies that the rational radical degree is at most two. The valuation at 3 of \((v^2)^j\) is \(2j\), so \(r\mid4j\); the kernel has at most four elements. The log root discriminant is \(O(\log(2r))\), by the same relative-binomial and cyclotomic tower estimate as in (75). We assume Dedekind ERH also for these fields (they are subfields of the corresponding two-generator fields when the latter are taken at level \(r\)). Equivalently the smoothed prime-ideal estimate used for (75) applies here with the present degree. It bounds the split primes in \(P\le p<2P\) by
+\[
+                 O\!\left(\frac{P}{r\varphi(r)\log P}+\sqrt P\right).
+\]
+Summing the integer divisors allowed in (118), and using
+\(\sum_{r\ge R}(r\varphi(r))^{-1}\ll 1/R\), gives at most
+\[
+                    O(P^{1-\lambda}/\log P+P^{1/2+\mu})
+                    =O(P^{r_0})                                  \tag{119}
+\]
+candidate primes in each height dyad for this first alternative.
+
+### 2. Use the actual target order, not just the splitting condition
+
+For \(pd\le U\) in the height dyad \(P\le p<2P\), (115) implies
+\[
+                       b_s=d/e_s\ll U/P^{1+\lambda}.
+\]
+All supporting primes with \(b_s\le B\) divide the product of nonzero integers \(\prod_{1\le j\le B}(v^j-1)\), whose log absolute size is \(O(B^2)\). Thus the actual primes in this dyad number \(O(U^2/(P^{2+2\lambda}\log P))\); if the bound on \(b_s\) is below 1, there are simply no primes. Combine this with (119) and drop the harmless logarithm for the first alternative:
+\[
+                  N_1(P,U)\ll\min(P^{r_0},U^2/P^{2+2\lambda}).
+\]
+The height sum is geometric about the pivot \(P_*=U^{2/(r_0+2+2\lambda)}\). Summing the increasing first power below it and the decreasing second power above it gives \(O(U^{\sigma_1})\).
+
+In the second alternative \(e_s>p^\mu\) gives \(b_s\ll U/P^{1+\mu}\), so the same marker argument and the trivial prime bound give
+\[
+                  N_2(P,U)\ll\min(P,U^2/P^{2+2\mu}).
+\]
+Its geometric height sum, about \(P_*=U^{2/(3+2\mu)}\), is \(O(U^{\sigma_2})\). Neither argument uses an upper bound on the shape or arithmetic complexity of the complementary factor of the linked drop. The two alternatives exhaust (115), proving (114). At the displayed choice of \(\lambda,\mu\), direct substitution uses \(r_0=1/2+\mu=\sqrt3/2\) and gives (116).
+
+For comparison, the earlier unrestricted conditional ordinary endpoint has count exponent \(9/16\), whereas this new large-drop sublist has count exponent \(2/(2+\sqrt3)\). The new horizon exponent \(1+\sqrt3/2\) is larger than \(16/9\), but is not a replacement for the unrestricted conditional count on the remaining small-drop sublist.
+
+### 3. Ordinary actual-phase transfer, independent of the drop shape
+
+Every ordinary square owner \(p>P_0\) has true period \(T=pd\). On the common anchor \(n\equiv-s_0\bmod M\), write \(h'=(d,M)\) and \(b'=\operatorname{ord}_p(-2^{s_0}c)\); the anchor shift \(s_0\) need not equal the link s selected in (115). For a compatible phase we have \(b'\mid d/h'\), and \(p\nmid M\). Thus its compressed true period is \(T/h'\ge p b'\), and its normalized integer recurrence cost is at most a constant times \(1/(p b')\). The elementary target-order reciprocal estimate (42) for the fixed base \(-2^{s_0}c\) bounds the sum above \(P_0/2\) by a negative power of \(P_0\). This is valid for either \(s_0=0,1\), by the same marker proof. The additional one per compatible phase is \(o(Z)\) by (114) at \(U=o(Z^{1/\sigma_*})\).
+
+For either prime-constrained family, reduced classes at \(p\le X^\eta\) for fixed \(\eta<1/2\) use the same Dirichlet-GRH AP estimate as in §19. There are at most \(X^\eta\) such primes, so their absolute errors are \(o(S_j)\). The normalized main weights are at most \(1/\varphi(T/h')\ll\log\log(3p)/(pb')\), still a summable tail by (42). Nonreduced classes cost at most one prime. At \(p>X^\eta\) the raw recurrence bound above gains a power of X by (42), absorbing \(S/S_j\ll L\); the endpoint is already \(o(S_j)\) for every height. The same argument with \(M=1\) and lower cutoff \(B(X)\to\infty\) gives the unanchored integer and prime variants (there one may also use Brun--Titchmarsh for the low primes). Taking the union over the finitely many links and signs proves the stated simultaneous screens. This remains a partial true-period result and does not exclude unrestricted fixed-shift square owners.
