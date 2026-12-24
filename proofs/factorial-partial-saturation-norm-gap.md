@@ -37,6 +37,10 @@ Indeed each Lagrange numerator has N−1 factors bounded by O(H_0) and each deno
  log|b_k|≤(log m)/N −(N/2−r_*)log N+o(N log N),
 whenever the coefficient is nonzero. Apply this to the nonintegral high coefficient already identified, using |b_k|≥1/D. Rearrangement gives (1). No p-adic approximation or field discriminant estimate is used.
 
+**Retaining the exact label geometry.** Before simplifying the Lagrange estimate, with H=H_0+2 and D_*=min_j D_j, it gives
+    log m ≥ N[log D_* − (N/2+r_*−1) log H − log D − O(N)].
+Indeed the Lagrange numerator is bounded by (C H)^{N−1}, the denominator is ≥D_*/2, and Cauchy divides by (2H)^k for k≥N−r_*. This form also works for larger label width H≤N^{κ+o(1)} with fixed 1≤κ<2, where the linked explicit-unit theorem applies and log D_*≥N log N−O(N). In that range the lower norm coefficient in N² log N is at least 1−κ/2−κ r_*/N−o(1), before subtracting N log D. The actual packet application below uses only width O(N).
+
 ### Consequences for divisors and units
 
 Under r_*=o(N), log D=o(N log N), all elements of norm m=exp(o(N² log N)) in R' belong to R (and similarly under a fixed strict positive margin in (1)). This includes units; since an inverse unit also has norm one, R'^×=R^× exactly. If H(α) is a nonzero small polynomial value satisfying the linked factorization-lifting theorem's condition log(||H||_1 (2H_0)^deg H)=o(N log N), its absolute norm is exp(o(N² log N)); both factors of any factorization in R' therefore already belong to R. Consequently the linked exact polynomial factorization-lifting theorem applies without modification. In particular an element proven irreducible there (including α for labels of absolute size N^{1+o(1)} and nonunit α) remains irreducible in R'. This assertion does not mean its principal ideal is prime.
