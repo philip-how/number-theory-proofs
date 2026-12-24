@@ -298,3 +298,40 @@ The logarithm of the product is bounded by
 uniformly once \(A(1-s)>1\), since \(b\le2B\) has at most \(\log(2B)/t_0\) rough prime divisors. Thus the large-divisor weight per record is \(O(B^{-\kappa s/2})\). All rough bands have \(B\ge P_0/2\), and nonrough contacts have even larger b. Multiplying by record weights and summing all bands costs \(O(U P_0^{-\kappa s/2})=o(1)\) if \(A\kappa s/2>1\). Choose A to satisfy these and the earlier inequalities. The conditional inflation of the omitted rough and all nonrough records is therefore \(o(1)\). This establishes the full CRT void lower bound \(\exp(-O(U))\) for all actual \(K\le b^\tau\) contacts through D, without any roughness restriction.
 
 Revised §1 transfers this void to the actual interval, and the ordinary-square removal §5 is unchanged. Its divisor product against \(m_g^{\mathcal O}\ll1/\varphi(g)\) has logarithm \(O(U/P_0+P_0^{-\Delta})=o(1)\), not requiring \(\Delta>1/2\), and all endpoint errors remain negligible. The ERH seed of §3 continues to give harmonic intensity \(\gg U/\log P_0\) because A is fixed. This proves the sharper cutoff; the unrestricted high-index branch \(K>b^\tau\) is still not excluded.
+
+
+## 8. Simultaneous extra tame families with power-saving support counts
+
+The larger-cutoff void of §7.4 can be combined with additional actual tame or native nonordinary square phase families far outside its modulus horizon. The following transfer observation makes explicit the support-count hypothesis needed; it does not assert that unrestricted high-index contacts satisfy that hypothesis.
+
+Keep the anchor and good rough list G of §7.4, with the sufficiently large fixed A there in \(P_0=U^A+O(1)\), its CRT void probability \(\beta_G\ge\exp(-O(U))\), and its prime dependency weights \(m_q^G\ll U/q+q^{-\Delta}\) for \(q>P_0\), \(\Delta>0\). For any additional event of one residue modulo T, the LLL conditional inflation factor is bounded by
+\[
+ \exp(4\nu(T))\le
+ \exp\left(4\sum_{\substack{q\mid T\\q>P_0}}m_q^G\right)
+ \le T^{e_X},\qquad
+ e_X\ll\frac{U/P_0+P_0^{-\Delta}}{\log P_0}=o(1).
+\]
+The estimate follows since T has at most \(\log T/\log P_0\) distinct prime divisors greater than \(P_0\); it is uniform even for arbitrarily large T. Thus an auxiliary family whose T-dyad counts are \(O(Y^{1-\delta_1})\) for \(Y<T\le2Y\), a fixed \(\delta_1>0\), and whose minimum modulus tends to infinity, has total CRT conditional probability sum \(o(1)\). More generally it suffices directly that \(\sum T^{-1+e_X}=o(1)\) for the auxiliary family. If its total number of events is \(O(X^{1-\delta_2})\) for some fixed \(\delta_2>0\), (5) transfers this negligible cost to the actual G-avoiding rows: summing the two errors gives \(O(D^{-1}\sum 1/T)+X^{-\delta_2+o(1)}=o(\beta_G)\). This applies alongside the already established ordinary ranges and the full selected menu of §7.4, whose actual void was at least \((1-o(1))\beta_G\). In particular the positive \(\exp(-O(U))\) lower fraction persists.
+
+Here is a concrete additional **actual tame** application, including every common native nonordinary square owner in its range. Use the selected-divisor support estimates already proved under the named Dedekind ERH in [§16 of the phase note](shifted-primitive-rough-rank-unsaturation.md). In the original notation \(d=\operatorname{ord}_p(2)\), \(i=(p-1)/d\), choose
+\[
+       0<\lambda_0<\mu_0<1/2,\qquad
+       \lambda_0<c<1,\qquad
+       \rho=\max(1-2\lambda_0,\,1/2+\mu_0),\qquad c+\rho<1.
+\]
+Require \(i\le p^c\) and the existence of an integer \(j\mid i\) with \(p^{\lambda_0}\le j\le p^{\mu_0}\). As in the cited §16, every prime supporting either shift splits in the rank-two fields \(\mathbb Q(\zeta_j,2^{1/j},9^{1/j})\). The support-prime count in \(P\le p<2P\) is \(O(P^\rho)\), independent of the true phase. Indeed the mixed degree is \(\gg j^2\varphi(j)\), the logarithmic root discriminant \(O(\log j)\), and the smoothed effective split-prime GRH estimate (75) there bounds each j by \(O(P/(j^2\varphi(j)\log P)+\sqrt P)\). Summing over the divisor interval gives the claimed exponent. This is the previous rank-two estimate, not a new Artin-density assumption.
+
+Consider every actual contact in this selected-divisor class at prime heights
+\[
+                 \exp(U^{A+1})\le p\le X^{(1-\eta)/\rho},
+                    \qquad 0<\eta<1\ \text{fixed}.                \tag{15}
+\]
+If the lower endpoint exceeds the upper for small X the range is empty; for large X it is nonempty as a numerical range. The actual core tame modulus is \(b=d/h\), \(h=(d,M)\), with no restriction on the anchor gcd or on exact target order. Since \(h\le M\), \(\log M=O(U^A)=o(\log p)\) uniformly in (15). Thus \(b\ge p^{1-c-o(1)}\) and \(b\le p\). On prime height dyads the sum of conditional-weight upper bounds \(b^{-1+e_X}\) is at most
+\[
+                             O(P^{\rho+c-1+o(1)}),
+\]
+uniformly, which is summable and has tail tending to zero from the lower height in (15), by the strict margin \(\rho+c<1\). The total support-prime count through its upper height is \(O(X^{1-\eta})\), summing the same dyadic bound and allowing both signs. When a tame contact is soluble, it has exactly one core residue modulo b, so the preceding auxiliary lemma applies with \(T=b\), even for those b above D. Removing the entire list therefore costs \(o(\beta_G)\) on the same actual rows.
+
+For example \(\lambda_0=0.16,\ \mu_0=0.17,\ c=0.30\) give \(\rho=0.68\), \(\rho+c=0.98<1\). This includes some indices reaching \(p^{0.30}\) in size and tame-contact prime heights above X if \(\eta<0.32\). It is a genuine additional menu, not all such indices or all high prime heights. In particular, for any fixed \(0<\kappa_1<c_1<1/4\), all indices \(p^{\kappa_1}\le i\le p^{c_1}\) can be handled at once by finitely many such windows: cover the exponent interval \([\kappa_1,c_1]\) by open windows \((\lambda_0,\mu_0)\) with \(\mu_0<2\lambda_0,\ \mu_0<1/4\); take \(c=\mu_0\) for each and \(j=i\). Then \(c+\rho<1\) for every window. Use the maximum \(\rho\) from the finite windows in the upper height of (15); all support and recurrence bounds continue to hold simultaneously.
+
+This appendix combines previously established selected-divisor support-count ranges with a full-CRT void through the much smaller D; it does not presume that all other high indices share these bounds. Native/common nonordinary square owners in the stated class are removed because a square contact necessarily entails the corresponding tame contact. Outside this class and the earlier menus, the unrestricted high-index and high-prime singleton problem remains open.
