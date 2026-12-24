@@ -2017,3 +2017,166 @@ For ordinary \(p>P_0\), a compatible square phase has period \(T=pd\); in the co
 For \(p>X^{\eta_0}\), the raw recurrence count on the anchor is \(O(S/(p b_s))\) per compatible phase, plus one. After division by \(S_*\) its tail is still \(o(1)\) by (42) because \(S/S_* \ll Y^2/\log P_0=X^{o(1)}\). The additional one per prime is \(o(S_*)\) from the generic ordinary endpoint counts at the stated true-period, height, or moderate-index horizons. These counts do not rely on the roughness of the rows. Thus all these ordinary deletions can be made simultaneously with (128) at no cost to its fixed positive margin. A finite union over the two signs is already included in the mass coefficient for tame phases and is harmless in the ordinary tail bounds.
 
 This is a screen of the fully primitive linked subbranch and prescribed powered-drop menus with the stated residual-index restriction on actual rough-core rows; no bound for unrestricted primitive indices or high first phases is claimed.
+
+
+## 23. Translating the primitive screen to the third link on polynomially rough actual rows
+
+The rough-core screen of §22 can be strengthened in two ways: the two genuinely rough forms may be the actual neighbors \(n,n+1\) rather than a large anchor core, and a third linked-order restriction then holds for the same rows on which both original links have primitive ordinary square contacts. The roughness cutoff can be polynomial while retaining a strict sieve margin, by a small exact certificate for the DHR functions. This is an additional restriction on the actual fully primitive subbranch, not an exclusion of all such contacts.
+
+Write \(d=\operatorname{ord}_p(2),\ i=(p-1)/d\), and, for a contact \(p\mid 2^n+c\), \(c\in\{3,-3\}\), set
+\[
+ e_j=\gcd(d,n+j),\qquad
+ b_j=d/e_j=\operatorname{ord}_p(-2^jc),\qquad j=-1,0,1.
+\]
+The order of a rational target is understood modulo \(p\), which here is always coprime to 6. Fix \(\alpha=.999\), \(P_0=\lfloor(\log X)^\alpha\rfloor\), \(M=\operatorname{lcm}(1,\ldots,P_0)^2\), \(S=X/M\), \(L=\log X\), and use the **translated anchor**
+\[
+             n=M u+1\in[X,2X],\qquad w=(n+1)/2=(M/2)u+1 .
+\]
+Impose that n and w are both squarefree and have no prime factor below \(z=X^\epsilon\). Thus n is odd and \(v_2(n+1)=1\); no roughness condition is imposed on the core u. Define
+\[
+ V(z)=\prod_{P_0<\ell<z}(1-2/\ell),\quad
+ S_*=S V(z)\asymp S(\log P_0/L)^2=X^{1-o(1)},\quad
+ D=S\exp\{-L/(\log P_0)^{1/3}\}.
+\]
+The product is over primes. The exact candidate sieve weights are zero at primes at most \(P_0\), and two distinct forbidden residues at every larger prime.
+
+The following three separate parameter choices are allowed, all under the named Dedekind ERH already used in §8 and §21.3. Each supplies \(\gg S_*\) actual rows; in the sign-specific row the tame screen is only for \(c=3\).
+
+| Rough exponent \(\epsilon\) | Tame menu at \(e_{-1}=h\), \(d\le D,\ i\le d^\tau\) | Both-sign nontrivial ordinary period screen |
+| --- | --- | --- |
+| .175 | both signs, \(h=1,\ 0<\tau<1/3\) | \(U=o((S_*L)^{3/2}X^{.350}L)\) |
+| .160 | both signs, \(h\le P_0^{1/5}\) powerful and coprime to 6 (including 1), \(\tau=.15\) | \(U=o((S_*L)^{3/2}X^{.320}L)\) |
+| .214 | \(c=3\), the same powerful menu and \(\tau=.15\) | \(U=o((S_*L)^{11/6}X^{.214/3})\) |
+
+In the right column, every actual **ordinary** square owner \(p^2\mid2^n+c\), with \(T=pd\le U\), must have
+\[
+                              e_0=1,\qquad e_1\in\{1,2\}.           \tag{133}
+\]
+Here \(U\) may be chosen equal to the displayed bound times any factor tending sufficiently slowly to zero. The corresponding power exponents are \(1.85-o(1)\), \(1.82-o(1)\), and \(1.904666\ldots-o(1)\). The generic ordinary true-period and height screens of §22 remain valid, with the same \(S_*\), and all screens hold simultaneously within each row of the table.
+
+For the tame menu in the middle column, **no actual first-power contact** of the indicated sign(s) has the specified \(h,d,i\). In particular, every ordinary owner in the right-column horizon and with \(i\le d^\tau\) must have \(e_{-1}>1\) for the first row, or must lie outside the indicated powerful h menu for the other rows and indicated signs. The rank cutoff is automatic here: \(d^2<T\le U\le X^{1.905}\) for large X, while \(D=X^{1-o(1)}\). Thus these are additional actual restrictions on the fully primitive original two links throughout the extended ordinary-period branch. They impose no claim about common-Wieferich owners without the stated tame hypotheses.
+
+### 1. The third linked-order mass is exactly the same
+
+For the anchor \(n\equiv1\bmod M\) use \(j=-1\), so \(M\mid n-1\). At an actual contact with \(h=e_{-1}\le P_0^\beta\), the exact compression in §8 gives
+\[
+              (d,M)=h,\quad b=d/h,\quad (b,M)=1.
+\]
+For the menus above \(h,b\) are coprime to 6. The case \(b=1\) would require \(p\) dividing the numerator of \(-c/2-1\), so for \(p>3\) only \(p=5,c=3\) is possible, with rank 4, incompatible with \(h\) coprime to 6. Thus \(b>P_0\). The compatible actual tame phase is one residue class of u modulo b.
+
+The mixed field for the third link is
+\[
+            F=\mathbb Q(\zeta_{ih},2^{1/i},(-c/2)^{1/(ih)}).
+\]
+In the degree proof (15), the integer valuation vector of the product representing a kernel relation is \((hu-v,v)\) at 2 and 3. The same real-radical argument forces \(ih\mid2v\) and \(ih\mid2(hu-v)\), hence \(i\mid2u\); exactly the same possible quadratic factors occur, with the two target squareclasses interchanged relative to \(j=0\). As \(d\) is odd and 3-free, 2 is a square modulo p and \(i\) has the same parity and 3-adic eligibility as in §8. The two target conductors alongside 8 are still \(3,24\) for \(c=3\), and \(12,24\) for \(c=-3\), since \(-c/2\) has squareclass \(-2c\). With both square-root possibilities present (i even), the kernel factor \(k_{i,c}\) is the same as in §8. The exact degree formula, the odd-b subtraction, the unramified cyclotomic sieve disjointness at \(\ell\ge5,\ell\nmid ih\), and the same summed errors (29) and (31) therefore all hold unchanged.
+
+For clarity about discriminants of these rational-radical fields, after adjoining any sieve cyclotomic roots of unity, the field in question is a subfield of a compositum with radical generators \(2^{1/(ih)}\) and \((-c)^{1/(ih)}\), both fixed integer bases. The same binomial tower root-discriminant bound \(O(\log(2ihj'))\) for the logarithmic root discriminant applies, with \(j'\) the cyclotomic sieve modulus; passing to a subfield cannot increase the root discriminant. This avoids an erroneous coefficient-height loss from clearing the denominator of the rational radical by a growing power of 2.
+
+Thus the both-sign harmonic main coefficient (30) and high-rank band count (40) are valid with \(s=-1\). In the third (positive-shift-only) row of the table use instead the positive-sign part \((7/32)P_5\) of the combined \((3/4)P_5\) coefficient in §8. Its constant \(C_+\) is \(7C_*/24<.190\); the powerful menu satisfies \(A_{\mathcal H}<1.214\) from (25) and its following example. We use ERH for the polynomial-index ranges, including the original constraints (27) on \(\beta,\nu,\tau\). For \(h=1\) alone this is \(\tau<1/3\). The chosen powerful menu has \(\beta=1/5,\nu=1/2,\tau=.15<1/6\), as required.
+
+### 2. Certified finite DHR margin
+
+The DHR definitions and monotonicity in Franze–Kao, [arXiv:1812.11280](https://arxiv.org/abs/1812.11280), equations (19)–(25), give the upper function \(F=F_2\) and lower \(f=f_2\). The sigma function \(\sigma=\sigma_2\) and its delay recursion are given in Booker–Browning, [arXiv:1511.00601](https://arxiv.org/abs/1511.00601), equation (7), §5.2.3–4. Their [certified ancillary table](https://arxiv.org/src/1511.00601v3/anc/dhr.html) gives \(5.35<\alpha_2<5.36,\ 4.26<\beta_2<4.27\). Recall \(\sigma\) increases, \(F\) decreases and \(f\) increases, and
+\[
+\begin{split}
+ \sigma(x)&=x^2/C\quad(0\le x\le2),\qquad C=8e^{2\gamma_E},\\
+ [x^{-2}\sigma(x)]'&=-2x^{-3}\sigma(x-2)\quad(x>2),\\
+ F(x)&=1/\sigma(x)\quad(0<x\le\alpha_2),\qquad f(x)=0\quad(0<x\le\beta_2),\\
+ [x^2F(x)]'&=2x f(x-1)\quad(x>\alpha_2),\\
+ [x^2f(x)]'&=2x F(x-1)\quad(x>\beta_2).
+\end{split}
+\]
+We need only the coarse constant bounds \(25.37<C<25.39\) (from \(0.57721<\gamma_E<0.57722\) and elementary exponential series bounds). The following integer-arithmetic certificate gives directed rational bounds at \(x=5.7,6.2,4.65\):
+\[
+ \frac{f(5.7)}{F(5.7)}>.693,\qquad
+ \frac{f(6.2)}{F(6.2)}>.838,\qquad
+ \frac{f(4.65)}{F(4.65)}>.237.                                   \tag{134}
+\]
+Use grid \(x_j=j/1000\) and scale \(B=10^{12}\). Lower and upper sequences respectively enclose \(B\sigma(x_j),BF(x_j),Bf(x_j)\). On the sigma update, integrate the derivative between neighboring grid points and bound \(\sigma(t-2)\) by its two endpoints: the integral of \(2t^{-3}\) is \(x_{j-1}^{-2}-x_j^{-2}\). Between \(\alpha_2\) bounds use the monotone decrease of F and the monotone increase of \(x^2 F(x)\), the latter following on the initial interval from the sigma equation and afterward from the F equation. For the transition at \(\beta_2\), a lower sum beginning at 4.27 and an upper sum beginning at 4.26 bound the integral starting at the actual \(\beta_2\). The F and f updates use the integral of \(2t\) and the monotonicity of the delayed other function. The code is self-contained (JavaScript BigInt arithmetic, no floating-point operations) and checks the three displayed rational bounds:
+
+```js
+const W=1000n, B=10n**12n;
+const sl=[],su=[],Fl=[],Fu=[],fl=[],fu=[];
+function down(a,b) {
+  if(a<0n||b<=0n) throw Error("invalid enclosure");
+  return a/b;
+}
+function up(a,b) {
+  if(a<0n||b<=0n) throw Error("invalid enclosure");
+  return (a+b-1n)/b;
+}
+for(let j=0;j<=6200;j++){
+  const i=BigInt(j), i2=i*i, last=(i-1n)**2n, dd=i2-last;
+  if(j<=2000){
+    sl[j]=down(B*i2*100n,W*W*2539n);
+    su[j]=up(B*i2*100n,W*W*2537n);
+  } else {
+    sl[j]=down(i2*sl[j-1]-dd*su[j-2000],last);
+    su[j]=up(i2*su[j-1]-dd*sl[j-2001],last);
+  }
+  if(j===0){Fl[j]=0n;Fu[j]=0n;}
+  else if(j<=5350){
+    Fl[j]=down(B*B,su[j]); Fu[j]=up(B*B,sl[j]);
+  } else if(j<=5360){
+    Fl[j]=down(5350n**2n*Fl[5350],i2); Fu[j]=Fu[5350];
+  } else {
+    Fl[j]=down(last*Fl[j-1]+dd*fl[j-1001],i2);
+    Fu[j]=up(last*Fu[j-1]+dd*fu[j-1000],i2);
+  }
+  fl[j]=j<=4270?0n:down(last*fl[j-1]+dd*Fl[j-1000],i2);
+  fu[j]=j<=4260?0n:up(last*fu[j-1]+dd*Fu[j-1001],i2);
+}
+for(const [j,a] of [[5700,693n],[6200,838n],[4650,237n]]){
+  if(1000n*fl[j]<=a*Fu[j]) throw Error("margin failed");
+  console.log(j,fl[j].toString(),Fu[j].toString());
+}
+```
+
+The three output pairs are respectively \(821415772719,1185042568544\); \(912162422155,1087548141580\); \(359243038679,1511076036987\). The sentinel at j=0 in the F array is never read in a delayed update. All directed divisions have positive denominator and nonnegative numerator; the integer recurrence and monotone integral bounds prove the rigor of the certificate independently of software approximation libraries.
+
+Set the sieve level exponent \(\tau_s=.999\) and low phase exponent \(\eta=.0002\). For the three choices of \(\epsilon\), both \(\tau_s/\epsilon\) and \((1-\eta)\tau_s/\epsilon\) strictly exceed \(v_*=5.7,6.2,4.65\), respectively. With the small additional fixed tolerances in (30), the bound
+\[
+                \alpha^{-3} C A_{\mathcal H}
+                                    < f(v_*)/F(v_*)                 \tag{135}
+\]
+has positive margin in each row, where \(C=C_*\) for the two-sign rows and \(C=C_+\) in the sign-specific row. Indeed \(C_*<.651\), \(\alpha=.999\), and the powerful menu bound \(A_{\mathcal H}<1.214\) yield the respective strict upper bounds \(.653,\ .794,\ .232\), all below (134). In the first row take \(A_{\mathcal H}=1\).
+
+### 3. Apply the finite margin on the actual translated rough rows
+
+The two forms \(n=M u+1,\ w=(M/2)u+1\) are both 1 modulo every odd prime dividing M, and both odd because \(M/2\) is even. For \(\ell>P_0\), the two roots in u are distinct, since equality of the roots would force \(1=2\bmod\ell\). Thus the claimed sieve weights hold. Mertens and \(\sum_{\ell>P_0}1/\ell^2=o(1)\) give the displayed estimate for \(V(z)\). The uniform dimension-two product condition follows exactly as in §22, since omitting small primes only decreases local weights.
+
+With sieve level \(S^{\tau_s}\), the two-sided DHR formula has a relative error tending to zero on the scale \(S_*\), since the CRT remainder weighted by \(4^{\omega(k)}\) is bounded by \(O(S^{\tau_s}(1+\log S)^7)\) and the coefficient error tends to zero. Therefore at least \((f(v_*)-o(1))S_*\) candidate rows satisfy the roughness. Remove nonsquarefree n or w at a cost \(O(S/z+\sqrt X)=o(S_*)\) by the same direct root count at \(\ell^2\ge z^2\) as §22. 
+
+For each compatible selected tame phase of u modulo \(b\le X^\eta\), apply the full roughness sieve with progression length \(N=S/b+O(1)\), sieve level \(N^{\tau_s}\), and cutoff z. The sieve parameter is eventually at least \(v_*\), by the strict inequality above. Its error is negligible relative to \(NV(z)\) uniformly in these phases, since \(N\ge X^{1-\eta-o(1)}\). The product omission factor is at most \(\alpha^{-2}+o(1)\) by (130), as \(b\) is coprime to M. Hence the normalized sum of these low-phase upper counts is at most
+\[
+ (F(v_*)+o(1))(\alpha^{-2}+o(1))
+ (1+\epsilon_s+o(1))\frac{\vartheta}{\log(1+\vartheta)}
+                       \frac{C A_{\mathcal H}}{\alpha}
+\]
+using (30)–(31) for the third link just proved. By (135) one can choose the fixed tolerances to keep this strictly below \(f(v_*)\).
+
+For \(X^\eta<b\le D\), use the adaptive upper cutoff \(\min(z,N^{\epsilon_1})\) and the same argument as (132), with fixed sufficiently small \(\epsilon_1>0\). It gives the valid relative bound \(O(b^{-1}\max(1,L^2/\log^2(2S/b)))\), since \(E(b;z_1)\le\alpha^{-2}+o(1)\). The band count (40) holds for the same menu. Grouping in dyads \(S/2^{j+1}<b\le S/2^j\), the total cost is
+\[
+ O\!\left(\sum_{j\ge j_{\min}}^{O(L)}
+                      \frac{1+L^2/j^2}{L\log P_0}\right)
+    =O\!\left(\frac1{\log P_0}+
+                       \frac{L}{j_{\min}\log P_0}\right)=o(1),
+\]
+where \(j_{\min}\gg L/(\log P_0)^{1/3}\) by the chosen cutoff D. There is no high-modulus endpoint term: \(D<S/2\), and \(N\ge \exp(L/(\log P_0)^{1/3})\). Thus the tame screen and squarefree candidate shape hold together on \(\gg S_*\) rows, rather than by intersecting unrelated positive-density subsets.
+
+### 4. Actual ordinary periods on these same rows
+
+The translated anchor clears every \(p\le P_0\) for square contacts: for odd p it contains the full period modulo \(p^2\), because \(M\) is divisible by \(p(p-1)\); the values at \(n=1\) are 5 and \(-1\), neither divisible by any prime square. The prime 2 cannot divide \(2^n+c\). For ordinary \(p>P_0\), a compatible square phase has compressed period \(t=pd/(d,M)\) in u, and \(b_{-1}=d/e_{-1}\) divides \(d/(d,M)\) for every actual compatible contact. Therefore \(t\ge p b_{-1}\). The elementary rank-one reciprocal tail (42) holds also for the rational target \(-c/2\), by using the nonzero numerator products \(\prod_{1\le b\le B}((-c)^b-2^b)\) in its dyadic log-budget proof. 
+
+For \(p\le X^{\eta_0}\), where \(\eta_0>0\) is any sufficiently small fixed constant, \(t\le p^2\le X^{2\eta_0}\); the full polynomial roughness upper sieve above has bounded F coefficient and the omission factor \(O((\log\log(3p))^2)\) as in (129). Hence the normalized recurrence cost is bounded by the tail \(\sum_{p>P_0} O((\log\log(3p))^2/(p b_{-1}))=o(1)\). For \(p>X^{\eta_0}\), the raw anchor count per phase is \(O(S/(p b_{-1})+1)\); the first terms collectively are \(o(S_*)\) by the same tail, because \(S/S_*\) grows only polylogarithmically. The endpoint one per prime is \(o(S_*)\) for the generic ordinary-period, height and moderate-index screens of §22 unchanged. This establishes their compatibility with the new rough rows.
+
+Now if \(e_0>1\) or \(e_1>2\), the roughness of n,w forces the corresponding e to have an odd prime divisor \(q\ge H=X^\epsilon\); the squarefree conditions imply in fact its only possible small prime factor is one factor of 2 for \(e_1\). For an ordinary square owner with this property, use the prime-divisor count in §21.3, with \(S_*\) in place of its candidate size and \(H=X^\epsilon\). Its proof applies unchanged for every fixed \(0<\epsilon<1/2\) by retaining the minimum displayed just before (124), rather than substituting \(\epsilon>1/5\). Indeed \(Q_1=(S_* L H)^{1/3}>H\), and the alternative is an odd prime \(q\in[H,Q_1]\) or an order drop exceeding \(Q_1\). Every supporting p is \(>H\); all logarithms in the dyadic count for \(pd\le U\) are comparable to L. The target-root split count and the actual target-order marker use \(j=0\) or \(j=1\), while the recurrence uses the translated anchor \(b_{-1}\), independent of which link supplied q. The latter recurrence tail above is negligible since \(p>H\).
+
+The endpoint count of §21.3 is therefore \(o(S_*)\) whenever
+\[
+       U=o\left(\min\{(S_* L)^{11/6}H^{1/3},
+                                  \ S_*^{3/2}H^2 L^{5/2}\}\right). \tag{136}
+\]
+For \(\epsilon=.175,.160\) the second argument is asymptotically smaller by a fixed power of X (and equals \((S_* L)^{3/2}H^2 L\)). For \(\epsilon=.214\) the first is smaller by a fixed power. These are exactly the right-column horizons, proving (133) and retaining the strict tame margin already established. The ordinary screen can include both signs even in the sign-specific tame row, since it costs only \(o(S_*)\) for both signs.
+
+The same unconditional multiple-large-prime factor screen (125) also applies on each chosen row family at \(U=o((S_*L)^{3/2}H^r)\) for any fixed r distinct odd large factors of either of the original linked drops. These are restrictions on actual contacts on the selected rows. In particular none proves that all square owners have been excluded, and no fixed \(\pm3\) squarefree-infinitude conclusion follows.
