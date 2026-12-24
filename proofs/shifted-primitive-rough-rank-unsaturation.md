@@ -1851,3 +1851,40 @@ Now on these rows the identities \(e_0=\gcd(d,n)\), \(e_1=\gcd(d,n+1)\) show tha
 This holds simultaneously for both signs of the same fixed shifted power, without assuming any factor-count property on the owner. The horizon in (123) is \(X^{11/6+\epsilon/3-o(1)}\) for a slowly decreasing little-oh factor, e.g. \(X^{1.9066\ldots-o(1)}\) at \(\epsilon=.22\). The elementary large-roughness construction is the reason **all** nontrivial drops meet the large-drop threshold here.
 
 We do not assert that either of n and \((n+1)/2\) can additionally be required to be prime at this large roughness level, nor that the fully primitive linked branch or the unrestricted common-Wieferich branch admits this new period cutoff. They remain genuine unresolved square-owner obstructions; no fixed-shift squarefree-infinitude solution is claimed.
+
+
+### 3. Prime-divisor version, and an unconditional higher range for composite rough drops
+
+On the particular high-roughness rows in the preceding construction the large-drop condition has additional information: if \(e_0>1\) or \(e_1>2\), the drop itself has an odd prime divisor \(q\ge H=z\). This gives one more logarithmic improvement in (120), without imposing any extra restriction on the selected rows or the residual index.
+
+Take \(Q_1=(S L H)^{1/3}\), which exceeds H for \(H=X^\epsilon,\ 1/5<\epsilon<1/4.3\). Either \(e_s\) has an odd prime divisor \(H\le q\le Q_1\), or \(e_s>Q_1\). In the former case use (119) for each prime q rather than every integer r; the upper prime-count estimate for the tail of \(q^{-2}\) gives the dyadic height count
+\[
+                 O(P/(H L^2)+\sqrt P\, Q_1/L).
+\]
+All relevant \(p>H\) and the period horizon is polynomial in X, so the logarithms in this count are uniformly comparable to L. The target marker bound is still \(O(U^2/(P^2H^2L))\); for the alternative \(e_s>Q_1\) it is \(O(U^2/(P^2Q_1^2L))\). The same three geometric sums as in (121)–(122) now give
+\[
+ O\left(U^{2/3}H^{-4/3}L^{-5/3}
+       +U^{2/5}Q_1^{4/5}H^{-2/5}L^{-1}
+       +(U/Q_1)^{2/3}L^{-1}\right).
+\]
+These are \(o(S)\) when
+\[
+ U=o\!\left(\min\{(S L)^{11/6}H^{1/3},\, S^{3/2}H^2L^{5/2}\}\right).
+\]
+The second argument of the minimum exceeds the first by a growing power of X since \(\epsilon>1/5\). The raw recurrence from §21 is unchanged. Hence on the actual rough rows (123) holds with the larger conditional horizon
+\[
+                           U=o((S L)^{11/6}H^{1/3}),                \tag{124}
+\]
+using the same named Dedekind ERH.
+
+There is also an independent **unconditional** conclusion if the nontrivial drop has at least r distinct odd prime divisors (fixed integer \(r\ge1\)). Its squarefree large-prime shape on the selected rows gives \(e_s\ge H^r\). Now use no Kummer count whatsoever, just the elementary target marker count with \(b_s\le U/(P H^r)\), and the trivial prime bound. The height-dyad minimum is
+\[
+             \ll L^{-1}\min(P,U^2/(P^2H^{2r})).
+\]
+Its geometric sum about \(P=(U/H^r)^{2/3}\) is \(O((U/H^r)^{2/3}/L)\), so the endpoint is \(o(S)\) at
+\[
+                            U=o((S L)^{3/2}H^r).                   \tag{125}
+\]
+The preceding raw recurrence holds since \(p\ge e_s\ge H^r\ge H\). This construction and deletion use no ERH. Simultaneous use of finitely many such bounds is allowed. At \(\epsilon=.22\), the two-large-prime branch thus has an unconditional ordinary period exponent \(1.94\), and the three-large-prime branch has a superquadratic exponent \(2.16\), both with the explicit slowly varying endpoint (125). The statement for a given r only concerns owners whose actual order drop has r such factors; for r=2,3 this is a nonempty allowed order shape since products of r primes of size \(X^{.22+o(1)}\) can fit inside \(n+s\). It imposes no restriction on the cofactor of the large drop. This is not an assertion that any such owner must occur.
+
+One can therefore confine the remaining **nontrivial** ordinary drops to a single large odd prime (and possibly one factor of 2) below the higher two-factor period horizon. The fully primitive and common-Wieferich branches are not resolved.
