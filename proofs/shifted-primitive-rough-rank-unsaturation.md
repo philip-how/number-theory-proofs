@@ -2392,3 +2392,42 @@ with \(\Lambda'=\Lambda_+>1\) or \(\Lambda_-+1/2>1\). Summing against \(1+L^2/j^
 The corresponding high-band cost for the nonsquarefree and discarded-polylog-i count \(O(B\log(2H_0)/(t t_0 P_0))\) is \(O((1+L/j_{\min})/P_0)=o(1)\). The large-index remainder main \(O(B\log(2H_0)/t^{A+1})\) is smaller still, and all power-saving absolute errors (including (141)) are negligible with even the worst \(O(L^2)\) adaptive loss per band, because here \(B\ge X^\eta/2\). For low B those errors were summable from \(P_0/2\) after division by B. There are no endpoint terms since \(D<S/2\).
 
 The implicit constants in these losses are independent of sufficiently small \(\beta\) with the fixed strict margins (139), just as in §14; hence choose \(\beta\) small after fixing the previous positive margin from (135) or (137)–(138). This removes all three restrictions jointly on the same genuine polynomially rough rows, under the stated ERH, while preserving the already obtained actual ordinary-period bounds and the larger specified tame menus. It still isolates, rather than resolves, the remaining typical compressed-rank and generic high first-hit problem.
+
+
+### 5. The upper boundary can match the lower boundary: \(\Lambda_+>1/2\)
+
+The squarefree-rank deletion above is unchanged. Independently, the upper-tail result admits the same sharp boundary as the lower-tail result of §14, with the restriction \(\omega(b)\ge V+\Delta\) enlarged to \(\Omega(b)\ge V+\Delta\). Here fix \(\Lambda_+>1/2\) and put \(\Delta=\sqrt{2V\log V+2\Lambda_+ V\log\log V}\) for large V. The actual-phase conclusions of §25 hold with these improved thresholds, by the following upper-tail modification of the already proved adaptive decomposition (65)–(70).
+
+Use the cutoffs \(y_j=B^{\epsilon_0 2^{-j}}\) and the same selection of \(m\mid b,\ q=b/m\), with \(q\) \(y_j\)-rough, \(m\le B^\lambda\), as in §14. The fact that \(b\le2B\) implies
+\[
+                      \Omega(q)\le C_0 2^j
+\]
+for a fixed \(C_0>0\), because each prime factor of q exceeds \(y_j\). Thus the upper-tail condition gives \(\Omega(m)\ge V+\Delta-C_0 2^j\), taking V to be the lower band value (monotonic for sufficiently large V). We need a cumulative upper coefficient bound for the m generating series in §14, rather than its cumulative lower coefficient (68). The same factorisation there gives a coefficientwise majorant \(\exp(\bar V w)G(w)\), where \(\bar V=V+K\) for a fixed constant \(K\), \(G\) has nonnegative coefficients, and now
+\[
+                       G(2)\ll 1 .
+\]
+Indeed in the product \(\prod_\ell(1-a_\ell w)^{-1}\) of §14, the remaining logarithmic series after removing its linear term has sum at \(w=2\) bounded by \(O(\sum_\ell a_\ell^2)\), since \(a_\ell=O(1/\ell)\) and all \(\ell>P_0\to\infty\). This is uniform over the untilted \(j=0\) case and the tilted \(j\ge1\) case. As in (67), for \(j\ge1\) the upper coefficient bound receives the factor \(\exp(-c_0 2^j)\), while \(j=0\) has no such factor. The factor \(2^j\) in (66) must still be included.
+
+Write \(G(w)=\sum_{\ell\ge0}g_\ell w^\ell\). If \(C_0 2^j+\ell\le\Delta/2\), put \(r=\lceil V+\Delta-C_0 2^j-\ell\rceil\) for the required exponential-series upper tail. For sufficiently large V, \(r-\bar V\ge\Delta/2-O(1)>0\), \(r\asymp V\), and the elementary geometric-tail and Stirling bounds give
+\[
+ \sum_{k\ge r}\frac{\bar V^k}{k!}
+ \le \frac{\bar V^r/r!}{1-\bar V/(r+1)}
+ \ll \frac{\exp\big(\bar V-[r\log(r/\bar V)-r+\bar V]\big)}
+                 {\sqrt r\,(1-\bar V/(r+1))}.
+\]
+The prefactor is \(O((\log V)^{-1/2})\). By Taylor's formula for the entropy expression, using \(r-\bar V=\Delta-C_0 2^j-\ell+O(1)\) in this range,
+\[
+ r\log(r/\bar V)-r+\bar V
+ \ge \frac{\Delta^2}{2V}
+          -O\!\left(1+\frac{\Delta}{V}(C_0 2^j+\ell)\right).
+\]
+The cubic remainder \(O(\Delta^3/V^2)\) is \(o(1)\). It follows that the upper-tail sum is bounded by
+\[
+ O\!\left(\frac{e^V}{V(1+\log V)^{\Lambda_++1/2}}\,
+             \exp\!\left(C_1\frac{\Delta}{V}(C_0 2^j+\ell)\right)\right)
+\]
+for a fixed \(C_1\). Summing this against \(g_\ell\) costs only \(O(1)\), since \(C_1\Delta/V=o(1)\) and \(G(2)\ll1\); summing against the cutoff weights \(2^j\exp(-c_0 2^j)\) for \(j\ge1\) also costs only \(O(1)\) for all sufficiently large V, since \(C_1 C_0\Delta/V<c_0/2\). For \(j=0\) the shift \(C_0\) is fixed.
+
+If instead \(C_0 2^j+\ell>\Delta/2\), bound the exponential-series sum by \(e^{\bar V}\); either \(C_0 2^j>\Delta/4\) or \(\ell>\Delta/4\). In the first case the tilted cutoff-weight tail is \(O(\exp(-c_2\Delta))\) for a fixed \(c_2>0\), with \(j=0\) impossible for large V; in the second case the coefficient tail \(\sum_{\ell>\Delta/4}g_\ell\ll2^{-\Delta/4}G(2)\) has the same type of bound. The complementary full cutoff-weight or coefficient sum is bounded, as before. This contribution \(O(e^V e^{-c_3\Delta})\) is negligible at the required scale.
+
+In conclusion the summed upper exponential coefficients, with all the cutoff weights from (66), are \(O(u/[V(1+\log V)^{\Lambda_++1/2}])\) as \(e^V\asymp u\), the exact analogue of (69), now for the upper tail. The band bound therefore replaces (142) by (70) with \(\Lambda_++1/2\) in the final log factor; its harmonic integral converges for every \(\Lambda_+>1/2\). All the field errors and larger-index treatment of §14 are unchanged by the upper instead of lower coefficient bound. For bounded V take a fixed larger constant and do not impose the coefficient restriction. The low- and high-phase transfers in §25.4 apply verbatim to this band estimate on the polynomially rough rows. This gives the improved upper threshold jointly with the squarefree-rank and lower-tail deletions without assuming independence of actual phases.
