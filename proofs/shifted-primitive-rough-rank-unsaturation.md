@@ -2961,3 +2961,18 @@ Consequently this single fixed-\(\ell\) sublist has harmonic intensity, restrict
 To verify the constant, the count main per unit \(b\) is \(C_\ell/(t t_0)\), by the preceding density and Mertens product. Weight each fixed ratio interval by \(1/b\); bounding by its endpoints and then taking \(\delta\downarrow0\) gives the integral \(C_\ell t_0^{-1}\int_{t_{\min}}^{\rho L}dt/t\). This tends to \(C_\ell\) since \(t_0\sim\log L\) and \(\log t_{\min}=o(t_0)\). Partial bands may be omitted for a lower bound with negligible loss. All estimates here are for each fixed \(\ell\), and therefore for any fixed finite menu.
 
 Since \(C_\ell\sim C_*/\ell\), choose a fixed finite set of primes \(\ell\ge5\) with \(\sum C_\ell>1+\epsilon_0\), using divergence of prime reciprocals. Distinct h correspond to distinct records. The full list then has intensity \(>1+\epsilon_0\) eventually. It contains the \(h=1,i=2,c=-3\) seed in §28 part 2, whose low mass tends to zero, and the remaining records can be ordered to choose a first crossing of 1. If equality happens, add one more record. Each addition is at most \(1/P_0\); the resulting list has intensity strictly greater than 1 and satisfies (158), hence its actual finite-interval void fraction is positive by (156). This is an existence statement for a sublist of real tame contacts and a fixed finite menu; the full list is not shown avoidable, and there is still no unrestricted ordinary-square exclusion or fixed-shift squarefree-infinitude result.
+
+
+### Full rank prefixes past the critical cutoff
+
+Under the assumptions and fixed choice of menu of §30, let \(\Lambda(D)\) be the sum of \(1/b\) over **all** actual records of that menu with \(b\le D\), not merely the exact-order prime subset used for the lower count. Define \(D_1\) and \(D_2\) as the smallest ranks where \(\Lambda\) reaches \(1\) and \(1+(c_*/2)\log t_0/t_0\), respectively, with the constant \(c_*\) from (158). Both exist below \(X^\rho\) for all large X by §30. At each rank the jump is at most a fixed menu cardinality divided by that rank, since \(p=ihb+1\) and each prime gives at most one phase per sign. Thus the jumps are \(O(1/P_0)=o(\log t_0/t_0)\). The elementary dyadic upper count (161) with \(a=1\) gives \(\Lambda(e^{C_1W})=O(\log t_0/t_0)=o(1)\), so \(D_1>e^{C_1W}\) and both prefixes contain the entire seed (157).
+
+Consequently (158) applies to the entire rank prefix through \(D_2\). A proportion \(\gg\log t_0/t_0\) of the unfiltered actual anchor rows avoids **every** selected-menu tame contact of compressed rank \(b\le D_2\), although the actual reciprocal sum has crossed 1. Moreover this extends the rank horizon quantitatively. By (161), partial summation or dyadic subdivision gives, uniformly for \(e^{C_1W}<D_1\le D_2\le X^\rho\),
+\[
+ \Lambda(D_2)-\Lambda(D_1)\ll \frac{1}{t_0}\left(\log\frac{\log D_2}{\log D_1}+\frac{1}{\log D_1}\right).
+\]
+Indeed each full or partial dyad contributes at most \(C/(t_0\log B)\), and integration of this decreasing harmonic weight, with one end-band term, gives the display. Conversely the difference of the two threshold intensities, allowing for the jump at \(D_1\), is at least \((c_*/3)\log t_0/t_0\) for large X. It follows that for some fixed \(a>0\), depending only on the menus and the fixed constants of §28,
+\[
+        \log D_2\ge t_0^a\log D_1,qquad D_2\ge D_1^{t_0^a}.
+\]
+This is a rank-cutoff statement on a full prefix of the stated fixed finite menu. It is not an avoidance theorem for the complete menu through \(X^\rho\), nor for all prime-square owners. Dedekind ERH is used in the seed existence and the conditional high-rank mean, while the horizon comparison itself uses only the elementary upper sieve.
