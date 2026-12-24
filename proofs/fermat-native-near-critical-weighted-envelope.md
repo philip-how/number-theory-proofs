@@ -129,4 +129,20 @@ Indeed an actual owner \(p\le P=O_s(R^{4/3}t^\nu)\) splits completely in \(\math
 \]
 The exponent is strictly less than \(-1\) since \(\nu<2/3\). Exact order fixes the rank for each \(p\), so the split prime union count bounds the actual rank union without any extra multiplicity. This section uses rank-one fields and is a native counterpart of the different mixed-field boundary screens for independent shifts. It does not require the rank to be prime in its counting step.
 
+## 5. Fixed smooth banks almost at the quadratic prime-height boundary
+
+The raw variable-sieve proof also works for polynomially higher \(K_R\), without taking the uniform envelope maximum \(A_R\) on the top range. Here is a direct example. Fix a finite bank \(S\) of \(m\ge1\) rational primes and \(D>2m\). For every dyadic \(R\) select all
+\[
+                  k\le R/(\log R)^D,\qquad \text{every prime divisor of }k\text{ lies in }S,
+\]
+including 1. Then the actual primitive prime-rank exceptions have summable reciprocals; this reaches prime heights of order \(R^2/(\log R)^D\), rather than a fixed power strictly below \(R^2\).
+
+For clarity, retain exactly the signed variable sieve (3) through \(K_0=R^{1/3}t^{-32}\); its proof is entirely unchanged. In this bank \(f(k)\le\prod_{\ell\in S}(1-1/\ell)^{-2}\) and \(\sum_{k\ {\rm supported\ on}\ S}f(k)/k<\infty\) by its finite Euler product, so the small branch \(k\le R^{1/6}\) of (3) contributes \(O_{s,S}(R/t^2)\).
+
+In any unit log-band \(e^v<k\le e^{v+1}\), a fixed-bank integer has an exponent tuple with \(v<\sum_{\ell\in S}a_\ell\log\ell\le v+1\), \(a_\ell\ge0\). Fix any \(m-1\) exponents, each with \(O_S(1+v)\) possibilities for \(v\ge0\); the last lies in an interval of bounded length. Hence the count in the band is \(O_S((1+v)^{m-1})\). Its \(f\)-weighted harmonic mass is \(O_S((1+v)^{m-1}e^{-v})\). Thus the middle branch \(R^{1/6}<k\le K_0\) of (3), with \(t-3\log k\gg U\), is exponentially small in \(t\) after division by \(R\), and the aggregate signed-sieve errors are still \(O(R/t^9)\).
+
+For \(K_0<k\le K_R=R/t^D\) use the log-free upper bound (2) with no prime-rank sieve. It remains uniform through \(k\le R\), since \(\log(2k)\ll\log P\) for \(P\asymp_s kR\) and the degree/root-discriminant estimates are the same. The main term, divided by \(R\), is negligible by the exponential tail of the harmonic band weight above \(\log K_0\). For the error, geometric summation of the raw band counts gives
+\(\sum_{k\le K_R,\ {\rm supported\ on}\ S}\sqrt{k}\ll_S\sqrt{K_R}\,t^{m-1}\).
+The normalized unsieved error is consequently \(O_{s,S}(t^{m-1-D/2})\). Its sum over dyadic \(R\) converges exactly by the stipulated strict margin \(D>2m\). This excludes the entire fixed bank at the stated near-quadratic cutoff, even if the residual index is not a perfect power. It does not restrict arbitrary indices of that size.
+
 **Scope.** The assertions depend on the named Dedekind GRH and on exact primitive order; no Wieferich distribution hypothesis has been smuggled in. On squarefree seed colors, all eventual prime-rank failures would need owners outside these excluded subfamilies except at a summable set of rank primes. In particular arbitrary large rough true indices and native square owners with typical complexity remain uncontrolled. No fixed dyadic squarefree-infinitude claim follows.
