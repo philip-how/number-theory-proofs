@@ -75,3 +75,39 @@ At p_i, all the other denominators d_j are units. Hensel-split the chosen quadra
 
 Every invertible selected prime ideal (norm p_i^f, f=1 or 2 according to the branch) has class order ≥(1/2−o(1)) log F/(f log p_i) by the rough-norm argument of §3. It is nonprincipal because it is a proper integral divisor of (α): each p_i is at most exp(o(n log n)) by the packet budget, so the prime ideal's norm is far below |Norm α|=S. More generally every proper nonempty integral invertible subproduct of the actual oriented local prime-ideal factorization of (α) remains nonprincipal in R' by irreducibility. This includes each full selected p_i-component when it is proper and the residual cofactor ideal when its norm exceeds one and the packet is nonempty. We do not unconditionally assert that the entire residual norm exceeds one at arbitrary growing depths, nor that the remaining local factors of R' are maximal. The argument is about exact existing local branches and sufficiently small additive index; it does not eliminate the rational repeated primes.
 
+
+
+## 5. Signed class relations on genuinely saturated branches, including differences above the same p
+
+Retain the actual packet setting and order R' of §4, so D has log D=o(N log N). At each selected p write J_{p,j} for the chosen locally maximal branch prime ideals (two in the split case, one in the unramified quadratic or tame ramified case). Write e_{p,j}^{loc} for their local ramification index, equal to one in the split/unramified cases and two in the ramified quadratic case, and f_{p,j} for residue degree. Thus N(J_{p,j})=p^{f_{p,j}}. All these ideals are invertible.
+
+For an integer signed relation vector a_{p,j}, not identically zero, suppose ∏ J_{p,j}^{a_{p,j}}=(β) is principal as an invertible fractional R'-ideal. Define the nonnegative exponents and denominators
+ u_p=max(0,max_j ceil(a_{p,j}/e_{p,j}^{loc})),
+ v_p=max(0,max_j ceil(−a_{p,j}/e_{p,j}^{loc})),
+ D_+=∏p^{u_p},   D_-=∏p^{v_p},   T=Σ_{p,j}f_{p,j}a_{p,j} log p.
+Then, uniformly in all such relations,
+ if D_+>1: N log D_+−T ≥(1/2−o(1)) N log F,
+ if D_->1: N log D_-+T ≥(1/2−o(1)) N log F.                      (2)
+Consequently one-sided relations have their nontrivial log denominator ≥(1/2−o(1))log F, while mixed relations have log D_++log D_-≥(1−o(1))log F. For a split pair at a single actual p, the class of their quotient J_{p,1}J_{p,2}^{−1} has order ≥(1/2−o(1))log F/log p: any positive principal power k gives a=(k,−k), D_+=D_-=p^k and T=0. This is not a distinct-rational-prime assumption.
+
+For each individual selected prime class the new bound is
+ ord([J_{p,j}])≥( e_{p,j}^{loc}/2−o(1)) log F/log p.                (3)
+Thus the saturated unramified degree-two branch has the improved coefficient 1/2 (instead of the coefficient 1/4 from the rough-norm argument alone), and the tame ramified quadratic branch coefficient one. The endpoints remain statements about actual local ideal classes, not a singleton exclusion.
+
+**Proof.** By local invertibility, γ=D_-β and δ=D_+/β belong to R'. At a selected maximal branch their valuations are e_{p,j}^{loc}v_p+a_{p,j} and e_{p,j}^{loc}u_p−a_{p,j} respectively, nonnegative by definition. On the complementary Hensel factors at selected p, β is a unit because its principal fractional ideal is the unit ideal there; away from selected primes β is likewise an R'-local unit. Norm multiplicativity for invertible ideals (or localization followed by the determinant norm of principal ideals) gives
+ log|Norm γ|=N log D_-+T,   log|Norm δ|=N log D_+−T.
+
+Suppose D_+>1 and choose p with u_p>0, and a branch j attaining its ceiling maximum. At this branch δ has valuation e_{p,j}^{loc}u_p−a_{p,j} between zero and e_{p,j}^{loc}−1. Thus it is not divisible by the rational prime p in that maximal branch, including the ramified case where it need not be a unit. In the complementary Hensel factor R_*=Z_p[X]/(f_*) of degree N−2, however, δ belongs to p R_* because D_+ divisible by p while β is a unit there. Both properties persist if δ is multiplied by any explicit original-order unit and its inverse.
+
+Apply the common fractional log reduction of §1 to δ with m=|Norm δ|, and let B(X)∈(1/D)Z[X] be its unique degree-<N representative after the unit twist. For the one chosen prime clear its denominators minimally: k=max(0,−min_i v_p(b_i)), setting v_p(0)=∞, gives P(X)=p^k B(X)∈Z_p[X]. Its reduction mod p is nonzero. If k>0 this follows by minimality; if k=0 and all coefficients were divisible by p, the element would be divisible by p at the chosen maximal branch, contrary to the preceding property (α is integral there). In the complementary factor P(α)∈p R_* even after multiplying by p^k. Hence P mod p is a nonzero multiple of the monic complementary polynomial f_* mod p of degree N−2. Consequently deg B≥N−2. Some coefficient of degree N−2 or N−1 is therefore nonzero and has absolute value ≥1/D.
+
+The interpolation/Cauchy calculation in §1, now with degree at least N−2, gives
+ log m ≥ N[(N/2−2)log N−log D−o(N log N)]
+        =(1/2−o(1)) N log F.
+Here log D=o(N log N) from the packet budget and log F∼N log N. This yields the first inequality of (2). If D_->1 the same argument applies to γ at a branch attaining the negative ceiling maximum, yielding the second. All the reduction properties, polynomial coefficient bounds, and asymptotics are independent of the signed exponents of the relation.
+
+For a one-sided positive relation T≥0; for a one-sided negative one T≤0. This proves the claimed one-sided bounds; adding (2) gives the mixed bound. For a positive principal power k of one prime ideal, D_+=p^{ceil(k/e_{p,j}^{loc})}, so (2) implies ceil(k/e_{p,j}^{loc}) log p≥(1/2−o(1))log F even after dropping the nonnegative term T/N. Since the packet has log p=o(log F) and e_{p,j}^{loc}≤2, the ceiling error is absorbed and gives (3). All these class-order conclusions take place in the explicitly partially saturated R', not necessarily the full field ring of integers.
+
+In particular the two split ideals above the **same** exterior p give a genuinely two-dimensional injective finite class box:
+    { [J_{p,1}]^a [J_{p,2}]^b : 0≤a,b≤T }
+has (T+1)² distinct classes whenever T is a nonnegative integer with T log p≤(1/2−δ)log F, for any fixed δ>0 and sufficiently large n. Indeed any difference vector has u_p,v_p≤T; a nonzero one-sided difference would violate the one-sided bound in (2), and a mixed difference would violate the mixed bound. More generally choose nonnegative integers T_p with Σ_p T_p log p≤(1/2−δ)log F, and independent exponents 0≤a_{p,j}≤e_{p,j}^{loc} T_p in each branch. Differences have u_p,v_p≤T_p; the same proof gives exactly ∏_{p,j}(e_{p,j}^{loc}T_p+1) distinct classes across this product box. This is finite quantitative injectivity of actual branch classes, not an assertion of independence in an infinite group or a claim that those orders are maximal.
