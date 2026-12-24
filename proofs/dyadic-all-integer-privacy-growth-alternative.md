@@ -265,3 +265,153 @@ For example, if along a subsequence \(C_c(N)\le N^{1-\sigma+o(1)}\) for some fix
 Thus a power-sublinear actual prefix-owner subsequence together with \(W_c(N)=o(\sqrt{\log N}\log\log N)\) along it proves infinitely many genuinely squarefree values. More generally, any violation of (25) along a subsequence satisfying (23) has the same consequence. This criterion does **not** require the reciprocal series (10) to converge.
 
 To summarize the scope: all-integer recurrent ordinary owner coverage is unconditionally small on anchors (5). The fixed-anchor criterion (11) gives a density consequence under stated assumptions. The weighted growing-anchor theorem (25) places an unconditional quantitative restriction on the actual Wieferich support of any eventual-bad cover with sublinear prefix growth. It neither establishes such sublinear prefix growth nor bounds the unrestricted private owner inventory, and it does not resolve either fixed-shift case of Erdős #1102.
+
+## 5. Adaptive anchors and distinct target-order diversity
+
+The preceding theorem counts actual prime owners. Distinct target orders carry additional information: a large number of primes with the same order cannot be treated as a large number of independent orders. We give two adaptive-anchor restrictions. The first counts the target orders of native base-\(b\) Wieferich owners alone. The second uses a stronger diversity functional over the slightly larger class of owners that are Wieferich for the fixed rational target \(u\). Both results remain conditional in their application to a sublinear prefix-owner subsequence, but their necessary inequalities for eventual-bad covers are unconditional.
+
+Throughout this section take endpoints \(N\) with \(B_N=N/(1+C_c(N))\to\infty\), write \(L=L_N=\log B_N\), and let \(Q_0=\max(2,\lfloor L^{1/4}\rfloor)\). Start with the canonical anchor (2) for \(Q_0\), denoted \(H_0\); it absorbs all primes at most \(Q_0\) and has \(\log H_0=O(Q_0)=o(L)\), by the prime-count bound. Multiplying \(H_0\) by any integer preserves clearance of these primes. We will use \(H=H(N)\) and \(M=\lfloor(N-n_0)/H\rfloor\) as in Section 4. Whenever \(\log H\le\tau L\) for a fixed \(\tau<1\), we have \(M\to\infty\) and \(C_c(N)/M=O(B_N^{\tau-1})=o(1)\).
+
+### 5.1 A reusable norm capacity for a chosen target order
+
+For any actual owner \(p\) with \(q_p=d_p=q\), one has \(p\nmid q\), \(q\mid p-1\), and \(p^2\mid\Phi_q(A,B)\), by the argument for (15). This holds whether or not \(q\le Q_0\), and whether or not \(p\) is Wieferich for \(b\). Suppose \(p\) is compatible with an anchor \(H\), so \(q\mid s_H(p)\), and \(\ell\mid q\) is prime. If \(\ell^k\mid H\), then \(\ell\ne p\) and the argument of (16) gives
+\[
+                              q\,\ell^k\mid p-1.                    \tag{27}
+\]
+Here \(q\mid d_b\), and the exponent condition for \(\ell\) follows from the order of \(b^H\), even if \(p\mid H\).
+
+Fix a distinct target order \(q\ge2\), a prime divisor \(\ell\) of \(q\), and a real capacity threshold \(T>0\). If \(\log q\ge T\), then \(\log p\ge T\) for every corresponding owner automatically. Otherwise one can ensure \(\log p\ge T\) for every compatible owner with this \(q\) by incorporating
+\[
+                       \ell^{\lceil(T-\log q)/\log\ell\rceil}
+\]
+into the anchor, using (27). The added logarithmic cost is at most \(T-\log q+\log\ell\le T\). Consequently, by (17), as soon as this threshold holds, the number of distinct compatible actual owner primes with order \(q\) and \(q_p=d_p\) is at most
+\[
+                           \frac{h_*\varphi(q)+O_{A,B}(1)}{2T}.       \tag{28}
+\]
+This is an all-height bound. It applies to a chosen finite order inventory, such as that of all owners occurring by an endpoint \(N\), without imposing any order cutoff independent of the inventory.
+
+### 5.2 Distinct native Wieferich target orders
+
+For a prefix endpoint \(N\), define the set of distinct native Wieferich target orders
+\[
+ \mathcal D_W(N)=\{q_p:p\in W_c,\ p^2\mid b^n+c\text{ for some }1\le n\le N\},
+ \qquad K_W(N)=|\mathcal D_W(N)|.
+\]
+Each order is at least two by the seed. An eventual-bad cover with sublinear prefix-owner growth must satisfy
+\[
+ \boxed{\displaystyle
+   \liminf\frac{K_W(N)}{(\log B_N)^{1/3}}
+        \ \ge\ \left(\frac{2\log 2}{h_*^2}\right)^{1/3}
+     }                                                              \tag{29}
+\]
+on every subsequence with \(B_N\to\infty\).
+
+**Construction and proof.** Write \(K=K_W(N)\). Choose a real \(T>0\). For each distinct \(q\in\mathcal D_W(N)\) with \(\log q<T\), choose one prime divisor \(\ell\) and incorporate the power specified in Section 5.1. For repeated selected primes take the maximum requested exponent. There are at most \(K\) distinct selected root primes, each with \(\log\ell\le\log q<T\); the total logarithmic exponent cost is at most \(KT\). Each compatible native Wieferich owner by \(N\) now has \(\log p\ge T\), and (28) bounds their total reciprocal order weight by
+\[
+                \sum_{p}\frac1{q_p}
+                   \le \frac{h_*K}{2T}
+                          +O_{A,B}\!\left(\frac{\log(K+1)}T\right).   \tag{30}
+\]
+Indeed \(\varphi(q)/q\le1\) for each distinct \(q\), and the sum of \(1/q\) over \(K\) distinct integers \(q\ge2\) is at most \(\sum_{j=2}^{K+1}1/j=O(\log(K+1))\). The sum on the left is over compatible native Wieferich owners occurring by \(N\).
+
+The extra root primes might exceed \(Q_0\), so ordinary owners dividing the enlarged anchor require care. We handle them by screening the entire prime-factor closure of the selected roots: from every prime \(r\) in the closure, include every prime dividing \(r-1\), recursively down to 2. This is a finite closure of primes because each descendant is smaller than its parent. Multiply the anchor additionally by
+\[
+                         \prod_{r\ {\rm in\ closure}}r(r-1).
+\]
+Every prime factor of this product lies in the closure, and for each prime \(r\nmid b\) in the closure its order modulo \(r^2\) divides \(r(r-1)\), so it is screened by the seed. Every prime dividing the final anchor is now screened: the primes from \(H_0\) are at most \(Q_0\), and all additional prime factors lie in the closure. Thus every actual ordinary owner on these anchored rows has \(p>Q_0\) and \(p\nmid H\), and (4) applies with \(Q_0\) in place of \(Q\).
+
+For clarity, the closure cost is bounded elementarily. Start with a root prime \(\ell\), form the tree of its recursively chosen distinct prime factors of each \(r-1\) (allow repetitions across branches when upper-bounding), and note that at each generation the sum of the logarithms of all child primes is at most the sum of the logarithms of all parent primes. For \(r\ge5\), each prime factor of \(r-1\) is at most \((r-1)/2<r/2\), because \(r-1\) is even and composite. The final chain \(3\to2\) is the only possible exception to halving. There are at most \(2+\log\ell/\log2\) nonempty generations, counting the root. Consequently the sum of logarithms of distinct primes in the closure of this root is at most
+\[
+                     (2+\log\ell/\log2)\log\ell .
+\]
+Summing over at most \(K\) roots, each with \(\log\ell<T\), bounds the logarithm of the product of \(r(r-1)\) by \(2K(2T+T^2/\log 2)\). The final anchor therefore satisfies
+\[
+                         \log H\le \frac{2}{\log 2}KT^2+5KT+O(Q_0). \tag{31}
+\]
+The augmentation only increases the compatible-owner height threshold and does not affect (30).
+
+Suppose, contrary to (29), that there is a further subsequence with \(K\le\kappa L^{1/3}\) for a fixed \(\kappa<(2\log 2/h_*^2)^{1/3}\). Choose \(0<\delta<1\) so close to one that \(h_*^2\kappa^3/(2\delta^2\log 2)<1\), and set \(T=h_*K/(2\delta)+L^{1/6}\). Formula (30) is at most \(\delta+o(1)\). For (31),
+\[
+ KT^2\le\frac{h_*^2}{4\delta^2}K^3+O(K^2L^{1/6}+KL^{1/3})
+        \le \frac{h_*^2\kappa^3}{4\delta^2}L+o(L).
+\]
+Hence (31) gives \(\log H\le\tau L\) for some fixed \(\tau<1\) eventually. Consider the actual rows \(1\le m\le M\) of this anchor. The same finite phase-class counting as in (6), or its proof, gives
+\[
+             D/M\le S_u(Q_0)+\delta+o(1)+C_c(N)/M=\delta+o(1).
+\]
+Here the ordinary reciprocal bound holds because every prime dividing \(H\) is screened, and the Wieferich bound uses (30) for the actual prefix inventory. If the shift were eventually nonsquarefree, the left side would tend to one, contradicting \(\delta<1\). This proves (29). The construction also covers \(K=0\) (there are then no extra roots and (30) vanishes). \(\square\)
+
+### 5.3 A stronger prime-transversal diversity bound for target-Wieferich owners
+
+Define the target-Wieferich exceptional owner set by
+\[
+ \mathcal E_c(N)=\{p:\ p^2\mid b^n+c\text{ for some }1\le n\le N,\
+                                  q_p=d_p\},\qquad
+ \mathcal D_E(N)=\{q_p:p\in\mathcal E_c(N)\}.
+\]
+These are the primes at which the rational target \(u=A/B\) has no wild factor in its lifted order, not necessarily the native base-\(b\) Wieferich primes. Every native Wieferich owner is in \(\mathcal E_c(N)\). Every odd ordinary prime \(p\in\mathcal E_c(N)\) must satisfy \(p\mid n-n_0\) at each actual contact: the order of \(b\) modulo \(p^2\) is \(p\,\operatorname{ord}_p b\), and the order of \(u=b^{n-n_0}\) has no factor \(p\), so \(p\) divides the exponent \(n-n_0\). In particular such an ordinary exceptional prime is at most \(N\) for \(N\ge n_0\), since no contact occurs at \(n=n_0\). The prime 2 cannot be in \(\mathcal E_c(N)\), as \(d_2=1\) whenever it is defined and \(q_p>1\) for every owner.
+
+For a finite set \(\mathcal D\) of integers at least two, assign to each \(q\in\mathcal D\) any one prime divisor \(\ell(q)\). Define
+\[
+   J_*(\mathcal D)=
+          \min_{\ell(q)\mid q,\ \ell(q)\ {\rm prime}}
+                 \sum_{\ell}
+                       \sqrt{\sum_{\substack{q\in\mathcal D\\\ell(q)=\ell}}
+                                         \frac{\varphi(q)}q} .      \tag{32}
+\]
+The sum is over nonempty assigned groups. This minimum exists because there are finitely many assignments; for the empty set it is zero. It penalizes both the number of distinct target orders and the inability to group many orders under a shared prime factor.
+
+**Prime-transversal diversity theorem.** If the shift is eventually nonsquarefree, then on every subsequence with \(B_N\to\infty\),
+\[
+ \boxed{\displaystyle
+          \liminf\frac{J_*(\mathcal D_E(N))}{\sqrt{\log B_N}}
+                                 \ \ge\ \sqrt{\frac2{h_*}} .
+       }                                                            \tag{33}
+\]
+
+**Proof.** A useful difference from Section 5.2 is that we no longer need all the factors of the anchor to be screened. Indeed all compatible owners \(p\notin\mathcal E_c(N)\) on rows by \(N\), after the small prime screen \(H_0\), are odd and satisfy the lifted-order formula for the target itself, \(q_p=p\,d_p\). Since \(q_p\mid s_H(p)\), we have \(p d_p\mid s_H(p)\) for these owners with no condition on the prime factors of \(H\). All the possible exceptional owners, whether ordinary for \(b\) or not, are included in \(\mathcal E_c(N)\).
+
+Write \(\mathcal D=\mathcal D_E(N)\), choose an assignment attaining the minimum in (32), and let \(\mathcal D_\ell=\{q\in\mathcal D:\ell(q)=\ell\}\). Choose a fixed \(C_0\ge0\), depending only on \(A,B\), such that (17) holds as \(\log|\Phi_q(A,B)|\le h_*(\varphi(q)+C_0)\) for all \(q\ge2\). Define
+\[
+ a_\ell=\sum_{q\in\mathcal D_\ell}\frac{\varphi(q)}q,\quad
+ a_\ell^+=\sum_{q\in\mathcal D_\ell}\frac{\varphi(q)+C_0}q,\quad
+ J=\sum_\ell\sqrt{a_\ell}=J_*(\mathcal D),\quad
+ J^+=\sum_\ell\sqrt{a_\ell^+}.
+\]
+If \(\mathcal D\ne\varnothing\), set, for any fixed \(0<\delta<1\),
+\[
+ T_\ell=\frac{h_*}{2\delta}\,J^+\sqrt{a_\ell^+},\qquad
+ k_\ell=\left\lceil\frac{(T_\ell-\min_{q\in\mathcal D_\ell}\log q)_+}{\log\ell}
+                   \right\rceil,\qquad
+ H=H_0\prod_\ell\ell^{k_\ell}.                                      \tag{34}
+\]
+For the empty inventory set \(H=H_0\).
+
+As in Section 5.1, \(k_\ell\log\ell\le T_\ell\), even if \(k_\ell=0\), because \(\min_{q\in\mathcal D_\ell}\log q\ge\log\ell\). Each compatible owner from \(\mathcal E_c(N)\) with \(q_p\in\mathcal D_\ell\) thus has \(\log p\ge T_\ell\), by (27) when the exponent is positive, and by \(p>q_p\) otherwise. Therefore (28), with the exact constant \(C_0\), gives the two simultaneous bounds
+\[
+ \begin{split}
+   \sum_{\substack{p\in\mathcal E_c(N)\\p\text{ compatible with }H}}\frac1{q_p}
+     &\le \frac{h_*}{2}\sum_\ell a_\ell^+/T_\ell=\delta,\\
+   \log H &\le O(Q_0)+\sum_\ell T_\ell
+               =O(Q_0)+\frac{h_*}{2\delta}(J^+)^2 .
+ \end{split}                                                       \tag{35}
+\]
+These remain valid when \(\mathcal D\) is empty, with the corresponding sums zero.
+
+The uniform norm correction does not change the leading diversity threshold. For every \(\epsilon>0\), take \(R\) fixed so that \(C_0/\varphi(q)\le\epsilon\) for \(q>R\). Then \(a_\ell^+\le(1+\epsilon)a_\ell+c_\ell\), where \(c_\ell\) is the contribution of the error \(C_0/q\) from the finitely many \(2\le q\le R\) assigned to group \(\ell\). By \(\sqrt{x+y}\le\sqrt x+\sqrt y\),
+\[
+                    J^+\le\sqrt{1+\epsilon}\,J+O_{A,B,\epsilon}(1). \tag{36}
+\]
+The additive constant is independent of the order inventory and its assignment, since the sum of \(\sqrt{c_\ell}\) is bounded by \(\sum_{q=2}^R\sqrt{C_0/q}\).
+
+Suppose (33) fails, so along some subsequence with \(B_N\to\infty\) one has \(J\le\kappa\sqrt L\) for a fixed \(\kappa<\sqrt{2/h_*}\). Choose \(0<\delta<1\) and \(\epsilon>0\) so that \(h_*(1+\epsilon)\kappa^2/(2\delta)<1\). By (35), (36), and \(Q_0=o(L)\), there is a fixed \(\tau<1\) with \(\log H\le\tau L\) eventually. Hence \(C_c(N)/M=o(1)\) on the anchored prefix interval. Count its nonsquarefree rows with the same union bound as in (6): nonexceptional actual owners contribute at most \(M S_u(Q_0)\) in the reciprocal terms because their target lifted order is \(p d_p\), exceptional owners contribute at most \(\delta M\) by (35), and the rounding and private contributions together cost at most \(C_c(N)\). We obtain \(D/M\le S_u(Q_0)+\delta+C_c(N)/M=\delta+o(1)\), whereas eventual nonsquarefreeness gives \(D/M\to1\). This proves (33). \(\square\)
+
+An immediate consequence is that the number \(K_E(N)=|\mathcal D_E(N)|\) of distinct exceptional target orders satisfies \(\liminf K_E(N)/\sqrt{\log B_N}\ge\sqrt{2/h_*}\), since \(J_*(\mathcal D)\le|\mathcal D|\). More sharply, let \(r_N\) be the cardinality of any set of primes hitting all the exceptional orders (each order is divisible by at least one prime in the set). Assign each order to one such prime. Cauchy–Schwarz gives \(J_*^2\le r_N \sum_{q\in\mathcal D_E(N)}\varphi(q)/q\le r_N K_E(N)\). Thus under eventual nonsquarefreeness,
+\[
+     \liminf\frac{r_N\sum_{q\in\mathcal D_E(N)}\varphi(q)/q}{\log B_N}
+                     \ge\frac2{h_*},\qquad
+     \liminf\frac{r_N K_E(N)}{\log B_N}\ge\frac2{h_*}.                 \tag{37}
+\]
+For example, if all the exceptional target orders on a subsequence are even, or more generally have any fixed common prime divisor, then one may take \(r_N=1\) and their number must be at least \((2/h_*-o(1))\log B_N\). If all are supported on a fixed set of \(r\) primes, their number must similarly grow at least on the scale \(\log B_N/r\).
+
+These adaptive bounds (29), (33), and (37) describe distinct target-order support that any genuine eventual-bad cover with a sublinear prefix-owner subsequence must exhibit. They do not establish sublinear prefix growth, nor exclude all target-Wieferich or private owners. The distinction between the native Wieferich orders in (29) and the larger target-Wieferich exceptional inventory in (33) is essential.
