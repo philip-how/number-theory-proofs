@@ -3288,3 +3288,70 @@ using the unconditioned count in (175) (without rough sieve) summed only over th
 The actual integer interval count differs from the conditional Haar sum by \(O(l\,\#\{\text{records}\}/S)\), which is \(X^{\rho-1+o(1)}\) because \(\#\{\text{records}\}\ll B_* U^2\). For prime rows the GRH progression count is \(1+O(X^{\rho-1/2+o(1)})\) relative uniformly (including the earlier modulus and the anchor \(M=X^{o(1)}\)). Multiplying by the total conditional intensity \(O(U^3)\) still gives an arbitrary inverse-U error. This proves the actual mean assertions for arbitrary lists on the stated classes.
 
 In particular there is actual mixed first-moment factorisation with additive \(o(1)\) error for any fixed number of rank-separated lists, with each later list beginning at \(A_j\ge\exp(U^2)\), \(\prod_{m<j} B_m\le A_j^\eta\), and \(\prod_j B_j\le X^\rho\), provided the ranks in every list before the final one have all prime factors above \(L^{1+\epsilon}\). Iterate the proved uniform conditional means; each intensity is \(O(U^3)\), and the arbitrary inverse-U errors absorb any fixed number of such factors. A first low list need not satisfy the high A bound: its unconditional intensity is still \(O(U^3)\) using the same degree count and dyadic summation, since every rank is positive and \(P_0\)-large primes in polynomial K menus force b to grow at least as a fixed power of \(P_0\). The class-weight estimates and progression counts apply as before. These generalised rank-separated results and the growing-intensity small-gcd pair theorem enlarge the actual phase-information range, but neither controls unrestricted large shared gcds or unrestricted high-index/private square phases.
+
+
+### 33.4. Full rank-separated mixed first moments of the rough all-h lists
+
+The growing-intensity small-gcd pair theorem has a higher-moment consequence which does **not** need the high-minimum-prime condition on l in §33.3. Keep the rough records and full polynomial/sparse index menus of §33.1, with the present \(P_0=\lfloor\exp(U/f)\rfloor\) and \(P_0\) dominating every fixed power of U. Fix any number k of arbitrary sublists \(\mathcal A_j\) of records, of compressed rank ranges \([A_j,B_j]\). Suppose, with fixed \(0<\eta<\kappa\),
+\[
+       \prod_{m<j} B_m\le A_j^\eta\quad (2\le j\le k),
+             \qquad \prod_{j=1}^k B_j\le X^\rho .
+\]
+For actual integer core rows take \(0<\rho<1\) and for reduced prime rows under Dirichlet GRH take \(0<\rho<1/2\). Let the unconditional per-record weight \(w(b)=1/F(b)\), with \(F(b)=b\) for integer rows, \(\varphi(b)\) for u prime, and \(\varphi(Mb)/\varphi(M)\) for n prime on a reduced anchor, retaining reduced phase classes in the prime forms. Write \(\lambda_j^w=\sum_{E\in\mathcal A_j}w(b_E)\). Then for the actual integer or prime row set \(\mathcal R\) respectively,
+\[
+ \frac1{|\mathcal R|}\sum_{u\in\mathcal R}
+       \prod_{j=1}^k Z_{\mathcal A_j}(u)
+       =\prod_{j=1}^k \lambda_j^w+o(1).                       \tag{177}
+\]
+The error is additive even though the individual intensities may grow.
+
+There is also a corresponding theorem on the genuine translated two-form rough-squarefree rows of §33.2, with \(0<\rho<1/2\), squarefree b, and admissible phase classes. In that case the intensity in (177) uses the exact local omission weight
+\[
+ w_z(b)=\frac{1}{b}\prod_{\substack{q\mid b\\P_0<q<z}}(1-2/q)^{-1},
+                    \qquad z=\exp(L^\delta),\quad0<\delta<1.
+ \tag{178}
+\]
+In particular this is not a claim that the bare harmonic intensity \(\sum1/b\) always approximates the filtered intensity additively.
+
+We prove the result in all four cases together, checking the filtered transfer at the end. In the fourth case let \(F(b)=1/w_z(b)\) on squarefree integers. Each weight has the multiplicative lattice identity \(F(l)F(b)=F(\operatorname{lcm}(l,b))F((l,b))\), with \(F(g)\le g\), and uniformly
+\[
+                         w(b)\ll U^{C_0}/b
+\]
+for an absolute fixed \(C_0\). This follows from the usual totient bound in the prime forms, and from Mertens and the logarithmic size bound for b in the filtered form, giving a factor \(O(f^2)\) there as in §33.2. Consequently each intensity is \(O(U^{1+C_0})\). We initially compute compatible CRT weights: a tuple of phases has weight \(w(l)\) for \(l\) their least common multiple, and has weight zero if incompatible. For a fixed compatible earlier tuple with modulus l, a next compatible record has conditional weight \(F(g)w(b)\), \(g=(l,b)\), and is noncoprime if \(g>1\).
+
+For a rough l define \(D(l)=\sum_{g\mid l,g>1}1/\varphi(g)\). In the preceding rank-separation range the conditional sum of weights of all compatible **noncoprime** next records is bounded by
+\[
+                            C U^{1+C_0}D(l)+e_X,              \tag{179}
+\]
+where \(e_X=o(U^{-C})\) for every fixed C, uniformly in previous compatible classes, including those which themselves are highly overlapping. To prove this, sum (175) with specified phase residue over \(g\mid l,\ g>1\) in every next rank dyad B, multiplying by \(O(U^{C_0}g/B)\). Its main bound is \(O(U^{C_0}D(l)/\log B)\); dyadic summation costs \(O(U)\). Its total error is \(O(\sum_B U^{C_0} B^{-\kappa}l\,\tau(l))=o(U^{-C})\) for every fixed C, by \(l\le A_j^\eta\), \(B\ge A_j/2\), \(B\ge P_0/2\), and \(\eta<\kappa\). There is no summation over arbitrary phase residues. Also, uniformly for rough l through \(X^\rho\), \(1+D(l)\ll U/t_0=O(f)\). Indeed the Euler product over \(q\mid l\) has local factors at most \(1+q/(q-1)^2\). Split at \(2\max(1,\rho)L\), apply Mertens to the lower primes, and use the size of l on the upper ones. Thus every full next-list conditional sum (including the coprime records) is bounded by \(O(U^{1+C_0}(1+f))=U^{O(1)}\). No assumption of random phase positions was used.
+
+On the other hand, (176) gives for each earlier list
+\[
+ \epsilon_m=\sum_{E\in\mathcal A_m} w(b_E)D(b_E)
+ \ll U^{C_0}\sum_{\substack{g>1\\g\ {\rm rough}}}\frac{m_g}{\varphi(g)}
+ =o(U^{-C})
+ \tag{180}
+\]
+for every fixed C, by the very same convergent sum in §33.2. The independent product weight of all noncoprime pairs is also \(o(U^{-C})\), by multiplying the corresponding result in §33.2 by \(O(U^{2C_0})\).
+
+Partition the compatible CRT tuples which are not pairwise coprime by their **first noncoprime step** j. The earlier ranks in each such tuple are pairwise coprime, so their CRT weight is exactly the product of their individual weights, and their l is their product. Average \(D(l)\) over these earlier tuples with that product weight. By the multiplicativity of \(1+D\) on coprime arguments, dropping the earlier coprimality restriction in the resulting nonnegative difference gives an upper bound
+\[
+ \prod_{m<j}(\lambda_m^w+\epsilon_m)
+                         -\prod_{m<j}\lambda_m^w=o(U^{-C})
+\]
+for every fixed C, by (180) and the polynomial size of the intensities. Equation (179) therefore shows that imposing the first noncoprime next step j costs \(o(U^{-C})\) total earlier-plus-next CRT weight, for every C. Subsequent steps, even with already overlapping earlier tuples, have the uniform polynomial-in-U conditional upper bound just proved, so their contribution remains \(o(1)\) for fixed k. This establishes that the entire compatible noncoprime tuple weight is \(o(1)\), whether repeated record labels are allowed or not.
+
+Finally the pairwise coprime tuples are automatically compatible, and their exact CRT weight is their independent product weight. The omitted independent product mass of noncoprime tuples is \(o(1)\) by a union bound over their noncoprime pairs and (180)'s pair estimate, multiplied by the other intensities, which are polynomial in U. Hence the total compatible CRT tuple weight is \(\prod_j\lambda_j^w+o(1)\).
+
+For actual integer rows, each compatible tuple's proportion differs from its weight by \(O(1/S)\) and the total tuple count is at most \((\prod B_j)\prod_j\lambda_j\ll X^\rho U^k\), with \(\lambda_j=\sum1/b\). Thus endpoint errors are negligible. For reduced prime forms, Dirichlet GRH transfers the weight of each compatible tuple with uniform \(1+O(X^{\rho-1/2+o(1)})\) relative error, since its modulus including the possible anchor is at most \(M X^\rho\), and the counted prime interval has base length \(X^{1-o(1)}\). The total tuple weight is polynomial in U by the above argument; this is again enough for additive \(o(1)\).
+
+For completeness the same transfer with **arbitrary inverse-U relative accuracy** holds for the filtered weights (178), by an elementary upper and lower Bonferroni count. Let l be the squarefree modulus of a compatible tuple, \(l\le X^\rho,\rho<1/2\). Its residue class is admissible for both rough forms because each of its phase restrictions is admissible. In the resulting core progression of length \(N=S/l+O(1)\), all small primes up to \(P_0\) are already excluded by the translated seed of §26. Each prime \(P_0<q<z\) not dividing l forbids exactly two distinct progression-parameter residues mod q; when q divides l no further restriction is necessary. Thus the finite sieve product in this progression is
+\[
+ V_l=\prod_{\substack{P_0<q<z\\q\nmid l}}(1-2/q)
+     =V(z)\prod_{\substack{q\mid l\\P_0<q<z}}(1-2/q)^{-1}.
+\]
+The sum of the local probabilities \(2/q\) is \(O(U)\) by Mertens. Truncate inclusion-exclusion at the two consecutive even/odd integers around \(r=\lceil C_1 U\rceil\), for a fixed sufficiently large \(C_1\). The difference between the corresponding independent probability bounds and \(V_l\) is at most the next elementary symmetric coefficient, bounded by \((C_2 U)^r/r!\) up to one harmless neighboring index. By choosing \(C_1\) large this is \(O(L^{-A_0})\) for an arbitrarily prescribed fixed \(A_0\). All moduli in the truncated sums are at most \(z^{r+1}=X^{o(1)}\); each exact CRT count differs from its expected count by at most \(2^{r+1}\), and there are at most \(z^{r+1}\) terms. Thus total arithmetic error is \(X^{o(1)}\). Since \(N=X^{1-\rho+o(1)}\) or larger and \(V_l\ge V(z)\asymp(t_0/\log z)^2\), this proves the roughness count is \(N V_l(1+o(U^{-C}))\) for any fixed C, uniformly in compatible classes.
+
+The additional squarefree deletion is negligible to the same accuracy. A prime q that can cause a new square divisor in either rough form satisfies \(q\ge z\) and \(q\ll\sqrt X\). For \(q\nmid l\) it costs at most \(O(N/q^2+1)\) progression parameters, because the original linear coefficient has no such prime divisor (the translated form coefficients have prime support in M, with the factor 2 already handled). Summed over q this is \(O(N/z+\sqrt X)\). For \(q\mid l\) the squarefree modulus l has exactly one q factor and the form's original coefficient is a unit at q. Thus the further square divisibility costs at most \(O(N/q+1)\), summed as \(O(N\sum_{q\mid l,q\ge z}1/q+\omega(l))\). This is negligible relative to \(N V_l U^{-C}\), since \(\sum_{q\mid l,q\ge z}1/q\ll L/(z\log z)\) and \(1-\rho>1/2\). The total filtered row count corresponds to l=1 and has the same uniform precision. Dividing gives actual relative weight \(w_z(l)(1+o(U^{-C}))\). Taking C larger than the fixed polynomial-in-U exponent of the total tuple weight completes (177) for the genuine rough-squarefree rows.
+
+This proves higher mixed first-moment factorisation in the growing all-h menus under the stated rank separation, including the exact natural intensity in each row type. It does not establish a general Poisson law without rank separation, or an unrestricted theorem about the native or ordinary high private square-owner tails.
