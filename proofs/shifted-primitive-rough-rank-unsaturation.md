@@ -2633,3 +2633,138 @@ uniformly. In the exponent variant, count the prime in its reduced class modulo 
 Thus (151) is replaced by this prime phase count, and the same actual finite-interval claims (143)–(144) and small-gcd pair estimate hold on each separate prime family, with its own total count and accordingly filtered phase lists. In these prime variants the compressed ranks and CRT moduli need not be squarefree: (147), the Kummer phase probe, exact CRT compatibility, and the uniform prime progression count are all valid for arbitrary moduli supported on primes above \(P_0\). The squarefree restriction was needed only for the earlier uniform squarefree-forms deletion in (151). Likewise on the unfiltered integer anchor, the exact integer class count \(S/t+O(1)\) suffices, with arbitrary compressed ranks and with \(0<\rho<1\) in the lcm horizon instead of \(\rho<1/2\).
 
 These variants still only establish phase moments and conditional first counts, not full avoidance of all the phase classes or a generic square-owner exclusion.
+
+
+## 27. Large common divisors do not cause nearby-rank phase clustering on actual rows
+
+Section 26 controls actual compatible pairs having a small shared rank divisor, but does not control large overlaps between ranks in the same range. For fixed finite residual-index and linked-drop menus, these remaining overlaps in sufficiently nearby rank ranges can be handled by an elementary three-form sieve in the **common divisor**, without any asserted distribution of discrete logarithms modulo a large divisor. Together with the phase-sensitive probe this gives a finite-interval absence of nearby-rank multiple hits. The row-level result then extends to the summable growing menus by truncation. It applies to arbitrary compressed-rank factor complexity, not an atypical-factor sublist.
+
+Use the near-\(L\) anchor of §26:
+\[
+ L=\log X,\quad P_0=\lfloor L/(\log L)^2\rfloor,\quad t_0=\log P_0,\quad
+ M=\operatorname{lcm}(1,\ldots,P_0)^2,\quad S=X/M .
+\]
+Take either translated \(s=-1,2\), \(n=M u-s\in[X,2X]\). One may use the same genuine subpower-rough-squarefree rows of §26 with \(z=\exp(L^\delta),0<\delta<1\), normalized size \(S_*=S V(z)\), or the unfiltered integer anchor. Let \(0<\rho<1/2\) be fixed, and let the compressed rank of every selected tame phase record be at most \(X^{\rho/2}\). Keep exact linked drop \(h=(d,M)=e_s\), so \(b=d/h\) is \(P_0\)-rough as in §26, and use either sign \(c=3,-3\), or both. In this section a record is its prime and sign, with exact \(d,i,h,b\), so duplicate copies of the same record are not counted. Compressed ranks need not be squarefree.
+
+First take fixed finite menus of h and i. There is also a row-level extension below to \(i\le d^\tau,\ \tau<1/3\), and summable growing h menus \(h\le P_0^\beta\) of §26.5, with the same strict polynomial error margin. Use actual phase residues \(u\equiv a_p\bmod b\), and only records compatible with the chosen rough row conditions if these are imposed.
+
+Under the named Dedekind ERH for the phase-probe and first-moment estimates of §26, **all but \(o(S_*)\) of the genuine rough-squarefree rows (or \(o(S)\) of the unfiltered anchor)** have no two distinct selected actual tame phase hits with
+\[
+             |\log b_1-\log b_2|\le W,\qquad
+                           W=t_0^2/\log t_0.                       \tag{152}
+\]
+For fixed menus we prove the stronger statement that the sum of all actual ordered-pair intersection proportions for (152) is \(o(1)\). This includes pairs with large common divisors all the way to identical compressed ranks. The extension by truncation proves the row-level, not necessarily the pair-sum, assertion for growing menus. This is a restriction on two actual tame hits, hence also on two actual square hits among those records, not a singleton-square exclusion. No general statement for all rank ratios follows.
+
+### 1. A uniform two-form singular-factor average over rough cofactors
+
+We record the elementary weighted average needed in the sieve. Fix positive integer coefficients \(K_1,K_2\) from a fixed finite set, and a fixed absolute constant \(C_0>0\). For a nonzero integer D put
+\[
+                    \mathcal F(D)=\prod_{\ell\mid D}(1+C_0/\ell)
+\]
+over primes. Each \(m_j\) may equal 1 or be restricted to \(P_0\)-rough integers in a constant-ratio interval of size \(Y_j\) with \(Y_j\gg P_0\) (including dyadic endpoints comparable to \(P_0\)). Exclude the equality \(K_1m_1=K_2m_2\). Uniformly for \(m_j\le X^C\), C fixed, we claim
+\[
+ \sum_{m_1,m_2}
+        \frac{\mathcal F(K_1m_1-K_2m_2)}{m_1m_2}
+       \ll_{K_1,K_2,C_0,C}
+          \begin{cases}
+            t_0^{-2}, & m_1,m_2>1 \text{ both varying in these intervals},\\
+            t_0^{-1}, & \text{one }m_j=1,\\
+            1,        & m_1=m_2=1 .
+          \end{cases}                                               \tag{153}
+\]
+If both equal 1 and \(K_1=K_2\) the excluded sum is empty.
+
+For the first two cases fix the smaller-scale cofactor, and let the larger-scale variable m run in an interval of size \(Y\gg P_0\). Then \(D\ne0\) and \(|D|\ll_K Y\). Expand
+\[
+                  \mathcal F(D)=
+                    \sum_{\substack{d\mid D\\ d\ {\rm squarefree}}}
+                              C_0^{\omega(d)}/d.
+\]
+For any fixed small \(\theta>0\), the contribution \(d>Y^\theta\) is uniformly at most
+\[
+ Y^{-\theta/2}\prod_{\ell\mid D}(1+C_0/\sqrt\ell)
+                             \le Y^{-\theta/2+o(1)}.
+\]
+For the last inequality, split the reciprocal-square-root prime sum at \(\log Y\): below it sum over all integers, \(O(\sqrt{\log Y})\), and above it use \(\omega(D)=O(\log Y)\), giving the same bound. This controls the tail even with the trivial reciprocal m-sum over its constant-ratio interval.
+
+For \(d\le Y^\theta\), divisibility \(d\mid D\) is one soluble residue class of m modulo \(d'=d/(d,K_j)\), or none, with \(K_j\) the larger variable's coefficient. In the soluble case sieve that progression for m \(P_0\)-rough. Its length is \(N\asymp Y/d'\), and a fixed sufficiently small cutoff \(\min(P_0,Y^{\epsilon_1})\) has logarithm \(\gg t_0\). If a prime in the sieve range divides \(d'\) and the residue is zero, there are no rough m; otherwise omit its sieve factor. The one-dimensional upper sieve at level \(N^{1/2}\), with fixed \(\theta,\epsilon_1\) sufficiently small, gives count
+\[
+                O_K\big(Y/(t_0\varphi(d'))\big)
+                              =O_K\big(Y/(t_0\varphi(d))\big).
+\]
+The CRT remainder is \(O(N^{1/2}(\log N)^{O(1)})\), negligible uniformly since \(N\gg Y^{1-\theta}\); the equality of the two upper bounds uses \(d/d'\mid K_j\), fixed. The main product bound uses the usual omission factor \(d'/\varphi(d')\). Normalise by \(1/m\ll1/Y\), and sum the small divisors with weights \(C_0^{\omega(d)}/d\). Their total after the AP bound is \(O(1/t_0)\) because \(\sum_{d\ {\rm squarefree}} C_0^{\omega(d)}/(d\varphi(d))\) converges. Including the large-divisor tail, the uniform harmonic m-sum is \(O(1/t_0)\). In the both-varying case sum the remaining rough cofactor with reciprocal weight \(O(1/t_0)\) by the same rough upper sieve without an AP condition. The one-fixed case needs no such factor, while both-fixed has a constant nonzero D. This proves (153) independently of any primality condition on \(K_j g m_j+1\).
+
+### 2. Large common-divisor sieve for distinct prime records
+
+Consider ordered record pairs in dyads \(B_j<b_j\le2B_j\), relabelled so \(B_1\le B_2=B\), \(t=\log B\). The pair's common divisor is \(g=\gcd(b_1,b_2)\). We now handle the range \(g>B^\kappa\), with any fixed sufficiently small \(\kappa>0\). The complementary small-gcd range is the phase-sensitive bound of §26, choosing \(\kappa\) within its strict probe error margin.
+
+Write \(b_j=g m_j\), with each m rough, \(K_j=i_j h_j\) fixed from the menus, and
+\[
+                    p_1=K_1m_1g+1,\qquad p_2=K_2m_2g+1 .
+\]
+If these two linear coefficients coincide, the two primes are equal. For the same sign the exact rank/index/drop then determines the same record (excluded). For opposite signs they cannot hit the same u, since \(p>P_0>3\) would divide the difference 6. Thus in estimating compatible pairs we may always restrict to distinct linear coefficients, so \(D=K_1m_1-K_2m_2\ne0\).
+
+Group g in dyads \(G<g\le2G\). In the current range \(G\gg B^\kappa\), \(G\ll B_1\le B\), so \(\log G\asymp_{\kappa} t\). For fixed \(m_1,m_2\) in the corresponding constant-ratio intervals \(m_j\asymp B_j/G\), count g rough to \(P_0\) for which both linear forms \(K_jm_j g+1\) are prime. Use a three-dimensional upper sieve of level \(G^{1/2}\), sifting the two prime forms to \(z_G=G^{\epsilon_2}\) for a fixed sufficiently small \(\epsilon_2>0\), and g itself only to \(\min(P_0,z_G)\). These prime forms exceed the cutoff, so primality indeed implies the sifting. If any local root count is the full prime then the candidate sequence is empty (the prime forms are larger than the small prime); otherwise all weights are at most three. The DHR upper theorem in dimension 3 (the same general-dimensional theorem cited in §21 from Franze–Kao) applies uniformly in these coefficients, with bounded upper coefficient because \((\log G^{1/2})/\log z_G\) is fixed sufficiently large. The product condition is uniform by comparison with the maximal local counts of three, with the bounded exceptional factors at 2 and 3 handled separately. The CRT remainders are at most \(3^{\omega(d)}\); their \(4^{\omega(d)}\)-weighted sum is \(O(G^{1/2}(1+\log G)^{11})\) via the squarefree divisor sum, negligible relative to \(G/[(\log G)^2 t_0]\) for \(G\gg B^\kappa,\ B\ge P_0/2\).
+
+For primes not dividing \(K_1K_2m_1m_2D\) the two roots of the prime forms are distinct and nonzero. Together with the zero residue for g where imposed, this gives the base sieve product at most
+\[
+           O\big(1/[(\log z_G)^2\log\min(P_0,z_G)]\big)
+                          \ll_\kappa 1/[(\log G)^2t_0].
+\]
+At exceptional primes at least 5 the omission ratio is bounded by \(1+C_0/\ell\) for a suitably large fixed \(C_0\) (at most two lost nonzero roots). Primes in the fixed \(K_1K_2\) only cost a fixed factor. All prime factors of \(m_1m_2\) exceed \(P_0\) and \(\log(m_1m_2)=O(L)\), so their total reciprocal sum is \(o(1)\) by the same bound as (147); their omission product is bounded. The remaining omission from D is at most \(\mathcal F(D)\). Hence the uniform count in the g dyad is
+\[
+       O_{\kappa,K}\!\left(
+                     \frac{G\,\mathcal F(D)}{(\log G)^2t_0}\right).   \tag{154}
+\]
+The error already absorbed above is smaller than the denominator bound even when \(\mathcal F(D)=1\). This count does not attempt to impose phase compatibility on the two large-gcd primes.
+
+On our actual rough rows, a compatible pair of phases in u has joint class with modulus \([b_1,b_2]\le X^\rho\). Its actual intersection proportion is at most
+\((1+o(1))g/(b_1b_2)=(1+o(1))/(g m_1 m_2)\), uniformly. For this **upper** bound the proof of (151) uses only roughness and may drop the later squarefree-forms deletion. Thus it holds also if the compressed ranks or t are not squarefree: omission factors depend only on the prime divisors of t, all \(>P_0\), and the upper sieve on its progression is still uniform. On the unfiltered integer anchor the exact CRT count is \(S/[b_1,b_2]+O(1)\), with the same uniform relative upper bound since \([b_1,b_2]\le X^\rho<S=X^{1-o(1)}\).
+
+Multiply (154) by the weight \(1/(Gm_1m_2)\) and sum over the k-th cofactor intervals using (153); here there are only a bounded number of dyads for each m in its constant-ratio interval. The resulting weighted sum for the fixed g dyad is at most
+\[
+ O_\kappa\!\left(\frac1{t^2t_0}
+       \begin{cases}
+            t_0^{-2}, & m_1,m_2>1,\\
+            t_0^{-1}, & \text{exactly one }m_j=1,\\
+            1,        & m_1=m_2=1 .
+       \end{cases}\right).
+\]
+It overcounts pairs by allowing \((m_1,m_2)>1\) and not requiring actual compatibility, which is harmless for an upper estimate of the sum over actual gcds and compatible pairs. There are \(O(t)\) possible dyads G in the current range if both m vary. If one m equals 1, then g equals that compressed rank and is in \(O(1)\) dyads; if both equal 1 then \(b_1=b_2=g\), so \(B_1=B_2\) as well. Consequently the pair contribution from all **large** gcds in these fixed two rank dyads is bounded by
+\[
+ O_{\kappa,K}\!\left(\frac1{t t_0^3}
+                   +\frac1{t^2t_0^2}
+                   +\frac{1_{B_1=B_2}}{t^2t_0}\right).             \tag{155}
+\]
+This estimate handles large and even identical-rank overlaps without a phase distribution assumption.
+
+For rank pairs satisfying (152), there are \(O(W+1)\) choices of the smaller dyad \(B_1\) for each larger dyad \(B\), since \(|\log B_1-\log B|\le W+O(1)\). Summing (155) over larger dyads from \(P_0/2\) to \(X^{\rho/2}\) gives respectively
+\[
+ O\left(\frac{(1+W)\log L}{t_0^3}\right),\qquad
+ O\left(\frac{1+W}{t_0^3}\right),\qquad O(t_0^{-2}).
+\]
+All are \(o(1)\) for \(W=t_0^2/\log t_0\), since \(t_0\sim\log L\). This proves negligible total actual paired intersection proportion for nearby ranks with large shared gcds.
+
+### 3. Small shared gcds, coprime pairs, and actual rows
+
+For the small nontrivial gcd range, use the actual phase probe of §26 with any sufficiently small fixed \(\eta\) and with the complementary cutoff \(\kappa<\eta\). Its pair estimate in §26.4 bounds the total compatible intersection weight for gcd \(\le B^\kappa\) by \(o(1)\), even before restricting to nearby rank ranges. The proof of that upper estimate still applies to nonsquarefree b using the same Kummer degree and the uniform rough phase **upper** count just noted (or the exact unfiltered CRT count). No equality of rough-squarefree phase counts is needed in this section.
+
+For coprime pairs, the joint weight is just \(1/(b_1b_2)\) whenever compatible. The dyadic harmonic weight of records at \(B<b\le2B\) is \(O(1/[t t_0])\) plus a geometrically summable \(O(B^{-\xi} t^C)\) remainder from (146) with \(g=1\). For every fixed rank, the harmonic weight in all its nearby dyads with log difference at most \(W+O(1)\) is uniformly
+\[
+     O\!\left(t_0^{-1}\log(2+W/t_0)\right)+o(1)=o(1):
+\]
+the largest such sum occurs in the initial part of the decreasing \(1/t\) bound, and is bounded by the integral over a log interval \([t_0-O(1),t_0+2W+O(1)]\). Multiplying by the bounded total harmonic mass gives \(o(1)\) for all coprime nearby pairs. The uniform rough phase upper bound (or exact unfiltered CRT count) justifies the same actual intersection estimate.
+
+Together these three cases prove the total nearby-pair assertion for fixed menus. Since any row with a pair of hits contributes at least one to that sum of indicator products, the exceptional number of rows is \(o(S_*)\), respectively \(o(S)\). This is actual finite-interval rank separation: treating the entire phase system as a uniform full-period CRT set would not have given the asserted row count.
+
+### 4. Row-level extension to growing menus
+
+For completeness the no-nearby-pair event conclusion extends to the summable h menus of §26.5 and polynomial \(i\le d^\tau\) under its strict error constraints. Keep h≤P0^β in those menus, including all fixed menus as a special case. First truncate h and i to fixed finite ranges \(h\le H,\ i\le J\), and apply the result just proved. The omitted records have total harmonic weight at most
+\[
+                     O\!\left(
+                  \sum_{\substack{h\in\mathcal H\\h>H}}
+                        \frac{f_5(h)}{\varphi(h)}+\frac1J\right)+o(1).
+\]
+Indeed use the \(g=1\) support sieve (146) with no extra phase probe and the same convergent h/i weights; its error bounds allow the entire polynomial i-cap, without needing \(i<P_0\) in this tail count. The exact compressed phase modulus b≤X^{\rho/2} has actual rough-phase upper proportion \(O(1/b)\) uniformly and likewise in the unfiltered integer case. Hence the proportion of rows hit by even one omitted record is bounded by that harmonic tail times a fixed constant. A nearby pair involving an omitted record can occur only on such a row. Take X large first, then H and J large. The tail tends to zero, proving the stated no-nearby-pair event conclusion without claiming that the raw number-of-pairs expectation of omitted records is negligible.
+
+The above method uses the actual relation of two prime records through their exact common rank divisor and simultaneously sieves their two distinct prime linear forms. It removes the large-gcd obstacle for the particular nearby range (152), much wider than a fixed dyad, while §26 handles small shared divisors. Intermediate rank gaps larger than (152) but insufficiently power-separated for §26's conditional product argument, and unrestricted high first phases or single square owners, remain open.
