@@ -980,3 +980,33 @@ This enlarges the original-scale simultaneous ordinary horizons to cover a polyn
 
 For any fixed \(\epsilon>0\), the same proof also allows \(B_0\le c\log U\) with sufficiently small fixed \(c>0\) (depending on the fixed data, menu exponents and \(\epsilon\)). Then \(H_0\le U^c<P_0\) eventually upon choosing \(c<1\), and \(P_0,W=O(cU)\) with constants independent of c. Conditions (15d) and the uniform tilted estimates are unchanged since \(W/P_0\) has the same bound and \(t_0\sim\log U\). The only additional endpoint requirements are \(S/\log X=o(S\exp(-C_*W))\) and small logarithmic loss from \(P_0+W\). Choose c sufficiently small that \(C_*W<U/2\) eventually and the combined losses in \(\log Y\) and \(\log Z\) are at most \(\epsilon U\). This yields \(Y\ge X(\log X)^{1-\epsilon}\), \(Z\ge X^{5/3}(\log X)^{5/3-\epsilon}\) for all large X, still with the same selected tame menus and ordinary screens, so in particular a sufficiently small fixed power \(H_0=U^{c'}\) is permitted.
 
+## 16. Growing all-prime seed screen in the many-anchor theorem
+
+The many-anchor theorem of §14 also permits a growing cutoff of **all** small square primes, including native nonordinary primes, without assuming native reciprocal convergence. Keep its parameters \(U,f,P_0,M,W=Jf\) and fixed squarefree seed \(a^{n_0}+c\). Choose any \(P_1=P_1(X)\to\infty\) with \(P_1\le P_0\) and \(W+P_1=o(U)\), and let \(M_1=\operatorname{lcm}(1,\ldots,P_1)^2\). Then its conclusion holds with the additional requirement that no prime \(p\le P_1\) divides the shifted value at square depth, and with endpoints
+\[
+ Y=X\log X\,E,\qquad Z=(X\log X\,E)^{5/3},
+ \qquad E=\exp(-C_1(W+P_1)),
+\]
+for a sufficiently large fixed \(C_1\). These are \(X(\log X)^{1-o(1)}\) and \(X^{5/3}(\log X)^{5/3-o(1)}\), while the number of surviving actual exponents is at least \(X\exp(-O(W+P_1))\). If \(W+P_1=o(\log U)\), the closer endpoints \(X\log X/(\log\log X)^{o(1)}\) and \((X\log X)^{5/3}/(\log\log X)^{o(1)}\) remain valid. The complete growing tame menu and its optional generic ERH intensity lower bound are unchanged. All avoidance conclusions here are unconditional.
+
+Since \(M_1\mid M\), among the residues \(t\bmod M\) with \(t\equiv n_0\bmod M_1\), **all** squares for primes \(p\le P_1\) are cleared exactly by the seed. For an odd ordinary supporting prime \(p>P_1\), put \(h_1=(d,M_1)\), \(r_1=d/h_1\), where \(d=\operatorname{ord}_p(a)\). The square phase is soluble on this \(M_1\)-seed anchor precisely when \(w_p\equiv n_0\bmod h_1\), where \(w_p\) is its original unique square residue mod \(pd\), since \(p\nmid M_1\). Whenever soluble, its core period is \(p r_1\) and
+\[
+            p\mid(-c)^{r_1}-a^{n_0r_1}\ne0,\qquad
+            r_1\gg_{a,c,n_0}\log p.
+\]
+The constant is independent of the growing \(P_1\). For \(p\le P_0\) the original square period divides \(M\); hence its unsafe fraction among these seed residues equals \(1/(p r_1)\) when soluble and zero otherwise. The sum of the fractions for ordinary \(p>P_1\) is \(O(1/\log P_1)=o(1)\). Thus a \(1-o(1)\) fraction **within the \(M_1\)-seed class** clears all \(p\le P_1\) and every ordinary \(p\le P_0\).
+
+The key gain is to average the explicit upper weights \(V_t\) of §14 **only within this seed class**, instead of over all \(t\bmod M\). Recall \(h=(d,M)\), \(r=d/h\); we have \((h,M_1)=h_1\). The \(t\)-core square phase is soluble exactly when \(t\equiv w_p\bmod h\). Thus among \(t\equiv n_0\bmod M_1\), its compatibility fraction is zero if the \(M_1\)-seed phase is insoluble and otherwise is exactly \(h_1/h\) by CRT. Averaging its weight \(1/(pr)\) over these seed residues therefore gives exactly \(1/(p r_1)\) for soluble seed phases. Moreover for any prime \(q>P_0\), \(q\mid pd\) iff \(q\mid p r_1\), since all prime factors of \(M_1\) are at most \(P_0\). Consequently the conditional upper weights satisfy
+\[
+ \frac{M_1}{M}\sum_{\substack{t\bmod M\\t\equiv n_0\bmod M_1}}V_t
+ \le
+ \sum_{\substack{p>P_0\ {\rm ordinary}\\
+                 \text{soluble on the }M_1\text{ seed}}}
+ \frac1{p r_1}\exp\!\left(C'W\sum_{\substack{q\mid p r_1\\q>P_0\\q\ {\rm prime}}}
+                                                 \frac1q\right).
+\]
+For these periods the total uninflated reciprocal mass is \(O(1/t_0)\), \(t_0=\log P_0\), using \(r_1\gg\log p\) uniformly. Each nontrivial rough squarefree divisor g has weighted mass \(\sum_{g\mid pr_1}1/(pr_1)\ll1/\varphi(g)\): if \(p\nmid g\) then \(g\mid r_1\mid p-1\) and Brun–Titchmarsh gives the same bound as (7), while if \(p\mid g\) it is the largest prime factor and costs \(O(1/g)\). Expanding the inflation over rough squarefree divisors as in (21) costs \(O(W/P_0)=o(1)\). Hence the displayed average is \(O(1/t_0+W/P_0)=o(1)\), **without a factor \(M_1\)**.
+
+By Markov, discarding only an \(o(1)\) fraction *within the seed class* leaves \(V_t=o(1)\) uniformly on the retained classes. Intersect with the preceding ordinary-clean classes; at least \(\gg M/M_1\) residues remain. For each, the same uniform tame void and conditional AC0 transfers of §14 remove ordinary \(p\le X^{1-\eta}\) at negligible cost relative to the selected tame void. Summing their actual core-row counts gives at least \(X\exp(-O(W))/M_1=X\exp(-O(W+P_1))\) actual rows. Here \(\log M_1=O(P_1)\), and \(M_1\le M=X^{o(1)}\), so the length and uniform transfer error estimates on each individual core interval are unchanged.
+
+For the direct final high ordinary-prime subtraction on the original exponent interval, the rounding counts in the enlarged ranges are \(O(E X)\) by prime counting and the rank-two marker bound using \(Z/Y=(E X\log X)^{2/3}\). Recurring cost is \(O(X/\log X)\), as in §14. Both are negligible relative to the preceding actual void mass, choosing \(C_1\) sufficiently large and using \(W+P_1=o(U)\). The fixed Kummer seed giving the optional unbounded tame intensity under ERH supplies phases on every retained anchor and needs no change. This establishes the growing all-prime seed screen, with no asserted clearing of native nonordinary primes beyond \(P_1\). Higher ordinary private phases outside the stated endpoints remain unresolved.
