@@ -2861,3 +2861,69 @@ The last integral has size at least a fixed positive multiple of \(\log t_0\). T
 If \(\lambda<1/2\), the elementary actual union bound already gives a void proportion at least \(1/2-o(1)\). Otherwise under (158) the high intensity \(\lambda_H=\lambda-\lambda_L-\lambda_M\) is at least \(1/3\) for all sufficiently large X, since the two smaller intensities tend to zero. Substituting the seed lower bound in (156), and choosing \(c_*\) smaller than the resulting fixed gain coefficient, yields the claimed \(c_{**}(\log t_0)/t_0\) void proportion. The \(O(1/t_0)\) error is lower order.
 
 The improvement here vanishes with X, but is larger than the errors and crosses the union-bound threshold \(\lambda=1\) for an actual family of compressed tame phases. For larger fixed total masses, intermediate and high rank-cluster redundancies still obstruct a uniform positive void bound. This result neither controls all tame phases nor excludes unrestricted ordinary square owners.
+
+
+## 29. An unconditional nearby-rank overlap bound for fixed residual menus
+
+The fixed-menu conclusion of §27, including the quantitative low-rank pair estimate (159), can in fact be proved without the phase-sensitive ERH probe of §26. For small and intermediate common divisors, two-dimensional elementary sieves suffice. This is unconditional for fixed finite h,i menus, with the same actual finite-interval horizon and the same \(W=t_0^2/\log t_0\). The unfiltered anchor requires no distributional assumption on phase residues. The upper count on the subpower-rough-squarefree rows of §27 is also valid unconditionally by the same elementary progression sieve. The row-level extension in §27.4 to growing menus uses ERH for its tail estimates and is not included in this unconditional assertion.
+
+In fact the argument is available for any fixed finite set of coefficients \(K=ih\), with one arbitrary progression residue per prime record \(p=Kb+1\), rough b, on the actual anchor interval, assuming any two distinct records with the same prime are incompatible. Our true phase records have exactly this property. Rank and phase definitions need not otherwise be used in the pair bound.
+
+We retain all notation of §27. In particular for an actual compatible pair with common divisor \(g=\gcd(b_1,b_2)\), the normalized intersection upper bound is \((1+o(1))g/(b_1b_2)\), uniformly in the stated rank horizon. The elementary upper count for a fixed coefficient K, rough a, and rough variable \(m\) in a constant-ratio interval of size \(Y\gg P_0\), with \(Kam+1\) prime, is
+\[
+              \sum_{\substack{m\asymp Y\\m\ P_0\text{-rough}\\
+                                       Kam+1\ {\rm prime}}} \frac1m
+                       \ll_K \frac1{(\log Y)t_0}.                   \tag{161}
+\]
+Here \(a\le X^{C}\) is \(P_0\)-rough and C fixed. This is precisely the two-form sieve in (148), applied for one dyad, with zero roots for m below \(\min(P_0,Y^{\epsilon_0})\) and roots of \(Kam+1\) below \(Y^{\epsilon_0}\). Omission factors from prime divisors of a are bounded by \(1+o(1)\) by (147); the fixed K only costs a constant. The dimension-two product and CRT error stated there prove (161) uniformly and unconditionally. We also use that the reciprocal sum of rough integers m in a dyad \(Y\gg P_0\) is \(O(1/t_0)\), by the one-dimensional upper sieve without the second form.
+
+Fix dyadic compressed ranks \(B_1<b_1\le2B_1,\ B_2<b_2\le2B_2\), \(B_1\le B_2\), with \(t_j=\log B_j\) and \(B_j\ge P_0/2\). Write \(b_j=g m_j\). Overcounting by all such triples, ignoring phase compatibility except for same-prime incompatible records and ignoring the condition \((m_1,m_2)=1\), contributes at most the sum of \(1/(g m_1m_2)\) over triples with both prime forms \(K_jg m_j+1\). Fix a constant \(0<\kappa<1/2\) and group the nontrivial shared divisors as follows.
+
+**Small common divisor, \(1<g\le B_1^\kappa\).** For each fixed rough g, the cofactor dyads \(m_j\asymp B_j/g\) have \(\log m_j\asymp t_j\). Independently apply (161) in the two m variables. The total is bounded by
+\[
+         \ll \frac1{t_1t_2t_0^2}
+             \sum_{\substack{1<g\le B_1^\kappa\\g\ P_0\text{-rough}}}\frac1g
+              \ll\frac1{t_2 t_0^3}.
+\]
+The last reciprocal sum is \(O(t_1/t_0)\) by dyadic summation of the rough integer upper sieve; if \(B_1^\kappa<P_0\) it is empty. Notice the exact phase does not enter this estimate.
+
+**Intermediate common divisor, \(B_1^\kappa<g\le B_2^\kappa\).** For fixed g, apply (161) to \(m_2\asymp B_2/g\) with \(\log m_2\asymp t_2\), costing \(O(1/(t_2t_0))\). To bound the remaining weighted sum over g and \(m_1\), first take \(m_1>1\). In each g dyad \(G<g\le2G,\ G\gg B_1^\kappa,\ G\ll B_1\), one has \(\log G\asymp_\kappa t_1\), and \(m_1\) belongs to a constant-ratio interval \(m_1\asymp B_1/G\). For each fixed rough \(m_1\), apply (161) to g with coefficient \(K_1m_1\), treating \(a=m_1\). This gives reciprocal g sum \(O(1/(t_1t_0))\). The rough \(m_1>1\) sum over its interval costs \(O(1/t_0)\). There are \(O(t_1)\) choices of g dyads, giving total weighted g,\(m_1\) bound \(O(t_0^{-2})\). If \(m_1=1\), then \(g=b_1\) occupies only a fixed number of dyads and the same two-form sieve yields \(O(1/(t_1 t_0))\). Thus the intermediate common-divisor weighted pair bound is
+\[
+                   O\left(\frac1{t_2t_0^3}
+                                 +\frac1{t_1t_2t_0^2}\right).       \tag{162}
+\]
+
+**Large common divisor, \(g>B_2^\kappa\).** Retain the elementary three-form bound (155) of §27, with no phase probe. The singular-factor average (153) and distinct-prime-coefficient condition remain necessary here.
+
+Combining these three ranges, the new terms beyond (155) are bounded by (162). Summing its first term in nearby rank dyads \(|t_1-t_2|\le W+O(1)\) is the same \(O((1+W)\log L/t_0^3)=o(1)\) as in §27. For the second term, when \(t_2\le 2W+O(1)\), drop the nearby restriction to bound the sum by \(O((1+\log(2W/t_0))^2/t_0^2)=o(1)\). For larger \(t_2\), \(t_1\asymp t_2\) and there are \(O(W+1)\) choices of its dyad, giving summed \(O((1+W)/t_0^2\int_{2W}^\infty dt/t^2)=O(t_0^{-2})\). Hence the entire noncoprime nearby-rank pair contribution is unconditionally \(o(1)\).
+
+For the coprime case use (161) with \(a=1\) on b itself. The dyadic harmonic intensity is \(O(1/(t t_0))\), so the same nearby-pair product summation of §27 gives \(o(1)\) unconditionally. Actual CRT endpoint counts (or the rough progression upper sieve) transfer these weights to the finite interval as before. This proves the unconditional fixed-menu version of (152).
+
+For the quantitative low-rank bound in §28 restrict all ranks to \(b\le e^W\). The first term of (162) sums to \(O(W\log(2W)/t_0^3)=O(1/t_0)\), and the second to \(O((1+\log(2W/t_0))^2/t_0^2)=o(1/t_0)\). Together with (155) in the large-divisor range and the coprime harmonic product, this proves (159) unconditionally on the actual anchor. The high conditional mean and the seed lower count of §28 continue to use the named ERH; only the low paired-overlap input no longer needs it.
+
+Thus the separation of actual nearby-rank hits does not depend on any conjecture about distributions of discrete logarithms, even under fixed arbitrary phase residue assignments. No bound for intermediate rank gaps or singleton high first phases is implied.
+
+
+### A weaker unconditional void criterion with one known low phase
+
+There is also a tiny unconditional version of the near-critical void implication on the unfiltered integer anchor, if one **actual** low phase record is given. Let that record have compressed rank \(b_0\le e^W\) and denote its phase event by E. Take a disjoint high list \(\mathcal A_H\) of actual records, for example with ranks \(b\ge e^{C_1W}\), within the same fixed finite menus and upper rank bound \(X^\rho\) for any fixed \(\rho<1\). Let \(\lambda_H\) be its intensity, and let the entire list including the one low record, the high list, and any other records have intensity \(\lambda\).
+
+For every high record with \((b,b_0)=1\) the exact CRT count on E gives conditional mean \(1/b+O(b_0/S)\). The others have nonnegative conditional contribution. By the elementary fixed-menu bound (148), the lost noncoprime intensity is at most \(C\sum_{q\mid b_0}1/q=o(1)\) uniformly, since \(b_0\) is \(P_0\)-rough and \(\log b_0\le W\). The total conditional endpoint error is \(O(b_0 X^\rho/S)=o(1)\), there being \(O(X^\rho)\) records in the fixed menus. Thus unconditionally
+\[
+                E[1_E Z_H]\ge(\lambda_H-o(1))/b_0 .
+\]
+In the union bound for the entire list, count the high hits only outside E. The ordinary interval endpoint errors for the individual counts are \(O(X^\rho/S)=o(1/b_0)\). This proves
+\[
+                        \delta_{\mathcal A}
+                    \ge 1-\lambda+(\lambda_H-o(1))/b_0 .
+\]
+For example when \(\lambda_H\ge1/2\) and \(\lambda\le 1+1/(4b_0)\), this gives an actual positive void fraction \(\gg 1/b_0\). This is a weaker threshold improvement than (158), but needs no ERH conditional-mean probe or seed-density theorem. It is conditional on being given the actual low record and the stated total intensities; no unconditional existence or density of the required seed list is asserted.
+
+
+### Entire low-rank range
+
+There is a wider initial-range consequence of the same elementary bounds. Instead of imposing (152), take **both** compressed ranks up to \(\exp(T)\), with
+\[
+                            T=t_0^3/\log t_0 .
+\]
+In the first terms \(O(1/(t_2t_0^3))\) of (155) and (162), the number of smaller dyads is \(O(t_2)\); thus the total is \(O(T/t_0^3)=o(1)\). The second term of (162) contributes \(O((1+\log(T/t_0))^2/t_0^2)=o(1)\) over all ordered dyads; the one-fixed and both-fixed terms of (155) contribute \(O((1+\log(T/t_0))/t_0^2)\) and \(O(t_0^{-2})\). The coprime harmonic pair bound is \(O((1+\log(T/t_0))^2/t_0^2)\). Hence the total actual pair intersection proportion is \(o(1)\) over this **entire** initial range for fixed finite menus, even without the log-rank difference restriction (152). For the quantitative low pair bound with \(T=W=t_0^2/\log t_0\), the very same calculation gives the sharper \(O(1/(t_0\log t_0)+(\log t_0)^2/t_0^2)\) in place of \(O(1/t_0)\) in (159). The weaker bound already used in §28 remains valid.
