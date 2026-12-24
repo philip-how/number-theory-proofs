@@ -3104,3 +3104,77 @@ Summing their weights in dyads from \(e^{t_{\min}}\) to B gives
 because \(\log\log B=V+O(1)\) and \(\log t_{\min}=o(V)\). The same seed over the bands from B to \(D_{\max}\) gives additional mass \(\gg t_0^{-1}(\log\log D_{\max}-\log\log B+O(1))\gg R\). Thus the first full prefix threshold \(\Lambda(B)+1/2\) also exists below \(D_{\max}\). Its last jump is \(O(1/B)=o(1)\), so the total H mass there is at most \(1/2+o(1)\). Replacing the preceding void lower bound \(\beta/2\), if necessary, by \(\beta/3\) proves the same \(\exp(-O(R))\) conclusion, with simultaneous ordinary clearance, for that threshold prefix as well.
 
 The unconditional statements hold irrespective of whether the chosen menu has large harmonic intensity; (165) and the alternate threshold specifically use Dedekind ERH to ensure actual nonvacuity. The proof does not give a full squarefree row in an unrestricted fixed shift: native nonordinary owners outside the selected tame menu and the large ordinary periods and primes outside (164) are not covered here.
+
+## 32. Exact full-menu intensity and a genuine rank cutoff for fixed odd drops
+
+The prime-drop calculation of §30 extends without a prime restriction on the fixed \(h\)-menu. We use the original anchor of §§26–30, \(P_0=\lfloor L/(\log L)^2\rfloor\), \(M=\operatorname{lcm}(1,\ldots,P_0)^2\), \(s=-1\), on unfiltered integer rows, under the same named Dedekind ERH. Keep \(i=2\), allow any fixed finite set \(\mathcal H\) of positive \(h\) coprime to 6, and either sign. Define
+\[
+ C_h=\frac{C_*}{h}\prod_{\ell\mid h}
+                         \frac{(\ell-1)^2}{\ell(\ell-2)},\qquad
+ A_{\mathcal H}=\sum_{h\in\mathcal H} C_h,\qquad
+ C_*=e^{-\gamma}C_{\rm tw}.
+\]
+The empty product gives \(C_1=C_*\), and prime \(h=\ell\) recovers §30. Then the **complete** menu intensity through \(\exp(L^\theta)\) tends to \(\theta A_{\mathcal H}\), for each fixed \(0<\theta<1\), and through \(X^\rho\) tends to \(A_{\mathcal H}\).
+
+As above \(b\) is \(P_0\)-rough odd, so \(p=2hb+1\) with exact odd order \(hb\) for 2 forces \(p\equiv23\bmod24\); only \(c=-3\) is possible. Put \(R_h=\operatorname{rad}(h)\). The exact powers in the \(h\)-part are selected by:
+\[
+ \begin{gathered}
+ p\equiv1\bmod h,\quad v_\ell(p-1)=v_\ell(h)\quad(\ell\mid h),\\
+ 2\text{ not an }\ell\text{-th power mod }p\quad(\ell\mid h),\qquad
+ 3/2\text{ an }h\text{-th power mod }p .
+ \end{gathered}
+\]
+Together with the mod24 condition both bases are squares, the first base has full \(h\)-part in its order (non-\(\ell\)th power means it has the full Sylow \(\ell\)-part in a cyclic group), and the second has no \(h\)-prime part in its order. The extra conditions that neither loses a prime factor of the rough \(b\) are the same Hooley tail deletions as §30.
+
+The cyclotomic fraction for the mod24/AP/valuation conditions is \(1/(8h)\): for each \(\ell^a\Vert h\), there are \(\ell-1\) classes modulo \(\ell^{a+1}\) with exact valuation \(a\), out of \(\varphi(\ell^{a+1})=\ell^a(\ell-1)\); CRT combines them with the independent mod24 class. Over \(C=\mathbb Q(\zeta_{24hR_h})\), the two radical generators \(2^{1/R_h},(3/2)^{1/h}\) have joint degree \(R_h h\). To see this in the common Kummer exponent \(h\), the class of \(2^{h/R_h}\) has order \(R_h\) and that of \(3/2\) has order \(h\), and they are independent up to exactly these orders. Indeed a rational product \(2^{(h/R_h)a}(3/2)^b\) that is an \(h\)-th power in \(C\) is already an \(h\)-th power in \(\mathbb Q\): multiply the root by a suitable \(\mu_h\) to choose the real root. As \(h\) is odd, its minimal polynomial has only one possible real conjugate, and its real field is a subfield of an abelian extension, hence normal; it must be rational. The valuations at 3 and 2 respectively give \(h\mid b\) and \(R_h\mid a\). Thus the claimed degree follows. Conditional on a cyclotomic action fixing \(\mu_h\), the translations are uniform. The first radical must be nontrivial upon projection to every \(\mu_\ell\), and the second translation must vanish. Their fraction is
+\[
+ \frac1h\prod_{\ell\mid h}(1-1/\ell)=\frac{\varphi(h)}{h^2}.
+\]
+These conditions are conjugacy invariant. Consequently the base density is \(D_h=\varphi(h)/(8h^3)\).
+
+The fixed field is ramified only at \(6h\); adjoining a squarefree sieve modulus \(j\) on primes \(5\le q\le P_0,\ q\nmid h\) thus multiplies degree by \(\varphi(j)\). The resulting density is \(D_h/\varphi(j)\), with general-class GRH error \(O_h(\sqrt B j^2(\log B)^C)\) as in §30. Rosser upper/lower asymptotics and the same Hooley tail apply uniformly for \(t\ge t_0(\log t_0)^2\) since each \(h\) is fixed. The \(P_0\)-roughness product omits every prime dividing \(h\), and is
+\[
+ (1+o(1))\frac{4C_*}{t_0}\prod_{\ell\mid h}
+                                     \frac{\ell-1}{\ell-2}.
+\]
+Since \(dp=2h\,db\), the actual count coefficient per unit \(b\) is \(C_h/(t t_0)\), giving the asserted harmonic intensity as before. This counts every actual record in these menus because the conditions are necessary and sufficient. All exact-order loss and error terms are uniform for fixed finite \(\mathcal H\), not for growing \(h\).
+
+The intensity from the initial range \(b<\exp(t_{\min})\), where \(t_{\min}=t_0(\log t_0)^2\), is \(o(1)\): the dyadic upper estimate (146) at \(g=1\) sums to \(O((1+\log(t_{\min}/t_0))/t_0)+o(1)\). For each fixed \(h\), integrate the uniform asymptotic above on fixed ratio bands, bounding reciprocal weights by their endpoints and then letting the fixed interval ratio tend to one, as in §30. The integral
+\[
+ \frac{1}{t_0}\int_{t_{\min}}^{L^\theta}\frac{dt}{t}\longrightarrow\theta
+\]
+(or 1 with upper endpoint \(\rho L\)) gives the claimed full-menu limits after summing over the fixed finite menu.
+
+Suppose \(1\in\mathcal H\) and \(A_\mathcal H>1\). For all sufficiently large \(X\), let \(R=R(X)\) be the first compressed rank at which the complete menu intensity strictly exceeds 1, including the entire tied rank group. Such a rank exists below \(X^\rho\). At each tied rank there are \(O_{\mathcal H}(1)\) records, since \(p=2hb+1\) and the menu and signs are fixed. Consequently
+\[
+ 1<\lambda(b\le R)\le1+O_{\mathcal H}(1/P_0).
+\]
+The proved limit \(\lambda(b\le\exp(L^\theta))\to\theta A_\mathcal H\) for each fixed \(\theta\) implies
+\[
+ \frac{\log\log R}{\log L}\longrightarrow\frac1{A_\mathcal H}.
+\]
+Indeed choose fixed \(\theta_-<1/A_\mathcal H<\theta_+<1\), bracket the first exceeding rank between the corresponding truncations, then approach \(1/A_\mathcal H\) from either side. The seed in §28 part 2 is included in the prefix, since its entire low range \(b\le e^W\) has intensity \(o(1)\) by that section, while the crossing exceeds 1. Its overshoot \(O_{\mathcal H}(1/P_0)=o(\log t_0/t_0)\) satisfies (158), and §28 gives an actual void fraction \(\gg_{\mathcal H}\log t_0/t_0\) avoiding every actual record of this complete menu through \(R\).
+
+In particular the menu \(\mathcal H=\{1\le h\le1000:(h,6)=1\}\) already suffices. To certify this without reliance on decimal heuristics, the rational sum
+\[
+ S=\sum_{\substack{1\le h\le1000\\(h,6)=1}}\frac1h\prod_{\ell\mid h}\frac{(\ell-1)^2}{\ell(\ell-2)}
+\]
+exceeds \(29/10\), directly checked by exact rational arithmetic. Also \(C_{\rm tw}>13/20\) from its finite product over odd primes through 100 times \(1-1/99\), using the bound on the omitted reciprocal-square sum. Finally \(\gamma\le H_{50}-\log 50<0.59\), so \(e^{-\gamma}>11/20\). Thus \(A_\mathcal H>(29/10)(13/20)(11/20)>1\). The rational checks are:
+```python
+from fractions import Fraction as F
+from math import gcd, isqrt
+pr = [p for p in range(2,1001) if all(p%d for d in range(2,isqrt(p)+1))]
+S = F(0)
+for h in range(1,1001):
+    if gcd(h,6)>1: continue
+    term = F(1,h)
+    for p in pr:
+        if h%p==0: term *= F((p-1)**2,p*(p-2))
+    S += term
+assert S>F(29,10)
+T = F(1)
+for p in pr:
+    if 3<=p<=100: T *= 1-F(1,(p-1)**2)
+assert T*(1-F(1,99))>F(13,20)
+```
+For the Euler constant bound use \(H_{50}<4.5,\ \log50>3.91\), giving \(\gamma<0.59\). The inequalities \(e^{3.91}<50\) and \(e^{0.59}<20/11\) follow by summing the exponential series through \(N=24\) and \(N=10\) respectively and adding the upper tail term \((x^{N+1}/(N+1)!)/(1-x/(N+2))\); these comparisons and \(H_{50}<4.5\) were checked exactly over the rationals. No numerical assumptions on Wieferich primes enter this explicit menu, beyond the named Dedekind ERH already used for actual phase counts. Enlarging the fixed menu gives unbounded \(A_\mathcal H\) since \(C_h\ge C_*/h\) for \((h,6)=1\). All conclusions still concern first-power tame phases through a finite rank cutoff and the fixed menu only.
