@@ -677,3 +677,86 @@ Finally, on this anchor \(\log M\gg P_0\) by the prime number theorem, while \(\
        \asymp U/t_0\asymp f(U)\longrightarrow\infty,
 \]
 since the logarithm of the lower endpoint is \(O(\log U)=o(U)\). This is compatible with the actual complete tame void and the enlarged ordinary square screens proved above. The high branch outside both endpoints (19), and native nonordinary square owners not in the selected tame menu, are not excluded.
+
+## 13. A full weighted local lemma without trimming and superlinear ordinary-square horizons in the original exponent
+
+The quadratic budget \(R^2/P_0=o(1)\) in §2 is not necessary. The all-divisor bound (2) itself yields suitable local-lemma weights on the **entire** menu, as follows. This improves the actual anchor size, not merely the notation for its core length.
+
+### 13.1. Global tilted weights
+
+Suppose more generally that the finite rough list has
+\[
+ m_g=\sum_{E:\,g\mid b_E}b_E^{-1}\le C W f(g)/g
+\]
+for every rough squarefree \(g\ge1\), with fixed \(C\ge1\), \(f(g)=\prod_{q\mid g}(1-1/q)^{-1}\), all \(b_E>P_0\) rough, and \(P_0\to\infty\). Assume only \(W/P_0\le c_0\) for a sufficiently small fixed \(c_0>0\) depending on C. This hypothesis is satisfied in particular when \(W/P_0=o(1)\). Define on every event
+\[
+ x_E=b_E^{-1}\exp\left(HW\sum_{q\mid b_E}q^{-1}\right),
+ \qquad H=16C.
+\]
+Since the rough primes dividing \(b_E\) number at most \(\log b_E/\log P_0\),
+\[
+ x_E\le b_E^{-1+HW/(P_0\log P_0)}<1/2
+\]
+uniformly for sufficiently large \(P_0\). For each rough prime q put \(a_q=\exp(HW/q)-1\). For \(W/P_0\le c_0\) we have \(a_q=O_H(W/q)\) uniformly. Expanding the finite products of \(1+a_q\), then using the divisor bounds, gives for any rough prime q
+\[
+\begin{split}
+ \sum_{E:q\mid b_E}x_E
+ &=e^{HW/q}\sum_{\substack{g\ {\rm squarefree,\ rough}\\(g,q)=1}}
+       \left(\prod_{r\mid g}a_r\right)m_{qg}\\
+ &\le C W \frac{f(q)}q e^{HW/q}
+        \prod_{\substack{r>P_0\\r\ne q}}
+            \left(1+a_r f(r)/r\right)
+ \le 4C W/q .
+\end{split}
+\]
+The infinite product is an upper bound for the finite expansion. Its logarithm is \(O_H(W\sum_{r>P_0,\ r\ {\rm prime}}r^{-2})=O_H(W/(P_0\log P_0))=o(1)\) by the elementary upper prime count and partial summation. Choose \(c_0\) small enough that \(e^{Hc_0}\le3/2\), and use \(f(q)=1+o(1)\) uniformly; the displayed constant 4 is thus more than sufficient. The expansion with no distinguished q similarly gives \(\sum_E x_E\le 2 C W\).
+
+Events are joined when their moduli share a prime coordinate. The sum of x-weights of all neighbors of E is at most \(4CW\sum_{q\mid b_E}q^{-1}\); overcounting a repeated neighbor only enlarges the bound. Hence
+\[
+ x_E\prod_{F\sim E}(1-x_F)
+ \ge x_E\exp(-2\sum_{F\sim E}x_F)\ge b_E^{-1}.
+\]
+The asymmetric Lovász local lemma gives a full CRT avoid probability \(\beta\ge\prod_E(1-x_E)\ge\exp(-4CW)\). There is no discarded bad list and no appeal to phase randomness.
+
+On avoiding this whole list, an additional residue event of modulus T has conditional probability at most
+\[
+ \frac1T \exp\left(8C W\sum_{\substack{q\mid T\\q>P_0}}q^{-1}\right)
+\]
+by the same conditional LLL inequality as §2. In particular for the ordinary phase list with weights (7), expanding that exponential and summing the ordinary divisor weights gives aggregate conditional probability
+\[
+ \ll \frac1{\log P_0}
+      +\left[\prod_{q>P_0}
+          \left(1+O_C(W/[q(q-1)])\right)-1\right]=o(1).
+\]
+The stronger prime-tail bound above shows the product error tends to zero even for fixed \(W/P_0\le c_0\). The additional LLL weights do not affect §1's circuit transfer, which concerns the original events, not their numerical weight assignment.
+
+In particular this improves the anchor requirement of §6: in (9) one can take \(P_0=\lfloor L^{\theta+\epsilon}\rfloor\), with any sufficiently small \(\epsilon>0\) satisfying \(\theta+\epsilon<1\), instead of \(L^{2\theta+\epsilon}\). The uniform bound (10), \(W=JR=O(L^\theta)\), still holds and all b are rough, since \(h\le K\le J<P_0\). The entire parametric AC0 argument and ordinary removals there remain valid, using the just-proved full LLL (no trimming) and conditional product. The range \(\theta<1/2\) is still imposed by the stated parametric transfer, not by the weighted graph.
+
+### 13.2. Growing indices and ordinary cutoffs beyond the original scale X
+
+For the generic fixed data of §9 (and thus the original two signs separately or simultaneously when both have a squarefree seed at the same \(n_0\)), let \(L=\log X,\ U=\log L,\ D=\exp(L^\alpha)\) with fixed \(0<\alpha<1/3\). Let \(1\le J=J(X)=o(\log U)\) be an integer, constant or growing. In particular it may be as large as \(\lfloor\log U/\log\log U\rfloor\) for large X. Take a sufficiently large fixed \(A>0\), and set
+\[
+ P_0=\left\lceil A J U/\log U\right\rceil,\quad
+ t_0=\log P_0,\quad M=\operatorname{lcm}(1,\ldots,P_0)^2,\quad
+ S=X/M+O(1),\quad R=1+\log\log D/t_0,\quad W=JR .
+\]
+As in §6, every actual tame phase with \(K\le J\), \(p>P_0\) and \(b\le D\) has rough \(b>P_0\) once X is large, by saturation and exclusion of \(b=1\). The two-form sieve's uniform coefficient bound (10), with \(R\) as displayed here, applies without any assumption on assigned phases. Thus \(m_g\le C W f(g)/g\) with constant C independent of J. Indeed the \(\sum_{K\le J} f(K)=O(J)\) bound was uniform, and the dyadic root counts and sieve remainders in §6 did not rely on its particular P0. The number of events is \(O(JD)\). Here \(t_0\sim\log U,\ W\asymp_{\alpha} J U/\log U\), so \(W/P_0\ll_\alpha 1/A\). Choose A sufficiently large for §13.1.
+
+All small-prime squares at \(p\le P_0\), including native nonordinary primes, are cleared exactly by the squarefree seed on \(n=n_0+Mu\). The weighted lemma supplies \(\beta\ge\exp(-O(W))\) for the **whole** tame list. Also \(\log M=O(P_0)=o(U)\), so \(S=X\exp(-O(P_0))\), up to rounding, and \(\log S\sim L\). Use the AC0 error (1) and the uniform joint error (5), as in §5, to pass this full void to the length-S actual core interval and simultaneously clear all ordinary squares \(p\le X^{1-\eta_0}\) for any fixed \(0<\eta_0<1\). Its ordinary conditional cost is \(o(1)\) by §13.1; the summed error is \(O(D^{-1}/t_0)+X^{-\eta_0+o(1)}=o(\beta)\), as \(W=o(U)\). The actual fraction remaining is at least \(\exp(-C_* W)\) for a fixed constant \(C_*\).
+
+Take \(E=\exp(-C_1 W)\) for fixed sufficiently large \(C_1>C_*\). **The same actual rows, after removal of an \(o(1)\) fraction of the preceding void, clear all ordinary squares whenever**
+\[
+ p\le Y=E S\log S\,t_0,\qquad\text{or}\qquad
+ p\operatorname{ord}_p(a)\le Z=(E S\log S)^{5/3}t_0 .
+\]
+This follows directly from the incidence count in §12 with this anchor and these parameters: the unrestricted first-level support sieve can use all auxiliary primes up to \(P_0=U^{1+o(1)}\), since this is \((\log V)^{o(1)}\) at all dyads \(V\ge S^{1/3}\); its candidate count through Y is \(O(ES)\). Above Y with true period \(pd\le Z\), the rank-two marker bound gives \(O((Z/Y)^{3/2}/\log Y)=O(ES)\). For each new ordinary phase \(p>X^{1-\eta_0}\) its actual integer-core count is at most \(1+S/(pb)\), and \(b\gg\log p\) by the compatible target marker. Thus the entire added incidence cost is \(O(ES+S/\log X)=o(S\exp(-C_*W))\). In particular no small-progression transfer error is being multiplied by the new high number of events. This proof is unconditional with the previously proved unconditional prime-support sieve. Dropping its extra saving gives the same conclusions with \(t_0\) omitted from Y and Z.
+
+Crucially, these are now **superlinear even in the original exponent scale**, not only in the core length:
+\[
+  Y=X(\log X)^{1-o(1)},\qquad
+  Z=X^{5/3}(\log X)^{5/3-o(1)},\qquad
+  S\exp(-O(W))=X(\log X)^{-o(1)}.
+\]
+This follows from \(P_0+W=O(JU/\log U)=o(U)\). For fixed J the respective lower cutoffs can be written \(X\log X\exp(-O(U/\log U))\) and \((X\log X)^{5/3}\exp(-O(U/\log U))\), absorbing the positive factor \(t_0\) in lower bounds. More generally for any fixed \(\epsilon>0\), setting \(J=\lfloor c\log U\rfloor\) with a sufficiently small fixed \(c>0\) (depending on the fixed data and \(\epsilon\)) preserves, by the same proof, \(Y\ge X(\log X)^{1-\epsilon}\), \(Z\ge X^{5/3}(\log X)^{5/3-\epsilon}\). Indeed \(P_0\le O(Ac U)\), \(W\le O_\alpha(c U)\), and the constants in the LLL, anchor cost and subtraction are independent of c; choose c so their combined loss in logarithmic scale is less than \(\epsilon U\) and \(C_*W<U/2\). The same AC0 error comparisons then hold and \(S/\log X\) remains negligible. This latter option gives a menu growing on the full \(\log\log\log X\) scale with small fixed coefficient, while the \(J=o(\log U)\) option achieves exponents \(1-o(1),5/3-o(1)\).
+
+Under the named Dedekind ERH, once J contains its fixed \(K_0\), the unchanged seed of §9.1 yields actual tame intensity \(\gg U/t_0\asymp U/\log U\to\infty\) in the full avoided menu, exactly as in §12. All ordinary cutoffs above and removal of small native primes remain unconditional, with this ERH assumption only for lower intensity. Nonordinary owners with \(p>P_0\) outside the tame menu, and ordinary square owners outside both new horizons, remain uncontrolled. These advances therefore do not establish a fixed-shift squarefree-infinitude theorem.
