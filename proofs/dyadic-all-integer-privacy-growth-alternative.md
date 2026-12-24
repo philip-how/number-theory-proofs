@@ -415,3 +415,77 @@ An immediate consequence is that the number \(K_E(N)=|\mathcal D_E(N)|\) of dist
 For example, if all the exceptional target orders on a subsequence are even, or more generally have any fixed common prime divisor, then one may take \(r_N=1\) and their number must be at least \((2/h_*-o(1))\log B_N\). If all are supported on a fixed set of \(r\) primes, their number must similarly grow at least on the scale \(\log B_N/r\).
 
 These adaptive bounds (29), (33), and (37) describe distinct target-order support that any genuine eventual-bad cover with a sublinear prefix-owner subsequence must exhibit. They do not establish sublinear prefix growth, nor exclude all target-Wieferich or private owners. The distinction between the native Wieferich orders in (29) and the larger target-Wieferich exceptional inventory in (33) is essential.
+
+### 5.4 Grouped native-Wieferich divisor diversity
+
+The cube-root count in (29) strengthens to a divisor-assignment functional for the **native** Wieferich orders. For a finite \(\mathcal D\subseteq\{2,3,\ldots\}\) define
+\[
+ {\cal J}_{2/3}(\mathcal D)=
+       \min_{\ell(q)\mid q,\ \ell(q)\ {\rm prime}}
+           \sum_\ell\left(\sum_{\substack{q\in\mathcal D\\\ell(q)=\ell}}
+                       \frac{\varphi(q)}q\right)^{2/3},              \tag{38}
+\]
+taking value zero for the empty set. If the fixed shift is eventually nonsquarefree, then on every subsequence with \(B_N\to\infty\),
+\[
+ \boxed{\displaystyle
+   \liminf\frac{{\cal J}_{2/3}(\mathcal D_W(N))}{(\log B_N)^{1/3}}
+                      \ \ge\ \left(\frac{2\log 2}{h_*^2}\right)^{1/3}.
+       }                                                            \tag{39}
+\]
+
+**Proof.** Retain the notation \(L=\log B_N\), \(Q_0=\max(2,\lfloor L^{1/4}\rfloor)\) and base anchor \(H_0\) from the beginning of Section 5. Choose an assignment attaining (38) for \(\mathcal D=\mathcal D_W(N)\), and define \(a_\ell,a_\ell^+\) using the same norm correction \(C_0\) as in Section 5.3. Put \(J=\sum_\ell a_\ell^{2/3}={\cal J}_{2/3}(\mathcal D)\) and \(J^+=\sum_\ell(a_\ell^+)^{2/3}\). For nonempty groups and a fixed \(0<\delta<1\), use thresholds
+\[
+ T_\ell=\frac{h_*}{2\delta}J^+(a_\ell^+)^{1/3},\qquad
+ k_\ell=\left\lceil
+     \frac{(T_\ell-\min_{q:\ell(q)=\ell}\log q)_+}{\log\ell}
+          \right\rceil .                                          \tag{40}
+\]
+Incorporating \(\ell^{k_\ell}\) ensures \(\log p\ge T_\ell\) at every compatible native Wieferich owner of any assigned order, by (27). The exact norm capacity gives total reciprocal weight of compatible native Wieferich owners by \(N\) at most
+\[
+                  \frac{h_*}{2}\sum_\ell a_\ell^+/T_\ell=\delta .
+\]
+The equalities \(\sum_\ell(a_\ell^+)^{2/3}=J^+\) and
+\[
+                   \sum_\ell T_\ell^2=\frac{h_*^2}{4\delta^2}(J^+)^3 \tag{41}
+\]
+explain the exponent \(2/3\). For the empty inventory all extra sums and factors are absent.
+
+As in Section 5.2, screen the prime-factor closure of the selected roots \(\ell\) (those with \(k_\ell>0\)) by multiplying the anchor additionally by \(\prod_{r\ {\rm in\ closure}}r(r-1)\). Each selected root has \(\log\ell<T_\ell\), and \(k_\ell\log\ell\le T_\ell\). The closure bound already proved in Section 5.2 gives
+\[
+                  \log H\le O(Q_0)+\frac2{\log2}\sum_\ell T_\ell^2
+                                      +5\sum_{\ell:k_\ell>0}T_\ell.  \tag{42}
+\]
+Every prime factor of this anchor is screened, so all ordinary compatible owners obey (4). For any fixed \(T_0>0\), the selected roots with \(T_\ell\le T_0\) lie among the finitely many primes \(\ell\le e^{T_0}\), hence their total \(T_\ell\)-sum is \(O_{T_0}(1)\), regardless of \(N\). For the others \(T_\ell\le T_\ell^2/T_0\). Therefore (41) and (42) imply
+\[
+        \log H\le O(Q_0)+O_{T_0}(1)
+               +\left(\frac2{\log2}+\frac5{T_0}\right)
+                  \frac{h_*^2}{4\delta^2}(J^+)^3.                  \tag{43}
+\]
+
+The error correction is uniform over assignments: for any \(\epsilon>0\), split the finitely many \(q\le R\) as in (36), so \(a_\ell^+\le(1+\epsilon)a_\ell+c_\ell\), with \(\sum_\ell c_\ell^{2/3}\le\sum_{q=2}^R(C_0/q)^{2/3}=O_{A,B,\epsilon}(1)\). Subadditivity of the \(2/3\)-power gives
+\[
+                      J^+\le(1+\epsilon)^{2/3}J+O_{A,B,\epsilon}(1). \tag{44}
+\]
+Suppose that (39) fails along a subsequence with \(B_N\to\infty\), so \(J\le\kappa L^{1/3}\) for fixed \(\kappa<(2\log2/h_*^2)^{1/3}\). Choose fixed \(\delta<1\) sufficiently close to one, \(\epsilon>0\) sufficiently small, and \(T_0\) sufficiently large that
+\[
+        \left(\frac2{\log2}+\frac5{T_0}\right)
+               \frac{h_*^2(1+\epsilon)^2\kappa^3}{4\delta^2}<1.
+\]
+Equations (43), (44) and \(Q_0=o(L)\) give \(\log H\le\tau L\) eventually for some fixed \(\tau<1\); hence \(C_c(N)/M=o(1)\). Counting actual bad rows on the anchored multiplier prefix now gives \(D/M\le S_u(Q_0)+\delta+C_c(N)/M=\delta+o(1)\), whereas eventual nonsquarefreeness gives \(D/M\to1\). This proves (39). \(\square\)
+
+In particular, if \(r_N\) primes hit every order of \(\mathcal D_W(N)\), assign each order to one of them. By concavity, \(\sum_\ell a_\ell^{2/3}\le r_N^{1/3}(\sum_\ell a_\ell)^{2/3}\). Thus (39) implies
+\[
+ \liminf\frac{r_N\left(\sum_{q\in\mathcal D_W(N)}\varphi(q)/q\right)^2}{\log B_N}
+                      \ge\frac{2\log2}{h_*^2},
+ \qquad
+ \liminf\frac{r_N K_W(N)^2}{\log B_N}\ge\frac{2\log2}{h_*^2}.        \tag{45}
+\]
+This is a native-Wieferich prime-transversal restriction, rather than the larger target-Wieferich inventory in (37). It recovers (29) since \({\cal J}_{2/3}(\mathcal D)\le|\mathcal D|\), and for an inventory sharing a common prime divisor (even one varying with \(N\)), (45) forces \(K_W(N)\) on at least the \(\sqrt{\log B_N}\) scale. These are still necessary restrictions on eventual-bad covers with a sublinear prefix-owner subsequence, not an exclusion of all such covers.
+
+If one **fixed finite** set \(S\) of primes hits every native Wieferich target order on the subsequence, the closure has bounded cost independent of \(N\), giving a stronger specialization:
+\[
+       \liminf\frac{|S|\sum_{q\in\mathcal D_W(N)}\varphi(q)/q}{\log B_N}
+                   \ge\frac2{h_*},\qquad
+       \liminf\frac{|S|K_W(N)}{\log B_N}\ge\frac2{h_*}.               \tag{46}
+\]
+Indeed assign each order to a divisor in \(S\), and now use the square-root thresholds (34) on the native Wieferich inventory. Screen the prime-factor closure of \(S\) as in Section 5.2, at the fixed additional logarithmic cost \(O_S(1)\). All ordinary owners again obey (4), the native Wieferich reciprocal mass is at most \(\delta\), and \(\log H\le h_*(J^+)^2/(2\delta)+O(Q_0)+O_S(1)\), where \(J=\sum_\ell\sqrt{a_\ell}\) and \(J^+\) is its norm-corrected version. Estimate (36) is uniform and \(J^2\le |S|\sum_{q\in\mathcal D_W(N)}\varphi(q)/q\). If the first bound in (46) fails, choose \(\delta<1\) close to one and the norm-correction parameter small enough that \(\log H\le\tau L\) for fixed \(\tau<1\), exactly as in Section 5.3. The same contradiction \(D/M\le\delta+o(1)\) proves (46); the second bound follows from \(\varphi(q)/q\le1\). In contrast to (45), this specialization uses the fixed identity of the primes in the transversal, not only its cardinality.
