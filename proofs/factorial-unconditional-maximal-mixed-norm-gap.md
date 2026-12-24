@@ -91,3 +91,22 @@ Here 1≤h<p and g≤h, so u'≤p². In particular for any fixed A>1 and every a
    ord_Cl(O_K')([P]) log p ≥ ½ log F − O_A(log n),
    ord_Cl(O_K')([P]) ≥ (1/(2A)−o(1)) n.
 The earlier companion construction in the cited canonical cofactor paper gave full exponent 1 under the named checked abc input; here exponent 1/2 is unconditional on any such actual polynomial-height singleton, with an elementary proof and no canonical split condition. This is a companion-field class-order constraint, not an exclusion of p or a comparison of K' with K.
+
+## 5. Exact maximal-order fundamental units by the same elementary gap
+
+The balance argument also identifies all units for a general pair of positive consecutive integers F,F+s with F≥2, s=±1, full squarefree decompositions F=dU², F+s=u²Q, D=dQ>1. Put η=2F+s+2Uu√D and C_+=8,C_−=12 as in §2. Suppose the explicit finite inequality
+
+  2dU−1 > C_s u²                                      (3)
+
+holds. Then the full maximal-order unit group is
+
+  O_K^× = {±η^j : j∈ℤ}                               if d>1,
+  O_K^× = {±ε^j : j∈ℤ}, ε=U+u√Q, norm(ε)=−s, ε²=η    if d=1.
+
+Indeed write any unit β in half-integer coordinates and balance it by powers of η exactly as in §2, now with N=1. A rational balanced unit is ±1. For a nonrational balanced unit the coefficient b is nonzero, and the integer-product argument with X,Y,T gives C_s u²≥2dU−1 if T≠0, contradicting (3). If T=0, the same coprimality calculation gives β=(k/2)(±dU+u√D). Its absolute norm has value d k²/4=1, so squarefree d=1 and k=±2. Consequently the balanced unit is ±ε or its conjugate, itself ±ε^−1. All original units are therefore in the displayed groups. Conversely η and, when d=1, ε are algebraic integer units with the asserted powers and norms, so the groups are equal. Both generators are >1. The regulator of the full maximal order (using a generator of O_K^×/{±1}, allowing either norm) is exactly log η for d>1 and (log η)/2 for d=1.
+
+In the fixed normalized factorial setting this yields an elementary proof of the canonical full-unit theorem whenever log u=o(log F), because dU≥√F. The original canonical factorial theorem outside the principal square exception was already proved unconditionally by the [valuation-mass Pell-primitivity argument](factorial-valuation-mass-pell-primitivity.md); this is an alternative explicit finite criterion, not an improvement to that theorem’s unconditional owner-height scope.
+
+Importantly, (3) holds uniformly for the small-multiplier real split companion in §4 at every actual polynomial-height exact singleton: d'U'≥√M', u'=pg≤p², and p≤n^A while log M'=(1+o(1))log F. Hence in that companion the exact full maximal-order unit generator is η'=2M'+s+2U'u'√D' if d'>1, or its positive square root ε'=U'+u'√Q' if d'=1. Its regulator is correspondingly log η' or half of that, with no prime parity-mass hypothesis on the nonfactorial companion M'. This exact unit determination does not force a small principal relation for the actual split owner prime or settle #1102.
+
+Local consequence for the same companion: p splits, p∤D'U', and v_p(u')=1. At either p-adic embedding the generator η' satisfies v_p(η'+s)=1, since η'+s=2(M'+s)+2U'u'√D', with the two terms of valuations 2 and 1. LTE gives the coefficient of √D' in η'^j exact p-valuation 1+v_p(j) for every j≥1. In the square-root-generator case the same follows from ε'^2=η' and ε' conj(ε')=−s: writing its coefficient via (ε'^j−conj(ε')^j)/(2√D') makes its valuation 1+v_p(j), because numerator is a unit times η'^j−(−s)^j. Thus at conductor p^a, a≥1, the usual real quadratic order O_{p^a}=ℤ+p^a O_K has unit index p^max(0,a−1) in O_K. Here p odd, so coordinate denominators 2 cause no extra membership condition. The standard quadratic order class-number formula gives h(O_{p^a})/h(O_K)=p−1 for every a≥1. This is the corresponding already-known type of local class-number diagnostic, now elementary in the companion, not an exclusion or a new proof of class-group smallness.
