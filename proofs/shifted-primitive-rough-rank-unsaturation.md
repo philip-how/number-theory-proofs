@@ -1888,3 +1888,132 @@ Its geometric sum about \(P=(U/H^r)^{2/3}\) is \(O((U/H^r)^{2/3}/L)\), so the en
 The preceding raw recurrence holds since \(p\ge e_s\ge H^r\ge H\). This construction and deletion use no ERH. Simultaneous use of finitely many such bounds is allowed. At \(\epsilon=.22\), the two-large-prime branch thus has an unconditional ordinary period exponent \(1.94\), and the three-large-prime branch has a superquadratic exponent \(2.16\), both with the explicit slowly varying endpoint (125). The statement for a given r only concerns owners whose actual order drop has r such factors; for r=2,3 this is a nonempty allowed order shape since products of r primes of size \(X^{.22+o(1)}\) can fit inside \(n+s\). It imposes no restriction on the cofactor of the large drop. This is not an assertion that any such owner must occur.
 
 One can therefore confine the remaining **nontrivial** ordinary drops to a single large odd prime (and possibly one factor of 2) below the higher two-factor period horizon. The fully primitive and common-Wieferich branches are not resolved.
+
+
+## 22. Primitive and powerful-drop unsaturation inside genuine rough-core rows
+
+The sharp upper mass in §8 can be preserved even after imposing substantial additional roughness on the anchor core and the disjoint adjacent neighbor. This treats the primitive linked drop on actual rough-core families, not by intersecting unrelated density statements. We use named Dedekind ERH for the polynomial-index menu exactly as in §8; the underlying integer row construction and the generic ordinary-period screens are unconditional.
+
+Take the growing anchor \(P_0=\lfloor L^\alpha\rfloor\), \(M=\operatorname{lcm}(1,\ldots,P_0)^2\), \(L=\log X\), \(S=X/M\), and choose either fixed \(s=0,1\). Sample \(n=M u-s\in[X,2X]\). Put
+\[
+ w=M u+(1-2s),
+ \qquad
+ (\log L)^2\le Y=\log z,\qquad Y^2=o(L\log P_0).
+\]
+Thus if \(s=0\) the disjoint neighbor is \(w=n+1\), while if \(s=1\) it is \(w=n\). Impose that **both u and w are squarefree and all their prime factors are at least z**. This is a rough fixed-core construction, not a statement that \(n,n+1\) themselves are both fully rough (one of them contains M).
+
+For each prime \(\ell<z\) the forbidden residues of u number
+\[
+ \omega(\ell)=
+ \begin{cases}
+  1,&\ell\mid M,\\
+  2,&\ell\nmid M.
+ \end{cases}
+\qquad
+ V(z)=\prod_{\ell<z}(1-\omega(\ell)/\ell),
+ \qquad S_* = S V(z).
+\]
+In particular the prime 2 forces u odd, \(w\) is automatically odd, and
+\[
+                   V(z)\asymp\frac{\log P_0}{Y^2},
+                         \qquad S_*=X^{1-o(1)}.                    \tag{126}
+\]
+
+Retain the menu \(\mathcal H\) and exponent hypotheses (25), (27) of §8, except strengthen their mass condition to
+\[
+                            C_* A_{\mathcal H}<\alpha^3,            \tag{127}
+\]
+where the certified constant is \(C_*<.651\) from (26). Then a positive fixed relative proportion of \(S_*\) genuine rows have the stated rough-core shape and no actual tame contact for either sign with
+\[
+ e_s=h\in\mathcal H,\quad h\le P_0^\beta,\quad i\le d^\tau,
+                     \qquad d\le D=o(S_*L\log P_0).                \tag{128}
+\]
+The same conclusion holds with \(h=1\) alone, \(\tau<1/3\), including all primitive linked contacts in that index range. For example \(\mathcal H=\{1\}\), \(\alpha=.97\) gives a substantial margin in (127); the powerful-integer menu coprime to 6 also satisfies (127) for \(\alpha=.97,\beta=.2,\tau=.15\) by \(C_*A_{\mathcal H}<.791\). The exclusion bounds are square-owner-independent first-power statements in the stipulated families, hence need no assumption on common-Wieferich rarity.
+
+On the very same rows one can also enforce the previously established generic ordinary-square screens through \(pd\le o((S_*\log S_*)^{5/3})\) unconditionally, or \(pd\le o((S_*\log S_*)^{16/9})\) under the named two-generator ERH, the ordinary height cutoff \(p\le o(S_*\log S_*)\), and the optional moderate-index cutoff \(pd\le o((S_*\log S_*)^2)\). Here the statement about the generic ordinary sublists alone does not depend on \(\mathcal H\); the simultaneous polynomial-index tame statement (128) still uses ERH. The endpoint in (128) has no extra \(\exp(-L^\gamma)\) rank loss of the earlier separate prime-constrained variants. The roughness may be, for example, \(z=\exp(L^\delta)\), \(0<\delta<1/2\), or \(z=\exp(\sqrt L(\log L)^\delta)\) for \(0<\delta<1/2\).
+
+### 1. Construct the rough-core candidates and count their actual phases
+
+The residue counts above follow from the invertibility of M modulo \(\ell\nmid M\); these primes are \(>P_0\), so the two forbidden residues are distinct and admissible. For \(\ell\mid M,\ w\equiv\pm1\), only u can fail. There is one or two forbidden residues at each prime, and therefore for a squarefree product k of sieve primes the CRT remainder in any interval of u is at most \(2^{\omega(k)}\). The dimension-two product condition is uniform in M: all weights are at most \(2/\ell\) for odd primes, and the exceptional factor at 2 is bounded. Mertens gives (126); in particular the primes \(\le P_0\) contribute a one-dimensional product and the primes \(P_0<\ell<z\) a two-dimensional product with bounded Euler corrections.
+
+Use the two-sided DHR sieve as in §21, with level \(S^{1/2}\). The ratio \(\log D_{\rm sieve}/\log z\) tends to infinity, so its upper and lower product coefficients both tend to one (the functions \(F_2(v),f_2(v)\to1\), as stated in [Franze–Kao](https://arxiv.org/abs/1812.11280), eq. (23)). Its remainder is \(O(S^{1/2}(1+\log S)^7)=o(S_*)\) as before. Consequently the roughness candidate count is \((1+o(1))S_*\). Removing the nonsquarefree u,w costs \(o(S_*)\): their square factors must have primes \(\ell\ge z>P_0\), and \(\ell\nmid M\). In the u interval, divisibility of w by \(\ell^2\) fixes one u residue, so the union bound for both forms is \(O(S/z+\sqrt X)=o(S_*)\). Notice that the main term of this union bound is S/z, **not** X/z, since it is counted in the actual core parameter. The resulting count is still \((1+o(1))S_*\).
+
+For use in upper phase estimates, consider any single u residue class modulo \(t\le S/2\). Its length in the u interval is \(N=S/t+O(1)\). If the residue forces a forbidden prime factor \(\ell\mid t\) below the applied cutoff, then it contains no admissible candidate. Otherwise, for all sieve primes not dividing t, the same CRT weights \(\omega(\ell)\) apply to the parameter within the progression. In particular an upper sieve to any cutoff \(z_1\le z\) has product
+\[
+ V(z_1)E(t;z_1),\qquad
+                  E(t;z_1)=\prod_{\substack{\ell\mid t\\\ell<z_1}}
+                                      (1-\omega(\ell)/\ell)^{-1}.   \tag{129}
+\]
+We only use estimates for rough candidates; the squarefree restrictions can be dropped in an upper bound.
+
+For arbitrary t and bounded \(z_1\), \(\omega(\ell)/\ell\le2/\ell\) at odd primes and the factors at the lowest primes are bounded. The elementary max-prime-reciprocal argument gives
+\[
+ E(t;z_1)\ll (\log\log(3t))^2.
+\]
+If instead \((t,M)=1\), \(t\le S=X^{1-o(1)}\), every possible omitted prime exceeds \(P_0\), and we have the sharper uniform bound
+\[
+                            E(t;z_1)\le \alpha^{-2}+o(1).           \tag{130}
+\]
+To see this, replace \((1-2/\ell)^{-1}\) by \((1-1/\ell)^{-2}\) with total multiplicative error \(1+o(1)\) since \(\sum_{\ell>P_0}\ell^{-2}=o(1)\). For omitted primes \(P_0<\ell\le2L\), Mertens bounds the product by \((1+o(1))(\log(2L)/\log P_0)^2=\alpha^{-2}+o(1)\). For \(\ell>2L\) dividing t the sum of reciprocals is at most \(O(L/(\log(2L)\,2L))=o(1)\). This proves (130) for every cutoff \(z_1\).
+
+For low moduli \(t\le X^\eta\), any fixed \(\eta<1\), use full \(z\), sieve level \(N^{1/2}\), and \(N=X^{1-\eta-o(1)}\) or larger. The DHR upper function tends uniformly to one, and the CRT remainder \(O(N^{1/2}(1+\log N)^7)\) is negligible relative to \(N V(z)\) uniformly in these classes. Thus the upper count of candidates in the compatible phase is
+\[
+                     (1+o(1))\,\frac{S_*}{t} E(t;z).              \tag{131}
+\]
+
+For every other \(t\le S/2\), use instead
+\[
+                 z_1=\min(z,N^{\epsilon_1}),
+\]
+where \(\epsilon_1>0\) is a fixed small constant and again use level \(N^{1/2}\). The upper sieve coefficient is bounded (the ratio is \(\ge 1/(2\epsilon_1)\)); the same CRT remainder is \(o(NV(z_1))\) for large N, since \(V(z_1)\gg(1+\log z_1)^{-2}\). For bounded N use the trivial bound of O(N) with a fixed constant. The dimension-two product inequality above gives
+\[
+             \frac{V(z_1)}{V(z)}\ll_{\epsilon_1}
+                       \max\left(1,\frac{Y^2}{\log^2(2N)}\right)
+\]
+(with the empty product interpretation for \(z_1<2\)). Thus a uniformly valid bound on the relative upper phase count is
+\[
+ \frac{\#\{\text{rough-core candidates in phase}\}}{S_*}
+    \ll \frac{E(t;z_1)}{t}
+                        \max\left(1,\frac{Y^2}{\log^2(2S/t)}\right).
+                                                                    \tag{132}
+\]
+The harmless rounding in N is bounded since \(S/t\ge2\). In particular the full roughness need not be used in the short upper-phase progressions.
+
+### 2. Positive margin for actual primitive/prescribed-drop phases
+
+For any selected actual tame contact in (128), set \(b=d/h\). By the unsaturated exact compression of §8, \((d,M)=h\), \((b,M)=1\), so the compatible tame phase specifies one class for u modulo \(t=b\). The lower cutoff \(b>P_0\) and the coprimality needed in (130) are therefore automatic; this is an exact actual-phase restriction, not merely an assumption about the ambient support.
+
+For \(b\le X^\eta\), (131) and (130) bound the normalized sum of phase counts by \((\alpha^{-2}+o(1))\sum 1/b\). The sharp both-sign total harmonic mass in (30)–(31), applied to the same menu, is at most
+\[
+ (1+\epsilon_s+o(1))\frac{\vartheta}{\log(1+\vartheta)}
+                \frac{C_* A_{\mathcal H}}{\alpha}.
+\]
+The polynomial-index remainder has a vanishing harmonic tail under (27). Thus for the low phases the total relative loss is bounded by
+\[
+ (1+\epsilon_s+o(1))\frac{\vartheta}{\log(1+\vartheta)}
+                   \frac{C_* A_{\mathcal H}}{\alpha^3}.
+\]
+By (127), choose small enough fixed \(\vartheta,\epsilon_s\) so that this is strictly below one for large X.
+
+For \(X^\eta<b\le S/2\), with fixed \(\eta>0\) small, the existing compressed-rank band count from §8 (also (40) in §9) bounds the number of candidate primes in a dyad \(B<b\le2B\) by
+\[
+                              O(B/(L\log P_0)).
+\]
+Indeed over this high-rank range \(\log B\asymp L\), the polylog-index rough-rank count has this main term, and its power-saving absolute errors and the high-index terms (31) are smaller. The hypotheses (25), (27) ensure all those bounds; a dyad is a bounded number of the earlier fixed-ratio bands. The compressed-rank modulus b is rough, so (130) and the adaptive upper bound (132) give, in dyads \(S/2^{j+1}<b\le S/2^j\), normalized cost
+\[
+                    O\left(\frac{1+Y^2/j^2}{L\log P_0}\right)
+                       \quad(j\ge1).
+\]
+There are \(O(L)\) bands; their total costs \(O(1/\log P_0 + Y^2/(L\log P_0))=o(1)\). This is why the roughness restriction \(Y^2=o(L\log P_0)\) is used, rather than the much stronger subpower gap in d from the prime-constrained variant.
+
+For \(b>S/2\) each compatible class contains at most three anchor rows before imposing roughness, and the same endpoint candidate count proved in §8 is \(o(S_*)\) at \(d\le D=o(S_* L\log P_0)\). In fact for \(D\ge X^{1/2}\) its main term is \(O(D/(L\log P_0))\) and its absolute errors save a fixed power in D or X; for smaller D the elementary prime-height bound there is already power-saving. Here \(D\le X\) eventually because the anchor M grows by a stretched exponential of L. This proves the tame positive-margin deletion. The relative fraction remains positive after the previously negligible squarefree deletion.
+
+### 3. Ordinary screens on the same rough-core candidates
+
+Every \(p\le P_0\) is a non-owner on the anchor, since the odd prime square residue of \(2^n+c\) equals that at the fixed \(-s\) exponent (for \(s=0\) the values are \(4,-2\), for \(s=1\) the doubled numerators are \(7,-5\)). The prime 2 never divides an actual value at the large positive exponents.
+
+For ordinary \(p>P_0\), a compatible square phase has period \(T=pd\); in the core parameter \(u\) the compressed period is \(t=T/(d,M)\), which is at least \(p b_s\) for the fixed target order \(b_s=\operatorname{ord}_p(-2^s c)\). This is the same elementary congruence compression as in §16. For \(p\le X^{\eta_0}\), with fixed small \(\eta_0<1/4\), we have \(t\le p^2\le X^{2\eta_0}\), so (131) applies. The normalized upper count is \(O((\log\log(3p))^2/(p b_s))\). The rank-one target-order reciprocal tail (42), which absorbs this iterated-log factor, makes the total \(o(1)\) since \(P_0\to\infty\).
+
+For \(p>X^{\eta_0}\), the raw recurrence count on the anchor is \(O(S/(p b_s))\) per compatible phase, plus one. After division by \(S_*\) its tail is still \(o(1)\) by (42) because \(S/S_* \ll Y^2/\log P_0=X^{o(1)}\). The additional one per prime is \(o(S_*)\) from the generic ordinary endpoint counts at the stated true-period, height, or moderate-index horizons. These counts do not rely on the roughness of the rows. Thus all these ordinary deletions can be made simultaneously with (128) at no cost to its fixed positive margin. A finite union over the two signs is already included in the mass coefficient for tame phases and is harmless in the ordinary tail bounds.
+
+This is a screen of the fully primitive linked subbranch and prescribed powered-drop menus with the stated residual-index restriction on actual rough-core rows; no bound for unrestricted primitive indices or high first phases is claimed.
