@@ -70,3 +70,25 @@ for each fixed 0<ε<1/2: sqrt(L log L) is O_{F,η}((H^{2(1+η)}+H^{log3/log2})sq
 
 The improvement is entirely in the common torsion multiplier chosen from minimal rational relations. It is independent of the later Laurent factorization and therefore simultaneously improves all preceding lifts that used the old primorial L bound. It relies on the published Conway–Jones bound for rational-coefficient minimal vanishing sums, not on any new classification or on a conjecture about short vanishing sums. The application is a stronger structural native class obstruction, not a proof of fixed-shift squarefree infinitude. No priority claim.
 
+
+## 5. Algebraic coefficient refinement (optional direct lift over a moving core)
+
+There is a counterpart that eliminates rational-coordinate expansion entirely. Let F be a finite number field, d=[F∩Q^ab:Q], and suppose the lists have nonzero coefficients in F, combined length L. Define R again as the lcm of the reduced exponents of the minimal sublists. Then
+
+R/rad(R) divides 2d,
+log R≪d+sqrt(d L log(2+dL)).                    (5)
+
+The needed algebraic-coefficient root-of-unity theorem is due to Dvornicich and Zannier, [*On sums of roots of unity*](https://doi.org/10.1007/S006050050009), Monatsh. Math.; see U. Zannier's coauthor [1995 survey](https://seminariomatematico.polito.it/rendiconti/cartaceo/53-4/487.pdf), Theorem 1, p. 490, and the full modern statement in [Bilu et al., *Twisted rational zeros of linear recurrence sequences*](https://pure.mpg.de/rest/items/item_3590812_2/component/file_3644882/content#page=14), Theorem 4.3. For a minimal sublist of length ℓ and reduced exponent m (divide the relation by one of its terms to put it in the form sum = 1), the theorem gives p^{a+1}|m ⇒ p^a|2d and
+
+Σ_{p||m} ((p−1)/gcd(d,p−1)−1)≤ℓ−2.
+
+The last inequality follows from its rank lower bound and the upper bound ℓ−1 from the nontrivial linear relation. Using only primes p||m is conservative and suffices. The power bound can also be seen directly: when p^a||m, a≥2, the last cyclotomic layer Q(ζ_m)/Q(ζ_{m/p}) has order-p Galois subgroup whose fixing F∩Q(ζ_m) would split the relation by exponent residues modulo p by character averaging, contradicting minimality and the reduced exponent. For odd p the cyclic p^{a−1}-subgroup of Gal(Q(ζ_{p^a})/Q) therefore intersects Gal(Q(ζ_m)/(F∩Q(ζ_m))) trivially, since every nontrivial subgroup contains its last order-p layer. It injects into the abelian intersection Galois group, so p^{a−1}|d. For p=2 the same argument with the cyclic factor of order 2^{a−2} for a≥3 gives 2^{a−1}|2d (a=2 is immediate).
+
+Taking lcms gives the first statement in (5). For every prime p>2d+1 in the union, p||m whenever it occurs, and the weighted prime cost above is at least p/(2d), because gcd(d,p−1)≤d. Consequently the sum of such large primes in the union is at most 2dL. The logarithmic contribution of the remaining primes is O(d) by Chebyshev, and that of higher prime powers is at most log(2d). Split the large-prime sum at x=max(2d+2,sqrt(dL log(2+dL))); the primes up to x contribute O(x) and the others O(dL log x/x). If the maximum is 2d+2, that tail is also O(d) because then dL log(2+dL)≤(2d+2)². This proves (5).
+
+To apply (5) in the trace-coefficient lift over a fixed or moving F, use the expression q=Σ c_i ξ_i with c_i∈F and D c_i integral. Form the norm difference directly with these F-coefficients and rational target coefficients, partition the evaluated term list into minimal F-coefficient vanishing sublists, and use R as in (5) for the relation multiplier. No expansion into a fixed cyclotomic coordinate basis or fixed-order generator w is required. The list length is now L≤S²+3^k, there are at most S+k generators, and unscaled relation rows have norm ≤4+2k, independently of a conductor of F∩Q^ab. After specializing the torsion with its actual root-of-unity character, the coefficient field is F composed with a finite cyclotomic field and each minimal sublist again vanishes identically. The resulting bound is
+
+log exp(T)≪d+sqrt(d(S²+3^k) log(2+d(S²+3^k)))+(S+k)log(4+2k).       (6)
+
+All later norm comparisons and scalar denominator conclusions are unaffected. The direct algebraic-coefficient method is thus another route to the all-rank doubled threshold for fixed F, and avoids the conductor factor J in the variable-core analysis. Its powerful-part alternative is similarly N/rad(N) | 2d·d_max if an anchor is torsion, so log(N/rad(N))≤log(2d)+(S+k)log(4+2k).
+
