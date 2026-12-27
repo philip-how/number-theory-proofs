@@ -45,3 +45,30 @@ The existing dyadic-sparse-binary-reverse-shifts.md and weight-eight-certificate
 To make the variable-rank sector explicit beyond small-prime tests, take any finite bank of odd primes with product P and choose even m greater than the largest bank prime, m≠6, with gcd(P,Φ_m(2))=1. For example take m=2q for a prime q above the bank and all its p−1; then every prime factor of Φ_m(2) is either primitive rank m or divides m by the elementary cyclotomic factor classification, hence none in the bank. Choose integer j≥0 and sufficiently large positive constant G satisfying
   G ≡ −2^j / Φ_m(2) (mod P).
 This congruence is well defined by the coprimality. Put F(X)=X^j+G Φ_m(X). Its resultant against Φ_m is +1 (norm of ζ^j), and F(2) is divisible by P. In its norm packet choose A_1=1 and all other A_r≥1 with A_r≡r mod m. Every F(2^(A_r))>0, since Φ_m(x)>0 for x>1. The resulting fixed shift c is divisible by every bank prime, but has arbitrarily high recurring exact depths at primitive p of rank m, all outside the bank. This is a convenient explicit CRT construction using the norm-packet formalism, not a novel CRT principle. It demonstrates that the variable rank families are not contingent upon one of the small primes already tested.
+
+
+## Addendum: effective full-cyclotomic-layer congruence barrier for fixed non-dyadic shifts
+
+Unconditional elementary method limit, complementary to the constructive norm-packet sector. Does not constrain an isolated proper prime factor of the cyclotomic layer.
+
+Let c be a nonzero integer with |c| not a power of 2. Let m≥2, R=rad(m) (squarefree, R≥2), and t=m/R. Put H=2^(R(R+1)), C0=H+3|c|+1. If
+  2^t > 16 C0 H 2^R,                                    (1)
+then there is no n≥0 with Φ_m(2) | 2^n+c. In particular t≪R²+log(2|c|) is necessary. For every fixed radical R and fixed non-dyadic c, only finitely many such full-layer ranks m exist. Unbounded radical and individual primitive prime divisors remain unrestricted.
+
+Proof. Put B=2^t and f=φ(R). The cyclotomic identity Φ_m(X)=Φ_R(X^t) holds because t=m/rad(m) and every prime factor of t divides R (either by root orders or the usual composition identity). Since Φ_m(2)|2^m−1, a putative n may be reduced to n=qt+r with 0≤q<R, 0≤r<t. Let P_q∈Z[X] be the remainder of X^q on division by monic Φ_R(X), so deg P_q<f and P_q(ζ_R)=ζ_R^q at any primitive R-th root.
+
+The coefficient ℓ¹ norm of Φ_R is at most 2^f≤2^R by its unit-circle roots and elementary symmetric coefficients. At most R monic elimination steps reduce X^q, each increasing the ℓ¹ norm by a factor at most 1+2^R≤2^(R+1). Hence ||P_q||₁≤H, uniformly for q<R.
+
+Divisibility gives
+  2^r P_q(B)+c = k Φ_R(B),    k∈Z.                        (2)
+Under (1), B≥2R+4, so positivity on B>1 and |B−ζ|≥B−1 give Φ_R(B)≥(B−1)^f≥B^f/2 (Bernoulli). Since 2^r≤B/2 and |P_q(B)|≤H B^(f−1), equation (2) implies |k|≤H+2|c|.
+
+Case 1: 2^r≤2C0. Equation (2) makes B an integer root of the polynomial 2^r P_q(X)+c−kΦ_R(X). This polynomial is nonzero: a zero identity would force k=0 by the degree bound, and evaluating at ζ_R would then give |c|=2^r, forbidden. Its ℓ¹ norm is at most 2C0H+|c|+(H+2|c|)2^R≤4C0H2^R. A nonzero integral polynomial has no positive integer root greater than one plus its coefficient ℓ¹ norm (standard Cauchy root bound). Condition (1) contradicts its vanishing at B.
+
+Case 2: 2^r>2C0. Reduce (2) modulo 2^r: Φ_R(B)≡Φ_R(0)=1 mod2^r because R≥2 and B is divisible by 2^r. Hence k≡c mod2^r, and |k−c|≤H+3|c|<C0 forces k=c. It follows that
+  2^rP_q(B)=c(Φ_R(B)−1).
+Since Φ_R(B)−1≥B^f/3 for B≥2R+4, we have |c|B^f/3≤2^r H B^(f−1), i.e. 2^(t−r)≤3H/|c|. Multiplying by 2^(t−r), equation (2) forces the integer polynomial
+  X P_q(X)−c 2^(t−r)(Φ_R(X)−1)
+to vanish at B. Its ℓ¹ norm is at most H+3H(2^R+1). It cannot be the zero polynomial because evaluating at ζ_R gives ζ_R^(q+1)=−c2^(t−r), contradicting absolute values (t−r≥1, |c|≥1). Again Cauchy's root bound contradicts (1).
+
+Thus both cases are impossible. The tower bound depends effectively on the radical and fixed shift height. In particular it rules out full-layer divisibility through any radical-fixed tower beyond its explicit bound, not all ranks. For dyadic |c|, the first case's polynomial identity can indeed occur, consistent with dependent shifts. It says nothing about whether a proper primitive prime divisor of Φ_m(2) can divide 2^n+c; the square-owner problem concerns such individual labels and remains open.
