@@ -84,3 +84,54 @@ for any fixed ε∈(0,1/3), since D(log H+D log(2D))=O(D0³+L D0²+1)=o(log n). 
 **Corollary.** At every sufficiently large actual +3 (indeed B^n+c) square-owner row, no such genuinely exponential rational program of length at most (1/3−ε) log_2 log n can output the actual owner p. This unconditional pointwise excludes short raw descriptions even after arbitrarily many divisions and cancellations, with no prime height bound. A program that simplifies to a rational function of T alone is not covered by this corollary; fixed such graphs are covered by the separate fixed-graph sieve, but no automatic growing-menu rank-only exclusion is asserted here.
 
 No result above excludes an unrestricted isolated square owner, or forces a graph or rational program describing one. The fixed-shift squarefree-infinitude question remains open.
+
+
+## Addendum (27 December 2026): sharp description bound and a two-sided divisor dichotomy
+
+There is a stronger direct argument for **rational** graphs that avoids the general resultant-height loss. It works for every actual proper divisor, including composite divisors, and sharpens the rational-program threshold in §5 from one third to essentially one.
+
+Fix B≥2 and nonzero c. For all sufficiently large n, put x=B^n and N=x+c>0. Let A,D be coprime integer polynomials in T,X, with each degree in each variable at most d≥1, each coefficient of absolute value at most H≥2; constant scalar gcd can be removed. Suppose D(n,x)≠0 and
+\[
+ U=A(n,x)/D(n,x)\in\mathbb Z,\qquad 1<U<N,\qquad U\mid N.
+\]
+There is a constant \(\kappa_c>0\) such that if
+\[
+ \log H+d\le \kappa_c\log n,                                      \tag{8}
+\]
+then necessarily either \(A/D\in\mathbb Q(T)\), or
+\[
+                    \frac{A}{D}=\frac{X+c}{S(T)}
+              \quad\hbox{for some } S\in\mathbb Q(T)^\times.       \tag{9}
+\]
+Thus the actual divisor or its actual complementary divisor must be a rational function of the index alone, as a formal identity of rational functions, not merely at the given row. In particular, if \(U^2\mid N\) then only the first option is possible: no genuinely X-dependent rational description in this range can output an arbitrary true square-root divisor.
+
+**Proof.** First suppose \(A(T,-c)\) is a nonzero polynomial. From \(x\equiv-c\bmod U\) and \(A(n,x)=U D(n,x)\) we get \(U\mid A(n,-c)\). Its coefficient bound is \((d+1)H\max(1,|c|)^d\). Choose \(\kappa_c\) so small that this has logarithm at most \((1/4)\log n\) for large n. The elementary largest-root bound shows \(A(n,-c)\ne0\). Hence
+\[
+ \log U\le \log|A(n,-c)|\ll_c \log H+d\log n+d+\log(2d)
+                  =O_c((\log n)^2).
+\]
+Write \(A=\sum_i A_i(T)X^i,\ D=\sum_i D_i(T)X^i\). For all i, the integers \(A_i(n)-U D_i(n)\) have absolute value at most \(\exp(O_c((\log n)^2))\), much less than \(B^n\). Their polynomial evaluation at \(x=B^n\) is zero. Successive reduction modulo \(B^n\) forces every one of these integers to be zero.
+
+If \(A/D\notin\mathbb Q(T)\), the coefficient vectors \((A_i,D_i)\) are not all proportional over \(\mathbb Q(T)\). In particular a determinant \(A_iD_j-A_jD_i\) is a nonzero integer polynomial in T. Its maximum absolute coefficient is at most \(2(d+1)H^2\), and it vanishes at n by the coefficient equalities. For sufficiently small fixed \(\kappa_c\) its largest possible root has modulus \(<n\), a contradiction. So \(A/D\) is index-only in this case.
+
+Otherwise \(A(T,-c)\equiv0\), so \(A=(X+c)A_1\) integrally, by division by a monic linear polynomial. The coefficients of \(A_1\) have logarithmic bound \(\log H+O_c(d+\log(2d))\), for example by the synthetic-division recurrence. Coprimality implies \(D(T,-c)\) is not zero and \(D,A_1\) are coprime. The complementary integer \(V=N/U=D(n,x)/A_1(n,x)\) is also a proper divisor. The same argument just proved, applied to \(D/A_1\) with the constant \(\kappa_c\) chosen smaller if needed, implies \(D/A_1=S(T)\in\mathbb Q(T)\). This gives (9). Moreover then both D and \(A_1\) themselves must lie in \(\mathbb Q[T]\): a dependence on X in their presentation of an index-only fraction would give a common X-dependent factor. Thus \(V\le|D(n)|=\exp(O((\log n)^2))\). In the second option \(U=N/V>\sqrt N\) for all large n, proving the extra square-root-divisor assertion. This proof does not require U to be prime.
+
+**Sharpened raw program bound.** The ordinary multivariate Mahler measure gives a substantially better polynomial factor-height estimate than Kronecker substitution for the specific rational program. For a nonzero integral polynomial \(F(T,X)\), define
+\[
+ M(F)=\exp\!\int_0^1\!\int_0^1\log|F(e^{2\pi it},e^{2\pi is})|\,dt\,ds .
+\]
+This is multiplicative, at least one for nonzero integral polynomials by successive applications of Jensen's formula to the leading coefficient in one variable, and at most \(\|F\|_1\). For any bivariate coefficient \(a_{ij}\), apply the elementary univariate root-coefficient bound first in one variable at a fixed torus value of the other and then integrate its logarithm in that other variable. This gives the one-variable coefficient polynomial \(a_i\) the measure bound \(M(a_i)\le2^{\deg_X F}M(F)\); applying the same univariate inequality to \(a_i\) gives
+\[
+             |a_{ij}|\le 2^{\deg_X F+\deg_T F} M(F).
+\]
+(The zero coefficient cases cause no difficulty.) In particular an integral factor \(G\) of an integral \(F\) has
+\(\log\|G\|_\infty\le(\deg_X F+\deg_T F)\log2+\log\|F\|_1\), since multiplicativity and the measure lower bound give \(M(G)\le M(F)\).
+
+For a rational straight-line program of length L as in §5, raw numerator and denominator degrees are at most \(2^L\) and log coefficient \(\ell_1\) norms at most \(O((L+1)2^L)\). This follows from the same doubling recurrences, allowing zero intermediates by taking the maximum of norm and one. Removing their common polynomial and common integer scalar leaves integral factors of these raw polynomials, so the sharper bivariate measure bound yields reduced coefficient log height \(O((L+1)2^L)\), with **no quadratic Kronecker loss**. All divisions are assumed defined at the input, so the reduced denominator cannot vanish there.
+
+By (8), any such program that outputs a proper divisor must be of index-only type or complementary-index-only type (9) whenever \((L+1)2^L\le\kappa'_c\log n\), with some fixed sufficiently small \(\kappa'_c>0\). If it outputs an actual square-root divisor \(U^2\mid B^n+c\) and is genuinely X-dependent, it is impossible. Equivalently its length necessarily satisfies
+\[
+ (L+1)2^L\gg_c\log n,\qquad
+ L\ \ge\ \log_2\log n-\log_2\log_2\log n-O_c(1).
+\]
+If the initial constants instead come from any fixed finite set independent of L and n, the raw norm recurrence gives log height \(O(2^L)\) without the factor L, and the conclusion strengthens to \(L\ge\log_2\log n-O_{c,\mathrm{constants}}(1)\). For every fixed \(\varepsilon>0\) the stated general bound excludes all lengths \(L\le(1-\varepsilon)\log_2\log n\) at sufficiently large actual rows. It applies pointwise even to programs chosen adaptively and with arbitrary cancellation. It is a lower bound for genuine exponential rational descriptions, not a lower bound on algorithms given only the integer index as input. Neither the bound nor the dichotomy forces an actual square witness to possess any rational description.
