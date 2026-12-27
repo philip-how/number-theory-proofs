@@ -176,3 +176,96 @@ For higher depths, an additional 16 small synthetic binomial-endpoint cases used
 The real node formula, Chebyshev lower bound and rounded moment correction were tested on 500 exact rational/integer cases \(1\le s\le4\), \(s\le L\le14\), \(k\in\{1,2,7,21,100\}\), \(c\in\{1,3\}\). The real minimum was computed by enumerating all node sets and exact Lagrange fractions. All Chebyshev bounds held. Both the elementary binary-power correction and a bounded-power block correction using exact dynamic programming for the small power sums restored every integer moment exactly; the largest observed additive norm cost above the real optimum was 244. These finite corrections are illustrative, not optimized integer minima or a proof of the uniform gap.
 
 Finally the match-locus formula was tested on 14 actual ordinary positive-\(3\) prime/depth contacts at depths two and three, by exact tame and higher lifts. For each, constant monomial affine predictors were constructed to match one selected index and exhibit each truncated \(p\)-valuation of \(B\) from zero through depth \(e\). Across 147 cases and 1,018,917 positions of complete lifted orbits, the exact congruence match set always equaled its predicted single residue class or whole orbit. There were 266,397 congruence matches but only 2,843 actual equality matches, illustrating explicitly why the converse implication from congruence to affine remainder equality is not asserted.
+
+### Quantitative failure of every moment-exact band predictor at an actual ordinary square contact
+
+The exact congruence minimum above still does not guarantee actual affine equality. There is a uniform quantitative distinction even for predictors whose weights satisfy the exact depth-two moment equations, and with no upper bound on their coefficients.
+
+Fix positive integer \(c\), fixed \(H\ge0\), and positive exponents \(B_0,\lambda,\eta\), and consider an actual ordinary square contact on \(X<n\le2X\) with
+\[
+       X<p\le X^{B_0},\qquad d=\operatorname{ord}_p2\ge X^\lambda ,
+       \qquad n=kd+r,\quad k\ge1 .
+\]
+The actual endpoint identity (1) holds with \(e=2\). Let \(L\ge1\) and take rational predictor coefficients \(a_{h,j}\) with \(0\le h\le H,0\le j\le L\) and weighted aggregates \(w_j=\sum_h 2^h a_{h,j}\). Assume exactly
+\[
+                       \sum_j w_j=-c,\qquad
+                       \sum_j j w_j=ck .                    \tag{18}
+\]
+There is a constant \(C_0>0\), depending on the fixed parameters, such that, for \(L\le C_0\log X/\log\log X\) and all large \(X\), on every interval \(J\) of consecutive valid starting positions of length at least \(X^\eta\), and for every constant \(C\in\mathbb Q\), the prediction
+\[
+ R_{i+r}=C+\sum_{j=0}^L\sum_{h=0}^H a_{h,j}R_{i+jd+h}
+                                                               \tag{19}
+\]
+fails at a fraction at least
+\[
+                       \frac{1}{32\,2^H(L+1)+16c}             \tag{20}
+\]
+of its starts. Constants and the threshold in \(X\) are uniform in the values of the predictor coefficients and in \(C\). Validity of the positions in the actual canonical word is required as before. This is a finite error-rate statement for genuine remainder predictions, not a distribution theorem for prime-square owners across primes.
+
+**Proof.** Clear all predictor denominators by any positive integer \(\Delta\), and write \(b_{h,j}=\Delta a_{h,j}\in\mathbb Z\). With \(x_i=R_i/p^2,\ y_i=\{\beta R_i/p\}\) as previously, define a torus function
+\[
+ D(x,y)=\Delta\{-c x+ck y\}
+                 -\sum_{h,j}b_{h,j}\{2^h(x+j y)\}.
+\]
+By the exact moment equations (18), both linear terms in \(x,y\) cancel when fractional parts are written as linear terms minus integer floors. Thus \(D\) is **integer-valued everywhere**, and
+\[
+ D(x_i,y_i)=\frac{\Delta}{p^2}
+               \left(R_{i+r}-\sum_{h,j} a_{h,j}R_{i+jd+h}\right)
+\]
+by the actual endpoint identity and ordinary tame-step identities. If \(\Delta C/p^2\notin\mathbb Z\), (19) never holds; otherwise it is precisely the indicated atom of \(D(x_i,y_i)\).
+
+We first bound every Haar atom of \(D\) on the two-dimensional unit torus. Put \(m=2^H\) and
+\[
+                          \varepsilon=\frac1{16 m(L+1)+8c}.
+\]
+The distinguished target boundary in the \(x\) coordinate at fixed \(y\) is \(x=ky\bmod1\), whose distance from every other target boundary is at least \(1/c\) (when \(c=1\) there are no others). Its distance from every base boundary of type \(h,j\), at \(-j y+\ell/2^h\), is at least \(\varepsilon\) except on a set of \(y\) of measure at most \(2^{h+1}\varepsilon\): indeed proximity would require
+\[
+                     \|2^h(k+j)y\|<2^h\varepsilon .
+\]
+The multiplier is a nonzero integer as \(k\ge1\). Summing these exceptional measures over \(h,j\) gives less than \(4m(L+1)\varepsilon\le1/4\). At every remaining \(y\), the two open arcs of length \(\varepsilon\) directly to either side of \(ky\) contain no other boundaries. On each of them \(D\) is constant since both real slopes cancel, and their constants differ by \(\Delta\ne0\) owing to the target sawtooth upward jump. For any specified integer value, therefore, at least one of those two arcs misses it. Haar averaging over \(y\) shows every atom has mass at most \(1-3\varepsilon/4\). This estimate is uniform in all coefficients and their magnitudes.
+
+It remains to compare all atom masses to the actual consecutive-start orbit. We use only the same [Bourgain--Chang prime-power incomplete orbit estimate](shifted-power-actual-cofactor-parity-rigidity.md) as in the earlier parity proof, under the fixed exponent assumptions here. In particular there is a fixed \(\delta>0\) such that for every nontrivial additive coefficient of reduced denominator \(p\) or \(p^2\), its normalized exponential sum along the starts in \(J\) is \(O(X^{-\delta})\), uniformly in the coefficient and initial start. This follows from the stated theorem as previously checked: the prime is a fixed power of the reduced denominator, the ordinary order in each modulus is at least \(d\ge X^\lambda\), the length of \(J\) at least \(X^\eta\), and absorbing the initial power of 2 leaves a unit additive coefficient. We write \(e(t)=\exp(2\pi i t)\).
+
+The relevant integer torus characters are the target \(\chi_*=(-c,ck)\) and the base characters \(\chi_{h,j}=(2^h,2^h j)\). For \(\theta\in[0,1]\), put \(\alpha_*=\theta\Delta,\ \alpha_{h,j}=-\theta b_{h,j}\). Then
+\[
+           e(\theta D(z))=\prod_\mu e(\alpha_\mu\{\chi_\mu\cdot z\}),
+                        \qquad \sum_\mu \alpha_\mu\chi_\mu=0
+                                                               \tag{21}
+\]
+where \(\mu\) runs over all \(S=(H+1)(L+1)+1\) terms (possibly including zero coefficients). The cancellation in (21) is **why no coefficient-size bound is needed** in what follows. Choose nearest integers \(n_\mu\) to \(\alpha_\mu\), let \(\tau_\mu=\alpha_\mu-n_\mu\in[-1/2,1/2]\), and set \(g_\tau(t)=e(\tau\{t\})\). Then
+\[
+         e(\theta D(z))=e(V\cdot z)\prod_\mu g_{\tau_\mu}(\chi_\mu\cdot z),
+          \qquad
+           V=\sum_\mu n_\mu\chi_\mu=-\sum_\mu\tau_\mu\chi_\mu\in\mathbb Z^2 .
+                                                               \tag{22}
+\]
+Although individual \(n_\mu\) may be arbitrarily large, the absolute coordinate sizes of \(V\) are bounded by half the sum of the absolute coordinate sizes of the characters. They are respectively \(O_{c,H}(L+1)\) and \(O_{c,H}(k+(L+1)^2)\).
+
+For explicit Fourier smoothing take \(M_0=\lfloor X^\gamma\rfloor\) with a fixed sufficiently small \(0<\gamma<\min(\lambda/4,\delta/8,1/8)\). Convolve each \(g_\tau\) with the normalized circle Fejér kernel of cutoff \(M_0\), giving a polynomial supported on frequencies \(|\nu|\le M_0\), of sup norm at most 1 and Fourier coefficient \(\ell_1\) norm \(O(\log(3M_0))\), uniformly in \(|\tau|\le1/2\). Indeed direct integration of \(e((\tau-\nu)t)\) on \([0,1]\) gives coefficients of magnitude \(O((1+|\nu|)^{-1})\), and the positive normalized kernel only attenuates them. The pointwise error away from the circle boundary has the uniform bound
+\[
+ \left|g_\tau(t)-(g_\tau*K_{M_0})(t)\right|
+ \ll h_0+\mathbf1_{\|t\|\le h_0}+\frac1{M_0h_0},
+ \qquad h_0=M_0^{-1/2},
+\]
+because translations of magnitude at most \(h_0\) have Lipschitz error \(O(h_0)\) unless they wrap, and the kernel's mass at larger translations is \(O(1/(M_0h_0))\).
+
+For Haar measure each nonzero character marginal is uniform. For the actual orbit, each marginal's Fourier modes of nonzero frequency \(|q|\le M_0<p\) give the unit coefficients \(q(-c+ck\beta p)\) or \(q2^h(1+j\beta p)\) modulo \(p^2\). Thus all have the uniform short orbit saving above. A strip \(\|t\|\le h_0\) in any such marginal consequently has empirical measure \(O(h_0+M_0X^{-\delta})\): enlarge it by \(h_0\), convolve its indicator with the same Fejér kernel, use pointwise lower bound \(1-O(1/(M_0h_0))\) on the original strip and compare the finite Fourier mean to its Haar integral. By telescoping the products of functions of modulus at most 1, the total smoothing error for either empirical or Haar average of (22) is
+\[
+                   O\bigl(S(M_0^{-1/2}+M_0 X^{-\delta})\bigr).
+\]
+
+Every mode \((a,b)\) of the smoothed product times its baseline character in (22) has sizes
+\[
+          |a|\ll_{c,H}(L+1)M_0,\qquad
+          |b|\ll_{c,H}(k+(L+1)^2)M_0 .
+\]
+Since \(k\le2X/d\le2X^{1-\lambda}\) and \(p>X\), both are strictly less than \(p\) in absolute value for all large \(X\) if \(L\le C_0\log X/\log\log X\). Consequently every nonzero pair gives a nontrivial coefficient \(a+b\beta p\) modulo \(p^2\): if \(a\ne0\) it is a unit; if \(a=0\) then \(b\ne0\) and its reduced denominator is \(p\). Haar and empirical means of the zero pair coincide. Apply the uniform short-orbit saving to all other modes and the product bound on Fourier coefficient norms, obtaining
+\[
+ \left|\mathbb E_J e(\theta D(x_i,y_i))
+                      -\int_{\mathbb T^2}e(\theta D)\right|
+ \ll S(M_0^{-1/2}+M_0 X^{-\delta})
+                   +X^{-\delta}\bigl(C_1\log(3M_0)\bigr)^S .
+\]
+This bound is independent of \(\theta\), \(\Delta\) and the predictor coefficients. Choosing \(C_0\) sufficiently small in terms of the fixed \(H,\delta\), its right side is \(o((L+1)^{-1})\) uniformly in all the displayed parameters. Both actual and Haar values of \(D\) are integers; multiplying by \(e(-\theta v)\) and integrating over \(0\le\theta\le1\) therefore gives the same bound for the discrepancy of any integer atom \(v\). Combining with the Haar deficit \(3\varepsilon/4\), the actual mismatch is at least \(\varepsilon/2\) for large \(X\), which is (20). This proves the assertion.
+
+In particular this quantitative mismatch conclusion also holds uniformly over all fixed-\(H\), short-band \(p\)-integral rational predictors in the depth-two no-wrap budget regime of (8) after clearing a \(p\)-unit denominator. Indeed a predictor with \(P(2)\not\equiv2^r\bmod p^2\) has at most \(\lceil|J|/d\rceil\) equality matches by the exact arithmetic locus, negligible relative to \(|J|\) here, while one with that congruence has the exact moments (18) and is covered above. This includes the exact modular minimum budget of the preceding theorem in the high ordinary square dyad. None of these statements says that arbitrary genuine owners admit a predictor with such short weighted moments or such coefficients; high-complexity singleton owners and fixed-shift squarefree infinitude remain unrestricted.
