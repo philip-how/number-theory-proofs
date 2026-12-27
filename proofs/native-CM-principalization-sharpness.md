@@ -49,3 +49,13 @@ Since F/Q abelian, the commutator group is contained in Gal(E/F). In fact equali
 The quantitative broad tame/wild and packing results give large absolutely persistent odd anti-class subgroups arising from actual native prime ideal orbits. For sufficiently high wild layers on the fixed rays all their nonzero primary constituents have ℓ≥n^(1/2−δ), so are prime to the cyclotomic conductor. The minimum degree and derived-group lower bound for principalizing those entire odd anti-class subgroups are attained by the constructions here, including in Galois CM extensions over Q. This is a sharpness result for the specific group being principalized, not a claim about simultaneously principalizing all of Cl(K) or an arbitrary full prime-ideal class containing a plus component. The extensions may depend on the actual subgroup and rank and have enormous degree.
 
 In particular this prevents treating the earlier native absolute degree lower bounds as contradictions to the existence of actual rational square factors: the relevant odd anti-classes always have CM principalizing fields of exactly the predicted relative degree. A further arithmetic argument linking the existence of the rational square to principalization in a *restricted* field would be necessary. Neither fixed-shift case of Erdős #1102 is solved.
+
+## 4. A small exact equality example
+
+Take K=Q(sqrt(−23)), ω=(1+sqrt(−23))/2, P=(2,ω−1). The element α=1+ω has norm 8, reduces to zero at P but not at the conjugate prime, and hence (α)=P³. The ideal P is not principal: the norm form x²+xy+6y²=(x+y/2)²+23y²/4 cannot take the value 2 for integers x,y. Therefore B=<[P]> has order 3 and is anti-invariant. Its order is prime to the conductor 23.
+
+Set γ=α/bar α and choose x³=γ. The construction of §1 gives the degree-three CM extension K(x), and E=K(μ_3,x) has relative degree 6. Its Galois group over Q can even be read from a cubic with small coefficients. Put y=2(x+x^−1). Since α+bar α=3 and α bar α=8, we have γ+γ^−1=−7/8, giving
+```
+ y³ − 12y + 7 = 0.
+```
+This cubic is irreducible by the rational-root test, has positive nonsquare discriminant 5589=3^5·23, and all three roots belong to the real subfield of E: they are 2(ζ_3^j x+ζ_3^(−j)x^−1). They are distinct by the nonzero discriminant. Its splitting field S is totally real and has Galois group S_3. The compositum S K is contained in E, and its degree is 12 since the imaginary quadratic K is not contained in S. Equality of degrees gives E=S K and Gal(E/Q)≅S_3×C_2. This exhibits the exact derived subgroup of order 3 and the optimal relative degree 6 without any large-field calculation.
