@@ -180,3 +180,62 @@ This contradicts log F_a≤(1/a)log F+O(1) for every a≥3, since 1/a≤1/3. Thu
 In particular the ordinary real quadratic regulator, allowing a norm-−1 fundamental unit, is at least (1/2+o(1))n log n and is at most (1+o(1))n log n. This is a pointwise all-large-n statement, not a density-one result. No effective Ridout or abc hypothesis was used.
 
 The nonsquare assumption on S is essential in this proof because it ensures the biquadratic signs. The real quadratic field depends only on the squareclasses of F and S; a single squared prime in S leaves the squareclass unchanged. Thus the exact primitivity and the factorial valuation mass theorem do not imply an exclusion of such an isolated owner or resolve either fixed-shift squarefree-infinitude case of Erdős #1102.
+
+## 5. Exact regulator and local anti-regulator depth of actual exterior owners
+
+The regulator statement in §4 can be sharpened to an equality. In fact K has **no norm-−1 unit** whenever F,S are both nonsquares (even before the index k is determined). If such a unit existed, the fundamental positive unit θ>1 would have norm −1 and the least norm-+1 unit would be η=θ². Then ε=η^k implies v=√ε=θ^k∈K in the chosen real embedding, contrary to simultaneous negation of x,y. Thus after §4 the full unit group is {±ε^k:k∈Z}, and the ordinary regulator is exactly
+```
+       R_K = log ε = log(4F)+O(1/F).
+```
+For the negative sign the nonsquare condition on S is automatic for all sufficiently large n, as F=n!/c is divisible by 4 and S≡3 mod 4.
+
+There is also an exact depth-sensitive local consequence. Let p>n be an actual exterior prime with h=v_p(S)≥1, so for large n this is also the depth in the raw n!+s c. In the following use large n satisfying §4, in particular p≥5. Write D=d e, K=Q(√D) as there. Normalize every p-adic valuation by v_p(p)=1, including those on extensions. The étale p-adic algebra K_p=K⊗Q_p is split, unramified quadratic or ramified quadratic; it is ramified exactly when h is odd, since p∤d and e is the squarefree kernel of S.
+
+The unit v=x+y has p-adic valuation zero at every embedding, as both v and its integral inverse lie in the number field. Since y²=S, we have v_p(y)=h/2. The identities
+```
+ ε+1=2y v   (s=+1),       ε−1=2y v   (s=−1)
+```
+follow from v+v^(-1)=2y in the first case, and v−v^(-1)=2y in the second. The other factor ε−1 or ε+1 is a p-adic unit, since they differ by 2. Thus v_p(ε²−1)=h/2. The logarithm of a principal unit has the exact valuation of its difference from 1 whenever that valuation exceeds 1/(p−1), by dominance of the first term of the logarithm series. Here h/2≥1/2>1/(p−1). Define the logarithm of ε by log_p(ε)=log_p(ε²)/2, which agrees with the usual local logarithm vanishing on the prime-to-p roots of unity. It follows at every p-adic component that
+```
+               v_p(log_p ε)=h/2.                         (5)
+```
+The trace of that logarithm is zero, as the nontrivial conjugation τ of K sends ε to ε^(-1).
+
+For clarity, let U_p^1 be the product of the local principal-unit groups at all primes over p. Since p≥5 and the local ramification indices are at most two, the power-series p-adic logarithm is an isomorphism of pro-p groups onto the product of local maximal ideals as additive Z_p-lattices. Indeed their valuations are at least 1/2>1/(p−1), on which both the exponential and logarithm converge and are inverse. Write Λ^− and Λ^+ for the (−1) and (+1) eigensublattices under τ of this product of local maximal ideals; these projections are integral over Z_p since 2 is a p-adic unit.
+
+In the split case Λ^−=p Z_p(1,−1) and Λ^+=p Z_p(1,1). In the unramified quadratic case Λ^−=p√D Z_p and Λ^+=p Z_p. In the ramified quadratic case, at odd p the integers have local basis 1,√D, and the maximal ideal is √D O_(K_p)=p Z_p ⊕√D Z_p, giving Λ^−=√D Z_p and Λ^+=p Z_p. In particular the primitive anti generator has valuation 1 in the even-h case and 1/2 in the odd-h case. Combining this with (5) and exact fundamental-unit primitivity, the index of the logarithm of the closed global-unit image in Λ^− is
+```
+       [Λ^− : Z_p log_p ε] = p^t,
+                      t = floor((h−1)/2).                (6)
+```
+The global-unit group has no norm-−1 generator, as proved above; its prime-to-p sign is harmless, and ε² is a local principal unit. Since division by 2 is invertible in Z_p, the logarithm of the closed global-unit image is exactly Z_p log_p ε. Formula (6) is a regulator index in the intrinsic local anti lattice, not merely a valuation in an arbitrary radical coordinate.
+
+The same computation gives a class-field interpretation. Let G be the inverse limit of the p-primary parts of the ray class groups of K for the moduli ∏_(𝔭|p)𝔭^k, equivalently the Galois group of the maximal abelian pro-p extension of K unramified outside p. Real places introduce no p-primary contribution for odd p. The ordinary finite ray class exact sequence
+```
+ O_K^× → (O_K/𝔪_k)^× → Cl_(𝔪_k)(K) → Cl(K) → 1
+```
+and passage to p-primary inverse limits give the exact sequence
+```
+  0 → U_p^1 / (closed global-unit image) → G
+                         → Cl(K)(p) → 0.
+```
+Here the prime-to-p groups of nonzero residue units disappear on taking p-primary parts. The kernel in the local inverse limit is the closure of the global-unit image, by the finite exact sequences and compactness. The nontrivial conjugation τ acts on the ordinary ideal class group by inversion (a class times its conjugate is the class of its rational norm, hence principal). Consequently Cl(K)(p) is entirely in the anti eigenspace. Taking the integral (1±τ)/2 projections and using (6) yields
+```
+    0 → Z/p^t Z → G^− → Cl(K)(p) → 0,
+           |G^−|=p^t |Cl(K)(p)|,
+           G^+ ≅ Z_p .
+```
+The finite anti extension need not split. The plus quotient is exactly the cyclotomic Z_p-extension: that extension is abelian over Q, unramified outside p, and its Galois group over K is Z_p since a quadratic field intersects the odd-p cyclotomic Z_p-extension of Q trivially. Thus it gives a surjection from the rank-one free plus group onto Z_p, necessarily an isomorphism.
+
+Finally the ordinary real quadratic class number formula and the elementary bound L(1,χ_Δ)≪log Δ give
+```
+    h_K = √Δ L(1,χ_Δ)/(2 R_K)
+         ≪ √D ≪ √(d S)/p^floor(h/2).
+```
+Here Δ is the absolute discriminant of K, between D and 4D. The first estimate uses log Δ=O(log F) and R_K=log(4F)+O(1/F); the second uses e≤S/p^(2 floor(h/2)). All implicit constants can be chosen absolute for large F. In particular the p-primary class group is trivial whenever
+```
+        p^(floor(h/2)+1) > C √(d S)
+```
+for a sufficiently large absolute constant C. At square depth h=2 this holds if p>C' (d S)^(1/4). In that high-owner range G^− is trivial at h=2, while at greater depths satisfying the analogous class-number cutoff it is cyclic of exact order p^floor((h−1)/2).
+
+This local computation detects the distinction between the even-depth unramified and odd-depth ramified lattices, and the additional anti torsion starting at depth three. The depth-one and depth-two regulator indices are both one. It is a theorem about the actual canonical field and its local/class field structure, not a prohibition of the square owner itself. No assumption that its cofactor is squarefree is used.
