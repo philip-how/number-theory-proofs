@@ -289,3 +289,30 @@ But the all-exponent native theorem at weight at most three gives \(L=O(n^{2/3})
 Such primes \(r\) have positive lower relative density. See P. Kurlberg and C. Pomerance, *On the periods of the linear congruential and power generators*, Acta Arith. 119 (2005), pp. 149–169, Lemmas 19–20, p. 161, primary PDF https://www.impan.pl/shop/en/publication/transaction/download/product/82225. Lemma 19 states the Baker–Harman result that a positive proportion of primes \(r\) have a prime divisor \(q>r^{0.677}\) of \(r-1\); Lemma 20 deduces the order claim for base 2. Indeed if this \(q\) does not divide \(\operatorname{ord}_r(2)\), that order is at most \(X^{0.323}\) for \(r\le X\); all such primes divide \(\prod_{j\le X^{0.323}}(2^j-1)\), whose log is \(O(X^{0.646})\), so their count is negligible compared with \(X/\log X\).
 
 This clears a definite representation profile on a positive proportion of actual prime ranks without assuming anything about the cofactor or the height of the owner. It does not exclude owner weights four or above, and therefore does not prove squarefreeness of any full fixed-shift infinite family.
+
+
+### Sharper leading constant for all-exponent native owners
+
+For a fixed \(0<\alpha<1/8\) and all sufficiently large \(n\) (depending on \(\alpha\)), put \(\rho=(1-\alpha)L/n\). Then the sharper bound is
+\[
+ \frac{2}{t}\left(\frac{2}{\rho}\right)^{t-1}\log_2(3t)>\frac{\alpha L}{2}.
+\]
+In particular if \(L\ge\eta n\) for a fixed \(\eta>0\), then
+\[
+ \liminf_{n\to\infty}\frac{t}{\log n}\ge \frac1{\log(2/\eta)}.
+\]
+For \(L=n/2-o(n)\) this gives \(t\ge(1-o(1))\log_4 n\), rather than the earlier box-approximation coefficient \(1/\log5\).
+
+For the proof use the oscillation lattice from the [general-base refinement](general-base-algebraic-divisor-rigidity.md). With one exponent zero omitted, its vectors are \((m,ma_i/n-j_i)_{i=1}^{t-1}\), with integers \(m,j_i\), and determinant one. The symmetric convex region \(|m|\le Q_0=(2/t)(2/\rho)^{t-1}\), with the range of the \(t-1\) error coordinates and \(0\) at most \(\rho\), has volume \(2Q_0 t\rho^{t-1}=2^{t+1}\). Its cross-section volume is \(t\rho^{t-1}\), by partition according to the minimum coordinate including \(0\). Minkowski gives a nonzero point; since \(\rho<1\), it cannot have \(m=0\). Negate if necessary to obtain \(1\le m\le Q_0\).
+
+Assuming the reverse of the displayed bound gives \(m\log_2(3t)\le\alpha L/2\). In particular \(m<n/16\) and \(n'\ge17\) as before. Errors have absolute values at most \(\rho\le(1-\alpha)(n+1)/(2n)<2/3\) for large \(n\), so \(j_i\ge0\). The ordinary degree-gap calculation with \(1/Z\) replaced by \(\rho\) gives
+\[
+\frac{j_i}{Jm'}\le\frac12+\frac{1/2+1/J}{n'}+\frac{\rho}{Jm'}<1
+\]
+if \(Jm'\ge2\), since the last two terms are at most \(1.5/17+1/3<1/2\). If \(Jm'=1\), then \(g=m=1,n'=n\), and directly \(j_i\le(L+1)/n+\rho\le1-\alpha/2+O(1/n)<1\). In the exceptional halved-field branch \(Jm'\ge4\) and the sharpened limb bound instead gives
+\[
+\frac{j_i}{Jm'}\le\frac14+\frac{1/2+1/J}{n'}+\frac{\rho}{Jm'}<\frac12,
+\]
+because \(1/17+1/6<1/4\). Hence the same coprimality argument applies.
+
+All shifted residual coefficient exponents now lie in \([0,n'\rho]\) rather than \([0,2n'/Z]\). The normalized resultant norm gives \(L\le Jn'\rho+Jm'\log_2 t\le n\rho+m\log_2(3t)\le(1-\alpha/2)L\), a contradiction. Taking logarithms with \(L\ge\eta n\) and then letting the arbitrary fixed \(\alpha\downarrow0\) proves the claimed leading constant. The argument is still specialized to the actual native square-owner branch; it does not force a general square owner to have bounded signed weight.
