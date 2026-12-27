@@ -139,3 +139,22 @@ For an actual fixed \(+3\) square owner \(p=937,n=395\), the integer identity \(
                  \{0,1,2,3,5,7,11,31,117,118,234,235,300\},
 \]
 all 4,095 nonempty tap sets of size at most six were tested throughout their valid canonical-prefix starting positions. None had an interval of 64 consecutive starts with constant parity. The largest observed constant runs by tap count \(1,\dots,6\) were respectively \(19,18,20,19,17,16\). In particular the menu contains lags of the actual tame order \(117\) and its multiples, where nontrivial wild resonances must be permitted. This finite experiment is not an assertion that the asymptotic quantitative constants already apply at this small prime.
+
+### Stronger cyclotomic diversity by rounding multiplicities to powers of two
+
+In the actual low-rank cyclotomic setting of §5, the binary-popcount condition (8) admits a sharper index-diversity form, valid for arbitrary growing multiplicities. For each distinct index \(m\) with \(b_m>0\), round its multiplicity up to \(B_m=2^{\lceil\log_2 b_m\rceil}\le2b_m\). In characteristic 2 the binomial
+\[
+                        T^{mB_m}-1=(T^m-1)^{B_m}
+\]
+is a multiple of \(\Phi_m^{b_m}\) modulo 2 (without requiring the reductions of the different original indices to be disjoint). The product over the distinct indices is therefore a multiple of the full reduction of \(Q\): indeed before reduction the product \(\prod (T^m-1)^{B_m}\) is divisible by \(Q\) in \(\mathbb Z[T]\), allocating each original factor separately. Its degree is at most \(2\sum m b_m=o(W)\) and its support size is at most \(2^v\), where \(v\) is the number of distinct original indices, no matter how large their multiplicities. Consequently
+\[
+                   v\ge \log_2\log X-\log_2\log\log X-O(1).  \tag{9}
+\]
+In particular any bounded list of original cyclotomic indices, even with arbitrary multiplicities, is excluded in this low-rank regime.
+
+More intrinsically merge the indices with the same odd part as in the period discussion after (8), with actual exponent \(b'_m\) in characteristic 2 for each odd \(m\). Associate the adjusted period \(L_m=m\,2^{\lceil\log_2 b'_m\rceil}\). The factor \(\Phi_m^{b'_m}\) divides the single binomial \(T^{L_m}-1\) over \(\mathbb F_2\), and these factors for distinct odd \(m\)'s are relatively prime. Thus if \(L_m\mid L_{m'}\) we can omit the former binomial: the latter already covers the full needed multiplicity at order \(m\). Keep one representative of each divisibility-maximal adjusted period and form the product of their binomials. It is still a multiple of \(Q\bmod2\), and its degree is at most
+\[
+        \sum_m L_m\le2\sum_m m b'_m
+                         \le2\sum_{\ell}\ell b_\ell=o(W),
+\]
+where the last inequality uses the factors \(\rho_a\le2^a\) from the odd-part reduction. Therefore the number of divisibility-maximal adjusted periods itself must obey (9). More generally whenever a list of \(v'\) positive integers covers every \(L_m\) by divisibility and has total sum at most \(W-X^{\nu/2}\), the corresponding product of \(v'\) binomials is a prohibited sparse annihilator unless \(2^{v'}>s_0\). This is an exact sparse-cover capacity, including lcm grouping of several adjusted periods when the degree budget permits. It does not estimate the frequency of cyclotomic characteristics of large index diversity.
