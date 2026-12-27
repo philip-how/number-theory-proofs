@@ -2,7 +2,7 @@
 
 *AI-assisted proof note, 27 December 2026.* This is an elementary
 general class-group observation, given for context to the
-[native profile obstruction](native-absolute-cyclotomic-capitulation.md).
+[native profile obstruction](native-absolute-cyclotomic-capitulation-rigidity.md).
 No novelty claim is made. It is not an obstruction to the classical
 principal ideal theorem in unrestricted number-field extensions.
 
