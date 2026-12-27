@@ -138,3 +138,52 @@ Consequently N≥(1+o(1))X/L≥X^(1−ε+o(1)), and −log D=O(log X/loglog X)=o
 If instead Y(X)→∞ and Y=o((log X)^2 loglog X), then sqrt(Y/log Y)=o(log X). (For example, split Y≤log X, where the claim is immediate, and Y>log X, where log Y≥loglog X.) Also log²Y=o(log X). Thus log L, −log D, and the logarithm of the counting error are all o(log X). Formula (C) gives at least X^(1−o(1)) actual rows, as claimed.
 
 Every chosen row avoids every original prime-power restriction p≤Y by its selected anchor-mismatch coordinate. The argument treats ordinary and nonordinary primes uniformly through Euler's period divisor. Because the cutoff grows and the actual row count diverges, it yields infinitely many rows with their own slightly smaller cutoff κ(log n)^2 loglog n (for n≤X and large n this is at most Y(X)). No conclusion follows for larger prime-power factors, and the existence of one anchor is essential to the witness construction. Full fixed-shift squarefree infinitude is not established.
+
+## 7. Prime-offset rays and the simultaneous nonordinary-lift obstruction
+
+This section gives a complementary **global** elimination of certain classes of square-prime owners; it is not merely a finite cutoff statement. It still does not remove all ordinary prime-square owners.
+
+Keep the fixed affine exponential families of §1, with h_i=2, a common fully squarefree anchor n0, and optional fixed progression H0. For each i define the fixed rational unit target
+
+  u_i=−B_i/(A_i a_i^{n0}).
+
+At an odd prime p∤A_i a_i B_i, use the Fermat quotient Q_p(x)=(x^{p−1}−1)/p mod p for rational p-adic units x; this is well-defined in Z_p and is additive modulo p on multiplication. It depends only on x modulo p² in the p-adic unit group. Call p ordinary for a_i if Q_p(a_i)≠0, and a simultaneous nonordinary pair for (a_i,u_i) if both Q_p(a_i)=0 and Q_p(u_i)=0. For a nonordinary prime for a_i, the latter condition is equivalent to Q_p(−B_i/A_i)=0, independently of n0.
+
+**Prime-offset reduction.** Given any finite set T of simultaneous nonordinary pairs (i,p) (or simply any finite set of primes), there exists a fixed positive L divisible by H0 such that for every sufficiently large prime exponent r, every odd square owner p of any F_i(n0+Lr) is of one of the following two types:
+
+1. p is ordinary for a_i, Q_p(u_i)≠0, and p∤Lr;
+2. p is a simultaneous nonordinary pair for (a_i,u_i) not included in T.
+
+In particular no p from T, no prime dividing L, and no ordinary prime with Q_p(u_i)=0 can be a square owner on these late prime-offset rows. The prime 2 also never owns a square. **Conditionally**, if the set of simultaneous nonordinary pairs for these fixed rational bases is finite, take T to contain the entire set; then every square owner on all sufficiently late prime-offset rows is ordinary for its family and nonordinary for neither base a_i nor ratio u_i. That finiteness hypothesis is not asserted or known here. Even under it, remaining ordinary single square owners with Q_p(u_i)≠0 can occur.
+
+For the dyadic family 2^n±c, c odd, the nonordinary obstruction is precisely simultaneous Wieferich behavior for bases 2 and c among primes with the required tame contact. No hypothesis on the size, number or distribution of these primes is made in the unconditional finite-elimination conclusion.
+
+### 7.1. Finite descending closure of the stride
+
+Start with L divisible by H0, by 2, and by all primes appearing in T. Enlarge it by adjoining d_{p,i}=ord_p(a_i) for every odd p currently dividing L and every i with p∤a_i. Iterate until for every odd prime p|L and each i with p∤a_i one has d_{p,i}|L.
+
+This process terminates: every new prime factor of d_{p,i}|p−1 is strictly smaller than p, hence no prime beyond the largest initial prime factor can be introduced. Only finitely many such p and finitely many fixed d_{p,i} can arise; the running least common multiple divides the least common multiple of the initial L and all those fixed integers. Thus both the prime set and exponents stabilize. We are free to multiply the resulting L by a sufficiently high power of 2, without introducing new primes or breaking closure, so that every fixed value F_i(n0+L) is nonzero (all F_i are eventually positive). Keep this final L fixed.
+
+If an odd p|L and p∤A_i a_i B_i, then ord_{p²}(a_i) divides p d_{p,i}. Since p∤d_{p,i}, both p and d_{p,i} divide L, so p d_{p,i}|L. Hence n0+Lr is congruent to n0 modulo the complete square-contact period at p. The anchor was squarefree, so every such row is safe at p. The same holds for p=2: if 2|a_i A_i B_i the positive rows are odd by the standing coprimality, and otherwise the order of a_i modulo 4 divides 2|L. Primes dividing A_i a_i B_i cannot own a prime square in positive rows by the coprimality argument of §2.
+
+### 7.2. Wild phase on a prime-offset row
+
+Let p be an odd square owner outside L for a positive row n=n0+Lr. Necessarily p∤A_i a_i B_i. The contact congruence is
+
+  a_i^{Lr} ≡ u_i mod p²,
+
+and application of Q_p gives
+
+  L r Q_p(a_i) = Q_p(u_i) mod p.                       (E)
+
+If Q_p(a_i)=0, then (E) forces Q_p(u_i)=0. Such a simultaneous nonordinary pair cannot be in T, since primes in T divide L and have already been eliminated by the anchor.
+
+If Q_p(a_i)≠0 but Q_p(u_i)=0, then p∤L and (E) force p|r. As r is prime, p=r. In that case, reducing modulo p and using a_i^p≡a_i mod p yields
+
+  F_i(n0+Lr) ≡ F_i(n0+L) mod p.
+
+Since p divides the left-hand side and F_i(n0+L) is a fixed nonzero integer, only finitely many p=r can satisfy this for any of the finitely many families. Exclude those finitely many prime exponents. Thereafter no ordinary prime with Q_p(u_i)=0 can own a square.
+
+Finally, if both Q_p(a_i) and Q_p(u_i) are nonzero, (E) implies p∤r (and p∤L was already assumed). This is precisely the first type in the stated dichotomy. The proof eliminates the second type entirely if its fixed simultaneous nonordinary set is finite and T includes it.
+
+The reduction relies only on exact lifting congruences, finite descending order closure, and Fermat's little theorem. It makes no quantitative assumption on the remaining ordinary primes and provides no bound on their first square-contact height.
