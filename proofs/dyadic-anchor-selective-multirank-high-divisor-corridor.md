@@ -200,3 +200,32 @@ For even m≥2, t≥Z, let A_m(t) count positive integers d≤t for which d is Z
 For odd m there are no such d>1, as d rough implies d odd and md+1 is then an even integer >2. The same statement may include d=1 as an additive O(1).
 
 Here is the Selberg denominator proof. Let s=t^{1/20}. For primes ℓ≤s, the local forbidden classes are: when ℓ≤Z and ℓ∤m, both d≡0 and md+1≡0 (two classes); when ℓ≤Z and ℓ|m, just d≡0; when ℓ>Z and ℓ∤m, just md+1≡0; when ℓ>Z and ℓ|m, none. Counts are 
+
+## 9. Automatic roughness by a cheap height-dependent small-coordinate freeze
+
+The fully rough hypothesis in §8 can be removed altogether by a small extra stride preparation. With the same residual index cap K=K(X)≥1, K=o(z/log z), and sufficiently small fixed 0<γ<1/3, put
+
+    W=exp(γ z/K),    P_K=exp(W),    Q_s=x/W.
+
+Here W≤x^γ, Q_s≥x^{1−γ}, and Q_s=o(Z) because γ z/K≫log z forces W≫z^A for every fixed A. Also log Q_s=z−γ z/K≥(1−γ)z, so its logarithm is comparable to z.
+
+**Before selecting allowed small valuations for the normalized-target rank cutoffs, and before computing any actual tame ranks or low sets**, increase the common stride exponents so it contains every prime power q^e≤P_K for every prime q≤Q_s. These primes are already in L0 since Q_s<Z. The extra log cost is at most
+
+    π(Q_s) W ≪ Q_s W/log Q_s = O(x/z)=o(x).
+
+There are no new stride primes or descending closure; then perform the previous allowed-valuation selection at exponents at least their newly increased values. This preserves the target-rank avoidance and all earlier frozen coordinates. Fixed stride margins ensure L≤X^ε. All prior low tame-coordinate and weight bounds were uniform under increasing existing small-coordinate valuations and are unchanged.
+
+For every p≤P_K outside fixed exceptions, all prime-power parts of p−1 at primes q≤Q_s now divide L. Therefore D_p=ord_p(a_i^L) is automatically Q_s-rough, with no restriction on Ω(D_p). For an actual new contact r>N/2>P_K, the contact class modulo D_p is a unit class and D_p=1 would imply an anchor divisor, so D_p>1.
+
+Apply the hybrid argument of §8 with rough threshold Q_s in place of Z. Its reciprocal bound becomes
+
+    O(S(m)(1/log Q_s + loglog(P_K)/log Q_s))
+      = O(S(m)(1/z+γ/K)),
+
+since log Q_s≥(1−γ)z and loglog P_K=γ z/K. The low selected overlap primes are still >Z>Q_s, and ∑ g_1(h)/h=1+O(1/z) as before. For a Q_s-rough D≤P_K,
+
+    D/φ(D)≤exp(2 W/[Q_s log Q_s])=1+o(1),
+
+because W²/x≤x^{2γ−1}→0. The analogous estimate for S(kh)/S(k) holds for every rough h in the overlap expansion (its primes even exceed Z). Thus the same summation over residual k≤K costs O(D_surv N(γ+K/z)), which is at most a prescribed small fraction for tiny fixed γ and sufficiently large X. Errors from (1.1) are still negligible as P_K<P. Combined with all earlier exclusions, a positive fixed fraction of surviving low weight remains.
+
+In this strengthened construction **every actual new prime divisor p≤P_K outside the fixed exceptions has residual index (p−1)/ord_p(a_i^L)>K**, with neither an external roughness hypothesis nor a bound on its number of rank factors. The index and rank are measured for the final, explicitly modified stride. For fixed K this gives a subexponential-in-log-X selected corridor exp(x^{γ/K}); for K growing as specified it still exceeds every fixed power of log X. The statement concerns a residual-index obstruction, not unconditional absence of all primes through P_K, and it does not control unrestricted large square owners.
