@@ -38,3 +38,56 @@ In fact \(R[z]=\Lambda\): \(z^s=\lambda^{-1}2^k\) (since \(ns=kp-1\) and \(a^k/c
 for \(M'=\operatorname{span}_R(1,z,\ldots,z^{p-2})\). The trace formula uses \(p z^{p-1}\) instead of \(p\lambda^{p-1}\), another denominator with identical relevant local valuations; consequently maximal-order integrality follows exactly as above. The determinant and all-overlattice classification hold identically.
 
 Moreover \(M'\) is hyperbolic over \(R\). Its matrix in the displayed basis has entries \(1\) exactly for \(i+j=p-2\) or \(p-1\), and zero otherwise, by \(z^p=2^n/c\) and \(0\le i+j\le2p-4\). Let \(m=(p-1)/2\); the span of \(1,z,\ldots,z^{m-1}\) is a rank \(m\) isotropic direct summand (all index sums at most \(p-3\)). Pairing it with \(z^m,\ldots,z^{p-2}\) gives a square antitriangular matrix with unit antidiagonal, hence an invertible pairing. Change the latter basis to make that pairing the identity; its symmetric block \(D\) can then be killed by subtracting half the corresponding \(D\)-linear combination of the isotropic basis, since \(2\) is a unit in \(R\). The resulting matrix has blocks \(\left(\begin{smallmatrix}0&I_m\\I_m&0\end{smallmatrix}\right)\). Thus \(B'\) on the actual localized maximal order is isometric to \(m\) hyperbolic planes and the exact scalar \(A/(cp^2)\). This is a normalization of the bilinear form, not an assertion that the original \(\lambda\)-coefficient form necessarily has this signature.
+
+## Exact discriminant groups of every divisor-form power
+
+The canonical \(z\)-coefficient form also gives a simultaneous depth calculation. For any integer \(d\ge1\), put
+\[
+ B_d(x,y)=L(f^dxy),\qquad Q_d(N)=N^{\#_d}/N
+\]
+for an integral full \(R\)-lattice \(N\), where \(N^{\#_d}\) is its \(B_d\)-dual. Both \(\Lambda\) and the localized maximal order \(\mathcal O_R\) are integral for every \(d\): the trace multiplier is \(f^d/(p z^{p-1})\), and \(f\) is integral, so the codifferent calculation for \(d=1\) persists. For a rational prime \(q\nmid 2cp\) with \(q\mid A\), both primary discriminant groups are cyclic \(R/q^{d v_q(A)}R\); all other \(q\nmid 2cp\) components vanish. At the actual owner \(p\), the maximal-order primary group is exactly
+\[
+ (\mathbb Z/p^{\,d(h-1)-1}\mathbb Z)\ \oplus\
+ (\mathbb Z/p^{\,b+1}\mathbb Z)^r\ \oplus\
+ (\mathbb Z/p^{\,b}\mathbb Z)^{p-1-r},
+ \qquad d-1=(p-1)b+r,\quad 0\le r<p-1,
+\]
+with zero-exponent summands omitted. For \(1\le d\le p\), the natural-order primary group is exactly
+\[
+ (\mathbb Z/p\mathbb Z)^{d-1}\ \oplus\
+ \mathbb Z/p^{\,1+d(h-1)}\mathbb Z.
+\]
+Thus in this range the index-\(p\) passage removes exactly two powers of \(p\) from the distinguished cyclic summand and keeps every other elementary divisor. This is an abstract primary-module comparison; it does not assert that a chosen generator is canonically identified across the two dual quotients.
+
+Proof: The \(B_0(x,y)=L(xy)\) form is unimodular on \(\Lambda\), so \(Q_d(\Lambda)\simeq \Lambda/f^d\Lambda\) by multiplication by \(f^d\). Localizing at \(p\), set \(Y=f=1+z\) and \(T=2^n/c\). Then
+\[
+ \Lambda_p/f^d\Lambda_p
+ \simeq \mathbb Z_p[Y]/((Y-1)^p-T,Y^d).
+\]
+For \(1\le d\le p\) the polynomial \((Y-1)^p-T\) modulo \(Y^d\) has constant term \(-A/c\) of \(p\)-valuation \(h\), and all its other coefficients divisible by \(p\), with linear coefficient exactly \(p\) when \(d\ge2\). View multiplication by this polynomial on the free rank-\(d\) algebra \(\mathbb Z_p[Y]/(Y^d)\). Divide its matrix by \(p\). Its determinant has valuation \(d(h-1)\) (it is triangular with constant diagonal), while reduction modulo \(p\) is multiplication by \(Y\) times a unit, of rank \(d-1\) for \(d\ge2\) and rank zero for \(d=1\). The Smith form of that divided matrix therefore has \(d-1\) unit entries and one of valuation \(d(h-1)\). Multiplying back by \(p\) gives the asserted natural-order group.
+
+For the maximal order, the dual is given locally by the inverse of the ideal \((f^d/(p z^{p-1}))\mathfrak D\), where \(\mathfrak D\) is its different. Its primary quotient is isomorphic to the quotient of the maximal order by that integral ideal. At \(p\) the two branch exponents are \(d(h-1)-1\) and \(d-1\). On the cyclotomic branch use a uniformizer \(\pi=\zeta_p-1\), with \(p\) a unit times \(\pi^{p-1}\). Writing \(d-1=(p-1)b+r\), the \(\pi^{d-1}\) ideal is \(p^b\) times \(\pi^r\); for \(0\le r<p-1\), the latter quotient has order \(p^r\) and is killed by \(p\), so its Smith invariant valuations are \(r\) ones and \(p-1-r\) zeros. This proves the formula. At \(q\nmid 2cp\), the natural and maximal orders coincide and the discriminant is a unit; the polynomial \(z^p-T\) is separable mod \(q\). If \(q\mid A\), \(z=-1\) is a simple root and hence gives exactly one \(\mathbb Z_q\)-branch by Hensel; the other branches have \(f\) a unit. On that branch the valuation of \(f\) is \(v_q(A)\), by the norm \(A/c\), and the local codifferent multiplier is a unit outside the \(f^d\) factor. This proves the remaining primary assertions. For \(q\nmid A\), \(f\) is a unit everywhere. \(\square\)
+
+These elementary-divisor profiles remain exact even if the actual cofactor contains other square owners. They impose no global exclusion on such contacts.
+
+### All powers, without the restriction \(d\le p\)
+
+The preceding natural-order group formula extends to every \(d\ge1\), with the same \(b,r\) as for the maximal order:
+\[
+ Q_d(\Lambda)_p\simeq
+ \mathbb Z/p^{\,d(h-1)+1}\mathbb Z\ \oplus\
+ (\mathbb Z/p^{\,b+1}\mathbb Z)^r\ \oplus\
+ (\mathbb Z/p^{\,b}\mathbb Z)^{p-1-r}.
+\]
+Consequently the natural- and maximal-order primary modules differ by exactly two powers in the displayed linear summand for all degrees \(d\), even when the cyclotomic summands themselves have order beyond \(p\).
+
+To prove this, put \(B=\mathbb Z_p[\zeta_p]\), \(\pi=\zeta_p-1\), and write the two local components of \(f\) as \(a_1,a_2\), with \(v_p(a_1)=h-1\) and \(v_\pi(a_2)=1\). The natural order is the fiber product
+\[
+ \Lambda_p=\{(x,y)\in\mathbb Z_p\times B:\bar x=\bar y\in\mathbb F_p\}.
+\]
+Indeed the \(z\)-generator has equal residues on both branches, so the inclusion holds; the right side has index \(p\) in the maximal order, just as the natural order. As a free module this is \((x,x+\pi v)\), for \(x\in\mathbb Z_p\), \(v\in B\). Multiplication by \(f^d\) has matrix in these coordinates
+\[
+ (x,v)\longmapsto (a_1^dx,\ g x+a_2^d v),\qquad
+ g=(a_2^d-a_1^d)/\pi.
+\]
+Since \(v_\pi(a_1^d)=(p-1)d(h-1)>d\), one has \(v_\pi(g)=d-1\). Thus after quotient by the image of the \(B\) summand, the cokernel is generated by one free \(\mathbb Z_p\) generator \(e_0\) and the finite group \(G=B/\pi^dB\), with the one extra relation \(a_1^de_0+\bar g=0\). For \(d-1=(p-1)b+r\), \(0\le r<p-1\), the group \(G\) has \(r+1\) factors of order \(p^{b+1}\) and \(p-2-r\) factors of order \(p^b\), as before (including \(r=p-2\) when all factors are long). Its order-\(p\) element \(\bar g\) lies in \(p^bG\) and is nonzero. Consequently it has only long-factor components and is \(p^b\) times a primitive vector modulo \(p\) in those factors. An automorphism of their free \(\mathbb Z/p^{b+1}\mathbb Z\) module carries it to \(p^b e_1\) on one long factor. The two-generator presentation on \(e_0,e_1\) now has relations \(a_1^de_0+p^b e_1=0\), \(p^{b+1}e_1=0\). Its Smith valuations are \(b\) and \(d(h-1)+1\), since \(d(h-1)\ge b\) and their sum is \(d(h-1)+b+1\). The untouched factors give exactly the stated complete formula. This proves the all-degree comparison. \(\square\)
