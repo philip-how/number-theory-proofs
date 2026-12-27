@@ -228,3 +228,63 @@ Every displayed odd factor is prime by trial division up to its square root. The
 \end{aligned}
 \]
 Thus the \(n=37,38\) labels are genuine singleton depth-two owners, and \(n=33\) is a singleton depth-three owner. These are unconditional demonstrations of the algebraic conclusions. They are not exclusions of singleton owners; in fact the factorizations exhibit them.
+
+## 9. Joint independence of same-row norm projections
+
+This short supplement strengthens the pairwise field separation of the conditional norm-three projection theorem. It uses its discriminant-height conclusion, not any additional ABC inputs.
+
+Fix a row \(F=2^n\), \(c>0\) odd fixed nonsquare, \(S=F+c\), and a common sign \(\sigma\in\{\pm1\}\). Take distinct actual factors \(x,z\) of \(S\), with compatible norm projections as in the earlier theorem (for \(c=3\), the sign is automatically common). Write
+\[
+\Delta_x=(S/x+\sigma x)^2-4\sigma c,\qquad D_x=\operatorname{sf}(\Delta_x)
+\]
+and similarly for \(z\). These are positive for all sufficiently large labels of small height. For \(T\) an integer variable define
+\[
+P_x(T)=(T+\sigma x^2)^2-4\sigma c\,x^2.
+\]
+Then \(x^2\Delta_x=P_x(S)\) and
+\[
+P_z(T)-P_x(T)=(z^2-x^2)(2\sigma T+z^2+x^2-4\sigma c).
+\]
+If an odd prime \(\ell\) divides both \(D_x,D_z\) but not \(xz(z^2-x^2)\), reducing at \(S\) gives \(2\sigma S\equiv4\sigma c-z^2-x^2\bmod\ell\). Substitute this into \(4P_x(S)\equiv0\):
+\[
+(x^2-z^2)^2-8\sigma c(x^2+z^2)+16c^2
+=\big((x+z)^2-4\sigma c\big)\big((x-z)^2-4\sigma c\big)\equiv0\bmod\ell.
+\]
+Consequently the exact elementary bound is
+\[
+\gcd(D_x,D_z)\ \mid\ \operatorname{rad}\left(
+2xz(z^2-x^2)\big((x+z)^2-4\sigma c\big)
+\big((x-z)^2-4\sigma c\big)\right). \tag{1}
+\]
+The product is nonzero: \(x,z>0\) distinct and \(c\) nonsquare, so neither squared integer can equal \(4\sigma c\). In particular for \(2\le x,z\le H\) it gives \(\gcd(D_x,D_z)\le C_c H^8\) with a fixed constant \(C_c\).
+
+Now take \(m=m(n)\) distinct compatible factors \(2\le x_i\le H\) in the same row and with common sign, assuming \(m\log H=o(n)\). The earlier conditional height theorem gives uniformly \(D_{x_i}=F^{2-o(1)}\), because \(\log H=o(n)\). The part of \(D_{x_i}\) shared with any other \(D_{x_j}\) divides \(\prod_{j\ne i}\gcd(D_{x_i},D_{x_j})\), of size at most
+\[
+(C_c H^8)^{m-1}=F^{o(1)}.
+\]
+Therefore each \(D_{x_i}\) has a prime divisor absent from every other \(D_{x_j}\). Their squareclasses in \(\mathbb Q^\times/\mathbb Q^{\times2}\) are independent. Equivalently the compositum of the real quadratic fields \(\mathbb Q(\sqrt{D_{x_i}})\) has exact degree \(2^m\) over \(\mathbb Q\), with Galois group \((\mathbb Z/2)^m\).
+
+In particular an actual prime owner \(p^h\mid2^n+3\) gives projections \(x=p,p^2,\ldots,p^h\); all have common compatible sign. If \(h^2\log p=o(n)\), the resulting \(h\) quadratic fields have degree \(2^h\) compositum, and each carries the same exact split-two class order \(n-2t\) from the projection theorem (\(t=1\) or 2 according to parity). This covers any fixed depth actual owner of polynomial height. It is a structural relation among its projections, not an exclusion of that actual square or a fixed-shift squarefreeness result.
+
+The private-prime criterion is also unconditional for individual labels whenever \(D_{x_i}>\prod_{j\ne i}\gcd(D_{x_i},D_{x_j})\), and can be certified by (1) or exact gcds.
+
+### Opposite signs and an exact finite example
+
+For general \(c\), the sign may depend on the label. If the signs at \(x,z\) are \(\sigma,-\sigma\), use \(P_z(T)=(T-\sigma z^2)^2+4\sigma c z^2\). Then
+\[
+P_z(T)-P_x(T)=(z^2+x^2)(-2\sigma T+z^2-x^2+4\sigma c).
+\]
+Outside the primes dividing \(2xz(z^2+x^2)\), a common prime of \(D_x,D_z\) forces \(2\sigma S=z^2-x^2+4\sigma c\) in the residue field. Substitution gives
+\[
+B=(z^2+x^2)^2+8\sigma c(z^2-x^2)+16c^2\equiv0.
+\]
+The integer \(B\) is strictly positive, since \((z^2+x^2)^2+16c^2\ge8c(z^2+x^2)>8c|z^2-x^2|\). Hence the pairwise gcd divides \(\operatorname{rad}(2xz(z^2+x^2)B)\), again bounded by \(C_cH^8\). The private-prime argument therefore holds with arbitrary compatible sign choices, not just a common sign.
+
+For a fully unconditional finite example, \(2^{17}+3=5^2\cdot7^2\cdot107\). The four actual factors \(x=5,7,25,49\) have squarefree discriminant parts respectively
+\[
+171872097=3\cdot193\cdot296843,\qquad
+87721953=3\cdot11\cdot83\cdot32027,\qquad
+6937953=3\cdot11\cdot210241,\qquad
+1855041=3\cdot618347.
+\]
+All indicated odd factors are distinct primes except for the displayed shared factors, and each factor's product of pairwise gcds with the other three is respectively \(27,297,297,27\). Thus these four actual projections have independent squareclasses and compositum of exact degree 16. This is an example exhibiting actual primes at depth two, not excluding them.
