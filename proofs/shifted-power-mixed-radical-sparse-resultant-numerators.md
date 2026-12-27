@@ -56,3 +56,21 @@ This is additive and modulo A equals M_last times the genuine ring evaluation λ
     (C/p)(b0−b_last 2^n/M_last) + (C b_last+b0)2^n/(p M_last)
      =(b0/p)(C+2^n/M_last),
 so Etilde(U_j)=(A/p)b0. As before choose t∈{0,1,2} to make γ_j+t a unit at both p branches. Then Etilde(U_{j,t})=(A/p)(b0+tp) has v_p=h−1 and Norm(U_{j,t})=(C^p A/c) Norm(γ_j+t) has v_p=h exactly. All p−1 cosets give distinct numerator elements. This extends the exact depth gap to ALL fixed positive odd shifts without the pure degree≤n assertion outside squarefree c, with only a bounded number of exceptional higher degree monomials. Even shifts normalize by stripping fixed powers of2 as in published mixed-radical separator theorem. No singleton exclusion.
+
+
+## 5. Exact branch residue derivative formula (all fixed odd c)
+
+The same sparse numerator gives an explicit linear-branch and ramified-branch residue formula, without algebraic p-adic approximations. Let u=(-1)^s2^k (the rational evaluation representative in §3), z=−2^n/c=1−A/c. Then λ_0,u≡a modp, where λ_0 is the Q_p root. For each basis index i=i_r, using ki=e_r+n floor(si/p), parity si−floor(si/p)≡r, and the general denominator formula, the exact rational value is
+   H_r(u)=(-1)^r 2^{e_r} z^floor(si_r/p)/M(r).
+The exponent is a nonnegative integer. Since z≡1 mod A in Z_p (indeed in Z[1/c]), H_r(u)≡Etilde(H_r)/M_last mod A. Thus the identity Etilde(U_j)=(A/p)b0 gives
+   U_j(u)/(A/p) ≡ (C/c)b0 modp.
+All divisions by A/p here take place on rational p-integral quotients; coefficients of U_j are p-integral since p∤c.
+
+Also F(u)=C(1−z^k) with 1≤k≤n<p, so v_p(F(u))=h by LTE, whereas F(λ_0)/(A/p)≡C/c modp: writing α0=λ_0^n/c^k,
+   (A/c)/(1+α0)=Σ_{j=0}^{p−1}(-α0)^j ≡p modp²
+since −α0≡1 modp and p odd. The derivative F′(u)≡−Cn/u modp is a unit. Hence Taylor at u (λ_0−u≡0 modp) gives v_p(λ_0−u)=h−1, and division by A/p yields
+   (λ_0−u)/(A/p) ≡−u/(cn) modp.
+Now Taylor U_j at u, divide by A/p, then divide F(λ_0)/(A/p), noting higher-order terms vanish modulo p because 2(h−1)>h−1. With R_j,R′_j denoting γ_j residues on P1,P2 respectively, obtain
+   R_j ≡ b0 − (u/(C n)) U′_j(u) modp,
+   R′_j ≡ −(u/(C n)) U′_j(u) modp.
+The second identity uses exact difference −j≡−b0 from the index-p coset. Rational derivatives are computed at u modulo p using denominators prime to p. Replacing U_j by U_j+t F changes the derivative by tF′ and adds t to both branch residues, confirming the explicit selection t∈{0,1,2} for exact depth gap. No multiplicative integer evaluation assertion beyond modulo A is used, and the derivative is of the actual rational polynomial in λ with its natural denominators, not of its signed binary evaluation polynomial.
