@@ -153,3 +153,30 @@ The coefficient V can be negative in both proofs; its sole uses were the exact i
 ## 5. Scope
 
 A generic actual cofactor Q=(F+s)/p² is a huge rough integer and need not have any of these representations with a small reduced-ratio parameter. These are unconditional direct exclusions of actual polynomial-height exterior square owners **within the indicated sparse exponential representations**, including growing exponents and moving polynomial-height bases. The method exploits the genuine factorial valuation at a fixed small prime, not a heuristic residue model at the exterior p. It does not show that arbitrary cofactor integers satisfy the representability hypotheses or that arbitrary isolated square owners are absent. The fixed-shift squarefree-infinitude problem remains unresolved.
+
+## 6. A support count when the entire shifted value is polynomial-smooth
+
+The same primary bound of Yu also gives an explicit variable-support consequence (no priority claim is made). Suppose F=n!/c as above and every prime factor of S=F+s is at most n^C. Then
+```
+             ω(S) ≥ (1/3−o(1)) log n/loglog n.             (10)
+```
+Indeed S is odd and all its prime factors exceed n for large n. Write S=∏_(i=1)^r q_i^{e_i}, q_i distinct and e_i>0, r=ω(S). We have (S²−1=F(F+2s)) and v₂(F+2s)=1 once F is divisible by four. Thus
+```
+       v₂(∏ q_i^(2e_i)−1)=(1+o(1))n .
+```
+If r=1, the 2-adic LTE identity gives valuation O_C(log n), a contradiction. Otherwise use the explicit simple consequence on p. 242 of Yu (1994) already cited in §4, with local prime 2, rational degree and residue degree one, number of bases r, all assigned heights H=C log n (enlarged harmlessly by 1 if needed), and exponents 2e_i. Since q_i>n and log S=O(n log n), each e_i=O(n), so the logarithm of the exponent maximum is O(log n). The displayed coefficient there gives the bound
+```
+ v₂(∏ q_i^(2e_i)−1)
+ ≤ 22000 (9.5(r+1)/√log 2)^(2(r+1))
+          H^r log(10r max(H,1)) · O(log n).
+```
+The factor 2^1−1 is one. All constants in the O(log n) exponent bound are fixed, independent of r. If r≤(1/3−ε)log n/loglog n for some fixed ε>0, the logarithm of this upper bound is at most
+```
+  2(r+1)log(r+1)+r loglog n
+            +O_C(r+1)+O(loglog n+loglog(3r))
+       ≤ 3r loglog n + o(log n)
+       ≤ (1−3ε+o(1))log n.
+```
+This contradicts the matching lower log valuation (1+o(1))log n. Since ε is arbitrary, (10) follows.
+
+In particular an actual p² owner with polynomial-height p and a wholly polynomial-smooth cofactor Q has at least (1/3−o(1))log n/loglog n distinct cofactor primes (subtracting at most the selected p changes the count by one). This is not a claim that all such smooth values are impossible; it strengthens the bounded-support special case of (4).
