@@ -189,3 +189,15 @@ One can also count >=c eta log X distinct outputs in such a dyad, with absolute 
 This density transfer is a true improvement on the former full-repeated-part profile: the input uses radical deficit, and the output is guaranteed near-quadratic rather than linear because a repeated input prime as well as a huge simple prime can provide the failing companion. It remains a profile implication, not an unconditional lower bound on squarefree factorial rows.
 
 Counting distinct output contacts (m,p) gives at least Ω(η X^(1/3)) contacts: a reflected contact fixes its input n uniquely, and an endpoint contact has O(X^(2/3)) input preimages. If each output row has at most K such factors, this gives Ω(η X^(1/3)/K) distinct output rows; otherwise some row has more than K.
+
+### Extension 6: harmonic numerator cap without an assumed owner-height bound
+
+On any odd input row n where all repeated prime factors have both actual companions square, the reflection congruence implies that every repeated prime divides the reduced numerator of H_n−w_s. All these primes exceed n, so their product divides that numerator. Its absolute value is at most |H_n−w_s| lcm(1,...,n); the prime number theorem gives
+
+    log rad(repeated part) <= (1+o(1))n.
+
+This consequently holds on density-one odd input rows under the eventual simple-factor floor >n^A, A>2, of Extension 2, without supposing any bound on repeated owner heights. If, in addition, all multiplicities are bounded by a fixed integer E, then the true radical deficit satisfies log D_n <= (E−1+o(1))n on those rows. In particular a single depth-two owner p satisfies log p <= (1+o(1))n there.
+
+This gives an unconditional exclusion of another eventual profile: uniformly bounded exponents e<=E in S_n, with every simple factor at least exp((2(E−1)+epsilon)n) for fixed epsilon>0. Indeed the bound implies the required eventual polynomial simple-factor floor; choose consecutive good odd rows n,n+2 as above. For each, C_n<=D_n and E_n is O(log n exp(−(2(E−1)+epsilon)n)) by the size bound on S_n. The product in (E2) is then exp(−epsilon n+o(n)), impossible. For plus the floor must also hold on even output rows, and for minus odd rows suffice. This is still a profile exclusion, not an unconditional upper bound on generic repeated owner heights.
+
+Separately, without any eventual-profile hypothesis, a repeated prime p>exp((1+epsilon)n) on an odd row cannot have both companions square for all sufficiently large n. Otherwise it would divide the same harmonic numerator, which is smaller than p. At least one actual companion therefore has exact valuation one at p. For this high-owner transfer the output index m is asymptotic to p, since it is p−1−n or the signed endpoint.
