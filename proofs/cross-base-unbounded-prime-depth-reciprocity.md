@@ -179,3 +179,59 @@ Fix one sufficiently large prime r_0 in this compatible class larger than every 
 ## Scope
 
 For a=2 and any fixed b≥2, either 2^n±b has an odd prime recurring to arbitrarily high powers, or the **reciprocal base-b family** b^m±2 has infinitely many distinct primes with arbitrarily high exact recurrence. There is no hypothesis that the original translating integer or the bases are coprime. This is a dichotomy between two genuinely different bases, rather than a proof that the first alternative always holds. It does not settle whether either fixed family has infinitely many entirely squarefree values, and neither of the two fixed-shift property P cases of Erdős #1102 is claimed solved.
+
+## 7. The finite-unbounded-prime strengthening
+
+The hypothesis of Theorem 1 can be weakened further. This section gives the following unconditional assertion, including the quantitative conclusion of §4.
+
+**Theorem 2.** Suppose the set U of odd unbounded contact primes for a^n+εb is finite, not necessarily empty. Then there are infinitely many distinct odd primes p outside U that are unbounded contact primes for b^m+εa, all with p∤ab and s_a(p)>s_b(p). Each recurs at every exact depth h≥s_b(p). Their count up to X is ≫_{a,b} log_2 X⋅log_3 X/log_5 X, with the implicit constants now allowed to depend on the finite set U and the fixed avoidance class below. The corresponding nested simultaneous exact-depth-one-or-higher banks on prime reciprocal exponents persist. Consequently, for every a,b≥2 and either sign, **at least one of the two reciprocal fixed families has infinitely many distinct odd unbounded contact primes**. This is stronger than saying that at least one has an unbounded contact prime.
+
+For every odd p|F_r outside U, the depth comparison (1)–(2) of §1 remains valid: if s_b≥s_a at the tame inverse contact, p would belong to U. Let S now denote the odd primes p outside U with s_a>s_b and a reciprocal tame contact. They all have the arbitrary exact-depth recurrence of §1. We first suppose S finite and derive a contradiction.
+
+### Stabilizing the entire finite exceptional support
+
+Let D be any positive modulus and z a reduced residue class modulo D. Choose a sufficiently large PRIME r_0 in this class, larger than every prime in U∪{2}. For each p∈U∪{2} not dividing a, write t_p=v_p(F_{r_0}) (possibly zero), and adjoin the modulus ord_{p^{t_p+1}}(a) to D. If p|a, all F_r are already units there. The lcm of these moduli and D defines a refinement r≡r_0 which is still reduced: each order divides p^{t_p}(p−1), and the prime r_0 is larger than p. The valuations of F_r at U∪{2} are now fixed exactly as those of F_{r_0}. Hence the contribution C of these finitely many primes is bounded on this refinement.
+
+For every odd prime r in the refined class, every odd p|F_r outside U with r∤d_a(p) belongs to S (use the odd inverse of −r as in §2). Such a prime has its fixed exact valuation s_b(p). Hence the product
+
+    A_r = C ⋅ ∏_{p∈S, p|F_r}p^{s_b(p)}
+
+is bounded in this refinement, since S is being assumed finite. The remaining prime factors are all 1 mod r, so A_r≡F_r≡A=ab+ε mod r. Dirichlet gives infinitely many unbounded prime r in the refinement, forcing A_r=A for all sufficiently large such r. This holds for every initial reduced class D,z and every sufficiently large prime r_0 in it; in particular the valuation at each p∈U∪{2} in F_{r_0} must equal its valuation in A, since that valuation was stabilized exactly.
+
+### Divisibility contradiction
+
+For any odd p|A, put d=d_a(p). For every reduced z mod d, use the preceding stabilization with D=d and this z. Equality A_r=A implies p|F_r for all sufficiently large primes r in the refinement; also p|F_1. Thus r≡1 mod d, and hence z=1. This proves d≤2 for every odd p|A, including those in U.
+
+If an odd p|A is outside U, the depth inequality (1)–(2) at F_1 gives p^{v_p(A)+1}|a²−1. If instead p∈U, write t=v_p(A). Choose a sufficiently large odd prime r_0≡−1 mod p, larger than every prime in U∪{2}, and stabilize as above with this r_0. Equality forces v_p(F_{r_0})=t. Since d≤2, p|a²−1. From F_{r_0}−F_1=ab(a^{r_0−1}−1), using p∤ab, odd r_0 and r_0 not 1 mod p, LTE gives
+
+    v_p(F_{r_0}−F_1)=v_p(a²−1).
+
+Both terms on the left have valuation t, so p^t|a²−1. Notice that this step does not assume p is Wieferich to a, and it applies also at d=1.
+
+If A is even, ab is odd. Put t=v_2(A) and choose a sufficiently large prime r_0≡3 mod 4. Stabilization gives v_2(F_{r_0})=t. The difference F_{r_0}−F_1 has valuation v_2(a²−1), because (r_0−1)/2 is odd. Since both F values have exact depth t, their difference has valuation at least t+1. Thus 2^{t+1}|a²−1. Combining these facts gives
+
+    A | a²−1.
+
+Exactly as in §2, for the plus sign this would require ab+1|a+b, impossible. For the minus sign it would require ab−1|a−b, forcing a=b. In that diagonal minus case, however, the original family equals a(a^{n−1}−1); every odd p∤a is an unbounded contact prime by taking n≡1 mod ord_{p^h}(a) for every depth h. This contradicts finiteness of U. We have reached a contradiction in every case, proving S infinite. This is the asserted strengthening of Theorem 1. If both reciprocal families had only finitely many unbounded contact primes, applying it to the first would contradict finiteness for the second; hence at least one must have infinitely many.
+
+### Uniform avoidance and quantitative bound with finite U
+
+We next choose a fixed reduced prime class on which the supported product cannot equal A, allowing us to repeat the quantitative and nested-bank proofs. The following alternatives exhaust the possibilities when U is finite.
+
+* If there is an odd p_0|A with d_a(p_0)>2, choose a large prime r_0 in a reduced class not 1 mod this order (e.g. −1 mod d_a). Include that order in the modulus and stabilize U∪{2} at r_0 as above. Then p_0 never divides F_r in this class, so its supported product cannot equal A.
+* Otherwise all odd p|A have d_a≤2. Those outside U satisfy p^{v_p(A)+1}|a²−1. If some p∈U dividing A has v_p(a²−1)<t=v_p(A), choose large prime r_0≡−1 mod p. Its F_{r_0}−F_1 has valuation v_p(a²−1)<t by the same LTE calculation, so v_p(F_{r_0}) differs from t. Stabilize U∪{2}; then the supported product cannot equal A because its p-valuation differs.
+* If neither of these alternatives holds, the odd part of A divides a²−1. If A is even and v_2(a²−1)<t=v_2(A), choose large prime r_0≡3 mod 4; its difference F_{r_0}−F_1 has valuation strictly less than t, so v_2(F_{r_0}) differs from t. Stabilizing U∪{2} again creates the required avoidance class.
+
+If none applies, A|a²−1, which has already been shown impossible (minus diagonal incompatible with finite U). Thus we have a fixed reduced class r≡r_0 mod D_0 with U and 2 valuations stabilized, and an avoidance prime/valuation ensuring that the supported product cannot equal A.
+
+For prime r in this class define the variable contact product
+
+    V_r= ∏_{p odd, p∉U, p|F_r, r∤d_a(p)}p^{s_b(p)}.
+
+Its primes all lie in S. If C is the fixed contribution of U∪{2}, then C V_r≡A mod r but C V_r≠A for all prime r in the class. Hence C V_r≥A+r for r>A, and log V_r≥log r−O(1). This argument also holds in every reduced refinement of the class.
+
+Finally a,b are multiplicatively independent under finite U, just as under empty U: if a=g^u,b=g^v, any odd p|F_r outside U must have s_a>s_b, and LTE forces p|u. Thus all inverse factors outside U are in a finite set with fixed depths. Stabilize the U∪{2} valuations at one sufficiently large prime r_0; along all primes in the resulting reduced class F_r would then be bounded, contradiction. The depth-sensitive rank-two estimate (9) is therefore valid for every p in the variable contact product. The proof of §4 with these V_r is unchanged: discard high order rows at d>sqrt(T) when Z_T is small, apply Brun–Titchmarsh to remaining reduced prime contact classes, weigh by s_b logp, and apply (9) modulo p^{s_b}. This yields (7) for S outside U, with the fixed-U constants described in Theorem 2.
+
+Likewise the induction of §3 is unchanged: every reduced refinement of this avoidance class contains infinitely many new distinct p in V_r since otherwise the product is bounded. Enlarge the class by each selected d_a, retain reduction, and at each finite stage invert −r at all d_a and p coordinates. This gives simultaneous exact-depth s_b(p) factors at infinitely many prime reciprocal exponents, as in §3. As before, any prescribed reduced reciprocal class v mod N compatible with r≡−v^{-1} mod N and this fixed avoidance class can be retained; no assertion is made for conflicting classes or arbitrary simultaneous larger-depth lifts.
+
+The finite-U argument does not claim a positive prime density of either contact set, or that the first family always has an unbounded prime. It does not decide the existence of infinitely many wholly squarefree terms for either fixed family.
