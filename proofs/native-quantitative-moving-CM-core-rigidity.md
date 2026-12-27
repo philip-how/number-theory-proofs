@@ -120,3 +120,19 @@ A second improvement uses the powerful part U=N/rad(N). If U tends to infinity, 
     ≤ (1−ε) log log U.                                     (9)
 ```
 Indeed the scaled matrix has torsion exponent R times its largest unscaled nonzero Smith invariant d_max (or torsion exponent 1 in rank zero). If an anchor were torsion, N would divide R d_max, hence U divides d_max by the squarefreeness of R. Hadamard gives log d_max≤(S+k+1)log(C_0(J+k+1)). Formula (3) together with (9) gives S≪(log U)^{1−ε/2}, and log J,k=O(log log U). The upper bound is therefore o(log U), contradiction. The required bad-prime estimate again follows since U≤N. This version dispenses with the length budget for coefficient-coordinate expansions. At bounded relative rank the discriminant allowance is λ<1/(2r_0) relative to log U, with nonzero margin for k. Both improvements are still structural necessary conditions on principalization, not exclusions of actual rational square divisors.
+
+### Direct algebraic-coefficient improvement (no conductor-coordinate loss)
+
+The Dvornicich–Zannier form of the torsion budget in the companion note allows the still stronger sufficient condition
+```
+  k log 9 + 2r log Δ + 10r log(2r)
+     ≤ (1−ε) log log N.                                    (10)
+```
+This is (9) with N rather than its powerful part, for arbitrary ranks. In particular the bounded-r threshold is now λ<1/(2r_0) relative to log N.
+
+Write a=[A:Q]. Partition the original norm-identity list directly into minimal zero sums with coefficients in F, before rational-coordinate expansion. Dvornicich–Zannier's rank bound and reduced-exponent bound give a common multiplier R with R/rad(R)|2a and log R≪a+sqrt(a L' log(2+a L')), where L'≤S²+3^k. This is proved explicitly in the [companion torsion note](native-CJ-torsion-budget.md), §5. There is no extra coefficient root generator w, so the unscaled matrix has at most S+k generators and row norms ≤4+2k. Consequently
+```
+ log exp(T_tors) ≪ a+sqrt(a (S²+3^k) log(2+a(S²+3^k)))
+                    +(S+k)log(4+2k).
+```
+As before a≤D=O(log(2Δ))=O(log log N), while (3) and (10) imply S≪(log N)^{1−ε/2}; the latter upper bound also dominates 3^{k/2}. The displayed right side is o(log N) uniformly. Torsion specialization over F composed with the finite cyclotomic specialization field annihilates precisely those minimal sublists because their actual coefficients in F are preserved. No other step uses the coefficient-coordinate expansion. The same scalar-unit and native valuation analysis applies. This removes the 1/(2r) discriminant cost of (7) without any restriction on the abelian conductor.
