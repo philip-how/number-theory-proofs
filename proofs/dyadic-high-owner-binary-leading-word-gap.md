@@ -203,3 +203,64 @@ $$
 |p-a2^h|\ge C_{e,k,c}\,p^{1/(k+2)}
 $$
 eventually, with a positive constant depending only on those fixed parameters: the first candidate exponent in (9) is $e/(k+1)-o(1)>1/(k+2)$, and the second is the stated power times a constant. More generally (9) remains an explicit inequality for growing k and moving a whenever its displayed hypotheses hold. Unlike the first radius in §1 it has no dependence on the remainder b, so it applies even arbitrarily close to an integer resonance of $n/h$. These are restrictions on actual owner heights and binary structure, including arbitrary cofactor support and all fixed odd shifts, not a proof that all owners satisfy a forbidden neighborhood.
+
+## Appendix III: rational binary anchors
+
+The same argument works uniformly for rational leading words, so it is not restricted to the integer grid \(p\approx a2^h\). Fix an odd nonzero shift \(c\). Keep \(n,h,e,B,k,b,D,D_1,s,t,M=e+k\) as in the preceding sections, with \(s=M+1,\ t=h-b\). Let \(a,d\) be coprime positive odd integers less than the odd prime \(p\), and write
+\[
+ dp=aB+v,\qquad v\ne0.
+\]
+In particular \(v\) is odd, \(\gcd(v,ad)=1\), and suppose
+\[
+ \frac{|v|}{aB}\le\frac1{4s},\qquad
+ 4|c|d^e a^k2^{-eh}<1,\qquad
+ B>d(D+|c|+e+2)^{M+2}.                                  \tag{11}
+\]
+Then any actual owner \(p^e\mid2^n+c\) must satisfy
+\[
+ a2^t\le 4D_1d^e|v|^{k+1}.                              \tag{12}
+\]
+Even without the last condition of (11), if \(a>D\) the first two conditions suffice for (12).
+
+To prove this, suppose (12) fails. The two Taylor error terms in §1 acquire the common factor \(d^e\). With \(J=a^M\), the same strict error bound gives the integer equality \(JQ=d^eQ_*\). Multiplying by \((aB+v)^e\) and canceling \(d^e\) gives exactly
+\[
+ (aB+v)^e Q_* = J(2^n+c).
+\]
+The polynomial cancellation in §1 therefore gives \(v^{k+1}\mid cJ\), and coprimality gives \(v^{k+1}\mid c\). Reducing \(JQ=d^eQ_*\) modulo \(a\) gives \(a\mid D\), since \(d, v,2\) are units modulo \(a\). This already contradicts \(a>D\). As before the displayed product equality modulo \(B\) gives
+\[
+ c a^M\equiv (-1)^kD 2^b v^M\pmod B.
+\]
+Parity forces \(b=0\), and the last condition of (11) lifts this to equality in the integers. Since \(p\mid2^n+c\) and \(aB\equiv-v\pmod p\), we also have \(ca^M\equiv-(-v)^M\pmod p\). Here \(|v|\le |c|\), \(a\le D\), and \(p\ge(B-|c|)/d>|c|D^M+|c|^M\) by (11), so the second congruence lifts exactly too. Thus \(D=(-1)^{e+1}\), which is impossible except \(e\) odd, \(k=0\), \(a=1\), \(n=eh\), \(c=v^e\). In that exceptional algebraic case,
+\[
+ 2^n+c=(dp-v)^e+v^e\equiv e d p(-v)^{e-1}\pmod{p^2}.
+\]
+Its valuation is one since \(d<p\), \(p>e|v|\) by (11), and \(p\nmid v\). This contradiction proves (12).
+
+There is again a resonance-independent gap. In addition to (11) assume
+\[
+ p>|c|(4D_1d^e|c|)^s+|c|^s.                             \tag{13}
+\]
+Then
+\[
+ |dp-a2^h|\ge \min\left\{
+ \left(\frac{p^e}{8|c|D_1d^e a^M}\right)^{1/(k+1)},
+ \left(\frac{p}{2^{s+1}d^{e-1}}\right)^{1/(k+2)}
+ \right\}.                                               \tag{14}
+\]
+Indeed the integer
+\[
+ Z=ca^s2^t+\sum_{j=0}^{e-1}\binom{s}{j}(dp)^j(-v)^{s-j}
+\]
+is zero modulo \(p^e\). If \(Z=0\) then \(v^{k+2}\mid c\) by coprimality. By (12), \(a2^t\le4D_1d^e|c|\), hence \(a^s2^t\le(4D_1d^e|c|)^s\). The first-power congruence \(ca^s2^t+(-v)^s\equiv0\pmod p\) contradicts (13), since the sum is odd, nonzero and of absolute value less than \(p\). Thus \(|Z|\ge p^e\). The first Taylor condition ensures \(|v|<dp\), so each monomial in the sum has absolute value at most \((dp)^{e-1}|v|^{k+2}\) apart from its binomial coefficient. By (12),
+\[
+ p^e\le 4|c|D_1d^e a^M |v|^{k+1}
+              +2^s (dp)^{e-1}|v|^{k+2}.
+\]
+At least one summand is at least \(p^e/2\), giving (14).
+
+For example, for fixed \(e,k,c\), suppose \(e+k\le n/h<e+k+1\) and \(h\to\infty\), and let the odd coprime rational anchor \(a/d\) have \(a,d=p^{o(1)}\). At primes satisfying the indicated relative-neighborhood condition, \(h=(1+o(1))\log_2p\), so (11), (13) hold eventually. Dividing (14) by \(d\) yields
+\[
+ \left|p-\frac ad 2^h\right|\ge p^{1/(k+2)-o(1)} .
+\]
+For fixed \(a,d\) the right-hand side can be replaced by a positive constant depending on \(e,k,c,a,d\) times \(p^{1/(k+2)}\). This is a direct unconditional restriction on the actual prime-power owner, with unrestricted quotient. It does not imply that every owner is close to a rational binary anchor of small numerator and denominator.
+
