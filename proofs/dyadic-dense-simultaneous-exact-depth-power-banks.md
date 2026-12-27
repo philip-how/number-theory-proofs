@@ -202,3 +202,112 @@ For the upper bound, at any odd prime \(p\) which divides \(n\) and one of \(2^n
 to \(\log n\), where \(p_j\) is the \(j\)-th prime number in increasing order (with no ordinariness restriction). Explicitly \(p_j\ge j+1\), and Stirling's estimate for \(\log(M!)\) suffices. Since \(n\le N\), rearranging gives \(M\le(1/(k_-+k_+)+o(1))\log N/\log\log N\). The trivial case of bounded \(M\) satisfies the same bound. This proves (4).
 
 The restriction \(p\mid n\) is essential to this optimality claim; no corresponding upper bound is asserted for all possible square owners of the two exponentially large values. In particular (4) does not concern good squarefree rows. The original ordinary-depth assertion in §§1–5 is still conditional on its named density input; this unconditional theorem concerns excess over possibly larger native depths.
+
+
+## 7. Sparse tame least common multiples and sharp ordinary absolute-depth asymptotics
+
+The following independent elementary observation simplifies the lower bound in §6 and strengthens the named-input ordinary result in §§1–5 to a sharp asymptotic. The least-common-multiple estimate itself is unconditional.
+
+Put
+\[
+ \Lambda(X)=\operatorname{lcm}\{p-1:p\le X,\ p\text{ prime}\}.
+\]
+Then
+\[
+                       \log\Lambda(X)
+                  \ll \frac{X(1+\log\log X)}{\log X}=o(X).       \tag{7}
+\]
+In particular the least common multiple of any collection of odd parts of orders \(d_p\) with \(p\le X\) has sublinear logarithmic height.
+
+To prove (7), separate prime powers \(q^a\), \(a\ge2\), which may divide \(\Lambda(X)\). Their total possible contribution is bounded by
+\[
+       \sum_{2\le a\le\log_2 X}\ \sum_{q\le X^{1/a}}\log q
+       \ll \sqrt X+X^{1/3}\log X=o(X)
+\]
+by the Chebyshev estimate, and in fact is smaller than the right side of (7). For the exponent-one contributions from primes \(q\le X/(\log X)^2\) the same estimate gives \(O(X/(\log X)^2)\). Each remaining prime \(q>X/(\log X)^2\) dividing some \(p-1\), \(p\le X\) prime, yields \(p=j q+1\) for a positive integer \(j\le(\log X)^2\). Apply the uniform two-linear-form Selberg pair bound proved in [Simultaneous native prime cutoffs across all dyadic colors, §5](dyadic-all-color-native-prime-cutoffs.md) to \(r=q\), \(m=j\), \(T=X/j\). It bounds each count by
+\[
+ \ll \frac{X}{j(\log X)^2}
+              \prod_{\substack{\ell\mid j\\\ell>2}}\frac{\ell-1}{\ell-2}
+       + X^{1/10}(1+\log X)^5,
+\]
+uniformly in this range since \(\log(X/j)\asymp\log X\); the odd \(j\) case costs at most the prime \(q=2\), irrelevant here. The weighted singular-factor sum satisfies
+\[
+ \sum_{j\le J}\frac1j\prod_{\substack{\ell\mid j\\\ell>2}}
+                          \frac{\ell-1}{\ell-2}
+ \ll 1+\log J.
+\]
+Indeed expand the product as \(\sum_{d\mid j}u(d)\), with \(u\) multiplicative supported on squarefree odd integers, \(u(\ell)=1/(\ell-2)\), then sum over divisors using \(\sum_d u(d)/d<\infty\). Taking \(J=(\log X)^2\) yields \(O(X(1+\log\log X)/(\log X)^2)\) possible pairs, and hence at most that many distinct large primes \(q\). Their total logarithmic weight is bounded by this count times \(\log X\); the polylogarithmically many error bounds are negligible. This proves (7), using no order-density or Wieferich result.
+
+### 7.1. Sharp ordinary absolute-depth result under the named input
+
+For fixed \(h_-,h_+\ge2\), define
+\[
+ \begin{split}
+ O_-(n;h_-)&=\#\{p\mid n:p\text{ odd ordinary prime},
+                             \ v_p(2^n-1)=h_-\},\\
+ O_+(n;h_+)&=\#\{p\mid n:p\text{ odd ordinary prime},
+                             \ v_p(2^n+1)=h_+\}.
+ \end{split}
+\]
+Then, under the same named input (A) as in §1 (no GRH),
+\[
+ \max_{1\le n\le N}\min\{O_-(n;h_-),O_+(n;h_+)\}
+         \sim \frac{1}{h_-+h_+-2}\frac{\log N}{\log\log N}.      \tag{8}
+\]
+
+Indeed §3 supplies, for every sufficiently large \(X\), two distinct colors \(e_-<e_+\) each with \(M=\lfloor c\pi(X)\rfloor\) ordinary primes in \((\sqrt X,X]\), for a fixed \(c>0\) depending only on the margin in (A) (e.g. \(c=1/4000\) under the cited Ogarko numerical bound). Use exactly \(M\) primes per sign and (2), assigning all depths \(h_-\) on the lower bank and \(h_+\) on the upper bank. Its tame odd least common multiple divides \(\Lambda(X)\); the two-power exponent stays bounded because the two chosen colors are among a fixed finite menu. Consequently, with (7) and \(M\sim c X/\log X\),
+\[
+ \log n
+ \le O(1)+\log\Lambda(X)+(h_-+h_+-2)M\log X
+ \le \big(c(h_-+h_+-2)+o(1)\big)X .
+\]
+For any fixed \(\epsilon>0\) take \(X=(1-\epsilon)\log N/[c(h_-+h_+-2)]\). The bound gives \(n\le N\) for all sufficiently large \(N\), with both bank counts at least
+\[
+      \left(\frac{1-\epsilon}{h_-+h_+-2}-o(1)\right)
+                        \frac{\log N}{\log\log N}.
+\]
+Letting \(\epsilon\downarrow0\) proves the lower limit in (8). The upper limit follows from the last argument of §6: the two sign banks are disjoint, and ordinariness gives \(v_p(n)=h_\pm-1\) at their selected primes by LTE. Thus \(M\) primes on each side force \(\log n\ge(h_-+h_+-2)M(1-o(1))\log M\). This proves (8). In particular exact absolute depth 2 in both signs has the sharp coefficient \(1/2\), under the named ordinary-density input, for the primes dividing the exponent.
+
+### 7.2. Alternative elementary proof of the unconditional relative theorem
+
+The same sparse least-common-multiple estimate also proves (4) directly, without the finite odd Kummer supply of §6. Choose any fixed \(0<c<1/4\), then pick \(M=\lfloor c\pi(X)\rfloor\) primes \(p>\sqrt X\) in each of the residue classes \(p\equiv7,3\bmod8\), which have colors 0 and 1. Existence follows just from the PNT in those fixed progressions. No ordinariness is required. Use the formula of §4 with \(h_p-1\) replaced by the fixed positive excess \(k_-\) or \(k_+\); all corrections are nonnegative because \(p^2>X\). LTE gives exact depth \(s_p+k_\pm\) in the corresponding sign, as before. The tame odd least common multiple divides \(\Lambda(X)\), so now
+\[
+ \log n\le \log\Lambda(X)+(k_-+k_+)M\log X
+         \le \big(c(k_-+k_+)+o(1)\big)X.
+\]
+The choice \(X=(1-\epsilon)\log N/[c(k_-+k_+)]\) gives the lower limit \(1/(k_-+k_+)\) exactly as above. Combined with the upper bound in §6, this is an independent proof of (4). Both proofs emphasize different aspects: §6 gives arbitrarily rich supplies of small tame odd order parts relative to a prescribed tame height; (7) exploits the sparsity of large prime factors in the least common multiple of all shifted primes.
+
+In both (4) and (8) the upper bound is deliberately restricted to selected prime divisors of the exponent. No upper bound is claimed for all square owners of the dyadic values, and neither theorem proves squarefree infinitude.
+
+
+### 7.3. Any fixed finite set of dyadic colors, unconditionally
+
+Let \(\mathcal E\) be any nonempty finite set of nonnegative integers. On the common **odd** positive exponent \(n\), put
+\[
+ F_0(n)=2^n-1,\qquad
+ F_e(n)=2^{2^{e-1}n}+1\quad(e\ge1).
+\]
+For each \(e\in\mathcal E\) prescribe a positive excess \(k_e\), and count
+\[
+ A_e(n;k_e)=\#\{p\mid n:p\text{ odd prime},
+                              \ v_p(F_e(n))=s_p+k_e\}.
+\]
+Then unconditionally the sharp simultaneous asymptotic is
+\[
+ \max_{\substack{1\le n\le N\\ n\ {\rm odd}}}
+                 \min_{e\in\mathcal E} A_e(n;k_e)
+ \ \sim\ \frac{1}{\sum_{e\in\mathcal E}k_e}
+                       \frac{\log N}{\log\log N}.                \tag{9}
+\]
+For odd \(n\), the odd primes dividing \(F_e(n)\) have exactly color \(e\): for \(e=0\) this follows from \(d_p\mid n\); for \(e\ge1\) divisibility of \(2^{2^{e-1}n}+1\) means that the exponent is an odd multiple of \(d_p/2\), hence \(v_2(d_p)=e\) and \(u_p\mid n\). Conversely these order conditions ensure the divisibility. Thus the sets for distinct colors are disjoint, and LTE gives \(v_p(F_e(n))=s_p+v_p(n)\) in each.
+
+Each fixed color has a positive unconditional density in (1). Choose \(c>0\) smaller than the least of these finitely many densities, and for every large \(X\) select \(M=\lfloor c\pi(X)\rfloor\) primes \(p>\sqrt X\) of each color. With \(L=\operatorname{lcm}_p u_p\), the odd integer
+\[
+                  n=L\prod_{p}p^{\,k_{e_p}-v_p(L)}
+\]
+has the prescribed exact excess at all selected primes, since \(v_p(L)\le1\) and it contains every odd order part. By (7),
+\[
+        \log n\le\log\Lambda(X)+M\left(\sum_{e\in\mathcal E}k_e\right)\log X
+             \le\left(c\sum_{e\in\mathcal E}k_e+o(1)\right)X.
+\]
+As before choosing \(X=(1-\epsilon)\log N/[c\sum k_e]\) proves the lower limit of (9). Conversely \(M\) counted distinct primes in every color contribute at least \((\sum_e k_e)(1-o(1))M\log M\) to \(\log n\), by the exact valuations and distinct color sets. This proves the upper limit and (9). The arbitrary finite menu is fixed before \(N\) grows; no uniform assertion for a growing menu size is used. This is still a bank of square owners restricted to primes dividing an exponent, not a squarefree-row statement.
