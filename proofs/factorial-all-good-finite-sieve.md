@@ -517,3 +517,15 @@ GMP-ECM with B1=50,000,000 found the 33-digit prime `320730324009048504879535126
 ### Additional isolated row 113 (24 December 2026, 04:37 UTC)
 
 GMP-ECM with B1=100,000,000 found the 42-digit prime `672265418977635664456062245231910283268587` at step 2 of fresh curve 14 (sigma 2959058044), leaving the 76-digit prime cofactor `1018154586902060943168121249615127811090576044339563241638099809533656898893`. Their exact product equals the previous 117-digit composite residual. The complete row has 19 distinct prime factors. The [static isolated ECPP verifier](../checks/factorial-c138639817875610655890691436317-isolated-113-ecpp.gp) verifies the exact row, five stored primality certificates (including both new factors), and permanent internal-prime clearance under PARI/GP 2.17.2. SHA-256 `6aeba22ae573a8cfbf3b2042cb091906c385b00c93f3faab4ba76dece0bbb428`. The consecutive prefix remains 107 because row 108 is unresolved; row 113 is the tenth separately certified later row, not an extension of the consecutive prefix.
+
+
+### Extension to 109 consecutive exact squarefree factorial rows (27 December 2026)
+
+The general number field sieve split the 135-digit remaining composite at row 108 after 55,388,263 raw relations, 40,500,110 unique relations, a 7,293,540-row purge, and merging to 1,636,287 rows with 198,308,491 nonzero entries. Block Wiedemann produced 64 independently checked kernel vectors; quadratic characters left 26 nonzero dependencies. The first four square-root dependencies gave the distinct prime factors
+
+```
+140813753820618408097523737658431435652709826162492681
+4355559721636938040901341986093838419653954757856829081145607085814674297895236227
+```
+
+Their product exactly equals the original 135-digit residual. Along with the known prime 7698311267 and the 16 smaller factors, these complete row 108; the row had 19 distinct prime factors. The [isolated row-108 static ECPP checker](../checks/factorial-c138639817875610655890691436317-isolated-108-ecpp.gp), SHA-256 `dc84162d3b885f5856f07234d50bcd3cbd9d06a722dd0b164d39262664bbbac8`, independently verifies that row. Row 109 was already certified. The [109-row static PARI/GP ECPP checker](../checks/factorial-c138639817875610655890691436317-rows-109-ecpp.gp), SHA-256 `78bcd78a6ec09d5e7e331ca1f1331f22c86f6e5b450cb9db9b8dc3818288b27c`, verifies all 109 exact row products and factor distinctness, 413 distinct row primes, 316 stored primality certificates, and permanent internal-prime clearance. Both exact Python products and PARI/GP 2.17.2 certificate validation passed; the committed checkers were read back byte-for-byte. The unchanged shift is 138639817875610655890691436317. Row 110 is now the first unresolved index; its remaining 135-digit composite is `479455854387237372148181635331217923984320265369029329605338661909561859136828346483846132835854967699947379411628376040139011802924703`. Separate certified rows 111, 112, 113, 115, 126, 134, 145, 153 and 156 do not extend the consecutive prefix. This is an exact finite certificate, not an infinitude or global record claim.
