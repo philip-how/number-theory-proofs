@@ -127,3 +127,67 @@ Thus \(\Delta_b>2/3\) as claimed. Ogarko's cited v2 preprint states a lower rela
 For an ordinary prime \(p\nmid2b\), put \(d=\operatorname{ord}_p(2)\). Since \(v_p(2^d-1)=1\), the order of 2 modulo \(p^h\) is \(dp^{h-1}\). If \(2^n\equiv \epsilon b\bmod p\) for a sign \(\epsilon=\pm1\), the successive shifts by the preceding lifted order step through all \(p\) possible lifts of the residue at each next depth. Exactly one lift of the exponent class modulo \(dp^h\) realizes divisibility by \(p^{h+1}\), and the other \(p-1\) classes have exact valuation \(h\). All these classes contain infinitely many positive exponents. Consequently every prime in the intersection supplies the advertised recurrent square contacts (and all chosen exact depths for the sign in contact).
 
 Every positive odd \(c>1\) equals \(b^k\) with \(b>1\) primitive in the above sense. The tame inclusion \(b\bmod p\in\langle 2,-1\rangle\) transfers to \(c\); thus the same ordinary-prime set gives the result for \(c\), with possibly a different sign. For \(c=1\) the joint contact condition holds at every odd prime, so the ordinary density input alone applies. Choosing one of the two sign subfamilies gives infinitely many primes for a fixed sign (indeed positive upper relative prime density for at least one sign). No statement here asserts the density exists for a particular sign of ordinary contact or that all sufficiently large primes are ordinary.
+
+
+## 8. Weighted ordinary-prime input gives both individual signs for every fixed shift
+
+The joint lower bound above suffices with the natural-density ordinary-prime input. The stronger **weight \((\log p)/p\)** lower relative density \(>0.4745826489\) claimed in the same [Ogarko v2 preprint](https://arxiv.org/abs/2612.36233v2) gives a stronger conditional result: for every fixed positive odd \(c\), **each sign separately** admits a set of ordinary square-contact primes of positive lower weighted relative prime density. For positive even powers of a primitive odd base, one and the same set of primes of positive lower weighted relative prime density works for both signs and for every even power of that base. In particular this conclusion is not merely a choice between the signs. As above, the result is conditional on the cited GRH and the named preprint input, except that the \(c=1\) tame density does not require GRH.
+
+Here the weighted relative prime count of a set \(S\) means
+\[
+ W_S(X)=\frac{\sum_{p\le X,\ p\in S}(\log p)/p}
+                   {\sum_{p\le X}(\log p)/p}.
+\]
+Whenever \(S\) has relative prime density \(\delta\) in the ordinary sense, partial summation of its prime-counting function \(\pi_S(X)=(\delta+o(1))\pi(X)\) gives \(W_S(X)\to\delta\); the denominator is \((1+o(1))\log X\) by the prime number theorem. Thus the natural-density tame computations below apply to this weight. A positive lower weighted relative density yields infinitely many actual primes and positive upper ordinary relative density, but we do not infer positive lower ordinary relative density from the weighted statement.
+
+For a primitive odd \(b>1\) keep the notation \(t,B_t,D_{\rm odd}\) above and put \(\sigma_t=(-1)^{(t-1)/2}\). For a prescribed sign target \(\epsilon b\), \(\epsilon=\pm1\), the odd-local contact is unchanged. At the prime 2, the cases \(p\equiv3,5\bmod8\) give whole 2-primary generation, of total mass \(1/2\). At \(p\equiv7\bmod8\), of mass \(1/4\), the 2-primary order of 2 is trivial; for the positive target the conditional contact probability is \((1+\sigma_t B_t)/2\), and for the negative target it is \((1-\sigma_t B_t)/2\). This uses the exact quadratic character compatibility in §4 and that \(-1\) is nonsquare in this class. At \(p\equiv1\bmod8\), let \(j=v_2(p-1)\ge3\). Given uniform even \(x\) and initially uniform \(y\bmod 2^j\), the condition for either particular target is divisibility of the target translation coordinate by \(2^{v_2(x)}\) (truncated at \(j\)); changing the sign adds \(2^{j-1}\) to \(y\). In either sign it retains only even \(y\), and the initial success probability is
+\[
+ \sum_{a=1}^{j-1}4^{-a}+2^{1-2j}
+ =\frac13+\frac23\,4^{-j}.
+\]
+As before conditional parity multiplies this by \(1+B_t\). Summing over the \(j\)'s gives the exact conditional two-primary mass for the direct sign \(\epsilon\):
+\[
+ \frac12+\frac{1+\epsilon\sigma_t B_t}{8}
+           +(1+B_t)\frac{19}{224}.
+\]
+The same density-transfer argument of §6 using \((a,c)=(2,\epsilon b)\) is valid under the corresponding Moree–Stevenhagen GRH input (including the negative base). In particular for either sign its tame prime density is at least
+\[
+ D_{\rm odd}\left[\frac12+\frac{20}{23}
+                  \left(\frac18+\frac{19}{224}\right)\right]
+ >0.54998,                                                     \tag{7}
+\]
+where the strict inequality uses the exact elementary lower estimate for \(D_{\rm odd}\) and \(|B_t|\le3/23\). This already exceeds \(1-0.4745826489=0.5254173511\). It also transfers to any **odd power** of \(b\) for the same sign, because \((\epsilon b)^k=\epsilon b^k\) for odd \(k\).
+
+To handle **even powers of \(b\)** it is enough to obtain an ordinary prime bank for which \(\pm b^2\bmod p\) both belong to \(\langle2\rangle\). Such a bank works for every even power \(c=b^{2u}\) simultaneously: \(b^2\) and \(-1\) are both in the subgroup if the two contacts occur, so \(b^{2u}\) and \(-b^{2u}\) are too. Count the following sufficient local conditions, retaining all odd-local conditions for \(b\) (these imply the odd-local conditions for \(b^2\)). At \(p\equiv3,5\bmod8\), the 2-primary subgroup is generated by 2, so both signs work. At \(p\equiv7\bmod8\) we retain nothing in this sufficient bank. At \(p\equiv1\bmod8\), \(j=v_2(p-1)\ge3\), require \(x\ne0\bmod2^j\). Put \(a=v_2(x)\in\{1,\ldots,j-1\}\). Since a sign change adds \(2^{j-1}\) to the translation coordinate \(2y\) of \(b^2\), both targets are admitted whenever
+\[
+ 2^{a-1}\mid y.
+\]
+For \(a=1\) this is automatic, contributing \(1/2\) of the even-\(x\) samples; for \(a\ge2\) the unconditioned proportion is \(2^{-a}2^{1-a}\), multiplied by \(1+B_t\) since it retains only even \(y\). The total two-primary mass of this sufficient bank is therefore
+\[
+ \frac12+\sum_{j\ge3}2^{-j}
+       \left[\frac12+(1+B_t)\sum_{a=2}^{j-1}2^{1-2a}\right]
+ =\frac58+\frac{1+B_t}{28}.                                    \tag{8}
+\]
+Indeed \(\sum_{j\ge a+1}2^{-j}=2^{-a}\), and
+\(\sum_{a\ge2}2^{1-3a}=1/28\). The condition \(x\ne0\bmod2^j\) ensures the order of 2 is even; together with the local inclusion for \(b^2\) this gives \(\pm b^2\) in the subgroup. Our restriction to odd-local \(b\) contacts was just a sufficient subset; no equality for the full bank is claimed by (8).
+
+The density-transfer argument under GRH applies to this sufficient bank as well, with the prescribed additional even-order condition. One direct verification uses the full joint contact condition \(b^2\in\langle2,-1\rangle\), which is \(T(4,b^4)\). Its odd-local constraints coincide exactly with those for \(b\) because 2 is coprime to every odd local prime. The sufficient two-primary event is a subset of the joint contact condition for \(b^2\). Thus the Moree–Stevenhagen equality for \((4,b^4)\), identified with its inverse-limit mass by the general argument of §6, together with its finite Chebotarev upper approximations, implies that the density of primes lost by replacing the full joint Artin contact condition by any nested sequence of finite upper approximations tends to zero as the approximations increase. Intersect those approximations with the sufficient two-primary events at \(j<m\); by Chebotarev these have the computed finite densities, and the discarded set is contained in the excess of the joint upper approximations plus \(p\equiv1\bmod2^m\). Both errors tend to zero by equality of the joint inverse-limit mass and the joint prime density given by the general argument of §6. Thus the sufficient bank has density equal to (8) times \(D_{\rm odd}\) under the specified joint GRH input for \((4,b^4)\). This argument needs no additional distribution theorem for specified Frobenius classes.
+
+Its numerical lower bound is
+\[
+ D_{\rm odd}\left(\frac58+\frac{20}{23\cdot28}\right)
+ >0.52871 >0.5254173511.                                        \tag{9}
+\]
+The strict comparisons (7), (9) follow from the rational estimate in §7. For example the following exact comparisons can be added to that check:
+```python
+Dlow = Q(8063,10000)*Q(1999,2000)
+assert Dlow*(Q(1,2)+Q(20,23)*(Q(1,8)+Q(19,224))) > Q(54998,100000)
+assert Dlow*(Q(5,8)+Q(20,23*28)) > Q(52871,100000)
+assert Q(52871,100000)+Q(4745826489,10000000000)>1
+```
+
+In every case \(c>1\), the tame support just found has the corresponding positive relative prime density under the stated GRH input, hence the same weighted relative density. Intersect it with the ordinary primes. The weighted union bound using the named Ogarko preprint input now gives positive lower weighted relative prime density (uniform margin \(>0.0032926489\) for the smallest guaranteed sufficient bank), and the lifting argument in §7 supplies square contacts at every exact prescribed depth. For the even-power bank both signs are available for each fixed power at every prime in the retained intersection; the signs' exponent phases need not coincide.
+
+The case \(c=1\) has direct tame support all odd primes for the positive target and all primes with even \(\operatorname{ord}_p(2)\) for the negative target. The latter density is unconditionally \(17/24\): in the single-base two-adic fields the first translation coordinate is uniform subject to the same parity constraint proved in §4 (the independent second radical can be omitted). At \(p\equiv3,5\bmod8\) the order is even, at \(p\equiv7\bmod8\) it is odd; at \(j\ge3\) the first translation coordinate is even uniform modulo \(2^j\), and the order is even exactly when the coordinate is nonzero. The total mass is \(1/2+\sum_{j\ge3}2^{-j}(1-2^{1-j})=17/24\). The finite-level Chebotarev tail \(p\equiv1\bmod2^m\) has density tending to zero, so both bounds follow without GRH. The ordinary input suffices to intersect either sign's support.
+
+Finally, for a fixed even positive shift \(c=2^v c_0\) with \(c_0\) odd, the identity \(2^n\pm c=2^v(2^{n-v}\pm c_0)\) for \(n>v\) transfers every odd-prime square contact and all exact odd-prime depths by shifting the exponent. Thus the every-sign recurrence conclusion concerns every fixed positive integer shift, odd or even. It still gives no assertion of eventual nonsquarefreeness of all rows.
