@@ -60,3 +60,52 @@ for(let C of [2,4,8,16])for(let r of [3,5,7,11])for(let j=1;j<=3;j++){
 }
 for(let j=1;j<=6;j++){let m=3**(j-1),x=2n**BigInt(m),N=x*x-x+1n;assert(N%3n===0n&&N%9n!==0n,"stripped norm valuation");ramifiedChecks++}
 console.log({cases,fibers,kernelNonzero,relations,energyChecks,splitIdentities,ramifiedChecks,normalized});
+
+/* Multi-anchor norm diagnostics. Swapped factors are constructed profiles,
+   not assumed principal ideal relations. */
+function igcd(a,b){while(b){let c=a%b;a=b;b=c}return a}
+function rootPower(U,j){let a=one();for(let i=0;i<j;i++)a=mul(a,U);return a}
+let multiCases=0,multiFibers=0,multiKernel=0,multiKernelRelations=0,multiSupport=0,multiLimbChecks=0;
+for(let C of [2,4,8,16])for(let r of [3,5,7,11])for(let j=1;j<=2;j++){
+ n=r**j;if(n>125)continue;d=C/2;
+ let U=zero();if(C===2)U[0]=-1n;else U[1]=1n;
+ let two=one().map(x=>2n*x),w=(n+1)/2,sg=[];
+ for(let u=1;u<C;u+=2)for(let v=1;v<n;v++)if(igcd(v,n)===1)sg.push([u,v]);
+ for(let rep=0;rep<12;rep++){
+  let beta=mon(0,one()),q=mon(0,one()),K=0,active=2+rep%2,S=Math.min(active,sg.length),seen=new Set();
+  for(let a=0;a<S;a++){
+   let ix=(rep*7+a*5)%sg.length;while(seen.has(ix))ix=(ix+1)%sg.length;seen.add(ix);
+   let [u,v]=sg[ix],V=rootPower(U,u),A=csub(mon(0,two),mon(v,V)),k=1+((rep+a)%2);
+   K+=k;beta=cmul(beta,cpow(A,k));
+   if(C===4){
+    let rho=u===1?[1n,-1n]:[1n,1n],B=csub(mon(w*v,one()),mon(0,rho)),D=cadd(mon(w*v,one()),mon(0,rho));
+    assert(fiberDiff(cmul(mon(0,neg(V)),cmul(B,D)),A,r),"multi limb orientation");
+    multiLimbChecks++;
+    let kb=(rep+a)%(k+1),kd=(rep+2*a+1)%(k+1);
+    q=cmul(q,cmul(cmul(cpow(B,k-kb),cpow(cstar(B),kb)),cmul(cpow(D,k-kd),cpow(cstar(D),kd))));
+   }else{
+    let ka=(rep+a)%(k+1);q=cmul(q,cmul(cpow(A,k-ka),cpow(cstar(A),ka)));
+   }
+  }
+  q=shift(q,(9*rep+1)%n);let h=n/r,vari=0n;
+  for(let b=0;b<h;b++){
+   let c=zero();c[0]=BigInt((b+rep)%7-3);
+   for(let l=0;l<r;l++)q[b+l*h]=add(q[b+l*h],c);
+   let counts=new Map();for(let l=0;l<r;l++){let c0=q[b+l*h],id=key(c0);counts.set(id,{c:c0,count:(counts.get(id)?.count||0)+1})}
+   let modal=[...counts.values()].sort((x,y)=>y.count-x.count)[0].c;
+   for(let l=0;l<r;l++)for(let l2=l+1;l2<r;l2++)vari+=sq(sub(q[b+l*h],q[b+l2*h]));
+   for(let l=0;l<r;l++)q[b+l*h]=sub(q[b+l*h],modal);
+   multiFibers++;
+  }
+  let support=q.filter(c=>!iszero(c)).length;
+  assert(BigInt(r*support)<=2n*vari&&vari<=BigInt(r-1)*9n**BigInt(K),"multi norm support");
+  multiSupport+=2;
+  let diff=csub(cmul(q,cstar(q)),cmul(beta,cstar(beta))),nonzero=diff.filter(x=>!iszero(x)).length;
+  assert(fiberDiff(diff,cz(),r),"multianchor kernel identity");
+  assert(BigInt(nonzero)<=BigInt(support*support)+3n**BigInt(K),"multianchor target support");
+  multiSupport++;
+  if(nonzero){multiKernel++;for(let b=0;b<h;b++)if(!iszero(diff[b]))for(let l=0;l<r;l++){assert(eq(diff[b],diff[b+l*h]),"multianchor fiber relation");multiKernelRelations++}}
+  multiCases++;
+ }
+}
+console.log({multiCases,multiFibers,multiKernel,multiKernelRelations,multiSupport,multiLimbChecks});
