@@ -119,3 +119,18 @@ On the chosen height band \(H\asymp_C h\log p\), \(n\asymp X\), so, as in the pr
  \quad}                                                  \tag{5}
 \]
 The congruence \(S\equiv s\bmod F\) itself gives no contradiction: the height of \(S\) is much larger than \((p^h)^C\) in the specified subexponential range. This is a necessary factor-balance constraint on actual higher-depth owners, not an assertion that a generic cofactor produces a forbidden low-order ratio.
+
+### Sharper contact transfer at large actual depth
+
+The exceptional-row bound for a fixed heavy-owner height band \(H_0\le h\log p<2H_0\) admits a further improvement because only actual contacts of that depth are relevant. Fix one prime \(p>X\), and put \(a=\lceil H_0/\log p\rceil\). All such row contacts have \(p^a\mid S\). If \(u<v\) are two such rows, let \(D=\prod_{j=u+1}^v j>1\). The exact factorial recurrence gives \(F_v=DF_u\). Because both \(F_u+s\) and \(F_v+s\) vanish modulo \(p^a\), and \(s=\pm1\), we obtain \(p^a\mid D-1\). Hence
+\[
+ H_0\le a\log p\le\log(D-1)<(v-u)\log(2X).
+\]
+Thus there are \(O(1+X\log(2X)/H_0)\) such row contacts for any fixed \(p\), in addition to the ordinary \(O(X^{2/3})\) bound. The number of exceptional primes in this band was \(O_{C,\eta,m}(Y^{1/m}\log(2Y))\); therefore its exceptional-row bound can be sharpened to
+\[
+ O_{c,C,\eta,m}\left(
+ Y^{1/m}\log(2Y)\,
+ \min\{X^{2/3},\,1+X\log(2X)/H_0\}
+ \right).
+\]
+This improves the transfer when the actual prime-power height greatly exceeds \(X^{1/3}\log X\). For example at \(H_0\asymp X/(\log X)^a\) with fixed \(a>0\), it is only polylogarithmic in \(X\) for that band, since \(Y\asymp(\log X)^a\log\log X\). The lower order bound (5), and the more uniform sum-over-bands exceptional estimate, are unchanged.
