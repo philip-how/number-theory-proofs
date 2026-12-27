@@ -156,3 +156,17 @@ For \(d\le j\le m\), the true carry can also be obtained exactly by
 This follows by truncating \(q\) below \(Y^j\) in \(F(Y)q=w(2^n+c)\): its fractional quotient has the stated remainder divided by \(N\) plus \(c/(NY^j)\), while the displayed double sum removes convolution terms above the truncation. At 1,000 selected interior indices for each actual contact, the recovered carries passed (5) exactly with maximum absolute value 9.
 
 For the second prime take \(K=40\); inequality (2) is strict, \(18\cdot9\cdot40^4=414720000<536870912=Y\). Its last four padded interior digits, at \(j=m-4,m-3,m-2,m-1\), are exactly \(27,6,1,0\), with all their carries zero. They are compressed by \(u_j=0,v_j=-B_j\). The two full local carry-splitting equations in (6), at \(j=m-2,m-1\), pass exactly. The single nontrivial \(z\)-recurrence test at \(j=m-1\) gives \(9z_{m-1}-6z_{m-2}+z_{m-3}=0\); the sequence is nonzero and its characteristic polynomial is the repeated factor \((3T-1)^2\) up to sign. These checks use actual fixed-shift square contacts and their real quotient digits, not interpolated or synthetic starts. They merely check the local formulas, not the asymptotic height argument.
+
+### Sharp height-sensitive run bound for the genuine primitive polynomial power
+
+In the actual segmented modulus setting the preceding factorization theorem gives primitive \(F=G^a\), with \(G\) irreducible and noncyclotomic. Set \(H_F=\max(2,\max_i|f_i|)\), omitting the possibly much larger multiplier \(w\). Under the same local condition (2) (which still uses \(H\) including \(w\)), the run bound improves to
+\[
+                  O_d\!\left(1+\frac{\log(2K)}{1+\log H_F}\right).          \tag{8}
+\]
+Indeed the nonzero-sequence argument of §3 now has only one possible irreducible reciprocal factor. For any of its roots \(\lambda\), the degree identity and the reciprocity of Weil height give
+\[
+ d\,h(\lambda)=a\log M(G)=\log M(F),
+\]
+where \(M\) is Mahler measure. The elementary coefficient bound \(H_F\le 2^{d+1}M(F)\) and the same fixed-degree positive height minimum imply \(h(\lambda)\gg_d1+\log H_F\). All of the complementary-polynomial and trace-recovery height bounds in §3 use only the recurrence's coefficients and thus are \(O_d(1+\log H_F+\log(2K))\), independently of \(w\). Dividing the resulting linear growth inequality by the sharper lower bound on \(h(\lambda)\) proves (8); the zero-sequence branch already has bounded run length by §4.
+
+Consequently, if \(\log(2K)\ll_d1+\log H_F\), a positive fraction of all interior actual quotient digits must fail (1). For example, on segmented moduli with \(\log H_F\gg\sqrt{k}\), using periodic binary-block caps \(R\asymp\sqrt{k}\) and \(K=3^R\) gives \(\gg_{c,d,E}n/k-O(1)\) actual quotient blocks failing that rank cap (hence \(\gg n/\log n\) at polynomial-height roots). This sharper conclusion has the stated modulus-height hypothesis; no lower bound of order \(\sqrt{k}\) on the coefficient height of *every* recognized modulus is asserted.
