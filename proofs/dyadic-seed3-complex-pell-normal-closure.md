@@ -98,3 +98,94 @@ In particular a full S-unit basis of the entire mixed normal closure at its sole
  \mathcal O_{L,\{P\}}^\times=\langle-1,e,v,w,\delta\rangle.
 \]
 Indeed the image of the valuation at \(P\) is exactly \(2\mathbf Z\), and \(\delta\) has valuation two, with kernel the full unit group of Theorem 2.
+
+## 4. Actual native splitting and logarithms in the mixed closure
+
+Let \(p\) be a native rational prime, \(\operatorname{ord}_p(2)=2n\), on this odd-exponent row. Thus \(p>2n\), \(p\) splits in \(F\) (a prime divisor of the primitive quadratic-field analogue \(U\) cannot be inert), and there is a unique orientation \(\pi\mid U\) above \(p\). Put \(h=v_\pi(U)=v_p(M_n)\ge1\). We have \((-2/p)=1\); in particular \(p\equiv1\) or \(3\bmod8\). Locally at \(\pi\),
+\[
+ C\equiv-1,\quad \bar C\equiv1,\quad
+ \lambda\equiv-a^{-1}\pmod{\pi^h}.
+\]
+If \(h\) is odd, \(J\) and \(K\) ramify relative to \(F\) at \(\pi\), and \(J'\) is unramified or split there according to \(\chi'=(2/p)\). If \(h\) is even, write \(\chi_J,\chi_K=\pm1\) for their split/inert symbols. Then
+\[
+ \chi_K=\left(\frac{U/p^h\bmod\pi}{p}\right),\qquad
+ \chi_J=\left(\frac{-1}{p}\right)\chi_K,\qquad
+ \chi'=\left(\frac2p\right)=\left(\frac{-1}p\right).
+\]
+Indeed the \(K\) radicand \(2D\) has unit square class \(U/p^h\) locally, since \(\bar U\equiv2\bmod\pi^h\). Likewise the \(J\) radicand \(\gamma A\) has square class \(\gamma U/p^h\), and \(\gamma\lambda^{2m}=C\equiv-1\); the square part removed from \(U\) differs from \(p^{h/2}\) by a local unit, so does not change this square class. The opposite radicand \(\bar\gamma\bar A\) has square class \(2\), since \(\bar \gamma\bar\lambda^{2m}=\bar C\equiv1\).
+
+At odd \(p\), the four character projections of the local algebra \(L\otimes_F F_\pi\) split integrally. Write \(g=v_p(\log\bar e)\) in the opposite quadratic field, finite and an integer at least one. With \(v_p(p)=1\) the four S-unit log directions have exact valuations
+\[
+ v_p(\log\lambda)=h,\quad v_p(\log e)=h/2,\quad
+ v_p(\log u_0)=h/2,\quad v_p(\log\bar e)=g .
+\]
+For the first apply LTE to \(2^{2n}-1\) and \(\lambda^2=-2\). For the second \(e+1=2U+2\sqrt{CU}\) has valuation \(h/2\), as the two terms have different valuations and \(C\) is a unit here. The logarithm is trace-zero in \(J/F\), with this valuation since \(p\ge5\). For the third \(u_0=\alpha/\lambda\) has rational part \(2a/\lambda=-C\equiv1\bmod p^h\) and square-root part \(b/\lambda\) of exact valuation \(h/2\); its relative norm in \(K/F\) is one. The fourth is trace-zero in the unramified opposite local quadratic algebra. Its value is finite since \(\bar e\) is not a root of unity. Also the full S-unit span over \(\mathbf Z_p\) is exactly the span of these four directions: the identities \(\delta^2=\gamma e\), \(v^2=u_0/e,\ w^2=-e\bar e\) give both inclusions, since 2 is invertible.
+
+In fact the opposite direction up to depth \(h\) is a fixed Pell-unit contact. Since \(\bar C\equiv1,\ \bar U\equiv2\bmod\pi^h\), the relative square root \(\sqrt{\bar C\bar U}\) is congruent to a chosen lift of \(\sqrt2\) modulo \(p^h\) in the unramified quadratic algebra (Hensel derivative a unit). Thus
+\[
+ \bar e\equiv3+2\sqrt2=(1+\sqrt2)^2\pmod {p^h},\qquad
+ \min(g,h)=\min\{v_p(\log(1+\sqrt2)),h\}.
+\]
+In the split case either sign of the local square root is permitted and gives opposite logarithms, so the valuation is well defined. The first extra opposite anti log defect at a square owner is equivalent to simultaneous local Wieferich contact for the fixed Pell unit; it is not forced.
+
+The ambient principal log lattice has baseline valuation 1 in all four directions if \(h\) even. If \(h\) is odd, the two owning directions \(J,K\) have baseline \(1/2\) and the other two baseline 1. This follows by projecting the local integral and maximal-ideal lattices using the relative trace divided by 2 to each quadratic subfield, where the ramified anti line starts at \(1/2\) and the unramified anti line at 1. All principal logs and exponentials used here are valid since \(p\ge5\) and the ramified principal valuation \(1/2\) exceeds \(1/(p-1)\).
+
+## 5. Tame and principal one-sided finite ray classes
+
+Let \(G_t\) denote the ray class group of \(L\) with modulus \(\pi^t\mathcal O_L\), in which the sole prime \(P\) over 2 is required to split, for \(t\ge1\). Its class-group quotient has order \(h_L/2\) because \([P]\) has exact order two. We now give the complete local kernel orders.
+
+Let \(\mathcal B=\mathcal O_{J'}/\pi\mathcal O_{J'}\), the quadratic residue algebra (split or a field, \(\chi'=(2/p)\)). The multiplicative group modulo its diagonal base scalars \(\mathcal B^\times/\mathbf F_p^\times\) is cyclic of order \(p-\chi'\). Write \(w_*\) for the residue \(1+\sqrt2\) in this algebra (either sign of \(\sqrt2\)), and let \(d\) be the order of its projective class.
+
+At every residue prime of \(L\) above \(\pi\), the tame S-unit residues lie in the embedded opposite algebra \(\mathcal B\): the owning radical vanishes here. The base subgroup generated by \(-1,\lambda\) is \(H_0=\langle2\rangle\) of order \(2n\), by \(\lambda^2=-2\) and \(\lambda=-a^{-1}\bmod\pi\). The residues of the other S-unit generators are obtained directly from the formulas in Section 2:
+\[
+ e\equiv-1,\quad \delta\equiv\gamma\lambda^m,\quad
+ w=t/\lambda\equiv1+\sqrt2,\quad
+ v\equiv-a\sqrt2.
+\]
+To check the last two, \(\bar\delta\equiv\bar\gamma\bar\lambda^m(1+\sqrt2)\), since \(\bar C\equiv1,\bar U\equiv2\) fix the sign of the radical relative to this scalar. Therefore \(t\equiv2a(1+\sqrt2)\), \(\alpha\equiv2a\), \(z\equiv a\sqrt2\), and \(\lambda^m\delta\equiv C\equiv-1\). This gives the residues asserted. In particular the residue \(v_*\) has \(v_*^2=-1\), norm to \(\mathbf F_p\) equal to one, and nontrivial projective class of order two, while \(w_*\) has norm \(-1\).
+
+The order of the full tame S-unit image \(H=\langle H_0,w_*,v_*\rangle\) is therefore exactly
+\[
+ H_{\rm tam}=\begin{cases}
+ 2n d,&4\mid d,\\
+ 4n d,&d\equiv2\bmod4,\\
+ 8n d,&d\text{ odd}.
+ \end{cases}
+\]
+Here the last two cases can occur only in the split algebra, so \(p\equiv1\bmod8\); in the inert case necessarily \(4\mid d\). Proof: \(H_0\) contains \(\pm1\) but no square root of \(-1\), because \(n\) is odd. If \(d\) is even, the projective class of \(v_*\) equals that of \(w_*^{d/2}\) (unique involution in the cyclic quotient). Then \(w_*^d\) is scalar with square \(1\), and \(v_*/w_*^{d/2}\) is scalar with square \((-1)^{d/2}\). If \(4\mid d\), both scalars lie in \(H_0\), so the intersection with the scalars has order \(2n\) and the projective image has order \(d\). If \(d\equiv2\bmod4\), a square root of \(-1\) is adjoined to \(H_0\), impossible in the inert case \(p\equiv3\bmod8\), giving intersection of order \(4n\) and projective image order \(d\). Finally if \(d\) is odd, \(w_*^d\) is scalar with square \(-1\), so again only the split case is possible; \(v_*\) adds an independent projective involution, yielding scalar intersection order \(4n\) and projective image order \(2d\). This proves the formula, including the scalar-intersection assertions because any projectively trivial word in the respective generators reduces to the listed scalar powers.
+
+The ambient tame residue unit group has order
+\[
+ T_{\rm amb}=\begin{cases}
+ (p-1)^4,&h\text{ even},\ \chi_J=\chi'=+1,\\
+ (p^2-1)^2,&h\text{ even},\ \text{otherwise},\\
+ (p-1)^2,&h\text{ odd},\ \chi'=+1,\\
+ p^2-1,&h\text{ odd},\ \chi'=-1 .
+ \end{cases}
+\]
+Indeed when unramified the local biquadratic algebra is either completely split or two unramified quadratic fields (an unramified quadratic extension unique over the base). When ramified, its opposite quadratic algebra controls whether there are two quadratic ramified factors or one degree-four factor with relative residue degree two. Hence the prime-to-\(p\) part of the local ray kernel has order \(T_{\rm amb}/H_{\rm tam}\).
+
+The principal part has order \(p^{E_t}\) where
+\[
+ E_t=\begin{cases}
+ 4(t-1)-\max(0,t-h)-2\max(0,t-h/2)-\max(0,t-g),
+      &h\text{ even},\\
+ 4t-2-\max(0,t-h)-2\max(0,t-(h-1)/2)-\max(0,t-g),
+      &h\text{ odd}.
+ \end{cases}
+\]
+This is immediate from the four local log baselines and the four exact generator valuations of Section 4, modulo the logarithms of \(1+\pi^t\mathcal O_L\) which are exactly \(\pi^t\mathcal O_L\) in each local factor. Consequently the full finite ray class order is
+\[
+ |G_t|=\frac{h_L}{2}\,\frac{T_{\rm amb}}{H_{\rm tam}}\,p^{E_t}.
+\]
+Its eventual principal kernel stabilizes at \(p^{h-1+2\lfloor(h-1)/2\rfloor+g-1}\). In the maximal abelian pro-\(p\) extension unramified outside this one quadratic-field orientation and with \(P\) split, the character component orders are accordingly
+\[
+ p^{h-1},\quad p^{\lfloor(h-1)/2\rfloor}|\mathrm{Cl}(J)(p)|,\quad
+ p^{\lfloor(h-1)/2\rfloor}|\mathrm{Cl}(K)(p)|,\quad
+ p^{g-1}|\mathrm{Cl}(J')(p)| .
+\]
+Here extension and relative norm identify each nontrivial \(p\)-primary class component with that of its quadratic subfield, because \(2\) acts invertibly on \(p\)-primary groups and the base class group is trivial. The class of \(P\) has order two, hence its imposed splitting does not change those \(p\)-primary quotients.
+
+An actual square owner thus increases the tame kernel by precisely \(p^2-1\) in the opposite inert case (comparing the ramified and unramified local types at that residue data), and by \((p-\chi_J)^2\) in the opposite split case. For example take prime rank \(n=r>3\), \(p\equiv3\bmod8\), with \(v_r(p-1)=1\). Then \(\chi'=-1\) and \(d\mid p+1\), hence \(r\nmid d\). At exact depth two the local tame quotient \((p^2-1)^2/(2rd)\) has \(r\)-valuation exactly one, while at ordinary depth one the quotient \((p^2-1)/(2rd)\) has none. Thus an actual depth-two owner in this rank range forces an extra odd tame ray factor of order \(r\), though it need not contradict the existence of the owner.
+
+For comparison, in pro-\(p\) directions at exact depth two neither owning character acquires an extra anti principal defect. If \(p\gg 2^{n/4}\sqrt n\), the class number estimates make all three quadratic-over-\(F\) subfield class groups have order less than \(p\): \(h_J=h_{J'}\ll 2^{n/2}/p\), \(h_{F_0}\ll 2^{n/2}/p\) by the real regulator, \(h_{\mathbf Q(\sqrt{-D})}\ll n 2^{n/2}/p\), and \(\mathrm{Cl}(K)(p)\) is the sum of the corresponding real and imaginary primary components. Indeed \(D\le M_n/p^2\), and the factor \(\log D\) is \(O(n)\). So if additionally the opposite Pell-unit contact is not present, the entire one-sided pro-\(p\) ray extension has only the invariant order-\(p\) component, the base change from the one-sided ray extension over \(F\). This illustrates a limitation of these log obstructions, not a proof of nonexistence of such a square owner.
