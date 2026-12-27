@@ -71,3 +71,33 @@ For each a∈F_p^×, at most Y/p+1 positive integers q≤Y lie in its residue cl
 using the cyclic-group sum Σ_{a}1/ord(a)=Σ_{d|p−1}φ(d)/d≤τ(p−1). No distribution estimate for primes in progressions is needed.
 
 If Y/p=o(t) and (Y+p)(τ(p−1)+1)=o(t²) along a family, then d_ω of its S_Y-split tower ≥(1−o(1))t, while U=O(p) and P_max(Y)=o(t²). As Y≥p, also U=o(t²). Finite-tower inequality (S2) is impossible. In particular, for each fixed 0<ε<1 and all sufficiently large n, every exterior prime n<p≤Y=n^(2−ε) satisfies these conditions: Y/p≤n^(1−ε)=o(n/log n), τ(p−1)=p^{o(1)} uniformly, and t~n/log n. Thus L has an infinite everywhere unramified pro-p tower in which **every prime of L above every rational prime q≤n^(2−ε) splits completely**. The stronger near-threshold p≤(1/2−ε)n²/log²n result of §6 remains available when only the ramified rational bank is required to split. This broader split range again holds whether or not p is an actual square owner.
+
+## 8. Local rank one through exp((e−ε)√n) exterior heights
+The exact rational genus rank drop at actual depth two (§2) holds uniformly much beyond polynomial p: for every fixed 0<ε<e and sufficiently large n, all primes n<p≤exp((e−ε)√n) have local unit rank r=1 for the full factorial prime bank. Equivalently not all primes ≤n are Teichmuller units mod p². We supply an elementary weighted-subset proof (no smooth-number asymptotic needed).
+
+If every ℓ≤n is Teichmuller modulo p², every positive product over a subset of these distinct primes is a Teichmuller residue. Distinct such products strictly below p² have distinct integer residues; there can be at most p−1. We construct more than p distinct products in the specified size range.
+
+First put b=log p/log n, R=floor(2b). Every product of R distinct primes ≤n is <p²: it is ≤n^R≤p², with equality impossible since p>n prime. If b≤(log n)^2, use binom(t,R)≥(t/R)^R and log(t/R)=log n−O(loglog n), t=π(n). For 1<b<2, R−b≥1/2, R bounded; for b≥2, R−b≥b−1≥b/2, so in both cases log binom(t,R)>b log n=log p for all sufficiently large n uniformly. For larger b with log p≤√n, R≫(log n)^2, R≤2√n/log n and R/t→0. Stirling gives
+ log binom(t,R)=R(log(t/R)+1)+O(R²/t+log R)
+              ≥ R((log n)/2 +1−log2+o(1)).
+Since R(log n)/2≥log p−(log n)/2, and R≫(log n)^2, this too exceeds log p. This covers all n<p≤exp(√n) (and if desired the same argument covers log p≤κ0√n for any fixed κ0<e/2).
+
+For the remaining range κ:=log p/√n∈[1,e−ε] (if this interval nonempty), choose a parameter α so that independent Bernoulli inclusion of each prime ℓ≤n with probability (1+ℓ^α)^−1 has mean W=log(subset product) exactly
+ μ=2 log p−2w, w=n^(1/3).
+Such α exists uniquely by monotonicity (for large n μ lies strictly between 0 and the value at α=0). The prime number theorem and partial summation, uniformly for α=1/2+O(1/log n), give
+ Σ_{ℓ≤n} logℓ/(1+ℓ^α)=(1+o(1)) n^(1−α)/(1−α).
+Indeed replace denominator by ℓ^α with total error O(log n) in this range, and use θ(x)~x in partial summation. By evaluating α=1/2+B/log n for bounded B bracketing κ, this first proves chosen α=1/2+O(1/log n) uniformly. It then gives
+ α=1/2−(log κ)/log n+o(1/log n).
+The normalization constant for this random subset distribution is Z=∏_{ℓ≤n}(1+ℓ^−α), so
+ log Z=(1+o(1)) n^(1−α)/[(1−α)log n]=(2κ+o(1))√n/log n,
+again by partial summation with π(x)~x/log x and replacing log(1+ℓ^−α) by ℓ^−α at total error O(log n). Independence gives Var W≤Σ (logℓ)²ℓ^−α=O(√n log n). Chebyshev thus gives Pr(|W−μ|≤w)=1−o(1), uniformly. Every product in that window is <p², since W≤2log p−w. A specific subset has probability e^−αW/Z; within the window this is at most exp(−α(2log p−3w))/Z. Therefore the count of distinct squarefree products in the window is at least
+ (1−o(1)) Z exp(α(2log p−3w)).
+Taking logs, using w=o(√n/log n), the latter is
+ log p + [2κ(1−log κ)+o(1)]√n/log n.
+The extra coefficient is positive uniformly on the fixed compact interval [1,e−ε]. Hence count >p−1, contradiction to the Teich subgroup bound. This proves the rank-one assertion throughout log p≤(e−ε)√n. Consequently at every actual ordinary contact in this range the maximal unramified rational-radical sector over L has degree p^(t−1), while every actual p² (or deeper) contact has degree p^(t−2), exact. The separate infinite tower theorem has the smaller p-ranges in §§5–7. No assertion that the local rank drops to zero above this bound; the cutoff is sufficient, not characterized as necessary.
+
+The cutoff improves further to p≤exp((2e−ε)√n) by using coprime rational products instead of integer products. If all ℓ≤n are Teichmuller, their ratios lie in the same subgroup. Distinct positive reduced ratios A/B with 1≤A,B<p have distinct residues mod p²: otherwise p² divides nonzero AB'−A'B, whose absolute value is <p². All such denominators are p-units.
+
+For κ=log p/√n∈[1,2e−ε], assign each prime ℓ≤n independently to one of three disjoint states none/numerator/denominator, with probabilities proportional to 1,ℓ^−α,ℓ^−α. Then reduced positive ratio A/B is a unique label, with A,B squarefree and coprime. Choose α so each of W_+=log A and W_−=log B has mean μ=log p−2w, w=n^(1/3). Exactly as above, now using mean Σ logℓ·ℓ^−α/(1+2ℓ^−α), the uniform prime estimates give α=1/2−log(κ/2)/log n+o(1/log n); normalization Z=∏(1+2ℓ^−α) satisfies log Z=(2κ+o(1))√n/log n. Both variances are ≤Σ (logℓ)²ℓ^−α=O(√n log n); prime assignments independent, no independence of W_+ and W_− needed for the union bound. Thus with probability 1−o(1) both W's lie in [log p−3w,log p−w]. Each ratio in this event has probability exp(−α(W_++W_−))/Z≤exp(−2α(log p−3w))/Z. The number of distinct ratios in the event is at least
+ (1−o(1)) Z exp(2α(log p−3w))
+whose logarithm is log p+[2κ(1−log(κ/2))+o(1)]√n/log n. This is greater than log p uniformly on the fixed compact interval [1,2e−ε], when nonempty. For smaller log p≤√n use the earlier integer products. This proves r=1 uniformly for all n<p≤exp((2e−ε)√n) for fixed 0<ε<2e. Replace the weaker displayed cutoff of §8 by this stronger sufficient range if desired; the exact rational genus rank drop t−1 versus t−2 applies there. No infinite-tower claim at these exponential heights.
