@@ -141,3 +141,63 @@ The field-valued function \(F_0(x)=\sum_j v_j f(x+jy_i)\) satisfies \(F_0(x+1/2)
 Consequently the integer column lattice of this single-phase matrix is saturated in its rational span: the gcd of its maximal minors is 1, since for every prime some maximal minor is a unit modulo that prime. Equivalently it has an integer left inverse, by Smith normal form. In particular any rational affine coefficient vector expressing an integer-valued column on this whole phase rectangle in terms of its first \(R+1\) decimated tap columns and the constant column must consist of integers: apply the integer left inverse to the target integer column. This is a finite denominator-free prediction and uniqueness statement for any such matching target, not an assertion that a predictor always exists. It does not assert squarefreeness or constrain an unrestricted characteristic whose collapsed degree is much larger than the available grid.
 
 We independently verified the integer lattice assertion directly on selected good phases at the 14 odd ordinary primes \(p\le47\), every tame numerator \(a=1,\ldots,p-1\), the distinct wild coordinates \(b\in\{0,\lfloor p/2\rfloor,p-1\}\), initial remainder \(a+pb\), and every \(0\le R\le\min(p-2,8)\). In all 8,268 cases, comprising 180,600 single-phase augmented rows, we selected the first good phase (3,108 nonzero offsets, largest offset four). Exact Euclidean integer row elimination, using only unimodular swaps and integer row subtractions, gave row-lattice index 1 in every case, i.e. the gcd of all maximal minors was 1. This included 111 canonical initial-remainder-one cases. These finite tests simultaneously verify the claimed lattice property in all characteristics in those examples.
+
+### Exact \(p\)-adic Smith invariants of a genuine tame-grid remainder matrix
+
+There is a complementary local arithmetic statement for the actual integer remainders, not just their bits. Fix \(R\ge1\) with \(R+1<p\), set \(t=4R+1\) and \(K=\lceil\log_2(pR)\rceil+2\), and take any interval of \(W\) consecutive true remainders with
+\[
+                              W\ge K+5Rd.                     \tag{7}
+\]
+Among the first \(K\) consecutive phase starts \(i\), there is a single phase for which the augmented integer remainder matrix
+\[
+       \mathcal M_i=
+       \bigl(1,\ R_{i+kd},R_{i+(k+1)d},\ldots,
+                          R_{i+(k+R)d}\bigr)_{0\le k<t}
+                                                               \tag{8}
+\]
+has exactly the following Smith exponents over \(\mathbb Z_p\):
+\[
+                          0,\ 1,\ \underbrace{2,\ldots,2}_{R}.
+                                                               \tag{9}
+\]
+Equivalently it has full rational column rank \(R+2\), the \(p\)-valuation of the gcd of its maximal minors is exactly \(2R+1\), and there is no residual \(p\)-adic rank deficiency after the canonical wild-coordinate column scaling. The same statement works for any ordinary stride \(D=d h_0\), \(p\nmid h_0\), replacing \(d,\beta\) by \(D,(2^D-1)/p\bmod p\) and using the corresponding window length in (7).
+
+Proof: write \(R_{i+kd}=A+p B_k\) with \(1\le A<p\) fixed in this stride, \(0\le B_k<p\), and let \(s=\beta A\bmod p\in[1,p-1]\). The actual carry identity from the earlier wild-carry proof is
+\[
+ B_{k+1}=B_k+s-pC_k,\qquad
+    C_k=\mathbf1_{[1-s/p,\,1)}(\{B_k/p\})\in\{0,1\}.
+\]
+The slope \(\alpha_i=s/p\) doubles modulo 1 across consecutive phases \(i\). Apply §1 with \(B=R\) and the present \(t,K\), choosing a good phase satisfying (1).
+
+Perform unimodular integer column operations on (8): replace each \(R_{i+(k+j)d}\) for \(j=R,R-1,\ldots,1\) by its difference with the preceding remainder column (in this descending order the predecessor has not yet been changed), subtract \(p s\) times the constant column from each such difference and negate it; then subtract \(A\) times the constant column from the first remainder column. The resulting matrix is
+\[
+             (1,\ p B_k,\ p^2 C_k,\ldots,p^2 C_{k+R-1})_{0\le k<t}
+                  = N_i\,\operatorname{diag}(1,p,p^2,\ldots,p^2),
+ \quad N_i=(1,\ B_k,\ C_k,\ldots,C_{k+R-1})_{0\le k<t}.
+                                                               \tag{10}
+\]
+All its data fit (7), since the last index relative to the block start is at most \(K-1+(t-1+R)d=K-1+5Rd\).
+
+We claim \(N_i\) has full column rank modulo \(p\). To show this, put \(\alpha=s/p\) and \(z_k=B_k/p=\{B_0/p+k\alpha\}\). The carry \(C_{k+j}\) as a function of \(z_k\) is \(\mathbf1_{[1-\alpha,1)}(\{z_k+j\alpha\})\). For \(j=0,\ldots,R-1\) the boundary set therefore consists of the distinct points \(-\ell\alpha\bmod1\) for \(\ell=0,\ldots,R\), because \(R<p\). Their successive circular arcs have length at least \(g_R(\alpha)\) by definition (2). In positive circle orientation the indicator is right-continuous, with entering jump \(+1\) at \(- (j+1)\alpha\) and leaving jump \(-1\) at \(-j\alpha\). It is constant on each arc taken left-closed and right-open in that orientation, with the same convention at the wrap around 1.
+
+By §2 the first \(t\) sample points have maximal gap at most \(g_R(\alpha)\), so every such half-open arc contains a sample. This is true also if some boundaries are sampled: a half-open arc of length at least the maximal sample gap that contained no sample would need the preceding sample to lie strictly before its left boundary and the next sample at or after its right boundary, making their gap strictly larger. There are exactly \(\min(t,p)>R+1\) distinct sample points because \(t=4R+1\) and \(p>R+1\). Hence some boundary arc contains at least two distinct \(z_k\)'s.
+
+Now let a relation over \(\mathbb F_p\) among the columns of \(N_i\) hold. On this latter arc every \(C_{k+j}\) has a constant value, whereas the two distinct \(B_k\)'s are distinct integers in \([0,p-1]\) and therefore distinct modulo \(p\). Subtraction forces the coefficient of \(B_k\) to vanish. The remaining carry combination with coefficients \(v_0,\ldots,v_{R-1}\) is constant on every arc, since each arc is sampled and the same affine relation holds throughout. Crossing boundary \(-\ell\alpha\) has jump \(v_{\ell-1}-v_\ell\), where \(v_{-1}=v_R=0\); this follows from the entering/leaving conventions above, also at the circle wrap. Thus all these jumps are zero in \(\mathbb F_p\), forcing each \(v_j=0\) starting at \(\ell=0\). The constant coefficient is then zero. This proves the claimed modular rank.
+
+One maximal square submatrix of \(N_i\) is consequently invertible over \(\mathbb Z_p\); there is a left inverse with entries in \(\mathbb Z_p\). By elementary invertible row operations over \(\mathbb Z_p\) one may take \(N_i\) to an identity block above zeros. Equation (10) and the initial unimodular column operations then give the exact Smith factors (9).
+
+**Actual predictor strengthening.** Suppose another true tame-grid remainder column
+\[
+                         Y=(R_{i+(k+H)d})_{0\le k<t}
+\]
+with \(H\ge0\) is represented on these same starts by an affine rational coefficient vector in the columns of (8), with all these needed remainders inside the actual window. Then every coefficient in that vector is \(p\)-integral, even though (9) permits denominators dividing \(p^2\) for prediction of arbitrary integer target columns. Indeed in the normalized integer columns of \(N_i\), the true target satisfies entrywise
+\[
+                    Y\equiv (A+pHs)\mathbf1+p(B_k)_k\bmod p^2
+\]
+by the binomial wild step (or the carry recursion modulo \(p\)). If \(U\) is the unimodular column transform in (10), write the original predictor vector as \(U z\). Then \(Y=N_i \operatorname{diag}(1,p,p^2,\ldots,p^2)z\). Apply a \(\mathbb Z_p\)-valued left inverse of \(N_i\). The resulting scaled coefficient vector is congruent to \((A+pHs,p,0,\ldots,0)\bmod p^2\). Dividing by the displayed diagonal scaling therefore leaves all coordinates of \(z\) in \(\mathbb Z_p\), and the original vector \(U z\) is \(p\)-integral as well.
+
+This is a pointwise arithmetic lattice and actual-predictor statement, independent of any assumed rational characteristic, prime-height bound, or equidistribution theorem. If the number of available tame steps is small then its permitted \(R\) is correspondingly small. It supplies no prediction of the remaining prime's wild phase \(n\bmod pd\) across different primes, and does not exclude an unrestricted high-complexity singleton ordinary square owner.
+
+Exact finite checks were carried out on the 14 ordinary odd primes up to 47, every tame numerator \(a=1,\ldots,p-1\), distinct wild coordinates \(0,\lfloor p/2\rfloor,p-1\), initial remainder \(a+pb\), and \(1\le R\le\min(p-2,8)\). For each of the 7,332 cases (138,324 single-phase rows) the first good phase was selected, and the stated carry formula and column reduction verified directly. The modular rotation sample included 6,078 occurrences of the circle wrap point 0 and 4,177 occurrences of the carry boundary \(p-s\). Exact integer Euclidean row-lattice elimination gave \(p\)-valuation \(2R+1\) of the augmented remainder maximal-minor gcd in every case. For the normalized matrix the gcd was 1 in 7,144 cases and had only other prime factors in the remaining 188; none had a factor \(p\), exactly as claimed. The maximal good-phase offset was four.
+
+Separately, for primes \(3,5,7,11,13,17,19,23\) with the same initial-coordinate choices and \(R\le\min(p-2,6)\), rational affine prediction of the genuine remainder tap at offsets \(H\) among the distinct choices \(R+1,\min(R+2,p-1),p-1,p,p+1\) was tested by exact integer elimination and rational back substitution. Of 7,578 target systems, 3,496 had a solution (3,072 at offsets wrapping past a full period in the tame-step variable); all solutions had integral coefficients, in particular \(p\)-integral coefficients as asserted. The remaining 4,082 systems were inconsistent. These finite tests do not strengthen the general predictor theorem from \(p\)-integrality to ordinary integer integrality.
