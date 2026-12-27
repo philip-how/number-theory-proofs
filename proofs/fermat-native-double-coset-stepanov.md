@@ -103,8 +103,35 @@ with an absolute constant and **no restriction on the height of \(p\)**. In part
 
 Further, for fixed color \(C_0=2^{s+1}\), primitive prime rank \(r\) with \(d=C_0 r\), and any fixed residue \(v\bmod C_0\), write \(u=v+C_0 j\). Then \(x\) runs over a coset of the order-\(r\) subgroup \(H_r\); for a fixed residue \(w\bmod C_0\), requiring \(m\equiv w\) forces \(1-x\) into another coset of \(H_r\). Formula (2) bounds the possible \(j\bmod r\) by \(O(r^{2/3})\) per \(w\), hence \(O_s(r^{2/3})\) over every \(m\), uniformly in the owner height. In an arbitrary interval of \(j\) of length \(T\), the count is at most \(O_s(r^{2/3}(1+T/r))\). Across distinct such prime ranks in the same color, CRT gives simultaneous densities independent on their exact residue spaces and a product lower bound \(\prod_i(1-O_s(r_i^{-1/3}))\) for avoiding all the specified owners, once the individual factors are positive. No result about hitting by unrelated owners follows from this.
 
-## 5. Exact checks
+## 5. The genuine first square-contact digit and an exact-once contact law
 
-The [exact JavaScript checker](../checks/fermat-double-coset-stepanov-check.js) verifies 975 second-coset jet matrices and 975 spaced coefficient matrices, and constructs nonzero auxiliaries on 29 distinct double coset samples (graph-free, nonmonic linear and nonmonic quadratic graph cases). It checks 186 ordinary derivative vanishings at 67 actual graph/intersection roots. At both known actual base-two Wieferich primes, the exact cross-square condition (7) and equivalence (8) agree over the entire order period: \(p=1093,d=364\) gives nine positions \(\{0,91,136,137,181,183,227,228,273\}\); \(p=3511,d=1755\) gives precisely \(\{585,1170\}\). A separate finite-log scan across all subgroup sizes of primes \(p<8000\), 15,012 prime/subgroup pairs, checked the relevant finite identities independently. The general proof does not depend on those finite checks.
+At the same actual native Wieferich prime, suppose only that \(p\mid 2^m+1+2^u\), and let \(x=-2^u\bmod p\). Then \(x\in-H,\ 1-x\in-H\); conversely such membership determines the exponent \(m\bmod d\) of the contact modulo \(p\) uniquely. Its genuine first carry is
+\[
+              \boxed{\frac{2^m+1+2^u}{p}\equiv L(x)\pmod p.}    \tag{10}
+\]
+Indeed all actual powers \(2^m,2^u\) modulo \(p^2\) are Teichmüller lifts, hence \(2^u\equiv-[x]\) and \(2^m\equiv-[1-x]\bmod p^2\). For every unit representative \(c\) of a residue \(y\), \(c^p\bmod p^2\) is its Teichmüller lift (it reduces to \(y\), and its \((p-1)\)-st power is 1 modulo \(p^2\) by Fermat's theorem). In particular
+\[
+ [1-x]\equiv(1-[x])^p\equiv1-[x]-p L(x)\pmod{p^2},
+\]
+by the same binomial coefficient computation as before with \(-x\) replaced by \(x\). Adding \(1-[x]-[1-x]\) proves (10). This is the actual integer quotient in the stated exponent rows, not a separately chosen digit. Consequently the entire algebraic graph theorem above applies directly to this first carry on genuine cross contacts. A nonzero carry means depth exactly one; a zero carry means a square.
+
+The double-coset membership count itself is
+\[
+      \#\{x\in aH:1-x\in bH\}
+            =\frac{p-2}{k^2}+O(\sqrt p),\qquad k=(p-1)/d,       \tag{11}
+\]
+uniformly in the cosets. To see this, expand each coset indicator on the nonzero residues as \(k^{-1}\sum_{\chi^k=1}\chi(x/a)\), extending every character including the trivial one by zero at zero. The terms are Jacobi sums \(J(\chi,\psi)=\sum_x\chi(x)\psi(1-x)\), times factors of modulus one. The two-trivial term is \(p-2\). The other terms have absolute value at most \(\sqrt p\): a single trivial character gives absolute value 1, as does the case of two inverse nontrivial characters (substitute \(x/(1-x)\)); when \(\chi,\psi,\chi\psi\) are all nontrivial this follows from the Gauss sum identity \(J(\chi,\psi)=\tau(\chi)\tau(\psi)/\tau(\chi\psi)\) and the elementary \(|\tau(\chi)|=\sqrt p\) for nontrivial characters. The Gauss sum identity follows by grouping the product sum by the sum of its two inputs; the norm identity follows from character orthogonality. Thus the contribution of all terms except the main one is at most \((1-1/k^2)\sqrt p\).
+
+When \(d/p^{3/4}\to\infty\), the main term of (11) is \((1+o(1))d^2/p\), and both the \(O(\sqrt p)\) error and the \(O(d^{2/3})\) graph bound are \(o(d^2/p)\). It follows that at this actual native prime, among companion shift positions with an exponent giving a depth-one contact, the number giving **exactly one power of \(p\)** is
+\[
+                           (1+o(1))\,d^2/p.                    \tag{12}
+\]
+The same statement holds in any two prescribed order-\(d'\) cosets of a subgroup of \(H\), both contained in \(-H\) so that the cosets represent actual powers and companion positions, with \(d'\) replacing \(d\), as long as \(d'/p^{3/4}\to\infty\); in particular it holds for each fixed-color pair of exponent residues \(u,v\bmod C_0\) when \(r/p^{3/4}\to\infty\).
+
+Moreover every prescribed constant carry is taken at only \(O(d^{2/3})\) of those actual contacts, uniformly in the value; any bounded-degree algebraic prediction satisfies the graph bound. Thus the genuine carry takes at least \(\gg d^{4/3}/p\) distinct field values, and any menu of \(o(d^{4/3}/p)\) constant carries captures \(o(d^2/p)\) contacts. This gives a quantitative restriction even if many nonzero companion digits are not matched by powers of two: it applies specifically to the actual ordinary contacts with matched subgroup values. It does not exclude the original singular native square or bound other primes.
+
+## 6. Exact checks
+
+The [exact JavaScript checker](../checks/fermat-double-coset-stepanov-check.js) verifies 975 second-coset jet matrices and 975 spaced coefficient matrices, and constructs nonzero auxiliaries on 29 distinct double coset samples (graph-free, nonmonic linear and nonmonic quadratic graph cases). It checks 186 ordinary derivative vanishings at 67 actual graph/intersection roots. At both known actual base-two Wieferich primes, the exact cross-square condition (7) and equivalence (8) agree over the entire order period: \(p=1093,d=364\) gives nine positions \(\{0,91,136,137,181,183,227,228,273\}\); \(p=3511,d=1755\) gives precisely \(\{585,1170\}\). A separate finite-log scan across all subgroup sizes of primes \(p<8000\), 15,012 prime/subgroup pairs, checked the relevant finite identities independently. Additionally the checker verifies (10) at all 123 actual contacts modulo p for p=1093 (114 exact-once, 9 zero carries, 55 distinct carries, largest carry fiber 9), and all 878 for p=3511 (876 exact-once, 2 zero carries, 429 distinct carries, largest fiber 4), and verifies the explicit coset-count error inequality in (11) for 101,619 coset pairs at primes below 102. The general proof does not depend on those finite checks.
 
 The singular original square of \(2^n+1\) remains possible and is not of the form (7) with a nonzero companion \(1+2^u\). These all-height bounds concern moving shifts or prescribed actual owner cohorts, not one fixed shift avoiding every possible prime square. The fixed-shift cases of Erdős #1102 are still open.
