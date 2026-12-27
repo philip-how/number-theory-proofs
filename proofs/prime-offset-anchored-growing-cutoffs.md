@@ -34,3 +34,52 @@ For the remaining owners p>Y, p∤L, the exact square congruence a_i^{Lr}≡u_i 
 Lastly if p|F_i(n0+Lr) and r|p−1 then p=kr+1 and u_i^k≡a_i^{L(p−1)}≡1 mod p. The numerator of u_i^k−1 is nonzero since u_i≠±1, and its logarithmic size is O_i(k) independently of L. For p≤r^{3/2}/(log r)^A in the interval r∈[N/2,N], we have k≪_A sqrt(N)/(log N)^A. The possible p≥N/2 divide that fixed numerator, hence there are O_i(k/log N) for each k, and each p,k determines r uniquely. Summing gives O(N/(log N)^{2A+1}) exceptional r, which is o(N/log N) independently of the changing stride. Discarding these retains a positive proportion, proving all conclusions.
 
 This is a more restrictive choice of exponent offsets than the height-and-rank sieve over arbitrary integer offsets. It gives smaller height/rank cutoffs but simultaneously supplies the global Fermat-quotient reduction and a polynomial-height exclusion for the branch r|p−1. It uses no conjectural distribution of ordinary or nonordinary primes; outside this branch no analogous polynomial cutoff is claimed. Both fixed-shift cases of Erdős #1102 remain open.
+
+## Multiplicative directions on the same prime-offset rows
+
+The same growing-stride prime-offset construction can also avoid small orders in finitely many fixed multiplicative directions. For each family put v_i=−B_i/A_i and choose finitely many pairs of integers (b_{ij},c_{ij}) with
+
+  u_{ij}=a_i^{b_{ij}}v_i^{c_{ij}}≠1,−1,
+  k_{ij}=b_{ij}+c_{ij}n0≠0.
+
+Here n0 is the actual good anchor of the prime-offset theorem. There exists a fixed δ>0, depending only on the finite menu of directions, such that its rows can additionally be required to satisfy
+
+  ord_p(u_{ij}) > T = Z^(1/2+δ),  Z=ζ log X,
+
+for every new prime p|F_i(n), p∤F_i(n0), and every selected direction j. All original height, base-rank, global nonordinary-lift and r|p−1 branch conclusions remain valid on a positive fixed proportion of the prime offsets. The constants κ,ζ in the original theorem may be chosen as there; the extra direction requirement may decrease the resulting positive proportion.
+
+### Proof
+
+Fix one (i,j), abbreviating u=u_{ij}, b=b_{ij}, c=c_{ij}, k=k_{ij}. The set of primes p∤a_i A_i B_i with ord_p(u)≤T is finite, and its distinct prime logarithms sum to O_u(T²): write u=x/y reduced, and every such prime divides the nonzero integer product ∏_{1≤d≤⌊T⌋}(x^d−y^d), whose logarithmic absolute size is O_u(T²). Define Q_{ij} to be the union of the prime divisors q of d_{p,i}=ord_p(a_i) over this inventory. Since d_{p,i}|p−1,
+
+  ∑_{q∈Q_{ij}} log q ≪_u T²,    |Q_{ij}|≪_u T².
+
+The same bounds hold after summing over the fixed finite direction menu (counting repetitions if they occur).
+
+Keep the stride L from the prime-offset theorem. Its factors and powers freeze every q≤Z. If q≤Z and q∤k, then b+c(n0+Lr)≡k≠0 mod q. If q|k, then for sufficiently large X the stride is divisible by q^{v_q(k)+1}, so v_q(b+c(n0+Lr))=v_q(k). Thus every small coordinate agrees with the valuation of the fixed nonzero k.
+
+For each q∈Q_{ij} with q>Z additionally forbid
+
+  b+c(n0+Lr) ≡ 0 mod q.
+
+For sufficiently large X, q>|k| and q>|c| when c≠0. If c=0 the restriction is automatic. Otherwise gcd(cL,q)=1, since L has no prime factors >Z, giving precisely one forbidden residue of r mod q. We count the extra exclusions among prime r∈[N/2,N], with N from the original theorem.
+
+Write θ=1/2+δ and take 0<δ<1/4 for now. For each Q_{ij},
+
+  ∑_{q∈Q_{ij}, q>Z}1/q ≤ log(2θ)+o(1).
+
+Indeed split at U=T²(log T)². For Z<q≤U, enlarge to all primes, obtaining log(log U/log Z)+o(1)=log(2θ)+o(1) by Mertens, since log T=θ log Z. For q>U use 1/q≤(log q)/(U log U) and the above logarithmic inventory bound to obtain O(1/(log T)^3). For each q≤√N, a reduced forbidden class removes at most C' N/(q log N) prime offsets by Brun–Titchmarsh, with an absolute C'; a nonreduced class contains no such prime offsets for large N. For q>√N (even if q>N), a single forbidden class removes at most N/q+1≤√N+1 integers. Summed over the O(T²) available q and finite directions, this last cost is O(T²(√N+1))=o(N/log N), since T is a fixed power of log X and N≥(1+o(1))X^(1−ε).
+
+Thus the new exclusions cost at most (C' J log(1+2δ)+o(1))N/log N, where J is the total number of fixed directions (zero directions needs no extension). Choose δ>0 sufficiently small depending on J so that this is at most N/(8 log N) for large X. The original height sieve removes at most N/(8 log N), and its diagonal and primitive-branch exclusions together remove o(N/log N). Against the (1/2+o(1))N/log N prime exponents in [N/2,N], a positive fixed proportion still survive. This verifies actual counts, not just a limiting local density.
+
+Finally, let p be a new prime divisor of F_i(n0+Lr) with ord_p(u_{ij})≤T for a selected direction. Every q|d_{p,i} appears in Q_{ij}. The small-coordinate valuation equalities and the extra restrictions for q>Z imply
+
+  gcd(d_{p,i},b+c n) divides |k|.
+
+Since v_i≡a_i^n mod p,
+
+  ord_p(u_{ij}) = d_{p,i}/gcd(d_{p,i},b+c n),
+
+and hence d_{p,i}≤|k|T. For large X, |k|T≤Z because θ<1 and k is fixed. This contradicts the original new-prime base-rank cutoff d_{p,i}>Z. The additional direction rank lower bound follows simultaneously for all selected directions.
+
+There is still no bound on every ordinary high singleton square owner, and the nonordinary-pair obstruction remains as stated in the prime-offset theorem. The extension therefore does not settle a fixed-shift squarefree-infinitude case.
