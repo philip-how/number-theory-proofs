@@ -368,3 +368,75 @@ For the exact-moment mismatch theorem, 12 exact rational Haar integrations were 
 For the arbitrary-coefficient polynomial-difference obstruction, 8 exact rational two-dimensional Haar integrations used (H=0,1), (c=2,3), (a=2,3), (L=1,k=3), cleared denominator 7 and arbitrary coefficients of size up to (10^{60}) (no original moment conditions). The finite-difference character coefficients canceled both linear slopes exactly and all zero atoms obeyed the Haar gap, the largest zero-atom mass being (3/16). Tests included the positive power-of-two shift (c=2). Three-dimensional boundary-isolation geometry was independently tested on six rational transverse grids, each with (241^2) points, (H=0,1,2,c=2,3,L=2,a=3); observed good transverse fractions ranged from approximately 0.853 to 0.899. These are illustrative finite grids, not a substitute for the Haar measure bound.
 
 Actual normalized finite differences were evaluated exactly on (+3) canonical prefixes for (p=937,131,139,307), respectively at rows (n=395,2347,5492,8304), orders (d=117,130,138,102), anchors (r=44,7,110,42). Using (L=1,H=0,1,a=2,3) wherever the width fits, and arbitrary coefficients of size (10^{60}) with denominator 7, there were 14 tested word configurations. Every normalized difference was integer at every valid start, and each word had many nonzero differences. In the especially short (p=937) example, (a=2) and (H=0,1) fit 41 and 40 starting positions; only seven and six, respectively, gave zero differences. In the longer examples the maximum zero fraction was below 0.163. These are exact modular checks on the true word and do not assert that any of the words has a low-rank rational characteristic.
+
+### Half-tame alternating-step obstruction when the ordinary order is even
+
+There is a further exact actual-endpoint variant permitting half the ordinary tame step. This treats the compulsory \(\Phi_d\) modes via \(T^{d/2}+1\), rather than \(T^d-1\), and uses the same quantitative step-function proof as (22a)–(25).
+
+Maintain the actual ordinary square dyad assumptions and let \(d\) be even. Write \(D=d/2\) and \(n=K D+r'\), \(K\ge1,\ 0\le r'<D\). There is an integer \(\gamma\) nonzero modulo \(p\) with
+\[
+ 2^D\equiv-(1+p\gamma)\pmod{p^2}.
+\]
+Indeed \(2^D\equiv-1\bmod p\) by exact order, and \(v_p(2^D+1)=1\) by ordinariness. The actual endpoint identity at depth two becomes
+\[
+                   2^{r'}\equiv \sigma c(1-K\gamma p)\pmod{p^2},
+                         \qquad \sigma=(-1)^{K+1}.            \tag{26}
+\]
+The sign is from \(2^n\equiv-c\) and inversion of \(2^{KD}\equiv(-1)^K(1+K\gamma p)\). In particular for large \(X\) under these height/order assumptions, \(r'>H\) for fixed \(c,H\): otherwise \(2^{r'}\equiv\sigma c\bmod p\) forces the exact equality \(2^{r'}=\sigma c\), which is impossible for negative sign, or with positive sign would force \(p\mid K\) by (26); yet \(1\le K\le4X/d<p\). Thus no trivial target monomial lies in the short residue band.
+
+For a rational band polynomial now in the half-step variable,
+\[
+                   P(T)=\sum_{j=0}^L\sum_{h=0}^H a_{h,j}T^{h+jD},
+                   \qquad Z_i=R_{i+r'}-P(S)R_i ,
+\]
+take any \(a\ge2,L\ge0,\ a+L\le X^{\gamma_0}\), where \(\gamma_0\) is sufficiently small as before. On every consecutive interval \(J\) of length at least \(X^\eta\) of canonical starts fitting the full expression, one has
+\[
+          (S^D+1)^a Z_i\ne0
+      \quad\text{at a fraction at least}\quad
+                \frac1{32\,2^H(L+a+1)+16c(a+1)}              \tag{27}
+\]
+of those starts, uniformly over all rational coefficients.
+
+To prove this, put \(x_i=R_i/p^2,\ y_i=\{\gamma R_i/p\}\), and clear denominators with \(\Delta\) to make \(b_{h,j}=\Delta a_{h,j}\) integers. Across the half-step, \(2^{vD}\equiv(-1)^v(1+v\gamma p)\bmod p^2\). Thus for every relevant index the canonical remainder is a unit modulo \(p\); its normalized fractional part is never zero. The identity \(\{(-1)^v z\}-1/2=(-1)^v(\{z\}-1/2)\) for nonintegral \(z\) gives the exact sign-corrected formulas
+\[
+ \begin{split}
+  (-1)^v (R_{i+vD+r'}/p^2-1/2)
+                &=\{\sigma c(x_i+(v-K)y_i)\}-1/2,\\
+  (-1)^v (R_{i+(v+j)D+h}/p^2-1/2)
+                &=(-1)^j\bigl(\{2^h(x_i+(v+j)y_i)\}-1/2\bigr).
+ \end{split}
+\]
+The first uses (26), and the second the ordinary signed half-step binomial formula followed by multiplication by \(2^h\). Consequently, writing \(C_0=(\Delta-\sum b_{h,j})/2\), one has
+\[
+ \frac{\Delta}{p^2}(S^D+1)^a Z_i
+        =2^a C_0+(-1)^a F_\pm(x_i,y_i),
+\]
+where
+\[
+ F_\pm(x,y)=
+  \sum_{v=0}^a(-1)^{a-v}\binom av
+   \left[\Delta\{\sigma c(x+(v-K)y)\}
+       -\sum_{h,j}(-1)^j b_{h,j}\{2^h(x+(v+j)y)\}\right].
+                                                               \tag{28}
+\]
+Indeed in the binomial sum of \(Z_{i+vD}\), its constant baseline contributes \(2^a C_0\); its sign-corrected part contributes the alternating finite difference displayed, with the centered \(-1/2\) constants cancelling. Both the zeroth and first moments in \(v\) vanish for \(a\ge2\), so \(F_\pm\) is integer-valued on the torus, with no unwrapped linear form remaining. Also \(2^a C_0=2^{a-1}(\Delta-\sum b_{h,j})\) is integer. Thus the zero value of the original difference corresponds to one specified integer atom of (28).
+
+The atom proof of (23)–(24) applies verbatim with target characters \((\sigma c,\sigma c(v-K))\), and signed base coefficients \((-1)^j b_{h,j}\). The target \(v=0\) boundary is \(x=K y\bmod1\) (slope \(K>0\)), never identically coincident with any base boundary with slope \(-(v+j)\le0\), or other \(v\ge1\) target boundary. The jump magnitude at that isolated boundary is \(\Delta\). Thus the Haar deficit holds for **any specified atom**, not only zero: on the two isolated arcs the integer values differ. For the empirical comparison the phases \(x_i,y_i\) still evolve by multiplying the actual prime-power remainders by 2 as \(i\) increases, and \(\gamma\ne0\bmod p\), so every bounded-mode conductor argument remains unchanged. In the two-/three-dimensional split use \(K\) in place of \(k\), and third coordinate \(z=K y\bmod1\) in the large case, with target form \(\sigma c(x+v y-z)\). The coefficient bound \(K\le4X/d\le4X^{1-\lambda}\) maintains the strict inequalities \(|A|,|B+KC'|<p\) for the cutoff frequencies, and when \(K>2M_3\) the same nonresonance argument applies. All character counts and size exponents are identical for fixed \(c,H\). Linear cancellation (since \(a\ge2\)) makes direct indicator smoothing valid for any specified atom of (28). Thus the previous empirical-Haar comparison and quantitative deficit prove (27).
+
+The corresponding **half-tame characteristic obstruction** is as follows. If a monic rational characteristic \(Q\) annihilates a block of \(W\) consecutive true canonical remainders, split \(Q_-\) as the product of its factors supported on roots \(\lambda^D=-1\) (with full multiplicities), and \(Q_+=Q/Q_-\). Take \(a\ge2\) at least the largest multiplicity of \(Q_-\). Whenever
+\[
+                    T^{r'}\equiv P(T)\pmod{Q_+},
+\]
+the polynomial \((T^D+1)^a(T^{r'}-P(T))\) is a multiple of \(Q\), by the root partition and multiplicities. Hence it gives identically zero in (27) on all valid starts; contradiction if
+\[
+                     W\ge\lceil X^\eta\rceil+
+                                  a D+\max(r',H+L D).         \tag{29}
+\]
+In particular in the Mahler stable low-rank cyclotomic branch at an ordinary square contact, \(Q_-\) includes the compulsory repeated factor \(\Phi_d\): all primitive \(d\)-th roots have odd primitive exponent when \(d\) is even and hence have \(D\)-th power \(-1\). This uses half the tame step in the repeated-factor width, with a different complementary factor set and corresponding actual anchor \(r'\). For instance it can fit some rows \(d<n<2d\) where the full-step obstruction with \(a=2\) cannot fit at all. It can be applied with the same Hermite representation sufficiency on the \(D\)-power fibers of \(Q_+\), or with a squarefree-complement residue congruence if applicable. It does not assert such a representation for arbitrary high-complexity characteristics, and does not establish fixed-shift squarefreeness.
+
+Exact finite consistency checks of (26)–(28) at actual \(+3\) contacts with even tame orders used
+\[
+ (p,n,d)=(163,344,162),(83,195,82),(11,33,10),
+ (13,46,12),(131,2347,130),(173,3209,172),(1381,7882,1380).
+\]
+Their actual square contacts and ordinary half-step residues were verified by modular powering. With \(L=1,H=0,1,a=2,3\) wherever the canonical window fit, cleared denominator 7 and arbitrary integer band coefficients of size up to \(10^{50}\), all 28 cases (42,490 valid starts) passed the exact centered alternating identity, including 12 cases with positive target sign \(\sigma\). Every displayed half-step discrepancy happened to be nonzero in these finite examples. In 14 of the cases the half-step window fit although the corresponding full-step expression with the same difference order and band length did not. For instance \(p=163,d=162,n=344\) gives \(D=81,K=4,r'=20\), and for \(a=2,H=0,L=1\) the canonical word has 98 valid half-step starts, whereas the full-step expression needs span at least 486 and cannot fit. Similarly \(p=83,d=82,n=195\) gives 69 valid half-step starts with those parameters. These checks illustrate the exact shorter-window effect, not an assertion about a low-rank characteristic or an asymptotic prevalence of these contacts.
