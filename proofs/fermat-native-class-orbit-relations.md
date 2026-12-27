@@ -107,3 +107,38 @@ The companion exact BigInt checker, `checks/fermat-native-class-orbit-recurrence
 ## Scope
 
 These are unconditional restrictions on actual ideals at native owners and their exact Galois orbits, including relations that do not reduce to an individual class order. They do not eliminate arbitrary long or high-coefficient relations, do not constrain conjugation-symmetric principal relations, and do not imply squarefree infinitude. All fields and ideals are actual; no moving shift, synthetic owner or independence hypothesis is used.
+
+## Supplement: arbitrary odd rank, including every fixed prime-power ray
+
+The previous results concern prime r, but neither the ideal relation construction nor the constant-house certificate itself requires primality. Let n>=3 be any odd integer and replace K by Q(U,zeta_n), with zeta_n primitive n-th root, and r by n throughout the native owner and orbit definitions (in particular, t a unit modulo n and ord_(p_i)(2)=Cn). Let omega(n) be the number of distinct prime factors of n. Then the same notation and hypothesis of a nonzero anti-invariant relation yield
+
+ n <= 4^omega(n)*9^(K_total) [ceil(log_2(2^omega(n)*3^(K_total-1)*Theta))+1],       (4)
+
+ n <= 4^omega(n)*36^S*(29/5)^(K_total)
+      [ceil(log_2(2^omega(n)*3^(K_total-1)*6^E*Theta))+1].                        (5)
+
+Indeed, C and n are coprime, so all cyclotomic integrality, Galois labeling, complete splitting, unique primitive-root decomposition and local depth identities remain valid. Since O_K=O_F[zeta_n], theta has an integral cyclic coefficient vector of length n. Its Fourier values at primitive n-th roots are exactly the images of theta, of absolute value Theta under each complex embedding. Nonprimitive Fourier values depend on the representative and need not have any size bound.
+
+This is addressed by the integer-coefficient shift operator
+
+ J(T)=prod_(ell prime, ell|n)(T^(n/ell)-1).
+
+In the n-th discrete Fourier basis it annihilates every imprimitive mode, because a nonprimitive n-th root has order dividing n/ell for some prime ell|n. At each primitive n-th root its eigenvalue is nonzero, and is a unit modulo every q^Mi over p_i: all primitive n-th roots have the same order n modulo p_i and p_i does not divide n. Thus replacing T-1 by J(T) throughout the W/R construction kills all irrelevant imprimitive components integrally without damaging the unique selected surviving component.
+
+For each complex embedding tau of F, orthogonally project the coefficient vector tau(c) onto the primitive Fourier modes. Call the resulting complex vector tau(c)_prim; this is merely an analytic projection, not claimed to have integral entries. Parseval with the unnormalized forward Fourier transform gives
+
+ ||tau(c)_prim||_2^2 = phi(n)*Theta^2/n.
+
+The operator J kills the complementary modes, so applying the full W/R operators to the original integral vector or the primitive projection yields exactly the same complex output. In particular the bound ||J||<=2^omega(n) replaces the previous bound ||T-1||<=2 in both the energy bound for R and the pointwise bound for W. All W/R outputs remain integral since the defining operators act on the original integral vector. The reduction argument still works over q^Mi, Fourier inversion on all n roots being valid since n and their pairwise differences are units; arbitrary imprimitive Fourier values are killed by J. At the chosen p_i, only the selected primitive component of W survives, with the same predicted valuation and consequent nonzero W_j for every index. The sharper filter factors remain units there, because Cn>=6. Finally t* is a unit modulo n by its Galois label, so traversal in increments of t* is one full cycle even when n is composite. The same cyclic contraction and norm count prove (4) and (5).
+
+In particular for every prime-power rank n=r^a, with r an odd prime (including a fixed r and a tending to infinity), omega(n)=1; the constants in (4) and (5) are then identical to (1) and (2). If one such actual owner p has h=v_p(2^(Cn)-1), and P^m is principal, (5) gives exactly (3) with n replacing r. For p<=n^D, h<=n^epsilon, 0<=epsilon<1, it yields
+
+ m/h >= [(1-epsilon) log n - O_D,epsilon(log log n)]/log(29/5).
+
+More generally for arbitrary odd n the same proof subtracts omega(n) log 4 from the numerator (up to the same O(log log n)), i.e.
+
+ m/h >= [(1-epsilon) log n - omega(n) log 4 - O_D,epsilon(log log n)]/log(29/5).
+
+Since omega(n)=o(log n) (the product of omega(n) distinct primes is at least (omega(n)+1)!), the leading logarithmic bound is unchanged for bounded or subpolynomial native depth. This controls actual high-rank owners along fixed odd-prime rays, but does not show that any such rank lacks an owner; the class group may accommodate the growing orders.
+
+The same composite-rank diagnostic now also checks 168 synthetic signed relation patterns at composite n in {9,15,21,25,27,33,35,45,49}, 642 dyadic orientations, 10,460 exact primitive Fourier valuations, 31,660 W/R coefficient checks (4,704 surviving W at the predicted valuation), and includes 4,728 arbitrary imprimitive Fourier contributions to test that J(T) kills them. As before all synthetic local base/ideal data are only diagnostic, not claims of unknown native square owners.
