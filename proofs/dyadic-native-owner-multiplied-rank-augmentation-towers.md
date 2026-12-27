@@ -150,3 +150,15 @@ annihilates the minus \(p\)-primary class group for sufficiently large \(a\), wi
 Take the native root ideal \(J\) with depths divided by \(p\), and let \(x=[J/\bar J]\). Its multiple \(p x\) is represented by the signed rank-prime ideal \(-[R]+[\bar R]\), fixed under \(\sigma\). Thus \(E_0 x\) has order dividing \(p\). It is minus and its \(p\)-primary component vanishes by the annihilation theorem; hence the ideal \((J/\bar J)^{E_0}\) is principal. At native primes the normalized anti-invariant differences now include \(2(p-1)/p\) at the identity orientation and \(-2/p\) at each other top-wild orientation (with opposite signs at the conjugate orientations). These are not integers. The positive width is \(2+(p-1)=p+1\), fixed as \(p\) is fixed. For all sufficiently large \(a\) this lies inside the absolute native profile range, yielding the final contradiction.
 
 Taking a prime divisor of any perfect-power exponent, these three cases give the uniform eventual exclusion. It is stronger than the fixed-\(s\) statement of Section 5, but still only a whole-support restriction: a limb with mixed depths, for example some even and some odd, may satisfy it. It is not an exclusion of an isolated depth-two native owner.
+
+## 7. A shorter classical arithmetic route and fixed-coefficient strengthening
+
+For the pure-perfect-power conclusion of Sections 5–6 alone, there is a much shorter classical argument. The class-group profile proofs remain alternative arguments; no novelty is claimed for the eventual exclusion itself. Put \(X=2^{p^{a-1}}\). The standard cyclotomic substitution identity, using \(p\nmid 2r\), gives
+\[
+ A_a=\Phi_{2rp^a}(2)=\Phi_{2rp}(X).
+\]
+For a fixed nonzero positive rational coefficient \(b\), the polynomial \(\Phi_{2rp}(T)/(pb)\) has rational coefficients and \(\varphi(2rp)=(r-1)(p-1)\ge3\) simple zeros. [Schinzel and Tijdeman, On the equation y^m=P(x), Acta Arith. 31 (1976), 199–204, Corollary 2](https://matwbn.icm.edu.pl/ksiazki/aa/aa31/aa3129.pdf) proves effective finiteness of integer-input, integer-output perfect powers with exponent at least two for any rational polynomial having three simple roots. Consequently for each fixed \(r,p,b\), all sufficiently large \(a\) satisfy
+\[
+ A_a/p\ne b y^s\qquad(y,s\in\mathbf Z,\ |y|>1,\ s\ge2).
+\]
+The bound is effective and uniform for \(b\) varying over any fixed finite menu. Taking \(b=1\) recovers all-power eventual exclusion, and hence the postlift tower construction for both residues of the original owner. The identity and theorem apply more generally to any fixed tame conductor \(m\) prime to the odd tower prime \(p\) with \(\varphi(mp)\ge3\), with a fixed divisor or coefficient absorbed into the rational polynomial. Neither this classical route nor Sections 5–6 exclude mixed-support square divisors, which are precisely the remaining fixed-shift obstruction.
