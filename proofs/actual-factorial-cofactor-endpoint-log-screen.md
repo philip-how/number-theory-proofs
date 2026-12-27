@@ -180,3 +180,63 @@ The factor 2^1−1 is one. All constants in the O(log n) exponent bound are fixe
 This contradicts the matching lower log valuation (1+o(1))log n. Since ε is arbitrary, (10) follows.
 
 In particular an actual p² owner with polynomial-height p and a wholly polynomial-smooth cofactor Q has at least (1/3−o(1))log n/loglog n distinct cofactor primes (subtracting at most the selected p changes the count by one). This is not a claim that all such smooth values are impossible; it strengthens the bounded-support special case of (4).
+
+## 7. Large leading blocks and a growing bank of small primes
+
+There is a complementary tradeoff that no longer assumes log U≤M n, and does not even require polynomial height of the exterior owner p. Fix C>0 and r≥1, and consider the actual exterior prime p>n of depth at least two with Q=(F+s)/p². Suppose
+```
+      Q=U ∏_(i=1)^r b_i^(k_i)+V,
+      U≥1, |V|≤Q, 2≤b_i≤n^C, k_i≥0
+```
+as in (3), but without an upper bound on U; all variables are still integers. Let R=(s−p²V)/(p²U)≠0. For any fixed 0≤β<1, along any sequence of such actual representations satisfying
+```
+                       h(R) ≤ n^(β+o(1)),
+```
+one necessarily has
+```
+             liminf log U / log F ≥ (1−β)/2.             (11)
+```
+This is a new actual-representation restriction at the log-fractional scale of the factorial, not merely for exp(O(n))-sized leading coefficients.
+
+To prove it, fix any 0<θ<(1−β)/2. For every prime ℓ≤n^θ, the exterior p>n is an ℓ-unit. Write P=∏ b_i^(k_i), H=h(R), and let
+```
+        T_ℓ = v_ℓ(F/(p²U)) = v_ℓ(P−R).
+```
+No positivity of T_ℓ is assumed. If T_ℓ≤H/log ℓ, it already has the desired upper bound below. If T_ℓ>H/log ℓ, then because |v_ℓ(R)|≤H/log ℓ, unequal valuations of P and R would give v_ℓ(P−R)=min(v_ℓ(P),v_ℓ(R))≤H/log ℓ, a contradiction. Hence v_ℓ(P)=v_ℓ(R)=g≥0, with g≤H/log ℓ. Divide by ℓ^g as in §4: integer b_i^0=b_i/ℓ^v_ℓ(b_i), rational R_0=R/ℓ^g, all ℓ-units, h(R_0)≤2H. The resulting nonzero logarithmic expression has valuation
+```
+        v_ℓ(∏(b_i^0)^(k_i) R_0^(-1)−1) = T_ℓ−g.
+```
+All exponents k_i are O(n log n) uniformly, since P=(Q−V)/U≤2Q≤2(F+1) and each original base b_i≥2. This does not use an upper bound on U or p.
+
+Apply exactly the explicit Yu 1994 coefficient on p. 242 already cited in §§4 and 6, now keeping its local-prime dependence. Use fixed r+1 rational bases and local degree one. Assign heights H_i=O_C(log n) for the first r bases (indeed log ℓ≤log n here). Sort them and assign the last base R_0^(-1) a height
+```
+        H_last = O_C(H+log n+1)
+```
+at least as large as theirs and satisfying the standard rational height/logarithm requirements. The last coefficient −1 still has minimum ℓ-adic order, hence the improved logarithmic parameter H'=max(H_r,1)=O_C(log n) is valid. The explicit constant has local dependence (ℓ−1)/(log ℓ)^(r+2) times a factor depending only on the number of bases. Since ℓ≥2, this is O_r(ℓ). The exponent bound has logarithm O(log n), and log(10(r+1)H')=O_r(loglog n). Thus in all cases
+```
+ T_ℓ ≤ H/log ℓ
+      + O_(C,r)(ℓ (H+log n+1)(log n)^(r+1) loglog n).      (12)
+```
+If all nontrivial integer-base factors disappear after stripping, the elementary rational height bound for R_0^(-1)−1 is sufficient and is contained in (12). Zero exponents or bases equal to one do not affect the argument.
+
+Choose a fixed ε>0 so small that 2θ+β+ε<1. For large n, H+log n+1 = O(n^{β+ε}). Dividing (12) by n/ℓ gives o(1) uniformly over all ℓ≤n^θ, as the largest power term is n^(2θ+β+ε−1) times a fixed power of log n. The first H/log ℓ term is smaller as well. Since v_ℓ(F)≥floor(n/ℓ)−v_ℓ(c) and n/ℓ→∞ uniformly on this range, it follows that
+```
+              v_ℓ(U) ≥ (1−o(1)) n/ℓ
+                   for every prime ℓ≤n^θ .
+```
+Consequently Mertens' log-prime sum gives
+```
+    log U ≥ Σ_(ℓ≤n^θ) v_ℓ(U) log ℓ
+          ≥ (θ−o(1)) n log n.
+```
+As θ can be fixed arbitrarily close to (1−β)/2 from below, and log F∼n log n, this proves (11).
+
+There is an endpoint-block interpretation when r=1 and ordinary nonoverlapping base-b blocks are used, (Q=U b^k+V) with (0≤V<b^k). Since (R=(s-p²V)/(p² U)), the lower absolute bound |R|≥exp(−H) implies (V≥U exp(−H)−1). By (11), U already has positive fractional log-height, whereas H≤n^(β+o(1))=o(log F). Thus V is positive for all sufficiently large eligible rows and
+```
+        liminf log V/log F ≥ (1−β)/2
+```
+as well. Also Q=U b^k(1+O(1/U)) and Q≤F+1, so
+```
+    limsup [k log b − log V]/log F ≤ β.
+```
+The expression on the left measures the logarithmic size of the empty digit gap between the two blocks, up to at most one digit at either boundary. In particular polynomial-height reduced ratios (β=0) cannot give a macroscopic zero gap, even though the endpoint coefficients are now allowed to have fractional factorial log-height. No assertion is made about arbitrary digit decompositions for which the reduced ratio has height of order n log n.
