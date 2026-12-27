@@ -66,3 +66,24 @@ fraction of the window via ordinary actual owners. At h=2, this extends the perm
 Even when A is near N^(2/3), using the exact capacity (5) can remove an artificial log r loss from the exponent cluster: if Δ/g is comparable to d, then E_q=O(d), so K=O(d), not O(d log d). The exact criterion (1), rather than an unspecified asymptotic error, should be used near the boundaries.
 
 This argument uses true cofactor integrality, an exact forced polynomial relation under clustering, and exact valuations of the residual powers. It does not cover scattered arbitrary singleton owners or settle fixed-shift squarefree infinitude.
+
+
+## 4. Two-stage distinct-prime packing in a wider exponent window
+
+The final exponent cluster can itself be processed by the [nonzero determinant criterion](shifted-power-divided-difference-owner-packing.md), recovering the stronger distinct-prime count in much of the expanded regime. Keep \(A=N^\alpha\), \(2/3<\alpha<1\), \(H=\lfloor\eta A\rfloor\), \(0<\eta<h\), and now assume
+\[
+ 0<\kappa<2\min(h-\eta,h-1),\qquad \Delta=\lfloor B^{\kappa N^{3\alpha-2}}\rfloor .
+\]
+All primes in this corridor are coprime to \(B\) for large \(N\). Choose exactly one actual offset for each distinct prime; §2 in its sharper form puts all but at most \(r-1\) representatives in the last \(K\) offsets, with \(K=o(A)\) by §3. Re-anchor the exponent window there, putting
+\[
+ N'=N+\max(0,t_*-K+1),\qquad 0\le H'\le K-1.
+\]
+Then \(r'=\lfloor N'/A\rfloor=r+O(1)\), \(H'=o(A)\), and \(\Delta\le P/(r'+h)\). The old nonzero determinant lower bound is valid for large \(r'\) by \(C_{r',h}r'!>e|c|2^{r'}\). Its upper criterion holds because
+\[
+ H'\log B+\log C^*_{r',h}+\tfrac12r'(r'+1)\log\Delta
+      \ =\ (\kappa/2+o(1))N^\alpha\log B
+      \ <\ (h-1)\log P
+\]
+and the other determinant divisor terms are nonnegative. (Here \(C^*_{r',h}=C_{r',h}+|c|2^{r'}/r'!\).) Thus at most \(r'\) distinct primes have their chosen representative in that final window. Including the at most \(r-1\) earlier representatives, there are at most \(r-1+r'=O(N^{1-\alpha})\) distinct owners in the entire original window. This conclusion concerns all distinct actual owners in the specified corridor, including nonordinary ones; for ordinary owners it also bounds the number of represented rows.
+
+In particular at depth two, any fixed \(\eta<2\) and \(\kappa<2\min(2-\eta,1)\) now give the stronger \(O(N^{1-\alpha})\) packing, whereas the original nonzero criterion required \(\eta<1\) and \(\kappa<2(1-\eta)\). This gains a genuinely wider window while preserving the distinct-prime packing scale. No conclusion is drawn about unrestricted prime-coordinate coverage.
