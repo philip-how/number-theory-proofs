@@ -87,3 +87,25 @@ In particular every actual square owner p in a limb A± obeys (p^2\le A_\pm/d_\p
 For prime m=r>5, the two limbs partition actual native factors at rank 4r up to the seed factor 5, and prior exact seed-five limb classification already forces an odd-depth native factor in both limbs (see [the exact partition note](fermat-seed-five-exact-aurifeuille-partition.md)). The bound here further implies that a limb with exactly one odd-depth native prime q (possibly together with seed 5) must have (q\gg r²/(\log r)^2). If the W2 singleton owner is in either limb, that restriction still permits it to coexist with one or more large ordinary native factors. No squarefree-infinitude conclusion for fixed 2^n+1 is claimed.
 
 Finally all sufficiently late pairs (k,sign) give distinct individual quadratic fields: if a field repeats, its unique positive fundamental unit must have identical trace 2^{k+1}±2. The two traces for each k are distinct, and the ranges are strictly ordered and disjoint for k≥3. Thus each individual moving squareclass d± occurs only finitely often (indeed at most once in the tail).
+
+## Appendix: arbitrary integers supported on a fixed finite prime set
+
+Theorem 1 holds more generally with (B^k) replaced throughout by any positive integer M all of whose prime factors lie in a fixed finite set S, as M tends to infinity. The index is eventually 1, except precisely when σ=+1, C=±2 and M is a square, in which case it is 2 and the fundamental unit has trace √M and norm −C/2. In particular the regulator is ((\log M+O_C(1/M))/\ell).
+
+Only the normalized logarithm estimate needs replacing. Write (M=\prod_{i=1}^{s}p_i^{a_i}) over the fixed distinct primes (p_i\in S), (a_i\ge0). In the notation of Theorem 1, η=M+C+O(1/M) and (ell R=\log M+O_C(1/M)). Use the nonzero real form
+[
+\Lambda=\sum_{i=1}^s a_i\log p_i-\ell\log\epsilon
+]
+(nonvanishing by absolute norms as before). Apply E. M. Matveev, *An explicit lower bound for a homogeneous rational linear form in the logarithms of algebraic numbers. II*, Izvestiya Mathematics 64 (2000), 1217–1269, [DOI 10.1070/IM2000v064n06ABEH000314](https://doi.org/10.1070/IM2000v064n06ABEH000314), Eq. (1.3), p. 1218, and Corollary 2.3, p. 1219 ([primary PDF](https://www.mathnet.ru/links/11696330cc866d273c92c771a63da235/im314_eng.pdf)). This form of the theorem uses (D) for the number field degree, (n) for the number of logarithms, (A_i\ge\max(D h(\alpha_i),|\log\alpha_i|,0.16)), and normalized coefficient (B'=\max(1,\max_i |b_i|A_i/A_n)). It states for nonzero Λ
+[
+\log|\Lambda|>- C_1(n) D^2\left(\prod_{i=1}^n A_i\right)\log(eD)\log(eB'),
+]
+where in the real case (C_1(n)=\min\{(en/2)30^{n+3}n^{3.5},2^{6n+20}\}). No strong multiplicative independence is required for this corollary; ordinary multiplicative independence nevertheless holds here by absolute norms followed by unique factorization of rational primes.
+
+Take (n=s+1,D=2), (A_i=2\log p_i) for i≤s, (A_n=R) for the final algebraic number ε. The units have height R/2 and R≥log((1+√5)/2)>0. Then (a_i A_i\le2\log M), and ℓ is asymptotic to log M/R, so
+[
+B'\ll \max(1,\log M/R), \qquad \prod_{i=1}^n A_i\ll_S R.
+]
+Combined with (|\Lambda|\ll_C M^{-1}), the lower bound gives ((\log M)/R\ll_S\log(e\max(1,\log M/R))); therefore this ratio, and hence ℓ, is bounded. The case with some (a_i=0) may also be treated by omitting those terms, taking a maximum over the finitely many subsets of S.
+
+Step 2 works unchanged with (F_\ell(Z;\nu)-C=M): outside the same fixed set of rational primes S all prime-ideal valuations of the factors vanish, and the two distinct roots give the same finite S-unit equation. A finite number of integer Z determines a finite number of M, now uniquely determined by (F_\ell(Z;\nu)-C). Thus all ℓ≥3, as well as ℓ=2 outside its stated exception, are excluded for all sufficiently large M. The converse exceptional construction uses the same integral trace √M, with no need for M to be a power of a single base. This proves the stronger theorem.
