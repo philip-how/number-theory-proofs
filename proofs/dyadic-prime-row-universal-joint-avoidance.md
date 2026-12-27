@@ -1,6 +1,6 @@
-# Uniform good prime-exponent rows with both signed dyadic shifts
+# Uniform good prime-exponent rows with linear ordinary-prime cutoffs
 
-*AI-assisted proof note, 27 December 2026. This is an unconditional near-linear actual prime-square exclusion, with a uniform positive relative lower density and no squarefree-seed assumption. It leaves the large ordinary first hits and unknown Wieferich primes unresolved, so is not squarefree infinitude or a solution of Erdős #1102.*
+*AI-assisted proof note, 27 December 2026. This is an unconditional linear-height actual prime-square exclusion, with a uniform positive relative lower density and no squarefree-seed assumption. Section 6 strengthens the cutoffs to p≤X/4 for each sign individually, p≤X/6 jointly, and p≤X/2 for at least one fixed sign along a subsequence of prime-exponent ranges. It leaves the large ordinary first hits and unknown Wieferich primes unresolved, so is not squarefree infinitude or a solution of Erdős #1102.*
 
 **Theorem.** For every fixed odd integer c and every fixed η>0, the relative lower proportion of prime exponents r≤X for which BOTH integers 2^r+c and 2^r−c avoid every odd ordinary prime square p² with p≤X/(log X)^η, as well as the two Wieferich prime squares 1093² and 3511², is greater than 0.167. In fact with the cutoff p≤X/100 (ordinary primes only), the relative lower proportion still exceeds 0.147. The lower bounds are uniform over all odd integers c, even if c varies with X. For fixed c both integers are positive for all sufficiently large r. There is no assumption that the specified Wieferich primes are the only ones.
 
@@ -112,3 +112,41 @@ After X tends to infinity, send the fixed Y to infinity. The raw tail Σ_{p>Y}w_
 ## 5. Reproducibility
 
 [The exact integer and rational checker](../checks/dyadic-prime-row-universal-ordinary-mass.py) constructs all orders through 10^6, the ceiling mass bounds and the finite conditional product. The analytic tail uses the explicit Rosser--Schoenfeld constants and the prime-counting estimate stated in §2. The integer checker alone does not certify the analytic tail; the proof supplies it separately.
+
+
+## 6. Larger cutoffs and a joint sign-budget improvement
+
+The previous finite conditional bound can be sharpened by also tracking the 2-adic CRT coordinate. In a single-sign problem, a tame exponent fixes one class modulo 2^v where v=v_2(d_p); when v≥2 this has relative mass 2^(1−v) among the odd units. In the joint-sign problem the two potential phases differ by L_p/2, so their union of 2-adic residues is contained in one unit class modulo 2^(v−1) when v≥2. Consequently if v≥3, this larger class has mass 2^(2−v); at smaller v there is no useful restriction on the odd coordinate. If only one sign is actually present, the stated class still contains all its allowed phases.
+
+As before condition on earlier avoidance in a finite bank and on all coordinates other than the 2-coordinate. Let U be the sum of the maximum restricted 2-adic fractions from earlier primes: in a single-sign problem each contributes 2^(1−v) when v≥2, otherwise zero; in a joint problem each contributes 2^(2−v) when v≥3, otherwise zero. An earlier square event with no 2-adic restriction, conditional on other coordinates, either forbids all odd 2-adic coordinates or none, so on a nonempty earlier-safe fiber it removes none. Thus retained mass is at least 1−U whenever U<1. For the current restricted fraction u, the conditional availability upper bound of the current tame 2-coordinate is min(1,u/(1−U)) when 0<u and U<1, and just 1 otherwise. This multiplier may be included in B_p of §3 together with the odd-coordinate bounds, by exactly the same conditional-coordinate argument. For a single sign the raw mass is w_p^(1)=1/φ(L_p) instead of w_p.
+
+It is not necessary to place every small prime in the finite conditional bank. We can choose a fixed subset and simply subtract the raw masses of unselected primes along with the later tail. For an explicit reproducible choice, process the ordinary odd primes p≤100 in increasing order. Start with D=1, M=0, all t_q=0, U=0. At each candidate compute the conditional bound B (including the 2-coordinate multiplier) using only previously SELECTED primes; write w for its raw mass in the indicated single- or joint-sign problem. Select p if w≥DB. If selected, update D←D(1−B), M←M+w, the earlier-constraint counts t_q, and U; otherwise do not change any quantities. This is just a convenient deterministic selection, not a claim of global optimality. [The accompanying exact rational checker](../checks/dyadic-prime-row-universal-linear-cutoff.py) gives the following bank results (the separated signed mass and tail are from §2):
+
+Single sign:
+    selected primes = 3,5,7,11,17,23,29,31,43,47,53,59,67,79,83,89;
+    D_1=22198031090147138715782863/67893000536334304303644672,
+    M_1=5546761667/7167101760.
+
+Joint signs:
+    selected primes = 3,5,7,11,13,17,23,29,31,43,47,53,59,67,79,83,89;
+    D_2=129454512228144410538836279/504054094890966804678574080,
+    M_2=491452723/511935840.
+
+At each selection D lower-bounds the safe proportion of the selected finite bank by multiplying conditional avoidance probabilities. The all-prime raw mass for one sign is less than 0.826427+0.007; for both signs it is less than 1.004413+0.014. The known Wieferich raw masses are at most 7/864 for one sign and 13/864 jointly. Hence after subtracting all unselected ordinary raw masses and the known Wieferich classes, the exact comparisons give
+
+    D_1−(0.826427+0.007−M_1)−7/864 >0.2593,
+    D_2−(1.004413+0.014−M_2)−13/864 >0.1833.                 (C)
+
+These improvements require no fixed seed and are uniform in c. They hold initially as finite-bank bounds, and transfer to actual increasing ordinary cutoffs by the same count as §4.
+
+There is also a useful refinement of the high-period first-hit budget. If L_p>2X, then for BOTH signs taken together, there is at most one integer r in 1≤r≤X at which p² hits. Indeed if both sign classes exist, their separation on the cyclic period L_p is L_p/2>X. If only one exists the assertion is immediate. For the intermediate periods sqrt X<L_p≤2X, necessarily p≤2X/log_2(p+1), because d_p≥log_2(p+1). Uniformly this implies p=O(X/log X) in this range (split off p≤sqrt X); thus the +1 counting errors from these intermediate periods over all p are o(π(X)) by PNT. Their X/L_p terms are also o(π(X)), from the tail of §2 since p>X^(1/4). All shorter ordinary periods are treated by BT as before, with the finitely many small primes incorporated in (C).
+
+Consequently, at an ordinary prime cutoff P(X)=CX with any fixed C>0, the high-period error across BOTH signs is bounded by (C+o(1))π(X), rather than 2Cπ(X). For P(X)=X/(log X)^η it is again negligible. In particular, simultaneously clearing known Wieferich primes throughout, we have the following stronger actual good-row statements for every fixed odd c:
+
+* Each sign individually has relative lower good-row density at least 0.2593−C for p≤CX. In particular p≤X/4 has proportion >0.0093 in the limiting lower-bound sense (the exact margin in (C) is strict).
+* Both signs at once have relative lower good-row density at least 0.1833−C. In particular at p≤X/6 this exceeds 0.0166.
+* Let G_+(X) and G_−(X) count prime exponents up to X good for the corresponding sign at cutoff p≤CX and both known Wieferich primes. Applying the individual-sign finite and short-period lower bounds to each sign, and charging the high-period first hits only once across the two signs, gives
+      liminf_{X→∞} (G_+(X)+G_−(X))/π(X) ≥0.5186−C.
+  Thus at C=1/2 at least one fixed sign for every fixed c has upper relative good-row density at least 0.0093, with a strictly larger bound from the exact comparisons.
+
+All ordinary prime cutoffs and proportions here refer to actual prime exponents, not a formal infinite union of residue classes. The unfilled branches remain ordinary owners above the stated linear cutoff and unknown Wieferich owners. The improved cutoff p≤X/2 for one sign does not imply infinitely many wholly squarefree terms.
