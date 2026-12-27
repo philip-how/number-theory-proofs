@@ -184,3 +184,47 @@ imply
 Consequently \(t_0z=Bsx\). Substitution gives
 \((t_0^2-Bs^2)(c_0-\sigma Bx^2/t_0^2)=0\).
 The second factor cannot vanish: if \(\sigma=+1\) it would imply \(c_0t_0^2=Bx^2\), impossible by an odd prime of the squarefree \(c_0>1\) occurring to odd depth on the left and even depth on the right; if \(\sigma=-1\) it is positive. Thus \(t_0^2=Bs^2\), so oddness forces \(B=1,t_0=s,z=x\). The labels coincide. These conclusions are only for the explicitly congruence-compatible labels (7); they do not prove that such labels exist for every shift or every row.
+
+## 8. Unconditional single-label certificates and actual singleton examples
+
+The ABC inputs are not necessary for the exact algebraic conclusions at an individual label once its discriminant is known sufficiently large. For the congruence-compatible setup of §7 (or the \(c=3\) setup), assume \(L>0\), \(\Delta>0\), \(D>1\), \(D\ne c_0\), and \(n>2t\) with \(n+2-2t\ge3\) and the claimed trace valuation \(t=v_2(y-\sigma x)\). Put \(N=n-2t>1\), and let \(q\) be its least prime divisor. All of these assumptions can be checked directly. The following two purely integral tests suffice:
+\[
+D^3c^2>64(L+c)^4,\qquad
+D^2c>16c_0^2(L+c)^2\,2^{2N/q}. \tag{9}
+\]
+Indeed \(\lambda<L+c\) for either sign and \(L\ge1\); the first inequality gives \(D>4\varepsilon^{2/3}\), so the fundamental-unit argument excludes all exponents \(\ge3\), while \(D\ne c_0\) excludes exponent two. For class-order saturation, the half-regulator argument does not need the known unit \(\varepsilon\) to be fundamental: multiplying by its integer powers is legitimate regardless. If \(h\) were a proper divisor of \(N\), \(h\le N/q\), the balancing inequality would give
+\[
+D\le4c_0\theta\,2^{N/q}<4c_0(L+c)2^{N/q}/\sqrt c,
+\]
+contrary to the second inequality. Thus the exact class order follows. The narrow-order, full actual S-unit and anti-ray order conclusions then apply by the same algebraic arguments and with the indicated local hypotheses. No asymptotic ABC claim is needed for these single-label certificates.
+
+Here are five explicit verified \(c=3\) labels. All have odd ordinary owners \(p\); their \(x=p^e\), \(p^e\mid F+3\); the displayed \(D\) is squarefree. Each passed both exact integer tests in (9), the trace/splitting conditions, and \(D\ne3\). The listed order pairs are ordinary and narrow split-two class orders.
+
+| \(n\) | \(p^e\) | \(L\) | \(D\) | Order pair |
+|---:|---:|---:|---:|:---|
+| 17 | \(5^2\) | 5268 | 6937953 | (15, 30) |
+| 17 | \(7^2\) | 2724 | 1855041 | (15, 30) |
+| 33 | \(11^3\) | 6455076 | 10417001541441 | (31, 62) |
+| 37 | \(5^2\) | 5497558164 | 7555786441640762721 | (35, 70) |
+| 38 | \(7^2\) | 5609753154 | 1966833153050809233 | (34, 34) |
+
+The exact factorizations of the discriminants in that order are
+\[
+\begin{aligned}
+&4\cdot3\cdot11\cdot210241,\\
+&4\cdot3\cdot618347,\\
+&4\cdot3\cdot11\cdot315666713377,\\
+&4\cdot3\cdot11\cdot22907\cdot9995338783091,\\
+&16\cdot3\cdot151\cdot1093\cdot2833\cdot6949\cdot201781.
+\end{aligned}
+\]
+Every displayed odd factor is prime by trial division up to its square root. The shifted powers factor as
+\[
+\begin{aligned}
+2^{17}+3 &=5^2\,7^2\,107,\\
+2^{33}+3 &=5\,11^3\,577\,2237,\\
+2^{37}+3 &=5^2\,35573\,154543,\\
+2^{38}+3 &=7^2\,5609753203.
+\end{aligned}
+\]
+Thus the \(n=37,38\) labels are genuine singleton depth-two owners, and \(n=33\) is a singleton depth-three owner. These are unconditional demonstrations of the algebraic conclusions. They are not exclusions of singleton owners; in fact the factorizations exhibit them.
