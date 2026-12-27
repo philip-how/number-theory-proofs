@@ -32,7 +32,7 @@ These extend the fixed-coefficient sparse torus theorem in proofs/dyadic-square-
 
 ## 2. Inputs: precise moving Borel and GCD statements
 
-We use J. Grieve and J. T.-Y. Wang, *Greatest common divisors with moving targets and consequences for linear recurrence sequences*, Trans. Amer. Math. Soc., DOI https://doi.org/10.1090/tran/8220, primary preprint https://arxiv.org/pdf/1902.09109 (v2, 10 Aug 2021).
+We use N. Grieve and J. T.-Y. Wang, *Greatest common divisors with moving targets and consequences for linear recurrence sequences*, Trans. Amer. Math. Soc., DOI https://doi.org/10.1090/tran/8220, primary preprint https://arxiv.org/pdf/1902.09109 (v2, 10 Aug 2021).
 
 First, Lemma 3.3 (preprint pp. 12–13): for a moving zero relation
 \[
