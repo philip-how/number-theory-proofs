@@ -172,3 +172,37 @@ Both the binary carry sequence and its ternary first \(d\)-difference have exact
 A separate genuine fixed \(+3\) ordinary prime \(p=536870909\), \(d=p-1\), \(n=1745640161045622899\) from the joint modulus--cofactor proof, was tested at four values \(H_0=1,2,1234567,p-1\). In each case an actual slope \(s_i\) satisfying all 16 good-slope inequalities and the central-third condition on \(H_0s_i\bmod p\) occurred in the first two phase starts. The exact wild coordinates at \(i\) and \(i+dH_0\), obtained by modular powering, gave different carries already at the first compared step (and over the entire \(L_0\)-step comparison). This illustrates (12)'s obstruction without an assumed distribution of initial intercepts. The check does not enter the proof or replace the stated subgroup bound.
 
 These results exclude specified short cyclotomic complement descriptions of the actual cofactor, not arbitrary long and complex descriptions, and not a generic fixed-shift singleton square.
+
+### Symmetric grid order: avoid an exponential cost in the complement multiplicity
+
+In the two-period theorem above one may instead choose
+\[
+ L'=\max\{L_0,a,3(a-2)+1,12\},\qquad
+ U'=\max\{2,b+1,(2^{a-1}+1)(b-1)+1\}
+\]
+and replace (9) by
+\[
+                         W\ge K_0+L'd+(U'+b)h.               \tag{13}
+\]
+The same conclusion \(pd\mid h\) holds under the same fixed-polynomial tame-order hypothesis \(d\ge p^\sigma\), for sufficiently large \(p\). This variant needs no preliminary application of the sparse polynomial bound, which in its original ordering could be expensive for large \(b\).
+
+Indeed (8) still gives the exact mixed difference relation \(\Delta_h^b\Delta_d^{a-1}C=0\). Reverse the two orders of polynomial propagation. For each of the first \(K_0\) starting phases \(i\), and each \(0\le j\le L'-a\), the sequence on the \(h\)-grid
+\[
+                         Z_u=\Delta_d^{a-1} C_{i+u h+j d},
+                                         \quad 0\le u<U'
+\]
+has \(b\)-th forward differences zero when the entire window fits. Condition (13) guarantees this by the same degree/window count as above. The integer values lie in \([-2^{a-2},2^{a-2}]\), because positive and negative binomial coefficient sums in \(\Delta_d^{a-1}\) are each \(2^{a-2}\). The sequence is polynomial of degree at most \(b-1\) on the grid; by \(U'>(2^{a-1}+1)(b-1)\), it is constant. In particular at \(u=0,1\) these differences coincide. Hence the sequence
+\[
+                              C_{i+h+jd}-C_{i+jd},
+                                              \quad 0\le j<L'
+\]
+has \((a-1)\)-th forward differences zero, with values in \(\{-1,0,1\}\). By \(L'>3(a-2)\) it is constant in \(j\). This is exactly (11) with \(L'\) in place of \(L\).
+
+For clarity the preliminary conclusion \(d\mid h\) now follows directly by summing this constant comparison over \(L'\) terms using (2): the centered size of \((2^h-1)s_i\bmod p\) is \(<2p/L'<p/4\) for \(K_0\ge\lceil\log_2p\rceil+2\) consecutive starts, and the same doubling argument as (5) applies. The full-order conclusion then follows from the identical BGK coset and good-net argument, since \(K_0\ge d,\ L'\ge L_0\). No estimates for the wild intercepts are added.
+
+The two alternatives (9) and (13) have respective size requirements of order
+\[
+         (L_0+a2^b)d+b h+\log p,\qquad
+         (L_0+a)d+2^a b h+\log p.
+\]
+Thus if the ordinary compulsory factor \(\Phi_d\) has its minimum multiplicity \(a=2\), the second form avoids any exponential dependence on the complement's multiplicity, whereas the first is useful when the complement is simple. In the setting of the low-rank polynomial-height branch of the Mahler theorem with \(a=2\), this also rules out a single distinct complementary cyclotomic index \(\Phi_h^b\) **even with growing \(b\)**: here \(bh\ll s(1+\log\log(3s))=o(W)\), and \(d=o(W)\), so (13) holds for large rows. Its conclusion \(pd\mid h\) is then incompatible with \(h<W\le n+1\) at ordinary high primes. As before, this concerns the described cyclotomic characteristic rather than a generic actual owner.
