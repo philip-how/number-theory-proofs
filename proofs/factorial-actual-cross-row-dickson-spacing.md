@@ -204,3 +204,23 @@ Taking the uniform limsup of the normalized possible deficit, and then H→∞, 
 For a moving corridor with real center f(n), halfwidth w and sum W of absolute center increments, every chosen assignment has V≤W+2w(J−1). If W=o(L F_*^sigma), w=o(F_*^sigma), comparison with (3) proves J=o(L). For a fixed finite collection, assign each covered row to one corridor and sum the individual o(L) bounds. For an interval of width ≤F_*^sigma, choose a slightly larger exponent sigma' still below the strict admissible bound; its halfwidth is then o(F_*^sigma') and its center variation is zero. This also proves the stated fixed finite interval result.
 
 The estimates do not limit arbitrary high-center variation or an unrestricted number of independently scattered intervals. In particular they cannot exclude a singleton at each row with globally widely spread prime coordinates; neither fixed-shift case of Erdős #1102 P follows. No novelty priority or external human verification is claimed.
+
+## 9. Pointwise packing throughout a short block above the cube root, and actual growing-lag transfer
+
+A useful genuinely uniform part of the argument does not need local goodness. Take T=A+L−1, L=o(A), F_*=T!/g, and fix theta>1/3. For every threshold P≥F_*^theta, consider ALL actual prime-square owners p≥P on every row in [A,T]. If no such owner exists the conclusions are vacuous. For all sufficiently large A the owner primes are distinct across the block (including any possible contacts at the same row), and every two of them, with smaller prime p, have spacing
+
+    |p'−p| ≫ max{ (p^4/F_*)^(1/3),  p³/F_* }.              (11)
+
+The implied constant is fixed, independent of the interval placement and width. In particular, every adaptive prime-coordinate interval of absolute width W contains at most
+
+    1+O(W / max{ (P^4/F_*)^(1/3), P³/F_* })
+
+of these genuine owner rows, and the total number in the block is
+
+    O(min{F_*^(1/3)P^(-1/3), F_*/P²}).                   (12)
+
+Proof: for distinct physical rows n<m in the block, write F=m!/g and R=m!/n! as before. Uniformly log R≤(L−1)log T=o(log F), so R=F^{o(1)} even though the lag is not fixed; also p≥F_*^theta≥F^theta. The base derivation in Section 3 used only the growing-shift bounds |d|,|c_i|=F^{o(1)} and p of positive factorial-scale height. Its cube exception (7) would force p³/F=O(1), contrary to theta>1/3. Hence the base gap holds pointwise for any pair in the block. The direct recurrence bound in Section 6 also needs only R−1<p_n and distinct primes, valid uniformly here. Combining the two and F≤F_* proves (11). A shared prime at two rows would have p²|R−1, again impossible. Distinct primes at a single row would have product p²p'^2≥P^4>2F_* for large A, larger than Y_n; hence each row has at most one of the stated high owners.
+
+The interval count follows by ordering its primes and using the common lower spacing in (11). To obtain (12) without a number-of-bands error, put delta(x)=c_1 max{(x^4/F_*)^(1/3),x³/F_*}, with c_1 a sufficiently small positive absolute constant. By (11), the intervals [p,p+delta(p)] for all actual high primes sorted in increasing order are disjoint except possibly endpoints. Also p²≤2F_* whenever p is an actual owner, so delta(p)≤p/2 for small c_1. For t in this interval, delta(t)≤8 delta(p), by the positive-power formulas. Each such interval therefore contributes at least 1/8 to the integral of 1/delta(t) from P to infinity. Integrating the two separate inverse-power majorants gives (12).
+
+More generally, the pointwise locally good spacing estimates of Sections 3–6 extend to any growing actual lag a=o(n) with the stated valuation-one local prime: the same argument has log R=o(log F), the shift difference remains F^{o(1)}, and every fixed-level grid and correction estimate is unchanged. This is not a density-one assertion for an arbitrary growing-lag selection; the uniform density proof in Section 7 was for fixed finite lag menus. The total number bound (12) is generally far too large to exclude a dense row cover in the intermediate owner-height range.
