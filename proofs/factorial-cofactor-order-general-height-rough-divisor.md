@@ -84,3 +84,71 @@ The composite and rational results also admit the fixed fractional \(O(X^{2/3})\
 ## Scope
 
 The general-height result applies to actual prime-square cofactors throughout stretched-exponential owner-height ranges. The composite version constrains cofactors after removing any bounded rough divisor, and the ratio version rules out low-order factorial-conductor relations among bounded-height rough quantities tied to actual ordinary or square contacts. None supplies grounds that the actual owner or its cofactor must violate the order constraint. In particular no fixed-shift squarefreeness closure is claimed.
+
+---
+
+## Supplement: support-prime refinement for rough ratios
+
+This is a refinement of the preceding general-height and rough-divisor supplement, especially its Section 3. The same fixed \(c,s,F,S\) and \(O(X^{2/3})\) single-prime contact count apply. A contact prime here means an ordinary exterior prime \(p>n\) with \(p\mid S\); actual square owners are included. For rational ratios all congruences are in the unit groups, since all prime factors of their reduced numerator and denominator exceed \(n\).
+
+## 1. Count support primes instead of rational ratios
+
+Fix an interval \([X,2X]\), height cap \(P\), and base bank of odd primes \(\ell\le Y\le X\). At each base form the finite set of reduced positive rational numbers \(R=A/B\ne1\) with \(1\le A,B\le P\), prime factors exceeding both \(X\) and \(\ell\), and \(R^{\ell-1}\equiv1\bmod\ell^{k_\ell}\), where
+\[
+ k_\ell=\left\lceil\frac{2m\log P}{\log\ell}\right\rceil
+\]
+and \(m\ge4\) is a fixed integer. These are the bad ratios. Select maximal linearly independent valuation vectors from this set, with rank \(d_\ell\); let \(\mathcal U_\ell\) be the union of their prime supports. Every bad ratio is supported in \(\mathcal U_\ell\), since its vector is in their \(\mathbb Q\)-span. Products of \(m\) distinct selected independent ratios are distinct rational numbers with numerator and denominator at most \(P^m\). If two such products had the same residue modulo \(\ell^{k_\ell}\), the nonzero integer cross-product difference would be divisible by \(\ell^{k_\ell}\) but have absolute value \(<P^{2m}\le\ell^{k_\ell}\), impossible. Thus \(\binom{d_\ell}m\le\ell-1\), because the Teichmuller subgroup has order \(\ell-1\). This proves
+\[
+ d_\ell\le m\ell^{1/m}.                                  \tag{1}
+\]
+
+Instead of counting all ratios supported on these primes, we only count potential contact primes. For any prime \(p>X\) put
+\[
+ W(p)=\sum_{\ell\le Y,\ \ell\ {\rm odd\ prime},\
+                          p\in\mathcal U_\ell}\frac{\log\ell}{\ell-1}.
+\]
+If a ratio \(R\) contains \(p\) in its reduced numerator or denominator, every base in this bank where \(R\) is bad contributes to \(W(p)\). This remains true if the ratio varies with the row or the owner. Hence after excluding the primes with \(W(p)>1\), every ratio containing a remaining contact prime has bad-bank mass at most one. The elementary single-prime contact count transfers these prime exceptions to rows. No enumeration of all ratios or their multiplicities is needed.
+
+For example, if \(P=(2X)^C\) with \(C>1\) fixed, each selected valuation vector has at most \(4C\) support primes, so \(|\mathcal U_\ell|\le4C d_\ell\). Taking \(Y=X\) and summing \(W(p)\) over primes \(p\) gives \(O_{C,m}(X^{1/m}\log X)\). All exceptional rows number \(O_{c,C,m}(X^{2/3+1/m}\log X)\), regardless of the support-size exponent in the preceding supplement's ratio count. On all other rows the same local order estimates give \(\log\operatorname{ord}_F(R)\ge\log F-O_{c,C,m}(n)\) for every ratio as above containing any contact prime, provided its prime factors all exceed \(n\). Here omitting primes between \(X\) and \(n\le2X\) costs \(O(n)\) valuation mass by Mertens. The ratio itself is never \(1\).
+
+## 2. Relative-height bounds throughout the stretched-exponential range
+
+Fix \(C>1\), \(0<\beta<1\), and \(m\ge4\). For every row \(n\in[X,2X]\) we consider all contact primes \(n<p\le\exp(n^\beta)\), and all reduced positive rational numbers \(R=A/B\ne1\) with
+\[
+ A,B\le p^C,\qquad
+ \text{every prime factor of }AB\text{ exceeds }n,\qquad
+ p\mid AB.
+\]
+The last requirement means \(p\) remains in the support of the reduced ratio. We prove simultaneously for every such contact and ratio, outside at most \(O_{c,C,m,\beta}(X^{2/3+1/m}(\log X)^2)\) rows, the bound
+\[
+ \boxed{\quad
+ \log\operatorname{ord}_F(R)
+  \ \ge\ n\log\left(\frac{n\log n}{\log p}\right)
+                   -O_{c,C,m,\beta}(n).\quad}             \tag{2}
+\]
+
+To prove it, split \(\log p\) into dyadic intervals \([H_0,2H_0)\), starting with \(H_0=\log X\), then doubling and stopping when the intervals cover \(\log p\le(2X)^\beta\). There are \(O_\beta(\log X)\) such intervals. For a fixed interval use
+\[
+ \log P=2CH_0,\qquad
+ Y=\min(X,X\log X/(2CH_0)).
+\]
+For sufficiently large \(X\), \(Y\ge X^{(1-\beta)/2}\), uniformly over these intervals.
+
+Build the sets \(\mathcal U_\ell\) from Section 1 for this cap and bank. Each selected valuation vector has total weighted support \(\sum_{q\ {\rm in\ support}}\log q\le \log A+\log B\le2\log P=4CH_0\). Therefore at most \(4C\) of its support primes can have \(\log q\ge H_0\), regardless of the possibly much larger total support size. Consequently the number of primes \(p\) in the chosen height interval that lie in \(\mathcal U_\ell\) is at most \(4Cd_\ell\ll_{C,m}\ell^{1/m}\). Summing their weights \(W(p)\) over primes in this interval gives \(O_{C,m}(Y^{1/m}\log X)\). Hence at most that many primes in this interval have \(W(p)>1\). Their actual factorial contacts discard \(O_{c,C,m}(X^{2/3}Y^{1/m}\log X)\) rows.
+
+For any remaining actual contact \(p\) in this interval, and any admitted ratio \(R\) containing \(p\), the bad-base valuation mass is at most \(nW(p)\le n\). As \(R>0\), \(R\ne1\), and \(\ell\) is odd, its local primary order is
+\[
+ v_\ell(\operatorname{ord}_{\ell^{e_\ell}}(R))
+    =\max(0,e_\ell-v_\ell(R^{\ell-1}-1)).
+\]
+At good bases the depth is below \(k_\ell\). The total good-loss bound is
+\[
+ \sum_{\ell\le Y}k_\ell\log\ell
+ \le2m\log P\,\pi(Y)+\vartheta(Y)
+ =O_{C,m,\beta}(X),
+\]
+since \(\log P\,Y\le X\log X\) and \(\log Y\gg_\beta\log X\). By Legendre and Mertens the bank valuation mass is \(n\log Y+O_c(n)\). Therefore the lcm of distinct local primary powers gives \(\log\operatorname{ord}_F(R)\ge n\log Y-O_{c,C,m,\beta}(n)\). On the chosen interval \(\log p\asymp H_0\), \(n\asymp X\), so
+\(\log Y=\log(n\log n/\log p)+O_C(1)\). This proves (2) for the interval. Summing its discarded-row bound over all \(O_\beta(\log X)\) intervals, using \(Y\le X\), proves the asserted uniform exceptional count. As \(m>3\), it is \(o(X)\).
+
+In particular this extends the ratio result beyond polynomial heights to all relative-height ratios involving contacts in any fixed stretched-exponential range. It is a necessary arithmetic restriction, not a proof of any additional contact or of nonexistence of square owners. The actual low-order residue \(S\bmod F=s\) does not contradict (2): the height of \(S\) vastly exceeds \(p^C\) for such a contact in the given range.
+
