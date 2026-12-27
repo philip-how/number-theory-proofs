@@ -1,6 +1,6 @@
-# Simultaneously dense exact-depth ordinary square banks in \(2^n-1\) and \(2^n+1\)
+# Sharp simultaneous square banks in \(2^n-1\) and \(2^n+1\)
 
-AI-assisted research, 27 December 2026. The order-color density calculation is unconditional. The application uses a precise ordinary-prime lower-density assertion in a recent preprint as a named input, not an independently established theorem in this note. It needs no GRH. It establishes many recurrent bad rows, not squarefree infinitude or a resolution of Erdős #1102.
+AI-assisted research, 27 December 2026. The order-color density calculation is unconditional. The application uses a precise ordinary-prime lower-density assertion in a recent preprint as a named input, not an independently established theorem in this note. It needs no GRH. Section 6 additionally proves the unconditional sharp weighted asymptotic for simultaneous native-depth excess banks restricted to primes dividing the exponent; that theorem does not need the preprint input at all. The results establish many recurrent bad rows, not squarefree infinitude or a resolution of Erdős #1102.
 
 ## 1. Statement and named input
 
@@ -99,3 +99,106 @@ With \(M=\lfloor\pi(X)/4000\rfloor\) as above, the prime number theorem implies 
 This proves the asserted quantitative simultaneous exact-depth banks for every sufficiently large \(N\), not just a subsequence. In the formulation under (A) alone, the same proof uses sufficiently small constants depending on \(\eta\) in place of 4000 and \(100/H_0\).
 
 All selected primes satisfy \(p>\sqrt X\), so unbounded banks force unbounded actual rows. The elementary identity \(2^n\pm2^v=2^v(2^{n-v}\pm1)\) for fixed \(v\ge0\) and \(n>v\) transfers the result to simultaneous shifts \(\pm2^v\), with the extra power-of-two factor irrelevant to the odd prime depths. If \(v\ge2\) that factor of course already blocks squarefreeness. These dense recurring bad banks do not show that every sufficiently large exponent has a square owner, nor that squarefree exponents are infinite.
+
+
+## 6. Unconditional optimal banks of exact relative depth above the native depth
+
+There is a stronger unconditional counting theorem if the absolute depth prescribed in §§1–5 is replaced by the depth **in excess of each prime's own native depth**. It needs neither the named ordinary-prime input (A), GRH, nor any bound on the number of Wieferich primes.
+
+For an odd prime \(p\), put
+\[
+ s_p=v_p(2^{d_p}-1)\ge1.
+\]
+Fix two positive integers \(k_-,k_+\). For an integer \(n\ge1\) let
+\[
+ \begin{split}
+ A_-(n;k_-)&=\#\{p\mid n:p\text{ odd prime},
+                             \ v_p(2^n-1)=s_p+k_-\},\\
+ A_+(n;k_+)&=\#\{p\mid n:p\text{ odd prime},
+                             \ v_p(2^n+1)=s_p+k_+\}.
+ \end{split}
+\]
+Then, **unconditionally**,
+\[
+ \max_{1\le n\le N}\min\{A_-(n;k_-),A_+(n;k_+)\}
+ \ \sim\ \frac{1}{k_-+k_+}\frac{\log N}{\log\log N}.              \tag{4}
+\]
+In particular at \(k_-=k_+=1\), on common actual rows both signs admit
+\((1/2-o(1))\log N/\log\log N\) distinct square-owning primes which themselves divide the exponent. This coefficient is optimal for such primes. The absolute depths are not asserted to be 2, since \(s_p\) may exceed 1. The result also yields arbitrary independently assigned bounded positive excesses \(k_p\) on each finite simultaneous bank as in the direct construction below.
+
+A simple unconditional non-optimal lower bound already follows from picking \(p\equiv7\bmod8\) and \(p\equiv3\bmod8\), which have colors \(0,1\) and density \(1/4\) each by the PNT in arithmetic progressions. The construction (2) with \(h_p-1\) replaced by \(k_p\ge1\) gives relative exact depth \(s_p+k_p\) simultaneously, by LTE, without ordinariness. The sharp coefficient in (4) comes from arranging that arbitrarily many eligible primes have small **odd tame order part**, rather than using the rough product of all selected orders.
+
+### 6.1. Arbitrarily large supply of small odd order parts
+
+For \(p\ne2\), write \(i_p=(p-1)/d_p\) for the residual index and \(u_p=d_p/2^{v_2(d_p)}\) for the odd order part. Let \(\mathcal L\) be any fixed finite menu of odd primes, and define the squarefree divisor of the residual index
+\[
+               J(p)=\prod_{\substack{\ell\in\mathcal L\\
+                                      \ell\mid i_p}}\ell .
+\]
+For a prime \(p\) chosen by natural relative prime density, the events
+\(\ell\mid i_p\) for \(\ell\in\mathcal L\) are mutually independent with probabilities \(1/(\ell(\ell-1))\), and this finite family of events is independent of every fixed \(2\)-adic order color \(\mathcal C_e\) from (1). We give the field justification to avoid any implicit Artin conjecture.
+
+For odd \(\ell\) the event means that \(p\) splits completely in
+\[
+                   K_\ell=\mathbb Q(\zeta_\ell,2^{1/\ell}).
+\]
+The degree is exactly \(\ell(\ell-1)\): the real \(\ell\)-th root of 2 has degree \(\ell\) and generates a nonnormal real field, hence is not in the cyclotomic field; Kummer degree is \(\ell\). The Galois group is the full affine group of a translation modulo \(\ell\) and a multiplier in \((\mathbb Z/\ell)^\times\). Its derived subgroup is the translation group (commutation with multiplier \(-1\) gives all translations), so its maximal abelian field is \(\mathbb Q(\zeta_\ell)\). These fields for distinct odd primes are linearly disjoint jointly: induct in increasing \(\ell\); the preceding compositum has degree with prime divisors strictly less than \(\ell\). Its intersection with the new field is Galois of degree prime to \(\ell\), hence the quotient kills translations and lies in \(\mathbb Q(\zeta_\ell)\). The preceding maximal abelian field, by induction and the direct product group, is the product of the other cyclotomic fields; it has trivial intersection with \(\mathbb Q(\zeta_\ell)\) by coprime conductors. This proves the direct product assertion.
+
+For the two-power field \(E_m=\mathbb Q(\zeta_{2^m},2^{1/2^m})\) in §2, its maximal abelian field is \(F_m=\mathbb Q(\zeta_{2^m})\). Indeed in the affine triple description reduced here to one translation \(x\), the kernel over \(F_m\) consists of even translations. Commutation with complex conjugation \((0,-1)\) gives all translations divisible by 4. Taking an element with multiplier \(u=3\), hence \(x\) odd, its commutator with complex conjugation gives translation \(-2x\equiv2\bmod4\); together these generate every even translation. Since the quotient by translations is abelian, this proves the asserted maximal abelian field. Its degree over \(\mathbb Q\) is a power of 2. Any common Galois subfield with the odd-prime compositum must therefore kill that compositum's derived group (of odd order), so is abelian in both fields. It lies in the intersection of the corresponding cyclotomic maximal abelian fields, which have coprime conductors and intersect trivially. Thus the two-power field and any finite odd menu compositum are linearly disjoint.
+
+It follows by finite Chebotarev that for each fixed finite menu the odd residual-index events have the claimed product law and are independent of every finite-level two-primary order condition. Letting the two-primary cutoff \(m\) increase in the proof of (1) transfers independence to the full color \(\mathcal C_e\), since the unresolved tail \(p\equiv1\bmod2^m\) has density tending to zero; the odd menu remains fixed throughout. All these are finite Chebotarev applications with a controlled tail, with no GRH assumption.
+
+Writing \(\mathbb E_{\mathcal L}\) for expectation in this finite odd law, we have consequently
+\[
+       \mathbb E_{\mathcal L} J
+       =\prod_{\ell\in\mathcal L}
+              \left(1+\frac{\ell-1}{\ell(\ell-1)}\right)
+       =\prod_{\ell\in\mathcal L}(1+1/\ell).                    \tag{5}
+\]
+This can be made arbitrarily large by choosing larger but still finite menus, by the divergence of the reciprocal prime sum. In particular it does not require a limiting full residual-index density.
+
+For fixed \(e=0\) or \(1\), partition primes by the finite possibilities \(J(p)=j\). In a class with that value, \(j\mid i_p\), and therefore \(u_p\le(p-1)/(2^e j)\). Every prime in this class with \(p\le2^e j Z\) has \(u_p\le Z\). By the exact density and independence just proved, the number of these primes, summed over the disjoint \(j\) classes, is
+\[
+  \left(\delta_e\,2^e\mathbb E_{\mathcal L}J+o(1)\right)
+                      \frac{Z}{\log Z}\qquad(Z\to\infty).       \tag{6}
+\]
+Here all factors \(2^e j\) are fixed before \(Z\to\infty\), so the ordinary prime number theorem and the finite density statements suffice for each class. The largest possible \(2^e j\) is also a finite constant depending on the menu. Thus for any arbitrarily large prescribed constant \(C>0\), choose the finite menu in (5) large enough that both colors \(e=0,1\) each provide at least \(C Z/\log Z\) such primes for every sufficiently large \(Z\). Discarding all \(p\le\sqrt Z\) costs \(o(Z/\log Z)\), so the same assertion holds after taking a slightly larger menu to ensure a strict margin. The two selected banks are necessarily disjoint by color.
+
+### 6.2. Exact relative-depth construction and sharp upper bound
+
+Choose exactly \(M=\lfloor C Z/\log Z\rfloor\) primes from each of the two supplies (6), with all \(p>\sqrt Z\), and denote their union by \(\mathcal P\). Their odd tame parts \(u_p\) all divide the odd integer
+\[
+           L_Z=\operatorname{lcm}\{a\le Z:a\text{ positive odd integer}\}.
+\]
+Because \(p>\sqrt Z\) each selected \(p\) has \(v_p(L_Z)\le1\). Set
+\[
+             n=L_Z \prod_{p\in\mathcal P}
+                            p^{k_p-v_p(L_Z)},\qquad
+       k_p=\begin{cases}k_-&p\text{ selected from color }0,\\
+                         k_+&p\text{ selected from color }1.\end{cases}
+\]
+The exponents are all nonnegative. This integer \(n\) is odd, divisible by every \(u_p\), and \(v_p(n)=k_p\) at every selected prime. For color 0 it is divisible by \(d_p=u_p\), and for color 1 it is an odd multiple of \(d_p/2=u_p\). LTE, with no assumption about \(s_p\), gives the exact two-sign relative depths
+\[
+                 v_p(2^n\pm1)=s_p+k_p
+\]
+with minus sign for color 0 and plus sign for color 1. The same construction allows independent prescribed \(k_p\ge1\) on the respective banks, not just the constant two values used in (4), and the common modulus \(2n\prod_{p\in\mathcal P}p\) preserves all these valuations.
+
+The Chebyshev prime-number estimate \(\log L_Z\le\psi(Z)=(1+o(1))Z\) follows from the PNT. Every selected prime is at most \(O_{\mathcal L}(Z)\), so its logarithm is at most \(\log Z+O_{\mathcal L}(1)\). Thus
+\[
+                 \log n\le (1+C(k_-+k_+)+o(1))Z .
+\]
+For any fixed \(C>0\) and \(\epsilon>0\), take \(Z=(1-\epsilon)\log N/[1+C(k_-+k_+)]\), which tends to infinity. The bound makes \(n\le N\) for all sufficiently large \(N\), and gives both bank counts at least
+\[
+ \left(\frac{(1-\epsilon)C}{1+C(k_-+k_+)}-o(1)\right)
+                     \frac{\log N}{\log\log N}.
+\]
+Let \(\epsilon\) tend to zero and \(C\) increase, fixing the corresponding finite menu first in each lower-bound argument. This proves a lower limit of \(1/(k_-+k_+)\) in (4).
+
+For the upper bound, at any odd prime \(p\) which divides \(n\) and one of \(2^n-1,2^n+1\), LTE gives \(v_p(2^n\pm1)=s_p+v_p(n)\) for whichever sign is divisible by \(p\) (for the plus sign the exponent is an odd multiple of \(d_p/2\), necessarily \(d_p\) even). Thus the two counted sets in (4) consist of distinct odd primes whose exact valuations in \(n\) are \(k_-\) and \(k_+\) respectively. If each count is at least \(M\), the two sets alone contribute at least
+\[
+             (k_-+k_+)\sum_{j=1}^M\log p_j
+            \ge(k_-+k_+)(1-o(1))M\log M
+\]
+to \(\log n\), where \(p_j\) is the \(j\)-th prime number in increasing order (with no ordinariness restriction). Explicitly \(p_j\ge j+1\), and Stirling's estimate for \(\log(M!)\) suffices. Since \(n\le N\), rearranging gives \(M\le(1/(k_-+k_+)+o(1))\log N/\log\log N\). The trivial case of bounded \(M\) satisfies the same bound. This proves (4).
+
+The restriction \(p\mid n\) is essential to this optimality claim; no corresponding upper bound is asserted for all possible square owners of the two exponentially large values. In particular (4) does not concern good squarefree rows. The original ordinary-depth assertion in §§1–5 is still conditional on its named density input; this unconditional theorem concerns excess over possibly larger native depths.
