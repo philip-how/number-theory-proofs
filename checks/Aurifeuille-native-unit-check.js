@@ -59,6 +59,9 @@ const Lp=x+1n+2n*a,Lm=x+1n-2n*a;
 assert.equal(Lm%M,0n); assert.notEqual(Lm%(M*p),0n);
 assert.notEqual(Lp%p,0n);
 assert.equal(pow(2n,182n,M),M-1n);
+assert(isPrime(Number(p)));
+assert.notEqual(pow(2n,52n,p),1n); // order 364 cannot lose the factor 7
+assert.notEqual(pow(2n,28n,p),1n); // nor the factor 13
 const sigma=-1n,I=mod(2n*a+sigma,M),rad=henselRoot(2n*Lp,p);
 const Xi=mod(rad*((M+1n)/2n),M);
 const tau=mod(I-2n*sigma+2n*Xi,M);
