@@ -99,3 +99,31 @@ Let B count the distinct odd contributing primes at r∈(T/2,T] in the fixed cla
 Otherwise use exactly the row deletions of the old §8 (prune d_a>sqrt(T), the at-most-one nonreduced prime class hit per modulus d_a, any r=p, and the first lifted-layer crossing >sqrt(T)). There are only O(B(sqrt(T)+1))=O(T/ℓ²)=o(T/ℓ) deleted rows. For each retained bank prime let s=min(s_a,s_b) and d=d_a≤sqrt(T). If p∉U, its native weight at a tame hit is exactly s_b=s; if p∈U, its native depth is s=s_a and the remaining wild layers above it have periods d p^j≤sqrt(T) by the crossing deletion. All retained contact classes at those moduli are reduced (a nonreduced hit would be in the nonreduced base class or have r=p, both removed). By Brun–Titchmarsh and ∑_{j≥1}1/φ(p^j)=p/(p−1)²≪1, the resulting retained p-logmass is O(T s logp/[φ(d)ℓ]) in either case. This is exactly the old bound (12), with no sparsity hypothesis on U itself or a bound on its native depths.
 
 The rank-two torsion product argument is valid for s=min(s_a,s_b), so the aggregate inventory ∑_{p:d≤W}s logp≪W^{3/2} holds for the entire joint bank, regardless of which recurrence set contains p. The low-rank logmass removal (2.2), high-rank bound (2.3), and directional pruning §3 therefore apply without change, using this native depth weight rather than s_b. As all retained r>T/2 and d≤sqrt(T), gcd(r,d)=1, and b≡−ε a^(−r) implies d_b≥d/2 on these retained rows, independent of its wild behavior. Consequently the high-rank contributors counted by the remaining mass supply ≫ℓ²/L² distinct actual U∪W primes with both base-rank lower bounds and the growing directional bank. Take T a fixed sufficiently small multiple of log X as before. All are actual unbounded-contact primes of at least one fixed family; no directional choice between the two is asserted.
+
+
+## 5. An additional height floor without a bounded-native-depth premise
+
+The reciprocal and unconditional joint banks of §§2–4 can also be required to have
+
+    p ≫ Z(X)^2 (log_3 X)^{2/3},
+
+where Z(X)=log_2 X/log_4 X as before. This is weaker than the cubic height floor of §3 under eventual fixed-depth power-freeness, but needs no bound on the native depth s_b (finite-U bank) or s=min(s_a,s_b) (unconditional joint bank). The proof only uses the established pointwise short-relation estimate and Chebyshev's prime-count bound.
+
+In the small-bank alternatives let ℓ=log T, L=log_3 T, Z_T=ℓ/L and D=floor(κ Z_T²), after the low-rank and, in the joint case, high lifted-period pruning. Every remaining prime with d>D has retained hit-weight at most a constant times
+
+    [T/(φ(d) ℓ)] s log p,
+
+using s=s_b in the finite-U case, s=min(s_a,s_b) in the joint case. The pointwise short-relation estimate gives s log p≪sqrt(d)≤sqrt(p). Hence for any Y≥3, even without bounding s individually, the aggregate native weight of the primes p≤Y is at most
+
+    ∑_{p≤Y} s log p ≪ sqrt(Y) π(Y) ≪ Y^{3/2}/log Y.
+
+For d>D, the eventual decrease of loglog(3d)/d gives 1/φ(d)≪L/D. Thus the total retained logmass contribution from high-rank p≤Y is
+
+    ≪ [T L/(ℓ D)] Y^{3/2}/log Y
+     ≪ [T/(κ Z_T³)] Y^{3/2}/log Y.
+
+Take Y=κ' Z_T²(log Z_T)^{2/3} with sufficiently small fixed κ'>0. Since log Y∼2 log Z_T, this contribution is O((κ')^{3/2}T/κ), a prescribed small fraction of the fixed positive mass c_0 T. One may choose its constant together with the low-rank, bounded-direction and (when relevant) stronger cubic-height removal constants, leaving a fixed positive fraction of logmass and the same count. The existing pointwise bound for each retained prime then gives all the earlier reciprocal or joint conclusions with this height floor imposed.
+
+For the large-d alternative in the finite-U proof, p>d>sqrt(T) already implies this stricter floor. For the unconditional joint large-bank alternative, where cardinality rather than high d was the premise, simply discard all p≤Y (at most Y=polylog(T) candidates); this is negligible beside sqrt(T)/(log T)². The previously stated dual-rank and direction pruning also costs only polylog(T), so the large-bank case still supplies more than the required primes.
+
+Finally Z_T∼Z(X), log Z_T∼log_3 X when T is a sufficiently small fixed multiple of log X. All of these bounds concern actual reciprocal or joint unbounded-contact primes, not hypothetical admissible residue patterns. They do not establish a prime-height bound for the first original square witness or either fixed-shift squarefree-infinitude case.
