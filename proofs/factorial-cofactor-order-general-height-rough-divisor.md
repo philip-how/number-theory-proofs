@@ -152,3 +152,58 @@ since \(\log P\,Y\le X\log X\) and \(\log Y\gg_\beta\log X\). By Legendre and Me
 
 In particular this extends the ratio result beyond polynomial heights to all relative-height ratios involving contacts in any fixed stretched-exponential range. It is a necessary arithmetic restriction, not a proof of any additional contact or of nonexistence of square owners. The actual low-order residue \(S\bmod F=s\) does not contradict (2): the height of \(S\) vastly exceeds \(p^C\) for such a contact in the given range.
 
+---
+
+## Relative-height order refinement throughout the subexponential contact range
+
+This is a short refinement of the support-prime argument in [the preceding general-height and rough-divisor note](factorial-cofactor-order-general-height-rough-divisor.md). Fix \(c\ge1\) integral, \(s=\pm1\), \(F=n!/c\), \(S=F+s>0\), and \(C>1\). For large \(n\), every prime factor of \(S\) exceeds \(n\).
+
+Let a height envelope \(h(X)\) satisfy \(\log X\le h(X)=o(X)\) as \(X\to\infty\). On rows \(X\le n\le2X\), allow every actual ordinary exterior contact \(n<p\le\exp(h(X))\), \(p\mid S\) (including square owners), and every reduced rational \(R=A/B>0\), \(R\ne1\), with \(A,B\le p^C\), all prime factors of \(AB\) exceeding \(n\), and \(p\mid AB\). Then for each fixed integer \(m\ge4\), outside
+\[
+ O_{c,C,m}\bigl(X^{2/3+1/m}(\log X)^2\bigr)
+\]
+rows, simultaneously over all these contacts and ratios,
+\[
+ \boxed{\quad
+ \log\operatorname{ord}_F(R)\ge
+ n\log\left(\frac{n}{\log p}\log\left(\frac{2n}{\log p}\right)\right)
+ -O_{c,C,m}(n).\quad}                                      \tag{1}
+\]
+The implicit constants are independent of the height envelope; the lower threshold on \(X\) may depend on it.
+
+Indeed, split \(\log p\) into dyadic bands \([H_0,2H_0)\) starting at \(H_0=\log X\), and ending after \(h(X)\). There are \(O(\log X)\) bands for large \(X\). On one band put \(H=2C H_0\) and \(P=\exp H\). Relative height ensures \(A,B\le P\). Choose
+\[
+ T=X/H,\qquad Y=\min(X,T\log(2T)).
+\]
+Uniformly over the bands, \(T\to\infty\) because \(h(X)=o(X)\). In particular \(Y\to\infty\), and for large \(X\)
+\[
+ \frac{HY}{\log Y}\ll X .
+\]
+To check this, if \(Y=T\log(2T)\), the ratio is \(X\log(2T)/\log(T\log(2T))\ll X\); if \(Y=X\), the condition \(X\le T\log(2T)\) gives \(H\le\log(2T)\ll\log X\), with the same result.
+
+For each odd prime \(\ell\le Y\) put \(k_\ell=\lceil2mH/\log\ell\rceil\). Form the finite set of reduced bad ratios of height at most \(P\), prime factors \(>X\), whose residues satisfy \(R^{\ell-1}\equiv1\bmod\ell^{k_\ell}\). All are units since \(\ell\le X\). The Teichmuller subgroup has size \(\ell-1\). As in the previous support-prime proof, maximal independent valuation vectors of bad ratios have rank \(d_\ell\le m\ell^{1/m}\): products of \(m\) distinct selected independent ratios have height at most \(P^m\), and distinct such products have nonzero cross-product difference \(<P^{2m}\le\ell^{k_\ell}\), so their residues are distinct.
+
+The union of the selected supports contains the support of every bad ratio. Each selected support has total log-prime weight at most \(2H=4CH_0\), so contains at most \(4C\) primes of log-height at least \(H_0\). Thus among primes with \(\log p\in[H_0,2H_0)\), at most \(4Cd_\ell\) occur in the union. Put \(W(p)=\sum_{\ell\le Y,\ \ell\text{ odd},\ p\text{ in union}}\log\ell/(\ell-1)\). Summing over primes in this height band gives \(O_{C,m}(Y^{1/m}\log X)\). At most that many primes have \(W(p)>1\).
+
+Each such prime has \(O(X^{2/3})\) ordinary factorial contacts in \([X,2X]\) with \(n<p\), by the consecutive-gap polynomial argument proved in the preceding note. Excluding their contact rows, any admitted ratio containing a contact \(p\) in this band has bad-base mass at most \(W(p)\le1\). There are \(O_{C,m}(X^{2/3}Y^{1/m}\log X)\) excluded rows for this band, bounded by \(O_{C,m}(X^{2/3+1/m}\log X)\).
+
+Write \(e_\ell=v_\ell(F)\). For each good odd base \(\ell\le Y\), the primary order of \(R\) mod \(\ell^{e_\ell}\) retains at least \(e_\ell-k_\ell\) in its \(\ell\)-valuation, since \(v_\ell(R^{\ell-1}-1)<k_\ell\) and LTE applies to the unit ratio (which is not 1). The omitted bad-base valuation mass is at most \(nW(p)\le n\). The good-base loss is
+\[
+ \sum_{\ell\le Y} k_\ell\log\ell
+ \le 2mH\,\pi(Y)+\vartheta(Y) = O_m(X),
+\]
+by the preceding \(HY/\log Y\) bound and Chebyshev's estimates. Legendre plus Mertens, with rounding error \(O_c(\pi(Y)\log n+\vartheta(Y))=O_c(n)\) uniformly over \(Y\le X\), give the full odd-bank valuation mass \(n\log Y+O_c(n)\). Distinct primary powers divide the global order, yielding
+\[
+ \log\operatorname{ord}_F(R)\ge n\log Y-O_{c,m}(n).
+\]
+
+Finally \(n\asymp X\), \(\log p\asymp H_0\), and \(T=X/(2CH_0)\), so \(t=n/\log p\asymp_C T\) and \(t,T\to\infty\). Consequently \(\log(T\log(2T))=\log(t\log(2t))+O_C(1)\). The bank truncation at \(X\) does not change this comparison by more than \(O_C(1)\): since \(\log p\ge\log X\), \(t\log(2t)\ll X\). Hence \(\log Y=\log(t\log(2t))+O_C(1)\), proving (1) after summing the \(O(\log X)\) bands.
+
+For example, for any fixed \(a>0\), take \(h(X)=2X/(\log X)^a\) (or a constant multiple large enough for the desired dyadic cap). Then every \(p\le\exp(n/(\log n)^a)\) is included for large \(n\), and (1) implies
+\[
+ \operatorname{ord}_F(R)\ge
+      (\log n)^{a n}(\log\log n)^n\exp(-O_{c,C,m,a}(n)).
+\]
+For the actual prime square owner itself one may use \(R=p\), and the actual cofactor \(Q=(F+s)/p^2\equiv s p^{-2}\bmod F\) has order at least one quarter of the order of \(p\) (squaring can reduce order by at most two, and multiplication by a sign by at most two). If desired take \(C\ge2\) and use \(R=p^2\) directly.
+
+This is an order restriction on the actual cofactor/contact and suitable relative-height ratios in the entire uniform subexponential range. The small-order residue \(S\bmod F=s\) has logarithmic height \(\sim n\log n\), and is not within the allowed relative height \(C\log p=o(n)\). Thus no contradiction with the actual relation, and no fixed-shift square-owner exclusion in full, is claimed.
