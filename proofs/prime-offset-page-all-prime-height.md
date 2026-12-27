@@ -21,7 +21,7 @@ prime offsets r∈(N/2,N] give actual rows n=n0+Lr≤X satisfying:
 (c) the previously proved global nonordinary-lift reduction continues to hold: any remaining square owner is either ordinary with nonzero Fermat quotient of the normalized target u_i, or simultaneously nonordinary for a_i and u_i (and p∤L);
 (d) if every u_i≠±1, then for any fixed δ>0 one may also exclude all square owners p≡1 mod r with p≤r^{3/2−δ}.
 
-C is a fixed constant; assertions with δ are for fixed δ before X grows. Here no linear ordinary high-height cutoff is claimed. The surviving relative fraction is allowed to tend to zero.
+C is a fixed constant; assertions with δ are for fixed δ before X grows. Section 8 also obtains a near-linear ordinary cutoff at this reduced density when the normalized targets are nonroots of unity. The surviving relative fraction is allowed to tend to zero.
 
 ## 2. The uniform prime-distribution input
 
@@ -97,3 +97,38 @@ If all u_i≠±1, the previous rational primitive-residue product argument for p
 Divide the remaining prime log-weight ≥(1+o(1))DN/2 by log N. Because D≥exp(−C sqrt x/z), a slight increase of C absorbs fixed factors, proving the stated row count and all conclusions.
 
 This result applies to actual fixed menu members with an actual common good anchor. It includes unknown nonordinary primes below Y and excludes new primes of small tame ranks globally, but neither all large ordinary square owners nor all large nonordinary owners are eliminated. No wholly squarefree infinitude or universal eventual nonsquarefreeness statement follows. All analytic inputs are classical unconditional estimates.
+
+## 8. Optional near-linear ordinary cutoff via conditional counting
+
+When all u_i≠±1, the Page-height result can also retain a near-linear ordinary cutoff, even with the subexponential loss of surviving relative density. To prove this strengthened version, modify §3 by freezing **all** the distinct prime factors of f in (Z,Y], rather than just one. Multiply L0 by their squarefree product, which is at most f≤exp(sqrt x) so still L≤X^ε. All these primes lie below Y and were already covered by the anchor coordinate proof; the valuations of the fixed k_ij at these large coordinates are zero automatically. Every selected low sieve prime is now coprime to f, not merely absent from some factorization of it. Sections 4–7 continue with identical bounds. In §6 the sole possible f dividing q m_I is again f=q, since gcd(f,m_I)=1.
+
+Let K0=exp(c3 sqrt x), where fixed c3>0 is sufficiently small relative to c0,c1 (§2), say c3<min(c0,c1)/16. For p ordinary for base a_i and Y<p≤K0, p is coprime to L. Whenever its square-contact class is soluble in r, its period is M_p=p D_p, where D_p=ord_p(a_i^L)|p−1 and ord_p(u_i)|D_p. This follows from the ordinary order lift and the fixed rational target equality (as in the preceding ordinary cutoff note). In particular M_p≤p². If its one residue modulo M_p is nonreduced, it contains no primes r∈(N/2,N] for these p, as M_p≪N/2.
+
+For a reduced residue, first check every selected low-q constraint with q|M_p. If any is identically violated, the simultaneous count is zero. Otherwise those low-q constraints are identically satisfied and can be removed from the Bonferroni sieve. Denote the remaining low product and weights by D'_p and λ'_p. Then λ'_p≤λ and
+
+   D'_p / D = ∏_{q|M_p, q selected}(1−w_q)^(−1)
+      ≤ exp(2 max w_q · log M_p/log Z) = O(1).
+
+Indeed max w_q=O(Y/Z²)=O(z/sqrt x) from §5, and log M_p≤2c3 sqrt x; all selected primes exceed Z. The implied constant is uniform across p and the fixed menu. The truncated elementary symmetric remainder for the remaining weights is still ≤λ^R/R!=o(D) and hence o(D'_p).
+
+For each remaining subset I, the CRT modulus is M_p m_I (coprime factors), with b_I residue classes. Its logarithm is ≤2 c3 sqrt x+c0 sqrt x/4<c0 sqrt x. Since gcd(f,m_I)=1, the exceptional term occurs only when f|M_p, then χ_*(a) is fixed by the bad M_p-residue. Exactly as in §6, the common nonnegative main scalar H_p obeys H_p≤N/φ(M_p), multiplied by ∏_{q∈I}w_q. Upper Bonferroni therefore bounds the bad log-weight **within the surviving low sieve** by
+
+   O(D N / φ(p D_p)) + O(N exp(−3c1 sqrt x/4)).
+
+Use the low sieve here before deleting high direction constraints; this upper bound can only overcount the remaining candidates after those deletions. The second term summed over all p≤K0 and fixed families is o(DN), by c3<c1/16. The first term likewise is o(DN): the rational-target rank tail from the earlier ordinary cutoff proof gives
+
+   ∑_{p>Y} 1/φ(p D_p) ≪ loglog(3Y)/(sqrt Y log Y)=o(1)
+
+uniformly across soluble contacts, since ord_p(u_i)|D_p and u_i is fixed nonroot-of-unity. Thus the entire new ordinary interval Y<p≤K0 is harmless relative to the small surviving density.
+
+For K0<p≤N^{1/4}, use now the raw Brun–Titchmarsh bound for prime offsets in a reduced contact class of modulus pD_p≤sqrt N, with nonreduced prime offsets absent. Their count is
+
+   ≪ (N/log N) loglog(3K0)/(sqrt K0 log K0) = o(D N/log N),
+
+because D≥exp(−C sqrt x/z) and sqrt K0=exp(c3 sqrt x/2). For p>N^{1/4}, bound the count by N/(pD_p)+1 even without primality of r. The sum of first terms is O(N^{7/8}/log N)=o(D N/log N) by the fixed-target rank tail. The sum of +1 terms for p≤K is bounded by O(π(K)) across the fixed menu. Choose
+
+   K=N exp(−C' sqrt x/z),
+
+with sufficiently large fixed C'>C. Since log K∼log N, the +1 charge is o(D N/log N) by PNT. The raw-count losses in these last two intervals also have log-weight o(DN), so after all constraints the original lower row count remains valid, adjusting the fixed constant C if needed.
+
+Hence, if all normalized rational targets u_i≠±1, the theorem in §1 may additionally require all ordinary square owners p≤K absent, whilst its all-prime cutoff remains Y=κ(log X)^{3/2}loglog X. The new proof does not control nonordinary owners p>Y or ordinary owners p>K. It gives no fixed full squarefree theorem.
