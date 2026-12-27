@@ -151,7 +151,7 @@ The conclusion is unconditional and uniform across the actual native square owne
 \[
  \ell\gg_r n^{1/[D(D+1)]}\quad(D=\varphi(r-1)).
 \]
-The explicit \(r=3\) result of the [earlier note](fermat-native-element-divisor-rigidity.md) is sharper there and remains effective. The uniform exponent \(1/2\) in (11) uses ineffectivity of the Subspace Theorem. No statement is made about a fixed irregular \(r\) where the tower-primary component itself may act nontrivially.
+The explicit \(r=3\) result of the [earlier note](fermat-native-element-divisor-rigidity.md) is sharper there and remains effective. The uniform exponent \(1/2\) in (11) uses ineffectivity of the Subspace Theorem. The [companion tower-primary annihilation and broad-profile proof](native-tower-primary-broad-class-profile.md) removes regularity using Ferrero–Washington and proves the same square-root threshold for every fixed odd tower prime, with every odd rational tame orbit active across a growing band of high wild layers, for fixed dyadic tame conductors. It works even where the tower-primary group is nontrivial.
 
 Large ideal-class-order prime factors constrain actual primes but do not exclude their existence. Neither \(\Phi_{2r^j}(2)\) nor \(2^n+1\) has been proved squarefree infinitely often here.
 
