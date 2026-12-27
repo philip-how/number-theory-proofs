@@ -269,3 +269,94 @@ Since \(k\le2X/d\le2X^{1-\lambda}\) and \(p>X\), both are strictly less than \(p
 This bound is independent of \(\theta\), \(\Delta\) and the predictor coefficients. Choosing \(C_0\) sufficiently small in terms of the fixed \(H,\delta\), its right side is \(o((L+1)^{-1})\) uniformly in all the displayed parameters. Both actual and Haar values of \(D\) are integers; multiplying by \(e(-\theta v)\) and integrating over \(0\le\theta\le1\) therefore gives the same bound for the discrepancy of any integer atom \(v\). Combining with the Haar deficit \(3\varepsilon/4\), the actual mismatch is at least \(\varepsilon/2\) for large \(X\), which is (20). This proves the assertion.
 
 In particular this quantitative mismatch conclusion also holds uniformly over all fixed-\(H\), short-band \(p\)-integral rational predictors in the depth-two no-wrap budget regime of (8) after clearing a \(p\)-unit denominator. Indeed a predictor with \(P(2)\not\equiv2^r\bmod p^2\) has at most \(\lceil|J|/d\rceil\) equality matches by the exact arithmetic locus, negligible relative to \(|J|\) here, while one with that congruence has the exact moments (18) and is covered above. This includes the exact modular minimum budget of the preceding theorem in the high ordinary square dyad. None of these statements says that arbitrary genuine owners admit a predictor with such short weighted moments or such coefficients; high-complexity singleton owners and fixed-shift squarefree infinitude remain unrestricted.
+
+### Actual finite-difference obstruction to short complementary representations, with polynomial tap and multiplicity budgets
+
+A related argument gives an actual endpoint obstruction without the long deterministic polynomial-collapse window of the earlier cross-anchor result. Here we use the same incomplete orbit exponential-sum theorem, but allow polynomial rather than logarithmic tap counts in a fixed dyadic band. The reason is that we compare an integer-valued step function directly in a torus of dimension two or three, not a product of Fourier approximations for each of its terms.
+
+Keep the actual ordinary square dyad assumptions \(X<n\le2X\), \(X<p\le X^{B_0}\), \(d\ge X^\lambda\), \(n=kd+r\), \(k\ge1\), and positive fixed \(c,H\) (also permit \(H=0\)). Let \(a\ge2,L\ge0\) be integers. There is a fixed \(\gamma_0>0\), depending on these parameters and on \(\eta>0\), with the following property for all large \(X\) and \(a+L\le X^{\gamma_0}\).
+
+For an arbitrary rational dyadic-band polynomial \(P(T)=\sum_{j=0}^L\sum_{h=0}^H a_{h,j}T^{h+jd}\), of **any coefficient sizes and denominators**, put
+\[
+                  Z_i=R_{i+r}-P(S)R_i .
+\]
+On every interval \(J\) of at least \(X^\eta\) consecutive starting positions where the entire finite-difference expression fits the genuine canonical word, the mixed difference
+\[
+                           (S^d-1)^a Z_i                    \tag{22a}
+\]
+is nonzero at a fraction at least
+\[
+               \frac1{32\,2^H(L+a+1)+16c(a+1)}              \tag{22b}
+\]
+of those starts. No moment condition is required here, in contrast to (18). Positive \(c\) can be a power of 2. The condition \(k\ge1\) (the actual tame grid has reached at least one full tame step) will be used. For large \(X\), the actual relation \(2^r\equiv-c\pmod p\) also forces \(r>H\), since \(c,H\) are fixed.
+
+**Proof.** Let \(\Delta>0\) clear the coefficient denominators and set \(b_{h,j}=\Delta a_{h,j}\in\mathbb Z\). Define \(m=2^H\), and
+\[
+ F(x,y)=\sum_{v=0}^a (-1)^{a-v}\binom av
+       \left[\Delta\{-c x+c(k-v)y\}
+                   -\sum_{h,j} b_{h,j}\{2^h(x+(j+v)y)\}\right].
+                                                               \tag{23}
+\]
+By the actual endpoint (1) and the tame-step binomial identities, at \(x_i=R_i/p^2,\ y_i=\{\beta R_i/p\}\) it is precisely \(F(x_i,y_i)=\Delta (S^d-1)^a Z_i/p^2\). For \(a\ge2\), both the sum of the difference coefficients and their first moment in \(v\) vanish. Consequently on expanding fractional parts as linear forms minus integer floors, all linear terms of (23) cancel identically, and \(F\) is integer-valued. It is a step function whose values are constant unless a contributing fractional part wraps. One may combine coincident base characters \(2^h(1,j+v)\) into a single term if desired: there are at most
+\[
+                   N_b=(H+1)(L+a+1)+(a+1)
+\]
+characters, so for fixed \(H\) this is \(O_H(L+a+1)\), even when coefficients after differencing are enormous.
+
+There is also a convenient three-dimensional version in independent torus coordinates \(x,y,z\):
+\[
+ F_3(x,y,z)=\sum_{v=0}^a (-1)^{a-v}\binom av
+       \left[\Delta\{-c x-c v y+c z\}
+                   -\sum_{h,j} b_{h,j}\{2^h(x+(j+v)y)\}\right].
+                                                               \tag{24}
+\]
+Its linear terms in all three coordinates cancel for the very same reason. It is integer-valued and on the actual orbit with \(z_i=\{k y_i\}\) it equals (23) exactly (since \(ck y_i-c z_i\) is an integer).
+
+**Haar atom deficit in either dimension.** In (23) the distinguished \(v=0\) target boundary is \(x=k y\bmod1\); in (24) it is \(x=z\bmod1\). This boundary is not identically any competing boundary: other \(v\ge1\) target terms have different slope in \(y\), and in (23) all base boundaries have nonpositive \(y\)-slope \(-(j+v)\), whereas \(k>0\). In (24) base boundaries are independent of \(z\). Other boundaries of the same \(v=0\) target term are offset by nonzero multiples of \(1/c\).
+
+Put
+\[
+                  \varepsilon=
+                    \frac1{16m(L+a+1)+8c(a+1)} .
+\]
+At fixed \(y\) (and \(z\) in dimension 3), every other base or target boundary's circular distance in \(x\) from the distinguished one is at least \(\varepsilon\) outside a set of Haar measure at most \(1/4\) in these transverse coordinates. Indeed each competing target boundary for \(v\ge1\) has distance given by a nonzero integer \(v y\) plus a constant, so its exceptional measure is \(2\varepsilon\). For the base ones it is a nonzero integer \((k+j')y\) plus a constant in dimension 2, and \(z+j'y\) plus a constant in dimension 3; again measure \(2\varepsilon\) apiece. There are \(ac\) such target boundaries and fewer than \(2m(L+a+1)\) base boundaries, after combining the repeated possibilities; the \(v=0\) offsets already separated need no removal. The union bound proves the assertion. On the surviving transverse coordinates the two open arcs of length \(\varepsilon\) to either side of the distinguished boundary contain no other boundary. The function there is constant on each arc, with a nonzero jump from the \(v=0\) target term of magnitude \(\Delta\). Thus any specified atom, in particular zero, misses at least one such arc. In both dimensions its Haar mass is at most \(1-3\varepsilon/4\).
+
+**Empirical comparison in fixed dimension without coefficient growth.** Let \(G\) denote the indicator that the appropriate integer-valued step function \(F\) or \(F_3\) is zero. We compare \(G\)'s actual orbit mean to its Haar mean, smoothing \(G\) itself. Use the same uniform incomplete orbit saving from the preceding quantitative theorem, \(O(X^{-\delta})\) for any nonzero additive coefficient of reduced denominator \(p\) or \(p^2\) on \(J\). Decrease the fixed \(\delta>0\) so that \(\delta<\min(\lambda/4,1/8)\). Choose fixed \(0<\gamma_0<\delta/200\). Put
+\[
+                M_2=\lfloor X^{\delta/8}\rfloor,\qquad
+                M_3=\lfloor X^{\delta/16}\rfloor .
+\]
+Use (23) and dimension two when \(k\le 2M_3\), normalizing with cutoff \(M_2\) and translation radius \(h_2=M_2^{-3/4}\). For \(k>2M_3\), use (24) and dimension three, with cutoff \(M_3\) and \(h_3=M_3^{-1/2}\).
+
+For each character in the appropriate expression, its individual marginal on the actual orbit has conductor \(p^2\) for all nonzero tested frequencies of size at most the corresponding cutoff: its first coefficient is \(-c\) or a power \(2^h\), a unit modulo \(p\); the second coefficient, with \(k\) included through \(z_i\) in dimension three, only adds a multiple of \(p\) to the additive numerator. Thus the same strip majorant as in the previous theorem bounds an empirical strip \(\|t\|\le b\) in any of these marginals by \(O(b+h_j+M_j X^{-\delta})\) in dimension \(j=2,3\). Haar strips have their exact uniform measure.
+
+Convolve \(G\) with the product normalized Fejér kernel of cutoff \(M_j\) in the chosen fixed dimension. If a translation has all coordinate distances at most \(h_j\), then \(G\) cannot change unless some character's marginal crosses its circle wrap: since the total unwrapped linear form in (23) or (24) is exactly zero, the piecewise integer value does not change at all when none wraps. Such a wrap is confined to a strip around the corresponding marginal's boundary of width at most the character's coordinate 1-norm times \(h_j\). (This reasoning uses real lifts of the small translation and integer characters, so coordinate wraps of the torus do not affect it.) The sum of the strip probabilities, and the product kernel's tail probability \(O(1/(M_j h_j))\), bound the difference between the mean of \(G\) and its smoothed mean, for either empirical or Haar measure.
+
+In dimension two the sum of character sizes is \(O_{c,H}((L+a+1)(k+L+a+1))\). Since \(k\le 2M_3\), the preceding union and tail bounds give smoothing error
+\[
+ O_{c,H}\left((L+a+1)(M_3+L+a+1)h_2+
+                (L+a+1) M_2X^{-\delta}+\frac1{M_2 h_2}\right).
+\]
+In dimension three the large \(k\) is absent from the character list, so the same expression becomes
+\[
+ O_{c,H}\left((L+a+1)^2h_3+
+                (L+a+1)M_3X^{-\delta}+\frac1{M_3h_3}\right).
+\]
+Each bound is \(o((L+a+1)^{-1})\) uniformly for \(a+L\le X^{\gamma_0}\), by the deliberately smaller \(\gamma_0\). The harmless single \(h_j\) strip term is absorbed in the character-size sums. No bound on the amplitudes of the integer-valued step function is used, since \(G\) itself is bounded by 1.
+
+The smoothed \(G\) has all Fourier coefficients of magnitude at most 1, with at most \((2M_j+1)^j\) modes. In dimension two each nonzero mode \((A,B)\) has \(|A|,|B|<p\) and gives nontrivial additive coefficient \(A+B\beta p\) mod \(p^2\), of reduced denominator \(p\) or \(p^2\). In dimension three a mode \((A,B,C')\) gives coefficient \(A+(B+kC')\beta p\). Since \(k\le 2X/d\le2X^{1-\lambda}\), we have \(|A|,|B+kC'|<p\) for all tested modes and large \(X\). Moreover \(B+kC'=0\) implies \(B=C'=0\) because \(k>2M_3\) and both \(|B|,|C'|\le M_3\). Thus every nonzero three-dimensional tested mode likewise has a nontrivial coefficient of reduced denominator \(p\) or \(p^2\). In both models exactly the constant mode agrees without error, and the other mode means differ from Haar by \(O(X^{-\delta})\). Hence their total smoothed error is \(O(M_j^j X^{-\delta})\), also \(o((L+a+1)^{-1})\).
+
+Combining the two smoothing estimates with the smoothed comparison, the empirical zero atom differs from its appropriate Haar zero atom by \(o((L+a+1)^{-1})\), uniformly in all coefficients and all allowed \(a,L\). The Haar deficit above retains at least \(\varepsilon/2\), which is exactly (22b). This proves the finite-difference obstruction.
+
+**Actual characteristic consequence.** Suppose some monic rational characteristic \(Q\) annihilates a block of \(W\) consecutive genuine canonical remainders at all its valid recurrence windows. Let \(Q_0\) be its factors supported on roots with \(\lambda^d=1\) (with their full multiplicities), and \(Q_1=Q/Q_0\), so \(\gcd(Q_0,Q_1)=1\). If \(a\ge2\) is at least the largest multiplicity in \(Q_0\) (use \(a=2\) if empty) and \(T^r\equiv P(T)\bmod Q_1\) for a band polynomial as above, then
+\[
+                       Q\mid (T^d-1)^a(T^r-P(T)).
+\]
+Its full polynomial degree is at most \(a d+\max(r,H+Ld)\), so by multiplying the valid \(Q\) recurrence it would give identically zero in (22a) on all starts fitting this support in the canonical block. If
+\[
+                    W\ge \lceil X^\eta\rceil+
+                              a d+\max(r,H+Ld),             \tag{25}
+\]
+there is an interval of at least \(X^\eta\) such consecutive valid starts, contradicting (22b). Thus this short representation of the actual residue anchor on the entire non-tame complement is impossible under the polynomial budget and the near-minimal word width (25). The characteristic need not be cyclotomic or minimal; only actual annihilation of the block matters. In the low stable cyclotomic branch of the earlier Mahler theorem, with compulsory repeated \(\Phi_d\) and \(a=\max_{m|d}b_m\), these are exactly its tame and non-tame complementary factors. The Hermite fiber condition in the earlier complement theorem remains a sufficient algebraic condition that would force the now-prohibited representation. Likewise for a squarefree complement with lcm of indices \(\ell\), an actual congruence \(r\equiv h+jd\bmod\ell\) within the permitted band would force a prohibited monomial representation.
+
+This shorter-window quantitative obstruction is conditional on the polynomial exponent bounds for the prime, tame order, band budget and available consecutive starts. It applies to any positive fixed \(c\) coprime to the prime, including \(c=3\), and supplies no such representation for a generic high-complexity singleton owner. The deterministic large-window theorem in the preceding paper remains useful outside these exponential-sum assumptions. Neither theorem proves fixed-shift squarefree infinitude.
