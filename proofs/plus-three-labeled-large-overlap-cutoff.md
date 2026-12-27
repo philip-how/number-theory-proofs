@@ -118,3 +118,107 @@ For fixed \(a\), if \(g\mid n-a,p-1\) then \(u_a^{(p-1)/g}=1\bmod p\). If \(g\ge
 without any residue menu size bound or primality distribution theorem. In particular \(P=o(D\sqrt X)\) gives clearance relative even to prime rows. This encompasses the raw prime-exponent order-drop bound in the case \(g=n\), \(a=0\), rather than improving that particular case. The stronger power ceilings (5) and (7) genuinely use the checked Dedekind prime-ideal estimate.
 
 The preceding arithmetic is separate from [mixed-phase labeled lines from neighboring witnesses](plus-three-mixed-phases-kummer-lines.md), which need a neighboring square owner to supply the label, and from the [small-residual-index rough-rank corridor](dyadic-anchor-polynomial-residual-index-sieve.md), which concerns a different rank-height condition. Here the residue label is supplied by the fixed stride or an actual exponent-offset divisor, so the ordinary singleton floor count can be used at polynomial heights beyond the true row scale in the overlap branch. This does not assert that all large actual ordinary owners have such an overlap, nor does it establish fixed-shift squarefree infinitude.
+
+
+## 6. A smoothed endpoint and nested prime-power strides
+
+Under the same Dedekind ERH assumption, the loss in (3) can be sharpened logarithmically. Apply to these labeled fields the smoothed positivity argument already used for the [two-generator residual-index fields](shifted-powers-smooth-residual-index-divisors.md#proof), now at a fixed relative smoothing width rather than an asymptotic prime-ideal estimate. In the notation of Grenié–Molteni ([arXiv:1312.4463v4](https://arxiv.org/pdf/1312.4463)), equations (4.1)–(4.2) give
+\[
+\psi_K(x)\le \frac{\psi^{(1)}_K(2x)-\psi^{(1)}_K(x)}{x}
+ \le \frac32x
+ + (2^{3/2}+1)\sqrt x\sum_\rho\frac1{|\rho(\rho+1)|}
+ + |r_K|+\frac{1.22}{x}\qquad(x\ge3).
+\]
+Here \(\psi_K^{(1)}(x)=\int_0^x\psi_K(t)\,dt\), and the nontrivial zeros \(\rho\) are counted with multiplicity. Under ERH each has real part \(1/2\). For \(|\Im\rho|\le5\), Lemma 3.1 bounds the sum of \(1/|\rho|\) by \(O(\log|\Delta_K|+d_K)\), with \(d_K=[K:\mathbf Q]\) and \(|\rho+1|\ge3/2\). For the remaining zeros use their equation (3.7) at \(T=5\), which bounds the sum of \(1/|\rho|^2\) by \(O(\log|\Delta_K|+d_K)\). The constant term in each of those explicit bounds is absorbed by \(d_K\ge1\); also \(|r_K|\ll\log|\Delta_K|+d_K\) by (2.8). All constants are absolute. Consequently
+\[
+ \psi_K(x)\le \tfrac32x+O\big(\sqrt x(\log|\Delta_K|+d_K)\big).
+ \tag{9}
+\]
+This is a one-sided upper estimate, not an assertion that the usual two-sided sharp asymptotic holds with this error.
+
+Every completely split prime \(p\in(X,P]\) contributes at least \(d_K\log X\) to \(\psi_K(P)\). For \(K=K_{g,a}\), use the degree and root discriminant bound (1) to obtain
+\[
+\#\{X<p\le P:p\text{ splits in }K_{g,a}\}
+ \ll \frac{P}{g\varphi(g)\log X}
+       +\frac{\sqrt P\log(2g)}{\log X}.                         \tag{10}
+\]
+The constant is absolute; the logarithm of \(g\) is evaluated regardless of the representative \(a\). As in section 2, every actual ordinary \(p>X\) with \(p\nmid L\) owns at most one sampled row. Thus summing (10) over labels gives
+\[
+ \#\{\text{sampled rows with an owner satisfying a menu label}\}
+ \ll_{A'}\frac{PS_X}{\log X}+\sqrt P\,J_X,
+ \qquad g\le X^{A'}.
+ \tag{11}
+\]
+In particular for prime multipliers the sufficient conditions (4) improve to \(PS_X=o(X)\) and \(\sqrt P J_X\log X=o(X)\).
+
+For the growing-stride application take \(Q=q^k\mid L\) with a fixed prime \(q\ge5\). Let \(2\le D\le Q\), and choose the smallest power \(g=q^j\ge D\). Then
+\[
+ \gcd(p-1,Q)\ge D\quad\Longleftrightarrow\quad g\mid p-1.
+\]
+Because every sampled exponent \(n=a_0+Lm\) is already congruent to \(a_0\bmod g\), a **single** label suffices; the larger prime-power labels are contained in it. This removes the menu cardinality loss even when \(k-j\) grows. Since \(\varphi(g)=(1-1/q)g\), uniformly for all \(g\le X^{A}\) the number of integer multipliers lost to this ordinary branch in \(X<p\le P,\ p\nmid L\) is at most
+\[
+ O_{A}\left(\frac{P}{g^2\log X}+\sqrt P\right).                \tag{12}
+\]
+In particular the branch is absent from a relative \(1-o(1)\) proportion of integer multipliers if
+\[
+ P=o\!\left(\min\{Xg^2\log X,X^2\}\right),
+\]
+and from a relative \(1-o(1)\) proportion of prime multipliers if
+\[
+ P=o\!\left(\min\{Xg^2,X^2/\log^2 X\}\right).
+\]
+These follow by dividing (12) by \(X+O(1)\) and by \(\pi(2X)-\pi(X)\sim X/\log X\), respectively, even though (12) counts all integer multipliers.
+
+For the balanced endpoint take the setup of section 3 with \(a_0=1\), \(M\) fixed, \(L=MQ\), and \(Q=q^k\asymp \sqrt X\) (for example \(k=\lfloor\log_q\sqrt X\rfloor\)). Put \(D=g=Q\), so the branch is precisely \(p\equiv1\bmod Q\). Here \(L<X\) eventually, so \(p>X\) automatically implies \(p\nmid L\). For any prescribed fixed fraction \(0<\eta<1\), sufficiently small fixed \(c>0\) ensures that at least a \(1-\eta\) fraction of integer multipliers in \((X,2X]\) avoid this ordinary branch throughout \(X<p\le cX^2\): (12) bounds the losses by \(O_q(cX/\log X+\sqrt c X)\). Similarly at least a \(1-\eta\) fraction of prime multipliers avoid it throughout \(X<p\le cX^2/\log^2 X\), since the losses are \(O_q(cX/\log^3 X+\sqrt c X/\log X)\). The constants in these assertions may depend on \(q,M,\eta\), and not on \(k\). Because \(n=1+MQm\asymp X^{3/2}\), this clears the labeled branch up to a sufficiently small fixed multiple of \(n^{4/3}\) on integer multipliers and of \(n^{4/3}/(\log n)^2\) on prime multipliers. The power of the logarithm is unchanged upon replacing \(\log X\) by \(\log n\). No assertion about other ordinary high owners, low owners, or base-two Wieferich primes follows from this endpoint refinement.
+
+
+## 7. An unconditional growing-anchor tradeoff
+
+There is a different endpoint when the anchor is not fixed. It uses only the ordinary lifted period and Brun–Titchmarsh, not Dedekind ERH. Fix a prime \(q\ge5\), a positive integer \(M\), and constants \(\alpha>0\) and \(0<\delta<1\). Let \(Q=q^k\asymp X^\alpha\), and choose any set of integers \(\mathcal A_X\subset[0,Q-1]\), with \(J=|\mathcal A_X|\) satisfying \(1\le J\le X^{1-\delta}\). Sample
+\[
+       n=1+M(a+Qm),\qquad a\in\mathcal A_X,\quad X<m\le2X.
+\]
+These are distinct positive integer exponents, because \(a\) is recovered uniquely modulo \(Q\) from \((n-1)/M\). There are \(J(X+O(1))\) integer-multiplier rows and \(J(\pi(2X)-\pi(X))\sim JX/\log X\) prime-multiplier rows. If the fixed \(M\) is chosen as in section 3, the same finite small-prime cleanup holds for every anchor in the menu.
+
+For every fixed \(\eta\in(0,1)\), a sufficiently small constant \(c>0\) makes at least a \(1-\eta\) fraction of the integer-multiplier sample free of all ordinary \(p^2\mid2^n+3\) with
+\[
+ p>X,\quad p\equiv1\pmod Q,\quad
+ p\le cJQX\log(JX).                                           \tag{13}
+\]
+For prime multipliers, if \(J\to\infty\), at least a \(1-\eta\) fraction instead has no such square owner up to
+\[
+                 p\le cJQX\frac{\log(JX)}{\log X}.           \tag{14}
+\]
+These are statements about the full menu sample, not about each anchor separately. The constants may depend on the stated fixed parameters and \(\eta\).
+
+To prove this, take \(X>M\). Every prime in the branch is coprime to \(MQ\): \(p>X\) excludes divisors of \(M\), and \(p\equiv1\bmod Q\) excludes division of \(Q\). In the parameter \(t=a+Qm\), the square congruence \(2^{1+Mt}\equiv-3\bmod p^2\), if solvable, has a unique residue class modulo
+\[
+   \operatorname{ord}_{p^2}(2^M)
+   =\frac{p\operatorname{ord}_p(2)}
+          {\gcd(\operatorname{ord}_p(2),M)}\ge p,
+\]
+where ordinariness and \(p\nmid M\) were used. For a single anchor its period in \(m\) is likewise at least \(p>X\), as \(p\nmid Q\). So one prime owns at most \(J\) sampled rows; the full \(t\)-interval has length at most \(Q(X+1)\), giving the independent bound \(1+Q(X+1)/p\).
+
+Write \(R=(p-1)/Q\), and first restrict to \(p\le2Q(X+1)\). In this range \(1\le R\le2(X+1)\) and the number of sampled rows owned by \(p\) is \(O(\min(J,X/R))\). In a dyadic band \(r\le R<2r\), \(r\ge1\), [Montgomery–Vaughan's Brun–Titchmarsh bound](https://doi.org/10.1112/S0025579300004708) applied with modulus \(Q\) through \(2Qr+1\) gives \(O(r/\log(2r))\) possible primes, uniformly because \(\varphi(Q)/Q=1-1/q\ge4/5\). The initial bounded bands also satisfy this trivially. Set \(R_0=X/J\ge X^\delta\). Below \(R_0\) the sum of these band counts is \(O(R_0/\log(2R_0))\) by dyadic geometric summation, and each prime costs at most \(J\) rows. Above \(R_0\), each band costs \(O(X/\log(2r))=O_\delta(X/\log X)\), and there are \(O(1+\log J)\) bands through \(2(X+1)\). The one band crossing \(R_0\) satisfies the same bound. Thus all owners in this first range together remove at most
+\[
+             O_\delta\left(\frac{X(1+\log J)}{\log X}\right).
+ \tag{15}
+\]
+This is \(o(JX)\) for every allowed \(J\), including fixed \(J\), since \((1+\log J)/J\) is bounded. For prime multipliers it is \(o(JX/\log X)\) when \(J\to\infty\).
+
+In the remaining range \(p>2Q(X+1)\), the full \(t\)-interval has length less than \(p\). Thus each actual ordinary prime owns at most one sampled row across every anchor. Independently the number of possible primes up to \(P\) with \(p\equiv1\bmod Q\) is
+\[
+       O\left(\frac{P}{Q\log(P/Q)}\right) \qquad(P\ge2Q).
+\]
+For \(P\) equal to (13) or (14), this is respectively \(O(cJX)\) and \(O(cJX/\log X)\), since \(\log(P/Q)\sim\log(JX)\) for a fixed \(c>0\). Combining with (15), choosing \(c\) sufficiently small and then \(X\) sufficiently large proves the two claims; the denominator for the prime case follows from the prime number theorem.
+
+For example \(Q=q^{\lfloor\log_q X\rfloor}\asymp X\) and \(J=\lfloor Q^\tau\rfloor\) for any fixed \(0<\tau<1\) satisfy the hypotheses for some \(\delta>0\). Exponents have size \(n\asymp X^2\), so (13) and (14) remove the overlap branch up to small constant multiples of \(n^{1+\tau/2}\log n\) and \(n^{1+\tau/2}\), respectively. This trades a growing number of exponent-offset labels for an unconditional superlinear prime-height cutoff. It does not imply a stronger result for a prescribed fixed anchor, and it excludes neither ordinary primes with \(p\not\equiv1\bmod Q\) nor nonordinary prime-square owners.
+
+
+The same tradeoff applies to partial overlap. More precisely keep the sample and parameters above, let \(2\le D\le Q\), take the smallest \(q\)-power \(g\ge D\), and put \(B=Q/g\). Replace \(p\equiv1\bmod Q\) by \(\gcd(p-1,Q)\ge D\), equivalently \(p\equiv1\bmod g\). The period argument is unchanged because \(p>X>M\) and \(p\equiv1\bmod g\) exclude \(p\mid MQ\). In the preceding low range use \(R=(p-1)/g\le2B(X+1)\) and the bound \(O(\min(J,BX/R))\) per prime. Brun–Titchmarsh is now applied modulo \(g\), with the same uniform constant since \(g/\varphi(g)=q/(q-1)\). Splitting at \(R_0=BX/J\ge X^\delta\) gives
+\[
+             O_\delta\left(\frac{BX(1+\log J)}{\log X}\right)
+\]
+lost rows. For higher primes the full \(t\)-span is unchanged and each prime still owns at most one row, so apply Brun–Titchmarsh modulo \(g\) through \(P=cJgX\log(JX)\), or through \(P=cJgX\log(JX)/\log X\) on prime multipliers. In either case \(\log(P/g)\sim\log(JX)\). If the particular \(P\) does not reach \(2Q(X+1)\), the higher range is empty and no extra loss is needed. Thus the same fixed-fraction clearance holds with these modified cutoffs whenever \(B(1+\log J)/(J\log X)\to0\) for integer multipliers, or \(B(1+\log J)/J\to0\) for prime multipliers.
+
+For example, take \(Q\asymp X^\alpha,\ g\asymp Q^\sigma,\ J\asymp X^\beta\), where \(0<\sigma\le1,\ 0<\beta<1,\ \beta\le\alpha\), and \(\beta>\alpha(1-\sigma)\). Such prime-power choices can be made by rounding exponents down (and \(J\le Q\) can be imposed by taking a fixed small multiplier in \(J\) when \(\beta=\alpha\)). A fixed \(\delta>0\) with \(\beta<1-\delta\) satisfies the menu-size assumption. Both low-loss conditions hold, and \(n\asymp X^{1+\alpha}\) gives ordinary branch cutoffs of order \(n^{(1+\beta+\alpha\sigma)/(1+\alpha)}\log n\) and \(n^{(1+\beta+\alpha\sigma)/(1+\alpha)}\), respectively. The exponent exceeds one precisely by the displayed strict inequality. Again the conclusion is only for the overlap branch in the menu sample.
