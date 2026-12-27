@@ -1,6 +1,6 @@
 # Algebraic block rigidity for actual divisors of dyadic shifts
 
-**Partial result, 27 December 2026.** Unconditional. The argument concerns the actual divisors and cofactors of prime-rank rows, not squarefreeness of all rows. Neither fixed-shift case of Erdős #1102 is settled.
+**Partial result, 27 December 2026.** Unconditional. The argument concerns actual divisors and cofactors, initially on prime-rank rows and then at arbitrary exponents for eligible fixed odd shifts, not squarefreeness of all rows. Neither fixed-shift case of Erdős #1102 is settled.
 
 Let \(r\) be an odd prime, \(P\ge1\), \(n=Pr\), and \(c\ge1\) a fixed positive odd integer, with \(2^n\ge c\). For \(c=1\), assume \(P=2^s\) (\(s\ge0\)). For \(c>1\), assume some odd prime \(\ell\mid c\) satisfies \(\gcd(v_\ell(c),2P)=1\). This includes every odd nonsquare \(c\) when \(P\) is dyadic, and every \(c\) having a prime factor of exact valuation one (in particular \(c=3\)) for arbitrary integer \(P\). Put \(C=\max(3,c)\).
 Take \(N=2^n+c\), except that when \(c=1,P=2\), take either of its two actual Aurifeuillian limbs
@@ -134,6 +134,27 @@ For bounded \(t\) the all-height bound and \(Z\ll n/L\) give \(L^t\ll_{P,c,t}n^{
 L=O_{P,c,t}(n^{(t-1)/t}).
 \]
 Thus bounded signed cofactor weight forces the subexponential cofactor regime. The same holds for any actual proper divisor under the hypotheses.
+
+## All-exponent extension for fixed odd shifts
+
+There is no prime-rank hypothesis at all for \(c=3\), or more generally for any fixed odd \(c>1\) and exponent \(n\) satisfying
+\[
+\gcd\bigl(n,\{v_\ell(c):\ell\mid c\}\bigr)=1.
+\]
+In particular this condition is automatic at every exponent for a positive odd \(c>1\) that is not a perfect power. Here take \(N=2^n+c\), replace \(P\) by \(1\) and \(r\) by \(n\) in the theorem, and assume \(n\ge3,\ 2^n\ge c\). The approximation, minimal weight cap, integral resultant coefficients, root-product bound, and binary runs are unchanged. Thus (1) holds with \(K=\lceil2n/R\rceil\), \(Z=\lceil5n/(2L)\rceil\), \(C=\max(3,c)\), and right-hand side \(L/16\); all the same consequences (including the all-height bounded-weight bound) hold without assuming any factorization pattern of \(n\).
+
+To prove the extension, only the coprimality step needs replacing. Take \(F(T)=T^m+c\), and let \(E\) be its splitting field enlarged to contain the \(m\)-th roots of unity. As above \(\delta=[E(\theta):E]\mid m\) and \(\theta^\delta\in E\), with the powers of \(\theta\) of degrees \(0,\ldots,\delta-1\) independent over \(E\). Set \(h=\delta/\gcd(n,\delta)\). Then \(\theta^{nh}\in E\) and the powers \(\theta^{-nj_0}\) for \(0\le j_0<h\) are linearly independent over \(E\). This follows directly from their distinct exponents modulo \(\delta\); no estimate on \(\delta\) is necessary.
+
+For any root \(\zeta\) of \(F\), put \(\gamma=\zeta^h/\theta^{nh}\). In the expression
+\[
+\theta^{-s_0}f(\zeta)=\sum_{j_0=0}^{h-1}\zeta^{j_0}\theta^{-nj_0}
+ \sum_{j\equiv j_0\bmod h} A_j\gamma^{(j-j_0)/h},
+\]
+each inner polynomial is rational, of degree less than \(D=m/h\), and not all are zero. Since \(\gamma^D=-c2^{-n}\), writing \(d=[\mathbb Q(\gamma):\mathbb Q]\) and taking the norm to \(\mathbb Q\) gives
+\[
+ N(\gamma)^D=(-c2^{-n})^d,
+\]
+so \(D\mid dn\) and \(D\mid d v_\ell(c)\) for every \(\ell\mid c\). The coprimality hypothesis forces \(D\mid d\). The binomial has degree \(D\), so \(d=D\); no nonzero inner polynomial vanishes at \(\gamma\). Basis independence now implies \(f(\zeta)\ne0\). The integral resultant argument goes through exactly as before. In particular for \(2^n+3\) this yields the uniform \((1-o(1))\log n/\log\lceil5/(2\varepsilon)\rceil\) lower bound for signed weight of every actual proper divisor of logarithmic height at least \(\varepsilon n\), for unrestricted \(n\).
 
 ## Scope and comparison
 
