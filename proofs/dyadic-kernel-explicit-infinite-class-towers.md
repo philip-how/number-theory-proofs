@@ -137,3 +137,61 @@ If there are \(t\) distinct actual even-depth native owners satisfying this iner
  >2+2\sqrt{r_1(K_H)+r_2(K_H)+1+ht}.
 \]
 This statement is specifically conditional on the presence of the indicated even-depth native primes; it does not assert that any exist, nor exclude them. It describes a distinction their even valuation gives in the constructed unramified bank.
+## 7. Native-limb version on squarefree odd ranks
+
+Suppose in addition that \(n>1\) is squarefree. The entire theorem holds with the strictly native odd-depth kernel
+\[
+ D_{\rm nat}=\operatorname{sf}(\Phi_{2n}(2))
+\]
+in place of \(\operatorname{sf}((2^n+1)/3)\). Here every prime of \(D_{\rm nat}\) has exact base-two order \(2n\), and \(D_{\rm nat}\ge 2n+1\).
+
+Indeed the factorization to use is
+\[
+ \Phi_{2n}(2)=\prod_{\substack{1\le j<n\\(j,n)=1}}(2+\zeta_n^j)
+           =\prod_{d\mid n}(2^d+1)^{\mu(n/d)} .
+\]
+The first identity follows from \(\Phi_{2n}(X)=\Phi_n(-X)\) for odd \(n>1\), and the second by Möbius inversion. The earlier hypothesis that \(\operatorname{ord}_n(2)\) is odd gives \((n,2^n+1)=1\). Thus any prime \(p\mid\Phi_{2n}(2)\) is odd and does not divide \(n\); at a prime of \(E\) dividing one of the displayed factors, the reduction of \(\zeta_n^j\) has order exactly \(n\). It equals \(-2\) in the residue field, so \(-2\) has order \(n\) modulo \(p\). As \(n\) is odd, 2 has order \(2n\). This proves the native assertion. Modulo 8, every factor \(2^d+1\) for \(d>1\) is 1, and \(3^{\mu(n)}\equiv3\bmod8\) because \(n\) is squarefree. Hence \(D_{\rm nat}\equiv3\bmod8\); it is nontrivial and contains at least one native odd-depth prime, each such prime being at least \(2n+1\).
+
+The only change to the digit-span proof is that the indices must be primitive. For squarefree \(n=\prod_{\ell\mid n}\ell\) every power of \(\zeta_n\) is a product of powers of the \(\zeta_\ell=\zeta_n^{n/\ell}\) for distinct prime conductors \(\ell\). If any factor has exponent 0 modulo \(\ell\), replace that factor 1 by \(-\sum_{a=1}^{\ell-1}\zeta_\ell^a\). Expanding the product gives a linear combination of products with every exponent nonzero modulo its prime conductor, and these are exactly primitive powers of \(\zeta_n\) by the Chinese remainder theorem. Thus the primitive powers span \(\mathcal O_E=\mathbf Z[\zeta_n]\), and hence span the full residue ring modulo 2. Averaging primitive doubling orbits then gives the same full digit span in the decomposition fixed field. The odd valuation argument works unchanged for the primitive product: reduction of the distinct roots modulo primes not dividing \(n\) makes the valuation of an individual factor equal to that of \(\Phi_{2n}(2)\), and twisting by \(D_{\rm nat}\) makes them even. Norming to any subfield and the real positivity proof remain unchanged.
+
+We have proved, with \(K_H^{\rm nat}=H(\sqrt{D_{\rm nat}})\),
+\[
+ d_2\mathrm{Cl}(K_H^{\rm nat})
+ \ge h-1+d_2\mathrm{Cl}(H)
+\]
+and the same infinite-tower criteria as before. The depth-sensitive splitting conclusion of Section 6 remains valid with \(D_{\rm nat}\), since a native even-depth prime has the same valuation in \(\Phi_{2n}(2)\) and in \(2^n+1\). Its inert sign can now be written
+\[
+ (D_{\rm nat}/p)=
+ \left(\frac{nw\ \prod_{d\mid n,\ d<n}(2^d+1)^{\mu(n/d)}}p\right),
+\]
+with the rational residue in the Legendre symbol reduced modulo \(p\) (all its denominators are units), and \(w=(2^{p-1}-1)/p^{v_p(2^n+1)}\).
+
+The strictly native case also gives the independent genus-theory lower bound
+\[
+ d_2\mathrm{Cl}(K_H^{\rm nat})
+ \ge h(1+\omega(D_{\rm nat}))-1-\dim_{\mathbf F_2}
+       (\mathcal O_H^\times/(\mathcal O_H^\times)^2).
+\]
+Indeed 2 splits completely in \(H\), and every odd prime of \(D_{\rm nat}\) also splits completely (it is \(1\bmod 2n\)); all these \(h(1+\omega(D_{\rm nat}))\) primes ramify in \(K_H^{\rm nat}/H\). Apply the classical quadratic genus bound, e.g. Hajir–Maire, Compositio Math. 128 (2001), Theorem 4. In the CM case the unit squareclass dimension is \(h/2\) by Dirichlet's theorem, so the bound is at least \(3h/2-1\), using \(\omega(D_{\rm nat})\ge1\). For \(h=6\), this already gives rank at least 8, exceeding \(2+2\sqrt7\).
+
+Consequently a fixed degree-six CM field supplies infinitely many **degree-12 CM** fields with infinite 2-class-field towers from these actual native kernels. Choose the degree-six fixed field of \(\langle2\rangle\) in \(\mathbf Q(\zeta_{31})\), since 31 is prime and \(\operatorname{ord}_{31}(2)=5\) (as \(2^5=32\equiv1\bmod31\), and \(2\not\equiv1\)). Let \(n=31q\), with \(q\ne31\) running through an unbounded sequence of primes of odd base-two order. Such a sequence exists elementarily: the integers \(2^k-1\) for distinct odd prime \(k\) are pairwise coprime, and each is \(>1\) with all its prime divisors of odd base-two order. Then \(n\) is squarefree, has odd base-two order by CRT, and the chosen fixed field is contained in its decomposition field \(E_0\). Distinctness of infinitely many quadratic twists now follows directly from \(D_{\rm nat}\ge2n+1\) and the finite rational-squareclass kernel of the fixed field. The same reasoning yields strictly native versions of the fixed CM/real families of Section 5 by choosing \(n=151q\) or \(6553q\).
+
+These native-limb results force an odd-depth native prime and give substantial class-rank/tower consequences even in the presence of other native primes of even depth. They still do not force all the native primes to have depth one, and hence do not resolve the fixed-shift squarefree-infinitude question.
+
+
+## 8. Explicit genus bank preserving inert-owner splitting
+
+For either the full-row or native-limb choice of \(D\), let \(R\) be the finite set of primes of \(H\) above the rational primes \(2D\), all ramified in \(K_H/H\), and let \(t_R=|R|\). Write \(\mathrm{Cl}_R(H)\) for the class group modulo the classes of these primes. Consider the binary space
+\[
+ V_R=\{a\in H^\times/H^{\times2}:v_{\mathfrak q}(a)\equiv0\bmod2
+                  \text{ for every finite }\mathfrak q\notin R\}.
+\]
+It has dimension \(r_1(H)+r_2(H)+t_R+d_2\mathrm{Cl}_R(H)\). Indeed the \(R\)-unit group modulo squares injects into this space: a square root of an \(R\)-unit in \(H\) is again an \(R\)-unit. Dirichlet gives its dimension \(r_1(H)+r_2(H)+t_R\), including the one torsion squareclass. Its quotient in \(V_R\) is exactly \(\mathrm{Cl}_R(H)[2]\) by sending a radicand to its half-valuation ideal outside \(R\); this is onto because any order-two ideal class in the \(R\)-class group has square ideal principal after allowing \(R\)-prime factors.
+
+Impose even valuation at each of the \(h\) dyadic primes of \(H\), and positivity at each of its \(r_1(H)\) real places. These are linear constraints of total codimension at most \(h+r_1(H)\). At dyadic places the local field is \(\mathbf Q_2\) and the class of \(D\) is 3. The span of 3 and the unramified class 5 is all four odd unit squareclasses (1,3,5,7), so any even-valuation radicand becomes unramified or trivial after the twist. At odd \(R\)-primes, ramification in the twist doubles all valuations; at other odd primes we already imposed even valuation. The positivity constraint ensures ordinary unramifiedness at real places. Thus this whole bank gives unramified extensions of \(K_H\). Passing to the twist loses at most one dimension, giving the explicit lower bound
+\[
+ d_2\mathrm{Cl}(K_H)\ge t_R-r_1(H)-r_2(H)-1+d_2\mathrm{Cl}_R(H)
+\]
+since \(h=r_1(H)+2r_2(H)\).
+
+Crucially, the entire bank also splits at every prime over each actual even-depth native owner \(p\) with \((D/p)=-1\): as \(p\nmid D\) it is outside \(R\), so the radicand has even valuation already in \(H_v=\mathbf Q_p\) and its residue after removing a square becomes square in the inert quadratic extension. Thus Section 6's \(S\)-split class-rank estimate can take the maximum of the digit-bank bound and this explicit genus-bank bound. For the strictly native kernel every \(D\)-prime splits completely in \(H\), so \(t_R=h(1+\omega(D_{\rm nat}))\); for CM \(H\) the second bound is at least \(h(\omega(D_{\rm nat})+1/2)-1\), and for real \(H\) it is at least \(h\omega(D_{\rm nat})-1\). These estimates and the resulting \(S\)-split Golod–Shafarevich conditions are valid even if only one native odd-depth prime accompanies one or more native even-depth owners. They again give no contradiction to the existence of the latter.
