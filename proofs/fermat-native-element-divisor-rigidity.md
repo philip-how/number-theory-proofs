@@ -151,3 +151,73 @@ For completeness, the induction on the tower's prime-primary class group follows
 This is a genuine fixed-ray exclusion of pure repeated limbs with any prescribed fixed prime divisor of depth (and of all bounded depth on regular C=2 rays), not an exclusion of actual square owners whose limb has other prime factors. Such mixed-support singleton owners remain unresolved. No claim of fixed-shift squarefree infinitude is made.
 
 Multi-anchor diagnostics extend the same exact BigInt checker with 384 constructed multiple-orientation switched-factor products, 1,440 modal coefficient fibers, 215 nonzero cyclic-kernel differences, 1,663 nonzero-fiber relation checks, 1,152 support/variance inequalities, and 240 oriented Aurifeuillian product checks. The cases use two or three active orientations with exponent one or two, n odd prime power <=125; the switched factors are only constructed norm-identity examples, not claims of global principal relations for any unknown owner.
+
+## 8. Further mixed-owner and pure-depth restrictions
+
+For any fixed C,r and any fixed finite set S of rational primes distinct from r, write m for the actual native P class order and m_S for the product of its full prime-power factors at S. The S-primary class-group subgroup is uniformly bounded by Washington on the fixed ray. If m/m_S<h for a native square owner of exact depth h, take a0=m/m_S in Section 7. The classes [P_sigma]^a0 lie in this bounded subgroup, but have at least phi(C)phi(n)/2 pairwise distinct values, a contradiction for all sufficiently large n. Thus
+
+ m/m_S >= h, equivalently m/h >= m_S,
+
+uniformly for all native square owners (including mixed-support limbs and arbitrary sizes of p). In C=2 regular r, the r-primary group is trivial as explained above, so S can include r. In particular on such regular rays the largest prime divisor of the class order m tends to infinity for actual native square owners. This is not a claim about the smallest prime divisor for mixed support.
+
+For C=2, compare pure-limb depth to the tower prime r by an elementary rational norm congruence. Let n=r^j, x=2^(r^(j−1)). If r!=3, Norm(alpha)=(x^r+1)/(x+1), and x congruent 2 modulo r gives r not dividing x+1. Hence
+
+ v_r(Norm(alpha)-1)=v_r(x(x^(r-1)-1)/(x+1))
+ =j-1+v_r(2^(r-1)-1)
+
+by LTE. If the owning limb is pure P^h, this norm is p^h with p congruent 1 modulo r^j, so LTE implies v_r(h)<=v_r(2^(r-1)-1)-1. Thus for any ordinary base-two r (valuation one), r does not divide h. For r=3 take the strip N=Norm(alpha/lambda)=(x^2-x+1)/3; write x=-1+u with v_3(u)=j. Then N-1=-u+u^2/3 has valuation j for j>=2, and if N=p^h native p, again 3 does not divide h. Combined with Section 7, every fixed ordinary r in C=2 excludes pure repeated limbs with bounded depth along the high fixed ray, even without regularity; indeed the least prime factor of any remaining pure depth tends to infinity. For mixed support, only the preceding class-order restriction is asserted.
+
+
+## 9. A square-root-rank class-order prime on the actual 3-ray
+
+**Theorem.** For all sufficiently large j, let n=3^j and let p be an actual native owner at base two of exact order 2n, with P its owning prime ideal in K_j=Q(zeta_n), and h=v_p(2^(2n)−1). If h>=2, then the class order of P has a prime divisor ell satisfying
+
+ ell >= 3^((j+1)/2)−1.
+
+The same conclusion holds even when h=1 if the stripped rational norm (2^(2*3^(j−1))−2^(3^(j−1))+1)/3 has at least two distinct prime factors. Thus the conclusion applies to every mixed-support native prime and every native square owner, with no polynomial bound on p and no bound on h. We first give a quantitative three-ray version of relative-class stabilization, then combine it with Section 7.
+
+### Exact quantitative relative-class stabilization
+
+Put K_s=Q(zeta_(3^s)) and let H_s^-=h(K_s)/h(K_s^+) be the relative class number. For a rational prime ell!=3 set b=v_3(ell^2−1)>=1. We prove that the ell-adic valuation of H_s^- is constant for s>=2b−1. This specific quantitative bound is more than the fixed-ell boundedness in the general Washington theorem.
+
+The standard relative class number formula for imaginary abelian fields (see Washington 1978, op. cit., Section 2, p.88) expresses H_s^- as the unit index (1 or 2), number of roots of unity (2*3^s), and the product of factors −B_(1,theta)/2 over odd Dirichlet characters theta of K_s, where B_(1,theta) is the generalized Bernoulli number defined by the primitive conductor f as f^(-1) sum_(a=1)^f a theta(a). For odd ell!=3 the first two factors are ell-units; the ell=2 ratio will be handled below. Every odd character is chi psi, with chi the odd quadratic character modulo 3 and psi an even character of order a power of 3. A new primitive layer s=k+1 corresponds exactly to psi of order 3^k and conductor 3^(k+1).
+
+For k>=1 the primitive Bernoulli factor can be written explicitly as
+
+ V_psi=−B_(1,chi psi)/2=−3^(-k) sum_(u=0)^(3^k−1) u psi(1+3u) in Q(zeta_(3^k)).   (7)
+
+Indeed pair the terms a=1+3u and 3^(k+1)-a. The odd chi changes sign and even psi is equal, so the pair contributes (2a−3^(k+1))psi(a). Constant terms in u vanish because psi is nontrivial on the principal-unit group. Dividing by 3^(k+1) and by −2 gives (7). The expression is integral locally at every prime over ell!=3.
+
+For k>=b, the decomposition group at ell in F_k=Q(zeta_(3^k)) contains Gal(F_k/F_b) with F_b=Q(zeta_(3^b)): the latter consists of residue units congruent 1 modulo 3^b. Indeed the decomposition group is generated by ell modulo 3^k, and ell^2 has exact 3-power order 3^(k-b) in that group by LTE (if k=b the assertion is trivial). Thus if V_psi is zero modulo any prime over ell in F_k, its entire relative conjugate orbit under Gal(F_k/F_b) is zero modulo that same prime, and its trace to F_b is zero there.
+
+But when k>=2b−1, that trace can be computed exactly and is an ell-unit. The trace on a root of unity of order dividing 3^k is zero unless that order divides 3^b, in which case it multiplies by 3^(k-b). Because psi is primitive on the principal-unit group, the terms in (7) surviving trace are exactly u=3^(k-b) v, 0<=v<3^b. The binomial congruence
+
+ 1+3^(k-b+1)v congruent (1+3^(k-b+1))^v modulo 3^(k+1)
+
+holds since 2(k-b+1)>=k+1. Let xi=psi(1+3^(k-b+1)), a primitive 3^b-th root. The trace in (7) therefore equals
+
+ −3^(−k) 3^(2(k-b)) sum_(v=0)^(3^b−1) v xi^v
+ = −3^(k-b)/(xi−1).                                             (8)
+
+Here sum v xi^v=3^b/(xi−1) follows by differentiating a finite geometric sum. The denominator xi−1 has norm 3 in its cyclotomic field, hence is an ell-unit, as is the numerator. This contradicts divisibility by any prime over ell. Thus no primitive layer k>=2b−1 contributes to the ell-adic valuation of the product of Bernoulli factors. For odd ell!=3, all new layers s>=2b are noncontributing to the relative class number, proving stabilization from s0=2b−1. For ell=2, b=1, so every primitive layer k>=1 contributes a 2-unit; below we check the unit-index and roots-of-unity factors explicitly.
+
+For odd ell!=3 the ell-primary class group splits into plus and minus parts under complex conjugation (the idempotents dividing by 2 make sense). The plus part is the image of the ell-primary class group of the maximal real subfield: extension followed by norm is multiplication by 2, hence injective in this direction, while norm followed by extension on a conjugation-fixed class is its square, a bijection on an odd-order group. Therefore the cardinality of the minus ell-primary group is ell^(v_ell H_s^-). Extension of ideals from K_s0 to K_s for s>=s0 is injective on ell-primary classes, since extension followed by norm is multiplication by [K_s:K_s0], a power of 3 prime to ell. It commutes with conjugation. The cardinality stabilization just proved implies that on the minus ell-primary group it is surjective also. Consequently the whole minus ell-primary group at layer s is fixed by Gal(K_s/K_s0).
+
+
+### Odd anti-invariant class groups and the orbit of a mixed native owner
+
+The relative class number H_s^- of K_s=Q(zeta_(3^s)) is odd. To check the two factors ignored for ell=2 in the trace calculation, note that its CM unit index is one. Indeed for every unit epsilon, the quotient epsilon/bar epsilon is an algebraic integer unit with absolute value one at every conjugate, hence a root of unity by Kronecker. At the unique prime lambda over 3, conjugation acts trivially on the residue field F_3 and this root reduces to one. The roots of unity of K_s are mu_(2*3^s), whose roots reducing to one are exactly the subgroup mu_(3^s), each a square within that subgroup. Choose a root-of-unity xi whose square equals epsilon/bar epsilon; then epsilon/xi is fixed by complex conjugation. Thus every unit is a root of unity times a real unit, proving the unit index claim. The roots-of-unity factor changes by 3^(s−1) relative to layer 1, and H_1^-=1 because Q(zeta_3) has class number one. By (8) with ell=2, b=1, all primitive layer factors k>=1 are 2-units. Therefore H_s^- is odd.
+
+The norm map Cl(K_s)→Cl(K_s^+) is surjective, because the quadratic extension K_s/K_s^+ is ramified at the prime over 3. Here is a class-field proof: the Hilbert class field of the real subfield has trivial intersection with K_s over that subfield (a quadratic ramified extension cannot be contained in an extension unramified at finite primes). The Chebotarev density theorem in the compositum thus represents any class of the real subfield by a finite unramified prime that splits in K_s, whose prime above has norm that ideal. So the kernel of this norm has order H_s^-, odd. The class [P/bar P] is in the kernel since the two conjugate ideals have the same norm. Its order is also prime to 3, since the 3-primary group is trivial in this tower by the unique-totally-ramified-prime induction of Section 7 applied to Q(zeta_3).
+
+Let g_sigma=[P_sigma/bar P_sigma] for each orientation sigma; we claim all these classes are distinct and nontrivial for the owners in the theorem. If a single class is trivial, the signed relation has positive delta=2 at the owning orientation and k=ceil(2/h)<=2. If two nonconjugate orientations sigma,tau give equality, the signed relation has positive delta=2 at sigma and bar tau, and k=2 ceil(2/h)<=4. If h>2 this immediately violates the integrality conclusion of Section 7, since delta/h is strictly between zero and one. If h=1 or 2 and the stripped limb has another native prime, the nonzero positive ratio delta/h at this owner and zero ratio at the other owner contradict the constant-profile conclusion of Section 7. The only remaining case in the theorem would be h=2 and a pure prime-square stripped norm; this is impossible for j>=2 because that norm is congruent 3 modulo 8 while every odd square is one. All rational primes of the stripped norm are native, as they divide Phi_(2n)(2) and do not divide 2n (3 was stripped to exact depth one). Therefore these cases exhaust the theorem's hypotheses. Finally conjugate orientations give inverse classes; a nontrivial class of odd order cannot equal its inverse. This proves the full distinctness of the orbit. The use of Section 7 is uniform for k<=4.
+
+Write g=g_id and factor its order into prime powers. Each prime ell dividing it is >=5 by the odd norm kernel and trivial 3-primary part just proved. Its ell-primary component is in the minus ell-primary subgroup, since conjugation sends g to its inverse. If every such ell had j>2 v_3(ell^2−1)−1, the quantitative stabilization above would make each component of g fixed by the last nontrivial tower subgroup Gal(K_j/K_(j−1)); that subgroup is contained in the stabilizing subgroup Gal(K_j/K_(2b−1)) for each ell. Hence g itself would be fixed, contradicting its pairwise distinct Galois conjugates. Thus some prime ell in its order satisfies
+
+ j <= 2b−1, b=v_3(ell²−1).
+
+For ell!=3 the valuation b is the valuation of either ell−1 or ell+1, because their difference is two. In either case ell+1>=3^b, and so ell>=3^((j+1)/2)−1. The order of g divides the order of [P] because g=[P]/[bar P] and conjugation preserves class order. This proves the theorem.
+
+This quantitative prime-of-class-order result is independent of the classical perfect-power problem on the stripped ray. The latter is already covered by Nagell's work on x²+x+1=3y^h (1921); no novelty claim about perfect-power exclusion is made here. A large class-order prime is a necessary condition for mixed-support actual owners, not an exclusion of them. It does not prove squarefree infinitude.
+
+The companion checker adds 20 exact Bernoulli trace cases with k<=8, checking 348 selected principal-unit terms and the identity (xi−1)Trace(V)=−3^(k−b) in the cyclotomic coefficient ring; it also checks 160 exact decomposition-order cases for rational primes ell<180. These are finite algebraic diagnostics of (8), not checks of unknown native owners or substitutes for the proof.
