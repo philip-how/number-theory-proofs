@@ -97,3 +97,26 @@ By Stirling this gives D=O(log(2Δ)), with an absolute implied constant (the fin
 If P has native depth h≥2 and becomes principal in E, its single positive class profile has k=1 but 1/h is not integral. This contradicts the quantitative profile whenever (1) holds with k=1. Mixed-support ordinary owners are also excluded by comparison to an omitted prime. The packing bounds for actual class images continue to hold with their width budgets replaced by (1), since every prohibited equality is a signed relation of that width.
 
 The field-complexity threshold is necessary, not sufficient. It does not preclude an actual square owner in the integers or principalization in a larger moving nonabelian CM core.
+
+## 5. Sharpened range at every rank via Conway–Jones
+
+The same proof actually works with the stronger hypothesis
+```
+  k log 9 + (2r+1/(2r)) log Δ + 10 r log(2r)
+     ≤ (1−ε) log log N.                                    (7)
+```
+This doubles the main logarithmic budget in (1), uniformly at arbitrary ranks. In particular the bounded-r discriminant threshold becomes λ<1/(2r_0+1/(2r_0)), and the fixed-core sparse range becomes k≤(1−ε) log log N/log 9, after shortening the margin to absorb fixed constants.
+
+Use the [Conway–Jones torsion upgrade](native-CJ-torsion-budget.md) in §3 instead of the global primorial multiplier. In detail, take R to be the least common multiple of the reduced exponents of the actual minimal rational zero-sum sublists. By Conway–Jones, *Trigonometric diophantine equations*, Acta Arith. 30 (1976), Theorems 1 and 5, R is squarefree and Σ_(p|R)(p−2)≤L; grouping identical roots first handles repeated terms. Splitting the primes at sqrt(L log(2+L)), using Chebyshev below that point and log p/(p−2) decreasing above it, gives log R≪sqrt(L log(2+L)). The unscaled relation matrix and its row norms are unchanged, including the row Jw. Thus (6) improves to
+```
+ log exp(T_tors) ≪ sqrt(L log(2+L))
+                   +(S+k+1) log(C_0(J+k+1)).               (8)
+```
+By (5), under (7) we have log L≤2(1+η)(1−ε) log log N+O_η(1). Choose η with (1+η)(1−ε)<1−ε/2. Then the first term in (8) is o(log N). The explicit bound (3) gives S≪(log N)^{1−ε/2}; since log J=O(log log N), the second term is o(log N) too. Section 4 is unchanged: in particular log B_F=O((log log N)^2). All anchors consequently have nonzero free image, and the same profile and scalar-unit conclusions follow.
+
+A second improvement uses the powerful part U=N/rad(N). If U tends to infinity, the profile holds uniformly under
+```
+  k log 9 + 2r log Δ + 10r log(2r)
+    ≤ (1−ε) log log U.                                     (9)
+```
+Indeed the scaled matrix has torsion exponent R times its largest unscaled nonzero Smith invariant d_max (or torsion exponent 1 in rank zero). If an anchor were torsion, N would divide R d_max, hence U divides d_max by the squarefreeness of R. Hadamard gives log d_max≤(S+k+1)log(C_0(J+k+1)). Formula (3) together with (9) gives S≪(log U)^{1−ε/2}, and log J,k=O(log log U). The upper bound is therefore o(log U), contradiction. The required bad-prime estimate again follows since U≤N. This version dispenses with the length budget for coefficient-coordinate expansions. At bounded relative rank the discriminant allowance is λ<1/(2r_0) relative to log U, with nonzero margin for k. Both improvements are still structural necessary conditions on principalization, not exclusions of actual rational square divisors.
