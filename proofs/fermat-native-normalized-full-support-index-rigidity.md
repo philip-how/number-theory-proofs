@@ -213,3 +213,50 @@ $$
 r\ll M^{12150},\qquad M\gg r^{1/12150}
 $$
 with absolute effective constants. This is much weaker than the exponential seed-free result, but it holds also in the seed limb, without any information on factors of the opposite limb and for moving normalized coefficients. The proof uses the exact singleton depth-two and one ordinary native companion profile; more complicated actual supports are not covered quantitatively by this last cubic argument.
+
+### D. Seed-limb predecessor-branch split
+
+There is a further elementary restriction specific to the seed-containing owning limb. It is independent of the factors of the opposite limb. Retain the single-limb definitions above, with $b_0=5$ and $d\ge3$. Put $G=rg$, $X=4G$, $S_1=\sum e_iA_i$, $S_2=\sum e_iA_i^2$, and $L(Y)=(U(Y)/5-1)/Y$ so that $L(0)=S_1$. We obtain
+$$
+5X L(X)=A_S-5=2(a-\sigma)(a+2\sigma).
+$$
+The last integer has exact 2-adic valuation 2 since $j\ge3$, so $G$ is odd. Define
+$$
+G_1=\gcd(G,a-\sigma),\qquad G_2=G/G_1.
+$$
+Then $G_2\mid(a+2\sigma)/2=a/2+\sigma$, and $\gcd(G_1,G_2)\mid3$, because the gcd of the two odd predecessor factors divides 3. These assertions hold with their full powers: taking the gcd allocates up to the available valuations at the first factor, and the remaining valuations come from the second. In particular r divides $G_1$. Write
+$$
+h_1=(a-\sigma)/G_1,\qquad h_2=(a+2\sigma)/(2G_2).
+$$
+Both are positive integers, and the exact identities are
+$$
+h_1h_2=5L(X),\qquad 2G_2 h_2-G_1 h_1=3\sigma.
+$$
+Multiplying the second identity by $h_1$ and reducing modulo $G_1$, then multiplying it by $h_2$ and reducing modulo $G_2$, gives respectively
+$$
+3\sigma h_1\equiv 10G_2 S_1\pmod{G_1},\qquad
+3\sigma h_2\equiv -5G_1 S_1\pmod{G_2}.
+$$
+No coprimality cancellation is used in these congruences.
+
+If either difference vanishes as an integer rather than merely modulo the indicated divisor, its sign fixes $\sigma$: in the first case $\sigma=+1$ and $a=1+(5/6)X S_1$; in the second case $\sigma=-1$ and $a=2+(5/6)X S_1$. Both substitutions yield $U(X)=5+5 X S_1+(25/18)X^2S_1^2$. In $U(Y)/5$ the coefficient of $Y^2$ is $(S_1^2-S_2)/2$, while all higher coefficients are nonnegative and the cubic coefficient is at least one because $d\ge3$. Subtracting the quadratic terms and dividing by $X^2$ gives
+$$
+X\le \tfrac12 S_2-\tfrac29 S_1^2\le d M^2/2 .
+$$
+
+Otherwise the nonzero congruence differences give
+$$
+G_1\le10G_2S_1+3h_1,\qquad G_2\le5G_1S_1+3h_2.
+$$
+Multiplying the first by $G_2$, substituting $h_1=(a-\sigma)/G_1$, and solving the resulting quadratic inequality for $G$ gives $G\le10S_1 G_2^2+\sqrt{3(a+1)}G_2$. Similarly the second gives $G\le5S_1G_1^2+\sqrt{3(a+2)/2}G_1$. Thus with $m_0=\min(G_1,G_2)$,
+$$
+G\le10S_1 m_0^2+\sqrt{3(a+2)}m_0 .
+$$
+In summary either $X\le dM^2/2$ or the displayed branch-split upper bound holds. In the minimal isolated depth-two profile $d=3$ this gives the explicit necessary inequality
+$$
+\boxed{\ M\min(G_1,G_2)\ \ge\ \tfrac1{100}a^{1/6}
+ =\tfrac1{100}2^{(r-1)/12}\ }.
+$$
+Indeed $A_S\ge a^2$, $A_S\le5(2MX)^3$, so $X\ge a^{2/3}/(4M)$ and $G\ge a^{2/3}/(16M)$. In the first case $X\le3M^2/2$ forces $M^3\ge a^{2/3}/6$, which already implies the asserted inequality since $m_0\ge1$. In the second case $S_1\le3M$ and $a\ge8$ give $G\le30Mm_0^2+2\sqrt a\,m_0$. If $m_0<c a^{1/6}/M$, its right side is at most $(30c^2+2c)a^{2/3}/M$, less than $a^{2/3}/(16M)$ for $c=1/100$.
+
+For example, if either predecessor component of the common scale is 1, the normalized coefficient $M$ must be exponential in r. More generally if $M=\exp(o(r))$, each of the two **different predecessor odd integers** $a-\sigma$ and $a/2+\sigma$ must have an actual divisor of size between $a^{1/6-o(1)}$ and $a^{1/2+o(1)}$. The lower bound is the preceding inequality; the upper follows from $G_1G_2=G\le O(a^{2/3})$, since $U(X)\ge5X^3$ and $A_S\le4a^2$. Thus a small normalized profile in the seed limb requires genuine large common-index contributions from both branches, not only one. This is an unconditional restriction, not a proof that both branches cannot have such divisors.
