@@ -99,3 +99,21 @@ These give infinitely many distinct twists: the full odd-depth kernel \(\operato
 There are classical and extensive results about infinite class-field towers in cyclotomic fields (for example I. E. Shparlinski, *Infinite Hilbert class field towers over cyclotomic fields*, Glasgow Math. J. 50 (2008), 27–32, doi:10.1017/S0017089507003977). No priority claim is made here. The particular elementary feature is that the actual fixed dyadic row supplies all the radicands (2), its odd-depth kernel makes their odd valuations even, and the odd-order dyadic decomposition subgroup permits invariant first-digit orbit sums of full dimension. Norming through split dyadic places then preserves the entire dimension of the chosen subfield, while the complex-conjugate factors ensure total positivity for real subfields.
 
 The even-depth owners are compatible with this entire construction. In particular the resulting infinite class-field towers must not be interpreted as an exclusion of such owners or as a solution of Erdős #1102.
+
+## 5. Additive rank and smaller fixed-degree examples
+
+The rank estimate (1) in fact improves to
+\[
+ \operatorname{2\!-rank}\mathrm{Cl}(K_H)\ge h-1+\operatorname{2\!-rank}\mathrm{Cl}(H).
+\]
+The \(h\) chosen independent digit-radicands over \(H\) span a subspace disjoint from the unramified quadratic squareclasses over \(H\). Any nonzero vector in that span has a dyadic coordinate 1, so at that split dyadic place \(H_v=\mathbf Q_2\) its unit is \(3\bmod4\): this defines a ramified extension since the only unramified squareclasses of \(\mathbf Q_2\) are 1 and 5. All everywhere-unramified extensions of \(H\) remain unramified over \(K_H\), including at real places. Combine both squareclass banks and lose at most one dimension upon adjoining \(\sqrt D\). This proves the improvement.
+
+Even the \(h-1\) bound gives two smaller fixed-degree examples achieving the two sufficient integer cutoffs of Section 4.
+
+**Degree-20 CM.** The prime 151 has base-two order 15: \(2^{15},2^5,2^3\bmod151\) are respectively \(1,32,8\). Hence its decomposition fixed field \(H\subset\mathbf Q(\zeta_{151})\) has degree \(150/15=10\) and is CM. For every positive odd multiple \(k\) of 15, \(151\mid n=2^k-1\); this fixed \(H\) lies in the dyadic decomposition field \(E_0\) of the theorem. The resulting degree-20 \(K_H\) have 2-class rank at least 9 and infinite Hilbert 2-class-field towers.
+
+**Degree-28 totally real.** The prime 6553 has base-two order \(117=3^2\cdot13\): the remainders of \(2^{117},2^{39},2^9\) are \(1,4608,512\). The cyclic decomposition fixed field in \(\mathbf Q(\zeta_{6553})\) has degree \(6552/117=56\). Its unique degree-14 subfield \(H\) is totally real since the corresponding subgroup of order four contains complex conjugation. For every positive odd multiple \(k\) of 117 we have \(6553\mid n=2^k-1\); this fixed \(H\) lies in \(E_0\). The degree-28 real twists have ordinary 2-class rank at least 13, enough for infinite ordinary Hilbert 2-class-field towers since \(13>2+2\sqrt{29}\).
+
+For a finite primality check, the remainders of 6553 at the primes \(2,3,5,7,11,13,17,19,23,29,31,37,41,43,47,53,59,61,67,71,73,79\) (all primes up to its square root) are respectively \(1,1,3,1,8,1,8,17,21,28,12,4,34,17,20,34,4,26,54,21,56,75\). For 151 the remainders at \(2,3,5,7,11\) are \(1,1,1,4,8\). The order checks above exclude every proper maximal divisor of the asserted orders.
+
+Both sequences give infinitely many distinct fields by the same growing-kernel and finite rational-squareclass-kernel argument as Section 4. The degrees attain the stated sufficient cutoffs using \(h-1\) alone, not an absolute minimum among fields with infinite towers.
