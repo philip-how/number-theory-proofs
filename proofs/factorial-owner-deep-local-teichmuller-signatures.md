@@ -54,3 +54,24 @@ The rational test normalization uses the same full W_tot for every D. If instead
 Remove rows with any actual exterior contact to any numerator/denominator prime p>X of E. There are O_K(1) such factors per rational, so the actual fiber bound from §2 gives O(X^(2/3+δ)/logX)=o(X) rows. On retained rows, every actual B^d divisor and adaptive rational R within the combined reduced height budget, retaining some actual exterior prime in the same sense as §2, obeys W(B/R)<ρ W_tot. For fixed k and all test primes, v_ℓ(F)≫k as before, and by (1), when ℓ∤d and ℓ∤A_0B_0, D Teichmuller iff Z Teichmuller. Therefore this is a uniform bound on the weighted fraction of small test primes where the actual normalized cofactor times R^d is an ℓ^(k−1)-th power mod ℓ^k. For a single integer square owner p, R=1, the improved integer height threshold applies.
 
 By taking fixed k sufficiently large, the weighted allowed fraction ρ can be made arbitrarily small at any fixed δ<1/3 and polynomial height K. The bank and row removal are allowed to depend on the fixed k,ρ. The proof does not claim any nontrivial bound for k=1, when every unit is automatically Teichmuller, nor any statement about uncontrolled comparisons that cancel the entire exterior support. Although the tests constrain actual cofactors at genuine higher ℓ-adic depths, an arbitrary cofactor need not have large depth at many small primes. Consequently they impose necessary arithmetic restrictions only and do not exclude every fixed-shift singleton square owner.
+
+
+## 4. Variable-depth bank with vanishing weighted fraction
+
+Keep the same rational height box and fixed shift menu, but choose, for a fixed a>0,
+k_ℓ=max(2,ceil(a log X/log ℓ)), with weight w_ℓ=k_ℓ logℓ/(ℓ−1).
+Here δ∈(0,1/3) is fixed and Y=X^δ. Uniformly k_ℓ log ℓ=a log X+O(log ℓ), so by the ordinary Mertens prime sum and partial summation,
+W_tot=Σ_(odd ℓ≤Y, ℓ∤d) w_ℓ=(a+o(1)) log X log log X,
+and Σ k_ℓ logℓ≪Y. Indeed Σ_{ℓ≤Y} 1/(ℓ−1)=log log Y+O(1)=log log X+O_δ(1), while Σ logℓ/(ℓ−1)≪log Y; the error from rounding or max(2,...) is O(log X). The second bound follows from π(Y)≪Y/log Y. Fixed omitted tests contribute O(log X).
+
+Define bad rationals by the same weighted score as in §3, but with threshold ρ_X W_tot, where ρ_X=b/√(log log X) and b>0 is fixed with a b²>2K. The weighted collision inequality is unchanged with variable k_ℓ: each collision costs k_ℓ logℓ, and the product of all colliding prime powers divides the nonzero cross-difference. Cauchy's inequality and the diagonal error O(MY) therefore give
+M²(ρ_X² W_tot−log(2P²))≪M Y.
+The coefficient is (ab²−2K+o(1))log X, positive for all sufficiently large X. Consequently M≪Y/log X, and the integer-box version holds when ab²>K.
+
+The same actual-row transfer as in §3 removes O(X^(2/3+δ)/log X)=o(X) rows, uniformly for the fixed menu. Because k_ℓ≪log X/logℓ+1≪v_ℓ(n!/c) uniformly, the exact local identity applies at every test depth. Thus on each retained row, every allowable adaptive rational comparison retaining an actual exterior prime satisfies
+Σ_{ℓ≤Y: Z^(ℓ−1)≡1 mod ℓ^{k_ℓ}} w_ℓ / W_tot < b/√(log log X),
+where the sum is only over unit tests (and ℓ∤d), with Z=(T/c)R^d as before.
+
+This also bounds the fraction normalized relative to the unit-test weight. For Z0=(log X)^2, the weights of all ℓ≤Z0 total O(log X log log log X), by the same prime reciprocal and log-weight sums. For ℓ>Z0 dividing the reduced numerator or denominator of D, each weight is O(log X/Z0), and there are at most O(log X/log Z0) such distinct primes by the height bound. Their combined weight is O((log X)^2/(Z0 log Z0))=o(1). Hence the excluded weight is o(W_tot) uniformly over the height box. The unit-test weighted fraction is O(1/√(log log X)).
+
+In contrast to the fixed-depth statement, a single growing-depth bank gives a weighted proportion tending to zero. The proportion is weighted by k_ℓ log ℓ/(ℓ−1); no unweighted density claim is needed. As in the preceding sections, this is not an exclusion of arbitrary singleton square owners. 
