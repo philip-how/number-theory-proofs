@@ -128,3 +128,88 @@ $$
 To prove the second bound, select a $\mathbf C$-linearly independent subset $f_1,\ldots,f_b$, $b\le6$, of the polynomials $U^2,V^2,UV,U,V,1$ spanning their space. Since $H\ne0$ lies in this space, one basis element can be replaced by H while maintaining independence. Put $Q(Y)=\prod_{i=1}^t(1+a_iY)$, of degree $t$ because the $a_i$ are distinct. Each $f_j'/f_j=P_{j,1}/Q$ has $\deg P_{j,1}\le t-1$. Inductively $f_j^{(h)}/f_j=P_{j,h}/Q^h$ with $\deg P_{j,h}\le h(t-1)$, using the recurrence $P_{j,h+1}=P_{j,1}P_{j,h}+QP_{j,h}'-hQ'P_{j,h}$. The Wronskian of the $b$ independent polynomials is nonzero (characteristic zero). Factoring $f_j$ from each column and $Q^{-h}$ from row $h=0,\ldots,b-1$ expresses it as a product of factors nonzero at zero times a nonzero polynomial determinant of degree at most $b(b-1)(t-1)/2$. Its zero order at zero is at most that degree. Replacing one column by H multiplies the determinant by a nonzero constant, while its entries in that column have zero orders at least $\max(0,\kappa-h)$. Thus $\kappa-b+1\le b(b-1)(t-1)/2$, proving the stated bound. The degree bound is immediate from the definition of H.
 
 These elementary restrictions use the original actual split and all the prime multiplicities. They rule out a much larger common scale than the normalized residual coefficients can sustain, and show that a square owner at large index cannot be accompanied exclusively by a bounded-complexity proportional full support. They still permit arbitrary large $a_i$ and arbitrary non-proportional supports. In particular no assertion that the unrestricted squarefree-infinitude problem for $2^n+1$ is solved follows.
+
+## Appendix: single owning limb, with the other limb unrestricted
+
+The bounds above use a common scale across the entire actual row. One can also obtain restrictions from just one limb, with the **opposite limb and all its factors unrestricted**. As before let $r>5$ be an odd prime, write $j=(r-1)/2$ and $a=2^j$, and let the seed sign $\sigma=(2/r)$. Then
+$$
+A_S=2a^2+2\sigma a+1,\qquad A_T=2a^2-2\sigma a+1
+$$
+are the seed-five and seed-free limbs respectively.
+
+Fix either owning limb, with seed contribution $b_0=5$ or 1, and put
+$$
+g=\gcd_{i\ {\rm in\ owning\ limb}}k_i,\qquad
+X=4rg,\qquad A_i=k_i/g,\qquad
+d=\sum_{i\ {\rm in\ limb}} e_i,\qquad M=\max_i A_i .
+$$
+Here the gcd and the normalized coefficients concern this limb only. Set $U(Y)=b_0\prod_i(1+A_i Y)^{e_i}$. Assume the owning limb contains a true square owner.
+
+### A. Finiteness for every fixed single-limb normalized profile
+
+For a fixed profile $b_0,(A_i,e_i)$, only finitely many $r$ can occur, without any restriction on the common scale $g$ or the opposite limb. Indeed put $Y=2a$, and let $\tau=\sigma$ in the seed limb and $\tau=-\sigma$ in the seed-free limb. The actual relation is
+$$
+(Y+\tau)^2+1=2U(X),\qquad Y=2^{j+1}.
+$$
+For each of the two choices of $\tau$, consider this plane curve with $Y$ inverted (adjoin a coordinate $Z$ satisfying $YZ=1$). It is geometrically irreducible: $2U(X)-1$ cannot be a square in $\mathbf C(X)$. A polynomial which is a square in $\mathbf C(X)$ is a square polynomial in $\mathbf C[X]$; here its leading coefficient is positive real and all coefficients are real, so choosing positive leading square root makes the square root polynomial real by conjugation. But at any real root of the nonconstant product $U$, the polynomial $2U-1$ equals $-1$, a contradiction.
+
+The omitted divisor in its smooth projective normalization has at least three distinct geometric points. At $Y=0$ the $X$-coordinates satisfy $U(X)=1$, and $U(X)-1$ has at least two distinct roots: at a repeated-factor root of U (provided by the actual square owner), $(U-1)'=0$ while $U-1=-1$, precluding a one-root polynomial. Each of the distinct affine $Y=0$ points has at least one place of the normalization above it, giving two distinct omitted places; a pole of the nonconstant function X is another distinct omitted place. Therefore Siegel's S-integral-point theorem (for example as stated in [Corvaja–Zannier, *On integral points on surfaces*, Annals of Math. 160 (2004), p. 705](https://annals.math.princeton.edu/2004/160-2/p09)) gives only finitely many points with $X,Y,1/Y\in\mathbf Z[1/2]$. The original points meet this condition. Singular points are finite, and normalization of the affine curve does not change the finiteness conclusion. This proves the claimed single-limb profile finiteness; no explicit bound is claimed from Siegel. In this argument all profiles are fixed, unlike the quantitative estimates below.
+
+### B. A quantitative elementary bound for the seed-free owning limb
+
+Suppose $b_0=1$, and $d\ge3$. Put $S_1=\sum_i e_i A_i\le dM$, write $U(X)-1=X L(X)$ with integer polynomial $L$ satisfying $L(0)=S_1$. The actual relation is
+$$
+X L(X)=2a(a-\sigma).
+$$
+Since $a=2^j$ and $a-\sigma$ is odd, the right side has 2-adic valuation $j+1$. Let $b=v_2(X)\ge2$.
+
+If $b>v_2(S_1)$, then $L(X)\equiv S_1\pmod X$ gives exactly $b=j+1-v_2(S_1)$. From $X\ge2^b,\ U(X)\ge X^d$ and $U(X)=A_T\le4a^2=2^{2j+2}$, we obtain
+$$
+M\ge 2^{(1-2/d)(j+1)}/d .
+$$
+
+Otherwise $2^b\le S_1\le dM$. Put $G=X/2^b$, which is odd, and $h=(a-\sigma)/G\in\mathbf Z_{>0}$, since $G\mid a-\sigma$. The relation becomes
+$$
+2^{b-1}L(X)=ah .
+$$
+Reduce modulo G, using $a\equiv\sigma$ and $L(X)\equiv S_1$, to obtain
+$$
+h\equiv\sigma\,2^{b-1}S_1\pmod G.
+$$
+If $h\ne\sigma\,2^{b-1}S_1$, then $G\le h+2^{b-1}S_1$, hence $G^2\le a+1+2^{b-1}S_1G$, and $G\le\sqrt{a+1}+(dM)^2/2$. Indeed the positive root of $G^2-BG-C\le0$ is at most $B+\sqrt C$. Multiplying by $2^b$ gives
+$$
+X\le dM\sqrt{a+1}+\tfrac12d^3M^3.
+$$
+If equality $h=\sigma 2^{b-1}S_1$ holds instead, positivity forces $\sigma=1$, and $a=1+XS_1/2$. Substituting into $U(X)=1+2a(a-1)$ gives $U(X)=1+XS_1+X^2 S_1^2/2$. Write $U(Y)=\sum_{j'=0}^d c_{j'}Y^{j'}$. Its second coefficient satisfies $c_2=(S_1^2-\sum_i e_i A_i^2)/2$. So
+$$
+\sum_{j'\ge3}c_{j'}X^{j'-2}=\tfrac12\sum_i e_i A_i^2.
+$$
+Since $d\ge3$, $c_3\ge1$, giving $X\le dM^2/2$, which is also within the preceding upper bound. This proves an exact dichotomy: either the displayed first-case exponential lower bound for M holds, or $X\le dM\sqrt{a+1}+d^3M^3/2$.
+
+In particular take $d=3$, the case of a genuine isolated depth-two owner $p^2$ and exactly one other ordinary native prime $q$ in the owning seed-free limb. There may be any number of primes of any depth in the opposite limb. In the first case the floor $M\ge2^{(j+1)/3}/3$ suffices. In the second case $a^2\le A_T\le(2MX)^3$ and hence
+$$
+a^{2/3}\le6 M^2\sqrt{a+1}+27M^4.
+$$
+For all $a\ge1$, if $M<c a^{1/12}$, the right hand side is at most $(6\sqrt2 c^2+27c^4)a^{2/3}$. Taking for instance $c=1/10$ makes the coefficient less than 1. Thus in this minimal singleton case
+$$
+\boxed{\ M\ge \tfrac1{10}a^{1/12}=\tfrac1{10}2^{(r-1)/24}\ }.
+$$
+This is unconditional, effective, and concerns only the two normalized residual indices in the owning limb. In particular their maximum cannot be subexponential in r; the common scale of two arbitrarily high owner primes cannot conceal a fixed-proportional pair. It does not exclude a pair with very large normalized ratios.
+
+### C. A weaker quantitative bound for both owning limbs in the minimal singleton case
+
+For $d=3$ as above, write $U(Y)=b_0(1+A Y)^2(1+B Y)$, where $A$ labels the unique depth-two native prime and $B$ the ordinary companion; $A,B$ are positive coprime distinct integers. Then $f(Y)=2U(Y)-1$ is a squarefree cubic for every such profile. Its only possible common root with its derivative would be the non-U-root critical point $Y_c=-(2A+B)/(3AB)$. Indeed $U'$ has one root at $-1/A$ (where $f=-1$) and one at $Y_c$. At $Y_c$ a repeated root would require
+$$
+8b_0(A-B)^3=27AB^2 .
+$$
+Hence $A>B$, and coprimality implies $AB^2\mid8b_0$. For $b_0=1$ the possible pairs (A,B) are $(2,1),(4,1),(8,1)$; for $b_0=5$ they are $(2,1),(4,1),(5,1),(8,1),(10,1),(20,1),(40,1),(5,2)$. This enumeration follows simply from $B^2\mid8b_0$ and $A\mid8b_0/B^2$, with $A>B$ and gcd 1. None satisfies the equality, by direct integer substitution. Thus $f$ is squarefree, exactly the hypothesis of the hyperelliptic height bound.
+
+Apply A. Bérczes, J.-H. Evertse and K. Győry, [*Effective results for hyper- and superelliptic equations over number fields*](https://publi.math.unideb.hu/paper/1797/download/10_5486_PMD_2013_5748.pdf), Publ. Math. Debrecen 82 (2013), 727–756, Theorem 2.2, Eq. (2.6), journal p. 730. In K=Q with the infinite place only, for a squarefree cubic $f\in\mathbf Z[Y]$, its bound for $f(X)=T^2$ is
+$$
+\max(h(X),h(T))\le12^{212\cdot3^4}\exp(50\cdot3^4\widehat h),
+$$
+where $\widehat h$ is the logarithm of the maximum of 1 and the absolute coefficient heights of f (the right-hand coefficient $b=1$ here). Since $T=2a+\tau$ and $\exp\widehat h\le\|f\|_1\le(16b_0+1)M^3$, it follows that
+$$
+r\ll M^{12150},\qquad M\gg r^{1/12150}
+$$
+with absolute effective constants. This is much weaker than the exponential seed-free result, but it holds also in the seed limb, without any information on factors of the opposite limb and for moving normalized coefficients. The proof uses the exact singleton depth-two and one ordinary native companion profile; more complicated actual supports are not covered quantitatively by this last cubic argument.
