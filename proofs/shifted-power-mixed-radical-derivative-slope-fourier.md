@@ -38,3 +38,19 @@ Combining,
 for each even 2≤k≤p−3. All denominators prime to p. This is exact finite-field Bernoulli control of the branch derivative profile at the actual owner, not a bound on number of owners. Example independent JS at actual n395,p937 verified Q-moment formula for k=2,4,6,8,10,12: respectively 898,733,490,905,137,786 mod937, each matched Bernoulli value.
 
 No assumption of Fermat quotient distribution across primes. No generic phase or squarefree conclusion.
+
+## Same sparse mixed-radical numerator detects simple versus repeated actual contacts
+
+Additional internally checked partial result, 27 December 2026. Extends [published sparse mixed-radical resultant gap](shifted-power-mixed-radical-sparse-resultant-numerators.md) to every first-level owner p>2n, including h=1. No owner exclusion claim.
+
+Let c>0 fixed odd, A=2^n+c, p>2n, p∤2c, p>max_{ℓ|c}vℓ(c), and assume only h=v_p(A)≥1. Choose s∈[1,p−1] with ns≡−1 modp, k=(ns+1)/p, a=2c^s, λ=a^(1/p), K=Q(λ), natural integral basis η_i=λ^i/∏ℓ^floor(s wℓ i/p), C=rad(c). Use H_r, e_r, M(r), b_r=center(j(−1)^r2^−e_r M(r)) for each j∈Fp× exactly as in sparse numerator note. Let γ_j=(1/p)Σ b_r H_r, F=C(1+λ^n/c^k), U_j=Fγ_j. The sparse coefficient formula and integrality U_j∈Λ, bounded coefficients and degree≤n except bounded exceptional monomials, integer evaluation Etilde(U_j)=(A/p)b0 and Etilde(F)=A require ONLY tame −c≡2^n modp: the residue simplification and weighted carry recurrence do not use h≥2. Thus these formulas still hold at h=1, although γ_j itself is not integral then.
+
+Claim exact detector:
+   min_{t∈{0,1,2}} v_p(N_K/Q(U_j+tF)) = 0 if h=1, and h if h≥2;
+   v_p(Etilde(U_j+tF)) = h−1 for every t.
+The second equality follows immediately from Etilde=(A/p)(b0+tp), b0≠0 modp. For h≥2 the first equality is exactly the published split branch proof: λ has linear and cyclotomic p branches, F vals h−1,1, γ_j integral and adding a t makes both branch residues nonzero; all norms have valuation at least h and the chosen t gives exactly h.
+
+For h=1, actual c/(-2^n)≡1 modp with valuation of difference 1; q_p((-c)/2^n)=q_p(c)−n q_p(2) is nonzero by q_p(1+pz)≡−z. Since ns≡−1 modp, q_p(a)=q_p(2)+s q_p(c)=s(q_p(c)−n q_p(2))≠0. Therefore (X+a)^p−a is Eisenstein at p (constant a^p−a valuation1, other intermediate binomial coefficients p-divisible). Unique p branch is totally ramified degree p with residue degree1 and uniformizer λ−a. Natural integral lattice is p-maximal since this shifted Eisenstein root gives the full local integer ring (or compare integral/discriminant basis, local different exponent p for polynomial derivative p λ^{p−1}); at other primes only integrality of Λ needed here.
+The binomial coefficient residue formula as in split case gives γ_j−j(λ−a)^(p−1)/p∈Λ, since both have identical fractional coefficient classes mod Z. The latter nonintegral term has normalized valuation (p−1)−p=−1 while Λ integral. Hence v(γ_j)=−1 exactly. Also α=λ^n/c^k has α^p=2^n/c, f=1+α satisfies (f−1)^p−2^n/c with constant −A/c valuation1 and all intermediate binomial coefficients divisible by p. This is Eisenstein and f uniformizer in the same local field (contains α and degree p; or directly Eisenstein root valuation1/p). F=C f shares normalized valuation1. Thus U_j=Fγ_j valuation0, and U_j+tF stays unit for every integer t, proving norm valuation0. No sign or ordinary base assumption needed; h=1 includes possible q_p(2)=0 but then q_p(c)≠0.
+
+Consequently the same actual low-degree weighted numerator family produces a sharp integer-evaluation/field-norm gap exactly when h≥2. It does not probabilistically bound how often h≥2; h=1 and h≥2 correspond to ramified versus partially split p structure of the mixed radical. Fixed even shifts reduce by stripping powers of two as before.
