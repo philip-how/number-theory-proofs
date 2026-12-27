@@ -2,6 +2,8 @@
 
 AI-assisted research, 27 December 2026. This unconditional theorem is about the regulator of the actual canonical real quadratic field attached to a normalized positive factorial translate. It is not a statement about the absence of prime-square divisors.
 
+**Stronger pointwise follow-up.** The independent reciprocal-prime phase proof in [Pointwise factorial valuation mass and primitive canonical Pell units](factorial-valuation-residue-mass-primitive-pell.md) shows that the possible index 3 is absent for every sufficiently large nonsquare positive or negative factorial translate, unconditionally. The earlier elementary and Siegel–Walfisz arguments below are preserved as independent proofs of their respective bounds.
+
 ## 1. Result
 
 Fix a positive integer \(c\). For sufficiently large integer \(n\), put \(F=n!/c\) (a positive integer), \(S=F+1\), and write \(F=d A^2\), \(S=e B^2\) with positive squarefree \(d,e\) and positive integers \(A,B\). Explicitly assume \(S\) is not a square, so \(e>1\). Then \(d>1\) and \((d,e)=1\). Define \(D=de\), \(K=\mathbb Q(\sqrt D)\), and
