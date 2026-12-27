@@ -160,3 +160,46 @@ print("Verified balanced residue and primitive-root bank restrictions.")
 ```
 
 Residual nonfactor congruence family not empty and no closure. The higher-grade primitive p tests at doubled modulus69600 reduce 496 nonfactor rows' 3968 lifts to484 (bank 193,9601,23041,55681,57601,65537,139201,414721), but do not eliminate, so omitted.
+
+## 6. Mixed-factor balanced sector: unconditional all-grade contact and one-sided huge bound
+Consider c=σ2^v(1−2^r)(1+2^s), with r≠0 and arbitrary signed integers r,s giving nonzero integral c. Interpret v2(0)=∞ for s=0. If v2(r)<v2(s), any native primitive p|F_{v2(r)} gives 2^r=−1, 2^s=1 modulo p^h, product4. If v2(r)=v2(s)=t, use p|F_{t+1}. Then X=2^r,Y=2^s both have exact order4 modulo p^h, Y=X or −X (since r/2^t and s/2^t odd and X^2=−1). Consequently (1−X)(1+Y) equals either 2 or (1−X)^2=−2X, a signed power2. Thus v2(r)≤v2(s) is unconditionally excluded at every size, both signs. This covers the balanced exact linear relation w=a−b (and swap) by taking r=b,s=a−b, up to sign and scaling. The residual v2(r)>v2(s) is cyclotomic-power hard: the proof of §4 in fact gives the necessary condition that the two arguments of (1−X)(1−Y) have equal nontrivial 2-primary orders. Apply it here with arguments X=ζ^r, −Y=−ζ^s. If v2(r)>v2(s), the 2-primary order of X is strictly smaller than that of Y when Y is nontrivial, and if the latter is ≥4, multiplying by −1 preserves it. If the order of Y is 2, that of −Y is trivial. If Y has trivial 2-primary order, X does too. Thus equal nontrivial 2-primary orders are impossible.
+
+At every ordinary primitive-root p, p|c requires either d=(p−1)|r or s≡d/2 mod d. So LCM of all bank ranks divides lcm(|r|,|2s|) when s≠0. More strongly for base2 primitive p, quadratic reciprocity gives p≡3 or5 mod8, hence v2(d) is either1 or2. The second branch requires v2(s)=v2(d)−1, so at least one rank category always divides r alone. For the verified p≤100000 bank from §5, the category v2(d)=1 has 1800 primes and rank lcm L1 of 3162 digits; category v2(d)=2 has 1803 primes and rank lcm L2 of 2619 digits. If s odd then L2|r; if v2(s)=1 then L1|r; if v2(s)≥2 (or s=0) then full L|r. In all cases this requires |r|>10^2618 independently of how large |s| is. This is stronger than a symmetric finite exponent cutoff. It remains finite and does not close unequal valuation arbitrary r.
+For reproducibility, in the final primitive bank loop in §5 initialize L1=L2=1, n1=n2=0 before the loop, then after the count increment set
+```python
+    if (p-1)%4:
+        n1+=1;L1=lcm(L1,p-1)
+    else:
+        assert (p-1)%8==4
+        n2+=1;L2=lcm(L2,p-1)
+```
+and check after the loop:
+```python
+assert (n1,n2)==(1800,1803)
+assert 125283553900005369345854789134*10**3132 <= L1 < (125283553900005369345854789134+1)*10**3132
+assert 262116533812868906280634729075*10**2589 <= L2 < (262116533812868906280634729075+1)*10**2589
+assert L1%10**30==698323170917723935827883498750
+assert L2%10**30==78344572539101551966595062500
+```
+All category counts and LCMs checked exact native BigInt.
+
+## 7. Arbitrary products: complete cyclotomic binary folding and native contact consequence
+Let c=σ2^v∏_{i=1}^K(1−ε_i2^{r_i}) be a fixed nonzero integer, ε_i∈{±1}, σ∈{±1}, signed integer exponents and scaling as usual. Fix t≥0 and d=2^(t+1), ζ a primitive complex d-th root. Convert each plus factor to 1−ζ^e by adding d/2 to r_i when ε_i=−1, keeping e modulo d. If any e=0, the evaluation at ζ is zero; likewise c≡0 mod every p|F_t, so that grade supplies no contact. Otherwise consider the following finite binary folding procedure. Its input is only the residues of actual exponents modulo d.
+* Identify e and −e: 1−ζ^(−e)=−ζ^(−e)(1−ζ^e), so they differ by a root-of-unity multiplier.
+* At the highest order 2^j≥8 still present, view the primitive exponents relative to a primitive root ξ of that order, as inverse pairs u∈(Z/2^j Z)×/{±1}. Partition inverse pairs into their antipodal siblings u and u+2^(j−1). If the two multiplicities for every sibling pair agree, fold paired factors using (1−ξ^u)(1+ξ^u)=1−ξ^(2u), adding the resulting factors at order 2^(j−1). If any disagree, the procedure fails.
+* At order4, there is one inverse class, and any two such factors fold to 2 times a root of unity since (1−i)^2=−2i. Require even multiplicity. All order2 factors are 2.
+
+If every fold succeeds, the product equals 2^k times a root of unity with integer k≥0. More importantly every identity here evaluates exactly modulo p^h for **every actual prime p|F_t**, with ζ replaced by 2, h=v_p(F_t). Inverse and sign multipliers lie in <2 mod p^h>, and 2 is a generator of that subgroup by definition. Therefore c gives recurring native contacts at arbitrary depths and excludes eventual squarefreeness. This actual theorem works at arbitrary product length, exponent height and Fermat grade, with no ordinariness proviso.
+
+The folding test is also **necessary for the algebraic cyclotomic identity** that the product be a nonzero integer power of 2 times a root of unity. Here is a complete proof. Suppose such an identity holds. Take absolute values under every Galois embedding ζ↦ζ^u, u odd, obtaining a constant log-absolute vector. At highest order m=2^j≥8 with any primitive factors, their log contributions are a convolution on G=(Z/mZ)×/{±1}, of the count function N and f(u)=log|1−exp(2πiu/m)|. Every lower-order contribution is invariant under multiplication by h0=1+m/2; indeed for odd u this multiplication sends u to u+m/2, preserving its residue modulo m/2. The nontrivial h0-odd characters of G are precisely the even Dirichlet characters modulo m whose conductor is m (since m is a 2-power; the only maximal proper conductor divides m/2).
+For any such character χ, the Fourier coefficient of f is nonzero. Explicitly on the full unit group, for primitive even χ,
+  Σ_(u mod m, gcd(u,m)=1) χ̄(u) log|1−exp(2πiu/m)|
+    = −τ(χ̄) L(1,χ) ≠ 0.
+For completeness, expand the log with radial factor 0<ρ<1 as −Σ_(n≥1)ρ^n cos(2πnu/m)/n; finite summation of the primitive Gauss sum gives χ(n)τ(χ̄), since χ is even. Let ρ↑1; the left side converges (no u zero), and Abel's theorem for the convergent Dirichlet series at 1 gives the displayed formula. The Gauss sum has magnitude √m and the classical nonvanishing of Dirichlet L(1,χ) for nonprincipal characters applies. On G the coefficient is half of the full-group one and likewise nonzero.
+Taking the h0-odd Fourier components of the constant log-absolute vector, the lower-order terms vanish, as does the constant vector. The convolution coefficients are the product of the nonzero f coefficient and the corresponding count coefficient (possibly conjugated depending Fourier convention). Hence all h0-odd count coefficients vanish. Finite character orthogonality gives N(u)=N(u h0), i.e. exact sibling multiplicity equality. Fold to the lower order, preserving an identity of the same type up to a root of unity. Induct down to order4. There the absolute value per factor is √2, whereas order2 contributes 2, so the integer exponent condition forces even order4 multiplicity. This proves necessity.
+
+A further **actual nonmembership** refinement: if all high-order siblings fold yet the order4 multiplicity is odd, for d≥8 every p|F_t fails even the tame test for this product. Indeed the folded expression is 2^K ζ^e (1−i)^n up to sign, n odd, i=ζ^(d/4). Its square is 2^(2K+n) times ζ^(2e+n(d/4)) up to sign. Replace ζ by 2 modulo p; d/4 even and the negative sign is 2^(d/2), also even exponent. Thus the square is an **odd** power of the cyclic generator 2 in an even-order group. If the original expression belonged to the group, its square would be an even power, impossible. This certifies actual nonmembership for this terminal obstruction, not merely absence of algebraic identity. It does not generalize to an imbalance at an earlier order, which may accidentally yield membership modulo p. For d=4 the parity argument is inapplicable (and p=5 actually has full group).
+
+As simple corollary, at grade t≥2 if each minus-factor exponent has v2 in {t−1,t}, each plus-factor exponent has v2=t−1 or >t, and no other exponents occur, this grade supplies a native contact iff the number of order4 factors (valuation t−1) is even; if any factor instead evaluates to zero then the grade supplies no contact. These product-level results classify an actual modular sector at any height, but arbitrary product shifts may have no successful grade; the minority-four hard sector is additive rather than a product and remains unresolved.
+
+The algebraic folding search is finite for any fixed actual product. Remove plus factors with r_i=0 (constant2), and note a minus factor with r_i=0 would make c=0, excluded. If N>0 nonconstant factors remain and V=max_i v2(r_i), then for grade t>V every converted exponent e_i has v2(e_i)=v2(r_i), so each factor has normalized 2-adic field valuation 2^(v2(r_i)−t). Their sum is positive and ≤N·2^(V−t). If t>V+log₂N this lies strictly between0 and1 and cannot be an integer. Thus it suffices to test grades 0≤t≤V+floor(log₂N) for any pure-power2 cyclotomic folding identity, even when exponents are huge; constant2 multipliers do not alter this criterion. This does not bound grades for accidental actual modular membership.
