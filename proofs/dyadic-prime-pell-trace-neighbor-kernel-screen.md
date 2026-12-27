@@ -41,3 +41,54 @@ In particular, for any fixed \(C>1\) and \(P=X^C\), \(B(X,P)=O_C(1)\). A density
 At unrestricted prime height, a genuine square divisor on these rows has \(p\le\sqrt{2^{2X}+|c|}\le2^{X+1}\) for large \(X\), with the fixed shift understood. Taking \(P=2^{X+1}\) gives \(B(X,P)=O(\log X)\). Thus all ordinary \(p>X\) in the menu branch are absent from a density-one proportion of integer rows if \(H_X=o(X/\log X)\), and from relative-density-one of prime exponent rows if \(H_X=o(X/\log^2 X)\), with no further prime-height restriction. If one further restricts the branch to \(\operatorname{sf}(p+1)\ne2\), the sharper all-height count \(H_X\) applies, so the respective conditions improve to \(H_X=o(X)\) and \(H_X=o(X/\log X)\).
 
 For example the menu may contain every squarefree \(D\le Y(X)\), if \(Y(X)\) satisfies the same respective condition on \(H_X\). This also bounds the branch where \(\operatorname{sf}(p-1)\) and \(\operatorname{sf}(p+1)\) belong to fixed finite menus, since their product's squarefree kernel is \(\operatorname{sf}(p^2-1)\). The argument uses no overlap between the prime predecessor and exponent, no GRH or abc input, and no distribution assumption on the first wild lift. Conversely no small bound on \(\operatorname{sf}(p^2-1)\) is asserted for an arbitrary actual ordinary square owner, so it does not establish fixed-shift squarefree infinitude.
+
+## Moving prime-power coordinates and negative-norm neighboring kernels
+
+The index argument can be made uniform in the exponent of the prime power, not only for a prime coordinate. The following extends the prime-power coordinate calculation used with \(p>j\) in the [factorial neighboring Pell-kernel note](factorial-prime-coordinate-pell-neighbors.md); the unrestricted moving-exponent transfer here will use the ordinary dyadic period.
+
+Suppose \(x_k=(\epsilon_D^k+\epsilon_D^{-k})/2=p^j\) for a prime \(p\) and **any** integer \(j\ge1\). If an odd prime \(r\) divides \(k\), put \(m=k/r\), \(x=x_m\ge2\). As above, \(x\mid T_r(x)=p^j\), so \(x=p^a\), \(a\ge1\), and \(T_r(x)/x\) is a prime power with base \(p\) unless it is one. The polynomial \(T_r(t)/t\) is even integral and has constant term
+\[
+             T_r'(0)=r\sin(r\pi/2)=\pm r .
+\]
+(The derivative identity also follows from \(T_r(\cos t)=\cos(rt)\).) In particular \(T_r(x)/x\equiv\pm r\bmod x^2\). On writing \(x=\cosh t\), \(t>0\), expanding \(\cosh(rt)\) as the even part of \((\cosh t+\sinh t)^r\) gives \(T_r(x)>x^r\). Thus \(T_r(x)/x>x^{r-1}\ge2^{r-1}>r\), and in particular the quotient exceeds one. If \(p\ne r\), its residue modulo \(p\) is nonzero, impossible for a positive power of \(p\). If \(p=r\), its residue modulo \(p^2\) is \(\pm p\), so its \(p\)-valuation is exactly one and the quotient would have to equal \(p\), again impossible. This proves
+\[
+           x_k=p^j\quad\Longrightarrow\quad k=2^s
+           \quad\text{for every }j\ge1.                      \tag{2}
+\]
+
+Let \(J=J(X)\ge1\) be an arbitrary positive integer, allowing it to increase with \(X\), and let \(\mathcal D_X\) be any finite menu of \(H_X\) squarefree integers greater than one. Count primes \(X<p\le P\) for which **some** \(1\le j\le J\) satisfies \(\operatorname{sf}(p^{2j}-1)\in\mathcal D_X\). For the chosen \(D\), formula (2) gives
+\[
+ \log X< 2^s\log\epsilon_D
+ =\log\big(p^j+\sqrt{p^{2j}-1}\big)\le J\log(2P).
+\]
+There are \(O(1+\log(J\log(2P)/\log X))\) powers of two in this single interval, uniformly in \(D\); each coordinate \(x_{2^s}\) that is a prime power determines a unique pair \((p,j)\). Thus the bound (1) becomes
+\[
+           O\big(H_X(1+\log(J\log(2P)/\log X))\big).          \tag{3}
+\]
+In particular there is no factor \(J\) for allowing different exponents \(j\) at different primes. The ordinary one-owner transfer to \(X<n\le2X\) gives at polynomial height \(P=X^C\) at most \(O_C(H_X\log(2J))\) lost rows, and without a prime-height cutoff at most \(O(H_X\log(2XJ))\) lost rows, since \(P\le2^{X+1}\) contains all actual square primes for the fixed shift. These are negligible relative to the integer sample if the indicated bound is \(o(X)\), and to the prime sample if it is \(o(X/\log X)\).
+
+For negative norm write \(D=\operatorname{sf}(p^{2j}+1)>1\). If \(x^2-Dy^2=-1\) has an integral solution, its positive solutions have the form \(\eta_D^k=x_k+y_k\sqrt D\) with \(k\) odd and \(\eta_D\) the least positive integral unit of negative norm greater than one. If \(r\ge3\) is an odd prime dividing \(k=rm\), expand \((x_m+y_m\sqrt D)^r\). The rational coordinate is \(x_k=x_m R_r(x_m^2)\), where \(R_r\) is integral with constant term \(r\), because \(D y_m^2=x_m^2+1\). With \(x_m>1\), the same proof applies: the quotient exceeds \(x_m^{r-1}>r\) (expand \(\sinh(r t)\) with \(x_m=\sinh t\)), and is congruent to \(r\bmod x_m^2\). Thus \(x_k=p^j\) is impossible if \(x_m>1\). If \(D\ne2\), its least negative-norm coordinate \(x_1>1\) (indeed \(x_1=1\) forces \(Dy_1^2=2\), hence \(D=2\)); consequently only \(k=1\) can occur. Each field \(D\ne2\) supplies at most one prime power coordinate globally, for **all** \(j\). When \(D=2\), \(x_1=1\) and \(\eta_2=1+\sqrt2\). If odd \(k\) is composite we may choose \(r\) prime and \(m>1\), so \(x_m>1\) and the argument again rules it out. Thus in this exceptional field the index for a prime-power coordinate must itself be an odd prime, for all \(j\).
+
+### An all-height negative-kernel screen for the actual shift \(+3\)
+
+Specialize now to ordinary \(p>X\) with \(p^2\mid2^n+3\) on \(X<n\le2X\), and first take \(j=1\), so the kernel is \(D=\operatorname{sf}(p^2+1)\). For a menu \(\mathcal D_X\) of size \(H_X\), the preceding negative-norm argument excludes all but \(O(H_X)\) rows with \(D\ne2\), at all owner heights, using the ordinary period. If the menu includes \(D=2\), each exceptional prime has form
+\[
+            p=x_k=\frac{(1+\sqrt2)^k-(1+\sqrt2)^{-k}}2
+\]
+with an odd prime \(k\). Because \(p^2+1=2y^2\) with \(p,y\) odd, reducing modulo \(16\) gives \(p^2\equiv1\bmod16\), so \(p\equiv\pm1\bmod8\) and \((2/p)=1\). The actual tame square-owner condition then gives \((-3/p)=(2/p)^n=1\). For \(p\ge5\), quadratic reciprocity yields \(p\equiv1\bmod3\).
+
+Reduce the negative Pell unit \(\eta_2\) modulo \(3\) in \(\mathbb F_9=\mathbb F_3[\sqrt2]\). Since \(\eta_2^2=3+2\sqrt2\), one has \(\eta_2^4=-1,\ \eta_2^8=1\), and its rational coordinates at odd indices \(1,3,5,7\bmod8\) are respectively \(1,1,-1,-1\bmod3\). Thus the actual target condition restricts the Pell index prime to \(k\equiv1,3\bmod8\). All squared prime divisors on these rows satisfy \(p\le\sqrt{2^{2X}+3}\le2^{X+1}\) for large \(X\); consequently
+\[
+ k\log(1+\sqrt2)=\log(p+\sqrt{p^2+1})
+                         \le X\log2+O(1).
+\]
+The prime number theorem in these two residue classes bounds the exceptional candidate primes by
+\[
+ \left(\frac{\log2}{2\log(1+\sqrt2)}+o(1)\right)\frac{X}{\log X}.
+\]
+Finally each ordinary \(p>X\) owns at most one row, because its exact square period is \(p\operatorname{ord}_p(2)>X\). This proves that, with \(H_X=o(X)\), a density-one set of all integer exponent rows avoids every actual ordinary \(p>X\) whose negative neighboring kernel lies in the given menu, even when \(2\) belongs to the menu. For prime exponent rows with \(H_X=o(X/\log X)\) and \(2\) in the menu, the lower relative proportion free of all these owners is at least
+\[
+                1-\frac{\log2}{2\log(1+\sqrt2)}>0.60 .
+\]
+If \(2\) is absent it is relative density one. No claim is made that an arbitrary high ordinary square owner has its positive or negative neighboring kernels in a small menu. The estimate for the exceptional kernel uses the actual \(+3\) tame relation and the actual ordinary square period, but no assumption about the varying-prime first-lift distribution.
+
