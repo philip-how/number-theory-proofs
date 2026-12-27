@@ -86,6 +86,67 @@ Suppose \(p\equiv3\bmod8\). Then \(D_a\equiv3\bmod8\), so at least one true nati
 
 The positive twist \(K_a=H_h(\sqrt{D_a})\) now makes all odd native valuations even. The dyadic places are unramified in the square-root extensions since all orbit products are already local squares there. At real places, if present, the products are totally positive by conjugate pairing as before. The twist kills no dimension of the augmentation submodule: the quadratic kernel \(D_a\) is a \(C_p\)-invariant squareclass, whereas \(W\) has no nonzero fixed vector. So the same augmentation bank and the same \(p\)-split criterion apply, with \(g_a=g_h\), at every lifting level \(a>h\).
 
-In particular, for an original native square owner \(p\equiv3\bmod8\), \(p\ge17\), the fixed field \(H_h\) supplies infinitely many distinct quadratic twists \(H_h(\sqrt{D_a})\) using the stripped strictly native kernels of its multiplied rows \(r p^a\), with infinite unramified 2-towers in which every prime over the original owner \(p\) splits. Distinctness infinitely often follows from \(D_a\ge2r p^a+1\) and the finite rational-squareclass kernel of the fixed number field. The case \(p\equiv1\bmod8\) has the nonlifting conclusion of Sections 2–3; the postlift proof additionally applies whenever the stripped native limb has an odd-depth prime, but that is not forced by the modulo-8 argument for this residue.
+In particular, for an original native square owner \(p\equiv3\bmod8\), \(p\ge17\), the fixed field \(H_h\) supplies infinitely many distinct quadratic twists \(H_h(\sqrt{D_a})\) using the stripped strictly native kernels of its multiplied rows \(r p^a\), with infinite unramified 2-towers in which every prime over the original owner \(p\) splits. Distinctness infinitely often follows from \(D_a\ge2r p^a+1\) and the finite rational-squareclass kernel of the fixed number field. The case \(p\equiv1\bmod8\) has the nonlifting conclusion of Sections 2–3; the postlift proof additionally applies whenever the stripped native limb has an odd-depth prime. Sections 5–6 establish this eventually for both residues by class-group stabilization, and moreover exclude entire stripped perfect powers for all sufficiently high levels.
 
 This uses the actual original rank and square depth, and the exact removal of the original owner's new rank-prime factor. It remains compatible with the existence of such an owner and does not establish a squarefree-infinitude theorem.
+
+## 5. Eventual nontriviality of the stripped odd-depth kernel, for either residue of the original owner
+
+The earlier modulo-8 proof needed \(p\equiv3\bmod8\). For each fixed pair \(r,p\) in this note, it can be replaced by an eventual class-group argument that covers \(p\equiv1\bmod8\) as well. In fact, for any fixed prime \(s\ne p\), the stripped integer \(A_a/p\) is not an \(s\)-th power for all sufficiently large \(a\) (the cutoff may depend on \(r,p,s\)). In particular \(D_a>1\) eventually, by taking \(s=2\).
+
+Use \(z\) a primitive root of order \(2rp^a\) and \(\alpha=2-z\) in \(E_a=\mathbf Q(z)=\mathbf Q(\zeta_{rp^a})\); its absolute norm is \(A_a\). Suppose all native depths of \(A_a/p\) are multiples of \(s\). The integer \(A_a/p\) is \(>1\) for large \(a\) by the quotient formula in Section 1, so the native support is nonempty. Choose \(J\) to be the integral ideal consisting of the native prime ideals owning \(\alpha\), with exponents equal to their depths divided by \(s\). At native primes \(q\), which split completely in \(E_a\), exactly one prime owns \(\alpha\) and its valuation is the full rational depth in \(A_a/p\). Then
+\[
+ J^s=(\alpha)/R,
+\]
+where \(R\) is the remaining ideal supported only at the rank prime \(p\), using the exact support calculation of Section 1. Let \(\sigma\) generate the cyclic degree-\(p\) step \(E_a/E_{a-1}\). All primes over \(p\) are totally ramified in this step, so \(\sigma R=R\). It follows that
+\[
+ I=J/(\sigma J),\qquad I^s=(\alpha/\sigma(\alpha)),
+\]
+and the class \([I]=(1-\sigma)[J]\) has order dividing \(s\).
+
+By L. C. Washington, *The Non-\(p\)-Part of the Class Number in a Cyclotomic \(\mathbf Z_p\)-Extension*, Invent. Math. 49 (1978), 87–97, theorem of the introduction, the \(s\)-part of the class number is eventually constant in the cyclotomic \(\mathbf Z_p\)-extension of any fixed abelian number field, for each prime \(s\ne p\). The cited theorem explicitly includes \(s=2\) and applies here with the fixed base \(\mathbf Q(\zeta_{rp})\). Extension of ideal classes from \(E_{a-1}\) to \(E_a\) is injective on the \(s\)-primary group, since the composition with norm is multiplication by \(p\), invertible on that primary group. With eventual equality of the group orders, extension is an isomorphism. Thus for sufficiently large \(a\) the relative automorphism \(\sigma\) acts trivially on the \(s\)-primary class group of \(E_a\). It follows that the \(s\)-primary component of \((1-\sigma)[J]\) vanishes. As \([I]\) has order dividing \(s\), we conclude \(I\) is principal.
+
+This is impossible for large \(a\) by the earlier [absolute native class-profile rigidity theorem, Section 3](native-absolute-cyclotomic-capitulation-rigidity.md). To check its scope explicitly, the root order is \(2rp^a=Cn\) with dyadic \(C=2\), odd \(n=rp^a\). The signed ideal \(I\) has **only native support**, with exponent \(+h_q/s\) at the owning prime of \(\alpha=2-z\) for each native rational prime \(q\) of depth \(h_q\), and exponent \(-h_q/s\) at its \(\sigma\)-conjugate (the owner of \(2-\sigma(z)\)). There are no other exponents. These two orientations and their respective complex conjugates are four distinct orientations: the nontrivial \(\sigma\) has odd prime order, so it is neither identity nor complex conjugation. The anti-invariant exponent differences are therefore \(+h_q/s,-h_q/s\) in the two opposite pairs, with positive normalized width exactly two in the theorem. Its allowed width tends to infinity with the root order, uniformly in the prime depths, so width two is permitted for large \(a\). But the theorem demands that every normalized anti-invariant exponent difference in these actual principal relations be an integer (the dyadic color \(C=2\) has no fixed split limb), while here they include \(1/s\). This contradiction proves the assertion.
+
+Consequently for either original residue \(p\equiv1,3\bmod8\), the stripped kernel \(D_a\) is nontrivial for all sufficiently large \(a\), and contains an odd-depth true native prime \(q\ge2rp^a+1\). The postlift construction of Section 4 now applies to both residues: use \(d_a=+D_a\) for \(p\equiv3\bmod8\), and \(d_a=-D_a\) for \(p\equiv1\bmod8\). (In the latter case there are no real places to consider.) Its augmentation module, rank and splitting proof are identical. Thus every actual native Wieferich prime \(p\ge17\) on an odd prime rank \(r>3\) supplies infinitely many distinct fixed-field quadratic twists \(H_h(\sqrt{d_a})\) at its multiplied ranks \(rp^a\), with infinite unramified 2-towers in which every prime above the original \(p\) splits completely.
+
+This last argument excludes entire stripped \(s\)-power supports for each fixed \(s\ne p\) along these fixed-ray families; it does not exclude a mixture of different positive prime depths, and in particular not the mixed-support singleton depth-two owner in the original rank.
+
+
+## 6. Uniform eventual exclusion of stripped perfect powers on the fixed multiplied ray
+
+The preceding fixed-\(s\) argument can be made uniform over prime power exponents, including the tower prime \(p\), by the earlier quantitative minus-class results. Thus for each fixed pair \(r,p\), the stripped \(A_a/p\) is not a proper perfect power for all sufficiently large \(a\).
+
+First any equation \(A_a/p=y^s\) with \(y>1\) and prime \(s\) has \(s\ll_{r,p} a\). Indeed put \(M=(r-1)(p-1)p^{a-1}\). The exact four-factor quotient yields
+\[
+ A_a=2^M(1+O(2^{-p^{a-1}})).
+\]
+Thus the nonzero real multiplicative logarithmic form
+\[
+ \frac{p y^s}{2^M}-1
+\]
+has absolute value \(O(2^{-p^{a-1}})\). It is nonzero since its numerator \(p y^s\) is odd while \(2^M\) is even. Matveev's lower bound for a nonzero multiplicative form in three positive rationals \(p,y,2\), with exponent bound \(\max(1,s,M)\ll M\), gives the lower bound
+\(\log|p y^s/2^M-1|\ge -C_{r,p}(1+\log M)\log y\).
+Also \(\log y\ll M/s\). Combining with the upper bound \(-c p^{a-1}\) on the logarithm proves \(s\ll_{r,p}\log M\ll_{r,p}a\).
+
+For an odd prime \(s\ne p\) in this range, use the quantitative stabilization theorem [native-uniform-relative-class-square-root.md, Section 1](native-uniform-relative-class-square-root.md), with fixed tame conductor \(2r\) and tower prime \(p\). Its new-layer minus-class cutoff is at most
+\[
+ (\varphi(p-1)+1)v_p(s^{p-1}-1)+O_{p,r}(1)=O_{p,r}(\log a),
+\]
+using \(s=O_{r,p}(a)\) and the elementary bound \(v_p(s^{p-1}-1)\le(p-1)\log_p s\). Therefore for sufficiently large \(a\), uniformly in these \(s\), the minus \(s\)-primary class group at layer \(a\) is the extension of that at layer \(a-1\). Indeed extension is injective as before (norm composed with extension is multiplication by \(p\)), and their equal sizes follow from the stabilized relative class number since \(s\) is odd (for odd primary components the plus group identifies with the real-subfield class group by norm/extension, using invertibility of 2). Thus the relative top automorphism acts trivially on this minus primary component.
+
+Use the native root ideal \(J\) as in Section 5, now with depths divided by \(s\), and the anti-invariant ideal \(J/\bar J\). Its \(s\)-th power has ideal class that of \(-[R]+[\bar R]\), fixed under the relative top automorphism. Hence the class of
+\[
+ (J/\bar J)/\sigma(J/\bar J)
+\]
+has order dividing \(s\) and is minus, so it is principal by the just established stabilization. The normalized anti-invariant differences on the four distinct native orientations are \(\pm2/s\), not integers for any odd \(s\ge3\); the positive width remains two. The absolute native profile theorem gives the same contradiction as above. The separate case \(s=2\) is already excluded in Section 5 by qualitative Washington stabilization, using the unsigned root ideal \(J\) to get differences \(\pm1/2\).
+
+For \(s=p\), apply the tower-primary minus annihilation operator from [native-tower-primary-broad-class-profile.md, Section A](native-tower-primary-broad-class-profile.md). Its proof there uses surjective norms, roots-of-unity cohomology and the Ferrero–Washington theorem for abelian fields, giving a torsion-free finitely generated \(\mathbf Z_p\) minus inverse-limit module and the exact annihilation identity at high layers. It applies unchanged to the fixed tame conductor \(2r\) coprime to \(p\): the \(p\)-part remains the cyclotomic \(p\)-power tower, with the same action on the \(p\)-power roots of unity and total ramification at every prime over \(p\). In particular the top operator
+\[
+ E_0=p-(1+\sigma+\cdots+\sigma^{p-1})
+\]
+annihilates the minus \(p\)-primary class group for sufficiently large \(a\), without any regularity assumption on \(p\).
+
+Take the native root ideal \(J\) with depths divided by \(p\), and let \(x=[J/\bar J]\). Its multiple \(p x\) is represented by the signed rank-prime ideal \(-[R]+[\bar R]\), fixed under \(\sigma\). Thus \(E_0 x\) has order dividing \(p\). It is minus and its \(p\)-primary component vanishes by the annihilation theorem; hence the ideal \((J/\bar J)^{E_0}\) is principal. At native primes the normalized anti-invariant differences now include \(2(p-1)/p\) at the identity orientation and \(-2/p\) at each other top-wild orientation (with opposite signs at the conjugate orientations). These are not integers. The positive width is \(2+(p-1)=p+1\), fixed as \(p\) is fixed. For all sufficiently large \(a\) this lies inside the absolute native profile range, yielding the final contradiction.
+
+Taking a prime divisor of any perfect-power exponent, these three cases give the uniform eventual exclusion. It is stronger than the fixed-\(s\) statement of Section 5, but still only a whole-support restriction: a limb with mixed depths, for example some even and some odd, may satisfy it. It is not an exclusion of an isolated depth-two native owner.
