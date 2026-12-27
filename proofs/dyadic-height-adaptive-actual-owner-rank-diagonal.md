@@ -36,26 +36,35 @@ For example, take ε_X=1/loglog X. For p with log p≥X^β, fixed 0<β≤1, the 
     d_p ≫ [ S X^β / (log X (loglog X)^{2+η}) ]^{2/3},
     q_p ≫ [ S X^β / (log X (loglog X)^{2+η}) ]^{1/2}.
 
-In the integer sample these are d_p≥X^{(2/3)(1+β)−o(1)} and q_p≥X^{(1/2)(1+β)−o(1)}, and the same power exponents hold in the prime sample. This strengthens fixed polynomial-height rank floors for actual owners at very large prime heights; it does not assert any particular row has such a prime.
+In the integer sample these are d_p≥X^{(2/3)(1+β)−o(1)} and q_p≥X^{(1/2)(1+β)−o(1)}, and the same power exponents hold in the prime sample. These adaptive inventory floors strengthen fixed polynomial-height inventory floors (the pointwise bounds of §2 can be stronger at the largest heights); it does not assert any particular row has such a prime.
 
-## 2. Exact diagonal at high prime height
+## 2. Pointwise exact diagonal at high prime height
 
-For the sharper threshold for an exact diagonal, (1) directly bounds all primes with d_p≤HX by logarithmic mass O(X^{3/2}). Excluding those with log p≥Θ(X) costs at most O(X^{3/2}/Θ(X)) actual high-ordinary square owner–row pairs, by the same unique-row property. Consequently, for any fixed positive g(X)→∞, on relative density-one subsets of either sample, every considered ordinary square owner with
+The individual marker in the proof of (1) also gives a sharper pointwise bound than the adaptive inventory at very large prime heights:
 
-    log p ≥ sqrt(X) g(X)                     (integer sample),
-    log p ≥ sqrt(X) log X g(X)              (prime sample)
+    log p ≤ K_1 sqrt(d_p),    log p ≤ K_2 q_p,              (3a)
 
-has d_p>HX. These direct thresholds are sharper for this particular consequence than converting (3) to d_p>HX. If a displayed threshold exceeds the trivial possible height, the conclusion is vacuous as it should be.
+with fixed K_1,K_2>0 depending only on a,u. Indeed choose the square-box side ceil(sqrt(d_p))+1 in the first relation argument. The resulting nonzero numerator divisible by p has log height O_{a,u}(sqrt(d_p)); the separate nonzero numerator of u^{q_p}−1 has log height O_u(q_p). These two bounds hold for every tame-supported prime, without a square contact or an ordinary hypothesis. They may always be combined by taking the maximum of their rank lower bounds and the adaptive floors (3): in particular the pointwise base bound already dominates the adaptive one at logarithmic heights much larger than sqrt(X).
 
-Let ℓ_p∈[0,d_p) be the least tame discrete logarithm of u to base a, and let t_p∈[0,p) be the least representative of the normalized wild label
+Choose a fixed K>K_1 sqrt(H), and consider an actual tame contact on any row in either sample with
 
-    t_p ≡ Q_p(u)/Q_p(a) mod p,   Q_p(z)=(z^{p−1}−1)/p mod p
+    log p > K sqrt(X).
 
-where the rational quotient is taken modulo p² before dividing by p. Ordinariness makes Q_p(a) nonzero mod p. Actual square contact at n=n0+Hx implies u=a^{Hx} mod p², so t_p=Hx because Hx≤HX<p. Tame contact gives ℓ_p≡Hx mod d_p; if d_p>HX it follows that
+Then d_p ≥ (log p/K_1)^2 > HX. Consequently its tame least discrete logarithm ℓ_p∈[0,d_p) of u to base a is exactly Hx, since u≡a^{Hx} mod p. Also p>2HX+n0 for sufficiently large X. Every such prime is private at tame level (can divide at most one considered actual integer row), not only square level, independent of whether it is ordinary or native Wieferich.
+
+For an ordinary p define additionally t_p∈[0,p) as the least representative of the normalized wild label
+
+    t_p ≡ Q_p(u)/Q_p(a) mod p,   Q_p(z)=(z^{p−1}−1)/p mod p,
+
+where the rational quotient is taken modulo p² before division by p. Ordinariness makes Q_p(a) nonzero modulo p. At an actual square contact, u≡a^{Hx} mod p² gives t_p=Hx because Hx≤HX<p. Hence for all actual ordinary square owners at the displayed logarithmic heights,
 
     ℓ_p=t_p=Hx.                                           (4)
 
-Thus at the indicated high logarithmic heights the required actual ordinary owner is on the **exact joint wild–tame least-residue diagonal**, not merely their joint corner. This is a deterministic exclusion of every high ordinary owner off that diagonal on a density-one sample, with the displayed row loss; neither the distribution nor scarcity of primes on the diagonal itself is known.
+This exact joint wild–tame least-residue diagonal is now **pointwise**, with no density-one exception, in both samples. Native Wieferich primes have the exact tame label ℓ_p=Hx there but the displayed ordinary quotient t_p is undefined and no analogous equality is asserted for a higher wild digit.
+
+There is also an unconditional extension of the adaptive pruning (3) to **all** tame-supported actual prime contacts at log p>K sqrt(X), including native Wieferich primes and even valuation-one primes. Indeed at these heights every such prime is tame-private by (3a), so each inventory prime can account for at most one considered row, exactly as ordinary square owners in §1. Apply the same height bands, thresholds, and sum of O(ε_X S w_j) possible pairs, now retaining all actual contacts at these heights. On relative density-one rows, every such actual prime contact satisfies both adaptive lower bounds (3) as well as the pointwise (3a) and the exact tame label. Ordinary square owners among them additionally obey (4). No equation is asserted for the ordinary wild label at mere first-power contacts.
+
+The elementary aggregate estimate remains valid too: distinct tame-support primes d_p≤HX have total log mass O(X^{3/2}), so ordinary owners above the lower fixed p threshold with d_p≤HX and log p≥Θ cost O(X^{3/2}/Θ) pairs. But the pointwise cut log p>K sqrt(X) is stronger for the exact-diagonal conclusion and incurs no row loss.
 
 ## 3. Prime multipliers and large tame order drop
 
@@ -72,4 +81,4 @@ with exact diagonal (4). This all-height conclusion concerns the target-rank quo
 
 ## Scope
 
-These unconditional estimates are genuine actual ordinary square-owner row exclusions. They can refine an anchored eventual-bad necessary owner inventory (on any positive-density anchor sample) without adding any hypothesis about native Wieferich primes, but do not themselves show that a density-one set of rows has no ordinary square owner. The exact diagonal statement permits a future conditional discrepancy assumption at very high heights to count only primes with t_p=ℓ_p≤HX instead of the entire corner t_p,ℓ_p≤HX. That proposed discrepancy estimate, and any full fixed-shift squarefree conclusion, are not asserted in this note.
+These unconditional estimates are genuine actual ordinary square-owner row exclusions. They can refine an anchored eventual-bad necessary owner inventory (on any positive-density anchor sample) without adding any hypothesis about native Wieferich primes, but do not themselves show that a density-one set of rows has no ordinary square owner. The pointwise exact diagonal above the fixed logarithmic-height threshold permits a future conditional discrepancy assumption there to count only primes with t_p=ℓ_p≤HX instead of the entire corner t_p,ℓ_p≤HX. That proposed discrepancy estimate, and any full fixed-shift squarefree conclusion, are not asserted in this note.
