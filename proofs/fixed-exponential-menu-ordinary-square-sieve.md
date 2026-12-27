@@ -138,3 +138,190 @@ by §4, since X R(X^(1/4))≪X^(7/8)/log X. This bound handles nonreduced contac
 When K=o(X), π(K)/π(X)→0 (split K≤√X and K>√X as before). When K=κX it tends to κ by PNT. Let Y→∞ to prove the theorem. Taking κ=δ_pr/(2M) gives a positive lower density. This theorem again does not address all ordinary primes above the stated cutoff or arbitrary nonordinary primes.
 
 The analytic inputs are the classical prime number theorem (including the theorem in fixed coprime arithmetic progressions), Mertens' product theorem and the Brun–Titchmarsh inequality. All order-tail and CRT estimates used here are proved above.
+
+## 8. Countably many fixed dyadic shifts: a sparse active menu
+
+The preceding theorems admit an infinite-menu extension. This time fix a single base 2 and a countably infinite set of distinct positive odd integers c_j, j≥1. All shifts are fixed integers once the set is specified. One can require both signs instead, counting each sign separately in the active count below; for simplicity use F_j(n)=2^n+c_j.
+
+For each odd prime p, define m(p)=#{j:p∤c_j}. Assume each m(p) is finite. When p|c_j, it cannot divide F_j(n) for any n≥1, since p∤2. Thus only m(p) families have any p-square constraint. This finite active count is all that is needed, not coprimality of all shifts with every p.
+
+Assume that for some constants α<1/2 and P0≥2,
+
+  m(p)≤α log p   for every p>P0,
+
+and enlarge P0 if necessary so that m(p)<p−1 for all p>P0. A fixed exponent progression n≡u mod H and finitely many additional prime-square constraints are allowed as before; take P0 at least all prime factors of H and all primes used for the additional constraints. The finite initial screen is that of §§1–2, using only m(p) active shifts at each p≤P0 and the specified additional constraints. If an additional constraint is for all shifts at a specified odd prime, it is likewise finite after ignoring its inactive shifts. Work with a nonempty ordinary initial screen for integer exponents, or a nonempty reduced initial screen for prime exponents.
+
+**Countable-menu theorem.** The respective limiting local density δ for integer exponents and δ_pr for prime exponents is strictly positive whenever that initial screen is nonempty. Let
+
+  B(K)=∑_{3≤p≤K, p prime} m(p).
+
+For integer exponent rows, if K(X)→∞ and B(K(X))=o(X), the number n≤X simultaneously avoiding ordinary p² in EVERY fixed family 2^n+c_j for all p≤K(X), as well as the finite additional constraints and lying in the chosen progression, is (δ+o(1))X. More generally the liminf after division by X is at least δ−limsup B(K(X))/X, whenever the latter limsup is finite, and limsup at most δ.
+
+For prime exponent rows, the same conclusions hold with normalizing count π(X), limiting density δ_pr, and B(K(X))=o(π(X)) in the asymptotic statement; the lower bound subtracts limsup B(K(X))/π(X). This controls infinitely many fixed shifts simultaneously on the stated ordinary-prime cutoff. It is not a statement of full squarefreeness for any shift.
+
+### 8.1. Proof of positive limiting densities
+
+At every finite cutoff there are finitely many active constraints, so all periodic-density arguments remain valid. At ordinary p>P0 the ascending CRT in §§3,7 leaves at least p−m(p) integer lifts, or p−1−m(p) reduced lifts. All denominators are positive. Because m(p)≤α log p for large p, the sums ∑ m(p)^2/p² and ∑ m(p)/p² converge. The elementary estimate log(1−v)=−v+O(v²) for 0≤v≤1/2 then gives
+
+  log ∏_{P0<p≤Y}(1−m(p)/p) ≥ −∑_{P0<p≤Y} m(p)/p − O(1)
+                            ≥ −α log Y − O(1).
+
+Here use Mertens' first theorem ∑_{p≤Y}(log p)/p=log Y+O(1). The reduced product with p−1 in place of p has the same estimate because the difference in its logarithm is summable. Thus the finite-stage densities are both ≫Y^−α (constants include the positive initial density).
+
+The ordinary order tail in §4 now has weight m(p). On a dyadic interval (T,2T] that weight is O(log T), giving
+
+  R_m(Y):=∑_{p>Y, p ordinary} m(p)/(p d_p) ≪Y^−1/2.
+
+Likewise §7 gives
+
+  R_m,pr(Y):=∑_{p>Y, p ordinary} m(p)/φ(p d_p)
+           ≪Y^−1/2 loglog(3Y).
+
+Both errors are o(Y^−α) since α<1/2. The union bounds for finite density losses therefore show δ(Y)−δ≤R_m(Y) and δ_pr(Y)−δ_pr≤R_m,pr(Y). Choose a sufficiently large FIXED Y so that each relevant rank-tail error is less than half the corresponding finite-stage density, proving strict positivity.
+
+### 8.2. Actual rows
+
+For fixed Y≤K(X), adding the omitted p constraints removes at most X R_m(Y)+B(K(X)) integer rows, by the same residue-count bound as §5, one term for each active family. Divide by X and let X→∞ then Y→∞ to obtain the integer-exponent statements.
+
+For prime exponents, omit r≤X^(1/4), apply Brun–Titchmarsh to the reduced classes with Y<p≤min(K,X^(1/4)), and count integer rows when p>X^(1/4), as in §7. The two losses are at most (4+o(1))R_m,pr(Y)π(X) and X R_m(X^(1/4))+B(K(X)), respectively. The first term of the latter bound is O(X^(7/8))=o(π(X)). Divide by π(X), let X→∞ then Y→∞. This proves the asserted transfer, without any statement about primes exceeding K(X).
+
+### 8.3. Explicit infinite fixed examples and nearly logarithmic cutoffs
+
+Given any fixed β with 0<β<1, take fixed increasing thresholds T_j≥exp(j^(1/β)), chosen to cross at least one additional odd prime at each step, and set
+
+  c_j=∏_{3≤p≤T_j, p prime} p.
+
+The shifts are distinct, positive and odd. For any p, p∤c_j implies T_j<p and therefore j<(log p)^β, so m(p)≤(log p)^β. Choose T1 sufficiently large; then all shifts are divisible by every odd prime p≤T1, and m(p)<p−1 also for all p>T1. With H=1 and no additional constraints, initial screens for integer and prime exponents are automatically nonempty. The hypothesis with any fixed 0<α<1/2 holds eventually. Since B(K)≤(log K)^β π(K)≪ K(log K)^(β−1), for this one fixed infinite menu:
+
+- The integer-exponent asymptotic holds at every growing cutoff K=o(X(log X)^(1−β)). At K=κ X(log X)^(1−β), B(K)/X≤(1+o(1))κ, so a sufficiently small positive κ gives positive lower density.
+- The prime-exponent asymptotic holds at every growing cutoff K=o(X/(log X)^β). At K=κ X/(log X)^β, B(K)/π(X)≤(1+o(1))κ, likewise giving positive lower density for small κ.
+
+In particular β=1/2 gives an explicit countably infinite fixed positive shift set with simultaneous ordinary-square-clear rows through κ X√log X on a positive density of integer exponents.
+
+More generally, let h(t)>0 be any nondecreasing function tending to infinity with h(t)=o(log t). Define, for sufficiently large t,
+
+  g(t)= min(sqrt(h(sqrt t)), sqrt(log t)).
+
+Then g is nondecreasing, unbounded, and o(log t). Choose increasing fixed thresholds T_j crossing successive odd primes, sufficiently large that g(T_j)≥j, and set c_j to the same odd primorial. For any odd p, at most g(p) active shifts occur, because if m(p)=J≥1 then T_J<p, and J≤g(T_J)≤g(p). Again the first threshold can be chosen so every initial p is inactive and all larger p have m(p)<p−1. Both local densities are strictly positive.
+
+At K_1=X log X/h(X), we have K_1≤X² for all large X and log K_1∼log X. Hence g(K_1)≤sqrt(h(X)), and
+
+  B(K_1)/X ≤ g(K_1) π(K_1)/X ≪ 1/sqrt(h(X)) → 0.
+
+At K_2=X/h(X), log K_2∼log X and K_2≤X², similarly B(K_2)/π(X)≪1/sqrt(h(X))→0. This proves that for every prescribed arbitrarily slowly diverging h, a single countably infinite FIXED shift menu can be chosen with the full positive limiting density of simultaneous ordinary-clear integer exponent rows through X log X/h(X), and prime exponent rows through X/h(X).
+
+The menu depends on h but does not depend on X. No finite cutoff is asserted to cover the entire factorization of 2^n+c_j, and unknown nonordinary p² contacts are still excluded from the claim.
+
+## 9. Every infinite odd-shift set contains a sparse simultaneous subfamily
+
+In §8 it is unnecessary to count all active shifts separately. For an arbitrary countable set of positive odd integers c_j, define instead
+
+  m(p)=#{distinct unit residues c_j mod p² : j≥1}.
+
+This count is finite even when infinitely many shifts are coprime to p. Two shifts with the same residue modulo p² give exactly the same square-contact constraint; a nonunit residue gives no constraint because 2^n is a unit mod odd p. All proofs of §§8.1–8.2, including local densities, tails and actual integer and prime-exponent transfer, work word-for-word with this replacement. If requiring both signs, one may use as m(p) the number of distinct unit residues in the union of c_j and −c_j modulo p², at most twice the unsigned count. At even p=2 no p² contact is possible for odd shifts.
+
+**Selection theorem.** Let C be ANY infinite set of distinct positive odd integers. Let h(t)>0 be nondecreasing with h(t)→∞ and h(t)=o(log t). There is a single infinite subset C' of C for which, simultaneously for every c∈C', the ordinary-prime square sieve on 2^n+c (and, if desired, also 2^n−c) has strictly positive limiting local densities δ and δ_pr among integer and prime exponents, respectively. Moreover joint avoidance of all ordinary p² with p≤K_1=X log X/h(X) holds on (δ+o(1))X integer exponent rows n≤X; joint avoidance through K_2=X/h(X) holds on (δ_pr+o(1))π(X) prime exponent rows.
+
+This is a selection of fixed integers from a prescribed infinite set, not a choice of shifts separately for each exponent bound X. It applies in particular to an infinite set of prime shifts or to any infinite set of odd perfect powers. For minus shifts we mean p² does not divide the integer 2^n−c (whether positive or negative); each fixed c is of course eventually below 2^n.
+
+### 9.1. Diagonal residue selection
+
+For large t let g(t)=min(sqrt(h(sqrt t)),sqrt(log t)), as in §8.3. Choose fixed strictly increasing thresholds T_j so large that g(T_j)≥j+1, and T1 beyond all small-prime estimates specified below. Starting with C, successively choose nested infinite subsets C_j⊂C_{j−1}, with C_0=C, on which the residue modulo
+
+  Q_j=∏_{3≤p≤T_j, p prime} p²
+
+is constant. At each stage this is possible by the finite pigeonhole principle. Choose distinct c_j∈C_j, omitting previously selected integers, and put C'={c_j:j≥1}.
+
+If p≤T1, all c_j have one residue modulo p². If T_J<p≤T_{J+1}, all c_j with j≥J+1 belong to C_{J+1}, so have one common residue modulo p². The earlier J shifts contribute at most J further residues. Thus the unsigned distinct-unit count is at most J+1≤g(T_J)≤g(p) for p>T1, and at most one for p≤T1. The two-sign count is at most 2g(p) above T1 and two below. Since g=o(log p), the eventual bound α log p with some fixed α<1/2 holds in either case.
+
+### 9.2. Initial compatibility for both exponent types
+
+Take H=1 and no additional exceptional restrictions. For p≤T1 the one-sign menu has at most one forbidden ordinary square class, hence the ascending CRT in §3 or §7 leaves a valid lift at every odd p. For both signs there are at most two forbidden lifts, still fewer than p for integer exponents and fewer than p−1 for prime exponents p≥5.
+
+At p=3 the latter comparison needs the tame coordinate. The order of 2 mod 3 is 2, and the order mod 9 is 6. If both signed residues are units, the two contact phases modulo 6 differ by 3, hence have opposite parity; if not, neither is active. In a fixed tame class modulo d_3=2, at most one contact phase is present. Among the two reduced lifts modulo 3 at most one is forbidden. Thus the reduced screen is nonempty as well. This also covers the case when one or both signed contacts are absent. At p=2 no restriction is needed.
+
+For p>T1 the count ≤2g(p)<p−1 after making T1 sufficiently large, as required for both versions of §8. The preceding argument proves positive local density in both sieve models for these chosen C', with either the single plus sign or both signs.
+
+### 9.3. Cutoff transfer
+
+In the proof of §8 the first-hit error is now B(K)=sum_{p≤K}m(p) over odd primes. The initial finite contribution is harmless; the eventual bound gives B(K)≤O(1)+2g(K)π(K). At K_1 and K_2, the estimates of §8.3 therefore give B(K_1)=o(X) and B(K_2)=o(π(X)). Apply the countable-menu transfer. This proves the theorem for every infinite set C.
+
+As before, unknown nonordinary primes and ordinary primes beyond the cutoffs are not controlled. The result is restricted simultaneous square avoidance, not a solution to the fixed-shift squarefreeness problem.
+
+## 10. A fixed infinite power menu at a constant X log X cutoff
+
+Unlike §9, here a constant multiple of X log X itself is attainable for a genuinely infinite menu. The mechanism is the exact Fermat-quotient phase shared by shifts that are powers of one base. It permits the first-hit count for each sufficiently large prime to be bounded independently of the number of distinct target residues.
+
+**Theorem.** For every fixed odd integer b>1 there exists a strictly increasing infinite sequence of positive integers k_i (with k_1=1), a constant δ>0, and thus a constant κ>0, such that the fixed shifts c_i=b^{k_i}, i≥1, simultaneously avoid every ordinary-prime square p² with p≤κ X log X in BOTH 2^n+c_i and 2^n−c_i on a positive lower density of integer exponent rows n≤X. More precisely one may additionally require n to be coprime to every k_i; with this restriction the joint ordinary-square-free-through-K row count is (δ+o(1))X whenever K(X)→∞ and is o(X log X). At K=κ X log X its liminf after division by X is at least δ−2κ, and limsup at most δ.
+
+The constants and all k_i are fixed once b and the construction are chosen. The theorem does not concern unknown nonordinary square owners or primes above the stated cutoff.
+
+### 10.1. Fixed exponent sequence and residue sparsity
+
+Choose k_1=1. Once k_j is chosen, choose a fixed integer threshold T_j larger than T_{j−1} (for j=1 choose T_1 sufficiently large) with
+
+  T_j ≥ exp(100 k_j²).
+
+Let L_j be the least common multiple of φ(p²)=p(p−1) over all odd primes p≤T_j. Choose a prime q_j≡1 mod L_j such that q_j>max(T_j,q_{j−1}²,3), omitting q_{j−1} for j=1. Such primes exist by Dirichlet's theorem. Set k_{j+1}=k_j q_j. Then k_i is strictly increasing and k_i=∏_{j<i}q_j. The q_j are distinct and
+
+  ∑_{q_j>Y}1/q_j ≤ 2/Y
+
+for Y sufficiently large, by the squaring growth. Indeed the first q_j>Y is followed by primes successively larger than its square, fourth power, and so on, whose reciprocal sum is at most 2/q_j.
+
+The moduli L_j form a divisibility chain, and k_{j+1}≡k_j mod L_j. Hence for i≥j, k_i≡k_j mod L_j. If p≤T_j and p∤b, Euler's theorem gives b^{k_i}≡b^{k_j} mod p² for all i≥j. If p|b, none of the targets ±b^{k_i} is a unit, and p cannot divide any 2^n±b^{k_i}.
+
+For p≤T1 all shifts have one common residue mod p². For T_J<p≤T_{J+1}, all shifts with i≥J+1 have one common residue mod p² (the tail), and the earlier J shifts contribute at most J further residues (the early representatives). Thus the number m(p) of distinct unsigned unit residues from all the shifts is ≤J+1. Since k_J≥2^(J−1), the inequality T_J≥exp(100k_J²) entails
+
+  m(p)≪1+loglog p,
+
+and in the same interval every early exponent k_i≤k_J≤(sqrt(log p))/10. Both signed residues together give at most 2m(p) constraints.
+
+### 10.2. A positive local density with coprimality
+
+At a finite sieve stage Y, require ordinary square avoidance for every signed target and every odd ordinary p≤Y, and additionally n≠0 mod q_j for all q_j≤Y. The latter extra conditions will ultimately guarantee gcd(n,k_i)=1 for every i. There are finitely many distinct conditions at each p, so the stage has a periodic natural density δ(Y), decreasing to a limit δ.
+
+Use the ascending integer CRT of §3. At an odd ordinary p there are at most 2m(p) square-contact wild residues excluded after fixing the tame class. If p=q_j, we exclude also the single wild residue 0. At a nonordinary p=q_j, only this last restriction is imposed, with period p and no tame constraint. All previous moduli again have prime factors below p. When p≤T1, there are at most two square-contact forbidden residues, and no q_j there, since q_1>T1; hence the number excluded is less than p. For T_J<p≤T_{J+1}, there are at most 2(J+1)+1<p exclusions, by the size of T_J. At p=2 no target is even and no q_j equals 2. Thus every stage is nonempty. Since 2m(p)+1=O(loglog(3p))=o(log p), the product lower bound of §8 with, say, α=1/4 shows δ(Y)≫Y^−1/4.
+
+Adding ordinary square constraints for p>Y costs at most the density sum ∑_{p>Y ordinary}2m(p)/(p d_p)=O(Y^−1/2), by the weighted dyadic rank tail of §8. Adding the extra coprimality conditions costs at most ∑_{q_j>Y}1/q_j=O(1/Y), by their growth. Consequently
+
+  0≤δ(Y)−δ≪Y^−1/2,
+
+and the lower bound on δ(Y) proves δ>0. In the actual integer count, omission of multiples of q_j>Y costs at most X∑_{q_j>Y}1/q_j, since floor(X/q_j)≤X/q_j exactly. This step has no first-hit rounding term.
+
+### 10.3. At most two high ordinary first-hit rows per prime
+
+Let A(X)=X sqrt(log X). Fix any constant κ>0 and consider an odd ordinary prime p with A(X)<p≤κ X log X. For large X we can ignore finitely many primes p≤T1, and if p|b there is no contact. Let T_J<p≤T_{J+1} as above. In this range
+
+  k_J ≤ sqrt(log p)/10 < sqrt(log X),
+  
+for all sufficiently large X, since log p/log X→1 uniformly in the specified range. In particular p>X k_J and p>X.
+
+For any p∤u define the Fermat quotient Q_p(u)=(u^(p−1)−1)/p modulo p; it is additive on products, and Q_p(−1)=0 for odd p. It depends only on u mod p². Since p is ordinary for base 2, Q_p(2) is nonzero. If a row n≤X has p² dividing 2^n±b^{k_i}, then Q_p(2^n)=Q_p(±b^{k_i}) gives
+
+  n Q_p(2) ≡ k_i Q_p(b) mod p.
+
+Suppose two early representatives i,l≤J have contacts at n_i,n_l≤X, both satisfying the coprimality conditions n_i,n_l not divisible by any q_j. Eliminate Q_p(b) to deduce
+
+  n_i k_l − n_l k_i ≡ 0 mod p.
+
+The absolute value on the left is less than X k_J<p. It vanishes as an integer, so n_i/k_i=n_l/k_l. These fractions are in lowest terms because each k_i is a product of the q_j and each n_i is coprime to all of them. Their denominators are distinct for distinct i, and therefore i=l and n_i=n_l. Thus at most ONE row n≤X satisfying the coprimality conditions can have any early-representative square contact, for either sign.
+
+All tail shifts i≥J+1 share one residue modulo p². Their signed target Fermat quotients are the same (Q_p(−1)=0), so every tail square-contact row satisfies the same single wild residue n modulo p. Because p>X, this gives at most ONE row n≤X even without the coprimality restriction. Altogether p excludes at most two rows among the restricted integer exponents, independently of the number of shifts.
+
+### 10.4. Transfer at K=κ X log X
+
+Fix Y and start with the finite-stage survivors, numbering δ(Y)X+O_Y(1) on [1,X]. Discard all multiples of q_j>Y at total cost ≤X∑_{q_j>Y}1/q_j, so every remaining row satisfies the full coprimality restriction. For additional ordinary primes Y<p≤min(A(X),K), use the residue-count union bound as in §5, with at most 2m(p) signed classes per prime. The loss is at most
+
+  X∑_{p>Y ordinary}2m(p)/(p d_p) + ∑_{p≤A(X)}2m(p)
+  = X O(Y^−1/2) + o(X),
+
+because m(p)=O(loglog(3p)) and the prime number theorem gives
+
+  ∑_{p≤A(X)}2m(p) ≪ A(X) loglog(3A(X))/log A(X)
+                 ≪ X loglog X/sqrt(log X)=o(X).
+
+Finally for ordinary A(X)<p≤K with K≤κ X log X, §10.3 bounds the loss by 2π(K), which is at most (2κ+o(1))X when K=κ X log X and is o(X) when K=o(X log X). No condition on distinctness between early and tail classes is needed; counting both gives a valid upper bound.
+
+The count is at most δ(Y)X+O_Y(1) by inclusion in the finite stage. Letting X→∞, then Y→∞, proves the asserted limits and liminf. Any fixed 0<κ<δ/2 gives a positive lower density of joint-clear rows at the constant X log X cutoff, for this countably infinite set of fixed powers of b. As usual, ordinary primes outside the cutoff and nonordinary primes have not been removed.
+
+The gain over §9 is specific to this multiplicatively dependent menu with the coprime-exponent restriction: the early first-hit phases cannot collide across distinct reduced rational exponents, and the infinitely many tail shifts collapse to one wild phase at each prime. It does not follow for arbitrary infinite menus by the diagonal selection alone.
