@@ -139,3 +139,74 @@ The important new point is the simultaneous valuation congruence at all small pr
 If P itself is a nonzero monomial, the degree-dependent loss is unnecessary. In the regime H < kappa_d n for a sufficiently small positive constant kappa_d, one in fact has r=1. To prove this, the product of the absolute values of all nonzero coefficients of P and g has logarithm at most 2(d+1)H. By the prime number theorem, the logarithmic weight of primes ell in (n/2,n] is (1/2+o(1))n. Choose kappa_d small enough so that this bank contains a prime ell avoiding all those coefficients and fixed c. Then v_ell(F)=1 exactly. If V were an ell-unit, the single homogeneous monomial P_h(A^r,B_0^r) would be an ell-unit, contradicting (3). Otherwise the same strict-minimum computation as in Section 3 applies to both P_h and g_h, now with all nonzero coefficient valuations zero and with no lower bound on r other than r>=1. Thus v_ell(F) is a multiple of r, forcing r=1.
 
 When H>=kappa_d n, (2) already gives r<<_d H log n. In particular when d=1, failure of either endpoint hypothesis of the earlier theorem makes P a nonzero monomial. Thus for every nonconstant moving degree-one rational function the *sharper* bound r<<_c H log n (loglog n)^2 holds without any endpoint hypothesis, either by the earlier fixed-prime theorem or by this monomial argument. This conclusion is specific to bounded rational-function representations, not to arbitrary cofactors.
+
+
+## 6. A sharper shifted-prime bank and logarithmic-form estimate
+
+In fact the exponent in (1) improves unconditionally to
+
+    r <<_{c,d} H (log n)^{1+(d+1)/0.677} (loglog n)^2.   (8)
+
+There is no epsilon loss. The argument changes only the prime-bank size and the final independent-root logarithmic-form manipulation.
+
+### Quantitative lcm bound from the Baker–Harman weighted inequality
+
+Let L(x)=lcm_{ell prime<=x}(ell-1). We use R. C. Baker and G. Harman, [“Shifted primes without large prime factors”](https://doi.org/10.4064/aa-83-4-331-361), *Acta Arith.* 83 (1998), 331–361. Theorem 2 is stated as an infinitude claim, so for the uniform bound needed here use the stronger explicit weighted inequality (7.1), p. 356 (PDF page 26, [original paper](https://matwbn.icm.edu.pl/ksiazki/aa/aa83/aa8342.pdf)). It establishes, for fixed a=1 and some positive constant epsilon_0, uniformly for all sufficiently large x,
+
+    sum_{sqrt(x)<q<=x^0.677, q prime} pi(x;q,1) log q
+        <= (1/2-3 epsilon_0)x.                         (9)
+
+Here pi(x;q,1) counts primes at most x congruent to 1 modulo q. To extract the needed lower bound from this precise assertion, first note the identity
+
+    sum_{ell<=x prime} log(ell-1)
+       = sum_{q^k<=x, q prime, k>=1} pi(x;q^k,1) log q
+       = (1+o(1))x.                                   (10)
+
+The first equality is exact by prime factorization and the second follows from the prime number theorem.
+
+The ordinary terms q<=sqrt(x) in (10) contribute at most (1/2+o(1))x. To check it, let T=sqrt(x)/(log x)^A for a sufficiently large fixed A. Bombieri–Vinogradov, with error weighted by log q<=log x, gives the sum up to T as
+
+    pi(x) sum_{q<=T prime} log q/(q-1) + o(x)
+       = (1/2+o(1))x,
+
+using the prime number theorem and partial summation. For T<q<=sqrt(x), Brun–Titchmarsh gives pi(x;q,1)<=4x/((q-1)log x). The residual weighted reciprocal-prime sum is O(loglog x) by Chebyshev and partial summation, so this tail is o(x).
+
+Higher powers q^k with k>=2 contribute o(x) in total. For q^k<=sqrt(x), Brun–Titchmarsh gives a bound O((x/log x) sum_{q,k>=2} log q/phi(q^k))=O(x/log x), since the double series converges. For sqrt(x)<q^k<=x, the elementary count pi(x;q^k,1)<=x/q^k+1 gives two bounds. First, q^{-k}<=x^{-1/8} q^{-3k/4}, and sum_{q,k>=2} q^{-3k/4}log q converges, so the x/q^k part is O(x^{7/8}). Second, since q<=sqrt(x) and each q supplies no more than log x/log q exponents, the +1 part is O(sqrt(x)log x).
+
+Subtracting these small-prime and higher-power estimates and (9) from (10) yields
+
+    sum_{q>x^0.677, q prime} pi(x;q,1) log q >> x.       (11)
+
+Each prime ell<=x contributes at most one q>x^0.677 dividing ell-1, since two such primes have product >x. Every such q is counted at most x/q <=x^0.323 times as ell varies. From (11) it follows that there are >>x^0.677/log x distinct prime q in this range dividing some ell-1, and each contributes at least 0.677 log x to log L(x). We conclude that
+
+    log L(x) >> x^0.677                                    (12)
+
+for all sufficiently large x. The implicit absolute constant can be ineffective; no explicit effective threshold is asserted. This step deliberately uses the weighted inequality (9) rather than incorrectly using only an infinitude statement.
+
+### Slowing down the prime bank and retaining the sharp logarithmic dependence
+
+Use the same proof as Sections 1–3 with
+
+    y = C (log n)^{1/0.677},
+
+where C is a sufficiently large fixed constant chosen using (12), so L(y)>2n for every sufficiently large n. The small-H reduction is unchanged; if H>=e_0 n/y then r<<H y log n.
+
+In the independent-root case of Section 2, retain the actual logarithmic parameter of Bugeaud–Laurent rather than estimating by log n. With the same assigned heights H_1=max(h(V),log ell), H_2=C_d H, one has
+
+    b' <= r/(C_d H)+1/log 2.
+
+Therefore the maximum logarithmic term in that theorem is now
+
+    O_d(log(2+r/H)+log(2ell)).
+
+As in Section 2 the factor log(2ell) from H_1 is absorbed by the denominator (log ell)^4 of the explicit prefactor. The consequence of (4) and (2) becomes
+
+    u=r/H <<_d y^(d+1) log n [log(2+u)+log(2y)]^2.      (13)
+
+Put Z=y^(d+1)log n. Because log(2y)<<log(2Z), the elementary inequality (13) implies u<<Z(log(2Z))^2. In detail the function u/[log(2+u)+log(2y)]^2 is eventually increasing in u, uniformly for y>=2, and evaluating it at K Z(log Z)^2 gives a value at least (K/O_d(1))Z for sufficiently large Z. Choosing K larger than the constant in (13) proves the claimed inversion. Since log y and log Z are O_d(loglog n), we deduce
+
+    r <<_d H y^(d+1) log n (loglog n)^2.                (14)
+
+The multiplicatively dependent root bound r<<ell^2 log n from Section 2 is stronger than (14); the latter also dominates the trivial large-H estimate. If no prime ell<=y is a unit for V, any proposed violation of (14) still satisfies r≫Hy, so every strict-minimum valuation and common-K step in Section 3 is valid verbatim. The new lcm bound L(y)>2n from (12) gives the same contradiction to (7).
+
+Substituting this y into (14) establishes (8). It is a strictly stronger unconditional polylogarithmic exponent cap for all moving nonconstant bounded-degree rational functions, with no endpoint gate and arbitrary rational base height. It still only constrains that representability family and does not exclude an unrestricted singleton square owner.
