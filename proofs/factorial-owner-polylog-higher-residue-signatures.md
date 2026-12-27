@@ -62,3 +62,65 @@ In particular for a true singleton p² owner and any rational R of polynomial he
 ## 5. Scope and quantitative choices
 
 For a single owner p≤X^C without probes, take K>C arbitrary and A>3K(1+2β); for example β>0 arbitrarily small and A>3C with a suitable margin suffice. With t owners and u probes of height X^B take K>tC+2uB and the same condition on A. All parameters are fixed before X tends to infinity; implicit constants can depend on them and the finite shift list. This is unconditional using the prime number theorem in a fixed progression and Heath-Brown's exact quadratic large sieve. No unproved independence assumption, no uniform-in-growing-modulus sieve constant, and no assertion about factorial residues at p² under variable p are used. The p²-sensitive sign arises from exact cancellation of an actual divisor p² in the cofactor; the analytic input only controls quadratic symbols of polynomial-height discriminants. The result detects and restricts actual repeated factors via arbitrary cofactors' local behavior, but unrestricted singleton square-owner exclusion remains open.
+
+
+## Addendum: cubic, quartic and sextic versions of actual factorial divisor signatures
+
+AI-assisted internally checked addendum, 27 December 2026, to the quadratic signature theorem above. Unconditional. The quadratic result there allows arbitrary squarefree class products and adaptive rational probes. The present complex extension is narrower in factorization (dual input must be squarefree), but stronger in local depth: full cubic, quartic and sextic signatures already on polylogarithmic test banks, including joint quadratic/cubic signs. No general square exclusion.
+
+### 1. Primary inputs and dual form
+
+Baier–Young, *Mean values with cubic characters*, J. Number Theory 130 (2010), 879–903, Theorems 1.4 and 1.5, DOI https://doi.org/10.1016/j.jnt.2009.11.007, primary arXiv https://arxiv.org/pdf/0804.2233 (verified Theorem 1.4 lines 143–172 and Theorem 1.5 lines 249–253): the dyadic operator with entries χ(m), where m squarefree, (m,3)=1, M<m≤2M, and primitive χ modulo Q<q≤2Q of order dividing 3 or 6 respectively, has squared norm at most
+≪_ε (QM)^ε [Q+Q^(1/3)M^(5/3)+M^(12/5)].
+We use just the fourth term in their minimum. For Q exponent at least M^(5/2), this is ≪_ε (QM)^ε Q. The star restriction on m is essential and is retained below.
+
+Gao–Zhao, *Large sieve inequalities for quartic characters*, Q. J. Math. 63 (2012), 891–917, DOI https://doi.org/10.1093/qmath/har018, Theorem 1.2 in primary arXiv:1101.3646v2 or https://pure.mpg.de/rest/items/item_3121769/component/file_3121770/content (verified lines171–203): on the same squarefree m restriction (and we may impose (m,2)=1) and primitive characters of exact order 4,
+≪_ε (QM)^ε [Q+Q^(1/2)M+M^(17/7)].
+For Q≥M^(17/7), this is ≪_ε (QM)^ε Q. For exact order 2 use the ordinary quadratic large sieve, including its dyadic primitive character corollary, or the elementary quadratic reciprocity approach in the main draft.
+
+Fix j∈{3,4,6}. Put λ=5/2 for j=3,6 and λ=17/7 for j=4. The dual form, summing squarefree positive D≤P coprime to 6 and arbitrary coefficients b_χ on primitive characters of conductor q≤N with order dividing j but nonprincipal, is
+Σ_D^* |Σ_χ b_χ χ(D)|² ≪_ε N (NP)^ε Σ_χ |b_χ|²,    N≥P^λ.
+For j=4 apply the cited quartic bound to order 4 and quadratic bound to order 2, using Cauchy for the two subfamilies. For all j, dyadically subdivide D and conductors q, apply Hilbert space duality on each block, and absorb the O(log(NP)) dyadic factors in ε. The bounds are monotone in both scale parameters, so the common bound at (N,P) works even for smaller dyads. Duality gives the conjugate of χ(D), which is equivalent by conjugating coefficients and the absolute square. No cubefree-but-nonsquarefree D are included.
+
+### 2. Amplification with complex local symbols
+
+Let fixed K>0, β>0, P=X^K (constant multiples allowed), η=(log X)^(-β), Y=(log X)^A with A>max(2+2β,3λK(1+2β)). Take the fixed progression ℓ≡1 mod L, L divisible by 8 and j; bank B all such primes in [Y,2Y], M=#B≍Y/logY. Fix for each ℓ a character χ_ℓ of exact order j modulo ℓ; choose either orientation as desired and keep it fixed. For 1≤a<j, the character ψ_ℓ=χ_ℓ^a is nonprincipal, hence primitive because its modulus is prime, and its order divides j.
+
+For squarefree positive D≤P, (D,6)=1, set S=Σ_(ℓ∈B) ψ_ℓ(D). At most two things about its terms matter: they are complex numbers of absolute value≤1, and their products over distinct primes are primitive characters evaluated at D. Let r=ceil(log(P^λ)/log(2Y)), N=floor((2Y)^r)=X^(λK+o(1)). The coefficient
+E_r=[z^r]∏_(ℓ∈B)(1+ψ_ℓ(D)z)
+is a sum of binom(M,r) distinct primitive characters (each conductor is the product of its chosen primes, by conductors' coprimality), with b_χ=1.
+
+We need a lower bound when |S|≥ηM, even with complex terms. Set P_b=Σ ψ_ℓ(D)^b, so |P_b|≤M and
+∏(1+ψ_ℓ(D)z)= exp(S z) exp(Σ_(b≥2)(−1)^(b−1)P_b z^b/b)
+as a formal series. Let g_s be the coefficients of the second exponential, g_0=1. Comparing [z^r] with the leading S^r/r!, and setting t=r/|S|, gives relative error
+≤ Σ_(s≥1) |g_s| t^s
+≤ exp(Σ_(b≥2) M t^b/b)−1 = o(1),
+since t→0 and M t²≪r²/(η²M)=o(1) by A>2+2β. The first inequality uses (r)_s≤r^s. Hence |E_r|≥(1/2)|S|^r/r! eventually, uniformly even if some χ_ℓ(D)=0.
+
+The dual sieve gives
+# {D: |S|≥ηM} ≪_ε N (NP)^ε binom(M,r) (r!)²/(η M)^(2r)
+≪_ε N (NP)^ε r!/(η^(2r) M^r).
+Constants such as 4 are immaterial. Here log N−r log M=o(log X), log r!=(λK/A+o(1))log X, and −2r log η=(2βλK/A+o(1))log X. Thus the bad squarefree D count is at most
+X^[λK(1+2β)/A+ε].
+Sum the fixed j−1 choices of a. Transfer to actual physical rows exactly as in main draft §2, removing every exterior prime factor of each bad D and then its O(X^(2/3)) contact fiber for the fixed shifts. The row exception is O(X^[2/3+λK(1+2β)/A+ε])=o(X). On retained rows, every squarefree D≤P coprime6 that contains any of their actual exterior primes satisfies |Σ_ℓ χ_ℓ(D)^a|<η M for all a=1,…,j−1.
+
+### 3. Actual signatures
+
+Fix d≥1 and enlarge L to a multiple of jd. For any actual prime-power p^d|n!+c at a retained row, T=(n!+c)/p^d, and p≤X^K, exact local cancellation gives
+(T/c)^((ℓ−1)/(jd)) = p^(-(ℓ−1)/j) mod ℓ.
+Identify μ_j(F_ℓ) with the complex jth roots of unity in the unique way making p^{(ℓ−1)/j} correspond to χ_ℓ(p) for every nonzero p mod ℓ (choose the isomorphism via a primitive root; existence because both are exact order j). The local jd-power signature is then χ_ℓ(p)^−1. Applying all Fourier powers on μ_j, the frequency of each of the j values is M/j+O_j(ηM), uniformly for every such actual divisor. In particular T/c is always a dth power modulo the bank, and is a jd-th power in only a fraction 1/j+O(η) of the bank.
+
+For a true singleton exact depth two p² with squarefree cofactor, take d=2 and bank modulus a multiple of 24 (all the tests can be imposed simultaneously). The main quadratic theorem and this cubic, quartic, sextic addendum imply actual normalized cofactor local fourth-, sixth-, eighth-, and twelfth-power residue frequencies 1/2, 1/3, 1/4, 1/6, up to o(1). More precisely the complete μ_j distributions are uniform for j=2,3,4,6; μ6 includes the joint quadratic/cubic distribution, not merely separate marginal frequencies. No joint μ12 uniform claim is made. Choosing a bank exponent A>(15/2)K(1+2β) and A>2+2β suffices for all four results, since 17/7<5/2. 
+This also gives exact local multiplicity sensitivity: if U=(n!+c)/p^h removes the full prime power, and fixed test m satisfies j=m/gcd(h,m)∈{2,3,4,6}, then the mth residue symbol of U/c on primes ℓ≡1 mod m is uniform over the subgroup of order j, because raising character values to h/gcd(h,m) permutes μ_j. If j=1 the symbol is identically 1. In particular for 2- and 3-power tests at fixed levels this distinguishes the 2-adic or 3-adic valuation of actual multiplicity h. It makes no fixed-level claim for orders with prime factors >3.
+
+The same argument applies with p replaced by an exterior supported positive squarefree B0 where B0^d divides the shifted integer, B0≤P, B0>1, and T=S/B0^d: D=B0 is in the retained universal rule. More generally if all prime exponents of B0 are congruent to a fixed e modulo j, coprime to j, the squarefree product of its primes may be used instead within the height limit. Arbitrary mixed exponents modulo 3 or 4 are not covered by the squarefree input of the cited dual sieve.
+
+### 4. Adaptive integer local class probes
+
+An exterior owner p^d on a retained row, cofactor T, may be compared with any positive squarefree integer R coprime6, p∤R, and pR≤P, chosen adaptively. Ask when T/c and R^d lie in the same local jd-th-power coset, at test primes not dividing R. This is equivalent under the fixed identification to χ_ℓ(p)^−1=χ_ℓ(R), hence χ_ℓ(pR)=1. The integer D=pR is squarefree, contains the actual owner p, and is within the uniform retained range. Its jth signatures are balanced by §2. Only O(log X/log Y) bank primes divide R, which is o(ηM) under the assumed exponent. Therefore the two local classes match on exactly 1/j+O(η) of the bank, in particular not on the entire bank or any fraction exceeding 1/j by a fixed positive margin.
+
+The direction R^d (not necessarily R^(−d)) is important for j>2: matching the inverse class introduces pR^(j−1), generally not squarefree, and the cited sieve does not cover it. Likewise no adaptive general rational probes or arbitrary mixed-power multiowner signature products are claimed here; those are available for the main quadratic result because its symbol has order 2. The present addendum is distinct because it gives stronger local residue-depth information for actual divisors without requiring a cofactor shape beyond exact division, and for adaptive squarefree integer probes in the stated direction.
+
+### 5. Scope
+
+All statements are actual fixed-shift exterior-contact restrictions, with the same finite menu allowed as in the main theorem only for convenience of the row removal. The analytic inputs control characters on small polynomial-height bases, not factorial residues themselves. The local higher-power signature may be arbitrary-looking for a generic cofactor; the theorem shows it must be quantitatively balanced on the retained rows, not that such a cofactor cannot exist. In particular no general fixed-shift singleton square owner is excluded.
