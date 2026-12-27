@@ -96,3 +96,45 @@ With the exact complex fundamental unit above, we obtain \(D\gg m^2/(\log m)^2\)
  p^{2\lfloor h/2\rfloor}\le L/D \ll 2^m(\log m)^2/m^2 .
 \]
 This recovers the prior individual-limb size ceiling without a normalized two-logarithm argument or an uncomputed cutoff for the unit theorem. It still leaves polynomial-size native square owners unconstrained. In particular the conductor kernels above are attached to actual square support despite the fact that the field discriminant completely forgets the even-depth primes themselves. No claim that such a nontrivial kernel is impossible is made.
+## 4. One-sided ray-class degrees at actual native owners
+
+This is a supplementary local result using the exact complex Pell units of the preceding proof. Suppose an odd rational prime \(p\) is native on the odd-\(m\) row, in the sense \(\operatorname{ord}_p(2)=4m\), and divides the rational limb \(L=N(U)\) with depth \(h\ge1\). The Gaussian orientation \(\pi\mid U\) above \(p\) is unique, since \(U,\bar U\) are coprime. In the completion of \(F=\mathbf Q(i)\) at \(\pi\) (isomorphic to \(\mathbf Q_p\)), the equality \(1+\sigma(1-i)a=U\equiv0\bmod\pi^h\) gives
+\[
+ \lambda=1+i\equiv-\sigma i\,2^{-j}\pmod{\pi^h}.
+\]
+In particular modulo \(\pi\), \(\langle i,\lambda\rangle=\langle2\rangle\): the containment into the latter uses \(i\in\langle2\rangle\) because \(4\mid\operatorname{ord}_p(2)\), and the other containment uses \(2=-i\lambda^2\). This group has order exactly \(4m\). The S-unit \(\delta=\gamma\lambda^j+\sqrt{\gamma U}\) reduces to the base element \(\gamma\lambda^j\) at every residue prime of \(J\) above \(\pi\) (also in the unramified case \(h\) even because then \(\lfloor h/2\rfloor\ge1\)). Thus the full S-unit group \(\langle i,\delta,\lambda\rangle\) has tame residue image of order exactly \(4m\) at this one-sided Gaussian prime.
+
+Write \(S=\{\mathfrak l\}\) for the unique principal prime above 2 in \(J\), and let \(G_t\) be the ray class group for modulus \(\pi^t\mathcal O_J\), with \(\mathfrak l\) required to split, \(t\ge1\); infinity imposes nothing in this totally imaginary field. The ray class exact sequence with this splitting has quotient \(\mathrm{Cl}(J)\) since \(\mathfrak l=(\delta)\), and local kernel the unit residue group modulo the image of the S-units. Put \(d=(p-1)/(4m)\). If \(h\) is even, let \(\chi=+1\) or \(-1\) denote the split or inert type of \(J/F\) at \(\pi\). If \(h\) is odd, \(J/F\) ramifies there. The prime-to-\(p\) order of this local kernel is
+\[
+ K_{\rm tame}=\begin{cases}
+ d(p-\chi),&h\text{ even},\\
+ d,&h\text{ odd}.
+ \end{cases}
+\]
+Indeed the residue unit group has order \((p-1)(p-\chi)\) in the unramified or split case, and \(p-1\) in the ramified case; divide by the exact S-unit tame image \(4m\). The formula is for the local kernel, not the prime-to-\(p\) part of the whole class group.
+
+For clarity the whole local principal factor is explicit as well. Use \(v_p(p)=1\) and the one-sided algebra \(J\otimes_F F_\pi\); its plus and anti lines under the relative quadratic automorphism are the base and the trace-zero subspaces. By LTE and \(\lambda^2=2i\),
+\(v_p(\log\lambda)=h\). The fundamental unit \(e=1+2C+2\sqrt{CU}\) has relative norm one, and \(e+1=2U+2\sqrt{CU}\) has valuation \(h/2\), because \(v_p(U)=h\), \(C\) is a unit, and the two terms have different valuations. As \(p\ge5\), this lies within the principal logarithm range and gives \(v_p(\log e)=h/2\). The log is trace-zero. Moreover \(2\log\delta=\log\gamma+\log e=\log\lambda+\log e\). Thus the two independent S-unit log directions have exact valuations \(h,h/2\), and generate the full S-unit log span as a \(\mathbf Z_p\)-module.
+
+In the unramified/split case the ambient principal log lattice modulo \(\pi^t\) has two directions of length \(t-1\) (valuation baseline 1). In the ramified case their lengths are \(t-1,t\) (plus baseline 1, anti baseline \(1/2\)), because principal logs identify with the local maximal ideal and the relative radicand has valuation one. Dividing out the two S-unit directions, the local principal kernel has order \(p^{E_t}\) with
+\[
+ E_t=\begin{cases}
+ 2(t-1)-\max(0,t-h)-\max(0,t-h/2),& h\text{ even},\\
+ 2t-1-\max(0,t-h)-\max(0,t-(h-1)/2),& h\text{ odd}.
+ \end{cases}
+\]
+Each subtraction is the logarithmic image size of the indicated direction, and the projection uses division by 2, a \(p\)-adic unit. In particular the full finite ray class order is exactly
+\[
+ |G_t|=|\mathrm{Cl}(J)|\,K_{\rm tame}\,p^{E_t}.
+\]
+This detects depth in the one-sided ray groups: an ordinary depth-one owner has \(E_t=0\) at every level; an exact square owner has \(E_1=0\) and \(E_t=1\) at every \(t\ge2\). The additional prime-to-\(p\) anti kernel at the square owner is \(p-\chi\).
+
+The maximal abelian pro-\(p\) extension of \(J\), unramified outside the primes over the one Gaussian orientation \(\pi\) and with \(\mathfrak l\) split, is therefore finite of exact order
+\[
+ p^{h-1+\lfloor(h-1)/2\rfloor}\,|\mathrm{Cl}(J)(p)|.
+\]
+Its relative invariant part has order \(p^{h-1}\), coming from the base Gaussian one-sided pro-\(p\) ray class group with \(\lambda\) split: the class group of \(F\) is trivial, and the base S-unit log \(\log\lambda\) has depth \(h\). The invariant part of \(\mathrm{Cl}(J)(p)\) is zero since relative norm and extension give multiplication by two on invariants, and the class group of \(F\) is trivial. The local anti factor has order \(p^{\lfloor(h-1)/2\rfloor}\). Base change from \(F\) indeed gives the full invariant extension since its degree is a power of \(p\), coprime to \([J:F]=2\), and it is ramified only at this orientation and splits at \(\lambda\).
+
+In particular at an exact square owner \(h=2\), if \(p\gg2^{m/4}\) with sufficiently large absolute constant, the anti-invariant extension is trivial. To verify the class-number bound, the elementary complex Pell theorem gives \(R_J\gg m\) and \(|\Delta_J|=512D\), while the Gaussian character sum estimate gives \(h_JR_J\ll\sqrt D\log(2D)\). Since \(D\le L/p^2\ll2^m/p^2\), this implies \(h_J\ll2^{m/2}/p<p\) in the stated range. The entire one-sided pro-\(p\) ray extension is then just the base change of the degree-\(p\) Gaussian ray extension with \(\lambda\) split. This is a sharp restriction on the extensions allowed at a high actual square owner; it also proves why this particular anti-invariant p-ramification mechanism does not exclude depth-two native owners. The nontrivial invariant degree-\(p\) extension exists precisely because the owner already is Wieferich for base 2.
+
+As a finite diagnostic, take the actual Wieferich prime \(p=1093\), \(m=91,j=45\), \(\sigma=-1\). Its order modulo \(p\) and modulo \(p^2\) is \(364\). The owning embedding of \(i\) lifted modulo \(p^3\) is \(536026344\); here \(U\equiv1009478405=845p^2\bmod p^3\), so depth is exactly two. Also \(\gamma=\lambda\equiv536026345\bmod p^3\) and \(\gamma(U/p^2)\equiv32\bmod p\), a quadratic nonresidue since \((2/p)=-1\). Thus \(J\) is inert over this Gaussian prime and the local tame factor has order \(3(p+1)=3282\). The principal local factor has order \(1093\) at every \(t\ge2\). All displayed congruences were checked by exact modular arithmetic; this is an existing real contact, not a claim about unknown Wieferich primes.
