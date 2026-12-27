@@ -97,3 +97,60 @@ If \(k=3\), equation (2) specializes to
                   F=F_3(4F_3+3)^2,
 \]
 where \(4F_3\) is a positive integer. The proof does not show that this equation is impossible for all sufficiently large factorial indices. Nor does the regulator size distinguish an exponent-two prime divisor of \(S\) from the absence of that prime: the field depends only on the squareclass. In particular this theorem does not prove either fixed-shift case of Erdős #1102. The nonsquare hypothesis on \(S\) is explicit; if it fails then \(E\) is not biquadratic, and the parity argument for \(k\) does not apply.
+
+## 5. Unconditional density-one removal of the cube
+
+In fact the possible cubic index in §4 can be excluded on a density-one set of factorial indices, using an elementary weighted parity second moment. In every dyad \(X<n\le2X\), the number of indices with \(S\) nonsquare and \(k=3\) is \(O_c(X/\log X)\). In particular all but \(O_c(X/\log X)\) indices up to \(X\) have either \(S\) square (the explicitly excluded degenerate case) or the canonical norm-\(+1\) unit \(\epsilon=\eta\) exactly fundamental.
+
+The essential estimate is valid separately of the Pell setup. Put \(s_p(n)=(-1)^{v_p(n!)}\). For any integer interval \(J\) of length \(L\),
+\[
+                 \left|\sum_{n\in J} s_p(n)\right|\ll L/p+p . \tag{4}
+\]
+Indeed between successive multiples of \(p^2\), the factorial valuation changes by exactly one at each multiple of \(p\), and is constant on the intervening blocks of length \(p\). Thus the signs alternate on these equal-length blocks, allowing at most \(O(p)\) imbalance in any segment between multiples of \(p^2\), including partial blocks. Partition \(J\) into at most \(L/p^2+2\) such segments, which proves (4).
+
+If \(p<q\) are primes, the sign \(s_q(n)\) is constant on intervals of length \(q\) between consecutive multiples of \(q\) (possibly the same sign across a boundary). Partition a dyad into those intervals and up to two partial ones. Applying (4) to \(s_p\) on each interval gives
+\[
+ \left|\sum_{X<n\le2X}s_p(n)s_q(n)\right|
+ \ll X/p+(X/q+2)p
+ \ll X(1/p+p/q+p/X).                                         \tag{5}
+\]
+The estimates are uniform for all primes \(p<q\le X\), including both small and large primes, with absolute constants.
+
+Take \(w_p=\log p/p\), and \(T_X(n)=\sum_{p\le X} w_p s_p(n)\). Expanding its square and using (5) proves
+\[
+                    \sum_{X<n\le2X}|T_X(n)|^2\ll X\log X.      \tag{6}
+\]
+Here are the sums for completeness. The diagonal costs \(O(X)\), since \(\sum_p(\log p)^2/p^2<\infty\). For the three off-diagonal terms inside the factor \(X\) in (5), respectively,
+\[
+ \begin{aligned}
+ \sum_{p<q\le X}w_pw_q/p
+       &\le (\sum_p\log p/p^2)(\sum_{q\le X}w_q)
+          \ll\log X,\\
+ \sum_{p<q\le X}w_pw_q(p/q)
+       &=\sum_{q\le X}(w_q/q)\sum_{p<q}\log p
+          \ll\sum_{q\le X}w_q\ll\log X,\\
+ \sum_{p<q\le X}w_pw_q(p/X)
+       &=X^{-1}\sum_{q\le X}w_q\sum_{p<q}\log p
+          \ll X^{-1}\sum_{q\le X}\log q\ll1 .
+ \end{aligned}
+\]
+Only the Chebyshev prime bound and the usual \(\sum_{p\le X}\log p/p=\log X+O(1)\) are used. Thus for any fixed \(\delta>0\) the number of \(n\) in the dyad with \(|T_X(n)|>\delta\log X\) is \(O_\delta(X/\log X)\).
+
+For fixed \(c\), normalization changes sign only at the finitely many primes dividing \(c\); their total \(w_p\)-weight is \(O_c(1)\). The Legendre formula gives uniformly for \(p\le X<n\le2X\)
+\[
+              v_p(F)=n/p+O\big(n/[p(p-1)]+\log n/\log p+v_p(c)\big).
+\]
+After multiplication by \(\log p\) and summation over any subset of primes \(p\le X\), the total error is \(O_c(n)\), using \(\pi(X)\ll X/\log X\) and \(\sum_p\log p/[p(p-1)]<\infty\). The primes in \(X<p\le n\) have valuation at most one for large \(X\), and together contribute \(O(X)\) log weight. It follows from (6) and the prime weight sum that for every fixed \(\delta>0\), outside \(O_{c,\delta}(X/\log X)\) indices in this dyad,
+\[
+ \sum_{\substack{p\le n\\v_p(F)\ {\rm odd}}}v_p(F)\log p
+           =\tfrac12 n\log n+O(\delta n\log n)+O_c(n).           \tag{7}
+\]
+In particular for sufficiently small fixed \(\delta\) this weighted odd-valuation prime mass exceeds \((2/5)\log F\) for all sufficiently large nonexceptional \(n\).
+
+If \(k=3\), the identity \(F=F_3(4F_3+3)^2\) implies every odd prime \(p\) with odd valuation in \(F\) occurs in \(F_3\) (as \(F_3\) has denominator dividing 4). For \(p\ne3\), its full original valuation occurs there by (2). Excluding \(p=2,3\) costs only \(O(n)\) logarithmic mass and the possible denominator of \(F_3\) costs at most \(\log4\). Therefore (7) gives \(\log F_3\ge(2/5)\log F-O_c(n)\), contradicting (1) for \(a=3\). Dyadic summation yields the asserted cumulative exceptional count. This does not require a statement about the number of square \(S\), or about the whole squarefree part of \(S\); the cubic index is ruled out on the nonexceptional nonsquare rows.
+
+## 6. Optional stronger conclusion with a separately named effective input
+
+Under the effective smooth-backbone Ridout consequence in [this earlier note](effective-ridout-smooth-backbone-powerfree-kernels.md), the cube can be excluded on **all** sufficiently large nonsquare rows. Precisely the extra assertion used is: for fixed \(d\ge2\) and \(0<\delta<1-1/d\), as \(N\to\infty\) with \(\log\operatorname{rad}N=o(\log N)\), the \(d\)-free part of \(N+s\) is at least \(N^{c_{d,\delta}}\) for a positive constant, uniformly for \(0<|s|\le N^{1-1/d-\delta}\). The cited earlier consequence names [EffectiveRidout.lean](https://math.mit.edu/~drew/alpoge-anon-claude/projects/03-effective-mordell-skolem-ridout/logs/EffectiveRidout.lean) as its external effective input (see the [verification record](https://math.mit.edu/~drew/alpoge-anon-claude/)); this note does not independently re-verify that external result.
+
+If the cube occurs, set \(t=4F_3\in\mathbb Z_{>0}\). Then \(4F=t(t+3)^2\). Every prime factor of \(t\) and \(t+3\) is at most \(n\), since \(4F=4n!/c\) is an integer with that support. Also \(\log t=(1/3+o(1))\log F\sim n\log n/3\), while \(\log\operatorname{rad}(t),\log\operatorname{rad}(t+3)\le\vartheta(n)=O(n)=o(\log t)\). Apply the named consequence with \(N=t,s=3,d=2,\delta=1/4\): the squarefree part of \(t+3\) must be at least \(t^{c_{2,1/4}}\), which contradicts the bound by \(\operatorname{rad}(t+3)=t^{o(1)}\). This comparison is separate from the unconditional results in §§1–5. It does not yield a fixed-shift squarefree theorem even if the named input is accepted.
