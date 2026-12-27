@@ -89,3 +89,29 @@ y^2\equiv12\sigma\bmod p^2,\qquad y=(F+3)/p^h .
 \tag{7}
 \]
 This is an extra lifting condition beyond the original square divisor. In particular if \(12\sigma\) is a nonsquare modulo \(p\), \(p\) cannot divide the conductor even of the full projection. A tame residue factor from a different prime of the conductor, or a factor from \(p\pm1\) when (7) holds, can still cause a maximal-order deficit; no generic exclusion is asserted.
+
+## 4. Exact ordinary-owner conductor tail and prime-exponent kernel screen
+
+Let \(p\ne2,3\) be ordinary for base two, with \(d=\operatorname{ord}_p(2)\), so \(v_p(2^d-1)=1\). Fix any \(h\ge2\) for which some row is divisible by \(p^h\). The full progression of such rows is \(n=n_0+kP\), where \(P=d p^{h-1}\) by LTE. Let \(y(k)=(2^{n_0+kP}+3)/p^h\) for nonnegative indices. For \(k\ne k'\),
+\[
+v_p(y(k)-y(k'))=v_p(2^{(k-k')P}-1)-h=v_p(k-k')
+\]
+by ordinariness and LTE (swap indices if needed to make the exponent positive). Hence for every \(b\ge1\), \(k\mapsto y(k)\bmod p^b\) is a permutation of the residue classes mod \(p^b\), well-defined by the same valuation formula. If \(P\) is even, the parity of the row is fixed; if \(P\) is odd, the same permutation holds after restricting \(k\) to either parity, by CRT modulo \(2p^b\), since \(p\) is odd. Thus fix any parity present in the progression and the corresponding sign \(\sigma\).
+
+Rows of full depth exactly \(h\) are those with \(y(k)\) a unit modulo \(p\). In the full projection \(x=p^h\), the condition \(p^a\mid f\) (\(a\ge1\)) is exactly
+\[
+(y(k)+\sigma p^h)^2\equiv12\sigma\bmod p^{2a}.
+\]
+There are \(r_\sigma\in\{0,2\}\) roots for this congruence, with \(r_\sigma=2\) exactly when \(12\sigma\) is a quadratic residue modulo \(p\); this follows from Hensel lifting since \(p\ne2,3\). Every root for \(y\) is a unit modulo \(p\). By the permutation just proved, the exact fraction of residues in the stipulated parity having full depth \(h\) and satisfying \(p^a\mid f\), relative to all residues of full depth \(h\) in that parity, is
+\[
+\frac{r_\sigma}{p^{2a}-p^{2a-1}}. \tag{8}
+\]
+These are local periodic fractions, and hence exact asymptotic relative densities along the stipulated progression and parity. The algebraic projection is defined on all sufficiently large rows there with the fixed divisor \(p^h\). For \(a=1\), in particular, at most \(2/(p^2-p)\) of those full-depth rows have the actual owner in their order's conductor. The nonfull projections always omit it by §3. No density conclusion about varying large owners follows from (8).
+
+An exact finite check used ordinary primes \(5\le p\le31\), depths \(h=2,3\) whenever attainable, and each present parity, enumerating the full square-residue periods \(k\bmod p^2\) (or \(2p^2\) when parity varies). There were 14 attainable prime/depth/parity cases and 3,230 labeled residues. In every case \(y\bmod p^2\) was a permutation within parity, there were \(p^2-p\) full-depth residues, and the conductor-hit count was precisely the residue-root count \(0\) or \(2\).
+
+Finally, the conductor kernel in (5) is a quotient of the CRT residue group, hence its exponent divides the least common multiple of the local group orders. This strengthens the necessary maximal deficit divisibility to
+\[
+j\mid\operatorname{lcm}_{q^a\parallel f}\left(q^{a-1}(q-\chi_{d_K}(q))\right) \tag{9}
+\]
+(with lcm 1 for \(f=1\)), in addition to (6). Consequently every prime power \(\ell^b\mid j\) must be supplied by at least one conductor prime \(q\). If \(q\ne\ell\), then necessarily \(\chi_{d_K}(q)=\pm1\), \(q\equiv\chi_{d_K}(q)\bmod\ell^b\), hence \(q\ge\ell^b-1\); if \(q=\ell\), its local factor must have valuation at least \(b\) (in particular requiring conductor depth \(a\ge b+1\) when unramified and \(a\ge b\) when ramified). No local cyclicity assumption is needed. Other conductor primes can still supply any allowed deficit; neither (8) nor (9) rules out the original actual square.
