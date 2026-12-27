@@ -52,3 +52,34 @@ For torsion, when a=1, E=K_s and the conclusion is already proved. Otherwise the
 ## Actual square-owner scope
 
 Here the invariant d genuinely records parity-depth: an exponent 2 adds one to v_2(p_i-1), whereas exponent1 adds zero. For example, if a square owner p is the unique smallest unweighted depth v_i=lambda and all others have larger depth, with e_p=2 and others ordinary, then d=lambda+1, not lambda. For lambda+1<P, at least one ordinary companion must have depth exactly lambda+1, and their number at that depth is odd: expand F=prod p_i^(e_i) modulo 2^(lambda+2); the unique owner contributes 2^(lambda+1) times an odd integer, and F≡1 mod 2^(lambda+2). This companion observation also follows directly from LTE and is not beyond elementary valuation transfer. The norm theorem detects the weighted support and parity exactly, but it does not exclude the case where such companions occur, nor does it imply infinitely many squarefree Fermat seeds. No priority claim.
+
+
+## Addendum: mixed-rank dyadic norm classifier on actual fixed prime-rank rays
+
+ Let j>=3, P=2^(j-1), B=2^P, and m>1 an odd squarefree integer for which all primes dividing M=Phi_{2^j m}(2)=Phi_m(-B) are native, meaning ord_p2=2^j m. In particular the theorem applies to every odd prime m=r>B+1: M=(B^r+1)/(B+1), and the standard cyclotomic factor condition excludes nonnative r because r>B+1. Thus this applies directly to the fixed P dyadic prime-rank rays of the original problem, for P>=4, not just the isolated Fermat seeds.
+
+For every s>=j write K_s=Q(zeta_{2^s m}), with K_j distinguished, and z=zeta_{2^j m}=eta zeta_{2^j}^c, eta primitive of odd order m and c odd. Put alpha=2-z, beta=1-2/z, x=2/z. Their global norms are M (the sign and torsion factor has norm 1). If M=prod p_i^(e_i), put
+v_i=v_2(p_i-1), d=min_i(v_i+v_2(e_i)).
+All v_i>=j+1, since native order 2^j m gives p_i≡1 mod8, hence 2 quadratic residue and order divides (p_i-1)/2. Also d<=P: as m is squarefree, Phi_m(X)=1-mu(m) X+O(X²) (by its product formula), so M≡1+mu(m)B mod B² and v_2(M-1)=P; LTE gives d<=P. Thus this d is sensitive to v_2(e_i) just as in the pure Fermat-seed statement.
+
+The exact norm conclusions of that statement all persist:
+* In K_s/K_j, alpha^A and beta^A are global norms iff w=v_2(A)>=max(0,s-d).
+* In T_s=K_s(x^(1/2^s))/K_j for s>=j+1, the same criterion holds.
+* In E_{s,a}=K_s(2^(1/2^a))/K_j, 1<=a<=s, S=max(s,a+j), the criterion is w>=max(0,S-d).
+* The torsion z is globally a norm in all these extensions, hence alpha has the same exact criterion as beta.
+
+Proof changes relative to the pure Fermat-seed manuscript are as follows.
+
+At native p_i, splitting in K_j follows from p_i≡1 mod 2^j m, and the selected prime of alpha has z=2 and valuation e_i. The relative cyclotomic residue degree over K_j is 2^max(0,s-v_i), because the odd m component was already in K_j. Likewise x=1 in selected residues, and the untwisted radical residue degrees are unchanged (the order of 2 now has odd part m but still 2-adic valuation j). This proves the same necessary native thresholds.
+
+At every prime2 the completion of K_s is U Q2(zeta_{2^s}), with fixed unramified U=Q2(eta) of degree f=ord_m2. The relative cyclotomic degree over K_j remains 2^(s-j) at every such place. For a given embedding into the completion, the local norm of beta to U is
+N_{K_j,v/U} beta=1+B eta^{-P}
+by the cyclotomic norm over the primitive 2^j-root conjugates (c odd). Consequently N_{K_j,v/Q2} beta≡1 mod2^P, regardless of whether its valuation above P is higher at an individual place. The same holds for alpha: N of its torsion factor -z to U is a root of odd order in U, and its further norm to Q2 is 1 (Q2 has no nontrivial odd roots of unity). Thus at each prime2 the threshold w>=max(0,s-P) suffices for cyclotomic norms by local reciprocity, and is dominated by the native condition d<=P.
+
+Both global and local 2 are square but not fourth in the base K_s for s>=3, by the earlier non-Galois quartic argument: adjoining U still gives an abelian extension of Q2. The same non-fourth-power argument holds for x=2/z, since its odd-order root-of-unity part admits all iterated square roots in U, and the dyadic part admits a fourth root in a larger abelian cyclotomic field. For s>=j+1 the square root a_0=sqrt2/(eta^(1/2) zeta_{2^(j+1)}^c) is in K_s. Hence all radical degrees and global/local degree equality remain as before. Each decomposition group over a prime2 of K_j is the full Galois group, so HNP for T and E holds by Tate. (This does not claim there is only one prime2 in K_j over Q; each base prime has full decomposition group in the relative extension.)
+
+The twisted group and commutator computation is unchanged: cyclotomic generator tau fixes eta and sqrt2, flips zeta_{2^(j+1)}^c, and lifts via gamma→ζ_{2^s}gamma. Maximal abelian local subfield K_s(delta) where delta^(2^j)=a_0, delta^(2^(j+1))=x. The field K_j(delta) contains the next dyadic cyclotomic subfield because a_0 yields zeta_{2^(j+1)}^c and c is odd, and has degree 2^j over it by the same non-square argument. Thus it is abelian and N_{K_j(delta)/K_j}(1-delta)=1-x=beta, in every completion. Local Artin of beta^A kills this field, and kills K_s as above for w>=max(0,s-P). Local norm limitation gives sufficiency at2. Other places are unramified, so HNP and the native valuation criterion complete T. Untwisted E is a subfield of T_S exactly as before: the extra odd root factor in taking the radical power is in the base, and T_S contains the required dyadic root zeta_{2^(j+a)}. Thus norm transitivity gives beta sufficiency at matching native degree.
+
+For torsion, eta is always a global norm directly from a base eta-power, since all relative degrees are powers of2. For the dyadic zeta_{2^j}, its rational local norm is 1. In the maximal abelian subfields above, its only remaining Hilbert-pairing component is with a 2^k-th root of sqrt2, k<=j. By skew-symmetry (sqrt2,zeta_{2^j})_{2^k} is trivial, because the rational local norm of sqrt2 is 2^(f 2^(j-2)), a pure uniformizer power, acting trivially on all dyadic cyclotomic roots. Any odd roots introduced in delta's representation are themselves in U and fixed by local Artin; the dyadic cyclotomic root factors are also fixed. Thus z is a local norm everywhere, and HNP gives global norm in T and E (cyclic HNP for K_s). This finishes alpha as well.
+
+Scope: if the sole square owner has the unique smallest unweighted v_i=lambda and exactly e=2, its norm threshold shifts by one, so this is an explicitly valuation-sensitive global theorem on actual fixed 2^n+1 prime-rank rows. For lambda+1<P, weighted-depth cancellation forces an odd number of ordinary companions at v_i=lambda+1, as in the Fermat-seed scope. No theorem forces such a singleton owner to have unique minimal depth; no contradiction to all rows having square owners.
