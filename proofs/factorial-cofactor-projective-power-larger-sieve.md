@@ -174,3 +174,46 @@ On the restricted bank ell>L and w polylogarithmic (or fixed R), the relative er
 and Section 3 gives A_sieve >= (K beta-o(1))log X. The rest of the larger sieve and actual physical row transfer is identical, now with the condition K beta>C yielding (8). This proof demonstrates why the additional odd geometric root hypothesis is important: if the rational ratio is a square up to a monomial and scalar, the mixed character sums can be of main-term size on some power subgroups, and the unrestricted J=2 bound rather than (8) is the valid general assertion.
 
 A minor extension handles the monomial parity special case directly. If s g/f=lambda T R(T)^2 over Q(T), with lambda a nonzero rational and R nonzero rational function, and w is odd, then gcd(w,ell-1) is odd. Thus H_ell contains equally many squares and nonsquares at each good odd prime ell, since the restriction of the quadratic character is nonprincipal (the subgroup has even order). The squareclass identity is equivalently sfg=lambda T (f R)^2. It reduces at good primes outside the same content, leading, constant, discriminant and resultant bank (the square part can be written using the reduced primitive factors, and lambda's squareclass is determined by their contents). Away from the O_d(1) zeros/poles of the reduced square part, the summand chi(sfg) equals chi(lambda t), giving the same O_d(1) sum over H_ell and hence the improved threshold (8) for these odd exponents. For even w no such balance is automatic. All scope and menu restrictions of the theorem still apply.
+
+
+## 7. Geometrically generic bivariate Kummer refinement
+
+Use the theorem above, including all its menu, polynomial-height, specialization and actual-row hypotheses. Its numerical threshold can be improved from K>JC/(1/3-eta) to **K>C/(1/3-eta)** for general bivariate pairs (not merely the independent-of-p case) under these additional geometric hypotheses on P(U,T)=U^2 f-sg:
+
+1. P is absolutely irreducible over Q, depends on both U,T, and has its stated bounded total degree.
+2. At least one of the polynomials P(U,0) and the degree-D leading coefficient in T (where D=max(deg_T f,deg_T g) as in the base theorem) has a simple geometric root in U (so it is nonzero and nonconstant).
+
+The earlier no-common-projective-zero condition is retained. In particular the degree-D coefficient of P in T is nonzero, even if one uses the first alternative in 2. These hypotheses mean that T has a simple zero or simple pole on the normalized geometric curve, in a form that is easy to preserve uniformly in characteristic.
+
+## Uniform good reduction
+
+For bounded total degree, Noether's irreducibility forms are finitely many integer polynomials in the coefficient vector of P, with degrees and integer coefficients depending only on that total degree and number of variables. They vanish simultaneously exactly when the polynomial becomes geometrically reducible or drops in degree. A primary source is E. Kaltofen, [“Effective Noether irreducibility forms and applications”](https://kaltofen.math.ncsu.edu/bibliography/95/Ka95_jcss.pdf), *J. Comput. System Sci.* 50 (1995), 274–295, Theorem 7 (PDF page 25; introduction PDF page 2 explicitly identifies the characteristic-independent forms). For a geometrically irreducible polynomial of actual total degree d_0, choose a form nonzero on its coefficients; this integer value is of logarithmic size O(log X) because d_0 and the coefficient-height exponent are bounded. Outside its prime support the polynomial's reduction is absolutely irreducible of the same degree. If total degree varies, choose forms for the actual degree, which belongs to a fixed finite set. For degree one, reduction is ensured by retaining any nonzero leading linear coefficient; no Noether form needed. Also retain the actual degree in T by excluding primes dividing one nonzero coefficient of its leading-in-T polynomial.
+
+For the simple-root condition, choose one primitive irreducible integer factor of multiplicity exactly one in the nonzero polynomial P(U,0) (or the leading-in-T polynomial in the second alternative). It has bounded degree and polynomial coefficient height by the elementary Mahler measure bound for fixed-degree factors, as in the published Weil addendum. Exclude primes dividing the content, leading coefficients, discriminant of the chosen factor, and resultants with the other distinct factors. The total logarithmic size of these exceptional integers is O(log X). For each remaining prime the chosen factor reduces to a nonconstant separable polynomial with no root in common with the others, so there exists a simple root over the algebraic closure of F_ell. In the first alternative, at a point (u_0,0) with simple root u_0 the U-derivative of the reduced P is nonzero, hence the plane curve is smooth there and T is a local parameter. In the second alternative use P^*(U,W)=W^D P(U,1/W). This remains geometrically irreducible after reduction (inversion identifies the domain localized at W, and W is not a factor because the degree-D coefficient is retained); at (u_0,0) the U-derivative is nonzero and W=1/T is a local parameter. Thus T or 1/T has valuation exactly one in the function field of the reduced geometric curve.
+
+Combine these exceptional-prime integers with the earlier homogeneous-coefficient Bézout certificate. The resulting total bad support weight is O(log X) uniformly in the moving menu; deletion for primes ell>L=exp(sqrt(log X)) costs o(1) in the weighted sieve exactly as before.
+
+## Kummer pullback is absolutely irreducible
+
+At a good prime ell, let k=algebraic closure of F_ell, A=k[U,T]/(Pbar), and K_0=Frac(A), a function field of one variable. Let h=gcd(w,ell-1) where w=r or fixed divisor R as in the base theorem. In the first simple-root alternative, T has valuation one in a discrete valuation ring of K_0. Then Y^h-T is Eisenstein there, hence irreducible over K_0 (for h=1 this is immediate). In the second alternative, the reciprocal polynomial Y'^h-1/T is Eisenstein at the simple pole. Since reciprocation preserves irreducibility and T is nonzero in K_0, the original polynomial is irreducible as well. Thus A[Y]/(Y^h-T) embeds into the field K_0[Y]/(Y^h-T) because the polynomial is monic, and is a domain. It identifies exactly with k[U,Y]/(Pbar(U,Y^h)). This proves that Pbar(U,Y^h) is absolutely irreducible. The key is not merely that the generic P is irreducible: the simple-zero or pole condition forces the Kummer extension to have full degree h.
+
+## Improved point-count residue bound
+
+Write H_ell for the subgroup of wth powers in F_ell^*, equivalently hth powers, of index h. Every t in H_ell has exactly h preimages y in F_ell^* under y↦y^h. The absolutely irreducible affine plane curve Pbar(U,Y^h)=0 has total degree at most J+d h. Its projective closure is geometrically irreducible. The ordinary arithmetic genus formula for a plane curve and the singular-curve Weil bound of Aubry–Perret give
+
+    #projective points <= ell+1+2 pi_ar sqrt(ell),
+    pi_ar=(D'-1)(D'-2)/2,  D'<=J+dh.
+
+A primary reference is Y. Aubry and M. Perret, [“Coverings of singular curves over finite fields”](https://www.i2m.univ-amu.fr/perso/yves.aubry/ManuscriptaMathematica1995.pdf), opening paragraph p. 2, recalling their proved extension of Weil from geometric to arithmetic genus; see also “A Weil theorem for singular curves,” Arithmetic, Geometry and Coding Theory (Luminy 1993), 1996, Cor. 2.4. Consequently the number of affine pairs (u,t) with t in H_ell on Pbar(U,t)=0 is bounded by
+
+    #points on Pbar(U,Y^h)=0 with y!=0 / h
+        <= (ell+1+O((J+dh)^2 sqrt(ell)))/h.
+
+Each allowed residue u is counted by at least one such pair unless it arises at the projective endpoints t=0 or infinity. The base no-common-projective-zero property bounds those contributions by 2J. Therefore
+
+    nu_ell <= ell/h + O((J+dh)^2 sqrt(ell)/h + J + 1).
+
+The relative correction is O((J+dh)^2/sqrt(ell)+Jh/ell), uniformly o(1) since in the variable-exponent version h<=w<=polylog X by the earlier endpoint-free cap, and in the fixed-divisor version h<=R is fixed. We have thus replaced the base bound J ell/h by (1+o(1))ell/h for the bivariate generic family.
+
+The rest of the published sieve is verbatim: reciprocal-class sum >=(K beta-o(1))log X via gcd divisor identity and SW (fixed AP theorem for fixed R), larger sieve in p for K beta>C, candidate p≪X^beta/log X per pair and exponent, and actual factorial residue row fibre O(X^(2/3)). With O(X^eta) menu pairs and at most polylog exponents, rows O(X^(2/3+eta+beta+o(1)))=o(X) for C/K<beta<1/3-eta. This gives the advertised sharpened threshold for generic bivariate families, independently of their U-degree J. No general cofactor has been shown to obey the representation or the two geometric conditions, so this remains a partial structured-owner restriction.
+
