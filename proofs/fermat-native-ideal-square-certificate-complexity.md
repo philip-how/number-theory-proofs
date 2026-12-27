@@ -133,8 +133,47 @@ For \(A\), use \(A=(\alpha-\alpha^2B)/p^h\) and the mean-square norm triangle in
 \]
 This proves the lower bound \(M(A)\gg r\). For a simultaneous upper-bound certificate, start with any (1) and in the integral \(U\)-basis of every coefficient \(c_j\) replace each coordinate by its least absolute residue modulo the rational integer \(p^h\). This changes \(B\) by an element of \(p^h\mathcal O_K\), preserving \(\alpha^2B\equiv\alpha\bmod p^h\mathcal O_K\), and thus the new \(A\) is still integral. The new coefficients have \(M_F(c_j)\le\varphi p^{2h}/4\), and (6) gives \(M(B)\le r^2\varphi p^{2h}/(4(r-1))\); the displayed upper triangle inequality gives \(M(A)\ll_C r\). This proves the sharp two-factor scale in (3). No upper height assumption has been imposed on the original certificate.
 
-## 5. Exact finite verification
+## 5. Short runs in the actual numerator of a certificate
 
-The [exact JavaScript checker](../checks/fermat-native-ideal-square-certificate-check.js) verifies the Fourier pseudoinverse, all-CRT orientations, marker coefficients and exact integral coefficient division in 36 diagnostic cases with \(C\in\{2,4,8,16,32\}\). It checks 196 orientations, 1524 coefficient formula entries, 2886 marker and recurrence entries, 374 collision-difference counts, 1488 rootwise certificate congruences and 1684 genuine integral coefficient divisions. The cases include ordinary base-two depth-one examples (testing the local pseudo-inverse only), moving Teichmüller bases of exact depth two, and the known genuine Wieferich prime \(1093\) at the literal derived bases \(2^7,2^{13}\), whose orders have odd prime parts \(13,7\) respectively. The derived-base cases check the corresponding local modular formulas with \(2\) replaced by that base; they do not claim previously unknown native base-two prime-rank W primes. The polynomial-height asymptotic and block bounds above follow from the proof, not from the finite checks.
+There is a separate elementary restriction on the numerator \(A\) of (1). As already noted it is a unit at \(\mathfrak P\). At every other prime ideal \(\mathfrak Q\) dividing \(\alpha\), the rational prime \(p\) is a unit (there are no other primes over \(p\) dividing \(\alpha\)), so (1) gives \(v_\mathfrak Q(A)\ge v_\mathfrak Q(\alpha)\). These properties are unchanged on multiplying \(A\) by any root of unity.
+
+Keep \(C\) fixed and \(r\) sufficiently large that \(r\nmid |N_{F/\mathbb Q}(2-U)|\). If \(\mathfrak Q\) divides \(\alpha\), its contraction \(\mathfrak b\) in \(F\) then has residue characteristic different from \(r\): at \(r\), the \(r\)-th cyclotomic polynomial has only the root 1 on reduction, so \(\alpha=0\) there would require \(2-U=0\). At any prime \(\mathfrak b\) actually below a factor of \(\alpha\), the reduction of \(a=2/U\) is a simple root of \(\Phi_r(X)\) since \(r\) is prime to the residue characteristic. It therefore defines a unique prime \(\mathfrak Q\) above \(\mathfrak b\) dividing \(\alpha\), with relative ramification and residue degree one (Hensel lift of the simple linear factor). In particular
+\[
+     v_\mathfrak b(N_{K/F}\alpha)=v_\mathfrak Q(\alpha).
+\]
+For any polynomial \(f(X)\in\mathcal O_F[X]\) representing \(A\) or a root-of-unity multiple of \(A\) of the form \(\zeta^j A\), the evaluation \(f(a)-f(\zeta)\) is divisible by \(a-\zeta=\alpha/U\). Consequently at every such \(\mathfrak b\ne\mathfrak q\),
+\(v_\mathfrak b(f(a))\ge v_\mathfrak b(N_{K/F}\alpha)\), while \(f(a)\ne0\) because its image at the owning \(\mathfrak P\) is a unit. Therefore the nonzero norm satisfies
+\[
+      |N_{F/\mathbb Q} f(a)|
+       \ \ge\ |N_{K/\mathbb Q}\alpha|/p^h.                 \tag{14}
+\]
+As \(N_{K/F}\alpha=(2^r-U^r)/(2-U)\), its absolute norm has base-two logarithm \(\varphi r+O_C(1)\), uniformly in the dyadic color's primitive-root orientation.
+
+Write \(A=\sum_{j=0}^{r-1}d_j\zeta^j\), \(d_j\in\mathcal O_F\), with any coefficient representative. Suppose a cyclic block of \(L\ge1\) consecutive coefficients is constant, of value \(z\). Subtract \(z\) from every coefficient (which leaves \(A\) unchanged), then rotate the zero block into the end of the list (which multiplies \(A\) by a root of unity). The resulting polynomial \(f\) has degree at most \(r-L-1\). For \(\mu_A=r^{-1}\sum_j d_j\), its coefficient square mass is
+\[
+ \sum_j M_F(d_j-z)
+   =\sum_j M_F(d_j-\mu_A)+r M_F(z-\mu_A)
+   \le (1+r/L)M_K(A),
+\]
+using (6) with \(A\) in place of \(B\) and the \(L\)-fold contribution of \(z-\mu_A\) in that variance. In each embedding, \(|a|=2\), and Cauchy--Schwarz now bounds the polynomial evaluation by
+\[
+ |\sigma f(a)|
+ \le 2^{r-L}\left(\frac{\varphi(1+r/L)M_K(A)}{3}\right)^{1/2}.
+\]
+Here the sum of the squared powers of 2 is at most \(4^{r-L}/3\); the coefficient squared mass in one embedding is at most \(\varphi\) times its mean over embeddings. Taking the norm, comparing with (14), and taking base-two logarithms gives
+\[
+ \boxed{\displaystyle
+ L\le \frac{h\log_2p}{\varphi}
+          +\frac12\log_2\left(\frac{\varphi(1+r/L)M_K(A)}{3}\right)
+          +O_C(1).}                                        \tag{15}
+\]
+This bound is invariant under adding a constant to all the coefficients, and it controls cyclic as well as noncyclic runs. In particular for the height-optimal certificates of §4, \(M_K(A)\ll_C r\), and under polynomial owner height and bounded depth, every run of equal coefficients has length \(O_{C,D_0,H_0}(\log r)\).
+
+More generally let a fixed \(R(X)\in\mathcal O_F[X]\) satisfy \(R(2/U)\ne0\), and replace \(A\) by \(R(\zeta)A\). For \(p>|N_{F/\mathbb Q}R(2/U)|\), that factor is a unit at the owning prime, so the argument establishing (14) is unchanged. Its mean-square height is at most \((\max_\sigma \sum_j|\sigma R_j|)^2 M_K(A)\), where \(R_j\) are its coefficients. Thus (15), with this bounded factor in the height, also controls constant runs in the coefficients obtained by cyclic convolution with \(R\). For example, taking \(R=1-X^k\) (any fixed \(k\ge1\)) rules out long runs satisfying the exact \(k\)-step repetition, and taking \(R=(1-X)^k\) rules out long runs of an exact degree-\(<k\) polynomial recurrence, for height-optimal certificates at polynomial owner height and bounded depth. This is a genuine restriction on the actual integral numerator, even though its mean-square height is only of order \(r\). It does not assert that no such numerator or certificate exists.
+
+
+## 6. Exact finite verification
+
+The [exact JavaScript checker](../checks/fermat-native-ideal-square-certificate-check.js) verifies the Fourier pseudoinverse, all-CRT orientations, marker coefficients and exact integral coefficient division in 36 diagnostic cases with \(C\in\{2,4,8,16,32\}\). It checks 196 orientations, 1524 coefficient formula entries, 2886 marker and recurrence entries, 374 collision-difference counts, 1488 rootwise certificate congruences and 1684 genuine integral coefficient divisions, and 396 exact numerator norm-divisibility identities across cyclic rotations and filters (1-X), ((1-X)^2) (three ramified-prime diagnostics explicitly omitted from the latter tests). The cases include ordinary base-two depth-one examples (testing the local pseudo-inverse only), moving Teichmüller bases of exact depth two, and the known genuine Wieferich prime \(1093\) at the literal derived bases \(2^7,2^{13}\), whose orders have odd prime parts \(13,7\) respectively. The derived-base cases check the corresponding local modular formulas with \(2\) replaced by that base; they do not claim previously unknown native base-two prime-rank W primes. The polynomial-height asymptotic and block bounds above follow from the proof, not from the finite checks.
 
 The genuine depth-\(h\) certificate complexity is direct at each native singleton owner, including nonprincipal ideals; it does not forbid the integral certificates themselves. The fixed-shift cases of Erdős #1102 remain open.
