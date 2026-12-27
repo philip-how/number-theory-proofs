@@ -85,3 +85,23 @@ In particular the group of relative norm-one units in \(\mathcal R\) has rank on
 R_{\rm rel}\ge \tfrac12\log F-\log z-O(1). \tag{5}
 \]
 This gives an elementary relative-unit regulator floor specific to an actual square owner. It also constrains any principal relation between the two oriented primes that has small \(|h|\): its relative norm-one generator cannot have small archimedean logarithm. If such a principal relation has nontrivial relative unit norm, taking the element divided by its relative conjugate gives relative norm one and twice the oriented exponent, so (4) also applies to that doubled relation. No upper bound for the relative regulator, or exact relative class order of \([\mathfrak P_+/\mathfrak P_-]\), is deduced. These missing bounds prevent this quartic lift from excluding an actual prime-square owner.
+
+## 4. Sharper relative trace gap
+
+In §3 retain \(\zeta\ne\pm1\), \(N_{E/K}\zeta=1\), and \((\zeta)=\mathfrak P_+^h\mathfrak P_-^{-h}\). The stronger uniform bound is
+\[
+\big|\log|\zeta|\big|\ge \log F-2\log z-|h|\log2-O(1)
+\tag{6}
+\]
+at either real embedding of \(E\). In particular \(R_{\rm rel}\ge \log F-2\log z-O(1)\), improving (5).
+
+Indeed write \(H=|h|\) and \(2^H\zeta=a+b\gamma\) as before, with \(b\ne0\). Set \(d=2a-zb\in\mathcal O\), so
+\[
+2^{H+1}\zeta=d+b\mu,\quad d^2+\lambda b^2=4\cdot 2^{2H},\quad
+d=2^H(\zeta+\zeta^{-1}).
+\]
+The element \(d\) is nonrational: otherwise \(\lambda b^2\) would be a nonzero rational number by the norm equation, whereas its quadratic norm is \(-3N_K(b)^2<0\), impossible for a rational number. At the larger base embedding, over which the quartic is complex, \(|d_1|\le2^{H+1}\). The nonrational difference floor in \(\mathcal O\) is \(|d_1-d_2|\ge\sqrt\delta\asymp F/z^2\). If \(2^{H+1}\ge\sqrt\delta/2\), (6) is vacuous with a sufficiently large absolute constant. Otherwise \(|d_2|\ge\sqrt\delta/2\), so at the real places
+\[
+|\zeta+\zeta^{-1}|=2^{-|h|}|d_2|\gg F/(z^2 2^{|h|}).
+\]
+For a nonzero real \(\zeta\), the absolute sum is \(2\cosh(\log|\zeta|)\le2e^{|\log|\zeta||}\), regardless of sign. This yields (6), including the vacuous case. Taking \(h=0\) gives the relative regulator bound. No relative-unit upper bound is asserted.
