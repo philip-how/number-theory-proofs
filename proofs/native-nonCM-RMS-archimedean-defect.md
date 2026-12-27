@@ -104,3 +104,37 @@ Finally for a signed principalization relation form q=β bar γ/γ as in the abs
 ## 6. Scope
 
 The core F is fixed, and the cutoff on N depends on its degree, trace-denominator and coefficient representation constants. We do not show that a principalizing field has a generator of sufficiently small RMS archimedean distortion. In particular this is not a proof of nonprincipalization for arbitrary non-CM cores in the pure low-depth cases where the simpler norm argument allows a denominator; it instead measures the obstruction every such principalizing generator would have to overcome. The mixed-support case already has a stronger norm-only impossibility for every fixed F as N grows. The result is a precise extension of native norm lifting beyond CM and a limitation on balanced low-house certificates. No priority claim is made.
+
+
+## 7. Quantitative moving non-CM cores
+
+Combining the preceding mean-square argument with the [quantitative moving-core trace basis](native-quantitative-moving-CM-core-rigidity.md) and the direct algebraic-coefficient budget of [the companion torsion note](native-CJ-torsion-budget.md), §5, gives a uniform version allowing F to vary with N, without any CM hypothesis.
+
+Let F/Q be a finite Galois field, A=F∩Q^ab, r=[F:A], D=[F:Q], Δ=|disc(F)|. As before q is integral in FQ^ab and satisfies q bar q=β bar β, k≥1, H=√M(q). For fixed 0<ε<1, suppose
+
+2 log H + 2r log Δ + 10r log(2r) ≤ (1−ε) log log N.       (7)
+
+Then the exact integer fixed-K-limb profile of §1 holds uniformly for sufficiently large N in these varying data.
+
+Indeed the quantitative small-integral-vector and relative trace-denominator estimates from the cited moving-core proof do not use CM up to the point of bounding house(q). They give an A-basis e_j of house ≤√Δ, d=det of its relative trace matrix, and
+
+house(d e_j*)≤r! r^r Δ^{r−1/2},  d e_j* integral,   B_F=|Norm_{A/Q} d|≤ r^{2D} Δ^D.
+
+For q=Σ(e_j/d)a_j with a_j the relative traces of d e_j* q, use mean-square Cauchy–Schwarz in place of house: √M(a_j)≤ r house(d e_j*) H. Loxton's mean-square bound consequently gives, with any fixed η>0, a root representation of length S with
+
+log S ≤ 2(1+η) log H + 2(1+η) r log Δ
+    + (4(1+η)r+2(1+η)+1) log(2r) + O_η(1).
+
+The coefficients lie in F and e_j/d becomes integral after multiplication by d. The direct Dvornicich–Zannier lift therefore uses at most S+k generators, original term count L≤S²+3^k, and
+
+log exp(T)≪ a+sqrt(a L log(2+a L))+(S+k)log(4+2k),   a=[A:Q].
+
+As in §2, independently of CM, H≥(sqrt 2)^k, hence k=O(log H) and 3^{k/2}≤H^{log3/log2}<H². Choosing η small depending only on ε, (7) gives S≪(log N)^{1−ε/2} and the same upper bound (or better) on 3^{k/2}. Minkowski gives a≤D=O(log(2Δ))=O(log log N). Thus the torsion bound is o(log N) uniformly and all anchors remain nontorsion.
+
+The higher-radical denominator bound in §3 now gives g≤2D, and their common refinement G divides lcm(1,...,2D). Chebyshev's prime-power estimate gives log G=O(D)=O(log log N). Also log B_F=O((log log N)²)=o(log N), exactly as in the moving-core proof. Therefore all high native p>N avoid 2G B_F, both the higher limb support coincidence and the scalar-content denominator. The UFD comparison uses dQ integral in place of DQ integral, so the scalar is a unit away from rational primes dividing B_F (the same is true for bar d by invariance of absolute norm). Conjugation is an automorphism of the normal coefficient field although not necessarily central. The higher-limb descent of §§4–5 is otherwise unchanged.
+
+Consequently, for any violating signed principalization relation in a finite subfield of such a moving FQ^ab, every generator γ has the explicit lower bound
+
+D_2(γ)>3^{−k} Δ^{−r}(2r)^{−5r} (log N)^{(1−ε)/2},
+
+uniformly for the nontrivial range. To see this, if the bound failed then H≤3^k D_2(γ) would give (7), since 2k log3 cancels upon inserting 3^{−k}. This lower bound is of course informative only when its right side is at least 1. For CM E the ratio is identically unit modulus, so D_2=1 and the same condition recovers the moving CM criterion. For arbitrary non-CM E there is no assurance of a small-distortion generator; the result constrains such generators but does not prove nonprincipalization in larger moving fields.
