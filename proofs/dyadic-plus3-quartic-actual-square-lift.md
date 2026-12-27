@@ -1,0 +1,87 @@
+# A quartic order attached to an actual square divisor of an even dyadic shift
+
+This elementary construction uses the [exact quadratic ring-class order theorem](dyadic-actual-projection-exact-ring-class-order.md). It applies specifically to an actual odd square divisor, and the lifted relative discriminant is a fixed prime ideal. It gives two distinct prime orientations over the same split base prime, each with exact order in a natural quartic order. It does not exclude the actual square.
+
+## 1. Quartic order and pure split-two generators
+
+Let \(n\) be even and sufficiently large, \(F=2^n\), and let \(x=z^2\ge9\) be an actual odd square divisor of \(F+3\) with \(x\le F^\eta\) for some fixed \(0<\eta<1/2\). Here \(z\ge3\) is odd (in particular, \(z=p\) for an actual prime-square owner). Put
+\[
+y=(F+3)/x,\quad L=y-x,\quad A=y+x,\quad
+\lambda=(L+\sqrt{L^2+12})/2,\quad \alpha=\lambda+x.
+\]
+Then \(N_K\lambda=-3\), \(N_K\alpha=F\), where \(K=\mathbb Q(\lambda)\). By the exact quadratic order theorem \(t=2\), \(N=n-4\), and \(\kappa=\alpha/4\) is integral of odd trace \(A/4\), norm \(2^N\). The order
+\[
+\mathcal O=\mathbb Z[\kappa],\quad \delta=\operatorname{disc}\mathcal O=(L^2+12)/16=f^2 d_K
+\]
+has odd conductor \(f\), and the oriented split-two prime \(\mathfrak q\) has exact ordinary and narrow order \(N\) in \(\mathcal O\), with \((\kappa)=\mathfrak q^N\). Its fundamental unit is \(\varepsilon=\lambda^2/3\).
+
+Choose \(\mu^2=-\lambda\), and put \(E=K(\mu)\), \(\gamma=(\mu-z)/2\). The extension has degree two over \(K\), since \(N_K(-\lambda)=-3\) cannot be the square of a rational norm. In particular \([E:\mathbb Q]=4\). Its signature is two real places and one complex place: the larger real embedding of \(\lambda\) is positive and the smaller one is negative. The exact relations are
+\[
+\gamma^2+z\gamma=-\kappa,\qquad
+N_{E/K}(\gamma)=N_{E/K}(\gamma+z)=\kappa.
+\]
+Thus \(\gamma\) is integral and
+\[
+\mathcal R=\mathcal O[\gamma]=\mathbb Z[\gamma]
+\]
+is a free rank-two order over \(\mathcal O\), with monic minimal polynomial
+\[
+g(T)=(T^2+zT)^2+(A/4)(T^2+zT)+2^N. \tag{1}
+\]
+Equality of the orders follows from \(\kappa=-\gamma^2-z\gamma\). The degree is four, so (1) is indeed the minimal polynomial.
+
+Modulo 2, since \(z,A/4\) are odd and \(N>0\),
+\[
+g(T)\equiv T(T+1)(T^2+T+1)\bmod2.
+\]
+This is separable. Therefore \(\mathcal R\) is maximal at 2, and 2 has two degree-one primes \(\mathfrak P_+,\mathfrak P_-\) over the high oriented \(\mathfrak q\), and one degree-two prime over the other base prime. The labels \(\mathfrak P_+,\mathfrak P_-\) correspond respectively to \(\gamma\bmod2=0,1\); at both degree-one primes \(\kappa\bmod2=0\), and at the degree-two prime \(\kappa\bmod2=1\).
+
+The relative involution \(\tau\) sends \(\gamma\) to \(-z-\gamma\), exchanging the two high primes. Since \(N_E(\gamma)=N_E(\gamma+z)=2^N\) and \(z\) is odd, both have a unique prime factor above 2, of degree one. Thus
+\[
+(\gamma)=\mathfrak P_+^N,\qquad
+(\gamma+z)=\mathfrak P_-^N
+\tag{2}
+\]
+as invertible ideals of \(\mathcal R\). At primes away from 2 both are units because their rational norm is a pure power of two (multiplication determinant locally invertible).
+
+Each \([\mathfrak P_\pm]\) has **exact ordinary class order \(N\)**. If a power \(\mathfrak P_\pm^h\) is principal with integral generator \(\xi\in\mathcal R\), then \(N_{E/K}\xi\in\mathcal O\) by the free quadratic algebra and its relative conjugation. Its ideal in \(\mathcal O\) is \(\mathfrak q^h\): at 2 this follows from the split high relative place and at every other prime the relative norm is a unit (the generator is a local unit of \(\mathcal R\), and multiplication determinant over \(\mathcal O\) is then a local unit). Thus \(N\mid h\) by the base order theorem, and (2) proves the assertion. The narrow orders are also \(N\): the two real embeddings of \(\gamma\) are \((-z\pm\sqrt{-\bar\lambda})/2<0\) for large \(n\), whereas those of \(\gamma+z\) are both positive. Sign adjustment gives totally positive generators in (2).
+
+The generator difference is exactly \(z\). In particular at \(x=p^2\) it is the actual owner \(p\), and \(\gamma,\gamma+p\) are distinct pure-two generators with the stated exact orders. No assertion about independence of these two ideal classes is made.
+
+## 2. Relative discriminant and exact conductor
+
+The relative discriminant of the basis \(1,\gamma\) over \(\mathcal O\) is
+\[
+z^2-4\kappa=x-\alpha=-\lambda.
+\]
+Its rational norm is \(-3\). Consequently the monogenic quartic order has discriminant \(-3\delta^2\). Over \(O_K\), the order \(O_K[\gamma]\) has the same relative discriminant ideal \((-\lambda)\), which is the unique ramified prime of \(K\) above 3, of exponent one: \(\lambda\) is integral of absolute norm 3, and \(v_3(L^2+12)=1\) since \(3\mid L\). The relative discriminant is a squarefree ideal; by the relative discriminant-index formula this order must therefore be maximal (a proper local integral overorder would remove a nontrivial square ideal from its discriminant). Hence
+\[
+O_E=O_K[\gamma],\qquad \operatorname{disc}(E)=-3d_K^2,\qquad [O_E:\mathcal R]=f^2.
+\tag{3}
+\]
+The conductor of \(\mathcal R=\mathcal O\oplus\mathcal O\gamma\) in \(O_E=O_K\oplus O_K\gamma\) is exactly \(f O_E\). To verify both inclusions, \(fO_E\) is an ideal contained in \(\mathcal R\). Conversely if \(a+b\gamma\) belongs to its conductor, multiplication by every element of \(O_K\subseteq O_E\) gives coefficients in \(\mathcal O\), so \(a,b\in fO_K\), by the defining conductor of \(\mathcal O\). This proves the claim. In particular the quadratic extension \(E/K\) is unramified at every finite prime other than the unique prime at 3. This says nothing about the size of the maximal-order quartic class group.
+
+## 3. An unconditional relative norm-one gap
+
+Let a nontrivial \(\zeta\in E^\times\), \(\zeta\ne\pm1\), have \(N_{E/K}\zeta=1\) and principal fractional ideal in the quartic order
+\[
+(\zeta)=\mathfrak P_+^h\mathfrak P_-^{-h}
+\]
+for an integer \(h\). Then at either real embedding of \(E\),
+\[
+\big|\log|\zeta|\big|\ge
+\tfrac12\log F-\log z-|h|\log2-O(1). \tag{4}
+\]
+If the right side is nonpositive the inequality is vacuous; the constant can be chosen absolute in this family for all sufficiently large labels.
+
+To prove it put \(H=|h|\). Multiplication by \(2^H\) makes the fractional ideal integral, so \(2^H\zeta=a+b\gamma\) with \(a,b\in\mathcal O\). Since relative conjugation fixes the base and \(\gamma-\tau\gamma=\mu\),
+\[
+2^H(\zeta-\zeta^{-1})=b\mu. \tag{5}
+\]
+Here \(b\ne0\) because otherwise \(\zeta\in K\) and its relative norm would force \(\zeta=\pm1\). At the complex embedding (over the larger real embedding of \(K\)) the relative involution is complex conjugation, so the relative norm-one condition gives \(|\zeta|=1\); hence \(|b_1|\le2^{H+1}/\sqrt{\lambda}\ll 2^H z/\sqrt F\). If the latter bound is not less than one, (4) is already trivial with a sufficiently large additive constant. Otherwise this nonzero \(b\) cannot be a rational integer, and since \(b\in\mathcal O\) its base embedding difference is at least \(\sqrt\delta\asymp F/z^2\). Thus at the other base embedding \(|b_2|\ge\sqrt\delta-|b_1|\gg F/z^2\). There \(|\mu_2|=\sqrt{-\bar\lambda}\asymp z/\sqrt F\). Equation (5) gives \(|\zeta_2-\zeta_2^{-1}|\gg\sqrt F/(2^H z)\), and \(\max(|\zeta_2|,|\zeta_2|^{-1})\ge|\zeta_2-\zeta_2^{-1}|/2\), which proves (4). At the other real embedding the relative unit is the reciprocal, giving the same absolute log.
+
+In particular the group of relative norm-one units in \(\mathcal R\) has rank one (the quartic order has unit rank two, the base unit rank one, and the image of the unit norm contains all squares of base units). Its positive absolute real logarithm generator \(R_{\rm rel}\) obeys
+\[
+R_{\rm rel}\ge \tfrac12\log F-\log z-O(1). \tag{5}
+\]
+This gives an elementary relative-unit regulator floor specific to an actual square owner. It also constrains any principal relation between the two oriented primes that has small \(|h|\): its relative norm-one generator cannot have small archimedean logarithm. If such a principal relation has nontrivial relative unit norm, taking the element divided by its relative conjugate gives relative norm one and twice the oriented exponent, so (4) also applies to that doubled relation. No upper bound for the relative regulator, or exact relative class order of \([\mathfrak P_+/\mathfrak P_-]\), is deduced. These missing bounds prevent this quartic lift from excluding an actual prime-square owner.
