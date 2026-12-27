@@ -1,0 +1,181 @@
+# Cross-base reciprocity for unbounded individual prime depths
+
+*AI-assisted proof note. This strengthens the preceding [cross-base eventual-squarefree obstruction](cross-base-reciprocal-squarefree-obstruction.md). It requires neither an eventual squarefree condition nor any uniform bound on valuations, and does not even require bounded valuations at 2. Its conclusion concerns arbitrary recurring prime powers, not the existence of infinitely many wholly squarefree terms of one fixed shift. No remaining Erdős #1102 property P case is claimed solved.*
+
+Fix positive integers a,b≥2, with no coprimality hypothesis, and ε∈{−1,+1}. For an odd prime p∤x put
+
+    d_x(p)=ord_p(x),    s_x(p)=v_p(x^{p−1}−1)≥1.
+
+An **unbounded contact prime** for x^n+εy is an odd p∤x for which, for every h≥1, there are infinitely many positive n with p^h|x^n+εy. Equivalently there is a contact modulo p^h for every h (periodicity supplies infinitely many positive n at each depth). Such a prime necessarily does not divide y.
+
+**Theorem 1.** If a^n+εb has no unbounded contact prime, then b^m+εa has infinitely many distinct odd unbounded contact primes p∤ab with
+
+    s_a(p)>s_b(p).
+
+Each can attain every exact depth h≥s_b(p) on an infinite arithmetic progression of positive reciprocal exponents m. In particular, at least one of the two reciprocal families has an odd unbounded contact prime. If one lacks all such primes, the other has infinitely many distinct ones.
+
+The absence assumption is a condition prime by prime. The bound on valuations at one prime may depend arbitrarily on that prime; there is no hypothesis of any common bound. The prime 2 is excluded from the assumption as well as the conclusion. Ordinary eventual k-freeness for any fixed k≥2 implies this absence assumption, and in that case the selected reciprocal primes all have 1≤s_b(p)<k. Thus the two reciprocal families cannot both be eventually power-free at any two fixed exponents, even if those exponents differ.
+
+## 1. Exact local principal-depth inequality
+
+We use the standard odd-prime lifting formula
+
+    ord_{p^h}(x)=d_x(p) p^{max(h−s_x(p),0)}.
+
+Indeed p does not divide (p−1)/d_x(p), so s_x(p)=v_p(x^{d_x(p)}−1) by LTE. The order formula follows by applying LTE again to multiples of d_x(p). Units modulo p^h form a cyclic group for odd p.
+
+If a tame contact a^n≡−εb mod p exists, then d_{−εb}(p)|d_a(p) and s_{−εb}(p)=s_b(p). If s_b(p)≥s_a(p), the order of −εb modulo p^h divides the order of a modulo p^h for **every** h, by the lifting formula. Cyclicity then supplies a contact a^n≡−εb mod p^h at every depth, contradicting the absence assumption. Consequently every odd tame contact in the original family has
+
+    s_b(p)<s_a(p).                                      (1)
+
+Moreover its exact valuation is s_b(p), independently of the exponent in the tame class. To see this, compare (a^n)^{p−1} and b^{p−1}. The first is 1 mod p^{s_a}, the second differs from 1 at exact depth s_b. Since a^n≡−εb mod p and −ε disappears when raised to p−1, the derivative of the (p−1)-power map is a unit at this residue; equivalently use the factorization of the difference of powers. Hence
+
+    v_p(a^n+εb)=v_p(a^{n(p−1)}−b^{p−1})=s_b(p).
+
+Consider the inverse rows F_r=b a^r+ε for every positive integer r. They are positive and coprime to ab. If odd p|F_r, then a^{−r}≡−εb mod p, a tame original contact. Thus (1) holds, and by the same comparison (now (b a^r)^{p−1}−1),
+
+    v_p(F_r)=s_b(p).                                    (2)
+
+This exact depth depends on p and not on the row. If the original family is eventually k-free, or eventually k-free at all primes p∤a, then no p^k can divide any F_r, since such a contact transfers to n≡−r mod ord_{p^k}(a) and recurs arbitrarily late. In that special case s_b(p)≤k−1 in (2).
+
+Conversely, suppose p satisfying (1) has a reciprocal tame contact b^m≡−εa mod p. The order divisibility proof with bases exchanged applies because s_a>s_b; this contact lifts to every depth. At depth h≥s_b the lifted order of b increases by a factor p from h to h+1. Exactly one of the p exponent classes above a contact class hits the next depth; the other p−1 have exact valuation h. Such classes contain infinitely many positive exponents. This proves the asserted high-depth recurrence whenever the reciprocal tame condition holds.
+
+## 2. Main finiteness contradiction without a uniform depth bound
+
+Let S consist of all odd primes p∤ab with s_b(p)<s_a(p) and a reciprocal tame contact. We prove S infinite. Suppose otherwise.
+
+Take an odd prime r and an odd factor p|F_r. Write d=d_a(p). If r∤d there exists an odd inverse m of −r modulo d (if d even, all inverses are odd; if d odd, adjust its parity). Since b≡−ε a^{−r} mod p, it follows that b^m≡−εa mod p. Thus p∈S. Every odd factor outside S must satisfy r|d|(p−1), so it is 1 mod r.
+
+The factor of F_r supported on odd primes in S is bounded independently of r by the fixed product ∏_{p∈S}p^{s_b(p)}, using (2). There is no assumption that these s_b(p) have a common bound over all primes: this product is finite precisely because S is assumed finite. The factor at 2 need not be bounded over all prime r either. We deal with it by fixing suitable reduced congruence classes.
+
+Put A=ab+ε≥3. For any fixed positive odd r_0, and any fixed modulus D with gcd(r_0,D)=1, choose K so that v_2(F_{r_0})<K. If ab is odd, a is an odd unit and a^r modulo 2^K is determined by r mod 2^K. Thus for all r≡r_0 mod lcm(D,2^K), v_2(F_r)=v_2(F_{r_0}). If ab is even then all F_r are odd and this stabilization is automatic. The congruence class is reduced, because r_0 is odd and prime to D. Dirichlet gives infinitely many arbitrarily large primes r in the class.
+
+On this class include the full even part of F_r with its S-supported part, forming
+
+    A_r=2^{v_2(F_{r_0})} ⋅ ∏_{p∈S, p|F_r} p^{s_b(p)}.
+
+It is positive and bounded in the chosen class. Since all remaining factors are 1 mod r, Fermat's little theorem gives
+
+    A_r≡F_r≡A (mod r).
+
+Therefore for every sufficiently large prime r in the chosen class,
+
+    A_r=A.                                               (3)
+
+The choice of class and r_0 was arbitrary subject to the preceding coprimality conditions.
+
+### Every odd prime factor of A has order at most two
+
+Let p be any odd prime divisor of A, and let d=d_a(p). For every reduced residue z mod d, choose a positive odd integer r_0≡z mod d (if d is odd, choose the representative odd). Apply the stabilization argument with D=d and this r_0. Equality (3) implies p|F_r for all sufficiently large primes in the resulting class, since p divides A. In particular p lies in S, and its valuation in A equals s_b(p) by (2). Since p|F_1=A as well, p|F_r is equivalent to a^{r−1}≡1 mod p. Hence z must be 1 mod d. Thus every reduced residue class mod d is the identity, giving d=1 or 2.
+
+Using (1) and the exact valuation in A, this yields
+
+    p^{v_p(A)+1} | a²−1                                (p odd, p|A).   (4)
+
+### The extra 2-adic factor
+
+If ab is even, A is odd and no further argument is needed. If ab is odd, put t=v_2(A)=v_2(F_1)≥1. Apply the stabilization argument separately at r_0=3 (with D=1). Equality (3) forces v_2(F_3)=t, since its left side has exactly the stabilized even exponent. Both F_3 and F_1 then have exact valuation t, so their difference is divisible by 2^{t+1}. The exact identity
+
+    F_3−F_1=ab(a²−1)
+
+with ab odd shows
+
+    2^{t+1} | a²−1.                                    (5)
+
+This step does not assume any bound on v_2(F_r) over arbitrary r.
+
+### Contradiction
+
+Multiplying (4) and (5) over the distinct primes of A gives
+
+    A rad(A) | a²−1.
+
+In particular a²≡1 and ab≡−ε mod A, which imply b≡−εa mod A. If ε=+1 this requires ab+1|a+b, impossible since a,b≥2 give ab+1>a+b. If ε=−1 it requires ab−1|a−b. Since ab−1>|a−b|, we must have a=b. But then A=a²−1>1, so the extra factor rad(A) in the divisibility is impossible. Thus S is infinite.
+
+This proves Theorem 1, including the minus-sign diagonal a=b and all common-factor cases. No distribution assumption about Wieferich primes, Artin membership, or the wild phases occurs.
+
+## 3. A uniform avoidance class and nested exact-depth banks
+
+The preceding contradiction also identifies a fixed reduced class of prime r in which any finite S-supported product cannot equal A, even without assuming S finite.
+
+For each odd p|A=F_1, (1)–(2) hold. Either there is such a p_0 with d_0=d_a(p_0)>2, or v_2(F_3)≠v_2(F_1). Indeed if neither occurs then (4)–(5) follow directly, yielding the same impossible divisibility.
+
+In the first case choose a positive odd r_0≡−1 mod d_0, reduced modulo d_0, and stabilize the even valuation by adjoining 2^K with K>v_2(F_{r_0}). Write D_0=lcm(d_0,2^K), and retain the class r≡r_0 mod D_0. Then p_0 never divides F_r there, because p_0|F_1 and r is not 1 mod d_0. In the second case take r_0=3 and D_0=2^K, K>v_2(F_3), so every row has even valuation different from that of A. In either case the class is reduced, its even valuation is fixed, and for every r in that class the integer supported on any subset of odd factors of F_r together with its even part cannot equal A.
+
+Now let r be a sufficiently large prime in this class or any reduced refinement of it. Define the actual reciprocal contact factors
+
+    V_r = ∏_{p odd, p|F_r, r∤d_a(p)} p^{s_b(p)}.
+
+Every factor p lies in the set S from §2, now known infinite. All other odd factors of F_r are 1 mod r. If C=2^{v_2(F_{r_0})}, then C V_r≡A mod r but C V_r≠A by the avoidance property. For r>A, positivity forces
+
+    C V_r ≥ A+r.                                       (6)
+
+In particular in every reduced refinement of the avoidance class, infinitely many distinct p must occur among the V_r at growing prime r: otherwise their fixed depths (2) make V_r bounded, contrary to (6).
+
+Inductively select a new odd prime p dividing V_r at a prime r in the current reduced class, then enlarge its modulus by d_a(p) and keep the residue of that r. This is still reduced because r∤d_a(p). All earlier chosen tame contacts in F_r are preserved. Repeat to obtain arbitrarily many distinct p_i and a common reduced class of prime r on which all p_i divide F_r.
+
+At any finite stage take a prime r in the final class larger than all p_i. Choose an odd integer m inverse to −r modulo lcm(d_a(p_i),p_i over i); include an extra parity modulus if necessary to make a common reduced class of such odd m. Then b^m≡−εa mod every p_i and p_i∤m. At this contact the valuation is exactly s_b(p_i): the (p_i−1)-power of b^m differs from 1 at depth s_b(p_i) by LTE, while the (p_i−1)-power of a differs at the strictly greater depth s_a(p_i). The same unit-derivative comparison as in §1 gives the valuation assertion for b^m+εa. Since b≡−ε a^{−r} mod p_i, its tame order divides lcm(2,d_a(p_i)); thus the entire chosen reduced m class preserves those tame contacts and nonzero m mod p_i. Dirichlet gives infinitely many **prime** reciprocal exponents m simultaneously with these exact depths s_b(p_i).
+
+This is a simultaneous heterogeneous-depth bank. If the original family is eventually k-free for fixed k, then s_b(p_i)∈{1,...,k−1}; an infinite nested choice has infinitely many primes of one fixed such depth, giving arbitrarily large simultaneous equal-depth banks along prime reciprocal exponents at that depth. It is not asserted that the common depth is ≥2. Nor may one increase these depths simultaneously without further compatibility: requiring m divisible by p_i to increase the relative depth can conflict with another selected tame congruence if p_i|d_b(p_j).
+
+The same construction works in a prescribed reduced reciprocal class m≡v mod N whenever the fixed avoidance class for r is compatible with r≡−v^{−1} mod N. Start with the combined reduced class and include N in the final inverse calculation. For example every N coprime to D_0 and every reduced v is allowed. Discard the finitely many p|N when selecting new primes; then each chosen p individually has exact arbitrarily high-depth contacts in this progression as well, by ordinary exponent lifting beyond its base depth. We make no claim for reciprocal classes incompatible with the avoidance class.
+
+## 4. Quantitative growth, even with unbounded varying local depths
+
+Under the absence hypothesis, a and b must be multiplicatively independent. Otherwise write a=g^u,b=g^v with integer g≥2 and positive u,v (compare the prime valuation vectors). At each odd p|F_r, p∤g and LTE gives
+
+    s_a(p)=s_g(p)+v_p(u),    s_b(p)=s_g(p)+v_p(v).
+
+Inequality (1) implies p|u, so all odd prime factors of all inverse rows belong to one finite set, each with its fixed valuation (2). Restrict r to any fixed class with stabilized even valuation as above. Then F_r would be bounded as r→∞ along that class, contrary to b a^r+ε→∞.
+
+Let S(X) count the primes of S at most X. With log_j denoting the j-fold iterated natural logarithm for sufficiently large arguments, we obtain
+
+    S(X) ≫_{a,b} log_2 X ⋅ log_3 X / log_5 X.           (7)
+
+This is the same quantitative lower bound as in the preceding eventual-squarefree proof, despite the absence of a uniform valuation bound. Here we additionally use the prime number theorem in fixed reduced classes and Brun–Titchmarsh, both unconditional.
+
+For large T, take prime r∈[T/2,T] in the fixed reduced avoidance class of §3. Let Z_T count the distinct p appearing in all V_r in this interval. Every p≤b a^T+1. If Z_T≥sqrt(T)/(log T)^2, the claimed eventual lower bound is immediate. Otherwise discard all rows containing a factor p of V_r with d=d_a(p)>sqrt(T); each such p can hit at most sqrt(T)+1 integer rows up to T, since its tame class is unique. Thus only O(T/(log T)^2) rows are discarded. The PNT in the fixed class leaves ≫T/log T prime rows, all factors of whose V_r have d≤sqrt(T). By (6), the sum of log V_r over those rows is ≫T.
+
+Each p occurring in V_r has a reduced tame contact class modulo d, since r is prime and r∤d. For d≤sqrt(T), Brun–Titchmarsh bounds the number of its hits at prime r≤T by O(T/(φ(d)log T)) (for d=1 use the PNT). Its exact weight in log V_r is s_b(p)log p, giving
+
+    T ≪ (T/log T) ⋅ Σ_{p in distinct bank, d≤sqrt(T)} s_b(p) log p / φ(d).       (8)
+
+We now bound the variable-depth weight via a stronger version of the rank-two product argument. Write s=s_b(p). Since s_a>s, both a and b modulo p^s satisfy X^{p−1}=1. The subgroup of such roots reduces bijectively to F_p^×, by odd-prime lifting or by uniqueness of the prime-to-p-order root lift. Its subgroup generated by a,b therefore has order at most 2d, because b≡±a^{-r} mod p. Choose (L+1)^2>2d with L=floor(sqrt(2d)). Among a^i b^j modulo p^s, 0≤i,j≤L, two distinct pairs collide. Their corresponding positive integers differ by multiplicative independence. Their nonzero difference has absolute value ≤(ab)^L, hence
+
+    s log p ≪_{a,b} sqrt(d).                            (9)
+
+In particular d≫(log p)^2, and the usual totient bound φ(d)≫d/log log(3d) gives
+
+    s log p/φ(d) ≪ log log(3d)/sqrt(d) ≪ log_3 p/log p
+
+for sufficiently large p (use the eventual decrease of the intermediate function in d), with bounded weight for smaller p. Sort the Z distinct primes increasingly; the j-th is at least j and log_3 p/log p ultimately decreases. Splitting the first sqrt(Z) terms from the rest bounds their total weight by O(Z log_3 Z/log Z). Thus (8) forces Z_T log_3 Z_T/log Z_T≫log T. Substituting a sufficiently small constant multiple of log T⋅log_2 T/log_4 T gives asymptotic to that constant times log T, and the left-hand function is ultimately increasing. It follows that Z_T≫log T⋅log_2 T/log_4 T. Choose T a sufficiently small fixed multiple of log X so b a^T+1≤X, proving (7).
+
+For any fixed compatible reciprocal progression from §3, make the same refinement at the beginning and discard the finitely many primes p|N; the identical quantitative lower bound holds for the individual unbounded contacts on that progression. We assert no positive relative prime density or stronger power-height count here.
+
+## 5. Exact lifted transfer and the remaining prime-rank obstruction
+
+There is a separate direct reciprocity valid without the absence hypothesis. If p∤ab, v_p(b^m+εa)=h≥1, and
+
+    gcd(m,ord_{p^{h+1}}(b))=1,
+
+choose an odd inverse s of m modulo this order, additionally p∤s. When p divides the order this last condition is automatic; when p does not, adjust s by the least common multiple of 2 and the order, which for odd p is prime to p. At p=2 odd parity alone suffices. Write a=−ε b^m+k p^h with p∤k. Expansion gives
+
+    a^s+εb ≡ s(−ε b^m)^{s−1} k p^h (mod p^{h+1}),
+
+because b^{ms}≡b mod p^{h+1} and s is odd. Thus v_p(a^s+εb)=h exactly, and it recurs along the exponent period. The same argument transfers unbounded contacts when suitable inverse residues exist separately at all depths.
+
+In particular, if the original family is eventually k-free, then on a sufficiently large prime reciprocal exponent r, any odd p∤ab with v_p(b^r+εa)≥k must have r|d_b(p). Indeed p=r can occur only if r divides the fixed integer b+εa (the diagonal a=b, ε=−1 is already excluded under original eventual k-freeness by multiplicative dependence in §4); otherwise r is coprime to p. If also r∤d_b, then r is coprime to the lifted order and the exact-depth transfer contradicts the eventual k-free hypothesis. Hence such remaining p are 1 mod r. The reciprocal contact gives a≡(−ε b)^r mod p^k and r|I_p(a), where I_p(a)=(p−1)/d_a(p) (the tame order of a divides 2d_b/r). Thus the remaining square/power witnesses are genuine prime-rank obstructions. No argument here excludes them.
+
+## 6. Joint inverse exponent progressions with no odd unbounded prime
+
+The necessary support result for reciprocal progressions also has a version without uniform k. Let u mod M and v mod N be reduced, with uv≡1 mod gcd(M,N), and suppose neither a^n+εb on n≡u mod M nor b^m+εa on m≡v mod N has an odd prime p∤its base which recurs at all depths on that progression. Put L=lcm(M,N).
+
+Then necessarily every odd prime factor of ab+ε divides L. More precisely, for every sufficiently large prime r_0 satisfying r_0≡−u mod M and r_0≡−v^{-1} mod N, the entire part of F_{r_0} supported on primes dividing 2L equals ab+ε.
+
+For proof take any odd p|F_r with p∤L at a prime r in the compatible reduced class. Its inverse tame contact −r lies in the original class. If s_b≥s_a, arbitrary lifts of a contact on that class exist: vary by lcm(d_a,M), which is prime to p, and the p-primary order computation of §1 applies. Hence s_b<s_a. If r∤d_a, choose odd inverse m of −r modulo lcm(d_a,N); it belongs to v mod N for all sufficiently large r. The reciprocal tame contact then similarly lifts to arbitrarily high depths in that class (p∤N), contradiction. Thus all odd factors outside L are 1 mod r.
+
+Fix one sufficiently large prime r_0 in this compatible class larger than every prime dividing 2L. For each p|2L with p∤a, put t_p=v_p(F_{r_0}) (finite since F_{r_0}>0) and adjoin the period ord_{p^{t_p+1}}(a) to L. For p|a the valuation is always zero because F_r coprime a, so no period is needed. The enlarged congruence class r≡r_0 mod the lcm of these periods and L is still reduced: each period divides p^{t_p}(p−1), and the prime r_0 is larger than p. It stabilizes all these finitely many valuations at t_p, including zeros. Along arbitrarily large prime r in the refined class the 2L-supported product is thus a fixed positive integer A_0. All other factors are 1 mod r, so A_0≡ab+ε mod r for infinitely many unbounded primes. Equality follows, proving the necessary support and the more precise assertion. This does not assume any global bound on the finitely many local valuations. If an eventual k-free hypothesis is imposed on the original progression, the inverse rows on r≡−u mod M are also k-free, and this equality further implies ab+ε is k-free. The prior squarefree version is k=2. 
+
+## Scope
+
+For a=2 and any fixed b≥2, either 2^n±b has an odd prime recurring to arbitrarily high powers, or the **reciprocal base-b family** b^m±2 has infinitely many distinct primes with arbitrarily high exact recurrence. There is no hypothesis that the original translating integer or the bases are coprime. This is a dichotomy between two genuinely different bases, rather than a proof that the first alternative always holds. It does not settle whether either fixed family has infinitely many entirely squarefree values, and neither of the two fixed-shift property P cases of Erdős #1102 is claimed solved.
