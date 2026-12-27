@@ -2,6 +2,8 @@
 
 AI-assisted, internally audited proof note, 27 December 2026. This gives an actual depth-sensitive class-field consequence of a base-two Wieferich prime, without claiming an exclusion. Source for the ordinary class annihilation: classical Stickelberger theorem, e.g. Sharifi's cyclotomic fields notes, section on Stickelberger ideals (https://www.math.ucla.edu/~sharifi/notes/iwasawa-ch04.html), or Bilu et al., The Problem of Catalan, chapter 7, DOI 10.1007/978-3-319-10094-4_7. Other inputs are standard ray class exact sequence, tame conductor criterion and global class field theory.
 
+The single ω-component and degree-p Kummer subfield have earlier treatments in [Wieferich ray fields](wieferich-ray-fields-disjointness.md) and [primitive ray class depth](primitive-dyadic-cyclotomic-ray-class-depth.md). The refinements here are the full eligible-character inertia module, exact relative genus degree and maximality, and splitting of the p-prime in the entire ray field.
+
 ## Statement
 
 Let p be an odd prime, m=ord_p(2) even, h=v_p(2^m−1)≥1, t=(p−1)/m. Put K=Q(ζ_p), Δ=Gal(K/Q), ω:Δ→Z_p^× the Teichmüller character. The modulus 𝔪 is the product of all t primes over 2 (thus (2) since 2 unramified). Let C be the p-primary part of the ray class group Cl_𝔪(K), and A the p-primary ordinary class group. Let Λ be the t characters χ:Δ→Z_p^× whose restriction to <σ_2> equals ω. Every such χ is odd.
