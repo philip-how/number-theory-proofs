@@ -165,3 +165,28 @@ If the relative logarithm map has nonzero kernel, Leopoldt's conjecture for E_r 
 has exact additive order p^(h−1) for h≥2. Indeed multiplying by p^(h−1) places it in C^−, while if a smaller power placed it there, injectivity would imply that ε is divisible by p in the free Z_p-module M^−, a contradiction. The inverse-limit ray class exact sequence for E_r, as used in §4, injects Λ modulo the closed global logarithmic image into the maximal abelian pro-p group unramified outside p. Applying the integral minus projection gives the same injection on Λ^−/C^−, because the projection of the logarithmic image equals the image of M^− by equivariance. Hence the latter group has a minus torsion element of that exact order.
 
 This proves the alternative without assuming Leopoldt. When A_r=Q (r=3,4,6), the relative rank-one log map is injective and it recovers the three unconditional rational-normalization results above. For larger r, no general Leopoldt assertion for E_r is asserted. For a fixed finite list of distinct odd prime r≥5 these E_r are pairwise distinct (their degrees over Q are r−1), and each has the stated necessary alternative for the same actual factorial square owner and all sufficiently large n. We do not claim independent character torsion in their common nonabelian compositum. The higher-trace calculation does not exclude a singleton p²: simultaneous torsion in these moving fields, or a failure of a relative logarithm map, is not contradicted by any result used here.
+
+
+### Uniformity for two-power traces
+
+There is a useful uniform refinement of §6 when r=2^k with k≥2. In the **positive** sign, the sufficiently-large-n threshold can be chosen depending only on c, simultaneously for every k≥2. In the **negative** sign the same uniform assertion holds for every such r with r²≤F. Consequently a single actual positive-shift square owner forces the stated torsion-or-relative-Leopoldt-defect alternative in infinitely many distinct field degrees, not just in any fixed finite menu of degrees.
+
+Here are the uniform checks. The real cyclotomic field A_r is unramified at every odd rational prime. The two elements 2−b=(1−ζ)(1−ζ^(-1)) and 2+b=(1+ζ)(1+ζ^(-1)) have rational norm 2 from A_r: the corresponding norm of each 1±ζ from Q(ζ) has absolute value 2, since Φ_(2^k)(1)=2 and −ζ is again primitive of order 2^k. Taking the norm of the displayed products in Q(ζ), and then using its quadratic degree over A_r, gives the claimed norm 2 (the elements are totally positive). Thus t, 1/t and t−1=(2s+b)/(2s−b) are units at all places over odd primes, uniformly in k.
+
+At an embedding taking ζ to ζ^a, with a odd, F_t equals F sin²(π a/r) in the positive sign and F cos²(π a/r) in the negative sign. Both range strictly between zero and F. Their minimum is F sin²(π/r): in the negative case the closest primitive exponents to r/2 are r/2±1, since r/2 is even. As sin(π/r)≥2/r, there is no lower-size condition on F_t needed in the positive case, and r²≤F in the negative case gives F_t≥4>1. Thus every conjugate of F_t+s is positive in the stated ranges. Integrality still uses only 4|F. The trace of ε at every embedding is 4F_t+2s>2 and at most 4F+2, so h_abs(ε)≤log(4F+3) uniformly in k.
+
+For all primes q∈(n/2,n] outside the fixed prime support of c, we have q odd once n is large, A_r unramified at q and 1/t a unit at all its q-primes. Hence F_t(F_t+s) has valuation exactly one there. The same discriminant lower bound (8) is valid uniformly in k, with error controlled by the ordinary prime number theorem and the fixed finite exclusion only:
+```
+ log Norm Δ(E_r/A_r) ≥ [A_r:Q](1/2+o(1)) n.
+```
+In particular E_r remains a genuine quadratic extension for every k in the asserted range. If ε=u^p modulo roots of unity, the height argument (9) now gives an upper bound
+```
+ log Norm Δ(E_r/A_r)
+       ≤ [A_r:Q](2 log 2 + 4 log(4F+3)/p)
+       = [A_r:Q] O(log n),
+```
+with a uniform constant because p>n. Comparing after division by [A_r:Q] proves p-primitivity for all these k at once.
+
+Finally p>n is odd, hence prime to r=2^k and unramified in A_r. Both p-adic factors of the radicand are units by the uniform local-unit check above. The cyclotomic trace polynomial has distinct root reductions ζ,ζ^(-1) of exact order r, even when r exceeds p, because reduction of prime-to-p roots of unity is injective. Equation (6) and separability of X^r−1 give exact log depth h, just as before. The relative log-map injection argument is entirely algebraic and applies separately in each finite E_r.
+
+Since [E_r:Q]=2[A_r:Q]=2^(k−1) for all these k, the field degrees are distinct and grow without bound in the positive case for a fixed actual owner p at a sufficiently large n. This conclusion is an alternative for each individual field: relative logarithm defect or an anti torsion element of exact order p^(h−1) when h≥2. It makes no assertion of independence between different fields or of which alternative occurs. In particular it does not prove that an actual square divisor cannot occur.
