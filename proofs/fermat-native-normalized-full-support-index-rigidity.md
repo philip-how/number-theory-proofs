@@ -260,3 +260,42 @@ $$
 Indeed $A_S\ge a^2$, $A_S\le5(2MX)^3$, so $X\ge a^{2/3}/(4M)$ and $G\ge a^{2/3}/(16M)$. In the first case $X\le3M^2/2$ forces $M^3\ge a^{2/3}/6$, which already implies the asserted inequality since $m_0\ge1$. In the second case $S_1\le3M$ and $a\ge8$ give $G\le30Mm_0^2+2\sqrt a\,m_0$. If $m_0<c a^{1/6}/M$, its right side is at most $(30c^2+2c)a^{2/3}/M$, less than $a^{2/3}/(16M)$ for $c=1/100$.
 
 For example, if either predecessor component of the common scale is 1, the normalized coefficient $M$ must be exponential in r. More generally if $M=\exp(o(r))$, each of the two **different predecessor odd integers** $a-\sigma$ and $a/2+\sigma$ must have an actual divisor of size between $a^{1/6-o(1)}$ and $a^{1/2+o(1)}$. The lower bound is the preceding inequality; the upper follows from $G_1G_2=G\le O(a^{2/3})$, since $U(X)\ge5X^3$ and $A_S\le4a^2$. Thus a small normalized profile in the seed limb requires genuine large common-index contributions from both branches, not only one. This is an unconditional restriction, not a proof that both branches cannot have such divisors.
+
+## Appendix: factor gaps by restricted-denominator approximation
+
+This restriction uses the actual prime factors with no assumption about common residual indices, and concerns both owning limbs. It uses the unconditional, generally ineffective theorem of D. Ridout, [*Rational approximations to algebraic numbers*, Mathematika 4 (1957), 125–131](https://doi.org/10.1112/S0025579300001182), specifically its restricted-denominator consequence: for a fixed real algebraic irrational $\alpha$, fixed finite prime set S and fixed $\eta>0$, only finitely many reduced fractions $m/n$ with n positive supported on S satisfy $|\alpha-m/n|<n^{-1-\eta}$. See also Bugeaud, *Quantitative versions of the subspace theorem and applications*, the stated Ridout theorem and its fixed-base corollary (2.2).
+
+**Actual cluster theorem.** Fix total native depth $d\ge3$ and $\varepsilon>0$. In either Aurifeuillian limb at a sufficiently large prime rank r, if its entire actual native support with multiplicities has total depth d, its prime diameter must exceed $p^{1/2-\varepsilon}$, where p is its smallest native prime. There is no restriction on the factorization of the opposite limb, on the size of the native primes, or on their residual indices. Likewise for every fixed dyadic color the entire native support of a prime-rank row of fixed total depth $d\ge2$ satisfies the same conclusion.
+
+To prove the first statement, let the primes be $p_i=p+h_i$ with integer $0\le h_i\le H$, weighted by actual multiplicities $e_i$, summing to d. Divide the limb by its seed factor $b\in\{1,5\}$. Suppose $H\le p^{1/2-\varepsilon}$ on an unbounded sequence of such prime ranks. It suffices to take $0<\varepsilon<1/2$; any larger threshold exponent follows by weakening the epsilon. Then all factors are asymptotic to p, and the row identity gives $p\asymp 2^{r/d}$. Put $m=p+\sum e_i h_i/d$, the rational weighted arithmetic mean. Expanding the product of the d factors counted with multiplicity and the dth power of their mean, their constant and linear terms in the $h_i$ agree, and all terms of degree at least two have size $O_d(p^{d-2}H^2)$ since $H=o(p)$. Taking dth roots, by the mean value theorem on the comparable positive scales,
+$$
+\left|m-\left(\prod_i p_i^{e_i}\right)^{1/d}\right|\ll_d H^2/p .
+$$
+The actual limb is $b\prod p_i^{e_i}=2^r+1\pm 2^{(r+1)/2}$. The difference of its normalized dth root from $(2^r/b)^{1/d}$ is $O_d(p^{1-d/2})$. It follows that
+$$
+|m-(2^r/b)^{1/d}|\ll_d p^{-\delta},\qquad
+\delta=\min(2\varepsilon,d/2-1)>0 .
+$$
+Write $r=dt+j$, with $0<j<d$ for prime $r>d$. Pass to a fixed j and b if infinitely many ranks exist. Then $m/2^t$ is a rational with denominator dividing $d2^t$ and
+$$
+\left|\frac m{2^t}-(2^j/b)^{1/d}\right|\ll 2^{-(1+\delta)t}.
+$$
+The fixed target is irrational: if b=1 the exponent j is strictly between 0 and d, and if b=5 its 5-adic valuation before taking the dth root is −1. Reducing the fraction gives denominator supported on primes dividing $2d$, of size at most $d2^t$; the displayed bound is less than denominator raised to $-1-\delta/2$ for all sufficiently large t. Ridout gives finitely many reduced approximants, incompatible with their errors tending to zero to the irrational target. This proves the first assertion, including a hypothetical single native factor (diameter zero), though the preceding no-proper-power theorems are stronger in that particular case.
+
+For the whole native support in fixed color $P=2^s$, use the exact identity $F\prod p_i^{e_i}=2^{Pr}+1$ for $r\nmid F=2^P+1$, as in Section 1. The same weighted-mean estimate applies; the root disturbance from the final $+1$ is $O(p^{1-d})$ rather than $O(p^{1-d/2})$. Write $Pr=dt+j$, now allowing zero residue, and use the fixed target $(2^j/F)^{1/d}$. It is irrational because F is never a proper integral power: for an odd prime exponent $\ell$, an equality $F=B^\ell$ would factor $2^P=(B-1)(1+B+\cdots+B^{\ell-1})$ with the second factor odd and greater than one; for an even exponent, $F=B^2$ leads to odd B and the powers of two $B-1,B+1$ differing by two, possible only $B=3,P=3$, not dyadic. Thus some odd prime valuation in F is not divisible by d. Ridout applies exactly as above.
+
+**Fixed rational-ratio gap for the minimal singleton.** If an actual owning limb has exactly one depth-two native prime p and one ordinary native companion q, then for any fixed positive rational $c=u/v$ and every $\varepsilon>0$, eventually
+$$
+|q-cp|>p^{1/4-\varepsilon}.
+$$
+In the original unscaled case $c=1$, the cluster theorem strengthens this to $p^{1/2-\varepsilon}$. More generally if the rational $2^j v/(bu)$ is not a rational cube in the fixed residue class $r\equiv j\pmod3$ and seed contribution $b\in\{1,5\}$, the same stronger $1/2$ exponent holds for that ratio.
+
+Indeed suppose $|h|=|q-cp|\le p^{1/2-\varepsilon}$, put $w=(v/u)h$, $m=p+w/3$. Then $m=(2u p+v q)/(3u)$, and
+$$
+m^3-(v/u)p^2q=(w^2/3)p+w^3/27\ge0
+$$
+for large p, since $w=o(p)$. The same cube-root estimate gives $|m-(2^r v/(bu))^{1/3}|\ll p^{-\delta}$ for some $\delta>0$, with constants allowed to depend on c and epsilon. For fixed $r=3t+j,\ j\in\{1,2\}$, the reduced rational $m/2^t$ has denominator supported on primes of $6u$. The irrational-target case follows from Ridout. If the target $\alpha=(2^jv/(bu))^{1/3}$ is rational, however, the difference $m-\alpha2^t$ belongs to a fixed rational lattice (denominators dividing a fixed integer independent of t), and tends to zero. Therefore it is identically zero for all sufficiently large t in any such sequence. The cube identity then says
+$$
+(w^2/3)p+w^3/27=-(v/(bu))(1\pm2^{(r+1)/2}).
+$$
+The plus limb is impossible since the right side is negative. In the minus limb it is positive and comparable to $2^{r/2}\asymp p^{3/2}$, whereas the left side is $O_c(ph^2)$. This forces $|h|\gg_c p^{1/4}$, excluding the claimed $p^{1/4-\varepsilon}$ neighborhood for either limb and every fixed residue class. All conclusions are unconditional but do not bound arbitrary non-clustered factors or prove fixed-shift squarefree infinitude.
