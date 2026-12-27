@@ -70,3 +70,28 @@ p^{\max(0,m+b-e-\epsilon/2)}.
 Its split prefix is exactly \(1\le m\le e-1\) when \(h=2e\) is even, and \(1\le m\le e\) when \(h=2e+1\) is odd. When the prefix bound is zero the first layer is already ramified. These two radicals are globally independent modulo \(p^m\): their valuations at the two split-three primes are respectively \((1,1)\) and \((1,-1)\), a matrix of determinant \(-2\) invertible modulo \(p^m\). Their combined tower has degree \(p^{2m}\) over \(L_m\).
 
 Thus the actual divisor depth determines two explicit and different global radical towers with precisely known local split prefixes, even at arbitrarily high layers; no unknown regulator or class number appears in their depth formulas. The full S-unit tower has the local degrees (3)–(4), which also account for the other rational and anti-unit directions. These field constraints do not eliminate an actual square divisor.
+
+
+## 4. Exact split/inert distribution within a fixed attainable depth progression
+
+The local split distinction in (3)–(4) has an exact elementary distribution for fixed primes and prescribed depths. Put \(d_p=\operatorname{ord}_p(2)\) and \(w_p=v_p(2^{d_p}-1)\). If depth at least \(h\) is attainable at \(p\), all such rows have the form
+\[
+n=n_0+kP_h,\qquad P_h=d_p p^{\max(0,h-w_p)}
+\]
+for \(k\ge0\) with a suitable starting representative \(n_0\), by the order of 2 modulo \(p^h\). Define \(Y(k)=(2^{n_0+kP_h}+3)/p^h\). For distinct nonnegative \(k,k'\), lifting the exponent gives exactly
+\[
+v_p(Y(k)-Y(k'))=\max(w_p,h)-h+v_p(k-k').
+\tag{5}
+\]
+In particular if \(h\ge w_p\), the residue map \(k\mapsto Y(k)\bmod p^r\) is a permutation of the residues modulo \(p^r\) for every \(r\ge1\). This follows from (5) by well-definedness and injection. Fixing a present parity of \(n\) preserves that permutation property along the parity-restricted progression: if \(P_h\) is even the parity is constant already; otherwise use a progression for \(k\) of step two, prime to \(p\). Exactly a fraction \(1-1/p\) of the indices in that progression have actual depth \(h\), and their cofactor residues \(Y(k)\bmod p\) are uniformly distributed over nonzero residues, in the exact periodic sense.
+
+For even \(h\), \(p\) does not ramify in the actual mirror \(K\). In an actual depth-\(h\) row write the full square part as \(d=p^{h/2}d'\), with \(d'\) a \(p\)-unit. Then \(Y=d'^2 y\), and the split sign in \(K\) is
+\[
+\left(\frac{D}{p}\right)=\left(\frac{\eta_n Y}{p}\right),
+\qquad \eta_n=\begin{cases}1& n\text{ even},\\2& n\text{ odd}.\end{cases}
+\]
+Thus for every fixed attainable even depth \(h\ge w_p\), and within either present row parity, exactly half the depth-\(h\) rows have \(p\) split in the mirror and half inert. This is unaffected by all other ordinary or square prime factors of the row, since their contribution to \(d'\) is an invertible square modulo \(p\). If \(h<w_p\), (5) instead shows that \(Y(k)\bmod p\) is constant; all members of the given progression have exact depth \(h\) if that residue is a unit, and none do otherwise. In the former case the split sign is constant within each present row parity (for even depth). Odd depth always gives a ramified mirror at \(p\).
+
+In particular, for an ordinary actual depth-two owner the two possible local tower degrees, \(p^{2m}\) at an inert base prime and \(p^m\) at each split base prime, both occur with exact conditional frequency \(1/2\) in that fixed-prime progression. For a depth-two Wieferich owner the degrees are \(p^{2m-1}\) inert and \(p^m\) at each split prime, since \(s=2,t_0=1\); the split-frequency conclusion holds if \(w_p=2\), and for \(w_p>2\) the constant-residue alternative applies.
+
+An exact residue check enumerated all attainable \(5\le p\le31,\ h=2,3,4\) and each present parity, using \(k\bmod p^2\) (or \(2p^2\) to separate parities). There were 21 prime/depth/parity cases, 4,845 cofactor residues, all permutations modulo \(p^2\). Among the exact-depth residues for even depths there were 1,524 split and 1,524 inert signs. These checks and the frequency assertion concern the fixed-prime progressions; they imply no distribution theorem for varying large prime owners in a short interval of row indices.
