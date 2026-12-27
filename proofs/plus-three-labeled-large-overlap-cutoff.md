@@ -222,3 +222,61 @@ The same tradeoff applies to partial overlap. More precisely keep the sample and
 lost rows. For higher primes the full \(t\)-span is unchanged and each prime still owns at most one row, so apply Brun–Titchmarsh modulo \(g\) through \(P=cJgX\log(JX)\), or through \(P=cJgX\log(JX)/\log X\) on prime multipliers. In either case \(\log(P/g)\sim\log(JX)\). If the particular \(P\) does not reach \(2Q(X+1)\), the higher range is empty and no extra loss is needed. Thus the same fixed-fraction clearance holds with these modified cutoffs whenever \(B(1+\log J)/(J\log X)\to0\) for integer multipliers, or \(B(1+\log J)/J\to0\) for prime multipliers.
 
 For example, take \(Q\asymp X^\alpha,\ g\asymp Q^\sigma,\ J\asymp X^\beta\), where \(0<\sigma\le1,\ 0<\beta<1,\ \beta\le\alpha\), and \(\beta>\alpha(1-\sigma)\). Such prime-power choices can be made by rounding exponents down (and \(J\le Q\) can be imposed by taking a fixed small multiplier in \(J\) when \(\beta=\alpha\)). A fixed \(\delta>0\) with \(\beta<1-\delta\) satisfies the menu-size assumption. Both low-loss conditions hold, and \(n\asymp X^{1+\alpha}\) gives ordinary branch cutoffs of order \(n^{(1+\beta+\alpha\sigma)/(1+\alpha)}\log n\) and \(n^{(1+\beta+\alpha\sigma)/(1+\alpha)}\), respectively. The exponent exceeds one precisely by the displayed strict inequality. Again the conclusion is only for the overlap branch in the menu sample.
+
+
+## 8. Fixed-anchor refinements under additional Artin pair correlation
+
+Here assume the stronger analytic hypotheses in [the earlier two-generator lifted-order note](shifted-powers-pcc-lifted-orders.md), not merely Dedekind ERH: GRH for the Artin \(L\)-functions of
+\[
+ F_g=\mathbf Q(\zeta_g,2^{1/g},(-3)^{1/g})
+\]
+and either of the following versions of [Murty–Murty–Wong's Conjecture 3.2](https://www-math.nsysu.edu.tw/~pjwong/stuff/PCC-JRMS.pdf), uniformly over irreducible characters \(\chi\) of these fields and \(g\), for each fixed range parameter in the conjecture:
+\[
+ \begin{array}{ll}
+ \text{strong:}&\mathrm{PCC}(\chi;\chi(1),\chi(1)^{-1},1),\\
+ \text{weak:}&\mathrm{PCC}(\chi;\chi(1)^{1/2},1,1).
+ \end{array}
+\]
+The labeled field \(K_{g,a}\) of section 1 is a Galois subfield of \(F_g\), since its radical is the product of a chosen \(g\)-th root of \(-3\) and the \((-a)\)-th power of a chosen \(g\)-th root of 2. Inflation of an irreducible character of \(\operatorname{Gal}(K_{g,a}/\mathbf Q)\) to \(\operatorname{Gal}(F_g/\mathbf Q)\) preserves irreducibility, character degree, the Artin \(L\)-function and its conductor. The pair-correlation bounds therefore carry over with the same uniform constants. The group of the labeled field embeds in the affine group of \(\mathbf Z/g\mathbf Z\) by its action on the radical and on \(\zeta_g\). Since section 1 established the exact degree \(g\varphi(g)\) for \((g,6)=1\), the embedding is onto. It is supersolvable (the cyclic translation kernel has a characteristic series with cyclic prime-order quotients, and the scalar quotient is abelian), hence its irreducible characters are monomial and Artin holomorphy for nontrivial characters follows from Hecke holomorphy.
+
+Take \(g=q^k\) for a fixed prime \(q\ge5\). If \(G\) is this affine group, \(k(G)/|G|\), where \(k(G)\) is the number of its conjugacy classes, equals the probability that two independent uniform elements commute. Condition on their respective scalar components \(u,v\). The commuting equation for their two translation components \(x,y\) is \((1-v)x=(1-u)y\), of probability \(q^{-k+r}\) where \(r=\min(v_q(u-1),v_q(v-1),k)\). Since \(\Pr(r\ge t)=1/\varphi(q^t)^2\) for \(1\le t\le k\),
+\[
+ \frac{k(G)}{|G|}
+ =\frac1g\left(1+\sum_{t=1}^k
+           \frac{q^t-q^{t-1}}{\varphi(q^t)^2}\right)
+ \le \frac{1+q/(q-1)^2}{g}.
+\]
+The ramified primes of \(K_{g,a}\) divide \(6g\) by section 1, and its degree is at most \(g^2\), so the logarithmic conductor parameter \(\log(M(K_{g,a}/\mathbf Q)P)\) in the cited Chebotarev theorem is \(O(\log(2gP))\). Corollary 5.2 of that theorem, with the identity conjugacy class, directly bounds the number of split primes up to \(P\) by
+\[
+ O\left(\frac{P}{g\varphi(g)\log P}
+        +\frac{\sqrt P\log(2gP)}{g^\theta}\right),
+ \qquad \theta=\frac12\ \text{(strong)},\quad
+ \theta=\frac14\ \text{(weak)}.
+\]
+For \(X\le P\le X^C\) and \(g\le X^A\) with fixed powers this yields \(O_{A,C}(P/(g^2\log X)+\sqrt P\log X/g^\theta)\) primes in \((X,P]\).
+
+Now fix \(M,a_0=1\), choose \(L=MQ\) with \(Q=g=q^k\), and sample \(n=1+MQm\), \(X<m\le2X\), as in section 3. Every ordinary \(p>X,\ p\equiv1\bmod Q\) is coprime to \(MQ\) for large \(X\), owns at most one sample row, and splits in the single labeled field \(K_{Q,1}\). Thus the number of rows lost to this actual ordinary branch is at most
+\[
+ O_{A,C}\left(\frac{P}{Q^2\log X}+\frac{\sqrt P\log X}{Q^\theta}\right).
+ \tag{16}
+\]
+To make the loss less than a prescribed fixed fraction of the integer-multiplier population, choose \(P\) a sufficiently small fixed multiple of
+\(\min(XQ^2\log X,X^2Q^{2\theta}/\log^2 X)\). For the prime-multiplier population the corresponding minimum is
+\(\min(XQ^2,X^2Q^{2\theta}/\log^4 X)\), by the prime number theorem. Both terms are then bounded respectively by \(O((c+\sqrt c)X)\) or \(O((c+\sqrt c)X/\log X)\) if the small multiple is \(c\).
+
+The following balanced choices (round each indicated \(Q\) down to a power of the fixed \(q\), within a constant factor) give the true-exponent endpoints:
+\[
+\begin{array}{c|c|c|c}
+\text{hypothesis, sample}&Q\asymp& P/c\asymp& P/c\text{ in terms of }n\\
+\hline
+\text{strong, integer}&X/\log^3 X& X^3/\log^5 X&
+             n^{3/2}/(\log n)^{1/2}\\
+\text{strong, prime}&X/\log^4 X& X^3/\log^8 X&
+             n^{3/2}/(\log n)^2\\
+\text{weak, integer}&X^{2/3}/\log^2 X& X^{7/3}/\log^3 X&
+             n^{7/5}/(\log n)^{1/5}\\
+\text{weak, prime}&X^{2/3}/\log^{8/3} X& X^{7/3}/\log^{16/3} X&
+             n^{7/5}/(\log n)^{8/5}
+\end{array}
+\]
+Here \(n\asymp QX\); for example the strong integer row uses \(n\asymp X^2/\log^3 X\), which turns \(X^3/\log^5 X\) into \(n^{3/2}/(\log n)^{1/2}\). Each cutoff applies to at least any prescribed fixed fraction less than one of the indicated sample for sufficiently small \(c>0\). Unlike section 7, the anchor is fixed, but the additional uniform pair-correlation conjectures are essential to this proof. This remains an exclusion of the specified ordinary large-overlap branch only; no claim about owners outside it or the full fixed-shift squarefree problem follows.
