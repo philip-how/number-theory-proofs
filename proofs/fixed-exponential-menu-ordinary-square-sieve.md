@@ -270,7 +270,7 @@ for Y sufficiently large, by the squaring growth. Indeed the first q_j>Y is foll
 
 The moduli L_j form a divisibility chain, and k_{j+1}≡k_j mod L_j. Hence for i≥j, k_i≡k_j mod L_j. If p≤T_j and p∤b, Euler's theorem gives b^{k_i}≡b^{k_j} mod p² for all i≥j. If p|b, none of the targets ±b^{k_i} is a unit, and p cannot divide any 2^n±b^{k_i}.
 
-For p≤T1 all shifts have one common residue mod p². For T_J<p≤T_{J+1}, all shifts with i≥J+1 have one common residue mod p² (the tail), and the earlier J shifts contribute at most J further residues (the early representatives). Thus the number m(p) of distinct unsigned unit residues from all the shifts is ≤J+1. Since k_J≥2^(J−1), the inequality T_J≥exp(100k_J²) entails
+For p≤T1 with p∤b all shifts have one common residue mod p²; if p|b all targets are inactive. For T_J<p≤T_{J+1}, all shifts with i≥J+1 have one common residue mod p² (the tail), and the earlier J shifts contribute at most J further residues (the early representatives). Thus the number m(p) of distinct unsigned unit residues from all the shifts is ≤J+1. Since k_J≥2^(J−1), the inequality T_J≥exp(100k_J²) entails
 
   m(p)≪1+loglog p,
 
@@ -325,3 +325,26 @@ Finally for ordinary A(X)<p≤K with K≤κ X log X, §10.3 bounds the loss by 2
 The count is at most δ(Y)X+O_Y(1) by inclusion in the finite stage. Letting X→∞, then Y→∞, proves the asserted limits and liminf. Any fixed 0<κ<δ/2 gives a positive lower density of joint-clear rows at the constant X log X cutoff, for this countably infinite set of fixed powers of b. As usual, ordinary primes outside the cutoff and nonordinary primes have not been removed.
 
 The gain over §9 is specific to this multiplicatively dependent menu with the coprime-exponent restriction: the early first-hit phases cannot collide across distinct reduced rational exponents, and the infinitely many tail shifts collapse to one wild phase at each prime. It does not follow for arbitrary infinite menus by the diagonal selection alone.
+
+## 11. A uniform explicit lower margin in the constant-cutoff construction
+
+In §10 the thresholds can in fact be chosen so that, for every fixed odd b>1, the resulting fixed infinite power menu has δ>0.429. In particular one may take κ=0.21, giving a joint ordinary-square-clear lower density strictly greater than 0.009 for the cutoff 0.21 X log X (with the same coprimality restriction on n).
+
+Here we use the explicit, previously proved ordinary-prime raw mass bound from [§7 of the pinned universal dyadic avoidance note](https://github.com/philip-how/number-theory-proofs/blob/0649a1d97a01a9806bb28ab2b85c374cfce6fa9f/proofs/dyadic-prime-row-universal-joint-avoidance.md), including its exact finite checker and analytic tail estimate. In that note the full raw ordinary two-sign density sum is proved to satisfy
+
+  ∑_{p odd ordinary} (1+1_{2|d_p})/(p d_p) < 0.570352.
+
+This is an upper bound on the sum of the densities of all potential signed square-contact classes for any fixed odd shift. Indeed the two sign targets can both occur in the cyclic subgroup only if d_p is even; if odd, at most one occurs. The square period at ordinary p is p d_p, as above.
+
+Choose T1 freely as large as necessary in §10, and subsequently choose the q_j and T_j in the prescribed order. Through T1 all shifts b^{k_i} have the same residue as b modulo p² for every p∤b; for p|b all contacts are absent. No q_j≤T1. Thus the finite-stage ordinary density at T1, including the harmless initial coprimality conditions, satisfies the union bound
+
+  δ(T1)>1−0.570352=0.429648.
+
+For every subsequent choice in the construction the residue bound is uniform: when T_J<p≤T_{J+1}, k_J≥2^(J−1) and k_J≤sqrt(log p)/10 imply J+1≤2+loglog p for sufficiently large p (all logs natural). Hence m(p)≤2+loglog p independently of b, T1 and the later q_j,T_j. The weighted base-two rank tail of §4 gives
+
+  ∑_{p>T1 ordinary} 2m(p)/(p d_p)
+      ≪ (1+loglog T1)/(sqrt(T1) log T1),
+
+with an absolute implied constant, by multiplying each dyadic shell estimate by O(1+loglog T). The additional coprimality tail is ≤2/T1. These two bounds tend to zero uniformly in all subsequent choices, so one can first choose T1 sufficiently large that their sum is less than 0.0005. The finite-stage union bound then gives δ>0.429648−0.0005>0.429 for every sequence subsequently constructed with that initial threshold.
+
+Apply the actual counting result of §10.4: below X sqrt(log X) the first-hit rounding and the density tail vanish after division by X and the successive limits; above that threshold at most two rows per ordinary prime are lost, so the total high-bucket subtraction at K=0.21 X log X is at most (0.42+o(1))X. The resulting liminf proportion is at least δ−0.42>0.009, as claimed. This quantitative margin concerns all members of the single constructed infinite set and both signs simultaneously, with n coprime to all k_i. It does not claim that nonordinary or still larger ordinary square factors are absent.
