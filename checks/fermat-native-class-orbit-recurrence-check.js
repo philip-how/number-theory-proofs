@@ -97,3 +97,66 @@ for(const [l,u,neg] of [[8970,8971,false],[-87096,-87095,true]]) {
  const numerator=(5n*D-4n*L)**5n*(2n*D+2n*H)*(D+2n*(neg?L:H))**2n,denominator=D**8n;
  assert(numerator*5n**5n<29n**5n*denominator,"filter rational upper");
 }
+
+/* Composite odd conductor: inject arbitrary imprimitive Fourier components.
+   The integral J(T) filter must remove them; all primitive orientation and
+   valuation identities must remain valid. */
+function gcd(a,b){while(b){let t=a%b;a=b;b=t}return a}
+function distinctPrimeFactors(n){let out=[];for(let q=2;q*q<=n;q++)if(n%q===0){out.push(q);while(n%q===0)n/=q}if(n>1)out.push(n);return out}
+let compositeCases=0,compOrients=0,compFourier=0,compCoeffs=0,compNonzero=0,compImprimitive=0;
+for(let C of [2,4,8])for(let n of [9,15,21,25,27,33,35,45,49]){
+ let ps=[];for(let p=7;p<1200&&ps.length<2;p++)if(prime(p)&&(p-1)%(C*n)===0)ps.push(p);
+ if(!ps.length)continue;
+ let sig=[];for(let j=1;j<C;j+=2)for(let t=1;t<n;t++)if(gcd(t,n)===1)sig.push([j,t]);
+ const id=(j,t)=>sig.findIndex(z=>z[0]===j&&z[1]===t);
+ for(let rep=0;rep<7;rep++){
+  let data=ps.map(p=>{
+   let e=sig.map(()=>0);
+   for(let j=0;j<5;j++)e[rand(sig.length)]=1+rand(6)-3;
+   let d=sig.map(([j,t],i)=>e[i]-e[id(C-j,n-t)]),M=Math.max(...d),h=1+rand(3);
+   return {p,d,M,h}
+  }).filter(z=>z.M>0);
+  if(!data.length)continue;
+  let K=sig.map((_,j)=>Math.max(...data.map(z=>Math.ceil(Math.max(z.d[j],0)/z.h))));
+  let cand=K.map((k,j)=>[k,j]).filter(z=>z[0]>0),s0=cand[rand(cand.length)][1],att=0;
+  for(const D of data){
+   let {p,d,M,h}=D,P=BigInt(p),e=Math.max(M,h+1),Q=P**BigInt(e),N=P**BigInt(M),u=lift(primitive(p,C),P,C,e),b=lift(primitive(p,n),P,n,e),B=mod(u*b+P**BigInt(h),Q);
+   assert(val(pow(B,BigInt(C*n),Q)-1n,P)===h,"composite depth");
+   let attaining=d[s0]>0&&Math.ceil(d[s0]/h)===K[s0];
+   if(attaining)att++;
+   for(let uidx=1;uidx<C;uidx+=2){
+    let U=pow(u,BigInt(uidx),N),coef=Array(n).fill(9n),ji=intInv(uidx,C);
+    for(let l=1;l<n;l++){
+     let lambda;
+     if(gcd(l,n)>1){lambda=BigInt(1+rand(100));compImprimitive++}
+     else {let t=intInv(l,n),ss=id(ji,t),delta=d[ss];if(delta<=0)continue;lambda=P**BigInt(M-delta)}
+     let root=pow(b,BigInt(l),N),ib=inv(root,N,P);
+     for(let j=0;j<n;j++)coef[j]=mod(coef[j]+lambda*pow(ib,BigInt(j),N),N);
+    }
+    for(let l=1;l<n;l++){
+     if(gcd(l,n)>1)continue;
+     let ss=id(ji,intInv(l,n)),delta=d[ss],root=pow(b,BigInt(l),N),f=coef.reduce((s,x,j)=>mod(s+x*pow(root,BigInt(j),N),N),0n);
+     assert(delta>0?val(f,P)===M-delta:f===0n,"composite Fourier depth");compFourier++;
+    }
+    let w=coef;
+    for(let q of distinctPrimeFactors(n))w=op(w,1n,-1n,N,n/q);
+    for(let ss=0;ss<sig.length;ss++){
+     if(!K[ss])continue;
+     let [j,t]=sig[ss],A=inv(pow(U,BigInt(j),N),N,P),l=Math.ceil(K[ss]/5);
+     for(let q=0;q<l;q++){w=op(w,A,1n,N,t);w=filt3(w,A,N,t)}
+     for(let q=0;q<K[ss]-(ss===s0?1:0);q++)w=op(w,B*A,-1n,N,t);
+    }
+    let [j0,t0]=sig[s0],R=op(w,B*inv(pow(U,BigInt(j0),N),N,P),-1n,N,t0);
+    for(let j=0;j<n;j++){
+     assert(R[j]===0n,"composite R zero");
+     if(attaining&&ji===j0){assert(val(w[j],P)===M-d[s0]+(K[s0]-1)*h,"composite W exact");compNonzero++}
+     else assert(w[j]===0n,"composite W other zero");
+     compCoeffs+=2;
+    }
+    compOrients++;
+   }
+  }
+  assert(att>0,"composite max attained");compositeCases++;
+ }
+}
+console.log({compositeCases,compOrients,compFourier,compCoeffs,compNonzero,compImprimitive});
