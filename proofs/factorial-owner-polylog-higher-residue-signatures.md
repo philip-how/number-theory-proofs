@@ -124,3 +124,43 @@ The direction R^d (not necessarily R^(−d)) is important for j>2: matching the 
 ### 5. Scope
 
 All statements are actual fixed-shift exterior-contact restrictions, with the same finite menu allowed as in the main theorem only for convenience of the row removal. The analytic inputs control characters on small polynomial-height bases, not factorial residues themselves. The local higher-power signature may be arbitrary-looking for a generic cofactor; the theorem shows it must be quantitatively balanced on the retained rows, not that such a cofactor cannot exist. In particular no general fixed-shift singleton square owner is excluded.
+
+
+## Addendum: slowly superpolynomial signature height via explicit quadratic large sieve
+
+AI-assisted internally checked addendum, 27 December 2026, to the quadratic-sign theorem above. Unconditional relative only to the named published/preprint analytic input below. This extends its quadratic-sign portion, not the cubic/sextic/quartic character families.
+
+## 1. Explicit input and enlarged range
+
+Zihao Liu, *Explicit quadratic large sieve inequality*, arXiv:2505.09637, Theorem 1 and equation (36), https://arxiv.org/pdf/2505.09637 (verified primary lines188–209 and 1629–1656), proves an absolute C_0 such that the full-range quadratic large sieve for positive odd squarefree variables has upper bound
+exp_4(C_0/ε) (PN)^ε (P+N) Σ_u^* |a_u|².
+We use equation (36) directly, not the abstract's subsequent corollary formatting. Here exp_4 means four iterated exponentials and log_4 four iterated natural logarithms. Its explicit constant allows an ε tending to zero with X.
+
+Let g=g(X)→∞ satisfy g=o(log_4 X), and put
+P=X^g, Y=exp(A g loglog X), η=(log X)^(-β), with fixed β>0 and A>3(1+2β).
+Use the same fixed congruence bank ℓ∈[Y,2Y], ℓ≡1 mod L (8|L). Note Y=X^o(1)<X and M=#bank ≍_L Y/log Y. Put r=ceil(log P/log(2Y)) and N=floor((2Y)^r). Then
+r∼log X/(A loglog X), N=P X^o(1),
+and Mr²/(ηM)²≪r²/(η²M)=o(1).
+Exactly the growing-r real (or complex coefficient) argument of the main theorem applies to any squarefree odd D≤P with |Σ(D/ℓ)|≥ηM. It yields the same count with the explicit large sieve:
+#bad D ≪ exp_4(C_0/ε) (PN)^ε(P+N) 4^(r+1) r!/(η^(2r) M^r).
+Choose ε=2C_0/log_4 X (positive once sufficiently large). Then log exp_4(C_0/ε)=exp_3((log_4 X)/2)=o(log X). Also log((PN)^ε)=(2+o(1))ε g log X=o(log X). Finally
+log(P+N)−r log M=O(r loglog Y)=o(log X),
+log(r!)=(1/A+o(1))log X,
+−2r logη=(2β/A+o(1))log X.
+Consequently #bad D≤X^[(1+2β)/A+o(1)]. Each D contains O(g+1)=X^o(1) exterior primes p>X. The actual first-power contact fiber bound O(X^(2/3)) from the main theorem gives exceptional physical rows
+O(X^[2/3+(1+2β)/A+o(1)])=o(X).
+Every retained row is valid for the main theorem's uniform rule with any odd squarefree D≤X^g containing any retained actual exterior prime. All exact local higher-power signs (the quadratic part) and adaptive probes follow with the corresponding combined height budgets.
+
+One can even take g=κ log_4 X for sufficiently small absolute κ>0. Then the log large-sieve loss is at most (4C_0 κ+o(1))log X with the same ε. Choose A fixed with (1+2β)/A<1/6 and κ small with 4C_0κ<1/6−(1+2β)/A (or more simply A large, κ small so the total is <1/3). The same proof gives exceptional rows
+X^[2/3+(1+2β)/A+4C_0κ+o(1)]=o(X).
+This is only an existence constant κ, since the primary theorem does not give a numerical C_0. Thus a slowly superpolynomial range p≤X^(κ log_4 X) is possible. The bank remains X^o(1) and lies below all physical row indices. This does not address genuinely exponential-in-n owner heights.
+
+## 2. Consequences for actual cofactors
+
+For any p² | n!+c, p>n and p≤X^g, the quartic sign of T/c, T=(n!+c)/p², is balanced within η over this enlarged subpolynomial bank except on the stated o(X) physical rows. This holds for arbitrary cofactor T including actual singleton squarefree cofactor. The same applies to B^d divisor where odd squarefree kernel of B is nontrivial and at most X^g, all its primes exterior.
+
+For adaptive positive rational R with p appearing only to even exponent and combined odd squarefree kernel sf(p num(R) den(R))≤X^g (for instance p≤X^(g/2), rational height at most X^(g/4)), the local quartic sign of T/c is nearly orthogonal to (R/ℓ); hence it matches the local quartic class of R² on only (1/2+O(η)) of tests. Bank primes dividing R are at most O(g log X/log Y)=O(log X/loglog X), negligible relative to ηM. In particular matching across an entire bank requires a much larger smooth representation height unless it carries p in odd exponent, extending the polynomial-height compression restriction.
+
+For fixed C, one may take t=t(X)→∞ with tC≤g and t=O(log_4 X), and any t distinct actual exterior owners p_i≤X^C from retained rows. Every nontrivial product has height≤X^g and contains actual owner primes, so all nontrivial Boolean Fourier sums of their quartic sign vectors are <ηM. The joint pattern frequency is 2^(−t)M+O(ηM), hence relative error O(2^tη)=o(1) even at these growing t (η=(log X)^−β, since t=O(log_4 X)). This statement uses no new large sieve moment and no asymptotic in d or the fixed progression L.
+
+Scope: actual polynomial and slowly-superpolynomial exterior square owners are subject to these local sign constraints. No claim is made that their arbitrary cofactors violate the constraints, or that a square owner is absent. Thus fixed-shift squarefree infinitude is still open.
