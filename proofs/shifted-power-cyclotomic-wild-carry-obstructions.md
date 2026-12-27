@@ -206,3 +206,14 @@ The two alternatives (9) and (13) have respective size requirements of order
          (L_0+a)d+2^a b h+\log p.
 \]
 Thus if the ordinary compulsory factor \(\Phi_d\) has its minimum multiplicity \(a=2\), the second form avoids any exponential dependence on the complement's multiplicity, whereas the first is useful when the complement is simple. In the setting of the low-rank polynomial-height branch of the Mahler theorem with \(a=2\), this also rules out a single distinct complementary cyclotomic index \(\Phi_h^b\) **even with growing \(b\)**: here \(bh\ll s(1+\log\log(3s))=o(W)\), and \(d=o(W)\), so (13) holds for large rows. Its conclusion \(pd\mid h\) is then incompatible with \(h<W\le n+1\) at ordinary high primes. As before, this concerns the described cyclotomic characteristic rather than a generic actual owner.
+
+For the same minimal-multiplicity branch \(Q=\Phi_d^2\prod_{i=1}^{r}\Phi_{m_i}^{b_i}\), suppose the \(m_i\ne d\) are distinct, \(r\ge1\) is fixed, and retain the preceding low-rank polynomial-height hypotheses (in particular \(s=\deg Q<p-1\), \(d\ge p^\sigma\), \(d=o(W)\)). Put \(u=\sum_i b_i\varphi(m_i)=s-2\varphi(d)\), \(h=\operatorname{lcm}_i m_i\), \(b=\max_i b_i\). The symmetric bound now forces \(bh\gg W\), since otherwise (13) holds (its \(L'\) is fixed, \(K_0=o(W)\)) and \(pd\mid h\) contradicts the short window. On the other hand
+\[
+ bh\le\prod_i (m_i b_i)
+       \le\left(\frac{C u(1+\log\log(3s))}{r}\right)^r.
+\]
+The first inequality uses \(b\le\prod b_i\) and \(h\le\prod m_i\); the second is AM--GM and the same inverse-totient bound as in (6). Hence the extra complementary degree satisfies
+\[
+                 u\gg_r \frac{W^{1/r}}{1+\log\log(3s)}.       \tag{14}
+\]
+In particular two distinct complementary indices require extra degree of order at least \(\sqrt W/(1+\log\log(3s))\), even with growing multiplicities. This corollary is for a fixed number \(r\) of complementary indices in the minimal \(\Phi_d^2\) branch; it does not bound arbitrary growing lists or larger tame-factor multiplicities.
