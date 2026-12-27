@@ -1,6 +1,6 @@
-# Uniform good prime-exponent rows with linear ordinary-prime cutoffs
+# Uniform good dyadic rows with linear and X log X ordinary-prime cutoffs
 
-*AI-assisted proof note, 27 December 2026. This is an unconditional linear-height actual prime-square exclusion, with a uniform positive relative lower density and no squarefree-seed assumption. Section 6 strengthens the cutoffs to p≤X/4 for each sign individually, p≤X/6 jointly, and p≤X/2 for at least one fixed sign along a subsequence of prime-exponent ranges. It leaves the large ordinary first hits and unknown Wieferich primes unresolved, so is not squarefree infinitude or a solution of Erdős #1102.*
+*AI-assisted proof note, 27 December 2026. This is an unconditional linear-height actual prime-square exclusion, with a uniform positive relative lower density and no squarefree-seed assumption. Section 6 strengthens the cutoffs to p≤X/4 for each sign individually, p≤X/6 jointly, and p≤X/2 for at least one fixed sign along a subsequence of prime-exponent ranges. Section 7 gives an X log X cutoff on actual integer rows: p≤(9/20)X log X jointly, p≤(2/3)X log X individually, p≤(4/3)X log X for at least one fixed sign along a subsequence. It leaves the large ordinary first hits and unknown Wieferich primes unresolved, so is not squarefree infinitude or a solution of Erdős #1102.*
 
 **Theorem.** For every fixed odd integer c and every fixed η>0, the relative lower proportion of prime exponents r≤X for which BOTH integers 2^r+c and 2^r−c avoid every odd ordinary prime square p² with p≤X/(log X)^η, as well as the two Wieferich prime squares 1093² and 3511², is greater than 0.167. In fact with the cutoff p≤X/100 (ordinary primes only), the relative lower proportion still exceeds 0.147. The lower bounds are uniform over all odd integers c, even if c varies with X. For fixed c both integers are positive for all sufficiently large r. There is no assumption that the specified Wieferich primes are the only ones.
 
@@ -150,3 +150,69 @@ Consequently, at an ordinary prime cutoff P(X)=CX with any fixed C>0, the high-p
   Thus at C=1/2 at least one fixed sign for every fixed c has upper relative good-row density at least 0.0093, with a strictly larger bound from the exact comparisons.
 
 All ordinary prime cutoffs and proportions here refer to actual prime exponents, not a formal infinite union of residue classes. The unfilled branches remain ordinary owners above the stated linear cutoff and unknown Wieferich owners. The improved cutoff p≤X/2 for one sign does not imply infinitely many wholly squarefree terms.
+
+
+## 7. Direct integer-row result: a full X log X prime-height cutoff
+
+The same ordinary raw-mass and finite CRT ideas are stronger when the exponent itself ranges over all positive integers instead of the primes. **For every fixed odd c, the relative lower proportion of actual integer exponents n≤X at which BOTH 2^n±c avoid every ordinary odd prime square p² with p≤(9/20)X log X, and also 1093² and 3511², exceeds 0.0218. For each sign separately the analogous cutoff (2/3)X log X leaves relative lower proportion exceeding 0.0141. At cutoff (4/3)X log X, at least one fixed sign has relative upper good-row proportion exceeding 0.0141.** As in the earlier theorem, these bounds are uniform in the fixed target (even for c varying with X), without an entirely squarefree seed. In particular replacing the global cutoff X log X by each actual row's n log n gives a positive lower natural density of simultaneous good rows at the stated joint height scale.
+
+This extends the preceding constant-linear prime-exponent bounds to the X log X scale on actual integer rows. Unknown Wieferich square owners and still larger ordinary first hits are not excluded.
+
+### Integer raw masses
+
+For an ordinary prime p and d=d_p, the single-sign square event is at most one residue class modulo p d. For both signs jointly it is at most one class modulo p d/gcd(2,d): if d is even and one sign contacts, the other also does, with phase differing by p d/2, so their union is exactly a class modulo that half-period. If d is odd, at most one sign contacts, and there is no halving. These assertions use actual cyclic subgroup membership, and do not depend on prime exponent parity. For brevity put d'=d for single sign and d'=d/gcd(2,d) for both signs. The raw probability in uniform integer residue measure is at most 1/(p d').
+
+An exact integer ceiling census up to 10^6 gives the base mass Σ 1/(p d_p), separated by odd and even d_p, bounded above by
+
+    (65316384362,252017421974)/10^12.
+
+The resulting single-sign raw sum up to 10^6 is <0.317334, and the joint raw sum is <0.569352. For the infinite tail, the order product argument in §2 without any totient factor gives
+
+    Σ_{P<p≤2P} 1/(p d_p) ≤ 1.4√2/(√P log P).
+
+Summing over P=10^6·2^j and using log(10^6)>13.8 yields a single-sign tail <0.0005, and a joint tail <0.001. (For example 1.4√2<1.98 and 1/(1−1/√2)<3.415 suffice for these numerical inequalities.) Thus full ordinary raw masses are respectively less than 0.317834 and 0.570352. The two known Wieferich roots contribute raw masses at most 1/364+1/1755 in the single-sign problem, and at most 2/364+1/1755 in the joint problem; their periods are d, not p d.
+
+### Sharper finite integer CRT banks
+
+We can improve the raw union lower avoidance bounds by exactly the same conditioning idea as §3, but now in all integer residue classes, not only the units. Each ordinary prime's event (for the chosen sign problem) is contained in a single class modulo p d'. For any previously selected finite primes, in the CRT q-coordinate a previous event with q-primary component q^v removes, conditional on all other coordinates, at most one class modulo q^v, of proportion at most 1/q. This also holds at q=2 now; there is no prime-parity restriction. Let t_q count previous selected periods containing q. Given previous avoidance, the conditional probability of any specified q^v class is at most
+
+    min(1, 1/[q^(v−1)(q−t_q)]) if t_q<q, and 1 otherwise.
+
+The proof is as before: divide the original class mass 1/q^v by the retained proportion ≥1−t_q/q, and ignore empty conditioning fibers. Uniformity over the other CRT coordinates permits successive multiplication of these bounds. At the new p-coordinate, earlier periods contain no p, since all their prime factors are smaller than p. The square class prescribes one residue mod p, independently with probability 1/p. Hence the conditional event probability is at most
+
+    B_p=(1/p) ∏_{q^v||d'} min(1, 1/[q^(v−1)(q−t_q)]),
+
+where a factor is interpreted as 1 when t_q≥q. The formula applies to any chosen subset of ordinary primes in increasing order.
+
+To specify an exact finite subset, use the same greedy selection D=1, M=0, all t_q=0, and process ordinary p≤100 in increasing order. Select p if its raw mass w=1/(p d') is at least D B_p, and update D←D(1−B_p), M←M+w, and t_q at all prime divisors of its period when selected. The choice is entirely independent of c. The exact rational and integer [companion checker](../checks/dyadic-integer-row-universal-log-cutoff.py) gives:
+
+    Single sign selected primes:
+      3,23,31,47,89.
+      D_1=134995539/164036345
+      M_1=176192129/984218070
+
+    Joint sign selected primes:
+      3,5,7,11,23,31,43,47,59,83,89.
+      D_2=48653141841720/91358063926789
+      M_2=16173052474890173/31362241813148442.
+
+Here D is a lower bound for avoidance of the selected bank, by multiplying conditional avoidance probabilities, and M is its full raw mass to be removed from the later union bound. All finite-bank actual integer counts equal their periodic probabilities times X+O(1) with a fixed period-dependent additive error uniform in c. The checker verifies the exact comparisons
+
+    D_1+M_1−0.317834−(1/364+1/1755)>0.6808,
+    D_2+M_2−0.570352−(2/364+1/1755)>0.4718.                    (F)
+
+These are the preliminary safe margins, incorporating the full ordinary raw union bound outside the selected finite bank and the two known Wieferich classes.
+
+### From periodic margins to actual X log X cutoffs
+
+For ordinary primes not in a selected bank with true order period L_p=p d_p≤2X, a square class modulo p d' removes at most X/(p d')+1 actual integer exponents. Because d_p≥log_2(p+1), the period condition implies p=O(X/log X) (split off p≤sqrt X); thus the sum of all +1 errors over these primes is O(π(O(X/log X)))=o(X). More precisely, the count of such p is bounded by π(4 log(2) X/log X) plus sqrt X for large X, by treating p>sqrt X, and PNT makes the stated error. The raw sums in (F) consequently control all ordinary prime-square hits with period at most 2X, not just finitely many recurring phases. The two known Wieferich classes are fixed, with only O(1) counting errors. This proves actual preliminary safe row counts ≥(0.6808+o(1))X for either sign, and ≥(0.4718+o(1))X for both signs (using the strictly larger margins in (F)).
+
+When L_p>2X there is at most one hit in 1≤n≤X EVEN ACROSS BOTH SIGNS, as explained in §6. For height cutoff P=κ X log X, the number of these remaining ordinary primes is at most π(P)=(κ+o(1))X by PNT. Therefore subtract at most (κ+o(1))X actual rows from the joint preliminary safe count, or the same amount from either individual count. In particular κ=9/20 jointly and κ=2/3 individually give the claimed lower proportions. For the two separate individual counts combined, charge each high-period prime at most once across both signs, yielding
+
+    liminf_X (G_+(X)+G_−(X))/X ≥ 1.3616−κ
+
+where each G counts actual integer rows good for its corresponding sign at height cutoff κX log X and both known Wieferich primes. At κ=4/3 the right side exceeds 0.0282, so at least one fixed sign has upper proportion exceeding 0.0141. More precisely all these strict decimal margins follow using the strict inequalities (F). Because every n≤X has n log n≤X log X, the positive joint relative lower proportion also gives positive lower natural density of rows clearing their own individual height cutoff (9/20)n log n.
+
+These counting estimates are uniform in c; no prime r parameter or initial seed is used. This argument charges at most one actual high-period first hit per prime and thus bypasses the earlier prime-row sparsity cost. The additive +1 error for short periods is harmless at scale X because the corresponding primes necessarily lie below O(X/log X).
+
+The X log X height order is also a genuine barrier for estimates uniform over moving c without a size bound, conditional on the claimed positive lower ordinary-prime density in [Ogarko, Theorem 1.1](https://arxiv.org/abs/2612.36233), take C sufficiently large that there are at least X distinct odd ordinary primes ≤C X log X. Assign one p_n to each n≤X, and choose an odd integer c by CRT with c≡−2^n mod p_n². Then every positive shift row in this entire block already has an ordinary square owner below that height. The constructed c depends on the growing block; this does not rule out extending the cutoff for each FIXED c beyond the scale. Our bounds at fixed shifts still do not exclude isolated high ordinary first hits or unknown Wieferich owners, and do not establish complete squarefreeness infinitely often.
