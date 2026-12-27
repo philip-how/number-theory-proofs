@@ -58,3 +58,45 @@ When j=1, L=G=P and the inherited p factor is linear, so if parent p was a uniqu
 ## Quantitative number of minimum-depth completions (when l>=2)
 
 Let t=(p-1)/(Cr) be the actual parent coindex. The trace proof above gives primitive xi of order r and psi of order p^l with trace of xi psi equal to 1. Fix them and multiply psi by zeta_p^a, a in Z/p, preserving its primitivity and psi^p (since l>=2). Consider the binary-valued function F(a)=Tr(xi psi zeta_p^a) on Z/p, not identically zero. Over the finite field containing the roots, its discrete Fourier support is contained in the set {2^i mod p:0<=i<f_0}, of size f_p=Cr. For any nonzero cyclic function on Z/p over a field containing the pth roots of unity and of characteristic not p, support size times Fourier support size is at least p: its p cyclic translates span a space whose dimension equals the Fourier support size (diagonalize the circulant matrix); the supports of any basis of translates must cover all p coordinates, since otherwise every translate vanishes at an uncovered coordinate. Apply this to F, giving at least ceil(p/(Cr))=t+1 nonzero bits. Their number is even because sum_a F(a)=0 (all Fourier exponents are nonzero modp). These lifts correspond to distinct Frobenius orbits: a Frobenius power taking one to another fixes psi^p, hence its exponent is a multiple of ord_{p^(l-1)}2=ord_{p^l}2=f_p, so it fixes psi and all the pth roots, forcing the same lift. The fixed xi causes no exception (a necessary condition is already fixing psi^p). For j>h, the projection from primitive r p^j roots to primitive r p^h roots maps each Frobenius orbit onto one orbit, so distinct target orbits still come from distinct source primes. Consequently at least the smallest even integer >=t+1 distinct prime2 completions attain the exact minimum depth L. This is a quantitative actual coindex consequence of a parent's W depth, but still does not force that depth impossible: the number of available completions can be far larger than this lower bound.
+
+
+## Addendum: full-rank local norm signature of an actual Wieferich owner
+
+AI-assisted internally checked appendix, 27 December 2026. This constructs explicit relative norm-one ratios whose local dyadic norm behavior detects the actual parent square-owner property independently of any descendant native factorization. It is not a global norm assertion or an exclusion.
+
+Keep J>=3, P=2^(J-1), B=2^P, C=2^J, r>B+1 odd prime, and actual native p|M_r, with f_p=ord_p2=Cr and h=v_p(M_r)=v_p(2^(p-1)-1). Take descendant odd rank m=r p², K=Q(zeta_{2^J m}), z=zeta_{2^J m}=eta zeta_{2^J}^c, eta primitive m and c odd, beta=1-2/z. Let tau be the order-p automorphism acting on the p²-primary roots by exponent 1+p, fixing the r-primary and dyadic roots. For i=1,...,p-1 put rho_i=tau^i(beta)/beta. Each has norm 1 from K to K^<tau> by the telescoping cyclic norm identity.
+
+If h=1 (ordinary parent), every rho_i has local rational norm N_{K_v/Q2}rho_i=1 at every v|2. Thus it is a local norm at each prime2 from every dyadic cyclotomic extension K_s=Q(zeta_{2^s m})/K. If h>=2 (actual square owner), then in the extension K_{P+1}/K, the p-1 vectors of local dyadic reciprocity obstruction of rho_i at the primes2 are linearly independent over F2, of rank p-1. In particular every nontrivial product of a subset of these ratios fails to be a local norm at some prime2, even though the product has relative norm1 down to K^<tau>. This statement does not test their local behavior at odd primes or assert any global norm there.
+
+### Ordinary case
+
+The previous exact local product formula is
+N_{K_v/Q2}beta=prod_{k=0}^{f-1}(1+B eta^{-P 2^k}),
+f=ord_{r p²}2.
+For h=1, f=f_0 p, f_0=lcm(ord_r2,Cr). Collapsing the p-primary orbit gives the exact value
+prod_{k=0}^{f_0-1}(1+B^p theta^(2^k)), theta=eta^{-P p} primitive r p.
+The automorphism tau fixes theta (its p-primary exponent is now only order p) and the other components, so at every fixed completion the exact local rational norm of tau^i(beta) equals that of beta. Their quotient is 1, giving local norm by cyclotomic reciprocity at all levels, including arbitrarily large s.
+
+### Wieferich case: explicit local parity vectors
+
+If h>=2, f=f_0, and at each prime2 the local norm n_v(beta) satisfies
+n_v(beta)≡1+2^P T_v mod2^(P+1),
+T_v=Tr(theta) mod2, theta=eta^{-P} primitive r p².
+(The expansion is valid since P>=4.) Under the local Artin map of K_v, its restriction to the dyadic cyclotomic level K_{P+1} is determined by n_v(beta)^(-1) and, in this range, the multiplier is 1+2^P T_v. Thus the bit T_v is exactly its order-two local obstruction in that extension. Every conjugate beta has rational local norm congruent to 1 modulo 2^P, so these bits give actual additive F2 reciprocity coordinates.
+
+At a primitive root theta=xi psi in the residue field (xi order r, psi order p²), choose a fixed primitive p-root omega and write psi^p=omega^u, u nonzero mod p. The row of the obstruction matrix (locations v as rows, tau^i(beta), 0<=i<p, as columns) is the binary cyclic function
+F_{xi,psi}(i)=Tr(xi psi omega^(u i))
+=sum_{k=0}^{f_0-1} (xi psi)^(2^k) omega^(u 2^k i) in F2.
+Its discrete Fourier support over an algebraic closure of F2 is contained in the nonzero coset u H_0, where H_0=<2> in (Z/p)^x has size f_p=Cr. Because the values are in F2, the Fourier support is stable under doubling. Hence if the function is nonzero, its support equals the entire coset u H_0 (up to a harmless sign convention; -1 belongs to H_0).
+
+For every nonzero u there exists such a nonzero row. Choose any primitive psi with psi^p=omega^u. The Fourier coefficient at frequency u is
+psi * sum_{0<=k<f_0, f_p|k} xi^(2^k),
+since ord_{p²}2=f_p (h>=2), so all those psi^(2^k) equal psi. The sum is a nonempty polynomial in xi with distinct nonzero exponents less than r (equality of two would imply repeated exponents modulo r p² before period f_0). It has degree<r and no constant term, and cannot vanish at every primitive r-root: divisibility by Phi_r(X)=1+...+X^(r-1) would then force it to be zero or that polynomial. Thus some primitive xi makes this row nonzero. All pairs xi,psi occur as residues of theta for completions over2, up to Frobenius orbits (and trace rows are unchanged on such orbits). In a fixed p-fiber the p lifts are distinct completions: if a Frobenius power carries one to another it fixes psi^p, hence is a multiple of ord_p2=f_p and fixes psi itself since h>=2.
+
+The rows of this matrix are closed under cyclic shifts, since tau permutes the completions. For any nonzero row of Fourier support uH_0, the space spanned by all its cyclic shifts, over a field containing omega, has dimension |uH_0| and is precisely the Fourier coordinate subspace supported there (diagonalize the cyclic shift, whose p distinct eigenvalues exist since p odd). As every coset uH_0 has a nonzero row, the total row space contains all nontrivial Fourier coordinates. No row has a zero-frequency coefficient. Hence matrix rank exactly p-1, over the algebraic closure and therefore over F2 (rank unchanged by field extension). Equivalently, the p column vectors V_i have sum zero and rank p-1.
+
+The local obstruction vector for rho_i is V_i+V_0. These p-1 difference vectors span the entire column space, because their sum over i=1,...,p-1 is V_0 (using sum V_i=0 and p odd). Therefore they too have rank exactly p-1 and are linearly independent. This proves the Wieferich claim. For comparison the ordinary case gives all zero ratio vectors, so this is a sharp local rank test, 0 versus p-1, for whether the parent actual native prime has e=1 or e>=2.
+
+### Scope
+
+At level P+1, this is a genuinely independent family of local norm obstructions of relative norm-one elements. It detects parent W status, not merely exponent parity in a weighted native residue-degree inequality. Nevertheless there is no theorem requiring relative norm-one elements from this odd-degree conjugation to be local norms in the distinct dyadic cyclotomic tower. The order-p automorphism permutes the local obstruction coordinates, and norm-one only forces their orbit sum zero, exactly the rank p-1 augmentation relation proved above. At odd primes these ratios may carry distinct native prime factors and further valuation conditions. No contradiction or fixed-shift square-free infinitude follows.
