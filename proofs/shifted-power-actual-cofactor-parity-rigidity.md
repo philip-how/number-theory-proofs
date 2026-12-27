@@ -191,3 +191,43 @@ of the stable characteristic earlier in §5 (but with no condition here on its c
                                                                \tag{11}
 \]
 Indeed otherwise (10) is \(O(r\log X/\log\log X)=o(W)\), using \(X^\nu\le W\le2X+O_c(1)\), while \(2^D\le s_0\); the product would be a prohibited sparse recurrence. More generally if (10) fits the window budget then the number \(u\) of distinct degrees itself must satisfy \(2^u>s_0\). This necessary finite-field spectrum restriction works also for noncyclotomic integral characteristics and repeated factors. It does not exclude characteristics with large irreducible degrees or unrestricted actual singleton square divisors.
+
+### Polynomial-size parity rank on the actual ordinary tame grid
+
+The fixed-dimensional torus proof has a stronger application to a large special family of taps. Keep a fixed nonzero shift \(c\), an actual ordinary prime-square divisor \(p^2\mid 2^n+c\), \(X<n\le2X\), \(X^\kappa\le p\le X^B\) and \(d=\operatorname{ord}_p2\ge X^\lambda\) for fixed positive exponents. Here ordinary means \(v_p(2^d-1)=1\), and we write \(\beta=(2^d-1)/p\bmod p\ne0\). Work with the canonical actual binary prefix of §1, before its bounded final correction. Fix \(\eta>0\). There exists a fixed \(\gamma>0\) such that, for all sufficiently large \(X\), for every integer \(1\le L\le X^\gamma\), every nonempty subset \(S\subseteq\{0,1,\ldots,L\}\), and every contiguous interval \(J\) of at least \(X^\eta\) nonnegative starting positions for which all needed bits \(i+jd\) with \(i\in J,\ j\in S\) fit the canonical prefix, the parity of those bits is nonconstant on \(J\). In fact with \(s=|S|\) the absolute average sign is at most \(1-1/(64s^3)\).
+
+This improves the logarithmic tap budget of (1) on the ordinary tame-step grid to a polynomial budget. In particular, whenever the entire grid \(0,\ldots,L\) fits with these starting positions, its binary tap matrix on \(J\) has full column rank \(L+1\). The same statement holds after a common nonnegative bit-position offset, incorporated in the consecutive starting interval. The actual prefix length matters: to use all \(L+1\) columns on an interval of \(t\) starts inside a word of length \(W\), one needs \(t+Ld\le W\). No assertion is made about polynomial-size grids when \(d\) is so large that they do not fit.
+
+**Proof.** The binomial identity \(2^{jd}\equiv1+j\beta p\pmod {p^2}\) is exact for each nonnegative \(j\). With \(f\) the half-interval sign function of §1, put
+\[
+ x_i=\{2^i/p^2\},\quad y_i=\{\beta 2^i/p\},\quad
+ G(x,y)=\prod_{j\in S}f(x+jy).
+\]
+Then the actual sign product at each valid start is exactly \(G(x_i,y_i)\). The characters \((1,j)\) are nonzero and pairwise distinct up to sign. Hence on the connected Haar two-torus the geometric estimate (2) of §2 gives
+\[
+                      \left|\int G\right|\le1-1/(32s^3).
+\]
+Unlike for general tap configurations, this torus is fixed dimensional even if the number of taps grows polynomially.
+
+The same Bourgain--Chang incomplete orbit estimate used in §3 supplies a fixed \(\delta>0\), depending only on \(\kappa,B,\lambda,\eta\), such that every nontrivial Fourier mode \(e(ax_i+by_i)\) with \(0<\max(|a|,|b|)\le M<p\) has normalized average over \(J\) of absolute value \(O(X^{-\delta})\). Indeed its coefficient modulo \(p^2\) is \(a+b\beta p\); if \(a\ne0\) then it is a unit modulo \(p\), whereas if \(a=0\), it is divisible by \(p\) but not \(p^2\). The reduced denominator is accordingly \(p^2\) or \(p\). All conditions of the prime-power Bourgain--Chang estimate remain uniform as in §3: its prime is a fixed power of the reduced modulus, the order of 2 is at least \(X^\lambda\), the interval length at least \(X^\eta\), and an arbitrary initial exponent is absorbed in the unit additive coefficient. The same bound separately holds for the one-dimensional marginal \(x_i+jy_i\), for all nonzero frequencies of absolute value at most \(M<p\): modulo \(p^2\) its coefficient is the frequency times \(1+j\beta p\), a unit. Decrease \(\delta\), if necessary, so \(0<\delta<\kappa\).
+
+Let \(M=\lfloor X^{\delta/8}\rfloor\), \(h=M^{-1/2}\), and use normalized Fejér kernels of cutoff \(M\). Their mass at circle distances greater than \(h\) is \(O(1/(Mh))\). A union of at most two circle intervals of total length \(b\) therefore contains at most \(O(b+h+MX^{-\delta})\) empirical mass in any marginal \(x_i+jy_i\). To see this without an additional discrepancy theorem, enlarge the intervals by \(h\), convolve their indicator with the one-dimensional Fejér kernel, and note that the convolution at a point of the original intervals is at least \(1-O(1/(Mh))\). Its average is its Haar integral (the enlarged length \(\le b+4h\)) plus \(O(MX^{-\delta})\), by the Fourier bound and the fact that every convolution coefficient has absolute value at most 1. For large \(X\) the pointwise lower bound is at least \(1/2\). Intervals wrapping around the circle can equivalently be treated as circular arcs.
+
+For a translation of each coordinate of distance at most \(h\), each sign \(f(x+jy)\) changes only when \(x+jy\) is within distance \((1+L)h\) of a half-interval boundary. For either empirical or Haar measure, the union bound over \(s\) signs gives \(O(s(1+L)h+sMX^{-\delta})\) for the empirical mismatch and the same or smaller Haar mismatch. Distances are circular; if an arc exceeds length one, the trivial bound still has the displayed form. Averaging these translations against the product Fejér kernel, and bounding the exceptional large translations by their tail mass, yields
+\[
+ \left|\mathbb E_J G-\mathbb E_J(G*K_M^{\otimes2})\right|
+   \ll s(1+L)h+sMX^{-\delta}+\frac1{Mh}.
+\]
+The smoothed function has at most \((2M+1)^2\) Fourier modes, each coefficient bounded by 1. Its constant term is exactly \(\int G\). The above two-dimensional uniform Fourier estimate therefore bounds the difference between its empirical mean and Haar mean by \(O(M^2X^{-\delta})\). Combining,
+\[
+ \left|\mathbb E_J G-\int G\right|
+ \ll s(1+L)X^{-\delta/16}
+        +sX^{-7\delta/8}
+        +X^{-\delta/16}
+        +X^{-3\delta/4}.
+\]
+Constants are uniform for all \(S\) and \(L\). Choose \(\gamma=\delta/200\); since \(s\le L+1\), the error is \(o((L+1)^{-3})\). Thus the Haar gap above retains at least half its size for all allowed subsets, proving the parity statement. Full column rank follows because a nonzero binary kernel vector would impose constant zero parity on all starts (constant one also excluded).
+
+A density-one specialization to the actual ordinary polynomial-height owners \(p>X\) on the fixed independent shifts \(|c|\) not a power of 2 follows by the same tame-order deletion as in §5. This is a local lower bound on the rank of tame-step decimated matrices at actual square owners, not a statement on the frequency of actual owners or full fixed-shift squarefreeness. In particular the higher-dimensional unrestricted tap parity bound (1) retains its original logarithmic budget.
+
+As an exact small consistency check at the actual \(+3\) owner \(p=937,n=395\) above, the tame order is \(d=117\), \(\beta=191\), and the padded quotient differs from the canonical reciprocal prefix only at zero-based bit \(394\). For each \(L=1,2,3\), take every nonempty subset of the grid \(0,d,\ldots,Ld\) and every 24-position starting interval within the starts \(0\le i<395-Ld-5\). There are 1,921 such subset/interval pairs in total. No parity is constant on any of them; the largest run length observed among subsets for each \(L\) was 19. This check uses exact integer modular remainders, not floating approximations, and is not required for the asymptotic theorem.
