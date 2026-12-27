@@ -158,3 +158,36 @@ More intrinsically merge the indices with the same odd part as in the period dis
                          \le2\sum_{\ell}\ell b_\ell=o(W),
 \]
 where the last inequality uses the factors \(\rho_a\le2^a\) from the odd-part reduction. Therefore the number of divisibility-maximal adjusted periods itself must obey (9). More generally whenever a list of \(v'\) positive integers covers every \(L_m\) by divisibility and has total sum at most \(W-X^{\nu/2}\), the corresponding product of \(v'\) binomials is a prohibited sparse annihilator unless \(2^{v'}>s_0\). This is an exact sparse-cover capacity, including lcm grouping of several adjusted periods when the degree budget permits. It does not estimate the frequency of cyclotomic characteristics of large index diversity.
+
+### Any integral recurrence: irreducible-factor order and degree diversity modulo 2
+
+The sparse-cover obstruction does not in fact require a cyclotomic characteristic. Keep the actual ordinary-owner and window assumptions of §5, with matching length \(W\ge X^\nu\), the constant \(s_0\) chosen for window exponent \(\nu/2\), and suppose any monic integral characteristic \(Q\) of degree \(r<W\) annihilates the matching binary block on all consecutive valid windows. In characteristic 2 write
+\[
+  \overline Q(T)=T^a\prod_i F_i(T)^{b_i},
+\]
+where the \(F_i\) are distinct monic irreducibles other than \(T\), and put \(d_i=\deg F_i\). For each \(i\), let \(m_i\) be the odd multiplicative order of any root of \(F_i\) in \(\mathbb F_{2^{d_i}}\). All its roots have the same order, which divides \(2^{d_i}-1\). As the odd-order binomial is squarefree, with \(B_i=2^{\lceil\log_2 b_i\rceil}\) the factor \(F_i^{b_i}\) divides \(T^{m_iB_i}-1\) over \(\mathbb F_2\).
+
+Keep the divisibility-maximal adjusted periods \(L_i=m_iB_i\), removing duplicate periods, and let their number be \(v\). The product of their binomials times \(T^a\) is a nonzero multiple of \(\overline Q\): each omitted period divides some retained period, and the distinct irreducible factors \(F_i\) are coprime. This polynomial has degree at most \(a+\sum_i L_i\le a+2\sum_i b_im_i\), and at most \(2^v\) terms. Thus whenever the first (or the weaker second) degree bound is at most \(W-X^{\nu/2}\), one has \(2^v>s_0\). The exact same conclusion applies to any other list of \(v\) covering periods whose sum plus \(a\) is at most \(W-X^{\nu/2}\). The transient factor \(T^a\) costs degree but does not increase support.
+
+There is a useful unconditional cover by the degrees themselves. For every degree \(d\) present, let \(E_d=\max_{i:d_i=d}b_i\) and use a single binomial of period
+\[
+                  (2^d-1)2^{\lceil\log_2 E_d\rceil}.
+\]
+It covers all factors of that degree with their required multiplicities. If \(u\) is the number of distinct nonzero degrees and \(D=\max_i d_i\), the product with \(T^a\) has support at most \(2^u\le2^D\) and degree at most
+\[
+ a+2\sum_d (2^d-1)E_d
+ \ \le\ a+2\frac{2^D-1}{D}(r-a).                 \tag{10}
+\]
+Here \(\sum_d dE_d\le\sum_i d_i b_i=r-a\), and \((2^d-1)/d\) is increasing in positive integers (its successive numerator difference after cross multiplication is \(2^d(d-1)+1>0\)). The case of no nonzero degrees, i.e. \(\overline Q=T^a\), is excluded whenever \(a\le W-X^{\nu/2}\), by the one-tap relation.
+
+In particular in the low-rank scale
+\[
+              r\ll W\frac{(1+\log\log(3W))^3}{(\log(3W))^4}
+\]
+of the stable characteristic earlier in §5 (but with no condition here on its complex roots), the reduction modulo 2 must contain an irreducible factor of degree
+\[
+                 D > \lfloor\log_2 s_0\rfloor
+                   =\log_2\log X-\log_2\log\log X-O(1).
+                                                               \tag{11}
+\]
+Indeed otherwise (10) is \(O(r\log X/\log\log X)=o(W)\), using \(X^\nu\le W\le2X+O_c(1)\), while \(2^D\le s_0\); the product would be a prohibited sparse recurrence. More generally if (10) fits the window budget then the number \(u\) of distinct degrees itself must satisfy \(2^u>s_0\). This necessary finite-field spectrum restriction works also for noncyclotomic integral characteristics and repeated factors. It does not exclude characteristics with large irreducible degrees or unrestricted actual singleton square divisors.
