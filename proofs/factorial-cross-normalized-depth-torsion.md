@@ -1,0 +1,104 @@
+# Simultaneous cross-normalized p-log torsion of an actual factorial square owner
+
+AI-assisted research, 27 December 2026. This unconditional result detects the depth-two case through several *different actual normalized factorial fields*, unlike the anti-regulator of the original canonical field which has index one at both depths one and two. It is not a prohibition of a square owner.
+
+## 1. Three cross-normalizations
+
+Fix a positive integer c and s∈{+1,−1}. Let n be sufficiently large, F=n!/c, S=F+s, and suppose an exterior prime p>n has exact depth h=v_p(S)≥1. This equals the raw depth in n!+s c since p∤c. All fixed rational denominators below are p-units, and the positive numbers
+```
+       F_t=F/t,       t∈T={2,4,4/3},
+```
+are even integral for all sufficiently large n. Define the real quadratic fields and integral norm-one units
+```
+       K_t=Q(√(F_t(F_t+s))),
+       ε_t=(√F_t+√(F_t+s))²
+           =2F_t+s+2√(F_t(F_t+s)).
+```
+The radicands are positive. The fields are nontrivial for large n: write F_t=d_t A_t² and F_t+s=e_t B_t² with positive squarefree d_t,e_t. Their coprimality follows from the difference s. Every prime in (n/2,n], except the finitely many dividing the numerator or denominator of c t, occurs once in F_t. Thus d_t>1 and D_t=d_t e_t>1. By the prime number theorem,
+```
+       log D_t ≥ log d_t ≥ (1/2+o(1))n.
+```
+This argument does not assume that F_t+s is nonsquare. The displayed ε_t is a quadratic algebraic integer of norm one, as its two conjugate values are 2F_t+s±2√(F_t(F_t+s)) with product one.
+
+Since p|F+s, modulo p we have F≡−s and hence F_t≡−s/t, F_t+s≡s(1−1/t). For each listed t≠1 both residues are nonzero for large p. Thus p is unramified in K_t.
+
+## 2. Exact depth h in every other field
+
+The trace of the displayed unit satisfies the exact identity
+```
+        ε_t+ε_t^(-1) = 4F/t+2s
+                     = (4/t) S + b_t,
+        b_t=s(2−4/t).
+```
+For t=2,4,4/3 respectively the numbers b_t are 0,s,−s. Put P_t(X)=X²−b_t X+1. The polynomial P_t is the cyclotomic polynomial Φ_{r_t}, where r_t=4 if b_t=0, r_t=6 if b_t=1 and r_t=3 if b_t=−1. We have the exact identity
+```
+        Φ_{r_t}(ε_t)=(4/t) S ε_t.                         (1)
+```
+At every prime of K_t over p, use the p-adic valuation normalized by v_p(p)=1. The coefficient 4/t and the unit ε_t have valuation zero, so (1) has valuation exactly h. Since r_t∈{3,4,6} and p≥5, the polynomial X^{r_t}−1 is separable mod p. All its cyclotomic factors have pairwise disjoint root sets in residue-field extensions, and a root of Φ_{r_t} has exact order r_t. Thus ε_t has exact residue order r_t and all complementary factors of X^{r_t}−1 are p-units at ε_t. Consequently
+```
+        v_p(ε_t^{r_t}−1)=h
+        v_p(log_p ε_t)=h.                                (2)
+```
+For the latter equality use log_p ε_t=r_t^(−1)log_p(ε_t^{r_t}); r_t is a p-unit and the first term of the logarithm series dominates because h≥1>1/(p−1). The equality holds at every p-adic component, split or inert.
+
+It is important that (2) also describes the local logarithm of a *fundamental* unit up to multiplication by a p-adic unit. This remains true even in the exceptional case that some F_t+s is a square. Let η_t>1 be the least positive norm-one unit in the maximal quadratic order of K_t. Write ε_t=η_t^{k_t}. The integral-coordinate expression for η_t gives η_t−η_t^(-1)=u_t√D_t with a positive integer u_t. Consequently log η_t≥(1/2)log D_t≫n, while log ε_t=O(n log n). Hence k_t=O(log n), uniformly over our three fixed t. The generator θ_t>1 of the full unit group modulo signs is either η_t or has square η_t. Thus ε_t=θ_t^{k'_t} for some k'_t≤2k_t=O(log n)<p. This exponent is a p-unit. Whether or not a norm-minus-one unit exists, the closed local logarithmic image of the entire global unit group of K_t is therefore exactly Z_p log_p ε_t. For nonsquare F_t+s one can alternatively use the stronger [primitive factorial Pell theorem](factorial-valuation-residue-mass-primitive-pell.md); the index bound just proved avoids any square exception here.
+
+As K_t is unramified at p, the logarithmic anti lattice of the product of its local principal-unit groups at p is p times the trace-zero integral lattice, of rank one over Z_p, with its primitive elements of normalized valuation one in each component. In the split case it is pZ_p(1,−1); in the inert case it is p√D_t Z_p since p is odd and does not divide D_t. The logarithm of ε_t is anti as its conjugate is ε_t^(-1). Hence by (2) the exact anti regulator index is
+```
+                         p^(h−1).                         (3)
+```
+In particular an ordinary depth-one owner gives the minimal index, while a depth-two owner gives the nontrivial index p. This is sharper at depth two than the index p^floor((h−1)/2) in the original canonical field Q(√(F(F+s))).
+
+By the classical ray class exact sequence, equivalently the argument in the local appendix of the previous Pell note, the anti part of the maximal abelian pro-p Galois group over K_t unramified outside p fits into
+```
+  0 → Z/p^(h−1)Z → G(K_t,p)^− → Cl(K_t)(p) → 0.          (4)
+```
+The global class group term is anti because conjugation acts as inversion; no restriction on its size is imposed. The injected local cyclic group already forces an element of order p when h≥2, irrespective of that class group. The plus part is the rank-one cyclotomic Z_p group.
+
+## 3. Independence of the three fields
+
+The rational squareclass defining K_t is [1+s t/F]. They are independent for all sufficiently large F. Here is a finite elementary argument which also handles the fixed rational multiplier t=4/3.
+
+For any nonempty subset U⊂T put k=|U| and
+```
+       Q_U(Z)=∏_(t∈U)(1+s t Z).
+```
+It is a rational polynomial with distinct simple roots and positive constant term one, so is not a square polynomial. Let H_U(Z) be the analytic square root with H_U(0)=1. Its Taylor coefficients are rational (use the binomial series) and infinitely many are nonzero: otherwise H_U would be a polynomial whose square is Q_U. Choose a fixed integer a≥ceil(k/2) such that the coefficient at degree a+1 is nonzero.
+
+Suppose Q_U(1/F) were a rational square for arbitrarily large positive integral F. Its positive rational square root would equal H_U(1/F) for large F. Fix an integer M clearing the denominators of all t. The denominator of Q_U(1/F) divides (M F)^k, so the denominator of its rational square root divides (M F)^ceil(k/2), by primewise valuations. For either r=a or r=a+1, a fixed integer times F^r clears the denominators both of this rational square root and of the Taylor truncation of H_U(1/F) through degree r. Their difference is O_U(F^(−r−1)) by analyticity near zero. After clearing denominators it is an integer of magnitude O_U(F^(−1)), so must be zero for all large such F. The two truncations would both equal the same rational square root, contradicting the nonzero intervening coefficient times F^(−a−1).
+
+There are only finitely many U, so all three squareclasses are independent for sufficiently large F. Thus their compositum
+```
+                  L = K_2 K_4 K_(4/3)
+```
+is totally real, abelian and Galois of degree 8 over Q, and the three quadratic characters χ_t of Gal(L/Q) are distinct and independent. The prime p is unramified in L by the preceding unramified assertions.
+
+## 4. Three independent torsion characters in one actual compositum
+
+Let G(L,p)=lim_k Cl_{∏_(𝔭|p)𝔭^k}(L)(p), the maximal abelian pro-p class-field group unramified outside p. Use ordinary ray class groups; real-place ramification cannot contribute to the odd-p part. The exact ray sequence at finite level, taking p-primary inverse limits and using the local logarithm, gives
+```
+   0 → Λ / (closed log global-unit image) → G(L,p)
+                                      → Cl(L)(p) → 0,
+   Λ = p (O_L ⊗ Z_p).                                    (5)
+```
+All local fields are unramified at p, so logarithm is an isomorphism from the product of principal units onto Λ. The finite prime-to-p residue-unit factors disappear in the inverse limit of p-primary components. As usual, the kernel is the closure of the global-unit image by the finite exact sequences and compactness. This is the same exact-sequence construction as in §2, in the compositum.
+
+Every character of Gal(L/Q) takes values ±1. Its idempotent in the Z_p group ring exists because p∤8. Applying the orthogonal idempotent for χ_t to (5) preserves exactness. That projection on Λ is exactly the anti lattice of K_t, under its natural embedding into L⊗Q_p. Indeed averaging over the four-element subgroup H_t=Gal(L/K_t) projects integrally onto its invariant sublattice, which equals p(O_(K_t)⊗Z_p) by fixed-field descent of integral elements. Projecting on the minus character of the residual two-element quotient gives the asserted anti lattice.
+
+The same projection of the closed global-unit logarithmic image is exactly the local logarithmic image of the units of K_t in that anti lattice. For a global unit u of L, averaging over H_t gives (1/4)log Norm_(L/K_t)u, and this norm is a global unit in K_t. The factor 1/4 is a p-unit. Taking the minus projection does not change the resulting unit lattice since the trace of every global-unit logarithm of a quadratic field is zero (the rational norm is ±1). Conversely a unit of K_t is itself a unit of L and is fixed by the averaging projector; its logarithm lies in the minus part. These inclusions also hold after taking closures, since the projections are continuous and all relevant projected subgroups are compact. Thus equality holds, without invoking a general Leopoldt statement for a larger nonabelian field.
+
+By (3), in each of the three χ_t components, the local kernel in (5) has exact order p^(h−1) and is cyclic. In particular
+```
+     (Z/p^(h−1)Z)^3  ↪  G(L,p)
+```
+with the three cyclic factors supported in three distinct quadratic-character eigenspaces. They are independent because the idempotents are orthogonal. Each component has exact sequence
+```
+  0 → Z/p^(h−1)Z → G(L,p)_(χ_t) → Cl(L)(p)_(χ_t) → 0.
+```
+The finite class group contributions need not split from these local factors.
+
+This gives a simultaneous depth detector: an actual square owner h≥2 forces genuine p-torsion from the logarithmic regulator in three independent real quadratic characters of a compositum built entirely from three other normalized factorial shifts. At ordinary depth one these particular local indices are all one. The three choices arise from the three rational traces 0,+1,−1 of nontrivial root-of-unity reductions away from the ramified traces ±2.
+
+## 5. Scope
+
+No claim is made that these moving quadratic fields are p-rational for all exterior p, nor that their simultaneous p-adic logarithmic congruences are impossible. The torsion detected here is a precise necessary consequence of the actual owner, and does not by itself exclude it. It differs from a statement about the original canonical squareclass, which cannot distinguish removal of a square p². The present fields involve F+t s with t distinct from one, so each is unramified at the selected p and its global unit log detects the full depth h. No squarefree cofactor hypothesis and no abc or effective Ridout input is used.
