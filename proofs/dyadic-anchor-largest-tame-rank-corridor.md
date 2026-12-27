@@ -171,3 +171,78 @@ For any fixed q, the same elementary numerator u_i^q−1 bounds its p count by O
 The enlarged direction inventories for independent families have O(T_{d,i}²)=O(x^{8/3}) logarithmic mass, still polylogarithmic. Their low weights remain O(1) in sum by Mertens through T_{d,i}³, max O(1/Z), and high conditional sum via Y*=x^20 and raw exp(Rz) tail remain negligible. The precise same gcd argument from §7–8 proves ord_p(u_ij)>T_{d,i} for every chosen direction at a new prime, since ord_p(u_ij)≤T_{d,i} would imply d≤|k_ij|T_{d,i}≤T_i. No independence assumption on the directions themselves is needed beyond their already prescribed nontriviality; the improved base threshold uses only a_i,u_i independence.
 
 Across the fixed menu the bound is now λ≤A_2(sqrtκ+τ^{3/2})x/z and max w≤A_1κ/ζ²+o(1), with constants independent of sufficiently small fixed κ,τ. Choose τ along with κ sufficiently small to keep R=2ceil(1000 A_2(sqrtκ+τ^{3/2})x/z) and U=2e^{100Rz}≤N^{1/1000}. The full all-zero weighted CRT theorem and subsequent conditional/rank-tail counts are unchanged. Thus the stronger unconditional global base and direction rank cutoffs coexist with the prime-divisor corridor Y=κ x²z² and near-linear ordinary cutoff. This is still partial: neither a minimum rank of this order nor the independence argument excludes arbitrary high singleton square owners.
+
+## 10. A global normalized target-rank cutoff by selecting small stride valuations
+
+For every fixed normalized rational target u_i≠±1 one can additionally ensure that **every new prime divisor p outside fixed exceptions has ord_p(u_i)>T_u**, where
+
+    T_u=τ_u x^{2/3} z^{1/3}
+
+and fixed τ_u>0 is sufficiently small. This supplies a genuine global lower bound for normalized target ranks, complementing the stronger base-rank cutoff. Root-of-unity targets are not covered by this particular assertion since their ranks are intrinsically bounded.
+
+The stride is still chosen before the residue sieve. First build the stride from §2 (including prescribed progression and Page support). Then, before computing any of the actual a_i^L ranks or low constraints, choose the exponents of its small primes q≤T_u as follows. For large X,T_u<Z, so all these primes are already present in L0; only their exponents will be increased. The choice depends on the fixed targets and X, not the future offset r.
+
+For each family with u_i≠±1, consider every prime p outside fixed exceptions with
+
+    2≤d=ord_p(u_i)≤T_u.
+
+This inventory is finite because for each d, p divides the nonzero numerator u_i^d−1. Assign such a tuple (i,p,d) to q=P^−(d), a prime ≤T_u. Since the offset r will be prime>N/2>T_u, q∤r. A contact u_i≡a_i^{Lr} modp necessarily implies
+
+    v_q(d)=max(v_q(ord_p(a_i))−v_q(L),0).
+
+As v_q(d)>0, this allows precisely one nonnegative bad stride exponent
+
+    e=v_q(ord_p(a_i))−v_q(d)
+
+if it is nonnegative, and no bad exponent otherwise. Avoiding this assigned bad exponent suffices to rule out that tuple, irrespective of all other stride exponent choices and of r. Each bad e has its corresponding tuple with
+
+    log p ≥ (e+1) log q,
+
+because q^{e+v_q(d)} divides ord_p(a_i) and hence p−1. Distinct e for a fixed q arise from distinct tuples (even if p is repeated across families).
+
+For each q define B_q as the total of log p across all its assigned tuples, counting family multiplicity. The fixed numerator height estimate gives
+
+    B_q ≪ ∑_{d≤T_u, P^−(d)=q} d,
+
+with constant depending only on the fixed nonroot targets: for each i,d the primes of exact rank d form a subset of the prime factors of the numerator u_i^d−1, whose log absolute value is O_i(d). If h consecutive integers starting from any current nonnegative stride exponent e_0 are forbidden, choosing distinct tuples for them yields
+
+    B_q ≥ log q ∑_{j=0}^{h−1}(e_0+j+1)
+        ≥ h(h+1) log q/2.
+
+It follows that there is an allowed exponent e≥e_0 with increment O(sqrt(B_q/log q)+1), and we may pick it independently for each q. Increase the stride to these chosen valuations. No new stride prime is introduced. Every originally frozen coordinate remains frozen, and every tuple with low normalized target rank d≥2 has now been excluded before the residue sieve.
+
+The total extra log-stride cost is
+
+    O(∑_{q≤T_u, q prime} [sqrt(B_q log q)+log q])
+      = O(T_u^{3/2}/sqrt(log T_u)).
+
+Indeed for q>sqrt(T_u), the only d≤T_u with least prime factor q is q itself, so B_q=O(q), and the sum of sqrt(q log q) is O(T_u^{3/2}/sqrt(log T_u)) by the prime count. For q≤sqrt(T_u), bound B_q by all multiples of q through T_u, giving O(T_u²/q). Their contribution is at most
+
+    O(T_u ∑_{q≤sqrt(T_u)} sqrt(log q/q))
+      = O(T_u^{5/4}/sqrt(log T_u)),
+
+using the elementary prime partial-summation bound ∑_{q≤V} sqrt(log q/q)≪sqrt(V/log V). The remaining ∑ log q is O(T_u). Substituting T_u=τ_u x^{2/3} z^{1/3} makes the dominant extra cost O(τ_u^{3/2} x), so choose τ_u sufficiently small depending on the fixed targets and ε. The ζ choice for L0, the Page closure o(x) cost, and τ_u are chosen with fixed margin so L≤X^ε still holds. All modified primes are ≤T_u<Z, so no P−1 closure or new large stride prime is required. Increasing existing small exponents only strengthens the fully frozen prime-power parts used in the tame rank selection.
+
+If d=1 then p divides the fixed numerator u_i−1, hence is an anchor divisor (the rational u_i=1 would contradict the nonzero anchor); it is not a new prime. Thus the preceding valuation choices imply the claimed normalized-target rank cutoff **for all new prime divisors, even unbounded p**, without the small-coordinate caveat in §8. The caveat there describes the unmodified stride; this new independent pre-freezing step removes it up to T_u.
+
+The low sieve in §§3–7 and optional base/direction extensions §§8–9 are run with this final modified L from the outset. All their weight estimates were uniform in L subject to the small-coordinate and Page freezes, so remain valid. This additional global rank threshold coexists with every previous prime-divisor, ordinary square, and global reduction conclusion, but does not exclude unbounded singleton square owners.
+
+## 11. Optional normalized-rank roughness profile
+
+Fix any δ>0 and sufficiently small fixed σ>0. In the pre-freezing step of §10, additionally assign to each prime q the target ranks d with P^−(d)=q and
+
+    d≤T(q)=σ x/q^{1/2+δ}.
+
+Only q satisfying q≤T(q) occur, hence q≤(σ x)^{1/(3/2+δ)}=o(Z). The same numerator inventory bound for this additional collection of tuples is B'_q≪T(q)²/q by summing over all positive multiples of q through T(q). Combine both old and new bad exponents in each q, then select one allowed exponent at least the current stride valuation by the consecutive-bad-exponent argument of §10. Subadditivity sqrt(B_q+B'_q)≤sqrt B_q+sqrt B'_q shows that the extra log-stride cost is at most
+
+    O(∑_{q prime} T(q) sqrt(log q/q)
+        +∑_{q≤(σ x)^{1/(3/2+δ)}} log q)
+      = O_δ(σ x) + o(x),
+
+since ∑_{q prime}sqrt(log q)/q^{1+δ}<∞, even summing over all integers. Choose σ small with another fixed margin, after τ_u and ζ are selected. No new stride primes arise. All changes occur before evaluating actual tame ranks, so every previous sieve bound remains uniform.
+
+Consequently every new prime divisor with a fixed nonroot normalized target u_i now has target rank d=ord_p(u_i) satisfying jointly
+
+    d>T_u   and   d>σ log X/(P^−(d))^{1/2+δ}.
+
+Equivalently, for example, if 2/3<θ<1 and such a rank d≤(log X)^θ, then its least prime factor must exceed σ^{1/(1/2+δ)} (log X)^{(1−θ)/(1/2+δ)}. This gives a global roughness profile at ranks between the universal T_u cutoff and linear-log scale, while all prior base/direction ranks, prime-divisor corridor and square-avoidance statements remain intact. It is not an exclusion of arbitrary large normalized target ranks or square owners.
