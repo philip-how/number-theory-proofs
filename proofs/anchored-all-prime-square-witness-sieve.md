@@ -187,3 +187,44 @@ Since p divides the left-hand side and F_i(n0+L) is a fixed nonzero integer, onl
 Finally, if both Q_p(a_i) and Q_p(u_i) are nonzero, (E) implies p∤r (and p∤L was already assumed). This is precisely the first type in the stated dichotomy. The proof eliminates the second type entirely if its fixed simultaneous nonordinary set is finite and T includes it.
 
 The reduction relies only on exact lifting congruences, finite descending order closure, and Fermat's little theorem. It makes no quantitative assumption on the remaining ordinary primes and provides no bound on their first square-contact height.
+
+## 8. Prime factors p≡1 mod r on prime-offset rays have a much larger height
+
+Keep the fixed families and a prime-offset ray n=n0+Lr, with fixed positive L and r prime. Fix the rational targets u_i=−B_i/(A_i a_i^{n0}) and assume u_i≠1,−1 for this section. No ordinary/nonordinary assumption is necessary.
+
+**Primitive-branch theorem.** For every fixed A>0, for relative density one of the prime exponents r, simultaneously for all i, every prime p dividing F_i(n0+Lr) with r|p−1 satisfies
+
+  p > r^(3/2)/(log r)^A.
+
+More precisely the number of exceptional prime r in [X/2,X] is O_{fixed families,L,A}(X/(log X)^(2A+1)) for all sufficiently large X. For each fixed κ>0 the number of such r in [X/2,X] having any prime factor p≤κ r^(3/2) with r|p−1 is O_{fixed families,L}(κ² X/log X), with the implied constant independent of κ (large-X threshold may depend on κ). Thus a sufficiently small fixed κ gives a positive relative proportion free of every such factor below κ r^(3/2) across the finite menu.
+
+Here the excluded branch is all primes satisfying r|p−1; it includes every primitive-rank factor (r dividing the tame order), but is stronger than that restriction. It controls all factors in the excluded branch, not just square owners. Factors with r∤p−1 remain outside this cutoff.
+
+### 8.1. Fixed-ratio factor count
+
+A prime p dividing F_i(n0+Lr) is coprime to A_i a_i B_i by the fixed coefficient coprimalities. Thus modulo p,
+
+  a_i^{Lr}≡u_i.
+
+If r|p−1, write p=kr+1, with k≥1. Raising the displayed congruence to k and using Fermat's theorem gives
+
+  u_i^k ≡ a_i^{Lkr}=a_i^{L(p−1)}≡1 mod p.
+
+Since u_i is rational and not ±1, writing u_i=x_i/y_i in reduced integer form gives the nonzero integer x_i^k−y_i^k, whose logarithmic absolute size is O_{u_i}(k). Every such p is a prime divisor of this fixed integer for the particular value of k. For r≥X/2, p> X/2, hence the number of possibilities for p for one k and family i is O_{u_i}(k/log X). Once p,k are fixed, the prime exponent r=(p−1)/k is uniquely determined.
+
+If p≤r^(3/2)/(log r)^A and X/2≤r≤X, then k=(p−1)/r≪_A sqrt(X)/(log X)^A. Summing the fixed-k prime count over these k and the finite menu yields the stated O(X/(log X)^(2A+1)) bound. A dyadic partition (and omission of, for example, r≤sqrt(X), whose prime count is negligible) proves the relative density-one statement by PNT. Equivalently sum dyadic shells above sqrt(X) using log size comparable to log X.
+
+If p≤κ r^(3/2), then k≤κ sqrt X and the same sum is O(κ² X/log X) for sufficiently large X, with fixed family constants (the linear-in-K rounding term is absorbed for fixed κ). The prime number theorem gives (1/2+o(1))X/log X prime exponents in [X/2,X]; choose κ sufficiently small. This proves the positive-proportion version.
+
+### 8.2. Consequences for square owners on the reduced prime-offset ray
+
+If in addition p²|F_i(n0+Lr) and p is nonordinary for base a_i, the same calculation modulo p² shows p²|x_i^k−y_i^k in the branch r|p−1. This strengthens the per-k count by a factor of two in that subcase, but is not needed for the asymptotic theorem.
+
+In the complementary branch r∤d_{p,i}=ord_p(a_i), the tame target rank satisfies
+
+  ord_p(u_i) = d_{p,i}/gcd(d_{p,i},Lr)
+             = d_{p,i}/gcd(d_{p,i},L),
+
+so the ratio of these two orders is a divisor of the fixed L. If r|ord_p(u_i) and r∤L (as holds for all large r), then r²|d_{p,i} and p>r² automatically, since one r-factor is canceled in the order identity.
+
+On the ray from §7, for relative density one of prime exponents, every square owner below r^(3/2)/(log r)^A is therefore in the branch r∤p−1 (hence r∤d_{p,i}) and has tame base/target order ratio dividing L. Its exact nonordinary or ordinary status remains as in §7. Even if simultaneous nonordinary pairs are finite and removed, ordinary owners in this nonprimitive branch remain uncontrolled. No fixed-shift squarefree-infinitude claim follows.
