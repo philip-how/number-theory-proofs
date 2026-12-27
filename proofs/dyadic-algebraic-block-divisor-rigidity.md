@@ -2,7 +2,7 @@
 
 **Partial result, 27 December 2026.** Unconditional. The argument concerns the actual divisors and cofactors of prime-rank rows, not squarefreeness of all rows. Neither fixed-shift case of Erdős #1102 is settled.
 
-Let \(r\) be an odd prime, \(P\ge1\), \(n=Pr\), and \(c\in\{1,3\}\). For \(c=1\), assume \(P=2^s\) (\(s\ge0\)); for \(c=3\), arbitrary integer \(P\) is allowed.
+Let \(r\) be an odd prime, \(P\ge1\), \(n=Pr\), and \(c\ge1\) a fixed positive odd integer, with \(2^n\ge c\). For \(c=1\), assume \(P=2^s\) (\(s\ge0\)). For \(c>1\), assume some odd prime \(\ell\mid c\) satisfies \(\gcd(v_\ell(c),2P)=1\). This includes every odd nonsquare \(c\) when \(P\) is dyadic, and every \(c\) having a prime factor of exact valuation one (in particular \(c=3\)) for arbitrary integer \(P\). Put \(C=\max(3,c)\).
 Take \(N=2^n+c\), except that when \(c=1,P=2\), take either of its two actual Aurifeuillian limbs
 \[
 N=2^r+1\pm 2^{(r+1)/2}.
@@ -19,7 +19,7 @@ K=\lceil 2r/R\rceil,\qquad Z=\left\lceil\frac{5n}{2L}\right\rceil.
 \]
 Then
 \[
-\boxed{K Z^{t-1}\log_2(3t)>\frac{L}{16P}.}\tag{1}
+\boxed{K Z^{t-1}\log_2(Ct)>\frac{L}{16P}.}\tag{1}
 \]
 
 In particular, these are constraints on **every actual proper divisor**, not only one prime owner. They apply to the cofactor left after removing an actual repeated prime power. The field norm below handles composite \(U\) directly, and the product over the roots of a monic binomial avoids an additional logarithmic degree loss. Combining this with binary runs yields a uniform logarithmic signed-weight lower bound in the linear-height regime.
@@ -32,8 +32,8 @@ Assume the reverse of (1). Simultaneous Dirichlet approximation (since \(U\) is 
 \]
 We have \(m R/r\ge2\), \(\log_2N\le Jr+1\), and
 \[
-m\le \frac{L}{16P\log_2(3t)},\qquad
-\frac{m}{r}\le\frac{Jr+1}{16Pr\log_2(3t)}<\frac18 .
+m\le \frac{L}{16P\log_2(Ct)},\qquad
+\frac{m}{r}\le\frac{Jr+1}{16Pr\log_2(Ct)}<\frac18 .
 \]
 In particular \(m<r\), so \(\gcd(m,r)=1\). Since \(Z\ge2\), the bounds on \(a_i\) imply
 \[
@@ -72,7 +72,7 @@ Each group equals a nonzero scalar in \(E\) times \(\theta^{(s_0-rj_0)\bmod \del
 
 Here \(\gamma^{M/\delta}=-c2^{-Pr}\). We check that \([\mathbb Q(\gamma):\mathbb Q]\ge Jm/\delta\).
 
-* For \(c=3\), in a number field containing \(\gamma\), any extension of the normalized 3-adic valuation has \(v_3(\gamma)=1/(M/\delta)\). Thus its ramification index is divisible by \(M/\delta\); the degree of \(\mathbb Q(\gamma)\) is at least this number, which equals \(Jm/\delta\).
+* For \(c>1\), choose \(\ell\) as in the hypothesis. In \(\mathbb Q(\gamma)\), any extension of the normalized \(\ell\)-adic valuation has \(v_\ell(\gamma)=v_\ell(c)/(M/\delta)\). As \(M/\delta\) is \(P\) or \(2P\), this fraction is in lowest terms. Its ramification index is divisible by \(M/\delta\), so the degree of \(\mathbb Q(\gamma)\) is at least this number, which equals \(Jm/\delta\).
 * For \(c=1,\delta=m\), \(\gamma=\zeta^m2^{-r}\) is a rational multiple of a primitive \(2P\)-th root of unity, hence has degree \(P\ge J\).
 * For \(c=1,\delta=m/2,P=1\), \(\gamma^2=-2^{-r}\), giving degree two. For \(P=2\) only degree at least two is required: \(v_2(\gamma)=-r/2\) is nonintegral.
 * For \(c=1,\delta=m/2,P\ge4\), set \(\rho=\zeta^\delta\), a primitive \(4P\)-th root of unity. Then \(\gamma=2^{-(r-1)/2}\rho/\sqrt2\) lies in \(\mathbb Q(\rho)\). An automorphism \(\rho\mapsto\rho^a\) fixing \(\gamma\) must have \(\rho^{a-1}=\pm1\), so \(a=1\) or \(1+2P\pmod {4P}\). The second fixes \(\sqrt2\in\mathbb Q(\zeta_8)\subset\mathbb Q(\rho)\) since \(2P\) is divisible by 8, but negates \(\rho\), so cannot fix \(\gamma\). The stabilizer is trivial, giving degree \(2P\).
@@ -91,49 +91,49 @@ Each root has modulus \(c^{1/M}\), and \(j_i<Jm\le M\). Consequently each factor
 \[
 L\le 2n/Z+Pm\log_2(ct)\le 4L/5+L/16,
 \]
-where we used \(c\le3\) and the assumed reverse of (1). This contradicts \(L>0\).
+where we used \(c\le C\) and the assumed reverse of (1). This contradicts \(L>0\).
 
 ## Uniform logarithmic cofactor complexity by binary runs
 
-In fact (1) combines with an elementary binary-run bound to give a stronger restriction on every sufficiently large actual divisor. Assume \(V>c\). Put \(N_{\rm full}=2^n+c\) and \(U_{\rm full}=N_{\rm full}/V\). In the limb case this equals \(U\) times the opposite limb, which has a three-term signed binary expansion. Thus \(U_{\rm full}\) has a signed binary representation with at most \(3t\) terms in the limb case and \(t\) in the whole-row case.
+In fact (1) combines with an elementary binary-run bound to give a stronger restriction on every sufficiently large actual divisor. Put \(N_{\rm full}=2^n+c\) and \(U_{\rm full}=N_{\rm full}/V\). In the limb case this equals \(U\) times the opposite limb, which has a three-term signed binary expansion. Thus \(U_{\rm full}\) has a signed binary representation with at most \(3t\) terms in the limb case and \(t\) in the whole-row case.
 
-Since \(V\mid 2^n+c\) and \(0<c/V<1\),
+Since \(V\mid 2^n+c\), put \(k=\lceil c/V\rceil\), a positive integer bounded by \(c\). Then
 \[
-U_{\rm full}-1=\left\lfloor\frac{2^n}{V}\right\rfloor.
+U_{\rm full}-k=\left\lfloor\frac{2^n}{V}\right\rfloor.
 \]
 The \(n\)-bit padded binary word of this integer is exactly the first \(n\) binary fractional digits of \(1/V\). Since \(V\) is odd, the long-division remainders are always in \(\{1,\ldots,V-1\}\). A run of \(h\) zero digits doubles the initial nonzero remainder \(h\) times while leaving it less than \(V\). A run of \(h\) one digits doubles its positive deficit from \(V\) in the same way. In either case \(h\le\lceil\log_2 V\rceil\).
 
-On the other hand, an integer expressed using \(w\) signed powers of two has at most \(2w\) adjacent bit transitions in its padded binary expansion. Start from zero, add all positive terms, then subtract all negative terms; the intermediate nonnegative integers can be given enough leading zeroes. Adding or subtracting a single power of two changes at most two transitions: a carry or borrow flips a uniform digit run and its endpoint, preserves the internal transitions, and can change the two boundary transitions. The case of flipping a lone digit is immediate. Restricting to the final \(n\) digits cannot increase the number of transitions. Applying this to the representation of \(U_{\rm full}-1\) (one additional negative term) shows
+On the other hand, an integer expressed using \(w\) signed powers of two has at most \(2w\) adjacent bit transitions in its padded binary expansion. Start from zero, add all positive terms, then subtract all negative terms; the intermediate nonnegative integers can be given enough leading zeroes. Adding or subtracting a single power of two changes at most two transitions: a carry or borrow flips a uniform digit run and its endpoint, preserves the internal transitions, and can change the two boundary transitions. The case of flipping a lone digit is immediate. Restricting to the final \(n\) digits cannot increase the number of transitions. Apply this to \(U_{\rm full}-k\); the subtraction introduces at most \(w_+(k)\le 1+\log_2 c\) additional negative powers, where \(w_+\) is ordinary binary weight. Therefore
 \[
-n\le(6t+3)\lceil R\rceil
+n\le(6t+2w_+(k)+1)\lceil R\rceil.
 \]
-in either case, with \(2t+3\) in place of \(6t+3\) for a whole row.
+For a whole row one may replace \(6t\) by \(2t\). When \(V>c\) we have \(k=1\), recovering the simpler bound \((6t+3)\lceil R\rceil\).
 
-More generally, since \(R\ge1\), the run bound gives \(K\ll t+1\). Combining this with (1) yields the all-height bound
+More generally, since \(R\ge1\), the run bound gives \(K\ll_c t+1\). Combining this with (1) yields the all-height bound
 \[
- L\ll_P (t+1)\log_2(3t) Z^{t-1}.
+ L\ll_{P,c} (t+1)\log_2(Ct) Z^{t-1}.
 \]
 
-Now fix \(P,\varepsilon>0\) and suppose \(L\ge\varepsilon n\) along a sequence of rows with \(r\to\infty\). Put \(Z_0=\lceil5/(2\varepsilon)\rceil\), so \(Z\le Z_0\) and \(K\ll_P n/R\). By (1) and the binary-run inequality,
+Now fix \(P,\varepsilon>0\) and suppose \(L\ge\varepsilon n\) along a sequence of rows with \(r\to\infty\). Put \(Z_0=\lceil5/(2\varepsilon)\rceil\), so \(Z\le Z_0\) and \(K\ll_{P,c} n/R\). By (1) and the binary-run inequality,
 \[
- Z_0^{t-1}\log_2(3t)\gg_{P,\varepsilon} R
+ Z_0^{t-1}\log_2(Ct)\gg_{P,c,\varepsilon} R
      \gg \frac{n}{t+1}.
 \]
 Taking logarithms proves
 \[
 \boxed{t\ge(1-o(1))\,\frac{\log n}{\log Z_0}.}\tag{2}
 \]
-This is uniform over all actual proper divisors \(U\) in the linear-height regime with \(V>c\); no density pruning and no primality of either factor are needed. When \(L=n-o(n)\) in a whole row, \(Z=3\) for all sufficiently large \(n\), and (2) holds with denominator \(\log 3\).
+This is uniform over all actual proper divisors \(U\) in the linear-height regime; no density pruning and no primality of either factor are needed. When \(L=n-o(n)\) in a whole row, \(Z=3\) for all sufficiently large \(n\), and (2) holds with denominator \(\log 3\).
 
 ## Actual square-owner cofactors and a bounded-weight dichotomy
 
-If \(p^e\) (\(e\ge2\)) is an actual prime power dividing a row or limb \(N\), and \(N=p^eQ\) with \(Q>1\), take \(U=Q,V=p^e\). Here \(V>c\) since \(N\) is odd. No primality or squarefreeness assumption on \(Q\) is needed. For \(\log_2 Q\ge\varepsilon n\), (2) forces logarithmically growing signed cofactor complexity for **all** actual owners, including polynomial-height owners and (where present) small fixed owners. For \(+3\), no native order floor on \(p\) is needed.
+If \(p^e\) (\(e\ge2\)) is an actual prime power dividing a row or limb \(N\), and \(N=p^eQ\) with \(Q>1\), take \(U=Q,V=p^e\). No primality or squarefreeness assumption on \(Q\) is needed. For \(\log_2 Q\ge\varepsilon n\), (2) forces logarithmically growing signed cofactor complexity for **all** actual owners, including polynomial-height owners and (where present) small fixed owners. For \(c>1\), no native order floor on \(p\) is needed.
 
-For bounded \(t\) the all-height bound and \(Z\ll n/L\) give \(L^t\ll_{P,t}n^{t-1}\), i.e.
+For bounded \(t\) the all-height bound and \(Z\ll n/L\) give \(L^t\ll_{P,c,t}n^{t-1}\), i.e.
 \[
-L=O_{P,t}(n^{(t-1)/t}).
+L=O_{P,c,t}(n^{(t-1)/t}).
 \]
-Thus bounded signed cofactor weight forces the subexponential cofactor regime. The same holds for any actual proper divisor with \(V>c\).
+Thus bounded signed cofactor weight forces the subexponential cofactor regime. The same holds for any actual proper divisor under the hypotheses.
 
 ## Scope and comparison
 
