@@ -1,6 +1,6 @@
 # Recursive rank Kummer conductors and exact norm-quotient detector for actual native factors
 
-AI-assisted partial research note, 27 December 2026; internally checked, not externally refereed. The conductor computation here is a specialization of Coleman–McCallum, not a new conductor theorem. The application is to the actual factorization of a dyadic native row at a prime rank which can itself be an earlier Wieferich owner. We give the precise norm equivalence, including fractional global norms and the limitation of the r-primary test.
+AI-assisted partial research note, 27 December 2026; internally checked, not externally refereed. The conductor computation here is a specialization of Coleman–McCallum, not a new conductor theorem. The application is to the actual factorization of a dyadic native row at a prime rank which can itself be an earlier Wieferich owner. We give the precise norm equivalence, including fractional global norms and the limitation of the r-primary test. **Section A6 completes the exact norm classifier for the actual native element in every off-diagonal field, including the knot boundary; the generic knot group itself is unchanged.**
 
 ## 1. The rank-prime Kummer tower
 
@@ -169,3 +169,80 @@ If a>=h (so s>a>=h), actual alpha has the exact global norm quotient order r^(s-
 ### A5. Exact torsion-unit norm criterion
 
 For all s>a>=1, zeta_r is a global norm from E_{s,a}/K_1 if and only if a<h. Necessity for a>=h follows at a prime2: residue norms of units are finite-field norms raised to the tame ramification degree r^a, but zeta_r has order r and the base residue field has r-valuation h in its group order. Sufficiency when a<h uses explicit cyclic local-symbol adjustment. Let xi=zeta_{r^s}, N_{K_s/K_1} xi=zeta_r, and let sigma generate Gal(K_s/K_1), acting on xi and the radical Galois group A by t=1+r. For the relative cyclic extension E_{s,a}/K_s denote the local arithmetic symbols of xi by c_P in additive A. These are zero away from 2: xi is a unit, E/K_s is unramified outside 2,r, and the radical is split at r. At primes2, each sigma-orbit has length q=r^min(s-1,h-1), hence v_r(q)>=a. The c_P are constant c per orbit because sigma conjugation on A and sigma on xi both multiply by t: c_{sigma P}(xi)=t c_P(sigma^-1 xi)=c_P(xi). Choose symbol adjustments x_i on each orbit satisfying x_i-t x_{i-1}=c (indices modulo q). They exist since t^q=1 mod r^a and N=1+t+...+t^(q-1) is 0 mod r^a by LTE. The solutions x_i=t^i x_0+c(t^i-1)/(t-1) have orbit sum N x_0+c(N-q)/(t-1)=0 mod r^a. Indeed v_r(N-q)>=v_r(q)+1, by expanding N-q=sum_{j=2}^q binom(q,j) r^(j-1) and v_r binom(q,j)>=v_r(q)-v_r(j); j-1-v_r(j)>=1 for odd r and j>=2. Choose x_P=0 elsewhere. The resulting finite symbol vector sums to zero globally. By global cyclic class field theory (idele Artin kernel K_s^× N_E/K_s J_E), choose v in K_s^× with those local symbols: lift each x_P to an idele, use global sum0, and remove its idele norm factor. Then u=xi sigma(v)/v has additive local symbol c_P+t x_{sigma^-1 P}-x_P=0 everywhere, so cyclic Hasse norm theorem gives u=N_E/K_s w. Norm down yields zeta_r=N_E/K_1 w. In particular dividing alpha by zeta_r does not affect its off-diagonal global norm class when a<h; the explicit twisted norm from section2 still lies in a proper intermediate field, so this does not resolve the unknown knot bit of alpha.
+
+
+## A6. A twisted diagonal Kummer norm exactly detects the native rank depth
+
+This completes the actual off-diagonal norm classifier left with a possible knot bit in the preceding manuscript; it does not resolve any fixed-shift square-free infinitude claim. All conventions and notation match the preceding proof.
+
+### Statement
+
+Fix a dyadic positive integer P, put B=2^P, C=2P and F=B+1, and take an odd prime r>F. Write h=v_r(2^(r-1)-1), f=(2^(r-1)-1)/r^h, M=(B^r+1)/F=prod p_i^{e_i}. Each p_i has ord_{p_i}(2)=Cr and p_i=1+Cr t_i; suppose r does not divide any e_i (indeed e_i<r under these parameters since M<2^(Pr) and p_i>2^P). Let d=1+min_i v_r(t_i), so d<=h by the rank-side leading-digit result (or all p_i≡1 mod r^d and v_r(M-1)=h). Set K_s=Q(zeta_{r^s}) with compatible roots and alpha=B+zeta_r, beta=alpha/zeta_r=1+B/zeta_r. Select an integer b with bP≡-1 mod r (hence r does not divide b). Define
+
+T_s=K_s((2 zeta_r^b)^(1/r^s)), s>=1.
+
+Then for every positive integer A, w=v_r(A),
+
+(1) beta^A is a global norm from T_s/K_1 if and only if w>=max(0,s-d).
+(2) zeta_r^A is such a global norm if and only if w>=1_{s>=h}.
+(3) alpha^A is such a global norm if and only if w>=max(0,s-d,1_{s>=h}).
+
+In particular, for every off-diagonal extension E_{s,a}=K_s(2^(1/r^a)), 1<=a<s, from the preceding manuscript, the exact actual norm criterion is now
+
+(4) alpha^A is a global norm from E_{s,a}/K_1 if and only if w>=max(0,s-d).
+
+The same exact order for beta holds in E_{s,a}. This beta/alpha conclusion uses the previously proved torsion-unit norm criterion there and does NOT claim the general Hasse norm principle in E_{s,a} (its knot group remains C_r if a<h). The quotient class of the specific actual alpha has been determined; no claim that the generic knot group vanished.
+
+### Global Hasse norm principle for T_s
+
+At a prime over 2 of K_s, the radicand x=2 zeta_r^b has valuation 1, so X^(r^s)-x is Eisenstein. Thus the radical degree is r^s. Since x belongs to K_1, every cyclotomic automorphism of K_s/K_1 extends while fixing the radical root, by the power basis. This yields the split semidirect group G=C_{r^s} semidirect C_{r^(s-1)} with action t=1+r (the second factor trivial for s=1), exactly the diagonal group of the preceding proof. Its Schur multiplier H_2(G,Z)=0, by the same LHS argument: the invariant subgroup of A_0=Z/r^s under tau is r^(s-1)A_0, and cyclic norm multiplier 1+t+...+t^(r^(s-1)-1) has valuation s-1, giving H_1(quotient,A_0)=0; total degree two terms otherwise zero. For s=1 the group is cyclic. Tate's theorem therefore gives the Hasse norm principle for T_s/K_1. We may test norms locally.
+
+T_s is unramified outside 2 and r: radicand is a unit outside 2, r and polynomial derivative has prime divisors only there; cyclotomic K_s similarly unramified.
+
+### The selected native primes and the prime 2
+
+The support of (alpha) in K_1 contains exactly one prime over each p_i, characterized by zeta_r=-B mod p_i, with valuation e_i. This follows from Norm(alpha)=M, p_i splits completely in K_1 (p_i≡1 mod r), and the unique root zeta_r=-B among its primitive r-roots. Beta has the same ideal. For a selected prime, in every residue field over K_s, x^C=2^C zeta_r^(bC)=zeta_r^(2+bC)=1, by B^2=zeta_r^2 and bP≡-1. Hence x has order prime to r in the residue field, is an r^s-th power there, and the radical extension over K_s splits at that prime by Hensel, since the residue characteristic p_i≠r. Thus the residue degree in T_s/K_1 is exactly the cyclotomic degree r^max(0,s-1-v_r(t_i)). Local norm of beta^A or alpha^A forces and is forced by divisibility of its valuation A e_i by this degree. Over all such primes this means w>=max(0,s-d), since r does not divide the e_i. At other places outside 2,r an unramified unit is a norm, including zeta_r^A.
+
+At every prime2, beta=1+B/zeta_r is congruent to 1 in the residue field. Since the local total degree is odd, a root of beta^A of that degree in the base principal-unit group exists by Hensel, proving local norm. The tame ramification degree of T_s/K_1 at2 is r^s (radical Eisenstein over unramified K_s/K_1). For any unit the residue of its local norm is the finite-field residue norm raised to the r^s power. That finite-field norm is surjective, as is the local norm on principal units by Hensel in odd degree. The residue of zeta_r retains order r in the base, whose multiplicative group has r-adic valuation h, because its cardinality is 2^m for m=ord_r(2), and LTE gives v_r(2^m-1)=h. Consequently zeta_r^A and alpha^A have the exact same local criterion w>=1_{s>=h} at2.
+
+### The prime r when h>s
+
+The local base K_1 is Q_r(zeta_r). The integer 2 is an r^s-th power in Q_r when h>s (Teichmüller factor and r-adic logarithm), so T_s locally equals K_{s+1}, since r does not divide b. Its norm criterion on beta^A follows by cyclotomic local reciprocity: N_{K_1/Q_r}beta=M, and
+
+M=1+(B/F)((2^(r-1))^P-1)≡1+(B/F)P r^h f mod r^(h+1).
+
+In particular N(beta^A)≡1 mod r^(s+1) for all A. Also N(zeta_r)=1, so all torsion unit powers pass at r.
+
+### The prime r when h=s: exact cancellation
+
+Choose u in Q_r with u^(r^(s-1))=2 (exists by the same Teichmüller and log argument). Then u^(r-1)≡1+r f mod r². The local T_s equals K_s((u zeta_{r^s}^b)^(1/r)) after choosing the compatible radical root. Hence it lies in the compositum K_{s+1} K_1(u^(1/r)), abelian over K_1. We compute the arithmetic local Artin image of beta on its generators.
+
+Let pi=zeta_r-1 and chi(y)=Art_{K_1}(y)(u^(1/r))/u^(1/r), valued in mu_r. This character has conductor exactly 2. For an elementary verification, remove the Teichmüller factor of u, an rth power, leaving u_1 with v_r(u_1-1)=1. Delta=u_1^(1/r)-1 has Eisenstein polynomial (1+X)^r-u_1 over Q_r, giving a totally ramified degree-r field. Its compositum L with the totally ramified degree-(r-1) K_1 has degree r(r-1) and is totally ramified (ramification index divisible by both coprime indices). With v_L normalized, v_L(Delta)=r-1, v_L(pi)=r, so theta=pi/Delta is a uniformizer. Each nontrivial sigma in Gal(L/K_1) sends Delta to Delta+(zeta_r^j-1)u_1^(1/r), whose difference has valuation r. Hence v_L(sigma(theta)-theta)=2. The sole ramification break is 1, giving conductor 2 by the conductor-ramification theorem for cyclic degree r. In particular chi is trivial on 1+pi² O_{K_1}.
+
+Since beta/F≡1-(B/F)pi mod pi², choose c≡-B/F mod r so that beta/F is congruent to zeta_r^c modulo pi². Moreover chi(F)=1: both u,F are in Q_r, so their rth Hilbert symbol in K_1 is fixed by Gal(K_1/Q_r) and must be the trivial rth root of unity. Thus chi(beta)=chi(zeta_r)^c.
+
+Use arithmetic local reciprocity (uniformizer arithmetic Frobenius), and Hilbert-symbol convention (a,y)_r=Art(y)(a^(1/r))/a^(1/r). The Artin image of u on zeta_{r²} is multiplication of its exponent by N(u)^(-1)=u^(-(r-1))≡1-r f mod r². Therefore (zeta_r,u)_r=zeta_r^(-f); by skew-symmetry, chi(zeta_r)=(u,zeta_r)_r=zeta_r^f. It follows that
+
+chi(beta)=zeta_r^(-(B/F)f).
+
+On zeta_{r^(s+1)}, the Artin action of beta has exponent M^(-1)≡1-(B/F)P r^s f mod r^(s+1), so fixes zeta_{r^s} and acts by the multiplier zeta_r^(-(B/F)P f) on zeta_{r^(s+1)}. The generator (u zeta_{r^s}^b)^(1/r)=u^(1/r) zeta_{r^(s+1)}^b is consequently multiplied by
+
+zeta_r^(-(B/F)f(1+bP))=1.
+
+Thus beta is a local norm from T_s/K_1 at r, and so is every power beta^A. Every zeta_r^A with r|A is 1, automatically a norm. This is all the torsion powers needed for the criterion at2 when h=s. The cancellation uses the actual leading rank digit, not merely the local group size.
+
+### The prime r when h<s
+
+Write 2=u^(r^(h-1)) with u in Q_r and v_r(u^(r-1)-1)=1, put k=s-h+1>=2, and choose gamma with gamma^(r^k)=u zeta_{r^h}^b. This yields the local radical extension; its degree over K_s is r^k because zeta_{r^h} is already an rth power in K_s while u is not. To justify the latter, remove its Teichmüller factor; X^r-u_1 shifted by 1 is Eisenstein over Q_r, giving a degree-r root field which cannot be abelian Galois (it would then contain zeta_r of degree r-1). As K_s/Q_r is abelian, it cannot contain the root. Standard Kummer degree for prime-power radical then gives exact r^k.
+
+Use the global presentation A_0=Z/r^s, sigma(gamma)=zeta_{r^s}gamma, and tau acting on zeta_{r^s} by t=1+r and fixing gamma. The local decomposition group at r is generated by radical subgroup A'=r^(h-1)A_0 and g=sigma^b tau. Indeed an automorphism lifting tau preserves gamma^(r^k)=u zeta_{r^h}^b precisely when its radical translation is congruent to b mod r^(h-1), and the subgroup preserving this relation has the exact degree r^k r^(s-1). In this statement choose the local embedding of the root above, possible by multiplying by zeta_{r^s}; this only conjugates the chosen decomposition group. Its commutator is r A', as g acts on A' by 1+r. The power g^(r^(s-1)) has radical translation b(1+t+...+t^(r^(s-1)-1)), of valuation s-1>=h, so belongs to r A'. Consequently its abelianization is the direct product of the residual radical C_r=A'/rA' with the cyclotomic C_{r^(s-1)}. For w>=s-d, we have w>=s-h>=1, so beta^A kills the radical C_r character; its cyclotomic reciprocity is trivial since N(beta^A)≡1 mod r^s (h+w>=s). Local norm limitation (Milne CFT Ch III §1 Cor1.4) gives local norm in the full local extension. For the torsion criterion at2 in this regime, w>=1 simply makes zeta_r^A=1 and therefore kills the radical character, and the cyclotomic one always sees N(zeta_r)=1. Hence the required torsion powers pass locally at r.
+
+### Conclusion
+
+Combine the local computations with Hasse norm for T_s/K_1: beta^A gives (1), torsion zeta_r^A gives (2), and alpha^A=beta^A zeta_r^A gives sufficiency in (3), while native valuations and the dyadic residues give necessity independently.
+
+For E_{s,a}, a<s, its radical generator occurs in T_s: if gamma^(r^s)=2 zeta_r^b then gamma^(r^(s-a))=2^(1/r^a) zeta_{r^(a+1)}^b up to a root of unity in K_s, so E_{s,a} is a subfield. Norm transitivity gives beta^A as a global norm from E_{s,a} whenever w>=max(0,s-d), while the selected native valuations force that same inequality. For alpha^A use the preceding theorem on torsion zeta_r in E_{s,a}: it is a norm if a<h; if a>=h then s-d>=s-h>=1 so the required w gives zeta_r^A=1. Necessity again follows from native valuations. This proves (4) even at the previous unresolved boundary s=d=h. All actual norm indices are now exact. The global Hasse norm obstruction for the off-diagonal field can still be nontrivial on other elements; our proof produces norms for this actual native alpha via a larger, twisted, diagonal extension with vanishing Schur multiplier.
+
+### Limits
+
+The norm quotient for the actual alpha depends on the minimum rank-depth of its native support and e_i prime to r. It does not distinguish an unrestricted singleton square owner (e_i=2) from squarefree native factors. This is an exact completion of the norm detector, not a square-free-infinitude result. The twist cancellation at s=h is an arithmetic identity at the actual element, not generic HNP. No priority claim.
