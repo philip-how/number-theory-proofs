@@ -109,3 +109,30 @@ for(let C of [2,4,8,16])for(let r of [3,5,7,11])for(let j=1;j<=2;j++){
  }
 }
 console.log({multiCases,multiFibers,multiKernel,multiKernelRelations,multiSupport,multiLimbChecks});
+
+/* Explicit 3-ray Bernoulli trace formula (Section 9). */
+let traceCases=0,traceTerms=0,inertChecks=0;
+for(let k=1;k<=8;k++){
+ const q=3**k,F=3*q,ds=new Int32Array(F).fill(-1);let x=1;
+ for(let e=0;e<q;e++){assert(ds[x]===-1,"primitive generator4");ds[x]=e;x=x*4%F}
+ assert(x===1,"order4");
+ for(let b=1;b<=k;b++)if(k>=2*b-1){
+  let B=3**(k-b),m=3**b,h=m/3,coef=Array(m).fill(0n),count=0;
+  for(let u=0;u<q;u++){let e=ds[1+3*u];assert(e>=0,"principal unit log");if(e%B===0){assert(u%B===0,"trace selects fiber");coef[e/B]-=BigInt(B*u);count++;traceTerms++}}
+  assert(count===m,"trace term count");
+  let e0=ds[1+3*B];assert(e0%B===0&&igcd(e0/B,m)===1,"primitive xi");
+  let t=e0/B,D=coef.map((x,j)=>coef[(j-t+m)%m]-x);
+  D[0]+=3n**BigInt(2*k-b);
+  for(let j=0;j<h;j++)assert(D[j]===D[j+h]&&D[j]===D[j+2*h],"exact trace identity modulo Phi3^b");
+  traceCases++;
+ }
+}
+function iprime(p){if(p<2)return false;for(let q=2;q*q<=p;q++)if(p%q===0)return false;return true}
+for(let ell=2;ell<180;ell++)if(iprime(ell)&&ell!==3){
+ let a=ell*ell-1,b=0;while(a%3===0){a/=3;b++}
+ for(let k=b;k<=Math.min(8,b+3);k++){
+  let F=3**k,y=1,q=0;do{y=y*(ell*ell%F)%F;q++}while(y!==1);
+  assert(q===3**(k-b),"inert decomposition kernel");inertChecks++;
+ }
+}
+console.log({traceCases,traceTerms,inertChecks});
