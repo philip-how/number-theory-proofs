@@ -113,3 +113,31 @@ Finally the canonical prefix agreement and the same augmented-rank condition wer
  (p,n,d)=(5,217,4),(7,227,3),(11,1133,10),(13,1606,12),(19,3730,18).
 \]
 All 50 admissible grids with \(R+1<p\) and the word length after discarding its final three bits satisfying (3) passed; the largest \(R\)'s were respectively \(3,5,9,11,17\). The additional actual contact \(p=937,n=395,d=117\) has no grid fitting (3) and is not claimed as an example of the new bound. These finite checks are not used in its proof.
+
+### A single good decimation is saturated over the integers (all characteristics)
+
+The proof of §3 actually gives one selected phase, independent of the tap coefficients, at which the stronger augmented single-phase matrix
+\[
+        \mathcal B_i=
+        \bigl(1,\ a_{i+kd},a_{i+(k+1)d},\ldots,a_{i+(k+R)d}\bigr)_{0\le k\le t}
+                                                               \tag{6}
+\]
+has full column rank \(R+2\) over **every field**, for the same \(R,B,t,K,W\) as in (3), with \(i\) chosen among the first \(K\) consecutive starts of the block. Indeed choose a phase with the good slope (1) once and for all, independently of any relation. The even-support proof of §3 was already entirely on this one phase, so over a field of characteristic 2 it rules out any nonzero affine parity relation with coefficients in \(\mathbb F_2\) by the evenization there. Full rank over \(\mathbb F_2\) is equivalent to a nonzero maximal minor in \(\mathbb F_2\), which remains nonzero over every extension field of characteristic 2, giving the assertion in that case.
+
+For an arbitrary field \(F\) of characteristic different from 2, suppose an affine relation at the selected phase were
+\[
+            c+\sum_{j=0}^R u_j a_{i+(k+j)d}=0
+                        \quad(0\le k\le t),
+\]
+with \(c,u_j\in F\), not all zero. If all \(u_j=0\), the relation already forces \(c=0\). Otherwise subtract neighboring equations, obtaining a nonzero coefficient polynomial \(P(T)=(1-T)\sum_{j=0}^R u_jT^j\) over \(F\), of degree at most \(B=R+1\) and coefficient sum zero, annihilating the bits at \(0\le k<t\). Writing its coefficients as \(v_j\), this gives
+\[
+                  \sum_{j=0}^B v_j f(x_{i+kd}+jy_i)=0
+                       \quad(0\le k<t)
+\]
+because \(f=1-2a\) on each bit and \(\sum_j v_j=0\).
+
+The field-valued function \(F_0(x)=\sum_j v_j f(x+jy_i)\) satisfies \(F_0(x+1/2)=-F_0(x)\), so the condition of being zero descends to the doubled circle. On each open doubled boundary arc the value of \(F_0\) on a half-circle representative is constant (up to the common sign if a different half representative is used). Since this good phase's \(t\) sample points meet every open arc between the boundaries \(-j\alpha_i\) for the support indices \(j\), by §2, the function is zero on every such arc. Crossing the boundary of any nonzero coefficient \(v_j\) changes the value on a continuous local representative by \(\pm2v_j\), which is nonzero in \(F\). The boundaries are distinct because \(B<p\), and sample endpoints are absent as before. Thus it cannot be zero on both sides, a contradiction. The degree, sample size and complete word fitting are exactly those of (3). This proves (6) over all fields, including \(\mathbb Q\).
+
+Consequently the integer column lattice of this single-phase matrix is saturated in its rational span: the gcd of its maximal minors is 1, since for every prime some maximal minor is a unit modulo that prime. Equivalently it has an integer left inverse, by Smith normal form. In particular any rational affine coefficient vector expressing an integer-valued column on this whole phase rectangle in terms of its first \(R+1\) decimated tap columns and the constant column must consist of integers: apply the integer left inverse to the target integer column. This is a finite denominator-free prediction and uniqueness statement for any such matching target, not an assertion that a predictor always exists. It does not assert squarefreeness or constrain an unrestricted characteristic whose collapsed degree is much larger than the available grid.
+
+We independently verified the integer lattice assertion directly on selected good phases at the 14 odd ordinary primes \(p\le47\), every tame numerator \(a=1,\ldots,p-1\), the distinct wild coordinates \(b\in\{0,\lfloor p/2\rfloor,p-1\}\), initial remainder \(a+pb\), and every \(0\le R\le\min(p-2,8)\). In all 8,268 cases, comprising 180,600 single-phase augmented rows, we selected the first good phase (3,108 nonzero offsets, largest offset four). Exact Euclidean integer row elimination, using only unimodular swaps and integer row subtractions, gave row-lattice index 1 in every case, i.e. the gcd of all maximal minors was 1. This included 111 canonical initial-remainder-one cases. These finite tests simultaneously verify the claimed lattice property in all characteristics in those examples.
