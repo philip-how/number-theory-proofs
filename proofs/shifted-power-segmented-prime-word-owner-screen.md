@@ -1,0 +1,65 @@
+# Automatic polynomial owner screens from segmented binary prime words
+
+AI-assisted partial result, 27 December 2026. This extends the [automatic whole-prime-word screen](shifted-power-automatic-prime-word-owner-screen.md) to segmented words: different blocks may follow entirely different rational recurrences, and no common recurrence or short polynomial representation of the prime is assumed. The earlier moving-polynomial Padé theorem is used only after an exact representation and each of its hypotheses have been verified. All new deductions are unconditional and concern actual owner rows, not unrestricted fixed-shift squarefree infinitude.
+
+Fix an odd signed integer \(c\), \(|c|>1\), and a fixed integer \(d\ge2\). Consider an actual prime-power contact \(p^E\mid2^n+c\), \(E\ge2\), \(2^n+c\ne0\). Let \(L=\lfloor\log_2 p\rfloor+1,\ k=\lceil L/d\rceil\), and left-pad the prime word with \(dk-L\le d-1\) zeros. Divide into \(d\) consecutive blocks of length \(k\), whose integer values \(B_j\) are indexed \(0\le j<d\) from least to most significant, so \(p=\sum_j B_j Y^j\) for \(Y=2^k\).
+
+Suppose each block is certified by an individual integer cap \(R_j\ge0\), \(R_j(R_j+3)/2\le k\), with the \((k-R_j)\times(R_j+1)\) leading Hankel matrix of that block having rank at most \(R_j\). Put \(S=\sum_j R_j\). No common recurrence between these different blocks is required. A cap zero means that the entire block is zero; since \(p>0\) one has \(S\ge1\).
+
+## 1. Exact automatic polynomial representation
+
+For each block, apply the initial column-dependence and symmetric-power propagation of the whole-word theorem, with bit length \(k\) and cap \(R_j\). If the last dependence index \(t_j\ge1\), it gives a binary eventually periodic sequence matching the first \(k-R_j+t_j\) block digits. Its rational fractional value is \(U_j/W_j\) in lowest terms, \(0\le U_j\le W_j\le3^{t_j}\), and exact tail comparison yields
+\[
+                    U_jY=W_j B_j+V_j,\qquad |V_j|\le3^{R_j}.
+\]
+In the zero-order case the first \(k-R_j\) digits are zero; just take \(U_j=0,W_j=1,V_j=-B_j\), which obeys \(|V_j|<2^{R_j}\) (and also handles the all-zero cap). In particular every block has \(0\le U_j\le W_j\le3^{R_j}\), integer signed \(V_j\) of that bound. Large leading blocks cannot take \(U_{d-1}=0\): their first nonzero digit lies at an index at most \(d-1\) due to the specified padding, and \(k-R_{d-1}>d-1\) for all large \(k\) since \(R_{d-1}=O(\sqrt k)\). Thus their matching extension has a nonzero initial digit somewhere in that matched prefix and positive rational value.
+
+Let \(w=\operatorname{lcm}_{j} W_j\). Then the actual prime is exactly
+\[
+  wp=F(2^k),\qquad
+  F(T)=\sum_{j=0}^{d-1}(w/W_j)(U_jT-V_j)T^j\in\mathbb Z[T].
+                                                               \tag{1}
+\]
+Its degree is exactly \(d\) by positivity of \(U_{d-1}\), and its leading coefficient is positive. Every coefficient is bounded by \(2\cdot3^S\), since \(w/W_j\le\prod_{\ell\ne j}W_\ell\), and each coefficient has at most two contributing terms. Also \(w\le3^S\), and \(S=O_d(\sqrt k)\) by the individual caps. In particular all coefficients and \(w\) have height \(Y^{o(1)}\), uniformly as \(k\to\infty\), and \(p\asymp_d Y^d\) up to a factor \(Y^{o(1)}\).
+
+For completeness, the short-polynomial factor argument can be checked directly. The content of \(F\) divides \(wp\) but is smaller than \(p\) for all large \(k\), so divides \(w\). Remove it from \(F\) and \(w\), making the polynomial primitive (denote the new polynomial and multiplier by the same letters). Its roots all have modulus \(Y^{o(1)}\) by the elementary polynomial root bound. If it factors into two or more nonconstant irreducible factors over \(\mathbb Z\), then every such factor of degree \(e\ge1\) has evaluation of absolute value at least \(Y^{e-o(1)}\), using its fixed-degree roots of size \(Y^{o(1)}\) and leading coefficient of absolute value at least 1. Since \(p>w\), exactly one factor, with multiplicity one, can contain the prime divisor \(p\), and all other factor evaluations divide \(w\) in absolute value, impossible for a nonconstant factor. Hence \(F\) is irreducible of degree \(d\), with nonzero constant coefficient (otherwise it would have the nonconstant factor \(T\)). Also \(p\nmid A w\) for its leading coefficient \(A\), by the same short height bounds. This verifies the full automatic-irreducibility hypothesis of [Moving polynomial-shaped primes](shifted-power-moving-polynomial-pade-depth.md), §7, rather than assuming it.
+
+Write \(\alpha_i\) for its roots and \(\beta_i=A\alpha_i\). With coefficient bound \(H=2\cdot3^S\), the elementary root bound gives \(|\beta_i|\le A+H\le2H\); thus \(\log A+\log\max(1,\max_i|\beta_i|)=O(S)\) and adding \(\log w\) is still \(o(k)\). Cyclotomic \(F\) is impossible at arbitrarily large actual support primes: fixed degree gives a bounded \(m\) with \(F(T)\mid T^m-1\), so \(\operatorname{ord}_p(2)\le mk=O_d(L)\), contradicting the usual independent \(2,-c\) product box giving order \(\gg_c L^2\). Therefore all the conditions of the previous moving-polynomial theorem (1) are satisfied for the resulting actual prime owner. Its first inequality gives
+\[
+         E k^2\log 2 \ll_{c,d} n S,\qquad
+         E(\log p)^2\ll_{c,d} n S.                            \tag{2}
+\]
+These inequalities are uniform over all actual segmented words of fixed block count \(d\), and include growing depths \(E\). In particular for squares \(L\ll_{c,d}\sqrt{nS}\); since \(S=O_d(\sqrt L)\), the largest allowed segmented caps still force \(L\ll_{c,d} n^{2/3}\).
+
+## 2. Counting the automatically recognized segmented words and their multipliers
+
+On a fixed bit length \(L\), impose a total cap \(S\le R_*\) where \(R_*\ge1\). Each allowed block cap can vary, subject only to its square-root-length condition; there are at most \((R_*+1)^d\) possible allocations of the caps. A block with cap \(R_j\ge1\) admits at most \(2^{R_j}\exp(O(R_j^{2/3}\log(2+R_j)))\) words by the counting proof of the whole-word theorem, which also includes the zero-order case (at most \(2^{R_j}\) arbitrary remaining suffixes). A zero cap contributes a single word. Multiplying and summing over allocations, since \(d\) is fixed, gives the per-length count
+\[
+                  {\cal A}_d(R_*)=2^{R_*}\exp(o_d(R_*)).       \tag{3}
+\]
+The same prior multiplier bank proof gives \(\exp(o(R_j))\) possible reduced \(W_j\) for each cap, independent of block length. The number of their possible lcm values \(w\) is thus \(\exp(o_d(R_*))\); removing the content in (1) replaces \(w\) by one of its divisors, which only multiplies the count by \(\exp(o_d(R_*))\) since \(w\le3^{R_*}\). Hence all possible *primitive-polynomial* multipliers are from the same-size subexponential bank. All these estimates include bounded caps by using explicit bounded constants.
+
+For the dependent polynomial branch, suppose \(2,|c|,\alpha\) (one root of \(F\)) are multiplicatively dependent. Since \(2,|c|\) are independent, \(\alpha^u\) is a nonzero rational supported on primes dividing \(2c\) for some nonzero integer \(u\). Then every conjugate ratio of \(\alpha\) is a root of unity of degree at most \(d^2\). There are only finitely many possible orders at that degree, so a fixed integer \(J_d\) divisible by all those orders makes \(\alpha^{J_d}\in\mathbb Q^\times\). Its prime support is still on \(2c\), by taking valuations of \(\alpha^u\). Its absolute logarithmic height is \(J_d h(\alpha)=O_d(S)\), since the primitive minimal polynomial has fixed degree \(d\) and coefficient height at most \(2\cdot3^S\) (equivalently use the elementary Mahler-measure bound). Consequently \(\alpha^{J_d}=\pm\prod_{\ell\mid2c}\ell^{e_\ell}\) with \(|e_\ell|=O_{c,d}(S)\). There are polynomially many in \(1+R_*\) such rationals; each gives at most \(J_d\) possible roots and hence primitive irreducible polynomials \(F\), normalized to positive leading coefficient. Combined with the subexponential multiplier bank, and fixed \(k\) at this bit length, this gives the much smaller dependent candidate count
+\[
+                             {\cal B}_{c,d}(R_*)=\exp(o_{c,d}(R_*)).        \tag{4}
+\]
+This proof uses only actual primitive factor roots of (1). It does not assert a rarity of arbitrary dependent rational polynomials.
+
+For independent \(2,|c|,\alpha\), the local algebraic-integer box estimate of [the moving-polynomial note, §6](shifted-power-moving-polynomial-pade-depth.md) applies to (1): the ideal above \(p\) dividing \(A2^k-A\alpha\) has norm \(p\) and valuation one there because the field norm of that element is \(A^{d-1}F(2^k)=A^{d-1}wp\) and \(p\nmid Aw\). In that residue field, the generators \(2,|c|,\alpha\) lie in \(\langle2,-1\rangle\) since \(\alpha\equiv2^k\) and \(-c\) is an actual tame support. Boxes of exponents \(\asymp L,L,L/(1+R_*)\), or using the smaller actual cap \(S\) in place of \(R_*\), supply distinct elements by independence. Clearing denominators by powers of \(A\) (a local unit), each cross-difference is a nonzero algebraic integer of archimedean sizes \(<p^{1/(2d)}\) for small box constants, using \(|A|,|\beta_i|\le2H\). Its norm is \(<p\), so cannot vanish modulo that ideal. Hence the actual period \(T=\operatorname{ord}_{p^2}(2)\ge\operatorname{ord}_p(2)\gg_{c,d}L^3/(1+R_*)\). For the dependent branch, the ordinary two-generator box at the true square modulus still gives \(T\gg_c L^2\).
+
+## 3. Direct actual owner deletion at the same thresholds, with more words admitted
+
+On \(X<n\le2X\), \(p>X\), use every cap allocation \(R_j(R_j+3)/2\le k,\ \sum_j R_j\le R_*(X)\). This menu has no externally imposed prime-height cutoff: (2) gives the automatic \( \log X\ll L\ll_{c,d}\sqrt{XR_*}\) for all actual contacts. The ordinary period exceeds \(X\), so by (3) the whole ordinary-owner row count is \(O_{c,d}({\cal A}_d(R_*)\sqrt{XR_*})\). In particular \(R_*\le\gamma\log X\), fixed \(\gamma<1/(2\log2)\), gives \(X^{1/2+\gamma\log2+o(1)}\), hence density-one and relative-prime-density-one deletion.
+
+For all native and ordinary owners, choose one actual cap allocation and one of its recognized polynomial representations for each candidate. Sum the true period costs \(1+X/T\) over the independent and dependent bit-length counts (3)–(4), using their explicit period bounds:
+\[
+ \ll_{c,d}{\cal A}_d(R_*)\left(\sqrt{XR_*}+\frac{X(1+R_*)}{(\log X)^2}\right)
+       +{\cal B}_{c,d}(R_*)\left(\sqrt{XR_*}+\frac X{\log X}\right).        \tag{5}
+\]
+Thus \(R_*\le\gamma\log\log X\), fixed \(\gamma<2/\log2\), gives \(O(X(\log X)^{-\delta+o(1)})\), \(\delta=\min(1,2-\gamma\log2)>0\). For prime rows, use exactly the proved period split of the whole-word theorem §4: below \(T<X^{1/2}\) the hit class is reduced, and Brun–Titchmarsh gives normalized costs \(O({\cal A}_d(R_*)(1+R_*)\log\log X/(\log X)^2)\) and \(O({\cal B}_{c,d}(R_*)\log\log X/\log X)\), both \(o(1)\); above that threshold the integer count costs respectively \(O({\cal A}_d(R_*)(\sqrt{XR_*}+(1+R_*)^{1/3}X^{2/3}))\) and \(O({\cal B}_{c,d}(R_*)(\sqrt{XR_*}+X^{3/4}))\), negligible relative to \(X/\log X\). This proves the same relative-density-one result. All the constants are uniform for fixed \(c,d\).
+
+As before, the integer-row deletion costs are negligible against the retained actual many-anchor void mass \(X(\log X)^{-o(1)}\). One can apply this simultaneously to any fixed finite list of block counts \(d\) (including the whole-word screen), with no change of exponents. The segmented criterion recognizes additional actual prime words without supposing a single global low-order recurrence or any particular coefficient polynomial. It remains a low-complexity screen, not an exclusion of arbitrary high-complexity square owners.
+
+### Exact consistency check of the automatic recognition
+
+An exact integer/rational scan over odd primes \(127\le p<32768\) and block counts \(d=2,3\) tested 6,897 prime/block-count pairs satisfying the leading-padding condition \(k-R_j>d-1\), taking the largest admissible individual cap in each block. It recognized 169 pairs whose every block had the stipulated rank deficiency, and independently reconstructed all their eventually periodic block sequences and verified the exact integer identities \(F(2^k)=wp\) with positive degree-\(d\) leading coefficient. Of those 169 pairs, 164 did not pass the whole-word rank screen at its own largest admissible cap, illustrating that the segmented recognition is genuinely broader. For example, the prime 241 is reconstructed at \(d=2,k=4\) by \(241=16^2-16+1\), and the prime 277 at \(d=2,k=5\) by \(12\cdot277=3\cdot32^2+8\cdot32-4\). These small examples test the exact initial polynomial construction, not the asymptotic short-polynomial irreducibility hypothesis or actual square-owner status. Screening these 169 recognized pairs for \(p^2\mid2^n+3\) through \(n=500\) gave no hits. No finite check is an input to the proof.
