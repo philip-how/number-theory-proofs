@@ -191,3 +191,105 @@ In every case \(c>1\), the tame support just found has the corresponding positiv
 The case \(c=1\) has direct tame support all odd primes for the positive target and all primes with even \(\operatorname{ord}_p(2)\) for the negative target. The latter density is unconditionally \(17/24\): in the single-base two-adic fields the first translation coordinate is uniform subject to the same parity constraint proved in §4 (the independent second radical can be omitted). At \(p\equiv3,5\bmod8\) the order is even, at \(p\equiv7\bmod8\) it is odd; at \(j\ge3\) the first translation coordinate is even uniform modulo \(2^j\), and the order is even exactly when the coordinate is nonzero. The total mass is \(1/2+\sum_{j\ge3}2^{-j}(1-2^{1-j})=17/24\). The finite-level Chebotarev tail \(p\equiv1\bmod2^m\) has density tending to zero, so both bounds follow without GRH. The ordinary input suffices to intersect either sign's support.
 
 Finally, for a fixed even positive shift \(c=2^v c_0\) with \(c_0\) odd, the identity \(2^n\pm c=2^v(2^{n-v}\pm c_0)\) for \(n>v\) transfers every odd-prime square contact and all exact odd-prime depths by shifting the exponent. Thus the every-sign recurrence conclusion concerns every fixed positive integer shift, odd or even. It still gives no assertion of eventual nonsquarefreeness of all rows.
+
+
+## 9. Compact kernel upgrade: positive LOWER NATURAL density for every fixed sign
+
+Section 8 used the logarithmically weighted density input. The underlying compact-kernel inequality in [Ogarko v2, Proposition 7.1, equation (7.3), and §7.2](https://arxiv.org/pdf/2612.36233v2) gives a stronger natural-density result with the same named research input. For every fixed positive integer shift and either prescribed sign, the ordinary square-contact primes have lower **ordinary relative prime density greater than 0.0015**, under the GRH hypotheses already specified for the tame support. This also holds for a common bank supporting both signs for every positive even power of any one primitive odd base.
+
+Here we use the preprint's explicit statement (not an independently established determinant theorem in this note). Let \(W\) be the base-2 Wieferich primes. With
+\[
+ F(t)=\max\{0,\min(11t/12-1,t/3,1-t/12)\},\qquad
+ I=\int_0^\infty F(t)\,dt=\frac{1728}{385},
+\]
+the cited Proposition 7.1 gives
+\[
+       \sum_{p\in W} F(p/z)\log p\le (R+o(1))z
+       \quad(z\to\infty,\ z\in\mathbb N),
+ \qquad \frac RI<0.5254231.
+\]
+The ratio bound is the logarithmic-averaging bound in §7.2 of the source, before its further small numerical improvement. The support of \(F\) is \([12/11,12]\) and its maximum is \(4/5\), attained at \(t=12/5\) (solve the crossings of the three linear functions).
+
+Let \(T\) be any fixed set of primes with ordinary relative prime density \(\delta\). Suppose \(\delta>R/I\). By the PNT and partial summation, for this fixed compact continuous piecewise-linear function,
+\[
+ \sum_{p\in T}F(p/z)\log p=(\delta I+o(1))z.
+\]
+Indeed \(\sum_{p\le u,\ p\in T}\log p=(\delta+o(1))u\), and on the scaled compact support this holds uniformly as \(z\to\infty\); integration against the finitely many linear pieces of \(F\) gives the displayed limit. Subtracting the full Wieferich-prime upper bound (which also bounds the contribution of \(W\cap T\)) gives
+\[
+ \sum_{p\in T\setminus W}F(p/z)\log p\ge(\delta I-R-o(1))z.
+\]
+For any real \(X\to\infty\), take \(z=\lfloor X/12\rfloor\); the support puts every contributing prime below \(X\), and each summand is at most \((4/5)\log X\). It follows that
+\[
+ \liminf_{X\to\infty}\frac{\#\{p\le X:p\in T\setminus W\}}{\pi(X)}
+ \ \ge\ \frac{\delta I-R}{12(4/5)}.                             \tag{10}
+\]
+This is a local natural-density lower bound, not just a consequence of weighted density. The prime set \(T\) can be chosen to be the direct sign contact set in §8 for primitive bases and odd powers, or its sufficient simultaneous even-power bank there, transferring contacts to the required fixed \(c\); in every case \(\delta>0.52871\). For \(c=1\) use the unconditionally computed tame density \(17/24\) for the negative target and 1 for the positive target. Even \(c\) is reduced to odd \(c_0\) as in §8. The exact universal bound follows from
+\[
+ (0.52871-0.5254231)\frac{1728}{385}\frac{1}{12(4/5)}
+ > 0.0015.
+\]
+No assertion is made about prime density existing for the ordinary subset, only a rigorous positive lower bound conditional on the named results.
+
+## 10. Arbitrarily many compatible ordinary square owners for each fixed sign (conditional)
+
+The density in §9 also produces large banks of square owners **on common actual rows**, with any individually prescribed exact depths. For every fixed positive integer \(c\), either prescribed sign in \(2^n\pm c\), every integer \(M\ge1\), and any depths \(h_1,\ldots,h_M\ge2\), there exist \(M\) distinct arbitrarily-far-out ordinary primes \(p_i\nmid2c\) and an infinite arithmetic progression of positive integer exponents \(n\) such that
+\[
+                   v_{p_i}(2^n\pm c)=h_i \qquad(1\le i\le M).
+                                                                    \tag{11}
+\]
+The degree of recurrence is quantitative: for every fixed exact depth \(h\ge2\) (or fixed uniform upper bound on all chosen depths), the maximum over \(1\le n\le N\) of the number of distinct ordinary prime owners of exactly that depth is \(\gg_c\log\log N\) for all sufficiently large \(N\). An arbitrary fixed finite set of excluded primes can be avoided. For each specified sign the construction is separate; it need not put both signs' banks on the same exponent row. This section uses the same named kernel input, the stated GRH tame density inputs, and the classical base-2 GRH residual-index distribution specified just below.
+
+We first restrict to a subset \(S\) of the ordinary contact primes for the chosen sign with positive lower ordinary relative prime density \(\delta_0>0\), where the residual indices of 2 are bounded by a fixed integer \(B\):
+\[
+          d_p=\operatorname{ord}_p(2)\ge(p-1)/B\qquad(p\in S).    \tag{12}
+\]
+For clarity, GRH for the Dedekind zeta functions of \(L_m=\mathbb Q(\zeta_m,2^{1/m})\) implies tightness of the residual-index distribution, by the near-primitive-root theorem of Hooley–Wagstaff (see [Moree (2003), §2, Theorem 2](https://www.jstage.jst.go.jp/article/math1924/29/2/29_2_143/_pdf)). For each fixed positive \(i\) the relative prime density of index \(i\) is
+\[
+                         A_i=\sum_{j\ge1}\frac{\mu(j)}{[L_{ij}:\mathbb Q]}.
+\]
+These densities sum to 1: the index has finite value Haar-almost-everywhere in the inverse limit of the fields \(L_m\), since the measure of divisibility by a prime \(\ell\) is \(1/[L_\ell:\mathbb Q]\ll\ell^{-2}\), and at every fixed \(\ell\) the measure of divisibility by \(\ell^k\) tends to zero as \(k\to\infty\). The splitting-field degrees satisfy \([L_m:\mathbb Q]\ge m\varphi(m)/2\) by the standard Kummer degree calculation for base 2 (also [Moree–Stevenhagen, §3, equation (3.1)](https://arxiv.org/pdf/math/9912250)). These degree bounds give absolute convergence of the double sum, since \(\sum_m \tau(m)/(m\varphi(m))<\infty\). The inclusion-exclusion formula \(A_i\) is the Haar mass of index \(i\), by the same finite-index argument used in §6. Countable additivity then gives \(\sum_{i\ge1}A_i=1\). For every \(\eta>0\), a sufficiently large fixed \(B\) leaves a relative prime density \(<\eta\) of primes outside indices \(1,\ldots,B\). Intersect this finite-index union with the ordinary contact set from §9, taking \(\eta<0.0015/2\), to obtain (12) and a positive lower density. None of this asserts bounded indices for every prime or invokes any distribution of Fermat quotients.
+
+For each \(p\in S\), the chosen tame contact sign specifies a unique residue class \(\alpha_p\bmod d_p\) of exponents. Fix \(P_0\) sufficiently large (to be chosen independently of \(X\)) and consider \(S_X=\{p\in S:P_0<p\le X\}\). Sample an integer \(A\) uniformly modulo the least common multiple of the finite set of \(d_p\), \(p\in S_X\). A prime is said to be hit when \(A\equiv\alpha_p\bmod d_p\). The expected number \(H\) of hits satisfies, by (12) and \(d_p\le p-1\),
+\[
+ \mathbb EH=\sum_{p\in S_X}1/d_p
+         \ge\sum_{p\in S_X}1/p
+         \ge(\delta_0-o(1))\log\log X.                          \tag{13}
+\]
+Only the last lower bound uses the positive lower prime density, by partial summation. Hits at two primes always have compatible tame residues by the choice of one anchor \(A\).
+
+It remains to ensure that the wild prime coordinate \(p_i\) does not occur in the tame modulus \(d_{p_j}\) of any different selected prime. Form a graph on hits, putting an edge between \(p<q\) exactly when \(p\mid d_q\). There is no reverse divisibility \(q\mid d_p\), since \(d_p<p<q\). For any pair of potential vertices, the joint hit probability is at most \(1/\operatorname{lcm}(d_p,d_q)\), whether or not the initial tame classes are compatible. Using \(d_p\mid p-1\) and (12), for \(p,q>2\) this probability is bounded by
+\[
+ \frac{B^2\gcd(p-1,q-1)}{(p-1)(q-1)}
+ \le \frac{4B^2\gcd(p-1,q-1)}{pq}.                              \tag{14}
+\]
+If the pair is an edge then \(q\equiv1\bmod p\). Expand the numerator by the elementary divisor identity \(\gcd(p-1,q-1)=\sum_{a\mid p-1,\ a\mid q-1}\varphi(a)\). Since \(p\) is coprime to \(a\mid p-1\), each term imposes \(q\equiv1\bmod pa\).
+
+For every modulus \(m\ge2\), the uniform harmonic progression upper bound
+\[
+      \sum_{\substack{q\le X\\q\ {\rm prime}\\q\equiv1\bmod m}}\frac1q
+       \ll \frac{1+\log\log X}{\varphi(m)}
+       \quad(X\ge3)                                             \tag{15}
+\]
+follows from Brun–Titchmarsh. Indeed in \(m<q\le2m\) there is at most one admissible integer, costing \(O(1/m)\). For each dyadic block \(2^j m<q\le2^{j+1}m\), \(j\ge1\), the Brun–Titchmarsh bound on the cumulative count up to \(2^{j+1}m\) is at most \(2^{j+2}m/(\varphi(m)(j+1)\log 2)\). Multiplying by \(1/(2^j m)\) and summing over the relevant \(j=O(\log X)\) proves (15), also when \(m>X\) (empty sum). No uniform PNT in progressions is needed.
+
+Let \(E\) count the edges on the random hit set. Enlarge its outer sum to every prime \(p>P_0\) and its inner sums to every appropriate prime \(q\le X\). Equations (14)–(15) and \(\varphi(pa)=(p-1)\varphi(a)\) give
+\[
+\begin{aligned}
+ \mathbb EE
+ &\ll B^2(1+\log\log X)
+       \sum_{P_0<p\le X}\frac1p
+         \sum_{a\mid p-1}\frac{\varphi(a)}{\varphi(pa)} \\
+ &\le O\left(B^2(1+\log\log X)
+        \sum_{p>P_0}\frac{\tau(p-1)}{p(p-1)}\right)\\
+ &\ll \frac{B^2}{\sqrt{P_0}}(1+\log\log X).
+\end{aligned}
+\]
+Here elementary \(\tau(m)\le2\sqrt m\) and comparison to the sum over all integers suffice for the final tail, and all implied constants are absolute. Choose \(P_0\) so large that the last coefficient is at most \(\delta_0/4\). Equations (13)–(15) imply \(\mathbb E(H-E)\ge(\delta_0/2)\log\log X\) for all sufficiently large \(X\). Some actual anchor \(A\) achieves at least that value. Delete one endpoint for each remaining edge successively, which deletes at most \(E\) vertices, to obtain \(\gg\delta_0\log\log X\) tame-compatible primes with no cross-divisibility \(p_i\mid d_{p_j}\).
+
+For an ordinary selected prime \(p_i\), lifting its tame contact residue permits each prescribed exact depth \(h_i\ge2\) by choosing a lift modulo \(d_{p_i}p_i^{h_i}\) as in §7. The chosen exact-depth residues remain pairwise compatible: each tame modulus already agrees with \(A\), and each wild prime-power modulus \(p_i^{h_i}\) is relatively prime to all other tame moduli and to all other wild moduli. The generalized CRT therefore yields an actual common residue class with period
+\[
+                   L=\operatorname{lcm}_i(d_{p_i}p_i^{h_i}),
+\]
+all of whose positive exponents satisfy (11). This is a positive-density infinite progression (for the fixed finite bank); in particular no moving shift is used.
+
+To obtain a row-size estimate, let \(X\to\infty\), take precisely \(M_X=\lfloor a\log\log X\rfloor\) selected primes with a suitably small constant \(a>0\) (available from the preceding estimate), and assign depths bounded by a fixed \(H_0\). The period \(L\) is at most \(X^{(H_0+1)M_X}\). The residue class contains an integer \(n\) with \(1\le n\le L\). For any sufficiently large \(N\), take \(X=\exp(\log N/[D\log\log N])\) with a fixed \(D>2a(H_0+1)\). Then \(\log L\le (a(H_0+1)/D)\log N<\log N\) for all large \(N\), while \(M_X\gg_c\log\log N\). Thus some actual row with \(n\le N\) has the claimed many exact-depth distinct square owners, and the rows necessarily become unbounded as \(N\to\infty\) since no fixed nonzero integer can have unboundedly many prime divisors (the finitely many possible zero rows can be avoided by taking \(n\in[L,2L]\), still below \(N\) for large \(N\)). For even \(c\) apply the equivalent odd shift and add its fixed power-of-two exponent \(v\); this harmless constant does not change the estimates.
