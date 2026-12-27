@@ -162,3 +162,47 @@ All remaining high-order primes occur in at most one candidate label across both
 **Dependent-cohort extension.** For the fixed odd-exponent list K of §5 use R as the union of all good primes with some recurring e-depth hit in a designated shift, and B as the high-order bounded-depth bank in its complement. Choose h_p the first depth for which ord_{p^{h_p}}(2)>2k_*N. Each high hit deletes at most one selected canonical label across the whole cohort by the opposite-power and reduced-ratio argument of §5, now applied modulo p^{h_p}; the exact e_0 label distinction and split resultants are unchanged. On the retained low layers the extra wild periods d_p p^j≤2k_*N give (8.2) with constants depending on the fixed list K, since s_{c^k}=s_c outside its finite exceptions. The same global native mass, high-order, height and directional arguments apply without alteration to the distinct canonical labels. Thus (8.1) holds with coefficient 2Λ(c,K) and the representative early/late distance (not necessarily the reduced canonical parameter t).
 
 In particular for e=2 this unconditional dichotomy does not require a hypothesis of finitely many ordinary contacts. Either the actual recurring-square set itself supplies the needed count, or the deficit must be made up by genuine valuation-one, non-recurring, large-order and large-height Wieferich contacts along the same fixed shift. If R=o(log X), the latter bank necessarily supplies essentially the whole size-packed count; and if the lower coefficient of that bank is smaller than the label coefficient, the recurring-square set must be unbounded (with a positive limsup logarithmic coefficient). A uniform upper coefficient strictly below the label coefficient would even force a positive lower logarithmic coefficient for R. No such upper bound or contradiction is supplied here, and no implication for the opposite squarefree-infinitude problem is claimed.
+
+
+## 9. Conditional on the named checked rational ABC* statement: actual valuation-one matching without recurrence premises
+
+*Conditional corollary relative to one explicitly named external inequality, denoted ABC* below. Its announced Lean proof/statement were independently checked in the cited verification release; we use the mathematical inequality as a hypothesis and make no new claim here about the proof or its status. This section drops the eventual power-free and finite-contact premises, not the ABC* input.*
+
+Write T_0(t)=t and T_{i+1}(t)=2^{T_i(t)}. Assume the rational ABC* statement of Alpöge–Anonymous–Claude: for each nonnegative integer j, positive coprime integers U,V with U+V=W satisfy
+
+    W ≤ K_j rad(U V W)^{1+1/(j+1)},   K_j=T_3(12j+90).
+
+This is exactly the inequality in [AbcInequalityRationals.lean](https://github.com/AndrewVSutherland/alpoge-anon-claude/blob/main/statements/AbcInequalityRationals.lean), with its announced proof included in [Andrew Sutherland's independent verification report, row 2](https://math.mit.edu/~drew/alpoge-anon-claude/). The statement-only file ends in a placeholder; the verification of the released proofs is a separate reported fact. We explicitly condition this corollary on the inequality itself.
+
+The elementary effective radical-deficit deduction from this exact tower constant is as in [the previously checked-statement deduction](factorial-radical-deficit-checked-abc.md#sharper-effective-rate-from-the-checked-three-level-rational-bound): at logarithmic height H_0=log W sufficiently large choose
+
+    j=floor((log_2(log_2(sqrt(H_0)/log 2))−90)/12),
+
+where the two occurrences log_2 here mean base-two logarithms, not iterated logs. Then log K_j≤sqrt(H_0), and j=(log log H_0)/(12 log 2)+O(1). Taking logarithms in ABC* gives
+
+    log rad(U V W) ≥ (1−1/(j+2))(H_0−log K_j),
+
+so the total deficit is O(H_0/loglog H_0).
+
+For the fixed independent a,b and either shifted-power sign, this gives
+
+    log(A_n/rad(A_n)) ≪_{a,b} n/loglog(n+exp(exp(1)))
+
+for large n, and identically for inverse B_n. Indeed when A_n=a^n+b use the primitive sum a^n/g+b/g=A_n/g with g=gcd(a^n,b)≤b. When A_n=a^n−b>0 use A_n/g+b/g=a^n/g. In either sum the radicals of the two known coefficient/base parts involve only primes dividing ab, so their total log radical is O_{a,b}(1); the largest term has logarithmic height n log a+O_{a,b}(1), and passing from A_n/g back to A_n costs at most log g. For B_n=b a^n±1 use the corresponding primitive sum with a term 1, with the same fixed coefficient/base radical and logarithmic height. Initial nonpositive or zero rows, fixed exceptional primes (including p=2), and any fixed progression restrictions are treated as earlier. The argument is uniform in any fixed finite dependent cohort 2^n+c^k and its inverse rows because c and the list of k are fixed.
+
+Therefore across both actual families through N the combined logmass of occurrences at valuation at least two is bounded by
+
+    2 Σ_{n≤N} [log(A_n/rad(A_n))+log(B_n/rad(B_n))]
+       = O_{a,b}(N²/loglog(N+exp(exp(1)))),
+
+since v≤2(v−1) for v≥2. Discard all these prime occurrences, regardless of recurrence type or tame order, and discard the fixed exceptional primes at cost O(N) as in §2. Every remaining good prime factor in the chosen term has exact valuation one. It is either ordinary to base a, or base-a Wieferich with s_b=1<s_a and no unbounded original contact: if s_a,s_b≥2 both torsion roots modulo p² would make every tame original or inverse contact at least depth two, contrary to valuation one. Conversely s_a=1 and p∤H imply an ordinary tame original contact in the progression lifts to all exact positive depths, by the order formula. For the inverse rows the original tame contact in the original class is obtained by exponent negation and periodicity. For a fixed dependent cohort the same dichotomy holds with base 2 and fixed c, since s_{c^k}(p)=s_c(p) outside the excluded primes dividing k.
+
+Apply the aggregate rank-two inventory (2.1) and (2.2) to bound all remaining low-order logmass. The chosen occurrences have valuation one so are bounded in logmass by their weight s log p with s=min(s_a,s_b)≥1. Prune to d>N^{4/3−δ}, p>N^{2−δ}, and optionally apply the growing directional bank of §6. Their combined cost O(N^{2−δ}) is lower order than the displayed ABC* loss. The high tame-order primes are private across actual original and inverse terms, and across candidate canonical labels in the dependent cohort by §5 (order >2k_*N for large N). Thus the exact valuation-one high-height and directional matching works for all rows apart from the negligible-deficient subset, without any assumption on unbounded-contact counts. In the dependent case valuations and directions concern the fixed c and 2, and size packing uses the actual representative row n as in §5, not its reduced ratio t unless they coincide.
+
+Discard the first floor(N/sqrt(loglog(N+exp(exp(1))))) exponents. Every later label has logarithmic mass at least a constant times this threshold, uniformly over the fixed labels, so the total number of labels left with no eligible prime is O(N/sqrt(loglog(N+exp(exp(1))))) by the mass removal estimates. Each remaining label has a matched distinct prime. The actual original exponent n<d is its least positive tame original contact and the matched valuation there is one. For an inverse term B_n, its reciprocal original tame contact is r=d−n (n<d), giving late tame distance n; the matched valuation one is witnessed at the inverse row. It is also witnessed at positive original exponents congruent to −n modulo ord_{p²}(a) (the congruence transfers the inverse value at depth two), within the original progression by adjoining its modulus if needed. We do **not** assert that an ordinary prime has valuation one at the *least* positive original tame contact r: its wild phase may change on adding d. For bounded-depth Wieferich primes of the second type, original tame contact valuation is the constant s_b=1, hence is one even at r. This exact distinction between tame distance and an actual lifted valuation-one witness is essential.
+
+Putting T=log_a X in the same combined size-packing argument of §§4–5 yields, conditional on ABC*,
+
+    ≥ 2 Λ_ε(a,b) log_a X − O_{a,b,ε,δ}(log X/sqrt(logloglog X))
+
+distinct actual primes p≤X with the high-order, high-height, early or late tame contact and valuation-one witness conditions above, and the same optional fixed progression/cohort and verified Aurifeuilian factor coefficients. The coefficient is thus supplied by the restricted union of actual high-order/high-height ordinary recurring-square contacts with a valuation-one witness and actual high-order/high-height nonrecurring bounded-depth Wieferich contacts of exact depth one. It does not count all ordinary or high-native-depth unbounded contacts indiscriminately. The assertion does not show which branch supplies the inventory, does not rule out other square divisors in the same matched row, and proves no remaining fixed-shift squarefree-infinitude case.
