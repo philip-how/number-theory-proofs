@@ -139,3 +139,48 @@ An exact arithmetic grid checked all \(5\le p\le251\) ordinary primes, \(8\le n\
 For each of these labels, compute \(u=\lambda/\bar\lambda=L\lambda/(3\sigma)-1\) and \(u^{p^2-1}=a+b_1\lambda\) in the ring modulo \(p^{12}\) using \(\lambda^2=L\lambda-3\sigma\). The exponent kills the residue torsion and is prime to \(p\), so \(v_p(\log\varepsilon)=v_p(b_1)+v_p(\Delta)/2\): indeed \(u^{p^2-1}-u^{-(p^2-1)}=b_1(\lambda-\bar\lambda)\), with valuation of the left side equal to the pro-\(p\) logarithm valuation since \(p\) is odd. All valuations were resolved within the modulus cap, maximum unit-log valuation 3. Evaluating the expression for the index exponent in (5) gave zero on 74 labels and one on 12 labels, including all seven ramified cases having zero exponent. The grid checks local arithmetic formulas; it is not a finite assertion that the eventual class-order or field-height theorems hold at each small label.
 
 A separate exact finite quotient enumeration over 328 local levels (ordinary primes 5≤p≤19, 8≤n≤600, 1≤k≤4, actual labels satisfying the stated conditions) matched formula (6): 64 local increments of 1, 262 of 2, and two of 10. The latter occurred at p=5, n=277, e=2, k=3,4. These computational checks test local formulas only.
+## 7. Generalization to fixed odd nonsquare shifts (congruence-compatible labels)
+
+Let \(c>1\) be any fixed odd nonsquare positive integer, write \(c=s^2c_0\) with \(c_0>1\) squarefree, and take small actual odd factors \(x\ge2\), \(xy=F+c\), \(\log x=o(n)\), with a sign \(\sigma\in\{\pm1\}\) satisfying
+\[
+c\mid L=y+\sigma x \quad\text{equivalently}\quad F+\sigma x^2\equiv0\bmod c.
+\tag{7}
+\]
+The equivalence uses \(\gcd(x,c)=1\), automatic since \(\gcd(F,c)=1\). For actual \(x=p^e,\ e\ge2\), the small-height condition again follows from rational ABC, as before. Unlike \(c=3\), condition (7) need not hold for either sign at every label.
+
+Put \(\Delta=L^2-4\sigma c=Dw^2\), \(K=\mathbb Q(\sqrt D)\), \(\lambda=(L+\sqrt\Delta)/2\), \(\mu=\lambda/s\), \(\alpha=\lambda-\sigma x\), \(\theta=\lambda/\sqrt c=\mu/\sqrt{c_0}\). Then (1) holds by exactly the same fixed-field ABC argument, with \(\rho^2=\sigma c\):
+\[
+x(L+2\rho)=F+\sigma(x+\sigma\rho)^2,\qquad N_{\mathbb Q(\rho)}(L+2\rho)=\Delta.
+\]
+The inert/split argument excludes odd primes dividing \(2c\), only a bounded radical. Here \(\mu\) is integral since its monic equation has coefficients \(L/s,\sigma c_0\in\mathbb Z\). For every \(\ell\mid c_0\), \(v_\ell((L/s)^2-4\sigma c_0)=1\), because \(\ell\mid L/s\) by (7). Thus precisely the claimed primes dividing \(c_0\) are ramified (others may also ramify). The ideal
+\[
+(\mu)=\prod_{\ell\mid c_0} P_\ell
+\]
+is the product of their unique prime ideals, of norm \(c_0\). It follows that \(\varepsilon=\mu^2/c_0=\lambda^2/c\) is an integral, totally positive norm-one unit. It is fundamental: again exponent \(\ge3\) is excluded by (1), while exponent two would force \(\sqrt{c_0}\in K\), impossible as \(D\) tends to infinity.
+
+The element \(\alpha\) has norm \(-\sigma F\) and trace \(A=y-\sigma x\). Set \(t=v_2(c-\sigma x^2)\), finite because \(c\) is nonsquare and positive. Since \(x=F^{o(1)}\), \(t=o(n)\), so \(v_2(A)=t\) for sufficiently large \(n\) by \(xA=F+c-\sigma x^2\). In fact \(t\ge1\) since both \(c\) and \(x\) are odd. Now \(\Delta=A^2+4\sigma F\) is a square in \(\mathbb Q_2^\times\) because \(n+2-2t\ge3\). Thus 2 splits; orient \(Q_2\) so that \((\alpha/2^t)=Q_2^{n-2t}\). The half-regulator calculation from §2 applies with \(\mu\) in place of \(\lambda\), and the norm factor bound \(3\) replaced by \(c_0\). It gives
+\[
+\operatorname{ord}_{\mathrm{Cl}(K)}Q_2=n-2t,
+\qquad
+\operatorname{ord}_{\mathrm{Cl}^+(K)}Q_2=
+\begin{cases}
+2(n-2t)&\sigma=+1,\\n-2t&\sigma=-1.
+\end{cases}
+\tag{8}
+\]
+More generally any nontrivial primitive principal ideal without support at primes above \(c_0\) has norm at least \(D/(4c_0\theta)=F^{1-o(1)}\), since the balancing half-step can only add the displayed product of ramified primes. The restriction on support ensures this operation cannot turn the ideal rational.
+
+For actual \(x=p^e\), ordinary \(p\ge5\) (necessarily prime to \(c\)), \(h=v_p(F+c)\), all local formulas (4)–(6) hold unchanged on replacing \(3,F+3\) by \(c,F+c\). In particular \(\varepsilon/\sigma=\lambda/\bar\lambda\), \(\varepsilon+\sigma=\lambda L/c\), \(N R=-c/F\), so the two depth subcases and exact anti-ray order follow without any new estimate. In §4 use \(N=n-2t\).
+
+Moreover projected fields are pairwise distinct for sufficiently large labels from any fixed finite menu of such odd nonsquare shifts, not only within one shift. If two fields coincide, their positive fundamental unit is the same. For the two shifts' squarefree parts \(c_0,d_0\), the ratio of the positive generators \(\mu_c,\mu_d\) is \(\sqrt{c_0/d_0}\in K\). Distinct fixed squarefree parts would determine a fixed field \(K\), contradicting (1); hence \(d_0=c_0\). The two \(\mu\)'s are then equal, so their signs agree and their common trace \(H\) equals \(L_c/s=L_d/t_0\), writing \(c=s^2c_0,d=t_0^2 c_0\), with \(s,t_0\) positive odd integers. Label one \((n,x)\) and the other \((m,z)\), \(m\ge n\); \(H=2^{n(1-o(1))}=2^{m(1-o(1))}\), so \(B=2^{m-n}=F^{o(1)}\). The exact equations
+\[
+s xH=F+s^2c_0+\sigma x^2,\qquad
+t_0 zH=BF+t_0^2c_0+\sigma z^2
+\]
+imply
+\[
+(t_0z-Bsx)H=c_0(t_0^2-Bs^2)+\sigma(z^2-Bx^2)=F^{o(1)}.
+\]
+Consequently \(t_0z=Bsx\). Substitution gives
+\((t_0^2-Bs^2)(c_0-\sigma Bx^2/t_0^2)=0\).
+The second factor cannot vanish: if \(\sigma=+1\) it would imply \(c_0t_0^2=Bx^2\), impossible by an odd prime of the squarefree \(c_0>1\) occurring to odd depth on the left and even depth on the right; if \(\sigma=-1\) it is positive. Thus \(t_0^2=Bs^2\), so oddness forces \(B=1,t_0=s,z=x\). The labels coincide. These conclusions are only for the explicitly congruence-compatible labels (7); they do not prove that such labels exist for every shift or every row.
