@@ -88,6 +88,22 @@ for(let rec of [{p:1093,d:364},{p:3511,d:1755}]){
  }
  actual.push({...rec,hits,contacts,distinctCarries:distinctCarries.size,zeroCarries:contactCarries.get(0)||0,maxCarryFiber:Math.max(...contactCarries.values())});
 }
+let coefficientContacts=0,coefficientSquares=0,coefficientTriples=0;
+for(let [p,d] of [[1093,364],[3511,1755]]){
+ let P=BigInt(p),p2=P*P;
+ function bpow(x,n,m){x=((x%m)+m)%m;let y=1n;for(;n;n>>=1n,x=x*x%m)if(n&1n)y=y*x%m;return y;}
+ let lift=Array.from({length:d},(_,u)=>bpow(2n,BigInt(u),p2)),L=[0,...Array.from({length:p-1},(_,i)=>inv(i+1,p))];
+ let qp=z=>Number((bpow(BigInt(z),P-1n,p2)-1n)/P%P);
+ for(let [a,b,c] of [[1,1,1],[5,3,7],[-1,2,5],[p+1,p-1,2],[(p+2)*3,-p-4,11]]){
+  let qa=qp(a),qb=qp(b),qc=qp(c),im=inv(a,p),mBy=new Map(lift.map((z,i)=>[String(mod(c*Number(z%P),p)),i]));
+  for(let u=0;u<d;u++){let m=mBy.get(String(mod(-a-b*Number(lift[u]%P),p)));if(m===undefined)continue;
+   let numerator=BigInt(a)+BigInt(b)*lift[u]+BigInt(c)*lift[m];assert(numerator%P===0n,"coefficient contact");
+   let carry=mod(Number(numerator/P%P)*im,p),x=mod(-b*Number(lift[u]%P)*im,p),want=mod(evalp(L,x,p)-qa+x*qb+(1-x)*qc,p);
+   assert(carry===want,"coefficient first carry");
+   coefficientContacts++;if(!carry)coefficientSquares++;
+  }coefficientTriples++;
+ }
+}
 let cosetCountChecks=0;
 for(let p=3;p<102;p+=2){if(Array.from({length:Math.floor(Math.sqrt(p))-1},(_,j)=>j+2).some(j=>p%j===0))continue;
  for(let d=1;d<p;d++)if((p-1)%d===0){
@@ -96,4 +112,4 @@ for(let p=3;p<102;p+=2){if(Array.from({length:Math.floor(Math.sqrt(p))-1},(_,j)=
   for(let a of labels)for(let b of labels){let n=count.get(a+","+b)||0;assert((k*k*n-(p-2))**2<=p*k**4,"Jacobi bound");cosetCountChecks++;}
  }
 }
-console.log(JSON.stringify({jetChecks,blockChecks,auxChecks,rootChecks,derivativeChecks,results,actual,cosetCountChecks},null,2));
+console.log(JSON.stringify({jetChecks,blockChecks,auxChecks,rootChecks,derivativeChecks,results,actual,cosetCountChecks,coefficientTriples,coefficientContacts,coefficientSquares},null,2));
