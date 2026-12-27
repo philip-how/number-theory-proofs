@@ -125,3 +125,87 @@ E_4(h,a)=4a^2 c^4 U^4+V^4 = 0 mod p.
 This integer is strictly positive, and it has the same logarithmic bound, now using `|A_h|,|B_h| <= (4h)^h`. There are O(sqrt(X)) possible a. The same prime-divisor count and summation over h complete the quarter split estimate.
 
 For fixed 0<epsilon<1/4, put H=X^(1/4-epsilon), and enlarge constants to cover bounded X. Then the displayed upper bound is O_c(X^(1-2epsilon)); the first term has exponent 3/4-epsilon <= 1-2epsilon. For the density conclusion in row n, look in dyadic prime intervals. If |n-m|<=n^(1/4-epsilon), then for all large n we have p=d n+O_d(n^(1/4-epsilon)), in particular p and n are comparable and the dyadic offset bound can be enlarged by an absolute constant. Summing the geometric power bound over dyadic prime intervals p<=C_d Y for rows n<=Y gives O_c(Y^(1-2epsilon)) exceptional rows. Fixed epsilon dependence is allowed in the constants. This exclusion includes every actual square witness in the two corridors, not merely pairs of owners.
+
+## 4. Sixth split and complementary reflected corridors
+
+The polynomial-width count of the statement extends to each `d in {3,4,6}` and each `rho in {1,d-1}`: replace the center m by `rho m` in the definition of the pair count, still requiring p=1 mod d. All six corridor counts obey the same bound, with constants depending on c and (for the power-bound specialization) epsilon. This section also establishes the analogous first-split count for a **fixed nonzero rational** target, with finitely many exceptional primes dividing its numerator or denominator omitted.
+
+### 4.1. A sixth-split identity with only one bounded trace parameter
+
+Suppose p=1 mod 6, put `u=(p-1)/6`, and let chi have order 6. Use the reduction homomorphism Z[zeta_6] -> F_p with zeta_6 -> g^u and chi(x) -> x^u, as in §1. The ring Z[zeta_6] equals the Eisenstein ring Z[zeta_3], and chi² is the cubic character from §1 with m=2u. Let
+
+```
+J_3 = J(chi²,chi²),
+J_6 = J(chi,chi³).
+```
+
+Both have complex absolute value sqrt(p) by the Gauss-sum argument (chi, chi³, chi⁴, chi² all nontrivial), and both reduce to zero: their reduced polynomials x^(2u)(1-x)^(2u) and x^u(1-x)^(3u) have degree 4u<6u. Both therefore generate the kernel of the chosen reduction homomorphism. Indeed multiplication by either J on the rank-two integer lattice Z[zeta_3] has determinant `Norm(J)=p`, hence its principal ideal has additive index p; the reduction kernel has index p as the map is surjective. Consequently J_6/J_3 is a unit of this ring. Every unit of the Eisenstein ring has norm 1 and is a sixth root of unity (solve `a²-ab+b²=1` for integers a,b). It follows that `J_6^6=J_3^6`, and also the sixth powers of their complex conjugates are equal.
+
+The conjugate of J_6 reduces to the sum of `x^(5u)(1-x)^(3u)`. The only exponent divisible by p-1=6u is 6u, with coefficient `(-1)^u binom(3u,u)`. Therefore `conj(J_6)=-(-1)^u binom(3u,u) mod p`; and because J_3 reduces to zero, its conjugate reduces to the trace L of §1. Taking sixth powers yields
+
+```
+binom(3u,u)^6 = L^6 mod p.
+```
+
+This identification only claims equality of the sixth powers, not equality of the traces themselves. From (1) at m=2u, we have `L ((2u)!)^3=1 mod p`, whereas Wilson reflection gives `((3u)!)^2=(-1)^(3u+1)=(-1)^(u+1) mod p`. Expanding the sixth power of the binomial and substituting both identities gives
+
+```
+L^4 (u!)^6 = (-1)^(u+1) mod p.                       (5)
+```
+
+Only the single integer L, with `|L|<=2 sqrt(p)` and `L=1 mod 3`, is needed.
+
+### 4.2. Fixed rational targets and the uniform bound
+
+Take `r/s` a nonzero fixed rational in lowest terms, with signed numerator r and positive denominator s, and suppose p does not divide rs. The target now is `n!=-r/s mod p`. For any d in {3,4,6}, put m=(p-1)/d and use
+
+```
+A_h = product_{j=1}^h (dj-1),
+B_h = product_{j=0}^{h-1} (-dj-1),
+(U,V)=(d^h,A_h) for n=m+h,
+(U,V)=(B_h,d^h) for n=m-h.
+```
+
+Again h>=0, empty products are 1, and m!=-rU/(sV) mod p. The range H<=X/10, p in [X,2X], keeps the factorial indices between 1 and p-1 for all sufficiently large X, because the smallest central fraction considered is m=(p-1)/6. Clearing denominators in (1), (2), and (5), respectively, gives the three integers divisible by p:
+
+```
+d=3: E_3=L r^3 U^3+s^3 V^3,
+d=4: E_4=4a^2 r^4 U^4+s^4 V^4,
+d=6: E_6=L^4 r^6 U^6-delta s^6 V^6,     delta=(-1)^(m+1).
+```
+
+Here a is as in §1, L as in §1 for both d=3 and d=6, and delta can be treated as a free sign when counting. The logarithm of each nonzero absolute value is at most `C_{r,s}[log X+h log(2+h)]` by the same product estimates as in §3. The trace choices number O(sqrt(X)) in each case. Hence the nonzero integer cases obey exactly the bound of §3.
+
+For completeness, zero integers in the rational cases cannot create a growing-offset loss. For d=4, E_4>0. For d=3, `L=1 mod 3` guarantees v_3(L)=0 and A_h,B_h are coprime to 3; for d=6 the same properties hold. Integer equality E_3=0 or E_6=0 implies equality of the 3-adic valuations of its two terms. On the plus flank this forces `h=v_3(s)-v_3(r)`; on the minus flank it forces `h=v_3(r)-v_3(s)`. Thus only finitely many fixed offsets h (at most one per flank) are possible, depending on r,s alone. For each such h the equation E_3=0 determines L, while E_6=0 determines at most two integer values of L (and is impossible when delta=-1). In every remaining case `4p=L²+27M²` with fixed L, so the number of primes p<=2X is O(sqrt(X)) by counting M. These finite zero cases are absorbed in the same bound.
+
+### 4.3. Reflection
+
+For n near (d-1)m, let `n'=p-1-n`, which lies near m with the opposite offset. The Wilson identity is
+
+```
+n! n'! = (-1)^(n+1) mod p.
+```
+
+Hence if n!=-c modulo p for fixed positive integer c and p>c, then
+
+```
+n'! = (-1)^n/c = -r/s mod p,
+r=(-1)^(n+1),  s=c.
+```
+
+These are just the two fixed reduced rational targets already handled in §4.2. For each p, reflection is one-to-one on n. Summing the two rational-target counts proves the claimed reflected-corridor bound without any loss in the exponent. The dyadic argument of §3 shows that the corresponding density-one conclusion holds simultaneously for all six corridors and every fixed epsilon in (0,1/4).
+
+## 5. Finite arithmetic checks
+
+A direct modular arithmetic check enumerated primes through 10009. There were 612 primes p=1 mod 3 (equivalently p=1 mod 6) and 610 primes p=1 mod 4. The cubic trace and representation identity and the quartic squared trace and representation were checked at every respective prime; the sixth-split binomial and factorial identities were also checked at all 612 primes. For each corridor, all rows `1<=n<p` within 20 positions of its center and with `n!=-c mod p`, `1<=c<=20`, were subjected to the integer congruence of §2, §3 or §4. The hit counts were:
+
+| Center | Target hits | Congruence failures |
+|---|---:|---:|
+| (p-1)/3 | 431 | 0 |
+| 2(p-1)/3 | 393 | 0 |
+| (p-1)/4 | 392 | 0 |
+| 3(p-1)/4 | 412 | 0 |
+| (p-1)/6 | 392 | 0 |
+| 5(p-1)/6 | 409 | 0 |
+
+The exact-zero third-split exception c=3, n=(p-1)/3-1, L=1 occurs at p=3571 and p=4219 in this range, so it is a genuine possibility at ordinary-prime depth. These finite checks are illustrations, not part of the proof and not squarefree-infinitude certificates.
