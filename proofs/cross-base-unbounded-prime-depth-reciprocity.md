@@ -235,3 +235,72 @@ Finally a,b are multiplicatively independent under finite U, just as under empty
 Likewise the induction of §3 is unchanged: every reduced refinement of this avoidance class contains infinitely many new distinct p in V_r since otherwise the product is bounded. Enlarge the class by each selected d_a, retain reduction, and at each finite stage invert −r at all d_a and p coordinates. This gives simultaneous exact-depth s_b(p) factors at infinitely many prime reciprocal exponents, as in §3. As before, any prescribed reduced reciprocal class v mod N compatible with r≡−v^{-1} mod N and this fixed avoidance class can be retained; no assertion is made for conflicting classes or arbitrary simultaneous larger-depth lifts.
 
 The finite-U argument does not claim a positive prime density of either contact set, or that the first family always has an unbounded prime. It does not decide the existence of infinitely many wholly squarefree terms for either fixed family.
+
+## 8. An unconditional quantitative joint lower bound
+
+The preceding iterated-log estimate can also be made unconditional if we count the union of the two unbounded-contact prime sets rather than imposing finiteness of one of them.
+
+**Theorem 3.** For every a,b≥2 and sign ε, let J(X) be the number of distinct odd primes p≤X which are unbounded contact primes of at least one of a^n+εb and b^m+εa (as before excluding primes dividing the relevant base). Then, if a,b are multiplicatively independent,
+
+    J(X) ≫_{a,b} log_2 X ⋅ log_3 X / log_5 X.              (10)
+
+If a,b are multiplicatively dependent, then the stronger bound J(X)≫_{a,b}log X/loglog X holds. This has no conditional power-free, finiteness, or density hypothesis.
+
+### Independent bases: universal avoidance class
+
+Retain F_r=b a^r+ε and A=ab+ε≥3. Write U for the odd unbounded contact primes of the original family, now an arbitrary set, and W for those of the reciprocal family. For every odd p|F_r outside U the local proof of §1 still gives s_b<s_a and v_p(F_r)=s_b. At prime r with r∤d_a(p), the odd inverse of −r gives the reciprocal tame contact, so such a p is in W. Hence for any prime r, every odd factor of F_r outside U∪W is 1 mod r. Put
+
+    V_r=∏_{p odd, p|F_r, p∈U∪W}p^{v_p(F_r)},
+    A_r=2^{v_2(F_r)}V_r.
+
+For prime r we always have A_r≡F_r≡A mod r, with no bound yet needed on A_r.
+
+We choose a fixed reduced class of prime r for which A_r≠A regardless of U,W, and also stabilize the even valuation. If some odd prime p_0|A has d_a(p_0)>2, choose an odd positive representative r_0 of −1 modulo that order; it is reduced and p_0∤F_r for the entire class r≡r_0. This forces A_r≠A. Otherwise all odd p|A have d_a≤2. If some such p has t=v_p(A)>v_p(a²−1), choose prime r≡−1 mod p, necessarily odd when large. Then, by LTE,
+
+    v_p(F_r−F_1)=v_p(ab(a^{r−1}−1))=v_p(a²−1)<t,
+
+so v_p(F_r)≠t and A_r cannot equal A whether or not p lies in the joint support. In the even case, if t=v_2(A)>v_2(a²−1), do the same with r≡3 mod 4. If none of these alternatives applies, every prime of A has valuation in A at most its valuation in a²−1, and A|a²−1. Together with ab≡−ε mod A this implies b≡−εa mod A. For ε=+ it is impossible because A=ab+1>a+b; for ε=− it forces a=b because A=ab−1>|a−b|, excluded by independence. Thus an avoidance class exists. Choose any positive odd representative of it and refine with a fixed power of 2 as in §2 to stabilize the even valuation C=2^{v_2(F_r)}. The class remains reduced and still has A_r≠A.
+
+For sufficiently large prime r in this fixed class, positivity and the congruence now imply
+
+    C V_r=A_r≥A+r,   log V_r≥log r−O_{a,b}(1).            (11)
+
+Let T be large, X≥b a^T+1 (for the final bound take T a sufficiently small fixed multiple of log X), and take primes r∈[T/2,T] in this class. Let Z be the number of distinct odd primes in the V_r under consideration, so Z≤J(X). Each prime that occurs is coprime to ab, and for it there is one tame inverse contact class modulo d=d_a(p).
+
+### Pruning high lifted moduli
+
+If Z≥sqrt(T)/(log T)^2, the claimed eventual lower bound is immediate. Otherwise we will discard o(T/log T) rows, prime by prime.
+
+First discard every row touched by a bank prime p with d>sqrt(T); its unique tame class hits at most sqrt(T)+1 integer r up to T. Also discard any prime r=p and any row where the fixed tame class mod d is nonreduced. A nonreduced residue class can contain at most one prime r (every such r must equal a prime divisor of the fixed gcd with the modulus), so these latter deletions cost at most two rows per bank prime. In fact r=p is already impossible for large r>A, since F_r≡A modr.
+
+Consider p∈U among the remaining bank primes. Since p has a tame contact and is unbounded in the original family, necessarily s_b(p)≥s_a(p). Indeed if s_b<s_a, comparison of (p−1)-th powers at every original tame contact gives exactly s_b, as in §1. Put s=s_a(p). The inverse target −ε/b belongs to <a> at every depth because −εb does and is its inverse. Every tame inverse hit has valuation at least s: both b and a are prime-to-p-order roots modulo p^s and the tame equality lifts uniquely through that modulus. For each j≥1 the condition p^{s+j}|F_r is one residue class modulo d p^j. This follows from the ordinary lifting formula with native depth s. When d≤sqrt(T), let j_0≥1 be the first integer with d p^{j_0}>sqrt(T). Discard every r in this one class modulo d p^{j_0}; all greater-depth hits are included in it. This costs at most sqrt(T)+1 rows per such prime. If p∉U, the valuation of every tame inverse hit is instead exactly s_b(p), already by §1, and no extra-depth deletion is needed.
+
+The total deletions are O(Z(sqrt(T)+1))=O(T/(log T)^2)=o(T/log T). The prime number theorem in the fixed reduced class leaves ≫_{a,b}T/log T primes r, and (11) gives total log V_r mass ≫_{a,b} T on these remaining rows.
+
+### Upper bound for the mass of one distinct prime
+
+For any retained bank prime d≤sqrt(T), write s=min(s_a,s_b). If p∉U, the weight of a tame hit is exactly s log p. If p∈U, its valuation is at least s=s_a and its remaining extra layers j≥1 can only occur at j<j_0, with modulus d p^j≤sqrt(T). The base reduced class modulo d contains at most O(T/(φ(d)log T)) primes r≤T by Brun–Titchmarsh (PNT if d=1). For each retained extra layer the class modulo d p^j is also reduced if it has a retained prime hit: any nonreduced prime hit there would be either in a nonreduced base class or r=p, both already discarded. Thus its number of retained hits is O(T/(φ(d)φ(p^j)log T)), because p∤d. The sum of 1/φ(p^j) for j≥1 is p/(p−1)^2≪1, and each extra valuation layer costs only log p. Consequently the total retained logmass from p, in both cases, is
+
+    ≪ T/(φ(d)log T) ⋅ s log p.                         (12)
+
+As in §4, both a and b are prime-to-p-order roots modulo p^s since s is the minimum of their native depths. Their joint subgroup modulo p^s reduces injectively to the tame subgroup of order at most 2d, because b∈±<a> at this inverse contact. The rank-two collision argument using multiplicative independence gives s log p≪_{a,b}sqrt(d). Therefore s log p/φ(d)≪log_3 p/log p for sufficiently large p, with bounded contribution from small primes.
+
+Sum (12) over the Z distinct primes. The same sorted-prime estimate as §4 gives
+
+    T ≪ (T/log T) Z log_3 Z/log Z.
+
+Thus Z≫log T⋅log_2 T/log_4 T. Since Z≤J(X), take T comparable to log X with b a^T+1≤X to obtain (10). The discarded high-layer rows were controlled by their first crossing modulus, not by any speculative bound on their valuations. The proof uses no distribution hypothesis on either unbounded set and does not assume one of them finite.
+
+### Dependent bases: a direct primitive-factor construction
+
+Write a=g^u, b=g^v with integer g≥2 and positive integers u,v. For the minus sign take arbitrarily large odd primes r>max(g+1,uv). The integer (g^r−1)/(g−1)>1 is odd and has an odd prime divisor p. No prime factor dividing g−1 can occur, since the quotient is r mod such a prime, and r>g−1. Also p=r is impossible by Fermat's little theorem and the denominator being nonzero mod r. Hence d_g(p)=r; in particular p≡1 mod r and p>r. For every h the lifted order of g is r p^j for some j≥0, and both r and p are prime to uv. Thus the congruences u n≡v and v m≡u modulo this lifted order are solvable at every depth. Both fixed families (a^n-b) and (b^m-a) have unbounded contacts at these odd primes. Distinct r yield distinct p, and p≤g^r. Taking primes r up to a sufficiently small fixed multiple of log X gives ≫log X/loglog X such primes.
+
+For the plus sign put t=min(v_2(u),v_2(v)) and H=g^{2^t}. For each sufficiently large odd prime r>max(H+1,uv), take a prime divisor p of the odd integer (H^r+1)/(H+1)>1. It cannot divide H+1, since this quotient reduces to r upon substituting H≡−1 (the alternating r-term geometric sum). It cannot equal r, because Fermat's little theorem gives quotient 1 mod r when the denominator is invertible. It is odd and prime to H. The order of H mod p divides 2r but does not divide r and is not 2, so equals 2r. Since H=g^{2^t}, this forces d_g(p)=2^{t+1}r. In particular p>r and p∤uv. For every depth h the order D_h of g mod p^h is 2^{t+1}r p^j with j≥0. Its half-power g^{D_h/2} is −1 by cyclicity and the unique element of order 2.
+
+If v_2(u)≥v_2(v)=t, the congruence
+
+    u n≡v+D_h/2 (mod D_h)
+
+is solvable: the right-hand side is divisible by 2^{t+1}, whereas gcd(u,D_h)=2^{min(v_2(u),t+1)} because r,p∤u. This gives g^{u n}≡−g^v mod p^h at every h. If v_2(v)≥v_2(u)=t, the same calculation with u,v exchanged gives reciprocal unbounded contacts. In a tie both work. Thus at least one family has such contacts for all these distinct p, and which direction we may use is fixed by u,v, not by h or p. Since p≤H^r and the tame orders 2^{t+1}r are distinct, the same count with r up to a fixed multiple of log X proves the stronger dependent-case lower bound.
+
+Theorem 3 supplies a quantitative **joint** count; it does not choose which independent-base family supplies most of the primes (Theorem 2 gives the stronger directed conclusion when one unbounded set is finite). Unbounded prime-power recurrence is complementary to, not a resolution of, fixed-shift squarefree infinitude.
