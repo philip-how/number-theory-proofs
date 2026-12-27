@@ -117,3 +117,23 @@ Even the \(h-1\) bound gives two smaller fixed-degree examples achieving the two
 For a finite primality check, the remainders of 6553 at the primes \(2,3,5,7,11,13,17,19,23,29,31,37,41,43,47,53,59,61,67,71,73,79\) (all primes up to its square root) are respectively \(1,1,3,1,8,1,8,17,21,28,12,4,34,17,20,34,4,26,54,21,56,75\). For 151 the remainders at \(2,3,5,7,11\) are \(1,1,1,4,8\). The order checks above exclude every proper maximal divisor of the asserted orders.
 
 Both sequences give infinitely many distinct fields by the same growing-kernel and finite rational-squareclass-kernel argument as Section 4. The degrees attain the stated sufficient cutoffs using \(h-1\) alone, not an absolute minimum among fields with infinite towers.
+
+## 6. Splitting of actual even-depth inert owners throughout a class tower
+
+There is a depth-sensitive splitting consequence. In the setting of the theorem, let \(p\) be a native prime with \(\operatorname{ord}_p(2)=2n\) and even \(d_p=v_p(2^n+1)>0\). Thus \(p\ne3\), \(p\nmid D\), and \(p\equiv1\bmod n\), so \(p\) splits completely in every \(H\subseteq E_0\). Suppose \((D/p)=-1\). The local extension \(K_H/H\) is unramified inert quadratic at each of these primes, with local residue extension \(\mathbf F_p\subset\mathbf F_{p^2}\).
+
+In (2), every individual radicand has valuation at any prime over this \(p\) equal to 0 or the even integer \(d_p\), already in \(E\), not just after the twist. Orbit products and all normed radicands therefore have even valuations already over \(H\), because \(E/H\) is unramified there. After removing a square power of \(p\), each local radicand comes from a unit of \(\mathbf Q_p\). Every nonzero element of \(\mathbf F_p\) becomes square in \(\mathbf F_{p^2}\). Thus all the unramified quadratic extensions constructed above **split at every prime over \(p\) in \(K_H\)**. The unramified quadratic characters from \(H\) added in Section 5 also split there, since an unramified local quadratic extension becomes trivial over the unramified degree-two base extension.
+
+The inert criterion can be tested directly on the actual leading Fermat digit. Set \(w=(2^{p-1}-1)/p^{d_p}\), which is a \(p\)-unit by the native order and LTE. The binomial expansion of \(2^{p-1}=\bigl(-1+(2^n+1)\bigr)^{(p-1)/n}\) gives
+\[
+ (2^n+1)/p^{d_p}\equiv n w\bmod p ,
+ \qquad (D/p)=\operatorname{Legendre}_p(n w/3).
+\]
+The second expression denotes the Legendre symbol of the displayed residue \(nw/3\); the other removed even-depth factors contribute only a square. This applies in particular to exact depth two.
+
+If there are \(t\) distinct actual even-depth native owners satisfying this inert sign, let \(S\) consist of all the primes over them in \(K_H\), so \(|S|=ht\). The \(S\)-split class quotient has 2-rank at least \(h-1+\operatorname{2\!-rank}\mathrm{Cl}(H)\), because our entire unramified quadratic bank already splits at \(S\). Requiring the primes of \(S\) to split completely in the maximal unramified pro-2 tower adds at most \(|S|\) Frobenius relations to a pro-2 presentation; after eliminating redundant generators the relation-rank-minus-generator-rank bound increases by at most \(|S|\). The same Golod–Shafarevich criterion therefore gives an infinite everywhere-unramified 2-tower in which **every prime over the \(t\) owners splits completely**, whenever
+\[
+ h-1+\operatorname{2\!-rank}\mathrm{Cl}(H)
+ >2+2\sqrt{r_1(K_H)+r_2(K_H)+1+ht}.
+\]
+This statement is specifically conditional on the presence of the indicated even-depth native primes; it does not assert that any exist, nor exclude them. It describes a distinction their even valuation gives in the constructed unramified bank.
