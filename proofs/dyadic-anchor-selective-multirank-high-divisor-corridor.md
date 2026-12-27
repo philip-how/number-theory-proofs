@@ -199,7 +199,59 @@ For even m≥2, t≥Z, let A_m(t) count positive integers d≤t for which d is Z
 
 For odd m there are no such d>1, as d rough implies d odd and md+1 is then an even integer >2. The same statement may include d=1 as an additive O(1).
 
-Here is the Selberg denominator proof. Let s=t^{1/20}. For primes ℓ≤s, the local forbidden classes are: when ℓ≤Z and ℓ∤m, both d≡0 and md+1≡0 (two classes); when ℓ≤Z and ℓ|m, just d≡0; when ℓ>Z and ℓ∤m, just md+1≡0; when ℓ>Z and ℓ|m, none. Counts are 
+Here is the Selberg denominator proof. Let s=t^{1/20}. For primes ℓ≤s, the local forbidden classes are: when ℓ≤Z and ℓ∤m, both d≡0 and md+1≡0 (two classes); when ℓ≤Z and ℓ|m, just d≡0; when ℓ>Z and ℓ∤m, just md+1≡0; when ℓ>Z and ℓ|m, none. Counts are multiplicative by CRT, with error at most the product ν(d) for squarefree d, ν≤2. Prime-form values md+1≤s omitted in this sieve cost at most s integers d. Selberg Theorem 13.1 as in §3 gives upper main term t/H_{m,Z}(s) and uniform error O(s²(1+log s)^5), where the squarefree denominator local weight is ν/(ℓ−ν), permitting zero when ν=0.
+
+For the even baseline m=2, put h_1(ℓ)=1/(ℓ−1) at every prime. Its actual local weight is h_1 at 2 and primes ℓ>Z, while for odd ℓ≤Z it equals h_1(ℓ)+Δ_ℓ with Δ_ℓ=ℓ/[(ℓ−2)(ℓ−1)]. Expand the squarefree denominator by assigning the extra Δ factors to a squarefree odd b, all its primes≤Z, and the h_1 factors to coprime a, ab<s. Restrict b≤B0=min(Z,√s) and a≤s/(2b). For each b,
+
+    ∑_{a≤A,(a,b)=1} μ²(a)/φ(a)
+       ≥ (φ(b)/b)∑_{a≤A} μ²(a)/φ(a)
+       ≫ (φ(b)/b) log A.
+
+For the inequality, decompose any squarefree a into a divisor of rad b and a factor coprime b; extending the latter's cutoff to A multiplies its sum by at most ∏_{q|b}(1+1/(q−1))=b/φ(b). The unrestricted lower bound follows from the squarefree harmonic sum. Since A=s/(2b)≥√s/2 here, log A≫log s. At each odd factor ℓ of b, Δ_ℓ φ(ℓ)/ℓ=1/(ℓ−2)≥1/ℓ. The odd squarefree harmonic sum through B0 is ≫log B0. Consequently
+
+    H_{2,Z}(s) ≫ log s · log min(Z,√s).
+
+Compare a general even m to this baseline by the same nonnegative divisor convolution as in the ordinary pair sieve: at ℓ≤Z, odd ℓ|m, the lost weight is Δ_ℓ and the comparison factor 1+Δ_ℓ differs from (ℓ−1)/(ℓ−2) by 1+1/(ℓ−1)^2; at odd ℓ>Z dividing m, the lost weight is 1/(ℓ−1) and the comparison factor ℓ/(ℓ−1)≤(ℓ−1)/(ℓ−2). Their combined product is ≪S(m). Thus
+
+    H_{m,Z}(s) ≫ log s · log min(Z,√s)/S(m).
+
+This proves (8.1), absorbing the uniform error and omitted ≤s values into its main bound for all t≥Z→∞. This proof uses the same standard Selberg upper sieve and divisor-harmonic estimates as §3, now with dimension two below Z and dimension one above.
+
+By partial summation, (8.1) gives, uniformly in m and P_K,
+
+    ∑_{1<d≤P_K, d Z-rough, md+1 prime}1/d
+      ≪ S(m) [1/z + (loglog P_K)/z]
+      = O(S(m)(1/z+γ/K)).                              (8.2)
+
+Indeed any rough d>1 exceeds Z. For t between Z and Z^40, the denominator is comparable to log²t and the reciprocal integral contributes O(1/z). Beyond Z^40 it is log t log Z, giving a reciprocal integral at most O((loglog P_K)/z). Endpoint terms satisfy the same bound. We used only an upper bound and can drop the negative lower endpoint from partial summation.
+
+### Include conditional overlap weights and count actual contacts
+
+Choose 0<γ<1 fixed. Then P_K≤exp(x^γ)≪P=exp(Rz)<N/2. For an actual new prime p≤P_K with rough D=D_p and residual k≤K, the full tame contact gives one reduced congruence modulo D and D>1. Apply conditional upper bound (1.1). Since D≤P_K and all q|D exceed Z, we have uniformly
+
+    D/φ(D)≤exp(2 log D/(Z log Z))=1+o(1)≤2.
+
+The overlap factor in (1.1) is exactly
+
+    g(D)=D_D/D_surv=∏_{q|D, q selected}(1−w_q)^{-1}
+        =∑_{h|D} g_1(h),
+
+where D_surv denotes the low product (to distinguish it from the rank D), g_1 is multiplicative squarefree on selected q with g_1(q)=w_q/(1−w_q), and zero off their support. These low-coordinate primes all exceed Z. In particular
+
+    ∑_h g_1(h)/h = ∏_{q selected}(1+g_1(q)/q)
+       ≤ exp(2λ/Z)=1+O(1/z),
+
+because the preceding low sieve has λ=O(x/z). Thus the positive h>1 part is O(1/z). For fixed k, overcount possible D by all rough 1<D≤P_K with kD+1 prime, and use the expansion of g:
+
+    ∑ g(D)/D
+       ≤ ∑_{h≤P_K} (g_1(h)/h)
+           ∑_{d≤P_K/h, hd>1, d Z-rough, k h d+1 prime} 1/d.
+
+For the d>1 inner sum apply (8.2) with m=kh, uniformly in h and k. Since h≤P_K and h rough, S(kh)≤S(k) exp(O(log h/(Z log Z)))≤2S(k). Its total contribution is O(S(k)(1/z+γ/K)) after the h expansion. The d=1 inner terms require h>1 and contribute at most O(1/z) in total. The case h=d=1 is D=1, not new, and omitted. Repetitions of prime factors in D cause no issue because the overlap expansion is over squarefree divisors.
+
+Summing the resulting bound across k≤K, the S(k) mean gives O(γ + K/z). Multiplying by D_surv N and fixed constants in (1.1) (and the totient bound) shows that these candidate contact losses have log-weight at most C D_surv N (γ+K/z). Choose γ small enough after the fixed menu that this is at most D_surv N/8 for all large X, since K=o(z/log z). The conditional error per prime is O(N exp(−35Rz)) and p≤P_K≪P, so their sum is o(D_surv N). All earlier losses are also o(D_surv N), or can be made a separately small fixed fraction if the larger residual alternative in class (A) is chosen. Therefore a positive fixed fraction of the low-sieve survivors remains after imposing §8.
+
+This gives actual high-prime exclusion for fully rough surviving ranks with small residual index, with no bound on their number of prime factors. It still leaves rough ranks with larger residual k, ranks retaining small stride coordinates (except the bounded-complexity control of §7), and completely unrestricted high square owners. No fixed-shift squarefree-infinitude conclusion follows.
 
 ## 9. Automatic roughness by a cheap height-dependent small-coordinate freeze
 
