@@ -94,3 +94,50 @@ This proves the bound on one dyad, and summation over dyads gives the stated glo
 ## 6. Scope
 
 In contrast with an estimate for a fixed prime native rank, the count here aggregates all primes of bounded odd rank support at a common prime height. It also covers the unknown nonordinary primes. This does not prove that a positive proportion of prime ranks are free of nonordinary native owners at arbitrarily large heights: an owner can be exponentially larger than its rank. In particular neither fixed-shift case of Erdős #1102 follows from this counting bound. The GRH hypothesis is not removed by a recent preprint asserting a uniform cyclotomic Hecke zero-free strip; such a strip is not an independently checked input here.
+
+## 7. Uniform lower-tail large deviations (same GRH)
+
+The same sieve gives a quantitative normal-order-scale lower-tail bound. For each fixed \(0<t<1\),
+\[
+ \sum_{q\le X,\ q\ {\rm prime},\ q>2} t^{\omega_o(d(q))}
+ \ll_t \frac{X}{\log X}(\log X)^{t-1}(1+\log\log X)^{1-t}.
+ \tag{3}
+\]
+Consequently for every fixed \(0<a<1\),
+\[
+ \frac{\#\{q\le X:\omega_o(d(q))\le a\log\log X\}}{\pi(X)}
+ \ll_a \frac{(1+\log\log X)^{1-a}}{(\log X)^{1-a+a\log a}}.
+ \tag{4}
+\]
+This concerns the multiplicative order itself, not merely the number of prime divisors of \(q-1\).
+
+To prove (3) on a dyad, put \(K=\lceil 3\log\log X/|\log t|\rceil+1\) and \(z=X^{1/(100(K+3))}\). Handle the largest divisor \(m=m(q)\) of \(i(q)\) at most \(z^2\) as in §3. The exceptional \(m>z\) contributes at most the number of its primes (the weight is at most 1); the estimate there shows it is
+\[
+ O\big(Xz^{-3/4}/\log X+z^2\sqrt X\log X+z^6\log X\big),
+\]
+which is \(o(X/(\log X)^A)\) for every fixed \(A\). For \(m\le z\), form the exact \(b\) from §5 without an order-support restriction. Still \(\omega(b)\le\omega_o(d(q))\), so the weight is at most \(t^{\omega(b)}\). If \(\omega(b)>K\), the weight is \(\le t^K\le(\log X)^{-3}\). By the prime number theorem their total contribution is \(O(X/\log^4X)\).
+
+For the remaining \(b\) (so \(b\le z^K\)), use (2) with \(k=K+1\). All the constants in (1), the quadratic-form sieve, the denominator estimate in §5, and the convergent \(m\)-sum are absolute; in particular we have retained \(\log z\) rather than absorbing it into a constant depending on \(k\). The total error over at most \(z^{K+1}\) pairs is
+\[
+ O(z^{K+5}\sqrt X\log X+z^{2K+9}\log X)=O(X^{0.6})
+\]
+for all sufficiently large \(X\). In the main term, the \(b\)-sum weighted by \(t^{\omega(b)}\) is bounded by the full product
+\[
+ \prod_{3\le\ell\le z,\ \ell\text{ prime}}
+       \left(1+\frac{t\ell}{(\ell-1)^2}\right)
+ \ll_t(\log z)^t
+\]
+by Mertens (the reciprocal-prime correction is absolutely summable). Thus the main term is at most
+\[
+ O_t\left(\frac{X}{\log X}(\log z)^{t-1}\right),
+\]
+and, since \(\log z=\log X/[100(K+3)]\), this is the right side of (3). Sum dyads as in §5; the use of separate \(K,z\) for each dyad is allowed.
+
+For (4) apply (3) with \(t=a\): on the indicated lower-tail event, \(a^{\omega_o(d(q))}\ge a^{a\log\log X}=(\log X)^{a\log a}\). Divide by this threshold and by \(\pi(X)\asymp X/\log X\). The exponent \(1-a+a\log a\) is strictly positive. This gives a weighted, varying-support refinement of the fixed-\(k\) theorem; it remains conditional on the same GRH and does not settle the unrestricted native singleton square-owner question.
+
+Finally, for each fixed \(k\), partial summation of §1 also gives
+\[
+ \sum_{\substack{q>Y\\ \omega_o(d(q))\le k}}\frac1q
+ \ll_k \frac{(1+\log\log Y)^{k-1}}{\log Y}
+\]
+for sufficiently large \(Y\). Thus the reciprocal sum over all these native primes converges, although this weights \(1/q\), not the potentially much larger \(1/d(q)\).
