@@ -8,7 +8,7 @@ function ord(p){let a=1,d=0;do{a=a*2%p;d++;}while(a!==1);return d;}
 function color(d){let C=1;while(d%2===0){C*=2;d/=2;}return [C,d];}
 function primitiveRoot(p){let d=p-1,x=d,fs=[];for(let j=2;j*j<=x;j++)if(x%j===0){fs.push(j);while(x%j===0)x/=j;}if(x>1)fs.push(x);for(let g=2;g<p;g++)if(fs.every(q=>pow(BigInt(g),BigInt(d/q),BigInt(p))!==1n))return BigInt(g);throw Error("root");}
 function fullRoots(p,k,h){let P=BigInt(p),Q=P**BigInt(h),g=primitiveRoot(p);g=pow(g,BigInt((p-1)/k),P);g=pow(g,P**BigInt(h-1),Q);assert(pow(g,BigInt(k),Q)===1n,"Teich root");return Array.from({length:k},(_,i)=>pow(g,BigInt(i),Q));}
-let orientationChecks=0,coeffChecks=0,markerChecks=0,collisionChecks=0,certChecks=0,integralCertChecks=0,cases=[];
+let orientationChecks=0,coeffChecks=0,markerChecks=0,collisionChecks=0,certChecks=0,integralCertChecks=0,numeratorNormChecks=0,skipRamified=0,cases=[];
 function runCase({p,C,r,h,base,kind}){
  let P=BigInt(p),Q=P**BigInt(h),phi=C/2,A0=BigInt(base),Urs=fullRoots(p,C,h).filter((u,i)=>i%2===1),Zrs=fullRoots(p,r,h);
  assert(pow(A0,BigInt(C*r),Q)===1n&&pow(A0,BigInt(C*r),Q*P)!==1n,"exact owner depth diagnostic");
@@ -50,6 +50,26 @@ function runCase({p,C,r,h,base,kind}){
  let diff=alphaMult(alphaMult(basis)).map((v,j)=>plus(target[j],scale(v,-1n)));
  let reduced=diff.map(v=>plus(v,scale(diff[r-1],-1n)));
  for(let row of reduced)for(let z of row){assert(z%Q===0n,"actual integral coefficient certificate");integralCertChecks++;}
+ // Norm bound for the genuine numerator after cyclic rotations / fixed filters.
+ function mulF(v,w){let out=Array(phi).fill(0n);for(let i=0;i<phi;i++)for(let j=0;j<phi;j++)out[(i+j)%phi]+=(i+j>=phi?-1n:1n)*v[i]*w[j];return out;}
+ function det(A){A=A.map(v=>v.slice());let n=A.length,prev=1n,sign=1n;for(let k=0;k<n-1;k++){let i=k;while(i<n&&A[i][k]===0n)i++;if(i===n)return 0n;if(i!==k){[A[k],A[i]]=[A[i],A[k]];sign=-sign;}let pivot=A[k][k];for(let i=k+1;i<n;i++)for(let j=k+1;j<n;j++){let z=A[i][j]*pivot-A[i][k]*A[k][j];assert(z%prev===0n,"norm determinant exact division");A[i][j]=z/prev;}prev=pivot;for(let i=k+1;i<n;i++)A[i][k]=0n;}return sign*A[n-1][n-1];}
+ function norm(v){let cs=Array.from({length:phi},(_,j)=>mulF(v,Array.from({length:phi},(_,i)=>i===j?1n:0n)));let n=det(Array.from({length:phi},(_,i)=>cs.map(z=>z[i])));return n<0n?-n:n;}
+ let scalar=Array.from({length:phi},(_,i)=>i===0?A0:0n),U=multU([1n,...Array(phi-1).fill(0n)]),AU=plus(scalar,scale(U,-1n));
+ if(norm(AU)%BigInt(r)!==0n){
+  let N=Array(phi).fill(0n),uj=[1n,...Array(phi-1).fill(0n)];
+  for(let j=0;j<r;j++){N=plus(N,scale(uj,A0**BigInt(r-1-j)));uj=multU(uj);}
+  let Nnorm=norm(N);assert(Nnorm%Q===0n,"owner norm power must divide");
+  let Acoeff=reduced.map(v=>v.map(z=>z/Q)),evalAt=poly=>{let z=Array(phi).fill(0n);for(let j=poly.length-1;j>=0;j--)z=plus(scale(mulUinv(z),A0),poly[j]);return z;};
+  let poly=Acoeff;
+  for(let filt=0;filt<3;filt++){
+   if(filt)poly=poly.map((v,j)=>plus(v,scale(poly[(j+r-1)%r],-1n)));
+   for(let shift of [0,1,Math.floor(r/2),r-1]){
+    let rotated=Array.from({length:r},(_,i)=>poly[(i+shift)%r]),z=rotated[r-1];
+    rotated=rotated.map(v=>plus(v,scale(z,-1n)));
+    let n=norm(evalAt(rotated));assert(n>0n&&n%(Nnorm/Q)===0n,"numerator norm divisibility");numeratorNormChecks++;
+   }
+  }
+ }else skipRamified++;
  let markers=[];
  for(let j=0;j<r-2;j++){
   let delta=basis[j+2].map((v,i)=>v-basis[j+1][i]),av=mulUinv(delta).map(v=>A0*v),v=av.map((z,i)=>mod(z-basis[j+1][i]+basis[j][i],Q));
@@ -78,4 +98,4 @@ for(let [p,C,r] of [[241,8,3],[353,8,11],[1217,8,19],[97,16,3],[673,16,3],[929,1
 // Both are literal powers of two at the known actual Wieferich prime 1093,
 // with smaller prime odd ranks (not native base-two prime ranks).
 for(let [ex,r] of [[7,13],[13,7]])runCase({p:1093,C:4,r,h:2,base:2n**BigInt(ex),kind:"genuine W prime, derived base"});
-console.log(JSON.stringify({orientationChecks,coeffChecks,markerChecks,collisionChecks,certChecks,integralCertChecks,cases},null,2));
+console.log(JSON.stringify({orientationChecks,coeffChecks,markerChecks,collisionChecks,certChecks,integralCertChecks,numeratorNormChecks,skipRamified,cases},null,2));
