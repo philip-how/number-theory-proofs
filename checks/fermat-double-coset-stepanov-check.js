@@ -77,13 +77,23 @@ for(let rec of [{p:1093,d:364},{p:3511,d:1755}]){
  let {p,d}=rec,P=BigInt(p),p2=P*P;
  function bpow(x,n,m){let y=1n;for(;n;n>>=1n,x=x*x%m)if(n&1n)y=y*x%m;return y;}
  let lift=Array.from({length:d},(_,u)=>bpow(2n,BigInt(u),p2)),H=new Set(lift.map(String)),H1=new Set(lift.map(t=>String(t%P))),L=[0,...Array.from({length:p-1},(_,i)=>inv(i+1,p))];
- let hits=[];
+ let hits=[],contacts=0,distinctCarries=new Set,contactCarries=new Map,liftByMod=new Map(lift.map((z,i)=>[String(z%P),i]));
  for(let u=0;u<d;u++){
   let x=Number((P-lift[u]%P)%P),c=1n+lift[u],hit=H.has(String((p2-c%p2)%p2));
   let condition=H1.has(String(mod(-x,p)===0?0:(-x+p)%p))&&H1.has(String(mod(x-1,p)))&&evalp(L,x,p)===0;
   assert(hit===condition,"actual double-coset equivalence failed");
   if(hit)hits.push(u);
+  let m=liftByMod.get(String(mod(x-1,p)));if(m!==undefined){let carry=Number((1n+lift[u]+lift[m])/P%P);assert((1n+lift[u]+lift[m])%P===0n&&carry===evalp(L,x,p),"actual carry sign mismatch");contacts++;distinctCarries.add(carry);contactCarries.set(carry,(contactCarries.get(carry)||0)+1);}
+
  }
- actual.push({...rec,hits});
+ actual.push({...rec,hits,contacts,distinctCarries:distinctCarries.size,zeroCarries:contactCarries.get(0)||0,maxCarryFiber:Math.max(...contactCarries.values())});
 }
-console.log(JSON.stringify({jetChecks,blockChecks,auxChecks,rootChecks,derivativeChecks,results,actual},null,2));
+let cosetCountChecks=0;
+for(let p=3;p<102;p+=2){if(Array.from({length:Math.floor(Math.sqrt(p))-1},(_,j)=>j+2).some(j=>p%j===0))continue;
+ for(let d=1;d<p;d++)if((p-1)%d===0){
+  let k=(p-1)/d,labels=[...new Set(Array.from({length:p-1},(_,j)=>pow(j+1,d,p)))],count=new Map();
+  for(let x=2;x<p;x++){let key=pow(x,d,p)+","+pow(1+p-x,d,p);count.set(key,(count.get(key)||0)+1);}
+  for(let a of labels)for(let b of labels){let n=count.get(a+","+b)||0;assert((k*k*n-(p-2))**2<=p*k**4,"Jacobi bound");cosetCountChecks++;}
+ }
+}
+console.log(JSON.stringify({jetChecks,blockChecks,auxChecks,rootChecks,derivativeChecks,results,actual,cosetCountChecks},null,2));
