@@ -9,7 +9,7 @@ Fix integer depth e≥2, a≥1,b≥2,s≥1,r≠0 and ε=±1. Along actual positi
 as m→∞,
     liminf n/m ≥ 2e+2−1/(2e−1)    for e≥3,
     liminf n/m ≥ 5+2/3+1/27       for e=2.
-The e=2 value 5+2/3+1/27≈5.7037 is weaker than sharper special integral-residue square slopes, but applies to every fixed rational residue r/s without coprimality. For e≥3 examples e3: 7.8, e4: 9+6/7, e5: 11+8/9. More uniformly all depths satisfy liminf≥2e+2−1/(e+1)+e/[2(e+1)^3] by the pure-base congruence argument below, while the Hankel bound is stronger for e≥3. Section 6 further improves this to 2e+2−1/[q(e−q+1)+1] for q=min(12, floor((e+1)/2)).
+The e=2 value 5+2/3+1/27≈5.7037 is weaker than sharper special integral-residue square slopes, but applies to every fixed rational residue r/s without coprimality. For e≥3 examples e3: 7.8, e4: 9+6/7, e5: 11+8/9. More uniformly all depths satisfy liminf≥2e+2−1/(e+1)+e/[2(e+1)^3] by the pure-base congruence argument below, while the Hankel bound is stronger for e≥3. Section 6 further improves this to 2e+2−1/[q(e−q+1)+1] for q=min(12, floor((e+1)/2)). A prime-circulant rank argument in §9 gives the asymptotically optimal Hankel correction (4+o(1))/e² as fixed depth e subsequently tends to infinity.
 
 Use notation X=b^m, κ=k/r, Q=(b^n+εa)/D^e, Q0=ε r^e Q/(a s^e), inverse coefficients b_i=(−1)^i binom(e+i−1,i), R_j(T)=Σ_{i<j} b_i T^i, P_j=((1+T)^e R_j−1)/T^j and F_j=−P_j/(1+T)^e=Σ_{h≥0}b_{j+h}T^h. Choose largest eligible j≤J by previous finite partition, J>e+3, λ fixed small, j=1 or k^{j−1}≤λX. Recall exact
  Q0=R_j(κX)+B X^j, B in fixed rational lattice,
@@ -172,6 +172,8 @@ Scale each Hankel entry b_{i+j} by α^{−(i+j)}, an invertible row/column scali
 Use the earlier j=2 maximal cross-Padé branch and notation l=e−1. For arbitrary distinct ascending rows I and columns J the matrix of rational quotients is (M_{l−i−j}). Every index is nonnegative because 2s≤e−1 (s<P). For successive row indices differing by h>0 the identity M_{t−h}−X^{2h}M_t∈(k/C)Z follows by telescoping consecutive congruences, with fixed denominator C. Subtract bottom-up row_i−X^{2h}row_prev, obtaining det∈(k^{r−1}/C_e)Z. The leading asymptotic M_t∼−u_t κ^{2+t}/X^{t+1}, and the coefficient relation |u_{l−s'}|/|u_l|=4^{s'} b_{s'} with alternating signs, give a nonzero leading determinant because the chosen b minor is nonzero mod P. Factoring row and column powers yields
   det ~ const κ^{r(e+1)−ΣI−ΣJ}/X^{re−ΣI−ΣJ}.
 Put A=re−ΣI−ΣJ. Thus k^{r−1}≪k^{A+r}/X^A, hence k≫X^{1−1/(A+1)}. With prior W≫k this yields slope n/m ≥ 2e+2−1/(A+1) in the limiting j=2 branch; other branches already imply ≥2e+2. All fixed residue/shift parameters from the prior Padé theorem remain unchanged.
+
+There is also an explicit finite-depth bound. Put r₀=2q−P−1=2e−3P+1. Each of the row and column index sums is at most r(2q−r−1)/2, so A≥r(e−2q+r+1)≥r₀(e−P)=(2e−3P+1)(e−P). Thus any prime e/2<P<3e/5, P≥7, certifies this denominator bound without selecting the minor explicitly.
 
 Since P=(1/2+o(1))e and q=e/2+o(e), r=e/2+o(e), the two sets each omit o(e) indices from 0..q−1. Thus ΣI+ΣJ=q(q−1)+o(e²)=e²/4+o(e²); A=e²/4+o(e²). Consequently the fixed-depth lower slope improves asymptotically to
   2e+2−(4+o(1))/e²,
