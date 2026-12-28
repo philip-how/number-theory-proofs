@@ -102,3 +102,21 @@ n! = R0 E product_j B_j,
 where R0 is polynomial-height squarefree, each B_j polynomial-height positive neutral modp², and E is M-smooth with v_q(E)<=n^{K/2+epsilon}/q and log E=O(n^{K/2+epsilon}log n). Since N0≡1 modp² and every B_j≡1, also E≡1 modp². Thus all except one neutral factor can be made polynomial-height, covering all large primes exactly and all but a sublinear fraction of the total log mass; the single exceptional neutral block is subexponential log height. The exceptional block might be 1. This simultaneous certificate retains the exact small squarefree residual and its selected p³ lift. It is still a universal representation, not a singleton rejection.
 
 If one wishes, all exponents can be stated intrinsically in p instead of n: choose 0<delta<epsilon' so 1/2+epsilon'<1/K, M=floor p^{1/2+delta}, and stop when t_s is between p^{1/2+epsilon'}/2 and p^{1/2+epsilon'}. The identical proof gives v_q(E)<=p^{1/2+epsilon'}/q and log E=O(p^{1/2+epsilon'}log p), uniform n<p<=n^K. This removes unnecessary use of the worst-case exponent K/2 at smaller p.
+
+
+## Necessary partner mass in singleton top-prime neutral peeling
+
+This is a lower bound for exact positive neutral-block partitions of the actual factorial; no owner exclusion.
+
+Fix 0<alpha<1, n<p<=n^K with fixed K. Suppose n!=R product B_j exactly, each B_j>1 congruent 1 modp², containing exactly one occurrence of a prime ell>n^alpha to exponent one, and all prime occurrences above n^alpha fully consumed. Write B_j=ell U_j where U_j has all support <=n^alpha; no upper bound on B_j needed. Then, uniformly as n→∞,
+log R <= [alpha - 2z log(1/alpha) + o(1)] n log n,  z=log p/log n.
+In particular such a singleton-occurrence partition cannot exist unless alpha >= 2z log(1/alpha) asymptotically, a necessary budget constraint.
+
+Proof: for any fixed eta>0, call a block short-partner if U_j < p² n^{-eta}. Split possible ell into O_eta(1) intervals [n^beta,n^{beta+delta}) with 0<delta<eta/2 and alpha<=beta<=1. A short-partner block in this stratum satisfies B_j < p² n^{beta+delta-eta}. Since B_j=1+k p² with k>=1, there are at most O(n^{beta+delta-eta}) distinct such positive block values (zero if exponent negative). Each fixed block value contains exactly one large ell, and each occurrence of that block uses one ell in n!, whose capacity is at most n/(ell-1) << n^{1-beta}. Therefore the number of short-partner blocks in that stratum is O(n^{1+delta-eta})=o(n). Summing the finitely many strata, short-partner blocks number o(n), uniformly in p. All other blocks have log U_j >= 2 log p - eta log n.
+
+The number of high-prime occurrences T=sum_{ell>n^alpha}v_ell(n!)=(log(1/alpha)+o(1))n. This follows from Legendre: the first-power terms floor(n/ell) give n sum_{ell>n^alpha}1/ell+O(pi(n)), while higher powers contribute O(n^{1-alpha}) (bound the sum over ell>n^alpha of 1/(ell(ell-1))). The aggregate log mass of their primes is sum_{ell>n^alpha}v_ell(n!)log ell=(1-alpha+o(1))n log n, using the standard weighted Mertens estimate and the same higher-power remainder; floors cost O(theta(n))=O(n). Thus
+sum_j log B_j = sum_j log ell + sum_j log U_j
+>= (1-alpha+o(1)) n log n + (T-o(n))(2 log p-eta log n).
+Subtract from log n!=(1+o(1))n log n to get log R <= [alpha-(2z-eta)log(1/alpha)+o(1)]n log n. As eta is arbitrary, the asserted uniform o(1) version follows (all K fixed). The residual log is nonnegative, giving necessary constraint.
+
+This is strictly stronger than the earlier upper bound 1-2z log(1/alpha), which charged only p² per block irrespective of its required ell. The improvement charges p² essentially in additional partner height for almost all high-prime occurrences. It is a capacity obstruction for exact singleton peeling, not a true factorial square-owner rejection; permitting multiple high primes in each block avoids this specific budget bound.
