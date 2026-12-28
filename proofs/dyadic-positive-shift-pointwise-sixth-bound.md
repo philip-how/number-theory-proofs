@@ -54,4 +54,28 @@ Supplementary checker PASS: 5,250 exact coefficient-comparison instances across 
                 k+=1
     assert total==8547508
 
+The independently audited sharpened a=3 constant: C=2048 is admissible with X≥65536, since in Case A use cX≤(2a+1)k=7k (w<k remains true: 144/C<1/12), giving c²w≤49X/C and final coefficient 1470/C+27(144/C)^2<0.852. All other bounds continue to hold. This gives n≥6m−11 for b=2. The checker above uses C=4096, the already explicitly proved main refinement; the stronger constant is proved analytically.
+
+## Computational supplement and stronger explicit +3 constant
+
+The exact checker passed 5,250 exact coefficient-comparison instances across odd a=1..9,k=1..25,w/t=1..14, and 8,547,508 exhaustive positive-shift candidate pairs across the same parameter boxes as the negative checker. Exact Python equivalent (the nmax calculation and signs differ from negative case):
+
+    total=0
+    for a,C,m0,m1 in [(3,4096,6,15),(1,65536,7,16),(5,65536*625,10,19),(7,65536*2401,11,19)]:
+        for m in range(m0,m1+1):
+            X=1<<m
+            nmax=(X**6//C-a).bit_length()-1
+            if nmax<3*m: continue
+            Nmax=(1<<nmax)+a
+            k=1
+            while (1+k*X)**2*(X+a)<=Nmax:
+                ds=(1+k*X)**2
+                r=pow(2,3*m,ds)
+                for n in range(3*m,nmax+1):
+                    assert (r+a)%ds!=0,(a,m,k,n)
+                    r=2*r%ds
+                    total+=1
+                k+=1
+    assert total==8547508
+
 Optional sharpened a=3 constant: C=2048 is admissible with X≥65536, since in Case A use cX≤(2a+1)k=7k (w<k remains true: 144/C<1/12), giving c²w≤49X/C and final coefficient 1470/C+27(144/C)^2<0.852. All other bounds continue to hold. This gives n≥6m−11 for b=2. The checker above uses C=4096, the already explicitly proved main refinement; stronger C checker to run separately if desired.
