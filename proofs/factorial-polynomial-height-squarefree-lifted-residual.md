@@ -1,0 +1,48 @@
+# Polynomial-height squarefree actual-label residuals at fixed depth two
+
+*AI-assisted proof note, 28 December 2026. Independently checked algebraically; no priority claim.* This improves the superpolynomial bound of the earlier tiny-squarefree lifted residual theorem in the fixed-depth-two range. It concerns exact factorization of actual factorials, but represents every unit target, so does not exclude actual singleton square owners.
+
+Fix K with 1<K<2 and any α with K/2<α<1. Fix L>1 and let y=(log p)^L. Uniformly over large n and primes n<p≤n^K:
+
+**Theorem.** There is a fixed integer d=d(K,α,L) such that every unit v modp² has a squarefree representative R|n!, product of at most d original labels ≤n^α, with prime support y<q≤n^α. Moreover one can avoid any additional set of O(log p/loglog p) forbidden primes (any fixed implied constant; the sufficiently-large threshold may depend on it). There are two squarefree representatives each of polynomial height ≤n^(4αd), with the same support bounds/forbidden avoidance, representing v modp² but distinct modulo p³.
+
+Consequently for every actual p²|n!+c in n<p≤n^K, one may write exact n!=A R with A≡1 modp², R squarefree of polynomial height and support y<q≤n^α, and A retains every prime in n! with all valuations above n^α unchanged. Choose R with v_p(R+c)=2, even if actual depth is higher. More generally the plain representative transfer is valid for actual n! residues whether or not square contact. No exclusion of target −c at the actual factorial follows.
+
+## 1. Power-saving characters on polylog-rough squarefree labels
+
+Put M=floor n^α, so M≫p^β, β=α/K>1/2. Form set P of primes ≤y and any additional forbidden primes in (y,M] of cardinality O(log p/loglog p). Primes outside this interval are already forbidden by the range or rough condition. Let U be squarefree integers 1≤a≤M coprime to all primes in P. Write W=|U|. Since the extra prime reciprocal mass is O(log p/(y loglog p))=o(1) for L>1, the product ∏_(q∈P)(1−1/q) is comparable to 1/log y. For the rough count use elementary Bonferroni sieve truncated at odd/even order O(loglog p): each squarefree combination of j primes in P imposes one divisibility progression with count M/d+O(1); |P|≤polylog p, endpoint error exp(O((loglog p)^2))=p^o(1). Total reciprocal mass of P is O(logloglog p); tail of elementary symmetric terms above C loglog p is o((log p)^−3) by (∑1/q)^j/j!. This gives rough count asymptotic M∏(1−1/q). Non-squarefree rough integers cost at most ∑_(q>y) M/q²=O(M/y)=o(M/log y). Thus W≍ M/log y uniformly (including forbidden sets).
+
+Let χ be any nonprincipal character modp². Its primitive conductor is p or p² (for imprimitive χ, values on our positive integers below p agree with inducing character). Use the classical Burgess estimate for cube-free conductor, any fixed integer r≥2:
+ |∑_(1≤u≤X) χ(u)| ≪_(r,ε) X^(1−1/r) p^((r+1)/(2r²)+ε).
+Primary reference D.A. Burgess, *Character sums and L-series II*, Proc. London Math. Soc. 13 (1963), 524–536, DOI https://doi.org/10.1112/plms/s3-13.1.524. The same cube-free bound is stated by Burgess in *On the average of character sums for a group of characters*, Acta Arith. 79 (1997), p.330, [primary PDF](https://matwbn.icm.edu.pl/ksiazki/aa/aa79/aa7942.pdf). Only primitive-conductor bound is needed; p² is cube-free.
+
+Take r>L and sufficiently large that σ=(β−(r+1)/(2r))/r>0. The sum over squarefree labels expands μ²(a)=∑_(t²|a) μ(t). Truncate at t≤p^δ with any fixed small δ>0, costing O(M/p^δ) by ∑ M/t². In the remaining terms restrict t coprime to P and expand the rough indicator exactly over all products d of primes in P. Then, for nonzero-length terms, inner character sums are χ(t² d) times ordinary initial intervals of length ≤M/(t² d). By Burgess their total absolute value is
+ ≪_(r,ε) M^(1−1/r) p^((r+1)/(2r²)+ε)
+                · (∑_(t≤p^δ) t^(−2+2/r)) · ∏_(q∈P)(1+q^(−1+1/r))
+ + O(M/p^δ).
+The t sum is O(log p) for r≥2. The product is p^o(1): small-prime log mass ≤∑_(j≤y) j^(−1+1/r)=O_r(y^(1/r))=o(log p) because r>L. Additional forbidden contribution ≤|P_extra| y^(−1+1/r)=o(log p), uniformly. Terms with d>M/t² vanish and no error is introduced by exact expansion. Choose ε small compared with σ and δ=σ/2. Thus
+  max_(χ nonprincipal)|∑_(a∈U) χ(a)| ≤ M p^(−σ/2)
+for sufficiently large p, with harmless adjustment to the saving. In particular relative to W this is ≤p^(−σ/3). No prime-character estimate on a sparse prime set is used; only Burgess over initial integer intervals, the exact squarefree/Rough expansions and elementary divisor sums.
+
+## 2. Uniform short product representations and coprimality
+
+Let T_j(v) count ordered j-tuples from U with product v modp². Orthogonality over all characters modulo p² gives principal term W^j/φ(p²). Parseval ∑|Sχ|²=φ(p²)W exactly, because labels are distinct residues <p. Thus error ≤W (max_nonprincipal|Sχ|)^(j−2). Relative error to principal is ≤φ(p²)/W · p^(−(j−2)σ/3). Choose fixed d sufficiently large in terms of σ that for j=d and j=d−2 the relative error tends to zero (e.g. d>12/σ+4). Uniformly every unit target therefore has ≫W^d/φ(p²) ordered reps and at most 2W^(d−2)/φ(p²) reps of length d−2.
+
+All individual labels are squarefree and y-rough. To select a representation whose product is squarefree, remove tuples sharing a prime q>y between any two labels. For fixed two indices and labels carrying q, their product modp² prescribes a unit target for the remaining d−2, so number of bad tuples is
+ ≪_d W^(d−2)/φ(p²) · ∑_(q>y)(M/q)^2
+ ≪_d W^(d−2) M²/(φ(p²)y).
+Its ratio to the main count is O_d((M/W)^2/y)=O_d((log y)^2/y)=o(1). Thus at least one representation has pairwise coprime labels and squarefree product R. Each label≤M≤n and distinct (if two labels equal >1 they share a prime; label 1 may repeat harmlessly), so R divides n! directly; alternatively each prime of R≤M≤n with exponent one. Its height ≤M^d≤n^(α d). All primes of R≤n^α have factorial valuation ≥floor(n^(1−α))>1 for large n. Hence n!/R retains the entire factorial support and all valuations at primes >n^α unchanged.
+
+Forbidden primes may depend on earlier representations: a product of O_d(1) such labels has at most O_d(log p/loglog p) prime factors because each prime factor exceeds y. Thus the representation can be made pairwise coprime to any fixed bounded family of earlier representatives without changing d, by adding their prime supports to exclusions. Constants can be chosen uniformly for the particular finite number of families needed below.
+
+## 3. Two third-digit lifts by adaptive coprimality (no character bound modp³)
+
+Include the empty product 1 among squarefree products of ≤d labels. First prove existence of a squarefree neutral product U0 of at most 3d labels with U0≡1 modp² but U0≠1 modp³, obeying all support/forbidden conditions. Suppose no such product. For a lower unit residue v, any two representatives R,R' of ≤d labels must have the same lift modp³: find a common representative S of v^(−1) avoiding the support of both R,R'. Then RS and R'S are squarefree products of ≤2d labels and neutral modp², so each equals1 modp³ by hypothesis. Hence R and R' have identical lift. This defines a map s from lower units modp² to upper units modp³, a section of reduction.
+
+It is multiplicative: for units v,w choose R,T representing them with disjoint support (choose T after R). Choose an arbitrary representative U for vw. Find S representing (vw)^(−1) avoiding all prime factors of R,T,U. Both RTS and US are squarefree, length≤3d and neutral modp², so by hypothesis each is1 modp³. Thus RT=U modp³, and s(v)s(w)=s(vw). This is impossible, since a nonzero principal unit 1+p modp² has order p, whereas every lift modp³ has p-th power 1+p²≠1 modp³ (binomial theorem for odd p), hence order p². Therefore the neutral U0 exists. All coprime choices here use the representation theorem with only O_d(log p/loglog p) further forbidden primes.
+
+For any lower target v choose R of length≤d avoiding the support of U0. The products R and R U0 are squarefree, both v modp², and have distinct lifts modp³. Their heights≤M^(4d). If actual v=n! modp²=−c modp², at least one has R+c not zero modp³, hence exactly depth2. This does not require matching the actual third digit when it is known. It gives two possible polynomial-height residuals each dividing the actual factorial, with full-support exact complementary quotient neutral modp².
+
+## Scope and novelty limits
+
+This is an actual exact factorization/transfer of generic intermediate square owners throughout n<p≤n^K for K<2, sharper height than prior superpolylog residual for fixed depth. The proof relies on standard cube-free Burgess and elementary Fourier/product and squarefree sieves, not original character sum technology. Unlike growing-depth previous theorem, this uses fixed modulus p² and obtains constant #labels. It represents every target, so the transformed shifted smooth witness R+c is possible even for primes that do not own the actual factorial row; the exact complement A identifies the actual transfer but does not exclude it. No fixed-shift squarefree infinitude conclusion. 
