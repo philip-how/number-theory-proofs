@@ -141,3 +141,72 @@ for d∈{2,3,4,6}, with T≥H for large X. To verify the inversion, put z=T/H≥
 Thus linear floors hold whenever one prime from a fixed finite set contributes a positive proportion of log X, even if all other factors of X vary arbitrarily. For smaller H, (7) remains a useful conditional-on-input-size regulator lower bound (for bounded H, use the positive unit minimum). This extends the earlier bounded-support input hypothesis in the rank-one primitive components. Other components d>2 still have the prior unrestricted archimedean T/log T floor; d=2 in absence of a large p-adic input cannot have a uniform T/log T bound for arbitrary X, as Pell solutions demonstrate.
 
 All statements are actual regulator and kernel lower bounds. No statement about arbitrary square-owner exclusion away from the topmost tail or property P is inferred.
+
+## 5. Moving-norm extension and unit-only rank-two primitive components
+
+*Independently checked addendum, 28 December 2026. No priority claim.*
+
+Fix e≥2, a finite nonempty prime set S, and 0<theta<1/2. Let X grow through S-smooth positive integers, let C be a nonzero signed integer with |C|≤X^(e theta), and suppose
+
+    D y^e = X^e+C
+
+with D positive e-power-free. As before fix d|e, d∈{2,3,4,6}. Let mathcal R_d be the intrinsic primitive regulator of Q(D^(1/d)). Put
+
+    W_d = ∑_P |v_P(gamma_d)| log N(P),
+    gamma_d = (∏_{f|d} alpha_f^(f μ(d/f)))²,
+    alpha_f = sign(C)(y^(e/f)D^(1/f)−X^(e/f)).
+
+Then uniformly in moving C we have
+
+    mathcal R_d max(1,W_d) >>_{e,S,theta} log X,          (1)
+
+and the mass has the sharper support bound
+
+    W_d <<_e ∑_{q: v_q(C)≥e v_q(X)} v_q(C) log q.        (2)
+
+In particular the linear regulator bound mathcal R_d≫log X holds uniformly whenever every prime q|C has v_q(C)<e v_q(X), irrespective of |C| up to the stated height range. More generally (1) yields mathcal R_d≫log X/log(2|C|).
+
+### Proof
+
+First D is not a qth power for any prime q dividing e once X is large uniformly: otherwise D y^e and X^e are distinct positive qth powers whose gap is ≫_e X^(e(1−1/q))≥const X^(e/2), contradicting theta<1/2. Thus all pure fields and the primitive norm decomposition in the prior proof apply. The signatures and primitive ranks remain fixed.
+
+Write T=log X. By the smoothness assumption and height of C,
+
+    ∑_{p∈S} (e v_p(X)−v_p(C)) log p ≥ e(1−theta) T.
+
+Choose p∈S with difference ≫_{e,S,theta} T, where p fixed finite choices. Then v_p(D y^e)=v_p(C) and the local identity from the preceding proof applies exactly: with L=e v_p(X)−v_p(C), U_f=X^(e/f)/(y^(e/f)D^(1/f)),
+
+    gamma_d=∏_{f|d}(1−U_f)^(2f μ(d/f)),
+    v_p(U_f)=L/f,
+    v_p(gamma_d−1)=L/d+v_p(2d)>>T.
+
+The last equality is the unique lowest-depth f=d term plus local LTE; uniform since L→∞.
+
+For any rational q with e v_q(X)>v_q(C) the same valuation calculation at any place over q gives v_q(alpha_f)=v_q(C)/f, so v_q(gamma_d)=2 v_q(C) Σ_{f|d} μ(d/f)=0. At remaining q the valuation mass is at most a constant times v_q(C) log q: each alpha_f is integral of absolute norm |C| in K_f, so its weighted sum over places of K_d over q equals (d/f) v_q(C) log q. Using the triangle inequality in the product defining gamma_d proves (2). In particular W_d=O_e(log|C|)=O_e(T), and if positive it has an absolute positive minimum (at least log2).
+
+All archimedean log coordinates of gamma_d are O_{e,theta}(T), since nonidentity conjugates of alpha_f have absolute value comparable to X^(e/f), while its distinguished real value is |C|/(f X^((f−1)e/f))(1+o(1)). The error is uniform in |C|≤X^(e theta). The real log of delta_d is phi(d)(log |C|−e log X)+O_e(1), obtained by summing fμ and μ as before. Thus the real log of gamma_d has magnitude ≫_{e,theta} T.
+
+If W_d=0, gamma_d is a positive integral primitive unit. The rank-one unit argument of the preceding proof gives mathcal R_d≫T from its p-adic depth and primitive log-coordinate size. All constants are uniform because the real logs and exact local depth just established are uniform.
+
+If W_d>0, use the scaled rank-two lattice
+
+    {(L_d(gamma_d^a epsilon), a W_d):
+       a∈Z, epsilon positive primitive unit}.
+
+The second coordinate is scaled by W_d rather than 1. Its determinant is mathcal R_d W_d. The height of the preimage of any vector is bounded by a fixed degree constant times its Euclidean length: finite valuation mass is precisely |a|W_d and the arch component bounds the arch height terms. There is a uniform positive minimum on nonzero lengths (the unit minimum, or second coordinate of absolute size≥log2). The vector of gamma_d has length comparable to T since W_d=O(T) and its real log has lower bound. A Gauss basis has length product comparable to mathcal R_d W_d and coefficient estimates |k_i|l_i≪T. If one coefficient vanishes the other is ±1 because gamma_d is primitive in the group (a=1), so the product floor follows directly. Otherwise both basis preimages are p-adic units and multiplicatively independent, and normalized Bugeaud–Laurent Corollary 1 gives
+
+    T << mathcal R_d W_d (1+log⁺(T/(mathcal R_d W_d)))².
+
+Inverting as before proves (1).
+
+No claim for moving C outside the displayed irreducibility range is made, unless full pure degree is supplied separately. No full-kernel absolute estimate involving higher-rank components is asserted here, because their previous fixed-C archimedean constants would need a separate moving-parameter analysis.
+
+### Unit-only rank-two primitive components
+
+When W_d=0, gamma_d is a positive integral primitive unit. Then the **rank-two primitive spaces** also admit the same linear floor, because the finite exponent direction is not needed. In addition to d=2,3,4,6 of primitive rank one, this covers d=5,8,10,12 (phi(d)=4). The other hypotheses and exact high p-adic depth from the preceding arguments remain unchanged.
+
+For such a rank-two H_d take a Gauss-reduced basis of the full primitive unit lattice, with positive real unit preimages eta_1,eta_2 and lengths l_1,l_2. They are independent p-adic units, h(eta_i)≪l_i, l_i uniformly bounded below, and l_1 l_2 ≍ mathcal R_d. Express gamma_d=eta_1^k1 eta_2^k2, with |k_i| l_i≪T by the angle bound and log-vector size of gamma_d. If both coefficients are nonzero, the normalized Bugeaud–Laurent Corollary 1 applies exactly as above to deduce T≪mathcal R_d(1+log⁺(T/mathcal R_d))² from v_p(gamma_d−1)≫T, forcing mathcal R_d≫T.
+
+If one coefficient vanishes, gamma_d is a nonzero integral power of a single eta_i, not necessarily primitive in this unit-only group. The fixed local residue-order plus bounded p-power LTE argument gives v_p(gamma_d−1)≪_{S,e} l_i+log(2+|k_i|). Since |k_i|≪T/l_i and l_i has a fixed positive minimum, the logarithmic term is O(log T)=o(T). Thus l_i≫T, and the other basis length has an absolute positive minimum, again giving mathcal R_d≫T. This covers all cases without adding a finite exponent direction.
+
+In particular for fixed smooth X and C=±1, or more generally fixed C all of whose prime support lies in the input with v_q(C)<e v_q(X), all primitive delta elements are units by the same cancellation proof. Define kappa'_e=#{d|e:d∈{2,3,4,5,6,8,10,12}}; for the fixed-C kernel the previous exponent loss can then use kappa'_e instead of kappa_e. If e lies in this displayed list, every primitive divisor is covered and R_e≫(log X)^(tau(e)−1), D≫(log X)^a_e/(loglog X)^2. For shifted b^N±1 after the bounded residue adjustment, C=b^((e−1)u)(±1) and X=b^(m+u), so e v_q(X)>v_q(C) for every q|C, hence this unit case always applies. The same argument works uniformly with moving C in the above irreducibility range when W_d=0; no assertion about general higher-rank moving-C components.
