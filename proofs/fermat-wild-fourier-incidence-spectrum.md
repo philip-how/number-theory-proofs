@@ -25,3 +25,17 @@ Distinct good points have distinct irreducible dual images: above b=∞, t∈P�
 N²/K≤O_n(K^(8/3)+N) yields K≫_n r^(6/11). Finite small r absorbed, since p=rn+1 and O_n(d) < p as r→∞.
 
 The elementary difference-set bound is only `K ≥ sqrt((r−1)/n)`: every value of the degree-`n` rational function `H_k` has at most `n` preimages, and all `H_k` belong to `A−A`. The incidence result improves its exponent for fixed index. It does not bound the index of an arbitrary square owner and does not establish squarefree infinitude for a fixed shift.
+
+## 5. Uniform range of indices
+
+Tracking degrees in the proof gives absolute constant K≫r^(6/11)/n^(20/11) for 2≤n≤r^(1/30), n even, p=rn+1. This strictly improves elementary K≥√((r−1)/n), albeit modestly at upper endpoint. If K>r^(6/11) trivial. Also K≥√((r−1)/n) by difference-set and rational degree.
+
+Track constants as follows. f,g have degree n; V degree2n. C_q polynomial after clearing denominators degree≤4n. Dual image degree O(n²) from pullback of a generic line under rational map (degree O(n)) and Bézout. Good dual images intersect O(n^4). Bad Δ: ≤(4n−2)^2 by branch values, so O(n²K) grid points, O(n²K) incidence bound per point (fixed b, g(t) preimages≤n, V(u) preimages≤2n), total O(n^4K²). Remove O(n) derivative-exception triples. Cauchy count N²/K, shared-middle ≤nN, each incidence ≤n² lifts.
+
+Interpolation: substituting rational g(t),g(u) into S spatial degree d, then clearing denominators produces polynomial degree O(nd), and cleared original constraint degree O(n). Polynomial dimension modulo this constraint O(n²(d+1)) per pair. Choose e≈C n² K²/d with absolute large constant. For jets rational L has fixed denominator and numerator degrees O(n), each iteration increases degree O(n) (common fixed denominator power O(j)). On C_q normalization fixed pole divisor degree O(n²) by Bézout, so c_j pole degree at most C n²(e+j), with absolute C. Thus R_q≤O(n²(e+1+μ_q)). Need j<p, satisfied since R_q≤2n²K and nK<r (n≤r^1/30, K≤r^6/11). All other argument unchanged.
+
+Pullback G degree O(nd); polynomial tangent D degree O(n); invariant curve degree bound for ℓ≤O(n²d), which is <p for large r since nd≪r. At most O(nd) invariant levels. Each at most one chosen q at b=z; exception incidences O(K² + n^4(nd)^2)=O(K²+n^6d²), by pairwise dual intersection O(n^4). For other q, Bezout sum local μ−1≤O(n²d²); so incidence count from these ≤O(n²K²(e+1)+n^4d²). Include bad points. With d=ceil(n^(−2/3)K^(4/3)) (≥1 and asymptotic since K≥√(r/n) and n≤r^1/30), e=ceil(C n²K²/d), obtain total I≪ n^4K²+n^4K^4/d+n^6d² ≪ n^(14/3)K^(8/3). Folding N²/K≤n²I+nN ≪n^(20/3)K^(8/3)+nr. First term dominant gives K≫r^(6/11)n^(−20/11); other gives stronger K≫r/n. Degree conditions d<p, n²d<p with constants follow d≤O(n^−2/3 r^8/11), nd≤O(r^(1/90+8/11))=o(r), R_q<p. p>2n. Small r handled by absolute constant. Relative exponent gain vs elementary r^.5 n^−.5 is r^(1/22)n^(−29/22)≥r^(1/660) for n≤r^1/30.
+
+This is still a bound on wild profiles at a true depth-two contact, not generic exclusion. 
+
+[Exact recurrence and spectrum examples](../checks/fermat-wild-fourier-spectrum.py): 24 Teichmüller-lifted bases congruent to 2, not actual base-2 Wieferich examples.
