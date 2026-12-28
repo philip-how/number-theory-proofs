@@ -94,3 +94,26 @@ Therefore d^4P∈(k³ b^h/C)Z for a fixed denominator C. At primes dividing b, d
 On the other hand, the last row not annihilated implies
  P=(Σλ_m u_m+o(1)) κ^{2·4+6}/X^{4+6},
 since four minus signs cancel and each monomial has same index sum. Hence P≠0 and |P|≪k^14/X^10. The divisibility gives |P|≫k³ b^h≫k⁴ because |W|≫k. So k≫X, and |W|≫k forces n≥(2e+2)m−O(1), contradiction to the fixed δ margin. Every other branch already has liminf n/m≥2e+2 by prior low-carry/off-diagonal arguments. Consequently full slope 10 holds for e=4 with any fixed rational residue, fixed signed shifted power and integer base ≥2. Together with e≥5 quadratic proof above, all fixed e≥4 have liminf≥2e+2. The fixed-degree Padé admission remains unconditional (classical Subspace theorem as in earlier note); no moving-depth or generic squarefree conclusion.
+
+## 4. Improved depth-three slope: 55/7
+
+
+Use the earlier maximal diagonal j=2 case C. Write X=b^m, κ=k/r, W=ε b^h/a, h=n−7m, and M=M_2. Exact identity
+ M(1+κX)^3=W(1+7κX/3+7(κX)^2/5)−κ^7/15.
+Earlier Hankel yields |W|≫k≫X^(4/5), |M|≪k^4/X^3, and q=(W−M)/k is nonzero in a fixed rational lattice. Suppose h≤(6/7−δ)m for infinitely many hits, fixed δ>0. Then h≥(4/5)m−O(1), k≤O(|W|)=o(X), M=o(k), |q|≲X^(2/35−δ), |q|≳1. In particular z=M/W→0.
+
+Put τ=rq/(WX), s=−W³/(15r^4q^4X³). Since κ=W(1−z)/(rq), T=κX=(1−z)/τ. Divide the exact identity by WT³ to obtain
+ z (1+τ/(1−z))³ = (τ/(1−z))³ +(7/3)(τ/(1−z))² +(7/5)(τ/(1−z)) + s(1−z)^4.
+At origin z=s=τ=0 the derivative in z of left minus right is 1. By analytic implicit function theorem the solution near zero is analytic z=Z(s,τ), and Z(s,0)=s(1−Z(s,0))^4=s−4s²+O(s³). Uniformly for all real signs near zero,
+ z=s−4s²+O(|s|³+|τ|).
+This also follows directly by expansion and z=O(|s|+|τ|); constants absolute for fixed coefficients. Both s,τ→0.
+
+Let P=Ws=−W^4/(15r^4q^4X³). Then q^4P lies in fixed rational lattice because 4h−3m≥m/5−O(1)>0 and W=ε b^h/a. Also q^4M lies in a fixed rational lattice. The estimate gives
+ |q^4(M−P)| ≪ |W|^7/(|q|^4 X^6)+|q|^5/X=o(1)
+because 7h−6m≤−7δm and 5(2/35)<1. Thus M=P exactly for large m.
+
+However M−P=−4Ws²(1+o(1))+O(q/X), and the nonzero first term dominates the latter: since |W|≫X^(4/5),
+ |W s²|/(|q|/X) ≫ X^(3/5)/|q|^9 ≫ X^(3/5−18/35)=X^(3/35)
+(up to fixed constants). Contradiction. Therefore no fixed δ-margin below n/m=7+6/7 persists. The argument works with arbitrary fixed signed r and ε, because all estimates use absolute values, q has fixed denominator, and analytic expansion is valid on both real signs. Composite base causes no issue: only integer powers b^(4h−3m) and fixed rational lattices enter.
+
+This improves prior e=3 slope 7.8; parent e≥4 now reaches full 2e+2. No claim of full depth-three slope or moving-depth extension.
