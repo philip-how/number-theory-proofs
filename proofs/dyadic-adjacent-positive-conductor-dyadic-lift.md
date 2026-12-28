@@ -64,6 +64,23 @@ For the quadratic neighboring field K+ alone, neither an even depth nor erasure 
 
 where d=k−1 (k≥2, k≠5), ρ=1+√2 and δ0 is the fixed Pell wild depth from §2. At q≥5, ord_q(−ρ⁴)>1, since ρ⁴=−1 would imply 17+12√2=−1 and squaring √2=−3/2 gives 8=9 modulo q. At q=3, −ρ⁴−1=−6(3+2√2) has exact valuation 1, so ord_3(−ρ⁴)=1 and δ0=1. The formula becomes d·3^(min(t,H)−1). This holds even if q is a ramified prime of the other moving fields.
 
+
+## 4. Exact multi-prime coupling of the dyadic class
+
+The dyadic-order statement extends to finite sets of actual contact primes. In K+, let M be the product of powers p^s for selected p|A=x²+1 and q^t for selected q|B=2x²+1. All are odd and the two sets disjoint; q may be 3. Allow arbitrary depths (including odd ramified p). In L' restrict the selected primes to erased even-depth owners so they are unramified there. Use d=k−1, k≥2, k≠5, and α from §2.
+
+At p|A put H_p=v_p(A). Both α's norm-one ratio and ε+'s ratio have tame scalar and log depth H_p/2, since a has that depth and x±1 are units at p (p≥5). If p ramifies in K+, the log converges at depth at least 1/2>1/(p−1), and the anti-invariant log line is √C Z_p; the two same-depth logs generate the same principal subgroup. Thus in the local quotient modulo p^s, α lies in the image of ε+, which has order p^((s−floor(H_p/2))_+). For erased primes in L' this is the same computation as before.
+
+For selected odd-row q define m_q=ord_q(−ρ⁴) q^((min(t,H_q)−δ0_q)_+) with H_q=v_q(B), and let M0=lcm_q m_q (empty lcm=1). Necessarily any neutralizing power of α is a multiple of M0 by the single-prime theorem. In the local tame norm-one group at q write R0_q^M0=i_q^e_q, e_q mod4, where i_q is the actual tame ε+ ratio. This is well-defined because m_q divides M0. If there are at most one q, let κ=1; otherwise set
+
+    κ=lcm_(q,q') 4/gcd(4,e_q−e_q') ∈ {1,2,4}.
+
+For α^(M0 k0), one ε+ exponent must match all q tame constraints, which occurs precisely when k0 e_q are equal modulo4. The remaining local ε+ exponent constraints have moduli powers of distinct odd p and q and can be met simultaneously with this common mod4 class by CRT. Thus the least neutralizing power is exactly M0 κ. In L', other units do not alter this criterion: at each q the only additional 2-primary projection of U0 in the K+ line is ε+², for the same exponent of U0 at every q, and the odd-primary projections in the other two sign lines cannot produce a K+ component. Any common shift of all mod4 congruences leaves their pairwise differences unchanged. Sufficiency follows using ε+ alone, by the same CRT. Therefore the dyadic class orders in Pic(Z+M O_K+) and, for erased owners, Pic(Z+M O_L') respectively are
+
+    d M0 κ,     2d M0 κ.
+
+The factor κ can be nontrivial even when all individual class lift orders have already been counted: it is the exact shared tame exponent obstruction, not a new maximal-order class divisibility claim.
+
 ## Scope
 
 Unknown odd η exponent correction handled exactly. This yields actual nonmaximal class orders but no contradiction to native owners: the large q-primary lift sits in the conductor kernel, not maximal class group. 
