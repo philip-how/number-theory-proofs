@@ -76,3 +76,25 @@ for(let i=0;i<bands.length;i++){
 Exact execution verified the six maxima; rank always full. This is a small fixed certificate independent of n (largest vector dimension69), thus classical Subspace theorem applies with fixed constants. No algorithmic assumption about variable-degree ST.
 
 Height detail for these shell menus: every displayed shell has Bcut+1≤floor(M/2), so contains the two distinct coordinates (i,j)=(0,Bcut),(0,Bcut+1). Their ratio is t→0 nonzero. Hence primitive integer vector height tends to infinity (and is ≤exp(O_M(L)) by fixed monomial degrees), exactly as required by Subspace theorem. The fixed nonlinear polynomial relation exclusion is the same as audited §2 of factor12/7 proof.
+
+## Extension: exact 44/25 regulator floor
+The certificate above extends with the following replacement parameters, using its identical BigInt polynomial/row-elimination checker and convexity proof. No new mathematical assumptions, no changes to F_I or ST mechanism.
+
+Set Q=1400, cLo=2457, cHi=2464 (351/200≤c≤44/25). Phase region 0≤γ≤c−3/2. Replace bands and expected maxima by:
+
+lo | hi | M | A | Bcut | N | max QF
+0|35|16|7|1|55|−24472
+35|70|16|7|2|53|−19236
+70|140|16|6|3|45|−11368
+140|210|16|5|4|35|−6356
+210|280|16|6|5|36|−2632
+280|364|32|12|11|113|−3752
+
+Use the same vertex formula including possible kink at cLo−2100=357, same exact scaled integer arithmetic. All maxima reproduced by BigInt evaluation, all ranks full. Every menu contains t^{Bcut},t^{Bcut+1}. Thus liminf ratio ≥44/25 in the regular and half-step subexponential regimes. This is a fixed finite proof, no numerical sampling or varying-dimensional Subspace theorem. No generic fixed-shift singleton exclusion.
+
+For the same checker, replace the initial declarations with:
+```js
+const Q=1400,cLo=2457,cHi=2464;
+const bands=[[0,35,16,7,1],[35,70,16,7,2],[70,140,16,6,3],[140,210,16,5,4],[210,280,16,6,5],[280,364,32,12,11]];
+const expected=[-24472,-19236,-11368,-6356,-2632,-3752];
+```
