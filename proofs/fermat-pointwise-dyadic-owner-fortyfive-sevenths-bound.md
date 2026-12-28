@@ -124,3 +124,24 @@ All large-k cases are exhausted. Combining §1 (eta<3/7) with §2 (eta<2/5 gener
 ## Scope
 
 This improves an actual arithmetic obstruction to m/n for deep radix owner classes. It remains ineffective in the final threshold due to classical Ridout, and does not remove generic owners with shallow dyadic depth or high odd index. No historical priority claimed.
+
+## Further exact middle carry: prime-power lower slope improves to 13/2
+
+Theorem B can be strengthened to every eta<1/2, hence liminf n/m>=13/2 for every fixed prime-power base (including base two). Nothing changes in §1a or §2; in §1b replace the rational resultant argument by the following stronger signed-a argument in the remaining t>=epsilon X regime. All estimates k=O(X^((1+eta)/2)), a,z=O(X^eta), c=O(X^(1/2+eta))=o(X) are unchanged. Theorem A remains valid for every eta<2/5, as its large-k rational denominator threshold is still 2/5.
+
+Set s=B-U and r=(4ak+16c)/X. Equation (IV) gives at=sX+r, with r integer for large m because s has fixed denominator dividing a fixed power of b and X=b^m. Multiplying the exact carry cX=4kt-3a by a and substituting at=sX+r gives
+                 4kr-3a^2=X(ac-4ks).
+Its left side is O(X^(2eta)): indeed kr=4ak^2/X+16ck/X, k^2/X=O(X^eta), |a|=O(X^eta), and ck/X=O(k^2t/X^2)=O(X^eta). The right side is an integer multiple of X/C_b with fixed C_b. Since eta<1/2, equality 4kr=3a^2 is forced.
+
+If a>0, substitute rX=4ak+16c to obtain 16ak^2+64kc=3a^2X. Multiplying by 3 and substituting 3k^2=aX+t gives
+                         7a^2X+16at+192kc=0,
+which is impossible since a,t,k,c all positive.
+
+If a<0, write z=t/X. Then |a|<=z (by 3k^2=aX+t), c=(4kt-3a)/X=O(kz), and z>=epsilon. Equations (II),(IV) improve to
+ |z^2-U|, |az-(B-U)| = O(kz/X^2).
+Thus the same fixed-denominator resultant is bounded by
+ |(B-U)^2-a^2U| = O(z^2*kz/X^2)=O(k z^3/X^2)
+ <= O(X^(1+3eta)/k^5) = O(X^(-3/2+3eta)) = o(1),
+where z<=4X^(1+eta)/k^2 and k>=sqrt(X/6). Its numerator must be zero. As before r_0=(B-U)/a is a rational root of r_0^2=U with fixed bounded denominator. The exact (IV) gives |z-r_0|<=4k/X^2+16c/(|a|X^2)=o(1/X), so z=r_0 exactly. Then z^2+az=B and the full product implies 2k(t-k^2)=a, impossible nonzero |a|=O(X^eta)=o(k).
+
+This closes the middle regime for every eta<1/2. Combined with the same small and large regimes, the prime-power-base coefficient becomes 6+1/2=13/2. This is still ineffective and does not assert coefficient seven or generic owner exclusion.
