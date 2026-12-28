@@ -67,3 +67,8 @@ Define M_t=max over actual primes q of R(t,q), with max empty=0. This is well-de
 by integrating the tail using min(1,C_b/A²) for the fraction M_t≥A. For each p<2 the corresponding sum over all actual (t,q) with R≥1 is also O_{b,p}(T), including multiplicity. No moment statement for the sum over contacts with arbitrarily small R is asserted.
 
 Taking A=inf_{h≥H0(T)} f(h)→∞ proves a particularly simple quantitative version of §3: exceptional exponent-prime pairs ≤O_b(T/A²), for the original inequality using q rather than q−1 since q≤h^(3/2)sqrt(log h)/f(h) implies R>f(h). This improves the prior bound by using feasibility at the smallest dyadic bands. The additional statement is the uniform weak-L² bound for nonreduced rank versus actual prime height, not any new claim for the reduced h=1 branch.
+
+
+## 7. Uniformity in moving progression bases
+
+All estimates above have constants depending only on the fixed rational target b, through the height of W_m, and not on the rational base g. In particular they are uniform for a base g=g_T varying arbitrarily with the screening horizon T. For a fixed or moving positive progression multiplier L, apply the theorem with G=g^L and u≤T. The controlled gcd is then h′=gcd(ord_q(G),u), not gcd(ord_q(g),Lu). The uniformity comes with no dependence on L, provided the target b is unchanged and q is outside the prime supports of G,b.
