@@ -42,3 +42,14 @@ The [checked exact BigInt evaluator](../checks/dyadic-plus3-positive-squarepart-
     const masks= [ ... strings above ... ].map(s=>BigInt('0x'+s));
     if (((masks[j] >> BigInt(i)) & 1n)===0n) continue;
 and set M=48. All subsequent row expansion, ascending weight sort, gcd-based cross multiplication, exact pivot rank, cost formulas unchanged. All displayed exact values reproduced independently of modular search. No general owner exclusion.
+
+## Improved 71/40 bound
+
+# Exact extension to 71/40=1.775
+Same proof and submodular menu search as the preceding 177/100 section. Fixed exact certificate below proves asymptotic liminf ≥71/40 (regular and half-step subexp as before; signed odd c regular, using the audited arithmetic above). Q=10000 throughout. Entire phase triangle 1.5≤c≤1.775, 0≤γ≤c−1.5 split into three convex bands.
+
+Low 0≤γ≤.04, shell M16,A7,Bcut1 (N55). Vertices (15000,0),(15400,400),(17750,0),(17750,400), exact QF −680000,−529600,−187500,−122300.
+Middle .04≤γ≤.15, shell M32,A12,Bcut11 (N113). Vertices (15400,400),(16500,1500),(17750,400),(17750,1500), exact QF −2232000,−1275000,−62300,−207500.
+High γ≥.15, M48 arbitrary menu N193. Hex masks by j=0..24 (bit i set iff selected):
+c0000,e0000,f0000,f8000,fc000,7e000,7f000,7f800,3fc00,3fe00,3ff00,1ff80,1ffc0,ffe0,7ff0,3ff8,1ffc,1ffe,fff,7ff,1ff,7f,1f,7,1.
+Vertices (16500,1500),(17750,1500),(17750,2750), exact QF −2994500,−263500,−16500. Full rank at all vertices; contains t^23,t^24. All BigInt exact checker values reproduced, no modular rank assumption. Convexity yields negativity and ST contradiction throughout. No generic owner exclusion.
