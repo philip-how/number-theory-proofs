@@ -207,3 +207,27 @@ A nonzero integer scaling by t multiplies index by |t|³, and integer translatio
   n=1 mod3: {z |t|³, 6z |t|³};
   n=2 mod3: {z |t|³, 3z |t|³},
 each restricted to J² I<=2^((1−δ)k), with t any nonzero integer. This sharpens the minimum statement and gives a complete classification of low-index generators up to integer translations, without any extra analytic input beyond the linear-power classification in §8. No classification of large indices is claimed.
+
+
+## 10. Matching exponential upper bound for a p-index-free generator
+
+Let any actual square-part prime p>3 have h=v_p(A)>=2, a=floor(h/2)=v_p(z). There exists an explicit primitive integral generator ψ with p not dividing I(ψ) and
+  I(ψ) <= C J*(1+2^k/p^(2a))
+for absolute C. Consequently, in any sequence of actual rows with z=2^o(n) and any chosen square-part prime p, the least p-index-free generator index is exactly 2^(n/3+o(n)) on a logarithmic scale as n tends to infinity. Lower bound from the exact low-index spectrum: any such index must exceed 2^((1−δ)k)/J² for each fixed δ>0 and all sufficiently large k, since otherwise z divides I. Upper bound below is <=C J(1+2^k)=2^(k+o(n)), and k=n/3+O(1). This proves a sharp exponential index gap and shows why a putative uniform subexponential p-index-free generator bound cannot hold on such rows.
+
+Construction. In Q_p let r*=-3*2^(-k), a p-adic unit. Then F(r*)=-9*2^(-3k) A and F'(r*)=9*2^(-2k) A, both of exact valuation h. Expanding at r*,
+  F(r*+Y)=F(r*)+F'(r*)Y+3 r*Y²+Y³.
+The Newton polygon in Y has a segment of slope -h/2 and length 2 followed by slope 0 length 1; hence the double-component roots each differ from r* by valuation h/2>=a. Also F(-2r*)=72*2^(-3k)A of valuation h, and F'(-2r*) is a p-unit since modulo p, 12+2^n=9. Thus the simple root is congruent to -2r* modulo p^h.
+
+Choose an integer r congruent to r* mod p^a with |r|<=3p^a and v_p F(r)=2a. This is always possible:
+- if h=2a+1, take r-r* of exact valuation a (avoid one bad lift modulo p^(a+1)); then the quadratic Taylor term has strictly lowest valuation 2a.
+- if h=2a, write r-r*=p^a t. The reduction of F(r)/p^(2a) mod p is a nonzero constant plus 3r* t², so avoid at most two bad t values. Starting from the least nonnegative representative mod p^a, the three candidates obtained by adding 0,1,2 multiples of p^a have distinct t modp and at least one works (p>3).
+In either case the bound on |r| follows.
+
+Set
+  ψ=(θ-r)(θ+2r)/p^a = (θ²+rθ-2r²)/p^a.
+This is integral: in the double local quadratic component the first factor is divisible by p^a by the Newton root bound, in simple component the second factor is divisible by p^a by Hensel congruence; elsewhere denominator p is a unit. It is primitive because its θ² coefficient nonzero in the cubic basis. By the pair-difference index formula,
+  I(ψ)=J |N(r-θ)|/p^(3a)=J |F(r)|/p^(3a).
+This integer has v_p(I)=a+2a-3a=0. The arch bound |r|<=3p^a gives |F(r)|<=C(p^(3a)+2^k p^a), since K is bounded and H≈2^k, proving the upper estimate.
+
+This construction is unconditional for all actual square-part primes; the asymptotic two-sided gap uses z subexponential and the low-index classification. It is a method barrier, not a squarefree-infinitude claim: an independent p-index-free generator with much smaller index cannot exist for these actual owners, and the explicit large-index generator is compatible with the ordinary non-common-index-divisor property.
