@@ -2,7 +2,7 @@ let Q=10000;
 function abs(x){return x<0n?-x:x}
 function gcd(a,b){a=abs(a);b=abs(b);while(b){let r=a%b;a=b;b=r}return a}
 function reduce(r){let g=0n;for(let x of r){g=gcd(g,x);if(g===1n)break}if(g>1n)for(let i=0;i<r.length;i++)r[i]/=g}
-function evalExact(c,h,mu,rho,M,A,Bcut,mz,mr){
+function evalExact(c,h,mu,rho,M,A,Bcut,mz,mr,masks=null){
  let x=c-3*(mu+rho)/2, kappa=x+rho, d=2*Q+2*h-kappa,e=2*(Q+mu),mon=[];
  for(let j=0;2*j<=M;j++)for(let i=0;i+2*j<=M;i++)mon.push([i,j]);
  let terms=mon.slice().sort(([a,b],[x,y])=>a*d+b*e-x*d-y*e||a-x||b-y),map=new Map;
@@ -10,7 +10,7 @@ function evalExact(c,h,mu,rho,M,A,Bcut,mz,mr){
  let ws=terms.map(([a,b])=>a*d+b*e),piv=[],omega=0,cost=0,N=0;
  for(let [i,j] of mon){
   let k0=Math.max(0,mz-2*j,mr-j);
-  if(i+k0>A||i+j<Bcut||i+k0+2*j>M)continue;
+  if(masks ? (((masks[j] >> BigInt(i)) & 1n) === 0n) : (i+k0>A||i+j<Bcut||i+k0+2*j>M))continue;
   N++;cost+=M*h+(i+k0)*(Q+mu)+(2*Q+2*mu-x)*j-mz*mu-mr*rho;
   let r=Array(mon.length).fill(0n);r[map.get(i+',0')]=1n;
   for(let z=0;z<k0;z++){
@@ -66,3 +66,10 @@ const factor2=[[99000,0,30000,0],[99000,0,30000,4500],[99000,0,21000,0],[99000,6
 const factor2Values=factor2.map(([c,mu,rho,h])=>{const r=evalExact(c/2+3*mu/4+3*rho/2,h,mu,rho,48,31,20,13,13);if(r.N!==244)throw Error('factor2 rank');return r.F;});
 if(JSON.stringify(factor2Values)!==JSON.stringify([-34056000,-33663000,-57819000,-37494000,-81360000,-2700000,-840000,-14810000])||factor2Values.some(v=>v>=0))throw Error('factor2 certificate');
 console.log(244,factor2Values);
+
+Q=10000;
+const low177=[[15000,0],[16000,1000],[17700,0],[17700,1000]].map(([c,h])=>{const r=evalExact(c,h,0,0,32,12,11,0,0);if(r.N!==113)throw Error('177 low rank');return r.F;});
+const masks177='1e0000,1e0000,1f8000,1fc000,1fe000,ff000,1ff800,7fc00,7fe00,7ff00,3ff80,3ffc0,1ffe0,1fff0,fff8,7ffc,3ffe,1fff,fff,7ff,1ff,7f,1f,7,1'.split(',').map(s=>BigInt('0x'+s));
+const high177=[[16000,1000],[17700,1000],[17700,2700]].map(([c,h])=>{const r=evalExact(c,h,0,0,48,0,0,0,0,masks177);if(r.N!==225)throw Error('177 high rank');return r.F;});
+if(JSON.stringify(low177)!==JSON.stringify([-2580000,-1710000,-25600,-207800])||JSON.stringify(high177)!==JSON.stringify([-5240000,-534000,-81400]))throw Error('177/100 exact certificate');
+console.log('177/100 low/high',low177, high177);
