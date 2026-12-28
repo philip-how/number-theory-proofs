@@ -48,3 +48,15 @@ and, using monotonicity of X/log X for large X,
 The exponents n are unbounded, since each has a prime factor of one signed row exceeding X and X grows. Their v2(n)<=A−1; some value occurs infinitely often. This concludes.
 
 The single-sign conclusion for 2^n−1 alone follows even more easily from any positive ordinary weighted density. The simultaneous construction specifically uses the strict gap .47458>.4375 to avoid any GRH assumption on individual order-rank densities. The smooth deletion is near theta=1, no optimized numerical exponent claimed. The result is exact-once superpolynomial mass, not a lower bound nearly as large as the full row (which has log size ~n), and does not control the squarefull residual. It does not establish fixed-shift squarefree infinitude. No claim of literature priority.
+
+## 4. Sharper fixed lcm-exponent sequence and explicit selected prime size
+
+One can strengthen the constructed exponents to a specific universal least-common-multiple sequence, rather than taking an lcm that depends on the retained prime factors. In §2 remove additionally all p≤2X for which any prime power ell^j|p−1 with j≥2 has ell^j>X^theta. This costs o(X/log X): for each such power ≤2X, count at most 2X/ell^j+1≪X/ell^j integers p, and sum over j=2,...,floor(log(2X)/log2). For each j, even allowing every integer ell≥2, the reciprocal tail with ell>X^(theta/j) is at most X^(−theta)+X^(−theta(j−1)/j)/(j−1) by the integral bound plus first term, hence total << log X · X^(−theta/2). Since theta>0 fixed, the removed prime count is << X^(1−theta/2) log X=o(X/log X) and weighted mass o(1). The good two-class intervals still exist.
+
+Put Y=floor(X^theta). For the selected class pair of §3, now set
+
+    n = 2^(a_hi−1) · oddpart(lcm(1,2,...,Y)).
+
+All odd prime powers dividing any selected d_p divide this odd lcm; upper-class d_p/2 and lower-class d_q therefore divide n with the same required 2-adic parity as before. None of the selected primes (all ≥X) divides n, since every prime factor besides2 is ≤Y. This preserves exact-once LTE simultaneously. By prime number theorem for the Chebyshev function ψ(Y), log n = ψ(Y)−floor(log_2 Y) log 2 + O_A(1)∼Y∼X^theta. (The odd lcm removes just the power of2.) Passing to a subsequence fixes a_hi, so there is a single fixed nonnegative integer v such that infinitely many universal lcm exponents n=2^v oddpart(lcm(1,...,Y)) have both conclusions of the main theorem.
+
+Furthermore for those exponents, every one of the selected primes for each sign has magnitude between X and 2X, hence is of size Θ((log n)^(1/theta)); each sign has >> (log n)^(1/theta)/loglog n distinct exact-once primes in this scale, with log product >> (log n)^(1/theta). The exponent itself is completely specified by Y and the fixed rank color; no factorization of the signed dyadic row is used to choose its odd part. This is still only an exact-once lower bound, with no control of other square factors.
