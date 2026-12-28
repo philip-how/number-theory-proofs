@@ -135,3 +135,47 @@ Inclusion-exclusion now uses the 2^m cosets 2^d<2^(2d)> for d|P_m, with signs μ
     b_m A ≤ 2^m (t−1)^ω(D) √D.
 
 For D<A², ω(D)≤2, and t≤7. The claimed D≫_m A² follows. Thus for any fixed number of sufficiently lacunary prime layers, every actual even-depth prime factor obeys p^h≪_m M/A². Constants need not be uniform in m, and the separation currently excludes close prime supports. This remains a primitive-quotient upper-tail result, not exclusion of a generic singleton.
+
+## 7. Every fixed odd prime support, with no separation
+
+There is a simpler exact rational-grid argument when the prime support is fixed, which removes the separation assumption entirely in that regime. Let P≥3 be any fixed odd squarefree integer with m distinct prime factors. Put A=BP with B=2^s∏_(r|P)r^(j_r−1), j_r≥1. For all sufficiently large A (threshold depending effectively on P) we have
+
+    D ≫_P A²,
+
+for the odd kernel D of Φ_(2A)(2). In particular the actual even-depth owner bound p^h≪_P M/A² holds on every fixed support, however close its prime factors are. An explicit sufficient threshold and coefficient are given below.
+
+Take t=1+2P, an odd integer prime to 2A. For B≥3, every factor in the signature is a cosine sign, including G_B. Define the period-one step function
+
+    G(x)=∏_(d|P) g(d x),     g(x)=sign cos(πx).
+
+It is period one because the number of factors is 2^m and each odd-frequency cosine sign flips upon translating x by one. All its boundaries lie in the grid k/L, L=2P. Write μ=∫_0^1 G(x) dx. The following exact identity is valid for every such grid step function with values ±1, and t≡1 mod L:
+
+    ∫_0^1 G(x)G(tx) dx = ((t−1)μ²+1)/t ≥ 1/t.
+
+Indeed on a cell I_k=[k/L,(k+1)/L), the substitution y=tx sends the left endpoint to an integer plus k/L and the right endpoint to that point plus (t−1)/L complete periods and one copy of I_k. Therefore
+
+    ∫_(I_k) G(tx) dx = (t−1)μ/(Lt) + t^(-1)∫_(I_k)G(x) dx.
+
+Multiply by the constant value of G on that cell and sum over the L cells. The first term sums to (t−1)μ²/t, while the second is 1/t since G²=1 almost everywhere. This avoids needing to determine whether the original sign mean vanishes.
+
+The exact primitive Jacobi signature and inverse-exponent change of variables show that S_* is the sum of H(v/A)=G(v/A)G(tv/A) on odd v modulo 2A prime to P. On [0,2) the number of sign intervals of H is at most
+
+    J=2(t+1)σ(P)+1,
+
+where σ(P)=∑_(d|P)d, by counting the zero boundaries of each cosine factor. On an interval of length L' in the v-variable, inclusion-exclusion counts the odd integers prime to P with discrepancy at most 2^m from (L'/2)φ(P)/P. It follows that
+
+    |S_*− A(φ(P)/P) ∫_0^1 H(x) dx| ≤ 2^m J.
+
+In particular if B≥3 and A≥2^(m+1) J P t/φ(P), then
+
+    |S_*| ≥ A φ(P)/(2Pt).
+
+As in §6, only the largest support prime can be nonnative, at exact depth one, and D contains a native odd-depth prime by Granville. Thus D<A² implies ω(D)≤2. Complete S_* by the 2^m cosets using the same inclusion-exclusion. All primes q|D satisfy q∤t: the optional nonnative prime divides P and t≡1 mod P, and native q≥2A+1>t. This is enough for Weil since all the nonzero cyclotomic roots of P_t are simple when q∤t; no lower bound q>t is needed. Hence
+
+    |S_*|≤2^m(t−1)^2√D,
+
+and so, including the trivial case D≥A²,
+
+    D ≥ A² φ(P)^2/[4·4^m P² t²(t−1)^4].
+
+This proves the asserted theorem for every fixed support, with no hypotheses on its separation and with a fully specified dependence on P. It also gives an explicit bound for growing P in the corresponding range A≥2^(m+1) J P t/φ(P), though the coefficient then deteriorates. The preceding lacunary-support theorem gives a stronger uniform estimate for those moving supports. Neither result forbids a sole repeated factor outside the excluded upper band.
