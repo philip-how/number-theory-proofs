@@ -1,0 +1,25 @@
+# Canonical oriented all-dyadic higher residue signatures by Euclid
+
+A Euclidean algorithm computes oriented dyadic higher power-residue symbols on cyclotomic factors of the actual integers 2^N+1. It retains prime depth modulo the chosen power of two. No priority claim.
+
+Fix j≥2, m=2^j, ζ=e^(2πi/m), K=Qζ, a∈Z/m. For n≥1 write f_a(n)=1−ζ^a 2^n∈O_K. Every f is a unit at the unique dyadic place. For any n≥N0=2j+1, f_a(n) is an m-th power in K_2: apply strong Hensel to X^m−f_a(n) at X=1, since normalized v_2(f_a(n)−1)=n>2j=2v_2(m). The normalization independent of ramification.
+
+Define (α/β)_m as the usual mth power residue symbol over the odd prime ideal factorization of principal integral β, with value zero if α and β share an odd prime. At an odd place the residue field contains μ_m (reduction injective since odd residue characteristic), and local symbol uses α^((N P−1)/m) reducing to a unique root of unity. The symbol is multiplicative in ideal denominator.
+
+**Reciprocity lemma.** For any coprime dyadic-unit principal elements α,β, if one of them is an mth power in K_2, then
+        (α/β)_m=(β/α)_m.
+Indeed global Hilbert reciprocity: at all odd primes, the tame Hilbert symbol is the quotient (or inverse under opposite convention) of the two corresponding power-residue contributions, because coprime operands mean at most one valuation nonzero. The dyadic Hilbert symbol is 1 by the local mth power hypothesis, and all archimedean places are complex, so their symbols are trivial. Thus the products agree. If operands not coprime at odd primes both ordinary symbols are 0 and the equality remains true. No PID or primary normalization needed.
+
+**Euclidean algorithm.** Given positive n,l with max(n,l)≥N0, a,b mod m, to compute (f_a(n)/f_b(l))_m without factoring any growing integer:
+- While n,l≥N0, swap numerator and denominator if necessary by the lemma. With n≥l, divide n=q l+r and replace numerator by f_(a−qb)(r), since modulo f_b(l), 2^l=ζ^(−b).
+- If r≥N0, use reciprocity again and continue. If 0≤r<N0, stop with one small exponent r and other exponent L≥N0. Swap by lemma if necessary so the small element is denominator.
+- The finite data now consists of all f_c(r), c mod m, 0≤r<N0, in fixed field K. If f_c(r)=0, shared-prime symbol is zero (for growing nonunit f); if f_c(r) is a unit, symbol is1. Otherwise precompute the finitely many odd prime ideal factorizations and valuations of these fixed elements. Evaluate each residue symbol of the growing numerator using modular exponentiation of 2 in those fixed odd residue fields, and multiply. For r=0, f_c(0)=1−ζ^c may have dyadic divisors, though the ordinary symbol denominator by construction ignores them. If c≠0 then f_c(0) is purely dyadic supported (cyclotomic norm a power of2); its odd denominator symbol is1. The global reciprocity step remains valid even with this dyadic support since the *other* operand is a local mth power. If c=0, remainder zero means the growing other operand divides the original numerator, and symbol0 except if other operand had no odd prime factors (not possible exponent≥N0 as norm of f_b(L) exceeds1 and is odd).
+- If initially one exponent<N0, apply the same terminal swap and fixed-factor procedure. If both exponents<N0, finite precomputation handles them directly.
+
+All state updates use ordinary Euclid and linear arithmetic mod m; terminal values come from finitely many fixed residue fields. Thus for any fixed j, exact symbol uses O(log(n+l)) Euclidean steps and a fixed number of terminal modular exponentiations (arithmetic model), uniform for all types; no factorization of any growing row needed. 
+
+**Actual owner orientation.** Choose a primitive type a odd. Norm_K/Q f_a(n)=2^(n m/2)+1, the actual fixed +1 row with exponent N=n 2^(j−1). Every odd p dividing the row satisfies ord_p(2^n)=m, so p≡1 modm and splits completely in K. Among primes over p, there is exactly one P with ζ^a≡2^(−n) mod P; all other conjugate residues are nonzero. Consequently v_P(f_a(n))=v_p(2^N+1) exactly, not merely a parity assertion. For any test numerator f_c(l),
+    (f_c(l)/f_a(n))_m = ∏_(p|2^N+1) (f_c(l)/P_p)_m^{v_p(2^N+1)}.
+Thus the true prime depth is retained modulo m in a canonical orientation. A depth h that is nonzero mod m contributes a character of order m/gcd(m,h), subject to the actual numerator value. For example, h=2 is visible in j≥2, and h=4 in j≥3, across every compatible dyadic row. No extension of a rational denominator across all orientations is used: the oriented factor picks exactly one prime per p, avoiding the earlier stable-denominator cancellation obstruction.
+
+Scope: this yields exact higher signatures directly from the actual integer cyclotomic factor, with no private auxiliary amplifiers. It does not show that a chosen p^h contribution is nontrivial for all numerators, or cancel arbitrary ordinary-cofactor residue phases. No singleton exclusion follows without further arithmetic. Fields with odd prime ramification require local correction at those places and are not asserted here.
