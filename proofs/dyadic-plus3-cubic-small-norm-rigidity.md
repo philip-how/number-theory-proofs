@@ -180,3 +180,30 @@ In particular for any fixed η>0 and all large n in square-part range z<=2^((1/9
 ### Limitation
 
 This sharp spectrum follows from actual cubic shape and norm rigidity, and gives large quantitative p-index gaps without any independent assumption on the class group. It still does not contradict the possibility of nonmonogenic fields of large discriminant and minimal index z; cubic fields with unbounded minimal index are known. Standard Hunter bounds produce a small generator but do not impose a chosen prime p-index-free condition; the short generator can have exactly index z. No independent infinite monogenicity or generic square-owner exclusion.
+
+
+## 9. Complete low-index spectrum (not merely the minimum)
+
+The three-transform classification can be made exact over Z, including primes 2 and3. Let P0=θ, P1=θ² (absorb sign into scalar), P3=Hθ²−Kθ. Define the constants D_j by
+  u=0: (D0,D1,D3)=(1,3,18);
+  u=1: (D0,D1,D3)=(1,6,36);
+  u=2: (D0,D1,D3)=(2,12,144).
+Every generator ψ satisfying the low-index threshold of §8 is of the form
+  ψ=d0+t*(P_j/D_j), d0,t∈Z, t nonzero, j∈{0,1,3}.
+Conversely each such element is integral and primitive and has the index formula below (whether or not it is below the threshold).
+
+Proof: Section 8 gives ψ=d/J+s P_j with rational s=r/J. At every q>3, s is q-integral. At total ramified primes 2 or3, if v_P(P_j) is not divisible by3, the term s P_j cannot cancel a negative valuation against the rational term d/J, whose valuation is a multiple of3; thus integrality requires v_q(s)>=-floor(v_P(P_j)/3). For u=0,1 at3 the three transform valuations are 2,4,8 respectively (P3 terms valuations10 and8, distinct). These give possible denominator powers 1,3,9 of 3. For u=0 at2 the valuations are 1,2,4 (P3 terms 3k+2 and4, distinct); possible denom powers 1,1,2 of 2. For u=1 at2 the valuations are 2,4,8 (P3 terms 3(k+1)+4 and8, distinct for k>=1); possible denom powers 1,2,4 of 2. Combining gives stated constants for u0,1.
+
+For u=2 at3 the same valuations 2,4,8 apply. At2, y=θ/2 integral and its residues over F4 are the three distinct roots 1,ω,ω² from the separable reduction (y+1)(y²+y+1). Thus P0/2=y and P1/4=y² each have pairwise-distinct residues; P3/16=9*2^k y²−9y is integral and likewise has distinct residues since k>=1. Therefore if the scalar s has v2 below -1,-2,-4 respectively, subtracting two embeddings of ψ into an unramified 2-adic field gives a nonintegral difference, contradiction. Combining these exact dyadic denominator bounds with the 3-adic ones gives D0=2,D1=12,D3=144.
+
+Each normalized P_j/D_j is integral at all finite primes by the same valuation bounds (at total ramified primes term valuation nonnegative; at u2 dyadic explicit expressions; elsewhere denom unit). Thus s=t/D_j for an integer t, and d/J=ψ−t(P_j/D_j) rational integral, hence integer d0. All three normalized transforms are nonrational (each contains a nonzero θ or θ² coefficient in the Q-basis), hence primitive in degree3, as are their nonzero integer multiples and integer translates.
+
+The index formula of section 2 gives I(P0/D0)=J/D0³; I(P1/D1)=JK/D1³; I(P3/D3)=J K³/D3³. Substitution of J,K,D_j yields:
+  u=0: I values 3z,2z,3z;
+  u=1: I values 6z,z,6z;
+  u=2: I values 3z,z,3z.
+A nonzero integer scaling by t multiplies index by |t|³, and integer translation preserves it. Consequently the exact spectrum among indices below the stated threshold is
+  n=0 mod3: {2z |t|³, 3z |t|³};
+  n=1 mod3: {z |t|³, 6z |t|³};
+  n=2 mod3: {z |t|³, 3z |t|³},
+each restricted to J² I<=2^((1−δ)k), with t any nonzero integer. This sharpens the minimum statement and gives a complete classification of low-index generators up to integer translations, without any extra analytic input beyond the linear-power classification in §8. No classification of large indices is claimed.
