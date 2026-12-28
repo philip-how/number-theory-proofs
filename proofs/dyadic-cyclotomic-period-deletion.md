@@ -45,3 +45,62 @@ The same operator applies in the previous binomial-field setup: theta^m=-2/c, Kf
 Use the previous nonsplit auxiliary bank for which p_i good (unramified, squarefree polynomial reduction), q_i>m sqrt(p_i)+m, and q_i private. The full tame proof is identical: on the private coset, the nonzero residue-ring character cannot be constant by the prior function-field Dirichlet character bound <=m sqrt(p_i), including nonprincipal imprimitive characters. If ell=p_i supports nontrivial wild character at i and possible tame characters at other factors, set g=(E^{e_i}-1)f. The other components are e_j-periodic; component i is a nonzero F_{p_i}-linear functional of eta theta x/(1-theta x), where x=2^{t0+Lu}, eta!=0. It is nonconstant on the private q_i coset by the previously proved distinct-pole argument of degree <=m. Hence g has the monic recurrence of degree D. Vanishing P(E)f on D+max e_i rows forces P(E)g identically zero; consequently g A-periodic, contradicted by variation along H holding others constant. Thus the filtered actual elements still generate the full product (O_K/p_i^{h_i}O_K)^*, and their ideal classes generate the corresponding finite ray-kernel as in the previous note. Log rational source prime height O(m(r+L(BQ+K))), or O(m Q^{1+gamma}) for fixed frozen progression and T<c_1Q^gamma. The same growing-degree range m<=Q^{gamma-1/2-eta} and gcd(m,L*)=1 from the earlier growing-degree theorem survives the filter, with field-specific support banks and no assertion of simultaneous field uniformity.
 
 The proof relies on the earlier nonsplit character estimate and distinct-pole lemma, not a new independent analytic estimate. Scope: real fixed shifted-power arithmetic with exact deletion of all low source periods; none of these residue-generation necessities by itself contradicts the hypothesized finite unbounded-contact source pool or proves squarefree infinitude.
+
+## 4. Unconditional directed owner-to-owner principal-unit generation
+
+No ordinary auxiliary prime density theorem is needed for this section. Keep the fixed progression and finite-U hypothesis of §1. Let p be an actual contact prime outside U,F, with contact phase u=u_p mod e where e=ord_p(2^L). Let h be its constant positive valuation, and write s*=v_p(2^{Le}-1). Then h<s* (indeed h<s_p). Put k=s*-h>=1. Take any finite period set S containing e, whose least common multiple A is coprime to p. Use the same P and B_u from §1. Write P(X)=(X^e-1)R(X), with R in Z[X].
+
+Normalize the actual rows at p by
+
+    U_p(u)=N_{r+Lu}/p^{v_p(N_{r+Lu})}.
+
+Each is a p-adic unit. Since the valuations of rows are e-periodic at p, the step ratio is
+
+    U_p(u+e)/U_p(u) = N_{r+L(u+e)}/N_{r+Lu}
+      = 1 + 2^{r+Lu}(2^{Le}-1)/N_{r+Lu}.
+
+It is in 1+p^k Z_p for every u. On a contact phase it has exact principal depth k, while off the contact phase it has depth s*=k+h>k. Define g(u) in F_p by the first depth-k digit of this ratio, i.e. (U_p(u+e)/U_p(u)-1)/p^k mod p. This is an e-periodic sequence supported on the single contact phase, with a nonzero constant there. Indeed, on any phase the numerator 2^{r+Lu} mod p is unchanged by step e. On the contact phase the denominator N/p^h is a unit and changes by a multiple of p^{s*-h}=p^k on step e; hence its residue is unchanged.
+
+Every B_u equals the same product of normalized U_p(u+j)^{b_j}, because the p valuations cancel exactly. Using P=(X^e-1)R, it is also the product of step ratios (U_p(u+j+e)/U_p(u+j))^{[X^j]R}. Consequently B_u is in 1+p^k Z_p for every u, and its first depth-k digit is R(E)g(u), since multiplying units at depth k adds their first digits and this holds also for negative integer exponents.
+
+The polynomial X^A-1 is squarefree over F_p because p does not divide A. Since P divides X^A-1, P is squarefree modulo p. Therefore R is coprime to X^e-1 modulo p, and a Bezout identity implies R(E) is invertible on e-periodic F_p sequences. In particular R(E)g is nonzero and e-periodic. There is some 0<=u<e for which B_u has EXACT principal depth k at p. Notice the source prime p itself is absent from B_u, as are all other sources with reduced period in S and all frozen primes.
+
+For finitely many actual bounded-depth owners p_i outside U,F, require e_i=ord_{p_i}(2^L) in S and gcd(A,product_i p_i)=1, and set k_i=v_{p_i}(2^{Le_i}-1)-h_i. For every B_u, simultaneously B_u in 1+p_i^{k_i}Z_{p_i}. For each i one of the first max_i e_i filtered values has exact principal depth k_i at p_i. LTE, or the cyclic structure of the principal units at an odd prime, implies that this element generates the full subgroup 1+p_i^{k_i} mod p_i^{H_i} for any H_i>k_i. Those subgroups have pairwise coprime orders (powers of distinct p_i); a subgroup of their product projecting surjectively on each factor is the full product. Hence the first max e_i filtered values generate the simultaneous full principal-unit product, for any choice of heights H_i>k_i, using no auxiliary prime distribution result. The underlying rational prime source heights are bounded by O_c(r+L(K+max_i e_i)). This is a local statement on the filtered rational row values; it does not assert each underlying source prime individually lies in these deep principal-unit subgroups.
+
+### Directed owner escalation
+
+Take a single actual bounded-depth source p outside U,F and set S={1,...,p-1}. Its reduced order e divides p-1 and hence belongs to S; A=lcm(1,...,p-1) is coprime to p. The exact-depth filtered B_u found above has all prime support at actual bounded-depth contact primes q outside U,F with reduced order e_q>p-1. Thus each such q>p, since e_q divides q-1. Furthermore at least one such source q in this rational product satisfies
+
+    v_p(q^{p-1}-1) <= k=v_p(2^{Le}-1)-h.
+
+For otherwise every prime factor in its numerator and denominator would have (p-1)st power 1 modulo p^{k+1}, forcing B_u^{p-1}=1 modulo p^{k+1}, contrary to exact v_p(B_u-1)=k and p-1 prime to p. The chosen q satisfies log q=O_c(r+L p^2), since K=sum_{m<p}phi(m)=O(p^2), u<e<p. If p does not divide L, then k=s_p-h. In particular for a squarefree contact at a base-2 Wieferich prime of exact native depth s_p=2, after excluding p|L, there must exist a strictly larger actual Wieferich contact prime q with e_q>=p and p ordinary to base q, that is v_p(q^{p-1}-1)=1.
+
+There is at least one bounded-depth contact outside any fixed frozen set under finite U: otherwise all actual positive rows on the fixed progression would have only the frozen constant valuations and hence be equal, contradiction to their strictly increasing values. Iterating the preceding explicit step gives an infinite directed chain of actual base-2 Wieferich contact primes p_1<p_2<... outside U,F, with
+
+    e_{p_{i+1}} >= p_i,
+    log p_{i+1} <= C_{c,r,L} p_i^2,
+    v_{p_i}(p_{i+1}^{p_i-1}-1) <= v_{p_i}(2^{L e_{p_i}}-1)-h_{p_i}.
+
+For sufficiently large chain primes p_i not dividing L, the last bound is s_{p_i}-h_{p_i}. Under eventual squarefreeness, one may simply use L=1, r beyond the threshold, h_p=1, and therefore the last bound is s_p-1. This chain imposes actual cross-base local arithmetic between successive owners, not just a size or rank inequality. It does not rule out the hypothetical chain: no theorem presently forces a larger source q to be Wieferich relative to an earlier one. In particular it does not settle eventual squarefreeness or squarefree infinitude.
+## 5. Arbitrarily high rank sources at one fixed owner: allow p-primary deletion
+
+Still with no auxiliary prime distribution theorem, retain an actual bounded-depth owner p, e,h,k as in §4. Now let S be any finite period set containing e, with A=lcm(S), without requiring gcd(A,p)=1. Put a=v_p(A/e)=v_p(A), since e divides p-1. The factorization P=(X^e-1)R still shows B_u in 1+p^k Z_p for every u. We claim that one of the first e p^{a+1} filtered values has principal depth in [k,k+a].
+
+Indeed write X^A-1=P(X)C(X) in Z[X]. If all B_u for u>=0 were 1 modulo p^{k+a+1}, the multiplicative C(E) combination of the B_u would be 1 modulo this modulus. But that combination is U_p(u+A)/U_p(u), exactly the A-step actual row ratio (normalization is unchanged because e divides A). On its contact phase it has exact depth k+a: the numerator difference has depth v_p(2^{LA}-1)=v_p(2^{Le}-1)+v_p(A/e) by LTE, and the denominator N has depth h. This is a contradiction.
+
+To reduce to a short finite prefix, note that for any u, step M=e p^{a+1} preserves its contact phase and
+
+    U_p(u+M)/U_p(u) = 1 + 2^{r+Lu}(2^{LM}-1)/N_{r+Lu}
+
+has depth at least k+a+1, by the same LTE calculation at contacts and an even larger depth off contacts. Thus U_p, and therefore B_u, is periodic modulo p^{k+a+1} with period M. If the first M values were all 1 at this modulus, all values would be, contrary to the previous argument. This proves the claimed depth interval. It avoids evaluating the exponentially large A-step row; that step is used only as an exact algebraic contradiction to global vanishing.
+
+In particular let S={1,...,T}, for arbitrary T>=e, even T>=p. Then a=floor(log T/log p), M=e p^{a+1}<=epT, and K=sum_{m<=T}phi(m)=O(T^2). For each such T there is an actual bounded-depth base-2 Wieferich source prime q outside U,F with
+
+    e_q>T,    log q=O_c(r+L(T^2+epT)),
+    v_p(q^{p-1}-1)<=k+floor(log T/log p).
+
+The last inequality follows exactly as in §4: the filtered B_u has depth <=k+a, and would have greater depth after raising to p-1 if every source factor did. For fixed p, this supplies arbitrarily high rank actual sources q with a logarithmically growing bound on their cross-base depth at the *fixed* owner p. It is stronger than the increasing-owner chain in the particular fixed-p direction, though its depth bound grows.
+
+For several owners p_i with e_i in S, let a_i=v_{p_i}(A), k_i as before, and take the first max_i (e_i p_i^{a_i+1}) filtered values. Their image is contained in the product of principal groups of depths k_i. At each p_i one value has exact depth j_i between k_i and k_i+a_i (where j_i is the minimum over the whole prefix). The subgroup generated in any finite product modulo p_i^{H_i} projects onto 1+p_i^{j_i}, by cyclic principal-unit structure; these projections are of pairwise coprime orders. Hence the generated subgroup contains the full product of depths k_i+a_i, simultaneously at arbitrary heights H_i, and is contained in the full product of depths k_i. For S={1,...,T}, all sufficiently large T exceed the fixed e_i and the source prime log-height bound is O_{c,r,L,p_i}(T^2). This is exact principal-unit generation by actual high-period source combinations, without a primality density assumption.
+
+A bounded-depth variant for arbitrary T is also immediate from §4: take S consisting of all 1<=d<=T coprime to p, with T>=e. Then A is coprime to p, so one filtered B has exact depth k, and every surviving source q either has e_q>T or p|e_q. Consequently either infinitely many actual source q have cross-depth <=k at p, or at least one actual source q with p|e_q has cross-depth <=k. In fact if no such p-divisible-period witness exists, arbitrary T forces arbitrarily high rank witnesses of cross-depth <=k, not merely the logarithmic-depth bound. Neither alternative is contradicted by existing results.
