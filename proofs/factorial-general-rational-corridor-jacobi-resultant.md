@@ -98,3 +98,37 @@ $$
 $$
 The union may use H_d varying by denominator; worst saving same. For density-one n, no actual ordinary/square owner p≡1 modd within |n−j(p−1)/d|≤exp(κ logX/φ(d)) for ANY d≤(log X)^{1/5−η}, j/d≠1/2. This is still far from generic owner coverage (allowed rational corridors narrow compared to gaps between Farey slopes; p residue condition restrictive), but genuine growing bank of rational corridors, not a finite union. No unproved uniform number-field analytic input; only Minkowski and elementary algebraic Jacobi sums/resultants. Main scope unchanged: actual unpaired prime owner, not fixed-shift solution.
 
+
+
+## Part III. Nonsplit rational orbit-product corridor from Gauss sums and resultants
+Fixed d≥3, residue r∈(Z/dZ)^× of order f≥2, and j∈(Z/dZ)^×. Let O_j={j r^i mod d:0≤i<f}, representatives 1..d−1, and S_j=sum O_j. Assume the sums S_a=sum of representatives of aO_j vary as a ranges through G/H=(Z/dZ)^×/<r> (unbalanced orbit). Put D'=φ(d)/f≥2. For fixed nonzero rational c, count primes p∈[X,2X], p≡r modd, and offset vectors |t_i|≤H_0=o(X), such that
+$$
+ \prod_{i=0}^{f-1}\left(\left\lfloor \frac{p r_i}{d}\right\rfloor+t_i\right)!\equiv c\pmod p,\quad r_i\in O_j.
+$$
+For large X all rows in 1..p−1. Then count is
+$$
+ O_{d,c}\left(X^{1-1/D'}(H_0+1)^f\left[1+\frac{(H_0+1)\log(H_0+2)}{\log X}\right]\right).
+$$
+In particular H_0=X^{1/((f+1)D')−ε} gives density power saving. This is an orbit-PRODUCT condition, not an individual square owner. It applies if all f orbit rows are actual same-p ordinary owners of fixed shifts (c is product of their factorial targets), and hence also simultaneous square owners; does not address unpaired contact. Example d=7, r=2 or4, j=1, orbit {1,2,4}, S=7 versus conjugate {3,5,6}, S=14, f=3,D'=2, width X^{1/8−ε}. If r=−1, all orbits balanced and this theorem gives nothing beyond Wilson symmetry.
+
+### Gauss sum element in split subfield and leading congruence
+K=Qζ_d, H=<σ_r>, K'=K^H of degree D'. p splits completely in K' because Frobenius in H. Unbalanced assumption implies −1∉H (otherwise each orbit paired with negatives and sum fd/2), hence K' totally imaginary. Set q=p^f, k=j(q−1)/d. For chosen p-adic embedding and Teichmüller ω of F_q^×, let g=∑_{x∈F_q^×} ω(x)^{-k} ζ_p^{Tr_{q/p}(x)}. This lies Q(ζ_d,ζ_p). σ_r on ζ_d fixing ζ_p raises χ to pth power, but g unchanged by Frobenius x→x^p permuting summation and preserving additive trace. Under ζ_p→ζ_p^b fixing ζ_d, g multiplied by unit χ(b)^{±j} of order dividing d, hence g^d fixed. Consequently g^d∈K'. All complex embeddings magnitude q^{d/2}; g times complex conjugate g=q since χ nontrivial, so ideals of g^d supported only above p.
+
+Primary Stickelberger leading congruence (e.g. Daqing Wan paper https://webapps.math.uci.edu/~dwan/sparse.pdf Theorem3.1, or Gross–Koblitz formula A. Robert https://www.numdam.org/article/RSMUP_2001__105__157_0.pdf Theorem4): for k digits k_i and uniformizer ϖ with ϖ^{p−1}=−p, g/ϖ^{s_p(k)}≡−1/∏ k_i! modulo maximal ideal, for the stated choice of Gauss sum and the uniformizer congruent to ζ_p−1 modulo its square. Long division shows base-p digits of k are k_i=floor(p r_i/d), with r_{i+1} least residue of p r_i mod d; sum s_p(k)=(p−1) S_j/d. Thus g^d/p^{S_j}=Θ∈K' is unit at our chosen split p-place P', with
+$$
+ \Theta\left(\prod_i k_i!\right)^d\equiv(-1)^{d+S_j}\pmod {P'}.
+$$
+At other split p-place corresponding to coset a, valuation of Θ is e_a=S_{a'}−S_j, where a' maybe a^{-1} depending embedding convention; this simply permutes cosets, e_identity=0 and some e_a≠0. Every e_a fixed integer; away p valuations0. Sum e_a=d φ(d)/2−S_j D'=D'(df/2−S_j), since coset orbits partition all units modulo d as j coprime. Arch magnitude |σΘ|=p^{df/2−S_j}.
+
+### Same balanced norm/resultant argument
+By Minkowski in fixed totally imaginary K', choose integral π in P' norm pM with M bounded, all embeddings ≍p^{1/D'}, coordinate box B=O(X^{1/D'}). Let A=(π)/P' of bounded norm M and p∤M. Then Θ=α∏_σ σ(π)^{e_σ}, allowing signed exponents, where fractional ideal of α is ∏σ(A)^{−e_σ}. Finite ideal bank and arch ratio bounded (sum e formula), hence α in fixed finite coefficient bank by lattice. σ=identity exponent0, so all linear forms occurring are P'-units. Use integral basis including 1 (primitive identity can be included; O_K'/Z·1 torsion-free), norm monic in its coordinate. Conjugate linear forms independent by separability as before.
+
+Each k_i=floor(p r_i/d)≡−r_{i+1}/d modp. Actual product contact at offsets t_i therefore gives ∏k_i!≡R_t=a_t/b_t fixed rational formula: for positive t_i divide by ∏_{h=1}^{t_i}(dh−r_{i+1})/d^{t_i}, for negative t_i multiply by ∏_{h=0}^{u−1} (−dh−r_{i+1})/d^u, starting from fixed c. All factors p-units, log height O_{d,c}((H_0+1)log(H_0+2)) since f fixed. Then Θ R_t^d≡±1. Clear signed exponents and fixed α denominators:
+$$
+ Q_t=a_t^d\alpha\prod_{e_\sigma>0}L_\sigma^{e_\sigma}-\varepsilon b_t^d\prod_{e_\sigma<0}L_\sigma^{-e_\sigma}.
+$$
+with one fixed integer multiple to make coefficients integral. Polynomial monomials disjoint supports and distinct since orbit unbalanced. No conjugate L divides Q_t or its conjugates. Norm Q_t and norm form N coprime exactly as prior resultant theorem. Degree fixed d, coeff log height O_{d,c}((H_0+1)log(H_0+2)). Eliminate one coordinate U via nonzero resultant with N monic. Fix D'−1 other coords, nonzero resultant has O(1+(H_0+1)log(H_0+2)/logX) candidate prime divisors, D' U choices each; zero resultant locus count O(B^{D'−2}) tuples plus arbitrary U. Each offset vector yields O(X^{1−1/D'}[1+(H_0+1)log(H_0+2)/logX]) p candidates. Union (2H_0+1)^f vectors proves the theorem. If the offset vectors range only over a prescribed bank of O((H_0+1)^k) tuples, the same argument replaces f by k in the bound and permits H_0=X^{1/((k+1)D')−ε}. In particular common offsets t_1=...=t_f permit the width X^{1/(2D')−ε}; for d=7, p≡2 or 4 mod 7, this is X^{1/4−ε}. These are still product contacts, not individual ones.
+
+### Explicit limitation on individual factors
+Gross–Koblitz products concern Frobenius orbit sums of factorial symbols, invariant under p action on fractions. Within the rational fractions of denominator dividing d, reflection and multiplication/distribution relations that remain in this denominator menu preserve the map [x]↦(<<ax>>)_a, where <<y>>={y}−1/2 unless y integer then 0. Sawtooth sum identity verifies distribution. Individual reduced fraction j/d is not invariant under p action if p≠1 modd: a=1 vs a=p sawtooth differs. Therefore no linear identity of such orbit products plus ordinary reflection/distribution alone can isolate its factorial value. This limited linear obstruction does not address enlargement to arbitrary denominators, and does not preclude non-invariant character sums or entirely new arithmetic. No nonsplit singleton extension is claimed here.
+
