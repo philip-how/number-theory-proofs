@@ -33,3 +33,32 @@ For ℓ odd dividing a, write r=v_ℓ(a), M=ℓ^r, b=a/M, j_ℓ=v_ℓ(t)=v_ℓ(s
 If k even, j odd. At a ramified q|T in J, γ/barγ≡1 (both ≡3/2 unit), while at ramified3 ratio ≡−1 (radical terms dominate). Norm-one ξ and ε both reduce ±1 at these odd ramified primes. Hence η=−ξ^k ε^j gives ε≡−1 at q|T and ε≡+1 at3. Let U=Tr ε integer, ε=(U+V√D)/2 with U,V same parity. (U−2)(U+2)=D V². For each odd q|D exactly one factor divisible q with odd valuation; all other odd exponents even. Sign pattern puts T in U+2, 3 in U−2. Dyadic exponent even in each U±2: if U odd both odd; if U even write U=2u,V=2v, u²−D v²=1 and D≡1 mod8 forces v divisible4, u odd, then v_2(u−1)+v_2(u+1)=2v_2(v) even, one of them exactly1 so both odd, yielding v_2(U±2) even. Thus U+2=T b²,U−2=3 a'² positive, a'b=V (choose positive signs as ε>1). θ=(3a'+b√D)/2 integral (parities from equations), norm−3, ε=θ²/3. P3 principal also automatic from k even (t|a), but generator negative norm/sign pattern explicit. At actual even-n p, −3 square modp, and −ε=θ/barθ is square in G_1 (ratio is θ²/Normθ in split case; in inert case its square character in norm-one torus is quadratic character of rational norm). Thus the square part of coset is automatic here, not independent exclusion. Higher powers remain possible restrictions.
 
 The moving field's fundamental unit and class order are not independently bounded in the required way. Many primes ℓ may not divide the local torus order, making their restrictions vacuous. These conditions do not settle fixed-shift infinitude.
+
+## 5. Exact quadratic ring-class lift at every owner conductor
+
+Let A=2^n+3=T z² with T squarefree, n≥3, J=Q√D, D=3T≡1 mod8, γ=(3+z√D)/2, η=γ/barγ. Let oriented dyadic prime P carry valuation a=n−2 of η, negative norm-one η primitive modulo ±1. Let t=ord_Cl(J)[P], s=t/gcd(t,2), minimal positive anti-invariant valuation of norm-one dyadic S-units. Choose positive ξ of valuations ±s, positive fundamental unit ε norm+1. Then η=−ξ^k ε^j with k=a/s and gcd(k,j)=1. Norm−1 impossible for units at ramified prime3; same for all these fractional dyadic S-units. 
+Fix actual p>3, p|z, p∤T; e=v_p(z)≥1. Let χ=(D/p)=±1 and L_1=p−χ. In the split algebra take either completion coordinate; for norm-one elements the conjugate coordinate inverse gives same valuations. In inert extension use normalized v_p(p)=1. Put
+  b=v_p(ε^(L_1)−1)≥1, x=v_p(ξ^(L_1)−1)≥1.
+Both finite since ε,ξ infinite order. The exact ratio η=(3+z√D)/(3−z√D) gives v_p(η−1)=e, so v_p(η^(L_1)−1)=e since L_1 prime to p.
+
+### Ring-class realization
+For r≥1 let O_r=Z+p^r O_J, P_r the invertible dyadic ideal (contraction of P, prime-to-conductor), t_r=ord_Pic(O_r)[P_r]. Conjugate product P_r barP_r=(2), so s_r=t_r/gcd(t_r,2) is least positive v with invertible fractional ideal P_r^v barP_r^−v principal. Its generator extends to a maximal-order S-unit with norm ±1 from ideal norm, hence +1 by local3; at conductor p generator of locally trivial ideal must be unit of O_{r,p}, equivalently scalar nonzero residue mod p^r. Conversely any norm-one dyadic S-unit with scalar residue gives such principal ideal relation by checking locally at p (unit of order) and away p (maximal). Scalar norm-one residues are exactly ±1 because p odd.
+Let G_r norm-one unit subgroup modulo p^r, cyclic order p^(r−1)L_1 by split/inert description from saturated coset proof, H_r=G_r/{±1}. Thus s_r/s is order of image ξ in H_r/<ε>. For any ordinary p-adic norm-one S-unit ρ with d=v_p(ρ^(L_1)−1), its order in p-primary component mod p^r is p^max(0,r−d): log or LTE, norm group principal rank1. Quotient by ±1 has same p-primary. Since H_r cyclic, the p-primary order of ξ modulo ε is ratio when positive:
+  v_p(s_r/s)=max(0, max(0,r−x)−max(0,r−b))
+             =max(0,min(r,b)−x).
+For odd p, v_p(t_r/t)=same. Prime-to-p order of the image ξ modulo ε independent of r (reduction H_r→H_1 kernel p-group, compatibly quotient); also Pic(O_r)→Pic(O_1) surjective kernel p-group by standard ring class residue exact sequence. Therefore exact t_r=t_1·p^max(0,min(r,b)−x) (r=1 exponent0).
+
+### Actual exact-depth-two or high-owner law
+Actual relation η=−ξ^k ε^j, raise to even L_1 and take p-adic log of principal units:
+  C=k X+j Y, v_p(C)=e, v_p(X)=x, v_p(Y)=b.
+If p∤k, the p-primary order of ξ in quotient H_r/<ε> equals that of η because multiplication by unit k invertible. Therefore
+  t_r=t_1·p^max(0,min(r,b)−e).
+This applies in particular to every p>n−2 (k≤n−2), all actual depths, independent of ε Wieferich behavior.
+
+If p|k then j p-unit by primitivity; write κ=v_p(k)>0. In exact depth two (e=1), kX has depth≥2, so b=1 necessarily; hence both x≥1 and b=1, no conductor p-growth and formula with e=1 still holds. Thus at EVERY unramified exact-depth-two owner p>3 (even p≤n),
+  t_r=t_1·p^max(0,min(r,b)−1), r≥1.
+At r=2 dyadic order gains factor p exactly when fundamental ε is Wieferich b≥2. If b≥2, necessarily p∤k, so v_p(t)=v_p(n−2) (full p-primary dyadic class valuation carried). Conversely if p|k, ε ordinary b=1. For general e and κ>0, if b≠e then κ+x=min(b,e) by valuation of sum, and if e≤κ then b=e. When b=e, x may not be determined by this equality alone.
+
+### Saturation of entire p-primary ring-class kernel at exact depth two
+Standard conductor residue exact sequence gives relative p-primary kernel of Pic(O_r)→Cl(J) cyclic of order p^max(0,min(r,b)−1): the residue unit quotient by rational units identifies G_r via x→x/barx, unit ε maps to ε², same p-order as ε, so p-part of quotient order p^(r−1)/p^max(0,r−b). For r=1 kernel prime-to-p. Thus at exact depth two, kernel of Pic(O_r)→Pic(O_1) is pure p-group, cyclic of exactly this p^max(0,min(r,b)−1), and the class [P_r]^{t_1} generates it, by order law in the preceding depth law. In particular any nontrivial p-primary quotient of this relative conductor tower must have nontrivial dyadic Frobenius: if it kills [P_r], it kills full conductor kernel. An independently forced anticyclotomic p-extension at this conductor with split dyadic primes would contradict the corresponding ramification, forcing ε ordinary or excluding profile; no such independent extension established in fixed J. This is stronger than prior bare wild order dichotomy, exact at every conductor, but no generic singleton exclusion.
+
