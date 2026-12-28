@@ -112,3 +112,7 @@ The direct polynomial remainder is stronger than the old small-resultant argumen
 
 
 The direct remainder, discriminant, polynomial expansion and exact carry identity are independently reproduced by [the symbolic checker](../checks/fermat-direct-remainder-check.py).
+
+## Prime-power bases
+
+The improved limit 25/4 in fact holds for every fixed prime-power base b=ℓ^e, where ℓ is prime and e≥1. Maximize m=floor(v_ℓ(D−1)/e), so v_ℓ(k)≤e−1. In the large-k branch, w≡−2k mod X=ℓ^{em}. For sufficiently large m, w is nonzero and v_ℓ(w)=v_ℓ(2k)≤e. Thus the reduced denominator of z=w/X is at least X/ℓ^e=X/b, which again contradicts O(X^{2θ}) when θ<1/2. All other steps already hold for arbitrary integer bases. Hence liminf n/m≥25/4 along actual hits for every fixed prime-power radix, including base two; the same result holds for an originally nonmaximal m. The threshold remains ineffective.
