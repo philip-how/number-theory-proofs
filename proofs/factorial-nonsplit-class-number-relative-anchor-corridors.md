@@ -66,3 +66,50 @@ The Artin elements for these ray classes with trivial E'/K component differ by s
 Apply the same uniform abelian Chebotarev estimate as §3 or the uniformity argument of factorial-class-number-logarithmic-corridors.md §3: when Z=o(logX), the relative error is o(1) uniformly, and for sufficiently small fixed δ in Z<=δ logX it is uniformly a small constant. The dyadic main terms are identical because all singleton class sizes equal and the exceptional character values equal. The dyadic difference retains relative error as in §3. Summing the equal counts over the equal numbers of CRT classes proves the claimed law for prime ideals. Degree-two prime ideals contribute O(sqrtX), negligible even for a given relative vector because its predicted count is X^{1-o(1)} (|Q|=o(logX), degree=X^{o(1)}, and the fixed-field Siegel bound). Dividing by two gives the law on rational primes.
 
 In particular when |Q|→∞, all but o(1) of the primes in this population have (1/2+o(1))|Q| negative actual denominator signs, hence that many exact pairs of nonsplit anchor exclusions. This does not assume uniformity of the half-factorial orientation itself: relative classes with balanced ± counts remain balanced under either orientation. The interval and shift conclusions of §4 then apply. This is a genuine relative law rather than an unsupported absolute sign law.
+
+
+## Addendum: unrestricted rational-anchor signs and mixed split/nonsplit relative law
+
+The preceding restriction p≡−1 mod q is unnecessary. Ordinary-prime exclusion at selected physical rows only; no fixed-shift squarefree-infinitude claim.
+
+### 7. Exact identity for every p residue
+
+Let p≡1 mod4 and q≡3 mod4 be distinct odd primes with p>q. Put d=(q−1)/2, χ=(·/p), ψ=(·/q), S_v=sum_{1≤k≤v}χ(k), and a_j=floor(jp/q), 0≤j≤q. Set h=h(−qp), C_q(p)=sum_{j=1}^d a_j and D_q(p)=sum_{1≤j≤d,ψ(j)=−1} a_j. Then, with no p≡±1 modq restriction,
+h = 2 sum_{j=1}^d ψ(j) S_{a_j},
+λ_q(p):=prod_{j=1}^d χ(a_j!) = (−1)^((C_q(p)−h/2)/2+D_q(p)).
+The exponent is integral, because S_{a_j}≡a_j mod2 and ψ(j) is odd. In particular λ_q depends only on h mod8 and p mod4q: a_j mod4 is unchanged upon replacing p by p+4q. For p≡−1 modq this reduces exactly to §1 above. For p≡1 modq one obtains the earlier split product identity λ_q=(−1)^(h/4).
+
+Proof of first formula: write r=p modq nonzero. Group Dirichlet's class number weighted sum h=−(qp)^−1 sum_{b=1}^{qp} b χ(b)ψ(b) by b=x+tp, 1≤x<p, 0≤t<q. The coefficient of χ(x) is p B_r(u), where u=x modq and B_r(u)=sum_{t=0}^{q−1}t ψ(u+tr). Therefore h=−q^−1 sum_u B_r(u)T_u with T_u=sum_{1≤x<p,x≡u}χ(x).
+
+For k=0..q−1, multiplication by q gives a bijection between integers y with kp/q<y<(k+1)p/q and physical residues x=qy−kp in 1..p−1 with x≡−kr modq. The endpoint integer y=0 or p is excluded; χ(p)=0 makes summation to a_q=p harmless. Thus T_{−kr}=χ(q)(S_{a_{k+1}}−S_{a_k}). Also B_r(−kr)=ψ(r) B(k) where B(k)=sum_{t=0}^{q−1} t ψ(t−k), and χ(q)=ψ(r) by reciprocity since p≡1 mod4. Their signs cancel. The cyclic difference B(k+1)−B(k)=−q ψ(−k−1)=q ψ(k+1) follows by shifting t→t−1, the wrap subtracting q ψ(q−1−k). Telescoping with S_{a_0}=S_{a_q}=0 gives h=sum_{j=1}^{q−1}ψ(j)S_{a_j}. Reflection a_{q−j}=p−1−a_j, χ(−1)=1, zero total sum imply S_{a_{q−j}}=−S_{a_j}; ψ(q−j)=−ψ(j), yielding first formula.
+
+Second formula: direct factorial character exponent is (C_q−sum_j S_{a_j})/2. The difference sum_j S_{a_j}−h/2 equals 2 sum_{ψ(j)=−1}S_{a_j}. Reduce the latter summands modulo2 as a_j. Replacing subtraction by addition modulo2 proves the exact exponent and integrality.
+
+### 8. All-residue Gaussian sign selection
+
+Use Williams–Currie, *Class numbers and biquadratic reciprocity*, Canadian J. Math. 34 (1982), 969–988, theorem p970–971, https://people.math.carleton.ca/~williams/papers/pdf/122.pdf (primary scan previously checked). With Gaussian p=a²+b², a≡1 mod4, b even, actual b chosen by b≡a((p−1)/2)! modp, set σ=((a−bi)/(a+bi))^((q+1)/4) modq. The theorem (a) for (p/q)=1 says h≡0 or4 mod8 according as σ=1 or−1. For (p/q)=−1, theorem (b) says h≡2 or6 according to σ=±i with the switch determined by h(−q) mod4; q3 special as above. The theorem does NOT require any stronger congruence p≡±1 modq. Thus for nonsplit q, b flip negates λ_q by changing h by 4 modulo8; for split q, b flip leaves h and λ unchanged.
+
+Fix any nonzero norm residue ν modq. In the fiber z∈F_{q²}^× with Norm z=ν, σ=(bar z/z)^((q+1)/4)=z^((q²−1)/4) has square (ν/q), so the two possible signs ±1 (split) or ±i (nonsplit) each occur equally. Indeed on the norm-one group the power takes both ±1, as above. Norm ν fixes p modq and therefore the deterministic C_q,D_q offsets once p≡1 mod4. Changing σ toggles h by4 and λ_q by−1. Hence every fixed norm fiber contains exactly half of each provisional λ label for both split and nonsplit q. The q=3 cases can also be read directly from Williams–Currie Corollary 1: for norm1, a=0 or b=0 mod3, half each; for norm2, both nonzero and a=±b, half each.
+
+### 9. Uniform joint law with only Legendre conditions
+
+Let Q be an arbitrary set of primes q≡3 mod4 in [Y/2,Y] (or a fixed finite set), Y=o(log X), and choose a pattern ε_q∈{±1} for q∈Q. Write Q_s and Q_i for the split (ε=+1) and nonsplit (ε=−1) subsets. Let Z≥Y, Z=o(logX) (or Z≤δlogX for sufficiently small δ). Define the rational-prime population by:
+X<p≤2X, p≡1 mod8, χ_p(q)=ε_q for q∈Q, and χ_p(ℓ)=1 for every prime ℓ≤Z outside Q. NO requirement on p mod q beyond the Legendre signs.
+
+Then the joint label
+( (λ_q)_{q∈Q_s}, [(λ_q)_{q∈Q_i}] )
+where brackets identify the nonsplit vector up to simultaneous reversal, is asymptotically uniform for Z=o(log X), each of 2^|Q_s| · 2^{max(0,|Q_i|−1)} labels having its uniform frequency times (1+o(1)), uniformly. For Z≤δlogX frequencies are instead bounded above and below by absolute positive constants times uniform. Population has size ≫_epsilon X^{1−epsilon}. In particular almost every base prime when both sets grow has half plus, half minus among split absolute labels and half plus, half minus among nonsplit actual labels irrespective of b orientation. Each negative denominator supplies a pair of physical nonresidue anchors as before.
+
+Proof: Over K=Q(i) use the same ray modulus M=4 prod q and E'=K(sqrt ℓ: ℓ≤Z, ℓ notin Q) as above. CRT ray residues z have component1 mod4, and each component z_q allowed to range over ALL Norm ν with (ν/q)=ε_q. Every provisional λ_q has exactly the same number (q−1)(q+1)/4 of choices (half the norm fibers, half the elements per fiber), so every global provisional vector labels equally many ray classes (the only unit ≡1 mod4 is 1). All classes are compatible with trivial action on E': intersection with ray field contained in K(sqrt2), norm ≡1 mod8 makes action trivial there.
+
+The decisive uniformity improvement: for two allowed residues z,z', ratio z_q/z'_q has square norm in F_q, since both norm characters equal ε_q. Therefore the ratio is a square in F_{q²} (quadratic character equals quadratic character of norm). Choose square roots componentwise with component1 mod4; CRT root ray class is trivial on K(sqrt2), so has lift with trivial E' action. Hence all allowed Artin elements differ by squares in the full abelian compositum, and every real exceptional character equals same value on all of them. Conductor and degree estimates, uniform Thorner–Zaman dyadic relative error (and fixed-field Siegel input if needed) exactly as §§3,6 above. Equal class counts imply equal provisional label counts. Degree-two prime ideals negligible even per label (each count X^{1-o(1)}). Each rational p gives two conjugate ideals with provisional vectors equal on split labels and opposite on nonsplit labels; actual factorial chooses one of them. Thus the stated joint absolute/relative label is well-defined on rational p and has the uniform law. If Q_i empty the nonsplit part is absent; if |Q_i|=1 its relative part is trivial.
+
+### 10. Actual nonsplit windows without residue restrictions
+
+For a negative λ choose a_j with χ(a_j!)=−1 and its reflection a_{q−j}=p−1−a_j, both exact ordinary exclusions for every smooth c with product ε_q^{v_q(c)}=1 (other primes≤Z and −1 square). For a nonsplit denominator, step from a_j+t to a_j+t+1 satisfies q(a_j+t+1)≡q(t+1)−r_j modp, r_j=jp modq∈1..q−1. For |t|≤H with Z≥Y(H+1), signed numerator has abs≤Z, nonzero, q∤numerator. Only other nonsplit q' can disrupt expected alternating sign; for each q'≠q at most 2H/q'+1 exceptional t, so O(H/logY+Y/logY)=o(H) if Q contained in [Y/2,Y] and H≫Y/logY. Consecutive pairs except o(H) have opposite factorial signs. Hence nonresidue and residue counts each at least H−o(H) in the 2H+1 row window and reflection, implying half-window exclusions for each smooth-shift parity class. For split q no unconditional whole-window sign persistence if other nonsplit q' divide step numerators; only exact centers guaranteed here. Disjointness follows separation ≥1/Y² for the reduced fractions, with floors costing ≤1.
+
+### Numerical check
+Independent direct JS check over p<10000 prime p≡1 mod4, q∈{3,7,11,19,23,31,43,47,59,67,83,163}, q<p and ALL residues p modq: 7243 eligible pairs, zero failures of h=2sum ψS, integrality and exact factorial λ product. h was computed by reduced positive forms, factorial signs by modular factorial multiplication. Earlier checks verified Williams–Currie in nonsplit residue −1; the theorem's actual primary statement covers all residues by Legendre case, not just ±1. New law is structural exclusion of the specified prime and not generic p² owner rejection.
+
+
+Additional independent direct Williams–Currie all-residue consistency check on the same 7243 pairs: 3542 split, 3701 nonsplit, zero failures. This computed actual half-factorial oriented Gaussian a,b and finite-field σ, reduced-form h(-qp), and checked theorem(a)/(b) mod8 incl q=3 special. Separate code from the class-formula check. Full independent audit GREEN at 14:52 UTC.
