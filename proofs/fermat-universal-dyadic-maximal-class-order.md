@@ -1,6 +1,6 @@
 # Universal exact maximal-order dyadic prime class order for 2^(2k)+1
 
-AI-assisted research proof, 28 December 2026. Independently checked, including separate bounded finite certification. This replaces the size-restricted maximal transfer theorem by a universal result. No fixed-shift squarefree-infinitude theorem; still compatible with arbitrary low-size isolated owners. Actual quadratic kernel, not formal cofactor. No priority claim.
+AI-assisted research proof, 28 December 2026. Independently checked, including separate bounded finite certification. This is an alternative elementary LTE proof of the universal exact class-order theorem already proved in [Theorem 2 of the earlier uncentered Pell-kernel note](dyadic-uncentered-Pell-kernel-split-two-class.md). The upper-tail consequence is likewise already contained in that note; the contribution here is the alternative uniform proof and independently checkable bounded certificate. No fixed-shift squarefree-infinitude theorem; still compatible with arbitrary low-size isolated owners. Actual quadratic kernel, not formal cofactor. No priority claim.
 
 ## Theorem
 
@@ -8,7 +8,7 @@ For every integer k≥2 except k=5, write 2^(2k)+1=D y² with positive squarefre
 
 ## Unit and ideal
 
-Set x=2^k,s=y√D, ε=x+s. D>1 and D≡1 mod8, so O_K=Z[(1+√D)/2] and 2 splits. ε is a positive unit of norm−1 with trace 2x. It is the fundamental unit for every k≥2, as follows by the independent auditor's elementary trace argument.
+Set x=2^k,s=y√D, ε=x+s. D>1 and D≡1 mod8, so O_K=Z[(1+√D)/2] and 2 splits. ε is a positive unit of norm−1 with trace 2x. It is the fundamental unit for every k≥2, as follows by the following elementary trace argument.
 
 Suppose ε=η^r where η>1 is the fundamental unit. Norm forces r odd and Nη=−1. If r≥3, let t=Trη positive integer. For a variable t, the trace recurrence F_0=2,F_1=t,F_j=tF_(j−1)+F_(j−2) gives F_r(t)=t P_r(t²) for odd r; P_r has positive coefficients and constant term r (induction or binomial/Lucas trace formula). Thus t divides 2x; if t even, P_r(t²)>1 odd, impossible. If t odd then t=1, η=(1+√5)/2. Recurrence mod2 for F_j(1) has period3 (0,1,1), so even F_r(1) implies 3|r. Write r=3h, h odd. Then F_r(1)=F_h(1)(F_h(1)²+3), pure power2. If F_h even, the second factor is odd >1; if odd, the first must1. The latter gives F_r=4, k=1, excluded. Hence ε fundamental. Alternatively use the already published eventual fixed-S trace theorem if only the asymptotic statement is desired.
 
