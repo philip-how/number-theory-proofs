@@ -293,3 +293,83 @@ For an ordinary selected prime \(p_i\), lifting its tame contact residue permits
 all of whose positive exponents satisfy (11). This is a positive-density infinite progression (for the fixed finite bank); in particular no moving shift is used.
 
 To obtain a row-size estimate, let \(X\to\infty\), take precisely \(M_X=\lfloor a\log\log X\rfloor\) selected primes with a suitably small constant \(a>0\) (available from the preceding estimate), and assign depths bounded by a fixed \(H_0\). The period \(L\) is at most \(X^{(H_0+1)M_X}\). The residue class contains an integer \(n\) with \(1\le n\le L\). For any sufficiently large \(N\), take \(X=\exp(\log N/[D\log\log N])\) with a fixed \(D>2a(H_0+1)\). Then \(\log L\le (a(H_0+1)/D)\log N<\log N\) for all large \(N\), while \(M_X\gg_c\log\log N\). Thus some actual row with \(n\le N\) has the claimed many exact-depth distinct square owners, and the rows necessarily become unbounded as \(N\to\infty\) since no fixed nonzero integer can have unboundedly many prime divisors (the finitely many possible zero rows can be avoided by taking \(n\in[L,2L]\), still below \(N\) for large \(N\)). For even \(c\) apply the equivalent odd shift and add its fixed power-of-two exponent \(v\); this harmless constant does not change the estimates.
+
+
+## 11. Larger individual-sign density and an index-escape alternative
+
+This addendum strengthens §§8–9 (27 Dec 2026), not the qualitative every-sign conclusion. It uses the same radical-field GRH and Ogarko v2 (arXiv:2612.36233v2) inputs where specified. The earlier common bank supporting both signs of every even power is unchanged. The refinements apply to each individual fixed signed shift separately.
+
+### 11.1. Tame support of an individual negative even power
+
+Retain the notation and exact radical/entanglement model of §§2–5, 8 in the previous proof. Let b>1 be odd primitive, t its squarefree part, B_t=∏_{q|t}−q/(q³−q−1), with |B_t|≤3/23. Let D_odd=∏_{ℓ odd}(1−ℓ/(ℓ³−1)). For a target −b^h with h even, put H=v2(h)≥1. Continue retaining all odd-local contacts of b, with total mass D_odd. At p≡3,5 mod8 both signs are admitted automatically (mass1/2); p≡7 mod8 is omitted. At p≡1 mod8 write j=v2(p−1)≥3 and a=min(j,v2(x)), where the first radical phase x is uniformly even modulo 2^j. The target’s 2-primary phase is h y+2^(j−1), and contact means its divisibility by 2^a. As in §8, retain the earlier sufficient cases a<j and 2^(a−1)|y. With unbiased y these have total mass 37/56, of which only 1/28 is sensitive to y parity (it requires even y). Conditioning the odd contacts introduces parity bias B_t at these u≡1 mod8. Hence the previous lower bound is 37/56−(3/23)/28, which is exactly the earlier common-bank bound (5/8+20/(23·28)).
+
+For H=1, **also retain the previously omitted a=j** when y≡2^(j−2) mod2^(j−1). This congruence makes h y+2^(j−1) vanish modulo2^j because h/2 is odd. Its unbiased mass is
+  Σ_{j≥3}2^(−j)·2^(1−j)·2^(1−j)=1/112.
+The y parity is even, so the new full lower 2-primary mass is
+         37/56+1/112−(3/23)(1/28+1/112)
+       =75/112−15/2576.
+These additional primes can have odd order of 2 and need not support the positive sign. This is why the bound is for one fixed individual sign, not the previous common bank.
+
+For H≥2, instead also retain a=2<j with y odd; the target divisibility is automatic. Such pairs are disjoint from earlier retained cases. Their unbiased mass is Σ_{j≥3}2^(−j)·(1/4)·(1/2)=1/32. Together with the earlier a=2, y even case this exactly removes parity bias on that branch. The resulting lower bound
+        37/56+1/32−(3/23)(1/28−1/32)
+is larger than 75/112−15/2576. (It is not necessary to count every extra favorable case.) Thus uniformly for all even h the individual negative tame support has Haar mass at least D_odd·(75/112−15/2576).
+
+The existing GRH density transfer applies to these sufficient events as before: the finite odd-local and 2-primary cylinders are Chebotarev sets, high t_ℓ tails for each fixed ℓ are controlled by cyclotomic densities, and the Hooley GRH large-index prime tail removes failure at an odd ℓ outside the finite menu. Equivalently, the sufficient events are subsets of the joint tame-support event with previously established density equality, and one can use the nested finite approximations argument of §8. Naturality of the local models is unchanged.
+
+Primitive/sign-preserving targets (including odd powers) already have tame density >.54998 by §8. Positive even powers transfer from a positive primitive target; unit targets ±1 have the existing densities 1 and 17/24. Thus the worst uniform individual-sign case is bounded by the new negative-even estimate.
+
+For an exact bound, let P be the product of the 167 local factors over odd primes ≤1000. The same prior finite checker shows P>.80644. The previous telescoping tail gives D_odd>P·1999/2000 (since Σ_{n≥1001, n odd}1/(n²−1)=1/2000). Therefore
+             D_odd(75/112−15/2576) > .53506.
+A compact exact rational check:
+```
+from fractions import Fraction as Q
+from math import isqrt
+P=Q(1)
+ps=[p for p in range(3,1001,2) if all(p%d for d in range(3,isqrt(p)+1,2))]
+assert len(ps)==167
+for p in ps: P*=1-Q(p,p**3-1)
+assert P>Q(80644,100000)
+C=Q(75,112)-Q(15,2576)
+assert P*Q(1999,2000)*C>Q(53506,100000)
+assert Q(37,56)+Q(1,32)-Q(3,23)*(Q(1,28)-Q(1,32))>C
+assert Q(53506,100000)-Q(5254173511,10000000000)>Q(964,100000)
+```
+The v2 weighted upper Wieferich density <.5254173511 then improves the individual-sign ordinary-contact lower weighted density from the old guaranteed >.0032926489 to **>.00964**, under the same inputs. This is not an improvement of the common all-even both-sign bank.
+
+### 11.2. Improved compact-kernel conversion to lower natural density
+
+Use the previous §9 compact kernel F(t)=max(0,min(11t/12−1,t/3,1−t/12)), I=1728/385, max F=4/5. Its cited v2 Proposition 7.1 bound has R/I<.5254231; we keep this slightly weaker previously certified constant. For a fixed tame support T of density δ, the same weighted subtraction gives Σ_{p∈T\W}F(p/z)log p ≥ (δI−R−o(1))z.
+
+A simple geometric packing improves the conversion in (10) of the prior proof. Let r=27/5. For every finite J, choose z_j=floor(X/(12 r^j)) for j=0,…,J. All support lies below X. In the exact unrounded scales the aggregate kernel Σ_{j=0}^J F(12r^j p/X) is everywhere ≤4/5. Indeed the support ratio is 11, and r²>11, so at most two adjacent scales overlap. On their overlap write t=12r^j p/X∈[12/11,12/r]. Then rt>12/5 and t<12/5, hence F(rt)=1−rt/12. On t≤12/7 the sum F(t)+F(rt)=(11−r)t/12 is increasing, and on t≥12/7 it is 1+(4−r)t/12 decreasing. Its maximum is (11−r)/7=4/5. Away from overlap the same bound holds trivially. Rounding scales changes the sum by o(1) uniformly for p≤X at any fixed J, by Lipschitz continuity of F. Summing the lower weighted inequality over these scales therefore yields
+  liminf_{X→∞} #{p≤X:p∈T\W}/π(X)
+      ≥ (δI−R)/(12·(4/5)) · Σ_{j=0}^J r^(−j).
+Let J→∞ after the liminf to get the factor r/(r−1)=27/22 improvement. In particular, using the new uniform individual-sign δ>.53506 gives
+  (.53506−.5254231)(1728/385)/(12·(4/5))·27/22 > .0055.
+Thus every individual fixed signed shift has lower ordinary natural density of ordinary recurring square-contact primes >.0055 under the same named inputs (compared with >.0015 previously). Rounding of z to multiples if required by any stronger Ogarko v2 cutoff changes nothing at fixed J.
+
+Exact check: `assert (Q(53506,100000)-Q(5254231,10000000))*Q(1728,385)/Q(48,5)*Q(27,22)>Q(55,10000)`. This geometry alone also improves the earlier common bank conversion factor by 27/22.
+
+### 11.3. Index-escape alternative, assuming Ogarko but NOT GRH
+
+Define T_Y to be the ordinary base-2 primes p at which the residual index i_p=(p−1)/ord_p(2) has a prime factor ℓ>Y. Let w_X(S)=(1/log X)Σ_{p≤X,p∈S}(log p)/p. Suppose a fixed signed shift has finitely many ordinary tame contacts. Then for every fixed Y≥2,
+       liminf_{X→∞} w_X(T_Y) > .00964,
+       liminf_{X→∞} #{p≤X:p∈T_Y}/π(X) > .0055.
+(The weaker thresholds .0074 and .0045 are also immediate.) These conclusions need only the cited Ogarko v2 input, not GRH. They are quantitative necessary conditions on the residual-index distribution of ordinary primes if the directed fixed-shift obstruction were to fail.
+
+To prove this, for the relevant fixed target impose only the local membership conditions for odd ℓ≤Y, together with the full 2-primary event used in §11.1 (for primitive/sign-preserving targets use their direct-sign primary conditions). The resulting finite-primary set S_Y has actual natural density without GRH. For fixed Y, truncate each t_ℓ at depth K, reject t_ℓ≥K, and apply Chebotarev to the finite radical compositum from §§2–5 of the previous proof; the measure and prime density of discarded tails are at most a sum of 1/φ(ℓ^K) over finitely many ℓ≤Y, tending to zero. Thus Chebotarev gives natural density equal to this finite-primary Haar volume. It is at least the full infinite Haar mass already bounded algebraically, hence >.53506. No analytic equality for the infinite odd-local intersection is invoked.
+
+Intersect S_Y with ordinary primes. The weighted union bound of §11.1 and the compact-kernel argument of §11.2 apply unconditionally to S_Y's actual density, yielding the two lower bounds above. Every p in this intersection not being an actual contact must fail an omitted odd-local membership condition at some ℓ>Y: the sufficient 2-primary event and all retained small conditions were genuine sufficiency for the chosen target when no other local failure occurs, including transfer from signed primitive root or odd-part primitive root. Failure entails ℓ|i_p, since if <2> is full in that primary component there is no membership restriction. Thus every such p belongs to T_Y. Deleting finitely many actual ordinary contacts does not change either density. This proves the necessity.
+
+Conversely, if for one finite Y one of the above liminf bounds fails, then every fixed signed shift has infinitely many distinct ordinary contacts, hence exact recurring square divisibility at those primes. If for one Y the corresponding limsup is strictly below threshold, ordinary contacts for every fixed shift have positive lower density of that kind, by the same difference of counts. GRH is sufficient because Hooley's tail tends to zero, but this criterion is much weaker: merely exclude a persistent weighted mass >.00964 (or natural mass >.0055) of ordinary primes carrying an arbitrarily large prime factor of their residual index. It remains unproved here that such escape cannot occur.
+
+For b=±1 the ordinary contacts already have the unconditional-with-Ogarko density in the prior proof, so they cannot be the hypothetical counterexample. Fixed even shifts are transferred to odd ones by removing their fixed power of2 as previously.
+
+No conclusion of fixed-shift squarefree infinitude follows. This addendum improves the previous ordinary recurrence lower bounds for individual signs and isolates a precise weaker analytic alternative to full GRH.
+
+### 11.4. Weak index-tail criterion also recovers the common actual-row bank theorem of prior §10
+
+Assume the Ogarko v2 input, and suppose for some finite Y≥2 either limsup w_X(T_Y)<.00964 or limsup π_{T_Y}(X)/π(X)<.0055. Then all conclusions of prior §10 about common actual rows with arbitrarily many individually specified ordinary square owners, including ≫loglog N maximum exact-depth multiplicity for n≤N, hold for each individual fixed sign WITHOUT the prior GRH assumptions. The new proof removes both the GRH tame-density input and the separate GRH bounded-index-distribution theorem under this weaker tail hypothesis.
+
+Indeed, take the finite-primary ordinary set S_Y from §11.3 and remove T_Y. Every remaining p is an actual ordinary tame contact (the omitted local restrictions cannot fail), and the appropriate lower density is positive by the strict gap in the assumed limsup. Its residual index has no prime factor exceeding Y. For each ℓ≤Y, if v_ℓ(i_p)≥K then p≡1 modℓ^K. The union of these finitely many congruence sets has upper natural density at most Σ_{ℓ≤Y}1/φ(ℓ^K), tending to zero as K grows; the same holds for upper weighted density by PNT in the fixed progressions. Choosing K sufficiently large and removing their union leaves positive lower density of the original chosen kind, with all indices uniformly bounded by B=∏_{ℓ≤Y}ℓ^{K−1}. Thus no global Artin index-distribution input is needed.
+
+The remaining argument is exactly the elementary random-anchor and edge deletion proof of prior §10, with its BT harmonic progression estimate. Its only density use is a positive lower harmonic prime mass Σ_{p≤X}1/p≫loglog X on the bounded-index set. Lower natural density implies that by partial summation; so does lower weighted density: writing A(X)=Σ_{p≤X}(log p)/p, if A(X)≥η log X for all sufficiently large X, then partial summation against 1/log p gives Σ_{p≤X}1/p=A(X)/log X+∫_{p0}^X A(t)/(t(log t)^2)dt+O(1)≥η loglog X−O(1). Since 1/d_p≥1/p, expected hits are ≫loglog X. Formula (14) in prior §10 uses only bounded index, and its edge cost O(B²(1+loglog X)/sqrt(P0)) allows the same sufficiently large fixed cutoff P0 and deletion. The CRT lift and period-size calculation then give all exact-depth and common-row conclusions of prior §10 unchanged. This applies also to weighted tail control alone. A liminf-only tail criterion does not by itself guarantee the harmonic lower bound, so this strengthening requires the stated strict limsup gap.
