@@ -129,6 +129,16 @@ for q in range(2, 13):
 
 Consequently one may use q=min(12, floor((e+1)/2)) for all e≥3. The stronger universal bound for every admissible q would follow from nonvanishing in the remaining cases; it is not asserted here.
 
+## 7. Unconditional Hankel orders growing with depth
+
+The following exact valuation proofs allow q to grow substantially with the fixed depth e, rather than being bounded by 12. Use the normalized coefficients b_t of Section 6, with s in this section denoting an index, not the denominator of the rational residue. The limits in m remain for each fixed e.
+
+1. Prime pole: take odd P with 2e/3<P<e, s=e−P≥1, q=s+1. Since 2s<P, P divides e−t iff t=s, and denominators t!2^t are P-units. At t=s numerator factors 2e−1−2i reduce to 2s−1−2i for i=0..s−1, nonzero mod P. Hence v_P(b_s)=−1 and others≥0. Anti-diagonal term unique valuation −q, determinant nonzero. By PNT one may take P=(2/3+o(1))e above 2e/3, q∼e/3; asymptotic coefficient 2e+2−(9/2+o(1))/e². 
+
+2. Binary pivot: Q=2^k≤e<2Q, s=e−Q≥1, q=s+1. Since s<Q, 2s≤e−1. v₂(b_t)=v₂(e)−2t+popcount(t)−v₂(e−t), from odd numerator factors and Legendre formula. For t=s reduced weight F(s)=popcount(s)−k. For t≠s put δ=t−s, |δ|≤s<Q, v=v₂(δ)=v₂(e−t)<k. t and s have same lower v binary digits. Thus popcount(t)≥popcount(s mod2^v), and popcount(s)≤popcount(s mod2^v)+k−v. F(t)≥F(s), with equality only if t=s mod2^v≤s (and high bits of s all1), so strict if t>s. All permutation terms have Σ t=q s; any nonanti term includes t>s, so unique minimal 2-adic valuation. H_q nonzero, particularly q=(e+1)/2 for e=2Q−1. 
+
+3. Sparse prime pivot: for odd prime P≥5 with 3e/5<P<2e/3, s=e−P, q=s+1, then (P+1)/2≤s<2P/3, 2s<2P. Define i0=s−(P+1)/2≥0. In binomial numerator odd factors 2e−1−2i (i=0..t−1), only P multiples 3P at i=i0 and P at i=i0+P, both valuation1. t! contributes v_P=1 iff t≥P, e−t denominator P iff t=s. Hence all b_t P-integral and their reductions nonzero only for t≤i0, t=s (unit), or P≤t≤P+i0. Reverse columns j'=s−j. A nonidentity permutation edge with nonzero entry then either displaces j'−i≥(P+1)/2 from low t, or i−j'∈[P−s,(P−1)/2] from high t. In a nontrivial permutation cycle two consecutive positive displacements impossible since s<P, two consecutive negative displacements impossible since 2(P−s)>s (s<2P/3). Thus alternate, equal counts, but positive magnitudes strictly greater than negatives; contradiction sum zero. Only identity term survives mod P, determinant unit.  PNT take P=(3/5+o(1))e above 3e/5, q∼2e/5, q(e−q+1)∼6e²/25, liminf≥2e+2−(25/6+o(1))/e². This improves fixed q=12 for large e, unconditional. This is still a deep fixed-residue obstruction.
+
 ## Scope
 
 These are unconditional fixed-depth, fixed-rational-residue results on actual divisors. The new congruences have bounded denominators even when r is negative and a,b,r,s share factors. The earlier additive admission gives ineffectivity of the overall threshold; no unproved hypothesis is used. No moving residues or growing e claim at these stronger coefficients; no generic squarefree-infinitude consequence.
