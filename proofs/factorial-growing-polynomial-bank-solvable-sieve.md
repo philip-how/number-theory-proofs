@@ -12,7 +12,7 @@ Consider actual n,p with X≤n≤2X, n<p≤exp(σ log² n), p^h|F+s, and T=(F+s)
 then the number of such actual rows is O(X^{1−ε}) for some fixed ε>0. Uniform growth r=(κ+o(1))log X (coprime to fixed h for large r) and summing ≤O(log X) r choices harmless. No restriction to monic polynomials or split representations in regime ii. This is explicit superpolynomial owner exclusion for small banks of structured cofactor polynomial values, solvable group only.
 
 ## 1. Actual Galois constraint
-Actual p-adic Newton argument works nonmonic: constant p^hP(0)−s p-unit; all nonconstant coefficients divisible by p^h; leading coefficient p-valuation exactly h since p∤lc(P). Single slope −h/r gives irreducible degree r, completely ramified at p, so actual solvable group embeds in AGL(1,r). Root cover \(p^hP(a)−s=F\) for every auxiliary ℓ≤X excludes translation r-cycle.
+Actual p-adic Newton argument works nonmonic: constant p^hP(0)−s p-unit; all nonconstant coefficients divisible by p^h; leading coefficient p-valuation exactly h since p∤lc(P). The single Newton segment has slope +h/r (root valuation −h/r), gives irreducible degree r, completely ramified at p, so actual solvable group embeds in AGL(1,r). Root cover \(p^hP(a)−s=F\) for every auxiliary ℓ≤X excludes translation r-cycle.
 
 
 Every separable reduction of the actual polynomial at an auxiliary prime ℓ≤X possesses a root, since n!/c is divisible by ℓ for all sufficiently large n. Its Frobenius permutation belongs to the rational Galois group. A solvable transitive group of prime degree is conjugate to a subgroup of AGL(1,r); the root-bearing cycle types are the identity and (1,d^m), d>1 dividing r−1, m=(r−1)/d. The translation r-cycle has no fixed point.
