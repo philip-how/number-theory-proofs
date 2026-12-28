@@ -94,3 +94,26 @@ In the Padé nonzero step, clearing U(κX),V(κX) denominators via r powers give
 ## Scope
 
 All claims are unconditional: elementary effective fixed-depth coefficient, ineffective fixed-parameter additive gain, and moving-subheight asymptotic coefficient. The generalized conductor and polynomial denominator estimates are exact p-adic valuations; no ordinary-prime, prime-power base, moving-field Subspace theorem, ABC, or GRH condition. The result does not control arbitrary residues, arbitrary growing e, or squarefreeness infinitude of a fixed shift.
+
+## 7. Unconditional linear refinement of the 2e+1 fixed-radix Padé slope
+
+This section strengthens the fixed-depth, fixed-rational-residue theorem above. Keep all of its assumptions and notation: fixed integers e≥2,b≥2,a≥1,s≥1,r≠0, shift ε=±1, sD=kX+r, X=b^m, D^e|(b^n+εa)>0. Then unconditionally
+                      liminf_{m→∞} n/m ≥2e+1+1/(e+1).
+The threshold is ineffective because the proof uses the already established unconditional additive gap, not because of any external hypothesis.
+
+Choose J>e+2 in the finite first-truncation partition, and write Q0=R_j(κX)+B X^j, κ=k/r. For 2≤j≤e, apply the exact Padé size inequality (4) one more time with l=e−j+1≤e−1. Its admission n≥(j+2l+1)m=(2e−j+3)m follows for sufficiently large m from the unconditional additive gap n−(2e+1)m→∞. The two size exponents are
+ e+j+e(e−j+2)/(e+1)=2e+1+(j−1)/(e+1),
+ e+j+l+1+(e−l)/j=2e+3−1/j.
+Both are at least the desired slope. For e<j<J, monotonicity of j+e/j on j≥e+1 gives the baseline lower slope ≥2e+1+e/(e+1). The j=J branch is still stronger. This leaves j=1.
+
+Suppose for fixed 0<δ<1/(e+1) there are infinitely many j=1 hits with n≤(2e+1+δ)m. By the partition k≥cX; the established lower N≥c k^e X^{e+1} and upper N≪X^{2e+1+δ} give
+ k≤C X^{1+δ/e},   |Q0|≤C X^{1+δ}.
+Exact inverse carries modulo X and X² give Q0=1+B X and B=b_1 k/r+A X, b_1=−e, with A,B in fixed-denominator rational lattices. (Admission n≥2m is immediate from the previous bound.) Therefore |B|≤(|Q0|+1)/X≪X^δ, and |A|≤(|B|+e k/|r|)/X≪X^{δ/e}, using δ<1. Solving gives
+ k=λ1 X+μ1, λ1=−r A/b_1, μ1=r B/b_1,
+with rational coefficients of fixed bounded denominators and magnitudes O(X^δ). In particular λ1≠0 for large X since k≥cX and μ1=O(X^δ)=o(X).
+
+Set h=n−(2e+1)m. Prior effective bound gives h≥−O(1), and hypothesis h≤δm. The exact integer equality, normalized, is
+ [1+(λ1 X+μ1)X/r]^e (1+B X)=1+ε b^h X^(2e+1)/a.
+The left polynomial has degree at most 2e+1; all coefficients have uniformly bounded denominators and magnitudes O(X^{(e+1)δ}) because λ1,μ1,B=O(X^δ) and e fixed. Right coefficients have fixed bounded denominators (h bounded below) and magnitudes O(X^δ). Hence every coefficient of the difference is o(X) on a fixed rational denominator lattice. A nonzero difference polynomial of this fixed degree cannot vanish at X for large X: its highest nonzero coefficient is ≥1/C in absolute value, and all lower terms together are o of its leading monomial magnitude. Thus the exact equality must hold formally in the polynomial variable, row by row. The polynomial 1+(λ1 T+μ1)T/r is nonconstant, and its e-th power cannot divide the squarefree binomial 1+ε b^h T^(2e+1)/a in characteristic zero, e≥2. Contradiction.
+
+All partition branches excluded for any fixed δ<1/(e+1); this proves the liminf. For e=2 the slope is 5+1/3 (still not competitive with special integral-residue square bounds), for e=3 it is 7.25, for e=4 it is 9.2. The result is unconditional for fixed parameters only; with moving subheight r,s the preceding effective-asymptotic coefficient 2e+1 remains the proved statement.
