@@ -103,3 +103,24 @@ t Σ_{z≠ω(2)} δ_z ≤ Σ_{χ≠ω^{p−2}, χ odd} v_p(T_χ/p)=v_p(h_p^−),
 since the excluded special summand is exactly −1 and the whole sum is v_p(h_p^−)−1. These inequalities prove the first two statements of (7), with E the finite index [J':K']; each exponent of E is nonnegative and its t-fold multiple is bounded by the corresponding class-number exponent. The global indices satisfy [R':K']=[R':I'][I':K']=[R':J'][J':K'] and [R':J']=A_S by X=2 evaluation, giving the last equality. The kernel of R'/I'→R'/(I'+J') is (I'+J')/I'≅J'/K'. Its target is Z/(A_S/p) by the exact rational evaluation (5), giving (8).
 
 The class-number product and full group-ring determinant are classical, as credited in §6. The new adaptation here is the t-fold control of the rectangular row-ideal correction factor and the exact local-to-global comparison with the actual A/p cofactor. It does not assert a new class number formula, nor a generic owner exclusion.
+
+Independent exact §7 finite checker `2026-12-28-fermat-0357-global-sign-smith-check.py` uses SymPy integer Smith normal form for the compressed sign matrix and Bareiss integer determinant for the full square sign matrix, derives h^- from the classical determinant product and verifies E^t|h^-. All 12 samples p=3,5,11,13,17,19,29,37,59,67,109,157 passed. Illustrative output: p37,t1, E=37=h^-; p59,t1,E=41241=h^-; p109,t3,E=1,h^-=161784800122409; p157,t3,E=1,h^-=56234327700401832767069245. This checks the exact localized index formula by independent integer operations, without using character sums or q-adic Smith decomposition.
+
+
+## 8. Stronger localization: include coindex primes and every actual native companion
+
+The statement of §7 remains true with S the much smaller set of rational primes dividing 2d, and R'=R[1/(2d)] instead. In particular if q is any actual native companion of the same rank d=2N, then q≡1 mod d, so q∉S even when q divides t=(p−1)/d. This removes the earlier unnecessary exclusion of primes dividing the owner coindex.
+
+**Proof of the stronger localization.** Fix rational q∤2d. The characters of H=<2> of order d already take values in the finite unramified extension of Q_q containing μ_d. Work there, with valuation v_q(q)=1. Partition all rows x into the t cosets C=xH of this subgroup. For odd H-character λ at generator 2 (λ^N=−1), define the partial coset sums
+T_{C,λ}=Σ_{j=0}^{d−1}r(2^j x)λ^j,
+F_{C,λ}=Σ_{j=0}^{d−1}s(2^j x)λ^j.
+Changing the chosen coset representative multiplies them by a root of unity, which does not affect valuations. Fourier-transform the d rows within EACH coset independently; this is invertible because q∤d. All even modes vanish, and the row for λ has entries λ^{−j}F_{C,λ} at column j in the original ordering. After reversing columns and the same unit Vandermonde evaluation, its component is X=λ^{−1}. Direct telescoping of r(2^{j+1}x)=2r(2^j x)−p b(2^j x) yields exactly
+F_{C,λ}=−2(2−λ^{−1})T_{C,λ}/p.
+Thus putting z=λ^{−1} and δ_z=min_C v_q(T_{C,λ}/p), the component exponent of I_q is
+v_q(2−z)+δ_z.                                        (10)
+
+Now extend further, if necessary by a RAMIFIED extension containing μ_{p−1}, to evaluate full characters χ extending λ. There is no claim of invertible full Fourier transform at q|t. Rather,
+T_χ/p=Σ_C χ(x) T_{C,λ}/p
+and every χ(x) is a unit, so v_q(T_χ/p)≥δ_z for each of the t extensions. Valuations retain normalization v_q(q)=1 in the further extension, even if fractional values appear. Summing gives t δ_z≤Σ_{χ(2)=λ} v_q(T_χ/p). The classical full character product still gives Σ_all odd χ v_q(T_χ/p)=v_q(h_p^−) for q≠p (q odd), and v_p(h_p^−)−1 for q=p. It also ensures at least one partial coefficient in each component is nonzero; otherwise every full T_χ in that mode vanishes, contradicting that product.
+
+For q≠p all partial T/p are q-integral, so I_q⊂J_q by (10) and t v_q[J_q:I_q]≤v_q(h_p^−), exactly as in §7. For q=p, modulo p each r(2^j x)≡2^j x. Thus in the special mode λ=ω(2)^{−1}, T_{C,λ}≡d x modp is a unit in EVERY coset, giving δ_z=−1 for z=ω(2). In other modes the geometric sum vanishes modp and δ_z≥0. The sole full character with T_χ/p valuation −1 is χ=ω^{p−2}; excluding it leaves total v_p(h_p^−), bounding t time
