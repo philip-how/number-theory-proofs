@@ -52,3 +52,18 @@ Earlier reciprocal shifted-power results already give the r^(3/2) cutoff for pri
 The prior [reciprocal prime-row cutoff](cross-base-reciprocal-prime-row-cutoff.md), §35, already treats all ordinary reciprocal prime factors with r|d_b and the R^(3/2) count; no novelty claim for a j=1 prime-row restatement. The prior [prime-exponent reduced-square banks](prime-exponent-reduced-square-banks.md) give fixed recurring reduced phases and ordinary/native matching, not the all-integer nonreduced rank density screen. The present theorem uses arbitrary integer exponents, exact target-order divisor weighting, and dyadic summation to give a simultaneous density-one exclusion over all large h with rough or smooth components and arbitrary owner prime heights. No novelty is asserted for the underlying prime inventory or elementary divisor sums.
 
 The residual reduced contact case h small (especially h=1) is entirely untouched. Also larger q exceeding the threshold survive. In particular eventual nonsquarefreeness could still be maintained by one reduced full-phase ordinary or native square prime per row. No fixed shift is shown squarefree infinitely often.
+
+
+## 6. Uniform weak-L² bound (stronger, and directly implies density theorem)
+
+For each actual contact (t,q) with h≥2 define R(t,q)=h^(3/2) sqrt(log h)/(q−1), and set R=0 when h=1. Then for every real A≥1 and T≥1,
+  #{(t,q):1≤t≤T, actual tame contact, h≥2, R(t,q)≥A} ≪_b T/A².
+This counts actual exponent-prime PAIRS, including multiplicities across a row, not just exceptional exponents. The bound holds also restricted to any prime-power depth.
+
+Proof: R≥A implies k≤sqrt(h log h)/A. Since m|k and q|W_m, the fixed-target numerator bound gives m≥c_b log q≥c_b log h (q>h). Hence h/log h≥c_b² A², which in particular gives h≥c′_b A² log(2A) (first h≳A², then log h≳log(2A), absorbing bounded A). On a dyadic band h~H, take K≪sqrt(H log H)/A, so §2 gives O_b(T sqrt(log H/H)/A+H/A²) pairs. Only bands with H≳_b A² log(2A) can occur. The dyadic tail Σ sqrt(log H/H) over this range is O_b(1/A), from its geometric decay and the value at the lower limit; Σ_{H≤T} H≤2T. Summing proves the uniform bound. If no H falls in range, the count is zero. This proof applies for all A≥1 without any asymptotic dependence of constants on A,T.
+
+Define M_t=max over actual primes q of R(t,q), with max empty=0. This is well-defined for the shifted integer family (for any rational t-row not identically equal to b; if g^t=b as an exact rational equality at a fixed exceptional t, there are infinitely many tame contacts but only finitely many satisfy R≥A because h≤t and q−1≤t^(3/2)sqrt(log t)/A, and R→0 as q→∞; therefore the maximum is well-defined). Then uniformly T,
+  (1/T) Σ_{1≤t≤T} M_t^p ≪_{b,p} 1   for every 0<p<2,
+by integrating the tail using min(1,C_b/A²) for the fraction M_t≥A. For each p<2 the corresponding sum over all actual (t,q) with R≥1 is also O_{b,p}(T), including multiplicity. No moment statement for the sum over contacts with arbitrarily small R is asserted.
+
+Taking A=inf_{h≥H0(T)} f(h)→∞ proves a particularly simple quantitative version of §3: exceptional exponent-prime pairs ≤O_b(T/A²), for the original inequality using q rather than q−1 since q≤h^(3/2)sqrt(log h)/f(h) implies R>f(h). This improves the prior bound by using feasibility at the smallest dyadic bands. The additional statement is the uniform weak-L² bound for nonreduced rank versus actual prime height, not any new claim for the reduced h=1 branch.
