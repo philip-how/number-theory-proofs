@@ -67,6 +67,8 @@ For 1<=B<=N^(1/3), choose h dyadic near (BN)^(1/4), <=N. Build universal G_h(X,Y
 
 Total ordinary hit rows across all groups t<=min(N,O(B N^(2/3))), since each row belongs at most one group; for B<=N^(1/3), B N^(2/3)<=(BN)^(3/4). At every level ≤t flagged (block,group) pairs, disjoint blocks within group. Split these only, compute exact right start factorial by monic univariate P_s evaluation modulo p^e; repeated starts across groups may deduplicate or keep duplicates, both bounds hold. One universal G_s per level, tested at all <=2t child pairs. At leaves lookup -f_a modp^e among original exact target residues (and indexes if requested), discarding all ordinary-only hits and handling multiple exact residues sharing one ordinary group. Tail direct via sorted lookup. For B>N^(1/3), direct N-row scan better. B=0 returns empty. Input duplicates and repeated output indices accounted separately, no assumption shifts distinct modp.
 
+The [batched reference checker](../checks/factorial-sublinear-census-batch-reference.js) matched 1,162,026 brute row-target comparisons in 570 runs, with 136,098 exact encoded block tests and 124 target-indexed outputs. It tests shared ordinary groups, duplicates and p-divisible targets; it does not benchmark the KU backend.
+
 ### 3. Optional marked-block sparse-hit shortcut (same worst-case exponent)
 
 Track G_h(X,Y;U,V)=prod_{j<h}(Y P_j(X)+c+U+jV), truncated at total U,V degree <=4 (15 coefficient slots). Product-tree construction constant-factor extension, evaluate marked coefficients modp in flagged blocks. Polynomial f(X+j) can replace c.
