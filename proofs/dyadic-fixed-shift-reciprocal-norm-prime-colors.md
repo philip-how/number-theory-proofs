@@ -156,3 +156,85 @@ This construction can be repeated outside all previous witnesses; hence one obta
 For a bounded original contact from either color, the reciprocal depth in A_t or B_t equals s_b by §5, because their b-exponents m and 2m are prime to these odd primes. Thus both witnesses have bounded odd depth if they lie outside the unbounded source set. They occur at these exact odd depths at every contact original exponent, including the simultaneous signed rows. In particular, under eventual squarefreeness of either original sign, both are exact-once base-2 Wieferich contacts, because colors 3 and 5 have -1 in <2> and their boundedness criterion is the same for either sign.
 
 This last conclusion is a necessary structural condition, not a proof of ordinary or square-depth recurrence. In the unbounded case this CRT argument only synchronizes tame contacts; it does not assert that arbitrary prime-power contact lifts at the two primes remain simultaneously compatible.
+
+
+## Addendum: Gaussian quartic refinement for square rational shifts
+
+### 1. Statement
+
+Let b=u/v be a positive rational square, with u,v coprime positive odd integers. Fix m=2^j with j≥3. There are infinitely many distinct primes p satisfying
+
+    p≡17 (mod 32),    (2/p)=1,    2^((p−1)/4)≡−1 (mod p),
+
+which are actual contact primes of BOTH numerator families 2^n v±u. In fact, for every finite exclusion set and a suitable explicit progression of coefficient exponents a≡4 mod8, every sufficiently large member gives a new prime of this type to odd valuation in the actual norm
+
+    M_a = u^m+2^a v^m.
+
+At such primes ord_p(2) has 2-primary part exactly 8. These are tame contact and odd reciprocal depth conclusions, not ordinary-prime conclusions.
+
+### 2. Gaussian quartic character and norm parity
+
+Use the standard quartic residue symbol over Z[i], taking values in the fourth roots of unity at prime ideals of odd norm. An odd Gaussian integer x+iy with x odd and y even is primary if x+y≡1 mod4; it can be made primary by a sign. The supplementary laws are
+
+    (i/(x+iy))_4 = i^((1−x)/2),
+    ((1+i)/(x+iy))_4 = i^((x−y−1−y²)/4)
+
+for a primary element. These are the classical laws, for example stated in Gao and Zhao, [Moments of central values of quartic Dirichlet L-functions](https://arxiv.org/abs/2102.02373), equation (2.2). Since 2=i³(1+i)², their combination gives
+
+    (2/(x+iy))_4 = i^(−y/2).                 (1)
+
+Indeed the combined exponent is (2−2x−y−y²)/2, differing from −y/2 by 1−x−y²/2, which is a multiple of 4 since 1−x≡y mod4 and y=2k gives y²/2=2k²≡2k mod4. The symbol on a composite odd denominator is multiplicative over its Gaussian prime factors; (1) also follows from the prime formulas since on multiplication of primary elements the imaginary coordinate is additive modulo 8.
+
+Restrict a≡4 mod8 with a positive. The Gaussian integer
+
+    beta_a = u^(m/2) + i 2^(a/2) v^(m/2)
+
+has norm M_a and is primary up to sign. Because a is divisible by 4 and m by 4, M_a is the sum of two coprime fourth powers. Every prime dividing M_a is odd, prime to 2uv, and congruent to 1 modulo 8: over F_p the ratio of the two fourth-power bases has fourth power −1 and hence order 8. In particular every prime divisor splits in Z[i].
+
+For such p, the two conjugate Gaussian primes over p cannot both divide beta_a. Otherwise their product p would divide both its real and imaginary coordinates, contrary to coprimality. Its valuation at the unique selected Gaussian prime equals the rational valuation v_p(M_a). At either Gaussian prime over p, the quartic symbol of 2 has value +1 or −1 because p≡1 mod8 gives (2/p)=1. Its value −1 is equivalent to 2^((p−1)/4)≡−1 mod p, independent of conjugation. Thus (1) reads
+
+    (2/beta_a)_4 = (−1)^(sum_{p|M_a, 2 nonquartic mod p} v_p(M_a)),
+
+where primary normalization of beta_a is understood.
+
+At a=4 its imaginary coordinate is 4v^(m/2)≡4 mod8, up to the harmless primary sign, hence (1) is −1. At every larger a≡4 mod8 the imaginary coordinate is divisible by 8, so (1) is +1. Therefore the total valuation at the nonquartic-2 primes is odd at the anchor a=4 and even at all later exponents in this progression.
+
+### 3. All the indicated nonquartic primes are actual contact primes of the specified color
+
+Fix any prime p|M_a with nontrivial quartic symbol. Write t=v_2(p−1) and d=v_2(ord_p 2). Since p≡1 mod8, t≥3. The condition 2^((p−1)/4)=−1 gives d=t−1≥2 exactly: the exponent (p−1)/4 has 2-adic valuation t−2, and Euler's fourth-power character is precisely of order 2 here.
+
+The actual root equation is
+
+    b^m = −2^a  (mod p).
+
+Since b is a rational square, its order's 2-primary part is at most 2^(t−1)=2^d. Also its odd-order component belongs to <2>, because b^m belongs to that subgroup and raising to m is invertible on the odd part of the quotient F_p^×/<2>. The 2-primary component belongs to <2> since that cyclic subgroup contains every element whose 2-primary order divides 2^d. Hence b∈<2>. This subgroup contains −1 since d≥2; therefore both signs of b are in <2>, and p is an actual contact prime of both original families.
+
+It remains to identify d exactly. Let f=v_2(ord_p b); we know f≤d. The left side b^m of the actual equation has 2-primary order exponent max(f−j,0)≤max(d−3,0). On the right side v_2(a)=2.
+* If d≤2, 2^a has odd order, so −2^a has 2-primary order exponent 1. The left side has exponent 0, impossible.
+* If d=3, 2^a has 2-primary order exponent 1, so multiplication by −1 cancels that order-2 component. This case is compatible.
+* If d≥4, 2^a has 2-primary order exponent d−2≥2, preserved when multiplied by −1. This exceeds the upper bound d−3 for the left side, impossible.
+
+Thus d=3, t=d+1=4, which means p≡17 mod32 and ord_p(2) has 2-primary part exactly 8, as asserted.
+
+### 4. Finite-set deletion and exact depths
+
+Given any finite exclusion F, retain just primes of the specified type (p≡17 mod32 and 2 nonquartic modulo p). Enlarge it to S by adjoining all the nonquartic-2 prime factors of M_4; the preceding section proves these are of the specified type. Put
+
+    h_p=v_p(M_4)+1,    P=lcm(8, ord_{p^{h_p}}(2) : p in S).
+
+For every a=4+kP with k≥1, we have a≡4 mod8 and
+
+    v_p(M_a)=v_p(M_4)  for every p in S,
+
+by the congruence 2^a≡2^4 modulo p^{h_p}. The frozen valuation sum over S is odd, while the Gaussian norm parity argument gives an even total nonquartic-2 valuation sum for M_a. Therefore at least one such prime outside S occurs to odd depth. Its actual source and its exact dyadic order were proved in the actual-order argument.
+
+The same effective order cutoff as in the earlier reciprocal theorem applies if desired: take F to consist exactly of all primes of the specified type with ord_p(2)≤R, with no additional exclusions. Let L_R=lcm(1,...,floor R) and M=M_4. Using ord_{p^h}(2)|ord_p(2) p^(h−1) gives P≤8M²L_R. Additional fixed excluded primes not dividing M can be handled by multiplying this bound by the lcm of their tame orders. Thus an odd-depth witness of tame order >R occurs by coefficient exponent a=4+P, in particular with log log p=O_{b,m}(R).
+
+For p prime to uv let s_b=v_p(b^{p−1}−1) and s_2=v_p(2^{p−1}−1), with infinity allowed at b=1. If the original contact is bounded (s_b<s_2), then its exact depth is s_b, and so is the reciprocal depth in M_a. Indeed m is prime to p, and the difference (b^m)^{p−1}−(−2^a)^{p−1} has exact depth s_b by LTE, since the first term minus 1 has depth s_b and the second minus 1 has depth at least s_2. The quotient by b^m+2^a is a p-adic unit at the tame contact by the unit derivative of X^(p−1). Multiplying back by v^m preserves the depth.
+
+Consequently infinitely many of the indicated primes are either unbounded original contacts or bounded contacts of odd depth. If either signed original family has only finitely many unbounded contact primes, infinitely many are base-2 Wieferich primes of this more specific residue class and bounded odd depth for both signs. If either family is eventually squarefree they are all exact-once for both signs. If only finitely many ordinary contacts occur, the infinitude of actual contact primes likewise forces infinitely many Wieferich contacts here, with no depth assertion.
+
+### Scope and limitation
+
+The quartic norm argument forces actual prime membership and odd valuations, not the occurrence of any non-Wieferich prime. At bounded contacts of depth one, the first Fermat quotient of b is nonzero while that of 2 is zero, fully consistent with the local root equation and the Gaussian reciprocity calculation. No known bound on the number of such Wieferich primes in this residue class is invoked; in particular their infinitude is not contradicted here. This note neither proves fixed-shift squarefree infinitude nor rules out eventual squarefreeness unconditionally.
+
