@@ -1,0 +1,73 @@
+# Power-saving bound for actual factorial tame/wild points on bounded-degree algebraic curves
+
+28 December 2026. For p prime let F(n)=n! modp, H(n)=q_p(n!) modp, 0≤n<p. This is an actual joint distribution statement, not a singleton exclusion.
+
+**Theorem.** Fix D≥1. Uniformly for every nonzero polynomial A(Y,Z) over F_p of total degree≤D,
+  #{0≤n<p: A(F(n),H(n))=0} ≪_D p^(37/38).
+More generally, on any consecutive interval of length N≤p, the bound is O_D(min(N,N^(29/38)p^(4/19))) (see §7).
+The bound is uniform in the coefficients, which may vary with p. A fixed nonzero shift square contact lies on this graph when A vanishes at (−c,q_p(c)), but its tame-only O(p^2/3) fiber bound is sharper, so this theorem does not improve fixed-target singleton coverage. It controls arbitrary bounded-degree algebraic conditions relating tame residue and actual wild digit, not just constant wild targets.
+
+## 1. Block Frobenius primitives (new simplification, no many-logs cost)
+
+Let positive gaps h_1,h_2,h_3≤J, J small relative p. Put t_0=0,t_i=h_1+...+h_i and B_i(X)=∏_(t_(i−1)<j≤t_i)(X+j). All roots of all B_i are simple and disjoint mod p when 3J<p. Define the integral polynomial
+ P_i(X)=[B_i(X)^p−B_i(X^p)]/p,
+and reduce modp. It has degree≤p h_i. Coefficientwise integrality follows by Frobenius. Write Q(X)=[X^p−X−∏_(j=0)^(p−1)(X−j)]/p modp, so Q(n)=n q_p(n) for physical n>0 and Q(0)=0. At an actual physical block start n with B_i(n) a unit, expand B_i(n^p) about n modulo p² to obtain the exact digit relation
+ q_p(B_i(n))=[P_i(n)+Q(n) B_i′(n)]/B_i(n).
+This uses Q(n)=(n^p−n)/p modulo p even at n=0.
+
+The differential identity is
+ P_i′(X)=R_i(X,X^p),
+ R_i(X,T)=B_i(T) B_i′(X)/B_i(X)−(T/X) B_i′(T).
+It follows by direct integer differentiation and reduction (with the rational expression understood identically as polynomial at X^p substitution). Let D0(X)=X∏_{i=1}^3 B_i(X). Then D0 and the cleared numerators J_i=D0 R_i have separate X,T-degree O(J), and each R_i has a simple pole at each root of its own B_i, residue B_i(T)≠0 over F_p(T). These poles are nonzero and disjoint between i; the term at X=0 may be shared. Thus the three simple-residue vectors are linearly independent over K=F_p(T). Any subset inherits independence. This replaces a growing bank of individual finite logarithms by only three primitives with small rational differentials.
+
+## 2. Low-degree nonvanishing for any such primitive bank
+
+We use exactly the induction in [the finite-log nonvanishing argument](factorial-fermat-digit-logarithmic-saving.md) §1, with the common X-denominator degree bound O(J) rather than the earlier constant 2r. For r≤3 primitives P_i of the type above, suppose their rational differentials over K(X) have independent simple-residue vectors, and a common denominator D0 and numerators J_i of X-degree at most M. Then evaluation X=z,T=z^p,W_i=P_i(z) is injective for polynomials with X-degree≤a, W_i-degree≤b (individually), arbitrary T-degree, provided
+ (a+2M+2)(4(b+1))^(2^(r+1))<p.
+Here and in the argument T is constant under differentiation. For clarity the proof does not use special affine shapes: the rational-antiderivative assertion in the cited induction requires only independent residues and numerator/denominator degrees less than p in X,W. A pole of order<p must have invariant irreducible factor, whose separable root has derivative R_i, yielding a normalized trace primitive for R_i in the preceding variables and contradiction by residue independence. Otherwise integrate polynomial coefficients inductively, leaving only linear combinations of earlier W and rational X. For polynomial nonvanishing, take irreducible factor of a relation, eliminate last W against its derivative after clearing D0. New X-degree at most 2b(a+M), remaining W-degree at most 2b²; a nonzero resultant contradicts induction. An identically zero resultant makes its irreducible factor invariant and again yields forbidden trace primitive. The original degree criterion with M in place of 2r bounds all iterated degrees <p; initial case is minimal polynomial X^p−T. This is the same established algebraic argument, and all auxiliary T-degrees may be arbitrary.
+
+## 3. Turn four nearby good hits on A into one bounded-complexity relation in three block primitives
+
+If A depends only on Y, there are at most D tame targets; the classical factorial multiplicity bound O(p^2/3) suffices. Otherwise d=deg_Z A≥1. Let C(Y) be its nonzero leading Z coefficient. Remove rows with C(F(n))=0; at most D ordinary target fibers, costing O_D(p^2/3). Also remove n=0 if desired to avoid D0(0)=0.
+
+Suppose four remaining good hits are at n,n+h_1,n+h_1+h_2,n+h_1+h_2+h_3. Introduce variables Y,Z,V for F(n),H(n),Q(n) and W_i for P_i(n). Ordinary exact factorial ratio and section 1 give the four equations
+ A(Y,Z)=0,
+ A(Y ∏_(i≤j) B_i(X), Z+∑_(i≤j) [W_i+V B_i′(X)]/B_i(X))=0,  j=1,2,3.
+Interpret these as polynomial equations after clearing denominator factors B_i(X)^d. Each total degree in Y,Z,V,W variables is ≤D, X-degree O_D(J). Their degree in last variable (Z,W1,W2,W3 respectively) is exactly d. Leading coefficients depend only on X,Y and are nonzero at actual starts because B_i(n) units and all four hits good. Localize by the product of these leading coefficients.
+
+The following triangular reduction is the same elementary elimination as §3 of [the joint nonvanishing proof](factorial-tame-wild-frobenius-nonvanishing.md). Reduce all monomials W_1^β1 W_2^β2 W_3^β3, 0≤β_i≤B with B a sufficiently large constant depending on D, using the four monic equations in descending order W3,W2,W1,Z. Each replacement lowers its current exponent by at least one, introduces at most D powers of preceding variables and O_D(J) degree in X to coefficients before denominators. On each term branch number of replacements O_D(B). Multiply by common fixed power O_D(B) of product of leading coefficients to clear denominators for every reduction. The resulting vector coefficients in the remaining free variables Y,V have degrees O_D(B), X-degree O_D(BJ); basis exponents of Z,W1,W2,W3 each <d. Thus the coefficient vectors have at most O_D(B²) rows over F_p(X), whereas there are (B+1)^3 original W monomials. Choose B large enough in terms of D: a nonzero null vector with polynomial coefficients in X of degree O_D(J) follows by minors of a maximal-rank matrix. Consequently a nonzero polynomial R(X,W1,W2,W3) of X-degree O_D(J), each W-degree O_D(1), vanishes at (n,P1(n),P2(n),P3(n)) for every good four-hit start of these fixed gaps. The reductions are identities modulo the equations after localization. At actual starts the denominators are nonzero, so no spurious specialization issue. R is nonzero by distinct W monomials and at least one nonzero minor coefficient. No assertion that R is linear.
+
+## 4. Stepanov bound for an arbitrary polynomial equation in finitely many block primitives
+
+Take any nonzero R(X,W_1,...,W_r) over F_p with deg_X≤O_D(J), each W-degree O_D(1), r≤3, and primitive bank as §1. Let U=floor(p^(1/20)), J≤p^(1/120) (all large p). With a=U²,b=U and common denominator/numerator bound M=O(J) from §1, the §2 nonvanishing criterion holds because (U²+O(J))(4(U+1))^16=O(U^18)=o(p). We show the number of physical roots with D0(n)≠0 is
+ O_D(p J²/U).
+If R depends only on X, immediate degree bound. Otherwise take a W variable it involves, label it W_r, and let C(X,W_1,...,W_(r−1)) be its nonzero leading coefficient in W_r. Count roots with C=0 by induction on number of involved primitives; the same independence criterion and degree bounds apply to every subset. For remaining roots C≠0 use the following auxiliary construction.
+
+Let A_aux be general polynomial over F_p in X,T,W1,...,Wr with deg_X≤U², deg_T≤U, deg_W_i≤U. There are at least U^(r+3) coefficients. Set derivative D=∂_X+∑_i R_i(X,T)∂_(W_i); after clearing D0 denominators put A_0=A_aux, A_(k+1)=D0 D A_k−k D0′ A_k. Thus A_k=D0^k D^k A_aux; each has deg_X≤U²+kM_1, deg_T≤U+kM_1 and total W-degree≤rU, with absolute M_1=O(J), using X,T degree of cleared numerators. Take S=floor(c_D U²/J), with sufficiently small positive c_D, and impose for 0≤k<S that A_k(X,X,W) vanishes on the polynomial equation R=0 wherever C≠0. To impose linearly, reduce A_k(X,X,W) in W_r modulo R, clearing denominators by C^(rU). Each reduction step lowers W_r exponent ≥1, at most rU steps per branch; R and its leading coefficient have X-degree O_D(J), other W-degrees O_D(1). Hence remainder has deg_X O_D(U²+U+kJ+JU)=O_D(U²), other W-degree O_D(U), W_r degree bounded by O_D(1). Requiring all its coefficients zero costs O_D(U² U^(r−1)) per k. Thus total O_D(S U^(r+1)) < U^(r+3) with small c_D. (If J constant, c_D chosen sufficiently small; if J grows, even more room.) Existence of nonzero A_aux follows.
+
+Evaluate Ψ(X)=A_aux(X,X^p,P_1(X),...,P_r(X)); it is not identically zero by §2. Its degree ≤U²+pU+∑_i p h_i U=O(p JU). At all roots where R=0,C≠0,D0≠0, the auxiliary conditions and T=n^p=n give vanishing of D^k A_aux for all k<S. Differentiation of evaluated Ψ agrees with D, as (X^p)′=0. Since S<p, these zeros have multiplicity ≥S; hence their count is O(p JU/S)=O_D(p J²/U). Add exceptional leading-coefficient roots via induction, and result follows. This is a polynomial-equation version of the cited Stepanov construction; no assumption of a linear equation in the primitives is needed.
+
+## 5. Conclude uniform joint-curve power saving
+
+Let m be the remaining good hits on the curve, ordered physically. There are m−3 consecutive four-tuples starting at a hit when m≥4. At most 3p/J have one gap exceeding J (sum of gaps≤p). Every remaining tuple yields gaps h_1,h_2,h_3≤J; for each fixed triple, §3 produces one nonzero equation R, and §4 bounds the possible starts by O_D(p J²/U). Sum over at most J³ triples:
+ m≪_D p/J+1+p J^5/U.
+Choose J=floor(p^(1/120)), U=floor(p^(1/20)). Second term p J^5/U=O(p^(1−1/120)); first has the same bound. Reinsert removed tame fibers O_D(p^2/3), proving claimed uniform bound.
+
+## Scope and potential extensions
+
+Actual square owner condition for fixed c is the particular joint point (−c,q_p(c)); classical tame multiplicity already gives O(p^2/3), so this general curve power saving is not a sharper singleton bound. It does extend any digit-fiber or tame/wild functional relation to arbitrary bounded-degree algebraic relations, uniformly in coefficients, using only three block Frobenius primitives and polynomial Stepanov. No generic squarefree-infinitude conclusion. The use of p-adic block differences is essential: a single point condition alone does not constrain the local primitive bank. Independent audit requested.
+Independent exact BigInt checks: 121 block templates p=5,7,11,13,17,19,23,29, offsets 0..3 and lengths≤4 with endpoints<p, 1651 physical unit evaluations all passed coefficientwise integrality, cleared derivative polynomial D0 P_i′=D0 R_i(X,X^p) (single-block D0=X B_i), and exact actual quotient B_i(n) q_p(B_i(n))=P_i(n)+Q(n)B_i′(n). This validates the arithmetic primitives, not the abstract Stepanov proof.
+
+## 6. Stronger exponent 1/40 by sharper nonvanishing accounting and asymmetric auxiliary degrees
+
+A sharper version of §2 follows from tracking the resultant induction already proved there. If at stage j the separate W-degree bound is b_j and X-degree a_j, use b_(j+1)≤2b_j², a_(j+1)≤2b_j(a_j+M). Thus b_j+1≤3^(2^j−1)(b+1)^(2^j), and a_(j+1)+M+1≤3(b_j+1)(a_j+M+1). After at most r eliminations, the latter bound is at most C_r(a+M+1)(b+1)^(2^r−1). This condition with C_r sufficiently large and <p also keeps all intermediate W-degrees under p: the largest used W-degree before last elimination has exponent 2^(r−1)≤2^r−1. Hence the same finite-log independence proof works under
+  C_r(a+M+1)(b+1)^(2^r−1)<p,
+not the earlier more conservative exponent 2^(r+1). No change to the rational-antiderivative argument.
+
+Use J=floor p^(1/40), and for the §4 Stepanov auxiliary set separate X-degree a=J^10, T-degree b=J^5, each W-degree c=J^4, and order S=floor(c_D J^9) with sufficiently small fixed c_D>0. The number of unknowns is at least a b c^r=J^(15+4r). After k<S derivatives, evaluate T=X and pseudo-reduce by R as before. X-degree of remainder is O_D(a+b+kJ+Jc)=O_D(J^10); outer W-degrees O_D(c)=O_D(J^4), last W-degree bounded. Thus number of constraints over all k is O_D(S J^10 (J^4)^(r−1))=O_D(c_D J^(15+4r)), below unknowns by choice of c_D. Nonvanishing now uses a c^7=J^38=o(p) for r≤3, and M=O(J) negligible compared with a. The evaluated degree is O(a+pb+pJ c)=O(p J^5), giving root count O_D(p/J^4) by S multiplicity (S<p). The leading coefficient exceptional-root induction is unchanged for r≤3 since the same parameters satisfy all lower-dimensional conditions. Summing the J³ gap triples gives O_D(p/J), as does the long-gap contribution. Hence theorem strengthens to O_D(p^(1−1/40)), uniform for all nonzero bounded-degree A(F,H). This sharper bound still covers general joint algebraic conditions, not a stronger numerical bound on an isolated fixed-target fiber.
+
+## 7. Optimized local interval theorem
+
+The same proof gives, for a physical consecutive interval I of length N≤p,
+  #{n∈I:A(F(n),H(n))=0} ≪_D min(N, N^(29/38) p^(4/19)).
+In particular full p-row exponent is 37/38. Here is the precise parameter choice; if N≤p^(8/9), the minimum is N, so trivial. Otherwise put J0=(N^9/p^8)^(1/38)≥1. If J0 is bounded by a sufficiently large absolute constant, trivial N suffices with adjusted implied constant. Set J=floor(κ J0)≥1 with a small fixed absolute κ>0, and V=ceil(p J^4/N), so V≥J^4 and V≥1. For the §4 auxiliary use a_X=J² V², b_T=J V, c_W=V; order S=floor(c_D J V²), with small c_D. Integer rounding if needed only fixed factors; for sufficiently large J, S≳_D J V². The criterion in §6 is O((a_X+J+1)(V+1)^7)=O(J² V^9)=O(p^9 J^38/N^9)≤O(κ^38 p), made <p by κ. Also V≤O(p^(1/9)) (indeed J0≤p^(1/38) and p/N decreases as N grows; the maximum of p J0^4/N on N≥p^(8/9) is at minimal N), so S<p. Constraints have count O_D(S a_X V^(r−1))=O_D(c_D J³ V^(r+3)); unknowns ≥a_X b_T V^r=J³ V^(r+3), hence valid. Evaluated degree O(a_X+p b_T+p J c_W)=O(p J V) (since JV<p). Root bound O_D(p/V) for each fixed gap triple. Within interval I, long-gap cost O(N/J); short triples O(J³ p/V)≤N/J by definition of V. Thus total O_D(N/J)=O_D(N^(29/38) p^(4/19)). Removed vertical/leading-coefficient tame fibers cost O_D(N^(2/3)) by the interval form of classical multiplicity estimate, which is smaller than the displayed bound in nontrivial range. The exponents here come only from this elementary degree accounting, not an optimized Stepanov theorem. Scope remains unchanged.
