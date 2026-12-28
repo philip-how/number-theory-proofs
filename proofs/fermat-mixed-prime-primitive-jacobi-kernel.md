@@ -93,3 +93,45 @@ If D≥A² the conclusion is immediate. Otherwise ω(D)≤2, and
 For the large r or B regimes, t≤7 and |S_*|≥A/5000; hence √D≥A/720000. For the finitely many small pairs the choice of t is bounded independently of u, so the uniform positive lower bound on |S_*|/A gives D≥cA² with an effective absolute c. Finally p^hD divides M for an actual prime of even depth h, proving the asserted upper-tail exclusion.
 
 Neither a generic singleton even-depth factor nor fixed-shift squarefree infinitude is excluded by the argument. The mixed-prime statement applies to separated layers; no assertion is made when r and u are comparable.
+
+## 6. Any fixed number of sufficiently separated prime layers
+
+For each fixed m≥1, there are effective constants C_m,c_m>0 for which the following holds. Let r_1<...<r_m be odd primes, satisfying
+
+    r_i ≥ C_m ∏_(j<i)(1+r_j)     (1≤i≤m),
+
+where the empty product is one. Put A=2^s∏r_i^j_i for arbitrary s≥0 and j_i≥1, P_i=∏_(j≤i)r_j, P_0=1 and B=A/P_m. Then the odd kernel D of Φ_(2A)(2) again satisfies D≥c_m A². This is uniform in all j_i,s and in all prime choices satisfying the stated separation.
+
+Indeed the Möbius formula now uses all squarefree divisors d|P_m:
+
+    Φ_(2A)(2)=∏_(d|P_m) (2^(A/d)+1)^μ(d).
+
+If q divides this primitive quotient nonnatively, LTE and the cancellation in the Möbius product show that only the q-primary exponent in the rank can be deficient (all other prime exponents must attain their full values), and the surviving exponent of q in the quotient is one. To see this directly, if a prime r_i is deficient in the rank, the terms with d and d r_i both admit q, and their quotient contributes only v_q(r_i); two deficient primes make the double difference vanish. Thus q must be one of the r_i, and only q=r_m is possible, since any smaller q would need an order divisible by r_m. As before Granville ensures a native odd factor. Consequently ord_D(2)=2A and D<A² implies ω(D)≤2.
+
+Choose t=3 except when B=8, where t=7; our large-prime separation ensures all r_i exceed t. The inverse Jacobi signature is now the product over all d|P_m of G_(A/d)(v). The correlation restricted to odd v prime to P_m is the product of the corresponding two signs at v,tv.
+
+For the continuous step-function calculation, define H_i(x)=∏_(d|P_i) f_t(d x) (so H_0=f_t). Write μ_i for its mean in period one, and J_i=(t−1)∏_(j≤i)(1+r_j) for a bound on its number of jumps in that period, because the total over all subsets is (t−1)Σ_(d|P_i)d. The identity H_i(x)=H_(i−1)(x)H_(i−1)(r_i x) and integration on the sign-constant intervals give
+
+    |μ_i−μ_(i−1)^2| ≤ 2(J_(i−1)+1)/r_i.
+
+Since |μ_0|≥1/7, we may set a_0=1/7 and a_i=a_(i−1)^2/2 and choose C_m large enough (depending only on m) to force |μ_i|≥a_i for all i≤m. Indeed the displayed error is at most a fixed multiple of 1/C_m at every stage.
+
+For the discrete step-function calculation put A_i=BP_i and define
+
+    ν_i = (1/A_i) Σ_(v odd mod 2A_i, gcd(v,P_i)=1)
+                  ∏_(d|P_i) G_(A_i/d)(v)G_(A_i/d)(tv).
+
+The unrestricted base ν_0 is the mean over B odd positions of G_B(v)G_B(tv). As in §3, |ν_0|≥1/8: B dyadic has the explicit small-period values, while if B is not dyadic it is at least r_1, which we take large, so the interval count is arbitrarily close to μ_0. Assign harmless periodic values to ambiguous signs, which never occur on the exact permitted residues.
+
+Split the divisors of P_i into those not containing r_i and those containing it. The first group consists of the cosine factors H_(i−1)(v/A_i), since A_i/d≥B r_i≥r_i; the second is the previous fast product of period 2A_(i−1), restricted by gcd(v,P_(i−1))=1. The separation lemma, now removing only the additional multiples of r_i, gives
+
+    |ν_i−μ_(i−1)ν_(i−1)| ≤
+       [2A_(i−1)(2J_(i−1)+1)+(2J_(i−1)+1)+A_(i−1)]/A_i.
+
+This is O((J_(i−1)+1)/r_i) with absolute constant. Starting from b_0=1/8 and setting b_i=a_(i−1)b_(i−1)/2, enlarge C_m so the errors are at most a_(i−1)b_(i−1)/2. Induction proves |ν_i|≥b_i>0 for all i. In particular the exact restricted character sum on the final layer has magnitude at least b_m A.
+
+Inclusion-exclusion now uses the 2^m cosets 2^d<2^(2d)> for d|P_m, with signs μ(d). Each coset has size A/d. All primes dividing D exceed t (including the only possible nonnative r_m), and the same full-group Weil completion gives
+
+    b_m A ≤ 2^m (t−1)^ω(D) √D.
+
+For D<A², ω(D)≤2, and t≤7. The claimed D≫_m A² follows. Thus for any fixed number of sufficiently lacunary prime layers, every actual even-depth prime factor obeys p^h≪_m M/A². Constants need not be uniform in m, and the separation currently excludes close prime supports. This remains a primitive-quotient upper-tail result, not exclusion of a generic singleton.
