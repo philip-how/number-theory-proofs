@@ -9,7 +9,7 @@ Fix integer depth e≥2, a≥1,b≥2,s≥1,r≠0 and ε=±1. Along actual positi
 as m→∞,
     liminf n/m ≥ 2e+2−1/(2e−1)    for e≥3,
     liminf n/m ≥ 5+2/3+1/27       for e=2.
-The e=2 value 5+2/3+1/27≈5.7037 is weaker than sharper special integral-residue square slopes, but applies to every fixed rational residue r/s without coprimality. For e≥3 examples e3: 7.8, e4: 9+6/7, e5: 11+8/9. More uniformly all depths satisfy liminf≥2e+2−1/(e+1)+e/[2(e+1)^3] by the pure-base congruence argument below, while the Hankel bound is stronger for e≥3. Section 6 further improves this to 2e+2−1/[q(e−q+1)+1] for q=min(9, floor((e+1)/2)).
+The e=2 value 5+2/3+1/27≈5.7037 is weaker than sharper special integral-residue square slopes, but applies to every fixed rational residue r/s without coprimality. For e≥3 examples e3: 7.8, e4: 9+6/7, e5: 11+8/9. More uniformly all depths satisfy liminf≥2e+2−1/(e+1)+e/[2(e+1)^3] by the pure-base congruence argument below, while the Hankel bound is stronger for e≥3. Section 6 further improves this to 2e+2−1/[q(e−q+1)+1] for q=min(12, floor((e+1)/2)).
 
 Use notation X=b^m, κ=k/r, Q=(b^n+εa)/D^e, Q0=ε r^e Q/(a s^e), inverse coefficients b_i=(−1)^i binom(e+i−1,i), R_j(T)=Σ_{i<j} b_i T^i, P_j=((1+T)^e R_j−1)/T^j and F_j=−P_j/(1+T)^e=Σ_{h≥0}b_{j+h}T^h. Choose largest eligible j≤J by previous finite partition, J>e+3, λ fixed small, j=1 or k^{j−1}≤λX. Recall exact
  Q0=R_j(κX)+B X^j, B in fixed rational lattice,
@@ -100,15 +100,16 @@ and therefore k≫X^{1−1/[q(e−q+1)+1]}. Since |W|≫k, the limiting slope im
 
 To verify the coefficient determinants, the explicit coefficients in Section 5 give, after removing nonzero row and column factors, the Hankel matrix of
  b_s = e/(e−s) binom(e−1/2,s), 0≤s≤2q−2.
+Here b_s is a new normalized reversed coefficient (not the inverse coefficient from the earlier sections): |u_{l−s}|/|u_l|=4^s b_s. Alternating signs and the powers of 4 split into nonzero row and column factors.
 For each fixed q, as e→∞, b_s/e^s→1/s!, so its rescaled determinant tends to det(1/(i+j)!). The latter is nonzero: multiplying row i by (i+q−1)! yields polynomials in i of successive degrees q−1−j, each monic. Their evaluation at the distinct integers i=0,...,q−1 has nonzero Vandermonde determinant. Thus each fixed q works for all sufficiently large e.
 
-For explicit q, the following exact integer-polynomial verifier proves nonvanishing for all e≥2q−1, not just for sampled e. It clears a positive common denominator D, shifts e=x+2q−1, and checks the coefficients of the signed determinant. For q=2 through 9 every coefficient is strictly positive. The degree is 3q(q−1).
+For explicit q, the following exact integer-polynomial verifier proves nonvanishing for all e≥2q−1, not just for sampled e. It clears a positive common denominator D, shifts e=x+2q−1, and checks the coefficients of the signed determinant. For q=2 through 12 every coefficient is strictly positive. The degree is 3q(q−1).
 
 ```python
 from sympy import symbols, prod, factorial, Poly, ZZ
 from sympy.polys.matrices import DomainMatrix
 x = symbols("x")
-for q in range(2, 10):
+for q in range(2, 13):
     e = x + 2*q - 1
     N = 2*q - 2
     D = 2**N * factorial(N) * prod(e-i for i in range(1,N+1))
@@ -126,7 +127,7 @@ for q in range(2, 10):
     assert all(c>0 for c in result.all_coeffs())
 ```
 
-Consequently one may use q=min(9, floor((e+1)/2)) for all e≥3. The stronger universal bound for every admissible q would follow from nonvanishing in the remaining cases; it is not asserted here.
+Consequently one may use q=min(12, floor((e+1)/2)) for all e≥3. The stronger universal bound for every admissible q would follow from nonvanishing in the remaining cases; it is not asserted here.
 
 ## Scope
 
