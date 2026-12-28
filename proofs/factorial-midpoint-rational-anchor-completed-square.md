@@ -111,3 +111,22 @@ The exact equation now is D T v^d=Jp²+Up+DE, with v smooth in h and ell-unit. A
 Consequently identical ABC margin conditions 2theta+rho<1 and d alpha+tau+rho<3 exclude any actual upper-forward candidate with nonzero marker at h<=alpha logp/loglogp. For d=3, trace tau=rho=1/2 yields coefficient 2/3 with theta<1/4. This is a separate pointwise square gate, not inferred by ordinary Wilson reflection (which need not preserve the square contact).
 
 Concrete independent arithmetic check for the upper-forward formula: p=13,d=3,n0=8,n=12,h=4,c=1, actual 12!+1≡0 mod169. The cubic trace is T=−5, W≡0, V≡99 mod169 (obtain from V(4!)³≡1+13(H_4−W) mod169), hence (S/p)/T²≡12 mod13. Then v=280, E=531441 and K=−8483957, with K≡12 and E[(S/p)/T²−2(H_12−W)]≡12 mod13. This verifies the signs and the reciprocal correction on a true square contact, not an asymptotic test.
+
+## All fixed split denominators
+
+The prime-power restriction in the exceptional-branch exclusion above can be removed. Its conditional ABC height bounds remain unchanged. No frequency or generic squarefree-infinitude claim.
+
+In both the lower-backward and reciprocal upper-forward anchor constructions, the sole former use of prime-power denominator d=ℓ^b was to exclude integer exceptions J=0 and R=0 using v_ℓ(T)=b−1. This is unnecessary. Let d≥2 be ANY fixed integer, p≡1 mod d prime, c fixed nonzero integer, and retain all other bounded-denominator phase, trace/radical and nonzero-marker hypotheses of the preceding section.
+
+For a nonzero tame marker and trace-height τ<1, h→∞, as already proved. Fix an auxiliary prime q≡1 mod d in (dh/2,d(h−1)+1] (exists for all sufficiently large h by PNT in the fixed reduced residue class). Then q is among 1,d+1,...,d(h−1)+1, occurs exactly once as a denominator divisible by q since 2q exceeds the largest entry, and q is larger than every fixed prime dividing c,d,d−1,b0,2. Also q<p in the stipulated short offsets h=O(log p/loglog p). Hence the rational harmonic sum of these reciprocals has exact q-adic valuation −1, also after multiplying by d or d(d−1). The normalized a/b0 rational is q-integral; thus the complete corrected phase
+ w0=a/b0+dΣ_{i=0}^{h−1}1/(di+1) (lower), or
+ w0=a/b0−d(d−1)Σ_{i=0}^{h−1}1/(di+1) (upper)
+has v_q(w0)=−1.
+
+Both exact anchor equations have form D N0=J p²+U p+D E with U/D=E w0, K=(N0−E)/p∈Z, where N0=T(-c u)^d and E=d^{dh} in lower case; N0=T v^d and E=c^d d^{dh} in upper case. In either case N0 is integer and E is q-unit. If J=0 exact K=E w0 has valuation−1, impossible for integer K. If R=4JDE−U²=0, completion gives
+ N0/E=(1+p w0/2)².
+Left has q-adic valuation≥0, right exactly−2 because p,q distinct odd primes and w0 valuation−1. Contradiction. Thus J,R nonzero without any exact small-prime valuation of Gauss trace T or prime-power assumption on d.
+
+Consequently the original conditional rational ABC margin conditions
+                 2θ+ρ<1,     d α+τ+ρ<3
+exclude each actual nonzero-marker p² contact through h≤α log p/loglog p at the stated lower/upper anchors for every fixed split denominator d≥2, provided τ<1, |T|≤p^{τ+o(1)}, rad(T)≤p^{ρ+o(1)} and bounded denominator phase representative numerator≤p^θ. The original proof of these margin inequalities applies unchanged. The extra hypothesis τ<1 remains important for excluding bounded h in the nonzero-marker case. No other anchor positions claimed. All previous scopes including explicitly assumed rational ABC input unchanged.
