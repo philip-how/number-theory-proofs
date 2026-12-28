@@ -126,3 +126,19 @@ Take any fixed 0<ε<1/(2u₀) and \(Y=(\log T)^{1/(2u₀)-\epsilon}\), which gro
 and for u₀=1,
               log Q ≪ K Y² log(N+1) = o(log T).
 Consequently Q=T^{o(1)}, and the same projection transfer retains ≥0.97 μT≥T^{1−o(1)} actual rows that screen every square-owner normalized direction m≤T/Q=T^{1−o(1)} with at most u₀ distinct prime factors, all ≤Y. This includes arbitrary prime powers of primes ≤(log T)^{1/2−ε} when u₀=1, not merely small prime-power orders. All owner heights and true periods are still allowed. Under eventual nonsquarefreeness (with the prime-2 scope as in §6), these rows require direction orders larger than T/Q, or a prime factor >Y, or more than u₀ distinct prime factors. For general u₀ this is an alternate trade-off to §7's unbounded support-count screen.
+
+### Weighted unequal-box improvement to §8
+One can gain additional logarithmic factors in Y by using different valuation box lengths. In the average over tuples v_p∈[V_p,2V_p], the proof of §7 instead yields
+ \[
+ \mathbb E\beta_U\ll_{a,c,n_0}
+       {\Lambda^{u-1}\over (u-1)!}\prod_{p\in U}{\alpha_p\over V_p}
+ \quad (u\ge2),
+ \qquad
+ \mathbb E\beta_{\{p\}}\ll_{a,c,n_0}{\alpha_p\log(\Lambda+1)\over V_p},
+ \]
+where \(\Lambda=\log T\), \(\alpha_p=p/((p-1)\log p)\). Indeed q is assigned one tuple on U, giving denominator \(\prod V_p\); the same simplex integral applies for u≥2, and the harmonic sum for u=1. For u₀≥2 take
+               V_p=ceil(K s Λ^{1−1/u₀}/log p).
+Then \(\alpha_p/V_p\le2/(K s\Lambda^{1-1/u_0})\), so summing over supports u≤u₀ costs at most \(O_{a,c,n_0}(\sum_{u=2}^{u_0}(2/K)^u\Lambda^{u/u_0-1})\), plus \(O(\log(\Lambda+1)/(K\Lambda^{1-1/u_0}))\) for singleton supports. For u₀=1 take \(V_p=\lceil K s\log(\Lambda+1)/\log p\rceil\), giving sum of singleton terms O(1/K). Thus suitable K again gives β≤1/100. The modulus cost is now
+     log Q ≪ K s² Λ^{1−1/u₀} + Y       (u₀≥2),
+     log Q ≪ K s² log(Λ+1) + Y       (u₀=1),
+using Σ_{p≤Y}logp=O(Y). Hence for u₀≥2 we can take any \(Y=o(\Lambda^{1/(2u_0)}\log\Lambda)\), and for u₀=1 any \(Y=o(\sqrt{\Lambda\log\Lambda})\), since PNT gives respectively \(s=o(\Lambda^{1/(2u_0)})\) and \(s=o(\sqrt{\Lambda/\log\Lambda})\). They ensure Q=T^{o(1)}, so the same actual projection count applies unchanged. This slightly improves the polynomial-log cutoff of §8 while retaining its full direction prime-power exponent freedom.
