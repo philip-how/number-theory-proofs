@@ -1,0 +1,63 @@
+# Actual factorial prime contacts in polynomial-width corridors about every fixed rational fraction via cyclotomic Jacobi resultants
+AI-assisted partial theorem, 28 December 2026. No general fixed-shift closure. This is a direct actual owner exclusion, even for ordinary contact, with no cofactor shape or owner pairing. All fixed denominators d and all prime p≡1 mod d; d=3,4,6 reproduce earlier quadratic corridor rates; d≥5 beyond those denominators genuinely new.
+
+## Theorem
+Fix d≥3, 1≤j≤d−1, j≠d/2, and a fixed nonzero rational c=a/b (coprime integers a,b, b>0). Write D=φ(d). For X≤n≤2X, H≤o(X), count pairs (n,p) with p>n prime, p≡1 mod d, p∤ab, n=j(p−1)/d+t with integer |t|≤H, and n!≡c mod p. There are
+$$
+ O_{d,j,c}\left(X^{1-1/D}\left[H+1+\frac{(H+1)^2\log(H+2)}{\log X}\right]\right)
+$$
+such pairs for large X, e.g. uniformly H≤X/10d. In particular H=X^{1/(2D)−ε} gives O(X^{1−2ε}) for fixed 0<ε<1/(2D); density-zero actual ordinary contacts, hence also square contacts p²|n!−c for fixed integral c. No cofactor restriction or shared-owner requirement. Reflection automatically included via arbitrary j/d, including j=d−1 and all coprime or noncoprime numerators other than exact half. If p near that rational slope is in another residue class modulo d, not covered.
+
+## 1. Balanced integral generator for one p-place with bounded coordinates
+Let K=Q(ζ_d), O_K=Z[ζ_d], degree D, Galois embeddings indexed by (Z/dZ)^×. Choose a prime ideal P above p (p splits completely because p≡1 mod d). Fix once for all a finite bank of nonzero integral ideals A representing every inverse ideal class (including O_K if principal). Choose A with PA principal, say PA=(π_0); exclude the finite set of p dividing norms of this bank, and later finite fixed denominator primes. The absolute norm |N_{K/Q}π_0|=p N(A). Since K is totally imaginary for d≥3, N(π_0)>0. By the Dirichlet unit theorem, the log absolute values of unit embeddings form a full lattice in the sum-zero real hyperplane of complex-embedding coordinates. Multiply π_0 by a suitable unit so the resulting integral π satisfies
+$$
+ c_d p^{1/D}\le |\sigma(\pi)|\le C_d p^{1/D}
+$$
+for every σ, with constants enlarged for finite N(A) factors. Explicitly subtract average (log(p N(A)))/D from each log absolute value; reduce modulo log-unit lattice into compact fundamental parallelotope. This remains valid D=2 where the hyperplane has dimension zero. Under the integral power basis, write π=U+v_1ζ_d+⋯+v_{D−1}ζ_d^{D−1}; invertible complex embedding matrix shows |U|,|v_i|≤C'_d p^{1/D}. Here p=1+d m, n=jm+t, X≤n≤2X, H≤X/10d implies p≈_{d,j}X. Thus all coordinates bounded B=C''_d X^{1/D}. The Galois conjugates L_σ(U,v)=σ(π) form D independent linear forms over K (Vandermonde of distinct conjugate roots). The norm form N(U,v)=∏_σ L_σ is integral polynomial monic of degree D in U; for actual π, N(π)=p N(A).
+
+## 2. Exact Jacobi sum congruences and finite monomial representation
+Write m=(p−1)/d and F_k=(km)! mod p for 1≤k≤d−1. Choose multiplicative χ:F_p^×→μ_d in O_K such that reduction modulo P sends χ(x) to x^m. Extend nontrivial chars by zero at x=0. Define J_k=J(χ^{−1},χ^k)=∑_{x∈F_p} χ^{−1}(x)χ^k(1−x), k=2,...,d−1. Both chars and product χ^{k−1} nontrivial. Standard Jacobi sum identity gives |σ(J_k)|=√p for EVERY σ and J_k times complex conjugate J_k=p. (Can prove using |Gauss sum|=√p and J(χ1,χ2)=G(χ1)G(χ2)/G(χ1χ2) since all nontrivial.) They are algebraic integers by definition.
+
+At P, reduction gives
+$$
+ J_k\equiv\sum_{x\in F_p}x^{p-1-m}(1-x)^{km}
+ \equiv  -(-1)^m {km\choose m}=(-1)^{m+1} B_k\pmod{\mathfrak P}
+$$
+where B_k=binom(km,m) is p-unit. The sum uses 0≤l≤km<p−1; the unique exponent p−1−m+l divisible by p−1 is l=m, and sum over nonzero x is −1 modulo p. Endpoints correct since both exponents positive. So J_k is P-unit. At complex conjugate P̄, J_k has valuation exactly one: J_k J̄_k=p, and p totally split/unramified. More generally each p-place valuation is 0 or1, the sum D/2 by conjugate pairs; no primes outside p occur. Thus (J_k)=∏_{σ∈S_k}σ(P), |S_k|=D/2, with identity σ NOT in S_k and complex conjugation σ_c IN S_k.
+
+The balanced π gives J_k = α_k ∏_{σ∈S_k}L_σ(π), where the fractional ideal of α_k is ∏_{σ∈S_k}σ(A)^{−1}. This ranges over a fixed finite set because A and S_k range over finite banks. For every embedding τ, |τ α_k| = √p /∏_{σ∈S_k}|τσπ| is bounded above and below by constants depending only on d and fixed A bank, since |S_k|=D/2. Thus α_k belongs to a finite set: each fixed fractional ideal is a lattice under the embedding map, and only finitely many of its elements have all embedding magnitudes bounded. Equivalently clear one fixed positive integer M that places all these finitely many fractional ideals inside O_K, then M α_k integral and bounded. Finite coefficient bank independent of p,t,n, even though choice of P, A and S_k varies. Exclude primes dividing M and norm of α bank members if desired; α always P-unit because p∤N(A) and S_k excludes identity. In particular each individual L_σ used in J_k is P-unit, as σ≠identity and p∤norm A.
+
+## 3. Convert actual factorial contact at arbitrary j/d to a coprime polynomial norm relation
+Telescoping B_k=F_k/(F_{k−1}F_1) yields F_j=F_1^j∏_{k=2}^j B_k, with empty product for j=1. Wilson gives F_{d−1} F_1=(-1)^{m+1}, because last m factors of (p−1)! reduce to (-1)^m m!. Therefore
+$$
+ F_j^d \left(\prod_{k=2}^{d-1}B_k\right)^j
+ \equiv (-1)^{j(m+1)}\left(\prod_{k=2}^{j}B_k\right)^d \pmod p.
+$$
+Replace each unit B_k by sign times J_k mod P. Absorb all signs into ε∈{±1}. Write F_j≡R_t in F_p, as follows from actual row n=jm+t and n!≡a/b:
+- if t≥0, R_t=(a/b) d^t / A_t, A_t=∏_{h=1}^t(dh−j);
+- if t=−u<0, R_t=(a/b)(−1)^u A^-_u/d^u, A^-_u=∏_{h=0}^{u−1}(dh+j).
+Here jm≡−j/d modp. All factors in A_t,A^-_u positive and nonzero because 1≤j≤d−1; also P-unit, since the corresponding factorial interval lies in 1..p−1 and p∤d. Denominators P-unit. Write R_t=a_t/b_t with integer nonzero a_t,b_t, no need reduce. Log |a_t|+log|b_t|=O_{d,c}((|t|+1)log(|t|+2)). Hence
+$$
+ a_t^d \prod_{k=2}^{d-1}J_k^j - \varepsilon b_t^d \prod_{k=2}^j J_k^d\equiv 0\pmod{\mathfrak P}.
+$$
+
+Use Step 2 to write each product as an α bank coefficient times a monomial in independent linear coordinate forms L_σ. Define upper and lower exponent vectors E_σ=j∑_{k=2}^{d−1}1_{σ∈S_k} and E'_σ=d∑_{k=2}^j1_{σ∈S_k}. Divide BOTH formal monomials by ∏ L_σ^{min(E_σ,E'_σ)}. This is legitimate at an actual P because all such factors used are P-units. After division the two exponent supports are disjoint. They are distinct: for complex conjugation σ_c (included in EVERY S_k), E_{σ_c}−E'_{σ_c}=j(d−2)−d(j−1)=d−2j≠0 by hypothesis. Thus the resulting nonzero polynomial Q_t(U,v) in K[U,v] equals two nonzero, distinct monomials in the independent L_σ with disjoint supports, with coefficients α bank constants multiplied by a_t^d, b_t^d and signs. Multiply by one fixed integer to clear ALL fractional denominators, independent t,p. This does not spoil congruence at P. Coefficient log heights O_{d,c}((|t|+1)log(|t|+2)), degree O_d(1).
+
+Crucially no L_τ divides Q_t in K[U,v]: set L_τ=0 in independent coordinates. If τ occurs in one monomial, the other survives (disjoint support). If in neither, the two still-distinct monomials survive with nonzero coefficients. This also holds after any field conjugation of Q_t, which only permutes L_σ and conjugates coefficients. Define G_t(U,v)=N_{K/Q}(Q_t)=∏_τ τ(Q_t) ∈ Z[U,v], since all coeffs integral in K after fixed clearing. Degree O_d(1), coefficient log bound same with enlarged d-dependent constant. Actual P|Q_t(π) implies p|G_t(π). The norm form N=∏ L_σ and G_t are coprime even over K[U,v] by the nondivisibility just proved. Thus they are coprime over Q(U,v) viewed as polynomials in U over Q(v); specifically their resultant Res_U(N,G_t) is NONZERO. No accidental degeneracy even t=0; exponent difference d−2j rules out scalar-identical monomials. Every possible A, subset bank, α bank and signs finite (depends only d, not X,t), and proof applies separately to each.
+
+## 4. Eliminate one small coordinate and count actual owner pairs
+For each t and finite coefficient choice let R_t^*(v)=Res_U(N,G_t)∈Z[v], nonzero and total degree O_d(1). Sylvester determinant has fixed size, so log coefficient height O_{d,c}((|t|+1)log(|t|+2)). For |v_i|≤B=O_d(X^{1/D}),
+$$
+ \log(2+|R_t^*(v)|)\ll_{d,c} (|t|+1)\log(|t|+2)+\log X.
+$$
+If R_t^*(v)≠0, any owner p divides it since both N(U,v) and G_t(U,v) vanish mod p. Since p≈X, number of candidate primes ≤ O_d,c(1+(|t|+1)log(|t|+2)/log X). For each p, N(U,v) monic degree D in U over F_p, so at most D solutions U modulo p; actual interval |U|≤B has length<p for large X (D≥2), hence at most D actual U. Number v tuples O(B^{D−1})=O(X^{1−1/D}). If R_t^*(v)=0 as integer, the nonzero fixed-degree polynomial has O_d(B^{D−2}) zero tuples by induction in variables / Schwartz–Zippel over a finite integer grid. This bound is uniform even with huge coefficients. Allow ALL U of size B, giving O_d(B^{D−1}) π tuples; for each fixed A (finite), p=N(π)/N(A) uniquely determined, so same bound on owner pairs. For every candidate p and t, n=jm+t uniquely fixed. Thus count per t
+$$
+ O_{d,c}(X^{1-1/D}(1+(|t|+1)\log(|t|+2)/\log X)).
+$$
+Sum |t|≤H, finite bank absorbed, yields theorem. Applies even to unpaired genuine p² owners since starts from actual n!≡c modp; no claim about generic p not near one of these rational centers.
+
+## 5. Further directions/limitations
+For d=8, D=4, this yields X^{1/8−ε}-wide corridors at p≡1 mod8 about 1/8,3/8,5/8,7/8 (and known reduced denominators), despite needing two different quadratic norm coordinates in elementary trace approach. d=5, D=4 similarly all four fifths. d=7, D=6 gives X^{1/12−ε}. Arbitrary fixed d via ideal classes and balanced generators, no class-number-one assumption. The remaining ratios p/n generic, and residues p≠1 mod d not handled. Fixed d corridor density-zero across n; cannot combine all d freely without uniform constants and widths. The exact same polynomially small corridor is not sufficient for #1102 squarefree infinitude.
+
+Jacobi-sum facts standard and proved above except standard Gauss sum identity and Dirichlet unit/class number theorem. For coefficient-filter approach see Keith Conrad, Jacobi sums and Stickelberger's congruence, https://kconrad.math.uconn.edu/articles/jacobistick.pdf, §2; we derive directly rather than use signs from tables. Resultant and integer grid bounds elementary. No dependence on unverified preprints.
+
