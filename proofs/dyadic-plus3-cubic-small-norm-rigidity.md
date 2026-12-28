@@ -81,3 +81,102 @@ Consequently for u=1,2 and z=1, M is monogenic, with explicit β generator. For 
 For u=0 and z=1, J=3 and conductor norm 9. Section 1 prevents an element of norm 9 because its 2-/3-adic valuation vector modulo3 is (0,2), not a multiple of the θ norm vector (1,2). Therefore [D_M] nonprincipal and M nonmonogenic even in this squarefree case for sufficiently large k. Equivalently the conductor is P3² and the earlier class argument gives order3. For u=0, z>1 under the same small-index threshold, section 5 also proves nonmonogenicity.
 
 No generic owner exclusion from these equivalences without independent monogenicity evidence. They do isolate an exact arithmetic field-theoretic property equivalent to the original squarefree condition in the specified residue classes and small-square regime.
+
+
+## 7. Stronger conductor class-order and monogenicity threshold inside Z[θ]
+
+As before n=3k+u (k>=1, u=0,1,2), A=T z², θ³+Hθ+K=0 (H=9*2^(k+u), K=18*2^u), R=Z[θ]⊂O_M, J=[O_M:R]=3z,6z,24z, and ε=1+2^(k-1)θ, norm1 unit with (-θ)^3=K ε. The conductor f=(R:O_M) lies inside R itself, and equals F'(θ)D_M^(-1) for the maximal different D_M by the trace-dual identity. N f=J², [f]=[D_M]^(-1).
+
+### Restricted-order norm rigidity has no index factor
+
+The proof of the earlier small-norm theorem applies with J_eff=1 whenever α∈R (rather than arbitrary O_M). Indeed multiplying by the explicit unit ε^j preserves R also for negative j, since ε is an algebraic unit with integer monic minimal polynomial of constant term -1, so ε^(-1)∈R. Multiplying by θ^j for bounded j and clearing denominator K powers likewise stays in R because K/θ=-(θ²+H)∈R. Thus in the reduced archimedean regime, α'=a+bθ+cθ² with integer coefficients and no denominator. The same Vandermonde/imaginary argument gives α=r θ^j whenever |N α|<=2^((1-δ)k), for any fixed δ>0 and k sufficiently large.
+
+If z>1, choose an actual prime p>3 with v_p(A)=h>=2, a=floor(h/2)>=1. Its local algebra is Z_p × O_Q, and R_p=Z_p × (Z_p+p^a O_Q); conductor f is unit on the degree-1 simple component and p^a O_Q on the double quadratic component. For a principal power f^t=(α), α∈f^t⊂f⊂R, absolute norm J^(2t). If J^(2t)<=2^((1-δ)k), restricted rigidity forces α rational times θ-power, impossible at p due its unequal simple/double valuations and θ a p-unit. Therefore necessarily
+  2t log_2 J > (1-δ)k
+for all k sufficiently large. This improves the prior bound with 3+2t by removing the index denominator.
+
+In particular if z>1 and J²<=2^((1-δ)k), f is nonprincipal, hence D_M nonprincipal and M NONMONOGENIC. In u=1,2 the explicit earlier generator β has index exactly z (β=θ²/6 for u=1, β=(θ/2)²/3 for u=2). Thus for sufficiently large n in these two residue classes, within the uniform range z<=2^((1/6-η)n) for any fixed η>0, M is monogenic if and only if z=1 (actual A squarefree). This is a strengthened exact equivalence, not an independent proof of infinite monogenicity. For u=0,z=1 the norm-9 conductor is nonprincipal by restricted norm rigidity as before.
+
+### Stronger different-class order once nonprincipal
+
+For any α∈R of absolute norm m, first perform the same ε reduction and bounded θ reduction, preserving R and increasing absolute norm by at most a constant. Then real embedding has magnitude between c2^(-k/2) and C2^(k/2), complex magnitude <=C sqrt(m) 2^(k/4). Vandermonde interpolation yields
+  |c|<=C(2^(-k/2)+sqrt(m) 2^(-3k/4))
+for α'=a0+bθ+cθ². Hence whenever m<=2^((3/2-δ)k), c=0 for large k, i.e. α' is linear in θ. No need to force b=0 here.
+
+Suppose f^t principal for t>=2 and z>1, and J^(2t)<=2^((3/2-δ)k). At an actual square-part p>3 the reduced α'=a0+bθ remains of simple-component valuation 0 and double-component valuation a*t (normalization v_p(p)=1), because ε,θ,K are p-units. Since the double component valuation is positive, if b were divisible by p then a0 would also be divisible by p, contradicting simple valuation 0. Thus b is a p-unit. In an algebraic closure of Q_p, the two conjugate double-component values differ by b*(θ_2-θ_3), whose valuation is exactly h/2=a for h even, a+1/2 for h odd (local quadratic discriminant exponent h). Yet both individual values have valuation a*t, so their difference must have valuation at least a*t>=2a, strictly greater than h/2 for a>=1. This contradiction proves
+  2t log_2 J > (3/2-δ) k    for principal conductor power t>=2.
+In particular within nonmonogenicity range J²<=2^((1-δ')k), the different class order exceeds (3/2-δ)k/(2 log_2 J) (after ensuring t is not 1). For polynomial singleton p this is a larger explicit constant in the growing bound t≫n/log n.
+
+A similar strengthening for a fully split erased p's single double-component prime ideal is possible: a linear element with p-integral coefficients cannot vanish at exactly one of the two double roots modp, because they coincide in residue. For a quadratic inert double component, a linear element with b p-unit cannot have valuation>=2 there because its conjugates differ with valuation1. These are local basis refinements, not a new independent class-order upper bound.
+
+### Barrier in the remaining conductor-principal band
+
+If f principal and its norm J² above the first threshold but below the relaxed linear threshold 2^((3/2-δ)k), the preceding method shows a reduced generator in R must be a0+bθ. With singleton z=p this gives
+  a0³+H a0 b²-K b³ = C' p²
+where C' is one of finitely many signed constants from J/z and norm changes under bounded θ reduction. Since its double-root valuation is 1 and simple valuation 0, b is a p-unit and a0*2^k≡3b modp (the repeated root is -3*2^(-k) modp). Write L=(a0*2^k-3b)/p. Using original 2^n=A-3 gives the exact identity
+  3 C' = a0³ T - 2^u L²(9b+pL).
+This still contains the large actual cofactor T and does not force a small principal relation. The small-norm theorem already excludes the principal case for polynomial p. No additional contradiction from the binary cubic norm form in the intermediate band found.
+
+The above is a stronger rigorous exclusion of the monogenic sector, not a proof that actual square owners are impossible. No independent monogenicity theorem for infinitely many such n has been found, and generic class-order upper bounds are too large.
+
+
+## 8. Exact low-index generator spectrum and exponential index gap
+
+Use actual cubic M and notation n=3k+u, A=2^n+3=T z², θ³+Hθ+K=0 with H=9*2^(k+u), K=18*2^u, J=[O_M:Zθ]=3z,6z,24z. Earlier small-norm rigidity, with denominator 1 for Zθ, says: for any fixed δ>0 and all sufficiently large k, α∈Zθ nonzero, |Nα|<=2^((1−δ)k) implies α=r θ^j, r∈Q^×, j∈Z. (Proof in §§1 and 7.)
+
+### Linear powers of θ are only j=0,1,3
+
+For all sufficiently large k, uniformly in u, if θ^j∈Q+Qθ, j∈Z, then j=0,1,3. The converse is immediate from θ³=-Hθ-K.
+
+Write c_j for coefficient of θ² when θ^j is expressed in the Q-basis 1,θ,θ². Vandermonde interpolation gives
+  c_j = sum_{i=0,+,−} θ_i^j/F'(θ_i),
+where θ_0 real negative, θ_± complex conjugates. Uniform root bounds from prior rigidity proof give |θ_0|≈2^(-k), |θ_±|≈2^(k/2), and |F'(θ_i)|≈2^k since each derivative is product of two root differences comparable to 2^(k/2). Thus for j<=-1 the real term strictly dominates the sum of the other two in absolute value (by a factor >=c 2^(3k|j|/2)), so c_j nonzero.
+
+For j>=1 and c_j=0, dividing by θ_-^j/F'(θ_-) gives
+  η^j ξ +1 = - (θ_0/θ_-)^j * F'(θ_-)/F'(θ_0)
+with η=θ_+/θ_-, ξ=F'(θ_-)/F'(θ_+). Both η,ξ lie on unit circle, degree <=6 in the S3 normal closure, logarithmic heights O(k): h(θ_i)=O(k) by root bounds, derivative evaluation height O(k). The RHS is nonzero with magnitude at most C(C'2^(-3k/2))^j. Form the purely imaginary linear form
+  Λ=j log η + log ξ - (2m+1) log(-1)
+using principal arguments and integer m=O(j+1) chosen so |ImΛ|<=π. Then Λ nonzero since expΛ−1=−(η^j ξ+1) nonzero, and |Λ|≤(π/2)|η^jξ+1|. Apply the classical complex Baker–Wüstholz lower bound (A. Baker and G. Wüstholz, Logarithmic forms and group varieties, J. reine angew. Math. 442 (1993), 19–62, https://doi.org/10.1515/crll.1993.442.19). The degree and number of logarithms are fixed, modified heights of η,ξ are O(k) and of −1 absolute, coefficients O(j+1). Omit any zero logarithm if present. The nonzero form bound is log|Λ|>=−C_0 k² log(j+2), with absolute C_0. Comparison to the upper bound yields j k <= C_1 k² log(j+2), hence j=O(k log k). No independence assumption on the two logarithms is necessary, only nonvanishing.
+
+For j>=2, the recurrence θ³=-Hθ-K and initial c_0=0,c_1=0,c_2=1 give formal generating function
+  sum c_j X^j = X²/(1+H X²+K X³).
+For m=j−2, its coefficient is the sum over nonnegative integer a,b with 2a+3b=m of (-1)^(a+b) binom(a+b,b) H^a K^b. For m=0 or m>=2 take b0=0 if m even, b0=1 if m odd, and a0=(m−3b0)/2>=0. This leading term has maximal H-power; all other pairs b=b0+2r, a=a0−3r, r>=1. Their magnitude relative to the leading term is at most j^(2r+1)/B^r, B=H³/K²=9*2^(n-2), using the elementary binomial upper bound j^b and leading coefficient at least 1. Total tail relative magnitude <=j³/(B−j²), which tends to zero uniformly for j=O(k log k). Thus c_j nonzero for m=0 or m>=2; m=1 (j=3) has no pair and gives zero. This proves the classification.
+
+### Exact index form and low-index spectrum
+
+For any integral primitive ψ∈O_M write ψ=(d+aθ+bθ²)/J, a,b,d integers. Pair differences are
+  ψ_i−ψ_j=(θ_i−θ_j)(a−bθ_l)/J,
+where l is remaining index since trace θ=0. Discriminant comparison yields
+  I(ψ)=[O_M:Zψ]=|N(a−bθ)|/J².
+Indeed disc(ψ)=disc(θ) N(a−bθ)^2/J^6 and disc(θ)=J² disc(M).
+
+If J² I(ψ)<=2^((1−δ)k), then α=a−bθ∈Zθ has sufficiently small norm for restricted rigidity, hence α=rθ^j. By the linear-power classification, j=0,1,3. In particular ψ has one of the forms
+  (d+r θ)/J;
+  (d−r θ²)/J;
+  (d+r(Hθ²−Kθ))/J,
+respectively, with rational r nonzero.
+
+Let p>3 divide z, so F mod p has simple root s=-2r0 and double root r0=-3*2^(-k) (use actual A=0 modp). Both r0 and s-r0 are p-units. The p-adic embeddings of θ reducing to these roots give transform-value differences that are p-units in each case: θ difference s−r0; θ² difference (s−r0)(s+r0); P=Hθ²−Kθ difference (s−r0)(H(s+r0)−K)=(s−r0)*9*2^u. Since ψ integral, subtracting two such embeddings forces r/J p-integral. Hence v_p(r)>=v_p(J)=v_p(z). For q>3 not dividing z, r is q-integral because a,b integers: immediate in j=0,1 cases; in j=3, a=-rK,b=rH and H,K supported on 2,3. The index formula is I=|r|³ K^j/J², so for all q>3,
+  v_q(I)=3v_q(r)-2v_q(z)=v_q(z)+3(v_q(r)-v_q(z)).
+Consequently z divides every low-index I, and I/z has cube exponents at all primes >3. This holds for arbitrary square-depth z, not only exact singleton, within the low-index threshold.
+
+In particular any generator whose index is coprime to an actual square-part prime p must have
+  I > 2^((1−δ)k)/J².
+For polynomial singleton p, this is an exponential lower bound of order 2^((1−δ)n/3)/p², despite p>3 never being a common index divisor of a cubic field. No contradiction with known existence of huge-index generators.
+
+### Exact minimal index in small-square regime
+
+For u=1,2, the explicit β generators in §6 have index z. If J² z<=2^((1−δ)k), any generator of lower index would be covered by the index spectrum and divisible by z, impossible. Thus minimal index of M is exactly z.
+
+For u=0, the integral generator β=θ²/3 has polynomial X³+6*2^k X²+9*2^(2k)X−12 and index 2z by discriminant transformation. Show that any low-index generator from the index spectrum just proved has index divisible by 2z or 3z. Here J=3z, K=18, both 2 and3 totally ramified, valuations normalized by v_P(P)=1, v_P(r)=3v_p(r) for rational r.
+- j=0: θ has valuation2 at unique prime over3. The coefficient r/J times θ has valuation congruent2 mod3, while d/J rational has valuation multiple3, so a negative term cannot cancel. Hence 3v3(r/J)+2>=0, v3(r)>=1, and v3(I)=3v3(r)-2>=1. Together with z|I, 3z divides I.
+- j=1: θ² has valuation2 at unique prime over2. Same noncancellation yields v2(r/J)>=0, hence v2(r)>=0. Norm θ has v2=1, J odd, so v2(I)=3v2(r)+1>=1. Thus 2z divides I.
+- j=3: P=Hθ²−Kθ has valuation 8 at unique prime over3, because H and K valuations there are 6, θ valuation2, so term valuations 10 and 8 distinct. Again 8 not divisible3, no cancellation against rational d/J. Integrality implies 3v3(r/J)+8>=0, v3(r)>=-1. Then v3(I)=3v3(r)+3v3(K)-2v3(J)>=-3+6-2=1. Thus 3z divides I.
+
+Hence every low-index generator has I>=2z for u=0. If J²*2z<=2^((1−δ)k), the explicit β realizes the minimum 2z.
+
+In particular for any fixed η>0 and all large n in square-part range z<=2^((1/9−η)n), the minimal index of M is exactly z for n=1,2 mod3 and 2z for n=0 mod3, and all generators of low index have a precise three-transform classification. No assumption of z prime or squarefree. The earlier monogenicity equivalence for u1,2 holds in the larger z<=2^((1/6−η)n) range.
+
+### Limitation
+
+This sharp spectrum follows from actual cubic shape and norm rigidity, and gives large quantitative p-index gaps without any independent assumption on the class group. It still does not contradict the possibility of nonmonogenic fields of large discriminant and minimal index z; cubic fields with unbounded minimal index are known. Standard Hunter bounds produce a small generator but do not impose a chosen prime p-index-free condition; the short generator can have exactly index z. No independent infinite monogenicity or generic square-owner exclusion.
