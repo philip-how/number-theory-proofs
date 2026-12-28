@@ -44,3 +44,32 @@ In particular along an actual sequence with log z=o(n) and log M=o(n),
 This applies to T prime (M=2), and more generally dominant-prime kernels with T/q of subexponential height by the prior complementary Pell split.
 Proof: in the preceding argument choose b nearest (R/2)/a. The earlier half-step lower bound R≥[(log D−log M)_+]²/(2log3) ensures b≥2, b=O(L) under ρ<1/3. Replace ε^{-1} by barβ (the normalized j=−1 factor), multiply by the same normalized α^b, and remove rational 2 only when both residual factors have P₂ to exponent1. Balanced log becomes −R/2+b a, log norm =b log3+log M_b with M_b squarefree dividing M. The integral ξ remains nonrational by split-three valuation asymmetry, X,Z positive as before (for X=0 norm D Z² would have T support; if M_b contains every prime factor of T then D≤2M, impossible for log M≤ρL<2L; more directly M_b≤exp(ρL) while T≈exp(2L)). Now logmax≤[1+(η+δ+ρ)/2]L+O(1), log|N|≤(1+δ+ρ)L+O(1), log Z≤(η+δ+ρ)L/2+O(1), |W|≤exp((η+δ+ρ)L+O(1)) and log|E|≤2(η+δ+ρ)L+O(1). Nonzero W follows exactly as before (split-three orientation abs b≥2). Since 3η+2δ+3ρ<1, E/U→0. In S-adic product, |V|=z²3^b M_b, hence ≤|E| z² M_b/y≤exp((−1+3η+2δ+3ρ)L+O(1)). Same ST contradiction. For subexponential z,M choose δ<1/2 and small η,ρ to deduce the limit. 
 This is the same exact dyadic arithmetic lemma, not merely another field/log lattice bound. No proof that the actual R cannot be larger; hence no full owner exclusion.
+
+## 5. Stronger subexponential limit: factor 5/3 via two-term expansion
+In the regime log z=o(n), the factor 3/2 in (2) can be upgraded further to 5/3. The same stronger factor holds for the half-step denominator when log M=o(n). No uniform explicit η range claimed for this stronger statement in this draft.
+Suppose a subsequence has c=lim R log3/L²<5/3 (or c=lim R log3/(2L²) for half-step); by §3 or4, c≥3/2. Pass to a further subsequence with τ=lim distance from R/a to nearest integer (or R/(2a) to nearest integer), τ∈[0,1/2]. With the same critical ξ and b, b log3=(c+o(1))L; a/L→1 and log M_b=o(L). Thus balanced log magnitude=(τ+o(1))L, logmax=(τ+c/2+o(1))L. Nonrationality forces τ+c/2≥1, so τ>0 since c<2. The embeddings have ratio of absolute magnitudes exp((−2τ+o(1))L), hence Z=max(|ξ|,|barξ|)/(2√D)*(1+o(1)), and
+     γ:=lim log Z/L=τ+c/2−1 ≥0.
+By the determinant bound, limsup log|W|/L≤c/2−τ=c−1−γ. If γ>c−3/2, then c−1−γ<1/2, and also γ≤c/2−1/2<1/2. The first Subspace argument gives a contradiction (|E|≤exp((1−ε)L) for some fixed ε>0, log z,log M_b=o(L)). Thus remaining case
+      0≤γ≤c−3/2<1/6.
+Both W,Z nonzero as before. Since E=W²−C Z² has log upper exponent ≤2 max(c−1−γ,γ)≤2(c−1)<c for c<2, exact P= z² N=2 Z W y+E (signed) shows
+      log|W|/L→w=c−1−γ ≥1/2,   P/(2ZW y)→1.
+In particular w>γ. For this second-order calculation, set B=Z y, K=C Z², P=z² N (P signed), and E sign from prior section immaterial. Then P=W²+2BW−K. Consider integer coordinates
+      P₀=8 B³ W,
+      P₁=4 B² P,
+      P₂=P²,
+      E₂=P₀−P₁+P₂.
+Direct expansion, no approximation, gives
+      E₂=4 B² K+4 B W(W²−K)+(W²−K)².                    (*)
+In our remaining phase, the middle term has absolute log exponent 1+γ+3w=3c−2−2γ, since W² dominates K. It exponentially dominates the first term (exponent 2+4γ) because difference 3c−4−6γ≥5−3c>0. It dominates the last (exponent 4w) because difference 2−c+2γ>0. Therefore E₂≠0 for large rows and log|E₂|/L→3c−2−2γ. In particular E₂/P₂→0 since log|P₂|/L→2c greater by 2−c+2γ. Also P₂/P₁→0 since log|P₁|/L→c+2+2γ. Hence P₀/P₁→1 and (P₀−P₁)/P₂→−1.
+Divide P₀,P₁,P₂ by their common positive gcd g₂ to get primitive integer triple; its max absolute coordinate tends to infinity because P₂/P₁→0 with P₂ nonzero (bounded primitive triples would give only finitely many nonzero ratios), and is ≤exp(O(L)). At infinity independent forms are P₀−P₁+P₂, P₁,P₂ on this primitive triple; at2 and3 use coordinate forms. Raw P₀ divisible by y³ and raw P₁ by y², so at2 product≤y^{-5}·2^{3v₂(g₂)}. Raw P₁ divisible3^b and P₂ by3^{2b}, so at3 product≤3^{-3b}·3^{3v₃(g₂)}. Combining with arch product |E₂ P₁ P₂|/g₂³ gives upper bound
+     |E₂ P₁P₂|/(y⁵3^{3b}) = 4|E₂| Z² z⁶ M_b³/y³,
+where M_b=2^{u(b mod2)} regular, or residual ramified factor ≤M in half-step, and log z,log M_b=o(L). Its log exponent is (3c−2−2γ)+2γ−3=3c−5<0. Thus the classical Subspace Theorem again puts primitive triples in finitely many proper rational subspaces. If one subspace occurs infinitely, take a nonzero rational relation d₀P₀+d₁P₁+d₂P₂=0. Divide by P₁ and take the limit, obtaining d₀+d₁=0. If d₀=0 all coefficients would be zero (P₂≠0). Divide by P₂ using d₁=−d₀: limit gives −d₀+d₂=0. Hence the relation is precisely d₀E₂=0, contradiction to (*). This proves
+      liminf R log3/L² ≥ 5/3 under log z=o(n),
+and for half-step with log z,log M=o(n),
+      liminf R log3/(2L²) ≥ 5/3.
+The same phase argument from first order yields for any hypothetical convergent factor c<2, 1−c/2≤τ≤(c−1)/2; after this second-order refinement c≥5/3. Higher-order Taylor/S-unit approach may push further, but C Z² term and rapidly growing coefficient powers become limiting for large γ; no further factor claimed here.
+
+## 6. First-order phase restriction (independent of §5 second-order audit)
+Along any subexponential-squarepart sequence, suppose c=lim R log3/L²<2 and τ=lim ||R/a|| exists on a subsequence. For half-step use c=lim R log3/(2L²), τ=lim ||R/(2a)|| and log M=o(n). The nearest-index ξ construction gives logmax=(τ+c/2+o(1))L. Nonrationality forces τ≥1−c/2>0. Embedding disparity then gives exact coefficient exponent γ=lim logZ/L=τ+c/2−1, and determinant bound limsup log|W|/L≤c/2−τ. If τ>(c−1)/2, both γ and c/2−τ are strictly <1/2 (since τ≤1/2,c<2); thus residual E log<(1−ε)L and the same first-order primitive 2-vector Subspace product ≤exp(−εL+o(L)), contradiction. Hence
+       1−c/2 ≤ τ ≤ (c−1)/2.
+At first-order threshold c=3/2 this pins τ=1/4; for c<3/2 the interval is empty. This phase restriction uses no second-order estimates. Under §5 the hypothetical c=3/2 asymptotic equality is itself excluded. No further phase exclusion claimed.
