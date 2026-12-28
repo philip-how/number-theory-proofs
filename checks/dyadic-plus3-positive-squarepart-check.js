@@ -1,4 +1,4 @@
-const Q=10000;
+let Q=10000;
 function abs(x){return x<0n?-x:x}
 function gcd(a,b){a=abs(a);b=abs(b);while(b){let r=a%b;a=b;b=r}return a}
 function reduce(r){let g=0n;for(let x of r){g=gcd(g,x);if(g===1n)break}if(g>1n)for(let i=0;i<r.length;i++)r[i]/=g}
@@ -60,3 +60,9 @@ const joint=[[17600,2400,0],[17600,5000,0],[17600,5000,1300],[19500,5000,0],[195
 let jointValues=joint.map(([c,rho,h])=>{const r=evalExact(c/2+3*rho/2,h,0,rho,40,20,16,0,10);if(r.N!==149)throw Error('joint rank');return r.F;});
 if(JSON.stringify(jointValues)!==JSON.stringify([-5409200,-1990800,-1535200,-818500,-19000,-6724000]))throw Error('joint certificate');
 console.log(149,jointValues);
+
+Q=60000;
+const factor2=[[99000,0,30000,0],[99000,0,30000,4500],[99000,0,21000,0],[99000,6000,24000,0],[120000,0,0,0],[120000,0,30000,0],[120000,0,30000,15000],[120000,20000,10000,0]];
+const factor2Values=factor2.map(([c,mu,rho,h])=>{const r=evalExact(c/2+3*mu/4+3*rho/2,h,mu,rho,48,31,20,13,13);if(r.N!==244)throw Error('factor2 rank');return r.F;});
+if(JSON.stringify(factor2Values)!==JSON.stringify([-34056000,-33663000,-57819000,-37494000,-81360000,-2700000,-840000,-14810000])||factor2Values.some(v=>v>=0))throw Error('factor2 certificate');
+console.log(244,factor2Values);
