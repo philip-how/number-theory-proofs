@@ -61,3 +61,40 @@ For d=8, D=4, this yields X^{1/8−ε}-wide corridors at p≡1 mod8 about 1/8,3/
 
 Jacobi-sum facts standard and proved above except standard Gauss sum identity and Dirichlet unit/class number theorem. For coefficient-filter approach see Keith Conrad, Jacobi sums and Stickelberger's congruence, https://kconrad.math.uconn.edu/articles/jacobistick.pdf, §2; we derive directly rather than use signs from tables. Resultant and integer grid bounds elementary. No dependence on unverified preprints.
 
+
+
+## Part II. Minkowski simplification and quantitative growing-denominator extension
+This strengthens Part I. Fix rational c≠0.
+
+### Replace ideal class/unit argument by one convex body
+For K=Qζ_d, D=φ(d), totally imaginary, choose any p-place P (p≡1 modd) with norm p. Its Minkowski lattice in C^{D/2} has covolume 2^{-D/2} sqrt(Δ_K) p. The body all complex coordinates magnitude≤R=2 Δ_K^{1/(2D)} p^{1/D} has volume π^{D/2} R^D > 2^D covolume. Minkowski yields 0≠π∈P with all embeddings ≤R≤2√d p^{1/D} using Δ_K≤d^D (cyclotomic discriminant formula). Normπ divisible p, and M=N(π)/p is positive integer ≤(2√d)^D. Hence A=(π)/P is integral ideal norm M, automatically ranges over finite bank for fixed d; no class number or unit theorem needed. For p>M, p∤M and A coprime to all p-places. Normπ≥p also gives every |σπ|≥p/R^{D−1}=p^{1/D}(2√d)^{−D+1}. Thus fixed d balanced arch sizes as in original theorem, and explicit d-growth below.
+
+### Uniform constants
+The previous resultant proof gives, with an ABSOLUTE C and fixed c, and all d≥3, 1≤j≤d−1, j≠d/2, H≤X/(10d), provided d^5 log(d+2) is sufficiently small relative to log X, the crude uniform bound
+$$
+ X^{1-1/D}\exp(C_c d^4\log(d+2))
+ \left(H+1+\frac{(H+1)^2\log(H+d+2)}{\log X}\right).
+$$
+The implied absolute multiplicative constant can be absorbed in exp. Details follow, keeping only generous polynomial exponents.
+
+1. p≈dX/j, so X≪p≤O(dX). Monomial basis inverse embedding matrix entries bounded exp(O(D log d)): determinant absolute sqrtΔ_K≥1, each cofactor Hadamard ≤D^{D/2} since entries on unit circle. Thus all integer coordinates π bounded B≤X^{1/D}exp(O(D log d)). In growth range B<p/2 eventually. M≤exp(O(Dlog d))≪X, so p∤M. No bank of A needed in count because even if M varies, any nonzero norm form value N(π)=pM has at most O(1) prime divisors p≥X: log|N(π)|≪DlogB+ DlogD≪logX+D²logd≪log X. This handles zero resultant tuples without enumerating M.
+
+2. At selected p-place P, J_k=α_k∏_{σ∈S_k}σπ with |S_k|=D/2. Since A norm M, M O_K⊂A so A^{-1}⊂M^{-1}O_K; α_k fractional ideal ∏σ A^{-1}, hence M^{D/2} α_k integral. Upper arch |α_k|≤√p/[p^{1/D}(2√d)^{−D+1}]^{D/2}=exp(O(D²log d)). After clearing denominator Z=M^{D/2} ≤exp(O(D²logd)), coefficients of Zα_k in power basis each ≤exp(O(D²logd)), using same inverse Vandermonde bound. Thus each α_k in an explicit finite rational-coordinate bank of size at most exp(O(D³logd)): enumerate denominator Z≤exp(O(D²logd)) and D numerator coords each bounded by exp(O(D²logd)). Each subset S_k ≤2^D options; number k=d−2. Joint coefficient and subset bank ≤exp(O(d D³logd))≤exp(O(d^4logd)). Signs add factor≤2; no need enumerate ideal classes. Any chosen bank only needs be counted, not constructed.
+
+3. Formal Q_t after common monomial cancellation as proved, degree O(d²D)≤O(d³) (at most O(d²) J factors with degree D/2), clear denominators in α products by common denominators each ≤exp(O(D²logd)), so coefficient log heights O(d² D² logd+d(|t|+1)log(|t|+d+2))≤O(d^4logd+d(|t|+1)log(|t|+d+2)). Coefficient estimates using either embedding size and inverse Vandermonde, or elementary multiplication in power basis: ζ_d powers reduce mod cyclotomic polynomial of degree D whose coefficients ≤2^D (roots unit circle), but ζ_d^k with arbitrary k reduce exponent k mod d first, then at most d reductions. Bound coefficient multiplication cost per multiplication by exp(O(d²logd)) if needed; total polynomial slack O(d^5logd) below can absorb. Easiest estimate coefficients via direct product of linear forms L_σ with coefficients roots of unity, and α products bounded in every embedding; arch coefficient size ≤(D)^{degree} times α heights and |a_t|^d etc; inverse Vandermonde adds exp(O(Dlogd)). After product norm G over D embeddings, degree ≤O(d²D²)≤O(d^4) and coefficient log height O(d^5logd+d²(|t|+1)log(|t|+d+2)); this is generous.
+
+4. Norm N degree D, integer coeff. Resultant R_t^*=Res_U(N,G_t) nonzero as before. Sylvester size O(d^4), total degree O(d^8) crude. Expand determinant and bound polynomial coefficient convolutions by l1 norm: log l1 coeff N,G_t ≤ max log coeff + (#vars)log(degree+#vars) ≪ d^5logd+d²(|t|+1)log(|t|+d+2). Hence log l1 R ≤O(d^9logd+d^6(|t|+1)log(|t|+d+2)). Evaluate |v|≤B, multiplying degree times log B, gives
+$$
+ \log(2+|R_t^*(v)|)\ll d^{10}(\log X+(|t|+1)\log(|t|+d+2)).
+$$
+Therefore nonzero resultant prime divisor count ≤O(d^{10}(1+(|t|+1)log(|t|+d+2)/logX)). For each p, at most D roots U (N monic). Zero-locus grid count ≤O(d^8 B^{D−2}) by fixed total degree version of Schwartz-Zippel, uniform in d. Include U all B choices and O(1) p divisors per nonzero tuple by point 1 (the zero tuple cannot occur for an actual generator).
+
+5. Number other coordinate tuples O((2B+1)^{D−1})≤X^{1−1/D} exp(O(D²logd)). Multiply joint bank exp(O(d^4logd)), polynomial degree/d factors harmless, sum t=−H...H. This gives uniform display.
+
+### Quantitative union
+Fix 0<η<1/5 and 0<κ<1/2. Let L=floor((log X)^{1/5−η}), H=floor(exp(κ log X/L)) (or allow variable H_d=floor(exp(κ log X/D))). For each 3≤d≤L and j≠d/2, D≤L, so H≤X^{κ/D}. Uniform loss C_c d^4log d=o(log X/L), because L^5 log L=o(log X). Thus total pair count union over O(L²) possible d,j is
+$$
+ O\left(X \\exp(-(1-2\kappa-o(1))\\log X/L)\right)=o(X).
+$$
+The union may use H_d varying by denominator; worst saving same. For density-one n, no actual ordinary/square owner p≡1 modd within |n−j(p−1)/d|≤exp(κ logX/φ(d)) for ANY d≤(log X)^{1/5−η}, j/d≠1/2. This is still far from generic owner coverage (allowed rational corridors narrow compared to gaps between Farey slopes; p residue condition restrictive), but genuine growing bank of rational corridors, not a finite union. No unproved uniform number-field analytic input; only Minkowski and elementary algebraic Jacobi sums/resultants. Main scope unchanged: actual unpaired prime owner, not fixed-shift solution.
+
