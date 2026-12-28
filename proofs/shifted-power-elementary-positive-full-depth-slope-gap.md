@@ -7,10 +7,10 @@ For fixed integers e≥2,b≥2,a,s≥1,r≠0, ε=±1, and positive hits
  sD=kX+r, X=b^m, D^e | b^n+εa>0,
 we prove
  liminf n/m ≥ 2e+2+δ_e,
- where δ_2=1/8 (improved to 1/5 if r>0), and δ_e=2(e−2)/(4(e²−1)+1) for e≥3.
+ where δ_2=1/8 (improved to 2/5 if r>0), and δ_e=2(e−2)/(4(e²−1)+1) for e≥3.
 The constants are conservative. This strengthens the previously proved full coefficient 2e+2 and its unbounded additive gap. Entire refinement is elementary once exact Padé carry identities are established. No ST, no assumptions on base primality or rational residue coprimality, no generic-owner conclusion. The [earlier effective full slope](shifted-power-effective-full-depth-slope-height-loss.md) ensures a uniform lower bound h0=n−(2e+2)m≥−C for fixed parameters.
 
-Suppose an infinite sequence m→∞ with n≤(2e+2+δ)m for fixed 0<δ<δ_e. Use T=κX, κ=k/r, d0=(1+T)^e, Q0=ε r^e Q/(a s^e), Q=(b^n+εa)/D^e. Thus d0Q0=1+ε b^n/a. Put c=ε b^h0/a, h0=n−(2e+2)m, so |c| bounded below, |c|≤X^δ, fixed denominator as h0 bounded below. Fix small partition constant λ as in earlier inverse carry theorem (may decrease as needed depending on fixed parameters and c's lower bound). The earlier partition j=max{j=1 or k^(j−1)≤λX} capped at J>e+3, carries fixed lattices. For 3≤j≤e, prior offdiagonal Padé alternatives give slopes at least min(2e+1+(e+j−1)/(e+1),2e+3−2/j) ≥ 2e+2+min(1/(e+1),1/3); at j=e+1 the offdiagonal [0/1] exponents coincide at 2e+2+(e−1)/(e+1), and for j≥e+2 the baseline e+j+e/j≥2e+2+e/(e+2). At the cap J>e+3 use e+J directly. All exceed the stated threshold. Thus only j1 and j2.
+Suppose an infinite sequence m→∞ with n≤(2e+2+δ)m for fixed 0<δ<δ_e. Use T=κX, κ=k/r, d0=(1+T)^e, Q0=ε r^e Q/(a s^e), Q=(b^n+εa)/D^e. Thus d0Q0=1+ε b^n/a. Put c=ε b^h0/a, h0=n−(2e+2)m, so |c| bounded below, |c|≤X^δ, fixed denominator as h0 bounded below. Fix small partition constant λ as in earlier inverse carry theorem (may decrease as needed depending on fixed parameters and c's lower bound). The earlier partition j=max{j=1 or k^(j−1)≤λX} capped at J>e+3, carries fixed lattices. For 3≤j≤e, prior offdiagonal Padé alternatives give slopes at least min(2e+1+(e+j−1)/(e+1),2e+3−2/j) ≥ 2e+2+min(1/(e+1),1/3); at j=e+1 the offdiagonal [0/1] exponents coincide at 2e+2+(e−1)/(e+1), and for j≥e+2 the baseline e+j+e/j≥2e+2+e/(e+2). At the cap J>e+3 use e+J directly. All exceed the stated threshold except j=3 when e=2 and r>0; §5 treats that case by an exact carry. Thus the other cases reduce to j1 and j2.
 
 ## 1. j=1: second low carry plus resultant
 
@@ -33,7 +33,7 @@ Consider the polynomial resultant eliminating Y between F1=(left of (2) minus ri
 
 But F2 irreducible in C[Y,Z] since linear in Z with coefficient f(Y) and nonzero constant −eα (hence primitive); common factor implies substitution Z=eα/f(Y) into F1 gives identity
  (f+eα(α−Y/e))^e(f+eαY)=f^(e+1)+c(eα)^(e+1).            (3)
-The RHS can have a multiple root only at the unique root of f', because f cannot vanish at RHS roots; any multiple root has multiplicity exactly2, since f quadratic nonconstant and cα≠0. But left has an e-th power of a quadratic with nonzero leading coefficient c2. For e≥3 it has roots multiplicity≥3; for e2 either two distinct double roots or a root multiplicity≥4. Both impossible. This proves j1 exclusion.
+The RHS can have a multiple root only at the unique root of f', because f cannot vanish at RHS roots; any multiple root has multiplicity exactly2, since f quadratic nonconstant and cα≠0. But left has an e-th power of a quadratic with nonzero leading coefficient c2. For e≥3 it has roots multiplicity≥3; for e2 either two distinct double roots or a root multiplicity≥4. Both impossible. This proves j1 exclusion for δ<1/(2e+1); §4 sharpens this to δ<2/5 at e=2.
 
 ## 2. j2 for e≥3: mixed carry loss and bounded-coefficient irreducibility
 
@@ -103,10 +103,31 @@ Using A=(4/3)V−72q' and q'κ=W−M, equation (7) after division by X gives exa
 
 The bracket has a fixed denominator. Since |M|≪k³/X²≤constant λ³ X, the right side divided by X has magnitude o(1)+O(λ³). Choosing λ small enough forces the bracket to vanish exactly. Thus v+72M=0.
 
-But B²/|q'|≍|W|X²/k³≫λ^(−3), since |W|≳X; in particular V=3B²+108q'>0 and v≍B²/X. If r>0, then κ>0 and M∼κ³/(4X²)>0, contradicting v+72M=0. Thus in this sign branch j2 permits every δ<1/2; the limiting j1 margin is δ<1/5.
+But B²/|q'|≍|W|X²/k³≫λ^(−3), since |W|≳X; in particular V=3B²+108q'>0 and v≍B²/X. If r>0, then κ>0 and M∼κ³/(4X²)>0, contradicting v+72M=0. Thus in this sign branch j2 permits every δ<1/2; the refined j1 margin in §4 is δ<2/5.
 
 For either sign, equality v+72M=0 implies B²/X≍k³/X². Substitute B≍|W|X/k² to obtain k⁷≍|W|² X³. Hence k≪X^((5+2δ)/7), while the first residual gave k≳X^(3/4). These are incompatible for δ<1/8. This proves the claimed universal depth-two margin.
 
-## Conclusion
+## Conclusion of universal bound
 
 Every branch is excluded for each fixed δ below the stated threshold. All carry identities use fixed-denominator rational lattices or the explicitly accounted Δ loss; all asymptotic constants may depend on the fixed parameters and the chosen δ. The estimates genuinely improve the coefficient beyond 2e+2 and use only finite polynomial identities, irreducibility and elementary resultant root bounds. The entire statement remains conditional on the specified fixed rational residue shape, not an exclusion of arbitrary square-divisor residues.
+
+## 4. Depth-two j1 exact linear reduction improves positive-residue global margin
+
+Use prior j1 notation, write C for the low carry A, so |α|=O(X^δ), C=O(X^(2δ)), Y=B/X, Z=X². For e=2, exact equations are
+ Z(3Y²/4−5αY/3+C)=2α,
+ F1/Z=2α+(α²+αY−3Y²/4)Z+(α²Y−αY²+Y³/4−c)Z²=0.
+Substitute Y²=20αY/9−4C/3+8α/(3Z) and Y³=Y·Y² then reduce once more. Exact cancellation gives
+ Z[(α²−27C)Y+48α C−81c]+81C−15α²=0.
+In detail the Z-linear leftover is C−5α²/27, and the Z² coefficient after cancelling linear YZ terms is (α²/81−C/3)Y+16α C/27−c. Define A'=α²−27C,U'=81c−48αC,V'=81C−15α². Then A' B X=U' X²−V'. Since A',B,U' have fixed rational denominators, V'∈X times fixed lattice, while |V'|=O(X^(2δ))=o(X) if δ<1/2. Hence V'=0, C=5α²/27, A'=−4α²≠0, and Y=U'/A'. Substitute in first quadratic:
+ Z(3U'^2/4−5αU'A'/3+C A'^2)=2α A'^2.
+Left is Z times fixed lattice; right nonzero magnitude O(X^(5δ)), impossible for δ<2/5. Thus e2 j1 margin improves to 2/5. For r>0 j2 supports δ<1/2; the direct j3 offdiagonal margin is 1/3, and the next section removes that bottleneck. Universal both-residue coefficient remains ≥6+1/8=49/8 until negative j2 is further improved.
+
+## 5. Depth-two j3 exact final carry removes the 1/3 bottleneck
+
+Assume n≤(6+δ)m, δ<1/2, j=3. Partition k²≤λX, k≳X^(1/3). The prior [0/1] Padé alternative k³≳X² is impossible by k≤√(λX); the other gives b^n≳k X⁶, so k≲X^δ. Write B=B3, c=ε b^(n−6m)/a. The exact [0/1] carry
+ M'=[(1+5κX/4)B+4κ³]/X²
+ has fixed denominator, and d0 M'=cX(1+5κX/4)+κ⁵/4, with d0=(1+κX)^2. This gives M'=O(|c/κ|+|κ|³/X²). Rearrange exactly:
+ (4κ²M'−5cκ)X²+(8κM'−4c)X+4M'−κ⁵=0.
+Consequently 4κM'−5c=O(|c|/(|κ|X)+|κ|⁴/X²)=o(1), since k≲X^δ, k≳X^(1/3), |c|≤X^δ and δ<1/2. Fixed denominator forces exact zero, so residual κ⁵=6cX+4M'=M'(24κX/5+4). Therefore
+ M'=5 k⁵/[4r⁴(6kX+5r)].
+Its fixed denominator forces integer 6kX+5r to divide fixed constant times k⁵, while gcd(6kX+5r,k) divides5r. Thus |6kX+5r| bounded, impossible. This excludes j3 for δ<1/2. j≥4 baseline larger than1/2. Combining §4 j1 (2/5) and §3 positive r j2 (1/2) gives conservative final positive-residue depth-two coefficient 6+2/5=32/5 for arbitrary fixed signed shift a and fixed positive rational residue r/s (r>0). The all-signed-residue universal coefficient remains 49/8. The e≥3 coefficient from §2 unchanged.
