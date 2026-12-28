@@ -1,0 +1,90 @@
+# Ramified ideal-class banks in actual shifted-factorial trace fields
+
+AI-assisted research, 28 December 2026. Unconditional pointwise results on class groups and on the local index at every actual exterior prime of a fixed shifted factorial. This does not prove squarefree infinitude for Erdős #1102.
+
+## 1. Construction and exact local depth
+
+Fix a positive integer c and an odd prime r. For sufficiently large n, put
+
+    N = n!/c,   B = r^r N/(r−1)^(r−1),
+    f(X) = (X−1)^r + BX,    K = Q(ε), f(ε)=0.
+
+The assertions below also hold if r varies with n in [√n/4,√n/2] (choose such a prime by Bertrand). Indeed (r−1)^(r−1) divides the product of the first r−1 positive multiples of r−1, all at most (r−1)^2≤n/4, and the remaining part of n! contains a disjoint block of c consecutive integers, so c divides that remaining product. In particular B is integral. For n sufficiently large, a prime q in (n/2,n] exceeds r and all prime divisors of c. Then v_q(B)=1. The translated polynomial
+
+    g(Y)=Y^r+BY+B
+
+is q-Eisenstein, so [K:Q]=r. The root ε is an algebraic integer unit, of norm 1 since the constant term of f is −1. Its translate η=ε−1 satisfies η^r=−Bε.
+
+For a rational prime q dividing B, and a prime ideal P above q, write e_P for the ramification index and normalize v_P(P)=1. The identity gives
+
+    r v_P(η) = e_P v_q(B).
+
+Thus if r does not divide v_q(B), e_P is divisible by r; there is a unique P, totally ramified, with P^r=(q). For q≠r this is tame, and the exponent in the field discriminant is r−1. If r divides v_q(B)=rk>0 and q≠r, then g(q^k Z)/q^(rk)=Z^r+q^{k(r−1)}u Z+u, where u=B/q^(rk) is a q-adic unit. Its reduction Z^r+ū is separable, so K⊗Q_q is unramified. No assertion of tame ramification is needed at q=r.
+
+Now let p>n divide N+1 (equivalently n!+c for large n). Here p∤r(r−1)c. The monic polynomial discriminant, from the resultant with g', is
+
+    disc(g)=(-1)^(r(r−1)/2) B^(r−1) [r^r+(r−1)^(r−1)B].
+
+For the resultant, at any root u of g', r u^(r−1)=−B and g(u)=B[(r−1)u/r+1]. Taking the product over the r−1 such roots (even in number), and multiplying by r^r, gives the displayed formula. The bracket is r^r(N+1). Reducing mod p, a common root of g and g' must be y0=−r/(r−1), which is indeed a common root, and g''(y0)≠0. Thus there is exactly one double root, defined over F_p, and every other root is simple. Hensel factorization lifts the double linear factor into a monic quadratic G over Z_p and the remaining factors into pairwise coprime unramified factors. Resultants between these factors are units, hence with h=v_p(n!+c), v_p(disc G)=h. Completing the square (p odd) writes its quadratic algebra as Q_p[T]/(T²−D), v_p(D)=h. Stripping the p^(floor(h/2)) factor from T yields the maximal quadratic order (split or unramified when h even, tamely ramified when odd). Consequently
+
+    v_p([O_K:Z[ε]]) = floor(h/2),
+    v_p(disc K) = h mod 2.
+
+In particular every actual exterior square owner produces a nonmaximal local quadratic order, with exact index. For the negative shift take B=−r^rN/(r−1)^(r−1); the identical proof applies with bracket r^r(1−N). The choice of sign changes only the unit rank in the next argument.
+
+## 2. A large elementary r-subgroup of the class group
+
+Let T={q prime: r∤v_q(B)}, t=|T|. For q∈T let P_q be the unique prime of K above q. Their ideal classes generate a group killed by r. We show
+
+    dim_F_r <[P_q]:q∈T> ≥ t−u−1,
+
+where u is the Dirichlet unit rank of K. For positive B, g'(y)=r y^(r−1)+B>0 on R, so K has one real embedding, (r−1)/2 conjugate pairs, and u=(r−1)/2. For negative B the weaker u≤r−1 suffices.
+
+Let V be the F_r-span of rational prime classes q∈T in Q×/Q×^r, of dimension t. The kernel of V→K×/K×^r has dimension at most one: adjoining ζ_r to Q does not kill any rational classes (norm, degree r−1), and L=K(ζ_r) has degree r over Q(ζ_r) by coprimality. Over a field containing ζ_r, two independent r-th-root classes would generate an extension of degree r² by elementary Kummer theory. This proves the kernel bound. More specifically, the kernel is zero unless K=Q(a^(1/r)) for a nontrivial rational class a, since any such root in K generates K. The image of O_K× modulo K×^r has dimension at most u; roots of unity are ±1 because K has odd degree, so their r-th powers do not contribute.
+
+For each ideal relation ∏P_q^{a_q}=(α), raising to the r-th power gives α^r=w∏q^{a_q} for a unit w. Hence all relation vectors lie in the preimage of the image of the unit group under V→K×/K×^r. That preimage has dimension at most u+1, proving the bound (or u when K is not pure). This deals with all F_r-linear relations, not merely pairwise independence. There is at least one explicit relation, from (η): at a q with v_q(B)=rk+a and 0<a<r, its ideal exponent is rk+a, modulo the rational factor q^k it becomes a; at q with v_q(B)=rk, all local exponents after subtraction are zero. Thus the vector (v_q(B) mod r)_{q∈T} is a nonzero relation.
+
+## 3. Rank and class-number asymptotics
+
+For fixed r and c, let
+
+    κ_r = 1− Σ_{j≥1} 1/(rj(rj+1)).
+
+Then t∼κ_r n/log n. To see this, fix an integer cutoff H. For q>n/H and n large, q^2>n and q∤r(r−1)c, so v_q(B)=floor(n/q). For 1≤m<H, the prime number theorem counts q in (n/(m+1),n/m] asymptotically as (n/log n)/(m(m+1)). The excluded primes q≤n/H are at most (1/H+o(1))n/log n. Let H→∞, omit m divisible by r, and use the telescoping sum Σ1/(m(m+1))=1. For r=3 the elementary digamma sum gives κ_3=π/(6√3)+log(3)/2 (approximately 0.8516).
+
+If r∈[√n/4,√n/2], then each prime q∈(n/r,n] exceeds 2√n, r and all prime divisors of c, and has v_q(B)=floor(n/q) between 1 and r−1. Thus t≥π(n)−π(n/r)∼n/log n, and t≤π(n)+O_c(1). The unit-rank loss is O(r)=o(n/log n), so the class number h_K satisfies, for both signs,
+
+    log h_K ≥ (t−u−1)log r ≥ (1/2−o(1))n.
+
+This exponential lower bound is pointwise along the actual factorial indices; it is not a statement about random fields.
+
+## 4. Exact fundamental unit and sharp rank for positive cubic fields
+
+We prove a stronger cubic assertion valid for B=K_0 n! with any fixed positive rational K_0 (integral eventually). In this section r=3. The real root 0<ε<1 satisfies (1−ε)^3=Bε, hence Bε<1 and ε≥1/(8B) for large B. Its conjugate pair has modulus ε^(−1/2). The rank-one unit group modulo sign is generated by a fundamental unit; we prove ε itself generates it. If ε is a proper power, it is a prime power ε=ν^ℓ with ν a unit and ℓ prime (take ν positive real). Its norm is 1: for odd ℓ this follows from norms, and for ℓ=2 the real-positive embedding has positive norm in this signature.
+
+We use the unconditional pointwise [factorial valuation-mass theorem](factorial-valuation-residue-mass-primitive-pell.md), which gives for fixed m each residue class of v_q(n!) modulo m a proportion 1/m of the total weighted mass Σv_q(n!)log q. Multiplication by fixed K_0 or deletion of finitely many primes changes that mass by O(n). In particular the mass from primes q≠2,3 with 3∤v_q(B) is (2/3+o(1))log B.
+
+Write the minimal polynomial of ν as X³−aX²+bX−1 (ν cannot be rational, since ε has degree 3). For ℓ=2 the elementary symmetric functions of ν² give
+
+    a²−2b=3,  b²−2a=3+B,
+    (a−3)(a+1)^3=4B.
+
+The two factors differ by 4, so all the mass from q≠2,3 with 3∤v_q(B) must occur in a−3. But the conjugates give |a|≤3ε^(−1/4), hence log|a−3|≤(1/4+o(1))log B, a contradiction. For ℓ=3 the trace and second symmetric functions give
+
+    a(a²−3b)=0,   b³−3ab=B.
+
+If a=0 then B is a cube, impossible by the mass theorem. Otherwise a=3d, b=3d² for an integer d, and B=27d³(d³−1). Again all the nonmultiple-of-three valuation mass away from 3 lies in d³−1, since gcd(d,d³−1)=1. But B=27d³(d³−1)>0 implies |d³−1|≪√B for large B, giving at most (1/2+o(1))log B, a contradiction.
+
+For ℓ≥5 use local valuations and the archimedean norm. Let q|B be distinct from ℓ and such that q^j≠1 mod ℓ for j=1,2,3. At each P|q, reduction of ν^ℓ=ε=1 in the residue field shows ν=1 there (the degree is at most 3), and (ν^ℓ−1)/(ν−1) reduces to ℓ≠0. Thus v_P(ν−1)=v_P(ε−1). Taking norms and using (ε−1)^3=−Bε gives
+
+    v_q(Norm(ν−1)) = v_q(B).
+
+On the other hand |Norm(ν−1)| ≤ 4 ε^(−1/ℓ) ≤ 4(8B)^(1/ℓ). For q=2, the preceding transfer applies to every ℓ≥5 except 7, so v_2(B)log2∼n log2 forces ℓ≪log n (also true for ℓ=7).
+
+For each fixed ℓ=5,7,11,13 the forbidden residue classes among nonzero mod ℓ are a subset of the union of roots of x²=1 and x³=1, of size at most 4 (only 2 for ℓ=5). The prime number theorem in progressions, with v_q(n!)=n/(q−1)+O(log n/log q), shows the good primes contribute a proportion at least 1−4/(ℓ−1) (1−2/4 for ℓ=5) of log B, strictly exceeding 1/ℓ. The summed error is O(n); q=ℓ contributes O(n) as well. For moving 17≤ℓ≪log n, discard q≤exp(√log n), whose mass is O(n√log n) by Mertens' estimate, and use the Brun–Titchmarsh inequality for each forbidden class for q above this cutoff. Partial summation of π(x;ℓ,a)≤2x/((ℓ−1)log(x/ℓ)) bounds the mass per class by at most (2+o(1))log B/(ℓ−1), uniformly since log ℓ=o(√log n). The total bad mass is at most (1/2+o(1))log B, leaving a good mass strictly exceeding log B/ℓ. In all cases this contradicts the norm bound. Hence no prime ℓ is possible and ε is fundamental.
+
+For B=27n!/(4c), apply this to the relation argument of §2. Since (ε−1)^3=−Bε, the cubeclass of ε is exactly that of B^(−1) in K×/K×³. Therefore the relation subspace on T is the preimage of the one-dimensional unit image and contains the explicit vector from §2. If K is not pure cubic, the rational cubeclass map is injective, so this relation subspace is exactly that line. The subgroup generated by the ramified ideals has rank exactly t−1. Without the nonpure hypothesis the unconditional rank is at least t−2. A sufficient condition for nonpurity is that N+1 is nonsquare, because a pure non-Galois cubic has quadratic discriminant resolvent Q(√−3), whereas our cubic has discriminant squareclass −3(N+1).
+
+## Scope
+
+These fields give large actual class groups and exact local prime-power depth information for shifted factorials. Neither the ramified classes nor the local index formula forbids a single entirely unrestricted exterior square owner. No squarefree-infinitude conclusion is made.
