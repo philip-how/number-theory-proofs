@@ -180,3 +180,27 @@ with a sufficiently small constant \(c_1>0\) for the fixed shifts and \(A\). For
  h\ge(1-o(1))\frac{X^\beta}{(1-\beta)\log X}.
 \]
 Here the binomial term is \((1-\beta+o(1))h\log X\) at the comparison scale and the abc error is \(o(h\log X)\); much smaller gaps are excluded by marker size. Both arguments are uniform over any fixed finite menu of shifts. These are shared-divisor restrictions, and do not exclude a square that only occurs at one row.
+
+
+### Extension through 1,000,000 (28 December 2026)
+
+**The same thirteen triples listed above are exhaustive for every odd prime p≤1,000,000 and every n≥2.** There are 78,497 odd primes and 37,550,245,027 tested pairs 2≤n<p. The new seven bands were independently checked using two distinct modular representations, with identical prime and pair counts and no further square lifts. This is an exact finite certificate, not an asymptotic exclusion or fixed-shift squarefree-infinitude theorem.
+
+| Prime band | Primes | Tested pairs | Tame +1 | Tame −1 | Square lifts |
+|---|---:|---:|---:|---:|---:|
+| 300001–400000 | 7863 | 2749378691 | 17731 | 17716 | 0 |
+| 400001–500000 | 7678 | 3455319308 | 17360 | 17375 | 0 |
+| 500001–600000 | 7560 | 4157575030 | 16860 | 16903 | 0 |
+| 600001–700000 | 7445 | 4838445077 | 16880 | 16889 | 0 |
+| 700001–800000 | 7408 | 5555362310 | 16796 | 16741 | 0 |
+| 800001–900000 | 7323 | 6223654181 | 16356 | 16348 | 0 |
+| 900001–1000000 | 7224 | 6861055310 | 16037 | 16164 | 0 |
+| New total | 52501 | 33840789907 | 118020 | 118136 | 0 |
+
+Combined tame totals are +1: 176,598; −1: 176,324. Independent prime enumeration checks the band and pair totals, and an independent direct modular loop through 100,000 reproduces the original thirteen triples. Prime 2 and primes ≤n cannot divide either unit shift, so no further n are omitted for these primes.
+
+**Reproducible checkers.** [Two-digit AVX-512 checker](../checks/factorial-unit-square-census-avx512-digits.cpp) and [single-residue AVX-512 checker](../checks/factorial-unit-square-census-avx512-direct.cpp). On a machine supporting AVX512F/DQ, compile either using `g++ -O3 -march=native -fopenmp source.cpp -o census`, then `OMP_NUM_THREADS=1 ./census 300001 1000000` or use the seven individual bands. Do not use fast-math flags.
+
+The digit checker stores n!≡a+pb (mod p²), with 0≤a,b<p. At each step t=an, q=floor(t/p), a=t−pq, b=(bn+q) mod p. Active-lane integer intermediates are at most p²+p; inactive lanes also remain bounded by (10⁶)²+10⁶<2⁵³. Reciprocal multiplication and floor only estimate the quotient (error <10⁻⁸, so at most one off); exact integral FMA residual signs/comparisons and ±p correction recover the quotient exactly. Both digits therefore remain exact. The single-residue checker instead stores f=n! mod M with M=p², computes x=fn exactly as a 64-bit integer (<10¹⁸<2⁶³), estimates q=floor(x/M) from binary64 conversion and reciprocal multiplication (at most one off), and computes r=x−qM and ±M corrections using **integer** SIMD. The product qM is below 10¹⁸+10¹²<2⁶³, and the corrected residue is exact. It directly tests f=1 or M−1, not tame digits or floating-point FMA. In both implementations only n<p are counted. All reported square contacts are also checked by exact modular multiplication.
+
+The two implementations independently exhausted all 33.84 billion new pairs, so the earlier list remains complete within the stated bound. Nothing here excludes a contact at a larger prime.
