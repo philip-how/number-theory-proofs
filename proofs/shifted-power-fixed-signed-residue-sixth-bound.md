@@ -141,3 +141,27 @@ Improved-constant combined rational theorem computational check PASS: 36,144,376
     assert total==36144376
 
 Implementation note: when X^6//C−s*a is nonpositive, the Python bit_length() convention can overstate nmax by at most 1; such rows still fail nmax≥nmin because nmin≥9. This scan establishes no infinite result; it checks signs/quantifiers and small parameter boxes.
+
+## Small rational residue extension
+
+Theorem. Let b≥2,a,r,s≥1, gcd(b,ars)=1. For either sign ε and either sign σ, suppose D is a positive integer, sD=εr+k b^m with integer k≥1, and D² divides N=b^n+σa>0. Put
+  L=ceil(log_b(4 r²s)), C=2^16 a^4 r^6 s^8.
+If m−L≥3 and X=b^(m−L)≥C, then
+                    N > b^(6(m−L))/(s² C).
+In particular n≥6m−18 log_b r−16 log_b s−O_(a,b)(1), uniformly for moving r,s in the explicit range. This handles signed rational residues ±r/s modulo b^m, with no bound on k or cofactor. A residue with both r,s=b^{o(m)} still has the sixth-depth cutoff. If r/s varies, the high part condition k≥1 matters.
+
+Proof via a coefficient extension of the two rational-residue carry theorems. Let E=sD, u=s², A=s²a. Then E² divides M=s²N=u b^n+σA, E=εr+k b^m. It is enough to extend the theorem for M=b^n±A to general 1≤u≤A with gcd(A,b)=gcd(r,b)=1 (no gcd(u,b) needed). Take C=2^16 A^4 r^6, L=ceil(log_b(4r² sqrt(u))), X=b^(m−L)≥C, m'=m−L≥3, K=k b^L/r≥4r sqrt(u), P=r² M/E² integer, so M=(1±KX)²P. The localization congruences in Z[1/r], inverse series and every polynomial carry identity of the two earlier proofs hold verbatim after replacing the monomial b^n by u b^n and the fixed shift a by A. The following explicitly checks the only places the coefficient could affect their use (with the improved constants and exceptional-factor simplification of positive-residue B1).
+
+1. Admissibility at low n: since (1±KX)²≥(3/4)K²X² and K≥4r sqrt(u), M≥(3/4)K²X² before any inverse. Thus u b^n=M−σA>u X²/2 and n≥2m'. As before P≡σA mod X. The exceptional P=A (positive shift) is impossible by item 4; P≥X±A≥X/2, hence u b^n≥(3/8)K²X³−A>u X³/2 and n≥3m'.
+
+2. Every large-K case has M≥ X⁵/(64 A²r²), so M−σA>u X⁴/2 because X≥C and u≤A. Thus n≥4m'. In every small-K case, as established in those proofs, P≥X²/(3r) once the exceptional t=0 is ruled out. Hence M≥(1/4)K² X⁴/r≥4u r X⁴ and n≥4m'. In B1/C1 (the small K² branch), once exceptional w=0 is ruled out where necessary, the weakest lower bound is P≥X³/(4r²), so M≥(3/16)K²X⁵/r²≥3u X⁵ and n≥5m'. This covers all of the next carries in B1/C1.
+
+3. In B2/C2 (large K² branches, where 3AK²≥X/(2r²)), to infer n≥5m' suppose n<5m'. Then M<u X⁵+A. Every prior inequality K²t≤4M/X⁴ (or better) implies K²t<6u X. Since t≥1/r, K²<6ur X. Also K≥sqrt(X/(6A r²)), so 4Kt<24u sqrt(6A)r sqrt X. In those branches where first carry is dX=3c+4Kt, c is either (3AK²−t)/X or (3AK²+t)/X; hence c<1+18Aur (using t/X≤6u/K²<1). In branches where first carry is dX=4Kt−3c>0, the first expression is even smaller. Therefore in all cases
+0<dX<3+54Aur+24u sqrt(6A)r sqrt X<X/r²,
+since sqrt X≥256 A²r³ and u≤A (the large square-root term divided by X/r² is ≤24sqrt(6)/256<0.23; constant term <0.001). But d∈r^(-2)Z positive, contradiction. Hence n≥5m'. All later carry contradictions, denominator thresholds and size bounds use M itself, not u b^n, and so remain unchanged.
+
+4. In the initial P=A and exceptional t=0 or w=0 cases, the factor arguments in the earlier proofs clear denominators r^j, j=2,3,4, to exhibit a positive integer factor of r^j u b^n of the form hX±2r, 2hX±3r or 3hX±4r, where h=rK positive integer. Since gcd(r,b)=1 and m'≥3, common primes with b are confined respectively to 2,3,2 with valuation at most 1,1,2. Thus each factor is at most 4r⁴u. In fact each exceeds X−4r, and X≥65536 A⁴r⁶≫4r⁴u+4r, contradiction. This includes the added positive residue B1 identity M−A=A K³X³(4+3KX) at w=0.
+
+Everything else is independent of the leading coefficient: signs, normalized bounds K²t≤2X²/C or ≤4X²/C, C1/B1 cofactor coefficients, positivity, gcd contradiction and short-carry magnitudes. Thus the same exact proof gives M>X⁶/C. Substituting u=s²,A=s²a yields L=ceil(log_b(4r²s)), C=2^16 a⁴r⁶s⁸; divide M by s² to obtain claimed N bound. Finally N≤(a+1)b^n for either shift, so n≥6m−18log_b r−16log_b s−O_(a,b)(1), with strict inequalities in the raw result.
+
+Scope: the theorem excludes actual square divisors in the small rational-residue corridor, at depth exceeding roughly n/6 after height corrections, while arbitrary generic residues remain unaffected. No claim of fixed-shift squarefree infinitude. The coefficient extension passed an independent algebraic audit.
