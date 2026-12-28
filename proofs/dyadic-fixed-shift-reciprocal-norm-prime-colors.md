@@ -82,3 +82,77 @@ For b≥3 take a0=3: b^m≥9, so N_3=b^m−8≡1 mod8 is positive. For b=1 take 
 If both signed families have only finitely many ordinary actual contacts, this also forces infinitely many color-7 base-2 Wieferich primes. If both have finitely many unbounded contacts, then all sufficiently new odd-valuation witnesses are bounded odd-depth contacts for their corresponding sign by the same unit-derivative argument as in §3.
 
 No analytic prime distribution theorem or unproved preprint is used in the arguments above. No claim of literature priority is made. The proofs do not establish the existence of ordinary contacts for arbitrary fixed b, nor any fixed-shift squarefree-infinitude result.
+
+
+## Addendum: rational targets, exponent parity, and simultaneous contact pairs
+
+This is an elementary extension to the reciprocal norm prime-color theorem. No analytic density input is used.
+
+### 5. Odd rational targets
+
+Replace the positive odd integer b by any positive rational b=u/v, with u,v coprime positive odd integers. The two signed original families are now the integer numerators 2^n v±u, and a contact at an odd prime p prime to uv has the equivalent form 2^n≡∓b modulo p.
+
+Fix m=2^j, j≥1, and use
+
+    M_a = u^m+2^a v^m.
+
+Because u,v are odd, both their mth powers are 1 modulo 8. Every prime dividing M_a is odd and prime to uv. The same quadratic norm conditions hold: odd a gives only prime colors 1,3 modulo 8, while even a gives only 1,5. For p in color 3 or 5, the index of <2> in F_p^× is odd and -1 belongs to <2> because (2/p)=-1. The actual equation b^m=-2^a modulo p implies b and -b both lie in <2>, since m is a power of 2.
+
+The anchors a0=1 and a0=2 still have total color valuation odd, while every a≥3 has total relevant color valuation even. The same finite-period freezing of M_a at any finite set of primes gives infinitely many odd-valuation witnesses in both colors, actual contacts of both signed numerator families. To preserve exact valuations at p, it suffices to preserve 2^a modulo p^{v_p(M_a0)+1}.
+
+All bounded-depth conclusions also extend. For p prime to uv let s_b=v_p((u/v)^{p−1}−1), with infinity allowed when u=v=1. If s_b<s_2, comparing the (p−1)st powers as in the integer theorem gives exact reciprocal valuation s_b, since m is prime to p. Multiplication by v^m does not affect the valuation. Thus every finite-set exclusion yields a color witness which is either an unbounded original contact or a bounded contact of odd depth.
+
+For the complementary color 7 use odd signed integer coefficient exponents a, and the odd integer numerator
+
+    N_a=|u^m−2^a v^m|       if a>0,
+    N_a=|2^(−a)u^m−v^m|    if a<0.
+
+Since a is odd, these numerators are coprime to 2uv and nonzero. Every prime divisor is 1 or 7 modulo 8, as b^m=2^a. At color 7 the quotient F_p^×/<2> has 2-primary part precisely C_2, and the class of b is annihilated by m. Exactly one of b,-b belongs to <2>, giving exactly one signed original contact.
+
+If b≤1, use the anchor a0=1, for which N_a0=2v^m−u^m≡1 mod8. If b>1, use a0=−1, for which N_a0=2u^m−v^m≡1 mod8. For all sufficiently large positive odd a, N_a=2^a v^m−u^m≡7 mod8. Freeze all anchor color-7 valuations and an arbitrary finite color-7 set by fixing rational 2^a modulo each p^{v_p(N_a0)+1}; multiplication by a power of 2 and the absolute value do not change odd prime valuations. The even frozen contribution and odd total force a new odd-valuation color-7 prime. This gives infinitely many witnesses across the union of the two signs. In the edge case b=1 all color-7 witnesses are minus contacts, never plus contacts.
+
+### 6. Exponent parity in color 5
+
+For any rational b as above, color 5 has infinitely many actual contacts in EVEN exponent rows of both signs, with the same odd-valuation reciprocal witness property.
+
+Use m=2 and constrain a≡2 mod4, starting from the anchor a0=2. In the finite-set freezing proof include 4 in the period rather than merely 2, so all large a still have the requisite even anchor parity class and M_a≡1 mod8. At every resulting color-5 prime write d_p=ord_p(2)=4w with w odd, and b=2^r modulo p. Then -1=2^{2w}, and the equation b²=-2^a yields
+
+    2r ≡ a+2w ≡ 0 (mod 4).
+
+Thus r is even. Both contact exponent classes r and r+2w are even.
+
+There is also an odd-exponent extension when b≡3 or 5 modulo 8, using rational modular reduction u/v. The anchor a0=0 gives M_0=u²+v² with v_2(M_0)=1; its odd part is 5 modulo 8 because u² and v² are 1 and 9 modulo 16 in either order. Every odd prime divisor is 1 or 5 modulo 8. Hence the anchor's total color-5 valuation is odd. For large a≡0 mod4, M_a=u²+2^a v² is odd and 1 modulo 8, so the same frozen-period argument forces infinitely many new color-5 primes of odd reciprocal depth. Now
+
+    2r ≡ a+2w ≡ 2 (mod 4),
+
+so both signed contact exponent classes are odd. No analogous odd-row assertion is made for b≡1 or 7 modulo 8.
+
+For color 3 the two signed contact exponent classes always have opposite parity since d_p has 2-primary part exactly 2. If b is a rational square, b is a quadratic residue at every contact p, while 2 is a nonresidue in color 3. Thus the minus rows have even exponents and plus rows odd. In that square case all color-7 union witnesses necessarily belong to the minus sign.
+
+### 7. Simultaneous actual-row pairs of colors 3 and 5
+
+For any rational b=u/v as above, fix m=2^j with j≥1. Given any finite exclusion set F, there are distinct new primes p_3≡3 mod8 and p_5≡5 mod8 outside F, and a sign ε such that BOTH are contact primes in the SAME signed original numerator 2^n v+εu, at infinitely many common positive exponents n.
+
+The witnesses can be chosen to odd depths in two actual reciprocal norms with one common odd parameter t:
+
+    A_t = u^m+2^t v^m,
+    B_t = u^(2m)+2^(2t) v^(2m).
+
+At t=1, A_1≡3 mod8 is supported on colors 1,3; B_1≡5 mod8 is supported on colors 1,5. Thus each relevant total color valuation at its own anchor is odd. For all odd t≥3, both norms are 1 modulo 8 and both relevant total color valuations are even. Enlarge the finite excluded set separately by each anchor's relevant prime factors. Freeze A_t at its color-3 set and B_t at its color-5 set by choosing a single common period P, a multiple of 2 and the orders of 2 modulo each prime power p^{h_p}, where h_p is one plus the relevant anchor valuation. Then t=1+kP≥3 preserves both sets' valuations (the second equation uses 2t, so preservation of 2^t suffices). Every such t yields both an odd-valuation color-3 witness outside its excluded set and an odd-valuation color-5 witness outside its excluded set.
+
+These primes are actual contacts of both original signs by §5. Write d_3=ord_{p_3}(2)=2w_3 and d_5=ord_{p_5}(2)=4w_5 with odd w_3,w_5, and choose integer r_i such that 2^{r_i}≡b mod p_i. Their actual reciprocal equations imply
+
+    m r_3 ≡ t (mod w_3),
+    2m r_5 ≡ 2t (mod w_5).
+
+Here the sign -1 contributes d_i/2, which vanishes modulo the odd part w_i. Since both odd moduli are coprime to 2m, we obtain
+
+    r_3 ≡ r_5 (mod gcd(w_3,w_5)).
+
+For either prime, the minus-row exponent class is r_i mod d_i and the plus-row class is r_i+d_i/2 mod d_i. The sign change does not affect the congruence compatibility on the odd gcd. It flips the exponent parity at p_3, since d_3/2=w_3 is odd, but does not change parity at p_5, since d_5/2=2w_5 is even. Choose the unique common sign giving equal parities of the two exponent classes. The gcd of d_3 and d_5 is 2 gcd(w_3,w_5), so the congruences for that common sign are compatible by the ordinary CRT. Infinitely many sufficiently large positive n satisfy them simultaneously. More generally, after fixing the appropriate sign at p_3, either sign at p_5 admits infinitely many simultaneous (possibly different) exponents.
+
+This construction can be repeated outside all previous witnesses; hence one obtains infinitely many disjoint pairs of such primes, with infinitely many pairs using one fixed common sign by the pigeonhole principle. The sign is not specified in advance. When b=1, both r_i=0 are available, and the common sign is minus (the plus class at color 3 is odd and the plus class at color 5 is even), as expected.
+
+For a bounded original contact from either color, the reciprocal depth in A_t or B_t equals s_b by §5, because their b-exponents m and 2m are prime to these odd primes. Thus both witnesses have bounded odd depth if they lie outside the unbounded source set. They occur at these exact odd depths at every contact original exponent, including the simultaneous signed rows. In particular, under eventual squarefreeness of either original sign, both are exact-once base-2 Wieferich contacts, because colors 3 and 5 have -1 in <2> and their boundedness criterion is the same for either sign.
+
+This last conclusion is a necessary structural condition, not a proof of ordinary or square-depth recurrence. In the unbounded case this CRT argument only synchronizes tame contacts; it does not assert that arbitrary prime-power contact lifts at the two primes remain simultaneously compatible.
