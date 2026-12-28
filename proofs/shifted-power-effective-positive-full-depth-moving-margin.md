@@ -1,9 +1,9 @@
 # Effective moving-parameter positive full-depth slope gaps
 
-*AI-assisted proof note, independently checked. The strongest coefficients are proved in §§6–7; §§1–5 establish the earlier intermediate bounds.*
+*AI-assisted proof note, independently checked. The strongest coefficients are proved in §§6–8; §§1–5 establish the earlier intermediate bounds.*
 
 For every fixed depth e≥2, define
- S_e=2e+2+2(e−2)/(3e²−3e+1) for e≥3;
+ S_e=2e+2+2(e−2)/(2e²−e+1) for e≥3;
  S_2=32/5 for either signed residue.
 There exists an effectively computable constant C_e (depending only on e, not b or other parameters) such that every integer b≥2,a,s≥1,r≠0, ε=±1, positive D,k,m,n with
        sD=kX+r, X=b^m, D^e | b^n+εa>0
@@ -126,3 +126,24 @@ At t=0, F=Z(B−cZ^e) has e+1 distinct simple complex roots (nonzero B,c). As t�
 Both factors nonzero: exact B equation dB=c X^(2e)+κ²Fnum, and small partition λ ensure B/(c(X/κ)^e) arbitrarily close to1, q'/(cX/κ)=1−M/W arbitrarily close1. Indeed first B correction is O_H((k/X)^(e+1)/|c|+1/|t|), second O_H((k/X)^(e+1)/|c|). Then |B|^e/|q'|≫1 while (q')^e/(Bc^(e−1)) close1, distinct D^e<1. So exact lowest nonzero degree is 3e+1. This argument uses analytic expansions only for fixed polynomial coefficient identification at t=0, no asymptotic uniformity issue.
 
 Moreover the c factor may be removed universally: Res_Z(F,G)=±(−c) Res_Z(F,F+G), since F+G has Z-degree e (leading −q't), and product formula same roots. Thus use polynomial R(t)=Res_Z(F,F+G) with coefficients in H^O lattice, and divide by t^(3e+1); constant coefficient is the product of brackets alone. After clearing denominators, rational root numerator of t=κX divides nonzero integer constant coefficient. By prior B,q' height exponents β=2(e−1)/(e−2), β/2 in ρ, that coefficient is ≤H^O ρ^(eβ+eβ/2) (second bracket B c^(e−1) exponent β+e−1=eβ/2). Hence |t|≤H^O ρ^(3e(e−1)/(e−2)). But earlier mixed carry gives |t|≥X²/(H^Oρ^(1/(e−2))). Contradiction at exact δ=2(e−2)/(3e²−3e+1), since ratio ≤H^{O−K(3e²−3e+1)/(e−2)}. This replaces the coarser Cauchy full resultant bound. All constants effectively fixed in e; H powers accounted uniformly as before.
+
+## 8. General e≥3 direct residual: stronger δ_e=2(e−2)/(2e²−e+1)
+
+This supersedes §7.2's resultant margin, with an elementary extra carry. Same fixed e≥3, §1 notation ρ=X^δ H^−K, j2 and maximal Padé l=e−1. This δ <2/5, <1/(e+1), <1/2, <e/(e+1), so other branch arguments and j1 §7.1 still valid. Use A_e=e(e+1)/2 (denote A0 below), C_l≠0 (denote C0), Fnum=[1−d(1−et)]/t², t=κX,d=(1+t)^e. Exact identities
+ dB=c X^(2e)+κ²Fnum(t),
+ dM=cX V_l(t)+C0 κ^(2e+1),
+ dq'=cX² Dpoly(t)−C0κ^(2e), Dpoly=(d−V_l)/t,
+ where q'=(W−M)/κ. Define R1=C0 B^e+A0^e q'.
+
+Then d^eR1=C0(cX^(2e)+κ²Fnum)^e + A0^e d^(e−1)(cX²Dpoly−C0 κ^(2e)). Every term except the pure κ^{2e} contribution has factor X² in bounded-denominator lattice. Pure part is C0 κ^(2e)(Fnum^e−A0^e d^(e−1)). At t=0 it vanishes, and its t-linear coefficient is −C0κ^(2e) A0^e e(e−1)/3, since Fnum(0)=A0 and Fnum'(0)/A0=2(e−1)/3 exactly by binomial expansion. Therefore R1/X belongs to H^O rational lattice: at p|b with v_p(X)>v_p(r), d unit, use this identity, and at bad p loses at most X_bad≤|r| from original bounded denominator. Mod X in H^O lattice,
+ d^e(R1/X)≡−C0 A0^e e(e−1)κ^(2e+1)/3.
+Also d^e M=d^(e−1)(cX V_l+C0κ^(2e+1))≡C0κ^(2e+1) mod X in H^O lattice. Transfer d^e as before, using bounded R1/X and M denominators, to obtain
+ R1/X + A0^e e(e−1)M/3 ∈ X/H^O rational lattice.
+
+At j2 prior mixed P gives k≥X/(H^O ρ^(1/(e−2))), so B≤H^Oρ^β, q'≤H^Oρ^(β/2), β=2(e−1)/(e−2). Thus |R1|/X²≤H^Oρ^(eβ)/X² is tiny compared with lattice spacing, because eβ δ=4e(e−1)/(2e²−e+1)<2. And M/X≤constant H^O λ^(e+1) tiny by choice of λ independent K. Therefore exact
+                       R1=−A0^e e(e−1) X M/3.
+As in §7.2, |B|^e dominates |q'| by arbitrarily large factor for λ small, since B≈c(X/κ)^e,q'≈cX/κ, |c|≥H^−O. Hence |B|^e≈_H X |M|≈_H k^(e+1)/X^(e−1), so
+                 k^(e²+e+1)≈_H |c|^e X^(e²+e−1).
+Combine lower k≥X/(H^Oρ^(1/(e−2))) and |c|≤ρ to get
+ ρ^(e+(e²+e+1)/(e−2)) ≥ X²/H^O.
+The exponent of ρ is (2e²−e+1)/(e−2), and at claimed δ equality upper ρ=X^δ H^−K contradicts. Thus exact effective margin theorem for e≥3 improves to δ_e=2(e−2)/(2e²−e+1) for arbitrary moving b,a,s,r. This is polynomial-lattice arithmetic only; no resultant or approximation in j2 needed. The preceding j1 fifth carry gives margin 2/5, ample.
