@@ -44,3 +44,18 @@ Remark: for ordinary p the extra Fourier drift has simple rational expression in
 ## Modular validation
 
 [Checker](../checks/fermat-wild-harmonic-recurrence.py) verifies the finite-log identity, exact two-pair detector, and harmonic Fourier transform on 12 ordinary actual base-2 native factor cases (prime ranks 5 through 61, p≤100,000), and 12 corresponding Teichmüller-lifted bases a≡2 mod p with a^(p−1)≡1 mod p². The latter are true zero-drift general-base checks, **not** base-2 Wieferich examples. Both branches passed. The recurrence obstruction is the algebraic proof above.
+
+
+## Exact all-depth two-pair detector
+
+This strengthens the first-digit evenness test to every actual depth. Let a be any integer with ord_p(a)=2r, where r>3 need not be prime, p≥2r+1. Put x=a^(-2) in Z_p, Δ=x^r−1, h=v_p(Δ)=v_p(a^r+1)≥1. For z=1,2 define
+    R_z=(1−x^(r−z))/(1−x^z).
+Both denominators are units since x has exact order r modulo p. As a rational p-adic identity,
+    R_z=−x^(−z)(1−Δ/(x^z−1)).
+Since r divides p−1 and p is odd,
+    R_z^(p−1)=(1+Δ)^(−z(p−1)/r)(1−Δ/(x^z−1))^(p−1).
+The exponent in the first factor is an integer, possibly negative. First-order binomial expansion is valid mod p^(h+1), since Δ² has valuation 2h≥h+1. Hence
+    R_z^(p−1)−1 ≡ −(p−1)Δ[z/r+1/(x^z−1)] mod p^(h+1).
+All brackets are p-integral. If both brackets vanish modulo p, the residue η=x modp satisfies η=1−r and η²=1−r/2, which forces r(2r−3)≡0 modp, impossible since p≥2r+1 and r>3. Therefore at least one bracket is a unit and the exact depth is
+    v_p(a^r+1)=min_{z=1,2} v_p(R_z^(p−1)−1).
+This also works for composite r>3. In particular the two paired tests characterize every depth using integer arithmetic modulo any prescribed p-power, not just the square-depth case. This is a direct equivalence; no exclusion of the owner itself is inferred.
