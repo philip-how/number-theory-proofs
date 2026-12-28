@@ -87,3 +87,21 @@ Consequently B_X≥T^{1−Σθ_p−o(1)}/L, R_X≥(1−Σθ_p−o(1)) log₂ T. 
              |∪ H_p(X)| ≥ (1−δ)R_X Σ_p P'_p
           ≫_{c,r,S,θ,δ} (log X)^{max θ_p} loglog X.
 Each q∈H_p has k_p−e_p≤v_p(d_q)≤v_p(q−1)<k_p, and mixed direction. In particular a SINGLE auxiliary p permits any fixed θ<1, giving arbitrarily near-logarithmic growing high-bank demands, unless a low bank already achieves ≍loglog X. The corresponding high ranks have p-parts ≳T^{θ} p^{v_p}, and actual p-depths k_p growing as θ log_p T+O(log log T). This is still an alternative, not a general contradiction or a global lower bound of that size on the high bank when the low branch holds.
+
+## 7. Stronger low-rank branch: prime-to-p blocking-witness complexity
+Here use a single fixed auxiliary p for clarity, with good p-cells from §6 (or the fixed-level construction). For each potential outsider q meeting one of those cells and non-Teich at p^k, the mixed direction order \(\nu_q=\operatorname{ord}_q(-c/2^r)\) has a non-p prime factor. Its contact residue satisfies \(\nu_q=d'_q/\gcd(d'_q,a_q)\), where a_q is any representative of its class modulo d'_q. For each prime ℓ≠p dividing ν_q define its blocking witness
+           w_ℓ(q)=ℓ^{v_ℓ(d'_q)−v_ℓ(ν_q)+1}.
+This is the first ℓ-power not dividing a_q (because v_ℓ(a_q)<v_ℓ(d'_q) for ℓ|ν_q), and it divides d'_q. The set W(q) of these prime-power witnesses is nonempty. Whenever t is required to be divisible by some w∈W(q), q CANNOT contact (its class is nonzero modulo w). This is stronger than freezing the entire prime-to-p rank of q.
+
+For any U coprime to p, impose t≡0 mod U on all the good p-cells. The pure p-slices still lie in these restrictions and avoid all useful q; actual bounded integer blocks now have minimum size B_X(U)≥(T−r)/(L p^{M_p} U)−2, T=floor(log₂(X−c)). Define L_p(U) and H_p(U) as low/high useful primes meeting some restricted bounded row, where low/high still means v_p(d'_q)<M_p / ≥M_p. Every surviving q satisfies
+                       w ∤ U for EVERY w∈W(q).
+The same Vandermonde proof and distinct high phases give, exactly,
+      |H_p(U)| ≥ P'_p (R_X(U)−|L_p(U)|)_+,
+      R_X(U)=floor(log₂ B_X(U))+1,
+whenever B_X(U)>0. All these primes were already useful in the unrestricted phases; the restriction only removes actual rows, not changes q properties.
+
+Consequently when using J=floor(θ log_p T), any fixed η>0 with θ+η<1 leaves B_X(U)≥T^{1−θ−η−o(1)}/L uniformly over U≤T^η coprime p. Thus R_X(U)≥(1−θ−η−o(1))log₂T. For a common integer R≤min_{U≤T^η,(U,p)=1}R_X(U), with R=(1−θ−η−o(1))log₂T, if the original high bank is below δ P'_p R for a fixed δ<1, then for EVERY such affordable U the remaining low bank must contain at least (1−δ)R actual primes ALL of whose blocking witnesses fail divisibility by U. In particular no collection of inexpensive blocking witnesses whose lcm≤T^η can eliminate all but fewer than that many low labels. This is a precise finite covering-complexity tradeoff, independent of rank summability. One may choose U to block a particular subset of low primes by taking a witness from each and their lcm, whenever the resulting U fits the bound.
+
+A useful uniform choice is U=lcm(1,...,⌊Y⌋) with p-part removed, where Y=η' log T and η'>0 sufficiently small in terms η. The Chebyshev bound log lcm(1,...,Y)=ψ(Y)=O(Y) ensures U≤T^η. Then EVERY surviving useful q (high or low) has
+                min_{ℓ≠p,ℓ|ν_q} ℓ^{v_ℓ(d'_q)−v_ℓ(ν_q)+1} > Y ≍ loglog X.
+In particular its prime-to-p effective rank exceeds Y, and all its non-p direction primes ℓ≤Y require large rank slack v_ℓ(d'_q)−v_ℓ(ν_q)≥floor(log_ℓY). Thus the growing-level low-rich alternative entails ≍loglog X genuinely actual primes with growing prime-to-p blocking witnesses, not simply a p-rank defect. If any non-p direction ℓ has equal rank and direction valuations, it must be >Y. More general
