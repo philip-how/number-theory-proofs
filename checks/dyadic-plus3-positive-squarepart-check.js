@@ -55,3 +55,8 @@ for(const a of cases){
  if(JSON.stringify(result)!==JSON.stringify(a.expected)||result.some(v=>v>=0))throw Error('certificate');
  console.log(a.N,result);
 }
+
+const joint=[[17600,2400,0],[17600,5000,0],[17600,5000,1300],[19500,5000,0],[19500,5000,2250],[19500,500,0]];
+let jointValues=joint.map(([c,rho,h])=>{const r=evalExact(c/2+3*rho/2,h,0,rho,40,20,16,0,10);if(r.N!==149)throw Error('joint rank');return r.F;});
+if(JSON.stringify(jointValues)!==JSON.stringify([-5409200,-1990800,-1535200,-818500,-19000,-6724000]))throw Error('joint certificate');
+console.log(149,jointValues);
