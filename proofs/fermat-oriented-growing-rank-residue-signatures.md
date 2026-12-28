@@ -68,3 +68,38 @@ This is valid also for B divisible by X since it is invertible in the Laurent se
 The polynomial L is common to all b. Computing L modulo r² to degree r uses polynomial exponentiation and inversion; then the displayed finite field series formula evaluates every signature using polynomial arithmetic on degree≤r, with no growing-field Hilbert table or factorization of M. This is an explicit asymptotic effective orientation readout of the true depth h_p modulo growing r (h_p<r). It does not cancel unknown ordinary-cofactor columns or exclude an arbitrary singleton.
 
 Exact independent-style numerical check in Python: evaluated this coefficient formula for all b=1..2r−1 for each of 16 primes 5≤r≤61, then separately fully factored M using sympy and computed the direct finite-field orientation exponents e_p(b) by exhaustive search 0..r−1. Every signature matched exactly. The accompanying checker independently compares these formulas with the finite-field products; a finite check is not a general proof.
+
+## 6. Bernoulli–Mirimanoff diagonal moments
+
+Let r>3 be prime, M=(2^r+1)/3, h_p=v_p(M), all p native order2r. Orient η=ζ_r≡2^(-2) at P_p as above. For z∈F_r^× let e_p(z)∈F_r be defined by
+    (1−2^(−2z))^((p−1)/r) ≡ (2^(-2))^{e_p(z)} mod p.
+Use z representatives 1..r−1. For each even i, 2≤i≤r−3, define
+    S_i(p)=Σ_(z=1)^(r−1) z^(−i)e_p(z) mod r.
+Put j=r−i (odd, 3≤j≤r−2), k=(r+1)/2, and M_j(T)=Σ_(n=1)^(r−1) n^(j−1) T^n. Then the exact weighted diagonal identity is
+    Σ_(p|M) h_p S_i(p)
+      = B_i k^j M_j(−2)/(3 i! j!)   (mod r).
+B_i is the ordinary Bernoulli number. In particular all irregular indices i with r|numerator(B_i), and all with M_(r−i)(−2)=0 modr, give exact homogeneous equations on the true depth vector. These specialize known Kummer–Mirimanoff pairings but involve actual canonical native factors and their depth multiplicities, without assuming an ideal is an rth power.
+
+### Proof via local eigenunit pairing
+
+Let K_v=Q_r(η), π=η−1, σ_a η=η^a for a∈F_r^×. Use Fesenko–Vostokov convention for local Hilbert symbol: by §§4–5 the weighted signature at z is the exponent of (1−η^z,α)_r where α=1+2η^k. Under Galois σ_a the μ_r value is raised to a, so eigenspaces of K_v^×/K_v^×r with characters a^u and a^v are mutually orthogonal unless u+v≡1 mod(r−1). The group of order r−1 is prime to r, so its F_r idempotents E_u=(r−1)^(-1)Σ_a a^(−u)σ_a are exact projectors.
+
+Write u_z=(1−η^z)/(1−η), and let w_z∈Z lift z^(−i). Set C_i=∏ u_z^{w_z}. Since sum w_z≡0 modr, replacing 1−η^z by u_z does not change the weighted pairing. Also σ_a u_z=u_(az)/u_a, hence [C_i] lies in the a^i eigenspace (reindex weights). Thus only α_j=E_j[α], j=r−i≡1−i modr−1, contributes to (C_i,α).
+
+For local unit filtration U_d=1+π^d O_v, we now exhibit representatives. Normalize u_z by its rational constant z. In the formal variable T=log(1+X),
+    log((1−(1+X)^z)/(−zX))
+      = log((e^(zT)−1)/(z(e^T−1)))
+      = (z−1)T/2 + Σ_(n≥2) B_n(z^n−1) T^n/(n n!).
+Through degree i≤r−3, coefficients are r-integral. Summing with weights w_z gives all degrees below i zero modr and degree i coefficient −B_i/(i i!), because Σ z^m=0 unless r−1 divides m, when sum=−1 modr. Substitution T=X+... preserves the first surviving degree. The product C_i^*=∏(u_z/z)^{w_z} therefore lies U_i, coefficient c_i=−B_i/(i i!) modπ in degree i (lower formal coefficients divisible by r have valuation≥r−1>i). C_i and C_i^* differ by rational unit, which is killed by E_i since i≠0. Applying E_i to C_i^* preserves its leading coefficient c_i: σ_a π≡aπ modπ², and integer exponents lifting weights (r−1)^−1 a^(−i) sum on the leading term to1. Hence a representative of class [C_i] lies U_i with coefficient c_i, including possibly zero c_i.
+
+Similarly use α/3 with constant1. Its projection E_j lies U_j and leading coefficient
+    d_j=[T^j] log((1+2e^(kT))/3).
+Indeed for degrees n<j≤r−2 the formal coefficients are r-integral and summing the weighted Galois action replaces T by aT, killing lower degrees modulo r. To be precise σ_a acting on formal lift η^k replaces (1+X) by (1+X)^a, so formal logarithm gives aT exactly. Galois action modulo r on integer exponents representing E_j suffices; rational constant 3 is killed. Then d_j=(−k^j/j!)·Σ_(n≥1) n^(j−1)(−2)^n as a rational generating function evaluated at −2. Over F_r, the polynomial coefficients n^(j−1) periodic modr give rational sum M_j(−2)/(1−(−2)^r)=M_j(−2)/3. Thus d_j=−k^j M_j(−2)/(3 j!).
+
+Finally Fesenko–Vostokov explicit pairing formula from the preceding section gives the top-filtration identity: if U_i representative begins 1+c X^i and U_j representative begins 1+d X^j, i+j=r, their Hilbert exponent is i c d modr. Indeed l(F) modr starts at the same degree/coefficient for positive-degree unit lifts, in the residue formula the derivative first term contributes i c d at X^(r−1), the second differentiated Frobenius term has degree≥i+rj−1>r−1, and no X^-1 term. Higher coefficients do not contribute. This remains true if c or d=0. Therefore exponent of (C_i,α_j)_r is i c_i d_j, yielding the claimed identity.
+
+### Exact checks and scope
+
+Computed left side by the preceding polynomial coefficient formula for all z, right side by exact Bernoulli fractions and modular Mirimanoff sums. Every even i=2..r−3 matched for all 23 primes 5≤r≤97. For r≤61 the preceding formula was itself independently compared against full factorization for all b; larger checks compare two exact local coefficient derivations.
+
+These are the classical Bernoulli and Mirimanoff products in explicit oriented native-depth form. The zero RHS branch cancels the *sum* of all weighted actual factors, not each ordinary factor individually. There is no proven reason a particular ordinary prime column S_i(p) vanishes, nor that an isolated square owner violates these equations. Further work must exploit the actual depth-two condition beyond these linear reciprocity identities.
