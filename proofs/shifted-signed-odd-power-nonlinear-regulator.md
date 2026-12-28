@@ -19,3 +19,26 @@ W≠0 because then X/Z=y/z and ξ_* is rational multiple of α or its conjugate 
 **Monomial certificate.** For I={(i,j):i≤12,i+j≥11,i+2j≤32}, Ndim=113, coordinates B^32 f^i t^j. At2 gain y^{Σ(32−i−2j)}, at q|c gain q^{b v_q(c) Σj}; total |c|^{bΣj}. Gcd cancellation across finite S as usual. Arch coefficient matrix after t=f²+2f−s; column weights ad+2b. The exponent F=32Ndim γ+Σ[i+(2−x)j]−Ω(d) is identical to prior +3 proof, convex. Scale Q=1400; triangle 1.5≤x≤44/25, 0≤γ≤x−1.5 has vertices (2100,0),(2464,0),(2464,364). [Exact BigInt evaluator](../checks/dyadic-plus3-positive-squarepart-check.js) gives QF respectively −361200,−17192,−3752; all ranks113. This single shell covers the entire phase triangle directly, no need intermediate 5/3/12/7 results. Primitive height tends∞ by ratio t^12/t^11=t→0. ST => nonzero fixed polynomial relation, contradicted above.
 
 **Positive squarepart extension.** For μ∈[0,.6], define x=b log|c|/L, effective c_eff=x+1.5μ. Hypothetical c_eff<1.65 gives x<2; exact γ,w and phase 0≤γ≤c_eff−1.5 by [the positive-height proof](dyadic-plus3-positive-squarepart-regulator.md) using same norm, |E| z²/y, and c_eff+μ/2<2. Nonzero E and height handled above. Weights d=2+2γ−x, e=2(1+μ), fixed polynomial obstruction unchanged (m'~L). Use prior non-S gcd menu W^i(zX)^{k_j}P^j B^{24−i−k_j−2j}, k_j=max(0,8−2j), i+k_j≤12,i+j≥8, all divisible by z^8 coprime to 2c. Extra gcd gain z^{−8Ndim} exact even if sign N or C flips. Same six-vertex N74 certificate from positive-squarepart theorem yields x+1.5μ≥1.65. No new numerical computation needed (identical F).
+
+## Improved subexponential floor 177/100
+
+The same arithmetic phase and obstruction above apply for every signed odd shift |c|>1 with subexponential squarepart. Replacing only the fixed monomial certificate with the two menus below strengthens the limit to **177/100**. The positive squarepart bound remains unchanged.
+
+# Submodular menu optimization and exact factor 177/100
+05:30 pass. Extends audited nonlinear regulator theorem via arbitrary fixed finite menu. All final certificate arithmetic exact rational/BigInt, no modular rank assumption. Applies to ordinary regular subexp z, half-step subexp z and residual, and signed fixed odd c extension.
+
+## Menu optimization
+For a fixed ambient list of monomials f^i t^j with i+2j≤M, expand t=f²+2f−s over Q and sort columns by Arch weight. If S is selected row subset, Ω(S) is sum of minimum weighted full-rank column basis. Equivalently Ω(S)=w_max |S|−Σ (w_{k+1}−w_k) rank(projection of S onto first k columns). The prefix ranks are vector-matroid rank functions, submodular in S. Therefore F(S)=cost(S)−Ω(S) is submodular for fixed M and phase; cost additive per row. This enables Lovász convex extension minimization via projected subgradient: sort row scores, incremental Gaussian elimination yields pivot weight per added row and all prefix marginal F values, giving a valid subgradient. A negative prefix is a candidate menu. For search only, modular rank over 100003 used; final exact checker independently recomputed all ranks. Also local search via removals/additions improved shells: removal Ω marginal is weight of earliest column-prefix whose span contains unit basis vector e_r, obtainable from row of inverse greedy pivot column matrix; addition marginal is next pivot weight after reducing candidate row. Neither numerical optimizer nor global optimality required in proof.
+
+## Exact two-menu polygon proof
+After first-order phase, any hypothetical limiting ratio c∈[1.5,1.77] has 0≤γ≤c−1.5. Use Q=10000 and split at γ=.1.
+- Low γ≤.1: usual M32,A12,Bcut11 shell, N113. Four vertices (c,γ) scaled (15000,0),(16000,1000),(17700,0),(17700,1000). Exact QF respectively −2580000,−1710000,−25600,−207800.
+- High γ≥.1: M48 arbitrary menu, N225. For each j=0,...,24 include i≥0 iff bit i set in following hexadecimal mask:
+  1e0000,1e0000,1f8000,1fc000,1fe000,ff000,1ff800,7fc00,7fe00,7ff00,3ff80,3ffc0,1ffe0,1fff0,fff8,7ffc,3ffe,1fff,fff,7ff,1ff,7f,1f,7,1.
+All i+2j≤48. Contains (i,j)=(0,23),(0,24), so primitive height→∞. Three vertices (16000,1000),(17700,1000),(17700,2700) exact QF respectively −5240000,−534000,−81400. Full rank225 at all vertices.
+Both phase regions convex and F convex as in earlier proof, negative vertices imply F<0 throughout. ST and resultant/Yu rule out all limiting c≤1.77 (asymptotic liminf≥1.77). No additional hypotheses or changing dimension.
+
+The [checked exact BigInt evaluator](../checks/dyadic-plus3-positive-squarepart-check.js) uses Q=10000. For low menu unchanged filter. For high menu replace filter by
+    const masks= [ ... strings above ... ].map(s=>BigInt('0x'+s));
+    if (((masks[j] >> BigInt(i)) & 1n)===0n) continue;
+and set M=48. All subsequent row expansion, ascending weight sort, gcd-based cross multiplication, exact pivot rank, cost formulas unchanged. All displayed exact values reproduced independently of modular search. No general owner exclusion.
