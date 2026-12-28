@@ -37,15 +37,32 @@ def verify(r,p,a):
         assert H[k]==sum(pow(j,-1,p) for j in js)%p
     return q==0
 
+def verify_depth(r,p,a,h):
+    mod=p**(h+1)
+    assert (pow(a,r,mod)+1)%p**h==0
+    assert (pow(a,r,mod)+1)%mod!=0
+    x=pow(a,-2,mod)
+    diffs=[]
+    for z in (1,2):
+        R=(1-pow(x,r-z,mod))*pow((1-pow(x,z,mod))%mod,-1,mod)%mod
+        diffs.append((pow(R,p-1,mod)-1)%mod)
+    assert all(v%p**h==0 for v in diffs) and any(v%mod!=0 for v in diffs)
+
 if __name__=='__main__':
-    ordinary=lifted=0
+    ordinary=lifted=depthcases=0
     for r in primerange(5,62):
         for p in factorint((2**r+1)//3):
             # Finite logarithm summation is O(p); restrict modest actual factors.
             if p>100000:continue
             assert not verify(r,p,2), 'actual base 2 native Wieferich surprise'
             ordinary+=1
+            verify_depth(r,p,2,1);depthcases+=1
+            for h in range(2,6):
+                base=pow(2,p**(h-1),p**h) # Teich lift modulo p^h
+                if (pow(base,r,p**(h+1))+1)%p**(h+1)==0:base+=p**h
+                verify_depth(r,p,base,h);depthcases+=1
             a=pow(2,p,p*p) # unique Teich lift of residue 2
             assert a%p==2 and verify(r,p,a)
             lifted+=1
     print(f'{ordinary} ordinary base-2 and {lifted} true zero-drift lifted-base native cases passed')
+    print(f'{depthcases} exact paired depth checks (actual depth 1, lifted bases depths 2..5) passed')
