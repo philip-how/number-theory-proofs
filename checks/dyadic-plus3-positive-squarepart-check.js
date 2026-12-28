@@ -80,3 +80,9 @@ const masks71='c0000,e0000,f0000,f8000,fc000,7e000,7f000,7f800,3fc00,3fe00,3ff00
 const high71=[[16500,1500],[17750,1500],[17750,2750]].map(([c,h])=>{const r=evalExact(c,h,0,0,48,0,0,0,0,masks71);if(r.N!==193)throw Error('71 high rank');return r.F;});
 if(JSON.stringify(low71)!==JSON.stringify([-680000,-529600,-187500,-122300])||JSON.stringify(mid71)!==JSON.stringify([-2232000,-1275000,-62300,-207500])||JSON.stringify(high71)!==JSON.stringify([-2994500,-263500,-16500]))throw Error('71/40 exact certificate');
 console.log('71/40 low/middle/high',low71,mid71,high71);
+
+const low103=[[20000,0,0],[20600,0,0],[20600,0,150],[20000,5000,0],[20600,5000,0],[20000,5000,1000],[20600,5000,1000],[20000,2000,1000],[20600,1700,1000]].map(([c,rho,h])=>{const r=evalExact(c/2+3*rho/2,h,0,rho,32,18,12,9,9);if(r.N!==112)throw Error('103 low rank');return r.F;});
+const masks103='0,0,0,0,0,0,180000,1c0000,1e0000,1f0000,1f8000,1fe000,1ff000,1ff800,1ffc00,1ffe00,1fff00,1fff80,1fffc0,7ffe0,1fff0,7ff8,1ffc,7fe,1ff,7f,1f,7,1'.split(',').map(s=>BigInt('0x'+s));
+const high103=[[20000,2000,1000],[20600,1700,1000],[20000,5000,1000],[20600,5000,1000],[20000,5000,2500],[20600,5000,2650]].map(([c,rho,h])=>{const r=evalExact(c/2+3*rho/2,h,0,rho,56,0,0,18,18,masks103);if(r.N!==197)throw Error('103 high rank');return r.F;});
+if(JSON.stringify(low103)!==JSON.stringify([-3690000,-3516000,-3445800,-510000,-277800,-390000,-176000,-2122000,-2113000])||JSON.stringify(high103)!==JSON.stringify([-6620000,-6584000,-806000,-188600,-710000,-83000]))throw Error('103/50 exact certificate');
+console.log('103/50 low/high',low103,high103);
