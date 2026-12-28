@@ -114,3 +114,15 @@ This extends the smooth prime support to **every Y→∞ with π(Y)=o(loglog T)*
 for any f(T)→∞ slowly enough that Y→∞ (by PNT, s=o(loglog T)). A representative choice is \(Y=(\log\log T)\sqrt{\log\log\log T}\), larger than §5's constant multiple of loglog T.
 
 There is also a trade-off for supports of positive order loglog T. Given any fixed δ>0, choose a sufficiently small fixed η>0 depending on δ,a,c,n₀, and put \(Y=\eta(\log\log T)(\log\log\log T)\). Then s∼η logΛ, and Λ^{−1/s}→exp(−1/η). With K fixed as above, choose η so the exponential correction factor \(\exp(2K s\Lambda^{-1/s})\) still leaves the top term \(s(C_4 e/K)^s\) decaying exponentially, and so the bound logQ≤C_5KΛΛ^{-1/s}<δΛ for all large T. This is possible since exp(−1/η)→0. The u=1 term again tends to zero, giving β≤1/100 and Q≤T^δ. The actual projection sieve therefore retains at least 0.97 T^{1−δ} rows (since μ≥1/Q) and screens all Y-smooth normalized square-owner direction orders m≤T^{1−δ}, with no prime-height or true-period cutoff. This explicit trade-off is independent of GRH, abc, and bank-counting hypotheses.
+## 8. Polynomial-logarithmic support cutoff for bounded number of direction prime factors
+For a fixed integer u₀≥1, refine the tested set to those m_q whose primes lie in S={p≤Y} and whose number of distinct prime factors is at most u₀. The exponents of those prime factors remain completely unrestricted. Then the coarse average (B) applies with its sum truncated at u=u₀ (or smaller if s<u₀). For u₀≥2 choose
+                   V=ceil(K s N^{1−1/u₀}),    N=floor(log T/log2).
+Using \(\binom{s}{u}\le s^u\), its u≥2 terms are bounded above by
+                 C₂ \sum_{u=2}^{u₀} (2/K)^u N^{u/u₀−1}.
+All terms with u<u₀ tend to zero, and the top one can be made ≤1/200 by K sufficiently large in terms a,c,n₀,u₀. The u=1 term \(2C₂s\log(N+1)/V\) also tends to zero. For u₀=1 take \(V=\lceil K s\log(N+1)\rceil\), which bounds the sole term by 2C₂/K. Thus for either case a tuple β≤1/100 exists.
+
+Take any fixed 0<ε<1/(2u₀) and \(Y=(\log T)^{1/(2u₀)-\epsilon}\), which grows polynomially in log T rather than merely iterated logs. Then s≤Y and the Chebyshev bound Σ_{p≤Y}logp=O(Y) give, for u₀≥2,
+              log Q ≪ VY ≪ K Y² N^{1−1/u₀} = o(log T),
+and for u₀=1,
+              log Q ≪ K Y² log(N+1) = o(log T).
+Consequently Q=T^{o(1)}, and the same projection transfer retains ≥0.97 μT≥T^{1−o(1)} actual rows that screen every square-owner normalized direction m≤T/Q=T^{1−o(1)} with at most u₀ distinct prime factors, all ≤Y. This includes arbitrary prime powers of primes ≤(log T)^{1/2−ε} when u₀=1, not merely small prime-power orders. All owner heights and true periods are still allowed. Under eventual nonsquarefreeness (with the prime-2 scope as in §6), these rows require direction orders larger than T/Q, or a prime factor >Y, or more than u₀ distinct prime factors. For general u₀ this is an alternate trade-off to §7's unbounded support-count screen.
