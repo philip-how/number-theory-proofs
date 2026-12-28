@@ -75,3 +75,19 @@ For every q|D, q>t; P_t has t−1 distinct nonzero roots over an algebraic closu
 If D≥A² there is nothing to prove. Otherwise there is at most one native prime in D since each exceeds 2A, and at most one additional nonnative prime, namely r. Thus ω(D)≤2. Combining with |S|≥A/24 and t−1≤6 gives √D≥A/(24·36)=A/864, hence D≥A²/746496. Without the exceptional r, ω(D)=1 in this case, so √D≥A/144, as claimed. For s=0,j=1, no exceptional r occurs for r>3, and t=3; if D<r² then ω(D)=1, so the exact sum gives |−r+4χ_−3(r)|/3≤2√D. This gives the sharper inequality (also immediate if D≥r²).
 
 Finally p of even depth h is absent from D, so D p^h divides M, proving the upper-tail exclusion. In the exceptional case we bound the odd kernel of the whole primitive quotient, not necessarily its native-only part. No exclusion of arbitrary-size repeated prime factors, or of a fixed shift being eventually nonsquarefree, is asserted.
+
+## 4. Extension to every odd prime, including fixed small primes
+
+The requirement r≥10000 can be replaced by A≥10^8, with a larger constant. In fact D≥A²/10,240,000 for every odd prime r and every such A=2^s r^j; without the exceptional rank prime r, D≥A²/640,000.
+
+It suffices to treat B=A/r≥10000, since for smaller B and A≥10^8 the preceding theorem applies. Choose t=3 if r≠3 and t=5 if r=3; gcd(t,2A)=1. Now both slow and fast signatures are cosine signs. Write g(x)=sign cos(πx), and define H(x)=g(x)g(tx)g(rx)g(rtx). This function has period one because r,t are odd. Over x=v/A the correlation sum restricted to odd v not divisible by r is precisely H(x), by the signature in §1.
+
+For t=3, g(x)g(3x)=+1 on the interval [−1/6,1/6] modulo one, and −1 outside. Call this interval I. The continuous mean of H is consequently 4|I∩r^(-1)I|−1/3. If r=6a+1, the substitution y=rx sends I to [−a−1/6,a+1/6], containing 2a+1 complete positive intervals each of length 1/3. If r=6a+5, it sends I to [−a−5/6,a+5/6], again containing 2a+1 complete intervals (the next ones touch only at endpoints). Hence the continuous mean is (r+8)/(9r) when r≡1 mod6 and (r−8)/(9r) when r≡5 mod6. For r=3,t=5 the product is the same as r=5,t=3, so the mean is −1/15. In all cases the absolute mean is at least 1/33 (the minimum occurs at r=11).
+
+On [0,2A), the sign product H(v/A) has at most 2(1+r)(1+t) possible sign boundaries by counting zeros of its four cosine factors. At each constant-sign interval of length L, the count of odd integers v with r∤v differs from (1−1/r)L/2 by at most two, by subtracting the odd multiples of r. Endpoints where a cosine is zero are among the excluded v divisible by r or can be assigned half-open intervals (in fact for the allowed odd residues none of the signatures is ambiguous). Thus the restricted sum S_* differs from A(1−1/r) times the mean by at most 2[2(1+r)(1+t)+1]≤50r. Since B≥10000, we have |S_*|≥A/100.
+
+In contrast to restoring missing points in §2, complete the restricted sum as a difference of two complete coset sums. The original odd-exponent coset is 2<4> mod D, and the odd exponents divisible by r form the subcoset 2^r<2^(2r)> of size B. Inversion on the exponents prime to 2A is a permutation, so the difference of character sums over these cosets is exactly S_*. The bound from §3 applies separately to both cosets (the proof only needs q∤t, which also holds for the possible exceptional q=r=3 and t=5). Hence
+
+    A/100 ≤ |S_*| ≤ 2(t−1)^ω(D)√D.
+
+As before, D<A² implies ω(D)≤2, or ≤1 without the exceptional rank prime. Since t≤5, this yields √D≥A/3200, respectively ≥A/800. The lower bounds follow, and still imply p^h≤M/D for every actual even-depth owner. Thus the bound now covers every sufficiently large layer along every fixed odd prime ray, not just large prime ranks. It remains an extreme upper-tail bound, not an unrestricted square-owner exclusion.
