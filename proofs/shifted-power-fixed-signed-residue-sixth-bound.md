@@ -165,3 +165,39 @@ since sqrt X≥256 A²r³ and u≤A (the large square-root term divided by X/r²
 Everything else is independent of the leading coefficient: signs, normalized bounds K²t≤2X²/C or ≤4X²/C, C1/B1 cofactor coefficients, positivity, gcd contradiction and short-carry magnitudes. Thus the same exact proof gives M>X⁶/C. Substituting u=s²,A=s²a yields L=ceil(log_b(4r²s)), C=2^16 a⁴r⁶s⁸; divide M by s² to obtain claimed N bound. Finally N≤(a+1)b^n for either shift, so n≥6m−18log_b r−16log_b s−O_(a,b)(1), with strict inequalities in the raw result.
 
 Scope: the theorem excludes actual square divisors in the small rational-residue corridor, at depth exceeding roughly n/6 after height corrections, while arbitrary generic residues remain unaffected. No claim of fixed-shift squarefree infinitude. The coefficient extension passed an independent algebraic audit.
+
+## Supplementary exact rational-residue scan
+
+PASS 5,917,486 candidate pairs for b=2, genuinely nonintegral residue denominators s=3,5, both signed residues and both signed shifts. Boxes below; most m below theorem threshold. Requires s | E and tests actual D=E/s. Reproducible Python equivalent:
+
+    total=0
+    for a,r,s,mmax in [(1,1,3,27),(3,1,3,27),(1,3,5,35),(1,5,3,35),(3,3,5,36),(3,5,3,36)]:
+        C=65536*a**4*r**6*s**8; U=s*s
+        L=(4*r*r*s-1).bit_length()
+        for e in (-1,1):
+            for sign in (-1,1):
+                for m in range(L+3,mmax+1):
+                    X=1<<(m-L); Y=1<<m
+                    nmax=(X**6//(U*C)-sign*a).bit_length()-1
+                    nmin=3*(m-L)
+                    if nmax<nmin: continue
+                    Nmax=(1<<nmax)+sign*a
+                    qmin=max(1,(X+sign*U*a+r*r-1)//(r*r))
+                    k=1
+                    while (k*Y+e*r)**2*qmin<=U*Nmax:
+                        E=k*Y+e*r
+                        if E%s==0:
+                            ds=(E//s)**2; z=pow(2,nmin,ds)
+                            for n in range(nmin,nmax+1):
+                                assert (z+sign*a)%ds!=0,(a,r,s,e,sign,m,k,n)
+                                z=2*z%ds
+                                total+=1
+                        k+=1
+    assert total==5917486
+
+## High-part corollary (avoid all contraction loss)
+If the original high part k already satisfies k≥4r²s, choose L=0: then K=k/r≥4r s=4r sqrt(u), every proof bound is valid with X=b^m, m≥3. Thus if b^m≥65536 a⁴r⁶s⁸,
+                     N>b^(6m)/(65536 a⁴r⁶s^10),
+                     n≥6m−6log_b r−10log_b s−O_(a,b)(1).
+For integer residue s=1 this reduces to the moving-residue loss 6log_b r rather than 18; it naturally applies to genuine high owners D≫r² b^m. Large generic residues, for which r or s violates the small-height requirement, remain open. This corollary introduces no new carries or assumptions beyond the explicit high-part threshold.
+
