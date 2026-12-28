@@ -132,6 +132,76 @@ Keep even k≥4, so C all primes 1 mod8 and λ_raw in §9 is square locally at2.
 These are genuine further maximal-class divisibility factors, not conductor growth. No contradiction to a generic repeated owner; no statement for odd k when individual dyadic genus or λ_raw signs may differ.
 
 
+## 12. Exact oriented quartic Frobenius balance at all native and nonnative factors
+
+Let m≥2, k=2m, u=2^m, x=u², A=x²+1=C y², B=2x²+1=E z², all kernels positive squarefree. Put s=√2, A0=y√(2C), λ=1+x+u s. The real D4 extension F=Q(s,√C,√λ) is cyclic quartic and everywhere unramified over K_a=Q√(2C); its norm λ=Cy², positive signs, odd support and dyadic Hensel proof are in §9. Write τ for generator that flips s, √C and sends √λ to y√C/√λ. Then τ fixes K_a, τ² negates √λ, τ⁴=1.
+
+For every rational q|B, q odd, q∤2C y since gcd(A,B)=1; (2C/q)=1 since A0²=2A≡1. Thus q splits K_a. The unique prime Q above q with A0≡−1 divides 1+A0 to exact depth H=v_q(B), since norm(1+A0)=−B and the two conjugate factors have difference 2A0 unit modq. Ordinary and erased factors both allowed; no q restriction to native. Let Artin(Q,F/K_a)=τ^{a_q}.
+
+Each q|B has q≡1 or3 mod8 because x²≡−1/2. If q≡1mod8, choose either s modq, s²=2; √C=−1/(ys) fixed by Q. Frobenius fixes s,√C. Hence a_q=0 or2 according as χ_q(λ)=+1 or−1 where λ=1+x+us modq. This sign independent of choice of s because conjugate product λλ'=1/2 is a square modq.
+
+If q≡3mod8, work over F_{q²} with s²=2 and s^q=−s, set i=xs (i²=−1), λ=1+x+us, β=λ(1−i). Then β norm1 because Nλ=1/2 and N(1−i)=2. Here a_q is odd; τ orientation sign ε_q=+1 if a_q=1, −1 if a_q=3. By Frobenius on √λ,
+    ε_q = λ^((q+1)/2)/(y√C) = −s λ^((q+1)/2).
+This is ±1, independent of which s is chosen, because orientation √C=−1/(ys). Now λ=(1+i)β/2, and
+    tr(β)+2 = 2(x+2−2ux).
+For β≠−1, χ_q(tr β+2)=β^((q+1)/2), since N(1+β)=tr β+2 and (1+β)^{q−1}=β^{-1}. If β=−1, then β^((q+1)/2)=1 since q≡3mod8. The exceptional condition β=−1 is equivalent to trace−2; q then divides Res_U(2 U⁴+1, U²+2−2 U³)=242, so only q=11 (for q=11,u≡−2 mod11 it occurs; u≡2 is not exceptional; u^4≡5 mod11 and u^2≡±4, direct formula handles all). Thus with e=(q+1)/4 odd and
+    b_q = χ_q(2(x+2−2ux)) if nonzero, else 1,
+one exact orientation formula is
+    ε_q = (s/2)(2i)^e b_q.
+Here used 2^((q+1)/2)=−2 by Euler. The RHS is in F_q and ±1. This formula holds incl q=3 and q=11. For every *native prime* q of exact rank 2r, r=4m+1, write q=2rt+1. For q≡3mod8, t odd, and 2^r=−1 modq. Then
+    2^e = 2x (−1)^((t−1)/2),
+    i^e = i (−1)^((e−1)/2).
+Consequently the compact scalar formula
+    ε_q = −(−1)^((t−1)/2+(e−1)/2) b_q.
+All exponents integer. Degenerate prime 11 handled through b_q=1 without division. If r is prime≥13, q=11 cannot occur (its binary order10), while q=3 occurs with depth1 and general formula.
+
+Finally global Artin of principal ideal (1+A0) is trivial in this everywhere unramified ordinary class field. Therefore the exact asymmetric weighted sum over all q|B is
+    Σ_{q|B} H_q a_q ≡ 0 mod4.
+A square owner q≡3mod8 with exact H_q=2 mod4 contributes 2, independent of orientation; a q≡1mod8 even-depth owner contributes zero. This is an exact orientation-weighted coupling; §13 shows its aggregate is already accounted for by quadratic reciprocity. No claim that a single square owner violates this relation. This theorem uses exact factor depth at each oriented prime rather than just erased contacts.
+
+## 13. Exact collapse of the weighted oriented quartic balance to a Jacobi identity
+
+This calculation explains why the principal balance in §12 is not an additional independent owner obstruction.
+
+Let m>=2, u=2^m, x=u², r=4m+1, B=2x²+1=2^r+1, A=x²+1=C y². Use the explicit unramified cyclic quartic D4 field F over K_a=Qsqrt(2C), with lambda=1+x+u sqrt2 and norm Cy². For each q|B, orient its prime Q in K_a by y sqrt(2C)≡−1 modulo Q; its local Artin symbol is tau^(a_q), as in §12. The principal ideal (1+y sqrt(2C)) gives sum v_q(B) a_q=0 mod4. We show this full weighted identity, for every r of this form (not necessarily prime), is precisely an elementary Jacobi identity forced by a polynomial congruence. Therefore it cannot give an additional independent constraint on a single repeated owner.
+
+Choose the even quartic Dirichlet character chi16 modulo16 with chi16(3)=i. Its square is (2/·), and on the permitted q≡1,3 mod8 it has values (−1)^((q−1)/8) for q≡1 mod8, i(−1)^((q−3)/8) for q≡3 mod8. Put g=2(x+2−2ux). For every q|B define b_q=(g/q) if q does not divide g; set b_q=1 in the exceptional case q|g. Then the exact individual identity is
+
+    i^(a_q) = chi16(q) (2/q) b_q.                  (1)
+
+To verify, let s²=2 in F_q or F_(q²), with i0=x s (so i0²=−1). Let beta=lambda(1−i0), whose formal conjugate under s↦−s is beta^{-1}. Its trace plus2 is g. At split q≡1 mod8 the Frobenius value i^(a_q) equals (lambda/q). Since (1+beta)^2=beta g, beta has quadratic character b_q unless beta=−1, which by the calculation below can only occur at q=11, not this split branch. Thus (lambda/q)=(1+i0/q)b_q, since lambda=(1+i0)beta/2. Write ord_q 2=2d with d|r odd and q−1=2dt. Split q gives t divisible4, and
+
+    (1+i0/q)=(2i0)^((q−1)/4)
+           =2^(dt/2) i0^(dt/2)=(−1)^((q−1)/8)=chi16(q).
+
+Here the notation (1+i0/q) means the Legendre symbol with numerator 1+i0 in F_q, not a fraction.
+
+For inert q≡3 mod8, the exact formula in §12 is a_q odd and i^(a_q)=i epsilon_q, with epsilon_q=(s/2)(2i0)^e b_q for e=(q+1)/4 odd. Write r=dj, j odd, as above. Since dt≡1 mod4 and dj=r≡1 mod4, t≡j mod4. Hence 2^e/(2x)=2^(d(t−j)/2)=1 (using 2^d=−1). Therefore epsilon_q=−(−1)^((e−1)/2)b_q, which gives (1) in this branch too, including q=3. The exceptional b_q=1 convention is exact because when beta=−1 its exponent (q+1)/2 is even. The exceptional primes must satisfy 2u⁴+1=0 and u²+2−2u³=0 modq; eliminate to get (u+2)^2=0, then evaluate second polynomial at u=−2 to get22, so only odd q=11. This also proves gcd(g,B) has no other prime factors.
+
+Now B≡1 mod16, so chi16(B)=(2/B)=1. The weighted product of (1) becomes exactly
+
+    prod_(q|B) b_q^v_q(B) = 1.                     (2)
+
+If B=E z² with E squarefree, only primes of E appear in (2). Thus the C4 contribution of a square owner is already absorbed by the fixed rational character chi16 and B's residue modulo16. Equivalently sum_(q|E) a_q +2 sum_(q≡3mod8) v_q(z)=0 mod4; the latter sum parity is (2/z)=chi16(E), forced by B=E z².
+
+Here is an elementary proof of (2) independent of class field theory. Put J=u³−u²/2−1>0, odd and J≡7 mod8, so g=−4J. Exact identity
+
+    B=(2u+1) J + (u+2)^2/2
+
+gives B≡(u+2)^2/2 mod J. If gcd(B,J)=1, quadratic reciprocity and the congruence yield
+
+    (g/B)=(J/B)=(B/J)=(2/J)=1,
+
+since B≡1 mod8 and J≡7 mod8; (u+2,J)=1 follows as J(−2)=−11 and only exceptional11 is possible (if 11 divides J and u+2 it also divides B).
+
+For completeness handle exceptional 11 (no prime-rank hypothesis needed). Write B=11^h B0, J=11^j J1, h,j>=1 and 11∤B0 J1; s0=v_11(u+2)>=1. Then gcd(B0,J1)=gcd(u+2,J1)=1. The desired product (2) is (g/B0). Since B0 mod4=(-1)^h and J1 mod4=(-1)^(j+1), reciprocity and the polynomial congruence modulo J1 give
+
+    (g/B0)=(-1)^(h(j+1)+j) (B0/11)^j (J1/11)^h.       (3)
+
+Indeed expand (-1/B0)(11/B0)^j(J1/B0), apply reciprocity, and use (B0/J1)=(11/J1)^h(2/J1), with (2/J1)=(-1)^j. The residual unit 2u+1≡8 mod11 is a quadratic nonresidue. The term (u+2)^2/2 has exact even valuation2s0 and its unit has symbol (2/11)=-1. If j<2s0 then h=j and (B0/11)=−(J1/11), making (3) +1. If j>2s0 then h=2s0 is even and (B0/11)=-1, again +1. If j=2s0 and h=2s0, all relevant powers even. If j=2s0 and h>2s0, cancellation in B=(2u+1)J+(u+2)^2/2 forces (J1/11)=-1, which cancels the sign (-1)^h in (3). These exhaust valuation possibilities and prove (2) also at the exceptional 11.
+
+Thus the whole weighted principal Frobenius balance across the actual odd row has no information beyond this elementary Jacobi identity. Individual asymmetric Frobenius signs remain correct and can be used independently, but the global balance alone cannot contradict a generic isolated square owner without new input controlling some prime factors beyond the quadratic identity. No novelty or fixed-shift closure claim.
+
 ## Scope
 
 These explicit class fields and Artin symbols are compatible with the existence of genuine square owners. The theorem imposes exact higher class constraints, not a contradiction. The construction of the total-C character works also using the following even neighbor; the cyclic-quartic formula uses the preceding neighbor. No claim about literature priority or referee validation is made.
