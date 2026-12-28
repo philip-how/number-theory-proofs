@@ -154,3 +154,25 @@ In particular at e=2Q itself, s₀=0, q=Q, this realizes the optimal coefficient
 ## Scope
 
 These are unconditional fixed-depth, fixed-rational-residue results on actual divisors. The new congruences have bounded denominators even when r is negative and a,b,r,s share factors. The earlier additive admission gives ineffectivity of the overall threshold; no unproved hypothesis is used. No moving residues or growing e claim at these stronger coefficients; no generic squarefree-infinitude consequence.
+
+
+## 9. Asymptotically optimal large Hankel minor via a prime circulant
+
+Let e be a sufficiently large integer depth, choose odd prime P in (e/2,3e/5) with P=(1/2+o(1))e by the PNT, set s=e−P, q=s+1 and i0=s−(P+1)/2. Thus (2/3)P<s<P, i0≥0 and 2s<2P. Let b_t=e/(e−t) binom(e−1/2,t) for 0≤t≤2s.
+
+All b_t are P-integral. Indeed e−t divisible by P only at t=s. The numerator of the binomial product has factors 2e−1−2i equal to 3P at i=i0 and P at i=i0+P (and no other multiple of P in this range), while t! has valuation 0 or 1 as t<P or t≥P. At t=s, the first numerator factor cancels e−t=P and the remaining factors are units. Thus b_s is a P-unit. For t≠s, reduction mod P is ordinary p-adic Lucas: the least p²-residue of the p-adic top e−1/2 is e+(P²−1)/2, whose two base-P digits are i0 and (P+3)/2. For t<P this gives b_t=s/(s−t) binom(i0,t) when t≤i0 and zero otherwise (except s); for t=P+v it gives b_{P+v}=(3/2)b_v if v≤i0, and zero otherwise. Here v=s is outside t≤2s because P>s. Lucas extends to a P-adic integral top by convergence of nonnegative integer approximations, and for t<P² only the first two digits matter. This also independently proves the P-integrality except s.
+
+In F_P let α=3/2 (P>5) and S(Z)=b_s Z^s+Σ_{0≤t≤i0}b_t Z^t. The exact differential identity
+  (s−Z d/dZ) S(Z) = s(1+Z)^i0
+holds, because the special degree-s term is annihilated and (s−t)b_t=s binom(i0,t) for t≤i0. At Z=α^−1=2/3 the RHS is nonzero. Hence S has either no root or a simple root at 2/3.
+
+Scale each Hankel entry b_{i+j} by α^{−(i+j)}, an invertible row/column scaling mod P, and reverse its columns. The entries become c_{s+i−j} with c_t=α^{−t}b_t. The coefficients are periodic on the needed overlap: c_{P+v}=c_v (since α^P=α and b_{P+v}=α b_v), including zeros. Thus the reversed q×q scaled Hankel matrix is the first q×q principal block of a P×P circulant with symbol (up to an invertible cyclic shift and possible reversal) S(α^−1 T). Over F_P, T^P−1=(T−1)^P; multiplication by the symbol in F_P[T]/(T^P−1) has rank P or P−1 as the symbol has multiplicity 0 or 1 at T=1. The principal q×q block therefore has rank at least P−1−2(P−q)=2q−P−1=e/2−o(e). Undoing reversal/scaling preserves rank. It has a nonzero minor of order r≥2q−P−1 with row index set I and column index set J, both of size r in {0,…,q−1}. All choices depend only on fixed e.
+
+### Arithmetic transfer
+Use the earlier j=2 maximal cross-Padé branch and notation l=e−1. For arbitrary distinct ascending rows I and columns J the matrix of rational quotients is (M_{l−i−j}). Every index is nonnegative because 2s≤e−1 (s<P). For successive row indices differing by h>0 the identity M_{t−h}−X^{2h}M_t∈(k/C)Z follows by telescoping consecutive congruences, with fixed denominator C. Subtract bottom-up row_i−X^{2h}row_prev, obtaining det∈(k^{r−1}/C_e)Z. The leading asymptotic M_t∼−u_t κ^{2+t}/X^{t+1}, and the coefficient relation |u_{l−s'}|/|u_l|=4^{s'} b_{s'} with alternating signs, give a nonzero leading determinant because the chosen b minor is nonzero mod P. Factoring row and column powers yields
+  det ~ const κ^{r(e+1)−ΣI−ΣJ}/X^{re−ΣI−ΣJ}.
+Put A=re−ΣI−ΣJ. Thus k^{r−1}≪k^{A+r}/X^A, hence k≫X^{1−1/(A+1)}. With prior W≫k this yields slope n/m ≥ 2e+2−1/(A+1) in the limiting j=2 branch; other branches already imply ≥2e+2. All fixed residue/shift parameters from the prior Padé theorem remain unchanged.
+
+Since P=(1/2+o(1))e and q=e/2+o(e), r=e/2+o(e), the two sets each omit o(e) indices from 0..q−1. Thus ΣI+ΣJ=q(q−1)+o(e²)=e²/4+o(e²); A=e²/4+o(e²). Consequently the fixed-depth lower slope improves asymptotically to
+  2e+2−(4+o(1))/e²,
+as e→∞ after the m→∞ limit for each fixed depth. This matches the maximal order/center asymptotic of the original full Hankel argument, without a full determinant sign theorem. It is not a uniform moving-e claim and does not independently eliminate all square owners.
