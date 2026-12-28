@@ -46,3 +46,27 @@ For any lower target v choose R of length≤d avoiding the support of U0. The pr
 ## Scope and novelty limits
 
 This is an actual exact factorization/transfer of generic intermediate square owners throughout n<p≤n^K for K<2, sharper height than prior superpolylog residual for fixed depth. The proof relies on standard cube-free Burgess and elementary Fourier/product and squarefree sieves, not original character sum technology. Unlike growing-depth previous theorem, this uses fixed modulus p² and obtains constant #labels. It represents every target, so the transformed shifted smooth witness R+c is possible even for primes that do not own the actual factorial row; the exact complement A identifies the actual transfer but does not exclude it. No fixed-shift squarefree infinitude conclusion. 
+
+## 4. Exact top-prime-layer peeling into polynomial-height neutral blocks
+
+This is an exact actual factorial partition in the linear-to-quadratic prime range, not a singleton exclusion.
+
+Fix K<2, K>1. There exists α<1, α>K/2, and a constant d depending only on K such that for every sufficiently large n and every prime n<p≤n^K, the actual integer N=n! has a factorization
+ N=R ∏_{j=1}^T B_j,
+ where each B_j is a positive integer ≡1 mod p², contains exactly one labelled occurrence of a prime ℓ>n^α (to exponent one), and its remaining factors are a product of d labels in [1,M], M=floor n^α. Each B_j≤n^{1+αd}. Every factorial occurrence of every prime >n^α is consumed; R is n^α-smooth and log R≤(α+o(1))n log n. If an actual p² owner exists at N+c, the residual satisfies p²|R+c with no carry correction. Full prime-support factorization is exact and no prime exceptions.
+
+Proof. Fix α1∈(K/2,1), choose Burgess order r sufficiently large and saving σ>0 so that for every α∈[α1,1), with M=floor n^α and p as above, nonprincipal multiplicative characters modulo p² satisfy |∑_{a≤M}χ(a)|≤M p^(−σ), uniformly for large n. This follows from standard cube-free Burgess as in §1: M≫p^(α1/K)>p^1/2 by fixed slack; imprimitive χ supported by conductor p only improve. Character orthogonality and Parseval imply that for a sufficiently large fixed d (depending only on K and provisional α1), ordered product representation counts T_j(v) of j labels from [1,M], modulus p², are (1+o(1))M^j/φ(p²) uniformly for j=d,d−1. Here relative error ≤φ(p²)/M·p^(−σ(j−2)); choose j large. These are unrestricted tuples, no squarefree condition needed.
+
+Now choose α∈(α1,1) sufficiently close to 1 that 2d log(1/α)<1/16. Let the labelled target occurrences consist of v_ℓ(N) copies of each prime ℓ>n^α. Their total T satisfies
+ T=(log(1/α)+o(1))n.
+Indeed v_ℓ(N)=floor(n/ℓ) for ℓ>sqrt n, the floor error O(π(n)) is o(n), and Mertens' prime reciprocal estimate gives the formula. For each target ℓ independently choose a uniform ordered d-tuple representing v=ℓ^(−1) modp², and let B_j be ℓ times its product. Then B_j≡1 modp², all partner primes≤M, and each target occurrence used exactly once. For any prime q≤M, conditional on one tuple coordinate prescribed to be a∈[1,M], its probability is T_(d−1)(v/a)/T_d(v)≤2/M for large n. Hence expected q-usage in that tuple is at most (2d/M)∑_{a≤M}v_q(a)≤2d/(q−1). Summing over T target occurrences, mean μ_q≤2d T/(q−1)≤v_q(N)/4 for sufficiently large n (use v_q(N)≥floor(n/q)≥n/(2q) and q/(q−1)≤2; the strict α choice leaves room).
+
+Each independent tuple's total q-usage is between 0 and L_q=d log M/log q≤d log M. Normalize by L_q and apply Chernoff bound for independent variables in [0,1] (mgf E e^(tX)≤1+(e^t−1)EX by convexity). Since μ_q≤capacity/4, the chance of exceeding v_q(N) is ≤exp(−c v_q(N)/L_q). Uniform v_q(N)≥n/(2M) and L_q≤d log M, so exponent ≫ n^(1−α)/log n. Union over primes q≤M tends to zero. Thus there exists deterministic selection respecting every partner factorial valuation budget. There is no overlap of target and partner prime supports. The product of all B_j divides N exactly, with every prime>n^α exhausted. R is M-smooth and
+ log R≤∑_{q≤n^α} v_q(N) log q≤ n∑_{q≤n^α} log q/(q−1)
+       =(α+o(1))n log n
+by Mertens. Also B_j≤n M^d and residue exactly1 modp². This proves theorem.
+
+### Relation to prior results
+
+Previous neutral-layer peeling theorem works at much larger p heights on a density-one prime set, uses blocks 1+p t_i and bounds aggregate positive carry to transform actual squares into exact-once residuals. The present range n<p≤n^K,K<2 allows cube-free Burgess and exact neutrality modp² with constant #labels, no exceptional p, and all high occurrences peeled. It does not cover the prior large-B range and does not create an exact-once rather than square residual. The polynomial-height squarefree residual above already factors off a single huge neutral complement; this theorem gives a structured partition into polynomial-height neutral blocks consuming the entire high layer. No contradiction to a singleton actual owner: the remaining R can have factorial-scale log height. Full neutral decomposition down to an actually impossible residual remains unresolved.
+Also every positive block B_j≡1 modp² contains a prime, hence B_j≥1+p². With z=log p/log n and T=(log(1/α)+o(1))n, this gives the sharper residual mass bound log R≤[1−2z log(1/α)+o(1)] n log n. It still leaves a factorial-scale residual.
