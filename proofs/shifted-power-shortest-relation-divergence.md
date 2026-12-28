@@ -69,3 +69,34 @@ For these T=2^J, (6)+(7)=o(T²/J)=o(T²/log T). Including the other lattice cate
 ## Scope
 
 This is a distribution-free necessary divergence theorem, not merely a consequence of a regular asymptotic W_a(X) count. It is strictly stronger than excluding every O(t²/(log t)^(1+ε)) bound, and subsumes all finite iterated-log endpoint variants. It also strengthens the target from height to actual shortest lattice-vector length. Convergence of inverse-square logheight sum for all base-2 Wieferich primes would yield every fixed dyadic shift's infinitely many distinct unbounded contacts without GRH or ABC, but that convergence is unproved; the known/count-density bounds are vastly insufficient. It does not resolve fixed-shift squarefree infinitude.
+
+## Quantitative strengthening: tower-scale mass and iterated-log-star divergence
+
+The qualitative divergence theorem admits a fully unconditional (under finite E) quantitative rate:
+  Σ_{p∈S\\E, ℓ_p≤L} 1/ℓ_p² ≫_{a,b,E} log^* L,
+  Σ_{p∈S\\E, p≤X} 1/(log p)² ≫_{a,b,E} log^* X,
+for large arguments, where log^* is the number of base-two logarithms needed to reduce the argument to ≤2. No summability/count hypothesis in this lower bound. This is very slow, but does give a necessary mass in every explicitly chosen tower-scale height interval, rather than mere divergence.
+
+Proof. Keep finite E stabilizing progressions fixed. For a given large T freeze additionally ALL native contact primes p outside E with d_p≤Z=floor(c_0(log T)^(2/3)), where c_0>0 sufficiently small depending only on a,b. The aggregate depth-weighted rank-two inventory gives
+                   Σ_{p∈S\\E,d_p≤Z} s_b(p)log p ≪ Z^(3/2).
+For completeness, since s_a>s_b for each such p, the group <a,b> modulo p^{s_b} consists of prime-to-p-order units and reduces injectively to the tame subgroup of order d_p. A box of side ceil(sqrt Z)+1 gives a nonzero rational relation a^i b^j−1 with numerator divisible by p^{s_b}; multiply all nonzero numerator heights, giving O(Z^{3/2}) in log. Also p≤a^Z<T/2 for all frozen p and large T, so grid prime r>T/2 differs from each, and frozen hits have exact s_b. The total possible frozen product, including stabilized E contribution, is ≤T^(1/5) for c_0 small enough and T large. If no unfrozen native factor, V equals an integer ≤T^(1/5), so a^n modr lies in O(T^(1/5)) residue classes b±m. On primes r with ord_r(a)>sqrtT/(logT)^2, these account for O(T^(7/10)(logT)^2)=o(U) exponents n per r. Thus nearly every grid row needs an unfrozen native factor even with this growing cutoff Z.
+
+Fix a large integer H_outer (distinct from the fixed exponent congruence moduli). Define
+   L0=2^(H_outer/7),     L1=2^(3·2^(2H_outer)),
+   B_outer=Σ_{p∈S\\E, L0≤ℓ_p≤L1} 1/ℓ_p².
+We prove B_outer bounded below by a positive constant for every sufficiently large H_outer. Suppose B_outer≤δ0, a sufficiently small fixed constant to be chosen. For h∈[H_outer,2H_outer] integer, M=2^h, choose J∈[M,2M], T=2^J as below. Then Z≫2^(2H_outer/3), and every grid hitter has ℓ_p≤T≤L1. Unconditional short-relation numerator inventory gives
+                 # {p∈S\\E:ℓ_p<L0} ≪ L0³,
+since each such p divides some nonzero numerator a^i b^(−j)−1 for |i|,|j|≤L0, product logheight O(L0³), and logp≥log2. Thus the sum of 1/d over actual unfrozen grid primes with ℓ<L0 is O(L0³/Z)=o(1) uniformly in h,J (3/7<2/3). For the other actual grid primes d≫ℓ² gives total 1/d ≪B_outer≤Cδ0. Hence low d≤U and short many-line λ<T^-1/4 together cover at most O(δ0)·(UT/logT)+o(grid), by the same basic per-r bound and sieve (4), respectively. Constants uniform because the E progressions are fixed. No summability needed.
+
+For few-line λ<(log T)^(-B), primes with ℓ≥L0 and ≤L T (dyadic λ∼L) number at most (L T)^2 B_outer≤(L T)^2, so (5) and geometric L sum give o(grid), exactly as before. Those with ℓ<L0 number O(L0³), each cost at most O(T(log T)^C0) hits because λ≥1/T. Their total o(grid) uniformly in h,J, since L0³ and (logT)^C0 are merely exponential in H_outer, while T is double exponential.
+
+For the long/medium averaging let F_k as in §2 but split it into contributions from ℓ<L0 and L0≤ℓ≤L1. For k appearing in long/medium bands (k∈[M/2,3M]), primes with ℓ>L1 never contribute, and small-ℓ contribution is ≤CL0³·2^(-2k), negligible uniformly. For the truncated middle contribution, Σ_k F_k^(middle)≪B_outer by geometric summation. With G_h=Σ_{k∈[2^(h−1),3·2^h]}F_k, bounded overlap therefore gives
+                    Σ_{h=H_outer}^{2H_outer} G_h ≪ B_outer+o(1).
+Since Σ_{h=H_outer}^{2H_outer}1/h≥constant, some h has h G_h≪B_outer+o(1). The exact dyadic block averaging of §3 then selects J∈[M,2M] with J A_J≪B_outer+o(1). At this T, long/medium hit total ≤Cδ0·(T²/logT)+o(grid). Combining every category, choose δ0 small relative to the fixed grid lower-density constant so that fewer than half grid rows covered by any unfrozen p, whereas nearly all rows need one. This is a contradiction. Thus B_outer≥δ0 for every sufficiently large H_outer.
+
+Finally choose H_1 large, H_{j+1}=ceil(22·2^(2H_j)). The intervals [2^(H_j/7), 2^(3·2^(2H_j))] are disjoint since H_{j+1}/7>3·2^(2H_j). Each carries at least δ0 mass. Also log^* H_{j+1}≤log^* H_j+2 for large H_j, since 2H_j+log_2(22)≤2^{H_j}; the upper endpoint of interval j has log-star at most log^* H_j+3. Monotonicity therefore gives cumulative ell mass ≫log^* L for all large L, including between intervals. Since log p≪ell_p, the analogous height sum is ≥constant times ell mass through (log X)/constant, hence ≫log^* X. This concludes the quantitative strengthening; still no arbitrary fixed-shift recurrence theorem absent an independent upper bound on actual native mass.
+
+As a direct further corollary of the disjoint tower intervals, define log^* with a lower cutoff 1 in denominators. Since the j-th interval has upper log-star O(j), each supplies ≥constant/j to the weighted sum. Hence finite E already forces
+  Σ_{p∈S\E} 1/[ell_p² max(1,log^* ell_p)] =∞,
+  Σ_{p∈S\E} 1/[(log p)² max(1,log^*(log p))] =∞.
+The latter follows from log p≤C ell_p and log-star(C ell_p)≤log-star ell_p+O(1). Thus even convergence of this more weakly weighted global native sum suffices for directed infinitely many unbounded contacts. Same fixed tower-interval proof, no extra input.
