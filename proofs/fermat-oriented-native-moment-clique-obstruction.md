@@ -53,3 +53,21 @@ There is a stronger asymmetric HP rectangle. Choose any I⊂G of size k with 1�
 For M≥2(s+1), take k=floor(M/(2(s+1))) giving |J|≥M/2 and product at least M²/(8(s+1)), hence p≥1+r M²/(8(s+1)). This improves the unconditional sparse-deviation scale from r³/(s+1)^2 to r³/(s+1) when s=o(r). The symmetric greedy clique has better min-side for Cochrane, giving the previous conditional ~r^(7/2)/(s+1)^(5/2), while the asymmetric rectangle optimizes HP. One can take the stronger of both inequalities and of the affine exact bound when s=0.
 
 Actual cofactor formulation unchanged: residual even moments R_i=h S_i(p) reconstruct F up to additive constant by Fourier inversion (gcd(h,r)=1, as actual h<r). Sparse deviations and their count s do not depend on constant. Thus for an actual isolated repeated p, if residual cofactor moment vector determines F with at most s deviations from a constant, the indicated lower bound forces p large or excludes that actual owner under this profile. Unlike earlier weakening, no restriction on t, doubling, stabilizer, or which frequencies survive. Ordinary-cofactor profile is not automatic.
+## Quadratic residual phase: second Möbius clique and robust deviations
+
+This is an independent weakening of all-even invisibility: suppose F(z)=d+A z² on all F_r^×, equivalently only S_2(p) may be nonzero among the even moments. A arbitrary, no doubling invariance or assumption on t. Define
+    X_a=η^a/(1−η^a)², a≠0.
+Then X_a=X_b iff a=±b, since
+    X_a−X_b=(η^a−η^b)(1−η^(a+b))/((1−η^a)² (1−η^b)²).
+Choose one representative in each ± pair, so |A0={X_a}|=(r−1)/2. For distinct representatives, all factors nonzero. The χ log of difference is exactly
+    F(a−b)+F(a+b)−2F(a)−2F(b)
+because linear t phases cancel. For quadratic F the expression equals −2d by (a−b)²+(a+b)²=2a²+2b². Thus A0−A0 lies in constant χ coset plus0. Scaling and Hanson–Petridis gives
+    p ≥ 1+r [(r−1)/2][(r−3)/2].
+Cochrane preprint gives
+    p > 1+r((r−1)/20)^(5/2).
+This excludes a genuinely nonconstant residual phase, which can have (r−1)/2 distinct values and need not be doubling-invariant. Unlike the prior large-fiber profile, no sparse physical support requirement.
+
+Robust version: suppose F(z)=d+A z² except s exceptional nonzero exponents. The exceptional set E is symmetric, so s even. Choose good representatives G of ± pairs, size M=(r−1−s)/2. For a∈G, bad b∈G if a−b or a+b exceptional: for each z∈E the equations give b=a−z or its negative, hence at most one chosen representative. Thus max bad degree ≤s. Greedy independent I has size ≥ceil(M/(s+1)), and transformed X_a clique yields unconditional p≥1+r m(m−1) and conditional p>1+r(m/10)^(5/2), with m=ceil(M/(s+1)). Stronger asymmetric HP: choose any k good representatives I, let J good representatives outside I with all a±b good for a∈I. Excluding at most k(s+1) gives |J|≥M−k(s+1). Then A={X_a:a∈I}, B={−X_b:b∈J} has all sums nonzero with log −2d; HP gives p≥1+r k(M−k(s+1)), and for M≥2(s+1) this is at least 1+r M²/(8(s+1)). Same actual isolated owner interpretation via residual cofactor moments R_i/h; except for additive constant, F recovered exactly. The profile allows residual polynomial close to quadratic in physical evaluations, not just close to constant. No unrestricted singleton conclusion.
+
+Possible higher-degree analogue: difference log D_F(a,b)=F(a−b)+F(a+b)−2F(a)−2F(b). For quartic terms D_F=12A a²b²−2d, rank-one bilinear phase, no longer constant. Further fractional transforms using X_(2a)=X_a²/(1+4X_a) only give character relations of rational products unless special scaling invariances; no direct higher-degree clique theorem asserted.
+
