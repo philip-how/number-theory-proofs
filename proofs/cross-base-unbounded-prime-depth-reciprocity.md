@@ -413,3 +413,105 @@ Each bank prime is at most \(b a^T+1\); choosing \(T\) comparable to \(\log X\) 
 Under the finite-\(U\) hypothesis of Theorem 2 use the constant \(C\) that includes its stabilized exceptional finite support and the 2-adic part, and the actual directed product of §7 over primes outside \(U\). The same exact congruence and avoidance (16) apply. These primes all have \(s_a>s_b\), and every retained tame hit has the fixed valuation \(s=s_b\). Thus the high tame-order deletion from §4 suffices (there are no extra high-layer columns) and the same pointwise bound (17) follows from \(s\log p\ll\sqrt d\). The product-occurrence lower entropy (18) and tame-bit upper entropy (19) are unchanged. In particular (13) holds for this directed bank, including if it is restricted as in §7 to any one fixed compatible reduced reciprocal progression. This implication also holds under eventual squarefreeness, where the fixed depths of the directed primes are all one on the corresponding inverse rows.
 
 The argument is an entropy refinement of the exact integer-product constraints, not a distribution assumption about Wieferich primes or the phases of the unbounded contact primes. It proves a stronger quantitative lower bound for the joint union, and in the finite-\(U\) case for the specified reciprocal direction. It does not produce an odd unbounded contact in a prescribed single family unconditionally, assert simultaneous higher-depth compatibility of arbitrarily many selected distinct primes, or decide any fixed-shift squarefree-infinitude problem.
+
+## 11. Quantitative propagation on fixed inverse progressions from one local contact
+
+The exact integer-product entropy argument extends to prescribed reduced exponent progressions when there is one suitable local witness. In particular, a compatible generous prime in the sense of the equal-order literature gives such a witness of arbitrarily high depth and allows that depth to be retained simultaneously with newly forced reciprocal primes.
+
+Fix positive integers \(M,N\), reduced residue classes \(u\bmod M\) and \(v\bmod N\), and assume \(uv\equiv1\bmod\gcd(M,N)\). Set \(L=\operatorname{lcm}(M,N)\) and define the compatible reduced row class
+
+    r ≡ −u (mod M),      r ≡ −v^(-1) (mod N).           (21)
+
+Let \(U_M\) be the set of odd primes \(p\nmid ab\) for which \(a^n+\varepsilon b\) has contacts at every depth on \(n\equiv u\bmod M\); and \(W_N\) the analogous set for \(b^m+\varepsilon a\) on \(m\equiv v\bmod N\). These are unbounded-contact sets of the individual progressions. We will only count primes outside \(2L\).
+
+Retain \(F_r=b a^r+\varepsilon\) and \(A=F_1=ab+\varepsilon>0\). Assume there exist an odd prime \(p_0\nmid abL\) and a fixed reduced refinement of (21) such that, for every prime \(r\) in that refinement, \(p_0\mid F_r\) and its inverse valuation differs from that in \(A\):
+\[
+               v_{p_0}(F_r)\ne v_{p_0}(A).              \tag{22}
+\]
+The refinement and \(p_0\) are fixed, independent of the prime-row scale \(T\). This is a concrete local witness condition, not a hypothesis that the prime bank is already infinite.
+
+For multiplicatively independent positive \(a,b\), write \(J_{M,N}(X)=\#\{p\le X:\ p\in U_M\cup W_N,\ p\nmid 2L\}\). Then under (22) we have
+\[
+   J_{M,N}(X)\gg
+      \frac{(\log_2 X)^3}{\log_3 X(\log_4 X)^3}.        \tag{23}
+\]
+If \(U_M\) is finite, the same quantitative lower bound holds for \(p\in W_N\setminus U_M\), \(p\nmid2L\). The constants may depend on the two fixed progressions, the witness refinement and, in the directed case, the fixed finite set \(U_M\). Thus this extends the quantitative joint and directed implications to specified progressions under one local arithmetic certificate.
+
+### 11.1. The exact inverse-product argument on the refinement
+
+For any sufficiently large prime \(r\) in (21), take an odd \(p\mid F_r\), \(p\nmid 2L\). We have the original tame contact at \(n=-r\) in the prescribed original progression. The following claims are the local comparison of §1 with the progression condition retained.
+
+* If \(s_b(p)\ge s_a(p)\), the contact at \(n=-r\) lifts to every depth in the original progression. Indeed the tame class modulo \(d_a(p)\) is compatible with \(u\bmod M\), and stepping by \(\operatorname{lcm}(d_a(p),M)\) preserves both. This step is prime to \(p\), as \(p\nmid M\) and \(d_a(p)\mid p-1\). The cyclic-group lifting formula (or LTE applied to the resulting step) therefore attains every higher principal phase just as in §1. Hence \(p\in U_M\).
+* If \(p\notin U_M\), we must instead have \(s_b(p)<s_a(p)\), and every actual inverse contact in \(F_r\) has exact valuation \(s_b(p)\).
+* In the latter case, if additionally \(r\nmid d_a(p)\), choose an odd inverse \(m\) of \(-r\bmod\operatorname{lcm}(d_a(p),N)\); this is possible since \(r\) is a sufficiently large prime in the reduced class (21). Then \(m\equiv v\bmod N\), and \(b^m\equiv-\varepsilon a\bmod p\). Since \(p\nmid N\) and \(s_a>s_b\), lifting as in the first claim for the base \(b\) yields every higher contact in the reciprocal progression. Thus \(p\in W_N\).
+
+It follows that all odd factors outside \(2L\) and \(U_M\cup W_N\) have \(r\mid d_a(p)\), hence \(p\equiv1\bmod r\). In the directed case with finite \(U_M\), all factors outside \(2L\cup U_M\) that satisfy \(r\nmid d_a\) belong to \(W_N\setminus U_M\).
+
+For the joint case choose one sufficiently large prime \(r_0\) in the witness refinement. Stabilize the valuations of \(F_r\) at the finite primes dividing \(2L\) by adjoining their periods at one depth beyond the valuations at \(r_0\). As previously, at primes dividing \(a\) valuations are already zero; every other adjoined period divides \(p^j(p-1)\) with fixed \(p<r_0\), so the refined class retaining \(r_0\) is reduced. Denote the fixed supported product by \(C\). For each prime \(r\) in this final class let \(V_r\) be the full part of \(F_r\) supported on \(U_M\cup W_N\) outside \(2L\). The omitted factors are all \(1\bmod r\), hence \(C V_r\equiv F_r\equiv A\bmod r\).
+
+For sufficiently large \(r\), the witness \(p_0\mid F_r\) has \(r\nmid d_a(p_0)\), and the above claims ensure \(p_0\in U_M\cup W_N\). Consequently its exact valuation in \(C V_r\) is the one in (22), and \(C V_r\ne A\). We have the identical product identity and avoidance (16).
+
+If \(U_M\) is finite, stabilize its primes along with the primes of \(2L\) in the fixed product \(C\). Replace \(V_r\) by the product of actual factors outside this finite support with \(r\nmid d_a(p)\), each raised to its fixed valuation \(s_b(p)\). Then its primes are in \(W_N\setminus U_M\) outside \(2L\). All remaining prime factors are \(1\bmod r\); the witness \(p_0\) is retained, either in \(C\) if it is in \(U_M\), or in \(V_r\) otherwise. Again (16) holds on this final reduced class and every further reduced refinement.
+
+### 11.2. Entropy and common exact-depth-one-or-higher refinements
+
+The prime-row pruning and actual valuation columns of §8 apply to this new product without modification. For a joint bank prime outside \(2L\), the contact being in \(U_M\) is equivalent at a hitting row to \(s_b\ge s_a\), by the first two claims. Thus it has native base depth \(s=s_a\) and higher hitting columns of moduli \(d_a p^j\); if it is not in \(U_M\), its exact depth is \(s=s_b\). The native rank-two bound \(s\log p\ll\sqrt{d_a}\) and the distinct-prime rank inventory (14) refer only to its actual inverse-row contact and are unchanged. The same pruning chooses a fixed reduced prime row progression of cardinality \(\gg T/\log T\), and the exact integer difference \(C V_r-A\ne0\) controls the number of occurrences of each value \(V_r\). All hypotheses of the entropy proof in §§10.1–10.3 are now fulfilled. This gives (23) for the joint restricted bank, with the same upper height bound \(p\le b a^T+1\). In the directed case only fixed-depth tame bits are needed, just as in §10.4. 
+
+Moreover assume \(U_M\) finite. In every fixed reduced refinement of the final class, arbitrarily many new distinct primes occur in the directed products \(V_r\). One can use (23) or simply \(CV_r\ge A+r\) as in §7, since a finite bank of fixed depths would make \(V_r\) bounded. Thus the nested selection in §7 proceeds within the witness refinement: choose a new \(q\) occurring in \(V_r\) at a large prime \(r\), then fix the residue of that \(r\) modulo \(d_a(q)\), which preserves the reduced class because \(r\nmid d_a(q)\). This can be iterated any finite number of times. The final prime row may be chosen larger than all selected primes, and the odd inverse \(m\) of \(-r\) modulo their orders and prime coordinates, also including \(N\), gives a reduced class of prime reciprocal exponents \(m\equiv v\bmod N\) on which their valuations in \(b^m+\varepsilon a\) are exactly \(s_b(q)\). Indeed \(m\) remains a unit modulo each such \(q\), while \(s_b(q)<s_a(q)\); the exact valuation follows as in §3. All compatibility is imposed within one progressively refined row class.
+
+### 11.3. A compatible generous prime supplies the witness and a retained high depth
+
+Here is one natural source of the local witness (22), related to the generous-prime terminology of Pollack cited in §9. Suppose
+\[
+ p_0\ {\rm is\ odd},\quad p_0\nmid abL,\qquad
+ \operatorname{ord}_{p_0}(a)=\operatorname{ord}_{p_0}(-\varepsilon b)=d_0,
+ \quad s_a(p_0)=s_b(p_0)=s,
+\]
+and that the inverse tame class
+\[
+                 a^{r_*}\equiv-\varepsilon/b\bmod p_0
+\]
+is compatible with (21) modulo \(d_0\). This inverse tame class is reduced modulo \(d_0\), since its target has order \(d_0\). Combined with the reduced class (21), it is therefore a reduced class modulo \(\operatorname{lcm}(d_0,L)\). The two signed base elements \(a\) and \(-\varepsilon b\) generate the same closed local cyclic subgroup at every depth: this follows immediately from equality of their tame orders and of their native principal depths. In particular we have the analogue of a generous prime for this signed pair.
+
+For every integer \(H\ge s\), the inverse contact \(a^r=-\varepsilon/b\bmod p_0^H\) is attained. For \(H>s\), the local phase is a unit modulo \(p_0\): compare \((p_0-1)\)-th powers at depth \(s+1\), writing
+\[
+ a^{p_0-1}=1+c_a p_0^s\bmod p_0^{s+1},
+ \quad b^{p_0-1}=1+c_b p_0^s\bmod p_0^{s+1},
+\]
+where both coefficients are nonzero modulo \(p_0\). The inverse contact forces \(r c_a\equiv-c_b\bmod p_0\), hence \(p_0\nmid r\). For any \(H\ge s\), the \(p_0\) exponent lifts of a contact class from modulus \(\operatorname{ord}_{p_0^H}(a)=d_0 p_0^{H-s}\) to the next depth include exactly one higher contact class. The other \(p_0-1\) yield exact depth \(H\). When \(H>s\) all these lifts are units modulo \(p_0\); at \(H=s\) exclude also the one residue \(0\bmod p_0\), leaving at least \(p_0-2\ge1\) choices. Hence for every \(H\ge s\) there is a reduced class modulo \(d_0 p_0^{H+1-s}\) with exact depth \(H\) in \(F_r\). It retains the fixed inverse tame phase. As \(p_0\nmid L\), the chosen class is compatible with (21) and gives a reduced refinement of it.
+
+Choose any \(H\ge s\) with \(H>v_{p_0}(A)\). The exact-depth class just constructed is a witness for (22). Therefore (23) holds, with constants allowed to depend on this fixed choice of \(H\) and refinement. In particular if \(U_M\) is finite it gives the directed reciprocal conclusion on the same fixed progression.
+
+In this directed case \(p_0\in U_M\) and \(p_0\in W_N\) (its tame contacts are compatible with both progressions and the depths are equal), so \(p_0\) is part of the stabilized support, not one of the newly selected primes. Preserve its exact depth \(H\) in the prime-row class during the nested selection of §11.2. At its final inverse step additionally include \(\operatorname{ord}_{p_0^{H+1}}(a)\) in the modulus. The final prime \(r\) is larger than \(p_0\) and all selected \(q\), so this enlarged inverse modulo all required periods and prime coordinates is again reduced. Thus \(m\) can be chosen odd, inverse to \(-r\) modulo this enlarged modulus, with \(m\equiv v\bmod N\).
+
+The exact inverse contact at \(p_0\), expressed with \(\beta=-\varepsilon b\), is \(\beta=a^{-r}+c p_0^H\bmod p_0^{H+1}\) with \(p_0\nmid c\). Since \(-rm\equiv1\bmod\operatorname{ord}_{p_0^{H+1}}(a)\), a first-order expansion and \(p_0\nmid m\) give \(\beta^m-a\) of exact valuation \(H\). Because \(m\) is odd this is equivalent to exact valuation \(H\) in \(b^m+\varepsilon a\). All these conditions persist throughout the final reduced class of \(m\), which has infinitely many prime representatives.
+
+Consequently, under the finite-\(U_M\) hypothesis and one compatible generous prime \(p_0\), an arbitrarily prescribed high exact reciprocal depth \(H>v_{p_0}(A)\), \(H\ge s\), at \(p_0\) can be retained simultaneously with arbitrarily many new distinct strict-native-depth reciprocal contacts at their own exact depths \(s_b(q)\), along infinitely many prime exponents in the specified progression. This is not an assertion of the existence of a generous prime for arbitrary independent rational inputs, nor of arbitrarily many mutually compatible high-depth primes. In particular it does not contradict eventual squarefreeness in general: a generous prime in a compatible progression is itself already an unbounded original contact, excluded by that stronger hypothesis. The unrestricted reduced/native singleton and the individual fixed-shift squarefree question remain open.
+
+### 11.4. A finite-order certificate and the residual local obstruction
+
+The witness criterion can also be satisfied by an absent prime of \(A\), or a mismatched valuation in the fixed support. More precisely the same proof of (23), including its finite-\(U_M\) version, works if any one of the following alternatives replaces (22):
+
+* An odd prime \(p_0\mid A\), \(p_0\nmid2L\), is absent from every \(F_r\) on some fixed reduced refinement of (21). Then it is absent from both \(C\) and \(V_r\), so \(CV_r\ne A\).
+* There is a prime \(p_0\mid2L\) at which an exact valuation different from \(v_{p_0}(A)\) can be attained at some sufficiently large prime \(r_0\) in (21), or on a reduced refinement. Stabilize the fixed support at this \(r_0\). The resulting \(C\) has the different valuation and \(V_r\) is coprime to this support, again giving \(CV_r\ne A\).
+
+Thus there is a completely finite certificate in some progression pairs. For odd \(p_0\mid A\) outside \(2L\), put \(d_0=d_a(p_0)\), which is defined because \(p_0\nmid ab\). A contact in \(F_r\) requires \(r\equiv1\bmod d_0\), since \(p_0\mid F_1\). Let \(R_0\bmod L\) denote the compatible class (21) and set \(g=\gcd(d_0,L)\). The number of reduced residues modulo \(d_0\) compatible with \(R_0\) is \(\varphi(d_0)/\varphi(g)\), by the surjectivity of reduction on unit groups. If any such residue is different from \(1\bmod d_0\), impose it to obtain the absent-prime witness above. In particular, if \(d_0\nmid 2L\), the quotient of totients is larger than one and this certificate works: for \(g\mid d_0\) equality \(\varphi(d_0)=\varphi(g)\) requires \(d_0=g\) or \(d_0=2g\) with \(g\) odd, as is seen from the prime-power formula for \(\varphi\).
+
+Equivalently, if the quantitative lower bound (23) fails for the specified progression pair, all of these local witness mechanisms must fail. For every odd \(p_0\mid A\) outside \(2L\), one necessarily has \(d_a(p_0)\mid2L\) and the fixed reduced row class forces \(r\equiv1\bmod d_a(p_0)\). Every other odd prime outside \(abL\) that admits an inverse tame contact in some reduced refinement of (21) must in fact divide \(A\): otherwise the positive valuation is different from its zero valuation in \(A\), supplying (22) after fixing a sufficiently large prime row and stabilizing the contact valuation. At each such compatible reduced tame contact one also necessarily has \(s_a\ne s_b\) and \(\min(s_a,s_b)=v_p(A)\). Indeed the reduced tame phase implies equality of the orders of \(a\) and \(-\varepsilon b\); equal native depths give the generous witness of §11.3. If the native depths are unequal, choose a sufficiently large prime row \(r\) in that compatible reduced class, also \(r\ne p\). The exact inverse valuation is \(\min(s_a,s_b)\): for \(s_b<s_a\) this is the comparison in §1, and for \(s_a<s_b\) the \((p-1)\)-power of \(b a^r\) differs from 1 at the exact depth \(s_a\), since \(r\) is a unit modulo \(p\). The same unit-derivative comparison then gives the stated exact valuation. If it differs from \(v_p(A)\), a refined class of (21) stabilizing that valuation gives (22). This proves these necessary conditions for failure of the quantitative estimate, not their sufficiency; no assertion of generic absence of this residual local case is made.
+
+### 11.5. Unconditional quantitative propagation in all progressions through exponent one
+
+For every fixed \(M,N\ge1\), the compatible pair \(u=v=1\) has row class \(r\equiv-1\bmod L\). In this case multiplicative independence of positive \(a,b\) alone supplies a witness, so (23) is unconditional for these two prescribed progressions. If \(U_M\) is finite, the same directed quantitative conclusion holds for the reciprocal progression \(m\equiv1\bmod N\). No generous prime is assumed.
+
+To see this, use the finite arithmetic alternatives from the universal avoidance argument of §8:
+
+* If some odd \(p\mid A\) has \(d_a(p)>2\), impose \(r\equiv-1\bmod d_a(p)\). This is compatible with \(r\equiv-1\bmod L\) and makes \(F_r\) avoid \(p\), since \(p\mid F_1\) and \(-1\ne1\bmod d_a(p)\). If \(p\mid2L\), this is a valuation mismatch in the fixed support; if \(p\nmid2L\), it is the absent-prime witness of §11.4.
+* Otherwise all odd \(p\mid A\) have \(d_a(p)\le2\). If some such prime has \(t=v_p(A)>v_p(a^2-1)\), impose \(r\equiv-1\bmod p\) and odd parity. This is again compatible with the inverse row class. Then \(F_r-F_1=ab(a^{r-1}-1)\) has exact valuation \(v_p(a^2-1)<t\) by LTE, since \(p\nmid ab\) and \(r\not\equiv1\bmod p\). Hence \(v_p(F_r)=v_p(a^2-1)<v_p(A)\). For \(p\mid2L\) this is a fixed-support witness; otherwise a zero valuation gives the absent-prime witness and a positive valuation gives (22).
+* If \(A\) is even and \(t=v_2(A)>v_2(a^2-1)\), impose \(r\equiv-1\bmod4\). Here \(a,b\) are odd, and \((r-1)/2\) is odd, hence \(v_2(F_r-F_1)=v_2(a^2-1)<t\), which produces the analogous mismatch in the fixed support.
+
+If none of these alternatives applies, all prime valuations of \(A\) are at most those of \(a^2-1\), so \(A\mid a^2-1\). Since \(ab\equiv-\varepsilon\bmod A\), it follows that \(b\equiv-\varepsilon a\bmod A\). For the plus sign this is impossible because \(A=ab+1>a+b\); for the minus sign it forces \(a=b\) because \(A=ab-1>|a-b|\), also excluded by multiplicative independence. Thus one of the three alternatives always applies. The corresponding congruence is a fixed reduced \(-1\) class modulo a positive integer \(D_*\) (including parity if needed), compatible with \(-1\bmod L\) for every \(L\). In a positive mismatch case outside \(2L\), select any sufficiently large prime in the resulting class and refine if necessary to stabilize its valuation; the displayed LTE computation already fixes it in the given class.
+
+Apply §§11.1–11.2 with the resulting fixed certificate. In fact the same result holds for every compatible reduced pair \(u,v\) whose inverse row class (21) is also compatible with this fixed \(-1\bmod D_*\) witness. The allowed progression pairs therefore include all \(u=v=1\) and their stated compatible refinements. The proof again concerns the joint union of restricted unbounded-contact prime sets, or a directed subset if the original restricted set is finite; it does not assert that one prescribed direction always supplies an unbounded prime.
+
+
+One consequence is that at least one fixed direction has infinitely many distinct unbounded-contact primes in **every** fixed exponent progression through \(1\). Indeed, if \(U_M\) is infinite for every \(M\), the original direction has this property. Otherwise fix a modulus \(M_0\) with finite \(U_{M_0}\): the directed conclusion just proved forces \(W_N\setminus U_{M_0}\) to be infinite, with the quantitative lower bound, for every fixed \(N\). Thus in one fixed direction the unbounded phases accumulate profinitely at exponent \(1\) across distinct primes. This does not require the seed itself to have any repeated prime divisor, and it rules out simultaneous eventual power-freeness (at any two fixed power thresholds) on two progressions through \(1\). All statements are for each fixed modulus separately; no uniform growing-modulus rate is asserted.
