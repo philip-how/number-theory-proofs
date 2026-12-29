@@ -100,3 +100,23 @@ for every complex zero \(\rho\) of either polynomial. Factorization over the com
 At true owners \(K_i=-R(p)/(c S(p))>0\), hence the same bound holds for \(|\log K_i-\log K_{i'}|\). If there is no remaining owner the claim is trivial; otherwise all remaining logarithmic row ratios lie in a single interval of this length. Each exceptional prime is associated with at most one row by the initial no-repeat argument. Finally adjacent factorial indices make \(\log(F_j/F_i)\ge(j-i)\log(n_0+1)\), while dyadic indices have exactly \((j-i)\log2\). Since \(h(1+w)=o(\ell)\) and \(h=o(\ell/\log L)\), with \(\log(n_0+1)=O(\log L)\) for factorial blocks, the stated counts follow. For a general divisibility chain, distinct logarithmic row coordinates are separated by at least \(\log2\).
 
 This proof gives lower-height chronological rigidity via exact actual cofactors. It does not require arbitrary prime descriptions, does not establish that owners of all physical rows fall in a common corridor, and is not a fixed-shift squarefree-infinitude theorem.
+
+## 5. The two-layer argument at arbitrary growing depths
+
+The same method has a useful higher-depth form. Retain the chain and $L,\ell,h$ above, but let $e=e(L)$ be an integer with $2\le e\le h$, and assume
+\[
+ \ell=o(L),\qquad \frac{e\ell^2}{L\log L}\longrightarrow\infty,
+ \qquad \log K\le e\ell/4.
+\]
+Choose $\log L=o(w)$ and $w=o(e\ell^2/L)$, put $W=\exp(w)$, and count actual owners $p\in[P,P+W]$ with $p^e\mid F_i+c$. Apart from $O(h)$ primes and their associated rows, all owners have $\log K_i$ in one interval of length $O(h(1+w))=o(e\ell)$. In particular the corresponding factorial and dyadic row counts are $o(e\ell/\log(n_0+1))$ and $o(e\ell)$, respectively. These are depth-$e$ owners only.
+
+Indeed $K<p^e$, hence each prime owns at most one physical row just as before. Use $Q=(F_*+cK_i)/p^e$, so the normalized analytic factors are $(1+x)^{a-eb}(1+z)^b$ for $b=0,1$. The same Cauchy coefficient bound becomes $\exp(C(a+eb))2^{k+j}$. Set $U=\log P_0+C$, $V=\log(F_*/P_0^e)+Ce$ and retain $u,v$ from §2; if $V$ is negative this is just a positive column scale smaller than one. Choose $m=\lfloor2h\rfloor+2$ and choose the integer layer counts $m_0,m_1$ to minimize $u\{\binom{m_0}{2}+\binom{m_1}{2}\}+v m_1$ subject to $m_0+m_1=m$. Since $e\le h$ and $w=o(e\ell/h)$, we have $w=o(\ell)$ and $v/u=(1+o(1))h$, so $m_0=(3/2+o(1))h$, $m_1=(1/2+o(1))h$. Both are positive. Take the columns of degrees $0\le a<m_0$ in layer zero and $0\le a<m_1$ in layer one. In this choice the cheapest Taylor sum $S_m$ is exactly the integer-layer expression evaluated at $m_0,m_1$.
+
+The cost comparison is
+\[
+ S_m-C_0=(v-V)m_1-(U-u)\{\tbinom{m_0}{2}+\tbinom{m_1}{2}\}
+       \ge (3/8-o(1))eL,
+\]
+using $v-V=e\ell-\log K-O_c(e)\ge(3/4-o(1))e\ell$, $U-u=w+O(1)$, and $(w+1)h^2=o(eL)$. The Taylor sum is $(7/4+o(1))hL$. Put $\delta=e\ell/(64L)\le1/64$, so $\delta S_m=(7/256+o(1))eL$. Because $\delta u\asymp e\ell^2/L\to\infty$ and $\delta v\ge\delta u$ eventually, the weight sum in §2 is bounded; $m\log m=o(eL)$ follows from $e\ell^2/(L\log L)\to\infty$. Thus every nonzero integer determinant would again have absolute value less than one.
+
+The resulting polynomials $G,S$ have degrees $<m_0,<m_1$ respectively and satisfy $G(p)+Q S(p)=0$. Replace $R$ in §4 by $R=p^eG+F_*S$, of degree $O(h+e)=O(h)$; the same root-distance argument gives at most $O(h)$ exceptional prime owners and logarithmic row variation $O(h(1+w))=o(e\ell)$. Finally $h=o(e\ell/\log L)$ is exactly the strengthened scale hypothesis, proving the stated exceptional-row bounds. For $e$ comparable to $h$, this permits $\ell/\log L\to\infty$; at small depths it reduces to the square-scale hypothesis. The conclusion still does not bound arbitrary scattered owners or establish fixed-shift squarefree infinitude.
