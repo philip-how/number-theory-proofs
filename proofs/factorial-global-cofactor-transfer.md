@@ -199,3 +199,56 @@ In particular, fix any \(c<1/\log 3\) with \(c>0\). Choose \(\delta>0\) so small
 for some constant \(c'>0\). Its successful companion has index \(v=r+O(n)\) and \(r\) remains exact-once there. Thus the existence of a superpolynomial-height transfer holds on a density-one set of polynomial-repeated-part rows even when the simple cofactor has logarithmically many prime factors, up to any fixed coefficient \(c<1/\log3\approx0.9102\) in natural logs. Summing the dyadic exceptional counts gives \(O(N/\log N)\) exceptional rows up to \(N\) for the fixed parameters. The assertion is conditional only on the stated actual factorization profile for each input, not on any unproved arithmetic hypothesis; no density of the profile itself is assumed.
 
 Equivalently, for each fixed \(c<1/\log3\), outside a density-zero exceptional set any odd row with polynomial repeated part and no successful exact-one prime above \(3n\) must have more than \(c\log n\) exact-one primes. This is substantially stronger than the universal pointwise logarithm-of-logarithm bound of §3 on this intermediate repeated-part profile. It does not show that a general singleton's composite simple cofactor is in this range, and it does not exclude arbitrary square owners or prove squarefree infinitude.
+
+
+## 7. Exact reduced denominators and extension to much larger repeated parts
+
+The reduced denominator in (9) can be identified exactly. Recall that \(Z M=LB\sum_{r\in T}M/r-K\), \((M,B)=1\) because the retained primes are exact-once, and \((L,B)=1\). Reducing modulo \(B\) gives
+\[
+\gcd(Z,B)=\gcd(K,B).
+\]
+The numerator \(a\) in (9), with the integer \(w_s\) absorbed, satisfies \(Z=LBH_n-La\) (including the absorbed integer term if desired); thus \(Z\equiv-La\pmod B\) and \(\gcd(a,B)=\gcd(K,B)\). Consequently the approximation in (9) has reduced denominator
+\[
+\boxed{d=\frac B{\gcd(B,K)}.}\tag{16}
+\]
+Also (1) implies \(r\nmid K\) for every unsuccessful simple prime \(r\): \(A=S/r\) and \(L\) are both coprime to \(r\). In particular if \(G=\gcd(S,K)\), then for every subset \(T\) in (9), \(\gcd(B,K)=G\).
+
+The uniform ladder argument of §6 in fact applies to every row with \(\omega(S)\le C_2\log n\), for any fixed \(C_2>0\), **without any size bound on its repeated part**. To see this, use the same height bins, exception count and \(K_X\) as in §6, now with \(a=\log_X d\) and support bound \(W_X=C_2\log(2X)\). Formula (9) is unchanged when its fraction is reduced. Thus except for \(O_{C_2,\delta}(X/\log X)\) rows, simultaneously every nonempty unsuccessful simple subset \(T\) above \(2n+2\) obeys
+\[
+\min_{r\in T}r\le d^{2+\delta}X^{K_X},\qquad d=B/G. \tag{17}
+\]
+All steps of the height-bin proof apply verbatim: \(0\le a\le\log_X S=O(X)\), the error bound is (13) with \(a=\log_X d\), and only the logarithmic support bound was used in (11).
+
+Use the definitions \(R,D,P_0,r_1,\ldots,r_t,B_j\) from §6. The three components \(R,D,P_0\) are pairwise coprime, and all factors removed from \(S\) to obtain \(B_j\) are unsuccessful simple primes, hence coprime to \(K\). Put
+\[
+R_*=\frac R{\gcd(R,K)},\quad D_*=\frac D{\gcd(D,K)},\quad
+P_*=\frac {P_0}{\gcd(P_0,K)},\quad d_j=\frac {B_j}G .
+\]
+Then \(d_0=R_*D_*P_*\), \(d_t=S/G\), and \(d_j=d_{j-1}r_j\) exactly. Applying (17) to the suffix at each step, again with \(q=3+\delta\), proves
+\[
+\boxed{
+ \log D_*\ge q^{-t}\log(S/G)-\log R_*-\log P_*
+ -\frac{K_X\log X}{q-1}.
+}\tag{18}
+\]
+This strengthens (14) and requires only logarithmically many distinct prime factors altogether. In particular \(G\le |K|=\exp(O(n))\), so \(\log(S/G)\sim n\log n\) uniformly. The successful simple primes counted in \(D_*\) also do not divide \(K\).
+
+Here is a substantially broader consequence. Fix \(0<c<1/\log3\), \(0\le\beta<1-c\log3\), and \(C_2>0\). Choose \(\delta>0\) so small that
+\[
+\rho=1-c\log(3+\delta)>\beta.
+\]
+Among odd rows \(n\) with
+\[
+\omega(S)\le C_2\log n,\qquad
+\#\{r:v_r(S)=1\}\le c\log n,\qquad
+\log R_*\le n^\beta,
+\]
+all but \(O_{c,\beta,C_2}(X/\log X)\) in each dyad \([X,2X]\) have a successful exact-one prime \(r\nmid K\) of size
+\[
+r\ge \exp(c' n^\rho)
+\]
+for a suitable constant \(c'>0\). Indeed take \(H=3n\), \(t\le c\log n\), and use (18); its first term is \(\gg n^\rho\log n\), \(\log P_*=O((\log n)^2)\), and the last error is \(O((\log n)^4)\). Dividing the resulting log mass by the at most \(c\log n\) successful simple prime factors gives the displayed conclusion.
+
+The polynomial-repeated-part case is contained in this extension by choosing any fixed positive \(\beta<\rho\). More generally a singleton \(S=p^e Q\), with \(Q\) squarefree and coprime to \(p\), at bounded depth \(e\ge2\), can have \(p\) as large as \(\exp(n^\beta/e)\), because then \(\log R_*\le\log R=e\log p\le n^\beta\). If that repeated prime is itself unsuccessful and hence divides \(K\), one can instead allow \(p\le\exp(n^\beta/(e-1))\), since \(R_*\le p^{e-1}\). The support condition is automatic for this singleton if \(C_2>c\) and \(n\) is sufficiently large.
+
+This is a relative-profile almost-everywhere transfer, not an assertion that such singleton profiles are abundant, that every singleton has a small reduced repeated part, or that a successful companion has no repeated prime factors.
