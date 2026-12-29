@@ -1,0 +1,62 @@
+# Classical primitive unit and class subgroups of the negative reverse factorial cubic
+
+AI-assisted partial theorem, 29 December 2026. These are classical elementary unit/ideal consequences of the pointwise factorial valuation-mass theorem, not named effective approximation inputs. The positive reverse cubic rank-one unit argument is in [classical trace-three unit criterion](factorial-trace-three-classical-unit-criterion.md); the negative cubic has rank two and does not claim that one specified unit generates its whole unit group.
+
+## 1. A general signed primitive-unit criterion
+
+For an integer N≥9, let ε be the small negative root of
+
+f_−(Z)=(Z−1)³−NZ=Z³−3Z²+(3−N)Z−1.
+
+The only possible rational roots are ±1, neither of which is a root for N≥9. The signs at −∞, −1, 0, 1, +∞ show three real roots: one below −1, one in (−1,0), and one above 1. Thus K=Q(ε) is totally real cubic, ε is an integral norm-one unit, and its real conjugate signs are two negative and one positive. At the small root ε=−s with 0<s<1, the defining identity gives
+
+(1+s)³=Ns,    s^−1=N/(1+s)³<N.
+
+Put M_3(N)=Σ_{p:3∤v_p(N)} v_p(N)log p and m(N)=max_p v_p(N)log p.
+
+**Theorem.** If M_3(N)−m(N)>(log N)/5+log 8, then ε is primitive in the free rank-two unit lattice O_K×/{±1}: its image is a primitive lattice vector, not a nontrivial multiple.
+
+If it were a proper multiple modulo torsion, choose a prime ℓ dividing the multiplier. Its mixed signs exclude even powers, even after multiplying by −1. For odd ℓ absorb a possible minus sign into the root unit and write ε=ν^ℓ. Norm ν=1. The identity (ε−1)³=Nε again forces every rational p with 3∤v_p(N) to be totally ramified, with unique P above p and v_P(ε−1)=v_p(N). Just as in the positive trace-three proof, for ℓ≠3 and p≠ℓ the residue equations ν³≡1 and ν^ℓ≡1 mod P imply ν≡1 mod P. The geometric sum is a unit and
+
+v_p(|Norm(ν−1)|)=v_P(ν−1)=v_p(N).
+
+Consequently log |Norm(ν−1)|≥M_3(N)−m(N). At the small real root |ν|=s^{1/ℓ}<1; at the other two |ν|>1, and their absolute product is s^−1/ℓ. Hence |Norm(ν−1)|≤8 s^−1/ℓ<8N^(1/ℓ). Since this odd prime ℓ is not 3, it is at least 5, contradicting the hypothesis.
+
+For ℓ=3 write a=Tr ν and b=Tr ν^−1. Newton's identities and the displayed polynomial give
+
+a³−3ab+3=3,    b³−3ab+3=3−N.
+
+If a=0, b³=−N, which contradicts M_3(N)>0. Otherwise a=3t, b=3t² with t integral, and −N=27t³(t³−1). The right side is nonnegative for every integer t, since the consecutive integers t³ and t³−1 have nonnegative product. This contradicts N>0. The primitive-vector claim follows.
+
+The same classical factorial valuation-mass theorem as in the positive case gives M_3(N)=(2/3+o(1))nlog n and m(N)=O_c(n) for N=27 n!/(4c), fixed positive c and n sufficiently large, so the criterion holds. More generally let C|n!, with log C=o(n) and log of the cubefree part of C at most n^β for fixed β<7/10. Put A=n!/C and N=27A/4, integral eventually since v2(A) grows. Only primes in the support of the cubefree part of C can change the valuation class modulo3, and actual exponent decreases cost at most log C=o(n). On primes p≤n^(β+δ), the original nonzero-class weight is (2(β+δ)/3+o(1))nlog n by the fixed-band refinement of the same valuation-mass theorem. Above this threshold the weight removed at primes dividing the cubefree part is at most n·log(cubefree(C))/(n^(β+δ)−1)=o(n), using Legendre. Thus M_3(N)≥(2(1−β−δ)/3−o(1))nlog n, strictly greater than (1/5+o(1))nlog n with small fixed δ>0. For moving divisors m(N)=O(n) and log N∼nlog n. This gives the primitive conclusion uniformly even for these moving normalized factors, including all C≤exp(n^β) with β<7/10. It asserts no analogous moving-shift fundamental basis.
+
+## 2. Actual negative factorial fields and their 3-subgroup
+
+Fix positive c; take n large and write n!=R U³ with R cube-free. Let θ solve
+
+F_−(Z)=Z³−3cRU Z+2c²R.
+
+With ε=1−3Uθ/(2c), its equation is exactly f_− for N=27n!/(4c), since substitution gives (ε−1)³−Nε=0. The affine change has nonzero rational slope, so K=Q(θ)=Q(ε) is totally real cubic and ε is primitive by Section 1. The slope 3U/(2c) is integral for large n, hence ε∈Z[θ]; its inverse is integral polynomial in ε since its norm is one. The polynomial discriminant is 108c³R²(n!−c). Its squareclass is 3(n!/c−1), nonsquare for large n because v3 equals one (n!/c is divisible by3). Thus this field is not cyclic.
+
+Let T be the rational primes with 3∤v_p(N), and v the vector of their valuations modulo3. As in the [positive reverse cubic class-subgroup theorem](factorial-reverse-cubic-exact-three-class-subgroups.md), the ramified primes P_l above l∈T have cube (l) and give an elementary 3-subgroup H of Cl(O_K). The precise dimension of the relation space can now be one or two, but never larger. Indeed the rational-to-K cube-class map is injective: if a rational number not a rational cube had a cube root in K, that element would generate a pure cubic field, which is not totally real. A relation e on the P_l is principal if and only if the rational class r=∏l^{e_l} maps into the image of the unit subspace O_K×/(O_K×)³ in K×/(K×)³, by the cube-of-ideal identity. The unit subspace has dimension two (the sign is a cube). Hence the kernel on F3^T has dimension at most two. It contains the nonzero line v from (ε−1)³=Nε, and this relation is nontrivial as ε is primitive, not a cube. Therefore
+
+rank_F3 H ∈ {|T|−1, |T|−2}.
+
+In particular |T|∼κ₃ n/log n with κ₃=(log3)/2+π/(6√3), exactly as in the positive case. This lower rank holds without a squarefree or isolated-owner assumption, and without identification of the second fundamental unit.
+
+## 3. Actual local conductor kernel and its single possible global correction
+
+The same good local calculation as in the [positive reverse exact conductor kernel](factorial-reverse-cubic-exact-conductor-kernel.md) applies to the order B=Z[θ]. We state and justify the sign changes. At internal good l≤n, l∤6c, the discriminant valuation is 2r where r=v_l(n!) mod3, since n!−c is an l-unit. For r=0 the order is maximal; r=1 Eisenstein gives tame total ramification and maximal order; r=2 the Newton slope −2/3 gives tame total ramification and index l, with θ of P-valuation 2. Thus B_l=Z_l+P² and local unit quotient C_l exactly as in the positive case. At exterior p>n dividing n!−c to depth h, p∤6cRU, the double root of F_− is +c/U and the simple root −2c/U modulo p. Their distinct factors lift; the quadratic block has discriminant valuation h. Put j=floor(h/2). The local order is Z_p×(Z_p+p^j O_L) in Q_p×L (L quadratic étale). The local quotient is trivial for j=0 and otherwise
+
+C_p^loc ≅ C_{p^(j−1)(p−χ_p)} for even h, χ_p=1 split, −1 unramified;
+C_p^loc ≅ C_{p^j} for odd h.
+
+These structures follow by the same ratio map for the split case, residue ratio F_{p²}×/F_p× and logarithm for the unramified case, and ramified logarithm for the odd case (p>3). At the fixed bad primes l|6c the local index and residue-unit quotient sizes stay bounded, since v_l(n!−c)=v_l(c) and v_l(R)≤2.
+
+Let C_loc be the direct product of these finite local quotient groups, including the fixed bad factors. The conductor exact sequence gives
+
+ker(Pic(B)→Cl(O_K)) ≅ C_loc / image(O_K×).
+
+Unlike the positive cubic, the maximal unit group need not equal the order's group. But both −1 and ε are B-units and ε is primitive in the rank-two free unit group. Thus O_K×/⟨−1,ε⟩≅Z, so its image in C_loc is CYCLIC. This is the only possible global correction. In particular for every rational prime q, if d_q=dim_Fq C_loc/q C_loc, the q-rank of the actual conductor kernel is at least d_q−1 (take quotients modulo q). Every even-depth exterior owner contributes one independent local order-two direction because p−χ_p is even. If their number is k, at least k−1 elementary order-two directions survive globally. Moreover for any good internal l with v_l(n!)≡2 mod3, an even-depth exterior owner p with l|p−χ_p supplies a second local l-direction, hence at least one actual l-direction survives even for just this one exterior owner.
+
+These are exact local/global restrictions on possible conductor groups, not bounds ruling out an arbitrary singleton repeated prime. In particular for a solitary exterior depth-two prime the one global cyclic correction could remove that entire factor; no stronger statement is made.
