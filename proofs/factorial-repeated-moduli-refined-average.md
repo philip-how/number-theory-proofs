@@ -99,3 +99,43 @@ The final estimate follows by dyadic summation of the average fibre bound. If no
 ## Scope
 
 No claim is made about the number of actual rows having a repeated exterior prime, since d can be much larger than x and infinitely many rows may have just one repeated prime. These estimates restrict the supply of repeated rough moduli, including multi-prime and large-depth regimes, not the unrestricted singleton-owner problem. They are unconditional but do not establish fixed-shift squarefree infinitude.
+
+## 6. Saturated repeated-multiplicity budget: a power-saving law
+
+There is a different regime at the scale L/log L. Suppose k,J vary with x and
+
+α_x=(k−1)J log L/L → α>0,   β_x=kJ log L/L → β<∞.
+
+Necessarily α≤β≤2α. If β>1, eventually no such rough divisor exists. If β≤1, then
+
+R_{k,J}(x) ≤ x^{1−C(α,β)+o(1)},
+
+where C(α,β)=2√α−α if β≤√α, and C(α,β)=β+α/β−α if √α≤β≤1.
+
+In particular, at β=1 there are at most x^{o(1)} candidate moduli. This range admits a direct combinatorial proof, without the averaged fibre estimate.
+
+Let K=kJ. For a counted divisor d and witness n, since K→∞ and F(n) is finite for each fixed n, we have n→∞. For large n, F(n)≤2n!≤2n^n. The designated prime powers yield
+
+(n+1)^K ≤ d ≤ F(n) ≤ 2n^n.
+
+Thus K≤n (take logs and use integrality). Moreover (n+1)^K≤x. Therefore b=log n/log L lies in
+
+log K/log L ≤ b ≤ 1/β_x.
+
+The lower bound tends to 1; if β>1 there are eventually no such rows. For β≤1, the possible n number at most exp(L/K)=L^{O(1)}.
+
+With a row fixed, let Ω(d) count prime factors with multiplicity, and ω(d) count distinct prime factors. Since all primes dividing d exceed n,
+
+Ω(d)≤U=L/log(n+1),     Ω(d)−ω(d)≥λ,
+
+so h=ω(d)≤U−λ. There are at most C_f n eligible primes dividing F(n). To count all such divisors at a fixed h, choose at most (e C_f n/h)^h unordered sets of labels and then at most 2^{floor(U)} exponent vectors (the sum of the numbers of compositions of integers l≤floor(U) into h positive parts). Empty choices when h exceeds the number of eligible primes can simply be dropped.
+
+Write T=L/log L. Uniformly in this b-interval, U≤T/b=O(T) and h≤T(1/b−α_x). Also
+
+h log(e C_f n/h)
+= h[(b−1)log L+loglog L+log(e C_f)] +h log(T/h)
+≤ (b−1)_+ (1/b−α_x)L+o(L),
+
+using h log(T/h)≤T/e for every h>0. The error is uniform since b stays in a compact positive interval, h=O(T), and no choices exist if 1/b−α_x<0. The exponent-vector count, number of h values, and number of witness n all cost exp(o(L)). Hence the exponent of x in the final count is at most the maximum of (b−1)(1/b−α) over 1≤b≤1/β, plus o(1).
+
+This is 1 minus the minimum of 1/b+α b−α. The minimum is attained at 1/√α if β≤√α and at 1/β otherwise. This proves the stated power saving, again for candidate moduli rather than the unrestricted row-owner problem.
