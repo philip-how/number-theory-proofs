@@ -211,3 +211,92 @@ In particular, with any fixed $0<\delta<1/6$, define $G_\delta(n,c)$ to be the g
 $$\boxed{\ \prod_{p>n}p^{v_p(G_\delta(n,c))}=V.\ }\tag{16}$$
 
 Consequently each actual repeated exterior prime, regardless of height, forces the reverse factorial cubic to be **nonmonogenic** under the named checked abc theorem. Moreover the exterior part of the entire squarepart is recovered exactly as the gcd of all its sufficiently small power-basis indices. There is no converse assertion of monogenicity when $V=1$: internal primes may still obstruct power integral bases. Nor is there a theorem that these actual cubic fields are monogenic infinitely often, so (15)–(16) do not imply squarefree infinitude.
+
+## 6. Sharp subpower scale for simultaneous exterior-index avoidance
+
+This strengthens Section 5's exponent $1/6$ to $1/3$, and gives an explicit matching construction of integral generators. The **lower** gap uses the same named checked rational abc inequality, including its radical-deficit consequence and the small-house consequence in Section 5. The **upper** construction is elementary on the actual subpower repeated-part profile $\log V=o(\log(n!))$. There is no assertion that exterior repeats are rare.
+
+Keep $c>0$ fixed, $F=n!=RU^3$, $M=F+c$, and the actual reverse cubic polynomial
+\[
+f(T)=T^3+3cRU T+2c^2R.
+\]
+Here $F$ now denotes the unnormalized factorial (as in the cited reverse index-gap theorem), and put $X=\log F$. Let $J=[\mathcal O_K:\mathbb Z[\theta]]$, with exterior part exactly $V=\prod_{p>n}p^{\lfloor v_p(M)/2\rfloor}$.
+
+**Lower gap.** Under the named checked abc inequality, for every fixed $\delta>0$ and sufficiently large $n$, every integral generator $\psi$ with index $I=[\mathcal O_K:\mathbb Z[\psi]]\le F^{1/3-\delta}$ satisfies
+\[
+v_p(I)\ge \lfloor v_p(M)/2\rfloor
+\tag{17}
+\]
+for every actual exterior repeated prime $p$. Consequently the exterior part of the gcd of all indices at most $F^{1/3-\delta}$ is exactly $V$ for $0<\delta<1/3$.
+
+**Proof.** Suppose some repeated prime has $v_p(I)<e=v_p(J)$. As established in Section 5, the elementary reverse large-house theorem and its local excluded coefficient cases are valid under this stronger hypothesis in place of $p\nmid I$. Write
+\[
+\psi=(W_0+A\theta+B\theta^2)/J,\qquad G=J^2 I,\qquad W=3UA+2cB.
+\]
+Then $A,B,W$ are nonzero. The named radical-deficit result gives $J=F^{o(1)}$, hence $G\le F^{1/3-\delta/2}$ for all large rows. In particular $G\le(3/2)cRU$. The elementary reverse index-gap proof gives $|B|\gg_c F$ and, using the real-root approximation $\theta_0=-2c/(3U)+O_c(1/(RU^4))$,
+\[
+|A/B|\asymp_c 1/U,\qquad |A/B+2c/(3U)|\ll_c 1/(RU^4).
+\]
+The second bound follows by adding the real-root approximation to its estimate $|A/B-\theta_0|\le G/(3cRU|B|^3)$; the latter is smaller here. Thus $|W/B|=O_c(1/F)$.
+
+Divide $A,B$ by their positive gcd $g_0$, and write $A'=A/g_0$, $B'=B/g_0$, $W'=W/g_0$, $G'=G/g_0^3$. All are nonzero integers, $\gcd(A',B')=1$, and the exact binary identity gives
+\[
+|A'^3+cR B'^2 W'|=G',\qquad
+|A'|\asymp_c |B'|/U,\qquad |W'|\ll_c |B'|/F.
+\tag{18}
+\]
+The last estimate and $W'\ne0$ also give $|B'|\gg_c F$. The common gcd $d_0$ of the three terms in (18) is at most $C_c R$: $\gcd(A',B')=1$, and $\gcd(A',W')$ divides $2c$. At each prime dividing $A'$, if its valuation in $A'$ exceeds its valuation in $2c$, then its valuation in $W'=3UA'+2cB'$ equals its valuation in $2c$; otherwise its valuation in $A'^3$ is bounded by $3v_\ell(2c)$. Hence $\gcd(A'^3,W')$ divides $(2c)^3$ and $d_0\le cR(2c)^3$.
+
+The small-house consequence of abc in Section 5 may be applied after translating $\psi$ to bounded trace coefficient; this does not change $A,B$ or $I$. Its discriminant has log $O(X)$ since the original index is at most $F^{1/3-\delta}$. Thus its house is $F^{O_c(1)}$, and interpolation on the three scaled roots of $f$ gives $|B|\le C_c J\operatorname{house}(\psi)/(RU)=F^{O_c(1)}$ (the pairwise root differences are of order $(RU)^{1/2}$ as in the elementary house-gap proof). In particular $|B'|\le F^{O_c(1)}$ as well.
+
+Apply abc to the primitive triple from (18), taking absolute values and moving a term to the other side if necessary. Its largest term is at least $|A'|^3/d_0\gg_c |B'|^3/(U^3 R)$, and its radical is at most
+\[
+C_c R |A' B' W'| G'\ll_c |B'|^3 G'/U^4,
+\]
+using $F=RU^3$. For every fixed abc increment $\xi>0$, this yields
+\[
+\frac{|B'|^3}{U^3R}\ll_{c,\xi} \left(\frac{|B'|^3G'}{U^4}\right)^{1+\xi},
+\qquad
+\frac{U}{RG'}\ll_{c,\xi}\left(\frac{|B'|^3G'}{U^4}\right)^\xi.
+\]
+Because $G'\le G\le F^{1/3}$, $|B'|\le F^{O_c(1)}$, $\log R=O(n)$ and $\log U=(1/3)X+O(n)$, first choosing $\xi$ sufficiently small in terms of $\delta$ and then taking $n$ sufficiently large forces $\log G'\ge(1/3-\delta/4)X$. This contradicts $G'\le G\le F^{1/3-\delta/2}$. This proves (17); the gcd assertion follows exactly as in Section 5, since $\theta$ itself has index $J=F^{o(1)}$.
+
+### Explicit simultaneous exterior-free generator
+
+For the elementary upper construction, suppose the actual repeated bank is nonempty. For each repeated prime $p>n$ write $h_p=v_p(M)$, $e_p=\lfloor h_p/2\rfloor$. Choose the unique integer $0\le r<V$ satisfying
+\[
+r\equiv -c/U\pmod {p^{e_p}}
+\]
+for all such primes, possible because $p>n$ is prime to $cU$ for large $n$. Put $r_0=-c/U$ as a rational number for the local calculations.
+
+At $p$, the simple root of $f$ is congruent to $2c/U$ modulo $p^{h_p}$: indeed $f(2c/U)=8c^2 M/U^3$ has valuation $h_p$, and $f'(2c/U)$ is a unit by the simple reduction. The quadratic roots sum to minus the simple root, and their difference has valuation $h_p/2$ from the local discriminant, so both are congruent to $r_0$ modulo depth $e_p$. Therefore
+\[
+\psi_u=u\theta+\frac{(\theta-r)(\theta+2r)}{V}
+\]
+is integral for every integer $u$: in the simple component the factor $\theta+2r$ has valuation at least $e_p$, and in the quadratic component $\theta-r$ does; at all other primes $V$ is a unit. This checks the actual maximal local orders in both parity cases, not just the original order.
+
+Writing $A=Vu+r$ and comparing conjugate differences gives the exact index
+\[
+I(\psi_u)=J\,|f(A)|/V^3.
+\tag{19}
+\]
+At each $p$ put $z=(A-r_0)/p^{e_p}\in\mathbb Z_p$. We have $f(r_0)=-c^2M/U^3$ and $f'(r_0)=3cM/U^2$, both of valuation $h_p$. Hence Taylor expansion gives
+\[
+f(A)/p^{2e_p}\equiv
+-c^2(M/p^{2e_p})/U^3+3r_0 z^2\pmod p.
+\tag{20}
+\]
+The linear and cubic Taylor terms vanish after division modulo $p$, since $h_p\ge2e_p$ and $e_p\ge1$. The polynomial in $z$ in (20) has unit leading coefficient and degree two. It forbids at most two residues in $\mathbb F_p$. As $u$ varies modulo $p$, $z$ varies bijectively because its slope is $V/p^{e_p}$, a $p$-unit. Choose an allowed residue at every repeated prime; CRT gives one simultaneous integer $0\le u<\prod_{p:\,e_p>0}p\le V$. Then
+\[
+v_p(f(A))=2e_p,\qquad v_p(I(\psi_u))=e_p+2e_p-3e_p=0
+\]
+at every repeated exterior prime, exactly. At all ordinary exterior primes the original index $J$ and denominator $V$ are units, but $f(A)$ could have additional prime factors there; we only claim avoidance of the repeated-owner bank.
+
+Finally $A=Vu+r<V^2+V=F^{o(1)}$ on the subpower profile. Thus $|f(A)|\le F^{1/3+o(1)}$, because $RU=F^{1/3+o(1)}$ and $R=F^{o(1)}$. The element $\psi_u$ is nonrational (its $\theta^2$ coefficient is nonzero), and (19) with $J=F^{o(1)}$ proves
+\[
+\boxed{\ \min_{\substack{\psi\in\mathcal O_K,\ \mathbb Q(\psi)=K\\
+p\nmid I(\psi)\ \forall \text{ actual exterior repeated }p}} I(\psi)
+=F^{1/3+o(1)}\ }
+\tag{21}
+\]
+where the matching lower bound is from (17) under the named abc input, and the upper bound is the explicit elementary construction just given on the actual subpower profile. In particular under that named input (21) holds uniformly on every sufficiently large actual row whose repeated bank is nonempty. It does not apply to an empty repeated bank, when the original generator has subpower index. This sharp scale explains why merely constructing a generator avoiding all owner primes does not contradict the low-index gap; doing so incurs a much larger index scale. No square owner is excluded.
