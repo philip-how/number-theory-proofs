@@ -46,3 +46,31 @@ Since q divides the numerator at one place of L, log q≤[L:Q] h(1−A²θ²η²
 For any integer J sufficiently large, let A be the product of primes ≤J other than p. The elementary Chebyshev bound gives log A≪J. For each integer 1≤t≤floor(J/2) with p∤t, use u_(tA) in the construction above. Every resulting witness q exceeds J. A fixed prime place 𝔮 over q>J cannot support two different t,t' in this range: vanishing of both 1−t²A²θ²η² and 1−t'²A²θ²η² forces (t−t')(t+t')=0 in its residue field, impossible for distinct positive t,t' with difference and sum strictly below q. Each rational q has at most [L:Q] prime places, so at least ≫J/p^(2k) distinct rational witness primes q>J occur, all in (2) with log q≪_B p^(2k)(J+n). In particular for fixed actual n,p,k and large X, choose J=floor(log X/(C_B p^(2k))) with large C_B; this gives ≫_(B,n,p,k) log X distinct witness primes through X, all with the prescribed CM congruence and nondivision Frobenius property. This is a deterministic construction from the anti-unit and its algebraic numerator norms. No claim of optimal count or prime density.
 
 The result supplies a genuine mixed norm-one candidate carrying the forbidden first digit, but necessarily with new nonsplitting support, exactly the unresolved obstacle. Arbitrarily high relative conductor tests enlarge the required auxiliary-prime order. No exclusion of the original p is inferred, and no solution of Erdős #1102 is claimed.
+
+## 4. Split ordinary CM contacts: selecting an actual mixed residue coefficient
+
+Now let p>3, p≡1 mod3 be a true even contact h=2e≥2 of the same actual +3 row, and k≥e. The quadratic base field remains disjoint from the p^k-torsion field L₀ by the same ramification argument. Fix one of the two CM ideals π|p and its connected torsion axis. Choose a primitive π^k-torsion point with formal parameter θ; θ is a uniformizer at every place over the chosen CM prime of M₀, and at every place over the opposite prime it is integral, since the π^k-torsion there is étale and reduces to a point of odd exact order p^k (nonzero, not order two). Write η=y/p^e=(2^r z/p^e)√T, integral globally and unit at the p-places. The first-digit trace formula of the [anti-S-unit theorem, §3](dyadic-plus3-anti-sunit-ray-splitting-at-owners.md) uses the normalized uniformizer w=θ√T at the chosen π-places of L=K L₀, with common proportionality constant between connected-axis Artin image mod p^e and residue trace to F_p, and common residue cardinality R.
+
+A rational integer coefficient alone in §1 may give zero total residue trace at higher split torsion levels. Instead choose an algebraic integer A₀∈O_(L₀) as follows, by the Chinese remainder theorem on all its prime ideals above p:
+- at one chosen prime above π require the residue of A₀ to have trace 1 to F_p (such residue exists by finite-field trace surjectivity);
+- at every other prime of L₀ above π require residue zero;
+- at all primes of L₀ above the opposite CM prime require residue zero.
+Then A₀≠0. For every integer A>0 coprime p, form
+    u_A=(1+A A₀ θη)/(1−A A₀ θη).
+The factors cannot vanish because their mixed term has positive valuation at every π-place. The ratio is τ-norm one since A₀,θ fixed by τ. It is a unit at all p-places (at π due to θ, at the opposite places due to A₀), so the opposite connected inertia makes no contribution to the chosen π-axis Artin projection.
+
+At each π-place, writing C=2^r z/p^e∈Z with p∤C, we have
+    (u_A^(R−1)−1)/(θ√T) ≡ 2 A C (R−1) A₀   (mod maximal ideal).
+The normalized first-digit Artin sum over these places is therefore a nonzero constant times
+    2AC(R−1) Σ_(𝔭|π) Tr_(κ_𝔭/F_p)(A₀ mod 𝔭).
+The sum of traces is 2 in F_p: at the sole selected L₀-prime the relative extension L/L₀ is unramified of degree two or splits into two degree-one places because p∤T and K is disjoint; trace on a residue from L₀ doubles after summing over these places. All other L₀-primes contribute zero. Thus the total p-Artin sum projected to the π-axis is nonzero modulo p^e, by invertibility of R−1 and nonzero C,A. This uses actual mixed coefficients; constants alone would not supply a guaranteed nonzero trace.
+
+As before all primes over q|6(2^n+3), q≠p split, and all remaining away p are unramified. Principal Artin reciprocity forces an auxiliary q∤6p(2^n+3) with nonzero valuation of u_A at some place and whose relative Frobenius has π-axis coordinate nonzero modulo p^e (hence additive order at least p^j, j=k−e+1). Since θ is integral at q good ≠p by the same reduction argument as §1, q divides the numerator ideal norm of 1−A² A₀²θ²η², and q∤A. At its chosen CM Frobenius g, the π-axis coordinate of the relative Frobenius is fixed under conjugation: the same cyclic decomposition group argument as §2 gives
+    ρ_π(g) ≡ χ_T(g) mod π^j,
+where ρ_π is the connected π-component of the Cartan torsion scalar.
+
+For q split in M₀ this means its algebraic CM Frobenius π_q≡±1 mod π^j. Since Norm(π^j)=p^j and π_q∓1≠0, its complex absolute value is at least p^(j/2); thus
+    q ≥ (p^(j/2)−1)^2.
+Also one of Norm(1−π_q) and Norm(1+π_q) is divisible by p^j. The congruence is one CM-axis only, so no q≡1 mod p^j assertion is made in the split p/split q case. For inert q in M₀ the CM Frobenius over q² remains −q and χ_T(g)=1, giving q≡−1 mod p^j exactly as before.
+
+One may avoid any prescribed finite rational q-list by multiplying A by its primes other than p. The batch proof of §3 is unchanged with A₀ included in the mixed term: at any fixed q>J prime place, two different t,t'≤J/2 cannot both make 1−t²A²A₀²θ²η² vanish (the coefficient is a unit at a support place), by the same difference/sum argument. The height bound now has extra additive fixed term O(h(A₀)), independent of A and J; [L:Q]≪p^(2k) by the CM Cartan bound. Thus for fixed actual n,p,k, again ≫log X explicit witnesses through X with the indicated one-axis CM order constraints. This extends the explicit mixed anti-unit construction from inert to split even-depth contacts, not a generic owner exclusion.
