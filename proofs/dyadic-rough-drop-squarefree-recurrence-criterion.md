@@ -124,3 +124,165 @@ has convergent contribution to (1). For an exact τ, every such p divides the fi
 For the rough-drop subfamily h_{>τ}>1 each rough weight is ≤1/Q². Therefore its total per dyadic band is O(Q^(−2/(α+1))), summable. In particular under ANY such polynomial-log global upper count, the only condition needed to make (1) converge is the old reciprocal sum restricted to the τ-smooth-drop subfamily (h_{>τ}=1). This is genuinely a weaker global summability hypothesis than requiring the entire native reciprocal target-order series to converge. For α=1, the previously proved [rank-spectrum criterion](dyadic-count-and-rank-spectrum-squarefree-criterion.md) additionally makes all sufficiently small order-drop families summable; thus one may focus the remaining summability assumption on smooth large order drops. These are disjunctive sufficient conditions, not new global bounds on the actual common-W count.
 
 All families and density bounds concern one fixed rational target b supplied by a true seed; they do not move the integer shift with N. The residual high ordinary and smooth native strict-singleton counts remain unbounded, and the unrestricted squarefree problem remains open.
+
+
+## 5. Unconditional elimination of the entire rough-drop native bank on a smooth rough-multiplier slice
+
+For small rational target height, the preceding recurrence obstruction can be sharpened without ANY rough-weight summability or native-bank count hypothesis. This directly treats the fixed shift 2^n+3, with seed n0=1 and b=−3/2.
+
+Keep the fixed data and terminology of §1, and write b=A/B in reduced form with B>0, signed A, and set
+
+    H_b=log max(|A|,B),      C_b=(3/8)e^(−γ_E) H_b,
+
+where γ_E is Euler's constant. Suppose
+
+    C_b < 1−log 2.                                             (6)
+
+In particular for b=−3/2, C_b=(3/8)e^(−γ_E)log3≈0.2313<0.3068...=1−log2. No common-Wieferich upper count, reciprocal summability, or residual first-hit hypothesis is imposed.
+
+Choose fixed β<1/2 sufficiently close to 1/2 that 1−log(1/β)>C_b, and fixed θ>0 sufficiently small that 2β<1−θ. For example β=0.49, θ=0.01 work for b=−3/2. Put L=log N, and define
+
+    T=floor(κ L^(2/3)(log L)^(1/3)),
+    z=floor(γ L/log L),       Y=N^β,
+
+for sufficiently small positive constants κ,γ depending on θ and the fixed data. Here T/z→0. There exists a genuinely adaptive anchor H≤N^θ supported on primes ≤T such that on ≫N^(1−θ)/log T actual rows n≤N, the following hold simultaneously:
+
+- t=n−n0=H m with m coprime to every prime ≤T, Y-smooth, and squarefree (all prime factors of H are ≤T, and all prime factors of m lie in (T,Y]).
+- No actual native square owner has τ_p≤T.
+- No actual native square owner has (h_p)_{>τ_p}>1. This eliminates the ENTIRE rough-drop native square-owner bank on those rows, including arbitrarily high period first hits.
+- Every owner from any chosen finite actual ordinary square-owner bank A(N), of cardinality O(N^(1−θ−δ)) for a fixed δ>0, is excluded. One may enlarge this ordinary bank to all first post-plateau owners as in §8 of [the ordinary-period inventory theorem](dyadic-ordinary-period-inventory-singleton-pressure.md), with unchanged cardinality bound.
+
+In the independent-base case, for each fixed ε>0 choose θ also sufficiently small in terms of ε. Then this ordinary bank can comprise all actual ordinary owners with p≤N^(1−ε), d_p≤N^(2/3−ε), D_p≤N^(5/3−ε), or τ_p≤N^(1/2−ε), by the inventories of the cited theorem (its §1 gives total count O(N^(1−3ε/5)/log N) for 0<ε<1/3; smaller ε suffices for the near-optimal thresholds). Thus any residual ordinary square owner is a true strict singleton in the whole prefix, while any residual native square owner must have τ_p>T and h_p τ-smooth, with h_{≤T}|H, h_{>T} squarefree, and all prime factors of h≤Y. The same singleton statement applies to any residual first post-plateau lift (not to its plateau contacts).
+
+These are unconditional actual-row exclusions. They do not exclude the smooth-drop native bank or the high ordinary singleton bank, so they do not yet give squarefree infinitude.
+
+### 5.1 A low-target valuation anchor supported only up to T
+
+This adapts [the rough-multiplier valuation-anchor theorem](dyadic-rough-multiplier-unrestricted-native-cover.md) (pin cf36dba35990e99c9b719f3b692a4589c7b18f07), but the entire supported prime cutoff is T rather than z. This is essential: every prime factor >τ_p>T of a rough order drop is then retained in the AP period.
+
+For each prime ℓ≤T let U_ℓ be the set of distinct valuation labels u=v_ℓ(h_p) from all actual native square owners with τ_p≤T and ℓ|τ_p. For fixed ℓ the logarithmic mass of these primes satisfies
+
+    Σ_{p:τ_p≤T,ℓ|τ_p} log p ≪_b T²/ℓ,
+
+by multiplying the nonzero reduced numerators of b^(ℓj)−1 for j≤T/ℓ. Each distinct depth label uses a distinct actual prime and ℓ^u|p−1, so the same triangular estimate as the cited rough-anchor theorem gives
+
+    |U_ℓ|≪_b 1+T/sqrt(ℓ logℓ),
+    Σ_{ℓ≤T}|U_ℓ| logℓ≪_b T^(3/2)/sqrt(logT).
+
+Let H_base=lcm(1,...,T) and B_ℓ=v_ℓ(H_base). Choose independently V_ℓ uniformly in the first J_ℓ=floor(z/ℓ) integers ≥B_ℓ not in U_ℓ. For large N, z/T→∞, so J_ℓ≥1. Set H=∏_{ℓ≤T}ℓ^{V_ℓ}. For every realization,
+
+    log H ≪ T + T^(3/2)/sqrt(logT) + z log T ≤ θ L
+
+by choosing κ,γ sufficiently small. This uses the Chebyshev logarithmic prime sums as in the cited rough-anchor proof. Thus H≤N^θ without exceptional random outcomes, and H is supported on primes ≤T.
+
+Put M=floor((N−n0)/H). On the rough multiplier rows 1≤m≤M with gcd(m,P_T)=1, P_T=∏_{ℓ≤T}ℓ, t=Hm has exact valuation V_ℓ at every ℓ≤T. Every low target native τ_p≤T is impossible because some ℓ|τ_p has its required depth v_ℓ(h_p) forbidden. Every ordinary p≤T (and fixed reference coefficient-free primes for large T) is frozen: H_base contains p(p−1), hence the full first-lift period pd_p divides H. This also freezes all first post-plateau owners p≤T. The even prime, when relevant, is frozen at the squarefree reference by the fixed modulo-4 condition.
+
+Write ρ_T=∏_{ℓ≤T}(1−1/ℓ). Exact inclusion-exclusion gives the number R of rough multiplier rows as
+
+    R=Mρ_T+O(E_T),  E_T=2^(π(T))=exp(o(L)),
+
+so R=(1+o(1))Mρ_T≫M/log T, uniformly in H, because M≫N^(1−θ) and Mertens gives ρ_T∼e^(−γ_E)/logT.
+
+### 5.2 Actual native and first-lift pair comparisons on the rough multiplier rows
+
+For a compatible native square owner p, the multiplier condition is one residue modulo s=d_p/gcd(d_p,H). If a selected prime ℓ≤T divides τ_p, then V_ℓ must equal v_ℓ(h_p) for any rough-row hit, and in that case v_ℓ(s)=v_ℓ(τ_p). If ℓ≤T does not divide τ_p, then compatibility requires V_ℓ≥v_ℓ(h_p) and the compressed period has no ℓ factor. These statements follow directly from gcd(d_p,Hm)=h_p and m being a unit at ℓ. At ℓ>T the full d_p factor survives into s. Incompatible owners have zero actual hits.
+
+Counting the compatible AP against the rough sieve by CRT and exact inclusion-exclusion gives
+
+    number of rough hits ≤ (Mρ_T/s) ∏_{ℓ|s,ℓ≤T}(1−1/ℓ)^(-1) + O(E_T).
+
+In fact for a residue class not coprime to a common prime the hit count is zero, and otherwise one ignores those common prime restrictions and counts the remaining CRT conditions. The same upper bound and uniform rounding apply even when s>M. Thus its symbolic relative main term is the reciprocal period times this local correction. Independently matching the required valuation at each ℓ|τ_p, ℓ≤T has probability ≤1/J_ℓ. All other compatibility conditions only reduce the count. Denote
+
+    g_ℓ=1/[J_ℓ(1−1/ℓ)],   g(u)=∏_{ℓ|u,ℓ≤T} g_ℓ.
+
+It follows that the expected relative main term of a native p with τ_p>T is at most
+
+    g(τ_p)/[τ_p(h_p)_{>T}].                            (7)
+
+For ℓ≤T we have J_ℓ≥z/(2ℓ) for large N, hence g_ℓ≤4ℓ/z, so g_ℓ≤1 and ∑_{ℓ≤T} g_ℓ/(ℓ−1)=O(π(T)/z)=o(1).
+
+For any first post-plateau owner p>T the full phase period is pd_p, with p∤H and outside the rough sieve prime support; the relative upper count retains a factor 1/p, and the same tame comparisons prove expected relative main ≤g(τ_p)/(pτ_p)≤1/(pτ_p). Small p were frozen. The ordinary square case is a first post-plateau case as explained in the prior note. The ordinary convergent target-order reciprocal tail proved in §2 therefore gives expected total relative main o(1) for any selected actual first-lift bank, uniformly even for arbitrary p heights. One rounding per prime is charged only when the actual bank is counted.
+
+### 5.3 A sharp unconditional rough-drop main bound
+
+On a Y-smooth t=Hm, any native owner with (h_p)_{>τ_p}>1 must have τ_p<Y: there is a prime r>τ_p dividing h_p, hence dividing the actual t, with r≤Y. Low τ_p≤T are already excluded. It thus suffices to count the ENTIRE finite native family with rough drop and T<τ_p<Y, independently of actual square periods or whether it covers a prefix singleton.
+
+For any exact τ in this family we have h_p>τ, so p≥d_p+1=τ h_p+1>τ². In addition, because the native p has actual square contact, b mod p² has exact order τ=ord_p(b), prime to p. Thus p² divides the homogeneous cyclotomic value Φ_τ(A,B) (it divides no proper-order factor, and p∤AB). Its logarithmic height is at most
+
+    φ(τ) H_b+O_b(1).
+
+This follows directly from the cyclotomic Möbius product: after taking out the larger of |A|,B to each factor's degree, the absolute logs of correction factors are bounded by the convergent series Σ_{j≥1} |log|1−r_b^j|| with signed r_b of absolute value <1 (if necessary interchange A and B); for τ≥2 the absolute homogeneous value is unaffected by this interchange. Distinct primes contribute their squared factors, each of log weight >4 logτ. Hence the number of rough-drop actual native owners of this order is at most
+
+    [φ(τ) H_b+O_b(1)]/(4 logτ).
+
+At each such p, since τ>T, (h_p)_{>T}≥(h_p)_{>τ}>τ. Therefore (7) and the exact-order count give the total expected native rough-drop main bound
+
+    ≤ (H_b/4) Σ_{T<τ<Y} g(τ)/(τ logτ) + o(1),            (8)
+
+using φ(τ)≤τ and the summable O_b(1) term (g≤1, τ>T). No global owner count occurs here.
+
+We evaluate the leading weighted harmonic sum in (8). Factor each τ uniquely as u v, with u only supported on primes ≤T and v T-rough. Then
+
+    Σ_{u T-smooth} g(u)/u = ∏_{ℓ≤T}(1+g_ℓ/(ℓ−1)) = 1+o(1).
+
+If v=1 and τ=u>T, the total contribution is o(1) by dropping 1/logτ and omitting u=1 from this product. Otherwise v≥T (indeed v>T), and logτ≥log v, so the whole sum is at most
+
+    o(1)+(1+o(1)) Σ_{T<v≤Y, v T-rough} 1/(v log v).
+
+The classical uniform rough-number upper estimate gives, for each fixed A sufficiently large,
+
+    #{v≤x:v T-rough} ≤ (1+e_A+o_T(1)) xρ_T     uniformly x≥T^A,
+
+where e_A→0 as A→∞. For example use the dimension-one fundamental lemma with level x^(1/2) (the integer interval remainders are O(1), whose total is O(x^(1/2))=o(xρ_T)), and sieve parameter T, so the level ratio is at least A/2; see [Ford's sieve lecture notes, fundamental lemma](https://ford126.web.illinois.edu/sieve2023.pdf), or the equivalent uniform de Bruijn rough-number formula in [Fan, Numerical estimates for rough numbers](https://arxiv.org/abs/2306.03347), using the limiting Buchstab value e^(−γ_E). This is a standard sieve estimate for the ordinary integer interval, with no arithmetic progression distribution claim.
+
+For the smaller band T<v≤T^A, the sum of rough reciprocals is O(A) by the Euler product bound ∏_{T<r≤T^A}(1−1/r)^(-1)=O(A), so dividing by log v≥log T yields o(1) for fixed A. For the rest, partial summation with the displayed upper bound gives
+
+    Σ_{T^A<v≤Y, rough} 1/(v log v)
+      ≤ (1+e_A+o_T(1)) ρ_T [log log Y − log log(T^A)+O(1)].
+
+Here the extra O(1) absorbs endpoint terms and the integral of 1/[x(log x)^2]; if the interval is empty the bound is immediate. Since log log Y=log L+O(1), log T∼(2/3)log L, and ρ_T∼e^(−γ_E)/log T, taking the limsup N→∞ and then A→∞ gives
+
+    limsup Σ_{T<τ<Y} g(τ)/(τ logτ) ≤ (3/2)e^(−γ_E).
+
+Consequently the expected total rough-drop native relative main in (8) is ≤C_b+o(1), with the stated constant (6). This is a genuine arithmetic upper on this entire finite branch, not a density heuristic or an assumed Wieferich estimate.
+
+### 5.4 A positive fraction of the rough rows is genuinely smooth
+
+The proportion of Y-smooth m among the rough rows is at least
+
+    1−log(1/β)−o(1),                                  (9)
+
+uniformly over the allowed H. We include a direct counting proof to avoid any growing-modulus progression theorem.
+
+Take K=exp(2T). Since M≫N^(1−θ) and β<1−θ, eventually M/K>Y. For any prime Y<r≤M/K, a rough m divisible by r has m=rk with k rough because r>T. The number of such m is Mρ_T/r+O(E_T) by exact inclusion-exclusion for k. Summing over these r gives upper count
+
+    Mρ_T Σ_{Y<r≤M/K}1/r+O((M/K)E_T).
+
+The error is o(Mρ_T), because E_T=exp(O(T/logT)), and the main prime reciprocal sum is at most log(1/β)+o(1) by Mertens and M≤N. For the remaining large primes r>M/K, write m=rk where k<K is rough. By Chebyshev the number of possible r for each such k is O(M/[k log M]), uniformly since log(M/k)≥log M−2T∼log M. The total over k is therefore
+
+    O(M/log M · Σ_{k≤K,k rough}1/k)
+      ≪ M/log M · log K/log T = o(Mρ_T),
+
+using the rough Euler product upper bound and T=o(log M). This proves (9) by a union bound for all prime divisors >Y. Also, rough m divisible by some r² with r>T are at most
+
+    Mρ_T Σ_{r>T}1/r² + O(sqrt M E_T) = o(Mρ_T)
+
+by the same exact rough-multiplier count after factoring r² (all possible such r≤sqrt M). Thus adding the squarefree requirement on m loses only o(R) rows. The smoothness of t is equivalent to smoothness of m because every prime factor of H is ≤T<Y.
+
+### 5.5 Choose an anchor and count actual survivors
+
+The rough-native bank of §5.3 has at most O(Y²/logY)=O(N^(2β)/logN) distinct primes, using the target-order log inventory and splitting p at Y as in §3. Thus its total actual counting rounding is O(E_T N^(2β)/logN)=o(R) because 2β<1−θ. This margin is the reason the smooth cutoff Y is chosen a fixed power slightly below sqrt N, not exactly sqrt N. For the selected ordinary/first-lift bank A(N), its assumed O(N^(1−θ−δ)) count gives rounding O(E_T #A(N))=o(R) as well. All these estimates are uniform in the random anchor choices.
+
+The expected total ordinary/first-lift main is o(1) by §5.2. By Markov, with probability 1−o(1) it is o(1); conditional expectation of the nonnegative rough-native main on that event is at most (C_b+o(1))/(1−o(1))=C_b+o(1) by §5.3. Choose one realization with both bounds. Actual rough-row coverage by both banks is therefore ≤(C_b+o(1))R after the uniform rounding comparisons. Any rough-drop native owner at a Y-smooth row lies in this already counted bank, since low τ≤T are frozen and otherwise τ<Y as above.
+
+Finally (9) and its squarefree refinement guarantee at least [1−log(1/β)−o(1)]R smooth squarefree rough multipliers. Subtracting the two bank coverages leaves at least
+
+    [1−log(1/β)−C_b−o(1)]R
+
+genuine rows, a fixed positive proportion of R by the choice of β. Every one satisfies all four exclusions, and R≫N^(1−θ)/logT. The argument never uses convergence of W_rough or any bound on the number of native owners whose target order exceeds Y. Their rough-drop subclass is incompatible with these actual smooth exponent rows. For the fixed shift 2^n+3, this yields a genuine unconditional separation of the remaining native plateau obstruction into τ-smooth order drops alone, plus the high ordinary or post-plateau singleton branch if the indicated inventory bank is included. No inference of squarefree infinitude is made without eliminating these residual sectors.
+
+
+**Slightly larger unconditional eliminated native bank.** The very same proof can count all native actual owners with T<τ_p≤Y and (h_p)_{>T}>τ_p, rather than counting only rough-drop owners with (h_p)_{>τ_p}>1 and τ_p<Y. Indeed the only properties used in the arithmetic bound (8) are the retained factor (h_p)_{>T}>τ_p and p≥d_p+1>τ_p²; both hold throughout this larger bank. The target-order count through Y is unchanged, including its optional endpoint. Every original rough-drop owner on a smooth row is still in this bank or is already excluded at τ_p≤T. Thus the same positive survivor estimate simultaneously excludes the larger bank: any surviving native square owner with τ_p≤Y must satisfy (h_p)_{>T}≤τ_p (in addition to τ-smoothness of its full order drop). This is a further restriction on the residual smooth-drop branch, not its elimination.
+
+
+One may additionally include in A(N) every actual first post-plateau owner with τ_p≤Y, since the same target-order inventory bounds this finite bank by O(Y²/logY), within the strict rounding margin. A surviving post-plateau owner then has τ_p>Y and h_p=d_p/τ_p dividing the actual Y-smooth t, by the tame phase relation. Thus its drop is automatically τ_p-smooth too. In particular with this choice the entire rough-drop class is excluded at EVERY repeated layer (ordinary squares, native plateau squares, and post-plateau lifts), with the appropriate native-bank argument for plateau squares and low-target first-lift exclusion for the others. This imposes no count bound on possible first lifts at τ>Y and does not exclude smooth-drop repetition.
