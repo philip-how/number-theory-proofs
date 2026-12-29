@@ -1657,3 +1657,80 @@ The resulting \(v=s/z\) may still contain other primes \(\le T\); drop EVERY rou
 Every prime in this arithmetic upper count hits at most one ordinary row for \(d>N\); in the near-long version multiply by at most \(N/d+1\ll L^\sigma+1\) as usual. The quantitative negative-log-power exceptions can therefore be deleted on the SAME dense profile; no arithmetic phase-independence claim is implicit.
 
 In particular (92) or (94) can apply when the support cardinality is itself near \(\gamma\lambda\) (or larger), so this is not another bound on the number of small directions. The size of all their exponents in the period remains unrestricted. Nevertheless, if \(z_T(s)\) lies in the middle between these two tails and the small-prime support is unrestricted, the full numerical Euler-product cost is generally of order \(\log T\). The present sieve supplies no corresponding unconditional extra saving in that middle regime. No result about an arbitrary reduced/native singleton or fixed-shift squarefree infinitude is inferred.
+
+## 16. Unpinned absorbed-order certificates with uniform moving auxiliary target
+
+There is a stronger genuinely unanchored form of the absorbed-order singleton argument of §14.3. The auxiliary exponent need not be pinned to one adjacent seed. There are two distinct versions: with every possible phase label allowed, a direct expansion of the cyclotomic level suffices and keeps an even smaller Hecke-conductor base; with a restricted moving reference menu one gains additional radical information and uses the fact that the mixed Kummer degree and conductor bounds are **uniform under multiplying one fixed rational base by an arbitrary integer power of the other**. Both yield high residual-index singleton exclusions for periods possessing a large divisor from a sparse numerical family, without a predetermined pin. Even prime residual indices with no useful small divisor can be covered.
+
+### 16.1 Uniformity under moving reference
+
+Keep fixed independent rational bases \(a,b\) as in §9.1. For any integer \(r\) write \(b_r=b a^{-r}\). For every \(u,q_0\ge1\), \(q_0\mid k\), use the field
+
+    E_r = Q(zeta_(u q0), a^(1/q0), b_r^(1/(u q0))),
+    L_r = E_r Q(zeta_(ku)).
+
+The bounds (84)–(85) hold **uniformly in the moving integer \(r\)**, with a sufficiently small positive constant \(\eta_3\) depending only on \(a,b\):
+
+    [L_r:Q] ≫ phi(ku) u q0²,
+    pi_split(x;L_r) ≪ Li(x)/[L_r:Q]
+       if u q0 log(2ku)≤eta_3 log x.                 (96)
+
+Indeed choose the two rational-prime valuation coordinates of \(a,b\) with nonzero determinant \(\Delta\) as in (28). Replacing the second valuation vector by the vector of \(b_r=b a^{-r}\) subtracts \(r\) times the first vector, so the determinant remains exactly \(\Delta\). The positive-root degree/norm kernel proof of (28) consequently gives its same uniform lower degree bound, with constant depending only on \(\Delta\), not on \(r\). The complex-conjugation commutator intersection estimate used for (84) also depends only on the number of radical generators (two). The finite rational ramification support of the radical fields consists of primes dividing the original fixed numerator/denominator support of \(a,b\), together with the cyclotomic level: multiplying \(b\) by a power of \(a\) introduces no new primes into that support. The local deep-unit argument bounding the Kummer relative conductor in §8.1 depends only on the radical character exponent \(u q_0\) and the finite support, not on the valuations or height of the radicands. For the larger cyclotomic level \(ku\), the smaller cyclotomic base \(Q(\zeta_{u q_0})\), character extension, and norm-pullback conductor bound from §13.1 apply without a change. In particular \(B\ll u q_0\log(2ku)\), with uniform constant, and Thorner–Zaman's effective upper estimate proves (96). This argument does NOT require a growing-height discriminant estimate with constants depending on the auxiliary integer \(r\).
+
+At a genuine contact \(a^t=b\bmod p\), let \(d=\operatorname{ord}_p(a)\), \(k=(p-1)/d\). Whenever \(u\mid d\) and \(u\mid(t-r)\), the target
+
+    b_r = a^(t−r) mod p
+
+belongs to the subgroup of order \(d/u\), hence it is a \((ku)\)-th power, and \(ku\mid p-1\). Also \(a\) is a \(q_0\)-th power for any \(q_0\mid k\). Thus this actual prime splits in the corresponding \(L_r\) from (96). In the restricted-menu version below this genuine extra radical constraint is useful. If all phase residues are allowed, however, summing over \(u\) labels would lose the extra factor \(u\) in the degree. In that case we instead use the direct cyclotomic argument of §16.2, which has the additional benefit of a smaller Kummer base and weaker effective condition. No moving-target novelty is claimed for that all-phase count.
+
+### 16.2 Every phase label allowed, sparse divisors of actual periods
+
+Fix \(L=\log N\) and a numerical index class \(\mathcal I\) as in (68), with exponent \(\theta,r_0\). Fix constants \(A>0,J>0,\chi\ge0,\delta>0\), and let \(\mathcal U_N\) be any finite class of positive integer divisors with
+
+    u≤L^J for all u∈U_N,
+    sum_(u∈U_N) G(u) ≤ L^(chi+o(1)), 
+    G(u)=u/phi(u).                                   (97)
+
+It may be a numerical class depending on \(N\); no association with an exponent anchor is required. Consider ordinary exponent rows \(1\le t\le N\) possessing a genuine tame contact with
+
+    k∈I,   k≤(log p)^A,   d>N,
+    some divisor u|d belongs to U_N,
+    some q0|k satisfies q0 log(2ku)≤eta_3 log p,
+    d ≤ N L^(1−chi−delta) u q0² / k^theta.            (98)
+
+Then the number of these actual affected rows is \(N L^{-\delta+o(1)}\). All genuine square owners, ordinary or native, are included in this upper count. In particular the bank is deletable on the same dense profile rows from the earlier sections, with no additional pin factor or density loss. We impose no other restriction on the actual exponent's residue modulo \(u\), the actual target order, or the true order drop \(h\).
+
+**Proof.** For fixed \(u,k,q_0\) that occur, set \(D_{u,k,q_0}=N L^{1-\chi-\delta}u q_0^2/k^\theta>N\). Every actual candidate prime obeys \(p\le k D_{u,k,q_0}+1\le N L^{1+J} k^3+1\), so the local logarithmic-power cap implies \(k\ll_A L^A\) and \(\log p\le2L\) for sufficiently large \(N\).
+
+At every actual hit both \(a,b\) are \(q_0\)-th powers because \(q_0\mid k\), and \(ku\mid p-1\) because \(u\mid d\). There is therefore no need for a moving target or to sum its phase labels: \(p\) splits completely in the field \(L_{q_0,ku}=Q(\zeta_{q_0},a^{1/q_0},b^{1/q_0})Q(\zeta_{ku})\) of §13.1. Formula (72) gives degree \(\gg\phi(ku)q_0^2\), and (73) gives the effective upper splitting count with the SMALL cyclotomic base \(Q(\zeta_{q_0})\), since the condition in (98) at an actual candidate is inherited at the larger prime endpoint. Thus the total candidates for fixed \(u,k,q_0\), with ALL actual phase labels possible, are at most
+
+    O(k D_(u,k,q0) / [L phi(ku) q0²])
+        = O(N L^(−chi−delta) G(ku) k^(−theta)).
+
+This is exactly the count one would obtain by using (96) for each moving label \(r\) and summing all \(u\) residues, but the direct field avoids that sum and relaxes the effective condition from \(u q_0\log(2ku)\) to \(q_0\log(2ku)\). Now use \(G(ku)\le G(k)G(u)\), \(\sum_{u\in\mathcal U_N}G(u)\le L^{\chi+o(1)}\), the uniform divisor bound \(L^{o(1)}\) for the possible \(q_0\mid k\) with \(k\ll L^A\), and the sum \(\sum_{k\in\mathcal I,k\ll L^A}G(k)k^{-\theta}\ll(1+\log L)^{r_0+1}\). The total prime count is \(N L^{-\delta+o(1)}\). This is an arithmetic upper overcount; no unique representation by \(u,q_0\) is assumed.
+
+Every prime with an actual phase and \(d>N\) hits at most one row through \(N\). The candidate count therefore bounds the actual exceptional rows. This proves (98). As with earlier genuine singleton theorems, the lower cutoff may instead be \(d\ge N L^{-\sigma}\) for fixed \(\sigma\ge0\), with an extra factor \(L^\sigma\) in the exception (so choose \(\delta>\sigma\) for a negative log-power saving); endpoint constants remain comparable because \(D_{u,k,q_0}\ge N L^{-\sigma}\) for any candidate occurrence. No assertion for unrestricted short phases follows.
+
+**Examples.**
+
+* Let \(\mathcal U_N=\{2^{\lfloor\gamma\log L/\log2\rfloor}\}\) for fixed \(0<\gamma<1\). Then \(\chi=0\), \(u\asymp L^\gamma\). With unrestricted numerical index class \(\theta=1\) and \(q_0=1\), the bank excludes all genuine strict singleton contacts whose actual base order is divisible by this high power of two and
+  \(d\le N L^{1-\delta} u/k\).
+  In particular when \(1<A<1+\gamma-\delta\), actual base indices up to \((\log p)^A\), including prime indices, are screened up to a period window \(N L^B\) for any \(0<B<1+\gamma-\delta-A\). The direct cyclotomic effective condition \(\log(2ku)=o(\log p)\) is automatic at the genuine singleton heights \(p>N\). Unlike §14, this needs no adjacent-seed pin at all. Fixed-support numerical families of divisors in a comparable polylog-sized range also have \(\chi=0\) and work the same way.
+* For an integer \(m\ge2\), let \(\mathcal U_N\) consist of \(m\)-full divisors \(u\) in \([L^\gamma/2,L^\gamma]\) for \(0<\gamma<1\), with arbitrary prime support; the \(m\)-full count of §11.4 and elementary totient bound give (97) with \(\chi=\gamma/m+\epsilon\) for any fixed \(\epsilon>0\) (indeed the logarithmic-scale bound with \(o(1)\) also follows from the count itself). In the unrestricted index class with \(q_0=1\), one obtains actual true singleton exclusions for large prime or arbitrary residual indices up to \(L^A\) for every \(A<1+\gamma(1-1/m)\), with a fixed positive long-window margin and sufficiently small \(\delta,\epsilon\). The gain comes from a substantial high-power part of the actual base order, not from any divisor of the residual index. For instance a squarefull divisor of order \(L^\gamma\) already gives a gain arbitrarily close to \(\gamma/2\) in the log-index exponent. The analogous mixed certificate with \(q_0>1\) gives the larger adaptive endpoint in (98) subject to its conductor range.
+* At a genuinely reduced contact relative to the fixed reference (\(h=\gcd(d,t)=1\)), the original exponent is a unit modulo \(u\), but the direct count did not need to distinguish ANY residue labels. The proof applies to exactly that actual reduced-native branch; it does not rely on forcing a nontrivial original drop or moving the physical row.
+
+### 16.3 Limited reference menus: stronger exponents when the full phase label sum is unnecessary
+
+There is a second version when the auxiliary residue can be taken from a small prespecified numerical menu \(\mathcal R_N\subset\mathbb Z\) of size at most \(L^{\kappa+o(1)}\), \(\kappa\ge0\). The magnitudes of its integers need not be bounded; the uniformity in §16.1 is what matters. Keep (97), the same \(k\) conditions, and require that at an actual contact some \(u\in\mathcal U_N\) divides both \(d\) and \(t-r\) for some \(r\in\mathcal R_N\), with the mixed certificate \(u q_0\log(2ku)\le\eta_3\log p\) of (96) (stronger than the direct effective condition in (98)). Replace the adaptive endpoint of (98) by
+
+    d ≤ N L^(1−chi−kappa−delta) u² q0²/k^theta.      (99)
+
+Then all these strict singleton contacts again affect at most \(N L^{-\delta+o(1)}\) actual ordinary rows, with the same \(L^\sigma\) price in a near-long variant. No growing pin is required.
+
+Indeed the same uniform field with that label \(r\) applies at any such hit. The prime endpoint is at most \(N L^{1+2J} k^3+1\), so actual \(k\ll L^A\). Its count per \(u,k,q_0,r\) is now
+\(O(N L^{-\chi-\kappa-\delta}G(ku)k^{-\theta})\).
+The sum over the menu uses its numerical cardinality \(L^{\kappa+o(1)}\), and the other sums are precisely as in §16.2, giving the claimed negative-log-power exception. An actual row with \(d>N\) again contributes at most one per candidate prime. This proves (99).
+
+For example, one can keep a single adjacent reference label \(r=1\), while allowing **every** numerical \(u\le L^C\) (thus \(\chi=C,\kappa=0\)). The theorem now excludes on ordinary density-one rows the corresponding high-order singleton sector with any such \(u\) dividing both \(d\) and \(t-1\), at the adaptive endpoint \(N L^{1-C-\delta}u^2q_0^2/k^\theta\). The pointwise extra pin of §14.3 is no longer needed to obtain this arithmetic exclusion; it becomes a way to deliberately ensure \(u\mid t-1\), if desired. In particular a whole interval of targeted primes near \(L^C\) can be treated simultaneously rather than one pin at a time. The actual low-profile and first-lift exclusions already established on the ordinary dense profile may be retained, since (99)'s exception is quantitatively negligible there.
+
+Neither version asserts that every actual high index or reduced native owner has a divisor in a useful numerical family (or a useful label in a restricted menu), nor that its base period is below the adaptive ceiling. They provide additional direct singleton sectors using the true base-order factorization and actual exponent residues; the unrestricted fixed-shift squarefree problem remains unresolved.
