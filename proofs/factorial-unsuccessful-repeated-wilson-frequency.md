@@ -88,3 +88,48 @@ N_{w_s}(e^{CX})\gg_{\eta,\delta} X/\log X.
 Again this holds for every sufficiently large \(X\) if the input-density assumption holds eventually, or along the relevant subsequence otherwise.
 
 These diagnostics concern only genuinely unsuccessful repeated owners with their actual Wilson and harmonic constraints, and do not apply to repeated primes whose actual reflection or endpoint transfers to an exact-once contact. Neither the unconditional weighted estimate nor the conditional density conclusion resolves the unrestricted singleton obstruction in Erdős #1102.
+
+
+## 4. A finite certificate through \(2\cdot10^{13}\), for both signs
+
+There is a stronger finite statement available from the published Wilson computation. Costa, Gerbicz and Harvey, [*A search for Wilson primes*](https://doi.org/10.1090/S0025-5718-2014-02800-7), Mathematics of Computation **83** (2014), 3071–3091 ([arXiv:1209.3436](https://arxiv.org/abs/1209.3436)), report computing the Wilson residues for all primes below \(2\cdot10^{13}\). On p. 3 of their arXiv paper, Table 1 lists the primes \(10^6<p<2\cdot10^{13}\) for which the centered Wilson residue has absolute value at most 10; no entry has residue \(0\) or \(+1\). Section 1 explicitly reports the full search coverage, not just a sample of primes. Hence the finite exclusion of both residues above \(10^6\) follows from their reported exhaustive computation. This part uses their computer-assisted result, not a new independent run at that full scale.
+
+For the small range we independently ran exact integer product and remainder trees through \(10^6\). The prime sieve gave 78,498 primes. The complete output for residues 0 and 1 was
+\[
+\begin{array}{c|l}
+w& p\le10^6\\\hline
+0&5,\ 13,\ 563\\
+1&2,\ 3,\ 11,\ 107,\ 4931
+\end{array}
+\]
+where residues are reduced modulo \(p\). The algorithm partitions integers into blocks of 64. A leaf stores the product \(A\) of its integers and the product \(M\) of the squares of its primes. Recursively multiply the child products to form a binary tree, store at each node \(A=A_LA_R,M=M_LM_R\), and distribute the preceding factorial residue downward from the root prefix 1: the left prefix is the parent prefix modulo \(M_L\), while the right prefix is the parent prefix times \(A_L\) modulo \(M_R\). At each leaf and each prime \(p\) therein, reduce the leaf prefix modulo \(p^2\), then multiply by the integers from that leaf's first integer through \(p-1\) modulo \(p^2\). Dividing the resulting residue plus one by \(p\) and reducing modulo \(p\) gives the Wilson residue. All arithmetic was exact BigInt arithmetic.
+
+It remains to test the small exceptional candidates, with no assumption on the distribution of their other factorial values. A direct exact sequential factorial calculation modulo each \(p^2\), for every \(1\le n<p\), gives:
+\[
+\begin{array}{c|c|l}
+p&w&\{n: p^2\mid n!+s,\ 1\le n<p\}\\\hline
+5&0&4\\
+13&0&12\\
+563&0&562\\
+2&1&1\\
+3&1&1\\
+11&1&1,\ 9\\
+107&1&1,\ 105\\
+4931&1&1,\ 4929
+\end{array}
+\]
+Here \(s=1\) in the \(w=0\) rows and \(s=-1\) in the \(w=1\) rows. The last small scan is reproducible, for example, by the following integer pseudocode:
+
+    for (p,w) in [(5,0),(13,0),(563,0),(2,1),(3,1),(11,1),(107,1),(4931,1)]:
+        f = 1
+        s = 1 if w == 0 else -1
+        for n in range(1,p):
+            f = f*n mod p^2
+            if (f+s) mod p^2 == 0: print(p,w,n)
+
+Consequently, using the published search and these independent small exact checks, for **any** \(n\ge3\) and prime \(n<p<2\cdot10^{13}\) with \(p^2\mid n!+s\), either \(n\) is the corresponding signed endpoint itself (\(p-1\) for \(s=1\), \(p-2\) for \(s=-1\)), or
+\[
+\boxed{\text{the signed endpoint } (p-1)!+1\ (s=1)
+\text{ or } (p-2)!-1\ (s=-1)\text{ has valuation exactly one at }p.}
+\]
+Indeed if that endpoint also had square contact, \(W_p=w_s\), and the exhaustive residue candidate list plus the exact prefix scans establish that at \(n\ge3\) the only repeated hit of that sign is the endpoint itself. Every signed endpoint has ordinary contact by Wilson's theorem. In particular there is no unsuccessful repeated owner at odd \(n\ge3\) with \(2n+2<p<2\cdot10^{13}\), for either sign. This is a finite assertion about preserving the actual prime in a genuine exact-once companion; it does not exclude the original repeated factor, establish a squarefree companion, or extrapolate beyond the published search bound.
