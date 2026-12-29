@@ -89,3 +89,42 @@ distinct actual Wieferich sources p≤X with v_ℓ(p−1)=v_ℓ(ord_p2)=j for at
 ## 4. Scope
 
 The elementary exact congruence relies on ℓ being an ordinary auxiliary, not on any source p being ordinary. The K=0,j=1 instance is already an elementary exact-order construction of actual contact primes for arbitrary fixed signs, with source height exp(O_b(ℓ²)); the conductor-two method has better uniform height exp(O_b ℓ) but only the lower bound ℓ|ord_p2, not generally the exact exponent. Higher K can trade primitive reciprocal rank against the exact order depth, while maintaining the same fixed original target rather than changing it to a moving shift. No unrestricted squarefree-infinitude or ordinary-contact theorem is inferred.
+
+## 5. Extension: arbitrary (including Wieferich) auxiliary primes and bounded-power targets
+
+The ordinary condition on the auxiliary can be removed if one allows a precisely bounded power of the signed rational target. Let ℓ be any odd prime, and put
+
+    w=v_ℓ(2^(ℓ-1)-1) >= 1.
+
+Take u,v positive odd coprime, sign ε=±1, with ℓ not dividing v (otherwise invert the signed ratio and interchange u,v). Choose t=1 or 2 so that ℓ does not divide u-ε 2^t v. As before, this is possible: 2 and 4 are distinct modulo ℓ, and v is a unit. For integers K>=0, j>=1, use
+
+    r=ℓ^(K+w), h=tℓ^K, m=ℓ^j,
+    U=u^r, V=ε 2^h v^r,
+    R=U^(ℓ^(j-1)), S=V^(ℓ^(j-1)).
+
+The LTE proof now gives
+
+    v_ℓ(R^ℓ-R) >= K+w+j,
+    v_ℓ(S^ℓ-S) = K+w+j-1.
+
+For the second equality, the base-2 factor contributes exact K+j-1+w and the v factor contributes at least one more (the sign contribution vanishes on taking the even power ℓ-1). For the first inequality, a nonunit u has valuation at least ℓ^(K+w+j-1), which is at least K+w+j. The denominator R-S remains a unit by Frobenius. Thus
+
+    v_ℓ(Φ_m(U,V)-1)=K+w+j-1.
+
+All rational prime factors p of this positive norm have p not dividing 2ℓuv, and the ratio ( εu/v )^r / 2^h modulo p has exact order ℓ^j. It is an ℓ^K-th power of a rational residue, so every p has e_p=v_ℓ(p-1)>=K+j. The nontrivial norm congruence and LTE applied to each p-power factor force some p for which
+
+    e_p+v_ℓ(v_p(Φ_m(U,V))) <= K+w+j-1.
+
+Write x and y for the discrete logs of 2 and εu/v in a generator of the cyclic group of order p-1. The order equation implies that the log ℓ^K(ℓ^w y-t x) has exact ℓ-adic depth e_p-j. Consequently the inner log has exact depth e_p-K-j in [0,w-1]; since t is an ℓ-unit, x has that same exact depth. Therefore
+
+    v_ℓ(ord_p2)=K+j,
+    K+j <= v_ℓ(p-1) <= K+j+w-1.
+
+Furthermore (εu/v)^r lies in <2>: its quotient with 2^h has ℓ-power order, and the subgroup <2> has ℓ-primary order ℓ^(K+j), containing the unique subgroup of order ℓ^j. The original target's class in the quotient F_p^*/<2> therefore has ℓ-power order, and the ℓ-primary quotient has order ℓ^(e_p-K-j). It follows that
+
+    (εu/v)^(ℓ^(e_p-K-j)) belongs to <2>,
+    in particular (εu/v)^(ℓ^(w-1)) belongs to <2>.
+
+If the ratio was inverted at the beginning, invert it back; membership in <2> and the order of 2 are unchanged. The source height is at most (u^r+2^h v^r)^{φ(m)}, so for fixed ℓ and fixed rational target its logarithm is O_(u,v,ℓ)(ℓ^(K+j)), with constants allowed to depend on w. In particular for any signed rational target which is already an ℓ^(w-1)-th power of a signed rational number with odd coprime numerator and denominator, even a WIEFERICH auxiliary supplies actual contact sources of arbitrarily large EXACT ℓ-order depth at logarithmically controlled heights. Distinct K+j give distinct sources. The ordinary auxiliary case w=1 recovers the theorem above with no bounded-power loss.
+
+For general fixed targets and w>1, this proof only forces membership of a bounded power of the target; it does not force the original target itself into <2>. The bounded-power distinction cannot be dropped merely because the norm is nontrivial at its indicated ℓ-adic depth. The source p's own ordinary/Wieferich status remains undetermined.
