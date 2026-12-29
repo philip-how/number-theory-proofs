@@ -114,3 +114,59 @@ n&(a,b,d)&\mathbf C&\mathbf U\\\hline
 The norm of the integral cofactor numerator is exactly \(4^3\,2^{2r}T\) in every case. For example \(C_2\ne0\bmod p\) and the idempotent formula (2) can be directly checked in these four short lists. To check (5) take \(C_2=14\) as its cutoff constant (independent of the coefficient named \(C_2\) earlier), since the cubic norm of a power-basis vector with coefficients at most \(M\) is bounded by \((1+4B+B^2)M^3\le2497M^3<14^3M^3\). Enumeration of least residues throughout each full period gives respectively 20, 21, 156, 21 distinct triples of length \(W=6,6,7,6\), equal to the corresponding periods.
 
 The last row even has \(U_1+U_2=0\), which is compatible with Section 2 because the owner is small: \(p=7\) divides the norm \(N(1+\beta)=49\), so its short direction need not meet the strict nonresonance cutoff in (3). This finite example illustrates why the prime-dependent coefficient threshold is essential and why no general singleton contradiction can be inferred from the algebraic-profile result.
+
+
+## 5. Sharp actual linear-normal scale and full relation lattice
+
+The exact homogeneous-profile obstruction of Section 2 in fact has a sharper coefficient threshold, because the row's cofactor vector uses the full actual \(p^2\) contact, not just its first reduction.
+
+The selected simple residue root \(t=-X\bmod p\) lifts to the root \(t_2=-X\bmod p^2\), as \(p^2\mid X^3+B\). Hensel product decomposition of \((\mathbb Z/p^2)[Z]/(Z^3-B)\) identifies the selected component with \(\mathbb Z/p^2\). The element \(L\rho^\#\) in Section 1 is zero in all other local components modulo \(p^2\) (their prime-ideal valuations are two and \(p\) is unramified), and a unit in the selected one. The same idempotent computation therefore gives the stronger congruence
+\[
+       (C_0,C_1,C_2)\equiv C_2(t_2^2,t_2,1)\pmod {p^2},
+       \qquad p\nmid C_2 .
+\]
+For any nonzero integer vector \(\mathbf h\) for which \(\mathbf h\cdot\mathbf C\equiv0\bmod p^2\), the nonzero element \(h_0\beta^2+h_1\beta+h_2\) lies in the selected prime ideal squared. Its nonzero integer norm is divisible by \(p^2\). Thus
+\[
+         \mathbf h\cdot\mathbf C\equiv0\bmod p^2
+               \quad\Longrightarrow\quad
+                 \max |h_i|\gg p^{2/3}.                  \tag{6}
+\]
+In the homogeneous obstruction proof the linear factor satisfies the exact equality \(\mathbf h\cdot\mathbf C=0\). Hence the first inequality of (4) can be improved to \(H<c_2 p^{2/3}\) for sufficiently small fixed \(c_2>0\); the other condition is unchanged. This does not improve a merely modulo-\(p\) nonresonance, but does improve the actual homogeneous-profile theorem.
+
+The improved scale is sharp for a primitive linear relation. Write \(\mathbf h_0\) for a primitive integer vector perpendicular to both \(\mathbf C\) and \(S\mathbf C\). Let \(g_0\) be the positive gcd of the coefficients of \(L^2\rho\) in the power basis \(1,\beta,\beta^2\). These coefficients are integral by the fixed choice of \(L\). Direct multiplication gives
+\[
+ \mathbf C\times S\mathbf C
+   =(C_1^2-C_0C_2,\ B C_2^2-C_0C_1,\ C_0^2-B C_1C_2).
+\]
+This is the reversed coefficient vector of the cubic adjugate
+\(\operatorname{Norm}(\gamma)/\gamma\) for \(\gamma=L p^2/\rho\), hence is the reversed coefficient vector of \(L^2 p^2\rho\). Thus
+\[
+ \mathbf h_0=\pm\frac{\mathbf C\times S\mathbf C}{p^2 g_0},
+                       \qquad \|\mathbf h_0\|\asymp p^{2/3}. \tag{7}
+\]
+The norm bound follows from the balanced embeddings of \(\rho\) and fixed-basis norm equivalence, and \(g_0\) is bounded independent of \(p\): if a rational prime \(\ell\nmid L\) divided every coefficient of \(L^2\rho\), then \(\ell\) would divide the ideal \((\rho)=P^2\) as a rational ideal, impossible even at \(\ell=p\) because the other primes above \(p\) do not divide \(P^2\). At primes dividing \(L\), the unit valuations of \(\rho\) bound the coefficient gcd by \(L^2\), e.g. if \(2^a\) divided the coefficients then \(\rho\in 2^{a-4}\mathcal O_E\) with \(L=4\). Since \(\mathbf h_0\cdot\mathbf U=0\), the exact linear relation of this size attains the order of the lower bound (6).
+
+There is also a sharp two-scale description of the entire rank-two integer relation lattice
+\(\Lambda=\{\mathbf h\in\mathbb Z^3:\mathbf h\cdot\mathbf U=0\}\). If a relation \(\mathbf h'\) is not proportional to \(\mathbf h_0\), then \(\mathbf h'\cdot\mathbf C\ne0\) (otherwise (1) would also force \(\mathbf h'\cdot S\mathbf C=0\)). Therefore
+\[
+          X\le |X\mathbf h'\cdot\mathbf C|
+              =|\mathbf h'\cdot S\mathbf C|
+              \ll \|\mathbf h'\|p^{4/3},
+               \qquad \|\mathbf h'\|\gg X/p^{4/3}.          \tag{8}
+\]
+The coefficient gcd of \(\mathbf U\) is bounded absolute: \((X+\beta)/\rho\) is not divisible by a rational odd prime since the local factorization at such a prime has only the selected degree-one prime in its support and at least one other prime (at3 it is a unit). At2 its valuation on every completion is exactly that of \(\beta\), bounded by \(2r/3\) when normalized by \(v_2(2)=1\). Thus the fixed factor \(L=4\) contributes at most a bounded rational coefficient gcd. Moreover \(\|\mathbf U\|\asymp X/p^{2/3}\) by the balanced generator and \(|X+\beta_i|\asymp X\) in every embedding. The determinant of \(\Lambda\) in its real plane is the Euclidean norm of the primitive vector obtained from \(\mathbf U\), hence is \(\asymp X/p^{2/3}\). By Minkowski's successive minima theorem in dimension two, the product of the two successive Euclidean minima is comparable to this determinant. If \(p\le c_3\sqrt X\), with sufficiently small absolute \(c_3>0\), (7)–(8) show the first direction is precisely that of \(\mathbf h_0\), and
+\[
+                        \lambda_1\asymp p^{2/3},\qquad
+                        \lambda_2\asymp X/p^{4/3}.           \tag{9}
+\]
+In this range the shortest primitive relation therefore encodes the reversed coefficient vector of the actual balanced generator of \(P^2\), up to a fixed rational scaling and sign.
+
+One may check an exact bounded-index companion relation as well. With \(\mathbf g=\mathbf U\times S\mathbf U\), both \(\mathbf g\) and \(\mathbf h_0\) are in \(\Lambda\), and
+\[
+ \mathbf h_0\times\mathbf g
+   =\pm \mathbf U\,\frac{\det(\mathbf C,S\mathbf C,S^2\mathbf C)}{p^4 g_0}
+   =\pm \frac{L^3}{g_0}\mathbf U .
+\]
+The determinant in the middle is the multiplication determinant of \(\gamma=L p^2/\rho\) in the fixed cubic field, exactly \(L^3 p^4\). Hence these two relations span a sublattice of bounded index in \(\Lambda\), since the primitive normal to the lattice is \(\mathbf U/\gcd(\mathbf U)\) and both gcds are bounded. The large companion can thus be reduced modulo the short relation to the second scale of (9), rather than interpreted as a second independent small condition arising from squarefreeness of the norm.
+
+These are sharp actual coefficient geometry constraints, not a generic p-square exclusion. The improved full-depth norm divisibility is attributable to the independent audit's observation.
