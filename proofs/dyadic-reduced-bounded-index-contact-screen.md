@@ -1597,3 +1597,63 @@ Summing (90) with (87) and (91) now gives the asserted candidate prime count (89
 * In the fixed-support case one may instead use a local bound \(k\le p^\rho\) for any fixed \(0<\rho<1\). Since \(p\le k F D+1\), this implies \(p\ll N^{1/(1-\rho)+o(1)}\) and therefore \(k\le\exp(O_\rho(L))\). The numerical inventory is then \(O(L^r)\), so \(\nu=r\). In particular for a single fixed prime-support index (\(r=1\)), one can take \(B<\gamma\) and delete true singletons with base index as large as \(p^\rho\), subject only to the stated \(\omega_T(s)=o(\log\log N)\) condition. There is no restriction on the large powers of that support prime in the index.
 
 The support hypothesis on \(s\) is strictly different from the size bound in §13.4: its full \(T\)-small part may be enormous, even exceed \(N^{c}\) for a fixed \(c>0\), as long as the number of its distinct prime directions satisfies (88). Purely \(T\)-smooth periods with few distinct prime factors are allowed. In fact one does not even need to undo the actual coalescence of small factors into the pin \(u\); all its divisors are handled by the weighted inventory in the sum. On the other hand periods having many distinct small prime factors, numerical index sets with too large a weighted inventory, and unrestricted higher-order singleton periods are not excluded. This is an actual high-order prime-sector exclusion, not a complete native-square obstruction or fixed-shift squarefree-infinitude theorem.
+
+### 15.1 Arbitrary support cardinality, with small or very large small-prime radical
+
+The few-directions bound is not the only way to obtain the elementary saving. Here we allow *any* number of distinct primes \(\ell\le T\) in the actual compressed period \(s\), including its normal logarithmically growing support size. Instead we screen either a very small or a very large value of their weighted product. This uses the SAME dense profile and numerical index inventory (87). It quantifies the support mass rather than charging each prime direction by a cardinality bound.
+
+Write
+
+    z_T(s)= product_(ell≤T, ell|s) ell,
+
+the radical of the \(T\)-small part (all exponents ignored), and keep \(T=\exp(L^\gamma)\), \(0<\gamma<1\), \(s\le D=N L^B\), \(d>N\), \(u=\gcd(d,F)\), \(F=L^{o(1)}\), and \(k\in\mathcal I_N\) with (87). Fix \(c>0\). In the LARGE radical sector
+
+    log z_T(s) ≥ (c lambda/log lambda) log T,         (92)
+
+the number of affected true singleton rows through \(N\) is
+
+    N L^(B+nu−1−c+o(1)).                             (93)
+
+There is no upper bound on \(z_T(s)\) other than its actual divisibility into \(s\). In the SMALL radical sector, for any fixed \(0<c<\gamma\),
+
+    log z_T(s) ≤ L^(gamma−c),                         (94)
+
+the bound (93) also holds. The constant \(c\) is independent of \(N\), and the two sectors are disjoint for all sufficiently large \(N\). No claim is made to count the middle range with this extra saving. If \(B+\nu<1+c\), either sector is removed on the same dense profile with a negative-log-power exception. For the actual near-long range \(d\ge N L^{-\sigma}\), the same bounds hold with the extra factor \(L^\sigma\) as in §15.
+
+**Squarefree radical weight, large-deviation upper bound.** Put
+
+    W(z)=G(z)^2/z,
+
+for squarefree \(T\)-smooth integers \(z\). Its full weight summed over every prime support on \(\ell\le T\) is
+\(\prod_{\ell\le T}(1+G(\ell)^2/\ell)=L^{\gamma+o(1)}\)
+by Mertens and the convergent quadratic corrections. This is why the unrestricted support sum alone generally consumes the full roughness factor of §15. For the large radical tail, however, choose
+
+    xi=log lambda−2 loglog lambda,     rho=xi/log T,
+
+positive for large \(N\). The tilted product is
+
+    sum_(z squarefree, T-smooth) W(z) z^rho
+      = product_(ell≤T) (1+G(ell)^2 ell^(−1+rho))
+      ≤ L^(gamma+o(1)).
+
+To check the last bound: its log ratio to the untilted product is bounded by
+\(\sum_{\ell\le T}G(\ell)^2(\ell^\rho-1)/\ell\), using \(\log(1+x)\le x\) on the ratio. Since \(\ell^\rho-1=e^{\xi\log\ell/\log T}-1\le \xi e^\xi\log\ell/\log T\), and \(G(\ell)^2\ll1\) uniformly for prime \(\ell\), Chebyshev partial summation gives a bound \(O(\xi e^\xi)=o(\lambda)\). Consequently
+
+    sum_(z squarefree, T-smooth, log z ≥ U_* log T) W(z)
+         ≤ L^(gamma+o(1)) exp(−xi U_*).               (95)
+
+Taking \(U_*=c\lambda/\log\lambda\) makes this \(L^{\gamma-c+o(1)}\). Taking \(U_*\) any positive fixed power of \(L\) makes it smaller than every fixed negative power of \(L\). No assumption about the distribution of prime factors of an actual order has been used; (95) sums over a numerical superset of supports.
+
+**Large sector, two height ranges.** Fix \(\gamma<\zeta<1\). First consider (92) with actual \(z=z_T(s)\le\exp(L^\zeta)\). Write \(s=zv\); no prime \(\ell\le T\) outside the support of \(z\) can divide \(v\). Since \(\log z=o(L)\), the same elementary two-form sieve (90) with \(X=D/z\) remains uniform, without any restriction on the cardinality of the support. Thus each \(u,k,z\) contributes at most \(O(DG(k u z)^2/(z L^{1+\gamma}))\) prime candidates. The sum over \(z\) now uses the weighted tail (95), namely \(L^{\gamma-c+o(1)}\), rather than the few-directions entropy bound. The other two weighted sums are those of §15, \(L^{o(1)}\) for \(u\mid F\) and \(L^{\nu+o(1)}\) for \(k\in\mathcal I_N\). This gives (93) for the first range.
+
+If \(z_T(s)>\exp(L^\zeta)\), multiply distinct prime factors of this radical until first reaching \(\exp(L^\zeta/2)\). This supplies a squarefree \(T\)-smooth divisor \(z\mid s\) with
+
+    L^zeta/2 ≤ log z ≤ L^zeta/2+L^gamma ≤ L^zeta.
+
+The resulting \(v=s/z\) may still contain other primes \(\le T\); drop EVERY roughness restriction for this second upper count. Sieve only the prime linear form \(k u z v+1\) on \(v\le D/z\). Since the interval has logarithmic length \((1+o(1))L\), the elementary one-dimensional upper sieve (or the same proof of (90) without the second forbidden root) gives \(O(D G(kuz)^2/(z L))\) candidates, uniformly in \(k\) including very large coefficients. Actual candidates have \(p\ge d>N\) (or \(p\ge N L^{-\sigma}\)), so small-prime sieve issues are excluded exactly as in §15. The sum over possible extracted \(z\)'s is bounded by (95) with \(U_*=\tfrac12 L^{\zeta-\gamma}\), and is smaller than every fixed negative power of \(L\), compensating the lost roughness factor \(L^{-\gamma}\). Thus this second range is negligible relative to (93), however large the full \(z_T(s)\) is; no dependence on the selected divisor is assumed, simply an overcount.
+
+**Small sector.** If (94) holds, every prime factor of \(z_T(s)\) is at most \(\exp(L^{\gamma-c})\). Taking the exact \(z=z_T(s)\) (so \(\log z=o(L)\)), the two-form sieve (90) still applies with its original threshold \(T\): there are no other primes \(\le T\) in \(v=s/z\). Its support sum is now at most the full Euler-product weight over primes up to \(\exp(L^{\gamma-c})\), hence \(L^{\gamma-c+o(1)}\) by Mertens. This is exactly the weight used in the first part of the large-sector count. We again obtain (93).
+
+Every prime in this arithmetic upper count hits at most one ordinary row for \(d>N\); in the near-long version multiply by at most \(N/d+1\ll L^\sigma+1\) as usual. The quantitative negative-log-power exceptions can therefore be deleted on the SAME dense profile; no arithmetic phase-independence claim is implicit.
+
+In particular (92) or (94) can apply when the support cardinality is itself near \(\gamma\lambda\) (or larger), so this is not another bound on the number of small directions. The size of all their exponents in the period remains unrestricted. Nevertheless, if \(z_T(s)\) lies in the middle between these two tails and the small-prime support is unrestricted, the full numerical Euler-product cost is generally of order \(\log T\). The present sieve supplies no corresponding unconditional extra saving in that middle regime. No result about an arbitrary reduced/native singleton or fixed-shift squarefree infinitude is inferred.
