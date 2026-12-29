@@ -252,3 +252,77 @@ for a suitable constant \(c'>0\). Indeed take \(H=3n\), \(t\le c\log n\), and us
 The polynomial-repeated-part case is contained in this extension by choosing any fixed positive \(\beta<\rho\). More generally a singleton \(S=p^e Q\), with \(Q\) squarefree and coprime to \(p\), at bounded depth \(e\ge2\), can have \(p\) as large as \(\exp(n^\beta/e)\), because then \(\log R_*\le\log R=e\log p\le n^\beta\). If that repeated prime is itself unsuccessful and hence divides \(K\), one can instead allow \(p\le\exp(n^\beta/(e-1))\), since \(R_*\le p^{e-1}\). The support condition is automatic for this singleton if \(C_2>c\) and \(n\) is sufficiently large.
 
 This is a relative-profile almost-everywhere transfer, not an assertion that such singleton profiles are abundant, that every singleton has a small reduced repeated part, or that a successful companion has no repeated prime factors.
+
+
+## 8. Parity removes all prime-support restrictions from the density-one ladder
+
+There is a stronger spacing observation available for the odd input rows used throughout this note. In the setting of §5's spacing lemma, restrict the hits to odd \(n\). Then **no two distinct hits can have gap at most \(h\)**. Indeed (10) would equate \(H_m-H_n\) with a difference of fractions whose reduced denominators are odd (since their original denominators are rough above \(n,m\ge3\)). But the interval of consecutive integers \(n+1,\ldots,m\) contains an even integer. The maximum exponent of 2 among its integers is achieved uniquely: if two distinct integers achieved the same maximum exponent \(a\), a multiple of \(2^{a+1}\) would lie strictly between them. On multiplying the harmonic difference by the least common multiple of its denominators, exactly one summand is odd. Therefore \(H_m-H_n\) has even reduced denominator, a contradiction.
+
+Thus (11) is strengthened on odd rows to the bound
+\[
+\boxed{\#\text{hits}\le\lceil X/h\rceil+2,}\tag{19}
+\]
+without any restriction on the number of denominator prime factors.
+
+As a consequence, the reduced ladder (17) holds on a density-one set of **all odd inputs**, without any support condition on the actual factorization. More precisely choose fixed \(0<\delta\le1\) and any parameter \(k_X\to\infty\) with \(k_X\le X/4\). In the proof of §6, use \(a=\log_X d\) for the exact reduced denominator from (16), and replace \(K_X\) by \(k_X\). All the error estimates remain valid since the reciprocal sum always has \(O(X)\) terms, even without any support bound. The first and geometric height bins and the choices of \(h\) are as before:
+\[
+h_0=\min(\lfloor X/2\rfloor,\lfloor k_X/2\rfloor),\quad
+h_j=\min(\lfloor X/2\rfloor,\lfloor\delta a_j/4+k_X/2\rfloor)
+\]
+for \(a_j=(1+\delta/8)^j\). The strict rational spacing condition holds by precisely the exponent estimate in §6 with \(k_X\) replacing \(K_X\). Use (19) rather than (11).
+
+The sharper exceptional count follows by summing these bounds individually. Bins with \(a_j\le k_X\) are \(O_\delta(\log(2k_X))\) in number and \(h_j\gg k_X\). For bins with \(a_j>k_X\) not clipped at \(\lfloor X/2\rfloor\), \(h_j\gg_\delta a_j\), and the geometric sum of \(1/a_j\) over these bins is \(O_\delta(1/k_X)\). Clipped bins contribute \(O(1)\) each to (19), and there are \(O_\delta(\log X)\) relevant bins altogether. Including the first bin gives the exceptional count
+\[
+\boxed{O_\delta\!\left(\frac{X\log(2k_X)}{k_X}+\log X\right).}\tag{20}
+\]
+In particular for \(k_X=\log X\,\log\log X\) (for large \(X\)), it is \(O_\delta(X/\log X)\). Outside this set, for every nonempty subset \(T\) of unsuccessful simple primes exceeding \(2n+2\), with \(B=S/\prod_{r\in T}r\) and \(G=\gcd(S,K)\),
+\[
+\min_{r\in T}r\le (B/G)^{2+\delta}X^{k_X}.
+\]
+And for the definitions of §7, for **any** cutoff \(H\ge2n+2\), if \(t\) is the number of unsuccessful simple primes above \(H\), the same suffix recursion gives
+\[
+\boxed{\log D_*\ge (3+\delta)^{-t}\log(S/G)-\log R_*-\log P_*-
+\frac{k_X\log X}{2+\delta}.}\tag{21}
+\]
+This is now an unconditional density-one structural inequality for the actual shifted factorials, with no preliminary limit on their number of distinct prime factors, owner heights or depths. The \(\log R_*,\log P_*\) subtractions and the dependence on \(t\) remain essential.
+
+## 9. Removing even the total simple-factor-count hypothesis in a polynomial-cutoff transfer
+
+We can bound the low-prime mass \(P_*\) in (21) on a density-one set without assuming a profile. We give the short elementary argument to make the cutoff consequence precise.
+
+Fix a prime \(p>X\), and count \(u\) indices \(n\in[X,2X]\), \(n<p\), with \(n!\equiv-s\pmod p\). For any two such hits \(n,n+d\) with \(d\ge1\), one has
+\[
+\prod_{i=1}^d(n+i)\equiv1\pmod p.
+\]
+For each \(d\), the monic polynomial \(\prod_{i=1}^d(T+i)-1\) has at most \(d\) roots in \(\mathbb F_p\); the possible starting indices are distinct modulo \(p\), since they lie in an interval of length \(X<p\). Hence the total number of pairs with gap at most \(h\) is \(O(h^2)\). On partitioning the dyad into blocks of length \(h\), Cauchy–Schwarz shows that the number of pairs in the same block is at least \(u^2/(2J)-u/2\), where \(J\ll1+X/h\) is the number of blocks. Taking \(h=\lfloor X^{1/3}\rfloor\) gives
+\[
+u\ll X^{2/3}.
+\]
+This bound is uniform in \(p>X\) and either sign.
+
+Fix \(1\le a<4/3\) and take \(H=\max(3n,n^a)\). Let \(P_0\) be the product of all exact-one primes at most \(H\). Every prime factor of \(S\) exceeds \(n\), so all primes appearing in this product for \(n\in[X,2X]\) lie between \(X\) and \(C_a X^a\). By the preceding hit bound and the Chebyshev estimate,
+\[
+\sum_{X\le n\le2X}\log P_0
+\ll X^{2/3}\sum_{p\le C_a X^a}\log p
+\ll_a X^{a+2/3}.
+\]
+For any fixed \(\eta>0\), outside \(O_{a,\eta}(X^{1-\eta})\) exceptions this proves
+\[
+\log P_*\le\log P_0\ll_a X^{a-1/3+\eta}. \tag{22}
+\]
+No assumption about the number of higher simple primes or repeated factors was used.
+
+Now fix \(0\le\beta<1\) and \(c>0\) such that
+\[
+1-c\log3>\max(\beta,a-1/3).
+\]
+Choose \(\delta,\eta>0\) sufficiently small so that \(\rho=1-c\log(3+\delta)>\max(\beta,a-1/3+\eta)\). Take \(k_X=\log X\log\log X\) in (21). On all odd rows outside \(O(X/\log X)\) exceptions in the dyad, we have the following implication:
+\[
+\log R_*\le n^\beta,\qquad
+t:=\#\{r>H: r\text{ is unsuccessful and }v_r(S)=1\}\le c\log n
+\quad\Longrightarrow\quad
+\boxed{\log D_*\gg n^\rho\log n.} \tag{23}
+\]
+Indeed the first term on the right of (21) is \(\gg n^\rho\log n\) because \(\log(S/G)\sim n\log n\), while (22), the assumed reduced-repeated-part bound, and the \(k_X\) error are all smaller. This ensures a successful actual exact-one prime above \(H\), not dividing \(K\), without any bound on the **total** number of simple prime factors. In contrast to §7, without bounding the number of successful prime factors one cannot divide this log mass by \(O(\log n)\) to infer a superpolynomial-height prime; the polynomial cutoff \(H\) and transferred log mass are the unconditional conclusions.
+
+For example, on the polynomial-height singleton reduced-repeated-part profile and with \(a=1\), every fixed \(c<1/(3\log3)\) works (take \(\beta>0\) sufficiently small). Outside a density-zero set, if there is no successful exact-one prime above \(3n\), there must be more than \(c\log n\) unsuccessful exact-one primes above \(3n\). For larger fixed cutoffs \(a>1\) the permissible \(c\) decreases according to the displayed strict inequality. This is a statement about the actual factorization and genuine companion transfers, not an exclusion of an arbitrary singleton owner or a solution of the fixed-shift squarefree-infinitude problem.
