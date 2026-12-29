@@ -1346,3 +1346,74 @@ This kernel is summable over dyads; its tail from \(p\ge g(N)\) gives the first 
 For example, in the second, fixed-support case with \(\mu<2/(r+2)\), choose \(\mu r/2<\alpha<1-\mu\). For indices satisfying the additional lower bound \(k\ge(\log p)^\alpha\), multiply prime factors within the fixed support until the product first crosses \((\log p)^\alpha\). The resulting \(q\mid k\) is at most a fixed-support prime constant times \((\log p)^\alpha\), so \(q\log(2qk)=O((\log p)^{\alpha+\mu})=o(\log p)\). Thus (76) is automatic for all sufficiently large \(p\) in this class, despite the much larger subexponential base index. The window (77) has upper period \(N L^{1+B-\delta}\) with \(B>0\), and when \(\delta<B\) reaches true singletons longer than \(N\log N\). Lower polynomial indices in the same support can also be treated by §13.2 or the preceding nearlog results in their respective ranges.
 
 These are unconditional actual high-index/order restrictions obtained by enlarging the cyclotomic level without enlarging the effective Hecke-conductor base. They leave indices with no suitable Kummer divisor and arbitrary still-longer or higher-height singleton contacts uncontrolled. In particular neither of the fixed-shift squarefree-infinitude problems is resolved.
+
+### 13.4 Common-overfield exceptional-zero sieve and much larger small parts
+
+The separation of radical and cyclotomic levels in §13.1 permits a further improvement of §12.6. When the compressed period has small part \(w\), its cyclotomic level \(jw\) can be much larger than a power of \(\log p\), provided the original radical index \(j\) is smaller. For the **sieve** we require a common main term across all the small additional cyclotomic fields; it would not suffice to use (73) separately as an upper bound for every intersection. We give the exceptional-zero coordination explicitly.
+
+Fix \(0<\gamma<1\), take a sufficiently small positive fixed \(c\) (for example \(c=\gamma/32\)), and put
+
+    L=log N, lambda=log L,
+    A=L^gamma, T=exp(A),
+    W=exp(exp(c lambda/log lambda)).                  (79)
+
+Shrink the fixed profile parameter \(c_0\) in §12.2 if necessary, still allowing \(U\) in that section's range with its smaller constant. On the SAME dense profile with both signed targets, the full bank (58)–(59), now using (79) for its roughness and small-part cutoffs, is deletable at \(o(Y P)\) additional cost. The local condition on the compressed index \(j\) may even be replaced by the local effective condition on the BASE index \(k\). Here \(W\) exceeds every fixed power of \(L\), is itself \(\exp(L^{o(1)})=N^{o(1)}\), and the full \(T\)-rough component \(v\) must still be nontrivial.
+
+**Uniform intersection estimates on a common overfield.** Fix an eligible numerical \(u\mid F,k,w\), \(j=ku\), in the small-index dyadic range \(x\le p<2x\), \(t=\log x\ge A/2\), \(j\le2\sqrt t\) of §12.6. We have \(t\le2L\) as there, and
+
+    log w ≤ exp(c lambda/log lambda) = L^(o(1))
+            ≤ t^(1/10)
+
+for all sufficiently large \(N\). Let \(E=Q(\zeta_j,a^{1/k},b^{1/j})\), \(E_0=E Q(\zeta_{jw})\) and \(K_0=Q(\zeta_j)\). Its degree lower bound is (60). Let \(z=t^{1/160}\) and take \(R\) to be the product of all primes \(\ell\le z\) not dividing \(6jw\). Set
+
+    E_* = E_0 Q(zeta_R).
+
+The subgroup \(\operatorname{Gal}(E_*/K_0)\) is abelian, since the Kummer extension over \(K_0\) is abelian and the extra fields are cyclotomic. The character-extension and norm-pullback conductor argument of §13.1 works for the original mixed exponents \(k,j\), both dividing \(j\); the rational cyclotomic conductor now divides \(jwR\). Write \(B_*\) for the logarithm of \(D_{K_0} Q_* n_{K_0}^{n_{K_0}}\) for the common overfield subgroup, with \(Q_*\) the maximum Hecke conductor norm. Since \(\log R=O(z)\) by Chebyshev,
+
+    B_* ≪ j log(2jwR) ≪ t^(3/5),
+    n_(K0) ≤ j ≪ sqrt t.                              (80)
+
+For each squarefree \(r\mid R\), the sieve intersection field is \(E_r=E_0 Q(\zeta_r)\), whose relative abelian subgroup over this SAME \(K_0\) is a quotient of the common subgroup. Its characters inflate to characters of the common subgroup, so its maximum-conductor logarithmic parameter \(B_r\) is at most \(B_*\). By disjoint ramification supports,
+
+    [E_r:Q]=[E_0:Q]phi(r),
+    Gal(E_*/K0)=Gal(E_0/K0) × product_(ell|R) Gal(Q(zeta_ell)/Q).
+
+For the latter equality, \(E_0\) ramifies only over primes dividing \(6jw\), and \(Q(\zeta_R)\) only over primes dividing \(R\), so the intersection is rational; the latter cyclotomic group is the product by CRT. The equality then follows by restricting the independent factors while fixing \(K_0\subset E_0\).
+
+We use the exceptional-character uniqueness stated immediately before Theorem 1.4 in [Thorner–Zaman](https://arxiv.org/abs/1803.02823), with the same base \(K_0\). There is at most one real Hecke character of the common subgroup with a real exceptional zero \(\beta\) satisfying \(0<1-\beta<1/(8 B_*)\). If an exceptional zero in any \(E_r/K_0\) is outside this common window, its contribution to the identity-class Chebotarev formula on the dyad is negligible, since \(t/B_*\gg t^{2/5}\) by (80). Any that is inside it belongs to the unique common character after inflation; this uses exactly the same Hecke character over \(K_0\), not a change of base.
+
+If that unique character exists and is nontrivial on one of the cyclotomic prime factors \(\ell_0\mid R\) in the displayed product group, REMOVE \(\ell_0\) from the sieve prime list (only one prime need be removed). It can no longer factor through any of the remaining intersection fields and hence cannot contribute a common-window exceptional term there. If the unique character is trivial on all these factors, it factors through \(E_0/K_0\) and is the very same Hecke character in every \(E_r/K_0\). Its zero is also exceptional in the threshold for each such field since \(B_r\le B_*\). Thus in this case keep the same negative exceptional term in the main term for every intersection. If no common-window exceptional zero exists, every exceptional term is negligible as in the first case. These conclusions use only the uniqueness of the real Hecke exceptional character over the fixed base and conductor monotonicity; we do not need an effective lower bound on the distance of a very large quadratic conductor's zero from one.
+
+Now apply Theorem 1.4 at \(x\) and \(2x\) to every remaining \(E_r\), identity conjugacy class. By (80), uniformly in the usual sieve modulus range \(r\le t^{1/8}\) (squarefree, composed of the retained sieve primes), the intersection count is
+
+    #p in [x,2x) splitting in E_r
+       = H_x / ([E_0:Q] phi(r))
+         + O( x exp(−c_1 t^epsilon_1)
+                    /([E_0:Q] phi(r) t) ),           (81)
+
+with fixed absolute positive \(c_1,\epsilon_1\) (constants may also depend on the fixed bases). Here \(H_x\) is COMMON to all the intersection moduli. It equals \(\operatorname{Li}(2x)-\operatorname{Li}(x)\), or this quantity less \(\operatorname{Li}((2x)^\beta)-\operatorname{Li}(x^\beta)\) in the persistent exceptional case. In both cases \(0\le H_x\le\operatorname{Li}(2x)-\operatorname{Li}(x)\): the derivative of \(\operatorname{Li}(x^\beta)\) is \(x^{\beta-1}/\log x\). The possible discarded terms outside the common window obey the required absolute error by \(t/B_*\gg t^{2/5}\). The relative error from the theorem is bounded by that same type of exponential saving, also using \(n_{K_0}\ll\sqrt t\) for its second term. It is harmless to bound these errors against the full unexceptional scale even if \(H_x\) is very small. Thus (81) is a genuine common-main-term intersection formula, not an implicit use of an upper-only sieve.
+
+Apply the dimension-one upper fundamental lemma exactly as in (62), now with the common nonnegative main quantity \(H_x/[E_0:Q]\) and density \(1/\phi(r)\). The sum of modulus errors in (81) is negligible relative to \(x/([E_0:Q]t\log t)\); this follows from \(r\le t^{1/8}\), without any polynomial upper bound on the full degree (its degree reciprocal is retained in (81)). Omitting at most one additional sieve prime changes the Mertens product by only an absolute factor, since the retained \(\ell\) are at least five. Since \(H_x\ll x/t\) and every such \(\ell\le z\le T\) is excluded from the rough component \(v\), the upper weighted bound (62) follows unchanged.
+
+**Rest of the sieve and larger W.** The elementary upper sieve (61) still holds: \(\log(jw)=O(\log t)+O(t^{1/10})=o(t)\), so the interval in \(v\) has logarithmic length asymptotic to \(t\), and \(\log\min(T,X^{1/100})\gg A\). The large-index dyadic bound (63), in the original local effective \(j\)-range, remains exactly as stated and does not require any enlarged cyclotomic field. Equations (64)–(67) therefore also hold for the new \(A,W\), since their arithmetic summations did not need \(W\le A^{1/100}\) once (61) and (62) are valid.
+
+This time we bound the actual-phase correction by \(C(s)\le P^{-1}\), instead of the much cruder \(W^\eta\). The full good-prime survival product in the dense profile satisfies \(\log P^{-1}\ll U^{3/4}/(\log U)^{3/2}\) from the proof of §4 of the linked profile theorem. Since \(U\le c_0\lambda^{4/3}(\log\lambda)^{2/3}\), after choosing the fixed \(c_0\) sufficiently small we may require
+
+    log P^(-1) ≤ (gamma/32) lambda/log lambda
+
+uniformly for all sufficiently large \(N\) (the right-endpoint monotone bound is \(O(c_0^{3/4}\lambda/\log\lambda)\)). Also \(\sigma=1/\log U\ge1/(2\log\lambda)\) eventually. The corrected weighted small-index mass from (66) is consequently
+
+    O((log U)^4 (1+log W) P^(-1) (lambda/A)^sigma)
+      ≤ exp((−gamma/2 + gamma/32 + c + o(1))
+                 lambda/log lambda)=o(1),
+
+using (79). The corrected mass in (67) is at most
+
+    exp((−gamma/4 + gamma/32 + o(1))
+                   lambda/log lambda)=o(1).
+
+The additive prime count of §12.6 uses the original \(E\) only and ignores \(w\), so it too is unchanged; it remains \(N L^{-\delta+o(1)}\) and its rounding \(o(Y P)\). As before the two signed banks are a finite union and cost \(o(Y P)\), which can be subtracted from the same earlier admissible survivors.
+
+Finally the local BASE-index replacement from §12.7 still works for (79). The profile-dependent \(K_N=(N/(YP))(1+\lambda)^2+O(1)\) and \(F\) are both \(L^{o(1)}\), so \(A=L^\gamma\) is eventually greater than \((1+F)K_N(1+\lambda)^2\). Thus if an actual base-nearlog contact fails the local \(j\)-cutoff, it has \(k>K_N\) as proved there and is already excluded by the actual high-index bank (71). All other contacts fall under the proof just given. This proves the asserted BASE-index variant of the expanded semismooth-period theorem.
+
+Despite the very large allowed small part \(w\), we have still required a nontrivial \(T\)-rough part \(v\) and an explicit upper bound \(W\) on \(w\); purely \(T\)-smooth periods and arbitrary middle small parts beyond \(W\), as well as unrestricted still-longer singleton owners, remain unproved. No fixed-shift squarefree-infinitude conclusion follows.
