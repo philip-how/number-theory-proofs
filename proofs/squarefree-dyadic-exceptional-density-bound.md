@@ -191,3 +191,28 @@ The mass calculation also bounds the lower tail of the limiting representation l
  \Pr(\delta(C)\le0.526-b)\le (eu/b)^{Lb}
 \]
 by (4), with \(L=106\) or \(1229\) as appropriate. This is a statement about the limiting random-shift law, not the density of squarefree values along any individually chosen shift.
+
+
+## 6. Averaged positive fixed-shift corollaries
+
+The sign-symmetric covering law also gives two precise statements about positive shifts, closer to the dyadic fixed-shift question but still averaged over shifts.
+
+**Fixed target count.** For every fixed pair of positive integers \(J,m\), the relative natural density of positive odd shifts \(c\) for which fewer than \(m\) distinct exponents \(j\ge J\) give squarefree \(2^j+c\) exists and equals the same \(D<10^{-18200}\) (or \(10^{-830}\) without the rank certificate). The count up to \(X\) is \(D N_{\rm odd}(X)+O_{J,m}(X/(\log\log X\,\log\log\log X))\).
+
+Indeed, use square-contact classes \(c\equiv-2^j\bmod p^2\); all the Haar probabilities \(D_Y\) are unchanged by the sign change. A low-cover profile gives no squarefree values at any exponent. For every noncovered low profile choose \(m\) distinct positive exponents \(j\ge J\) in one eligible residue class modulo \(L_Y\), with all \(j\le J+m L_Y\). If fewer than \(m\) squarefree values exist, at least one selected exponent has a tail prime square divisor. With \(K=\log_2 X\) and \(Y\) as in Section 1, the selected powers are at most \(2^{J+m\sqrt K}=o(X)\); hence each possible tail prime is at most \(\sqrt{2X}\) for large \(X\). Summing the CRT count over the \(m\) witnesses per residue gives at most \(m X\sum_{p>Y}p^{-2}+O(m M_Y\sqrt X)\) additional exceptional integers. The same lower bound by low covers and (1) yield the stated rate. The target number \(m\) can be any fixed integer and the starting exponent \(J\) arbitrarily large but fixed.
+
+**Growing positive-shift window.** Let \(H(X)\) count positive odd integers \(c\le X\) for which
+\[
+ \#\{1\le j\le\lfloor\log_2 c\rfloor:2^j+c\text{ is squarefree}\}
+ <\frac{\lfloor\log_2 c\rfloor}{4000}.
+\]
+Then
+\[
+ H(X)\le 10^{-18200} N_{\rm odd}(X)
+           +O\left(\frac{X}{\log X\,\log\log X}\right),
+\]
+again with \(10^{-830}\) if only the published Wieferich census and small-prime computation are used.
+
+For \(2^K\le c<2^{K+1}\) (or a truncated interval), select \(j=1,\dots,K\). Then \(c+2^j<3\cdot2^K\). Apply the low profile test of Section 5 with the opposite sign; its rare-residue probability is unchanged. In each nonrare profile at least \(K/2000\) low-safe exponents remain for large \(K\). If fewer than \(K/4000\) of the shifted powers are actually squarefree, at least \(K/4000\) of these exponents have a tail prime square divisor. The same count of triples, now with \(c\equiv-2^j\bmod p^2\) and \(p\le\sqrt{3\cdot2^K}\), bounds the additional exceptions by \(O(N/(K\log K)+2^{K/2})\). Summing intervals proves the result.
+
+These results do **not** imply that the set of shifts having infinitely many squarefree values has density \(1-D\). In particular, passing to the union over all starting exponents or all finite target counts need not preserve natural density. The growing window increases with the shift, not along the exponents of a fixed shift. Neither statement closes the fixed positive-shift problem.
