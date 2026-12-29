@@ -1,0 +1,105 @@
+# Sparse-reset factorial comparator with prescribed exact singleton square owners
+
+AI-assisted partial methodological result, 29 December 2026. This is a theorem about integer comparison sequences, not about the exterior square divisors of the original factorial sequence. It strengthens the pointwise [factorial-neighborhood arbitrary-pattern theorem](factorial-neighborhood-universal-square-patterns.md) in two independent senses: exact factorial recurrence away from a density-zero set of reset indices, and **one and only one** repeated prime at a near-linear height for every bad prescribed value.
+
+## Statement
+
+There are absolute constants \(0<\theta<1/5\) and \(\mu>0\) with the following property. Fix exponents
+\[
+0<\alpha<1/2,\quad 0<\beta<1-2\alpha,
+\]
+and a fixed integer depth bound \(h_*\ge2\). Partition the positive integers into consecutive blocks, opening a new block at every prime index and, between successive primes, capping the length of a block starting at \(N\) by \(\lfloor N^\alpha\rfloor\) (with harmless initial adjustments). Write each block as \(N,N+1,\ldots,N+L-1\). For each row of each block and each squarefree integer \(c\ne0\), \(|c|\le C=\lfloor N^\beta\rfloor\), independently prescribe either GOOD or an integer depth \(h\in[2,h_*]\).
+
+There is a single increasing sequence of positive integers \(b_n\) realizing every prescription on sufficiently late blocks, with:
+
+1. \(0\le b_n-n!\le(n!)^{\theta+o(1)}\).
+2. \(b_n\equiv n!\pmod{q^{\lfloor\mu\log N\rfloor}}\) for every prime \(q\le n\), where \(N\) is its block start. In particular the precision is \((\mu+o(1))\log n\).
+3. \(b_{n+1}=(n+1)b_n\) at every transition inside a block. The only possible failures through \(X\) are at \(\pi(X)+O(X^{1-\alpha})=O(X/\log X)\) block boundaries.
+4. Every GOOD \(b_n+c\) is squarefree. Every designated bad value has precisely one prime of valuation at least two, its valuation is the prescribed \(h\), and its prime lies in \((2N,3N)\), a near-linear exterior height. The designated repeated primes are distinct within each block (including different shifts).
+
+A growing bound \(h_*\) is permitted provided \((h_*+1)CL=o(N)\), uniformly over blocks. More generally the sum of \(h+1\) over the prescribed bad forms may replace \((h_*+1)CL\) in this condition.
+
+Thus an all-bad prescription gives property P (every fixed positive integer shift eventually nonsquarefree), with exact singleton repeated owners for every fixed squarefree shift. An all-good prescription gives every fixed positive squarefree shift wholly squarefree at every sufficiently late row. Both sequences match internal factorial congruences and obey the exact factorial recurrence on density-one transitions. They differ from n! and do not decide Erdős #1102.
+
+## Proof
+
+### 1. The short-interval input
+
+We use the large-square tail in the proof of Mayank Pandey, [Squarefree numbers in short intervals, §2.1](https://arxiv.org/html/2401.13981v2#S2.SS1), equations (1)–(5). In a convenient weakened form it supplies constants \(0<\theta<1/5\), \(0<\delta<\theta\), such that for any interval \([X,X+H_0]\), with \(H_0\asymp X^\theta\), the number of integers therein divisible by \(d^2\) for some integer \(d\ge X^{\theta-\delta}\) is
+\[
+ O(H_0 X^{-\delta}\log X).
+\]
+Indeed, the proof takes \(H_0\asymp X^{1/5-\eta}\) and \(U=X^{2\eta}\) for a sufficiently small fixed \(\eta\); the dyadic sets of \(d\) above \(H_0/U\) have size \(O(H_0/U)\) or the stated stronger critical-range bound. Their squares exceed the interval length, and there are \(O(\log X)\) dyadic ranges. Weakening the exponent constants yields the formulation above. Only this explicitly counted tail, not an inference from the squarefree asymptotic, is used.
+
+Choose \(0<\mu<\delta/10\).
+
+### 2. One free seed for a whole block
+
+Fix a late block with start \(N\), length \(1\le L\le N^\alpha\), and let
+\[
+ T=N!,\quad R_j=\frac{(N+j)!}{N!}\quad(0\le j<L),\quad H=\lfloor T^\theta\rfloor.
+\]
+For an integer seed \(B\in[T,T+H]\), set \(b_{N+j}=R_j B\). This enforces every within-block recurrence exactly. No new prime is encountered inside the block; all rational prime factors of every \(R_j\) are at most \(N\). Also
+\[
+ \log R_{\max}\le L\log(N+L)=o(\log T).
+\]
+
+Put \(k=\max(2,\lfloor\mu\log N\rfloor)\) and \(M_0=\prod_{p\le N}p^k\). Require \(B\equiv T\pmod{M_0}\). Because primes at most any row \(N+j\) are precisely those at most \(N\), this implies the stated congruences in every row. By the prime number theorem,
+\[
+ \log M_0=(\mu+o(1))\log T.
+\]
+For all the forms \(f_{j,c}(B)=R_j B+c\), no internal prime can be repeated: if \(p\le N/2\), then \(p^2\mid (N+j)!\), and if \(N/2<p\le N\), then \(p\mid(N+j)!\) and \(|c|\le C<N/2\).
+
+### 3. Plant exact near-linear singleton witnesses without collateral contacts
+
+For each bad label \((i,c)\), select a fresh prime \(q\in(2N,3N)\) which divides no difference
+\[
+ d R_i-c R_j\qquad ((j,d)\ne(i,c)).
+\]
+All such differences are nonzero: for \(i=j\), distinct shifts differ; for different rows, the ratio of the larger to smaller \(R\) is at least \(N+1>C\), whereas the ratio of absolute nonzero shifts is at most \(C\). Each difference has logarithmic size \(O((L+1)\log N)\), so at most \(O(L+1)\) prime factors in \((2N,3N)\). There are \(O(CL)\) other labels and at most \(O(CL)\) previously selected primes. Thus only \(O(C L^2) = o(N/\log N)\) primes are forbidden, while the prime number theorem gives \((1+o(1))N/\log N\) choices in the interval. This proves the greedy selection.
+
+To prescribe exact depth \(h\ge2\) at its selected \(q\), require
+\[
+ R_i B+c\equiv q^h\pmod{q^{h+1}}.
+\]
+The linear coefficient is a unit modulo \(q\). Every other label's form is nonzero modulo \(q\) by the avoidance criterion. CRT combines these congruences and \(B\equiv T\pmod{M_0}\) into one seed class modulo
+\[
+ M=M_0\prod_{\text{bad labels}}q^{h+1}.
+\]
+Since \((h_*+1)CL=o(N)\), the added logarithmic modulus is \(o(N\log N)\). Hence \(\log M=(\mu+o(1))\log T\), and the seed class has \(H/M+O(1)\) candidates.
+
+### 4. Eliminate every other square prime in every form
+
+We sieve **all** \(O(CL)\) forms, including the planted ones; only the designated repeated prime of a bad form is exempted. Every other planted prime is already absent entirely in that form.
+
+Set \(Y=T^{\theta-\delta/2}\). For primes \(N<p\le Y\) outside the planted set, \(p\nmid M R_j\). Thus one further square divisibility in a form bans one seed residue modulo \(p^2\) within the seed class. The proportion of candidates lost to the union is at most
+\[
+ O\left(CL\sum_{p>N}p^{-2}+CL\, YM/H\right)
+ =O\left(CL/N+T^{-\delta/2+\mu+o(1)}\right)=o(1).
+\]
+
+Now fix one form. Its values are contained in \([X_j,X_j+R_jH]\), where \(X_j=T R_j+c\asymp T R_j\) and \(\log X_j=(1+o(1))\log T\) uniformly. The ratio \(R_jH/X_j^\theta\asymp R_j^{1-\theta}\ge1\), so this interval can be covered by \(O(R_jH/X_j^\theta)\) subintervals of lengths comparable to \(X_j^\theta\). Their left endpoints stay \(\asymp X_j\), and every prime \(p>Y\) exceeds \(X_j^{\theta-\delta}\) for large \(N\) because \(\log R_j=o(\log T)\). By the tail estimate in §1, the number of integer values anywhere in the form's containing interval having one such square divisor is
+\[
+ O(R_j H X_j^{-\delta}\log X_j).
+\]
+The map \(B\mapsto R_j B+c\) is injective, so this also bounds the number of seed candidates it can spoil, with no uniformity in progressions required from Pandey. Summing over forms and dividing by \(H/M\) gives at most
+\[
+ O(CL\,R_{\max} M T^{-\delta+o(1)})=T^{-\delta+\mu+o(1)}=o(1).
+\]
+At least one seed survives. This proves every GOOD form squarefree and every planted form free of any second repeated prime. The exact prescribed depth survives automatically by CRT.
+
+### 5. Assemble blocks
+
+Independently choose a surviving seed in every late block. Its perturbation at row \(n=N+j\) satisfies
+\[
+ 0\le b_n-n!=R_j(B-T)\le R_j T^\theta=(n!)^{\theta+o(1)}.
+\]
+Thus the sequence is increasing for all large n, and the finitely many initial values can be taken equal to n!. Every recurrence inside a block is exact. The number of prime boundaries is \(\pi(X)+O(1)\); for cap boundaries, in each dyad \([x,2x]\), every full capped block has length \(\gg x^\alpha\), so their number is \(O(x^{1-\alpha})\). Summing dyads gives \(O(X^{1-\alpha})\). The exact recurrence thus fails on at most \(O(X/\log X)\) transitions.
+
+All-bad and all-good prescriptions give the announced opposite squarefree outcomes. For a fixed nonsquarefree positive c, a prime square dividing c eventually divides b_n by the internal congruences, so the all-bad model does have property P on *all* positive shifts, not merely squarefree ones.
+
+## Optional full prime-gap variant
+
+If the cap is removed, prime gaps satisfy \(L=o(N)\) by the prime number theorem; set \(C=\lfloor\min(N^{1/4},\sqrt{N/L})\rfloor\), tending uniformly to infinity. Then \(CL=o(N)\), \(CL^2\ll N^3\) and in fact \(CL^2=o(N^{5/2})\). Choose planted primes instead in \((N^3,2N^3)\), which provides more than enough choices and adds the same \(O(CL\log N)\) logarithmic cost at fixed depth. The rest of the proof is unchanged. This gives exact recurrence on *every* prime-gap block, with possible resets only at prime indices, but the planted singleton heights are now cubic rather than near-linear.
+
+The near-linear version is the sharper comparator for an intermediate actual square owner. Neither model is the canonical factorial sequence: the sparse resets carry all the uncontrolled arithmetic.
