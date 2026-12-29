@@ -515,3 +515,26 @@ Apply §§11.1–11.2 with the resulting fixed certificate. In fact the same res
 
 
 One consequence is that at least one fixed direction has infinitely many distinct unbounded-contact primes in **every** fixed exponent progression through \(1\). Indeed, if \(U_M\) is infinite for every \(M\), the original direction has this property. Otherwise fix a modulus \(M_0\) with finite \(U_{M_0}\): the directed conclusion just proved forces \(W_N\setminus U_{M_0}\) to be infinite, with the quantitative lower bound, for every fixed \(N\). Thus in one fixed direction the unbounded phases accumulate profinitely at exponent \(1\) across distinct primes. This does not require the seed itself to have any repeated prime divisor, and it rules out simultaneous eventual power-freeness (at any two fixed power thresholds) on two progressions through \(1\). All statements are for each fixed modulus separately; no uniform growing-modulus rate is asserted.
+
+### 11.6. Minus-sign case: every compatible reduced progression pair unconditionally
+
+For the minus sign \(\varepsilon=-1\) and multiplicatively independent positive integers \(a,b\), the quantitative joint bound (23) is unconditional for **every** compatible reduced pair \(u\bmod M,\ v\bmod N\) with \(uv\equiv1\bmod\gcd(M,N)\). None of the local witnesses of §§11.1–11.5 is required. As usual, if \(U_M\) is finite this gives the same lower bound for \(W_N\setminus U_M\).
+
+Indeed first suppose \(a<b\); use the forward rows
+\[
+                 G_r=a^r-b>0
+\]
+for sufficiently large prime \(r\) in the reduced class \(r\equiv u\bmod M,\ r\equiv v^{-1}\bmod N\). These two conditions are compatible by hypothesis. For an odd prime \(p\mid G_r\) outside the fixed support \(2Lab\), the tame original contact is directly \(n=r\), in its prescribed progression. If \(s_b\ge s_a\), it lifts there to arbitrary depths, because the \(\operatorname{lcm}(d_a(p),M)\) step is coprime to \(p\). Hence \(p\in U_M\). Otherwise a hit has the fixed exact valuation \(s_b<s_a\). If in this latter case \(r\nmid d_a(p)\), invert \(r\) modulo \(\operatorname{lcm}(d_a(p),N)\) to produce \(m\equiv v\bmod N\) with \(b^m=a\bmod p\). The tame contact lifts at every depth in the reciprocal progression because \(s_a>s_b\) and \(p\nmid N\). Thus \(p\in W_N\). Every remaining prime outside \(2Lab\) and the joint bank satisfies \(r\mid d_a(p)\), hence is \(1\bmod r\).
+
+Stabilize the valuations at the fixed support \(2Lab\). If \(p\mid a,b\), its valuation in \(G_r\) is \(v_p(b)\) for every sufficiently large \(r\) since \(r v_p(a)>v_p(b)\); if \(p\) divides exactly one of \(a,b\), the valuation is zero. For the other fixed support primes stabilize exactly at one sufficiently large prime row as in §11.1 to retain a reduced refinement. Let \(C>0\) be the resulting supported product and \(V_r\) the full part of \(G_r\) supported on \(U_M\cup W_N\) outside \(2Lab\). Fermat now gives the decisive sign contrast:
+\[
+       C V_r\equiv G_r\equiv a-b\bmod r,\qquad
+       C V_r>0>a-b.
+\]
+Thus the exact integer product is automatically different from its fixed congruence target. There is no need to find a prime that distinguishes the valuations or tame factors of the product.
+
+The pruning of §8 and entropy argument of §10 apply to these forward rows: at primes in \(U_M\) that hit, the first native depth is \(s=s_a\) and the additional layers have periods \(d_a p^j\); at other bank primes the valuation is fixed \(s=s_b\). Here \(p\nmid L\), so first-crossing pruning and reduced prime-row handling are identical. Also \(b\in\langle a\rangle\bmod p\) at each actual forward contact, so the rank-two bounds on \(s\log p\) and the inventory (14) hold. The integer whose distinct prime row divisors bound each product occurrence is now \(C V_r-(a-b)\ne0\), with the same logarithmic size bound used in (17)–(18). Hence (13) holds for the joint restricted bank outside this fixed support, and therefore for \(J_{M,N}(X)\). Prime height remains bounded by \(a^T+b\), sufficient for the same iterated logarithmic conversion.
+
+If \(a>b\), interchange the two families for the argument: use \(G_r=b^r-a\) on \(r\equiv v\bmod N,\ r\equiv u^{-1}\bmod M\), and its negative constant \(b-a\). The joint count of the two specified progression sets is unchanged by this interchange. Independence excludes \(a=b\). In either case, if the original restricted set \(U_M\) is finite, subtracting it from the quantitative joint bound proves the stated directed lower bound for the reciprocal restricted set \(W_N\setminus U_M\). The prime-row sign proof here does not additionally assert that every prime in that directed lower bound can be chosen with the strict native order comparison or with nested simultaneous exact-depth properties in a swapped argument; the asserted directed conclusion is the distinct-prime count.
+
+The result is specific to the minus sign and the compatible reduced exponent progressions. It concerns a union of unbounded-contact sets (or one resulting infinite set if the other is finite), not a fixed individual squarefree-infinitude theorem.
