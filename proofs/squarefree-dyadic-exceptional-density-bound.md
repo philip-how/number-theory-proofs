@@ -216,3 +216,52 @@ again with \(10^{-830}\) if only the published Wieferich census and small-prime 
 For \(2^K\le c<2^{K+1}\) (or a truncated interval), select \(j=1,\dots,K\). Then \(c+2^j<3\cdot2^K\). Apply the low profile test of Section 5 with the opposite sign; its rare-residue probability is unchanged. In each nonrare profile at least \(K/2000\) low-safe exponents remain for large \(K\). If fewer than \(K/4000\) of the shifted powers are actually squarefree, at least \(K/4000\) of these exponents have a tail prime square divisor. The same count of triples, now with \(c\equiv-2^j\bmod p^2\) and \(p\le\sqrt{3\cdot2^K}\), bounds the additional exceptions by \(O(N/(K\log K)+2^{K/2})\). Summing intervals proves the result.
 
 These results do **not** imply that the set of shifts having infinitely many squarefree values has density \(1-D\). In particular, passing to the union over all starting exponents or all finite target counts need not preserve natural density. The growing window increases with the shift, not along the exponents of a fixed shift. Neither statement closes the fixed positive-shift problem.
+
+
+## 7. Simultaneous positive and negative shifts
+
+A strengthened, sign-paired averaged statement is available. For a positive odd integer \(c\) consider exponents \(j>\log_2 c\), so both \(2^j+c\) and \(2^j-c\) are positive. For any fixed positive integer \(m\), let \(E_{\pm,m}(X)\) count odd \(c\le X\) for which fewer than \(m\) such exponents have **both** values squarefree. Then
+\[
+ E_{\pm,m}(X)=D_{\pm}N_{\rm odd}(X)
+ +O_m\left(\frac{X}{\log\log X\,\log\log\log X}\right),
+ \qquad D_{\pm}<10^{-1850}.
+\]
+The weaker bound \(D_{\pm}<10^{-82}\) uses just the published Wieferich search and a small-prime order computation. The stronger number uses the same certified minimum unknown rank \(1229\). In particular the limiting density does not depend on the fixed target count \(m\).
+
+Here each prime can contribute two exponent classes rather than one. They are distinct if both present, and both can be present exactly when \(d_p\) (equivalently \(\omega_p\)) is even: the order-two element \(-1\) then belongs to \(\langle 2\rangle\bmod p^2\). For odd \(d_p\), at most one sign coset can be active. Thus the deterministic mass for the ordinary and known primes is bounded by
+\[
+ \sum_{p\in\mathcal O}\frac{1+{\bf1}_{2\mid d_p}}{\omega_p}.
+\]
+The same exact checker in Section 2, replacing its update for \(s\) by
+~~~python
+    k = 1 + (d % 2 == 0)
+    s += (k*Q+w-1)//w
+~~~
+and replacing its final assertions for \(s\) by
+~~~python
+assert (count, s) == (78497, 575415464541530)
+assert s*1000 < 576*Q
+~~~
+gives the finite part less than \(0.576\). The remaining ordinary tail is at most twice (3), now using \(\log2<0.694\), \(\log B>13.81\), so it is less than \(0.300\). The full deterministic sum is strictly below \(0.876\). A finite cover of all exponents by the two-sign contact classes therefore demands unknown Wieferich mass at least \(\beta_\pm=0.12\).
+
+For each unknown prime put \(Z_p^\pm\) equal to the number (zero, one or two) of active sign classes divided by \(d_p\). The independent variables have \(Z_p^\pm\le2/d_p\) and \(\mathbb E Z_p^\pm=2/p^2\) by summing the two sign expectations. Consequently the chord argument (4) applies with half the order bound and double the expectation sum. With \(L=106\), \(L'=L/2=53\), \(u'=3\cdot10^{-16}\), and \(\beta_\pm=0.12\) the elementary Markov bound is
+\[
+ (eu'/\beta_\pm)^{L'\beta_\pm}
+ <10^{-13(53)(0.12)}<10^{-82}.
+\]
+With \(L=1229\), take \(t=33L\), half the rank-refined argument in Section 4. Each subbank log-mgf bound is unchanged, because the product of the order bound and the expectation bound is unchanged and \(t/(L/2)=66\). Thus the total log-mgf is below \(600\), giving
+\[
+ D_\pm\le\Pr\left(\sum_{p\in W_*}Z_p^\pm\ge0.12\right)
+ <\exp(600-33\cdot1229\cdot0.12)
+ =e^{-4266.84}<10^{-1850}.
+\]
+Here \(D_\pm\) denotes the Haar probability of a finite two-sign cover.
+
+To identify this with the actual stated density, work with the low-prime two-sign cover events. Their limit is \(D_\pm\), and the difference from the cutoff \(Y\) probability is at most \(2\sum_{p>Y}p^{-2}\), since for any noncovered low profile a chosen exponent can be hit at a tail prime in either sign. Every low-cover profile has no simultaneous good exponents at all. For each remaining profile choose \(m\) witnesses in one periodic low-safe class, all between \(J=\lceil\log_2 X\rceil+1\) and \(J+mL_Y\). For all \(c\le X\) both signs are positive. With \(K=\log_2 X\), \(Y=\lfloor\log K/(32\log2)\rfloor\), \(M_Y\le\sqrt K\) as before, any prime-square hit of one of these sums has prime at most \(O(\sqrt X\,2^{m\sqrt K/2})\). If fewer than \(m\) simultaneous good values exist, some chosen witness and at least one sign is hit by such a tail prime. The CRT count summed over the \(m\) witnesses, two signs and all low profiles is
+\[
+ O_m\left(X\sum_{p>Y}p^{-2}
+          +M_Y\sqrt X\,2^{m\sqrt K/2}\right).
+\]
+The latter term is \(X^{1/2+o(1)}\). The periodic low-cover count supplies the lower bound, and the same argument as Section 1 proves the density with the displayed error rate.
+
+The proof uses exact independence of prime-squared residues in a random shift, not independence of squarefreeness as \(j\) varies for a fixed \(c\). In particular a sequence of shifts \(c\) acquiring more simultaneous squarefree values does not establish infinitely many such values for any specified shift.
