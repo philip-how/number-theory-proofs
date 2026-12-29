@@ -75,3 +75,28 @@ Apply this to the logarithm of \(u/D_0\), a principal unit. The resulting produc
 ## Comparison and scope
 
 The earlier [smooth lift theorem](factorial-principal-unit-smooth-lifts.md) gives small smooth **multipliers** attaining prescribed principal-unit lifts at multiple primes. The [polynomial-height squarefree divisor theorem](factorial-polynomial-height-squarefree-lifted-residual.md) gives stronger polynomial-height squarefree actual divisors throughout \(n<p\le n^K,\ K<2\), for arbitrary residues modulo \(p^2\), and two distinct lifts modulo \(p^3\). The present argument is restricted to \(p\le(2-\eta)n\) and gives only the subpower logarithmic height bound, but realizes **all** residue classes at **every fixed** modulus \(p^e\) by removing a divisor of the actual factorial, with disjoint original integer labels. It avoids a Burgess short-character estimate at the higher prime-power conductor by working directly with logarithms of inverse-pair carries. No simultaneous multi-prime claim or squarefree divisor claim is made. The adjusted factorial divisor and target prime both may move; no fixed-shift squarefree-infinitude conclusion follows.
+
+
+## 4. A superlinear prime-band extension
+
+The same theorem admits a genuinely polynomial extension of its prime range, at a larger (still sublinear) logarithmic divisor height. Let \(\delta_e=2^{-e}\) be the Weyl exponent used in §2. Fix
+\[
+0<\kappa<\min(\delta_e/2,1/10).
+\]
+Then uniformly for \(n<p\le n^{1/(1-\kappa)}\), every unit \(u\bmod p^e\) has an actual divisor representative \(D\mid n!\) with
+\[
+\boxed{D\equiv u\pmod{p^e},\qquad
+ \log D\le p^{4\kappa+o(1)}=o(n).}\tag{3}
+\]
+This includes the same fixed-depth prescription for the adjusted factorial \(n!/D\).
+
+For the replacement to §1's inverse-pair supply, use the uniform estimate
+\[
+\#\{(a,b):1\le a,b\le n,\ ab=t\pmod p\}
+=\frac{(p-1)n^2}{p^2}+O(\sqrt p\log^2p),\quad t\ne0\bmod p.
+\]
+Indeed the finite Fourier transform of the interval indicator has \(\ell^1\) norm \(O(p\log p)\) by the geometric-sum bound. Expand each of the two interval indicators in the sum over \(a\in\mathbb F_p^\times\), with \(b=t/a\). The zero-zero Fourier term is the displayed main term; the other terms have Kloosterman sums bounded by \(2\sqrt p\) by [Weil's classical bound](https://doi.org/10.1073/pnas.34.5.204) (the terms with just one zero frequency are \(-1\)). This gives the stated error uniformly. Since \(n\ge p^{1-\kappa}\) and \(\kappa<1/10\), the main term dominates the error. Choose distinct labels \(a,b\) for the tame target, and then use the \(\gg p^{1-2\kappa}\) unordered disjoint inverse pairs for target 1, omitting fixed points and pairs meeting those labels. The same divisor bound produces \(m\ge p^{1-2\kappa-o(1)}\) distinct carries with disjoint labels.
+
+The full-range phase discrepancy from §2 is \(O_e(p^{1-\delta_e}\log p)\) in unnormalized counts, still \(o(m)\) because \(2\kappa<\delta_e\). Thus (2) applies again, giving \(T\le p^{4\kappa+o(1)}\). The distinct-term argument requires \(T^2/m=o(1)\), which follows now from \(T^2/m\le p^{10\kappa-1+o(1)}\) and \(\kappa<1/10\). The resulting product of disjoint labels has logarithmic height at most \((2T+2)\log p\le p^{4\kappa+o(1)}\), as asserted. Since \(n\ge p^{1-\kappa}\) and \(4\kappa<1-\kappa\), this is \(o(n)\).
+
+The earlier polynomial-height squarefree representation at depth two still gives a wider \(p<n^K,\ K<2\), range and a much smaller bound on the divisor height at that depth. The extension here is to every fixed higher prime-power modulus with full arbitrary target and an actual divisor, not a refinement of that depth-two height.
