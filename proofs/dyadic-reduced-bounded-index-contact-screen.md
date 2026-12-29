@@ -1056,3 +1056,118 @@ also satisfies k≤eta log p/loglog p and
     N exp(−L^β) ≤ d ≤ N L^(1−δ/2)
 
 for sufficiently large N, because d=g s and 1≤g≤F≤L^(δ/2). The strengthened base-index density-one bound just proved therefore excludes such contacts off an exceptional set of O(N L^(−κ)) ordinary rows, for a fixed κ>0 (the quantitative estimate in §9.3 with the indicated endpoints). The denser profile survivor set is N L^(−o(1)), so deletion of these ordinary exceptional rows preserves its cardinality conclusion. This adds an unrestricted-drop near-long **compressed-period** exclusion on the same denser progression, with no dependence on how many prime factors lie in d's small part or in the actual h. The higher-index and much longer singleton sectors still remain.
+
+### 12.6 Arbitrary absorbed part and semismooth compressed period, on the dense profile
+
+The powerful restriction in §12.4 can be removed on the dense profile at the price of a stronger roughness threshold on the compressed period. Moreover the compressed period can itself have a nontrivial small part. We give an explicit flexible threshold, not an unspecified diagonalization.
+
+Keep (L=log N), (lambda=log L), (Z=N L^{1-delta}), (U) and the dense pinned profile (F=H_0) of §12.2, with fixed (0<delta<1), (U→∞) in that section's range, and the common squarefree reference exponent (n_0=2) for both signs. Let (W=W(N)ge1) be any real number with
+(log W=o(lambda)), and define
+
+    A = lambda · U^(40 loglog U) · W^100,
+    T = exp(A).                                      (57)
+
+Thus (A=L^{o(1)}), (A=o(L)), and (T=exp(L^{o(1)})=N^{o(1)}). We will use (T) only as an arithmetic roughness threshold; we do NOT pin a primorial up to (T). The same conclusions also follow for any (W) in the slightly wider range (1≤W≤ L^{(1-epsilon)/100}), for fixed (0<epsilon<1), so that (A≤ L^{1-epsilon+o(1)}=o(L)) and (T=N^{o(1)}). In particular we can take (W=exp((log U)^2)), or (W=1).
+
+For each actual compatible contact on the pinned progression write
+
+    u = gcd(d,F),       s = d/u,      j = k u = (p−1)/s,
+    s = w v,           w=s_(≤T),    v T-rough.        (58)
+
+Here (w) is the full part of the compressed period supported on primes ≤T; the integer (v) is its remaining part. The following bank can be deleted on the SAME dense profile rows, for both signed shifts simultaneously:
+
+    w ≤ W,  v>1,  s≤Z,  j≤eta_0 log p/loglog p.         (59)
+
+There is no restriction on the absorbed part (u|F), on the actual order drop (h), or on the actual target index (q=kh). In particular (w=1) allows arbitrary absorbed small parts (u=d_(≤T)) without any powerful restriction, and (59) also covers some nonabsorbed small factors through (w>1). The new bank costs o(Y P) additional rows, not another fixed-fraction subtraction. It can be combined with the simultaneous rough-base and first-post-plateau exclusions of §12.2 and quantified long-window exclusions of §§12.3 and 12.5. Alternatively it can be combined with an admissible single-sign mixed bank of §12.4; no new joint fixed-fraction claim about different earlier choices is needed.
+
+**Mixed cyclotomic enlargement.** An actual contact gives (τ|s) since (b) belongs to (⟨a^F⟩). Thus (a) is a (k)-th power and (b) is a (j)-th power modulo (p). Also (p=jwv+1). The auxiliary field is now
+
+    E=Q(zeta_j, a^(1/k), b^(1/j)),   K=Q(zeta_j),
+    E^*=E Q(zeta_(jw)).
+
+The prior degree bound gives [E:Q]≫φ(j)kj. We claim
+
+    [E^*:Q] ≫ phi(jw) k j.                            (60)
+
+Indeed (H=mathrm{Gal}(E/K)) is an abelian subgroup of the product of the two cyclic radical-multiplier groups. It has at most two cyclic generators. Conjugation by complex conjugation in (mathrm{Gal}(E/Q)) acts on those multipliers by inversion. To check this for a nonreal chosen radical, its conjugate differs from the original radical by a root of unity in (K) (since the rational radicand is real), which is fixed by (H); the action on the multiplier is still inversion. Therefore every square of an element of (H) lies in the commutator subgroup of (mathrm{Gal}(E/Q)), and the index in (H) of these squares is at most four. The intersection (E∩ Q(zeta_{jw})) is abelian over (Q) and contains (K); its degree over (K) is accordingly at most four. The degree formula for the compositum proves (60), with the uniform implicit constant from the prior Kummer bound.
+
+Every eligible prime splits completely in (E^*). For squarefree (r) coprime to (6jw), the added condition (p≡1 mod r) corresponds to splitting in (E^* Q(zeta_r)), whose degree is exactly ([E^*:Q]phi(r)). The ramification-support argument of §8.2 applies since (E^*) ramifies only at primes dividing (6jw). All uniform Chebotarev estimates of §8.1 apply with cyclotomic level (m=jwr) and the original radical exponents (k,j), since both divide (m). In particular the conductor bound (16) depends only on (mlog(6m)), by the same deep-local-unit argument (the character exponents divide (j), hence divide (m)); nothing requires the highest radical exponent to equal the cyclotomic level. For (m≤(log x)^{3/4}), the uniform asymptotic (18) and its exceptional-zero argument remain valid. This gives the requisite sieve intersections without assuming any independence at primes dividing (6jw).
+
+**Two weighted dyadic bounds.** Write (t=log x), (y=log t) for a prime-height dyad (x≤p<2x) containing eligible candidates. Since (v>1) is (T)-rough, (p>T), so (t≥A/2) for large (N); and since (s≤Z) and (j≪log p), we have (p≪N L^2), hence (t≤2L). Fix numerical (u|F,k,w) and (j=ku). All bounds below are upper bounds on a candidate prime bank, omitting exact order and phase restrictions where appropriate.
+
+Retain the exact omitted-prime factors in §8.2 instead of its weaker (j^ε) bound. Write (G(m)=m/phi(m)). The elementary sieve on (v) and (jwv+1) gives the reciprocal COMPRESSED-period mass
+
+    sum 1/s ≪ G(jw)^2 / (w t A).                       (61)
+
+Indeed the (v)-interval length is (X≍x/(jw)), with (log X≍t), since (jw≪tW), (W≤A^{1/100}), (t≥A/2). Sieve the prime linear form through (X^{1/100}) and the distinct zero root of (v) through (min(T,X^{1/100})), excluding primes dividing (6jw). The same upper fundamental lemma and negligible additive remainder as in (19) apply. The omitted local factors are bounded by (O(G(jw)^2)): at primes (ℓ≥5), the ratio of ((1-2/ℓ)^{-1}) to ((1-1/ℓ)^{-2}) has convergent product even over all primes, and the omitted 2 and 3 are a constant. Thus the sieve count is (O(X G(jw)^2/(t A))), since (log min(T,X^{1/100})≫ A) on these dyads. Weighting by (1/s=j/(p-1)≪ j/x) yields (61), with the additional (1/w) as asserted.
+
+For (j≤2√t), use the small logarithmic sieve from (20), now on the primes splitting in (E^*) from (60). Here (w≤W≤A^{1/100}≪t^{1/100}). For sieve modulus (r≤t^{1/8}) coprime to (6jw), the full level is (m=jwr≪t^{1/2+1/100+1/8}<t^{3/4}). Hence the required uniform (18) applies; its errors remain negligible after summing these moduli relative to the candidate main term (the field degrees are at most a fixed power of (t)). Sieve primes (ℓ≤t^{1/160}) satisfy (ℓ≤T) and if coprime to (6jw) then (p≡1 mod ℓ) is forbidden by the roughness of (v). The exact omitted factor of the Mertens product is (O(G(jw))), using convergence of the ratio between ((1-1/(ℓ-1))^{-1}) and ((1-1/ℓ)^{-1}) for (ℓ≥5). The prime count is therefore (O(x G(jw)/([E^*:Q]t y))). By (60), and multiplying by (j/(p-1)), this gives
+
+    sum 1/s ≪ G(jw)^2 / (k² u w t y).                 (62)
+
+The constants in (61)–(62) are uniform. We may take their minimum.
+
+For the remaining primes with (j>√(log p)) (overlap at dyad boundaries is harmless), use the original field (E) only, with the local nearlog cutoff in (59) so that (17) applies. For each fixed (u,k,j), **without summing over (w)**, the entire eligible weighted bank on the dyad satisfies
+
+    sum 1/s ≪ G(j)/(k²u t).                           (63)
+
+We dropped the condition on (w) for this candidate count. Formula (63) follows from degree ([E:Q ]≫φ(j)kj) and weighting (j/(p-1)), and does not need (jw) in the local effective Chebotarev range.
+
+**Summation over all absorbed parts.** Put (sigma=1/log U), eventually (0<sigma<1/4). The support of (F) lies in primes (≤U), apart from a fixed support already contained there for large (N). We have
+
+    sum_(u|F) u^(−1+sigma) ≪ log U,
+    sum_(u|F) G(u)^2 u^(−1+sigma) ≪ (log U)^3.         (64)
+
+Indeed extend the first sum to the Euler product over all prime powers with primes (ℓ≤U). Its ratio to (prod_{ℓ≤U}(1-1/ℓ)^{-1}) is bounded: the logarithm of the ratio is
+(O(sum_{ℓ≤U}(ℓ^sigma-1)/ℓ)=O(sigma sum_{ℓ≤U}(logℓ)/ℓ)=O(1))
+by (ℓ^sigma≤e) and Chebyshev partial summation. Mertens then proves the first bound, and (G(u)≪log U) proves the second. Also (sum_{k≥1}G(k)^2 k^{-2+2sigma}≪1) uniformly and (sum_{k≥1}G(k)k^{-2+sigma}≪1), by the elementary bound (G(k)≪loglog(3k)) (or a fixed tiny power bound).
+
+For (w≤W) the elementary weighted harmonic sum satisfies
+
+    sum_(w≤W) G(w)^2/w ≪ 1+log W.                    (65)
+
+To see this, expand (G(w)^2=sum_{e|w} f(e)), with (f) multiplicative, supported on squarefree integers, and (f(ℓ)=(1-1/ℓ)^{-2}-1=O(1/ℓ)). Then (sum_{e≥1}f(e)/e<infty) by the Euler product. Interchanging the finite sums gives (65).
+
+Use (G(jw)≤ G(k)G(u)G(w)) and
+(min(A^{-1},(k^2u y)^{-1})≤A^{-sigma}(k^2u y)^{-1+sigma}).
+Summing the minimum of (61) and (62) over all (u|F,k≥1,w≤W), and over admissible dyads, bounds the small-index reciprocal mass by
+
+    ≪ (log U)^3 (1+log W) A^(−sigma)
+        · sum_(A/2 ≤ t=log x ≤ 2L, x dyadic)
+                  1/[t (log t)^(1−sigma)]
+    ≪ (log U)^4 (1+log W) (lambda/A)^sigma.           (66)
+
+For the last step use the integral in (t), whose primitive is ((log t)^sigma/sigma), and bound the upper endpoint by (O(lambda^sigma/sigma)); the dyadic discretization has fixed spacing in (t) and the endpoint term is smaller. Since (lambda→∞) and (sigma≤1/4), replacing (log(2L)) by (lambda) changes the bound by a constant.
+
+For the larger-index region (63), its condition implies (j=ku>√t). Using the inequality (1_{ku>√t}≤t^{-sigma/2}(ku)^sigma), (64) and the convergent (k)-sum give the upper bound
+
+    ≪ (log U)^3 sum_(t≥A/2, x dyadic) t^(−1−sigma/2)
+    ≪ (log U)^4 A^(−sigma/2).                        (67)
+
+This upper proof does not sum over the possible (w)'s, because for any given actual (u,k,p) there is at most one compressed (s) and its corresponding (w).
+
+**Actual phase correction, counting and rounding.** The good-prime sieve of the dense profile has the more general bound from §5 of the linked low-profile proof, namely at an arbitrary actual compatible phase of period (s),
+
+    hit count ≤ 1.1 (Y/s) P C(s)+O(E),
+
+where (C(s)) is the product over good sieve primes dividing (s) of the inverse survival fractions. In that proof
+
+    C(s)≤s^eta,    eta=O(1/(log U)^2),
+
+and more precisely (C(s)) depends only on the distinct good sieve primes dividing (s), all at most (U). Since (v) is (T)-rough and (T>U), we have (C(s)=C(w)≤ W^eta). This works even at (s>Y), using the additive error rather than pretending a relative AP asymptotic there.
+
+Multiply both (66) and (67) by (W^eta). By (57), (sigma=1/log U), and (eta=O(1/(log U)^2)), for large (U) we have (eta≤sigma). Consequently the corrected bound in (66) is at most a constant times
+
+    (log U)^(−36) (1+log W)
+          exp(−99 log W / log U)
+      ≪ (log U)^(−35)=o(1),
+
+uniformly in (W≥1), since (sup_{z≥0}(1+z)e^{-99z/log U}=O(log U)). Similarly (67) is at most (O((log U)^{-16})), since (W^{eta-50sigma}≤1) and (lambda^{-sigma/2}≤1). The weighted **actual phase** main mass of the whole new bank is thus (o(1)) on this same dense profile.
+
+To control the additive error, count all primes with (s≤Z), (u|F), (j=ku) in the local range of (59), ignoring (w) and roughness. For each (u,k) we have (p≤jZ+1); the effective splitting bound (17) for (E) at this endpoint gives at most (O(Z/(log Z · phi(j) k))) primes. The local cutoff at an eligible prime guarantees its applicability at the larger endpoint; we retain only pairs with such an eligible prime, and may enlarge the resulting sum over all (u,k). Since (phi(ku)k=(k^2u)/G(ku)), summing using (64) and the convergent (k)-sum gives a total cardinality
+
+    O((Z/log Z)(log U)^3)=N L^(−delta+o(1)).
+
+Thus the additive phase-rounding sum is (O(N L^{-delta+o(1)} E)=o(Y P)) by (52). The same upper bounds hold for each sign; the finite union still costs (o(Y P)). Deleting this new actual bank, while retaining the strict gap of §12.2 (or the admissible alternative of §12.4) and the quantified long-window intersections, proves (59) simultaneously on at least (N L^{-o(1)}) rows.
+
+The new restriction (v>1) is essential to the proof's starting height (p>T). It leaves the purely (T)-smooth compressed periods uncontrolled unless a previous independent screen applies; nor does it control arbitrary large (j), long periods beyond (Z), or unconstrained small part (w). The weighted actual-contact sieve is a new semismooth/native sector exclusion, not a proof of fixed-shift squarefree infinitude.
