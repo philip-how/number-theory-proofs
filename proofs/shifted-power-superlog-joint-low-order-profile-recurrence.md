@@ -81,3 +81,36 @@ Here is an elementary uniform tail estimate. Put b'=b_i/a_i^{m0}, fixed rational
 We only explicitly remove eligible primes q≤X^{1−ε} or e≤S=X^{(1−ε)/2}. The former have count ≤X^{1−ε}, and the latter divide the product of nonzero numerators b'^j−1 for 1≤j≤S; logarithmic height O(S²), giving count O(S²)=O(X^{1−ε}) even without height restriction. There are finitely many i, and none of the excluded primes divides the denominator. Thus the total rounding for all ordinary hit APs is O(X^{1−ε} E). For the strengthened §4 order range choose c sufficiently small in terms of ε that log E≤(ε/4)log X, and note Y P≥X exp(−O(R^{3/4}/(log R)^{3/2}))=X^{1−o(1)} uniformly. The rounding is o(Y P), and weighted main upper <(11/40)Y P. A positive fixed fraction of the full good-sieve main term survives every eligible ordinary square. Absorb that fraction into the constant of §4. This proves the additional screen. If R stays bounded below the fixed threshold, apply at that threshold (constant density loss and error) and absorb into C.
 
 For a_i=4,b_i=−3 and m0=0, q∤6 always in actual m≥1, and the reference profile has no odd prime factors. In the rows thus retained every actual prime has ord_q4>R, and every repeated ordinary prime must satisfy both q>X^{1−ε} and ord_q(−3)>X^{(1−ε)/2}. For other reference classes the finite low-order exact depths are fixed as before; the target ratio is now −3/4^{m0}.
+
+## 6. Joint removal at small reference order, including all Wieferich contacts
+
+Another strengthening of §4 (not asserting the additional ordinary-height screen of §5 simultaneously) retains the same range and density while matching the reference valuation profile at all primes with either
+
+    ord_q(a_i)≤R, or ord_q(b_i/a_i^{m0})≤S,
+    S=floor(R^{3/4}/(log R)^2).
+
+This includes all prime heights and all repeated-contact types. For large R, √R<S<R. In the +3 reference m0=0, every actual factor q at the retained rows must satisfy ord_q(4)>R and ord_q(−3)>S. At the top R scale this gives S of order log X/(log log X)^{3/2}. Other reference classes have their finite reference prime valuation profile exactly preserved as before.
+
+Write b'_i=b_i/a_i^{m0}. The finite bank of pairs (i,q), q∤a_i b_i, with 1<e_i(q)=ord_q(b'_i)≤S and b'_i∈⟨a_i mod q⟩ has logarithmic mass O(S²): each q divides the nonzero numerator of (b'_i)^j−1 for some 2≤j≤S, and their logarithmic heights sum to O(S²) for the fixed list. The bank counts incidences, not distinct primes across different i. Primes of reference order e=1 are precisely reference contact primes, already fixed to exact depth by the reference moduli.
+
+For each bank pair let d=ord_q(a_i). There is a unique phase t0 modulo d for the contact a_i^{m−m0}≡b'_i, with gcd(d,t0)=d/e. Assign the pair to one prime ℓ|e (e.g. its least prime). Write u=v_ℓ(d/e), so u<v_ℓ(d); every actual contact must have
+
+    v_ℓ(m−m0)=u, and (m−m0)/ℓ^u ≡ w mod ℓ,
+
+where w=t0/ℓ^u mod ℓ is a nonzero residue independent of the chosen representative t0. For each ℓ collect distinct forbidden (u,w) pairs. Every distinct pair at fixed ℓ is furnished by a distinct incidence, and that incidence has log q≥(u+1)logℓ, since ℓ^{u+1}|d|q−1. If M_ℓ denotes the log mass of assigned incidences then Σ M_ℓ=O(S²).
+
+Pin all prime-power coordinates at ℓ≤S at least through floor(log R/logℓ), including the fixed progression and reference deep-lift moduli (all their primes are ≤S for R large). Let B_ℓ be the largest required depth, including these fixed moduli. Starting at depth B_ℓ, skip J_ℓ consecutive depths for which all ℓ−1 nonzero unit labels are forbidden. These depths consume ≥(ℓ−1) logℓ · J_ℓ(J_ℓ+1)/2 of M_ℓ, so J_ℓ logℓ ≪ √(M_ℓ logℓ/(ℓ−1)). Choose V_ℓ=B_ℓ+J_ℓ, the first depth with at least one allowed w_ℓ. Impose the exact phase congruence
+
+    m−m0 ≡ ℓ^{V_ℓ} w_ℓ mod ℓ^{V_ℓ+1}
+
+at each ℓ≤S, even when no forbidden labels are present. This includes all original small-coordinate and fixed-depth requirements. CRT combines them into a single progression m=m1+N t; the exact valuation and unit pair excludes every assigned tame contact, including all possible W squares. The log cost of the original small pins is O(S): first powers contribute θ(S)=O(S), higher powers at most π(√R)logR=O(√R), and fixed extra moduli contribute O(1). The additional cost by Cauchy–Schwarz is
+
+    Σ_{ℓ≤S}(J_ℓ+1)logℓ
+      ≪ S + √[(ΣM_ℓ) (Σ_{ℓ≤S}logℓ/(ℓ−1))]
+      ≪ S√log S = O(R^{3/4}/(log R)^{3/2}).
+
+The logarithmic prime sum bound follows from partial summation of θ(x)≪x. Thus log N has exactly the order of the main-term density loss allowed by §4.
+
+Keep q with d_i(q)≤R. If d entirely involves primes ≤S, its phase m modulo d equals m0 and all valuations equal the reference. Otherwise there is exactly one prime factor r>S of d to exponent one and d=r k; k divides the original pinned modulus. Every compatible contact now still implies (b'_i)^r≡1 as in §4, since m−m0 is divisible by k. Its parent r independently forbids one residue of m modulo r; there are u_r≪r/log r such residues, and Σ u_r≪R^{3/2}/log R by the original joint bank bound. The good-r sieve is unchanged except that its primes start at S instead of √R. Its mass μ=O(R^{3/4}/(log R)^{3/2}) by the old split. No r>S divides N, so apply the same uniform Bonferroni count to t with total rounding exp(O(R^{3/4}/√log R)) and main size ≥X exp(−O(R^{3/4}/(log R)^{3/2})). For R≤c(log X)^{4/3}(loglog X)^{2/3} this dominates the error with c small enough. Every retained row exactly preserves both profiles, as claimed.
+
+The reference-order pinning is distinct from an assumption of small base order: (e) can be tiny while (d) is arbitrarily large. The proof still does not constrain a prime whose two orders both exceed the stated cutoffs.
