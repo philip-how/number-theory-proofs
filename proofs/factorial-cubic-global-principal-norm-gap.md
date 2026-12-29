@@ -554,3 +554,31 @@ For example, for each fixed \(\varepsilon>0\), the presence of an actual nonempt
 1<V\le F^{1/5-\varepsilon}
 \]
 prevents monogenicity **classically**, without a global subpower squarepart hypothesis. Otherwise \(I=1\) would be deficient and \(G=J^2=F^{o(1)}V^2\le F^{2/5-2\varepsilon+o(1)}\), well within the range of (33), while (35) would tend to infinity. Equivalently, a monogenic actual row is either exterior-squarefree or has \(V\ge F^{1/5-o(1)}\). This strengthens the direct \(F^{1/6-o(1)}\) threshold obtainable from (22) alone. The conclusion is still an obstruction to monogenicity rather than to the repeated prime itself; no infinite monogenic family of these actual reverse cubics is established here.
+
+## 10. A uniform exterior-free construction with a small integer search
+
+The explicit construction of Section 6 can be sharpened uniformly, even for an actual repeated part of power height. Let \(k=\omega(V)\), let \(J_{\rm int}=J/V\), and suppose \(V>1\). Then some integral generator is simultaneously free of all repeated exterior primes in its index and has
+\[
+\boxed{\quad
+ I\ll_c J_{\rm int}\left(V(1+k)^3+\frac{RU(1+k)}{V}+\frac{R}{V^2}\right).
+\quad} \tag{36}
+\]
+This is classical without any assumption on the size of \(V\).
+
+Recall the integer \(r\equiv-c/U\pmod V\) from Section 6; choose it centered so \(|r|\le V/2\). For an integer \(u\), the generator
+\[
+ \psi_u=u\theta+\frac{(\theta-r)(\theta+2r)}{V}
+\]
+is integral and its index is \(J|f(Vu+r)|/V^3\). At each \(q\mid V\), with \(e=v_q(V)\), the Taylor calculation (20) excludes at most two residues of \(u\bmod q\) in order that \(v_q(f(Vu+r))=2e\), equivalently \(v_q(I)=0\). No CRT with a large representative is necessary.
+
+Indeed \(V^2\mid F+c\) and its \(k\) distinct primes are all greater than \(n\), so
+\[
+ (n+1)^{2k}\le V^2\le F+c.
+\]
+By Stirling's bound \(\log(F+c)=n\log n-n+O_c(\log n)\), we have \(2k+1<n\) for sufficiently large \(n\). Among the \(2k+1\) integers \(0,1,\ldots,2k\), each \(q>n\) forbids at most two, and hence the union of all forbidden classes eliminates at most \(2k\) integers. Choose a remaining \(u\). Then \(A=Vu+r\) has \(|A|\le(2k+1/2)V\), and
+\[
+ I=J_{\rm int}|A^3+3cRUA+2c^2R|/V^2
+\]
+gives (36) directly. The irreducible cubic has no rational root, so this index is positive, and the displayed quadratic generator is nonrational (its quadratic coefficient is \(1/V\)).
+
+For example, if \(V=F^{\alpha+o(1)}\) for a fixed \(0<\alpha\le1/6\), then (36) gives a simultaneous exterior-free index at most \(F^{1/3-\alpha+o(1)}\), since \(k=O(n)\) and \(J_{\rm int},R=F^{o(1)}\). Conversely, an exterior-free index \(I\) achieving the minimum satisfies \(G=J^2 I\le F^{1/3+\alpha+o(1)}\), hence the range of Section 9, and (35) bounds it below by \(F^{1/3-5\alpha/3-o(1)}\). Together these are a quantitative bracket on the genuine minimum on these actual intermediate-height repeated profiles; the bounds coincide in exponent when \(\alpha=0\), as in Sections 6–7. They do not exclude an actual singleton or establish monogenicity.
