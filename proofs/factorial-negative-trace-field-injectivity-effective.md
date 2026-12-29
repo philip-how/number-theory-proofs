@@ -102,3 +102,33 @@ For large U, a_0 cannot vanish: a nonzero polynomial in U of degree at most k wi
 But B_k is irrational by (4); it and the rational approximation have bounded degree and absolute logarithmic heights o(log U). The elementary nonzero algebraic-number height bound forces their difference to have absolute value at least U^−o(1), a contradiction. This proves the asserted full field injectivity under the named effective interpretation.
 
 For the cubic r=3, one can take a=2 directly: the single shared-large embedding has nonzero ν_i, and the leading term of Tr(ε₁²ε₂) is ±N₁√N₂, irrational by a shared valuation-one prime. The general argument thus also proves the cubic one-value assertion without a separate square-ratio analysis. The classical bounded field multiplicity result remains independent of this stronger named-input theorem. Neither field-separation statement excludes arbitrary square owners or proves fixed-shift squarefree infinitude.
+
+
+## 6. Alternative conditional proof using the rational abc input
+
+The same one-value conclusion admits a short, independent route through the ordinary rational abc conjecture. This alternative is conditional on that conjecture, or on the ordinary mathematical interpretation of the separately named rational abc theorem in the [comparator-verified Lean results](https://math.mit.edu/~drew/abc-lean/index.html). It does not require the effective Subspace input or any moving-place interpretation. We retain exactly the classical common-field comparability and smooth normalized parameters of Section 1.
+
+Write \(A=(r-1)^{r-1}\), \(B=r^r\). Translating \(Z\) by one identifies \(F_N(Z)\) with \(Y^r-NY-N\). The standard trinomial discriminant identity, equivalently the resultant with its derivative \(rY^{r-1}-N\), gives
+
+\[
+ \operatorname{disc}(F_N)=(-1)^{r(r-1)/2}N^{r-1}(B-AN).
+\]
+
+Since \(r\) is odd, \(N^{r-1}\) is an integer square. For sufficiently large \(N\), \(AN-B>0\). The field discriminant and polynomial discriminant have the same rational square class because their quotient is the square of the power-order index. Therefore two isomorphic fields at normalized values \(N_1,N_2\) have the same positive squarefree part \(D\) of \(AN_i-B\); in particular \(D\mid AN_i-B\) for both \(i\).
+
+Suppose \(N_1\ne N_2\), and put \(N_2/N_1=u/v\) with coprime positive integers \(u,v\). The comparability and normalization hypotheses show \(\log\max(u,v)=o(\log N_1)\): indeed the ratio is a product of the finite fixed constants, a factorial-tail quotient of logarithmic height \(o(n\log n)\) since \(m/n\to1\), and \(C_n/C_m\) of logarithmic height \(o(n\log n)\). Subtracting the two integer multiples gives
+
+\[
+ D\mid v(AN_2-B)-u(AN_1-B)=B(u-v)\ne0.
+\]
+
+Consequently \(D=N_1^{o(1)}\). On the other hand, each \(N_1\) is \(n\)-smooth outside a fixed finite prime support, so \(\operatorname{rad}(N_1)\le \exp(O(n))=N_1^{o(1)}\). As \(AN_1-B=D w^2\) for a positive integer \(w\),
+
+\[
+ \operatorname{rad}(AN_1-B)\le D w
+ \le \sqrt{D(AN_1-B)}=N_1^{1/2+o(1)}.
+\]
+
+Apply ordinary rational abc with any fixed \(0<\eta<1\) to the positive relation \((AN_1-B)+B=AN_1\) after division by the common gcd, which is bounded by the fixed integer \(B\). The radical of the reduced triple is at most \(\operatorname{rad}(AB)\operatorname{rad}(N_1)\operatorname{rad}(AN_1-B)=N_1^{1/2+o(1)}\). The inequality \(N_1\ll_{r,\eta} N_1^{(1+\eta)/2+o(1)}\) is impossible for large \(N_1\).
+
+Thus the named rational abc interpretation alone also implies the conditional negative-field injectivity theorem. The original effective Subspace proof is independent of this alternative. The elementary common-field discriminant divisibility is unconditional; the final squarefree-kernel bound is not. It does not prove that \(AN-B\), or the original shifted factorial, is itself squarefree.
