@@ -101,3 +101,27 @@ For a compatible donor pair d_i,d_j, apply this bound to d=lcm(d_i,d_j), which i
 Set m equal to the lcm of all retained odd ranks in both colors; m is odd and common-safe. Since ranks divide p−1<2X and are X^θ-smooth, log m≤π(X^θ)log(2X)≪X^θ; no selected prime p≥X divides m. Set v=e_hi−1 (e_hi≥1) and n=2^v m. For upper-color p, n is an odd multiple of its half-order, so p occurs in 2^n+1 with valuation exactly one by LTE and ordinary depth. For lower-color p, n is a multiple of its full order and p occurs in 2^n−1 with valuation exactly one. The common safety gate forbids every ordinary squared prime q in either sign with d(q)>1, because an ordinary square requires qd(q)|m and its respective color e(q) is ≤v for minus and exactly v+1 for plus. Seed primes q with d(q)=1 and e(q)≤4 are exactly 3,5,17,257; they are ordinary, and their actual signed valuation, when present, is 1+v_q(m)≤7 by LTE. Pass to a subsequence on which their four valuation coordinates are fixed, and hence the full stripped factors A_+,A_- are fixed. All selected donor primes exceed X and are not stripped.
 
 Choose δ=(1/θ−1)/2, then each sign has ≫(log n)^(1+δ) exact-once ordinary primes, since θ(1+δ)<1. The exponents are unbounded because selected p≥X→∞. This proves the theorem. Intrinsic Wieferich square owners whose odd ranks divide m are not controlled by the condition qd(q)∤m, so no full squarefree claim is made.
+
+## 4. Simultaneously exclude the two known Wieferich primes
+
+The same two-sign theorem can impose 91∤m and 1755∤m. Indeed ord_1093(2)=4·91 and ord_3511(2)=1755, so these restrictions eliminate both actual known Wieferich prime divisibilities in either sign. (Both order calculations can be certified by modular exponentiation at the stated order and all its prime-divisor quotients.)
+
+For this purpose demand 91∤d and 1755∤d in the common safety set of section 1. Although the surplus is now smaller, it remains strictly positive. Here are conservative rational constants sufficient to check this.
+
+The sum of the nonseed forbidden probabilities is strictly less than .164772632568+.020105<.184878 by the exact finite certificate and tail above. The maximum is at most π²/(8·21)<.05875. The tail inequality <.020105 follows already on substituting the elementary rational bounds π<355/113, sqrt2<1.414214, sqrt8<2.828428, sqrt(300000)>547.7225, 1−1/sqrt2>.2928932, log(300000)>12.61153 in its displayed expression. The square-root inequalities follow by squaring; the logarithmic one follows, for example, by summing the positive series log y=2 Σ_{j≥0}((y−1)/(y+1))^(2j+1)/(2j+1) for y=2 and y=300000/2^18, with the first 20 terms of each. Then positive association and the same log inequality give product safety probability at least exp(−x), where
+
+    x=.184878 + (.05875·.184878)/(2·.94125).
+
+The first six terms Σ_{j=0}^5 (−x)^j/j! give a strict lower bound >.82642356>.82642 by exact rational arithmetic. Subtract the four seed-cap loss <.000528 and the two extra rank-gate losses, which by the odd-coordinate law are at most
+
+    (7/48)(13/168) + (1/24)(5/24)(13/168) <.011957.
+
+Here 91=7·13, 1755=3^3·5·13, so all valuations in these gates are explicit. The narrowed common safety probability is therefore S'>.82642−.000528−.011957=.813935. In particular
+
+    .4745−1+(31/48)·.813935 > .0001663 > 0.
+
+The selected dyadic colors still have weights 47/48 and maximum 1/3 independently of these odd-coordinate gates. All finite-density limits hold unchanged, as the extra gates are fixed order divisibilities. Thus the surplus proof in section 2 works with this narrowed safety set: choose θ even closer to 1 and C larger as necessary to absorb the two fixed deletions in the smaller but strictly positive surplus.
+
+Include the two extra gates among the *finite* capped-coordinate conditions when partitioning into matching cells. The matching-cell probability and tail proof is unchanged: the only extra caps are on the finite coordinates 3,5,7,13. When extracting a good color pair from the positive mass of compatible cross pairs, also fix one matching cell with positive pair mass (there are finitely many choices), and discard donors outside that cell. For any collection of ranks within that same matching cell, including an arbitrary number of retained ranks, their lcm has the same capped valuations as those ranks. It consequently obeys both finite Wieferich gates, not merely pairwise compatibility. Apply the geometric-cap selection to these two banks within that cell. It still enforces all ordinary-square conditions globally and gives the same superlogarithmic exact-once factor count for each sign.
+
+Therefore the theorem simultaneously removes both known Wieferich primes in addition to every ordinary square in the fixed-seed-stripped rows. By the named [PrimeGrid completion report, message 158973, 29 December 2022](https://www.primegrid.com/forum_thread.php?id=10037&nowrap=true), which reports no other base-2 Wieferich primes below 2^64, these stripped rows may be taken to have **no squared prime factor below 2^64 in either sign**. The exhaustive coverage is an explicitly named computational input, not independently rerun here. Unknown higher Wieferich owners remain unrestricted, so even this two-sign result does not prove full squarefreeness of either fixed shifted-power family.
