@@ -25,3 +25,23 @@ Restrict m to [1,X], so t runs through an interval of Y integers, Y≥X/N−1. F
 Every surviving row has no contact under a good r, and precisely the reference valuations under all other d_i(q)≤R. Primes outside the joint bank cannot contact. This completes proof. For a shift whose reference is not squarefree, merely preserves its low-order profile; the theorem never asserts fixed-shift squarefree infinitude. Finite exceptional primes dividing a_i b_i can be handled separately by fixed congruences when relevant; they are excluded from the statement.
 
 The key new step versus full lcm pinning is the O(R^{3/2}) logarithmic joint bank from two-dimensional pigeonholing, adaptive bad-prime pinning, and short Bonferroni at density mass μ=O(R^{3/4}/log R), permitting the superlogarithmic order limit. This is distinct from the previous plus3 cubic graph proof that forces noncube companions at ordinary-low-rank-screened rows and uses a full lcm. It is a genuine actual-row result for all low-order contact depths, not a complete squarefree claim.
+## 4. Sharper reference-ratio sieve: a logarithmic improvement
+
+In fact the theorem holds with the stronger uniform bounds
+
+    R ≤ c (log X)^{4/3}(log log X)^{2/3},
+    number of retained rows ≥ X exp(−C R^{3/4}/√log R).
+
+Keep the joint-bank bound in §1, but take B=√R instead of R^{3/4}. Since a large prime factor r is strictly greater than B, a d≤R still has at most one such prime, to depth one. Pin all small prime-power coordinates to m0, including the fixed M and reference-depth moduli as before. Now log N ≪ √R by the Chebyshev prime-count bound π(B) log R ≪ B. No congested large prime need be pinned, as follows.
+
+For every compatible q whose d_i(q)=rk has large parent r, if it contacts any m in the small-coordinate pinned domain then m−m0 is divisible by k. The equation a_i^m=b_i modulo q implies
+
+    (b_i/a_i^{m0})^r = a_i^{r(m−m0)} = 1 modulo q,
+
+because rk divides r(m−m0). The fixed rational number b_i/a_i^{m0} is not ±1, by multiplicative independence. Thus q divides the nonzero numerator of its r-th power minus 1, with logarithmic height O_i(r). Also q≥r+1. The number of such compatible q with this parent, summed over the fixed list, is O(r/log r). Consequently its union of forbidden residues satisfies u_r/r≪1/log r<1/2 uniformly for r>B and sufficiently large R. All these primes can be treated as good in §3 without any bad pinning. Reference primes themselves have bounded fixed d and hence no large parent for large R.
+
+The old overall count K=Σu_r≪R^{3/2}/log R remains valid from §1. Split the mass μ=Σu_r/r at T=R^{3/4}√log R. For B<r≤T, the per-parent bound and Chebyshev prime counting give Σu_r/r ≪ π(T)/log B ≪ T/(log R)^2. For r>T use Σu_r/r≤K/T. Hence
+
+    μ ≪ R^{3/4}/(log R)^{3/2}.
+
+Take the same odd Bonferroni cutoff J=O(1+μ) as in §3; its rounding error is bounded by exp(O((1+μ)log R))=exp(O(R^{3/4}/√log R)). The progression cost √R and the sieve-density loss 2μ are both smaller than R^{3/4}/√log R. Choosing c sufficiently small in the strengthened range makes the error negligible compared with the retained main term, exactly as in §3, since the monotone function R^{3/4}/√log R is O(c^{3/4} log X) at the upper endpoint. This establishes the claimed improvement. In particular one obtains X^{1−o(1)} simultaneous exact-profile rows whenever R^{3/4}/√log R=o(log X), with contact-prime heights unrestricted. The cutoff is on multiplicative order, not on p; the high-order square owners remain uncontrolled.
