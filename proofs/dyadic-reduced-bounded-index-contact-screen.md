@@ -1027,3 +1027,32 @@ On the denser profile anchor F=H0 of §12.2, for the plus sign the stronger shor
 For each such actual prime the projected period v is coprime to the good sieve primes, so the actual AP upper count (53) holds with this v. The reciprocal-period mass of the enlarged candidate bank is bounded by (C/c)+o(1), exactly as above; the endpoint Z instead of N has no effect on the leading constants. Its cardinality is O(Z/log Z): for each pair k,u and j=ku, p≤j Z+1 and the uniform splitting upper count using the mixed field of degree ≫φ(j)kj gives O(Z/[log Z φ(j)k]). The infinite numerical sum of 1/[φ(ku)k] over the allowed families converges by the same argument as (40). Thus total additive rounding is O(N(log N)^(-δ) E)=o(Y P). The strict numerical gap with (53) and the first-lift o(1) main yields the same N(log N)^(-o(1)) actual survivor rows with the preserved low-order profile and first-lift restrictions. The quantified actual long-window density-zero intersections of §12.3 are still available.
 
 We have stated this denser mixed enlargement for the single plus sign, so the displayed Bonferroni gap with the chosen constants is strict. The simultaneous deterministic variant above has its own valid constants but no additional denser simultaneous mixed claim is made here. In all these replacements the full actual order drop may have arbitrary rough prime factors. This removes a real nonreduced sector rather than just changing a notation for the earlier drop bound. Native owners whose base small part does not satisfy (55), whose pseudo-drop is outside the bank, or whose index and period are uncontrolled remain possible.
+
+
+### 12.5 Long base-period consequences with no cutoff on the target index
+
+The unanchored density-one conclusions of §9 admit a stronger index assumption: it is enough to impose the local cutoff on the BASE residual index
+
+    k=(p−1)/d ≤ eta log p/loglog p,
+
+rather than on q=kh. The two conclusions (26)–(27), their quantitative counting versions, and all their parameter ranges remain valid with k in place of q in the prime-sector conditions (25) and (27). There is no longer a restriction on q; h and q can be arbitrarily large.
+
+Indeed at any genuine contact between a,b, both a and b belong to the cyclic subgroup of order d and therefore both are k-th powers modulo p. Hence p splits completely in the candidate field
+
+    L_k=Q(ζ_k,a^(1/k),b^(1/k)),
+
+of degree ≫φ(k)k² for fixed independent rational a,b. This is the special case h=1 of the degree argument (28), used as a candidate-field estimate only; it imposes no order equality for b. The uniform splitting upper bound (29) applies to this field for the local k cutoff. For each index k, primes with d≤D have p≤kD+1, so their count by the same endpoint argument of §9.2 is O(D/[log D · φ(k)k]). Also their weighted reciprocal BASE-period mass on x≤p<2x is O(1/[log x · φ(k)k]), since 1/d=k/(p−1). Summing over k≥K uses Σ_{k≥K}1/(φ(k)k)≪_ε K^(−1+ε), with no multiplicity of h necessary. These are exactly the upper bounds of §9 with the unrestricted target-index divisor sum replaced by this smaller numerical sum over k. The proof of (31)–(35), including the growing local lower cutoff k≥(loglog p)^B in the longer version, applies unchanged. In particular all actual tame contacts in the asserted near-long or singleton windows are excluded on those ordinary density-one rows, regardless of their target order drop.
+
+There is also a useful consequence on the SAME denser profile rows of §12.2 or §12.4. There the pin modulus F=H0 satisfies F≤L^(o(1)), since log H0≪U^(3/4)/(log U)^(3/2)=o(log L) in the stated U range (this is the pinned-modulus bound of §4 of the linked low-order profile theorem). At an actual compatible contact let
+
+    g=gcd(d,F),    s=d/g,    j=k g=(p−1)/s.
+
+Fix 0<β,δ<1. Any actual contact with growing local compressed index j≤eta log p/loglog p and compressed period
+
+    N exp(−L^β) ≤ s ≤ N L^(1−δ)
+
+also satisfies k≤eta log p/loglog p and
+
+    N exp(−L^β) ≤ d ≤ N L^(1−δ/2)
+
+for sufficiently large N, because d=g s and 1≤g≤F≤L^(δ/2). The strengthened base-index density-one bound just proved therefore excludes such contacts off an exceptional set of O(N L^(−κ)) ordinary rows, for a fixed κ>0 (the quantitative estimate in §9.3 with the indicated endpoints). The denser profile survivor set is N L^(−o(1)), so deletion of these ordinary exceptional rows preserves its cardinality conclusion. This adds an unrestricted-drop near-long **compressed-period** exclusion on the same denser progression, with no dependence on how many prime factors lie in d's small part or in the actual h. The higher-index and much longer singleton sectors still remain.
