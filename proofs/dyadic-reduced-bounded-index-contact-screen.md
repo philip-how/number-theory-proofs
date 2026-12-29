@@ -184,3 +184,111 @@ without the smoothness requirement, or at least
     (1−log(1/β)−0.17/c−o(1))R
 
 with (3). These factors are positive. All these are actual finite row counts with their rounding controlled, so the rows satisfy (1)–(2) genuinely. In particular, the proof goes beyond a Haar avoidance statement. However long or high-index reduced owners and nonreduced native plateaus still remain, and the result is not a solution of the fixed-shift squarefree problem.
+
+
+## 6. A growing nonreduced powerful-drop bank (choose reference row 7)
+
+The reduced result admits a broader actual-contact extension by changing the squarefree reference to 2²+3=7, so b=−3/4 has square class −3. This matters for the odd-index local constraints. The following two families of genuine order drops can be excluded in full through slowly growing cutoffs:
+
+* **Power-of-two drops:** h=2^j with j≥0, for every 0.64<c<1.
+* **Powerful odd-part drops:** h=2^j u, with 3∤u, u odd, and every prime factor of u having exponent at least two (including u=1), for every 0.75<c<1.
+
+In either case there exists an integer cutoff K(N)→∞ such that on ≫Mρ_T actual rough squarefree multiplier rows n=2+Hm, with H,T as in §1 but M=floor((N−2)/H), **no actual prime contact at any positive depth** has simultaneously
+
+    h in the indicated family, h≤K(N), k≤K(N), τ≤Q_*,
+
+where τ=ord_p(−3/4), d=ord_p(2), h=d/τ, k=(p−1)/d are defined relative to the new seed. Here Q_* is recomputed from M as in §1. All short first-lift and optional finite first-lift bank exclusions of §1 remain available. The optional smoothness condition (3) is replaced by 1−log(1/β)>C/c, with C=0.64 or 0.75 respectively. These are separate actual survivor families, not simultaneous claims about the survivors for the earlier reference seed.
+
+### 6.1 Fixed mixed drop and index: arithmetic and compatibility
+
+Fix integers h,k in advance, h in one of the two indicated families. At an actual contact we have gcd(d,Hm)=h from the tame phase as before. For T sufficiently large compared to this fixed h, H contains all prime-power factors of h and, at each ℓ|h, contains one higher power than that in h. At every other prime ℓ≤T it contains at least ℓ. The equality of gcd's on rough m therefore forces
+
+    d=hτ,    τ T-rough,    gcd(d,H)=h.
+
+In particular τ is coprime to h. The case τ=1 entails p|(−3)−4=−7 and only the reference prime 7; it cannot be in this family of drops on our rows. Indeed ord_7(2)=3, so τ=1 entails h=3, excluded by hypothesis. Thus τ>T. The actual compressed tame period on m is τ and every such prime contributes at most one residue class modulo τ.
+
+Put q=kh, so p=qτ+1. Both 2 and b are respectively k-th and q-th powers modulo p. Since τ is odd, b is a quadratic residue, and because b=−3/4 this means −3 is a quadratic residue. Hence p≡1 mod3; as τ is T-rough we have 3|q. Since 3∤h, this forces 3|k.
+
+Since p−1 is even and τ odd, q must be even. Write e=v_2(k), j=v_2(h).
+
+* If e≥1, 2 is a quadratic residue. Thus p≡±1 mod8, so e+j≠2 (the case e+j=2 forces p≡5 mod8). We have 6|q.
+* If e=0, then q even forces j≥1, and 2 has order d=hτ whose 2-primary part is the full 2-primary part of p−1. Therefore 2 is a quadratic NONresidue. If j≥3 then p≡1 mod8, contradicting this. Hence j∈{1,2}. Again 6|q.
+
+For any fixed such pair put C_q=Q(ζ_q) and
+
+    L_{k,h}=C_q(2^(1/k), b^(1/q)).
+
+This is Galois over Q and admits the Kummer description using the two q-th roots of 2^h and b over C_q. The kernel now lies on (Z/kZ)×(Z/qZ). If 2^(h u) b^v is a q-th power in C_q, its positive absolute-value q-th root lies in the abelian field Q(ζ_{2q}), so its degree over Q is at most two by the same argument as §3. Rational norm valuations at 2 and 3 give
+
+    q | D(h u−2v),   q | D v,    D≤2.
+
+It follows that k|2u and q|2v. The only candidate nontrivial kernel classes are therefore the available half-exponents in each factor, and their membership again tests the corresponding square roots in C_q. The relevant square classes are 2, −3 and −6.
+
+When k is even and v_2(q)=1, only the class −3 is present (3|q but 8∤q), so the kernel has size two. When k is even and v_2(q)≥3 all three classes are present, giving size four. In the odd k case only the second factor's half-exponent is available, and its square class −3 is present, giving size two. Thus
+
+    κ_{k,h}= 2 if k even and e+j=1,
+             4 if k even and e+j≥3,
+             2 if k odd and j∈{1,2},
+
+and
+
+    [L_{k,h}:Q] = φ(q) kq / κ_{k,h}.
+
+The prime p belongs to the fixed Chebotarev set of primes splitting in L_{k,h} and not splitting in any L_{k,h}Q(ζ_{qℓ}) for ℓ|q. The same prime-degree cyclotomic extension argument of §2 applies verbatim to q in place of k. Its density is bounded by δ_{k,h}≤φ(q)/(q[L_{k,h}:Q]), and therefore
+
+    q δ_{k,h} ≤ κ_{k,h}/(k² h).                      (11)
+
+All these fields are ramified only at primes dividing 6q, and 6|q in every admissible case. The additional sieve moduli consisting of primes not dividing q are therefore coprime to the field discriminant.
+
+For each fixed pair (h,k), apply the precise argument of §4 with q=kh in place of k, the new fixed Chebotarev field, and τ in place of d. The low range two-form sieve uses τ and qτ+1. At the large-prime range (8) the local removal remains 1/(ℓ−1) at ℓ∤q, and the same Mertens constant holds. We obtain
+
+    limsup_{N→∞} Σ_{1<τ≤N, τ T-rough,
+           p=qτ+1 of the stated Chebotarev class} 1/τ
+      ≤ [2 exp(−γ_E) C_2 / c] · (κ_{k,h}/(k²h))
+                       ∏_{ℓ|q,ℓ>2}(ℓ−1)/(ℓ−2).    (12)
+
+This upper bound deliberately does not assume the prime has a contact at any row. We also do not impose its exact multiplicative orders beyond the necessary Kummer and rough conditions used here. The actual contact bank is a subset.
+
+### 6.2 Uniform numerical majorant over the mixed families
+
+First sum the right side of (12) over any finite selection of admissible h,k. The infinite numerical Euler sum below bounds every such finite sum.
+
+For h a power of two, the local combined factor at 2 is
+
+    Σ_{e≥1,j≥0,e+j≠2} κ_{k,h} 2^(−2e−j)
+       + Σ_{j=1,2} 2 · 2^(−j)
+      = 17/12 + 3/2 = 35/12.
+
+In the first sum, e+j=1 contributes 1/2, while e+j≥3 contributes 4(2/3−1/4−1/8−1/16)=11/12. The second sum corresponds to odd k. At 3, 3|k and 3∤h, and the factor is 2 Σ_{v≥1}3^(−2v)=1/4. At every prime ℓ≥5, h has exponent zero and the factor is
+
+    1 + 1/((ℓ−2)(ℓ+1)).
+
+Thus the infinite majorant excluding the common factor 2 exp(−γ_E) C_2/c is
+
+    (35/48) P,
+    P=∏_{ℓ≥5}(1+1/((ℓ−2)(ℓ+1))).
+
+For a rigorous convenient numerical bound, C_2 is at most its product over primes 3≤ℓ≤31, which is less than 0.665; exp(−γ_E)<0.57. The log of P is bounded by the sum of 1/((ℓ−2)(ℓ+1)) over primes 5≤ℓ≤31, plus the sum over all integers m≥32 of the same summand. The latter is (1/3)(1/30+1/31+1/32); the total is less than 0.14. Hence P<1.151. It follows that the right-hand constant summed through any finite pair box is strictly below
+
+    2·0.57·0.665·(35/48)·1.151 / c < 0.64/c.
+
+Now allow an odd powerful part u in h, still with 3∤h. The factors at 2 and 3 remain unchanged. At each prime ℓ≥5, its exponent in h is in {0,2,3,...}, whereas the exponent in k is any nonnegative integer. For a nontrivial combined exponent, there is the additional factor (ℓ−1)/(ℓ−2) from the rough sieve. The local sum is therefore
+
+    1 + [(ℓ−1)/(ℓ−2)] [(1+1/(ℓ(ℓ−1)))/(1−ℓ^(−2))−1]
+      = 1 + (2ℓ−1)/((ℓ−2)(ℓ²−1)).
+
+Write P' for the product of these factors over primes ℓ≥5. For a numerical upper bound, the sum of the positive added terms at primes 5≤ℓ≤31 is less than 0.235. The tail is at most the sum over all integers m≥32 of 2/((m−2)(m−1)), which telescopes to 2/30. This follows from (2ℓ−1)/(ℓ+1)<2. Thus log P'<0.235+2/30 and P'<1.352. Consequently the corresponding summed constant is at most
+
+    2·0.57·0.665·(35/48)·1.352 / c < 0.75/c.
+
+Both products converge absolutely. The finite numerical inequalities here involve only the primes 3,5,7,11,13,17,19,23,29,31 and simple integer telescoping tails. These are bounds on numerical Euler sums, not arithmetic assumptions about growing fields.
+
+### 6.3 Diagonalization and actual multiplier rounding
+
+For every fixed finite cutoff K, sum (12) over all h,k≤K with h in the chosen family. The preceding strict bound is uniform in this fixed finite cutoff. By diagonal selection exactly as in §4, choose an integer K(N)→∞ sufficiently slowly so that the entire candidate bank through τ≤N and h,k≤K(N) has reciprocal target-order mass ≤C/c, with C=0.64 or 0.75. The threshold for a given K also guarantees T≥kh and T≥ℓ^(v_ℓ(h)+1) for every prime factor ℓ of every h≤K. This preserves the compatibility and valuation arguments for every pair in the chosen finite box; we assert no uniform prime field theorem in the growing box.
+
+For an actual contact in this chosen bank, its compressed tame period is τ and τ is T-rough, so the number of rough hits is at most R/τ+O(E_T). On the part with τ≤Q_*, the error is uniformly o(R/τ). Thus total coverage by the actual bank is at most (C/c+o(1))R, with no count assumption, and the result excludes every contact in that bank at every positive depth.
+
+The first-lift argument of §5 is unchanged with n0=2 and b=−3/4: the squarefree reference is 7, small p≤T are frozen through their first lift by pd|H, and the compatible first-lift main is still bounded by 1/(pφ(τ)). Its convergence proof only needs b a fixed rational not ±1, which holds here. The squarefree and optional smooth rough multiplier counts are identical. After subtraction the surviving positive fractions are 1−C/c−o(1), or 1−log(1/β)−C/c−o(1) under the displayed smoothness condition, proving all claims.
+
+In particular the power-of-two and powerful odd-part drop families now include nonreduced native plateau owners as well as ordinary prime factors, at arbitrary depth. The unrestricted order-drop case and high-index or very long-period reduced owners remain uncontrolled; even this broader mixed screen is not a fixed-shift squarefree-infinitude proof.
