@@ -137,3 +137,7 @@ This follows by Legendre, and the sum of the prime logs is at most the log of th
     M_{3,2}(N)≥(1/3)(1−γ−δ)nlog n+o(nlog n).
 
 Also m(N)=O(n) and log N~nlog n. The leading constants exceed 1/4 and 1/6 respectively. This proves the sharpened elementary criterion for moving normalizations, including every C≤exp(n^γ), γ<1/2. The statement concerns an actual normalized factorial cubic unit, not density or infinitude of squarefree shifted factorials.
+
+### Isomorphism separation
+
+For any two positive integers N_1,N_2 each satisfying either the sufficient criterion (1) or (2), their trace-three cubic fields are isomorphic if and only if N_1=N_2. Indeed the unique real embedding canonically distinguishes the fundamental positive unit of real value less than one. A field isomorphism preserves that unit and hence its minimal polynomial, whose linear coefficient is N+3. The converse is immediate. Thus in the fixed normalized factorial families the fields from a fixed finite menu of positive shifts are distinct for every sufficiently large pair (n,c); if n differs from m, the factorial ratio eventually exceeds the ratio of any two shifts in the menu, and if n=m the normalized values distinguish c. The same injectivity holds uniformly for moving C<n with C|n!: when m>n the factorial ratio m!/n!≥m>C_m/C_n, while at equal indices the divisor is recovered from N. For the larger moving range above, the precise invariant is the normalized factorial n!/C, rather than the two labels separately. This separates fields, not squarefree kernels of the shifted factorials.
