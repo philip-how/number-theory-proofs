@@ -185,3 +185,114 @@ The test generator \(w\) in (1) supplies the upper bound. If a smaller index wer
 Notice the contrasting statement that the gcd of **all** power-basis indices of these conductor cubics is one, without any named input, repeated-part cutoff, or large-index bound. The test indices in (1) have gcd exactly \(z\). The simultaneous \(p\)-index-free generator of Section 5 was constructed by exact local CRT, and its index is coprime to \(z\) before any analytic estimate. Therefore the gcd over all indices is one (if \(z=1\), the two test indices alone suffice). This demonstrates an exact distinction between an arbitrarily large minimum index and the absence of common index divisors, rather than a local obstruction to monogenicity.
 
 The minimum index formula strengthens the monogenicity characterization: for example on every sufficiently late squarefree \(u=0\) row the minimum index is exactly 2, unconditionally. On the other two residue classes a squarefree row has an explicit monogenic generator \(6/\theta\), while a nonsquarefree row of the indicated repeated-part size has minimum index exactly \(z>1\). This remains a structure theorem on actual rows and gives no infinite monogenicity or squarefree-infinitude result.
+
+
+## 8. Classical half-exponent coefficient spectrum and stronger actual singleton cutoff
+
+This is a transfer of the complex-unit phase descent developed in the companion positive factorial reverse cubic argument. Unlike the named-input conclusions, it requires only the classical complex linear-forms-in-logarithms theorem, and then uses the actual owner congruence in this particular dyadic family.
+
+For every fixed \(\delta>0\), on all sufficiently late rows, suppose \(AB(UA+B)\ne0\) in (2) and
+\[
+                  G=J^2I\le F^{1/2-\delta}.
+\]
+Then
+\[
+ \boxed{\quad |B|\ll\sqrt{G/U},\qquad |A|\ll G/(U B^2),
+ \qquad G=(1+o(1))c_0U|A|B^2.\quad}                         \tag{10}
+\]
+All errors are uniform in the actual owner heights, \(z\), and coefficient triples satisfying the displayed hypotheses.
+
+For a self-contained transfer, write the real root as \(\theta_1\) and the complex roots as \(\theta_2=-\theta_1/2+i\ell\), \(\theta_3=\overline{\theta_2}\), where \(\ell^2=c_0 U+3\theta_1^2/4\). We have \(|\theta_1+1/U|\ll U^{-4}\), and for the real value of \(\alpha=A-B\theta\),
+\[
+ |\alpha_1|\le G/(c_0 U|B|^2).
+\]
+If the last bound is at least \(1/2\), then \(|B|\ll\sqrt{G/U}=o(U)\) and \(|A|\ll G/(UB^2)\). The \(A^3\) and \(c_0B^3\) terms of the binary form are respectively smaller by factors \(O(G^2/U^3)=o(1)\) and \(O(|B|/U)=o(1)\) than \(c_0U|A|B^2\). This proves (10) in that case. Otherwise \(|A|\ge1\) gives \(|B|\gg U\). The nonzero integer \(UA+B\) satisfies
+\[
+  0<|UA+B|\ll |B|/U^3+G/B^2.
+\]
+Here \(G/B^2=o(1)\) because \(G\le F^{1/2-\delta}\asymp U^{3/2-3\delta}\), so \(|B|\gg U^3\). We exclude this alternative.
+
+The explicit unit \(\varepsilon=1+U\theta\) satisfies the monic polynomial \((X-1)^3+c_0 U^3X\), has norm one, and belongs together with its inverse to \(\mathbb Z[\theta]\). (Fundamentalness is unnecessary for the ensuing balancing.) Write \(E=1/\varepsilon_1\asymp F\), with \(0<\varepsilon_1<1\), so
+\[
+ \varepsilon_2=(3-\varepsilon_1)/2+iU\ell,\quad
+ |\varepsilon_2|=E^{1/2},\quad
+ \arg\varepsilon_2=\pi/2-\lambda,\quad
+ \lambda=\arctan((3-\varepsilon_1)/(2U\ell))\asymp F^{-1/2}.
+\]
+Choose an integer \(j\) so that \(\alpha=\beta\varepsilon^j\), \(\beta\in\mathbb Z[\theta]\), and \(|\beta_1|\in[G^{1/3}E^{-2/3},G^{1/3}E^{1/3})\), by scaling the real absolute value by integral powers of \(E\). The norm identity gives
+\[
+ G^{1/3}E^{-1/6}<|\beta_2|\le G^{1/3}E^{1/3},\qquad
+ \operatorname{house}(\beta)\ll F^{1/2-\delta/3}.
+\]
+In the putative large-\(B\) case, \(|\alpha_2|\asymp |B|\ell\gg F^{7/6}\), and therefore \(j\ge2\) and \(\log|B|=(j/2)\log E+O(\log F)\).
+
+Put \(v=(\beta_2/\beta_3)/((\theta_1-\theta_2)/(\theta_1-\theta_3))\), \(w_0=\varepsilon_2/\varepsilon_3\). They have unit complex absolute values, degree at most six and logarithmic heights \(O(\log F)\) by the bounds just proved. The identity
+\[
+ 0<|vw_0^j-1|
+   =\left|\frac{(A/B-\theta_2)(\theta_1-\theta_3)}
+                 {(A/B-\theta_3)(\theta_1-\theta_2)}-1\right|
+   \ll |A/B-\theta_1|/\ell \ll F^{O(1)}|B|^{-3}
+\]
+follows by cross multiplication, with strict positivity since \(\theta_1\) is irrational. Choosing principal logarithms and subtracting the appropriate integral multiple of \(2\pi i\), the [classical complex Baker–Wüstholz theorem](https://doi.org/10.1515/crll.1993.442.19) on the resulting nonzero linear form in logs of \(v,w_0,-1\) gives a lower bound \(-C(\log F)^2\log(j+2)\) for its logarithmic absolute value, while the preceding upper bound gives \(-(3j/2)\log E+O(\log F)\). Thus
+\[
+                    j\ll \log F\log(2\log F).
+\]
+The coefficient of \(-1\) in that logarithmic form is \(O(j+1)\), since the principal arguments are bounded; zero logarithms, if any, can simply be omitted.
+
+We have \(1+UA/B=\varepsilon_1+U(A/B-\theta_1)=O(F^{-1})\), because \(|B|\gg U^3\). Hence \(\alpha_2/(-B\varepsilon_2/U)=1+O(F^{-3/2})\), and
+\[
+         \arg\beta_2\equiv (1-j)(\pi/2-\lambda)+O(F^{-3/2})
+                          \pmod\pi .                       \tag{11}
+\]
+Write \(\beta=a+b\theta+d\theta^2\) in \(\mathbb Z[\theta]\), with \(a,b,d\) rational integers. Interpolation using root separations comparable to \(\ell\asymp F^{1/6}\) yields \(|b|\ll F^{1/3-\delta/3}, |d|\ll F^{1/6-\delta/3}\). Exactly,
+\[
+ \operatorname{Re}\beta_2=a-c_0Ud-(b\theta_1+d\theta_1^2)/2,
+ \qquad \operatorname{Im}\beta_2=\ell(b-d\theta_1).
+\]
+If \(j\) is even, (11) and the house bound give \(|\operatorname{Re}\beta_2|\ll F^{1/2-\delta/3}(j+1)\lambda=o(1)\). The residual bracket is \(o(1)\) too, so \(a=c_0Ud\), and \(\beta=b\theta-c_0d/\theta\). If \(b\ne0\), the factor \(1-c_0d/(b\theta_2^2)\) correcting \(b\theta_2\) has deviation from 1 of magnitude \(O(|d|/(U|b|))=o(1)\), and imaginary part \(O(|d|/(U|b|)\cdot|\theta_1|/\ell)=o(\lambda)\). Thus its argument is \(o(\lambda)\). But \(\arg\theta_2=\pi/2-\lambda/3+o(\lambda)\), using \(U|\theta_1|=1-\varepsilon_1\), so (11) would force \(j=2/3+o(1)\). If \(b=0\), then \(d\ne0\) and its reciprocal-root argument would force \(j=4/3+o(1)\). The comparisons are modulo \(\pi\), with \(j\lambda=o(1)\); the small errors do not create ambiguity. Both are impossible.
+
+If \(j\) is odd, (11) gives \(|\operatorname{Im}\beta_2|=o(1)\), so \(b=0\). If \(d=0\), the real \(\beta_2\) would force \(j=1+o(1)\), impossible. Writing \(K_0=a-c_0Ud\), we also have \(K_0\ne0\): otherwise \(\beta=-c_0d/\theta\) has argument near \(\pi/2\) modulo \(\pi\), not zero. Then \(\operatorname{Re}\beta_2=K_0-d\theta_1^2/2\) has the sign of \(K_0\), and \(\operatorname{Im}\beta_2=-d\theta_1\ell\) has the sign of \(d\). Since odd \(j\ge3\), the tangent in (11) is positive and \(O((j+1)\lambda)\), forcing \(d\) and \(K_0\) to have the same sign and
+\[
+ |K_0|\gg |d|\,|\theta_1|\ell/((j+1)\lambda)
+          \asymp U |d|/(j+1).
+\]
+In the real embedding this common sign implies
+\(|\beta_1|=|K_0+c_0Ud+d\theta_1^2|\ge c_0 U |d|\); the complex absolute value is \(\gg |K_0|\). Hence \(G=|N\beta|\gg U^3 |d|^3/(j+1)^2\ge F^{1-o(1)}\), a contradiction. This finishes the classical proof of (10).
+
+### Actual owner application: stronger height cutoffs
+
+Let \(p\mid z\), \(e=v_p(z)\), \(h=v_p(N)\ge2e\). The local double-root center is the rational
+\[
+ r_0=-3/(2U),\qquad f(-2r_0)=9N/U^3,\qquad
+ r_0^3=-27/(8U^3)\equiv c_0/2\pmod{p^h}.
+\]
+The congruence follows from \(8U^3(c_0/2)=4c_0U^3=9F\), so \(8U^3(r_0^3-c_0/2)=-9N\). The simple root \(\theta_s\) has \(p\)-unit derivative at \(-2r_0=3/U\), whence \(\theta_s\equiv3/U\bmod p^h\) by Hensel's lemma. Thus the quadratic mean is congruent to \(r_0\) modulo \(p^h\), and its two roots are congruent to that mean modulo \(p^e\) from their difference valuation \(h/2\ge e\).
+
+For any integral \(\psi=(C+A\theta+B\theta^2)/J\), compare a simple-root and double-root conjugate as in Section 2. Integrality of the values and the unit first difference force \(A-B\theta_l\) divisible by \(p^e\), for the remaining double-root image \(\theta_l\). Hence \(A-Br_0\equiv0\bmod p^e\) and
+\[
+                         p^e\mid A^3-(c_0/2) B^3.           \tag{12}
+\]
+If \(v_p(I)<e\), Section 2 gives \(AB(UA+B)\ne0\). The integer in (12) is nonzero because \(c_0/2=9\cdot2^u\) is not a rational cube. Writing \(M=|A|B^2\ge1\), its magnitude is \(O(M^3)\), since \(|A|\le M\) and \(|B|\le\sqrt M\). Consequently \(M\gg p^{e/3}\). Combining with (10) proves the classical actual-deficit bound
+\[
+ v_p(I)<e,\quad J^2I\le F^{1/2-\delta}
+ \quad\Longrightarrow\quad I\gg \frac{U p^{e/3}}{J^2}.      \tag{13}
+\]
+The implied positive constant is uniform (and all other repeated factors are allowed).
+
+In a true singleton \(z=p\), this becomes \(I\gg F^{1/3}/p^{5/3}\) for every deficient \(p\)-index in the indicated half-exponent range. For any fixed \(\eta>0\), an actual singleton \(p\le F^{1/5-\eta}\) must therefore give a nonmonogenic conductor cubic, **unconditionally**, for all sufficiently late rows: a hypothetical \(I=1\) satisfies the half-exponent premise and violates the bound. For singleton \(p\le F^{1/8-\eta}\), even the exact minimum index in Section 7 is valid classically: a hypothetical smaller index (at most \(2p\)) would have \(G=O(p^3)<F^{1/2-\delta}\) for some fixed \(\delta>0\); if not divisible by \(p\) it contradicts (13), while if divisible by \(p\) and its index is smaller than \(2p\), it could only have index \(p\) in the \(u=0\) case. The latter \(u=0\) possible index \(p\) is ruled out as follows. If it is nondegenerate, (10) applies and (12) gives \(|A|B^2\gg p^{1/3}\), so (13)'s same lower estimate (irrespective of deficit when nondegenerate) makes its index greater than \(2p\). If degenerate, the argument of Section 7 gives index at least \(2p\). Thus \(\iota(K)=2p\) for \(u=0\), and \(\iota(K)=p\) for \(u=1,2\). This extends the classical singleton height cutoff in Section 7 from exponent \(1/9\) to \(1/8-\eta\).
+
+No exclusion of a true singleton row itself has been established. This gives stronger necessary power-basis restrictions and relies only on the classical logarithmic-form theorem, not the named abc input.
+
+### Simultaneous form of the cutoff for arbitrary repeated parts
+
+In fact (12) follows from integrality separately at **every** \(p\mid z\), whether or not that particular prime has deficient index. Hence for any integral nondegenerate coefficient triple in the half-exponent range,
+\[
+ z\mid A^3-(c_0/2)B^3\ne0,\quad |A|B^2\gg z^{1/3},
+ \qquad I\gg U z^{1/3}/J^2\asymp F^{1/3}/z^{5/3}.          \tag{14}
+\]
+The same argument as above therefore gives the stronger following statements for the entire repeated part \(z\), not merely singleton rows.
+
+* For any fixed \(\eta>0\), every sufficiently late nonsquarefree row with \(z\le F^{1/5-\eta}\) has a nonmonogenic conductor cubic, unconditionally. Indeed \(I=1,z>1\) must be nondegenerate by the local deficit obstruction at any repeated prime, and then (14) applies.
+* For every sufficiently late row with \(z\le F^{1/8-\eta}\), its minimum power-basis index is precisely \(2z\) for \(u=0\) and \(z\) for \(u=1,2\), unconditionally. A putative index less than the respective test index is \(I<2z\), so \(G=O(z^3)\) meets (10). If nondegenerate, (14) gives \(I\gg F^{1/3}/z^{5/3}>2z\) for sufficiently late rows in this range. If degenerate then the local argument of Sections 2 and 7 forces divisibility by the full \(z\) (or the stronger minimum \(2z\) for \(u=0\)). This is a contradiction in either case.
+
+This strengthens the classical cutoff for (9) from \(z\ll F^{1/9}\) to \(z\le F^{1/8-\eta}\), without a singleton assumption. The named all-height abc implication remains as before.
