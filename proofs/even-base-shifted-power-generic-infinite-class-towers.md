@@ -1,0 +1,44 @@
+# Generic bounded-degree infinite class towers for actual even-base shifted powers
+
+AI-assisted continuation, 29 December 2026. This strengthens the actual +3 construction of [the all-row class tower theorem](dyadic-plus3-radical-infinite-class-towers.md) to every fixed even base and nonzero signed shift, on a subprogression of any given exponent progression, **without** a repeated square seed or any assumption of nonsquarefreeness. It is therefore also a method limitation: the indicated infinite tower property alone cannot distinguish truly squarefree rows. No assertion about the bare quadratic field or fixed-shift squarefree infinitude is made.
+
+Let b≥2 be even, c≠0 an integer, and let n run through any given nonempty infinite arithmetic progression of nonnegative integers. For every sufficiently large n put A_n=b^n+c>0 and A_n=T_n z_n² with T_n positive squarefree.
+
+**Theorem A.** There are a fixed odd squarefree m≥100 with φ(m)/m<1/16 and a subprogression such that, for every sufficiently late n on that subprogression, the field
+\[
+ E=\mathbf Q(\zeta_m),\quad R_n^m=-c/b^n,\quad
+ L_n=E(R_n),\quad F_n=L_n(\sqrt{T_n b^{n\bmod 2}})
+\]
+has an everywhere-unramified elementary abelian 2-extension of rank at least m−1. In particular its Hilbert 2-class-field tower is infinite. Here [L_n:Q]=mφ(m), [F_n:Q]≤2mφ(m), and L_n is the **same fixed field** for every n of the refined progression. Infinitely many of the F_n are distinct, with bounded absolute degree.
+
+**Theorem B.** If c>0 and has some prime divisor not dividing b, one can take a fixed m for each parity of n, and the same conclusion holds for *every* sufficiently large n (with the fixed radical base depending only on n mod m). More generally this holds in any parity r for which −c b^r is not a rational square and c has such a prime divisor. The degree bounds are constant on that parity. No initial progression is needed in this version.
+
+## 1. Choosing the radical degree without a square seed
+
+Start with any progression. Choose n0 on it sufficiently large that A_n0>0 and for some prime q0 dividing b we have v=v_q0(−c/b^n0)≠0. This is possible since v_q0(b)>0. Choose once an odd squarefree m≥100 comprised of primes avoiding the finite set of divisors of 2bc q0 v A_n0, with φ(m)/m<1/16. The divergence of reciprocal primes outside a finite set proves existence. Refine by requiring n≡n0 mod 2m and n≡n0 mod ord_ℓ(b) for every ℓ|m, retaining the original progression. These congruences are compatible since n0 itself satisfies all of them. Consequently each ℓ|m is a nondivisor of A_n on the entire refined progression. Also v_q0(−c/b^n)≡v mod m, hence is coprime to m. The cyclotomic field E is unramified at q0, which does not divide m. At any such place the normalized valuation of R_n has denominator exactly m. Thus [L_n:E]≥m by the ramification index, and the defining equation gives equality. This is a splitting field over Q, since all conjugates of R_n are its multiples by roots of unity in E.
+
+On the refined progression the field L_n does not vary: replacing n by n+m rescales R_n by b^{−1}. This argument avoids requiring an actual repeated prime p|A_n. In Theorem B, instead take q0|c, q0∤b; v=v_q0(c)≠0 is fixed. For n≡r mod2, choose m from odd primes ℓ not dividing 2bc q0 v and with Legendre symbol (−c b^r/ℓ)=−1. This set has divergent reciprocal sum because the quadratic character is nonprincipal (Dirichlet/PNT in fixed progressions). Hence φ(m)/m<1/16 is possible, and every such ℓ avoids A_n: otherwise b^n≡−c implies (−c b^r/ℓ)=1 since n+r even. The valuation proof of the full radical degree works for every n, and L_n depends only on n mod m. This proves all required selection properties for both versions.
+
+## 2. An odd valuation at a prime outside bc
+
+For all sufficiently late n there is at least one odd rational prime p∤bc with odd depth h=v_p(A_n). Indeed, if T_n had prime support contained in that of bc, only finitely many T_n would be possible. Each fixed squarefree T arises for only finitely many n in b^n+c. This is the classical fixed-exponential linear-shift field-multiplicity conclusion ([Luca–Shparlinski, Proc. Edinb. Math. Soc. 52 (2009), Theorem 1.1](https://www.cambridge.org/core/journals/proceedings-of-the-edinburgh-mathematical-society/article/on-quadratic-fields-generated-by-the-shanks-sequence/F11100F9A9F7FF6741A9696759393D33); f(X)=X+c has f(0)≠0). For simple finiteness only, an explicit standard S-unit reduction suffices. Partition n=2s+r, r=0,1, and in the fixed field Q(√T,√(b^r)) set α=√T z+√(b^r)b^s and β=√T z−√(b^r)b^s. They are algebraic integers with αβ=c and α−β=2√(b^r)b^s. Both are S-units at the fixed set of primes over 2bc, and dividing α and −β by their difference gives an S-unit solution X+Y=1. There are finitely many such pairs; their products together with αβ=c determine (2√(b^r)b^s)^2, hence only finitely many s. This works in the rational/split cases too. Since b is even, p is odd, and by construction p∤m. This does not require A_n itself to be squarefree or nonsquarefree.
+
+Let a_j=1−ζ_m^j R_n, j mod m; their product is 1−R_n^m=A_n/b^n. Fix a prime of E over p. As R_n^m=1−A_n/b^n≡1 mod p with p∤m, Hensel lifts the root 1 to a root r_p in Q_p and v_p(1−r_p)=h. All m roots of the defining polynomial lie in the local E completion, and E is unramified at p. The full radical degree m implies m distinct completely split L_n places over the fixed E place, corresponding to these roots. At each place exactly one a_j has normalized valuation h odd, and all other a_j are units (all roots of unity retain distinct reductions). The matrix of parity valuations at these m places is a permutation matrix. Thus the m classes of a_j are linearly independent in L_n^×/L_n^{×2}. Adjoining a single square root to form F_n decreases their rank by at most one, by the elementary quadratic Kummer kernel. The joint quadratic extension over F_n therefore has rank at least m−1.
+
+## 3. All its finite and infinite places are unramified
+
+For an odd rational q∤b c m, R_n is an integral unit. If q∤A_n, each a_j is a unit by the product identity. If q|A_n, then p-local argument above (without the odd-depth assumption) applies with q replacing p: q∤m, E is unramified at q and a local root near 1 exists, hence L_n/E is locally split, and exactly one a_j has valuation v_q(A_n). If this valuation is odd, √(T_n b^{n mod2}) has odd denominator-free q valuation, hence ramifies the quadratic extension F_n/L_n and doubles these valuations. In either case all a_j have even valuation over F_n.
+
+At q|m, q∤bc and q∤A_n, all a_j are integral and their product a unit, so all are units. At odd primes q|c with q∤b, v_q(R_n)>0, hence each a_j a unit. At an odd base prime q|b, for large n we have v_q(R_n)<0 and the identity
+\[
+ a_j=-\zeta_m^j R_n(1-\zeta_m^{-j}/R_n).
+\]
+The final factor is a local square because it differs from 1 by an element of positive valuation and q is odd. The root of unity is a square since m is odd; the squareclass of −R_n is c/b^n because m is odd. But A_n/c=1+b^n/c is a square in Q_q for sufficiently late n, so c/b^n and T_n b^{n mod2} represent the same local squareclass. This is killed by F_n.
+
+The identical factorization applies at 2 (b even). Its final factor is a local square for n large since absolute v_2(R_n^{−1})=(n v_2(b)−v_2(c))/m>2. The ratio A_n/c is also a 2-adic square for n large. Hence each a_j is a square in the completion of F_n at 2, not merely a unit. No ramification there. At every odd place, even valuation suffices for unramified quadratic extensions since the residual characteristic is odd. As F_n contains ζ_m it is totally imaginary. The asserted joint extension is therefore everywhere unramified.
+
+## 4. Infinite towers and infinitely many distinct fields
+
+The ordinary class group of F_n has 2-rank at least m−1 by class field reciprocity. With r_1=0 and r_2≤mφ(m), the sufficient Golod–Shafarevich tower condition d_2>2+2√(r_1+r_2+1) holds because m≥100 and φ(m)/m<1/16. Thus the Hilbert 2-class tower is infinite. On a fixed exponent residue, L_n and n mod2 are fixed, and the T_n have finite multiplicity by the same fixed-shift theorem. Infinitely many T_n yield infinitely many different F_n, because a finite extension of Q has only finitely many quadratic subfields (uniformly bounded by its Galois closure degree, itself bounded since [F_n:Q] bounded). Absolute degrees lie in a finite set. The tower construction thus occurs on entire genuine fixed-shift progressions independent of actual square owners.
+
+The all-row +3 statement is the case b=2,c=3 of Theorem B, whereas even bases with c=1 and negative shifts (including the pure-power parity cases) are covered by Theorem A. This removes the repeated-seed assumption from the general even-base construction in the earlier paper.
