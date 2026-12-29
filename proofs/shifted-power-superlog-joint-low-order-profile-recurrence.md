@@ -45,3 +45,39 @@ The old overall count K=Σu_r≪R^{3/2}/log R remains valid from §1. Split the 
     μ ≪ R^{3/4}/(log R)^{3/2}.
 
 Take the same odd Bonferroni cutoff J=O(1+μ) as in §3; its rounding error is bounded by exp(O((1+μ)log R))=exp(O(R^{3/4}/√log R)). The progression cost √R and the sieve-density loss 2μ are both O(R^{3/4}/(log R)^{3/2}), so the main term is at least X exp(−C R^{3/4}/(log R)^{3/2}). Choosing c sufficiently small in the strengthened range makes the error negligible compared with the retained main term, exactly as in §3, since the monotone function R^{3/4}/√log R is O(c^{3/4} log X) at the upper endpoint. This establishes the claimed improvement. In particular one obtains X^{1−o(1)} simultaneous exact-profile rows uniformly throughout the strengthened range (even at its upper endpoint, the main-term density loss is exp(−O(log X/log log X))), with contact-prime heights unrestricted. The cutoff is on multiplicative order, not on p; the high-order square owners remain uncontrolled.
+
+
+## 5. Simultaneous ordinary-square height and reference-order screening
+
+For every fixed 0<ε<1, the conclusion of §4 can be strengthened, with c allowed to depend on ε, to require the following in the same retained m. For every i and every ordinary prime q∤a_i b_i (meaning ord_{q²}(a_i)=q ord_q(a_i)), outside the finite primes q dividing the reference a_i^{m0}−b_i,
+
+    q² ∤ a_i^m−b_i whenever q≤X^{1−ε}
+    or ord_q(b_i/a_i^{m0})≤X^{(1−ε)/2}.
+
+Thus the full low-order smoothness screen covers even Wieferich primes, while this additional ordinary screen includes arbitrary orders for q below X^{1−ε}, and reference-ratio orders up to X^{(1−ε)/2} at unrestricted prime height. It remains possible for a much larger ordinary singleton, or a high-order Wieferich singleton, to own a row. Neither fixed-shift squarefree infinitude nor a density-one statement is claimed.
+
+Use the small-pinned modulus N and good-prime cylinder domain of §4. As before B=√R, all fixed reference and progression moduli have only small prime factors. We may take R→∞; for fixed R below a sufficiently large threshold, use a pin cutoff B'≥B fixed sufficiently large instead, by applying the theorem at a fixed larger R' and thereby obtaining a subset with the requested smaller low-order screen. We will choose that threshold below.
+
+For q≤B the small-coordinate profile already preserves exact valuations (d_i(q)≤q−1≤R). Outside the reference primes none contact at all. For q>B, q∤N. Suppose a square hit is possible on the parameter t of m=m0+Nt. Write d=ord_q(a_i), e=ord_q(b_i/a_i^{m0}), s=d/gcd(d,N). At an ordinary q full period of a_i is qd; the parameter square-contact class is a single residue modulo v=qd/gcd(qd,N)=q s. Tame compatibility implies b_i/a_i^{m0} lies in ⟨a_i^N⟩ modulo q and hence e|s. In particular q e≤v≤q². If there is no such square class, ignore q. If q is a reference prime, already fixed exactly by N; for R large these q all ≤B.
+
+Write P=∏_r(1−δ_r), δ_r=u_r/r, for the §4 large-prime avoidances. Let C(v)=∏_{r|v}(1−δ_r)^{-1}, product only over the good sieve primes r. Since each r>B, δ_r≪1/log r and ≤1/2, we have
+
+    log C(v) ≤ (C_0/log B)·(log v/log B),
+    C(v) ≤ v^η, η=C_0/(log B)^2.
+
+For the square-hit AP t=t0+v j, ignore every sieve restriction at primes r|v for an upper bound. At each other r the AP substitution is a bijection on residues modulo r, so exactly the same forbidden density and count of residues applies. Use even-order Bonferroni for this AP with the same cutoff O(μ+1) (make the constant large enough that main tail ≤P/10), main product P_v=P C(v), and interval length Y/v+O(1), where Y is the full t interval length. The uniform upper bound for hits surviving all good restrictions is therefore
+
+    ≤ (11/10)(Y/v) P C(v) + O(E),
+    E=exp(O(R^{3/4}/√log R)),
+
+and works also when v>Y. For the full interval odd-order gives ≥(9/10)Y P−O(E); take cutoff for both with the stated tail. This is ordinary finite CRT inclusion-exclusion as in §3, not an assumption of independence of the actual row events.
+
+The weighted symbolic coverage, summed over every potential ordinary q>B, all i, is bounded by
+
+    Σ C(v)/v ≤ Σ_i Σ_{q>B} q^{2η}/(q ord_q(b_i/a_i^{m0})) = o(1) as R→∞.
+
+Here is an elementary uniform tail estimate. Put b'=b_i/a_i^{m0}, fixed rational nonzero, |b'|≠1. On a height dyad Z<q≤2Z, the primes with e=ord_q(b')≤Z^{1/3} divide the product of nonzero numerators (b'^j−1), 1≤j≤Z^{1/3}, whose logarithmic height is O(Z^{2/3}). There are at most O(Z^{2/3}/log Z) such prime q. Their contribution is O(Z^{−1/3+2η}/log Z), even ignoring e. For all others e>Z^{1/3}, the Chebyshev prime-count bound gives the same estimate. For η≤1/12 this is summable over dyads uniformly, and tends to zero with B. This includes primes of unrestricted height without a first-hit assumption; the actual row count still needs rounding control. For sufficiently large fixed threshold R the bound is <1/4, say.
+
+We only explicitly remove eligible primes q≤X^{1−ε} or e≤S=X^{(1−ε)/2}. The former have count ≤X^{1−ε}, and the latter divide the product of nonzero numerators b'^j−1 for 1≤j≤S; logarithmic height O(S²), giving count O(S²)=O(X^{1−ε}) even without height restriction. There are finitely many i, and none of the excluded primes divides the denominator. Thus the total rounding for all ordinary hit APs is O(X^{1−ε} E). For the strengthened §4 order range choose c sufficiently small in terms of ε that log E≤(ε/4)log X, and note Y P≥X exp(−O(R^{3/4}/(log R)^{3/2}))=X^{1−o(1)} uniformly. The rounding is o(Y P), and weighted main upper <(11/40)Y P. A positive fixed fraction of the full good-sieve main term survives every eligible ordinary square. Absorb that fraction into the constant of §4. This proves the additional screen. If R stays bounded below the fixed threshold, apply at that threshold (constant density loss and error) and absorb into C.
+
+For a_i=4,b_i=−3 and m0=0, q∤6 always in actual m≥1, and the reference profile has no odd prime factors. In the rows thus retained every actual prime has ord_q4>R, and every repeated ordinary prime must satisfy both q>X^{1−ε} and ord_q(−3)>X^{(1−ε)/2}. For other reference classes the finite low-order exact depths are fixed as before; the target ratio is now −3/4^{m0}.
