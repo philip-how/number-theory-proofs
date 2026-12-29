@@ -93,3 +93,30 @@ Now the finite list of f_{C,T} maps is fixed once Λ is fixed. The three-punctur
 There is a useful local-in-the-modulus version of the argument for each fixed odd prime ℓ. Fix D₀ only for that ℓ and its quotient curves. For any m divisible by ℓ, and any finite Galois field A/F containing D₀ and E[m], if K is not contained in A, the involution argument descends the corrected isogeny lift all the way to D₀. Consequently (under the unit hypothesis, or under integrality if ℓ≥5) the ℓ-projection is full outside a finite exceptional set independent of the other prime divisors or powers in m, whenever this quadratic-disjointness condition holds. This last condition cannot automatically be imposed on unrestricted torsion fields, which can contain additional quadratic fields.
 
 For the fixed-base shifted-power families in Section 5, this improves “each fixed m” to one threshold in n for **all** m supported on any prescribed finite prime set Λ. It does not give a common threshold over an unbounded set of auxiliary primes. The theorem remains a full-division-field statement, not fixed-shift squarefree infinitude.
+
+## 8. CM refinement: arbitrary extra torsion primes, and uniformity in all moduli on the noncube dyadic residues
+
+There is another strengthening when E has complex multiplication and all its endomorphisms are defined over the fixed base F. Then the full torsion representation is abelian: at each prime its action on the rational Tate module commutes with the CM quadratic algebra, whose centralizer is commutative, and hence all finite torsion restrictions commute.
+
+Fix an odd prime ℓ, and retain the S-unit hypothesis of Part 1 (or just the S-integral hypothesis when ℓ≥5). There is then a finite exceptional set independent of **all** m divisible by ℓ, with no restriction on the other primes dividing m: the ℓ-projection of the translation group is full for every such m.
+
+To prove this, choose D₀=F(E[ℓ]) as the fixed torsion field, over which all the ℓ-isogeny quotients and their dual kernels are defined. As before, only finitely many relevant x have K⊂D₀ by Siegel. For any m divisible by ℓ put L=K D₀(E[m]); this is abelian over F by the CM torsion property and the fact that K/F is quadratic. If the ℓ-projection over L is proper, form the quotient lift Q∈E_C(L) with ψ_C(Q)=P as in Section 3.
+
+Since K is not contained in D₀, choose τ∈Gal(L/D₀) acting nontrivially on K, so τP=−P. For every g∈Gal(L/KD₀), put V=gQ−Q and J=τQ+Q. Both lie in ker ψ_C⊂E_C(D₀). In particular they are fixed by g and τ. Abelianity now gives
+
+V=τV=g(τQ)−τQ=g(−Q+J)−(−Q+J)=−V.
+
+As ℓ is odd, V=O. Thus Q descends to KD₀. Over this quadratic extension of D₀, correct by a half of −J in the odd-order kernel as before. The corrected x-coordinate lies in D₀. The three-puncture argument yields finitely many x, with no dependence on m. This proof works even when K is contained in the larger torsion field; that is the new role of CM abelianity, compared with Section 7.
+
+For the actual dyadic sequence 2^n+c with fixed c positive odd, take F=Q(ζ₃), E_B:y²=x³+B with B=2^(2r)c, r=n mod 3, and the normalized actual point of Section 5. The preceding theorem at ℓ=3 supplies one eventual threshold in n for the full 3-projection over every m containing 3. For every ℓ≥5, the uniform dyadic primitivity and local scalar-Sah argument in [all composite division fields, §2](dyadic-all-composite-division-fields.md) already supplies full ℓ-projection for all m containing ℓ, including any powers of 2 or 3 elsewhere in m, throughout a single primitivity range independent of ℓ. For ℓ=2, if B is not a rational cube, [the noncube Sah argument, §3](dyadic-all-composite-division-fields.md) likewise works uniformly for every even m.
+
+Combining primary projections, we obtain:
+
+* For every fixed positive odd c, after one threshold depending on c and the residue r but **not m**, all odd-primary projections are full for every m≥2. In particular the full relative translation group is E[m] for every odd m simultaneously.
+* On each residue with B noncube, the full relative translation group is E[m] for **all m≥2 simultaneously** after the one threshold. If c is not a cube this includes all three residues; if c is a cube, it includes r=1,2.
+
+The finite exceptional set for ℓ=3 is not given numerically. The proof can therefore assert an eventual threshold but not an explicit cutoff.
+
+When B=b³ is a rational cube, the restriction on the even primary part cannot be eliminated in a uniform-all-m statement. At any actual point with x=N>0, the rational number α₀=N+b has its square root in a finite cyclotomic field (the elementary quadratic case of Kronecker–Weber, or quadratic Gauss sums). Choose an even m divisible by that cyclotomic conductor. The Weil pairing places the corresponding roots of unity and hence √α₀ in the m-torsion field. The two other halving radicands α₁=N+bζ₃ and α₂=N+bζ₃² have product with α₀ equal to y(P)². The field K(E[m]) contains ζ₃, for instance from the 2-torsion splitting polynomial. Therefore the three halving squareclasses have rank at most one in this field. The elementary halving criterion of the linked composite theorem gives a proper mod-2 translation projection for this choice of m. Thus even though each fixed even m eventually has full group and each fixed finite prime support works uniformly, no threshold can ensure full group for every unrestricted even m on the cube residue: m can depend on the actual row.
+
+This uniform division-field result strengthens the global structural understanding of the actual points. No conclusion about the existence or absence of even prime-square depth at an arbitrary exterior prime of 2^n+c follows from it.
