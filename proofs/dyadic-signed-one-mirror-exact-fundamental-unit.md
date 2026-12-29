@@ -175,3 +175,36 @@ Section 2's restricted-denominator argument rules out every fixed \(k\ge2\) for 
       =4\log M+\log(3/d^2)+O(M^{-2})\quad}
 \]
 with the fundamental unit explicitly \(\beta\) modulo signs. The eventual threshold remains ineffective via Ridout in the fixed-\(k\) exclusions. No fixed-shift squarefree conclusion is inferred; this is an exact unit-group determination of the actual moving mirror cubic together with the previous structural index formulas.
+
+
+
+## 4. Exact local Picard kernels at every actual repeated good prime
+
+A consequence of the unrestricted fundamental-unit determination is that, on these rational-leading signed ±1 classes, the unit groups of the explicit order \(R=\mathbb Z[\theta]\) and of its maximal order \(\mathcal O_E\) coincide. Thus no global unit quotient can remove any of the local conductor class factors.
+
+For each actual repeated prime \(p>3\) of \(2^n+\sigma\), put \(h=v_p(2^n+\sigma)\ge2\), \(j=\lfloor h/2\rfloor\). The local split-simple/double-factor description in the signed mirror theorem gives
+\[
+ \mathcal O_E\otimes\mathbb Z_p=\mathbb Z_p\times\mathcal O_L,\qquad
+ R\otimes\mathbb Z_p=\mathbb Z_p\times(\mathbb Z_p+p^j\mathcal O_L),
+\]
+where \(L\) is the quadratic étale algebra, split or unramified quadratic when \(h\) is even, ramified quadratic when \(h\) is odd. To see the second identity, the simple-factor and quadratic-factor polynomials have unit resultant, so their integral orders form a direct product. The quadratic order contains \(\mathbb Z_p\) and has index \(p^j\) in its maximal order by the exact local index formula. In any quadratic étale maximal order, division by the rational summand leaves a free rank-one \(\mathbb Z_p\)-module; the unique index-\(p^j\) submodule there is the image of \(p^j\mathcal O_L\). This gives the claimed order. Its conductor in the quadratic factor is \(p^j\mathcal O_L\): in the split and unramified cases this follows directly from the two coordinates or the unramified basis, and in the ramified case choose \(\pi\) with \(\pi^2=p u\), \(u\in\mathbb Z_p^\times\); the next larger ideal \((\pi^{2j-1})\) is not contained in the order.
+
+The quotient of local maximal units by order units at this \(p\) is cyclic of order
+\[
+ \begin{cases}
+ p^{j-1}(p-\chi_p),& h\text{ even},\\
+ p^j,&h\text{ odd},
+ \end{cases}
+ \qquad
+ \chi_p=\begin{cases}+1,&L\text{ split},\\-1,&L\text{ unramified field}.\end{cases}
+\]
+Indeed this quotient is \(\mathcal O_L^\times/(\mathbb Z_p^\times(1+p^j\mathcal O_L))\). In the split or unramified case its residue quotient is cyclic of order \(p-\chi_p\); the principal-unit part, by the \(p\)-adic logarithm, is \(p\mathcal O_L/(p\mathbb Z_p+p^j\mathcal O_L)\), cyclic of order \(p^{j-1}\). These coprime orders combine to a cyclic group. In the ramified case both residue unit groups are the same \(\mathbb F_p^\times\), and the logarithm is an isomorphism on \(1+\pi\mathcal O_L\) because \(v_p(\pi)=1/2>1/(p-1)\). The quotient is then \(\pi\mathcal O_L/(p\mathbb Z_p+p^j\mathcal O_L)\cong\mathbb Z/p^j\mathbb Z\), as \(\pi\mathcal O_L=p\mathbb Z_p+\pi\mathbb Z_p\) using \(\pi^2=p u\).
+
+The standard conductor exact sequence of the order, with conductor ideal \(\mathfrak f\), is
+\[
+ \mathcal O_E^\times/R^\times\longrightarrow
+ (\mathcal O_E/\mathfrak f)^\times/(R/\mathfrak f)^\times
+ \longrightarrow \operatorname{Pic}(R)
+ \longrightarrow \operatorname{Cl}(\mathcal O_E)\longrightarrow 1 .
+\]
+Its first term is now trivial by the exact fundamental-unit theorem. The finite residue quotient is the direct product of the local unit quotients, by the Chinese remainder theorem. In particular the cyclic factors just computed for all good repeated primes inject jointly into the order Picard group (as a subgroup of the kernel to the maximal class group), with no unit cancellation even if other repeated primes are present. The remaining local factors at 2 and 3 have not been computed here. This is an exact order-class consequence, not an assertion of the same torsion in the maximal class group and not a prohibition of actual square owners.
