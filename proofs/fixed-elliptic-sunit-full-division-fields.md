@@ -1,0 +1,61 @@
+# Full division fields for quadratic points with fixed S-unit x-coordinate
+
+29 December 2026. AI-assisted mathematical research; no priority claim. This gives a short general finiteness argument using isogenies and S-integral points. It is not a theorem excluding prime-square divisors of any shifted power.
+
+**Theorem.** Let F be a number field, let E/F be a fixed nonsingular elliptic curve in short Weierstrass form y² = x³ + Ax + B, let S be a fixed finite set of places (including the archimedean places), and fix m ≥ 2. Consider P = (x,y) ∈ E(overline F) with x ∈ F and K = F(y), so [K:F] ≤ 2.
+
+1. Fix a ∈ F for which a³ + Aa + B ≠ 0. Among points with x−a an S-unit of F, all but finitely many x have the full relative translation group E[m] in the splitting field of [m]⁻¹(P) over K(E[m]).
+2. If gcd(m,6)=1, the same conclusion holds among all x in the ring O_{F,S} of S-integers; a unit condition is unnecessary.
+
+More strongly one may enlarge the fixed torsion field by any fixed finite extension of F in the base of the relative splitting field. The exceptional finite set may depend on the curve, field, S, shift, m, and this extension. No uniform cutoff as m varies is asserted.
+
+For x outside the exceptional set the m² x-coordinates in the division fiber are distinct, form an irreducible rational x-fiber polynomial over F of degree m², and remain irreducible over K. If F=Q and E is real with connected real locus and P real, then there are exactly m real embeddings of this field.
+
+## 1. A rational-function finiteness lemma
+
+Fix a number field D, a finite set of places S_D, and a nonconstant rational function f on the projective line over D.
+
+* If f has at least three distinct geometric poles, there are only finitely many t ∈ P¹(D) for which f(t) is an S_D-integer.
+* If the combined geometric zero and pole set of f contains at least three distinct points, there are only finitely many t ∈ P¹(D) for which f(t) is an S_D-unit.
+
+For a direct proof enlarge D by the fixed finite splitting field of numerator and denominator, and enlarge S_D to include the finitely many primes of bad reduction for the homogeneous numerator/denominator, for the distinct marked points, and for the changes of coordinates below. At every remaining place, the homogeneous numerator and denominator have disjoint zero sets after reduction. Hence an integral value of f cannot come from a point reducing to a pole, and a unit value cannot come from a point reducing to a pole or zero. Choose three distinct points in the relevant marked set, and choose a fractional linear map h taking them to 0, 1, ∞. Outside the enlarged finite set, h has good reduction and the three points remain distinct, so u=h(t) and 1−u both have valuation zero. The equation u+(1−u)=1 is the two-variable S-unit equation in a fixed number field. Its solutions are finite by the S-unit theorem (e.g. [Evertse, Schlickewei and Schmidt, Annals of Mathematics 155 (2002), 807–836](https://annals.math.princeton.edu/2002/155-3/p04)). Thus only finitely many t occur. Values at a marked point itself are excluded by the required finite integral or nonzero unit value. This proof also covers points at infinity via homogeneous coordinates.
+
+## 2. The fixed auxiliary field and the quadratic involution
+
+For every prime ℓ dividing m and every cyclic subgroup C of E[ℓ] of order ℓ, choose the quotient isogeny φ_C:E→E_C=E/C and its dual ψ_C:E_C→E, so ψ_Cφ_C=[ℓ]. Choose one finite Galois extension D/F containing the coordinates of E[m], all the quotient curves and isogenies (as given by the usual quotient construction), and E_C[4] for every C with ℓ=2. Enlarge D by any prescribed fixed extra field. These are finitely many data and D is independent of P.
+
+In either part of the theorem x is an S-integer after enlarging S by the fixed primes of denominators of a. If K⊂D, then P lies in E(D). Outside a fixed enlargement of S_D, containing the primes above S and the denominators of A,B, the equation for y² shows that y too is integral. Siegel's theorem for S-integral points on an elliptic curve gives only finitely many such points P in the fixed field D. Discard their x-coordinates. (See C. L. Siegel, *Über einige Anwendungen diophantischer Approximationen*, 1929; [original and English translation](https://link.springer.com/book/10.1007/978-88-7642-520-2).)
+
+For every remaining point K is quadratic and is not contained in D. Thus L=DK is quadratic over D, and its involution τ fixes D and sends P to −P. Discard also the finitely many x of points of order dividing two.
+
+## 3. A proper translation group forces an isogeny lift
+
+Let R be an m-division point of P, and consider the splitting field of the m-division fiber over L. Since E[m] is rational over L, its Galois group acts by translations W⊂E[m], by σ↦σR−R. If W is proper, then for at least one prime ℓ|m the projection [m/ℓ]W is proper in E[ℓ]. Indeed the finite primary decomposition and Nakayama's lemma say that surjectivity of every such prime projection implies W=E[m]. Choose a one-dimensional line C of E[ℓ] containing that proper projection, allowing an arbitrary line if the projection is zero.
+
+Put R_ℓ=[m/ℓ]R and Q=φ_C(R_ℓ). Then Q is fixed by every element of the splitting field group and hence is L-rational, with ψ_C(Q)=P. No assumption on the Galois irreducibility of E[ℓ] is needed: the finite auxiliary field D already makes every C rational.
+
+The point J=τQ+Q belongs to ker ψ_C=φ_C(E[ℓ]), so J is in E_C(D). If ℓ is odd, choose T∈ker ψ_C with 2T=−J (multiplication by two is invertible on this group). If ℓ=2, choose T∈E_C[4] with 2T=−J. Such a T is again D-rational by construction. In either case there are only finitely many possible T, independent of P.
+
+Then Q'=Q+T satisfies τQ'=−Q', so t=x(Q') belongs to P¹(D). The corrected point satisfies ψ_C(Q')−ψ_C(T)=P, where ψ_C(T) is a fixed point of E[2], since 2ψ_C(T)=−ψ_C(J)=O. In the odd-prime case it is simply O.
+
+## 4. The induced rational map and its marked points
+
+The function x(ψ_C(U)−ψ_C(T)) on E_C is invariant under U↦−U because ψ_C(T) has order dividing two. It therefore descends through the x-coordinate map E_C→P¹ to a rational function f_{C,T} on P¹ over D. Its degree is ℓ, as can be seen by comparing degrees in the quotient diagram: ψ_C has degree ℓ, and both x-coordinate maps have degree two. At t=x(Q') we have f_{C,T}(t)=x(P).
+
+For part 1, consider f_{C,T}−a. The two points of E over x=a are distinct negatives and are not points of order dividing two by the hypothesis on a. Their preimages under the translated isogeny U↦ψ_C(U)−ψ_C(T) are 2ℓ distinct points, since the isogeny is separable in characteristic zero. They form ℓ distinct pairs U,−U, with no fixed points under negation: a point of order dividing two could not map to a non-2-torsion point after translation by 2-torsion. Thus f_{C,T}−a has exactly ℓ distinct geometric zeros. It also has at least one pole, distinct from the zeros. Even for ℓ=2 the union has at least three points. Since f_{C,T}(t)−a is an S-unit, Section 1 gives finitely many t.
+
+For part 2, every possible ℓ is at least five and odd, so ψ_C(T)=O. The ℓ points of ker ψ_C are one point fixed by negation (the identity) and (ℓ−1)/2 distinct negative pairs. Their images under x give exactly (ℓ+1)/2 distinct geometric poles of f_{C,T}. This is at least three. Applying the integral-value part of Section 1 gives finitely many t since f_{C,T}(t)=x is an S-integer.
+
+In both parts there are only finitely many C,T and corresponding rational maps. Therefore the set of x=f_{C,T}(t) admitting any proper translation group over L is finite. The group over K(E[m]) contains the translation group over the enlarged field L, so it too is full outside this exceptional set. The same argument proves the stated extension by any additional fixed finite field.
+
+## 5. Fiber irreducibility and shifted powers
+
+The full relative group is transitive on the m² division points. Their x-coordinate labels are distinct unless P=−P, already excluded: identical x would imply two points are negatives or equal. Conjugation over F sends P only to P or −P, and the latter changes division points to their negatives without changing the set of x-labels. Consequently the monic polynomial of these labels has coefficients in F, and transitivity over L implies irreducibility over L, over K, and over F. For the stated connected real case multiplication by m on the real circle group has exactly m real preimages. A real x-label must be represented by a real division point, since complex conjugation cannot take such a point to its negative while fixing P≠−P.
+
+In particular take integers a₀≥2 and c>0, choose n=3s+r with r∈{0,1,2}, and write a₀^n+c=D_n z² with D_n squarefree. Then put
+
+E_r: y²=x³+a₀^(2r)c,   P_n=(a₀^(s+r), a₀^r z√D_n).
+
+For each fixed residue class r the curve is fixed, x(P_n) is a unit outside the fixed prime divisors of a₀, and x=0 on E_r does not give a 2-torsion point. Thus every fixed division modulus m gives full translations for all sufficiently large n, for any integer base a₀, not only 2. This gives a shorter proof of the fixed-m part of [the dyadic all-composite theorem](dyadic-all-composite-division-fields.md), and extends it to arbitrary bases and fixed S-unit families. The earlier explicit dyadic proof remains stronger where it gives a threshold independent of m or explicit local discriminants. Part 2 also applies to arbitrary integral x on a fixed elliptic curve when m is coprime to six.
+
+The conclusion concerns division fields of actual fixed-curve points. It does not establish squarefreeness of a₀^n+c or bound the number of exceptional square owners in the underlying shifted-power sequence.
