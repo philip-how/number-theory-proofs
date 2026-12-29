@@ -168,4 +168,68 @@ The inequality follows from concavity of log(1−r/q) between r=0 and r=q−1. T
 
     exp(−∑_q k_q λ_q),       λ_q=log q/(q−1).           (12)
 
-In particular λ_q≤λ_3=log3/2, since λ_q decreases for q>1, and ∑k_q=j. Hence that density is at least 3^{−j/2}, stronger than the earlier 2^{−j}. We use (12) only for density of a fixed finite prefix, not for a bound on gaps or arbit
+In particular λ_q≤λ_3=log3/2, since λ_q decreases for q>1, and ∑k_q=j. Hence that density is at least 3^{−j/2}, stronger than the earlier 2^{−j}. We use (12) only for density of a fixed finite prefix, not for a bound on gaps or arbitrary finite intervals.
+
+Under the same actual source height argument and Z(X)=o(log X), equation (3) sharpens to
+
+    exp(−∑_q k_q λ_q) ≤ L∑_{i>j} 1/d_i.               (13)
+
+The tail can be bounded as in §6 if W_color has finite limsup after division by log log X. For b≠1, its exponent is at most −2j/C for C larger than that limsup. Comparing the unweighted weaker bound 3^{−j/2} in (13) shows that finite ordinary contacts in the selected color force
+
+    limsup W_color(X)/log log X ≥ 4/log 3.             (14)
+
+Indeed otherwise take C<4/log3, when 2/C>log3/2. For b=1 the same argument uses d_i≫log p_i, giving threshold 2/log3. For the b≡3 or5 mod8 character-split banks, (14) applies separately to both subtypes. These are stricter localized upper-count thresholds than §6. The unconditional finite two-scale (7) and its lower-limit consequences are distinct; (12) need not be uniform over finite consecutive samples.
+
+## 10. A necessary concentration in fixed small-prime high order powers
+
+Assume for an independent rational target b≠1 and a selected color that there are finitely many ordinary actual contact primes and that W_color(X)=O(log log X). Under these hypotheses there must be a fixed finite set of odd primes Q and a constant κ>0, depending on an upper bound for the W count but not on A below, such that for EVERY integer A≥1,
+
+    liminf_{X→∞}
+      #{p≤X : p is a base-2 Wieferich prime of the selected color,
+                    q^{A+1} | ord_p(2) for at least one q∈Q}
+      /log log X ≥ κ.                                (15)
+
+In particular (15) still holds if the condition on ord_p(2) is weakened to the same divisibility of p−1.
+
+Proof. Take C>0 with W_color(X)≤C log log X+O(1), choose Q to be all odd primes up to a fixed threshold so that λ_* = sup_{q notin Q, q odd prime} λ_q<1/C (possible as λ_q tends to zero), and let κ=(2/C−λ_*)/(λ_3 log2)>0. For each fixed A, use the original actual color construction, freeze all ordinary contacts, all anchor color factors, and enlarge L to absorb both the known 2-primary part of d_i and every q^A for q∈Q. This gives a possibly different actual bank for each A, consisting entirely of Wieferich primes. We keep A and hence L fixed in every limiting argument.
+
+For its first j sources, let B_j count those for which e_i has any prime divisor from Q. In assigning the off-spine cylinder in (12) we may choose any q allowed; in particular at most B_j classes can be assigned to a prime in Q. Therefore the density in (12) is at least
+
+    exp(−λ_* j−λ_3 B_j).
+
+The actual height tail (13), together with Z≤W_color and d_i≫_b(log p_i)^2, is at most C_{b,L} exp(−2j/C), exactly as in §6. Comparing gives
+
+    B_j ≥ [(2/C−λ_*)/λ_3] j − O_{b,L,C}(1).
+
+A source counted in B_j has q|e_i=d_i/gcd(d_i,L) for some q∈Q, hence q^{A+1}|d_i. At X put j=Z(X); the unconditional cover count (2) for precisely this fixed bank gives j≥(log log X)/log2−O(1). This proves (15), with the same κ for every A. One could replace the last use of (2) by (11) to double the limiting coefficient; (15) is stated conservatively. If the derived proportion exceeds one the premises are already contradictory.
+
+Consequently under the broad upper-order hypothesis W_color(X)=O(log log X), a further weak 'tightness' condition on highly divisible p−1 is enough to prove infinitely many ordinary actual contacts in that color: for each finite set Q of odd primes, require that the limsup of the normalized number of selected-color Wieferich primes with some q^{A+1}|p−1, q∈Q, tend to zero as A→∞. This condition is separate from, and not established by, the upper count. It does not require a small implied constant in the O(log log X) hypothesis. It follows heuristically from the expected distribution among fixed residue classes, but no heuristic is used in deriving the necessary concentration (15). None of the conditional obstructions controls isolated square factors of all large rows.
+
+## 11. Moving divisibility depth of the necessary exceptional source bank
+
+The fixed-depth concentration (15) in fact admits a uniform growing depth. Under the hypotheses of §10 (a fixed independent rational b, only finitely many ordinary contacts in the selected color, W_color(X)=O(log log X)), there are constants η,κ'>0 and a fixed finite set Q of odd primes for which, for every sufficiently large X,
+
+    #{p≤X : p is a base-2 Wieferich prime of the selected color,
+             p is an actual contact,
+             q^{v_q(ord_p(2))} ≥ (log X)^η for some q∈Q}
+      ≥ κ' log log X.                               (16)
+
+In particular the threshold can be weakened to (log p)^η, or the order replaced by p−1.
+
+To obtain uniformity, let L0 be the period fixing the initial chosen exclusions and anchor valuations, and absorbing the fixed 2-primary order part. Fix the same C,Q,λ_* as in §10 and put D_Q=∑_{q∈Q}log q>0, μ=2/C−λ_*>0. For each integer A≥1 use precisely the period
+
+    L(A)=lcm(L0, q^A : q∈Q) ≤ L0 exp(A D_Q),
+
+with the same anchor and frozen exclusions. In every such bank the norm size in t≤N is ≤exp(C_2 L(A)N) with C_2 fixed independently of A (also for color7, since L0 was chosen sufficiently large). For X large take N=floor(log X/[C_2 L(A)]). As long as N tends to infinity the finite cover lemma therefore gives
+
+    j=Z_A(X) ≥ [log log X−log L(A)]/log2−O(1),
+
+where the constant is independent of A. The notation Z_A refers to this bank, not to all color sources.
+
+For this bank the global W count upper bound gives i≤C log log p_i+O(1), with the same constants for every A. The rank-two order bound is uniform in all these actual contacts, so for every fixed A,j the tail sum is at most C_3 exp(−2j/C), with C_3 independent of A. Apply the weighted finite-prefix density (13) with L(A), and let B_j count those first j primes with at least one residual modulus prime factor q∈Q. As in §10 this gives the exact inequality
+
+    λ_3 B_j ≥ μ j−log L(A)−log C_3,
+
+uniformly in A,j. The limiting step establishing (13) is performed for each fixed A,j; once established it is an inequality valid for all pairs A,j with the explicit L(A) factor, so we may now select A as a function of X.
+
+Choose a fixed δ>0 sufficiently small that δD_Q≤min(1/2, μ/(4log2)), and set A=floor(δ log log X). Then N tends to infinity, j≥(log log X)/(2log2)−O(1), and log L(A)≤δD_Q log log X+O(1). Thus B_j≥[μ/(4λ_3 log2)] log log X−O(1). Every such prime has q^{A+1}|d_i for at least one q∈Q, because L(A) absorbs q^A. Hence its q-power order part is greater than (log X)^{δ log3}. This proves (16) with η=δ log3 and, for example, κ'=μ/(8λ_3 log2). The conclusions remain conditional necessary concentration statements: no general upper order-distribution bound for Wieferich primes is assumed or proved beyond the explicit O(log log X) premise.
