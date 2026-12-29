@@ -103,3 +103,43 @@ All-bad and all-good prescriptions give the announced opposite squarefree outcom
 If the cap is removed, prime gaps satisfy \(L=o(N)\) by the prime number theorem; set \(C=\lfloor\min(N^{1/4},\sqrt{N/L})\rfloor\), tending uniformly to infinity. Then \(CL=o(N)\), \(CL^2\ll N^3\) and in fact \(CL^2=o(N^{5/2})\). Choose planted primes instead in \((N^3,2N^3)\), which provides more than enough choices and adds the same \(O(CL\log N)\) logarithmic cost at fixed depth. The rest of the proof is unchanged. This gives exact recurrence on *every* prime-gap block, with possible resets only at prime indices, but the planted singleton heights are now cubic rather than near-linear.
 
 The near-linear version is the sharper comparator for an intermediate actual square owner. Neither model is the canonical factorial sequence: the sparse resets carry all the uncontrolled arithmetic.
+
+## 6. A substantially sparser reset set using the actual Wilson reflection marker
+
+The prime-boundary partition was chosen to preserve all internal congruences without examining the actual row. Examining the ordinary **true factorial** contacts just above the row permits far fewer resets for nonunit shifts.
+
+Fix \(0<\beta<1\), put \(\alpha=(1-\beta)/3\), and in the dyadic integer interval \([X,2X)\) use parameters \(C=\lfloor X^\beta\rfloor\) and \(L=\lfloor X^\alpha\rfloor\). Mark each prime \(p\in[X,2X)\) for which there exist a row \(n\in[X,p)\), \(0<p-n\le L\), and a signed squarefree shift \(0<|c|\le C\) satisfying the actual first-power contact \(p\mid n!+c\), **provided** the marker
+\[
+ c\,d!-(-1)^d,\qquad d=p-1-n,
+\]
+is nonzero. Indeed Wilson reflection gives \(n!\,d!\equiv(-1)^{d+1}\bmod p\), so every such marked prime divides the displayed marker. Its logarithmic absolute height is \(O((d+1)\log(2L)+\log(2C))\). For each \((d,c)\), there are therefore \(O(d+1)\) such primes in the dyad, since \(\log p\ge\log X\) and the parameters have polynomial height in \(X\). Summing over \(0\le d<L\) and the shift menu gives
+\[
+ \#\{\text{marked primes in }[X,2X)\}=O(C L^2).
+\]
+The sole zero markers for the signed unit shifts are \((c,d)=(+1,0),(-1,1)\); every nonunit shift has a nonzero marker.
+
+Split the dyad at this marked set and at any additional boundaries needed to cap block lengths by \(L\). The number of blocks is
+\[
+ O(X/L+CL^2)=O(X^{(2+\beta)/3}).
+\]
+This uses the true factorial contacts only to decide a sparse partition, not to modify those contacts. For a block starting at \(N\) and with last row \(V\), keep the same seed \(B\), transfer products \(R_j\), and candidate interval as above, but enlarge the base modulus to
+\[
+ M_0=\prod_{p\le V}p^k.
+\]
+Since \(V-N\le L=o(N)\), its logarithmic height remains \((\mu+o(1))\log T\). Thus every form's actual factorial residue is preserved modulo \(p^k\) for all primes through the **last row** of its block, even those primes that enter partway through the block.
+
+For every nonunit shift in the menu and row \(n\) of the block, no exterior prime \(n<p\le V\) divides the *true* \(n!+c\): any such prime would have been marked and started a new block, contradicted by the fact that both \(n<p\le V\) lie in the same block. Hence all these preserved exterior residues are harmless. If \(c=+1\) the only possible exception is \(p=n+1\) (and for \(c=-1\) it is \(p=n+2\)), since every other first-power contact would have nonzero marker. There is at most one exceptional exterior prime per unit-shift form.
+
+For the nonunit shift menu, plant exact singleton bad witnesses and eliminate all other squares exactly as in §§3–4. The collision-avoidance condition \(CL^2=o(X/\log X)\) still holds, as \((2+\beta)/3<1\); the near-linear choice \(q\in(2N,3N)\) is above \(V\). All primes still requiring sieving are above \(V\), so are coprime to \(M_0 R_j\). The small-prime count is again \(O(CL/N+CLYM/H)=o(1)\). The large-prime argument is unchanged. Thus arbitrary prescriptions for **every fixed nonunit squarefree shift** remain achievable with this much sparser partition.
+
+For an all-bad prescription that also includes the positive unit shift \(c=1\), use the following exception. In a row \(n\) for which the possible future prime \(p=n+1\le V\) is an actual square owner of \(n!+1\), retain its square by the base congruence; do **not** plant any new witness for that form, and exempt just this prime from the squarefree sieve. The preserved future prime is then the sole repeated prime (its exact depth need not be prescribed if it exceeds the retained precision). If there is no such square owner, plant the usual near-linear exact-depth witness. The same option applies to the signed endpoint \(c=-1,p=n+2\) if negative shifts are included. Thus the all-bad sequence has precisely one repeated exterior prime for **every** fixed positive squarefree shift, all at near-linear heights \(n<p\le3n(1+o(1))\); the positive unit shift may retain its original Wilson endpoint instead of a planted prime. Non-squarefree positive shifts are eventually bad internally, as before. The all-good sequence may prescribe every nonunit squarefree shift GOOD, leaving the positive unit shift unconstrained; already the fixed shift \(c=2\) gives failure of property P.
+
+Summing the dyadic reset bounds gives \(O(X^{(2+\beta)/3})\) possible recurrence failures through \(X\) for fixed \(\beta>0\). To have a shift menu growing slowly and approach the limiting exponent, take instead \(C=\lfloor\log X\rfloor\), \(L=\lfloor(X/C)^{1/3}\rfloor\). The identical estimates use only \(CL=o(X)\), \(CL^2=o(X/\log X)\), \(L=o(X)\), and polynomial parameter heights, all of which hold. They give
+\[
+ \#\{n<X:b_{n+1}\ne(n+1)b_n\}=O(X^{2/3}(\log X)^{1/3})
+]
+after summing dyads, while every fixed nonunit shift is eventually in the menu.
+
+Finally, if arbitrary GOOD/bad prescriptions at the two signed unit shifts are desired as well, mark in addition the primes with Wilson quotient \(W_p=((p-1)!+1)/p\equiv0\) or \(1\pmod p\): these are precisely the possible square contacts at the two degenerate endpoints (the signed identity follows by dividing \((p-1)!\equiv-1+pW_p\) by \(p-1\) modulo \(p^2\)). These extra marks make both endpoints harmless within blocks and add at most their actual count \(W_0(X)+W_1(X)\) to the reset bound (up to harmless dyadic-endpoint conventions). No sparsity of those two sets is assumed.
+
+Consequently even with only \(X^{2/3+o(1)}\) recurrence failures, all internal prime congruences, and exact singleton bad owners at linear exterior heights, integer models exhibit opposite fixed-shift outcomes. This comparator leaves the true factorial sequence on which the resets are identically zero unresolved.
