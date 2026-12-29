@@ -86,3 +86,27 @@ Suppose two of the normalized units lie in isomorphic fields and have the same s
 Therefore the two logarithmic lattice vectors are linearly dependent. By the primitive-vector conclusion of Section 1, dependent primitive lattice vectors are equal or opposite. Their i-th coordinates are both negative, so they are equal. Equality of logarithm vectors means the units differ by a zero-logarithm unit, hence at most the sign −1. Both have trace three, so the sign is positive. Their minimal polynomials coincide, which identifies N_1=N_2. There are just three real embeddings, completing the proof.
 
 For a prescribed finite menu of fixed positive shifts the normalized values are all distinct at sufficiently large indices except duplicate labels: for different indices the factorial ratio eventually exceeds every ratio of shifts in the menu; for the same index the denominator is recovered from N. Thus for X≤n≤2X the number of distinct negative cubic fields is at least floor(number of the corresponding distinct normalized rows / 3). Unlike the positive rank-one case, this theorem allows a field to have different distinguished units associated with different small embeddings. It neither gives an upper bound on the number of actual exterior repeated primes nor proves squarefree infinitude.
+
+## 5. Sharpening: at most two normalized negative factorials per field
+
+Under the hypotheses of Section 4, the bound three can be replaced by **two**.
+
+First, common fields actually force the ratios of their row indices to tend uniformly to one. By Section 4, for n≤m we may assume m≤2n. If m≥(1+δ)n for some fixed δ>0, then the primes in (n,m] are all greater than m/2, occur with exponent one in m!, and have logarithmic mass (m−n)+o(m) by the prime number theorem. Only o(m) of this weight can be removed by the cube-free part of C_m. A remaining prime greater than 3 gives the same total-ramification versus p-unit contradiction as in Section 4. This holds for every fixed δ, proving m/n=1+o(1).
+
+Suppose three distinct normalized values N_i come from a common field K, with smallest row n and all row indices n_i≥n. By Section 4, their small embeddings must be distinct. Write L= n log n. The preceding refinement and log C_i=o(n_i log n_i) give log N_i∼L and |log N_i−log N_j|=o(L). Moreover each ratio N_i/N_j is a rational whose numerator and denominator in lowest terms have logarithms o(L): before cancellation they are products of a C_i and the factorial quotient n_j!/n_i! (or its reciprocal), each of logarithmic size o(L).
+
+Let η=ε_1 ε_2 ε_3, an integral norm-one unit in K. With the three distinct small embeddings, the vectors w_i of Section 4 sum to zero, so the logarithm of the absolute value of η at each embedding is o(L). In particular, if η≠1, then log |Norm_K/Q(η−1)|≤o(L), from the product of 1+|σ(η)| over the three real embeddings.
+
+For the opposite bound, let T consist of primes p>3 with 3∤v_p(N_1), taking N_1 to be the normalized value at the smallest row. As in Section 2, every such p is totally ramified in the common field, with unique prime P of residue degree one. The identities (ε_i−1)³=N_i ε_i imply v_P(ε_i−1)=v_p(N_i) for all i, even when this valuation is zero or a multiple of three. Hence η−1 belongs to P^a_p, where a_p=min_i v_p(N_i). At p>3, monotonicity of factorial valuations gives a_p≥v_p(n!)−Σ_i v_p(C_i). Multiplication by log p and summation over T therefore give
+
+    Σ_{p∈T} a_p log p ≥ M_3(N_1) − O(n) − Σ_i log C_i ≫ L.
+
+Here deleting p=2,3 costs O(n), the sum of the normalization logarithms is o(L), and the lower bound for M_3(N_1) is the one in Section 1. Because P has residue degree one, a nonzero integral η−1 consequently has absolute norm at least exp(cL) for some fixed c>0, contradicting its archimedean bound. Thus η=1.
+
+Now the exact vanishing of the logarithmic vector of η and the expansion in Section 4 imply, by subtracting any two of its embedding coordinates,
+
+    |log N_i−log N_j| = O(min_i N_i^(-1/2)) = exp(−(1/2+o(1))L).
+
+This is impossible for distinct N_i,N_j: a rational ratio with numerator and denominator exp(o(L)) differs from one (and hence its logarithm differs from zero, when near one) by at least exp(−o(L)). This contradiction rules out three distinct normalized values.
+
+In particular the fixed finite menu produces at least half as many distinct negative cubic fields as distinct normalized rows, up to a bounded initial segment. This is a field multiplicity theorem, not an exclusion of arbitrary exterior repeated primes in a single row.
