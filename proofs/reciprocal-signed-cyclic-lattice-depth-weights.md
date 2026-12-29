@@ -62,3 +62,41 @@ The strengthened inverse in §2 forces a post-plateau period factor even at comm
 because the difference quotient of the (q−1)th powers at the original nonzero common residue a^r≡−b is a q-unit. Also v_q(a^(r(q−1))−1)=w_a by LTE and q∤r, so w_*≤h (if both were >h the displayed difference would have larger depth). At modulus q^w_* the actual congruence a^r≡−b holds and a has order d=ord_q(a), since w_*≤w_a. The rank theorem applies there, giving (w_* log q)^2=o(d) as q^w_*→∞. At depth h+1 the two orders have wild factors q^max(0,h+1−w_a), q^max(0,h+1−w_b); their lcm L contains q^(h+1−w_*) and also the tame order d. These factors are coprime, so q^(h+1−w_*) d|L|rt−1 with the strengthened matched inverse. Consequently
     q^(h+1−w_*) (w_* log q)^2=o(rt)                         (D)
 uniformly along those constructed companions with q^w_*→∞. For h=1, w_*=1, recovering the stronger §2 result; indeed q d divides L exactly, without the harmless factor-two slack used there. For common-Wieferich h≥3, (D) retains a genuine q factor even if w_*=h. It depends on the deliberate common lifted-period inverse and does not assert the extra factor for an arbitrary reciprocal exponent. Exact contacts at their original depth alone instead give the plateau/excess restrictions of §1.
+
+
+## Pointwise logarithmic mass of all low-order layers in an actual row
+
+Let a≥2 and signed b≠0 be fixed integers multiplicatively independent up to sign, and write A_n=|a^n−b|. Ignore the fixed primes dividing ab. Their total valuation contributes only O_{a,b}(1) to log A_n for all sufficiently large n: a prime dividing exactly one base cannot divide A_n, and for a prime dividing both, n v_p(a)>v_p(b) eventually gives v_p(A_n)=v_p(b). For a remaining actual prime factor p write h_p=v_p(A_n), and regard it as h_p separate logarithmic layers of weight log p, labelled by j=1,...,h_p. Let
+    d_{p,j}=ord_{p^j}(a),    t_{p,j}=ord_{p^j}(b).
+These are both the true orders, including ordinary wild lifts and the native plateau. For fixed n they are nondecreasing divisibility chains in j.
+
+Uniformly over actual rows n≥1,
+    L_a(n,K):=Σ_{p,1≤j≤h_p: d_{p,j}≤K} log p = o_{a,b}(K^(3/2))     (K→∞).     (E)
+This is a pointwise layer-mass refinement, not a count averaged over exponents or over possible prime orders. To prove it, for every prime with any eligible layer let e_p be the largest j≤h_p with d_{p,j}≤K. All layers 1,...,e_p are eligible, by the divisibility chain. For each possible last order d≤K, group the full powers
+    M_d(n)=∏_{p:e_p>0, d_{p,e_p}=d} p^e_p.
+Then M_d(n)|A_n and M_d(n)|a^d−1, since each order at the selected full depth equals d, and the distinct prime powers in the product are coprime. By [logarithmic lattice rigidity, §4](shifted-power-uniform-logarithmic-rank-rigidity.md) we have
+    f(d):=sup_{n≥1} [log gcd(A_n,a^d−1)/sqrt d] →0     (d→∞).
+It is bounded for each fixed d, because the gcd divides a^d−1. Consequently
+    L_a(n,K)=Σ_{d≤K} log M_d(n)≤Σ_{d≤K} f(d) sqrt d=o(K^(3/2)),
+uniformly in n, by bounding f(d) by an arbitrary positive constant past a fixed threshold. This includes many layers at a single prime on its native plateau, since its selected power contains all those layers once.
+
+For target order, group the selected full powers by their last target order t≤J, so each group divides gcd(A_n,|b^t−1|). We have the elementary bound log|b^t−1|≪_b t and also the cited lattice theorem's log gcd(A_n,|b^t−1|)=o(sqrt(nt)) uniformly as nt→∞. Put η(n)=sup_{n'≥n, t≥1} log gcd(A_n',|b^t−1|)/sqrt(n't); then η(n)→0. Thus, uniformly in J≥1 as n→∞,
+    L_b(n,J):=Σ_{p,1≤j≤h_p: t_{p,j}≤J} logp
+        ≪_{a,b} min(J²,η(n) sqrt n J^(3/2)).                         (F)
+The elementary J² estimate is stronger in the primary target cutoff range J≪n, and the lattice estimate supplies another upper bound for sparse high-order labels.
+
+Both conclusions continue to bound the log mass of any selected subset of the actual qualifying layers, for instance only the extra layers j≥2, or only layers in a selected divisor of the row. More generally for a finite menu of permitted orders 𝒟 (not necessarily an initial segment), choose the greatest qualifying depth at each eligible prime and group by that order. Some smaller layers may not have their labels in 𝒟, so their full product is now an upper bound rather than equality, but the exact same argument yields at most Σ_{d∈𝒟} f(d) sqrt d for the chosen base-order layer mass. The analogous target-order bound is Σ_{t∈𝒟} min(C_b t,η(n) sqrt(nt)) for a fixed constant C_b.
+
+If an actual layer is reduced in the sense gcd(n,d_{p,j})=1, its target and base orders coincide, because b≡a^n mod p^j and ord(b)=ord(a)/gcd(ord(a),n). Thus the stronger base bound (E) applies equally to target-order cutoffs within the reduced layers. For prime n=r, the only nonreduced layers have r|d_{p,j}; the reduction gcd is exactly r and t_{p,j}=d_{p,j}/r. This statement does not claim they are rare.
+
+By (E), for every fixed C>0, the log mass of actual layers with d_{p,j}≤Cn^(2/3) is o(n). There is one (ineffective) positive function G(n)→∞, allowed to grow sufficiently slowly with G(n)≤n^(1/4), for which this remains true with C replaced by G(n). To choose it, for each fixed integer m take a late threshold at which the mass for C=m divided by n is at most 1/m, and n≥m^4; increase these thresholds to a strictly increasing unbounded sequence and let G(n)=m on its successive ranges. Meanwhile (F)'s elementary bound gives o(n) for t_{p,j}≤sqrt(n)/G(n). A union bound consequently gives, on EVERY sufficiently late actual row,
+    Σ_{p,j: d_{p,j}>n^(2/3)G(n), t_{p,j}>sqrt(n)/G(n)} log p
+       =log A_n−o(n)=n log a−o(n).
+For the reduced layers alone the larger base cutoff n^(2/3)G(n) may be used for both orders. This does not assert anything about how many prime layers carry that mass.
+
+In particular both large-order restrictions apply simultaneously to almost all logarithmic mass of any selected actual divisor retaining a fixed positive linear log mass. If the actual row is a true depth-two singleton A_n=p² Q_n with Q_n squarefree and gcd(p,Q_n)=1, and log p≤(½log a−δ)n for some fixed δ>0, then log Q_n≥2δn−O(1). All prime factors of Q_n occur exactly once in the original integer. The preceding pointwise theorem therefore yields
+    Σ_{q|Q_n: ord_q(a)>n^(2/3)G(n), ord_q(b)>sqrt(n)/G(n)} log q
+       ≥ log Q_n−o(n),
+ignoring the bounded coefficient primes. Thus any such actual singleton has a substantial logarithmic bank of exact-once companions with large tame orders of both fixed bases. This is an unconditional necessary condition for the cofactor, including intrinsic native simple primes, not an exclusion of the singleton. A square owner itself may have either quite large or quite small order and does not contradict the mass bound just by existing.
+
+The earlier [ordinary period inventory](dyadic-ordinary-period-inventory-singleton-pressure.md) has stronger averaged post-plateau mass bounds up to much larger power scales, but excludes the plateau from some of its mass counts. The present assertion is different: it is pointwise across EVERY actual row, includes complete eligible valuation prefixes, and uses strict little-o improvement for the base-order bound from the cited rank theorem. The target-order initial segment bound is elementary; its sparse-menu large-order refinement and the base-order result use the lattice theorem. No claim of novelty for the elementary grouping itself, nor for generic singleton exclusion.
