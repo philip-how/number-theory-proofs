@@ -4,6 +4,8 @@ Proofs, LaTeX sources, and Lean formalizations collected in December 2026. The g
 
 ## Selected results
 
+- **Explicit exceptional density for Erdős #11.** [Weighted Wieferich-cover bound](proofs/squarefree-dyadic-exceptional-density-bound.md) gives an unconditional limiting relative density of odd integers not expressible as a positive squarefree integer plus a positive power of two of less than $10^{-830}$ using the published Dorais–Klyve census, strengthened to $10^{-18200}$ by the independently checked cyclotomic-order certificate. The exceptional count has error $O(X/(\log\log X\,\log\log\log X))$ around its limiting density. This quantifies the averaged obstruction but does not prove that it vanishes.
+
 - **Limiting law for additive squarefree representations.** [Exact density and normalized representation law](proofs/squarefree-additive-density-and-representation-law.md) proves $d(A+\mathrm{SF})=\mu(\overline A+S)$ for every nonempty fixed $A$ and gives the full normalized dyadic representation distribution, all moments, positive variance, and a stretched-log Wasserstein convergence rate. The zero atom equals the finite-cover probability, strengthening the known Sun–Zhao qualitative equivalence. These are averaged-shift results, not fixed-shift squarefree infinitude.
 
 - **Explicit unramified cubic class extensions for signed dyadic rows.** [Signed-row class extensions](proofs/dyadic-signed-row-unramified-cubic-class-extensions.md) applies Kummer genus theory to obtain split unramified cyclic cubic extensions of actual product-row fields for prime $r\equiv5\pmod6$, and a direct plus-row extension for $r\equiv7,17\pmod{18}$, with local Frobenius criteria. These constrain class groups, not generic singleton square owners.
