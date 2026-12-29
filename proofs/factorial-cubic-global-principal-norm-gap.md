@@ -300,3 +300,167 @@ p\nmid I(\psi)\ \forall \text{ actual exterior repeated }p}} I(\psi)
 \tag{21}
 \]
 where the matching lower bound is from (17) under the named abc input, and the upper bound is the explicit elementary construction just given on the actual subpower profile. In particular under that named input (21) holds uniformly on every sufficiently large actual row whose repeated bank is nonempty. It does not apply to an empty repeated bank, when the original generator has subpower index. This sharp scale explains why merely constructing a generator avoiding all owner primes does not contradict the low-index gap; doing so incurs a much larger index scale. No square owner is excluded.
+
+## 7. Classical replacement by unit-angle descent, and the small-coefficient spectrum
+
+The lower half-exponent regime can also be handled **without abc**, using the classical complex Baker–Wüstholz logarithmic-form bound and the exact classical fundamental unit of the reverse cubic. The named effective abc result is needed only to assert a subpower exterior squarepart on *all* actual factorial rows; the argument here imposes no such input on the field itself.
+
+Fix $\delta>0$. For any actual repeated exterior prime $p$ with $e=v_p(J)\ge1$, suppose an integral generator $\psi=(W_0+A\theta+B\theta^2)/J$ has index $I$ with $v_p(I)<e$ and
+\[
+G=J^2 I\le F^{1/2-\delta},\qquad F=n!=RU^3,\quad X=\log F.
+\]
+Then, uniformly for sufficiently large $n$,
+\[
+\boxed{\quad
+ |B|\ll_c \sqrt{G/(RU)},\qquad
+ |A|\ll_c G/(RU B^2),\qquad
+ G=(1+o(1))\,3cRU\,|A|B^2 .
+\quad} \tag{22}
+\]
+Consequently no such deficient index can have $G<(3c-o(1))RU$, regardless of the actual owner height or the size of $J$. In the actual subpower repeated-part profile, this supplies the sharp $F^{1/3+o(1)}$ simultaneous exterior-avoidance scale of Section 6 classically on **both** sides, with no abc lower input. In particular on that profile the exterior gcd equality (17) holds classically as well.
+
+
+The all-height exclusion at the lower threshold $G\le (3c-\varepsilon)RU$ for fixed $\varepsilon>0$ is also a direct consequence of Wakabayashi's classical Thue-inequality theorem (Theorem 3, *Journal of Number Theory* 97 (2002), [primary text](https://www.sciencedirect.com/science/article/pii/S0022314X02000100)). Specifically for $a\ge360b^4$, the primitive solutions with $y\ge0$ to $|x^3+axy^2+by^3|\le a+|b|+1$ lie in the finite list of coordinate axes, $(\pm1,1)$, and the exact ratio $(x,y)=(-b/d,a/d)$ for $d=\gcd(a,b)$. Here $a=3cRU$, $b=2c^2R$ satisfy that hypothesis eventually; division by $\gcd(A,B)^3$ only decreases the form's absolute value. The coordinate axes and exact ratio are precisely the local deficient-index exclusions, and the two remaining primitive pairs have form magnitude asymptotic to $a$. Thus in particular the sharp $1/3$ exponent of Section 6 is classical on the subpower profile by this theorem as well. The descent below is for the wider range $G\le F^{1/2-\delta}$, in which it furnishes the coefficient spectrum and exact lattice minimization (30).
+
+### Step 1. The large-coefficient alternative
+
+The local deficient-index hypothesis excludes $A=0$, $B=0$, and $W=3UA+2cB=0$, as explained in Section 5. Put $\alpha=A-B\theta$, an algebraic integer in $\mathbb Z[\theta]$, with absolute norm $G$.
+
+The real-root approximation and derivative estimate from the [elementary reverse cubic index gap](factorial-reverse-cubic-elementary-index-gap.md) give
+\[
+|A-B\theta_0|\le G/(3cRU|B|^2),\qquad
+\theta_0=-2c/(3U)+O_c(1/(RU^4)).
+\tag{23}
+\]
+If $G/(3cRU B^2)\ge1/2$, then the first bound in (22) holds, and the second follows from (23) because $A\ne0$ and $|B|/U=o(1)$ in this range. In fact $|A|\ll G/(RU B^2)$. The constant term $2c^2R B^3$ of the binary expression is $o(RU|A|B^2)$, since $|B|/(U|A|)=o(1)$. Also $A^3=o(RU|A|B^2)$ by the bound on $A$ and $G\le F^{1/2-\delta}$. This proves the last assertion of (22).
+
+Otherwise the right-hand side of (23) is below $1/2$, and $A$ is a nonzero integer, so $|B|\gg_c U$. Combining both estimates (23),
+\[
+0<|W|\ll_c |B|/F +G/(R B^2).
+\]
+The last term tends to zero: using $|B|\gg U$ and $RU^2=F^{2/3+o(1)}$, it is $O(F^{-1/6-\delta+o(1)})$. Because $W$ is a nonzero integer, we obtain $|B|\gg_c F$. We will show this alternative is impossible.
+
+### Step 2. Balance the actual norm and bound the unit exponent
+
+Let $\theta_2=-\theta_0/2+i\ell$ with $\ell=\sqrt{3cRU+3\theta_0^2/4}>0$ and $\theta_3=\overline{\theta_2}$. Put $\tau=3U/(2c)$ and $\epsilon=1+\tau\theta$. The [classical trace-three theorem](factorial-trace-three-classical-unit-criterion.md) proves that $\epsilon$ is a fundamental unit in the convention $\epsilon_1\in(0,1)$, and both $\epsilon$ and $\epsilon^{-1}$ belong to $\mathbb Z[\theta]$. Write $E=1/\epsilon_1\asymp_c F$. The complex unit satisfies
+\[
+\epsilon_2=(3-\epsilon_1)/2+i\tau\ell,\qquad |\epsilon_2|=E^{1/2}.
+\]
+Choose an integer $j$ and put $\alpha=\beta\epsilon^j$, with $\beta\in\mathbb Z[\theta]$, balancing the real absolute value $|\beta_1|$ into $[G^{1/3}E^{-2/3},G^{1/3}E^{1/3})$. This gives
+\[
+G^{1/3}E^{-1/6}\le|\beta_2| \le G^{1/3}E^{1/3},\qquad
+\operatorname{house}(\beta)\ll_c F^{1/2-\delta/3}.
+\tag{24}
+\]
+In the large-$B$ alternative, (23) implies $|\alpha_2|\asymp |B|\ell$; hence
+\[
+\log|B|=\tfrac j2\log E+O_c(X),
+\qquad j\ge2
+\tag{25}
+\]
+for sufficiently large $n$. For the latter assertion, $\log |\alpha_2|\ge (7/6-o(1))X$ and $\log|\beta_2|\le(1/2-\delta/3+o(1))X$.
+
+We use only the classical complex Baker–Wüstholz bound for linear forms in logarithms of fixed-degree algebraic numbers ([primary source](https://doi.org/10.1515/crll.1993.442.19)). Put
+\[
+v=\frac{\beta_2/\beta_3}{(\theta_0-\theta_2)/(\theta_0-\theta_3)},\qquad
+w=\epsilon_2/\epsilon_3.
+\]
+These lie in the cubic splitting field of degree at most six, have complex absolute value one and absolute logarithmic heights $O_c(X)$ by (24), the algebraic height inequalities and the sizes of the conjugates of $\theta,\epsilon$. Since $A/B$ is rational and $\theta_0$ irrational, cross multiplication gives
+\[
+0<|vw^j-1|
+=\left|\frac{(A/B-\theta_2)(\theta_0-\theta_3)}
+{(A/B-\theta_3)(\theta_0-\theta_2)}-1\right|
+\ll \frac{|A/B-\theta_0|}{\ell}
+\ll_c F^{O(1)} |B|^{-3}.
+\]
+Take principal logarithms of $v,w,-1$ and an integer $k=O(j+1)$ for which
+$\Lambda=\log v+j\log w-2k\log(-1)$ is the small logarithm of $vw^j$. Any zero logarithm can be omitted. This form is nonzero by the strict displayed inequality, and $|\Lambda|\ll |vw^j-1|$. The logarithmic-form bound in degree at most six gives
+\[
+\log|\Lambda|\ge -C_c X^2\log(2+j),
+\]
+whereas (25) gives $\log|\Lambda|\le -(3j/2)\log E+O_c(X)$. Since $\log E\asymp X$, this implies
+\[
+j\ll_c X\log(2X). \tag{26}
+\]
+In particular the exponent is only polynomial in the logarithmic factorial height; the bound uses no named effective abc result.
+
+### Step 3. Integer coordinates from the two complex phases
+
+Write $\beta=a+b\theta+d\theta^2$ with rational integers $a,b,d$. Interpolating its conjugates at the three roots separated by order $\ell$ gives
+\[
+|b|\ll_c \operatorname{house}(\beta)/\ell
+ \le F^{1/3-\delta/3+o(1)},\qquad
+|d|\ll_c \operatorname{house}(\beta)/\ell^2
+ \le F^{1/6-\delta/3+o(1)}.
+\tag{27}
+\]
+Here $\ell=F^{1/6+o(1)}$. For the linear coefficient the numerator in Lagrange interpolation is a sum of two roots, of size $O(\ell)$, and for the quadratic coefficient it is one.
+
+Define the small positive angle
+\[
+\lambda=\arctan\frac{3-\epsilon_1}{2\tau\ell}\asymp_c F^{-1/2}.
+\]
+The argument of $\epsilon_2$ is $\pi/2-\lambda$. In the large-$B$ alternative,
+\[
+\frac{\alpha_2}{-B\epsilon_2/\tau}
+=1-\frac{1+\tau A/B}{\epsilon_2}
+=1+O_c(F^{-3/2}).
+\]
+Indeed $1+\tau\theta_0=\epsilon_1=O(1/F)$ and (23), $|B|\gg F$, imply $\tau|A/B-\theta_0|=o(1/F)$. Taking arguments modulo $\pi$ (which disregards real signs) gives
+\[
+\arg\beta_2\equiv(1-j)(\pi/2-\lambda)+O_c(F^{-3/2})\pmod\pi.
+\tag{28}
+\]
+By (26), $j\lambda=o(1)$. Thus if $j$ is even, $\beta_2$ has phase close to $\pi/2$ modulo $\pi$ and $|\Re\beta_2|\ll|\beta_2|(j+1)\lambda=o(1)$ by (24). If $j$ is odd, analogously $|\Im\beta_2|=o(1)$. These conclusions give exact integer coefficient restrictions, since
+\[
+\Re\beta_2=a-3cRUd-(b\theta_0+d\theta_0^2)/2,\qquad
+\Im\beta_2=\ell(b-d\theta_0).
+\tag{29}
+\]
+
+**Even $j$.** By (27) the last bracket in the real-part identity is $o(1)$ (because $\theta_0=F^{-1/3+o(1)}$). Therefore $a=3cRUd$, and the cubic equation gives
+\[
+\beta=b\theta-2c^2Rd/\theta.
+\]
+If $b\ne0$, factor $\beta_2=b\theta_2(1-2c^2Rd/(b\theta_2^2))$. The correction inside the parentheses has magnitude $O_c(|d|/(U|b|))=o(1)$ and imaginary part
+\[
+O_c\!\left(\frac{|d|}{U|b|}\frac{|\theta_0|}{\ell}\right)=o(\lambda),
+\]
+by the real and imaginary parts of $\theta_2^2$ and (27). Therefore $\arg\beta_2\equiv \arg\theta_2+o(\lambda)$ modulo $\pi$. Since
+\[
+\arg\theta_2=\pi/2-\arctan(-\theta_0/(2\ell))
+=\pi/2-\lambda/3+o(\lambda),
+\]
+comparison with (28) forces $j=2/3+o(1)$, impossible for an integer. If $b=0$, then $d\ne0$ and $\arg\beta_2\equiv-\arg\theta_2\pmod\pi$, giving instead $j=4/3+o(1)$, equally impossible. The small errors in these comparisons do not cross any ambiguity of the argument, since all phases are compared near $\pi/2$ modulo $\pi$ and $j\lambda=o(1)$.
+
+**Odd $j$.** By the imaginary-part identity (29) and (27), $b=0$, so $\beta=a+d\theta^2$. If $d=0$, its argument is zero modulo $\pi$; (28) would force $j=1+o(1)$, contrary to $j\ge2$. Thus $d\ne0$. Put $K_0=a-3cRUd$. If $K_0=0$, the same $\beta=-2c^2Rd/\theta$ has phase near $\pi/2$, contradicting the odd-$j$ phase near zero. Therefore $K_0$ is a nonzero integer. By (29),
+\[
+\Re\beta_2=K_0-d\theta_0^2/2,\qquad \Im\beta_2=-d\theta_0\ell.
+\]
+The tiny correction $d\theta_0^2=o(1)$ implies that the real part has sign $K_0$. Since $j$ is odd and $j\ge3$, equation (28) shows that its tangent is positive, with magnitude $O((j+1)\lambda)$: the error $O(F^{-3/2})$ is smaller than the positive $(j-1)\lambda$. Thus $d$ and $K_0$ have the same sign. Also
+\[
+|K_0|+o(1)\gg_c |d|\,|\theta_0|\ell/((j+1)\lambda)
+\asymp_c RU|d|/(j+1).
+\]
+The last comparison uses $\tau|\theta_0|=1-\epsilon_1$ and $\lambda\asymp1/(\tau\ell)$. In the real embedding, $\beta_1=K_0+3cRUd+d\theta_0^2$, so the common sign gives $|\beta_1|\ge3cRU|d|$. Its complex embedding has absolute value $\gg|K_0|$, by the small correction. Taking the norm,
+\[
+G=|N_{K/\mathbb Q}\beta|
+ \gg_c (RU)^3 |d|^3/(j+1)^2
+ \ge F^{1-o(1)}
+\]
+by (26) and $R\ge1$. This contradicts $G\le F^{1/2-\delta}$.
+
+The large-$B$ alternative is impossible in both parities. The small-coefficient alternative of Step 1 therefore holds, proving (22).
+
+### Consequences for actual small indices
+
+Whenever $I\le (3c-\varepsilon)RU/J^2$ with fixed $\varepsilon>0$, we have $G=J^2I\le(3c-\varepsilon)RU=F^{1/3+o(1)}$. Any deficient exterior exponent would contradict (22), since $|A|B^2$ is a positive integer. Thus all low indices in this explicit range are divisible by the full exterior $V$. On the profile $J=F^{o(1)}$, the range includes all $I\le F^{1/3-\delta}$ for any fixed $\delta>0$, and the gcd assertion of Section 6 holds classically. The explicit construction there then gives the matching classical exterior-free index scale.
+
+More precisely, on the subpower profile with nonempty repeated bank, let $\mathcal L$ be the pairs $(A,B)\in\mathbb Z^2$ for which some integer $W_0$ makes $\psi=(W_0+A\theta+B\theta^2)/J$ integral and prime to every repeated exterior prime in its index. Set $m_\mathcal L=\min_{(A,B)\in\mathcal L}|A|B^2$. This is a positive integer by the local exclusions; the explicit generator construction of Section 6 bounds it by $F^{o(1)}$, as its coefficients in these coordinates are of subpower height. Then
+\[
+\boxed{\quad
+ \min_{\psi\text{ simultaneously exterior-free}} I(\psi)
+ =(1+o(1))\,\frac{3cRU}{J^2}\,m_\mathcal L .
+\quad} \tag{30}
+\]
+Indeed the minimizer of the left side has subpower-adjusted $F^{1/3}$ index by that construction and so satisfies (22), giving the lower bound in (30). A minimizer of $|A|B^2$ in $\mathcal L$ has $A,B$ individually subpower, so its binary form is asymptotic to $3cRU A B^2$ directly, giving the upper bound. The unspecified constant coefficient has no effect on the index. This reduces the sharp factor of the minimum to an actual lattice minimization problem; it is not an assertion that the repeated bank is empty, or that the minimum is small enough to contradict repeated ownership.
