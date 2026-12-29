@@ -117,3 +117,26 @@ Finally forbid the residues for q>z. Each such q removes at most X/q+1 actual m 
 Choose C₅>C₆+1, sufficiently large compared to the exponent constant of the lower bound, and take X large; this is negligible in the overall count. All retained G=1 rows have exact minimum-depth colored profile and no ordinary low-rank square owner. The mismatch F≠0 forces an actual colored companion of d_q>R, with depth not divisible by3, as before. The small-prime roughness and m≡0 mod6 restrictions are retained. This completes the weighted superlogarithmic variant.
 
 The extra order range comes from a sparse-product discrepancy estimate, not an assumed equidistribution of the full tame-period classes. No common-Wieferich low-rank square owner at prime height q>2R is removed in general, and no high-order square owner is ruled out.
+
+## 5. Additional high-tame-order divisibility screens at the same anchor-free density
+
+In the weighted superlogarithmic range and conclusion of Section 4, one may simultaneously impose the following further full-contact removal. Keep
+    B=√(2R),     M_small=∏_{p≤B}p^floor(log(2R)/log p)
+as above. Let P be ANY chosen menu of parent primes B<r≤R satisfying
+    ∑_{r∈P}1/log r ≤ C_menu √R
+for a fixed constant C_menu. The selected actual rows can additionally be required to have no prime factor q>3 with
+    d_q | M_small r for some r∈P,
+nor any prime factor q>3 with d_q|M_small. There is no separate bound on d_q or q in this additional divisibility family. It includes ranks potentially as large as r M_small, far beyond the unstructured tame-order cutoff R. The constants in the density lower bound may now depend on C_menu. This applies to ordinary and nonordinary primes alike. The unstructured low-order ordinary-square-owner removal, prime roughness and fresh noncube2 factor conclusions remain as stated.
+
+Examples of admissible parent menus are all primes B<r≤B(log B)^2 (for R large, Chebyshev's bound gives the displayed budget), or any O(√R log R) primes in [R/2,R], chosen adaptively if desired. The latter permits individual rough parent factors near R.
+
+Proof. For m a multiple of M_small, any q with d_q|M_small is absent since 4^m+3≡4 modq. In the other case d_q|M_small r with r∤M_small and r appearing to depth one in d_q; write d_q=k r, k|M_small. This r is unique within the menu. Compatibility with some such m forces (-3)^r≡1 modq because d_q divides r m. Hence q divides the fixed nonzero integer (-3)^r−1 and exceeds r. In fact the order of −3 is exactly r, since it divides prime r and cannot be 1 modulo q>3. Thus the number of possible *compatible* primes in the additional r-family is at most log|(-3)^r−1|/log r≪r/log r, independent of the possibly huge base order k r. Each such prime gives at most one forbidden residue of x_r=m mod r: the small tame coordinates are already pinned to zero modulo k. This forbidden value is nonzero, because x_r=0 would imply d_q|m and hence no contact.
+
+Add these forbidden values to the existing unary contact bans on each chosen coordinate r. The old banned fraction is at most R/r²<1/2, and the extra fraction is O(1/log r), so the combined forbidden fraction is <3/4 for large R. All allowed domains continue to contain zero. Their total logarithmic density loss is
+    O( R∑_{r>B}1/r² + ∑_{r∈P}1/log r )
+      = O_{C_menu}(√R).
+The same minimum-depth colored F from Section 2 still is a sum of unary functions, with F(0)≠0. The nonconstant-fiber argument again ensures ≥1/(2R) relative mismatches on the enlarged restrictions, so the independent-coordinate mean μ of the resulting G is at least exp(−O_{C_menu}(√R)).
+
+In Section 4's product expansion include the additional forbidden values in U_r. The increment to S=∑κ_r/r is O_{C_menu}(√R), dominated asymptotically by the prior upper bound O(R^{3/4}/(log R)^{3/2}). The increment to ∑κ_r is O(∑_{r∈P}r/log r)=O_{C_menu}(R^{3/2}), which has the same logarithmic cost in the truncation error as before. Every additional restriction is unary on a prime r≤R; thus the weighted CRT proof for any further residue modulus on primes >2R is unchanged. The subsequent high-depth and ordinary-square q-adic sieve remains precisely the original one for the unstructured d_q≤R bank: no lifting constraints need be added for the supplementary family because its tame contacts have already been removed entirely. Taking the same R≤c(log X)^(4/3)(loglog X)^(2/3) with c made suitably small if needed, and choosing the tail cutoff constant for the new density bound, finishes the result.
+
+Consequently these anchor-free rows avoid not only every ordinary repeated prime in the unstructured low-order range, but also these entire high-base-order, smooth-times-adaptive-prime families of actual factors. It remains possible for an arbitrary singleton owner to have an order outside all these tested families; this is not fixed-shift squarefree infinitude.
