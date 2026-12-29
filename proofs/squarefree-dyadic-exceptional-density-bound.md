@@ -166,3 +166,28 @@ Together these give \(\log\mathbb E e^{66LS}<600\), and therefore
 \]
 
 This is a bound on the actual limiting relative density, even if a finite covering system exists. It also holds for the zero atom of the companion normalized representation law. A finite cover, if one exists, has positive Haar probability, which may be arbitrarily small; these estimates do not establish that probability is zero. They also do not control an infinite cover for a specified integer \(C\), or prove fixed-shift squarefree infinitude for either factorials or powers of two.
+
+
+## 5. A faster-decaying upper envelope at finite X
+
+Though the exact-density convergence above has a slowly decaying error, the same Chernoff argument gives the following stronger one-sided bound with the very same numerical constants:
+\[
+ E(X)\le 10^{-18200}N_{\rm odd}(X)
+       +O\left(\frac{X}{\log X\,\log\log X}\right).
+\tag{5}
+\]
+Without the cyclotomic rank certificate, replace \(10^{-18200}\) by \(10^{-830}\).
+
+To prove (5), first work on a dyadic interval \((2^K,2^{K+1}]\), allowing a truncated final interval. There are \(N\) odd integers in the interval considered. Every exponent \(1\le j\le K\) gives a positive difference. Take \(Y=\lfloor K/64\rfloor\) and \(M=2\prod_{3\le p\le Y}p^2\). The Chebyshev estimate gives \(M\le2\,2^{K/8}\). Put \(\gamma=0.001\), and call a low-prime profile rare if its total **active** covering mass \(\sum_{3\le p\le Y}I_p/\omega_p\) exceeds \(1-\gamma\). Section 2 bounds the deterministic ordinary-plus-known mass by \(0.474\), so a rare profile demands unknown Wieferich mass greater than \(1-\gamma-0.474=0.525\). By Sections 3–4, the Haar probability of a rare profile is less than the corresponding numerical constant \(\rho\) (\(10^{-18200}\) or \(10^{-830}\)). The count of odd integers with such a residue profile is at most \(\rho N+O(M)\), by complete odd-residue cycles.
+
+In a nonrare profile each active low-prime square hit class covers at most \(K/\omega_p+1\) exponents among \(1,\dots,K\). Thus at least \(\gamma K-\pi(Y)\ge\gamma K/2\) exponents survive all low-prime tests for sufficiently large \(K\); here \(\pi(Y)=O(Y/\log Y)=o(K)\) follows from Chebyshev. If an integer with a nonrare profile has no representation, each surviving exponent must be hit by a prime \(Y<p\le2^{(K+1)/2}\). For each fixed \(j,p\), at most \(N/p^2+1\) odd integers in the interval satisfy that hit. The total number of such exponent–prime–integer triples is therefore at most
+\[
+ K\left(N\sum_{p>Y}p^{-2}+O(2^{K/2})\right).
+\]
+Dividing by \(\gamma K/2\) bounds the additional exceptional integers by \(O(N/(K\log K)+2^{K/2})\). Hence the upper estimate on this interval is \(\rho N+O(N/(K\log K)+2^{K/2}+M)\). Summing complete dyadic intervals and the final truncated interval gives (5); the initial bounded range is absorbed in the error. This does not replace the two-sided exact-density statement, because \(\rho\) is only an upper bound for \(D\).
+
+The mass calculation also bounds the lower tail of the limiting representation law: writing \(\delta(C)\) for the Haar measure of admissible exponents from the companion note, \(\delta(C)\ge\max(0,1-0.474-S)\). Consequently for any \(b>u=1.5\cdot10^{-16}\) with \(b<0.526\),
+\[
+ \Pr(\delta(C)\le0.526-b)\le (eu/b)^{Lb}
+\]
+by (4), with \(L=106\) or \(1229\) as appropriate. This is a statement about the limiting random-shift law, not the density of squarefree values along any individually chosen shift.
