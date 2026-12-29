@@ -303,3 +303,67 @@ Assume also that the high-profile native bank in §6 with U=log N satisfies its 
 As a separate fixed-bank corollary, if the complete native owner set is finite, the weaker assumption L_ord(N)=o(N log N) along an unbounded sequence suffices. In the unconditional profile sieve §5(a), take its fixed R large enough to include every native owner's tame order as well as the fixed reference orders. In the fixed-R version a fixed positive fraction of every sufficiently large prefix avoids all native owners and every ordinary p≤c_R N log N. Eventual nonsquarefreeness on these rows would require distinct ordinary square primes of log weight ≥(1−o(1))log N, giving L_ord(N)≫_R N log N, a contradiction. Again the finiteness assumption and the ordinary little-o assumption are not proved here.
 
 The unconditional result of this section is the post-plateau log-mass upper bound (8)–(9), the density-one intermediate-period gaps at all native and ordinary lifts, and the high-height/high-rank alternative (10). The remaining ordinary owners may be genuine arbitrarily high-period singleton first hits with large total log mass; native plateau depths and high native directions are also not controlled. No fixed-shift infinitude claim is made without the extra hypotheses just stated.
+
+
+## 8. Transfer of the adaptive sieve to every post-plateau lift, and depth-weighted inventories
+
+### First-lift banks have exactly the ordinary phase structure
+
+Every ordinary-bank removal assertion of §§2, 4, 5 and 6 remains valid with the ordinary bank enlarged to ANY finite bank of actual first post-plateau owners,
+
+    p^(w_p+1) | a^n+c   for some positive n≤N,
+
+where w_p is from §7. This includes both ordinary square owners and true post-plateau lifts at base-native primes. Use the true first-lift period D_p=pd_p. The corresponding cardinality conditions on the enlarged bank are unchanged; in particular one may screen all first-lift owners satisfying (4), (5) or (6) with this D_p and the same tame ranks. The low-reference-profile assertions, allowable high-native selected bank, and number of genuine survivors in each of those sections are unchanged.
+
+To check the transfer, observe that an actual first-lift owner has precisely one phase modulo pd_p. At p modulo p the tame phase s satisfies gcd(d_p,s)=d_p/τ_p in the shifted exponent t=n−n0, exactly as before. The squarefree reference excludes a first-lift hit at t=0 for every p. No congruence of the phase origin at higher depths is assumed. These are all the facts about an ordinary prime used in the survivor comparison:
+
+- In the fixed-pin low-order profile proof used in §4, a small p is already frozen to the reference valuation. At an eligible p outside the pinned prime support, the full phase projects to one AP-parameter class modulo v=p d_p/gcd(d_p,H), where H is the pinned base modulus. Tame compatibility still requires τ_p|d_p/gcd(d_p,H), so pτ_p≤v≤p². The same conditional survivor correction C(v) and weighted sum over p>B apply without any change, because they use only this period formula and τ_p. The actual p^(w_p+1) contact class may be absent, in which case it contributes zero.
+- In the random valuation-unit pair anchor used in §§2, 5(b) and 6, every p≤Q0 is frozen by H_base, which contains the factors p and p−1. For Q0<p≤Q, if p|H then p−1|H too, so pd_p|H and no hit is possible by the squarefree reference. Otherwise the p-factor of the full period survives before the CRT compression. If p is selected, the matching exact t mod p unit label at this distinct wild coordinate is necessary for a compatible first-lift phase (or that phase has residue zero, in which case the selected exact unit with V_p=0 cannot match). Its probability is at most 2/[(p−1)J_p], cancelling the CRT compression factor p up to an absolute constant. If p is unselected, the p-factor simply remains in the compressed period. The tame pair conditions occur only at prime factors of τ_p|d_p|p−1, distinct from the wild factor p. Thus the prior ordinary expected bound C·4^ω(τ_p)/(pτ_p) follows identically by independence of the chosen prime-local labels. If p>Q, p cannot be a CRT prime, and the same bound follows with p retained. The extra low-order pins and mandatory selectors in §6 were already allowed in this calculation. Consequently the uniform weighted ordinary tail, now interpreted as the first-lift tail, is still o(1) over all such possible primes. It uses no common-Wieferich sparsity property.
+
+For either sieve, once the anchor and survivor cylinders are fixed, the actual phase upper count is the same one AP of period v, with identical rounding as before. All required bank counts are unchanged: the proof of (2) applies verbatim to ALL tame-supported primes with pd_p≤X (the ordinary qualifier was unnecessary for this bound), and the prime-height, base-order, target-order and height-adaptive inventories likewise concern all tame contacts. Thus we may include every actual first-lift owner with one of the desired inventory thresholds in the finite bank. Summing the same upper counts proves the transfer.
+
+Since any hit at a larger lift index implies the hit at the first lift, a prime excluded from this enlarged bank has NO post-plateau hit whatsoever. For example the unconditional dense profile sieve §5(a) now gives at least N(log N)^(-o(1)) genuine rows with the exact low-order profile, and such that every actual extra depth beyond w_p can only occur at a prime with p>Z=N(log N)^(1−ε), pd_p>Z^(5/3), d_p>Z^(2/3), τ_p>Z^(1/2). In particular every such prime has at most one *post-plateau* owning row through N, whatever its plateau depth is. Native plateau square contacts at those primes or elsewhere can still happen; their period d_p need not exceed N, and the assertion does NOT say the prime itself is private at all depths. The same post-plateau transfer applies to the combined full low-profile and sparse high-profile native bank of §6.
+
+### Rank inventory weighted by the attainable plateau depth
+
+For each tame-supported p let h_p be the largest depth h with 1≤h≤w_p for which b modulo p^h belongs to the subgroup generated by a modulo p^h. This exists because p is tame-supported, and any actual hit at some depth k forces h_p≥min(k,w_p). The subgroup at every depth up through w_p has the same order d_p. In particular at depth h_p its reduction to the group mod p is an isomorphism. Thus the multiplicative order of b modulo p^(h_p) is exactly τ_p.
+
+The inventory (1) admits the stronger version
+
+    Σ_{p tame:d_p≤Y} h_p log p ≪ Y^(3/2),
+    Σ_{p tame:τ_p≤Y} h_p log p ≪ Y².                (12)
+
+Indeed in the rank-two numerator product proof of (1), take the collision of monomials a^i b^j modulo p^(h_p) rather than modulo p, in the same group of order d_p. It supplies a nonzero rational numerator divisible by p^(h_p). The product of all bounded-box relation numerators is independent of which p selects which pair; its p-adic valuation is at least h_p for each p in the bank, so the sum h_p log p is bounded by the SAME O(Y^(3/2)) log product height. For the target order bank, the isomorphism above ensures p^(h_p) divides the numerator of b^(τ_p)−1, and the same one-dimensional product gives O(Y²). In particular the corresponding individual relation bounds yield
+
+    h_p log p ≪ sqrt(d_p),     h_p log p ≪ τ_p.
+
+No rank or depth distribution assertion is used. At a prime supporting even one actual first post-plateau hit we have h_p=w_p, by reduction to depth w_p.
+
+Write S_* for the tame-supported primes with h_p=w_p (this includes all ordinary tame contacts and all actual post-plateau owners, possibly some native primes without a compatible first lift). For any W≥1 and ℓ≥1 let a_ℓ=2/(3ℓ+2) and s_ℓ=3/(3ℓ+2) as in §7. The weighted inventory (12) strengthens (7) at large plateau heights:
+
+    M_ℓ(X;W) := Σ_{p∈S_*: w_p≥W, D_{p,ℓ}≤X} log p
+                 ≪ X^s_ℓ W^(−a_ℓ).              (13)
+
+Split at P=X^s_ℓ W^(−a_ℓ). The log mass below max(1,P) is O(max(1,P)) by Chebyshev. Above that split, d_p≤X/P^ℓ and (12), weighted by w_p=h_p≥W, gives O((X/P^ℓ)^(3/2)/W)=O(P) exactly by the exponents (if the order threshold is below 1, the bank is empty). If this inventory is nonempty, the individual depth bound w_p logp≪sqrt(d_p)≤sqrt X implies W≤C sqrt X with a fixed C. Consequently P=(X^(3/2)/W)^(2/(3ℓ+2))≥(X/C)^(2/(3ℓ+2)) is bounded below by a positive fixed constant for X≥3, uniformly in ℓ; hence max(1,P)≪P. This proves (13) uniformly even when P<1 or W grows with X.
+
+The same proof of (8) now gives actual lifted log mass restricted to w_p≥W and periods Y<D_{p,ℓ}≤X at most
+
+    O(W^(−a_ℓ) [N Y^(s_ℓ−1)+X^s_ℓ]),            (14)
+
+for every 3≤Y≤X. Use (13) on the dyadic weighted main tail and on the rounding sum; all actual post-lift hits have p∈S_*. Thus for fixed ℓ≥1, ε>0, ANY varying W=W(N)≥1 and ANY Y=Y(N)→∞, density-one actual rows have no post-plateau hit at lift ℓ with w_p≥W and
+
+    Y < D_{p,ℓ} ≤ N^(ℓ+2/3) W^(2/3) (log N)^(ℓ+2/3−ε).
+
+To verify the o(N) exceptional count, if Y<N split at D=N as in §7. For D≤N the bound (14) divided by log3 is o(N) uniformly since W^(−a_ℓ)≤1. For D>N use logp≥logN/(ℓ+1), and the upper endpoint X satisfies W^(−a_ℓ)X^s_ℓ=N(log N)^(1−s_ℓ ε) exactly. The high-period affected rows are therefore o(N) uniformly in W. If Y≥N just use the latter argument on the possibly smaller interval (and if Y≥X it is empty). This strengthens the unconditional gap for true large-depth native first lifts without any first-hit distribution hypothesis. It does not screen contacts confined within the plateau.
+
+Finally the attainable-depth weighting bounds even the **plateau part** of the radical deficit at primes which actually escape their plateau. For fixed ℓ≥1, the weighted period inventory
+
+    M̃_ℓ(X):=Σ_{p∈S_*:D_{p,ℓ}≤X} w_p log p
+              ≪_ℓ X^(3/[2(ℓ+1)]) (log X)^(−ℓ/(ℓ+1))        (15)
+
+follows by splitting at P=X^(1/(ℓ+1))(log X)^(2/[3(ℓ+1)]). Below P use the individual w_p logp≪sqrt(d_p)≤sqrt p and the Chebyshev prime-count bound, giving O(P^(3/2)/log P). Above P use (12) with d_p≤X/P^ℓ, giving O((X/P^ℓ)^(3/2)). These are of the same displayed order for fixed ℓ and large X; bounded X is absorbed in the constant. For ℓ=1 the exponent 3/4<1 makes its weighted reciprocal-period tail summable. On a first-lift owning row at p, the plateau's contribution to the radical deficit is (w_p−1)log p, not w_p copies, because the first prime power is radical mass. Count it only ONCE per such prime per row, regardless of the number of further actual lifts. Thus summing the actual first-lift AP count as before and using (15) gives
+
+    Σ_{n≤N} Σ_{p:p^(w_p+1)|a^n+c, pd_p≤X} (w_p−1) log p
+        ≪ N + X^(3/4)/sqrt(log X).                         (16)
+
+In particular this plateau contribution is O(N) up through first-lift period X=N^(4/3)(log N)^(2/3). Combining with the post-plateau mass bound of §7 controls these two portions of the true radical deficit, with their separate period cutoffs and no double counting. It still gives NO logarithmic mass upper bound for pure plateau-native repeated owners of arbitrary order, or for high first-lift singleton owners. All conclusions are fixed-shift partial arithmetic restrictions, not a resolution of squarefree infinitude.
