@@ -215,3 +215,29 @@ Indeed §3 applies unchanged and gives \(B>0\), \(s_0=\sqrt{-N/B}>0\) rational a
  P_m(T):=\sum_{j=0}^k\binom m{2j}T^{m-2j}(T^2+C)^j=C^k X.
 \]
 The polynomial \(P_m\) has integer coefficients, all its nonzero coefficients positive, leading \(2^{m-1}\), zero constant, and at least two distinct monomial exponents (since \(m\ge3,C>0\)). The rational root theorem shows \(T\) is a rational unit outside the fixed set of primes dividing \(2ac\). Also \(C^k X\) is a unit outside this set. The displayed equality, after division by \(C^k X\), is a nondegenerate linear equation in elements of a fixed finitely generated multiplicative group: no proper subsum of the positive terms can equal their full sum. The classical finite-rank S-unit equation theorem of [Evertse, Schlickewei and Schmidt, *Linear equations in variables which lie in a multiplicative group*](https://annals.math.princeton.edu/2002/155-3/p04) gives only finitely many ordered tuples of these normalized monomial terms. The ratio of two distinct monomial terms determines a nonzero fixed power of \(T\), so only finitely many positive \(T\) are possible, hence finitely many \(X\). This contradicts \(n\to\infty\). The argument handles positive perfect odd-power and even shifts in arbitrary bases, but unlike §§1–4 uses the classical S-unit theorem, gives no effective cutoff, and requires bounded \(q\).
+
+## 9. Near squares after arbitrary dyadic scaling
+
+The norm criterion is unchanged even if the scale is not the minimal parity scale. Let \(c\ne0\) be a fixed odd integer, suppose \(2^n+c=z^2 M>0\) with \(z>1\), and take any nonnegative integer \(j\equiv n\pmod2\). Write
+\[
+ 2^j M=u^2+B,\quad X=2^{(n+j)/2},\quad N=-2^j c,\quad b=|B|.
+\]
+Here \(u\) is a positive integer; \(B\) need not be divisible by \(2^j\). If \(0<b\le u^2/2\) and \(u>20b|N|Q^2\) with the normalization parameters of §§1–2, then for \(c>0\) there is no solution. For \(c<0\), the only possibility is that \(n,j\) are even, \(-c=s_0^2\) is an odd square, and the square divisor \(z^2\) is inherited from the half-index limb \(2^{n/2}-\operatorname{sgn}(B)s_0\). Thus the obstruction is valid after any dyadic rescaling, subject to the explicit bound with its actual \(N\).
+
+Indeed \(X^2-(u^2+B)z^2=N\) and \(z\) is odd. First consider the odd-\(q\) orbit. By (8) and (6), \(N_*>0\) and \(N_*=-BN>0\) gives \(Bc>0\). Inverting as in §§3 and 7 gives
+\[
+ \alpha=s\lambda E^k,\quad s=\sqrt{|N|/b}\in\mathbb Q_{>0},\quad m=2k+1.
+\]
+If \(k=0\), then \(z=s\) and \(X=uz\), impossible for odd \(z>1\). Otherwise, at every odd prime \(\ell\mid c\), the argument of (10) gives \(v_\ell(|c|)=m v_\ell(b)\): if \(b\) is a unit, positive valuation of \(s\) contradicts \(X\) being a power of two; otherwise the norm equation gives \(u\) a unit and the binomial numerator is an \(\ell\)-unit. Hence \(|c|=C^m\) with \(C\) an odd positive integer. The square condition for \(s\) also gives
+\[
+ b=2^{j+2w} C R^2
+\]
+for an integer \(w\) (possibly negative) and an odd positive integer \(R\). Set \(T=u/(2^wR)>0\). Substitution yields
+\[
+ 2^{jk}X=\sum_{i=0}^k\binom m{2i}T^{m-2i}(T^2+\sigma 2^j C)^i,\qquad \sigma=\operatorname{sgn} B.
+\]
+The polynomial has leading coefficient \(2^{m-1}\) and zero constant. The rational root theorem gives \(T=2^r\) with \(r\in\mathbb Z\). The inequality \(b/u^2\le1/2\) implies \(T^2\ge2^{j+1}C\), so \(2r>j\); the radicand is positive of exact 2-adic valuation \(j\). The final term has uniquely smallest valuation \(r+jk\), forcing \(X=T\); but the final term divided by \(2^{jk}\) is at least \(mT\), and all terms are positive. This excludes every odd-\(q\) orbit.
+
+If \(q\) is even and \(c>0\), the reduced norm is negative and the only possible line in (8) would give normalized embedding exactly \(L\), excluded. If \(q\) is even and \(c<0\), the same line is excluded and the reduced norm \(N=2^j|c|\) must be a square, so \(j,n\) are even and \(|c|=s_0^2\). Put \(s=2^{j/2}s_0\). The orbit is \(\alpha=s E^k\) with \(k=q/2\ge1\), \(Y=2u^2/b+\sigma\ge3\), and \(C_k(Y)=X/s=2^{n/2}/s_0\), where the polynomial \(C_k\) is defined in §7. If \(n\ge2\), the exact Chebyshev argument there excludes even \(k\) and odd \(k>1\), with \(X\) replaced by \(2^{n/2}\) and \(s\) by \(s_0\). Thus \(k=1\), \(X-\sigma s=u z\), \(b=2su/z\). Since \(z\) is odd and coprime to \(s_0\), all of \(z^2\) divides \(2^{n/2}-\sigma s_0\). The only possible even positive \(n\) already satisfies \(n\ge2\). The zero residual is governed directly by \((X-uz)(X+uz)=N\).
+
+If the scaling exponent is fixed, the same estimates as §5 apply whenever \(u\ge2^{\delta n}\), \(|B|\le u^{\delta/2}\), with any fixed \(0<\delta\le1/2\). For growing scaling exponents the quantitative norm condition, rather than a uniform power-size range, is the precise assertion.
