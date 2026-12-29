@@ -13,7 +13,7 @@ Put A=M+s>1, s=±1, and write A=D z^l with D positive l-power-free. Suppose D>1.
  E=\mathbf Q(\zeta_m,\zeta_l),\quad R^m=-s/M,\quad
  L=E(R),\quad F=L((D/M)^{1/l}),
 \]
-the field F has an infinite everywhere-unramified pro-l extension in which **every prime of F above every rational prime q≤n splits completely**. In fact the restricted Hilbert class group has an elementary abelian l-quotient of rank at least m−1. The absolute degree of F is at most l(l−1)m phi(m)=O(n²).
+the field F has an infinite everywhere-unramified pro-l extension in which **every prime of F above every rational prime q≤n splits completely**. In fact the restricted Hilbert class group has an elementary abelian l-quotient of rank at least m−1. The absolute degree of F is at most l(l−1)m phi(m)=O(n²). Section 6 sharpens this to degree O(n) with m comparable to sqrt n, retaining every splitting condition.
 
 For fixed signed nonzero c, take C=|c| and s=sign(c), so the raw shifted factorial is n!+c=CA. The hypotheses on C and v_l(M) hold eventually. If l is odd then D>1 for all sufficiently large n, by section 5. If l=2 and s=−1 then D>1 for all sufficiently large n. If l=2 and s=+1, only the perfect-square normalized Brocard-type rows are excluded by this hypothesis.
 
@@ -85,3 +85,42 @@ If l=2 and s=−1, a square A would give M=z²+1, impossible because every ratio
 For fixed odd l and log C=O(n) (in particular fixed c), the elementary argument in [Higher perfect powers in normalized shifted factorials](factorial-normalized-higher-perfect-powers.md) rules out A=z^l, for either sign: M=z^l−s is a difference or sum with 1. Every q|M with q≠l, q not congruent to 1 mod l, divides the appropriate linear factor z−1 or z+1 to its full valuation, because the remaining cyclotomic quotient there is l times a unit. By the prime number theorem in the fixed progression and Legendre's formula the other primes account for (1−1/(l−1)+o(1)) n log n of the logarithmic mass of n!, and deleting C of log size O(n) leaves that estimate unchanged at leading order. Yet the linear factor has logarithm at most (log M)/l+log2=(1/l+o(1))n log n. Since 1−1/(l−1)>1/l for every odd prime l, this is impossible. Thus all sufficiently large fixed signed shifts satisfy D>1 for odd l.
 
 The construction applies irrespective of whether A has a repeated prime. It cannot by itself distinguish a squarefree row from a nonsquarefree row with nontrivial l-free kernel. Unlike the earlier fixed-prime rational genus sector, the large degree m is chosen from n, without requiring a particular exterior contact prime to have bounded height. The proof only uses existence of at least one exterior valuation not divisible by l; for l=2, that existence on positive normalized perfect-square rows is exactly what the hypothesis excludes.
+
+## 6. Degree improvement to O(n)
+
+The O(n²) absolute-degree claim above can be sharpened to O(n), without changing the full prescribed splitting bank or kernel hypothesis.
+
+Keep the fixed m0 and l as before, but choose k among primes in [K,2K], where
+\[
+ K=B\sqrt n
+\]
+and B>0 is a sufficiently large fixed constant. There are \(\gg K/\log K\) such primes. Avoid all prime divisors of m0 l(l−1) and all valuations v_q(M) for q≤1+n/K. Since k>√n and the valuations are ≤n, each of those O(n/(K\log n)) prime-indexed integers excludes at most one candidate; the other q have v_q(M)<K≤k. Thus we retain gcd(m,v_q(M))≤m0 for every q≤n. The excluded count is O(n/(K log n))=O(B^−2 K/log K), by Chebyshev's prime bound on q≤1+n/K. Taking B sufficiently large retains a fixed positive proportion of the candidate primes.
+
+We may also choose such k with \(\tau(k-1)\ll\log K\), where tau is the ordinary divisor function. To see this, the elementary divisor pairing bound and Brun–Titchmarsh inequality give
+\[
+ \sum_{K\le k\le2K,\ k\ {\rm prime}}\tau(k-1)
+ \le 2\sum_{d\le \sqrt{2K}}\pi(2K;d,1)
+ \ll \frac K{\log K}\sum_{d\le \sqrt{2K}}\frac1{\varphi(d)}
+ \ll K .
+\]
+The last estimate follows from \(d/\varphi(d)=\sum_{r\mid d}\mu^2(r)/\varphi(r)\) and convergence of \(\sum_r\mu^2(r)/(r\varphi(r))\). Hence Markov's inequality, together with the prime number theorem, gives a fixed positive proportion with tau≤C0 log K for an absolute sufficiently large C0. Choose C0 so this proportion is at least three quarters, and B so the excluded-valuation fraction is at most one quarter; finite fixed exclusions are harmless. As before m=m0 k is odd squarefree coprime to l, and m factors at most n. Now m=o(n), so the strong Hensel requirement v_l(M)/m>2 is even easier.
+
+The key improvement is to use both ramification and residue degree in the count of splitting relations. We have absolute ramification index e≥k at every q≤n. If q≠k, its absolute residue degree is at least \(\operatorname{ord}_k(q)\), because F contains the cyclotomic field Q(zeta_k), unramified at q. For q=k use just e≥k. Therefore
+\[
+ |S|\le [F:\mathbf Q]\frac1k
+ \left(1+\sum_{q\le n,\ q\ne k,\ q\ {\rm prime}}
+       \frac1{\operatorname{ord}_k(q)}\right).
+\]
+For a nonzero residue a mod k, the number of primes q≤n in that residue is O(n/(k log(n/k))), uniformly by Brun–Titchmarsh, since k is comparable to sqrt n. In the cyclic group F_k^*,
+\[
+ \sum_{a\in\mathbf F_k^*}1/\operatorname{ord}(a)
+ =\sum_{d\mid k-1}\varphi(d)/d\le\tau(k-1).
+\]
+Consequently
+\[
+ \frac{|S|}{m^2}
+ \le l(l-1)\frac{\varphi(m)}m
+       \left(\frac1k+O\left(\frac n{k^2\log(n/k)}\tau(k-1)\right)\right)
+ \ll \frac1{B^2}+o(1).
+\]
+Taking B large enough ensures \(|S|<m^2/32\) for all sufficiently large n. The archimedean contribution is still below m²/32 and all arguments of sections 2–4 go through, now with m comparable to sqrt n and [F:Q]=O(n). In particular the elementary l-class quotient has rank at least a positive constant times sqrt n, and the infinite tower still splits every prime above every rational q≤n. This refinement relies only on the usual prime number theorem and Brun–Titchmarsh bound, not on any new assertion about smooth shifted primes or the distribution of actual exterior contacts.
