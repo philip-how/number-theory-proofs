@@ -157,3 +157,61 @@ Indeed \(2J\le q+1,\ q\le\log(\alpha/\sqrt{|N|})/\log L\). For fixed \(b>1\) thi
 ## 6. Scope
 
 This is a direct exclusion of an actual entire-cofactor shape, including moving residuals of either sign, and all actual square divisor bases, not merely a restriction on shared owners, prime orders, or fixed geometric cofactor menus. Nevertheless an arbitrary cofactor need not be anywhere near a parity-compatible square with the required relative error. The nearest-square gap is generally of order \(t\), well beyond the guaranteed example \(t^{\delta/2}\). Nothing here establishes any fixed translating constant with infinitely many wholly squarefree values.
+
+## 7. Negative odd dyadic shifts: exact half-index transfer as the only exception
+
+The same elementary reduction gives a complete description of the surviving branch for negative odd shifts. Fix a positive odd integer \(c_0\) and suppose
+\[
+ 2^n-c_0=z^2(2^e t^2+d)>0,\qquad e=n\bmod 2,\quad z,t\ge1,\quad z>1 .
+\]
+Use the notation of §1 but with \(N=2^e c_0>0\). Assume \(d\ne0\), \(b\le u^2/2\), and the strict denominator condition \(u>20b|N|Q^2\), with either of the admissible choices of \(Q\) from §1. Then necessarily \(e=0\), \(c_0=s^2\) for a positive odd integer \(s\), and
+\[
+ X-\sigma s=u z,\qquad b=\frac{2su}{z},\qquad \sigma=\operatorname{sgn}d.
+\tag{13}
+\]
+In particular the entire square divisor \(z^2\) already divides the half-index limb \(2^{n/2}-\sigma s\). For nonsquare \(c_0\), or for odd \(n\), there are no such solutions. The zero residual is again excluded for large \(n\) by the difference of squares.
+
+Indeed the two forms (8) remain the only reduced possibilities. The second, \(\alpha_*=Z_*\lambda\), has normalized embedding exactly \(L\) and is impossible in the half-open interval (6). Hence \(Z_*=0\) and \(N_*>0\) is a rational square.
+
+First suppose \(q\) is odd. Then necessarily \(B=-b<0\) and \(bN\) is a square. Put \(s_0=\sqrt{N/b}\in\mathbb Q_{>0}\) and \(k=(q-1)/2\). The inverse transformation gives \(\alpha=s_0\lambda E^k\), just as in (9) with \(b\) instead of \(B\). If \(k=0\) then \(z=s_0\) is a positive integer, \(X=u z\) and \(c_0=|d|z^2\); since \(c_0\) is odd and \(X\) is a power of two, \(z=1\), excluded.
+
+For \(k\ge1\), put \(m=2k+1\). The argument of (10) applies with \(b=2^e|d|\), because modulo an odd prime of \(c_0\) dividing \(b\), \(D\equiv u^2\), and the norm equation again makes \(u\) a unit. Explicitly a prime \(\ell\mid c_0\) must have \(\beta_\ell=v_\ell(|d|)>0\) or else \(s_0\) has positive valuation and \(X\) would too. The rational binomial numerator is congruent to \(2^{m-1}u^m\) modulo \(\ell\), so \(v_\ell(c_0)=m\beta_\ell\). Together with \(c_0/|d|=s_0^2\), this gives \(c_0=C^m\) and \(|d|=C R^2\) for positive integers \(C,R\), with \(C\) odd, including \(C=1\). Set \(T=u/R\). We obtain the analogue of (11),
+\[
+ \alpha=2^{-ek}\big(T+\sqrt{T^2-2^e C}\big)^m,
+ \quad
+ 2^{ek}X=\sum_{j=0}^k\binom m{2j}T^{m-2j}(T^2-2^e C)^j.
+\tag{14}
+\]
+The rational root theorem again gives \(T=2^r\), \(r\in\mathbb Z\), and \(b/u^2=2^e C/T^2\le1/2\) gives \(r\ge1\). The radicand \(T^2-2^e C\) is positive and has exact 2-adic valuation \(e\). The term \(j=k\) has uniquely smallest valuation \(r+ek\), exactly as in §4. Consequently \(X=T\). But the same term after division by \(2^{ek}\) is at least \(mT\), since \(T^2-2^e C\ge2^e C\ge2^e\). All the terms in the displayed binomial sum are positive. This contradicts \(m\ge3\). The entire odd-\(q\) branch is thus excluded.
+
+Now suppose \(q\) is even. Necessarily \(N=s^2\) is a positive rational square; since \(c_0\) is odd, this means \(e=0\), \(c_0=s^2\) with \(s\) a positive odd integer. The inverse transformation yields \(\alpha=s E^k\), with \(k=q/2\ge1\) because \(z>0\). Put
+\[
+ Y=\tfrac12\operatorname{Tr}E=2u^2/b+\sigma\ge3.
+\]
+Let \(C_j(Y)\) be the integer trace polynomial defined by \(C_0=1,C_1=Y,C_{j+1}=2Y C_j-C_{j-1}\); equivalently it is the rational part of \((Y+\sqrt{Y^2-1})^j\). The original equation gives \(X=s C_k(Y)\). If \(k\) is even, \(C_k(Y)=2C_{k/2}(Y)^2-1\), hence \(X/s+1=2 C_{k/2}(Y)^2\). The left has 2-adic valuation zero since \(X\) is even and \(s\) odd; the right has odd valuation. This is impossible.
+
+If \(k\) is odd, \(C_k\) has leading coefficient \(2^{k-1}\) and zero constant term. The rational root theorem for \(s C_k(Y)-X=0\) gives \(Y=2^r/S\), with \(S\) a positive odd divisor of \(s\) and \(r\in\mathbb Z\). For each odd prime \(\ell\mid s\), \(v_\ell(C_k(Y))=-v_\ell(s)<0\), so \(v_\ell(Y)<0\). Its leading term then has uniquely smallest valuation (its coefficient is an \(\ell\)-unit), and hence \(v_\ell(s)=-k v_\ell(Y)\). Consequently \(s=S^k\). Thus
+\[
+ X=\sum_{j=0}^{(k-1)/2}\binom k{2j}2^{r(k-2j)}(2^{2r}-S^2)^j .
+\tag{15}
+\]
+Since \(Y\ge3\), \(2^r\ge3S\) and \(r\ge2\). The radicand in (15) is a positive odd integer. Again its final term uniquely minimizes the 2-adic valuation to \(r\), so \(X=2^r\). For \(k>1\) that final term alone exceeds \(2^r\). Hence \(k=1\), and writing the rational and irrational coefficients of \(\alpha=s E\) gives precisely (13).
+
+Finally \(z^2\mid X^2-s^2\) implies \(z\) is odd and coprime to \(s\), as \(X\) is a power of two and \(s\) odd. By (13), \(z\mid X-\sigma s\), so no prime dividing \(z\) can divide the other limb: their gcd divides \(2s\). Thus \(z^2\mid X-\sigma s\), as asserted. Conversely every such inherited divisor with \(z^2\mid X-\sigma s\) yields the identity \(u=(X-\sigma s)/z\), \(b=2s(X-\sigma s)/z^2\) and cofactor \(u^2+\sigma b\); this converse identity does not assert that every inherited divisor meets the denominator condition. For the subexponential-residual range \(\log b=o(n)\) the exceptional solution has
+\[
+ \log u=\tfrac14 n\log2+o(n),\qquad
+ \log z=\tfrac14 n\log2+o(n)
+\]
+from (13) and \(X=2^{n/2}\). The near-square profile in that branch corresponds exactly to a balanced inherited half-index divisor. In all other cases, the power-size assumptions of §5 imply the strict denominator condition and yield the same exclusion as for positive shifts.
+
+## 8. General positive bases when the normalization count is bounded (optional classical S-unit extension)
+
+For any fixed integer base \(a\ge2\) and fixed positive integer \(c\) (not necessarily odd or coprime to \(a\)), assume an infinite sequence of actual cofactor equations (1) with base \(a\), unbounded \(n\), the strict denominator condition of §2, and a bounded normalization count \(q\). This includes the power-size conditions (2) with base \(a\) and also \(t\ge\exp(\delta n),\log(2|d|+1)=o(n)\) for fixed \(\delta>0\), by §5. Then the removed integer \(z\) is bounded; if \(\gcd(a,c)=1\), no such infinite sequence with \(z>1\) exists.
+
+Indeed §3 applies unchanged and gives \(B>0\), \(s_0=\sqrt{-N/B}>0\) rational and \(\alpha=s_0\lambda E^k\), \(m=2k+1\). Pass to a fixed parity \(e\) and fixed \(k\) (since \(q\) bounded). If \(k=0\), then \(z=s_0\) is a positive integer, \(X=u z\) and \(c=d z^2\), so \(z\) is bounded, and is 1 when \(\gcd(a,c)=1\). Otherwise let \(T=s_0 u>0\) rational and \(C=-N=a^e c>0\) fixed. Scaling the orbit gives
+\[
+ \alpha=C^{-k}\big(T+\sqrt{T^2+C}\big)^m,
+ \quad
+ P_m(T):=\sum_{j=0}^k\binom m{2j}T^{m-2j}(T^2+C)^j=C^k X.
+\]
+The polynomial \(P_m\) has integer coefficients, all its nonzero coefficients positive, leading \(2^{m-1}\), zero constant, and at least two distinct monomial exponents (since \(m\ge3,C>0\)). The rational root theorem shows \(T\) is a rational unit outside the fixed set of primes dividing \(2ac\). Also \(C^k X\) is a unit outside this set. The displayed equality, after division by \(C^k X\), is a nondegenerate linear equation in elements of a fixed finitely generated multiplicative group: no proper subsum of the positive terms can equal their full sum. The classical finite-rank S-unit equation theorem of [Evertse, Schlickewei and Schmidt, *Linear equations in variables which lie in a multiplicative group*](https://annals.math.princeton.edu/2002/155-3/p04) gives only finitely many ordered tuples of these normalized monomial terms. The ratio of two distinct monomial terms determines a nonzero fixed power of \(T\), so only finitely many positive \(T\) are possible, hence finitely many \(X\). This contradicts \(n\to\infty\). The argument handles positive perfect odd-power and even shifts in arbitrary bases, but unlike §§1–4 uses the classical S-unit theorem, gives no effective cutoff, and requires bounded \(q\).
