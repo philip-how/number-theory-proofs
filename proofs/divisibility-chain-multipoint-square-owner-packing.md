@@ -123,3 +123,53 @@ In particular, when \(P>|c|\), \(K\le P^2\), the no-repeat argument after (4) ap
 For instance, (8) can be imposed without the lower-height restriction in (4) for \(P=F_1^{\alpha+o(1)}\), \(\log K=(\lambda+o(1))\log F_1\) with \(\lambda<2\alpha\): choose an integer \(h\) sufficiently large that \(\alpha(h+1)>1+\lambda\), then take any sufficiently small fixed \(\beta>0\) so that \(M\beta<\alpha(h+1)-1-\lambda\), \(M'\beta<2\alpha-\lambda\), and \(\beta<\alpha\), and put \(W=F_1^\beta\). If \(M'=0\) the latter inequality follows simply from \(\lambda<2\alpha\). This version constrains the chronological concentration of the actual owners on these wider blocks, without claiming the same strict prime cardinality.
 
 The contrast between (4) and (8)–(9) is that the former proves the determinant nonzero by exact rational interpolation; the latter uses exact divisibility by the last transfer to extract arithmetic information even when it is zero. Neither forces any particular owner into a sufficiently thin corridor, and a scattered selection of isolated owner primes on all rows is compatible with the results. The fixed-shift squarefree-infinitude question remains open.
+
+
+## 5. Higher genuine contact depths and a growing-depth corridor improvement
+
+The same proof works when the chosen primes all have actual depth at least an integer \(e\ge2\), not necessarily fixed. Take \(Q_j=(F_*+cF_*/F_{i_j})/p_j^e\), an integer by the actual depth-\(e\) hypothesis. Put
+\[
+ B=\binom{h+e-2}{e-1}.
+\]
+Differentiating the reciprocal partial-fraction identity \(e-1\) times and dividing by \((e-1)!\) gives
+\[
+ \sum_{j=1}^h \frac{p_j^{-e}}{\prod_{i\ne j}(p_j-p_i)}
+ = \frac{(-1)^{h-1}}{\prod_j p_j}
+     \sum_{\substack{\nu_1,\ldots,\nu_h\ge0\\
+                     \nu_1+\cdots+\nu_h=e-1}}
+                  \prod_j p_j^{-\nu_j}.
+\]
+There are exactly \(B\) positive monomials in this sum. The main term in (1) therefore has absolute value between \(F_* B/(2P)^{h+e-1}\) and \(F_* B/P^{h+e-1}\). The error is at most \(|c|K\,2^{h-1}/[(h-1)!P^e]\), so its ratio to the main term is bounded by
+\[
+       \frac{|c|\,2^{2h+e-2}}{(h-1)!\,B}\,
+                           \frac{P^{h-1}}{F_1}.
+\]
+In particular the following explicit conditions force \(0<|\mathcal D|<1\), impossible:
+\[
+ F_1\ge2^{2h+e}(|c|+1)P^{h-1},
+       \qquad
+ W^M\le\frac{P^{h+e-1}}{2B F_*},\qquad W\le P.               \tag{11}
+\]
+Thus there are at most \(h-1\) distinct actual depth-\(e\) owners in the interval. When \(P>|c|\), \(K\le P^e\), no such owner can repeat at two rows, by the same subtraction as in Section 1 with \(p^e\) in place of \(p^2\).
+
+For fixed \(e\) this already improves the allowable corridor width and block span at higher actual depths: instead of \(\alpha(h+1)\) in (5) use \(\alpha(h+e-1)\), retaining the strict lower-side bound \(\alpha(h-1)<1\); and the resulting restriction on the block span ensures \(\lambda<e\alpha\), as needed for the no-repeat claim. In particular actual depth-\(e\) owners near their root scale can use smaller determinant dimensions than the square-depth argument.
+
+For growing depths there is also a useful subpower refinement. Put \(L=\log F_1,\ \ell=\log P\) as in Section 3, and now assume
+\[
+ \ell=o(L),\qquad \ell^2/L\longrightarrow\infty,\qquad
+ \frac{e\ell^3}{L^2\log L}\longrightarrow\infty,\qquad
+ \log K\le\ell/4.
+\]
+If any actual depth-\(e\) owner exists in the interval, \(P^e\le F_*+|c|\), so \(e\le L/\ell+O(1)\); if none exists the packing assertion is immediate. Choose \(h\) nearest to \(L/\ell\), as before. Then \(h\sim L/\ell\), \(e=O(h)\), and \(\log(2^{2h+e}(|c|+1))=O_c(h)=o(\ell)\), establishing the first condition in (11). Also \(\log(2B)=O(h+e)=o(\ell)\). The second margin obeys
+\[
+ (h+e-1)\ell-L-\log K-\log(2B)
+   \ge(e-3/2)\ell-\ell/4-o(\ell)
+   \ge e\ell/16
+\]
+eventually for every \(e\ge2\). We may therefore take
+\[
+              W=\exp\!\left(\frac{e\ell^3}{64L^2}\right).
+\]
+In fact \(M\log W=(1+o(1))e\ell/128\), below the available margin, and \(W\le P\) since \(e=O(L/\ell)\), \(\ell=o(L)\). This gives at most \(h-1=O(L/\ell)\) actual depth-\(e\) primes (and actual rows). The third assumption ensures that this width grows faster than any fixed power of \(L\).
+
+At the near-maximal growing-depth scale \(e\asymp L/\ell\) the nontrivial width condition reduces to \(\ell^2/(L\log L)\to\infty\), rather than \(\ell^3/(L^2\log L)\to\infty\) for fixed \(e\). This is an additional actual high-depth packing bound, not a means of assuming arbitrary square owners have growing depth.
