@@ -978,3 +978,52 @@ of §9, with Q=1 in that section's bound (34). Its quantitative exception count 
 Likewise any fixed unanchored elementary period-index variant of §11 with ν+β<1 (using β in place of its lower-endpoint c) and fixed δ'>0 has exception count O(N(L^(ν+β−1)+L^(−δ')))=N L^(−κ') for some κ'>0. It can be deleted from the same denser survivor rows. For example this allows S-supported base indices k≤exp((log p)^γ), γ·|S|+β<1, or arbitrary-support m-full base indices in the higher polylogarithmic ranges of §11.4, on their stated near-long period windows. There is no claim of an intersection between a density-one exceptional complement and a much thinner anchor survivor set without such a quantitative margin; the margin here is explicitly available.
 
 These are additional restrictions on actual high-order and singleton owners. Even on these much denser rows, native plateau squares at unrestricted nonrough base orders, higher indices or longer periods remain possible. This does not prove the fixed-shift squarefree-infinitude assertion.
+
+
+### 12.4 Replace the full order drop by an absorbed small part
+
+The mixed Kummer argument admits a further strengthening on an actual pinned exponent progression. One need not constrain the full actual order drop h to a powerful family. It is enough to constrain an absorbed small part of the BASE order.
+
+More precisely, consider the deterministic anchor H of §§1–8 or the denser low-profile pin H0 of §12.2; denote that chosen modulus by F. Let an actual base order decompose as
+
+    d=u v,   u=d_(≤T),   v T-rough,
+
+where u means the full part supported on primes ≤T, and suppose
+
+    u | F.                                           (55)
+
+All prime factors of F and, in the denser profile case, all good sieve primes are eventually ≤T. Since the actual shifted exponent difference equals F times its parameter, the identity gcd(d,t)=h shows that u divides h. In particular the true target order τ=d/h divides v, although h/u may have arbitrary rough prime factors. The actual compressed tame period on the multiplier is v=d/gcd(d,F), because gcd(d,F)=u by (55).
+
+With j=ku=(p−1)/v, we have the necessary conditions
+
+    p=jv+1,   a is a k-th power mod p,
+    b is a j-th power mod p.
+
+The second condition follows because b has order τ dividing v. Thus the mixed Kummer candidate count of §6 applies with its numerical variables (h,τ,q) replaced by (u,v,j). This is just a change of the candidate bank; the actual order drop remains h, which need NOT equal u. The arithmetic proof of the local constraints in §6.1 used only that b has odd order, that a has order d=u v, v is T-rough, and the asserted mixed power conditions. All hold here. For the field
+`Q(ζ_j,2^(1/k),b^(1/j))`,
+the norm kernel bound and degree formula are therefore unchanged with u in place of the old h. Fixed pair k,u has identical exact valuation constraints at small primes because v is T-rough.
+
+Likewise the uniform tail of §8 applies verbatim to the candidate variables u,v,j, with reciprocal candidate period v replacing the old τ. If u is in a specified powerful-drop family, the summability proof there concerns precisely the numerical pair k,u; it does not depend on the factorization of the actual larger h. Consequently all those candidate reciprocal-period upper constants remain valid for the following bank:
+
+* u a power of two, for the plus sign at seed7: constant C=0.64;
+* u odd part powerful and avoiding 3, also allowing arbitrary powers of two, for the plus sign at seed7: C=0.75;
+* at the common ±3 seed, plus-sign u in the latter family and k even, and minus-sign u=1: combined constant C=0.82.
+
+The candidate bounds impose j≤eta_0 log p/loglog p locally but not a restriction on the actual q=kh. The actual drop h/u can have arbitrary rough prime support and size. We can use the same earlier strict constants C/c because the complete weighted candidate bank is identical after this relabeling.
+
+On the deterministic anchor H=lcm(1,..,T), one may therefore replace the corresponding short mixed-powerful exclusions of §§6–8 by the enlarged actual bank
+
+    d_(≤T)=u in the chosen family, u|H,
+    j=ku≤eta_0 log p/loglog p,  v=d/u≤Q_*.
+
+There is no need for the earlier stronger condition ℓ^(vℓ(h)+1)≤T on the full actual h; (55) is the actual relevant compatibility here. The single compressed tame phase has period v, coprime to all rough sieve primes. Its rough count is R/v+O(E_T). Thus the same relative rounding and positive-fraction survivor counts apply, with all earlier first-lift and optional smooth restrictions. Section 10's long compressed bridge used the cutoff on actual q; for the enlarged pseudo-drop bank one should not automatically replace q by j in that section's unrestricted Kummer argument. Instead the elementary actual-period-index long bridge of §11 applies whenever its own local numerical index condition on j is met. No unsupported mixed-period claim is made here.
+
+On the denser profile anchor F=H0 of §12.2, for the plus sign the stronger short-bank conclusion also holds, with u a power of two if c>(11/9)0.64, or u with powerful odd part avoiding 3 if c>(11/9)0.75, and c<1. In place of the last rough-base-order exclusion of §12.2 require
+
+    d_(≤T)=u in the chosen family, u|H0,
+    j=ku≤eta_0 log p/loglog p,
+    v=d/u≤Z=N(log N)^(1−δ).                          (56)
+
+For each such actual prime the projected period v is coprime to the good sieve primes, so the actual AP upper count (53) holds with this v. The reciprocal-period mass of the enlarged candidate bank is bounded by (C/c)+o(1), exactly as above; the endpoint Z instead of N has no effect on the leading constants. Its cardinality is O(Z/log Z): for each pair k,u and j=ku, p≤j Z+1 and the uniform splitting upper count using the mixed field of degree ≫φ(j)kj gives O(Z/[log Z φ(j)k]). The infinite numerical sum of 1/[φ(ku)k] over the allowed families converges by the same argument as (40). Thus total additive rounding is O(N(log N)^(-δ) E)=o(Y P). The strict numerical gap with (53) and the first-lift o(1) main yields the same N(log N)^(-o(1)) actual survivor rows with the preserved low-order profile and first-lift restrictions. The quantified actual long-window density-zero intersections of §12.3 are still available.
+
+We have stated this denser mixed enlargement for the single plus sign, so the displayed Bonferroni gap with the chosen constants is strict. The simultaneous deterministic variant above has its own valid constants but no additional denser simultaneous mixed claim is made here. In all these replacements the full actual order drop may have arbitrary rough prime factors. This removes a real nonreduced sector rather than just changing a notation for the earlier drop bound. Native owners whose base small part does not satisfy (55), whose pseudo-drop is outside the bank, or whose index and period are uncontrolled remain possible.
