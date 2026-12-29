@@ -734,3 +734,147 @@ by (36) and R≍M/log T. This overcounts all candidate primes through τ≤V, so
 For the narrower powerful odd-part drop family use (40) in both estimates instead of (39). The log-height window with V' has the same O(T/log T+log L) width. The weighted sum in (42) is then bounded by O((T/log T+log L)/L), and its M-times contribution is still o(R). The prime count is O(V'/L)=O(M/(log L)^(1+δ))=o(R). This yields the larger endpoint V'. The conclusions persist under the earlier optional smoothness and first-lift restrictions because we are only deleting o(R) of the same actual rough rows.
 
 The unrestricted-drop estimate in this section is specific to the near-long COMPRESSED period window. It does not control unrestricted h in the shorter period bank, nor arbitrary q or periods beyond V. It also does not identify the earlier subpower-density rough survivor set with the unanchored density-one family of §9. It directly performs the actual row count on that same rough anchor, and is a partial bridge across the multiplier singleton boundary, not a squarefree-infinitude proof.
+
+
+## 11. An elementary higher-index bridge using the index of the actual period
+
+The Brun–Titchmarsh theorem alone allows a substantially larger local index than (25) or (37) when the possible indices form a sufficiently sparse set. More importantly, we may use the index of the period being counted, instead of the target-order index q=kh. Thus the result places **no restriction at all on q** apart from what follows from the stated actual-period index condition. This is useful when h is large.
+
+For ordinary exponent rows the relevant index is k=(p−1)/d. For the deterministic multiplier anchor t=Hm the relevant period is s=d/gcd(d,H), so define its compressed index
+
+    j=(p−1)/s = k gcd(d,H).
+
+Both indices are integers. At an actual compatible contact on a rough multiplier row, (41) shows j=k h_(≤T), so j divides q and does not involve the rough part of the actual order drop. Therefore a bound on j can handle contacts with arbitrarily large h_(>T), even when q is much larger than the permitted local compressed index.
+
+Here are two unconditional variants, each applying to any fixed a,b for which the prime-field contact condition a^t=b is defined away from their fixed numerator and denominator primes. Multiplicative independence is not required.
+
+### 11.1 Fixed-prime-support indices at subexponential local height
+
+Fix a nonempty finite set S of primes of size r, and a real γ>0. A positive integer is called S-supported if all of its prime factors lie in S (including the integer 1).
+
+For the anchored result, keep T=floor(L^c), L=log N, H=lcm(1,..,T), M,R,Q_* as above, with 0<c<1. Assume
+
+    γ r+c<1.
+
+For any fixed δ>0 put
+
+    V_S=M L^(1−γr)/(log L)^(1+δ).
+
+Then among the actual rough multiplier rows, the number having any prime contact satisfying all three conditions
+
+    j is S-supported,
+    j ≤ exp((log p)^γ),
+    Q_* < s ≤ V_S                                      (43)
+
+is o(R). This counts all actual contacts at any positive depth, with arbitrary h, k and q subject only to these compressed-index and period conditions. Thus the preceding anchored positive-fraction survivor sets can also avoid this whole long compressed phase bank. The endpoint V_S exceeds M, so (43) includes strict singleton periods in the multiplier prefix.
+
+There is a corresponding unanchored, true full-prefix singleton statement. Under the same condition γr+c<1, for any 0<δ<1−γr put
+
+    Z=N exp(−L^c),      D=N L^(1−γr−δ).
+
+On a density-one fraction of actual integer exponents t∈[1,N], there is no prime contact satisfying
+
+    k is S-supported,
+    k ≤ exp((log p)^γ),
+    Z ≤ d ≤ D.                                        (44)
+
+Here h and q are again unrestricted, and D>N so actual full-prefix singletons N<d≤D occur in the excluded class. The permitted local index in this sparse-support sector is subexponential in log p and therefore can be vastly greater than the near-logarithmic cutoff, without an assumption on the population of Wieferich primes.
+
+Since j divides q on compatible rough multiplier rows and k divides q always, the corresponding fixed-prime-support bounds with q in place of j or k are immediate weaker subcases of (43)–(44).
+
+### 11.2 Dense polylogarithmic compressed or base indices
+
+Alternatively, for any fixed 0<α<1−c there is no prime-support restriction on the index in the following variants.
+
+On the same anchored rows, one may exclude all actual contacts with
+
+    j ≤ (log p)^α,
+    Q_* < s ≤ V_α := M L^(1−α)/(log L)^(1+δ)
+
+at the cost of o(R) rows, for every fixed δ>0.
+
+On ordinary exponent rows, for any fixed 0<δ<1−α one may exclude all actual contacts with
+
+    k ≤ (log p)^α,
+    N exp(−L^c) ≤ d ≤ D_α := N L^(1−α−δ)
+
+on a density-one fraction of actual rows t∈[1,N]. Again h and q are unrestricted. These are elementary long-period statements and can cover large target indices even in the case of a very small base index.
+
+### 11.3 Proof by dyadic actual-period intervals
+
+For a fixed prime p and a compatible anchored phase, the actual solution m lies in a single residue class modulo s=d/gcd(d,H) (this follows by solving the original linear congruence in t=Hm modulo d). Thus the number of rough multiplier hits is at most M/s+1, using the whole multiplier interval for an upper bound. On unanchored rows the corresponding bound is N/d+1. Write u for the relevant period (s or d) and i for the relevant index (j or k). In either case
+
+    p=i u+1.
+
+We need no other arithmetic condition on these candidates.
+
+For the S-supported variant, first note that the permissible i in either period window satisfies
+
+    i ≤ exp(O(L^γ)).                                  (45)
+
+Indeed u is at most M or N times a fixed power of L, hence log(u+1)≤L+O(log L). The identity p=i u+1 and the local condition log i≤(log p)^γ imply v=log p satisfies
+
+    v ≤ L+O(log L)+v^γ.
+
+Since the assumed γr+c<1 forces γ<1, for large L this yields v≤2L+O(1): if v is large, v^γ≤v/4, and for v≥2L the displayed upper bound would be strictly smaller than v. The log i bound then gives (45). There are at most O_S((1+L^γ)^r)=O_S(L^(γr)) such S-supported i, because the exponent of each fixed prime is at most a constant times L^γ. Also i/φ(i) is bounded uniformly on S-supported integers. Summing over the admitted index possibilities,
+
+    Σ_i i/φ(i) ≪_S L^(γr).                            (46)
+
+For the dense polylogarithmic variant, the same reasoning gives i≪L^α. In this case we use the elementary bound Σ_{i≤X} i/φ(i)≪X, which follows by the identity
+
+    i/φ(i) = Σ_{v|i} μ²(v)/φ(v)
+
+and the convergent product Σ_v μ²(v)/(vφ(v)) = ∏_ℓ(1+1/(ℓ(ℓ−1))). Thus in this variant
+
+    Σ_i i/φ(i) ≪ L^α.                                 (47)
+
+In both cases denote by ν the exponent γr or α in (46) or (47). We have ν+c<1, and a uniform bound O(L^ν) on the admitted weighted index inventory. This bound is purely numerical, not an assertion about how often such indices occur.
+
+Now dyadically partition the ACTUAL PERIOD u, rather than the prime height. On any dyadic period interval Y≤u<2Y and for one fixed i, candidate primes satisfy p≡1 mod i and p≤2iY+1. The classical Brun–Titchmarsh theorem gives at most
+
+    O(iY/[φ(i) log Y])
+
+such primes, since its modulus is i and its endpoint divided by i is comparable to Y. For i=1 the same bound follows from the elementary upper prime bound. This theorem is valid for endpoint greater than modulus; no assertion requiring modulus below a fractional power of the endpoint is needed. Weighting by 1/u≤1/Y, the reciprocal period mass for this fixed i is O(i/[φ(i)log Y]). Summing over the finite weighted inventory (46) or (47) bounds the whole dyadic period mass by
+
+    O(L^ν / log Y).                                   (48)
+
+The advantage of dyadically partitioning periods rather than prime heights is that the number of period intervals does not depend on the possibly enormous index i.
+
+For the anchored window (43) or its dense variant, the actual period range is Q_*<u≤V, with V=M L^(1−ν)/(log L)^(1+δ). Throughout it log u∼L, because log M=L−O(T) and
+log(M/Q_*)=O(T/log T+loglog T). The number of dyadic period intervals is O(T/log T+log L). Thus the total bank reciprocal period mass is at most
+
+    O(L^(ν−1)(T/log T+log L)).
+
+On multiplying by M/R=O(log T), this tends to zero because ν+c<1. For the additive one-per-prime rounding, use the endpoint p≤i V+1 and the same Brun–Titchmarsh bound, without period dyadic partition. Summing the counts for admitted i gives
+
+    O(V L^(ν−1)) = O(M/(log L)^(1+δ)) = o(R).
+
+These are counts of all candidate primes (distinct primes are at most their sum over indices), so they bound the actual compatible bank. The hit count M/s+1 now shows o(R) affected rough rows. This proves the anchored conclusions.
+
+On unanchored rows, the period window Z≤u≤D has Z=N exp(−L^c), D=N L^(1−ν−δ) and hence log u∼L and O(L^c+log L) dyadic intervals. The reciprocal mass upper from (48) is O(L^(ν+c−1)+L^(ν−1)log L)=o(1). The additive prime count at endpoint D is O(D L^(ν−1))=O(N L^(−δ))=o(N). Using the actual congruence hit count N/d+1 proves the density-one conclusions. No order-drop restriction, Kummer splitting assumption, or estimate for Wieferich primes was used.
+
+This is a qualitative enlargement at higher index, and its index is the one attached to the ACTUAL period rather than to a chosen target order. It still does not control unrestricted large indices with dense prime support, shorter compressed periods outside the earlier banks, or arbitrary much longer actual periods.
+
+
+### 11.4 General weighted index inventories, including arbitrary-support full indices
+
+The proof of §11.3 uses only the numerical bound on the weighted index inventory. In particular, let I be any set of positive integers for which, for some constants θ≥0 and C_I,
+
+    Σ_{i≤X, i∈I} i/φ(i) ≤ C_I X^θ       (X≥2).
+
+Fix any A>0 with Aθ+c<1, and admit only actual-period indices i∈I with local condition i≤(log p)^A. Then the conclusion of the dense polylogarithmic variant of §11.2 holds with ν=Aθ in place of α: the anchored upper period is M L^(1−ν)/(log L)^(1+δ), and the unanchored upper period is N L^(1−ν−δ), with 0<δ<1−ν in the latter. Indeed the argument p=i u+1 with u at most N times a fixed power of L again implies i≪_A L^A, and the hypothesized inventory therefore has weight O(L^ν). The same dyadic and endpoint counting in §11.3 applies without modification. This also proves a fixed-support type version whenever the weighted inventory Σ_{i≤X,i∈I} i/φ(i) is O((log X)^r) and the local index condition is i≤exp((log p)^γ) with γr+c<1.
+
+For an explicit arbitrary-prime-support example let m≥2 be fixed, and say an integer is m-full if every prime in its factorization has exponent at least m (1 is included). The count of m-full integers ≤X is O_m(X^(1/m)). To see this, write each prime exponent e≥m either as a multiple of m, or as e=m u+(m+r) with u≥0 and 1≤r≤m−1. This gives a representation
+
+    i=b_0^m ∏_{r=1}^{m−1} b_r^(m+r),
+
+with the latter b_r squarefree (and they can be chosen with pairwise disjoint prime supports). Dropping these restrictions and summing the possible b_0 gives an upper count
+
+    X^(1/m) ∏_{r=1}^{m−1} Σ_{b≥1} b^{−(m+r)/m}
+       = O_m(X^(1/m)).
+
+Since i/φ(i)≪_ε i^ε for every fixed ε>0, the weighted inventory for this class is O_{m,ε}(X^(1/m+ε)). Consequently the same actual-period-index exclusions hold for any fixed exponent
+
+    A < m(1−c),     i m-full,    i≤(log p)^A,
+
+choosing ε>0 small enough to make ν=A(1/m+ε)<1−c. There is no restriction on the primes appearing in i. For suitably large m this is a genuinely higher polylogarithmic index cutoff than the nearly logarithmic Kummer cutoff, and as in §11.3 it is an exclusion on the full stated actual rows, including their long singleton sectors, without any Wieferich estimate. The unrestricted index class or unrestricted longer periods are not covered by this sparse-inventory argument.
