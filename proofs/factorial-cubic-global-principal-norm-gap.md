@@ -1,0 +1,173 @@
+# A global principal-norm gap from exact cubic regulators at actual factorial contacts
+
+AI-assisted structural partial theorem. This is an elementary consequence of the exact primitive unit in the [positive reverse factorial cubic](factorial-trace-three-classical-unit-criterion.md), and is separate from the [small-index, small-house gap](factorial-reverse-cubic-elementary-index-gap.md) and the [interior elementary three-class subgroup](factorial-reverse-cubic-exact-three-class-subgroups.md). It does not assume that an exterior owner splits, nor that a generator is free of an exterior index.
+
+## 1. An elementary norm–regulator inequality
+
+Let $K$ be a cubic number field of signature $(1,1)$, with absolute discriminant $\Delta$ and a generator of its positive real unit group with real value $E>1$. Write
+
+$$L=\tfrac32\log E,\qquad D_0=\tfrac12\log\Delta-\log8,\qquad M=L-3D_0.$$
+
+Let $I$ be a nonzero integral principal ideal such that **no positive power of $I$ is a rational principal ideal**, i.e. $I^k\ne(q)$ for every $k\ge1$ and $q\in\mathbb Q^*$. Put $H=\log N(I)$. Then
+
+$$H\ge
+\min\left(D_0-L/4,\ \frac{D_0-\max(M,M/2)}6\right).
+\tag{1}$$
+
+The assertion is meaningful when both entries are positive. It is not a statement about arbitrary principal ideals, since rational ideals and certain powers of totally ramified prime ideals are exceptions to the no-rational-power hypothesis.
+
+**Proof.** Choose an integral generator $\beta$ of $I$. For each positive integer $k$, multiply $\beta^k$ by a suitable power of the fundamental unit to obtain $\gamma_k$ with ratio between the absolute real conjugate $x>0$ and the common complex modulus $y>0$ balanced logarithmically. In detail, the unit multiplies $x/y$ by $E^{3/2}$, since its real absolute value is $E$ and its complex absolute value is $E^{-1/2}$. Therefore if $r\in[-L/2,L/2]$ represents the original logarithmic ratio, one can arrange
+
+$$|\log(x/y)|=\operatorname{dist}(kr,L\mathbb Z).$$
+
+Also $xy^2=N(I)^k$. Every such $\gamma_k$ is nonrational by the hypothesis on $I$, hence generates the cubic field. Its discriminant is a nonzero integer multiple of the field discriminant by the square of its order index. Taking the product of the three conjugate differences gives
+
+$$
+\sqrt\Delta
+ \le 2y(x+y)^2
+ =2N(I)^k(x/y+2+y/x)
+ \le 8 N(I)^k e^{|\log(x/y)|}.
+$$
+
+Taking logarithms yields, for every $k\ge1$,
+
+$$\operatorname{dist}(kr,L\mathbb Z)\ge D_0-kH. \tag{2}$$
+
+We only need $k=1,2,3$. Suppose $H<D_0-L/4$, as otherwise (1) is immediate. Put $r_0=|r|\in[0,L/2]$. The $k=1$ inequality implies $r_0\ge D_0-H>L/4$. The $k=2$ inequality then reads $L-2r_0\ge D_0-2H$. Consequently
+
+$$D_0-H\le r_0\le (L-D_0)/2+H.$$
+
+Taking the distance to the particular multiple $L$ at $k=3$ gives
+
+$$D_0-3H\le\operatorname{dist}(3r_0,L\mathbb Z)\le |3r_0-L|
+\le3H+\max(M,M/2).$$
+
+The last inequality follows by using both endpoints of the interval for $r_0$: $3r_0-L$ lies between $-M-3H$ and $M/2+3H$, and the absolute value is bounded by the maximum of the negative lower endpoint and the upper endpoint. Rearranging gives the second entry in (1), completing the proof.
+
+## 2. The actual factorial reverse cubic
+
+Fix an integer $c>0$, put $F=n!/c$, $S=F+1$, $n!=R U^3$ with $R$ cube-free, and consider the actual cubic
+
+$$\theta^3+3cRU\theta+2c^2R=0,\qquad K=\mathbb Q(\theta).$$
+
+For sufficiently large $n$ this has signature $(1,1)$. By the cited trace-three criterion its positive fundamental unit is $\epsilon^{-1}$ where $\epsilon=1+3U\theta/(2c)$ has real value in $(0,1)$ and minimal polynomial $(Z-1)^3+NZ$, $N=27F/4$. In particular
+
+$$\log E=\log(n!)+O_c(1). \tag{3}$$
+
+Write the **actual exterior squarepart base**
+
+$$V=\prod_{p>n}p^{\lfloor v_p(n!+c)/2\rfloor}.$$
+
+The discriminant of the displayed $\theta$ polynomial is $-108c^3R^2(n!+c)$. Its exterior index valuation is exactly $\lfloor v_p(n!+c)/2\rfloor$ for every $p>n$ (the actual simple and quadratic blocks separate, as in the cited exterior-index theorem). For the internal part, $R\le\prod_{\ell\le n}\ell^2$ and the entire part of $n!+c$ supported on primes through $n$ is the fixed integer $c$ for sufficiently large $n$. Since the index squared divides the polynomial discriminant, the internal index has logarithm $O_c(n)$. Hence
+
+$$\log\Delta=\log(n!)-2\log V+O_c(n). \tag{4}$$
+
+Fix $\delta>0$. Uniformly on all sufficiently large actual rows satisfying
+
+$$\log V\le(1/8-\delta)\log(n!), \tag{5}$$
+
+every integral principal $O_K$-ideal $I$ having no rational ideal power satisfies the elementary gap
+
+$$\boxed{\ \log N(I)\ \ge\ \tfrac1{12}\log(n!)-\tfrac23\log V-O_c(n).\ }\tag{6}$$
+
+Indeed let $X=\log(n!)$, $v=\log V$. Equations (3)–(4) give $L=3X/2+O_c(1)$, $D_0=X/2-v+O_c(n)$, $M=3v+O_c(n)$, and $\max(M,M/2)=3v+O_c(n)$ since $v\ge0$. The two entries in (1) are respectively $X/8-v+O_c(n)$ and $X/12-(2/3)v+O_c(n)$. Their difference is $(X/8-v)/3+O_c(n)$, positive eventually under (5). This proves (6).
+
+## 3. Exterior class orders and joint relations
+
+For any actual exterior prime $p>n$ dividing $n!+c$, the cubic field has a simple block and a quadratic block at $p$. For any prime ideal $\mathfrak p$ of $K$ over such a $p$, its positive integral powers are never rational ideals: a rational power of $p$ would have nonzero valuation in every local block. This holds whether the quadratic block is split, inert or ramified. If $f_{\mathfrak p}$ is the residue degree and $r_{\mathfrak p}$ the order of its ideal class, $\mathfrak p^{r_{\mathfrak p}}$ is principal and therefore (6) gives
+
+$$\boxed{\ r_{\mathfrak p}\, f_{\mathfrak p}\log p
+ \ge \tfrac1{12}\log(n!)-\tfrac23\log V-O_c(n).\ }\tag{7}$$
+
+In particular for a true exact-depth-two singleton exterior square owner $p$ with $n<p\le n^A$ for fixed $A$, we have $V=p$. Thus every prime over that actual owner has class order at least $(1/(12 f_{\mathfrak p}A)-o(1))n$. At a split owner all three prime ideals have residue degree one, so this applies to each of the three classes, not only the simple-block class.
+
+There is a simultaneous version. Consider an integral or fractional ideal supported on a finite bank of actual exterior primes (at each rational prime include all its prime ideals, allowing zero exponents). Suppose it is principal and not every vector of local valuations is proportional over $\mathbb Q$ to the vector of ramification indices. At each rational prime $p$ write its exponents $b_{\mathfrak p}$ and ramification indices $e_{\mathfrak p}$. Normalize by multiplying by the unique rational power $p^{k_p}$ for
+
+$$k_p=-\min_{\mathfrak p\mid p}\left\lfloor b_{\mathfrak p}/e_{\mathfrak p}\right\rfloor.$$
+
+Then all exponents $b_{\mathfrak p}+k_p e_{\mathfrak p}$ are nonnegative, and at least one is smaller than $e_{\mathfrak p}$. The resulting integral ideal remains principal and has no rational power, because the nonproportional local vector remains nonproportional. Therefore every such principal relation satisfies
+
+$$
+\sum_p\sum_{\mathfrak p\mid p} f_{\mathfrak p}(b_{\mathfrak p}+k_p e_{\mathfrak p})\log p
+\ge \tfrac1{12}\log(n!)-\tfrac23\log V-O_c(n).\tag{8}
+$$
+
+For example at an unramified split owner, quotient rational ideals identify the class coordinates of its three places up to a common shift. Fix two distinct places $\mathfrak p_1,\mathfrak p_2$. For a nonzero relation $b_1[\mathfrak p_1]+b_2[\mathfrak p_2]=0$, the normalized local exponent sum is $b_1+b_2-3\min(0,b_1,b_2)\le2(|b_1|+|b_2|)$. Thus (8) also gives injection of all integer exponent boxes with sufficiently small pairwise $\ell^1$ differences into the two-place class subgroup; at a polynomial-height exact singleton this subgroup has order $\gg_A n^2$, not just the individual linear class-order lower bounds.
+
+All conclusions above are classical on the stated repeated-part size range (5). If one additionally invokes the [named checked rational abc radical-deficit bound](factorial-radical-deficit-checked-abc.md), then $\log V=o(\log(n!))$ at every sufficiently large actual row, since each $\lfloor h/2\rfloor\le h-1$ for $h\ge2$. Its stronger estimate gives $\log p=o(\log(n!))$ for every repeated owner $p$. Thus under that additional named input the class order in (7) tends uniformly to infinity over every actual exterior repeated owner, regardless of height. This separate extension is not claimed from the elementary proof alone.
+
+**Limitation.** No upper bound on these exterior class orders is obtained, and the existence of a small principal relation involving an arbitrary owner is not proved. These restrictions do not exclude isolated square owners or solve Erdős #1102.
+
+## 4. Stronger norm gap at the actual split double-root places
+
+The preceding global gap can be strengthened at a genuine exterior repeated owner whose quadratic block splits, by using its actual residue values and the [elementary reverse-cubic large-house obstruction](factorial-reverse-cubic-elementary-index-gap.md). This argument is classical on the subpower repeated-part profile $\log V=o(\log(n!))$ (in particular a polynomial-height exact singleton). Its improvement is for the two double-root places, **not** automatically for the simple-block place.
+
+Write $X=\log(n!)$. For an actual split exterior repeated owner $p>n$, label the three prime ideals $\mathfrak p_0,\mathfrak p_+,\mathfrak p_-$ by the simple and two double blocks; all have residue degree and ramification index one. Suppose an integral principal ideal $I$ has positive exponent at $\mathfrak p_+$ and exponent zero at both $\mathfrak p_0,\mathfrak p_-$. Its support at other primes is arbitrary. Then on actual rows with $\log V=o(X)$,
+
+$$\boxed{\ \log N(I)\ge(1/6-o(1))X.\ }\tag{9}$$
+
+The same conclusion holds with the two double-root places interchanged. In particular their actual class orders satisfy
+
+$$r_{\mathfrak p_\pm}\log p\ge(1/6-o(1))\log(n!). \tag{10}$$
+
+This is an additional restriction on genuine square owners and their global ideal classes; no small principal relation for an arbitrary owner is assumed to exist.
+
+### Proof
+
+Suppose contrary to (9) that along an unbounded sequence of such rows, ideals $I$ and their generators $\beta$ have $H=\log N(I)\le(1/6-\delta)X$ for some fixed $\delta>0$. Along these rows set $\alpha=H/X$. Let $J=[\mathcal O_K:\mathbb Z[\theta]]$, and retain $E,L,D_0$ from Section 1. We have
+
+$$
+\log J=o(X),\quad \log\Delta=(1+o(1))X,\quad L=(3/2+o(1))X,\quad D_0=(1/2+o(1))X.
+$$
+
+Adjust the generator $\beta$ by a unit so the logarithmic ratio of its absolute real conjugate to its complex absolute value equals $Lx$ with $x\in[-1/2,1/2]$. For integers $k\ge1,j$, put $\gamma_{k,j}=\beta^k\epsilon^j$, where $\epsilon\in(0,1)$ is the positive fundamental unit. Its norm has absolute value $N(I)^k$, and its logarithmic embedding ratio is $L(kx-j)$. None of these elements is rational: a positive power of $I$ cannot be rational because the valuations at the three places above $p$ are not all the same.
+
+The discriminant inequality in Section 1 applies before balancing, yielding
+
+$$I(\gamma_{k,j}):=[\mathcal O_K:\mathbb Z[\gamma_{k,j}]]
+ \le 8 N(I)^k e^{L|kx-j|}/\sqrt\Delta.
+\tag{11}$$
+
+Also its house (the largest absolute value of its three conjugates) is at most $N(I)^{k/3}e^{(2/3)L|kx-j|}$: this follows by solving the two equations for the absolute real value and complex modulus from their ratio and their norm product. Balancing in (11), and using $I(\gamma_{k,j})\ge1$, gives for every fixed $k\ge1$
+
+$$k\alpha+\tfrac32\|kx\|_{\mathbb R/\mathbb Z}\ge\tfrac12-o(1). \tag{12}$$
+
+For a fixed pair $(k,j)$ with a fixed strict margin
+
+$$k\alpha+\tfrac32|kx-j|<5/6, \tag{13}$$
+
+equation (11) implies $J^2 I(\gamma_{k,j})\le \exp((1/3-\eta)X)$ for some $\eta>0$ on all sufficiently large rows where the margin holds. This is less than $(3/2)cRU$, because $\log(RU)=(1/3)X+O_c(n)$. Meanwhile the house upper bound is at most $\exp((5/9+o(1))X)$. The cited reverse-cubic large-house theorem therefore forces
+
+$$p\mid I(\gamma_{k,j})$$
+
+for every such pair: otherwise its house is at least a fixed positive constant times $(n!)^{4/3}/J$, of logarithmic size $(4/3-o(1))X$, a contradiction.
+
+Now at the actual $p$ all three embeddings take values in $\mathbb Q_p$ because the quadratic block splits. Their integer reductions label the three places. The fundamental unit has residues $4,-1/2,-1/2$ at $\mathfrak p_0,\mathfrak p_+,\mathfrak p_-$, respectively, as follows from $(Z-1)^3+NZ\equiv(Z-4)(Z+1/2)^2\bmod p$ and the simple/double-block decomposition. Write $\rho\in\mathbb F_p^\times$ for the ratio of the simple-root residue of $\beta$ to its residue at $\mathfrak p_-$. These two residues are nonzero by the support hypothesis, whereas its residue at $\mathfrak p_+$ is zero. For every $k\ge1$ the same holds for $\gamma_{k,j}$. If its two nonzero residues are distinct, all three are pairwise distinct, so the defining polynomial discriminant, their squared difference product, is a $p$-unit. This would imply $p\nmid I(\gamma_{k,j})$, which is impossible under (13). Hence every pair with the strict margin (13) must satisfy the actual residue identity
+
+$$\rho^k(-8)^j=1\quad\text{in }\mathbb F_p^\times. \tag{14}$$
+
+One now needs only four small integer powers, rather than a Diophantine approximation assumption on $\beta$.
+
+Pass to a subsequence on which $\alpha$ and $x$ converge to $A\in[0,1/6-\delta]$ and $x_0\in[-1/2,1/2]$. Set $y=|x_0|$. Equation (12) gives at $k=1$
+
+$$y\ge1/3-2A/3>0.$$
+
+If $A+(3/2)y\ge5/6$, then $y\ge5/9-2A/3>1/4$. The $k=2$ inequality (12) would give
+\[
+1/2\le 2A+\tfrac32(1-2y)\le 4A-1/6<1/2,
+\]
+a contradiction. Thus the pair $(1,0)$ satisfies (13) with a strict limit margin and hence eventually yields $\rho=1$ in (14).
+
+Put $s_0=\operatorname{sgn}(x_0)\in\{-1,1\}$. We show that a second pair $(k,s_0)$ with $k\in\{2,3,4\}$ also has a strict limit margin:
+
+* If $y>2/9+2A/3$, then $2A+(3/2)|2y-1|<5/6$, since $y\le1/2$. Take $k=2$.
+* Otherwise $y\le2/9+2A/3<1/3$. If $y>4/27+2A/3$, then $3A+(3/2)|3y-1|<5/6$. Take $k=3$.
+* In the remaining case, $y\le4/27+2A/3$. The lower bound $y\ge1/3-2A/3$ and $A<1/6$ imply
+\[
+1/9+2A/3<y<7/18-2A/3.
+\]
+These are exactly the two strict inequalities for $4A+(3/2)|4y-1|<5/6$. Take $k=4$.
+
+In each case the selected pair has a strict margin that persists on sufficiently large rows of the subsequence. But (14) for this pair and $\rho=1$ gives $(-8)^{s_0}=1\bmod p$, impossible for $p>3$. This contradiction proves (9). For the principal ideal $\mathfrak p_\pm^{r_{\mathfrak p_\pm}}$ the hypotheses hold, giving (10).
+
+Thus at a polynomial-height true split singleton $n<p\le n^A$ (with any fixed exponent $A$), the two double-place class orders are at least $(1/(6A)-o(1))n$, strengthening (7). The named checked abc input of Section 3 extends the subpower profile and hence (9)–(10) to all such actual split repeated owners, without an owner-height cap; the proof on the subpower profile itself is classical. No assertion of this stronger gap for the single simple-block class or an inert double-block class is made.
