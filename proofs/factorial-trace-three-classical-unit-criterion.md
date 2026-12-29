@@ -91,3 +91,49 @@ For the last bound use Legendre's estimate v_p(n!)≤n/(p−1) and log p/(p−1)
 For the reverse factorial field in the preceding note, write n!=R U³ and θ³+3cRUθ+2c²R=0. The element 1+3Uθ/(2c) has precisely this minimal polynomial, and it belongs to Z[θ] for all large n. Consequently the exact-unit statement, including equality of the maximal and generated order unit groups and regulator log N+O(1/N), is now a classical unconditional result, without any effective Ridout input or complex logarithmic-form bounds. All its subsequent conductor and class-group consequences that used the named effective theorem may instead use the present proof.
 
 Neither this theorem nor the exact conductor computation determines whether arbitrary exterior repeated primes occur. In particular the fixed-shift squarefree-infinitude question of Erdős #1102 remains open.
+
+## 3. Stronger criterion using the trace-square identity and one prime progression
+
+The preceding fixed-normalization criterion admits a sharper uniform version. Put
+
+    M_{3,2}(N)=Σ_{p≡2 mod3, 3∤v_p(N)} v_p(N) log p.
+
+If
+
+    M_3(N)−m(N) > (1/4)log(N+3)+log 6,
+    M_{3,2}(N) > (1/6)log(N+3)+log 3,                    (2)
+
+then the positive cubic unit is again fundamental. For a prime exponent ℓ≥5 the identical norm argument in Section 1 gives the stronger upper bound log4+(1/5)log(N+3), immediately contradicted by the first inequality.
+
+For ℓ=2, if ε=ν², put a=Tr ν, b=Tr ν^−1. The identities Tr ε=3 and Tr ε^-1=N+3 give
+
+    a²−2b=3,   b²−2a=N+3,
+    4N=(a+1)³(a−3).
+
+The last equality is the exact expansion after eliminating b. For each odd p with 3∤v_p(N), gcd(a+1,a−3) divides 4, hence p|a−3 to the full valuation v_p(N). It follows that log|a−3|≥M_3(N)−m(N). At the real root ν=ε^1/2, the complex conjugates have modulus ε^−1/4, so |a|≤3ε^−1/4≤3(N+3)^1/4. Hence |a−3|≤6(N+3)^1/4, contradicting (2).
+
+For ℓ=3, the identities in Section 1 give either N=b³ (impossible) or N=27t³(t³−1). If p≡2 mod3 and 3∤v_p(N), then p|t³−1, and the cube map is bijective on F_p^×. Consequently t≡1 mod p, p∤t²+t+1 (this factor is 3 modulo p), and v_p(t−1)=v_p(N). In particular log|t−1|≥M_{3,2}(N). Since the consecutive integers t³ and t³−1 have positive product N/27, we have |t³|≤1+sqrt(N/27) and |t−1|≤3(N+3)^1/6, giving the second contradiction in (2). This proves the claim for all exponents.
+
+### Pointwise progression-restricted factorial masses
+
+For a fixed reduced residue class b mod Q and fixed 0≤α<β≤1, the valuation-mass argument in the [Pell primitivity note](factorial-valuation-mass-pell-primitivity.md) also gives
+
+    Σ_{n^α<p≤n^β, p≡b mod Q, v_p(n!)≡a mod3} v_p(n!)log p
+        = ((β−α)/(3φ(Q))+o(1)) nlog n.                (3)
+
+We justify the extra progression restriction rather than assume it from the unrestricted theorem. For primes not dividing Q write the progression indicator as the character sum on (Z/QZ)^×. In the Vaughan decomposition in that proof, the completely multiplicative Dirichlet character twist factors into outer and inner coefficients. For each Type I sum, partition the inner variable into its fixed Q residue classes, on which the character is constant. Reparametrizing each progression scales the step by Q and preserves the derivative argument's fixed power bounds and savings. In Type II, the character factors can be included in the two coefficient sequences without changing their absolute values; Cauchy–Schwarz removes the outer sequence exactly as before, and the phase differences are unchanged. Thus the same power saving for each nonzero fixed frequency holds for the twisted prime measure. The zero frequency in the single reduced progression tends to log2/φ(Q) by the prime number theorem in arithmetic progressions and partial summation. The same trigonometric approximations to the residue-class cell indicators, finite bands and slack arguments now give (3). Restricting to the fixed range (n^α,n^β] only truncates those bands; the omitted endpoint slack cost is handled as before. If α=0, first omit p≤n^δ and then let δ→0. The O(n) Legendre approximation error is unchanged.
+
+### Moving normalized factorials up to cube-free support exp(n^(1/2−ε))
+
+Let C be a positive divisor of n!, log C=o(nlog n), with log of the cube-free part of C at most n^γ for some fixed γ<1/2. Assume N=27(n!/C)/4 is integral. (For C≤exp(n^γ) with γ<1/2 this follows eventually from v_2(n!)~n.) Then (2) holds uniformly over all such C.
+
+Indeed let δ>0 be fixed small with γ+δ<1/2. Only primes in the support of the cube-free part of C can change a valuation's residue class modulo 3, apart from 2,3; changes at 2,3 cost O(n). The actual exponent decreases across all primes cost at most log C=o(nlog n). At primes p≤n^(γ+δ), the full original nonmultiple-of-three mass is (2/3)(γ+δ)nlog n+o(nlog n); restricted to p≡2 mod3 it is (1/3)(γ+δ)nlog n+o(nlog n), by (3). Above that threshold the entire original weight on primes dividing the cube-free part of C is bounded by
+
+    n/(n^(γ+δ)−1) Σ_{p|cubefree(C)} log p = O(n^(1−δ)).
+
+This follows by Legendre, and the sum of the prime logs is at most the log of the cube-free part. Consequently
+
+    M_3(N)≥(2/3)(1−γ−δ)nlog n+o(nlog n),
+    M_{3,2}(N)≥(1/3)(1−γ−δ)nlog n+o(nlog n).
+
+Also m(N)=O(n) and log N~nlog n. The leading constants exceed 1/4 and 1/6 respectively. This proves the sharpened elementary criterion for moving normalizations, including every C≤exp(n^γ), γ<1/2. The statement concerns an actual normalized factorial cubic unit, not density or infinitude of squarefree shifted factorials.
