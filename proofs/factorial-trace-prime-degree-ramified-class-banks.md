@@ -134,3 +134,71 @@ Uniformly for moving ℓ>2^r, the same reduction and valuation transfer works at
 For B>0, the field has one real embedding. If ε were a square modulo sign, its positivity at that embedding makes it a square, say ν²; by replacing ν with −ν we arrange ν positive and therefore Norm(ν)=1 (other embeddings are conjugate pairs). At every odd q with r∤v_q(B), total ramification gives residue ν∈{±1}. For an integral unit in a totally ramified degree-r extension the norm reduces modulo q to the r-th power of its residue (all conjugates in the reduction coincide, equivalently use the characteristic polynomial of multiplication on O_K/qO_K). Since r is odd and Norm(ν)=1, the residue is +1. Thus ν+1 is a local unit and v_q(Norm(ν−1))=v_q(B). The transferred mass is (1−1/r+o(1))log B, strictly larger than (1/2)log B, again contradicting the archimedean bound. This square exclusion also gives a simpler square step for r=3 in §4.
 
 For negative B, f has for large |B| a small negative root, another negative root (f tends to −∞ at −∞ and is positive near −2/|B|), and a positive root greater than one (f(1)<0 and f tends to +∞ at +∞). Thus neither ε nor −ε has nonnegative sign at every real embedding; neither can be a square. With the odd-prime power exclusions, ε is primitive modulo torsion for both signs and every fixed odd prime r≥5. The local exterior-depth theorem is unchanged, but no generic square owner is ruled out.
+
+## 7. Moving primitive units and sharp positive field separation in every fixed odd prime degree
+
+Fix an odd prime r≥5 and a finite menu of positive rational constants K_0. Put L_n=n log n and take C|n! such that log C=o(L_n) uniformly and
+
+    log C_[r] ≤ n^β,   C_[r]=∏_p p^(v_p(C) mod r),
+
+where β is fixed. Let B=±K_0 n!/C be integral, and write N=|B|. Consider the trace-unit equation (Z−1)^r+B Z=0 as in Section 1. The following strengthens the fixed-normalization primitive result of Section 6 and identifies its field multiplicity.
+
+**Theorem.** In the positive sign B>0 assume
+
+    β < 1−r/(2(r−1)),
+
+and in the negative sign B<0 assume
+
+    β < 1−r/(3(r−1)).
+
+For all sufficiently large rows the polynomial is irreducible of degree r and its small real root ε is a primitive unit modulo torsion. Each isomorphism class of the resulting positive-sign fields arises from at most one distinct value B; each negative-sign field arises from at most three distinct values B, with at most one for each possible small real embedding. Repeated labels (n,C,K_0) giving the same signed B are counted only once. The assertion applies in particular to the actual exterior-index specializations of Section 1 for any prescribed finite menu of fixed shifts.
+
+**Moving weighted mass.** Let T(B) be the rational primes p with r∤v_p(B). For every small fixed δ>0, the valuation-mass theorem and its fixed band/progression refinement used in Section 6 give the contributions above n^(β+δ)
+
+    Σ_{p∈T(B), p>n^(β+δ)} v_p(B)log p
+        ≥ ((r−1)/r (1−β−δ)−o(1))L_n,                       (17)
+
+and on the same range restricted to p≠0,1 modulo r,
+
+    Σ_{p∈T(B), p>n^(β+δ), p≠0,1 mod r} v_p(B)log p
+        ≥ ((r−2)/r (1−β−δ)−o(1))L_n.                       (18)
+
+Indeed before normalization C, those are the corresponding sums for n!: the proof using fixed logarithmic bands and fixed progression prime sums applies to the retained band (β+δ,1), with the PNT/Mertens mass scaled by its length. A fixed rational K_0 changes only O(n) weighted mass. The nonzero valuation class mod r can change only at a prime of C_[r]. Above the cutoff, the factorial weight covered by its support is at most
+
+    n/(n^(β+δ)−1) · log C_[r] = o(n)
+
+by Legendre's formula, and reductions of valuation magnitude at all other primes cost at most log C=o(L_n). This proves both lower bounds. The maximal single prime weight of B is O(n), uniformly, and log N∼L_n.
+
+**Local degree and moving primitivity.** The monic trace-unit polynomial has constant −1, so each root is an algebraic integral unit. For p∈T(B), the defining identity at any prime P above p in the field of any root implies
+
+    r v_P(ε−1)=e(P/p) v_p(B).
+
+Thus r divides the ramification index, so that root's degree is at least r. There is such a p by (17), and the polynomial degree is r; hence it is irreducible. Every p∈T(B) is totally ramified in K and its residue field is F_p. At its unique prime P one has v_P(ε−1)=v_p(B). The field has at least one real embedding and odd degree, so its torsion units are exactly ±1.
+
+The small real root has absolute value N^−1(1+O_r(N^−1)), and every other root has absolute value N^(1/(r−1))(1+O_r(N^−1/(r−1))). For the large roots this follows by substituting Z=N^(1/(r−1))Y and dividing by N^(r/(r−1)): the limiting polynomial Y^r±Y has simple roots, and the coefficients differ from their limit by O_r(N^−1/(r−1)). The simple root near zero is the distinguished real root, whose finer estimate follows directly from the defining identity and its O(N^−1) location. When B>0 the real derivative is everywhere positive, so there is only one real root, in (0,1). For B<0 the derivative has exactly two real zeros, and the signs at −∞, −2/N, 0 and +∞ give three real roots (two negative, one positive).
+
+Suppose the unit is not primitive modulo sign. For a prime exponent ℓ dividing its content, if ℓ is odd absorb the sign to write ε=ν^ℓ. The norm of ν is one. In the negative case ℓ=2 is impossible by the mixed real signs of both ε and −ε. In the positive case a square modulo sign must be an actual square since ε is positive at the unique real place; replace its square root by its negative if needed, so again Norm(ν)=1.
+
+The archimedean product in all these cases gives
+
+    0<|Norm(ν−1)| ≤ O_r(1) N^(1/ℓ),                        (19)
+
+uniformly in ℓ: the small conjugate of ν has modulus less than one, each of the others has modulus greater than one, and their product of absolute values is |ε_small|^(−1/ℓ).
+
+At totally ramified p∈T(B), all conjugate residues in the norm agree, so ν^r≡Norm(ν)=1 modulo P, while ν^ℓ≡ε≡1. If ℓ≠r these imply ν≡1. For ℓ=r the same follows at p≠0,1 modulo r. Discard the prime p=ℓ. At each remaining such prime the geometric sum (ν^ℓ−1)/(ν−1) is a local unit (its residue is ℓ), giving
+
+    v_p(|Norm(ν−1)|)=v_P(ν−1)=v_p(B).
+
+If ℓ≠r, (17) minus at most O(n) gives transferred mass strictly larger than L_n/2 in the positive case, or L_n/3 in the negative case, by the respective β hypothesis and sufficiently small δ. This contradicts (19), even for moving ℓ; no moving progression estimate is needed. If ℓ=r, use (18), whose lower coefficient exceeds 1/r under either β hypothesis for r≥5. This also contradicts (19). Thus the moving unit is primitive.
+
+**Field multiplicity.** Two rows n≤m with the same degree-r field necessarily satisfy m≤2n for large n. Otherwise choose a prime p∈(m/2,m] not in the r-free part of C_m, and larger than the fixed primes of K_0 and r. There is such a prime since the prime logarithmic mass of that interval is (1/2+o(1))m, whereas the removal is o(m); these primes have factorial exponent one, so the m-row has v_p(B_m)=1 and total ramification. The n-row gives a p-unit B_n. Its trace-unit polynomial modulo p either is separable or has just one double root at Z=−1/(r−1) (the common derivative identity forces that root, and the second derivative there is a unit). A separable reduction gives no ramification; the double-root case has a coprime factor of remaining degree r−2, so Hensel factorization rules out total ramification. This is a contradiction. In fact common fields force m/n→1 uniformly: if m≥(1+η)n with fixed η>0, choose the same unremoved prime in (n,m], now contained in (m/2,m], whose total logarithmic mass is (m−n)+o(m)≫m. This gives the same contradiction.
+
+Identify two common fields, and suppose their distinguished small roots are at the same real embedding. Use logarithmic vectors with ordinary real and doubled complex coordinates. The preceding root estimates give
+
+    v_B = (log N) w_i + O_r(N^−1/(r−1)),
+
+where the small real coordinate of w_i is −1, each other real coordinate is 1/(r−1), and each complex coordinate is 2/(r−1). Thus two such vectors have exterior-product norm o(1), since their row indices are comparable and both tend to infinity.
+
+For fixed degree r there is a uniform positive lower bound on the length of every nonzero logarithmic unit vector of Euclidean norm at most one: all conjugate absolute values are then bounded by e, and the monic integral polynomials of degree at most r with all roots so bounded form a finite set. Zero logarithmic vectors come precisely from torsion. Every rank-two lattice generated by independent logarithmic unit vectors therefore has covolume bounded below by an absolute positive constant depending only on r, by the disjoint disks of half the minimum vector length in its two-dimensional plane. This applies even though the full logarithmic lattice may have higher rank. The o(1) exterior-product norm contradicts independence. The vectors are dependent, hence, by their primitiveness in the full free lattice, equal or opposite. Their small coordinate is negative in both cases, so they are equal. The two units differ by a torsion sign, and their common trace r excludes the negative sign. Their minimal polynomials identify B. This proves the claimed one-value-per-small-embedding result. The two signs have different signatures and cannot share a field; the counts one and three follow.
+
+This quantitative uniform field-separation theorem distinguishes many actual trace fields in large prime degree, including moving normalization banks. It supplies no claim that an arbitrary exterior repeated prime is absent or that fixed-shift squarefree infinitude holds.
