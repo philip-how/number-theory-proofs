@@ -113,3 +113,33 @@ Assume K≤C L for a fixed positive C. Pick a fixed A>4C and set Q'=floor(A L), 
 Ordinary main expectation is still o(1) by §4 using Q' and its predecessor cutoff. All prime directions τ≤Q' in the selected owner bank are killed exactly, and all τ=ℓ^e≤Q', e≥2 are killed because ℓ≤sqrt Q'<z. For other composite directions the same general bound W≤(8/z)^ω/(τ/radτ) holds: primes ≤z are selected with their uniform pairs, selected larger primes have bracket ≤4, unselected larger primes contribute just 1/ℓ^e. Therefore total composite coverage main is o(1) since K=O(L), and every remaining prime direction τ>Q' contributes ≤1/τ≤1/Q'. Total expected selected main ≤K/Q'+o(1)≤C/A+o(1)<1/4. Conditioning on ordinary small main and summing remainder as above contradicts a pure recurrent cover. Hence for fixed C one must have >δ L/log L distinct prime τ≤A L. This is a genuinely distinct-order conclusion, not a bound counting the same order repeatedly. It does not require any upper bound on how many primes can share a given τ beyond the actual forbidden-pair height inventory.
 
 The cheap predecessor and CRT construction handles all shared-order-overlap patterns; the main remaining gap is controlling prefix first-hit/large-period owners or establishing an upper bound that contradicts these actual native bank growth demands. No such bound is proved here.
+
+
+## 6. Improved deterministic low-order screen by least-prime assignment
+
+The first threshold Q_all can be strengthened to
+
+    Q_all=floor(κ L/loglog L),
+
+for sufficiently small fixed κ, with every conclusion and the sharp leading 2 log B unchanged. This loses only a double logarithm from scale L, rather than a square-root logarithm.
+
+Modify the first forbidden-label bank (actual native τ≤Q_all) by assigning each such owner to ONE prime factor ℓ of its target order: choose its least prime factor, including ℓ=τ when τ is prime. For composite τ the assigned prime satisfies ℓ≤sqrt Q_all, and τ=ℓ t with ℓ≤t≤T=Q_all/ℓ and no prime factor of t below ℓ. The elementary uniform rough-number upper sieve gives
+
+    #{t≤T: no prime factor below ℓ} ≪ T/log ℓ   (T≥ℓ≥2).
+
+For instance take all forbidden primes ≤min(ℓ/2,T^κ0) with sufficiently small fixed absolute κ0 and apply the interval Selberg upper sieve used in the earlier prime-lattice theorem; their Euler product gives ≪1/log ℓ since T≥ℓ. The ℓ=2 case is trivial. Consequently the total actual log-height inventory of composite low orders assigned to ℓ is
+
+    Σ_{assigned p} log p ≤ C_b Σ_{assigned τ} τ
+                        ≪_b Q_all²/(ℓ log ℓ).
+
+Using the same distinct unit-pair triangle inequality K_ℓ² log ℓ/[2(ℓ−1)]≤Σ log p as in §1 gives K_ℓ≪_b Q_all/log ℓ for this composite bank. Thus its skipped-depth cost obeys
+
+    Σ_{ℓ≤sqrt Q_all} [K_ℓ/(ℓ−1)] log ℓ
+        ≪_b Q_all Σ_{ℓ≤sqrt Q_all} 1/ℓ
+        ≪_b Q_all loglog Q_all.
+
+The prime low orders, assigned to themselves, have Σ log p≪_bℓ at each ℓ≤Q_all, hence pair count ≪_bℓ/sqrt(log ℓ) and total skipped cost ≪_b Q_all/sqrt(log Q_all), by Chebyshev. The other (prime-power τ≤Q) forbidden bank from §1 is unchanged. Thus the new total forbidden-pair cost is
+
+    O_b(Q_all loglog Q_all + Q/sqrt(log Q)),
+
+and the first term is as small a fixed multiple of L as needed. Every assigned ℓ≤Q_all is still mandatorily selected, so its single forbidden pair eliminates the original owner, exactly as before; no need to forbid that owner at every other factor. The mandatory CRT cost correction remains O(Q_all)=o(L). Hence all preceding expected weights, good-cost conditioning, rounding, sharp first-order constant, prime-direction and distinct-order conclusions remain valid with this larger Q_all. This is a refinement of the genuine low-target-order screen, not closure of the residual large-period or first-hit branch.
