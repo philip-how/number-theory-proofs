@@ -568,3 +568,26 @@ Thus, for multiplicatively independent positive integers \(a,b\), the quantitati
        \frac{(\log_2 X)^3}{\log_3 X(\log_4 X)^3}
 \]
 holds unconditionally for **both signs and all fixed compatible reduced exponent progression pairs**, with the same directed bound outside a finite original restricted set. There is no local witness or generous-prime hypothesis in this final joint result. This still does not force a prescribed one of the two individual families to have unbounded contacts, nor imply infinitely many wholly squarefree values of either family.
+
+
+### 11.8. Dependent bases: an individual bound in every fixed progression
+
+If \(a,b>1\) are multiplicatively dependent positive integers, write \(a=g^A,\ b=g^B\) with \(g\ge2\), \(A,B\ge1\). In this case for EITHER sign and for any fixed nonempty exponent progression \(n\equiv u\bmod M\), the original unbounded-contact set in that progression has
+\[
+                  \#\{p\le X:\ p\in U_M\}\gg_{a,b,M}\log X.
+\]
+No reduction condition on \(u\) or compatibility condition with a reciprocal progression is needed. The same conclusion holds separately for the reciprocal family by exchanging \(a,b\).
+
+Indeed take every sufficiently large positive \(n\equiv u\bmod M\), and write \(k=An-B>0\), which increases strictly as \(n\) increases. The classical Bang–Zsigmondy primitive-divisor theorem for \(g^d-1\) supplies an odd prime \(p\) of order \(d=k\) for the minus sign, or \(d=2k\) for the plus sign, for all sufficiently large \(k\) (the finite exceptional cases are irrelevant). In the latter case \(g^k\equiv-1\bmod p\) by exact order \(2k\); in the former \(g^k\equiv1\bmod p\). Thus \(p\mid a^n+\varepsilon b\). Since \(p\ge d+1\) grows without bound, omit finitely many \(k\) to ensure \(p\nmid gABM\). LTE then gives \(s_a(p)=s_b(p)=s_g(p)\), and the actual tame contact lifts to every depth in this same exponent progression by varying \(n\) along steps \(\operatorname{lcm}(d_a(p),M)\), prime to \(p\). The selected primes for distinct \(n\) are distinct by their exact orders of \(g\). Each satisfies \(p\le g^{2k}\); hence all sufficiently large \(n\le c_{a,b}\log X\) in the progression give such primes \(\le X\), for a fixed sufficiently small \(c_{a,b}>0\). This proves the bound in each direction individually, in contrast to the general independent-base joint assertion.
+
+### 11.9. A profinite covering consequence for the individual banks
+
+Let $\mathcal U=\widehat{\mathbf Z}^{\times}$, the compact group of compatible reduced residue classes at all finite moduli. Write $S_a\subseteq\mathcal U$ for the set of $x$ such that the prescribed original exponent progression $n\equiv x\pmod M$ has infinitely many distinct unbounded-contact primes for every fixed $M$. Define $S_b$ analogously for the reciprocal direction. These are closed subsets: their complements are the unions of the open residue-class cylinders with a finite unbounded-contact bank. The quantity in (23) is not required to be uniform as the modulus varies.
+
+For either sign and multiplicatively independent $a,b$, the preceding all-compatible theorem gives the exact covering
+\[
+             S_a\cup S_b^{-1}=\mathcal U.
+\]
+Indeed if $x\notin S_a$, choose a fixed modulus $M$ for which the original bank at $u=x\bmod M$ is finite. For every fixed $N$, the reciprocal residue $v=x^{-1}\bmod N$ is compatible, so the directed bound (23) supplies infinitely many distinct reciprocal primes in that progression, even after excluding the finite original bank. Thus $x^{-1}\in S_b$. The same reasoning applies to every $y$ in the open residue cylinder $y\equiv u\bmod M$; its reciprocal cylinder lies in $S_b$, and the quantitative bound applies separately in every further reduced refinement of it.
+
+In particular at least one of the two closed sets has Haar probability measure at least $1/2$ (inversion preserves Haar probability), and at least one contains a nonempty open cylinder. More explicitly, either $S_a=\mathcal U$, or any finite-bank cylinder in its complement gives such a reciprocal cylinder contained in $S_b$. Thus one fixed direction has infinitely many distinct unbounded-contact primes on every reduced progression refining some fixed reduced residue class. This is a profinite statement about individual unbounded-contact banks; it does not give simultaneous fixed-prime compatibility across all refinements, a modulus-uniform count, or squarefree infinitude. The dependent-base case has $S_a=S_b=\mathcal U$ by §11.8.
