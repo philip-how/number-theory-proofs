@@ -102,4 +102,18 @@ has nonconstant squarefree Laurent binomial on the right, by the same derivative
 
 ## 5. Scope
 
-For actual repeated prime owners \(a^n+c=p^h D\), any of these profiles with \(p\to\infty\) is excluded. The digit positions may vary arbitrarily subject to the end-gap condition; the arithmetic does not presume an affine relation beforehand. It is the Subspace Theorem that forces successive affine restrictions. If both end gaps are \(o(n)\), or a leading/trailing cluster has variable internal gaps, the fixed-degree Taylor estimate used here need not apply. In particular very short cofactors with growing but sublinear digit positions are not controlled. More explicitly, for any sequence of solutions with \(z\to\infty\) and \(k\ge2\), both \((m_1-m_2)/n\) and \((m_{k-1}-m_k)/n\) must tend to zero, since any positive limsup would produce one of the excluded subsequences. For \(k=2\) or \(3\) these gaps span the entire digit range; as \(m_k=O(1)\), this gives \(\log_a D=o(n)\) and therefore \(\log_a z=n/h-o(n)\). Thus a bounded two- or three-digit cofactor can occur at an unbounded owner only in the near-maximal removed-power regime. Fixed-width end clusters can also be combined into single fixed coefficients on a subsequence, giving the same exclusion whenever all other digits are a linear distance away from that cluster. Generic cofactors and singleton-owner occurrence remain open. No numerical cutoff or squarefree infinitude is inferred.
+For actual repeated prime owners \(a^n+c=p^h D\), any of these profiles with \(p\to\infty\) is excluded. The digit positions may vary arbitrarily subject to the end-gap condition; the arithmetic does not presume an affine relation beforehand. It is the Subspace Theorem that forces successive affine restrictions. If both end gaps are \(o(n)\), or a leading/trailing cluster has variable internal gaps, the fixed-degree Taylor estimate used here need not apply. In particular very short cofactors with growing but sublinear digit positions are not controlled. More explicitly, for any sequence of solutions with \(z\to\infty\) and \(k\ge2\), both \((m_1-m_2)/n\) and \((m_{k-1}-m_k)/n\) must tend to zero, since any positive limsup would produce one of the excluded subsequences. For \(k=2\) or \(3\) these gaps span the entire digit range; as \(m_k=O(1)\), this gives \(\log_a D=o(n)\) and therefore \(\log_a z=n/h-o(n)\). Thus a bounded two- or three-digit cofactor can occur at an unbounded owner only in the near-maximal removed-power regime. For \(k\ge4\) there is a further uniform restriction. On the sequence \(z\to\infty\) we have \(m_1<n\) for all sufficiently large \(n\). Splitting at any \(i<k\) in (1) gives
+\[
+ 0\ne z^h\sum_{j>i}A_j a^{m_j}-c\equiv0\pmod {a^{m_i}}.
+\]
+Nonvanishing holds once \(z^h>|c|\), and its absolute value is \(O(z^h a^{m_{i+1}})\). It follows that
+\[
+ m_i-m_{i+1}\le h\log_a z+O(1)=n-m_1+O(1).
+\]
+Summing the \(k-3\) interior gaps and the two \(o(n)\) end gaps, using \(m_k=O(1)\), gives \(m_1\le(k-3)(n-m_1)+o(n)\). In particular
+\[
+ \liminf_{n\to\infty}\frac{\log_a z}{n}\ge \frac1{h(k-2)}.
+\]
+Thus fixed-digit cofactors of any actual repeated power with \(z\to\infty\) force an exponentially large removed power base, even when neither end is separated. This conclusion uses the end-gap exclusions but is not a prohibition on such high owners.
+
+Fixed-width end clusters can also be combined into single fixed coefficients on a subsequence, giving the same exclusion whenever all other digits are a linear distance away from that cluster. Generic cofactors and singleton-owner occurrence remain open. No numerical cutoff or squarefree infinitude is inferred.
