@@ -1246,3 +1246,103 @@ Use the same \(W\), redefine the full small part \(w=s_{(\le T')}\), and keep \(
 As \(p>T'=\exp(A')\), monotonicity and \(\log p\le O(L)\) in this local \(k\) range with \(s\le Z\), \(d\le FZ\), imply \(k>K_N\) for all sufficiently large \(N\): indeed \(\log p\ge A'\ge (1+F)K_N(1+\lambda)^2\), \(\log\log p\le2\lambda\). Such contacts are already excluded by (71), independently of their smoothness. For the rest of the contacts \(j\) lies in the local cutoff used in §12.6, and its old proof applies. This combines with the earlier low-order and post-plateau exclusions on the very same surviving rows.
 
 No assertion controls base indices exceeding the local effective Kummer range, or arbitrary singleton periods beyond the adaptive ceiling (69). This is a genuine enlargement of the long-period singleton and moderate-to-high base-index exclusions, not a proof of squarefree infinitude.
+
+## 13. High residual indices via a small Kummer divisor and a large cyclotomic level
+
+The effective nearlog cutoff on the **full** base residual index is not necessary when that index contains an appropriate divisor. In fact a possibly much larger cyclotomic level can be adjoined to the small Kummer field while keeping the **smaller cyclotomic base in the Hecke conductor bound**. This is an actual new prime bank upper bound beyond the previously effective range; it does not assume effective Chebotarev for the full large-index radical field.
+
+### 13.1 Mixed conductor bound with separate radical and cyclotomic indices
+
+Keep fixed independent nonzero rational bases \(a,b\) as in §9.1. At an actual tame contact \(a^t=b\bmod p\), put \(d=\operatorname{ord}_p(a)\), \(k=(p-1)/d\). Omit the fixed finite primes dividing the numerators or denominators. For any positive integer \(q\mid k\) we have both bases \(q\)-th powers modulo \(p\), and the prime splits completely in
+
+    E_q = Q(zeta_q, a^(1/q), b^(1/q)),
+    L_(q,k) = E_q Q(zeta_k).
+
+The previous Kummer degree bound and the commutator argument of §12.6 give
+
+    [L_(q,k):Q] ≫_(a,b) phi(k) q².                    (72)
+
+Indeed \(H=\operatorname{Gal}(E_q/Q(\zeta_q))\) is an abelian subgroup of the product of two cyclic groups; complex conjugation inverts its multipliers, hence \(H^2\) lies in the full commutator subgroup. Since \(Q(\zeta_k)\) is abelian over \(Q\) and contains \(Q(\zeta_q)\), its intersection with \(E_q\) has relative degree at most four over \(Q(\zeta_q)\). Also \([E_q:Q]\gg\phi(q)q^2\) by (28) with both radical exponents \(q\). This proves (72).
+
+Crucially, to apply the abelian-subgroup version of Thorner–Zaman's effective Chebotarev upper estimate in §8.1, we now take
+
+    K0=Q(zeta_q),   n0=[K0:Q]=phi(q),
+
+not the larger cyclotomic field \(Q(\zeta_k)\). The group \(\operatorname{Gal}(L_{q,k}/K0)\) is a subgroup of the product of the two abelian groups \(\operatorname{Gal}(E_q/K0)\) and \(\operatorname{Gal}(Q(\zeta_k)/K0)\), by the restriction maps to the two compositum fields. It is therefore abelian. Each character of that subgroup extends to a character of the finite abelian product (the usual character extension property of finite abelian groups). The extended character is a product of one Kummer character and one cyclotomic character.
+
+The Kummer character has maximum finite conductor log norm \(O_{a,b}(\phi(q)\log(2q))\) over \(K0\), exactly by the local deep-unit estimate of §8.1. A character of \(\operatorname{Gal}(Q(\zeta_k)/K0)\) also extends to a character of \(\operatorname{Gal}(Q(\zeta_k)/Q)\), that is a rational Dirichlet character with conductor dividing \(k\). By the norm compatibility of Artin reciprocity, the Hecke character obtained from its restriction to the subgroup over \(K0\) is the rational character pulled back by \(N_{K0/Q}\). Its finite conductor divides \(k\mathcal O_{K0}\): locally at a prime above \(\ell\mid k\), a unit in \(1+\ell^{v_\ell(k)}\mathcal O_{K0,\ell}\) has local norm in \(1+\ell^{v_\ell(k)}\mathbb Z_\ell\), by the determinant definition of the local norm on the integral lattice, and is thus in the kernel of the norm-pulled-back character. At other finite primes there is no new ramification. This bounds the log norm of the cyclotomic character's conductor by \(\phi(q)\log k\). The character on the compositum over \(K0\) is the product of these two pulled-back characters by Artin reciprocity, and its conductor divides the product of their conductors. Consequently, if \(Q_*\) denotes the maximum norm of the finite Hecke conductors for the abelian subgroup over \(K0\),
+
+    log(D_(K0) Q_* n0^n0) ≪_(a,b) q log(2qk).
+
+(The case \(q=1\) is simply the cyclotomic field over \(Q\), with the same bound.) All constants here depend only on the fixed bases, not on \(k,q\).
+
+Using the same effective Chebotarev theorem as (17) and (29) with the identity conjugacy class, and keeping this smaller \(K0\), now gives the uniform upper bound
+
+    pi_split(x; L_(q,k)) ≪_(a,b) Li(x)/[L_(q,k):Q]
+    provided q log(2qk) ≤ eta_1 log x,                (73)
+
+for a sufficiently small fixed \(\eta_1>0\). The possible exceptional term is bounded in absolute value by \(\operatorname{Li}(x)\), as before; no asymptotic or zero-free statement for the large cyclotomic level has been used. In particular the sufficient effective range depends on \(q\log(2qk)\), not on \(k\log(2k)\). This distinction is essential.
+
+For any given \(k\) and an admissible prime height endpoint \(x\), we may choose **one** divisor \(q\mid k\) maximizing \(q\) subject to (73). If an actual candidate below that endpoint exhibited a divisor satisfying (73) at its own smaller height, the maximizing divisor is at least as large. Every candidate at that numerical \(k\) splits in the corresponding \(L_{q,k}\), because all its \(k\)-th-power bases are powers for every divisor \(q\mid k\). Thus there is no multiplicity cost for summing over the possible certificates \(q\).
+
+### 13.2 Adaptive actual singleton windows with a relative divisor certificate
+
+Let \(L=\log N,\lambda=\log L\), \(D=N L^{1-\delta}\) for fixed \(0<\delta<1\), and let \(\mathcal I\) satisfy (68) with \(0\le\theta\le1\), \(r\ge0\). Choose fixed \(A>0\), \(0<z\le1\) with \(2z>\theta\). On actual exponent rows consider every prime contact with
+
+    k∈I,  k≥K,  k≤(log p)^A,
+    some q|k has q≥k^z and q log(2qk)≤eta_1 log p,
+    d≤D k^(2z−theta),                                 (74)
+
+where \(K=K(N)\ge2\) is numerical. There is **no condition** on the actual target order, drop \(h\), target index, or prime-factor shape of \(d\). The number of actual affected rows \(1\le t\le N\) is
+
+    O(N lambda K^(theta−2z) (1+log K)^r
+          + N L^(−delta) (1+lambda)^(r+1)).            (75)
+
+**Proof.** An actual candidate in (74) has \(p=kd+1\le D k^{1+2z-\theta}+1\). Its local upper bound on \(k\) implies \(p\ll D(\log D)^{3A}\), since \(1+2z-\theta\le3\), and hence \(k\ll_A L^A\). For each numerical \(k\) that occurs choose the maximal divisor certificate at this larger endpoint as in §13.1. It has \(q\ge k^z\). By (72)–(73) the candidate count at the endpoint is at most
+
+    O(D k^(1+2z−theta)/[log D phi(k) q²])
+      ≪ (D/log D) G(k) k^(−theta).
+
+Summing these counts over \(k\in\mathcal I,k\ll L^A\) using (68) gives the second term of (75). For the reciprocal BASE-period mass on a prime dyad \(x\le p<2x\), make the same maximizing choice at \(2x\) for each eligible \(k\), so again \(q\ge k^z\). The upper count weighted by \(1/d=k/(p-1)\) is \(O(G(k)/(q^2\log x))\ll G(k)k^{-2z}/\log x\). Summing (68) over \(k\ge K\) by dyads, convergence follows from \(2z>\theta\), with upper bound \(O(K^{\theta-2z}(1+\log K)^r/\log x)\). Then sum prime-height dyads up to \(O(D L^{3A})\), whose inverse-log sum is \(O(\lambda)\) from any fixed lower endpoint, and use the genuine \(N/d+1\) row count. Small finite primes may be absorbed as in §12.7. This proves (75).
+
+In particular, for the full numerical index class take \(\theta=1,r=0\). For any \(1<A<2\), choose \(1/2<z<1/A\) and \(0<\epsilon<1/A-z\). Condition (74)'s divisor certificate is automatic for sufficiently large locally admitted indices with
+
+    P^+(k)≤k^epsilon.
+
+Indeed multiply prime factors of \(k\), counted with multiplicity, until their product first reaches \(k^z\). That divisor \(q\) lies between \(k^z\) and \(k^{z+\epsilon}\), with the latter exponent less than \(1/A\). Thus \(q\le(\log p)^{A(z+\epsilon)}\) and \(q\log(2qk)=o(\log p)\) uniformly; it satisfies (73) for all sufficiently large \(p\). This argument handles **arbitrary prime support** in the resulting smooth-index family. Choosing \(K=L^\beta\), \(\beta>0\), gives an actual exceptional set of size \(N L^{-\kappa}\) for a fixed positive \(\kappa\), including all genuine strict singletons \(N<d\le D k^{2z-1}\) in this new high-index class. Its base index may be as large as \(L^{A}\), beyond the former nearlog cutoff. For a sparse index class in (68) with \(0<\theta<1\), the same argument permits \(A<2/\theta\) by taking \(z\) just above \(\theta/2\) and sufficiently small \(\epsilon\). There is no assertion of coverage for indices without such a divisor certificate.
+
+The density-one estimates (75) with \(K=L^\beta\) for any fixed positive \(\beta\) also delete these contacts from the SAME dense pin-and-profile rows of §12.2, since their exception is a negative power of \(L\) relative to \(N\). The compressed-period version replaces \(d\) in the cutoff (74) by its actual \(s=d/\gcd(d,F)\), using \(F=L^{o(1)}\) and applying (75) with \(\delta/2\) on the ordinary rows, exactly as in (71). Thus no relative phase-independence assertion for these high-index fields is being made.
+
+### 13.3 Absolute divisor certificate, including some subexponential sparse indices
+
+There is a complementary window when the available Kummer divisor is large in the logarithm of the prime rather than a power of the full residual index. Suppose either of the following two local numerical inventory conditions is imposed:
+
+* \(k\in\mathcal I\) with (68) and \(k\le(\log p)^A\), for fixed \(A>0\). Set \(b_0=A\theta\), \(r_0=r\).
+* \(k\) is supported on a fixed finite prime set of size \(r\ge1\), and \(k\le\exp((\log p)^\mu)\) for fixed \(0<\mu<1\). Set \(b_0=\mu r\), \(r_0=0\).
+
+In the second case the weighted numerical inventory of \(k\le\exp(t^\mu)\) is \(O(t^{\mu r})\), as in §11. In either case suppose further that at an actual contact there exists a divisor \(q\mid k\) with
+
+    q≥(log p)^alpha,   q log(2qk)≤eta_1 log p,         (76)
+
+where \(\alpha>0\) and \(B=2\alpha-b_0>0\) are fixed. Then for any fixed \(0<\delta<B+1\), there is a density-one exclusion on actual rows of every such contact with
+
+    p≥g(N),  d≤N L^(1+B−delta),                       (77)
+
+where \(g(N)\to\infty\) is arbitrary. More quantitatively the fraction of affected rows is
+
+    O((log g(N))^(−B) (1+loglog g(N))^r0
+       + L^(−delta)(1+lambda)^r0 + N^(−1/2+o(1)))     (78)
+
+for sufficiently large \(g(N)\); if \(g(N)\) exceeds the maximum candidate height the set is empty. In particular \(g(N)=\exp(L^\beta)\), \(0<\beta<1\), gives a negative-log-power exception, and all strict singletons \(d>N\) automatically meet that extra height condition. Whenever the bound (78) is \(o(M/N)\) for the dense-profile main count \(M=YP\), the same dense profile and compressed-period conclusion holds as in §13.2, with \(\delta/2\) used for the transferred base period. This includes the indicated \(g(N)=\exp(L^\beta)\) choice and all strict singleton \(d>N\) contacts, not an arbitrary slowly diverging \(g(N)\).
+
+For proof, write \(D_1=N L^{1+B-\delta}\). The local index cap and \(p\le k D_1+1\) imply \(\log p\le2L\) for large \(N\), also for the subexponential cap: \(\log p\le \log(2D_1)+(\log p)^\mu\). On a dyad \(x\le p<2x\) choose a maximizing divisor certificate at \(2x\) for each eligible \(k\), so \(q\ge(\log x)^\alpha\). By (72)–(73) the total reciprocal period mass there is bounded by
+
+    O((log x)^(−1−2alpha) ·
+                   sum_(k admitted at height 2x) G(k))
+     ≪ (log x)^(−1−B) (1+loglog x)^r0.
+
+This kernel is summable over dyads; its tail from \(p\ge g(N)\) gives the first term in (78) by integration in \(\log x\). For actual prime cardinality, first count all \(p\le\sqrt{D_1}\) trivially, at cost \(N^{1/2+o(1)}\). Every remaining eligible candidate has \(q\gg L^\alpha\). For each such numerical \(k\) choose the maximizing certificate at \(k D_1+1\) again, which is at least as large and still satisfies (73). The prime count from (72)–(73) at this endpoint is \(O(D_1 G(k)/(L^{1+2\alpha}))\). All numerical indices satisfy the local inventory cap with \(\log p\le2L\). Their summed weight is \(O(L^{b_0}(1+\lambda)^{r_0})\), giving \(O(N L^{-\delta}(1+\lambda)^{r_0})\) primes. The ordinary actual-row count \(N/d+1\) now proves (78), including the finite-height rounding term, without pretending that the small primes' row multiplicities are bounded by their cardinality; their main mass was included in the reciprocal tail.
+
+For example, in the second, fixed-support case with \(\mu<2/(r+2)\), choose \(\mu r/2<\alpha<1-\mu\). For indices satisfying the additional lower bound \(k\ge(\log p)^\alpha\), multiply prime factors within the fixed support until the product first crosses \((\log p)^\alpha\). The resulting \(q\mid k\) is at most a fixed-support prime constant times \((\log p)^\alpha\), so \(q\log(2qk)=O((\log p)^{\alpha+\mu})=o(\log p)\). Thus (76) is automatic for all sufficiently large \(p\) in this class, despite the much larger subexponential base index. The window (77) has upper period \(N L^{1+B-\delta}\) with \(B>0\), and when \(\delta<B\) reaches true singletons longer than \(N\log N\). Lower polynomial indices in the same support can also be treated by §13.2 or the preceding nearlog results in their respective ranges.
+
+These are unconditional actual high-index/order restrictions obtained by enlarging the cyclotomic level without enlarging the effective Hecke-conductor base. They leave indices with no suitable Kummer divisor and arbitrary still-longer or higher-height singleton contacts uncontrolled. In particular neither of the fixed-shift squarefree-infinitude problems is resolved.
