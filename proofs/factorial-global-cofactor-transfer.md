@@ -99,3 +99,103 @@ The last step follows from \(M_0+k\le M_0 2^k\), valid for integers \(M_0\ge1,k\
 For example, this applies to every odd row \(n!+s=p^2Q\) with \(p\) prime, \(Q\) squarefree and coprime to \(p\), and exactly \(T\) distinct prime factors of \(Q\). There is a successful prime \(r>(n!)^\alpha\) for any fixed \(\alpha<2^{-(T+1)}\). This is unconditional even if \(p\) is polynomial in \(n\), and the simple prime factors are balanced at comparable factorial heights; no single factor need dominate its full cofactor. The case \(T=1\) recovers the earlier \(\alpha<1/(2e)\) threshold with repeated exponent \(e=M_0\).
 
 A successful companion \(v\) has \(r\) exact-once in \(v!+s\), and \(v=r+O(n)\). By the quadratic-character argument in [the preceding note](factorial-unconditional-prime-cofactor-transfer.md), \(v!+s\) then has at least two odd-valuation prime factors. This conclusion does not exclude a general composite parity kernel at the output, and these estimates give no bound on an arbitrary isolated square owner itself.
+
+
+## 5. Exact harmonic approximation from any unsuccessful suffix
+
+The integer in (3) will be denoted by \(Z\). Multiplying (2)'s equality by \(B\) and reducing modulo \(L\), using \(MB=S\equiv s\pmod L\), gives
+\[
+Z\equiv -sKB=LB(H_n-w_s)\pmod L.
+\]
+Consequently there is an integer \(a\) such that
+\[
+\boxed{\left|H_n-\frac aB\right|=\frac{|Z|}{LB}
+ \ \le\ \sum_{r\in T}\frac1r+\frac{|H_n-w_s|}{S}.}\tag{9}
+\]
+Here \(B\) is the **actual complementary divisor** of \(S\), so every prime dividing \(B\) exceeds \(n\). This rough-denominator condition is crucial. The bound (9) holds for every nonempty subset \(T\) of unsuccessful simple primes, not just the full set. In particular it can be applied to every suffix in §2.
+
+### A spacing lemma for harmonic approximants with moving rough denominators
+
+Let \(X\ge3\), integers \(X\le n\le2X\), and on a set of such indices suppose there exist integers \(a_n\), \(b_n\ge1\) with
+\[
+b_n\le X^A,\qquad p\mid b_n\Longrightarrow p>n,\qquad
+|H_n-a_n/b_n|\le\epsilon,\qquad \omega(b_n)\le W.
+\]
+Take an integer \(1\le h<X\) satisfying \(2\epsilon X^{2A}(2X)^h<1\). Any two such hits \(n<m\) with \(m-n\le h\) have
+\[
+H_m-H_n=a_m/b_m-a_n/b_n\quad\text{exactly}. \tag{10}
+\]
+Indeed, after clearing denominators the difference between the two sides is a rational number of denominator at most \(X^{2A}(2X)^h\), and absolute value at most \(2\epsilon\); if nonzero these bounds contradict the choice of \(h\).
+
+Reduce the two approximating fractions to positive denominators \(d_n\mid b_n\) and \(d_m\mid b_m\). For every prime \(p>m\), the left side of (10) is \(p\)-integral. Thus any such prime appearing in either reduced denominator must appear with the same positive denominator exponent in the other (unequal negative valuations cannot cancel). As \(d_m\) is \(m\)-rough, its prime support is precisely the portion of the prime support of \(d_n\) lying above \(m\). At least one prime of \(d_n\) must disappear: otherwise both denominators are supported entirely above \(m\), and (10) is an integer, since the harmonic difference has denominator supported at primes at most \(m\). But \(0<H_m-H_n<1\), because \(m-n<X\) and \(n\ge X\).
+
+It follows that along any increasing chain of hits with consecutive gaps at most \(h\), the reduced-denominator prime count decreases strictly at each step. Hence there are at most \(W+1\) hits in a block of at most \(h\) consecutive integers. In the whole dyadic interval the count is at most
+\[
+(W+1)(\lceil X/h\rceil+2).\tag{11}
+\]
+No information about the distribution of fractional parts of \(H_n\), the primes in the denominators, or the irrationality of Euler's constant is required.
+
+For instance, in (9) suppose \(B\le X^A\) for a fixed \(A\), while every \(r\in T\) exceeds \(Y\), where \(Y\le (2X)!+1\). Then \(\omega(B)\le A\), and the approximation error is \(O(X/Y)\): there are \(O(X)\) prime factors of \(S\), and \(|H_n-w_s|=O(\log X)\) with \(S\ge Y\) when \(T\) is nonempty. If \(\log Y/\log X\to\infty\), one can take \(h\to\infty\) in (11), proving that such rows have density zero. When \(Y=\exp(\eta X)\) for fixed \(\eta>0\), this yields \(O_{A,\eta}(\log X)\) such rows. Thus a polynomial-size actual complement and an arbitrarily many-factor superpolynomial-size simple cofactor cannot generically have every one of those simple primes unsuccessful.
+
+## 6. An almost-everywhere prime-size ladder, and transfer with logarithmically many simple factors
+
+Fix \(A_0,C_0>0\), \(0<\delta\le1\), and a sign \(s=\pm1\). Restrict attention in \([X,2X]\) to odd rows \(n\) whose actual repeated prime part
+\[
+R=\prod_{p:v_p(n!+s)\ge2}p^{v_p(n!+s)}
+\]
+satisfies \(R\le n^{A_0}\), and which have at most \(C_0\log n\) distinct exact-one primes. These conditions include an intermediate-height singleton repeated prime with bounded depth and polynomial owner height. Put \(K_X=(\log X)^3\), where all unmarked logarithms are natural.
+
+Except for \(O_{A_0,C_0,\delta}(X/\log X)\) rows of this dyad, the following assertion holds simultaneously for **every** nonempty set \(T\) of unsuccessful exact-one primes above \(2n+2\):
+\[
+\boxed{\min_{r\in T}r\le B^{2+\delta}X^{K_X},\qquad
+B=(n!+s)/\prod_{r\in T}r.}\tag{12}
+\]
+
+We give the uniform argument, including the possibility that \(B\) itself is very large. The prime support of \(B\) has cardinality \(W_X=O_{A_0,C_0}(\log X)\): the exact-one part has at most \(C_0\log(2X)\) factors, and the repeated part \(R\le (2X)^{A_0}\) has at most \(2A_0\) distinct prime factors because each exceeds \(n\ge X\). Moreover \(0\le\log_X B=O(X)\), since \(B\le(2X)!+1\) (with an integer floor understood if needed).
+
+Suppose (12) fails. By (9), if \(a=\log_X B\) the error for its rough-denominator harmonic approximation is at most
+\[
+O(X)\,X^{-(2+\delta)a-K_X}
+ \ \le X^{-(2+\delta)a-K_X+2},\tag{13}
+\]
+for sufficiently large \(X\). Indeed the reciprocal sum has \(O(X)\) terms, each bounded by \(1/\min T\), and \(S\ge\min T\).
+
+Bin the logarithmic denominator height \(a\) into the first bin \(0\le a<1\), and geometric bins
+\[
+a_j\le a<(1+\delta/8)a_j,\qquad a_j=(1+\delta/8)^j,\quad j=0,1,\ldots.
+\]
+There are \(O_\delta(\log X)\) relevant bins. In a geometric bin use the spacing lemma with denominator exponent \(A=(1+\delta/8)a_j\), common error bound \(\epsilon=X^{-(2+\delta)a_j-K_X+2}\), support bound \(W_X\), and integer
+\[
+h=\min\!\left(\lfloor X/2\rfloor,\left\lfloor \delta a_j/4+K_X/2\right\rfloor\right).
+\]
+For sufficiently large \(X\) its required strict inequality holds: taking \(\log_X\), the exponent in \(2\epsilon X^{2A}(2X)^h\) is at most
+\[
+\log_X 2+2-\tfrac34\delta a_j-K_X+
+(\delta a_j/4+K_X/2)(1+\log_X2)<0.
+\]
+For the first bin use \(A=1\), \(\epsilon=X^{-K_X+2}\), \(h=\min(\lfloor X/2\rfloor,\lfloor K_X/2\rfloor)\), with the same conclusion. In each bin the chosen \(h\) is at least \(K_X/3\) for large \(X\). If a row has several violating subsets in one bin, retain any one of the associated approximants in that bin before applying (11); this counts every violating row. The total number of exceptions over all bins is therefore
+\[
+O_{A_0,C_0,\delta}\bigl((\log X)^2(1+X/K_X)\bigr)
+=O_{A_0,C_0,\delta}(X/\log X).
+\]
+This establishes (12) without assumptions on the number of possible subsets or the heights of their complementary divisors.
+
+Now also fix \(C_1\ge1\) and choose a cutoff \(2n+2\le H\le n^{C_1}+3n\) (for example \(H=3n\)). Let \(r_1<\cdots<r_t\) be all unsuccessful exact-one primes exceeding \(H\). Let \(D\) be the product of all successful exact-one primes exceeding \(H\), and \(P_0\) the product of all exact-one primes at most \(H\). Then the complementary initial divisor is exactly \(B_0=R D P_0\). On a nonexceptional row, apply (12) to each suffix as in §2. With \(q=3+\delta\) this gives
+\[
+\log B_j\le q\log B_{j-1}+K_X\log X,
+\qquad B_t=S.
+\]
+Hence the actual log mass of the successful simple primes satisfies
+\[
+\boxed{\log D\ge q^{-t}\log S-\log R-\log P_0
+-\frac{K_X\log X}{q-1}.}\tag{14}
+\]
+The estimate also holds if \(t=0\). The complementary terms obey \(\log R=O_{A_0}(\log X)\), \(\log P_0=O_{C_0,C_1}((\log X)^2)\), and \(K_X\log X=(\log X)^4\).
+
+In particular, fix any \(c<1/\log 3\) with \(c>0\). Choose \(\delta>0\) so small that \(\rho=1-c\log(3+\delta)>0\), and \(C_0\ge c\). On all but \(O(X/\log X)\) odd rows of the dyad satisfying \(R\le n^{A_0}\) and having at most \(c\log n\) simple primes, take \(H=3n\). Since \(t\le c\log n\) and \(\log S\sim n\log n\), (14) proves \(\log D\gg n^\rho\log n\). As \(D\) is a product of at most \(c\log n\) primes, this yields a successful actual **exact-one** prime \(r\) with
+\[
+\boxed{r\ge \exp(c' n^\rho)}\tag{15}
+\]
+for some constant \(c'>0\). Its successful companion has index \(v=r+O(n)\) and \(r\) remains exact-once there. Thus the existence of a superpolynomial-height transfer holds on a density-one set of polynomial-repeated-part rows even when the simple cofactor has logarithmically many prime factors, up to any fixed coefficient \(c<1/\log3\approx0.9102\) in natural logs. Summing the dyadic exceptional counts gives \(O(N/\log N)\) exceptional rows up to \(N\) for the fixed parameters. The assertion is conditional only on the stated actual factorization profile for each input, not on any unproved arithmetic hypothesis; no density of the profile itself is assumed.
+
+Equivalently, for each fixed \(c<1/\log3\), outside a density-zero exceptional set any odd row with polynomial repeated part and no successful exact-one prime above \(3n\) must have more than \(c\log n\) exact-one primes. This is substantially stronger than the universal pointwise logarithm-of-logarithm bound of §3 on this intermediate repeated-part profile. It does not show that a general singleton's composite simple cofactor is in this range, and it does not exclude arbitrary square owners or prove squarefree infinitude.
