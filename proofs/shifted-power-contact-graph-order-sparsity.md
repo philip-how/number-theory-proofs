@@ -64,3 +64,95 @@ Even without strong connectivity, the ordinary shared square owner p>N is covere
 ## 5. Scope
 
 The counting mechanism needs surplus edges E>R. It excludes most tuples of **independently varying** edge exponents admitting a high common actual owner across the whole graph; it does not assert the same density for a diagonal family with correlated labels. In particular, setting exactly the same exponent on different outgoing edges can create a fixed difference of signed target bases and make a huge common divisor trivially impossible. No novelty or asymptotic conclusion is claimed from that vacuous special case. The general graph result applies with differing labels on all edges. It does not exclude a different repeated prime on each edge, a high first-hit prime in a single family, or prove fixed-shift squarefree infinitude. No priority claim.
+
+
+## 6. Exact limiting law for the relation index and the actual common gcd
+
+The surplus-edge argument has a considerably stronger consequence than exclusion of polynomially high orders. Retain strong connectivity, E>R, put c=E−R+1≥2, and choose the E labels independently and uniformly in {2,...,N}.
+
+For every fixed d≥1, the probability that d divides K converges to
+
+    f(d) = (φ(d)/d)^(R−1) / d^c.                        (1)
+
+In fact this is exact for independent uniform residues modulo d. If d|K, the path products satisfy n_e L_u≡L_v mod d at every edge. Strong connectivity guarantees L_v is a unit: along a directed path from v back to 1, the edge relations imply L_v times the product of those labels is L_1=1 mod d. It follows all tree-edge labels are units, and for each non-tree edge the unique allowed residue is L_v/L_u. Conversely any choice of unit labels on the R−1 tree edges, with these c prescribed non-tree residues, gives d|K. There are exactly φ(d)^(R−1) such assignments among d^E. This proves (1), since each fixed finite modulus becomes uniform in the empirical interval.
+
+For a uniform tail estimate when 2≤Y≤N, the same residue count with interval rounding gives
+
+    Pr(Y<K≤N) ≤ Σ_{Y<d≤N} Pr(d|K) ≪_G Σ_{d>Y} d^(−c)
+                 ≪_G Y^(1−c).
+
+Indeed after fixing the tree labels each of the c others has at most 1+N/d allowed choices, or none; dividing by (N−1)^c gives O_G(d^(−c)) for d≤N. For K>N the proof of section 3 applies verbatim to the relation index K itself, not merely an actual order: choose e0 with K_e0≠0, fix R labels, consider divisors D=K of |K_e0|, and use the unit property just proved modulo D. Therefore, for every ε>0,
+
+    Pr(K>Y) ≪_{G,ε} Y^(1−c)+N^(−(c−1)+ε),    2≤Y≤N.       (2)
+
+The limiting law is explicit. For each prime p let V_p be independent nonnegative integer random variables with tails
+
+    Pr(V_p≥j) = (1−1/p)^(R−1) p^(−jc)   (j≥1).
+
+These define proper distributions since the tails decrease to zero. Their prime support is almost surely finite by Σ_p p^(−c)<∞ and the first Borel–Cantelli lemma, so K_∞=∏p^V_p is an almost surely finite positive integer. Formula (1) and the CRT give convergence of every joint finite set of valuation events to their independent counterparts, including arbitrary finite caps on each valuation. With (2), this gives total-variation convergence of the empirical law of K to the law of K_∞: for a fixed Y, restrict to finitely many primes and enough capped coordinates to distinguish all integers ≤Y. Their finite-dimensional laws converge; the event K>Y has uniformly small limiting upper probability by (2), and K_∞>Y tends to probability zero since K_∞ is finite. Equivalently one can obtain pointwise masses and use tightness on the countable state space.
+
+In particular the tuples with K=1 have limiting positive density
+
+    Pr(K_∞=1)=∏_p (1−(1−1/p)^(R−1)/p^c)>0.                (3)
+
+This is the exact relation-index law. It need not equal the law of the order of any particular group of fixed-base residues, since an actual order can be a proper divisor of K. More generally the limiting law has finite moments of all positive real orders s<c−1, by the product of the independent prime-power moments. For each p, E[p^(s V_p)]−1≪_{s,c}p^(s−c) follows by summing the geometric tail; the prime sum converges when s<c−1. No unqualified empirical moment convergence is asserted.
+
+There is also an exact probabilistic limit of the actual common gcd, not just of K. Define A(n) to be the gcd of the absolute values of all row integers a_u^(n_e)−σ_e a_v, after removing completely all primes dividing a_1...a_R. Every row is nonzero because n_e≥2 and the bases are independent (also for loops). For fixed Y put
+
+    B_Y = ∏_{1≤k≤floor Y} gcd_{1≤i≤R}(a_i^(2k)−1).
+
+Each factor is positive and coprime to the bases. Whenever K≤Y we have A(n)|B_Y, because all squared bases are powers of the root modulo A(n), and their orders divide K. In particular A(n)=gcd(A(n),B_Y) on that event. If B_Y=1 this convention is still valid.
+
+Take independent Haar-uniform profinite exponents Z_e. Reduction modulo any fixed positive integer is independent uniform for these variables. Define signed exponent congruences modulo each m coprime to the bases using the order of its fixed unit a_u; thus a_u^Z_e modulo m is well-defined from a finite residue. The divisibility events d|K_e for profinite path labels also make sense, as polynomial residue congruences. Defining V_p as the largest j for which all K_e vanish mod p^j gives exactly the independent laws above by CRT. Almost surely K_∞ is finite. On this event, if m is any integer coprime to the bases satisfying every actual signed local congruence, tree elimination implies the group order of the squared bases modulo m divides every profinite K_e, hence divides K_∞. Thus m divides gcd_i(a_i^(2K_∞)−1). The local congruence-divisor set is closed under lcm, and because all members divide this fixed finite integer, it has a largest element A_∞. This is the finite profinite common gcd.
+
+For each fixed Y, the truncated gcd gcd(A(n),B_Y) depends only on finitely many exponent residues, since B_Y is coprime to each a_u. Its empirical law consequently converges in total variation to that of gcd(A_∞,B_Y). The laws of the untruncated gcds differ from their truncated versions by at most the probabilities K>Y and K_∞>Y, respectively. By (2) and finiteness of K_∞, first let N→∞ and then Y→∞. This proves total-variation convergence of the actual common gcd A(n) to A_∞.
+
+The limiting divisibility probability for every fixed m coprime to the bases is exactly
+
+    Pr(m|A_∞)=∏_{e=(u,v)}
+        1_{σ_e a_v belongs to <a_u> mod m}/ord_m(a_u),      (4)
+
+with order 1 at m=1. For each edge the required exponent residue is one class modulo its order if the target belongs to the cyclic group, and no class otherwise; the edge exponents are independent. The composite-modulus formula need not factor over its prime components because the orders can overlap. It is a law of the entire actual common gcd.
+
+For example if gcd_i(a_i²−1)=1, then K=1 implies A(n)=1. By (3) the simultaneous contact graph has no common prime outside the fixed coefficient support on a positive natural proportion of independently labelled tuples. This holds for any strongly connected surplus-edge graph and such bases (e.g. 2 and 3 in a two-vertex graph with at least three edges). More generally the gcd is tight at a bounded level rather than merely subpolynomial along a density-one set. Every such conclusion is for shared actual divisors across the graph, not squarefreeness of the individual values, and independent exponent choices are essential to the stated law.
+
+
+## 7. Entire actual common-gcd law even on simple cycles: no surplus-edge assumption
+
+We now remove E>R from the actual common-gcd result (not the abstract K law). Let G be any strongly connected directed graph on R≥2 independent bases, so E≥R. Sample its E labels independently uniformly in {2,...,N}. Then the actual coefficient-free common gcd A(n) still converges in total variation to a finite profinite common gcd A_∞, whose exact divisibility probabilities are (4). Every fractional logarithmic moment of order 0<z<1 converges; when E≥3 the ordinary mean log A converges as well. In particular this includes the two fixed reciprocal shift families with just two independently varying exponents. There is no need for a bounded-height prime restriction or a distinction between native and ordinary primes.
+
+Here is a direct proof, distinct from the K tightness argument. Call p^h supported if some positive integer labels (which may depend on p^h) realize every signed contact at this prime power. Ignore primes dividing the coefficient bases. At every supported prime power all squared base residues g_i generate the same cyclic subgroup, since any directed path from u to v expresses g_v as a power of g_u, and a return path gives the reverse. Write D_{p,h}=ord_{p^h}(g_1) for that cyclic order. All original base orders ord_{p^h}(a_i) are between D_{p,h} and 2D_{p,h} inclusive. For a fixed prime p the D_{p,h} are nondecreasing divisibility chains, and tend to infinity with h because g_1>1. Support is downward closed in h.
+
+The elementary monomial-box estimate gives the full-layer inventory
+
+    Σ_{supported p^h : D_{p,h}≤T} log p ≪_{a_1,...,a_R} T^(1+1/R).       (5)
+
+For completeness, the box of nonnegative exponent vectors with side just larger than T^(1/R) contains more than T elements. At every supported p^h of order≤T, two of their fixed rational monomials in g_i coincide modulo p^h. Their difference gives a nonzero signed vector v of sup norm O_R(T^(1/R)) with g^v≡1 mod p^h. The reduced numerator of g^v−1 is nonzero by multiplicative independence and has log absolute size O_a(T^(1/R)). Take the product of the absolute values of all nonzero such numerators. There are O_R(T) vectors, so its log is O_a(T^(1+1/R)). At each prime its largest supported eligible power divides at least one such numerator, and all lower eligible layers form a prefix. Thus the product's p-adic valuation dominates the count of all eligible layers. This proves (5), also for p=2 when allowed.
+
+For a supported p^h with Y<D_{p,h}≤N, each edge label has at most one residue class modulo its actual original base order, which is at least D_{p,h}. Its empirical probability is O(1/D_{p,h}); independence of the labels gives O_G(D_{p,h}^{−E}) for a common hit. Therefore the expected log-weight from these layers is at most
+
+    O_{G,a}(Y^(1+1/R−E)),                                      (6)
+
+by summing (5) over dyadic bands. The exponent is negative because E≥R≥2. The same bound for the infinite Haar tail follows with the exact uniform finite-residue probabilities. This proves that the profinite sum of all layer weights has finite expectation, hence is finite almost surely; the profinite common gcd defined as the lcm of its supported divisors is consequently finite. Independence of the edge exponents gives (4) as before.
+
+For genuinely high orders D_{p,h}>N, a different argument avoids any upper cutoff on primes. Fix p with some actual shared layer of this type, and let h_0 be the least depth with D_{p,h_0}>N. Reduction to depth h_0 is an actual shared contact. At depth h_0 every edge has a phase class of period at least D_{p,h_0}>N, so there is at most one entire tuple in our sample hitting this prime at any high depth. Let h_max≥h_0 be its deepest common contact on that tuple. For each such p charge h_max log p to the product of all first-edge values
+
+    P_N=∏_{n=2}^N |a_u^n−σ a_v|,
+
+where (u,v),σ is one fixed edge. Its log is O_a(N²). The charge never exceeds v_p(P_N)log p, because the actual first-edge value from the tuple is one factor of the product; distinct p can be charged independently. Also h_max log p≥h_0 log p>log N, since D_{p,h_0}≤p^h_0. Thus the number of tuples with any high-order shared layer is at most the number of charged primes, O_a(N²/log N). The probability is
+
+    O_{G,a}(N^(2−E)/log N)=o(1).
+
+The expected log-weight of all high layers is bounded by the total charge divided by (N−1)^E, i.e. O_{G,a}(N^(2−E)). This tends to zero if E≥3. Even for E=2, the expectation of the z-th power of the high log-weight tends to zero for 0<z<1, by Hölder in the form E[X^z]≤(E X)^z Pr(X>0)^(1−z).
+
+Finally the gcd truncated to supported layers D_{p,h}≤Y is a finite-period function (there are finitely many such layers by (5)). The empirical law of every finite residue system converges to Haar residues. The probability of the untruncated gcd differing from this truncation is O(Y^(1+1/R−E))+o(1) by (6), Markov, and the high probability bound. The same limiting tail bound holds in Haar probability. This gives total variation. For 0<z<1 the inequality |x^z−y^z|≤|x−y|^z for x,y≥0, the low tail (6), and the high fractional moment bound give convergence of fractional log moments; for E≥3 use log-tail expectations directly for the mean. This also gives a quantitative limiting probability bound O((log B)^(−(R(E−1)−1))/log B)=O((log B)^(−R(E−1))) for some shared prime p>B: a nonzero numerator of the short relation at order D gives log p≪D^(1/R), so D≫(log B)^R there. Apply (6) with this Y to the infinite Haar log mass and divide by log B.
+
+This extends the [cross-shift gcd law for one fixed base](cross-shift-exponential-gcd-laws.md) to independently labelled genuinely different bases on a strongly connected graph. The high-order argument uses the product of only one actual edge family. It does not bound a square owner confined to a single family.
+
+### Prime-index version for at least three edges
+
+For E≥3, the entire common-gcd law and convergence of its mean log also hold when labels are independently uniform primes in [N,2N]. The limiting coordinates are now independent Haar units in the profinite exponent ring, not unrestricted Haar integers. Formula (4) changes by requiring the unique phase residue at each edge to be a unit modulo its original order, and replacing ord_m(a_u) in each denominator by φ(ord_m(a_u)); otherwise the local probability is zero.
+
+For D=D_{p,h}≤sqrt N, each original order is at most 2sqrt N, and a phase class not reduced cannot contain a prime in [N,2N] for sufficiently large N. Brun–Titchmarsh bounds the count in a reduced class by O(N/(φ(ord) log N)) uniformly. After dividing by the prime count ≍N/log N, the hit probability per edge is O(1/φ(ord)), bounded by O(loglog(D+3)/D) using the standard Euler totient estimate. Hence the dyadic summation of (5), with weight O((loglog(D+3)/D)^E), gives a convergent log-weight tail as Y→∞. The same bound holds for the prime-Haar limit. For sqrt N<D≤N, the integer residue count divided by the prime count instead gives O(log N/D) per edge. The total log contribution of these bands is O((log N)^E N^((1+1/R−E)/2))=o(1).
+
+For D>N the first-depth argument again gives a unique entire tuple per prime, since the interval length is N and the actual periods exceed N. The product of first-edge values over prime labels in the block now has log O(N²/log N). Dividing by the E-fold prime count gives an expected high log-weight O(N^(2−E)(log N)^(E−1))=o(1) for E≥3. Finite screens converge to Haar units by the prime number theorem in fixed reduced progressions. Together with the summable low tail these estimates prove the claimed total variation and mean convergence. No corresponding two-edge prime-index mean or total-variation assertion is made here.
