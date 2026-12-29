@@ -1,6 +1,6 @@
 # Explicit logarithmic count of actual colored contacts from a residue-class cover
 
-29 December 2026. AI-assisted research note; no priority claim. Sections 1–3, 5, 7–8 and the finite-prefix density lemma in 9 give unconditional structural and counting statements for the actual source bank. The upper-count implications in §§4, 6–10 are conditional.
+29 December 2026. AI-assisted research note; no priority claim. Sections 1–3, 5, 7–8 and the finite-prefix density lemma in 9 give unconditional structural and counting statements for the actual source bank. The upper-count implications in §§4, 6–11 are conditional.
 
 This quantifies the actual color source theorems in the published reciprocal norm and Gaussian quartic notes. It is not a proof that any indicated prime is ordinary; the prior reciprocal bank count is stronger globally in a different, non-color-specific sense.
 
