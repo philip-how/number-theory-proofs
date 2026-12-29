@@ -89,3 +89,25 @@ m v_\ell(q)=j v_\ell(u)-v_\ell(A).
 For primes \(\ell\notin S\), \(v_\ell(u)=0\), and their total contribution to \(\log q\) is at most \(h(A)/m\). For \(\ell\in S\) with \(v_\ell(u)>v_\ell(c)\), \(m\) is irrelevant: the square-divisor equation directly gives \(2v_\ell(q)\le v_\ell(c)\). For the remaining \(\ell\in S\) use \(|j|\le D\), \(v_\ell(u)\le v_\ell(c)\), and the displayed valuation equality to bound their combined contribution by \(D\log|c|+\sum_{\ell\in S}|v_\ell(A)|\log\ell\ll_{D,c} \log H\). (The full sum of absolute prime log valuations of a rational is at most \(2h(A)\).) Thus \(\log q\ll_{D,c}\log H\). From \(|j|\ge1\) and the Archimedean identity \(j\log|u|-m\log q=\log|A|\), we obtain \(\log|u|\ll_{D,c}\log H\). Finally \(|C|=|u+c|/q^2\le|u|+|c|\). This proves (1) on the exceptional branch without invoking a strong effective theorem.
 
 The conclusion controls the coefficient complexity of *any* moving bounded-degree nonvertical polynomial relation between an actual square divisor and its cofactor, on a fixed shifted integral \(S\)-unit family. It does not assert that such a low-complexity relation exists for an unrestricted prime-square owner.
+
+
+## 5. Variable support and the entire shifted factorial family
+
+The same proof is uniform in the set of rational primes \(S\), with its dependence made explicit by the named effective Siegel input. Namely let \(u\) now be an arbitrary nonzero integer, not assumed supported on a predetermined set. With the same hypotheses on the actual cofactor and nonvertical relation, take \(S\) to be the prime divisors of \(|u|\) (empty when \(|u|=1\)). Then
+\[
+\boxed{\quad
+\log\max(2,|u|,q,|C|)
+\ll_{D,c} \log H+\log\operatorname{rad}|u|.
+\quad}                                                     \tag{3}
+\]
+As before, this bound uses the named effective Siegel theorem on the hyperbolic branch; the elementary exceptions need no such input.
+
+Indeed, all factor-height, singular-point and projection estimates in §§2–3 depend only on \(D,c\). The plane coordinates \(q,C+\eta/u\) are \(S\)-integral for the chosen variable set, and in the displayed effective Siegel bound the only dependence on \(S\) is the additive term \(\sum_{p\in S}\log p=\log\operatorname{rad}|u|\), multiplied by a degree-dependent constant. The elementary monotone height deduction for \(q,C,u\) remains unchanged. In the exceptional monomial branch of §4, the bound actually has no dependence on \(S\): the sum over its primes with \(v_\ell(u)>v_\ell(c)\) contributes at most \(\frac12\log|c|\) to \(\log q\), and over the other primes the sum of \(v_\ell(c)\log\ell\) is at most \(\log|c|\), while all valuations of \(A\) sum in absolute log weight to at most \(2h(A)\). The rest of that argument applies verbatim. The singular-point and constant-\(f\) branches also had no dependence on \(S\). This proves (3).
+
+In particular let \(u=n!\) and fix \(c\ne0\). For all sufficiently large actual rows \(q^2 C=n!+c\) and every moving bounded-degree nonvertical polynomial relation through \((q,C)\), we have
+\[
+\log H\ \ge\ \delta_{D,c}\,n\log n
+\]
+for some positive constant \(\delta_{D,c}\). In fact Stirling gives \(\log(n!)\sim n\log n\) whereas the elementary Chebyshev estimate gives \(\log\operatorname{rad}(n!)=\sum_{p\le n}\log p=O(n)\). Substituting in (3) and absorbing the linear term yields the asserted inequality. This applies to every actual square divisor \(q\), prime or composite, with no owner-height restriction. A fixed relation may instead have vertical factors; their finitely many values of \(q\) are bounded, and for actual exterior owner primes \(q>n\) none can apply eventually. Thus, using the named checked effective theorem with the same interpretation qualification, the full shifted factorial family eventually escapes every fixed nonzero algebraic relation for exterior square-owner/cofactor pairs. More generally any sequence with \(\log\operatorname{rad}|u|=o(\log|u|)\) has the moving-relation bound \(\log H\gg_{D,c}\log|u|\), subject to nonverticality.
+
+This is an arithmetic height obstruction for a genuine original-row cofactor, not a transfer to another factorial row. It is not an exclusion of arbitrary large square divisors: absent a sufficiently low-degree low-height algebraic relation, the estimate says nothing about the existence of an owner. The underlying effective theorem, not only classical Siegel, is essential to the uniform variable-support conclusion.
