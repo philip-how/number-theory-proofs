@@ -79,3 +79,25 @@ The first numerator term is divisible by t² while L_t(x) has exact valuation on
 This guarantees a directional reciprocal witness in every level in that source-ordinary case, in addition to the wild-depth witness from §2 on a positive periodic set of levels. **The two witnesses need not be the same prime.** No simultaneous directional and wild conclusion at an individual prime is inferred from the two aggregate logarithms.
 
 The theorem is a necessary structural consequence at genuine shifted square owners. It produces new actual tame contact primes with explicit source-rank and cross-Wieferich information; it does not ensure they are repeated themselves or bound the original high owner.
+
+## 4. Unconditional fixed-width source-index band; square-capable factors
+
+The directional proof of §3 also yields a bounded source-index band **without** the hypothesis that a is ordinary at t. Keep x=−a,y=b^t,w=y/x and the nontrivial t-adic Teichmüller root ω of w. Set
+    K = [ω L_t(y) − L_t(x)]/(ω−1).
+We claim K≠0 by the unconditional p-adic linear independence theorem of Baker–Brumer (A. Brumer, [On the units of algebraic number fields](https://doi.org/10.1112/S0025579300003703), Mathematika 14 (1967), 121–124, Theorem 1).
+
+Indeed x and y are multiplicatively independent modulo roots of unity, since their absolute values are powers of the coprime integers a,b≥2. The logarithms of x^(t−1),y^(t−1) in 1+t Z_t are rational-linearly independent: an integer relation would have logarithm zero and, by injectivity of the principal logarithm on 1+t Z_t for odd t, would give x^A y^B a root of unity, forcing A=B=0. Thus Baker–Brumer gives algebraic-linear independence of these two logarithms, and also of L_t(x),L_t(y) obtained by dividing by t−1. The coefficients 1 and ω (a root of unity, algebraic over Q) make ω L_t(y)−L_t(x) nonzero. The denominator ω−1 is a t-unit.
+
+Write s=v_t(K), a finite integer ≥1 depending on a,b,t. The expansion of §3, with no ordinary assumption, says
+    L_t(F_k) ≡ (t−1)t^(k−1) K mod t^(2k).
+For all k>s−1 the leading term has valuation k+s−1<2k, so
+    v_t L_t(F_k)=k+s−1.
+Every prime P dividing F_k is 1 modt^k; hence v_t L_t(P)=v_t(P−1)≥k. Additivity implies that some actual contact prime P in **every sufficiently large level** satisfies
+    k ≤ v_t(P−1) ≤ k+s−1.                                    (7)
+This gives a genuine fixed-width band of source-prime indices on an actual reciprocal contact ray, even if t itself is Wieferich to one or both bases. For s=1 the band is exact k and P is necessarily a reciprocal plus contact by the direction argument of §3. For s>1 we assert only the supplying direction from §1, not that the same P is reciprocal or has the q-wild bound from §2. The bound on s need not be effective for the statement here; its finiteness follows from the named unconditional theorem.
+
+Finally every **repeated** factor P of a homogeneous layer F_k is necessarily a square-capable shifted-contact prime in at least one of the two fixed reciprocal plus families. Indeed P≠t and ord_P(w)=t^k by §1. If v_P(F_k)≥2, then w^(t^k)≡1 modP² (the other cyclotomic factors are P-units, and multiplication by x^φ is a P-unit). Raising to P−1 gives t^k Q_P(w)=0 modP, hence Q_P(w)=0. As w=b^t/(-a), this is
+    Q_P(a)=t Q_P(b) modP.
+Both Fermat quotients must therefore be nonzero or both zero, since P≠t. Take an actual positive odd plus-contact exponent in one supplying direction, guaranteed by §1. If both bases are ordinary at P, the base's order modulo P² is P times its tame order, and varying along the tame contact class makes its principal digit run through all P digits exactly once. Thus a square lift exists (and can be chosen odd, by keeping or adjusting parity of the lifted period), with arbitrarily large positive exponents in its periodic class. If both bases are Wieferich, both units modulo P² are their Teichmüller lifts, so the true tame congruence lifts automatically to modulus P², again recurring at arbitrarily large positive odd exponents. This proves the claimed square-capability.
+
+Consequently, **if infinitely many** homogeneous levels F_k have a repeated prime, infinitely many distinct genuine shifted square-contact primes occur in the union of the two fixed plus families, with a supplying tame base order divisible by t^k at each such level. No assertion that the F_k are nonsquarefree infinitely often is made. The square-contact implication is one-way; an exact-once homogeneous factor can also be square-capable, but mixed-status exact-once factors need not be.
