@@ -125,3 +125,33 @@ Conversely if C=1 and u=1, then D=1 and θ' is already a maximal-order generator
 Thus β=2^m θ'+A θ'²/2 is an explicit integral maximal-order generator. This proves (4) in all cases, even when S has arbitrary cube divisors.
 
 In particular the previous exact singleton contact class theorem does not merely constrain the Picard group: it forces a genuine all-height monogenicity obstruction. Unlike an assigned arbitrary cubic field, this is the actual ratio field at the row. Nevertheless no theorem asserts that these particular cubic fields are monogenic for infinitely many prime ranks. Consequently (4) is an exact arithmetic reformulation/obstruction only, not proof that an isolated square owner is impossible.
+
+## 5. A relative discriminant obstruction in the actual sextic and higher prime-degree ratio extensions
+
+Keep r>3 a sufficiently large odd prime, F=2^r, S=F+1, and K=Q((S/F)^(1/3)). Let d be any rational prime with d≡2 (mod3) and d<2r (including d=2). Put
+
+    M_d=Q((S/F)^(1/d)),     L_d=Q((S/F)^(1/(3d))).
+
+These are actual pure ratio fields at the same row. The degree of M_d is d: for d≠r the rational number S/F has dyadic valuation −r not divisible by d, and for d=r its numerator S lies strictly between the consecutive d-th powers 2^r and 3^r, so in either case it is not a rational d-th power (use the binomial irreducibility criterion for prime d). The compositum K M_d has degree 3d since its degree is divisible by both coprime degrees 3 and d and is at most 3d; it is L_d, which contains both subfields and has degree at most 3d. Hence L_d/K has degree d.
+
+Use T and e_q=v_q(S) from §2. In the exact odd ramified class subgroup of K, the relative discriminant ideal of L_d/K has class
+
+    [disc(L_d/K)] = Σ_(q∈T, d∤e_q) (d−1)[P_q].             (9)
+
+Here additive notation denotes ideal classes. To prove this, first consider q∈T. If q≠3, then it is a native primitive divisor of 2^r+1, since the order of 2 modulo q divides 2r and cannot be 1 or r; order 2 gives q=3. Thus q≡1 mod2r and q≥2r+1. Consequently every q∈T, including3, is different from d, since d<2r and d≠3. In K its prime P_q has valuation v_{P_q}(S/F)=3e_q. If d∤e_q, a d-th root of S/F has valuation 3e_q/d, so the relative local ramification index must be d; relative degree d then gives total ramification, and it is tame because q≠d. Its relative discriminant exponent is d−1. If d|e_q, scale the d-th root by a suitable integral-valuation local uniformizer power to take a d-th root of a unit. Its polynomial is separable in the residue field, so the relative local algebra is unramified and the relative discriminant has exponent zero.
+
+At every odd rational prime q not in T the field K is unramified: q=3 is in T, and at the others one locally removes the cube valuation in the defining radicand and obtains a separable residue cubic. The local discriminant ideal of the extension M_d/Q base-changes under this unramified extension Q_q→K_{P}. Indeed unramified base-change of a finite product of maximal local integer rings is a finite étale extension of that product, hence still a product of maximal local integer rings; the trace pairing and discriminant commute with the base-change. This applies also at the possibly wild prime q=d (unless d=2, which is treated below). Therefore the discriminant exponent at every P over such an unramified rational q is the same rational local discriminant exponent from M_d/Q, and their product is a principal rational ideal (q)^a of K because q is unramified in K. At2 the base field K has a unique prime, totally ramified because 3∤r, and that prime is principal by §2, so every relative discriminant contribution over2 is principal. These are all primes; (9) follows.
+
+The exact ramified relation theorem in §2 now decides when (9) is principal. Since e_3=1 and d≡2 mod3, the coefficient at P_3 is d−1≡1 mod3. Thus (9) is principal if and only if
+
+    1_(d∤e_q) ≡ e_q (mod3)     for every q∈T.              (10)
+
+In particular each of the following is a nontrivial relative discriminant obstruction:
+- any actual q with e_q≡2 mod3 (the left side cannot equal 2), for **every such d**;
+- any actual q with e_q≡1 mod3 and d|e_q.
+
+For d=2 this is precisely the parity-vector criterion. The relative quadratic discriminant is nonprincipal as soon as some e_q≡2,4,5 mod6; on a genuine exact singleton square owner its class is the nonzero class [P_p], since the actual relation reads 2[P_p]+Σ_(ordinary q)[P_q]=0. The d-general statement extends the obstruction, but (10) is not a sufficient criterion for monogenicity.
+
+Whenever (9) is nonprincipal, L_d/K cannot have a relative integral power basis. Indeed if O_{L_d}=O_K[α], the monic relative minimal polynomial has coefficients in O_K (integrality and integral closure), and the powers 1,α,...,α^(d−1) give a free relative basis, making the relative discriminant ideal principal by its trace determinant. The same obstruction rules out an absolute monogenic generator: O_{L_d}=Z[α] would imply O_{L_d}=O_K[α]. In particular any true native singleton square owner in a prime-rank plus row produces nonmonogenic actual pure ratio fields in every degree 3d of this family, including the sextic. This is a structural consequence of the owner, not a contradiction to its existence.
+
+There is a converse on the cube-free plus rows with r≡5 (mod6), for the sextic d=2: if S is squarefree then L_2=Q((2S)^(1/6)), as r=6m+5. The polynomial X^6−2S is Eisenstein at every prime dividing 2S, including2 and3. These are all primes dividing its discriminant (±6^6(2S)^5), so its power basis is maximal at every prime. Thus L_2 is monogenic. Combined with the obstruction, on these cube-free prime ranks the sextic is monogenic if and only if S is squarefree. No converse is asserted on other classes or with arbitrary higher depths.
