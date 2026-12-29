@@ -74,3 +74,30 @@ In the nonpure case, N is not a rational cube, since a prime in (n/2,n] outside 
 For a general row, including the pure possibility, one obtains a classical lower rank of |T|−2 without knowing d. Write W as the kernel of the map of rational cube classes into K×/(K×)³, as before; its dimension is at most one. A relation e∈V is principal if and only if its rational cube class in K×/(K×)³ lies in the line spanned by the unit class of η: the necessity comes from α³=±rη^k, and conversely such a cube identity implies the exact ideal relation as in Section 1. The preimage of a line under this linear map has dimension at most dim(W∩V)+1≤2. This proves an elementary 3-subgroup of rank at least |T|−2 for **every** sufficiently large factorial row. If d is prime to 3, the earlier exact pure rank formula follows as well. When 3|d, the class of N lies in W; the fundamental-unit-free argument does not decide whether the other possible principal relation exists. No named theorem is used in this paragraph.
 
 The additional exact pure rank statement and full conductor-product splitting/diagonal statements in Sections 1–4 use the exact fundamental-unit conclusion, now established unconditionally by the classical criterion linked above. Thus every main conclusion of this note is classical and unconditional. Section 5 is retained to isolate how much follows independently of that conclusion.
+
+
+## 6. Pointwise minimum support of every nonzero positive class relation
+
+The exact relation space yields a stronger sparse-menu conclusion even when the cubic is pure. Define the full valuation weight of a subset S⊂T by
+
+w(S)=Σ_{l∈S}v_l(N)log l.
+
+For every nonzero vector in the kernel of F3^T→Cl(O_K)[3], its support has weight at least (1/6−o(1))nlog n, uniformly as n grows. In the nonpure case the bound is actually (2/3+o(1))nlog n, because the only relation line ⟨v⟩ has full support T, and the valuation-mass theorem with modulus3 evaluates w(T).
+
+For the pure case write A+1=s² and D=A(s−1), as in Section 2. For each l∈T its nonzero coordinates D_l and v_l are either equal or opposite. These two sign groups partition T. Except possibly at 2, a prime in the equal-sign group divides s+1 (valuation in D equals v_l(A)), and a prime in the opposite-sign group divides s−1 (valuation in D is twice v_l(A)). At fixed primes, the difference between the full valuation weights of N and A costs O_c(n). Consequently each sign group's full weight is at most
+
+max(log(s−1),log(s+1))+O_c(n)=(1/2+o(1))nlog n.
+
+Their combined weight is w(T)=(2/3+o(1))nlog n, so each is at least (1/6−o(1))nlog n. Every nonzero vector a v+b D in the exact two-dimensional kernel has support equal to one sign group or both, because on the respective group its coordinate is (a+b)v_l or (a−b)v_l. The two coefficients cannot both vanish unless a=b=0 in F3. This proves the uniform lower weight.
+
+In particular for every fixed 0<δ<1/4, for all sufficiently large n, any subset of T whose logarithmic radical satisfies
+
+Σ_{l∈S}log l ≤ n^(1/4−δ)
+
+has independent ideal classes [P_l] in Cl(O_K)[3]. The same conclusion holds for every subset of cardinality at most n^(1/4−δ). To verify it, put y=n^(1/4−δ/2). The fixed-band refinement of the factorial valuation-mass theorem (obtained by restricting the bands in Section 1 of the linked [factorial valuation mass note](factorial-valuation-mass-pell-primitivity.md), with modulus3) gives
+
+Σ_{l∈T,l≤y}v_l(N)log l = ((2/3)(1/4−δ/2)+o(1))nlog n.
+
+Above y, Legendre bounds v_l(N)≤n/(l−1) for all sufficiently large n at these primes (the fixed normalization primes are below y). Thus the remaining weight of S is at most n/(y−1) times its logarithmic radical. Under the first hypothesis this is o(nlog n); under the cardinality hypothesis it is still o(nlog n) because every l∈T is ≤n and the logarithmic radical is at most n^(1/4−δ)log n. The total weight is then at most (1/6−δ/3+o(1))nlog n, too small to support a nonzero relation.
+
+This pointwise statement concerns the explicit actual totally ramified prime ideals and applies even in the exceptional pure field. It is stronger than the dimension lower bound for a small selected set, but does not establish an exterior square-owner exclusion.
