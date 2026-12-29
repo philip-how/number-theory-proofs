@@ -1,6 +1,6 @@
 # Exact conductor Picard kernel of the reverse factorial cubic
 
-AI-assisted partial theorem, 29 December 2026. We use the [exact reverse cubic fundamental unit theorem](factorial-reverse-cubic-exact-fundamental-unit.md): the only nonclassical input in that theorem is the separately named effective Ridout statement, with the interpretation qualification given there. Conditional on that unit conclusion, the present computation is elementary local and global ideal theory; no Diophantine approximation is used below.
+AI-assisted partial theorem, 29 December 2026. We use the [exact reverse cubic fundamental unit theorem](factorial-reverse-cubic-exact-fundamental-unit.md), now proved by the [classical full-valuation-mass criterion](factorial-trace-three-classical-unit-criterion.md). The present computation is consequently unconditional and elementary local and global ideal theory after that input; no named effective Diophantine approximation theorem is needed.
 
 Fix a positive integer c, take n sufficiently large, and write n! = R U³ with R positive cube-free. Let θ be a root of the irreducible cubic
 
