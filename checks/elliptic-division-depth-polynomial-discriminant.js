@@ -45,3 +45,7 @@ for(const [n,a,b,N] of exactCases){
  if(D!==formula)throw Error("signed global discriminant mismatch");
 }
 console.log("PASS: "+exactCases.length+" complete signed global discriminants, including n=9 and general short curves.");
+
+const evenCases=[[2,0,3,2],[4,0,3,2],[6,0,3,2],[2,-1,0,2],[4,-1,0,2],[6,-1,0,2]];
+for(const [n,a,b,N] of evenCases){const nn=BigInt(n),Q=nn*nn,m=Q-1n,A=BigInt(a),B=BigInt(b),X=BigInt(N),C=X**3n+A*X+B;let D=resultant(divisionFiber(n,B,X,A));if((Q*m/2n)%2n)D=-D;let delta=-16n*(4n*A**3n+27n*B*B);const formula=2n**Q*nn**Q*delta**(Q*(2n*Q-5n)/12n)*C**(Q/2n);if(D!==formula)throw Error("even signed discr mismatch "+n+" "+a+" "+b)}
+console.log("PASS: "+evenCases.length+" complete signed even multiplication discriminants, both signs of elliptic discriminant.");
