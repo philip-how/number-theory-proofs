@@ -122,3 +122,19 @@ This follows also from \(p\sqrt3 W=p\sqrt{p^2+x+s2X}=p^2(1+O(x/X))\) using (5). 
 has absolute value \(O(x/X)=\exp(-\tfrac12 n\log2+o(n))\); nonvanishing follows by absolute norms, since \(g x=2F\) would imply \(3x^2=4F^2\). The classical Matveev bound in this fixed field gives log absolute value at least \(-C(1+\log x)\log(2n)\). Decrease the small effective constant \(\kappa\) in (1) so that \(C\kappa<(\log2)/4\); then this is incompatible with the preceding upper bound uniformly at large \(n\).
 
 Thus at every actual singleton with the small squarefree complement (1), the maximal class order of the complementary projection has **full 2-primary part**, unconditionally by fixed number field arithmetic and classical linear forms in logarithms. The other prime components still use the named effective moving Subspace input in this note. Neither result prohibits the actual singleton itself.
+
+
+
+## 6. Qualification: the shared effective approximation input already excludes this near-root singleton sector
+
+The structural complementary theorem is nonvacuous for arbitrary small squarefree **divisors** of an actual row (whose remaining cofactor need not be a square). For the specific singleton application \(2^n+3=p^2T\), however, the same named effective Subspace input used in §§2–4 already excludes the indicated small squarefree **parity kernel**. This distinction matters.
+
+Indeed more generally write \(2^n+3=z^2T\), \(T\) positive squarefree, \(n=2m+v\), \(v=0\) or 1. Always \(T\equiv3\bmod8\) for \(n\ge3\), so \(T\ge3\) odd. If \(\log T=o(n)\) along any proposed infinite sequence, the exact equation gives
+\[
+ z=\sqrt{2^v/T}\,2^m+O(2^{-m}/\sqrt T).
+\]
+This is exactly the forbidden moving approximation of §2, with integer \(z\), \(Q=2^m\), irrational \(\beta=\sqrt{2^v/T}\), constant term zero and exponentially small error. The normal field may be taken to be \(\mathbb Q(\sqrt2,\sqrt T)\), of bounded degree and log discriminant \(O(\log T)=o(n)\); the coefficient height is \(O(\log T)\). The same effective threshold, rational relation via traces, and bounded-degree Liouville argument therefore apply without change (the moving-approximation proof requires only these sublinear height and discriminant bounds, not the specific upper bound (1) if they are available directly). Thus the named effective Subspace input rules out every such sequence, in particular all singleton complements satisfying (1) eventually.
+
+This direct argument agrees with the earlier, more general [effective Ridout power-free kernel theorem near smooth backbones](effective-ridout-smooth-backbone-powerfree-kernels.md), which already implies \(T\ge F^\eta\) for some effective \(\eta>0\) at all sufficiently large \(n\) on applying its theorem with \(N=F=2^n,d=2,s=3\). That theorem uses the separately named effective Ridout input and gives the uniform quantitative positive exponent; we do not claim a new quantitative exponent here. The checked effective rational abc input, used elsewhere, gives still stronger square-part height restrictions.
+
+Accordingly §§1–4 on complementary near-root **singleton** labels should not be interpreted as a separate strengthening of singleton existence constraints under the same named approximation hypotheses: that specific joint regime is already empty eventually. Section 5 is an independent classical argument for the 2-part, without either of those named effective approximation inputs. The structural projection-order assertions for general small squarefree divisors also remain separate. No claim of exclusion of all high or arbitrary square owners, or of squarefree infinitude for \(2^n+3\), is made.
