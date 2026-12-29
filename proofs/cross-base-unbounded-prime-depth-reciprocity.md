@@ -538,3 +538,33 @@ The pruning of §8 and entropy argument of §10 apply to these forward rows: at 
 If \(a>b\), interchange the two families for the argument: use \(G_r=b^r-a\) on \(r\equiv v\bmod N,\ r\equiv u^{-1}\bmod M\), and its negative constant \(b-a\). The joint count of the two specified progression sets is unchanged by this interchange. Independence excludes \(a=b\). In either case, if the original restricted set \(U_M\) is finite, subtracting it from the quantitative joint bound proves the stated directed lower bound for the reciprocal restricted set \(W_N\setminus U_M\). The prime-row sign proof here does not additionally assert that every prime in that directed lower bound can be chosen with the strict native order comparison or with nested simultaneous exact-depth properties in a swapped argument; the asserted directed conclusion is the distinct-prime count.
 
 The result is specific to the minus sign and the compatible reduced exponent progressions. It concerns a union of unbounded-contact sets (or one resulting infinite set if the other is finite), not a fixed individual squarefree-infinitude theorem.
+
+### 11.7. Plus sign: the forward and reflected inverse rows remove the remaining witness condition
+
+The corresponding unconditional result also holds for the plus sign for **every** compatible reduced pair \(u\bmod M,\ v\bmod N\). The key is to compare two different fixed congruence targets, whose local valuations cannot all agree.
+
+For \(\varepsilon=+1\), use the positive forward rows \(G_r=a^r+b\) along prime \(r\equiv u\bmod M,\ r\equiv v^{-1}\bmod N\), and the positive inverse rows \(F_s=b a^s+1\) along prime \(s\equiv-u\bmod M,\ s\equiv-v^{-1}\bmod N\). The latter class is the negative of the former. The two fixed Fermat congruence targets are
+\[
+                  A_+=a+b,\qquad A_-=ab+1>A_+.
+\]
+Choose a prime \(p_0\) with \(v_{p_0}(A_-)>v_{p_0}(A_+)\); one exists because \(A_-\) cannot divide \(A_+\). In particular \(p_0\mid A_-\) and \(p_0\nmid ab\); the prime is allowed to be 2 or to divide \(L\).
+
+Choose one sufficiently large prime \(r_0>p_0\) in the forward reduced class. Put \(t=v_{p_0}(G_{r_0})\) and \(D=\operatorname{ord}_{p_0^{t+1}}(a)\). Refine the forward class with \(r\equiv r_0\bmod D\), and the inverse class with \(s\equiv-r_0\bmod D\). Both refined classes are compatible and reduced: the original forward/inverse classes are negatives of each other, and \(D\mid p_0^t(p_0-1)\) (also at 2, by Euler's theorem), so \(r_0>p_0\) is coprime to \(D\). On every row of the forward refinement we have \(v_{p_0}(G_r)=t\). On every row of the inverse refinement,
+\[
+      F_s=b a^s+1\equiv a^{-r_0}(a^{r_0}+b)
+                                    \pmod{p_0^{t+1}},
+\]
+and hence \(v_{p_0}(F_s)=t\) as well. Since the target valuations differ, at least one of these two refined prime-row constructions has a fixed valuation mismatch against its own congruence target.
+
+On the inverse side, this is exactly an allowed witness of §§11.1 and 11.4: if the mismatched valuation is zero outside \(2L\), the prime dividing the target is absent; a positive mismatched valuation outside \(2L\) is retained in the joint bank at sufficiently large prime rows; and a mismatch within \(2L\) is stabilized in the fixed supported product.
+
+On the forward side use the same prime-row proof as §11.6 with \(G_r=a^r+b\), now fixed target \(a+b\). At an odd \(p\mid G_r\), \(p\nmid2Lab\), the actual original tame contact lies in its prescribed progression. If \(s_b\ge s_a\) it is unbounded there; otherwise the valuation is exactly \(s_b<s_a\). In the latter case with \(r\nmid d_a(p)\), take an odd inverse \(m\) of \(r\bmod\operatorname{lcm}(d_a(p),N)\); then \(m\equiv v\bmod N\) and \(b^m\equiv-a\bmod p\). This supplies an unbounded reciprocal contact on that progression. Thus outside the joint bank and the finite support \(2Lab\), all factors are \(1\bmod r\). Stabilize the finite support as in §11.6: the common prime factors of \(a,b\) have fixed valuation \(v_p(b)\) for sufficiently large \(r\), factors dividing just one have zero valuation, and remaining fixed support primes are stabilized at a sufficiently large prime row in the refinement. Let \(C\) be this supported part and \(V_r\) the part supported on the joint bank outside \(2Lab\). Then \(CV_r\equiv a+b\bmod r\). The forward mismatch forces \(CV_r\ne a+b\): if \(p_0\) is in the fixed support it is included exactly in \(C\); if its valuation is zero it is absent; and if its valuation is positive outside that support then every sufficiently large prime \(r\) has \(r\nmid d_a(p_0)\) and the preceding local argument puts \(p_0\) in the joint bank, so its exact valuation is included in \(V_r\).
+
+In either selected construction the actual nonzero integer product difference supplies (16), and hence the full rank-two entropy bound (23) by §§10–11. The two progressions are the same specified ones, independent of which construction supplied the mismatch. Subtract the finite set \(U_M\) if it is finite to obtain the directed reciprocal distinct-prime lower bound for \(W_N\setminus U_M\), just as in §11.6. When the inverse construction supplies the witness, its stronger strict-depth and nested directed conclusions also hold in the finite-\(U_M\) case as in §11.2; the joint and directed numerical bounds themselves need no choice of direction for the witness.
+
+Thus, for multiplicatively independent positive integers \(a,b\), the quantitative joint lower bound
+\[
+   J_{M,N}(X)\gg
+       \frac{(\log_2 X)^3}{\log_3 X(\log_4 X)^3}
+\]
+holds unconditionally for **both signs and all fixed compatible reduced exponent progression pairs**, with the same directed bound outside a finite original restricted set. There is no local witness or generous-prime hypothesis in this final joint result. This still does not force a prescribed one of the two individual families to have unbounded contacts, nor imply infinitely many wholly squarefree values of either family.
