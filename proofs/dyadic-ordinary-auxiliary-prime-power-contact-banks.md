@@ -155,4 +155,34 @@ For any single fixed ℓ∤uv as above, its fixed choice a=1 or 2 works at every
 
     (1−α)/logℓ · log log X − O_(b,ℓ,α)(1)
 
-distinct actual Wieferich sources p≤X have ℓ-adic order part at least (log X)^α, simply choose j in [ceil(α log log X/logℓ), floor(log((log X)/log(u+2^av))/logℓ)] and discard the finite ordinary contacts. For auxiliary ℓ dividing uv, the earlier two-norm
+distinct actual Wieferich sources p≤X have ℓ-adic order part at least (log X)^α, simply choose j in [ceil(α log log X/logℓ), floor(log((log X)/log(u+2^av))/logℓ)] and discard the finite ordinary contacts. For auxiliary ℓ dividing uv, the earlier two-norm construction of §4 still gives at least half this lower bound: for each prime p and each of the fixed a∈{0,f_1}, its order of εb/2^a is unique, so it can witness at most two distinct j over the two norms, and the same height bound applies. This grows much faster in the actual ℓ-order part than the dynamic log log X threshold of §5, and requires no upper count on Wieferich primes.
+
+The exact depth conclusion of §3 applies to these sources as well. Neither the conductor computation nor the injection across auxiliary ranks bounds the number of actual Wieferich sources from above, so no generic fixed-shift eventual-squarefree contradiction is claimed without a further upper count. In particular this is not a squarefree-infinitude theorem.
+
+### Quantitative corollary using a named non-Wieferich density input
+
+For completeness the transfer can be paired with the positive lower-density consequence of Lemmas 2–4 of Henrik Bachmann, [arXiv:2612.09531v1](https://arxiv.org/html/2612.09531v1), dated 6 December 2026. This paragraph uses those recent preprint lemmas as stated (the contact transfer proof itself does not depend on them). Here is the short extraction, also used in a preceding ordinary-bank note. Given Y, if every prime q≡1 mod24 in (Y/2,Y] is ordinary, the prime number theorem in that class gives ≫Y/log Y ordinary primes. Otherwise choose a Wieferich q=24n+1 in that interval. Bachmann's Wieferich matrix in Lemmas 2–4 has nonzero integer determinant (choice of q) and logarithmic size at most (13+o(1))n². If every prime p in (6n,24n) contributed the Wieferich rank lower bound, the weighted logarithmic divisibility would be (13.5+o(1))n² by the prime number theorem. Each omitted ordinary prime costs at most (2n+O(1)) log Y. Thus there must be ≫n/log Y≫Y/log Y ordinary primes below Y to remove the excess. This proves a positive lower relative density from the stated preprint lemmas, without an asserted upper count of Wieferich primes.
+
+With this named input, finite ordinary source contacts imply W_actual(X)≫_(b) log X/log log X by the distinct prime-only transfer (2). Moreover a fixed sufficiently small δ>0 gives ≫Y/log Y ordinary auxiliary primes in [δY,Y] by deleting the at most π(δY)=(δ+o(1))Y/log Y primes below δY. Taking Y=(log X)/log(u+2v), the corresponding DISTINCT actual Wieferich source primes p≤X have a prime divisor ℓ≫_b log X of ord_p(2), with full ℓ-adic order. This is a necessary large-order-prime condition under finite ordinary contacts, not a direct contradiction; a sufficiently small global or localized Wieferich counting upper bound would supply the contradiction.
+
+## 8. Arbitrary fixed exponent progressions
+
+Fix any k≥1 and 0≤a<k and restrict the original fixed family to n=a+kt. The conductor-two source transfer works directly on this progression, rather than only finding unrestricted tame exponent classes. Put A=2^k and B=2^a v. For any odd base-2 ordinary auxiliary ℓ not dividing the fixed nonzero product
+
+    k u v (u−ε A B),
+
+and m=ℓ^j, take β=u−ε A B ζ_m in Q(ζ_m). The rational numerator u−εAB is nonzero since u is odd and AB even. At the unique prime over ℓ, norm down to Q_ℓ(ζ_ℓ) gives u^D−ε(AB)^D ζ_ℓ with D=ℓ^(j−1), and the same rational-unit plus exact first-layer decomposition from §7. Thus (2,β)_ℓ is nontrivial. Since ℓ∤k, (A,β)_ℓ=(2,β)_ℓ^k is likewise nontrivial. At every dyadic prime β≡1, and the tame symbol (A,β) is trivial even though the uniformizer valuation of A is k. Hence global reciprocity for the pair (A,β) forces an odd rational source p≠ℓ with
+
+    p≤(u+AB)^φ(m),
+    ord_p(εu/(AB))=m,
+    A^((p−1)/ℓ)≠1 mod p.
+
+Exactly as before p splits completely, p∤2uv, and the nontrivial symbol gives positive β-norm valuation not divisible by ℓ. Full ℓ-primary order of A means ζ_m belongs to <A>. Consequently εu/B belongs to <A>, precisely the condition for infinitely recurring tame contacts on the prescribed progression 2^(a+kt)v−εu. Distinct auxiliary prime powers because of the fixed residue εu/(AB) again give distinct sources, and full ℓ-primary order of A also implies full ℓ-primary order of 2.
+
+If p is ordinary at base 2 and p∤k, then A is ordinary at p by LTE, so every such tame contact on the progression lifts to all prime-power depths. In particular eventual squarefreeness on the progression itself forces there to be only finitely many ordinary source primes (at most the fixed exceptional divisors of k; indeed none outside them). More generally under finite ordinary contacts on the progression, discarding the finite set leaves actual base-2 Wieferich contacts on that same progression, satisfying the exact rank transfer
+
+    W_(actual,a mod k)(X)
+       ≥ #{ℓ^j≤ log X/log(u+AB): ℓ base-2 ordinary,
+                    ℓ odd, ℓ∤k u v (u−εAB)} − O(1).
+
+The source set on the right is injective in m and all excluded auxiliary primes are fixed and finite. The prime-only version discards at most O_(u,v,a,k)(1) auxiliaries. The named ordinary-density input in §7, if used, again gives ≫ log X/log log X such actual Wieferich sources on EVERY fixed progression under its respective finite-ordinary-contact hypothesis. No guarantee of ordinariness of an individual source is inferred; this strengthens the necessary conditions for an eventually squarefree progression, rather than for unrestricted rows only.
