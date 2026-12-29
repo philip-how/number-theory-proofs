@@ -326,3 +326,32 @@ t:=\#\{r>H: r\text{ is unsuccessful and }v_r(S)=1\}\le c\log n
 Indeed the first term on the right of (21) is \(\gg n^\rho\log n\) because \(\log(S/G)\sim n\log n\), while (22), the assumed reduced-repeated-part bound, and the \(k_X\) error are all smaller. This ensures a successful actual exact-one prime above \(H\), not dividing \(K\), without any bound on the **total** number of simple prime factors. In contrast to §7, without bounding the number of successful prime factors one cannot divide this log mass by \(O(\log n)\) to infer a superpolynomial-height prime; the polynomial cutoff \(H\) and transferred log mass are the unconditional conclusions.
 
 For example, on the polynomial-height singleton reduced-repeated-part profile and with \(a=1\), every fixed \(c<1/(3\log3)\) works (take \(\beta>0\) sufficiently small). Outside a density-zero set, if there is no successful exact-one prime above \(3n\), there must be more than \(c\log n\) unsuccessful exact-one primes above \(3n\). For larger fixed cutoffs \(a>1\) the permissible \(c\) decreases according to the displayed strict inequality. This is a statement about the actual factorization and genuine companion transfers, not an exclusion of an arbitrary singleton owner or a solution of the fixed-shift squarefree-infinitude problem.
+
+
+## 10. Reciprocal coefficients: arbitrary fixed shifts and both input parities
+
+The same structural transfer and density-one ladder hold for an arbitrary fixed affine factorial family \(a n!+b\), where \(a\) is a positive integer and \(b\ne0\) a fixed integer, with \((a,b)=1\) (in particular \(a=1\) gives any fixed nonzero shift). The companions are reciprocal-coefficient factorials, not necessarily members of the same original family.
+
+Write \(d=|b|\), \(s=b/d\), \(F=n!\), and normalize to
+\[
+S=(aF+b)/d=aF/d+s.
+\]
+For sufficiently large \(n\), \(dL\mid F\): for primes dividing the fixed \(d\), their factorial exponent eventually exceeds their exponent in \(dL\), and for the other primes \(L\mid F\) suffices. Thus \(S\) is a positive integer, \(S\equiv s\pmod L\), and every prime factor of \(S\) exceeds \(n\). The normalization removes only fixed internal factors; the exterior prime valuations of \(aF+b\) and \(S\) agree.
+
+For \(r>2n+2\) an actual prime divisor of \(S\), put \(m=r-1-n\) and \(\varepsilon=(-1)^n=(-1)^m\). Its reflected reciprocal-coefficient companion is \(b\,m!-\varepsilon a\). Indeed Wilson reflection gives \(n!m!\equiv-\varepsilon\pmod r\); as \(a n!\equiv-b\pmod r\) this implies \(b\,m!\equiv\varepsilon a\pmod r\). The endpoint companion may be chosen either as \((r-1)!+1\) or \((r-2)!-1\), with associated \(w=0\) or \(w=1\) respectively. Define successful to mean that at least one of the two companions has valuation exactly one at \(r\).
+
+Writing \(a n!=-b+rA\), \(b\,m!=\varepsilon a+rB\) (so \(A=dS/r\)) and \(W=((r-1)!+1)/r\), the same product reflection gives
+\[
+\begin{aligned}
+-1+rW
+&\equiv \frac{\varepsilon}{ab}(-b+rA)(\varepsilon a+rB)(1-rH_n)\pmod{r^2}\\
+&\equiv -1+r(A/b-\varepsilon B/a+H_n)\pmod{r^2}.
+\end{aligned}
+\]
+Here \(H_m\equiv H_n\pmod r\) holds in either parity, and \(a,b\) are invertible modulo \(r\). Simultaneous square contacts at both companions therefore imply \(B\equiv0\) and \(W\equiv w\pmod r\), yielding
+\[
+L(S/r)\equiv sL(w-H_n)\pmod r.
+\]
+This is exactly (1) with \(K=sL(w-H_n)\) for the normalized \(S\). In particular the simultaneous subset congruence (2), reduced denominator (16), rough harmonic approximation (9), and all the input-factorization size, depth and transferred-log-mass estimates up to (21) follow unchanged. The separate two-odd-factor conclusion for ordinary signed factorial companions in §4 is not asserted for a scaled reciprocal companion. For the density-one spacing argument, treat even and odd input rows separately: two distinct indices of the same parity differ by at least 2, so the intervening interval again contains an even integer and the harmonic difference has even reduced denominator. The unconditionally valid ladder (21) thus holds outside \(O_\delta(X/\log X)\) exceptions over the full dyadic interval when \(k_X=\log X\log\log X\), with the fixed coefficients \(a,b\) and fixed endpoint choice. Also \(\log S\sim n\log n\), and the ordinary-prime hit argument in §9 applies to the target \(n!\equiv-b/a\pmod p\) for \(p>X\) and large \(X\), so its low-prime mass and profile consequences remain valid as well.
+
+For \(a=1,\ b=c>0\), this transfers actual prime factors of \(n!+c\) to the scaled reciprocal companion \(c\,m!-\varepsilon\), or the chosen ordinary signed factorial endpoint. There is no claim that the successful companion is squarefree, that the arbitrary original singleton is excluded, or that any fixed-shift squarefree-infinitude question is resolved. For \(a=1,\ b=s=\pm1\) and odd \(n\), choosing the signed endpoint as in §1 keeps both companions in the same original sign family and recovers the preceding theorems.
