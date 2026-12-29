@@ -92,3 +92,13 @@ For all sufficiently large j, the nonnative contribution to Φ_(m q^j)(2) is exa
 nonzero by the parent band. Some actual primitive ℓ then satisfies v_p L(ℓ)≤v_p L(q), since otherwise the sum would have strictly higher valuation than the RHS. Its exact rank m q^j is divisible by N p^k, so v_p L(ℓ)≥k−1. Hence every sufficiently large child level preserves (2), with the upper valuation bound nonincreasing under descent through descendants.
 
 Combining §§2–3: for every fixed anchor p and every k≥1 there is an actual infinite nested native-rank tree with inherited p^k, each node having an actual primitive prime in the fixed band (2); along every selected path the log-depth is nonincreasing within that finite band. Every sufficiently large child level from every selected node has a fresh such actual primitive prime. In particular one can choose a path with eventual constant exact p-index valuation. These are actual arithmetic constraints at arbitrary heights and on same-family cyclotomic layers, but a fresh primitive factor can itself be ordinary. This gives no generic exclusion of isolated square owners.
+
+## 4. Same bounded-index tower for every fixed even base
+
+The proof of §§2–3 works for every fixed even integer B≥2, with N=2r for all sufficiently large prime r (for example r>3B+1). In §2 replace every power of 2 by B, and η=2 by B modp. The coefficient becomes
+
+    A_N = r + B/(B−1) − 2B²/(B²−1) − r/2
+        = r/2 − B/(B+1)
+        = [r(B+1)−2B]/[2(B+1)].
+
+The denominator is a p-unit because the exact order N>2 precludes p|B+1. The positive numerator cannot be divisible by p: if it were t p, then 0<t<(B+1)/2 from p>2r, while p≡1 mod2r implies t≡−2B modr. These are incompatible for r>3B+1. Hence the same exact L(Φ_(N p^k)(B)) valuation h+k−2 and primitive band k≤v_p(q−1)≤k+h−1 follow; the Lipschitz argument in §3 uses only B^N≡1 modp^h and B even, so applies without changes. In particular B=2^P, P a fixed power of two, gives the same band for actual primitive ranks 2P r p^k and their nested descendants in each fixed dyadic plus family.
