@@ -465,3 +465,73 @@ The product is at least 1. Uniformly over this entire short-period portion the O
 For the first-lift bank use additive rounding for the chosen finite bank from §7 and the same uniform multiplicative rounding for any additional compatible first-lift owner with s_p≤M^(1−δ_1). Take their union without double counting an owner already in the finite bank. The total relative main remains o(1). This argument uses the first-lift phase exactly as before and does not count arbitrary plateau-native square owners as ordinary.
 
 The actual Y-smooth squarefree rough-multiplier fraction is unchanged, so a fixed positive fraction of R survives after subtracting the two counted main bounds and their o(R) errors. The rough-drop family is still entirely excluded on the smooth rows because any such native has τ_p<Y and falls into the original finite enlarged bank; all first-lift τ≤Y owners can still be included, giving smooth drops at every surviving repeated layer. The additional short-period recurrence exclusions follow by construction. The same uniform budget gives (11). High-period smooth-drop native owners satisfying (12), and high-period violating owners beyond the count cutoffs and short multiplier period, remain possible. This is an unconditional arithmetic refinement for short recurrence, not a full singleton exclusion or resolution of fixed-shift squarefree infinitude.
+
+
+## 9. Adaptively allocated small-prime valuation budget
+
+The uniform radical penalty in §7 can be removed from a substantial initial prime support. This refinement uses the same actual-row and short-recurrence argument; it does not eliminate the reduced branch.
+
+Keep the hypotheses on b, c, β, θ in §7, including the strict constant gap, put L=log N, and T=L^c. At every prime ℓ≤T choose a real ψ_ℓ≥1 and a positive integer J_ℓ, both allowed to depend on N, such that
+
+    min_{ℓ≤T} J_ℓ → ∞,
+    Σ_{ℓ≤T} J_ℓ log ℓ = o(L),
+    Σ_{ℓ≤T} 1/(J_ℓ ψ_ℓ) = o(1),
+    Σ_{ℓ≤T} 1/(J_ℓ ℓ) = o(1).
+
+Keep the fixed f of §7, Σ_{ν≥1}1/f(ν)<∞, f≥1. For τ=u v with u=τ_{≤T}, v=τ_{>T}, define
+
+    Ψ(u) = ∏_{ℓ^ν||u} ψ_ℓ f(ν),    Ψ(1)=1,
+    B(u)=min(u,Ψ(u)).
+
+Then all actual-row exclusions of §§7–8 remain valid with this B and with a uniform survivor lower bound
+
+    N exp(−O(T^(3/2) + Σ_{ℓ≤T} J_ℓ logℓ)) / log T.       (17)
+
+Here and below the integer number of rows is understood for sufficiently large N. In particular the survivors number N^(1−o(1)); the original explicit power-of-log exponent in (11) is replaced by this potentially smaller or larger adaptive budget.
+
+**Proof.** Use the mandatory low-target exclusions and valuation labels U_ℓ of §6 unchanged. At ℓ select uniformly among the first J_ℓ good valuations at or above the mandatory H_base valuation, with choices independent across ℓ. The same budget proof as §7 gives
+
+    log H ≪ T + T^(3/2)/(log T)^(1/2) + Σ_{ℓ≤T} J_ℓ logℓ.
+
+Indeed the extra height for skipping forbidden labels is independent of J_ℓ; the count of unskipped labels contributes at most J_ℓ logℓ at each ℓ. Put g_ℓ=1/[J_ℓ(1−1/ℓ)] and g(u)=∏_{ℓ|u}g_ℓ. The same actual compatibility and rough-count estimate gives expected relative native main ≤g(u)/(τ h_{>T}), and first-lift main ≤g(u)/(pτ) ≤1/(pτ) for all sufficiently large N. In particular small primes p≤T are frozen and the latter convergent tail is o(1).
+
+The unrestricted Euler products are
+
+    Σ_{u: P+(u)≤T} g(u)/u
+        = ∏_{ℓ≤T}(1+g_ℓ/(ℓ−1)),
+    Σ_{u: P+(u)≤T} g(u)/Ψ(u)
+        = ∏_{ℓ≤T}(1+C_f g_ℓ/ψ_ℓ),
+
+where C_f=Σ_{ν≥1}1/f(ν). The second tends to 1 by the third assumed budget condition. The first tends to 1 by the fourth assumed budget condition, for which a sufficient choice is min J_ℓ/loglog T→∞. Thus both products equal 1+o(1), whence Σ_{u>1}g(u)/B(u)=o(1) by 1/min(u,Ψ)≤1/u+1/Ψ.
+
+For u>1 the §7 exact target-order inventory O_b(τ/logτ), together with h_{>T}>vB(u), gives expected relative main ≤O_b(g(u)/(vB(u)logτ)); summing over v as in §7 is o(1), through τ≤Y or even τ≤N. For u=1 the original sharp cyclotomic bound applies since the retained violation is h_{>T}>τ. The same constant H_b exp(−γ_E)/(4c) is unchanged. The bound logH=o(L) gives ample additive rounding for the full τ≤Y bank and the same uniform relative error o(1) for the extra actual short multiplier periods in §8. The rough squarefree smooth row fraction is unchanged because T=L^c and H=N^o(1), so the previous strict-gap selection argument produces one anchor and its positive-fraction survivors. The rough count R∼(N/H)ρ_T, ρ_T≈1/logT, gives (17). No new conditioning on compatibility has been introduced.
+
+**Concrete support with no prime-size penalty.** Choose a fixed c satisfying the hypotheses of §7. Let S=S(N)→∞, S≤T, S²/(log S)=o(L). Set
+
+    ψ_ℓ=max(1,(ℓ/S)^3),
+    A=√L,
+    J_ℓ=ceil(A/√(ψ_ℓ logℓ))+ceil(log L).
+
+Define B_0=Σ_{ℓ≤T}√(logℓ/ψ_ℓ). The prime-count upper bound π(x)≪x/log x gives B_0≪S/√log S: below S use dyadic intervals, and above S each bin [2^j S,2^(j+1) S] contributes O(S 2^(−j/2)/√log(2^j S)). Consequently
+
+    Σ J_ℓ logℓ ≪ A B_0 + (log L) T = o(L),
+    Σ 1/(J_ℓ ψ_ℓ) ≤ B_0/A = o(1).
+
+The minimum J is at least log L, implying the fourth hypothesis as T=L^c. Thus this choice satisfies every hypothesis, and for target orders supported entirely on primes ≤S it gives exactly
+
+    Ψ(u)=∏_{ℓ^ν||u} f(ν).
+
+For example one can take S=min(T,√(L log L)/g(L)), where g(L)→∞ sufficiently slowly that S→∞. If S=T<L^(1/2), the size condition holds; in other cases the displayed square-root support satisfies it directly. This removes the previous factor rad(u)^η from all target-prime factors ≤S. For a fully S-smooth target order τ=ℓ^ν with ℓ≤S and f(ν)<T, surviving native owners in the counted bank must satisfy h_{>T}=1, since the weighted threshold is <T and every nontrivial h_{>T} has a prime factor >T. More generally the bound is independent of the actual prime sizes in this support, depending only on their multiplicities. This does not force h=1 because the part supported on primes ≤T can remain.
+
+**Budget optimality for unpenalized prime support.** Within the first cost and second Euler-sum requirements, Cauchy–Schwarz gives
+    B_0² = (Σ_{ℓ≤T} √(J_ℓ logℓ) √(1/(J_ℓ ψ_ℓ)))²
+         ≤ (Σ J_ℓ logℓ)(Σ 1/(J_ℓ ψ_ℓ)) = o(L).
+If ψ_ℓ=1 over all primes ℓ≤S, the prime number theorem on S/2<ℓ≤S gives B_0≫S/√logS. Hence S²/logS=o(L) is necessary for such full unpenalized support within this budget model. The construction above attains every support satisfying that condition; this is not an optimality claim for all possible sieve or arithmetic methods.
+
+**Adaptive exponent box.** The separate box conclusion of §7 holds without the assumption on H_b for any choices J_ℓ with min J_ℓ→∞ and Σ J_ℓ logℓ=o(L), for nonnegative integer exponent bounds E_ℓ satisfying
+
+    Σ E_ℓ/J_ℓ=o(1).
+
+Indeed the expected relative main of nontrivial admissible τ>T is bounded by O_b(1/logT)(∏(1+E_ℓg_ℓ)−1)=o(1). Also logτ≤Σ E_ℓ logℓ≤(max E_ℓ/J_ℓ)Σ J_ℓ logℓ=o(L), so the entire bank has only N^o(1) candidate primes. The same actual rounding and first-lift finite-bank exclusions apply.
+
+The extra conditions and adaptive choices concern only the valuation budget; no arbitrary native plateau owner or strict high-period singleton has been eliminated.
