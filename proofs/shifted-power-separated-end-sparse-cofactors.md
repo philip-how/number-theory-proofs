@@ -117,3 +117,41 @@ Summing the \(k-3\) interior gaps and the two \(o(n)\) end gaps, using \(m_k=O(1
 Thus fixed-digit cofactors of any actual repeated power with \(z\to\infty\) force an exponentially large removed power base, even when neither end is separated. This conclusion uses the end-gap exclusions but is not a prohibition on such high owners.
 
 Fixed-width end clusters can also be combined into single fixed coefficients on a subsequence, giving the same exclusion whenever all other digits are a linear distance away from that cluster. Generic cofactors and singleton-owner occurrence remain open. No numerical cutoff or squarefree infinitude is inferred.
+
+## 6. Sublinear end clusters of fixed power class
+
+The same argument handles certain genuinely moving end clusters. Fix the data of §1, an integer \(K>0\), and \(\epsilon,\delta>0\). There cannot exist a sequence of (1) with \(n\to\infty\), \(z\ge\exp(\epsilon n)\), and either of the following profiles:
+
+* A top cluster of digits \(1,\ldots,j\) with \(m_1-m_j=o(n)\), separated from the other digits by \(m_j-m_i\ge\delta n\) for \(i>j\), and normalized cluster value \(A=\sum_{i\le j}A_i a^{m_i-m_j}=KR^h\) for a positive integer \(R\).
+* A bottom cluster of digits \(j,\ldots,k\) with \(m_j-m_k=o(n)\), separated from the other digits by \(m_i-m_k\ge\delta n\) for \(i<j\), and normalized cluster \(A=\sum_{i\ge j}A_i a^{m_i-m_k}=KR^h\).
+
+The index \(j\) may be taken fixed after restricting to a subsequence. The empty outside-cluster case is permitted. In particular \(A=\exp(o(n))\) in each case. The assertion holds for any fixed finite menu of \(K\), e.g. if the cluster's \(h\)-free part is supported on a fixed finite prime set. The cluster root \(R\) need not be expressed as any Laurent polynomial.
+
+For the top case normalize (1) at \(m_j\). Set \(B=\sum_{i>j}A_i a^{m_i-m_j}\); this has exponentially small positive real size, and the normalized full cofactor is \(A+B\). Fix \(u=(n-m_j)\bmod h\), \(\ell=(n-m_j-u)/h\). Then
+\[
+ (zR/a^\ell)^h=(a^u/K)\frac{1+c a^{-n}}{1+B/A}.
+\]
+The positive analytic root near the origin in variables \(a^{-n}\) and \(B/A\) has fixed algebraic Taylor coefficients. Truncate to total degree \(J\) and multiply by \(a^\ell A^J\). This clears the Taylor denominators: the approximation has terms constant times \(a^\ell A^{J-b} B^b a^{-dn}\), \(b+d\le J\), with nonnegative exponents of \(A,B\). Expanding their finite powers gives a fixed Laurent polynomial in the digit-gap variables evaluated at powers of \(a\). The absolute approximation error to \(zRA^J\) is \(O(e^{-\eta n})\) for a fixed sufficiently large \(J\), using \(A^J=\exp(o(n))\), \(B/A=O(a^{-\delta n})\), and \(a^\ell\le a^{n/h}\).
+
+Parametrize \(n\) and the signed differences \(m_i-m_j\) by a fixed affine integer lattice on an infinite subsequence, initially the full lattice. In the resulting formal Laurent variables \(Y\), write the approximant as \(a^\ell\sum\lambda_i Y^{e_i}\) with distinct monomial characters after grouping as before. It is nonzero for all sufficiently large points of the sequence, since the unscaled series tends to a nonzero constant, and \(A^J\ne0\). The rational vector with first coordinate \(z R A^J\), others \(a^\ell Y^{e_i}\), is of exponential projective height and has height tending to infinity: its coordinate ratio to any \(a\)-power retains the unbounded \(a\)-free part of \(z\). The monomials are \(S\)-units and the first coordinate integer, so the normalized Subspace Theorem calculation in §3 applies exactly.
+
+As before a relation omitting the first coordinate, or a nonidentity upon substitution, restricts \(t\) to a lower-dimensional affine lattice. If the first coefficient is nonzero, the relation gives \(zRA^J/a^\ell=P(Y)\) for a rational Laurent polynomial. The only identity branch is now
+\[
+ K(A(Y)+B(Y))P(Y)^h=a^u(1+cX_0(Y))A(Y)^{hJ+1},
+ \qquad X_0=a^{-n}.
+\tag{10}
+\]
+The Laurent binomial \(1+cX_0(Y)\) is nonconstant and squarefree as before. Hence every irreducible factor of \(P\) in the Laurent UFD divides \(A\); otherwise the multiplicity at that factor on the left is at least \(h\), but on the right at most one. Thus for a fixed integer \(M\) the Laurent rational expression \(Q=A^M/P\) is itself a Laurent polynomial over \(\mathbb Q\). Its coefficient denominators divide a fixed positive integer \(L\), so evaluation at the rational \(a\)-powers \(Y_j\) gives \(v_p(Q(Y))\ge-v_p(L)\) for every \(p\nmid a\). Using \(P(Y)Q(Y)=A(Y)^M\) and \(zRA^J=a^\ell P(Y)\), all the outside-\(a\) prime valuations of \(z\) are bounded by \(M v_p(A)+v_p(L)\). Their product is at most \(L A^M=\exp(o(n))\). Valuations at primes dividing \(a\) were already bounded by the fixed \(c\), contradicting \(z\ge\exp(\epsilon n)\). Dimension descent must terminate, exactly as in §3.
+
+For the bottom case fix \(m_k=m_*\) as before. Normalize by \(a^{m_*}\) and let \(B=\sum_{i<j}A_i a^{m_i-m_*}\). At a fixed \(r\mid a\), pass to a subsequence on which every internal cluster exponent is either fixed or tends to infinity, so \(A\) tends \(r\)-adically to the positive nonzero sum of the fixed terms (including the bottom constant). Its \(r\)-adic valuation is therefore bounded. Now
+\[
+ (zR)^h=\frac{a^{-m_*}(c+a^n)}{K(1+B/A)}.
+\]
+The integer \(zR\) has a convergent subsequence in \(\mathbb Z_r\); its nonzero limit is an algebraic \(h\)-th root of \(a^{-m_*}c/K\). Use the analytic branch at this limit and the two small variables \(a^n\), \(B/A\). Multiply the degree-\(J\) truncation by \(A^J\), clear denominators as above and expand as a Laurent polynomial. The error in \(zRA^J\) can be made \(e^{-C n}\) \(r\)-adically for arbitrarily large fixed \(C\); the first coordinate has real magnitude at most \(\exp(n\log a/h+o(n))\). Hence the finite-place Subspace Theorem calculation from §4 again applies after grouping monomials. The identity branch is
+\[
+ K(A(Y)+B(Y))P(Y)^h=a^{-m_*}(c+X_0(Y))A(Y)^{hJ+1},
+ \qquad X_0=a^n.
+\]
+The same squarefree binomial factor argument and evaluation bound give \(z\le\exp(o(n))\), impossible. This establishes both cluster assertions.
+
+The new hypotheses involve the actual power class of a movable *end block*, not the full cofactor; without that hypothesis the required rational vector is not available. No assertion is made for an end cluster of arbitrary power class, or for \(z\) of subexponential size in the extension.
