@@ -204,3 +204,102 @@ because #A(N)=O(N/U^(θ+Δ)), K=O(L²), E≤U^(Δ/2), Π=U^(-o(1)), and R_AP≫N
 For U=N and any fixed 0<ε<1/3 choose θ,Δ>0 with θ+Δ<3ε/5 as in §3, and take A(N) to be (4) (optionally also the adaptive floors (5), shrinking θ+Δ below ζ). The required ordinary inventory bound holds. Thus ≥N^(1−θ−o(1)) rows preserve both low-order profiles, avoid the selected high-profile native bank, and force any ordinary square owner to have D_p>N^(5/3−ε) and the other floors of (4). If every late row is nonsquarefree and the selected bank includes all actual native owners with d>R_low AND τ>T_low, each such survivor instead needs a distinct strict singleton ordinary first hit. The small cardinality condition is now imposed only on this HIGH-profile native bank, with no restriction whatsoever on all lower-order native owners.
 
 For U=log N and θ+Δ<ε, choose A(N) from (6), with #A(N)=O(N/(log N)^ε). The same conclusion yields ≥N/(log N)^(θ+o(1)) rows, every surviving ordinary owner at p>N(log N)^(1−ε) and period above the corresponding threshold (6). The low-order base cutoff R_low and target cutoff T_low now grow with L=loglog N, and the selected high-profile native count bound is c_1(L/log L)^2. In both regimes the high-profile bank may instead be a proper subset, in which case a late nonsquarefree survivor can have an unselected native owner only with BOTH d>R_low and τ>T_low. No claim is made that the remaining first-hit or high-profile native counts are sparse; fixed-shift squarefree infinitude remains open.
+
+
+## 7. Unconditional weighted post-plateau period gaps, including native primes
+
+There is an upper bound on actual recurrent and intermediate-period lifted contacts, including the depths beyond the native plateau at every base-Wieferich prime. This is independent of every native-bank hypothesis and of the adaptive sieve. It is useful to count log prime mass, not only distinct primes.
+
+Keep the multiplicatively independent a,b of §1. At each coefficient-free odd tame-supported contact prime p, write
+
+    w_p=v_p(a^(p−1)−1)=v_p(a^d_p−1)≥1.
+
+The equality follows from the odd-prime lifting formula, since p does not divide (p−1)/d_p. The true a-order at depth k is d_p for k≤w_p (the plateau), and p^(k−w_p)d_p for k>w_p. Define the post-plateau lift index ℓ≥1 and its period
+
+    D_{p,ℓ}=ord_(p^(w_p+ℓ))(a)=p^ℓ d_p.
+
+A hit at this lift index means p^(w_p+ℓ)|a^n+c, and lies in at most one actual exponent residue class modulo D_{p,ℓ}. It therefore occurs at most N/D_{p,ℓ}+1 times for 1≤n≤N, without any assumption on the first hit's label or location. This depth parameter works equally at ordinary p (w_p=1) and at base-native p (w_p≥2), whether or not the target supports a square contact at plateau depths. Put
+
+    s_ℓ=3/(3ℓ+2), ℓ≥1.
+
+At ordinary p the former depth notation is k=ℓ+1; in particular ℓ=1 is the square hit. At native p the first post-plateau lift is strictly beyond the native plateau, not the square hit itself.
+
+### Logarithmic inventories and actual log-mass upper bounds
+
+Uniformly for all ℓ≥1 and X≥3,
+
+    M_ℓ(X):=Σ_{p tame-supported: D_{p,ℓ}≤X} log p ≪ X^s_ℓ.     (7)
+
+The constant is independent of ℓ and w_p. Split at p=X^s_ℓ. The small prime log mass is O(X^s_ℓ) by Chebyshev. At larger p,
+
+    d_p≤X/p^ℓ<X^(1−ℓs_ℓ)=X^(2/(3ℓ+2)).
+
+Apply the log inventory (1) to this smaller tame-order cutoff, giving O(X^s_ℓ). For cutoffs below 3, the same bound follows by increasing the fixed constant in (1) to hold for every Y≥1 (the finite bank at d≤3 is fixed); likewise the small-prime Chebyshev bound is uniform for every cutoff ≥1. If ℓ is too large for any D_{p,ℓ}≤X, the inventory is empty. Thus all constants are uniform as asserted.
+
+For fixed ℓ and Y≥3, partial summation, or splitting D_{p,ℓ}>Y into dyadic ranges and applying (7), gives
+
+    Σ_{D_{p,ℓ}>Y} log p / D_{p,ℓ} ≪ Y^(s_ℓ−1).
+
+This constant too can be uniform in ℓ because s_ℓ≤3/5<1 and the resulting geometric ratio is at most 2^(−2/5). The entire sum over all p converges. Therefore, for every 3≤Y≤X and every N≥1,
+
+    L_ℓ(N;Y,X)
+      := Σ_{1≤n≤N} Σ_{p tame:Y<D_{p,ℓ}≤X, p^(w_p+ℓ)|a^n+c} log p
+       ≪ N Y^(s_ℓ−1)+X^s_ℓ.                            (8)
+
+The rounding contribution is the single extra hit per prime times its log weight, bounded by (7). A zero value a^n+c, if any, can be discarded; the independence assumptions actually preclude one. Taking all periods ≤X instead gives a bound O(N+X^s_ℓ).
+
+These estimates also sum over higher depths simultaneously. Since p≥3, D_{p,ℓ}≥3^ℓ, so only O(log X) lift indices can enter any inventory with D_{p,ℓ}≤X. For ℓ≥2 we have s_ℓ≤3/8, whence
+
+    M_{≥2}(X):=Σ_{ℓ≥2} M_ℓ(X) ≪ X^(3/8) log X,
+    M_{≥1}(X) ≪ X^(3/5)+X^(3/8)log X ≪ X^(3/5).
+
+By dyadic summation the full corresponding weighted period tails are O(Y^(−5/8)log Y) and O(Y^(−2/5)), respectively. Counting actual hits one prime-depth pair at a time yields
+
+    Σ_{ℓ≥2} L_ℓ(N;Y,X) ≪ N Y^(−5/8)log Y+X^(3/8)log X,
+    Σ_{ℓ≥1} L_ℓ(N;Y,X) ≪ N Y^(−2/5)+X^(3/5).              (9)
+
+In particular the total post-plateau log mass truncated by full period, including **one log p per actual extra depth** w_p+ℓ (ℓ≥1) for which D_{p,ℓ}≤N^(5/3), is O(N). This is a genuine upper bound on the corresponding portion of the radical deficit Σ_n(log|a^n+c|−log rad|a^n+c|). At ordinary p this counts all extra p-adic depths within the stated period bound. At native p it counts only depths beyond w_p, leaving the plateau contributions k=2,...,min(w_p,v_p(a^n+c)) entirely uncontrolled. It also does not bound deeper lifted contacts at the same prime if their full period exceeds the cutoff. Distinct depths at a prime are intentionally counted separately with the correct radical-deficit multiplicity; (8) counts each such pair once per actual hit.
+
+### Unconditional density-one gaps in actual post-plateau period and height
+
+Let ℓ≥1 be fixed, ε>0, and define
+
+    X_ℓ(N)=N^(1/s_ℓ) (log N)^(1/s_ℓ−ε)
+          =N^(ℓ+2/3) (log N)^(ℓ+2/3−ε).
+
+For any Y=Y(N)→∞, all but o(N) actual rows n≤N have NO post-plateau p^(w_p+ℓ) owner with Y<D_{p,ℓ}≤X_ℓ(N). If the interval is empty the assertion is automatic. To prove it, first count owners with Y<D≤N (if any): (8), with X=N and logp≥log3, gives O(NY^(s_ℓ−1)+N^s_ℓ)=o(N) row-owner pairs. In the remaining range D>N, the inequality d_p≤p−1 gives D_{p,ℓ}<p^(ℓ+1), hence logp≥(1/(ℓ+1))log N. Divide (8) for the range N<D≤X_ℓ(N) by this weight. We obtain
+
+    O_ℓ((N^s_ℓ+X_ℓ(N)^s_ℓ)/log N)
+       = O_ℓ(N (log N)^(−s_ℓ ε) + N^s_ℓ/log N)=o(N).
+
+This directly bounds affected rows regardless of how many actual owners each may have. More explicitly, for Y=N^δ with fixed δ>0 and any X≥Y, the bound from (8) divided by (δ/(ℓ+1))log N is
+
+    O_{ℓ,δ}((N^(1−δ(1−s_ℓ))+X^s_ℓ)/log N).
+
+The ℓ=1 gap (ordinary squares and all first post-plateau lifts) therefore extends all the way to N^(5/3)(log N)^(5/3−ε), with no selected-native hypothesis. For all higher lift indices ℓ≥2 simultaneously at this same square-scale upper X, (9) gives o(N) affected rows even without dividing by log N: Y→∞ makes its main term o(N), and X^(3/8)log X=N^(5/8)(log N)^O(1)=o(N). Thus on density-one rows there are no post-plateau contact periods in the entire range (Y, N^(5/3)(log N)^(5/3−ε)] at ANY lift index.
+
+A parallel unconditional statement holds for prime height and both tame orders, outside a slowly growing small-prime bank. Fix 0<ε<1 and put Z=N(log N)^(1−ε) as in (6), and take any Y(N)→∞ with Y(N)<N eventually (larger Y only weakens the claim). On all but o(N) rows, EVERY prime p>Y with a post-plateau hit satisfies all four
+
+    p>Z, d_p>Z^(2/3), D_{p,1}>Z^(5/3), τ_p>Z^(1/2).        (10)
+
+First screen every first-lift p in (Y,Z]. A post-plateau hit at ANY lift requires the first-lift hit. Such a p has D_{p,1}>Y, hence its first-lift log-mass main is O(NY^(−2/5)) from the ℓ=1 tail above. For p≤N the rounding log mass is O(N) by Chebyshev, and dividing the total O(N) by log Y gives o(N) rows. For N<p≤Z the rounding log mass is O(Z) and the weight is at least log N, yielding O(Z/log N)=o(N) rows (the main term there is smaller as well). Thus on density-one rows every post-plateau owner p>Y is actually >Z>N.
+
+Now screen the three remaining low-rank/period banks (as in (6)) but only for p>N. Their combined rounding log mass is O(Z) by (1), (7) with ℓ=1, and the target log inventory O(Z). Their main log mass is O(N^{3/5}) by the ℓ=1 period tail with D>N. Each such owner again has logp≥log N, so they affect only O(Z/log N+N^{3/5}/log N)=o(N) rows. This proves (10) outright, without any native or residue-bank cardinality condition. It complements §5: (10) is a density-one alternative allowing small lifted owners p≤Y (and all plateau-native owners), whereas the adaptive sieve in §§5–6 gives many rows avoiding the entire ordinary bank through the much larger threshold, including those small primes, simultaneously with native/profile constraints.
+
+### A conditional log-deficit consequence of the dense complete-bank survivor regime
+
+Define the once-per-square-prime ordinary logarithmic mass (no higher-depth multiplicity here)
+
+    L_ord(N)=Σ_{1≤n≤N} Σ_{p ordinary:p²|a^n+c} log p.
+
+It is bounded above by the total radical deficit, but is not known to be small in this fixed shifted-power problem. Its contribution from periods ≤N^(5/3) is O(N) by (8) with ℓ=1 and the ordinary subset w_p=1. Hence any larger contribution required below must come from the residual high-period branch, not the recurrent ordinary bulk.
+
+For example, suppose there is some fixed η>0 such that along an unbounded sequence
+
+    L_ord(N)=O(N (log N)^(1−η)).                         (11)
+
+Assume also that the high-profile native bank in §6 with U=log N satisfies its small bound when θ is chosen <min(η/2,1/4) and Δ>0 with θ+Δ<1/2. It suffices, more simply, that the complete native prefix count is o((loglog N/logloglog N)^2), since the §6 constants are fixed. Then a^n+c has infinitely many squarefree values. Indeed if it were eventually nonsquarefree, apply §6 with A(N)=(6) and ε=1/2. Its ≥N/(log N)^(θ+o(1)) surviving rows (except finitely many) require actual ordinary square owners p>N(log N)^(1/2), with D_p>[N(log N)^(1/2)]^(5/3)>N^(5/3). Each contributes at least log N to L_ord(N), in a distinct row and at a distinct prime. Thus L_ord(N)≥N(log N)^(1−θ−o(1)), contradicting (11). This is a conditional consequence of two separate unproved restrictions, not an ordinary mass bound asserted from arithmetic or an implication of the usual abc conjecture.
+
+As a separate fixed-bank corollary, if the complete native owner set is finite, the weaker assumption L_ord(N)=o(N log N) along an unbounded sequence suffices. In the unconditional profile sieve §5(a), take its fixed R large enough to include every native owner's tame order as well as the fixed reference orders. In the fixed-R version a fixed positive fraction of every sufficiently large prefix avoids all native owners and every ordinary p≤c_R N log N. Eventual nonsquarefreeness on these rows would require distinct ordinary square primes of log weight ≥(1−o(1))log N, giving L_ord(N)≫_R N log N, a contradiction. Again the finiteness assumption and the ordinary little-o assumption are not proved here.
+
+The unconditional result of this section is the post-plateau log-mass upper bound (8)–(9), the density-one intermediate-period gaps at all native and ordinary lifts, and the high-height/high-rank alternative (10). The remaining ordinary owners may be genuine arbitrarily high-period singleton first hits with large total log mass; native plateau depths and high native directions are also not controlled. No fixed-shift infinitude claim is made without the extra hypotheses just stated.
