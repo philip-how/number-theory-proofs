@@ -60,3 +60,50 @@ gives the classical bound $q\ge(n!)^{\Delta(P)-o(1)}$. The full cut recovers the
 * For an arbitrary profile with no common derangement, the cut exponent may still be only $1/\deg P$; neither the Galois condition nor the bound claims that such a profile actually occurs.
 
 The theorem is a classical, explicitly Galois-computable restriction on fixed algebraic exterior-owner profiles. It is logically different from the separately named effective Siegel route, and does not prove the unrestricted factorial squarefree conjecture.
+
+
+## 4. Simultaneous cuts in the actual cofactor and the owner
+
+Here is a stronger two-coordinate test, still classical. Suppose an unbounded sequence of actual rows also has \(C\to\infty\). This holds, for example, if the fixed relation is irreducible and depends on both coordinates: any bounded integer \(C\) on infinitely many of the rows causes the polynomial \(R(X,C)\) to vanish identically and gives a horizontal factor. (Horizontal fixed-cofactor relations are excluded from this extra conclusion, not assumed impossible.)
+
+Remove the hyperbola factor from \(R\) as before. In addition to the polynomial \(P_0(X)\), form
+\[
+ Q_0(Y)=\operatorname{Res}_X(R(X,Y),X^2Y-c)\in\mathbb Z[Y].
+\]
+It is nonzero: the polynomial \(X^2Y-c\) is primitive irreducible and has no common factor with \(R\) in \(\mathbb Q(Y)[X]\). The Sylvester determinant identity expresses \(Q_0(Y)\) as an integer-polynomial combination of \(R\) and \(X^2Y-c\), so that \(n!\mid Q_0(C)\). This also works when \(R\) is constant in \(X\), by the usual resultant of a constant polynomial. Strip its fixed integer content and any power of \(Y\), denoting the remaining primitive polynomial by \(Q\). This leaves the factorial valuation divisibility at all primes outside a fixed set: if \(\ell\nmid c\) and \(\ell\le n\), then \(q^2 C\equiv c\pmod\ell\), so neither \(q\) nor \(C\) is divisible by \(\ell\). If \(Q\) is constant, large rows are impossible. If \(Q(C)=0\), then \(C\) is bounded, contrary to the assumption. Thus we may factor \(Q=\pm\prod_{j=1}^{u} Q_j^{r_j}\) as before, with all factors nonconstant and irreducible and no root zero.
+
+The individual Galois cut argument now applies to both \(P\) and \(Q\). Along any such actual sequence,
+\[
+ \liminf\frac{\log q}{\log n!}\ge\Delta(P),\qquad
+ \liminf\frac{\log C}{\log n!}\ge\Delta(Q).
+\]
+Since \(2\log q+\log C=\log(n!+c)\), a necessary condition on the two fixed specializations is
+\[
+ 2\Delta(P)+\Delta(Q)\le1.                              \tag{3}
+\]
+The empty-cut or fixed local obstructions on either side also suffice on their own.
+
+A joint family of inequalities also tests mixed constraints beyond the separate cut exponents. For every nonzero algebraic root \(x\) of \(P\), set \(y=c/x^2\). Direct substitution gives \(R(x,y)=0\), and \(y\) is a root of \(Q\) by the resultant identity (it is nonzero). Thus each irreducible factor \(P_i\) has all its root images in a single irreducible factor \(Q_{j(i)}\): the Galois action commutes with the image map. Take the Galois group of the joint splitting field of both \(P\) and \(Q\). For \(J\subseteq\{1,\ldots,t\}\) and \(K\subseteq\{1,\ldots,u\}\), put
+\[
+ \delta_{J,K}=\frac{\#\{g:\ g\text{ fixes no root }x
+   \text{ belonging to a }P_i\text{ with }i\notin J,\ j(i)\notin K\}}{|G|},
+\]
+and use \(D_J=\sum_{i\in J}m_i\deg P_i\) and \(E_K=\sum_{j\in K}r_j\deg Q_j\).
+
+At every good prime in this cut, the actual residue pair \((q,C)\bmod\ell\), with \(\ell\le n\), must have its owner factor indexed by \(J\), or its cofactor factor indexed by \(K\). Indeed the first coordinate is a nonzero root of the reduction of \(P\) fixed by the residue Frobenius, and its uniquely determined second coordinate is \(c/q^2\), the reduction of the image of that root. All root identities and identifications persist outside finitely many primes (omit denominators of the algebraic roots and their inverses, the bad primes for the discriminants and pairwise resultants of the two factorizations, and primes dividing \(ac\) or the content of \(Q_0\)). The Frobenius criterion is unchanged by this omission. There is exactly one factor on each side vanishing at the actual residue; distinct factors have nonzero resultants at good primes.
+
+At such a prime the entire valuation \(v_\ell(n!)\) therefore occurs in at least one of the selected products \(P_J(q)\), \(Q_K(C)\) (possibly both). Applying (2), we get
+\[
+ \log|P_J(q) Q_K(C)|\ge(\delta_{J,K}+o(1))n\log n.
+\]
+The upper size bound and \(2\log q+\log C=\log(n!+c)\) now give, for every accumulation point \(\alpha=\lim\log q/\log n!\) of an unbounded actual sequence with \(C\to\infty\),
+\[
+ \boxed{\qquad
+ 0\le\alpha\le \tfrac12,\qquad
+ D_J\alpha+E_K(1-2\alpha)\ge\delta_{J,K}
+ \quad\text{for every }J,K.
+ \qquad}                                                   \tag{4}
+\]
+The empty products are 1. If the finite system of rational linear inequalities (4) has no feasible point, it precludes any unbounded sequence of actual rows of the profile with both coordinates tending to infinity. For an irreducible relation depending on both coordinates, this excludes all sufficiently large exterior-owner rows. The rule is fully computable from the finite factorizations, root-image map and Galois group; no effective Siegel input enters.
+
+For a transparent example of the separate-cut improvement, take \(R(X,Y)=Y-X\) and \(c=a^3\) with fixed nonzero integer \(a\). Both specializations (after stripping powers and content) are \(X^3-a^3\) or \(Y^3-a^3\), up to sign. Each has a single rational root and an irreducible quadratic factor: the discriminant of \(T^2+aT+a^2\) is \(-3a^2\). Their individual cut exponents are at least \(1/2\) (the nontrivial element of the quadratic Galois group fixes only the linear root). Either individual bound by itself permits its coordinate to have exponent \(1/2\); the joint condition (3) reads at least \(3/2\le1\), a contradiction. This simply illustrates the general method on a familiar power profile; it is not a claim of novelty about shifted perfect cubes.
