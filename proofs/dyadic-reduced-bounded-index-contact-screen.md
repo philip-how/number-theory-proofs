@@ -355,3 +355,152 @@ Both actual banks act on the SAME rough multiplier interval m≤M. Each of their
 For first lifts, the deterministic small-prime freezing argument applies simultaneously because BOTH reference values 7 and 1 are squarefree. The two fixed signed rational targets b_± each give a convergent first-lift main summed by 1/(pφ(τ)), so the combined first-lift short-period and optional finite-bank coverage is o(R). Finally retain squarefree m, losing o(R), and if desired its Y-smooth fraction at least 1−log(1/β)−o(1). Subtracting the bounded union coverage yields the asserted positive fraction in either variant under its stated parameter conditions.
 
 This is a simultaneous genuine prime-contact restriction for the two fixed signs, even at arbitrary positive contact valuation. It still leaves high-index or long target-order contacts, and native squares outside the counted classes. It does not assert that either resulting integer is squarefree, much less both at once.
+
+
+## 8. Quantitative nearly logarithmic index cutoff, without field-diagonalization
+
+The existential cutoff K(N) in §§1–7 can be replaced by an explicit local cutoff, of nearly logarithmic size in the prime height. This is a uniform tail argument, using a general effective Chebotarev theorem for mixed Kummer fields and two different sieve bounds. It does not impose a uniform sharp asymptotic on the whole growing bank.
+
+There is a fixed positive constant `eta_0` (depending at most on the finitely many signed rational targets in the theorem) such that each reduced-contact conclusion of §§1–5 and §7 holds with the local index condition
+
+    k ≤ eta_0 log p / loglog p                          (14)
+
+in place of k≤K(N), and every mixed powerful-drop conclusion of §§6–7 holds with
+
+    q=kh ≤ eta_0 log p / loglog p,
+    ℓ^(v_ℓ(h)+1) ≤ T for every prime ℓ|h.               (15)
+
+The additional condition in (15) is exactly a convenient deterministic anchor compatibility condition; it is automatic if h²≤T, or if h is a power of two with 2h≤T. All the same parameter ranges c and numerical union constants (0.17, 0.64, 0.75, 0.59, 0.82, respectively), optional smoothness, actual period threshold Q_*, and actual first-lift conclusions remain valid. The theorem applies for sufficiently large N. For instance the index cutoffs (14) include an unconditional fixed positive power of loglog N, uniformly for every relevant prime height, since the candidate target orders τ are T-rough and greater than T. For much higher primes they increase accordingly. None of this controls arbitrarily high indices or periods longer than Q_*.
+
+### 8.1 Uniform splitting estimates for mixed fields
+
+For fixed signed rational b from the preceding sections, positive integers k,h, q=kh, and an integer r coprime to 6q, consider the mixed field
+
+    E_r=Q(ζ_m,2^(1/k),b^(1/q)),   m=qr,   K=Q(ζ_m).
+
+It is a finite Galois extension of Q, and E_r/K is abelian of exponent dividing q: every automorphism is determined by its root-of-unity multipliers on the two indicated radicals, with roots of unity already lying in K. Write n_K=[K:Q]=φ(m), and let Q_E be the maximum norm N_{K/Q} f_χ of the finite conductor ideal of a Hecke character χ of Gal(E_r/K). We claim that
+
+    log(D_K Q_E n_K^(n_K)) ≪ m log(6m),               (16)
+
+with constant depending at most on b. Here D_K is the absolute discriminant.
+
+Indeed D_K has root discriminant at most m. The extension E_r/K is ramified only at primes of K over primes of Q dividing 6m: the radicals have defining polynomial discriminants supported on 6q after clearing their fixed denominators, and the cyclotomic field has ramification supported on m. At a local completion K_v above a rational prime ℓ let e_v be its absolute ramification index and f_v its residue degree. Every local character arising from χ has exponent dividing q, so it is trivial on q-th powers. The p-adic logarithm and exponential give inverse isomorphisms between sufficiently deep principal units and their additive ideals, at any valuation strictly above e_v/(ℓ−1). In particular every element of the principal unit group U_v^s is a q-th power when
+
+    s > e_v(v_ℓ(q)+1/(ℓ−1)),
+
+since one may divide its logarithm by q and exponentiate on that deep domain. Hence each local conductor exponent is bounded by
+`floor(e_v(v_ℓ(q)+1/(ℓ−1)))+1`. This bounds the log norm of each global finite conductor by
+
+    Σ_{ℓ|6m} Σ_{v|ℓ} f_v logℓ ·
+             [e_v(v_ℓ(q)+1/(ℓ−1))+1]
+       ≪ n_K log(6m),
+
+using Σ_{v|ℓ}e_v f_v=n_K and q|m. This proves (16).
+
+We apply [Thorner and Zaman, A unified and improved Chebotarev density theorem, Theorem 1.4](https://arxiv.org/abs/1803.02823) with base Q, Galois field E_r, abelian subgroup Gal(E_r/K), and identity conjugacy class. For all sufficiently large x with log x exceeding a suitable absolute constant times the left side of (16), their theorem gives the completely splitting prime count
+
+    π_split(x;E_r)
+      = [E_r:Q]^(-1) [Li(x)−θ Li(x^β)]
+            · (1+O(exp(−c log x/B_E)+exp(−sqrt(c logx/n_K)))),
+
+where B_E=log(D_K Q_E n_K^(n_K)), and θ=0 if there is no exceptional zero; otherwise the exceptional zero β belongs to a real Hecke character of Gal(E_r/K). For the identity conjugacy class θ=1 in the exceptional case. We only need the general bound |θ|≤1 for the upper estimate. Thus (16) immediately gives
+
+    π_split(x;E_r) ≪ Li(x)/[E_r:Q]                     (17)
+
+uniformly if m log(6m)≤c_0 log x for a sufficiently small fixed c_0>0. The constants in (16)–(17) are uniform in the integers h,k,r.
+
+For the smaller range m≤(log x)^A with any fixed A<1, we also have a uniform asymptotic with error smaller than every inverse log power. We explain the exceptional term here, rather than assuming a field-uniform Siegel–Walfisz theorem. If there is an exceptional β from a nontrivial real Hecke character, that character corresponds to a quadratic extension M/K inside E_r; its L-function times ζ_K is ζ_M. Thus ζ_M(β)=0. For a trivial character take M=K. The conductor-discriminant relation for a quadratic extension and (16) give log |D_M|≪m log(6m), and M is obtained over Q by a tower of normal extensions Q⊂K⊂M.
+
+Stark's exceptional-zero descent for such towers (Lemma 10 cited explicitly in Remark 8 of [Sgobba, Divisibility conditions on the order of the reductions of algebraic numbers, arXiv:2110.08911](https://arxiv.org/abs/2110.08911), with the quadratic zero bound recalled in the proof of Proposition 7 there) implies that a real zero above 1−1/(16 log |D_M|) arises in a rational quadratic subfield M_0⊂M. The discriminant of M_0 is supported on primes dividing 6m, and a quadratic discriminant has all odd prime exponents at most one and 2-adic exponent at most three. Hence |D_{M_0}|≪m. The effective quadratic zero bound used in that same Proposition 7 gives (1−β)^(-1)≪sqrt(|D_{M_0}|) in this case. If the zero is outside the descent window we have instead (1−β)^(-1)≪log |D_M|. In either case
+
+    (1−β)^(-1) ≪ m log(6m).
+
+The degenerate rational field has no exceptional zero and can simply be handled separately. Consequently for m≤(log x)^A, every possible exceptional term is exponentially small in a positive power of log x relative to Li(x). The displayed Thorner–Zaman error is also exponentially small in a positive power of log x, by (16) and n_K≤m. We obtain for some δ=δ(A)>0 the uniform splitting estimate
+
+    π_split(x;E_r)
+       = Li(x)/[E_r:Q]
+           + O_A((x/log x) exp(−c_A (log x)^δ)).      (18)
+
+This proof requires only mixed radicals over a cyclotomic field and handles their actual discriminants and Hecke conductors. It is unconditional and does not treat an exceptional term as absent without bounding it.
+
+### 8.2 Two different prime-bank bounds on a dyadic height interval
+
+Keep T=floor((log N)^c) as before. Fix a dyadic p-interval [x,2x), and consider candidates
+
+    p=qτ+1 prime,   1<τ≤N,   τ T-rough,
+    2 a k-th power and b a q-th power mod p,
+    q=kh≤eta_0 log p/loglog p.
+
+We deliberately omit exact-order, valuation, and actual-contact restrictions beyond those listed, for upper bounds on the growing tail. On such a dyadic interval, q≤2 eta_0 log x/loglog x for sufficiently large x; and x≥T/2 because τ>T. Let W=k²h, and let U_{h,k}(x,T) be the sum of reciprocal τ over these candidates. For every fixed small ε>0 we have the two bounds described below.
+
+**Elementary roughness bound.** Ignoring the power-residue restrictions, the prime-plus-roughness counting problem on τ has interval length X≍x/q, with q≤O(log x) so log X≍log x. Sieve the two linear forms τ and qτ+1 at primes ℓ not dividing 6q. At every such prime up to z0=X^(1/100), exclude the unique root of qτ+1; at those up to min(T,z0), exclude the additional distinct root τ≡0. The local removal density is at most 2/ℓ throughout. The dimension-two upper fundamental lemma (for example with level X^(1/4), giving a fixed sufficiently large log-level ratio) bounds the count by a constant times X times the local product, with negligible rounding: the number of forbidden residues modulo squarefree r is ≤2^ω(r), and Σ_{r≤X^(1/4)}2^ω(r)≪X^(1/4)log X. The sieve dimension condition is uniform because all local removal densities are bounded by 2/ℓ at ℓ≥5.
+
+By the Mertens product for the single root and the extra factor (1−1/(ℓ−1)) for the second root, that local product is
+
+    ≪_ε q^ε / [log z0 · log min(T,z0)]
+    ≪_ε q^ε / [log x · log T].
+
+The factors at omitted primes dividing 6q increase the upper bound by at most O_ε(q^ε), after adjusting ε; the last inequality uses x≥T/2 and log X≍log x. The error from the sieve is negligible relative to this bound, since the full product with all possible removed primes is ≫1/(log X)^2. As 1/τ=q/(p−1)≪q/x in this interval, the resulting weighted estimate is
+
+    U_{h,k}(x,T) ≪_ε q^ε / (log x log T).             (19)
+
+**Small-sieve Kummer bound.** Now assume additionally q≤2(log x)^(1/2). Use the sequence of primes p∈[x,2x) splitting in E_1, with sieve primes ℓ≤z=(log x)^(1/160) not dividing 6q, and exclude the congruence p≡1 modℓ. Here z≤T throughout the ranges of the theorem and p-height under consideration, for sufficiently large N; indeed p≤qN+1 and its cutoff q≪log p imply p≪N log N, while c>0.17 in every stated theorem. For squarefree sieve modulus r≤(log x)^(1/8) coprime to 6q, this congruence at each ℓ|r corresponds to splitting in E_r. The degree of E_r is exactly [E_1:Q]φ(r). To check this, E_1 ramifies only at primes dividing 6q, whereas Q(ζ_r) ramifies only at primes dividing r. Their intersection is unramified at every finite rational prime, so it is Q. In particular no uniform independence at ramified primes is being assumed.
+
+With m=qr≤2(log x)^(5/8), (18) applies uniformly, giving interval main term proportional to 1/φ(r) and super-log-power small remainders. The dimension-one upper fundamental lemma with the level above (log-level ratio 20) gives
+
+    #candidate primes on [x,2x)
+          ≪ [Li(2x)/[E_1:Q]] q^ε / log z.
+
+Indeed the local product is ≪_ε q^ε/log z by Mertens and the omitted primes, and the sum of all progression errors is negligible even relative to this main term, since the number of moduli is at most (log x)^(1/8) and [E_1:Q]≤q³. The Kummer half-exponent norm argument of §6.1 gives in every case [E_1:Q]≥φ(q) kq/4. This argument also covers the other fixed signed seeds in the reduced case h=1 (the valuations at 2 and 3 still give the same divisibility kernel bound). Thus q/[E_1:Q]≪_ε q^ε/W, and weighting by 1/τ≪q/x yields, after splitting ε between the two elementary q^ε factors,
+
+    U_{h,k}(x,T) ≪_ε q^ε / (W log x loglog x)          (20)
+
+when q≤2(log x)^(1/2).
+
+**Larger-index Kummer upper bound.** For the remaining local range q>(log p)^(1/2) with q satisfying (14) or (15), the unrestricted splitting condition in E_1 suffices. Choose eta_0 in (14)–(15) small enough that m=q≤2 eta_0 log x/loglog x forces the hypothesis of (17) for x and 2x. Then (17) and the same degree bound give
+
+    U_{h,k}(x,T) ≪_ε q^ε / (W log x),                 (21)
+
+without using any roughness sieve or exceptional-zero asymptotic in that larger range. In particular this step does not require a lower bound for (1−β) uniform at the endpoint of the local index range.
+
+### 8.3 Integrate the minimum and sum the tail
+
+For all the drop families being considered, including h=1, there is absolute convergence
+
+    Σ_{allowed h} Σ_{k≥1} (kh)^u(1+log(k²h))/(k²h)
+       < ∞                 for every fixed 0<u<1/2. (22)
+
+In the mixed case this follows because h is a power of two times an odd powerful integer; the geometric sum at 2 converges, and the local exponent sums at odd primes have smallest possible positive exponent two. Thus Σ_h h^(−1+u) converges by an Euler product; logarithms can be included by increasing u slightly while keeping u<1/2. The analogous k-series plainly converges.
+
+All candidates under the local cutoff and τ≤N have p≪N log N. In the region q≤(log p)^(1/2), apply the MINIMUM of (19) and (20) on each dyadic p-interval that contains relevant candidates. For fixed h,k this gives a total reciprocal-target-order mass, summing those intervals, bounded by
+
+    O_{c,ε}(q^ε (1+log W)/W).                         (23)
+
+Here is the integration explicitly. Write x=2^j, A=log T∼c loglog N, y=log j. Up to fixed multiplicative constants, the two dyadic bounds divided by q^ε give
+`(1/j) min(1/A,1/(W log j))`. The eligible j satisfy j≥constant log T and j≪log N. Summing over all j in this range only enlarges the numerical bound, and monotone integral comparison gives at most a constant times
+
+    ∫_0^{C_c A} min(1/A,1/(W y)) dy
+        = O_c((1+log W)/W).
+
+The integrand is interpreted as 1/A at y=0. Its break point is y=A/W; the initial interval contributes at most 1/W, and the remaining integral contributes at most W^(-1)log(C_c W). The discrete endpoint also contributes O(1/W) by the second bound. Fixed constants in (19) and (20) are absorbed by rescaling. This proves (23) without needing any uniform sharp sieve main when q grows.
+
+By (22), the total contribution in this region from pairs outside a fixed box h,k≤K tends to zero as K→∞, uniformly in all sufficiently large N.
+
+For the remaining region q>(log p)^(1/2), take ε=1/8 in (21). Summing its right side over pairs with q>(log x)^(1/2), use (22) with u=3/8 to get
+
+    Σ_{q>(log x)^(1/2)} q^(1/8)/W ≪ (log x)^(−1/8).
+
+Hence the full reciprocal mass in this larger-index region is
+
+    ≪ Σ_{dyadic x≥T/2} (log x)^(−1−1/8)
+      ≪ (log T)^(−1/8)=o(1),                          (24)
+
+where we may extend the sum beyond all relevant prime heights. This upper estimate is uniform even when q approaches the local cutoff proportional to log p/loglog p.
+
+### 8.4 Restore the sharp fixed-box constants and actual rows
+
+For each fixed pair (h,k) or each fixed reduced k, the original sharp limsup computation in §§2–4, 6.1–6.2 and 7.1 continues to hold: it uses the exact necessary Kummer and valuation restrictions for that fixed pair and the full T-rough condition. For the whole enlarged candidate pool, first separate this finite box, and bound its mass by the corresponding sharp constant. Outside the fixed box the necessary conditions of the enlarged pool are a subset of those used for (23)–(24). Thus their total upper contribution can be made arbitrarily small by letting the fixed box grow AFTER taking a limsup in N. By (22)–(24), there is no growing-field exchange-of-limits assumption in this argument. All stated strict numerical constants in the old finitely diagonalized results therefore still upper bound the enlarged local-index bank for sufficiently large N.
+
+An actual contact in the reduced bank has d=τ T-rough on the deterministic anchor, as before. In a mixed bank satisfying the extra explicit condition (15), for every ℓ|h the valuation of H contains at least v_ℓ(h)+1, and every other prime ℓ≤T divides H. The actual identity gcd(d,Hm)=h therefore implies d=hτ with τ T-rough and gcd(d,H)=h, exactly as in §6.1. The compressed period is τ. Consequently the finite rough interval counting for the actual contact bank at τ≤Q_* gives R/τ+O(E_T), uniformly with relative error o(1). Choosing a growing local index cutoff changes neither this phase calculation nor its rounding bound. The summed reciprocal mass is already bounded by the strict constant, as just proved. First-lift banks and optional finite first-lift exclusions are unchanged; so are the squarefree and optional smooth rough multiplier counts.
+
+Subtracting the enlarged actual bank coverages gives each row theorem with (14) or (15), including the simultaneous signed variants after summing their tails and sharp constants on the same rough multiplier interval. This proves the quantitative replacement. It remains a restricted order/index/contact exclusion; no proof controls the native plateau owners of arbitrary higher index or the true long-period singleton contacts.
