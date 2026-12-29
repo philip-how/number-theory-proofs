@@ -106,3 +106,50 @@ If \(p\le c_0\sqrt X\) for a sufficiently small fixed \(c_0>0\), the lower bound
 The cutoff is precisely the natural scale comparison \(p^{2/d}\) versus \(Xp^{-2+2/d}\). For \(d=3\) this recovers the sharp two-dimensional relation geometry of a cubic cofactor, though the elementary constructed cofactor here may differ by bounded ideal factors from the actual principal-ideal generator used in the earlier special note. For higher fixed odd prime degrees it shows that there are already \(d-2\) independent genuine short linear relations at a true square contact. A proposed universal contradiction based only on producing such short relations would therefore be using a property that actually holds at any owner.
 
 This gives neither the existence nor the impossibility of arbitrarily large square owners, and it does not supply a linear or homogeneous profile for a generic actual owner beyond the derived normal lattice. No fixed-shift squarefree-infinitude claim follows.
+
+
+## 4. Simultaneous full-depth normal lattice for an arbitrary actual square bank
+
+The same elementary construction also works for a product of true repeated prime powers on the very same physical row, with no need for the primes to be individually large. More precisely, take any nonempty finite set of distinct odd primes \(p\) outside the fixed support of \(2dBI\), integers \(e_p\ge2\), and put
+\[
+                 M=\prod_p p^{e_p},\qquad M\mid2^n+c .
+\]
+This may be the full repeated part outside the omitted finite support. All primes and depths are actual, and the following constants are still uniform in them for fixed \(d,B\).
+
+At each \(p\mid M\) the selected root \(t_p=-X\bmod p^{e_p}\) is simple. By Hensel decomposition and the Chinese remainder theorem, the coefficient lattice of vectors supported on just the selected components modulo their respective \(p^{e_p}\) has index \(M^{d-1}\). Minkowski supplies a nonzero \(\gamma=\sum_j C_j\beta^j\) of size \(O_{d,B}(M^{1-1/d})\) in that lattice. Its integer norm is divisible by \(M^{d-1}\), and
+\[
+             A=|N_E\gamma|/M^{d-1}\in\mathbb Z_{>0},
+                       \qquad A\ll_{d,B}1 .
+\]
+All embeddings of \(\gamma\) again have size \(\asymp M^{1-1/d}\), by the upper bound and the norm lower bound.
+
+Unlike the single sufficiently large prime case, \(A\) may share primes with \(M\). This causes only a bounded loss. At any \(p\mid M\) let \(a_p\ge0\) be the valuation of \(\gamma\) at its selected prime, and write its valuations at the unselected primes \(\mathfrak q\) as \(e_p+b_{\mathfrak q}\), with \(b_{\mathfrak q}\ge0\). Since \(p\) is unramified with the selected residue degree one, the exact norm identity gives
+\[
+                v_p(A)=a_p+\sum_{\mathfrak q\ne P_p}
+                                       f_{\mathfrak q} b_{\mathfrak q}.
+                                                               \tag{6}
+\]
+In particular \(a_p,b_{\mathfrak q}\le v_p(A)\), and \(\prod_{p\mid M}p^{a_p}\mid A\).
+
+Put \(\rho=AM/\gamma\) and \(\delta=\alpha\gamma/M\). The element \(\rho\) is integral at each \(p\mid M\) by (6): its selected valuation is \(e_p+v_p(A)-a_p\ge e_p\), and each unselected valuation \(v_p(A)-b_{\mathfrak q}\ge0\). At primes outside \(M\), the rational norm factor \(A\) clears the reciprocal valuations exactly as before. The element \(\delta\) belongs to \(\mathbb Z[\beta]\) since \(\alpha\gamma\) is zero in the coefficient algebra modulo every \(p^{e_p}\). Thus
+\[
+ \rho\delta=A\alpha,\quad |N_E\delta|=A|N_E\alpha|/M,\quad
+ \mathbf U=(X\mathbf C+S\mathbf C)/M,\quad
+ \|\mathbf U\|\asymp_{d,B}X M^{-1/d}.
+\]
+The embedding sizes of \(\rho\) are \(\asymp M^{1/d}\), and the coordinate gcd of \(\mathbf U\) still divides \(IA\) by the coefficient-\(\beta\) argument in Section 3.
+
+If \(\mathbf v\ne0\), \(\mathbf v\cdot\mathbf C\equiv0\bmod M\), at \(p\mid M\) one has
+\(C_j\equiv a\,t_p^{d-1-j}\pmod {p^{e_p}}\) with a common scalar residue \(a\) of truncated valuation \(\min(a_p,e_p)\). Indeed the selected component is a multiple of the same quotient polynomial, whose selected value \(d t_p^{d-1}\) is a unit. Consequently \(\eta=\sum_j v_j\beta^{d-1-j}\) vanishes at the selected prime to depth at least \(\max(e_p-a_p,0)\). Its nonzero norm is divisible by
+\[
+         \prod_{p\mid M}p^{\max(e_p-a_p,0)}\ \ge\ M/A ,
+\]
+the inequality following from (6). The bounded loss in the norm lower bound therefore gives \(\|\mathbf v\|\gg_{d,B}M^{1/d}\).
+
+As before the reversed coefficient vectors of \(I\rho\beta^j\), \(0\le j\le d-3\), give \(d-2\) independent exact normals to \(\mathbf C,S\mathbf C\), now of size \(O_{d,B}(M^{1/d})\), by the identity \(\gamma I\rho\beta^j=IA M\beta^j\). Their lattice \(\Lambda_0\) has all its successive minima \(\asymp M^{1/d}\), and the explicit normals span a bounded-index sublattice. Every independent relation to \(\mathbf U\) outside this lattice has size \(\gg X M^{-1+1/d}\), by the same nonzero integer scalar product as in (4). Since the determinant of the full relation lattice \(\Lambda\) is \(\asymp X M^{-1/d}\), whenever \(M\le c_0 X\) for a sufficiently small fixed \(c_0>0\) the resulting exact two-scale bounds are
+\[
+        \lambda_1,\ldots,\lambda_{d-2}\asymp_{d,B}M^{1/d},
+             \qquad
+        \lambda_{d-1}\asymp_{d,B}X M^{-1+1/d}.
+\]
+For a single prime at any actual depth \(e\ge2\) this specializes to \(M=p^e\), with constants independent of \(e\); it also handles any collection of actual repeated owners jointly. It imposes no global restriction that \(M\) is small enough for this regime, and says nothing that forces an individual owner to be absent.
