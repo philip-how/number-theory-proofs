@@ -427,3 +427,41 @@ because g_ℓ≤2/J and Σ E_ℓ=o(J). Every target order in the box has logτ�
 For instance take a fixed 0<λ<1−η and prime support ≤T^λ, choose a common max exponent E=floor(T^μ) where λ+μ<1−η, and set E_ℓ=0 at other primes. Then Σ E_ℓ≪T^(λ+μ)/log T=o(J), and every native owner with such a smooth bounded-power target order is avoided. This is a finite box of true target orders with a growing exponent allowance, not merely a finite-prime-family or fixed-order exclusion. It removes neither arbitrary T-smooth orders outside the box nor arbitrary target orders with large prime factors.
 
 All results in this section are actual-row restrictions for one fixed shift. Native smooth order drops not in the eliminated banks and high ordinary singleton owners remain uncontrolled.
+
+
+## 8. Extension to all sufficiently short actual multiplier periods
+
+The weighted-bank exclusion of §7 can be made simultaneously for a larger recurrent sector without a cardinality assumption. The cutoff is the **actual compressed multiplier period**, not necessarily the full order. This matters because the adaptive H may absorb a large part of the full order.
+
+Keep all hypotheses and parameters of §7, including T=L^c, J=ceil(T^(1−η)), Y=N^β with 2β<1−θ and the strict smooth-fraction constant gap. Fix also any 0<δ_1<1. For a given anchor realization H, set M=floor((N−n0)/H), and for each square or first-lift owner let s_p=D_p/gcd(D_p,H) be its true multiplier period, where D_p is the full order for the specified depth. For native square owners this is d_p/gcd(d_p,H); for first-lift owners (including native beyond their plateau) it is p d_p/gcd(p d_p,H). Call the owner compatible when its phase on rough multipliers t=Hm, gcd(m,P_T)=1, is nonempty on the unrestricted rough multiplier residue system (not necessarily in the finite interval). Such a compatible owner contributes at most one residue class modulo s_p, with the rough sieve at primes not dividing s_p.
+
+With the same positive survivor lower bound (11) and all exclusions of §7, one may **also** impose both of the following:
+
+* Exclude every native square owner violating the weighted bound (12) whenever its actual multiplier period s_p≤M^(1−δ_1), WITHOUT the previous target-order cutoff τ≤Y.
+* Exclude every first post-plateau owner (ordinary or base-native) of actual multiplier period s_p≤M^(1−δ_1), WITHOUT adding those owners to the cardinality-limited first-lift bank.
+
+These are actual row exclusions after one common adaptive H is chosen. In the incompatible case exclusion is automatic. No bound is imposed on the count of actual owners in either short-period family; they may be at arbitrary prime height. Any residual native owner violating (12) must therefore have both τ_p>Y and s_p>M^(1−δ_1). A residual first lift necessarily has s_p>M^(1−δ_1). Neither conclusion alone asserts literal one-hit singleton status through the full exponent prefix, although the separately counted high-period ordinary bank still gives the previous strict-singleton bounds.
+
+**Proof.** The genuine compatible phase and exact valuation identities of §5.2 imply that τ_p|s_p for native square owners on the rough multiplier rows. Indeed at small ℓ|τ, the matching valuation gives exponent v_ℓ(s_p)=v_ℓ(τ_p); at small ℓ not dividing τ the compressed exponent is zero; at ℓ>T the entire d_p part remains. More explicitly,
+
+    s_p = τ_p (h_p)_{>T}
+
+for every compatible native square owner on the rough multiplier domain. Hence compatible s_p≤M^(1−δ_1) implies τ_p≤M≤N. The same tame argument gives τ_p|s_p also at a compatible first-lift phase (with its extra wild p factor retained when p>T, while p≤T is frozen).
+
+Before choosing H, take the fixed finite pool of ALL actual native square owners with T<τ_p≤N and
+
+    (h_p)_{>T} > v_p B(u_p),
+
+using v_p=(τ_p)_{>T} for the target rough part in this inequality only (not the multiplier period), u_p=(τ_p)_{≤T}, and B(u)=min(u,Ψ(u)) as in §7. This pool is finite by the target numerator product. It includes the previous finite enlarged bank through τ_p≤Y, and includes every potentially compatible native owner violating (12) with s_p≤M^(1−δ_1) for every realization of H. Do not assume that the size of the pool is small.
+
+The expected relative MAIN of this entire larger pool has exactly the same upper bound as in §7: the u_p>1 estimate uses the Euler sum o(1) times the rough harmonic sum through upper cutoff N instead of Y, still O(1), and the u_p=1 part retains the exact p>τ_p² primitive-cyclotomic count. Since log log N=log L and log log Y=log L+O(1), its limsup is still H_b exp(−γ_E)/(4c), strictly below the smooth fraction 1−log(1/β). The expected main of all first lifts of arbitrary prime height is o(1) by the same convergent target-order reciprocal tail, without a count hypothesis. All arithmetic pools are formed independently of the eventual H; we overcount main on the full fixed pools, rather than condition the expectation on compatibility or shortness after the random anchor is selected.
+
+As in §7, select one anchor with both the total native-pool main at most H_b exp(−γ_E)/(4c)+o(1), and the full first-lift main o(1), by the nonnegative conditional mean argument on the high-probability first-lift-small event. Now count actual rows. For the native pool portion τ_p≤Y the usual additive rounding E_T per prime totals o(R) by target inventory O(Y²/logY). For the separate compatible portion τ_p>Y and s_p≤M^(1−δ_1), the rough count upper formula is
+
+    actual hit count ≤ (Mρ_T/s_p) ∏_{ℓ|s_p,ℓ≤T}(1−1/ℓ)^(-1) + O(E_T).
+
+The product is at least 1. Uniformly over this entire short-period portion the O(E_T) rounding divided by the displayed main is at most O(E_T M^(−δ_1)/ρ_T)=o(1), since log H=o(L), E_T=exp(o(L)), and ρ_T≈1/logT. Thus the total of actual hits in the short-period portion is at most (1+o(1)) times the sum of its individual main terms, with NO count bound. Incompatible roots have zero actual hits and contribute no rounding. Both native portions are disjoint, and their summed main is at most that of the whole fixed pool already bounded before selection.
+
+For the first-lift bank use additive rounding for the chosen finite bank from §7 and the same uniform multiplicative rounding for any additional compatible first-lift owner with s_p≤M^(1−δ_1). Take their union without double counting an owner already in the finite bank. The total relative main remains o(1). This argument uses the first-lift phase exactly as before and does not count arbitrary plateau-native square owners as ordinary.
+
+The actual Y-smooth squarefree rough-multiplier fraction is unchanged, so a fixed positive fraction of R survives after subtracting the two counted main bounds and their o(R) errors. The rough-drop family is still entirely excluded on the smooth rows because any such native has τ_p<Y and falls into the original finite enlarged bank; all first-lift τ≤Y owners can still be included, giving smooth drops at every surviving repeated layer. The additional short-period recurrence exclusions follow by construction. The same uniform budget gives (11). High-period smooth-drop native owners satisfying (12), and high-period violating owners beyond the count cutoffs and short multiplier period, remain possible. This is an unconditional arithmetic refinement for short recurrence, not a full singleton exclusion or resolution of fixed-shift squarefree infinitude.
