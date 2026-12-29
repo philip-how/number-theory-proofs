@@ -1,6 +1,6 @@
 # Global density-one native companion dichotomy with growing index–depth tradeoff
 
-AI-assisted proof, 29 December 2026. This note removes the auxiliary tame-class restriction from the [uniform growing prime-rank profile sieve](fermat-uniform-growing-prime-rank-profile-sieve.md) and the resulting [wild-log companion dichotomy](fermat-unconditional-large-wild-companion-dichotomy.md). Thus the actual companion alternative holds for a set of density one of ALL prime exponents, without selecting an auxiliary progression. A flexible choice of the auxiliary prime also gives an index–depth tradeoff. No unrestricted native square owner is excluded.
+AI-assisted proof, 29 December 2026. This note removes the auxiliary tame-class restriction from the [uniform growing prime-rank profile sieve](fermat-uniform-growing-prime-rank-profile-sieve.md) and the resulting [wild-log companion dichotomy](fermat-unconditional-large-wild-companion-dichotomy.md). Thus the actual companion alternative holds for a set of density one of ALL prime exponents, without selecting an auxiliary progression. A flexible choice of the auxiliary prime also gives an index–depth tradeoff. Throughout, “ordinary companion” means an actual exact-once prime factor of the specified normalized row; no claim about its behavior at other bases is intended. No unrestricted native square owner is excluded.
 
 ## 1. Unconditional global growing profile
 
