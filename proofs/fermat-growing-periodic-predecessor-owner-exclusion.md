@@ -200,3 +200,37 @@ for some fixed δ>0. Then on all but o(X/log X) prime ranks in this dyad, r does
 For a concrete example let w have ordinary binary weight at most B, where B is fixed, or a signed binary representation with at most B terms and all exponents between 0 and a+1 (a minimal signed representation of w<2^a has that cap, by the leading-term combination argument in the preceding digital note). Then W_X can be taken to be all positive values ≤2^((2X)^λ) of such representations for a≤(2X)^λ. There are O_B((X^λ+2)^B) distinct candidates, allowing both signs. Thus (7) holds whenever λ(B+1)<1. In particular at λ=0.03, η=0 (fixed color), every fixed B≤32 is allowed since 33·0.03<1. The exclusion still admits arbitrary trailing zero shift, repetition count, and arbitrary exponents of any fixed finite cyclotomic family. If the color is fixed >1 use its constant P² in §3 rather than the notation P≤r^0; no change to the exponent count.
 
 Another instance uses the [automatic short recurrence counting theorem](shifted-power-automatic-prime-word-owner-screen.md), §1 and §3, solely as a **word counting** lemma, not its shift-dependent arithmetic. If each inner block's binary word of length l≤(2X)^λ satisfies the whole-word condition (1) of that theorem with dimension parameter R_l≤R_*(X), and its indicated rational Hankel matrix has dependent columns, the number of words at a fixed l is at most 2^R_* exp(o(R_*)). This is independent of whether w is prime. Summing over lengths and counting prime divisors as above gives O(X^(2λ) 2^R_* exp(o(R_*))/log X) deleted ranks. For R_*(X)≤(1−2λ−δ)log_2 X, δ>0 fixed, this is negligible. Hence the actual native periodic predecessor exclusion with inner-block recurrence complexity approaching log_2 X, at genuinely polynomial period widths, also follows on the same positive-density prime-rank scale. This is distinct from assuming the full prime word itself has small Hankel rank or short periodicity. No unrestricted profile implication is asserted.
+
+
+## 5. One-coordinate compression when trailing shift is small: larger width cutoff
+
+There is a complementary stronger exponent when the trailing shift is not itself large relative to the polynomial repetition degree. The same root-product argument gives the following one-coordinate version. Let an actual native contact p²|2^n+1 have exact ord_p(2)=2n, L=log_2 p→∞, and let
+
+    A p=Σ_(i=0)^h c_i 2^(i m)
+
+with integers h≥1,m≥0,A≠0,c_i and coefficient 1-norm ≤S≥2, and suppose log_2 S=o(L), hm≤L+O(log_2 S) with fixed implied constant. Then
+
+    L² ≪ h n log_2 S.                                      (8)
+
+Indeed choose Z=ceil(5n/(2L)) and now use only one-coordinate pigeonholing with hZ intervals to obtain 1≤l≤hZ and an integer j≥0 with |lm/n−j|≤1/(hZ). Every exponent e_i=i m has approximation j_i=i j and residual error ≤1/Z. Assume hZ log_2 S≤L/32, so l log_2 S≤L/32. Repeat the cyclotomic resultant proof of §1 (using l as approximation denominator); all degree gaps hold because e_i≤(1+o(1))L, and the coefficient 1-norm root bound is S·2^(2n'/(l'Z)) as in §3. The nonzero resultant norm gives L≤l log_2 S+2n/Z≤L/32+4L/5<L. Contradiction. Thus hZ log_2 S>L/32, and Z≤4n/L yields L²<128 h n log_2 S. This proof allows h,m to grow.
+
+Apply this to the fixed cyclotomic family F and total degree D from §3, but now absorb the trailing factor 2^b into the coefficients, writing
+
+    F(2^a) p = F(2^a)+2^b w F(2^m).
+
+This is a polynomial in 2^m of degree D. Its coefficient 1-norm is at most S=(2^a+1)^D+2^b w·2^D, because F(2^a)≤(2^a+1)^D and ||F||_1≤2^D. Hence log_2 S≪D(a+1)+b uniformly when 1≤w<2^a. Also the previous lower bound L≥b+D(m−a−2) gives Dm≤L+D(a+2)≤L+O(log_2 S), since our chosen S≥(2^a+1)^D.
+
+Fix η≥0, ε>0 with η+ε<0.354, and use prime ranks r with ord_r(2)>r^0.677, all powers P=2^s≤r^η, n=Pr. At every genuine p² owner of exact rank 2Pr with the structured predecessor
+
+    p−1=2^b w F(2^m)/F(2^a),
+    1≤w<2^a,   m≥a≥1,
+
+if r∤w, then for sufficiently large r it is **impossible** to have
+
+    a+1+b/D ≤ r^(0.354−η−ε).                               (9)
+
+Indeed a=o(r^0.677), so as in §3 the native rank forces r|F(2^m) and hence m≫_family r^0.677. Then L≫_family D r^0.677, while D(a+1)+b=o(L) by (9). Thus all hypotheses of (8) hold with h=D. Its bound implies
+
+    D² r^1.354 ≪_family L² ≪ D Pr [D(a+1)+b],
+
+i.e. r^0.354 ≪_family P(a+1+b/D), contrary to (9). On this complementary range one can therefore allow period widths up to nearly r^0.354/P when b is small enough, rather than the arbitrary-shift .031 exponent. As before, if a<log_2 r the exception r|w is impossible; at larger widths it may also be removed on a suitable sparse inner-block catalog by the counting argument of §4 (with λ<0.354−η and the same catalog condition (7), not the .031 cap). This is a separate large-width/small-shift refinement, not a general native owner exclusion.
