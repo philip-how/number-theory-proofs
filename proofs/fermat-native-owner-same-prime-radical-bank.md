@@ -65,3 +65,15 @@ All χ-values are integral p-adic roots of unity, as G has exponent dividing N a
 For any modulus N and a prime ℓ with ℓ²|N, a character factoring through (Z/(N/ℓ))^* yields a lower-level congruence for this cyclotomic-log expression. For every label b modulo N/ℓ, its ℓ lifts b+tN/ℓ are all primitive labels and have equal character value. If b=1, its weight χ(b)−1 is zero and the block contributes zero (the owner label j=1 is omitted). Otherwise multiplying 1−ζ_N^{b+tN/ℓ−1} over t gives 1−ζ_N^{ℓ(b−1)}=1−ζ_(N/ℓ)^{b−1}. Hence the weighted log sum descends to modulus N/ℓ with its primitive root ζ_N^ℓ. This argument concerns the cyclotomic-log expression, not the original field bank at the lower modulus. Iterating ℓ=2 brings any character of conductor dividing 8 down to N=8.
 
 Write η=ζ_8. At the remaining labels 3,5,7 the units are 1−η², 2, 1−η⁶. The first and third differ by a root of unity and multiply to 2, so their p-adic logs are equal and each is log_p(2)/2. Since h≥2 implies 2^(p−1)≡1 mod p², log_p(2)/p≡0 mod p. Thus all three weighted logarithms vanish modulo p, for every character of (Z/8)^*. Pulling back gives three distinct nontrivial null eigenvalues. Therefore the unramified quotient at each finite depth p^e has p-rank at least 3 (and the same holds for H/J). If k=2, the identical argument with the sole nonidentity label 3 yields at least one. These necessary class-rank conditions concern repeated prime factors of a pure Fermat seed, not arbitrary mixed ranks or an exclusion of those factors.
+
+## 7. Exact detector of the contact depth in one Fermat character component
+
+For any native prime p of N=2^k with k≥2, not necessarily repeated, put A=N/4 and i=ζ_N^A in the chosen Q_p embedding. Let χ₄ be the nontrivial character of (Z/4)^* pulled back to G. Its eigenvalue admits an exact evaluation:
+    λ_(χ₄)=−(2/p) log_p(2^A+i).
+Indeed χ₄(j)−1 is −2 for j≡3 mod4 and zero otherwise, and the product of α_j at those labels is 2^A+i (the roots ζ_N^j for j≡3 mod4 are exactly the roots of X^A+i). Because ζ_N≡2 modp, we have 2^A≡i modp and the local parameter t=2^A/i−1 satisfies v_p(t)=v_p(2^{2A}+1)=h; the other factor 2^A+i is a p-adic unit. Taking the principal p-adic logarithm gives
+    A log_p 2=log_p(1+t),
+    log_p(2^A+i)=log_p 2+log_p(1+t/2)
+                     =[(A+2)/(2A)] t + O_p(p^(h+1)).
+The last line uses the convergent logarithm series on 1+pZ_p; each term of degree at least two has valuation at least h+1 for p≥5 and h≥1. The displayed linear coefficient is a p-adic unit since p>N=4A. Consequently
+    v_p(λ_(χ₄)) = h−1.
+The integral Fourier diagonalization of C over Z_p (all character values in Z_p, |G| a p-unit) decomposes H/J as the direct sum of the cyclic character components for nontrivial χ. Thus the χ₄ component is precisely Z/p^(h−1)Z, interpreted as the trivial group if h=1; at finite level p^e it is Z/p^min(e,h−1)Z. This component detects the actual contact depth exactly, unlike the full unramified quotient, which may already be nontrivial at ordinary depth-one owners. This says nothing prohibiting a repeated Fermat-seed owner.
