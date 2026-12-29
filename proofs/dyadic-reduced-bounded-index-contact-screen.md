@@ -631,3 +631,106 @@ We still need an actual counting error bound for the finite period window. Among
 Now take D=N log N (loglog N)^A and choose ε>0 so small that (s=B(1−ε)>max(1,A)). Then sqrt D=o(N), and the right-hand side of (35) is O(N(loglog N)^(A−s))=o(N). Summing the actual class count N/d+1 over the bank additionally restricted to p≥g(N) and d≤D gives o(N), since the reciprocal tail gives o(N) for the main and (35) gives o(N) for the rounding. This proves (27), including its strict singleton consequence.
 
 All conclusions in this section concern actual contacts on ordinary, unanchored exponent rows. A density-zero exceptional set here need not be negligible relative to the subpower-density anchor survivor sets in §§1–8, so this section does not silently combine those two different survivor constructions. The unrestricted fixed-shift squarefree problem remains open.
+
+
+## 10. Close the near-long compressed-period gap on the anchored survivor rows
+
+Sections 1–8 used a uniform relative rough-sieve rounding cutoff Q_* that falls below the multiplier interval M. The unrestricted counting estimate of §9, applied now to the actual compressed period and with an appropriate target-period weight, fills much of this gap on the SAME anchored rows. In particular the enlarged range includes genuine strict singleton phases in the multiplier interval.
+
+Keep T=floor((log N)^c), 0<c<1, H=lcm(1,...,T), M and R=Mρ_T and Q_* as in §1 or §6, with the indicated fixed reference and signed target b. Write L=log N. For any fixed δ>0 define
+
+    V=M L/(log L)^(2+δ).                              (36)
+
+Then among the actual rough multipliers 1≤m≤M, gcd(m,P_T)=1, the number of rows having any prime contact of arbitrary order drop h satisfying
+
+    q=kh ≤ eta_0 log p/loglog p,
+    Q_* < s ≤ V,   s=d/gcd(d,H),                     (37)
+
+is o(R). The contact is interpreted at t=Hm relative to the reference seed. The constant eta_0 may be shrunk as in §9 and is independent of N. There is no assumption here that h is powerful, small, or supported on primes at most T. Primes below a fixed threshold can be omitted; their periods are eventually below Q_*.
+
+For the narrower h-family consisting of powers of two times an odd powerful integer (in particular for either mixed family of §6), the larger endpoint
+
+    V'=M L/(log L)^(1+δ)
+
+is available in (37) with the same o(R) exception estimate. This follows from the absolute reciprocal pair sum for this family.
+
+Consequently the positive-fraction rough survivor sets of §§1–8 can be required to satisfy these extra exclusions without compromising their stated row-count conclusions. In particular all contacts of the previously eliminated reduced or mixed families with admissible local q and compressed period up to the corresponding enlarged endpoint are now excluded (the earlier conditions handle s≤Q_* in those families and this section handles the rest). In the long range (37) even unrestricted h is excluded. The additional range V>M contains actual one-hit multiplier singleton periods s>M. It is not a claim about full-prefix singleton periods d>N unless they also satisfy the stated compressed-period condition. The same argument applies for both signs on the same survivor rows by finite union.
+
+### 10.1 An unrestricted target-period weight sum
+
+For actual contacts relative to the fixed reference, retain d,τ,h,k,q as before. We use the general mixed degree and completely splitting upper bound (28)–(29). For a dyadic p-height interval [x,2x) in the local range q≤eta_0 log p/loglog p, weighting by reciprocal TARGET order 1/τ=q/(p−1) gives, for one pair h,k with q=kh, the upper bound
+
+    Σ_candidate primes on [x,2x) 1/τ
+       ≪ q / [log x · φ(q) kq]
+        = O(1/[log x · φ(q) k]).                     (38)
+
+No roughness or exact-order sieve is used here. The necessary mixed splitting condition alone suffices.
+
+Let σ_{−1}(q)=Σ_{k|q}1/k. We shall use the elementary sum estimate
+
+    Σ_{q≤Z} σ_{−1}(q)/φ(q) ≪ log(2Z).                (39)
+
+For completeness define the multiplicative function F(q)=qσ_{−1}(q)/φ(q), F(1)=1. Write F=1*g with g=F*μ. Its prime-power values are
+
+    g(ℓ)=2/(ℓ−1),
+    g(ℓ^e)=ℓ^(−e)/(1−1/ℓ),  e≥2.
+
+These follow by subtracting successive F(ℓ^e), since F(ℓ^e)=(1−1/ℓ)^(-1)Σ_{j=0}^eℓ^(−j) for e≥1. All g values are nonnegative and Σ_d g(d)/d converges absolutely by its Euler product (each nontrivial local sum is O(1/ℓ²)). Hence
+
+    Σ_{q≤Z} F(q)/q
+       = Σ_{d≤Z} g(d)/d · Σ_{m≤Z/d}1/m
+       ≪ log(2Z),
+
+proving (39).
+
+If h is a power of two times an odd powerful integer, there is the stronger numerical bound
+
+    Σ_{allowed h, k≥1} 1/[φ(kh) k] < ∞.              (40)
+
+Indeed 1/[φ(kh)k] ≪_ε (kh)^ε/(k²h), and absolute convergence follows as in (22) for any 0<ε<1/2. Thus summing (38) over all q≤Z and all divisor pairs gives O(log(2Z)/log x) uniformly, or O(1/log x) in the powerful odd-part family.
+
+### 10.2 The compatible compressed period local identity
+
+Fix an actual prime contact on a rough multiplier row, so the true relation is gcd(d,Hm)=h. At any prime ℓ≤T, m is a unit, and hence
+
+    v_ℓ(h)=min(v_ℓ(d),v_ℓ(H)).
+
+At primes ℓ>T the anchor H is a unit. Therefore
+
+    gcd(d,H)=h_{≤T},    s=d/gcd(d,H)=τ h_{>T}.        (41)
+
+This is necessary at every compatible contact, not an assumption about the order drop. In particular τ≤s and s≤d. The tame phase in t has period d and gives at most one residue class of m modulo s; incompatible primes have no hits. Thus over the whole ordinary multiplier interval 1≤m≤M the hit count is at most M/s+1, and using this whole interval instead of the rough subset is a valid upper bound.
+
+Now impose the local q cutoff and s≤V from (37). Since τ≤s≤V and p=qτ+1, we have p≪V log V and q≪log V≪L, by the same monotonicity argument as in §9. If s>Q_* then p≥d+1>s>Q_*. Thus all contributing prime heights lie within
+
+    Q_* < p ≤ C L V.
+
+For sufficiently large N this p-height window has log x≍L throughout its dyadic intervals: log M=L−O(T), while
+
+    log(M/Q_*)=O(T/log T + loglog T),
+
+by the definitions of E_T,ρ_T,Q_*. The upper factor C L V relative to M is polynomial in L. Consequently the number of dyadic p-height intervals needed is O(T/log T+log L). This narrow range statement uses both the ACTUAL compressed lower period and the upper local index cutoff; it does not assume τ=s.
+
+### 10.3 Main and additive rounding on the actual rough interval
+
+Using 1/s≤1/τ from (41), the unrestricted bound (38)–(39), and q≪L, we obtain
+
+    Σ_{compatible bank (37)} 1/s
+        ≪ (log L / L) (T/log T + log L)
+        ≪_c T/L + (log L)²/L.                      (42)
+
+The total of the M/s parts of the actual class counts is o(R), since M/R=1/ρ_T=O(log T) and T=L^c with c<1.
+
+For the additive one-per-prime part, every candidate in (37) has τ≤V. For a fixed pair h,k, p≤qV+1, and the local q cutoff at the candidate p ensures the uniform splitting upper bound (29) can be used at the endpoint qV+1 (the monotone local cutoff is valid there). In conjunction with (28) this gives a count at most
+
+    O(V/[log V · φ(q) k])
+
+for that pair. Sum over q≪L and divisor pairs using (39). The whole distinct-prime count is therefore at most
+
+    O(V log L / L) = O(M/(log L)^(1+δ))=o(R),
+
+by (36) and R≍M/log T. This overcounts all candidate primes through τ≤V, so in particular bounds the compatible actual bank. Combining this rounding with (42) proves the claimed o(R) row coverage without a count of unknown native primes.
+
+For the narrower powerful odd-part drop family use (40) in both estimates instead of (39). The log-height window with V' has the same O(T/log T+log L) width. The weighted sum in (42) is then bounded by O((T/log T+log L)/L), and its M-times contribution is still o(R). The prime count is O(V'/L)=O(M/(log L)^(1+δ))=o(R). This yields the larger endpoint V'. The conclusions persist under the earlier optional smoothness and first-lift restrictions because we are only deleting o(R) of the same actual rough rows.
+
+The unrestricted-drop estimate in this section is specific to the near-long COMPRESSED period window. It does not control unrestricted h in the shorter period bank, nor arbitrary q or periods beyond V. It also does not identify the earlier subpower-density rough survivor set with the unanchored density-one family of §9. It directly performs the actual row count on that same rough anchor, and is a partial bridge across the multiplier singleton boundary, not a squarefree-infinitude proof.
