@@ -464,3 +464,46 @@ More precisely, on the subpower profile with nonempty repeated bank, let $\mathc
 \quad} \tag{30}
 \]
 Indeed the minimizer of the left side has subpower-adjusted $F^{1/3}$ index by that construction and so satisfies (22), giving the lower bound in (30). A minimizer of $|A|B^2$ in $\mathcal L$ has $A,B$ individually subpower, so its binary form is asymptotic to $3cRU A B^2$ directly, giving the upper bound. The unspecified constant coefficient has no effect on the index. This reduces the sharp factor of the minimum to an actual lattice minimization problem; it is not an assertion that the repeated bank is empty, or that the minimum is small enough to contradict repeated ownership.
+
+## 8. Asymmetric balancing extends the classical coefficient spectrum to exponent \(2/3\)
+
+The symmetric height balance used above is not necessary. For a fixed \(\delta>0\), under the same actual deficient exterior-index hypothesis, suppose
+\[
+G=J^2I\le F^{2/3-\delta}.
+\]
+Then
+\[
+\boxed{\quad |B|\ll_c \sqrt{G/(RU)},\quad
+|A|\ll_c G/(RU B^2),\quad
+G=(1+o(1))|A|(A^2+3cRU B^2).\quad} \tag{31}
+\]
+This holds classically, with no exterior squarepart height assumption. For \(G\le F^{1/2-\delta}\), the \(A^2\) term in the bracket is negligible, recovering (22). For the larger range it need not be negligible.
+
+Indeed (23) remains valid. If its right side is at least \(1/2\), then \(B^2\ll_c G/(RU)\), so \(|B|/U=o(1)\); since \(A\ne0\), the bound on \(A\) follows exactly as in Step 1. The two terms \(A^3\) and \(3cRUA B^2\) have the same sign, and the third term is \(o(RU|A|B^2)\), so (31) holds. Otherwise \(|B|\gg_c U\), hence \(G/(RB^2)=o(1)\) from \(RU^2=F^{2/3+o(1)}\). The nonzero integer \(W\) and the bound of Step 1 again give \(|B|\gg_c F\).
+
+For this second alternative, keep all notation of Step 2 but now put \(\eta=\delta/4\) and choose the integer \(j\) to balance the **complex** absolute value:
+\[
+F^{-\eta}\le |\beta_2|<E^{1/2}F^{-\eta},\qquad \alpha=\beta\epsilon^j.
+\]
+The exact unit norm gives
+\[
+|\beta_1|=\frac{G}{|\beta_2|^2}\le F^{2/3-\delta/2},
+\qquad |\beta_2|\ll_c F^{1/2-\eta}.
+\tag{32}
+\]
+Consequently \(\operatorname{house}\beta\ll_c F^{2/3}\), sufficient for precisely the same heights \(O_c(X)\), comparability (25), \(j\ge2\) (using the upper bound on the **complex** absolute value), and Baker bound (26). The ratio estimate, and hence phase relation (28), is unchanged: the larger assumed \(G\) is still more than sufficient for \(\tau |A/B-\theta_0|=o(1/F)\) when \(|B|\gg F\).
+
+The Lagrange interpolation bound on the quadratic coefficient now gives
+\[
+|d|\ll_c(\max(|\beta_1|,|\beta_2|))/\ell^2=o(U).
+\]
+For explicit comparison, \(\max(|\beta_1|,|\beta_2|)\ll_c
+F^{2/3-\min(\delta/2,\,1/6+\eta)}\), whereas \(\ell^2U\asymp_c RU^2=F^{2/3+o(1)}\). To estimate the linear coefficient more sharply, use the imaginary part in (29) directly:
+\[
+|b|\le|\Im\beta_2|/\ell+|d\theta_0|=o(U).
+\]
+Indeed \(|\beta_2|\ll_c F^{1/2-\eta}\), \(\ell U=F^{1/2+o(1)}\), and \(d=o(U)\), \(\theta_0=O_c(1/U)\). These two bounds replace (27), and are all that its uses in the even and odd phase arguments actually need. In detail:
+* If \(j\) is even, then \(|\Re\beta_2|\ll_c F^{1/2-\eta}(j+1)\lambda=o(1)\); \(b\theta_0,d\theta_0^2=o(1)\), so \(a=3cRUd\). The correction to the phase of \(b\theta\), or the reciprocal \(\theta\) phase when \(b=0\), uses only \(|d|/U=o(1)\) and gives the same contradiction \(j=2/3+o(1)\) or \(j=4/3+o(1)\).
+* If \(j\) is odd, then \(|\Im\beta_2|=o(1)\) and \(d\theta_0=o(1)\) force \(b=0\). The exclusions of \(d=0\) and \(K_0=0\), the signs of \(d,K_0\), the quantitative estimate \(|K_0|\gg_c RU|d|/(j+1)\) and hence \(G\ge F^{1-o(1)}\) apply unchanged, contradicting the larger bound as well.
+
+This proves (31) through the full exponent \(2/3-\delta\). It does not assert that the cofactor lattice lacks small primitive vectors or that an actual repeated prime cannot appear.
