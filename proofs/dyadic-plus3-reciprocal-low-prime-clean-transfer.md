@@ -116,3 +116,55 @@ In the native case, and in the ordinary downgrade, the inherited inverse modulus
 Indeed each retained cofactor q contributes a divisor of q(q−1), of logarithmic size <2log q. In ordinary downgrade the extra d_p contributes ≤log p, and log A=2log p+∑_{q∈C}log q. Thus for all sufficiently large prime r, the native operation satisfies its reserve in (4) for W empty. For the ordinary nonnative owner the same holds when p≥K r/log r for a sufficiently large absolute K, since then p log p≥(K/2)r for large r. Both statements are uniform over the actual factorization, not just over a fixed support. One can also include any W with L satisfying the explicit reserves, for example w=o(r log r) in the native case, and w=o(min(r log r,p log p)) in the high ordinary regime with strict margin in the baseline reserve.
 
 If the common-Wieferich bank is finite for the pair (a,b), then for all sufficiently large r in the native case, or sufficiently large r and p≥K r/log r in the ordinary case, the theorem gives a full arbitrary finite reciprocal square cutoff for every actual true singleton satisfying the hypotheses and all its eligible old factors. This is a conditional consequence of finiteness of common-Wieferich primes, **not** a theorem that such finiteness is known. Without that assumption, the theorem still gives the unconditional all-noncommon-Wieferich cutoff and the unconditional BT full cutoff, or an enlarged full cutoff wherever the actual finite common-Wieferich log budget permits. In neither case does a finite CRT family alone prove a squarefree reciprocal integer; a new repeated prime outside the prescribed cutoff is not controlled.
+
+## 7. Positive prime frequency with a linear ordinary height cutoff and a square-root target-order cutoff
+
+For a fixed original true singleton and any of the feasible selective closures in §6 or the [weighted low-owner inheritance theorem](dyadic-plus3-weighted-low-owner-inheritance.md), fix the resulting reduced class
+    t≡t₀ mod M*
+**before** appending the independent wild exclusions at unforced primes. All prescribed inherited/erasure data, all noncommon-Wieferich primes q|M*, the bounded full cutoff R₀ and any protected finite common-Wieferich bank are already safe for every sufficiently large prime t in this fixed class. The modulus M* is fixed as the reciprocal index grows; no growing-source uniformity is asserted.
+
+There are constants c₁,c₂,c₃>0 depending on this fixed class and the fixed bases, such that for every sufficiently large X there are at least
+    c₃ X/log X
+prime t∈[X,2X] in the prescribed class, with all prescribed data intact, such that
+    q²∤ b^t+a
+for every noncommon-Wieferich prime q satisfying either
+    q≤c₁ X,    or    ord_q(−a)≤c₂ √X.                          (6)
+As always q|ab never contacts; the order in (6) is used at q∤ab. Thus the linear cutoff is also ≥(c₁/2)t on these rows and the order cutoff ≥(c₂/√2)√t. The order restriction has no upper bound on q itself. If all common-Wieferich primes have been protected by the fixed admissible closure, (6) screens all primes of either type through those cutoffs. This is not a whole-row squarefree theorem.
+
+### 7.1. Start with a fixed wild sieve
+
+For a fixed z exceeding the prime divisors of M* and the finite protected primes, apply (5) at the finitely many q≤z outside M*. Only q with Q_q(b)≠0 and c_q=Q_q(a)/Q_q(b)≠0 are relevant. Forbid the one nonzero residue t≡c_q modq for each such q. Base-b Wieferich but base-a ordinary has no square by (5); when c_q=0 a prime t>q cannot meet the residue. The common-Wieferich primes have no new restriction here.
+
+By CRT these finitely many constraints specify a union of reduced classes modulo a **fixed** modulus, whose proportion among prime residues satisfying t≡t₀ mod M* equals
+    V(z)=∏_{q≤z designated}(1−1/(q−1)) ≫ 1/log z.
+The lower bound is Mertens' theorem and convergence of the ratio of the products with local factors 1−1/(q−1) and 1−1/q over q≥5. By the prime number theorem in fixed reduced arithmetic progressions, for all sufficiently large X (threshold may depend on z,M*), the number of surviving primes t∈[X,2X] is at least
+    X V(z)/(2 φ(M*) log X).                                    (7)
+All noncommon-Wieferich square contacts q≤z are excluded. The entire fixed selective-closure data remain safe.
+
+### 7.2. Uniform convergent ordinary period tail
+
+At a base-b ordinary prime q∤ab whose reciprocal square-contact class is nonempty, let d_q'=ord_q(b) and v_q=q d_q'. This is the exact multiplicative order of b modulo q²; square contact b^t≡−a modq² occurs on a **single** residue modulo v_q. Without assuming contact, put v_q=q d_q' for every q∤ab. Then
+    ∑_{q>Z} 1/φ(v_q) ≪ Z^(−1/6)    (Z≥2),                    (8)
+and the same bound holds for ∑1/v_q. To see this, in a dyad Y<q≤2Y split at d_q'≤Y^(1/3). Those primes divide the product of b^j−1 over 1≤j≤floor(Y^(1/3)), of log size O_b(Y^(2/3)), so there are O_b(Y^(2/3)/log Y) such primes. Each contributes O(1/Y) to 1/φ(v_q) since φ(v_q)=(q−1)φ(d_q'). All others have d_q'>Y^(1/3) and φ(d_q')≥√(d_q'/2) (immediate from prime powers), so each contributes O(Y^(−7/6)), and there are at most 2Y integers in the dyad. Summing the dyadic bounds proves (8). No assumption about the distribution of contact phases or simultaneous Wieferich primes is made.
+
+### 7.3. Remove low-period hits by Brun–Titchmarsh
+
+For every base-b ordinary q>z with v_q≤X^(1/2) and an actual square-contact class, intersect its one residue modv_q with the one fixed class modulo M*. If incompatible there are no hits. Otherwise the intersection is one class modulo H=lcm(M*,v_q)≤M* X^(1/2). If the intersection is not reduced it contains no prime t∈[X,2X] for large X: every prime factor of H is either a fixed prime of M* or at most q≤v_q≤X^(1/2). If reduced, the Brun–Titchmarsh inequality on an interval of length X gives at most
+    2X/(φ(H) log(X/H)) ≪ X/(φ(v_q) log X)
+such primes, for X large compared with fixed M*. Here φ(H)≥φ(v_q) by divisibility. We ignore the small wild sieve restrictions for this upper bound. Hence the total low-period square hits among the surviving primes (even without restricting q by (6)) are at most
+    C X z^(−1/6)/log X
+by (8). Choose the fixed z sufficiently large in terms of M* and the bases that this is ≤ X V(z)/(8 φ(M*)log X), possible since V(z)≫1/log z. This choice is made before taking X to infinity.
+
+### 7.4. High-period hits: only actual candidate counts matter
+
+For base-b ordinary q with v_q>X^(1/2), the inequality v_q=q d_q'<q² implies q>X^(1/4). Each possible square-contact class contains at most X/v_q+1 integers t∈[X,2X], whether or not prime or in the selected progression. Summing the main parts over **all** such q gives
+    X ∑_{q>X^(1/4)} 1/v_q ≪ X^(1−1/24)=o(X/log X)
+by (8). Only the rounding terms +1 have to be restricted to the targeted q in (6).
+
+For q≤c₁ X the number of primes is O(c₁ X/log X) for fixed c₁>0 and all large X, by Chebyshev's bound. For e_q=ord_q(−a)≤c₂√X, every such q divides the product of the nonzero integers (-a)^j−1, 1≤j≤floor(c₂√X), of log absolute size O_a(c₂² X) for sufficiently large X and fixed c₂>0. In this high-period bank each q>X^(1/4), so the number of distinct such primes is O_a(c₂² X/log X), with no height restriction. Thus the entire high-period removal at the two cutoffs costs at most
+    o(X/log X)+C'(c₁+c₂²) X/log X.
+Choose c₁,c₂>0 small enough, depending on the fixed M*,z and bases, that this is ≤X V(z)/(8 φ(M*)log X) for large X.
+
+Subtracting both low- and high-period removals from (7) leaves ≥X V(z)/(4 φ(M*)log X) primes, yielding c₃>0 and (6). Finally every noncommon-Wieferich prime either is base-b ordinary (treated by the period argument or finite wild sieve) or is base-b Wieferich and base-a ordinary (cannot make a reciprocal square by (5)). This establishes the claimed linear-height and square-root-order ordinary screen with positive relative prime frequency.
+
+This argument uses only PNT in fixed progressions, Brun–Titchmarsh, Mertens, Chebyshev, and exact local period facts. The small fixed z is deliberately chosen before X grows. Sifting all q≤X^δ by their wild digits alone would unnecessarily lose another log X in the prime count and would not exploit the exact tame period in (8).
