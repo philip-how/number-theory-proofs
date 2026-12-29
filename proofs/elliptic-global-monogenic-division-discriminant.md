@@ -63,3 +63,18 @@ At every other place use the exact global rational field discriminant theorem. T
 The monogenic polynomial discriminant formula from §1, using Δ=−432·3² and A=2^n+3, gives exponents v₂=24+94·4=400, v₃=94·5=470, v₅=25, and v_q=12 v_q(A) for q≥7. Thus the exact global index is
  **[O_F:Z[U]]=2^192 · 3^212 · z^12.**
 In particular on this fixed exponent progression the actual shifted integer 2^n+3 is squarefree if and only if this fixed-degree field's distinguished monogenic order has precisely the fixed index 2^192·3^212 (equivalently maximal at every q≥5). This supplies an unconditional, explicit arithmetic reformulation on a single fixed positive shift and an infinite progression. It does not establish that the index takes its minimum infinitely often.
+
+
+## 4. Even multiplication: complete polynomial discriminant formula
+
+For completeness the same derivative argument gives a formula at every even integer k≥2 as well, which can be used with the [all-fixed-composite dyadic division theorem](dyadic-all-composite-division-fields.md) and its maximal local discriminants. Keep C(U), Δ, N, Q=k² as in §1 and assume C(N)>0. Then
+    disc f = 2^Q · k^Q · Δ^[Q(2Q−5)/12] · C(N)^(Q/2)              (k even).
+The exponent Q(2Q−5)/12 is an integer (if 3|k the square Q supplies the factor 3; otherwise 3 divides 2Q−5; and 4 divides Q). Its parity equals k/2 modulo2.
+
+Indeed at a two-torsion x-coordinate θ, ψ_k(θ)=0. The odd evaluation formula already proved shows
+    φ_k(θ)=−ψ_(k−1)(θ)ψ_(k+1)(θ)=C′(θ)^(Q/2).
+The signs of the two odd evaluations have product −1, and the exponents add to Q/2. Here Q is even, so ∏_i C(U_i)=∏_(C(θ)=0) f(θ); the product of the y_i in absolute value is (|Δ|/16)^(Q/4). Combining the derivative product with Schmidt's unchanged multiplication resultant gives magnitude 2^Q k^Q |Δ|^[Q(2Q−5)/12] C(N)^(Q/2).
+
+If Δ<0, the real elliptic curve is connected and there are k real preimages, giving sign (−1)^(k/2). If Δ>0 it has two connected components and even [k] maps both to the identity component: the number of real preimages is 2k or zero depending on the component of P. In either case the polynomial discriminant sign is positive since k even. This is exactly the sign of the indicated power of Δ. The formula preserves rational x-label injectivity because P is not two-torsion (C(N)>0). At k=2, for the Mordell curve, it gives the halfpoint polynomial discriminant −2^12·27B²(N³+B)², as in the [fixed-resolvent quartic theorem](dyadic-plus3-fixed-cubic-resolvent-halfpoint-quartic.md).
+
+The same exact integer checker has been extended to six complete signed even cases k=2,4,6, using both signs of Δ; all passed. Together the two parity formulas recover the full global polynomial discriminant for every integral multiplication degree k≥2 (maximal-order discriminants must still be computed separately).
