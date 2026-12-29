@@ -1417,3 +1417,183 @@ The additive prime count of §12.6 uses the original \(E\) only and ignores \(w\
 Finally the local BASE-index replacement from §12.7 still works for (79). The profile-dependent \(K_N=(N/(YP))(1+\lambda)^2+O(1)\) and \(F\) are both \(L^{o(1)}\), so \(A=L^\gamma\) is eventually greater than \((1+F)K_N(1+\lambda)^2\). Thus if an actual base-nearlog contact fails the local \(j\)-cutoff, it has \(k>K_N\) as proved there and is already excluded by the actual high-index bank (71). All other contacts fall under the proof just given. This proves the asserted BASE-index variant of the expanded semismooth-period theorem.
 
 Despite the very large allowed small part \(w\), we have still required a nontrivial \(T\)-rough part \(v\) and an explicit upper bound \(W\) on \(w\); purely \(T\)-smooth periods and arbitrary middle small parts beyond \(W\), as well as unrestricted still-longer singleton owners, remain unproved. No fixed-shift squarefree-infinitude conclusion follows.
+
+## 14. Singleton-only amplification and a Kummer certificate from the actual absorbed BASE order
+
+The preceding estimates use a Kummer divisor of the residual index. There is a different source of power-residue information: the actual part of the BASE order absorbed by a pinned exponent progression. It can give a substantial certificate even when the base residual index itself is a large prime, with no useful small divisor. We first record the larger range available for genuine singletons because one does not need a reciprocal-period estimate there, and then give the new absorbed-order theorem.
+
+### 14.1 Larger singleton-only range for the small-divisor certificate
+
+Retain the field \(L_{q,k}\), degree (72), conductor condition (73), arbitrary independent fixed rational bases \(a,b\), and the numerical index inventory (68). Fix \(A>0,\delta>0\), \(L=\log N\). On the ordinary exponent prefix \(1\le t\le N\), consider actual contacts whose BASE order satisfies the strict singleton condition \(d>N\), and
+
+    k∈I,  k≤(log p)^A,
+    there exists q|k with q log(2qk)≤eta_1 log p,
+    N<d ≤ N L^(1−delta) q² / k^theta.                (82)
+
+The number of affected actual rows is \(N L^{-\delta+o(1)}\). In particular it is negligible on the same dense profile rows of §12.2. No lower bound on \(q\) or \(k\) is needed besides the adaptive singleton ceiling; it is essential that the statement concerns strict singletons \(d>N\), as opposed to unrestricted short periods. There is no restriction on the actual drop or the target index.
+
+Indeed, each numerical \(k,q\) admitting a candidate has the period upper endpoint \(D_{k,q}=N L^{1-\delta}q^2/k^\theta>N\), and prime endpoint \(p\le kD_{k,q}+1\le N L^{1-\delta} k^3+1\). The local cap \(k\le(\log p)^A\) implies \(\log p\le2L\) and \(k\ll L^A\) for all sufficiently large \(N\). Formula (73) at the larger endpoint is applicable for any pair that occurs. By (72), its count is
+
+    O(k D_(k,q) / [L phi(k) q²])
+       = O(N L^(−delta) G(k) k^(−theta)).
+
+Each \(k\ll L^A\) has \(L^{o(1)}\) divisors uniformly, by the elementary divisor bound \(\tau(k)=k^{o(1)}\). Summing the upper count over such \(q\mid k\) and then over \(k\in\mathcal I\) using (68), the total is \(N L^{-\delta+o(1)}\); indeed \(\sum_{k\in\mathcal I,k\ll L^A}G(k)k^{-\theta}=O((1+\log L)^{r+1})\). Every candidate prime hits at most one of the \(N\) actual exponent rows because \(d>N\). This is the decisive distinction from the summable-reciprocal requirement of §13.2 and §13.3. There is no extrapolation from a density-one prime set to a thin set of rows.
+
+For example, for unrestricted indices (\(\theta=1,r=0\)), fix \(1<A<3\), and choose \(z>0,\epsilon>0\) so that \(A(z+\epsilon)<1\) and \(1+A(2z-1)>0\). Such choices exist for every \(A<3\), since \(z\) may be taken sufficiently close to \(1/A\) from below. If \(k\le(\log p)^A\) and \(P^+(k)\le k^\epsilon\), a divisor \(q\) between \(k^z\) and \(k^{z+\epsilon}\) is obtained by multiplying prime factors until reaching \(k^z\). It meets the effective conductor inequality in (82) for large \(p\). Thus for these indices the true singleton sector up to \(N L^{1-\delta} k^{2z-1}\) is excluded outside \(N L^{-\delta+o(1)}\) rows; when \(2z-1<0\), it is still a genuinely longer-than-\(N\) window all the way up to \(k\asymp L^A\) by the stated inequality and sufficiently small fixed \(\delta\). This permits base indices almost cubic in \(\log p\) for the singleton problem, compared with the former nearly quadratic range for the unrestricted-period estimate. It does not assert such indices exhaust all possibilities.
+
+One can also use §13.3's subexponential fixed-support indices in a singleton-only version. Under its certificate (76) put \(B=2\alpha-b_0\), without requiring \(B>0\). If \(0<\beta<1+B\), then actual strict singleton contacts with \(N<d\le N L^\beta\) have cardinality \(O(N L^{\beta-1-B}(1+\log L)^{r_0})\). In the proof of (78) the small-prime part is absent since \(p\ge d>N\); hence \(q\gg L^\alpha\), and the endpoint count with the local numerical inventory is exactly this bound. No reciprocal summation or lower height \(g(N)\) is needed. In particular this conclusion holds also for \(-1<B\le0\), outside the convergent-reciprocal range of §13.3, and the quantitative exception can be removed from the same denser profile.
+
+### 14.2 Independent adjacent-reference pin with polynomial-log cost
+
+For the genuinely new certificate consider the two fixed signed dyadic shifts \(2^n\pm3\). Both reference exponents \(n_0=2\) (values \(7,1\)) and \(n_1=3\) (values \(11,5\)) are squarefree. We will describe actual reduced contacts relative to the ORIGINAL \(n_0=2\), but pin near the OTHER \(n_1=3\). Write \(a=2\), \(b=-c/a^{n_0}\), \(b'=-c/a^{n_1}=b/a\), for \(c=3\) or \(-3\). Both rational target pairs remain independent.
+
+Fix \(0<C<1\). Let \(H=H(N)\) be any positive integer with
+
+    H≤L^C,    all prime divisors of H at most sqrt U,
+
+where \(U\to\infty\) is in the dense low-profile range of §12.2 with a sufficiently small fixed parameter. For instance one may take \(H=2^{\lfloor C\log L/\log 2\rfloor}\). Keep the **actual** additional pin \(n\equiv n_1\bmod H\). Apply the low-order profile of §12.2 with reference \(n_1\), incorporating \(H\) into its small-coordinate pin.
+
+Here are the exact count features needed despite the fact that \(H\) grows. The original profile proof constructs the small pin \(F_0\) containing all required prime powers up to its cutoff, all supported on primes \(\le\sqrt U\) apart from a fixed finite support already contained there for large \(U\). We replace it by \(F=\operatorname{lcm}(F_0,H)\). This changes its size by at most a factor \(H\), not the small reference residues: every pin is still \(n\equiv n_1\), and all reference-depth moduli remain included. The unique good parent primes are \(r>\sqrt U\), hence are prime to \(F\). The joint inventory and per-parent bounds of §4 of the linked profile proof remain true with the extra pin: a compatible order \(r e\) still has the full small part \(e\mid F\), so the ratio \(b'\) has order dividing \(r\), the same fixed-target numerator height bound applies, and the number of forbidden residues at each parent can only decrease upon further pinning. CRT substitution on the parameter \(m\) of \(n=n_1+Fm\) remains a bijection at every good parent. Thus its Bonferroni proof is unchanged with the shorter full interval length \(Y\asymp N/F\). With its survival product \(P\) and error \(E\) it gives
+
+    M=Y P ≥ N L^(−C−o(1)),      E≤L^xi,
+
+and at least \(0.9M-O(E)\) actual survivors with exact reference valuations at every \(d\le U\). Here \(\xi>0\) can be made arbitrarily small and fixed by reducing the upper constant in the growth range for \(U\), exactly as in (52); \(F_0\) and \(P^{-1}\) are \(L^{o(1)}\).
+
+One may simultaneously delete the first-post-plateau bank of §12.2(54) and §8 of the linked ordinary-period inventory, using reference \(n_1\) and any fixed
+
+    C < delta_0 < 1,        Z=N L^(1−delta_0).
+
+For clarity the argument is unchanged after the new pin: every prime \(p\le U\) has its exact squarefree reference valuation; for any larger eligible first-lift prime \(p>\sqrt U\), \(p\nmid F\), so its true compressed phase has period \(v=p\,d/\gcd(d,F)\), with \(p\,\tau'\mid v\), where \(\tau'=\operatorname{ord}_p(b')\). The conditional correction from the good-prime sieve is still \(C(v)\le v^\eta\le p^{2\eta}\), \(\eta=O(1/\log^2 U)\), and the convergent weighted ordinary sum in that proof is \(o(1)\) independent of this extra pin. The actual eligible bank satisfying one of the thresholds \(p\le Z,d\le Z^{2/3},pd\le Z^{5/3},\tau'\le Z^{1/2}\) has cardinality \(O(N L^{-\delta_0})\) by the same purely arithmetic inventories. Choose \(\xi<(\delta_0-C)/2\); its total rounding \(O(N L^{-\delta_0} E)\) is \(o(M)\). Hence a fixed positive fraction of \(M\) actual rows preserves that post-plateau exclusion in addition to the exact low-order profile. We will remove further primes below at an \(o(M)\) cost, not claim a density-one result on this thinner pinned set.
+
+### 14.3 Rank-one or mixed Kummer certificates from the absorbed order
+
+For any actual tame contact \(a^{n-n_1}=b'\bmod p\) on the pin of §14.2, set \(d=\operatorname{ord}_p(a)\), \(k=(p-1)/d\), and
+
+    u=gcd(d,H).                                      (83)
+
+Here \(u\) is the absorbed part from the ADDITIONAL pin \(H\) alone; it need not be the full absorbed part from \(F\). Since \(H\mid n-n_1\), the target \(b'\) lies in a subgroup of \(\langle a\rangle\) of order dividing \(d/u\). In particular \(b'\) is a \((ku)\)-th power modulo \(p\), and \(ku\mid p-1\). This is actual order arithmetic, not a predicted target phase.
+
+For a positive divisor \(q_0\mid k\), both \(a\) is a \(q_0\)-th power and \(b'\) is a \((u q_0)\)-th power modulo \(p\). Thus \(p\) splits completely in the mixed field
+
+    E=Q(zeta_(u q0), a^(1/q0), b'^(1/(u q0))),
+    L_(u,q0,k)= E Q(zeta_(ku)).
+
+We have
+
+    [L_(u,q0,k):Q] ≫ phi(ku) u q0²,                 (84)
+
+uniformly in \(u,q_0,k\). This is (28) with radical indices \(q_0,u q_0\), followed by the complex-conjugation commutator intersection bound of §13.1: \([E:Q]\gg\phi(uq_0)u q_0^2\) and \([E\cap Q(\zeta_{ku}):Q(\zeta_{u q_0})]\le4\). The effective upper estimate (73) applies in this mixed setting with the SMALL cyclotomic base \(Q(\zeta_{u q_0})\). Indeed its Kummer character exponent divides \(u q_0\), and the norm-pullback conductor for the larger cyclotomic level divides \(ku\) times the integer ring, by exactly the argument of §13.1. Its conductor parameter logarithm is \(O(u q_0\log(2ku))\), since \(u q_0\mid ku\). Consequently
+
+    pi_split(x; L_(u,q0,k)) ≪ Li(x)/[L_(u,q0,k):Q]
+    if u q0 log(2ku) ≤ eta_2 log x                     (85)
+
+for a sufficiently small fixed \(\eta_2>0\) depending only on the two signed bases. In particular \(q_0=1\) is permitted even if \(k\) is prime and has no nontrivial small Kummer divisor: then the new information is the large order part \(u\) absorbed by the pin. No Kummer conductor involving the full index \(k\) has been imposed.
+
+Let the index class \(\mathcal I\) have weighted inventory (68), fix \(A>0,\delta>0\), and consider the actual strict singleton mode on this pin:
+
+    k∈I,  k≤(log p)^A,
+    some q0|k satisfies u q0 log(2ku)≤eta_2 log p,
+    N<d ≤ N L^(1−C−delta) u² q0² / k^theta.          (86)
+
+There are at most \(N L^{-C-\delta+o(1)}\) affected actual rows **on this pin**. In particular the bank (86) for both signs can be deleted on the SAME dense-but-polynomial-log-thinned profile rows of §14.2, leaving \(\gg M\ge N L^{-C-o(1)}\) rows.
+
+**Proof.** For each numerical \(u\mid H,k\in\mathcal I,q_0\mid k\) occurring in (86), the period endpoint is \(D_{u,k,q_0}=N L^{1-C-\delta}u^2 q_0^2/k^\theta>N\). Thus \(p\le k D_{u,k,q_0}+1\le N L^{1+C} k^3+1\). The local cap on \(k\) implies \(\log p\le2L\) and \(k\ll L^A\) for sufficiently large \(N\). Condition (85) at the actual candidate implies the effective upper bound at its larger prime endpoint. By (84), counting all splitting primes there gives
+
+    O(k D_(u,k,q0)/[L phi(ku) u q0²])
+       = O(N L^(−C−delta) G(ku) k^(−theta)).
+
+Use \(G(ku)\le G(k)G(u)\). Uniformly for all \(H\le L^C\), \(\sum_{u\mid H}G(u)=L^{o(1)}\) by the elementary divisor and totient bounds; uniformly for all \(k\ll L^A\) the number of \(q_0\mid k\) is \(L^{o(1)}\). Finally the sum of \(G(k)k^{-\theta}\) over the numerical class up to \(O(L^A)\) is \(O((1+\log L)^{r+1})\) by (68). Summing the candidate counts thus gives \(N L^{-C-\delta+o(1)}\) primes (with harmless overcounting of numerical choices). Every real contact here has \(d>N\) and hence hits at most one row even before the auxiliary pin. No multiplication by a reciprocal period or independence hypothesis is needed. This proves the stated count; dividing by \(M\ge N L^{-C-o(1)}\) verifies a genuine negligible deletion on the thinner pinned actual profile.
+
+In particular, for all numerical indices \(\theta=1,r=0\), taking \(H=2^{\lfloor C\log L/\log2\rfloor}\), \(H\mid d\), and \(q_0=1\) gives
+
+    N < d ≤ N L^(1+C−delta) / (O(1) k).
+
+More explicitly the exact upper endpoint is \(N L^{1-C-\delta}H^2/k\ge \tfrac14 N L^{1+C-\delta}/k\). Since \(C<1\), the effective condition \(H\log(2kH)=o(L)\) is automatic for any local logarithmic-power \(k\) in (86), and \(p>N\). Thus if \(A<1+C-\delta\), this excludes true singletons beyond \(N\) even for base indices as large as \(L^A\), including large prime indices without any nontrivial small-divisor certificate. This uses a large absorbed divisor of the BASE ORDER instead. The same endpoint can be larger still when \(q_0\) is a suitable nontrivial divisor of \(k\), up to the explicitly displayed effective condition in (86).
+
+There is a simple fixed-window form of the result: if \(u\gg L^\gamma\), \(q_0\gg L^\alpha\) for fixed \(\gamma,\alpha\ge0\), and \(k\le(\log p)^A\), every true singleton with
+
+    N < d ≤ N L^B,  B>0,  B + A theta + C < 1+2gamma+2alpha
+
+is included in (86) for some fixed positive \(\delta\) (absorbing the implicit constants into the strict parameter gap), provided the same conductor certificate holds. This formulation makes the high-index/long-period tradeoff explicit.
+
+Finally this is relevant in particular to the genuine **reduced** contacts relative to the original squarefree reference \(n_0=2\). Such a contact satisfies \(a^{n-n_0}=b\bmod p\), and \(h=\gcd(d,n-n_0)=1\); for a native square owner the same holds at its native lift. On this adjacent pin \(n-n_0\equiv1\bmod H\), so the large part \(u\mid d,H\) need not divide that original drop (it is automatically coprime to \(n-n_0\)). But with the adjacent squarefree reference \(n_1\), the new shift exponent \(n-n_1\) is divisible by \(H\), producing exactly the target certificate (83). There is no change to the ACTUAL row or its possible owner. Hence the theorem removes a concrete high-order sector of the original reduced native singleton problem, not merely the nonreduced phases of the original reference.
+
+This does not assert that such a large absorbed part is forced at arbitrary native owners, nor control orders beyond the adaptive upper ceiling. Arbitrary reduced \(T\)-rough or prime-index/high-period singletons remain possible. The fixed-shift squarefree-infinitude assertion remains unresolved.
+
+## 15. Genuine high-index singletons with few small-order directions (no Kummer cutoff)
+
+There is a separate purely elementary count of high BASE-index contacts in the strict singleton sector when the actual period has relatively few distinct small prime factors. It uses neither the effective radical cutoff nor a suitable Kummer divisor of the base index. The small part of the period may itself be arbitrarily large (and may have arbitrarily high prime-power exponents); it is the number of distinct small directions that is relevant. The numerical base-index set can contain indices far beyond every power of \(\log p\).
+
+Keep fixed independent rational bases \(a,b\) as in §9.1 (independence is not actually used in this elementary upper count), and let \(F\) be the dense profile pin of §12.2, so \(F=L^{o(1)}\) with \(L=\log N,\lambda=\log L\). For an actual compatible tame contact set
+
+    d=ord_p(a), k=(p−1)/d, u=gcd(d,F), s=d/u.
+
+It is enough here that the prime has an actual phase on the original exponent prefix; every native or ordinary square owner is among such contacts. The result is valid also unanchored with \(F=1\).
+
+Fix \(0<\gamma<1\), \(T=\exp(L^\gamma)\). As before \(T\) is only an arithmetic roughness threshold, uncharged by the small pin. Let \(D=N L^B\) with any fixed \(B\ge0\). Let \(\mathcal I_N\) be any numerical index class with finite weighted inventory
+
+    sum_(k∈I_N) G(k)^2 ≤ L^(nu+o(1)), 
+    G(k)=k/phi(k),                                    (87)
+
+for a fixed \(\nu\ge0\). No bound on any individual \(k\) is required apart from membership in this numerical class. We give examples below that include some much larger indices. The class may depend on \(N\).
+
+For an integer \(s\ge1\), denote by \(\omega_T(s)\) the number of distinct primes \(\ell\le T\) dividing \(s\), with no restriction on their exponents in \(s\). If \(R_N=o(\lambda)\), the number of actual rows \(n\le N\) on the pin having any candidate in the genuine strict singleton sector
+
+    d>N,   s≤D,   k∈I_N,   omega_T(s)≤R_N             (88)
+
+is at most
+
+    N L^(B+nu−1−gamma+o(1)).                         (89)
+
+In particular if \(B+\nu<1+\gamma\) we can remove this bank on the **same dense profile rows** of §12.2 at negligible cost, keeping all earlier admissible exclusions (including its first-post-plateau bank and the order-window exclusions with a quantitatively negligible exceptional set). For a fixed finite signed menu use a finite union of these counts.
+
+There is also a genuine near-long version: replace the lower bound on \(d\) in (88) by \(d\ge N L^{-\sigma}\) for any fixed \(\sigma\ge0\). The affected row bound is then \(N L^{B+\nu+\sigma-1-\gamma+o(1)}\), because one actual base phase hits at most \(N/d+1\ll L^\sigma+1\) ordinary rows. Thus the dense-profile conclusion still holds when \(B+\nu+\sigma<1+\gamma\).
+
+One can even permit \(\omega_T(s)\le\epsilon\lambda\) for fixed \(0<\epsilon<\gamma\), with an additional exponent loss
+
+    J_gamma(epsilon) = epsilon · (1+log(gamma/epsilon)).
+
+That is, replace the exponent in (89) (or its near-long version) by that exponent plus \(J_\gamma(\epsilon)\). In this case a positive proportion of a logarithmically growing number of small prime directions is permitted, again with no squarefreeness or size restriction on the product of their powers.
+
+**Proof.** For every numerical \(u\mid F\), \(k\in\mathcal I_N\), and set \(S\) of at most \(R_N\) distinct primes \(\ell\le T\), put
+
+    z_S=product_(ell∈S) ell,  s=z_S v.
+
+The chosen set is the EXACT set of primes \(\ell\le T\) dividing an actual compressed period \(s\). The residual integer \(v\) may still be divisible by primes of \(S\), to arbitrary further depth, but has no prime factor \(\le T\) outside \(S\). In particular this decomposition does not assume a nontrivial \(T\)-rough component. We have
+
+    p=k u z_S v+1,    v≤X=D/z_S,
+    log z_S≤R_N L^gamma=o(L).
+
+The last bound holds both for \(R_N=o(\lambda)\) and \(R_N\le\epsilon\lambda\), since \(\gamma<1\). Thus \(\log X=(1+o(1))L\), uniformly in all chosen \(S\). An actual prime in the stated stratum is much larger than \(\exp(L/2)\) for large \(N\), since its exact base period satisfies \(d=u s\ge N L^{-\sigma}\), possibly with \(\sigma=0\). The prime linear form \(k u z_S v+1\) can therefore be sieved at all the small test primes below \(X^{1/100}\) without eliminating a candidate that is itself such a small prime. This observation also handles \(k\) arbitrarily large; there is no uniformity restriction on the height of the linear coefficient in the following elementary residue calculation.
+
+Use the standard dimension-two upper fundamental lemma on the integers \(1\le v\le X\) (rounding \(X\) harmless). At primes \(\ell\nmid 2ku z_S\) up to \(X^{1/100}\), exclude the unique root of \(ku z_S v+1\equiv0\bmod\ell\); at those up to \(T\) also exclude the distinct zero root of \(v\). Because \(S\) divides \(z_S\), the second exclusion is legitimate. Since \(T<X^{1/100}\) for large \(N\), the local product has one logarithmic factor \((\log X)^{-1}\) from the linear prime form and a second \((\log T)^{-1}=L^{-\gamma}\) from the roughness requirement away from \(S\). The omitted local factors cost \(O(G(ku z_S)^2)\) by the same ratio of prime products as in (61); the omitted prime 2 costs an absolute constant.
+
+To justify uniformity, for squarefree modulus \(r\) made from the permitted sieve primes, the number of forbidden residue combinations is at most \(2^{\omega(r)}\) and their actual interval count is \(X\) times the residue proportion plus an error of at most that number. This is independent of the numerical linear coefficient \(ku z_S\), whose residue is a unit at all sieve primes. At level \(X^{1/4}\) the error sum is \(O(X^{1/4}\log X)\), negligible relative to \(X/[(\log X)(\log T)]\); the dimension-two upper lemma with a fixed sufficiently large log-level ratio therefore bounds the count by
+
+    O(D G(ku z_S)^2/[z_S L^(1+gamma)]).               (90)
+
+The same calculation applies to the near-long stratum, ignoring any extra candidate restrictions. It uses only the actual order relation and the elementary prime linear form.
+
+Now \(G(ku z_S)\le G(k)G(u)G(z_S)\), and \(\sum_{u\mid F}G(u)^2=L^{o(1)}\) by the elementary divisor/totient bounds and \(F=L^{o(1)}\). The numerical index sum is precisely (87). The remaining support sum has a particularly useful cost: Mertens and the convergence of \(\sum_\ell1/\ell^2\) give
+
+    H_T = sum_(ell≤T) G(ell)^2/ell = loglog T+O(1)
+        = gamma lambda + O(1).
+
+Hence by expanding elementary symmetric sums,
+
+    sum_(S⊂{ell≤T}, |S|≤R_N) G(z_S)^2/z_S
+       ≤ sum_(r≤R_N) H_T^r/r!.                       (91)
+
+When \(R_N=o(\lambda)\), this is \(L^{o(1)}\): for \(1\le R_N\le H_T\), the terms increase to the endpoint and the sum is bounded by
+\((R_N+1)(e H_T/R_N)^{R_N}\);
+its logarithm is \(o(\lambda)\) since \(x\log(1/x)\to0\) as \(x\to0\). The case \(R_N=0\) is immediate. When \(R_N\le\epsilon\lambda<\gamma\lambda\), the same bound is \(L^{J_\gamma(\epsilon)+o(1)}\). If \(R_N\) is smaller, monotonicity of the finite sum permits using its upper endpoint \(\lfloor\epsilon\lambda\rfloor\).
+
+Summing (90) with (87) and (91) now gives the asserted candidate prime count (89), with the entropy loss if appropriate. For each prime in a true strict singleton mode \(d>N\), its unique actual exponent phase modulo \(d\) hits at most once through \(N\); the near-long version multiplies this candidate count by at most \(N/d+1\ll L^\sigma+1\). The dense profile has at least \(N L^{-o(1)}\) rows, so a fixed negative power of \(L\) in the exceptional count is negligible there. This proves all the actual row statements.
+
+**Illustrative numerical index classes and size comparisons.**
+
+* For all numerical indices \(k\le L^A\), one may use \(\nu=A\). Indeed \(\sum_{k\le X}G(k)^2\ll X\) by expansion into squarefree divisors, exactly as in (65). The same holds with \(\nu=A\theta\) for an index family with (68), absorbing a uniform \(L^{o(1)}\) factor from \(G(k)\ll\log\log(3k)\), and a local cap \(k\le(\log p)^A\). For the latter, \(p=kd+1\le k F D+1\) gives \(\log p\le2L\), so the numerical class is truncated at \(O(L^A)\). With \(\gamma\) near one this excludes true singletons in high-index classes up to nearly \(L^2\), without any small Kummer divisor. Unlike §13.2–13.3 this is an elementary roughness upper count; even very large PRIME base indices are included within the stated numerical inventory, regardless of their divisor certificate.
+* More strongly, for \(k\) supported on a fixed finite prime set of size \(r\), and \(k\le\exp(L^\mu)\) for fixed \(\mu>0\), the weighted inventory is \(O(L^{\mu r})\), since \(G(k)\) is uniformly bounded on this support and the exponent tuples satisfy \(O(L^\mu)\) individual bounds. Thus \(\nu=\mu r\). For \(r=1\) and \(\gamma\) close to one, \(\mu\) can approach \(2-B\) from below. This permits actual base indices and prime heights vastly larger than any polynomial of \(N\) when \(\mu>1\). Similarly a cap \(p\le\exp(L^\mu)\) in this same support class implies the required index bound, since \(k<p\).
+* In the fixed-support case one may instead use a local bound \(k\le p^\rho\) for any fixed \(0<\rho<1\). Since \(p\le k F D+1\), this implies \(p\ll N^{1/(1-\rho)+o(1)}\) and therefore \(k\le\exp(O_\rho(L))\). The numerical inventory is then \(O(L^r)\), so \(\nu=r\). In particular for a single fixed prime-support index (\(r=1\)), one can take \(B<\gamma\) and delete true singletons with base index as large as \(p^\rho\), subject only to the stated \(\omega_T(s)=o(\log\log N)\) condition. There is no restriction on the large powers of that support prime in the index.
+
+The support hypothesis on \(s\) is strictly different from the size bound in §13.4: its full \(T\)-small part may be enormous, even exceed \(N^{c}\) for a fixed \(c>0\), as long as the number of its distinct prime directions satisfies (88). Purely \(T\)-smooth periods with few distinct prime factors are allowed. In fact one does not even need to undo the actual coalescence of small factors into the pin \(u\); all its divisors are handled by the weighted inventory in the sum. On the other hand periods having many distinct small prime factors, numerical index sets with too large a weighted inventory, and unrestricted higher-order singleton periods are not excluded. This is an actual high-order prime-sector exclusion, not a complete native-square obstruction or fixed-shift squarefree-infinitude theorem.
