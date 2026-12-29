@@ -507,3 +507,50 @@ Indeed \(|\beta_2|\ll_c F^{1/2-\eta}\), \(\ell U=F^{1/2+o(1)}\), and \(d=o(U)\),
 * If \(j\) is odd, then \(|\Im\beta_2|=o(1)\) and \(d\theta_0=o(1)\) force \(b=0\). The exclusions of \(d=0\) and \(K_0=0\), the signs of \(d,K_0\), the quantitative estimate \(|K_0|\gg_c RU|d|/(j+1)\) and hence \(G\ge F^{1-o(1)}\) apply unchanged, contradicting the larger bound as well.
 
 This proves (31) through the full exponent \(2/3-\delta\). It does not assert that the cofactor lattice lacks small primitive vectors or that an actual repeated prime cannot appear.
+
+## 9. Actual repeated-part divisibility strengthens the index scale
+
+The actual integral generator constraints sharpen the lower index bound when the repeated part is not subpower. Write \(V\) as in Section 2 and retain \(F=n!=RU^3\). Whenever
+\[
+ V>1,\qquad v_p(I)<v_p(V)\ \text{for at least one }p\mid V,
+ \qquad G=J^2I\le F^{2/3-\delta},
+\]
+we have the additional arithmetic bound
+\[
+\boxed{\quad G\gg_c RU (V/R)^{1/3}.\quad} \tag{33}
+\]
+For the proof, fix any repeated exterior prime \(q\) with \(e=v_q(V)>0\). The simple and double roots of the actual reverse cubic satisfy, in the appropriate algebraic \(q\)-adic embeddings,
+\[
+\theta_s\equiv 2c/U\pmod{q^e},\qquad
+\theta_d\equiv -c/U\pmod{q^e},
+\]
+and their difference is a unit. For completeness \(f(2c/U)=8c^2(F+c)/U^3\), and \(f'(2c/U)\equiv 9c^2/U^2\pmod q\) is a unit. Hensel's lemma gives the simple root to precision \(v_q(F+c)\); the mean of the other two roots is its negative half by trace zero. The simple–double differences are units by the reduction of \(f\), and the discriminant has valuation \(v_q(F+c)\) at \(q>n\), so the difference of the double roots has valuation \(v_q(F+c)/2\ge e\). This also works when the double block is ramified, using the valuation normalized by \(v_q(q)=1\). Integrality of \(\psi=(W_0+A\theta+B\theta^2)/J\) in both embeddings, and \(v_q(J)=e\), therefore gives
+\[
+A+B(\theta_s+\theta_d)\equiv0\pmod{q^e},\qquad UA+cB\equiv0\pmod{q^e}.
+\]
+Taking cubes and using \(RU^3=F\equiv-c\pmod{q^{2e}}\) yields
+\[
+ A^3\equiv c^2R B^3\pmod{q^e}.
+\]
+This uses only actual integrality, and hence holds at every repeated \(q\), whether or not \(I\) is deficient at that particular \(q\). In particular
+\[
+ V\mid A^3-c^2R B^3. \tag{34}
+\]
+The difference is nonzero. Indeed (31), from the deficiency at at least one prime, implies \(A,B\ne0\), and equality would make \(c^2R\) a rational cube. For all sufficiently large \(n\), Bertrand's postulate supplies a prime \(\ell\in(n/2,n]\) not dividing fixed \(c\). It has \(v_\ell(F)=1\), hence \(v_\ell(c^2R)=1\), excluding a rational cube.
+
+Put \(K=G/(RU)>0\). Equation (31) gives \(B^2\ll_c K\), \(|A|\ll_c K/B^2\le C_c K\). Also \(K\gg_c1\) since \(B\) is a nonzero integer. Thus
+\[
+ V\le |A^3-c^2R B^3|
+ \ll_c K^3+R K^{3/2}\ll_c R K^3.
+\]
+Rearranging proves (33).
+
+Because the internal index \(J/V\) and the cube-free part \(R\) are of height \(\exp(O_c(n))=F^{o(1)}\), this yields the effective asymptotic implication, on every row with the displayed hypotheses,
+\[
+ I\ge F^{1/3-o(1)}V^{-5/3}. \tag{35}
+\]
+For example, for each fixed \(\varepsilon>0\), the presence of an actual nonempty repeated exterior part
+\[
+1<V\le F^{1/5-\varepsilon}
+\]
+prevents monogenicity **classically**, without a global subpower squarepart hypothesis. Otherwise \(I=1\) would be deficient and \(G=J^2=F^{o(1)}V^2\le F^{2/5-2\varepsilon+o(1)}\), well within the range of (33), while (35) would tend to infinity. Equivalently, a monogenic actual row is either exterior-squarefree or has \(V\ge F^{1/5-o(1)}\). This strengthens the direct \(F^{1/6-o(1)}\) threshold obtainable from (22) alone. The conclusion is still an obstruction to monogenicity rather than to the repeated prime itself; no infinite monogenic family of these actual reverse cubics is established here.
