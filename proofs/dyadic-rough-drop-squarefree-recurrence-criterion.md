@@ -286,3 +286,26 @@ genuine rows, a fixed positive proportion of R by the choice of β. Every one sa
 
 
 One may additionally include in A(N) every actual first post-plateau owner with τ_p≤Y, since the same target-order inventory bounds this finite bank by O(Y²/logY), within the strict rounding margin. A surviving post-plateau owner then has τ_p>Y and h_p=d_p/τ_p dividing the actual Y-smooth t, by the tame phase relation. Thus its drop is automatically τ_p-smooth too. In particular with this choice the entire rough-drop class is excluded at EVERY repeated layer (ordinary squares, native plateau squares, and post-plateau lifts), with the appropriate native-bank argument for plateau squares and low-target first-lift exclusion for the others. This imposes no count bound on possible first lifts at τ>Y and does not exclude smooth-drop repetition.
+
+## 6. Subpower-loss refinement of the unconditional rough-drop screen
+
+The positive-row lower bound in §5 can be sharpened without changing the eliminated classes. Define
+
+    c_b = exp(−γ_E) H_b / [4(1−log 2)].
+
+Condition (6) says exactly c_b<2/3. For every fixed c with c_b<c<2/3, the same conclusions of §5 (including both enlarged-bank corollaries) hold on
+
+    ≫ N exp(−C (log N)^(3c/2)) / log log N                      (10)
+
+genuine rows, where C may depend on the fixed data and c. In particular for b=−3/2, c_b≈0.5025, so the exponent in the loss may be taken arbitrarily close from above to 3c_b/2≈0.754. This is a subpower loss, not positive natural density.
+
+Indeed use T=floor(L^c), z=floor(T log T), L=log N, in §5.1 instead of its previous T,z. Then z/T→∞, and the identical low-target valuation-label estimates give, uniformly for every realization,
+
+    log H ≪ T + T^(3/2)/sqrt(log T) + z log T
+          ≪ L^(3c/2).
+
+Because 3c/2<1, this is o(L), so H≤N^θ eventually for every fixed θ>0. All the uniform rough-row rounding, compatibility and small-prime freezing arguments remain unchanged. In §5.2, g_ℓ≤4ℓ/z and Σ g_ℓ/(ℓ−1)=O(π(T)/z)=o(1), as before. The only change in the harmonic bound of §5.3 is log T∼c log L instead of (2/3)log L, so the same proof gives
+
+    limsup Σ_{T<τ≤Y} g(τ)/(τ log τ) ≤ exp(−γ_E)/c,
+
+with all expected retained rough-drop mass at most H_b exp(−γ_E)/(4c)+o(1). By c>c_b this is strictly below 1−log 2. Choose a fixed β<1/2 close enough to 1/2 for the smooth-row proportion 1−log(1/β) to exceed that mass bound, and θ>0 with 2β<1−θ and sufficiently small for the chosen finite ordinary bank. The proof of §§5.4–5.5 uses only fixed exponents and T=o(L), so the same positive proportion of the rough rows survives both enlarged banks. Finally R∼(N/H) exp(−γ_E)/log T gives (10). The extra first-lift bank with τ≤Y is included exactly as in §5, and other ordinary banks must obey the same cardinality bound; no claim is made for arbitrary high ordinary or native smooth-drop singleton contacts.
