@@ -42,3 +42,40 @@ The identical factorization applies at 2 (b even). Its final factor is a local s
 The ordinary class group of F_n has 2-rank at least m−1 by class field reciprocity. With r_1=0 and r_2≤mφ(m), the sufficient Golod–Shafarevich tower condition d_2>2+2√(r_1+r_2+1) holds because m≥100 and φ(m)/m<1/16. Thus the Hilbert 2-class tower is infinite. On a fixed exponent residue, L_n and n mod2 are fixed, and the T_n have finite multiplicity by the same fixed-shift theorem. Infinitely many T_n yield infinitely many different F_n, because a finite extension of Q has only finitely many quadratic subfields (uniformly bounded by its Galois closure degree, itself bounded since [F_n:Q] bounded). Absolute degrees lie in a finite set. The tower construction thus occurs on entire genuine fixed-shift progressions independent of actual square owners.
 
 The all-row +3 statement is the case b=2,c=3 of Theorem B, whereas even bases with c=1 and negative shifts (including the pure-power parity cases) are covered by Theorem A. This removes the repeated-seed assumption from the general even-base construction in the earlier paper.
+## 6. Arbitrary bases, every class prime dividing the base, and prescribed splitting
+
+The construction extends beyond even bases and 2-class towers. Let b≥2 be any integer, c≠0 a fixed signed integer, and l any prime divisor of b. In every given nonempty infinite exponent progression a subprogression exists on which, for all sufficiently large n, the following holds. Write A_n=b^n+c=D_n z_n^l positive, D_n positive l-power-free. There are fixed m and a fixed radical field
+\[
+ E=\mathbf Q(\zeta_m,\zeta_l),\quad R_n^m=-c/b^n,\quad L=E(R_n)
+\]
+of degree m phi(m)(l−1), with m odd squarefree coprime to l, such that
+\[
+ F_n=L((D_n/b^{n\bmod l})^{1/l})
+\]
+has an infinite everywhere-unramified pro-l extension **in which every prime above every rational prime dividing bc splits completely**. Each restricted elementary l-class quotient has rank at least m−1. Infinitely many different F_n occur and their degrees are uniformly bounded. This statement includes odd bases; no repeated square seed or lth-power owner is assumed.
+
+Here are the extra details, including the uniform kernel input. For fixed l-power-free D and a fixed residue r of n modulo l, put n=ls+r. Over the fixed number field containing zeta_l, D^(1/l), b^(r/l), consider
+\[
+ u_j=D^{1/l}z_n-\zeta_l^j b^{r/l}b^s\quad(0\le j<l).
+\]
+Their product is c. They are nonzero algebraic integers, therefore each is a unit outside primes over c. The difference u_0−u_1 is a nonzero fixed multiple of b^s, an S-unit for the fixed set of primes over lbc. Then u_0/(u_0−u_1) and −u_1/(u_0−u_1) are S-units adding to 1. The S-unit theorem gives only finitely many such pairs; in fact the pairs determine b^s, since u_0/u_1 determines \(D^{1/l}z_n/(b^{r/l}b^s)\), and raising this last ratio to l gives A_n/b^n=1+c/b^n. Thus each D occurs finitely often. In particular D_n is supported entirely on the fixed primes dividing bc for only finitely many n: there are only finitely many such l-power-free integers, so only finitely many such n.
+
+Choose n0 in the given progression so that a fixed q0|b has \(v_{q_0}(c)-n_0v_{q_0}(b)\ne0\), and A_n0>0. Let t be the number of distinct rational primes dividing bc. Choose m odd squarefree avoiding primes dividing \(l(l-1)bcq_0(v_{q_0}(c)-n_0v_{q_0}(b))A_{n_0}\), so large and with totient ratio so small that
+\[
+ (m-1)^2/4-(m-1) >
+  1+(t+1)l(l-1)m\varphi(m).
+\]
+This is possible by the divergence of reciprocal primes and by taking m large. Refine the progression to n≡n0 mod m and modulo ord_q(b) for every q|m. Then no q|m divides A_n, and \(v_{q_0}(-c/b^n)\) is coprime to m. The absolute ramification index of E at q0 divides l−1 since q0∤m, hence is coprime to m. The valuation of R_n^m at a prime of E over q0 is coprime to m, forcing [L:E]=m. Moreover n≡n0 mod m makes R_n/R_n0 a rational power of b (up to an mth root of unity), so L is fixed.
+
+For any sufficiently late n choose p∤bc with v_p(A_n) not divisible by l from the kernel input. As no p dividing A_n divides m, p∤ml and is unramified in E. The m elements \(h_j=1-\zeta_m^j R_n\) have an invertible valuation matrix modulo l on the m primes over one prime of E at p: R_n^m≡1 mod p, all m distinct local roots exist by Hensel, and exactly one h_j at each is nonunit with valuation v_p(A_n). Thus rank m over L. The product \(\prod h_j=A_n/b^n\) is an lth power over F_n. Kummer theory gives rank at least m−1 for the extension adjoining all lth roots of the h_j to F_n.
+
+At q outside bcml, the same unit or single nonunit argument as in the 2-class proof makes this extension unramified: one nonunit at most, and its valuation divisible by l in F_n by the product relation. At q dividing m, q does not divide A_n or bc, hence every factor is a unit; q≠l and the extension is unramified. At q|c but q∤b, R_n has positive valuation and each h_j is a principal unit and hence locally an lth power, since l|b. At q|b one has negative valuation of R_n for all sufficiently late n; use
+\[
+ h_j=(-\zeta_m^j R_n)(1-\zeta_m^{-j}/R_n),\qquad
+ (-R_n)^m=c/b^n,\qquad A_n/b^n=(c/b^n)(1+b^n/c).
+\]
+The two displayed principal units are locally lth powers for q≠l, and also at q=l because their normalized valuations tend to infinity with n (strong Hensel). Every zeta_m^j is an lth power. The product relation and coprimality m,l then make −R_n and all h_j locally lth powers over F_n. Thus every prime above bc splits completely, including wild class prime l. The fields are totally imaginary.
+
+The maximal unramified pro-l group with these splitting conditions has generator rank d≥m−1. If S is the set of prime ideals above rational primes dividing bc, then \(|S|\le t[F_n:\mathbf Q]\le t l(l-1)m\varphi(m)\). The Shafarevich relation bound for the group with splitting conditions is \(r\le d+r_2+1+|S|\), by imposing the |S| Frobenius relations in the unrestricted tower presentation and eliminating one generator and relator for every independent new linear term. With the chosen m, \(d^2/4-d>r_2+1+|S|\), so Golod–Shafarevich excludes finiteness.
+
+Finally the infinitely many distinct l-power-free D_n give infinitely many distinct fields F_n: if finitely many F_n occurred, each compositum with b^(1/l) would contain D_n^(1/l). A fixed number field has only finitely many subfields, and a fixed pure degree-l field in such a compositum corresponds to only finitely many rational l-power classes. For the latter assertion, adjoin zeta_l (already in F_n); Kummer theory in the fixed finite extension over Q(zeta_l) gives finitely many rational l-power classes which become powers there, since the kernel in Q*/Q*^l injects into the finite group of l-Kummer classes that become trivial upstairs (the degree l−1 cyclotomic extension has trivial kernel by norm). Distinct l-power-free positive integers are distinct rational classes. This contradicts finite recurrence of D_n. All conclusions still concern the tower over the enlarged field, not the bare l-radical field or the existence of infinitely many squarefree shifted powers.
