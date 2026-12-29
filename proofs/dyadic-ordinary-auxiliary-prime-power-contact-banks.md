@@ -186,3 +186,29 @@ If p is ordinary at base 2 and p∤k, then A is ordinary at p by LTE, so every s
                     ℓ odd, ℓ∤k u v (u−εAB)} − O(1).
 
 The source set on the right is injective in m and all excluded auxiliary primes are fixed and finite. The prime-only version discards at most O_(u,v,a,k)(1) auxiliaries. The named ordinary-density input in §7, if used, again gives ≫ log X/log log X such actual Wieferich sources on EVERY fixed progression under its respective finite-ordinary-contact hypothesis. No guarantee of ordinariness of an individual source is inferred; this strengthens the necessary conditions for an eventually squarefree progression, rather than for unrestricted rows only.
+
+## 9. Integer-base transfer
+
+The conductor argument applies to an arbitrary integer base A≥2 and positive coprime integers u,v with the additional hypothesis gcd(u,A)=1. (No oddness of u,v is needed here.) Fix a sign ε and use original family A^n v−εu. Call an odd auxiliary ℓ ordinary at A if v_ℓ(A^(ℓ−1)−1)=1, with ℓ∤A. For all such ℓ excluding the finite divisors of
+
+    A u v (u−ε A v)
+
+and every m=ℓ^j, there exists an actual contact source p with
+
+    p∤A u v ℓ,  p≤(u+Av)^φ(m),
+    ord_p(εu/(Av))=m,
+    v_ℓ(ord_p(A))=v_ℓ(p−1),
+    ℓ ∤ v_p(Φ_m(u, ε A v)).
+
+In particular εu/v lies in <A> modulo p. The excluded integer u−εAv is nonzero, since u=Av with A≥2 would contradict gcd(u,A)=1.
+
+Proof. Use K=Q(ζ_m) and β=u−εAvζ_m. At ℓ the exact conductor-two argument of §6 applies to the Kummer character of A, because its Teichmüller-discarded principal unit has v_ℓ(U−1)=1 by the ordinary-at-A assumption. Norm β to Q(ζ_ℓ) is u^D−ε(Av)^Dζ_ℓ, D=ℓ^(j−1); its rational difference R=u^D−ε(Av)^D is an ℓ-unit by the exclusion and Frobenius, and the quotient by R has exact first principal layer. Consequently the local Hilbert symbol (A,β)_ℓ is nontrivial by norm compatibility and conductor two.
+
+At any rational prime q|A, q≠ℓ, u is a unit and β/u≡1 at each completion over q. By the tame formula, (A,β)_w=(A,u)_w at every w|q. Since A,u are rational, the product of these symbols over all w|q is invariant under Gal(K/Q) (the action permutes the primes above q). Its values are in μℓ, on which this Galois group acts through the full nontrivial Gal(Qζ_ℓ/Q). Hence its invariant product is one. This replaces the dyadic product calculation. Complex places are trivial. Global reciprocity thus forces a nontrivial symbol at an outside prime p∤Aℓ. There β is divisible by some w, so p∤uv by coprimality and p∤A. The congruence εu/(Av)≡ζ_m shows p≡1 mod m and splits completely, with unique chosen w. The nontrivial tame symbol gives A not an ℓ-th residue and ℓ∤v_p(Norm β), proving the full ℓ-primary order and membership assertions just as in §2. The norm gives the height bound. Distinct m have distinct sources since the fixed rational residue εu/(Av) has unique order mod p.
+
+Thus if this original fixed family has only finitely many actual ordinary-at-A contacts, its count of actual base-A Wieferich contacts through X is at least
+
+    #{ℓ^j ≤ log X/log(u+Av):
+         ℓ odd ordinary at A, ℓ∤Auv(u−εAv)} − O(1).
+
+The same bound applies under eventual squarefreeness of the original family, since an ordinary-at-A tame contact lifts recurring prime squares. This statement deliberately uses the actual counting function of ordinary auxiliaries for the SAME base A; no uniform positive lower density of ordinary primes for every integer base is assumed. In particular §8 may be viewed as its special case A=2^k and target denominator 2^a v, using the base-2 valuation identity away from divisors of k. No general integer-base squarefree-infinitude theorem follows.
