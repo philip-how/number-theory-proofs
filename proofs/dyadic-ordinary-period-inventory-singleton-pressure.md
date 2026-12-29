@@ -367,3 +367,31 @@ follows by splitting at P=X^(1/(ℓ+1))(log X)^(2/[3(ℓ+1)]). Below P use the i
         ≪ N + X^(3/4)/sqrt(log X).                         (16)
 
 In particular this plateau contribution is O(N) up through first-lift period X=N^(4/3)(log N)^(2/3). Combining with the post-plateau mass bound of §7 controls these two portions of the true radical deficit, with their separate period cutoffs and no double counting. It still gives NO logarithmic mass upper bound for pure plateau-native repeated owners of arbitrary order, or for high first-lift singleton owners. All conclusions are fixed-shift partial arithmetic restrictions, not a resolution of squarefree infinitude.
+
+
+## 9. Unconditional limiting law of the moderate-prime post-plateau deficit
+
+The bounds of §7 also give a limiting distribution, with total variation rather than only individual moment control. Fix any P=P(N)→∞ with π(P)=o(N), for example P=N(log N)^(1−ε) with ε>0. Define on 1≤n≤N the moderate-prime post-plateau logarithmic excess
+
+    F_N(n)=Σ_{p≤P(N)} Σ_{ℓ≥1: p^(w_p+ℓ)|a^n+c} log p,
+
+where all primes in this and the subsequent sums are odd, coefficient-free and tame-supported as in §7. For each p,ℓ the full contact event is either empty or exactly one residue class modulo D_{p,ℓ}. Let T be a Haar-uniform profinite integer (equivalently, coherent uniform residues modulo every positive integer), and define
+
+    F(T)=Σ_{p,ℓ≥1} (log p) 1_{T belongs to that contact class}.
+
+Empty classes contribute zero. The sum is finite almost surely and its expectation is finite, because §7 gives Σ_{p,ℓ} logp/D_{p,ℓ}<∞. In particular F has a well-defined law supported on logarithms of positive integers. The contact events need not be independent.
+
+Then the law of F_N on the uniform finite set n=1,...,N converges in total variation to the law of F. Moreover, under the squarefree reference hypothesis of this note, the latter has positive mass at zero.
+
+Proof. For a fixed Y≥3, truncate both sums to periods D_{p,ℓ}≤Y. There are finitely many of these prime-lift pairs by (7) and the bound ℓ≤log Y/log3. For all sufficiently large N every such prime is included in P(N). Their values depend only on a single finite lcm of their periods, and the empirical law of n modulo this lcm converges in total variation to uniform. Hence the laws of the two truncated sums converge in total variation.
+
+For the finite-row tail, at each p≤P let ℓ_0 be the smallest positive lift index with D_{p,ℓ_0}>Y. Any actual hit at a period >Y implies the hit at this index, regardless of the size of w_p or the eventual number of higher hit depths. The ℓ_0 hit class is empty or a single residue modulo D_{p,ℓ_0}. The total number of rows in which the truncation differs from F_N is therefore at most
+
+    N Σ_{p,ℓ:D_{p,ℓ}>Y} 1/D_{p,ℓ} + π(P)
+        ≪ N Y^(−2/5)+π(P),
+
+by the total weighted reciprocal-period tail of §7, using logp≥log3. This charges only a single rounding per prime, not one per potentially huge lift depth. Haar probability that the truncation differs from F is likewise O(Y^(−2/5)) by the union bound. By coupling each sum to its truncation and applying the triangle inequality of total variation, the limsup total variation distance of the two full laws is O(Y^(−2/5)). Let Y→∞ to obtain the claim. The convergence argument is unchanged on any fixed exponent residue class with its conditional Haar law, since counts and Haar probabilities then increase by at most the fixed progression modulus. That convergence also works jointly for a fixed finite menu satisfying the respective independence hypotheses, by the finite union bound on the tails and one common lcm for the truncated vector.
+
+To prove positive mass of the limiting law at zero under the squarefree reference hypothesis of this note, use the fixed-R positive-fraction version of §5(a) with its first-lift transfer from §8. On a fixed positive fraction of every sufficiently large actual prefix, all first lifts at p≤c_R N log N are excluded. It follows that F_N=0 on at least that fraction for any P as above: π(P)=o(N) implies P=o(N log N), since otherwise the elementary Chebyshev lower prime-count bound applied at any fixed positive multiple of N log N would contradict it. Total variation convergence now shows that the atom of F at zero has at least that fixed positive mass. For this positivity step the squarefree reference ensures the fixed profile sieve has no repeated powers at the finite reference support. This positivity is an assertion about post-plateau lifts only, not about the unrestricted native plateau.
+
+There is also a direct useful density-one bound: for ANY Y=Y(N)→∞, the same first-tail argument gives o(N) rows with any post-plateau hit at p≤P(N) whose full period exceeds Y. On all remaining rows, the entire moderate-prime post-plateau excess is at most the sum of the log weights of all prime-lift pairs with periods ≤Y, namely M_{≥1}(Y)≪Y^(3/5). Thus under a moderate-prime cutoff, this excess can be bounded on density-one rows by an arbitrarily slowly growing positive function (choose Y accordingly). This includes very deep lifts at small primes, not just ordinary square owners. The finite expectation of the limiting law does not itself assert convergence of the untruncated empirical means: rare extremely deep lifts might have large log weights. No such tails in expectation, nor the high-prime post-plateau bank beyond P(N), nor the native plateau square contributions have been bounded here.
