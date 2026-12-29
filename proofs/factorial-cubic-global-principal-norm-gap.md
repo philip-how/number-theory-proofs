@@ -171,3 +171,43 @@ These are exactly the two strict inequalities for $4A+(3/2)|4y-1|<5/6$. Take $k=
 In each case the selected pair has a strict margin that persists on sufficiently large rows of the subsequence. But (14) for this pair and $\rho=1$ gives $(-8)^{s_0}=1\bmod p$, impossible for $p>3$. This contradiction proves (9). For the principal ideal $\mathfrak p_\pm^{r_{\mathfrak p_\pm}}$ the hypotheses hold, giving (10).
 
 Thus at a polynomial-height true split singleton $n<p\le n^A$ (with any fixed exponent $A$), the two double-place class orders are at least $(1/(6A)-o(1))n$, strengthening (7). The named checked abc input of Section 3 extends the subpower profile and hence (9)–(10) to all such actual split repeated owners, without an owner-height cap; the proof on the subpower profile itself is classical. No assertion of this stronger gap for the single simple-block class or an inert double-block class is made.
+
+## 5. Elimination of the house hypothesis using the named checked abc inequality
+
+This section uses the independently checked rational abc theorem from the [radical-deficit note](factorial-radical-deficit-checked-abc.md), both in the subpower repeated-part bound and in the following elementary Hall-type consequence. It is a conditional-on-that-named-input deduction, unlike the preceding small-repeated-part norm arguments. The theorem excludes low-index exterior-free generators in the actual reverse factorial cubic without any a priori house bound.
+
+**Small-house consequence of abc.** For every fixed $\eta>0$, any cubic integer generator $\psi$ with minimal-polynomial discriminant $-\Delta_\psi<0$ can be translated by a rational integer to have house $O_\eta(\Delta_\psi^{1+\eta})$.
+
+Indeed write the translated monic polynomial as $T^3+aT^2+bT+d$ with $|a|\le1$, and put $P=3b-a^2$, $Q=27d-9ab+2a^3$. Then
+\[
+4P^3+Q^2=27\Delta_\psi.
+\]
+When $P\ge0$, the bound follows immediately. If $P<0$, write $Y=Q^2=4|P|^3+27\Delta_\psi$. With $g$ the common gcd of this positive additive triple, its primitive radical is at most
+\[
+2|P|\,|Q|\,27\Delta_\psi/g \ll Y^{5/6}\Delta_\psi/g.
+\]
+Here the radical of each of the first and last terms after division by $g$ is bounded by the radical of the original perfect-power term (including the factor 2), and that of the middle term is at most its quotient $27\Delta_\psi/g$. For an arbitrarily small fixed abc increment $\xi>0$, abc gives
+\[
+Y/g\ll_\xi (Y^{5/6}\Delta_\psi/g)^{1+\xi},
+\qquad Y^{(1-5\xi)/6}\ll_\xi \Delta_\psi^{1+\xi}g^{-\xi}\le\Delta_\psi^{1+\xi}.
+\]
+Every root $z$ after depressing the cubic satisfies $z^3+(P/3)z+Q/27=0$, and hence has absolute value $O(\max(1,|P|^{1/2},|Q|^{1/3}))$, by dividing the equation by $z^3$ at any larger absolute value. Thus its house is $O(Y^{1/6})$ in the negative-$P$ case, and the translation back by $a/3$ is bounded. Taking $\xi$ sufficiently small in terms of $\eta$ proves the claim.
+
+**Actual repeated-owner low-index gap.** With the fixed factorial notation of Section 2 and the named abc theorem, for every fixed $\delta>0$ and all sufficiently large $n$, at every actual exterior repeated prime $p$,
+
+$$[\mathcal O_K:\mathbb Z[\psi]]\le(n!)^{1/6-\delta}
+\quad\Longrightarrow\quad
+v_p([\mathcal O_K:\mathbb Z[\psi]])\ge\lfloor v_p(n!+c)/2\rfloor
+\tag{15}$$
+
+for every integral generator $\psi$ of $K$.
+
+First note the elementary reverse-cubic large-house theorem cited in Section 4 remains valid with its hypothesis $p$-index-free replaced by $v_p(I)<e$, where $e=v_p(J)=\lfloor v_p(n!+c)/2\rfloor\ge1$ and $I=[\mathcal O_K:\mathbb Z[\psi]]$. Its proof only uses the local hypothesis to exclude the cases of vanishing quadratic coefficient $B$, vanishing linear coefficient $A$, and the exact rational ratio $A/B=-2c/(3U)$, when writing $\psi=(W+A\theta+B\theta^2)/J$. In each of those excluded cases the simple–double conjugate difference used in Section 1 of that theorem actually forces the applicable coefficients to have $p$-valuation at least $e$ (both when $A/B$ is the stated $p$-integral ratio). The exact binary cubic form divided by $J^2$ then has valuation at least $3e-2e=e$, contrary to $v_p(I)<e$. For $A=0$, the ratio is zero and the polynomial value $2c^2R$ is a $p$-unit, so exactly the same argument applies. The remaining archimedean proof is unchanged. Thus when $v_p(I)<e$ and $J^2I\le(3/2)cRU$, it gives $\operatorname{house}(\psi)\gg_c (n!)^{4/3}/J$.
+
+Now the named abc radical-deficit bound gives $\log V=o(X)$, $X=\log(n!)$, hence $\log J=o(X)$ as above. If $I\le\exp((1/6-\delta)X)$ and $v_p(I)<e$, then $J^2I\le(3/2)cRU$ for all sufficiently large rows. Translate $\psi$ by an integer to reduce its trace coefficient; this changes neither its order index nor the local hypothesis, so the large-house theorem applies to that translated generator. It demands logarithmic house at least $(4/3-o(1))X$. But its discriminant absolute value is $\Delta I^2$, whose logarithm is at most $(4/3-2\delta+o(1))X$, by (4). The small-house consequence of abc just proved, with $\eta$ sufficiently small for the fixed $\delta$, gives a strictly smaller logarithmic house after this same bounded-trace translation. This contradiction proves (15).
+
+In particular, with any fixed $0<\delta<1/6$, define $G_\delta(n,c)$ to be the gcd of the indices of **all** integral generators of $K$ with index at most $(n!)^{1/6-\delta}$. This finite set of possible index values is nonempty for all large rows because the original generator $\theta$ has index $J=\exp(o(X))$. Equation (15) says that the exterior part of every low index is divisible by $V$, while $J$ itself has exterior part exactly $V$. Hence
+
+$$\boxed{\ \prod_{p>n}p^{v_p(G_\delta(n,c))}=V.\ }\tag{16}$$
+
+Consequently each actual repeated exterior prime, regardless of height, forces the reverse factorial cubic to be **nonmonogenic** under the named checked abc theorem. Moreover the exterior part of the entire squarepart is recovered exactly as the gcd of all its sufficiently small power-basis indices. There is no converse assertion of monogenicity when $V=1$: internal primes may still obstruct power integral bases. Nor is there a theorem that these actual cubic fields are monogenic infinitely often, so (15)–(16) do not imply squarefree infinitude.
