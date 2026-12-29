@@ -245,3 +245,44 @@ This contradicts the lower bound in (19) for sufficiently large \(X\). The argum
 For example, for every fixed \(0<\varepsilon<0.3\), there is an ordinary positive lower density of exponent rows \(t\) on which one has no genuine negative reciprocal contact with actual base order \(t<d\le t^{1.3-\varepsilon}\), even allowing mismatch order \(u\le t^{0.3-\varepsilon}\). To deduce the row form from (19), take \(\alpha=0.3-\varepsilon/2\), \(\kappa=0.3-\varepsilon/2\), and any \(\beta\) between \(0.7+\kappa\) and \(1\), and absorb factors \(2\) and the fixed powers of \(2\) for \(X<t\le2X\). Positive lower density follows by applying the dyadic lower bound in the last full dyadic interval, or directly with \(X=Y/2\) to each sufficiently large prefix \([1,Y]\).
 
 The argument applies with the same elementary deduction to any fixed quadratic \(P\) for which one already knows a positive-proportion largest-prime bound \(q>X^{1+\lambda}\) with a fixed \(\lambda>0\), replacing \(0.3\) by \(\lambda\) and \(0.7\) by \(1-\lambda\). We invoke the published quantitative input only for \(t^2+1\) here. Nothing ensures that these special positive-proportion rows intersect another separately constructed positive-proportion screen, or that arbitrary actual reduced/native contacts have a small negative reciprocal mismatch. No fixed-shift squarefree recurrence follows from this sector alone.
+
+## 7. Full phase cycles with a linear/nonlinear split
+
+### 7.1. Full prime-length cycles without requiring an irreducible-component phase
+
+The macroscopic-component condition in §5.1 is in fact automatic, outside a power-saving set of high-order rows, in a useful mixed linear/nonlinear case. Fix a nonconstant integral linear form \(A(t)=A_0+B t\) and a fixed polynomial \(C(t)\) satisfying the root-support hypothesis (12) with density \(\delta_C<1\). Suppose the actual full phase defect satisfies
+\[
+ e=d/\gcd(d,A(t)C(t))\le N^\kappa,\qquad 0\le\kappa<1/2,
+\]
+where \(t\le N\) and \(d>N\) (or \(d\ge N L^{-\sigma}\) in the near-long case). The upper period cutoff \(d\le D=N L^B\) and index inventory from §5 may also be imposed, but are not needed for the following first step.
+
+Let \(s_C=\gcd(d,C(t))\), and \(g=a^{A_0}b^B\), a fixed rational whose absolute value is not one by the original independence assumption. We have
+\[
+ \operatorname{ord}_p(g)=d/\gcd(d,A(t))\quad\hbox{and}\quad
+ d/\gcd(d,A(t))\mid e\,s_C.
+\]
+The second assertion follows at every prime by comparing valuations: if \(v(d)=D_0,\ v(A(t))=A_1,\ v(C(t))=C_1\), then \(\max(D_0-A_1,0)\le\max(D_0-A_1-C_1,0)+\min(D_0,C_1)\). Ignore the fixed polynomial zeros. Fix \(0<\eta<1/2-\kappa\). If \(s_C<N^\eta\), the exact order of \(g\) is at most \(N^{\kappa+\eta}\). Every such actual prime \(p\ge d\) divides the nonzero integer product of the numerators of \(g^j-1\) for \(1\le j\le N^{\kappa+\eta}\); its log height is \(O_g(N^{2(\kappa+\eta)})\). Hence there are only \(O_g(N^{2(\kappa+\eta)}/L)\) candidate primes \(p\ge N L^{-\sigma}\), and each actual prime hits at most \(O(L^\sigma+1)\) rows. The resulting power-saving row count is negligible on both ordinary and the earlier dense-profile rows.
+
+On all remaining actual contacts the polynomial-supported component \(s_C\ge N^\eta\) is macroscopic, and §5.1 applies with polynomial \(C\), regardless of the possible large actual component from \(A\). With the stated period and index bounds, therefore, there are only \(o(N)\) affected true singleton rows when \(B+\nu<1-\delta_C\), and likewise for the near-long rows if \(B+\nu+\sigma<1-\delta_C\). Both exclusions have strict logarithmic power savings and hence transfer to the same dense profile. The argument did not assume that the full order is supported on the nonlinear factor.
+
+In particular, for an odd prime integer \(r\), take \(A(t)=t-1\) and \(C(t)=\Phi_r(t)\). This treats the actual full prime-length cycle phase \(t^r\equiv1\bmod d\), or even the small global defect \(e=d/\gcd(d,t^r-1)\le N^\kappa\) for any fixed \(\kappa<1/2\). The numerical-index exclusion threshold is \(B+\nu<1-1/(r-1)\) (with the further \(\sigma\) cost for near-long rows). Thus the full cycle phase need not lie inside the individual cyclotomic component; in this sector the macroscopic part is forced by the actual independent fixed-rational ratio order. The same result holds for native lifted contacts by the exact lifted subgroup identification. No assertion is made that a generic reduced phase has such a bounded cycle or defect.
+
+### 7.2. Two linear factors and a nonlinear component, including full fourth cycles
+
+There is a positive-proportion analog when the full phase relation contains two distinct linear factors rather than just one. Use the independent nonconstant affine forms \(L_1,L_2\) of §1 and the fixed polynomial \(C\) of §7, and consider the actual full-phase defect
+
+    e=d/gcd(d,L1(t)L2(t)C(t)) ≤ N^kappa.
+
+Fix \(0\le\kappa<\exp(-1/2)-1/2\). Fix small \(\eta>0\) with \(\kappa+\eta<\exp(-1/2)-1/2\). If \(s_C=\gcd(d,C(t))<N^\eta\), local valuation comparison as in §7 gives
+
+    d/gcd(d,L1(t)L2(t)) | e s_C,
+
+so the actual split phase has defect at most \(N^{\kappa+\eta}\). Choose \(\theta<\exp(-1/2)\) with \(\theta>1/2+\kappa+\eta\) and \(\beta<1\) with \(\beta>2(1-\theta+\kappa+\eta)\). The §4 split-defect screen gives a positive fraction of the ordinary rows, or of the SAME dense-profile rows of §3, on which no such actual low-\(s_C\) contact has base order \(N^\beta\le d\le N^{2\theta}\). In particular this covers all actual near-long orders \(N L^{-\sigma}\le d\le N L^B\) with fixed \(B,\sigma\ge0\), for large \(N\).
+
+For the complementary branch \(s_C\ge N^\eta\), §5.1 with polynomial \(C\) and the same numerical-index inventory gives a quantified density-zero row set whenever \(B+\nu+\sigma<1-\delta_C\). This is negligible even on the SAME dense profile. Subtracting it from the preceding positive-proportion rows proves actual avoidance of the FULL phase sector, including its allowed defect, on a positive fraction of these rows.
+
+In the special ordinary (not growing-profile) case \(L_1(t)=t-1,L_2(t)=t+1\), the stronger Teräväinen input from §2 permits \(\theta\) arbitrarily close to one. Thus the allowed global defect exponent can be any fixed \(\kappa<1/2\). Taking \(C(t)=t^2+1=\Phi_4(t)\), this screens the full fourth-cycle sector, with global defect order
+
+    d/gcd(d,t^4−1) ≤ N^kappa,
+
+on a positive fraction of ordinary rows for \(\kappa<1/2\), \(B+\nu+\sigma<1/2\); and on a positive fraction of the dense-profile rows for \(\kappa<\exp(-1/2)-1/2\) with the same logarithmic budget. In particular we need neither the exact negative reciprocal phase nor a prescribed macroscopic part of the actual order in \(\Phi_4(t)\). At native contacts these conditions and deductions hold in the actual lifted cyclic subgroup. Again the full bounded cycle is itself a specific actual phase condition, not an automatic consequence of reducedness.
