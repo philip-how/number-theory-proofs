@@ -149,3 +149,36 @@ For the pure short-recurrent variant restrict all symbolic masses and unions to 
 uniformly. The rounding in (6) is thus multiplicatively o(1) of each owner's main, and can be summed over all eligible owners without C(N). The same pure-cover contradiction follows.
 
 In both versions this eliminates every bank of K=o(L²/log²L), and in particular the near-linear heavy native direction regime, by finding many actual rows that survive all selected prime-power directions and their other eligible owners. The remaining obstruction is the inventory of genuine higher-factor-direction and singleton first-hit owners, not overlap alone. No fixed-shift squarefree-infinitude theorem or global common-Wieferich upper bound is asserted.
+
+
+## 6. Ordinary large-period owner pressure without any prefix-count hypothesis
+
+The preceding survivor construction implies a direct alternative for the previously uncontrolled ordinary high-period branch. Fix any 0<β<1 and choose 0<θ<1−β. Put L=log N (NOT log B). Let P(N) be any selected native actual prefix bank of size
+
+    K≤c_β (L/log L)^2
+
+with sufficiently small fixed constant depending on β and the fixed data. No bound whatsoever on C(N), and no native full-period restriction, is assumed.
+
+There is an adaptive CRT interval of ≥N^(1−θ−o(1)) actual rows t=n−n0 with n≤N which avoid every selected native owner and every ordinary owner p≤N^β. If the original family is eventually nonsquarefree, each of these genuine late rows instead requires an UNSELECTED native owner or an ordinary owner p>N^β.
+
+In particular, if P(N) comprises ALL native actual prefix owners and satisfies the size bound, the family being eventually nonsquarefree forces at least
+
+    N^(β−o(1)) DISTINCT actual ordinary square owners p>N^β through N,       (8)
+
+each with true period ord_(p²)(a)≥p ord_p(b)>N^β and at most N^(1−β)+1 total occurrences in the original exponent prefix. If the full native prefix count is o((log N/loglog N)^2) along a sequence, this holds for every fixed β<1 on that sequence; consequently the ordinary prefix owner count is at least N^(1−o(1)) there, and for each β arbitrarily close to 1 these owners have only correspondingly small-power repetition count. It is a genuine large-owner demand, not proof that all of these primes are strict first-hit singletons (p>N).
+
+Proof. In the entire construction §§1–4 use L=log N, θ<1−β, and include in the ordinary summations ONLY actual ordinary prefix owners p≤N^β. The chosen H, CRT modulus P_*, forbidden native pair labels, prime-power cylinder sieve, K bound, expected projected mass S, relative survivor corrections A(v), and all native/composite terms are unchanged. The ordinary weighted sum estimate (4) applies a fortiori to the truncated bank. Choose one good anchor exactly as in §3. Then R≫N^(1−θ), and Π=exp(−o(L)), E=exp(o(L)) as before. Rounding in (6) is now at most
+
+    O((N^β+K) E)=o(R Π),
+
+because the exponent margin 1−θ−β is strictly positive. This uses the elementary count of actual relevant ordinary primes ≤N^β and the small selected native bank; it does NOT require any bound on the count of ordinary primes above N^β or on the full C(N). Thus at least (1/2)R Π≥N^(1−θ−o(1)) of the actual CRT rows avoid all the included owners. If eventually nonsquarefree, all but finitely many of these rows require the stated additional ownership.
+
+If there are no unselected native owners, let p>N^β be an actual ordinary owner of any such row. All prime factors of H and P_* are ≤Q≪log N, so p∤H P_*. Its true square period is D=p d with d=ord_p(a); after CRT the j-period v=D/gcd(D,H P_*) retains p, hence v≥p>N^β. It can hit at most R/N^β+1 CRT rows even BEFORE the survivor restrictions. Since R≫N^(1−θ)≫N^β, the ≥(1/2−o(1))RΠ required rows need at least ≫N^β Π=N^(β−o(1)) distinct such ordinary primes. The tame target order divides d, giving D≥p ord_p(b); its occurrence count in all n≤N is at most N/D+1≤N^(1−β)+1. This proves (8).
+
+Finally, for any fixed β the preceding contradiction threshold c_β is positive. If the native bank is o((log N/loglog N)^2) along the sequence then it meets each fixed threshold eventually; apply (8) for all fixed β<1 to obtain the stated near-linear lower exponent for ordinary owner counts. No uniform choice β(N) or claim of a matching upper count is needed.
+
+Conditional consequence in concrete global terms: if the complete common-Wieferich prime count for a and c satisfies
+
+    W_{a,c}(X)=o((loglog X / logloglog X)^2),
+
+then all actual native prefix owners meet the small-bank hypothesis, because every p²|a^n+c implies p≤exp(O_a,c(N)) and a native actual hit entails c^(p−1)≡1 mod p². If in addition for some fixed ε>0 the number of distinct ordinary square owner primes through N is O(N^(1−ε)) along an unbounded sequence, the fixed shifted family has infinitely many entirely squarefree values: otherwise (8) with β>1−ε contradicts that count. Either global hypothesis is unproved here; the value of the statement is the separation of the high-period ordinary demand from the native bank, without assuming the full C(N) is sublinear.
