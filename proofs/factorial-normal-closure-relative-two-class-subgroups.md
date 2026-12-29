@@ -1,0 +1,67 @@
+# Relative elementary 2-class subgroups from actual factorial cofactor primes
+
+AI-assisted partial theorem, 29 December 2026. Classical ideal theory and Dirichlet's theorem only, complementing the reverse factorial cubic 3-class subgroup. The theorem records actual odd-depth exterior cofactor primes, especially every simple cofactor in a row with one repeated owner. It gives class-group lower bounds, not a contradiction to arbitrary repeated prime factors.
+
+## 1. A quadratic extension lemma
+
+Let L/K be a quadratic extension of number fields with G={1,σ}, and let q_1,...,q_t be any finite list of distinct prime ideals of K that ramify in L. Each has a unique prime Q_i above it, with Q_i²=q_i O_L. Write I_K,I_L for the groups of fractional ideals, regarding I_K as embedded into I_L by extension, and U_L=O_L×. Let j:Cl(K)→Cl(L) be extension of ideal classes.
+
+There is a natural map
+
+F2^t → Cl(L)/j(Cl(K)),   e↦[∏Q_i^{e_i}] mod j(Cl(K)).
+
+Its image is elementary abelian, and the dimension of its kernel is at most
+
+rank(U_L)−rank(U_K)+1.                         (1)
+
+**Proof.** First use all the finite ramified primes (then restrict to the chosen list). The quotient of the G-invariant ideal group by extended ideals is
+
+I_L^G / I_K ≅ ⊕_(q ramified finite) F2,
+
+because at a split prime an invariant ideal has the same exponent on both primes, at an inert prime every prime ideal is itself extended, and at a ramified prime extension doubles the exponent. The kernel of its map to Cl(L)/j(Cl(K)) consists exactly of classes of G-invariant principal ideals modulo I_K: if the ideal class of an invariant ideal matches that of an extended ideal, their quotient is principal and invariant.
+
+Write U_L^1={u∈U_L:u σ(u)=1}. There is a surjective map from a quotient of U_L^1 onto this kernel. More explicitly, for u∈U_L^1 Hilbert 90 gives α∈L× with σ(α)/α=u. Then (α) is an invariant principal ideal. Its image in I_L^G/I_K does not depend on α, since two solutions differ by a factor in K×, and it is unchanged if u is multiplied by a coboundary σ(η)/η for η∈U_L, since the corresponding α changes by a unit. This constructs a well-defined homomorphism
+
+H¹(G,U_L)=U_L^1/{σ(η)/η:η∈U_L} → I_L^G/I_K
+
+with image exactly the kernel just described. This direction of the map avoids assuming that different extended-ideal choices in a principal relation give the same cocycle.
+
+The cohomology quotient is killed by 2: for u∈U_L^1, σ(u)/u=u^−2 is a coboundary. The rank of U_L^1 is rank(U_L)−rank(U_K), since the norm map lands in U_K and on U_K⊂U_L equals the square map. Its torsion is a subgroup of the cyclic roots-of-unity group. Therefore U_L^1/(U_L^1)² has dimension at most rank(U_L)−rank(U_K)+1, as does H¹(G,U_L) and its image. Restriction to any subset of the finite ramified primes cannot increase the kernel dimension. This proves (1).
+
+## 2. The actual reverse factorial normal closures
+
+Fix a positive integer c and take n sufficiently large. Set n!=R U³ with R cube-free, and choose a sign σ₀∈{+1,−1}. The reverse cubic is
+
+F(Z)=Z³+3σ₀ c R U Z+2c²R,
+disc(F)=−108σ₀ c³ R² M,
+M=n!+σ₀ c.
+
+For σ₀=+1 it is the complex reverse cubic of the [classical trace-three criterion](factorial-trace-three-classical-unit-criterion.md). For σ₀=−1 it is the totally real [negative reverse primitive-unit cubic](factorial-negative-reverse-cubic-primitive-unit.md). Both are irreducible for all large n. For the positive sign a cubic with one real embedding is not Galois. For the negative sign the discriminant squareclass is 3(n!/c−1), nonsquare because its 3-adic valuation is one for large n. Thus both have Galois group S3 and normal closure
+
+L=K(√(−3σ₀ c M)),    K=Q(θ),
+
+of relative degree 2. The positive case makes L totally imaginary with signature (0,3), and K signature (1,1). The negative case makes L totally real with signature (6,0), and K signature (3,0).
+
+We identify the finite ramification away from the fixed bad primes dividing 6c. At a good interior prime l≤n (l∤6c), the rational discriminant squareclass −3σ₀ c M is an l-unit, since M≡σ₀ c modl. The rational quadratic extension at l is unramified or split. Its compositum with any completion of K therefore adds no ramification. The same holds at any good exterior prime p>n not dividing M.
+
+Now let p>n divide the actual M to depth h≥1. The double root of F is −σ₀ c/U and the simple root is 2σ₀ c/U modulo p. Since p∤6cRU, the quadratic and linear factors lift and are coprime with resultant a unit. The local algebra K⊗Q_p is Q_p×L_p, where L_p is the étale quadratic algebra of the double-root block. The discriminant of that block has exactly the same rational p-adic squareclass as disc(F), because the linear discriminant is one and the resultant contributes a square. Thus its splitting quadratic algebra is exactly the rational quadratic algebra obtained by adjoining √(−3σ₀ c M).
+
+If h is odd, that rational quadratic extension is ramified. At the simple unramified Q_p block there is one prime of K which therefore ramifies in L/K. At the quadratic block the relevant quadratic root is already present, so the relative extension splits there and adds no ramification. If h is even, the rational quadratic extension is split or unramified, so no ramification is added anywhere above p. This proves that **every actual odd-depth exterior p gives exactly one finite ramified prime of K in L/K, and every even-depth exterior p gives none**. There are no other such primes away from the fixed primes dividing 6c. The description includes h=1 simple cofactors and arbitrary greater depths.
+
+## 3. Exact lower rank for the actual cofactor inventory
+
+Let t_odd be the number of distinct rational p>n with odd h=v_p(M)>0. Choose the t_odd finite ramified primes of K identified in Section 2 in the quadratic extension lemma. In the positive sign, Dirichlet's theorem gives rank U_L=2 and rank U_K=1, so their lifts define an elementary 2-subgroup of Cl(L)/j(Cl(K)) of rank at least t_odd−2. In the negative sign, the ranks are respectively 5 and 2, giving rank at least t_odd−4. As usual a negative numerical lower bound can be replaced by zero.
+
+These are lower bounds for a specific subgroup generated by the actual exterior primes, not merely an abstract genus-theoretic estimate for a field chosen independently of the row. In particular for a true singleton exterior repeated prime, all the other exterior primes are simple and each contributes one of these directions; the owner itself contributes one more precisely when its depth is odd.
+
+This combines with the elementary 3-subgroup in Cl(K) from the [positive exact 3-class theorem](factorial-reverse-cubic-exact-three-class-subgroups.md) and the [negative 3-class theorem](factorial-negative-reverse-cubic-primitive-unit.md). On 3-torsion, extension j is injective, since the ideal norm composed with j is multiplication by [L:K]=2 on Cl(K). Write t₃=|{l:3∤v_l(27n!/(4c))}|, so t₃∼κ₃ n/log n with κ₃=(log3)/2+π/(6√3). For the positive cubic the explicit 3-subgroup has rank t₃−1 in the nonpure case and t₃−2 in the pure case. For the negative cubic the rank is at least t₃−2. A surjection of finite abelian groups cannot decrease its source's q-rank below the target's, so the same lower 2-ranks hold in the full Cl(L), not just the quotient. Distinct primary parts combine independently.
+
+For example in the positive nonpure case one obtains the unconditional divisibility
+
+3^(t₃−1) · 2^max(0,t_odd−2) | h(L),
+
+and in the negative case
+
+3^(t₃−2) · 2^max(0,t_odd−4) | h(L).
+
+For a pure positive row use exponent t₃−2 instead. The t₃ is large for every sufficiently large factorial index, while t_odd is an actual cofactor statistic of the shifted integer. These class-number divisibilities can coexist without contradiction with arbitrary repeated primes: no upper bound is proved here, and no fixed-shift squarefree infinitude is inferred.
