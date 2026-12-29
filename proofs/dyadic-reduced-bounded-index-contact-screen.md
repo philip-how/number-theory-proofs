@@ -292,3 +292,66 @@ For an actual contact in this chosen bank, its compressed tame period is τ and 
 The first-lift argument of §5 is unchanged with n0=2 and b=−3/4: the squarefree reference is 7, small p≤T are frozen through their first lift by pd|H, and the compatible first-lift main is still bounded by 1/(pφ(τ)). Its convergence proof only needs b a fixed rational not ±1, which holds here. The squarefree and optional smooth rough multiplier counts are identical. After subtraction the surviving positive fractions are 1−C/c−o(1), or 1−log(1/β)−C/c−o(1) under the displayed smoothness condition, proving all claims.
 
 In particular the power-of-two and powerful odd-part drop families now include nonreduced native plateau owners as well as ordinary prime factors, at arbitrary depth. The unrestricted order-drop case and high-index or very long-period reduced owners remain uncontrolled; even this broader mixed screen is not a fixed-shift squarefree-infinitude proof.
+
+
+## 7. Simultaneous actual reduced-contact exclusion for both fixed signs
+
+The reference exponent n0=2 gives squarefree values for BOTH signs: 2²+3=7 and 2²−3=1. The same deterministic H therefore allows one actual survivor set for the two sequences. In this section b_+=−3/4 for 2^n+3, and b_−=3/4 for 2^n−3. Define each τ and h relative to its respective sign, while d=ord_p(2) and k=(p−1)/d are the same definitions for either sign.
+
+With the notation T,H,M,Q_* of §6, for every fixed 0.59<c<1 there exists a slowly growing integer K(N)→∞ and ≫Mρ_T identical actual rows n=2+Hm (m rough and squarefree) on which neither sign has any true prime contact satisfying
+
+    h=1,   k≤K(N),   d≤Q_*.                            (13)
+
+Every first lift past its base-native plateau of either sign also has actual multiplier period s_p>Q_*. One can impose optional fixed finite-bank first-lift exclusions as before for each sign, and optional Y-smoothness of m for Y=N^β if 1−log(1/β)>0.59/c.
+
+A broader simultaneous variant, valid for 0.82<c<1, keeps all these conclusions and additionally excludes every actual **plus-sign** contact with
+
+    h=2^j u, u odd powerful, 3∤u,
+    k even, h≤K(N), k≤K(N), τ≤Q_*.
+
+In that variant the optional smoothness constant is 0.82/c. Thus the plus-sign mixed powerful-drop restriction (with even index) coexists on the same actual exponents with the minus-sign reduced bank, rather than merely supplying two unrelated sets of exponents.
+
+### 7.1 The minus-sign reduced arithmetic
+
+For a reduced contact of either sign, d=τ is T-rough. For the minus sign, b_− has square class 3, so 2 and 3 are both quadratic residues. The index k is even, and v_2(k)=2 is impossible by the quadratic character of 2. There are two remaining cases.
+
+* If v_2(k)=1, then p≡3 mod4 and in fact p≡7 mod8. Since 3 is a quadratic residue, the supplementary law for 3 implies p≡11 mod12, so p≡2 mod3. Thus 3∤k.
+* If v_2(k)≥3, then p≡1 mod4. The same quadratic law for 3 gives p≡1 mod3, so 3|k.
+
+Let L_k=Q(ζ_k,2^(1/k),b_−^(1/k)). The Kummer kernel calculation of §3 gives the same restriction to the two half-exponent coordinates. Now the three nontrivial square classes are 2,3,6, with discriminants 8,12,24 respectively. When v_2(k)=1 and 3∤k none of these conductors divides k, so κ_k=1. When v_2(k)≥3 and 3|k all three divide k, so κ_k=4. Therefore [L_k:Q]=φ(k)k²/κ_k, and the same exact-valuation Chebotarev set (splitting L_k and nonsplitting in each L_k Q(ζ_{kℓ}), ℓ|k) has kδ_k≤κ_k/k².
+
+The only difference in the rough sieve of §4 is the ramified prime 3 when 3∤k. The fields are ramified only at primes dividing 6k. In that case the Chebotarev conditions already imply p≡2 mod3: the splitting condition makes 3 a quadratic residue and the exact 2-valuation gives p≡3 mod4. Hence 3 does not divide (p−1)/k. We omit 3 from the sieve moduli because of the field discriminant, and lose no necessary restriction. Its omission contributes a factor of two in the numerical Mertens constant relative to the usual product over all primes ℓ>2 not dividing k. When 3|k, no extra omission is needed.
+
+The Chebotarev and rough sieve argument is otherwise identical for each fixed k, including its small-height two-form bound and its large-height fixed-field positive level of distribution. With the notation
+
+    P=∏_{ℓ≥5}(1+1/((ℓ−2)(ℓ+1))),
+
+the total numerical multiplier of 2 exp(−γ_E) C_2/c for the minus-sign reduced bank is at most
+
+    (25/48)P.
+
+Indeed for v_2(k)=1 and 3∤k, the factor at 2 is 1/4, with the extra factor two from the omitted prime 3. This contributes (1/2)P. For v_2(k)≥3 and 3|k, the factor at 2 is 4 Σ_{e≥3}2^(−2e)=1/12, and the factor at 3 is 2 Σ_{v≥1}3^(−2v)=1/4. This contributes (1/48)P. Adding gives the stated bound. These computations are unaffected by the excluded primes p≤3 (neither sign has such a contact at our rows).
+
+### 7.2 Combine the two actual banks before counting rows
+
+For the plus-sign reduced bank at the common reference seed n0=2, take j=0 in §6. Its numerical multiplier of 2 exp(−γ_E) C_2/c is at most (7/48)P: only even k occur, with 6|k, and the factor at 2 is 7/12, while the factor at 3 is 1/4.
+
+For the union of both complete reduced candidate banks through any FIXED finite index cutoff, the sum of the reciprocal-base-order limsup bounds is thus at most
+
+    [2 exp(−γ_E) C_2/c] (2/3)P
+       < [2·0.57·0.665·(2/3)·1.151]/c
+       < 0.59/c.
+
+For the broader variant, use instead the even-k portion of the plus-sign powerful odd-part drop family in §6. Its local factor at 2 was 17/12, hence its numerical multiplier is (17/48)P', with P' as in §6.2. The minus-sign reduced multiplier stays (25/48)P. Combining gives the upper bound
+
+    [2 exp(−γ_E) C_2/c] [(17/48)P' + (25/48)P]
+       < [2·0.57·0.665/c] [(17/48)·1.352 + (25/48)·1.151]
+       < 0.82/c.
+
+Choose one growing cutoff K(N) for the union by the same fixed finite bank diagonalization: for each fixed K, both candidate banks have the proved strict weighted limsup gap, with their exact valuation and compatibility hypotheses eventually valid. A common threshold for the finite union suffices. No field-uniform distribution at growing K is asserted. For the broader variant also guarantee T≥ℓ^(v_ℓ(h)+1) for every factor ℓ of the fixed finite h-box before increasing the threshold index.
+
+Both actual banks act on the SAME rough multiplier interval m≤M. Each of their compatible tame phases is a unique residue class modulo its T-rough target order τ (equal to d in the reduced case), because its small order-drop part h is absorbed by H. At τ≤Q_* the relative inclusion-exclusion rounding is o(1), as in §§5–6. Therefore the sum of their actual coverages is at most (0.59/c+o(1))R, or (0.82/c+o(1))R in the broader variant, where R=Mρ_T. This uses only a union upper bound, not independence of the two signs.
+
+For first lifts, the deterministic small-prime freezing argument applies simultaneously because BOTH reference values 7 and 1 are squarefree. The two fixed signed rational targets b_± each give a convergent first-lift main summed by 1/(pφ(τ)), so the combined first-lift short-period and optional finite-bank coverage is o(R). Finally retain squarefree m, losing o(R), and if desired its Y-smooth fraction at least 1−log(1/β)−o(1). Subtracting the bounded union coverage yields the asserted positive fraction in either variant under its stated parameter conditions.
+
+This is a simultaneous genuine prime-contact restriction for the two fixed signs, even at arbitrary positive contact valuation. It still leaves high-index or long target-order contacts, and native squares outside the counted classes. It does not assert that either resulting integer is squarefree, much less both at once.
