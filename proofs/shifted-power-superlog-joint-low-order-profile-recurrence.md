@@ -30,7 +30,7 @@ The key new step versus full lcm pinning is the O(R^{3/2}) logarithmic joint ban
 In fact the theorem holds with the stronger uniform bounds
 
     R ≤ c (log X)^{4/3}(log log X)^{2/3},
-    number of retained rows ≥ X exp(−C R^{3/4}/√log R).
+    number of retained rows ≥ X exp(−C R^{3/4}/(log R)^{3/2}).
 
 Keep the joint-bank bound in §1, but take B=√R instead of R^{3/4}. Since a large prime factor r is strictly greater than B, a d≤R still has at most one such prime, to depth one. Pin all small prime-power coordinates to m0, including the fixed M and reference-depth moduli as before. Now log N ≪ √R by the Chebyshev prime-count bound π(B) log R ≪ B. No congested large prime need be pinned, as follows.
 
@@ -44,4 +44,4 @@ The old overall count K=Σu_r≪R^{3/2}/log R remains valid from §1. Split the 
 
     μ ≪ R^{3/4}/(log R)^{3/2}.
 
-Take the same odd Bonferroni cutoff J=O(1+μ) as in §3; its rounding error is bounded by exp(O((1+μ)log R))=exp(O(R^{3/4}/√log R)). The progression cost √R and the sieve-density loss 2μ are both smaller than R^{3/4}/√log R. Choosing c sufficiently small in the strengthened range makes the error negligible compared with the retained main term, exactly as in §3, since the monotone function R^{3/4}/√log R is O(c^{3/4} log X) at the upper endpoint. This establishes the claimed improvement. In particular one obtains X^{1−o(1)} simultaneous exact-profile rows whenever R^{3/4}/√log R=o(log X), with contact-prime heights unrestricted. The cutoff is on multiplicative order, not on p; the high-order square owners remain uncontrolled.
+Take the same odd Bonferroni cutoff J=O(1+μ) as in §3; its rounding error is bounded by exp(O((1+μ)log R))=exp(O(R^{3/4}/√log R)). The progression cost √R and the sieve-density loss 2μ are both O(R^{3/4}/(log R)^{3/2}), so the main term is at least X exp(−C R^{3/4}/(log R)^{3/2}). Choosing c sufficiently small in the strengthened range makes the error negligible compared with the retained main term, exactly as in §3, since the monotone function R^{3/4}/√log R is O(c^{3/4} log X) at the upper endpoint. This establishes the claimed improvement. In particular one obtains X^{1−o(1)} simultaneous exact-profile rows uniformly throughout the strengthened range (even at its upper endpoint, the main-term density loss is exp(−O(log X/log log X))), with contact-prime heights unrestricted. The cutoff is on multiplicative order, not on p; the high-order square owners remain uncontrolled.
