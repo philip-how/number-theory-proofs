@@ -309,3 +309,121 @@ Because 3c/2<1, this is o(L), so H≤N^θ eventually for every fixed θ>0. All t
     limsup Σ_{T<τ≤Y} g(τ)/(τ log τ) ≤ exp(−γ_E)/c,
 
 with all expected retained rough-drop mass at most H_b exp(−γ_E)/(4c)+o(1). By c>c_b this is strictly below 1−log 2. Choose a fixed β<1/2 close enough to 1/2 for the smooth-row proportion 1−log(1/β) to exceed that mass bound, and θ>0 with 2β<1−θ and sufficiently small for the chosen finite ordinary bank. The proof of §§5.4–5.5 uses only fixed exponents and T=o(L), so the same positive proportion of the rough rows survives both enlarged banks. Finally R∼(N/H) exp(−γ_E)/log T gives (10). The extra first-lift bank with τ≤Y is included exactly as in §5, and other ordinary banks must obey the same cardinality bound; no claim is made for arbitrary high ordinary or native smooth-drop singleton contacts.
+
+
+## 7. Smooth-target-factor weighting: an additional screen inside the smooth order-drop branch
+
+Under the same small-height condition (6), the unrestricted rough-drop bank screen can remove many more genuine owners whose drops are already τ-smooth. We make the following stronger retained-part restriction. It is still an arithmetic upper on a specified finite owner bank, not a full smooth-drop or squarefree-infinitude theorem.
+
+Take fixed c with c_b<c<2/3 as in §6, and a fixed real η with
+
+    0≤η<1,        c(2−η)<1.
+
+In particular η may be zero if c<1/2. Let f(ν)>0, ν=1,2,..., be any fixed function satisfying
+
+    f(ν)≥1 and Σ_{ν≥1}1/f(ν)<∞;
+
+for example f(ν)=(ν+1)[log(ν+2)]^(1+ξ) with fixed ξ>0. For a T-smooth positive integer u define
+
+    Ψ(u) = rad(u)^η ∏_{ℓ^ν||u} f(ν),     Ψ(1)=1,
+    B(u)=min(u,Ψ(u)).
+
+Use L=log N, T=floor(L^c), Y=N^β with β<1/2 sufficiently close to 1/2 as in §6 (chosen so 1−log(1/β)>H_b exp(−γ_E)/(4c)). For each actual native p write its target order uniquely as
+
+    τ_p = u_p v_p,     u_p=(τ_p)_{≤T},   gcd(v_p,P_T)=1.
+
+Then one can choose the adaptive smooth rough-multiplier slice with at least
+
+    ≫ N exp(−C L^κ) / log log N,      κ=max(3c/2,c(2−η))<1,           (11)
+
+genuine rows, such that every native square owner of those rows with τ_p≤Y satisfies BOTH τ_p>T and
+
+    (h_p)_{>T} ≤ v_p B(u_p).                                       (12)
+
+The entire rough-drop class remains excluded at all repeated layers when the first-lift τ≤Y bank is included. In particular (12) is an extra condition on the actual smooth-drop native plateau branch, including owners whose drop contains no prime greater than its target order. The same finite ordinary or first-lift banks as in §§5–6, with size O(N^(1−θ−δ)) for fixed sufficiently small θ>0 and δ>0, can be simultaneously excluded. Thus the high ordinary/first-lift strict-singleton conclusion is unchanged. All definitions of h_{>T} and T-smoothness are by ordinary prime factors, not by divisibility of h into τ.
+
+For a concrete +3 choice one may take c=0.51, η=0.06, β sufficiently close to 1/2. Then c>c_b≈0.5025, c(2−η)=0.9894<1, and κ=0.9894. This costs a larger subpower exponent than the pure rough-drop refinement in §6, in exchange for excluding a wider bank. For example if τ_p=ℓ^ν is fully T-smooth and ≤Y, the retained rough drop is at most min(ℓ^ν,ℓ^η f(ν)); whenever this bound is below T the retained rough drop must be exactly 1 (every nontrivial T-rough integer is >T). More generally (12) substantially lowers the old retained-part bound τ_p whenever its T-smooth divisor u_p is large and Ψ(u_p)≪u_p.
+
+### Proof: altered valuation choice count with the same genuine phase exclusions
+
+In the valuation-only anchor of §5.1 retain the same set of forbidden valuation labels U_ℓ for actual native τ_p≤T, and the same H_base=lcm(1,...,T). At each prime ℓ≤T instead use a common integer
+
+    J_ℓ=J=ceil(T^(1−η))
+
+of admissible valuation levels, choosing independently uniformly among the first J levels not in U_ℓ and above its base valuation. All low-target exclusions are unchanged. The earlier log-label-skip estimate gives the uniform budget
+
+    log H≪ T + T^(3/2)/sqrt(logT) + J T
+          ≪ L^κ.
+
+Thus H=N^o(1) with the stated quantitative upper and all prime factors ≤T. Set M=floor((N−n0)/H), use rough m coprime to P_T, and set t=Hm. The same exact rough count is R=(1+o(1))Mρ_T, ρ_T∼e^(−γ_E)/logT, with error E_T=2^(π(T))=exp(o(L)). The first-lift main tail remains o(1) as in §5.2, because all conditional phase facts are unchanged and the selected-factor correction now is
+
+    g_ℓ=1/[J(1−1/ℓ)]≤2/J≤1
+
+for large T. For any compatible native p the expected relative main is still at most
+
+    g(u_p)/[τ_p(h_p)_{>T}],     g(u)=∏_{ℓ|u}g_ℓ,
+
+where u_p is its T-smooth target part. Here primes outside the anchor retain their exact full order valuations, including all overlapping h and τ factors. There are no unit-CRT or growing-modulus assumptions beyond the earlier rough-count formula.
+
+Two positive Euler products now give
+
+    Σ_{u T-smooth} g(u)/u
+       =∏_{ℓ≤T}(1+g_ℓ/(ℓ−1))=1+o(1),
+
+    Σ_{u T-smooth} g(u)/Ψ(u)
+       =∏_{ℓ≤T}(1+(g_ℓ/ℓ^η) Σ_{ν≥1}1/f(ν))=1+o(1).
+
+For the first, Σ g_ℓ/(ℓ−1)≪loglog T/J=o(1). For the second, by Chebyshev and partial summation for fixed 0≤η<1,
+
+    Σ_{ℓ≤T}g_ℓ/ℓ^η ≪ T^(1−η)/(J log T)=O(1/log T)=o(1).
+
+Thus summing over u>1, and using 1/min(u,Ψ)≤1/u+1/Ψ, gives the key estimate
+
+    Σ_{u>1, T-smooth} g(u)/B(u)=o(1).                              (13)
+
+These sums are unrestricted even in the exponents of their prime factors. The log cost of the increased valuation bank is what makes the new arithmetic weight possible.
+
+### Proof: count the entire enlarged native bank, with the old leading constant
+
+Count every actual native p with T<τ_p≤Y and
+
+    (h_p)_{>T}>v_p B(u_p),
+
+regardless of actual period or global prime height. Denote this entire finite bank by C(N). The familiar target-order inventory gives #C(N)≪Y²/logY. At exact τ we have p²|Φ_τ(A,B), and p≥τ+1; thus the count of all such native p at that order is O_b(τ/logτ). By the phase bound and the defining inequality of C(N), the expected relative main summed over the u_p>1 part is at most
+
+    O_b( Σ_{u>1, uv∈(T,Y], v T-rough}
+               g(u) / [ B(u) v log(uv) ] ).
+
+For v=1 use log(uv)≥log T. For v>1, replace log(uv) by log v and bound the weighted reciprocal sum over T-rough v≤Y by O(1); this is exactly the rough harmonic estimate of §5.3, now with log T∼c log L. By (13) both parts are o(1). The upper count O_b(τ/logτ) was sufficient here; no sharp lower estimate on log p besides logτ is used.
+
+For u=1 the enlarged-bank condition reduces to (h_p)_{>T}>τ_p, precisely the u=1 part of the earlier bank. Thus p≥d_p+1>τ_p² and the sharper exact-order count is
+
+    [H_b φ(τ_p)+O_b(1)]/(4 log τ_p).
+
+Its total expected relative main is ≤(H_b/4) Σ_{T<v≤Y, v T-rough}1/(v log v)+o(1), and the same fundamental-lemma rough harmonic estimate gives limsup ≤H_b exp(−γ_E)/(4c). This remains the old constant of §6, with no increase from the much larger u>1 bank. Thus
+
+    limsup E[relative main of C(N)] ≤ H_b exp(−γ_E)/(4c).
+
+As before the target-order endpoint Y is harmless. Any native rough-drop owner on a smooth row has τ>T and τ<Y, while (h_p)_{>T}≥(h_p)_{>τ_p}>τ_p=u_p v_p≥B(u_p)v_p. It is therefore in C(N), and the enlarged bank removes all of it. (The case τ≤T was already forbidden by the exact valuation labels.)
+
+The actual counting rounding of C(N) is O(E_T Y²/logY)=o(R) because 2β<1 and H=N^o(1). Other selected ordinary or first-lift banks still fit the fixed exponent-count margin. Conditional expectation over the first-lift o(1)-main event and the uniform rough/smooth squarefree row count in §§5.4–5.5 give the same positive surviving fraction by the strict constant gap. The quantitative budget log H≪L^κ gives (11). Every native owner T<τ≤Y violating (12) was counted in C(N), and low τ≤T were forbidden. If all first lifts with τ≤Y are included (same O(Y²/logY) bank), then an actual surviving first-lift owner has τ>Y and h|t Y-smooth, so no rough drop there either. This proves all assertions.
+
+### An optional fully eliminated smooth-target box at smaller support
+
+The same altered valuation screen supplies a simple complete native-target-family exclusion even without condition (6), separate from the large-bank constant comparison. Fix any 0<c<2/3 and 0≤η<1 with c(2−η)<1, set T=L^c and J=ceil(T^(1−η)) as above, and choose nonnegative integer bounds E_ℓ=E_ℓ(N) at primes ℓ≤T satisfying
+
+    Σ_{ℓ≤T} E_ℓ=o(J).
+
+Screen every actual native owner whose target order lies in the finite box
+
+    τ = ∏_{ℓ≤T}ℓ^ν_ℓ,    0≤ν_ℓ≤E_ℓ.
+
+For τ≤T the existing valuation forbiddance suffices. For the others in this box the unconditional exact-order count O_b(τ/logτ) and expected main ≤g(τ)/(τ h_{>T})≤g(τ)/τ give total expected relative main at most
+
+    O_b(1/logT) · (∏_{ℓ≤T}(1+E_ℓ g_ℓ)−1)=o(1),
+
+because g_ℓ≤2/J and Σ E_ℓ=o(J). Every target order in the box has logτ≤(logT)Σ E_ℓ=o(J logT)=o(L). Therefore their entire target-order inventory has N^o(1) distinct primes (use the numerator product for all τ up to exp(o(L))), and actual rounding E_T N^o(1)=o(R). All first-lift banks of the stated finite exponent-count size can still be excluded in the same anchor, by the unchanged main bound. Choosing an anchor with small main totals and retaining smooth/squarefree rough multipliers as in §5 gives many actual rows avoiding this WHOLE target-order box, regardless of the size or shape of their order drops. No assumption at all on H_b is needed for this separate box assertion, since both selected bank densities tend to zero.
+
+For instance take a fixed 0<λ<1−η and prime support ≤T^λ, choose a common max exponent E=floor(T^μ) where λ+μ<1−η, and set E_ℓ=0 at other primes. Then Σ E_ℓ≪T^(λ+μ)/log T=o(J), and every native owner with such a smooth bounded-power target order is avoided. This is a finite box of true target orders with a growing exponent allowance, not merely a finite-prime-family or fixed-order exclusion. It removes neither arbitrary T-smooth orders outside the box nor arbitrary target orders with large prime factors.
+
+All results in this section are actual-row restrictions for one fixed shift. Native smooth order drops not in the eliminated banks and high ordinary singleton owners remain uncontrolled.
