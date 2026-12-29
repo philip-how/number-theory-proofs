@@ -2,7 +2,7 @@
 
 *AI-assisted research note, 29 December 2026. This gives an unconditional uniform empirical/profinite transfer at a growing true-period cutoff. Its positive-survivor and strict-period applications additionally assume positive Haar measure of the full formal squarefree set; that assumption is not established here for a general fixed shift. Arbitrary mixed native high-period/first-hit owners remain open.*
 
-*These elementary universal cutoffs are not claimed optimal: a companion DNF bounded-independence argument gives a stronger unrestricted subexponential true-period transfer. The present note retains its elementary proofs, intrinsic one-coordinate superlinear clearance, and the sparse mixed-residual/actual target-rank comparisons, which are complementary.*
+*These elementary universal cutoffs are not claimed optimal: a [companion DNF bounded-independence argument](congruence-sieve-subexponential-DNF-transfer.md) gives a stronger unrestricted subexponential true-period transfer. The present note retains its elementary proofs, intrinsic one-coordinate superlinear clearance, and the sparse mixed-residual/actual target-rank comparisons, which are complementary.*
 
 ## 1. Uniform approximation of a periodic Boolean union
 
