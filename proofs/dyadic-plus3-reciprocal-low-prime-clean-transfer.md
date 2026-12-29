@@ -168,3 +168,15 @@ Choose c₁,c₂>0 small enough, depending on the fixed M*,z and bases, that thi
 Subtracting both low- and high-period removals from (7) leaves ≥X V(z)/(4 φ(M*)log X) primes, yielding c₃>0 and (6). Finally every noncommon-Wieferich prime either is base-b ordinary (treated by the period argument or finite wild sieve) or is base-b Wieferich and base-a ordinary (cannot make a reciprocal square by (5)). This establishes the claimed linear-height and square-root-order ordinary screen with positive relative prime frequency.
 
 This argument uses only PNT in fixed progressions, Brun–Titchmarsh, Mertens, Chebyshev, and exact local period facts. The small fixed z is deliberately chosen before X grows. Sifting all q≤X^δ by their wild digits alone would unnecessarily lose another log X in the prime count and would not exploit the exact tame period in (8).
+
+## 8. Native rank height and strict first hits in the surviving prime rows
+
+On every prime t in the family of §7, any actual noncommon-Wieferich square owner q necessarily has b ordinary, and
+    q>c₁ X,    e_q=ord_q(−a)>c₂√X.
+Its actual tame contact b^t=-a modulo q implies e_q=d'_q/gcd(d'_q,t), where d'_q=ord_q(b). Thus d'_q≥e_q and the full ordinary square period qd'_q>c₁c₂ X^(3/2)>2X for all large X. In particular the t in [X,2X] is the strict first positive square hit for its q in that prefix, and the same q cannot own any other row in [1,2X].
+
+If this owner is native to t, namely t|d'_q, primality of t forces d'_q=t e_q and hence
+    q−1≥d'_q=t e_q>c₂ t√X≥(c₂/√2)t^(3/2).
+This improves the linear height cutoff specifically for native repeated ordinary primes in the actual retained prime rows. It imposes no upper bound on their heights or ranks.
+
+If the fixed common-Wieferich bank is fully protected and every reciprocal row in the surviving set is nonsquarefree, there must therefore be at least c₃ X/log X distinct, genuinely occurring noncommon-Wieferich square owner primes across that set, all with the stated height and target-order lower bounds. One can select an owner for each such row, with no collisions by the strict first-hit result. The same argument applies to any nonsquarefree subcollection, with its cardinality replacing c₃ X/log X. This is a necessary actual-owner supply, not a contradiction: those primes can be arbitrarily large, and the possible high first hits are the main remaining gap.
