@@ -286,3 +286,69 @@ In the special ordinary (not growing-profile) case \(L_1(t)=t-1,L_2(t)=t+1\), th
     d/gcd(d,t^4−1) ≤ N^kappa,
 
 on a positive fraction of ordinary rows for \(\kappa<1/2\), \(B+\nu+\sigma<1/2\); and on a positive fraction of the dense-profile rows for \(\kappa<\exp(-1/2)-1/2\) with the same logarithmic budget. In particular we need neither the exact negative reciprocal phase nor a prescribed macroscopic part of the actual order in \(\Phi_4(t)\). At native contacts these conditions and deductions hold in the actual lifted cyclic subgroup. Again the full bounded cycle is itself a specific actual phase condition, not an automatic consequence of reducedness.
+
+## 8. Macroscopic split-phase support: include or omit the large linear primes
+
+The previous split-defect bounds can be substantially strengthened for actual near-long and moderately superlinear base orders by using the large prime factors in the opposite direction. Keep the two fixed linear forms of §1, and let \(q_i>N^\theta\) be their distinct large prime factors on the same favorable rows constructed there (or in §2 or §3).
+
+Suppose only that an actual contact has base order \(N^\beta\le d\le N^\Lambda\), with \(0<\beta\le1\), and assume
+\[
+ \theta>\Lambda-\beta/2.
+\]
+If \(q_i\mid d\) for even one of these two primes, then the fixed rational \(g_i=a^{A_i}b^{B_i}\), whose absolute value is different from one, has actual order
+\[
+ \operatorname{ord}_p(g_i)=d/\gcd(d,L_i(t))
+       \le d/q_i\le N^{\Lambda-\theta}.
+\]
+The numerator-product inventory used in §1 now bounds the number of possible primes \(p\ge N^\beta\) by \(O(N^{2(\Lambda-\theta)}/\log N)\) when \(\Lambda\ge\theta\); otherwise inclusion is already impossible. Each prime has at most \(N^{1-\beta}+1\) actual rows. Thus the set of rows having any such inclusion has cardinality
+\[
+ O(N^{1-\beta+2(\Lambda-\theta)}/\log N)=o(N)
+\]
+with a strict polynomial saving. It is also negligible on the dense profile of §3. The estimate requires no polynomial-phase or defect condition and is uniform in the choices of the actual prime, order, and residue index.
+
+Remove these exceptional rows. On every remaining favorable row, for EVERY actual contact in this order range, neither \(q_1\) nor \(q_2\) divides \(d\). Consequently its actual split-phase supported component is bounded:
+\[
+ \gcd(d,L_1(t)L_2(t))
+     \mid L_1(t)L_2(t)/(q_1q_2),\qquad
+ \gcd(d,L_1(t)L_2(t))\ll N^{2(1-\theta)}.             \tag{20}
+\]
+Here divisibility can be interpreted using absolute values; both removed primes are distinct and do not divide the actual order. This directly controls the size of the actual polynomial-supported part without assuming any defect bound.
+
+For example, suppose the actual split- or global-phase defect is \(u=d/\gcd(d,L_1(t)L_2(t))\). If \(u\le N^\kappa\) and
+\[
+ 2(1-\theta)+\kappa<\beta,\qquad
+ \Lambda-\beta/2<\theta ,
+\]
+then (20) contradicts \(d=u\gcd(d,L_1L_2)\ge N^\beta\).
+
+**Consequences.**
+
+1. For actual near-long periods \(N L^{-\sigma}\le d\le N L^B\) with fixed \(B,\sigma\), the same proof works whenever \(\theta>1/2\): the ratio-order inventory is \(N^{2(1-\theta)+o(1)}\) and the multiplicity is only \(O(L^\sigma+1)\). Taking \(\theta\) arbitrarily close to \(\exp(-1/2)\) in §1 or §3, the permissible actual split-defect bound now becomes \(u\le N^\kappa\) for any fixed \(\kappa<2\exp(-1/2)-1\), improving the dense-profile defect threshold \(\exp(-1/2)-1/2\) in §4. The order-support estimate (20) itself holds on the same positive fraction of rows, without any defect assumption.
+2. In the involutive case \(L_1=t-1,L_2=t+1\), the ordinary positive-proportion Teräväinen input from §2 permits any fixed \(\theta<1\). Thus for any fixed \(\epsilon>0\) and \(0<\alpha<1/2\), there are at least \(cN\) ordinary rows \(c'N<t\le N\), for fixed positive constants \(c,c'\), on which every actual contact with \(N\le d\le N^{1+\alpha}\) satisfies \(\gcd(d,t^2-1)\le N^\epsilon\). Choose \(\theta\) close enough to one that both \(\theta>1/2+\alpha\) and \(2(1-\theta)<\epsilon\); fixed constants are absorbed in the strict exponent margin. Equivalently, for every fixed \(\kappa<1\) this entire order sector has no actual same-index reciprocal mismatch order \(u=\operatorname{ord}_p(b^t/a)\le N^\kappa\), on a suitable ordinary positive fraction of rows. This allows a mismatch as large as essentially the full scale of the true singleton threshold while imposing NO index or prime-height bound. It trades the upper endpoint of §4 (which approached \(N^2\)) for the much larger permitted mismatch at near-long and moderately superlinear orders. The same facts hold for the lifted native subgroup. No simultaneous growing-progression version of Teräväinen is claimed.
+3. The mixed two-linear/nonlinear full-phase result of §7.2 improves correspondingly. If \(s_C=\gcd(d,C(t))<N^\eta\) and the full defect \(e\le N^\kappa\), the split defect is at most \(e s_C\le N^{\kappa+\eta}\). Use the near-long result of item 1 or item 2 in this branch; the macroscopic branch still uses §5.1 and the same strict density-zero estimate \(B+\nu+\sigma<1-\delta_C\). Hence the full fourth-cycle sector \(d/\gcd(d,t^4-1)\le N^\kappa\) admits \(\kappa<1\) on ordinary positive-proportion rows and \(\kappa<2\exp(-1/2)-1\) on the same dense-profile rows, whenever \(B+\nu+\sigma<1/2\). Likewise the general two-affine-form mixed sector uses the latter defect threshold, with \(C\)'s corresponding root-support density budget.
+
+The other high-order contacts need not have a macroscopic split-phase supported component. Neither this direct component bound nor its consequences prove fixed-shift squarefree infinitude.
+
+**Single-linear factor variant.** The inclusion argument also works for a single fixed affine form \(A(t)\). For any fixed \(1/2<\theta<1\), the Mertens residue-class count in §1 (or its dense-profile version §3) supplies a proportion \(\log(1/\theta)+o(1)>0\) of ordinary rows with a prime \(q>N^\theta\) dividing \(A(t)\), and a positive fraction of the SAME dense-profile rows by taking their Bonferroni tolerance sufficiently small. No intersection of different large-prime events is needed. For near-long orders, the inclusion \(q\mid d\) is negligible by the same numerator-product argument. Thus on the resulting positive fraction of rows every actual near-long contact has \(\gcd(d,A(t))\ll N^{1-\theta}\).
+
+Apply this with the mixed linear/nonlinear setup of §7.1 and any fixed global defect exponent \(0\le\kappa<1\). Choose \(\theta>\max(1/2,\kappa)\). Since \(d\mid e\,\gcd(d,A(t)C(t))\) and \(\gcd(d,A C)\mid\gcd(d,A)\gcd(d,C)\) (by valuations), an actual contact with \(e\le N^\kappa\) and \(d\ge N L^{-\sigma}\) must have
+\[
+ \gcd(d,C(t))\ge d/[e\,\gcd(d,A(t))]
+      \gg N^{\theta-\kappa} L^{-\sigma}.
+\]
+It therefore has a macroscopic nonlinear component, and §5.1 counts away all such near-long contacts, with strict density-zero cost, if \(B+\nu+\sigma<1-\delta_C\). This gives a positive fraction of ordinary rows or of the SAME dense-profile rows avoiding the full odd prime-cycle defect sector for any \(\kappa<1\), including \(1/2\le\kappa<1\). The previous §7.1 remains stronger in its density conclusion when \(\kappa<1/2\): almost all rows in place of the present positive fraction.
+
+**A direct reduction of arbitrary nonreduced contacts.** In this single-linear argument take \(A(t)=t\), so the fixed ratio is simply \(b\), and the supported component is the actual drop \(h=\gcd(d,t)\). For any fixed \(0<\alpha<1/2\) and \(\epsilon>0\), choose \(\theta>\max(1/2+\alpha,1-\epsilon)\) with \(\theta<1\). On a positive fraction of ordinary rows, or of the SAME dense-profile rows, with a prime \(q>N^\theta\) dividing \(t\), any actual contact with \(N\le d\le N^{1+\alpha}\) and \(q\mid d\) has target order \(\operatorname{ord}_p(b)=d/h\le N^{1+\alpha-\theta}\). Its candidate bank is negligible by the fixed-target numerator product, exactly as in the proof of (20) with \(\beta=1\) and \(\Lambda=1+\alpha\). After its removal, every such actual contact has \(h\mid t/q<N^{1-\theta}<N^\epsilon\). The near-long lower bound \(d\ge N L^{-\sigma}\) also works, since it only introduces a polylogarithmic multiplicity. This is an unconditional restriction on the actual drop of ALL contacts in the stated order range on these rows, without assuming any algebraic phase polynomial.
+
+There is also a quantitative subpower version. Fix \(0<\zeta<1\), and let \(H=\exp(L^\zeta)\). For sufficiently large \(N\), count rows with a prime \(q>N/H\) dividing \(t\) on \(N/2<t\le N\). The events for distinct such primes are disjoint, and the ordinary row count, by residue classes and the fixed-field effective Mertens estimate for rational primes, is
+\[
+ (N/2)\sum_{N/H<q\le N,\ q\ {\rm prime}}1/q+O(N/L)
+   \sim (N/2)L^{\zeta-1}.
+\]
+Indeed \(\log\log N-\log\log(N/H)=-\log(1-L^{\zeta-1})\sim L^{\zeta-1}\), and the classical prime number theorem error after partial summation is negligible on this interval. On the dense profile of §3 the analogous lower count is \(\gg M L^{\zeta-1}\) by Bonferroni rounding: each such \(q\) is coprime to the pin and all good sieve primes; choose the profile's small constant so that its additive error \(E\le L^\delta\) for some fixed \(\delta<\zeta/2\). The total rounding error is then \(O(N E/L)=o(M L^{\zeta-1})\) since \(M=N L^{-o(1)}\); disjointness again justifies summing the individual residue classes. The positive-relative main factor follows by choosing fixed Bonferroni tolerance less than \(1/2\), as in §3.
+
+If such a large prime \(q\) divides an actual base order \(N L^{-\sigma}\le d\le N^{1+\alpha}\), \(0<\alpha<1/2\), the target order is at most \(d/q\le N^\alpha H=N^{\alpha+o(1)}\). The fixed-target numerator inventory and the actual row multiplicity therefore give only \(N^{2\alpha+o(1)}\) affected rows, negligible even compared with \(M L^{\zeta-1}\). On the remaining \(\gg N L^{\zeta-1}\) ordinary rows, or \(\gg M L^{\zeta-1}\) dense-profile rows, every actual contact in this order range thus satisfies
+\[
+             h=\gcd(d,t)\le H=\exp(L^\zeta).
+\]
+The lifted native contacts obey the same bound. The subpower-support conclusion and ordinary/dense row counts are unconditional. In the shrinking-fraction variant we may only delete additional exceptional banks of size \(o(M L^{\zeta-1})\) (not arbitrary earlier \(o(M)\) banks). These conclusions do not themselves exclude small nontrivial \(h\), or the reduced \(h=1\) branch.
