@@ -130,3 +130,41 @@ Keep the congruence n≡n_* modulo lcm(L_0,d,4), but drop the extra auxiliary mo
 In all three cases the new class refines the OLD class, freezes the actual selected depth and the character, and is reduced. Previously secured primes, characters, and any private-factor exclusions therefore persist. Iterate as in §2. The inverse prime class still gives the exact same depths by the binomial argument, now also at every downshifted prime. Any h≥3 gives a repeated prime cube at every sufficiently large prime index in these two classes; if one family is assumed eventually cube-free on prime indices then the second alternative is impossible. If common Wieferich primes are finite, exclude them at the start.
 
 Equivalently, without either hypothesis, for each pair one obtains the unconditional alternative of arbitrarily large simultaneous exact-one banks, or arbitrarily large simultaneous banks of common Wieferich primes at odd exact depth at least three. To see this, construct banks of size 2j with (5) for every j. At least j members of each belong to one alternative, and if one type has a finite uniform upper size, the other has arbitrarily large size. The latter alternative gives actual cubes in both reciprocal families along reduced prime-index progressions. The former does not assert that the other factors of a row are squarefree.
+
+## 7. Either sign of the shift
+
+All the bank, reciprocal-depth, private-factor and valuation-one/common-native conclusions extend to either sign ε∈{−1,+1}. For a≥2, c≥1, let
+
+    F_n=a^n+ε c,
+    C=∏_{p|a}p^{v_p(c)},
+    B=(a+ε c)(ac+ε)C.
+
+Assume B≠0 and B is not a square in Q; negative B is automatically allowed. Only sufficiently large positive indices are used, so F_n is positive even for the minus sign. If a=2 and c=u² with integer u>1, the minus-sign B is negative and the plus-sign nonsquare case was established in §4. Thus all nontrivial positive square dyadic shifts work in both signs.
+
+For precision take χ_T to denote the quadratic Dirichlet character of a nonzero signed integer T's square class, of conductor dividing 4|T| and parity χ_T(−1)=sgn(T); at odd primes q not dividing T its value is (T/q). Initial reduced classes r_0 mod L_0 with 4|B| dividing L_0 and χ_B(r_0)=−1 exist since χ_B is nonprincipal.
+
+The only change to §1 is the signed character calculation. Choose k≡−r_0 mod L_0 prime and large as before (avoid the prime factors of aB, understood in absolute value), and put D=a^k c+ε>0. Then D≡ac+ε mod k is nonzero mod k, and D is coprime to a. Retain the full p-part of D in D_0 exactly when k∤ord_p(a), including the factor at 2 when present, just as before. Omitted primes are 1 mod k, so (D_0/k)=(ac+ε/k). Stabilize the pool primes and D_0 using their lifted periods, and include the positive modulus 4|a+ε c| C D_0 instead of 4(a+c) C D_0. The new class n≡−k modulo the enlarged lcm is reduced by the same coprimality proof. The exact valuations follow from
+
+    a^n+ε c ≡ ε a^(−k)D mod p^{v_p(D)+1}
+
+at each stabilized prime not dividing a. Thus Q_n=F_n/(C D_0) is a positive integer with no pool prime factors. At sufficiently large prime n its residue mod n is (a+ε c)/(C D_0).
+
+Put T=(a+ε c) C D_0, signed. Since ac+ε>0, sgn(T)=sgn(B). Reciprocity by the Dirichlet character and the congruence classes gives
+
+    (Q_n/n)=χ_T(n)=χ_T(−k)
+            =sgn(T) (T/k)
+            =sgn(B) χ_B(k)
+            =sgn(B)^2 χ_B(r_0)
+            =−1.
+
+Here (T/k)=χ_B(k) by the retained-part character calculation for D_0, and χ_B(k)=χ_B(−r_0)=sgn(B)χ_B(r_0). Thus the sign cancels even when the character is odd. The actual new odd-depth nonresidue prime p again has gcd(n,p(p−1))=1. All reduced-class refinements of §2 and the private-factor construction of §3 now proceed without change.
+
+For the signed reciprocal sequence c^m+ε a, an exact positive depth h at p in F_n gives c=−ε a^n+b p^h with p∤b. At the inverse reduced prime exponent m as before, m is odd and nm≡1 mod ord_{p^{h+1}}(a), so
+
+    c^m+ε a ≡ m(−ε a^n)^{m−1} b p^h mod p^{h+1}.
+
+The coefficient is a unit, giving the same exact depth. The nonresidue condition is retained by inversion in the quadratic character of p. The common-native/valuation-one refinement of §6 uses the identical tame and lifted periods (target −εc); when p is native and h≥3, c≡−ε a^n mod p² implies p²|c^{p−1}−1. Thus (5) and its consequences hold for either sign. For finite mixed-sign menus the same character-image criterion of §5 works with signed square classes and common modulus divisible by all 4|B_t|; every step preserves the original common character class. The only difference is the sign cancellation just proved.
+
+These extensions concern exact odd-depth factors under the stated signed nonsquare hypothesis. They make no claim that every prime-index row is squarefree, or that any selected odd depth is necessarily at least three.
+
+In particular the two dyadic signs for a common c=u², u>1, can be included together in one compatible menu: the plus-sign B is positive nonsquare, the minus-sign B is negative, and their product is negative, so neither individual class nor their product is square. These give simultaneous odd-depth banks for 2^n+c and 2^n−c on the same reduced prime-index progression, and for their reciprocal sequences on its inverse progression. Every selected prime is odd and coprime to 2c, so each is absent from the opposite-sign dyadic value at the same index (their difference is 2c). The analogous opposite-sign absence holds in the reciprocals, whose difference is 4.
