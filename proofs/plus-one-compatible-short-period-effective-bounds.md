@@ -93,3 +93,17 @@ For least period three, let k=a_1, A=Q_1=Q_2, r=2a0-kA. As above r>=1 (otherwise
 The polynomial identity X^2+1=(a0^2+A)p^2 follows since A p-2a0 k-1=A-rk-1=0. Therefore p|X' and gcd(p,X)=1 identically. The family has bounded degree, heights polynomial in r, and at least two distinct roots by the same argument as §3. Section 4 directly gives log k << (r+2)^C and log X << log(k+r+2) << (r+2)^C, hence r >> (log X)^c. Since X>=r p^2/2, we obtain effective constants C,c>0 with p<=C X^(1/2)/(log X)^c (after adjusting the exponent).
 
 If n=2^s q for a fixed integer s>=1 and odd prime q, X=2^(n/2)=U^q with fixed U=2^(2^(s-1)). Suppose p is a native prime, in the sense q divides p-1 (e.g. ord_p(2)=2^(s+1)q). Then p=k^2+1 implies k=0 mod q, and the exact X formula modulo q gives r=2X=2U mod q, by Fermat's little theorem. For q>2U, either r=2U or r>=q+2U. The former gives only finitely many possible k by the same S-unit result, hence only finitely many q (X=U^q strictly increases). Uniformly for all sufficiently large q in this fixed-s native family, r>=q and therefore p<=sqrt(2X/q). This does not apply to inherited seed factors without q|(p-1), or to variable s without uniform threshold control.
+
+
+## 6. Further complete-quotient refinement: period nine
+
+For least period nine, the matching argument of §1 alone gives the height exponent (5/6). The complete-quotient products sharpen it to
+[
+pll X^{4/5}.
+]
+To see this, put (a=Q_1,b=Q_2,c=Q_3,d=Q_4) and (y=lfloorsqrt Rfloor). As before (P_2
+e y), so (ab=R-P_2^2ge 2y-1ge y). If (P_4
+e y), then (cd=R-P_4^2ge y) and (abcdge y^2). Otherwise (P_4=y), so (cd=R-y^2=a). The absence of equal consecutive interior complete numerators in a least odd period implies (P_3,P_5
+e y). Hence (bcge y), and the midpoint symmetry (Q_4=Q_5) gives (d^2=R-P_5^2ge y). Substituting (a=cd) yields (ab=bcdge yd). Since (a=cdge d), we again obtain (abcd=(ab)age yd^2ge y^2). The four-digit half-continuant bound now gives (pll y^8/(abcd)^2ll y^4). Since (yple X), this proves the claimed absolute bound.
+
+See also [period seven](plus-one-compatible-period-seven-effective-bounds.md), which has an effective logarithmic improvement at exponent (3/4), and the [native period-five](plus-one-native-period-five-rank-gains.md) and [native period-seven](plus-one-native-period-seven-rank-gains.md) prime-rank refinements. These remain restrictions on short actual periods, not a bound for arbitrary large periods.
