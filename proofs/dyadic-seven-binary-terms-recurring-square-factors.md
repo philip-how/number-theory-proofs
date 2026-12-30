@@ -323,3 +323,16 @@ assert not B
 ```
 
 The initial stage tests 2,416,500 tuples; the largest later stage tests 10,629,366 tuples, streaming without storing them. The largest witness prime used is 13441. The empty final canonical set proves all integer exponent choices covered modulo the final common period. The exact principal-unit lift produces recurring square factors in each actual fixed shift, not merely a finite search over shifts. This restricted family result uses no deep prime-distribution theorem and gives no general squarefree-infinitude claim.
+
+
+## Why binary sparsity is a genuinely different family from a finite primitive-root cutoff
+
+The previous [deterministic ordinary-prime bank through 10^7](dyadic-eventual-squarefree-artin-bank.md) already tests every individual witness prime used in the present certificate, and its full CRT conditions imply the new result whenever the four-to-seven-term reduction is supplied. Its stated size, prime-count and mandatory primitive-root-product bounds, however, do not cover all sparse shifts. Here is an explicit comparison.
+
+Let M_1 be the product of all ordinary primitive-root-to-base-2 primes in that earlier bank. For such a prime p, the quadratic character of 2 is negative, so p is 3 or 5 modulo 8; its order p−1 has 2-part exactly 2 or 4. Let A be an odd common multiple of the odd parts of all orders in the first group, and B be twice an odd common multiple in the second. Then 2^A≡−1 modulo every prime in the first group, and 2^B≡−1 modulo every prime in the second. Thus the positive odd integer
+[
+ c=(1+2^A)(1+2^B)=1+2^A+2^B+2^{A+B}
+]
+is a four-term shift divisible by M_1, with no primitive-root contact anywhere in that mandatory bank.
+
+Moreover we may multiply A by any number of distinct odd primes r≥5, preserving its required odd multiples. For each such r, 2^r+1 divides 2^A+1; its valuation at 3 is exactly one by LTE and it has a prime q≠3. The order of 2 modulo q is exactly 2r (it divides 2r but not r, and order two would force q=3). The different r therefore supply different odd prime divisors. These four-term shifts can have arbitrarily many distinct prime factors and arbitrarily large magnitude, while the sparse certificate still supplies an ordinary (in this example nonprimitive) contact at p≤2161. This identifies the precise incremental content relative to the earlier finite bank, without a claim of new underlying distribution results.
