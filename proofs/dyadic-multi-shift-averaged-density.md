@@ -204,3 +204,52 @@ This completes the quantitative theorem without assuming anything about the infi
 The uniform deterministic bank gap cannot hold for every menu of six arbitrary signed shifts. Take all signs positive and choose six even offsets whose residues modulo 9, after adding 1, are the six distinct negative powers of 2 modulo 9. Such even representatives exist by CRT. For every odd \(c\equiv1\bmod9\), these shifts have, among them, every possible negative-power contact at \(p^2=9\). Every exponent is bad for at least one of the six forms. This menu has exceptional relative density at least \(1/9\). Thus the positive phase-independent complement for arbitrary five forms is sharp as a statement about arbitrary class capacities; the six-form example does not speak to specially structured menus.
 
 All statements concern distributions over the translating integer \(c\). They neither prove nor imply the remaining fixed-shift infinitude questions of Erdős #1102. In particular, increasing the target count \(m\) or the shift \(c\) is not the same as sending exponents to infinity for one already fixed integer.
+
+## 8. Exact finite local-admissibility criterion for arbitrary menu sizes
+
+This additional theorem gives qualitative averaged survival for general fixed menus; it does not extend the numerical upper bounds in Section 1 to arbitrary sizes.
+
+### 8.1. Arbitrary finite menu and exact averaged density
+
+Fix k≥1, even integers a_1,...,a_k, and signs ε_i∈{±1}. For positive odd c, a good exponent j is one with 2^j>max_i|c+a_i| and all integers 2^j+ε_i(c+a_i) squarefree. Let E_m(X) count odd positive c≤X with fewer than m good exponents, for fixed m≥1. As in Section 2 above, for every fixed k (not just k≤5) there is a relative natural density D of the finite-cover event on Haar-random odd profinite c, and
+E_m(X)=D N_odd(X)+O_{k,m,a_i}(X/(loglog X logloglog X)).
+Indeed every finite p-bank is periodic in j, each of at most k contacts per p has Haar probability 1/p² at a fixed j, and selecting m witnesses in a surviving low-bank class with spacing L_Y gives exactly the previous CRT transfer and tail bound. In particular D does not depend on m. Nothing here says that the exceptional set of shifts with finitely many good exponents has density D.
+
+We characterize when D=1 by a finite test. Let U_k be the odd primes p with p²≤k. For each p∈U_k put ω_p=ord_{p²}(2), and let L_k be their lcm (empty lcm 1). Then D<1 if and only if there is an exponent residue j modulo L_k such that, for every p∈U_k, the set
+  { −a_i−ε_i 2^j mod p² : 1≤i≤k }
+is a proper subset of Z/p²Z. If no such exponent residue exists, there is no good exponent for any odd c (of sufficient positivity), hence D=1. If one exists, a positive relative density of odd c has at least m simultaneous good exponents for each fixed m; the density is the same 1−D for every fixed m.
+
+The test is finite, depends only on the menu modulo the listed p², and makes no assumption on unknown Wieferich primes. For k≤8, U_k is empty and D<1 for every menu. This does not contradict the six-form obstruction in Section 7 above, which forces positive exceptional density, not density one.
+
+### 8.2. Uniform ordinary-prime gap from any surviving finite core
+
+Take an integer B≥max(k,3) and consider a fixed choice of at most k forbidden exponent residue classes modulo ω_p for every odd p. An ordinary prime p (not base-two Wieferich) has ω_p=p d_p where d_p=ord_p2 divides p−1. Let a finite core consist of all p≤B (ordinary or not), and optionally any fixed additional contact primes whose periods have all prime factors≤B. Suppose its classes do not cover. Its lcm L_core is fixed independently of phase, so the surviving Haar measure is at least 1/L_core.
+
+Include all ordinary p>B in increasing order, but no further Wieferich primes. At each p the earlier periods have all prime factors <p, so the p-coordinate is independent of the earlier survival event and of the residue modulo d_p. At most k of its p labels are forbidden for each such conditioning. Hence each step retains at least 1−k/p of the preceding mass, and the surviving measure through T>B is at least
+ L_core^−1 prod_{B<p≤T, p ordinary}(1−k/p)
+ ≥ L_core^−1 prod_{B<p≤T}(1−k/p).
+Here B≥k ensures every factor positive. For p>max(2k,B), −log(1−k/p)≤2k/p; the finite intervening product is positive, and Chebyshev or Rosser–Schoenfeld gives sum_{p≤T}1/p≪loglog T. Consequently this lower bound is ≫_{k,B,L_core}(log T)^−C_k.
+
+By the ordinary order-grouping estimate (2) above,
+ sum_{p>T, ordinary} k/(p d_p) ≪ k/(sqrt T log T).
+This is smaller than half the preceding positive lower bound for some finite large T, chosen using only k,B,L_core. Subtracting the full remaining ordinary tail gives a uniform positive gap η(k,B,L_core)>0 for the complement of the entire bank consisting of the finite core and all ordinary primes above it. This conclusion applies to arbitrary forbidden phases, not merely those arising from integer shifts.
+
+Conversely a covered core of course covers the whole exponent domain. Thus with any fixed finite nonordinary bank, the question of a finite covering by that bank and arbitrary ordinary classes reduces to a finite core: choose B≥k and at least every prime factor of the fixed nonordinary periods, and include the nonordinary bank in the core. The full infinite ordinary union then has positive measure whenever the core survives.
+
+### 8.3. Proof of D<1 criterion
+
+Choose B≥max(k,3). If some exponent residue survives the finite test of Section 8.1, choose a positive representative j. At each odd p≤B, the forbidden c residues at that j are exactly {−a_i−ε_i2^j mod p²}. If p²≤k they form a proper subset by the test; if p²>k they cannot cover since there are at most k of them. Choose a compatible c residue modulo p² outside them. CRT, including odd parity, yields a positive-measure cylinder C_0 of profinite c on which the entire finite core p≤B has this surviving exponent. Fix this cylinder.
+
+By Section 8.2, on every c in C_0 the full bank of this core and all remaining ordinary primes leaves Haar exponent measure at least a uniform η>0. At any Wieferich prime p>B, ω_p=d_p≤p−1, so the probability (over its independent c coordinate) that even one of the k forms has any active contact residue is at most k d_p/p²<k/p<1. Thus for any fixed Y>B we may further condition on all Wieferich primes B<p≤Y being entirely inactive, an event of strictly positive probability independent of C_0. This assertion does not require knowledge of which primes are Wieferich: the finite conditional event exists for the actual bank.
+
+For p>Y unknown or known Wieferich, its active union normalized exponent mass Z_p has mean ≤k/p² (integrate over a uniform fixed exponent and Haar c), so the tail sum has expectation ≤k sum_{p>Y}p^−2 under the conditioning by CRT independence. Choose Y so large this is less than η/2. Markov then gives conditional probability ≥1/2 that the total remaining Wieferich mass is <η. On that event the entire contact union has positive Haar complement, and in particular no finite cover exists. Therefore 1−D>0.
+
+Conversely if no exponent residue in the finite test survives, every positive j has an odd p∈U_k for which all possible c residues produce at least one p² contact. This makes every j bad for every c, hence D=1. The density statement of Section 8.1 completes the result.
+
+### 8.4. Optional sharper finite specified-bank pruning
+
+For a fixed finite set W of nonordinary periods and arbitrary at-most-k forbidden classes per prime, let S consist of all primes≤k and every prime divisor of the periods in W, then close under prime divisors of p−1 for p∈S. This is finite because added primes are strictly smaller.
+
+Any finite cover using W and a finite collection of ordinary primes can be reduced to W and ordinary primes belonging to S. Indeed take the largest remaining ordinary p∉S. The p-coordinate appears in none of the W periods or any S-prime period (by closure), nor in any smaller outside-S ordinary period. If all other classes leave one surviving integer residue, its p-coordinate can be changed freely while keeping that residue modulo their lcm and d_p. Since p∉S implies p>k, at least one of its p labels avoids its own classes. Therefore the other classes must already cover; delete p and iterate. This is a finite exact projection statement, related to the maximal-period multiplicity lemma in the finite square-cover Wieferich barrier note. It imposes no restriction on the actual finite W bank and does not show that an infinite cover of positive integer exponents has a finite subcover.
+
+All claims are about averaged integer shifts or periodic/profinite contact systems. No fixed-shift squarefree infinitude or solution of Erdős #1102 is inferred.
