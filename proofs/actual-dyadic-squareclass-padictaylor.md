@@ -110,3 +110,49 @@ The earlier [normalized independence proof](exponential-shift-squareclass-indepe
 As always, independent parity-kernel classes can occur when every row has a private repeated ordinary prime and varying simple factors. Neither this theorem nor its full-rank case implies a single row is squarefree.
 
 An exact BigInt sanity check tested 79,833 nonempty products in 11-row blocks starting at exponents 200, 201 and 350 for shifts 1, 3, 5, 7, 9, 17, −1, −3, −7, −9, 2, 4 and 6. No square product occurred. This finite check is not a substitute for the proof; it includes shifts in the leftover class where the proof only guarantees rank at least K−1.
+
+## 5. Actual prime-power-base ℓ-class extension, no weighted-exponent selector
+
+Fix a prime ℓ and base B=ℓ^b with b≥1, and a nonzero integer c prime to ℓ. Take distinct selected exponent rows n+h_i, 0=h_1<···<h_r≤H, with mask weights 1≤e_i≤ℓ−1. Put k=∑e_i and m=ceil(k/ℓ). There is a constant K_{B,c,ℓ}, independent of the rows and mask, such that
+
+\[
+ mH+K_{B,c,\ell}r<n \tag{5}
+\]
+
+excludes an ℓth-power relation among the actual values if k≡0 modulo ℓ or c is a rational ℓth power. If c is not an ℓth power in Q_ℓ, every candidate relation automatically has k≡0 once n is sufficiently large: each local factor 1+B^(n+h_i)/c is an ℓth power by Hensel lifting (v_ℓ of its perturbation exceeds 2v_ℓ(ℓ)), and the nonidentity class of c in Q_ℓ^×/Q_ℓ^{×ℓ} has exact order ℓ. No condition on ∑e_i(n+h_i) modulo ℓ is imposed.
+
+Proof. Suppose P=∏(B^(n+h_i)+c)^{e_i}=z^ℓ. Take n large enough that the factors are positive. In the two constant-root cases, C_0=c^(k/ℓ) means an actual signed integer ℓth root of c^k (if c=d^ℓ with d rational then d is integral). It is an ℓ-adic unit. Set y=B^n and
+
+\[
+ F(T)=\prod_i(1+B^{h_i}T/c)^{e_i/\ell}=\sum_{j\ge0}s_jT^j.
+\]
+
+For j≥1 the numerator of the falling factorial in binom(e_i/ℓ,j) consists entirely of ℓ-units when written over ℓ^j, so its exact valuation is −j−v_ℓ(j!). At any prime q≠ℓ its valuation is nonnegative, because e_i/ℓ∈Z_q and binomial polynomials take Z_q values (continuity from ordinary nonnegative integer arguments). Hence its denominator divides ℓ^(j+v_ℓ(j!)). These facts hold also j=0. In the allocation formula for s_j, multinomial integrality gives ∑v_ℓ(j_i!)≤v_ℓ(j!), and assigning any positive j_i to h_i>0 adds at least one to the valuation. Therefore the unique lowest-valuation term is the one assigning all degree j to offset0, and
+
+\[
+ v_\ell(s_j)=-j-v_\ell(j!),\qquad\text{denominator}(s_j)\mid \ell^{j+v_\ell(j!)}|c|^j .
+\]
+
+The series converges at y. The first omitted term j=m+1 uniquely minimizes the valuation of the tail once n≫_ℓ r. Explicitly, the evaluated valuation is j(bn−1)−v_ℓ(j!), and for j>m+1 the extra factorial valuation is at most (j−m−1+s_ℓ(m+1)−1)/(ℓ−1), where s_ℓ is the digit sum, by Legendre's formula. Condition (5) with larger fixed K ensures bn−1−1/(ℓ−1)>(s_ℓ(m+1)−1)/(ℓ−1), since m=O_ℓ(r). Thus the tail is nonzero, exact valuation (m+1)(bn−1)−v_ℓ((m+1)!). All roots constructed here lie in Q_ℓ; for odd ℓ this field contains no nontrivial ℓth root of unity, so z=C_0F(y); for ℓ=2 choose the appropriate sign ε. Write ε=1 for odd ℓ. Put
+
+\[
+ T=\epsilon C_0\sum_{j=0}^m s_j y^j,\qquad M=\ell^{m+v_\ell(m!)}|c|^m.
+\]
+
+The denominator bound clears the truncated terms. Hence M(z−T) is a nonzero ordinary integer, with exact valuation
+
+\[
+ v_\ell(M(z-T))=bn(m+1)-1-v_\ell(m+1). \tag{6}
+\]
+
+At the real place |binom(e_i/ℓ,j)|≤1 as e_i/ℓ∈(0,1), so the allocation formula bounds |s_j|≤binom(j+r−1,r−1) B^{jH}. As m≤r and k≤(ℓ−1)r, the real bounds on z and T give
+
+\[
+ |M(z-T)|\le B^{m(n+H)+O_{B,c,\ell}(r)}.
+\]
+
+The lower bound from (6) is ℓ^{bn(m+1)−1−v_ℓ(m+1)}=B^{n(m+1)−O_{b,ℓ}(log(2r))}. Increasing the constant in (5) yields a contradiction. This proves the mask theorem.
+
+Consequently in any consecutive block [N,N+H] of exponent rows with H≤(sqrt(ℓ/(ℓ−1))−ε)√N, (5) holds for every mask (m≤(ℓ−1)(H+1)/ℓ+1). The actual classes in Q^×/Q^{×ℓ} have full rank if c is a rational ℓth power or c is not a local ℓth power in Q_ℓ. Otherwise the weighted-mask sum k modulo ℓ is injective on the relation space (the k≡0 case excluded), so rank is at least the number of rows minus one. Unlike the previous [prime-ℓ theorem](exponential-local-power-class-independence.md), no weighted-exponent-sum selector is needed here because the base is a pure power of ℓ and the approximation is at the ℓ-adic place.
+
+For c divisible by ℓ strip ℓ^v, v=v_ℓ(c), from the rows: ℓ^(bn−v)+c_0 with c_0 prime to ℓ. For n large, the reduced exponents start at bn−v, offsets b h_i, and the same proof with base ℓ and span bH gives the original asymptotic block bound. If v is not divisible by ℓ, any actual relation requires vk≡0 modulo ℓ from its ℓ-adic valuation, forcing k≡0; the removed factor ℓ^(vk) is then an ℓth power, providing full rank. If ℓ|v the removed factor is always an ℓth power, and the previous local/rational constant-root cases for c_0 apply, with rank at least K−1 in the remaining case. This extension, like the square case, excludes bounded-weight power relations, not individual repeated prime factors.
