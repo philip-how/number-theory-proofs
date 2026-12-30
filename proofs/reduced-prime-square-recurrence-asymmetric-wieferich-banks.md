@@ -225,3 +225,28 @@ This is an alternative: if arbitrary-length simultaneous square banks have alrea
 Under the explicit hypothesis W_a(X)+W_c(X)=o(f(X)), equation (5) guarantees >> f(X) ordinary-both primes in R in every fixed compatible pair. Thus the process can continue as long as desired, and every selected exact depth can moreover be taken to be two. Indeed for a prime ordinary for both bases, in the original compatible reduced tame phase the square-contact condition fixes a nonzero residue of n modulo p. Because p∤L and p∤d_a, adjoin this residue to the old class, and choose one of its lifts modulo p² avoiding the single class giving p³-contact. CRT preserves a reduced residue modulo lcm(L,d_a p²), which contains ord_{p³}(a). Dirichlet supplies prime n_* in that class, with exact h=2. The reciprocal inverse construction then preserves the exact two in both families.
 
 Thus the small-Wieferich-count hypothesis gives, for every prescribed compatible pair and every j, arbitrarily late prime indices of BOTH families with j simultaneous exact-depth-two prime factors. This strengthens the individual-contact count under that hypothesis; it does not conclude anything about squarefreeness of other rows, and the hypothesis itself is not proved.
+
+## 7. Primitive-rank square cutoff under the absence of a reduced square phase
+
+Here is a direct additional consequence of the local partition. It concerns actual prime-square owners at prime indices; the cutoff mechanism is the same as in the [earlier reciprocal prime-row cutoff note](cross-base-reciprocal-prime-row-cutoff.md), credited here, which applies on the reciprocal side under absence of recurring squares at arbitrary original indices.
+
+For large prime r and any odd p∤ac with p^h|F_r, h≥2, necessarily p≠r since F_r≡a+εc mod r and a+εc≠0. If r∤d_a(p), then the actual square phase is reduced modulo ord_{p²}(a), since this order divides p(p−1), with its other factors dividing d_a. Hence p belongs to R. In the remaining case r|d_a, put k=(p−1)/r. The actual equality a^r≡−ε c mod p^h gives at tame depth
+
+    ord_p(−ε c)=d_a/r | k,
+    (−ε c)^k ≡ a^{p−1} mod p^h.
+
+The first assertion follows from the order of the rth power (r is prime and divides d_a). The second is its literal lifted power congruence. As k divides p−1 it is prime to p, and LTE gives v_p((−ε c)^k−1)=s_c. Thus
+
+    min(s_a,h)=min(s_c,h),       p^{s_c}|(−ε c)^k−1.
+
+In particular a rank-r square owner also cannot be asymmetric: it is ordinary for both bases or Wieferich for both.
+
+Uniformly for T large, 1≤K<T/3 and any integer S≥1, the number of prime row indices r∈[T,2T] having such a rank-r owner p≤rK+1 with s_c≥S is
+
+    O_c(K²/(S log T)).                                      (7)
+
+Indeed each candidate p divides the integer product of |(−ε c)^k−1| over 1≤k≤floor K, to depth at least S in one factor. These integers are nonzero since c≥2, and their total logarithmic size is O_c(K²). Every candidate p is >T (as p≡1 mod r), while p−1≤2TK<T². Thus p−1 has at most one prime divisor r in [T,2T]. Counting the distinct candidate primes by their contribution of at least S log T gives (7) and bounds the number of touched rows as well.
+
+In particular if R is empty, ALL odd square owners p∤ac at sufficiently large prime rows in the original family fall under this rank restriction. Taking K=T^{1/2}/ω(T) with arbitrary slowly diverging ω gives o(T/log T) prime indices touched by square owners up to p≤rK+1. Equivalently, for every fixed 0<δ<1/2, all but O_{c,δ}(T^{1−2δ}/log T) prime rows have no such square owner through p≤r^{3/2−δ} (use K=O(T^{1/2−δ})). This is a direct cutoff under the prime-index-only absence of a reduced square phase, weaker than imposing the original all-index eventual-squarefree hypothesis. It does not exclude arbitrary large isolated rank-r square owners. For the dyadic odd shifts p=2 is never an owner and p|c cannot divide the row; for general a,c the statement expressly excludes p|2ac.
+
+For the restricted bank of §5, the analogous implication of R_{u,v}=∅ applies only to sufficiently large prime rows in the compatible **forward** class r≡u mod M, r≡v^(-1) mod N, and only to odd square owners p∤2acL (L=lcm(M,N)). Indeed a nonrank owner outside that fixed support would give reduced reciprocal tame membership by §5.2 and, by its actual square contact and §5.1, would belong to R_{u,v}. Thus under this restricted absence all such exterior square owners satisfy the same quantitative cutoff. No assertion excludes square factors at primes dividing 2acL: these fixed-support primes may recur at square depth, even if the restricted R-bank is empty. In particular, a prime divisor of L is not ruled out by the hypothesis.
