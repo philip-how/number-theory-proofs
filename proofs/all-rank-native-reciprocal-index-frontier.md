@@ -147,3 +147,47 @@ where w_l=z for l∈J and w_l=1 otherwise. The local factor uses Σ_(j≥1)1/φ(
 Multiply by O(loglog R/R) for reciprocal-totient weight: the dyadic mass is O(L³/T^(1+Δ'−γ)), summable. This proves the low-index claim.
 
 Under the named ERH, the rest of the indices from (log d)^γ to d^(1/3)/(log d)^A are already summable by §2, irrespective of factor count. Thus every fixed anomalous factor-location bin supplies a summable sector throughout the full intermediate range. The argument does NOT control a typical composite rank whose factor locations have normal proportions in all such fixed intervals, nor the high residual-index branch. A convergent sum for these restricted actual native providers is not a global phase-cover exclusion or squarefree-infinitude theorem.
+
+
+## 7. A normal-location residual sector after summable deletion
+
+Fix A>0 and consider only tame providers with k≤d^(1/3)/(log d)^A. Under the same named ERH, one can delete a subbank of convergent reciprocal-totient sum leaving only providers with both of the following eventual asymptotics as d→∞:
+    log k/loglog d →0,
+    ω_{I(d)}(d)/loglog d →v−u
+for every fixed 0≤u<v≤1, where I(d) is as in §6.
+
+To see this, for each positive rational γ the sector k≥(log d)^γ inside this whole range is summable by §2. For every rational pair u<v and rational relative deviation from the positive expected coefficient v−u, the exceptional low-index ranks are summable by §6 (choose γ sufficiently small for that deviation), while its remaining intermediate-index part is again summable by §2. Enumerate these countably many exceptional sectors. For the j-th choose a rank threshold D_j so its tail reciprocal-totient mass is at most 2^(-j), possible by convergence. Delete the union of those tails; its mass is at most Σ 2^(-j)<∞. A surviving provider with large d avoids each fixed exception eventually, giving both asserted limits on rational intervals. For real u,v, sandwich between slightly smaller/larger rational intervals and use monotonicity of the counts, proving the limit on every fixed interval (the endpoints 0,1 are already rational).
+
+In particular any divergent actual native phase mass within this residual-index height range must come from the surviving normal-location sector: subpolynomial-log residual index, and typical proportion of distinct prime factors in every fixed log-logarithmic prime-size interval. The deletion is from a tame superset so applies to native square providers. This is a necessary arithmetic localization, not a model of their phases; the high residual-index range and actual squarefree infinitude remain unresolved.
+
+
+## 8. Sharper polylog-log index cutoff and mesoscopic rank-factor profile
+
+The low/intermediate residual branch can be narrowed further by removing the reciprocal-totient loss from the direct split count. This also makes it possible to control shrinking log-log factor-location windows. Use the same notation and named ERH as above, and fix A>0, ε>0. Put T=log R,L=loglog R on rank dyads.
+
+**Sharpened intermediate index.** Σ1/φ(d) converges over support primes with
+    (loglog d)(logloglog d)^(1+ε) ≤ k ≤ d^(1/3)/(log d)^A             (18)
+(omit bounded d). This improves the earlier lower polylog d endpoint.
+
+Proof. For any integer v≤2P let f(v)=v/φ(v)=Σ_(t|v) μ²(t)/φ(t). Under normalized product weights on squarefree divisors t of v the expected log t is Σ_(l|v) log l/l ≪loglog P uniformly: primes l≤log P cost O(loglog P) by the prime number estimate, while the rest cost ≤(1/log P)Σ_(l|v)log l≪1. Thus by Markov there is a fixed absolute C0 such that
+    f(v) ≤2 Σ_(t|v, t≤(log P)^C0) μ²(t)/φ(t).
+For p∼P split K_k, apply this to v=p−1. Write squarefree t=t0 t1 with t0|rad(2ack) and (t1,2ack)=1. Drop condition t0|p−1 and use splitting in K_k(ζ_t1) for t1|p−1. By the rank-two Kummer degree and cyclotomic disjointness, weighted smoothed bound (1) applies with extra φ(t1) in the main denominator, error O(sqrt P) uniformly k≤P^C and t1 polylog P. Summing gives
+    Σ_(p∼P, split K_k) f(p−1)
+      << P(k/φ(k))/[k²φ(k)log P] + sqrt P loglog P.            (19)
+Indeed Σ_(t0|rad(2ack))1/φ(t0)=(2ack)/φ(2ack)≪_(a,c)k/φ(k), and Σ_(t1≥1)1/φ(t1)^2<∞. The weighted error is O(sqrt P Σ_(t≤log^C0 P)1/φ(t))=O(sqrt P loglog P) by the standard mean n/φ(n). Constants uniform in poly-sized k.
+
+Now in R≤d<2R,K≤k<2K, P∼RK, the reciprocal-totient weight is 1/φ(d)=f(d)/d≤f(p−1)/R. Summing (19) over k directly, using mean-square Σ_(k≤Y)(k/φ(k))²≪Y (multiplicative divisor expansion), gives weighted bound
+   O( 1/(K T) + K^(3/2) L/sqrt R ).
+Sum geometrically from K_min≈L(log L)^(1+ε) through R^(1/3)/T^C for fixed C>max(A,2/3). Main O(1/[T L(log L)^(1+ε)]) is summable over dyadic R (integral substitution L=log T). Error O(L/T^(3C/2)) likewise. Boundary dyads already handled in §2 whenever rank unrestricted. This proves (18) independent of d's factorization.
+
+**Uniform mesoscopic profile for the residual low branch.** Fix α,β>0 with α+2β<1. For each dyadic rank window R≤d<2R set M=ceil(L^α) and partition log-log prime-factor locations by j/M≤loglog l/loglog d≤(j+1)/M, j=0,...,M−1, using half-open convention except at the last endpoint (and omitting the fixed prime 2 if necessary). In the low index range k≤L(log L)^(1+ε) up to fixed harmless factors, the prime pairs p=1+kd for which ANY of these bins contains a number of distinct prime factors differing from L/M by more than L^(−β) L/M have summable reciprocal-totient mass. This part is unconditional. Consequently, after a summable deletion in the named ERH intermediate height range of (18), the remaining bank has k below the displayed polylog-log cutoff and simultaneously satisfies all these growing-mesh estimates. No control of arbitrary high residual indices is claimed.
+
+Proof. Apply the argument of §6 uniformly. First discard largest prime q≤exp(T/(A0 L)) with fixed A0 sufficiently large, by the same smooth Rankin estimate. There are O(R T^(1−A0/2)) possible d, multiply the low-index polylog-log bound and loglog R/R for reciprocal weights; this is summable (e.g. A0=10 suffices). Otherwise graph sieve costs O(R L²/(m T²) · km/φ(km)) for d=mq, q largest. Put τ=1/M. For each bin, replace d-dependent endpoints by the fixed inner interval or outer interval over d∈[R,2R] (lower or upper deviation). Its prime reciprocal sum is τ L+O(1) uniformly in j by Mertens, including bottom/top endpoints. Deleting q changes count by at most one. Also loglog d=L+o(1). Since τ L^(1−β)→∞ by α+2β<1, a deviation as stated implies a lower or upper cofactor count beyond (1∓ρ)τ L respectively, ρ=(1/2)L^(-β), for sufficiently large R uniformly in bin.
+
+Use Euler weight z=1−ρ or z=1+ρ in the appropriate fixed interval. The weighted cofactor sum Σ_(m≤2R) z^ω_interval(m)/φ(m) is ≪T exp((z−1)τ L), with uniform absolute implied constant since z∈[1/2,3/2] for large L (local Euler logarithms differ by O(1/l²), Mertens error O(1)). Markov on the indicated deviation gives cofactor reciprocal weight
+   << T exp(−τ L[1−z+z log z]) << T exp(−c τ L ρ²)
+for an absolute c>0, by Taylor bound near z=1. Since τ L ρ²≫L^(1−α−2β), this is T times a stretched-exponential saving in L. The graph sieve after summing k up to the polylog-log cutoff, adding the factors L², reciprocal-totient L, and M=O(L^α) bins with two tails, gives total weighted mass per rank dyad
+   << T^(−1) poly(L) exp(−c' L^(1−α−2β)).
+This is summable over dyadic R by ∫poly(L)exp(−c'L^δ)dL<∞ for δ>0. The proof includes arbitrary composite d and any fixed independent bases (the low-index graph part in fact ignores support and lifting). Actual native phase transfer unchanged.
+
+The mesoscopic normality condition is a stronger necessary localization of the unsummed low-index sector, not a universal scarcity estimate for native owners. Typical ranks remain, as do arbitrary early singleton phases.
