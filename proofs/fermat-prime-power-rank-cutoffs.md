@@ -226,3 +226,8 @@ On the first layer \(b=1\), if \(r\) is itself Wieferich then \(\sum_i e_i k_i\e
 If the first layer has just one prime support, then \(e_1<r\) for large \(r\) at fixed \(A\), hence \(v_r(k_1)=h-1\) and the single support prime is at least \(2r^h+1\). With more than one supporting prime the large companion need not itself be the Wieferich square witness.
 
 There is also a restriction on any infinite nested prime chain \(p_{i+1}=a_i p_i+1\) with positive integral residual multipliers: the multipliers cannot be eventually periodic. Otherwise, start a full period at a prime exceeding all the multipliers in the repeating block. One period iterates a fixed affine permutation of residues modulo this starting prime. Some positive number of periods returns its residue to zero, giving a strictly larger prime divisible by it. This argument does not exclude nonperiodic nested chains.
+
+
+## Related conditional projected-order restriction
+
+The [projected-order note](fermat-prime-rank-projected-order-erh.md) uses the same prime-rank sieve and a degree-divided rank-two Kummer count under the named Dedekind ERH. It additionally constrains the order of each fixed independent odd base in the ambient quotient \(\mathbb F_p^\times/\langle2\rangle\) for power-size residual indices below exponent \(1/3\), and gives a summable bounded-projected-order candidate sector with actual shifted-power phase deletion. These are restrictions on all primitive factors in the stated sector, not an unrestricted Wieferich exclusion.
