@@ -253,3 +253,26 @@ For a fixed finite set W of nonordinary periods and arbitrary at-most-k forbidde
 Any finite cover using W and a finite collection of ordinary primes can be reduced to W and ordinary primes belonging to S. Indeed take the largest remaining ordinary p∉S. The p-coordinate appears in none of the W periods or any S-prime period (by closure), nor in any smaller outside-S ordinary period. If all other classes leave one surviving integer residue, its p-coordinate can be changed freely while keeping that residue modulo their lcm and d_p. Since p∉S implies p>k, at least one of its p labels avoids its own classes. Therefore the other classes must already cover; delete p and iterate. This is a finite exact projection statement, related to the maximal-period multiplicity lemma in the finite square-cover Wieferich barrier note. It imposes no restriction on the actual finite W bank and does not show that an infinite cover of positive integer exponents has a finite subcover.
 
 All claims are about averaged integer shifts or periodic/profinite contact systems. No fixed-shift squarefree infinitude or solution of Erdős #1102 is inferred.
+
+### 8.5. Exact finite local test inside a fixed congruence progression
+
+Fix an integer M≥1 and residue r modulo M such that positive odd c≡r mod M exist (equivalently, if M is even, r is odd). Use the same fixed finite menu of k signed even offsets. For each odd prime p put
+\[
+ C_p = \{u\in\mathbb Z/p^2\mathbb Z:u\equiv r\pmod {\gcd(M,p^2)}\}.
+\]
+Its size is p²/gcd(M,p²). Define the finite test set U={odd p: |C_p|≤k}. It is finite: it lies in primes dividing M together with those p²≤k. Let L be the lcm of ω_p=ord_{p²}(2) for p in U (empty lcm 1). Then the conditional finite-cover density D_{M,r} on Haar-random odd c≡r mod M is <1 **if and only if** there is an exponent residue j mod L such that
+\[
+ C_p\not\subseteq\{-a_i-\varepsilon_i2^j\bmod p^2:1\le i\le k\}
+ \quad\text{for every }p\in U.
+\]
+The conditional exact averaged asymptotic is, for each fixed m≥1,
+\[
+ E_{m;M,r}(X)=D_{M,r}N_{M,r}(X)+O_{k,m,a_i,M}\bigl(X/(\log\log X\log\log\log X)\bigr),
+\]
+where both counts are restricted to positive odd c≡r mod M, and the density does not depend on m.
+
+Proof: for Y≥max prime factor M, condition on all p²-coordinates p≤Y and the progression. The remaining p>Y coordinates still have uniform independent Haar distribution by CRT. The finite-core averaging proof of Section 2 applies verbatim, replacing its modulus 2∏_{3≤p≤Y}p² by its lcm with M. This increases the modulus by at most fixed factor M; the low periods L_Y and large-square owner bound are unchanged. Conditional Haar probabilities transfer to actual arithmetic progressions with O(lcm(M,2∏p²)) integer rounding. In counting rare extra large-prime contacts, the fixed progression's CRT gives bound X/(lcm(M,2∏p²)p²)+1 per compatible residue; summing over at most lcm(M,2∏p²) residue classes gives same total error. Finite-cover tail still bounded k∑_{p>Y}1/p², and the displayed asymptotic follows.
+
+If no test residue survives, every exponent is obstructed by at least one p in U for all c in the prescribed progression. Thus D_{M,r}=1. Conversely choose positive j realizing a surviving residue. Choose B≥max(k,3, largest prime factor of M) and for each odd p≤B a residue in C_p avoiding all k forbidden residues at j, possible by the test for p∈U and by cardinality otherwise. The simultaneous choices are compatible with the original progression by CRT; they define a positive-measure conditional cylinder. On this cylinder the full ordinary bank retains a positive phase-uniform exponent complement η from Section 8.2 with core all p≤B. Every additional Wieferich p>B is outside M and its coordinate remains independent uniform. Thus a finite further Wieferich bank can be made inactive with positive conditional probability, and the remaining tail has conditional expected mass ≤k∑_{p>Y}p^−2<η/2 for large Y; Markov gives a positive conditional probability of complement to the entire union, as in Section 8.3. This proves D_{M,r}<1.
+
+This strengthens the exact finite criterion to a specified fixed arithmetic progression. It remains an averaged-over-c theorem, not fixed-shift squarefree recurrence, and no numerical cutoff or Wieferich census is used.
