@@ -1,0 +1,58 @@
+# Polynomial-height high-order common contacts at two prime reciprocal labels
+
+December 30, 2026. Conditional on the named independently checked [Dedekind ERH](https://math.mit.edu/~drew/erh/). This supplies a restricted part of the missing native two-prime-label tail in [contact graph order sparsity, §§7–8](https://github.com/philip-how/number-theory-proofs/blob/main/proofs/shifted-power-contact-graph-order-sparsity.md). Unlike the post-plateau argument, it includes actual common native factors (and even ordinary depth-one factors). The logarithmic-index transition is handled by imposing the roughness of the product of the two actual prime labels on a Kummer split-prime sieve. No arbitrary high-prime tail or individual squarefree row is claimed.
+
+**Theorem.** Fix multiplicatively independent coprime positive integers a,b≥2, and ε∈{−1,+1}. For every fixed 0<δ<2/9, among pairs of primes r,t∈[N,2N], the number admitting any actual common prime p∤2ab of a^r+εb and b^t+εa with
+    d=ord_p(a)>N,     p≤N^(2+δ)
+is o(N²/log²N). In particular this counts all such actual common p² witnesses, regardless of their native depths. The same result holds for arbitrary further depth conditions at those primes. It does not yet give the full two-prime-label common-gcd total-variation law: common p>N^(2+δ), and depths with a large true lifted order but small tame order (the post-plateau case already addressed in the cited note), must be considered separately.
+
+## 1. Exact reciprocal identity and split-prime input
+
+All labels are odd for large N. Put b_*=−εb. Actual common contact gives a^r=b_* modp and b_*^t=a modp. Consequently d|rt−1, and write
+    k=(p−1)/d,    λ=(rt−1)/d,    rt=1+λ(p−1)/k.             (1)
+Both k,λ are positive integers. The case k=λ is impossible since it would give rt=p. If d>N, at most one pair of labels in [N,2N] is possible for each p: each original base has its target in a unique phase residue modulo its order d (the signed bases generate the same cyclic group). Use primes and omit coefficient support throughout.
+
+We use the smoothed complete-split estimate of [all-rank index frontier, §1](https://github.com/philip-how/number-theory-proofs/blob/main/proofs/all-rank-native-reciprocal-index-frontier.md), with
+    K_k=Q(ζ_k,a^(1/k),b_*^(1/k)).
+For p∼P (dyadic), the count of split primes is
+    O_(a,b)(P/[k²φ(k)log P]+√P),                         (2)
+uniformly for k≤P^C with arbitrary fixed C, under named ERH. Indeed [K_k:Q]≫k²φ(k), root discriminant log O(log(2k)) and the split-prime smoothed bound were established there, including sign choice. All actual providers split in K_k because p=kd+1 and both a and b_* lie in the order-d subgroup of F_p^×. We also use the elementary rank-two short relation inventory from [the reciprocal-tail note](https://github.com/philip-how/number-theory-proofs/blob/main/proofs/dyadic-plus3-joint-reciprocal-square-log-tail.md): distinct p≥P with joint tame group order≤D have count O_(a,b)(D^(3/2)/log P). The product over all nonzero signed relation vectors of size O(√D) has nonzero numerator and log O(D^(3/2)), since each p has such a vector by pigeonhole and costs log P. No upper prime cutoff is needed in this latter bound.
+
+## 2. Small primes, short tame orders and large index
+
+Write T=log N. Fix e.g. B=3. Because of the one-pair-per-prime fact, all p≤N²/T^B cost O(N²/T^(B+1))=o(N²/T²). Hence below assume p≥N²/T^B, so log p≍T. Choose a small fixed ζ>0 with 3δ/2+ζ<1/3. All remaining primes with d≤N^(4/3−ζ) cost O(N^(2−3ζ/2)/T)=o(N²/T²) by the tame order inventory, counting primes over the entire remaining height range at once.
+
+For the remaining d>N^(4/3−ζ), the index is ≤N^(2/3+δ+ζ). Choose fixed A>1, e.g. A=3. First dispose of k>T^A. For a fixed k every candidate p≤4kN²+1 by d|rt−1 and r,t≤2N. Summing (2) over dyadic P in the range N²/T^B≤P≤min(N^(2+δ),5kN²) gives total main count ≪N²/[kφ(k)T]. Indeed log P≍T and the sum of P is dominated geometrically by 5kN². Sum over k>T^A and use Σ_(k>K)1/(kφ(k))≪1/K (the elementary mean bound for k/φ(k) then partial summation). The result is O(N²/T^(1+A))=o(N²/T²). The error over every k up to N^(2/3+δ+ζ) and O(T) prime dyads is
+    O(N^(5/3+3δ/2+ζ) T)=o(N²/T²).
+This proves the entire large-index deletion; no special factorization of k is assumed.
+
+In the remaining range k≤T^A we have also λ≤C k T^B≤C T^(A+B), since by (1) λ=k(rt−1)/(p−1). Moreover p≤5kN², so the remaining height range occupies only O(log T) dyads.
+
+## 3. Small index: ordinary integer graph sieve
+
+Fix 0<a_0<1, for example a_0=1/2. For k≤T^a_0 bound the prime pairs obeying (1) even without Kummer splitting. For fixed prime r and fixed k,λ, necessarily gcd(r,λ)=1 because λ|rt−1. Write t=t_0+λj with rt_0≡1 modλ. Then t and p are linear integer forms in j:
+    t_0+λj,    1+k(rt_0−1)/λ+kr j.
+Their cross determinant is λ−k≠0. The variable runs over an interval of length O(N/λ+1), with log length ≍T for polylogarithmic λ. Except for primes dividing 2 k λ r(λ−k), the two forms each have a distinct root and hence forbid exactly two residue classes. The standard two-dimensional Selberg upper sieve (e.g. the precise quadratic-weight expansion and singular-factor bound in [native first-phase two-marker mass, §5](https://github.com/philip-how/number-theory-proofs/blob/main/proofs/native-first-phase-two-marker-mass.md)) gives
+    O(N/(λ T²) (log T)^C)
+such j with both forms prime. The omitted-prime inverse product is at most (log T)^C uniformly: the integer 2 k λ r(λ−k) is N^{O(1)}, split prime factors at log N and use Mertens below, while above that split their number is O(T/log T). One may use a fixed sufficiently small power of N as sieve level; squared weights are polynomially bounded in their support, and the ordinary lattice rounding term is then a power saving. Both t,p exceed that level. This is an upper bound only, not an assumption of a prime-pair asymptotic.
+
+Sum over O(N/T) primes r, λ≤C T^(A+B) using Σ1/λ=O(log T), and k≤T^a_0. The result O(N² T^(a_0−3)(log T)^C)=o(N²/T²). In particular the small index count is independent of actual order-distribution assumptions.
+
+## 4. The logarithmic transition: splitting plus a rough reciprocal product
+
+It remains to treat T^a_0<k≤T^A. Fix k,λ and one prime dyad P. The integer
+    F(p)=1+λ(p−1)/k
+equals rt at every genuine hit. Since both labels are primes ≥N, F(p) has no prime factor <N. We sieve this roughness among split primes of K_k, all of which satisfy p≡1 modk.
+
+Let f be squarefree with all prime divisors avoiding 2ab kλ(λ−k). For split primes, the condition f|F(p) is the single nonzero unit residue p≡1−kλ^(-1) modf (inversion is legitimate because gcd(f,kλ)=1 and the residue is a unit since gcd(f,λ−k)=1). The fields K_k and Q(ζ_f) have trivial intersection: K_k is unramified at all primes dividing f, whereas their inertia groups generate the entire Galois group of the squarefree cyclotomic field. Thus Frobenius is the single conjugacy class (identity, specified automorphism of Q(ζ_f)) in the direct product Galois group of the compositum. This gives exact main density 1/([K_k:Q]φ(f)), and we use the general conjugacy-class Chebotarev estimate under the same named Dedekind ERH, not a splitting formula for a nonidentity class. Namely [Grenié–Molteni, An explicit Chebotarev density theorem under GRH, Thm. 1.1](https://sites.unimi.it/molteni/research/papers-pdf/44-molteni-An_explicit_Chebotarev_density_theorem_under_GRH.pdf) on rational primes, with elementary partial summation and prime-power removal, gives
+    # {p∼P split in K_k: f|F(p)}
+      = (li(2P)−li(P))/([K_k:Q]φ(f)) + O(√P (log P)^C).    (3)
+For clarity, the theorem bounds the Chebyshev-function error after multiplication by |G|/|class| by √P times O(log P log|disc|+[L:Q] log²P) plus terms no larger in our polynomial degree range. Here class size is 1, and the log root discriminant is O_(a,b)(log(2kf)) by the fixed Kummer bound and cyclotomic compositum; divide by [L:Q] and apply partial summation. One could also use a cruder polynomial-in-degree error and reduce the small fixed sieve level below. In our use k is polylogarithmic, f≤N^c for a fixed small c, and log P≍T uniformly.
+
+Take Selberg weights on squarefree divisors h≤D0=N^η supported on primes ℓ≤z=D0^(1/C0) avoiding 2abkλ(λ−k), with η>0 a sufficiently small fixed constant, C0 fixed large. No genuine rt is lost by this roughness sieve. Equation (3) gives dimension-one local mass g(ℓ)=1/(ℓ−1). The usual Selberg denominator is at least a fixed proportion of the full product ∏_(ℓ≤z good)(1−g(ℓ))^(-1): normalize the Euler product, whose weighted mean log h is O(log z), and apply Markov by choosing C0 large. Mertens therefore gives inverse denominator ≪(log T)^C/T, since all omitted primes divide the integer 2abkλ(λ−k) of at most polylogarithmic size in N, with λ≠k. The standard bounded upper weights (or the explicit estimate |λ_h|≤h from the same Selberg formula) in the squared expansion cost at most D0^4 factors in the error; any larger fixed power is harmless by decreasing η. It follows that per fixed k,λ,P the genuine rough split-prime count is
+    O( P (log T)^C/[k²φ(k)T²] + N^(4η) √P T^C ).        (4)
+This uses only the actual roughness of two prime labels, not any guessed wild-digit distribution. 
+
+For fixed k,P at most O(kN²/P) positive λ can occur by (1) (if the bound is <1 there is no candidate). Summing the main term of (4) over this menu gives ≤O(N² (log T)^C/[kφ(k)T²]). Then sum k>T^a_0 using the reciprocal totient mean bound, and O(log T) prime dyads in this polylogarithmic-index range. This is o(N²/T²). The error multiplied by the entire polylogarithmic k,λ,P menu is O(N^(1+4η) T^{C'}) because P≤5 T^A N²; choose η<1/8. It too is o(N²/T²). 
+
+Together §§2–4 prove the theorem. Since all prime contacts are genuine and d>N makes each p belong to at most one pair, this controls actual exceptional prime tuples rather than formal reciprocal mass. The argument does not require native depths beyond the first, so native common square contacts in the stated polynomial height/order band are certainly deleted. Common primes outside the height bound and singleton primes confined to one of the two rows are not controlled. No fixed-shift squarefree infinitude is established.
