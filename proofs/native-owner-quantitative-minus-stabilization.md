@@ -67,3 +67,36 @@ Use exact audited earlier recent-layer result (smoothness-escape draft §5), but
 For odd ℓ, relative class group ℓ-part is the (−1)-eigenspace under complex conjugation and has order ℓ^(v_ℓ h^-). Norm and extension of ideals between layers commute with conjugation, and norm∘extension multiplication t^L is invertible on ℓ-part; hence norm is surjective restricted to these minus eigenspaces as well. A nontrivial relative ℓ-kernel implies v_ℓ h_n^- > v_ℓ h_(b_n)^-. By (1) this forces b_n+1 < A log ℓ+B (otherwise every step after b_n already stable). Since b_n=n−O(n/log n), for all large n, log ℓ>=c_1 n with fixed c_1>0. Conductor N_n=constant·t^n gives ℓ>=N_n^c for fixed c>0, reducing c if needed to absorb initial constants.
 
 Finally ord[P/barP] divides ord[P] because [barP] has identical order and their ratio raised to ord[P] is trivial. Therefore the very same power-size prime ℓ divides BOTH actual class orders. This simultaneously gives quantitative smoothness escape for ordinary order without any plus-class stabilization bound. Every step applies uniformly among actual owners with the earlier witness condition (all even depths in large conductors, all repeated depths in fixed tower rays with established primitive factor norm nonperfect-power statement). It says nothing about absence of such large prime factors in class groups. No fixed-shift squarefree conclusion.
+
+## 6. Unit-coefficient box rigidity without witnesses at odd depth
+
+Use the exact [relative native class-box proof](native-relative-class-box.md). Its phase-factorization argument precedes the witness comparison. For a principal relation ∏ P_i^{w_i} bar P_i^{z_i} with |w_i|,|z_i|≤Jh, the auxiliary element t has ideal (β²) bar I/I and owning-factor exponent j_i. At P_i these two descriptions give 2Jh+z_i−w_i=j_i h. Thus
+\[
+z_i-w_i\equiv0\pmod h
+\]
+even without another supporting prime in that irreducible factor. In ordinary signed ±1 relations set z_i=0, so w_i=0 for every h≥2. In relative signed ±1 relations set z_i=−w_i, so h|2w_i, likewise w_i=0 for h≥3. For h=2, the known even-depth native odd-valuation companion (Granville, and the separate two [Gaussian native companions](gaussian-aurifeuillian-native-odd-valuation.md) for C=4) provides the full previously proved witnessed rigidity in sufficiently large conductors. This covers all repeated depths.
+
+The conjugate subset-product counts and final-layer growth argument in §5 only require signed ±1 differences, so the quantitative prime-divisor conclusion holds uniformly for **every actual repeated native owner in a fixed full cyclotomic tower**, at sufficiently large conductor, even when its owning irreducible factor has only that native supporting prime. The stronger full-box >Jh order bound from preceding notes still requires a witness; no such bound without witnesses follows from this congruence alone. For odd h, the congruence gives both ordinary and relative order at least h, and if the owning factor ideal equals P^h, both orders are exactly h (raising to h principal). Thus in that pure-factor case the quantitative prime-factor lower bound also forces h to have a power-size prime divisor.
+
+## 7. Explicit power exponents for the common prime divisor
+
+The estimates in §§2–4 give sharper explicit exponents than an unspecified positive tower-dependent c.
+
+For t=2, set w_ℓ=v₂(ℓ²−1)−1=max(v₂(ℓ−1),v₂(ℓ+1))≤log₂(ℓ+1). In §4 the choices m_ℓ≤w_ℓ+O(1), M=m_ℓ+φ(d), m≤M have constants depending only on the fixed base and its character fields. The two trace requirements n≥2m−2 and 2^(n−m+2)>d 2^M are therefore both fulfilled for n≥2w_ℓ+O(1). Thus the relative ℓ-part is stable at every step above 2w_ℓ+O(1). Using the final-layer relative-growth prime in §5 with b_n=n−O(n/log n) yields log₂(ℓ+1)≥b_n/2−O(1). Since N_n=constant·2^n, the common prime divisor of both actual class orders can be taken to satisfy
+\[
+\ell\ge N_n^{1/2-o(1)}.
+\]
+All constants are uniform among actual repeated owners in the fixed tower.
+
+For odd t, Washington's basis in §3 consists of s=φ(t−1) algebraic integers generating the fixed field E=Q(ζ_(t−1)), of degree s. In §2 choose any fixed integer k with 2k>s for the Fejér power. The frequency radius required is O(δ^−ρ), ρ=2k/(2k−s); the norm/logarithm argument then needs n−M≥s ρ log_t(1/δ)+O(1). For Washington's scaled digit targets δ is a fixed constant times t^−m, with m≤M≤w_ℓ+O(1), w_ℓ=v_t(ℓ^(t−1)−1). Thus n≥(1+sρ) w_ℓ+O(1) suffices for all trace requirements (in particular n≥2m−1), with constants depending on the fixed k and base but not ℓ. Since w_ℓ≤(t−1)log_t ℓ, final-layer growth gives, for every fixed ε>0 by first taking k large so ρ is sufficiently close to1, and then n large,
+\[
+\ell\ge N_n^{1/((t-1)(1+\varphi(t-1)))-\varepsilon}.
+\]
+Equivalently the common prime divisor is at least N_n^(1/((t−1)(1+φ(t−1)))−o(1)). Uniformity for each fixed ε follows from the fixed choice of Fejér power; this does not require varying k inside any of the earlier uniform bounds.
+
+These are quantitative restrictions on actual class orders, not estimates on the size of the square owner's prime itself, and do not exclude a repeated owner whose associated classes have such large prime divisors.
+
+More precisely, the dyadic argument gives w_ℓ≥n/2−O(n/log n), where w_ℓ=max(v₂(ℓ−1),v₂(ℓ+1)), so ℓ≡±1 modulo 2^w_ℓ with that depth. For odd t, for each fixed ε>0 the Fejér power can be chosen so that w_ℓ=v_t(ℓ^(t−1)−1)≥n/(1+φ(t−1)+ε)−O(n/log n) by the same stabilization threshold. Thus the large common class-order prime also satisfies the indicated deep cyclotomic congruence ℓ^(t−1)≡1 modulo t^w_ℓ. The constants in these O terms depend on the fixed tower and (in the odd case) ε.
+
+For pure Fermat seeds the dyadic bound strengthens to ℓ≫√N_n with an absolute fixed-tower constant, with ℓ≡±1 modulo a power of2 also ≫√N_n. Indeed each Q(ζ_{2^s}) has odd class number: start at Q(i), class number1; in each quadratic step exactly one finite prime (above2) totally ramifies and no infinite prime ramifies. Chevalley's ambiguous class number formula gives fixed-class order dividing lower class number. A nontrivial upper 2-part under the order2 Galois group would have nontrivial fixed 2-part (orbit counting), contradiction inductively. At sufficiently high layer n, take only the two distinct sign-orientations in Gal(K_n/K_(n−1)); the ±1 relative rigidity forces their class ratio nontrivial. This ratio lies in the relative norm kernel to layer n−1 and has odd order, so some ℓ≠2 dividing it grows in this very final layer and divides both actual orders. For this pure base d=1 the direct trace calculation allows m=M=w_ℓ+1 (inertness at every step from m), n≥2w_ℓ=2m−2 and P=2^(n−m+2)≥2^M. Take α1=1 and α2=P+1 directly, so equality P=2^M causes no problem. Hence stabilization holds for n≥2w_ℓ. Final-step growth forces w_ℓ>n/2, giving ℓ≡±1 modulo 2^(floor(n/2)+1) and ℓ≥2^(floor(n/2)+1)−1, which is ≫√N_n. More generally if tower-prime class parts have uniformly bounded size t^ν, choose a fixed L with t^L>t^ν; the t^L distinct relative class ratios over the final L layers already exceed that bound (pairwise distinct by ±1 rigidity on two orientations). The new prime is then forced in the final fixed number of layers; this applies, for instance, to regular-prime towers with trivial tower-primary part.
+
