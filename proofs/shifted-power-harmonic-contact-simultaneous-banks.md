@@ -63,3 +63,19 @@ This modulus has log L≪_(E,δ) logY·Y^(1/8). For given Z take Y a dyadic numb
 ## Scope and overlap
 
 The existing all-shifts recurrence theorem in [the all-shifts recurrence note](dyadic-eventual-squarefreeness-grh.md), §6, obtains a similar quantitative simultaneous ordinary bank after using bounded residual indices and positive lower relative natural density. Its earlier §1–5 prove the latter for fixed shifts using named Dedekind ERH and a determinant ordinary-density input. This note replaces the bounded-index step by the band-mean dichotomy, and also replaces positive natural density by (1), which is strictly weaker as a hypothesis on a prime set. Standard ingredients are the prime Mertens theorem, a divisor bound, averaging, and CRT. No assertion is made that arbitrary fixed shifts satisfy (1); in particular this does not prove the all-shift recurrence assertion without the named ERH. It applies equally to any actual ordinary-contact pool satisfying (1) for a fixed progression, whether or not individual index distributions are known. One may iteratively combine finite target menus if each target has such harmonic contact density on every fixed progression to be refined; the single-target conclusion itself does not suppose that stronger property.
+
+## Appendix: non-density moving-window version
+
+The same proof gives a substantially weaker qualitative hypothesis than (1), if only arbitrarily large banks and not a uniform interval assertion are requested. Keep the same actual ordinary-contact set S, and write A(X)=Σ_(p∈S,p≤X)1/p. Suppose
+
+    limsup_(X→∞) [A(X)−A((log X)^8)] = +∞.                    (3)
+
+Then arbitrarily large simultaneous ordinary banks of actual exact-depth contacts exist in the specified fixed exponent progression; no lower harmonic density is needed. In particular (3) follows from
+
+    limsup_(X→∞) [A(X)−logloglog X] = +∞,
+
+by prime Mertens. It also follows from merely positive upper reciprocal-prime harmonic density, but these are sufficient conditions, not necessary ones.
+
+Indeed select any sequence along which the moving-window harmonic mass tends to infinity. Set Y to the smallest dyadic number ≥(log X)^8, and X' to the largest dyadic number ≤X. Removing the two incomplete dyadic bands costs O(1/log Y)+O(1/log X), by the all-prime reciprocal bound on a dyadic interval. Thus H=A(X')−A(Y)→∞ on this sequence and H≤loglog X+O(1). Consider bands partitioning (Y,X'] and threshold H/4 for their means μ_Q. If one band reaches threshold, the large-mean branch in the main theorem gives ≥H/4 tame hits with no wild conflicts. Otherwise trim all d_p<p/(log p)^3 just as above: the discarded harmonic mass is O(H/(logY)^2)=o(H). Retained tame-hit mean is ≥H−o(H). The same expected-conflict bound now uses (log X')^4≤Y^(1/2), and remains o(1). Hence after deleting conflicts there are at least H/2 tame hits for large X. The ordinary wild lifts and CRT finish exactly as in the main theorem, with any prescribed finite exact depths for the selected primes. No upper bound on exponent intervals for every Z is claimed under (3).
+
+The quantitative statement in the main theorem still uses the stronger lower harmonic-density hypothesis (1). This appendix is only a sufficient condition on a single genuine ordinary-contact bank and does not assert that a fixed arbitrary shift meets it.
