@@ -127,6 +127,43 @@ For \(L=1\) the induction is empty and \(q_0=1\) suffices. The choice is possibl
 
 For \(B=N^{o(1)}\), the same argument, with arbitrarily small fixed \(\epsilon\), even shows that every fixed-position noninitial continued-fraction digit is \(N^{o(1)}\). The incompatible phase is essential: in a compatible phase the genuine rational anchor in (1) can have an exponentially large next digit, and (7) is not asserted there.
 
+## 4. The compatible phase: mandatory giant continued-fraction digit at every owner height
+
+The opposite power phase has a precise, different behavior. Quadratic rational-anchor convergence and giant digits already occur in [the dyadic +3 rational-ray note](dyadic-rational-ray-and-cofactor-certificates.md) and [Farey transfer](shifted-power-plus3-square-root-farey-transfer.md). Here the higher-power case, all-height uniformity, and full denominator corridor complement the incompatible-phase exclusion. Keep \(A,c,r,e,a\) as in §1 and restrict \(n=rm+j\) to a fixed residue with \(\alpha=(A^j/a)^{1/r}\in\mathbb Q\). Write \(N=A^n\), \(t=e/r\), and
+\[
+ \theta=(R/a)^{1/r},\qquad x_0=\alpha A^m/B^t.
+\]
+Let \(q_0\) be the reduced denominator of \(x_0\). At every sufficiently late actual owner:
+* \(q_0\asymp B^t\), \(\theta\) is irrational, and \(x_0\) is a regular continued-fraction convergent of \(\theta\).
+* Its next partial quotient \(b_0\) satisfies
+\[
+ b_0\asymp N^{1-1/r}/B^t.
+\tag{8}
+\]
+For \(r\ge3\), this is uniformly at least a constant times \(N^{1-2/r}\), even when the owner has full exponential height. For \(r=2\), it is \(\asymp\sqrt R\), which likewise tends to infinity uniformly over actual owners.
+* For a fixed sufficiently small \(\kappa>0\), any other rational \(u/v\ne x_0\) with \(1\le v\le\kappa N^{1-1/r}\) satisfies
+\[
+ |\theta-u/v|\ge1/(2q_0v).
+\tag{9}
+\]
+Thus any other convergent in this entire denominator range has \(v<2q_0\), and its next digit is at most \(2q_0/v\). The denominator immediately after the anchor is \(\asymp N^{1-1/r}\). There is a genuine jump across the intervening denominator scales.
+
+Proof. The valuation of \(B\) at every prime of \(A\) is bounded by the corresponding valuation of \(c\) for all large \(n\). In reducing the fraction \(\alpha A^m/B^t\), the cancellation with \(B^t\) is therefore bounded by a fixed factor (the numerator and denominator of fixed \(\alpha\) contribute only another fixed factor). This gives \(q_0\asymp B^t\).
+
+If \(\theta\) is rational, its reduced denominator is bounded in terms of fixed \(a\) because \(a\theta^r=R\) is integral. Applying (2) with \(x=\theta\), where (1) is impossible since \(c\ne0\), contradicts \(|c|\gg N^{1-1/r-\epsilon}\) for large \(n\). In fact \(R\to\infty\) uniformly over actual owners: otherwise some fixed positive integer \(R_0\) recurs infinitely, and the same application of (2) with coefficient \(a=R_0\), \(x=1\) gives that contradiction.
+
+By the mean-value theorem at \(N\), since \(c\ne0\) is fixed,
+\[
+ |\theta-x_0|\asymp
+ \frac{1}{B^t N^{1-1/r}},\qquad
+ q_0^2|\theta-x_0|\asymp \frac{B^t}{N^{1-1/r}}.
+\]
+As \(B^e\le N+c\), the latter tends to zero for \(r\ge3\), by the bound \(O(N^{2/r-1})\). For \(r=2\) it is \(O(R^{-1/2})\), again tending to zero. Legendre's criterion therefore makes \(x_0\) a convergent. The standard upper and lower convergent errors in terms of the next partial quotient \(b_0\) are between \(1/((b_0+2)q_0^2)\) and \(1/(b_0q_0^2)\). This proves (8) with fixed constants, and the denominator recursion gives the asserted next denominator.
+
+Finally, distinct reduced rationals have distance at least \(1/(q_0v)\). Subtract the anchor error: if \(v\le\kappa N^{1-1/r}\) with sufficiently small fixed \(\kappa\), that error is at most \(1/(2q_0v)\). This proves (9); comparing to the upper convergent error \(<1/v^2\), or to \(<1/(bv^2)\) for a specified next digit \(b\), gives the remaining conclusions.
+
+This compatible-phase description is elementary once eventual irrationality and unbounded cofactor size have been established by the gap lemma. It isolates a mandatory rational anchor rather than imposing an arbitrary low-complexity condition on the cofactor.
+
 ## Scope
 
-The distance bound is uniform for all actual removed powers and rational approximants, even when their heights are exponential. It excludes growing owners in the stated near-power tubes and bounded continued-fraction periods in the incompatible phase. It complements, rather than supersedes, the [parity-compatible elementary Pell exclusion](shifted-dyadic-actual-near-square-cofactor-pell.md), which reaches other square-owner ranges by exploiting the exact shape of the Pell field. No claim is made about an arbitrary cofactor's distance to the union of all possible power classes, or about infinitely many squarefree fixed shifts.
+The distance bound is uniform for all actual removed powers and rational approximants, even when their heights are exponential. It excludes growing owners in the stated near-power tubes and bounded continued-fraction periods in the incompatible phase, and isolates the mandatory giant-digit anchor in the compatible phase over the specified denominator corridor. It complements, rather than supersedes, the [parity-compatible elementary Pell exclusion](shifted-dyadic-actual-near-square-cofactor-pell.md), which reaches other square-owner ranges by exploiting the exact shape of the Pell field. No claim is made about an arbitrary cofactor's distance to the union of all possible power classes, or about infinitely many squarefree fixed shifts.
