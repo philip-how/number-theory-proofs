@@ -1,0 +1,67 @@
+# Adjacent actual prime-power projections of 2^n+3: cross mixed norm, short-generator rigidity, and owner-local cancellation
+
+AI-assisted proof note, 30 December 2026. Independent internal mathematical audit checked the algebraic and quantitative arguments; not a Lean formalization or human peer review. Conditional arithmetic theorem, using the same named rational and fixed quadratic ABC statements as [the norm-three projection theorem](https://github.com/philip-how/number-theory-proofs/blob/2f915fe3023f58040d1b3f68348363afa7c86278/proofs/dyadic-plus3-ramified-norm-three-projection.md). The algebraic polynomial, resultant and local identities below are unconditional whenever their fields are distinct. No arbitrary prime-square owner exclusion is proved.
+
+## 1. Cross resultant from one actual repeated prime
+
+Let F=2^n, S=F+3, and p≥5 be any actual prime having p^j|S with j≥2 (not necessarily the full depth). Put x=p^j,z=p^(j−1), y=S/x, σ=(−1)^(n+1), and t=1 for σ=+1, t=2 for σ=−1. For an actual divisor i=x,z use the compatible norm-three projection
+ L_i=S/i+σ i, Δ_i=L_i²−12σ=D_i w_i², λ_i=(L_i+√Δ_i)/2,
+ K_i=Q(√D_i).
+The named projection theorem yields uniformly log x=o(log F), D_i=F^(2−o(1)), and D_x,D_z>1. Its §9 field-separation bound gives gcd(D_x,D_z)≪(max(x,z))^8=F^o(1), since x,z distinct with common sign. Thus K_x≠K_z, their compositum L is biquadratic, and its mixed quadratic subfield K=Q(√D) has D=D_xD_z/gcd(D_x,D_z)^2=F^(4−o(1)). In particular these conditions hold all along sufficiently large actual labels, even if p or j vary or stay fixed.
+
+Set u_i=i λ_i, so u_i solves T²−(S+σi²)T+3σi². The difference of these two monic polynomials is σ(z²−x²)(3−T), and N(u_i−3)=−3F. Therefore
+ N_{L/Q}(u_x−u_z)=−3F(x²−z²)².
+Normalize δ=(u_x−u_z)/z=p λ_x−λ_z, an algebraic integer since x=pz. Its field norm is exactly −3F(p²−1)². Let γ=N_{L/K}(δ). Then
+ N_{K/Q}γ=−3F(p²−1)²,
+ γ=(2·3σ(p²+1)−pL_x L_z+p√(Δ_xΔ_z))/2,
+ γ−barγ=p√(Δ_xΔ_z).
+The square-root orientation is fixed by simultaneous conjugation of the two projection roots when taking N_{L/K}. Indeed δ·δ^{simultaneous conj}=p²·3σ+3σ−p(λ_x λ_z'+λ_x' λ_z), yielding the displayed formula. In particular its odd norm support is 3 and divisors of p²−1; the actual owner p cancels out completely. This normalization works at every adjacent actual pair, not merely j=2.
+
+## 2. Moving non-Pellian quartic and its height
+
+Use a polynomial argument T (to be specialized at F). Write A=σx²,B=σz², a=(A−3)(B−3), b=A+B+6, d=12(A−B)², and
+ f(T)=((T+A−3)²+12T)((T+B−3)²+12T)=Q(T)²+dT,
+ Q(T)=T²+bT+a.
+These are monic quartics with integer coefficients and h=log(2+max|coeff f|)=O(log(2+x))=o(log F). Both quadratic factors separately are squarefree since their discriminants are 48A,48B nonzero. A common root would give 2T=6−A−B by subtraction, then (A−B)²−24(A+B)+144=0. This is impossible: |A+B|≥650 and |A−B|≥(24/26)|A+B| since x²/z²=p²≥25. If A+B positive the quadratic term dominates 24(A+B); if negative every contribution is positive. Thus f is squarefree. Further f(F)=x²z²Δ_xΔ_z=D W² with W positive integer, and f(F)=F^(4+o(1)), D=F^(4−o(1)) from §1. Consequently W=F^o(1). This uses exactly the cited named ABC height estimate; no ABC for a moving degree-four field is needed. The exact expression from §1 now becomes γ=(√f(F)−Q(F))/(2z²), with Nγ=−dF/(4z⁴)=−3F(p²−1)².
+
+The quartic curve Z²=Q(T)²+dT has the birational elliptic cubic
+ V²=X³+(b²−4a)X²+2bdX+d²,
+ X=2(Z+Q(T)), V=2XT+bX+d,
+ inverse T=(V−bX−d)/(2X).
+Indeed putting X=2(Z+Q) makes the quadratic identity X T²+(bX+d)T+aX−X²/4=0. Completion gives the displayed cubic, nonsingular because the quartic is squarefree and the birational genus is one. The two infinities map to the identity O (positive Z branch) and P=(0,−d), since the negative branch has X∼−d/T, V∼−d. The tangent slope at P is −b, so
+ X(2P)=4a, V(2P)=d+4ab.
+As a≠0 and d≠0, addition P+2P uses slope b+d/(2a) and gives
+ X(3P)=(d/(2a))(2b+d/(2a)).
+This coordinate is finite and is nonintegral even after multiplication by 9. To verify the last assertion, put r=d/(2a)=m/k in lowest terms, k>0. The denominator of r(2b+r) is exactly k², as gcd(m(2bk+m),k)=1. If 9X(3P) were integral we would have k|3, hence 2a|3d. But gcd(a,d)≤12·4⁴=3072: gcd(a,z²)=1 since p≠3, and each of A−3 and B−3 has gcd with p²−1 dividing |σ−3|≤4, because x²,z²≡1 mod p²−1. Also gcd(U,V²)≤gcd(U,V)^2 for positive absolute integers. As d=12 z⁴(p²−1)², the claimed bound follows. On the other hand |a|≥(625−3)(25−3)=13684>3·3072, contradiction to 2a|3d. This proves the required denominator defect (uniformly for all p≥5,j≥2).
+
+On the integral short Weierstrass equation obtained by X'=9X+3(b²−4a), V'=27V, the coordinate X'(3P) is therefore nonintegral. Classical Lutz–Nagell implies 3P and hence P are nontorsion. A polynomial unit A_0+B_0 Z of constant nonzero norm, with B_0≠0, would have divisor supported at the two infinities and nonconstant affine regular inverse; its divisor would be a nonzero multiple of O−P, impossible. Thus this quartic is non-Pellian. The least degree κ of a nonzero polynomial norm A_0²−f B_0² with B_0≠0 is exactly one: constant was just excluded, and Q(T)±Z gives norm −dT.
+
+## 3. Quantitative small-house classification, including dyadic norm exclusion
+
+Let H=(log F)^(3/2)/sqrt(log(2+x)). We claim that for an absolute sufficiently small C>0 and sufficiently large actual labels, any nonrational algebraic integer ξ∈K with log house(ξ)≤C H and |Nξ|=2^e s, where e≥0, s a positive odd integer, log s=o(log F) and log|Nξ|≤(1+o(1))log F, is a rational multiple of γ or barγ. In particular no nonrational algebraic integer with pure dyadic absolute norm at most F (or even F^(1+o(1))) has this short house. Conversely the actual displayed γ, barγ and all their integral rational multiples in the stated norm and house ranges are included; the original γ has norm 3F(p²−1)², size at most F^(2+o(1)) at both real places, and hence meets the bounds. The statement is uniform along sequences with the stated little-o conditions.
+
+Proof: use the polynomial Padé specialization lemma and its Cramer argument in §§1,5 of the pinned [non-Pellian polynomial small-norm gap](https://github.com/philip-how/number-theory-proofs/blob/72ec5fc88da7f77cab27c10555ce157f97819b7c/proofs/nonpellian-polynomial-small-norm-height-gap.md). We detail the adaptation to norm up to F^(1+o(1)). Write L0=log F. If |Nξ|≤F^(7/8), then W²=F^o and κ=1 permit direct application of §1 with δ=1/16, excluding small house. Otherwise 7/8 L0<log|Nξ|≤(1+o(1))L0, so e log2≥(7/8−o(1))L0 and ≤(1+o(1))L0. After signs/conjugation write ξ=(v+u√D)/2, u,v>0 integers, since a pure √D multiple would have norm ≥D/4≫F^(1+o(1)). Put A0=Wv,B0=u. Then A0²−f(F)B0²=±4W²2^e s.
+
+Choose M=floor(c₁ sqrt(L0/h)) with c₁ sufficiently small, and C small relative to c₁, using h=O(log(2+x)). The pinned lemma gives β=log B0/L0≤M/2+o(1). Consecutive polynomial-CF denominator degrees differ exactly one (g=2,κ=1), so take d_j≤β<d_{j+1}≤M. The integral rescaled convergent pairs have coefficient logarithms O(M²h), adjacent determinant Δ integer nonzero of the same logarithmic size, and evaluated approximation errors ≤exp(O(M²h)) F^(−d_next). The actual error A0−B0√f(F) has size ≪W²|Nξ|/(B0 F²). In the Cramer numerators the largest F exponent for actual-error products is log_F|Nξ|−2+d_{j+1}−β≤o(1), while the convergent-error products have nonpositive exponents. Thus both Cramer numerators and Δ have logarithmic size O(M²h)+o(L0). The corresponding rational polynomial pair A_*(T),B_*(T) with integral numerators over common Δ evaluates to A0,B0 and has coefficient logarithms O(M²h)+o(L0) after clearing Δ.
+
+The integer polynomial
+ 2^max(0,n−e) Δ²(A_*²−f B_*²) ∓4 W² s 2^max(0,e−n) Δ² T
+vanishes at F. The factor 2^max(0,n−e) has log ≤(1/8+o(1))L0, whereas 2^max(0,e−n), W, s have log o(L0). Hence all its coefficient log-sizes ≤L0/8+O(c₁² L0)+o(L0)<L0/2. Integer leading-term dominance at F forces it to vanish identically. Therefore A_*²−fB_*² = a_0 T for some a_0∈Q×, and B_*≠0 by evaluation.
+
+On the smooth quartic, A_*+B_*Z is regular affine with norm a_0 T, so its finite divisor consists of one simple zero over T=0 (norm pushforward to T-line). The two points over 0 are distinct rational points because f(0)=a²≠0. The two known affine polynomial elements Q±Z have norm −dT and each has one simple zero over a different point at 0. Taking the ratio to the one with the same finite zero gives a rational function without zeros or poles at any finite point. Its divisor is therefore supported at the infinities O,P; their difference is nontorsion by §2, so this divisor vanishes. Hence the ratio is a nonzero constant, rational because the curve has rational points and the functions are defined over Q. Evaluating at T=F and undoing signs/conjugation, ξ is a rational multiple of γ or barγ (since √f(F)=W√D). The signed rational norm squareclass is consequently −3F in Q×/Q×². This cannot equal ±2^e since its 3-valuation is odd. Thus dyadic norm is excluded. The known γ itself is integral from §1 and its norm and archimedean size are as stated. No claim is made about generators with much larger house or norms of non-dyadic shape.
+
+## 4. Explicit dyadic and odd class relation; no new genus contradiction
+
+By the projection theorem §2, both K_x,K_z split at 2. Their scaled roots u_i have two local values close to 3 and σ i², respectively, to precision n−t (valuation normalized by v₂2=1): this follows from N(u_i−3)=−3F and trace difference F+σi²−3 of exact valuation t; the other root approximation follows by sum. Put s₂=v₂(p²−1)=v₂(x²−z²), with s₂=o(n) under the height hypothesis. In the four embeddings A A,A B,B A,B B (A denotes near 3, B near σi²), δ has valuations n+s₂−2t,t,t,s₂: mixed branches have depth t because approximation errors exceed t; the B B difference has depth s₂ because errors exceed s₂; the A A one follows from norm valuation n+2s₂. Simultaneous conjugation pairs A A with B B and A B with B A, so γ in mixed K has dyadic depths n+2s₂−2t and 2t. Stripping rational 2^(2t) leaves one oriented dyadic prime P₂ of exponent m'=n+2s₂−4t. These are positive for sufficiently large n.
+
+At 3 both Δ_i have valuation 1, as L_i divisible by 3 and Δ_i=L_i²−12σ; their unit classes Δ_i/3 mod3 are both −σ. Thus Δ_xΔ_z is a square in Q₃×, so mixed K splits at 3. Its norm exponent in γ is 1+2v₃(p²−1), odd. For every odd q≠3 dividing Nγ the norm exponent is even. In a quadratic field this means either both split valuations have same parity (divide rational q if both odd), or one inert valuation whose odd parity can be stripped by rational q, or one ramified valuation that is automatically even. At 3 its two split valuation parities differ, so choose the unique orientation P₃ with odd exponent and remove that single bit. Removing also the rational factors described above gives an exact principal ideal relation
+ (γ/(2^(2t)R))= P₂^(m') P₃ a_1²,
+for some odd positive rational integer R supported on p²−1 (only a factor of exponent one at each q≠3 is needed) and a_1 an integral ideal supported on odd primes. Here γ's reduced odd valuations remain nonnegative; q at3 requires no rational removal. In ordinary class group,
+ m'[P₂]+[P₃]+2[a_1]=0.
+The relation in the narrow class group must retain the negative signed norm: at each odd prime q|D, q≠3, the standard narrow genus character from prime discriminant q* applied to a principal ideal with negative norm is sign(q*)=(−1/q), while χ(P₂)=(2/q), χ(P₃)=(3/q). Thus (2/q)^n(3/q)=(−1/q), i.e. (−3F/q)=1. This is already automatic from q dividing at least one Δ_i: the scaled discriminant i²Δ_i=(F+σi²−3)²+12F shows that −3F is a nonzero square modulo every such q (q odd, q≠3; F is a power of 2). This includes q=p if it occurs. Therefore the genus relation supplies no extra owner restriction, and arbitrary 2-class or class-order closure is not asserted.
+
+## 5. Actual owner p cancels from norm but remains in anti congruence
+
+At p, Δ_z is a unit since z=p^(j−1) is nonfull and S/z divisible p, so L_z divisible p and Δ_z≡−12σ modp. Since p∤Nγ, γ is a unit in all p-local factors. The explicit formula of §1 implies γ≡3σ modulo p O_{K,p}: its rational trace term pL_x L_z is divisible p², and p√(Δ_xΔ_z) lies in p O_{K,p}. Also γ−barγ=p√(Δ_xΔ_z), so if p∤Δ_x the anti ratio γ/barγ−1 has exact p-adic depth one in every component. More generally its depth is 1+(1/2)v_p(Δ_x). The same holds for its anti logarithm by local log convergence at p≥5. Thus the explicit principal relation is killed by its given principal generator at anti modulus p but not at modulus p² in the unramified-unit case. No exact ring-class group order follows solely from this: a different generator differing by a global unit may cancel the remaining anti residue at level p². The odd norm support excludes p, but the explicit generator still records it locally.
+
+The new result is the adjacent actual-owner cross mixed field and its short near-linear norm classification, complementing the same-trace +1 and incompatible-shift mixed-field results. It does not rule out the existence of the original square owner, and the ordinary class group and local congruences remain compatible with one.
