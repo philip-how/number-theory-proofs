@@ -126,3 +126,61 @@ The centered sextic in the first example has exactly κ=2, including its transla
 Affine change of variable and nonzero square scaling of the polynomial preserve the minimal norm degree. Thus f(T)=∏_{j=0}^5(T+j) also has κ=2: take Y=2T+5 and scale z by 8 to recover the same centered sextic. At factorial arguments its squarepart satisfies W²≤F^(1+o(1)) by the zero-root argument above, and κ=2 makes this fit the cutoff F^(2−δ) with fixed δ∈(0,1), for instance δ=1/2. This gives the same quantitative regulator lower bound for the zero-root sextic and, more generally, every fixed non-Pellian monic polynomial with this even-polynomial odd-degree quotient and a rational center. The auxiliary quotient argument is independent of ABC; only the arithmetic W² estimate uses the earlier fixed-field ABC radical bound.
 
 No fixed-shift owner exclusion follows from any of these regulator lower bounds. The genuinely new ingredient is the small-norm height gap from growing polynomial Padé degrees with controlled common denominators; the earlier ABC discriminant estimate supplies its actual arithmetic hypotheses.
+
+## 4. Deficit-sensitive quantitative small-norm height gap
+
+Refinement of the general non-Pellian Padé lemma in §1. Retain its monic squarefree non-Pellian polynomial f, degree 2g fixed, minimum polynomial norm degree κ≥1, coefficient logarithm h=log(2+max|coeff f|), large integer F with L=log F, and f(F)=D W². Let ξ be a nonrational integer in Q(√D), with nonzero integral norm. Define its logarithmic deficit
+[
+ S=\kappa L-\log(W²|N\xi|).
+]
+There exist constants c_g,C_g>0 depending only on g such that whenever S≥C_g h (and F is sufficiently large), 
+[
+\boxed{\log\max(|\xi|,|\bar\xi|)\ge c_g L\sqrt{S/h}.}
+]
+Thus this tends superlogarithmic even when the savings from the critical weighted norm F^κ are subexponential, provided S/h→∞. The principal theorem for any fixed δ is the special case S≥δ L.
+
+Proof. Since W²|Nξ|≥1, 0<S≤κL≤(g−1)L. Taking C_g large, S≥C_g h ensures h/L small enough for f(F)≫F^(2g), positive. Moreover D>1, since W²≤F^κ and κ≤g−1. Normalize signs/conjugation so ξ=(v+u√D)/2 with v,u>0; v=0 would make W²|Nξ|=f(F)u²/4≫F^(2g), impossible. Put A=Wv,B=u and a=√f(F). Their norm difference is A²−f(F)B²=4W²Nξ, hence
+[
+ |E|=|A-aB|\ll e^{-S} F^{\kappa-g}/B.
+]
+Choose M=floor(c_0√(S/h)) with c_0 small depending only on g, then C_g so large that M≥4g. The polynomial-CF coefficient bound H_M=O_g((M+1)²h) from the principal theorem is ≤O_g(c_0² S), so H_M ≪_g c_0² L as well. Take c_0 small enough to ensure all evaluation estimates of that theorem and all enlarged constants below.
+
+If log max(|ξ|,|ξ'|)≤(M/2)L, then β=log B/L≤M/2+o(1) and two consecutive denominator degrees d_j≤β<d_{j+1}≤β+g−κ≤M exist. Express (A,B) in the adjacent integral convergent pair basis, with common nonzero integer denominator Δ equal to their constant determinant. As before, the two Cramer numerators are sums of actual-error and convergent-error products. Actual-error products are bounded by exp(O_g(H_M)−S) times F^(κ−g+d_next−β) or F^(κ−g+d_j−β), nonpositive exponents because d_next−d_j≤g−κ and d_j≤β. The convergent-error products are exp(O_g(H_M)) times F^(β−d_next) or F^(β−d_nextnext), again nonpositive. Therefore the two numerators and Δ have log-size O_g(H_M), independently of S except through M.
+
+Take the polynomial pair (A_*,B_*) in this same combination over Q[T], and integer norm polynomial Q_*=Δ²(A_*²−fB_*²). Since B_*(F)=B>0, Q_* is nonzero of degree at least κ; its coefficient log-sizes are O_g(H_M). Leading-term dominance yields |Q_*(F)|≥½F^κ by the chosen c_0 (as S≤gL). But at the actual specialization,
+|Q_*(F)|=4Δ²W²|Nξ|≤4 F^κ exp(−S+O_g(H_M)).
+Choose c_0 to make O_g(H_M)≤S/2, and C_g such that 4 exp(−S/2)<1/2 for S≥C_g h. This contradicts dominance. Thus log house>(M/2)L≫_g L√(S/h), with absolute g-dependent constants.
+
+Applications near the weighted norm boundary: for fixed f and W²≤F^κ exp(−G(F)) with G(F)→∞, the regulator is ≫_f log F √G(F), even if G(F)=loglog F (assuming the squarefree parameter is nontrivial, already implied by the bound). More generally the same house gap holds for elements of norm up to F^κ exp(−G(F))/W². In the actual mixed projection quartic κ=1,h≍log(2+x), a small-house primitive dyadic generator must satisfy deficit S=n log2−(d log2+2logW) ≪h times the squared normalized house; the known β0 has d=m and deficit at most 2t log2=O(h), consistent with this barrier. This is a refinement, not an unrestricted prime-square-owner exclusion.
+
+## 5. Exact short primitive dyadic generator classification in the actual mixed field
+
+Retain the notation of §2: F=2^n, actual odd square x=p², P_x(T)=((T+1)²−x⁴)²+16x⁴T, P_x(F)=D0 W², log x=o(log F), log W=o(log F), K0=Q(√D0), t=v₂(x²−1), m=n−2t. Let
+β=(y²−x²+√(Δ+Δ−))/2, β0=β/2^(t+1)
+be the primitive principal dyadic generator from the mixed projection theorem. There is an absolute c>0 such that for sufficiently large rows, the only nonrational primitive algebraic integers ξ∈K0 whose ideal is a power of one prime above 2, |Nξ|=2^d≤F, and
+[
+\log\max(|\xi|,|\bar\xi|)\le c (\log F)^{3/2}/\sqrt{\log(2+x)}
+]
+are ±β0 and ±β0'; in particular d=m. Conversely these four generators do satisfy the stated house bound eventually, by their size ≍F^2 up to subpowers.
+
+Proof. Fix a small absolute δ0>0, say 1/8. By the earlier small-norm height gap with κ=1, W²=F^o(1), the case d≤(1−δ0)n is impossible at this house bound (choose c sufficiently small for δ=δ0/2). Thus assume (1−δ0)n<d≤n. After signs/conjugation normalize ξ=(v+u√D0)/2 with v,u>0, as in that proof; v=0 would violate |Nξ|≤F since D0=F^(4−o(1)). Set A=Wv, B=u, so A²−P_x(F) B²=±4W² 2^d. Repeat the exact Padé argument in the prior theorem with denominator degree bound M=floor(c_1 √(log F/log(2+x))), choosing c_1 small. The squarefree quartic is non-Pellian and hence its consecutive denominator degrees differ exactly one (1≤gap≤g−κ=1). The Cramer numerators remain ≤exp(O(M² log(2+x)+log W+1)): in the earlier expressions the largest exponent of the actual error term after multiplication by B_next is d/n−2+d_next−log_F B≤d/n−1≤0. Other terms have nonpositive exponents as before. Consequently the polynomial pair A_*,B_* with common integer determinant denominator Δ has integral numerators of logarithmic coefficient sizes O(M² log(2+x)+log W). Their values at F are A,B.
+
+The norm at F equals the evaluation of the rational linear polynomial ±4W² 2^(d−n) T. Thus the integer polynomial
+[
+2^{n-d}\Delta^2\left(A_*^2-P_x B_*^2\right)\mp4 W²\Delta^2 T
+]
+vanishes at F. Its coefficient log-sizes are bounded by (n−d)log2+O(M² log(2+x)+log W+1), ≤δ0 log F+O(c_1² log F)+o(log F). Choose c_1 small so these are <(1/2)log F eventually. Integer polynomial dominance forces the identity
+A_*²−P_x B_*²=±4W² 2^(d−n) T
+over Q[T]. Here B_*≠0 since its evaluated B>0.
+
+On the smooth projective curve Z²=P_x(T), the polynomial element A_*+B_*Z is regular on the affine curve and has norm aT with a rational nonzero constant. Its finite divisor consists of one simple zero over T=0 (norm pushforward to the T-line). The two points over T=0 are distinct rational points because P_x(0)=(1−x⁴)²≠0. The known norm-linear elements S_0+Z,S_0−Z, where S_0(T)=(T+1)²−x⁴, each vanish simply at one of the two points, since their product is −16x⁴T. Choose the corresponding element and take its ratio with A_*+B_*Z. This ratio has neither zero nor pole at any finite point, so its divisor is supported at the two infinities. As the difference of infinities is nontorsion (pointwise certificate in prior theorem), such a divisor must vanish, and the ratio is a constant in Q× (the curve has rational points and is geometrically integral). Hence A_*+B_*Z is a rational multiple of S_0±Z. Evaluating at T=F and using √P_x(F)=W√D0 and S_0(F)=x²(y²−x²), we get ξ a rational multiple of β or β' (undo normalization/conjugation as needed).
+
+The norm of β is −4F, so a rational multiple yielding absolute norm 2^d has multiplier a signed rational power of 2, necessarily an integral power of 2 by rationality. The two dyadic depths of β are t+1,n−t+1. Primitivity (integral ideal supported on just one dyadic prime) forces the multiplier ±2^(−t−1). This proves the classification; the converse follows from log house β0≤(2+o(1))log F and log(2+x)=o(log F). No unrestricted owner exclusion: a shorter principal dyadic class relation can still require a generator of much larger house.
+
+### Removing the norm cap and classifying all short dyadic S-units
+
+Put H=(log F)^{3/2}/√log(2+x). Shrinking the positive absolute constant c in the preceding theorem, every primitive nonrational dyadic-supported integer ξ with log house at most cH is ±β0^k or ±(β0')^k for an integer k≥1, with no a priori norm cap. Indeed choose orientation β0 to match the unique prime supporting (ξ)=P^d, d>0. Since |Nξ|=2^d≤exp(2cH), writing d=km+r with k≥0, 0≤r<m gives k≤2cH/(m log 2)=(2+o(1))cH/log F. Then η=ξ/β0^k is integral with ideal P^r. We have log house(β0)≤(2+o(1))log F and |Nβ0|=2^m, so log house(β0^-1)≤(1+o(1))log F, and log house η≤(3+o(1))cH. Taking c smaller than one third of the previous bounded-norm cutoff (and the regulator lower-bound constant), η lies within that cutoff. If 0<r<m, it cannot be rational by the primitive single-prime support, nor nonrational by the bounded-norm classification, contradiction. If r=0, η is a unit and the regulator lower bound forces η=±1 (any nontrivial unit in a real quadratic field has house at least its fundamental unit). Thus d=km and ξ is a power as claimed.
+
+For any integral nonzero element supported only at the two dyadic primes, remove its maximal rational factor 2^j, j≥0; integrality and primitivity of the residual ideal follow from its two exponents, and its house does not increase. Rational residuals are ±1. Thus the only such elements within a suitably shrunk house cutoff are ±2^j β0^k or ±2^j(β0')^k with j,k≥0, restricted of course to powers actually satisfying that cutoff.
+
+Equivalently for arbitrary nonzero dyadic S-units in K0 with the absolute logarithmic Weil height h(ξ)≤c'H for sufficiently small absolute c', the group membership ξ∈⟨−1,2,β0⟩ holds. To see this, multiply by 2^j with j=max(0,−v_P ξ,−v_{P'} ξ) to make integral. Each negative dyadic valuation contributes its magnitude times log2/2 to h(ξ), so j log2≤2h(ξ); also log house ξ≤2h(ξ) since each embedding contributes log^+ /2. Hence the normalized integral element has log house at most 4h(ξ), in the preceding cutoff when c' small. Dividing back proves membership because β0'=−2^m/β0. This classifies short elements, not the entire dyadic S-unit group, and allows a shorter ideal class order with generators exceeding the height cutoff. No arbitrary square-owner exclusion.
