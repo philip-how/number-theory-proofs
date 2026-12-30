@@ -67,3 +67,16 @@ Set b=h+1−w≥1. As in the previous adaptive translation, p∤old L,d, choose 
 with new translation t''=t'+Hj. This is reduced, preserves all earlier states, and by multiplication identity gives exact depth h in the new row. Its modulus lcm(old L,d,p^b) contains 4p and ord_(p^(h+1))(A)=d p^b, as required for further inductive shifts and reciprocal exact-depth transfer. Continue finitely through all labels and bank sizes. Nothing changes in the previous privacy proof or inverse-prime-parameter binomial argument.
 
 Thus, for example, c_i=1 and any finite prescribed signed exponent pattern, one can force simultaneously arbitrarily high powers of distinct private primes at each row on some fixed arithmetic progression of common exponents. All pattern data and bank sizes are prescribed FINITE in advance; no single progression is asserted to cover arbitrarily many consecutive rows independently of those choices. No assertion of squarefree infinitude follows.
+
+
+## Full integer progression version
+
+The exact-depth and private contact conclusions also hold on full progressions of integer parameters, with positive natural density, not just on the prime-parameter rows. Given a finite bank and the modulus L and reduced residue u from any of the constructions, put
+
+    L'=lcm(L, (p−1) over all selected primes p).
+
+Choose one sufficiently large prime n_* ≡u mod L not dividing L', and refine to u'=n_* mod L'. This is reduced, and its inverse mod L' refines the original inverse class mod L. Now allow every sufficiently large positive INTEGER n≡u' mod L' and integer m≡(u')^(-1) mod L'.
+
+On the original side the exact depths follow from the already frozen lifted orders modulo p^(h+1); no primality of n is needed. Original privacy follows from p not dividing the fixed nonzero differences of signed scaled labels. On the reciprocal side the signed binomial transfer uses only m odd, p∤m, and nm≡1 modulo the relevant lifted order; all follow from the inverse congruence modulo L' since 4p and every lifted order divide L. For reciprocal privacy at two distinct labels, the hypothetical simultaneous contact gives (k_i/k_j)^m≡1 mod p as before. Its order divides m and p−1. But gcd(m,p−1)=1 because p−1 divides L' and m is in a reduced class modulo L'. Therefore k_i≡k_j mod p, contradicting the forbidden pool. This proves exact depths and privacy for all integer parameters in these fixed inverse progressions. The quadratic Dirichlet character χ_p remains −1 throughout since 4p|L', and on prime parameters is exactly the earlier Legendre symbol.
+
+Each integer parameter class has natural density 1/L'. The original common exponent N=Hn−t lies in a single progression modulo H L', with natural density 1/(H L') among all positive exponents and relative density 1/L' within the originally prescribed exponent progression. All selected patterns, depths and privacy conclusions of the theorem in question hold at every sufficiently large exponent in this progression. This adds no uniform positive lower bound independent of the finite pattern or choices of witnesses. No squarefree-infinitude conclusion is asserted.
