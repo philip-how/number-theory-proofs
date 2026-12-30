@@ -172,3 +172,7 @@ For a native repeated owner P≠R in the correction case, the irreducible factor
 For arbitrary moving odd m and C!=4, any actual native owner of even depth h has a non-pure-P-power irreducible factor, by Granville odd characteristic valuation (and division by3 in correction case). Therefore uniformly for sufficiently large odd m,
  ord[P] > h floor((1−ε) logloglog m/log9)
 at every even-depth native p owner, unrestricted p height. For C4 or odd h retain the pure-factor-power exception from §7; no claim of general odd-depth exclusion. This is stronger than class order>h while much weaker than fixed-shift closure. Bounded principal relation/subgroup count from §7 applies with 2J similarly admissible; in pure 3-power correction omit separately principal R from support and use one factor group on primitive part.
+
+## 9. Removing the even-depth Aurifeuillian exception
+
+The companion [Gaussian Jacobi parity proof](gaussian-aurifeuillian-nonsquare-norms.md) establishes that both Gaussian Aurifeuillian factor norms are nonsquare for every odd m>3. Thus the even-depth conclusion of §8 holds also when C=4: uniformly for sufficiently large odd m and any dyadic C≥2, an actual native owner of even depth h has class order exceeding h floor((1−ε)logloglog m/log9). The odd-depth pure-factor-power exception remains. See also the [bounded multi-conjugate extension](native-multi-conjugate-factorization.md), which classifies divisibility away from conductor primes; the Gaussian nonsquare theorem alone need not provide an additional away-conductor witness there.
