@@ -548,3 +548,14 @@ GMP-ECM with B1=250,000 found the 26-digit prime `43702665285605842528247197` in
 ### Additional isolated rows 123–125 (30 December 2026)
 
 A further bounded GMP-ECM sweep (B1=250,000, at most 100 curves per residual) completely split three more rows. The [joint static ECPP verifier](../checks/factorial-c138639817875610655890691436317-isolated-123-124-125-ecpp.gp), SHA-256 `5519bab39d5b03ff5e4d6c52f00d771ba1f9b8774e0cefa15f760a2a6d772b2b`, verifies 20, 19 and 18 distinct prime factors respectively, their exact products, the stored large-prime certificates, and permanent internal-prime clearance. PARI/GP independently validated all three rows and the committed certificate was read back exactly. Row 126 was already separately certified, so rows 123–126 now form a certified isolated block; the consecutive prefix remains 113 while row 114 is unresolved. No fixed-shift infinitude claim follows.
+
+### Extension to 116 consecutive exact squarefree factorial rows (30 December 2026)
+
+General number field sieve completed the remaining 142-digit composite at row 114. CADO-NFS processed 76,828,092 raw relations, retaining 55,660,287 unique relations. The merged matrix had 2,223,457 rows, 2,223,250 columns and 279,085,468 entries. Block Wiedemann produced 64 checked nullspace vectors, and quadratic-character and square-root stages recovered the two distinct primes
+
+```
+2256099495900271844016433115115321881878715470777206272799531935059
+3140230141084647430183812371390475213128102060257696370809378271415030786023
+```
+
+Their product is exactly the 142-digit residual, completing row 114 with 19 distinct primes. Row 115 was already separately certified. In parallel, GMP-ECM completed row 116: a final B1=3,000,000 curve (curve 61, sigma 1638945986, step 2) split its remaining 115-digit composite into `404816134068008586747181686241` and `9735066583965497146895277431241258365915181666855129952079174782521394625179859450983`. The resulting row has 21 distinct primes. Exact Python products and independent PARI/GP ECPP certificate validation establish every row 1 through 116 at the same fixed shift, with 445 distinct row-prime roots, 360 stored primality certificates, and permanent internal-prime clearance. [116-row static ECPP verifier](../checks/factorial-c138639817875610655890691436317-rows-116-ecpp.gp), SHA-256 `f5e98ec2ccd57e6a7b90a106261c577d543ea90e23a19180cf127235432f4fab`. The committed checker was read back exactly. Row 117 is now the first unverified row, while row 120 and rows 123–126, 134, 145, 153 and 156 are separately certified. This improves the finite prefix only; it establishes neither a global record nor fixed-shift infinitude.
