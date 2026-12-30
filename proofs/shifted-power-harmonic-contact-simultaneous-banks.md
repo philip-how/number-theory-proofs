@@ -79,3 +79,18 @@ by prime Mertens. It also follows from merely positive upper reciprocal-prime ha
 Indeed select any sequence along which the moving-window harmonic mass tends to infinity. Set Y to the smallest dyadic number ≥(log X)^8, and X' to the largest dyadic number ≤X. Removing the two incomplete dyadic bands costs O(1/log Y)+O(1/log X), by the all-prime reciprocal bound on a dyadic interval. Thus H=A(X')−A(Y)→∞ on this sequence and H≤loglog X+O(1). Consider bands partitioning (Y,X'] and threshold H/4 for their means μ_Q. If one band reaches threshold, the large-mean branch in the main theorem gives ≥H/4 tame hits with no wild conflicts. Otherwise trim all d_p<p/(log p)^3 just as above: the discarded harmonic mass is O(H/(logY)^2)=o(H). Retained tame-hit mean is ≥H−o(H). The same expected-conflict bound now uses (log X')^4≤Y^(1/2), and remains o(1). Hence after deleting conflicts there are at least H/2 tame hits for large X. The ordinary wild lifts and CRT finish exactly as in the main theorem, with any prescribed finite exact depths for the selected primes. No upper bound on exponent intervals for every Z is claimed under (3).
 
 The quantitative statement in the main theorem still uses the stronger lower harmonic-density hypothesis (1). This appendix is only a sufficient condition on a single genuine ordinary-contact bank and does not assert that a fixed arbitrary shift meets it.
+
+
+## Appendix: reciprocal-order mass alternative, no harmonic-density premise
+
+There is a different sufficient condition using only the actual orders d_p. For any 1<Y<X and finite S∩(Y,X], form the conflict graph with an edge p<q if p|d_q. Every vertex q has at most ⌊log X/log Y⌋ earlier neighbors: they are distinct prime divisors of d_q≤X, each greater than Y, so their product is ≤X. Greedy coloring in increasing order therefore gives at most 1+⌊log X/log Y⌋ colors, each free of conflicts. Partition the total weight Σ_(p∈S,Y<p≤X) 1/d_p among the colors. At least one color carries weight at least
+
+    (Σ_(p∈S,Y<p≤X)1/d_p)/(1+⌊log X/log Y⌋).                 (4)
+
+Average its tame classes over their common period. A residue attaining that average yields at least the quantity (4) distinct actual simultaneous tame hits; all selected p are prime-to-other-orders by color. The same ordinary independent wild lift produces arbitrary prescribed finite exact positive depths on one common progression.
+
+In particular if for some fixed A>1, Σ_(p∈S,Y<p≤Y^A) 1/d_p is unbounded as Y→∞ along a sequence, arbitrarily large compatible ordinary banks exist even if Σ_(p∈S)1/p converges. This holds whenever
+
+    limsup_(X→∞) (Σ_(p∈S,p≤X)1/d_p)/(loglog X)=∞.
+
+For if every window (Y,Y²] above some cutoff had bounded reciprocal-order mean, partitioning into windows (exp(2^j),exp(2^{j+1})] would show the cumulative reciprocal-order mean O(loglog X), contrary to the assumption. Equivalently, inequality (4) is an unconditional finite-window bank guarantee on genuine contact primes with arbitrary ordinary orders and phases. No lower bound on that quantity is asserted for a prescribed arbitrary fixed shift. Unlike the first appendix, it does not require unbounded reciprocal-prime mass.
