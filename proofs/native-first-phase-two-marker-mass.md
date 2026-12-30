@@ -151,3 +151,37 @@ There are O(T/log T) prime choices of t, and only finitely many g|H. Multiply (1
 with a possibly larger fixed C. Since M=(log T)^(1+δ−ε), the dyadic sum converges. This proves (12).
 
 All three conclusions concern actual least phases and actual native square providers, not formal unconstrained discrete logs. For (12) no named ERH or ABC is required. They do not bound the number of actual first-hit primes covering the prime parameter sample. In particular the generic unit phase with reciprocal quotient λ of order t is not controlled, even at small index k. No fixed-shift squarefree-infinitude or general Wieferich count claim follows.
+
+## 6. Direct actual-row deletion for small reciprocal/target phases, at arbitrary square-divisor depth
+
+Unlike the formal reciprocal-mass estimates above, the following counts the **genuine prime parameter rows actually hit** by the specified small-direction sector. It is valid for both ordinary and native owners at arbitrary depths e≥2, without a fixed upper bound on e. It also extends the prior [nonunit native small-target-order screen](shifted-power-prime-parameter-unit-coordinate-survivors.md#7-additional-nonunit-first-phase-period-and-height-screen) to all actual depths and to the genuine reciprocal direction in the unit branch.
+
+Keep the fixed squarefree seed n0, anchor H, A=a^H and b=−c/a^n0. For any actual p^e contact on n0+Ht, e≥2, p odd, p∤ac, not necessarily native, put s=ord_(p^e)(A) (the true compressed period at this depth). The hits are a unique residue class modulo s, with nonzero least positive representative t∈[1,s−1] since the seed avoids p². Thus b≡A^t modulo p^e. Consider only witnesses for which this least positive representative t is a prime in N/2≤t≤N. Define a genuine direction index j≥1 as follows:
+
+* If gcd(t,s)=1, let j be the inverse of t modulo s in [1,s−1]. Then b^j≡A modulo p^e, so p^e divides the numerator of b^j−A.
+* Otherwise, primality of t gives gcd(t,s)=t. Put j=s/t≥2; this is the exact order of b modulo p^e, and p^e divides the numerator of b^j−1.
+
+Both rational marker families have nonzero numerators for all positive j. Indeed |b|≠1 by coprimality of a,c and positivity of n0; and b^j=A would imply |c|^j=a^(n0 j+H), again impossible by coprimality. Their log absolute numerator sizes are O_(a,c,H,n0)(j) after clearing fixed rational denominators (or their j-th powers).
+
+For Y≥2, the number of distinct prime parameters t∈[N/2,N] admitting **any** such actual p^e witness with direction j≤Y is at most
+    O(Y²/log N).                                         (14)
+If we count only witnesses whose direction j is itself prime, the bound improves to
+    O(Y²/[log(2Y) log N]).                               (15)
+Both are unconditional. With the named independently verified quantitative rational ABC input already used in the signed rational marker budget in §5, these improve respectively to
+    O(Y²/[loglog(3Y) log N]),
+    O(Y²/[log(2Y) loglog(3Y) log N]).                     (16)
+The constants depend only on fixed bases and anchor, not on p,e,Y,N.
+
+**Why the count is uniform over arbitrary depths.** For a fixed p, all contact classes at varying depths are nested whenever both are nonempty. If two depths have two least positive representatives t1,t2∈[N/2,N], take the lower depth, whose period exceeds its own least representative and hence exceeds or is strictly greater than N/2. Both representatives solve that lower-depth congruence; their separation at most N/2 forces equality. Thus each p can hit at most one distinct first-phase parameter in this dyad even across all depths. Select one witnessing depth and direction per prime p among the relevant witnesses. At that depth
+    p^e ≥ s+1 > t ≥ N/2,
+since the group order modulo p^e is less than p^e. Therefore e log p≥log(N/2). Charge this full weight to the corresponding actual nonzero numerator marker above; each chosen p occurs once. Over j≤Y the total available log weight of the two marker families is O(Y²), or O(Y²/log(2Y)) if only prime j is used. This proves (14)–(15). Under named ABC, the contribution of each selected p to the radical deficit of its marker is at least (e−1)log p≥(e/2)log p. The marker bound is uniformly O(j/loglog(3j)) by the fixed signed rational primitive-triple conversion in §5: after clearing denominators the gcd of the first two terms is bounded by a constant and their prime support fixed. Summing (ordinary or prime) j up to Y gives (16); fixed bounded j gives finitely many candidate primes and no large first phases at selected depths typical of these bounds. More precisely bounded j markers are fixed nonzero integers, so e log p is bounded by their log sizes, precluding the inequalities at large N. This also removes any concern over the finitely many denominators used by ABC.
+
+**Density-one actual restriction.** Choose any sufficiently slowly diverging f(N), for example log_3 N, with log f=o(log N). By (14)–(15), on all but o(N/log N) prime parameters in [N/2,N], every actual witness for which the parameter is its least first phase obeys
+    j > sqrt(N)/f(N),
+and if the direction j is prime then
+    j > sqrt(N log N)/f(N).
+With the named ABC input (16) these two lower bounds improve by the extra factor sqrt(loglog N). We may impose both types of deletion simultaneously. The assertion is about all actual depths e≥2 and includes ordinary high-p first lifts when their true period exceeds N (then the actual parameter t≤N is necessarily its least phase). It makes no claim about arbitrary hits at small periods for which t is not the first phase.
+
+A further actual harmonic deletion follows: for any ε>0, the set of prime least-phase parameters t admitting such witnesses with j≤sqrt(t)/(log t)^(1/2+ε) has convergent Σ_t log t/t, by (14) on dyads. If j is prime the threshold improves to sqrt(t)/(log t)^ε by (15). Named ABC again multiplies both thresholds by sqrt(loglog t). In each case the dyadic count is O(N/(log N)^(2+2ε)); multiplying by O(log N/N) gives a summable series over N=2^k.
+
+In the nonunit branch s=tj, so this recovers a direct true-period lower bound of order N^(3/2)/f(N) on the same prime survivor sample (improved as above), regardless of native depth. In the unit branch the exact quotient λ=(tj−1)/s of §5 gives s=(tj−1)/λ, so, for instance, if λ≤(log N)^C for any fixed C, the true period there must exceed a constant times N^(3/2)/[f(N)(log N)^C] on that sample. This does not give such a period bound for generic large λ or arbitrary ordinary/natural phase hits, and it does not exclude large reciprocal/target indices. No squarefree-infinitude conclusion follows.
