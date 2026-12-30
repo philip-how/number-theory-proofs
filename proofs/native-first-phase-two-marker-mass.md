@@ -94,3 +94,60 @@ For the power-saving tail claim take 0<δ<1/3 (larger δ gives a subfamily). The
     Σ_(p in power sector, s_p>Y) 1/φ(s_p)
       ≪ Y^(−3δ/(4/3+2δ)) loglog(3Y).
 This also implies the local tail rate of §3. The argument treats actual very high owner height relative to first phase; it does not assert that every actual owner lies there, nor does small formal periodic mass control their strict-singleton hit count.
+
+## 5. Unit first phases: reciprocal least phase, small quotient, and the low-index prime graph
+
+This is a different sector from the nonunit two-marker budget of §1. It uses actual reciprocal contacts and does not assume an order index factorization, a native-bank count, or an equidistribution theorem for discrete logarithms. Generic unit phases remain outside the new conclusions.
+
+Retain the squarefree seed, fixed anchor H, and native providers of the main note. Put A=a^H and b=−c/a^n0. Suppose the actual first positive parameter phase t is a unit modulo its compressed period s. Then ord_(p²)(A)=ord_(p²)(b)=s, because b≡A^t and gcd(t,s)=1. Write r∈[1,s−1] for the inverse of t modulo s (the reciprocal least positive phase). These are genuine simultaneous square contacts:
+    p² | num(A^t−b),    p² | num(b^r−A).
+If t=1 or r=1 both equal1, and such p divide the one fixed nonzero numerator A−b and may be omitted. For the remaining t,r≥2 define
+    λ=(tr−1)/s ∈ N.
+Both t,r are strictly less than s. The assignment of p to (t,r,λ) is uniquely determined by its actual phases and period.
+
+### Reciprocal pair moment without a height or index restriction
+
+Let t,r range in fixed sets with dyadic counting bounds
+    # {t∼T allowed} ≪ T/(log T)^γ,
+    # {r∼R allowed} ≪ R/(log R)^δ,
+where γ,δ≥0 fixed. Write z=(γ+δ)/2. For every ε>0,
+    Σ_p (log t)^z/[tr (loglog t)^(1+ε)] < ∞.              (9)
+In particular Σ_p 1/(tr)<∞ whenever z>0, for example when at least one actual least phase is prime. With the named quantitative rational ABC input the exponent 1+ε in (9) improves to ε.
+
+Proof: the total log p weight in a (T,R) dyad is
+    ≪ min(T²/(log T)^γ, R²/(log R)^δ),                    (10)
+by the two distinct actual markers. The named ABC radical-deficit bound for signed fixed rational S-unit differences improves each marker budget by the corresponding 1/loglog T or 1/loglog R. To see that no new variable-support premise is needed, clear the denominator of b in the first marker; in the second write b=B1/B2 in lowest terms and clear B2^r. The gcd of the first two signed terms in each additive triple is bounded by a fixed constant (divide it out), their prime support is fixed, and the logarithm of their largest magnitude is O(t) or O(r). The same checked rational ABC parameter conversion as in §§1–2 applies. The original square divisors outside finitely many fixed primes contribute to the radical-deficit log mass. No number-field ABC is being used.
+
+Every relevant p≥s+1>max(t,r), so its log weight can be divided by at least c log(max(T,R)). On the middle range T^(1/2)≤R≤T², both log heights are comparable to log T. Summing (10)/(TR log T) over dyadic R and using the geometric sum with crossover at R≈T (log T)^((δ−γ)/2) gives
+    Σ_(p,t∼T,R in middle) 1/(tr) ≪ 1/(log T)^(1+z).
+Explicitly, on this range sum min(F,R²/(log T)^δ)/R, with F=T²/(log T)^γ; it is O(sqrt F/(log T)^(δ/2)). The outer ranges use min≤R² for small R and min≤T² for large R and cost O(T^(−1/2)) up to fixed log factors by geometric summation. Bounded phases contribute finitely many p. With ABC the middle bound has an additional factor 1/loglog T. Multiplying by the weight in (9) and summing over dyadic T proves both versions.
+
+Consequently the reciprocal-totient mass Σ_p 1/φ(s) converges on the same actual sparse-phase pair sector whenever
+    λ ≤ (log t)^(z−η)   for some fixed η>0.                (11)
+One may instead take λ≤(log t)^z/(loglog t)^(2+ε) unconditionally, improving the denominator exponent to 1+ε under the named ABC input. Constant factors are harmless. Indeed 1/φ(s)≪λ loglog(3tr)/(tr) from s=(tr−1)/λ, and the middle-R dyad calculation above adds only loglog T to the corresponding weight. The outer ranges still have a power saving even after this polylogarithmic λ factor: loglog(3TR)/log(max(T,R)) is bounded there by O(loglog T/log T) for R≥T, and similarly for R≤T because log p≥log T. This gives the assertions directly by summation or (9) on the middle range. In particular for one prime least phase and the other unrestricted z=1/2; for both prime phases z=1. The quotient λ is the exact positive integer from the reciprocal pair, not an arbitrary tolerated difference of exponents.
+
+### Sharper low-index unit sector from a prime graph relation
+
+There is a stronger unconditional conclusion when t is prime and the residual index is small. Let k=(p−1)/d as in the earlier all-rank frontier, g=gcd(d,H), so d=gs and g divides the fixed H. Let δ=0 if the inverse phase r is unrestricted, or δ=1 if r must also be prime. For every fixed ε>0 the sector
+    t prime,   k λ ≤ (log t)^(1+δ−ε)                     (12)
+(with the stated choice of δ) has convergent Σ_p 1/φ(s). This is a genuine unit-phase, moderate low-index screen: it improves (11) to a larger λ range at small k. No conditions on the factors of d or k are imposed beyond (12). Constant-factor bounds in (12) are equivalent for this conclusion.
+
+Proof. Set M=(log T)^(1+δ−ε); we may assume the exponent nonnegative, the other case being eventually empty. For t∼T the permitted products kλ are at most C M. Since both factors are positive, both are polylogarithmic in T. First omit inverse-phase dyads R<T/(log T)^4 or R>T(log T)^4 by (10) and geometric summation. Indeed λ≤C M gives 
+    1/φ(s)≪ M loglog(3TR)/(TR),
+while log p≥log(max(T,R)). For lower R the total mass over these dyads is O(M loglog T/(log T)^5); for upper R it is O(M loglog T/(log T)^6) using the prime t row budget T²/log T. Both bounds are summable since M≤(log T)^2. Thus only O(loglog T) middle R-dyads remain.
+
+For fixed k,λ,g,t in the middle range, the actual relation between primes and phases is
+    p=gk(tr−1)/λ+1.
+The case λ=gk is impossible because it gives p=tr with t,r≥2. Otherwise t,λ are coprime since t is prime and λ is polylogarithmic. Write r=r0+λ j with 1≤r0≤λ the inverse of t modulo λ, using r0=1 when λ=1. Then on each such dyad j runs over an interval of length Y≈R/λ, and
+    p=gkt j+C,    C=gk(tr0−1)/λ+1 ∈ Z.
+For δ=1 we require also that r0+λ j is prime. The two forms have determinant λC−gkt r0=λ−gk≠0. For δ=0 only the first prime form is needed. Both forms are positive in the interval and all actual prime values exceed Y^η for any fixed sufficiently small η>0, since r≥R and p>s>r. The mere existence of such a prime pair bounds the provider count; we impose no additional order or native conditions in this upper bound.
+
+The standard dimension-(1+δ) Selberg upper sieve gives, uniformly for these coefficients,
+    # admissible j ≪ (R/λ)(loglog T)^C/(log T)^(1+δ),    (13)
+with a fixed exponent C (fixed anchor and ε). For precision this is the ordinary linear-form upper-bound sieve used in the earlier [all-rank reciprocal-index frontier, §5](all-rank-native-reciprocal-index-frontier.md#5-low-index-rank-graph-with-subexponentially-smooth-cofactor-of-the-largest-prime) and [reciprocal-rank graph cutoffs](fermat-reciprocal-rank-cutoffs.md), here applied to two general affine linear forms rather than q and kmq+1. One can see its uniformity as follows. Ignore primes dividing B=6λgkt(λ−gk) and sieve with other primes ℓ≤Z=Y^η. There are exactly ν=1+δ forbidden residue classes modulo ℓ, distinct when ν=2 by the nonzero determinant, and local density ν/ℓ. For squarefree d supported on these good primes their Chinese-remainder solution count in the interval has main term Y ν^ω(d)/d and error O(ν^ω(d)). The classical Selberg quadratic upper-bound weights supported on d≤D=Y^(1/16) give main Y/G(D), with G(D)=Σ_(allowed d≤D)∏_(ℓ|d) ν/(ℓ−ν). Its lower bound is ≫(log Z)^ν ∏_(ℓ|B,ℓ>3)(1−ν/ℓ): in the full product normalize the divisor weights, whose mean log d is Σ_(ℓ≤Z) (ν/ℓ)logℓ≪log Z. For small fixed η, Markov keeps at least half the product below D. The usual minimizing Selberg coefficients satisfy |weight_d|≤∏_(ℓ|d)(1−ν/ℓ)^−1≤d, by the truncated positive-sum formula for those coefficients. Thus the quadratic rounding error is O(D^6) using ν^ω([d,e])≤de, negligible. The omitted-prime inverse product is ≪(loglog T)^C because |B|≤T^C': split its primes at log T and use Mertens below, while above the number of divisors is O(log T/loglog T). Finally log Z≈log Y≈log T in the middle R range; (13) follows. This proof never presumes the prime-pair asymptotic.
+
+There are O(T/log T) prime choices of t, and only finitely many g|H. Multiply (13) by this t count, and then the reciprocal-totient weight ≪λ loglog T/(TR); the λ factor cancels. The number of positive integer pairs k,λ with kλ≤C M is O(M log(2M)), by summing floor(C M/k). Thus after summing those pairs and the O(loglog T) middle R-dyads, the whole reciprocal mass in a T-dyad is at most
+    O( M (loglog T)^C/(log T)^(2+δ) )
+with a possibly larger fixed C. Since M=(log T)^(1+δ−ε), the dyadic sum converges. This proves (12).
+
+All three conclusions concern actual least phases and actual native square providers, not formal unconstrained discrete logs. For (12) no named ERH or ABC is required. They do not bound the number of actual first-hit primes covering the prime parameter sample. In particular the generic unit phase with reciprocal quotient λ of order t is not controlled, even at small index k. No fixed-shift squarefree-infinitude or general Wieferich count claim follows.
