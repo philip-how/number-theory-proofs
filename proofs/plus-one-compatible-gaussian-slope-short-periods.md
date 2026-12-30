@@ -1,6 +1,6 @@
 # Compatible quadratic Gaussian slope and short-period exclusions for actual +1 square owners
 
-AI-assisted proof note, 30 December 2026. Scope: unconditional high-height exclusions on specific compatible-phase continued-fraction and Gaussian-coordinate profiles; NOT a general native-owner exclusion. The exact Gaussian congruence below is also a profile-free necessary inequality.
+AI-assisted proof note, 30 December 2026. Scope: unconditional high-height exclusions on compatible-phase continued-fraction and Gaussian-coordinate profiles; NOT a general native-owner exclusion. The exact Gaussian congruence below is also a profile-free necessary inequality.
 
 Let \(n\ge2\) be even, \(X=2^{n/2}\), and let \(p\ge5\) be any prime with \(p^2\mid X^2+1=2^n+1\). Put \(R=(X^2+1)/p^2\). The results apply to actual native Wieferich owners of prime-rank rows \(n=2^s r\) for every fixed \(s\ge1\), with no primality hypothesis on the cofactor \(R\).
 
@@ -92,6 +92,41 @@ again impossible for a power of 2 due to its odd factor greater than 1. Thus \(|
  \boxed{\ \ell=5\Longrightarrow p\le 2^{6/5}X^{4/5}=2^{6/5+2n/5}.\ }\tag{6}
 \]
 These restrictions exclude sufficiently large actual square owners in the two shortest possible compatible negative-Pell periods, rather than the incompatible-phase bounded-period condition of [the rational near-power gap](shifted-power-rational-near-power-cofactor-gap.md).
+
+## 4. All bounded compatible odd periods
+
+The preceding two explicit cases admit a qualitative generalization to **every** fixed compatible period length, independent of the detailed digit profile.
+
+Let \(\ell=2t+1\) be the minimal period of \(\sqrt R\) as in §3. Uniformly as \(n\to\infty\) over actual owners, \(R\to\infty\) by [the rational near-power gap](shifted-power-rational-near-power-cofactor-gap.md), §4. Then
+\[
+ \boxed{\quad p\le 2(4\sqrt R+2)^{2t}.\quad}                 \tag{7}
+\]
+Consequently, with an absolute constant uniform in the odd period \(\ell\ge3\),
+\[
+ p\ll X^{1-1/\ell}.
+\tag{8}
+\]
+In particular, if actual owners have \(p=X^{1-o(1)}\), their compatible period lengths tend to infinity. The period-three bound (5) remains stronger than (8); (6) has the same exponent as (8) for period five.
+
+To prove (7), keep the positively oriented Gaussian certificate (1), \(d<0\), and define the irrational positive number
+\[
+ \lambda=\frac{c+\sqrt{c^2+d^2}}{|d|}=\frac{c+\sqrt R}{|d|}.
+\]
+It is the positive root of \(F(T)=d(T^2-1)+2cT\). We have \(F(a/b)=1/b^2\). The other root is negative, and \(F(0)=|d|>1/b^2\) (the sole equality possibility \(b=1,d=-1\) was excluded in §2). Hence the positive solution \(a/b\) lies on the descending branch of \(F\). Completing the square gives
+\[
+ dt+c=-\sqrt{R+d/b^2}\quad(t=a/b),\qquad
+ |\lambda-a/b|=\frac1{b^2(\sqrt R+\sqrt{R+d/b^2})}
+ \le \frac1{b^2\sqrt R}.
+\]
+For large \(R\), Legendre's criterion makes \(a/b\) a regular convergent of \(\lambda\).
+
+For every regular convergent \(u/v\) of \(\lambda\), the positive denominator is integral, \(u/v\ge0\), and \(v^2F(u/v)\) is a nonzero integer since both quadratic roots are irrational. Such convergents satisfy \(|\lambda-u/v|\le1\). On this interval \(|F'|\le2\sqrt R+2|d|\le4\sqrt R\). Therefore
+\[
+ |\lambda-u/v|\ge\frac1{4\sqrt R\,v^2}.
+\]
+The continued-fraction upper approximation bound implies every noninitial digit of \(\lambda\) is at most \(4\sqrt R\); the initial digit is at most \(2\sqrt R\). Each digit of the canonical finite continued fraction of the rational convergent \(a/b\) is thus at most \(4\sqrt R+1\), allowing for combining a terminal 1. The same bound holds for the reciprocal \(b/a\) and the alternate finite expansion ending in 1.
+
+By the half-period matrix calculation in §3, \(A/B\) is either \(a/b\) or \(b/a\) and its finite continued fraction has the reversed \(t\) half-period digits. Hence every half-period digit is at most \(4\sqrt R+1\). The row-sum bound on the product of the \(t\) digit matrices gives \(A,B\le(4\sqrt R+2)^t\). Since \(p=A^2+B^2\), this proves (7). Finally \(\sqrt R=\sqrt{X^2+1}/p\asymp X/p\); using \(4\sqrt R+2\le6\sqrt R\) and taking the \((2t+1)\)-st root proves (8) with an absolute constant, independent of \(t\). Equivalently, (7) supplies a lower bound \(\ell\ge 1+\log(p/2)/\log(4\sqrt R+2)\) even when the period length varies.
 
 ## Scope and overlap
 
