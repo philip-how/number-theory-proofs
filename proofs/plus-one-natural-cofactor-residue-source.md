@@ -65,3 +65,23 @@ In the finite field F_r or its quadratic extension according to whether 2 is a s
 Consequently for every native depth-two owner at odd prime rank r>3, its actual full cofactor source is nonidentity whenever r≡3,5,7 mod8, or v_r(p−1)=1, or p<256r²+1. Even without primality of n, every odd prime r>3 dividing native odd rank n must satisfy r≡1 mod8 if the exception occurs (since r divides p−1 and same predecessor argument); if n is squarefree odd then n²|p−1. These are direct arithmetic restrictions on actual native sources, not exclusion of arbitrary p².
 
 No assumption on the distribution of companion residues, or that a nontrivial source is impossible for a squarefree ordinary cofactor, is made. Even at a singleton repeated owner, one ordinary prime could in principle carry the entire aggregate residue order.
+
+## 5. A small-order exclusion for the full companion product
+
+Retain the notation and hypotheses above, and suppose p>3. Put U+iV=(A+iB)^2 in the Gaussian case, or U+V√−2=(A+B√−2)^2 in the other case, where A+B√−δ=π_p^d. Thus U=A²−δB², V=2AB, and p^h=U²+δV². Neither A nor B vanishes: otherwise the element π_p^d would be associate to its conjugate although the two prime ideals are distinct. Neither p|U nor p|V, for then the norm relation forces p to divide both, contradicting primitivity.
+
+In the Gaussian case, the full companion product cannot have order two either. Otherwise V² lies in μ4 but cannot equal ±1 modulo p^h, since that would put V itself in μ4. Hence V²≡±i, so V⁴≡−1 and U²≡−V² give (UV)²≡1 modulo p^h. The only square roots of 1 are ±1 at odd prime powers. Because |UV|≤p^h/2 and p^h>2, this would force UV=±1 as an integer, impossible since V is even.
+
+The full companion product S cannot have order three in either quotient. Indeed, reduction to the tame quotient has p-power kernel, so an element of order three remains of order three after reduction (p>3).
+
+For the odd row, S=[1/U] modulo ±1. If its order is three, U³≡±1 modulo p^h with U not congruent to either ±1 modulo p. Factoring U³∓1 thus shows that p^h divides U²+U+1 or U²−U+1. Yet 2V²=8A²B²>|U|+1, since A²,B² are positive integers and |A²−2B²|≤A²+2B². Both candidate factors are positive and strictly less than p^h=U²+2V². This is impossible.
+
+For the even row, S=[1/V] modulo μ4, so V³ is congruent to a fourth root of unity modulo p^h. If V³≡±1, V not congruent to ±1 modulo p implies that p^h divides V²+V+1 or V²−V+1. Here A,B have opposite parity because p^d=A²+B² is odd, and consequently
+  U²=(|A|−|B|)²(|A|+|B|)² ≥ (|A|+|B|)² > |V|+1.
+Both positive factors are therefore smaller than p^h=U²+V².
+
+Otherwise V³≡±i (using the embedded residue of i). Then V has order twelve modulo p^h: its order divides twelve, is divisible by three from the quotient, and has 2-part four since its cube has order four. Thus V^6≡−1. Since V²+1 is a unit modulo p (otherwise the tame quotient would have trivial image), factoring V^6+1 shows that p^h divides V⁴−V²+1. Now V²≡−U² modulo p^h gives
+  0 ≡ U⁴+U²+1 = (U²+U+1)(U²−U+1) (mod p^h).
+Their difference is 2U, a unit modulo p, so one factor must contain all of p^h. But V²=4A²B²>|U|+1, making both positive candidate factors smaller than p^h. Contradiction.
+
+This excludes full order three, not arbitrary companion orders. In particular, in either parity the nontrivial full companion product has order at least four, using the exclusion of order two. The statement is about the all-companion product at an actual even-depth owner; it does not exclude a singleton repeated owner.
