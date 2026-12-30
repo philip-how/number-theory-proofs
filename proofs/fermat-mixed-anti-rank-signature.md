@@ -59,3 +59,78 @@ For all split rank primes, (2) is homogeneous exactly when r is base-2 Wieferich
 BigInt checks for even H=2 tested actual (r,q)=(13,53),(13,157),(13,1613),(17,137),(17,953),(17,26317),(37,149),(37,593),(41,10169),(41,181549),(73,293),(73,9929), and both sides of (1) agreed. Odd H=1 tests likewise for (17,43691),(41,83),(73,1753),(89,179),(97,971),(97,1553),(97,31817),(113,227),(113,48817). Odd H=1 inert-r tests at (13,2731),(29,59),(37,1777),(53,107) also agreed, computing Q in the unramified quadratic ring modulo r². These are checks, not inputs to the symbol proof.
 
 At any fixed permitted seed H with split rank prime r, (2) gives a nonzero mixed-character aggregate if r is not base-2 Wieferich; at a base-2 Wieferich multiplier it gives zero. In inert cases the explicit seed correction is required. This uses both exact orientation at each actual prime and its actual valuation, not just rational prime residues. In particular, if a single repeated owner has nonzero e_q and r∤h_q, at a permissible split Wieferich rank multiplier some other companion must have nonzero e_q. Conversely this imposes no unconditional nonvanishing at the actual repeated owner; ordinary companions may supply the entire signature. No squarefree infinitude follows.
+
+
+## 4. General imaginary quadratic anti signature and two-base native layers
+
+Let E be any fixed imaginary quadratic field of discriminant −D, D>0, and let χ be its primitive quadratic Dirichlet character of conductor D. Write h_E,w_E for its class number and number of roots of unity. Take odd prime r∤D h_E w_E, r>3, F=E(η) with η a primitive r-th root. Choose ξ primitive D-th root and τ=Σ_a χ(a)ξ^a, the quadratic Gauss sum with τ²=−D, thereby fixing the embedding of E. (Only a coprime to D contribute, and all sums/products over a below run through the reduced residue classes.)
+
+With w_z≡z⁻¹ mod r as before, replace the two explicit seed units in §1 by
+```
+ u_z=∏_{a mod D}(1−ξ^a η^z)^{χ(a)},  C=∏_{z=1}^{r−1}u_z^{w_z}.
+```
+All factors 1−ξ^aη^z are units in Q(ξ,η): the exact conductor Dr has at least two distinct prime divisors. The product u_z is fixed by the kernel of χ in Gal(Q(ξ,η)/Q(η)), hence belongs to F and is a unit there. The involution on E sends it to its inverse, and g_b fixing E and mapping η→η^b sends C to C^b modulo r-th powers, as before.
+
+At λ=η−1=0, the constant u_0=∏_a(1−ξ^a)^{χ(a)} is a root of unity in E: pairing a with −a (χ is odd) writes it as a product of ratios (1−ξ^a)/(1−ξ^(−a))=−ξ^a, to signs χ(a). Its order divides w_E and is prime to r. Remove the constant, as in §1. The log derivative at η=1, after weighting in z and using Σ_z w_z z≡−1 mod r, gives
+```
+ c_E = Σ_a χ(a) ξ^a/(1−ξ^a) = Σ_a χ(a)/(1−ξ^a)
+     = −(τ/D) Σ_{k=1}^{D−1} kχ(k) = τ L(0,χ) = (2h_E/w_E) τ.
+```
+The second equality uses Σχ=0. For the next use Σ_{k=1}^{D−1} kξ^{ak}=−D/(1−ξ^a) and the primitive Gauss transform Σ_a χ(a) ξ^{ak}=χ(k)τ (including zero when (k,D)>1). The last two equalities are the classical special-value formula for a nonprincipal primitive Dirichlet character and the imaginary quadratic class number formula, equivalently ζ_E(0)=−h_E/w_E and ζ(0)=−1/2. This also establishes c_E≠0 modulo any place over r in the stated range.
+
+For any rational prime q split in E with q≡1 mod r and q∤Dr, orient an ideal P_q in E and a prime upstairs in F, specify η_q in its residue field as before, and evaluate u_z there. To avoid falsely assuming ξ exists in the residue field F_q, evaluate the unit product above in any extension of F_q containing a primitive D-th root representing the chosen orientation of E; by invariance under the character kernel, the result lies in F_q and is independent of that extension and of the D-th-root choices compatible with the orientation. Equivalently use u_z as an algebraic unit of F, reduced at the specified prime. Define the actual signature e_q by the same discrete exponent formula as §1.
+
+Choose π_q∈O_E with (π_q)=P_q^{h_E}. Hilbert reciprocity exactly as §1 now gives
+```
+ h_E e_q = −c_E ( Q(π_q)−Q(barπ_q) ),
+ e_q = −(2τ/w_E)( Q(π_q)−Q(barπ_q) ) ∈ F_r.             (3)
+```
+Indeed the tame contribution of the principal ideal (π_q) is the h_E-th power of the same contribution of P_q, and all local unit calculations are unchanged, with c_E as above. Here f=1 or 2 according as r splits or is inert in E, Q(x)=(x^(r^f−1)−1)/r mod r in the chosen embedding. The result is independent of the generator (roots of unity have Q=0), the r-adic embedding and the chosen lift of w_z. The assumption r∤h_E is necessary for this division; nothing about an individual q ideal being principal is assumed. This proves the exact anti signature for an arbitrary fixed imaginary quadratic field.
+
+### Actual two-base layers
+
+Take fixed coprime positive integers a,b, H≥1, with a≠b, and a prime r>3 not dividing abH(a^H+b^H) or the fixed D h_E w_E specified below. Put M=a^H+b^H and L=(a^(Hr)+b^(Hr))/M. For even H, set
+```
+ E=Q(i), s=i, A=a^(H/2), B=b^(H/2),
+ λ_0=A+B s, λ_r=A^r+ε B^r s, ε=(−1)^((r−1)/2).
+```
+For odd H set
+```
+ E=Q(√(−ab)), s=√(−ab), A=a^((H+1)/2), B=b^((H−1)/2),
+ λ_0=A+B s, λ_r=a^((Hr+1)/2)+ε b^((Hr−1)/2)s.
+```
+Here s may have a rational square factor relative to the field generator; use the fundamental discriminant D, not the possibly imprimitive discriminant of s, in the character construction. In the even case λ_0 divides λ_r by the odd-degree factorization x^r+y^r. In the odd case a^((r−1)/2)λ_r=A^r+(Bs)^r, so λ_0 divides this scaled element. At primes over a, β=Bs has valuation v(s)=v(a)/2 since b coprime to a, which is strictly less than v(A) and v(a^((Hr+1)/2)); its corresponding coefficient in λ_r is also a unit times s. Thus λ_0,λ_r have equal valuations there, and the quotient α=λ_r/λ_0 is integral everywhere. In both cases its norm is L (the odd case uses Nλ_0=a M). Here and below valuations on E are the normalized ideal valuations.
+
+All q∣L are odd, prime to abMr. Indeed the odd multiplier r gives L odd when a,b odd, otherwise M and numerator are odd. Coprimality of a,b gives q∤ab. LTE gives q∤M since r∤M, and Fermat modulo r gives r∤L. The order of a/b modulo q divides 2Hr, not 2H (otherwise its H-th power would be −1 as the r-th power is −1), and hence r divides the order. Set
+```
+ η_q=(a/b)^(−2H) mod q.
+```
+This is an exact r-th root. Every q∣L splits in E by the norm representation, since q∤2ab and the oriented s-root is determined by λ_r=0 mod P_q. The ideals of λ_r and barλ_r share no prime over these q (their sum/difference are supported only at ab and 2). Thus α has exactly the actual oriented valuations h_q=v_q(L). Taking π_q generating P_q^{h_E} gives
+```
+ α^{h_E} = (unit) ∏_{q|L} π_q^{h_q}.
+```
+Orient the unit u_z in F_q at these primes and the given η_q, then apply (3) and sum. The factors h_E cancel:
+```
+ Σ_{q|L} h_q e_q = −c_E [Q(α)−Q(barα)].                   (4)
+```
+This is analogous to §2 without any class-number-one restriction.
+
+For the explicit split/inert evaluation let χ_E(r) be the quadratic character, f as before, and define
+```
+ u=(H/2) Q_r(a),     v=(H/2) Q_r(b),
+ correction R_E = 0 if r splits,
+                  −2c_E Q(barλ_0/λ_0) if r is inert.
+```
+Here Q_r of a rational integer means (a^(r−1)−1)/r mod r. In the even case λ_r≡A(1+ru)+χ_E(r)Bs(1+rv) mod r². In the odd case this formula has the additional rational sign factor (a/r), which is a root of unity and has Q=0: squaring a^{H(r−1)/2}, b^{H(r−1)/2} gives the respective principal digits u,v, while ε(b/r)/(a/r)=χ_E(r)=(-ab/r). In the even case χ_E(r)=ε. Thus in either case, after removing the harmless sign, the constant term is λ_0 if r splits, barλ_0 if inert. Factoring α into its constant ratio and its first principal part gives the explicit form of (4):
+```
+ Σ_{q|L} h_q e_q = R_E + χ_E(r) K_E [Q_r(a)−Q_r(b)],
+ K_E = −H A B s c_E / Nλ_0.                             (5)
+```
+To check the sign, the difference of Q of those principal parts is
+```
+ −[(Au+χ_E Bs v)/(A+χ_E Bs) − (Au−χ_E Bs v)/(A−χ_E Bs)]
+     = 2χ_E A B s (u−v)/Nλ_0.
+```
+The constant ratio contributes R_E when χ_E(r)=−1 and zero otherwise. The scalar K_E is rational and nonzero since s and c_E are both nonzero anti elements of E. It is an r-unit in the stated range: denominators arise only from w_E, D and aM, numerator only from H, a,b,D,h_E. In particular for split r the mixed aggregate is zero exactly when a,b have the same rank-side Fermat quotient, equivalently (a/b)^(r−1)≡1 mod r². For inert r the corrected aggregate has the same equivalence. Taking a=2,b=1 recovers (2), including the odd-seed normalization (A in §4 is 2 times the odd A in §2).
+
+This is an exact weighted restriction on actual native factors of fixed two-base prime-rank layers, not a generic square-owner exclusion. It uses varying shifts b^(Hr) when b>1 and makes no squarefree-infinitude claim for a fixed positive shift.
