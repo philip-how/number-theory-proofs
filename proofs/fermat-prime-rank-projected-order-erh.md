@@ -70,3 +70,53 @@ In particular the prior power-shift support-thinning cover's high shared D_p par
 ## 5. Overlap
 
 The existing fermat-prime-power-rank-cutoffs.md gives the small-index exclusions explicitly used in §1; they are not new. The prior shifted-powers-multibase-partial-kummer-rank-tails.md and shifted-powers-moderate-index-actual-phase-cutoffs.md address support for fixed independent bases and summable structured residual indices, with actual-phase horizons, largely unconditionally. The present degree-divided conditional count addresses arbitrary power-size residual indices up to X^a with small projected B-order e dividing I, not just the support case e=1 or a smooth index menu. The earlier multibase-quotient-native-depth-log-budget.md and shifted-powers-unconditional-high-complexity-owners.md quotient markers concern quotienting the actual subgroup by a divisor of its order, high smooth rank components and depth/height budgets, rather than projected orders in the ambient quotient F_p^×/<2>. The former fermat-cross-color-joint-digit-order.md counts actual varying upper cyclotomic layer values at a FIXED lower square owner, not a fixed B at all varying primitive prime-rank factors. No novelty claim for the underlying Kummer degree or prime ideal theorem input; the bounded projected-order summation and combination with prior exact prime-rank small index sieve is the specific new structure. No actual fixed-shift squarefree recurrence is established.
+
+## 6. Conditional projected order of the moving own-predecessor
+
+The fixed base in the preceding result can be replaced by the prime rank parameter r itself, which varies even on a fixed dyadic color. Specifically, fix C=2^(s+1) and 0<a<1/3. For prime r∈[X,2X] and actual primitive prime p=CrI+1 of order Cr, I≤X^a, define
+  e_r(p)=ord_{F_p^×/<2>}(r <2>).
+Then for every prescribed subpower threshold T(X)≥1, T=X^o(1), on relative-density-one prime ranks EVERY such p has e_r(p)>T. More explicitly, for any 0<η<λ<min(a,1/3), the upper relative fraction of prime ranks with some such p and e_r(p)≤X^η is at most the same previous explicit small-index bound C_s log((1+λ)/(1−3λ))+o(1), with C_s=2 if C=4 and 1 otherwise. In particular for every ε>0 a polynomial projected-order lower bound X^η holds on ≥1−ε of ranks for a suitable fixed η>0.
+
+### 6.1. Exact identity eliminating the moving predecessor
+
+The congruence CrI≡−1 mod p, together with both C and −1 belonging to <2> (C is a power of two and the order Cr is even), gives
+  [r]=[I]^−1 in F_p^×/<2>.
+Thus e=e_r(p) equals the projected order of the residual multiplier I, and e|I since the quotient has size I. Importantly the moving prime r is no longer a Kummer base: for a given I,e, the actual prime p must split completely in
+  F_(I,e)=Q(ζ_(CI),2^(1/I), I^(1/(I/e))).
+Indeed 2 and I^e belong to the cyclic subgroup <2> of index I, so both are I-th powers, and p≡1 mod CI. Also p∤2I since p=CrI+1. The field is Galois since the required roots of unity are already in the cyclotomic base.
+
+### 6.2. Non-power-of-two I: uniform degree and discriminant
+
+Suppose I has an odd prime factor. Put g=gcd_{l odd, l|I} v_l(I)≥1, so g≪log(2I). The rank-two Kummer kernel over E=Q(ζ_(CI)) has size at most O(e g): if 2^u I^(e v) is an I-th power in E, then by the rational pure-radical argument in §2 of the published fixed-base note, the positive root's degree is at most two (any degree >2 would be a real nonnormal subfield of an abelian field). Explicitly, I divides twice every rational valuation of 2^u I^(ev), so
+  I|2 e v g,    I|2(u+e v v_2(I)).
+There are at most gcd(I,2eg)≤2eg possibilities for v mod I and, for each, at most 2 choices for u mod I. Thus
+  [F_(I,e):Q] ≫ φ(I) I²/(e g).
+The same pure-radical proof applies to varying I: the denominator lcm of the rational valuations gives the minimal degree of the positive radical, independently of coefficient heights.
+
+The logarithmic root discriminant is O_C((log(2I))²). To see this, write m=I/e and h=gcd_{l|I} v_l(I)≪log(2I). The degree of Q(I^(1/m)) is at least m/gcd(m,h)≥m/h by the valuation denominator argument. Its minimal polynomial is a monic integer factor of X^m−I. Its absolute discriminant is at most the full binomial discriminant m^m I^(m−1), since the factor discriminants and resultants are nonzero integers. The field discriminant divides the minimal polynomial discriminant, so the logarithmic root discriminant is at most h(log m+log I)=O((log(2I))²). The other radical Q(2^(1/I)) and the cyclotomic field cost O_C(log(2I)), as in §2 of the fixed-base proof. The standard compositum root-discriminant inequality finishes this uniform bound.
+
+Under the named independently checked Dedekind ERH used in the preceding theorem, the degree-divided prime ideal theorem therefore bounds the complete-split prime count up to 2CIX+1 by
+  O_C(X e g/[I φ(I) log X] + sqrt(IX) (log X)^A)
+for an absolute fixed A, because I≤X^a makes the root-discriminant logarithm O(log² X). This counts all primes in that splitting condition, not merely those with r prime.
+
+For I>L and e≤T<L, e|I, sum over I=e m>L. The main bound from §2 of the fixed-base proof (using φ(em)≥φ(e)φ(m) and the harmonic estimate for mφ(m)) is now enlarged only by g≪log X, so costs
+  O_C(X T log X/[L log X]).
+In relative prime-rank units X/log X this is O(T log X/L). The error summed using at most τ(I)=X^o(1) divisors e for each I≤X^a is O(X^(1/2+3a/2+o(1)))=o(X/log X). The loss of one log X in the main bound is harmless for the choices below.
+
+### 6.3. Pure-power-of-two I and small indices
+
+If I is a power of two, its projected order is 1 automatically; we must treat all such I separately, rather than assert independent Kummer coordinates. For I>L, a necessary splitting field is Q(ζ_(CI),2^(1/I)), degree at least (I/2)φ(CI)≫_C I² since C,I are powers of two. Its log root discriminant is O_C(log(2I)), as in the old rank sieve proof. The same ERH split count gives O_C(X/(I log X)+sqrt(IX)(log X)^A) per index. Sum over dyadic I with L<I≤X^a: main O_C(X/(L log X)), and error O_C(X^((1+a)/2+o(1)))=o(X/log X).
+
+Small indices I≤L, including pure 2-powers, can be dropped by §1 of the fixed-base note, i.e. the existing checked prime-rank small-index sieve. For L=X^o(1), its count is o(X/log X). For L=X^λ with 0<λ<1/3, the sharper explicit relative upper fraction is C_s log((1+λ)/(1−3λ))+o(1), counting all actual primitive factors; in the present application λ<a<1/3.
+
+For T=X^o(1), select L≥T(log X)^2 with L=X^o(1) (for example L=T(log X)^2). Then both the rank-one small-index deletion and the rank-two large-index and pure2 counts are o(X/log X). For T=X^η and L=X^λ with 0<η<λ<min(a,1/3), T log X/L→0 and all errors have the same vanishing relative size. The only remaining exception fraction is the stated explicit small-index bound. This proves both claims.
+
+### 6.4. Interpretation at native square-owner edges
+
+If the factor p=CrI+1 is actually greater than valuation one at 2^(C r/2)+1, then it is base-two Wieferich, and the tame conclusion applies unchanged. There is also an elementary unconditional wild quotient identity: writing Q_p(t)=(t^(p−1)−1)/p mod p for p-units, at a base-two Wieferich p
+  Q_p(r)+Q_p(I)=Q_p(p−1)=1 mod p
+by CrI=p−1 and Q_p(C)=0. Thus r and I cannot both be Wieferich bases at p. Equivalently their tame quotient classes are inverse, while their product in the lifted quotient (Z/p²Z)^×/<2> is represented by p−1 and has exact order p (−1 and C lie in <2>, whereas 1−p is a nontrivial principal unit of order p). If I is a power of two, Q_p(r)=1, hence r is ordinary as a base at p. This does not assert r is ordinary as a modulus for base two; those are different statements.
+
+If all sufficiently large prime ranks of a fixed squarefree Fermat seed are nonsquarefree, every such rank starts an actual increasing base-two Wieferich chain. The conditional projected-order theorem says that for the retained rank rows any next owner in the stated power-index sector must have genuinely large reciprocal projected order to its **own moving predecessor**, not merely to an unrelated fixed base. It does not bound the uncontrolled large-index sector, and a sparse individual tower may lie entirely among exceptional ranks. No contradiction or squarefree-infinitude claim follows.
+
+This extension combines the exact quotient identity [r]=[I]^−1 with the uniform varying-radicand count above. Earlier fixed-base projected-order bounds cannot simply be applied to B=r because the base varies with the same prime parameters being counted. No priority claim for the elementary quotient or Kummer mechanisms.
