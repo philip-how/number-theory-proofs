@@ -35,6 +35,8 @@ In every row covered by (1), the entire exterior part P of J occurs in the minim
 
 In particular if J²<L−M+1 at any such p, K is not monogenic. For a true singleton exact-depth-two owner, log J=log p+O_c(n), so p≤(n!)^(1/6−ε) for fixed ε>0 implies this nonmonogenicity. The global classification (2), under the stricter (1), holds e.g. if p≤(n!)^(1/9−ε), and more generally whenever the actual P≤(n!)^(1/9−ε).
 
+The nonmonogenicity cutoff immediately above is a sufficient condition from this short Thue argument. The [earlier global principal-norm gap, §§8–10](factorial-cubic-global-principal-norm-gap.md) proves the stronger exponent 1/5−ε by a separate exterior divisibility argument. The new conclusion here is the exact unrestricted minimum and its full signed-translate list in (1), not an improvement of that exponent.
+
 The conclusion is a necessary structural signature of an actual prime-square owner. It does not assert monogenicity on squarefree rows; interior indices can also prevent monogenicity.
 
 ## 1. Prior arithmetic and the imported Thue theorem
