@@ -70,3 +70,81 @@ $$
 Restoring the O(g) short gaps and the final contact proves (1).
 
 Since z>a on the filled interval except its lower endpoint, this coefficient is strictly less than ξ/a, the previous leading entropy cap. Also the filled density R(z−d) on [a,b] is strictly less than the unrestricted root capacity density Rz on [0,∞); for a given positive total number of gaps its minimal length integral is therefore strictly greater than the unrestricted minimal integral (which fills Rz from 0). Inverting shows that (1) is also strictly below \(K_R\xi^{2/3}\) with \(K_R=(9R/8)^{1/3}\), the previous leading physical root cap. This is a direct improvement only in the transition constant and its explicit error; it does not control a single isolated owner or improve the power \(2/3\) in a universal root bound.
+
+
+## 4. A negative logarithmic correction to the transition constant
+
+A slightly shifted normalization preserves the favorable Stirling logarithm and gives a stronger asymptotic than (1). Write \(F(\xi)=R\int_a^{b(\xi)}(z-d)\,dz\) for its coefficient, and put s₀=t−log t. Then uniformly on the same compact interval,
+$$
+ \boxed{\ A(p,X)\le g^2\left[F(\xi)
+ -\frac{Ra(b(\xi)-a)}{3}\frac{\log t}{t}
+ +O_{C,e}(1/t)\right].\ }\tag{3}
+$$
+As usual constants may depend on the compact interval. The negative coefficient is strictly positive in magnitude for every ξ>0.
+
+For the proof choose a sufficiently large fixed M>0, and replace g by \(g_*=u/(s_0+M)\) in the binomial and divided-difference cutoffs, while retaining \(X=\lfloor\xi g^3\rfloor\). Here \(x=\log X=3s_0+\log\xi+o(1)\), and \(\log g_*=s_0+o(1)\). Consequently, for h≤a g_*,
+$$
+ \log\binom Xh\le a g_*\log(\mathrm e X/(a g_*))
+ =a g_*(2s_0+\log\xi-\log a+1+o(1))<eu
+$$
+provided \(2M\) exceeds the indicated bounded constant by a fixed margin, since \(eu=2ag_*(s_0+M)\). This again gives only O(g_*) short gaps.
+
+For \(a g_*<h\le B_{\max} g_*\), the same divided-difference proof gives
+$$
+ k\le h+1-eu/x+(h\log 2+O_C(1))/x\le h-dg_*
+$$
+for large p if M is chosen sufficiently large. Indeed
+$$
+ eu/x-dg_* =d g_*\frac{3M-\log\xi+o(1)}{x},
+$$
+which dominates the preceding error uniformly for fixed B_max once M is sufficiently large. A fixed admissible B_max can be chosen first using a slightly enlarged compact interval of scales, because \(\xi_*=X/g_*^3=\xi+o(1)\) independently of any fixed M. The same filling argument now proves \(A(p,X)\le g_*^2 F(\xi_*)+O(g_*)\).
+
+Write \(\theta=g_*/g-1=(\log t)/t+O(1/t)\); then \(\xi_*=\xi(1-3\theta+O(\theta^2))+O(g^{-3})\). The coefficient function F is smooth on the compact interval, with \(F'(\xi)=1/b(\xi)\) by differentiating the defining integrals. Taylor expansion yields
+$$
+ g_*^2F(\xi_*)=g^2\left[F(\xi)+\theta(2F(\xi)-3\xi/b)+O(\theta^2+g^{-3})\right].
+$$
+Using \(d=2a/3\) directly in the defining integrals gives the exact identity
+$$
+ 3\xi/b-2F(\xi)=Ra(b-a)/3.
+$$
+Finally \(\theta^2=o(1/t)\) and the O(g_*) filling error divided by g² is O(1/g)=o(1/t). This proves (3). It is still only a root-transition fibre bound; neither an arbitrary singleton exclusion nor a new universal fibre exponent follows.
+
+
+## 5. A stronger signed two-target constant using exact factor reflection
+
+For the two shifts C={−1,1}, the physical root capacity improves further by exploiting the centered reflection of each transfer polynomial. Keep \(a=e/2,d=e/3\), and set \(d_*=3d/4=e/4=a/2\). Define \(b_*>a\) by
+$$
+ \xi=\int_a^{b_*}z(z-d_*)\,dz,
+ \qquad F_*(\xi)=\int_a^{b_*}(z-d_*)\,dz.
+$$
+Then the stronger two-target bound is
+$$
+ \boxed{\ A(p,X)\le g^2\left[
+ F_*(\xi)-\frac{a(b_*^2-a^2)}{4b_*}\frac{\log t}{t}
+ +O_e(1/t)\right].\ }\tag{4}
+$$
+In particular at e=2, ξ=1 we now obtain \(b_*=1.778029346...\) and \(F_*(1)=0.691679504...\), instead of the preceding 0.744962032... and the old leading min bound 1.
+
+Here is the exact reason. Use the shifted normalization \(g_*=u/(s_0+M)\) from §4 with M sufficiently large, so short gaps h≤ag_* still contribute only O(g_*). For any fixed remaining length h, write \(y=2n+h+1,\ z=y^2\) for the physical starts. These z are distinct modulo p: for large p, the positive y-values are distinct integers less than 2X+1, and their sums and nonzero differences have absolute values strictly less than p. All the z are bounded by \((2X+1)^2\), and exceed the squares of the offsets in the product formulas below. In particular normalized derivatives of these products are positive on the start-node intervals.
+
+If h is even, the exact product identity is
+$$
+ 2^hP_h(n)=\prod_{j=1}^{h/2}\left(z-(2j-1)^2\right).
+$$
+For each fixed ratio r=±1, the degree-h/2 polynomial on the right minus \(2^h r\) vanishes modulo p^e at all z corresponding to that ratio. Apply the same divided-difference argument as §2, now in z. The logarithmic coordinate bound is \(x_z=\log((2X+1)^2)=2x+O(1)\); the derivative upper bound for k roots is \(\binom{h/2}{k-1}((2X+1)^2)^{h/2-k+1}\). For k=1 the polynomial value is nonzero and obeys the analogous bound with an additive O(h) term in its logarithm. Therefore, for bounded h/g_* and large p, the count k for each ratio satisfies
+$$
+ k\le h/2+1-eu/x_z+O(h/x_z)\le (h-dg_*)/2.
+$$
+The last inequality is the favorable shifted cutoff from §4 with the degree halved and coordinate log doubled; increasing fixed M if necessary dominates the O(h/x_z) error. Thus the total two-ratio capacity at even h is \(h-dg_*\).
+
+If h is odd, square the exact identity to collapse the two signs:
+$$
+ 4^hP_h(n)^2=z\prod_{j=1}^{(h-1)/2}\left(z-(2j)^2\right)^2.
+$$
+At starts for either ratio ±1, the degree-h polynomial on the right minus \(4^h\) vanishes modulo p^e. The same divided-difference bound, now counting the combined distinct z, gives total k≤h+1−eu/x_z+O(h/x_z)≤h−dg_*/2 for bounded h/g_*. In these bounds we use first the ordinary degree root bound modulo p to ensure that the divided difference order is at most the degree; integrality and divisibility by p^e then follow exactly as in §2. The actual p^e divisibility, not just modulo-p reflection, is important to the improvement.
+
+In the filling inequality from §3, use weight capacity h−dg_* at even h and h−dg_*/2 at odd h. By Riemann summation on the two parity subgrids (each of spacing 2/g_*), the effective density in the normalized variable z=h/g_* is their average \(z-3d/4=z-d_*\); the combined error in the length inequality remains O(g_*²), giving O(g_*) in the final count. It follows that \(A(p,X)\le g_*^2F_*(X/g_*^3)+O_e(g_*)\). The same Taylor calculation as §4 has \(F_*'(\xi)=1/b_*\). With \(d_*=a/2\), the identity replacing that of §4 is
+$$
+ 3\xi/b_*-2F_*(\xi)=\frac{a(b_*^2-a^2)}{4b_*}.
+$$
+Thus the shifted normalization yields (4) with the stated negative correction. No bank assumption or abc is used in this signed improvement, and it still concerns only the actual physical fibre capacity near the root transition, not generic individual square owners.
