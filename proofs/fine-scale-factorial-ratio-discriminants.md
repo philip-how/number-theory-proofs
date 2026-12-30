@@ -139,3 +139,20 @@ Then the exact macro-scale leading term is
 Indeed the total log weight of all prime divisors of the W_i is O(L+T)=o(n) by (1) and the repeat and small-prime bounds. Away from this weight and the bad support, only the base factorial may ramify, and the inertia image has order d_0/gcd(d_0,v_p(n!)). Sum the tame formula using fixed Legendre valuation bands (n/(j+1),n/j] and PNT, followed by Chebyshev control of the small-prime tail, exactly as in the macro-scale note. This yields (5).
 
 For a cluster of same-degree factorial radicals at n=N_0,...,N_s, the change of Kummer generators from individual shifted twists to the base and ratios is triangular: divide consecutive factorial radicands to form λ_i W_i. The small-height assumptions on both descriptions are equivalent up to constants. The common diagonal inertia in the original coordinates becomes precisely e_0, so quotients killing it have the finer scale L, while quotients retaining it have scale n with explicit constant (5). This resolves the zero-macro-constant sector for comparable adjacent blocks within one cluster. It does not cover arbitrarily incommensurate fine scales or resolve Erdős #1102.
+
+
+## 6. Stronger pointwise threshold using Pandey's large-square estimate
+
+The elementary pointwise exponent in §3 is not intended to compete with the modern theory of squarefree numbers in short intervals. We can import the stronger named analytic bound directly, without re-proving or claiming a new result on short squarefree intervals.
+
+Mayank Pandey, [Squarefree numbers in short intervals, arXiv:2401.13981v2](https://arxiv.org/html/2401.13981v2), §2.1, equation (5) and its proof from Propositions 2.1–2.2, gives the following large-square estimate. For some sufficiently small fixed η>0, H≍X^(1/5−η), U=X^(2η), and every dyadic D between H/U and 2sqrt(X), the number of integers d∈[D,2D] with d²q∈[X,X+H] for some integer q is O(H/U), uniformly. In the proof the parameter is G=X/H^5≍X^(5η) (the displayed exponent η/5 in the proof is a typographical slip); G remains a fixed power of U, as required. To see the uniformity, Proposition 2.2 covers Δ=D/H up to X^(1/100); the first two inequalities of Proposition 2.1 cover Δ below and above sqrt(H) respectively after separating by a sufficiently large fixed power of U; the central window uses its third estimate with η sufficiently small, absorbing the fixed powers of G,U into the power saving. This is the bound explicitly obtained as equation (5) of the paper, not a deduction merely from the existence of a squarefree number.
+
+Consequently the number of integer pairs d>H with d²q∈[X,X+H] is O(H X^(−2η)log X)=o(H): d occurs in O(log X) dyads and q is unique for each such d. The same holds for d≥cH for a fixed positive constant c, since this is still above H/U for large X.
+
+For every n^(1/5−η)≤T=o(n), cover (n,n+T] by O(1+T/H) intervals of length H≈n^(1/5−η), padding the final interval if necessary. Their left endpoints X are all comparable to n, so the estimate applies uniformly; a prime p>T is among the counted d≥cH. Summing yields O(T n^(−2η)log n)=o(T) large repeated pairs. Their log weight with valuations is therefore o(T log(n/T)) just as in §3: if T≤sqrt(2n), log(n/T)≍log n, while if T>sqrt(2n) no repeats p>T are possible. The deterministic small-prime bound (4) has error O(T) throughout this new range. Thus all pointwise conclusions of §§1–5, including the full mixed radical quotient constants and the two-scale nearby-factorial constants, hold already for
+
+    n^(1/5−η) ≤ T=o(n)
+
+with the additional named input of Pandey's estimate.
+
+For reference, Pandey subsequently gave [an explicit and Lean-formalized short-interval result](https://arxiv.org/abs/2608.06682) (2026). We use only the qualitative parameter in the cited 2024 proof here, neither its explicit later constants nor a local replay of that formalization. No fixed-shift squarefree recurrence follows from the field-discriminant application.
