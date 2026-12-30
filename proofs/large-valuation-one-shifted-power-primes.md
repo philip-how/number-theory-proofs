@@ -79,3 +79,22 @@ On prime-indexed rows in a dyadic block, bounding the low-order log mass by its 
 ## Scope and comparisons
 
 The fixed inhomogeneous estimate above is separate from the homogeneous sequence \(a^n-b^n\); compare [Jaswal's unconditional estimate for the latter sequence](https://hexagonmath.org/2612.00638v1) and the stronger primitive-layer results of [Pineda Montoya](https://hexagonmath.org/2612.02055v1). No priority claim is made. The theorem is consistent with an additional square prime in every row, so it does not settle the remaining squarefree-infinitude question.
+
+
+## 5. Explicit superquadratic ordinary-factor mass for dependent fixed shifts
+
+A stronger unconditional *discarded-mass* estimate is available in the dependent case; the initial supply of ordinary primes still uses the named checked abc theorem. Let b>=2, u>=1, v>=0 be arbitrary fixed integers and fix either sign in the actual fixed-shift sequence
+   b^(un) ± b^v = b^v (b^N ± 1),   N=un−v.
+Write delta=1−(1+loglog 2)/log 2, approximately 0.08607133, and fix any beta<3/2. On a natural-density-one set of positive integer n, the primes
+   p > n²(log n)^delta(loglog n)^beta
+occurring exactly once and ordinary to base b have total log mass (u log b−o(1))n. This applies to the original fixed shifts ±1 for a=2, for instance. It is a full log-mass assertion, not merely the existence of one prime factor, and does not assume ERH.
+
+For the discarded-mass estimate, use the unconditional [Ford reciprocal-order bound proved in the companion note](fixed-polynomial-shifts-all-stretch-square-banks.md#fords-divisor-interval-bounds-stronger-unconditional-reciprocal-order-estimate):
+   sum_{p<=x,p∤b} 1/ord_p(b)
+     <<_b sqrt(x)/[(log x)^(1+delta/2)(loglog x)^(3/4)].
+Every prime divisor of b^N±1 has rank D=ord_p(b) dividing 2N. For n in [T,2T), this means D<=C T and at most O(T/D) rows can have that prime, since 2N is an injective affine integer function of n. If x=C' T²(log T)^delta(loglog T)^beta, large enough to bound the stated cutoff throughout the block, the total distinct discarded prime log mass is
+   << T log x sum_{p<=x,p∤b} 1/ord_p(b)
+   << T² (loglog T)^(beta/2−3/4).
+Markov and dyadic summation show normalized discarded mass o(n) on a natural-density-one set. Now the shifted factor b^N±1 divides b^(2N)−1. The named abc theorem makes the full repeated-factor weight of b^(2N)−1 equal to o(N), as proved in the companion note. Removing these repetitions, the primes dividing b, and primes dividing 2N costs o(n) log mass. Every remaining prime has actual depth one in b^N±1, and v_p(b^(2N)−1)=1 implies ordinariness by LTE. Since log(b^N±1)=(u log b−o(1))n, the claim follows. The same density-one set can be chosen for any fixed finite menu of such dependent shifts by taking a finite intersection.
+
+There are also many exact-rank sub-banks in each retained actual fixed-shift row. In the notation of the companion many-rank proof, set d=1 for the minus sign or d=2 for the plus sign, so b^N±1=Phi_d(b^N). That proof depends only on N being a fixed injective affine function and this cyclotomic divisibility. It therefore supplies, at the Ford endpoint cutoff here, (logloglog n)^(log 2+o(1)) distinct exact orders D|dN with mass at least n/(loglog n)^o(1) each, uniformly. (Replacing the cutoff based on N by the one based on n changes only constants on a dyad.) These are genuine ordinary contacts of the same *fixed* shifted sequence. For every fixed exponent modulus M and class r mod M, choose a sufficiently large retained n in that progression; density one guarantees such n. The bank remains after deleting p|M; using exponent steps of dN (or, harmlessly, 2dN) and the usual compatibility CRT, there are infinitely many positive indices in that same class simultaneously realizing depth two at every selected prime, or any other prescribed positive exact depths. The number of rank banks can be made arbitrarily large by choosing n large, while the shift b^v is held fixed. This gives no claim about arbitrary independent shifts or the infinitude of squarefree rows; these are statements about the simple-factor mass and simultaneous recurring nonsquarefree values.
