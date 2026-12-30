@@ -61,3 +61,31 @@ Since p>D' and p is prime, gcd(D',2p−D')=gcd(D',2). If D' is odd, both relativ
 For each actual ordinary prime p>X, the congruence 2^n≡−c mod p², if solvable, is a single residue class modulo ord_{p²}(2)>X, so at most one integer n∈[X,2X] can meet it. Take H=X^κ, Y=X^B. The count of affected rows for d>1 is O_{c,ε₀}(X^{κ(3+ε₀)} log X); this is o(X/log X) by choosing ε₀ small. The Gaussian additional term is O_c(X^{(B+κ)/2}), likewise o(X/log X) under the stated strict inequality. This proves density-one statements in such dyads for both integer and prime exponents by the prime number theorem and dyadic summation if desired.
 
 The result is a restriction on compensated actual owner sources at a prime modulus, not squarefree recurrence. The use of norm D with fixed nonzero discriminant is essential; replacing the true norm bp² by an arbitrary large cofactor profile would not establish it.
+
+## 5. Half-depth and upper-half-depth source screens
+
+The counting argument also applies without change to every even depth h=2j≥2, provided the source is reduced modulo p^j instead of p. Choose J from the same finite class menu for the inverse class of 𝔭^{2j}, and put P=p^j. The norm identity is now Z²+dW²=L²bP², and a rational representative of height ≤H for S=[Ls/W] modulo 𝔭^j yields uW=kP+Ls v after a unit rotation. As before |k|≪_c H and completing the square gives exactly the equation in §2 with P in place of p. The entire nonzero-A count therefore bounds the number of distinct prime powers P≤Y, allowing every j≥1 and every actual row, by
+$$
+O_{c,ε₀}(H^{3+ε₀}\log(2YH)).
+$$
+For d>1 all A are nonzero, so this is a uniform all-even-depth theorem on the half-depth modulus. In particular for p≤X^B and j≤J, the number of low-height candidate primes p is at most O_{c,ε₀}(H^{3+ε₀}(J log X+log H)); set H=X^κ and J=X^δ with 3κ+δ<1. Then outside o(X/log X) rows n∈[X,2X], every actual ordinary even-depth owner X<p≤X^B, h=2j≤2X^δ has half-depth rational height >X^κ. The proof uses that p>X is ordinary, not that p^j>X.
+
+For d=1 the same all-even-depth bound includes the nonzero-A part. The zero-A part with j even also admits a useful uniform bound: if p>D'=|s v/u|, the preceding Gaussian factorization works with P=p^j since gcd(D',P)=1. It forces P=(w²+t₀²)/2 or P=w²+t₀² with w≪_c√H. When j is even, set R=p^{j/2}; the second alternative gives (R−t₀)(R+t₀)=w² and the first gives t₀²−2R²=−w². Integer factorization or the same real-quadratic norm-ideal and unit count as §2 yields O_{c,ε₀}(H^{1/2+ε₀}\log(2YH)) possible P≤Y, plus O_c(H) small candidate primes p≤D'. For all j together a coarser bound O_c(√(HY)+H) for distinct candidate primes p holds by the same pair count as §3 for P≤Y, counting small p separately. The even-j refinement, not the coarser estimate, transfers polynomial-height bounds to growing even j without an exponential loss.
+
+There is a second upper-half statement, uniform in parity of h and valid also in the Gaussian field. Reduce S modulo 𝔭^ℓ, ℓ=⌊h/2⌋+1, h≥2 (thus ℓ≤h). The norm equation is Z²+dW²=L² b p^h. After rotating by a global unit, a rational representative of height at most H would give uW=k p^ℓ+Ls v. For a fixed H, the bounds |uW|≤C_cH p^{h/2}, |Ls v|≤C_cH imply |uW−Ls v|<p^ℓ for all sufficiently large p, uniformly in h: ℓ−h/2 is at least 1/2. Hence k=0, and W=Ls v/u is one of finitely many nonzero integers of absolute value O_c(H). For h≥3 the norm relation becomes the fixed rational polynomial perfect-power equation
+$$
+p^h=(Z²+dW²)/(L² b).
+$$
+This quadratic has two distinct complex roots because W≠0; the Schinzel–Tijdeman theorem (the classical effective finiteness theorem for exponent >2 and rational polynomial with two distinct roots, [original paper, Corollary 1](https://matwbn.icm.edu.pl/ksiazki/aa/aa31/aa3129.pdf)) gives only finitely many possible p, uniformly over h≥3 and the finite choices of W,b. For each fixed H, at every sufficiently large actual owner of depth h≥3 the rational height of the genuine compensated source at the upper-half modulus therefore exceeds H. This applies to arbitrary positive odd shifts, even when the parity field has extra global units.
+
+For even h=2j we have a stronger quantitative upper-half bound, including h=2 simultaneously and every d including 1. Since ℓ−h/2=1, whenever p>C_c H we have k=0 already for variable H; the remaining small candidate primes p≤C_cH cost O_c(H) independently of the depth. For large p we obtain exactly u W=Ls v, so W ranges over only O_c(H) nonzero integers, and the norm equation reads
+$
+Z²-L²bP²=-dW²,\qquad P=p^j.
+$
+If b is nonsquare, the same ideal count and real quadratic unit spacing as §2, applied to the integer Z+LP√b with norm −dW²≠0, bounds the number of P≤Y for each W by O_{c,ε₀}(H^{ε₀}\log(2YH)). The sign of the fixed norm does not change the unit argument. For square b a signed ordinary integer factorization gives O_{c,ε₀}(H^{ε₀}) possible P for each W, with no upper cutoff on P. Summing W and the finite compensator menu gives
+$
+O_{c,ε₀}(H^{1+ε₀}\log(2YH))
+$
+distinct candidate primes p over all even h with p^{h/2}≤Y and rational height ≤H at the upper-half modulus. In the square-b branch the bound is O_{c,ε₀}(H^{1+ε₀}) for all prime heights and even depths, because after the exact equality no unit orbit remains. Moreover in this branch W≠0 implies |Z|≤L√bP−1, hence dW²≥2L√bP−1 and H≫_c√P pointwise for p>C_cH.
+
+Consequently for an ordinary repeated p>X on n∈[X,2X], and p≤X^B with h=2j≤2X^δ, H=X^κ with κ+δ<1, the upper-half rational height exceeds H for every such even-depth owner on density-one integer and prime exponent rows. When δ=0 take any fixed depth ceiling. More generally p≤exp(X^θ), with κ+θ+δ<1, is permitted using Y=exp(X^{θ+δ}). In the square-b branch no height or depth ceiling is necessary for this density-one statement, for any κ<1, since the candidate count is independent of Y. In particular at h=2 we have a full-depth rational-height screen with arbitrary polynomial prime height and every κ<1, all fields including Gaussian. These are actual local source restrictions; they imply neither ordinary singleton nonexistence nor fixed-shift squarefree recurrence.
