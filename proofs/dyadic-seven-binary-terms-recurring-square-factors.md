@@ -2,7 +2,7 @@
 
 *AI-assisted finite-certificate theorem. No priority claim. No ABC, ERH, Artin-type theorem or unproved prime-distribution premise is used.*
 
-For every positive integer c that can be written as a sum of at most seven powers of 2 with arbitrary nonnegative integer exponents, including repetitions, there is an odd ordinary prime p <= 13441 such that for every fixed h>=1, infinitely many positive n satisfy v_p(2^n+c)=h. The bound improves to 2161 for at most five terms and 9001 for at most six. This is a fixed-shift recurrence theorem in the opposite direction from squarefree infinitude. It is not a claim for all positive shifts.
+For every positive integer c that can be written as a sum of at most seven powers of 2 with arbitrary nonnegative integer exponents, including repetitions, there is an odd ordinary prime p <= 13441 such that for every fixed h>=1, infinitely many positive n satisfy v_p(2^n+c)=h. The positive-sign bound improves to 2161 for at most five terms and 9001 for at most six. The final appendix proves the negative sign $2^n-c$ as well, with witness prime at most 1321 for every such c. This is a fixed-shift recurrence theorem in the opposite direction from squarefree infinitude. It is not a claim for all positive shifts.
 
 The proof is staged by number of terms. The first code block defines the exact modular subgroup checker used in the extensions. All listed periods constrain only the exponents modulo prime orders; the exponents and the shift itself can be arbitrarily large. The terminal empty residue sets are exhaustive certificates.
 
@@ -336,3 +336,90 @@ Let M_1 be the product of all ordinary primitive-root-to-base-2 primes in that e
 is a four-term shift divisible by M_1, with no primitive-root contact anywhere in that mandatory bank.
 
 Moreover we may multiply A by any number of distinct odd primes r≥5, preserving its required odd multiples. For each such r, 2^r+1 divides 2^A+1; its valuation at 3 is exactly one by LTE and it has a prime q≠3. The order of 2 modulo q is exactly 2r (it divides 2r but not r, and order two would force q=3). The different r therefore supply different odd prime divisors. These four-term shifts can have arbitrarily many distinct prime factors and arbitrarily large magnitude, while the sparse certificate still supplies an ordinary (in this example nonprimitive) contact at p≤2161. This identifies the precise incremental content relative to the earlier finite bank, without a claim of new underlying distribution results.
+
+## Both fixed signs: negative translates need only primes at most 1321
+
+Every fixed positive integer c expressible as a sum of at most seven powers of 2 has recurring nonsquarefree rows for each of the signs 2^n+c and 2^n−c (not necessarily at the same ordinary prime or same n). The positive sign was proved above. For the negative sign, a stronger witness bound p<=1321 suffices, with no ABC, ERH or Artin input. In fact every prescribed positive exact depth h is attained infinitely often for each sign.
+
+For the negative sign the sole change is the membership test: c itself must be in <2> modulo an ordinary prime p rather than -c. Then choose n0 with 2^n0≡c mod p and apply the same principal-unit lifting argument to c/2^n0, giving infinitely many large positive exponents and hence positive values 2^n−c. Primes 3 and 5 are primitive and ordinary, so the elementary weight≤3 proof works unchanged. For weights 4–7, the normalization patterns modulo4 derived above depend only on divisibility by 3 and 5 and common exponent shifts, not the sign being tested; we reuse them exactly. In particular after normalizing a chosen exponent to zero, the remaining mod4 multiplicities are the following:
+- weight4: (0,1,1,1);
+- weight5: (2,0,1,1);
+- weight6: either (2,2,0,1) or (2,0,3,0);
+- weight7: either (4,1,0,1) or (2,2,2,0).
+As above common shifts and relabelings within the mod4 classes preserve positive subgroup membership just as they preserve negative subgroup membership. The canonical lift argument from the seven-term proof therefore works for this sign as well.
+
+The following exact checker uses power_subgroup(p,d) from the first certificate, and canon(row,L) from the seven-term certificate (the lift below uses the current row length). It performs the positive subgroup tests for all four weights; in fact weights4 and5 finish already at period60, weights6 and7 at period180.
+
+```python
+from itertools import product, combinations_with_replacement as comb
+def init_minus(w):
+    patterns={
+        4:[(0,1,1,1)],
+        5:[(2,0,1,1)],
+        6:[(2,2,0,1),(2,0,3,0)],
+        7:[(4,1,0,1),(2,2,2,0)],
+    }
+    R=[range(j,60,4) for j in range(4)]
+    for pat in patterns[w]:
+        for groups in product(*(comb(R[j],k) for j,k in enumerate(pat))):
+            yield sum(groups,())
+
+def minus_lifts(B,old,L):
+    assert L%old==0
+    for row in B:
+        for offsets in product(range(L//old),repeat=len(row)):
+            yield tuple(x+old*i for x,i in zip(row,offsets))
+
+def minus_stage(source,L,checks,expected_raw,expected_canon):
+    tabs=[]
+    for p,d,_ in checks:
+        assert L%d==0
+        A,_=power_subgroup(p,d)
+        tabs.append((p,d,A,set(A))) # positive subgroup, not its negative
+    drops=[0]*len(tabs)
+    reps=set()
+    total=raw=0
+    for row in source:
+        total+=1
+        for j,(p,d,A,H) in enumerate(tabs):
+            if (1+sum(A[x%d] for x in row))%p in H:
+                drops[j]+=1
+                break
+        else:
+            raw+=1
+            reps.add(canon(row,L))
+    left=total
+    for j,(_,_,expected) in enumerate(checks):
+        left-=drops[j]
+        assert left==expected
+    assert raw==left==expected_raw
+    assert len(reps)==expected_canon
+    return [tuple(map(int,s.split(","))) for s in sorted(reps)]
+
+B=minus_stage(init_minus(4),60,
+    [(7,3,1750),(11,10,182),(13,12,26),(31,5,16),
+     (41,20,8),(61,60,0)],0,0)
+assert not B
+
+B=minus_stage(init_minus(5),60,
+    [(7,3,15250),(11,10,1448),(13,12,131),(31,5,88),
+     (41,20,48),(61,60,0)],0,0)
+assert not B
+
+B=minus_stage(init_minus(6),60,
+    [(7,3,173100),(11,10,16018),(13,12,1457),
+     (31,5,1132),(41,20,494),(61,60,9)],9,3)
+B=minus_stage(minus_lifts(B,60,180),180,
+    [(19,18,34),(37,36,0)],0,0)
+assert not B
+
+B=minus_stage(init_minus(7),60,
+    [(7,3,1380500),(11,10,126362),(13,12,10774),
+     (31,5,8861),(41,20,4091),(61,60,90),(151,15,84),
+     (1321,60,75)],75,24)
+B=minus_stage(minus_lifts(B,60,180),180,
+    [(19,18,906),(37,36,0)],0,0)
+assert not B
+```
+
+Here the shared routines verify primality, ordinary status and exact orders of all listed primes; a target zero never passes the membership test. The final empty sets are exhaustive residue certificates for each weight. Combined with the positive-sign proof, this establishes recurring prime-square (and exact-depth) witnesses for **each fixed sign** of every shift in the at-most-seven-positive-binary-terms family. It does not assert a common witness for both signs, nor a squarefree-infinitude or arbitrary-weight conclusion.
