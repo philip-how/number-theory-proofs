@@ -85,3 +85,68 @@ The matrix (m_i^k) is invertible modulo p by Vandermonde and the nonzero m_i, he
 There is also a direct lower bound for the r-column actual normalized factorial tuple F_m(n)=prod_(t=1)^n(mp+t) mod p^r, with m_1,...,m_r distinct modulo p (zero allowed); its edges in the multiplicative abelian group have vector ratio (m_i p+t)_i. Distinct t<p give distinct edges already modulo p. A cycle of length 2j<=2r would give equality of the products of j such ratios in each column. The difference polynomial 
    Q(Z)=prod_(t in odd edges)(Z+t)−prod_(t in even edges)(Z+t)
 has degree<=j−1. It vanishes modulo p^r at each Z=m_i p. Taking the first j distinct m_i and applying the invertible Vandermonde in m to Q(pm), all its coefficients p^k [Z^k]Q vanish modulo p^r. Since k<=j−1<=r−1, the corresponding original coefficients vanish modulo p. So Q is identically zero over F_p, impossible by the two disjoint sets of distinct t. Hence the tuple again takes at least (H/2)^(r/(r+1)) values, without the log loss of a single factorial column. These joint signatures do not single out block zero or bound a fixed target owner.
+
+## 7. Stronger domination threshold and exact counting exponent of the recursively separated set
+
+The sufficient condition on beta in §1 can be improved by an asymmetric split at the largest prime. For any r>=2, it suffices to require
+   (r−1) beta(1+beta)<1.                                      (7)
+In particular for r=2 one may take every beta<(sqrt(5)−1)/2, rather than beta<1/2. Choose Q0 still larger, in terms of r,beta, so that for all q>=Q0 both
+   2r q^(beta(r−1)) < q,
+   2r q^((r−1)beta(1+beta)) < q.
+These conditions follow from (7); they apply uniformly after raising the corresponding powers to s>=1.
+
+Keep the same recursively defined S. To prove (1), induct on maximum label, choose largest prime q, and separate the q-containing labels from the others. As above every label in the first group is q m_i with m_i∈S, m_i<q^beta, so its cofactor sum A is nonzero by induction. If all labels contain q, induction rules out the relation. Otherwise let l be the sum of absolute coefficient weights outside this group.
+
+If l>=r, the first group has total weight <=r. After multiplying by q^s and reducing modulo q^s, its cofactor numerator is nonzero and bounded by 2r q^(beta(r−1)s)<q^s, just as before. If instead 1<=l<=r−1, denote the outside rational sum by B. It is nonzero since the proposed relation would give B=−q^(−s)A.
+
+Let q' be the largest prime of any outside label if such a prime exists. Suppose q'>q^beta. It is less than q and cannot divide any q-group label, since their other factors are smaller than q^beta. Isolate the outside labels divisible by q'. Each is q' times a smaller S-label less than q'^beta, hence the associated cofactor sum is nonzero by induction. There are at most l<=r−1 distinct terms, so its numerator over the product of their denominators has absolute value <=2r q'^(beta(r−2)s)<q'^s. Multiplying B by q'^s and reducing modulo q'^s therefore gives a nonzero residue: the other outside labels contribute zero. Hence B is not q'-integral. This contradicts B=−q^(−s)A because the latter only has denominator primes q or smaller than q^beta. We conclude that every outside label has largest prime <=q^beta (or is 1). By the recursive property every such label is at most q^(beta(1+beta)). The nonzero B, with denominator taken as the product of its at most l denominators to power s, satisfies
+   |B| >= q^(−l beta(1+beta)s) > (2r) q^(−s).
+But the absolute value of the first group of the original sum is at most 2r q^(−s), since every label there is at least q. Contradiction. This proves the improved signed dissociation for all s and all weights <=2r.
+
+The count of this particular recursively separated family has an exact logarithmic exponent. Fix any beta satisfying (7), put theta0=1/(1+beta), and define gamma0∈(0,1) as the unique solution
+   integral_(theta0)^1 du/[u(1−u)^gamma0] =1.                  (8)
+Indeed the integral is continuous strictly increasing in gamma, equals log(1+beta)<1 at gamma=0, and tends to infinity as gamma tends to 1 from below. Then
+   |S∩[1,X]| = X/(log X)^(gamma0+o(1)).                       (9)
+The lower side for every gamma>gamma0 follows from §2 by choosing theta>theta0 close enough and epsilon>0 small enough to retain (2). For the upper side let 0<gamma<gamma0 and prove F(X)=|S∩[1,X]|<=C X/(log(2X))^gamma by strong induction with C large for finitely many base cases. From unique largest-prime decomposition,
+   F(X)<=1+sum_(Q0<=q<=X, q prime) F(min(X/q,q^beta)).
+For q<=X^theta0, the induction bound and the prime number theorem (or a dyadic sum with Chebyshev) give contribution
+   O(C X/(log X)^(1+gamma)),
+since theta0(1+beta)=1. For larger q use F(X/q)<=C (X/q)/(log(2X/q))^gamma. Partial summation and the prime number theorem on each compact range theta0<=log q/log X<=1−epsilon give the integral in (8) truncated at 1−epsilon. For the upper strip q>X^(1−epsilon) subdivide by j<=log(X/q)<j+1 (0<=j<=epsilon log X). Chebyshev bounds the reciprocal prime mass of each such band by O(1/((1−epsilon)log X)); the summand multiplier is O((1+j)^(-gamma)). Hence this strip's sum is O(epsilon^(1−gamma)(log X)^(-gamma)+1/log X) for fixed 0<epsilon<1/2. Let epsilon tend to zero after X to obtain
+   sum_(X^theta0<q<=X) 1/[q(log(2X/q))^gamma]
+      =(log X)^(-gamma) [integral_(theta0)^1 du/[u(1−u)^gamma]+o(1)].
+The coefficient is strictly less than 1, so the induction closes for large X, including the initial 1 and the small-q contribution. This proves (9). The same exponent holds for S in every proportional positive interval and every fixed unit residue class if Q0 exceeds the modulus: use the local lower bound from §2 and the prefix upper bound just proved. Equation (9) describes this construction only, not an upper bound for arbitrary reciprocal dissociated sets.
+
+For an explicit stronger r=2 bound take beta=3/5, theta=313/500, gamma=3/8. Then theta>1/(1+beta)=5/8. In (2) the integral to 1, by v=1−u, is greater than
+   (187/500)^(5/8) [8/5+(187/500)(8/13)+(187/500)^2(8/21)] >1.
+For instance (187/500)^(5/8)>27/50 by integer cross multiplication; the displayed bracket times 27/50 already exceeds one. Hence (5) improves to
+   |{H_s(n): M<=n<=M+H}| >> H^(2/3)/(log H)^(1/4)
+under (4) with r=2. More generally use gamma arbitrarily close above gamma0 of (8) with any beta satisfying (7).
+
+## 8. Better exponent for comparable denominators (the actual graph applications)
+
+For local harmonic graphs it is enough to rule out signed relations among denominators in a single proportional interval, rather than across the entire S. This allows the still stronger threshold beta=1/(r−1). Fix R>1, choose D>max(2r,R), and Q0>max(D,R) so large that the defining inequalities below exclude any finite small exceptions. Define S_R recursively by 1 in S_R and
+   q m in S_R when q>=Q0 is prime, m in S_R, m<q^beta/D,
+   beta=1/(r−1).
+Again each q is the unique largest prime. Then for every s>=1 there is no nonempty signed relation of total coefficient weight <=2r among distinct n_i in S_R with max(n_i)/min(n_i)<=R.
+
+Proof by induction on maximum label; any subgroup of labels obtained by dividing through one common prime preserves the ratio bound. Separate at the largest prime q as in §7. The q-group cofactor sum A is nonzero by induction. Let l be the weight outside that group. If l=0, induction directly contradicts the relation. If l>=r, the q-group has at most r terms, all m_i<q^beta/D, and its nonzero numerator has absolute value at most
+   2r (q^beta/D)^((r−1)s) = 2r q^s/D^((r−1)s)<q^s.
+This contradicts the required congruence modulo q^s.
+
+For 1<=l<=r−1, put M1=max m_i in the q-group, and let q' be the largest prime of the outside labels, if any of them exceeds 1. If q'>M1, it is prime to every q-group denominator. The q'-group within the outside sum, after dividing its labels by q', consists of smaller labels in S_R with ratio <=R; its cofactor sum is nonzero by induction. Its numerator in the product denominator is at most 2r (q'^beta/D)^((r−2)s)<q'^s (for r=2 this is simply bounded by 2r<q'). As before the outside sum is nonintegral at q', contradicting the relation. Consequently every outside label greater than 1 has largest prime <=M1, and hence is <=M1^(1+beta)/D by its defining inequality. The largest q-group label is q M1. But
+   [M1^(1+beta)/D]/(q M1)
+       <= q^(beta²−1)/D^(1+beta) < 1/R,
+since beta<=1 and D>R. Any outside label greater than 1 now violates the proportional ratio requirement. An outside label equal to 1 likewise violates it since q>=Q0>R. This proves the assertion. Both nonzero smaller cofactor sums used in the induction are over subsets of labels all divided by the same prime, so the local ratio restriction is preserved.
+
+Counting S_R is unchanged at the logarithmic exponent level by the fixed D in the recursive inequality. The lower induction of §2 with any theta>theta0=1/(1+beta) still gives all m<=X/q<q^beta/D for q>=X^theta and large X. For the upper induction in §7 it is harmless to replace the cofactor upper limit q^beta/D by q^beta. Thus
+   |S_R∩[1,X]|=X/(log X)^(gamma_r+o(1)),
+   integral_((r−1)/r)^1 du/[u(1−u)^gamma_r]=1.
+This defines a unique gamma_r between 0 and 1 (at zero the integral is log(r/(r−1))<1). The local arithmetic progression lower bound of §2 holds with any gamma>gamma_r, by the same fixed-tolerance PNT argument and partial summation; the additional fixed D is absorbed by the strict eta inequality there. Prefix upper bounds give the matching exponent in any proportional positive interval and fixed unit residue class after choosing Q0 greater than the modulus.
+
+For r=2 a fully explicit choice is gamma=1/4 and theta=51/100: the integral to 1 exceeds
+   (49/100)^(3/4) sum_(k=0)^3 (49/100)^k/(3/4+k) >1
+because (49/100)^(3/4)>29/50 and multiplying the displayed finite sum by 29/50 already gives >1. A sufficiently small positive epsilon still makes the truncated integral >1.
+
+In the graph use of §4 the offsets can be selected in a positive proportional interval of ratio bounded by a fixed R (with one fixed common sign), so the newly stronger local dissociation applies directly. Therefore the explicit r=2 bound improves to
+   |{H_s(n): M<=n<=M+H}| >> H^(2/3)/(log H)^(1/6)
+under (4). More generally, for fixed r the bound is H^(r/(r+1))/(log H)^(gamma_r r/(r+1)+o(1)), where gamma_r is defined above. The near-origin prime-power version also selects physical denominators in a proportional subinterval, hence has the same improvement. Nothing in this section asserts global dissociation of S_R for arbitrary ratios.
