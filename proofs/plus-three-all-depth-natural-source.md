@@ -2,7 +2,7 @@
 
 December 30, 2026. This extends the depth-two pointwise part of the earlier [actual cofactor source theorem](dyadic-actual-own-row-cofactor-residue-order.md) to every repeated depth for the fixed shift +3. The even-row source uses ordinary principal prime generators; the odd-row source uses generators of squares of prime ideals. This is not an exclusion of unrestricted singleton owners.
 
-**Theorem.** Let p>3 be an actual prime divisor of 2^n+3 of exact depth h≥2. Let S be the natural full conjugate cofactor generator product at the oriented prime ideal modulo p^h, with actual multiplicities, taken modulo global units. In the even row use the class-number-one Eisenstein field and natural exponent H=1; in the odd row use Q(√−6) and H=2. Then S is nonidentity at all repeated depths. In the odd row it cannot have order two; if the oriented ideal 𝔭^h is nonprincipal, its order is at least five. In every case some actual weighted companion residue is nontrivial.
+**Theorem.** Let p>3 be an actual prime divisor of 2^n+3 of exact depth h≥2. Let S be the natural full conjugate cofactor generator product at the oriented prime ideal modulo p^h, with actual multiplicities, taken modulo global units. In the even row use the class-number-one Eisenstein field and natural exponent H=1; in the odd row use Q(√−6) and H=2. Then S is nonidentity at all repeated depths. In either row it cannot have order two; if in the odd row the oriented ideal 𝔭^h is nonprincipal, its order is at least five. In every case some actual weighted companion residue is nontrivial.
 
 ## 1. Even rows, normalized integral generators
 
@@ -10,7 +10,9 @@ Write n=2m, X=2^m, s=√−3, λ=X+s of norm M=2^n+3. Every q|M is coprime to 6,
   S=[∏_(q≠p) barπ_q^(v_q(M))]=[V^(-1)]
 in (Z/PZ)^*/μ6.
 
-If S=1, either V≡±1 or V²±V+1≡0 (mod P). The second is impossible because 0<V²±V+1≤P/3+√(P/3)+1<P for P≥49. The first forces V=±1 using |V|≤√(P/3). Hence U²+3=p^h. For h=2, factoring (p−|U|)(p+|U|)=3 gives p=2, impossible here. For h≥3 the classical Lebesgue–Nagell equation x²+3=y^h has no positive integral solutions (Cohn, 1993). This proves nonidentity at all depths. If p≡7 mod 12 the quotient size is odd (p−1)/6 times p^(h−1), so there is no even order in that sector; no general order-two exclusion is asserted in the even row.
+If S=1, either V≡±1 or V²±V+1≡0 (mod P). The second is impossible because 0<V²±V+1≤P/3+√(P/3)+1<P for P≥49. The first forces V=±1 using |V|≤√(P/3). Hence U²+3=p^h. For h=2, factoring (p−|U|)(p+|U|)=3 gives p=2, impossible here. For h≥3 the classical Lebesgue–Nagell equation x²+3=y^h has no positive integral solutions (Cohn, 1993). This proves nonidentity at all depths. We also exclude order two at every repeated depth by rotating through the six units. Put ζ=(1+s)/2, a primitive sixth root of unity. If S had order two, then V² belongs to μ6 but V does not. For ρ_j=ζ^jπ_p^h=U_j+V_j s, where U_j,V_j are half-integers, the congruence V_j≡barζ^j V mod P follows by conjugating and using ρ_j≡0. The squares of the multiplier barζ run through μ3. Of the three values V_j², one is therefore ±1 modulo P (j=0,1,2 suffice). The +1 case would put V_j in μ6, hence V in μ6, impossible. Thus some V_j²≡−1 mod P. The ordinary integer W=2V_j is one of 2V,U+V,U−V (up to a sign). From U_j²+3V_j²=P we have 0<W²+4≤4P/3+4<2P. As P divides W²+4, equality follows.
+
+If W=2V, this gives U²−V²=4, impossible for nonzero V by factoring the difference of squares. If W=U±V, equality gives V(V∓U)=2. Then |V| is 1 or 2, |U| respectively 1 or 1, and P=4 or 13. Neither is possible when P≥49. This excludes exact order two in the even row at all depths.
 
 ## 2. Odd rows, principal and nonprincipal branches
 
