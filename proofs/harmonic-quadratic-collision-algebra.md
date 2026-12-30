@@ -1,6 +1,6 @@
 # Uniform short-block harmonic range through a quadratic collision algebra
 
-30 December 2026. AI-assisted proof note. This improves the ordinary-harmonic very-short-block cutoff from the common-factor resultant argument (which uses $p\gg H^8$) to $p\gg H^6$, without any rational-anchor restriction. It is a localized scalar range estimate, not fixed-shift squarefree infinitude.
+30 December 2026. AI-assisted proof note. This improves the ordinary-harmonic very-short-block cutoff from the [common-factor resultant argument](harmonic-arbitrary-anchor-private-ideal-girth.md) (which uses $p\gg H^8$) to $p\gg H^6$, without any rational-anchor restriction. The use of reciprocal collision polynomials is related to Bourgain–Garaev [arXiv:1211.4184, §9.4](https://arxiv.org/abs/1211.4184); the coefficient-span argument and private-prime construction are the approach here. It is a localized scalar range estimate, not fixed-shift squarefree infinitude. No priority claim.
 
 **Theorem.** There are absolute constants $C,c>0$ such that, for a prime $p$, integers $M,H$ with $M\ge0$, $M+H<p$, $H\ge3$, and $p>CH^6$, the ordinary harmonic sums $H_1(n)=\sum_{j=1}^n j^{-1}\in\mathbb F_p$ satisfy
 
