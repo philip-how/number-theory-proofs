@@ -112,3 +112,52 @@ using V≤C v²√D/M. Hence midpoint constraints retain real actual squarefree 
 ## Scope and limitation
 
 For general (not midpoint) convergents, a complete denominator need not divide 2D, and the odd part need not divide fixed numerator P after cancellation. The multiplicity proof above deliberately only counts midpoint and its exact completion. It does not supply effective all-convergent digit bounds or a growing quantitative period estimate. For prime cofactor M=2, parity gives v2(u)=0 (D odd≡3 mod8) or1 (D even≡6 mod16), v odd, so y1's dyadic denominator identifies n uniquely; a stronger exception count is possible for that sector but not needed here. No named effective Ridout/ABC theorem is used. No arbitrary high ordinary owner excluded.
+
+## 4. Rank inventory upgrade: stronger density scales, including relative prime density at high owner height
+
+The fixed-P support in §2 permits a sharper shared-incidence estimate than (6). Let Y=Y(X)>2X be any lower bound on the eligible ordinary p (still p≤N^(1/4−δ)). For fixed P with log P=O(X), write d_r=ord_r(4) for odd prime factors r. For W≥1 the primes r|P with d_r≤W all divide the nonzero integer ∏_{1≤k≤W}(4^k−1), so
+
+ ∑_{r|P,d_r≤W} log r ≪ W².
+
+By dyadic decomposition for d_r≤W, and by total log mass logP for d_r>W, respectively,
+
+ ∑_{r|P} (log r)/d_r ≪ W + X/W ≪ √X    (W=√X).
+
+This replaces ω(P) in (6), giving ∑_m log M_m≪X^{3/2} over all p-canceled rows represented by one y1. Trim h<H0 with H0=floor X^{3/4} and O(1) cancellation cases exactly as before. Remaining log M_m≫H0, hence there are O(X^{3/4}) p-canceled rows per fixed y1. The noncanceled branch p|P costs O(logP/logY)=O(X/logY) rows, by unique ordinary period; y2 has the same noncanceled bound and O(1) p-canceled rows. Thus sharpened multiplicity for either rational is
+
+ O(X^{3/4}+X/logY).
+
+The exception bound (7) strengthens unconditionally to
+
+ O( ε^−6 log(1/ε) · [X^{3/4}+X/logY] ).                  (11)
+
+Here ε may depend on X provided ε→0 and 1/ε=o(X), ensuring the large-height threshold and constant absorption in Locher (3) and in (8)–(10) (assume also εX→∞, equivalent to that condition). For all retained rows the same (8)–(10) and small-M regulator conclusions hold uniformly with this ε.
+
+Examples:
+
+* For Y>2X and ε=(log X)^−κ with any fixed 0<κ<1/6, (11) is o(X), quantitatively improving the earlier κ<1/12. The X^{3/4} term is negligible versus X/logX here.
+* For Y≥exp((logX)^{1+η}) with fixed η>0 and ε=(logX)^−κ with 0<κ<η/6, (11) is o(X/logX). Thus the quantitative midpoint bounds hold on relative density-one PRIME rows as well, in this superpolynomial high-owner range, because restricting exceptional integer rows only decreases their number and the number of primes in [X,2X] is ≍X/logX.
+* For Y≥exp(X^σ) with fixed 0<σ<1, choose ε=X^−κ with 0<κ<min(1/24,σ/6). Then (11) is O(X^{max(3/4,1−σ)+6κ} log X), a true power saving, again relative density-one even in prime rows. In particular the exponent error in (10) is O(X^−κ) there, not merely unspecified o(1).
+
+The quantification is about integer/prime row indices on which every ordinary singleton witness in the indicated height window obeys the stated midpoint bounds. No assumption on abundance or distribution of actual such owners, and no full period rate.
+
+## 5. Actual rank-two support improves the power-saving exponent again
+The weighted inventory just used can be strengthened because the fixed-P primes actually counted in (6) are not arbitrary. For any represented m with r odd, r|M_m, r|P, the two formulas (5), reduced modulo r with r∤q_*, imply
+
+ 2^{2m+1}+3a ≡0 mod r, i.e. 4^m≡−3a/2 mod r.
+
+(For m≥t substitute E≡−2^{2t+1}q_*²; for m<t factor out the unit 4^{t−m}q_*².) Thus r is tame-supported by the fixed multiplicatively independent rational pair (4,−3a/2), and r≠2,3. For such support primes with d_r=ord_r4≤W, the standard rank-two marker argument gives
+
+ ∑ log r ≪ W^{3/2}.
+
+Indeed choose integer box side ceil(√W), with more than W exponent pairs of 4 and −3a/2 modulo r in the same subgroup of order d_r. A collision gives a nonzero pair of signed exponents of size O(√W), whose rational numerator after subtracting 1 is nonzero by independence and divisible by r. The product over O(W) such fixed-base marker numerators has log height O(W^{3/2}), proving the input. Constants uniform for a in {1,2}.
+
+Now restrict the incidence sum to these actual support primes dividing P; dyadic decomposition for d_r≤W and total logP for d_r>W yield
+
+ ∑ (log r)/d_r ≪ √W+X/W ≪ X^{1/3}     (W=X^{2/3}).
+
+Hence the shared log sum in (6) is O(X^{4/3}); trim h at H0=floor X^{2/3}, giving p-canceled multiplicity O(X^{2/3}). The other branch p|P and y2 bounds are unchanged. Consequently the sharpest exception estimate in these notes is
+
+ O( ε^−6 log(1/ε) · [X^{2/3}+X/logY] ).                  (12)
+
+This improves (11); all integer and superpolynomial prime relative-density conclusions there remain valid. In the exponential-height sector Y≥exp(X^σ), one can now take ε=X^−κ with 0<κ<min(1/18,σ/6), and exceptional rows are O(X^{max(2/3,1−σ)+6κ} log X). The denominator/regulator estimates (8)–(10) are unchanged. This uses only actual tame support already implicit in the midpoint norm/cofactor identity, not any wild equidistribution assumption.
