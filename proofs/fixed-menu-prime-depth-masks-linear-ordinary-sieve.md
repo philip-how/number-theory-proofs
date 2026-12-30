@@ -77,6 +77,43 @@ In particular, if # {p∈E_G:p≤T}=O(log T/log log T), then for all sufficientl
 
 Related earlier work: the 15 Dec conditional global ordinary witness population and weighted-capacity argument already established cross-power injectivity and a higher-scale population under a common-W rarity assumption, with even j and tame Kummer gates. The distinct contribution here is the positive density independent of menu size achieved by congruence alignment and the joint dichotomy with a linear ordinary cutoff and no common-W rarity hypothesis. This section neither closes Erdős #1102 nor proves any particular fixed shift has infinitely many squarefree values.
 
+## 5. All-integer primitive pairs: a logarithmically stronger global alternative
+
+Keep the eventual-squarefulness premise P of §4, or just its restriction to every fixed odd PRIME j: for such j, 2^n+3^j is nonsquarefree for every sufficiently large integer n. The eventual threshold may depend on j. Let G be a positive nondecreasing function tending to infinity with G(x)=o((log x)²). Define E_G^int to consist of primes p for which there is an actual pair
+    p² | 2^n+3^j,
+    n,j positive integers, j an odd prime, j<n<p, gcd(n,j)=1, j≤G(n),
+    D_p=ord_(p²)(2)>2nG(n).
+The high-witness population here allows primitive integer exponents, not just prime n.
+
+There are absolute constants c,b>0, independent of K and G, such that for every fixed integer K≥1 one can choose distinct odd primes j_1,...,j_K for which, at every sufficiently large X, at least one of the following holds:
+(i) at least c K X distinct p≤2^X belong to E_G^int, with defining pairs from the chosen menu and n≤X;
+(ii) at least c K X distinct pairs (n,j_i), 1≤n≤X, have an actual common-W prime-square witness p>3 with d_p=ord_p(2)≤2nG(n).
+In both cases the counted pairs can moreover be taken free of every ordinary square owner q≤b K X log X on their own shift. The high ordinary witnesses therefore satisfy p>b K X log X. Menu and threshold may depend on K,G; repeated low common-W witnesses themselves need not be distinct.
+
+Proof. First use integer exponents. The limiting density Δ_* of finite ordinary square screens for +3 is strictly positive. For an initial finite screen the class n=1 modulo the common period is safe since 2+3=5 is squarefree. For subsequent large ordinary q, avoidance of its one forbidden digit mod q (by the Fermat-quotient identity) gives a subset with density ≥Δ_0∏(1−1/q)≫1/log Y through cutoff Y by CRT and Mertens; the first screen has period with only primes ≤ its fixed cutoff. On the other hand the integer density loss by adding any ordinary q>Y is at most 1/(q d_q). As in §3, the rank count gives
+    R_int(Y)=Σ_(q>Y,q ordinary) 1/(q d_q) ≪ Y^(−1/2)/log Y.
+The finite densities decrease and their limit is at least the density through Y minus R_int(Y); for large Y the lower product dominates this tail. This proves Δ_*>0. As before it is a finite-screen limiting density, not the density of fully squarefree rows.
+
+For given K choose P0≥max(5,K+1) with K R_int(P0)<Δ_*/8. Choose L=lcm(2,ord_(q²)(3): q≤P0 prime, q≠3). Take K distinct odd primes j_i≡1 mod L, all arbitrarily large, such that
+    Σ_i (1/j_i+1/d_(j_i))<Δ_*/8;
+this is possible by Dirichlet and d_p≥log(p+1)/log2. The menu aligns 3^{j_i} with +3 modulo q² for every q≤P0 except q=3 (which cannot divide the rows). The joint finite ordinary screen through P0 thus has density ≥Δ_*. Any further finite ordinary screens have total loss at most K R_int(P0), so their limiting joint density Δ_menu is at least 7Δ_*/8.
+
+Set κ=Δ_*/(8K) and first screen every ordinary q≤κ X log X at all K shifts. The relative liminf of surviving INTEGER rows in [1,X] is at least Δ_menu−Kκ≥3Δ_*/4. Indeed fix Y and use the actual number (Δ_menu(Y)+o(1))X of survivors of that finite screen. Every larger q≤κ X log X has each shift hit at most 1+X/(q d_q) times, so the added loss is ≤Kπ(κ X log X)+K X R_int(Y); divide by X then let X→∞ and Y→∞. This uses PNT, not prime-row distribution or an unproved large-square tail.
+
+Remove the rows with any j_i|n or any p=j_i square witness on its own shift (at most one tame class modulo d_{j_i}), at limiting density cost at most Σ_i(1/j_i+1/d_{j_i})<Δ_*/8. Remove also finitely many initial n for which n≤max j_i, G(n)<max j_i, or P has not yet forced genuine nonsquarefulness on all K rows. Thus at least (Δ_*/2)X integer rows survive for all large X, yielding ≥(Δ_*/2) K X primitive pairs with a genuine square witness on each shift.
+
+Any witness p is odd, p≠3. If nonordinary for 2 but ordinary for 3, the Fermat quotient identity forces p|j_i and thus p=j_i, already removed. Ordinary witnesses have p>κ X log X; in particular D_p=pd_p≥p log(p+1)/log2≫_κ X(log X)² >2X G(X) for all large X, and p>n. Their assigned primes are therefore in E_G^int. Any common-W witness with d_p>2nG(n) likewise belongs to E_G^int (as D_p=d_p<p), and any other is low.
+
+The global injection is unchanged: for two eligible defining pairs n_1≤n_2, the same prime p gives D_p | (n_1 j_2−n_2 j_1), whose absolute value is at most n_2 G(n_2)<D_p. Equality of reduced positive fractions by gcd(n_i,j_i)=1 forces both coordinates identical. This uses odd j_i for coincidence of the signs after cross powers. Hence every eligible p, from any menu and cutoff, has at most one actual eligible defining pair.
+
+There is also a free strengthening of the ordinary cutoff once using PAIR rather than joint-row counts. Take b=Δ_*/16. If bK≤κ no extra screen is needed. Otherwise discard any surviving pair with an ordinary square owner in (κ X log X,b K X log X]. Every such prime is eligible for the preceding global injection, so the number of discarded pairs is at most π(b K X log X)=(bK+o(1))X for fixed K. For large X at most (Δ_*/8) K X additional pairs are lost. At least (3Δ_*/8) K X pairs remain, now individually screened through b K X log X regardless of what happened to other shifts on their row.
+
+Designate for each remaining pair a low common-W witness if one exists, otherwise an eligible high witness. At least half the pairs enter one class; for the high class injection gives distinct primes. Every assigned prime satisfies p²≤2^X+max_i 3^{j_i}, hence p≤2^X for large X. The two alternatives follow with c=Δ_*/8.
+
+Consequently if # {p≤T : p∈E_G^int}=O(log T), for all sufficiently large fixed K the aligned menus must realize branch (ii) at every sufficiently large X. Conversely, if the low common-W pair incidence for every chosen fixed menu is o(X), then # {p≤T : p∈E_G^int}=ω(log T), by taking K arbitrarily large, X=floor(log_2 T), and using c independent of K. More particularly the same lower asymptotic holds for the eligible high population with the additional restriction p>C n log n, for any fixed C>0, IF the low-W incidence is negligible AND high common-W witnesses not satisfying that additional height restriction have negligible incidence: the ordinary branch already enforces it at K>C/b. No such extra incidence assumption is needed for the original alternatives.
+
+The related multi-translate theorem (repository commit e679495c293978bf4f5cf8bdc368d93a011990a5) obtains ω(log T) genuine early-witness count under the explicit common-W ratio-order summability assumption (W). The present section does not assume (W), replacing it by an explicit competing low common-W pair-incidence alternative. It also uses ordinary-density alignment independent of menu size and a larger ordinary cutoff on individual pairs via global injection. This is a necessary population restriction under P, not a fixed-shift infinitude theorem, an upper bound on either witness population, or a proof of rarity of common-W primes.
+
 ## Reproduction of the fixed triple
 
 The following JavaScript uses exact integer modular arithmetic and verifies the listed residues. The final sieve is only a check through the finite numerical bound one million, not an assumption about larger Wieferich primes.
