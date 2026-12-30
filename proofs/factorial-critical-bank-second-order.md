@@ -137,4 +137,39 @@ Proof by contradiction. Otherwise take a fixed real L<2A0 above this limsup. At 
    = (2L/e+o(1)) log x/x,
 because the term x−t dominates, t=α x, α∈[1/3+o(1),1−o(1)], and ∫_{1/3}^1(1−α)/α³ dα=2. Its endpoint term is smaller, and signs cause no problem since the combined envelope is positive and multiplies the nonnegative −f'_1. Then total bad labelled row count divided by X ≤K−(4A0−2L+o(1))log x/(e x), contradicting K−O(1/X). This proves (13), another second-order necessary overshoot at the natural-density threshold. No first-order upper bound on the actual full bank is established.
 
+
+---
+
+# Negative second-order correction in the irregular weighted factorial support criterion
+
+2026-12-30 12:38 UTC. Short consequence of independently checked refined second-order transfer capacity. Improves the earlier positive-error weighted criterion in factorial-prime-support-common-factorial.md, not a new first-order support bound.
+
+Fix e≥2 and a finite menu of K distinct signed nonzero squarefree shifts. Physical depth-e owners p>n as usual; labels unique per (p,n) for sufficiently large n. Write u=logp,t=logu, D=2−log3. For a prime p put
+  W_p=Σ_{physical (n,c): p^e|n!+c}1/(n log n).
+Then uniformly as p→∞,
+  e u W_p ≤ D t−D log t+O_{C,e}(1).                            (1)
+
+Proof. Use the established local bound from factorial-critical-bank-second-order.md §3: fix sufficiently large B0, for u t^{B0}≤N≤u³/t³ and window X=(1+t^(−2))N, s=log X, L=X−N,
+  #contacts ≤ (1+O(t^(−2))) L (s−t+log s+O(1))/(eu).
+That note §7 bounds all low harmonic mass Σ1/n for n≤ut^{B0} by O(t/u); first possible n≫u/t gives log n≈t, so low W_p=O(1/u). High harmonic tail above u³/t³ is O(t/u) by root count; as log n≥3t−3log t this gives high W_p=O(1/u). For middle windows, multiply local count by 1/(N log N), sum geometric ratio 1+t^(−2), last partial by containing window, as in prior note §5. The factor (r−1)/logr=1+O(t^(−2)) and relative errors contribute O(1/u) (or less), endpoint variation logX−logN=O(t^(−2)) negligible. Thus
+  e u W_p ≤ ∫_{t+B0 log t}^{3t−3log t} [1−t/s + (log s+O(1))/s] ds + O(1).
+Extend lower limit to t with error O((log t)²/t)=o(1) for first term and similarly O((logt)²/t) for logarithmic term. Upper cutoff removes 3logt*(1−1/3)+O((logt)²/t)=2logt+o(1) from first term integrated up to 3t, whose integral is D t. Log term integral from t to3t equals (log3) logt+O(1), and upper omission O((logt)²/t)=o(1). Combine to obtain (1). Constants fixed menu,e, no first-order bank assumptions.
+
+Let W be actual depth-e owner bank. For T>2 define
+  S_1(T)=Σ_{p∈W,2<t≤T} t/u,
+  S_2(T)=Σ_{p∈W,2<t≤T} (log t)/u,
+  S_0(T)=Σ_{p∈W,2<t≤T} 1/u.
+If all K labels eventually non-e-free, then for a suitable fixed C_* and sufficiently large T,
+  S_1(T)−S_2(T)+C_* S_0(T) ≥ (eK/D) log T−O_{C,e}(1).           (2)
+Indeed choose row cutoff X=floor(exp(T)/(2T)) (or any sufficiently small fixed multiplier). Then every owner of rows n≤X satisfies e log p≤log(X!+max|c|)≤ X log X+O(1)<exp T, so t≤T. Eventual coverage gives total bad labelled harmonic-log weight K loglog X+O(1)=K log T+O(1). Sum (1) over these actual primes with finite small-prime contributions O(1), proving (2).
+
+Consequences:
+* If S_2(T) diverges, then S_0(T)=o(S_2(T)) by splitting primes at any large fixed t (since log t→∞). Thus if all K shifts eventually fail, necessarily
+    S_1(T)−(eK/D)log T ≥ (1−o(1)) S_2(T).
+  In particular any support along a subsequence with S_2(T)→∞ and liminf of normalized excess [S_1−(eK/D)logT]/S_2 <1 contradicts eventual failure for at least one fixed menu shift.
+* If S_2 is finite (then S_0 finite), divergence to +∞ of (eK/D)logT−S_1 along any subsequence again forces at least one fixed shift to have infinitely many e-free rows, as in prior criterion.
+* Compared to prior positive correction +(log3)logt in the per-prime weighted bound, (1) reverses its sign; an unbounded second weight now requires a positive extra first weight rather than allowing a growing deficit. This is applicable to irregular actual banks without an envelope B(T)=O(T). Under such an envelope S_2 and S_0 are finite, and (2) is a bounded-error refinement, different from the stronger second-order overshoot theorem for B itself.
+
+No estimate proving that the actual support violates (2), and no fixed-shift squarefree infinitude theorem established.
+
 Research note prepared with AI assistance and independently checked. The unconditional capacity bounds and conditional second-order obstructions are partial results, not a resolution of Erdős #1102.
