@@ -185,3 +185,43 @@ With the named ABC input (16) these two lower bounds improve by the extra factor
 A further actual harmonic deletion follows: for any ε>0, the set of prime least-phase parameters t admitting such witnesses with j≤sqrt(t)/(log t)^(1/2+ε) has convergent Σ_t log t/t, by (14) on dyads. If j is prime the threshold improves to sqrt(t)/(log t)^ε by (15). Named ABC again multiplies both thresholds by sqrt(loglog t). In each case the dyadic count is O(N/(log N)^(2+2ε)); multiplying by O(log N/N) gives a summable series over N=2^k.
 
 In the nonunit branch s=tj, so this recovers a direct true-period lower bound of order N^(3/2)/f(N) on the same prime survivor sample (improved as above), regardless of native depth. In the unit branch the exact quotient λ=(tj−1)/s of §5 gives s=(tj−1)/λ, so, for instance, if λ≤(log N)^C for any fixed C, the true period there must exceed a constant times N^(3/2)/[f(N)(log N)^C] on that sample. This does not give such a period bound for generic large λ or arbitrary ordinary/natural phase hits, and it does not exclude large reciprocal/target indices. No squarefree-infinitude conclusion follows.
+
+## 7. Actual reciprocal root extraction on growing exponent anchors
+
+This is an extra arithmetic reduction of the unit direction from §6, including uniformly varying exponent anchors. A large common factor with the available anchor power can make the *reduced* reciprocal direction short even when the original inverse direction is large. The theorem counts actual prime parameter rows and arbitrary square-divisor depths, not a formal periodic mass. It is not an all-phase or generic high-index exclusion.
+
+Fix the same coprime a≥2,c≠0 and fixed positive squarefree-seed exponent n0, and put b=−c/a^n0. The positive integer H specifying the anchor n=n0+Ht is now allowed to depend on the window size N. In each window it is fixed. At an actual p^e contact, odd p∤ac, e≥2 arbitrary, let
+    D=ord_(p^e)(a),  g=gcd(D,H),  s=D/g=ord_(p^e)(a^H).
+Suppose the least positive parameter phase t is a unit modulo s and is prime in N/2≤t≤N. Let r be its inverse in [1,s−1], so b^r≡a^H mod p^e. Define
+    j=gcd(r,H/g),    u=r/j.                                (17)
+The crucial exact root-extraction identity is
+                 b^u ≡ a^(H/j) mod p^e.                  (18)
+Indeed j|H/g, hence g|H/j and a^(H/j) belongs to the subgroup <a^g>=<a^H> of exact order s modulo p^e. Also b∈<a^H> and gcd(j,s)=1 since j|r and r is a unit modulo s. The j-th powers of both sides of (18) are equal; taking a j-th root in that finite cyclic subgroup is injective, proving (18). No assumption is made about p being ordinary, native, or prime to the anchor H.
+
+The actual marker in (18) is the nonzero integer
+    F_(j,u)=num(b^u−a^(H/j))
+           = (−c)^u − a^(n0 u+H/j),                       (19)
+whose logarithmic absolute size is O_(a,c,n0)(u+H/j). The numerator equality holds because the rational denominator is a^(n0 u), coprime to c, and the marker cannot vanish: |c|^u=a^(n0 u+H/j)>1 would contradict gcd(a,c)=1. If c=±1 the magnitudes also immediately differ. This uniform nonvanishing is important since H and j can vary.
+
+Write τ_div(H) for the number of positive divisors of H and σ_{−1}(H)=Σ_(j|H) 1/j. For any real Y≥2, the number of distinct prime parameters t∈[N/2,N] admitting any actual witness in this unit branch, at any depth e≥2, with reduced reciprocal u≤Y is
+    O_(a,c,n0)((τ_div(H) Y²+H σ_{−1}(H)Y)/log N).         (20)
+If we count only witnesses for which the reduced direction u is itself prime, the bound improves to
+    O_(a,c,n0)((τ_div(H) Y²+H σ_{−1}(H)Y)/
+                   (log(2Y) log N)).                     (21)
+The constants are uniform in H,e,p,Y,N. With the named quantitative rational ABC input used in §§5–6, there is a further divisor loglog(3Y) in both upper bounds, still uniformly in H.
+
+Proof: the nested-class argument in §6 remains valid for each fixed H within the window, so each actual p has at most one distinct least first phase t∈[N/2,N] over all depths. Choose one witnessing depth and reduced marker pair per p. Since s≤p^e and s>t, its selected logarithmic weight e log p≥log(N/2) is charged to (19). For one j|H, sum the logarithmic marker size O(u+H/j) over integers u≤Y or over primes u≤Y. This gives O(Y²+(H/j)Y), respectively that bound divided by log(2Y). Sum over all divisors j, enlarging the menu beyond those actually admissible in (17). No upper bound on the prime height or depth is used.
+
+For the ABC variant the two additive summands in (19) have gcd 1 and fixed rational-prime support, even though H/j now varies; the same explicit parameter conversion for rational S-unit differences bounds the radical deficit by O((u+H/j)/loglog(3(u+H/j))) uniformly. Each selected e≥2 contributes at least (e/2)log p. On u≥sqrt Y the denominator is ≫loglog(3Y); on u<sqrt Y use the trivial sum O(Y+(H/j)sqrt Y), which is smaller than the requisite upper bound even after dividing by log(2Y) and loglog(3Y). This proves the claimed ABC refinement.
+
+For example, if H≤N^θ with fixed 0≤θ<1, then for every ε>0 all but o(N/log N) prime least-phase parameters have, for **every** actual unit witness at any depth,
+    r/gcd(r,H/g) > N^{min(1/2,1−θ)−ε}.                   (22)
+The assertion is nontrivial when the exponent is positive; otherwise it is a vacuous small-direction bound. Indeed the elementary divisor estimate τ_div(H)≤N^o(1) uniformly for H≤N^θ, and σ_{−1}(H)≤τ_div(H)≤N^o(1), make both terms in (20) O(N^{1−ε+o(1)}) (or better). The same power saving yields a convergent sum of log t/t over these exceptional first-phase prime parameters on dyadic windows, for any fixed choice of H=H(N) satisfying this bound. For a menu of several anchors per window, union-bound the corresponding quantities in (20) or (21); no automatic simultaneous density assertion over all H is inferred. For θ<1/2, (22) gives a near-root cutoff on the reduced direction even when r itself is substantially larger than sqrt N.
+
+There is also a flexible bound without a polynomial restriction on the anchor size. Count just those actual unit first-phase witnesses for which the absorption divisor j in (17) satisfies j≥J≥1 and original reciprocal r≤R (R≥2). Then u≤R/j, and j≤R, so the same actual marker budget yields
+    # exceptional prime t
+      ≪ (R²+HR)/log N · Σ_(j|H, J≤j≤R) j^(−2)
+      ≪ (R²+HR)/log N · min(τ_div(H)/J², 1/J).            (23)
+The last inequality uses the sum over all integers j≥J (adjusting an absolute constant when J=1). In particular this supplies polynomial-height absorption sectors even for H larger than sqrt N: if H≤N^θ, R≤N^β, J≥N^α with fixed positive exponents and max(2β,θ+β)−2α<1, then outside o(N/log N) prime first phases there is no such actual witness. For example H≤N^(3/4), r≤N, j≥N^(3/5) gives a power saving, despite an original reciprocal direction potentially as large as N. Constant factors in the exponents' bounds are immaterial. A separate count can even ignore the full divisor menu when H/j is bounded: enumerate only the possible remaining exponents H/j in (19); this is a consequence of the exact arithmetic identity, not an assertion about how frequently absorption occurs.
+
+This extension uses the available anchor power at the **actual lifted order**, not its tame order alone. It also applies to ordinary high-p first lifts if the true compressed period exceeds the row horizon, making the positive parameter its least phase. For bounded H it reduces to constant-factor versions of the earlier small-inverse screen. It does not show that generic reduced reciprocal directions are small, does not bound all compatible p, and does not establish fixed-shift squarefree infinitude.
