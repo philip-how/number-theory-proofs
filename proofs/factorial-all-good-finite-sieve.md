@@ -559,3 +559,14 @@ General number field sieve completed the remaining 142-digit composite at row 11
 ```
 
 Their product is exactly the 142-digit residual, completing row 114 with 19 distinct primes. Row 115 was already separately certified. In parallel, GMP-ECM completed row 116: a final B1=3,000,000 curve (curve 61, sigma 1638945986, step 2) split its remaining 115-digit composite into `404816134068008586747181686241` and `9735066583965497146895277431241258365915181666855129952079174782521394625179859450983`. The resulting row has 21 distinct primes. Exact Python products and independent PARI/GP ECPP certificate validation establish every row 1 through 116 at the same fixed shift, with 445 distinct row-prime roots, 360 stored primality certificates, and permanent internal-prime clearance. [116-row static ECPP verifier](../checks/factorial-c138639817875610655890691436317-rows-116-ecpp.gp), SHA-256 `f5e98ec2ccd57e6a7b90a106261c577d543ea90e23a19180cf127235432f4fab`. The committed checker was read back exactly. Row 117 is now the first unverified row, while row 120 and rows 123–126, 134, 145, 153 and 156 are separately certified. This improves the finite prefix only; it establishes neither a global record nor fixed-shift infinitude.
+
+### Extension to 118 consecutive exact squarefree factorial rows (30 December 2026)
+
+CADO-NFS completed row 117's remaining 123-digit composite. It collected 27,027,101 raw sieve relations, then finished the linear algebra, character and square-root stages. The recovered factors are
+
+```
+7401077751930114533168583777878940721458413877648396217
+19762576361731163487597944462217585255632137855665413238228267099559
+```
+
+Their exact product is the former composite, and row 117 has 19 distinct primes. Row 118 was already separately certified, with 19 distinct primes. The [118-row static ECPP verifier](../checks/factorial-c138639817875610655890691436317-rows-118-ecpp.gp), SHA-256 `e81cff42de09e1ce4cb2e341f9a037dff16a392f42430e2e324c1cef1c327a81`, checks every exact product, 455 distinct row-prime roots, 368 stored primality certificates, and permanent internal-prime clearance. PARI/GP independently re-ran the full certificate and the committed file was read back exactly. Row 119 is now the first unresolved row. The same fixed shift is used throughout; this is an exact finite computation, not a fixed-shift infinitude theorem or a global record claim.
