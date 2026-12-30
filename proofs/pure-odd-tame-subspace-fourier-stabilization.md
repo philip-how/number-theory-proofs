@@ -60,3 +60,29 @@ The root Z has order P=t^(n−m+1). Let r0=w+C0 for a constant C0 depending t la
 Use (3) with delta small compared to eps (e.g. eps/2). For sufficiently large w, log_t D>delta m. The exponent classes modulo D of the nonzero grouped terms of the cleared numerator of (2) are all distinct, both across different nu and within each nu. Reducing each monomial by Z^D assigns a nonzero coefficient in the base field to its distinct basis element. The numerator cannot be zero since each group has a nonzero integer coefficient modulo ell eventually, and tame scalars nonzero. Contradiction to (2). This proves (1) for every new primitive odd character, and the usual relative class number product then proves minus stabilization.
 
 Finally the [final-step norm kernel theorem](native-owner-final-step-norm-kernel.md) supplies an actual class-order prime ell≠t with minus growth in the final layer, uniformly for every repeated native owner of 2−zeta_(2t^(n+1)). Fixed-prime stabilization lets n sufficiently large imply ell→infty. For bounded w but unbounded ell, the proof of (3) might not apply, but then m remains among finitely many constants; if some cross-exponent difference were exactly zero algebraically at these finite m, this argument would not give a threshold. To justify the stated actual-owner consequence we instead first invoke the earlier *effective Washington bound in terms of w*, n≥(1+phi(t−1)+eps)w+O(1), which excludes bounded w entirely as n grows. Thus w→infty and our new bound applies, forcing n<(2+eps)w+O(1). Since ell^r−1 (r=ord_t ell dividing t−1) is a positive multiple of t^w, w≤r log_t ell; for ell≡±1 modt use w=v_t(ell∓1)≤log_t(ell+1) instead. The asserted class prime lower bounds follow. No fixed-shift squarefree closure.
+
+## 5. Extension to every fixed full odd cyclotomic tower
+
+Fix D0 prime to t and K_n=Q(zeta_(D0 t^(n+1))). The bound (1), and hence its actual native owner consequence with N=D0 t^(n+1) (even conductor for the owner theorem), holds unchanged with constants depending on D0. The argument retains the fixed prime-to-t conductor in the linear additive Fourier transform, rather than taking it to be 1.
+
+A new primitive odd character has exact conductor DQ, D|D0, Q=t^(n+1), and factors as chi_D times chi_t, where chi_t is a product of a fixed tame character and the new primitive wild character. Enlarge the fixed tame value field by chi_D values, enlarge C and C0 for inertness, and exclude finitely many ell dividing the fixed conductor or the finite list of fixed coefficients. As in §2, trace produces the zero function on s modQ
+ S(s)=sum_(nu in Tame,0<=j<H) chi_t(nu) eta_+^j sum_(c modD) chi_D(c) r_(DQ)(s nu(1+Pj),c),
+where r_(DQ) is the canonical CRT residue, and chi_D is extended by zero to nonunits (chi_1=1). The trace survives on the entire tame group times the principal coset, and the same t-cycle verifies zero for nonunits s. All notation for H, P, eta, omega is as before.
+
+Take the additive Fourier transform at frequency 1. The fixed-c CRT calculation of [the dyadic and triadic extension](pure-dyadic-additive-fourier-stabilization.md), §5.2, with chi_t(nu) inverse after inversion of the surviving group elements, gives
+ 0=sum_(nu in Tame) chi_t(nu)^(-1) sum_(j=0)^(H−1) eta^j F(omega^nu eta^(nu j))/(1−(omega^nu eta^(nu j))^D),
+ F(T)=sum_(c=0)^(D−1) chi_D(c) T^c.
+
+For each nu, multiply the inner geometric series by 1−(omega^nu)^(DH). The surviving exponents c+Dv, 0<=v<H, are those congruent to b_nu modulo H, exactly b_nu+Ha with 0<=a<D; coefficient chi_D(b_nu+Ha). Write
+ F_b(T)=sum_(a=0)^(D−1) chi_D(b+Ha) T^a.
+Since H is coprime to D, this is nonzero. Cancelling H omega^(-1) gives
+ 0=sum_(nu in Tame) chi_t(nu)^(-1) Z^(c_nu) F_(b_nu)(Z^nu)/(1−Z^(D nu)).
+All denominators are nonzero. For the opposite representative, b_(-nu)=H−b_nu, c_(-nu)=c_nu−nu, and
+ F_(H−b)(T^(-1))=chi_D(-1) T^(-(D−1)) F_b(T),
+by replacing a with D−1−a. Therefore its summand is multiplied by −chi_D(-1) chi_t(-1)^(-1)=1, by total oddness. Pair signs and cancel 2.
+
+Clear the product of denominators indexed by E. Exponents in the nu summand are c_nu+A, where A runs over the fixed finite set of nu*a + D sum_(mu in U) mu, 0<=a<D, U subset of E excluding nu. Within each group, the formal numerator remains nonzero: in the Laurent polynomial domain of the finitely generated torsionfree additive group of Teich values, its factors F_b(X^nu) and all 1−X^(D mu) are nonzero. The grouped coefficients lie in a fixed finite list of algebraic integers, as chi_D varies through a finite set and b,H vary only modulo D. Thus any nonzero coefficient remains nonzero modulo all sufficiently large ell (exclude prime divisors of their nonzero norms). The character scalar is a unit.
+
+The separation lemma §3 applies to these same finitely many A differences, since they lie in the same Teich value number field. The finite-field degree and basis argument §4 applies with enlarged fixed coefficient field and constants. Hence no new primitive odd Bernoulli number has a zero when n≥(2+eps)w+O_(t,D0,eps)(1) for sufficiently large w. The earlier effective stabilization bound on every fixed full tower excludes bounded w for actual-owner applications, and the same estimates follow as in §4.
+
+This gives the ineffective exponent 1/(2r)−o(1) in every fixed full odd-t tower, with r=ord_t(ell) of the new class-order prime. The effective 3/5 result remains stronger at t=3. Scope is class-order constraints, not squarefree closure.
