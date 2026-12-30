@@ -70,3 +70,80 @@ Multiply O(k loglog P/P), sum polylog k; main Σ1/(kφ(k)) converges, errors sav
 ## 4. Actual phase scope
 
 At a genuine native p² contact, LTE gives order modp² exactly d. On n=n0+Ht its compatible solution is one class modulo d'=d/gcd(d,H), with formal unit measure zero or 1/φ(d'); integer measure 1/d'. Since φ(d)/φ(d')≤d/d'≤H, all sectors have summable masses. Normal-order low-index ranks, arbitrary high structurally unrestricted indices, early ordinary singleton contacts and local compatibility remain unresolved. No full phase positivity or Erdős #1102 squarefree-infinitude result is asserted.
+
+
+## 5. Low-index rank graph with subexponentially smooth cofactor of the largest prime
+
+Write any d>1 as d=m q with q=P^+(d) prime (allow q|m). Fix γ>0 and 0≤θ<1. Restrict k≤(log d)^γ and suppose either
+
+    P^+(m)≤exp((log d)^θ)     (P^+(1)=1),
+
+or the stronger size condition m≤exp((log d)^θ). Then the tame support primes of every fixed independent pair a,c have summable Σ1/φ(d) under the same named ERH. If γ+θ<1 the conclusion is unconditional and holds even for all prime pairs p=1+kd,d=mq satisfying these shape constraints, without an order or lift test. This is an all-rank cofactor criterion rather than a fixed bound on the number of factors. It also includes arbitrary multiplicity within m. Actual native phase transfer is the same as §4.
+
+We credit the prior [reciprocal-rank graph sieve](fermat-reciprocal-rank-cutoffs.md), §1 (formula (2)) for two linear forms at fixed or sparse-factor rank; §2 there uses a one-base mixed cyclotomic sieve with reciprocal-totient index menus and a fixed dyadic color. Here the general two-base split condition improves the summable k-weight and covers subexponentially smooth cofactors without any Ω restriction. The following includes the details to track the log-saving.
+
+Work on d∼R, k≤L=(log(2R))^γ, y=exp((log(2R))^θ). Use the elementary bounds
+  Σ_(m≤Y) (m/φ(m))/m ≪ log(2Y),
+  Σ_(P^+(m)≤y) (m/φ(m))/m ≪ log(2y).
+The first follows by mean-value bound for m/φ(m) and summation by parts. The second follows Euler product ∏_(q≤y)(1+q/(q−1)^2)≪log(2y). The same products also describe m/φ(m)^2, which is at most an extra loglog loss in the first display and still ≪log(2y) in the smooth sum, since its local prime-power sum equals 1+q²/(q−1)^3=1+1/q+O(q^−2). In fact the unrestricted truncated sum of m/φ(m)^2 is likewise ≪log(2Y), by the mean-value bound for (m/φ(m))² using its multiplicative divisor expansion with local O(1/q) jumps. Thus either smooth or size condition on m gives both reciprocal weighted sums O((log R)^θ), with constants in fixed θ.
+
+Also for any fixed δ>0,
+  Σ_(m>R^δ, P^+(m)≤y) 1/m ≪ log(2y) exp(−δ log R/(2 log y)).         (17)
+Indeed with λ=1/(2 log y)≤1/2, Rankin gives R^(−δλ)∏_(q≤y)(1−q^(−1+λ))^−1. Its ratio to the ordinary Mertens product is bounded: log ratio ≪Σ_(q≤y)(q^λ−1)/q≪λ exp(1/2)Σ_(q≤y)log q/q≪1. The constant is absolute. For m>R^δ the trivial count of q≤2R/m per m and k≤L gives ≤2RL times (17), negligible after division by R and multiplication by loglog R. In the size-restricted case this large-m branch is empty eventually. So we may restrict to m≤R^δ for any chosen small fixed δ>0.
+
+### Unconditional graph sum
+
+Take δ=1/2. For fixed k,m, q lies in an interval of length Y≈R/m≥R^(1/2), and both q and kmq+1 must be prime. The standard two-linear upper-bound sieve as in the cited earlier proof bounds this by
+  O( R/(m log² R) · km/φ(km)).
+For clarity, if km is odd both cannot be odd primes, otherwise omit the prime 2; local forbidden classes at each odd prime number two except at prime divisors of km where one. The usual Selberg denominator and error bound at small fixed power of Y gives O(Y(km/φ(km))/log²Y) uniformly, since the local singular factor differs by a bounded constant times km/φ(km) and logY≥(1/2)logR. We only require the ordinary upper bound, not a prime-pair conjecture.
+
+Use km/φ(km)≤(k/φ(k))(m/φ(m)), and Σ_(k≤L)k/φ(k)≪L. The total count on the rank dyad is O(R (log R)^(γ+θ−2)) plus negligible large-m tail. Thus weighted reciprocal-totient mass ≪(log R)^(γ+θ−2)loglog R plus summable error, proving unconditional assertion when γ+θ<1.
+
+### Independent-base ERH graph sum, stronger k-weight
+
+Take δ=1/8 for m≤R^δ; k≤L remains polylogarithmic. For fixed k,m, every tame support prime with p=1+kmq and q prime splits in
+  L_(k,m)=Q(ζ_(km), a^(1/k), b^(1/k)).
+The radical dependency argument of §1 over this larger abelian cyclotomic base gives degree≫k²φ(km) and log root discriminant O_(a,c)(log(2km)). For squarefree sieve divisor f coprime to 2kmac, the condition f|q=(p−1)/(km) is complete splitting in L_(k,m)(ζ_f), with additional degree φ(f) by inertia disjointness as in §3. The same exact ERH split count gives main term O(Rk/([L_(k,m):Q]φ(f) log R)) on p∼Rk and uniform error O(sqrt(Rk)(log R)^C). The candidate q is ≥R^(1−δ), so none is lost by sieving with primes ≤z0=D^(1/C0), D=R^σ, say σ=1/16, C0 fixed large.
+
+Use dimension-one Selberg upper weights with local g(λ)=1/(λ−1) for λ∤2kmac. The denominator bound is the same truncated product estimate from §3 (normalize full product, mean log divider O(log z0), Markov). Mertens gives product ∏(1−g(λ))≪_(a,c)(km/φ(km))/log R, omitting fixed ramified/coefficient primes and primes dividing km. The standard squared-weight expansion gives error O(D² sqrt(Rk)(log R)^C), as in §3. Therefore count per k,m bounded by
+  O_(a,c)( R(km/φ(km))/[k φ(km)(log R)^2] + D² sqrt(Rk)(log R)^C ).
+Use φ(km)≥φ(k)φ(m) and km/φ(km)≤(k/φ(k))(m/φ(m)). The main sum factors into Σ_k1/φ(k)^2<∞ and the eligible-cofactor sum Σ_m m/φ(m)^2 ≪log(2y). The error, summed over k≤L,m≤R^δ, has power saving relative to R since 1/2+δ+2σ<1. After reciprocal-totient weighting the main mass is ≪(log R)^(θ−2)loglog R, summable for every θ<1 independently of γ. This proves the stronger ERH graph assertion. More generally one may take any cofactor menu whose corresponding weighted reciprocal sums are O((log R)^θ), with a fixed power-small m bound for the ERH remainder or fixed power-large q bound in the unconditional argument. No prime-rank or bounded Ω restriction is necessary.
+
+Ranks with several large prime factors not covered by the prescribed smooth/size cofactor, at low residual indices and typical ω(d), remain unsummed. The arguments do not evaluate native lift probabilities and give no singleton squarefree recurrence conclusion.
+
+
+## 6. Low-index graph criterion for atypical LOG-LOG factor location (unconditional)
+
+This strengthens the factor-count tail criterion to any fixed log-log prime-size interval, including ranks with normal total number of distinct prime factors but atypical locations. No Kummer or lift test is needed for its low-index assertion.
+
+Fix 0≤u<v≤1, τ=v−u>0, and a fixed c>0 with c≠1. Let I(d) be the interval of primes satisfying
+   exp((log d)^u)<l≤exp((log d)^v).
+Write ω_I(d) for their number dividing d, counted distinctly. Define Δ=τ(1−c+c log c)>0. Then for every fixed 0<γ<Δ the sum Σ1/φ(d) converges over **ALL prime pairs** p=1+kd with d>1, k≤(log d)^γ and satisfying either
+   ω_I(d)≤c τ loglog d    if c<1,
+or ω_I(d)≥c τ loglog d    if c>1.
+No multiplicative-order condition is imposed for this part. In particular, combined with the conditional all-rank intermediate sector (§2), for any fixed such factor-location deviation all native square-phase mass with k≤d^(1/3)/(log d)^A is summable under the named ERH, even when d has normal total prime-factor count. The same holds for a finite union of deviations (choose one sufficiently small γ).
+
+Proof. Put d∼R, T=log R, L=loglog R and k≤O(T^γ). Write d=mq with q=P^+(d). First discard q≤y0=exp(T/(A0 L)), with A0>2(γ+3) fixed. Then d is y0-smooth, and the Rankin estimate (17), now applied to d>R and y0, gives
+   Σ_(d>R, P^+(d)≤y0) 1/d ≪ log y0 · exp(−T/(2 log y0))
+      ≪ T^(1−A0/2).
+Thus at most O(R T^(1−A0/2)) such d in [R,2R], and at most O(T^γ) possible k per d, ignoring primality. Division by R and multiplication loglog R yields a summable contribution by choice of A0.
+
+Otherwise q>y0 and, for fixed k,m, q lies in interval of length Y≈R/m with log Y≫T/(A0L). The same uniform upper-bound sieve for two primes q,kmq+1 as in §5 costs
+   O( R L²/(m T²) · km/φ(km) )
+choices of q (constants can depend on A0). Even though Y need not be a fixed power of R here, it is at least a constant times y0→∞, and the usual residue-count error at a small fixed power of Y is absorbed uniformly in coefficient km. This uses only the classical two-linear upper bound, not a pair conjecture.
+
+To sum m, choose a fixed c' strictly between c and1 and close enough to c that
+   Δ'=τ(1−c'+c' log c')>γ.
+On each dyad d∼R choose a fixed prime interval J: for c<1 use the subinterval exp((log(2R))^u)<l≤exp((log R)^v) of every I(d); for c>1 use the superset exp((log R)^u)<l≤exp((log(2R))^v). Both intervals are nonempty eventually and by Mertens obey Σ_(l∈J)1/l=τ L+O(1) (θ=0 endpoint gives e and harmless bounded change; v=1 endpoint R or2R). All J primes are between 2 and2R. Passing from d to m removes at most one distinct prime divisor and loglog d=L+o(1); hence in the respective cases
+   ω_J(m) ≤ c' τ L,     or     ω_J(m) ≥ c' τ L
+for all large R, after accounting for the bounded ±1 difference. This holds even if q|m. We may drop the remaining rank-size and primality conditions on m and bound by m≤2R.
+
+For z=c', use weighted Euler sums
+   Σ_(m≤2R) [z^ω_J(m)/φ(m)]
+       ≤ ∏_(l≤2R prime) (1+w_l l/(l−1)^2)
+       ≪ T exp((z−1)τ L)=T^(1+(z−1)τ),
+where w_l=z for l∈J and w_l=1 otherwise. The local factor uses Σ_(j≥1)1/φ(l^j)=l/(l−1)^2. Its logarithm is w_l/l+O_z(l^−2), giving the Mertens evaluation and constant. On the retained inequality for ω_J(m), z^ω_J(m)≥z^(c'τ L), since z<1 for the lower-tail and z>1 for the upper-tail. Thus the cofactor reciprocal sum in that tail is O(T^(1−Δ')). Using km/φ(km)≤(k/φ(k))(m/φ(m)) and Σ_(k≤O(T^γ)) k/φ(k)≪T^γ, the total graph count across the rank dyad is
+   O(R L² T^(γ−1−Δ')).
+Multiply by O(loglog R/R) for reciprocal-totient weight: the dyadic mass is O(L³/T^(1+Δ'−γ)), summable. This proves the low-index claim.
+
+Under the named ERH, the rest of the indices from (log d)^γ to d^(1/3)/(log d)^A are already summable by §2, irrespective of factor count. Thus every fixed anomalous factor-location bin supplies a summable sector throughout the full intermediate range. The argument does NOT control a typical composite rank whose factor locations have normal proportions in all such fixed intervals, nor the high residual-index branch. A convergent sum for these restricted actual native providers is not a global phase-cover exclusion or squarefree-infinitude theorem.
