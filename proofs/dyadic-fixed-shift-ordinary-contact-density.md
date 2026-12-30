@@ -150,3 +150,32 @@ Consequently, **using the named ERH theorem and the asserted Ogarko density theo
 The separate all-shifts recurrence conclusion was already obtained in this repository in [the December 16 note](dyadic-eventual-squarefreeness-grh.md), using the earlier determinant estimate and the same sharp worst-case contact-density coefficient (1197/1288=171/184). The present calculation is an alternate derivation using the explicitly stated newer Ogarko density bounds, with the averaged exceptional-count assertion (A); it is **not a new resolution of that already recorded complementary question**.
 
 The positive lower harmonic density in (B) can also be inserted in [the harmonic-contact bank theorem](shifted-power-harmonic-contact-simultaneous-banks.md) with a=2 and the full exponent progression. For either fixed nonzero signed shift, every sufficiently long interval of Z exponents contains at least Z^(1−ε) rows with at least C log log Z distinct prescribed finite exact ordinary depths (in particular depths two), where C>0 and ε>0 is fixed. The interval bound and the existence of growing banks have their own earlier proofs in the cited notes. This application eliminates dependence on the earlier determinant estimate, not the named Ogarko input.
+
+
+## Theorem C: polynomially parameterized shifts, uniformly in short parameter windows
+
+Using the same stated Ogarko counting-density theorem as in A, there is an absolute \(\tau>0\) such that the following holds without the Dedekind GRH input. Fix a nonconstant polynomial \(F\in\mathbb Z[T]\) whose complex-root multiplicities have greatest common divisor 1. In **any interval of X consecutive integer parameters t**, apart from at most
+\[
+ O_F\left(X^{3/4}\log X\exp(-b(\log X)^\tau)\right),
+\]
+both shifted families \(2^n\pm F(t)\) each have at least
+\[
+ a_F\frac{X^{1/4}\exp(b(\log X)^\tau)}{\log X}
+\]
+distinct odd ordinary prime contacts at primes \(p\le\sqrt X\). For each such parameter and each contact prime, every positive valuation occurs on an infinite progression of n. Here \(b>0\) is absolute (reduce it if necessary), and the implied constants and threshold may depend on F, but not on where the interval starts. In particular, for every fixed finite menu of such polynomials all the conclusions hold on the same parameters outside the summed exceptional bound. They hold for almost every positive prime parameter t as well, since the exceptional count is \(o(X/\log X)\) on [1,X].
+
+Proof. Pappalardi's unconditional rank-one order estimate, [J. Number Theory 57 (1996), 207–222](https://doi.org/10.1006/jnth.1996.0044), gives \(d_p=\operatorname{ord}_p2\ge\sqrt p\exp((\log p)^\tau)\) for a density-one set of primes, for some fixed \(\tau>0\). Intersect with Ogarko's lower prime-counting density of ordinary primes. As in A, for \(Q=\lfloor\sqrt X\rfloor\) there are \(\gg Q/\log Q\) such ordinary primes in (Q/10,Q]. Discard finitely many bad reduction primes: use the squarefree decomposition of F over Q, excluding denominators, leading coefficients, discriminants, and pairwise resultants of the distinct squarefree factors, so the root multiplicity list over the algebraic closure retains its original gcd.
+
+For each remaining p and each sign define
+\[
+ H_p=\{z\in\mathbb F_p:\mp F(z)\in\langle2\rangle\},\quad
+ I_p=(p-1)/d_p.
+\]
+The multiplicative character indicator of \(\langle2\rangle\) (zero at 0) is the average of the \(I_p\) characters whose orders divide \(I_p\), with the principal character also taken as zero at 0. The principal sum over all z is \(p-\#\{F=0\}\). For a nonprincipal character of order m>1, the preserved gcd of multiplicities ensures some root multiplicity of F is not divisible by m, so the classical Weil bound for multiplicative character sums is \(O_{\deg F}(\sqrt p)\). The constant sign has absolute character value 1 and does not change the bound. Averaging over these characters therefore gives
+\[
+ |H_p|=\frac{p-\#\{F=0\}}{I_p}+O_{\deg F}(\sqrt p)
+ \gg d_p.
+\]
+The final comparison uses the density-one super-square-root order lower bound. Thus the total expected contact mass \(A=\sum_{p}|H_p|/p\) is \(\gg_F\sqrt Q\exp(b'(\log Q)^\tau)/\log Q\). Apply exactly the weighted Cauchy and additive large-sieve argument in A, now to parameters z in place of shifts and to these residue sets H_p (they need not be subgroups). The additive large sieve for an interval of X consecutive integers has the same bound \((X+Q^2)M\) regardless of its location; translating all exponents multiplies each Fourier sum by a phase. Hence at most \(O(X/A)\) parameters have fewer than A/2 contacts. Union over signs and a fixed finite polynomial menu. Each contact lifts at all exact depths by the ordinary-prime argument of A. This proves C.
+
+The assumption on root multiplicities excludes geometric perfect powers; dropping it without controlling the constant and subgroup-index obstructions would invalidate the Weil step. This is a uniform parameter-window theorem, not a theorem about every fixed value F(t), and not the squarefree-infinitude direction of Erdős #1102.
