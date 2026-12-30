@@ -1,6 +1,6 @@
 # Arbitrary-anchor harmonic girth bounds via common algebraic anchors and private prime ideals
 
-30 December 2026. AI-assisted partial result. Companion to [reciprocal dissociation and harmonic girth](reciprocal-dissociated-harmonic-girth.md), but no assumption that the interval is near a rational anchor, no lifted prime-power modulus, and no fixed-shift squarefree-infinitude conclusion. The main result is elementary; the optional algebraic log-free refinement invokes the named Dedekind ERH. No priority claim.
+30 December 2026. AI-assisted partial result. Companion to [reciprocal dissociation and harmonic girth](reciprocal-dissociated-harmonic-girth.md), but no assumption that the interval is near a rational anchor, no lifted prime-power modulus, and no fixed-shift squarefree-infinitude conclusion. The main result is elementary; the optional algebraic log-free refinement invokes the named Dedekind ERH. No priority claim. The reciprocal collision-polynomial and resultant transfer for ordinary reciprocals (s=1) is due to Bourgain–Garaev, [Sumsets of reciprocals in prime fields and multilinear Kloosterman sums](https://arxiv.org/pdf/1211.4184), §9.4 (Theorem 4); their argument then bounds additive energy via algebraic reciprocal relations. We use the factor-level transfer for all shorter cycles and reciprocal powers, and a private-prime-ideal selection to obtain a large collision-free subset for the harmonic transition graph.
 
 ## 1. Statement
 
