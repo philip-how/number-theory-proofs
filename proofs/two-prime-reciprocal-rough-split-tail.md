@@ -56,3 +56,20 @@ This uses only the actual roughness of two prime labels, not any guessed wild-di
 For fixed k,P at most O(kN²/P) positive λ can occur by (1) (if the bound is <1 there is no candidate). Summing the main term of (4) over this menu gives ≤O(N² (log T)^C/[kφ(k)T²]). Then sum k>T^a_0 using the reciprocal totient mean bound, and O(log T) prime dyads in this polylogarithmic-index range. This is o(N²/T²). The error multiplied by the entire polylogarithmic k,λ,P menu is O(N^(1+4η) T^{C'}) because P≤5 T^A N²; choose η<1/8. It too is o(N²/T²). 
 
 Together §§2–4 prove the theorem. Since all prime contacts are genuine and d>N makes each p belong to at most one pair, this controls actual exceptional prime tuples rather than formal reciprocal mass. The argument does not require native depths beyond the first, so native common square contacts in the stated polynomial height/order band are certainly deleted. Common primes outside the height bound and singleton primes confined to one of the two rows are not controlled. No fixed-shift squarefree infinitude is established.
+
+## Structured larger-height extension (same named ERH)
+
+The main theorem's unrestricted polynomial cutoff can be extended on a sizable structured residual-index sector. Fix 0<δ_0<1 and A>3. On each prime dyad
+    N^(2+δ_0) ≤ P ≤ N^(3−δ_0)    (empty range allowed),
+put T=log N and
+    Y=√P T^A/N,       Z=N²/(√P T^A).
+Assume a genuine common prime p∼P, d=ord_p(a)>N, residual index k=(p−1)/d, admits any integer divisor m|k with Y≤m≤Z. Then on density-one pairs of prime labels r,t∈[N,2N] no such p exists, uniformly over all the indicated dyads. In particular this deletes every such p with
+    P^+(k) ≤ c N³/(P T^(2A))
+for a sufficiently small fixed c>0.
+
+Proof. Every actual k-provider splits completely in K_m for every m|k. Sum the smoothed split estimate (2) over ALL integers Y≤m≤Z. The degree-tail sum Σ_(m≥Y)1/[m²φ(m)]≪Y^(−2), from the elementary mean bound for m/φ(m), yields per prime dyad count
+    O(P/(Y² log P)+Z√P)
+      = O(N²/T^(2A+1)+N²/T^A).
+There are O(T) dyads, so the total is o(N²/T²), and each p can contribute at most one actual prime tuple because d>N. For the smoothness sufficient condition, (1) gives k≥(P−1)/(4N²)≫P/N²≫Y uniformly since P≥N^(2+δ_0). Greedily multiply prime factors of k with multiplicity until their product first reaches Y. The result lies in [Y,Y P^+(k)], inside [Y,Z] when P^+(k)≤c Z/Y. Here Z/Y=N³/(P T^(2A))→∞ uniformly in the upper polynomial range. Thus the required divisor always exists. Such sectors complement the arbitrary k theorem; no conclusion for a large residual index having no balanced divisor. 
+
+Finally, the high prime range log p≫T f(N) for any f(N)→∞ is already negligible unconditionally in this high-order two-label tail: charge one log p per p to the product of the first-edge actual values over prime labels r∈[N,2N], whose log is O(N²/T). This yields at most O(N²/[T² f(N)]) implicated tuples. The new structured extension controls some of the remaining range between polynomial heights 2+δ and 3−δ_0. Generic unstructured indices at intermediate prime heights (notably p between the unrestricted polynomial endpoint and an arbitrarily slowly superpolynomial cutoff) still prevent a full native common-gcd law or an individual squarefree-infinitude assertion.
