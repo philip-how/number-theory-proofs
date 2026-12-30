@@ -184,3 +184,47 @@ Put H=(log F)^{3/2}/√log(2+x). Shrinking the positive absolute constant c in t
 For any integral nonzero element supported only at the two dyadic primes, remove its maximal rational factor 2^j, j≥0; integrality and primitivity of the residual ideal follow from its two exponents, and its house does not increase. Rational residuals are ±1. Thus the only such elements within a suitably shrunk house cutoff are ±2^j β0^k or ±2^j(β0')^k with j,k≥0, restricted of course to powers actually satisfying that cutoff.
 
 Equivalently for arbitrary nonzero dyadic S-units in K0 with the absolute logarithmic Weil height h(ξ)≤c'H for sufficiently small absolute c', the group membership ξ∈⟨−1,2,β0⟩ holds. To see this, multiply by 2^j with j=max(0,−v_P ξ,−v_{P'} ξ) to make integral. Each negative dyadic valuation contributes its magnitude times log2/2 to h(ξ), so j log2≤2h(ξ); also log house ξ≤2h(ξ) since each embedding contributes log^+ /2. Hence the normalized integral element has log house at most 4h(ξ), in the preceding cutoff when c' small. Dividing back proves membership because β0'=−2^m/β0. This classifies short elements, not the entire dyadic S-unit group, and allows a shorter ideal class order with generators exceeding the height cutoff. No arbitrary square-owner exclusion.
+
+## 6. Short dyadic S-units in the full mixed biquadratic compositum
+
+Retain the mixed generator and regulator notation for actual x=p²|F+1, F=2^n, y=(F+1)/x, a=λ+, b=λ−, δ=a−b, t=v₂(x²−1), m=n−2t,k=n−2,j=n−t−1. In L=K+K− denote primes above 2 by A,B,C,D (labels AC,AD,BC,BD in the original embedding table), and S=AB,U=AC,V=AD their products. Put
+α+=(a−x)/2^t, α−=(b+x)/2,
+β0=Norm_{L/K0}(δ)/2^(t+1)=δδ'/2^(t+1),
+γ=δ(a−x)/F,
+where δ'=a⁻¹+b⁻¹ is the simultaneous conjugate of δ. This β0 is one of the signed primitive generators already classified, oriented so that V^m=(β0). We have S^m=(α+), U^k=(α−), A^m U^(−j)=(γ). Let H=(log F)^(3/2)/√log(2+x).
+
+**Claim.** For sufficiently small absolute c>0 and sufficiently large actual rows, every dyadic S-unit η∈L× with absolute logarithmic Weil height h(η)≤cH belongs to
+[
+ G^*=\langle-1,2,\alpha_+,\alpha_-,\beta_0,a,b,\gamma\rangle.
+]
+In particular its square belongs to G=⟨−1,2,α+,α−,β0,a,b⟩. Every ordinary unit of L within this height cutoff is exactly of form ±a^r b^s, r,s∈Z. These are short-element classifications, not assertions about the entire S-unit group. They do not eliminate an actual isolated square owner.
+
+### Norm reduction
+
+In either K±, the group of dyadic S-units is generated respectively by −1,2,α+,a and by −1,2,α−,b. Indeed an ideal supported at two conjugate split primes has exponents with difference a multiple of the exact ordinary dyadic class order m or k; remove a rational power of 2 and a power of the displayed generator, leaving a unit, whose fundamental generator is known. Negative exponents are allowed for S-units. In K0, the preceding short dyadic S-unit classification gives group membership in ⟨−1,2,β0⟩ for small height (choosing the conjugate signed β0 does not change that group because β0 β0'=−2^m). Each relative norm of η from L to a quadratic subfield has height at most 2h(η), by multiplicativity and invariance of Weil height, and is again a dyadic S-unit since no other ideal supports can arise by norm. Therefore for small c all three relative norms are in the respective displayed groups. The rational norm is a signed rational power of 2, and the exact identity
+N_{L/K+}(η) N_{L/K−}(η) N_{L/K0}(η)=η² N_{L/Q}(η)
+proves η²∈G.
+
+The squareclass of a is nontrivial in L even for odd n. Indeed the preceding plus-projection genus remark gives the nontrivial biquadratic K+(√a)/Q, with the two other quadratic subfields of radicands L+±2, squarefree parameters ≤O(F). If a were square in L, this extension, not contained in K+ since a is fundamental, would equal L. Its two other quadratic fields would then be K−,K0 with squarefree parameters F^(2−o(1)),F^(4−o(1)), impossible. If n even, the previous even-genus result also gives independence of a and α− in L×/L×².
+
+For the shorter ordinary unit assertion, all three relative norms are ordinary units. In K0 the regulator gap forces that norm to be ±1. In K− the norm to Q of the relative norm equals N_{L/Q}η=1, since otherwise its norm to K+ would be a negative-norm unit impossible in K+. Therefore N_{L/K−}η=±b^{2s}. Similarly N_{L/K+}η=±a^r. Their product η² is positive, so sign plus, and nonsquareness of a forces r even. Taking the square root gives η=±a^{r/2}b^s.
+
+### The explicit missing square relation and saturation
+
+The exact algebraic identity
+[
+ \boxed{\gamma²=2^{-m}\beta_0\alpha_+\alpha_-^{-1}ab}
+\tag{*}
+]
+holds. To verify orientation and powers, use δ'=a⁻¹+b⁻¹=(a+b)/(ab) and the definitions. Then
+[
+ \frac{\gamma²}{2^{-m}\beta_0\alpha_+\alpha_-^{-1}}=
+ \frac{\delta}{\delta'}\frac{(a-x)(b+x)}{F},
+]
+because m+2t=n. The unit trace equations give a−b+a⁻¹+b⁻¹=2x, so (a−b)(b+x)=−(a+b)(a⁻¹−x) by expansion. Since (a−x)(a⁻¹−x)=−F, the last displayed ratio is (a+b)/δ'=ab, proving (*).
+
+At the real embeddings AC,AD,BC,BD with a and b large at A,C, the signs of α+,b,β0 are respectively (++−−),(+−+−),(+−−+); in particular these three sign vectors have exactly the relation that the product of all three is positive at every embedding. The signs of a,α−,2 are all positive. (β0 sign follows norming δ, whose signs are (++−+), along the simultaneous conjugation.) All seven named generators except −1 are positive at the AC embedding. Therefore if a product of generators in G is a square in L, its exponent of −1 is even and the mod-two exponents of α+,β0,b must all agree.
+
+The dyadic exponent vectors of 2,α+,α−,β0 are respectively R=(1,1,1,1), mS_vec, kU_vec, mV_vec, where S_vec=(1,1,0,0), U_vec=(1,0,1,0), V_vec=(1,0,0,1); a,b are units. If n even then m,k even, so the exponent of 2 in a square product must be even. If the common sign exponent of α+,β0,b is odd, divide by the square γ² in (*) to make all three exponents even; this preserves evenness of the exponent of 2 and changes only the remaining parity of a,α−. Their squareclasses are independent by the even-genus theorem; removing all even powers leaves only them, so their exponents must be even. If that common sign exponent was even initially the same argument applies without dividing.
+
+If n odd then m,k odd; the three vectors S_vec,U_vec,V_vec are independent over F₂ and have sum R. Hence all four exponents of 2,α+,α−,β0 in a square product have the same parity (either all even or all odd). The sign condition forces the same parity of b. If odd, divide by γ², which toggles all five and also the exponent of a. After this, or if initially even, all exponents except possibly that of a are even. Nonsquareness of a in L forces its remaining exponent even. In either parity case, we have shown that any element of G which is a square in L is the square of an element of G·⟨γ⟩ (up to the already included sign). Applying this to η²∈G proves η∈G^*. This is an exact containment; it does not assert that every member of G^* is short. No fixed-shift owner exclusion follows.
