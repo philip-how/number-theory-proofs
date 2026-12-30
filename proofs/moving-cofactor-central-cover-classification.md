@@ -122,3 +122,130 @@ For factorials, under the stronger moving input h(P)+log D+log(1+|c|)+log|disc K
 log|disc K(y)| ≥ (m−1)[K:Q](n/2−o(n)).
 
 Thus the central fields have logarithmic discriminants of order n, while the noncentral fields have order n log n. This moving arithmetic refinement extends the bounded-divisor central-quotient distinction in the earlier factorial note; it detects field structure without excluding generic arbitrary square owners.
+
+## 10. Coefficient-height thresholds for the surviving central covers
+
+These elementary algebraic estimates apply whenever the geometrically central classification holds, independently of the Diophantine input. Suppose P is a primitive polynomial in Z[X,Y], with Y-degree m≥2, X-degree bounded by b, and geometric function field Qbar((DX−c)^(1/m)). Put α=c/D=c'/D' in lowest terms, D'>0, and let H(P) be the largest absolute integer coefficient. We assume c'≠0; for α=0 the reduced denominator is 1 and the following height bounds are vacuous.
+
+**General plane equation.** There is a constant C_{b,m}>0 depending only on degree bounds such that
+
+    H(P) ≥ C_{b,m} max(D',|c'|)^(1/2).
+
+Write A_m(X) for the leading Y coefficient. If A_m(α)=0, the primitive linear polynomial D'X−c' divides A_m integrally by Gauss's lemma. Its leading and lowest nonzero coefficients are respectively divisible by D' and c' (the quotient may vanish at zero, which is why one takes the lowest nonzero coefficient). Hence H(P)≥max(D',|c'|).
+
+Otherwise A_m is a local unit at α. All m conjugate roots are integral there and have the same residue: the extension is totally ramified of degree m, with a single point and unchanged residue field over the algebraic closure. Each pairwise difference therefore has vanishing order at least 1/m in X−α. The ordinary discriminant Δ(X)=disc_Y(P) is nonzero and satisfies ord_α Δ≥m−1, since the leading coefficient is a local unit. Thus
+
+    (D'X−c')^(m−1) divides Δ(X) in Z[X].
+
+In particular D'^(m−1) divides its leading coefficient and (−c')^(m−1) its lowest nonzero coefficient. The discriminant is homogeneous of degree 2m−2 in the Y coefficients, so the maximum absolute coefficient of Δ is at most a degree-dependent constant times H(P)^(2m−2). This gives the asserted square-root bound. For a primitive integer equation this is the logarithmic projective height threshold h(P)≥(1/2)log max(D',|c'|)−O_{b,m}(1).
+
+**Sharper rational-map equation, linear in X.** Suppose P has X-degree exactly 1, and |c'|≤D'. Then
+
+    H(P)^m ≥ D'^(m−1)/(2^(m+1) m^m).
+
+Indeed, P=A(Y)X+B(Y), and A,B are relatively prime by geometric irreducibility. The function X=−B(Y)/A(Y) is a rational map of degree m on the Y-line, with unique totally ramified points above α and ∞. Those points are individually rational over Q, because each is unique above a rational point. Choose independent primitive integral homogeneous linear forms U,V in two Y coordinates, vanishing at these two points respectively. The function X−α has a unique zero and pole, each of order m, so X−α is a rational scalar times (U/V)^m. Therefore, for nonzero coprime integers u,v with v>0, the bihomogeneous expression
+
+    v(D'X−c') V^m − u U^m
+
+is P after homogenization in Y and multiplication by a nonzero integer scalar of absolute value G, its integral content. Indeed, it has no common nonconstant vertical factor since U,V are independent, and it represents the same irreducible rational-map equation.
+
+The content of the X coefficient is vD', by primitiveness of V. If a prime divides v, it cannot divide every constant coefficient, by primitiveness of U and gcd(u,v)=1. Hence G divides D'. Also gcd(G,u)=1, since a prime dividing G and u would divide v c' by primitiveness of V, contradicting gcd(G,v c')=1.
+
+Let p^j divide G, and choose a coordinate of V, say V_0, which is a p-adic unit. Comparing the coefficients of Y_0^m and Y_0^(m−1)Y_1 in the constant polynomial gives
+
+    v c' V_0^m + u U_0^m ≡ 0 mod p^j,
+    m(v c' V_0^(m−1)V_1 + u U_0^(m−1)U_1) ≡ 0 mod p^j.
+
+The first relation forces U_0 to be a unit. Multiply the second relation by V_0 and subtract m V_1 times the first, to obtain p^j | m(U_1 V_0−U_0 V_1). Therefore G/gcd(G,m) divides the nonzero determinant det(U,V), and |det(U,V)|≥G/m.
+
+Write ||U||,||V|| for the maximum absolute coordinate. Endpoint monomials in the powers of these forms have coefficients equal in absolute value to ||U||^m,||V||^m. All coefficients of the homogenized P are at most H=H(P). Thus
+
+    v D' ||V||^m ≤ G H,
+    |u| ||U||^m ≤ G H + v|c'| ||V||^m ≤ 2 G H.
+
+It follows that H≥D'/G and
+
+    (G/m)^m ≤ |det(U,V)|^m ≤ 2^m ||U||^m ||V||^m
+              ≤ 2^(m+1) G² H² / D'.
+
+Multiplying the last inequality rearranged for H² by (H≥D'/G) raised to the power m−2 gives the claimed exact bound. For bounded m this strengthens the earlier square-root threshold to h(P)≥(1−1/m)log D'−O_m(1).
+
+**Integral polynomial map.** If instead the central rational map itself is an integer polynomial X=P_0(Y) of degree k≥2 and leading coefficient ℓ, it is of the form P_0(Y)=ℓ(Y−ν)^k+c'/D' with ν rational, since the unique ramified point above c'/D' is rational. For p|D' set h'=v_p(D'), t=−v_p(ν). The constant coefficient being integral implies t>0 and v_p(ℓ)−kt=−h'; the integral linear coefficient implies v_p(k)+v_p(ℓ)−(k−1)t≥0. Thus t≥h'−v_p(k) and
+
+    D'^(k−1) divides k^k ℓ.
+
+In particular for a removed p^h with p not dividing kc, p^{h(k−1)} divides ℓ.
+
+**Sharp actual-owner examples.** When F=w^m is an integer m-th power and an actual p^m divides F+c, with fixed nonzero c and odd prime p not dividing mc, put R=(F+c)/p^m. Take v≡w mod p, |v|≤p/2. Then
+
+    P(X,Y)=((pY+v)^m+c−p^m X)/p
+
+is an integral primitive polynomial, degree one in X and m in Y. Integrality of the constant coefficient follows from p|w^m+c. Primitiveness follows because its X coefficient is −p^{m−1} while its Y coefficient m v^{m−1} is prime to p. Its geometric extension is central, since ((pY+v)^m=p^mX−c) has a simple zero in X. It has the integer root Y=(w−v)/p at R. Its coefficient height is O_m(p^{m−1}+|c|/p), and the exact X coefficient gives the reverse lower bound. Thus the sharper exponent 1−1/m is attained on every such actual owner, and the square-root exponent is attained for m=2. In particular even when the general moving theorem applies (e.g. p has subexponential height), the remaining central equations really can have roots at arbitrary actual removed powers of a compatible base. They cannot give a generic owner exclusion just by coefficient height.
+
+## 11. Exact logarithmic discriminant constant for central factorial specialization
+30 Dec 2026. Supplemental deduction to the moving central-quotient classification. It strengthens the two-sided order-n discriminant estimate there to an explicit asymptotic for the central arithmetic twist. It uses only elementary tame local field theory, the prime number theorem, and the already proved arithmetic classification (which imports named EffectiveSubspace). No squarefree recurrence claim.
+
+Suppose K=K_n has uniformly bounded absolute degree and log|disc K|=o(n), m≥2 is an integer in a fixed finite set, and λ=λ_n∈K^× has absolute logarithmic height o(n). Let
+\[
+ L=K(V),\qquad V^m=\lambda n!.
+\]
+Any choice of root V is allowed. For all sufficiently large n we have [L:K]=m and
+\[
+ \log|\operatorname{disc} L|
+  =[K:\mathbb Q]\,C_m n+o(n),
+ \qquad
+ C_m=\sum_{j\ge1}\frac{m-\gcd(m,j)}{j(j+1)} .
+\]
+In particular C_2=log 2. The o(n) error is uniform along a family with the stated uniform degree bounds and height/discriminant little-o hypotheses, and over the finite set of m. Thus the central point-field absolute log discriminants in the moving factorial theorem have a definite leading constant, not just upper and lower order-n bounds.
+
+### 1. Good primes and full field degree
+
+Let d=[K:Q]. Call rational p good if p>m, p is unramified in K, and λ is a local unit at every place of K above p. The total log weight of the other primes p>m is o(n): ramification primes divide disc K, and the total log norm of the numerator/denominator ideal support of λ is bounded by 2d h(λ), using the product formula and absolute Weil heights. Counting rational prime logs is no larger. The finitely many primes p≤m are handled separately below.
+
+By PNT, Σ_{n/2<p≤n}log p∼n/2, so at least one good p occurs in that interval for all large n. At any prime P of K over such p, v_P(λ n!)=1 (normalized integer valuation), since e(P/p)=1. The polynomial Y^m−λ n! is Eisenstein at P, proving irreducibility over K and hence [L:K]=m.
+
+### 2. Local tame discriminants at good primes
+
+Fix a good p, P over p, and set j=v_p(n!)≥0. Then v_P(λ n!)=j. If F_P=K_P, write λ n!=π^j u for a local uniformizer π and unit u. Because p∤m, there is a finite unramified extension F'/F_P containing μ_m and an m-th root of u: pass to a finite residue-field extension supplying their simple residue roots, then Hensel lift. For any root V of Y^m−π^j u, the extension F'(V) is F'(π^{j/m}) up to a root of unity and unit. If g=gcd(m,j), its ramification index is e=m/g: the valuation j/m has denominator e, while a root of X^e−π is Eisenstein of degree e and contains π^(j/m); for j=0 set g=m,e=1. Unramified base change does not alter the ramification index of a finite local extension (the compositum over that extension is again unramified). Therefore each completion L_Q/K_P over P has the common ramification index e, regardless of possible splitting into several primes Q.
+
+These local extensions are tame because e≤m<p, so the different exponent at Q is exactly e−1 in the normalized valuation of L_Q. If f_Q is the residue degree over P, the exponent of P in the relative discriminant norm is
+\[
+ \sum_{Q\mid P} f_Q(e-1)
+ =m- m/e
+ =m-\gcd(m,j),
+\]
+using Σ_{Q|P} e f_Q=[L:K]=m. This remains valid for j=0 (all unramified). Since p is unramified in K, the sum of residue degrees of its primes P in K is d, so its contribution to log N_{K/Q}(disc(L/K)) is precisely
+\[
+ d(m-\gcd(m,v_p(n!)))\log p .
+\]
+
+### 3. Bad prime error, including wild primes
+
+For p>m, any completion of L/K above p is still tame (its relative ramification index e≤m<p), even if p ramifies in K or λ is not a unit. Thus at each P the relative discriminant exponent is Σ f_Q(e_Q−1)≤m, regardless of the individual e_Q. Its total logarithmic norm cost over the bad rational p>m is at most m d times their sum of log p, which is o(n). The terms at these primes in the proposed prime sum are likewise bounded by m d log p each. Also the base term m log|disc K| in the discriminant tower formula is o(n).
+
+For the finitely many rational p≤m, there is a uniform elementary bound on their relative discriminant contribution, even if λ has large positive or negative valuation there. At each P above p, write a=λ n! and j=v_P(a). Replace the radicand by a'=a/π^{m floor(j/m)} (where π is the local uniformizer) and V by V/π^{floor(j/m)}. The new polynomial Y^m−a' is monic integral and 0≤v_P(a')<m. Its discriminant has valuation
+\[
+ m v_P(m)+(m-1)v_P(a')\le m v_P(m)+(m-1)^2,
+\]
+where v_P(m)≤[K:Q]v_p(m) is bounded. Factor this polynomial over K_P into monic irreducibles, all integral by the valuation ring's integral closure. The discriminant of the whole separable polynomial equals the product of the factor discriminants times squared cross-resultants, which have nonnegative valuations. Each factor's polynomial discriminant in turn is divisible by the discriminant of its generated local field (the integral root order index formula). The completions L_Q/K_P correspond to these factors, since the original polynomial is irreducible over K and the scaling does not change local root fields. Thus the sum of their relative discriminant exponents, with residue degree weights as in the local-field discriminant, is bounded by that displayed polynomial discriminant valuation. Summing over P|p with log norms f(P/p)log p and the boundedly many p≤m gives O(1). Their terms in the proposed prime sum are O(1) as well. No local finiteness theorem is needed.
+
+We conclude
+\[
+ \log|\operatorname{disc} L|
+ = d\sum_{p\le n}\bigl(m-\gcd(m,v_p(n!))\bigr)\log p+o(n).
+\]
+
+### 4. Evaluate the prime sum by fixed valuation bands
+
+For every fixed integer J≥1 and sufficiently large n, every prime in (n/(j+1),n/j] with 1≤j≤J is greater than sqrt(n), so Legendre gives v_p(n!)=floor(n/p)=j. PNT gives
+\[
+ \sum_{n/(j+1)<p\le n/j}\log p
+ =\frac{n}{j(j+1)}+o_J(n).
+\]
+Summing j≤J with weights m−gcd(m,j) supplies the partial series coefficient. The remaining primes p≤n/(J+1) cost at most m θ(n/(J+1))=O_m(n/(J+1)) by Chebyshev; the omitted series tail is likewise ≤m/(J+1). First let n→∞ at fixed J, then J→∞. This proves the asserted C_m limit. The error arguments hold uniformly for finitely many m, so m may vary in such a menu. Equivalently, using gcd(m,j)=Σ_{e|m, e|j}φ(e) and Σ_{j≥1}1/[j(j+1)]=1, the leading constant is
+\[
+ C_m=m-\sum_{e\mid m}\varphi(e)\sum_{k\ge1}\frac1{ek(ek+1)}.
+\]
+If desired the inner sum is (ψ(1+1/e)+γ)/e, where ψ is the digamma function and γ Euler's constant, by subtracting the two reciprocal progressions. When m=2, the summand weight is 1 for odd j and 0 for even j, hence C_2=Σ_{j odd}(1/j−1/(j+1))=log2.
+
+This asymptotic describes the central specialization field itself. It does not assert that a general algebraic description is central, nor that actual removed-square divisors are absent.
