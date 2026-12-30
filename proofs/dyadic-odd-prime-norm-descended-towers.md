@@ -139,6 +139,31 @@ The derivative of H(θ)/(1+θ) has the sign of 2log(1−θ)−log θ, which decr
 
 This optimizes the displayed retained-layer entropy bound, not the unknown maximal rank attainable by other arithmetic constructions. In particular it yields unbounded class rank and eventually infinite ordinary ℓ-class towers in the fixed degree ℓ(ℓ−1); the fields include infinitely many nonisomorphic examples since the ranks are unbounded. As before this concerns actual parity-independent Kummer divisibility classes, not exclusion of even-depth square owners or a squarefree-infinitude result.
 
+## 4.2. A small explicit degree-six example
+
+The preceding class-tower construction can be checked exactly at the row n=630, with ℓ=3, u=105=3·5·7, v=6 and B=64. The coprime-support hypothesis of §4 is weakened here only at the known shared prime 5, whose total depth is not divisible by 3. Write
+
+    R=2^630+1, D=R/2, L=Q(ζ_3), K=L(D^(1/3)).
+
+For d=1,3,5,7,15,21,35,105 put F_d=Φ_{2d}(64). Their product is R. These exact integer values can be obtained recursively from F_1=B+1 and F_d=(B^d+1)/∏_{e|d,e<d}F_e. The only prime of 2u dividing R is 5, with v_5(F_1)=v_5(F_5)=1 and v_5(F_d)=0 otherwise; for example v_5(R)=v_5(B+1)+v_5(u)=2 by LTE. Direct recursion verifies the layer depths. Put C_d=F_d/5^{v_5(F_d)}. The following small-prime certificates give C_d not a cube, since for a prime q≡1 mod3 any nonzero cube residue has power (q−1)/3 equal to 1.
+
+| d | q | C_d mod q | C_d^((q−1)/3) mod q |
+|---:|---:|---:|---:|
+| 1 | 19 | 13 | 11 |
+| 3 | 13 | 3 | 3 |
+| 5 | 7 | 3 | 2 |
+| 7 | 13 | 7 | 9 |
+| 15 | 31 | 21 | 5 |
+| 21 | 31 | 25 | 25 |
+| 35 | 31 | 13 | 5 |
+| 105 | 31 | 5 | 5 |
+
+In particular each C_d has a prime of nonzero valuation modulo 3, necessarily outside 2u. These primes belong to disjoint layers by the exact order criterion ord_q(B)=2d for q∤2u. It follows that A_1=F_1/2, A_d=F_d for d>1, supply eight independent cubic classes in L, and their product is D. At the shared prime 5 the two local depths are 1 and 1, while v_5(D)=2, so the degree-three twist K/L ramifies there and makes both valuations divisible by 3. The other odd prime valuations are cleared as in §4, and v_2(D)=−1 clears the dyadic denominator of A_1 and guarantees [K:L]=3.
+
+At 3 all the rational A_d are 1 modulo 9 since B≡1 mod9 and Φ_{2d}(1)=1 for d>1. Such rational 3-adic units are cubes already in Q_3: for any a∈Z_3, solving (1+3t)^3=1+9a amounts to t+3t²+3t³=a, whose derivative is 1 modulo 3 and which has a root by Hensel from t≡a mod3. Thus all radical extensions split at the places over 3. All eight packet radicals adjoined to K give an everywhere-unramified elementary cubic extension of degree exactly 3^7.
+
+Consequently [K:Q]=6 and rank_3 Cl(K)≥7>2+2√4=6. This explicit field, with no conjectural inputs and no full factorization of the 190-digit shifted-power value, has an infinite ordinary Hilbert 3-class-field tower. The claim is only a class-tower result for an actual row, not squarefreeness; indeed this row already has the square factor 5².
+
 ## 5. Scope
 
 The construction is compatible with square factors at arbitrary native depths: an even valuation need not be zero modulo ℓ, and if it is nonzero, the degree-ℓ twist deliberately ramifies and removes the residue depth from every packet. This gives a different, explicit higher-prime analogue of the quadratic even-row norm bank, not an argument that any of these rows has no square owner. The fixed-shift squarefree-infinitude problem remains open.
