@@ -97,13 +97,10 @@ If n=2^s q for a fixed integer s>=1 and odd prime q, X=2^(n/2)=U^q with fixed U=
 
 ## 6. Further complete-quotient refinement: period nine
 
-For least period nine, the matching argument of §1 alone gives the height exponent (5/6). The complete-quotient products sharpen it to
-[
-pll X^{4/5}.
-]
-To see this, put (a=Q_1,b=Q_2,c=Q_3,d=Q_4) and (y=lfloorsqrt Rfloor). As before (P_2
-e y), so (ab=R-P_2^2ge 2y-1ge y). If (P_4
-e y), then (cd=R-P_4^2ge y) and (abcdge y^2). Otherwise (P_4=y), so (cd=R-y^2=a). The absence of equal consecutive interior complete numerators in a least odd period implies (P_3,P_5
-e y). Hence (bcge y), and the midpoint symmetry (Q_4=Q_5) gives (d^2=R-P_5^2ge y). Substituting (a=cd) yields (ab=bcdge yd). Since (a=cdge d), we again obtain (abcd=(ab)age yd^2ge y^2). The four-digit half-continuant bound now gives (pll y^8/(abcd)^2ll y^4). Since (yple X), this proves the claimed absolute bound.
+For least period nine, the matching argument of §1 alone gives the height exponent \(5/6\). The complete-quotient products sharpen it to
+\[
+p\ll X^{4/5}.
+\]
+To see this, put \(a=Q_1,b=Q_2,c=Q_3,d=Q_4\) and \(y=\lfloor\sqrt R\rfloor\). As before \(P_2\ne y\), so \(ab=R-P_2^2\ge 2y-1\ge y\). If \(P_4\ne y\), then \(cd=R-P_4^2\ge y\) and \(abcd\ge y^2\). Otherwise \(P_4=y\), so \(cd=R-y^2=a\). The absence of equal consecutive interior complete numerators in a least odd period implies \(P_3,P_5\ne y\). Hence \(bc\ge y\), and the midpoint symmetry \(Q_4=Q_5\) gives \(d^2=R-P_5^2\ge y\). Substituting \(a=cd\) yields \(ab=bcd\ge yd\). Since \(a=cd\ge d\), we again obtain \(abcd=(ab)a\ge yd^2\ge y^2\). The four-digit half-continuant bound now gives \(p\ll y^8/(abcd)^2\ll y^4\). Since \(yp\le X\), this proves the claimed absolute bound.
 
-See also [period seven](plus-one-compatible-period-seven-effective-bounds.md), which has an effective logarithmic improvement at exponent (3/4), and the [native period-five](plus-one-native-period-five-rank-gains.md) and [native period-seven](plus-one-native-period-seven-rank-gains.md) prime-rank refinements. These remain restrictions on short actual periods, not a bound for arbitrary large periods.
+See also [period seven](plus-one-compatible-period-seven-effective-bounds.md), which has an effective logarithmic improvement at exponent \(3/4\), and the [native period-five](plus-one-native-period-five-rank-gains.md) and [native period-seven](plus-one-native-period-seven-rank-gains.md) prime-rank refinements. These remain restrictions on short actual periods, not a bound for arbitrary large periods.
