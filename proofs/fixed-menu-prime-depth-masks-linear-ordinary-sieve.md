@@ -42,6 +42,41 @@ For actual counting in [1,X], fix Y large and Kcut=Kcut(X)≥Y. There are (δ(Y)
 
 Comparison with previous notes: [fixed exponential-menu ordinary sieve](fixed-exponential-menu-ordinary-square-sieve.md) treated integer exponents and no independent reduced prime-exponent owner mask; [private bad block](dyadic-nonpower-10000-private-bad-block.md) established all-bad finite private owners at offset rows, not independent good/bad masks plus joint prime-exponent density in the same fixed menu. The new statement is a finite/proportional-window obstruction to purely local incompatibility, and remains consistent with property P for all fixed shifts due untested high ordinary and common-Wieferich squares. It neither proves full squarefreeness of good-labelled rows nor says property P true.
 
+## 4. Uniform-density aligned power menus and a global witness dichotomy
+
+This is a necessary condition on the eventual squarefulness of fixed shifts, not a contradiction. In this section assume P: for every fixed positive odd integer j, the integers 2^n+3^j are nonsquarefree for all sufficiently large n. No uniform eventual threshold in j is assumed. The conclusion is unconditional given P, rather than assuming rarity of common Wieferich primes.
+
+Write d_p=ord_p(2), D_p=ord_{p²}(2), and Q_p(a)=(a^{p−1}−1)/p (mod p) for odd p not dividing a. Call p ordinary when Q_p(2)≠0, so D_p=pd_p. Call p common-W when Q_p(2)=Q_p(3)=0, p>3. Let G be any positive nondecreasing function tending to infinity with G(x)≤sqrt(log x) for all sufficiently large x. Define E_G to be the set of primes p for which
+    p² | 2^n+3^j, n prime, j odd positive, j<n, j≤G(n), D_p>2nG(n).
+This set allows both ordinary and common-W primes.
+
+There is an absolute positive constant c, independent of K and G, with the following property. For every fixed integer K≥1, one can choose distinct odd primes j_1,...,j_K such that for every sufficiently large X at least one of the following holds:
+(i) # {p∈E_G : p≤2^X} ≥ c K π(X);
+(ii) at least c K π(X) distinct pairs (n,j_i), n≤X prime, have a common-W prime-square witness p with d_p≤2nG(n).
+The eventual thresholds and menu depend on K and G. The pairs in (ii) are distinct, not necessarily the witness primes.
+
+Proof. By the prime-exponent ordinary sieve of the preceding section, the relative prime density δ_* of avoidance of all ordinary squares for the fixed shift +3 in the limit of finite prime screens is strictly positive. Here the anchor is trivial and we can start the product beyond 5; 2 is harmless for odd prime exponents, 3 divides the shift, and any odd ordinary q≥5 has at most one forbidden unit digit out of q−1. This density refers to the decreasing limit of the finite-screen densities, not actual full squarefree density. Set
+    R(P)= Σ_{q>P, q ordinary} 1/φ(qd_q).
+The rank-tail argument already proved convergence. Choose P≥max(5,K+1) so large that K R(P)<δ_*/8.
+
+Set L=lcm(2, ord_{q²}(3): q≤P prime, q≠3). By Dirichlet choose K distinct odd primes j_i≡1 mod L, all >P, as large as needed. Then 3^{j_i}≡3 mod q² for every prime q≤P except 3. The latter cannot divide 2^n+3^{j_i}. Consequently the joint finite ordinary screen through P has relative density δ_base(P)≥δ_*, independent of K. Each newly added ordinary q excludes at most K square classes modulo qd_q, hence by Dirichlet at most K/φ(qd_q) relative prime density in total; a nonreduced class contains at most one prime. A union bound over any finite set of q>P and then passage to the limit gives δ_menu≥δ_*−KR(P)>7δ_*/8. This lower bound, unlike the product bound for unaligned arbitrary menus, is uniform in menu size.
+
+Apply the linear ordinary cutoff theorem of the preceding section to this fixed menu, with κ=δ_*/(8K). Its proof uses only fixed coprime shifts away from their prime divisors (which cause no square exclusions), and the trivial reduced anchor. The liminf proportion of prime n≤X avoiding every ordinary square q≤κX for all K shifts is at least δ_menu−Kκ≥3δ_*/4.
+
+Now remove n having any square witness p=j_i on its own shift. For a fixed p=j_i a witness implies a single tame residue class n mod d_p, so its relative prime density is at most 1/φ(d_p), regardless of whether p is ordinary. Since d_p≥log(p+1)/log 2, φ(d_p) tends to infinity with p. Choose the primes j_i initially so large that Σ_i 1/φ(d_{j_i})<δ_*/8. Removing these rows leaves liminf density ≥5δ_*/8. Removing the finitely many n for which any fixed j_i≥n or j_i>G(n), or P has not yet forced nonsquarefulness on all K shifts, leaves the same liminf. Thus for all large X at least δ_*/2 times π(X) prime rows survive.
+
+On any surviving pair (n,j_i), choose a square witness p. It is odd and p≠3. If p is nonordinary for 2 but ordinary for 3, the Fermat quotient of the square witness congruence gives
+    n Q_p(2)=j_i Q_p(3) mod p,
+because Q_p(−1)=0. Hence p|j_i and p=j_i, excluded. Every remaining witness therefore is either ordinary p>κ X or common-W. For ordinary p>κ X, the rank bound implies
+    D_p=pd_p ≥ p log(p+1)/log 2 ≫_κ X log X >2 X G(X)
+for large X; hence it is eligible for E_G. A common-W witness is either low (d_p≤2nG(n)) or itself eligible for E_G, because D_p=d_p.
+
+For every surviving pair, choose a low common-W witness if one exists, otherwise choose an E_G witness. At least half the ≥(δ_*/2) K π(X) pairs fall into one class. For the E_G class they have mutually distinct assigned primes, even across different X and menus: if p witnesses pairs (n_1,j_1),(n_2,j_2) in E_G's defining range, n_1≤n_2, then the two square congruences cross-powered by j_2 and j_1 give 2^{n_1 j_2}≡2^{n_2 j_1} mod p² (their signs coincide because both j are odd). Thus D_p divides n_1j_2−n_2j_1. Its absolute value is at most n_2 G(n_2)<D_p by the eligibility of the second pair. Equality of the reduced fractions n_1/j_1 and n_2/j_2 now forces both coordinates identical, since n_i prime >j_i. For n≤X the witnesses also satisfy p²≤2^X+max_i 3^{j_i}, so p≤2^X for large X. The asserted alternative follows with c=δ_*/4.
+
+In particular, if # {p∈E_G:p≤T}=O(log T/log log T), then for all sufficiently large fixed K (depending on the implied constant), the aligned menus must realize branch (ii) at every sufficiently large X. Conversely, if for every fixed aligned menu above the low common-W pair incidence is o(π(X)), then # {p∈E_G:p≤T}=ω(log T/log log T), by taking K arbitrarily large and X=floor(log_2 T), using the prime number theorem. No estimate for either population or incidence is asserted unconditionally. The common-W obstruction is now isolated explicitly; the uniform ordinary sieve and global high-period injection do not eliminate it.
+
+Related earlier work: the 15 Dec conditional global ordinary witness population and weighted-capacity argument already established cross-power injectivity and a higher-scale population under a common-W rarity assumption, with even j and tame Kummer gates. The distinct contribution here is the positive density independent of menu size achieved by congruence alignment and the joint dichotomy with a linear ordinary cutoff and no common-W rarity hypothesis. This section neither closes Erdős #1102 nor proves any particular fixed shift has infinitely many squarefree values.
+
 ## Reproduction of the fixed triple
 
 The following JavaScript uses exact integer modular arithmetic and verifies the listed residues. The final sieve is only a check through the finite numerical bound one million, not an assumption about larger Wieferich primes.
