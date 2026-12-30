@@ -60,4 +60,28 @@ If an arbitrary W⊂W_1 satisfies D_W(T)=o(T), (5) shows its contribution to nor
 
 In particular if B_{W_2}(T)=O(T), Abel gives D_{W_2}(T)=O(log T). Then (5) bounds full contribution of ALL primes that ever square-own, even those occurring at depth one in another physical row, by O(loglog X). Consequently the complementary bank W_1\W_2, consisting of primes never square-owning any physical menu row from n0 onward, carries K logX+O(loglog X) actual normalized mass. Its ordinary weighted lower bounds just stated follow with same constants. For logarithmic-density-one row-label pairs, essentially the entire logarithmic size of n!+c comes from these globally square-avoiding ordinary primes. In particular log rad(n!+c)/log(n!+c)→1 in logarithmic measure under this bank hypothesis. This last radical consequence is independent of the separately imported checked abc theorem in earlier notes (which provides more pointwise radical bounds); the stronger *global square-bank exclusion* here is not merely accounting the repeated powers in their own rows. It does not imply the row has no square factor, only negligible logarithmic mass from all primes in the square bank. No fixed-shift squarefree-infinitude conclusion.
 
+
+## 5. Natural-density global square-bank escape when its weighted bank converges
+
+The logarithmic mass conclusion strengthens to natural density at every cutoff if B_{W_2}(T)/T converges to a finite constant, in particular under the earlier critical square-bank hypothesis (where convergence was proved). Let
+  M_2(N)=Σ_{n0≤n≤N,c} Σ_{p∈W_2,p>n} v_p(n!+c) log p.
+Then
+  M_2(N)=o(N² log N).                                           (6)
+Proof. Put x=log N,U=log(N!+C_0),T=log U=x+log x+O(1). For physical p logp=u≤U, valuation depth j≤U/u. By elementary gap spacing, count of labelled depth-j contacts through N is ≤1+O(N x/(j u)) for all j (uniform p large, so ju−O(1)≥ju/2). Thus total factor log mass of p through N, divided by N²x, is
+  ≤ O((1+log(U/u))/N)=O((1+T−t)/N).
+It is also ≤L_p=O(w_p/t) by §2 and monotonic n²logn≤N²logN. Finite bounded p irrelevant.
+
+Let V_2(exp t)=# square-bank primes with logp≤exp t. From B_{W_2}(t)=O(t), and decreasing weight s²/exp s for s≥2, we have V_2(exp t)=O(exp t/t) for large t. Fix D>0. Sum first bound over t≤T−D against this count. For t≤T/2 crude count times O(T/N) gives o(1); on [T/2,T−D] partial summation of decreasing weight (1+T−t)/N gives at most
+  O((1+D)exp(T−D)/(N(T−D)) + (1/N)∫_{T/2}^{T−D} exp(t)/t dt)
+  = O((1+D)exp(−D)),
+since exp T=U∼Nx, T∼x (take N large for fixed D). For t∈[T−D,T] use second per-prime bound O(w_p/t), sum O((B_{W_2}(T)−B_{W_2}(T−D−1))/(T−D−1))=o(1) for fixed D by B_{W_2}(t)=Ct+o(t). The −1 avoids endpoint jumps. Sending D→∞ proves (6).
+
+Consequently for natural-density-one row-label pairs the fraction of log(n!+c) carried by primes EVER square-owning tends to zero in natural measure: for any fixed positive δ and ε, among n∈[εN,N] a row whose square-bank contribution is ≥δ n log n contributes ≥(δε/2) N logN to M_2(N), so their count o(N) by (6); discard initial εN, send ε→0. Thus globally square-avoiding ordinary primes carry essentially full log value in natural density, stronger than §4's log-density consequence.
+
+Also the NUMBER of distinct W_2 primes that physically occur at least once through N (at any valuation depth) is o(N). For any fixed δ>0 those logp≤δ N log N number ≤V_2(δ N log N)=O(δ N), by the same envelope (for large N). The others each contribute at least δ N log N to M_2(N), hence o(N) by (6) at fixed δ. Send δ→0. In particular every chosen finite covering subbank of actual squares through N has o(N) distinct primes.
+
+Invoking the independently checked ordinary matching theorem of convariance cited in §3 gives a further explicit conditional consequence for one fixed shift c: for every large N there is an injection on N−o(N) rows n≤N into primes p_n>N dividing n!+c *none of which ever square-own any physical menu row from n0 onward*. Indeed take Convariance's distinct ordinary assignment for c, and delete rows whose assigned prime lies in W_2. Such p>N are physical, and there are only o(N) distinct W_2 primes physically appearing through N by above. For multiple shifts this argument applies to each separately, not an assertion of a single matching across all labels. This imports the existing ordinary assignment, not a new proof of it. Although especially pertinent at critical square bank, neither this matching nor vanishing square-bank logarithmic fraction forbids a nontrivial square divisor in every tail row.
+
+If only B_{W_2}(T)=O(T) is known, §4 and partial summation of M_2(N) show M_2(N)/(N²log N)→0 in logarithmic measure on cutoffs N (since ∫^X M_2(y)/(y³log y)dy=O(loglog X)). Therefore the corresponding o(N) neighbor count and ordinary-only matching statements hold in logarithmic measure on cutoffs, rather than necessarily along all N. No rate of convergence of critical B is required for (6).
+
 Research note prepared with AI assistance and independently checked. Partial arithmetic results, not a resolution of Erdős #1102.
