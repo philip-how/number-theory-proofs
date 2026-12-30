@@ -106,6 +106,39 @@ The same effective estimate permits u to grow. Take u_k as the product of the fi
 
 This is an actual unbounded class-rank family in the same fixed degree. Its mechanism is many disjoint actual layer primes, not an upper bound on even-depth factors; no least prime-square divisor or squarefree row claim follows.
 
+## 4.1. A selected-layer optimization of the growing-rank family
+
+The preceding effective nonpower lemma need only be applied to the retained layer factors. This improves the last growing-rank exponent to the logarithm of the golden ratio, without changing the degree of the fields.
+
+Fix an odd prime ℓ and put 𝜑=(1+√5)/2. Let u_k be the product of the first k primes congruent to 7 modulo 8, excluding ℓ, and let P_k be the largest such prime. Fix 0<θ<1. Retain exactly the layers d|u_k whose number of prime factors is at most j_k=⌊θ k⌋. Their number, denoted s_k, is
+
+    s_k=∑_{i=0}^{j_k} binom(k,i) ≥ binom(k,j_k).
+
+Every retained d satisfies d≤T_k=P_k^{j_k}; in particular the degree of Φ_{2d} is at most T_k. Take v_k to be the least multiple of the fixed integer lcm(2,ℓ,ord_{ℓ³}(2)) that is at least c_ℓ T_k log(T_k+2), with c_ℓ chosen sufficiently large as in the effective nonpower lemma of §4. Set n_k=u_k v_k and B_k=2^{v_k}. Then B_k is an integer ℓth power, B_k≡1 mod ℓ³, and every retained value Φ_{2d}(B_k) is not an ℓth power, by that lemma. Nothing is asserted about the power depths in unretained layers.
+
+As in §4, no prime of 2u_k or ℓ divides R_k=B_k^{u_k}+1, and all layers Φ_{2d}(B_k) for d|u_k have pairwise disjoint rational prime supports. Thus each retained layer has an odd prime q≠ℓ with valuation not divisible by ℓ, and these primes are distinct. For each retained d>1 take A_d=Φ_{2d}(B_k), and take A_1=(B_k+1)/2. The s_k rational radicands have independent classes in L=Q(ζ_ℓ) modulo ℓth powers by their private valuations at the selected q's (L/Q is unramified at all these primes). Put
+
+    D_k=R_k/2,    K_k=L(D_k^(1/ℓ)).
+
+The degree of K_k/L is ℓ because v_2(D_k)=−1 and L/Q is unramified at 2. Adjoining D_k^(1/ℓ) kills at most one dimension of the retained span. All retained radical extensions over K_k are unramified: at odd q≠ℓ dividing a retained layer, that layer contributes the full valuation of R_k by the disjointness of the supports, so the D_k-twist multiplies any nonzero residue valuation modulo ℓ by ℓ. At 2 the twist multiplies the valuation −1 of A_1 by ℓ. At ℓ every A_d is ≡1 modulo ℓ³ and hence a local ℓth power by strong Hensel; there are no real places. The omitted layers do not interfere with any of these checks. Consequently
+
+    [K_k:Q]=ℓ(ℓ−1),    rank_ℓ Cl(K_k)≥s_k−1.
+
+By the prime number theorem in the fixed progression 7 modulo 8, log u_k∼k log k and log P_k∼log k. Hence log T_k∼θ log u_k, and the choice of the next fixed admissible multiple implies log v_k∼θ log u_k and
+
+    log n_k∼(1+θ)log u_k,    k∼log n_k/((1+θ)log log n_k).
+
+Stirling's formula gives log binom(k,⌊θk⌋)=(H(θ)+o(1))k, where H(θ)=−θ log θ−(1−θ)log(1−θ). Therefore along these explicitly selected rows,
+
+    rank_ℓ Cl(K_k) ≥ exp((H(θ)/(1+θ)−o(1)) log n_k/log log n_k).
+
+The derivative of H(θ)/(1+θ) has the sign of 2log(1−θ)−log θ, which decreases through zero at θ=(3−√5)/2, since (1−θ)^2=θ. At that point H(θ)/(1+θ)=log((1−θ)/θ)=log 𝜑. We obtain the improved estimate
+
+    rank_ℓ Cl(Q(ζ_ℓ, ((2^n_k+1)/2)^(1/ℓ)))
+        ≥ exp((log 𝜑−o(1)) log n_k/log log n_k).
+
+This optimizes the displayed retained-layer entropy bound, not the unknown maximal rank attainable by other arithmetic constructions. In particular it yields unbounded class rank and eventually infinite ordinary ℓ-class towers in the fixed degree ℓ(ℓ−1); the fields include infinitely many nonisomorphic examples since the ranks are unbounded. As before this concerns actual parity-independent Kummer divisibility classes, not exclusion of even-depth square owners or a squarefree-infinitude result.
+
 ## 5. Scope
 
 The construction is compatible with square factors at arbitrary native depths: an even valuation need not be zero modulo ℓ, and if it is nonzero, the degree-ℓ twist deliberately ramifies and removes the residue depth from every packet. This gives a different, explicit higher-prime analogue of the quadratic even-row norm bank, not an argument that any of these rows has no square owner. The fixed-shift squarefree-infinitude problem remains open.
