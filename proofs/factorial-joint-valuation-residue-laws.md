@@ -88,3 +88,92 @@ For any such J and any fixed interior a,b, (1) now gives positive constant times
 If d=k and A_i are coordinate unit vectors, g(x) has independent uniform residues under Haar measure, so μ is already uniform and μ^{*J} uniform for every J. The same holds when the rows have rational rank k, by surjectivity of the integer torus homomorphism to the k-torus. In this case patch all fixed interior bands away from reciprocal endpoints and then let the omitted total logarithmic width tend to zero, as in Ma's full-band proof. Thus (1)–(2) extend to every fixed band 0≤a<b≤1, with μ^{*J}(r)=m^(−k) independent of J (outer p beyond min n_i or p between N and n_i have total logarithmic prime weight O(1), since all n_i~constant·N).
 
 The commensurate case may have nonuniform μ^{*J} and needs the convolution law; the preceding support argument supplies private primes even for distinct integer multiples of one underlying n. This does not cover sequences with coincident row vectors and bounded shifts, where factorials differ by a bounded number of factors and joint residue law is generally diagonal on almost all large primes. It also does not prove squarefree recurrence for n!+c. The qualitative squareclass independence of linearly separated factorial indices also follows by a simpler triangular argument using primes between consecutive index sizes. The stronger content here is the private standard-basis residue patterns and the explicit positive logarithmic prime masses for every residue pattern. The relation to existing joint reciprocal phase methods is explicit; no priority claim.
+
+## 5. Arbitrary polynomially separated comparable factorial rows
+
+The preceding fixed integer coefficient model is not necessary for positive private residue mass. We give a general subsequence argument requiring only polynomial separation between distinct factorial indices. This is a uniform theorem even when their leading ratios coincide.
+
+**Theorem.** Fix k≥1, m≥2, 0<δ≤1 and fixed constants 0<c_1<c_2. Choose an integer J≥1 with
+\[
+ J>(m^k-1)/\delta.
+\]
+There exist ε>0 and N_0 depending only on these fixed parameters and J such that for every N≥N_0, every k-tuple of positive integer indices satisfying c_1N≤n_i≤c_2N and |n_i−n_l|≥N^δ for i≠l, and every residue tuple r∈G=(Z/mZ)^k,
+\[
+ \sum_{\substack{N^{1/(J+1)}<p\le N^{1/J}\\(v_p(n_i!)\bmod m)_i=r}}
+ \frac{\log p}{p-1}\ge\epsilon\log N .
+\tag{5}
+\]
+In particular there are ≫N^{1/(J+1)} primes realizing each tuple on this fixed polynomial band, uniformly. Their actual valuation mass in every factorial n_i! is ≫log(n_i!). Setting m=2 gives abundant private primes in every one of the squarefree factorial kernels; the uniform theorem permits ratios tending to one as long as differences are at least a fixed positive power of N.
+
+**Proof: contradiction subsequence and a finite growth flag.** If (5) fails, choose N→∞, tuples as stated, and a residue tuple r fixed on a subsequence, whose left side is o(log N). Pass to a further subsequence such that n_i/N→λ_i∈[c_1,c_2] for each i. For all vectors h∈Q^k simultaneously, after a diagonal subsequence choose limits
+\[
+ \beta(h)=\lim_{N\to\infty}\frac{\log(1+|h\cdot n|)}{\log N}\in[0,1].
+\]
+Here n is the vector of indices. The limits exist by boundedness and countability of Q^k. For h≠0 and t∈Q^×, β(th)=β(h). The triangle inequality gives β(h+h')≤max(β(h),β(h')), with equality if the two β values are unequal: in that case |h·n| dominates |h'·n| by a positive power of N (or vice versa), so cancellation is impossible. Consequently each sublevel set {h:β(h)≤b} is a Q-subspace. There are at most k distinct values of β on nonzero vectors: any strictly increasing finite list of distinct values gives a strictly increasing chain of nonzero subspaces ending in Q^k, each jump increasing the dimension by at least one. If needed add the separate value 0 for the zero vector. Write B for this finite set of possible growth exponents. In particular β(e_i)=1, β(e_i−e_l)≥δ for i≠l, and β(h)<1 implies h·λ=0.
+
+Choose a real u in the open interval (1/(J+1),1/J) excluding the finitely many numbers b/j for b∈B,1≤j≤J and (b−b')/(j−j') for b,b'∈B,1≤j,j'≤J,j≠j'. Choose a smaller nonempty interval [a,b] containing u strictly inside (1/(J+1),1/J) and avoiding all those exceptional numbers. (Here b as upper endpoint is distinct from a growth exponent.) For each j,1≤j≤J put
+\[
+ L_j=\{h\in\mathbb Z^k:\beta(h)<ju\}.
+\]
+This is a saturated lattice, since its Q-span is the corresponding sublevel Q-subspace and multiplying an integer vector by a nonzero integer does not change β. Define the connected subtorus
+\[
+ H_j=\{x\in(\mathbb R/\mathbb Z)^k:h\cdot x=0\bmod1\text{ for every }h\in L_j\}.
+\]
+Its Haar Fourier coefficient at h is 1 if h∈L_j and 0 otherwise (choose an integral basis of the saturated lattice and extend unimodularly to a basis of Z^k). Because ju<1, every h∈L_j has h·λ=0, so each H_j contains the one-parameter line tλ mod Z^k.
+
+**Reciprocal phases on the subtori.** Every n_i has exactly J active Legendre terms for p∈(N^a,N^b] and large N. Study the J torus blocks x_{i,j}(p)={n_i/(m p^j)} with fixed nonzero Fourier vector (h_1,…,h_J), each h_j∈Z^k. Its phase is
+\[
+ f(t)=m^{-1}\sum_{j=1}^J(h_j\cdot n)t^{-j}.
+\]
+If all h_j∈L_j, each term tends to zero uniformly in the band, indeed by a fixed power margin when h_j≠0 (β(h_j)<j a due choice of band; if β=0 use the bound |h_j·n|≤N^{o(1)}). Hence e(f(p))=1+o(1) uniformly and the logarithmic prime sum of that mode equals the zero-frequency sum plus o(P) on every cropped dyadic interval I⊂[P,2P].
+
+Otherwise at least one β(h_j)−ju>0. Among all nonzero columns there is a unique maximizing j_0, since no crossing occurs anywhere on [a,b]. Its exponent is positive with a fixed margin and exceeds every other exponent by a fixed margin uniformly on this closed band. Thus the normalized magnitude F=|h_{j_0}·n|/(mP^{j_0}) lies between fixed positive powers of P (using β>0 for that column), and all other reciprocal terms have polynomially suppressed ratios uniformly. These ratios remain suppressed for every fixed derivative order, including the Type II difference phase: each inverse-power difference introduces the same distance factor |l_1−l_2|/L up to constants, as in Section 1. The proof of (3) therefore applies with this dominating j_0, even if it is not the least nonzero index. It uses only a unique dominating term and polynomial bounds on frequency magnitude, not least-degree dominance as such. Every such mode contributes O(P^{1−τ}) for some τ>0 depending on the fixed h and the selected band. For columns with β=0, coefficients are at most N^{o(1)} and their smaller exponents also give the required suppression. The bound is uniform over cropped intervals I.
+
+The resulting Fourier averages are precisely those for the product Haar probability on H_1×...×H_J: for each frequency the main term is its Fourier coefficient times Σ_{p∈I}log p, with error o(P), uniformly over I. Apply Riemann-integrable indicator envelopes exactly as before, now relative to this product Haar probability. Each relevant discontinuity x_{i,j}=t/m is Haar-null on H_j, since e_i∉L_j (β(e_i)=1), and a nontrivial coordinate character of a connected torus has uniform circle pushforward. One can make the ambient continuous envelopes by small neighborhoods of the finite discontinuity set, whose measure under the product Haar tends to zero; uniformly approximate the continuous functions by trigonometric polynomials. This proves the indicator asymptotic with no boundary ambiguity.
+
+Write μ_j for the law on G of the vector g(x)_i=floor(m{x_i}) at Haar-random x∈H_j. By Legendre the joint valuation residue tuple has limiting distribution μ_1*...*μ_J, the convolution of these independent block laws. Summing cropped dyadics and Abel summation as in Section 2 gives, along the contradiction subsequence,
+\[
+ \sum_{\substack{N^a<p\le N^b\\(v_p(n_i!)\bmod m)_i=r}}
+ \frac{\log p}{p-1}
+ =\big((b-a)(\mu_1*...*\mu_J)(r)+o(1)\big)\log N .
+\tag{6}
+\]
+
+**Full support even with varying subtori.** Every μ_j has 0 in its support: take x=tλ mod1 with t>0 sufficiently small so all coordinate representatives lie in (0,1/m); the point lies in H_j and an open H_j-neighborhood has the same zero pattern. For each 1≤j≤m^k−1 we have ju<δ by the choice of J. Hence neither e_i nor e_i−e_l belongs to L_j. In the character lattice Z^k/L_j of H_j, all coordinate characters are nonzero and pairwise distinct. They evaluate positively on the linear functional induced by λ, since e_i·λ=λ_i>0 and L_j annihilates λ. Expressing them in a basis identifies H_j with a torus and these characters with integer row vectors satisfying the same sign and distinctness hypotheses as the row vectors A_i of Section 3. The maximal-multiplier jump argument there then proves that the support of μ_j generates G. This does not require the supports for different j to be identical.
+
+Starting with reachable set S={0}⊂G, adding any support containing 0 cannot decrease S. If T generates G, 0∈T, and a nonempty S is not all G, then |S+T|>|S|: equality forces S+t=S for every t∈T (translations preserve size), and hence S invariant under all of G, impossible unless S=G. Thus after m^k−1 generating-support steps, the support of their sum is all G. Subsequent supports contain 0, so retain every pattern. Therefore (μ_1*...*μ_J)(r)>0 for every residue tuple r. Each supporting combination has positive probability because the finite support entries do. Formula (6) contradicts the assumed o(log N) mass in the larger band of (5). Compactness/contradiction gives a fixed uniform ε>0 and N_0 as claimed. No explicit numerical value is asserted. This proof works under arbitrary polynomially separated indices; no fixed ratio approximation, rational-independence assumption on λ, or bounded-shift assumption is required.
+
+Finally each prime in the band has reciprocal log weight O(log N/N^{1/(J+1)}), giving the stated count. Legendre replacement v_p(n_i!)=n_i/(p−1)+O(log N/log p), summed to O(N^{1/J}log N), is o(N log N) because J>1 (indeed J> (m^k−1)/δ≥1). Thus actual valuation mass also has uniform positive fraction. This is a statement about n_i!, not n_i!+c.
+## 6. Sharper support bound for prime-power moduli
+
+When m is a prime power, m=p^v, the support argument in Sections 3 and 5 can use just k(m−1) generating-support levels, even if their supports vary. Thus the J≥m^k−1 bound of Sections 1–4 can be replaced by J≥k(m−1), and the choice in (5) can be improved to J>k(m−1)/δ. In particular the parity case m=2 permits J>k/δ, rather than an exponential dependence on the number of rows.
+
+Here is a direct finite group algebra proof. Let G=(Z/mZ)^k and let T_1,...,T_L⊂G each contain zero and generate G, with L=k(m−1). Work in the group algebra R=F_p[G], with basis [g] for g∈G, multiplication [g][h]=[g+h], and variables X_i=[e_i]−1 for the standard basis e_i. Then
+\[
+ R\cong\mathbb F_p[X_1,...,X_k]/(X_1^m,...,X_k^m).
+\]
+In characteristic p, X_i^m=[m e_i]−1=0; the quotient maps onto the group algebra, both having dimension m^k, so the displayed isomorphism is exact. The augmentation ideal I=(X_1,...,X_k) sends each [g] to 1 under the augmentation map; its linear quotient I/I² is the k-dimensional vector space spanned by X_i. Since each T_j generates G, the reductions of its elements modulo p span F_p^k. The classes [t]−1 modulo I² are exactly the linear forms Σ_i(t_i mod p)X_i, so they also span I/I².
+
+Partition the L levels into k groups of m−1 levels. For each level j assigned to coordinate i, choose a linear combination Q_j of elements [t]−1 with t∈T_j whose class modulo I² is X_i. Such Q_j is supported in T_j (because 0∈T_j). The product of all L such Q_j is exactly
+\[
+ \prod_{j=1}^L Q_j =\prod_{i=1}^k X_i^{m-1}.
+\]
+Indeed substituting any term of degree ≥2 from one factor raises the total degree above k(m−1), which vanishes in the truncated polynomial ring. In F_p[Y] we have (Y−1)^(m−1)=1+Y+...+Y^(m−1), because (Y−1)^m=Y^m−1. Thus X_i^(m−1)=Σ_{a=0}^{m−1}[a e_i], and the product is Σ_{g∈G}[g], with every coefficient nonzero. Since the product's support lies in T_1+...+T_L, that sumset is all G. Repeating a common support or adding later supports containing 0 gives the stated convolution consequences. No probability or independence assumption beyond the Haar block law is used in this finite group argument.
+
+## 7. Polynomial-size indices without comparability
+
+The uniform theorem of Section 5 also holds under the broader size assumptions
+\[
+ N^\alpha\le n_i\le C N,\qquad |n_i-n_l|\ge N^\delta\ (i\ne l)
+\]
+with any fixed 0<α,δ≤1 and fixed C>0. In this case choose J>L/min(α,δ), where L=m^k−1 in general or L=k(m−1) for prime-power m. The same lower bound (5), prime count, and a positive fraction of the actual valuation mass hold uniformly; no lower bound on the leading ratio n_i/N is needed.
+
+Proof: extract the same β growth flag on a contradiction subsequence, now β(e_i)≥α and β(e_i−e_l)≥δ. Choose an interior band [a,b] avoiding all growth thresholds and crossings as in Section 5. Use all J Legendre terms, with inactive terms omitted or set to zero. For each level j and coordinate i, the strict growth gaps imply: if β(e_i)<ju, then n_i/p^j→0 uniformly on the band, so the corresponding floor term is identically zero; if β(e_i)>ju, it grows by a positive power of N. The lattice L_j and subtorus H_j from Section 5 are still valid, with e_i∈L_j for precisely the inactive coordinates. Thus H_j fixes those coordinates at zero. The joint weighted Weyl proof is unchanged; when applying indicator envelopes, take the residue function to be identically zero in each inactive coordinate and use the usual floor function only on active coordinates. Each active e_i∉L_j, so its discontinuities are still Haar-null. Formula (6) follows exactly as before.
+
+We replace the positivity argument using λ by a finite-dimensional projection argument, since the original leading ratios may vanish. Choose a fixed rational basis h_s of the low-growth subspace spanned by L_j. Under the fixed Euclidean inner product, the orthogonal projection of n to this subspace has norm O(Σ_s |h_s·n|), since its matrix is fixed and the coordinate Gram matrix invertible. As every β(h_s)<ju by definition, this norm is O(N^(ju−ε_j)) for some ε_j>0 along the subsequence (if the subspace is zero the projection is zero). Every active n_i, however, is at least N^(ju+ε'_j) for some ε'_j>0, by the strict inequality β(e_i)>ju. Thus the vector y obtained by subtracting the low-growth projection has strictly positive coordinates at every active index and exactly zero coordinates at inactive indices (since e_i∈L_j in that case). It is orthogonal to L_j. The line t y modulo the standard integer lattice is in H_j, and a sufficiently small positive t makes every active coordinate lie in (0,1/m). Therefore zero is in the support of μ_j, including the completely inactive case.
+
+For each of the first L levels we have ju<min(α,δ), so all coordinates are active and their characters in Z^k/L_j are nonzero and pairwise distinct. The positive vector y defines a functional on this quotient taking every coordinate character to a strictly positive value, providing exactly the orientation condition for the maximal-multiplier hyperplane jump argument of Section 3. Consequently each of the first L supports generates G. The finite-group support growth argument (or Section 6 for prime powers) gives full support after these L levels, retained on adding the other supports containing zero.
+
+This proves the same contradiction to o(log N) prime mass. Uniformity follows by contradiction as before. For actual valuation mass, the Legendre approximation error O(N^(1/J)log N) is now o(n_i log N) uniformly since 1/J<α, whereas n_i≥N^α. Also log(n_i!) is comparable with n_i log N. This completes the stronger result.
+
+As a Diophantine corollary, for fixed nonzero coefficient classes a_i modulo m, the rational factorial ratio ∏(n_i!)^{a_i} cannot be an mth power for sufficiently large N under these assumptions: use the standard-basis residue pattern of an index whose coefficient is nonzero. The stronger statement is the abundance of such private patterns on a prescribed polynomial prime band, not merely perfect-power exclusion. No result about the squarefree kernel of n!+c is implied.
