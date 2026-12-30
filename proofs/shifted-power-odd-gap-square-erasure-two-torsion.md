@@ -93,3 +93,161 @@ For h=1 and any signed c in the theorem, g=1, |δ|=|c|, b=B≡c mod8, and every 
 Here the Jacobi symbol hypothesis holds because b≡2^(n+1) modulo |c| and (2/|c|)=−1 for |c|≡3 or5 mod8. In particular for any *positive* c≡3 mod8, the real L has finite conductor (2), the CM L^− is unramified at all finite primes, and exactly one of these two characters evaluates to −1 on J: the real one when n is even, the CM one when n is odd. Consequently for even n, J is an exact order-two element not in the subgroup of squares of the narrow ray class group modulo (2); for odd n it is not a square already in the narrow ideal class group. For positive c≡5 mod8 and even n, L is real everywhere unramified and its character evaluates to −1, so J is a nonsquare order-two element in the ordinary ideal class group (as well as the narrow one).
 
 In a finite abelian group, any order-two element not in the subgroup of squares spans a direct factor of order two: its nonzero image in G/2G has a linear functional nonzero on it, and the resulting map to C2 splits via that element. Hence these cases yield an actual distinguished C2 direct factor, not just a lower bound on the 2-rank of the group. None of these Artin or capitulation statements constrains the presence of an isolated even-depth ordinary prime in either row.
+
+
+## Uniform growth of the actual opposite-parity relative kernel
+
+Appendix to the exact odd-gap two-torsion theorem, 30 December 2026. Classical S-unit lattice reduction and linear forms in logarithms; no named effective ABC input. The useful new range is growing gaps, where common factors of different actual rows may have exponentially increasing height. For fixed gaps there is a stronger elementary comparison from the previously proved individual parity-kernel bound, stated at the end.
+
+### Statement
+
+Fix a signed odd integer c≡3 or 5 modulo 8, and let n be sufficiently large depending on c. Uniformly for every positive odd h≤n, define
+
+\[
+ A=2^n+c,\quad B=2^{n+h}+c,\quad g=\gcd(A,B),\quad a=2^hA/g,\quad b=B/g,\quad ab=D f^2,
+\]
+
+where D is positive squarefree. Then D=2 sf(AB)=2 sf(sf(A)sf(B)) is twice the symmetric-difference parity kernel of the two actual rows. (An odd square in a product does not change its parity kernel.) Let F=Q(√D), real regulator R_F and ordinary ideal class number H_F. Then, with constants depending only on c,
+
+\[
+ n\ll_c hR_F\log(2n),\qquad
+ n H_F\ll_c h\sqrt D\log(2D)\log(2n).
+ \tag{1}
+\]
+
+Consequently
+
+\[
+ n\,2^{\omega(D)}\ll_c h\sqrt D\log(2D)\log(2n),\qquad
+ D\gg_c \frac{(n/h)^2}{(\log(2n))^4}.
+ \tag{2}
+\]
+
+In particular for any fixed s<1 and odd h≤n^s, D≫_c n^(2−2s)/(log n)^4; the constant in this last inequality need not depend on s. This is a pointwise condition on two actual rows, not a restriction on whether an individual row has a private ordinary square owner.
+
+### 1. One small logarithm with an actual finite valuation line
+
+The preceding odd-gap theorem gives D≡2 mod8, O_F=Z[√D], and
+
+\[
+ \alpha=a+b+2f\sqrt D,\qquad N_F(\alpha)=(c(2^h-1)/g)^2,
+\]
+
+with α totally positive. Put u=gα, also a totally positive algebraic integer. Its norm is exactly
+
+\[
+ N_F(u)=c^2(2^h-1)^2 =: M>1.
+\]
+
+The inequality M>1 follows from |c|≥3 and h≥1. The integer u is an odd unit at the unique prime above 2: its norm is odd. Write C_q for the nonnegative valuation of u at each odd prime ideal q of F; all but finitely many are zero, and
+
+\[
+ \sum_{q\nmid2} C_q\log Nq=\log M\asymp_c h.
+\]
+
+This is a *single actual non-dyadic valuation vector*, even when its support has many prime ideals or when g contains primes of high multiplicity. In particular all its entries have one sign. There is no assertion that all primes dividing M split, or that their valuations coincide at conjugate primes.
+
+The leading dyadic term of u is 2^(n+h+2). More precisely write X=2^n. Direct substitution gives
+
+\[
+ u=2^h(X+c)+(2^hX+c)+2^{h+1}X\sqrt{(1+c/X)(1+c/(2^hX))}.
+\]
+
+For X≥2|c|+2, uniformly in h≥1, each bracket differs from 1 by O_c(X^−1), so the square root also differs from 1 by O_c(X^−1). Hence the totally positive S-unit
+
+\[
+ \xi=u\,2^{-(n+h+2)}
+\]
+
+satisfies ξ=1+O_c(2^−n) at the designated real place (√D positive), and ξ≠1 because u has nonzero irrational radical coefficient and D>1. For all sufficiently large n,
+
+\[
+ 0<|\log\xi|\ll_c 2^{-n}.
+ \tag{3}
+\]
+
+### 2. A rank-three lattice independent of the size of support
+
+Let P be the unique ramified dyadic prime of O_F (N P=2,v_P(2)=2). Consider the multiplicative group Γ of all totally positive elements θ∈F^× whose odd-prime ideal valuations form a rational multiple t C_q of the fixed vector C=(C_q), and whose dyadic valuation k=v_P(θ) is arbitrary integral. Thus at all odd primes outside the support of C the valuation is zero. Write the logarithm embedding
+
+\[
+ \ell(\theta)=(\log\theta,\ t\log M,\ k\log2)\in\mathbb R^3,
+\]
+
+using the real place with √D>0. The multiplier t is uniquely defined because C≠0; it lies in (1/d)Z for d=gcd of the positive entries of C. The image of Γ is discrete: in a bounded region the second and third coordinates have only finitely many possibilities; for any fixed pair, the differences between element vectors come from totally positive global units, whose first logarithms form a discrete rank-one group. The logarithm embedding is injective (its first coordinate alone determines the positive real value of θ). It contains the three independent vectors
+
+\[
+ (2R_F,0,0),\qquad (\log u,\log M,0),\qquad (\log2,0,2\log2),
+\]
+
+coming respectively from the square of a fundamental unit, u, and 2. Consequently it is a rank-three lattice of covolume Δ at most the determinant of these three vectors, namely
+
+\[
+ \Delta\leq4R_F\log M\log2\ll_c hR_F.
+ \tag{4}
+\]
+
+This dimension and constant are uniform in the number of odd prime factors of M and in their valuations.
+
+Let H(θ) denote the absolute logarithmic Weil height. The product formula gives
+
+\[
+ \log\bar\theta=t\log M+k\log2-\log\theta,
+\]
+
+because θ and its conjugate are positive, the finite valuations sum to the displayed log norm, and all odd-prime valuations are multiples of the nonnegative C vector. In particular
+
+\[
+ 4H(\theta)=|\log\theta|+|t\log M+k\log2-\log\theta|+|t|\log M+|k|\log2 .
+\]
+
+(The factor 4 is twice the field degree: the sum of positive parts is 2H and equals the sum of negative parts.) Thus H is equivalent to the Euclidean length of ℓ, with absolute constants. Every nonidentity θ in Γ has H bounded below by an absolute positive constant. If any finite valuation is nonzero, the last two terms already have total ≥log 2, because actual integral ideal valuations at some prime are nonzero and the C entries are all of one sign. If all finite valuations vanish, θ is a nonidentity totally positive quadratic unit of norm one, with integral trace ≥3, so its height is at least (1/2)log((3+√5)/2).
+
+In fixed dimension three take an LLL-reduced basis b_1,b_2,b_3 of the lattice ℓ(Γ), with the usual Lovász parameter 3/4; one has ∏||b_i||≪Δ with an absolute constant (size reduction and the in-dimension-three Gram–Schmidt length inequalities). Write b_i=ℓ(θ_i), H_i=H(θ_i), so ∏ H_i≪Δ and each H_i≳1. The actual ξ∈Γ has lattice vector
+
+\[
+ \ell(\xi)=(\log\xi,\log M,-2(n+h+2)\log2),
+\]
+
+of Euclidean length O_c(n+h)=O_c(n). Write ξ=∏ θ_i^{e_i} with integral e_i. By Cramer's rule and the preceding basis product bound, |e_i|≪||ℓ(ξ)||/||b_i||≪_c n/H_i. In particular max_i|e_i|≪_c n. This is the only coefficient-size bound needed; there is no claim that the actual oriented prime ideal vector is primitive.
+
+### 3. Matveev and class number formula
+
+Use the classical linear forms estimate of E. M. Matveev, *An explicit lower bound for a homogeneous rational linear form in the logarithms of algebraic numbers. II*, Izv. Math. 64 (2000), 1217–1269, [original paper](https://iopscience.iop.org/article/10.1070/IM2000v064n06ABEH000314). In fixed real field degree 2 with at most three nonzero logarithms, its standard multiplicative form bounds a nonzero product Λ=∏ γ_i^{m_i}−1 by
+
+\[
+ -\log|\Lambda|\ll (1+\log B_0)\prod_i A_i,
+\]
+
+where B_0≥max(1,|m_i|), A_i≥max(2H(γ_i),|log γ_i|,0.16), and the implied constant depends only on the degree and number of logarithms. One may instead apply the original homogeneous bound directly to the nonzero ∑m_i log γ_i; since the product is positive and close to 1, its logarithm and difference from 1 have comparable absolute values.
+
+Apply this to ξ−1≠0 using the positive θ_i in F with exponents e_i. Drop indices with zero exponent, if any. Take B_0≍_c n large enough, and A_i=max(2H_i,|log θ_i|,0.16)≪H_i, by the height identity and positive lower bound above. If some logarithms are omitted, their H_i were bounded below uniformly, so the remaining product is still O(∏H_i)=O(Δ). The actual error bound (3) yields
+
+\[
+ n\ll_c (\log(2n))\Delta\ll_c hR_F\log(2n),
+\]
+
+which is the first part of (1). Now the ordinary real quadratic class-number formula gives H_F R_F≪√D L(1,χ_F)≪√D log(2D); the last standard bound follows by periodicity of the primitive quadratic character of conductor 4D and partial summation. This proves the second part of (1). Quadratic genus theory gives H_F≥2^{ω(D)−2}, since the number of prime discriminants of 4D is ω(D), the narrow genus rank is ω(D)−1, and the ordinary class number loses at most a factor two. Substitution proves the first part of (2). For the final lower bound on D we may restrict to D≤n² (otherwise it is automatic), so log(2D)≤2log(2n), and drop the genus factor.
+
+### 4. Correct scope and comparison
+
+For a fixed odd gap h, gcd(A,B)≤2^h−1 is bounded. The previous individual parity-kernel lower bound in `shifted-powers-pointwise-square-kernel.md`, T_n≫_c n²/(log n)² for T_n=sf(A), and its companion for B, give D=2 T_n T_{n+h}/gcd(T_n,T_{n+h})²≫_{c,h}n⁴/(log n)^4. Thus the new theorem is weaker for fixed gaps and is not claimed as a fixed-gap improvement. Its content is a uniform lower bound for the **symmetric-difference kernel** at growing odd gaps, even when the common kernel could have height exponential in the gap and ruin the individual-bound comparison. The estimate is nontrivial for, e.g., every odd h≤n^s with any fixed s<1. It is also a lower regulator bound at the same scale, independent of the class number. The argument does not show that the common kernel is large in any actual pair, and it does not exclude arbitrary independent ordinary singleton p² owners.
+
+
+### 5. Extension of the relative-kernel estimate to all gaps and all fixed nonzero shifts
+
+The growth estimate, unlike the exact two-torsion conclusion of the first note, needs no mod-8 restriction on c or oddness restriction on h. Fix any nonzero odd c and any positive h≤n, and use the same A,B,g,a,b,δ,ab=Df²,u,ξ. The gcd calculation g|2^h−1 still holds. For n≥3 the odd part of ab is congruent to 1 modulo 8, since AB/g²≡c²≡1. Therefore D≡2 mod8 if h is odd, and D≡1 mod8 if h is even. In this general setting D=2^(h mod 2) sf(AB).
+
+Assume first D>1 and M=c²(2^h−1)²>1. The field F is again real quadratic, and u is totally positive integral with odd norm M. The identity and estimate (3) are unaffected. At its dyadic places, consider specifically the rational valuation line generated by the actual vector of valuations of the rational number 2, rather than any unrestricted individual valuation. Thus an element θ in Γ is required to have dyadic valuations r v_P(2) at every P|2, for a rational r, while its non-dyadic valuations are t C as before. The weighted sum of its dyadic valuations is exactly 2r log 2, since N_F(2)=4, and the entries on each of the two prescribed finite lines have a common sign. This unifies the ramified and split cases. Use logarithm embedding (log θ,t log M,2r log2). The rational multiplier r lies in a discrete subgroup of Q since the vector of valuations of 2 is a fixed nonzero integral vector. The same height identity and discreteness argument apply (with 2r log2 in place of k log2); the independent elements ε²,u,2 have exactly the same determinant, and ξ has third coordinate −2(n+h+2)log2. Thus all parts of (1)–(2) follow without modification. The bound on the class-number formula is uniform since the field discriminant is D or 4D. In the genus lower bound the number of prime discriminants is at least ω(D), so H_F≥2^{ω(D)−2} still holds.
+
+If M=1 then necessarily |c|=h=1. Here u is already a totally positive unit, the odd valuation line is absent, and Γ consists of the totally positive elements with dyadic valuation vector on the rational line of 2 and all odd valuations zero. The two-dimensional embedding (log θ,2r log2) is again injective, discrete and norm-equivalent to height. It contains ε² and 2 and hence has rank two and covolume at most 4R_F log2. Apply the identical reduced-basis argument and Matveev in at most two logarithms to the nonidentity actual ξ. This yields n≪R_F log(2n), which is (1) for h=1.
+
+Finally if D=1, coprimality of a,b and ab square imply a=x²,b=y² with positive x,y. Since δ≠0, the difference of these squares gives |δ|≥x+y≥√a. Substituting δ=c(2^h−1)/g and a=2^h(2^n+c)/g, for n sufficiently large relative to c one obtains
+
+\[
+ |c|\,2^{h/2}\geq\sqrt{(2^n+c)g}\geq 2^{(n-1)/2}.
+\]
+
+Thus n−h≤O_c(1). For h≤n the numerical lower bound D≫_c(n/h)²/(log(2n))⁴ is then automatic (as is its genus-factor form), while regulator/class-number bounds are asserted only for D>1.
+
+For fixed nonzero even c, write c=2^t c_0 with c_0 odd. Replace n by n−t in the odd-shift argument for c_0; each row loses the same fixed factor 2^t, whose product is a square. Thus D=sf(2^h AB) is unchanged. The preceding lattice proof uses only h=O(n−t), not the exact inequality h≤n−t, and the D=1 case likewise gives n−t−h bounded above. Therefore the same conclusion holds uniformly for every positive h≤n and all fixed nonzero integer c, once n is large relative to c. The squarefree product kernel sf(AB) differs from this D by at most a factor 2. This is the broader uniform growing-gap kernel conclusion; the earlier two-torsion and capitulation claims remain restricted to their precise odd-gap and residue-class hypotheses.
