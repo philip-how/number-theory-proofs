@@ -177,3 +177,31 @@ For each of the first L levels we have ju<min(α,δ), so all coordinates are act
 This proves the same contradiction to o(log N) prime mass. Uniformity follows by contradiction as before. For actual valuation mass, the Legendre approximation error O(N^(1/J)log N) is now o(n_i log N) uniformly since 1/J<α, whereas n_i≥N^α. Also log(n_i!) is comparable with n_i log N. This completes the stronger result.
 
 As a Diophantine corollary, for fixed nonzero coefficient classes a_i modulo m, the rational factorial ratio ∏(n_i!)^{a_i} cannot be an mth power for sufficiently large N under these assumptions: use the standard-basis residue pattern of an index whose coefficient is nonzero. The stronger statement is the abundance of such private patterns on a prescribed polynomial prime band, not merely perfect-power exclusion. No result about the squarefree kernel of n!+c is implied.
+
+
+## 8. Restriction to any fixed reduced prime residue class
+
+The joint residue laws in Sections 1–7 remain valid with primes restricted to a prescribed fixed reduced residue class p≡b mod q. For Sections 1–4, multiply the main term on the right of (1)–(2) by 1/φ(q), retaining o(log N) and o(log(n_i!)) errors respectively. For Sections 5–7, there is a uniform positive ε in the lower bound (5) with this restriction (depending additionally on fixed q,b). The same polynomial prime count and actual valuation mass conclusions hold. Here q≥1 and gcd(b,q)=1, with q=1 interpreted as all primes.
+
+Proof. We need the analogue of the reciprocal exponential-sum estimate (3) on every cropped dyadic subinterval I⊂[P,2P], also for the more general unique-dominating reciprocal phase of Section 5. For a fixed Dirichlet character χ modulo q, extended by zero on nonunits, we claim
+\[
+ \sum_{p\in I}(\log p)\chi(p)e(f(p))=O(P^{1-\tau})
+\]
+under exactly the same derivative dominance and polynomial frequency bounds, with constants now allowed to depend on q. To see this apply the same Vaughan decomposition to Λ(n)χ(n)e(f(n)). The completely multiplicative twist χ(ml)=χ(m)χ(l) simply inserts character factors in each convolution variable (and similarly when there are three convolution factors prior to grouping). The coefficient magnitudes in the grouped Type I and Type II sums are thus bounded as before. In Type I, after fixing outer variable m, the inner sum has χ(l) factor and perhaps log l. Remove log l by partial summation as before. Split the interval of l values into the q arithmetic progressions modulo q, where χ(l) is constant on each. For l=qt+b', with fixed residue representative b', the phase becomes f(m(qt+b')); the t-scale is comparable to L/q for inner scale L→∞. At each fixed derivative order d' the derivative with respect to t multiplies the original l-derivative by q^(d'), so the normalized derivative parameter on scale L/q is still comparable to F. Since q is fixed, the polynomial bounds in P, one-sign property, and dominance comparisons required by the derivative estimate persist. The inner arithmetic progression is an integer interval in t, so the fixed-order derivative bound applies uniformly. Summing at most q progressions costs only a fixed factor.
+
+For Type II, both χ(m) and χ(l) are absorbed into the two coefficient sequences (each has modulus at most one), and the Cauchy–Schwarz estimate and difference-phase derivatives are literally the same as without χ. Thus both parts retain a positive fixed power saving, and prime powers cost O(P^(1/2)(log P)^2) as before. This proves the twisted estimate, uniformly over the finitely many χ modulo fixed q. Orthogonality
+\[
+ \mathbf1_{p\equiv b\bmod q}=\frac1{\varphi(q)}\sum_{\chi\bmod q}\overline{\chi(b)}\chi(p)
+\]
+for primes coprime to q then proves the restricted estimate for all nonconstant (nonvanishing-phase) Fourier modes. Primes dividing q are not in the reduced class and contribute nothing. For the Fourier modes whose phase tends uniformly to zero (the trivial character on the product subtori in Sections 5–7), the restricted prime sum is simply the AP zero-frequency weighted prime sum plus o(P) by Chebyshev's upper bound.
+
+Therefore the identical Riemann envelope and Abel summation arguments apply, with each Haar mean multiplying the AP prime weight rather than the unrestricted prime weight. The classical PNT in fixed arithmetic progressions gives θ(x;q,b)=x/φ(q)+o(x); partial summation yields
+\[
+ \sum_{p\le x,\ p\equiv b\bmod q}\frac{\log p}{p-1}
+ =\frac1{\varphi(q)}\log x+o(\log x).
+\]
+For every fixed positive exponent band (N^a,N^b] (the exponent endpoints here are not the residue representative), the corresponding restricted mass is ((b−a)/φ(q)+o(1))log N. At endpoint bands approaching 0 or 1 use the same truncation argument and bound omitted AP mass by the unrestricted Chebyshev/Mertens weight estimate.
+
+In the subsequence proof of the uniform lower bound (5), the selected band and product torus law therefore give the positive leading coefficient (b−a)μ_1*...*μ_J(r)/φ(q), instead of the unrestricted coefficient. This is still strictly positive. The same contradiction proves a uniform fixed ε>0, and the same Legendre error and prime-count conversion finish. No uniformity in moduli q growing with N is asserted.
+
+This permits simultaneously prescribing any factorial valuation pattern and a fixed quadratic nonresidue character constraint on the prime (choose a reduced class modulo its fixed conductor on which the character is −1). The result still concerns primes interacting with actual factorial valuations, not squarefree recurrence of shifted factorials.
