@@ -4,9 +4,9 @@ This is complementary to the [short modular relation obstruction](pure-kummer-sp
 
 ## 1. Statement
 
-Fix coprime integers 2≤a<c and any 0<ζ<1/9. Run n through sufficiently large prime exponents, so T^n+c is irreducible, θ^n=−c, K=Q(θ). In fact choose a prime q|c and let e=v_q(c)>0. For prime n>e, all roots have q-adic valuation e/n. The nonzero constant term of any monic rational factor of degree d has valuation de/n, an integer, forcing n|d and hence irreducibility. For all but
+Fix coprime integers 2≤a<c and any 0<ζ<1/6. Run n through sufficiently large prime exponents, so T^n+c is irreducible, θ^n=−c, K=Q(θ). In fact choose a prime q|c and let e=v_q(c)>0. For prime n>e, all roots have q-adic valuation e/n. The nonzero constant term of any monic rational factor of degree d has valuation de/n, an integer, forcing n|d and hence irreducibility. For all but
 ```
-O_(c,ζ)(n^(5/3+3ζ) log(2n)+n^(3/2))
+O_(c,ζ)(n^(5/3+2ζ) log(2n)+n^(3/2))
                                                                (1)
 ```
 of the ordered exponent pairs 0<k<l<n, simultaneously for *every* triple A,B,C of nonzero integers of height M=max(|A|,|B|,|C|)≤n^ζ, the element
@@ -65,7 +65,7 @@ O_c(1+n/H+Σ_(1≤m≤H) (log(2n) sqrt(mn))/m)
 ```
 (The two small intervals near zero and one may be counted separately.) There are fewer than 2n possible h. By uniqueness of the phase-pair lift and the O(n) real case, the number of pairs admitting (3) is O_c(n^(5/3) log(2n)), as claimed.
 
-Union this exceptional set over the O(n^(3ζ)) triples of coefficient height M≤n^ζ. On all remaining pairs, for every such triple,
+For uniform exclusion over all coefficient triples, it is important not to union the nonreal phase counts over C. Fix the signed ratio A/B instead. The first equation of (4) alone determines k uniquely, because its positive main term and error bound depend only on the fixed ratio and the absolute uniform error O_c(n^-2). Then i≡tk mod n and prime n with 0<k<n determine t mod n, hence its unique odd lift in [1,2n). In the nonreal case t is a unit mod n; h≡tl mod n then determines l uniquely in (0,n). The second equation of (4) only filters the resulting pair. Thus for each signed ratio A/B, each admissible phase pair (i,h) contributes at most one pair (k,l) even when C is allowed to vary over all nonzero integers. Condition (5) and its discrepancy estimate depend only on A/B. There are O(n^(2ζ)) possible signed ratios with |A|,|B|≤n^ζ. The nonreal exceptional count after the union is therefore O_c(n^(5/3+2ζ) log(2n)). At the real conjugate we use the earlier O(n) estimate for each triple, costing O(n^(1+3ζ)); for ζ<1/6 this is absorbed in the former bound. On all remaining pairs, for every such triple,
 ```
 min_j |A+B θ_j^k+C θ_j^l|/M ≥ n^(−3−ζ).
                                                                (6)
