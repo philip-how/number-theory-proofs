@@ -64,3 +64,38 @@ For every i≥2 consider the algebraic integer A_i=r(D_{1,j}Y_{i,j}−D_{i,j}Y_{
 Every such source q escapes ALL outgoing candidate owners k≤K_j. Also q≤2^(C B_j L p^j) because its cyclotomic bank divides 2^(C B_j L p^j)−1. Therefore loglog q≪_(p,r,C,c)j, and K_j≥c' loglog q for a positive constant c'. The native orders have distinct p-components across j, so infinitely many distinct actual ordinary q escape all outgoing owners with coindex k≤c' loglog q. If F_s is squarefree and on these actual outgoing prime ranks every repeated native owner is assumed to have coindex at most c' loglog q, then their complete rows are squarefree by the same LTE argument.
 
 This moving-menu version is still conditional on fixed bounded true residual indices and singleton exact depth two in the moving source banks; these hypotheses allow large repeated prime factors of scale B_j L p^j. They do not follow from mere eventual nonsquarefreeness. The proof uses only fixed-degree algebraic norm comparisons instead of a moving Subspace theorem, and no new unproved source distribution estimate.
+
+
+## 6. Aggregate repeated index mass, conjugate norm gain, and optimal blocker cost
+
+The singleton and exact-depth-two assumptions in §5 are unnecessary. Here is a quantitative alternative on the aggregate of all actual repeated factors, without a bound on their number or their individual multiplicities.
+
+Keep the fixed color C=2P and original p,r,m=(r−1)/2. For a positive κ fix K_j=floor(κ j log p). Instead of putting every prime up to 1+C K_j into B_j, use only the odd primes up to sqrt(1+C K_j) together with the primes ℓ≡1 mod C up to 1+C K_j, omitting p in both groups. Every composite 1+Ck, 1≤k≤K_j, has an odd prime divisor in the first group; every prime 1+Ck belongs to the second group. Thus these are sufficient blockers. By the PNT in the fixed progression 1 mod C and the elementary Chebyshev bound for the first group,
+  log B_j = (C/φ(C)+o(1)) K_j = (2+o(1))K_j.
+This is asymptotically the smallest logarithmic blocker cost achievable by requiring q≡1 modulo a set of blocker primes: each prime of the form 1+Ck must itself occur in such a set, except for the single already-forced p. As before r|B_j for all sufficiently large j and B0_j=B_j/r>1. Choose the same m extra prime labels L_i(j) in the same independent residue classes modulo r, strictly larger than 1+C K_j and O(j), and the same label L=1. All native and uniform local-expansion arguments of §5 are unchanged.
+
+For each bank L let
+  M_j(L) = sum_(q: e_q≥2) e_q (q−1)/(C B_j L p^j),
+  M_j = max_(L=1,L_1,...,L_m) M_j(L),
+where e_q=v_q(A_j(L)), and an empty sum is zero. This is a nonnegative integer aggregate of true residual indices weighted by their ACTUAL depths, over every repeated prime. No singleton or fixed-depth conditions are imposed. Fix any integers J_j≤j with J_j→∞. Then for all sufficiently large j, at least one alternative holds:
+  (i) an actual native exact depth-one q in the programmed portfolio satisfies v_p(q−1)<j+J_j; or
+  (ii) max(1,M_j) B_j j² log(2j) ≫_(fixed parameters) p^(J_j/m).
+In the quantitatively useful regime B_j j² log(2j)=o(p^(J_j/m)), alternative (ii) forces the same bound for M_j itself. Every source q in alternative (i) escapes all outgoing normalized coindices k≤K_j, independent of any other factors in its source bank.
+
+Proof. If (i) fails, every ordinary contribution to the coindex sums is zero modulo p^J_j, so the centered repeated-only vector Y_i satisfies Y_i≡Λ D_i mod p^J_j. Each bank's repeated sum of (q−1)/p^j weighted by its actual depth is exactly C B_j L M_j(L). Divide the centered Y_i by the p-unit C B_j to obtain integers
+  Z_i = L_i M_j(L_i) − (L_i−1) M_j(1),
+  Z_i ≡ Λ D_i/(C B_j) mod p^J_j,
+  |Z_i|≪ j M_j.
+In the fixed field Q(v), r D_i is integral as before, with every archimedean conjugate of size at most O(j B_j log(2j)): indeed the factor product(ℓ+1)=B0_j product(1+1/ℓ) is bounded by O(B_j log(2j)) using the standard Mertens prime reciprocal-product bound over ℓ≤1+C K_j=O(j).
+
+The key additional gain is that every D_i is anti-invariant under the field's complex conjugation τ. This follows from f_a+f_−a=1, hence τ(f_a−f_1)=−(f_a−f_1), and τ commutes with all σ_ℓ. For A_i=r(D_1 Z_i−D_i Z_1), also anti-invariant, the local congruences give v_p(A_i)≥J_j. Since p splits completely in this fixed cyclotomic field and τ≠1, the two embeddings corresponding to identity and τ are distinct p-adic places, each giving the same valuation. Thus if A_i≠0, its nonzero integer norm is divisible by p^(2J_j). But its archimedean conjugates have size O(B_j j² log(2j) max(1,M_j)), so
+  |Norm A_i| ≤ (O(B_j j² log(2j) max(1,M_j)))^(2m).
+If alternative (ii) fails with a sufficiently small fixed implicit constant, these inequalities contradict one another, yielding A_i=0 for every i≥2. The D_i are Q-linearly independent, so all Z_i=0. The congruences then require v_p(r D_1)≥J_j−v_p(Λ) (since C B_j is a p-unit and p∤r). We have D_1≠0, also anti-invariant, and its archimedean conjugates are O(B_j j log(2j)), yielding the identical norm contradiction if the implicit constant in (ii) is sufficiently small. This proves the dichotomy. The implicit constant can absorb the fixed valuation of Λ, which is nonzero because base 2 is not a root of unity.
+
+A clean exponential cutoff follows by choosing J_j=j. If M_j≤p^(βj) for every sufficiently large j, where 0≤β<1/m, then for every fixed κ>0 with 2κ+β<1/m the ordinary source alternative holds in every sufficiently late portfolio. Indeed log(B_j max(1,M_j))≤(2κ+β+o(1))j log p. Each ordinary q obtained satisfies
+  j≤v_p(q−1)<2j,
+and its outgoing rank avoids all k≤floor(κj log p). Since q≤2^(C B_j L p^j),
+  loglog q ≤ (1+2κ+o(1))j log p.
+In particular the sources escape every outgoing coindex
+  k ≤ δ loglog q
+for any fixed δ strictly less than (1/m−β)/(2(1+1/m−β)), by choosing κ sufficiently close to (1/m−β)/2. The proportionally growing bound and explicit slope now hold without any restriction on the number of repeated q or their individual depths, only on their aggregate weighted true residual-index mass in the source portfolios. Under a squarefree seed and an outgoing-cover bound k≤δ loglog q on these actual ordinary source ranks, the same exact LTE argument gives infinitely many squarefree complete outgoing rows. The aggregate mass restriction and outgoing-cover bound are independent unproved hypotheses; neither follows from eventual nonsquarefreeness. No unconditional fixed-shift closure is claimed.
