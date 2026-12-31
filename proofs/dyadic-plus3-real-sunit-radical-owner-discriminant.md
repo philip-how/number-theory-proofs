@@ -54,3 +54,7 @@ Thus the full field index follows from (3). Its exponents are:
 For a=1 at p this is 0 (h=1), p (h=2), (ph+3)/2 (odd h≥3), ph/2+2 (even h≥4). In particular an actual exact singleton p² owner gives the new field of degree2p with p-discriminant exponent 2p, p-index exponent p, and no other odd indices beyond the fixed 3 polynomial exponent cancellation. This differs from earlier elliptic division/cubic parity erasure: the owner itself is the radical index and wild local ramification is detected.
 
 No claim that the natural generator is minimum-index or that p is an essential index divisor of the field. No new repeated owner or exclusion of original p² is implied. The classical inputs are elementary Hensel/log isomorphism, cyclotomic different, Eisenstein local basis, tame different and transitive discriminants; the primitive companion S-unit was already published. Numerical implementation may use the displayed formulas without factoring huge radical polynomials.
+
+## Exact computational cross-check
+
+[PARI/GP checker](../checks/dyadic-plus3-real-sunit-radical-owner-discriminant.gp) compared the full number-field discriminant from `nfdisc` with (3) for five cases (n,p,a)=(5,5,1),(5,7,1),(17,5,1),(57,5,1),(57,5,2), including exact owner depths 1, 2 and 3 and a degree-50 field. All five matched in PARI/GP 2.17.
