@@ -59,3 +59,24 @@ Hence p^(−a)f has at least one p-unit coefficient and modulo p its polynomial 
 ## Root and lift count
 
 For f(k)=log(G_n(k)/(−c)) we have v_p(f(k))=v_p(G_n(k)+c) at every k since the argument is always a principal unit. Every algebraic root alpha_i of the monic polynomial W lies in the closed unit disk, as its coefficients are p-integral. Count multiplicity when listing i=1,...,d. For h>a and v_p(W(k))≥h−a, the identity v_p(W(k))=Σ_i v_p(k−alpha_i) forces v_p(k−alpha_i)≥(h−a)/d for some i, including infinite valuation at an exact root. For each fixed i, the set of rational p-adic integers satisfying this ball condition is empty or a single congruence class modulo p^ceil((h−a)/d): any one k_0 in it gives the equivalence by the ultrametric inequality, and differences of rational p-adic integers have integer valuations. Union bound gives the displayed measure. Taking h=V+1 gives a≥1, h>a and d≤V, yielding V/p. Exact roots number at most d by the polynomial factorization. All p-adic measures are over the normalized block coordinate k; no distribution assumption at the actual block k=0 is made.
+
+## Pointwise finite higher-degeneracy prime budget
+
+For each fixed n≥1 and prime p>max(n,3), define the target-independent nonconstant Gauss valuation
+
+    a_n(p)=min_{j≥1} v_p([k^j] L_n).
+
+(The exact k² coefficient shows it is finite.) Put B_n=lcm(1,...,n)^2 H_n^(2), a positive integer less than 2 exp(2 psi(n)). For every exterior p,
+
+    (a_n(p)−2)_+ ≤ v_p(B_n).
+
+Multiplying by log p and summing over all exterior primes (no height cutoff) gives the pointwise budget
+
+    Σ_{p>max(n,3)} (a_n(p)−2)_+ log p
+       ≤ log B_n ≤ 2 psi(n)+log 2.
+
+In particular for every h>2, the log mass of primes with a_n(p)≥h is at most (2 psi(n)+log2)/(h−2), and the number of such primes is at most this quantity divided by log(n+1). This concerns the exact factorial row n, regardless of ordinary target or actual-owner occurrence. For an ordinary target having valuation of the constant term below a_n(p), the Gauss-reduced polynomial is a nonzero constant, and there are no normalized roots. Otherwise its full Gauss valuation is a_n(p), and for sufficiently large p its Weierstrass degree is at most a_n(p), by the preceding coefficient argument. Thus if N_p is the maximum number of exact normalized roots over all ordinary p-unit targets (zero if no target is chosen), then for all sufficiently large n
+
+    Σ_{p>n} (N_p−2)_+ log p ≤ 2 psi(n)+log 2.
+
+This bounds the total excess above quadratic normalized branching over all primes for each fixed row, even highly degenerate ones. It is not a bound on the actual depth of k=0: an actual square owner may have valuation larger than a_n(p), and degree one or two already permits a zero of arbitrarily high p-adic depth at a specified coordinate. The first-block obstruction therefore survives.
