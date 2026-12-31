@@ -67,3 +67,30 @@ q\le T^{(3+\theta)/2-\epsilon}\text{ outside F}.}
 For \(e=2\) and hypothetical eventual squarefreeness of the original fixed shift, F is empty (a square hit would repeat by periodicity). Then almost every actual moving row \(a^n-b^r\) is squarefree through all primes \(\le T^{(3+\theta)/2-\epsilon}\), with every such prime factor an actual W2 prime ordinary to b. At \(\theta=1\) this excludes every square owner up to \(T^{2-\epsilon}\) on density-one grid rows, no matter how numerous the high native primes or how their ranks are distributed.
 
 **Overlap and limits.** The earlier [reciprocal prime-row cutoff](cross-base-reciprocal-prime-row-cutoff.md) uses the same exact quotient-order relation for \(n=1\), yielding a \(T^{3/2-\epsilon}\) factor/square-owner cutoff for that one fixed-n family. The new point here is rank-by-rank cyclotomic capacity with the actual multiplicity of n-contact occurrences \(U/d_q+1\), giving the larger near-quadratic cutoff on a full moving thin grid, as well as the exact native-depth classification under finite original e-depth support. It is independent of the new private-grid rank-summability alternatives. It does not exclude square owners above the cutoff, and because the rows here involve the varying exponent r on b, it does not show the fixed original shift has infinitely many squarefree terms or refute hypothetical eventual goodness.
+
+
+## 4. All-height tame-rank cutoff and private square-owner refinement
+
+The rank proof actually requires **no prime-height ceiling**. The point is that a fixed outside-S prime q can occur for at most one prime parameter r, even at arbitrarily large height: r must equal the exact order of the coset of b in \(\mathbb F_q^\times/\langle a\bmod q\rangle\), which is intrinsic to q. In particular \(q>r>T/2\). For any real \(K\ge1\) and integer \(s\ge1\), the number of actual grid pairs with an outside-S prime of any height having \(d_q\le K\), \(w_q\ge s\), is
+\[
+\boxed{\displaystyle O_a\left(\frac{UK+K^2}{s\log T}\right).}
+\tag{5}
+\]
+Indeed for each exact rank d≤K, the number of such q is \(O_a(d/(s\log T))\) by its full native valuation in \(\Phi_d(a)\) and q>T/2. Each q has just its one possible r, and at most U/d+1 n-hits. Summing gives (5) without counting prime divisors of q−1 or bounding q.
+
+Let \(K=T^{(1+\theta)/2-\epsilon}\) with fixed \(0<\epsilon<(1+\theta)/2\). By (5), almost every actual grid row has **no outside-S prime factor of rank \(d_q\le K\), at any prime height whatsoever**. This is strictly stronger than the polynomial-height cutoff (2), since q must satisfy \(q\equiv1\bmod r d_q\). For every remaining outside prime, put \(g=\gcd(n,d_q)\). The identity \(b^r=a^n\bmod q\) and the exact order-r coset imply
+\[
+ d_{b,q}=\operatorname{ord}_q(b)
+   = r\, d_q/g .
+\]
+To see this, \(r\mid d_{b,q}\) because r divides the order of b's coset, so \(\operatorname{ord}_q(b^r)=d_{b,q}/r\) (r prime); the order of \(a^n\) is \(d_q/g\). Hence
+\[
+ d_{b,q}\ge r d_q/U\gg T^{(3-\theta)/2-\epsilon}.
+\]
+Moreover every congruence relation \(a^i b^j\equiv1\bmod q\) has \(r\mid j\) by the coset order. This is an actual target-order and nonhorizontal-relation restriction on every outside owner in the whole unrestricted height range.
+
+In the strictly thin case \(0<\theta<1\), choose \(0<\epsilon<(1-\theta)/2\). Then \(K>U\) for all sufficiently large T. For a density-one subset of grid rows, every outside-S prime factor now has \(d_q>K>U\). Since its possible prime parameter r is globally unique and its actual n-hits lie in a single class modulo \(d_q\), it is **private across the entire grid**: it cannot divide any other grid row, regardless of its height or valuation.
+
+Under hypothetical eventual squarefreeness of the original \(a^m-b\) (or more generally outside a fixed finite depth-two owner set), all native factors in S outside the indicated finite exceptions have exact valuation one in these grid rows after removing the o(grid) diagonal \(q=r\) of §2. Thus, in the eventual-good case, every prime-square owner on the remaining density-one thin-grid rows is outside S and globally private. In particular the gcd of the integers at any two *distinct remaining grid pairs* is squarefree, even without a prime-height cutoff. In the finite depth-two variant this holds away from the finite exceptional primes. More generally for finite depth-e owner support, every shared prime has depth <e at both remaining rows outside the finite exceptions.
+
+This is a shared-owner exclusion at all heights, not an exclusion of individual private high square owners. It complements the upper-excursion and low-rank exclusions; arbitrary private middle-height square owners remain the obstruction.
