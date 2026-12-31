@@ -59,3 +59,48 @@ These are actual source reconstruction restrictions in the critical square case.
 ## Universal rational reconstruction benchmark
 
 For comparison EVERY unit x modulo p² has a rational representative of height ≤p with numerator and denominator p-units. Apply Minkowski to the index-p² lattice of integer (r,t) with r≡xt modp² to find a nonzero vector with sup norm ≤p (use side p+ε and integrality). Neither coordinate can vanish, and if either is p-divisible both are, so both equal ±p; that exceptional case forces x≡±1 modp. Replace x by its negative if necessary and write x=1+kp modp². If k=0 take 1/1. Otherwise choose the negative least representative t of k^(-1) modp, −p<t<0, and r=t+p; then r−xt≡0 modp², both are p-units and height≤p. Reduce by their gcd and change both signs to make denominator positive. This proves the universal benchmark without any uniformity assumption.
+
+
+## Exact minimum rational reconstruction of the empty-bank +3 square-owner source
+
+31 December 2026. Pointwise exact arithmetic at critical depth two, not a generic square-owner exclusion. The canonical unsquared source at EVERY actual p² contact of 2^n+3 has minimum rational reconstruction height given explicitly by the quadratic owner coordinates. No density, ABC, or ordinariness hypothesis.
+
+Use p>3, d=3 in even parity and d=6 in odd parity, s=√−d. Let g=ρ²/κ generate the oriented prime ideal P_p², where Normρ=κp and κ=1, or κ=2 for odd nonprincipal owner. Normalize ρ∈Z[s] in d=3 by a unit at inert2, and in d=6 as in the published principalization. Then g=U+V s∈Z[s], Norm g=p². At the actual p² contact η=X+s≡0 modP_p², the empty-bank UNSQUARED cofactor source [barη/bar g] is [1/V] modulo P_p² in the quotient by global units. In particular it is a local unit (V≠0 and p∤V). Let
+
+ H_min = min max(|r|,t), over reduced rationals r/t, t>0, r,t p-units, representing this source modulo global units.
+
+Then the EXACT formula is:
+
+ - if d=6, H_min=|V|;
+ - if d=3, H_min=min{|V|, |U+V|, |U−V|}.
+
+Both formulae hold uniformly for all p sufficiently large (indeed the elementary inequalities below hold already for p>3 except an inessential small-prime threshold). In d=3 write ρ=a+b s, so U=a²−3b², V=2ab. In d=6 the generator is ρ² or ρ²/2; V=2ab when the principal ρ=a+bs or the nonprincipal ρ=2a+bs has its corresponding integral coordinates. The formula uses the actual oriented choice, but absolute minima are unchanged by conjugation or unit rotation.
+
+Proof. For every unit ξ write W'=g ξ=U'+V's in integral-basis coordinates, so U',V' are half-integers in d=3 and integers in d=6. Locally U≡−Vs, so V'≡V barξ modulo P_p², by direct multiplication. Thus a rational r/t represents [1/V] exactly when for some ξ,
+                        r V'≡t mod P_p².
+As r,V',t rational and denominator at most 2 in V', this implies integer p² | 2(rV'−t). Conversely equality gives a valid representative, since p∤V' locally by V'≡V barξ. No height assumption yet.
+
+The obvious representative 1/V gives H_min≤|V|≤p/√d, so a minimum can be chosen with |r|,t≤p/√d. Every unit rotation has norm p², hence |V'|≤p/√d. Therefore
+ |2(rV'−t)|≤2(p²/d +p/√d)<p²
+for all sufficiently large p (d≥3). Integer divisibility forces EXACT equality rV'=t. The minimum thus occurs among actual reciprocals of these finitely many unit-rotated coordinates, not arbitrary p-adic rational approximants. Since all rotations have norm p² and nonzero imaginary coefficient (otherwise g ξ rational and its ideal would contain both primes over p), the factorization
+ (2p−|2U'|)(2p+|2U'|)=d (2V')²
+also shows |V'|≫√p uniformly. Thus numerator/denominator maxima of their reciprocals are determined by the denominator for large p.
+
+In d=6 the only units ±1 give coordinates ±V, which are integers, hence min height |V|. In d=3 the six units give ±V and ±(U±V)/2. Since U odd and V even (p odd, normalized g∈Z[s]), U±V are odd. Their reciprocals in lowest terms therefore have numerator ±2 and denominator |U±V|, whereas 1/V has reduced numerator ±1. Taking the minimum proves the claimed formula.
+
+Consequences. The pointwise sqrt p lower bound is exact in mechanism, and the source has a natural upper height ≤p/√d. The rational-representation obstruction in the critical empty-bank case is therefore equivalent to ordinary angular separation of the quadratic owner generator from the finitely many unit directions. This bypasses Pell counting entirely for the empty-bank case. Generic primitive angles have all these coordinates comparable to p; small source heights are confined to narrow true owner angular cones, as in the preceding density-one primitive-angle theorem.
+
+The same equality argument works for a nonempty bank W of norm 2^c B p² whenever its natural rational reciprocal representative bound H_min≤2 sqrt(2^c B)p/√d and all rotated coordinate products stay strictly below the modulus threshold; this is only assured for a sufficiently small corrected bank norm, not arbitrary growing B. No such extension is asserted without checking that numerical margin. Nor does a large real minimum height force an additional repeated prime. The result describes the exact source class of every actual private square owner, not a contradiction to existence.
+
+
+## Universal local algebraic fraction reconstruction at the square level
+
+31 December 2026. Elementary benchmark for the preceding near-optimal source bounds in a fixed imaginary quadratic field.
+
+Let K be a fixed imaginary quadratic field, P a degree-one prime ideal of norm p, and x any unit modulo P². Then there exist α,β∈O_K both local units at P with α/β≡x modP² and complex houses |α|,|β|≤C_K sqrt p, uniformly for all sufficiently large p.
+
+Proof. Choose one integral representative of x and let Λ be the full-rank real four-dimensional lattice of pairs (α,β)∈O_K² with α−xβ≡0 modP². Its determinant is c_K² p², where c_K is covolume of O_K in C (fixed). Let Λ₀=Λ∩(P×P). The map β modP from Λ onto O_K/P is surjective (choose any β and α in the given congruence); its kernel is exactly Λ₀, so det Λ₀=p detΛ=c_K² p³. A nonzero vector of Λ₀ has one nonzero coordinate in P, hence its max complex house is at least sqrt p, because norm of that integral element is a nonzero positive multiple of p.
+
+Take successive minima λ_i for the fixed body of pairs of complex numbers of max house≤1. If λ₁<sqrt p, a shortest vector is outside Λ₀ and both coordinates are local units at P (β nonzero residue forces α≡xβ also nonzero). Otherwise each λ_i≥sqrt p. Minkowski's second theorem bounds ∏_(i=1)^4 λ_i≪_K p², so λ₄≪_K sqrt p. Choose four independent lattice vectors of max house≤C_K sqrt p. Their determinant is O_K(p²), by Hadamard after embedding in R⁴, and they cannot ALL lie in Λ₀, whose independent four-vectors generate a sublattice of covolume at least c_K² p³. Thus one such vector is again outside Λ₀. It supplies the asserted p-unit fraction. Small fixed p can be absorbed by enlarging C_K.
+
+This proves that the algebraic-source reconstruction lower bound sqrt p divided by logarithmic factors on linearly-sized private actual +3 owners is near-optimal against a genuine universal upper bound, not only heuristic volume count. The argument covers any local x and gives no special improvement below sqrt p for actual source classes. It therefore explains why the primitive-angle count, although close to optimal, does not by itself contradict an arbitrary square owner.
