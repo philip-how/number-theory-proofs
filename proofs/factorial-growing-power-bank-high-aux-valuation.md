@@ -1,0 +1,15 @@
+# Small auxiliary prime of large coprime valuation: larger critical-value banks
+
+A refinement of the growing-exponent Kummer Wilson theorem. Fix M,r as before. Let alpha,beta>0, 2alpha+beta<1, H=floor((log X)^alpha), B=floor(beta loglog X), d=product_{ell prime<=B} ell, and take a separate smooth multiplier cutoff R=(loglog X)^C for any fixed C>0. Then X^(1-o(1)) rows n<=X in progression r mod M avoid all
+    n! = A t^m + U/V
+for any rational t, nonzero R-smooth rational A, |U|<=H, 1<=V<=H, and m with a prime factor<=B. If V=1, the range improves to alpha+beta<1. This strengthens the earlier exponents 3alpha+beta<1 and 2alpha+beta<1 when the smooth multiplier cutoff is smaller than the critical-value height.
+
+Proof: choose a prime w>max(B,log(2H),M,2) of order O_M(loglog X) by Bertrand. Choose prime l>max(w+1,R,B,M,2) of order O_M((loglog X)^(max(C,1))) again by Bertrand. Pick k∈[wl+1,(w+1)l] with k≡1−r mod M, possible since l>M. Because w+1<l+1 and k−1<(w+1)l<=l², v_l(D=(k−1)!)=w, and log D is polyloglog X. For each rational critical value c=U/V with V<=H, v_l(c)≥−log H/log l>−w by the choice of w, including c=0. Hence gamma=e/D−c has l-valuation exactly −w even if l divides V. Since w>B is prime and d has only primes<=B, gcd(w,d)=1. Also l>R ensures every R-smooth multiplier remains an l-unit, and l∤2dM. Thus the tame inertia proof from the earlier theorem goes through unchanged: each gamma dth root forces ramification index d because of valuation denominator d, inertia generator is primitive on each gamma and trivial on small-prime radicals. Take K=Q(zeta_{2dM}), f<=2dM, L=K(gamma^(1/d), q^(1/d) for all q<=R). The tame and wild Hecke conductor bound also holds unchanged, and now
+    log product of rational support primes
+       = O(log d + R + logD + H²(logD + logH))
+       = (log X)^(2alpha+o(1)),
+or (log X)^(alpha+o(1)) if V=1. This holds by the elementary product bound (even an O(R logR) small-prime contribution is fine). Consequently log(|disc K| Qmax f^f)<= (log X)^(beta+2alpha+o(1))=o(log X), with integer-case improvement as stated; log|G|<=log f+O((H²+R)log d)=o(log X). Apply the same Thorner–Zaman effective prime count and Wilson congruence. This proof does not require that l avoid critical denominators (unlike val−1 argument), precisely because the factorial valuation was increased to a prime coprime to d.
+
+For monic quadratic images alone, fixed l>M and k∈[l+1,2l] already suffice: all discriminant square classes for G(T)=T²+bT+c have odd l-valuation regardless of b,c, so all monic integer quadratics of coefficient height H=(log X)^alpha with alpha<1/2 are excluded simultaneously on X^(1-o(1)) rows by the elementary quadratic Dirichlet proof (s=O(H²), log Q=O(H² logH)). This last part does not need the growing Kummer extension.
+
+These remain structured power-image exclusions, not an arbitrary square-divisor theorem.
