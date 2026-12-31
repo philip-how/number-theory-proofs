@@ -79,3 +79,79 @@ assert sorted(out)==sorted([(1,2,-1,0,1),(1,2,0,1,-1),(-1,-2,1,0,-1),(-1,-2,0,1,
 If G has its one simple rational root ±1, then b=c∓1 is fixed. No quadratic divisor can coexist by §1. Its remaining sextic therefore is either irreducible or irreducible cubic×cubic. For irreducible sextic, derangement fraction ≥1/6 by Burnside's ordered-pair argument, and exclusive inertia allocates >1/7 of all factorial log mass to the linear factor, impossible because log p=(1/7+o(1))log n!. This still leaves two irreducible cubics. There is a real obstruction to the elementary valuation-capacity method here: c=−1,b=−2 gives
     T⁷−2T²+1=(T−1)(T³+T²−1)(T³+T+1).
 The two irreducible cubics have nonsquare distinct quadratic discriminants −23,−31, hence S3 splitting fields with trivial intersection. Their simultaneous derangement density is 1/9, less than the degree fraction 1/7 of the linear factor. Thus the preceding allocation argument does not close this type. This is a genuine remaining case, not claimed solved. The named fixed-shift radical deficit abc tier would separately exclude actual prime square owners in this near-septic height sector, but is not used for these unconditional factor-type exclusions.
+
+
+# Exact classification of the remaining monic near-septic linear×cubic×cubic factorization
+
+07:50 pass. This completes the coefficient classification in the earlier near-septic factor-type note. For fixed squarefree nonzero c, G=T⁷+bT²−c can factor as one rational linear factor times two monic irreducible cubics ONLY when c=−1,b=−2 or its sign-reflection c=1,b=2. The factorization for c=−1 is
+    T⁷−2T²+1=(T−1)(T³+T²−1)(T³+T+1).
+Together with the independently audited other factor types (subject to their scope), this reduces actual n!+c=p²(p⁵+b), |b|≤n^κ, to those two fixed c,b pairs. Neither pair is claimed pointwise excluded here. For fixed |c|>1 no offset is left.
+
+By replacing T with −T and multiplying the polynomial by −1 if needed, assume the rational root is +1, so b=c−1. Then
+    G/(T−1)=T⁶+T⁵+T⁴+T³+T²+cT+c.
+Suppose the quotient factors
+    (T³+A T²+B T+U)(T³+(1−A)T²+E T+V)
+with integers A,B,E,U,V. We only need monic factorization and do not use cubic irreducibility in the coefficient analysis. Since UV=c is signed squarefree, U,V are nonzero coprime integers. The T coefficient requires B V+E U=UV. Thus U|B,V|E, write B=Uk, E=V(1−k) for integer k.
+
+Set odd integers x=2A−1, y=2k−1, and s=U+V,t=U−V, S=(x²+3)/2. Matching coefficients T⁴,T³,T² respectively gives
+    s+y t=S,
+    (5−xy)s+(y−x)t=4,
+    8(s−x t)+(1−y²)(s²−t²)=16.                       (1)
+For example the T⁴ equation is A(1−A)+Uk+V(1−k)=1, and the T² equation is A V+(1−A)U+UV k(1−k)=1; these transform exactly as stated. Interchanging the two cubic factors sends (x,y,t) to (−x,−y,−t), preserving s, so assume y≥1.
+
+## 1. Solve y=1
+
+Here (1) gives s+t=S and s−x t=2, hence (x+1)t=(x²−1)/2. If x≠−1, then t=(x−1)/2. The middle equation becomes (5−x)S−4t=4, giving
+    x³−5x²+7x−11=0.
+No integer root: the only possible signed divisors of11 are ±1,±11, none vanishes. If x=−1 then S=2, the middle equation gives t=2,s=0, hence U=1,V=−1,c=−1. We have A=0,k=1, B=1,E=0, giving the cubics T³+T+1 and T³+T²−1 as claimed.
+
+## 2. Prove a finite universal bound for y≥3
+
+Eliminate s from the first two equations. Define D=x(y²−1)−4y, which is nonzero for odd x and odd y≥3: D=0 would give x=4y/(y²−1); at y=3 this is 3/2, and for y≥5 it is strictly between0 and1. Then
+    t=[4−(5−xy) S]/D,
+    s=[S(y−x)−4y]/D.
+We first show |x|≤99. Suppose X=|x|≥100. Since y≥3,
+    (7/8)X y² < |D| < (21/20)X y²
+(the lower follows from 1−1/9−4/300>7/8, the upper from 1+4/300<21/20).
+Also S=(X²+3)/2≥5000. The t numerator magnitude lies between 0.98 S X y and 1.02 S X y by the triangle inequality, so
+    0.9 S/y ≤ |t| ≤ 1.2 S/y.
+The displayed formulas give
+    |s|/|t| ≤ [(1+4/S)/X+1/y]/0.98 < 1/2.
+Consequently the left side of the last equation in (1) is at least
+    −8(X+1/2)|t|+(y²−1)(t²−s²)
+    ≥−3.2(X+1/2)S+0.54 S².
+This exceeds16 when X≥100, since S≥50X. Contradiction.
+
+It remains |x|≤99. If y≥10, then |D|≥|x|y²(1−1/100−4/10)≥(1/2)|x|y², and the t numerator is bounded above by 2S|x|y. Thus |t|≤4S/y. The integer t is nonzero for y≥3: if U=V, coprimality forces U=V=±1; s=S>0 then s=S=2,x²=1, and the last equation in (1) gives y²=1, contradiction. Therefore y≤4S for y≥10, and universally y≤max(9,4S)≤19608. This universal finite bound is independent of c.
+
+## 3. Exact finite integer checker
+
+The remaining odd integer pairs −99≤x≤99, 3≤y≤max(9,4S) give no solution. The following pure integer checker uses the exact rational formulas for s,t and all divisibility/parity conditions needed for U,V; it even tests a larger set without requiring coprimality or squarefree UV. It returns no candidates (independently mirrored in JavaScript BigInt during this pass).
+
+```python
+out=[]
+for x in range(-99,100,2):
+    S=(x*x+3)//2
+    for y in range(3,max(9,4*S)+1,2):
+        D=x*(y*y-1)-4*y
+        assert D!=0
+        N=4-(5-x*y)*S
+        if N%D: continue
+        t=N//D
+        s=S-y*t
+        if (s+t)%2: continue
+        U=(s+t)//2; V=(s-t)//2
+        if U==0 or V==0: continue
+        if 8*(s-x*t)+(1-y*y)*(s*s-t*t)!=16: continue
+        out.append((x,y,U,V))
+assert out==[]
+```
+
+Thus y=1's unique solution after symmetry is the only one. Reversing the sign reflection if the original root was −1 sends c→−c and b→−b, yielding the second pair c=1,b=2. Both cubics of the displayed surviving c=−1 factorization are irreducible by the rational root test and have S3 splitting fields with distinct sign discriminants −23,−31; this explains why the earlier valuation-capacity approach did not exclude the actual rows.
+
+## Actual-owner consequences
+
+Combine the complete factor-type classification with the previously pinned uniform moving-offset derangement exclusion. For any fixed squarefree c with |c|>1, all sufficiently large n have no actual exterior owner p² with cofactor p⁵+b, |b|≤n^κ. For c=±1, only the single offset b=2c survives the algebraic method. A separate simultaneous Wilson-offset derangement argument for a finite fixed polynomial menu supplies ≫X/log X rows clearing that single remaining profile, and hence the entire growing b sector, but not all rows. Neither statement addresses arbitrary square-owner cofactors.
+
+
+The [simultaneous Wilson menu theorem](factorial-finite-polynomial-menu-wilson-tame-derangement.md) moreover excludes both residual fixed offsets on ≫X/log X common rows in every arithmetic progression, while all other offsets satisfying this theorem are excluded pointwise. This does not settle the two residual profiles pointwise.
