@@ -154,6 +154,48 @@ Legendre valuations satisfy \(v_q(n!)\ge\lfloor n/x\rfloor v_q(x!)\), by the ter
 \]
 The same proof applies to the opposite digit \(D^-\), giving the corresponding lower bound for the distance from the maximal small-base digit mass. Taking \(B\) larger as needed, for any fixed \(\varepsilon>0\) both small-prime contributions are at least \(n^{1-\varepsilon}\) for every sufficiently large row. This rules out an actual owner profile having negligible canonical digit mass at all small primes of polylogarithmic size, not just a low total carry. As usual \(B\) is fixed once the desired exponent is fixed.
 
+## 8. Weighted-multiplicity strengthening of digit-window support
+
+The following strengthens the small-base count to an actual Legendre-weighted multiplicity statement. It uses the preceding digit-fiber lemma, and is not a generic owner exclusion.
+
+Let 0≤θ<1 be fixed. Choose fixed ε with 0<ε<1−θ, put α=(1+θ)/(2−ε)<1, and fix B>1/(1−α). Let p be any odd prime tending to infinity; I any interval of canonical wild or tame digits of integer width W≤p^θ, allowed to vary with p. Define L=(log p)^B. For real y let s(y) count primes q≤y whose digit lies in I. The fiber lemma gives, for every y<p and integer k≥1 with y^k<p²,
+  s(y) ≤ k [p min(p,kW+1)]^{1/k},
+using distinct products of exactly k primes, each <p², and the two coordinate fibers of sizes p−1 and p respectively. If s<k this bound still holds. The same bound is valid for cyclic intervals by addition of interval lifts.
+
+For every L≤y≤p^ε choose k=floor((2 log p−1)/log y). Then k≥1 and y^k≤p²/e<p². Crucially, the exact floor gives
+  k ≥ (2 log p−1−log y)/log y,
+  log p/k ≤ log y/(2−ε−1/log p).
+There is no assumption k tends to infinity; the denominator is positive uniformly for large p. Since W≤p^θ, (kW+1)^{1/k}≤(k+1)^{1/k} p^{θ/k}≤2p^{θ/k}. Consequently
+  s(y) ≤ 2k p^{(1+θ)/k}
+       ≤ C(log p) y^{(1+θ)/(2−ε−1/log p)}.
+Choose fixed α' with α<α'<1−1/B (possible by B assumption). For p sufficiently large the exponent is ≤α'. Since y≥L, log p≤y^{1/B}. Thus for ζ=1−α'−1/B>0,
+   s(y) ≪ y^{1−ζ}, uniformly L≤y≤p^ε and uniformly over all digit interval positions.
+No Burgess bound or character sums over primes used.
+
+For an actual factorial row n<p set U=min(n,p^ε). Whenever U≥L, summation by parts gives
+  Σ_{L<q≤U, digit(q)∈I} 1/q
+     = s(U)/U−s(L)/L+∫_L^U s(t)t^{-2}dt
+     ≪ U^{−ζ}+L^{−ζ}/ζ = o(1).
+Mertens prime reciprocal asymptotic Σ_{q≤x}1/q=loglog x+B_1+o(1) at both endpoints then gives
+  Σ_{L<q≤U, digit(q)∉I}1/q
+     = loglog U−loglog L+o(1),
+uniformly in intervals as L→∞. Legendre valuations v_q(n!)≥floor(n/q)≥n/q−1 and π(U)≤π(n)=O(n/log n) imply the main weighted statement
+  Σ_{q≤n, digit(q)∉I}v_q(n!)
+       ≥ n(loglog U−loglog L−o(1)).
+The total multiplicity satisfies
+  n Σ_{q≤n}1/q−π(n) ≤ Ω(n!) ≤ n Σ_{q≤n}1/(q−1),
+hence Ω(n!)=n loglog n+O(n) (the difference of the prime reciprocal sums converges absolutely).
+
+### Polynomial height consequence
+For any fixed A≥1,C>0 and n<p≤Cn^A, log p=Θ_A(log n), L=(log p)^B ≪ (log n)^B, U≥n^ε while U≤n. Thus U≥L eventually, loglog U=loglog n+O_ε(1), loglog L=logloglog n+O_{A,B}(1). Uniformly over every narrow digit interval I,
+  Σ_{q≤n, digit(q)∈I}v_q(n!) ≤ n logloglog n+O_{A,B,ε}(n),
+or equivalently the outside interval prime multiplicity is a 1−o(1) fraction of all Ω(n!), including the wild-zero profile I={0}. This holds even for A≥2, outside the cubefree Burgess polynomial cutoff, and makes no deletion of exceptional primes.
+
+### Stretched exponential consequence, no floor caveat
+Fix 0<γ<(1−θ)/2. Choose ε>0 sufficiently small that α=(1+θ)/(2−ε) satisfies γ<1−α. Then choose 1/(1−α)<B<1/γ. For every exterior prime n<p≤exp(n^γ), L≤n^{γ B}=o(n). If p^ε≥n then U=n, so loglog U−loglog L≥−log(γ B)>0; the weighted outside bound is ≥(−log(γ B)−o(1))n. If p^ε<n, then p<n^{1/ε}, so the polynomial consequence applies uniformly with fixed A=1/ε, and outside mass is even (1−o(1))Ω(n!). Thus for all such p, uniformly including bounded height ratios log p/log n, at least c n of true factorial prime multiplicity lies outside any allowed digit interval for some fixed c>0. No additional β or Burgess restriction. This strengthens the previous small-base count conclusion to a weighted multiplicity statement over the full factorial. It says nothing about arbitrary repeated owners with spread digit profiles, and not about fixed-shift infinitude.
+
+Check: floor k was bounded exactly; in particular this proof does not replace k by an unqualified asymptotic when log y/log p is bounded. All constants depend only on θ, ε, B, and fixed height parameters, not on p,n or window position. Classical prime reciprocal asymptotic and PNT only analytic inputs.
+
 ## Scope
 
 Equations (5), (6), (7)–(11) are genuine consequences for the physical labels and prime factors of the exact factorial. They are also valid as digit-distribution statements for other exterior primes whether or not an actual owner exists; actual repeated divisibility enters by making the carries integers, and by forcing the neutral complement in the matched divisor bank. They exclude low/high carry and concentrated digit profiles pointwise, including a separate all-height small-base result, but do not exclude the ordinary actual owner whose constituent digit cloud and carries are well spread. No conclusion is drawn about the infinitude of wholly squarefree fixed-shift factorial values.
