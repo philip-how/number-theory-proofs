@@ -159,3 +159,45 @@ X^{2dC_0+o(1)}\min(1+H+X^{1/\ell},\ 1+X^\gamma/\log X).
 This variant improves multiplicity for \(\gamma>1/\ell\) and small scale-core heights, without smoothness. It does not require \(p_i=p_j\).
 
 All results concern actual individual square owners once a cofactor presentation of the specified type exists; the canonical residual D and scale class are not arbitrary chosen independently of the witness. No claim such a presentation or small residual core is forced for unrestricted cofactors.
+
+
+## Actual owner offsets: fixed missing primes and moving squareclass conductors
+
+For two shared-D,x rows \(n_i<n_j\), equality of \(x^\ell-D=(m^{\ell-1}/w^\ell)n!\) and \(D w^\ell=m^{\ell-1}E\) gives
+\[
+\frac{n_j!}{n_i!}=\frac{E_j}{E_i},\qquad E_i=c-p_i^2 b_i\ne0.
+\]
+Suppose for every admissible b there is a prime \(q\le B(X)\), \(q\nmid 2c\), such that \(q\nmid c-p^2b\) for all integer p (or only for the actual p of the witness). Then \(n_j-n_i\ge q\) is impossible: an interval of q consecutive integers contains a multiple of q, forcing \(q\mid E_j\). Hence each shared-D,x cluster has diameter \(<B(X)\) and multiplicity \(O(1+B(X))\). The dyadic row bound is therefore \(X^{2(\ell-1)C_0+o(1)}\min(1+B(X),1+X^\gamma/\log X)\).
+
+In particular b can vary throughout any fixed finite menu of rational squareclasses not equal to the rational class of c, with b=0 also allowed. Indeed, write each nonzero b as a fixed signed squarefree integer \(b_0\) times an integer square. For each menu member \([b_0]\ne[c]\), \(c b_0\) is not a rational square. By nontrivial quadratic Dirichlet character and the prime number theorem in fixed residue classes, choose one fixed odd prime \(q\nmid c b_0\) with \((cb_0/q)=-1\). For any integer b in this class, if q divides b, E is a q-unit immediately; otherwise \(b/b_0\) is a q-unit square, so \(c/b\) is a quadratic nonresidue modulo q and consequently E is a unit for every p. For b=0 use any fixed q not dividing 2c. Taking maximum over the finite menu supplies bounded B. Thus the \(\gamma\) multiplicity penalty disappears even for completely unrestricted moving a,p and exponential-size moving b in such a squareclass menu. For example, for c=1 and offsets b=-t², t any integer, use q=3 for every t; each repeated-core cluster spans at most 2 indices, irrespective of a. This applies to actual cofactors \(aY^\ell-t²\) under the same small residual D and coefficient log-height constraints, with density zero for \(C_0<1/(2(\ell-1))\).
+
+This condition is independent of the smooth-scale improvement above, not implied by it. It does not handle offsets in [c] or general offsets with arbitrary least missing prime; nor does it force small D or an odd-power cofactor shape for arbitrary actual primes.
+
+
+### Quantitative moving nonsquare offset classes
+
+Let \(\chi\) be the primitive real quadratic character of the nontrivial rational squareclass of \(cb\), with positive conductor norm \(Q=|\operatorname{disc}\mathbf Q(\sqrt{cb})|\). For every fixed \(\epsilon>0\), there exists a prime \(q\nmid2c\) with
+\[
+ \chi(q)=-1,\qquad q\ll_{c,\epsilon}Q^{1/(4\sqrt e)+\epsilon}.
+\tag{1}
+\]
+Here \(e=\exp(1)\). The standard Burgess–Vinogradov least-nonresidue bound is adapted below to remove finitely many excluded primes, rather than incorrectly assuming its smallest nonresidue avoids \(2c\).
+
+For large Q choose \(a>1/4\) and \(z< a\) with \(z<1/(4\sqrt e)+\epsilon\) and \(a/z<\sqrt e\); if epsilon is large, reduce it first. Set \(L=Q^a,T=Q^z,R=\operatorname{rad}(2cQ)\), and \(f=\varphi(R)/R\gg_c1/\log\log Q\). Suppose no q as in (1) up to T. Every T-smooth integer coprime to R then has character 1. By inclusion-exclusion the number of integers \(\le L\) coprime to R is \(fL+O(2^{\omega(R)})=(1+o(1))fL\); the error is \(Q^{o(1)}\). Since \(L<T^2\), each non-T-smooth integer has exactly one prime factor \(r>T\), of multiplicity one, and is \(r m\), \(m\le L/r\).
+
+Choose a small fixed \(\eta>0\) so \(a-\eta>z\). For \(T<r\le L/Q^\eta\), inclusion-exclusion on m shows that the number of these coprime products is at most
+\[
+ fL\sum_{T<r\le L/Q^\eta}\frac1r+O(Q^{o(1)}L/Q^\eta)
+ =fL\left(\log\frac{a-\eta}{z}+o(1)\right).
+\]
+For \(r>L/Q^\eta\), swap order and sum over \(m\le Q^\eta\) coprime to R. Uniform PNT at \(L/m\ge Q^{a-\eta}\) bounds the number by
+\[
+ \frac{(1+o(1))L}{(a-\eta)\log Q}
+          \sum_{\substack{m\le Q^\eta\\(m,R)=1}}\frac1m
+ = fL\left(\frac{\eta}{a-\eta}+o(1)\right).
+\]
+The equality of the harmonic sum to \(f(\eta\log Q+O(\log\log Q))+o(1)\) follows from divisor inclusion-exclusion using harmonic numbers: the main term is \(f(\log Q^\eta+\gamma_E+\sum_{r|R}\log r/(r-1))\), the total remainder \(O(2^{\omega(R)}\log(2R)/Q^\eta)\). The prime sum is \(O(\log\log Q)\), by splitting at \((\log Q)^2\) and using the fixed Mertens prime sum below, and \(\log R=O_c(\log Q)\) above. All errors after dividing by f are \(o(1)\). Taking \(\eta\) sufficiently small makes the total nonsmooth proportion strictly less than \(1/2\), because its limit as \(\eta\to0\) is \(\log(a/z)<1/2\).
+
+Thus \(\sum_{m\le L,(m,R)=1}\chi(m)\gg_{c,a,z} fL\). But \(\chi(m)=0\) automatically on primes dividing Q; remove the additional fixed prime factors of 2c by Möbius inclusion-exclusion. For the resulting finitely many intervals of length \(L/k\) the classical Burgess bound for primitive characters is \(O((L/k)^{1-1/r}Q^{(r+1)/(4r^2)+o(1)})\), with fixed large r chosen so \(a>(r+1)/(4r)\), giving \(O(LQ^{-\delta})\). If Q contains the non-cubefree factor 8, separate the factor modulo 8 and split into residue classes mod 8; the odd conductor is squarefree and each class is a consecutive interval after multiplication by 8's inverse modulo the odd conductor, so the same bound applies uniformly. This contradicts \(f\gg1/\log\log Q\). For bounded Q, finitely many fixed characters are handled by their first nonresidue prime outside 2c. This proves (1). Primary source for the Burgess bound: D. A. Burgess, On character sums and L-series II (1963); same Burgess–Vinogradov argument as the quadratic moving-cofactor screen, here with finite exclusions.
+
+If \(Q\le H_2(X)\), all nontrivial offset classes therefore supply \(B(X)\ll_{c,\epsilon} H_2(X)^{1/(4\sqrt e)+\epsilon}\) in the preceding theorem. In particular \(Q\le X^A\) gives a dyadic count \(X^{2(\ell-1)C_0+\min(\gamma,A/(4\sqrt e))+o(1)}\): precisely, each positive fixed increment of the exponent is valid by choosing the least-nonresidue epsilon small enough. Offsets b=0 can be included and alone have multiplicity one because E=c is constant, while b with \(cb\) a rational square remains outside this quantitative bound. This is a moving offset-squareclass conductor condition, with no need for bounded total b height beyond the prior \(O(X^\gamma)\) log-height hypothesis.
