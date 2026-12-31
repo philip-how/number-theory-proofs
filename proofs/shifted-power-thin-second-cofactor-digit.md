@@ -84,3 +84,46 @@ The lower bound |t|≫B^{1/(j+1)} from h≠0 makes the right side ≫B^{e−H j/
 
 ## Scope and direct factor corollary
 For fixed j ordinary squarefree companion primes q_i close to fixed rational multiples r_i p of an actual square-owner prime p, write q_i=r_i p+d_i with max|d_i|≤C p^(1/2−η) and s=(∏r_i)Σ d_i/r_i. Then J=(∏r_i)p^j+s p^(j−1)+O(p^(j−1−2η)). Its first displacement and bounded denominator are literal because p,q_i integral and r_i fixed. The corollary only applies if the weighted displacement satisfies the theorem's bound |s|≤C p^(θ_M−ε), and ε≤2η for the remainder. For e=2 the largest M is 0 and θ_M=2/(j+3), recovering the previous new square-owner cluster exclusion. For higher removed depths e, larger M can be used in this theorem. A genuine singleton of square depth two with arbitrary ordinary cofactor need not have such clustered factors; no generic owner exclusion or fixed-shift squarefree-infinitude theorem follows.
+
+
+---
+
+## Square-owner quadratic-cofactor digit improvement to 3/7
+
+This specifically strengthens the actual square-depth case e=2, cofactor degree j=2, where the general Padé family has only M=0 and threshold 2/5.
+
+## Theorem
+Fix A≥2, signed integer c≠0, positive rational r, positive integer D, fixed C>0 and 0<ε<3/7. For all sufficiently large n, no actual square divisor B²|A^n+c with J=(A^n+c)/B² satisfies
+|s|≤C B^(3/7−ε),      |J−r B²−s B|≤C B^(1−ε),
+where s rational of denominator dividing D. Equivalently no such actual B in the owner-center window |B+s/(4r)−(A^n/r)^(1/4)|≤C B^(−ε) under the digit-size/denominator condition. The root completion uses classical Ridout and is generally ineffective. No assumption on primality of B or squarefreeness of J.
+
+## Root completion and discriminant
+On counterexamples B→∞, B≍P=(A^n/r)^(1/4). Put t=s/(4r), fixed bounded rational denominator. Since |t|≪B^(3/7−ε)=o(B^(1/2)), the binomial completion gives |B+t−P|≪B^(−ε)+t²/B=O(B^(−ε)) (because -1+6/7-2ε<−ε). Classical fixed-target Ridout after normalization by A^floor(n/4), or rational spacing, forces B+t=P exactly for large n, as proved in previous owner-window notes.
+
+Choose fixed positive integer L clearing all coefficients of G_t(Z)=L[r(Z+t)^4+c] for allowed t. Put β=Lr>0, b=4β t³, d=β t⁴+Lc, both integers. Modulo B², G_t(B)=L(A^n+c) gives bB+d divisible by B². Write
+h=(b B+d)/B²∈Z.
+If t bounded along a subsequence, finite possibilities: t=0 gives d=Lc≠0, otherwise b≠0 and fixed bB+d has magnitude between0 and B² for large B. Thus assume |t|→∞. Since t=o(B), d/(bB)=O(t/B)→0, so h≈b/B≠0 and |h|≫1 (integer), and h=O(|t|³/B).
+
+The signed discriminant
+S=2hB−b = b+2d/B
+is integer, has same sign as b for large B, and S²=b²+4h d. Moreover hd/b²=O(t/B)→0. The signed Taylor square root expansion gives
+S=b+2h d/b−2h²d²/b³+O(|h|³|d|³/|b|⁵).
+All estimates use absolute magnitudes for signed t,h,b. Compute first two corrections:
+2h d/b = (h/2)t + O(|h|/|t|³) = (h/2)t + O(1/B),
+2h²d²/b³ = γ h²/t + O(h²/|t|⁵) = γ h²/t + O(|t|/B²),
+where γ=1/(32β)>0. The Taylor error is O(|h|³/|t|³)=O(|t|⁶/B³). Thus
+S=b+(h/2)t−γ h²/t+O(1/B+|t|/B²+|t|⁶/B³).             (1)
+
+The leading rational expression on the right has denominator O(|t|) uniformly: t has fixed denominator dividing an integer, h,b integers and γ fixed rational, while 1/t's denominator divides the absolute numerator of reduced t. Hence a nonzero difference from integer S is ≫1/|t|. Multiplying the error in (1) by |t| gives O(|t|/B+t²/B²+|t|⁷/B³)=o(1) under |t|≤C' B^(3/7−ε). Therefore equality is forced:
+S=b+(h/2)t−γ h²/t.
+
+Square this and compare to b²+4h d. Since b=4βt³ and γ=1/(32β), the cross term bht=4β h t⁴ matches the main part of 4h d; the term −2bγh²/t cancels h²t²/4. The remaining identity is
+−γ h³+γ² h⁴/t²=4h Lc,
+or since h≠0,
+−γ h²+γ² h³/t²=4Lc.
+Here h/t²=O(t/B)→0, so left magnitude ≍ h². Consequently h is bounded. Pass to a subsequence with fixed nonzero integer h. Taking |t|→∞ now forces −γ h²=4Lc, but then the exact equation would give γ² h³/t²=0, impossible. This final contradiction proves the theorem.
+
+## True singleton geometry
+For actual p²T=A^n+c with exactly two distinct ordinary companion primes T=q_1q_2, fix positive rational multipliers r_i and write q_i=r_i p+d_i. If max|d_i|≤C p^{1/2−η}, then
+T=r_1r_2 p²+(r_1 d_2+r_2 d_1)p+d_1d_2,
+with remaining error O(p^{1−2η}). The second digit has fixed bounded denominator (r_i fixed, all primes integral). If its magnitude ≤C p^{3/7−η'} for any fixed η'>0, theorem applies with ε below min(η',2η,3/7). Thus this balanced two-companion cluster profile is excluded even with displacement exponent 3/7, stronger than the preceding 2/5 theorem. This does not require generic singleton cofactors to exhibit such clustering and does not close Erdős #1102.
