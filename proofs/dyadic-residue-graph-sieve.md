@@ -71,3 +71,15 @@ For any fixed finite prime cutoff Y containing the bank, the graph proof gives a
 For prime rows r≤X, the finite prime-unit measure is the limit by PNT in fixed reduced progressions, uniformly in all phases. Above Y and for p≤X^(1/4), ordinary periods are ≤X^(1/2); Brun–Titchmarsh bounds the loss from reduced residue classes by O(X/log X) times the summable prime-unit tail. A nonreduced class can meet only primes dividing its modulus, hence none of the retained r>X^(1/4). For p>X^(1/4) and L_p=p d_p≤2X, the count of periods is O(π(O(X/log X)))=o(π(X)); counting all integer rows costs at most X times the reciprocal-period tail at X^(1/4), plus the number of such primes, both o(π(X)). For L_p>2X, at most one hit per prime across opposite signs, including nonreduced rows. Thus for K=κX this last cost is at most (κ+o(1))π(X), and for K=o(X) it is negligible. The same estimate after individual finite sieves establishes the pooled sign inequality. The finitely known nonordinary events have already been screened in the bank.
 
 The use of order tails and finite graph bounds does not control unknown Wieferich square contacts or ordinary high-period first hits above the stated scale. No fixed-shift squarefree-infinitude theorem follows.
+
+## 6. Fixed-target Chebotarev improvement
+
+For fixed positive odd c>1 which is neither a square nor a cube, the already established finite Chebotarev support bound in [Section 8 of the earlier note](dyadic-prime-row-universal-joint-avoidance.md#8-fixed-target-improvement-by-a-finite-chebotarev-support-obstruction) bounds the relative upper prime density of possible ordinary tame-contact primes by 2/3 for either sign and 7/9 for their union. These constants apply to true square contacts since every square contact is tame. The fixed finite graph bounds above are unchanged. In the transfer, only primes with possible tame contacts can incur the high-period one-hit cost. Therefore at cutoff K=κN log N, the resulting integer lower margins are
+
+* either sign: 0.68625−(2/3)κ;
+* both signs jointly: 0.49013−(7/9)κ;
+* sum of the individual good-row proportions: 2·0.68625−(7/9)κ.
+
+For example, κ=1.02 individually leaves margin 0.00625, κ=0.63 jointly leaves 0.00013, and κ=1.76 pooled leaves a positive margin greater than 0.00361, hence at least one fixed sign has positive upper good-row proportion.
+
+For prime exponents r≤X, with K=κX, the identical restriction on the high-period cost yields individual 0.28327−(2/3)κ, joint 0.20779−(7/9)κ, and pooled 2·0.28327−(7/9)κ. At κ=0.42, 0.26, 0.72 respectively these margins are positive. The remaining unknown Wieferich primes and ordinary owners above the cutoff are not screened. This improves explicit cutoffs only, not full squarefree infinitude.
