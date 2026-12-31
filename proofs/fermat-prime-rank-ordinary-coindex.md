@@ -168,3 +168,31 @@ Since k→∞ and Z has the indicated sign, its absolute value is at least C=bin
 since q~kX/R and r−1−j=t. Along any subsequence with bounded critical-scale ratio, that ratio actually tends to the displayed constant. This explains the r=7 depth-two critical constant √(√80)/2 after the k-to-q scaling, and applies uniformly to any sequence of actual contacts in fixed parameters.
 
 In particular the sum of exponents j(1+1/(r−j−1)) for any fixed profile of such high-residue primes must be strictly less than r−1 if that profile contains a repeated prime. If equality held, multiplying the asymptotic liminf constants to the appropriate depths would give a limiting product constant >1 (binom(r−2,j−1)>1 for 2<=j<=r−2), contradicting T<X^(r−1). For an aligned singleton owner this strengthens h<=(r−h−1)^2 to the strict inequality h<(r−h−1)^2 for all sufficiently high colors at any fixed r,h. This is an actual divisibility constraint on the critical residue class, and does not assume any ordinary companion existence.
+
+
+## Eliminating the critical branch via Ridout (latest stronger asymptotic)
+
+For fixed odd prime r and fixed R=2^B, depth j<r−1, set t=r−j−1. The preceding signed congruence gives |Z|=C+m k with C=binom(r−2,j−1)R^(r−1) and m>=0 once k>C. Either m=0 (the critical branch) or |Z|>=k, which implies k^(t−1)>>X. We now show the critical branch cannot occur infinitely often for t>=2. Thus for all sufficiently high colors, actual high-residue q with q^j|T and t>=2 satisfy
+
+ q >> X^(1+1/(t−1)) = X^(1+1/(r−j−2)).
+
+Proof of critical-branch exclusion. Suppose m=0 along s→∞. Since the sign of Z is (−1)^(j−1), its exact equality gives
+
+ C q = F_(j−1)(k) − F_(j−2)(k)/q + F_(j−3)(k)/q² − ...
+
+(with terms of negative indices omitted). Write A=R^j/C, a positive rational constant. We already know q=1+kX/R and k^t comparable to X. For t>=2, F_(j−1) has leading two terms R^(j−1)k^(t+1) + j R^j k^t, with remaining O(k^(t−1)); all preceding divided terms total O(k), because F_(j−1−i)/q^i=O(k^(t+1−it)). Hence
+
+ X=A k^t + A j R k^(t−1)+O(k^(t−2)),
+ k=A^(−1/t) X^(1/t) − jR/t + O(X^(−1/t)).
+
+Along a subsequence write a=t u+v, with fixed 0<=v<t and u→∞. Since X=2^a, the rational numbers (t k+jR)/2^u approximate α=t A^(−1/t) 2^(v/t) with error O(2^(−2u)). If α irrational, Ridout's theorem on rational approximation with denominators supported on a fixed finite set of primes excludes infinitely many such approximations. On reduction the denominators are still powers of two; they must tend to infinity, and the bound O(2^(−2u)) is stronger than their inverse 3/2 power. Reference D. Ridout, Rational approximations to algebraic numbers, Mathematika 4 (1957), 125–131, DOI https://doi.org/10.1112/S0025579300001182; explicit S-unit denominator consequence in Michel Waldschmidt, https://webusers.imj-prg.fr/~michel.waldschmidt/articles/pdf/AWSLecture2.pdf , Theorem 2.37. If α rational, the integer t k+jR differs from α2^u by O(2^(−u)); a nonzero difference would have absolute value at least the reciprocal of α's fixed denominator. Therefore equality holds for all sufficiently large members of the subsequence. This gives exactly X=A(k+jR/t)^t.
+
+The rational case contradicts the next coefficient. For t>=3, expanding the critical equality one order further gives coefficient of k^(t−2) in X equal to A binom(j+1,j−1)R² = A j(j+1) R²/2, since the divided terms contribute only O(1) to X, lower than k^(t−2). The exact expression A(k+jR/t)^t instead gives coefficient A j²(t−1)R²/(2t), smaller by A R²(j+j²/t)/2>0. For t=2 and j>=2, the leading divided term contributes constant −1 to X: F_(j−2)/q ~R^(j−1)k/A, so −R/(C k) times this is −1. The other divided terms are o(1) after solving for X. Here A=2/(j(j+1) R²), so the actual constant coefficient is A j(j+1)R²/2−1=0, while the exact proposed expression gives A (jR/2)²=j/(2(j+1))>0. For j=1 there is no divided term and actual constant A R² differs from A R²/4 (this case t=2 is not an odd-prime rank anyway). Thus no critical branch persists for t>=2.
+
+The t=1 case can also be treated directly. The noncritical branch is impossible since it would require k^0>>X. If j=1, then r=3, critical equation is R² q=k²+R k+R², whence X=k/R+1 and q=T; this is the genuine possible ordinary-prime row, not a repeated owner. Otherwise r odd prime implies odd j>=3, r=j+2. In the critical equality above, q~(A/R)k², and the first divided term is R^(j−1)k/A+O(1), the second O(1), and all others O(1/k). Therefore X=A k+B_0+O(1/k), with B_0=A jR−1 and A=1/(jR). Rationality forces X=A k+B_0 exactly eventually (fixed denominator). Then q=1+(A/R)k²+(B_0/R)k. Compare constant coefficients in the critical equality C q:
+
+- F_(j−1) contributes binom(j+1,j−1) R^(j+1).
+- F_(j−2)/q has constant (j−1)R^j/A−R^(j−1)B_0/A². This is ordinary polynomial long division of the degree-three numerator and degree-two denominator; its leading term was R^(j−1)k/A.
+- F_(j−3)/q² contributes R^(j−1)/A², and all remaining terms tend to zero.
+
+Dividing these constants by R^(j−1), the left side is C/R^(j−1)=j R², while the right side is j(j+1)R²/2−(j−1)R/A+(B_0+1)/A² = j(j+1)R²/2 + jR², since B_0+1=A jR and 1/A=jR. Contradiction. Thus for r>=5 no actual high-residue contact of depth j=r−2 occurs at sufficiently high s. All inequalities remain scope-restricted to fixed r,B and the high 2-adic residue class; still no general singleton exclusion.
