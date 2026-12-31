@@ -178,3 +178,47 @@ It remains to see that the factor (U_m/r) is independently equidistributed. Gran
 Finally, fix a finite palette of distinct odd lower ranks m_1,...,m_k satisfying C min_i m_i > max_i m_i (in particular any comparable ranks, or a sufficiently high fixed color for any chosen palette). Their primitive parity kernels D_(m_i) are all nontrivial by the same Granville theorem and pairwise coprime because a prime cannot have two different exact native orders C m_i. Every prime in them exceeds max_i m_i, whereas the common small modulus L=lcm L_i has prime factors <=max_i m_i. Thus all D_(m_i) are pairwise coprime and coprime to L. The nonprincipal characters (r/D_(m_i)) are independent by CRT, and PNT in the fixed joint progressions gives every tuple of signs of the k actual own-quotient aggregates relative density exactly 2^(-k), even in every reduced L residue class. For instance density 2^(-k) negative on every one of the rows d_i=m_i r. If the even-repeated-depth profile holds on all these rows, we force k distinct actual ordinary nonresidue-quotient companions, distinct because of the different exact native orders C m_i r.
 
 The density assertion concerns the unconditional SIGN of each actual aggregate. It does not assert that the even-repeat profile holds on a positive fraction, or that every negative row has an ordinary prime without that explicit profile hypothesis. No squarefree-infinitude or arbitrary singleton owner exclusion follows.
+
+
+## Stable actual native-descendant sign transfer (no external coindex hypothesis)
+
+Keep s>=2, C=2^(s+1), X=2^(2^s). For any odd d define the finite order modulus
+
+   L(d)=lcm_{ell|d prime, E|d} ord_(ell^(v_ell(T_E)+1))(X),
+
+with L(1)=1. (Unlike a modulus augmented to a full Euler totient, these are exact multiplicative orders.) Suppose the rank satisfies the closure condition L(d)|C d. Let q be ANY actual native prime of T_d, so ord_q(2)=C d and q>Cd. For every integer j>=1 the following exact aggregate sign transfer holds:
+
+   product_{q'|U_(d q^j), h_q' odd} (H_q'/q')
+      = ( [product_{E|d,E<d} U_E] / q)
+      = ((B_d/T_d)/q).                              (C)
+
+Moreover the new rank d q^j again satisfies L(d q^j)| C d q^j. Thus closure is stable under every actual native prime multiplier, not a repeated imposed congruence condition.
+
+Proof by formula (B) at rank d q^j. The new rank prime q has precisely native m_q=d; its q-factor in that formula is product_{E|d,E<d}(U_E/q). For every old ell|d, the rank assignment for ell is unchanged because q>ell and its possible native odd rank is fixed below ell; its factor in formula (B) consists only of U_(E0 q^j) residues modulo ell with E0|d proper (since the ell-free rank has its new q^j factor in every least-common-multiple menu). No such U_(E0 q^j) has an imprimitive factor: the new q is native only at d, not E0, and any old possible imprimitive h|E0 would need its native order to include q, impossible as h<q. Thus U=T there. The exact identity
+
+ T_(E0 q^j)=Phi_(2 E0)(X^(q^j))/Phi_(2 E0)(X^(q^(j−1)))
+
+holds since q∤2 E0. Let w=v_ell(T_E0). By the closure hypothesis and q=1 mod C d, both q^j and q^(j−1) are 1 modulo ord_(ell^(w+1))(X). Both numerator and denominator in this quotient are therefore T_E0 mod ell^(w+1). Their common ell-valuation w is exact, and the integer quotient is 1 modulo ell. All old rank-prime factors of (B) are consequently +1. This proves the first equality in (C). For the second, B_d/T_d=product_{E proper}T_E, and all imprimitive factors I_E have prime divisors dividing d; their symbols at q equal1 since q=1 modulo d and 1 modulo4.
+
+To prove stable closure, consider any old rank prime ell|d. Its valuation in T_E can be nonzero only for its own fixed native rank of color C or an ell-power multiple of that rank. Neither possibility can include the new q>ell. Hence for E|d q^j with q|E, v_ell(T_E)=0; for old E|d all valuations are unchanged. The orders relevant to old ell in L(d q^j) thus divide the original L(d). For the new rank prime q, write h=v_q(T_d)>=1. Its valuations along divisor layers E|d q^j are h at E=d, 1 at E=d q^b for b>=1, and zero elsewhere, by actual cyclotomic LTE. Since ord_q(X)=2d and v_q(X^(2d)−1)=h, LTE gives ord_(q^(h+1))(X)=2d q, and the order at every precision v_q(T_E)+1 divides this. The new factor 2d q divides C d q^j, proving closure.
+
+### Unconditional negative-sign tree from d=3
+
+For s>=2 take d=3. X=1 mod3, neither T_1 nor T_3 divisible by 3, hence L(3)=1. The prime-rank formula gives aggregate (3/F_s)=(F_s/3)=−1 since F_s=2 mod3. At any negative-sign closed rank d, the earlier direct product identity says the aggregate is product over true odd-depth native q of ((B_d/T_d)/q), by the same pairwise cancellation of all native cofactor symbols and trivial symbols of imprimitive rank primes. Therefore at least one actual odd-depth q makes that lower-product symbol −1. Choose one such q. Formula (C) shows EVERY descendant rank d q^j has negative sign and stable closure. Iterate freely.
+
+In particular there is an unconditional infinite increasing tree of rank layers of the fixed base 2, each with an actual native odd-depth prime having nonresidue normalized own Fermat quotient. The chosen multiplier q is an actual odd-depth prime with negative lower-product symbol; it need not be the same actual prime that has nonresidue own quotient if several odd-depth primes are present. All primes forced at different ranks are distinct by native order. If an explored parent has only even repeated native depths then its chosen multiplier is a genuine ordinary prime; if an explored descendant has only even repeated native depths, its negative sign forces an actual new ordinary prime with nonsquare first Fermat quotient. If every explored row has exactly one simple prime and all repeated depths even, the multiplier and the forced nonresidue-quotient ordinary prime are the same and this repeats along all descendants.
+
+This sign transfer is unconditional at the level of actual ranks and normalized odd-depth aggregates and requires no upper bound on the native multiplier, no unproved prime distribution, and no cross-base interpretation. It does not assert that the even-repeated profile holds, does not eliminate even-depth owners in any of these layers, and does not prove squarefree infinitude.
+
+
+### Exact positive signs for immediate mixed siblings
+
+Let d be a closed rank as above, and q_1,...,q_t distinct actual native primes at that rank, t>=2. For arbitrary integers j_i>=1 the new rank d'=d product_i q_i^j_i is closed and its own-quotient aggregate is exactly +1. In contrast the individual pure q_i-rays follow (C), and may be negative.
+
+Indeed for each old rank prime ell|d the factors in (B) at d' require native layers E=E0 P with E0 a proper divisor of d and P=product_i q_i^j_i. They have no imprimitive prime, because any new q_i has native rank d (not E0), and any old possible imprimitive h has native order bounded by h−1 and thus cannot involve any new q_i>d. The standard coprime cyclotomic quotient identity now is
+   T_(E0 P)=product_{f|P} Phi_(2 E0)(X^f)^mu(P/f).
+All f are 1 modulo L(d) by closure and actual native congruences. At each old ell, putting w=v_ell(T_E0), each factor Phi_(2 E0)(X^f) is T_E0 modulo ell^(w+1); after dividing out ell^w, their unit residues are equal and the exponent sum is zero. Consequently the full layer is 1 modulo ell.
+
+For the new rank prime q_i, its native odd rank is d, while the q_i-free rank in (B) is d times P_i=product_{l!=i} q_l^j_l. Because this product is >1, its factor is product over E0 proper|d of (U_(E0 P_i)/q_i). The same no-imprimitive argument applies. Every f|P_i is 1 modulo C d and hence modulo ord_(q_i)(X)=2d. Thus all factors in the displayed quotient have the same value T_E0 mod q_i, which is nonzero because q_i has native odd rank d and E0<d. The exponent sum is zero, so these residues are all 1. Therefore every old and new rank-prime factor of (B) is +1, proving the mixed-sibling sign.
+
+Closure follows exactly as for one multiplier: old rank primes cannot divide any layer with a new q_i in its rank, and each new q_i has local depth h_i at T_d, imprimitive depth one at T_(d q_i^b), and no other contacts even when the other new primes occur. Thus all new order contributions divide 2d q_i, and all old ones divide the original L(d). This is a true global mixed-rank sign difference, not an exclusion of any of the owners.
