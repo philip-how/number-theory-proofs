@@ -69,3 +69,74 @@ The lower bound exponent can approach 32 sqrt(e)/15 using all currently invoked 
 The bank modulus varies with N. The conclusion is relative density 1 in that thin, designed progression and short interval, not relative or natural density 1 among all n. The result eliminates large square divisors with cofactors below the stated polynomial thresholds, including arbitrary prime/smooth/dense squarefree kernels in that range. It leaves unrestricted the intermediate and smaller p² whose cofactors are larger, as well as the fixed-shift squarefree-infinitude goal. Ordinary versus Wieferich primes are not distinguished in this proof; the cofactor exclusion applies equally to either actual owner type.
 
 AI-assisted partial research with an independent mathematical cross-check; no priority or external peer-review claim.
+
+---
+
+## Appendix: Density-one unrestricted polynomial parity-kernel lower bound in every sufficiently long exponent interval
+
+31 December 2026. Stronger form of the smooth-predecessor residue-bank theorem. The progression restriction can be removed entirely. This is an unconditional partial result relying on Lichtman and Heath-Brown, not a resolution of either fixed-shift squarefree-infinitude case.
+
+## 1. Theorem
+
+Fix integer b>=2 and nonzero integer c. For all sufficiently large n write A_n=b^n+c=D_n y_n^2 with positive squarefree parity kernel D_n. Let U_0=32 sqrt(e)/15=3.517272... . For every 0<τ<U_0 and every real θ with τ/U_0<θ<=1, uniformly as N→∞,
+ # {integer n∈[N,N+N^θ] : D_n<=n^τ} = o(N^θ).
+In particular the set of n with D_n>n^τ has natural density one. The same holds with "there exists an actual square divisor z^2|A_n whose cofactor A_n/z^2<=n^τ" as the exceptional property, since D_n divides every such cofactor. For plus3, density-one rows (even inside each indicated short interval) have every actual prime-square owner p bounded by p<sqrt((2^n+3)/n^τ), excluding the entire top-end polynomial cofactor region below exponent 3.517..., without any sparsity or structural restriction on the cofactor.
+
+A more quantitative version of the proof gives exceptional count O(N^θ/sqrt(loglog N)+N^{θ-δ}) for some δ>0 fixed, which suffices for the theorem.
+
+## 2. Bank supply
+
+Choose τ'>τ sufficiently close that τ'/θ<U_0. Choose fixed u<U_0 and α<1 with αu>max(τ'/θ,1). Put y=(log N)^α and X=y^u=(log N)^{αu}. By Lichtman, Primes in arithmetic progressions to large moduli, and shifted primes without large prime factors, arXiv:2211.09641, Theorem 1.1 (https://arxiv.org/abs/2211.09641), for any fixed β>15/(32 sqrt(e)) there are >>X/(log X)^C primes q∈(X,2X] with P^+(q-1)<=X^β (all sufficiently large X, some fixed C). Take β=1/u. Let Q be the resulting bank, s=|Q|=X^{1+o(1)}, q-1 smooth up to y. All bank primes are odd and coprime to b for large N.
+
+Set L=∏_{r<=y, r prime} r^{floor(log(2X)/log r)}. Every q-1 divides L, and log L<=π(y)log(2X)=O_u(y)=o(log N), so L=N^{o(1)}.
+
+## 3. Almost all residue classes retain almost the entire bank
+
+For each residue h modulo L, define Q_h={q∈Q: b^h+c not≡0 mod q}, and s_h=|Q_h|. This is well-defined because ord_q(b)|q-1|L. For any bank q, the congruence b^h+c≡0 mod q either has no solutions or one residue class modulo r_q=ord_q(b). Thus the proportion of h mod L with q excluded from Q_h is at most 1/r_q. The elementary order lower bound r_q>=log_b(q+1) follows from q|b^{r_q}-1. Since q>X, averaging gives
+ (1/L)∑_{h mod L} (s-s_h) <<_b s/log X.
+Call h good if s_h>=s(1-(log X)^(-1/2)). By Markov, the number of bad residue classes is O_b(L/sqrt(log X)). Every real interval [N,N+N^θ] therefore contains at most
+ O_b((L/sqrt(log X))(N^θ/L+1)) = O_b(N^θ/sqrt(log X)+L)
+indices of bad classes, which is o(N^θ) since L=N^{o(1)} and log X≈αu loglog N→infinity.
+
+For n in a good residue h, each q∈Q_h is coprime to A_n (periodicity), so q∤D_n y_n and the prescribed sign
+ (D_n/q)=(b^h+c / q)∈{+1,-1}
+holds. The notation on the right is the Legendre symbol of b^h+c; its value is fixed by h and q, independent of which n in that residue is considered. We never need a restriction on signs for missing primes q∉Q_h.
+
+## 4. Large-sieve count uniformly over retained bank and signs
+
+Let Y=N^{τ'}, t=floor(log Y/log(2X)). Thus
+ t=(τ'/(αu)+o(1)) log N/loglog N,
+ s_h=(log N)^{αu+o(1)}
+uniformly over good h, and t=o(s_h) because αu>1. Let M_h be all products of t distinct primes from Q_h; H_h=|M_h|=binom(s_h,t). They are distinct odd squarefree integers <=Y. Uniformly for good h, the inequalities (s_h/t)^t<=H_h<=(e s_h/t)^t give
+ log H_h = (τ'(1-1/(αu))+o(1)) log N.
+For any positive squarefree D<=Y whose signs match that class at every q∈Q_h,
+ ∑_{m∈M_h} σ_h(m)(D/m)=H_h,
+where σ_h(m)=∏_{q|m}( (b^h+c)/q ), a prescribed ±1; Jacobi symbol used for odd squarefree m.
+
+Use the quadratic large sieve of D. R. Heath-Brown, A mean value estimate for real character sums, Acta Arithmetica 72 (1995), 235–275, Theorem 1, in the standard form
+ ∑_{d<=D_0,d odd squarefree} |∑_{m<=M_0,m odd squarefree} a_m (m/d)|²
+ <<_ε (D_0 M_0)^ε (D_0+M_0) ∑ |a_m|²
+for any fixed ε>0. All D here are squarefree but may be even, so write D=2^e d with e∈{0,1}, d odd squarefree, and split d into classes 1,3 mod4. By reciprocity
+ (D/m)=(2/m)^e (-1)^{((d-1)/2)((m-1)/2)} (m/d).
+On each of at most four groups, absorb the factors depending only on m and σ_h(m) into a_m of modulus 1 on M_h and zero elsewhere; d<=Y and m<=Y. The bound holds uniformly for arbitrary coefficients and hence all good h. Dropping mod4 restrictions only enlarges the positive square sum. Dividing by H_h² and summing over the four groups yields
+ # {D<=Y squarefree matching all signs of good h}
+ <<_ε Y^{1+2ε}/H_h = N^{τ'/(αu)+2τ'ε+o(1)}
+uniformly over good h.
+
+Because τ'/(αu)<θ, choose fixed ε,δ>0 small enough that τ'/(αu)+2τ'ε<θ-3δ. For all large N the count is <=O(N^{θ-2δ}) per good class. Multiplying by the at most L=N^{o(1)} classes costs less than N^δ for large N, so the total number of (good residue class, admissible squarefree D<=Y) pairs is O(N^{θ-δ}).
+
+## 5. Multiplicity of a kernel across indices
+
+For fixed b,c each D occurs at at most four indices inside [N,2N] for all sufficiently large N. If two indices n<m of the same parity share D, write m=n+2h and D y²=A_n,D z²=A_m. Then
+ D((b^h y)^2-z^2)=c(b^{2h}-1)≠0.
+For distinct positive integers u,v, |u²-v²|>=max(u,v). Hence left magnitude >=D z=sqrt(D A_m)>>sqrt D b^{m/2}, right <=|c|b^{m-n}. Taking logs gives m>2n+log_b D-O_{b,c}(1), so m−n>=N-O(1) within [N,2N]. At most two occurrences per parity for large N, hence at most four overall.
+
+Therefore every admissible (good h,D) counted by the large sieve corresponds to at most four actual indices in [N,N+N^θ] (subset of [N,2N]). The number of good-class rows with D_n<=Y=N^{τ'} is O(N^{θ-δ}). Bad-class rows were O(N^θ/sqrt(log X)+L). Since n<=2N and τ'>τ, eventually n^τ<=Y throughout interval. Combining both exceptional counts proves the theorem. Natural density follows by partition into dyadic intervals for θ=1 and summing the o(N) exceptions.
+
+## 6. Conditional extension and exact scope
+
+If the shifted-smooth-prime bound is available for every fixed smoothness exponent (rather than the unconditional Lichtman threshold), the proof works for arbitrary fixed τ>0 and arbitrary θ>0 up to 1. In particular it would imply density-one superpolynomial parity-kernel growth (for every fixed exponent, and by a diagonal choice some arbitrarily slow exponent function tending to infinity). One recent manuscript claims exactly the necessary prime supply: OpenAI, Weighted dilation graphs, smooth shifted primes and totient fibers (24 September 2026), Theorem 1.2, https://github.com/openai/math/tree/main/preprints/Weighted-Dilation-Graphs-Smooth-Shifted-Primes-and-Totient-Fibers-September-24-2026. It asserts x^{1-o(1)} primes p∈(2x,5x] with p-1 x^δ-smooth for every fixed δ>0, which suffices by replacing the bank's upper bound 2X by 5X and its size bound by X^{1-o(1)}. This dependency has not been independently audited in this investigation (see also arXiv:2610.15674 explicitly treating that manuscript as conditional). Therefore we keep this arbitrary-τ extension conditional on correctness of that preprint, distinct from the unconditional τ<32 sqrt(e)/15 theorem above.
+
+Neither theorem excludes all arbitrary prime squares; even superpolynomial parity-kernel growth allows square divisors with exponentially sized cofactors. No fixed-shift squarefree-infinitude or full Erdős #1102 claim is made.
+
+AI-assisted mathematical research; this is a partial actual-kernel result.
