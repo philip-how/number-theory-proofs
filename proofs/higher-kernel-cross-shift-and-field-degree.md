@@ -1,0 +1,42 @@
+# Higher Kummer cross-shift normalized separation and bounded-degree radical count
+
+Companion to [fixed-shift higher kernel injectivity](fixed-shift-higher-kernel-eventual-injectivity.md). Distinguish normalized rational classes in the cross-shift statement from ordinary positive integer kernels in the fixed-shift degree statement.
+
+## Cross-shift theorem for odd prime q
+Fix rational primes p and q, q odd and p not congruent to 1 modulo q (this includes p=q), and fix a finite set of nonzero signed integers c_i. For sufficiently large exponents N, consider the positive rational normalized quantities
+b_{N,i}=|1+p^N/c_i|.
+Their classes modulo positive rational qth powers are pairwise distinct across rows (N,i), except when
+p^N/c_i = p^M/c_j
+exactly. In particular this holds for any fixed menu of dyadic prime-power bases, replacing N by u n. The exception is trivial scaling; the normalized quantities are then identical. No restriction on residue N modulo q or on the prime support of c_i. Opposite signs of c_i are allowed and do not collide eventually.
+
+For p≡1 mod q the same proof gives at most q distinct normalized ratios in each q-class beyond the cutoff: choose one reference row, partition the rational ratios of their real radicals by their q possible residues in F_p, and aligned pairs in one residue must have equal normalized ratio. Labels representing the same ratio may repeat and are not counted separately.
+
+### Proof
+Suppose N≤M and b_{N,i}, b_{M,j} have the same positive rational q-class. Since q odd, the unique real roots x_i=(1+p^N/c_i)^(1/q) and x_j=(1+p^M/c_j)^(1/q) satisfy x_j/x_i=r∈Q*, possibly negative if the shift signs differ. Work in common L=Q(ζ_q,x_i)=Q(ζ_q,x_j), degree ≤q(q−1). Define U_i=(x_i−ζ_q)/(x_i−1), U_j analogously. As in the fixed-shift Kummer proof, these are S-units supported only above p, their heights O(N),O(M), all embedding-wise logs of U_i,U_j are O(p^{-N/q}),O(p^{-M/q}), respectively, with constants uniform in the finite signed shift menu. Indeed outside p either the corresponding p-power/c has negative valuation so every factor x−ζ^k has equal valuation, or it is a unit so their product is a unit.
+
+Put T_i=N−v_p(c_i) and T_j=M−v_p(c_j), positive for large rows. If p≠q the distinct p-adic root orientation gives U valuations ±e_v T_i or zero. If p=q the distinguished root has distance e_v(T_i−1), all other distances e_v/(q−1), hence U valuations ±e_v/(q−1)[(q−1)T_i−q] or zero. Put R_i=T_i in the former case, (q−1)T_i−q in the latter, likewise R_j. These are positive comparable to N and M.
+
+The rational p-unit r satisfies r^q≡1 mod p. For p≠q with p not congruent1 modulo q this gives r≡1, matching all orientations. For p=q, if r^q=1 then r=1; otherwise v_q(r^q−1)≥min(T_i,T_j) by the ratio (1+p^M/c_j)/(1+p^N/c_i). LTE after r≡1 mod q gives v_q(r−1)≥min(T_i,T_j)−1, so x_i and x_j share the same distinguished root at each prime above q for large rows. This establishes orientation alignment.
+
+With aligned orientations W=U_j^{R_i}/U_i^{R_j} is a global unit. In the chosen embedding use principal logs L_i=log U_i, L_j=log U_j, and F=R_i L_j−R_j L_i, a chosen log of W. We claim that, beyond a fixed cutoff uniform in the shifts, Re F≠0 unless the normalized ratios p^N/c_i and p^M/c_j agree.
+
+Indeed log|U(x)| is of the same sign as the real x when |x|>1, by the exact formula |U(x)|²=1+2x(1−Re ζ_q)/(x−1)². If shift signs differ, Re L_i,Re L_j have opposite signs and Re F≠0. If signs agree, their ratio in absolute value is ≍p^{−(M−N)/q} uniformly. If Re F=0 then this ratio equals R_j/R_i, bounded below by a fixed positive constant for M≥N large, hence k=M−N bounded in terms of the finite menu. For fixed i,j,k, as N→∞, the ratio R_j/R_i→1, whereas the ratio of absolute real logs tends to (|c_j/c_i|p^{-k})^{1/q}: this follows from log|U(x)|=(1−Re ζ_q)/x+O(x^{-2}) for real |x|→∞. If the limits differ, equality eventually impossible. Since finitely many possibilities remain, Re F=0 eventually requires c_j=c_i p^k (signs same), which is precisely normalized ratio agreement. The claim follows.
+
+If normalized ratios differ, W≠1 by the nonzero real part. Put V=p^{-N/q}. At every embedding |log τ(W)| in the chosen combination is O(M V), so h(W)≪M V as W a global unit. If M V sufficiently small, all conjugates of W−1 would have absolute value<1, contradicting its nonzero integer norm. Thus M V≫1. Apply weighted complex Matveev Cor.2.3 to nonzero R_j L_i+F=R_i L_j with height parameters C N,C'MV, W last. B≪N/V, log(eB)≪N; the lower bound is −C N² M V, whereas upper log absolute value ≤log(C N)−(M/q)log p≤−c M for large N. This forces N²p^{-N/q}≫1, contradiction. Therefore equality of q-classes implies the trivial normalized ratio equality.
+
+For p≡1 mod q, fix reference row in a class and note rational ratios to it reduce to q-th roots in F_p; in any one residue they align at all primes, so the same argument excludes distinct normalized ratios. This proves the optional q bound.
+
+## Radical class dimension lemma
+Let K be any number field, in a fixed complex embedding, [K:Q]=d. For any fixed integer k≥2, the number of distinct classes of positive rational numbers modulo positive rational kth powers whose positive kth roots belong to K is at most d.
+
+Proof (elementary Kummer character argument). Take finitely many positive radicals α_i∈K with α_i^k∈Q_{>0} representing distinct rational kth-power classes. Let L'=Q(ζ_k,α_1,...,α_s) and H=Gal(L'/Q(ζ_k)). The extension is Galois because L' contains all roots of the binomials defining α_i. Each α_i is a common eigenvector for H: σ(α_i)=χ_i(σ)α_i, χ_i a character into μ_k. Distinct H characters give independent eigenspaces over Q(ζ_k) (project onto each via averaging over H), so a rational linear relation splits into separate relations for each common character.
+
+Within one character, divide by a chosen α_0. The positive real ratios β_i=α_i/α_0 are fixed by H, hence lie in the real subfield Q(ζ_k)∩R. This field is totally real, because complex conjugation is central in the cyclotomic Galois group. Each β_i^k is rational, and all conjugates of β_i are real roots of the same binomial. For positive rational binomial constant, there are at most two real roots (±β_i if k even; only β_i if k odd). Hence β_i²∈Q. Also any ratio β_i/β_j cannot be rational for i≠j, as that would make the original two rational kth-power classes equal. Their squareclasses β_i² modulo rational squares are therefore distinct. Positive square roots in distinct rational squareclasses are linearly independent over Q: place them in a finite multiquadratic extension generated by the square roots of the primes supporting the classes; their distinct characters of its elementary abelian Galois group separate them by the same averaging argument. This proves independence within each common H character, and hence of all α_i over Q. Thus s≤d. Arbitrary class set is bounded by its finite subsets. This proof includes composite k and the rational class.
+
+## Fixed-shift corollary
+For each fixed dyadic base a=2^u, signed c≠0, and fixed k≥2, beyond the cutoff of the previous fixed-shift eventual-kernel-injectivity theorem, every field K of degree d contains the positive kth roots of at most d different values a^n+c. Indeed the ordinary positive rational kth-power classes of these values are all distinct, and the preceding dimension lemma applies. The cutoff is independent of K and its degree; fixed k and a,c are the only dependencies. This is stronger than a generic bounded-degree uniform multiplicity statement for this sequence.
+
+For odd prime q and a finite signed shift menu, the cross-shift normalized result similarly says a degree-d field contains the positive qth roots of at most d distinct normalized quantities |1+p^N/c_i| beyond the cutoff when p not congruent1 mod q. Trivial common scale may generate repeated labels for one quantity, which must not be double-counted. For p≡1 mod q multiply by at most q if counting distinct normalized ratios rather than classes. This is normalized rather than ordinary cross-shift field count; no ordinary cross-shift comparison is asserted when the shifts have differing rational q-power classes.
+
+## Scope
+The radical dimension bound concerns the number of represented classes, not the size of square divisors. The exact repeated-kernel exclusions do not prohibit fresh kernels or generic singleton square owners. No fixed-shift squarefree-infinitude theorem follows.
