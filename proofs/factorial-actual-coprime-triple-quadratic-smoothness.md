@@ -1,0 +1,33 @@
+# Positive-density actual coprime triples from the quadratic transfer marker
+
+31 December 2026. AI-assisted research note, checked in a separate proof review; no priority or peer-review claim. Narrow structural consequence for actual fixed shifts, not a singleton square-owner exclusion. Existing literature proves the smoothness input; no priority claim about that input. The repository factorial-p2-collision-census.md already applies this same smooth quadratic (translated) to the degenerate lag-four mechanism. The new corollary here concerns **entire ordinary exterior supports** of three consecutive same-shift rows, not just shared squares at lag four.
+
+Let Q(t)=(t+1)(t+2)-1=t^2+3t+1. There is a set E of positive lower natural density on which Q(n) is n-smooth. More strongly, for some absolute positive eta and every fixed arithmetic progression n=b mod M, the lower density of starts in that progression belonging to E is at least eta/M. This is precisely Property S in Joni Teräväinen, *On the Liouville function at polynomial arguments*, Definition 2.8 and Proposition 2.10, adapting Harman's result: https://preprint.press.jhu.edu/ajm/sites/default/files/AJM-teravainen-FINAL.pdf (p. 5). The proposition applies to every quadratic integral polynomial of positive leading coefficient, so applies to Q without added assumptions.
+
+For every n in E, every integer shift c, and every prime p>n+2, no two distinct members of n!+c, (n+1)!+c, (n+2)!+c have a common divisor p, even at ordinary depth one. Indeed if p divides i!+c and j!+c, n<=i<j<=n+2, then p divides (j!/i!−1)c. Since p>j, i! is a p-unit, so p does not divide c. The marker j!/i!−1 is respectively n, n+1 for the adjacent pairs, or Q(n) for the extreme pair. In every case all prime factors are <=n+1, so none can be p. For 0<|c|<=n the same argument rules out every common p>n: if p<=j, divisibility of j!+c would force p|c, impossible. If p>j, then p>n+1 for the second adjacent pair; the marker n+1 is at most i and similarly impossible. The extreme pair marker Q(n) is n-smooth. The first adjacent marker n is <=i. Thus all exterior supports are disjoint, simultaneously for every 0<|c|<=n, with both signs.
+
+A cleaner exact integer formulation: choose any positive divisor A of n! with v_p(A)<v_p(n!) for every p<=n (this includes every fixed A for large n, and all A<=n^theta simultaneously for any fixed theta<1 for large n). For any sign s, set T_i=i!/A+s for i=n,n+1,n+2. If these are positive, they are pairwise coprime on E. Each T_i is prime to every p<=n by the strict valuation hypothesis. A shared p>n must exceed both row indices (otherwise T_j≡s mod p, since p does not divide A), and division of the congruences gives exactly the same transfer marker. Thus all three gcds are 1. In particular any fixed nonzero c gives gcd(i!+c,j!+c)=|c| for every pair of distinct indices from this triple and sufficiently large n in E, simply set A=|c| and s=sign(c). Arbitrary removals of square factors from the normalized T_i preserve pairwise coprimality. In the fixed-shift case this statement applies to actual cofactors after any actual exterior square removals, of any heights, and after normalization by |c|.
+
+The same n-smooth Q(n) also rules out the degenerate opposite-sign lag-four outer edge from n−1 to n+3: its polynomial multiplier plus one factors as [Q(n)]², since
+    n(n+1)(n+2)(n+3)+1 = [(n+1)(n+2)−1]^2.
+Hence an ordinary shared exterior prime p>n+3 of (n−1)!+c and (n+3)!−c is impossible (fixed c, or any c with p not dividing c; actual owner p>n+3 necessarily satisfies that). This links the existing outer edge clearance to full ordinary pairwise coprimality of the inner triple in the very same positive-density block. It does not exclude isolated p² owners, or ordinary edges between arbitrary other pairs in the five-row block.
+
+## Elementary weaker construction (independent of the smooth-value theorem)
+
+For completeness, a two-dimensional norm construction gives at least X^{1−o(1)} such starts in [kappa X,X] for a fixed kappa>0. It is weaker than Teräväinen, but exhibits explicit physical rows with no use of prime distribution or smooth-number theory.
+
+Let alpha=(3+sqrt5)/2, alpha'=3−alpha. Its minimal polynomial is T²−3T+1, so the ring Z[alpha] is the full ring of integers of Q(sqrt5). Choose integers a,b in [Y,2Y], gcd(a,b)=1, and 11|b. There are >>Y² such pairs by the elementary coprime-pair count with one fixed congruence. For b>1 there is a unique d0 in {−b+1,...,−1} with a d0≡1 mod b; put e0=(1−(a+3b)d0)/b. This is integral, since ad0≡1 mod b.
+
+The polynomial T²−3T+1 has two distinct roots mod 11 (5 and 9). Since d0 is nonzero mod 11, at least one root r has e0+d0r nonzero mod 11. Choose it deterministically (say the smaller such root). There is a unique j in {1,...,10} such that
+    e0+d0r+j(a+3b−br)≡0 mod 11,
+since a+3b−br≡a is a unit mod 11. Set d=d0−jb and e=e0+j(a+3b). Then b e+(a+3b)d=1. Multiplication in Z[alpha] gives
+    (a+b alpha)(e+d alpha) = ae−bd + alpha = n+alpha.
+Write A=N(a+b alpha)=a²+3ab+b², t=−d/b. Here 1<t<11 and 11−t>=1/b. Also e=(a+3b)t+1/b, so n=tA+a/b. Thus A<n, and n lies between fixed positive multiples of Y². The second norm B=N(e+d alpha)=Q(n)/A is a positive integer divisible by 11. Moreover
+    B/n = n/A+3/A+1/(An)
+        = t+(a/b+3+1/n)/A
+        < t+1/b <=11
+for sufficiently large Y, since a/b≤2 and A≥5Y² while b≤2Y. Therefore B/11<n. Every prime dividing Q(n)=AB divides A, 11, or B/11, and each of these is at most n. Thus n belongs to E.
+
+For the distinct count, each x=a+b alpha divides n+alpha in the ring of integers. The principal ideal (n+alpha) has norm Q(n) and at most two prime ideals over each rational prime, so its number of ideal divisors is at most tau(Q(n))². For a given ideal divisor, all allowed generators x differ by units. Their two real embeddings are positive and lie in fixed constant-times-Y intervals because a,b in [Y,2Y] and alpha,alpha'>0. The logarithmic unit lattice of this fixed real quadratic field has nonzero fixed spacing, so only O(1) generators of a given ideal can meet these bounds. Thus each n is produced by at most O(tau(Q(n))²)=Y^{o(1)} pairs. For Y proportional to sqrt X with sufficiently small fixed constant, all produced n lie in [kappa X,X] and their number is at least X^{1−o(1)}. (One may further note that no unramified rational prime can have both conjugate prime ideals dividing n+alpha because alpha has coefficient one, but this sharper multiplicity is unnecessary.)
+
+The existence and density are established only for the shared-marker-free configuration, not for squarefreeness of any T_i or n!+c. Independent isolated square owners in different rows remain consistent with every conclusion.
