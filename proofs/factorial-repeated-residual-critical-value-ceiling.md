@@ -1,0 +1,33 @@
+# Critical-value ceiling for the residual-double square Newton branch
+
+31 December 2026. This gives a shift-independent bound on the quadratic cluster depth in the residual-double branch of the canonical factorial polynomial. The bound is from the exact global critical values of the unshifted product, not an arbitrary chosen Taylor polynomial. It does not rule out generic actual square owners.
+
+Let P_n(T)=prod_{k=1}^n(T+k), G=P_n+c, p>n+1, v_p(G(0))=2. Assume the positive Hensel factor F of G has the repeated-residual single Newton side of length t=2r and slope −1/r, r>=2, from the exact-square Newton classification. Let s>0 be its common quadratic cluster discriminant depth after scaling T=pi Y, pi^r=p, and passing to a finite unramified splitting base. Assume G separable (automatic for large n with fixed c by the canonical field theorem). Form the integer polynomial
+   R_n(Y)=Res_T(P_n'(T),P_n(T)−Y)
+and let S_n(Y) be its primitive squarefree part in Z[Y] (product of distinct primitive irreducible factors, sign irrelevant). Define positive integer Delta_n=|disc S_n|, nonzero and independent of c. Then
+   (r−1)(2r+s) <= v_p(Delta_n).                         (1)
+In particular, for fixed n and p, any such repeated-residual exact square contact with r>=2 has a uniform, finite upper bound on its cluster depth s independent of c. More precisely the r actual local critical values near the positive roots are pairwise distinct and each generates a totally ramified degree-r field over Q_p.
+
+## 1. Globally distinct critical values, apart from the reflection
+All n−1 roots of P'_n are simple and real, with exactly one in each gap between adjacent roots of P_n by Rolle and degree count. They are extrema of nonzero absolute value. The product is reflected by
+   P_n(−n−1−T)=(-1)^n P_n(T).
+On the right half, shifting a point x one unit to the right gives
+   |P_n(x+1)|/|P_n(x)|=(x+n+1)/(−x−1)>1
+whenever x∈(−n,−1) and x>−(n+2)/2, assuming both gaps exist. Hence the successive extremal absolute values strictly increase on the right moving outwards: evaluate the next gap at the translated maximum of the preceding gap. If n is even, the central gap maximum occurs at the center −(n+1)/2 by reflection, and the same ratio there gives strict growth into the first right gap. If n odd, center is a root; the first right gap lies wholly to its right. Reflection gives the left sequence. Therefore two distinct critical points can have equal critical values only when n is even and they are mirror points tau and −n−1−tau. When n odd mirrored values have opposite signs. In particular no two distinct critical points reducing to 0 at a p-place can have the same value: a reflected pair has sum −n−1, a p-unit by p>n+1. This argument uses exact algebraic equality of complex critical values; the same equality over Qbar_p would transport to Qbar by an algebraic embedding.
+
+## 2. Exact scaled critical-value depths
+As in the Newton theorem, in a tame field E0 of ramification degree r containing pi^r=p and all needed unramified roots, P(Y)=p^(−2)F(pi Y) is monic integral reducing to (Y^r−lambda)^2. Write G=F U, U(0) a p-unit; scaled G
+   g(Y)=p^(−2)G(pi Y)=P(Y)U(pi Y)
+is integral, reducing to U(0)(Y^r−lambda)^2. Here v_E0(pi)=1. Each nonzero residue z with z^r=lambda is a simple root of the reduction of g'(Y): derivative there has simple zero, since 2r² z^(2r−2) is a unit. Thus there is a unique critical lift y_z∈O_E0 in each cluster, satisfying g'(y_z)=0, independent of c when viewed as tau_z=pi y_z, root of P'_n. These r critical roots have v_p(tau_z)=1/r. Their number at this slope is exactly r: the r simple nonzero roots after scaling are the only nonzero residues of g', so all derivative roots of that valuation occur in these disks. Therefore each has degree r over Q_p, totally ramified (valuation denominator r forces degree≥r, all conjugates must be among these r). All tau_z reduce to 0, so their critical values P_n(tau_z) are pairwise distinct by section1. Hence the critical values have degree r too.
+
+Set u=Y−y_z. On its residue disk g(y_z+u)=g(y_z)+A u²(1+u Q(u)), A=g''(y_z)/2 unit, Q integral polynomial or convergent integral series. The change u→u sqrt(1+u Q(u)) is an analytic isometry on the maximal ideal of every finite extension: square root with residue1 exists (p odd), equals 1+O(u), and the difference of nonidentity part at two arguments in m has strictly larger valuation than their difference, by convergent integral coefficients. It preserves pairwise distances. The two actual roots in the cluster correspond to opposite roots of −g(y_z)/A, so their difference has normalized valuation precisely v_E0(g(y_z))/2. This remains valid in the splitting extension with valuations normalized by E0; g(y_z)≠0 since G separable. The roots are also exactly the two roots of the cluster quadratic P_z in the Hensel factorization of P(Y). Therefore
+   s=v_E0(disc P_z)=v_E0(g(y_z))
+   =v_E0((P_n(tau_z)+c)/p²)
+for every z. In particular in ordinary v_p normalization
+   v_p(P_n(tau_z)+c)=2+s/r.                           (2)
+The values P_n(tau_z) generate the same local degree-r field as tau_z; for r>=2 they are not rational in Q_p, which explains intrinsically why increasing the rational translating constant cannot tune the critical depth indefinitely.
+
+## 3. Global independent-of-shift discriminant
+The resultant R_n has leading coefficient up to sign n^n since P'_n leading n, and roots the critical values with multiplicities. The primitive squarefree part's leading coefficient divides n^n by Gauss factorization; hence it is a p-unit. All critical points and values are p-integral because P'_n has leading unit n. Consequently every pairwise critical-value difference contributes nonnegative valuation to disc S_n. From (2) the r distinct local critical values pairwise differ by valuation at least 2+s/r. The corresponding contribution to the square discriminant is at least r(r−1)(2+s/r)=(r−1)(2r+s). This proves (1) exactly, uniform in translating c.
+For example a crude global size bound log Delta_n=O(n³ log(2n)) follows because all complex critical points lie in [−n,−1], so abs(P_n(tau))≤n^n, degree S_n<=n−1, and leading coefficient ≤n^n; this yields an explicit finite s bound but does not alone give a density-zero incidence in n.
+The r=1 case is intentionally excluded: a single p-adic critical value is rational, and nearby translations can tune its depth arbitrarily. No claim about arbitrary noncritical square owners or fixed-shift squarefree infinitude is made.
