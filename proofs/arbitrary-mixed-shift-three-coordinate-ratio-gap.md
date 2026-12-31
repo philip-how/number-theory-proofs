@@ -1,6 +1,6 @@
 # Arbitrary mixed shifted-power qth ratios: simultaneous archimedean and p-adic gap
 
-31 December 2026. Independent of same-qth-power-class and local alignment hypotheses. Let a≥2,c,d fixed nonzero signed integers and q≥2 any fixed integer. For m>n sufficiently large suppose the positive rational ratio (a^m+c)/(a^n+d) is (x/y)^q with coprime positive integers x,y. Put g=gcd(a^m+c,a^n+d)>0, k=m−n. Apart from exact proportional pairs c=a^k d, necessarily
+31 December 2026. **Alternative short proof, not a stronger result:** the [earlier comparable power-class theorem, §6](shifted-power-comparable-powerclass-dissociation-and-cofactor-rigidity.md#6-general-polynomial-and-higher-power-classes) already implies divergence of the height ratio for nonproportional fixed-q collisions. The inequality here is a more direct three-coordinate Subspace theorem bound, not an improvement of that theorem. It is independent of same-qth-power-class and local alignment hypotheses. Let a≥2,c,d fixed nonzero signed integers and q≥2 any fixed integer. For m>n sufficiently large suppose the positive rational ratio (a^m+c)/(a^n+d) is (x/y)^q with coprime positive integers x,y. Put g=gcd(a^m+c,a^n+d)>0, k=m−n. Apart from exact proportional pairs c=a^k d, necessarily
 k − (2q−3)n − 3 log_a g ≥ −o(n).
 In particular m/n≥2q−2−o(1). For q=2 this gives m≥(2−o(1))n, requiring no agreement between the shifts' rational square classes and no simultaneous local sign alignment. This is a pairwise higher-power-kernel gap, not a singleton square-owner exclusion.
 
