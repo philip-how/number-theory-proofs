@@ -1,0 +1,43 @@
+# Exact Newton polygon and simultaneous local logarithmic lattice of every depth-two factorial owner
+
+31 December 2026. Completes the first Newton polygon classification of the canonical factorial root field at an arbitrary exact square contact, including its simultaneous (all positive places) natural-order lattice. It is an exact actual-owner arithmetic profile, not a generic exclusion.
+
+## Setup and positive factor
+
+Fix nonzero integer c, large n, G(T)=prod_{k=1}^n(T+k)+c, irreducible by the canonical consecutive-root field theorem. Let p>n+1 be an actual exact-depth-two owner, v_p(G(0))=2. Let t>=1 be the multiplicity of 0 in G mod p. Hensel factor G=F(T)U(T) with F monic degree t, F mod p=T^t, U(0) a p-unit. Then v_p(F(0))=2. Let A=Q_p[T]/F, alpha the image of T, A=product K_i over the positive-valuation completions of the actual field. All roots of F have positive valuation, and F is separable. Write e_i,f_i for ramification index and residue degree of K_i, w_i=v_{K_i}(alpha)>0 for integral normalization, and O=product O_{K_i}, m=product m_{K_i}. We have sum e_i f_i=t, sum w_i f_i=2, and all fields tame since e_i<=n<p−1.
+
+Put R=Z_p[alpha]⊂O, the full positive-factor order. The all-level log-lattice theorem extends to this semisimple algebra: for the common integer-label bank beta_k=1+alpha/k, 1≤k≤n, the Z_p-span of log beta_k in m is EXACTLY alpha R. In particular the common-label image in product_i m_i/p^a m_i, i.e. simultaneous local Kummer classes over the cyclotomic local extensions, has size
+    p^(sum_{j=1}^t max(0,a−s_j)),
+if s_j are the Smith exponents of alpha R⊂m.
+This does not assert that the relative local fields over different completions are one compositum; it describes the diagonal localization map. Proof: log/exp are isometries on each m_i since e_i<p−1, and K-elements do not gain p-power roots in the abelian cyclotomic extension since K_i lacks ζ_p (prime binomial irreducibility). The same no-new-powers argument as the earlier canonical theorem applies at every level. In R, alpha^t∈pR. For j>=1, log terms alpha^j/(j k^j) lie in alpha R since floor((j−1)/t)>=v_p(j). Modulo p alpha R only j<=t and possibly j=p survive: for j>t and j≠p, floor((j−1)/t)>=v_p(j)+1 (use t≤p−2; j≥2p if v_p(j)=1, j≥p^s if s≥2). The j=p term merges with j=1 since k^(−p)≡k^−1 mod p and alpha^(p−1)/p∈alpha R (p−1−t≥1). Thus multiplication by alpha identifies a triangular basis 1+alpha^(p−1)/p, alpha^(j−1)/j (2≤j≤t) modulo pR, since R/pR=F_p[T]/T^t. Vandermonde on any t distinct k labels mod p, and Nakayama, prove the assertion. For the precise all-level localization kernel, log identifies p^a powers in K_i with p^a m_i, and cyclotomic extension does not enlarge these for K_i-elements.
+
+Two useful identities:
+    sum s_j = v_p[O:R]+sum_i f_i(w_i−1),
+    number of zero s_j = max_i floor(e_i/w_i).
+First follows by factoring alpha R⊂alpha O⊂m: local index [m_i:alpha O_{K_i}]=p^{f_i(w_i−1)}. Second: alpha R is span of alpha^1,...,alpha^t; these powers vanish modulo p m in all components when j>max floor(e_i/w_i), and in a component attaining maximum the surviving powers have distinct valuations 1..e_i (j w_i), hence are independent over F_p.
+
+## Exact Newton polygon cases
+Write F(T)=sum_{j=0}^t b_j T^j. All interior b_j divisible p; b_0 has depth2 and b_t=1. Its negative-slope Newton polygon has one of these exhaustive shapes.
+
+(A) If there exists j<t/2 with v_p(b_j)=1, take the smallest such j. The two sides are lengths j,t−j, slopes −1/j,−1/(t−j); each residual polynomial linear. There are two local fields, totally ramified degrees j,t−j, w_i=1. Indeed any root of given slope must have ramification degree divisible by its denominator, and number of roots of that slope equals denominator. Each alpha_i uniformizer, local order maximal. Pairwise root differences within each side have the same valuation as that side's roots: after adjoining a root of p and prime-to-p roots of unity, residual polynomial for the scaled roots has distinct roots because residual side polynomial linear and p does not divide length. Between sides difference valuation=min=1/(t−j). Thus v_p disc F=(j−1)+(t−j−1)+2j=t−2+2j. The tame field-algebra discriminant exponent is t−2. Hence v_p[O:R]=j, and the simultaneous Smith list is 0 repeated t−j times, 1 repeated j times (zero count t−j and sum j).
+
+(B) Otherwise there is a single side from (0,2) to (t,0). For odd t, slope −2/t primitive numerator2 denominator t, giving one totally ramified degree t field w=2 and linear residual polynomial. Pairwise differences valuation 2/t by distinct scaled residual roots. So v_p disc F=2(t−1), tame field disc t−1, and v_p[O:R]=(t−1)/2. Smith list 0 repeated floor(t/2), 1 repeated ceil(t/2) by the two identities above. This includes t=1, the simple-root case.
+
+(C) Single side and t=2r even. Slope −1/r. Its residual quadratic is H(Z)=Z²+(b_r/p mod p)Z+(b_0/p² mod p), interpreting b_r/p integral. (If b_r has depth>1 the middle coefficient is zero.) Constant nonzero. If H squarefree, after scaling T=pi Y for pi^r=p and dividing by p², reduction is H(Y^r), with 2r distinct roots since p∤r. Thus each pairwise difference valuation 1/r, disc exponent 2(t−1). If H splits, two totally ramified fields degree r (the two residue classes of alpha^r/p), w=1. If H irreducible, one field with r ramification, f=2, w=1: residue alpha^r/p generates degree2, forcing at least 2r degree. In either case tame field disc t−2, order index r. Simultaneous Smith list r zeros and r ones. These formulas equally describe the diagonal local class map in the split case, not the product of separate ranks.
+
+(D) Single side, t=2r, H(Z)=(Z−lambda)^2. The following exact intrinsic extra-depth parameter replaces a generic residual-nonsingularity assumption. Let E0 be a finite unramified extension of Q_p followed by adjoining pi^r=p, with unramified part containing all rth roots of lambda and all rth roots of unity. The scaled polynomial 
+    P(Y)=p^(−2)F(pi Y) in O_{E0}[Y]
+is monic integral, reducing to (Y^r−lambda)^2. It Hensel-factors into r monic quadratic cluster factors P_z, one for each rth root z of lambda in residue field. Each P_z has nonzero discriminant of positive integral valuation s=v_{E0}(disc P_z) (v_E0(pi)=1), the SAME for every z. To see equality, tame automorphisms pi→zeta pi fixing the unramified base send the scaled polynomial to P(zeta Y), and permute the quadratic clusters transitively, preserving discriminant valuation; the monic renormalization changes by a unit.
+
+Roots of F in different clusters have difference valuation 1/r. Within each of r double clusters, difference valuation is 1/r+s/(2r), by the quadratic discriminant formula after scaling. Therefore
+    v_p disc F = 2(t−1)+s. 
+If s is odd, the cluster quadratic is totally ramified over E0, hence every positive root has ramification index 2r over Q_p: a tame field of index r becomes unramified over E0 after an unramified extension, since tame fields with ramification index r are generated over the maximal unramified base by p^(1/r) (Hensel supplies roots of units). As the slope forces e divisible r, only e=r or2r possible. Thus there is exactly one field e=2r,f=1,w=2. If s is even, the cluster quadratic splits or is unramified over E0 after extracting its valuation square; hence each positive root field has e=r,w=1, and f-sum is2. The field-algebra tame discr exponent is respectively t−1 or t−2. In both branches
+    v_p[O:R] = r+floor(s/2),
+    sum Smith exponents = r+ceil(s/2),
+    number of zero Smith exponents = r. 
+This treats all possible residual-double contacts without imposing a new genericity premise. The distribution of the r positive elementary divisors beyond those aggregate constraints is not claimed in this note.
+
+The order index formula used throughout is the elementary discriminant-index relation for the full product of separable local fields. All F root comparisons take place in a common algebraic closure and valuation normalizes v_p(p)=1.
+
+## Consequence and scope
+Every actual non-repeated-residual exact p² contact now has explicit simultaneous local Kummer tower size from the stated lists, with no cofactor shape assumption. The repeated-residual branch is reduced to r identical quadratic cluster discriminant depths and explicit total Smith deficit. These are automatic canonical order invariants; they demonstrate local arithmetic distinctions, not that an arbitrary exterior p² owner cannot exist. No fixed-shift squarefree-infinitude theorem follows.
