@@ -349,3 +349,105 @@ for th,al,M in rows:
 Trial division p increasing through every integer only removes actual prime factors because all smaller prime factors have already been divided out. Thus the finite rational check does not rely on numerical logs or on heuristic primality.
 
 Finally each fixed ray with \(b\ge M\) contributes at most \(x^{1/M}\) members up to \(x\), and at most its core \(a\) can be \(M\)-power-free (any root \(m>1\) supplies a prime exponent at least \(b\)). This proves the announced counting and finiteness conclusions. No claim that the exceptional spectral sets actually have convergent reciprocal sums, and no resolution of the fixed-shift squarefree-infinitude question, is made.
+
+---
+
+## Appendix: Product solvability and sharper Brun–Titchmarsh bound push the conditional ray exponent from 60 to 2520
+
+Continuation of the iterated power-ray classification above. Uses the same cited Ogarko profile, classical finite Chebotarev/Kummer calculations, and fixed-height nonabelian splitting lemma. No extra zero-free theorem or other new analytic hypothesis. The proof concerns eventual-good shifts, not fixed-shift squarefree infinitude.
+
+The refined conclusion is: under convergence of the reciprocal sum of odd prime indices \(\ell\) for which the entire nonabelian factor \(L_\ell=\zeta_{\mathbb Q(2^{1/\ell})}/\zeta_\mathbb Q\) has a nontrivial zero \(\beta>0.5035,\ |\gamma|\le50\), all good positive shifts are contained in finitely many rays \(a\mathbb N^b\) with \(b\ge2520\), hence count \(O(X^{1/2520})\) and finitely many 2520-power-free shifts. This replaces the exponent 60 for the same \(\theta,T\). It follows from two sharper but elementary numerical/local estimates.
+
+## 1. Product lower bound for solvability mass in a fixed ray
+
+For a ray \(c=a m^b\) with odd positive core \(a\), the local solvability tests are \(v_\ell(\log(-a))\ge\min(v_\ell(r(p)),v_\ell(b))\), as in previous proof. Let \(e_\ell=v_\ell(b)\). For odd prime \(q\mid b\) put
+\[
+D_q=1-\frac{q}{q^3-1}(1-q^{-3e_q}),\qquad
+P_b=\prod_{q\mid b,\ q\ {\rm odd}} D_q,\qquad
+L_b=\max_{q\mid b,\ q\ {\rm odd}}\frac{1-D_q}{D_q}
+\]
+(with \(L_b=0\) for an empty product). We have \(L_b\le3/23\). Define the uniform lower 2-compatible ratios
+\[
+B_0=1,\quad
+B_1=\tfrac34-\tfrac14L_b,\quad
+B_2=\tfrac{11}{16}-\tfrac1{16}L_b,\quad
+B_e=\tfrac{75}{112}-\tfrac5{112}L_b\ (e\ge3).
+\]
+Then the density of primes satisfying all solvability conditions is at least
+\[
+\widetilde D_b=P_b\, B_{v_2(b)}.
+\]
+
+Proof: for \(a>1\) write \(a=d^h\) with \(d\) odd not a perfect power, and let \(d_0\) be its squarefree kernel. At odd \(q\), impose the stronger requirement using \(\log d\) rather than \(\log(-a)\); its truncated incompatibility mean is \(1-D_q=\sum_{j=0}^{e_q-1}q^{-3j-2}\) by the previous proof. Conditional on the exact cyclotomic depths \(k=v_q(p-1)\), its compatibility weight \(w_q(k)\) is 1 for \(k=0\) and otherwise \(1-(1-1/q)\sum_{j=0}^{\min(k,e_q)-1}q^{-2j-1}\). The full odd-radical Kummer groups are independent over the cyclotomic field, so the odd weight product is \(P_b\); this is not a union-bound approximation. If \(q\mid d_0\) is among the tested odd factors of b, then
+\[
+\mathbb E((p/q)w_q) = -(1-D_q)
+\]
+because the character is balanced unweighted and the weight differs from 1 only on \(p\equiv1\bmod q\). If a prime of \(d_0\) is outside those factors, its Legendre bit is independent and balanced. Therefore, under the product odd weight measure, \(L=\prod_{q\mid d_0}(p/q)\) has normalized mean \(\lambda=0\) if any factor is untested, otherwise \(\lambda=\prod_{q\mid d_0}[-(1-D_q)/D_q]\); in either case \(|\lambda|\le L_b\). The 2-adic cyclotomic classes separate from the odd ones by CRT, and the 2-power radical translations separate by coprime degree, as in the earlier exact single-shift proof.
+
+If \(a\) is nonsquare, let \(\chi=(-d/p)=(-1/p)^uL\) with \(u\equiv(d_0+1)/2\bmod2\). On \(p\equiv3,5\bmod8\) all 2-tests pass; on \(p\equiv7\bmod8\) compatibility iff \(\chi=1\); and on \(p\equiv1\bmod8\) compatibility requires \(L=1\), then compares independent uniform half-logs. If \(a\) is square, \(p\equiv7\bmod8\) always fails the first bit and \(p\equiv3,5\bmod8\) always passes; on \(p\equiv1\bmod8\) target sign is +1. For square \(a=d^h\) with \(v_2(h)=1\), the parity of the target half-log is the quadratic sign \(L\), and conditional on that sign its remaining bits are uniform independently of the half-log of 2. If \(v_2(h)\ge2\), or \(a=1\), the target log on these \(k\ge3\) strata is divisible by 4.
+
+Evaluate the truncated 2-test:
+- \(e=0\) has no test.
+- \(e=1\): nonsquare \(a\) has ratio \(3/4+(1+(-1)^u)\lambda/8\ge3/4-L_b/4\); square \(a\) has \(3/4\).
+- \(e=2\): nonsquare \(a\) has ratio \(23/32+((4(-1)^u+3)/32)\lambda\ge23/32-7L_b/32\). Indeed the square-sign half-log comparison then has just one bit, success \(3/4\). For square \(a\) with \(v_2(h)=1\), an extra failure on \(p\equiv1\bmod8\) occurs exactly for odd target half-log and even base half-log, of weighted cost \((1-\lambda)/16\); hence ratio \(11/16+\lambda/16\ge11/16-L_b/16\). Other square cases have no extra failure at this depth. The nonsquare lower bound is at least the square lower bound since \(1/32-5L_b/32>0\).
+- \(e\ge3\): use the full 2-test, which is stronger than the truncated one. The previously proved exact full ratio is \((159+(28(-1)^u+19)\lambda)/224\) for nonsquare \(a\), and \((75+5\lambda)/112\) for square \(a\) with \(v_2(h)=1\); for higher powers or \(a=1\) it is at least \(11/16\). Comparison shows that all are at least \(75/112-5L_b/112\): for the nonsquare case use \(9-37L_b>0\).
+
+The other positive core \(a=1\) causes no odd test obstruction and has 2-ratios no smaller than these lower bounds, so also satisfies the product. This completes the proof of \(\widetilde D_b\).
+
+The relative-root union lemma from the iterated classification is unchanged, except choose \(H=30,k=12R_{\max}\); the discarded high-depth density is at most \(\sum_{m\ge2}m^{-30}<10^{-8}\), and candidate-union failure is at most \(e^{-12}<0.000007\). Thus the union-compatible finite Chebotarev set has density \(>\widetilde D_b-0.0001\) whenever that many roots are simultaneously independent outside the tested prime set.
+
+## 2. Sharper weighted BT removal
+
+In the ordinary determinant profile, the previous estimate for deleting primes with an index factor \(\ell\ge p^\alpha\) used coefficient \(4\log(1/(2\alpha))\). Retaining the dependence of the BT denominator on the exponent of \(\ell\) improves it to
+\[
+2\log((1-\alpha)/\alpha).
+\]
+Indeed on a fixed profile bin \([an,bn]\) of width \(\Delta n\), for \((12n/11)^\alpha\le\ell\le\sqrt{12n}\log(12n)\), interval Brun–Titchmarsh times \(\log(12n)\) gives at most
+\[
+(2+o(1))\Delta n/(\ell(1-u)),\qquad u=(\log\ell)/(\log n),
+\]
+uniformly because \(u\in[\alpha+o(1),1/2+o(1)]\). Mertens implies the finite measures \(\sum_{\ell} \ell^{-1}\delta_{\log\ell/\log n}\) on that compact logarithmic exponent interval converge weakly to \(du/u\): verify on each fixed subinterval via the prime reciprocal sum \(\log\log y+M+o(1)\), then approximate the continuous bounded weight \(1/(1-u)\) by steps. Thus the per-bin weighted cost divided by \(\Delta n\) is at most \(2\int_\alpha^{1/2}du/(u(1-u))+o(1)=2\log((1-\alpha)/\alpha)+o(1)\). Sum profile bin maxima and refine the partition exactly as before, multiplying by \(I\). Larger \(\ell\) still cost \(o(n)\) via the small-order product bound.
+
+## 3. Exact exponent-2520 certificate
+
+Use \(\theta=.5035,\alpha=.49635,\kappa=.001,T=50\). The fixed-height spectral lemma requires
+\[
+\theta+\alpha(1+\kappa\theta^2)=.9999758308052875<1,
+\quad \kappa(1-T^2/2)=-1.249<-1,\quad
+1/2+\alpha\kappa/4<1 .
+\]
+The contour exponent is also negative. Let \(x=(1-\alpha)/\alpha-1\), so \(2\log((1-\alpha)/\alpha)<2(x-x^2/2+x^3/3)\). The exact rational product comparison gives
+\[
+\min_{1\le b<2520}\widetilde D_b=\frac{136}{245}=.555102040816326\ldots \quad (b=840\text{ attains this}),
+\]
+and
+\[
+136/245-0.0001-0.5254231-2(x-x^2/2+x^3/3)>0.000378.
+\]
+Both inequalities were checked with exact rational arithmetic. Reproducible pseudocode:
+
+~~~python
+from fractions import Fraction as Q
+def Dtilde(b):
+    n=b; e2=0
+    while n%2==0:
+        e2+=1; n//=2
+    d=Q(1); L=Q(0); q=3
+    while q<=n:
+        e=0
+        while n%q==0:
+            e+=1; n//=q
+        if e:
+            w=1-Q(q,q**3-1)*(1-Q(1,q**(3*e)))
+            d*=w; L=max(L,(1-w)/w)
+        q+=2
+    B=[Q(1),Q(3,4)-L/4,Q(11,16)-L/16,Q(75,112)-5*L/112][min(e2,3)]
+    return d*B
+v=min(Dtilde(b) for b in range(1,2520))
+assert v==Q(136,245)
+alpha=Q("0.49635"); theta=Q("0.5035"); x=(1-alpha)/alpha-1
+assert v-Q("0.0001")-Q("0.5254231")-2*(x-x*x/2+x**3/3)>Q("0.000378")
+assert theta+alpha*(1+Q("0.001")*theta**2)<1
+~~~
+
+Therefore the positive local determinant margin after medium-factor cutoff is uniform for *every* fixed ray exponent \(b<2520\). If the exceptional field reciprocal sum converges at \(\theta=.5035,T=50\), the same fieldwise splitting removal and maximal-root-family argument refines each such ray into finitely many rays with exponents \(bq\ge2b\). As in the proven induction, start at \(b=1\), refine low exponents only; finitely many levels suffice. The resulting finite rays have exponents at least 2520, proving the stated conditional count and finiteness. This needs neither the additional uniform zero-free preprint nor any change to the fixed-height spectral proof, only the sharper finite local weights and BT denominator.
