@@ -73,3 +73,38 @@ The lower bound (5) is \((C\log2-o(1))X\log(2X)\). For example fix \(\delta=1/10
 Therefore each window has at most \(r(t-1)\) actual rows (one less than \(t\) for each local quotient). Partition the dyad into \(O(X/H+1)=O(t^2/\delta)\) windows with integer endpoints; (1) follows. No parameter depends on \(D\) or the field discriminant, no field-specific norm estimate was invoked, and no prime squarefree hypothesis was used.
 
 Summation over dyads yields \(O_{r,c,d}(\log^4(2Y))\) occurrences of any one bounded-degree field through \(Y\). A finite menu of fixed shifts and exponents satisfies the sum of the corresponding uniform bounds. These count exact full-height fields and kernels, including those arising from genuine repeated-power cofactors. They do not preclude isolated repeated prime divisors with unrelated kernels in every row.
+
+## Uniform moving shifts and normalized radical fields
+
+The same direct argument accommodates a substantially growing menu of actual shifts. Fix \(r\ge2\), \(d\ge1\). There is \(\kappa=\kappa_{r,d}>0\) such that, uniformly for \(1\le Z\le\exp(\kappa X/\log(2X))\) and every field \(K\subset\mathbb C\) of degree at most \(d\), the number of distinct **labels** \((n,c)\) satisfying
+\[
+ X\le n\le2X,\quad 0<|c|\le Z,\quad
+ \left(\frac{n!}{|c|}+\operatorname{sgn}(c)\right)^{1/r}\in K
+\]
+where the positive real root is used, is
+\[
+ O_{r,d}\!\left((1+\log Z/\log(2X))(\log(2X))^3\right). \tag{7}
+\]
+In particular this gives \(O_{r,d,A}(\log^3 X)\) labels for every polynomial shift range \(Z\le X^A\), and \(o(X)\) even for \(Z\le\exp(X^\theta)\) with any fixed \(\theta<1\). This is uniform in the whole shift menu, not merely a sum of fixed-\(c\) estimates. The radical normalization is essential to this formulation.
+
+To prove it, take \(t,H\) as before, now with \(C,\delta\) fixed in terms of \(r,d\), and \(\kappa\) chosen sufficiently small after \(C\). Group labels by sign \(\epsilon=\operatorname{sgn}c\). In an integer-endpoint window, define \(Q=n!/(M!|c|)>0\), and \(w=(M!Q+\epsilon)^{1/r}\). If two labels of the same sign have equal \(Q\) at indices \(n<m\), then \(m!/n!=|c_m|/|c_n|\le Z\). Thus each distinct \(Q\) represents at most \(1+\lfloor\log Z/\log X\rfloor\) labels (one at each index, because the sign and normalized value determine the shift). Select one label per \(Q\).
+
+At the fixed place of \(K\) above 2 we have \(v_2(M!Q)\ge v_2(M!)-\log_2 Z\gg X\). Consequently the normalized radical satisfies \(w=\alpha (1+\epsilon M!Q)^{1/r}\) in the completion for some \(\alpha^r=\epsilon\), giving at most \(r\) choices. This follows by dividing the actual \(w\) by the convergent rational 2-adic binomial series. Suppose there are \(t\) distinct nodes of the same sign and quotient \(\alpha\). Order the nodes \(Q_1<\cdots<Q_t\). Write \(U=\prod_{i=1}^t|c_i|\) and take
+\[
+ B_i=U^{t-2}\frac{\prod_{k<l}(Q_l-Q_k)}
+                  {\prod_{j\ne i}(Q_i-Q_j)}.
+\]
+Each \(B_i\) is an integer: the remaining product has pairs on the \(t-1\) nodes other than \(i\), where the denominator of a node occurs at most \(t-2\) times. Its magnitude is at most \(U^{t-2}(2X)^{H(t-1)(t-2)/2}\), since \(0<Q_i\le(2X)^H\). All power moments through \(t-2\) still cancel. The number \(E=U\sum_i B_i w_i\) is integral; indeed \(|c_i|w_i\) is integral because its \(r\)-th power is the integer \(|c_i|^{r-1}n_i!+\epsilon |c_i|^r\). Nonvanishing follows as before from the nonzero derivative of order \(t-1\) of \(f(Q)=(M!Q+\epsilon)^{1/r}\) on the interval between the positive nodes, where \(M!Q\ge M!/Z\gg1\).
+
+The denominators in the canceled moments cause no difficulty. For every \(j\), \(v_2(Q_i^j)\ge-j\log_2 Z\), while all \(B_i\) are integers. Since \(\alpha\) is a unit, expansion from order \(t-1\) gives
+\[
+ v(E)\ge(t-1)\left(v_2(M!)-\log_2 Z-v_2(r)-1\right).
+\]
+The additional factor \(U\) is integral and can only improve this. Its norm thus satisfies the lower estimate (5) with the extra subtraction \((t-1)\log Z=O(X)\) in real logarithmic units. At archimedean places use \(|\sigma(w_i)|\le((2X)!+Z)^{1/r}\) and \(U\le Z^t\), giving
+\[
+ \log|N(E)|\le d\log t+\frac{dH(t-1)(t-2)}2\log(2X)
+ +d(t-1)t\log Z+\frac dr\log((2X)!+Z).
+\]
+The coefficient of \(X\log(2X)\) on the right is at most \(2d/r+d\delta/2+dC^2\kappa+o(1)\). Choose \(C\) first with \(C\log2>2d/r+1\), then \(\delta>0,\kappa>0\) small so the strict norm contradiction remains. All signs, denominator exponents, and field-degree constants are uniform.
+
+There are at most \(r(t-1)\) distinct nodes for each sign per window, multiplied by the equal-node multiplicity above; summing \(O(t^2/\delta)\) windows gives (7). No discriminant or factor-height restriction has entered.
