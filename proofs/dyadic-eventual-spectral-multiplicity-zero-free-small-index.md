@@ -112,3 +112,43 @@ Every retained field belongs to the field-intrinsic set \(E^\dagger\). Put \(Y=(
 The same reasoning with the separately named Cureton–Thorner 31/32 input and the previous positive-density theorem makes the lower cutoff \(X^{.0312}\), yielding a polynomial count \(\# E_*(Y)\gg Y^{.0312/.49881}\) in addition to the logarithmic-density assertion. This last polynomial-count version depends explicitly on that additional preprint theorem; the logarithmic-count theorem above does not.
 
 The result gives stronger unavoidable growth of the exceptional nonreal inventory under the hypothetical good-shift premise. It does not independently prove scarcity contradicting that premise, nor address fixed-shift squarefree infinitude.
+
+
+---
+
+## Small-index cutoff with loglog-square denominator
+
+The preceding multiplicity-gap theorem improves its field-count denominator from \((\log\log Y)^3\) to \((\log\log Y)^2\), at the cost of an unspecified absolute positive constant. This is a short optional refinement of that proof.
+
+By the established gap for nonabelian zeros,
+\[
+1-\beta\ge c_0/(\ell\log(\ell(|\gamma|+3)))\qquad(\ell\ge5).
+\]
+For fixed sufficiently small absolute \(\kappa>0\) let
+\[
+T_1(X)=\kappa\log X/(\log\log X)^2 .
+\]
+If \(\ell\le T_1(X)\) and \(|\gamma|\le(\log X)^2\), then for all large \(X\), \(\log(\ell(|\gamma|+3))\le4\log\log X\). Hence
+\[
+(1-\beta)\log X\ge c_0\log\log X/(4\kappa).
+\]
+Choose \(\kappa\le c_0/16\) and \(\kappa\le1\). Then \(X^\beta\le X/(\log X)^4\). The fixed smooth zero-sum estimates in the preceding proof give per normalized field cost \(O(X(1+\log\ell)/(\log X)^4)\) plus negligible Gaussian high-height tail. Summing even over all \(\ell\le T_1(X)\le\log X\) gives \(o(X)\). The cyclotomic subtraction and pole/error bounds are unchanged.
+
+Thus the entire local severe-field bank theorem remains true with \(T_1(X)\) replacing \(T_0(X)=\log X/(\log\log X)^3\). Under the hypothetical eventually-good shift, reciprocal mass \(>2\cdot10^{-5}\) above \(T_1(X)\) forces more than \(2\cdot10^{-5}T_1(X)\) distinct severe indices in each band. For every retained \(\ell\),
+\[
+\log X<\kappa^{-1}\ell(\log\log X)^2
+<4\kappa^{-1}\ell(\log\ell)^2
+\]
+for large \(X\) (since \(\log\ell>\frac12\log\log X\)). The signed phase lower bound \(|\gamma|>.3/\log X\) therefore implies \(|\gamma|>.075\kappa/(\ell(\log\ell)^2)\). Set \(\eta=.07\kappa>0\).
+
+With \(Y=(11X)^{.49881}\), the intrinsic index set carrying some nonreal zero
+\[
+\beta>.501189,\qquad
+\eta/(\ell(\log\ell)^2)<|\gamma|\le.46
+\]
+has actual counting lower bound
+\[
+\#\{\ell\le Y:\ell\text{ in the intrinsic set}\}
+\gg \frac{\log Y}{(\log\log Y)^2}
+\]
+for every sufficiently large \(Y\), under the hypothetical good-shift assumption. No additional analytic theorem is used. The gap order itself is also available from classical Hecke zero-free estimates, as noted in the preceding derivation; the conclusion applies it to the actual arithmetic-compatible split-prime bank.
