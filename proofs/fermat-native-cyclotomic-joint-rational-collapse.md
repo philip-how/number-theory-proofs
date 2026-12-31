@@ -31,3 +31,31 @@ in both low- and high-owner-height regimes. No ABC or prime distribution input.
 For D=8, d=4, the class number of Q(ζ₈) is one: the Minkowski bound is (4/π)^2 (4!/4^4) sqrt(256)<3, so each ideal class has an ideal of norm 1 or 2. The only prime of norm2 is (1−ζ₈), since 2 is totally ramified and Norm(1−ζ₈)=2. Thus a principal generator exists for every P^h and we may take I=J₀=1, B=κ=1. In particular every actual square owner p²|2^(4m)+1 (m≥1) has a balanced integral generator W of P² whose canonical cofactor V=(2^m−ζ₈)/W cannot have a joint rational reconstructing fraction at the other three p-adic places of height below c p^(3/2). This is a pointwise obstruction to a particular multi-place residual profile, even for a singleton actual owner.
 
 If κB is nonsquare, (2) is a necessary norm equation, not generally impossible. The argument also does not force the simultaneous rational fraction to exist under arbitrary actual square divisibility. In particular this is not a proof of fixed-shift squarefree infinitude in Erdős #1102.
+
+
+## ABC exclusion of joint algebraic residual profiles at actual even and odd cyclotomic depths
+
+Appendix to the simultaneous rational residual collapse in power-of-two cyclotomic fields (31 December 2026). This extends the same exact-coordinate argument to an algebraic numerator, rational denominator, then a fully algebraic fraction. It uses the named external independently verified rational ABC theorem. Unlike the quadratic one-place result, the exponent budget at h=2 is positive because d≥4. The assumption remains joint reconstruction at all nonowner p-adic places.
+
+Use D=2^t, t≥3, d=φ(D)≥4, K=Q(ζ_D), z=ζ_D, η=a−z, native p^h, bank and bounded compensator W with Norm W=κ B p^h, chosen balanced, as in the preceding proof. Suppose a single fraction α/b with α∈O_K nonzero, house ≤H, and positive integer b≤H, p∤b, reconstructs V=η/W at every Q≠P over p modulo Q^h. No coprimality between α and b is needed.
+
+As before Wα−bη is divisible by p^h O_K. The coefficient magnitudes of Wα are at most C_K H(κ B p^h)^(1/d), since the multiplication map and inverse embedding matrix are fixed. The nonconstant coefficients of Wα+bz are therefore exact multiples of p^h, with magnitude less than p^h whenever H(κ B)^(1/d)≤c_K p^(h(1−1/d)). Consequently
+   Wα=u−bz,   u∈Z,
+and taking norms yields u^d+b^d=κ B A p^h where A=Norm α∈Z_{>0}, A≤H^d. In particular u≠0, because b is a p-unit. If h even and κ B A is square then this is already impossible by Fermat's fourth-power theorem. Unlike the earlier rational case, there is no need to force α=±1.
+
+More generally fix h≥2 and ε,η₀≥0 satisfying
+    ε/d + 2η₀ < h(1−1/d)−1.                                  (3)
+Assume B≤p^ε and H≤p^η₀. Then the exact coefficient smallness follows (ε/d+η₀<h(1−1/d)). Set g=gcd(u,b), x=|u|/g>0, y=b/g>0. Because p∤b, p∤g; since g^d divides κ B A p^h, k=κ B A/g^d is a positive integer. Thus
+    x^d+y^d=k p^h,   gcd(x,y)=1,   k≤κ B H^d,   y≤H.
+This is a primitive positive abc triple. Its radical is at most x y k p, and x≤(k p^h)^(1/d). Apply the named independently kernel-verified rational ABC theorem (Alpöge–Anonymous–Claude, pinned d4095ece07abc1a29b3b774a14932f72dc158b13, statements/AbcInequalityRationals.lean; Sutherland report https://math.mit.edu/~drew/alpoge-anon-claude/) in the fixed-increment form C≪_δ rad(ABC)^(1+δ). Taking logs and substituting the upper bound for x gives
+    h(1−1/d)−1 ≤ (log_p k)/d + log_p y + O_{h,ε,η₀,d}(δ)+o(1)
+                  ≤ ε/d+2η₀+O_{h,ε,η₀,d}(δ)+o(1).
+Choose a sufficiently small fixed δ>0, contradict (3). Thus for every sufficiently large actual p, at every height, no such joint fractional reconstruction with rational denominator exists under (3). At critical h=2 this is the nonempty range ε/d+2η₀<1−2/d (for D=8, ε+8η₀<2).
+
+For a general algebraic fraction α/β with both nonzero integral, both houses ≤H, and β a unit at all places above p, rationalize the denominator:
+    b=Norm β>0,   α'=α·b/β∈O_K.
+The norm product identity shows both b and the house of α' are at most H^d; p∤b. Therefore the previous result with H replaced by H^d excludes joint reconstruction under
+    ε/d+2dη₀ < h(1−1/d)−1.                                   (4)
+If H^d<p, the global p-unit condition on β is automatic because Norm β is a positive integer ≤H^d<p. In particular in critical h=2, (4) itself implies dη₀< (1−2/d)/2<1, so no extra denominator condition is needed. For D=8 and h=2, (4) becomes ε+32η₀<2, including empty-bank positive exponents η₀<1/16. This is a quantified pointwise obstruction to all sufficiently small joint algebraic residual representations of actual square owners, not just the norm-square subfamily.
+
+The result still says nothing about arbitrary single-place sources or guarantees the existence of a small simultaneous representation. In particular it is not an actual fixed-shift squarefree-infinitude proof.
