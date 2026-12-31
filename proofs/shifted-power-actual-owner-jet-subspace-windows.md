@@ -73,3 +73,29 @@ The Subspace/Siegel part is unchanged except B∼α Y^t, so B=β_0 T^b and Y=η 
 
 
 Classical references: H. P. Schlickewei, *The p-adic Thue–Siegel–Roth–Schmidt theorem* (1977); see the exact rational-vector statement in [Evertse's p-adic Subspace Theorem notes, Theorem 1.1](https://pub.math.leidenuniv.nl/~evertsejh/dio2011-padicsubspace.pdf). For the S-integral form of Siegel's theorem, see the explicit formulation in [Alvanos, Bilu and Poulakis, *Characterizing algebraic curves with infinitely many integral points*](https://arxiv.org/abs/0907.2097). No priority or effectiveness claim is made.
+
+
+## 9. Polynomial S-unit actual owner windows
+
+The weighted jet proof gives a more general statement with arbitrary finite S and polynomial source, not just one-base exponential.
+
+Fix a finite set S of rational primes, nonzero polynomial P∈Q[X] of degree d≥1 and positive leading coefficient, integer e≥2, rational β>0, positive algebraic r, and θ<e/(e+β) with θ>0. Suppose every nonzero complex root of P has multiplicity <e. Let δ=d/(e+β). For positive S-smooth integers U (prime divisors in S) tending to infinity, consider actual positive integers B,J with B^e J=P(U) and
+    |J−rB^β|≤C B^(β−1+θ).
+If either (i) ord_0(P)<eδ, or (ii) the prime-to-S part of B is unbounded along the claimed solutions, then there cannot be infinitely many such solutions. In case (i), all sufficiently large U are excluded without extra restrictions. In case (ii) the set of outside-S parts of B among all solutions is bounded, in particular every sufficiently large exterior prime B is excluded. All constants may depend on fixed data, and the cutoff is ineffective.
+
+### Reduction and weighted proof
+
+Write δ=t/q in lowest positive integers t,q. Since U is an S-smooth integer, U=C_0 Y^q with C_0 a fixed choice from finitely many S-smooth q-power-free factors and Y a positive S-smooth integer. Pass to one choice along any infinite sequence. Then F(Y)=P(C_0 Y^q) has degree k=dq=(e+β)t; let s=k−et=βt, a positive integer. Its leading coefficient L>0. The hypotheses on nonzero root multiplicities hold unchanged since Y→C_0Y^q is unramified away from 0. Also a=ord_0(F)=q ord_0(P). The actual equation is B^e J=F(Y), and the window means B∼αY^t, α=(L/r)^(1/(e+β)). In fact B/Y^t−α=O(Y^−λ) for λ equal to min(t(1−θ),1) if one compares only to the constant α, due to the lower-degree F terms. To retain the full exponent when t(1−θ)>1, use instead the **analytic moving center** α(z)=(z^k F(1/z)/r)^(1/(e+β)) near z=0, positive at z=0. This has fixed analytic Taylor series with algebraic coefficients (choose the real-positive branch), and
+    v=B/Y^t−α(z)=O(Y^−t(1−θ)), z=Y^−1.
+This follows by comparing B^e J to rB^(e+β) and using the mean-value theorem, exactly as in the weighted fixed-binomial case. Let λ=t(1−θ)>ts/k.
+
+Use retained weighted monomial basis B^i J^l Y^u, ti+sl+u≤D, excluding i≥e,l≥1, as before. Normalize by Y^D. The analytic functions are
+    z^h (α(z)+v)^(i−e l) [z^k F(1/z)]^l,
+    h=D−ti−sl−u≥0.
+Since α(0)≠0, the two-variable Taylor expansions converge with algebraic coefficients. The same descending linear-algebra basis of canceling jets gives arch product O(Y^(D N_D−Σw_i)), weights λh+b, and the same N_D~kD²/(2ts), U_D~kD³/(6ts). At every p∈S use coordinate forms; since Y is S-smooth, finite product ≤Y^−U_D. Complete exponent [k/(3ts)](1−√(λ k/(ts)))D³+O(D²) is strictly negative for large fixed D. The polynomial quotient basis independence follows from lex leading monomial B^eJ; irreducibility follows as before because F(Y)≠0 and coprime to B. Subspace theorem gives a proper algebraic curve containing infinitely many actual points.
+
+### Exceptional curves
+
+Apply Siegel to B,J,Y,1/Y, enlarging S and coefficient number field finitely. The normalization has two punctures, Y=η T^d0, B,J Laurent polynomials. The identity B^e J=F(ηT^d0) shows B has no finite nonzero root since the nonzero root multiplicities of F are <e and the composition is unramified there. Hence B is a monomial, and B∼α Y^t implies B=ρ Y^t for fixed positive rational ρ. Consequently B's prime-to-S part is bounded by the prime-to-S part of the numerator of fixed ρ (after cancellation), excluding an unbounded exterior part. To prove the full claim in case (i), a=q ord_0(P)<et. Write F(Y)=Y^a G(Y), G(0)≠0 rational polynomial. Fix a denominator clearing ρ and G. At a prime ℓ∈S with Y having unbounded valuation on a subsequence (one exists since S finite and Y→∞), the valuation of G(Y) equals the fixed valuation of G(0) for large v_ℓ(Y). Thus v_ℓ(F(Y))=a v_ℓ(Y)+O(1), but B^e|F(Y) requires at least et v_ℓ(Y)+O(1), contradiction. This proves both versions.
+
+For the original binomial P(X)=X+c one recovers the fixed-base theorem and extends the base to any positive integer supported on a fixed finite prime set. The moving analytic center handles all fixed polynomial source lower terms. The theorem remains a quantitative thin profile exclusion and cannot remove arbitrary singleton square owners.
