@@ -133,10 +133,76 @@ For distinct positive integers u,v, |u²-v²|>=max(u,v). Hence left magnitude >=
 
 Therefore every admissible (good h,D) counted by the large sieve corresponds to at most four actual indices in [N,N+N^θ] (subset of [N,2N]). The number of good-class rows with D_n<=Y=N^{τ'} is O(N^{θ-δ}). Bad-class rows were O(N^θ/sqrt(log X)+L). Since n<=2N and τ'>τ, eventually n^τ<=Y throughout interval. Combining both exceptional counts proves the theorem. Natural density follows by partition into dyadic intervals for θ=1 and summing the o(N) exceptions.
 
-## 6. Conditional extension and exact scope
+## 6. Extension using the new smooth-prime supply and exact scope
 
-If the shifted-smooth-prime bound is available for every fixed smoothness exponent (rather than the unconditional Lichtman threshold), the proof works for arbitrary fixed τ>0 and arbitrary θ>0 up to 1. In particular it would imply density-one superpolynomial parity-kernel growth (for every fixed exponent, and by a diagonal choice some arbitrarily slow exponent function tending to infinity). One recent manuscript claims exactly the necessary prime supply: OpenAI, Weighted dilation graphs, smooth shifted primes and totient fibers (24 September 2026), Theorem 1.2, https://github.com/openai/math/tree/main/preprints/Weighted-Dilation-Graphs-Smooth-Shifted-Primes-and-Totient-Fibers-September-24-2026. It asserts x^{1-o(1)} primes p∈(2x,5x] with p-1 x^δ-smooth for every fixed δ>0, which suffices by replacing the bank's upper bound 2X by 5X and its size bound by X^{1-o(1)}. This dependency has not been independently audited in this investigation (see also arXiv:2610.15674 explicitly treating that manuscript as conditional). Therefore we keep this arbitrary-τ extension conditional on correctness of that preprint, distinct from the unconditional τ<32 sqrt(e)/15 theorem above.
+If the shifted-smooth-prime bound is available for every fixed smoothness exponent (rather than the unconditional Lichtman threshold), the proof works for arbitrary fixed τ>0 and arbitrary θ>0 up to 1. In particular it would imply density-one superpolynomial parity-kernel growth (for every fixed exponent, and by a diagonal choice some arbitrarily slow exponent function tending to infinity). One recent manuscript claims exactly the necessary prime supply: OpenAI, Weighted dilation graphs, smooth shifted primes and totient fibers (24 September 2026), Theorem 1.2, https://github.com/openai/math/tree/main/preprints/Weighted-Dilation-Graphs-Smooth-Shifted-Primes-and-Totient-Fibers-September-24-2026. It asserts x^{1-o(1)} primes p∈(2x,5x] with p-1 x^δ-smooth for every fixed δ>0, which suffices by replacing the bank's upper bound 2X by 5X and its size bound by X^{1-o(1)}. The original version of this note kept this dependency conditional. The appendices below document the exact subsequently formalized supply theorem, its reported Lean verification, and improved exceptional estimates. We rely on that externally verified theorem for arbitrary τ, distinct from the τ<32 sqrt(e)/15 theorem above, which uses only the older Lichtman input.
 
 Neither theorem excludes all arbitrary prime squares; even superpolynomial parity-kernel growth allows square divisors with exponentially sized cofactors. No fixed-shift squarefree-infinitude or full Erdős #1102 claim is made.
 
 AI-assisted mathematical research; this is a partial actual-kernel result.
+
+## Appendix A: arbitrary polynomial parity-kernel thresholds via the externally formalized smooth shifted-prime supply
+
+31 December 2026. Dependency update and strengthened corollary to the preceding proof. AI-assisted partial result, not a fixed-shift squarefree-infinitude theorem.
+
+### A.1. Exact source and verification status
+
+OpenAI, *Weighted dilation graphs, smooth shifted primes and totient fibers* (24 September 2026), Theorem 1.2, has since been independently formalized by Yao Xu in Lean. The version-pinned source is release v1.0.0, commit dfce35707a67fce7362cb2bd95af8b80a0b0373e, of https://github.com/cadamcat/totient-fibers-lean4.
+
+The formal supply statement is exactly the needed analytic input: for every real 0<β<1/4 and σ>0, for all sufficiently large real X, there are at least X^(1−σ) primes q with 2X<q≤5X and every prime factor of q−1 at most X^β. In [Supply.lean](https://raw.githubusercontent.com/cadamcat/totient-fibers-lean4/dfce35707a67fce7362cb2bd95af8b80a0b0373e/Erdos821/Supply.lean), lines 14–21, the count is the cardinality of the filtered natural-number interval between the floors of 2X and 5X, equivalent to the displayed inequalities for positive X. There is no additional hypothesis on σ or any conjectural parameter.
+
+[Final/Assembly.lean](https://raw.githubusercontent.com/cadamcat/totient-fibers-lean4/dfce35707a67fce7362cb2bd95af8b80a0b0373e/Erdos821/Final/Assembly.lean) lines 53–81 constructs the package interfaces from named theorem proofs and proves `Erdos821.Final.supply` of that exact type. Its immediately following `Final.statement` uses this supply in applying `statement_of_supply`; [Theorem.lean](https://raw.githubusercontent.com/cadamcat/totient-fibers-lean4/dfce35707a67fce7362cb2bd95af8b80a0b0373e/Erdos821/Theorem.lean) proves the public theorem `Erdos821.erdos_821` by `Final.statement`. Thus the exact supply proof is on the reported theorem's transitive source chain, rather than an unrelated blueprint assumption.
+
+Xu's primary [verification record](https://github.com/cadamcat/totient-fibers-lean4/blob/main/docs/verification.md) explicitly pins the same v1.0.0 commit and records a successful fresh-clone build (9,940 jobs), the axiom list of the final theorem consisting only of propext, Classical.choice, Quot.sound, successful kernel replay of Erdos821.Theorem, and acceptance by both nanoda and the Lean kernel through Comparator. These are the author's reported executions; we inspected the exact source and verification report, but did not ourselves rebuild the 9,940 jobs or obtain a separate direct axiom listing of Final.supply. The verification record states later releases change no Lean statements or proofs. This is materially stronger evidence than the previously cited unverified manuscript alone. The corollary below is explicitly attributable to that externally formalized supply, not an independent proof of the supply theorem by us.
+
+### A.2. Strengthened corollary and proof
+
+Let b≥2 and c≠0 be fixed integers, and for all sufficiently large n write b^n+c=D_n y_n² with positive squarefree D_n. For EVERY fixed τ>0 and EVERY fixed 0<θ≤1, the above smooth-prime supply implies, uniformly for real N→∞,
+
+  # { n∈[N,N+N^θ] : D_n≤n^τ } = O_(b,c,τ,θ)(N^θ/loglog N + N^(θ−ε))
+
+for some ε>0 depending on the parameters. In particular, for each τ, D_n>n^τ on a set of natural density one; all actual square divisors z²|b^n+c on these rows have cofactor (b^n+c)/z²>n^τ. This is genuine unrestricted polynomial cofactor exclusion, in particular excluding every prime-square owner p≥sqrt((b^n+c)/n^τ).
+
+Here are the precise substitutions and estimates in the existing independently audited residue-bank proof. Choose τ'>τ and fixed α∈(0,1), u>4 so large that αu>max(1,τ'/θ). Choose σ>0 small with αu(1−σ)>1 and τ'(σ+1/(αu))<θ. Put y=(log N)^α, X=y^u and β=1/u. The exact hypotheses 0<β<1/4 and σ>0 are satisfied. The bank Q has s≥X^(1−σ) primes in (2X,5X], each with q−1 y-smooth; all are odd and coprime to b for large N. The modulus L=∏_(r≤y, r prime) r^floor(log(5X)/log r) contains every q−1 and satisfies log L=O_u(y)=o(log N) by the prime number upper bound.
+
+For each h mod L the bank loss s−s_h (primes supporting b^h+c≡0 mod q) has average O_b(s/log X), since ord_q(b)≥log_b(q+1), and each q excludes at most one class modulo its order. Call a class good when s_h≥s/2. Markov now gives O_b(L/log X) bad classes, occupying O_b(N^θ/log X+L) actual indices of any indicated interval. For each good h, squarefree kernels must match fixed Legendre symbols of b^h+c at all retained q.
+
+Put Y=N^τ', t=floor(log Y/log(5X)). Then t=(τ'/(αu)+o(1))log N/loglog N, while s_h≥(1/2)(log N)^(αu(1−σ)), so t=o(s_h) uniformly. The products of t distinct retained primes are all distinct odd squarefree integers ≤Y; their number H_h satisfies
+
+  log H_h ≥ t log(s_h/t)
+          ≥ (τ'(1−σ−1/(αu))+o(1))log N.
+
+Heath-Brown's quadratic large sieve, with the exact same parity/quadratic-reciprocity split as in the existing proof, gives uniformly in all good h and prescribed signs at most O_η(Y^(1+2η)/H_h) compatible squarefree D≤Y, for any fixed η>0. This is at most N^(τ'(σ+1/(αu)+2η)+o(1)). Choose η and ε>0 so that this exponent has strict margin below θ−2ε. Multiplication by L=N^{o(1)} incurs only an arbitrarily small power loss. The elementary same-parity gap argument in the existing note bounds the multiplicity of each D by four inside [N,2N], hence the good-class actual count is O(N^(θ−ε)). Since n≤2N and τ'>τ, n^τ≤Y eventually; the bad-class count above gives the asserted bound, using log X=αu loglog N and absorbing L.
+
+As a diagonal corollary there exists a nondecreasing function T(n)→∞ such that D_n>n^T(n) on a natural-density-one set. To see this, for each integer k choose strictly increasing thresholds N_k such that for every X≥N_k the exceptional proportion for exponent k among n≤X is at most 1/k, and take T(n)=max{k:N_k≤n}. For X in [N_k,N_(k+1)), monotonicity T(n)≤k implies the cumulative exceptional proportion ≤1/k. No rate of T(n) is asserted because the smooth-prime supply is not quantitatively uniform in β→0.
+
+This does not eliminate arbitrary p² contacts at intermediate/smaller primes with exponentially large cofactors, nor establish any fixed-shift squarefree-infinitude result. The bound for arbitrary τ uses the externally formalized supply above; the earlier Lichtman-only result remains directly independent of that dependency.
+
+## Appendix B: prime-exponent rows and arbitrary logarithmic exceptional savings with the formalized smooth supply
+
+31 December 2026. Addendum to the source-pinned arbitrary-threshold quadratic residue bank. Uses the exact independently reported formalized supply identified there. Existing [order-moment argument](shifted-power-smooth-bank-order-moments.md). Here the new lower bound is X^(1−σ), with arbitrarily small fixed σ>0, rather than X/(log X)^C.
+
+For every fixed b≥2, c≠0, τ>0, θ∈(0,1], that supply implies
+   # { n∈[N,N+N^θ]: D_n≤n^τ } ≪ N^θ exp(−a loglog N·logloglog N)
+for some a>0; D_n is the positive parity kernel of b^n+c. Thus every fixed τ gives superpolynomial-in-log savings in the exceptional fraction, and the same bound applies to every actual square-divisor cofactor ≤n^τ.
+
+In particular the conclusion D_n>n^τ has relative density one among PRIME exponent rows n, and simultaneously among any fixed finite family of shifts and fixed finite family of affine exponent forms n↦an+d, a≥1. The latter conclusion concerns parity kernel evaluated at the transformed exponent, not arithmetic progression of the sieve bank. These are actual unrestricted polynomial cofactor restrictions even on the prime rows used for ordinary singleton analysis.
+
+Proof. As in the previous appendix, choose τ'>τ, w=αu>max(1,τ'/θ), u>4, α∈(0,1), and take σ>0 small enough that w(1−σ)>1, τ'(σ+1/w)<θ and σ<1/16. The formalized supply provides s≥X^(1−σ) primes q∈(2X,5X] with q−1 smooth up to (log N)^α, X=(log N)^w. Their common modulus L is N^{o(1)}. Put T=X^(1/2−σ) and discard primes q with r_q=ord_q(b)<T. Each discarded prime divides one of b^j−1 for j<T, so the count is O_b(T²/log X)=o(X^(1−σ)), by taking logarithms of the product of these integers. The retained bank therefore still has s≥(1−o(1))X^(1−σ).
+
+For h uniform modulo L, write B(h)=number of retained q with b^h+c≡0 mod q. For each ordered J-tuple of bank primes, repeats allowed, the simultaneous vanishing event occupies at most one class modulo lcm(r_1,...,r_J), hence its probability is at most reciprocal lcm. Each order r occurs at most 5X/r times. Given previous least common multiple U≤(5X)^J, adjoining a new order multiplies reciprocal lcm by gcd(r,U)/r. Therefore
+
+ ∑_q gcd(r_q,U)/r_q ≤ 5X ∑_(r≥T,r≤5X) gcd(r,U)/r²
+ ≤ 5X ∑_(d|U) φ(d) ∑_(r≥T,d|r) 1/r²
+ ≪ (X/T) τ_div(U),
+
+with an absolute implied constant: for d≤T the inner sum ≪1/(dT), and for d>T it is ≪1/d². Here τ_div denotes the divisor function, distinct from the threshold τ. The elementary maximal divisor bound log τ_div(U)≪log U/loglog U shows that if J=floor(κ loglog X) for sufficiently small fixed κ>0, then τ_div(U)≤X^(Cκ+o(1)) uniformly for U≤(5X)^J, with an absolute C. Iteration (including the initial U=1) gives
+
+ E[(B/s)^J] ≤ [O(X/(Ts)) X^(Cκ+o(1))]^J
+             ≤ [X^(−1/2+2σ+Cκ+o(1))]^J.
+
+Choose κ positive so 2σ+Cκ<1/4. Call a class bad if B>s/2. Markov gives the bad fraction ≤2^J E[(B/s)^J]≤exp(−a' log X loglog X) for a'>0. Counting indices in bad classes in any stated interval costs at most this fraction times N^θ plus L. All retained good-class banks still contain ≥(1/2−o(1))X^(1−σ) primes. The previous appendix's large-sieve exponent and per-kernel multiplicity estimates are unchanged, with good-class exception O(N^(θ−ε)). Because X=(log N)^w, both errors and the L term are absorbed into the claimed bound.
+
+For prime exponent n use θ=1: the exceptional total up to X is ≪_M X/(log X)^M for every fixed M (sum dyadic intervals, splitting off n≤√X). By the prime number theorem this is o(π(X)), even without counting primes in the exceptional set separately. For a fixed affine form m=an+d the transformed n≤X are injected into m≤aX+O(1), so the number exceptional is again ≪_M X/(log X)^M. Finite unions preserve the bound, proving the simultaneous version for prime rows. The criterion on n^τ can equivalently use m^τ or any fixed power of n after a small margin in τ.
+
+Scope: the arbitrarily large fixed τ threshold remains an application of the externally reported formalized supply; the proof and source checks are as in the preceding appendix. The earlier Lichtman-only theorem remains independent of that supply and already gives the strict τ<32√e/15 threshold. No general singleton closure, no fixed-shift squarefree infinitude, and no claims about uniformity of τ growing at an explicit rate.
