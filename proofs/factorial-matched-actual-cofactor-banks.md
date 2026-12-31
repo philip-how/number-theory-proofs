@@ -104,3 +104,68 @@ For every prime occurring in any of these integers, \(q\le n^\beta\) and \(v_q(n
 ### Limits
 
 The evidence is about genuine factorial factorization, not genuine scarcity of any prime square. The product-packet theorem covers every tame unit and its wild lifts for every \(p\) in the range whether or not \(p\) owns the original shifted factorial. The selected class vector and center depend on the row and prime. It would be false to interpret the synchronized compact bank as one fixed cofactor across rows or as the original shifted factorial being squarefree. The exact complement is neutral modulo the lower exterior prime-square precisely at an actual contact, which is the structural link proved.
+
+
+## Addendum: balanced factorial comparison and actual matched cofactor banks with larger inventories and local valuation congruences
+
+AI-assisted partial work, 31 December 2026. All claims concern the comparison/structural theorems in the preceding theorem and [the balanced comparison theorem](factorial-balanced-square-digit-comparisons.md), not an exclusion of actual square owners in Erdős #1102.
+
+## Statements
+
+1. For the full chosen-exterior-prime balanced comparison theorem (fixed odd valuation modulus d and fixed normalized-unit modulus M), replace the former class count bound J=o(log n/(loglog n)^2) by J≤(log n)^B for any fixed B>0. All earlier conclusions, including the simultaneous choice of exterior prime before arbitrary first/second digits, two-sided comparison, exact factorial sandwich, and third-digit toggle, hold unchanged. M remains fixed here.
+2. For the pointed version at every prime n<p≤C n^A (1≤A<2), and the actual matched-cofactor bank theorem at every such prime, allow M=M_n≤C_M n^μ with fixed μ≥0 and μ+δ+A/2<1. Fix any β with μ+δ+A/2<β<1. For sufficiently large fixed C0 put D0=ceil(C0 loglog n), K=binom(D0+J,D0), and assume log K=o(log n). Both preceding conclusions hold with these parameters, uniformly in primes, row-dependent partitions and M. The pointed version uses a fixed positive valuation modulus d of either parity and factorial sandwich for any β<ρ<1. The actual bank retains log height O(K log n), matching exact class-count vectors, and closeness O(n^{-δ}); it may also require v_q(E_{u,j}/B)≡0 mod d for EVERY prime q, for any fixed d≥1 of either parity. Equivalently each ratio E_{u,j}/B is a positive rational dth power. All three distinct third lifts for each u still exist and the simultaneous exact-depth-two transfer at an actual contact remains valid. In particular with d=2 all E share one parity kernel, and all complements n!/E share one parity kernel (not necessarily that of n! itself).
+
+The assumptions in (2) include fixed J, when K=O_J((loglog n)^J), and J≤exp(o(log n/loglog n)). Constants depend only on fixed analytic parameters and d, not on row-dependent classes or M. No growing-M extension of the full chosen-prime theorem (1) is asserted, because its four small auxiliary primes and prescribed B-V progression need fixed M.
+
+## 1. Uniform moderate-multiplicity packets even for polynomial M
+
+Choose δ<δ0<β−μ−A/2, Y=n^β, and consider integers a≡1 mod M in [Y/4,Y/2]. Their number N asymp Y/M; this is uniform since M≤C_M n^μ and β>μ. Choose fixed 0<θ<β−μ and Z=n^θ. For each q≤Z let k_q=floor(log Z/log q)≥1. For all a≤Y,
+  v_q(a) ≤ (2 log Y/log Z) min(v_q(a),k_q).
+Indeed k_q≥(log Z/log q)/2, and if v_q(a)>k_q use v_q(a)≤log Y/log q to bound the ratio; otherwise the multiplier is ≥1. For primes q>Z total multiplicity ≤log Y/log Z. Consequently
+  Ω(a) ≤ (2 log Y/log Z) Σ_{q^k≤Z} 1_{q^k|a} + log Y/log Z.
+This elementary inequality avoids assuming equidistribution of a highly multiplicative weight in potentially large progressions.
+
+If q|M then q^k divides none of the labels. Otherwise CRT gives one residue class modulo Mq^k, with at most O(Y/(Mq^k)+1) representatives in the interval. Sum over q^k≤Z; the reciprocal sum is O(1+loglog Z) by the prime reciprocal sum and convergence of higher powers, and counting all prime powers by Z suffices. Since Z=o(Y/M), the average truncated sum over these labels is O(loglog n), and Ω has the same bound, uniformly in M. Markov with large fixed C1 ensures at least three quarters of the labels satisfy Ω(a)≤C1 loglog n.
+
+Partition the progression into full blocks of L=floor(Y n^{-δ0}/M) consecutive labels, losing at most one terminal incomplete block. Since L/N=O(n^{-δ0}) and L≫n^{β−δ0−μ} with exponent>A/2, some full block R has at least half its labels good. Its log diameter is O(n^{-δ0}), and its good subset R0 has |R0|≥L/2. This choice can be made before selecting p. Here all labels are <n^β<n<p and M<p since μ<1. It is not necessary to prove that almost all labels are good.
+
+For every nonprincipal character modulo p², use induced primitive conductor p or p², both cube-free, transform arithmetic progression by multiplying by inverse M mod conductor, and apply Burgess uniform interval bound. For sufficiently large fixed r and small fixed ε the inequality β−δ0−μ>A/2 yields
+  |Σ_{a∈R}χ(a)| ≪ L n^{-η}
+for fixed η>0. Choose fixed m with mη>2A+1. By orthogonality, for G=(Z/p²Z)^× the unrestricted ordered m-tuples representing each residue v have count
+  L^m/|G| + O(L^m n^{-mη}) = (1+o(1))L^m/|G|.
+Uniformly each residue therefore has ≤2L^m/|G| tuples for sufficiently large n. Good tuples total ≥(L/2)^m. Hence their represented residue set has ≥ξ|G| elements with ξ=2^{-m−1}>0 fixed. This constant-positive density suffices both for extracting a large class-vector residue set in G and for extracting one in a tame coset. Every good product has total prime multiplicity ≤D0=ceil(mC1 loglog n); the vector count is at most K=binom(D0+J,D0). By construction all labels are 1 mod M, all prime factors ≤n^β, and each packet has O(log n) logarithmic height and log closeness to any other packet O(n^{-δ0}).
+
+For fixed M, take μ=0 with C_M≥M. In statement (1), choose β−δ0>A/2 just as before. If J≤(log n)^B, the inequality log K≤D0 log(D0+J) gives O_B((loglog n)^2); K is n^{o(1)}.
+
+## 2. Matched actual banks, with arbitrary fixed valuation modulus d
+
+The good packet residues occupy ≥ξ|G|. By averaging among p−1 tame cosets, one coset has ≥ξ p represented lifts. Choose one good packet per represented lift in that coset. Pigeonhole on at most K count vectors gives S of size ≥ξ p/K with common vector, which exceeds 1 for sufficiently large n since p>n and K=n^{o(1)}. Choose a packet A0 in S. T=S/A0 is a set in order-p principal unit group G1, contains identity, cardinality |S|. Cauchy–Davenport as proved in the previous bank theorem implies r copies of T cover all G1 for r=O_ξ(K), with exact common r by padding identity. Choose A_g numerator packet products with g=A_g/A0^r mod p². Let B0=A0^r and take A_1=B0. The positive rationals R_g=A_g/B0 cover G1, share count vectors between numerator and denominator, and satisfy
+  |log R_g|=O(K n^{-δ0})=o(n^{-δ}),
+  log A_g, log B0=O(K log n),
+  Ω(A_g), Ω(B0)=O(K loglog n).
+All are supported on q≤n^β and are 1 mod M.
+
+For any fixed d≥1, p∤d for sufficiently large n. The map g↦g^d is a bijection of G1. Replace R_g by
+  R'_g=(R_{g^{1/d}})^d = A'_{g}/B'_0,
+where A'_g=A_{g^{1/d}}^d and B'_0=B0^d. This scales the common class vector and heights by fixed d only, and still R'_g≡g mod p². Each is a rational dth power with R'_1=1. If all triples R'_g R'_h/R'_{gh}≡1 mod p³, the representatives define a homomorphism section lifting G1 to principal units mod p³. Impossible because every lift of the order-p generator 1+p mod p² has pth power 1+p² mod p³, hence order p². Choose a nontrivial cocycle
+  T0=R'_g R'_h/R'_{gh}=N0/D1
+with T0≡1 mod p² but not mod p³, N0=A'_g A'_h, D1=B'_0 A'_{gh} uncanceled. Both are positive integer dth powers with matched class-count vectors, 1 mod M, log height O(K log n), multiplicity O(K loglog n), and |log T0|=o(n^{-δ}).
+
+For prescribed tame t use unrestricted packet theorem to choose one fixed V with residue t(B'_0 D1²)^{-1} mod p², t lifted as integer in [1,p−1]. V need not be a good packet or a dth power; it has Ω(V)=O(log n), log V=O(log n), and is 1 mod M. Define
+  B=V B'_0 D1²,
+  E_{u,j}= V A'_{u/B} N0^j D1^{2−j},  j=0,1,2,
+where u/B∈G1 for every lift u mod p² of t. Then
+  E_{u,j}/B=R'_{u/B} T0^j,
+so all previous residue, class-count, M-unit, relative precision conditions hold. Three upper lifts mod p³ are distinct because T0=1+p² a mod p³ with a nonzero mod p and p>2. Every ratio E/B is a rational dth power, proving individual valuation congruences for all q. Entire support of B, E≤n^β; total prime multiplicity O(K loglog n+log n)=n^{o(1)}, below available factorial valuations floor(n^{1−β}). Hence center and bank are actual divisors and all complements retain original full prime support. Valuation congruences mod d hold also between n!/E and n!/B, since their ratio is (E/B)^{-1}. The log height is O(K log n) throughout. The earlier actual transfer chooses 1 of 3 upper lifts avoiding both p³|E+c and p³|n!/E−1, giving simultaneous valuations exactly 2 at true contact. This argument is unaffected by ratio dth-power restriction.
+
+## 3. Pointed comparison extension
+
+Use the same R'_g and T0 from Section 2, before center construction. For any principal-unit target g, cyclic sign argument supplies two short products of these representatives and inverses giving ratio g on opposite sides of 1: for g≠1 use consecutive reps around the finite g orbit (their logs differences telescope and none zero because their residues differ); for g=1 use a nontrivial rational cocycle and its inverse (T0 suffices). All such ratios are rational dth powers. If one falls in forbidden third-digit class, multiply by T0 or its inverse in direction preserving its sign (choose T0>1 by inversion). This changes exactly the third digit, preserving class vectors, congruence 1 mod M, individual residue valuations mod d, and log closeness. Multiplying n! by these ratios is integral and preserves prime support because adjusted multiplicities O(K loglog n)=n^{o(1)} on q≤n^β, vs factorial reserve floor(n^{1−β}); any fixed neighboring interval length ceil(n^ρ), β<ρ<1, has enough q-multiples (≥floor(n^ρ/q)) for both factorial sandwich inequalities. Thus the entire earlier pointed theorem applies with polynomial M and new J growth, preserving exact first digit and arbitrary later second-digit choices. It does not choose nontrivial tame residues when d even, consistent with prior compatibility note.
+
+## 4. Full chosen-prime larger class counts, fixed M
+
+For statement (1) take μ=0 fixed M and original parameter δ<δ0<β−A/2, γ∈(δ,1). Select moderate block as in §1 before choosing p. For every candidate p∈(2n^A,3n^A] good products represent at least ξ|G| residues, and one common count vector has residue set S of size ≥ξ|G|/K. Let K'=max(ceil(K/ξ),ceil(log n),d+2). Then |S|≥|G|/K', log K'=O_B((loglog n)^2). The finite-group packing lemma of the original balanced comparison now gives subgroup H generated by SS^{-1}, index≤K', and short representatives as products of O(K') matching ratios, preserving exact counts. Their log closeness O(K'n^{-δ0}) and multiplicity O(K' loglog n) remain n^{o(1)} times the original scales. Full principal group coverage of the good packets is NOT needed at this stage.
+
+Original four-prime auxiliary ratio and sieve proof now apply without modification except replacing K by K': first 3J+1 primes q_i≥5 in fixed progression 1 mod M still satisfy q_i≪_M (J+1)log(J+2)≤(log n)^{O_B(1)}. Thus auxiliary CRT modulus Q0=4∏q_i is polylog n, required Legendre signs while excluding residues 0 and 1 are possible. Truncation t=O(1+loglog K') obeys log(Q0 (K')^t)=O_B(loglog n +(loglog n)^2 logloglog n)=o(log n), since loglog K'=O(logloglog n). The exact Bonferroni main term remains ≫X/(φ(Q0)log X log K'), X=n^A, positive over the BV maximal prime-count discrepancy sum by choosing sufficiently large fixed log power in BV (depends on B). Therefore choose p≡3 mod4 with no odd divisor≤K' of p−1 and auxiliary nonsquare ratio D. Such p is selected before arbitrary unit target u; then pick residues S for that p. Subgroup index divides p(p−1) and≤K', hence 1 or 2; D exits the square subgroup. All G representatives obtained with log closeness O(K'n^{-δ0})+n^{-γ+o(1)}=o(n^{-δ}), and auxiliary adjustment n^{γ+o(1)} at polylog primes. Since d odd fixed and gcd(d,p(p−1))=1, original dth-power argument covers all targets. Original two-sided comparison, third-digit toggle, weighted valuation bound and sandwich proof carry through; no growing-M full chosen-prime claim because the fixed-progression PNT bound for q_i would no longer supply polylog Q0.
+
+This exact addendum concerns the same structural scope as audited preceding versions. Burgess citation: D.R. Heath-Brown, Burgess's Bounds for Character Sums, arXiv:1203.5219v2 (2012), (1), https://arxiv.org/abs/1203.5219. 
