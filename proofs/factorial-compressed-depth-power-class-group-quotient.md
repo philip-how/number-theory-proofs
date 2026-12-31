@@ -1,0 +1,34 @@
+# Prime-power removed depths force high-exponent class-group quotients in the actual compressed bank
+
+11:00 pass addendum. Strengthens the depth-uniform primitive/complete-split bank and prime-divisor class-bank results: retain full prime powers in Kummer degree, not just primes. Unconditional from the actual removed depth, no original projection defect hypothesis, no owner exclusion.
+
+Let \(x=p^h\mid F+s,\ p>n,\ \log x≤n^\alpha\), α<1 fixed, h≥2 any growing integer. Use the complete-split compressed bank of K≈n/logx chosen candidates, all 2K projection fields independent, all units primitive, every q≤n split in their real multiquadratic compositum E₀, log field discriminants O(n). Write \(h=2^a b\), b odd, a≥0. Let \(B=E₀(\zeta_h)\) (if h=2 use ζ₂=−1). The bank can be chosen so that the class group of B has a quotient
+\[
+            (\mathbf Z/b)^{2K}\ \times\
+                   (\mathbf Z/2^a)^{K-1}                         \tag{*}
+\]
+(with trivial factors omitted). This quotient is realized by an everywhere-unramified abelian extension split at every rational prime q≤n, except the possible infinite ramification when a=1 and s=-1, in which case use the ordinary class group if B complex and the narrow class group if B real. In fact B is complex for h≥3 (except trivial h impossible here), and only h=2,s=-1 needs narrow convention. Entire conclusion unconditional on primitive bank source, no hypothesis that original multiplier has a nontrivial defect.
+
+## 1. Local r^v saturation for each prime power of h
+
+For every odd r^v dividing h, and if 2^a>1 also for r=2,v=a, increase auxiliary collision multiplier W by \(r^{2v+3}\) if desired. Since r|h≤logx/logp<n and r≠p, allowed. Total added log
+\[
+  \sum_{r|h}(2v_r(h)+3)\log r\le5\log h=O(\log x)
+\]
+does not change source estimates, and candidate prime choices omit these factors too. The common representative \(d=W d'\) still solves its p^h congruence, gives positive integer F_i=d²G/u_i² and full support. Then at each such rational r, \(v_r F_i≥4v+6\), so the actual exact norm identity gives normalized valuation \(v_r(\lambda_i/(\sigma x)-1)≥v_rF_i/2>2v\) in some local embedding. At q≠r positive depth similarly suffices. For odd r, σx a rational r^v power since r^v|h and σ=±1. Strong Hensel at q=r of Z^{r^v}−λ_i/(σx) (derivative valuation v), and simple Hensel q≠r, imply λ_i local r^v in every completion over q≤n (the other conjugate via norm±1 also r^v power). 
+
+For r=2, use the K primitive positive-norm indices σ=s and signed unit η_i=sλ_i. Proposed local root branches of η are x and 1/x, both rational 2^a powers since 2^a|h. At odd q ratio to proposed root has positive depth by explicit Hensel of quadratic polynomial in complete-split proof; at q2 depth ≥v₂ F_i−v₂(σx−s/x)≫n (v₂ F_i~n, logx=o(n)), in particular >2a. Thus both branches η local 2^a powers in Q_q for every q≤n. Or one branch via norm identity high enough and other by reciprocal, since Nη=+1. At infinity η positive both embeddings for s=+1, negative both for s=-1.
+
+## 2. Odd prime-power Kummer independence after full cyclotomic base
+
+For each odd r|b let B_r=E₀(ζ_r). Primitive λ_i all nonzero rth classes in E₀ by norm descent of power-of-two degrees, independent by distinct quadratic Galois characters as audited. Remain independent over B_r by degree dividing r−1. Their elementary r-Kummer extension over B_r is everywhere unramified and split over all q≤n by §1 (unit away r, local roots at r). 
+
+Every prime dividing h is ≤n, and E₀ splits at all of them. Thus E₀∩Qζ_h=Q: inertia groups of Gal(Qζ_h/Q) at the primes dividing h generate the entire Galois group (by cyclotomic CRT; any common subfield split at all these primes must be Q). The extension B/B_r has relative Galois group naturally Gal(Qζ_h/Qζ_r), whose inertia subgroups at primes dividing h likewise generate it: in the direct product of local residue unit groups, the kernel of restriction to ζ_r consists of the full factors at primes other than r and the kernel of reduction mod r in the r-primary factor. These are precisely relative inertia generating factors; E₀ split locally at these primes, so their relative inertia over B_r is unchanged. Consequently B/B_r has no nontrivial subextension unramified at all primes dividing h. The unramified elementary r-Kummer extension over B_r therefore intersects B trivially over B_r. In particular λ_i remain independent mod r over B.
+
+Since B contains ζ_{r^v}, independence mod r implies full independence modulo r^v: if ∏λ_i^{e_i}=z^{r^v} with integers exponents not all divisible by r^v, let t<v be minimum r-adic valuation among them and write \(U=\prod\lambda_i^{e_i/r^t}\). Then \(U^{r^t}=z^{r^v}\), so \(U=\xi z^{r^{v-t}}\) where \(\xi∈\mu_{r^t}\). But \(\mu_{r^t}\) consists of rth powers in B since B contains μ_{r^v} and t<v. Thus U rth power despite at least one exponent e_i/r^t not divisible by r, contradiction. Hence adjoining all r^v roots has exact Galois group \((\mathbf Z/r^v)^{2K}\). It is unramified outside r because radicands units and exponent unit in residue characteristic, and at r split by §1; all q≤n split. For distinct odd primes r|b their extensions over B of coprime degrees combine without intersections, producing \((\mathbf Z/b)^{2K}\).
+
+## 3. 2-power component from refined trace-shift rank
+
+If a≥1, use positive-norm η_i=sλ_i. Previous depth-uniform proof of signed trace-shift polynomial rank gives rank≥K−1 of their squareclasses in E₀^\times/E₀^{×2}: adjoining their square roots creates real (s=+1) or possibly complex (s=-1) multiquadratic field generated by signed linear shifts sL_i±2 and opposite-norm discriminants, whose rational rank≥3K−1; E₀ degree2^{2K}. Choose any K−1 independent η_i classes. Their elementary quadratic extension over E₀ unramified at **all finite primes** and split every q≤n from §1 (and at infinity if s=+1). The same inertia-generation argument for B/E₀ (Gal(Qζ_h/Q) generated by inertia at q|h and E₀ split all such q) shows that elementary quadratic extension intersects B trivially over E₀, even if s=-1 and potential real ramification (the extension is unramified at finite q|h). Thus η remain independent mod2 over B. Apply the min 2-adic exponent argument of §2 with B containing μ_{2^a} to get full independence modulo 2^a, hence cyclic product \((\mathbf Z/2^a)^{K-1}\). Local 2^a-root property at q≤n by §1, unramified away2 since units, split at2. At infinity B complex when h≥3; h=2 B=E₀ real, s=+1 roots real and s=-1 may complexify, so narrow class field convention covers that last case. The 2-power and odd-degree composita have coprime degrees, combine to (*).
+
+All statements concern the explicit transformed source bank of the actual contact x|F+s; no universal class-number contradiction or fixed-shift squarefree-infinitude claim.
