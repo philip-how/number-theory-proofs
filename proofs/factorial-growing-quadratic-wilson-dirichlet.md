@@ -1,0 +1,24 @@
+# Simultaneous quadratic-image gaps in factorials with growing menus
+
+An elementary quadratic-symbol replacement for the [simultaneous tame-inertia Wilson argument](factorial-finite-polynomial-menu-wilson-tame-derangement.md) yields much larger growing menus. This is a structured exclusion, not a proof of squarefree infinitude in Erdős #1102.
+
+## Theorem
+Fix M >= 1 and residue r modulo M. Let X tend to infinity. For each X let G_j(T)=a_j T^2+b_j T+c_j (1<=j<=s), with integer coefficients, a_j != 0, absolute values <= H, H>=2. Suppose there is a prime l>max(2,M), not dividing any a_j, and an integer k in [l+1,2l] congruent to 1-r mod M, such that
+    s(log(2H)+l log l) = o(log X).
+Then at least X^(1-o(1)) integers n<=X, n==r mod M, satisfy n! not in G_j(Q) for every j. Consequently this simultaneously excludes all composed images G_j(F_j(Q)) for arbitrary rational-valued F_j. In particular, for any fixed alpha<1/4, take ALL integer quadratics of coefficient absolute value <= (log X)^alpha; the conclusion holds.
+
+## Proof
+Put D=(k-1)! and e=(-1)^k. Then v_l(D)=1 by l<=k-1<2l. For each j put N_j=D(b_j^2-4a_j c_j)+4a_j e. Since l>2 and l does not divide a_j, N_j is nonzero and prime to l. The rational discriminant of G_j(T)-e/D is b_j^2-4a_j c_j+4a_j e/D; its square class is D N_j, with odd l-valuation. Let Q be lcm(8M, rad(D product |N_j|)), and choose a reduced residue A mod Q with A==1 mod 8M and every odd prime divisor h!=l of Q, and A a quadratic nonresidue modulo l. CRT works because l does not divide 8M. For every prime q==A mod Q, q>k, quadratic reciprocity gives (h/q)=1 for all prime factors h!=l of D N_j, including 2 and the sign; (l/q)=-1. Thus (D N_j/q)=-1 for all j. Also q is prime to D N_j. Wilson gives (q-k)! == e/D mod q (multiply by (q-k+1)...(q-1) == (-1)^(k-1)D). An equality n!=G_j(t) with n=q-k and t rational would imply
+    (2a_j t+b_j)^2=b_j^2-4a_j c_j+4a_j n!
+as rational numbers. Its RHS is an integer and hence a rational square would be an integer square, contrary to the nonresidue mod q. This argument has no denominator issue. The progression is n==1-k==r mod M.
+
+Bound log Q <= O_M(log D + sum_j log(2|N_j|)) = O_M(s(log(2H)+l log l)), hence Q=X^o(1), and k=X^o(1). Thorner–Zaman, Refinements to the prime number theorem for arithmetic progressions, [arXiv:2108.10878v2](https://arxiv.org/abs/2108.10878), Corollary 1.4, applies for X>=Q^12, with a relative error tending to zero if log X/log Q tends to infinity. Their eq. (1.7) and effective beta<=1-b Q^(-1/2) give lower bound lambda >= c min(1,Q^(-1/2)log X). Thus theta(X;Q,A)>=X^(1-o(1)) (and pi>=theta/logX). Removing q<=k loses at most k=X^o(1). This proves the theorem uniformly and effectively, including exceptional zero cases. For all quadratics height H choose l in (max(H,M,2),2max(H,M,2)] by Bertrand; s=O(H^3), k exists for l>=M, log Q=O_M(H^4 log(2H))=o(log X) when H=(log X)^alpha, alpha<1/4.
+
+## More general menu parameters
+If s <= (log X)^sigma and log(2H) <= (log X)^delta with 2sigma+delta<1, choose l in [L,2L] where L=(log X)^lambda, sigma+delta<lambda<1-sigma. By the prime number theorem there is such l not dividing prod a_j: otherwise log(prod_{L<l<=2L} l) >= cL would be <= s log H, contradiction. The same theorem then gives X^(1-o(1)) rows. Fixed finite menus can instead use any sufficiently large l. If H grows very slowly, handle bounded s,H by fixed l.
+
+## Smooth squareclass family
+For any fixed alpha<1/2, choose H=floor((log X)^alpha), l>max(H,M,2) with l<=2max(H,M,2), same k,D,e. In this variant one wants n!-c not equal to a rational square times any nonzero rational a supported at primes <=H, simultaneously for all integers |c|<=H. Only the factors D(e-cD), with -H<=c<=H, need be included in modulus; each has odd l-valuation. Choose q residues as before. All primes <=H divide D and have symbol +1; also (-1/q)=1. Thus D(e-cD) has symbol -1, and n!-c cannot equal a times a rational square. Indeed, the proposed multiplier and n!-c are q-units, so the rational square would be a q-unit and reduce to a nonzero square. The log modulus is O_M(H^2 log H)=o(log X); same proof. This covers arbitrary even-power images with small offset c and arbitrarily large smooth multipliers. It does not handle unrestricted squarefree cofactor.
+
+## Scope
+The point is substantially larger simultaneous menus (polylog X rather than loglog X for arbitrary nonlinear menu), with rational image avoidance and arbitrary compositions through quadratic outer maps. These remain structured arithmetic exclusions; no arbitrary actual prime-square owner or fixed-shift squarefree infinitude is established. The squareclass corollary is not claimed to outperform all existing unconditional factorial kernel estimates in other regimes.
