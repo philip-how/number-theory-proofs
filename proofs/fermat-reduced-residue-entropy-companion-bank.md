@@ -191,3 +191,66 @@ The individual bound (4) remains valid for this larger D: its proof only needs D
 active indices lie above D in each sign. Apply the same actual prime extraction of §3, removing primes q<=N^(1/3) (or any fixed exponent beta<alpha) and q|N. They account for negligible o(N^alpha/log^L N) labels for fixed L; each remaining q>N^(1/3) can occur at most 4 times. This yields the same count of distinct actual q with nonzero L_p(q) mod p^h, appropriate odd native ranks coprime N, and q∤N. Then §4 gives the stated ray and limiting-order count.
 
 All estimates here use ordinary unconditional PNT/Mertens and elementary finite entropy, with no assumptions about base-two Wieferich prime distribution. The stronger polylogarithmically weakened endpoint exponent improves the previous sqrt N seed scale. It remains a theorem about actual companion primes with nonvanishing log at the given fixed anchor, NOT an assertion of square-owner transfer or fixed-shift squarefree infinitude.
+
+
+## 6. Near-sharp endpoint with only totient-density loss
+
+The log-power loss of §5 can be reduced to a fixed power of loglog N. Write theta=phi(N)/N as before and b=log(1/theta)>=0. For a sufficiently small fixed absolute epsilon>0, take
+
+    D=epsilon N^alpha theta^3, alpha=exp(-1/2).
+
+Then each sign has
+
+    >> D(1+b)/log N
+     >> N^alpha theta^3(1+log(1/theta))/log N
+
+distinct genuine companion seeds q satisfying every hypothesis of the prior theorem, and equally many persistent rays. In particular the worst-case count is
+
+    >> N^alpha/[log N (loglog N)^3],
+
+and when theta is bounded below by a fixed positive constant the seed count is >> N^alpha/log N. For each sign the limiting logarithmic count of active native orders is Omega_B(N^(alpha-2) theta^3(1+b)/log N).
+
+The proof sharpens the reduced-residue marginal in §5 to absolute O(1/log N) error. All estimates below are uniform if .55<=log D/log N<=.7, which includes the D here for large N by theta>>1/loglog N.
+
+First define S_N(x)=sum_(m<=x,(m,N)=1) 1/m. For δ=1/loglog N (large N), put Pδ=prod_(q prime|N)(1+q^(-1+δ)). We have Pδ<<(loglog N)^C0 for some absolute C0: the factors q<=log^2 N have q^δ<=e^2, so their summed logarithms are O(logloglog N) by Mertens; for q>log^2 N use q^(-1+δ)<=q^(-1/2)<1/log N and at most O(log N) prime factors of N, giving O(1) total. Mobius inversion and H_floor(x/d)=log(x/d)+γ+O(d/x) for d<=x give
+
+    S_N(x)=theta(log x+gamma+A_N)+E(x),
+    |E(x)| << δ^(-1) Pδ x^(-δ),                          (8)
+
+where gamma is Euler's constant and A_N=sum_(q|N) log q/(q-1) as in §5. To justify the error, summing the O(d/x) terms after their 1/d weighting costs O(x^(-δ) Pδ), since 1/x<=x^(-δ)d^(-1+δ) for d<=x. Extending the main-term sum from d<=x to all squarefree d|N costs at most a constant times
+
+    sum_(d|rad N,d>x) [log(d/x)+1]/d
+      << δ^(-1) x^(-δ) sum_(d|rad N) d^(-1+δ),
+
+by log u+1<<δ^(-1)u^δ, u>=1. The full sum of μ(d)/d is theta, and -sum μ(d)log d/d=theta A_N by differentiating the finite product prod_(q|N)(1-q^(-s)) at s=1. This proves (8).
+
+Set x0=exp(10(loglog N)^2). For x>=x0 the error in (8) is O(log^(-9) N) for sufficiently large N, since x0^(-δ)=(log N)^(-10) and δ^(-1)Pδ=(loglog N)^O(1). For 1<=x<=x0 we instead use |E(x)|<=S_N(x)+theta|log x+gamma+A_N|=O((loglog N)^2), by S_N(x)<=1+log x and A_N=O(loglog N). Put Y=N/D and g(x)=1/log(N/x). Partial summation yields
+
+    S_w=S_N(Y)g(Y)-integral_1^Y S_N(x)g'(x) dx.
+
+Use (8). Its main term, integrating by parts in the log x component, is
+
+    theta[(gamma+A_N)/log N + integral_1^Y g(x) dx/x]
+      =theta[(gamma+A_N)/log N+log(log N/log D)].
+
+The error at Y and the integral beyond x0 are negligible O(log^(-10) N), since Y>=N^.3, g(Y)=O(1/log N), and g is increasing. The integral error up to x0 is O((loglog N)^4/log^2 N) because g'(x)=1/[x log^2(N/x)] with log(N/x)>>log N on this range. Dividing by theta>>1/loglog N makes the total error o(1/log N). Thus
+
+    theta^(-1) S_w =
+       log(log N/log D)+(gamma+A_N)/log N+o(1/log N).    (9)
+
+We can now sharpen the prime-counting error from §5 too: by (8) at Y, S_N(Y)=O(theta log N). In summing the uniform PNT errors O(N/(m log^2 N)) over reduced m<=Y, division by phi(N) then costs just O(1/log N). The pi(D) subtraction and q|N omissions were already O(1/log N). Using A_N>=0 and (9), the marginal satisfies uniformly
+
+    Pr_U(P^+(Z)>D) >= log(log N/log D)-C/log N             (10)
+
+for an absolute C.
+
+Since log D=alpha log N+log epsilon-3b, (10) gives a marginal excess over 1/2 of at least [(-log epsilon+3b)/alpha-C]/log N, using -log(1-u)>=u. Thus the both-large-prime event E has probability at least twice this quantity. The collision entropy lower bound (2) is more precisely
+
+    H(delta_sigma(Z)) >= log N-2b-log 5,
+
+since M=theta N and M+4N<=5N. Meanwhile the joint smooth-part entropy is <=log N-Pr(E)(2log D-log N)+log 2, as in §5. Choose an absolute constant c0 strictly between alpha/3 and 2alpha-1 (nonempty because alpha=exp(-1/2)>3/5). For sufficiently large N, 2log D-log N>=c0 log N, as b=O(logloglog N). The high-sign entropy, being at least actual delta entropy minus low smooth-part entropy, is therefore at least
+
+    (6c0/alpha-2)b
+       +2c0[(-log epsilon)/alpha-C]-log 2-log 5.
+
+The coefficient 6c0/alpha-2 is strictly positive. Choose epsilon sufficiently small that the constant term is >=1. Thus high-sign total entropy is >>1+b. The individual indicator bound O(log N/D) from §5 applies unchanged, proving at least >>D(1+b)/log N active indices beyond D in each sign. Actual prime assignment and persistent ray transfer are exactly as before: removing q<=N^(1/3), q|N costs negligible labels and each remaining q accounts for at most four. This proves the refined endpoint count, with no growing-order field estimates or unproved hypotheses.
