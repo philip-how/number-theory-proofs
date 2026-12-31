@@ -37,3 +37,7 @@ This gives consecutive windows of length comparable to log x, hence to log_2 S, 
 
 ## Scope
 The theorem excludes ALL primes, including any high-index isolated native Wieferich owner, up to the explicit corridor. It is not a proof that any F_s is squarefree, since its enormous size allows much larger square owners. The use of shifted-prime lcm is elementary and does not assume that owner primes or Fermat numbers are prime. No novelty or priority claim for the basic shifted-prime lcm estimate itself.
+
+## 4. Uniform extension to every odd-rank row of each color
+The proof is stronger than just the Fermat seeds. For any positive odd integer r, every prime q|2^(2^s r)+1 has the 2-adic valuation of ord_q(2) exactly s+1: its order divides 2^(s+1)r but not 2^s r. For s≥2, q≡1 mod8, so Euler's criterion again forces q−1 divisible by 2^(s+2), regardless of the odd part of its exact rank. The covering argument used only q=1+2^(s+2)k for some positive integer k, not r=1. Thus on each selected high index s, uniformly for EVERY positive odd r, the row 2^(2^s r)+1 has no prime factor below c_η 2^(s+1)J(s). The adjacent blocks in section 3 likewise hold for all odd ranks at once. In particular arbitrary inherited and native square owners alike lie beyond the same color-dependent absolute prime corridor. This is not a cutoff proportional to the unbounded full exponent 2^s r; the absolute bound depends on s alone.
+
