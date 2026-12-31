@@ -29,3 +29,19 @@ For the two last factors, maps x↦Art(1+tilde x W₂^j) and x↦Art(1+tilde x W
 By the universal local-field theorem α,β,γ can be chosen once at fixed inert p,B and W₂ for the reference depth-one point of logarithm p; changing to an actual depth-two row multiplies all three by the same CM unit (depending on the translation-label convention), so the vanishing condition is unchanged. Only the actual global unit and its extracted residue digits depend on n,T.
 
 The first c is precisely the residue of the nonzero characteristic-zero weight-p coefficient in the preceding Hecke-trace theorem. The later d,f involve exact multiplicative corrections, not simply raw Taylor coefficients, as the algorithm specifies. At level two this isolates a finite explicit p-adic relation between the three genuinely effective residues. Nonzero complex critical values alone do not prohibit (1); a new arithmetic assertion controlling the extracted residues would be needed. No arbitrary h2 singleton is excluded.
+
+# Frobenius rationality of the universal inert level-two three-digit coefficients
+
+31 December 2026. Tiny exact refinement of the inert three-digit relation, reducing its unknown scalar constants to F_p. Not a generic owner exclusion.
+
+Let p>7 be inert, Q=p², and use the reference formal target H_* with logarithm p on the fixed Mordell curve E_B/Q_p. Its parameter is rational over Q_p. At torsion level two choose a primitive parameter θ₂. Its primitive torsion polynomial over Q_p is Eisenstein of degree d₂=Q(Q−1), and the full local torsion field is F₂=C_p(θ₂), C_p=Q_p(ζ₃) unramified quadratic, with [F₂:Q_p]=2d₂. These are the exact local conductor facts. Let t_* be one [p²]-preimage of H_*. Its degree over Q_p is Q² by the depth-one Eisenstein inverse theorem, and the splitting field is M_*=C_p(θ₂,t_*), with [M_*:F₂]=Q² by the full translation theorem.
+
+It follows that the subfield J=Q_p(θ₂,t_*) has degree exactly d₂ Q²: it is at most this by the two polynomial degrees, and at least this because M_*=C_p J and [M_*:Q_p]=2d₂ Q². Consequently J∩C_p=Q_p and the nontrivial arithmetic Frobenius of C_p/Q_p extends to an involution σ of M_* fixing both θ₂ and t_*. In the torsion/translation labeling of V_2 by O_Cp/p² using θ₂, its conjugation action is coefficient Frobenius (CM conjugation): [a]θ₂ maps to [bar a]θ₂. This follows from the CM action over C_p and σ fixing θ₂; it induces x↦x^p on both V₂/pV₂ and pV₂. The choice of affine origin t_* is also fixed, though not required for the translation conjugation.
+
+The tame-linearizing coordinate W(t) is defined over Q_p: Frobenius on C_p permutes its summands a^−1[a](t), because E is defined over Q_p and local CM endomorphisms are conjugated by the conjugation of their derivative a. Thus σ fixes W₂=W(θ₂) and acts on residue coefficients by x↦x^p. The inert tame idempotent uses the trace coefficients a^−1+a^−p and is invariant as well.
+
+Now apply natural equivariance of local Artin reciprocity to the three digit maps constructed in the preceding note for M_*/F₂. They have forms x↦αx, x↦βx^p, x↦γx, respectively, with α,γ nonzero; coefficients live in F_Q. Since the input σ action fixes W₂ and sends x→x^p, and the output σ acts likewise, each map satisfies F(x^p)=F(x)^p. For scalar or Frobenius-semilinear forms this implies α^p=α, β^p=β, γ^p=γ. Therefore their universal reference constants belong to F_p (β may be zero). Scaling from the reference point to an actual row multiplies all three by one common nonzero CM unit modulo p; dividing that unit gives exactly the same necessary relation with F_p coefficients.
+
+In particular every actual inert h=2 anti torsion-supported unit satisfies the extracted three-digit congruence
+      b + β₀ d^p + γ₀ f = 0 over F_(p²),
+with β₀∈F_p and γ₀∈F_p^×, fixed by p and B but not yet explicitly computed. No assertion about the existence of digits violating this actual congruence is made.
