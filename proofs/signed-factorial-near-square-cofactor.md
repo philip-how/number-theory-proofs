@@ -114,3 +114,123 @@ For the large-t range put l=log t. Here l≥δ f and log|d|≤δ l/2, so b≤u²
 log(|d|Q²)/l ≤ (δ/2)(q+2) ≤ 1/[4(1−δ/4)]+δ+o(1) < 1.
 ```
 The second criterion now applies. The [elementary concentration argument](factorial-valuation-parity-concentration.md) gives a separate quantitative almost-all valuation estimate, but the proof here uses the pointwise fixed-residue theorem.
+
+## 4. Stronger saturated denominator, rational near squares, and reduced slopes
+
+The following addendum retains the exact orbit obstruction of §2 and strengthens the quantitative criteria of §1. In this section let \(c\ne0\) denote the **signed** fixed shift, i.e. \(c\) here replaces \(\sigma c\) in §§1–3. Let \(F=n!=KV^2\) with \(K\) positive squarefree, and suppose
+\[
+ F+c=z^2J_*,\quad J_*>0,\qquad h^2J_*=Kt^2+d,
+\]
+with \(z,h,t\) positive integers and \(d\in\mathbb Z\). No bound on the rational denominator \(h\) is assumed for the adaptive criterion. Put
+\[
+ X=hKV,\quad u=Kt,\quad B=Kd,\quad b=K|d|,\quad N=-Kh^2c,\quad D=u^2+B.
+\]
+For sufficiently large \(n\), \(d=0\) is impossible. More generally \(D\) cannot be square: \(D=Kh^2J_*\) would imply that \(K(F+c)=Kz^2J_*\) is a rational square (multiply by \((z/h)^2\)), whereas a Bertrand prime dividing \(K\) and not \(c\) has valuation exactly one in that integer. The same prime ensures \(N\) is either negative or positive nonsquare.
+
+For \(d\ne0\), assume \(b\le u^2/2\), and define \(\lambda,E,L,\alpha,q,J\) as in §1, with the above scaled \(X,N\). Set
+\[
+ a_s=\frac{|d|}{\gcd(|d|,2Kt)},\qquad
+ a_w=\frac{|d|}{\gcd(|d|,2t)},\qquad
+ d_0=\frac{|d|}{\gcd(|d|,4Kt^2)}.
+\]
+For \(J\ge1\) put \(R_s=a_s d_0^{J-1}\), \(R_w=a_w d_0^{J-1}\), and put \(R_s=R_w=1\) for \(J=0\). These can be replaced by the larger denominators \(a_s^J,a_w^J\), respectively (or both by \(|d|^J\)). The trace-clipped bounds interpolate the two denominator cases of §1. Let \(G=\gcd(K,d)\).
+
+**Adaptive rational criterion.** Each of the strict inequalities
+\[
+ G R_s<\frac{\sqrt K}{10h\sqrt{|c|}},
+ \qquad\text{or}\qquad
+ Kt>20|dc|h^2 R_w^2                                      \tag{4.1}
+\]
+forces, for all sufficiently large \(n\),
+\[
+ hV=tz,\qquad dz^2=h^2c.                                  \tag{4.2}
+\]
+In particular, if \(\gcd(h,z)=1\), then \(z^2\mid c\). This excludes every exterior prime-square owner \(z=p>n\) whenever \(p\nmid h\) and the indicated rational near-square profile meets either inequality. If the rational target is in lowest terms, \(\gcd(t,h)=1\), (4.2) forces \(h\mid z\); for an exterior prime \(z=p\) the only remaining possibility is the tautological scaling \(h=p,t=V,d=c\) (since \(h=1\) would give \(p^2\mid c\)). For \(h=1\), the second criterion is stronger than the second criterion of §1 by the factor \(K\) on its left, when using the stated denominator \(R_w\). The stronger odd-coordinate saturation is essential; the smaller \(R_s\) cannot automatically replace \(R_w\) in this second criterion.
+
+**Trace denominators.** In the basis \(1,\sqrt D\), \(E^{-1}=(2Kt^2+d-2t\sqrt D)/|d|\) has coefficient denominator dividing \(a_w\). In coordinates \((X/K,Z)\) its matrix has denominator dividing \(a_s\) as proved in §1 (and the same holds for \(E\)). The trace \(\tau=4Kt^2/|d|+2\operatorname{sgn}d\) has denominator dividing \(d_0\), and \(d_0\) divides both \(a_s,a_w\). The monic norm-one relation gives
+\[
+ E^{-J}=U_J(\tau)-U_{J-1}(\tau)E,
+\]
+where \(U_0=1,U_1(T)=T,U_j(T)=T U_{j-1}(T)-U_{j-2}(T)\), integral polynomials of degree \(j\). It follows that \(R_s\) clears the scaled-coordinate matrix and \(R_w\) clears the ordinary basis coefficients of \(E^{-J}\). In odd normalization, the intermediate \(\alpha\lambda\) has both coordinates divisible by \(K\), since \(u,X,D\) are \(K\)-multiples:
+\[
+ \alpha\lambda=(uX+Dz)+(X+uz)\sqrt D.
+\]
+Thus after multiplication by \(E^{-J}\) in the ordinary basis, \(R_w X_*/K,R_w Z_*/K\) are both integers. In even normalization the scaled-coordinate matrix ensures \(R_w X_*/K,R_w Z_*\) are integers, since \(a_s\mid a_w\).
+
+**First criterion.** Use the first argument of §1 with the shift of magnitude \(h^2|c|\) and denominator \(R_s\); its purely algebraic norm reduction and divisibility argument did not require the magnitude of the shift to be fixed. It makes the reduced element positive rational in odd state, and excludes even state.
+
+**Improved second criterion.** For even \(q\), \(N_*=N\) and \(1\le\alpha_*/\sqrt{|N|}<L\) give the sharp estimate
+\[
+ |Z_*|\le \frac{\sqrt{|N|}(L+1)}{2\sqrt D}
+  <2h\sqrt{|c|/|d|}.
+\]
+Indeed \(u/\sqrt D\le\sqrt2\) and \(\sqrt b/\sqrt D\le1\). With \(R=R_w\), the exact norm difference after dividing by \(K^2\) is
+\[
+ (R X_*/K)^2-(tRZ_*)^2 = R^2(B Z_*^2+N)/K^2.
+\]
+The left is a difference of integer squares, and the right has absolute value at most \(5h^2|c|R^2/K\). If \(R Z_*\ne0\), the second square root is at least \(t\), and the second inequality of (4.1) makes the right side smaller than \(t\), forcing equality of squares. This gives the forbidden \(\lambda\)-line with normalized embedding exactly \(L\). If \(Z_*=0\), a rational element with norm \(N\) is impossible.
+
+For odd \(q\) both normalized coordinates have the stronger saturation above. Put \(Z_*'=Z_*/K\). The norm equation rearranges as
+\[
+ (R X_*/K)^2-(u R Z_*')^2
+   =R^2(B (Z_*')^2+d h^2 c).
+\]
+Here \(|Z_*|<3h\sqrt{K|c|}\), so the right side has absolute value at most \(10|dc|h^2 R^2\). The second criterion makes it smaller than \(u\), so again any nonzero \(RZ_*'\) forces the forbidden \(\lambda\)-line. The only remaining possibility is positive rational \(\alpha_*\) in odd state.
+
+**Exact cancellation of arbitrary rational scaling.** In either criterion, odd-state inversion yields the same orbit as in §1:
+\[
+ hKV=M^{-k} P_m^\sigma(T;M),\qquad
+ M=h^2 K|c|,\quad \sigma=\operatorname{sgn}c,\quad
+ m=2k+1=q,\quad T=Kt\,h\sqrt{|c|/|d|},
+\]
+with \(T\) rational positive and \(T^2+\sigma M>0\). The polynomial in §2 is homogeneous with weight 1 on \(T\) and weight 2 on \(M\). Set \(Y=T/h\). The power \(h^m\) from this homogeneity cancels \(h^{2k+1}\) exactly, giving
+\[
+ KV=(K|c|)^{-k} P_m^\sigma(Y;K|c|).
+\]
+This is the original, unscaled orbit, so §2 excludes every \(m\ge3\) uniformly, without any hypothesis on \(h\) or its prime support. If \(m=1\) then \(\alpha=\sqrt{|h^2 c|/|d|}\lambda\), giving (4.2).
+
+### All heights and reduced slopes
+
+Let
+\[
+ B_0=\frac{|d|}{\gcd(|d|,t)},\qquad A_0=\frac{t}{\gcd(|d|,t)},
+\]
+so \(|d|/t=B_0/A_0\) in lowest terms. The following all-height result concerns the **numerator of the residual slope**, not its absolute magnitude. Fix \(\gamma\ge0\) with \(\gamma<(\log2)/2\), and fixed \(\varepsilon>0\) such that \((\log2)^2-2\gamma\log2-\varepsilon>0\). Suppose
+\[
+ \log h\le\gamma n+o(n),\qquad
+ \log B_0\le\big((\log2)^2-2\gamma\log2-\varepsilon\big)
+                         \frac{n}{\log n}.                 \tag{4.3}
+\]
+Then for every \(t\ge1\) the second inequality of (4.1) holds at sufficiently large \(n\), and (4.2) follows.
+
+Indeed \(b/u^2=|d|/(Kt^2)\le B_0/K\to0\). Both \(a_w,d_0\le B_0\), hence \(R_w\le B_0^J\). Also
+\[
+ L\ge \frac u{\sqrt b}
+ =\sqrt{\frac{Kt}{|d|/t}}\ge\sqrt{K/B_0}.
+\]
+The ratio \(\alpha/\sqrt{|N|}\le2\sqrt{F/|c|}+1\) is independent of \(h\), so \(q\le(1/\log2+o(1))\log n\) as in §3, uniformly in \(t,h,d\) satisfying (4.3). Therefore
+\[
+ \log\!\left(20|c|h^2\frac{|d|}{t}R_w^2\right)
+ \le O_c(1)+2\log h+(q+2)\log B_0
+ \le(\log2-\varepsilon/\log2+o(1))n<\log K.
+\]
+This proves the criterion. In particular \(h=\exp(o(n))\) permits the original absolute-residual coefficient \((\log2)^2-\varepsilon\), now for the reduced numerator \(B_0\). For unscaled cofactor, every integral residual \(d=st\) with \(0<|s|\le\exp(((\log2)^2-\varepsilon)n/\log n)\) is included, as is every fixed rational slope \(d/t\) (integral \(d\)), even if \(t\) and hence \(|d|\) are enormous.
+
+### Moving factorial normalization and signed shifts
+
+The same adaptive criteria and orbit classification remain valid for a normalized factorial \(F=n!/C_n=KV^2\), where \(C_n\mid n!\), \(\log C_n=o(n\log n)\), and \(\log\operatorname{sf}(C_n)\le n^\beta\) for a fixed \(0\le\beta<1/3\). Here \(\operatorname{sf}\) is the odd-valuation squarefree kernel. Also allow a moving signed nonzero integer shift \(c=c_n\) satisfying \(\log|c_n|=o(n\log n)\) and \(\log\operatorname{rad}(c_n)\le n^\gamma\) for fixed \(0\le\gamma<1/3\). There is no bound on \(h\) for the adaptive version.
+
+First, \(\log F\sim\log(n!)\) and \(\log K=(\log2+o(1))n\), because the odd-valuation kernels of \(F\) and \(n!\) can differ only at primes of \(\operatorname{sf}(C_n)\), of total log mass \(O(n^\beta)\). Since \(\log\operatorname{rad}(c_n)=o(n)\), there is a prime \(\ell\mid K\) with \(\ell\nmid c_n\); thus \(D\) square or \(d=0\) remains impossible, and even rational normalization is excluded.
+
+The algebra of both adaptive criteria is unchanged. Cancel \(h\) by homogeneity as above, then descend from any odd \(m\ge3\) to a prime degree \(r\mid m\) exactly as in §2; its denominator bound and odd-prime forcing require only \(p\mid K,\ p\nmid 2c_n r\). Put \(\beta_0=\max(\beta,\gamma)<1/3\), and choose \(\delta>0\) with \(\beta_0+\delta<1/3\). Exclude from the odd-valuation prime set of \(n!\) the union of supports of \(\operatorname{sf}(C_n)\) and \(\operatorname{rad}(c_n)\). By the published [pointwise valuation mass theorem and its restricted-power-band refinement](factorial-valuation-mass-pell-primitivity.md), the odd-valuation mass of all primes \(p\le n^{\beta_0+\delta}\) is \(((\beta_0+\delta)/2+o(1))\log(n!)\). The union's primes above that cutoff cost at most \(n/(n^{\beta_0+\delta}-1)\) times the union's logarithmic radical, hence \(O(n^{1-\delta})=o(\log(n!))\). At every surviving prime parity of \(v_p(F)\) agrees with \(v_p(n!)\), and the aggregate valuation reduction by \(C_n\) costs at most \(\log C_n=o(\log(n!))\). The further excluded prime \(r\) and prime 2 cost \(O(n)\), independently of \(r\). It follows that the odd valuation mass forcing in the prime-degree equation is at least
+\[
+ \left(\frac{1-\beta_0-\delta}{2}-o(1)\right)\log F
+ >\left(\frac13+\delta'\right)\log F
+\]
+for some fixed \(\delta'>0\). Thus §2 gives \(\log Y>(1/6+\delta'/3)\log F\), whereas its upper bound is \((1/6+o(1))\log F\) since \(\log(K|c_n|)=o(\log F)\). Contradiction, so only \(m=1\) remains and (4.2) holds with \(c=c_n\). An actual exterior prime \(p>n\) cannot divide \(c_n\), since \(p\nmid F\) and \(p\mid F+c_n\).
+
+For example if additionally \(\log |c_n|+2\log h\le\eta n+o(n)\) for fixed \(0\le\eta<\log2\), then the all-height reduced-numerator bound (4.3) is replaced by
+\[
+ \log B_0\le\big((\log2)^2-\eta\log2-\varepsilon\big)n/\log n,
+\]
+with positive coefficient. The same estimates yield the second criterion automatically. These are strengthened profile restrictions on the exact actual cofactor, not claims about arbitrary exterior owners.
