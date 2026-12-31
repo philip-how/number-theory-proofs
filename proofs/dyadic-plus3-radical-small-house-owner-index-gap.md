@@ -66,3 +66,35 @@ The positive unit ω=ε^j for some nonzero integer j. Because ω has nonsquare s
 and consequently its dyadic valuation is coprime to m.
 
 These necessary conditions require log z=o(n); no unproved regulator estimates enter. They strengthen the preceding conditional p-index-free generator gap and give a concrete exact relation in its exceptional class/unit case. No contradiction with actual singleton square ownership has been derived.
+
+---
+
+## Exponential and logarithmically sharp house gap for odd-index generators of actual +3 radical fields
+
+31 December 2026. Strengthens the audited small-house theorem by using the dyadic index, not only the actual odd owner in the index. No square-owner exclusion is asserted.
+
+Retain n≥3, m=n−2, A=2^n+3=T z² with T squarefree, D=3T≡1 mod8, J=Q√D, α=(3+z√D)/2, and u=−α/barα>1 norm-one primitive S-unit with dyadic valuations ±m and log u=O(2^{−m/2}). Let p²||A, p>m, k=p^a for a≥1, v=u^{1/k}, L=Q(v), degree2k. Then gcd(k,m)=1. By the earlier exact discriminant theorem the relative basis 1,v,…,v^{k−1} is maximal over J at every odd prime: away from p étale, at p shifted Eisenstein (exact owner depth two). At 2 there are exactly two totally ramified degree-k local fields over Q_2, corresponding to the two split primes P_+,P_- of J, labeled so u valuations are +m,−m. These have residue fields F_2.
+
+**Theorem.** Any integral field generator ψ of L with 2∤[O_L:Z[ψ]] has house H≥(√D+1)/2. Conversely there exists such an odd-index generator with house O(2^{n/2}), with an absolute constant. Thus along actual rows with log z=o(n), the minimum house among odd-index generators satisfies log H=(1/2+o(1)) n log2. In particular every monogenic generator, if any, has exponential house despite the natural integral generator 2v having house→2. We do not assert that the constructed odd-index generator has index prime to other primes.
+
+## Lower bound
+
+Write ψ=∑_{j=0}^{k−1} a_j v^j uniquely, a_j∈J. Odd-place maximality gives a_j∈O_J[1/2]. At either dyadic branch, the fractional parts of valuations of the terms are distinct modulo Z, because k and m coprime. Integrality thus forces every term integral separately:
+ v_{P_+}(a_j)≥−floor(jm/k),    v_{P_-}(a_j)≥ceil(jm/k).
+For j=0 this makes a_0∈O_J. For j≥1 the dyadic valuations of a_j v^j at BOTH branches are strictly positive whenever the term nonzero: integral and nonintegral fractional part. Consequently the two dyadic residues of ψ are exactly the respective residues of a_0.
+
+Odd index requires Z_2[ψ]=O_L⊗Z_2, hence ψ must separate the two F_2 residue fields (otherwise the image in their product is contained in diagonal F_2). In O_J=Z[(1+√D)/2], an element a_0=(A+B√D)/2 has residues differing by B modulo2, since the two residues of (1+√D)/2 differ by1. Thus B is odd, A is odd by integrality, and
+  max(|a_0|,|bar a_0|)=(|A|+|B|√D)/2 ≥(1+√D)/2.
+Fourier averaging over the k embeddings above each J embedding gives |a_0|,|bar a_0|≤house(ψ), proving the lower bound.
+
+## Constructive upper bound
+
+Let ω=(1+√D)/2, with distinct residues in F_2 at the two split dyadic primes. Choose j in {1,…,k−1} such that jm≡1 modk, and l=k−j. They are distinct since k odd. Let r=floor(jm/k), r'=floor(lm/k)=m−r−1. We construct coefficients a_j,a_l with precise dyadic valuations (−r,r+1) and (−r',r'+1) respectively and integral away2, with houses O(2^{n/2}).
+
+First handle whichever of r,r' is smaller, say r≤(m−1)/2, exchanging labels if needed. In J_{P_-}=Q_2 choose a rational integer A_0 so β=A_0+ω has EXACT valuation 2r+1: take the required congruence modulo 2^{2r+1}, and choose the one of its two lifts modulo 2^{2r+2} that is not a zero at the next depth. Choose the representative |A_0|≤2^{2r+1}. At P_+ this β is a unit because ω has opposite residue there. Then a_j=β/2^r has dyadic valuations (−r,r+1) and is integral away2. Its house is at most 2^{r+1}+(1+√D)/2^{r+1}, hence O(2^{n/2}) because r≤m/2 and D=3T≤3(2^n+3). Form a_l=u^{-1} bar a_j; its dyadic valuations are (r+1−m, m−r)=(−r',r'+1), it is integral away2, and its house bounded by u times that of a_j, with u uniformly bounded. If r' smaller construct a_l first in the same way and set a_j=u^{-1} bar a_l; the map a→u^{-1} bar a is involutive by norm-one u.
+
+Set
+   ψ=ω+a_j v^j+a_l v^l.
+It is integral everywhere: at odd primes all coefficients and v integral (v unit), and at2 both nonconstant terms have positive valuations. At P_+, their absolute normalized 2-adic valuations are 1/k and (k−1)/k, respectively; at P_- reversed. Thus ψ−ω is a uniformizer at each of the two degree-k totally ramified local fields. The element ω in each completion of J is a scalar in Z_2, and adjoining ψ is equivalent there to adjoining ψ−ω. A uniformizer of a totally ramified degree-k local extension generates its maximal order over Z_2 (Eisenstein minimal polynomial). In the two components the monic minimal polynomials of ψ have reductions (X−r_+)^k and (X−r_-)^k for distinct r_±∈F_2, so they are relatively prime over Z_2. The Chinese remainder theorem gives Z_2[ψ] equal to the full product of the two maximal local integer rings. Consequently Q(ψ)=L (its local generated algebra already has dimension2k) and its global index is odd.
+
+Finally |σ(v^j)|,|σ(v^l)|≤u, uniformly bounded, so the constructed house is O(2^{n/2}). Combined with lower bound √(3T)/2 and log T=(1−o(1))n log2 this proves the sharp logarithmic exponent. All steps hold for k=p^a arbitrary, no ordinary-to-base-2 condition, and only exact original h=2 and p>m as above. This identifies a genuine dyadic obstruction to small-house monogenic generators, not an obstruction to existence of the original p² owner.
