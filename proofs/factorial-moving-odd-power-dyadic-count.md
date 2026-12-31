@@ -82,3 +82,80 @@ Use the principal-prime bins from the preceding section with conductor bound Q_c
 For fixed D, restrict n to short proportional windows M≤n≤(1+η)M with ((1+η)/ell)<(ell−2)/(ell−1). Set x_i=Z_i/w_i; equation x_i^ell−D=(U_i/w_i^ell)n_i!. For two distinct rational values and each q≤y, q≠ell, q not≡1 mod ell, if e_q=v_q(M!) exceeds max(v_q(|V_i|),v_q(|V_j|)), then D is q-unit and the right sides have valuations at least e_q−ell max(v_q(w_i),v_q(w_j))>0. Both x values are q-units, share unique simple root of D modulo q, so their difference is divisible to that depth. In general omit bad q where e_q≤max shift valuation; total omitted e_q log q ≤log|V_i|+log|V_j|=O(X^γ). Remaining denominator loss also O_ell(X^γ). Thus after clearing denominators, nonzero integer Z_i w_j−Z_j w_i has log divisor mass at least ((ell−2)/(ell−1)+o) M log M−O_ell(X^γ) by fixed-class PNT and Legendre. Its arch log bound is ((1+η)/ell+o) M log M+O_ell(X^γ), contradiction. So one rational value per core per window. Equal rational values yield equal normalized U n!/w^ell, so corresponding factorials have ratios ≤exp(O_ell(X^γ)); they occur on at most O(1+X^γ/log X) rows by factorial growth. The finitely many short proportional windows, candidate class count and this multiplicity yield the stated row bound.
 
 This is a restricted-cofactor result. In particular, the small residual class condition is not currently known for an arbitrary singleton exterior square owner.
+
+## Perfect residual class: exact pointwise exclusion
+
+Fix an odd prime \(\ell\), \(\beta=(\ell-2)/(\ell-1)\). Suppose \(U\ge1\), \(w\ne0\) are signed integers and
+\[
+Z^\ell=U n!+w^\ell.
+\]
+Write \(\mathcal P=\{q\text{ prime}:q\ne\ell,\ q\not\equiv1\pmod\ell\}\). Factor \(U n!=(Z-w) S(Z,w)\), where \(S=\sum_{j=0}^{\ell-1}Z^{\ell-1-j}w^j\). For every \(q\in\mathcal P\), set \(h=\min(v_q(Z),v_q(w))\) (if \(Z=0\), interpret \(v_q(0)=\infty\)). Then
+\[
+v_q(S)=(\ell-1)h.
+\]
+Indeed after division by \(q^h\), at least one variable is a unit. If exactly one is, exactly one term of \(S\) is nonzero modulo \(q\). If both are units, the root ratio cannot be a nontrivial \(\ell\)-th root in \(\mathbf F_q^\times\); at ratio 1 the sum is \(\ell\) times a unit, nonzero mod \(q\). This includes \(q=2\).
+
+As \(Z-w\ne0\), the factorial prime mass and \(h\le v_q(w)\) give
+\[
+\log|Z-w|+(\ell-1)\log|w|\ \ge\ \sum_{q\in\mathcal P}v_q(n!)\log q
+=(\beta+o(1))\log(n!).
+\]
+The last identity follows by restricting first to \(q\le n/(\log n)^4\), using fixed-class PNT and Legendre; the omitted mass is \(O(n\log\log n)\), by Mertens prime sum and the trivial \(v_q(n!)\le n/(q-1)\).
+
+If \(\log U\le(\mu+o(1))\log n!\) and \(\log|w^\ell|\le(\nu+o(1))\log n!\), for fixed \(\mu,\nu\ge0\), then \(\log|Z-w|\le(\max(1+\mu,\nu)/\ell+o(1))\log n!\) by the equation and triangle inequality. Thus necessary is
+\[
+\max(1+\mu,\nu)+(\ell-1)\nu \ \ge \ell\beta.
+\]
+In particular all coefficients of log height \(o(\log n!)\) are excluded, pointwise, when \(V=w^\ell\). Composite odd powers reduce to a prime divisor.
+
+**Actual-owner consequence.** Fix nonzero integer c and a prime square owner \(p^2\mid n!+c\), \(p>n\). Suppose its actual cofactor is \(J=aY^\ell+b\), \(a\ge1,b,Y\in\mathbf Z\); put \(m=ap²\), \(E=c-p² b\), \(U=m^{\ell-1}\), \(V=m^{\ell-1}E\). For large \(n\), \(E\ne0\), and the exact identity is \((mY)^\ell=Un!+V\). If \(E/m\) is a rational signed \(\ell\)-th power, then \(V=m^\ell(E/m)\) is an integer \(\ell\)-th power (a rational with integral \(\ell\)-th power is integral). The preceding theorem prohibits this whenever \(\log\max(2,p,a,|b|)=o(\log n!)\). In particular \(p\), \(a\), and \(|b|\) can each reach \(\exp(n^\gamma)\) for any fixed \(\gamma<1\), unlike the earlier polylogarithmic-height moving theorem.
+
+More explicit quantitative sufficient condition: if \(p\le \exp((P+o(1))\log n!)\), \(a\le \exp((A+o(1))\log n!)\), \(|b|\le\exp((B+o(1))\log n!)\) (with zero b permitted), put \(M=A+2P\), \(\mu=(\ell-1)M,\nu=(\ell-1)M+2P+B\). The same exclusion holds if \(\max(1+\mu,\nu)+(\ell-1)\nu<\ell\beta\).
+
+For nontrivial residual class D, the small-core theorem above gives the density-zero analogue even for exponential-sized coefficients: writing \(V=D w^\ell\) with \(D>0\) \(\ell\)-power-free, assume \(D\le\exp(C_0(\log n)^2/\log\log n)\) and \(\log\max(2,p,a,|b|)=O(n^\gamma)\), \(0<\gamma<1\). By increasing \(\gamma\) arbitrarily slightly to absorb constant factors and \(C_0\) slightly for dyadic endpoints, the dyadic count is \(X^{2(\ell-1)C_0+\gamma+o(1)}\) (equivalently, with arbitrary fixed positive epsilon added to exponent), giving zero density if \(C_0<(1-\gamma)/(2(\ell-1))\). The O-constant can in fact be kept without the increase since the biased sieve and multiplicity argument use O(X^\gamma) without restriction on that constant.
+
+Example structured profile: \(a=p^{\ell-2}d s^\ell\), and \(E=d r^\ell\), with fixed positive integer d and arbitrary nonzero integers r,s. Then \(E/m=(r/(ps))^\ell\), so the actual square-owner cofactor cannot have this form under the log-height condition. This is an exact exclusion of a restricted two-power offset profile; no generic reason forces the residual class small or trivial for arbitrary J, so the actual singleton problem remains open.
+
+
+## Actual square-owner cofactors: controlled scale cores eliminate height multiplicity
+
+Fix \(c\ne0\), odd prime \(\ell\), \(d=\ell-1\), \(0<\gamma<1\), \(C_0>0\). On \(X\le n\le2X\), suppose actual \(p>n\) has \(p^2\mid n!+c\) and
+\[
+(n!+c)/p^2=aY^\ell+b,\quad a\ge1,\quad Y,b\in\mathbf Z,\qquad
+\log\max(2,p,a,|b|)=O(X^\gamma).
+\]
+Write \(m=ap^2\), \(E=c-p^2b\ne0\), \(m^{\ell-1}E=Dw^\ell\) with \(D>0\) \(\ell\)-power-free and signed \(w\ne0\), and restrict
+\[
+D\le\exp(C_0(\log X)^2/\log\log X).
+\]
+The small-core theorem above gives \(X^{2dC_0+o(1)}\) possible D's. In each of a bounded number of fixed proportional windows \(n\in[M,(1+\eta)M]\) within the dyad, each \(D\) has a unique rational \(x=mY/w\) among witnesses, as \((mY)^\ell=m^{\ell-1}n!+Dw^\ell\). We now strengthen the bound on rows sharing D,x.
+
+Take two witnesses \(n_i<n_j\) having these same D,x. Comparing yields exactly
+\[
+\frac{n_j!}{n_i!}=\left(\frac{m_i}{m_j}\right)^{\ell-1}\left(\frac{w_j}{w_i}\right)^\ell,\qquad m_i=a_i p_i^2.
+\tag{1}
+\]
+In particular the integer factorial quotient has the rational \(\ell\)-power class of \(m_j/m_i\) (since \(-(\ell-1)\equiv1\bmod\ell\)).
+
+**Fixed scale-class menu.** If \(a_i/a_j\) is a rational \(\ell\)-th power, then \(p_j\ne p_i\) is impossible: \(p_j>n_j\) makes the left side of (1) a \(p_j\)-unit, while its right has valuation \(-2(\ell-1)\not\equiv0\bmod\ell\). So \(p_i=p_j\), the left side is a rational \(\ell\)-power, hence an integer power. By Erdős–Selfridge Theorem 1 (primary [1975 paper](https://www.renyi.hu/~p_erdos/1975-46.pdf), p.292), \(n_j-n_i\le1\). Thus at most two rows per scale class and D,x in the window. A fixed finite menu of scale classes, even with arbitrary exponentially large \(\ell\)-power multipliers, has bounded multiplicity.
+
+**Smooth moving scale core.** Let every \(\ell\)-free representative of \(a\) have all primes at most \(B=B(X)<X\), with \(B\ge1\) (no total class count restriction). The same argument at \(p_j\) forces \(p_i=p_j\). Hence the factorial quotient's \(\ell\)-free representative in (1) is B-smooth. If \(h=n_j-n_i>\max(B,2)\), then \(n_j\ge2h\) since \(n_i\ge X,h\le X\), so Bertrand gives \(n_j\ge p(h)\), the least prime \(\ge h\). Erdős–Selfridge's stronger Theorem 2 (same paper) states that for \(h\ge3\) and endpoint at least \(p(h)\), a product of h consecutive positive integers has a prime \(q\ge h\) at valuation not divisible by \(\ell\). This contradicts B-smoothness. Thus the diameter of the set of shared D,x rows is at most \(\max(B,2)\), with multiplicity \(O(1+B)\). Combining with the original \(O(1+X^\gamma/\log X)\) multiplicity gives the dyadic row bound
+\[
+X^{2dC_0+o(1)}\min(1+B,\ 1+X^\gamma/\log X).
+\]
+In particular for fixed smooth support (not fixed classes or total heights) this is zero density whenever \(C_0<1/(2d)\), independently of \(\gamma\). If \(B=X^\sigma\), suffices \(2dC_0+\min(\sigma,\gamma)<1\).
+
+**Small scale-core height instead of smoothness.** No restriction on largest prime of \(a\), but assume \(\log\operatorname{core}_\ell(a)\le H=H(X)\). Then (1) yields
+\[
+\log\operatorname{core}_\ell(n_j!/n_i!)\text{ away from }p_i,p_j
+\le(\ell-1)(\log\operatorname{core}_\ell(a_i)+\log\operatorname{core}_\ell(a_j))\le2(\ell-1)H.
+\]
+Indeed each prime outside p's has valuation modulo \(\ell\) given by \(a_j/a_i\); representatives in [0,\ell-1] are bounded by (\ell−1) times the total of the two support indicators, which is at most the stated log bound.
+
+By Erdős's Theorem 2 in [On consecutive integers, 1955](https://www.renyi.hu/~p_erdos/1955-04.pdf), for h sufficiently large, among h consecutive integers each greater than h at least \(\gg h/\log h\) have a prime factor \(q>h\). For our interval every such q divides only one member, so these q's can be chosen distinct. If \(h\ge (2X)^{1/\ell}\), then \(q^\ell>2X\), making their positive valuations less than \(\ell\), and all appear in the \(\ell\)-free factorial quotient. Discarding \(p_i,p_j\) loses at most two of the chosen primes. Their combined log mass is \(\gg h\); hence \(h\ll_\ell H\). Thus the diameter of any shared D,x set is \(O_\ell(1+H+X^{1/\ell})\), and total dyadic count
+\[
+X^{2dC_0+o(1)}\min(1+H+X^{1/\ell},\ 1+X^\gamma/\log X).
+\]
+This variant improves multiplicity for \(\gamma>1/\ell\) and small scale-core heights, without smoothness. It does not require \(p_i=p_j\).
+
+All results concern actual individual square owners once a cofactor presentation of the specified type exists; the canonical residual D and scale class are not arbitrary chosen independently of the witness. No claim such a presentation or small residual core is forced for unrestricted cofactors.
