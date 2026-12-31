@@ -250,3 +250,34 @@ Multiplicity remains uniformly bounded for this growing menu: if n<m of same par
 On prime exponents in each dyad, exceptional count is smaller than N/(log N)^B for each fixed B, hence negligible compared with the number of primes. The result does not require selecting the base or shift before observing n.
 
 Scope: the uniform menus are subpower in N but grow faster than any fixed power of log N. This use of arbitrarily large fixed w comes from the same externally formalized prime supply; no explicit rate in β→0 is used. It does not exclude arbitrary singleton owners leaving exponential-sized cofactors.
+
+## Appendix E: arbitrary-threshold robust packing across growing signed odd-shift menus on all sublinear exponent intervals
+
+31 December 2026. Extension of published exponential-shift squareclass independence and robust residue bank, using the externally reported source-pinned formalized smooth-prime supply. No singleton closure.
+
+Fix A>0, τ>0, θ∈(0,1), γ∈(0,1). Put M=floor(exp(A loglog N·logloglog N)), r_0=floor((log N)^γ). In every interval I=[N,N+N^θ] all but O(N^θ exp(−a loglog N·logloglog N)) integer rows can be retained in S, with a>0 such that the following robust property holds:
+
+Every nonempty subset of at most r_0 distinct LABELS (n,c), n∈S, c odd integer, 0<|c|≤M, has product of actual values (2^n+c) with positive squarefree parity kernel >N^τ. The same holds for the normalized product after dividing each number by 2^n, using the positive squarefree integer representative of its rational squareclass. There is no subset parity restriction. Thus all actual square removals in any subset preserve this lower bound.
+
+Main distinction from previous robust result: all fixed γ<1 now allowed on EVERY fixed sublinear length N^θ with θ<1 (not just θ<1/2), and all moving odd shifts in the same quasi-polylogarithmic menu at once. Proof uses active-subset rather than entire-block independence.
+
+### E.1. Short-relation independence with a moving signed menu
+
+For any distinct labels (n_i,c_i) in the interval, r≤2r_0, the normalized positive rationals 1+c_i 2^(−n_i) have no nonempty product square. Their linear factors in a formal variable z have distinct roots since all c_i are odd, hence c_i 2^(−n_i)=c_j 2^(−n_j) forces equality of n and c. To prove independence, suppose F(1) rational for the series F(z)=∏_(i=1)^r(1+c_i 2^(−n_i)z)^(1/2), with F(0)=1. Let m_0=min n_i and m_1=max n_i, H=m_1−m_0≤N^θ. The denominator of F(1) divides 2^(m_1 ceil(r/2)): its square has denominator dividing 2^(r m_1). For each d≥ceil(r/2) the Taylor truncation through d has denominator dividing 4^d 2^(d m_1) (binomial denominators divide 4^j). Thus this integer clears both quantities.
+
+On the circle of radius R=2^(m_0)/(2M), every factor 1+c_i 2^(−n_i)z stays in the disk |w−1|≤1/2, and the corresponding analytic square root is bounded by sqrt(3/2). Cauchy's inequality gives the tail at z=1 after common denominator clearing at most
+
+ 2·(3/2)^(r/2) 4^d 2^(dm_1) R^(−d−1)
+ = exp((dH−m_0)log 2 + O((d+1)log(2M)+r)).
+
+Uniformly for ceil(r/2)≤d≤r+2, this is <1 for large N, since r≪(log N)^γ, H≤N^θ and log M=O_A(loglogN logloglogN). Hence each truncation equals F(1) exactly; intervening coefficients all vanish. The polynomial formed by truncating at degree ceil(r/2) has square agreeing with ∏(1+c_i 2^(−n_i)z) through degree r+2, which bounds the degrees of both polynomials. It would thus be an exact polynomial square, contrary to distinct simple roots. This proves relation exclusion uniformly. In particular every normalized product kernel of a subset of size ≤r_0 identifies that subset uniquely (symmetric difference). An actual product kernel D differs from the normalized squareclass by at most factor 2 modulo squares; so at most two subsets have the same actual product kernel D.
+
+### E.2. Uniform common banks and aggregate deletion
+
+Choose α∈(0,1−γ), u>4, w=αu arbitrarily large with w>max(1, 8γ, τ/θ) with strict margin. Choose σ<1/32 small fixed so w(1−σ)>1 and τ(σ+1/w)<θ. The source-pinned formalized supply gives primes q∈(2X,5X], X=(log N)^w, with q−1 smooth up to (log N)^α, size ≥X^(1−σ). Remove orders ord_q(2)<X^(1/2−σ) at o(s) cost as in previous appendix. Common modulus L has log L=O((log N)^α). For each c and each h mod L let B_c(h) be missing bank count where q|2^h+c. Growing moment estimate is uniform in c:
+ E[(B_c/s)^J]≤[X^(−1/2+2σ+Cκ+o(1))]^J, J=floor(κ loglog X), with absolute C.
+ Choose κ small fixed so the base exponent is below −3/8 for sufficiently large N, by reducing σ if needed. Since gamma/w<1/8 strictly, the fraction of h with B_c>s/(2r_0) is at most exp(−(κ/8)log X loglog X) eventually (absorb small slack). Choose w at the outset large enough that κw/16>A+1. Union over O(M) shifts removes O(N^θ exp(−a loglog N·logloglog N)+ML) rows; remaining rows good for ALL c simultaneously.
+
+Every subset of ≤r_0 retained labels has common bank ≥s/2 by the union bound. Its actual product parity kernel has prescribed Legendre signs dependent only on the ordered tuple of pairs (h_i,c_i) modulo L for h_i. Count all compatible D≤4N^τ using the same products of distinct retained primes and quadratic large sieve. The fixed multiplicative constant 4 changes no exponent. Uniform candidate count per tuple at most N^(τ(σ+1/w+2η)+o(1)), for any fixed η>0. Choose η small to make this exponent <θ−2δ. Tuple count at most r_0(2ML)^r_0=N^{o(1)} because r_0(log M+log L)=o(log N). Thus O(N^(θ−δ)) admissible (tuple,D) pairs overall. At most two actual subsets per pair by §1. Delete every row appearing in any such bad subset, costing ≤2r_0 O(N^(θ−δ)), absorbed into the exceptional error. All retained actual product kernels exceed 4N^τ; toggling factor 2 to normalize gives normalized kernel >2N^τ. Both claimed bounds follow, without parity restriction. Any actual square removal leaves the same squareclass.
+
+Scope: the analytic count uses the same named external formalized supply, no separately replayed build; the elementary active-subset proof is independent of it. The theorem is for genuinely sublinear intervals θ<1, not the full dyad with growing signed menu, because the Cauchy truncation crucially uses dH=o(N). It permits arbitrary chosen square divisors in all labels but does not prohibit generic square owners whose remaining cofactors lie outside this polynomial threshold.
