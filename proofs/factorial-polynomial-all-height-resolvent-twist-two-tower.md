@@ -82,3 +82,96 @@ eligible rows, density zero if \(\lambda+\kappa<1/3\). Adding zero-discriminant 
 The same Evertse–Silverman count (2), independently of its origin as a discriminant profile, applies to **any fixed separable** \(P\in\mathbf Z[T]\) of degree≥3. For signed squarefree classes \(D=\operatorname{sf}_\pm(P(p))\) from a designated menu of size \(O(X^\kappa)\) and uniformly \(\omega(D)=o(\log X)\) (in particular \(|D|\le X^\kappa\)), there are \(X^{\kappa+o(1)}\) candidate primes \(p>X\) at every height. The same factorial hit fibre gives \(O(X^{2/3+\kappa+o(1)})\) eligible actual square-owner rows, density zero if \(\kappa<1/3\). Zeros of P contribute only finitely many primes. This also holds for moving polynomial-height menus of separable P of fixed degree with bounded 2-extension splitting fields, with the additional menu exponent λ as above.
 
 The repository's earlier `factorial-hyperelliptic-kernel-owner-count.md` proves the fixed-polynomial statement at polynomial prime height and a smaller optional \(\exp((\log X)^K)\) range via Jacobian height packing; that proof already notes a stronger fixed degree-three twist-average result without p cutoff. The direct Evertse–Silverman count here removes the height cap for **all degrees≥3** under the small-class-support menu (in particular degrees≥4, where the earlier generic packing was height-limited), and yields the stated moving 2-tower generalization. No assertion that arbitrary actual prime neighbors necessarily have such small kernels.
+
+
+## All-depth algebraic discriminant screening and high-modulus row fibres
+
+31 December 2026; companion to all-height twist count. Fix nonzero signed c and degree m≥2. Let n∈[X,2X], exterior prime p>n, arbitrary integer e≥2 (no fixed-depth assumption), and
+\[
+ n!+c=p^e f(Y),\qquad f\in\mathbf Z[T],\quad \deg f=m.
+\]
+Put
+\[
+ H_f(U)=U^{m-1}\operatorname{disc}(f-c/U),\quad
+ G=p^e f-c,\quad
+ \operatorname{disc}G=p^{e(m-1)}H_f(p^e).
+\]
+As previously, H_f integral, H_f(0)≠0. The signed squarefree discriminant class D is taken only for nonzero discriminants; zeros have H_f(p^e)=0.
+
+## A. Uniform EVEN depths, no exponent cap
+
+For every even e≥2 set x=p^{e/2}, so p^e=x² and the parity factor p^{e(m−1)} is a square. Define the SINGLE polynomial
+\[
+ P_f(T)=H_f(T^2)=Q_f(T)R_f(T)^2
+\]
+with Q_f separable integral, extracting all even-multiplicity factors, content retained. Suppose deg Q_f≥3. Then DQ_f(x)=z² for some integral z≠0 because D P_f(x) is a square, just as before. Evertse–Silverman [1986, Thm1(b)](https://ir.cwi.nl/pub/1788/1788D.pdf) bounds the number of integral x by
+\[
+ 7^{[L:\mathbf Q](4+9|S|)}4^{r_2\mathrm{Cl}(L)},
+\]
+where L contains three roots of Q_f and S consists of infinity and prime divisors of disc(DQ_f). Thus for every fixed f there are 2^{O_f(1+ω(D))} possible x **over all even e and all p heights simultaneously**. A positive prime power x≥2 determines its unique prime p and exponent e/2. This is stronger than applying the earlier fixed-depth estimate repeatedly, and retains precisely the original square-owner profile polynomial.
+
+For moving degree-m polynomial f of polynomial coefficient height in X, if Q_f has splitting field a bounded-degree 2-extension, the previously proved class-rank bound gives r₂=O(log X/loglog X). If f menu size O(X^λ), D menu size O(X^κ) and ω(D)=o(log X) uniformly, then there are X^{λ+κ+o(1)} possible pairs (p,e), with no depth or prime-height cap. The same holds for a fixed finite f menu without the splitting-field assumption.
+
+In particular this handles all even depths simultaneously for the nondegenerate cubic quartic profile A T⁴+B T²+C with AC(B²−4AC)≠0 (bounded 2-extension), and the symmetric quintic even-octic profile of the prior note. There is no requirement that e be a power of two. For any fixed squarefree Morse f of degree m≥3, Q_f=H_f(T²) is separable with ≥4 roots, so no moving splitting-field issue for fixed f. Zero discriminants yield at most deg H_f possible positive prime powers p^e per f (across all e).
+
+## B. Uniform ODD depths, even degree case is elementary
+
+If m is even and e is odd, the parity of e(m−1) is odd. When p∤H_f(0), H_f(p^e) is a p-adic unit, hence v_p(disc G)=e(m−1) is odd, forcing p|D. More generally every candidate p divides D H_f(0), ignoring disc=0 as above. This holds for all odd e≥3 and all prime heights, with no separability, degree threshold beyond even m≥2, or splitting-field assumptions. For fixed f,D number of candidate p is at most ω(D)+ω(H_f(0)). For moving polynomial-height f and the same f,D menus, this is X^{λ+κ+o(1)} total p (indeed O(X^{λ+κ}(1+log X/loglog X+max ωD))). There may be many exponents for an individual p, but counting n with p|n!+c already controls all these exponents simultaneously. For fixed f,D menus, eventual pointwise exclusion follows immediately because p>n→∞.
+
+If m is odd and e is odd, set x=p^e. The parity prefactor is a square and use the SINGLE polynomial H_f(T). If its odd-multiplicity profile has ≥3 distinct roots and the same fixed f or bounded 2-extension hypotheses, the identical Evertse–Silverman argument counts all candidate x, hence (p,e), with X^{λ+κ+o(1)} bound. Generic squarefree Morse f of odd degree ≥5 satisfies the root count. In degree 3 its H_f is quadratic, so this part of the uniform menu count does not apply; see next section for a fixed-class all-depth conclusion.
+
+## C. Fixed cubic discriminant class: effective all-depth finiteness including odd depths
+
+For cubic f with H_f(U)=A U²+B U+C, assume A≠0, C≠0 and B²−4AC≠0 (equivalently squarefree non-shifted-binomial f for fixed c). For every e≥2, the same discriminant class condition gives
+\[
+ DA p^{2e}-z²+DB p^e+DC=0.
+\]
+By [Shorey–Stewart, *Pure powers in recurrence sequences and some related Diophantine equations*, J. Number Theory 27 (1987), 324–352, Theorem 1, p.326](https://uwaterloo.ca/pure-mathematics/sites/default/files/uploads/documents/j-numb-th-1987.pdf#page=3) (primary paper inspected), an equation
+\[
+ a_0 x^{2t}+b_0x^t y+c_0 y²+d_0 x^t+e_0y+f_0=0
+\]
+with integer coefficients, (b₀²−4a₀c₀)(4a₀c₀f₀+b₀d₀e₀−a₀e₀²−c₀d₀²−f₀b₀²)≠0, has effectively bounded |x|,|y|,t for integer |x|>1,t>2. The same bound for t=2 under e₀²≠4c₀f₀. Here a₀=DA,b₀=0,c₀=−1,d₀=DB,e₀=0,f₀=DC; the two discriminants equal 4DA and D²(B²−4AC), and additionally e₀²−4c₀f₀=4DC≠0. Thus for fixed f and fixed D **every depth e≥2** permits only finitely many p,e, effectively bounded in f,D. A fixed finite menu of such f,D has eventual no actual exterior prime-power cofactor, without requiring e predetermined. This argument does not give X^{o(1)} uniform candidate counts when D moves with X; no such bound claimed for odd cubic depths.
+
+## D. High actual owner modulus improves the row exponent
+
+The prior elementary consecutive-factorial-gap count gives O(X^{2/3}) actual n∈[X,2X], n<p for every fixed p: short successive gaps h≤H each yield at most h roots modulo p of ∏_{j=1}^h(T+j)−1, and long gaps cost X/H; optimize H~X^{1/3}. For any fixed modulus p^e, two distinct actual hits i<j<p instead give
+\[
+ \prod_{i<k\le j}k\equiv1\pmod{p^e}
+\]
+because i! is invertible and −c is a unit at p for large X. Product >1 shows j−i≥log(p^e)/log(2X) (indeed log(p^e+1)). Hence if restricting to actual p^e with log(p^e)≥X^γ for a fixed 0≤γ≤1, a fixed candidate pair (p,e) gives
+\[
+ O\left(\min\{X^{2/3},\,1+X^{1-\gamma}\log X\}\right)
+\]
+rows. Where only a candidate p is counted (odd e even m), take e_* = max(1,ceil(X^γ/log p)) and count its modulus p^{e_*}; every qualifying depth is ≥e_* and hence gives that congruence. Thus the same fibre bound holds over **all** qualifying e for candidate p, without summing over them. For zero-discriminant candidates the same proof, with unique prime power p^e from root.
+
+Combine A or B with this bound to get at most
+\[
+ X^{\lambda+\kappa+\min(2/3,1-\gamma)+o(1)}
+\]
+eligible rows, density zero whenever λ+κ<max(1/3,γ). (The γ=1 exponent has log X absorbed into X^{o(1)}.) At high modulus log(p^e)≥δ X log X for fixed δ>0 the per-candidate hit count is actually O_δ(1). This extends the earlier 1/3 total menu exponent to nearly 1 in a genuine high-square or high-power-owner sector. It remains a theorem with a prescribed small discriminant-class inventory, and does not force this inventory for arbitrary isolated owners.
+
+
+## Height-sensitive actual prime-power owner fibres and all-height twist-menu refinement
+
+31 December 2026; exact elementary incidence refinement for actual exterior p^e owners, and a consequence for the audited all-height Evertse–Silverman discriminant-menu theorem. No arbitrary singleton exclusion.
+
+Fix signed c≠0 and integer e≥1. If Q=p^e, p>n, p∤c, and n<m<p are two physical rows with Q|n!+c,m!+c, then A=m!/n! satisfies A≡1 mod Q because n!≡−c mod Q is a unit. Since A>1, write A=1+kQ with integer k≥1. For the positive integer cofactors U_j=(j!+c)/Q at the two rows (for sufficiently large rows), the exact relation is
+    U_m=U_n+k n!.
+In particular U_m≥Q−c+1 since U_n≥1 and n!=Q U_n−c≥Q−c. Therefore any positive-cofactor actual row with U_m<Q−c+1 is the first physical Q-owner globally among earlier positive-cofactor rows; for sufficiently large p, any earlier nonzero factorial value divisible by Q has positive cofactor, since the fixed finite negative exceptions cannot be divisible by arbitrarily large Q. Rows with n!+c=0 are excluded. In particular U_m<Q−|c| suffices and does not require p in a fixed height range. More generally r consecutive physical owner rows up to m have n_i! growing by a factor at least Q+1 at each jump, so
+    (Q+1)^(r−1)(Q−c)≤m!,
+for Q>|c|. Thus an owner at depth e with log Q≥β log(m!) for fixed β>0 can only be among O_β(1) earliest physical owners of that prime power. For strict β>1/2 it is first for all sufficiently large m. This is an actual integrality restriction, not a statement on how many primes have a first hit.
+
+In a dyad [X,2X] with p>X, let m_p be the number of physical rows (n<p) with Q|n!+c. The same ratio product, telescoped over consecutive hits, gives
+    (Q+1)^(m_p−1) ≤ (floor(2X))!/(ceil(X))!,
+hence
+    m_p ≤ 1+log((floor(2X))!/(ceil(X))!)/log(Q+1)
+          ≤1+O(X log X/(e log p)).
+Combining with the usual gap-polynomial bound m_p=O(X^(2/3)) valid for every p>X gives
+    m_p ≪ min(X^(2/3), 1+X log X/(e log p)).
+For the latter ordinary bound, split consecutive gaps at H≈X^(1/3). For h≤H, the polynomial product_{i=1}^h(T+i)−1 has degree h modulo p and at most h distinct roots. Physical starts are distinct modulo p because 0≤n<p. Sum over h≤H to get O(H²), and large gaps contribute O(X/H) by telescoping. These arguments require no upper bound on p and apply to any chosen subset of actual owner rows as well.
+
+Consequently for any finite set of candidate p>X, the number of owner incidences in the dyad is bounded by the sum of these minima. In particular if #candidates≤X^(a+o(1)), and all considered candidates have p≥exp(X^δ) for fixed δ∈(0,1], then the count is
+    O(X^(a+min(2/3,1−δ)+o(1))),
+so density zero if a<max(1/3,δ). If p≥exp(ε X log X) with fixed ε>0, each p has O_{ε,e}(1) physical owner rows, and the density-zero criterion instead is a<1.
+
+Apply to the independently audited all-height twist-menu theorem: fixed e≥2,m,c and moving polynomial f menu size O(X^λ) of polynomial coefficient height, with odd discriminant profile degree≥3 and bounded quadratic-tower splitting field (or fixed finite f menu without the tower restriction), and a signed squarefree D discriminant-class menu of size O(X^κ) with uniform ω(D)=o(log X). Its Evertse–Silverman twist argument gives X^(λ+κ+o(1)) candidate primes at every height. Therefore the density-zero condition improves from λ+κ<1/3 to λ+κ<max(1/3,δ) in the superpolynomial-height range p≥exp(X^δ), and to λ+κ<1 at factorial-proportional log-height p≥exp(ε Xlog X). The finitely many zero-discriminant candidate p per f obey the same fibre bounds and may be included separately. For p below these heights the previously stated ordinary bound remains. The same weighted incidence bound applies to fixed quadratic Pell candidate inventories or any independently bounded set of candidate primes. It does not provide an unrestricted D inventory or rule out the generic first hit.
