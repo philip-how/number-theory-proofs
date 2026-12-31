@@ -304,3 +304,46 @@ with second exponent \(-0.00105011\). These fixed strict gaps justify every loga
 Exactly as in §4 of the spectral proof, for \(\ell\in E_*\), \(\ell\le(11X)^\alpha\), use \(p\equiv1\bmod\ell\) and Brun–Titchmarsh to bound the count by \(100X/(\ell\log X)\). If \(\sum_{\ell\in E_*}1/\ell\) converges, choose \(Z\) large enough so the exceptional count is \(<0.0005X/\log X\), and enlarge it further so the nonexceptional-field count in §3 is \(<0.0005X/\log X\) for sufficiently large \(X\). Remove all these medium index factors from the \(>0.003X/\log X\) finite-compatible ordinary survivors. Every remaining prime is actually active, since all prime factors of its residual index are tested and all test depths are fully imposed. Each ordinary active prime lifts to a recurrent square-divisor progression, so there are more than \(0.001X/\log X\) actual such primes. Contraposition proves the unconditional fixed-height spectral obstruction.
 
 No external novelty or priority claim; no human independent review is asserted.
+
+## Additional-input positive logarithmic-density strengthening using an additional uniform zero-free theorem
+
+This is an optional strengthening of the fixed-height nonabelian spectral obstruction in the separate eventually-squarefree-shift question of Erdős #1102. It uses **an additional recent preprint theorem as an input**, not independently reproved here: OpenAI, *Primitive roots for every admissible integer base*, 4 October 2026, Theorem 1.2 and §9.1–9.2 (especially Lemmas 9.1–9.2). Primary source: [pinned October 4 preprint](https://github.com/openai/math/blob/fd4aeeb2ee4fc729c18d98444fed42fd0529eeeb/preprints/Primitive-roots-for-every-admissible-integer-base-October-4-2026/primitive-roots-all-integer-bases.pdf), [PDF mirror](https://mathcommunity.github.io/oai-math-revised/papers/Primitive-roots-for-every-admissible-integer-base-October-4-2026/primitive-roots-all-integer-bases.pdf). The earlier fixed-height reciprocal-divergence conclusion does not need this input.
+
+Use the notation and exact results of the ordinary residual-index, spectral, and fixed-height companion proofs. In particular let \(\alpha=.4989\), \(r(p)=(p-1)/\operatorname{ord}_p(2)\), \(K_\ell=\mathbb Q(\zeta_\ell,2^{1/\ell})\), \(L_\ell=\zeta_{\mathbb Q(2^{1/\ell})}/\zeta_{\mathbb Q}\), and
+\[
+E_*=\{\ell\text{ odd prime}:L_\ell(\beta+i\gamma)=0\text{ for a nontrivial zero with }\beta>.501,\ |\gamma|\le120\}.
+\]
+
+**Additional-input theorem.** If an eventually-squarefree positive shift \(2^n+c\) exists, then the lower logarithmic density among prime indices of \(E_*\) is positive:
+\[
+\liminf_{y\to\infty}\frac{\sum_{\ell\le y,\ \ell\in E_*}1/\ell}{\log\log y}
+\ge 10^{-5}/\log(10^7)>6.2\times10^{-7}.
+\]
+Consequently the harmonic divergence condition from the fixed-height theorem can be strengthened to positive lower logarithmic density, upon accepting the additional cited zero-free theorem.
+
+Proof. The cited §9.1 descends Theorem 1.2 to a uniform zero-free strip \(\Re(s)>1-\delta_0\) for each Dedekind zeta function of \(K_\ell\), \(\delta_0=10^{-6}\), for all odd prime \(\ell\ge5\). The field bounds (9.1) are \([K_\ell:\mathbb Q]=\ell(\ell-1)\) and \(\log|\Delta_\ell|+[K_\ell:\mathbb Q]\ll [K_\ell:\mathbb Q]\log(2\ell)\) uniformly. Lemma 9.2 and its proof give the smooth uniform split estimate, for any nonnegative compactly supported smooth majorant of \([1,11]\),
+\[
+\#\{X<p<11X:p\text{ splits in }K_\ell\}
+\ll X/(\ell(\ell-1)\log X)+X^{1-\delta_0}\log(2\ell)/\log X.
+\]
+This formula has constants independent of \(\ell,X\). Although Proposition 2.2 states a weaker corollary for \(\ell\le\exp((\log X)^{.3})\) in the primitive-root application, the underlying actual estimates (9.1), (9.5) and the splitting argument immediately give the displayed bound for polynomial ranges as well. We are explicitly using the stronger §9 input, not silently extrapolating the restricted Proposition 2.2.
+
+Take \(\delta=10^{-7}\). The number of primes \(p\in(X,11X)\) with some \(Z<\ell\le X^\delta\) dividing \(r(p)\) is bounded, by summing complete splitting over \(\ell\), by
+\[
+O(X/(Z\log X))+O(X^{1-\delta_0+\delta})=O(X/(Z\log X))+o(X/\log X)
+\]
+for large fixed Z≥5. This is the entire small-ℓ range, even for fields in \(E_*\).
+
+From the fixed-height spectral proof, for every sufficiently large fixed \(Z\), choose finite depth and compatibility tests through \(Z\) so that more than \(0.003X/\log X\) ordinary survivors remain in \((X,11X)\) for sufficiently large \(X\), each satisfying those tests and having every prime factor of \(r(p)\) below \(p^\alpha\). That proof's unconditional fieldwise smoothed nonabelian estimate bounds the number of primes with some nonexceptional field index \(Z<\ell<(11X)^\alpha\), \(\ell\notin E_*\), dividing \(r(p)\), by a relative \(X/\log X\) coefficient tending to zero as \(Z\to\infty\), plus \(o(1)\). Enlarge \(Z\) so both removals cost \(<0.001X/\log X\) in total (each \(<0.0005X/\log X\)) for all sufficiently large \(X\). If \(c\) is eventually good, no ordinary survivor is active. Hence each remaining ordinary prime has some failed local test at an index factor
+\[
+X^\delta<\ell<(11X)^\alpha,\qquad \ell\in E_*.
+\]
+There are more than \(0.002X/\log X\) such distinct primes \(p\). Brun–Titchmarsh applied to the necessary congruence \(p\equiv1\bmod\ell\) bounds the union count by \(100(X/\log X)\sum_{\ell\in E_*,\ X^\delta<\ell<(11X)^\alpha}1/\ell\). Therefore for all sufficiently large \(X\),
+\[
+\sum_{\ell\in E_*,\ X^\delta<\ell<(11X)^\alpha}1/\ell>10^{-5}.
+\]
+This bound is weaker than the immediate 0.00002 but convenient and robust.
+
+Now put \(q=10^7\), \(X_j=\exp(q^j)\). For all sufficiently large j the bands \((X_j^\delta,(11X_j)^\alpha)\) are pairwise disjoint, since \(\delta q=1>\alpha\). Write \(U_j=(11X_j)^\alpha\), so \(\log\log U_j=j\log q+O(1)\). For any \(y\) between \(U_j\) and \(U_{j+1}\), the accumulated exceptional reciprocal sum is at least \((j-j_0)10^{-5}\) and \(\log\log y\le(j+1)\log q+O(1)\). Taking the lower limit proves the theorem. No assertion about natural density of \(E_*\), distinct zeros across fields, or the separate fixed-shift squarefree-infinitude P question is made.
+
+The significance is only an enhancement of the rigorous necessary spectral condition: if the additionally cited uniform zero-free theorem is accepted, an eventual good shift forces nonabelian GRH failures at fixed height in a positive logarithmic proportion of prime-radical field indices. Neither the fixed-height divergence theorem nor this strengthening proves that such spectral failures are impossible.
