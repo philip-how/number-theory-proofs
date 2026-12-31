@@ -151,3 +151,55 @@ At the near-square-root boundary take D=epsilon sqrt(r)/log r, where epsilon>0 i
 Thus at least a constant times sqrt(r)/(log r)^2 genuinely active nondivisor signatures have rank d>epsilon sqrt(r)/log r. This strictly improves the total count (2) as well as the tail (5)–(6); no hypothesis on the numerical height of p or on r's primality. All implied constants absolute.
 
 In addition, there are >>sqrt(r)/(log r)^2 distinct actual rational primes q>r^(1/3), q≠p, dividing these lower cyclotomic factors and having log_p(q)/p nonzero mod p^h. For any active d, additivity of the logarithm over the rational prime factorization of Phi_d(4) implies at least one such q, not necessarily primitive. For q odd and order ord_q(4)=e, its occurrences in Phi_d(4) are restricted to d=e or d=e q^a (a>=1), by the standard LTE/cyclotomic factorization. Thus any q<=r^(1/3) can account for at most 1+log r/log2 indices, and all such small q together account for O(r^(1/3) log r)=o(sqrt r/log^2r). No p occurs because d<r. Assign one of the remaining q>r^(1/3) at each surviving active d; each can occur at most 4 times, so the distinct-prime bound follows. This last result says valuation of the p-adic logarithm of each such q is <=h, not necessarily exact h. It does not ensure q's rank is odd or coprime to 2r, so the previous companion-ray transfer cannot be applied to all of these primes without further work.
+
+
+## Supplement: joint smooth-part entropy gives an unrestricted endpoint exponent exp(−1/2)
+
+31 December 2026. Follow-up to the first-depth entropy proof above. This is an exact unconditional strengthening for arbitrary genuine base-two native rank r, using the same discrepancy and active signature set S, with no additional hypotheses on r,p,h. It does not exclude general square owners or resolve fixed-shift squarefree infinitude.
+
+Put α=exp(−1/2)=0.6065306597... . For a sufficiently small absolute ε>0, let D=ε r^α. Then for all sufficiently large r,
+
+    sum_{d∈S,d>D} 1/d ≫ 1/log r,
+    #{d∈S:d>D} ≫ r^α/log r.
+
+In particular there are ≫r^α/log r distinct actual rational primes q>r^β, q≠p, for any fixed β<α, dividing the corresponding lower cyclotomic factors and satisfying log_p(q)/p nonzero mod p^h. The implied constants may depend on β for the prime assignment, but not p or h.
+
+Proof. Write N=r−1 and Z uniform on {1,…,N}. The preceding note proved that the exact first-depth discrepancy δ(Z) is determined by the full signs W_d(Z)=1_{d|r−Z}−1_{d|Z} for d∈S, and that
+
+    H(δ(Z)) ≥ log[(r−1)^2/(5r−9)]
+                 = log r−log 5+o(1).
+
+For each d∈S one has H(W_d(Z)) ≤2(log d+1)/d. We improve the joint low-index sign entropy bound, using elementary dependence between divisibility indicators.
+
+For any D>sqrt N let A and B' be the D-smooth parts of Z and r−Z: the maximal divisors all of whose prime factors are at most D. Every sign with d≤D is determined by (A,B'). Let E be the event that both Z and r−Z have a prime divisor greater than D. Each number is at most N, so each such large prime divisor is unique. The marginal probability is therefore
+
+    P(P^+(Z)>D) = (1/N) sum_{q prime,D<q≤N} floor(N/q)
+                 = log(log N/log D)+O(1/log r),
+
+uniformly for r^.55≤D≤r^.7, by the classical Mertens reciprocal-prime estimate sum_{q≤t} 1/q=loglog t+C+O(1/log t) and the floor error O(π(N)/N)=O(1/log N). This Mertens error also follows by partial summation from the elementary estimate sum_{q≤t} (log q)/q=log t+O(1) derived in the preceding note. Since r−Z has the same distribution, the union bound gives P(E)≥2P(P^+(Z)>D)−1.
+
+Conditional on E, A,B' are each at most N/D, so H(A,B'|E)≤2log(N/D). On E^c the pair is determined by Z and has at most N possible values, so H(A,B'|E^c)≤log N. Including the event bit (entropy at most log 2) gives
+
+    H(A,B') ≤ log N−P(E)(2log D−log N)+log 2.
+
+For fixed 1/2<λ<α and D=r^λ, the marginal is log(1/λ)+o(1)>1/2, and hence P(E)≥2log(1/λ)−1−o(1). The preceding entropy upper bound is thus
+
+    H(A,B') ≤ [1−(2λ−1)(2log(1/λ)−1)+o(1)]log r.
+
+By entropy subadditivity of the high-index signs, comparison with H(δ(Z)) gives
+
+    sum_{d∈S,d>r^λ} 1/d
+        ≥ (2λ−1)(2log(1/λ)−1)/2−o(1),
+
+and #{d∈S:d>r^λ}≫_λ r^λ. We can reach the endpoint with one logarithmic loss as follows.
+
+Take D=ε r^α with small absolute ε fixed independently of r. Since log N=log r+o(1), the marginal estimate becomes
+
+    log(log N/log D)+O(1/log r)
+       = 1/2 + (−log ε)/(α log r)+O(1/log r),
+
+where the implied constant can be taken absolute in the stated D range: the Mertens errors there are uniformly O(1/log r), and for fixed ε the second-order Taylor error is O_ε(1/log²r)=o(1/logr). Hence for any prescribed fixed large constant T, choosing ε small enough gives P(E)≥T/log r for all sufficiently large r. Also 2log D−log N=(2α−1)log r+O_ε(1). Consequently the entropy deficiency log N−H(A,B') can be forced larger than log 5+2 for all sufficiently large r. The comparison with the actual δ entropy gives high-index total entropy at least 1. Since H(W_d)≤2(log r+1)/d, high-index reciprocal mass is ≫1/log r; every d>D contributes <1/D, so the number of high-index active d is ≫D/log r=≫r^α/log r.
+
+The actual prime extraction is exactly the additive-log/LTE support argument of the preceding note. An active C_d nonzero mod p^h forces at least one actual rational factor q of Φ_d(4) with log_p(q)/p nonzero mod p^h. All such q are odd, and q≠p because d<r=ord_p(4). An odd q occurs only when d=e=ord_q(4) or e q^a (a≥1). Hence q≤r^β can account for only O(r^β log r)=o(r^α/log r) labels for 0<β<α fixed; each remaining q>r^β accounts for O_β(1) labels. Distinct assigned primes therefore retain the endpoint count. The claim for β≤0 follows by taking any fixed β' in (0,α). This does not require the primes to have exact p-adic signature depth, merely nonzero at level p^h.
+
+The reduced-residue separate-sign result uses a corresponding coprime weighted convolution to attain exponent α with a fixed larger polylogarithmic loss; see [the separate companion-ray note](fermat-reduced-residue-entropy-companion-bank.md). No priority claim. 
