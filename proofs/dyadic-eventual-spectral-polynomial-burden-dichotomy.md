@@ -98,3 +98,52 @@ Each retained field has \(W_\ell^*\ge W_\ell^{(b)}(X)>\ell^{\rho_b}>\ell^{3\cdot
 \]
 
 This is a positive lower logarithmic prime density of fields with a polynomially strong intrinsic spectral score, not merely fields having an isolated off-critical zero. The exponent and density are deliberately conservative; they demonstrate the mechanism with strict margins. No claim of unconditional rarity of these polynomial-burden fields follows, and the 31/32 section depends explicitly on the named additional recent theorem. The fixed-shift squarefree-infinitude question is not addressed by this result.
+
+
+---
+
+## Positive logarithmic density below any reciprocal-sparse right-hand zero tail
+
+This strengthens the previous polynomial-burden dichotomy without using a named additional uniform zero-free theorem. The first alternative remains a genuine possible obstruction: reciprocal divergence of fields carrying sufficiently far-right nonreal zeros. If that upper-zero tail is reciprocally summable at any fixed real cutoff \(b<1\), however, the lower-real-part polynomial-burden alternative has positive lower logarithmic prime density, not merely divergent reciprocal sum.
+
+Keep the refined parameters \(\alpha_1=.49881,\theta=.501,\beta_1=.501189\), severe height .46, and the asymmetric cumulant \(K\), as in the previous proofs. Fix \(b\in(\beta_1,1)\). Put
+\[
+\varepsilon=.000005,\quad \rho_b=\frac{\varepsilon(1-b)}{2\alpha_1^2},
+\quad \nu_b=\frac{1-b}{2(1+K(b-\theta))}>0 .
+\]
+As in the polynomial-burden theorem let \(A_b\) be the odd prime indices with some nonreal nontrivial \(L_\ell\) zero \(\beta>b,\ |\gamma|\le.46\). Let \(W_\ell^{[b]}\) be the spectral score
+\[
+W_\ell^{[b]}=\sqrt{\log\ell}
+ \sum_{\substack{\beta_1<\beta\le b\\ .3\nu_b/\log\ell<|\gamma|\le.46}}
+ e^{(\beta-\theta)^2-\gamma^2}
+ \ell^{(\beta-1)/\alpha_1+\Re K(\beta-\theta+i\gamma)},
+\]
+where zeros are counted with multiplicity. Choose any fixed real \(Q_b>1\) satisfying \(Q_b\nu_b>\alpha_1-\varepsilon\).
+
+**Theorem.** Under a hypothetical positive eventually-good shift, for every \(b\in(\beta_1,1)\) either \(\sum_{\ell\in A_b}1/\ell=\infty\), or
+\[
+\boxed{\displaystyle
+\liminf_{Y\to\infty}\frac{1}{\log\log Y}
+ \sum_{\substack{\ell\le Y\\ W_\ell^{[b]}>\ell^{\rho_b}}}\frac1\ell
+ \ge \frac{10^{-5}}{\log Q_b}>0.}
+\]
+This uses only the same original Ogarko arithmetic input and the previously established asymmetric signed estimates. No external 31/32 theorem is needed for the dichotomy.
+
+**Proof.** Suppose \(\sum_{\ell\in A_b}1/\ell\) converges. Discard every \(A_b\)-field above sufficiently large fixed \(Z\) by BT with union cost \(<0.0001X/\log X\). The refined arithmetic bank still contains \(>0.0015X/\log X\) ordinary-compatible primes before deletions. The endpoint band \(\ell\ge X^{\alpha_1-\varepsilon}\) costs \(<0.0006X/\log X\). All controlled real zeros, high/low/moderate zero contributions and contour/cyclotomic errors contribute a union bound \(<0.0001X/\log X\) for large \(Z,X\).
+
+For any remaining field with \(\ell\le X^{\nu_b}\), severe zeros all have real part at most \(b\) at heights \(|\gamma|\le.46\). Its normalized total severe contribution is at most
+\[
+O(X^b(1+\log\ell)^{3/2}\ell^{K(b-\theta)}),
+\]
+by the standard fixed-height degree zero count, \(\Re K(\beta-\theta+i\gamma)\le K(\beta-\theta)\le K(b-\theta)\), and the exact nonabelian multiplicity. Since \(b+\nu_b(1+K(b-\theta))=(1+b)/2<1\), the sum of this bound even over all integer indices up to \(X^{\nu_b}\) is \(o(X)\). Thus small-index severe fields add \(<0.00005X/\log X\) union cost for all large \(X\).
+
+For the remaining lower band \(\ell<X^{\alpha_1-\varepsilon}\), the polynomial burden theorem shows that fields whose truncated score (retaining heights \(|\gamma|>.3/\log X\)) is at most \(\ell^{\rho_b}\) have extra summed cost \(o(X)\), hence union count \(<0.00005X/\log X\). The exponent gap is \(\alpha_1\rho_b-\varepsilon(1-b)/\alpha_1<0\), as before.
+
+The bank therefore retains \(>(.0015-.0001-.0006-.0001-.00005-.00005)X/\log X=.0006X/\log X\) ordinary-compatible primes requiring split fields with
+\[
+X^{\nu_b}<\ell<X^{\alpha_1-\varepsilon},\quad
+W_\ell^{(b)}(X)>\ell^{\rho_b},
+\]
+where the local score retains only \(|\gamma|>.3/\log X\). BT forces reciprocal sum \(>10^{-5}\). For every such retained field, \(.3\nu_b/\log\ell<.3/\log X\), so \(W_\ell^{[b]}\ge W_\ell^{(b)}(X)>\ell^{\rho_b}\). If the lower band is empty for a parameter choice then the contradiction already excludes eventual goodness; in fact for the stated \(b>\beta_1\), \(\nu_b<\alpha_1-\varepsilon\) is automatic since \(\nu_b\le(1-b)/2<.25\). Choosing disjoint bands \(X_j=\exp(Q_b^j)\) gives the claimed positive lower logarithmic density.
+
+This dichotomy identifies a more robust family-wide obstruction: in the absence of a reciprocally divergent tail of zeros to the right of a fixed line \(b\), the existence of an eventual-good shift forces a positive logarithmic proportion of fields with polynomially large spectral burden below that same line. It does not establish that either branch is impossible; it adds no fixed-shift squarefree-infinitude conclusion.
