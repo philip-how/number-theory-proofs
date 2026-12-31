@@ -158,3 +158,41 @@ A second improvement uses the same global count. First prove the gcd-one theorem
 so (1) bounds their total number by \(O_{\mathcal C}(N^{1-\epsilon/2})=o(N)\). Every one occurs in at most one row per side per shift, so deleting all slots containing any of them removes o(N) eligible slots. On all remaining slots the original high product is unchanged, hence still nonempty with valuation gcd one, and every one of its primes has \(d_p>N^{2-\epsilon}\). This combines with the cross-core slot deletion in Section 4, preserving the full counting coefficients (5)–(7) for near-quadratic order matches.
 
 One can instead obtain a fixed positive quadratic threshold \(d_p>\kappa N^2\), sacrificing an arbitrarily small prescribed \(\delta\log_2 X\) in the coefficient, by taking a sufficiently small fixed \(\kappa>0\): the same pointwise bound gives height at most \(\exp(O_\mathcal C(\sqrt\kappa N))\), so by the global count there are \(O_\mathcal C(\sqrt\kappa N)\) intermediate high primes, each incident to O_\mathcal C(1) slots. Delete their slots and take \(\kappa\) small in terms of \(\delta\) and the bank upper constant. No near-quadratic statement based on a merely finite-liminf logarithmic count is claimed here.
+
+
+## Squarefree-row density at the full factor-height extremal bank scale
+
+This combines the slotwise gcd-one theorem and the row-level finite-cofactor Haar law, extending the near-minimal count \(2\log_2 X\) case to every fixed finite menu with arbitrary additive factor-height coefficient. It remains conditional on a global logarithmic bank assumption.
+
+Let a fixed nonempty finite set \(\mathcal C\) of odd shifts \(c>1\) be arbitrary, writing each uniquely as \(c=d^{2^\nu k}\) with primitive d and odd k. Fix \(e\ge2\) and assume every designated shift has only finitely many actual primes ever dividing one of its original rows \(2^n+c\) to depth at least e. As in the finite-deep-owner theorem remove a fixed finite exception set F containing them and the fixed coefficient/resultant primes; outside F all actual primes are W2 and actual depths are at most e−1. Let B(X) count their union outside F through height X. Write
+\[
+L=\sum_{d,\nu}\Lambda(d^{2^\nu},K_{d,\nu})
+\]
+for the exact additive cohort factor-height coefficient.
+
+Assume the **global** near-minimal bank bound
+\[
+B(X)\le (2L+o(1))\log_2 X.
+\tag{1}
+\]
+By the earlier matching theorem this is necessarily equality asymptotically. For each \(c\in\mathcal C\), separately define its genuine local valuation variables \(h_{p,c}(t)\) for profinite Haar \(t\in\widehat{\mathbb Z}\): \(h_{p,c}\ge j\) if t belongs to the original contact class modulo \(\operatorname{ord}_{p^j}2\), if such a class exists. Set
+\[
+Q_c(t)=\prod_{p\text{ actual to }c}p^{h_{p,c}(t)}.
+\]
+This is finite almost surely by the row-level Haar law; it includes all actual primes, including those in F, for this shift. Then the natural density of squarefree values exists on both sides \(2^n+c\) and \(c2^n+1\), and is
+\[
+\boxed{\delta_c=\Pr\{Q_c(t)\text{ is squarefree}\}.}
+\tag{2}
+\]
+
+**Proof.** Let \(T=\log_2 X\) and use the canonical factor-height labels within each primitive core on both sides through \(N=\lfloor K_0T\rfloor\) for sufficiently large fixed K0. Their eligible count is \(2LT+O(1)\); each is represented by one chosen slot whose integer size is ≤X. Let high mean outside F with \(d_p>AN\), where A is fixed sufficiently large, e.g. greater than four times the maximum full power exponent \(2^\nu k\) in the menu. The exact same-core distinct-label and opposite-side order argument shows that any such p occurs in at most one eligible distinct label within each core. Across distinct primitive cores, the uniform Corvaja–Zannier gcd bound gives shared high primes logarithmic height o(N). By the global logarithmic bank count (1), there are o(N) such primes, each incident to O(1) rows and slots; discard all eligible labels touching them, only o(T) labels. All remaining high primes are disjoint also across cores. This is exactly the number-deletion argument in the latest slotwise companion §4. The slotwise high-valuation gcd theorem, applicable by the global O(log X) consequence of (1), gives nonempty high factor support and gcd-one multiplicity vector in all but o(T) eligible labels.
+
+There are therefore \(2LT-o(T)\) labels with a high actual prime ≤X, and every high prime in distinct labels is disjoint. Condition (1) allows only o(T) additional high primes beyond one per nonempty label. Thus all but o(T) eligible labels have exactly one high p, to valuation one by the gcd-one theorem. This statement refers to the underlying integer slot value, not merely to a choice of a matched prime.
+
+For any fixed c and either side, all its slot factors in every row \(1\le n\le T-C_0\) are eligible for a sufficiently large fixed \(C_0\), because their logarithmic weight is at most n and the constant term in the uniform weight error is fixed. If the same slot label is represented using another shift in the menu, the integer slot value is identical by the canonical cyclotomic label construction (and split factors are fixed by the same root orbit). Each exceptional label appears at most once in a specified shift/side: its reduced quotient \(n/k=A_0/B_0\) determines n for that fixed k. The fixed finite number of coefficient types therefore means at most o(T) rows of this shift/side fail to have every slot's high part a valuation-one singleton. High primes of distinct factors in a row are disjoint by the fixed resultant exclusions. Consequently on all other rows through \(\lfloor T-C_0\rfloor\) the entire high product is squarefree and its support is disjoint from the low product.
+
+The row-level Haar law proved separately shows that the distribution of the low cofactor on these rows converges in total variation to \(Q_c(t)\). The threshold here is \(AN\), a fixed multiple (up to O(1)) of the actual row sample length, and the proof is unchanged: for tail low primes with \(d_p\le AN\) the occurrence estimate is at most \(O_{A,K_0}(T/d_p)\), and global (1) gives convergence of the reciprocal-rank sum. Finite exceptional depths are truncated by their increasing prime-power orders. Original and reciprocal Haar laws agree by t↦−t. Thus the squarefree indicator agrees outside o(T) rows with the low product's squarefree indicator, giving (2). Taking \(X=2^{m+C_0}\) for integer m yields all exponent cutoffs, so these are natural densities, not selected subsequence densities.
+
+If the number \(\delta_c\) is positive, this gives squarefree infinitude for that particular shift under the finite-depth and minimal-bank assumptions. Positivity is not proved in general by the summability of ranks. For \(e=2\), squarefreeness of all nonexceptional factors is automatic, and a single squarefree row yields a full progression by the finite exceptional periods without any bank count assumption; this elementary subcase is not a new consequence of (1).
+
+The arbitrary-core conclusion uses Corvaja–Zannier only for the shared-prime height bound and the global logarithmic assumption to turn it into o(N) shared slots by number, not merely by log mass. No unconditional bound of the form (1) is known or asserted; this is not an unconditional fixed-shift squarefree result.
