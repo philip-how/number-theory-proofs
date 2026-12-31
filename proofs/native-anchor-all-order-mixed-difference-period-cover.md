@@ -103,7 +103,7 @@ The last inequality holds for n≥2 and odd p: if v_p(n)=j>0 then n≥3^j>2j, wh
 
 Combination in (3) shows that the mixed difference of F has exact valuation U. Multiplication by p−1 does not change it; v_p(y_j)=h+1+v_p(H_j) in (4) proves (2). □
 
-More precisely, also for d=1 by the same convergent singular-log argument and the elementary first-difference calculation, the leading residue for d≥2 is that of
+More precisely, for d≥2 the leading residue is that of
 \[
  -(p-1)(d-1)!\prod_j(y_j/x_0)
 \]
