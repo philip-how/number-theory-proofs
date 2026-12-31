@@ -254,3 +254,49 @@ since M=theta N and M+4N<=5N. Meanwhile the joint smooth-part entropy is <=log N
        +2c0[(-log epsilon)/alpha-C]-log 2-log 5.
 
 The coefficient 6c0/alpha-2 is strictly positive. Choose epsilon sufficiently small that the constant term is >=1. Thus high-sign total entropy is >>1+b. The individual indicator bound O(log N/D) from §5 applies unchanged, proving at least >>D(1+b)/log N active indices beyond D in each sign. Actual prime assignment and persistent ray transfer are exactly as before: removing q<=N^(1/3), q|N costs negligible labels and each remaining q accounts for at most four. This proves the refined endpoint count, with no growing-order field estimates or unproved hypotheses.
+
+
+## 7. A uniform both-smooth CRT bank beats exponent exp(-1/2): exponent 611/1000 with no log loss
+
+The endpoint in §§5–6 can be surpassed by using an elementary positive lower bound for the probability that both complementary rows are smooth. Set
+
+    lambda=611/1000, a=499/1000, D=N^lambda.
+
+Then EACH sign has >>N^lambda distinct genuine companion seeds and persistent rays as in §4, and
+
+    liminf_(X→∞) A(X)/log X >>_B N^(lambda-2).
+
+All implied constants in the seed count are absolute (possibly small). This improves the exponent itself, not just its logarithmic factor.
+
+Let I be the primes q in (N^(1-lambda), N^a] with q∤N. If q∈I divides z≤N, then z is D-smooth: its factor q is <=D, and its remaining quotient is <=N/q<D. By Mertens and removing the primes dividing N,
+
+    sum_{q in I} 1/q = log(a/(1-lambda))+o(1).
+
+For the removal, there are at most O(log N) prime divisors of N, and each q in the interval exceeds the fixed power N^(1-lambda), making the removed reciprocal sum o(1). For two distinct q,q' in I, the constraints q|z and q'|N-z form one CRT residue class modulo qq'. Count only z∈U={1<=z<N,(z,N)=1}. Inclusion-exclusion over m|rad(N) gives
+
+    #{z∈U : q|z, q'|N-z}
+       = phi(N)/(q q')+O(2^omega(N)).
+
+Indeed each m is coprime qq', so the joint congruences m|z, q|z, q'|N-z specify one residue modulo mqq'. The count on 1..N-1 is N/(mqq')+O(1) (using N instead of N-1 changes by at most one), and summing with μ(m) yields the claimed main term. Equal q=q' cannot occur since q∤N. Summing across ordered distinct q,q' has total error O(N^(2a) 2^omega(N))=N^(0.998+o(1))=o(phi(N)). The diagonal reciprocal correction sum 1/q^2=o(1). Hence if X(z),Y(z) count prime divisors from I of z,N-z respectively, then under uniform z∈U,
+
+    E[X(z)Y(z)]=(log(a/(1-lambda)))^2+o(1).
+
+Each integer <=N has at most two distinct prime divisors from I, because 3(1-lambda)=1.167>1. Therefore XY<=4, and XY>0 guarantees both integers D-smooth. We have the uniform lower probability
+
+    Pr(both D-smooth) >= (log(a/(1-lambda)))^2/4-o(1).
+
+On the other hand §5 equation (7) (or §6 equation (10)) gives Pr(P^+(Z)>D)>=log(1/lambda)-o(1). For the both-large event E, complement inclusion-exclusion now yields
+
+    Pr(E) = 2Pr(P^+(Z)>D)-1 + Pr(both D-smooth)
+          >= 2log(1/lambda)-1+(log(a/(1-lambda)))^2/4-o(1).
+
+The displayed constant is strictly positive for the chosen rational parameters. For a self-contained numerical certificate use the positive series log x=2 sum_{j>=0} t^(2j+1)/(2j+1), t=(x-1)/(x+1). Taking only j=0,1,2 for x=1000/611 (t=389/1611) gives log(1000/611)>0.4925, and for x=499/389 (t=110/888) gives log(499/389)>0.249. These rational partial sums exceed the displayed rational bounds by direct common-denominator multiplication; numerically they are 0.4926439941 and 0.2490266227. Consequently the both-large probability lower constant exceeds
+
+    2*(4925/10000)-1+(249/1000)^2/4
+        =0.00050025 > 0.
+
+As in §5, conditional on E the pair of D-smooth parts of Z,N-Z is supported on at most (N/D)^2 pairs. Consequently its unconditional entropy is at most log N-Pr(E)(2log D-log N)+log 2, now <=(1-c)log N for some absolute c>0 and all large N, since 2lambda-1>0. Comparing with actual delta entropy >=log N-2logloglog N-O(1) from (2), the high-sign indicators d>D have total entropy >>log N separately in either sign. Each such indicator has entropy O(log N/D), by (4) and the argument after (7) for D=N^lambda with lambda<1. Hence there are >>D=N^lambda active indices d>D. Actual distinct prime extraction and ray transfer are exactly §3–4: discard q<=N^(1/3) and q|N and each remaining q supplies at most four indices. This proves the stronger no-log-loss exponent for the genuine reduced-residue companion bank.
+
+The identical CRT both-smooth bound holds for unrestricted uniform Z in {1,...,r-1} and its complement r-Z (replace N by r, drop gcd(Z,N)=1 and the interval endpoint factor 1+o(1)). Pr(P^+(Z)>r^lambda)=log(1/lambda)+o(1) by the earlier one-large-prime count. Thus the same joint deficit yields >>r^lambda active nondivisor lower cyclotomic indices d>r^lambda in the original unrestricted first-depth entropy theorem, and equally many distinct actual q>r^beta for any fixed 0<beta<lambda (or choose a positive larger beta' if beta<=0). No new hypotheses on owner height, order composition or depth.
+
+This is an unconditional incremental strengthening beyond exp(-1/2), still entirely an active companion theorem, not a contradiction for arbitrary Wieferich owners. The positive both-smooth CRT bank exploits actual complementary integers, rather than an assumption of asymptotic independence of their largest prime factors.
