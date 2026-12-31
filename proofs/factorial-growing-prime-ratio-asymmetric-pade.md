@@ -115,3 +115,24 @@ Now t→t0≥(q−2)/(q−1) and m/n→q t0 (since bounded t implies m=O_q(n), h
 hold. Indeed these intervals overlap strictly: for q≥5 their upper-minus-next-lower is at least its q=5 value j/10+3/20>0, and their union covers (3/q,∞), which contains t0. Choose K=J=j. The first lower bound implies (2j+1)n<m, allowing the exact congruence. The upper bound gives J+t0<(2j+1)(1−ρ), a fixed first arch margin; the second margin j+1/q<(2j+1)(1−ρ) follows directly for j≥1,q≥5. The Padé congruence thus forces exact equality R=P(sA)/Q(sA), whose logarithmic magnitude is O(1) for fixed j by the leading estimate. But log R=(t0−1/q+o(1))H→∞, contradiction.
 
 Thus there are no counterexamples in the claimed polynomial window. No analogous assertion for q=3 is made by this approach: the good-prime log mass 1/2 is exactly critical for the two archimedean bounds. The result controls common higher-power classes at arbitrary fixed c, not fresh square owners.
+
+
+---
+
+## Adjacent Padé determinant removes all sign restrictions in growing-prime factorial ratio gap
+
+31 December 2026. Extension by the neighboring determinant argument. Same hypotheses q odd prime, q→∞, log q=o(nlog n), fixed c≠0. Then for either sign c any actual rational qth-power ratio (m!+c)/(n!+c) must satisfy liminf log m/(q log n)≥1. The extra negative-sign restriction log m<(1/2−ε)H is entirely removed. No claim of isolated square-owner exclusion.
+
+Use the same notation α=−1/q, and P_{K,J}, Q_{K,J} from the prior pin, integer coefficient clearing B, H=log(n!/|c|), E=o(H), h=log(m!)/q=tH. The formal extraction proof in that pin actually shows exact identity Qhat_{K,J}(z)(1+z)^α=P_{K,J}(z), where
+Qhat_{K,J}(z)=Σ_{l≥0} binom(K+J−l,K) binom(K−α,l) z^l
+uses generalized integer binomial for the first coefficient. Indeed [w^K] extraction with (1+w)^(J+α)(1+w+z)^(K−α) gives that infinite series, and w→(1+z)w after multiplying by (1+z)^α gives P exactly. The polynomial Q_{K,J} is the truncation through l=J, and l=J+1,…,K+J are all zero. If L=K+J+1, the first omitted coefficient is binom(−1,K) binom(K−α,L)=(-1)^K binom(K−α,L)≠0 (α nonintegral). Hence
+Q_{K,J}(1+z)^α−P_{K,J}=a z^L+O(z^{L+1}), a=(-1)^(K+1)binom(K−α,L)≠0.
+The neighboring pair (K+1,J) has residual order L+1. Form the cross determinant
+Δ(z)=P_{K+1,J}Q_{K,J}−P_{K,J}Q_{K+1,J}.
+Its degree is at most L, and substituting the two residual identities shows its first nonzero coefficient is a Q_{K+1,J}(0) at degree L. The positive constant term Q_next(0)=binom(K+J+1,K+1) is nonzero; therefore Δ is a nonzero rational monomial of degree L and cannot vanish at z=sA≠0.
+
+Under the alleged small m bound log m≤(1−ε)q log n, the prior proof chooses K,J so that all local/arch bounds have strict margins. In the unbounded t case K=ceil((1+δ)t), J=ceil(2δ t), 0<δ small relative ε, and (K+J+2)n<m as before (the extra 1 adds n=o(m)). Both pairs therefore admit all the exact good-prime local congruences and bounded-denominator integers B[Q(sA)x−P(sA)y]. The arch estimates use only upper coefficient bounds, independent of sign and without requiring denominator dominance. For the neighboring pair the first term degree J is unchanged while modulus adds H−E; second term degree increases by one H while modulus adds H−E, losing only E=o(H). Changes in B and coefficient bounds can be absorbed in the existing δh−o(h) margins (t→∞). Thus both congruence integers have absolute size below their respective divisors and vanish exactly.
+
+In bounded t case K=J=j=ceil(2t) bounded, (2j+2)n<m as m/n→∞. The old arch margins are at least H−o(H) and the same neighbor changes preserve them, again no sign assumption. Therefore in all cases both xQ_{K,J}(sA)=yP_{K,J}(sA) and xQ_{K+1,J}(sA)=yP_{K+1,J}(sA). Multiplying across and subtracting gives yΔ(sA)=0, impossible since y>0 and Δ(sA)≠0. No division by Q and no concern for cancellation of Q at negative A is needed.
+
+Consequently the positive integer-ratio corollary also holds for negative c: under q/n→∞ and log q=o(H), y=1 would force m<n!+c (otherwise n!+c|m! and n!+c|m!+c, contradict fixed nonzero c for large n), hence log m≤H+O(1)=o(q log n), impossible. More generally if n!+c has an actual owner p≤exp(o(q log n)) of exact depth h not divisible by q, then any such ratio must have m<p and violates the new gap; this is solely a joint owner/ratio obstruction.
