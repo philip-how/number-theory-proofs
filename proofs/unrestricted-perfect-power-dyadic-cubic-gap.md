@@ -75,3 +75,33 @@ If the reduced quotient denominator is y^q>1, some prime dividing y has valuatio
 Matveev primary weighted parameter and Corollary 2.3, E.M. Matveev, Izv. Math. 64:6 (2000), eq.(1.3) p1218 and Cor.2.3 p1219, DOI 10.1070/IM2000v064n06ABEH000314. As verified in companion notes, Cor.2.3 permits arbitrary nonzero forms (not requiring independent logs), with weighted B=max(1,max_j |b_j|A_j/A_last). Primary pages https://m.mathnet.ru/links/99d5f9a0c7b2d21034ac5e3ed959c9f4/im314_eng.pdf#page=2 and https://www.mathnet.ru/links/11696330cc866d273c92c771a63da235/im314_eng.pdf#page=3 .
 
 The argument does not prohibit a fresh kernel or an isolated actual square owner. No fixed-shift case of Erdős #1102 is solved.
+
+
+## Sharp leading constant for the near-cubic gap
+
+This refines the preceding truncation using the exact denominator of the binomial coefficients.
+
+Fix A=2^u≥2 and integer c≠0. For any sequence of distinct n<m tending to infinity in the smaller index and satisfying (A^m+c)/(A^n+c)=R^k with R positive rational, the prior unrestricted exponent theorem gives k=q odd prime, κ n/log n<q≪_{A,c}n log n. Put v=v_2(c), c0=c/2^v odd signed, H=un−v, Z=um−v. Then
+
+liminf [ u m log_2(q |c0|) / (q H²) ] ≥1,
+
+where the liminf ranges over any such sequence (vacuously if none). This implies m≥(1−o(1)) q H²/[u log_2(q|c0|)] uniformly in all actual ratio exponents.
+
+Proof. Write R=x/y>1 in coprime positive integers, g=gcd(A^m+c,A^n+c)>0. Then x^q=(A^m+c)/g and y^q=(A^n+c)/g, x,y odd. Since v_2(R^q−1)=H and q is odd, v_2(R−1)=H, so x≥2^H. In particular m≥qn−O_{A,c}(q), hence m≥qn/2 for large n. Set h=um/q and X=2^H. Fix ε∈(0,1) and suppose for contradiction
+m≤(1−ε) q H²/[u log_2(q|c0|)].
+Choose even L with h/H+3≤L<h/H+5. Because h≥un/2 and q→∞, HL<h+5H≤11h<Z for large n. The odd-power map on the units mod 2^{HL} is invertible. By the 2-adic binomial identity, whose coefficients for −1/q are integral at 2,
+R≡S_L=Σ_{j=0}^{L−1} binom(−1/q,j)(X/c0)^j mod 2^{HL}.
+
+The reduced denominator of each coefficient binom(−1/q,j) is exactly q^{j+v_q(j!)}: numerator product factors −1−iq are q-units, and for primes r≠q the binomial polynomial takes Z_r into Z_r by continuity from integer arguments. Therefore the odd integer
+B=|c0|^L q^{L+ceil(L/(q−1))}
+clears S_L, since j+v_q(j!)≤j(1+1/(q−1)) for j<L. This improves the earlier q² denominator choice. Set D=log_2(q|c0|) (positive). The assumed bound gives h/H≤(1−ε)H/D. Hence
+log_2 B≤L[D+log_2(q)/(q−1)]+log_2 q
+≤(1−ε)H+O(H/q+D+log q)
+≤(1−3ε/4)H
+for all sufficiently large n uniformly in q,m under the assumed bound; here q→∞ and log q=O(log n). Since log_2 y≤ un/q+O(1)=O(log n), we have log_2 B+log_2 y≤(1−ε/2)H.
+
+All binomial coefficients have absolute value ≤1, so |S_L|≤2X^(L−1); also log_2 x≤h+O(1). Thus the integer Bx−y BS_L, divisible by 2^{HL}, has absolute value at most Bx+By|S_L|. The first term has binary logarithm ≤(1−ε/2)H+h+O(1)≤HL−(2+ε/2)H+O(1). The second has binary logarithm ≤(1−ε/2)H+1+H(L−1)=HL−εH/2+1. Their sum is strictly less than 2^{HL} for sufficiently large H. Therefore R=S_L as rational numbers.
+
+If c0>0, the L terms alternate and their magnitudes strictly increase, since consecutive magnitude ratio is (X/c0)(j−1+1/q)/j≥X/(q c0)>1. Even L means pairing each positive term with the following larger negative term, so S_L<0<R, impossible. If c0<0 all terms are positive and the last alone is at least (X/(q|c0|))^(L−1). Its binary logarithm is ≥H(L−1)−(L−1)D≥h+2H−log_2 B>h+H, so S_L>x≥R, again impossible.
+
+For every fixed ε>0 the small-m bound fails for every sufficiently large actual n, uniformly in q,m. This is precisely the displayed liminf. The refinement changes only the leading constant, not the near-cubic scale nor the open unrestricted singleton problem.
