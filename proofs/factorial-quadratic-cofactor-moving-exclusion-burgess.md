@@ -1,0 +1,34 @@
+# Unconditional quadratic-cofactor discriminant screen with moving omitted primes
+
+31 December 2026. Extends the fixed-excluded-support Burgess method of [the earlier quadratic-character screen](factorial-small-cofactor-quadratic-character.md) to omitted primes with polynomial total radical, and applies it to actual quadratic polynomial cofactors (complementing [the conditional GRH screen](factorial-pointwise-cofactor-grh.md)). It does not require a near-square parity-compatible cofactor.
+
+**Moving-support character lemma.** Fix constants C>0, A<4√e, where e here is Euler's number. Let D be a fundamental nonprincipal quadratic discriminant with |D|≤n^A and R a squarefree positive integer divisible by every prime of |D|, with R≤n^C. Then for all sufficiently large n it is impossible that χ_D(q)=1 at every rational prime q≤n with q∤R. The statement is uniform in D,R.
+
+Choose fixed t with max(1,A/4)<t<√e, H=floor(n^t). Count integers m≤H coprime to R. Put f_R=φ(R)/R. By elementary inclusion-exclusion, their count is f_R H+O(2^ω(R)), and 2^ω(R)=n^{o(1)}, f_R≫1/loglog(3n), uniformly R≤n^C (standard divisor and totient bounds). On n-smooth integers coprime to R the character equals +1. Because t<2, a nonsmooth integer m≤H has at most one prime factor q>n. We upper bound nonsmooth coprime-R count by summing over all such q, whether or not q itself is coprime to R.
+
+Fix small η>0 with η<t−1. For n<q≤H/n^η, count multiples qm with m≤H/q coprime to R. Inclusion-exclusion gives f_R H/q+O(2^ω(R)); summing the errors costs ≤n^{o(1)} H/n^η=o(f_R H). Mertens prime reciprocal theorem gives main ≤(log(t−η)+o(1)) f_R H.
+
+For q>H/n^η, swap the summation order: 1≤m≤n^η, (m,R)=1, and count primes q≤H/m, ignoring lower cutoff. By PNT uniformly H/m≥n^(t−η), this is at most (1+o(1)) H/[m(t−η)log n]. The uniform harmonic coprime estimate
+  Σ_(m≤Y,(m,R)=1) 1/m
+    = f_R [log Y+γ_E+Σ_(p|R) log p/(p−1)] + O(n^{o(1)} (log n)/Y)
+for Y=n^η follows by Möbius inversion, H_floor(Y/d)=log(Y/d)+γ_E+O(d/Y), extending divisor sums to all d|R (omitted d>Y terms O(2^ω(R) log(n)/Y)); the derivative identity Σ μ(d) log d/d=−f_R Σ log p/(p−1) gives the constant. The prime sum is O(loglog n) by splitting at log R and using log R budget. Therefore the tail nonsmooth count ≤(η/(t−η)+o(1)) f_R H. Choose fixed η sufficiently small that log(t−η)+η/(t−η)<1/2 (limit log t<1/2). It follows that the restricted character sum satisfies
+Σ_(m≤H,(m,R)=1) χ_D(m) ≫ f_R H.
+
+This contradicts the classical Burgess bound for fixed sufficiently large moment r on primitive quadratic characters of odd squarefree conductor, with a bounded factor at 2 handled by splitting into residues mod8 and linear change of variable. Citation: D.A. Burgess (1963), https://doi.org/10.1112/plms/s3-13.1.524, bound length x^(1−1/r) |D|^((r+1)/(4r²)+ε'). Since t>A/4, choose r large and ε' small to gain a fixed power of n at length H. To impose coprimality to moving R use Möbius inversion and complete multiplicativity:
+Σ_(m≤H,(m,R)=1) χ_D(m)=Σ_(d|R,d≤H) μ(d)χ_D(d) Σ_(k≤H/d) χ_D(k).
+Bound each inner by Burgess; if length exceeds conductor use full periods cancel and bound the leftover by same upper bound. The d sum costs at most 2^ω(R)=n^{o(1)} (can retain d^(−1+1/r) but not necessary). Hence total O(H n^(−κ))=o(f_R H). If the odd conductor is bounded, periodicity of nonprincipal primitive χ gives O(2^ω(R)) directly; otherwise Burgess as above. This proves the lemma uniformly.
+
+**Actual quadratic polynomial cofactors.** Fix nonzero signed integer c and fixed integer quadratic f(Y)=aY²+bY+d0 with a>0. Let p>n actual square owner with
+n!+c=p² f(y)>0, y∈Z.
+Complete the square:
+Z=p(2ay+b),   Z²=4a n!+V,   V=4ac+Δ p²,   Δ=b²−4ad0.
+If Δ=0, V fixed nonzero. Otherwise V nonzero for large p. For every prime ℓ≤n with ℓ∤2V, reduction gives V a nonzero square mod ℓ. If V is not a positive square, let D be the fundamental discriminant of Q(√V); then χ_D(ℓ)=1 at those primes. Take R=rad(2V), which contains every prime dividing D. If p≤n^(2√e−ε) for any fixed ε>0, both |V| and |D|≤4|V| are ≤n^(4√e−ε') for some fixed ε'>0, and R polynomially bounded. Moving-support lemma gives contradiction. Hence V must be a positive square.
+
+Consequences: if Δ<0 then V<0 eventually, so no such actual owner in this polynomial range; if Δ is a positive integer square, write Δ=k², then V=(kp)²+4ac is a fixed nonzero perturbation of a growing square and cannot itself be a square for large p, again exclusion. If Δ=0 and 4ac not a positive square, exclusion holds even without polynomial p bound (V fixed). For nonsquare positive Δ, the necessary Pell-type condition w²−Δ p²=4ac remains, and when Δ=0 with square 4ac this method leaves the actual factorial cofactor case unresolved.
+
+This sharpens the GRH quadratic-discriminant screen of factorial-pointwise-cofactor-grh.md to unconditional polynomial range; it does not prove the GRH/abc pointwise all-quadratic assertion in that note. The Burgess–Vinogradov threshold itself is classical; novelty is handling the moving omitted prime support of V and transferring the result to specified actual polynomial cofactors. No unrestricted squarefree-infinitude claim.
+## Density-one for all fixed nonzero discriminants
+
+For Δ>0 nonsquare the necessary condition V=w² becomes w²−Δ p²=4ac. This fixed nonzero norm equation in Z[√Δ] has finitely many orbits under multiplication by a fixed positive norm-one integer Pell unit ε>1: after changing overall sign if necessary, multiply by a power of ε to bring positive first real embedding into [√|4ac|,ε√|4ac|); the conjugate then also bounded, leaving finitely many pairs of integral coefficients. Each orbit has O(log P) positive p≤P (both embedding and its conjugate magnitude O(P+1), so exponent lies in interval of length O(log P)); hence O(log X) possible primes p≤(2X)^(2√e−ε) across n∈[X,2X]. This uses no prime distribution in Pell sequences.
+
+For each fixed such prime p>X, consider all hits n∈[X,2X] with n<p and p²|n!+c. Necessarily p∤c, and consecutive hits n<n+h have ∏_(1≤i≤h)(n+i)≡1 mod p. For h≤H=floor(X^(1/3)), polynomial ∏(T+i)−1 has degree h and at most h roots modp, while every distinct n in the interval is distinct modp (restrict n<p). Summing over h≤H costs O(H²); gaps h>H occur at most O(X/H) times by telescoping. Thus O(X^(2/3)) hits per p. Multiplying by O(log X) possible Pell primes gives O_f,c(X^(2/3) log X) rows in each dyad, and O_f,c(X^(2/3) log X) up to X by dyadic summation. For Δ<0 or Δ positive square there are none eventually as already shown. Hence for every fixed integer quadratic f of nonzero discriminant, fixed nonzero c, and ε>0, a natural-density-one set of factorial rows excludes every actual exterior prime square owner p≤n^(2√e−ε) with cofactor exactly f(y). This uses Burgess and elementary Pell orbit/fibre counting, no GRH/abc. The Δ=0 square residual case is outside this extension.
