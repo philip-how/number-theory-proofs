@@ -1,0 +1,17 @@
+# Modulo-p^k divisor balance also gives no escape from the mixed Artin identity
+
+31 December 2026. Short strengthening of the all-level moment-balanced and singular-evaluation barriers. Instead of requiring exact moment-balanced divisor weights, allow any principal divisors on the mixed support whose vectors cancel the exterior Frobenius relation only MODULO p^k. This covers the natural attempt to exploit p^k multiples of nonprincipal auxiliary divisors. No new owner exclusion.
+
+Fix actual depth-two points P_i, the two evaluation arguments Q_k+Z₀,Q_k+Z₁ with primitive connected p^k torsion Q_k and prime-to-p torsion Z_b, and finite mixed support R_a=T_a+Σ[a_ai]P_i with arbitrary prime-to-p torsion translates T_a. Suppose f_i and f_Q are any principal rational functions with divisor weights e_ia and e_Qa on these support points. Assume
+       e_ia ≡ −a_ai e_Qa mod p^k        (all i,a).
+This is exactly sufficient for the previous weighted exterior Artin cancellation: a collision of either eval point with R_a gives Frobenius Σ a_ai v_i−v_Q=0 in E[p^k], so the exponent vector proportional to that relation modulo p^k kills the contribution. At bad/support primes the same ratio-unit arguments hold.
+
+Specialize R_a to R_a⁰=T_a+Σ a_ai S_i at a connected p-place. The specialized divisors D_i⁰,D_Q⁰ are principal even without exact moment equalities or an independence hypothesis on the points. Degree zero is unchanged. Their group sums are prime-to-p torsion (support R_a⁰) and reduce to zero because the original principal group sums are zero and the formal shifts have positive depth. Injectivity of reduction on prime-to-p torsion implies these specialized group sums are exactly zero. Thus the same local rational functions f_i⁰,f_Q⁰ and regularized derivatives D_i can be chosen.
+
+The conductor comparison Art_Pi(u_i)=Art_Pi(u_i⁰) and finite explicit formula of the preceding two notes are unchanged; they only require actual and specialized horizontal sections to agree mod p, not moment equations. On the torsion norm side, at the pushforward level j=k−1 or k the formal shifts have depth ≥j+1 and logarithms ϖ^j Σ a_ai ℓ_i. The square-zero variation of f_Q,j has simple principal parts
+    −ϖ^j e_Qa Σ_i a_ai ℓ_i.
+The candidate derivative Σ_i ϖ^j ℓ_i Dlog(σ^j f_i⁰) has corresponding principal parts
+     ϖ^j Σ_i e_ia ℓ_i.
+Their difference is divisible by p^(k+j+1) because e_ia+a_ai e_Qa is divisible by p^k and every ℓ_i lies in p O_F. For both j=k−1 and j=k this is at least p^(2k). Therefore the same global regular-function comparison after square-zero deformation is valid to the required precision p^(2k): reduce on the square-zero ideal modulo p^(2k), rather than insisting on precision p^(2j+2) for j=k where it is unnecessary. The absence of remaining principal parts makes the difference constant, so its evaluations (or regularized values at singular support) cancel. Uniformizer singular factors and pure torsion norms behave exactly as before.
+
+Consequently the all-level exact formula for Art_Q through precision p^k and its cancellation with Σ Art_Pi remain valid for these more general modulo-p^k weight vectors; no division by a nonprincipal divisor class is needed. In particular an attempt to escape the exact moment bank solely by adding p^k multiples of auxiliary divisor weights produces no new local obstruction at all. General constructions whose exterior cancellation is not a multiple of the individual collision relation remain outside this statement.
