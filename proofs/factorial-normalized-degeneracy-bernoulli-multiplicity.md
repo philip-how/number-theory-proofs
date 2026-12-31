@@ -39,3 +39,24 @@ The derivative of order j−2 of B_{p−2}(x) equals a p-unit factorial coeffici
 For a compatible ordinary target, if the constant log term has smaller valuation than a_n, Weierstrass degree is zero and there are no normalized roots. Otherwise the earlier d≤a_n coefficient argument applies. This yields d≤m+2. The extra necessary condition for a_n≥4 is simultaneous vanishing of B_(p−2), B_(p−3) at n+1, precisely a multiple root of B_(p−2), independent of the Wilson quotient. Higher a requires the full derivative ladder. It does not say that every such Bernoulli root causes high degeneracy, since additional coefficients at deeper precision and the linear coefficient need also vanish.
 
 A finite modular check for 7≤p<10,000 and 0<n≤(p−1)/2 found simultaneous H_n^(2)=0 and 6H_n^(3)=−H_((p−1)/2)^(3) (equivalent to B_(p−2)=B_(p−3)=0 using H_half^(3)≡−2B_(p−3)) only at p=7,n=3. This is empirical and does not replace the Bernoulli multiplicity hypothesis. The p=7 formula (1) only reaches j=2, so the cubic degeneration interpretation is stated for sufficiently large p regardless of this finite example.
+## Sharper coefficient range (all 2≤j≤p−2, p≥5)
+
+The range j≤p−5 in (1) can in fact be extended to every 2≤j≤p−2 without relying on the uniform p−4 cutoff. In degree j the complete-block term of index r≥p−1 has exact lower coefficient valuation
+
+    r−v_p(r)−v_p(j)+v_p(B_(r+1−j)),
+
+by Faulhaber (binomial factor and H_(p−1)^(r) only improve this lower bound). Here v_p(j)=0. For r=p−1 the Bernoulli index p−j is between 2 and p−2, so p-integral and the valuation is at least p−1>j. For r=p, the index p+1−j is at most p−1, and only j=2 could give B_(p−1) denominator p; then valuation is ≥p−2>2 since p≥5. Otherwise valuation ≥p−1>j. For r≥p+1, use r−v_p(r)−1≥p−1>j by von Staudt–Clausen. Thus all high-index complete contributions vanish after dividing by p^j and reducing mod p. The low-index proof is unchanged: the sole index r=j−1≤p−3 uses even-r harmonic congruence or odd-r reflection, and Faulhaber has p−j≥2 so B_m(1)=B_m. This establishes (1) for all 2≤j≤p−2, p≥5, and the derivative-vanishing implication for h≤p−1. The main multiplicity bound already followed from the narrower range and the uniform V; this sharpening only supplies the more complete coefficient identity, including p=7's cubic finite example.
+
+## Unified shifted Bernoulli polynomial, including stationarity itself
+
+A slightly stronger and cleaner formulation uses the monic integral-mod-p shifted polynomial
+    F_p(X)=B_(p−1)(X)+1/p−1 ∈ Z_p[X].
+All nonconstant Bernoulli coefficients are p-integral, and the constant is integral by von Staudt–Clausen. If mu_p(n) is multiplicity of n+1 as a root of F_p mod p (zero if not a root), then
+    a_n(p) ≤ 1+mu_p(n).
+In particular a_n≥2 (stationarity) is exactly F_p(n+1)=0 mod p. If F_p is simple at this root, automatically a_n=2 and the normalized Weierstrass degree at every ordinary target is ≤2. Repeated roots of the shifted F_p are necessary for more severe degeneracy, and multiplicity two already forces a_n≤3.
+
+Proof: the ordinary Fermat quotient identity W_p≡Σ_{i=1}^{p−1} q_p(i) mod p follows by expanding the product of i^(p−1) modulo p², or directly using ((p−1)!)^(p−1)≡1+pW_p mod p². The sum equals (S_(p−1)−(p−1))/p, where S_e=Σ_i i^e. As in the harmonic congruence proof, Faulhaber gives S_(p−1)≡p B_(p−1) mod p²: the j=2 Bernoulli coefficient B_(p−2) vanishes, and all higher terms are divisible by p² (even for j=p where a denominator p appears). Hence
+    W_p ≡ B_(p−1)−1+1/p mod p.
+Also H_n≡(B_(p−1)(n+1)−B_(p−1))/(p−1) ≡−(B_(p−1)(n+1)−B_(p−1)) mod p by Faulhaber for i^(p−2); the difference cancels the nonintegral constant exactly. Thus [k]L_n/p≡H_n−W_p≡−F_p(n+1) mod p, as claimed.
+
+For j≥2 the derivative of order j−1 of F_p(X) is a p-unit factorial factor times B_(p−j)(X), so the full formula (1) covers derivatives 0,…,h−2 when a_n≥h≤p−1. By the uniform earlier a_n≤V<p−4 for sufficiently large p this applies with h=a_n, giving mu_p(n)≥a_n−1. At h=1 the inequality is automatic. This proves the strengthened bound; it implies the earlier B_(p−2) bound because F'_p=(p−1)B_(p−2). No uniform bound on multiplicities of F_p at its F_p-rational roots has been assumed or established.
