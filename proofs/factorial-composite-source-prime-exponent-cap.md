@@ -1,5 +1,7 @@
 # Exact and compressed prime exponent caps for shifted factorial ratios
 
+**Strongest result:** for all sufficiently large n, uniformly in m>n, every prime q in a rational perfect-power ratio of two values of n!+c satisfies q≤n/2. The partial-modulus digit-sum proof and LTE refinement are below; the earlier intermediate bounds are retained for context.
+
 31 December 2026. Consequence of the smooth-modulus asymmetric Padé and neighboring determinant notes. Actual composite normalized shifted factorial source, no generic singleton exclusion.
 
 Fix signed c≠0. For sufficiently large n let A=n!/|c|, T=A+sgn(c)>0. If T is composite, no ratio (m!+c)/(n!+c)=R^q with m>n, positive rational R, and prime q>n is possible. In particular any genuine exterior repeated owner at n makes T composite, so this caps all prime exponents of any whole-row rational perfect-power ratio by n.
@@ -78,3 +80,45 @@ The o(1) is uniform across all prime factors in a given ratio sequence because i
 For D>1, otherwise T=u^q yields (s u)^q=1+s n!/|c| (q odd eventually). The good modulus A_g from the growing-prime factorial Padé proof has log A_g=H−o(H); the qth-power unit automorphism at its primes implies s u≡1 mod A_g. Thus 0<|s u−1|≥A_g, whereas log|s u−1|≤H/q+O(1)=o(H), contradiction. With D>1, if Ω(D)+Ω(u)=1 then u=1 and D prime, contradicting composite T. This proves all claims.
 
 In particular an actual owner p of exact depth h with 2≤h<q contributes h to Ω(D), and every further distinct prime factor of T contributes at least one to Ω(D)+Ω(u). Hence for such growing q, q≤(1+o(1))n/h, and if that actual repeated owner is not the sole prime factor of T, q≤(1+o(1))n/(h+1). In the depth-two case with another prime factor this gives q≤(1/3+o(1))n. These conclusions are necessary constraints on whole-row ratio exponents, not arbitrary-owner rarity.
+
+## Universal exact half-index cap by partial-modulus digit sums
+
+31 December 2026. This sharpens the independently checked n+2 universal cap and earlier composite/prime-source cap. The key is to retain local Padé congruences at their actual depths rather than insisting that all of A^L divide m!, then use a one-prime LTE obstruction. No named abc, and no isolated square-owner exclusion.
+
+Fix any signed integer c≠0. For all sufficiently large n, uniformly in m>n, R positive rational and prime q, if (m!+c)/(n!+c)=R^q then q≤n/2. Thus all prime candidates above half the smaller index are impossible, without compositeness assumption.
+
+### First: exact q≤n
+
+Proof by contradiction on a sequence with q≥n+1. Earlier universal asymptotic cap implies q/n→1. Set A=n!/|c| (integer for large n), H=log A, s=sgn(c), A_m=m!/|c|. As in earlier proof, q>n implies R=x integer: at primes ≤n valuations of both shifted values equal those of c, and each exterior valuation of n!+c is <n for large n. Therefore every prime of T=A+s exceeds m, and m<T≤A+1. All primes dividing A are good, so x≡1 mod A, x≥A+1. With h=log(m!)/q=tH, the all-sign Padé gap gives liminf log m/(qlog n)≥1. Consequently log m=(1+o(1))H, t=(1+o(1))m/q and t/n→∞. All ceiling losses O(1) are o(t/n).
+
+Choose K=ceil((1+11/(10n))t), J=ceil(6t/(5n)). For either neighboring pair (K',J)=(K,J) or (K+1,J), put L=K'+J+1. Thus L≤(1+23/(10n)+o(1/n))t. Stirling and m≤A+1 give as earlier
+tn/m=(n/q)(log(m!)/(mH))≤n/q,
+since log(m!)/m=log m−1+O(log m/m)<H. Because q≥n+1,
+L(n−2)/m ≤(1+23/(10n)+o(1/n))(n−2)/q
+≤1−7/(10n)+o(1/n).
+This gives slightly more than the needed margin once the base-p digit sums are retained.
+
+For each prime p|A, write s_p(u) for the base-p digit sum of integer u. Legendre's formula v_p(u!)=(u−s_p(u))/(p−1) is exact. All p≤n with s_p(n)≥2 satisfy
+v_p(A)≤(n−2)/(p−1),    v_p(A_m)≥(m−O_c(n² log n))/(p−1),
+uniformly, since s_p(m)≤(p−1)(floor(log_p m)+1)=O(n log m)=O(n²log n) and fixed |c| adds at most O_c(n) to the numerator. As m/n≫n²log n, the preceding strict multiplier bound proves v_p(A_m)≥L v_p(A) for every such prime.
+
+There is at most one remaining prime p|A with s_p(n)=1: it means n is a pure power of p. For that prime v_p(A)≤(n−1)/(p−1). From the same L upper bound and tn/m≤n/q,
+L(n−1)/m≤(1+23/(10n)+o(1/n))(n−1)/q≤1+O(1/n).
+Hence its positive depth deficit (L v_p(A)−v_p(A_m))_+≤O(m/n+n²log n)/(p−1)=O(t)/(p−1), since m/n∼t. Weighted by log p this costs O(t) at this single prime, using log p/(p−1) bounded absolutely.
+
+Now use the exact asymmetric Padé pair P_{K',J},Q_{K',J} from the earlier Padé notes. At each p|A all qth powers on units invert uniquely (q>n). The actual ratio x^q=(1+sA_m)/(1+sA) implies x congruent to (1+sA)^(-1/q) to depth v_p(A_m). The Padé residual has order L and p-integral coefficients, providing depth L v_p(A). Therefore the integer B[Q(sA)x−P(sA)] (B=q^(K'+ceil(K'/(q−1))) clears coefficients) is divisible by the partial modulus
+M_L=∏_{p|A} p^{min(L v_p(A), v_p(A_m))}.
+By the exact digit argument above, log M_L≥L H−O(t), not necessarily L H exactly. This is where the proof improves the earlier n+2 cap; no other modification needed.
+
+Arch coefficient bounds and log x≤h+O(1) are as in the earlier proof. Uniformly for the two neighboring pairs, log B=(1+o(1))t log n and other coefficient costs are O(t)=o(t log n). The two term log bounds JH+h+log B+O(t) and K'H+log B+O(t), compared to L H−O(t), have margins respectively
+≥(11/10)tH/n−(1+o(1))tlog n=(1/10+o(1))tlog n,
+≥(6/5)tH/n−(1+o(1))tlog n=(1/5+o(1))tlog n.
+The O(t) missing modulus depth is negligible, even when n is a prime power. Thus both integers vanish exactly. The previously audited nonzero-monomial neighboring Padé cross determinant at z=sA≠0 forbids simultaneous equality. Contradiction.
+
+This proves exact q≤n on all source rows.
+
+### Second: exact q≤n/2 by LTE
+
+Suppose n/2<q≤n on a counterexample sequence. Then q→∞ and log q=o(H), so the all-sign Padé gap log m≥(1−o(1))q log n implies m≥2q for large n. But v_q(n!)=1 (q>n/2 and q²>n for large n), whereas v_q(m!)≥2 (m≥2q). Also q∤c for large n. Hence v_q(R^q−1)=v_q(m!−n!)−v_q(n!+c)=1. The two shifted values are q-adic units, so R is a rational q-adic unit. Since R^q≡1 mod q, Fermat in F_q gives R≡1 mod q. Odd-prime LTE (numerator/denominator units) now yields v_q(R^q−1)=v_q(R−1)+1≥2, contradiction. Thus no such q and the exact half-index cap follows.
+
+These are whole-row ratio exclusions. A fresh exterior prime-square owner need not participate in any ratio, so no fixed-shift squarefree conclusion follows.
