@@ -41,5 +41,30 @@ For fixed d, log Phi_d(X)=phi(d)log X+O_d(1/X) as X→+∞ by its monic polynomi
   log A_j(L)=phi(C L)(p^j−p^(j−1))log2+O_(C,L,p)(2^(−p^(j−1))).
 Since phi(C ell)=(ell−1)phi(C), subtracting yields (2). This proves that the signed result cannot be reduced to the trivial individual lower bound B_j(L)≫log(A_j(L))/j from positive summands. The two bank logarithmic masses balance to exponentially small error, while their corresponding degree-balanced arithmetic coindex sums cannot all balance even to p^[(1−2/(r−1)−ε)j].
 
+## 5. Actual repeated-owner bank versus ordinary native sources: precision/size dichotomy
+
+The signed noncancellation now forces a source outside a prescribed high-alignment bank, using the true multiplicities of repeated and ordinary factors separately. Keep the same m+1 banks and independent coefficients H_i above. Write t_q=(q−1)/p^j. For each bank define its repeated-owner-only sum
+  W_j(L)=Σ_(q|A_j(L), v_q(A_j(L))≥2) v_q(A_j(L)) t_q
+(empty sum zero), and its centered repeated portfolio
+  W_j^*(ell)=W_j(ell)−(ell−1)W_j(1).
+Let 1≤J_j≤j be any integer sequence tending to infinity (not necessarily proportional to j). For every ε>0 and all sufficiently large j, at least one of the following two statements is true:
+
+* There is an actual EXACT DEPTH-ONE native prime q in at least one selected bank with v_p(q−1)<j+J_j.
+* max selected |W_j^*(ell)|>p^[(1−1/m−ε)J_j].                     (5)
+
+Proof. If the first alternative fails, every ordinary contribution in every bank is divisible by p^J_j after subtracting j, so the repeated portfolio alone satisfies W_j^*(ell)≡Λ H_ell mod p^J_j by (4). Along any infinite sequence violating both alternatives, these integer vectors tend p-adically to the same nonzero independent-coefficient limit. Their heights tend to infinity, and the exact Subspace-theorem proof in section 3, with J_j replacing j, forces a rational linear relation after passage to a subsequence. The limit contradicts Q-linear independence of H_ell. This argument does not assume the repeated valuations are even, nor that any particular bank contains a repeat.
+
+### Singleton exact-depth-two consequence
+Suppose in each chosen bank there is at most one repeated prime and, if present, its actual multiplicity is exactly two. Let K_j be the largest normalized coindex t_q among all such repeated primes (zero if none). If (5) holds, then |W_j^*(ell)|≤2 ell K_j because each unsigned repeated sum is either zero or 2t_q. Thus the second alternative forces an actual repeated q with
+  q > 1 + c p^j p^[(1−1/m−ε)J_j],
+where c>0 is fixed from the label menu. In particular choosing J_j=j gives either a true ordinary source with v_p(q−1)<2j, or an actual repeated prime whose size has exponent 2−2/(r−1)−ε in the p^j scale. This is a conditional dichotomy, not an unconditional lower bound on the largest factor. The elementary product-size comparison does not control repeated-only sums because the ordinary cofactor may supply essentially all logarithmic mass.
+
+If all repeated primes in this finite collection of banks instead satisfy K_j≤p^(bj) for a fixed b<1−1/m, the previous dichotomy with J_j=floor(a j), any b/(1−1/m)<a≤1, forces an actual ordinary source with v_p(q−1)<(1+a)j for all large j. More generally, if the repeated prime coindices have upper bound p^(bj), and their multiplicities have upper bound p^(cj), the elementary bound on each repeated-only sum by p^(cj) Σ_(t≤p^(bj))t gives the same ordinary-source conclusion whenever 2b+c<a(1−1/m). The distinct coindices within each bank are essential to this estimate; no cross-bank independence is assumed.
+
+### Uniform bounded-coindex menu refinement
+If under the singleton exact-depth-two hypothesis all repeated coindices lie in a fixed finite set K of nonnegative integers (zero encoding no repeated owner), then there is a FIXED J_0 such that for every sufficiently large j at least one selected bank contains a true ordinary source with v_p(q−1)<j+J_0. Indeed the possible centered repeated vectors form a finite integer set. None equals the p-adic vector (Λ H_ell), by Q-linear independence of the H_ell and m≥2 (a nonzero integer vector would make all coordinates rationally proportional). Therefore choose J_0 larger than the maximum, over this finite set, of the minimum coordinate valuation in its difference from the limit. If j≥J_0, the absence of an ordinary source below that alignment would force one of these finitely many vectors to equal the limit modulo p^J_0, a contradiction.
+
+This finite-menu statement remains meaningful even when every repeated prime happens to match the individual leading-depth congruence of the earlier pure-anchor theorem. It uses a full synchronized p-adic limit across labels, not just the first nonzero digit. It does not prohibit a family of singleton owners whose coindices grow and meet the second alternative.
+
 ## Scope and overlap
-The previous Fermat pure-anchor cofactor theorem gave individual exact valuations and bounded p-adic residual index for native companions. The cross-base signed portfolio established noncancellation across three banks belonging to two bases. This uses the same linear algebra/Subspace mechanism, but gives a genuinely centered SAME BASE, SAME COLOR profile with exact cancellation of the natural logarithmic mass and rank (r−1)/2. Ordinary-factor and repeated-factor contributions remain mixed, so the signed constraint does not identify an arbitrary isolated owner or establish any fixed-shift squarefreeness. No stronger novelty claim is made for the standard character/Subspace techniques.
+The previous Fermat pure-anchor cofactor theorem gave individual exact valuations and bounded p-adic residual index for native companions. The cross-base signed portfolio established noncancellation across three banks belonging to two bases. This uses the same linear algebra/Subspace mechanism, but gives a genuinely centered SAME BASE, SAME COLOR profile with exact cancellation of the natural logarithmic mass and rank (r−1)/2. Section 5 separates ordinary and repeated contributions and gives a conditional size/precision dichotomy, but does not identify an arbitrary isolated owner or establish any fixed-shift squarefreeness. No stronger novelty claim is made for the standard character/Subspace techniques.
