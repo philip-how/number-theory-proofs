@@ -51,3 +51,47 @@ There are at most 2^{ω(a)} exact orientations, and a fixed D gives a fixed K, s
 
 ## Scope
 For arbitrary square divisor z²|a^n+c, the corresponding cofactor T has parity kernel D_n, independent of z and its height. Therefore a bank of B actual cofactor parity kernels covers at most (3·2^{ω(a)})B rows beyond the fixed cutoff over all exponent ranges. For rank-one directions the preceding exact injectivity proof gives much smaller multipliers. Nothing here rules out an isolated square prime owner with a fresh parity kernel.
+
+
+---
+
+## Quadratic arbitrary-affine kernel multiplicity with signed orientation pairing
+
+Combines the prior exact quadratic rank-one kernel separation, arbitrary affine three-row theorem, and the [full-independence argument](fixed-shift-higher-kernel-arbitrary-affine-multiplicity.md). New input is a signed three-row nonzero-log lemma allowing partition by orientation up to simultaneous conjugation, rather than exact orientation.
+
+## Statement
+Fix integer a≥2 and signed integer c≠0. For sufficiently large n, let D_n be the positive squarefree kernel of a^n+c. Each D occurs at most
+2^{ω(a)} if c<0, and 3·2^{ω(a)−1} if c>0
+times, uniformly in D. More precisely each orientation class UP TO simultaneous conjugation contains at most two rows in the imaginary case, at most three in the real case; every aligned row is multiplicatively independent modulo roots of unity in the relevant normalized S-unit group. If the finite valuation offsets are proportional to the base valuation vector, the earlier exact rank-one theorem gives the stronger one row per such orientation class, and exact eventual injectivity for all prime-power bases. No closure of fixed-shift squarefree infinitude follows.
+
+## Setup and signed orientations
+For common kernel D put K=Q(sqrt(cD)) and normalized element U_n=(a^n+2c+2y_n sqrt(cD))/a^n, with A^n+c=D y_n². All identities and height/local valuations from the earlier quadratic rank-one note apply. For a quadratic K each ell|a splits, valuations are opposite ±(n v_ell(a)−v_ell(4c)), nonzero for large n. For K=Q (possible only c>0) rational valuations similarly have these magnitudes. Thus at most 2^{ω(a)−1} orientation patterns up to reversing all orientations (one choice per prime). Within a common pattern, replace some U_n by inverse to align every finite valuation direction. The resulting elements V_n have finite ideal vectors n v_1+v_0, with v_1≠0, and principal logs L_n taking either sign of the original log.
+
+For c>0 the original log is θ(n)=2 asinh(√c a^(-n/2))>0; for c<0 it is i θ(n)=2i arcsin(√|c| a^(-n/2)). In both cases θ real, positive, strictly decreasing, strictly convex for large real n, and θ(n)=K a^(-n/2)(1+O(a^(-n))) with K=2√|c|. After alignment L_n=σ_n θ(n) or iσ_n θ(n), σ_n∈{±1}. Heights O(n) and all embedding logs O(a^(-n/2)) uniformly remain true.
+
+## Signed convexity substitute for every triple
+For aligned n1<n2<m put d=n2−n1, e=m−n2, so both positive integers. The affine ideal directions cancel in the unit
+W=V_n1^e V_n2^{−(d+e)} V_m^d.
+Its chosen logarithm F=e L_n1−(d+e)L_n2+d L_m lies on the real ray or imaginary axis. We claim F≠0 for all sufficiently large n1 uniformly in d,e and signs.
+
+Factor out i in imaginary case, and reverse all signs if necessary to make σ_n1=+1. If σ_n2=−1, the scalar e θ1+(d+e)θ2±d θ3 is positive because θ2>θ3. If σ_n2=σ_m=+1, strict convexity makes e θ1−(d+e)θ2+d θ3 positive. The only remaining pattern yields
+F_scalar=e θ1−(d+e)θ2−d θ3.
+For large n1, θ1/θ2≥(1/2)a^{d/2}, θ3/θ2≤1, so F_scalar/θ2≥e((1/2)a^{d/2}−1)−2d. For every sufficiently large d this is positive, uniformly e≥1. For d in the remaining fixed finite set, ratio θ1/θ2≥1+δ_a for some fixed δ_a>0 and all sufficiently large n1, so the same expression is positive whenever e sufficiently large. Thus only a finite set of pairs d,e remains.
+
+For these fixed gaps, expand θ(n)=K a^(-n/2)+K_3 a^(-3n/2)+O(a^(-5n/2)), where K>0 and K_3 is nonzero (negative for asinh, positive for arcsin). The coefficient at any rate λ in the bracket combination e θ(n)−(d+e)θ(n+d)−d θ(n+d+e) is, up to the expansion coefficient, e−(d+e)e^(−λd)−d e^(−λ(d+e)). Multiplying this by e^(λd)>0 gives f(λ)=e e^(λd)−(d+e)−d e^(−λe), strictly increasing because f'=ed e^(λd)+de e^(−λe)>0. If f((log a)/2)≠0 the leading term is nonzero; otherwise f(3(log a)/2)>0 so the next nonzero Taylor coefficient yields the result. Finite gaps give a uniform cutoff. This proves F≠0 even with mixed signs.
+
+## Exponential triple gap via actual small unit
+Use same argument as higher affine theorem, replacing q by2. For N=a^(-n1/2), |F| and all embedding absolute logarithms of W are O(m N), hence h(W)=O(mN). If c>0, F nonzero real implies W≠1 and integral Norm(W−1) forces mN≫1: otherwise all conjugates of W−1 would have modulus<1. If c<0, W is root of unity in quadratic imaginary field; F a nonzero chosen logarithm of such a unit has modulus at least 2π/6, so again mN≫1. In rational K the positive unit W would be1, contradicting nonzero real F directly (thus no triple at all there). In real/imaginary quadratic case apply Matveev II Cor.2.3 to
+d L_m = F−e L_n1+(d+e)L_n2,
+on U elements V_n1,V_n2 and actual W (possibly a root of unity or W=1 with nonzero log F, allowed by primary theorem). Choose last W parameter A_W=O(mN) with sufficiently large constant (valid since mN≫1), earlier A_i=O(n_i). Weighted B≪n2/N, log B≪n1+log n2. Comparing upper log|form|≤log(Cm)−(m/2)log a to lower −C n1 n2 mN (n1+log n2), obtain
+1≪n1 n2 a^(−n1/2)(n1+log n2).
+Therefore n2>exp(κ n1) with some fixed κ>0, uniformly for all sufficiently large aligned triples and mixed orientation signs, exactly as in the higher-affine proof.
+
+## All rows independent, not only all but last
+Use the audited S-unit lattice of integer finite valuations and arch log absolute values modulo torsion. For a quadratic field these arch vectors lie in dimension at most1 if real and are zero if imaginary; their finite vectors span dimension≤2. Thus row group rank≤3 real and ≤2 imaginary by discreteness. In rational K rank≤2. Uniform shortest-vector lower (finite coords integer or non-torsion real unit log≥absolute lower) and covolume/Cramer lemma of the higher-affine proof apply unchanged: any later row m dependent modulo torsion on independent earlier basis n1<...<nt has logarithmic relation K L_m=Σ b_i L_ni+2J log(-1), K>0, coefficients O(mP), P=∏n_i, and m≪P log(2P) by complex Matveev. The principal logs for inverses are just negatives for all large rows, so prior coefficient/winding and upper bound steps unchanged.
+
+There is no paired dependence modulo torsion. If finite affine vectors v1,v0 independent, comparison of K(mv1+v0)=B(nv1+v0) gives K=B and m=n. If proportional, the fixed offsets at all base primes (nonzero valuations at each for quadratic K, or signed rational valuations for K=Q) are proportional to base valuation vector, so the earlier exact rank-one oriented separation theorem already forbids any two rows with aligned orientations (including conjugating either) on the same kernel. This handles possible imaginary logarithm winding for pair dependence. v1≠0 because there is at least one base prime and its normalized valuation grows linearly in n. Thus t=1 dependence impossible.
+
+If t≥2, define earlier subform Λ0=Σ_{i<t} b_i L_ni+2J log(-1)=K L_m−b_t L_nt. The upper magnitude is O(mP a^(−n_t/2)). From m≪P log P and P≤n_t^t, log coefficient bounds are O(log n_t). If Λ0≠0, complex Matveev on the earlier t−1 logs plus log(-1) gives lower log|Λ0|≥−C P0 log n_t, P0=∏_{i<t} n_i≤n_{t−1}^{t−1}. But signed triple gap for n_{t−1}<n_t<m gives n_t>exp(κ n_{t−1}), making P0 log n_t=o(n_t), contradiction with upper −(n_t/2)log a+O(log n_t). Therefore Λ0=0 exactly, and earlier independent basis modulo torsion gives b_i=0 for i<t, J=0. The remaining pair relation K L_m=b_t L_nt is impossible by paired-dependence exclusion. Hence no dependent row at all, in every finite aligned subset beyond a uniform cutoff.
+
+The count follows from rank bounds, multiplied by 2^{ω(a)−1} orientation classes up to conjugation. Infinite fibre would contain an oversized finite subset. All fields and signs covered, constants fixed a,c. This is a modest but exact improvement over 3·2^ω from the earlier quadratic arbitrary-affine theorem. No generic singleton or squarefree-infinitude conclusion.
