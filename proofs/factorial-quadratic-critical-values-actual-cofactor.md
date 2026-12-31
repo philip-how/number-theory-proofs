@@ -1,0 +1,17 @@
+# Quadratic critical-value and actual near-square cofactor refinement
+
+This is a short extension of [factorial-growing-quadratic-wilson-dirichlet.md](factorial-growing-quadratic-wilson-dirichlet.md), specializing the same one-congruence construction. Let M,r be fixed as before.
+
+**Corollary 1 (fixed shift actual cofactor profiles).** For every alpha<1/3 and fixed integer c, at least X^(1-o(1)) rows n<=X, n==r (mod M), avoid simultaneously
+   n!+c = z^2 (a z^2+b)
+for all rational z and integers a,b with 0<|a|<=H=(log X)^alpha, |b|<=H. This applies to arbitrary actual prime-power-square divisor z^2 when the complementary cofactor has this affine-in-z² shape. Indeed use G(T)=aT²+bT−c and T=z² in the earlier theorem, with s<=2H(2H+1)=O(H²), coefficient height O_c(H), prime l>H and logQ=O_{M,c}(H³ log(2H))=o(log X). More generally one can let c vary through an arbitrary menu of J integer shifts with max |c|<=C and require H² J(log(2H+2C)+H log H)=o(log X), and choose l>max(H,M,2). The stronger quantitative statement is nonexistence of the rational T image, not merely a square-divisor test.
+
+**Corollary 2 (arbitrary smooth leading coefficients, rational critical values).** For every fixed alpha<1/3 and H=(log X)^alpha, there are X^(1-o(1)) rows n<=X in each fixed progression on which
+   n! != A t² + U/V
+for every rational t, nonzero rational A with all prime factors of numerator and denominator <=H in reduced form, and every rational U/V with |U|<=H and 1<=V<=H. This simultaneously excludes rational images of all quadratics whose nonzero rational leading coefficient is H-smooth and whose rational critical value has numerator and denominator <=H, with no bound on their linear coefficient. (Complete the square, allowing arbitrary rational translation.) It excludes their arbitrary rational-argument compositions as well.
+
+Proof: choose l>max(H,M,2) prime of size O_M(H), k between l+1 and 2l with k==1−r mod M, D=(k−1)!, e=(-1)^k. Rational e/D−U/V has signed integer square class
+   D V (e V−U D).
+For all pairs (U,V), the expression has l-valuation exactly one because l does not divide V. Put Q=lcm(8M, rad(D product_(U,V) |V(e V−U D)|)), nonzero factors since D>>H (indeed l valuation precludes zero). Choose q residue classes as in the previous theorem: q≡1 mod 8M and all odd prime factors of Q except l, q nonresidue mod l. Then all signed rational square classes e/D−U/V have symbol −1 modulo q. Every rational H-smooth multiplier A is a q-unit with symbol +1, because every prime <=H divides D and is !=l and q≡1 mod8. For q>k, Wilson gives n!=(q−k)!≡e/D mod q. Equality n!−U/V=A t² would force t to be a q-unit (the left side is a q-unit), contradiction by reducing modulo q. The modulus satisfies logQ=O_M(H²(H log H + log H))=O_M(H³ log H)=o(log X), giving the required count by Thorner–Zaman Corollary 1.4, including exceptional zeros.
+
+A finite arbitrary list of rational critical values U_i/V_i can be handled by the same construction whenever l does not divide any V_i, l>H, and sum_i (log(2|U_i|+2|V_i|)+l log l)=o(log X). Fixed finite critical value lists can thus be screened with arbitrarily large smooth-multiplier cutoff H=o(log X/loglog X) if the chosen prime l is O(H). None of these corollaries forces arbitrary squarefree infinitude or rules out all cofactor types.
