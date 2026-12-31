@@ -54,7 +54,7 @@ It is enough for (1) if the total W2 count is logarithmic, but only the actual b
 
 **Theorem 1.** Fix any real \(A>1\). For all but \(o_{\mathcal C,e,A}(N)\) original rows and all but this many reciprocal rows through exponent N for every designated shift, **every** fixed cyclotomic or fourth-power split factor-slot from the companion matching theorem has at least one prime outside F with \(d_p>AN\). Moreover the positive multiplicities of *all such primes in that slot* have gcd one. In particular, when the depth cap is \(e=3\), each slot contains an actual valuation-one W2 prime with \(d_p>AN\). When \(e>3\), any slot with no such valuation-one prime must contain at least two distinct high primes.
 
-This conclusion does not discard every possible shared high prime across different primitive cores. In a single primitive core, taking A sufficiently large in terms of all fixed exponent ratios in the menu gives the disjoint matching cost in Theorem 2 below.
+Taking A sufficiently large in terms of all fixed exponent ratios gives the disjoint matching cost in one primitive core. Section 4 extends the same coefficient to genuinely distinct cores, under the global logarithmic count and the named Corvaja–Zannier theorem.
 
 ## 1. Tightness of all low-order cofactors
 
@@ -129,4 +129,32 @@ If \(B(X)\le M\log_2X\) globally, this gives a positive logarithmic lower coeffi
 \]
 This supplies the full sharp factor-height coefficient in the actual W2 bank *ordinary to base d*, despite possible infinitely many repeated owners of depth two when e=3.
 
-**Limits.** The new valuation-one primes are not necessarily at the stronger 4/3 or near-quadratic order scale, because replacing the \(AN\) cutoff by a superlinear cutoff need not leave the remaining low cofactors in a fixed finite set. The cross-core gcd method controls total discarded log mass but does not exclude a shared small valuation-one prime in every slot, so (5)–(7) are asserted only for a single primitive core, not the additive unrelated-core matching. Condition (1) is much stronger than any known upper bound on the actual bank; no such upper bound is proved here. This is a conditional structural theorem about actual contacts, not a fixed-shift squarefree-infinitude proof.
+**Limits.** The proof of tight finite cofactors initially needs a linear cutoff, but the global logarithmic count permits the near-quadratic extension in Section 5 by deleting affected slots in their entirety. The cross-core gcd method alone controls total discarded log mass but not the number of slots affected. Under global (1), Section 4 gives the required stronger count control, extending (5)–(7) to all cores with the explicit ordinary-to-own-core qualification. Condition (1) is much stronger than any known upper bound on the actual bank; no such upper bound is proved here. This is a conditional structural theorem about actual contacts, not a fixed-shift squarefree-infinitude proof.
+
+
+## 4. Additive unrelated-core matching under the global logarithmic bank count
+
+This extension is possible specifically because hypothesis (1) is global. Write the arbitrary finite menu in its primitive-core layers as in the additive cohort theorem, and now put \(L=\sum_{d,\nu}\Lambda(d^{2^\nu},K_{d,\nu})\). Let \(B_1(X)\) count distinct p≤X outside F which have a valuation-one occurrence in at least one designated original or reciprocal shift. Each such prime is ordinary to its own primitive core and corresponding fixed powers, not necessarily to an unrelated core.
+
+Use the same horizon \(N=\lfloor K_0\log_2 X\rfloor\) and threshold \(d_p>AN\), with A exceeding four times the largest full exponent over all cores. If a high prime occurs in rows of two distinct primitive cores through N, the uniform Corvaja–Zannier S-unit gcd bound proved in the additive cohort companion gives
+\[
+\log p=o_{\mathcal C}(N)
+\]
+uniformly for all such primes. That proof depends only on multiplicative independence of the two odd primitive cores together with 2, and on fixed shift/side choices, not on their valuations. The relevant primary theorem is P. Corvaja and U. Zannier, *A lower bound for the height of a rational function at S-unit points*, Monatsh. Math. 144 (2005), 203–224, arXiv:math/0311030v2, Corollary 1. Thus these primes all lie below \(\exp(o(N))\) in the uniform sense. Since the global **actual** bank count is O(log Y), the *number* of such primes is o(N): for any fixed \(\epsilon>0\) they eventually lie below \(e^{\epsilon N}\), giving count \(O(\epsilon N)\), then let \(\epsilon\to0\). Each high prime occurs in at most one row per designated shift and side because \(d_p>AN>N\), so only o(N) row occurrences and hence only o(N) eligible slots involve such a shared high prime. Discard those slots in their entirety instead of merely their common prime mass. Every remaining slot retains the full high-valuation gcd-one property, and all its high primes are disjoint across cores, sides, rows and labels.
+
+The proof of (5)–(7) now applies unchanged across all cores, with L the complete sum and B1 its just-defined own-core meaning. In particular for e=3,
+\[
+\liminf B_1(X)/\log_2X\ge2\sum_{d,\nu}\Lambda(d^{2^\nu},K_{d,\nu})\ge2|\mathcal C|,
+\]
+and for general e, \(B_1(X)\ge 4L\log_2 X-B(X)-o(\log X)\). The cross-core number argument would fail for a merely finite-liminf logarithmic count along sparse height scales. No such weakening is claimed.
+
+
+## 5. Near-quadratic actual depth-one matching without losing the coefficient
+
+A second improvement uses the same global count. First prove the gcd-one theorem at threshold \(d_p>AN\), as above. For fixed \(0<\epsilon<1\), all bank primes with \(AN<d_p\le N^{2-\epsilon}\) satisfy
+\[
+\log p\ll_{\mathcal C}\sqrt{d_p}\ll_{\mathcal C}N^{1-\epsilon/2},
+\]
+so (1) bounds their total number by \(O_{\mathcal C}(N^{1-\epsilon/2})=o(N)\). Every one occurs in at most one row per side per shift, so deleting all slots containing any of them removes o(N) eligible slots. On all remaining slots the original high product is unchanged, hence still nonempty with valuation gcd one, and every one of its primes has \(d_p>N^{2-\epsilon}\). This combines with the cross-core slot deletion in Section 4, preserving the full counting coefficients (5)–(7) for near-quadratic order matches.
+
+One can instead obtain a fixed positive quadratic threshold \(d_p>\kappa N^2\), sacrificing an arbitrarily small prescribed \(\delta\log_2 X\) in the coefficient, by taking a sufficiently small fixed \(\kappa>0\): the same pointwise bound gives height at most \(\exp(O_\mathcal C(\sqrt\kappa N))\), so by the global count there are \(O_\mathcal C(\sqrt\kappa N)\) intermediate high primes, each incident to O_\mathcal C(1) slots. Delete their slots and take \(\kappa\) small in terms of \(\delta\) and the bank upper constant. No near-quadratic statement based on a merely finite-liminf logarithmic count is claimed here.
