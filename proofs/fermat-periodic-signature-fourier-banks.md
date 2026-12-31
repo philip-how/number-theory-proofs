@@ -101,3 +101,45 @@ For each fixed anchor p, classify every extracted candidate q' as ordinary or W 
 Even the weaker hypothetical condition liminf_(Y→∞) #W_B(Y)/loglog Y<infty implies a divergent reciprocal sum of auxiliary ell whose rays supply infinitely many original-base ordinary companions. Indeed let E be the seed set whose rays have only finitely many such ordinary companions (select one active q' per layer deterministically; if no active ordinary factor exists, the selected q' must be W). Each fixed ell in E then contributes at least (1/log q_ell+o(1)) log X W-native orders <=X, or the corresponding lower count divided by loglog Y at prime height Y. Disjointness permits summing any finite subset E0, and log q_ell<=N ell log B. Hence finite liminf of W_B(Y)/loglog Y forces sum_(ell∈E)1/ell finite. Total auxiliary reciprocal mass diverges by Dirichlet Mertens. The claimed conditional ordinary-ray abundance follows.
 
 This last paragraph is a conditional conversion, not an unconditional upper bound for W primes. Even under ordinary-ray abundance, an arbitrary singleton repeated owner can coexist with the depth-one factors, so fixed squarefree infinitude still does not follow.
+
+---
+
+## Appendix: Direct dense primitive-order counts from periodic signature Fourier banks
+
+31 December 2026. AI-assisted unconditional follow-through to the audited sign Fourier and general gcd-coset banks. The structured ray growth theorems remain useful, but a one-large-prime completion gives much larger absolute counts of actual genuine native seeds in the nonconstant periodic-profile branch. No original-base depth-one conversion or fixed-shift squarefree-infinitude conclusion.
+
+## Theorem
+
+Under the sign-version Fourier bank hypotheses (or its general gcd-coset extension), let χ0 be a surviving nontrivial character of order k0, delta=1-1/k0>=1/2, and G the complement of its kernel in the unit group. Then for all sufficiently large X, there are
+
+    >>_(B,p,N) X/(log X)^(1-delta)
+
+distinct native orders <=X (with the corresponding sign and order restrictions) admitting a genuine native prime q with L_p(q) modp nonzero. More strongly the orders can be taken in an interval of fixed upper-to-lower ratio (e.g. [X/2,X] after rescaling by the fixed d0 or 2 sign factor). At actual prime height Y this gives
+
+    >>_(B,p,N) log Y/(loglog Y)^(1-delta)
+
+distinct rational primes q<=Y in which anchor p is ordinary. These counts are direct native seeds, stronger numerically than the previous persistent-ray subfamilies; those rays additionally give structural periodic inheritance.
+
+Proof. Recall the audited Fourier bank: for a squarefree product m of primes in G, if each residue-class count n_g is positive and congruent to a prescribed b_g modulo fixed T, then its actual relevant cyclotomic signature is nonzero. This was proved by finite-field character independence. In the gcd-coset version the rank is d0 m with fixed d0|N, and if d0=N we additionally require m to contain at least two prime factors so the additive native-prime-power term vanishes.
+
+Fix a residue g0∈G. We first choose SMALL squarefree m with m<=X^epsilon, for fixed 0<epsilon<1/2, every class count positive, and counts congruent b_g-1_{g=g0} modulo T. The weighted finite-product construction of the previous theorem applies without change to this modified target vector and upper product cutoff X^epsilon: use primes in G up to (X^epsilon)^epsilon' for a sufficiently small fixed epsilon'>0, and independent inclusion probabilities 1/(q+1). Its normalization is ≍_(p,N,epsilon,epsilon') (log(X^epsilon))^delta ≍(log X)^delta by fixed-AP Mertens, the modified count vector has fixed positive probability by finite Fourier/independence, and Markov on log m retains a positive fraction with m<=X^epsilon. Consequently
+
+    sum_(admissible small m<=X^epsilon) 1/m >> (log X)^delta.
+
+For each such m append a prime ell≡g0 mod N with
+
+    X/(2m)<ell<=X/m.
+
+The fixed-modulus prime number theorem uniformly supplies >>_N X/(m log X) such primes, since their lower endpoint is >=X^(1-epsilon)/2 and tends polynomially to infinity. For large X each ell exceeds m because epsilon<1/2, so ell is distinct from all factors of m, and is the largest prime factor of d=m ell. The resulting d lie in (X/2,X], are squarefree and contain only primes in G. Their counts hit the actually nonzero signature vector b_g, since adding ell increments exactly g0. The count-weight construction kept every n_g positive; d has at least two factors since m is nonempty. Every pair (m,ell) produces a distinct d because its largest prime recovers ell and then d/ell=m. Thus summing gives
+
+    # such d in (X/2,X] >> X/(log X)^(1-delta).        (1)
+
+For the plus-sign rank 2d rescale X by 2; for gcd-coset ranks d0 d rescale by d0, which is fixed. These ranks have nonzero actual cyclotomic signature modulo p.
+
+Discard imprimitive exceptions at negligible counting cost. In the sign version a nonnative odd q must satisfy d=q ord_q(B) (minus) or d=q ord_q(B)/2 (plus), because d is odd squarefree. In the gcd-coset version, imprimitive q|d0 cannot occur for large d because the unbounded variable part d then divides ord_q(B)<=q-1 with q fixed; otherwise q|d implies its valuation in the squarefree variable part is one, and d0 d=q ord_q(B). Prime 2 is absent as B even; p cannot appear in any of these ranks since its native/imprimitive orders are N or N p^a, and the variable primes in G exclude p (p≡1 modN). In every nontrivial imprimitive exception we have q ord_q(B)<=2X up to fixed harmless rescaling. Because ord_q(B)>=log(q+1)/log B, this forces q=O_B(X/log X): split q<sqrt X and q>=sqrt X, in the latter case log(q+1)>=0.5log X. Prime counting bounds their number by O_B(X/log²X), and each q determines at most one rank per sign or fixed d0. This is negligible relative to (1), since delta>0. The actual nonzero log signature on every retained layer then supplies a genuine native prime q with nonzero L_p modulo p by additive prime factorization. Distinct retained ranks give distinct q by exact native order. Their height is bounded by B^rank+1, so replacing X by floor(log_B(Y-1)) gives the asserted actual prime count. As before these q are ordinary as varying prime bases at the fixed p, not necessarily ordinary to the original B.
+
+## Universal direct seed count
+
+Even without nonconstant profile, the mixed-rank theorem gives for every auxiliary prime ell in a single reduced CRT class (ell≡1 modN and ell≡1+p modp², ell>B^N) a genuine active native prime q_ell of order N ell. Hence fixed-modulus PNT directly implies >>_(p,N) X/log X distinct active orders <=X at every anchor, and >>_(B,p,N) log Y/loglog Y actual primes q_ell<=Y. The prior superlog mixed rays give additional structure, but are not needed for this unconditional absolute seed count. The nonconstant Fourier branches improve the universal count by a positive power of log X.
+
+These stronger order counts do not prove original-base ordinariness of the companions. They sharpen the actual cross-base obstruction: absent sufficiently many depth-one companions, the fixed base B must have a comparably large asymmetric W bank where p remains ordinary in the prime bases q. No fixed-shift closure and no priority claim.
