@@ -167,3 +167,140 @@ From the \(>0.003X/\log X\) ordinary-compatible survivors of §2, remove the pri
 For \(c=1\), the simple recurring divisor \(9\) already excludes eventual squarefreeness. In fact the even-order primes have natural density \(17/24\) by the elementary finite 2-adic Kummer calculation (companion §4), so the same Ogarko profile subtraction gives many ordinary active primes locally even unconditionally. For \(c=2d\) with \(d\) odd, shift the exponent and divide by 2, and \(4\mid c\) has the trivial square factor for all \(n\ge2\). Thus no positive shifts were omitted. The sign extension to negative fixed shifts follows from the compatibility calculation at the end of the companion, with \(-1\) an elementary active target.
 
 No claim of unconditional scarcity of the zeta-zero exceptional set, or of a resolution of the separate squarefree-infinitude P question, is made.
+
+
+## Supplement: fixed-height nonabelian spectral obstruction for eventually-squarefree dyadic shifts
+
+This strengthens the exceptional-field conclusion of the spectral proof above, based on [the ordinary residual-index obstruction](dyadic-eventual-squarefree-ordinary-residual-tail.md). Use the same notation \(r(p)=(p-1)/\operatorname{ord}_p(2)\), \(K_\ell=\mathbb Q(\zeta_\ell,2^{1/\ell})\), \(F_\ell=\mathbb Q(\zeta_\ell)\), \(M_\ell=\mathbb Q(2^{1/\ell})\), and
+\[
+L_\ell(s)=\zeta_{M_\ell}(s)/\zeta_{\mathbb Q}(s).
+\]
+The spectral proof establishes that \(L_\ell\) is the entire monomial nonabelian Artin factor and \(\zeta_{K_\ell}=\zeta_{F_\ell}L_\ell^{\ell-1}\). No assumption about rational-zeta or cyclotomic-factor zeros is imposed.
+
+## Theorem
+
+Define the fixed-height exceptional prime-index set
+\[
+E_*=\{\ell\text{ odd prime}:L_\ell(\beta+i\gamma)=0
+      \text{ for a nontrivial zero with }\beta>0.501,\ |\gamma|\le120\}.
+\]
+If any positive integer shift \(c\) makes \(2^n+c\) squarefree for every sufficiently large \(n\), then
+\[
+\sum_{\ell\in E_*}\frac1\ell=\infty.
+\]
+In particular the exceptional zero height is **bounded by one absolute constant, independent of the field index \(\ell\)**. Conversely, if \(\sum_{\ell\in E_*}1/\ell<\infty\), then every fixed odd \(c>1\) has more than \(0.001X/\log X\) distinct ordinary primes \(p\in(X,11X)\), for all sufficiently large \(X\), each yielding a recurrent square divisor \(p^2\mid2^n+c\). Elementary reductions handle \(c=1\), \(c=2d\) with odd \(d\), and \(4\mid c\). This stronger conditional hypothesis concerns only the bounded-height zeros of the nonabelian factors, allows other zeros anywhere in the critical strip, and allows harmonically sparse exceptional fields even at that bounded height.
+
+This statement implies the earlier exceptional-height version \(|\gamma|\le\eta\sqrt{\log\ell}\) for every fixed \(\eta>0\), since 120 is eventually less than that cutoff. As before this is an unconditional necessary condition using the cited determinant theorem, not a proof that the exceptional set is sparse, and not a resolution of the separate squarefree-infinitude P question. Distinct exceptional fields need not have distinct zeros.
+
+## Proof: a degree-index-dependent Mellin smoothing
+
+From §2 of the spectral proof, for every sufficiently large fixed \(Z\), choose finite depth \(H\) so the Chebotarev test of ordinary prime compatibility through \(Z\), after deleting all primes \(p\) with some prime index factor \(\ell\ge p^\alpha\), \(\alpha=0.4989\), supplies more than \(0.003X/\log X\) survivors in \((X,11X)\) for all sufficiently large \(X\). All that remains is to remove primes with any index factor \(Z<\ell<p^\alpha\). The goal of this supplement is to make that removal with zero control only at fixed height.
+
+Put \(\theta=0.501\), \(\kappa=1/2500=0.0004\), and \(h_\ell=\log\ell\). Instead of the fixed Gaussian use
+\[
+\phi_\ell(t)=C_\ell \exp(-(\log t)^2/(4\kappa h_\ell)),\qquad
+C_\ell=\exp((\log11)^2/(4\kappa h_\ell)).
+\]
+It is positive and at least 1 for \(1\le t\le11\). The constants \(C_\ell\) have an absolute upper bound depending only on the fixed \(\kappa\) because \(\ell\ge3\). The entire Mellin transform is
+\[
+\widehat\phi_\ell(s)=C_\ell\sqrt{4\pi\kappa h_\ell}\,\ell^{\kappa s^2}.
+\]
+Thus \(|\widehat\phi_\ell(\beta+i\gamma)|\ll_\kappa
+\sqrt{h_\ell}\ell^{\kappa(\beta^2-\gamma^2)}\) for any fixed real \(\beta\).
+
+### 1. Uniform explicit formula after cyclotomic subtraction
+
+For a number field \(K\) of degree \(d_K\) and discriminant \(\Delta_K\), let
+\[
+S_{K,\ell}(X)=\sum_{\mathfrak p}\sum_{j\ge1}\log N\mathfrak p\,
+\phi_\ell(N\mathfrak p^j/X).
+\]
+The same contour proof as in §3.2 of the spectral proof gives
+\[
+S_{K,\ell}(X)=X\widehat\phi_\ell(1)-\sum_{\rho_K}X^{\rho_K}\widehat\phi_\ell(\rho_K)
++O_\kappa\left((\log|\Delta_K|+d_K)\sqrt{h_\ell}
+(1+X^{-1/2}\ell^{\kappa/4})\right).
+\]
+Specifically the residue at \(s=0\) is \(O_\kappa(d_K\sqrt{h_\ell})\). On \(\Re(s)=-1/2\), the functional equation gives the uniform bound \(O(\log|\Delta_K|+d_K\log(2+|t|))\) for the zeta log derivative, and the Mellin transform has modulus \(O_\kappa(\sqrt{h_\ell}\ell^{\kappa/4}e^{-\kappa h_\ell t^2})\). The integral of the displayed log factor times the Gaussian is bounded by a \(\kappa\)-dependent constant for all \(\ell\ge3\). For each field the contour can be shifted through heights avoiding zeros to infinity because the Mellin transform decays Gaussian-fast in vertical strips. This proves the stated uniform remainder. The standard unit-height zero count \(O(\log|\Delta_K|+d_K\log(2+T))\) gives
+\[
+\sum_{\rho_K}\ell^{-\kappa(\Im\rho_K)^2/2}\ll_\kappa\log|\Delta_K|+d_K
+\]
+uniformly, since \(\ell\ge3\).
+
+Subtract the explicit formula for \(F_\ell\) from that for \(K_\ell\); the two pole main terms \(X\widehat\phi_\ell(1)\) cancel, and only \((\ell-1)\) times the nontrivial zeros of \(L_\ell\) remain. Their multiplicities are bounded by the corresponding zero multiplicities of \(\zeta_{K_\ell}\) with this factor \(\ell-1\) included. The degree \(d_{K_\ell}=\ell(\ell-1)\), root discriminant bound \((\log|\Delta_{K_\ell}|)/d_{K_\ell}\ll\log(2\ell)\), and the similar cyclotomic bound give, after division by \(d_{K_\ell}\), a uniform remainder
+\[
+O_\kappa\big((1+h_\ell)^{3/2}(1+X^{-1/2}\ell^{\kappa/4})\big).
+\]
+
+For \(\ell\notin E_*\), the low zeros of \(L_\ell\), \(|\gamma|\le120\), have \(\beta\le\theta\). Their total absolute weighted contribution, including the factor \(\ell-1\) and dividing by \(d_{K_\ell}\), is at most
+\[
+O_\kappa(X^\theta\ell^{\kappa\theta^2}(1+h_\ell)^{3/2}).
+\]
+For the higher zeros, use only \(\beta\le1\). Because \(|\gamma|>120\),
+\[
+\ell^{\kappa(\beta^2-\gamma^2)}
+\le \ell^{\kappa(1-120^2/2)}\ell^{-\kappa\gamma^2/2}.
+\]
+The corresponding normalized, absolute zero sum is
+\[
+O_\kappa(X\ell^{-2.8796}(1+h_\ell)^{3/2}),
+\]
+using \(\kappa(1-120^2/2)=-2.8796\). This exponent is strictly below \(-1\), so the error tail is summable over all integer \(\ell\), not just primes.
+
+### 2. Unconditional uniform bound for the varying cyclotomic smoothing
+
+For \(v=1\) or \(v=1/2\), completing the square gives a useful uniform dyadic sum estimate:
+\[
+\sum_{j\in\mathbb Z}(1+|j|)\,2^{vj}
+\exp\!\left(-\frac{(j\log2)^2}{4\kappa h_\ell}\right)
+\ll_\kappa \ell^{\kappa v^2}(1+h_\ell)^{3/2}.
+\]
+Indeed the exponent equals \(\kappa v^2h_\ell-(j\log2-2\kappa vh_\ell)^2/(4\kappa h_\ell)\); the Gaussian is centered at a point of size \(O_\kappa(h_\ell)\) with width \(O_\kappa(\sqrt{h_\ell})\), so its sum with the linear weight is \(O_\kappa((1+h_\ell)^{3/2})\). The same bound holds for maximum \(\phi_\ell\) on each dyadic band \(2^j\le t\le2^{j+1}\): for \(j\ge0\) the maximum uses \(j\), for \(j<0\) it uses \(j+1\), changing the geometric and linear weights by at most fixed factors, and \(C_\ell\) is bounded uniformly.
+
+For \(\ell\le(11X)^\alpha\), the splitting degree-one terms of \(S_{F_\ell,\ell}\) use \(p\equiv1\bmod\ell\). The part \(p\le\sqrt X\) is \(O_\kappa(\sqrt X)\) before multiplying by \(\ell-1\), using Chebyshev and bounded \(\phi_\ell\). For the bands \(p>\sqrt X\) with upper endpoint \(T=2^{j+1}X\ge\sqrt X\), Brun–Titchmarsh gives \(O(T/(\ell\log X))\) such primes up to \(T\), uniformly since \(\log(T/\ell)\ge(1/2-\alpha)\log X-O(1)\). Multiplying by \(\log T\ll \log(2X)(1+|j|)\) and the band maximum of \(\phi_\ell\), then applying the \(v=1\) Gaussian bound, gives total degree-one weighted sum, before the multiplicity factor \(\ell-1\),
+\[
+O_\kappa\big(\sqrt X+X\ell^{\kappa-1}(1+h_\ell)^{3/2}\big).
+\]
+
+The higher rational prime powers \(p^k\), \(k\ge2\), including residue-degree contributions, are bounded before the factor \(\ell-1\) by
+\[
+\sum_{p,\ k\ge2}\log p\,\phi_\ell(p^k/X)
+\ll_\kappa \sqrt X\log(2X)\ell^{\kappa/4}(1+h_\ell)^{3/2}.
+\]
+Here use \(\sum_{p^k\le T,k\ge2}\log p\ll\sqrt T\log(2T)\), split into dyadic bands, and apply the \(v=1/2\) Gaussian estimate. The single ramified prime \(p=\ell\) has its exponent-one term bounded by \(O_\kappa((\ell-1)\log\ell)\), absorbed by this latter estimate after including the factor \(\ell-1\). For unramified \(p\), the \(g=(\ell-1)/f\) ideals of residue degree \(f\) together contribute exactly \((\ell-1)\log p\) at each \(p^{fj}\), so the rational prime-power upper bound is valid without omitting multiplicity.
+
+Divide by \(d_{K_\ell}=\ell(\ell-1)\), obtaining the claimed unconditional bound
+\[
+\frac{S_{F_\ell,\ell}(X)}{d_{K_\ell}}\ll_\kappa
+ X\ell^{\kappa-2}(1+h_\ell)^{3/2}
++\sqrt X\log(2X)\ell^{\kappa/4-1}(1+h_\ell)^{3/2}.
+\]
+
+### 3. Summing nonexceptional field counts
+
+Each completely split \(p\in(X,11X)\) contributes at least \(d_{K_\ell}\log p\) to the nonnegative sum \(S_{K_\ell,\ell}(X)\) because \(\phi_\ell(p/X)\ge1\). Combine §§1–2. Summing the resulting weighted count inequalities over \(Z<\ell\le(11X)^\alpha\), \(\ell\notin E_*\), the cyclotomic leading term and the high-zero term give
+\[
+O_\kappa(X b_\kappa(Z)),\qquad
+b_\kappa(Z)=\sum_{m>Z,\ m\in\mathbb N}
+(1+\log m)^{3/2}(m^{\kappa-2}+m^{-2.8796})\longrightarrow0.
+\]
+The cyclotomic remaining term is
+\[
+O_\kappa(X^{1/2+\alpha\kappa/4}(\log X)^{5/2})=o(X)
+\]
+by the ordinary sum bound on \(m^{\kappa/4-1}(1+\log m)^{3/2}\); \(1/2+\alpha\kappa/4=0.50004989\). The low-zero term is bounded even summing all positive integers \(m\le(11X)^\alpha\):
+\[
+O_\kappa(X^{\theta+\alpha(1+\kappa\theta^2)}(\log X)^{3/2})=o(X),
+\]
+since the exact exponent is \(0.99995008975956<1\). The normalized explicit-formula remainders sum to
+\[
+O_\kappa\left((\log X)^{3/2}
+(X^\alpha+X^{-1/2+\alpha(1+\kappa/4)})\right)=o(X),
+\]
+with second exponent \(-0.00105011\). These fixed strict gaps justify every logarithmic loss. Therefore the total nonexceptional-field weighted prime count is \(O_\kappa(Xb_\kappa(Z))+o(X)\), and the union count is obtained by dividing by \(\log X\).
+
+### 4. Exceptional-field removal
+
+Exactly as in §4 of the spectral proof, for \(\ell\in E_*\), \(\ell\le(11X)^\alpha\), use \(p\equiv1\bmod\ell\) and Brun–Titchmarsh to bound the count by \(100X/(\ell\log X)\). If \(\sum_{\ell\in E_*}1/\ell\) converges, choose \(Z\) large enough so the exceptional count is \(<0.0005X/\log X\), and enlarge it further so the nonexceptional-field count in §3 is \(<0.0005X/\log X\) for sufficiently large \(X\). Remove all these medium index factors from the \(>0.003X/\log X\) finite-compatible ordinary survivors. Every remaining prime is actually active, since all prime factors of its residual index are tested and all test depths are fully imposed. Each ordinary active prime lifts to a recurrent square-divisor progression, so there are more than \(0.001X/\log X\) actual such primes. Contraposition proves the unconditional fixed-height spectral obstruction.
+
+No external novelty or priority claim; no human independent review is asserted.
