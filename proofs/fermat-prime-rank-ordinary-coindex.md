@@ -97,3 +97,74 @@ On the other hand p^h<T yields k< R X^(t/h), and the actual contact lower bound 
 both k=o(X) and b=o(X) for fixed r,h, while the positive integer b+h_odd k is congruent to −1 modulo a fixed positive multiple X/(2R) of X. This is impossible for sufficiently large s. Under these explicit inequalities an actual ordinary simple native q in the low band is therefore forced. The exact r=3 and r=5 refinements above avoid asymptotic constants and include low h beyond this condition.
 
 These extra bounds still concern only a proposed absence of low-coindex ordinary companions, or the special 2-adically aligned actual owner. They do not exclude a singleton owner that coexists with ordinary primes in the band.
+
+
+## r=7: at most one ordinary factor in the remaining aligned profile
+
+For fixed odd prime r and fixed positive integer B, the actual truncated contact argument above applies without the alignment requirement to any actual native q=1+kX/2^B, with k an integer positive multiple of r, and q^j|T. Here 2^B is a fixed constant; the binomial coefficient estimates remain comparable by constants depending on r,B even if k<2^B. For j=1 in particular, F_0(k) is a positive integer divisible by q and is at most C_{r,B} k^(r−1), so q>kX/2^B gives k >>_{r,B} X^(1/(r−2)) and
+
+ q >>_{r,B} X^(1+1/(r−2)).
+
+Now set r=7, s>=3. Suppose there is exactly one repeated factor p of T, depth h=2, and all ordinary q have v2(q−1)>a. Then p=1+kX/2 with k odd positive multiple of 7, by alignment. Its actual depth-two bound gives k>>X^(1/4) and p²>>X^(5/2). Every ordinary q is 1+2lX, l positive multiple of 7, and has q>>X^(6/5) by the preceding observation (take B=1, parameter k'=4l). Thus if there were at least three simple factors, T would be >>X^(5/2+18/5)=X^(61/10), contradicting T<X^6 for sufficiently large s.
+
+In fact two simple factors are also impossible for sufficiently large s. Suppose otherwise along a sequence s→∞. Write the two factors as q_1=1+2uX and q_2=1+2vX with 0<u<=v, u,v positive multiples of 7. We have exactly
+
+ k² u v < X²
+
+from p² q_1 q_2=T<X^6, while k>>X^(1/4) and u,v>>X^(1/5) by the actual contact bounds. Thus k=O(X^(4/5))=o(X). Put a_1=2(u+v), c=4uv. Comparing p² q_1 q_2 with T=1−X+X²−X³+X⁴−X⁵+X⁶ modulo X² gives
+
+ k+a_1 = (A+3/4)X−1
+
+for some integer A>=0 (since k is odd and k²=1 mod4). Consequently v>>X, u=O(√X), and k²u=O(X). Also v=O(X^(3/2)) from the product bound and k>>X^(1/4); hence A=O(X^(1/2))=o(X).
+
+The exact product expansion is
+
+ p² q_1 q_2 =
+ 1+(k+a_1)X+(k²/4+k a_1+c)X²
+ +(k² a_1/4+k c)X³+k² c X⁴/4.
+
+Subtract 1−X and divide by X²; comparing modulo X shows
+
+ A+c = (3k²+4k+1)/4 − X/4 mod X.
+
+To check the fractional terms, k a_1 =3kX/4−k−k² mod X, and k² a_1 X/4 = a_1 X/4 mod X. Since a_1=−1−k mod4 (X/4 divisible by 4), the sum of their X-multiple contributions is (2k−1)X/4=X/4 mod X. The constant terms simplify to the displayed congruence. Substitute
+
+ c=4u v=2u A X+3u X/2−2u(k+1)−4u².
+
+Dividing the resulting congruence by X, we get
+
+ 4u²/X = (u mod2)/2 + 1/4 + integer + o(1).
+
+Indeed A/X→0; uk/X=O(1/k)→0; k²/X=O(1/u)→0; and u/X→0. Since u=O(√X), pass to a subsequence along which u/√X→M. The congruence forces M>0 (the right-hand fractional part is either 1/4 or 3/4). Then k²u=O(X) implies k=O(X^(1/4)), and the lower bound gives, after further subsequence, k/X^(1/4)→K>0. The exact product bound gives v=O(X); together with v>>X and the first congruence, we may pass to a subsequence with A fixed nonnegative and v/X→L=A/2+3/8. Dividing the exact product by X^6 and taking limits gives K² M L=1.
+
+Now use the genuine p² contact once more. With R=2 and r=7 the earlier polynomials are
+
+ F_0(k)=k^6+2 k^5+4 k^4+8 k³+16 k²+32 k+64,
+ F_1(k)=2 k^5+8 k^4+24 k³+64 k²+160 k+384.
+
+We know F_0−pF_1=0 mod p². Thus z=F_0/p is a positive integer, and m=(F_1−z)/p is an integer. It remains bounded because k=O(X^(1/4)), p=1+kX/2, F_1/p=4k^4/X+o(1), and F_0/p²=O(1/X). Modulo k we have p=1, z=F_0=64, F_1=384, whence m=320 mod k. Since k→∞ and m bounded, m=320 for all sufficiently large members of the subsequence. Taking the real limit yields 4K^4=320, i.e. K²=√80.
+
+Since L>=3/8, we get M<=8/(3√80)<0.3. The fractional constraint on 4M² (in the limit, either integer+1/4 or integer+3/4, fixing a parity subsequence if needed) forces 4M²=1/4. Hence M=1/4 and L=4/√80=1/√5, strictly between 3/8 and 7/8. This contradicts L=A/2+3/8 for nonnegative integer A.
+
+Therefore in the r=7 singleton exact-depth-two profile, if no ordinary native q is in the low band, there is at most one simple native prime for all sufficiently large s. There is at least one because otherwise T=p² would be square; a direct uniform argument for T at r=7 is to put H=X³−X²/2+3X/8 (integer for X>=8). Then H²−T=(5/8)X³−(55/64)X²+X−1 is positive for X>=8, and T−(H−1)²=(11/8)X³−(9/64)X²−X/4 is positive for X>=8 (expand directly). Thus (H−1)²<T<H². Equivalently one can invoke the previously published exact squarefree-kernel injectivity for positive dyadic rows, since T square would make K_+(ar)=K_+(a). The residual profile T=p²q with one ordinary high-coindex q is not excluded. No general r=7 ordinary low-band theorem is claimed.
+
+The broader polynomial-size observation also gives a general weighted scarcity bound: for fixed r and B, every actual native prime q=1 mod X/2^B with exact depth j has q>>_{r,B,j} X^(1+1/(r−j−1)) when 1<=j<r−1, by the same truncated proof. For j>=r−1, size alone excludes at sufficiently high s (q>>X, and if j=r−1 the coefficient k/2^B could initially be small, but j=r−1 truncation has F_(j−1)=O(k) and forces k>=constant times kX, impossible; for larger j exact size bounds j uniformly in r,B for large X). Thus any fixed number of such high-residue primes has sum of exponents j(1+1/(r−j−1))<=r−1 asymptotically, independently of other factors. This is a true fixed-base high-residue restriction, not an exclusion of arbitrary large Wieferich owners.
+
+
+### Exact critical-scale constant and strict weighted boundary
+
+The preceding actual high-residue bound has a sharper universal constant. Fix r,B,j with 1<=j<r−1, write R=2^B, t=r−j−1, and let actual native q=1+kX/R have q^j|T as s→∞. In the same expansion define the nonzero integer
+
+ Z = q^(−j) sum_{i=0}^{j−1} (−q)^i F_i(k).
+
+Our earlier lower bound forces k→∞. The final term dominates the truncation with relative error O_{r,B}(1/X), and F_(j−1)(k)~R^(j−1)k^(r−j). Thus the sign of Z is (−1)^(j−1), and |Z|~ R^j k^t/X. Modulo k, q=1 and F_i(k)=binom(r−1,i)R^(r−1), so the standard alternating binomial identity gives
+
+ Z = (−1)^(j−1) binom(r−2,j−1) R^(r−1) mod k.
+
+Since k→∞ and Z has the indicated sign, its absolute value is at least C=binom(r−2,j−1)R^(r−1) for all sufficiently large s. Moreover whenever |Z| is bounded it is eventually exactly C. Consequently
+
+ liminf (q / X^(1+1/t)) >= binom(r−2,j−1)^(1/t),
+
+since q~kX/R and r−1−j=t. Along any subsequence with bounded critical-scale ratio, that ratio actually tends to the displayed constant. This explains the r=7 depth-two critical constant √(√80)/2 after the k-to-q scaling, and applies uniformly to any sequence of actual contacts in fixed parameters.
+
+In particular the sum of exponents j(1+1/(r−j−1)) for any fixed profile of such high-residue primes must be strictly less than r−1 if that profile contains a repeated prime. If equality held, multiplying the asymptotic liminf constants to the appropriate depths would give a limiting product constant >1 (binom(r−2,j−1)>1 for 2<=j<=r−2), contradicting T<X^(r−1). For an aligned singleton owner this strengthens h<=(r−h−1)^2 to the strict inequality h<(r−h−1)^2 for all sufficiently high colors at any fixed r,h. This is an actual divisibility constraint on the critical residue class, and does not assume any ordinary companion existence.
