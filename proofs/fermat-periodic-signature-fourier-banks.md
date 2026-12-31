@@ -143,3 +143,21 @@ Discard imprimitive exceptions at negligible counting cost. In the sign version 
 Even without nonconstant profile, the mixed-rank theorem gives for every auxiliary prime ell in a single reduced CRT class (ell≡1 modN and ell≡1+p modp², ell>B^N) a genuine active native prime q_ell of order N ell. Hence fixed-modulus PNT directly implies >>_(p,N) X/log X distinct active orders <=X at every anchor, and >>_(B,p,N) log Y/loglog Y actual primes q_ell<=Y. The prior superlog mixed rays give additional structure, but are not needed for this unconditional absolute seed count. The nonconstant Fourier branches improve the universal count by a positive power of log X.
 
 These stronger order counts do not prove original-base ordinariness of the companions. They sharpen the actual cross-base obstruction: absent sufficiently many depth-one companions, the fixed base B must have a comparably large asymmetric W bank where p remains ordinary in the prime bases q. No fixed-shift closure and no priority claim.
+
+---
+
+## Appendix: Near-linear active order growth on rough shifted prime ranks
+
+31 December 2026. Small exact corollary of the audited direct dense Fourier seed theorem, relevant to hypothetical eventual +1 prime-rank failure.
+
+At an actual W anchor p with base B and even order N, h>=2, the unit-sign functions F_sigma(a)=L_p(B^a+sigma) modp are even in a on (Z/N)^*. Indeed the exact reflection log identity at h gives F_sigma(N-a)-F_sigma(a) divisible by p^(h-1), which is zero modp. Thus their finite-field Fourier coefficients at odd characters (χ(-1)=-1) vanish by the substitution a→-a; p odd makes 2 invertible.
+
+Take B=2 and native order N=2r for an odd prime r>=5, so U≅F_r^*. If r≡3 mod4, an even multiplicative character has order dividing (r-1)/2 (the even characters form the annihilator of {±1}). Let K>=2 be any fixed integer. There are infinitely many primes r≡3 mod4 with (r-1)/2 divisible by no prime <=K: impose r≡-1 mod each odd prime <=K, and r≡3 mod4, by CRT and Dirichlet. These are reduced classes, and for odd q<=K, r-1≡-2 nonzero modq. The quotient is odd by r≡3 mod4. Every nontrivial even character then has order>K.
+
+Consequently at any actual native W anchor on such r, either the full lower first-wild profile is zero (both sign functions constant, as proved in the audited Fourier-bank dichotomy, and the previous cubic anchor-height floor applies), or some sign is nonconstant and has a nontrivial even active character of order k>K. The direct dense Fourier theorem then supplies
+
+    >>_(p,r,K) X/(log X)^(1/k) >= c_(p,r,K) X/(log X)^(1/K)
+
+distinct actual same-sign native orders in a comparable dyadic interval <=X, each with a primitive prime q at which the fixed anchor p is ordinary in base q. At actual prime height Y the count is >=c log Y/(loglog Y)^(1/K). For fixed r the constants may depend on its anchor p, as in the direct theorem.
+
+If all sufficiently large prime ranks r of 2^r+1 were nonsquarefree, then each such r (excluding r=3) would have an actual native W prime of order 2r, by LTE at the fixed squarefree seed 3. Thus on an infinite subset of those forced W anchors there must be either zero lower profiles (with the cubic height restriction), or the nonconstant alternative above for arbitrarily large prescribed K. This is a dichotomy restricting hypothetical failure, not a contradiction: the active primitive q may themselves be ordinary or W in base 2, and the near-linear order count does not by itself preclude either. No priority claim.
