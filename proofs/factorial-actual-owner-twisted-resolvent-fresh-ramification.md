@@ -59,3 +59,16 @@ At any prime Q of F of residue characteristic q≠p, all denominators 1−ζ^a a
 If W is virtual-unit and not pth power, F(W^(1/p))/F is ordinary everywhere unramified and split above p. Over K it is Galois with abelian group C_p×Gal(F/K) (scalar action trivial, prime-to-p complementary order), so its degree-p subextension over K is everywhere unramified: inertia over K injects into prime-to-p group of F/K because M/F unramified, and hence dies in the p quotient. Therefore p|h_K. Equivalently when p∤h_K, virtual-unit condition on Φ_p(ε) forces W globally pth power, while W non-pth forces a new prime of Φ_p(ε) with valuation not divisible by p, giving tame ramification and defeating ordinary descent. If ε is an actual class construction primary unit, these new primes need not be in any existing opposite-row factor bank.
 
 Unlike the ordinary ε-radical, W uses the correct character for a genuinely small-field K descent; it makes explicit the unresolved additional virtual-unit/nontriviality requirements. We have not found an arithmetic mechanism forcing both at arbitrary actual square contacts, nor a contradiction to known class bounds. No new owner exclusion or fixed-shift result claimed.
+
+## A genuine fresh-prime depth balance
+
+For any square contact in the preceding non-power corridors, put \(N=R_p(T)\). It is prime to \(p\), \(N\equiv\pm1\bmod p^2\), and every rational prime \(q\mid N\) is outside the original three banks and has \(q\equiv\pm1\bmod p\), by the exact residue-order argument. Define \(\sigma_q\in\{1,-1\}\) by \(q\equiv\sigma_q\bmod p\), and \(u_q=(\sigma_q q-1)/p\in\mathbb Z\). Write \(e_q=v_q(N)\). Since \(p\) is odd the sign of \(N\) modulo \(p\) determines its sign modulo \(p^2\) in the indicated two-element set. Expanding the actual product gives
+\[
+ N=\prod_q \sigma_q^{e_q}(1+p u_q)^{e_q}
+ \equiv \left(\prod_q\sigma_q^{e_q}\right)\left(1+p\sum_q e_q u_q\right)\pmod{p^2}.
+\]
+Consequently
+\[
+ \sum_{q\mid N} e_q u_q\equiv0\pmod p.
+\]
+The non-power conclusion guarantees at least one \(e_q\not\equiv0\bmod p\). Thus either at least two distinct genuinely tame ramification primes have \(e_q\not\equiv0\bmod p\), or the unique such prime satisfies \(q\equiv\pm1\bmod p^2\). In the latter case \(q\ge2p^2-1\): \(p^2\pm1\) are even and \(q\) is an odd prime. Equivalently, the fresh ramification cannot consist of a single nonzero valuation at a prime of exactly tame residue-order congruence height one. More generally if \(R_p(T)\equiv\pm1\bmod p^j\) at actual depth \(j\ge2\), and all the other exponents are divisible by \(p^{j-1}\), the same argument using LTE on \(1+p u_q\) shows that the unique remaining exponent prime to \(p\) requires \(q\equiv\pm1\bmod p^j\), hence \(q\ge2p^j-1\). This is a balance of the actual integer factorization, not a bound excluding the original owner.
