@@ -60,3 +60,15 @@ for every fixed η,ε>0 (even stronger with δ0=1/3−η). S_r is its simple par
 Let Carmichael exponent λ_C(S)=lcm_{q|S}(q−1) for squarefree S. At each rational prime ℓ the exponent of O(S) is Σ_q v_ℓ(D_q)−max_q v_ℓ(D_q). Since D_q|q−1, and sum-minus-maximum is monotone in each coordinate, O(S) divides ∏(q−1)/λ_C(S). Thus λ_C(S)≤φ(S)/O(S)<S/O(S): true small singleton nonprivate simple cofactor necessarily has a polynomially depressed universal exponent.
 
 This is actual multiplicative order redundancy necessity, not proof that such profiles cannot occur. Pollack, Small values of Carmichael's λ-function, arXiv:2606.19132, Theorem1.1 table1 (primary https://arxiv.org/html/2606.19132v1, lines 62–85), provides a generic subpower rarity bound for λ(s)≤s^{1−constant}, insufficient to offset polynomial candidate inflation X^δ. No claim that H follows, or fixed-shift squarefree infinitude.
+
+## 4. Whole nonprivate mass recurs at a sublinear earlier same-shift and reciprocal index
+
+Specialize to fixed odd C>1, A=−2,T=C, odd prime row r on mismatch AP, M=M_r actual full nonprivate part. Every p|M has A in <T> modp, and T=A^r, so gcd(r,D_p)=1 (otherwise order of A^r would be smaller). Also p≠r for all large r because 2^r+C≡2+C≠0 modr then. Therefore gcd(r,ord_(p^h) A)=1 at every actual depth, since lifted order differs from D_p only by a p-power. Thus gcd(r,D_M)=1 for D_M=ord_M A. At true singleton, either M squarefree with S=M, or sole repeated prime q^h in M and simple S=M/q^h. Then
+
+    D_M ≤ D(S) q^h ≤ M/O(S)
+
+(the q^h factor omitted if squarefree; order mod q^h≤φ(q^h)≤q^h and prod D_p≤S). Apply (3): for fixed δ<1/4, any such M≤r^(1+δ) off negligible prime-row sets has
+
+    D_M < r^[(1+8δ)/3+ε] < r/2
+
+with ε sufficiently small. D_M>1 for large r since order 1 would force M|A−1 fixed, incompatible with M≫r. Reduce r modulo D_M; choose positive odd representative r0≤2D_M (if D_M even the first representative is already odd; if D_M odd adjust by D_M when needed). Then r0<r and A^{r0}≡A^r=T modM, hence ENTIRE original actual M_r divides 2^{r0}+C, including every simple factor and full repeated power if owner nonprivate. No assertion that those valuations stay exact or that r0 prime. Likewise inverse exponent 1≤m<D_M satisfying rm≡1 modD_M gives T^m≡A modM; thus M divides reciprocal C^m+2 at sublinear positive m. This is a direct common-modulus recurrence of the whole actual nonprivate mass (rather than separately recurring primes with unrelated periods), not just a congruence projection. It is stronger than the earlier q^h-only recurrence (which separately followed from repeated-power smallness), and says the entire small M profile cannot be new as a simultaneous contact at the original row. For a true private singleton the owner is outside M and not transferred. Neither earlier row is claimed to have the same full nonprivate part, and this recurrence does not itself imply rarity or squarefreeness.
