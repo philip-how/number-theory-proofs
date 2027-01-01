@@ -42,3 +42,24 @@ after slightly enlarging K to absorb x-vs-n. Combine with actual total overlap l
 Here O_{≤Y} denotes the Y-smooth component of the actual order-overlap integer, not the cofactor itself or its D lcm. In particular whenever δ0<1/4 and ε sufficiently small, a surviving small-M singleton must carry *polynomially large* order redundancy specifically on prime factors of actual orders below a fixed polylog cutoff. All large order-prime redundancy is capped, and the remaining universal-exponent collapse necessarily comes from small order-prime powers repeated among actual q factors. The result applies true private/nonprivate singleton M_r on fixed odd-shift mismatch AP, with no H, factor-count bound or native-status hypothesis.
 
 This narrows the structural remaining branch; it does not prove the polylog-order redundancy impossible. In particular smooth shifted-prime constructions explain why generic counting alone cannot be expected to delete it. No fixed-shift squarefree infinitude.
+
+
+## 4. Improved polylog cutoff in rough order-overlap harmonic moment by BT
+
+The preceding bound admits a Brun–Titchmarsh refinement. No new unrestricted exclusion.
+
+The generic harmonic overlap moment of that note holds for any fixed 0<τ<1 and K>1/(1−τ), improving K>2/(1−τ). Use identical insertion proof; the only change is bound for inner shifted-prime progression harmonic sum. For d≤√x, split d<q≤2d (at most one, weight O(1/d)), then partial summation with Brun–Titchmarsh π(t;d,1)≪t/[φ(d)log(t/d)] for t≥2d. This gives
+
+    Σ_{q≤x,q≡1 modd}1/q ≪ loglog x /φ(d)
+
+uniformly these d (d=1 use Mertens). For d>√x use earlier integer AP bound O(log x/d); multiplying by d^τ and summing d|prefix L≤x gives O(log x ·x^{-(1−τ)/2} τ(L))=o(1). Thus remaining nontrivial insertion contribution is bounded by
+
+    ≪ loglog x · Σ_{1<d|L_R} d^τ/φ(d)+o(1),
+
+where L_R is prefix order part supported on primes>Y=(log x)^K. Multiplicativity and geometric summation show log(1+sum)≪_τ Σ_{ℓ|L_R} ℓ^{-(1−τ)}≪log x ·Y^{-(1−τ)}/log Y. With K(1−τ)>1 this is fixed polynomially small in log x, so after loglog multiplier remains o(1). Same insertion C loglog x and k! summation, all harmonic moment counts unchanged.
+
+For actual small cofactor V≤n^{1+δ}, δ<1/4, previous generic argument yields rough order overlap≤n^{δ/τ+ε} beyond cutoff (log n)^K, now any K>1/(1−τ). Combined with actual total overlap >(2−5δ)/3−ε in power exponent, positive smooth overlap exists provided τ>3δ/(2−5δ). Thus can choose any fixed
+
+    K > (2−5δ)/(2−8δ)
+
+(with strict margins), and choose τ between 3δ/(2−5δ) and 1−1/K. Then simple cofactor's order-overlap component on primes≤(log n)^K has positive polynomial mass on density-one retained singleton rows. To reach the previous strongest exponent (2−8δ)/3−ε take τ near1 and correspondingly larger K; the improvement here is location cutoff when accepting a smaller positive exponent. This remains a necessary arithmetic profile, not an exclusion. Primary BT standard theorem; no new conjecture.
