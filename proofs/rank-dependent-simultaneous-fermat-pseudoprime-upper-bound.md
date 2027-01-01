@@ -69,6 +69,7 @@ Indeed for every fixed ε>0 choose fixed k0 with k0/(k0+1)>1−ε/2, and fixed c
 
 ## 5. Literature check and contribution boundary
 Primary references inspected:
+- Pomerance, *On the Distribution of Pseudoprimes* (1981), pp. 587, 590–592, https://math.dartmouth.edu/~carlp/PDF/paper32.pdf . In particular p. 590 identifies sharper fixed-order prime reciprocal sums as a route toward the single-base conjectural coefficient 1; his Carmichael-number coefficient is already 1. The rank-k result here does not solve the single-base conjecture.
 - Pomerance, Selfridge and Wagstaff, "The pseudoprimes to 25·10^9", Mathematics of Computation (1980), https://math.dartmouth.edu/~carlp/PDF/paper25.pdf . Discusses multiple-base pseudoprimality and fixed numbers of factors, not this rank-sensitive all-composite reciprocal average in the inspected material.
 - Pomerance and Wagstaff, "Some thoughts on pseudoprimes", https://math.dartmouth.edu/~carlp/pspsub.pdf (2021). Page 2 contrasts the Carmichael upper coefficient 1 and odd single-base pseudoprime coefficient 1/2. No claim in that discussion that multi-rank coefficient is new/open.
 - Li and Pomerance, "Fermat pseudoprimes", Acta Arith. 222 (2026), https://math.dartmouth.edu/~carlp/evenpsps032725.pdf . Uniform single-base counting (including noncoprime cases), not a fixed independent multibase rank treatment.
