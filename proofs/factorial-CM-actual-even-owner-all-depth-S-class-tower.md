@@ -1,0 +1,34 @@
+# Exact higher CM S-class division tower at an actual factorial even-depth owner
+
+This transfers the [Fermat all-depth CM rank-bank class quotient theorem](fermat-CM-all-depth-actual-rank-bank-class-tower.md) to the original factorial whole-factorial rank bank. The only new required local place is an actual q dividing F, for which the earlier factorial whole-S-ray proof supplies the untwist and exact formal lifting argument. We record all assumptions and the transfer; no owner exclusion.
+
+Fix nonzero signed integer c, \(F=n!/|c|\), \(s=\mathrm{sign}(c)\), \(F=A U^4\) fourth-power-free A, \(F+s=Dz^2\) squarefree D. For every sufficiently large n, at any actual exterior p>n with \(p^{2b}\Vert F+s\), b≥1, consider
+\[
+ E:y^2=x^3-4sAD^2 x,\qquad Q=\left(-\frac{4sAU^2}{z^2},\frac{4sAU(s-AU^4)}{z^3}\right)
+\]
+as in the original factorial owner construction. Let \(K=\mathbb Q(i)\), R=Z[i]. Write λ=π at a selected split connected prime π over p, or λ=p when p inert. Put \(N_0=N_{K/\mathbb Q}(\lambda)\), \(L_e=K(E[\lambda^e])\), \(M_e=L_e(\lambda^{-e}Q)\) for each e≥1. Then the full assertions of the all-depth tower theorem hold with S replaced by the entire factorial bank:
+
+* \(\mathrm{Gal}(L_e/K)=(R/\lambda^e)^\times\); the connected prime \(P_e\) is unique and totally ramified with index \((N_0-1)N_0^{e-1}\).
+* \(\mathrm{Gal}(M_e/L_e)=E[\lambda^e]\simeq R/\lambda^e\) by translations. No relative finite prime other than \(P_e\) can ramify. At \(P_e\) its inertia and decomposition groups coincide and equal \(E[\lambda^{m}]\), \(m=\max(0,e-b+1)\).
+* Every prime of \(L_e\) over a rational q≠p dividing \(2F(F-s)(F+s)\) splits completely in \(M_e/L_e\), as does every prime at the opposite split p-place if any.
+* The largest everywhere-unramified subextension of this canonical \(M_e/L_e\) is exactly the fixed field of \(E[\lambda^m]\). It splits at all the above places and at \(P_e\). The corresponding Artin quotient of the factorial S-class group (S containing all those places and \(P_e\)) is precisely
+\[
+ R/\lambda^{\min(e,b-1)}
+\]
+with tautological action of the connected torsion Galois group modulo that power. As abelian groups the quotient is cyclic of order \(p^{\min(e,b-1)}\) in the split case, and \((\mathbb Z/p^{\min(e,b-1)}\mathbb Z)^2\) in the inert case.
+
+## Exact transfer
+
+The original factorial whole-factorial S-ray proof supplies all curve identities, good reduction at the connected p, and exact depth b of Q in its formal parameter, since p∤ADU and \(s-AU^4\equiv2s\pmod p\). It also proves Q nontorsion and \(\hat h(Q)\ll_c n\log n\). The quartic untwist to fixed \(y^2=x^3-x\) or \(y^2=x^3+x\) is over a bounded-degree field, so a fixed positive Northcott height floor prevents Q from being p-divisible over K when \(p^2>C_c n\log n\), automatically true for all p>n sufficiently large. In the split case Q rational over Q means π-divisibility over K would also imply conjugate \(\bar\pi\)-divisibility, hence p-divisibility by Bézout in Z[i], a contradiction. Thus neither half is divisible. The abelian CM torsion tower, Sah's lemma using a tame scalar with invertible (a−1), scalar invariance and closed module Nakayama give full global translations at every connected level, exactly as in the earlier CM tower and prime-level factorial proof. The full torsion group and unique connected prime follow locally from the primitive Lubin–Tate torsion Eisenstein/Newton slopes as in that tower theorem. These steps require only good connected reduction, formal depth b, and global indivisibility, all verified here.
+
+The local exact subgroup computation is identical to the Fermat all-depth proof: formal log writes \(Q=[\lambda^{b-1}]Q_0\) with Q0 at depth one. For e≤b−1 a local preimage is already in the connected base, so trivial. Otherwise the shorter division \( [\lambda^{e-b+1}]R_0=Q_0\) gives a preimage in the original fiber; depth-one nondivisibility over the full torsion tower via Sah yields full \(E[\lambda^m]\) translation image. Over the connected base the inertia subgroup surjects onto the totally ramified torsion Galois group. The commutator of an inertia lift of a tame scalar a with translation S is translation (a−1)S, and therefore exhausts \(E[\lambda^m]\); inertia equals decomposition exactly. This avoids any unsupported claim that composita of totally ramified fields are always totally ramified.
+
+At every odd q≠p, good reduction over \(L_1\) was established in the original factorial construction by faithful finite quartic inertia, and is inherited over \(L_e\); prime-to-q λ^e division is étale, so no relative ramification. The explicit local splitting arguments are unchanged at all e:
+1. For q|F, the original factorial quartic untwist after good reduction (over an unramified auxiliary extension if needed) sends Q to a point reducing to (0,0) on the fixed good E1 model, because its x-coordinate has positive valuation. The reduction point (0,0) is fixed by every quartic twist automorphism and by the CM λ^e endomorphism (λ has odd norm). Translate by this order-two point, invert λ^e on the formal group by its unit derivative, and translate back. The unique formal inverse descends under the auxiliary twist action, since it commutes with the endomorphism and fixes the translating (0,0). Thus a preimage exists over the \(L_e\)-local field.
+2. For q|D, the original quadratic untwist maps Q to formal; the unique formal inverse descends as previously. For q|F+s not in D, Q formal directly.
+3. For q|F−s, the original proof gives a rational order-two reduction point, with the relevant local square by Hensel. The local two-torsion group contains its CM λ^e inverse (λ prime to 2), and the remaining formal part is inverted uniquely.
+4. At 2 the earlier explicit translate by (0,0) is formal on the integral model and λ^e has unit derivative, exactly as before. At the opposite split p-place Q formal, derivative a p-unit, so local inverse exists there as well.
+
+In all cases one preimage over the local field suffices, since all other preimages differ by \(E[\lambda^e]\), rational over \(L_e\). The full factorial rank bank splits. The maximal unramified quotient and exact scalar action now follow from the exact single inertia subgroup and Artin theory, precisely as in the separately tower proof. No statement about unramified extensions outside this actual division field is made.
+
+Consequently every exterior actual p of even depth \(2b\ge4\) yields at level e=b−1 a factorial S-class quotient of exponent exactly \(p^{b-1}\) and order \(p^{b-1}\) or \(p^{2(b-1)}\). The whole factorial bank includes all small q≤n (dividing F or, for cancellation of finitely many c primes, their actual factor where appropriate) and both signed factors. This is a genuine all-depth actual class obstruction, but no class group upper bound or generic absence of such high-depth owners is proved.
