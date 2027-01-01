@@ -126,3 +126,54 @@ The former is in fact a rational identity for every fixed k: the congruence hold
 The quantity in (B) is an explicit additive autocorrelation of the actual Fermat quotient function and a polynomial integral, not a varying arbitrary cofactor profile, and all identities use the designated anchor. The autocorrelation has generic degree p−3 and the integral degree p−1, so a polynomial root count or a second moment alone cannot yield the required sparse designated zero fibre. No fixed-shift or arbitrary owner exclusion is established. The next analytical target may be the finite-field autocorrelation combined with the ordinary factorial congruence, rather than an unstructured full lifted histogram.
 
 Exact independent modular checks of the interpolation, coefficients, derivative and convolution: 1,412 physical anchors at 15 primes up to 499 in the first checker, and 556 anchors at 16 primes up to 101 in a separate BigInt checker. These validate the finite-field identities on those cases, not an unproved global rarity estimate.
+
+
+# Part III. Joint universal reciprocal normalization: actual tame factorial and designated wild digit
+
+Companion to the universal wild series and separately checked self-convolution above. The ordinary factorial residue also admits a reversed universal coefficient series, with a single Kurepa left-factorial parameter instead of the Lerch quotient. Consequently both constraints at the actual square owner become two reciprocal truncations of fixed series with only two prime-dependent scalar parameters. No root count or generic singleton exclusion.
+
+For odd prime p≥5 define
+  K_p=Σ_(a=0)^(p−1) a! modp    (Kurepa left factorial),
+  M_k(p)=Σ_(a=0)^(p−1) a^k a! modp, k≥0,
+with a^0=1 including a=0. Then M_0=K_p, M_1=−1, and for all k≥1
+  M_(k+1)=−k M_k−Σ_(j=0)^(k−1) binom(k+1,j) M_j.        (1)
+
+Thus define universal integer sequences A_k,D_k by A_0=1,A_1=0; D_0=0,D_1=−1, both obeying the same homogeneous recurrence (1) for k≥1. Uniformly every p and k,
+  M_k(p)=A_k K_p+D_k modp.
+Their exponential generating functions over Q are
+  A(z)=exp(1−z−e^(−z)),
+  D(z)=−A(z) ∫_0^z exp(e^(−t)−1)dt.
+No analytic convergence in p or interpretation of the ordinary coefficient series as an EGF is assumed.
+
+For every actual n=1,...,p−1, the exact tame factorial residue is
+  n! ≡ −Σ_(k=1)^(p−1) (A_k K_p+D_k) n^(−k) modp.      (2)
+Combining with the preceding designated wild theorem, write y=1/n in F_p and
+  U_p(y)=Σ_(k=1)^(p−1) A_k y^k,
+  D_p(y)=Σ_(k=1)^(p−1) D_k y^k,
+  T_p(y)=Σ_(k=1)^(p−2) γ_k y^k,
+where γ_k are the fixed rational coefficients of the universal reversed Fermat-digit theorem. Then for every fixed c≠0, p∤c and actual 1≤n<p,
+  p² | n!+c
+if and only if the **joint designated system**
+  K_p U_p(y)+D_p(y)=c,
+  ℓ_p+T_p(y)=q_p(c)y                              (3)
+holds over F_p. Here ℓ_p is the actual Lerch quotient modulo p, and q_p(c)=(c^(p−1)−1)/p modp. For c=±1 the second right side vanishes, leaving precisely two prime-dependent scalars K_p and ℓ_p. All coefficient sequences in the three reciprocal truncations are independent of p, and y is the actual physical reciprocal 1/n, not a chosen flexible normalization.
+
+## Proof
+
+For k≥0, rewrite a!=a(a−1)! for a≥1:
+  M_k=δ_(k=0)+Σ_(b=0)^(p−2) (b+1)^(k+1)b!
+     =δ_(k=0)+Σ_(j=0)^(k+1) binom(k+1,j) M_j modp.
+Extending b to p−1 is legitimate because (b+1)^(k+1) vanishes at b=p−1 modulo p. This gives M_1=−1 for k=0 and (1) otherwise. The EGF of the formal recurrence with initial parameter K obeys
+  M'(z)+M(z)=e^(−z)(M(z)−1), M(0)=K.
+Solving the first-order equation gives exactly M(z)=K A(z)+D(z) with the displayed A,D; their coefficients are integral already by (1).
+
+Let F_p(X) be the degree≤p−1 interpolation polynomial of the physical residues F_p(a)=a! modp. Lagrange interpolation δ_a(X)=1−(X−a)^(p−1) and binom(p−1,k)≡(−1)^k give
+  F_p(X)=K_p−Σ_(a=0)^(p−1) a!(X−a)^(p−1)
+        =K_p−Σ_(k=0)^(p−1) M_k X^(p−1−k).
+At physical nonzero n, n^(p−1)=1, so the k=0 term cancels K_p and this proves (2). The ordinary condition n!≡−c is therefore the first equation in (3). On such an ordinary contact the actual square lift is equivalent to q_p(n!)=q_p(c), and the already proved exact universal γ-series formula gives the second equation in (3). All equivalences are exact.
+
+Independent integer arithmetic evaluation of (2) against direct factorial residues at all 912 nonzero anchors for the tested primes p=5,7,11,13,17,23,47,101,199,499 gave exact agreement. The result is an elementary Lagrange-moment normalization, not an invocation of a Kurepa nonvanishing conjecture.
+
+## Analytical limit and candidate
+
+When U_p(y)≠0 the first equation determines the single scalar K_p=(c−D_p(y))/U_p(y); the second fixes ℓ_p=q_p(c)y−T_p(y). If U_p(y)=0, the first instead requires D_p(y)=c. Thus controlling the physical designated square owners is a joint hit problem for these universal truncated reciprocal series at the **actual pair of prime scalars**, not just two arbitrary polynomial profiles. The degrees p−1,p−2 are still large; eliminating scalars from two different rows only gives a paired-contact relation, and no small fibre bound follows solely from the representation. In particular the exponential generating forms of the tame coefficient sequences do not make the ordinary truncated polynomials converge or have bounded degree modulo p. No fixed-shift squarefree infinitude claim.
