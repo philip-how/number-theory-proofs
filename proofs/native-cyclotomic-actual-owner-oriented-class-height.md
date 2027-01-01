@@ -49,3 +49,16 @@ Let L/Q be ANY finite abelian extension containing K, with arbitrary extra ramif
 independent of L and its conductor, with non-torsion whenever the relation vector nonzero. Apply the unconditional global abelian height bound h(beta)>c_ab=0.155097 of Ishak–Mossinghoff–Pinner–Wiles, JNT 130 (2010), 1408–1424, DOI 10.1016/j.jnt.2010.01.014, primary author PDF https://www.math.ksu.edu/~pinner/RevisedAmoroso.pdf p1 (main theorem), or use Amoroso–Dvornicich c_ab=log5/12 (primary JNT 80 (2000), 260–272, DOI 10.1006/jnth.1999.2451). Unlike the preceding elementary bound, this external theorem does not require any particular small rational prime unramified in L. Thus every nonzero principal relation AFTER extension to any abelian-over-Q L still has weighted mass >c_ab phi(f). The relative conjugation-invariant-class quotient version holds with c_ab/2, by the same I/barI then anti-ratio argument. Extension of ideal classes is well-defined; no injectivity of the entire class group is assumed.
 
 In particular the class-order lower bound for the image of actual P in Cl(O_L), and the complementary bound for its hth power via the extended J, hold uniformly in every such L with constant c_ab. If log p<c_ab phi(f), the actual oriented prime cannot capitulate (become principal) in ANY finite abelian extension of Q containing K. If t>1 and log t<c_ab phi(f), neither P^h nor J can capitulate in any such field. This also means that principalizing these classes via the Hilbert class principal ideal theorem or another extension must use a field nonabelian over Q. It is not a contradiction to principal ideal theorem, whose Hilbert class field need not be abelian over Q. No restriction on ramification of L or primality of its relative degree is used.
+
+
+## Quantitative nonabelian index needed for principalization
+
+More generally let L be ANY finite number field containing K, without CM, normality or abelian assumptions. Put A=L intersect Q^ab (the maximal abelian-over-Q subfield of L), so K⊂A⊂L, A/Q finite abelian, and D_L=[L:A]. If the image of a nonzero actual oriented ideal relation I in Cl(O_L) has order k_L, then (I O_L)^k_L principal. Norm of that ideal down to A is
+
+    N_(L/A)((I O_L)^k_L) = (I O_A)^(D_L k_L),
+
+which is principal because ideal norm of a principal fractional ideal is principal. The preceding arbitrary-abelian-extension estimate in A therefore gives
+
+    D_L k_L sum_p |e_p| log p > c_ab phi(f).
+
+No conjugation action on L is needed. Apply separately to P itself, and to J when t>1: the exact principal relation P^h J persists in L, so image order of J equals that of P^h. In particular extending P^h to a principal ideal requires D_L > c_ab phi(f)/log t, and principalizing P requires D_L > c_ab phi(f)/log p (also the complement lower bound for P itself). A moderate-height actual native p or tiny nontrivial actual complement, with corresponding logmass=o(phi(f)), thus cannot be principalized in extensions of uniformly bounded index over their maximal abelian subfields. This strengthens the abelian noncapitulation barrier to a quantitative necessary nonabelian degree, and is still not a generic square-owner absence theorem.
