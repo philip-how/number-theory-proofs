@@ -38,3 +38,22 @@ For each pair i_s<i_t of the clique, the gap h=i_t−i_s divides i_s. Section1 t
 The original ordinary-only transfer was independently checked. This extension uses only the equality of r-adic valuations of tame and lifted orders, which holds for all p distinct from r; it therefore handles common-W as well. The result is a multiple-actual-owner exclusion of all shared contacts except a fixed rational primitive native bank. It still does not rule out fresh squareowners, or show that the ratio's primitive native bank is sparse; no fixed-shift squarefree-infinitude conclusion.
 
 AI-assisted research note; internally checked, not externally refereed.
+
+
+## Supplement: Growing near-linear affine clique with no shared actual squareowners
+
+1 January 2027. A second direct application of the unique-collision CRT clique. For any fixed base a>=2, signed fixed shift c coprime to a, and fixed b>=0 with A0=a^b+c nonzero, every two rows of
+   n_s=b+M i_s R,     s=1,...,K
+have common prime-power divisors of a^{n_s}+c and a^{n_t}+c only among the prime powers dividing A0, whenever the positive integer i_s are a clique (every pair difference divides both endpoints), M,R positive integers. In particular if A0 is squarefree, no p² actual owner can be shared. For fixed +3, a=2,b=1 gives A0=5; no shared squareowners at any depth regardless of native status, on arbitrarily-large finite cliques of actual near-linear exponents.
+
+Proof: p common divisor is a unit for a since gcd(a,c)=1. If p^k divides both actual values, then ord_{p^k}(a) divides n_t−n_s=M R (i_t−i_s), which divides M R i_s=n_s−b by clique property. Thus a^{n_s}≡a^b modulo p^k, so p^k|A0. For b=0 and C=3, A0=4 and all actual values odd; this gives entire integers 2^{M R i_s}+3 pairwise coprime. For b=1, M can force each row to the same safe finite anchor at all small primes.
+
+## Size of the explicit clique
+
+Start with offsets 0,1,2 (they satisfy unique collision residue for every prime power). If j offsets have maximum absolute value H_j>=2, keep them nonnegative, and let L_j be lcm of all nonzero differences. Then L_j<=H_j^{j(j−1)/2}. For each prime q dividing L_j, let E_q be its exponent and choose new offset congruent to the unique old collision residue mod q^{E_q}. CRT gives a residue class mod L_j; choose its least nonnegative representative and add at most j L_j to make it distinct, so H_{j+1} <= H_j+(j+1)L_j. Induction gives log H_j <= exp(O(j log j)): take logarithms and iterate the factor O(j²), starting from fixed H_3. The unique-collision argument from the all-status prime-power clique remains valid. At final stage choose translation L≡−b_q mod q^{E_q}; least nonnegative representative plus L_K ensures all positive and pair differences divide both endpoints. Maximum index i_s<=2L_K+H_K<=exp(exp(O(K logK))). This bound is absolute.
+
+## Growing bank with no low squareowners
+
+Now +3, take R large arbitrary integer, 0<δ<1 fixed, U=(log R)^δ, M=lcm_{odd primes p<=U} ord_{p²}(2). As before log M=O(U), since each period divides p(p−1) and their lcm divides lcm(1,...,floor U)^2. Choose K=floor(ε_δ loglog R/logloglog R), with fixed sufficiently small ε_δ>0. Then the clique above has max i_s<=exp(O((log R)^δ)). Actual exponents n_s=1+M i_s R are distinct, all at most R exp(O((log R)^δ))=R^{1+o(1)} and all >=R. For odd p<=U, n_s≡1 mod ord_{p²}(2), so 2^{n_s}+3≡5 mod p², which never vanishes. The prime 2 cannot divide these odd values. No squareowner can be shared across rows by the initial affine argument.
+
+Thus an actual growing bank of K near-linear rows has all actual squareowners strictly above U and pairwise disjoint. Under eventual nonsquarefreeness each bank necessarily contains at least K distinct high actual squareowner primes. This is a structural distinct-owner restriction, not a rarity result; there remains no contradiction with a fresh prime for every row.
