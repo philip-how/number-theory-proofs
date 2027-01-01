@@ -1,5 +1,7 @@
 # Pointwise shifted-power squarefree-kernel regulator barrier via Bombieri's G_m theorem
 
+For prime-power bases, the earlier [pointwise parity-kernel theorem](shifted-powers-pointwise-square-kernel.md) gives the stronger lower bound including a genus factor; this is an alternative regulator argument for arbitrary fixed integer bases and a moving-shift inequality.
+
 1 January 2027. A different, unconditional high-height actual-square obstruction, using an existing effective Diophantine theorem rather than the earlier native-period/reciprocal arguments. No novelty priority asserted; search found the primary source below. It controls only the extreme near-full-height square divisor or a small-regulator squarefree kernel, not the full private-owner tail.
 
 Fix a>=2 and nonzero integer c. For n sufficiently large, write
