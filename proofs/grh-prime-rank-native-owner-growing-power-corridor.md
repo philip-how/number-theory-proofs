@@ -120,3 +120,48 @@ One direct proof expands \((k/\varphi(k))^2=\prod_{\ell\mid k}(1+a_\ell)\), with
 In the range \(K\le X^{1/10}\) the total error is \(O_C(X^{9/10}(\log X)^3)=o(X/\log X)\). Since there are \((1+o(1))X/\log X\) primes in \((X,2X]\), the density-one assertion for \(\log K=o(\log X)\) follows immediately. For \(K=X^\delta\), the bad relative proportion is at most \(A_C\delta+o(1)\) for some constant \(A_C>0\), so choose \(0<\delta<\min(1/10,\epsilon/(2A_C))\). This proves the fixed-power corridor with the stated arbitrary lower-proportion guarantee.
 
 This theorem uses GRH explicitly and excludes only the native prime candidates in the growing height menu. No statement is made about unbounded coindices/rank-private Wieferich primes beyond this range or about all inherited contacts.
+
+
+## 4. Rank-one sparse/smooth coindex divisors at high polynomial height
+
+This is a distinct GRH density-one sector that can reach arbitrarily close to quadratic prime height, unlike the full coindex sieve. Fix \(1<\beta<2\), and let \(\mathcal S_X\) be any predetermined finite catalogue of integers \(s\le X^\beta\). For an actual native prime \(p=1+Crt\le X^\beta\) with \(\operatorname{ord}_p(2)=Cr\), any \(s\mid t\) implies that \(p\) splits completely in \(K_s=\mathbb Q(\zeta_s,2^{1/s})\). Indeed \(Cr\mid(p-1)/s\), hence 2 is an s-th power mod p and all s-th roots exist. The prime is unramified (\(p>s, p>2\)). The degree and discriminant reasoning in §1 (take the cyclotomic base \(\mathbb Q(\zeta_s)\)) gives \([K_s:\mathbb Q]\ge s\varphi(s)/2\) and \(\log|\Delta_{K_s}|/[K_s:\mathbb Q]\ll\log(2s)\). The same normalized identity-class GRH Chebotarev bound therefore yields, since each p determines its native prime rank r uniquely for fixed C,
+\[
+ \#\{r\in(X,2X]\text{ prime}: \exists\text{ such }p,\ s\in\mathcal S_X,\ s\mid t\}
+ \ll_\beta \frac{X^\beta}{\log X}
+          \sum_{s\in\mathcal S_X}\frac1{s\varphi(s)}
+           +|\mathcal S_X|X^{\beta/2}\log X.                  \tag{7}
+\]
+We simply count all split primes for all catalogue members, overcounting harmlessly. Thus if every s is at least \(X^\kappa\) and \(|\mathcal S_X|\le X^{\rho+o(1)}\), the rows have relative density zero under the strict conditions
+\[
+ \beta+\rho-2\kappa<1,\qquad \rho+\beta/2<1.
+\]
+Here \(s/\varphi(s)=X^{o(1)}\) uniformly for polynomially bounded s.
+
+In particular log-smooth s (all prime factors at most \(\log X\)) form a subpower catalogue up to \(X^\beta\): for each fixed \(\sigma>0\), Rankin's bound
+\[
+ \Psi(X^\beta,\log X)\le X^{\beta\sigma}
+       \prod_{\ell\le\log X}(1-\ell^{-\sigma})^{-1}
+       =X^{\beta\sigma+o(1)}
+\]
+has log product \(O_\sigma((\log X)^{1-\sigma})=o(\log X)\) for \(0<\sigma<1\), and \(\sigma\) can be arbitrarily small. Consequently the log-smooth part of t cannot reach \(X^\kappa\) on density-one prime ranks whenever \(\kappa>(\beta-1)/2\).
+
+In particular, for any fixed \(\delta>0\) with \(1+\delta<2-\delta\), on density-one prime ranks there is no actual native contact of fully log-smooth coindex t at heights
+\[
+ X^{1+\delta}\le p\le X^{2-\delta}.
+\]
+Partition the compact exponent interval \([1+\delta,2-\delta]\) into finitely many sufficiently short bands \([\beta_-,\beta_+]\) such that \(\beta_- -1>(\beta_+-1)/2\). In each band \(t=(p-1)/(Cr)\gg_C X^{\beta_- -1}\) since \(r\le2X\); choose \(\kappa\) strictly between these exponents and use t itself as the catalogue member. The finite union preserves density zero. This extends the excluded native-height sector for smooth coindices, not for arbitrary rough t.
+
+For more general smoothness bound \(y=(\log X)^a\), fixed \(a>1\), Rankin with any fixed \(\sigma>1-1/a\) gives at coindex scale \(s\asymp X^\kappa\) a catalogue size \(X^{(1-1/a)\kappa+o(1)}\). Indeed the log Euler product is \(O_\sigma((\log X)^{a(1-\sigma)})=o(\log X)\); choosing \(\sigma\) arbitrarily close to the threshold suffices under fixed strict margins. Hence the conditions in this dyadic-size catalogue become
+\[
+ \beta-(1+1/a)\kappa<1,\qquad
+ \beta/2+(1-1/a)\kappa<1.
+\]
+For a fully smooth coindex t in a sufficiently short prime-height exponent band near \(\beta>1\), the relevant scale is \(\kappa\approx\beta-1\). Both strict inequalities permit
+\[
+ 1<\beta<\frac{2-1/a}{3/2-1/a}.
+\]
+The first has margin \((\beta-1)/a>0\); the second is exactly this upper threshold. As above, any compact subinterval and sufficiently fine finite exponent partition preserve the strict margins, using all catalogue members in the resulting narrow ranges. For t an exact d-th power (fixed integer \(d\ge2\)), use catalogue size \(X^{\kappa/d+o(1)}\) to obtain the analogous fully d-th-power coindex exclusion on any compact prime-height exponent subinterval of
+\[
+ 1<\beta<\frac{2(d+1)}{d+2}.
+\]
+All these statements concern actual native primes at any depth, but only low-complexity divisors of their coindex, and still explicitly assume GRH.
