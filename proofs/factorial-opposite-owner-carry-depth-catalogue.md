@@ -53,3 +53,38 @@ F=kL P³+(2s k²+χL)P²−s.
 Likewise kL≤(ka+2k²)/P≪ka/P≪n^ε. Thus for n∈[X,2X], the number of pairs (a,H) or (k,L) is O(X^ε log X), by the elementary divisor sum for positive pairs with product O(X^ε). Both polynomial identities have fixed degree3, integral coefficients of size X^{O(ε)}, and after multiplication by |c| evaluate to 2n! or n!. The [uniform moving-height factorial fibre lemma](factorial-polynomial-fibre-uniform-moving-height.md) gives O(log⁴ X) possible n per pair, uniformly across reducibility/multiplicity. Therefore the number of n in the dyad admitting any such P,q is O_{c,ε}(X^ε log⁵X). In particular this set is density zero for every fixed 0<ε<1.
 
 This is a density result uniform over all simultaneous actual P,q, distinct from the earlier pointwise small absolute ε0 theorem. Does not force an opposite congruent factor or exclude the original P² owner in isolation.
+
+
+## Simultaneous refinement: Actual opposite bank catalogue simultaneously at all repeated depths
+
+For fixed integer |c|≥1 and sign s=±1, let F=n!/|c|, n large. Suppose odd P>1 and Q'>1 satisfy P²|F+s, (Q')^h|F−s for an arbitrary integer h≥2 (not assumed fixed), Q'≡χ=±1 mod P, and P^{h+2}≥F/n^ε for fixed ε>0. All the primality-free carry identities from the first section apply. Then the number of indices n in [Y,2Y] admitting **any** such h,P,Q' is O_{c,ε}(Y^ε log^7Y). In particular all repeated depths simultaneously are absent in relative density one for every ε<1 in this height corridor.
+
+## 1. Uniform depth reduction
+
+Write Q'=kP+χ with k≥2 even, v=(F−s)/(Q')^h=bP−2sχ^h with b positive odd, and L=(b−2s hχ^{h−1}k)/P odd nonzero. (The parity and carry calculation uses exact modular binomial expansion and does not require bounded h.) We have Rb+2hk≥P with R=1. Since Q'≥2P−1≥1.5P,
+    (1.5)^h P^h ≤ (Q')^h ≤ F−s ≤ 2P^{h+2} n^ε.
+Taking logs gives h=O_ε(log P+log n). On the other hand, log F~n log n and the lower P-height hypothesis imply
+    n log n ≪_ε (log P+log n+1) log P+log n.
+Hence log P≫_ε√(n log n), and h=O_ε(log P), in particular h/P→0 uniformly. Thus
+    F−s=(1+o(1)) k^h b P^{h+1},
+because (1+χ/(kP))^h=1+O(h/P) and bP−2sχ^h=bP(1+O(1/P)). The corridor implies k^h b≪P n^ε with absolute multiplicative constant eventually. The case k≥P/(4h) is impossible, as (P/(4h))^h≥P²/(16h²)≫P n^ε by the above exponential lower P and logarithmic upper h. Consequently b≥P/2, k^h≪n^ε, and h=O_ε(log n) since k≥2. Also hk≪P, so L>0 and k^hL≪n^ε. 
+
+The exact polynomial identity remains
+    F=(kP+χ)^h (L P²+2s h χ^{h−1}kP−2sχ^h)+s.
+Its degree d=h+2=O_ε(log n). Coefficient heights are polynomial in n with fixed exponent depending only ε: expand the binomial, use 2^h=O(n^ε), k^h, k^hL=O(n^ε), and k and h individually at most polynomial. Multiplication by fixed |c| gives an integral polynomial evaluating to n!. For each h the number of positive pairs (k,L) in dyad is O(Y^ε) uniformly because Σ_{k≥1}k^{−h}≤ζ(2). The total catalogue over h is O_ε(Y^ε log Y).
+
+## 2. Uniform growing-degree bad-prime Gram
+
+The bad-prime Gram proof [the sharp uniform fibre refinement](factorial-polynomial-fibre-uniform-moving-height.md) admits explicit degree dependence. Let integral polynomial P₀ degree d≥2, coefficient and multiplier D₀≠0 heights ≤H₀, U=1+log H₀, and suppose d⁴(U+log d)=o(Y). Then the number of indices n∈[Y,2Y] with P₀(x)=D₀ n! is O(d⁴(log Y)^2), absolute implied constant under the smallness condition.
+
+Indeed write P₀=a∏(T−α)^mα, primitive squarefree part S of degree r with leading coefficient b. Mahler measure M(S)≤M(P₀)≤√(d+1)H₀, and log b≤U+O(log d). The classical Mahler discriminant bound |disc S|≤r^r M(S)^{2r−2} gives log|disc S|=O(d(U+log d)), absolute. In the local label lemma the explicit C_l=v_l(a)+d(v_l(disc S)+d²v_l(b)) is valid unchanged, hence ΣC_l log l=O(d³(U+log d)). If there is only one distinct root then all good prime valuations divisible by d, impossible at some prime in (n/2,n] avoiding a,b,D₀ (weighted bad support O(U+log d)=o(Y), top-interval weighted mass ≫Y). Otherwise every m≤d−1.
+
+At block start M∈[Y,2Y], take w_l=(v_l(M!)−C_l)_+log l, sum W=log(M!)+O(d³(U+log d)). At2 w₂≫Y since d³(U+logd)=o(Y). For each block of length H=floor(cY/(d log Y)) (small absolute c), arch integer differences have
+    log|x_i−x_j|≤L₀=log((M+H)!)/d+O(U+log d).
+The arch bound follows by comparing integer polynomial leading term with all lower terms once |x|>2d H₀, with absolute constant. Then
+    W/d + w₂/[d(d−1)]−L₀
+      ≫ Y/d²−O(d²(U+logd))−(H/d)log(2Y)
+      ≫ Y/d²
+by the assumed d⁴ smallness and small c. Retain the largest 2-label class (lose ≤d), and weighted label Gram gives kW+k(k−1)L₀≥k²(W/d+w₂/[d(d−1)]), so k≪d²logY. Thus total in block ≪d³logY, and O(d logY) blocks cover, proving O(d⁴log²Y). All inequalities use absolute constants uniformly once Y large enough for the stated little-o; no uncontrolled degree-dependent constant.
+
+In the actual carry catalogue d=O(log Y), U=O(log Y), so d⁴(U+log d)=O(log^5Y)=o(Y); each polynomial fibre has O_ε(log^6Y) indices. Multiplication by the catalogue size yields the announced O(Y^ε log^7Y). This concerns actual two-sided congruent bank configurations, simultaneous all depths; no inference of absent unrestricted single owners. Moving arbitrary residues other than ±1 are not included in the growing-h claim.
