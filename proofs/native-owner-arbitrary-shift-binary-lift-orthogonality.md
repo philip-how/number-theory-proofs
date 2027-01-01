@@ -79,3 +79,6 @@ Since \(\delta<\kappa/4\), \(K\to\infty\) and \(K=o(n)\), using \(T=2n\ge p^\kap
 This proves (3) without assuming that the optimal edit script uses a common global shift.
 
 These actual-owner restrictions concern fixed \(h,\kappa\). They do not force rarity of an owner with arbitrary binary quotient profile, and the Bourgain–Chang power saving assumes \(T\ge p^\kappa\); neither covers subpower-order high-height contacts nor rules out isolated native depth two at polynomial height. The essential new ingredient is that all depth coordinates have distinct intrinsic p-adic frequency valuations, giving independence under arbitrary relative shifts rather than only single-coordinate distributions.
+
+
+**Stronger elementary edit bound.** The [actual-depth denominator-separation theorem](actual-owner-depth-quotient-elementary-global-edit-gap.md) improves the edit-distance conclusion to ≫n/log p at fixed depth, uniformly over rotations and complements, without a native-order hypothesis; it extends to every fixed nonzero signed shift. The distributional joint-language and Hamming conclusions here continue to require the stated order hypothesis.
