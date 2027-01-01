@@ -1,5 +1,7 @@
 # Actual dyadic power menus: near-quadratic squarefree-kernel collision bound
 
+This is a regulator lower bound for an actual moving-menu collision. For fixed finite shift menus, the [earlier normalized-field separation](prime-power-base-cross-shift-normalized-field-separation.md) is stronger; the growing menu is the extension here.
+
 1 January 2027. Extends the [fixed-shift ideal-collision argument](fixed-shift-squarefree-kernel-collision-linear-regulator.md) to all actual integer-labeled shifts 3^u with u possibly of linear size. It is a restriction on small cofactors, not a bound against generic isolated square prime owners.
 
 Fix a small constant κ>0, say κ=1/10, and let 1≤U≤κX. Consider labels (n,u) with X<n≤2X, 1≤u≤U, and their actual squarefree kernels
