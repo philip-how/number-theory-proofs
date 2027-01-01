@@ -108,3 +108,22 @@ follows by splitting q≤n/k and q>n/k. For the former residual exponent≤k−1
 using the classical PNT uniform error θ(x)=x+O(x exp(−c₀ sqrt(log x))) over x≥n/k. Here H_(k−1) is the usual harmonic number, not the coefficient height H above. Then log B_k=(log(n!)−log R_k)/k=(1+o(1)) n log n/k uniformly in this range. For fixed H and t=1, any k≤κ log n/loglog n with fixed κ<1 satisfies (1) for a suitable fixed η>0, by dividing the inequality by log B_k. B_k→∞ and no factorial-remainder branch exists. Explicit (1) also allows moving large H and positive multiplier t, budgeted together with the actual residual R_k.
 
 This is an exact actual proper-divisor profile exclusion, not an assertion that arbitrary actual M has a short signed expansion in any of these radices. In particular unrestricted singleton square-free infinitude remains open.
+
+
+## Part IV. Variable margin and second-order maximal-power radix scale
+
+Its single-marker proof does not require fixed positive η: it suffices along a sequence B→∞ that
+    log B − log R − k log(2H) − log t → +∞,
+with the same actual N=n!+c, B^k|n!, R=n!/B^k, P(B)=tM, M|N, N/M>t|c|. Indeed H/B→0 since k≥1, R,t≥1, and the exact marker comparison |G(B)|/M=O_c(tR(2H)^k/(B−1)) tends to zero; coefficients <B and irreducibility/content arguments unchanged. Similarly the uniform two-marker bound in Part II can use (L−s)/2−h−log t→∞ provided k=1 second-selection still has s=o(L), as it does, and s≤L. No implicit fixed error constants depend on polynomial degree.
+
+For maximal B_k=∏q^floor(v_q(n!)/k), fixed H,t, the exact residual θ bound of Part III now reaches the critical scale including its second-order correction. For each fixed ε>0 set
+    k = floor(log n / (loglog n − logloglog n + γ + ε)),
+γ Euler's constant.
+Then k→∞, k≤O(logn/loglogn), and
+    log k = loglog n − logloglog n + o(1).
+The bound from Part III is
+    log R_k ≤ n H_(k−1)+o(n)
+            = n(loglog n−logloglog n+γ+o(1)).
+Since log B_k=(log(n!)−log R_k)/k, Stirling and log R_k=O(n loglogn) yield
+    log B_k ≥ n(loglog n−logloglog n+γ+ε)−o(n).
+Here replacing log(n!)/k by n log n/k costs O(n/k)=o(n), and log R_k/k=O(n loglogn/k)=o(n); the integer floor in k only increases n log n/k. Therefore log B_k−log R_k≥(ε−o(1))n. Fixed H,t contribute O(k)=o(n), so the variable-margin exclusion holds. More generally the same argument permits log(2H)·k+log t≤(ε−δ)n for any fixed 0<δ<ε. This is a sharpened exact parameter scope for the actual proper-divisor digit-gap profile only, not a fixed-shift squarefree infinitude theorem.
