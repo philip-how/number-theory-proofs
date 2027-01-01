@@ -1,6 +1,6 @@
 # Exact one-sided signed owner complexity by elementary prefix divisibility
 
-1 January 2027, 1 January 2027.
+1 January 2027, 1 January 2027. This simplifies and strengthens the one-sided estimate in the [effective carry-lattice proof](shifted-power-effective-one-sided-owner-signed-complexity.md), removing the polynomial factor in the signed digit count. It is a necessary pointwise restriction, not a general square-owner exclusion.
 
 **Theorem.** Fix integers base B≥2, depth e≥2, nonzero shift c. For positive integers P,T,n with P^e T=B^n+c, let u be the minimum signed B-power weight of P (least number of terms ±B^a, a≥0, repetitions permitted). Then
 
@@ -38,5 +38,5 @@ Iterating this recurrence gives log_B P≪_{B,e,c} e^k log(T+2)≤e^u log(T+2), 
 
 ## Relation to earlier work
 
-The older repository dyadic-factorial-square-cofactor-digit-bounds.md proves a one-sided cofactor low-bit gap when P is small and a joint two-sided signed bound. The preceding private 6827-byte incidence proof extends that joint bound to arbitrary depth and base with the improved (e+1)^D matrix constant. Its one-sided arbitrary T lemma is now superseded by this simpler prefix proof, which removes all polynomial factors in u. The older qualitative torus theorem for a fixed sparse owner imposes a subexponential owner conclusion even when T is exponential; the new effective theorem does not supersede that qualitative statement at unrestricted T. In particular none of these statements exclude a generic prime-square owner or prove fixed-shift squarefree infinitude.
+The older repository dyadic-factorial-square-cofactor-digit-bounds.md proves a one-sided cofactor low-bit gap when P is small and a joint two-sided signed bound. The preceding [incidence proof](shifted-power-effective-one-sided-owner-signed-complexity.md) extends that joint bound to arbitrary depth and base with the improved (e+1)^D matrix constant. Its one-sided arbitrary T lemma is now superseded by this simpler prefix proof, which removes all polynomial factors in u. The older qualitative torus theorem for a fixed sparse owner imposes a subexponential owner conclusion even when T is exponential; the new effective theorem does not supersede that qualitative statement at unrestricted T. In particular none of these statements exclude a generic prime-square owner or prove fixed-shift squarefree infinitude.
 
