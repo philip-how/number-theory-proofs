@@ -1,5 +1,5 @@
 # Exterior repeated-prime separation in short factorial windows
-1 January 2027. A large-prime tail transfer using the published Reuss determinant method and the September 2026 degree-four-to-eight power-free preprint. The result concerns a prime appearing in TWO distinct actual shifted factorial values, not exclusion of individual owners.
+1 January 2027. A large-prime tail transfer using the published Reuss determinant method and the September 2026 degree-four-to-eight power-free preprint. The result concerns a prime appearing in TWO distinct actual shifted factorial values, not exclusion of individual owners. The final theorem (Section 6) treats all fixed signed integer shifts, all fixed square-or-higher depths k, and all gaps h≤k+2, apart from the precise opposite-shift gap-four exception at depth two.
 
 ## 1. Fixed polynomial tail inputs
 
@@ -58,3 +58,40 @@ A separate top-height estimate applies uniformly to growing gaps. Fix k≥2, fix
 Their number (even counting pairs (n,p), and summed over all such h) is O(X^(ρ+1/k+o(1))). In fact F_h(n)=t p^k with 1≤|t|≤X^ρ. For each t the curve t y^k=F_h(x) is absolutely irreducible by Eisenstein in C[x][y] at any simple root of F_h. Its total degree is h. Since n≤2X and h≤H(X), all positive p in this equation lie in a square of side N≪(3X)^(h/k), uniformly in h,t; constants depending on c,d may be absorbed into a fixed multiplicative factor. J. Pila's explicit plane curve bound (*Density of integer points on plane algebraic curves*, 1996, https://people.maths.ox.ac.uk/pila/alcurves.pdf) is (3h)^(4h+8) N^(1/h) (log N)^(2h+3). Here N^(1/h)≪X^(1/k) and the logarithm of the remaining factor is O(h log h+h loglog X)=o(log X), uniformly by the hypothesis on H. Summing over t and h yields the bound. The resulting set is power-saving, hence also negligible for prime centers. For fixed c=d, the separability is automatic at every h, and more generally fixed c,d have it for all but finitely many h by the first paragraph.
 
 This last theorem only concerns square owners near the maximum possible polynomial-marker height at a short inter-row gap. It does not exclude lower-height repeats beyond the fixed degree threshold or arbitrary isolated owners.
+
+## 5. Even-gap rational critical classification
+
+Set h=2m, Z=(X+1)(X+2m), and
+R_m(Z)=∏_{j=0}^{m−1}(Z+a_j),  a_j=j(2m−1−j).
+Then P_h(X)=R_m(Z) by pairing factors. A rational-valued critical point is either the midpoint (Z′=0), whose critical value
+r_c=P_h(−(2m+1)/2)
+has reduced denominator 2^(2m) (all factors are odd halves), or lies in a reflected pair of critical points for which R_m′(Z)=0 and Z is rational.
+
+Indeed, if the noncentral critical point is rational it would contradict the critical-value and rational-root arguments above. Otherwise its conjugates are distinct critical points with the same rational value, at most two by the critical-value and rational-root arguments above, so the quadratic conjugate is its reflection X↦−(2m+1)−X. Their common quadratic expression Z is rational.
+
+Let a/b be a reduced rational root of R_m′, b>0. Then b|m, all denominators d_j=a+b a_j are nonzero (R_m roots simple), and Σ_{j=0}^{m−1}1/d_j=0. For a prime q|b put s=v_q(m). The polynomial power-sum argument of the critical-value and rational-root arguments above gives v_q(Σ a_j^l)≥s−1 for every l≥1, while
+Σ a_j=m(m−1)(2m−1)/3
+has exact valuation s if q≠3, or s−1 at q=3. Expanding reciprocal sum in Q_q, the leading m/a has valuation s. If q≠3 all corrections have valuation≥s+1; if q=3,v_3(b)≥2 the same holds. Thus b is either1 or3; in particular b odd.
+
+We next exclude every a even, b odd, by a direct 2-adic unique-largest-denominator lemma. Extend d_j to j=0,...,2m−1, where reflection j↔2m−1−j preserves d_j, with no fixed integer j. The polynomial d(j)=a+bj(2m−1−j) has all values even mod2 and derivative b(2m−1−2j) odd. Thus its two roots mod2 each lift uniquely through every modulus 2^v, giving exactly two distinct root classes mod2^v by Hensel or one-bit lifting.
+
+Let s=floor(log_2(2m))≥1 and U=2^s. The full interval [0,2m−1] has length 2m∈[U,2U), so each of these two root classes mod U occurs once or twice. The total count is even by reflection, hence 2 or4. If it is2, these hits form one reflected pair; every higher depth's hits are a reflection-stable subset of this pair, so the largest nonempty depth also consists of precisely the pair. If it is4, each root class occurs twice, at j and j+U; these represent the two possible lifts of that class mod2U, exactly one of which is a root by Hensel. Therefore the next layer has precisely2 hits, again one reflected pair, and higher layers give the same conclusion as before. Since none of the d_j is zero (would be a root of R_m), the maximal valuation layer is finite. Its full interval has exactly two reflected hits, hence its first half 0≤j<m has exactly one denominator of largest v_2. The corresponding reciprocal term is the unique term of smallest 2-adic valuation, so their sum cannot be zero. This excludes a even.
+
+If a odd and m odd, all d_j odd, so the sum of reciprocals is odd mod2 and also nonzero. Consequently a rational root of R_m′ requires m EVEN, a odd, b∈{1,3} (and 3|m in the latter case).
+
+**Classification (necessary, not asserting existence):**
+- h odd: no rational critical values.
+- h≡2 mod4: the only rational critical value is the central r_c of reduced denominator 2^h.
+- h≡0 mod4: rational critical values are either the central r_c, or from quadratic reflected pairs with r=R_m(a/b), m=h/2 even, a odd, b=1 or3. In the b=1 case r is integer; in b=3 case r has exact reduced denominator 3^m (monic integral R_m gives numerator ≡a^m mod3 and gcd(a,3)=1), necessarily 3|m. This is only a containment; it does not claim R_m′ has integer/third-denominator roots for m beyond the known m=2 example.
+
+## 6. Full signed-shift transfer without a separability hypothesis
+
+Fix ANY finite set S of signed nonzero integer shifts, k≥2 fixed, and gap 1≤h≤k+2. The marker F_h=cP_h−d from actual shared exterior p^k contacts has every repeated irreducible factor of degree≤2 and multiplicity exactly2 by the critical-value and rational-root arguments above (take rational r=d/c). Distinct factors have disjoint reductions outside finitely many fixed primes; their content primes are also eventually absent. A contact forces p^k|F_h(n), hence p^k|g(n) for a simple factor g, or p^ceil(k/2)|g(n) for a repeated factor.
+
+For k≥3 the repeated factors have effective depth≥2 and degree≤2: the linear tail is eventually empty, quadratic O(log X) by the already verified fixed Pell argument. Simple factors of degree≤h≤k+2 have the power-saving tails from Section 1 (Reuss, September 2026, Xiao, Siegel). Thus every such shared exterior contact is confined to O(X^(1−η)) centers for some fixed η>0, no separability or squarefree-shift restriction.
+
+For k=2,h≤4, odd markers (h1,3) separable; h2 has only critical r=−1/4, repeated linear factor 2X+3; h4 has critical r=9/16 (repeated central linear factor 2X+5) and r=−1 (exact square of a quadratic). Section 3 explicitly gives center/other values by centered polynomial. For either central repeated linear marker, if p² divides its repeated-factor contribution, then p|2n+h+1. Since p>n+h and 0<2n+h+1<2p, this forces p=2n+h+1, so n+h=p−1−n is the Wilson reflection of n. The actual ordinary factorial contacts n!≡−c and (p−1−n)!≡−d modp imply cd≡(−1)^{n+1} modp (Wilson reflection identity). For sufficiently large p this forces fixed cd=±1, hence c,d themselves ±1. But central critical r=d/c has denominator 2^h, impossible. Thus the repeated central linear contribution is entirely absent for actual exterior contacts of these fixed shifts; any other simple factor has the earlier tails.
+
+The only remaining exception is h=4,k=2,d=−c, exactly the gap-four opposite-shift quadratic-square marker. It disappears for k≥3 both by the general power-saving result and pointwise by the exact inequality in Section 3.
+
+Therefore for ANY finite signed nonzero integer shift menu, all fixed depths k≥2 and gaps h≤k+2, simultaneous exterior p^k contacts occur on O(X^(1−η)) centers, except the h4,k2 opposite-shift pair. Uniform finite menu and finite window give relative-density-one prime centers as well. This strictly strengthens the original squarefree-menu separation, not a generic singleton exclusion.
