@@ -1,5 +1,7 @@
 # Supported fixed shifts: linear regulator and quadratic squarefree-kernel barrier
 
+For prime-power bases this kernel cutoff is already contained in the stronger [earlier pointwise kernel theorem](shifted-powers-pointwise-square-kernel.md). The present proof is an alternative supported-shift argument valid for arbitrary fixed integer bases.
+
 1 January 2027. Addendum to the [general shifted-power kernel theorem](shifted-power-squarefree-kernel-regulator-barrier.md). When the fixed shift has no prime factor outside the base, the Pell norm element can be converted exactly to a unit; the refined coefficient term B' in a standard logarithmic-form bound then strengthens sqrt(n) regulator to linear n. For odd shifts of base 2 this specializes to c=±1, not +3.
 
 Fix a>=2 and nonzero fixed signed integer c with rad(|c|)|rad(a). For large n write a^n+c=k z², k squarefree positive. Put tau=n mod2, s=ceil(n/2), x=a^s, D=a^tau k, mu=-a^tau c. Then D is nonsquare for n sufficiently large as proved in the previous note, and the regulator R_D of Q(sqrt D) satisfies
