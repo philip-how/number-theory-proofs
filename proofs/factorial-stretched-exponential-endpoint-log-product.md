@@ -1,125 +1,143 @@
-# Actual factorial cofactor endpoint blocks at unrestricted owner/base heights: a two-log product threshold
+# Actual shifted-factorial exterior owners: unrestricted-base logarithmic screens and deep local endpoint blocks
 
-Unconditional direct exclusion in a genuine multiplicative cofactor representation, using the classical Bugeaud–Laurent theorem. This extends the published polynomial-base/exterior-height theorem in [the prior endpoint screen](actual-factorial-cofactor-endpoint-log-screen.md) to arbitrary moving bases and all exterior owner heights. The new fixed-bank bound depends on the PRODUCT of reduced-ratio and base logarithmic heights and reaches stretched-exponential p (not merely polynomial p). It does not assert that every actual cofactor has this representation.
+AI-assisted partial research, 1 January 2027. The results here concern genuine actual cofactors of n!+c, with fixed nonzero integer c, and extend the earlier polynomial-base endpoint logarithmic screens to unrestricted moving exterior owner and block-base heights. In particular they reach several stretched-exponential owner regimes on the indicated profiles. They do not say that arbitrary actual cofactors have these profiles or prove fixed-shift squarefree infinitude.
 
-## Statement
+## 1. Fixed-prime logarithmic input
 
-Fix a nonzero integer c and a constant M>0. Let n→∞, F=n!, N=F+c>0, and let p>n be an actual exterior prime with p²|N and actual Q=N/p²>0. Suppose
-    Q=U b^k+V,  U≥1, log U≤M n, b≥2, k≥0, |V|≤Q,
-with integer parameters, arbitrary moving b and p (no polynomial bound on either), and define
-    R=(c−p² V)/(p² U) ≠0,   A=1+log b,   D=1+h(R),
-where h(a/d)=log max(|a|,|d|) for a rational number in lowest terms. There exists κ=κ(c,M)>0 such that every such actual representation for all sufficiently large n satisfies
-    A D > κ n/(loglog n)^2.                              (1)
-No multiplicative independence, coprimality or sign assumption on V.
+For a nonzero rational number r=a/d in lowest terms write h(r)=log max(|a|,|d|). The primary input is Y. Bugeaud and M. Laurent, [Minoration effective de la distance p-adique entre puissances de nombres algébriques](https://irma.math.unistra.fr/~bugeaud/travaux/logpadicdef.pdf), J. Number Theory 61 (1996), 311–342, Corollary 1 (fourth PDF page). For multiplicatively independent positive rational ℓ-units α,β, positive integer exponents e,f, and real H1≥max(h(α),log ℓ), H2≥max(h(β),log ℓ), its rational degree-one, residue-degree-one specialization is
+```
+ v_ℓ(α^e−β^f) ≤ [24ℓ/(log ℓ)^4] H1 H2
+               × max(log(e/H2+f/H1)+loglog ℓ+0.4, 10 log ℓ, 10)^2.
+```
+All valuations are normalized by v_ℓ(ℓ)=1. We use the refined exponent parameter as displayed, especially its inverse dependence on the assigned logarithmic heights.
 
-In particular for b=p, there is κ'>0 depending only on fixed c,M such that no actual representation exists if
-    (1+log p)[1+2log p+log(2+U+|V|)]
-           ≤ κ' n/(loglog n)^2.                          (2)
-For fixed leading/trailing coefficients U,V, and unrestricted moving exponent k, this excludes the actual owner cofactor shape Q=U p^k+V throughout n<p≤exp(κ'' sqrt(n)/loglog n). More generally U,V may grow with (2). This is a genuine superlinear/stretched-exponential height sector of the specified actual family.
+We also use the following elementary dependence reduction. If an integer b>1 and a positive rational R are multiplicatively dependent, they have the form b=a^u,R=a^w for integer a≥2,u≥1,w∈Z: take the primitive integer prime-exponent vector of b. If a is an ℓ-unit and a^j≠1, ordinary LTE gives
+```
+ v_ℓ(a^j−1) ≪ ℓ log a+log(2+|j|)/log ℓ+1.
+```
+For odd ℓ use the order of a modulo ℓ, at most ℓ−1, then LTE when it divides j (otherwise valuation zero). For ℓ=2 use the odd-base LTE formula; negative j has the same depth as |j|. Constants here are uniform in the varying local prime.
 
-## Named primary input
+## 2. Actual single exponential endpoint: the fixed-bank product bound
 
-Bugeaud–Laurent, Minoration effective de la distance p-adique entre puissances de nombres algébriques, J. Number Theory 61 (1996) 311–342, Corollary 1 (fourth PDF page), primary author PDF https://irma.math.unistra.fr/~bugeaud/travaux/logpadicdef.pdf .
-For multiplicatively independent positive rational ℓ-units α,β, positive integers e,f, assigned real heights H1≥max(h(α),log ℓ), H2≥max(h(β),log ℓ), the rational degree-one/residue-degree-one specialization is
-    v_ℓ(α^e−β^f)
-       ≤ [24ℓ/(log ℓ)^4] H1 H2
-         max(log(e/H2+f/H1)+loglog ℓ+0.4, 10 log ℓ,10)^2.
-This is the exact refined exponent parameter, not a weaker bound with log max(e,f)^2. The dependence on local ℓ is retained below for the all-small-prime bank companion. We use ordinary normalized v_ℓ(ℓ)=1.
+Fix M>0. Let F=n!, N=F+c>0, p>n an actual exterior prime with p²|N, and actual Q=N/p². Suppose
+```
+ Q=U b^k+V,   U≥1, log U≤M n, b≥2, k≥0, |V|≤Q,
+ R=(c−p² V)/(p² U),   A=1+log b,   D=1+h(R).
+```
+All parameters other than c,M may move, with no bound on p or b. There is κ=κ(c,M)>0 such that for all sufficiently large n,
+```
+ A D > κ n/(loglog n)^2.                                (1)
+```
 
-## Proof
+The exact identity is F/(p²U)=b^k−R, and R≠0 since p²>|c|. As b^k=(Q−V)/U≤2Q, we have k log b≤O(n log n), k≤O(n log n/A), allowing k=0.
 
-The defining actual identity is
-    F/(p² U)=b^k−R.                                      (3)
-R≠0 for n>|c|, since p² cannot divide fixed nonzero c. Also 0<b^k=(Q−V)/U≤2Q, hence
-    k log b≤log(2Q)≤O(n log n),  k≤O(n log n/A).           (4)
-Here A=1+log b≤constant·log b since b≥2. These bounds remain true if k=0. They use no p or b height cap.
+Choose a finite bank E of rational primes with Σ_(ℓ∈E)logℓ/(ℓ−1)>2M+2. Legendre gives v_ℓ(F)=n/(ℓ−1)+O_ℓ(log n), and p is coprime to every fixed ℓ∈E eventually. Some such ℓ must have v_ℓ(U)≤v_ℓ(F)/2 (otherwise log U>Mn), so
+```
+ T=v_ℓ(b^k−R)≥δ n                                      (2)
+```
+with fixed δ>0.
 
-Choose a finite bank E of rational primes depending only on M with Σ_(ℓ∈E) logℓ/(ℓ−1)>2M+2 (prime Mertens). For large n each ℓ∈E is <p and Legendre gives v_ℓ(F)=n/(ℓ−1)+O_ℓ(log n). If v_ℓ(U)>v_ℓ(F)/2 at every ℓ∈E then log U>Mn, contradiction. Thus for some ℓ in this fixed bank,
-    T=v_ℓ(b^k−R)=v_ℓ(F/(p²U))≥δ n                     (5)
-with δ>0 depending only on E (e.g. 1/(4 max_(ℓ∈E)(ℓ−1))).
+Assume a violation of (1). Then A,D=o(n) and |v_ℓ(R)|≤h(R)/logℓ=o(n). Consequently the valuations of b^k and R must coincide, g=k v_ℓ(b)=v_ℓ(R)≥0. Put b0=b/ℓ^v_ℓ(b), R0=R/ℓ^g. Both are units, b0 integer with log b0≤log b, h(R0)≤2h(R), and
+```
+ v_ℓ(b0^k−R0)=T−g≥(δ−o(1))n.
+```
+If k=0 or b0=1, the elementary rational-height bound for the nonzero difference 1−R0 contradicts this. Otherwise let β=|R0|. Squaring gives b0^(2k)−β² nonzero and of at least the displayed valuation: the possible exceptional R0=−b0^k has depth at most one, and R0=b0^k would contradict F>0.
 
-Assume a putative violation of (1) with κ a sufficiently small fixed positive constant. Then A,D≥1 and A D≤κ n/(loglog n)^2, so both log b and h(R) are o(n). In particular |v_ℓ(R)|≤h(R)/logℓ=o(n). If the valuations of b^k and R differed, their difference would have valuation at most that of R, contradicting (5). Hence they have the same nonnegative depth g=k v_ℓ(b)=v_ℓ(R)=o(n). Strip exactly:
-    b0=b/ℓ^v_ℓ(b),  R0=R/ℓ^g.
-They are rational ℓ-units, b0 a positive integer; log b0≤log b, h(R0)≤h(R)+g logℓ≤2h(R). Equation (3) gives
-    v_ℓ(b0^k−R0)=T−g≥(δ−o(1)) n.                       (6)
-The difference is nonzero since F>0. If k=0 or b0=1, then b0^k=1 and the elementary rational height bound v_ℓ(1−R0)≤(h(R0)+log2)/logℓ is o(n), contradiction. Thus k≥1,b0>1.
+If b0,β are dependent, the reduction in §1 gives exponent j=2(uk−w) with 0<|j|≤O(n log n), since k log b≤O(n log n), h(β)=o(n). At fixed ℓ the resulting bound O_ℓ(A+log n)=o(n) contradicts (2). In the independent case apply §1 with H1=C_E A,H2=C_E D, exponents 2k,2. Write t=A D and L=n log n. The refined parameter 2k/H2+2/H1≪L/t under the supposed violation. Thus the valuation is ≤C_E' t log²(C_E'' L/t), enlarging fixed constants harmlessly.
 
-Let β=|R0|>0. The difference b0^(2k)−β² is nonzero: equality with R0=b0^k gives F=0, and R0=−b0^k gives (6) of depth at most one. Also its valuation is at least that of (6), because the other factor b0^k+R0 is locally integral.
+For 1≤t≤κ n/(loglog n)^2 the function t log²(C_E'' L/t) is increasing when n large, since its derivative has sign log(C_E'' L/t)−2>0. At the upper endpoint its logarithmic factor is loglog n+2logloglog n+O_κ,E(1)=(1+o(1))loglog n. Hence the valuation is ≤(C_E'+o(1))κ n, contradicting (2) on choosing κ sufficiently small. This proves (1).
 
-If b0 and β are multiplicatively dependent, b0=a^u, β=a^w for integer a≥2, integers u≥1,w (possibly w=0, negative), by taking the primitive integer prime-exponent vector of b0 and using rational dependence. Then a is ℓ-unit, the nonzero exponent e=2(uk−w) has |e|≤O(n log n+h(R))=O(n log n) by (4) and |w|log a=h(β). Ordinary LTE at any fixed ℓ gives
-    v_ℓ(a^e−1)≪_ℓ log a+log(2+|e|)
-                ≪_ℓ A+log n=o(n),
-where negative e takes same valuation as |e|. For odd ℓ first use ord_ℓ(a)|ℓ−1, and for ℓ=2 standard odd-base LTE. The removed factor a^(2w) is a unit. Contradiction to (6).
+Since h(R)≤2log p+log(2+U+|V|)+O_c(1), for b=p a sufficiently small fixed κ' excludes the actual representation when
+```
+ (1+log p)[1+2log p+log(2+U+|V|)]
+          ≤κ' n/(loglog n)^2.
+```
+For fixed U,V this gives a genuine growing-exponent cofactor exclusion Q=U p^k+V throughout n<p≤exp(κ''sqrt(n)/loglog n), with κ''>0 fixed, not merely polynomial owner height.
 
-In the independent case use the named two-log theorem with α=b0, β=|R0|, exponents e=2k,f=2, assigned H1=C_E A, H2=C_E D for a fixed sufficiently large constant C_E (finite local bank). The input exponent parameter satisfies
-    e/H2+f/H1 ≪ n log n/(A D)+1/A
-                ≪ n log n/(A D)
-under the assumed violation, by (4). Thus writing t=A D and L=n log n, we obtain
-    v_ℓ(b0^(2k)−β²) ≤ C_E' t [log(C_E'' L/t)]²,         (7)
-enlarging fixed positive constants to absorb the other terms in the max (L/t→∞). Crucially the divisor k/height(β) and k upper bound by inverse log b together produce t, not separately log n in the exponent parameter.
+## 3. Unrestricted leading height: growing bank and simultaneous trailing-block mass
 
-For 1≤t≤t*=κ n/(loglog n)^2, the function t log²(C_E'' L/t) is increasing for large n (derivative log²−2log>0 throughout the indicated range). At t*, log(C_E'' L/t*)=loglog n+2logloglog n+O_κ,E(1)=(1+o(1))loglog n. The right side of (7) is consequently ≤(C_E'+o(1)) κ n. Choose fixed κ sufficiently small relative to δ; this contradicts (6). All constants are independent of moving U,b,p,k,V. This proves (1).
+Keep the representation of §2 but remove the bound on log U. Retain A,D,t=A D, and suppose along a sequence t≤n^(β+o(1)) for fixed 0≤β<1. For every fixed 0<θ<(1−β)/2, uniformly at all primes ℓ≤n^θ,
+```
+ v_ℓ(U) ≥(1−o(1)) n/ℓ,
+ v_ℓ(p² V−c) ≥(1−o(1)) n/ℓ.                            (3)
+```
+Consequently
+```
+ liminf log U/log F ≥(1−β)/2,
+ liminf log|p² V−c|/log F ≥(1−β)/2.                      (4)
+```
+Moreover v_ℓ(V)=v_ℓ(c) throughout the bank for large n (p is an ℓ-unit); V=0 is impossible. If log p=o(log F), then liminf log|V|/log F≥(1−β)/2 as well. In that sub-factorial owner-height regime the actual gap in any ordinary nonoverlapping representation 0≤V<b^k satisfies
+```
+ limsup (k log b−log max(1,V))/log F ≤β.
+```
+This extends the older polynomial-base statement to product-height exponents; for example log b≤n^α,h(R)≤n^γ with fixed α+γ<1 satisfy the hypothesis (β=α+γ).
 
-Finally h(R)≤log max(|c|+p²|V|,p² U)≤2log p+log(2+U+|V|)+O_c(1). Reducing the uniform constant gives (2). For fixed U,V, the left side of (2) is O_c,U,V((log p)^2), giving the stated near-power cofactor height cap for all positive integer k, including growing k. The fixed-leading/log U budget is automatic then.
+For completeness a uniform bound at all ℓ≤n is
+```
+ T_ℓ=v_ℓ(F/(p²U)) ≤ D/logℓ + C ℓ t (log n)^4.           (5)
+```
+If T_ℓ≤h(R)/logℓ this is immediate. Otherwise strip the common depth g as in §2, which now satisfies g≤h(R)/logℓ (still exact even for a moving ℓ). If the post-strip value is 1−R0 or the opposite-sign exceptional case, use the elementary bound as above. The dependent case is ≤O(ℓ A+log n), since k log b≤O(n log n) and h(R0)≤2h(R)≤2n eventually. In the independent case assign H1=O(A+logℓ),H2=O(D+logℓ), both at least the necessary logarithmic heights. Then H1H2≪t(log n)^2 and the refined parameter max has size O(log n), as ℓ≤n,k≤O(n log n). The ℓ-dependent coefficient in §1 is at most Cℓ. This proves (5), including the stripped depth.
 
-## Scope
+For ℓ≤n^θ the second term of (5) divided by n/ℓ is O(n^(2θ+β−1+o(1))(log n)^4)=o(1); the first term is also o(n/ℓ). Legendre and p>n give v_ℓ(U)=v_ℓ(F)−T_ℓ≥(1−o)n/ℓ. As p²V−c=−p²UR and |v_ℓ(R)|≤h(R)/logℓ=o(n/ℓ), the second line of (3) follows. For fixed c this depth exceeds v_ℓ(c), yielding v_ℓ(V)=v_ℓ(c) by the exact relation. Weighted Mertens, Σ_(ℓ≤n^θ)logℓ/ℓ=(θ+o(1))log n, gives (4) by letting the fixed θ approach (1−β)/2. With log p=o(log F), height inequality |p²V−c|≤p²|V|+|c| transfers the mass to |V|. In the ordinary gap case Q≥U b^k, so k log b−log V≤log(F+|c|)−log U−log V, proving its bound.
 
-This is an actual owner equality, not a moving synthetic source or local model. It leaves arbitrary actual Q untouched: there is no proved guarantee of one-base multiplicative representation with low product A D. The height cap is a useful new superlinear sector even when exponent k grows on order sqrt(n) log n loglog n (near its upper owner-height endpoint). It complements but does not replace effective abc's different very-high-owner suppression, and no fixed-shift squarefree-infinitude theorem follows.
+A finer usable local form of (5) is
+```
+ T_ℓ ≪ D/logℓ+ℓ t(1+W/logℓ)^2,
+ W=max(1,log(C n log n/t)).
+```
+Indeed H1H2≪t(logℓ)^2 for ℓ≥2, and the max in §1 is O(W+logℓ) by the refined k upper bound, yielding the displayed cancellation of logℓ factors. The direct-height/dependent bounds are contained: tW²≫log n since t≤n eventually. Thus any Z→∞, Z≤n with (Z²t/n)(1+W/log Z)^2→0 gives the uniform lower valuations (3) for every ℓ≤Z and log U,log|p²V−c|≥(1−o)n log Z. The monotonicity of x²(1+W/log x)^2 for x≥3 and bounded ℓ=2 comparison give uniformity; the condition also implies Z=o(sqrt n). No such Z is asserted for every near-critical t.
 
+## 4. Exact rational anchor and deep interior-prime perturbations
 
-## Growing fixed-prime-depth bank
+Now allow an actual h-depth exterior divisor p^h|N, h≥2, Q=N/p^h. Suppose
+```
+ Q=B0+W0,     B0,W0 integers, q fixed prime,
+ T=min(v_q(F),v_q(B0)),
+```
+with v_q(0)=∞. The discarded block B0 may be enormous and have arbitrary sign. Actual identity
+```
+ p^h W0−c=F−p^h B0 ≠0
+```
+has q-depth at least T. Nonzero follows p^h>|c|. It requires no Archimedean control of B0.
 
-Companion to the preceding theorem. Same actual fixed signed c≠0, F=n!, N=F+c>0, exterior p>n, Q=N/p², representation Q=U b^k+V with U≥1,b≥2,k≥0, |V|≤Q, and R=(c−p²V)/(p²U)≠0. NO bound on U,p,b. Put A=1+log b, D=1+h(R), t=A D. This is a genuine all-height extension of the polynomial-base growing-bank result in the published endpoint-log-screen note (§7). No arbitrary cofactor representation is assumed or inferred.
+Suppose W0=P(p) with P∈Z[T] (here T is a polynomial variable), arbitrary moving degree and coefficients, and G(X)=X^h P(X)−c has an exact integer root a, G=(X−a)^m H(X) with H(a)≠0,m≥1. If p≡a modq and H(a) is a q-unit, then H(p) is a unit and m v_q(p−a)=v_q(G(p))≥T; hence |p−a|≥q^(T/m). If s=v_q(H(a))>0 and v_q(p−a)>s, same argument gives |p−a|≥q^((T−s)/m). Since a^h P(a)=c, |a| is bounded by fixed |c|. In particular q=2 is automatic for odd a and odd exterior p. At h even, P(±1)=c and P'(±1) odd gives a simple unit root and p≥2^T−1.
 
-## Theorem
+A broad concrete family is any odd fixed nonzero c, even h≥2, any positive odd U, k≥0, and actual
+```
+ Q=B0+U p^k+(c+U),    v₂(B0)≥2.
+```
+Put e=k+h. If e even, the owner polynomial G(p)=U p^e+(c+U)p^h−c≡2U≡2 mod4, contradicting F−p^h B0≡0 mod4. If e odd, G(−1)=0 and G'(−1)=Ue−h(c+U) odd. Thus p+1≥2^min(v₂(F),v₂(B0)). For v₂(B0)≥δ n, fixed 0<δ≤1, all sufficiently large actual p≤exp((δ log2−ε)n) are excluded for every fixed ε>0, independently of the moving coefficients U, degrees k,h, or the size of B0. In particular when B0=0, c=U=1,h=2, the actual cofactor p^k+2 is excluded throughout the entire subexponential p range.
 
-Suppose along a sequence of actual representations t≤n^(β+o(1)) for some fixed 0≤β<1. For every fixed 0<θ<(1−β)/2, uniformly at all rational primes ℓ≤n^θ,
-    v_ℓ(U) ≥ (1−o(1)) n/ℓ,
-    v_ℓ(p² V−c) ≥ (1−o(1)) n/ℓ.                        (1)
-Hence
-    liminf log U / log F ≥ (1−β)/2,
-    liminf log|p² V−c| / log F ≥ (1−β)/2.                (2)
-For c=±1, V must be coprime to all primes in the bank; for general fixed c, its v_ℓ(V) equals v_ℓ(c) in this entire bank for sufficiently large n (p>n). V=0 is impossible on these sequences. If log p=o(logF), then liminf log|V|/logF≥(1−β)/2 as well. Under the same sub-factorial height hypothesis log p=o(logF), for nonoverlapping ordinary endpoint blocks 0≤V<b^k, the empty gap satisfies
-    limsup (k log b−log max(1,V))/log F ≤ β.             (3)
-In particular any absolute small trailing block |V|=exp(o(logF)) is excluded with log p=o(logF) in the indicated log-height product regime, even if U is allowed arbitrary factorial-sized height.
+For an additional exact plus-anchor condition with h=2, c odd, U positive fixed odd, V=c−U, B0=0, write e=k+2. Odd e gives root +1 and simple odd derivative, forcing p−1≥2^v₂(F). Even e=2m instead gives
+```
+ F=(p²−1)(U S_m(p²)+V), S_m(w)=1+w+...+w^(m−1).
+```
+At each ℓ|p²−1, LTE (including ℓ=2 as p²≡1 mod8) gives v_ℓ(S_m(p²))=v_ℓ(m). If V≠0 and v_ℓ(U)+v_ℓ(m)≠v_ℓ(V), then v_ℓ(F)=v_ℓ(p²−1)+min of these two valuations. Both ℓ=2 and ℓ=3 divide p²−1 for exterior p. Thus any subexponential-p actual exception with fixed U,V≠0, even e, must have v₂(U)+v₂(m)=v₂(V) and v₃(U)+v₃(m)=v₃(V) simultaneously. Otherwise one factor p±1 is exponential from the full fixed-prime depth (at ℓ=2 the other factor has depth exactly1). For V=0 with fixed U, LTE gives v_ℓ(F)=v_ℓ(p²−1)+v_ℓ(U)+v_ℓ(m), where v_ℓ(m)=O(log n) by e log p=O(n log n), so subexponential p is excluded here too.
 
-The product hypothesis allows log b≤n^α, h(R)≤n^γ whenever α,γ≥0 and α+γ<1 (take β=α+γ). For b=p this reaches stretched-exponential exterior heights; no polynomial bound on p or b is used.
+## 5. Deep local unit exponential block, including almost-exponential owner screens
 
-## Uniform local bound and proof
+Suppose in the deep-block identity §4 that W0=V b^k, V nonzero signed integer, b≥2,k≥0 and q∤b V c. Let R=c/(p^h V), A=1+log b, D=1+h(R), t=A D. The exact nonzero b^k−R is of q-depth at least T. The same sign/independence argument of §2, now without stripping (both q-units), gives
+```
+ T ≪_q t [1+log(2+k/D)]².                               (6)
+```
+This bound does not require any Archimedean bound on B0,k. For k=0 the rational-height bound suffices; if R=−b^k the depth is at most one. In the dependent case exponent magnitude ≤O(kA+D), so LTE gives O_q(A+log(2+kA+D)), contained in (6) because A,D≥1 and log(k+1)≤log D+log(2+k/D). In the independent case use exponents 2k,2, heights O_q(A),O_q(D); the refined exponent parameter is O_q(1+k/D).
 
-As in the fixed-bank theorem, exact
-    F/(p²U)=b^k−R,  k log b≤log(2Q)≤O(n log n).
-Write T_ℓ=v_ℓ(F/(p²U))=v_ℓ(b^k−R), allowing negative values. We claim for every prime ℓ≤n,
-    T_ℓ ≤ D/logℓ + C ℓ t (log n)^4                    (4)
-with absolute/fixed-c constants independent of ℓ,U,b,p and k, along a sequence t≤n^(β+o(1)) (therefore t≤n, h(R),log b≤n eventually).
+If |B0|≤C0 Q with fixed C0≥1, then |V|b^k≤(1+C0)Q, so k≤O(n log n/A). Hence if T≥δ n, fixed δ>0, the monotonic product argument of §2 gives
+```
+ (1+log b)(1+h(c/(p^h V))) ≫_(q,c,C0,δ) n/(loglog n)^2.
+```
+This applies e.g. to a genuine actual sum Q=U a^j+V b^k with two huge exponential blocks of positive magnitudes, q|a,q∤U,b,V,c, and j v_q(a)≥δ n, irrespective of a's moving base height. One block vanishes to high q-depth; the other is a unit exponential.
 
-If T_ℓ≤h(R)/logℓ the claim is immediate. Otherwise equal valuations are forced, g=v_ℓ(b^k)=v_ℓ(R)≥0, g≤h(R)/logℓ. Put b0=b/ℓ^v_ℓ(b) and R0=R/ℓ^g, both ℓ-units, h(R0)≤2h(R), log b0≤log b. Then v_ℓ(b0^k−R0)=T_ℓ−g. If k=0 or b0=1, directly use v_ℓ(1−R0)≤(h(R0)+log2)/logℓ. If R0=−b0^k, the post-strip valuation is at most one; if R0=b0^k, original nonzero F rules out. Otherwise squaring gives nonzero b0^(2k)−|R0|² with valuation at least T_ℓ−g.
+If b=p^s for integer s≥1, absorb p^h into exponent m=h+sk. Then q-unit exponential V p^m−c has reduced ratio c/V, rather than c/(p^h V), and m log p≤O(n log n) under the same Archimedean bound. For T≥δ n this yields
+```
+ (1+log p)(1+h(c/V)) ≫ n/(loglog n)^2.
+```
+In particular fixed V,c exclude p≤exp(κ n/(loglog n)^2), with sufficiently small fixed κ. If q=2 and c/V=±1, elementary LTE is stronger: for c/V=1, odd m gives v₂(p^m−1)=v₂(p−1), and even m gives max(v₂(p−1),v₂(p+1))+v₂(m); for c/V=−1, odd m gives v₂(p+1) and even m only depth one. Thus for T>1,
+```
+ p+1≥2^(T−v₂(m)).
+```
+As m=O(nlogn) under the Archimedean bound, T≥δ n implies log p≥(δ log2−o(1))n. This covers any actual cofactor Q=B0+V p^k with c/V=±1, v₂(B0)≥δ n, and |B0|≤C0 Q, even if B0 has arbitrary factorial-sized magnitude. Without the Archimedean bound the exact lower T−v₂(m) remains valid, but m could be enormous and must not be dropped.
 
-For multiplicative dependence, write b0=a^u, |R0|=a^w as before, integer a≥2 ℓ-unit and nonzero e=2(uk−w). Uniform |e|≤O(n log n) since |w|log a=h(|R0|)≤2h(R)≤2n. For odd ℓ first use order d≤ℓ−1 of a modulo ℓ; if d∤e valuation zero, otherwise LTE
-    v_ℓ(a^e−1) ≤ d log a/logℓ + log|e|/logℓ
-                   ≪ ℓ A+log n .
-For ℓ=2 use the ordinary odd-unit LTE bound O(log a+log|e|), same upper. This fits (4), as does the direct-height exceptional case.
+## 6. Exact scope
 
-For independence use exactly the primary Bugeaud–Laurent Cor1 rational specialization cited and verified in fixed-bank7163b. Assign H1=O(A+logℓ), H2=O(D+logℓ), both at least their required heights and logℓ. Then H1H2≪t(1+logℓ)^2≪t(log n)^2. The refined exponent b'=2k/H2+2/H1≤O(nlog n) and the other max terms are O(log n) uniformly ℓ≤n (heights≥logℓ≥log2). The coefficient 24ℓ/(logℓ)^4≤Cℓ. Thus
-    v_ℓ(b0^(2k)−|R0|²) ≪ ℓ t (log n)^4.
-Adding g≤D/logℓ proves (4), including all sign and dependence cases. No multiplicative independence of the original bases is needed.
-
-Compare with n/ℓ uniformly for ℓ≤n^θ. The ratio of the second term in (4) to n/ℓ is ≤C n^(2θ+β−1+o(1)) (log n)^4=o(1) since 2θ+β<1. The first term is smaller because θ+β<1. Hence T_ℓ=o(n/ℓ), uniformly. As p exterior, v_ℓ(U)=v_ℓ(F)−T_ℓ and v_ℓ(F)≥floor(n/ℓ)=(1−o)n/ℓ uniformly. This proves the first line of (1). For the other,
-    p²V−c=−p² U R,
-and |v_ℓ(R)|≤h(R)/logℓ=o(n/ℓ), giving the second line of (1). Since p is ℓ-unit and v_ℓ(p² V−c)>v_ℓ(c) uniformly for large n (n/ℓ grows), it follows v_ℓ(V)=v_ℓ(c) for every ℓ in the bank. Nonzero c precludes V=0 by (1) alone at ℓ=2 for large n.
-
-Summing v_ℓ(U) logℓ and v_ℓ(p²V−c) logℓ over the bank, Mertens weighted prime sum Σ_(ℓ≤n^θ)logℓ/ℓ=(θ+o(1))log n gives lower log masses (θ−o(1)) n log n. Since log F∼n log n, let θ→(1−β)/2 as a fixed parameter to get (2). If log p=o(logF), height inequality |p²V−c|≤p²|V|+|c| implies the same mass fraction for |V|. In the ordinary nonoverlapping case, Q≥U b^k and Q≤F+|c|, so
-    k log b−log V ≤ log(F+|c|)−log U−log V.
-Combining with (2) gives (3) in the sub-factorial-owner-height regime log p=o(log F). More generally without that regime the same bound contains +2 limsup log p/log F, so no unconditional (3) is claimed for p comparable to sqrt F; the theorem's digit-gap interpretation assumes sub-factorial p.
-
-## Exact optional finer bank at subpower product ratios
-
-Using the actual Bugeaud–Laurent coefficient rather than discarding all logℓ factors gives a sharper explicit local comparison. For t≤n, define W=max(1,log(C n log n/t)) with a fixed sufficiently large C. Then
-    T_ℓ ≪ D/logℓ + ℓ t (1+W/logℓ)^2                   (5)
-for ℓ≤n. Indeed H1H2≪t(logℓ)^2 because logℓ≥log2, while exponent parameter 2k/H2+2/H1≪nlogn/t by k≤O(nlogn/A); the max in BL is O(W+logℓ), giving the displayed ℓ/(logℓ)^4 cancellation. Dependent LTE and direct-height bounds are contained in (5): ℓ A≤ℓ t; also log n≪t W² for 1≤t≤n, e.g. monotonicity of t log²(C nlogn/t) below n shows its minimum at t=1 is ≫log²n, and for varying ℓ the LTE term log(nlogn)/logℓ is ≤ ℓ t (1+W/logℓ)^2 using t W²≫log n and ℓ/logℓ≥1.
-
-Thus any Z→∞ with Z≤n and
-    (Z² t/n) (1+W/log Z)^2 →0
-gives the same pointwise valuations (1) uniformly for ℓ≤Z, and log U,log|p²V−c|≥(1−o(1)) n log Z. Indeed ℓ²(1+W/logℓ)^2 increases for ℓ≥3, and ℓ=2 is bounded by a fixed multiple of its value at any Z≥3. The displayed condition implies t Z/n=o(1), controlling D/logℓ, and also Z=o(sqrt n), so floor(n/ℓ) uniformly ∼n/ℓ. This finer bank is optional but reaches products near n/(loglog n)^2 where power-exponent statements alone lose information; it does not promise Z→∞ for every such near-critical product.
-
-All claims concern the actual cofactor equality with the low product-height representation. No unrestricted single p²-owner exclusion.
+These are restrictions on actual multiplicative cofactor representations and actual deep local profiles, not comparisons to moving synthetic shifts. Crucially none forces an arbitrary actual cofactor into these forms. For instance changing a signed polynomial P representing Q=P(p) by (X−p) times an integer polynomial preserves Q, but changes P(a) only by a multiple of a−p; if P(a)=c is imposed then its derivative parity at an odd anchor is fixed by (P(p)−P(a))/(p−a), not freely adjustable. Similarly a congruence to an owner-base power modulo a huge interior prime power may have only an enormous least exponent; unrestricted exponents/cancellation can evade the Archimedean bounds in §5. All singleton and fixed-shift squarefree-infinitude claims remain open.
