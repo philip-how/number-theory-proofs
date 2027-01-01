@@ -92,3 +92,17 @@ The same box pigeonhole as fixed-menu proof yields a nonzero lift vector of any 
 since δ<1/2. It is nontrivial by block independence and totally positive, and relative norm one by odd p. Contradiction. All norm projections between distinct quadratic character blocks and prime-to-p pullback to L(ζ_p) are unchanged; L/B multiquadratic power-of-two degree. Thus full independent Kummer rank m and all relative splitting from the preceding fixed theorem carry through.
 
 This is a direct growing ordinary S-class group lower at every actual exterior square contact. It does not force any class-number upper to fail over the cyclotomic base degree ∼p, and therefore does not exclude arbitrary isolated square factors.
+
+## All-depth ordinary Kummer class tower at every actual exterior factorial square contact
+
+This supplements the two preceding independently checked trace-menu rank proofs. For actual exterior p>n with exact h=v_p(F+s)≥2, retain their common totally real multiquadratic-over-cyclotomic-base field L and independent unit classes ε_i∈L^×/L^{×p}, i=1,...,m. Then for EVERY integer 1≤e≤h−1, the relative extension
+    L(ζ_{p^e}, ε_1^(1/p^e),...,ε_m^(1/p^e)) / L(ζ_{p^e})
+has group (Z/p^eZ)^m, is everywhere unramified, and splits at all places above p and all rational q≤n. The growing-menu m≍log n/loglog n applies simultaneously to every e, with no e-dependent restriction.
+
+Proof: exact trace identity at every p-place matches the root of unity of the fixed or moving order prime to p modulo p^h, by same Hensel argument (derivative unit). In the unramified local completions the principal-unit differences in 1+p^h are p^e-th powers by log-exp for e≤h−1. Thus all units local p^e-th powers at p. All q≤n still have residue ±1, a p^e-th power, and units give unramified Kummer extensions away from p as before.
+
+For global full degree, first mod-p independence persists over F_e=L(ζ_{p^e}): a nonzero combination modulo p gives an element u=∏ε_i^a_i not pth in L, so X^p−u irreducible by prime exponent binomial criterion (p odd). If its pth root belongs to F_e, the degree-p subfield L(u^(1/p)) of abelian F_e/L is Galois and therefore contains ζ_p. But [L(ζ_p):L] divides p−1 and exceeds1 as L totally real, impossible for a degree-p subfield. This proves persistence.
+
+If a coefficient vector yields ∏ε_i^a_i = w^(p^e) in F_e, mod-p independence first forces each a_i divisible by p. After writing a_i=p b_i, we have ∏ε_i^b_i=w^(p^(e−1)) times a pth root of unity, itself a p^(e−1)-th power since F_e contains μ_(p^e). Repeat with e reduced by1 to show every a_i divisible by p^e. Thus all m classes are independent with full orders p^e in F_e^×/F_e^{×p^e}, and Kummer pairing gives the exact group. Compatible root choices give a tower as e varies.
+
+This is a direct necessary ordinary S-class quotient of growing rank and full exponent p^(h−1), not a class number upper or squareowner exclusion.
