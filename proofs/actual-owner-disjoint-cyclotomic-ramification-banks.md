@@ -89,3 +89,17 @@ Their difference is strictly less than \(4/p<1\), so at least one is not an inte
 For \(g=3^a\) the value \(D_g(s)=2\) at \(s=-1\) and \(-2\) at \(s=1\); for \(g=2^a\) it is \(-1\) at either sign. Hence both \(P_j(s)\) in every pair are \(p\)-units. Section 1 gives at least one fresh prime with non-\(p\)-multiple exponent in each pair; all orders across the pairs are distinct. Take the least common multiple \(M\) of \(r\) and the indices of any finite selection of pairs. It is prime to \(p\), and no selected \(q\mid M\). Thus the one resolvent \(W_M\) acquires genuine tame ramification at all selected primes simultaneously.
 
 Neither multiplicity theorem bounds the number of original square contacts. In particular increasing \(M\) increases the height and potential conductor of the resolvent. The result identifies a stronger obstruction to treating the powered resolvent as an ordinary unramified class over the quadratic field; no singleton exclusion follows.
+
+## 5. Exact depth balance separately in every selected order
+
+Suppose the actual depth is \(h=v_p(F+s)\ge2\). For every index in Sections 2–4 with \(P_j(s)\ne0\) and a \(p\)-unit, \(D_p(s)=s\) (the trace of a primitive third or sixth root, with \(p\) prime to six). Thus \(Q_{j,p}(s)=1\) exactly, and the integral polynomial satisfies
+\[
+ Q_{j,p}(T)\equiv1\bmod p^h.
+\]
+All its rational prime factors have exact order \(jp\) as above, not merely the selected ones. Write \(Q=\prod_q q^{e_q}\) and \(\sigma_q\in\{1,-1\}\) for the unique sign with \(q\equiv\sigma_q\bmod jp\). Then \(u_q=(\sigma_q q-1)/p\) is an integer divisible by \(j\). From the reduction modulo \(p\), \(\prod_q\sigma_q^{e_q}=1\), and from the reduction modulo \(p^2\),
+\[
+ \sum_q e_q u_q\equiv0\bmod p.
+\]
+If exactly one \(q\) has \(e_q\not\equiv0\bmod p\), that prime therefore satisfies \(q\equiv\pm1\bmod jp^2\) and \(q\ge jp^2-1\). Otherwise there are at least two distinct non-\(p\)-multiple ramification primes of this one order. More generally, if all but one exponent are divisible by \(p^{h-1}\), the exceptional exponent prime to \(p\) forces \(q\equiv\pm1\bmod jp^h\) by the odd-prime lifting-the-exponent lemma. The balances hold separately for the disjoint exact orders, so this is stronger than a single congruence on the total ramification bank.
+
+These are constraints on the actual new factors, not a proof that the original contact cannot exist.
