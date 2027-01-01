@@ -29,3 +29,17 @@ For a fixed finite menu, perform the same truncation for each member separately 
 ## Homogeneous inherited factors
 
 For fixed even a and a^n±1, the companion unconditional inherited decomposition writes the entire inherited factor profile in terms of the tame contact predicate and v_p(n) at each p. Its controlling index factor J(n)=gcd(n,a^{2n}−1) has the large-prime support estimate O(Y^{-1/2}) uniformly empirical and Haar, from the underlying rank-one tail (the exact upper uniform count has no +1 rounding because the relevant index periods are literal divisibility). Restrict p≤Y and cap v_p(n) at K_p. The event of cap exceedance has probability ≤p^{-K_p}≤Y^{-A} by exact multiple counts. The joint both-sign and all-depth inherited profile is determined by n mod lcm_{p≤Y}(d_p,p^{K_p}); as above log modulus O_A(Y), choose Y≈ε_A log X. The same coupling and finite-residue estimate gives the stated TV rate, with no dependence on unbounded native baseline depths. This concerns the inherited factors only, not the full native squarepart.
+
+## Limiting full-depth size tail on exponent-sharing support
+
+The TV conclusion concerns the entire distribution, not only truncated index factors J_c. It also gives a useful bound for actual full-depth supported factors, whose values need not divide the exponent. For the Haar profile of the single shift, and for each member of the finite shared-shift menu (simultaneously, by a fixed-size union bound),
+    μ{ max_{e≥2} U_e>Z } ≪ (1+log_3 Z)/log Z ,
+and for the empirical profile,
+    μ_X{ max_{e≥2} U_e>Z } ≪ (1+log_3 Z)/log Z + (log X)^{−ρ}.
+These bounds do not claim a uniform Kim-scale tail for the full U_e. As before all factors are supported on actual exponent-sharing squareowners.
+
+Indeed U_e≤U_2 for all e≥2. At odd p∤a let W=v_p(a^U+c) in Haar, and I the indicator of a supported squareowner. Its baseline contribution to E[I W log p] is bounded by w_p log p·P(I=1)≤C/p, since w_p log p≤d_p log a and P(I=1)≤1/(p d_p). In the menu, replace d_p in that probability by D_p, the lcm of all tame base orders, since the simultaneous squareowner phases and p|U form a single class modulo pD_p, and d_{i,p}≤D_p for each member. For the extra depth,
+    E[I (W−w_p)_+] ≤ Σ_{j≥1} P(I=1,W≥w_p+j) ≤ Σ_{j≥1}1/(d_p p^j).
+In the joint menu the denominator may again use D_p p^j, by taking the lcm of the actual localized depth phase and the other tame contacts. Thus summed extra expected log mass over all supporting p is finite: the rank-sensitive dyadic prime inventory gives Σ_{p∼R}1/(pD_p)≪R^{-ρ}, so inserting log p preserves convergence. The fixed p=2 contributes finite expected depth by exact growing order. The truncated expectation therefore satisfies E log U_{2,≤Y} ≪1+Σ_{p≤Y}1/p ≪1+loglog Y by the elementary prime harmonic bound.
+
+The large-support-prime event p>Y has Haar probability ≪Y^{-ρ}; on its complement the full U_2 equals its ≤Y part. Markov applied to log U_{2,≤Y} bounds the remaining probability by O((1+loglog Y)/log Z). Choose Y=(log Z)^{2/ρ} for large Z. Then Y^{-ρ}=(log Z)^{-2} and loglog Y=log_3 Z+O_ρ(1), proving the Haar size tail. The empirical probability differs by at most the quantified TV distance already proved, giving the second assertion. Neither estimate asserts size control on the complete non-index-supported native squarepart.
