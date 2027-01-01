@@ -72,3 +72,26 @@ Consequently
  \sum_{q\mid N} e_q u_q\equiv0\pmod p.
 \]
 The non-power conclusion guarantees at least one \(e_q\not\equiv0\bmod p\). Thus either at least two distinct genuinely tame ramification primes have \(e_q\not\equiv0\bmod p\), or the unique such prime satisfies \(q\equiv\pm1\bmod p^2\). In the latter case \(q\ge2p^2-1\): \(p^2\pm1\) are even and \(q\) is an odd prime. Equivalently, the fresh ramification cannot consist of a single nonzero valuation at a prime of exactly tame residue-order congruence height one. More generally if \(R_p(T)\equiv\pm1\bmod p^j\) at actual depth \(j\ge2\), and all the other exponents are divisible by \(p^{j-1}\), the same argument using LTE on \(1+p u_q\) shows that the unique remaining exponent prime to \(p\) requires \(q\equiv\pm1\bmod p^j\), hence \(q\ge2p^j-1\). This is a balance of the actual integer factorization, not a bound excluding the original owner.
+
+
+## Both signs at every height: use the opposite cyclotomic trace for the positive shift
+
+There is a simple way around the one-sided \(R_p(2)=p\) obstruction in Section 3. For \(s=+1\), keep the same positive unit \(\epsilon\) and \(T=\mu F+2\), but use
+\[
+ S_p(T)=(-1)^k R_p(-T)=\epsilon^{-k}\Phi_{2p}(\epsilon)>1,\qquad k=(p-1)/2.
+\]
+The identity follows by replacing \(\epsilon\) with \(-\epsilon\) in the symmetric sum and using \(\Phi_p(-Z)=\Phi_{2p}(Z)\) for odd \(p\). This polynomial is positive for \(T>2\), and its positive \(p\)-th root is less than \(\sqrt T\) for all sufficiently large \(T\): indeed \(S_p(T)\le R_p(T)\), whose root has the bound already proved. Crucially \(T\equiv2\bmod F\), so
+\[
+ S_p(T)\equiv(-1)^k R_p(-2)=1\pmod F.
+\]
+Since \(F\) is \(n\)-smooth and \(p>n\), its \(p\)-th power map on units is bijective. If \(S_p(T)=y^p\) with positive integer \(y\), we would have \(y\equiv1\bmod F\), contradicting \(1<y<\sqrt T<F-1\). This holds at every height, even without the square contact.
+
+At the actual square contact \(T\equiv b=2-\mu\bmod p^2\), \(S_p(T)\equiv(-1)^k R_p(-b)=\pm1\bmod p^2\). Hence \(S_p(T)\) is a \(p\)-unit and there is a rational prime \(q\ne p\) with exponent in it not divisible by \(p\). Every such \(q\) is exterior (since \(S_p(T)\equiv1\bmod F\), with all sufficiently small support primes dividing \(F\); in the factorial case \(n\) sufficiently large ensures every prime \(\le n\) divides \(F=n!/|c|\)). At every place above \(q\), \(\epsilon\) has exact order \(2p\) as the root of \(\Phi_{2p}\), since \(q\ne2,p\); thus \(q\equiv\pm1\bmod p\). It cannot divide the original or companion bank, where the trace reductions \(b\) and \(-2\) impose order at most six and two respectively. As before, the valuation of \(\Phi_{2p}(\epsilon)\) at a place above \(q\) is the rational valuation of \(S_p(T)\) multiplied by a ramification index at most two, still nonzero modulo \(p\).
+
+For the descent test let \(r\in\{3,4,6\}\) be the root order matching \(b\), and now set \(\eta=\epsilon^{2r}\). Under the actual square contact this is congruent to one modulo \(p^2\) at every \(p\)-place. Modulo the fresh \(q\)-place it has exact order \(p\). Its cyclotomic factor \(\Phi_p(\eta)\) retains the offending valuation from \(\Phi_{2p}(\epsilon)\): the identity
+\[
+ \frac{(\epsilon^p)^{2r}-1}{\epsilon^p+1}
+\]
+evaluates modulo that place to \(-2r\) (put \(\epsilon^p=-1\)), a unit as \(q>n\); the denominators \(\eta-1,\epsilon+1\) are units by the exact residue orders. Thus \(v_Q(\Phi_p(\eta))=v_Q(\Phi_{2p}(\epsilon))\) for every such place \(Q\). In the normalized twisted resolvent formed from \(\eta\), exactly one numerator vanishes at any place above \(q\); its non-p-multiple valuation again forces tame ramification. The fresh-prime depth balance also applies to \(S_p(T)\), because all its prime factors are \(\pm1\bmod p\) and its actual value is \(\pm1\bmod p^2\) (or modulo the full actual depth).
+
+Consequently **every actual exterior factorial square contact of either sign, with no owner-height restriction, forces a fresh non-p-multiple tame ramification prime in a suitable correct-character twisted cyclotomic resolvent**: use the ordinary trace \(\Phi_p\) in the negative shift and the opposite trace \(\Phi_{2p}\) followed by the even power \(\epsilon^{2r}\) in the positive shift. This removes the high-height condition from the method barrier, not from an original-owner exclusion theorem. The resulting ramification obstructs ordinary descent to the small quadratic field; it does not contradict the existence of the original square owner.
