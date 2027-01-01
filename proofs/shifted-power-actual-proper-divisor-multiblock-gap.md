@@ -62,3 +62,27 @@ Interpretation and scope.
 - Growing dense blocks: log₂ a and log₂|d| may both be ≤m^β with fixed β<1, and d can be negative. Then actual m=O_C(n^(1/(2−β))) in this profile. Hence actual cofactors with two short dense binary blocks and a long central zero-gap (d>0), or complemented long one-gap (d<0), are excluded well into the high near-root range. Equivalently when m≥16 log₂H, at least one of the two block logarithmic heights or the fixed C height must exceed m²/(8n). This is a digit-gap constraint; neither block is required sparse inside itself.
 - The prior shifted-dyadic-actual-near-square-cofactor-pell theorem screens cofactors near t² with small offset on t≥2^(δ n) windows; the present argument does not use Pell or assume the leading exponent parity, and covers the distinct logM=o(n), logM≫sqrt n range. The existing dyadic sparse-factor torus theorem addresses fixed Laurent representations and fixed linear gap below square-root p; the present elementary marker bound is explicit in the growing coefficient heights and works for arbitrary actual binary blocks. Neither prior is being strengthened for general cofactors. No claim that every cofactor has this gap, so the unrestricted high singleton branch remains open.
 
+
+
+## Part III. Reducible binomial markers: uniform square-root gap on selected slices
+
+### 1. Degree-uniform elementary square-value gap
+
+Fix R≥1. There is a constant K_R such that if G∈Z[T] is a monic nonconstant squarefree polynomial of even degree 2l and all its complex roots have magnitude ≤R, then G(B) is not an integer square for any positive integer B≥exp(K_R l). All constants independent of the polynomial.
+
+Proof: G(T)=T^(2l)∏_{i=1}^{2l}(1−α_i/T). Near z=0 take analytic S(z)=∏(1−α_i z)^(1/2) with S(0)=1. Its square is an integral polynomial with constant 1. Write S(z)=∑ s_j z^j. Each s_j has denominator dividing 4^j: expand via ∑ binom(1/2,h)(S²−1)^h, using denominators of binom(1/2,h) dividing 4^h (for h≥1, binom(1/2,h)=(-1)^(h-1) Catalan_(h−1)/2^(2h−1)). On |z|=1/(2R) we have |S(z)|≤(3/2)^l, so Cauchy's coefficient bound gives |s_j|≤(2R)^j (3/2)^l uniformly.
+
+Let Q(T)=∑_{j=0}^l s_j T^(l−j) be the polynomial part of the real positive square root at infinity and D=4^l. Thus DQ integral and coefficient magnitudes of Q ≤(3R)^l. Since G monic squarefree nonconstant, A=G−Q² is not zero, and deg A≤l−1 from matching the Laurent square-root terms through the constant. The nonzero integer polynomial D² A has coefficient magnitude ≤exp(O_R(l)): G coefficients ≤(1+R)^(2l); Q² coefficients ≤(l+1)(3R)^(2l). By the elementary Cauchy root bound it has no root B≥exp(K_1 l) with K_1 large depending only on R. At such B, Q(B)≥B^l/2 since lower coefficients are exponentially bounded in l. Hence G(B)>0 (also from roots), and
+    0<|sqrt(G(B))−Q(B)|=|A(B)|/(sqrt(G(B))+Q(B))
+       ≤ exp(O_R(l))/B.
+For a larger K_R this is <1/D. If sqrt(G(B)) were integer, Q(B)∈D^-1 Z implies Q(B) integer; their nonzero difference of magnitude <1 then impossible. This proves the uniform statement. If G has odd degree e and B is itself a square U², apply the theorem to monic squarefree G(T²) of degree 2e (roots nonzero to retain squarefreeness, radii ≤max(1,sqrtR)); thus absence of square values for B≥exp(O_R(e)). The same substitution works for any degree when all roots nonzero.
+
+### 2. Actual r=0 factorial-radix-style dyadic subcase
+
+Let b≥2, C fixed nonzero integer, gcd(b,C)=1, B=b^m, and n=k m, k≥1. Suppose actual
+    b^n+C = p² F(B),
+with integer p≥2 and arbitrary moving nonconstant F∈Z[T] positive leading coefficient, satisfying the prior multiblock small-marker regime (with H=max(2,|C|,||F||∞) and (k+2)log_b(2H)≤m/4 sufficient). No irreducibility assumption on T^k+C. The same pseudoremainder argument (r=0, first marker) gives F|T^k+C over Q. Write F=a F_0, with F_0 primitive and a its positive content. Since T^k+C is monic primitive, Gauss implies F_0 monic, G=(T^k+C)/F_0 monic integral. If deg G=0, then G=1, impossible as a p²=G(B). Otherwise G is squarefree (the binomial is) with all roots nonzero of magnitude |C|^(1/k)≤max(1,|C|). The exact identity is
+    G(B)=a p².
+When a is a perfect square (including a=1, monic F) and either deg G is even or B is a square, this is impossible for m≥K_{b,C} k, by the degree-uniform gap in §1 with degree≤k. Thus for m large and k=o(m), no actual squareowner cofactor can have this r=0 multiblock profile under the prior small-marker bound, square content, and the parity or square-radix condition. This covers the perfect-power C exceptions in those subcases without requiring any irreducibility of the marker. It even permits quotient degree growing with k. No assertion for nonsquare content a, odd quotient degree with B nonsquare, or r>0 reducible marker.
+
+The square-content condition is essential to this particular rational Laurent argument: general a introduces a square root of a moving non-square integer as coefficient, and the denominator-grid argument breaks. The original irreducible marker proof of course needs neither square content nor this parity restriction. These are explicit partial structured actual restrictions, no general high-tail or #1102 closure.
