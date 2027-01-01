@@ -62,3 +62,17 @@ In particular every actual private p with t≤X/W² has n'>1 automatically and a
 Proof: if a t≤X/W, for each t≤X choose a≤X/(Wt), g|t, b|t, e≤e0. Then r−1=g d_0 with d_0 | b(K a+1). Number of possible r for each tuple bounded by τ(b)τ(K a+1). Uniformly K a+1 ≤1+(X/W)(1+X)^e/b≤X^(e0+1+o(1)), so maximal divisor bound gives τ(K a+1)≤exp(((e0+1)log2+o(1))L/log L). Number of (t,a,g,b) with this weight τ(b) is bounded by
  (X/W) Σ_(t≤X) τ(t)(Σ_(b|t)τ(b))/t ≪ (X/W)(log X)^6,
 since the multiplicative weight has local prime value 2*(1+2)=6 and polynomial growth on prime powers. Summing e finite, number of possible exceptional rows ≤ X(log X)^6 exp(−(δ+o(1))L/log L)=o(X/log X), no restriction on how close t is to X. As usual no assertion for a t above the bound or p beyond quadratic. No squarefree-infinitude claim.
+
+## Growing offset banks in the actual private reciprocal winding screen
+
+Companion to the adjacent reciprocal near-quadratic theorem. This is a uniform joint-phase result on the same original actual prime rows, not a squarefree theorem.
+
+Let prime r∈[X,2X], actual private p^j0|A^r−T, d=ord_p(A)=r f with f=ord_p(T), p=1+r t, f|t, h=t/f, true p^j0 order D=p^e r f, 0≤e≤e0 fixed. Let 0<ε<1, t≤X^(1−ε), and let offsets 1≤j≤J≤ X/2. For n_j=r−j, actual A^n_j=T/A^j modp^j0. Set g_j=gcd(n_j,D)=gcd(r−j,f)|t (since n_j<r<p), n'_j=n_j/g_j>1 for large X. Define positive modular inverse m_j of n'_j modulo D/g_j and k_j=(n'_j m_j−1)/(D/g_j)>0, reduced winding a_j/b_j=k_j/(h g_j). Then b_j|t and exactly
+          r−j | t b_j (K_j a_j+1),   K_j=j t(1+j t)^e/b_j.
+This follows from n'_j|a_j p^e(p−1)+b_j and p≡1+j t modulo n'_j. K_j positive integral, polynomial height uniformly for j≤X/2.
+
+Fix δ>0. For each fixed offset j in that menu and arbitrary U_t=X/[t (log X)^(7+δ)], the previous divisor-Shiu count immediately applies uniformly (K_j≤X^(2e0+2), U_t≥X^(ε/2)). Consequently the number of exceptional pairs (r,j) for which there exists ANY actual such owner with a_j t≤X/(log X)^(7+δ) is O(J X/(log X)^(1+δ)). Counting prime rows and Markov, on all but O(X/(log X)^(1+δ/2)) prime rows, at most O(J/(log X)^(δ/2)) offsets admit ANY such owner. In particular the same density-one original r simultaneously has the full numerator bound for all actual private owners at a proportion 1−o(1) of its prescribed offsets (if J small the integer count even vanishes). This holds up to J=X/2; no assumption on which actual p occurs or actual m_j primality.
+
+For stronger simultaneous all-offset band choose J≤X^σ with fixed σ<ε, and U_t=X/[J t (log X)^(7+δ)]. Then U_t≥X^((ε−σ)/2) for large X, so Shiu uniform with margin depending ε−σ. Sum t,b,a,e and now all J cancels denominator factor J exactly. Exceptional prime rows O(X/(log X)^(1+δ)), so on density-one original r EVERY offset 1≤j≤J and EVERY actual private contact with t≤X^(1−ε), true e≤e0 satisfy a_j t > X/[J(log X)^(7+δ)] and winding a_j/b_j > X/[J t²(log X)^(7+δ)].
+
+The divisor weight remains Σ_(b|t)τ(tb); the previous uniform Shiu progressions proof and log^5 harmonic inventory apply verbatim for polynomial K_j. No independently generated target-contact assumptions: offsets are deliberately moving targets derived from a single original actual p^j0|A^r−T. High winding at most offsets is an actual joint-phase restriction, not proof that all phases are large or that the original p cannot occur. This is a direct uniform corollary of the single-offset theorem.
