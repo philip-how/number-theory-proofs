@@ -57,3 +57,18 @@ This reproduces the earlier fixed-coefficient Gram argument but quantifies all b
 ## Immediate union application
 
 Let a family of at most O(X^η (log X)^A) fixed-degree integral polynomials/multipliers at scale X have heights ≤X^C, where η<1 fixed. Then the number of physical rows satisfying any one of their factorial evaluation equations is O(X^η(log X)^(A+4))=o(X), uniformly, simply by summing (1). The family may be defined by genuine owner arithmetic at each dyad; no independence among equations, stationarity, or prime distribution assumed. This yields density-zero actual high-owner opposite carry exceptions even when pointwise exclusion via uniform Chebotarev is not available; the specific catalogues are in the companion notes.
+
+
+## Sharp refinement: use the bad prime 2 itself
+
+This strengthening of the theorem above uses the **existing local label lemma at the bad prime 2 itself**, not a moving least good prime. Retain the exact earlier notation: fixed degree d≥2, P∈Z[T] of degree d, fixed integer D₀≠0 for each fibre; coefficients and |D₀|≤H₀, U=1+log H₀. Its root label estimate, valid in an algebraic closure of Q_l at every prime l with positive weight, assigns each integer x with P(x)=D₀ n! to a root of multiplicity m≤d, and v_l(x−α)≥(v_l(M!)−C_l)_+/m for n≥M, with Σ C_l log l=O_d(U). This follows from the local denominator and separation bounds on the primitive squarefree part in Section 1, not a good-prime restriction.
+
+Assume U=o(X); in fact U≤δ_d X for sufficiently small fixed positive δ_d works. If P has only one distinct root of multiplicity d, the impossibility for large X follows as before: the good primes in (n/2,n] have logmass ≫X by PNT, whereas bad primes (leading coefficient and D₀) have logmass O_d(U); choose δ_d small. At such a good prime v_l(P(x)) must be divisible by d but v_l(D₀n!)=1.
+
+Otherwise every root multiplicity ≤d−1. On a block M≤n≤M+H within [X,2X], set weights w_l=(v_l(M!)−C_l)_+ log l, W=Σw_l=log(M!)+O_d(U). At l=2, w₂≥v₂(M!)log2−O_d(U)≫X uniformly. Retain the largest 2-root label class (at most d labels); for its k distinct integer solutions x_i the pairwise normalized nonarchimedean overlap weighted by w_l is bounded below by the same Gram argument as before, namely the sum over all ordered i,j is ≥k²(W/d+w₂/[d(d−1)]). This follows from ∑ m_j=d at every l and weighted Cauchy, while at2 every retained label is common of multiplicity ≤d−1. Diagonal terms at most W, off-diagonal terms at most log|x_i−x_j|≤log((M+H)!)/d+O_d(U) by the local valuation bound and arch root magnitude bound. Distinct n give distinct x by factorial monotonicity, and we may choose one x per n.
+
+Choose H=floor(c_d X/log X), with c_d>0 small fixed, and δ_d (if using linear U) sufficiently small depending on d to ensure 
+log((M+H)!)/d+O_d(U) ≤ W/d+(1/2)w₂/[d(d−1)].
+Indeed factorial log increment ≤H log(2X+O(H))=O(c_d X), and w₂≫X. Hence upper vs lower Gram estimates give k≤O_d(W/w₂)=O_d(log X). Restore at most factor d for retained class, and cover dyad by O_d(log X) blocks. Therefore the entire fibre contains O_d(log²X) distinct factorial indices, uniformly over all integral polynomial coefficients and D₀ with U≤δ_d X.
+
+This strengthens earlier O(U²log²X) to O(log²X) and extends permissible height from log H₀=o(√X) to log H₀=o(X), indeed a sufficiently small linear constant times X. All prior polynomial-height carry catalogues improve by log²: ordinary h=1 O(X^εlog³X), h≥2 O(X^εlog²X), moving odd residues likewise. No direct isolated owner absence.
