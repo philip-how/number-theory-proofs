@@ -1,6 +1,6 @@
 # Power-saving common-divisor bound on an exponent rectangle (arbitrary fixed rank)
 
-1 January 2027. This note strengthens [the earlier logarithmic rectangle bound](arbitrary-exponent-rectangle-shared-gcd.md) by combining an elementary determinant gap with the block form of the Pfaffian counting theorem. It does not resolve the squarefree-infinitude question in Erdős #1102. Fixed s≥2. Let a_1,...,a_s>1 be multiplicatively independent integers, and u_i,b_i nonzero fixed integers. For every ε>0 there exists κ=κ(s,ε)>0 such that for all large X one can delete O(X^ε) coordinate values from each [X,2X]∩Z and then, simultaneously for every remaining tuple,
+1 January 2027. This note strengthens [the earlier logarithmic rectangle bound](arbitrary-exponent-rectangle-shared-gcd.md) by combining an elementary determinant gap with the block form of the Pfaffian counting theorem. It does not resolve the squarefree-infinitude question in Erdős #1102. Fixed s≥2. Let a_1,...,a_s>1 be multiplicatively independent integers, and u_i,b_i nonzero fixed integers. For every ε>0 there exists κ=κ(s,ε)>0 such that for all large X one can delete O(X^ε) coordinate values from each [1,X]∩Z and then, simultaneously for every remaining tuple,
 \[
  \log \gcd_i |u_i a_i^{n_i}-b_i| \ll X^{1-\kappa}.
 \]
@@ -19,6 +19,8 @@ Write F as ∑_{j∈J} c_j exp(ℓ_j(x)), where ℓ_j(x)=∑_i j_i x_i log a_i, 
 For a pair with constant difference, any two integer points n,n' on U satisfy ∏_i a_i^{(j_i−k_i)(n_i−n'_i)}=1. Multiplicative independence forces n_i=n_i' for every supported index. Choose one nonzero index j_i−k_i. If U contains an integer point, that coordinate is fixed at one integer value; otherwise U need not be counted. Multiplying the polynomial numbers of blocks and cells proves the fibre lemma.
 
 ## 2. One exceptional subspace per small exponent cell by an elementary determinant
+
+First consider the comparable dyadic box; §4 extends this to the full rectangle.
 
 Use the earlier proof's setup with C=∑log a_i. Let 0<τ<1, m=ceil((16C/τ)^{1/(s−1)})+1, R=(m+1)^s−1, so Rτ≥16mC. Consider tuples n_i∈[X,2X] and log G≥τX with G=gcd_i |u_i a_i^{n_i}−b_i|. Set v_j=∏(u_i a_i^{n_i}/b_i)^{j_i}, y_j=(v_j−1)/G, nonzero multiindices j∈{0,...,m}^s; set y_0=0. The integer vector with coordinates (∏ b_i^{j_i}) y_j is primitive since its unit-index coordinates have gcd one. Thus for the finite set S of infinity and all prime divisors of ∏a_i u_i b_i, y is S-integral and ∏_{q∈S finite} ||y||_q is between 1 and exp(O(m)). The lower bound follows from primitivity at each prime and |∏ b_i^{j_i}|_q≤1. The upper bound follows from integrality after multiplication by those denominators. Let H(y)=∏_v||y||_v. It equals the product over S. At q|a_i the q-valuation of G is bounded uniformly for large n_i, since v_q(u_i a_i^{n_i}−b_i)=v_q(b_i) eventually.
 
@@ -46,7 +48,7 @@ The row weights do not depend on the column, so the exponent sum is exact. Subst
 \]
 Here M≤Rτ/8 and δmC=τ/16; so the main term is ≤−(13/16)RτX. If Xτ≫m+log R, with a sufficiently large fixed implied constant, the log bound is negative. On the other hand nonzero Δ is rational and S-integral, so at places outside S its absolute value is at most 1; the product formula implies ∏_{v∈S}|Δ|_v≥1. Contradiction. All exceptional columns in each cell therefore span a single proper rational subspace. A nonzero rational linear form on that subspace gives a nonzero polynomial relation in a_i^{n_i}, of individual degree ≤m, by multiplying through by G. Nonzero nonconstant-index coefficients cannot cancel since monomials distinct.
 
-## 3. Power saving
+## 3. Power saving in the dyadic box
 
 Apply the lemma of §1 to the polynomial for each cell, with 2X in the height parameter. The total count of excluded coordinate values is
 \[
@@ -55,5 +57,9 @@ Apply the lemma of §1 to the polynomial for each cell, with 2X in the height pa
 Choose τ=X^{−κ}; then m=O(X^{κ/(s−1)}), and this count is O(X^{ε}) for sufficiently small κ>0: it suffices that κ[s^2+C_s]/(s−1)<ε, and κ< (s−1)/s for the determinant size threshold Xτ≫m. For sufficiently large X all relevant thresholds hold uniformly. Collect coordinate hyperplanes separately as E_i(X); the remaining full product obeys the stated bound. Each prime exponent set also retains relative density one for ε<1.
 
 For shifted powers take u_i=1 and b_i=−c_i. The result bounds the full common gcd and hence all repeated prime powers shared across independent bases, with arbitrary comparable exponents from the remaining separate density-one sets. This does not bound a prime that appears on just one sequence. In particular it does not close the isolated square-divisor owner obstruction in #1102.
+
+## 4. Full rectangle, without comparability
+
+For n_i∈[1,X], an exceptional common divisor log G≥τX forces n_i log a_i≥τX−O(1), so uniformly n_i≥τX/(2C) for sufficiently large X. Restrict the exponent-ratio cells to [τ/(2C),1]^s; lower endpoints are at least τ/(2C) and M≤mC. The absolute row-weight determinant did not require a positive constant lower bound on each nonzero weight or a lower bound for log H. Its only needed estimates are top-monomial dominance, which is uniform as every n_i tends to infinity, the bounded finite valuations of G at the base primes (again n_i→∞), and the cell upper bound on the real height. All hold on this restricted box because Xτ≫m+log R. The identical determinant computation gives one proper subspace per cell. There are no more cells than before, and the polynomial fibre lemma applies as stated. Thus the same choice of κ proves the theorem for the whole independent rectangle [1,X]^s.
 
 AI-assisted proof note; the arithmetic determinant, Pfaffian block invocation and polynomial fibre argument were separately checked internally. Further external review is welcome. No priority claim or assertion of publication-level novelty.
