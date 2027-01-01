@@ -6,7 +6,7 @@ Fix multiplicatively independent positive integers \(a_1,\ldots,a_s>1\), \(s\ge2
 \[
        1+\sum_i\log(2|U_iB_i|)\le B_* .
 \]
-Exclude zero shifted integer values from the gcd under discussion. Then there exist sets \(E_i(X)\subset[1,X]\cap\mathbb Z\), each of size \(o(X)\) and with \(o(X/\log X)\) prime members, such that simultaneously for ALL allowed tuples with \(n_i\notin E_i(X)\) for every \(i\),
+Exclude every tuple for which any shifted integer value vanishes. Then there exist sets \(E_i(X)\subset[1,X]\cap\mathbb Z\), each of size \(o(X)\) and with \(o(X/\log X)\) prime members, such that simultaneously for ALL allowed tuples with \(n_i\notin E_i(X)\) for every \(i\),
 \[
  \boxed{\quad
  \log\gcd_i |U_i a_i^{n_i}-B_i|
