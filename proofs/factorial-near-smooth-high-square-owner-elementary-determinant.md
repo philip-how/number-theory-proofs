@@ -7,7 +7,7 @@ AI-assisted partial theorem, 1 January 2027. This extends the [elementary determ
 Fix nonzero integer c, γ,δ≥0, and for integer n∈(R,2R] consider true prime p with p²|n!+c, p−1=tV where U=rad(V)≤R^γ, log t≤R^δ (δ=0 permits any fixed polynomial t≤R^β; γ=0 permits any fixed finite bound on U).
 
 (a) Fix k≥0 with ω(U)≤k, 0<ρ<1/2 and 2ρ+δ<1, and impose log p≥R^(1−ρ). The number of distinct n is at most
-   R^(γ+ρ(k+5)+max(1/2,ρ+δ)+o(1)).
+   R^(γ+ρ(k+4)+max(1/2,ρ+δ)+o(1)).
 This is density zero when that exponent is strictly less than 1.
 
 (b) With NO cardinality bound on ω(U), fix K_0≥0 and impose log p≥R/(log R)^K_0 (constant multiples of this threshold allowed). Then
@@ -35,28 +35,26 @@ The archimedean unnormalized product is ≤2^D A^(J+1) Y^(J(J+1))/p^D; the finit
       ≤ x−(J+1)y+o(x).
 Here J² logt=o(x) in (a) by 2ρ+δ<1, and in (b) by δ<1. Since Jy≥4x and H=x+Jy−y+O(1), the unnormalized bound is ≤−H/4 for all large R; indeed x−(J+1)y+H/4 ≤(5/4)x−(3J/4+5/4)y≤−(7/4)x. Therefore the normalized upper exponent array has sum ≤−D−1/4. All individual upper exponents can be chosen nonpositive.
 
-## 2. Short log-height bands, coarse factorial grid, support-only Y grid
+## 2. Short log-height bands, coupled lower factorial grid, support-only Y grid
 
-Partition H∈[c1 RlogR,c2 RlogR] into O(D) multiplicative bands with H_hi/H_lo≤1+ε/(C D), fixed small ε>0 and large C. Also partition n∈(R,2R] into O(J) coarse intervals of length ≤ε R/(CJ) (round to integers), choosing n0=floor lower endpoint. This length tends to infinity in all our J ranges; at interval endpoints always choose n0≤n and n0≥R−1. At every q≤2R use finite X lower normalized valuation
-    u_q^- = v_q(n0!) log q/H_hi .
-It is ≤v_q(n!)log q/H. At other q use 0 (all factorial factors ≤2R). The TOTAL omitted log valuation ratio is exactly
+Partition H∈[c1 RlogR,c2 RlogR] into O(D) multiplicative bands with H_hi/H_lo≤1+ε/(C D), fixed small ε>0 and large C. Let k_U=ω(U), v=y/H. Since u=x/H satisfies u+(J−1)v=1+O_c(1/H) and w=logp/H=v+O(1/H), and 0≤v≤4/J, grid only v using mesh τ=ε/[C(k_U+1)J²], rounding to adjacent v_lo,v_hi. Use u_hi=1−(J−1)v_lo+τ, u_lo=max(0,1−(J−1)v_hi−τ), and w_lo=max(0,v_lo−τ), where u_lo≤u≤u_hi. Use u_hi and w_lo in arch upper exponents min(0,i u_hi+j v_hi−w_lo−1+τ). These dominate original arch exponents for large R since τ≫1/H (k_U=O(logR), J² logR=o(RlogR) in (a) or polylog in (b)). The total arch loss is O(J²τ)=O(ε/C). At q|U round v_q(V)logq/H down with the same mesh; at other q retain 0. The sum of unrounded V parameters is ≤v≤4/J, so nonnegative integer grid indices have sum O((k_U+1)J/ε). Stars and bars gives (C'J)^{k_U} possibilities for k_U≥1, and 1 for k_U=0. Total finite Y exponent increase O(k_U J²τ)=O(ε/C). There are O((k_U+1)J) arch v-grid values.
+
+For each occupied H-band and v-grid interval, H_lo u_lo≤x≤H_hi u_hi. Choose n0=max integer 0≤m≤floor(2R) with log(m!)≤H_lo u_lo, with 0!=1. This gives n0≤n for every candidate (n≫1), and H_lo u_lo−log(n0!)=O(logR) by maximality, including zero difference if n0=floor(2R) in an occupied band. Use finite X lower normalized valuation u_q^-=v_q(n0!)logq/H_hi for q≤2R, zero elsewhere. The sum of omissions is
     x/H−log(n0!)/H_hi
-    ≤ (x−log(n0!))/H + x(1/H−1/H_hi)
-    ≤ O(ε/(C J))+O(ε/(C D)).
-Indeed log ratio of factorials ≤(n−n0)log(2R) and H≫RlogR. Multiplying by J for the one-row difference array gives O(ε/C). This single lower factorial controls every finite X valuation; there is no separate parameter per factorial prime and no need to estimate their number.
+      ≤ u_hi−(H_lo/H_hi)u_lo+O(logR/H_hi)
+      = O(Jτ+ε/(C D))+O(logR/H).
+Multiplication by J for finite X entries costs O(ε/C)+o(1) since J logR/H=o(1). Thus the entire factorial valuation profile is controlled by the SAME H-band and v-grid; no independent coarse n-grid or per-prime parameter is needed.
 
-Let k_U=ω(U), v=y/H. Since u=x/H satisfies u+(J−1)v=1+O_c(1/H) and w=logp/H=v+O(1/H), and 0≤v≤4/J, grid only v using mesh τ=ε/[C(k_U+1)J²], rounding to adjacent v_lo,v_hi. Use u_hi=1−(J−1)v_lo+τ and w_lo=max(0,v_lo−τ) in arch upper exponents min(0,i u_hi+j v_hi−w_lo−1+τ). These dominate original arch exponents for large R since τ≫1/H (k_U=O(logR), J² logR=o(RlogR) in (a) or polylog in (b)). The total arch loss is O(J²τ)=O(ε/C). At q|U round v_q(V)logq/H down with the same mesh; at other q retain 0. The sum of unrounded V parameters is ≤v≤4/J, so nonnegative integer grid indices have sum O((k_U+1)J/ε). Stars and bars gives (C'J)^{k_U} possibilities for k_U≥1, and 1 for k_U=0. Total finite Y exponent increase O(k_U J²τ)=O(ε/C). There are O((k_U+1)J) arch v-grid values.
-
-Choose ε and C such that total increase from the finite X, arch and support grids is at most 1/8. The resulting normalized exponent array d_{iv} consists of fixed nonpositive reals (arch capped at zero and finite entries ≤0), sum ≤−D−1/8, and bounds all vectors in that fixed grid, n-coarse interval, and H-band. Relax entries to sum exactly −D−1/8 if desired (not necessary). In particular this works for zero form evaluations as well.
+Choose ε and C such that total increase from the finite X, arch and support grids is at most 1/8. The resulting normalized exponent array d_{iv} consists of fixed nonpositive reals (arch capped at zero and finite entries ≤0), sum ≤−D−1/8, and bounds all vectors in that fixed grid and H-band. Relax entries to sum exactly −D−1/8 if desired (not necessary). In particular this works for zero form evaluations as well.
 
 ## 3. Elementary determinant produces one rational proper subspace
 
-Suppose D independent candidate integer vectors from one grid, n-coarse interval and band. Their determinant Δ is a nonzero integer. At every selected place apply its fixed linear form system to the columns; determinant ±1 preserves |Δ|_v. At infinity, each product term in the expansion is ≤exp(Σ_l H_l+H_min Σ_i d_{i,∞}); there are D! terms. At any finite selected q, ultrametric inequality bounds determinant by exp(H_min Σ_i d_{iq}), because finite sup norms are 1. Thus
+Suppose D independent candidate integer vectors from one grid and band. Their determinant Δ is a nonzero integer. At every selected place apply its fixed linear form system to the columns; determinant ±1 preserves |Δ|_v. At infinity, each product term in the expansion is ≤exp(Σ_l H_l+H_min Σ_i d_{i,∞}); there are D! terms. At any finite selected q, ultrametric inequality bounds determinant by exp(H_min Σ_i d_{iq}), because finite sup norms are 1. Thus
     ∏_{v∈S}|Δ|_v ≤ D! exp(D H_max−(D+1/8)H_min) <1
 for the sufficiently short H-band ratio above (choose C,ε so D(H_max/H_min−1)≤1/16). Here log D!=O(J logJ)=o(RlogR) and H_min≫RlogR. But product over S of a nonzero integer determinant is ≥1 by the rational product formula, since omitted prime valuations ≤1. Contradiction.
 
-Consequently all candidate vectors in this fixed grid/band/coarse interval span one proper rational subspace. Counting O(J) H-bands, O(J) coarse n-intervals, O((k_U+1)J) arch v patterns and (C'J)^{k_U} support grids gives at most
-    O((k_U+1) J³)(C'J)^{k_U}
+Consequently all candidate vectors in this fixed grid/band span one proper rational subspace. Counting O(J) H-bands, O((k_U+1)J) arch v patterns and (C'J)^{k_U} support grids gives at most
+    O((k_U+1) J²)(C'J)^{k_U}
 proper rational subspaces per U and y-slice. This makes no assertion of a finite number of subspaces for unbounded heights. Every such subspace yields one nonzero rational polynomial relation P(Y)A+Q(Y)=0 with deg P,Q≤J by clearing p from any nonzero linear equation; distinct nonconstant monomials insure nonzero pair. No coefficient-height estimate required.
 
 ## 4. Root-band and short factorial block count per relation
@@ -74,7 +72,7 @@ In each of at most 2J+1 stable regions outside these bands, root factors are dom
 for fixed C_0>0, |d|≤J. Comparing two n in the SAME short block forces nonzero logarithmic form log(n1!/n2!)−d log(Y1/Y2) impossibly small, hence exact equality. Thus n!/Y^d=n0!/Y0^d constant in that block/region. For d=0 only one n. For d>0 reduce exact n!Y0^d=n0!Y^d modulo actual p=1+Y to obtain p|Δ=cY0^d+(-1)^d n0!. If Δ≠0, its logarithmic size is O_c(x+Jy)=O(RlogR) by the slice, so at most O(RlogR/L)=O(J) distinct such primes, each at most one n per block. If Δ=0 then n!=|c|Y^d and sign(c)=(-1)^(d+1); LTE gives v_p(n!+c)=1 since p=Y+1, p∤cd and d≤J≪p, contradictory to actual square ownership. For d<0, h=−d, reduction gives p|Δ=n0!Y0^h+c(-1)^h nonzero, with same bound. Therefore all stable block/region counts total O(J² R^(1−κ)). Together each relation yields
     O(J²)(R^(max(κ,ρ_*+δ)+o(1))+R^(1−κ)) = J² R^(max(1/2,ρ_*+δ)+o(1)).
 
-Multiplying by grid count gives (k_U+1) J^5(C'J)^{k_U} R^(max(1/2,ρ_*+δ)+o(1)) per U/slice. For fixed k in (a), J≤R^(ρ+o(1)), sum over U≤R^γ and log-many slices, proving (a). For arbitrary support in (b), J≤C log^(K_0+1)R, all poly(J,k_U) factors R^o(1), and Rankin
+Multiplying by grid count gives (k_U+1) J^4(C'J)^{k_U} R^(max(1/2,ρ_*+δ)+o(1)) per U/slice. For fixed k in (a), J≤R^(ρ+o(1)), sum over U≤R^γ and log-many slices, proving (a). For arbitrary support in (b), J≤C log^(K_0+1)R, all poly(J,k_U) factors R^o(1), and Rankin
     Σ_{squarefree U≤R^γ}(C'J)^ω(U) ≤R^(γσ) Π_ℓ(1+C'J/ℓ^σ),
     σ=K_0+1+1/sqrt(loglogR).
 The log product ≤O((C'J)^(1/σ)/(σ−1)+log(2+C'J))=o(logR), by splitting the sum over all integers at (C'J)^(1/σ) and bounding the tail by the convergent integral. Thus support sum R^(γ(K_0+1)+o(1)), proving (b), including K_0=0 and any fixed positive height constant.
