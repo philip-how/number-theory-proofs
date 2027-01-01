@@ -18,3 +18,31 @@ Corollaries: (a) every bounded (a,b) menu with odd e≥1 and any fixed finite de
 For +3 and the plus sign, A=2,T=−3, an LCM anchor also automatically avoids every specified finite odd prime-square bank: choose n divisible by ord_(q²)(2) for every odd q in that bank; 2^n+3≡4 mod q² and 2^n+3 odd. For any finite palette and finite bank, take common lcm, and n arbitrarily large multiples of its t-th power. For general T this low-bank avoidance holds if 1−T has no square at the prescribed q (and parity is safe).
 
 Scope: restricted bounded reduced reciprocal winding (after division by actual gcd g), and high anchor-primary consumption if such contact exists. The reciprocal winding can grow without bound, and the gcd can consume a component; no unrestricted owner exclusion or fixed-shift squarefree infinitude.
+
+## Explicit growing smooth reciprocal numerator / small denominator anchor
+
+Companion to all-height reciprocal winding vs swallowed anchor order, 1 Jan 2027. Ordinary square contact with e=1 (also any depth having e=1), all p heights, no seed requirement at fixed +3.
+
+Let β be any positive real less than 4√euler (here euler=2.718...), H=H(Y)≥(β+3)log Y, and
+ M_Y=∏_(prime q≤Y) q^ceil(H/log q).
+Let n be any multiple of M_Y. For the actual reduced reciprocal winding a/b from the prior note (n'=n/g, g=gcd(n,D), k>0), with D=p(p−1)/h, suppose either a>1 has a prime factor ≤Y (no restriction on b), or a=1 and b≤Y^β. Then, for all large Y and p>Y, some q≤Y satisfies
+ g≥q^v_q(n)/max(1,4b) ≥ exp(H)/(4 max(1,b)),
+and in the a>1 case the stronger g≥exp(H) holds. Since p>Y and q-primary depth of g divides p−1, the same lower bound holds for p−1. If n'=1 then g=n, and every selected q^v_q(n) divides p−1, so the conclusion also holds without defining a positive winding.
+
+Proof for a>1: choose q|a with q≤Y. Since n'|a p(p−1)+b and gcd(a,b)=1, q∤n'. Thus q^v_q(n)|g|D, and q≠p gives q^v_q(n)|p−1.
+
+For a=1, write Δ=1−4b=D0 u², with D0 negative squarefree, u positive odd, hence D0≡1 mod4, a negative fundamental discriminant of odd squarefree conductor |D0|≤4Y^β. The primitive real Dirichlet character of conductor |D0| is nonprincipal. The least quadratic nonresidue theorem (e.g. cubefree-conductor Lau–Wu, as cited and used in factorial terminal-root notes) gives a prime q≤O_ε(|D0|^(1/(4√euler)+ε)) with χ(q)=−1; pick ε>0 with β(1/(4√euler)+ε)<1 so q≤Y eventually, also if |D0| bounded. The least integer nonresidue has a prime factor with character −1. If q odd, (2p−1)^2≡Δ mod 4n' forces v_q(n')≤v_q(Δ): otherwise a square modulo q^(v_q(Δ)+1) would have valuation v_q(Δ)=2v_q(u) and nonsquare unit Δ/q^(2v_q(u)) mod q. If q=2, χ(2)=−1 means D0≡5 mod8, u odd, so Δ≡5 mod8. Then the same congruence forces 8∤4n', hence n' odd and v_2(n')=0. In either case v_q(n')≤v_q(Δ), so q^v_q(g)≥q^v_q(n)/|Δ|≥exp(H)/(4b). Since q≠p and g|D, q^v_q(g)|p−1. This proves the bound.
+
+In particular every bounded positive a,b menu grows explicitly to a≤Y, b≤Y^β, not a diagonal unknown. The a>1 case allows even an arbitrary numerator with a small prime factor, and arbitrary denominator. If a>1 is Y-rough, or a=1 and b>Y^β, no conclusion.
+
+At fixed +3, n divisible M_Y and H≥2 logY ensures q(q−1)|M_Y for every odd prime q≤Y: all its prime factors ≤Y and each prime power dividing q(q−1) ≤Y². Hence ord_(q²)(2)|n, and 2^n+3≡4 modq². The original row odd, p≤Y entirely avoided. For n=M_Y, log n=H π(Y)+O(θ(Y))≈H Y/logY (prime number theorem, error relatively O(logY/H)). For fixed H=K logY, K>β+3, log n is Θ_K(Y); this gives p≳(log n)^(K−β) for all specified winding profiles; choosing K=K(Y)→∞ gives superpolylog cutoff. E.g. H=Y^θ log Y, θ>0, log n≈Y^(1+θ), and the minimum log p is (1+o(1))Y^θ logY, i.e. ≍(log n)^(θ/(1+θ)) loglog n. This is pointwise along actual highly divisible rows and uses only a named unconditional least-nonresidue theorem. It treats true reciprocal quotient order and gcd g, not merely a congruence projection. Unrestricted winding and genuine anchor-consuming owners of still greater height remain. No whole squarefree row claim.
+
+Primary reference of cited least-nonresidue bound: Lau–Wu, On the least quadratic non-residue, Theorem 1, https://hkumath.hku.hk/~imr/IMRPreprintSeries/2007/IMR2007-4.pdf. (The e in 4√euler is Euler's number, not the true wild exponent e=1.)
+
+## Native plateau exception 1/2 removed on negative-target divisible anchors
+
+Companion to all-height reciprocal anchor theorem. Let fixed negative rational T, A positive integer, odd exterior p with p∤AT and p^j|A^n−T, n even. Notation g,n',D,e,a,b as before; e=0 means true order D=d, native plateau (any depth). For winding a=1,b=2, exact congruence n'|p+1. Let D_T<0 be the fundamental discriminant of Q(sqrt T), q|D_T finite primes. If |D_T| divides n', p≡−1 mod |D_T| and p∤D_T; the primitive quadratic Dirichlet character χ_T is odd, so (T/p)=χ_T(p)=χ_T(−1)=−1, contradicting T=A^n a nonzero square modulo p. Hence at least one q|D_T has v_q(n')<v_q(|D_T|), whence
+ q^v_q(g)≥q^v_q(n)/q^(v_q(|D_T|)−1).
+Thus including the conductor primes in the anchor and taking n even removes the sole (1,2) exception in the finite e=0 palette, with bounded fixed loss in anchor consumption. In particular at T=−3 its conductor is 3, so 3∤n', full 3-primary component swallowed.
+
+For +3, the ordinary e=1,a=1 case also has an elementary detector stronger than the growing Burgess estimate for b≤Y/2: if b is odd P(p)=p²−p+b is odd, so 2∤n'. If b is even, 2b−1≡3 mod4 has a prime q≡3 mod4 dividing it with q≤2b−1≤Y; the discriminant Δ=1−4b≡−1 modq is a nonsquare. Thus q∤n' and full q-primary component consumed. For p>Y, all selected q-primary components divide p−1. Combine with a>1 numerator any small prime factor and arbitrary b from prior theorem. This is exactly all ordinary e=1 and native e=0 square contacts at +3 for a≤Y and b≤Y/2, on n divisible by M_Y as in preceding explicit note. For e=0 b≥3, choose prime q|b−1≤Y to kill because p≠q; b=1 any anchor q, b=2 handled by conductor. Every such positive winding hence gives g and p−1≥exp(H). If n'=1, g=n already. For general fixed negative T, plateau all finite menus covered and arbitrary heights; low-bank square avoidance at the same anchors only when 1−T permits it. This is a restricted actual reciprocal condition, not all owners.
