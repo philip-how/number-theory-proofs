@@ -112,3 +112,12 @@ This is a high-owner restriction with a second independent small order and no pr
 
 
 AI-assisted research note. Independently checked internally; external mathematical review and priority checks remain welcome.
+
+
+## 4. Reverse anisotropy when target order is smaller than the source
+
+For fixed 4/5<β<1 and 1−β<α<(4−3β)/8, keep the same theorem setup with target range R^β and log gcd threshold T=R^(1−α). Both exponent ranges divided by T still tend to infinity, but the degree choices now give m≈R^(β−1+α)≤k≈R^α, D≈mk. The unnormalized determinant, cell sizes and counts are unchanged: m+k=o(T) since α<1/2, at most O(D²) cells, one proper rational subspace per cell.
+
+In the rectangular fiber, take W=K_0 max(m,k) log(2m k R)=O(k logR) large enough for all lines. Two-log coefficients are bounded by a fixed power of R, so root clustering remains valid. The projected source-u width in the lifted upper hull argument is still O(kW)=O(k²logR), since inverse matrix first row uses second gradient components. Thus this part now costs O(D k² logR) source coordinates. All collinear inventory estimates remain O(D²) source and O(D) target coordinates; since m≤k, D²≤D k². Consequently there are O(D³ k² logR) total exceptional source axes and O(D³) exceptional target axes. Each exceptional target f for actual high p contributes O(m) primes and each p O(k) exponents as before, so total exceptional n is at most O(D³ k² logR+D⁴)=R^(3β−3+8α+o(1)). The exponent is <1 by the stipulated α.
+
+Equivalently for any fixed 4/5<β<1 and ε>0, on density-one integer (and relative-density-one prime) source rows n, every actual p dividing b^n+c with ord_p(C)≤n^β satisfies log p≪n^((4+3β)/8+ε). Choose α just below (4−3β)/8, still above 1−β; large epsilon values are trivial by the target's own height. This improves the trivial bound log p≤ord_p(C)log C when β>4/5, and joins continuously to the β=1 main theorem. For β≤4/5 these parameter counts give no improvement over trivial target height. No new independent-order existence claim follows.
