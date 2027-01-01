@@ -50,3 +50,32 @@ At each actual-bank place of K away from p, all c_(d,a) reduce to 1 in the cyclo
 Finally away from p the cyclotomic extension C_e/K is unramified. Therefore inertia in M_e/K lies in the translation group, and survives injectively in the quotient by H. At the exact-order fresh places it has full degree p^e in the isolated coordinate (valuation prime to p) and is trivial in the other isolated coordinates (their valuations divisible p^e, unit Kummer unramified at q≠p). At other odd places with all such valuations divisible p^e it is trivial; q=2,3 already excluded. All nontrivial ramification is tame of conductor exponent one, because residue characteristic differs from p. The extension is totally real as any odd-degree Galois extension of real K. This proves full exact-depth isolated ray construction.
 
 No assertion that conductor growth is bounded or contradicts class upper. Each independent line has unavoidable new tame support, and this cannot by itself prove fixed-shift squarefree infinitude.
+## 5. Disjointness across all actual depth levels
+
+The descended degree-p^e line for each pair (e,j), 1≤e≤h−1 and j≥1, is ramified only at the exact residue-order bank ord_q(η)=p^e3^j. These banks are pairwise disjoint for DIFFERENT pairs, including different e. Moreover each line has a selected place with full tame inertia of order p^e, at which all other chosen lines are unramified. For any finite selection of j, take the compositum over K of all these descended cyclic lines across EVERY e≤h−1. Its Galois group injects into the product of their Galois groups by restriction. At a selected fresh place for one coordinate, inertia of the compositum maps surjectively onto that coordinate's full inertia (local inertia restriction onto a Galois subextension), and trivially onto every other coordinate's inertia because those subextensions unramified there. Thus the injected subgroup contains each full coordinate subgroup, so equals the entire product. In particular for j=1,...,A the relative group is exactly
+    ∏_(e=1)^(h−1) (Z/p^e Z)^A.
+All actual bank and p places split in all lines and hence in the full compositum; the tame conductors retain their disjoint order banks. This cross-depth independence is stronger than merely a compatible tower (indeed these are disjointly ramified lines, not the same cyclic tower). It remains a ray construction with growing actual conductor, not an ordinary class bound.
+
+## 6. Exact global logarithmic depth balance in every isolated 3-power ray bank
+
+Follow-up to the all-depth small quadratic isolation theorem. This strengthens the original p² fresh-factor balance to the full actual h and e, with an exact (not only lower) doubled depth of the normalized cyclotomic integer. It does not contradict the original owner.
+
+Let F,s,p,h,T,ε,r,η=ε^(2r) be as in the preceding theorem, h=v_p(F+s)≥2, p≥5, and 1≤e≤h−1. For each j≥1 put g=3^(j−1), m=3^j and the positive integral normalized trace
+    N = η^(−g p^(e−1)(p−1)) Φ_(p^e m)(η)
+      = (η^(g p^e)+η^(−g p^e)+1)/(η^(g p^(e−1))+η^(−g p^(e−1))+1).
+This identity comes from the prime-power cyclotomic quotient of Φ_(3^j). The symmetric Laurent polynomial has integral trace coefficients; thus N is a rational integer. As ln η at the actual p-place has exact valuation h, the normalized value satisfies
+    v_p(N−1) = 2h+2e−2.
+All rational q|N have exact η residue order p^e 3^j, hence q≡σ_q mod p^e3^j for some σ_q=±1 (same sign as split/inert in K) and q≠2,3,p. Indeed q≠p by N≡1 modp below, q≠2,3 because even reduced prime-to-q cyclotomic order still divisible by p≥5 and impossible in residue degree≤2. Other q do not divide cyclotomic index, so exact order. The earlier paired non-pth proof guarantees at least one q with v_q(N) prime to p in each such bank.
+
+Proof of exact depth: trace identity ε+ε^-1=s+(F+s), derivative at its primitive root ζ_r nonzero p-unit; Hensel gives v_p(ε−ζ_r)=h exactly. Taking prime-to-p power 2r gives v_p(η−1)=v_p(log η)=h exactly. Write u=g p^(e−1) log η, v_p(u)=h+e−1≥2. Then in the unramified/split completion
+    N = [3+p²u²+Σ_(k≥2) 2(pu)^(2k)/(2k)!] /
+        [3+u²+Σ_(k≥2) 2u^(2k)/(2k)!].
+All terms beyond u² have larger valuation than 2v_p(u), by Legendre factorial bound and v_p(u)≥2. The numerator minus denominator has leading (p²−1)u² with unit coefficient, and denominator a unit3 (p≥5), proving exact depth.
+
+Now since σ_q q≡1 modp^e, and the product of signs in N's rational factorization is +1 (N≡1 modp), take logarithms to obtain the EXACT global relation
+    v_p( Σ_(q|N) v_q(N) log_p(σ_q q) ) = 2h+2e−2.
+In particular if q0 is the unique prime in this factor bank whose valuation is prime to p and all other exponents are divisible by p^u for some integer u≥1, the other terms have valuations ≥u+e. Therefore
+    v_p(q0−σ_q0) ≥ min(u+e, 2h+2e−2).
+If u+e>2h+2e−2, equality in the latter bound is forced. In the natural situation where q0 is the only ramification prime of the isolated p^e ray (all other exponents divisible p^e) and v_q0(N) coprime to p, this yields q0≡±1 mod p^(2e) in addition to 3^j-order congruence. More generally at least one term has v_p(v_q(N))+v_p(q−σ_q)≤2h+2e−2; not every prime can lie at an arbitrarily deep residue-order congruence together with highly divisible exponent.
+
+This is an exact actual global integer relation, consistent with the local requirement that the degree-p^e tame ray character annihilate η of residue order p^e·3^j. It does not rule out a single prime with enough congruence depth or multiple balancing primes; available q-height bounds in these very large trace integers are much too weak for a contradiction. No original square-owner absence.
