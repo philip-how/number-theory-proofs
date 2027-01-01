@@ -1,0 +1,76 @@
+# Critical-height actual factorial owner digit bounds by distinct-band product moments
+1 January 2027. This is a new extension of the repository's [joint tame/wild digit carries theorem](factorial-joint-tame-wild-digit-carries.md) beyond its little-o height hypothesis, using distinct prime bands instead of repeated-prime moments. It concerns genuine singleton owners and excludes atypically extreme canonical carry profiles at a fixed critical superpolynomial height. Neither typical carries nor all singleton owners are excluded.
+
+Fix E>=2, 0<beta<1 and 0<lambda<beta/(6E). Put L=log X, ell=log log X, P=exp(lambda L^2/ell), Y0=X^beta. For every prime X<p<=P and every physical row X<=n<=2X, n<p, use the exact tame and wild residue coordinates T_p(u) mod p-1 and L_{p,e}(u)=p^-1 log(u^(p-1)) mod p^(e-1), 2<=e<=E, from the preceding linked note. Their characters are Dirichlet characters modulo p^e, and the canonical wild digits are d_k(u), 0<=k<=e-2.
+
+**Uniform candidate-prime statement.** Outside a set of at most X^(2E lambda/beta+o(1)) primes, the normalized means of each canonical tame and wild digit over the retained integer factors
+    R_n={1<=j<=n: P^+(j)>=Y0}
+are 1/2+o(1), uniformly in p,n,e and the fixed set of digits. The same holds for any fixed box of digit intervals and the expected product grid volume, uniformly in interval endpoints, and for the prime valuation weights v_q(n!) on q>=Y0. For a precise exceptional-prime exponent and fixed box theorem, see the approximation argument below. There is no independence assertion about the sum modulo p.
+
+The retained integer factor fraction is
+    D(beta)+o(1)=1-rho(1/beta)+o(1),
+where rho is the Dickman function. A finite elementary inclusion-exclusion derivation of D is below. The retained prime valuation weight is (log(1/beta)+o(1)) n.
+
+**Actual singleton consequence.** Fix nonzero signed integer c. For a density-one set of n, every actual owner p in (n, exp((lambda+o(1)) log^2 n/loglog n)] at any tested depth e has canonical integer-factor carries C_T, kappa_k satisfying
+    (D(beta)/2-o(1)) n <= C_T,kappa_k <= (1-D(beta)/2+o(1)) n.
+Its prime-coordinate carries C_T^prime,kappa_k^prime satisfy
+    (log(1/beta)/2-o(1)) n <= C_T^prime,kappa_k^prime
+       <= Omega_n-(log(1/beta)/2-o(1)) n,
+where Omega_n=sum_{q<=n}v_q(n!)~n loglog n. The depth e=2 wild carry is literally (sum_{j<=n}[q_p(j)]_p-[q_p(-c)]_p)/p, with q_p the Fermat quotient. Hence for square owners the new height constant allows every lambda<1/12 by choosing beta>12lambda, beta<1. For example at lambda=.04 and beta=.5, D(beta)=log2, so all integer-factor carries are within [.3465 n,.6535 n]+o(n), at primes as large as exp(.04 log^2 n/loglog n). This is a profile restriction, not rarity of all actual owners.
+
+## 1. Distinct-band large sieve
+
+Choose eta=1/ell (any tending slowly to zero with log eta^-1=o(ell) works). Partition prime arguments q from Y0 to 2X into consecutive dyadic bands [Y_i,2Y_i), starting at Y0; retain an entire last band if it crosses 2X. There are B=O(L) bands, each Y_i>=Y0, and L_i=#primes in the band is asymptotic to Y_i/log Y_i uniformly. If B is eventually zero the statement is vacuous, but for fixed beta<1 it is proportional to L. In each band place a deterministic net of prefixes by prime-list cardinality, increments at most eta L_i/4, including the full band. This requires O(eta^-1) prefixes and is independent of p and every character.
+
+For a nonprincipal primitive Dirichlet character chi of conductor at most Q=P^E, declare a band bad if some prime prefix has |sum chi(q)|>2eta L_i. Its nearest net prefix differs in cardinality by <=eta L_i, so has absolute sum >eta L_i. Set s=ceil(2log Q/log(2Y0))~(2E lambda/beta)L/ell; for large X, 1<=s<B. Suppose chi has >=s bad bands. Choose s distinct bad bands I and one witnessing net prefix in each. For this fixed selection, expand
+    product_{i in I} sum_{q in prefix_i} chi(q) = sum_{u<=M} b_u chi(u),
+    M=ceil(product_{i in I} 2Y_i).
+Each u is a product of exactly one prime from each of disjoint bands. Unique factorization implies b_u is either 0 or 1, and sum b_u^2<=product L_i. This is the essential distinction from the earlier repeated moment within a band, which had a factor s!. We have M>=Q^2 by choice of s.
+
+Apply the classical multiplicative large sieve for primitive characters (Montgomery-Vaughan additive large sieve via Gauss sums; see https://doi.org/10.1112/S0025579300004708 or the stated proof in the repository digit-carry note):
+    sum_{q<=Q}(q/phi(q)) sum_{chi mod q}^* |sum_{u<=M}b_u chi(u)|^2
+       <= (M+Q^2) sum |b_u|^2.
+Thus the number of primitive characters for which all the chosen prefixes have |sum chi|>eta L_i is at most
+    2M product L_i / (eta^(2s) product L_i^2)
+       <= 4 product_{i in I} (2Y_i/(eta^2 L_i)).
+Each factor in the product has logarithm <=ell+o(ell) uniformly, by the PNT and log eta^-1=o(ell). Summing over all selections, there are at most binom(B,s) (C/eta)^s choices; its logarithm is at most s log(eB/s)+s log(C/eta)=o(L), since B=O(L), s asymptotic to a positive constant times L/ell. Consequently the number of primitive chars bad on >=s bands is at most
+    exp((2E lambda/beta+o(1)) L).
+This is a simultaneous statement about *all* primitive characters of conductor <=Q. An induced nonprincipal character modulo p^e has conductor p^h for some 1<=h<=e and agrees with its primitive antecedent extended by 0 on multiples of p. Each exceptional antecedent in our inventory corresponds to at most one underlying prime p. Discard these primes, simultaneously all e<=E. Every nonprincipal character modulo every retained p^e has fewer than s bad bands. Any interval in a nonbad band has character sum <=4eta L_i by subtracting prefixes.
+
+## 2. Finite Fourier tests rather than full interval Fourier norm
+
+It is important not to demand the full O(log P) Fourier norm of an exact cyclic interval indicator, because that would force a needlessly strong eta and destroy the critical coefficient. Only an o(1) normalized count or mean is required.
+
+For each fixed accuracy delta>0, periodic interval indicators on R/Z have continuous majorants and minorants in [0,1] except for their equality cases, changing linearly within delta of the endpoints, with integrals differing from the interval length by O(delta). They can be made uniformly Lipschitz O(delta^-1) over all endpoints (including wrapped intervals); very short intervals use the constant zero lower majorant or the analogous one-sided cutoffs. Approximating the continuous functions uniformly by their Fejer means of sufficiently large degree K(delta), and shifting them by +/-delta, gives trigonometric majorants/minorants with degree bounded independently of X,p and endpoints, integrals accurate to O(delta), and sum of absolute coefficients bounded in terms of delta. This argument also works for the sawtooth t in [0,1) by continuous upper/lower envelopes near the discontinuity. For a joint box with fixed number at most E of coordinates, one may approximate its indicator with the product of continuous nonnegative majorants/minorants then apply tensor Fejer approximation uniformly and shift by +/-delta. This avoids multiplying approximants with possibly negative values. The number of frequencies and their total absolute coefficient sum are bounded solely in terms of delta and E. Grid means of the finite trigonometric polynomials equal their continuous means when each coordinate modulus exceeds the fixed Fourier degree; for a wild digit use the indicator/mean of floor(L/p^k) mod p on the full cyclic coordinate modulo p^(k+1), which for intervals is exactly a cyclic interval of length a multiple of p^k, and the normalized mean differs from the sawtooth L/p^(k+1) fractional part by <=1/p. For joint digits, view them as functions of different projected cyclic coordinates; their grid means are exactly the product volume because digit coordinates are independent under uniform full wild L, and tame coordinate independent. If a tensor frequency represents the principal character after projecting different digits, keep all such coefficients together: its coefficient sum is exactly the grid mean. Approximation errors O(delta) therefore survive even when frequencies combine to give the same underlying group character.
+
+For fixed delta,E, the entire menu of Fourier functions needed for all digit intervals, means, box endpoints and all multiplicative translates has at most a finite K'(delta,E) distinct character frequencies modulo p^e for all e<=E. This is because each digit uses its fixed cyclic projection, frequencies bounded by K(delta); multiplicative translation only multiplies Fourier coefficients by unit phases. Nontrivial frequencies each have fewer than s bad bands, so at most K' s= o(L) bad bands for the whole menu when delta fixed. In the remaining bands, the prime count in any interval for any tested function or translate equals its expected grid mean times the interval prime count, with O_delta,E(eta L_i)+O(delta times interval count) error. The prime arguments used will all be units since q<=n<p.
+
+For each fixed delta, send X->infinity first. The same exceptional-prime set was defined in Section 1 independently of delta or the particular menu. The bounds therefore hold for arbitrarily small fixed delta on that same set. This implies the asserted uniform o(1) in all box endpoints, translation parameters and fixed depths by taking limsup and then delta->0. No growth estimate on K'(delta,E) is required.
+
+## 3. Largest prime factor decomposition and retained fraction
+
+Each j<=n with P^+(j)>=Y0 has unique j=m q with q prime, q=P^+(j)>=Y0 and max(Y0,P^+(m))<=q<=n/m. For fixed m, multiplication by m translates the residue coordinates, so use Section 2 on prime intervals in each good band. Summing Fourier errors in such bands over m costs
+    O_delta,E(eta n sum_{m<=n/Y0} 1/(m log(n/m))) = O_delta,E(eta n/beta)=o(n),
+using the PNT to bound the total of L_i up to n/m by O((n/m)/log(n/m)). The continuous approximation error sums to O(delta n). The band count lost from bad bands is <=K's=o(L). All integers with largest prime in a given band Y_i>=Y0 are at most
+    sum_{Y_i<=q<2Y_i} floor(n/q) <= n sum 1/q << n/(beta L).
+Thus deleting bad bands loses o(n) indices for fixed delta,E, also after varying n. The main terms on good bands count the expected fraction of exactly those factors. Letting X->infinity then delta->0 proves normalized retained digit means and box counts uniform on the nonexceptional set.
+
+For completeness, the retained fraction D(beta) follows by finite inclusion-exclusion without a uniform smooth-number theorem. There are at most floor(1/beta)+1 distinct primes >=Y0 dividing any j<=2X, for sufficiently large X. For fixed k, sum over distinct primes q_i>=Y0 with product<=n, ordered increasingly, of floor(n/product q_i). The floor error is O_beta(n/L): fix the first k-1 primes with product m<=n/Y0, count last prime <=n/m by PNT upper bound O(n/(m beta L)), then use (sum_{Y0<=q<=2X}1/q)^(k-1)=O_beta(1) from Mertens. Replacing distinct increasing primes in the main term by ordered tuples divided by k! costs o(n), since repeated prime pairs have total weight O(sum_{q>=Y0}1/q^2)=o(1). The prime reciprocal measure at t=log q/L converges on [beta,1] to dt/t by Mertens. Its finite product measure converges on the simplex sum t_i<=1, whose boundary has measure zero, uniformly for log n/L=1+O(1/L). Thus
+    D(beta)=sum_{k>=1} (-1)^(k+1)/k! integral_{t_i>=beta, sum t_i<=1} product dt_i/t_i .
+This finite sum is the standard inclusion-exclusion expression 1-rho(1/beta); alternatively it defines D without reference to the Dickman function. D(beta)>0 since the factors with a prime >max(Y0,sqrt(2X)) supply asymptotic fraction at least min(log2,log(1/beta))>0, counted without duplicates. At beta=1/2, D=log2. Consequently the retained means are 1/2+o(1), and the whole n-factor means are between D(beta)/2-o(1) and 1-D(beta)/2+o(1), since omitted digits lie in [0,1].
+
+For valuation-weighted primes, v_q(n!) nonincreasing in q, bounded by n/(q-1). Per good band, partial summation applied to the uniform prefix count/mean error gives O_delta,E(eta n/log Y_i) Fourier error, plus O(delta) times the band's weight for approximation. Summing bands gives O_delta,E(eta n/beta)=o(n). Bad bands have total weight O(n K's/(beta L))=o(n). On all retained primes q>=Y0, Legendre's formula yields
+    sum v_q(n!)=n sum_{Y0<=q<=n} 1/q + O_beta(pi(n)) = (log(1/beta)+o(1))n:
+the correction from replacing floor(n/q) and higher powers is O_beta(1) per prime because log n/log q<=O_beta(1), except higher-power main terms sum <=n sum_{q>=Y0} O(1/q^2)=o(n). Hence the retained weighted digit mean is 1/2+o(1). The full weighted sums have lower bound half the retained weight and upper bound Omega_n minus half that weight, up to o(n).
+
+## 4. Actual-owner transfer and exact integer carries
+
+For a fixed nonzero c, every p>X can own at most O(X^(2/3)) n in [X,2X], n<p, at even ordinary depth. To see this, with consecutive actual starts n_i,n_{i+1} gap h, division gives P_h(n_i)=1 mod p. For each h the nonzero monic marker has degree h, so at most h such distinct starts (all below p and h<p). Gaps<=H=X^(1/3) total O(H^2); larger gaps O(X/H). Thus exceptional primes from Section 1 cause at most
+    O(X^(2/3+2E lambda/beta+o(1)))=O(X^(1-epsilon))
+actual rows for some epsilon>0 since lambda<beta/(6E). This transfers every uniform candidate-prime theorem simultaneously to all actual exterior owners on density-one rows; summing dyadic X intervals retains power saving. To express an exact prescribed height exp(lambda0 log^2 n/loglog n) in terms of n, choose lambda0<lambda<beta/(6E), so it is covered for all n∈[X,2X] and large X. The displayed (lambda+o(1)) height is shorthand for any strict subcritical constant; avoid claiming boundary equality.
+
+At p^e|n!+c, actual multiplicative additivity gives sum T_p(j)=T_p(-c) mod(p-1), sum L_{p,e}(j)=L_{p,e}(-c) mod p^(e-1). The tame carry is C_T=(sum T_p(j)-T_p(-c))/(p-1). The wild digit carry recursion is kappa_-1=0 and
+    kappa_k=(sum_j d_k(j)+kappa_{k-1}-t_k)/p,
+where t_k are canonical target digits of -c. All carries are integer between 0 and n, by induction and the true congruence modulo p^(e-1). Thus previous-carry terms divided by p are <=n/p<1, target digit terms <=1. The whole normalized digit sum estimates above yield the claimed n-scale carry interval. Prime-coordinate version replaces each sum by sum_{q<=n}v_q(n!) applied to the corresponding coordinate; carries integer between 0 and Omega_n. Previous carry/p <=Omega_n/p=O(loglog n)=o(n), proving claimed weighted n-scale bounds.
+
+This genuinely extends the earlier o(log^2 X/loglog X) height for direct actual-owner profile constraints to a fixed positive height coefficient using aggregate good-band normality. It does not establish squarefree infinitude or a bound on owners having typical carries. No new external mathematical input beyond classical multiplicative large sieve, PNT/Mertens and finite Fourier approximation; all other deductions proved above.
