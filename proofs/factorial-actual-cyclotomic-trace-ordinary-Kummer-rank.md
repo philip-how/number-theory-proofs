@@ -60,3 +60,35 @@ gives congruence mod p² to b_i. In every completion of E_i at p, Hensel lifts t
 All ε_i integral units, so their pth-root extensions over the cyclotomic base are unramified at every finite place of different residue characteristic, by standard local Kummer theory for units. The base is totally imaginary, so real-place obstruction absent. At every rational prime q≤n, F is divisible by q and indeed a_i=F(2s−b_i)/(4s) vanishes in every residue field above q (q=2 is fine because F has growing 2-valuation; normalization by fixed |c| likewise harmless at its prime divisors). Consequently ε_i≡s in every such residue field, simultaneously for all i, since the radicand a_i(a_i+s) vanishes. The residue ±1 is a pth power for odd p≠q. At these places the unramified extensions split by Hensel, so the whole joint extension splits there. Individual ε_i lines also split at all places in their own companion a_i+s vanishing locus (residue −s), but no assertion that all other lines split at those extra places.
 
 This is a direct ordinary everywhere-unramified Kummer quotient (including specified splitting), not merely p-log regulator torsion or a relative Leopoldt alternative. It constrains arbitrary true exterior factorial square owners at every height. There is at present no class-number upper bound contradicting this growing fixed rank over the common cyclotomic base, and no general singleton absence or #1102 closure.
+
+## Growing ordinary Kummer rank at every true exterior factorial square contact
+
+This is a quantitative strengthening of the preceding independently checked fixed-menu theorem. Same exact algebra and local splitting. We now let one real cyclotomic base and its trace menu grow logarithmically. No class-number contradiction claimed.
+
+Fix sufficiently small absolute δ>0, say δ=1/10. For each large factorial index n choose an odd prime ℓ in [δ log n/loglog n,2δ log n/loglog n] by Bertrand. Let B=Q(ζ_ℓ+ζ_ℓ^(-1)), m=[B:Q]=(ℓ−1)/2, and take all m distinct real conjugate primitive-ℓ traces b_i. Then m≍log n/loglog n, m≤δ log n/loglog n. Define t_i,a_i,E_i,ε_i and L as in the preceding exact proof. For every exterior p>n with actual p²|F+s, the joint relative Hilbert S-class quotient over L(ζ_p) has group (Z/pZ)^m, split at all places over p and q≤n. Real Galois compositum L degree ≤m·2^m=n^o(1). In particular the class rank lower tends to infinity uniformly at every true square owner, not just by a diagonal sequence of fixed menus.
+
+## Uniform arithmetic and height parameters
+
+The b_i are integral with absolute conjugates ≤2. Under every real embedding, 1≤t_i≪ℓ² by distance of nontrivial ℓ-th roots from ±1. Absolute logarithmic heights h(t_i)=h((2s−b_i)/(4s))=O(1) by standard height inequalities (b_i sum of two roots of unity). The rational norms of 2s±b_i are nonzero integers of absolute value ≤4^m=n^o(1). Thus all primes q∈(n/2,n] outside fixed c ramify in each E_i/B: B unramified there (only ℓ may ramify), t_i units there because q exceeds norms, F q-valuation one. The relative discriminant argument of the fixed-menu proof now gives h(γ)≥c₁ n for every nontrivial relative norm-one integral unit γ, with absolute c₁>0 uniformly in B,i (base degree cancels). Height of each ε_i is O(log F), absolute, and at any embedding log|ε_i|=±(log F+O(logℓ)). At p>n the fixed trace identities still have root discriminant and all denominators p-units, since all these norms ≤exp(O(m))≪n, order ℓ<p, so Hensel proof unchanged. At all q≤n, a_i divisible in residues as before (denominator exactly4), all ε_i reduce to ±1.
+
+## Quantitative equal-field block independence
+
+For a block of size k≤m the sign matrix at embeddings of B has entries ±1. If rank deficient, a nonzero bounded integer kernel vector A_i exists with max |A_i|≤k^{k/2} (a minimally dependent set of columns and signed maximal minors give this by Hadamard). Relative unit η=∏ε_i^{A_i} has height O(k max|A_i| log ℓ) = exp((1/2+o(1)) m log m) = n^{δ/2+o(1)}=o(n), so must equal1 by the uniform discriminant lower.
+
+Rule out that exact relation quantitatively at the chosen positive real embedding using
+    Σ A_i log ε_i = (Σ A_i) log F + log β + Σ_(j≥1) d_j S_j F^(−j),
+where β=∏(4/t_i)^{A_i}>0, S_j=Σ A_i t_i^j, and d_j=−binom(−1/2,j)s^j/j (nonzero). Write A=max(1,max|A_i|), so A≤m^{m/2}. The constant term log β has height bound h(β)=O(k A) via h(t_i)=O(1), and |log β|≤O(k A logℓ) at the chosen embedding. The entire power tail from j=1 is O(k A ℓ²/F) by convergent series and |d_j|≤1.
+
+If Σ A_i≠0, its main log F term dominates that constant and tail because kA logℓ=o(n). If Σ A_i=0 but β≠1, then the elementary one-embedding height lower for β−1 gives |β−1|≥exp(−m(h(β)+log2)); hence |log β| either ≥an absolute constant or ≥(1/2)exp(−O(m k A)), by the mean value inequality near1. This is far larger than tail O(k A ℓ²/F), since m k A=n^{δ/2+o(1)}=o(nlogn), log F~nlogn. If β=1, the invertible Vandermonde on distinct nonzero t_i shows a first nonzero S_j for j≤k. Standard height inequalities for sums/products give h(S_j)=O(m² log m) for j≤m, as h(A_i)≤(m/2)logm and h(t_i)=O(1). Therefore |S_j|≥exp(−O(m³ logm)) by one-embedding lower bound over B. The binomial formula gives |d_j|≥2^(−O(j))/j, e.g. use binom(2j,j)/4^j≥4^(−j). The tail beyond this first term is O(k A (Cℓ²)^(j+1) F^(−j−1)); relative to leading |d_j S_j|F^(−j) it tends to zero by log F~nlogn≫m³logm. Again relation impossible.
+
+So every sign matrix has full column rank. The actual logarithm matrix divided by log F differs entrywise by O(logℓ/log F); any nonzero square sign minor has integer determinant of magnitude≥1, and perturbation of a k×k determinant is bounded by k!·k·2^k O(logℓ/log F) = o(1), since δ<1. Thus each equal-field block remains multiplicatively independent.
+
+## Uniform mod-p saturation
+
+The same box pigeonhole as fixed-menu proof yields a nonzero lift vector of any nonzero mod-p relation with max|A_i|≤4p^(1−1/k) for k≥2 (floor((p/2)^(1/k))≥(p/2)^(1/k)/2 for large n uniformly since p>n, k≤m), and lift1 for k=1. The corresponding relative integral unit pth root γ would have
+    h(γ) ≪ k (log F) p^(−1/k)
+         ≤ C m n log n · exp(−log n/m)
+         ≤ C m n (log n)^(1−1/δ)=o(n)
+since δ<1/2. It is nontrivial by block independence and totally positive, and relative norm one by odd p. Contradiction. All norm projections between distinct quadratic character blocks and prime-to-p pullback to L(ζ_p) are unchanged; L/B multiquadratic power-of-two degree. Thus full independent Kummer rank m and all relative splitting from the preceding fixed theorem carry through.
+
+This is a direct growing ordinary S-class group lower at every actual exterior square contact. It does not force any class-number upper to fail over the cyclotomic base degree ∼p, and therefore does not exclude arbitrary isolated square factors.
