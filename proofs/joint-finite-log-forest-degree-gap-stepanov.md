@@ -118,3 +118,32 @@ For a true native Wieferich owner, all subgroup H powers of 2 are Teichmuller li
  L_p((1-a)/(1-b))=(1-t)W(a/b)+tW(a)-W(b),\quad t=(1-a)/(1-b)
 \]
 was proved in the companion 10472-byte wild-color theorem. Analogously, for actual four-point lifted cross ratios u, one has \(L_p(t)=(1-t)L(1-u)+tL(u)\): each log on the right is a signed sum of four actual difference colors. Joint cross ratios and their quotients could yield independent finite-log constraints with star or forest poles. The present theorem removes a previous joint-root exponent bottleneck. However a direct beyond-cubic palette consequence from five-point configurations would still require a sufficiently large set of actual cross-ratio pairs (generic-size exponent close to 4 in subgroup order). The published general finite-field rich-Möbius estimate only provides weaker bounds, and no unproved subgroup-specific size estimate is used here. This theorem is a standalone finite-field result, not a closure of the native owner problem.
+
+
+## Möbius finite-log joint constraints and exact pole-rank limitation
+
+This extends the joint finite-log theorem from affine substitutions with forest poles to arbitrary Möbius substitutions whose entropy residue rows are linearly independent. It also identifies a rank obstruction for the fixed-five-point cross-ratio fiber strategy.
+
+Let \(F(U,V)=((U+V)^p-U^p-V^p)/p\) be the homogeneous integer polynomial of degree p (integer coefficients by the binomial theorem), reduced modulo p. Then \(F(X,1-X)=L_p(X)\) in Fp[X], by the same binomial expansion as in the preceding finite-log notes. For a nonconstant Möbius transformation \(T(X)=A(X)/B(X)\) with affine numerator and denominator over Fp and nonzero determinant, define the polynomial
+\[
+ G_T(X)=F(A(X),B(X)-A(X)),
+\]
+of degree at most p. By homogeneity it equals \(B^p L_p(A/B)\) as a rational identity, and for x∈Fp away from B(x)=0 it equals \(B(x)L_p(T(x))\). Thus any affine target \(L_p(T(x))=aT(x)+b\) is equivalent to the affine target \(G_T(x)=aA(x)+bB(x)\).
+
+Direct differentiation of the integer polynomial (before reducing mod p) yields
+\[
+ G_T'=B'B^{p-1}-A'A^{p-1}-(B'-A')(B-A)^{p-1}.
+\]
+For a nonconstant affine form \(\ell(X)=s(X-t_\ell)\) one has \(\ell^{p-1}=1+(X^p-X)/(X-t_\ell)\). For constant forms the multiplying derivative is zero. The constant terms therefore cancel, giving
+\[
+ G_T'(X)=(X^p-X)\sum_{t\in T_0} \frac{v_{T,t}}{X-t},
+\]
+where \(T_0\) is a common finite pole set, and \(v_{T,t}\) is the sum of B' at \(t_B\), −A' at \(t_A\), and −(B'−A') at \(t_{B-A}\) when those forms are nonconstant. In particular \(\sum_t v_{T,t}=0\) always. All poles come from the preimages of 0,1,∞ under the Möbius map, omitting preimages at infinity.
+
+Take k such transforms and assume their vectors \(v_{T_i,t}\) in Fp raised to the common pole set are independent. With \(Q=\prod_{t\in T_0}(X-t)\), \(P_i=Q\sum_t v_{T_i,t}/(X-t)\), the derivative identities are exactly \(QG_{T_i}'=(X^p-X)P_i\). At any \(x_0\notin T_0\), the approximating differential \(r_i\,dX=(x_0-X)P_i\,dX/Q\) has residue vector \(((x_0-t)v_{T_i,t})_t\), still independent. The previous RREF differential-row-space degree gap and joint auxiliary construction therefore carry over without alteration: they only need independence of these residue rows, polynomial degree of the functions ≤p, and bounded degrees of Q,P_i. Hence the joint root upper bound (1) of the companion forest theorem holds for k independent Möbius log constraints and M moving affine-target tuples, with constants depending on k and the size of the pole union. Exclude the finitely many denominator poles (already in T0).
+
+## Why five-point cross-ratio fibers supply at most two independent constraints
+
+Normalize three distinct projective points to 0,1,∞. Fix the fourth point's cross ratio s∉{0,1,∞}, and vary the fifth cross ratio t. Every nonconstant cross ratio of an ordered quadruple of these five points, as a function of t, is a Möbius transform whose preimages of 0,1,∞ are three distinct elements of \(\{0,1,s,\infty\}\). This follows directly from the cross-ratio definition with three fixed distinct arguments: the variable maps to 0,1 or∞ when it equals one of those fixed arguments. Thus its finite pole set above lies in \(\{0,1,s\}\), and every entropy vector has coordinate sum zero. Their rank is at most 2. This upper bound is attained by \(L_p(t)\) and \(L_p(t/s)\), whose pole pairs \(\{0,1\},\{0,s\}\) give independent rows.
+
+In fact any linear relation among the derivative rows implies that the corresponding linear combination of the G functions has derivative zero and degree ≤p, and hence equals \(aX^p+b\). At Fp points it is affine. Therefore the dependent rows give no additional independent finite-log polynomial approximants beyond a spanning pair. This is an exact algebraic limitation, not just a failure to find more transforms. It explains why the strongest joint degree-gap exponent for a five-point fiber using only cross-ratio finite logs is the k=2 case \(p^{3/5}\). Additional arithmetic or stronger geometry would be needed to obtain an owner exclusion. More marked points give more poles, but their configuration-count lower bounds have not been established strongly enough here.
