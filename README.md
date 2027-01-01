@@ -6,7 +6,7 @@ Proofs, LaTeX sources, and Lean formalizations collected from December 2026 onwa
 
 ### Latest partial results (1 January)
 
-- **Bounded quadratic L-values on actual growing-anchor prime rows.** The [inverse-anchor theorem](proofs/plus3-growing-inverse-anchor-bounded-L.md) gives X^(1−o(1)) actual prime exponents r≤X with no square factor through log^δ X, a log-free genus-refined squarefree-kernel bound, and simultaneous near-optimal nonprivate mass and private first-power rank bounds. It does not control arbitrary high square owners.
+- **Bounded quadratic L-values on actual growing-anchor prime rows.** The [inverse-anchor theorem](proofs/plus3-growing-inverse-anchor-bounded-L.md) gives X^(1−o(1)) actual prime exponents r≤X with no square factor through log^δ X, a log-free genus-refined squarefree-kernel bound, and simultaneous near-optimal nonprivate mass and private first-power rank bounds. The [general fixed-shift version](proofs/general-inverse-anchor-bounded-L.md) handles both signs, all prime-power bases and odd composite bases, with a logarithmic loss in the remaining even composite case. It does not control arbitrary high square owners.
 
 - **Actual native Fermat opposite-source restriction.** The [fixed-unit Frobenius transfer](proofs/fermat-native-opposite-fixed-unit-ray-transfer.md) identifies opposite-bank killers of the native Pell anti ray with a power-residue condition on 1+√2. The [exact square-rank carry](proofs/fermat-native-opposite-killer-exact-square-rank-carry.md) forces sufficiently high owners' possible killers to a unique ordinary prime of the predecessor plus row, with only two seed-dependent owner-height corridors. No necessity of a killer is proved.
 
