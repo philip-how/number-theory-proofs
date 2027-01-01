@@ -72,3 +72,24 @@ Thus for U≤r/2 and f>U each distinct pair has determinant at least (p^e−1)/2
 owned labels in this regime. In particular uniqueness is automatic if UV=o(p^e) and f>U. At the critical f≈sqrt X in the ordinary branch this improves the earlier area exclusion from area≪f² to area≪p, which is at least X f. It is pointwise in the actual owner and independent of any mean distribution assumption.
 
 For completeness, fixing U≤X/2 and e≥1, the contribution in (3) from f>U admits the alternative bound O_C((F²+UV F/X)/log X), because p≥X f and hence UV/max(p^e,p^(e−1)f²)≤UV/(X f). The contribution from f≤U retains the earlier bound O_C((min(F,U)²+UV log(2+min(F,U)))/log X). This does not change the leading F² critical cutoff; it strengthens the cross-color uniqueness and the repeated-label error for the larger target orders.
+
+
+## 5. Primitive affine labels remove the color numerator restriction
+
+A further version allows U≥X, in particular arbitrary fixed polynomial powers of X, provided we retain the actual label condition
+   gcd(u, r v - 1)=1.                                      (P)
+The source identification changes only by a small multiplicity. For any actual p, Q_A=r d with d|u≤U as before; hence all possible prime rows r∈[X,2X] divide the single Q_A≤2XU. There are at most log(2XU)/log X such distinct prime rows, which is O(1) if U is polynomial in X. If p<X² and Q_A|p-1, the row is again unique, without any numerator cutoff.
+
+For a fixed candidate p and one of its possible prime rows r, eliminate A between any two actual labels as in (1). The relevant integer is
+   L=(u'-u)+r(uv'-u'v) = u(r v'-1)-u'(r v-1).
+Unlike before, |u'-u| need not be smaller than r. But L=0 implies equality of the two reduced fractions (rv-1)/u and (rv'-1)/u' by (P); their positive denominators are equal and so are their numerators, hence the labels are identical. For distinct labels L is a nonzero multiple of p^e f.
+
+Use the shifted label vector (u,v-1/r) rather than (u,v). Its determinant with a second shifted vector is exactly L/r, so every pair of distinct actual labels has absolute determinant at least p^e f/r≥p^(e-1) f². Slopes are all distinct, and adjacent triangles from the origin have disjoint interiors inside [0,U]×[-1/r,V]. Their total area is at most U(V+1/r), whence at most 1+O(U(V+1)/f²) labels per p per possible r (same stronger power for e≥2). This is the exact affine separation with no loss by U/r.
+
+The inventory therefore gives at most
+   O_C((1+log U/log X) (F²+U(V+1) log(2F))/log X)
+primitive triples with such a positive-lift private actual owner of f≤F. For arbitrary fixed polynomial U,V in X with V→∞ faster than loglog(3U), the primitive restriction costs only a fixed factor in the number of labels. Indeed for any r, a prime q dividing both u and rv−1 is ≤U and q≠r. The number of its bad pairs is at most (U/q)(V/q+1), as q∤r; the union bound is at most
+   UV Σ_{q prime}1/q² + U Σ_{q≤U}1/q < 0.65 UV + O(U loglog(3U)).
+Here Σ_{q prime}1/q²≤Σ_{n≥2}1/n²<0.65. Thus ≫UV pairs per r remain as stated, uniformly. If restricting to odd u, use the sharper (U/(2q)+1)(V/q+1) for q odd, since q=2 cannot divide odd u; the main coefficient is again below 0.65 of the odd-u count, and polynomial U,V with V≫loglog U give the same positive proportion (the additional V loglog U+π(U) error is negligible when U grows polynomially).
+
+It follows that for such (possibly U≥X) polynomial rectangles, on relative-density-one primitive labels there is no positive-lift private actual squareowner with f=o(sqrt(UV X)). The numerator cutoff has been removed by the shifted primitive condition, not by ignoring the degeneracy L=0; all labels still correspond to actual mixed base exponents. This is a cross-color density result and not a prescribed original-base singleton exclusion.
