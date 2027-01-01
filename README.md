@@ -1,10 +1,17 @@
 # Number theory proofs
 
-Proofs, LaTeX sources, and Lean formalizations collected in December 2026. The general growth question in Erdős #1102 was settled by [van Doorn and Tao](https://arxiv.org/abs/2512.01087); the work below includes quantitative refinements and addresses the separate fixed-test-sequence questions.
+Proofs, LaTeX sources, and Lean formalizations collected from December 2026 onward. The general growth question in Erdős #1102 was settled by [van Doorn and Tao](https://arxiv.org/abs/2512.01087); the work below includes quantitative refinements and addresses the separate fixed-test-sequence questions.
 
 ## Selected results
 
-### Latest partial results (31 December)
+### Latest partial results (1 January)
+
+- **Arbitrary-window factorial owner counts.** [Mixed-target triple resultants](proofs/factorial-arbitrary-window-triple-resultant.md) count actual depth-(r) contacts in arbitrary prime-dependent window banks: (O_C((K+1)P/\log P+(PT)^{4/5}\log(2T+2)^{1/5}/(r^{1/5}\log P))) for (K) windows of total span (T) per prime. For fixed depth and one arbitrary center, (T=o(P^{1/4}\log P)) gives only (o(P)) contacts. No exclusion across unrestricted (p).
+- **Frozen square-owner portfolios for (2^n+3).** [Deep local-character entropy](proofs/plus3-fully-frozen-actual-owner-portfolio-deep-character-entropy-augmentation.md) preserves the exact depths of every selected prime factor and forces either individually compatible new repeat-capable primes or genuine native unliftable depth-one contacts. Under finiteness of the latter, arbitrary finite repeated-owner portfolios can be constructed. This does not prove squarefree infinitude.
+- **Actual factorial CM root-number and class-bank constraints.** [Uniform digit dilation](proofs/factorial-CM-root-sign-uniform-dilation-log-power-count.md) yields at least ≫ (X/\sqrt{\log X}) indices of each root sign per dyadic interval, and [relative class-killer banks](proofs/factorial-CM-actual-owner-relative-class-killer-bank.md) restrict possible class-dimension losses to larger good primes, on the opposite factorial sign at an isolated even-depth owner.
+- **Prime-seed periods and local owner multiplicity.** [Long-grid quantitative gcd and period screen](proofs/long-prime-seed-grid-near-square-root-log-period.md) forces growing normalized contacts periods on nearly all retained prime seeds. [Local weighted-three-point bank](proofs/dyadic-local-weighted-three-point-high-rank-owner-multiplicity.md) bounds any unrestricted high-rank source to at most two selected labels, with selected-menu contacts private. No generic common-W plateau exclusion follows.
+
+### Earlier partial results (31 December)
 
 - **Short-interval factorial wild-digit bound.** [Multiblock differential-module Stepanov](proofs/factorial-multiblock-differential-module-stepanov.md) yields a power saving for the actual Fermat digit of n! in intervals longer than p^(1/2+ε), with [rational shifts and simultaneous menus](proofs/factorial-multiblock-rational-shifts-simultaneous-menu.md). This is a necessary wild-digit condition, not control of isolated square owners across varying p.
 - **Depth-uniform factorial class banks.** [Compressed primitive complete-split banks](proofs/factorial-compressed-all-height-primitive-complete-split-bank-refinement.md) work through log(p^h)≤n^α for every fixed α<1; [depth-uniform primitive class banks](proofs/factorial-compressed-depth-uniform-prime-divisor-class-bank.md) and the [full depth power quotient](proofs/factorial-compressed-depth-power-class-group-quotient.md) extract unramified class-group quotients of exponent dividing the actual removed depth in auxiliary fields splitting every prime ≤n. No generic contradiction to the original square contact follows.
