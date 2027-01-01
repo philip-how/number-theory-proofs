@@ -51,3 +51,23 @@ A variable pure-rank contribution can occur ONLY when q=v or q=u, respectively. 
 On a remaining pair with no active nonpure prime q (ℓ_p(q)≠0 mod p^{h+1}), the full reflected difference equals C. The digit formula and fiber bound then imply at most O(√m) such pairs, independently of all owner parameters (if C not divisible by p^h modulo p^{h+1}, none). Thus ≫m/log²m remaining pairs have at least one actual q with active log and rank 2^{s+3}v or 2^{s+2}u. A selected q defines its colored prime multiplier, and that multiplier determines its partner in m=u+2v; hence no selected q can be used for different pairs. All selected q have true order ≥ε n, and are fresh from both central rows: their order has 2-adic valuation s+2 or s+3, while central plus has order valuation s+1 and central minus at most s. This establishes every claimed property.
 
 The only prime-distribution input is the standard unconditional Vinogradov–Vaughan bound and Siegel–Walfisz for logarithmic moduli, used explicitly to prove the needed almost-all linear binary representation. No Goldbach or Lemoine conjecture, GRH or ABC assumption. The result is a pointwise necessary source bank; does not show original fixed-shift squarefree values occur infinitely often.
+
+
+## 4. Density-one arbitrary odd multiplier (prime condition removable)
+
+The theorem also holds for a set G' of relative natural density one among all odd integers m, not just the relative-density-one prime set G. Everything after the weighted prime representation input is unchanged; the near-linear actual fresh-rank conclusion never needed m itself prime. Here are the changes to the representation proof.
+
+The major arc calculation for odd m∈(X/2,X] is identical with general Ramanujan sums. For any odd squarefree k, the terms q=k and q=2k contribute the same coefficient c_k(m)/φ(k)^2, because c_2(m)=−1 and μ(2k)μ(k)=−1. Non-squarefree q vanish. The infinite series is thus
+S(m)=2∏_(ℓ>2)[1+c_ℓ(m)/(ℓ−1)^2]
+    =2∏_(ℓ>2)(1−1/(ℓ−1)^2) ∏_(ℓ|m,ℓ>2)(ℓ−1)/(ℓ−2) ≫ 1.
+For each m the product converges absolutely, since only finitely many ℓ divide m. The truncated major arc coefficient approximates this series for almost all m, by the following elementary uniform average bound. If k squarefree then
+|c_k(m)|=∏_(ℓ|k)(1+(ℓ−2)1_{ℓ|m}).
+Average over all positive m≤X. Expand by divisors d|k, using probability d|m ≤1/d exactly for integer X (take X integral), to obtain expectation at most ∏_(ℓ|k)(1+(ℓ−2)/ℓ)≤2^ω(k). This upper bound is independent of k and X, including k>X. Consequently the expected absolute singular tail beyond Q, including the doubled even terms beyond Q when k>Q/2, is at most
+O(Σ_{k>Q/2} 2^ω(k)/φ(k)^2)=O(Q^{−1+o(1)}).
+Here 2^ω(k)=k^{o(1)} and k/φ(k)=k^{o(1)} uniformly. By Markov it is o(1) on a density-one set of m. This remains true upon restricting to the odd dyadic interval (X/2,X], which contains a positive share of all m≤X. Since S(m) has a uniform positive lower bound, the same major integral and minor Parseval argument yields R(m)≫m S(m) on the retained m. Prime-power contamination remains o(m), so there are ≫m S(m)/log²m genuine prime representations.
+
+For endpoint removal the sieve density now is ν(ℓ)=1 if ℓ|m and 2 otherwise. The dimension-two product condition stays absolute, and the exact sieve product through Y satisfies
+V_m(Y)≪ [∏_(ℓ|m, ℓ>2)(ℓ−1)/(ℓ−2)]/log²Y ≪ S(m)/log²Y,
+by factoring out ∏_(3≤ℓ<Y)(1−2/ℓ)≍1/log²Y. Thus the number of endpoint pairs with one summand ≤εm is O(εm S(m)/log²m)+o(m/log²m), with absolute constant at fixed sufficiently small ε, exactly as required. Choose ε small and retain ≫m S(m)/log²m≥c m/log²m central prime pairs. The exceptional set in this argument is density-zero among odd m and independent of every owner/color. The earlier direct prime-target calculation remains useful to give relative-density-one among PRIME multipliers as well, since the general-density exceptional set need not have small relative density among primes.
+
+All later actual-factor, binary-color, pure-seed variable LTE and log-fiber arguments are valid for arbitrary odd m, including composites. Hence both forms of density conclusion hold.
