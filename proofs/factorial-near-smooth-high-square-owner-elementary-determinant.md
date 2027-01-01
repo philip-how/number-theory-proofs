@@ -7,11 +7,11 @@ AI-assisted partial theorem, 1 January 2027. This extends the [elementary determ
 Fix nonzero integer c, γ,δ≥0, and for integer n∈(R,2R] consider true prime p with p²|n!+c, p−1=tV where U=rad(V)≤R^γ, log t≤R^δ (δ=0 permits any fixed polynomial t≤R^β; γ=0 permits any fixed finite bound on U).
 
 (a) Fix k≥0 with ω(U)≤k, 0<ρ<1/2 and 2ρ+δ<1, and impose log p≥R^(1−ρ). The number of distinct n is at most
-   R^(γ+(1+δ)/2+ρ(k+5)+o(1)).
+   R^(γ+ρ(k+5)+max(1/2,ρ+δ)+o(1)).
 This is density zero when that exponent is strictly less than 1.
 
 (b) With NO cardinality bound on ω(U), fix K_0≥0 and impose log p≥R/(log R)^K_0 (constant multiples of this threshold allowed). Then
-   # n ≤ R^(γ(K_0+1)+(1+δ)/2+o(1))
+   # n ≤ R^(γ(K_0+1)+max(1/2,δ)+o(1))
 provided δ<1, in particular density zero when exponent <1. At K_0=0 this permits log p≥F R for any fixed F>0, not only sufficiently large F. For fixed finite support γ=0, all fixed logarithmic exponents K_0 are permitted. The o(1) is uniform over all actual p,t,V,n in their stated ranges.
 
 (c) Both assertions also hold for Y=p−a instead of p−1, where a≠0 ranges over prescribed menu of R^(α+o(1)) choices, with individual log|a|≤R^κ_a and fixed κ_a<1−ρ in (a), or κ_a<1 in (b). Add α to the exceptional exponent. This includes p+1 and any fixed nonzero neighbor offset.
@@ -61,18 +61,20 @@ proper rational subspaces per U and y-slice. This makes no assertion of a finite
 
 ## 4. Root-band and short factorial block count per relation
 
-Put κ=(1−δ)/2; partition n into blocks of length at most ceil(R^κ). Since κ<1−ρ in (a) (as ρ<1/2), and κ<1 in (b), each fixed p can hit at most one n per block: two contacts imply intervening factorial product >1 congruent 1 modulo p, but its log ≤R^κ log(2R)=o(log p). Thus any fixed Y=p−1 contributes O(R^(1−κ)) n in total, with only one if a noncommon-root polynomial relation uniquely specifies A=n!.
+Put κ=1/2; partition n into blocks of length at most ceil(R^κ). Since κ<1−ρ in (a) (as ρ<1/2), and κ<1 in (b), each fixed p can hit at most one n per block: two contacts imply intervening factorial product >1 congruent 1 modulo p, but its log ≤R^κ log(2R)=o(log p). Thus any fixed Y=p−1 contributes O(R^(1−κ)) n in total, with only one if a noncommon-root polynomial relation uniquely specifies A=n!.
 
-For any fixed U, k_U=O(logR/loglogR) by U≥(k_U+1)!; sum of max(1,log ℓ) over its primes ≤C logR. Matveev Cor.2.3 (D_field=1, nonzero linear log form, heights≥max(h,|log|,.16), constant ≤2^(6l+20), factor log(eB)) therefore gives a negative logarithmic lower-bound scale R^(κ+δ+o(1)) for forms comparing two Y with the same support and two factorials within one block. Indeed the prime logarithmic heights' product is R^o(1) by AM-GM, the rational residual ratio t1/t2 has height O(R^δ+logR), and the ratio of the two factorials height ≤R^κ log(2R). Integer coefficients bounded by O(J RlogR) (since y≤O(RlogR)), whose log is O(logR). For Y-only comparisons the scale is smaller. Single logs elementary; zero logs omitted. Choose W=R^(κ+δ+o(1)) larger by an unbounded factor than these scales (e.g. multiply R^(κ+δ) by exp(K' log R logloglog R/loglog R) with K' large). This uniformity does not assume independent prime logarithms.
+For any fixed U, k_U=O(logR/loglogR) by U≥(k_U+1)!; sum of max(1,log ℓ) over its primes ≤C logR. Matveev Cor.2.3 (D_field=1, nonzero linear log form, heights≥max(h,|log|,.16), constant ≤2^(6l+20), factor log(eB)) applies to the prime logarithms and ONE combined rational logarithm. Specifically the stable ratio form is
+    Λ=log((n1!/n2!)(t2/t1)^d)−d Σ_(ℓ|U)(a_(1ℓ)−a_(2ℓ))log ℓ .
+The combined rational argument has height O(R^κ logR + J(R^δ+logR)), because factorial ratio height ≤R^κ log(2R). This is a sum, not the product of two separate rational height factors. Prime height product and dimension constant are R^o(1) by AM-GM and k_U bound. Integer coefficients O(JRlogR), whose log O(logR). Put ρ_*=ρ in (a) and ρ_*=0 in (b); J≤R^(ρ_*+o(1)). The negative logarithmic lower-bound scale is therefore R^(max(κ,ρ_*+δ)+o(1)). For Y-only comparisons the rational argument t1/t2 has smaller height. Single logs elementary; zero logs omitted. Choose W=R^(max(κ,ρ_*+δ)+o(1)) larger by an unbounded factor than these scales (e.g. multiply this leading power of R by exp(K' logR logloglogR/loglogR) with K' large). This uniformity does not assume independent prime logarithms.
 
 If P or Q identically zero, or both evaluations zero, at most O(J) fixed Y, contributing O(J R^(1−κ)) indices. Otherwise P(Y)Q(Y) nonzero. Mark for every nonzero complex root α of either polynomial the band |logY−log|α||≤W. At most one distinct solution Y lies in its tiny relative root-neighborhood |Y−α|≤Y exp(−W), by the triangle inequality and the nonzero Matveev gap for log(Y1/Y2); removing these O(J) values costs at most O(J R^(1−κ)) n (in fact O(J) away from common roots). Within a band, remaining Y1,Y2 ratio ≤exp(2W), every root distance ratio and reciprocal ≤1+exp(3W), hence log-ratio of |Q/P| evaluations O(JW). Since |Q/P|=n! and factorial log differences ≥|n1−n2|logR, there are O(JW+1) n per band, O(J²W) in all.
 
 In each of at most 2J+1 stable regions outside these bands, root factors are dominated by Y or fixed root modulus, so
     n!=C_0 Y^d(1+O(J exp(−W)))
 for fixed C_0>0, |d|≤J. Comparing two n in the SAME short block forces nonzero logarithmic form log(n1!/n2!)−d log(Y1/Y2) impossibly small, hence exact equality. Thus n!/Y^d=n0!/Y0^d constant in that block/region. For d=0 only one n. For d>0 reduce exact n!Y0^d=n0!Y^d modulo actual p=1+Y to obtain p|Δ=cY0^d+(-1)^d n0!. If Δ≠0, its logarithmic size is O_c(x+Jy)=O(RlogR) by the slice, so at most O(RlogR/L)=O(J) distinct such primes, each at most one n per block. If Δ=0 then n!=|c|Y^d and sign(c)=(-1)^(d+1); LTE gives v_p(n!+c)=1 since p=Y+1, p∤cd and d≤J≪p, contradictory to actual square ownership. For d<0, h=−d, reduction gives p|Δ=n0!Y0^h+c(-1)^h nonzero, with same bound. Therefore all stable block/region counts total O(J² R^(1−κ)). Together each relation yields
-    O(J²)(R^(κ+δ+o(1))+R^(1−κ)) = J² R^((1+δ)/2+o(1)).
+    O(J²)(R^(max(κ,ρ_*+δ)+o(1))+R^(1−κ)) = J² R^(max(1/2,ρ_*+δ)+o(1)).
 
-Multiplying by grid count gives (k_U+1) J^5(C'J)^{k_U} R^((1+δ)/2+o(1)) per U/slice. For fixed k in (a), J≤R^(ρ+o(1)), sum over U≤R^γ and log-many slices, proving (a). For arbitrary support in (b), J≤C log^(K_0+1)R, all poly(J,k_U) factors R^o(1), and Rankin
+Multiplying by grid count gives (k_U+1) J^5(C'J)^{k_U} R^(max(1/2,ρ_*+δ)+o(1)) per U/slice. For fixed k in (a), J≤R^(ρ+o(1)), sum over U≤R^γ and log-many slices, proving (a). For arbitrary support in (b), J≤C log^(K_0+1)R, all poly(J,k_U) factors R^o(1), and Rankin
     Σ_{squarefree U≤R^γ}(C'J)^ω(U) ≤R^(γσ) Π_ℓ(1+C'J/ℓ^σ),
     σ=K_0+1+1/sqrt(loglogR).
 The log product ≤O((C'J)^(1/σ)/(σ−1)+log(2+C'J))=o(logR), by splitting the sum over all integers at (C'J)^(1/σ) and bounding the tail by the convergent integral. Thus support sum R^(γ(K_0+1)+o(1)), proving (b), including K_0=0 and any fixed positive height constant.
