@@ -68,3 +68,29 @@ This is for actual private first-power contacts, consequently actual ordinary/co
 ## Actual quadratic-height corridor corollary
 
 In the retained near-critical rows of the theorem write T=(p−1)/r, so f|T. For every integer A0≥1, 1≤B0≤H and 1≤J≤Y with J|A0 T, one has |A0 T/J−B0 r|>H. Otherwise the signed direction a=A0 T/J−B0 r, b=B0 is in the prescribed menu and nonzero. But f|J(a+rb), so f/gcd(f,a+rb)|J≤Y, contrary to (2). Equivalently the actual prime cannot satisfy |A0(p−1)−J B0 r²|≤J r H whenever J|A0 T in this parameter range. In particular J=1 gives all simultaneous small-numerator rational quadratic corridors, and every divisor J≤Y of T gives the corresponding quotient restriction. This is a genuine actual prime-height constraint, not a claim that every prime lies in one of these corridors.
+
+
+## Actual private near-minimal-height rational phase: two-prime sieve
+
+1 January 2027; checked by a separate AI pass. Distinct direct all-status height-rank tradeoff, complementary to the high arbitrary-height projected lattice theorem. No native sparsity or ABC. Let A,C fixed coprime independent signed integers, and r∈[X,2X] prime. Suppose p is an actual private contact A^r=C mod p with Q=r, f=ord_p(C), ord_p(A)=rf. Thus p=1+r f t for an integer t≥1. Write L=log X, l=loglog X. Fix c≥0 and let H,T,J≥1 be arbitrary fixed polynomial powers of L satisfying
+    H² T J l³/L →0.                                             (1)
+Then on a relative-density-one prime-row bank, every actual private p with f≤sqrt X L^c and t≤T satisfies
+    f/gcd(f,a+rb)>J
+for every nonzero signed integer direction |a|,|b|≤H. This improves the allowable polylog direction size in the near-minimal prime-height regime, e.g. H=L^κ,T=L^τ,J=L^γ for ANY 2κ+τ+γ<1. Includes a common-W actual squareowner and ordinary alike. This is not arbitrary-height or large f clearance.
+
+Proof. The elementary actual source inventory excludes f≤sqrt X/L on density-one rows: each p divides C^f−1, has p>X, and determines unique r, so total exception O_C(X/L³) versus X/L prime rows. Assume sqrt X/L<f≤sqrt X L^c. For b=0 or a=0 with nonzero direction the conclusion is automatic because r∤f and f/H≫J. Otherwise suppose j=f/gcd(f,a+rb)≤J and write g=f/j, so g|a+rb. Necessarily g≥sqrt X/(L J) and g≤sqrt X L^c. For every fixed f,j|f,t≤T and b, let g0=gcd(g,b)≤H. Congruence is possible only if g0|a, and then forces a single r residue class modulo g'=g/g0. Write r=r0+g' k in its interval, so k runs over an integer interval of length ≪X/g'=X g0/g, of scale X^{1/2+o(1)} uniformly (all H,T,J polylog). Two actual primes must occur:
+    L1(k)=r0+g' k,      L2(k)=1+f t(r0+g' k).
+For any prime q∤g'ft their roots modulo q are two distinct residues (determinant g', and L2=1+ft L1). For q|g' both forms constant; if one is 0 modulo q, no pair of large primes unless one equals q, impossible for sieving q≤X^{1/100}. For q|ft but q∤g' there is exactly one root, since L2=1 mod q. If a small q has full forbidden class set no solutions. Otherwise the standard dimension-two Selberg (or Brun) upper-bound sieve at level z=X^{1/100} gives
+    # {k:L1,L2 prime} ≪ (X/g') ∏_{q≤z}(1−ν(q)/q)
+      ≪ (X g0/g) l² / L².
+Here the implied bound is uniform: the interval remainder for each squarefree sieve modulus is O(ν(d)), ν(d)≤2^{ω(d)}; a standard Selberg remainder O(z^{O(1)}) (e.g. sieve weights supported ≤z and remainder ≪z^4) is negligible against the length X^{1/2+o(1)} even after the logarithmic loss. For an explicit uniform application, use Kevin Ford, [Sieve methods lecture notes, Theorem 3.6(b), p. 38](https://ford126.web.illinois.edu/sieve2023.pdf), with level D=X^0.1 and z=X^0.01. The root densities ν(q)/q≤2/q satisfy its dimension condition uniformly, and the sum of interval remainders over d≤D is O(D log D), since ν(d)≤2^{ω(d)}. The fixed ratio log D/log z suffices for a constant upper bound; this error is negligible at length X^{1/2+o(1)}. For the product, the exceptions q|g'ft are a subset of primes dividing f t (since g'|f), and
+    ∏_{3≤q|f t}(1−2/q)^{-1} ≪ (loglog(3ft))² ≪ l².
+This follows from log expansion 2/q+O(1/q²), split q≤log(3ft) using Mertens and q larger than this using the elementary count of prime factors. The product over all q≥3 of (1−2/q) is ≍1/log² z.
+
+For each fixed b at most O(H/g0) signed a satisfy g0|a, so summing the bound over all a cancels the factor g0, then all b yields O(H² X l²/(g L²)). Sum t≤T and all j≤J, f=jg in the stipulated window. For each j,
+    Σ_{sqrt X/(Lj)<g≤sqrt X L^c/j} 1/g ≪ log L = l,
+uniformly since endpoints X^{1/2+o(1)}. Thus total exceptional prime rows, even generously counting all prime pairs without the actual p|C^f−1 restriction in this step, are
+    O(H² T J X l³ / L²).
+Relative to the prime-row bank X/L this tends to zero by (1). This proves the theorem.
+
+The depth2 monomial order is rj in the common-W case, prj in the ordinary case because |a+rb|≪H X<p≥rf and the actual p² contact transfers A^r=C to depth2. For example when t bounded, any κ<1/2 and sufficiently small γ>0 gives a density-one no direction of length L^κ with residual j≤L^γ. In contrast the general arbitrary-height theorem allows j>exp(L^beta) for beta<1/2 but only much smaller κ. No fixed-shift squarefree-infinitude conclusion.
