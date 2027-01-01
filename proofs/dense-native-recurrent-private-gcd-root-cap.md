@@ -27,7 +27,7 @@ This is a joint moving height constraint, valid without an old-contact hypothesi
     g² log p < d (log(2f))^(1+ε).
 Together with the almost-root gcd cap, this excludes both very highly private and very high-height recurrent native profiles. For a uniform moving threshold at ALL f, including bounded f, take K(f)=w(N) (log(2f))^(1+ε), w(N)→∞; the total convergent sum makes exceptions o(N). The fixed threshold statement (1) is stronger in the growing rank range.
 
-One may combine with the generic rank-two native cone logp < sqrt(d) (log(2d))^(1+ε) on density-one integer rows with growing d: indeed at d dyad T, support log mass O(T^(3/2)); if logp≥sqrt(d)(log(2d))^(1+ε), candidate count O(T/log^(1+ε)T), phase capacity O(N/T), and the dyadic tail sum over T→∞ converges. Thus all growing recurrent native owners satisfy both cones simultaneously on density-one rows.
+In fact the generic height bound log p=O(sqrt(d)) follows pointwise for multiplicatively independent bases by a rectangular collision of more than d monomials of 2 and −3 in their common subgroup. The new content here is the *private* joint bound g log p/f and the almost-root gcd cap, not a generic rank-two height bound.
 
 ## 3. Scope and adaptation
 
