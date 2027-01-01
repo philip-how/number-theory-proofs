@@ -56,3 +56,24 @@ If \(m-b\ge C\), its difference from \(k/p^j\) is less than \(1/(p^j2^b)\). The 
 Now take any edit alignment of the independently rotated/complemented words; as before at least \(n-E\) matching pairs belong to at most \(E+1\) exact-match runs. Split at either input's single ordinary rotation wrap boundary (at most two extra runs). Remove all matching pairs using a bit from either input's original trailing C positions, in total at most \(2C\) pairs, adding at most \(2C\) runs. All remaining matches constitute at least \(n-E-2C\) pairs in at most \(E+2C+3\) runs. Within each run there is no cyclic wrap, the original bit positions descend forward from more significant to less significant, and no bit enters the excluded trailing region. Thus both blocks satisfy \(m-b\ge C\) in the preceding argument, and each run length is at most B. It follows that \(n-E-2C\le(E+2C+3)B\), giving (2).
 
 This fixed-c extension concerns the actual integer quotients rather than an approximation, for either sign of the shift and even as well as odd c. No squarefree-infinitude inference follows.
+
+
+## 3. Arbitrary distinct actual coprime-to-base divisors, and other bases
+
+The exact argument allows a direct generalization. Fix an integer base \(a\ge2\), a nonzero fixed integer \(c\), and sufficiently large \(n\). Let \(D_1,D_2>1\) be distinct divisors of \(a^n+c\) with \(\gcd(D_1D_2,a)=1\), and set \(Q_i=(a^n+c)/D_i\). Use padded \(n\)-digit base-\(a\) words, allowing independent cyclic rotations and digitwise complements (replace each digit \(t\) by \(a-1-t\)). Put
+\[
+ C=\lceil\log_a|c|\rceil+1,\qquad B=\lfloor\log_a\operatorname{lcm}(D_1,D_2)\rfloor.
+\]
+Then their edit distance satisfies the same inequality
+\[
+ E\ge\frac{n-2C-(2C+3)B}{B+1}\ge\frac n{B+1}-(2C+3).
+\]
+
+Indeed, for \(m-b\ge C\), an actual \(b\)-digit block of \(Q_i\) starting at its digit \(m-1\) is the initial \(b\)-digit expansion of
+\[
+ \frac{Q_i\bmod a^m}{a^m}=\frac{k+c/a^m}{D_i},
+ \qquad k\equiv a^{n-m}\pmod {D_i},\quad 1\le k<D_i.
+\]
+All such \(k\) are units modulo \(D_i\). The correction has magnitude \(<1/(D_i a^b)\), less than the distance of \(k/D_i\) to any base-\(a\) digit boundary of level \(b\). Thus the block is exactly that of the reduced-denominator phase \(k/D_i\). A complement may replace that phase by \(1-k/D_i\) without changing the reduced denominator. As \(D_1\ne D_2\), the phases are different and their gap is at least \(1/\operatorname{lcm}(D_1,D_2)\). A matching run has length at most \(B\). Splitting the matching alignments at the two wrap cuts and discarding the trailing \(C\) digits in each word proves the inequality as in Section 2.
+
+This is a statement about actual quotients by arbitrary different divisors, not only repeated powers of one prime. It does not constrain how often such divisors themselves occur.
