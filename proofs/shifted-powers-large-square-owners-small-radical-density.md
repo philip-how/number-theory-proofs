@@ -4,6 +4,8 @@ AI-assisted partial theorem, 1 January 2027.
 
 **Scope.** An unconditional density-zero result for a structured high-prime sector of fixed shifted powers. It uses the classical quantitative Subspace Theorem and linear forms in logarithms, not ABC or GRH. It does not establish squarefree infinitude for any fixed shift in Erdős #1102.
 
+A stronger [elementary determinant refinement](shifted-power-square-owner-elementary-determinant-height-gap.md) eliminates the quantitative Subspace Theorem and reaches still lower heights for fixed sparse smooth supports.
+
 ## Theorem
 
 Fix an integer \(b\ge2\), a nonzero integer \(c\), and \(0\le\gamma<1\). Let \(R\to\infty\), and let \(f(R)>0\) be any function tending to infinity. Consider integers \(R<n\le2R\) for which an actual prime \(p\) satisfies
