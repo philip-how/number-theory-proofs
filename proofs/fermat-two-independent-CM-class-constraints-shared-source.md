@@ -1,0 +1,71 @@
+# Two independent actual CM class constraints and shared-source trace gap
+
+1 January 2027. Combine the original Q(i) actual owner and the newly derived Q(√−2), j=8000 rational point on the SAME 2^n+1 row, n divisible8. The two connected torsion fields and division towers are independent over a common biquadratic CM field. Thus every sufficiently high native repeated prime of these colors forces at least TWO independent ordinary class characters over the composite torsion field (including exact depth two), and deeper owners force a full independent pair of cyclic class quotients. This is a genuinely simultaneous arithmetic constraint, not two descriptions of the same CM extension. It still does not rule out the required class groups.
+
+## Setting and first result
+
+Fix n divisible by8, 2^n+1=Tz² as before, and native p of even or odd actual contact depth h≥2 with p²>Cn for the previous two fixed-curve height bounds (automatic for late native ranks). Write K_1=Q(i), K_2=Q(√−2), and K=K_1K_2=Q(ζ8). The first actual E_1,T and rational point Q_1 are the original J1728 construction; the second E_2,T and Q_2 are the new j8000 curve y²=x³−4Tx²+2T²x and point in the preceding note. These curves are different from the fixed reductions E1:y²=x³−x and E0:y²=x³−4x²+2x below.
+
+The native p satisfies p≡1 modulo16, hence splits completely in K. Choose a connected prime λ_i over p in each quadratic CM ring. At every torsion level e≥1 put
+
+    L_i=K_i(E_i[λ_i^e]),   M_i=L_i(λ_i^{-e}Q_i),
+    B=K L_1 L_2,         M=B M_1 M_2.
+
+Then the exact assertions are:
+
+1. Gal(B/K) is the DIRECT PRODUCT of the two full cyclic unit groups (Z/p^e Z)^×. In particular the connected torsion fields are linearly disjoint over K after base change.
+2. Gal(M/B) is the full DIRECT PRODUCT of the two cyclic translation groups Z/p^e Z. Its scalar action by Gal(B/K) is by the two separate faithful coordinate characters, not one diagonal character.
+3. Let t=min(e,floor((h−1)/2)). The maximal everywhere-unramified subextension INSIDE M/B is exactly the composite over B of the two preceding individual canonical unramified quotients; it has Galois group (Z/p^t Z)² with the two independent scalar factors. It splits at all primes over rational p and over the full common actual S-bank
+       
+       2(2^n+1)(2^{n/4}+1)
+       
+   (every rational prime divisor thereof). Thus it is an exact quotient of the ordinary common S-class group of B, with exponent layer p^t and order p^{2t}. In particular for h≥3 and e≤floor((h−1)/2) the whole M/B is such a paired class extension.
+4. At level e=1, for EVERY h≥2 the ordinary p-class group of B admits at least two independent faithful-character F_p quotient lines, one of each scalar character. The complete compatible ray class group of B (modulus with exponent c=2 for even h, c=(p+3)/2 for odd h at every prime over either connected p-place, and no other primes) admits at least FOUR independent F_p quotient lines, with at least two of each distinct character. This follows from the exact positive-root Selmer dimensions ≥2 in both original curves and the field independence. It does not assert that all four survive S-bank relations; the two canonical ordinary lines in (3) at h≥3 DO survive there.
+
+## 2. Independence of the two torsion fields, including odd-depth ramified twists
+
+Over K_i the full Gal(L_i/K_i) is (O_i/λ_i^e)^×=(Z/p^e Z)^×, with the connected prime completely totally ramified, by the preceding independently proved CM local inertia arguments in each field. The quadratic K/K_i splits at that prime because p splits completely in K. A nontrivial common subfield of K and L_i over K_i would then be both split and totally ramified at this connected place. Hence K∩L_i=K_i, and after extending to K the full scalar group is unchanged.
+
+There are FOUR K-primes above rational p. The connected support for L_1 consists of the TWO K-primes above the selected λ_1 of K_1; the connected support for L_2 consists of the two above the selected λ_2 of K_2. The pairs have exactly one place in common and each has a place absent from the other. This follows directly from the independent two quadratic characters of Gal(K/Q): to choose a place fixes the signs of i and √−2 independently, and fixing one leaves exactly two choices for the other.
+
+At a K-place connected only for L_1, its inertia in K L_1/K is the ENTIRE scalar group, whereas the other field K L_2 is unramified if h even, or has only the nontrivial quadratic inertia of its twisted étale line when h odd. Thus their intersection over K has degree at most two. In odd h, the unique quadratic subfield of K L_2/K is STILL unramified at its opposite place: the order-two inertia element −1 lies in the squares of the cyclic scalar unit group, because p−1 is divisible by four. It is therefore killed by the unique quadratic quotient. If the intersection had degree two, that quadratic quotient would be unramified as a subfield of the opposite L_2, but totally ramified as a subfield of the connected L_1. This is impossible. In even h triviality follows immediately from unramifiedness. Hence the intersection is exactly K at every level, proving the first assertion.
+
+This odd-case check is necessary: one cannot assume that the opposite twisted torsion field itself is unramified at p.
+
+## 3. Independence of the two Kummer translation factors
+
+First adjoin K to M_i. It has degree at most two over the original L_i-base extension, prime to p, so its full translation group T_i=O_i/λ_i^e≅Z/p^e remains full over K L_i. The action of any lift of the scalar torsion automorphism on T_i is its tautological multiplication action, since the actual point is rational over Q and translations are differences of division points.
+
+Consider the intersection of K M_i with B over K L_i. Its relative group is a quotient of T_i. But B/K is abelian (the direct product already proved), so the scalar action on this quotient must be trivial. Choose a tame scalar in the i-th full unit group whose difference from 1 is a p-unit. Its commutators with translations exhaust T_i; hence no nonzero quotient on which that scalar acts trivially exists. The intersection is therefore K L_i itself, so B M_i/B retains its entire T_i.
+
+Next, any common intersection of B M_1 and B M_2 over B is Galois over K and its relative p-group is an equivariant quotient of each T_i. On the first module the second scalar coordinate acts trivially, and conversely, by the actual CM translation action. An element (a,1) of Gal(B/K) with a−1 invertible modp acts without any nontrivial trivial quotient on T_1, but acts trivially on T_2, and hence on their putative common quotient. This forces that quotient to be zero. (Choice of Galois lift does not affect conjugation on the abelian relative module.) Thus the two translation extensions are linearly disjoint over B, and the full Galois group is T_1⊕T_2 with separate scalar characters.
+
+## 4. Exact paired unramified quotient
+
+By the separate actual even/odd class-tower proofs, on each side the maximal unramified subextension U_i of M_i/L_i is fixed by the connected relative inertia T_i^wild=E_i[λ_i^{e−t}], with quotient Z/p^t. It splits all its own listed S-bank places and all primes over p. On both sides this contains the common actual bank 2(2^n+1)(2^{n/4}+1): the first full rank bank contains the latter earlier factor, and the second bank was proved directly by the explicit point. Unramifiedness and complete splitting persist under arbitrary field base change, so B U_1 U_2/B is unramified, splits that entire actual bank and p, and has relative group (Z/p^t)² by the independence already proved.
+
+It is also the EXACT maximal unramified subextension inside M/B. At a K-place connected for i only, the other torsion field has either trivial inertia (even h) or quadratic inertia (odd h). At that place the full connected torsion field has ramification group of order (p−1)p^{e−1}, so its tame part contains the unique local quadratic inertia; the other torsion field becomes unramified after passing to the connected one. This follows from procyclic tame inertia (the order-two tame quotient is already detected by the connected full tame character); wild inertia of the opposite torsion field is trivial because its good opposite line is unramified and its twist is only quadratic. Thus B/K L_i is unramified at that unique connected-only place. The local exact T_i^wild relative inertia of M_i survives unchanged upon such unramified base change. Meanwhile the other division field M_{3−i} splits at its opposite p-place, by the actual point's unit derivative/formal translate argument. Therefore the full relative inertia of M/B at this place contains precisely T_i^wild in its own separate translation coordinate, with the other coordinate trivial. Doing this for i=1,2 shows the subgroup generated by all relative inertia groups contains T_1^wild⊕T_2^wild. The converse containment follows because B U_1 U_2/B is already unramified. By abelian class field theory the maximal unramified relative quotient inside M/B is exactly the stated one. Its p-places split because the individual U_i split there, not because arbitrary composita of totally ramified fields are assumed totally ramified.
+
+## 5. Independent ordinary and ray class ranks at actual depth two also
+
+At e=1 both actual curves have positive rational root sign in these colors, and the direct even/odd Selmer-ray identities identify their faithful ray class character spaces with rational p-Selmer dimension s_i≥2. For even contact h=2 the actual distinguished point supplies a ramified character and the ordinary faithful class rank is s_i−1≥1. For even h≥4 (or odd h≥3) the actual ordinary S-class tower already gives ordinary rank at least one. This covers every repeated h.
+
+For each i choose all independent faithful ray characters at its exact single connected modulus P_i^c, c=2 if h even and c=(p+3)/2 if h odd. Their joint class field R_i/L_i has an elementary abelian relative p-group of F_p dimension s_i, with scalar action by the i-th tautological character (the whole space of homomorphisms is equivariant). Adjoining K and B_1 cannot diminish this degree since their base extension over L_i has degree prime to p. The same distinct-scalar common-quotient argument of §3 proves both ray class extensions are independent over B_1. Each is unramified away its own connected p-place before base change, and retains conductor at most c after base change at each prime over that place, since B_1/L_i is unramified there: at a common connected K-place the full good local connected inertia characters are identical cyclotomic characters (the good opposite lines are unramified and the determinant is cyclotomic), both multiplied by the SAME quadratic T twist in odd h. Thus their inertia kernels at any e agree. At a unique connected place the other opposite inertia is already killed, as in §4. No new conductor appears at the unramified places. This verifies the claimed common ray modulus on B_1.
+
+The joint quotient therefore has F_p dimension s_1+s_2≥4, with separate scalar characters. The same argument for the two ordinary faithful character spaces gives independent ordinary class quotients of dimension at least 1+1=2. This ordinary conclusion at h=2 does not require the actual ramified point itself to become ordinary. At h≥3, the stronger actual S-splitting statement of §4 applies to the canonical division classes. No assertion of independence of unrelated class-group eigenspaces is needed.
+
+## 6. Actual shared opposite q: two CM traces cannot cheaply kill both
+
+For an additional concrete rank-bank comparison, specialize n=2^s r with s≥5 and r odd prime as in the maximal repeated owner theorem, take p its largest repeated prime, and use the COMMON bank in (3). All ray χ-class killers at odd own-side primes vanish for both curves by maximality and the respective CM norm floor. At 2 and opposite p they vanish as previously proved. Thus in either field any possible S-ray dimension loss within the common bank originates at a good q|2^{n/4}+1, the specific earlier plus color s−2.
+
+Every such q satisfies q≡1 mod16, hence splits in both quadratic CM fields. The original J1728 curve reduces to the fixed E1:y²=x³−x, and the new curve to fixed E0:y²=x³−4x²+2x, as proved above. At any contributor of the first field, p divides its group order B_1=q+1−2a for some integers a,b with q=a²+b². For the second, p divides B_2=q+1−2c with q=c²+2d². Both fixed group orders are divisible by 8: for E1 even full 4-torsion here, and for E0 the exact √−2³ torsion property proved explicitly in the second curve note. In particular if q kills a class in BOTH fields then B_1/p and B_2/p are multiples of 8.
+
+Their group orders cannot be equal: if a=c then b²=2d², giving b=d=0 and q a square, impossible. Therefore
+
+    |B_1−B_2| ≥ 8p,     |B_1−B_2|=2|a−c|≤4√q,
+
+which forces q≥4p². More generally if p^k divides both group orders then the same proof gives q≥4p^{2k}. This is independent of the two Gaussian/SQRT−2 orientation choices.
+
+For r≡7 mod8 on the earlier g(r)→∞ ray, both individual fields also have the no-exception one-place lower floor q≥(√(2g(r)p)−1)², and both K_i-places of a single field splitting requires q≥(√(2g(r))p−1)². Hence for large r, a prime q<4p² in the common bank can contribute to at most ONE dimension across BOTH CM ray spaces: it cannot split for both fields, and cannot contribute both place orbits within either because the latter quadratic floor exceeds 4p². If both ray spaces were forced below dimension two by common-bank class relations, they would require at least two distinct actual preceding-cohort primes with the individual growing relative size floor, or a genuinely shared prime q≥4p². This is an actual cross-CM source reuse restriction, not a heuristic independence assumption.
+
+The same owner is independently constrained in two different CM fields; however the forced class groups and surviving S-ray dimensions are still arithmetically possible. No argument makes either ray loss mandatory, limits their class ranks from above, or excludes arbitrarily large opposite sources. Fixed-shift squarefree infinitude remains open.
